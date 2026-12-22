@@ -70,7 +70,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "ark", "darvoza", "samanid", "kalon", "chorminor", "toqi",
          "arg", "manar",
          "bowstring", "urns",
-         "pyatthat", "turrets", "stelae", "teak", "kaunghmu", "meru", "pahto", "chinthe"}
+         "pyatthat", "turrets", "stelae", "teak", "kaunghmu", "meru", "pahto", "chinthe",
+         "peten", "vaulted", "twins", "estelas", "platform"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -80,7 +81,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "khmer",
          "sahel",
          "hittite",
-         "pyatthat", "stelae", "kaunghmu", "meru", "pahto"}
+         "pyatthat", "stelae", "kaunghmu", "meru", "pahto",
+         "peten", "vaulted", "twins", "estelas", "platform"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -97,9 +99,12 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "degah": 3, "stupa": 4, "shikhara": 3,
           "sahel": 4,
           "hittite": 3,
-          "pyatthat": 3, "stelae": 3, "kaunghmu": 8, "meru": 5}
+          "pyatthat": 3, "stelae": 3, "kaunghmu": 8, "meru": 5,
+          "peten": 5, "vaulted": 4, "twins": 4, "estelas": 1, "platform": 1}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
+# The same for the pyramids of Tikal, whose top may be another share of their foot (web/src/city/tikal.ts).
+PETEN_TOP, PETEN_RUN = 0.46, 0.8
 # Banks of seats on a slope, with a level floor in front.
 SEATED = {"cavea", "stade"}
 # A pitched roof over a facade or an outline (web/src/city/roofs.ts and `Pitched` in model.ts), and the names of its colours.
@@ -160,6 +165,12 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         out = max(0.0, shape["depth"] * (TEOCALLI_TOP[1] / 2 - 0.04) + max(shape["height"] * TEOCALLI_RUN, 4) - shape["depth"] / 2)
         if shape.get("round"):
             return shapely.union_all([shapely.Point(x, y).buffer(shape["width"] / 2), place.rectangle(*_ahead(x, y, turn, shape["width"] / 2), shape["width"] * 0.4, out * 2 + 4, turn)])
+        return place.rectangle(*_ahead(x, y, turn, out / 2), shape["width"], shape["depth"] + out, turn)
+    if kind == "peten":
+        # The stair stands out of the front, or of every side.
+        out = max(1.5, shape["height"] * PETEN_RUN - shape["depth"] / 2 * (1 - shape.get("top", PETEN_TOP)))
+        if shape.get("radial"):
+            return place.rectangle(x, y, shape["width"] + out * 2, shape["depth"] + out * 2, turn)
         return place.rectangle(*_ahead(x, y, turn, out / 2), shape["width"], shape["depth"] + out, turn)
     if kind == "ballcourt":
         return place.rectangle(x, y, shape["width"], shape["length"], turn)
@@ -378,6 +389,10 @@ def top(shape: dict) -> float:
         highs += [shape.get("spire", 0), shape.get("crossing", 0)]
     if shape["kind"] == "teocalli":
         highs.append(shape["height"] + shape.get("shrine", shape["height"] * 0.25) * (1.3 if shape.get("round") else 1))
+    if shape["kind"] == "peten":
+        highs.append(shape["height"] + shape.get("shrine", 0) + shape.get("comb", 0))
+    if shape["kind"] == "vaulted":
+        highs.append(shape.get("base", 1) + shape["height"] + shape.get("comb", 0))
     if shape["kind"] == "baroque":
         highs.append(shape.get("towers", 0))
     if shape["kind"] in ("stadium", "tent"):

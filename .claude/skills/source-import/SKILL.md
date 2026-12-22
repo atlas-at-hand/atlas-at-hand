@@ -375,6 +375,11 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Myanmar from Geofabrik, as it was on 1 January 2026. Around Mandalay it has 519,714 outlines of houses, more than Overture, so Mandalay takes them from it alone.
 - The Red River and the Đuống are areas tagged `water=river`, with sandbanks and fields inside the dikes as holes or as land beside them. The dikes are not mapped as such: streets run on them, so `geography.yaml` traces them through points along those streets. Few features carry `start_date`.
 
+### openstreetmap-guatemala-2026
+
+- Guatemala from Geofabrik, as it was on 1 January 2026. Around Tikal it maps the ruins as `building=yes`, many with the structure numbers of the excavators as names and with their outlines turned as the buildings are. Forest is one area over the whole park, and the many streams are dry gullies for most of the year, so the city leaves out `waterway`.
+- Overture has only 615 houses around Tikal (`overture-tikal-2026`), 379 of them OpenStreetMap's, which include the ruins.
+
 ### openstreetmap-syria-2026
 
 - Syria from Geofabrik, as it was on 1 January 2026. Inside the walls of Damascus and in Midan it has few houses, so the houses come from Overture. Of the walls only the citadel's and a stretch from Bab Kisan to Bab Sharqi are lines; the district of the old city (`r13442508`) follows the rest, but runs up to 100 m outside them in the south-east. The Barada and most canals of the Ghouta are `waterway` lines, many of them unnamed `river`s, and stretches under streets are `tunnel=culvert` or `tunnel=yes`.

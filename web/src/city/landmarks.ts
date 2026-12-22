@@ -47,6 +47,7 @@ import { cantilever } from './neworleans';
 import { barn, kata, klockstapel, longhouse } from './umea';
 import { degah, shikhara, stupa } from './kathmandu';
 import { sahel } from './timbuktu';
+import { estelas, peten, platform, twins, vaulted } from './tikal';
 import { hittite } from './hattusa';
 import { octagon, portico, sheds, shrine } from './portico';
 import { ragged } from './ruins';
@@ -306,6 +307,11 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'meru': return meru(out, shape, look);
     case 'pahto': return pahto(out, shape, look);
     case 'chinthe': return chinthe(out, shape, look);
+    case 'peten': return peten(out, shape, look);
+    case 'vaulted': return vaulted(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'twins': return twins(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'estelas': return estelas(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'platform': return platform(out, shape, look);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

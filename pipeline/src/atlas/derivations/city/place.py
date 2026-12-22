@@ -365,6 +365,11 @@ HUE = City("hue", 16.4640, 107.5870, first=-299)
 # The plain lies about 70 m up, and the hills of Sagaing and Mandalay rise to some 250 m.
 MANDALAY = City("mandalay", 21.9550, 96.0550, first=1167, base=70.0)
 
+# Between the Great Plaza and the Lost World, so that the whole centre with its causeways, reservoirs and twin-pyramid groups lies on the finer
+# ground in the middle, and the earthworks in the north, the great swamps in the east and west and the farms of today in the south on the
+# rest. Its story begins with the first farmers about 1000 BCE. The ridges lie 200 to 260 m up, with the swamps some 50 m below them.
+TIKAL = City("tikal", 17.2220, -89.6230, first=-999, low=100.0, base=240.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

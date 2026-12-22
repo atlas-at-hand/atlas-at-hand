@@ -1067,6 +1067,18 @@ The royal cities of Burma around Mandalay, from the pagoda Shwekyimyint of 1167 
 - **Speed** on an M1 MacBook with 8 GB while the map turns over the walled city, in a large sharp window: 27 frames a second today (36 ms and 3.1 million triangles) and 25 in 1880 (39 ms, 3.4 million). It has not been measured on a real phone.
 - **Size:** 11 MB on disk for all dates. Deriving takes 140 seconds.
 
+## The city of Tikal (2026-12-22)
+
+The Maya city in the forest of Petén, from the first farmers about 1000 BC to the lidar survey of 2018 in 32 stages: the pyramid for watching the sun, the North Acropolis, the founder Yax Ehb Xook, the strangers from Teotihuacan in 378, the defeat of 562, Jasaw Chan K'awiil and Temples I and II, Yik'in Chan K'awiil and Temple IV, the twin pyramids, the droughts, the last stela of 869, the forest's return, Méndez and Tut, and the excavations.
+
+- **What is known:** 106 landmarks, with the places and turns of the ruins in OpenStreetMap and published sizes and dates. Five new shapes draw the temples with their stair, shrine and roof comb, the vaulted palaces, the twin-pyramid groups, the stelae and low platforms. A building over an older one shows the older one in its own years.
+- **What is estimated:** every house of the people, laid out in groups around courts as densely as surveys counted them, because neither the map of the University of Pennsylvania nor the lidar data are open; how much of the forest was cut and when; the course of the earthworks, the outlines of the reservoirs and the width of the causeways; and the years of some 25 palaces and temples, which their texts call estimates.
+- **The ground under the forest:** Copernicus shows the tops of the trees over the whole picture. `derivations/tikal/relief.py` takes 30 metres off the ridges and 8 off the flat swamps, and the plazas and reservoirs of the centre get their levels by hand. It can be wrong by twenty metres.
+- **A forest that goes and comes back:** `derivations/tikal/trees.py` cuts the forest in patches by distance and year, and lets it grow back between about 870 and 1080.
+- **Known flaws:** the ground does not change with time, so the platforms of the acropolises are there before the city. Terraces, quarries and small temples are missing.
+- **Speed** on an M1 MacBook with 8 GB while the map turns over the ruins, in a large sharp window: 39 frames a second today (24 ms and 8.6 million triangles) and 29 in 820 (34 ms, 9.9 million). It has not been measured on a real phone.
+- **Size:** 6 MB on disk for all dates. Deriving takes about a minute.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

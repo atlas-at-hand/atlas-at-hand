@@ -657,6 +657,15 @@ CC BY 4.0), changed, and the heights of the ground from the same Copernicus
 WorldDEM-30 as at Constantinople, with the same terms. The texts, landmarks and
 outlines in `content/mandalay/` are the atlas's own.
 
+The ruins' places, paths, waters and forest of Tikal (`tikal/` in a release) are
+derived from OpenStreetMap, and its houses of today from Overture Maps (with data
+from OpenStreetMap, Google Open Buildings, CC BY 4.0, and Microsoft ML Buildings),
+and are offered under the Open Database License as well. The years of today's
+houses come from GHS-BUILT-S R2023A (European Commission, Joint Research Centre,
+CC BY 4.0), changed, and the heights of the ground from the same Copernicus
+WorldDEM-30 as at Constantinople, with the same terms. The texts, landmarks and
+outlines in `content/tikal/` are the atlas's own.
+
 The houses, streets, canals and trees of Herat (`herat/` in a release) are
 derived from OpenStreetMap, under the Open Database License, and so are these.
 The heights of the ground come from the same Copernicus WorldDEM-30 as at

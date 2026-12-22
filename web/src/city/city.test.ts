@@ -354,6 +354,43 @@ describe('shapes', () => {
     expect(highest({ kind: 'chinthe', height: 29, gap: 60 }, 'ruin')).toBeLessThan(20);
   });
 
+  it('builds the temples and palaces of Tikal as high as they were, and leaves mounds under the forest', () => {
+    const temple: Shape = { kind: 'peten', width: 34, depth: 30, height: 30.5, tiers: 9, top: 0.44, shrine: 6.5, comb: 10, stair: 9 };
+    expect(highest(temple)).toBeCloseTo(47, 0);
+    expect(highest(temple, 'ruin')).toBeGreaterThan(40);
+    expect(highest(temple, 'ruin')).toBeLessThan(47);
+    // Without a shrine a mound is lower than the pyramid was.
+    const bare: Shape = { kind: 'peten', width: 60, depth: 60, height: 18, radial: true };
+    expect(highest(bare)).toBeCloseTo(18, 0);
+    expect(highest(bare, 'grass')).toBeLessThan(17);
+    expect(highest({ kind: 'vaulted', width: 38, depth: 11, height: 9, storeys: 2, base: 1.5 })).toBeCloseTo(10.5, 0);
+    expect(highest({ kind: 'vaulted', width: 38, depth: 11, height: 9, storeys: 2, base: 1.5 }, 'ruin')).toBeLessThan(10);
+    expect(highest({ kind: 'twins', width: 140, depth: 118, side: 25, height: 11 })).toBeCloseTo(11.6, 0);
+    expect(highest({ kind: 'ballcourt', length: 38, width: 26, height: 4 }, 'grass')).toBeLessThan(3.5);
+    expect(highest({ kind: 'platform', width: 46, depth: 40, height: 2.5 })).toBeCloseTo(2.5, 0);
+    expect(highest({ kind: 'estelas', width: 3, depth: 4, count: 1, spacing: 3, height: 3 })).toBeLessThan(4);
+  });
+
+  it('turns every stair of a temple of Tikal to the outside', () => {
+    const out = new Solids();
+    addLandmark(out, { at: [0, 0, 0], turn: 0, shape: { kind: 'peten', width: 60, depth: 60, height: 18, radial: true, top: 0.4, stair: 14 }, phases: [{ from: 0, to: 1, look: 'whole' }] });
+    const view = new DataView(out.done());
+    const corner = (i: number) => [0, 4, 8].map((at) => view.getFloat32(i * SOLID_STRIDE + at, true)) as [number, number, number];
+    let slopes = 0;
+    for (let i = 0; i + 2 < out.count; i += 3) {
+      const [a, b, c] = [corner(i), corner(i + 1), corner(i + 2)];
+      const [u, v] = [b.map((n, k) => n - a[k]!), c.map((n, k) => n - a[k]!)] as [number[], number[]];
+      const up = u[0]! * v[1]! - u[1]! * v[0]!;
+      const size = Math.hypot(u[1]! * v[2]! - u[2]! * v[1]!, u[2]! * v[0]! - u[0]! * v[2]!, up);
+      // Sloping faces look up, never down into the pyramid.
+      if (size > 1 && Math.abs(up) / size > 0.05) {
+        slopes += 1;
+        expect(up).toBeGreaterThan(0);
+      }
+    }
+    expect(slopes).toBeGreaterThan(8);
+  });
+
   it('raises the arches of Trường Tiền over its road, and lays a fallen span in the river', () => {
     const bridge: Shape = { kind: 'bowstring', length: 402, spans: 6, width: 6.2, deck: 7, height: 13.5 };
     expect(highest(bridge)).toBeGreaterThan(13);
