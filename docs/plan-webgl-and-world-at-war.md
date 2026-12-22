@@ -1199,7 +1199,7 @@ The Maya city of Lakamha' at the foot of the mountains of Chiapas, from the firs
 - **The ground under the forest:** `derivations/palenque/relief.py` takes 14 metres off Copernicus's model inside the national park. The step at the park's edge (11 metres in the middle, 4 to 16 for half of it) and two aqueducts with surveyed heights (12 and 18 metres) support that number.
 - **Shared code:** a line of the ground can have the surface `water`, which draws small streams. Havana's Zanja Real already had it and was drawn brown before. A city's ground can set `closedWoods`, with which the forest covers up to all of the land instead of half of it at most. Only Palenque does.
 - **Known flaws:** the ground is the same in every year, so terraces and platforms are there before the city. Terraces outside three groups, quarries and caves are missing.
-- **Speed** SPEED
+- **Speed** on an M1 MacBook with 8 GB while the map turns over the ruins, in a large sharp window, with other cities being built beside it: 33 frames a second today (29 ms and 8.0 million triangles) and 26 in 780 (36 ms, 8.5 million). It has not been measured on a real phone.
 - **Size:** 7 MB on disk for all dates. Deriving takes about a minute.
 
 ## Not decided here
