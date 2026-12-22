@@ -627,7 +627,7 @@ def landmarks(entries: list[dict], features: list[Feature], ground) -> tuple[lis
             "lat": round(float(lat), 6), "lon": round(float(lon), 6), "turn": turn, "rank": entry["rank"],
             "top": round(max(top(whole), roof_top(whole, outline)), 1),
             "shape": whole, "phases": phases, "built": entry["built"], "text": entry["text"],
-            "sources": [wiki(entry["wiki"])], "evidence": entry["evidence"],
+            "sources": [wiki(title) for title in (entry["wiki"], *entry.get("also", []))], "evidence": entry["evidence"],
         }
         if "earlier" in entry:
             name, until = entry["earlier"]
