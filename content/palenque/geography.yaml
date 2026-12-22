@@ -1,0 +1,189 @@
+# The land of Palenque by hand (pipeline/src/atlas/derivations/palenque). Places are latitude and longitude. Streams, plazas and
+# the reach of the house groups follow the words of the Palenque Mapping Project (Barnhart 2001; French 2002) and the shape of the ground, not
+# their map, which is not free to copy. They can be wrong by a hundred metres in the west and the east, and by less near the Palace.
+
+# The height of the Great Plaza above the sea in the model of heights, and levels built into the ground against it, in metres (palenque/relief.py).
+# Later ones lie over earlier ones. Only the order is known: the north plaza lies lower than the Great Plaza, and the Cross Group higher.
+zero: 144
+levels:
+  - {name: Great Plaza, height: 0, area: [[17.48400, -92.04722], [17.48381, -92.04664], [17.48460, -92.04636], [17.48479, -92.04694]]}
+  - {name: Palace, height: 0, area: [[17.48376, -92.04668], [17.48352, -92.04598], [17.48440, -92.04566], [17.48464, -92.04636]]}
+  - {name: South court of the Palace, height: 0, area: [[17.48361, -92.04673], [17.48343, -92.04620], [17.48359, -92.04615], [17.48377, -92.04668]]}
+  - {name: Front of the Temple of the Inscriptions, height: 0, area: [[17.48350, -92.04729], [17.48322, -92.04683], [17.48364, -92.04655], [17.48392, -92.04701]]}
+  - {name: North plaza, height: -2, area: [[17.48474, -92.04643], [17.48441, -92.04543], [17.48504, -92.04521], [17.48537, -92.04621]]}
+  - {name: Ball court, height: -2, area: [[17.48480, -92.04547], [17.48473, -92.04516], [17.48510, -92.04507], [17.48517, -92.04538]]}
+  - {name: North Group, height: -3, area: [[17.48556, -92.04554], [17.48538, -92.04485], [17.48576, -92.04474], [17.48594, -92.04543]]}
+  - {name: Temple of the Count, height: -2, area: [[17.48546, -92.04578], [17.48540, -92.04555], [17.48570, -92.04546], [17.48576, -92.04569]]}
+  - {name: Court of the Cross Group, height: 13, area: [[17.48283, -92.04582], [17.48263, -92.04550], [17.48293, -92.04530], [17.48313, -92.04562]]}
+  - {name: Temple of the Sun, height: 13, area: [[17.48283, -92.04607], [17.48269, -92.04587], [17.48289, -92.04571], [17.48303, -92.04591]]}
+  - {name: Temple of the Cross, height: 13, area: [[17.48281, -92.04553], [17.48260, -92.04518], [17.48297, -92.04495], [17.48318, -92.04530]]}
+  - {name: Temple of the Foliated Cross, height: 15, area: [[17.48228, -92.04536], [17.48214, -92.04512], [17.48240, -92.04496], [17.48254, -92.04520]]}
+
+# Water by years (angkor/waters.py). The rivers of the plain and the Chacamax are OpenStreetMap's. The streams of the ruins are too narrow for it
+# and are drawn below, with the streets.
+waters:
+  river: 226 BCE
+  ponds: 1970
+  others: 1985
+  entries: []
+
+# Floors of white stucco, each a rectangle, drawn as low platforms. Their edges and years are estimates.
+plazas:
+  - {name: Great Plaza, from: 431, to: 900, area: [[17.48405, -92.04718], [17.48387, -92.04663], [17.48459, -92.04638], [17.48477, -92.04693]]}
+  - {name: North plaza, from: 500, to: 900, area: [[17.48476, -92.04640], [17.48446, -92.04547], [17.48494, -92.04530], [17.48524, -92.04623]]}
+  - {name: Court of the Cross Group, from: 692, to: 900, area: [[17.48276, -92.04577], [17.48262, -92.04553], [17.48288, -92.04535], [17.48302, -92.04559]]}
+  - {name: Picota Plaza, from: 300, to: 900, area: [[17.48458, -92.05765], [17.48428, -92.05680], [17.48466, -92.05665], [17.48496, -92.05750]]}
+  - {name: Plaza of Group C, from: 750, to: 900, area: [[17.48525, -92.04178], [17.48515, -92.04148], [17.48545, -92.04138], [17.48555, -92.04168]]}
+  - {name: Plaza of the Otulum Group, from: 690, to: 900, area: [[17.48417, -92.04428], [17.48404, -92.04389], [17.48439, -92.04376], [17.48452, -92.04415]]}
+  - {name: "Plaza of the Ach' Group", from: 720, to: 900, area: [[17.48700, -92.03875], [17.48711, -92.03814], [17.48770, -92.03825], [17.48759, -92.03886]]}
+  - {name: Plaza of the Encantado Group, from: 650, to: 900, area: [[17.48467, -92.05078], [17.48452, -92.05033], [17.48483, -92.05022], [17.48498, -92.05067]]}
+
+# What share of a group's houses people lived in by year. The oldest pots lie in the west, and most houses in the east are of the city's last
+# hundred years (Barnhart 2001; Lopez Bravo and others). After about 810 the last people lived on some 11 hectares. The numbers are estimates.
+ages:
+  west: [["240 BCE", 0.0], ["228 BCE", 0.05], [1, 0.07], [150, 0.1], [350, 0.25], [500, 0.45], [600, 0.6], [683, 0.85], [750, 1.0], [800, 0.9], [840, 0.35], [870, 0.1], [900, 0.03], [960, 0.0]]
+  centre: [["240 BCE", 0.0], ["228 BCE", 0.03], [150, 0.06], [350, 0.15], [500, 0.4], [600, 0.55], [683, 0.85], [750, 1.0], [800, 0.95], [840, 0.45], [870, 0.18], [900, 0.1], [980, 0.03], [1020, 0.0]]
+  east: [[380, 0.0], [500, 0.08], [600, 0.15], [683, 0.45], [750, 0.9], [780, 1.0], [810, 0.95], [840, 0.5], [870, 0.2], [900, 0.08], [980, 0.0]]
+
+# The groups between the streams (palenque/fabric.py): the middle, how far they reach in metres, and how many buildings the survey counted. Where
+# it gives no number of its own (E, H, Galindo, Ch'ul Na, Zutz', Xaman, Ach', B with the Bats, the South Acropolis) it is an estimate
+# that brings the whole near its 1,481. The temples, drawn as landmarks, count too, so the groups in the middle have fewer.
+settled:
+  - {name: "Encantado", at: [17.4838, -92.0506], reach: 125, houses: 80, age: west, stone: 0.12}
+  - {name: "Group A", at: [17.4869, -92.0448], reach: 120, houses: 48, age: centre, stone: 0.2}
+  - {name: "Group J and IV", at: [17.486, -92.0474], reach: 115, houses: 60, age: centre, stone: 0.25}
+  - {name: "Group J West", at: [17.4864, -92.0492], reach: 100, houses: 41, age: centre, stone: 0.12}
+  - {name: "Motiepa East", at: [17.4876, -92.0499], reach: 55, houses: 12, age: centre, stone: 0.05}
+  - {name: "Motiepa", at: [17.4875, -92.0518], reach: 115, houses: 44, age: west, stone: 0.08}
+  - {name: "Moises' Retreat", at: [17.4868, -92.0531], reach: 95, houses: 56, age: west, stone: 0.12}
+  - {name: "Group G", at: [17.4861, -92.052], reach: 70, houses: 20, age: west, stone: 0.1}
+  - {name: "Group E", at: [17.4857, -92.0501], reach: 75, houses: 26, age: centre, stone: 0.15}
+  - {name: "Xinil Pa'", at: [17.4846, -92.0525], reach: 110, houses: 74, age: west, stone: 0.12}
+  - {name: "Piedras Bolas", at: [17.485, -92.0544], reach: 105, houses: 64, age: west, stone: 0.12}
+  - {name: "Olvidado", at: [17.4848, -92.0551], reach: 60, houses: 8, age: west, stone: 0.1}
+  - {name: "Picota", at: [17.4852, -92.057], reach: 130, houses: 84, age: west, stone: 0.15}
+  - {name: "Lemon", at: [17.4863, -92.0555], reach: 115, houses: 81, age: west, stone: 0.06}
+  - {name: "Nauyaka", at: [17.4875, -92.0561], reach: 115, houses: 74, age: west, stone: 0.06}
+  - {name: "Escondido", at: [17.487, -92.059], reach: 125, houses: 60, age: west, stone: 0.06}
+  - {name: "Yax", at: [17.4835, -92.0585], reach: 110, houses: 35, age: west, stone: 0.08}
+  - {name: "Leon", at: [17.4889, -92.0546], reach: 85, houses: 20, age: west, stone: 0.03}
+  - {name: "Cascade", at: [17.4849, -92.0432], reach: 55, houses: 17, age: east, stone: 0.1}
+  - {name: "Otulum", at: [17.4839, -92.0438], reach: 115, houses: 74, age: east, stone: 0.2}
+  - {name: "Tok", at: [17.4815, -92.0452], reach: 45, houses: 9, age: east, stone: 0.05}
+  - {name: "Group B and the Bats", at: [17.4861, -92.0427], reach: 85, houses: 38, age: east, stone: 0.3}
+  - {name: "Group C", at: [17.485, -92.0416], reach: 105, houses: 60, age: east, stone: 0.25}
+  - {name: "Ch'ul Na", at: [17.4837, -92.0407], reach: 85, houses: 28, age: east, stone: 0.1}
+  - {name: "Zutz'", at: [17.4863, -92.0412], reach: 100, houses: 75, age: east, stone: 0.12}
+  - {name: "Xaman", at: [17.4877, -92.0402], reach: 80, houses: 30, age: east, stone: 0.05}
+  - {name: "Lik'in", at: [17.4856, -92.0397], reach: 95, houses: 41, age: east, stone: 0.08}
+  - {name: "Ach'", at: [17.4872, -92.0383], reach: 95, houses: 40, age: east, stone: 0.1}
+  - {name: "Group H", at: [17.4825, -92.0492], reach: 75, houses: 22, age: centre, stone: 0.12}
+  - {name: "Below Temple XXIV", at: [17.4829, -92.0478], reach: 55, houses: 12, age: centre, stone: 0.15}
+  - {name: "South Acropolis", at: [17.4817, -92.0466], reach: 70, houses: 20, age: centre, stone: 0.2}
+  - {name: "Galindo", at: [17.4866, -92.0461], reach: 60, houses: 28, age: centre, stone: 0.1}
+
+# Thin settlement around: courts in each square kilometre between two distances from the Palace, by year. For the hills around the city the
+# survey expected 10 to 20 buildings a square kilometre. The hamlets after the city and the farms of the 18th to 20th centuries are guesses.
+rural:
+  - {name: Around the city, at: [17.48408, -92.04617], from: 1500, until: 3800, groups: 5, levels: [["240 BCE", 0.0], ["228 BCE", 0.08], [250, 0.2], [600, 0.5], [750, 1.0], [810, 0.9], [860, 0.25], [920, 0.05], [1000, 0.0]]}
+  - {name: Plain and hills, at: [17.48408, -92.04617], from: 3800, until: 17000, groups: 1.6, levels: [["240 BCE", 0.0], ["228 BCE", 0.1], [250, 0.2], [600, 0.5], [750, 1.0], [810, 0.9], [870, 0.25], [950, 0.08], [1050, 0.0]]}
+  - {name: Hamlets of the Chol, at: [17.48408, -92.04617], from: 2500, until: 17000, groups: 0.16, levels: [[1000, 0.0], [1150, 0.5], [1500, 1.0], [1545, 0.8], [1567, 0.5], [1600, 0.15], [1700, 0.1], [1800, 0.0]]}
+  - {name: Farms, at: [17.50914, -91.98006], from: 900, until: 15000, groups: 0.3, levels: [[1600, 0.0], [1750, 0.1], [1850, 0.2], [1900, 0.45], [1940, 0.9], [1960, 1.0], [1985, 0.6], [2010, 0.0]]}
+
+# The share of the forest that was cut by year, at distances from the Palace, and the years between which it came back
+# (tikal/trees.py). The numbers are estimates. Trees stayed on the steep slopes.
+clearing:
+  years: ["150 BCE", 250, 431, 600, 683, 750, 810]
+  shares:
+    - {at: 0, cut: [0.06, 0.2, 0.45, 0.65, 0.82, 0.88, 0.9]}
+    - {at: 1200, cut: [0.04, 0.12, 0.28, 0.45, 0.62, 0.72, 0.76]}
+    - {at: 3000, cut: [0.01, 0.06, 0.12, 0.24, 0.38, 0.5, 0.54]}
+    - {at: 7000, cut: [0.0, 0.02, 0.05, 0.1, 0.18, 0.27, 0.3]}
+    - {at: 14000, cut: [0.0, 0.01, 0.02, 0.05, 0.1, 0.16, 0.18]}
+  back: [860, 940, 1040]
+
+# Ground cleared again for diggers and visitors, from a year on. With `to` it closes again.
+open:
+  - {name: Great Plaza and Palace, from: 1900, area: [[17.48470, -92.04760], [17.48530, -92.04665], [17.48575, -92.04635], [17.48598, -92.04545], [17.48585, -92.04478], [17.48515, -92.04488], [17.48465, -92.04518], [17.48400, -92.04558], [17.48345, -92.04598], [17.48330, -92.04668], [17.48345, -92.04712], [17.48385, -92.04795], [17.48425, -92.04800]]}
+  - {name: Group of the Cross, from: 1940, area: [[17.48335, -92.04600], [17.48345, -92.04540], [17.48310, -92.04488], [17.48215, -92.04490], [17.48200, -92.04540], [17.48250, -92.04600]]}
+  - {name: South Acropolis, from: 1993, area: [[17.48235, -92.04650], [17.48235, -92.04585], [17.48170, -92.04540], [17.48110, -92.04590], [17.48115, -92.04640]]}
+  - {name: Groups B and of the Bats, from: 1990, area: [[17.48590, -92.04300], [17.48590, -92.04250], [17.48548, -92.04250], [17.48545, -92.04300]]}
+  - {name: Group C, from: 1993, area: [[17.48560, -92.04215], [17.48560, -92.04135], [17.48510, -92.04135], [17.48510, -92.04215]]}
+  - {name: Car park and entrance, from: 1960, area: [[17.48530, -92.04925], [17.48520, -92.04840], [17.48495, -92.04795], [17.48470, -92.04800], [17.48480, -92.04920]]}
+  - {name: Museum, from: 1992, area: [[17.48885, -92.04230], [17.48885, -92.04070], [17.48805, -92.04070], [17.48800, -92.04230]]}
+  # Around the oldest platform, while the forest still stood close.
+  - {name: Around Temple XX, from: 240, to: 900, area: [[17.48215, -92.04680], [17.48215, -92.04590], [17.48135, -92.04590], [17.48135, -92.04680]]}
+
+# The town of 1567 and after, until today's outlines take over (city/quarters.py). How large it was in any year before the 20th century is not known here.
+towns:
+  - {name: Santo Domingo de Palenque, middle: [17.50914, -91.98006], area: [[17.50893, -91.97920], [17.51003, -91.97941], [17.51037, -91.98050], [17.51068, -91.98158], [17.50997, -91.98248], [17.50893, -91.98259], [17.50781, -91.98260], [17.50737, -91.98152], [17.50738, -91.98047], [17.50780, -91.97938]], lot: 700, slack: 2, levels: [[1564, 0.0], [1567, 0.35], [1700, 0.4], [1813, 0.6], [1900, 0.8], [1950, 1.0], [1985, 0.6], [2010, 0.0]]}
+  - {name: Streets of the 19th century, middle: [17.50914, -91.98006], area: [[17.50893, -91.97741], [17.51113, -91.97784], [17.51181, -91.98002], [17.51242, -91.98217], [17.51100, -91.98396], [17.50893, -91.98419], [17.50668, -91.98421], [17.50581, -91.98205], [17.50583, -91.97994], [17.50668, -91.97776]], lot: 800, levels: [[1780, 0.0], [1813, 0.08], [1880, 0.2], [1920, 0.35], [1950, 0.8], [1985, 0.6], [2010, 0.0]]}
+  - {name: The town by 1970, middle: [17.50914, -91.98006], area: [[17.50893, -91.97383], [17.51333, -91.97468], [17.51468, -91.97904], [17.51592, -91.98335], [17.51308, -91.98693], [17.50893, -91.98739], [17.50444, -91.98744], [17.50270, -91.98310], [17.50274, -91.97889], [17.50443, -91.97453]], lot: 800, levels: [[1920, 0.0], [1950, 0.2], [1972, 0.75], [1990, 0.6], [2010, 0.0]]}
+
+# How far the town reached by a year, for the years of today's houses (palenque/modern.py). After 1975 satellites say it. The outlines are estimates.
+later:
+  - {year: 1950, areas: [[[17.50893, -91.97741], [17.51113, -91.97784], [17.51181, -91.98002], [17.51242, -91.98217], [17.51100, -91.98396], [17.50893, -91.98419], [17.50668, -91.98421], [17.50581, -91.98205], [17.50583, -91.97994], [17.50668, -91.97776]]]}
+  - {year: 1972, areas: [[[17.50893, -91.97383], [17.51333, -91.97468], [17.51468, -91.97904], [17.51592, -91.98335], [17.51308, -91.98693], [17.50893, -91.98739], [17.50444, -91.98744], [17.50270, -91.98310], [17.50274, -91.97889], [17.50443, -91.97453]]]}
+
+walls: []
+bridges: []
+bridge_years: {}
+aqueducts: []
+causeways: []
+
+# The streams of the shelf (surface water, a few metres wide), and ways. The Otulum's course is OpenStreetMap's, the others are drawn from descriptions.
+# No paved way of the ancient city is known, so its paths are estimates that join the groups. The trails of later times are estimates too.
+streets:
+  - {name: "Otulum", from: 226 BCE, to: now, width: 4, surface: water, points: [[17.48050, -92.04630], [17.48150, -92.04655], [17.48265, -92.04655], [17.48290, -92.04640], [17.48350, -92.04607], [17.48400, -92.04570], [17.48455, -92.04535], [17.48490, -92.04470], [17.48503, -92.04432], [17.48515, -92.04370], [17.48560, -92.04322], [17.48620, -92.04305], [17.48700, -92.04305], [17.48754, -92.04306], [17.48827, -92.04288], [17.48895, -92.04240]]}
+  - {name: "Otulum to the Michol", from: 226 BCE, to: now, width: 5, surface: water, points: [[17.48895, -92.04240], [17.49230, -92.04330], [17.49640, -92.04610], [17.49980, -92.04960], [17.50239, -92.05161]]}
+  - {name: "Motiepa", from: 226 BCE, to: now, width: 4, surface: water, points: [[17.48150, -92.05080], [17.48300, -92.05060], [17.48500, -92.05080], [17.48640, -92.05130], [17.48730, -92.05070], [17.48800, -92.04920], [17.49100, -92.04800], [17.49640, -92.04610]]}
+  - {name: "Piedras Bolas", from: 226 BCE, to: now, width: 3.5, surface: water, points: [[17.48380, -92.05370], [17.48520, -92.05350], [17.48660, -92.05370], [17.48850, -92.05400], [17.49250, -92.05350], [17.49850, -92.05220], [17.50239, -92.05161]]}
+  - {name: "Picota", from: 226 BCE, to: now, width: 3.5, surface: water, points: [[17.48420, -92.05730], [17.48520, -92.05700], [17.48600, -92.05600], [17.48660, -92.05480], [17.48730, -92.05400], [17.48850, -92.05400]]}
+  - {name: "Diablo", from: 226 BCE, to: now, width: 3.5, surface: water, points: [[17.48360, -92.06000], [17.48600, -92.06040], [17.48850, -92.06070], [17.49350, -92.06000], [17.50000, -92.05650], [17.50239, -92.05161]]}
+  - {name: "Murciélagos", from: 226 BCE, to: now, width: 4, surface: water, points: [[17.48220, -92.04240], [17.48450, -92.04220], [17.48600, -92.04200], [17.48780, -92.04170], [17.48895, -92.04240]]}
+  - {name: "Balunté", from: 226 BCE, to: now, width: 3.5, surface: water, points: [[17.48300, -92.04050], [17.48500, -92.04030], [17.48750, -92.04000], [17.48930, -92.04020], [17.49230, -92.04330]]}
+  - {name: "Ach'", from: 226 BCE, to: now, width: 3, surface: water, points: [[17.48450, -92.03900], [17.48700, -92.03870], [17.48850, -92.03850], [17.49000, -92.03920], [17.48930, -92.04020]]}
+  - {name: "Path along the shelf to the west", from: 300, to: 900, width: 4, surface: earth, points: [[17.48500, -92.05720], [17.48530, -92.05620], [17.48570, -92.05470], [17.48610, -92.05300], [17.48590, -92.05170], [17.48550, -92.05050], [17.48530, -92.04920], [17.48500, -92.04820], [17.48470, -92.04740]]}
+  - {name: "Path to the east", from: 500, to: 900, width: 4, surface: earth, points: [[17.48520, -92.04520], [17.48503, -92.04432], [17.48520, -92.04340], [17.48545, -92.04285], [17.48530, -92.04222], [17.48530, -92.04150], [17.48550, -92.04000], [17.48640, -92.03900], [17.48690, -92.03840]]}
+  - {name: "Path down to the plain", from: 431, to: 900, width: 4, surface: earth, points: [[17.48575, -92.04470], [17.48650, -92.04440], [17.48760, -92.04400], [17.48900, -92.04380], [17.49300, -92.04420], [17.49900, -92.04600], [17.50600, -92.04900]]}
+  - {name: "Path to the Cross Group and the south", from: 500, to: 900, width: 3.5, surface: earth, points: [[17.48400, -92.04550], [17.48330, -92.04590], [17.48280, -92.04560], [17.48215, -92.04585], [17.48150, -92.04605]]}
+  - {name: "Path of the western slope", from: 500, to: 900, width: 3.5, surface: earth, points: [[17.48590, -92.05290], [17.48680, -92.05250], [17.48780, -92.05200], [17.48900, -92.05150], [17.49300, -92.05000], [17.49900, -92.04600]]}
+  - {name: "Trail from the town to the ruins", from: 1740, to: 1955, width: 3, surface: earth, points: [[17.50880, -91.98240], [17.50560, -91.99180], [17.50170, -92.00650], [17.49330, -92.01970], [17.49130, -92.02800], [17.48860, -92.03900], [17.48757, -92.04330], [17.48640, -92.04390], [17.48570, -92.04450], [17.48480, -92.04560]]}
+  - {name: "Old airfield", from: 1931, to: 2014, width: 26, surface: earth, points: [[17.52850, -91.97980], [17.53830, -91.97930]]}
+  - {name: "Runway of the airport", from: 2014, to: now, width: 45, surface: asphalt, points: [[17.53594, -92.02695], [17.53010, -92.00421]]}
+
+quarters:
+  - {name: "Great Plaza", at: [17.48432, -92.04678], kind: quarter, from: 431, to: now}
+  - {name: "Group of the Cross", at: [17.48270, -92.04556], kind: quarter, from: 692, to: now}
+  - {name: "North Group", at: [17.48590, -92.04512], kind: quarter, from: 500, to: now}
+  - {name: "South Acropolis", at: [17.48175, -92.04600], kind: quarter, from: 400, to: now}
+  - {name: "Picota", at: [17.48505, -92.05740], kind: quarter, from: 200, to: now}
+  - {name: "Escondido", at: [17.48640, -92.05900], kind: quarter, from: 600, to: now}
+  - {name: "Nauyaka", at: [17.48770, -92.05600], kind: quarter, from: 500, to: now}
+  - {name: "Lemon Group", at: [17.48650, -92.05560], kind: quarter, from: 500, to: now}
+  - {name: "Piedras Bolas", at: [17.48490, -92.05400], kind: quarter, from: 500, to: now}
+  - {name: "Xinil Pa'", at: [17.48440, -92.05240], kind: quarter, from: 600, to: now}
+  - {name: "Moisés' Retreat", at: [17.48670, -92.05310], kind: quarter, from: 600, to: now}
+  - {name: "Motiepa", at: [17.48780, -92.05180], kind: quarter, from: 400, to: now}
+  - {name: "Encantado", at: [17.48350, -92.05080], kind: quarter, from: 600, to: now}
+  - {name: "Group J", at: [17.48620, -92.04740], kind: quarter, from: 500, to: now}
+  - {name: "Group H", at: [17.48230, -92.04900], kind: quarter, from: 650, to: now}
+  - {name: "Otulum Group", at: [17.48380, -92.04370], kind: quarter, from: 650, to: now}
+  - {name: "Group B", at: [17.48566, -92.04272], kind: quarter, from: 750, to: now}
+  - {name: "Group C", at: [17.48500, -92.04160], kind: quarter, from: 700, to: now}
+  - {name: "Zutz' Group", at: [17.48640, -92.04110], kind: quarter, from: 700, to: now}
+  - {name: "Ch'ul Na", at: [17.48350, -92.04070], kind: quarter, from: 700, to: now}
+  - {name: "Lik'in", at: [17.48560, -92.03960], kind: quarter, from: 700, to: now}
+  - {name: "Ach' Group", at: [17.48750, -92.03830], kind: quarter, from: 700, to: now}
+  - {name: "Yax", at: [17.48330, -92.05870], kind: quarter, from: 600, to: now}
+  - {name: "Santo Domingo de Palenque", at: [17.50820, -91.98200], kind: quarter, from: 1567, to: now}
+  - {name: "Pakal-Ná", at: [17.54150, -91.98600], kind: quarter, from: 1950, to: now}
+  - {name: "El Panchán", at: [17.49100, -92.02550], kind: quarter, from: 1985, to: now}
+  - {name: Otulum, at: [17.48690, -92.04306], kind: water, from: 226 BCE, to: now}
+  - {name: Motiepa, at: [17.48640, -92.05130], kind: water, from: 226 BCE, to: now}
+  - {name: Murciélagos, at: [17.48450, -92.04220], kind: water, from: 226 BCE, to: now}
+  - {name: Balunté, at: [17.48650, -92.04015], kind: water, from: 226 BCE, to: now}
+  - {name: Diablo, at: [17.48720, -92.06050], kind: water, from: 226 BCE, to: now}
+  - {name: Michol, at: [17.51500, -92.07500], kind: water, from: 226 BCE, to: now}
+  - {name: Chacamax, at: [17.48377, -91.97352], kind: water, from: 226 BCE, to: now}
+  - {name: Misol-Ha, at: [17.39096, -91.99882], kind: water, from: 226 BCE, to: now}

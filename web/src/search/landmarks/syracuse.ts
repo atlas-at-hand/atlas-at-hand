@@ -1,0 +1,15 @@
+// Names readers may look for that differ from the ones shown, for Syracuse (search.ts).
+
+export default {
+  'Village of Stentinello': 'Stentinello Neolithic', 'Village of Thapsos': 'Thapsos Tapso Magnisi', 'Temple of Apollo': 'Tempio di Apollo Apollonion', 'Cathedral of Syracuse': 'Duomo Cattedrale Santa Maria delle Colonne Temple of Athena Athenaion Tempio di Atena',
+  'Ionic Temple': 'Artemision Tempio Ionico Temple of Artemis', 'Temple of Olympian Zeus': 'Olympieion Tempio di Zeus Giove Olimpico Due colonne', 'Sanctuary of Demeter and Kore': 'Persephone', 'Roman Gymnasium': 'Ginnasio Romano',
+  'Greek Theatre': 'Teatro Greco', 'Altar of Hieron': 'Ara di Ierone', 'Cave of the Nymphaeum': 'Grotta del Ninfeo', 'Street of the Tombs': 'Via dei Sepolcri', 'Roman Amphitheatre': 'Anfiteatro Romano', 'Arch of Augustus': 'Arco Augusteo',
+  'Ear of Dionysius': 'Orecchio di Dionisio cave', 'Latomia del Paradiso': 'quarry prisoners Neapolis', 'Latomia dei Cappuccini': 'quarry Capuchins prisoners', 'Quarry of the Philosopher': 'Latomia del Filosofo Philoxenus', 'Necropolis of the Grotticelle': 'Tomb of Archimedes Tomba di Archimede',
+  'Euryalus Fortress': 'Castello Eurialo Eurialo Euryalos', 'City Gate of Dionysius': 'Porta Urbica', 'Fleet of the Athenians': 'Sicilian Expedition Great Harbour battle', 'Machines of Archimedes': 'Claw of Archimedes Artiglio burning mirrors heat ray',
+  'The Syracusia': 'Siracusia ship of Hieron', 'Fountain of Arethusa': 'Fonte Aretusa papyrus', 'Agora of Achradina': 'Foro Siracusano Forum', 'San Giovanni alle Catacombe': 'Saint Marcian San Marciano crypt', 'Catacombs of San Giovanni': 'Catacombe',
+  'Baths of Daphne': 'Terme di Dafne', 'Jewish Bath': 'Miqwe Mikveh Bagno ebraico Giudecca', 'Castello Maniace': 'Maniakes Frederick II castle', 'Castello Marieth': 'Marchetti', 'Santa Lucia al Sepolcro': 'Caravaggio Saint Lucy basilica', 'Tomb of Saint Lucy': 'Sepolcro di Santa Lucia',
+  'Palazzo Mergulese-Montalto': 'Palazzo Montalto', 'Porta Ligny': 'Porta Ligne', 'Piazza Duomo': 'cathedral square', 'Palazzo Vermexio': 'Palazzo del Senato town hall Municipio', 'Archbishop\'s Palace': 'Palazzo Arcivescovile', 'Palazzo Beneventano del Bosco': 'Beneventano',
+  'Santa Lucia alla Badia': 'Burial of Saint Lucy Caravaggio', 'Church of the Jesuits': 'Collegio dei Gesuiti', 'Tuna Station of Santa Panagia': 'Tonnara', 'Bourbon Prison': 'Carcere borbonico', 'Siracusa Station': 'Stazione railway', 'Old Archaeological Museum': 'Soprintendenza',
+  'Fountain of Diana': 'Fontana di Diana Piazza Archimede Artemis', 'Antico Mercato': 'Old Market', 'Seaplane Base': 'Idroscalo', 'Monument to the Fallen in Africa': 'Monumento ai Caduti d’Africa', 'Madonna delle Lacrime': 'Santuario Our Lady of Tears weeping Madonna', 'Paolo Orsi Museum': 'Museo Archeologico Regionale Paolo Orsi Landolina Venus',
+  'Archimede Solar Plant': 'ENEL Priolo', 'Spring of the Ciane': 'Fonte Ciane Cyane papyrus', 'Ponte Grande': 'Operation Ladbroke Anapo bridge gliders', 'Forts of Plemmyrion': 'Plemmirio', 'Tower of Magnisi': 'Torre Magnisi Martello',
+} satisfies Record<string, string>;

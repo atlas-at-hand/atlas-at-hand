@@ -7,6 +7,8 @@ stretch. The houses on a freeway's ground end a little before it opened.
 
 from __future__ import annotations
 
+from collections.abc import Callable
+
 import numpy as np
 import shapely
 from shapely.geometry.base import BaseGeometry
@@ -60,8 +62,9 @@ def year(tags: dict[str, str], at: shapely.Point) -> int | None:
     return 1960
 
 
-def freeways(features: list[Feature]) -> tuple[list[dict], list[tuple[BaseGeometry, int, int]]]:
-    """The freeways for the index, and the ground each cleared with the years in which the houses there ended."""
+def freeways(features: list[Feature], year: Callable[[dict[str, str], shapely.Point], int | None] = year) -> tuple[list[dict], list[tuple[BaseGeometry, int, int]]]:
+    """The freeways for the index, and the ground each cleared with the years in which the houses there ended. Another city
+    gives its own rule for the `year` a carriageway opened."""
     window = shapely.box(-place.HALF, -place.HALF, place.HALF, place.HALF)
     groups: dict[int, list] = {}
     ramps: list = []

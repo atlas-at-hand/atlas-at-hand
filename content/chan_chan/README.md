@@ -1,0 +1,11 @@
+# Chan Chan and Trujillo
+
+The capital of the kingdom of Chimor, the Moche temples before it and the Spanish city of Trujillo beside it: `uv run atlas derive chan_chan`, after fetching `openstreetmap-peru-2026`, `overture-chan-chan-2026`, `copernicus-dem-glo-30`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`. The middle lies south-east of the palaces of Chan Chan, so that they and old Trujillo stand on the finer inner ground, and the 13 km around it reach the Huaca del Sol, the Huaca de la Luna, Huanchaco, Laredo and the port of Salaverry.
+
+`geography.yaml` has the course that the Moche may have had before treasure hunters turned it (`courses`), the quarters of the Spanish city (`towns`), the crowded quarters and the lords' houses of the older cities (`barrios`), the villages, farms, sunken fields (`sunken`), squares, gardens, the oval wall of 1687 to 1690 and older walls, the old roads and lanes, the canals and the watered valley. `ruins` marks where only OpenStreetMap's houses are taken today, because the programs that find houses in pictures take ruined walls for houses. The valley is a desert with fields only where canals reach, so its ground sets `dry: 1`.
+
+In `derivations/chan_chan/`, `water.py` makes the sea, the river and its older bed, and takes the watered valley from Lima's; `fabric.py` the houses before ours (rooms of cane wall to wall, walled houses of adobe, farms, and Trujillo's houses with courts); and `modern.py` today's, from Overture's outlines with years from GHSL. The rest comes from `derivations/city/`.
+
+`web/src/city/chimu.ts` draws the palaces (`ciudadela`), the stepped platforms (`huaca`) and the reed boats (`caballitos`). A palace is laid out by rule after the plan that most of them share: a gate in the north, a great court with its bench and ramp, rooms shaped like a U and rows of stores in the middle, and a burial platform and a well where the yaml puts them.
+
+**The order and years of the palaces are debated.** The atlas follows the older reckoning, from Chayhuac about 900 to Rivero after 1400. A study of 2025 (Arqueológicas, Ministerio de Cultura) finds no town before about 1100 and dates Chayhuac's walls to the 14th century. The texts say so.
