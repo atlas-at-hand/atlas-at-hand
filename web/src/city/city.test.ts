@@ -552,6 +552,22 @@ describe('shapes', () => {
     expect(highest({ kind: 'chaukhandi', side: 60, height: 20, tiers: 3 })).toBeCloseTo(20, 1);
   });
 
+  it('draws a front in storeys, tombs along a way, and a church under six domes', () => {
+    expect(highest({ kind: 'aedicula', width: 21, depth: 6, height: 16, storeys: 2, pairs: 4, podium: 2 })).toBeGreaterThan(14);
+    expect(highest({ kind: 'aedicula', width: 21, depth: 6, height: 16, storeys: 2, pairs: 4, podium: 2 })).toBeLessThan(18);
+    expect(highest({ kind: 'necropolis', length: 200, gap: 20, height: 5, rows: 2 })).toBeLessThan(8);
+    const church: Shape = { kind: 'crossdomes', width: 62, depth: 124, nave: 40, height: 17, dome: 13.5, top: 27, atrium: 34 };
+    expect(highest(church)).toBeCloseTo(27, 0);
+    const left = (look: 'early' | 'ruin' | 'floor') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 30], turn: 90, shape: church, phases: [{ from: 0, to: 1, look }] });
+      return out.heights(0)[1] - 30;
+    };
+    expect(left('early')).toBeLessThan(19);
+    expect(left('ruin')).toBeLessThan(9);
+    expect(left('floor')).toBeLessThan(1);
+  });
+
   it('stands the towers of a turned castle east and north of its place, where the pipeline put them, with square ones along the walls', () => {
     const fort: Shape = { kind: 'fort', wall: 8, towers: [[100, 0, 10, 20], [100, 40, 10, 20], [140, 40, 10, 20]] };
     const corners = (shape: Shape, turn: number) => {

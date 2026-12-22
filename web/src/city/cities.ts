@@ -363,6 +363,11 @@ export const CITIES = [
     home: { lat: 39.9566, lon: 26.2391, height: 900, tilt: 60, heading: -20 },
   },
   {
+    // From over the harbour, up the Arcadiane to the theatre, with the library on the right and Ayasuluk far behind.
+    id: 'ephesus', lat: 37.934, lon: 27.338, reach: 13_000,
+    home: { lat: 37.9402, lon: 27.3415, height: 1_700, tilt: 60, heading: 110 },
+  },
+  {
     // From the south along the Imperial Way, with Xiangguo Si in front, the Dragon Pavilion behind and the Iron Pagoda to the right.
     id: 'kaifeng', lat: 34.8, lon: 114.35, reach: 13_000,
     home: { lat: 34.7745, lon: 114.3440, height: 3_600, tilt: 58, heading: 5 },

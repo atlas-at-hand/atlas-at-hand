@@ -767,6 +767,18 @@ export type Shape =
   | { kind: 'estelas'; width: number; depth: number; count: number; spacing: number; height: number; rows?: number; gap?: number; altars?: boolean }
   /** A low platform with a stair on its front. */
   | { kind: 'platform'; width: number; depth: number; height: number; colour?: 'red' | 'white' | 'stone' }
+  /**
+   * Ephesus (ephesus.ts). A front with columns in `pairs` that carry gables in `storeys`, on steps `podium` high: a library with its `hall` behind,
+   * a fountain with `wings` round a basin of `water`, or a small temple with an `arch` in its gable.
+   */
+  | {
+      kind: 'aedicula'; width: number; depth: number; height: number; storeys?: number; pairs?: number; podium?: number; hall?: boolean; wings?: number;
+      arch?: boolean; water?: boolean;
+    }
+  /** Tombs and sarcophagi in `rows` on both sides of a way or a canal `gap` wide, which runs across the front. */
+  | { kind: 'necropolis'; length: number; gap: number; height: number; rows?: number }
+  /** A church on the plan of a cross under six domes, its transept `width` across and its `nave` narrower, behind a court `atrium` deep. */
+  | { kind: 'crossdomes'; width: number; depth: number; nave: number; height: number; dome: number; top: number; atrium: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';
