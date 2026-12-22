@@ -390,8 +390,20 @@ export function power(out: Solids, { width, depth, height, top, chimneys }: Of<'
 }
 
 /** A great flat dome: a tent that hangs from masts, or one of metal on legs. */
-export function tent(out: Solids, { diameter, height, masts }: Of<'tent'>): void {
+export function tent(out: Solids, { diameter, height, masts, cone }: Of<'tent'>): void {
   const r = diameter / 2;
+  if (cone) {
+    // A little hollow, so that it is steeper towards the top, with a rib on every other side.
+    const [rings, ribs] = [8, 22];
+    const at = (share: number) => Math.max(1.2, r * (1 - share) ** 1.2);
+    for (let k = 0; k < rings; k++) out.round(0, 0, k ? (height * k) / rings : -2, (height * (k + 1)) / rings, at(k / rings), at((k + 1) / rings), { ...S.concrete, colour: [170, 170, 166] }, ribs * 2);
+    for (let i = 0; i < ribs; i++) {
+      const angle = (i / ribs) * 2 * Math.PI;
+      const spot = (share: number): Point => [(at(share) + 0.4) * Math.cos(angle), (at(share) + 0.4) * Math.sin(angle), height * share];
+      for (let k = 0; k < rings; k++) bar(out, spot(k / rings), spot((k + 1) / rings), 1.4, S.concrete);
+    }
+    return;
+  }
   if (!masts) {
     const metal = { ...S.lead, colour: [196, 200, 202] as const };
     const rim = height * 0.46;

@@ -7,6 +7,9 @@ export type Look = 'whole' | 'ruin' | 'early' | 'grass' | 'garden' | 'castle' | 
 /** A side of a building, as its front faces its `turn`. */
 export type Side = 'front' | 'right' | 'back' | 'left';
 
+/** What a building of ancient Egypt was made of. */
+export type EgyptianStone = 'sandstone' | 'limestone' | 'mudbrick' | 'granite' | 'quartzite';
+
 /** In metres to the right of the building's middle and in front of it. */
 export interface Minaret {
   at: [x: number, y: number];
@@ -145,7 +148,8 @@ export type Shape =
   | { kind: 'shed'; width: number; depth: number; height: number; spans: number; face?: 'brick' | 'stone' }
   /** `chimneys` are in metres to the right of its middle and in front of it, and `top` is theirs. */
   | { kind: 'power'; width: number; depth: number; height: number; top: number; chimneys: [number, number][] }
-  | { kind: 'tent'; diameter: number; height: number; masts?: number }
+  /** A round hall under a dome of metal, a cloth hung from `masts`, or a `cone` of concrete ribs from the ground to the top. */
+  | { kind: 'tent'; diameter: number; height: number; masts?: number; cone?: boolean }
   | { kind: 'skylon'; height: number }
   | { kind: 'mast'; diameter: number; height: number }
   | { kind: 'ship'; width: number; depth: number; height: number; masts?: number; war?: boolean }
@@ -649,6 +653,29 @@ export type Shape =
       gate?: boolean; glazed?: 'lions' | 'beasts'; /** Steps of a garden. */ terraces?: number; /** Rebuilt without roofs. */ roofless?: boolean; /** Without battlements, towers and blue brick. */ plain?: boolean;
     }
   /**
+   * Samarra (samarra.ts). A tower that a ramp climbs in rounds (malwiya), on a square foot, with a `ramp` of this length and width up to it.
+   * `broken` has lost a part of its top.
+   */
+  | { kind: 'malwiya'; base: number; podium: number; diameter: number; height: number; turns: number; ramp?: [length: number, width: number]; broken?: boolean }
+  /**
+   * A palace, a mansion or a mosque inside walls `height` high with half-round towers so many metres apart. Places inside it are metres to the right
+   * and ahead of its middle: `blocks` of rooms, `courts` with rooms around them, `domes` with their diameter and top, and a round `pool`. `aisles`
+   * makes it a mosque around a court of this width and depth, so far ahead of the middle. With `piers` rows of arches stand on without their roof.
+   * `wings` are rows of small courts of this width and depth along both sides.
+   */
+  | {
+      kind: 'samarran'; width: number; depth: number; height: number; wall?: number; towers?: number; brick?: boolean; doors?: number;
+      blocks?: [x: number, y: number, width: number, depth: number, height: number][]; courts?: [x: number, y: number, width: number, depth: number][];
+      domes?: [x: number, y: number, diameter: number, top: number][]; pool?: [x: number, y: number, diameter: number]; dry?: boolean;
+      aisles?: [width: number, depth: number, ahead: number]; piers?: number; wings?: [width: number, depth: number];
+    }
+  /** The Public Gate of the caliphs: three deep arched halls, open to the front. */
+  | { kind: 'amma'; width: number; depth: number; height: number; plastered?: boolean }
+  /** A tomb with eight sides and a walk around its room. */
+  | { kind: 'sulaybiyya'; diameter: number; height: number; dome?: { diameter: number; top: number } }
+  /** A round mound with a flat `top`, a ditch `moat` wide around it, and a square `pavilion`. */
+  | { kind: 'viewmound'; diameter: number; height: number; top: number; moat?: number; pavilion?: number }
+  /**
    * Persepolis (persepolis.ts). A columned hall under a flat roof, `width` by `depth` over walls `wall` thick, `height` above its `plinth`, with
    * `columns` in rows across and along, `column` high. `porches` with `rows` of `count` columns stand on its sides, `deep` out of the wall and `wide`
    * along it, between corner towers `towers` metres higher than the roof, and closed `rooms` on others. `stairs` climb the plinth on these sides and
@@ -712,6 +739,272 @@ export type Shape =
   | { kind: 'khuhi'; diameter: number; height: number }
   /** A Buddhist stupa: a plinth `width` by `depth` and `plinth` high, and a dome `diameter` across with a parasol up to `height`. */
   | { kind: 'thul'; width: number; depth: number; plinth: number; diameter: number; height: number }
+  /**
+   * Teotihuacan (teotihuacan.ts). A platform of `tiers` bodies, plain slopes or each with a `tablero`, up to a flat `top` ([width, depth]). `stair` is the width
+   * of its stair, `sides` gives it one on every side, `front` is the platform built against its front ([width, depth, height]), `shrine` the height of the
+   * temple on top, and `heads` rows of stone serpents' heads. An apartment compound with columns and rows of `patios`, as a ruin under sheet roofs with `cover`.
+   * Balloons, each at metres to the right, in front and up, with its width.
+   */
+  | {
+      kind: 'talud'; width: number; depth: number; height: number; tiers?: number; top?: [width: number, depth: number]; tablero?: boolean; stair?: number; sides?: boolean;
+      front?: [width: number, depth: number, height: number]; shrine?: number; colour?: 'red' | 'white'; heads?: 'all' | 'front';
+    }
+  | { kind: 'compound'; width: number; depth: number; height: number; patios: [columns: number, rows: number]; paint?: 'white' | 'red' | 'stone'; cover?: boolean }
+  | { kind: 'balloons'; at: [right: number, ahead: number, up: number, width: number][] }
+  /**
+   * Varanasi (varanasi.ts). A ghat: steps `width` wide that fall `height` over `depth` metres into the river at its front. Its heights
+   * count from the water. Round `platforms` stand out of the steps, with priests' `umbrellas` of straw, and small `shrines` on the landings.
+   */
+  | { kind: 'ghat'; width: number; depth: number; height: number; platforms?: number; umbrellas?: number; shrines?: number; stripes?: true }
+  /**
+   * A palace over the river on a blank wall up to `base`, with floors of windows and balconies up to `height`, round bastions `towers` across
+   * at its front corners and `between` them, kiosks, a portico of `columns`, and the `instruments` of an observatory on its roof.
+   */
+  | {
+      kind: 'mahal'; width: number; depth: number; height: number; base: number; towers?: number; between?: number;
+      colour?: 'chunar' | 'red' | 'cream' | 'white'; chhatris?: true; columns?: true; instruments?: true;
+    }
+  /** A north Indian temple: a spire with lesser spires against it over the sanctum, a `hall` under a low dome before it, or one at each of its `corners`. It leans `lean` degrees. */
+  | { kind: 'nagara'; width: number; depth: number; height: number; colour?: 'stone' | 'red' | 'white' | 'ochre' | 'gold'; hall?: false; corners?: true; lean?: number }
+  /** Sarnath: the Dhamek stupa, faced with stone up to `ring` under a narrower drum of brick. */
+  | { kind: 'dhamek'; diameter: number; height: number; ring: number }
+  /** The stupa of Chaukhandi: square terraces, or a mound as a ruin, with a `tower` of eight sides on top, given by its width and height. */
+  | { kind: 'chaukhandi'; side: number; height: number; tiers: number; tower?: [width: number, height: number] }
+  /** A polished pillar of Ashoka's, with four `lions` under a wheel. As a ruin it is a stump. */
+  | { kind: 'lat'; height: number; diameter: number; lions?: true }
+  /** A bridge of flat steel trusses in a row on stone piers, with trains between them and a road on top. Its front looks along it. */
+  | { kind: 'trussed'; length: number; spans: number; width: number; deck: number; height: number }
+  /**
+   * Tikal (tikal.ts). A temple on a steep pyramid `height` high in `tiers`, whose top is the share `top` of its foot: a stair
+   * `stair` wide up its front, a shrine `shrine` high with one door, and a roof comb `comb` high over that. A `radial` one has a
+   * stair on every side. `tablero` gives its tiers upright panels as at Teotihuacan, and `masks` great faces beside its stairs.
+   */
+  | {
+      kind: 'peten'; width: number; depth: number; height: number; tiers?: number; top?: number; shrine?: number; comb?: number; stair?: number;
+      radial?: boolean; tablero?: boolean; masks?: boolean; colour?: 'red' | 'white' | 'stone';
+    }
+  /** A long house of vaulted rooms in `storeys` on a platform `base` high, or four of them around a `court`. */
+  | {
+      kind: 'vaulted'; width: number; depth: number; height: number; doors?: number; storeys?: number; base?: number; court?: boolean;
+      comb?: number; thatch?: boolean; colour?: 'red' | 'white' | 'stone';
+    }
+  /** A twin-pyramid group: two pyramids `side` wide in the west and the east of a platform, plain stelae, a walled yard and a long house. */
+  | { kind: 'twins'; width: number; depth: number; side: number; height: number; stelae?: number }
+  /** Rows of stelae, each with a round altar before it unless `altars` is false. */
+  | { kind: 'estelas'; width: number; depth: number; count: number; spacing: number; height: number; rows?: number; gap?: number; altars?: boolean }
+  /** A low platform with a stair on its front. */
+  | { kind: 'platform'; width: number; depth: number; height: number; colour?: 'red' | 'white' | 'stone' }
+  /**
+   * Pompeii (pompeii.ts). A Roman house or public building, `width` along its front, under tiled roofs around open courts given as x,
+   * y, width and depth in metres from its middle: `atria` with a pool, `gardens` and paved `yards` between columns. `upper` is a
+   * higher part: x, y, width, depth and its height over the roof's edge. As a ruin it has walls without roofs.
+   */
+  | {
+      kind: 'domus'; width: number; depth: number; height: number; colour?: 'plaster' | 'red' | 'tuff';
+      atria?: [x: number, y: number, width: number, depth: number][]; gardens?: [x: number, y: number, width: number, depth: number][];
+      yards?: [x: number, y: number, width: number, depth: number][]; upper?: [x: number, y: number, width: number, depth: number, rise: number];
+    }
+  /**
+   * Cahokia (cahokia.ts). A mound of earth: a `platform`, a `cone` or a `ridge`, with the blocks of its `terraces` (x, y,
+   * width, depth and height of the top), a `ramp` that wide up its front and a `hall` of thatch on top (width, depth,
+   * height) inside a `fence`. A circle of posts, great houses of thatch in a row, one big post, the Gateway Arch with the
+   * share of it that is `built`, a bridge on arches under its road, a steamboat and a water tower shaped like a bottle.
+   */
+  | {
+      kind: 'earthwork'; width: number; depth: number; height: number; form: 'platform' | 'cone' | 'ridge';
+      terraces?: [number, number, number, number, number][]; ramp?: number; hall?: [number, number, number]; fence?: boolean;
+    }
+  | { kind: 'henge'; diameter: number; posts: number; height: number; off?: number }
+  | { kind: 'thatched'; width: number; depth: number; height: number; round?: boolean; count?: number }
+  | { kind: 'post'; diameter: number; height: number }
+  | { kind: 'catenary'; width: number; height: number; foot: number; built?: number }
+  | { kind: 'deckarch'; length: number; spans: number; width: number; deck: number; rise: number; approach?: number }
+  | { kind: 'steamboat'; width: number; depth: number; height: number; stern?: boolean }
+  | { kind: 'bottle'; diameter: number; height: number; legs: number }
+  /**
+   * Ur (ur.ts). A temple tower on a rectangle: the width, the depth and the top of each of its `tiers` from below up, the last of them a `temple` if it has
+   * one, and the width, the reach and the top of the `stair` before it. What is left of it stands up to `stump`, and `rebuilt` puts new brick around that.
+   */
+  | {
+      kind: 'ziggurat'; width: number; depth: number; height: number; tiers: [width: number, depth: number, top: number][]; stair?: [width: number, out: number, top: number];
+      temple?: 'blue' | 'white'; stump?: number; rebuilt?: boolean;
+    }
+  /** A grave cut into the ground, between banks `height` high, with a `ramp` down to it and a stone `chamber` at its back. */
+  | { kind: 'shaftgrave'; width: number; depth: number; height: number; ramp?: [width: number, length: number]; chamber?: [width: number, depth: number] }
+  /** A hall of reeds as in the marshes, a boat of reeds or of `planks` with its mast up to `height`, and a concrete shelter for a war plane. */
+  | { kind: 'reedhall'; width: number; depth: number; height: number }
+  | { kind: 'reedboat'; width: number; depth: number; height: number; planks?: boolean }
+  | { kind: 'shelter'; width: number; depth: number; height: number }
+  /** Great Zimbabwe (zimbabwe.ts). A round house of clay under thatch, a solid tower of dry stone that narrows to `crown` metres, stones that stand in a row, with soapstone `birds` or without, and a heap of granite boulders. */
+  | { kind: 'daga'; diameter: number; height: number; veranda?: boolean }
+  | { kind: 'stonecone'; diameter: number; height: number; crown: number }
+  | { kind: 'monoliths'; count: number; spacing: number; height: number; birds?: boolean }
+  | { kind: 'boulders'; width: number; depth: number; height: number }
+  /**
+   * Palmyra (palmyra.ts). `height` is that of the columns, or of the whole building for `bel`, a tower, the tetrapylon and the arch. `standing` is the
+   * share of its columns that stand in a ruin. `level` makes the ground under it flat.
+   */
+  | {
+      kind: 'palmyrene'; form: 'bel' | 'temple' | 'street' | 'court' | 'tower' | 'hypogeum' | 'tetrapylon' | 'arch' | 'theatre' | 'market' | 'row';
+      width: number; depth: number; height: number; standing?: number; level?: boolean;
+      /** Columns of a porch, and whether they go around the building. */ columns?: number; around?: boolean; /** Metres from the ground to its floor. */ base?: number;
+      /** A street: the way between its columns, how much the ground rises from its front to its back, and the metres between columns. */ street?: number; slope?: number; spacing?: number;
+      /** How deep the halls along a street or around a court are, and how many rows of columns they have. */ walk?: number; rows?: number;
+      /** A court: the width of the porch before its front, its doors, its basin, and the height of its wall. */ gate?: number; doors?: number; pool?: [width: number, depth: number]; wall?: number;
+      /** Of field stone, or a wall without pilasters. */ plain?: boolean; granite?: boolean; /** Degrees between the two fronts of the arch. */ bend?: number;
+      stage?: [width: number, depth: number, height: number];
+    }
+  /**
+   * Thebes in Egypt (thebes.ts). `stone` is what a building there is made of. A pylon `width` wide over its two towers, with a `gate` between them and
+   * `masts` poles before each. `left` and `right` are the shares of the height that the towers reached or kept, as one comes to the gate.
+   */
+  | { kind: 'bekhen'; width: number; depth: number; height: number; gate: [width: number, height: number]; masts?: number; left?: number; right?: number; stone?: EgyptianStone }
+  /**
+   * A hall or a court of papyrus columns, as many `columns` across and along. `nave` is how many middle rows stand higher, and how high. `court` is how many rows
+   * stand around an open middle, on these `sides` or on all. `square` pillars may have `osirides` before them. `open` sides have no wall, `tables` of offerings fill the
+   * middle. A ruin keeps the share `standing` of its columns and `walls` of the height of its walls, which are `thick`.
+   */
+  | {
+      kind: 'papyrus'; width: number; depth: number; height: number; columns: [across: number, along: number]; nave?: [rows: number, height: number]; court?: number; sides?: Side[]; open?: Side[];
+      square?: boolean; osirides?: boolean; tables?: boolean; roof?: boolean; standing?: number; walls?: number; thick?: number; stone?: EgyptianStone;
+    }
+  /** A chapel or the closed rooms of a temple under a hollow moulding, with a porch of `columns`, or a `gate` to walk through. A ruin keeps the share `walls` of its height. */
+  | { kind: 'naos'; width: number; depth: number; height: number; columns?: number; gate?: [width: number, height: number]; plinth?: number; walls?: number; stone?: EgyptianStone }
+  /** A temple on `terraces`, each with its depth and the height of the porch behind it, with ramps, a highest terrace `top` deep, and perhaps a `tomb` like a square mass on it. */
+  | { kind: 'djeser'; width: number; terraces: [depth: number, height: number][]; top: number; ramp: number; tomb?: [side: number, height: number]; standing?: number; stone?: EgyptianStone }
+  /** Seated or `standing` giants in a row. A ruin keeps about the share `left` of their height. */
+  | { kind: 'colossi'; count: number; spacing: number; height: number; standing?: boolean; left?: number; stone?: EgyptianStone }
+  /** Sphinxes on both sides of a way `gap` wide, `spacing` apart, with heads of men or of a `ram`. `path` is in metres east and north of the place; `landmarks.yaml` gives latitudes and longitudes. */
+  | { kind: 'sphinxes'; path: [x: number, y: number][]; gap: number; spacing: number; ram?: boolean; left?: number; paved?: boolean }
+  /** Doors of tombs in a hillside, `count` of them in a row, each with a yard `court` deep before it. */
+  | { kind: 'hypogeum'; width: number; height: number; count?: number; spacing?: number; court?: number; stone?: EgyptianStone }
+  /** Storerooms side by side under vaults of mud brick. */
+  | { kind: 'vaults'; width: number; depth: number; height: number; count: number }
+  /**
+   * Chan Chan (chimu.ts). A walled palace with its gate to the front, its courts, audiencias and storerooms, the burial `platform` (x, y, width, depth and
+   * height, from its middle) and a walk-in `well`. `rest` is the share of its walls that a ruin keeps, and `covers` are the sheds over the reliefs of one dug out (`floor`).
+   */
+  | {
+      kind: 'ciudadela'; width: number; depth: number; height: number; platform?: [x: number, y: number, width: number, depth: number, height: number];
+      well?: [x: number, y: number, width: number, depth: number]; rest?: number; covers?: boolean;
+    }
+  /** A platform of adobe, or several `parts` (x, y, width, depth, top, steps), with `walls` around courts, `ramps` (x, y of the top, width, run to the front, from, to), a painted front, and a `roof` of today over a ruin. */
+  | {
+      kind: 'huaca'; width: number; depth: number; height: number; parts?: [x: number, y: number, width: number, depth: number, top: number, steps?: number][];
+      walls?: [x: number, y: number, width: number, depth: number, height: number][]; ramps?: [x: number, y: number, width: number, run: number, low: number, high: number][];
+      paint?: 'moche' | 'chimu'; roof?: [x: number, y: number, width: number, depth: number, top: number];
+    }
+  /** Boats of reeds stood up to dry in a row `width` long. */
+  | { kind: 'caballitos'; width: number; depth: number; height: number; count: number }
+  /**
+   * Chichen Itza (chichen.ts). A square pyramid `height` high in `tiers`, whose top is the share `top` of its foot, with a stair `stair`
+   * wide on every side, or on its front only if `single`, serpents' heads at the foot of the front one, and a temple `temple` high on top.
+   */
+  | {
+      kind: 'kukulkan'; width: number; height: number; tiers?: number; top?: number; temple?: number; stair?: number; single?: boolean; serpents?: boolean;
+      colour?: 'red' | 'white' | 'stone';
+    }
+  /** A wide temple with pillars inside on a pyramid of few tiers, with one stair (none if `stair` is 0), and a hall of columns `porch` at its foot. */
+  | {
+      kind: 'guerreros'; width: number; depth: number; height: number; tiers?: number; temple: [width: number, depth: number, height: number];
+      porch?: [width: number, depth: number]; stair?: number; colour?: 'red' | 'white' | 'stone';
+    }
+  /** A hall of columns `rows` deep on a platform `base` high, with vaults or `thatch`, `open` at the back too, or with a columned yard `patio` behind it. */
+  | {
+      kind: 'hypostyle'; width: number; depth: number; height: number; rows?: number; base?: number; patio?: [width: number, depth: number]; thatch?: boolean;
+      open?: boolean; colour?: 'red' | 'white' | 'stone';
+    }
+  /** The Great Ball Court: an `alley` between two upright walls `wall` long and `height` high, inside a yard `length` by `width`. */
+  | { kind: 'pelota'; length: number; width: number; height: number; wall: number; alley: number }
+  /** A low platform with stairs on `flights` of its sides: `round`, with `skulls` and their rack, with `serpents` at its stairs, or with a roof on `posts`. */
+  | {
+      kind: 'dais'; width: number; depth: number; height: number; flights?: 0 | 1 | 2 | 4; round?: boolean; skulls?: boolean; serpents?: boolean; posts?: boolean;
+    }
+  /** The Caracol: a round tower `diameter` wide and `height` high from the ground, on a terrace `base` high and a smaller one, `upper`. */
+  | { kind: 'caracol'; width: number; depth: number; base: number; upper: [width: number, depth: number, height: number]; diameter: number; height: number }
+  /** A Puuc house with a wall of stone mosaic above its doors, on a terrace `base` high, with `masks`, a roof `comb`, doors on both `sides`, or an `upper` house on top. */
+  | {
+      kind: 'puuc'; width: number; depth: number; height: number; doors?: number; base?: number; terrace?: [width: number, depth: number]; masks?: boolean;
+      comb?: number; upper?: [width: number, depth: number, height: number]; sides?: boolean; colour?: 'red' | 'white' | 'stone';
+    }
+  /**
+   * Ephesus (ephesus.ts). A front with columns in `pairs` that carry gables in `storeys`, on steps `podium` high: a library with its `hall` behind,
+   * a fountain with `wings` round a basin of `water`, or a small temple with an `arch` in its gable.
+   */
+  | {
+      kind: 'aedicula'; width: number; depth: number; height: number; storeys?: number; pairs?: number; podium?: number; hall?: boolean; wings?: number;
+      arch?: boolean; water?: boolean;
+    }
+  /** Tombs and sarcophagi in `rows` on both sides of a way or a canal `gap` wide, which runs across the front. */
+  | { kind: 'necropolis'; length: number; gap: number; height: number; rows?: number }
+  /** A church on the plan of a cross under six domes, its transept `width` across and its `nave` narrower, behind a court `atrium` deep. */
+  | { kind: 'crossdomes'; width: number; depth: number; nave: number; height: number; dome: number; top: number; atrium: number }
+  /**
+   * Palenque (palenque.ts). A temple on a pyramid `height` high in `tiers`, with a flat `top` that lies `back` metres behind the
+   * middle, and on it a `temple` (width, depth and height without its comb) with `doors` between thin piers, a sloping roof and a
+   * pierced `comb`. What was `kept` stands with its vaults under the forest and as a ruin; the rest are walls or mounds.
+   */
+  | {
+      kind: 'mansard'; width: number; depth: number; height: number; tiers?: number; top?: [width: number, depth: number]; back?: number;
+      temple: [width: number, depth: number, height: number]; doors?: number; comb?: number; stair?: number; kept?: boolean; colour?: 'red' | 'white' | 'stone';
+    }
+  /** A vaulted gallery on a plinth `base` high, `lift` metres over the ground where it stands on the Palace's platform, open to `both` sides, or four around a `court`. */
+  | {
+      kind: 'casa'; width: number; depth: number; height: number; doors?: number; lift?: number; base?: number; both?: boolean; comb?: number;
+      court?: boolean; kept?: boolean; colour?: 'red' | 'white' | 'stone';
+    }
+  /** A great platform with a stair `stair` wide to its front and others to its sides. */
+  | {
+      kind: 'basamento'; width: number; depth: number; height: number; tiers?: number; stair?: number; right?: number; rear?: number; left?: number;
+      colour?: 'red' | 'white' | 'stone';
+    }
+  /** The tower of the Palace, without its roof where it is `open`. Its height counts from the platform, `lift` metres up. */
+  | { kind: 'torre'; side: number; height: number; storeys: number; lift: number; open?: boolean }
+  /** A stream under a vault that runs from back to front, and a bridge over a vault. */
+  | { kind: 'conduit'; length: number; width: number; height: number; fallen?: number }
+  | { kind: 'corbel'; width: number; length: number; height: number; span: number; kept?: boolean }
+  /**
+   * Bagan (bagan.ts). A hollow temple: a body `body` high with porches in front or on all four sides, which reach out `porch` metres
+   * (those beside and behind shorter where not `even`), terraces, a second body where it has two `storeys`, and a tower.
+   */
+  | {
+      kind: 'gu'; width: number; depth: number; height: number; body?: number; storeys?: 1 | 2; porches?: 1 | 4; porch?: number; even?: boolean; terraces?: number;
+      tower?: 'sikhara' | 'stupa' | 'none'; surface?: 'brick' | 'white' | 'worn' | 'stone' | 'ochre'; gilded?: boolean;
+      /** Metres of road between its two halves, for a gate with a shrine on each side. */
+      passage?: number;
+    }
+  /**
+   * A solid pagoda: `terraces` with four or five `sides` that take up `foot` of its height, and a bell, a bulb, a dome or a gourd under a
+   * ringed point, whose foot is `round` times as wide as the lowest terrace. `foundation` is the skin of the terraces where it differs.
+   */
+  | {
+      kind: 'zedi'; base: number; height: number; terraces?: number; form?: 'bell' | 'bulb' | 'dome' | 'gourd'; sides?: 4 | 5; corners?: boolean; foot?: number; round?: number;
+      surface?: 'brick' | 'white' | 'worn' | 'gold'; foundation?: 'brick' | 'white' | 'worn' | 'gold';
+    }
+  /**
+   * Nineveh and Mosul (nineveh.ts). A palace, temple or gate of the Assyrians: Babylon's rooms around `courts`, or a `gate` of two towers,
+   * on a `foot` of dressed stone so many metres high, with winged bulls `bulls` metres high at the door.
+   */
+  | {
+      kind: 'assyrian'; width: number; depth: number; height: number; courts?: [x: number, y: number, width: number, depth: number][]; door?: number;
+      gate?: boolean; foot?: number; bulls?: number; plain?: boolean; roofless?: boolean;
+    }
+  /** The leaning minaret of Mosul: a square foot up to `base`, and a round shaft `diameter` across with bands of patterned brick up to `height`, which leans `lean` metres to the left of its front. */
+  | { kind: 'hadba'; width: number; depth: number; base: number; diameter: number; height: number; lean?: number }
+  /** A tomb: a cube of brick up to `wall` under a tall roof of `sides` sides up to `height`, with a band of blue `tiles`. */
+  | { kind: 'mawsili'; width: number; depth: number; wall: number; height: number; sides?: number; tiles?: boolean }
+  /**
+   * Mycenae (mycenae.ts). A beehive tomb: a chamber `diameter` across and `height` high under a mound, a passage (`dromos`, width and
+   * length) and a `door` (width and height), with green half columns where it has `columns`. The Lion Gate: `width` of its opening and
+   * `depth` of the court before it. A circle of graves inside a wall, of upright `slabs` or of field stones. The hall of a palace
+   * behind its `court`. A vaulted passage through a wall, with doors to `bays` along it. The round building of Tiryns.
+   */
+  | { kind: 'beehive'; diameter: number; height: number; dromos: [width: number, length: number]; door: [width: number, height: number]; columns?: boolean }
+  | { kind: 'liongate'; width: number; depth: number; height: number }
+  | { kind: 'shaftgraves'; diameter: number; height: number; stelae: number; slabs?: boolean }
+  | { kind: 'palatial'; width: number; depth: number; height: number; court: [width: number, depth: number] }
+  | { kind: 'postern'; width: number; depth: number; height: number; bays?: number }
+  | { kind: 'rundbau'; diameter: number; height: number }
   /**
    * A palace, a villa or a town house of Minoan Crete (knossos.ts) on a ground `width` by `depth`. `blocks` are its parts from its
    * middle, each with a height of its own, `restored` those built up in concrete by Arthur Evans, on posts where the last number is 1. `court` is a
@@ -820,12 +1113,12 @@ export interface Line {
   points: [number, number, number, number][];
 }
 
-/** Streets and roads, as strips on the ground. */
+/** Streets and roads, and channels and brooks too narrow for the map's water, as strips on the ground. */
 export interface Way {
   from: number;
   to: number;
   width: number;
-  surface: 'stone' | 'earth' | 'asphalt' | 'rail';
+  surface: 'stone' | 'earth' | 'asphalt' | 'rail' | 'water';
   points: [number, number][];
 }
 
@@ -879,9 +1172,13 @@ export interface CityIndex {
   /** Half the side of the ground, and of the finer ground in the middle, in metres. */
   half: number;
   inner: number;
+  /** The middle of the finer ground, where it is not the city's own: metres east and north. */
+  inner_at?: [x: number, y: number];
   first_year: number;
   ground: string;
   inner_ground: string;
+  /** The heights of the whole ground before a year in which people changed the land itself, such as by cutting a canal through it. */
+  ground_before?: { until: number; path: string };
   cover: string;
   land: string;
   /** The same pictures with half the cells each way, for phones. Releases before 2026-12-18 have none. */

@@ -1,4 +1,4 @@
-"""Today's Agra from OpenStreetMap (osm.py reads it). Geofabrik cuts India into zones, and Agra lies in the central one."""
+"""Today's Agra and Varanasi from OpenStreetMap (osm.py reads it). Geofabrik cuts India into zones, and both lie in the central one."""
 
 from atlas.fetch import Download
 
