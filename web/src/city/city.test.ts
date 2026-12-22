@@ -563,6 +563,21 @@ describe('shapes', () => {
     expect(highest(pagoda, 'floor')).toBeLessThan(21);
   });
 
+  it('builds Monte Albán with stairs, sunken courts and a sail', () => {
+    const temple: Shape = { kind: 'zapotec', width: 40, depth: 30, height: 8, tiers: 2, temple: [16, 10, 5] };
+    expect(highest(temple)).toBeGreaterThan(12.5);
+    expect(highest(temple, 'ruin')).toBeLessThan(highest(temple));
+    // A building on a great platform stands as much higher as the platform is high.
+    expect(highest({ ...temple, lift: 12 })).toBeCloseTo(highest(temple) + 12, 1);
+    const north: Shape = { kind: 'sunkcourt', width: 180, depth: 190, height: 12, patio: [54, 54], deep: 4, stair: 38, columns: 6 };
+    expect(highest(north)).toBeGreaterThan(12);
+    expect(highest(north, 'ruin')).toBeLessThan(highest(north));
+    expect(highest({ kind: 'arrowhead', width: 40, depth: 34, height: 9, temple: [14, 9, 4] })).toBeGreaterThan(12);
+    const theatre: Shape = { kind: 'velaria', diameter: 110, height: 14, stage: [30, 20, 3] };
+    expect(highest({ ...theatre, sail: 30 })).toBeGreaterThan(highest(theatre));
+    expect(highest({ kind: 'ahuehuete', diameter: 44, height: 35, trunk: 12 })).toBeCloseTo(35, -1);
+  });
+
   it('builds Uxmal as high as it was, and lets its roofs and towers of masks fall', () => {
     const magician: Shape = { kind: 'adivino', width: 69, depth: 49, height: 28, temple: 6 };
     expect(highest(magician)).toBeCloseTo(34, 0);

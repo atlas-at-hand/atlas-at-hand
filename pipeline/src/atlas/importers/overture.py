@@ -112,6 +112,7 @@ AREAS = {
     "overture-antioch-2026": Area(36.2000, 36.1580, "2026-12-16.0"),
     "overture-memphis-2026": Area(29.8350, 31.2250, "2026-12-16.0"),
     "overture-hebron-2026": Area(31.5250, 35.1400, "2026-12-16.0"),
+    "overture-monte-alban-2026": Area(17.0450, -96.7400, "2026-12-16.0"),
 }
 
 

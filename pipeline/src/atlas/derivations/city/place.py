@@ -551,6 +551,12 @@ SUSA = City("susa", 32.1890, 48.2500, first=-4199, base=75.0)
 # in the south lie on the rest. The hills rise to 1,020 m and fall to some 500 m in the east. Its story begins in the Early Bronze Age.
 HEBRON = City("hebron", 31.5250, 35.1400, first=-3299, low=200.0, base=920.0, fine=(-2700.0, 700.0))
 
+# Between Monte Albán on its hill and the old middle of Oaxaca, so that both lie on the finer ground around `fine`, and Atzompa in the north-west,
+# Cuilapan and Zaachila in the south, the airport and the great tree of El Tule in the east on the rest. San José Mogote, 15 km to the north, and
+# Mitla, 40 km to the east, lie beyond it. The floor of the valley lies about 1,550 m up, the main plaza some 1,940 m, and the mountains in the
+# north-east rise beyond 2,700 m. Its story begins with the farmers' villages.
+MONTE_ALBAN = City("monte_alban", 17.0450, -96.7400, first=-1399, low=1400.0, base=1600.0, step=0.03, fine=(-900.0, 800.0))
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

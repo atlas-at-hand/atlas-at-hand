@@ -226,7 +226,7 @@ export type Shape =
   /** A church of New Spain. `towers` is the top of its bell towers on the front, one of them where it is `single`, and `tower` their side. */
   | {
       kind: 'baroque'; width: number; depth: number; height: number; towers?: number; single?: boolean; tower?: number; dome?: { diameter: number; top: number };
-      transept?: number; colour?: 'tezontle' | 'stone' | 'plaster' | 'ochre' | 'andesite'; atrium?: number;
+      transept?: number; colour?: 'tezontle' | 'stone' | 'plaster' | 'ochre' | 'andesite' | 'cantera'; atrium?: number;
     }
   /** Cusco (cusco.ts). A walled compound of the Inca with `rooms` along each side, or a great `hall` on a square. `curve` closes its back with a round wall, and `fine` is fitted stone rather than field stone. */
   | { kind: 'kancha'; width: number; depth: number; height: number; rooms?: number; hall?: boolean; curve?: boolean; fine?: boolean }
@@ -1156,6 +1156,22 @@ export type Shape =
   | { kind: 'emarat'; width: number; depth: number; height: number; porch: [open: number, ahead: number, columns: number]; crest?: number; colour?: 'brick' | 'plaster' }
   | { kind: 'taq'; width: number; depth: number; height: number; arch: [width: number, height: number]; room?: number }
   | { kind: 'saadieh'; width: number; depth: number; height: number; span: number; porch: number }
+  /**
+   * Monte Albán (zapotec.ts). A platform of `tiers`, each a slope under the Zapotecs' hanging panel, with a broad `stair` on its front, 0 for none, and a
+   * `temple` (width, depth, height) with two columns on top. `lift` is the height of the platform it stands on, and `slabs` how many carved
+   * stones stand along its front to the right of the stair.
+   */
+  | { kind: 'zapotec'; width: number; depth: number; height: number; tiers?: number; stair?: number; temple?: [width: number, depth: number, height: number]; lift?: number; slabs?: number; colour?: 'white' | 'red' }
+  /** The same with a plan like the head of an arrow, whose stair is its base, with carved `slabs` in the walls behind. */
+  | { kind: 'arrowhead'; width: number; depth: number; height: number; temple?: [width: number, depth: number, height: number]; slabs?: number; lift?: number }
+  /** A great platform with a `stair` on its front, a hall of two rows of `columns` at the head of it, and behind that a sunken `patio` so many metres `deep`. */
+  | { kind: 'sunkcourt'; width: number; depth: number; height: number; patio: [width: number, depth: number]; deep: number; stair: number; columns?: number }
+  /** A basilica without a roof, its three naves between so many round `arches`, with two round towers on its front. */
+  | { kind: 'arcaded'; width: number; depth: number; height: number; arches?: number }
+  /** An open-air theatre whose seats fan down a hillside over `angle` degrees to a `stage`, with the top of its `sail` of cloth above the stage, if it has one. */
+  | { kind: 'velaria'; diameter: number; height: number; angle?: number; stage: [width: number, depth: number, height: number]; sail?: number }
+  /** A Montezuma cypress with a crown `diameter` wide and a `trunk` so many metres across. */
+  | { kind: 'ahuehuete'; diameter: number; height: number; trunk: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';
