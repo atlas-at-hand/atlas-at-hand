@@ -609,6 +609,14 @@ export type Shape =
   | { kind: 'chorminor'; width: number; depth: number; wall: number; height: number }
   /** A dome over a crossing of the bazaar, `dome` across and up to `top`, with small domes over the shops around it. */
   | { kind: 'toqi'; width: number; depth: number; height: number; dome: number; top: number }
+  /**
+   * Herat (herat.ts). The citadel: walls along `trace` that hold ground `drop` metres above the city and stand `height` over it, and round
+   * `towers` of x, y, diameter and height over that ground. Both are in metres east and north of its place; `landmarks.yaml` gives them as
+   * latitudes and longitudes.
+   */
+  | { kind: 'arg'; trace: [x: number, y: number][]; towers: [x: number, y: number, diameter: number, height: number][]; drop: number; height: number }
+  /** A tiled minaret of the Timurids that stands alone, `narrow` across at its top, which leans `lean` metres to the west. As a ruin it is a stump. */
+  | { kind: 'manar'; diameter: number; narrow: number; height: number; balconies?: 1 | 2; lean?: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte';

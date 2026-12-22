@@ -1034,6 +1034,17 @@ The city by the Ark in the oasis of the Zarafshan, from a village in 500 BCE to 
 - **Speed** on an M1 MacBook with 8 GB while the map turns over the old city, in a large sharp window: 28 frames a second today (35 ms and 8.1 million triangles) and 27 in 1600 (35 ms, 7.0 million). It has not been measured on a real phone.
 - **Size:** 12 MB on disk for all dates. Deriving takes 130 seconds.
 
+## The city of Herat (2026-12-22)
+
+The city below the hills of the Hari Rud, from a town of the Persian kings in 500 BCE to today in 31 stages: Alexander, the Parthians, the Sasanians, the Arabs, the Saffarids, the four gates of 950, Ansari, the Malan bridge, the Ghurids and their mosque, the Mongols, the Karts, Timur, Shah Rukh, Gazurgah, the Musalla of Gawhar Shad, Husayn Bayqara, the forest of minarets, the Uzbeks and Safavids, Abbas, the cistern of 1634, Nader, the siege of 1838, Dost Muhammad, the blowing up of the Musalla in 1885, the end of the walls, the rising of 1979, the war, the Taliban, the restored citadel and the earthquakes of 2023.
+
+- **What is known:** 94 landmarks, those that stand on their outlines in OpenStreetMap where it has them, and nearly all of today's houses. The square wall has the size that engineers measured in 1885. Two new shapes draw the citadel with its round towers and the tiled minarets that stand alone, whole or as stumps.
+- **What is estimated:** every house from before our time, the first town on Kuhandiz, the places of the gates, the palaces and gardens of the Timurids, the plans of the lost buildings of the Musalla, and the first years of most buildings of the 20th century.
+- **The years of today's houses:** satellites saw 65% of today's built ground in 1975 already, which cannot be right for a city of 140,000 that has 673,000 people now, because mud brick looks like bare earth. So the number of houses in each year follows the population (`GROWTH` in `derivations/herat/modern.py`), and satellites only help to say which came first.
+- **Known flaws:** the mound of the citadel has today's height in every age. Many villages stand where today's houses are dense and are called after the way they lie from the city, because OpenStreetMap names few.
+- **Speed** on an M1 MacBook with 8 GB while the map turns over the old city, in a large sharp window: 27 frames a second today (35 ms and 7.3 million triangles) and 29 in 1500 (32 ms, 5.7 million). It has not been measured on a real phone.
+- **Size:** 12 MB on disk for all dates. Deriving takes 70 seconds.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

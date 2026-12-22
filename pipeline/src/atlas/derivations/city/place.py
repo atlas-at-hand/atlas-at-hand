@@ -351,6 +351,10 @@ BRUGES = City("bruges", 51.2600, 3.2300, first=200)
 # ground, and the Ark, the bazaars and the walls on the finer ground in the middle. The oasis lies about 220 m up.
 BUKHARA = City("bukhara", 39.7700, 64.4340, first=-499, low=100.0, base=220.0)
 
+# In the south of the walled city, so that the shrine of Gazurgah on the hills in the north-east, the garden of the Musalla and the
+# Malan bridge over the Hari Rud lie on its ground. The valley lies about 920 m up and the hills in the north rise above 1,300.
+HERAT = City("herat", 34.3350, 62.2000, first=-499, low=800.0, base=920.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

@@ -238,6 +238,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Square metres of buildings per cell of 100 m, in Mollweide (ESRI:54009), with 65535 for no data. The tiles are zip files that GDAL reads in place.
 - Epochs before 2018 come from coarser satellites, so the year of a single cell is an estimate.
+- In dry lands mud brick looks like bare earth, and early epochs show far too much. In Herat 65% of today's built ground is there in 1975, though the population has grown almost fivefold since 1979. Compare the share of each epoch with the population before using its years.
 
 ### ghs-built-h-r2023a
 
@@ -380,6 +381,10 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### openstreetmap-uzbekistan-2026
 
 - Uzbekistan from Geofabrik, as it was on 1 January 2026; its address is under `asia/uzbekistan/`. In Samarkand it has about 111,000 building outlines, most of the city, and the outline of Afrasiab (`w110296439`, a national park of ruins), the hills of Chupan-ata (`w631559749`) and the Registan's madrasas as relations. The Zarafshan, the Siab, the Dargom and the canals are `waterway` lines; the river's wide gravel bed is `water` areas.
+
+### openstreetmap-afghanistan-2026
+
+- Afghanistan from Geofabrik, as it was on 1 January 2026; its address is under `asia/afghanistan/`. In Herat it has about 220,000 building outlines, nearly all of the city, but few with names or years, and the villages of the valley mostly have no name. The citadel is `w421847649`. Many streams of the hills are `intermittent=yes` and dry most of the year, as is part of the Hari Rud. Names are mostly in Persian.
 
 ### openstreetmap-hungary-2026
 
