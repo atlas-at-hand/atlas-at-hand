@@ -1198,8 +1198,8 @@ A plain with four towns that lead in turn, from the farmers of Lerna about 6000 
 - **The gulf** came closer to Tiryns in the Bronze Age. Its shores are drawn by hand for each age from what is written about them and from the low ground of today (`derivations/mycenae/water.py`), and can be wrong by a kilometre.
 - **What is estimated:** every house before our time and how full each town was, the city wall of ancient Argos, the lower walls of Nafplio, the old roads, and the heights of buildings that stand only as foundations. The numbers of people in the Bronze Age are given as ranges, with who says what.
 - **Known flaws:** the old gulf lies on today's silted plain, up to 6 metres too high at its northern end. The streams keep today's courses and always hold water. The beehive tombs stand on the slope with banks beside their passages, since a landmark cannot sink into the ground. The heights of today's houses come from their floors or are estimates, because the Commission's server for its height grid was closed.
-- **Speed:** @SPEED@
-- **Size:** @SIZE@
+- **Speed:** on an M1 MacBook with 8 GB while the map turns over the town, in a large sharp window: 28 frames a second over Mycenae in 1241 BCE (34 ms and 1.1 million triangles), 25 over Argos in 165 (37 ms, 3.3 million) and 19 over Nafplio today (51 ms, 1.9 million). Other cities were being built at the time, which slowed it, so measure again on a quiet computer. It has not been measured on a real phone.
+- **Size:** 7.7 MB on disk for all dates. Deriving takes about a minute and a half.
 
 ## Not decided here
 
