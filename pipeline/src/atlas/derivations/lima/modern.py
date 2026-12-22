@@ -32,9 +32,9 @@ KEPT, COLONIAL, REBUILT = 0.3, (1750, 1900), (1890, 1950, 2010)
 TOWER = 40
 
 
-def outlines(data_dir: Path, features: list[Feature], taken: set[str]) -> list[today.Outline]:
-    """Every building of today but the landmarks', on the city's plane."""
-    path = raw_path(data_dir, city.lock(SOURCE_ID).get(overture.FILE).sha256)
+def outlines(data_dir: Path, features: list[Feature], taken: set[str], source: str = SOURCE_ID) -> list[today.Outline]:
+    """Every building of today but the landmarks', on the city's plane. Another city gives its own `source`."""
+    path = raw_path(data_dir, city.lock(source).get(overture.FILE).sha256)
     tags = {f.id: f.tags for f in features if "building" in f.tags}
     houses = [h for h in overture.read(path) if not h.underground]
     ids = [(h.record or "").split("@")[0] if h.dataset == "OpenStreetMap" else "" for h in houses]

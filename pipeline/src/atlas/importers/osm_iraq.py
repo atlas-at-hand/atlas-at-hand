@@ -1,4 +1,4 @@
-"""Today's Baghdad, Babylon and Mosul from OpenStreetMap (osm.py reads it)."""
+"""Today's Baghdad, Babylon, Ur, Samarra and Mosul from OpenStreetMap (osm.py reads it)."""
 
 from atlas.fetch import Download
 
