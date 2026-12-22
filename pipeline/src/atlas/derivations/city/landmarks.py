@@ -94,7 +94,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "assyrian", "hadba", "mawsili",
          "beehive", "liongate", "shaftgraves", "palatial", "postern", "rundbau",
          "minoan", "kouloura", "theatral", "horns", "lobed",
-         "deco"}
+         "deco",
+         "citadelgate", "storeyed"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -269,7 +270,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
     if kind in ("circus", "colonnade"):
         return place.rectangle(x, y, shape["width"], shape["length"], turn)
     if kind in ("pyramid", "tower", "lattice", "clock", "pinnacled", "cased", "kremlin", "belfry", "gojunoto", "campanario",
-                "campanile", "giotto", "chaukhandi"):
+                "campanile", "giotto", "chaukhandi", "storeyed"):
         # A gate of two towers stands across the way.
         return place.rectangle(x, y, shape["side"] + shape.get("pair", 0), shape["side"], turn)
     if kind == "horns":
@@ -628,6 +629,8 @@ def top(shape: dict) -> float:
         highs.append(max(z + 1.25 * wide for _, _, z, wide in shape["at"]))
     if shape["kind"] == "peten":
         highs.append(shape["height"] + shape.get("shrine", 0) + shape.get("comb", 0))
+    if shape["kind"] == "citadelgate":
+        highs.append(shape["block"][2] + 2)
     if shape["kind"] == "vaulted":
         highs.append(shape.get("base", 1) + shape["height"] + shape.get("comb", 0))
     if shape["kind"] == "kukulkan":

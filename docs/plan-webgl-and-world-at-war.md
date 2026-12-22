@@ -1376,6 +1376,18 @@ Miami from the Tequesta's village at the river's mouth in 500 BCE to today in 32
 - **Speed** on an M1 MacBook with 8 GB while the map turns over downtown: 41 frames a second today in a large sharp window (23 ms and 3.0 million triangles), 37 in 1930 (26 ms, 3.4 million) and 60 in a window of a phone's size. It has not been measured on a real phone.
 - **Size:** 14 MB on disk for all dates. Deriving takes 3 to 4 minutes, and took 8 while other cities were built on the same computer.
 
+## The city of Aleppo (2026-12-22)
+
+One of the oldest cities that people still live in, around the hill of its citadel, from the temple of the storm god in 2500 BCE to today in 32 stages: Yamhad, the Hittites, Taita, Beroea and its grid of streets, Rome, Julian's white bull, Khosrow, the Arab conquest, the Great Mosque, Sayf al-Dawla, the sack of 962, the Crusaders before the walls, the earthquake of 1138, Nur al-Din, al-Zahir Ghazi's citadel, the Mongols, the plague, Timur, Jdeideh, the Ottomans, khans and consuls, the earthquake of 1822, the riot of 1850, the railway, the refugees of 1915, the wide streets of 1954, 1980, the battle of 2012 to 2016, the earthquake of 2023 and the repairs since 2024.
+
+- **What is known:** 134 landmarks, many of them on their outlines in OpenStreetMap, the places of the nine gates, the shape of the citadel's hill, and nearly all of today's houses. Two new shapes draw the entrance of the citadel with its bridge over the moat and the minaret of the Great Mosque, whole, fallen and half rebuilt. The citadel's walls and the covered markets are Herat's and Isfahan's shapes in limestone.
+- **What is estimated:** every house from before our time, the whole town of the Bronze Age, the east side of Beroea, the walls between the gates, the course of the aqueduct from Hailan, the place and plan of the palace of Halbas, how full each quarter was in each century, and the first years of most small mosques, baths and houses.
+- **The war of 2012 to 2016:** about 14,800 houses fall, by chance, in areas drawn by hand along the front line and in the east, with the shares that descriptions give (`destroyed` in the geography). No open data set says which houses fell. Those that OpenStreetMap maps as ruins fall for certain. Ruins stand until a year of their own, many beyond today. The texts name who is said to have done what, and give ranges for the dead with their sources.
+- **The years of today's houses** follow the population (`GROWTH` in `derivations/aleppo/modern.py`), as at Herat, because satellites take pale stone for bare earth.
+- **Known flaws:** the hill has its smooth medieval slope and its height of today in every age. The Quwayq runs in today's bed. Only the bridge on the road to Antioch is drawn, and other old roads run through the water. In Jdeideh and the rest of the old city OpenStreetMap draws some whole blocks as one building; they take the place of laid-out houses between 1925 and 1965.
+- **Speed** on this MacBook while the map turns over the city, in a large sharp window, with other cities being built beside it: 21 frames a second in 1700 (44 ms and 5.3 million triangles) and 22 in 2010 (44 ms, 7.1 million). It has not been measured on a real phone.
+- **Size:** 13 MB on disk for all dates. Deriving takes about 2.5 minutes.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

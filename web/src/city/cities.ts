@@ -458,6 +458,11 @@ export const CITIES = [
     home: { lat: 34.3465, lon: 62.1885, height: 1_900, tilt: 61, heading: 345 },
   },
   {
+    // From over the south-west of the walled town, with the citadel on its hill in the middle and the markets in front of it.
+    id: 'aleppo', lat: 36.199, lon: 37.16, reach: 13_000,
+    home: { lat: 36.1978, lon: 37.1602, height: 1_500, tilt: 61, heading: 40 },
+  },
+  {
     id: 'persepolis', lat: 29.94, lon: 52.8645, reach: 13_000,
     home: { lat: 29.935, lon: 52.8902, height: 900, tilt: 60, heading: 70 },
   },

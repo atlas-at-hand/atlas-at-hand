@@ -64,6 +64,7 @@ import { barn, kata, klockstapel, longhouse } from './umea';
 import { degah, shikhara, stupa } from './kathmandu';
 import { sahel } from './timbuktu';
 import { amma, malwiya, samarran, sulaybiyya, viewmound } from './samarra';
+import { citadelgate, storeyed } from './aleppo';
 import { estelas, peten, platform, twins, vaulted } from './tikal';
 import { caracol, dais, guerreros, hypostyle, kukulkan, pelota, puuc } from './chichen';
 import { aedicula, crossdomes, necropolis } from './ephesus';
@@ -250,7 +251,7 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'talar': return talar(out, shape);
     case 'dovecote': return dovecote(out, shape);
     case 'menar': return menar(out, shape, look);
-    case 'bazaar': return bazaar(out, shape);
+    case 'bazaar': return bazaar(out, shape, look);
     case 'observatory': return observatory(out, shape, look);
     case 'pharos': return pharos(out, shape, look);
     case 'tilted': return tilted(out, shape);
@@ -434,6 +435,8 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'horns': return horns(out, shape);
     case 'lobed': return lobed(out, shape);
     case 'deco': return deco(out, shape);
+    case 'citadelgate': return citadelgate(out, shape, look);
+    case 'storeyed': return storeyed(out, shape, look);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

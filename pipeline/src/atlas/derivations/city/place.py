@@ -427,6 +427,9 @@ CAHOKIA = City("cahokia", 38.6500, -90.0900, first=600, low=90.0, base=125.0)
 # to the south-west, does not fit. The plain lies 3 to 8 m above the sea and the mound of Ur rises to about 20 m. The story begins
 # with the village of the Ubaid time. The finer ground in the middle holds none of the mound, whose cells are 20 m wide.
 UR = City("ur", 30.9800, 46.1400, first=-4499)
+# The citadel, on its hill between the covered markets and the plain of the Quwayq. The river's gardens, the villages around the city, and the
+# springs of Hailan in the north, whose water an aqueduct brought to it, all lie on its ground. The city lies about 390 m up.
+ALEPPO = City("aleppo", 36.1990, 37.1600, first=-2499, low=200.0, base=390.0)
 
 # Two and a half kilometres north of the Great Enclosure, so that the hill, the valley and the Great Enclosure lie on the finer ground in the
 # middle, and Lake Mutirikwe with its dam in the north-east, the road to Masvingo in the north-west and the hills around on the rest.

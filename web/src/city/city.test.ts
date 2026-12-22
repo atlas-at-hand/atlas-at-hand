@@ -358,6 +358,29 @@ describe('shapes', () => {
     expect(top(arg, 'ruin').high).toBeLessThan(whole.high);
   });
 
+  it("builds Aleppo's citadel gate from the moat to the hall over it, its storeyed minaret, and its markets, whole or fallen", () => {
+    const heights = (shape: Shape, look: 'whole' | 'early' | 'ruin') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 30], turn: 180, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      const rows = Array.from({ length: out.count }, (_, i) => [0, 1, 2].map((k) => view.getFloat32(i * SOLID_STRIDE + 4 * k, true)));
+      return { high: Math.max(...rows.map((r) => r[2]!)) - 30, low: Math.min(...rows.map((r) => r[2]!)) - 30, far: Math.max(...rows.map((r) => r[1]!)) };
+    };
+    const gate: Shape = { kind: 'citadelgate', width: 17, depth: 13, height: 20, bridge: [62, 7, 24], block: [32, 24, 57] };
+    const whole = heights(gate, 'whole');
+    expect(whole.high).toBeCloseTo(58.5, 1);
+    // The bridge stands in the moat, and its front looks south, so the gate block lies to the north of the tower.
+    expect(whole.low).toBeLessThan(-10);
+    expect(whole.far).toBeGreaterThan(85);
+    expect(heights(gate, 'ruin').high).toBeLessThan(45);
+    const minaret: Shape = { kind: 'storeyed', side: 5, height: 45 };
+    expect(heights(minaret, 'whole').high).toBeCloseTo(46.4, 1);
+    expect(heights({ ...minaret, built: 0.5 }, 'early').high).toBeLessThan(27);
+    expect(heights(minaret, 'ruin').high).toBeLessThan(6);
+    const lane: Shape = { kind: 'bazaar', stone: true, width: 8, height: 8, path: [[-40, 0], [0, 0], [40, 5]] };
+    expect(heights(lane, 'ruin').high).toBeLessThan(heights(lane, 'whole').high - 2);
+  });
+
   it('puts the spire of Mandalay over its hall, and leaves a floor or walls where it burned', () => {
     const hall: Shape = { kind: 'pyatthat', width: 40, depth: 30, height: 44, tiers: 7, base: 2, wall: 6, roofs: 3, side: 12, colour: 'teak' };
     expect(highest(hall)).toBeCloseTo(44, 0);

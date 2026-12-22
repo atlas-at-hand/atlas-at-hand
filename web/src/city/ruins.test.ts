@@ -23,7 +23,7 @@ const top = (out: Solids) => Math.max(...corners(out).map(({ z }) => z));
 
 /** The pipeline writes paths, traces and the towers of castles in metres. The recipes have them as latitudes and longitudes. */
 function placed(shape: Shape): Shape {
-  if (!['ark', 'arg', 'fort', 'sphinxes'].includes(shape.kind)) return shape;
+  if (!['ark', 'arg', 'bazaar', 'fort', 'sphinxes'].includes(shape.kind)) return shape;
   return JSON.parse(JSON.stringify(shape), (key, value) => {
     if (!['path', 'trace', 'towers'].includes(key)) return value;
     const [[lat0, lon0]] = value;
