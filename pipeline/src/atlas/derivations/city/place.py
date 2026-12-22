@@ -417,6 +417,11 @@ POMPEII = City("pompeii", 40.7650, 14.4800, first=-899, low=-30.0, step=0.025)
 # The bottom land beside the Mississippi lies about 125 m up, and the bluffs rise to some 190 m.
 CAHOKIA = City("cahokia", 38.6500, -90.0900, first=600, low=90.0, base=125.0)
 
+# East of the ruins, so that the whole Maya town on its shelf at the foot of the mountains lies on the finer ground in the middle, and
+# Santo Domingo de Palenque, the airport and the station of the Tren Maya, the plain towards the Usumacinta and the first ranges of the Sierra
+# on the rest. The plain lies about 40 m up, the plazas some 200 m, and the ridges behind them rise beyond 700 m.
+PALENQUE = City("palenque", 17.4890, -92.0350, first=-225, base=180.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

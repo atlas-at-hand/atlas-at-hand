@@ -794,6 +794,30 @@ export type Shape =
   | { kind: 'deckarch'; length: number; spans: number; width: number; deck: number; rise: number; approach?: number }
   | { kind: 'steamboat'; width: number; depth: number; height: number; stern?: boolean }
   | { kind: 'bottle'; diameter: number; height: number; legs: number }
+  /**
+   * Palenque (palenque.ts). A temple on a pyramid `height` high in `tiers`, with a flat `top` that lies `back` metres behind the
+   * middle, and on it a `temple` (width, depth and height without its comb) with `doors` between thin piers, a sloping roof and a
+   * pierced `comb`. What was `kept` stands with its vaults under the forest and as a ruin; the rest are walls or mounds.
+   */
+  | {
+      kind: 'mansard'; width: number; depth: number; height: number; tiers?: number; top?: [width: number, depth: number]; back?: number;
+      temple: [width: number, depth: number, height: number]; doors?: number; comb?: number; stair?: number; kept?: boolean; colour?: 'red' | 'white' | 'stone';
+    }
+  /** A vaulted gallery on a plinth `base` high, `lift` metres over the ground where it stands on the Palace's platform, open to `both` sides, or four around a `court`. */
+  | {
+      kind: 'casa'; width: number; depth: number; height: number; doors?: number; lift?: number; base?: number; both?: boolean; comb?: number;
+      court?: boolean; kept?: boolean; colour?: 'red' | 'white' | 'stone';
+    }
+  /** A great platform with a stair `stair` wide to its front and others to its sides. */
+  | {
+      kind: 'basamento'; width: number; depth: number; height: number; tiers?: number; stair?: number; right?: number; rear?: number; left?: number;
+      colour?: 'red' | 'white' | 'stone';
+    }
+  /** The tower of the Palace, without its roof where it is `open`. Its height counts from the platform, `lift` metres up. */
+  | { kind: 'torre'; side: number; height: number; storeys: number; lift: number; open?: boolean }
+  /** A stream under a vault that runs from back to front, and a bridge over a vault. */
+  | { kind: 'conduit'; length: number; width: number; height: number; fallen?: number }
+  | { kind: 'corbel'; width: number; length: number; height: number; span: number; kept?: boolean }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';
@@ -880,12 +904,12 @@ export interface Line {
   points: [number, number, number, number][];
 }
 
-/** Streets and roads, as strips on the ground. */
+/** Streets and roads, and channels and brooks too narrow for the map's water, as strips on the ground. */
 export interface Way {
   from: number;
   to: number;
   width: number;
-  surface: 'stone' | 'earth' | 'asphalt' | 'rail';
+  surface: 'stone' | 'earth' | 'asphalt' | 'rail' | 'water';
   points: [number, number][];
 }
 

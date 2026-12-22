@@ -532,6 +532,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - The whole country from Geofabrik, as it was on 1 January 2026, like the other extracts. Reading the 26 km around the Zócalo takes about 4 minutes the first time. Overture has about four times as many outlines there, so the houses come from `overture-mexico-city-2026`.
 - Around Teotihuacan it has about 1,700 buildings, among them the platforms of the ancient city as `historic` areas, which `content/teotihuacan/landmarks.yaml` takes its places from. The San Juan is a `waterway=river` line only below the ruins.
+- Around Palenque it has the ruins in the centre as `historic=ruins` areas with their names, turned as the buildings are, and few houses of the town. The town's streets are complete. Of the streams of the ruins only the Otulum has a full line, and the river Michol begins as a line two kilometres north of the ruins. Two landmarks to name: way 160083180 is called "Templo XII", but is the temple that INAH calls XII-A. The Tren Maya and the older railway are both `railway=rail`, told apart by their names ("Tren Maya", "Línea FA").
 
 ### openstreetmap-peru-2026
 

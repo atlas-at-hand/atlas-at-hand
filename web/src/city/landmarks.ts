@@ -57,6 +57,7 @@ import { degah, shikhara, stupa } from './kathmandu';
 import { sahel } from './timbuktu';
 import { estelas, peten, platform, twins, vaulted } from './tikal';
 import { hittite } from './hattusa';
+import { basamento, casa, conduit, corbel, mansard, torre } from './palenque';
 import { harappan, khuhi, thul } from './mohenjo';
 import { octagon, portico, sheds, shrine } from './portico';
 import { ragged } from './ruins';
@@ -358,6 +359,12 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'deckarch': return deckarch(out, shape);
     case 'steamboat': return steamboat(out, shape);
     case 'bottle': return bottle(out, shape);
+    case 'mansard': return mansard(out, shape, look);
+    case 'casa': return casa(out, shape, look);
+    case 'basamento': return basamento(out, shape, look);
+    case 'torre': return torre(out, shape, look);
+    case 'conduit': return conduit(out, shape, look);
+    case 'corbel': return corbel(out, shape, look);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

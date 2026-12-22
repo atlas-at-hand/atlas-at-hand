@@ -445,6 +445,11 @@ export const CITIES = [
     id: 'cahokia', lat: 38.65, lon: -90.09, reach: 13_000,
     home: { lat: 38.6578, lon: -90.0636, height: 1_900, tilt: 60, heading: 12 },
   },
+  {
+    // From over the north-east of the ruins, with the Palace and its tower in the middle, the Temple of the Inscriptions behind it and the mountains beyond.
+    id: 'palenque', lat: 17.489, lon: -92.035, reach: 13_000,
+    home: { lat: 17.4841, lon: -92.0463, height: 750, tilt: 60, heading: 205 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

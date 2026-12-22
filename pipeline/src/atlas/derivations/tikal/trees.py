@@ -33,6 +33,8 @@ CELL, PATCH = 13.0, 260.0
 YARD, AFTER = 12.0, (15, 90)
 # Trees on the banks of the reservoirs: one for so many square metres of a strip this wide.
 GROVE, STRIP = 60.0, 22.0
+# The Great Plaza of Tikal, on the city's plane.
+MIDDLE = (-60.0, 0.0)
 
 
 def _picture(shapes: list[tuple], fill: float, dtype="float32") -> np.ndarray:
@@ -56,12 +58,12 @@ def _patches(rng: np.random.Generator) -> np.ndarray:
     return np.clip(ranks, 0, 1)
 
 
-def cut(clearing: dict, x: np.ndarray, y: np.ndarray, rank: np.ndarray) -> np.ndarray:
-    """The year in which the forest of each place was cut, or infinity where it never was."""
+def cut(clearing: dict, x: np.ndarray, y: np.ndarray, rank: np.ndarray, middle: tuple[float, float] = MIDDLE) -> np.ndarray:
+    """The year in which the forest of each place was cut, or infinity where it never was. Distances count from `middle`."""
     years = np.array([place.year(v) for v in clearing["years"]], float)
     far = np.array([row["at"] for row in clearing["shares"]], float)
     table = np.array([row["cut"] for row in clearing["shares"]], float)
-    away = np.hypot(x + 60, y)
+    away = np.hypot(x - middle[0], y - middle[1])
     # The share cut by each of the years at each place, and then the year at which it passes the place's rank.
     shares = np.stack([np.interp(away, far, table[:, i]) for i in range(len(years))])
     out = np.full(x.shape, np.inf)
@@ -72,9 +74,9 @@ def cut(clearing: dict, x: np.ndarray, y: np.ndarray, rank: np.ndarray) -> np.nd
     return out
 
 
-def forest(geography: dict, land: np.ndarray, buildings: list, taken: list[tuple], water, fields: list, seed: int = 869) -> np.ndarray:
+def forest(geography: dict, land: np.ndarray, buildings: list, taken: list[tuple], water, fields: list, seed: int = 869, middle: tuple[float, float] = MIDDLE) -> np.ndarray:
     """Stands of trees for buildings.write. `buildings` holds every house, `taken` areas with the years in which no tree
-    grew there, `water` the ponds of today and before, and `fields` the open land of today."""
+    grew there, `water` the ponds of today and before, and `fields` the open land of today. The forest is cut around `middle` first."""
     rng = np.random.default_rng(seed)
     rank = _patches(rng)
     first = place.here().first - 11
@@ -98,7 +100,7 @@ def forest(geography: dict, land: np.ndarray, buildings: list, taken: list[tuple
         ridge = relief.sample(land, x, y)
         # In the swamps the scrub was hardly touched, but for their edges.
         place_rank = 1 - (1 - _at(rank, x, y)) * np.clip(ridge * 1.6, 0, 1)
-        felled = np.minimum(cut(geography["clearing"], x, y, place_rank), _at(begun, x, y) - 5)
+        felled = np.minimum(cut(geography["clearing"], x, y, place_rank, middle), _at(begun, x, y) - 5)
         back = np.maximum(rng.triangular(*geography["clearing"]["back"], len(x)), _at(left, x, y) + rng.uniform(*AFTER, len(x)))
         back = np.maximum(back, felled + 40)
         tall = np.where(ridge > 0.5, rng.uniform(*RIDGE, len(x)), rng.uniform(*SWAMP, len(x))) * np.where((ridge > 0.3) & (ridge <= 0.5), 1.6, 1)

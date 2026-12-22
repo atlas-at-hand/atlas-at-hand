@@ -66,7 +66,7 @@ export const WAY_STRIDE = 24;
 
 /** Streets as strips with a left and a right edge, cut so that they can follow the ground. A part ends before it has more than `most` corners. */
 export function strips(ways: readonly Way[], step = 30, most = MOST_CORNERS): CityShapes['ways'] {
-  const SURFACES = ['stone', 'earth', 'asphalt', 'rail'];
+  const SURFACES = ['stone', 'earth', 'asphalt', 'rail', 'water'];
   const rows: number[][] = [];
   const triangles: number[] = [];
   const parts: WayPart[] = [];

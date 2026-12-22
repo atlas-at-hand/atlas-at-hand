@@ -189,6 +189,7 @@ uniform vec4 paddyBox;
 uniform float paddyGridInside;
 // How much more of the yards is grass.
 uniform float lawns;
+uniform float closedWoods;
 // What roofs look like from far away, in old times and today.
 uniform vec3 oldRoofs;
 uniform vec3 newRoofs;
@@ -336,7 +337,8 @@ void main() {
   float valley = mix(1.0, smoothstep(0.12, 0.38, ground.b), dry);
   float fieldsNow = mix(ground.b, smoothstep(0.6, 0.9, ground.b), dry);
   float tilledHere = tilled * flat_ * mix(sown, fieldsNow, modern);
-  float wildHere = smoothstep(0.50, 0.60, patches) * wildness;
+  // Where the forest can close over the whole land, wildness is the share that it covers.
+  float wildHere = mix(smoothstep(0.50, 0.60, patches) * wildness, smoothstep(0.70 - 0.5 * wildness, 0.80 - 0.5 * wildness, patches), closedWoods);
   // Over the atlas's landscape from high up, the fields stay.
   float fieldsKept = 0.0;
   if (ownFields > 0.0) {
@@ -501,7 +503,7 @@ void main() {
   float pixel = max(length(fwidth(at.xy)), 0.01);
   float fine = 1.0 - smoothstep(0.3, 2.0, pixel);
   float grain = mix(0.5, noise(at.xy * 1.3), fine);
-  vec3 surface = kind == 0 ? vec3(0.46, 0.44, 0.41) : kind == 1 ? vec3(0.64, 0.55, 0.41) : kind == 2 ? vec3(0.40, 0.40, 0.41) : vec3(0.45, 0.40, 0.36);
+  vec3 surface = kind == 0 ? vec3(0.46, 0.44, 0.41) : kind == 1 ? vec3(0.64, 0.55, 0.41) : kind == 2 ? vec3(0.40, 0.40, 0.41) : kind == 4 ? vec3(0.27, 0.40, 0.38) : vec3(0.45, 0.40, 0.36);
   surface *= 0.92 + 0.16 * grain;
   if (kind == 2) surface = mix(surface, vec3(0.85), fine * step(0.97, 1.0 - abs(side.x)) * step(0.5, fract(side.y / 9.0)) * 0.7);
   if (kind == 3) surface = mix(surface, vec3(0.30), fine * step(0.75, fract(side.y / 0.8)) * 0.6);

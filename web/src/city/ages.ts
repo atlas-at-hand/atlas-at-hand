@@ -63,6 +63,8 @@ export interface Ground {
   silt?: number;
   /** How much more of the yards between old buildings is grass, from 0 to 1, where the city's courts had lawns and trees. */
   lawns?: number;
+  /** 1 where `wild` is the share of the land under forest, up to all of it. Otherwise woods cover half the land at most. */
+  closedWoods?: number;
   /** Below which height in metres the streets are drawn, where long avenues across fields would show as lines from higher up. */
   waysBelow?: number;
   /** Above which height in metres walls, banks and bridges along lines are left out, where they would draw thin lines across the fields. */
