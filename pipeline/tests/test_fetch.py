@@ -3,7 +3,7 @@ import hashlib
 
 import pytest
 
-from atlas.fetch import ChecksumMismatch, Download, fetch, load_lock, raw_path
+from atlas.fetch import ChecksumMismatch, Download, NotTheFile, fetch, load_lock, raw_path
 
 TODAY = dt.date(2026, 11, 26)
 
@@ -51,6 +51,15 @@ def test_a_source_can_write_its_own_file(tmp_path):
     lock = run(tmp_path, [part])
     assert lock.get("part.parquet").url == "s3://bucket/world?bbox=1,2,3,4"
     assert raw_path(tmp_path / "data", lock.get("part.parquet").sha256).read_bytes() == b"a part of the world"
+
+
+def test_a_web_page_is_not_the_file(tmp_path, remote):
+    lock = run(tmp_path, [download(remote, "a.nc", md5=None)])
+    raw_path(tmp_path / "data", lock.get("a.nc").sha256).unlink()
+    (remote / "a.nc").write_bytes(b"\n<!DOCTYPE html>\n<title>Temporary unavailability of services</title>")
+    with pytest.raises(NotTheFile):
+        run(tmp_path, [download(remote, "a.nc", md5=None)])
+    assert load_lock(tmp_path, "test-source") == lock
 
 
 def test_retries_transient_errors(tmp_path, remote, monkeypatch):
