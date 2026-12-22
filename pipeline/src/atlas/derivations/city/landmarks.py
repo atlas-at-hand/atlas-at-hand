@@ -69,7 +69,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "halletoren", "stadspoort", "raadhuis", "kerk", "kraan", "staakmolen",
          "ark", "darvoza", "samanid", "kalon", "chorminor", "toqi",
          "arg", "manar",
-         "bowstring", "urns"}
+         "bowstring", "urns",
+         "babylonian"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -78,7 +79,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "ubosot", "prasat", "mezquita",
          "khmer",
          "sahel",
-         "hittite"}
+         "hittite",
+         "babylonian"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -94,7 +96,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "khmer": 6,
           "degah": 3, "stupa": 4, "shikhara": 3,
           "sahel": 4,
-          "hittite": 3}
+          "hittite": 3,
+          "babylonian": 3}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # Banks of seats on a slope, with a level floor in front.
@@ -228,6 +231,12 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return shapely.union_all([place.rectangle(x, y, wide, shape["depth"], turn), place.rectangle(*spot, side, side, turn)])
     if kind == "urns":
         return place.rectangle(x, y, shape["count"] * shape["spacing"], 8, turn)
+    if kind == "babylonian" and shape.get("stair"):
+        # The stair stands out of the front of a temple tower.
+        a, reach = np.radians(turn), shape["stair"][1]
+        ahead = (shape["depth"] + reach) / 2
+        return shapely.union_all([place.rectangle(x, y, shape["width"], shape["depth"], turn),
+                                  place.rectangle(x + np.sin(a) * ahead, y + np.cos(a) * ahead, shape["stair"][0], reach, turn)])
     if kind == "gate":
         return place.rectangle(x, y, shape["width"] + 2 * shape["tower"], shape["tower"] * 1.1, turn)
     if kind == "mosque" and shape.get("court"):

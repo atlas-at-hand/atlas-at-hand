@@ -146,6 +146,11 @@ export const CITIES = [
     home: { lat: 16.4655, lon: 107.5815, height: 2_600, tilt: 58, heading: -37 },
   },
   {
+    // From the north over the Ishtar Gate, along the Processional Way to the temple tower and Esagila, with the river on the right.
+    id: 'babylon', lat: 32.54, lon: 44.424, reach: 13_000,
+    home: { lat: 32.5405, lon: 44.4218, height: 1_900, tilt: 58, heading: 165 },
+  },
+  {
     // From over the south of Heijō-kyō, up the Suzaku avenue to the palace, with Kōfuku-ji and Tōdai-ji on the right.
     id: 'nara', lat: 34.68, lon: 135.812, reach: 13_000,
     home: { lat: 34.662, lon: 135.803, height: 4_600, tilt: 58, heading: 10 },

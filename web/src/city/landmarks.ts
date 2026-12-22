@@ -7,6 +7,7 @@ import { campanile } from './venice';
 import { halletoren, kerk, kraan, raadhuis, staakmolen, stadspoort } from './bruges';
 import { ark, chorminor, darvoza, kalon, samanid, toqi } from './bukhara';
 import { arg, manar } from './herat';
+import { babylonian } from './babylon';
 import { bowstring, urns } from './hue';
 import { battistero, comune, fiore, giotto, ottagono, PIETRAFORTE, shopbridge, toscana } from './florence';
 import { khmer } from './angkor';
@@ -297,6 +298,7 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'manar': return manar(out, shape, look);
     case 'bowstring': return bowstring(out, shape);
     case 'urns': return urns(out, shape);
+    case 'babylonian': return babylonian(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

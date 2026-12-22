@@ -1056,6 +1056,17 @@ The last capital of the emperors of Vietnam, from villages by the Perfume River 
 - **Speed** on an M1 MacBook with 8 GB while the map turns over the palace, in a large sharp window: 27 frames a second today (34 ms and 5.6 million triangles) and 25 in 1880 (38 ms, 5.8 million). It has not been measured on a real phone.
 - **Size:** 11 MB on disk for all dates. Deriving takes 160 seconds.
 
+## The city of Babylon (2026-12-22)
+
+From a small town of the kings of Akkad in 2300 BCE to today in 32 stages: the governors of Ur, the first kings, Hammurabi, the Hittite sack, the Kassites, Tukulti-Ninurta, Marduk's return, the raids, the double kings of Assyria, Sennacherib's destruction, Esarhaddon, the war of the brothers, Nabopolassar, Nebuchadnezzar II, the Ishtar Gate and the tower, Cyrus, the revolts against Xerxes, Alexander, Seleucia, the Greek theatre, the last tablet, Trajan, the village Babel, Hillah in 1101, the brick diggers, Koldewey, Hillah in 1917, Saddam Hussein's rebuilding, Camp Alpha and the World Heritage of 2019.
+
+- **What is known:** 103 landmarks, those that stand or can be seen as ruins on their outlines in OpenStreetMap. The walls, moats, gates, bridge and Processional Way follow four free plans of the dig, set on the ground by the ruins. One new shape (`babylonian`) draws the buildings around courts, the temple tower in steps, the double gates and the glazed walls. Today's houses, about 90,000, are Overture's outlines, but of those inside the ruins only the real ones, because the programs took old walls for houses.
+- **What is estimated:** every ordinary house from before our time, most streets, the canals, the whole western city, which nobody has dug, the places of temples known only from the list Tintir, the years of most of Hillah's buildings, and the year 700 in which the river takes its new bed.
+- **Debated, and said so in the texts:** the dates before 1000 BCE (middle chronology), how much Sennacherib destroyed, what became of the tower under Xerxes, its height (drawn at 66 metres), and the Hanging Gardens, which stand as doubtful on the Western Outwork.
+- **Known flaws:** seen from 30 km up the fields around the ancient city fade into the desert of the satellite picture. The Lion of Babylon is a plain block. The ruins of the inner walls are low mounds of one width.
+- **Speed** on this MacBook while the map turns over the palaces, in a large sharp window: 33 frames a second in 561 BCE (29 ms and 4.2 million triangles) and 31 today (30 ms, 3.2 million), and 38 over Hillah. It has not been measured on a real phone.
+- **Size:** 7.8 MB on disk for all dates. Deriving takes 82 seconds.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

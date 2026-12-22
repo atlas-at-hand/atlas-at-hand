@@ -649,6 +649,21 @@ changed, and the heights of the ground from the same Copernicus WorldDEM-30 as a
 Constantinople, with the same terms. The texts, landmarks and outlines in
 `content/hue/` are the atlas's own.
 
+The houses, streets, waters, walls and trees of Babylon and Hillah (`babylon/`
+in a release) are derived from OpenStreetMap and from the buildings of the
+Overture Maps Foundation, which joins data of OpenStreetMap and Microsoft. Both
+are under the Open Database License, and so are these. The lines of the city
+walls, the moats, the old bed of the Euphrates and the Processional Way follow
+plans on Wikimedia Commons, changed: "Map of Babylon with major areas" by
+Projectstudy (CC BY-SA 4.0), "Babylone site fr.png" by Zunkir and "Babylon
+map.png" by Jona Lendering of Livius (both CC BY-SA 3.0), and Robert Koldewey's
+plan of 1919 (public domain). The heights of the ground come from the same
+Copernicus WorldDEM-30 as at Constantinople, with the same terms, changed, and
+the years and heights of houses built after 1975 from GHS-BUILT-S and
+GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed. The texts, landmarks and outlines in `content/babylon/` are the
+atlas's own, under CC BY-SA 4.0.
+
 The houses, streets, canals and trees of Herat (`herat/` in a release) are
 derived from OpenStreetMap, under the Open Database License, and so are these.
 The heights of the ground come from the same Copernicus WorldDEM-30 as at

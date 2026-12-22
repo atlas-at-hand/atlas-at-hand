@@ -270,6 +270,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### openstreetmap-iraq-2026
 
 - The whole country from Geofabrik, as it was on 1 January 2026, 87 MB. Around Baghdad it has 77,052 buildings in the 26 km square, against about 430,000 houses in Overture's outlines once their pieces are joined, so the houses come from Overture and the streets, the river, the lakes and the landmarks from here.
+- Around Babylon the ruins are `building=yes` or `historic` outlines, some with the walls of single rooms, and the flooded ditch of the temple tower is a pond. The round tanks of Hillah's waterworks are pieces of the river, so `derivations/babylon/river.py` leaves out the small ones.
 
 ### openstreetmap-beijing-2026
 
@@ -481,6 +482,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Around Quito (`overture-quito-2026`) 321,487 outlines come from Google, 159,266 from Microsoft and 158,021 from OpenStreetMap.
 - Around Lisbon (`overture-lisbon-2026`) OpenStreetMap is complete north of the Tagus, but south of it Seixal, Almada and Barreiro lack most houses, and Loures in the north some. Microsoft's outlines fill them in (`athens/gaps.py`). The City of Lisbon's own footprints are CC0 and have 14% more outlines than OpenStreetMap inside the city, but neither has a year or a height.
 - Around Hanoi (`overture-hanoi-2026`) 533,272 outlines come from Google, 203,103 from Microsoft and 174,604 from OpenStreetMap.
+- Around Babylon and Hillah (`overture-babylon-2026`) 167,933 outlines come from Microsoft and 1,139 from OpenStreetMap. Among the ruins Microsoft's programs took walls that were dug out for houses, so inside `site` of `content/babylon/geography.yaml` only the named ones stay. When the network is slow, reading the box of all 512 files of a release fails again and again. Overture's STAC catalogue (`https://stac.overturemaps.org/<release>/buildings/building/collection.json`) gives the box of each file, and a dataset of only the files that touch the city holds the same outlines.
 - Around Huế (`overture-hue-2026`) 321,220 outlines come from Google, 119,748 from Microsoft and 8,605 from OpenStreetMap.
 - Around Bangkok (`overture-bangkok-2026`) 832,295 of the 1,280,026 outlines come from Google Open Buildings, 274,716 from OpenStreetMap and 173,015 from Microsoft. Only 1,155 have a height and 21,567 a number of floors. Google's outlines often join a whole row of shophouses into one.
 - Around Gyeongju (`overture-gyeongju-2026`) 23,880 outlines come from Shi and others (2023) and 6,672 from OpenStreetMap, which alone has fewer than 7,000 houses in the box.
