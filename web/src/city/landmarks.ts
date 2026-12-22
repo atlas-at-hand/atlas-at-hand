@@ -12,6 +12,7 @@ import { apadana, crag, cruciform, kaba, relief, takht, tentcity } from './perse
 import { bowstring, urns } from './hue';
 import { chinthe, kaunghmu, meru, pahto, pyatthat, stelae, teak, turrets } from './mandalay';
 import { horse, megaron, ramp, trench } from './troy';
+import { reedboat, reedhall, shaftgrave, shelter, ziggurat } from './ur';
 import { battistero, comune, fiore, giotto, ottagono, PIETRAFORTE, shopbridge, toscana } from './florence';
 import { khmer } from './angkor';
 import { niche, tianshu } from './luoyang';
@@ -321,6 +322,11 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'ramp': return ramp(out, shape);
     case 'trench': return trench(out, shape);
     case 'horse': return horse(out, shape);
+    case 'ziggurat': return ziggurat(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'shaftgrave': return shaftgrave(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'reedhall': return reedhall(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'reedboat': return reedboat(out, shape);
+    case 'shelter': return shelter(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

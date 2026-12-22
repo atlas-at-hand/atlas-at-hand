@@ -314,6 +314,7 @@ const en = {
   'cityEnterText.lima': 'See the temples of the Rímac valley, the City of the Kings and its port of Callao, and Lima today, up close.',
   'cityEnterText.quito': 'See Quito up close, from the Inca town in its valley under Pichincha to the colonial city of churches and today.',
   'cityEnterText.machu_picchu': 'See the Inca build Machu Picchu on its ridge, the forest take it, and its ruins cleared again, up close.',
+  'cityEnterText.ur': 'See Ur up close, from a village of reeds and the royal graves to the ziggurat of the moon god, the desert mound and Nasiriyah today.',
   'cityEnterText.troy': 'See the nine cities of Troy rise one on another, its bay fill with silt, and the excavators open the hill, up close.',
   'cityEnterText.hattusa': 'See Hattusa, the Hittite capital, rise, burn and come out of the ground again, up close.',
   'cityEnterText.kaifeng': 'See the Song capital and the cities that the Yellow River buried one on top of another, up close.',

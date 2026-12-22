@@ -1,0 +1,669 @@
+# The landmarks of Ur, Tell al-Ubaid and Nasiriyah, with the recipe each one is drawn from (web/src/city/landmarks.ts and
+# ur.ts know the shapes). The keys are explained at the top of content/rome/landmarks.yaml. The places of the ziggurat, the
+# Giparu, Ganunmah, E-hursag, the graves and 1 Old Street are those of OpenStreetMap. The others in the walled city are read
+# from the plan that the README names, and can be wrong by 10 to 30 metres. Sizes are the excavators' where the sources give them.
+# Heights are estimates. Years before 1000 BCE follow the middle chronology.
+# New here: the temple tower on a rectangle (ziggurat), the width, the depth and the top of each of its `tiers`, the last one a
+# `temple`, the width, the reach and the top of its three stairs (`stair`), and how high it is as a ruin (`stump`). `rebuilt` puts
+# new brick around that. A grave cut into the ground (shaftgrave) has a `ramp` and a stone `chamber`; the map's ground has no holes,
+# so banks of earth stand around it instead. Then a hall of reeds (reedhall), a boat of reeds or `planks` (reedboat) and a concrete
+# shelter for a war plane (shelter). The other buildings of brick are Babylon's `babylonian`.
+
+# The temple of the moon god
+- {id: ziggurat, name: "Ziggurat of Ur", at: [30.96284, 46.10309], turn: 56.5, rank: 1, evidence: standing,
+   shape: {kind: ziggurat, width: 62.5, depth: 43, height: 25, tiers: [[62.5, 43, 11], [36, 26, 16.7], [21, 15, 19.5], [12, 8.5, 25]], stair: [7, 28, 11], temple: white, stump: 17},
+   phases: [[-2103, -2085, whole, {kind: ziggurat, width: 62.5, depth: 43, height: 8, tiers: [[62.5, 43, 6], [50, 32, 8]], stair: [7, 18, 6], stump: 8}], [-2085, -1737, whole], [-1737, -1389, floor], [-1389, -700, whole], [-700, -547, floor], [-547, -300, whole, {kind: ziggurat, width: 62.5, depth: 43, height: 34, tiers: [[62.5, 43, 11], [49, 33, 14.5], [43, 28, 18], [37, 23, 21.5], [31, 18.5, 25], [25, 14.5, 28], [15, 10, 34]], stair: [7, 28, 11], temple: blue, stump: 17}], [-300, -100, floor], [-100, 1923, ruin], [1923, 1980, floor], [1980, now, whole, {kind: ziggurat, width: 62.5, depth: 43, height: 17, tiers: [[62.5, 43, 11], [36, 26, 16.7]], stair: [7, 28, 11], stump: 17, rebuilt: true}]],
+   built: "about 2100 BCE, begun by Ur-Nammu and finished by Shulgi; raised again by Nabonidus after 556 BCE; front and stairs rebuilt in the 1980s",
+   text: "The temple tower of Nanna, the moon god, 62.5 by 43 metres, the best kept in southern Iraq. Its core is mud brick, its face baked brick in bitumen, with small holes that let the core dry. Three stairs meet at a gate 11 metres up. Only the first stage and the foot of the second are left, so everything above them is a guess, and so are the seven stages of Nabonidus.", wiki: Ziggurat_of_Ur}
+- {id: uruk-temple, name: "Building with clay cones", at: [30.96284, 46.10309], turn: 56.5, rank: 2, evidence: inferred,
+   shape: {kind: ziggurat, width: 38, depth: 26, height: 9, tiers: [[38, 26, 4], [22, 14, 9]], stair: [4, 9, 4], temple: white},
+   phases: [[-3400, -2850, whole]],
+   built: "about 3400 to 2900 BCE, an estimate",
+   text: "Bricks and coloured cones of clay from the time of Uruk lay under the later ziggurat. They were pressed into walls as a mosaic, so a great building stood here. Its shape is a guess.", wiki: fr:Ur_(Mésopotamie)}
+- {id: archaic-temple, name: "Early temple on its terrace", at: [30.96284, 46.10309], turn: 56.5, rank: 2, evidence: inferred,
+   shape: {kind: ziggurat, width: 46, depth: 32, height: 12, tiers: [[46, 32, 6], [24, 16, 12]], stair: [5, 14, 6], temple: white},
+   phases: [[-2850, -2103, whole]],
+   built: "about 2850 BCE, an estimate, and built again under the first dynasty",
+   text: "Before the ziggurat a temple stood on a platform at the same place, behind a wall up to 9 metres thick. The new tower swallowed it.", wiki: de:Ur_(Stadt)}
+- {id: temple-kitchens, name: "Kitchens of the early temple", at: [30.96332, 46.10337], turn: 56.5, rank: 4, evidence: excavated,
+   shape: {kind: babylonian, width: 34, depth: 22, height: 4.5, courts: [[-7, 0, 10, 10], [9, 0, 8, 8]], plain: true},
+   phases: [[-2800, -2103, whole]],
+   built: "about 2800 BCE, an estimate",
+   text: "Two groups of rooms with large ovens in the court of the early temple. Woolley took them for the kitchens where the god's meals were cooked.", wiki: de:Ur_(Stadt)}
+- {id: ziggurat-court, name: "Court of the ziggurat", at: [30.96286, 46.10318], turn: 56.5, rank: 3, evidence: excavated,
+   shape: {kind: babylonian, width: 140, depth: 112, height: 6, courts: [[0, -2, 120, 84]], plain: true},
+   phases: [[-2100, -2003, whole], [-2003, -1970, ruin], [-1970, -1737, whole], [-1737, -1389, ruin], [-1389, -300, whole], [-300, -100, ruin], [1924, now, floor]],
+   built: "about 2100 BCE by Ur-Nammu, rebuilt by Kurigalzu about 1390 BCE and by Sin-balassu-iqbi about 650 BCE",
+   text: "The tower stood on a terrace in a court with rows of rooms in its walls: stores, a kitchen with a great oven and a brewery for the god's table. Court and tower together measured about 140 by 135 metres.", wiki: fr:Ur_(Mésopotamie)}
+- {id: nanna-court, name: "Court of Nanna", at: [30.96353, 46.10378], turn: 56.5, rank: 3, evidence: excavated,
+   shape: {kind: babylonian, width: 80, depth: 62, height: 6, courts: [[0, 0, 64, 42]]},
+   phases: [[-2095, -2003, whole], [-2003, -1970, ruin], [-1970, -1737, whole], [-1737, -1389, ruin], [-1389, -300, whole], [-300, -100, ruin], [1925, now, floor]],
+   built: "about 2095 BCE, an estimate",
+   text: "A paved court of 64 by 42 metres before the ziggurat, between double walls with long rooms. Woolley thought of a store for the god's income. It may also have served the cult.", wiki: fr:Ur_(Mésopotamie)}
+- {id: nanna-temple, name: "Temple of Nanna at the foot of the tower", at: [30.96332, 46.10277], turn: 146.5, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 46, depth: 17, height: 8, courts: [[0, 1, 12, 8]]},
+   phases: [[-2095, -2003, whole], [-1970, -1835, whole]],
+   built: "about 2095 BCE, an estimate",
+   text: "Where the statue of the moon god stood is not known: on top of the tower, or here in rooms on the north-west side of the court, which Warad-Sin pulled down for his bastion.", wiki: de:Ur_(Stadt)}
+- {id: warad-sin-bastion, name: "Bastion of Warad-Sin", at: [30.96344, 46.10268], turn: 326.5, rank: 3, evidence: excavated,
+   shape: {kind: babylonian, width: 38, depth: 15, height: 10, courts: [[0, 0, 4, 9]]},
+   phases: [[-1834, -1737, whole], [-1737, -1300, ruin], [1924, now, floor]],
+   built: "about 1830 BCE by Warad-Sin of Larsa",
+   text: "A massive building of mud brick on the north-west side of the court, its front decorated with half columns. Woolley saw a fortress. It was more likely a new gate.", wiki: Warad-Sin}
+- {id: dublamah, name: "Dublamah", at: [30.96249, 46.10410], turn: 56.5, rank: 2, evidence: excavated,
+   shape: {kind: babylonian, width: 20, depth: 16, height: 9, courts: [[0, 1, 5, 6]], baked: true},
+   phases: [[-2095, -2003, whole], [-2003, -1970, ruin], [-1970, -1737, whole], [-1737, -1389, ruin], [-1389, -300, whole], [-300, -100, ruin], [1925, now, floor]],
+   built: "about 2095 BCE, an estimate; rebuilt with arched doors by Kurigalzu about 1390 BCE",
+   text: "First the great gate of the ziggurat's court, where judgements were given and records kept. The kings of Isin and Larsa closed it and made it a shrine. Taylor found an arch of the later doors in 1854.", wiki: fr:Ur_(Mésopotamie)}
+- {id: ganunmah, name: "Ganunmah, the great storehouse", at: [30.96287, 46.10441], turn: 56.5, rank: 2, evidence: excavated,
+   shape: {kind: babylonian, width: 57, depth: 57, height: 7, courts: [[0, 4, 13, 24]]},
+   phases: [[-2095, -2003, whole], [-2003, -1970, ruin], [-1970, -1737, whole], [-1737, -1389, ruin], [-1389, -300, whole], [-300, -100, ruin], [1922, now, floor]],
+   built: "about 2095 BCE, an estimate, and rebuilt by many kings",
+   text: "A square of 57 metres full of narrow rooms, the store of the temple's goods, where the work of the royal workshops went. Later it was called E-nun-mah.", wiki: fr:Ur_(Mésopotamie)}
+- {id: giparu, name: "Giparu, house of the high priestess", at: [30.96200, 46.10369], turn: 56.5, rank: 1, evidence: excavated,
+   shape: {kind: babylonian, width: 76.5, depth: 79, height: 7, courts: [[-22, 14, 13, 13], [-22, -18, 11, 12], [5, 18, 12, 12], [22, -4, 18, 20]], plain: true},
+   phases: [[-2480, -2103, whole, {kind: babylonian, width: 60, depth: 60, height: 5.5, courts: [[-12, 6, 14, 14], [14, -6, 12, 16]], plain: true}], [-2095, -2003, whole], [-2003, -1955, ruin], [-1955, -1737, whole], [-1737, -1389, ruin], [-1389, -560, whole], [-560, -400, grass], [1926, now, floor]],
+   built: "probably under the first dynasty; rebuilt by Ur-Nammu and Amar-Sin, and by the priestess Enannatumma about 1950 BCE",
+   text: "The house of the high priestess of the moon, often a king's daughter, and the temple of his wife, the goddess Ningal, under one roof. Priestesses were buried under its floors. Woolley found the alabaster disc of Enheduanna here. The building of her time has not been dug, so its shape is a guess.", wiki: Giparu}
+- {id: ningal-temple, name: "Temple of Ningal on the terrace", at: [30.96254, 46.10345], turn: 56.5, rank: 3, evidence: excavated,
+   shape: {kind: babylonian, width: 24, depth: 38, height: 8, courts: [[0, 6, 13, 14]]},
+   phases: [[-1385, -300, whole], [-300, -100, ruin], [1925, now, floor]],
+   built: "about 1390 BCE by Kurigalzu, rebuilt about 650 BCE by Sin-balassu-iqbi",
+   text: "Kurigalzu moved the goddess out of the Giparu and gave her a temple of her own beside the ziggurat. The governor Sin-balassu-iqbi built it again on another plan.", wiki: fr:Ur_(Mésopotamie)}
+- {id: small-temple-north, name: "Small temple on the terrace", at: [30.96335, 46.10320], turn: 56.5, rank: 4, evidence: inferred,
+   shape: {kind: babylonian, width: 17, depth: 14, height: 6, courts: [[0, 2, 7, 5]]},
+   phases: [[-590, -300, whole]],
+   built: "about 590 BCE, an estimate",
+   text: "Nebuchadnezzar II perhaps set two small temples on the terrace. The remains are unclear, and so are place and shape.", wiki: fr:Ur_(Mésopotamie)}
+- {id: ehursag, name: "E-hursag, the mountain house", at: [30.96182, 46.10501], turn: 56.5, rank: 2, evidence: excavated,
+   shape: {kind: babylonian, width: 55, depth: 55, height: 8, courts: [[-10, 8, 16, 16], [14, -8, 11, 11]], baked: true},
+   phases: [[-2088, -2003, whole], [-2003, -1980, ruin], [1923, now, floor]],
+   built: "about 2090 BCE, by Ur-Nammu and Shulgi",
+   text: "A square of 55 metres, probably the palace of the kings or a place where they were worshipped. Half of it is gone. The map of OpenStreetMap calls these walls the museum of Ennigaldi.", wiki: fr:Ur_(Mésopotamie)}
+- {id: mausoleum, name: "Tombs of the kings of Ur", at: [30.96147, 46.10613], turn: 39, rank: 2, evidence: excavated,
+   shape: {kind: babylonian, width: 35, depth: 27, height: 8, courts: [[0, 0, 12, 11]], baked: true},
+   phases: [[-2046, -2003, whole], [-2003, -1960, ruin], [1931, now, floor]],
+   built: "about 2046 BCE, for Shulgi",
+   text: "Three houses in a row over vaulted tombs of baked brick. The middle one has the bricks of Shulgi. The vaults were so deep that ground water came in, and robbers emptied them. Some think that not kings but high priests lay here.", wiki: fr:Ur_(Mésopotamie)}
+- {id: mausoleum-north-west, name: "Tombs of the kings, north-west wing", at: [30.96164, 46.10588], turn: 39, rank: 4, evidence: excavated,
+   shape: {kind: babylonian, width: 24, depth: 20, height: 7, courts: [[0, 0, 8, 8]], baked: true},
+   phases: [[-2038, -2003, whole], [-2003, -1960, ruin], [1931, now, floor]],
+   built: "about 2040 BCE, for Amar-Sin",
+   text: "Amar-Sin added a wing on each side of the building of Shulgi, his father, with vaulted tombs under it.", wiki: fr:Ur_(Mésopotamie)}
+- {id: mausoleum-south-east, name: "Tombs of the kings, south-east wing", at: [30.96131, 46.10636], turn: 39, rank: 4, evidence: excavated,
+   shape: {kind: babylonian, width: 21, depth: 19, height: 7, courts: [[0, 0, 8, 8]], baked: true},
+   phases: [[-2038, -2003, whole], [-2003, -1960, ruin], [1931, now, floor]],
+   built: "about 2040 BCE, for Amar-Sin",
+   text: "Amar-Sin added a wing on each side of the building of Shulgi, his father, with vaulted tombs under it.", wiki: fr:Ur_(Mésopotamie)}
+
+# The graves
+- {id: puabi, name: "Grave of Queen Puabi (PG 800)", at: [30.96075, 46.10579], turn: 40, rank: 1, evidence: excavated,
+   shape: {kind: shaftgrave, width: 12, depth: 9, height: 2.6, ramp: [3, 8], chamber: [4.4, 2.8]},
+   phases: [[-2556, -2540, whole], [-2540, -2400, grass], [1928, now, floor]],
+   built: "about 2550 BCE",
+   text: "A seal beside her named the lady Puabi. She lay in a vault of stone under gold, lapis lazuli and carnelian, and robbers never found her. Three women lay with her in the chamber and more servants in the pit above, 21 or 52 by different counts. Whether she was a queen or a priestess is debated.", wiki: Puabi}
+- {id: pg789, name: "The king's grave (PG 789)", at: [30.96084, 46.10564], turn: 40, rank: 2, evidence: excavated,
+   shape: {kind: shaftgrave, width: 12, depth: 9, height: 2.6, ramp: [3, 9], chamber: [4, 2.6]},
+   phases: [[-2562, -2548, whole], [-2548, -2400, grass], [1928, now, floor]],
+   built: "about 2560 BCE, an estimate",
+   text: "Next to Puabi lay a man with 63 people, among them soldiers with copper helmets, women with lyres, and wagons with their oxen. His chamber had been robbed. The board of the Royal Game of Ur was in it.", wiki: de:Königsfriedhof_von_Ur}
+- {id: pg1237, name: "Great Death Pit (PG 1237)", at: [30.96066, 46.10554], turn: 40, rank: 2, evidence: excavated,
+   shape: {kind: shaftgrave, width: 10, depth: 9, height: 2.6, ramp: [3, 8]},
+   phases: [[-2552, -2538, whole], [-2538, -2400, grass], [1929, now, floor]],
+   built: "about 2550 BCE, an estimate",
+   text: "Seventy-four people lay here in rows, 68 of them women in fine dress, and two golden goats that stand up at a bush. The chamber of the person they followed was never found. How they died is debated: by poison, Woolley thought, or by a blow, as two skulls show.", wiki: Royal_Cemetery_at_Ur}
+- {id: pg779, name: "Grave of the Standard of Ur (PG 779)", at: [30.96095, 46.10550], turn: 40, rank: 3, evidence: excavated,
+   shape: {kind: shaftgrave, width: 12, depth: 10, height: 2.4, ramp: [3, 7], chamber: [8, 7]},
+   phases: [[-2560, -2546, whole], [-2546, -2400, grass], [1928, now, floor]],
+   built: "about 2550 BCE",
+   text: "In this robbed grave of four stone rooms lay the Standard of Ur, a box with pictures of war and of a feast in shell and lapis lazuli. It may have been the grave of king Ur-Pabilsag.", wiki: Royal_Cemetery_at_Ur}
+- {id: pg755, name: "Grave of Meskalamdug (PG 755)", at: [30.96091, 46.10587], turn: 40, rank: 3, evidence: excavated,
+   shape: {kind: shaftgrave, width: 4, depth: 3.5, height: 1.6},
+   phases: [[-2560, -2550, whole], [-2550, -2400, grass], [1928, now, floor]],
+   built: "about 2550 BCE, an estimate",
+   text: "A small grave without followers, but with a helmet, a dagger and bowls of gold. A name on them, Meskalamdug, is also that of a king, who may have been another man.", wiki: de:Königsfriedhof_von_Ur}
+- {id: flood-pit, name: "Woolley's flood pit", at: [30.96102, 46.10629], turn: 40, rank: 3, evidence: inferred,
+   shape: {kind: trench, width: 22, depth: 26, height: 3.5},
+   phases: [[1929, now, whole]],
+   built: "1929, an estimate",
+   text: "A deep shaft through kiln waste and clean clay down to the first huts. Woolley saw the Flood of the Bible in the clay. It was more likely one of many floods of the river. The place in the field of graves is an estimate.", wiki: fr:Ur_(Mésopotamie)}
+- {id: kilns, name: "Kilns of the potters", at: [30.96104, 46.10639], turn: 130, rank: 4, evidence: inferred,
+   shape: {kind: rotunda, diameter: 5.5, height: 2, dome: 2, surface: brick},
+   phases: [[-3700, -2950, whole]],
+   built: "about 3700 BCE, an estimate",
+   text: "Potters fired so many bowls here in the time of Uruk that their waste lay metres deep. This is one example of their kilns.", wiki: Ur}
+
+# The city, its walls, harbours and houses
+- {id: west-harbour-boat, name: "Boat in the west harbour", at: [30.96034, 46.10292], turn: 330, rank: 3, evidence: inferred,
+   shape: {kind: reedboat, width: 4, depth: 14, height: 8},
+   phases: [[-2099, -1740, whole], [-1385, -1000, whole]],
+   built: "an example",
+   text: "Boats of reeds coated with bitumen, or of planks, went up the river and out to the Gulf. Texts name crews, cargoes and the kinds of wood.", wiki: fr:Ur_(Mésopotamie)}
+- {id: north-harbour-boat, name: "Boat from Magan", at: [30.96597, 46.10434], turn: 300, rank: 2, evidence: inferred,
+   shape: {kind: reedboat, width: 6, depth: 20, height: 11, planks: true},
+   phases: [[-2099, -1740, whole]],
+   built: "an example",
+   text: "Ships from Magan, today's Oman, and Dilmun, today's Bahrain, brought copper, hard stone, ivory and pearls, and took back wool, cloth and oil. How this boat looks is a guess.", wiki: Third_Dynasty_of_Ur}
+- {id: north-harbour-boat-2, name: "Boat of a Dilmun trader", at: [30.96624, 46.10392], turn: 20, rank: 4, evidence: inferred,
+   shape: {kind: reedboat, width: 5, depth: 17, height: 9.5, planks: true},
+   phases: [[-2050, -1740, whole]],
+   built: "an example",
+   text: "Traders who sailed to Dilmun paid a tenth of their goods to the temple of Ningal, and gave the goddess small boats of silver.", wiki: fr:Ur_(Mésopotamie)}
+- {id: north-harbour, name: "North harbour", at: [30.96614, 46.10361], turn: 326.5, rank: 2, evidence: inferred,
+   shape: {kind: steps, width: 9, depth: 34, height: 1.6},
+   phases: [[-2099, -1737, whole], [-1385, -300, whole]],
+   built: "about 2100 BCE, an estimate",
+   text: "A hollow at the north end of the mound between moles of earth and broken pots. Woolley took it for a harbour on a canal, and most have followed him.", wiki: https://www.penn.museum/sites/journal/9272/}
+- {id: west-harbour, name: "West harbour", at: [30.95978, 46.10229], turn: 240, rank: 2, evidence: inferred,
+   shape: {kind: steps, width: 8, depth: 26, height: 1.6},
+   phases: [[-2099, -1737, whole], [-1385, -300, whole]],
+   built: "about 2100 BCE, an estimate",
+   text: "A second hollow on the river side, inside the wall. Woolley dug through its mud down to the foot of a quay of brick. The traders' quarter probably lay outside the walls.", wiki: https://www.penn.museum/sites/journal/9272/}
+- {id: enki-temple, name: "Temple of Enki", at: [30.95840, 46.10882], turn: 105, rank: 3, evidence: excavated,
+   shape: {kind: babylonian, width: 27, depth: 24, height: 8, courts: [[0, 3, 10, 8]]},
+   phases: [[-2040, -1737, whole], [-1737, -1400, ruin], [1930, now, floor]],
+   built: "about 2040 BCE, an estimate; rebuilt by Rim-Sin of Larsa",
+   text: "A temple of the god of the sweet water, set into the eastern city wall, from where one looks towards his city Eridu.", wiki: fr:Ur_(Mésopotamie)}
+- {id: ningishzida-temple, name: "Temple of Ningishzida", at: [30.95604, 46.10693], turn: 190, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 24, depth: 22, height: 7, courts: [[0, 3, 9, 8]]},
+   phases: [[-1950, -1737, whole], [-1737, -1500, ruin]],
+   built: "about 1950 BCE, an estimate",
+   text: "A temple of a god of the underworld and of growing things, built into the wall in the time of Isin and Larsa. Its place on the wall is an estimate.", wiki: fr:Ur_(Mésopotamie)}
+- {id: kassite-fort, name: "Fort on the city wall", at: [30.96323, 46.10887], turn: 56, rank: 3, evidence: excavated,
+   shape: {kind: babylonian, width: 38, depth: 30, height: 10, courts: [[0, 0, 16, 12]]},
+   phases: [[-1385, -700, whole], [-700, -590, ruin], [-590, -300, whole], [-300, -100, ruin], [1930, now, floor]],
+   built: "about 1390 BCE; rebuilt under Nebuchadnezzar II",
+   text: "A small fort on the eastern rampart, by a gate that Kurigalzu built. The Babylonians put another fort on it eight centuries later.", wiki: https://www.penn.museum/sites/journal/9272/}
+- {id: gate-north, name: "North gate of the city", at: [30.96700, 46.10465], turn: 20, rank: 4, evidence: inferred,
+   shape: {kind: babylonian, width: 24, depth: 22, height: 11, gate: true},
+   phases: [[-2090, -1737, whole], [-1737, -1600, ruin]],
+   built: "about 2090 BCE, an estimate",
+   text: "Texts name the gates of Ur, but none of this age has been found. This one is placed where the road to the north and the harbour meet the wall.", wiki: fr:Ur_(Mésopotamie)}
+- {id: gate-east, name: "East gate of the city", at: [30.96155, 46.10928], turn: 92, rank: 4, evidence: inferred,
+   shape: {kind: babylonian, width: 24, depth: 22, height: 11, gate: true},
+   phases: [[-2090, -1737, whole], [-1737, -1600, ruin]],
+   built: "about 2090 BCE, an estimate",
+   text: "A gate towards the fields and the villages on the canals. Its place is an estimate.", wiki: fr:Ur_(Mésopotamie)}
+- {id: gate-south, name: "South gate of the city", at: [30.95589, 46.10631], turn: 175, rank: 4, evidence: inferred,
+   shape: {kind: babylonian, width: 24, depth: 22, height: 11, gate: true},
+   phases: [[-2090, -1737, whole], [-1737, -1600, ruin]],
+   built: "about 2090 BCE, an estimate",
+   text: "A gate towards Eridu, 20 kilometres to the south-west. Its place is an estimate.", wiki: fr:Ur_(Mésopotamie)}
+- {id: old-street-1, name: "House of Ea-nasir, 1 Old Street", at: [30.95988, 46.10725], turn: 37, rank: 1, evidence: excavated,
+   shape: {kind: babylonian, width: 13, depth: 15, height: 6, courts: [[0, 1, 5, 5]], plain: true},
+   phases: [[-1880, -1737, whole], [-1737, -1650, ruin], [1931, now, floor]],
+   built: "about 1800 BCE; its walls were raised again after the dig",
+   text: "Here lay the letters to Ea-nasir, who bought copper in Dilmun for customers in Ur. One of them, Nanni, complains about bad ingots and rude treatment. In his later years part of the house went to a neighbour.", wiki: Ea-nāṣir}
+- {id: broad-street-1, name: "House of Igmil-Sin, 1 Broad Street", at: [30.96018, 46.10772], turn: 127, rank: 3, evidence: excavated,
+   shape: {kind: babylonian, width: 14, depth: 15, height: 6, courts: [[0, 1, 5, 5]], plain: true},
+   phases: [[-1880, -1737, whole], [-1737, -1650, ruin], [1931, now, floor]],
+   built: "19th century BCE",
+   text: "Woolley found so many school tablets in this priest's house that he called it a school. They had been thrown away here as rubbish. Its place in the quarter is an estimate.", wiki: fr:Ur_(Mésopotamie)}
+- {id: paternoster-row-11, name: "Inn in Paternoster Row", at: [30.95944, 46.10749], turn: 37, rank: 3, evidence: excavated,
+   shape: {kind: babylonian, width: 20, depth: 23, height: 6, courts: [[0, 2, 7, 8]], plain: true},
+   phases: [[-1880, -1737, whole], [-1737, -1650, ruin], [1931, now, floor]],
+   built: "19th century BCE",
+   text: "The largest building of the quarter, with three doors to the street around a paved court. It was perhaps an inn for travellers and their goods. Its place in the quarter is an estimate.", wiki: https://www.penn.museum/sites/journal/9359/}
+- {id: niche-lane-3, name: "House of Dumuzi-gamil, 3 Niche Lane", at: [30.95965, 46.10789], turn: 127, rank: 4, evidence: excavated,
+   shape: {kind: babylonian, width: 11, depth: 12, height: 6, courts: [[0, 1, 4, 4]], plain: true},
+   phases: [[-1880, -1737, whole], [-1737, -1650, ruin], [1931, now, floor]],
+   built: "about 1800 BCE, an estimate",
+   text: "Dumuzi-gamil borrowed 500 grams of silver with a partner, lent it out again in small sums, and delivered bread to the temple of the moon. Its place in the quarter is an estimate.", wiki: fr:Ur_(Mésopotamie)}
+- {id: carfax-chapel, name: "Chapel of Pa-Sag at Carfax", at: [30.96025, 46.10730], turn: 217, rank: 3, evidence: excavated,
+   shape: {kind: babylonian, width: 8, depth: 12, height: 6, courts: [[0, 1, 5, 5]], plain: true},
+   phases: [[-1880, -1737, whole], [-1737, -1650, ruin], [1931, now, floor]],
+   built: "19th century BCE",
+   text: "A small public temple at the crossing that Woolley called Carfax, after Oxford's. The statue of its goddess still stood in its niche. Its place in the quarter is an estimate.", wiki: https://www.penn.museum/sites/journal/9359/}
+- {id: church-lane-chapel, name: "Double chapel in Church Lane", at: [30.95949, 46.10709], turn: 37, rank: 4, evidence: excavated,
+   shape: {kind: babylonian, width: 10, depth: 12, height: 6, courts: [[0, 1, 6, 5]], plain: true},
+   phases: [[-1880, -1737, whole], [-1737, -1650, ruin], [1931, now, floor]],
+   built: "19th century BCE",
+   text: "One of four public chapels among the houses. Steps lead from the street to a court with two shrines at its end. Its place in the quarter is an estimate.", wiki: https://www.penn.museum/sites/journal/9359/}
+- {id: bazaar-chapel, name: "Chapel in Bazaar Alley", at: [30.95991, 46.10785], turn: 307, rank: 4, evidence: excavated,
+   shape: {kind: babylonian, width: 8, depth: 10, height: 6, courts: [[0, 1, 4, 4]], plain: true},
+   phases: [[-1880, -1737, whole], [-1737, -1650, ruin], [1931, now, floor]],
+   built: "19th century BCE",
+   text: "One of the small temples among the shops, where neighbours brought clay figures and food to a god of their own. Its place in the quarter is an estimate.", wiki: https://www.penn.museum/sites/journal/9359/}
+- {id: quiet-street-7, name: "School, 7 Quiet Street", at: [30.96028, 46.10400], turn: 40, rank: 3, evidence: excavated,
+   shape: {kind: babylonian, width: 12, depth: 14, height: 6, courts: [[0, 1, 5, 5]], plain: true},
+   phases: [[-1880, -1737, whole], [-1737, -1650, ruin], [1926, now, floor]],
+   built: "19th century BCE",
+   text: "The house of the priests Ur-Nanna and Ku-Ningal, close to the temple. Young priests learned to write here by copying hymns and letters. It is the one sure school of the city.", wiki: fr:Ur_(Mésopotamie)}
+- {id: sin-nada, name: "House of Sin-nada and Nuttuptum", at: [30.95884, 46.10753], turn: 170, rank: 3, evidence: excavated,
+   shape: {kind: babylonian, width: 15, depth: 16, height: 6, courts: [[0, 1, 5, 6]], plain: true},
+   phases: [[-1845, -1737, whole], [-1737, -1650, ruin], [2017, now, floor]],
+   built: "about 1840 BCE",
+   text: "A house of 236 square metres with 16 rooms, dug from 2017 to 2019. Sin-nada served the temple of Ningal, and his wife Nuttuptum fattened sheep and could probably write. The place is an estimate.", wiki: fr:Ur_(Mésopotamie)}
+- {id: treasury-sin-iddinam, name: "Treasury of Sin-iddinam", at: [30.97190, 46.11588], turn: 40, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 26, depth: 30, height: 6, courts: [[0, 2, 12, 14]], plain: true},
+   phases: [[-1848, -1737, whole], [-1737, -1600, ruin]],
+   built: "about 1845 BCE, under Sin-iddinam of Larsa",
+   text: "A store more than a kilometre from the walled city, which shows how far Ur spread. The direction is not told in our sources, so the place is a guess.", wiki: fr:Ur_(Mésopotamie)}
+- {id: diqdiqqah, name: "Workshops of Diqdiqqah", at: [30.97622, 46.11850], turn: 40, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 24, depth: 20, height: 5, courts: [[0, 0, 11, 10]], plain: true},
+   phases: [[-2090, -1737, whole], [-1385, -1100, whole]],
+   built: "about 2090 BCE, an estimate",
+   text: "A suburb north-east of the temple. The houses and canals around it are known from finds on the ground. This building is an example.", wiki: fr:Ur_(Mésopotamie)}
+- {id: brewer-house, name: "House of the brewer Shamash-etir", at: [30.96120, 46.10445], turn: 40, rank: 4, evidence: inferred,
+   shape: {kind: babylonian, width: 16, depth: 17, height: 5, courts: [[0, 1, 7, 7]], plain: true},
+   phases: [[-1249, -1174, whole]],
+   built: "13th century BCE",
+   text: "About 70 tablets tell of a family that held the right to brew for the temple of the moon, and of its quarrels, one of which reached the king. Their house lay near the temple. The place is an estimate.", wiki: fr:Ur_(Mésopotamie)}
+
+# Nebuchadnezzar's and Nabonidus's time
+- {id: nabonidus-palace, name: "Palace of Nabonidus", at: [30.96490, 46.10586], turn: 146.5, rank: 2, evidence: excavated,
+   shape: {kind: babylonian, width: 82, depth: 84, height: 9, courts: [[-22, 10, 18, 20], [12, 14, 24, 22], [18, -22, 14, 14]]},
+   phases: [[-547, -300, whole], [-300, -100, ruin], [1931, now, floor]],
+   built: "about 547 BCE",
+   text: "A large palace by the north harbour, inside a wall of about 100 by 90 metres. Bricks call it a Giparu, but the king's daughter probably did not live here.", wiki: fr:Ur_(Mésopotamie)}
+- {id: harbour-temple, name: "Harbour Temple", at: [30.96427, 46.10595], turn: 146.5, rank: 3, evidence: excavated,
+   shape: {kind: babylonian, width: 27, depth: 33, height: 9, courts: [[0, 6, 12, 12]]},
+   phases: [[-575, -300, whole], [-300, -100, ruin], [1931, now, floor]],
+   built: "about 575 BCE by Nebuchadnezzar II, repaired by Nabonidus",
+   text: "A temple of 33 by 27 metres beside the harbour, whose god nobody knows. The walls that Woolley found 6 metres high were only its foundation, buried in clean sand. The temple above is gone.", wiki: https://www.penn.museum/sites/journal/9359/}
+- {id: new-giparu, name: "House of the priestess Ennigaldi", at: [30.96226, 46.10444], turn: 56.5, rank: 2, evidence: excavated,
+   shape: {kind: babylonian, width: 98, depth: 48, height: 7, courts: [[-30, 2, 18, 18], [4, 4, 20, 16], [34, 0, 14, 16]]},
+   phases: [[-547, -300, whole], [-300, -100, ruin], [1925, now, floor]],
+   built: "about 547 BCE by Nabonidus",
+   text: "Nabonidus built a house of about 100 by 50 metres for his daughter Ennigaldi, whom he made high priestess after an eclipse of the moon. The old gate Dublamah stood at its court.", wiki: fr:Ur_(Mésopotamie)}
+- {id: ennigaldi-museum, name: "Ennigaldi's museum", at: [30.96236, 46.10469], turn: 56.5, rank: 2, evidence: inferred,
+   shape: {kind: babylonian, width: 16, depth: 8, height: 8.2, plain: true},
+   phases: [[-530, -480, whole]],
+   built: "about 530 BCE",
+   text: "In one room of the priestess's house Woolley found things of very different ages side by side: a boundary stone, a piece of a king's statue, and a clay drum with a label in several languages. He called it a museum. Others see a school or a collection of holy things. Which room it was is an estimate.", wiki: Ennigaldi-Nanna's_museum}
+- {id: temenos-gate-north-eastern, name: "North-eastern gate of the holy quarter", at: [30.96366, 46.10492], turn: 66, rank: 4, evidence: excavated,
+   shape: {kind: babylonian, width: 20, depth: 16, height: 9, gate: true},
+   phases: [[-585, -300, whole], [-300, -150, ruin]],
+   built: "about 585 BCE, an estimate",
+   text: "One of the six gates in the wall of Nebuchadnezzar II around the temples. Its exact place is an estimate.", wiki: fr:Ur_(Mésopotamie)}
+- {id: temenos-gate-eastern, name: "Eastern gate of the holy quarter", at: [30.96221, 46.10578], turn: 66, rank: 4, evidence: excavated,
+   shape: {kind: babylonian, width: 20, depth: 16, height: 9, gate: true},
+   phases: [[-585, -300, whole], [-300, -150, ruin]],
+   built: "about 585 BCE, an estimate",
+   text: "One of the six gates in the wall of Nebuchadnezzar II around the temples. Its exact place is an estimate.", wiki: fr:Ur_(Mésopotamie)}
+- {id: temenos-gate-western, name: "Western gate of the holy quarter", at: [30.96198, 46.10313], turn: 236, rank: 4, evidence: inferred,
+   shape: {kind: babylonian, width: 20, depth: 16, height: 9, gate: true},
+   phases: [[-585, -300, whole], [-300, -150, ruin]],
+   built: "about 585 BCE, an estimate",
+   text: "One of the six gates in the wall of Nebuchadnezzar II around the temples. Its exact place is an estimate.", wiki: fr:Ur_(Mésopotamie)}
+- {id: temenos-gate-south-western, name: "South-western gate of the holy quarter", at: [30.96076, 46.10419], turn: 230, rank: 4, evidence: inferred,
+   shape: {kind: babylonian, width: 20, depth: 16, height: 9, gate: true},
+   phases: [[-585, -300, whole], [-300, -150, ruin]],
+   built: "about 585 BCE, an estimate",
+   text: "One of the six gates in the wall of Nebuchadnezzar II around the temples. Its exact place is an estimate.", wiki: fr:Ur_(Mésopotamie)}
+- {id: late-house, name: "Large house of the last city", at: [30.95913, 46.10699], turn: 20, rank: 4, evidence: excavated,
+   shape: {kind: babylonian, width: 30, depth: 32, height: 5.5, courts: [[0, 3, 12, 13], [9, -10, 6, 6]], plain: true},
+   phases: [[-575, -330, whole], [-330, -150, ruin], [1930, now, floor]],
+   built: "6th century BCE",
+   text: "The houses of Nebuchadnezzar's time were much larger than the old ones and stood along wider, straighter streets, as if somebody had planned them. All were of mud brick.", wiki: fr:Ur_(Mésopotamie)}
+- {id: barber-house, name: "House of the Barber's family", at: [30.95862, 46.10628], turn: 20, rank: 4, evidence: inferred,
+   shape: {kind: babylonian, width: 24, depth: 26, height: 5, courts: [[0, 3, 10, 11]], plain: true},
+   phases: [[-450, -315, whole]],
+   built: "5th century BCE, an estimate",
+   text: "The descendants of a man called the Barber held the right to shave the priests, owned land and lent money. Their tablets run to the time after Alexander. Which house was theirs is not known.", wiki: fr:Ur_(Mésopotamie)}
+- {id: south-temple, name: "Temple at the southern wall", at: [30.95627, 46.10739], turn: 330, rank: 4, evidence: inferred,
+   shape: {kind: babylonian, width: 24, depth: 26, height: 8, courts: [[0, 4, 10, 10]]},
+   phases: [[-580, -300, whole], [-300, -150, ruin]],
+   built: "about 580 BCE by Nebuchadnezzar II",
+   text: "A second temple of Nebuchadnezzar II lay at the southern end of the city. Its god is not known, and its place here is an estimate.", wiki: https://www.penn.museum/sites/journal/9272/}
+
+# Around the city
+- {id: reed-hall-1, name: "Reed hall of the first village", at: [30.96210, 46.10508], turn: 110, rank: 2, evidence: inferred,
+   shape: {kind: reedhall, width: 6, depth: 15, height: 5},
+   phases: [[-4499, -4040, whole]],
+   built: "about 4500 BCE, an example",
+   text: "The first houses of the south were of reeds, some plastered with mud. The people of the marshes still build halls like this one. No plan of a house from this village is known, so this is an example.", wiki: Mudhif}
+- {id: reed-hall-2, name: "Hut of a fisher", at: [30.96170, 46.10543], turn: 200, rank: 4, evidence: inferred,
+   shape: {kind: reedhall, width: 4.5, depth: 8, height: 3.4},
+   phases: [[-4499, -4040, whole]],
+   built: "about 4500 BCE, an example",
+   text: "The marsh gave fish, birds, reeds and roots, and the first people of Ur lived from it as much as from grain. An example.", wiki: Ur}
+- {id: reed-hall-3, name: "Reed hut", at: [30.96156, 46.10487], turn: 30, rank: 4, evidence: inferred,
+   shape: {kind: reedhall, width: 4.5, depth: 8, height: 3.4},
+   phases: [[-4400, -4040, whole]],
+   built: "about 4500 BCE, an example",
+   text: "A hut of reed bundles under mats. An example.", wiki: Ur}
+- {id: reed-hall-4, name: "Reed hall at Tell al-Ubaid", at: [30.97020, 46.03020], turn: 150, rank: 3, evidence: inferred,
+   shape: {kind: reedhall, width: 6, depth: 13, height: 4.6},
+   phases: [[-4499, -3800, whole]],
+   built: "about 4500 BCE, an example",
+   text: "Reeds with mud plaster were found in the village of Tell al-Ubaid. An example.", wiki: Tell_al-%27Ubaid}
+- {id: reed-hall-5, name: "Potter's hut at Tell al-Ubaid", at: [30.97060, 46.02930], turn: 60, rank: 4, evidence: inferred,
+   shape: {kind: reedhall, width: 4.5, depth: 8, height: 3.4},
+   phases: [[-4499, -3800, whole]],
+   built: "about 4500 BCE, an example",
+   text: "Kilns and much waste show that potters worked on this mound. Their pale pots with dark patterns gave a whole age its name. An example.", wiki: Tell_al-%27Ubaid}
+- {id: ninhursag-temple, name: "Temple of Ninhursag at Tell al-Ubaid", at: [30.97215, 46.02945], turn: 140, rank: 1, evidence: excavated,
+   shape: {kind: ziggurat, width: 33, depth: 26, height: 12, tiers: [[33, 26, 6], [18, 13, 12]], stair: [5, 11, 6], temple: white, stump: 5},
+   phases: [[-2499, -2350, whole], [-2350, -2280, ruin], [-2280, -2150, whole], [-2150, -2090, ruin], [-2090, -1950, whole], [-1950, -1700, ruin], [-1700, 1919, grass], [1919, now, floor]],
+   built: "about 2500 BCE by A'annepada, king of Ur; rebuilt later and by Shulgi",
+   text: "A temple on a platform in an oval of 80 by 60 metres. Beside its stair lay lions, bulls and a great copper relief of a bird with a lion's head, and a frieze of milking. A tablet of marble names A'annepada, son of Mesannepada.", wiki: Tell_al-%27Ubaid}
+- {id: ubaid-post, name: "Command post of 2003", at: [30.97165, 46.02985], turn: 200, rank: 4, evidence: inferred,
+   shape: {kind: trench, width: 14, depth: 20, height: 2},
+   phases: [[1991, now, whole]],
+   built: "before 2003, an estimate",
+   text: "The Iraqi army dug a pit into the top of the mound and ten bays for vehicles into its foot. A British and Iraqi team counted the damage in 2008.", wiki: Tell_al-%27Ubaid}
+- {id: sakheri-sughir, name: "Village of Sakheri Sughir", at: [31.03450, 46.10100], turn: 30, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 26, depth: 24, height: 4.5, courts: [[0, 0, 12, 11]], plain: true},
+   phases: [[-2800, -2500, whole]],
+   built: "about 2800 BCE, an estimate",
+   text: "A farmers' village of about 15 families on a canal, 8 kilometres north of Ur, with a wall around it. Several houses with three rows of rooms were dug. The exact place is an estimate.", wiki: fr:Ur_(Mésopotamie)}
+- {id: karzida, name: "Temple of Nanna at Ga'esh", at: [30.97601, 46.14121], turn: 217, rank: 2, evidence: inferred,
+   shape: {kind: babylonian, width: 34, depth: 38, height: 8, courts: [[0, 5, 15, 16]]},
+   phases: [[-2330, -2003, whole], [-2003, -1970, ruin], [-1970, -1737, whole]],
+   built: "by about 2300 BCE; renewed by Shulgi and Amar-Sin",
+   text: "Twice a year the statue of the moon god left Ur by boat for the feast of Akiti in this temple, called Karzida. The mound of Tell Sakhariya, dug in 2011, is thought to be Ga'esh. The temple itself has not been found.", wiki: Ur}
+- {id: sakhariya-kassite, name: "Farmstead on Tell Sakhariya", at: [30.97560, 46.14060], turn: 40, rank: 4, evidence: inferred,
+   shape: {kind: babylonian, width: 18, depth: 16, height: 4, courts: [[0, 0, 8, 7]], plain: true},
+   phases: [[-1380, -1150, whole]],
+   built: "about 1380 BCE, an estimate",
+   text: "People of the Kassite time lived on the old mound again. Pits and pots were found, but no plan of a house.", wiki: Ur}
+
+# The dig, the visitors and the air base
+- {id: dig-house, name: "Woolley's dig house", at: [30.96164, 46.10213], turn: 120, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 26, depth: 14, height: 4, style: brick},
+   phases: [[1923, 1936, whole], [1936, now, grass]],
+   built: "1922 or 1923, an estimate",
+   text: "Woolley, his foreman Hamoudi and, from 1925, Max Mallowan lived here from autumn to spring. Agatha Christie met Mallowan at Ur in 1930, and they married that year. The place and the shape are estimates.", wiki: Leonard_Woolley}
+- {id: abraham-house, name: "House called Abraham's", at: [30.95957, 46.10738], turn: 163, rank: 1, evidence: standing,
+   shape: {kind: babylonian, width: 70, depth: 32, height: 4.5, courts: [[-20, 2, 12, 10], [4, 0, 14, 12], [24, 3, 9, 9]], plain: true},
+   phases: [[1999, now, whole]],
+   built: "1999, an estimate, on walls of the 19th century BCE",
+   text: "The state raised the walls of several old houses again and called them the house of Abraham. The Bible says he left \"Ur of the Chaldees\". Many take that for this city, others for a place in the north, at Urfa near Harran, and no find speaks of him.", wiki: Ur_of_the_Chaldees}
+- {id: pope-tent, name: "Tent for the prayer of 2021", at: [30.96408, 46.10445], turn: 236, rank: 2, evidence: standing,
+   shape: {kind: shed, width: 34, depth: 20, height: 7, spans: 1},
+   phases: [[2021, 2022, whole]],
+   built: "March 2021",
+   text: "Pope Francis met leaders of Muslims, Yazidis, Mandaeans and others here on 6 March 2021, with the ziggurat behind them. The exact place and the shape of the tent are estimates.", wiki: Visit_by_Pope_Francis_to_Iraq}
+- {id: interfaith-centre, name: "Interfaith centre of Ur", at: [30.96910, 46.11200], turn: 215, rank: 2, evidence: inferred,
+   shape: {kind: block, width: 80, depth: 50, height: 12, style: brick},
+   phases: [[2024, now, whole]],
+   built: "after 2021",
+   text: "Part of the new Ur Tourist City beside the ruins, with halls for talks between religions. The place and the shape are estimates.", wiki: Ur_Tourist_City}
+- {id: ur-museum, name: "Ur World Museum", at: [30.97120, 46.11520], turn: 215, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 90, depth: 60, height: 13, courts: [[0, 0, 24, 18]]},
+   phases: [[2026, now, whole]],
+   built: "built from about 2023, planned to open in 2026",
+   text: "A museum with 28 halls on two floors for finds that now lie in stores. At the end of 2025 it was nearly finished. The place and the shape are estimates.", wiki: Ur_Tourist_City}
+- {id: sumerian-theatre, name: "Sumerian theatre", at: [30.97020, 46.11050], turn: 215, rank: 4, evidence: inferred,
+   shape: {kind: steps, width: 60, depth: 24, height: 7},
+   phases: [[2024, now, whole]],
+   built: "after 2021",
+   text: "An open theatre of the Ur Tourist City. The place and the shape are estimates.", wiki: Ur_Tourist_City}
+- {id: ur-station, name: "Ur station", at: [30.95638, 46.18531], turn: 60, rank: 2, evidence: standing,
+   shape: {kind: block, width: 60, depth: 14, height: 7, style: brick},
+   phases: [[1920, now, whole]],
+   built: "about 1920",
+   text: "The line from Basra to Baghdad stops in the desert here, where a branch leaves for Nasiriyah. Woolley's finds left by this station. The building is an estimate.", wiki: Leonard_Woolley}
+- {id: tallil-tower, name: "Control tower of the air base", at: [30.94075, 46.09510], turn: 310, rank: 2, evidence: standing,
+   shape: {kind: tower, side: 9, height: 36},
+   phases: [[2010, now, whole]],
+   built: "March 2010",
+   text: "The tower the Americans built for the airfield, whose runways are 3.7 and 3 kilometres long. The height is an estimate.", wiki: Nasiriyah_Airport}
+- {id: shelter-1, name: "Shelter for war planes", osm: w235545836, turn: 29, rank: 4, evidence: standing,
+   shape: {kind: shelter, width: 40, depth: 43, height: 9},
+   phases: [[1983, now, whole]],
+   built: "before 1985",
+   text: "One of 36 concrete shelters that Yugoslav firms built at both ends of the main runway. Bombs broke many of them in 1991.", wiki: Nasiriyah_Airport}
+- {id: shelter-2, name: "Shelter for war planes", osm: w235545855, turn: 74, rank: 4, evidence: standing,
+   shape: {kind: shelter, width: 30, depth: 43, height: 9},
+   phases: [[1983, now, whole]],
+   built: "before 1985",
+   text: "One of 36 concrete shelters that Yugoslav firms built at both ends of the main runway. Bombs broke many of them in 1991.", wiki: Nasiriyah_Airport}
+- {id: shelter-3, name: "Shelter for war planes", osm: w235545857, turn: 72, rank: 4, evidence: standing,
+   shape: {kind: shelter, width: 28, depth: 46, height: 9},
+   phases: [[1983, now, whole]],
+   built: "before 1985",
+   text: "One of 36 concrete shelters that Yugoslav firms built at both ends of the main runway. Bombs broke many of them in 1991.", wiki: Nasiriyah_Airport}
+- {id: shelter-4, name: "Shelter for war planes", osm: w235545866, turn: 28, rank: 4, evidence: standing,
+   shape: {kind: shelter, width: 40, depth: 49, height: 9},
+   phases: [[1983, now, whole]],
+   built: "before 1985",
+   text: "One of 36 concrete shelters that Yugoslav firms built at both ends of the main runway. Bombs broke many of them in 1991.", wiki: Nasiriyah_Airport}
+- {id: shelter-5, name: "Shelter for war planes", osm: w235545883, turn: 163, rank: 4, evidence: standing,
+   shape: {kind: shelter, width: 22, depth: 35, height: 9},
+   phases: [[1983, now, whole]],
+   built: "before 1985",
+   text: "One of 36 concrete shelters that Yugoslav firms built at both ends of the main runway. Bombs broke many of them in 1991.", wiki: Nasiriyah_Airport}
+- {id: shelter-6, name: "Shelter for war planes", osm: w235545926, turn: 165, rank: 4, evidence: standing,
+   shape: {kind: shelter, width: 39, depth: 41, height: 9},
+   phases: [[1983, now, whole]],
+   built: "before 1985",
+   text: "One of 36 concrete shelters that Yugoslav firms built at both ends of the main runway. Bombs broke many of them in 1991.", wiki: Nasiriyah_Airport}
+- {id: shelter-7, name: "Shelter for war planes", osm: w235545943, turn: 71, rank: 4, evidence: standing,
+   shape: {kind: shelter, width: 39, depth: 43, height: 9},
+   phases: [[1983, now, whole]],
+   built: "before 1985",
+   text: "One of 36 concrete shelters that Yugoslav firms built at both ends of the main runway. Bombs broke many of them in 1991.", wiki: Nasiriyah_Airport}
+- {id: shelter-8, name: "Shelter for war planes", osm: w235545987, turn: 119, rank: 4, evidence: standing,
+   shape: {kind: shelter, width: 50, depth: 65, height: 9},
+   phases: [[1983, now, whole]],
+   built: "before 1985",
+   text: "One of 36 concrete shelters that Yugoslav firms built at both ends of the main runway. Bombs broke many of them in 1991.", wiki: Nasiriyah_Airport}
+
+# Nasiriyah
+- {id: government-house, name: "Government House", at: [31.04590, 46.24890], turn: 235, rank: 2, evidence: inferred,
+   shape: {kind: block, width: 60, depth: 36, height: 9, style: brick},
+   phases: [[1872, 1950, whole]],
+   built: "1872",
+   text: "The first house of the new town, which some date to 1870, seat of the Ottoman, then of the British and the Iraqi administration. It was pulled down in 1950. The place is an estimate.", wiki: Nasiriyah}
+- {id: serai, name: "New government building", at: [31.04590, 46.24890], turn: 235, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 64, depth: 30, height: 13, style: concrete},
+   phases: [[1952, now, whole]],
+   built: "after 1950",
+   text: "The house that replaced the first seat of government. Place, year and shape are estimates.", wiki: ar:الناصرية_(مدينة)}
+- {id: falih-pasha-mosque, name: "Mosque of Falih Pasha", osm: w426165501, turn: 35, rank: 2, evidence: standing,
+   shape: {kind: cairene, width: 34, depth: 34, height: 7, domes: [{at: [0, -6], diameter: 12, top: 16, style: green}], minarets: [{at: [14, 14], height: 26, style: iraqi}], colour: brick},
+   phases: [[1890, now, whole]],
+   built: "late 19th century, an estimate",
+   text: "The great mosque of Falih Pasha, a son of the town's founder, from the Ottoman time. Its present building is newer.", wiki: ar:الناصرية_(مدينة)}
+- {id: sitt-linda-mosque, name: "Mosque of Sitt Linda", osm: w1274619772, turn: 35, rank: 3, evidence: standing,
+   shape: {kind: cairene, width: 30, depth: 32, height: 7, domes: [{at: [0, -6], diameter: 10, top: 15, style: green}], minarets: [{at: [12, 13], height: 26, style: iraqi}], colour: brick},
+   phases: [[1950, now, whole]],
+   built: "an estimate",
+   text: "One of the old mosques of the town, named after a lady. The year and the look are estimates.", wiki: ar:الناصرية_(مدينة)}
+- {id: habboubi-mosque, name: "Mosque by Habboubi Square", at: [31.04492, 46.25211], turn: 35, rank: 3, evidence: inferred,
+   shape: {kind: cairene, width: 26, depth: 26, height: 7, domes: [{at: [0, -5], diameter: 9, top: 14, style: green}], minarets: [{at: [10, 10], height: 26, style: iraqi}], colour: brick},
+   phases: [[1930, now, whole]],
+   built: "an estimate",
+   text: "A mosque at the middle of the town, where the poet Habboubi, who had led fighters against the British, spent his last weeks in 1915. The year and the look are estimates.", wiki: ar:الناصرية_(مدينة)}
+- {id: sahib-al-zaman-mosque, name: "Mosque of Sahib al-Zaman", at: [31.05412, 46.25884], turn: 35, rank: 4, evidence: inferred,
+   shape: {kind: cairene, width: 26, depth: 28, height: 7, domes: [{at: [0, -5], diameter: 9, top: 14, style: green}], minarets: [{at: [10, 11], height: 26, style: iraqi}], colour: brick},
+   phases: [[1975, now, whole]],
+   built: "an estimate",
+   text: "A mosque in the eastern quarters. The year and the look are estimates.", wiki: ar:الناصرية_(مدينة)}
+- {id: ahl-al-kisa-mosque, name: "Mosque of Ahl al-Kisa", at: [31.06303, 46.23925], turn: 35, rank: 4, evidence: inferred,
+   shape: {kind: cairene, width: 28, depth: 30, height: 7, domes: [{at: [0, -5], diameter: 10, top: 15, style: green}], minarets: [{at: [11, 12], height: 26, style: iraqi}], colour: brick},
+   phases: [[1985, now, whole]],
+   built: "an estimate",
+   text: "A mosque in the north-west of the town. The year and the look are estimates.", wiki: ar:الناصرية_(مدينة)}
+- {id: bab-al-hawaij-mosque, name: "Mosque of Bab al-Hawaij", at: [31.06274, 46.25391], turn: 35, rank: 4, evidence: inferred,
+   shape: {kind: cairene, width: 24, depth: 26, height: 7, domes: [{at: [0, -5], diameter: 8, top: 14, style: green}], minarets: [{at: [9, 10], height: 20, style: iraqi}], colour: brick},
+   phases: [[1985, now, whole]],
+   built: "an estimate",
+   text: "A mosque in the northern quarters, named after the seventh imam. The year and the look are estimates.", wiki: ar:الناصرية_(مدينة)}
+- {id: rida-mosque, name: "Mosque of Imam al-Rida", at: [31.04219, 46.26533], turn: 35, rank: 4, evidence: inferred,
+   shape: {kind: cairene, width: 24, depth: 24, height: 7, domes: [{at: [0, -4], diameter: 8, top: 14, style: green}], minarets: [{at: [9, 9], height: 20, style: iraqi}], colour: brick},
+   phases: [[1980, now, whole]],
+   built: "an estimate",
+   text: "A mosque in the east of the town by the river. The year and the look are estimates.", wiki: ar:الناصرية_(مدينة)}
+- {id: thawra-mosque, name: "Mosque of the Revolution quarter", at: [31.03428, 46.22763], turn: 35, rank: 4, evidence: inferred,
+   shape: {kind: cairene, width: 26, depth: 28, height: 7, domes: [{at: [0, -5], diameter: 9, top: 14, style: green}], minarets: [{at: [10, 11], height: 26, style: iraqi}], colour: brick},
+   phases: [[1975, now, whole]],
+   built: "an estimate",
+   text: "A mosque on the south bank of the river. The year and the look are estimates.", wiki: ar:الناصرية_(مدينة)}
+- {id: saidi-mosque, name: "Saidi Mosque", osm: w1314003243, turn: 35, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 19, depth: 19, height: 7, domes: [{at: [0, -3], diameter: 6, top: 13, style: green}], minarets: [{at: [6, 6], height: 20, style: iraqi}], colour: brick},
+   phases: [[1990, now, whole]],
+   built: "an estimate",
+   text: "A mosque in the quarters of the workers in the south. The year and the look are estimates.", wiki: ar:الناصرية_(مدينة)}
+- {id: umar-al-ashraf, name: "Shrine of Umar al-Ashraf", at: [31.09070, 46.09905], turn: 35, rank: 2, evidence: standing,
+   shape: {kind: cairene, width: 46, depth: 50, height: 7, domes: [{at: [0, -9], diameter: 16, top: 19, style: green}], minarets: [{at: [20, 22], height: 26, style: iraqi}], colour: brick},
+   phases: [[1900, now, whole]],
+   built: "an old shrine, its present building newer",
+   text: "A shrine among the fields of the Euphrates, where pilgrims visit what they hold to be the tomb of a son of the fourth imam. The year and the look are estimates.", wiki: ar:الناصرية_(مدينة)}
+- {id: step-of-ali, name: "Shrine of the Step of Ali", at: [31.03633, 46.21836], turn: 35, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 24, depth: 24, height: 7, domes: [{at: [0, -4], diameter: 8, top: 14, style: green}], minarets: [{at: [9, 9], height: 20, style: iraqi}], colour: brick},
+   phases: [[1950, now, whole]],
+   built: "an estimate",
+   text: "A shrine at a place that is linked with Ali, the first imam. A cemetery lies beside it. The year and the look are estimates.", wiki: ar:الناصرية_(مدينة)}
+- {id: sayyid-khudair, name: "Tomb of Sayyid Khudair", at: [31.00962, 46.25489], turn: 35, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 18, depth: 18, height: 6, domes: [{at: [0, -2], diameter: 8, top: 13, style: green}], colour: brick},
+   phases: [[1900, now, whole]],
+   built: "an estimate",
+   text: "A tomb by the cemetery south of the river. The year and the look are estimates.", wiki: ar:الناصرية_(مدينة)}
+- {id: synagogue, name: "Synagogue of Nasiriyah", at: [31.04700, 46.25200], turn: 180, rank: 4, evidence: inferred,
+   shape: {kind: block, width: 16, depth: 20, height: 7, style: brick},
+   phases: [[1900, 1951, whole]],
+   built: "an estimate",
+   text: "Jews were 8 in 100 of the people in 1920, and most of Iraq's Jews left about 1950. That they had a house of prayer here is likely, but its place, year and look are guesses.", wiki: Nasiriyah}
+- {id: mandi, name: "Mandi of the Mandaeans", at: [31.04050, 46.25900], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: reedhall, width: 5, depth: 10, height: 4.5},
+   phases: [[1875, 1985, whole], [1985, now, whole, {kind: block, width: 16, depth: 12, height: 6, style: brick}]],
+   built: "an estimate",
+   text: "Mandaeans need running water for baptism, and most of them lived by the river, in the Subba quarter. They were nearly 10 in 100 in 1920. Place, years and look are estimates.", wiki: Mandaeism}
+- {id: habboubi-statue, name: "Statue of Habboubi", at: [31.04570, 46.25354], turn: 225, rank: 2, evidence: standing,
+   shape: {kind: statue, height: 7},
+   phases: [[1973, now, whole]],
+   built: "1973, by Abd al-Rida Kashish",
+   text: "Muhammad Said al-Habboubi, a poet and scholar, led fighters against the British in 1915 and died in Nasiriyah. His statue stands on the square where the protests of 2019 had their tents.", wiki: ar:الناصرية_(مدينة)}
+- {id: protest-tents, name: "Protest camp on Habboubi Square", at: [31.04620, 46.25300], turn: 225, rank: 2, evidence: inferred,
+   shape: {kind: shed, width: 36, depth: 20, height: 4, spans: 4},
+   phases: [[2019, 2021, whole]],
+   built: "October 2019",
+   text: "Young people camped here for months against corruption and for work. On 28 November 2019 soldiers opened fire on Zaitoun Bridge, and dozens died in the city. The shape is an estimate.", wiki: 2019–2021_Iraqi_protests}
+- {id: nasiriyah-museum, name: "Museum of Nasiriyah", osm: w437260904, turn: 150, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 9, wall: brick, roof: flat},
+   phases: [[1969, now, whole]],
+   built: "1969, paid for by the Gulbenkian foundation",
+   text: "Finds from Ur, Larsa, Tell al-Ubaid and later ages, on the south bank by Zaitoun Bridge. It was shut from 1991 for about 25 years.", wiki: ar:متحف_الناصرية}
+- {id: carabinieri-base, name: "Chamber of Commerce", at: [31.04400, 46.24550], turn: 200, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 36, depth: 20, height: 12, style: concrete},
+   phases: [[1975, 2003, whole], [2003, 2006, ruin]],
+   built: "an estimate",
+   text: "Italian Carabinieri had their post in this house of three storeys near the river. On 12 November 2003 a tanker full of explosives killed 19 Italians and 9 Iraqis here. The place is an estimate.", wiki: 2003_Nasiriyah_bombing}
+- {id: bahw, name: "Hall of the city", at: [31.04848, 46.24564], turn: 110, rank: 3, evidence: standing,
+   shape: {kind: block, width: 60, depth: 36, height: 11, style: concrete},
+   phases: [[1978, now, whole]],
+   built: "an estimate",
+   text: "A public hall called al-Bahw, which gave its name to the crossing beside it. The year is an estimate.", wiki: ar:الناصرية_(مدينة)}
+- {id: habboubi-hospital, name: "Habboubi Hospital", at: [31.04879, 46.24819], turn: 235, rank: 3, evidence: standing,
+   shape: {kind: block, width: 90, depth: 28, height: 12, style: concrete},
+   phases: [[1965, now, whole]],
+   built: "an estimate",
+   text: "The older public hospital of the town. The year is an estimate.", wiki: ar:الناصرية_(مدينة)}
+- {id: hussein-hospital, name: "Al-Hussein Teaching Hospital", at: [31.05884, 46.24619], turn: 182, rank: 2, evidence: standing,
+   shape: {kind: block, width: 120, depth: 40, height: 20, style: concrete},
+   phases: [[1985, now, whole]],
+   built: "an estimate",
+   text: "The largest old hospital of the province. On 12 July 2021 a fire in its new ward for Covid patients killed at least 60 people.", wiki: Nasiriyah_hospital_fire}
+- {id: turkish-hospital, name: "Turkish Hospital", at: [31.03053, 46.26889], turn: 176, rank: 3, evidence: standing,
+   shape: {kind: block, width: 150, depth: 60, height: 32, style: concrete},
+   phases: [[2019, now, whole]],
+   built: "an estimate",
+   text: "A hospital of eight floors, named after the firm that built it. The year is an estimate.", wiki: ar:الناصرية_(مدينة)}
+- {id: bint-al-huda-hospital, name: "Bint al-Huda Hospital", at: [31.02461, 46.24206], turn: 118, rank: 4, evidence: standing,
+   shape: {kind: block, width: 90, depth: 34, height: 13, style: concrete},
+   phases: [[1988, now, whole]],
+   built: "an estimate",
+   text: "A hospital for mothers and children. The year is an estimate.", wiki: ar:الناصرية_(مدينة)}
+- {id: university, name: "Dhi Qar University", at: [31.05105, 46.21960], turn: 160, rank: 2, evidence: standing,
+   shape: {kind: block, width: 90, depth: 40, height: 13, style: concrete},
+   phases: [[1996, now, whole]],
+   built: "a branch of Basra's university from 1992, its own since 2000",
+   text: "The state university of the province. The shape of this building is an estimate.", wiki: University_of_Dhi_Qar}
+- {id: central-library, name: "Central library", osm: w853631007, turn: 198, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 11, wall: concrete, roof: flat},
+   phases: [[2005, now, whole]],
+   built: "an estimate",
+   text: "The library of the university. The year is an estimate.", wiki: University_of_Dhi_Qar}
+- {id: sumeriyun-hotel, name: "Sumerian Hotel", osm: w437262977, turn: 150, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: concrete, roof: flat},
+   phases: [[1985, now, whole]],
+   built: "an estimate",
+   text: "A hotel by the river, named after the people of the old cities. The year is an estimate.", wiki: ar:الناصرية_(مدينة)}
+- {id: sports-hall, name: "Sports hall", at: [31.05567, 46.24528], turn: 168, rank: 4, evidence: standing,
+   shape: {kind: block, width: 60, depth: 45, height: 13, style: concrete},
+   phases: [[2012, now, whole]],
+   built: "an estimate",
+   text: "A closed hall for ball games. The year is an estimate.", wiki: ar:الناصرية_(مدينة)}
+- {id: new-stadium, name: "Nasiriyah International Stadium", at: [31.02157, 46.25126], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 158, width: 128, height: 22, field: [105, 68]},
+   phases: [[2024, now, whole]],
+   built: "opened on 20 August 2024",
+   text: "A football ground for 20,000 people, with Sumerian signs on its 132 supports. The works stood still for years before a Turkish firm finished them.", wiki: ar:ملعب_الناصرية}
+- {id: power-station, name: "Thermal power station of Nasiriyah", at: [31.03683, 46.19234], turn: 176, rank: 2, evidence: standing,
+   shape: {kind: power, width: 160, depth: 50, height: 30, top: 95, chimneys: [[-52, -10], [-17, -10], [17, -10], [52, -10]]},
+   phases: [[1978, now, whole]],
+   built: "about 1978",
+   text: "Four units burn oil and gas beside the Euphrates, whose water cools them. The shape is an estimate.", wiki: ar:الناصرية_(مدينة)}
+- {id: combined-cycle, name: "Gas power station", at: [31.02984, 46.18675], turn: 179, rank: 3, evidence: standing,
+   shape: {kind: power, width: 120, depth: 50, height: 24, top: 45, chimneys: [[-36, 0], [0, 0], [36, 0]]},
+   phases: [[2021, now, whole]],
+   built: "about 2021",
+   text: "A newer power station beside the old one. The year is that of OpenStreetMap, the shape an estimate.", wiki: ar:الناصرية_(مدينة)}
+- {id: refinery, name: "Refinery of Dhi Qar", at: [30.99348, 46.22052], turn: 160, rank: 3, evidence: standing,
+   shape: {kind: power, width: 130, depth: 60, height: 16, top: 42, chimneys: [[-30, 0], [34, 8]]},
+   phases: [[1981, now, whole]],
+   built: "an estimate",
+   text: "It makes petrol and other fuels for the province. The year and the shape are estimates.", wiki: ar:الناصرية_(مدينة)}
+- {id: silo, name: "Grain silo of Nasiriyah", at: [31.02027, 46.23985], turn: 60, rank: 3, evidence: standing,
+   shape: {kind: block, width: 100, depth: 24, height: 38, style: concrete},
+   phases: [[1980, now, whole]],
+   built: "an estimate",
+   text: "The state's store for the wheat of the province, by the railway. The year and the shape are estimates.", wiki: ar:الناصرية_(مدينة)}
+- {id: nasiriyah-station, name: "Nasiriyah station", at: [31.02323, 46.22978], turn: 40, rank: 3, evidence: standing,
+   shape: {kind: block, width: 70, depth: 16, height: 8, style: concrete},
+   phases: [[1985, now, whole]],
+   built: "an estimate",
+   text: "The station of the city on the line between Baghdad and Basra. The year and the shape are estimates.", wiki: ar:الناصرية_(مدينة)}
+- {id: prison, name: "Nasiriyah Central Prison", at: [30.99444, 46.17084], turn: 151, rank: 3, evidence: standing,
+   shape: {kind: sheds, width: 150, depth: 110, height: 7, count: 5},
+   phases: [[2008, now, whole]],
+   built: "opened in July 2008",
+   text: "The largest prison of the south, called the Whale, was built by the United States Army for 800 people and has held about 6,000. Human rights groups report torture, and many men have been hanged here.", wiki: Nasiriyah_Central_Prison}
+- {id: concrete-bridge-gate, name: "Gate of the province", at: [31.03504, 46.20874], turn: 200, rank: 4, evidence: standing,
+   shape: {kind: bab, width: 26, depth: 7, height: 13},
+   phases: [[2010, now, whole]],
+   built: "an estimate",
+   text: "An arch over the road into Nasiriyah from the west. The year and the shape are estimates.", wiki: ar:الناصرية_(مدينة)}
+- {id: kawthar-mall, name: "Mall of Nasiriyah", at: [31.05212, 46.24676], turn: 110, rank: 4, evidence: standing,
+   shape: {kind: block, width: 100, depth: 80, height: 16, style: glass},
+   phases: [[2015, now, whole]],
+   built: "an estimate",
+   text: "A shopping centre called al-Kawthar. The year is an estimate.", wiki: ar:الناصرية_(مدينة)}
+- {id: mahdi-mosque, name: "Mosque of Imam al-Mahdi", osm: w535989125, turn: 35, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 24, depth: 24, height: 7, domes: [{at: [0, -4], diameter: 8, top: 14, style: green}], minarets: [{at: [9, 9], height: 20, style: iraqi}], colour: brick},
+   phases: [[1985, now, whole]],
+   built: "an estimate",
+   text: "A mosque in the eastern quarters. The year and the look are estimates.", wiki: ar:الناصرية_(مدينة)}
+- {id: iskan-mosque, name: "Great mosque of the workers' quarter", osm: w430397959, turn: 35, rank: 3, evidence: standing,
+   shape: {kind: cairene, width: 30, depth: 32, height: 7, domes: [{at: [0, -6], diameter: 10, top: 15, style: green}], minarets: [{at: [12, 13], height: 26, style: iraqi}], colour: brick},
+   phases: [[1980, now, whole]],
+   built: "an estimate",
+   text: "The large mosque of the quarter built for workers of the state's factories. The year and the look are estimates.", wiki: ar:الناصرية_(مدينة)}
+- {id: zahra-husayniya, name: "Husayniya of al-Zahra", osm: w1237817997, turn: 35, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 18, depth: 18, height: 7, domes: [{at: [0, -3], diameter: 6, top: 12, style: green}], minarets: [{at: [6, 6], height: 20, style: iraqi}], colour: brick},
+   phases: [[1995, now, whole]],
+   built: "an estimate",
+   text: "A house of prayer and mourning in a village by the Euphrates. The year and the look are estimates.", wiki: ar:الناصرية_(مدينة)}
+- {id: cable-factory, name: "Cable factory", at: [31.01120, 46.26372], turn: 60, rank: 3, evidence: inferred,
+   shape: {kind: sheds, width: 180, depth: 90, height: 10, count: 5},
+   phases: [[1974, now, whole]],
+   built: "1970s, an estimate",
+   text: "One of the factories that the state built south of the river, among them those for cables and aluminium. The place in the grounds, the year and the shape are estimates.", wiki: ar:الناصرية_(مدينة)}
+- {id: trenches-1915, name: "Turkish trenches", at: [31.03300, 46.26600], turn: 130, rank: 3, evidence: inferred,
+   shape: {kind: trench, width: 60, depth: 14, height: 1.6},
+   phases: [[1915, 1919, whole]],
+   built: "1915",
+   text: "Ottoman soldiers dug lines on both banks below the town. On 24 July 1915 the British and Indian army broke through them. The place is an estimate.", wiki: Battle_of_Nasiriyah_(1915)}
+- {id: camp-adder, name: "Tents and huts of Camp Adder", at: [30.95000, 46.08800], turn: 119, rank: 3, evidence: inferred,
+   shape: {kind: sheds, width: 150, depth: 90, height: 4, count: 9},
+   phases: [[2003, 2011, whole]],
+   built: "2003",
+   text: "Thousands of American soldiers lived here in tents and containers, with burger shops, a chapel and three dining halls. Italians, Australians and Romanians had camps beside them. The last Americans left on 16 December 2011. The place and the shape are estimates.", wiki: Nasiriyah_Airport}
+- {id: visitors, name: "Tourist centre at the gate of Ur", at: [30.96469, 46.10323], turn: 56, rank: 4, evidence: inferred,
+   shape: {kind: block, width: 26, depth: 12, height: 5, style: brick},
+   phases: [[1999, now, whole]],
+   built: "an estimate",
+   text: "Tickets, police and shade for visitors at the car park. Its place, year and look are estimates.", wiki: Ur}

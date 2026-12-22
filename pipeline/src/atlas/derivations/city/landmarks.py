@@ -73,7 +73,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "pyatthat", "turrets", "stelae", "teak", "kaunghmu", "meru", "pahto", "chinthe",
          "babylonian",
          "apadana", "takht", "crag", "cruciform", "relief", "kaba", "tentcity",
-         "megaron", "ramp", "trench", "horse"}
+         "megaron", "ramp", "trench", "horse",
+         "ziggurat", "shaftgrave", "reedhall", "reedboat", "shelter"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -86,7 +87,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "pyatthat", "stelae", "kaunghmu", "meru", "pahto",
          "babylonian",
          "apadana", "tentcity",
-         "megaron"}
+         "megaron",
+         "ziggurat"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -106,7 +108,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "pyatthat": 3, "stelae": 3, "kaunghmu": 8, "meru": 5,
           "babylonian": 3,
           "apadana": 3,
-          "megaron": 2}
+          "megaron": 2,
+          "ziggurat": 2, "shaftgrave": 1, "reedhall": 1}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # Banks of seats on a slope, with a level floor in front.
@@ -269,7 +272,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return place.rectangle(x, y, shape["gap"] + shape["height"] * 0.6, shape["height"] * 0.9, turn)
     if kind == "urns":
         return place.rectangle(x, y, shape["count"] * shape["spacing"], 8, turn)
-    if kind == "babylonian" and shape.get("stair"):
+    if kind in ("babylonian", "ziggurat") and shape.get("stair"):
         # The stair stands out of the front of a temple tower.
         a, reach = np.radians(turn), shape["stair"][1]
         ahead = (shape["depth"] + reach) / 2

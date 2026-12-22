@@ -699,6 +699,17 @@ changed, and the heights of the ground from the same Copernicus WorldDEM-30 as a
 Constantinople, with the same terms. The texts, landmarks and outlines in
 `content/havana/` are the atlas's own.
 
+The houses, streets, waters, fields and trees of Ur (`ur/` in a release) are
+derived from OpenStreetMap and from the buildings of the Overture Maps
+Foundation, which joins data of OpenStreetMap and Microsoft. Overture offers
+them under the Open Database License, and so are these. The city wall, the
+harbours and the holy quarter follow the plan "Ur plan.png" by Zunkir on
+Wikimedia Commons (CC BY-SA 3.0). The years of many of today's houses come from
+GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint Research Centre,
+CC BY 4.0), changed, and the heights of the ground from the same Copernicus
+WorldDEM-30 as at Constantinople, with the same terms. The texts, landmarks,
+canals and outlines in `content/ur/` are the atlas's own.
+
 The houses, streets, canals and trees of Herat (`herat/` in a release) are
 derived from OpenStreetMap, under the Open Database License, and so are these.
 The heights of the ground come from the same Copernicus WorldDEM-30 as at

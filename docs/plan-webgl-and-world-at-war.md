@@ -1111,6 +1111,17 @@ The city by the deep bay on Cuba's north coast, from Taíno villages in 1000 to 
 - **Speed** on an M1 MacBook with 8 GB while the map turns over the old city, in a large sharp window and while other cities were being built: 46 frames a second today (20 ms and 1.6 million triangles) and 42 in 1850 (23 ms, 1.7 million). It has not been measured on a real phone.
 - **Size:** 8.6 MB on disk for all dates. Deriving takes about 150 seconds.
 
+## The city of Ur (2026-12-22)
+
+The city of the moon god on the plain of southern Iraq, from the reed huts of about 4500 BCE to today in 32 stages: the village and Woolley's layer of clay, the cones of Uruk's time, the temple's archive, the royal graves, the first dynasty and its temple at Tell al-Ubaid, Enheduanna, Ur-Nammu's ziggurat, Shulgi's capital, the ships from Magan, the sack of 2004 BCE, Isin and Larsa, Ea-nasir's street, Samsu-iluna, the empty city, Kurigalzu, Sin-balassu-iqbi, Nebuchadnezzar's wall, Nabonidus and Ennigaldi, the last families, Della Valle, Taylor, the founding of Nasiriyah, 1915, Woolley, the rebuilt stairs and the air base, the wars, World Heritage and the visit of Pope Francis.
+
+- **What is known:** 129 landmarks. The city wall, the harbours and the holy quarter follow a plan on Wikimedia Commons after Woolley, set on eight ruins that OpenStreetMap has, to between 4 and 20 metres. Five new shapes draw the ziggurat in every state, the graves, halls of reeds, boats and shelters for war planes. Nasiriyah's houses are Overture's outlines.
+- **What is estimated:** the line of the city wall (a guess of Woolley's), every ordinary house, most streets, the canals, marshes and old bed of the river, the year it moved, the suburbs, the gates, and the place, look or year of most buildings in Nasiriyah. Each text says so.
+- **The Gulf:** the articles have its shore at Ur about 4000 BCE. The atlas's reconstructions keep it near today's, because they do not know the rivers' silt. The city shows marsh lakes and no sea, and the texts tell of the shore.
+- **Known flaws:** the mound is in the ground at all dates, also under the first village. It lies just outside the part of the square with the finest ground, because the tile for a middle further west is not among the sources. Graves stand between banks of earth, since a landmark cannot sink the ground. A canal that may have cut the mound in two is not drawn, and Eridu lies outside.
+- **Speed** SPEED
+- **Size:** SIZE
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

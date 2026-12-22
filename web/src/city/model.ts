@@ -682,6 +682,20 @@ export type Shape =
   | { kind: 'ramp'; width: number; depth: number; height: number }
   | { kind: 'trench'; width: number; depth: number; height: number }
   | { kind: 'horse'; width: number; depth: number; height: number }
+  /**
+   * Ur (ur.ts). A temple tower on a rectangle: the width, the depth and the top of each of its `tiers` from below up, the last of them a `temple` if it has
+   * one, and the width, the reach and the top of the `stair` before it. What is left of it stands up to `stump`, and `rebuilt` puts new brick around that.
+   */
+  | {
+      kind: 'ziggurat'; width: number; depth: number; height: number; tiers: [width: number, depth: number, top: number][]; stair?: [width: number, out: number, top: number];
+      temple?: 'blue' | 'white'; stump?: number; rebuilt?: boolean;
+    }
+  /** A grave cut into the ground, between banks `height` high, with a `ramp` down to it and a stone `chamber` at its back. */
+  | { kind: 'shaftgrave'; width: number; depth: number; height: number; ramp?: [width: number, length: number]; chamber?: [width: number, depth: number] }
+  /** A hall of reeds as in the marshes, a boat of reeds or of `planks` with its mast up to `height`, and a concrete shelter for a war plane. */
+  | { kind: 'reedhall'; width: number; depth: number; height: number }
+  | { kind: 'reedboat'; width: number; depth: number; height: number; planks?: boolean }
+  | { kind: 'shelter'; width: number; depth: number; height: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte';
