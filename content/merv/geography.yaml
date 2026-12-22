@@ -12,7 +12,7 @@ river:
   # The key keeps the name of the code it uses (damascus/river.py). The Murghab crosses the south-west of the square. It has moved
   # its bed over the centuries, and here it keeps today's at all dates.
   barada: {names: [Murgap, Murghab, Murgab], width: 45}
-  widths: {river: 38, canal: 9, drain: 7, stream: 5, ditch: 4}
+  widths: {river: 38, canal: 13, drain: 11, stream: 10, ditch: 9}
   # Today's canals and drains belong to the works of the Tsar's estate, finished in 1895, and of the Soviet time. The Karakum Canal reached the
   # Murghab in 1958. The ponds are younger, a guess.
   modern_from: 1895
@@ -37,41 +37,41 @@ river:
 
 walls:
   # Erk Kala, the first town: an earthen rampart about 60 metres thick at its foot. As a ruin it still stands some 25 metres high.
-  - {name: Rampart of Erk Kala, from: -540, to: 950, width: 58, height: 15, surface: loess, ditch: 14,
+  - {name: Rampart of Erk Kala, from: -540, to: 950, width: 58, height: 15, surface: loess, joined: true, ditch: 14,
      parts: &erk [[[37.67162, 62.19113], [37.67120, 62.19000], [37.67068, 62.18969], [37.66925, 62.18945], [37.66861, 62.18966], [37.66793, 62.19029], [37.66765, 62.19115], [37.66760, 62.19218]], [[37.66767, 62.19257], [37.66844, 62.19403], [37.66913, 62.19453], [37.67061, 62.19470], [37.67137, 62.19433], [37.67191, 62.19369], [37.67231, 62.19283], [37.67238, 62.19232], [37.67223, 62.19174], [37.67162, 62.19113]]]}
-  - {name: Walls of Erk Kala, from: -540, to: 950, width: 8, height: 25, surface: earth, towers: 40, tower: [9, 9, 2], merlons: 3, around: [37.66991, 62.19209], parts: *erk}
-  - {name: Rampart of Erk Kala, from: 950, to: now, width: 72, height: 24, surface: loess, parts: *erk}
+  - {name: Walls of Erk Kala, from: -540, to: 950, width: 8, height: 25, surface: earth, joined: true, towers: 40, tower: [9, 9, 2], merlons: 3, around: [37.66991, 62.19209], parts: *erk}
+  - {name: Rampart of Erk Kala, from: 950, to: now, width: 72, height: 24, surface: loess, joined: true, parts: *erk}
   # Gyaur Kala, the square city that Antiochus I laid out about 280 BCE, with some hundred towers. The wall was made higher and thicker several
   # times. The Sasanian phase is drawn from 240 on.
-  - {name: First walls of Gyaur Kala, from: -280, to: 240, width: 9, height: 11, surface: earth, towers: 70, tower: [10, 12, 2], merlons: 3, ditch: 16, around: [37.66270, 62.19079],
+  - {name: First walls of Gyaur Kala, from: -280, to: 240, width: 9, height: 11, surface: earth, joined: true, towers: 70, tower: [10, 12, 2], merlons: 3, ditch: 16, around: [37.66270, 62.19079],
      parts: &gyaur [[[37.66255, 62.17972], [37.66310, 62.17968], [37.66670, 62.17906], [37.66710, 62.17945], [37.66863, 62.17940], [37.67178, 62.18373], [37.67150, 62.18682]], [[37.67148, 62.18718], [37.67123, 62.18960]], [[37.67135, 62.19477], [37.67106, 62.20201], [37.66257, 62.20135]], [[37.66228, 62.20132], [37.65352, 62.20061], [37.65385, 62.19119]], [[37.65386, 62.19083], [37.65423, 62.18186], [37.65477, 62.18120], [37.65526, 62.18097], [37.66178, 62.17977], [37.66228, 62.17974]]]}
-  - {name: Bank of the walls of Gyaur Kala, from: 240, to: 950, width: 34, height: 8, surface: loess, ditch: 16, parts: *gyaur}
-  - {name: Walls of Gyaur Kala, from: 240, to: 950, width: 10, height: 18, surface: earth, towers: 70, tower: [12, 12, 2], merlons: 3, around: [37.66270, 62.19079], parts: *gyaur}
-  - {name: Rampart of Gyaur Kala, from: 950, to: now, width: 48, height: 13, surface: loess, parts: *gyaur}
+  - {name: Bank of the walls of Gyaur Kala, from: 240, to: 950, width: 34, height: 8, surface: loess, joined: true, ditch: 16, parts: *gyaur}
+  - {name: Walls of Gyaur Kala, from: 240, to: 950, width: 10, height: 18, surface: earth, joined: true, towers: 70, tower: [12, 12, 2], merlons: 3, around: [37.66270, 62.19079], parts: *gyaur}
+  - {name: Rampart of Gyaur Kala, from: 950, to: now, width: 48, height: 13, surface: loess, joined: true, parts: *gyaur}
   # Sultan Kala: first a hollow wall of 8 to 9 metres with galleries inside, from about 1080, then made solid and thicker in the middle of the 12th century.
-  - {name: Walls of Malik Shah, from: 1080, to: 1150, width: 4, height: 8.5, surface: earth, towers: 26, tower: [6, 7, 1], merlons: 3, ditch: 10, around: [37.66450, 62.16637],
+  - {name: Walls of Malik Shah, from: 1080, to: 1150, width: 4, height: 8.5, surface: earth, joined: true, towers: 26, tower: [6, 7, 1], merlons: 3, ditch: 10, around: [37.66450, 62.16637],
      parts: &sultan [[[37.66267, 62.15521], [37.66649, 62.15462], [37.66714, 62.15409], [37.66948, 62.15355], [37.67035, 62.15460], [37.67160, 62.15409], [37.67300, 62.15455], [37.67314, 62.15514], [37.67377, 62.15584], [37.67451, 62.15743], [37.67481, 62.15903], [37.67417, 62.15928], [37.67431, 62.16021], [37.67410, 62.16091], [37.67418, 62.16260]], [[37.67421, 62.16340], [37.67427, 62.16462], [37.67415, 62.16510], [37.67365, 62.16575], [37.67355, 62.16650], [37.67377, 62.16748], [37.67377, 62.16802]], [[37.67202, 62.17436], [37.66708, 62.17686], [37.66612, 62.17678], [37.66259, 62.17805]], [[37.66230, 62.17815], [37.66085, 62.17864], [37.65954, 62.17855], [37.65828, 62.17796], [37.65849, 62.17514], [37.65793, 62.17440], [37.65731, 62.17412], [37.65725, 62.17359], [37.65647, 62.17262], [37.65659, 62.17171], [37.65585, 62.16754], [37.65586, 62.16666]], [[37.65587, 62.16591], [37.65588, 62.16539], [37.65546, 62.16392], [37.65616, 62.16320], [37.65599, 62.16139], [37.65623, 62.16110], [37.65576, 62.15805], [37.65800, 62.15754], [37.66010, 62.15611], [37.66238, 62.15523]]]}
-  - {name: Walls of Sultan Kala, from: 1150, to: 1221, width: 7, height: 9.5, surface: earth, towers: 26, tower: [6, 8, 1.5], merlons: 3, ditch: 12, around: [37.66450, 62.16637], parts: *sultan}
-  - {name: Bank of the walls of Sultan Kala, from: 1221, to: now, width: 17, height: 3, surface: loess, parts: *sultan}
-  - {name: Ruined walls of Sultan Kala, from: 1221, to: now, width: 3.4, height: 5, surface: earth, towers: 26, tower: [5, 6, 0.6], around: [37.66450, 62.16637], parts: *sultan}
+  - {name: Walls of Sultan Kala, from: 1150, to: 1221, width: 7, height: 9.5, surface: earth, joined: true, towers: 26, tower: [6, 8, 1.5], merlons: 3, ditch: 12, around: [37.66450, 62.16637], parts: *sultan}
+  - {name: Bank of the walls of Sultan Kala, from: 1221, to: now, width: 17, height: 3, surface: loess, joined: true, parts: *sultan}
+  - {name: Ruined walls of Sultan Kala, from: 1221, to: now, width: 3.4, height: 5, surface: earth, joined: true, towers: 26, tower: [5, 6, 0.6], around: [37.66450, 62.16637], parts: *sultan}
   # The walls round the northern and the southern suburb, from the 12th century.
-  - {name: Walls of the suburbs, from: 1130, to: 1221, width: 5, height: 8, surface: earth, towers: 30, tower: [6, 7, 1], merlons: 3, ditch: 10, around: [37.66450, 62.16637],
+  - {name: Walls of the suburbs, from: 1130, to: 1221, width: 5, height: 8, surface: earth, joined: true, towers: 30, tower: [6, 7, 1], merlons: 3, ditch: 10, around: [37.66450, 62.16637],
      parts: &suburbs [[[37.66714, 62.15409], [37.67234, 62.15264], [37.67303, 62.15277], [37.67591, 62.15530], [37.67838, 62.15597], [37.67938, 62.15666], [37.68268, 62.16210], [37.68268, 62.16232]], [[37.68267, 62.16311], [37.68267, 62.16333], [37.68232, 62.16518], [37.68174, 62.16692], [37.68032, 62.16784], [37.67852, 62.16976], [37.67622, 62.17103], [37.67463, 62.17177]], [[37.65828, 62.17796], [37.65554, 62.17733], [37.65184, 62.17510], [37.65067, 62.17133], [37.65039, 62.16889]], [[37.65025, 62.16810], [37.64971, 62.16598], [37.64956, 62.16455], [37.64918, 62.16116], [37.65098, 62.16004], [37.65117, 62.15902], [37.65301, 62.15772], [37.65426, 62.15833], [37.65509, 62.15822], [37.65576, 62.15805]]]}
-  - {name: Bank of the suburb walls, from: 1221, to: now, width: 14, height: 2.6, surface: loess, parts: *suburbs}
+  - {name: Bank of the suburb walls, from: 1221, to: now, width: 14, height: 2.6, surface: loess, joined: true, parts: *suburbs}
   # Shahriyar Ark, the citadel in the north-east corner of Sultan Kala, with a wall of its own.
-  - {name: Walls of Shahriyar Ark, from: 1085, to: 1500, width: 4, height: 9, surface: earth, towers: 28, tower: [6, 7, 1], merlons: 3, around: [37.67241, 62.17125],
+  - {name: Walls of Shahriyar Ark, from: 1085, to: 1500, width: 4, height: 9, surface: earth, joined: true, towers: 28, tower: [6, 7, 1], merlons: 3, around: [37.67241, 62.17125],
      parts: &ark [[[37.67027, 62.17216], [37.67022, 62.17179], [37.67030, 62.17046], [37.67094, 62.16946], [37.67193, 62.16877], [37.67312, 62.16833], [37.67337, 62.16804], [37.67475, 62.16801], [37.67463, 62.17177], [37.67376, 62.17221], [37.67214, 62.17403], [37.67202, 62.17436], [37.67061, 62.17505], [37.67037, 62.17399], [37.67047, 62.17309], [37.67033, 62.17250]]]}
-  - {name: Bank of the walls of Shahriyar Ark, from: 1500, to: now, width: 13, height: 2.6, surface: loess, parts: *ark}
-  - {name: Ruined walls of Shahriyar Ark, from: 1500, to: now, width: 3, height: 5, surface: earth, towers: 28, tower: [5, 6, 0.6], around: [37.67241, 62.17125], parts: *ark}
+  - {name: Bank of the walls of Shahriyar Ark, from: 1500, to: now, width: 13, height: 2.6, surface: loess, joined: true, parts: *ark}
+  - {name: Ruined walls of Shahriyar Ark, from: 1500, to: now, width: 3, height: 5, surface: earth, joined: true, towers: 28, tower: [5, 6, 0.6], around: [37.67241, 62.17125], parts: *ark}
   # Abdullah Khan Kala, the walled town of Shah Rukh, with 44 towers and a moat.
-  - {name: Walls of Abdullah Khan Kala, from: 1409, to: 1789, width: 5, height: 9, surface: earth, towers: 62, tower: [9, 10, 1.5], merlons: 3, ditch: 26, around: [37.63086, 62.16422],
+  - {name: Walls of Abdullah Khan Kala, from: 1409, to: 1789, width: 5, height: 9, surface: earth, joined: true, towers: 62, tower: [9, 10, 1.5], merlons: 3, ditch: 26, around: [37.63086, 62.16422],
      parts: &abdullah [[[37.63221, 62.16769], [37.62955, 62.16952], [37.62647, 62.16287], [37.62914, 62.16096]], [[37.62942, 62.16075], [37.63199, 62.15891], [37.63521, 62.16561], [37.63250, 62.16749]]]}
-  - {name: Bank of the walls of Abdullah Khan Kala, from: 1789, to: now, width: 13, height: 2.4, surface: loess, ditch: 18, parts: *abdullah}
-  - {name: Ruined walls of Abdullah Khan Kala, from: 1789, to: now, width: 3.4, height: 5.5, surface: earth, towers: 62, tower: [7, 8, 0.8], around: [37.63086, 62.16422], parts: *abdullah}
+  - {name: Bank of the walls of Abdullah Khan Kala, from: 1789, to: now, width: 13, height: 2.4, surface: loess, joined: true, ditch: 18, parts: *abdullah}
+  - {name: Ruined walls of Abdullah Khan Kala, from: 1789, to: now, width: 3.4, height: 5.5, surface: earth, joined: true, towers: 62, tower: [7, 8, 0.8], around: [37.63086, 62.16422], parts: *abdullah}
   # The town of Bairam Ali Khan, who ruled from 1781 or 1782, against the south-west side of Abdullah Khan Kala. The line follows pieces in OpenStreetMap, and its north-western side is an estimate.
-  - {name: Walls of Bairam Ali Khan Kala, from: 1782, to: 1789, width: 4, height: 8, surface: earth, towers: 60, tower: [8, 8, 1], merlons: 3, ditch: 14, around: [37.62789, 62.15877],
+  - {name: Walls of Bairam Ali Khan Kala, from: 1782, to: 1789, width: 4, height: 8, surface: earth, joined: true, towers: 60, tower: [8, 8, 1], merlons: 3, ditch: 14, around: [37.62789, 62.15877],
      parts: &bairam [[[37.63199, 62.15891], [37.62967, 62.15460], [37.62688, 62.15661]], [[37.62658, 62.15682], [37.62381, 62.15881], [37.62647, 62.16287]]]}
-  - {name: Ruined walls of Bairam Ali Khan Kala, from: 1789, to: 1960, width: 3, height: 4, surface: earth, towers: 60, tower: [6, 6, 0.6], around: [37.62789, 62.15877], parts: *bairam}
+  - {name: Ruined walls of Bairam Ali Khan Kala, from: 1789, to: 1960, width: 3, height: 4, surface: earth, joined: true, towers: 60, tower: [6, 6, 0.6], around: [37.62789, 62.15877], parts: *bairam}
 
 aqueducts: []
 bridges: []
@@ -105,7 +105,7 @@ towns:
   - {name: Shaim Kala, style: sogdian, walled: true, ruins: [800, 1200], levels: [[666, 0], [676, 0.4], [750, 0.35], [820, 0.15], [900, 0.03], [950, 0]],
      area: &shaim [[37.65496, 62.20567], [37.65469, 62.21351], [37.66251, 62.21397], [37.66270, 62.20602]]}
   # Marw al-Shahijan, today Sultan Kala, on both sides of the Majan canal. The dips are the troubles of the 10th century and the Oghuz of 1153.
-  - {name: Shahriyar Ark, style: palace, walled: true, lot: 520, ruins: [1221, 1600], levels: [[760, 0], [800, 0.12], [1070, 0.2], [1090, 0.4], [1150, 0.55], [1154, 0.35], [1220, 0.5], [1221, 0.03], [1300, 0.06], [1400, 0.12], [1480, 0.06], [1500, 0]],
+  - {name: Shahriyar Ark, style: old, walled: true, lot: 520, ruins: [1221, 1600], levels: [[760, 0], [800, 0.12], [1070, 0.2], [1090, 0.4], [1150, 0.55], [1154, 0.35], [1220, 0.5], [1221, 0.03], [1300, 0.06], [1400, 0.12], [1480, 0.06], [1500, 0]],
      area: [[37.67460, 62.16820], [37.67449, 62.17164], [37.67368, 62.17204], [37.67202, 62.17393], [37.67191, 62.17422], [37.67070, 62.17481], [37.67052, 62.17398], [37.67062, 62.17308], [37.67037, 62.17177], [37.67044, 62.17053], [37.67103, 62.16960], [37.67199, 62.16895], [37.67319, 62.16849], [37.67343, 62.16822]]}
   - {name: Old city, style: old, walled: true, ruins: [1221, 1560], levels: [[738, 0], [748, 0.14], [780, 0.38], [820, 0.6], [900, 0.74], [975, 0.5], [1037, 0.56], [1080, 0.72], [1150, 0.96], [1153, 0.92], [1154, 0.5], [1180, 0.75], [1220, 0.92], [1221, 0.03], [1230, 0.01], [1300, 0.03], [1400, 0.04], [1480, 0.02], [1500, 0]],
      area: [[37.67436, 62.15752], [37.67462, 62.15888], [37.67398, 62.15914], [37.67414, 62.16019], [37.67394, 62.16088], [37.67411, 62.16459], [37.67401, 62.16499], [37.67350, 62.16565], [37.67338, 62.16651], [37.67361, 62.16783], [37.67331, 62.16784], [37.67304, 62.16815], [37.67187, 62.16859], [37.67131, 62.16897], [37.66063, 62.17074], [37.65674, 62.17163], [37.65601, 62.16752], [37.65604, 62.16536], [37.65565, 62.16398], [37.65633, 62.16329], [37.65616, 62.16147], [37.65641, 62.16117], [37.65632, 62.16062], [37.65948, 62.15993]]}

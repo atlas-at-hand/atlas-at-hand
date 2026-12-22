@@ -951,6 +951,8 @@ export interface Line {
   towerSide?: 1 | -1;
   /** Metres between the merlons along the outer edge of a wall's top. */
   merlons?: number;
+  /** Whether its sides meet at each bend and its ends are closed. Without it a thick wall has a gap at the outer side of every bend. */
+  joined?: boolean;
   /** x, y, and the heights of its foot and its top above the sea. */
   points: [number, number, number, number][];
 }

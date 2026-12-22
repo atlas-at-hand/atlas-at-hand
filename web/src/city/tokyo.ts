@@ -207,7 +207,21 @@ export function tanbo(out: Solids, { fields, stream }: Of<'tanbo'>, z: number): 
 const TURF = tone(MATERIAL.grass, [112, 116, 72]);
 const LOESS = tone(MATERIAL.sand, [184, 162, 124]);
 const DITCH = tone(MATERIAL.grass, [74, 80, 56]);
-export function bank(out: Solids, { points, width, ditch, surface }: Line): void {
+/** The direction across a line at one of its points, to its right, longer at a bend so that both sides run on without a gap. */
+export function across(points: Line['points'], i: number): readonly [number, number] {
+  const step = (k: number): readonly [number, number] => {
+    const [a, b] = [points[k]!, points[k + 1]!];
+    const length = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    return [(b[1] - a[1]) / length, -(b[0] - a[0]) / length];
+  };
+  const [before, after] = [step(Math.max(i - 1, 0)), step(Math.min(i, points.length - 2))];
+  const [x, y] = [before[0] + after[0], before[1] + after[1]];
+  const share = 2 / Math.max(x * x + y * y, 0.9);
+  return [x * share, y * share];
+}
+
+export function bank(out: Solids, { points: all, width, ditch, surface, joined }: Line): void {
+  const points = joined ? all.filter((p, i) => !i || Math.hypot(p[0] - all[i - 1]![0], p[1] - all[i - 1]![1]) >= 0.5) : all;
   const cover = surface === 'loess' ? LOESS : TURF;
   for (let i = 0; i + 1 < points.length; i++) {
     const [a, b] = [points[i]!, points[i + 1]!];
@@ -216,7 +230,13 @@ export function bank(out: Solids, { points, width, ditch, surface }: Line): void
     const [nx, ny] = [(b[1] - a[1]) / length, -(b[0] - a[0]) / length];
     // Points carry the ground under them less 1.5 metres, and the top.
     const [ga, gb] = [a[2] + 1.5, b[2] + 1.5];
-    const at = (p: typeof a, side: number, off: number, z: number) => [p[0] + nx * side * off, p[1] + ny * side * off, z] as const;
+    const [na, nb] = joined ? [across(points, i), across(points, i + 1)] : [[nx, ny] as const, [nx, ny] as const];
+    const at = (p: typeof a, side: number, off: number, z: number) => {
+      const [mx, my] = p === a ? na : nb;
+      return [p[0] + mx * side * off, p[1] + my * side * off, z] as const;
+    };
+    if (joined && i === 0) out.quad(at(a, -1, width / 2, ga - 1), at(a, 1, width / 2, ga - 1), at(a, 1, width * 0.15, a[3]), at(a, -1, width * 0.15, a[3]), cover);
+    if (joined && i + 2 === points.length) out.quad(at(b, 1, width / 2, gb - 1), at(b, -1, width / 2, gb - 1), at(b, -1, width * 0.15, b[3]), at(b, 1, width * 0.15, b[3]), cover);
     for (const side of [1, -1]) {
       const [p, q, gp, gq] = side === 1 ? [a, b, ga, gb] : [b, a, gb, ga];
       out.quad(at(p, side, width / 2, gp - 1), at(q, side, width / 2, gq - 1), at(q, side, width * 0.15, q[3]), at(p, side, width * 0.15, p[3]), cover);

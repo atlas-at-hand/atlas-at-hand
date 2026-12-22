@@ -109,3 +109,10 @@ def test_landmarks_of_the_new_shapes_take_their_ground():
     assert landmarks.footprint({"kind": "sanjar", "side": 27, "wall": 14, "height": 38, "dome": 18}, "whole", 0, 0, 0, None).area == pytest.approx(729)
     assert landmarks.footprint({"kind": "yurts", "radius": 100, "count": 9, "height": 3}, "whole", 0, 0, 0, None).area == pytest.approx(31_416, rel=0.01)
     assert landmarks.footprint({"kind": "icehouse", "diameter": 20, "height": 11}, "whole", 0, 0, 0, None).area == pytest.approx(314, rel=0.03)
+
+
+def test_the_ruins_and_patches_of_salt_are_no_fields_of_today():
+    ruins = shapely.box(-2000, -2000, 2000, 2000)
+    fields = shapely.union_all(merv.sown([shapely.box(-10_000, -10_000, 10_000, 10_000)], ruins))
+    assert not fields.intersects(ruins)
+    assert fields.area / (20_000**2 - 4_060**2) == pytest.approx(0.68, abs=0.06)

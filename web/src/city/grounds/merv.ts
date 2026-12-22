@@ -20,11 +20,13 @@ export default {
       fresh: smooth(1950, 1995, year),
       // Rubble and dust between the houses after the Oghuz, the Mongols and the emir of Bukhara.
       thin: between([[800, 0], [980, 0.25], [1060, 0.05], [1152, 0], [1154, 0.4], [1190, 0.1], [1220, 0], [1222, 0.8], [1400, 0.8], [1420, 0.1], [1510, 0.25], [1785, 0.2], [1790, 0.85], [1885, 0.7], [1910, 0.2], [1960, 0]], year),
+      // How far the land without fields goes back to dust and salt: most of it while the dams lay broken, and the ruins since.
+      withered: between([[-540, 0.6], [-280, 0.45], [500, 0.35], [900, 0.25], [1150, 0.2], [1220, 0.25], [1224, 0.8], [1400, 0.85], [1420, 0.6], [1780, 0.65], [1792, 0.9], [1890, 0.9], [1960, 0.85]], year),
       yards: between([[-540, 0.8], [300, 0.6], [900, 0.55], [1150, 0.45], [1222, 0.85], [1420, 0.6], [1790, 0.9], [1900, 0.7], [1980, 0.5]], year),
     };
   },
   paved: [0, 0, -2, -1],
-  green: 0.5,
+  green: 0.3,
   dry: 1,
   banks: 0,
   canals: 1,

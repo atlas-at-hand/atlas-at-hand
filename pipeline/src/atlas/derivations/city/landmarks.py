@@ -838,6 +838,8 @@ def lines(geography: dict, features: list[Feature], ground, river: BaseGeometry)
             points = _points(shape.simplify(0.6), 20)
             base = ground.at(points[:, 0], points[:, 1])
             more = {"towers": entry["towers"], "towerSide": outside(shape, place.spot(entry["around"]) if "around" in entry else (0, 0))} if entry.get("towers") else {}
+            if entry.get("joined"):
+                more["joined"] = True
             if "tower" in entry:
                 more["tower"] = entry["tower"]
             if "ditch" in entry:

@@ -38,7 +38,7 @@ import { candle, kairo, kondo, otorii, shinden, tenshukaku, tou } from './kyoto'
 import * as london from './london';
 import * as moscow from './moscow';
 import * as petersburg from './petersburg';
-import { bank, gojunoto, goten, hondo, kaizuka, rampart, spindle, tanbo, tenshu, torii } from './tokyo';
+import { across, bank, gojunoto, goten, hondo, kaizuka, rampart, spindle, tanbo, tenshu, torii } from './tokyo';
 import { MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
 import type { Dome, Landmark, Line, Look, Phase, Shape } from './model';
 import { pitchedRoof, roofSurface } from './roofs';
@@ -1048,7 +1048,8 @@ function outline(out: Solids, shape: Of<'outline'>, look: Look, { at, outline: r
 
 /** A wall around the city, a bridge or an aqueduct: a strip with a height and a width along a line. */
 export function addLine(out: Solids, line: Line): void {
-  const { points, width } = line;
+  const { width, joined } = line;
+  const points = joined ? line.points.filter((p, i, all) => !i || Math.hypot(p[0] - all[i - 1]![0], p[1] - all[i - 1]![1]) >= 0.5) : line.points;
   out.at({ x: 0, y: 0, z: 0, turn: 0 }).shown(line.from, line.to);
   if (line.surface === 'bank' || line.surface === 'loess') return bank(out, line);
   if (line.surface === 'rampart') return rampart(out, line);
@@ -1061,9 +1062,15 @@ export function addLine(out: Solids, line: Line): void {
     const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
     if (length < 0.5) continue;
     const [nx, ny] = [((b[1] - a[1]) / length) * (width / 2), (-(b[0] - a[0]) / length) * (width / 2)];
-    const corner = (p: typeof a, side: number, z: number) => [p[0] + nx * side, p[1] + ny * side, z] as const;
+    const [na, nb] = joined ? [across(points, i), across(points, i + 1)].map(([x, y]) => [(x * width) / 2, (y * width) / 2] as const) as [readonly [number, number], readonly [number, number]] : [[nx, ny] as const, [nx, ny] as const];
+    const corner = (p: typeof a, side: number, z: number) => {
+      const [mx, my] = p === a ? na : nb;
+      return [p[0] + mx * side, p[1] + my * side, z] as const;
+    };
     // Points of a wall and of a bridge carry the ground or the water under them, and the top above it.
     const [la, lb, ha, hb] = [a[2], b[2], a[3], b[3]];
+    if (joined && i === 0) out.quad(corner(a, -1, la), corner(a, 1, la), corner(a, 1, ha), corner(a, -1, ha), sides);
+    if (joined && i + 2 === points.length) out.quad(corner(b, 1, lb), corner(b, -1, lb), corner(b, -1, hb), corner(b, 1, hb), sides);
     for (const side of [1, -1]) {
       const [p, q] = side === 1 ? [a, b] : [b, a];
       const [lp, lq, hp, hq] = side === 1 ? [la, lb, ha, hb] : [lb, la, hb, ha];

@@ -8,10 +8,12 @@ The houses before ours, the pools of the quarters, the villages and the orchards
 
 from __future__ import annotations
 
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
 import shapely
+from scipy import ndimage
 from scipy.spatial import cKDTree
 
 from atlas.catalogue import VectorSet
@@ -82,6 +84,18 @@ def oasis(rows: np.ndarray, valley: shapely.Geometry, parks: shapely.Geometry, s
     return rows
 
 
+def sown(fields: list[shapely.Geometry], ruins: shapely.Geometry, seed: int = 1895, share: float = 0.68) -> list[shapely.Geometry]:
+    """The fields of today outside the ruins, less patches of salty and fallow ground laid out by chance. These and the ruins dry up in the years in which the oasis lies empty."""
+    step = 125.0
+    noise = np.random.default_rng(seed).normal(size=(int(2 * place.HALF / step),) * 2)
+    noise = ndimage.gaussian_filter(noise, 1.3)
+    x, y = ground.centres(place.HALF, len(noise))
+    bare = noise > np.quantile(noise, share)
+    half = step / 2
+    patches = shapely.union_all(shapely.box(x[bare] - half, y[bare] - half, x[bare] + half, y[bare] + half))
+    return [part for part in shapely.get_parts(shapely.union_all(fields).difference(shapely.union(ruins.buffer(30), patches.buffer(-20).buffer(20)))) if part.area > 2_000]
+
+
 def _merv(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     folder = root / record.id
     features = city.osm(data_dir, osm_turkmenistan.SOURCE_ID, osm_turkmenistan.FILE)
@@ -115,6 +129,8 @@ def _merv(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
 
     closed = shapely.union_all([place.line(s["points"]).buffer(s["width"] / 2 + 1) for s in geography["streets"]])
     towns, lost = fabric.towns(geography, features, dry, closed)
+    # The map gives rammed earth a grey roof. Here roofs were of mud.
+    towns = [replace(house, kind="mudbrick") if house.kind == "rammed" else house for house in towns]
     village = fabric.villages(geography, dry, shapely.union_all([closed, *(place.area(t["area"]) for t in geography["towns"])]))
     near = shapely.union_all([*(place.area(t["area"]).buffer(250) for t in geography["towns"]),
                               *(shapely.Point(place.spot(v["at"])).buffer(v["radius"] + 250) for v in geography["villages"])])
@@ -128,7 +144,8 @@ def _merv(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     before += fabric.ruins(geography, [*before, *standing], dry)
     houses = [*standing, *landmarks.replaced(before, standing)]
     ground.write_cover(folder / "cover.webp", houses, paved, later=LATER, old_years=OLD_YEARS)
-    ground.write_land(folder / "land.webp", [waters.today], [s for s, _ in green], cairo_modern.fields(valley, waters.today, standing), valley=[valley])
+    ruins = shapely.union_all([place.area(points) for points in geography["site"]])
+    ground.write_land(folder / "land.webp", [waters.today], [s for s, _ in green], sown(cairo_modern.fields(valley, waters.today, standing), ruins), valley=[valley])
     # Weeds grow where houses lie in ruins.
     wild = [(place.area(t["area"]), *(place.year(y) for y in t["ruins"])) for t in geography["towns"] if "ruins" in t]
 
@@ -138,7 +155,6 @@ def _merv(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     avenues = [(shapely.LineString(r["points"]), max(r["from"], 1890) + 10) for r in roads if r["width"] >= 9 and r["from"] < 1990 and np.hypot(r["points"][0][0] + 1600, r["points"][0][1] + 4800) < 3500]
     # The low walls around the village gardens hold trees, so they do not keep the trees out.
     walls = {id(h) for h in houses if h.kind == "mudbrick" and h.height < fabric.GARDEN_WALL and h.shape.interiors}
-    ruins = shapely.union_all([place.area(points) for points in geography["site"]])
     planted = trees.plant(green, geography, valley.difference(ruins.buffer(40)), waters, [h for h in houses if id(h) not in walls] + city.taken_land(taken),
                           [place.line(c["points"]) for c in geography["river"]["canals"] if c["to"] <= 1221], avenues, lost,
                           shapely.Polygon(), wild, village.gardens, beside)
