@@ -1,0 +1,246 @@
+# The Nile, the lakes, precinct walls, quarters, villages, streets and gardens of Thebes and Luxor through time. Places are latitude and longitude.
+# The walls that still stand follow the outlines that OpenStreetMap's mappers drew. The Nile's older courses are estimates after an article of 2025 on
+# cores drilled around Karnak (University of Uppsala and Southampton) and after what articles say of the temples on the west bank. The living town of ancient
+# Thebes lies under today's Luxor and Karnak and is hardly known: its edges, how full it was in each century, and all its streets are estimates.
+# Today's houses come from Overture Maps (pipeline/src/atlas/derivations/thebes/modern.py).
+# Land below this many metres above the sea is the plain that the summer flood covered until the dams at Aswan. The desert begins above it.
+plain: 80
+# The cliff behind the temples of Deir el-Bahari. The model of the ground is too coarse to put their terraces at its foot, so it slopes back over this many metres.
+bay: {at: [25.7377, 32.6066], radius: 160, slope: 160}
+river:
+  # The Nile near Karnak in three ages: until when, and the middle of its bed with the width there. South and north of these points it runs in today's
+  # bed. First it covers the place of Karnak. Then a rise of ground falls dry between two arms, about 2520 BCE. The western arm, the larger one, moves away
+  # from the temple as the temple grows after it. From about the time of the Romans the river lies nearly where it does today.
+  ages:
+  - {name: "The river over Karnak", until: -2520, points: [[25.701, 32.6375, 520], [25.708, 32.6455, 700], [25.714, 32.653, 1150], [25.719, 32.6575, 1300], [25.725, 32.66, 1100], [25.733, 32.66, 800], [25.743, 32.661, 560], [25.751, 32.664, 560]]}
+  - {name: "The western arm by the oldest temple", until: -1330, points: [[25.703, 32.6385, 480], [25.709, 32.645, 440], [25.714, 32.6496, 420], [25.7185, 32.6541, 400], [25.7235, 32.6572, 400], [25.73, 32.659, 420], [25.738, 32.66, 430], [25.746, 32.6625, 450]]}
+  - {name: "The river by the landing place", until: 100, points: [[25.703, 32.638, 480], [25.709, 32.6438, 440], [25.714, 32.648, 420], [25.719, 32.6531, 410], [25.724, 32.6558, 410], [25.73, 32.6574, 420], [25.738, 32.659, 430], [25.746, 32.6618, 450]]}
+  # Arms and channels that are gone, and the harbour of Amenhotep III. The arm along the western temples is told of in articles on them; its line and
+  # when it silted up are estimates. So are those of the arm east of Karnak, which was small and lasted into Roman times.
+  canals:
+    - {name: "Western arm of the Nile", from: -2599, to: -900, width: 95, points: [[25.664, 32.6175], [25.675, 32.6135], [25.687, 32.6075], [25.697, 32.606], [25.706, 32.6105], [25.713, 32.6132], [25.719, 32.616], [25.724, 32.62], [25.728, 32.6262], [25.7302, 32.633], [25.733, 32.642], [25.737, 32.65], [25.74, 32.656], [25.743, 32.6605]]}
+    - {name: "Western arm of the Nile, half silted up", from: -900, to: -200, width: 45, points: [[25.664, 32.6175], [25.675, 32.6135], [25.687, 32.6075], [25.697, 32.606], [25.706, 32.6105], [25.713, 32.6132], [25.719, 32.616], [25.724, 32.62], [25.728, 32.6262], [25.7302, 32.633], [25.733, 32.642], [25.737, 32.65], [25.74, 32.656], [25.743, 32.6605]]}
+    - {name: "Eastern arm of the Nile", from: -2599, to: -1900, width: 150, points: [[25.6743, 32.622], [25.679, 32.63], [25.686, 32.639], [25.695, 32.6475], [25.704, 32.657], [25.711, 32.6655], [25.718, 32.67], [25.725, 32.669], [25.732, 32.665], [25.74, 32.662]]}
+    - {name: "Eastern arm of the Nile, smaller", from: -1900, to: -600, width: 75, points: [[25.6743, 32.622], [25.679, 32.63], [25.686, 32.639], [25.695, 32.6475], [25.704, 32.657], [25.711, 32.6655], [25.718, 32.67], [25.725, 32.669], [25.732, 32.665], [25.74, 32.662]]}
+    - {name: "Eastern arm of the Nile, a channel", from: -600, to: 150, width: 35, points: [[25.6743, 32.622], [25.679, 32.63], [25.686, 32.639], [25.695, 32.6475], [25.704, 32.657], [25.711, 32.6655], [25.718, 32.67], [25.725, 32.669], [25.732, 32.665], [25.74, 32.662]]}
+    - {name: "Way into the harbour of Amenhotep III", from: -1378, to: -1180, width: 90, points: [[25.7035, 32.5985], [25.7005, 32.604], [25.6985, 32.607]]}
+  # Lakes and harbours dug by hand that are gone: Birket Habu, the harbour by the palace of Amenhotep III, whose banks of earth still mark its place in the
+  # fields. Its shape is read from them, and the year it dried out is an estimate.
+  basins:
+    - {name: "Birket Habu", from: -1378, to: -1180, area: [[25.7138, 32.5962], [25.7035, 32.5876], [25.7003, 32.5905], [25.7, 32.5975], [25.7035, 32.6022], [25.7088, 32.6048], [25.7128, 32.6022]]}
+  # Waters of today that were made by people, with a place in each and the year. The other ponds of today are basins of the waterworks east of the airport; their year is an estimate.
+  dug:
+    - {name: "Sacred lake of Karnak", from: -1450, at: [[25.71685, 32.65874]]}
+    - {name: "Isheru, the lake of Mut", from: -1470, at: [[25.7115, 32.65469]]}
+  ponds_from: 1985
+# The quarters, each with the share of its lots built on in each year, between which the share changes evenly. Where two overlap, the ground is
+# the first one's, so the old town of Luxor and the houses over the avenue have their ancient houses in the same entry. None is known house by house but Deir el-Medina.
+towns:
+  # Houses of priests and stores east of the sacred lake. First, because the city around them would take their ground.
+  - {name: "Houses of the priests by the lake", style: ancient, area: [[25.71655, 32.65975], [25.716, 32.6601], [25.715, 32.65955], [25.7154, 32.6589], [25.7159, 32.65915]], levels: [[-1050, 0], [-1000, 0.6], [-600, 0.8], [-300, 0.7], [0, 0.4], [200, 0]], exact: true}
+  # The oldest town on the rise at Karnak, small and close to the first temple.
+  - {name: "First town of Karnak", style: ancient, area: [[25.72, 32.6592], [25.7192, 32.6632], [25.7155, 32.664], [25.714, 32.66], [25.7158, 32.6574], [25.7178, 32.6578]], levels: [[-2480, 0], [-2402, 0.45], [-2200, 0.6], [-2050, 0.7], [-1980, 0.7], [-1965, 0.4], [-1932, 0.6], [-1750, 0.6], [-1600, 0.45], [-1550, 0.5], [-1450, 0.62], [-1360, 0.7], [-1200, 0.66], [-1000, 0.55], [-700, 0.55], [-664, 0.52], [-655, 0.38], [-500, 0.42], [-300, 0.4], [-90, 0.34], [-85, 0.14], [-25, 0.1], [200, 0.1], [500, 0.07], [650, 0]]}
+  # Luxor since the Middle Ages. A village lay in and around the temple, on metres of rubble. The houses in the temple were bought and pulled down from 1885 on.
+  - {name: "Village in the temple of Luxor", style: village, area: [[25.70035, 32.63905], [25.69995, 32.63985], [25.6985, 32.63865], [25.69885, 32.6379]], levels: [[640, 0], [700, 0.4], [1200, 0.6], [1700, 0.75], [1880, 0.8], [1890, 0.25], [1935, 0.1], [1955, 0]], exact: true, slack: 4, lot: 120}
+  - {name: "Luxor, the old town", style: luxor, area: [[25.703, 32.6416], [25.7016, 32.6448], [25.6985, 32.6432], [25.6962, 32.6402], [25.6972, 32.637], [25.7005, 32.6388]], levels: [[-1500, 0], [-1450, 0.3], [-1360, 0.5], [-1200, 0.5], [-1000, 0.42], [-700, 0.42], [-655, 0.32], [-300, 0.34], [-90, 0.32], [-85, 0.2], [100, 0.24], [300, 0.4], [600, 0.42], [700, 0.3], [850, 0.12], [900, 0.2], [1244, 0.3], [1500, 0.3], [1800, 0.42], [1860, 0.55], [1900, 0.8], [1950, 0.85], [1990, 0.6], [2005, 0.3], [2010, 0]]}
+  - {name: "Houses over the avenue of sphinxes", style: luxor, area: [[25.7018, 32.6408], [25.7098, 32.6496], [25.7093, 32.6502], [25.7012, 32.6414]], levels: [[-1968, 0.0], [-1932, 0.42], [-1750, 0.42], [-1600, 0.315], [-1550, 0.35], [-1450, 0.434], [-1360, 0.49], [-1200, 0.462], [-1000, 0.385], [-700, 0.385], [-664, 0.364], [-655, 0.266], [-500, 0.294], [-300, 0.28], [-90, 0.238], [-85, 0.098], [-25, 0.07], [200, 0.07], [500, 0.049], [650, 0.0], [1890, 0], [1930, 0.5], [1975, 0.75], [2004, 0.7], [2009, 0]], exact: true, slack: 2}
+  - {name: "Village at Karnak", style: village, area: [[25.718, 32.653], [25.7176, 32.6548], [25.715, 32.6535], [25.712, 32.6518], [25.7128, 32.6502]], levels: [[-1968, 0.0], [-1932, 0.36], [-1750, 0.36], [-1600, 0.27], [-1550, 0.3], [-1450, 0.372], [-1360, 0.42], [-1200, 0.396], [-1000, 0.33], [-700, 0.33], [-664, 0.312], [-655, 0.228], [-500, 0.252], [-300, 0.24], [-90, 0.204], [-85, 0.084], [-25, 0.06], [200, 0.06], [500, 0.042], [650, 0.0], [900, 0], [1000, 0.2], [1800, 0.4], [1900, 0.6], [1975, 0.8], [2005, 0.6], [2010, 0]]}
+  # The planned town of the Middle Kingdom and the city of the New Kingdom, from Karnak to the south. The arms of the river bound it.
+  - {name: "Waset, the northern city", style: ancient, area: [[25.7235, 32.6592], [25.7228, 32.666], [25.7185, 32.6685], [25.7125, 32.6655], [25.7085, 32.6612], [25.7104, 32.658], [25.7145, 32.6568], [25.716, 32.6545], [25.7185, 32.6562], [25.7205, 32.6575]], levels: [[-1968, 0.0], [-1932, 0.6], [-1750, 0.6], [-1600, 0.45], [-1550, 0.5], [-1450, 0.62], [-1360, 0.7], [-1200, 0.66], [-1000, 0.55], [-700, 0.55], [-664, 0.52], [-655, 0.38], [-500, 0.42], [-300, 0.4], [-90, 0.34], [-85, 0.14], [-25, 0.1], [200, 0.1], [500, 0.07], [650, 0]]}
+  - {name: "Waset, the middle city", style: ancient, area: [[25.7145, 32.6545], [25.7104, 32.658], [25.7085, 32.6605], [25.704, 32.6552], [25.702, 32.65], [25.7048, 32.6432], [25.709, 32.6478]], levels: [[-1968, 0.0], [-1932, 0.51], [-1750, 0.51], [-1600, 0.383], [-1550, 0.425], [-1450, 0.527], [-1360, 0.595], [-1200, 0.561], [-1000, 0.468], [-700, 0.468], [-664, 0.442], [-655, 0.323], [-500, 0.357], [-300, 0.34], [-90, 0.289], [-85, 0.119], [-25, 0.085], [200, 0.085], [500, 0.06], [650, 0.0]]}
+  # Around the temple of Luxor, "the southern sanctuary". It outlived the city around Karnak.
+  - {name: "The southern city", style: ancient, area: [[25.704, 32.6424], [25.702, 32.6498], [25.696, 32.6462], [25.6945, 32.6375], [25.6975, 32.6362], [25.7005, 32.6382]], levels: [[-1500, 0], [-1450, 0.3], [-1360, 0.5], [-1200, 0.5], [-1000, 0.42], [-700, 0.42], [-655, 0.32], [-300, 0.34], [-90, 0.32], [-85, 0.2], [100, 0.24], [300, 0.4], [600, 0.42], [700, 0.3], [850, 0]]}
+  # The villas, workshops and servants of the palace at Malkata.
+  - {name: "Malkata, the town of the palace", style: ancient, area: [[25.7178, 32.59], [25.7192, 32.5938], [25.715, 32.5968], [25.7112, 32.5938], [25.7085, 32.59], [25.7105, 32.588]], levels: [[-1380, 0], [-1374, 0.4], [-1360, 0.55], [-1345, 0.4], [-1335, 0.02], [-1330, 0]], slack: 2}
+  # The village of the tomb builders: 68 houses side by side in a wall.
+  - {name: "Deir el-Medina", style: medina, area: [[25.72752, 32.60096], [25.72858, 32.6014], [25.72833, 32.60175], [25.72742, 32.60131]], levels: [[-1502, 0], [-1496, 0.6], [-1300, 0.95], [-1110, 0.9], [-1080, 0.3], [-1075, 0]], exact: true, slack: 2, lot: 72}
+  # Jeme, the town of the Copts in the walls of Medinet Habu. The first houses here are of the end of the New Kingdom.
+  - {name: Jeme, style: jeme, area: [[25.72015, 32.59922], [25.71826, 32.60114], [25.7193, 32.60275], [25.72122, 32.60055]], levels: [[-1100, 0], [-1072, 0.3], [-900, 0.4], [-600, 0.34], [0, 0.34], [300, 0.5], [560, 0.9], [760, 0.9], [830, 0.3], [880, 0]], exact: true, slack: 4, lot: 110}
+  - {name: "Houses at the gate of Jeme", style: jeme, area: [[25.71826, 32.6015], [25.719, 32.60292], [25.71815, 32.60365], [25.7172, 32.60235]], levels: [[250, 0], [400, 0.4], [600, 0.6], [760, 0.55], [830, 0.2], [880, 0]], lot: 120}
+  # The hamlets of Gurna on the hillsides, their houses built over the doors of tombs and painted in colours. Most were torn down from December 2006 on.
+  - {name: "Sheikh Abd el-Qurna", style: gurna, area: [[25.7334, 32.609], [25.7324, 32.6115], [25.73, 32.6106], [25.7292, 32.6088], [25.7308, 32.6072], [25.7326, 32.6078]], levels: [[1800, 0], [1812, 0.05], [1845, 0.08], [1880, 0.4], [1950, 0.7], [2005, 0.75], [2007, 0.3], [2010, 0.04]], slack: 1}
+  - {name: "Qurnat Murai", style: gurna, area: [[25.7272, 32.603], [25.7266, 32.6052], [25.7245, 32.6048], [25.724, 32.6025], [25.7256, 32.6018]], levels: [[1800, 0], [1812, 0.05], [1845, 0.08], [1880, 0.4], [1950, 0.7], [2005, 0.75], [2007, 0.3], [2010, 0.04]], slack: 1}
+  - {name: "Dra Abu el-Naga", style: gurna, area: [[25.7372, 32.6262], [25.7358, 32.6272], [25.7343, 32.6215], [25.7347, 32.618], [25.7356, 32.62]], levels: [[1800, 0], [1812, 0.05], [1845, 0.08], [1880, 0.4], [1950, 0.7], [2005, 0.75], [2007, 0.3], [2010, 0.04]], slack: 1}
+  - {name: El-Tarif, style: gurna, area: [[25.74, 32.631], [25.7418, 32.635], [25.7392, 32.6382], [25.7362, 32.635], [25.7368, 32.6312]], levels: [[1700, 0], [1800, 0.2], [1900, 0.4], [1950, 0.6], [1990, 0.4], [2005, 0]]}
+  # Hassan Fathy built this village of mud brick. Many of its houses have been replaced since.
+  - {name: "New Gurna", style: fathy, area: [[25.7168, 32.6222], [25.7164, 32.6242], [25.7146, 32.6236], [25.7136, 32.6222], [25.7142, 32.6206], [25.7156, 32.621]], levels: [[1945, 0], [1949, 0.7], [1953, 0.8], [1975, 0.7], [2010, 0.35], [2024, 0.3]], slack: 1}
+# Where excavators cleared houses, so that the feet of their walls lie open.
+excavated:
+  - {name: "Deir el-Medina", from: 1922, to: now, area: [[25.72754, 32.60092], [25.72861, 32.60139], [25.72834, 32.60179], [25.7274, 32.60133]]}
+# Villages in the plain, round and only roughly known. Those before our time stand for the many that nobody has found. Today's houses take over from the others.
+villages:
+  - {name: "Hermonthis, today Armant", at: [25.6195, 32.54], radius: 420, levels: [[-2640, 0.5], [-2000, 0.7], [-1500, 0.8], [-30, 0.85], [600, 0.85], [1000, 0.5], [1900, 0.7], [1990, 0]]}
+  - {name: Medamud, at: [25.7335, 32.707], radius: 230, levels: [[-2640, 0.3], [-2300, 0.5], [-1850, 0.7], [-1300, 0.75], [-200, 0.8], [500, 0.7], [700, 0.4], [1800, 0.5], [1990, 0]]}
+  - {name: "Village on the eastern plain", at: [25.706, 32.695], radius: 150, levels: [[-2640, 0.5], [-2000, 0.6], [-1500, 0.7], [-1100, 0.7], [-600, 0.6], [-100, 0.6], [600, 0.6], [1000, 0]]}
+  - {name: "Village in the south-east", at: [25.67, 32.656], radius: 150, levels: [[-2640, 0.5], [-2000, 0.6], [-1500, 0.7], [-1100, 0.7], [-600, 0.6], [-100, 0.6], [600, 0.6], [1000, 0]]}
+  - {name: "Village by the river in the south", at: [25.672, 32.633], radius: 130, levels: [[-2640, 0.5], [-2000, 0.6], [-1500, 0.7], [-1100, 0.7], [-600, 0.6], [-100, 0.6], [600, 0.6], [1000, 0]]}
+  - {name: "Village on the western levee", at: [25.706, 32.621], radius: 150, levels: [[-2640, 0.5], [-2000, 0.6], [-1500, 0.7], [-1100, 0.7], [-600, 0.6], [-100, 0.6], [600, 0.6], [1000, 0]]}
+  - {name: "Village by the western landing place", at: [25.7215, 32.636], radius: 150, levels: [[-2640, 0.5], [-2000, 0.6], [-1500, 0.7], [-1100, 0.7], [-600, 0.6], [-100, 0.6], [600, 0.6], [1000, 0]]}
+  - {name: "Village in the west", at: [25.689, 32.592], radius: 130, levels: [[-2640, 0.5], [-2000, 0.6], [-1500, 0.7], [-1100, 0.7], [-600, 0.6], [-100, 0.6], [600, 0.6], [1000, 0]]}
+  - {name: "Village in the north", at: [25.756, 32.66], radius: 150, levels: [[-2640, 0.5], [-2000, 0.6], [-1500, 0.7], [-1100, 0.7], [-600, 0.6], [-100, 0.6], [600, 0.6], [1000, 0]]}
+  - {name: "Village in the north-east", at: [25.765, 32.705], radius: 140, levels: [[-2640, 0.5], [-2000, 0.6], [-1500, 0.7], [-1100, 0.7], [-600, 0.6], [-100, 0.6], [600, 0.6], [1000, 0]]}
+  - {name: "Village of the temple servants", at: [25.73, 32.6215], radius: 130, levels: [[-1290, 0], [-1250, 0.6], [-1100, 0.6], [-600, 0.4], [0, 0.4], [600, 0.3], [800, 0]]}
+  - {name: "Houses by the Ramesseum", at: [25.7262, 32.6125], radius: 120, levels: [[-1270, 0], [-1240, 0.5], [-1100, 0.5], [-900, 0.2], [-600, 0]]}
+  - {name: Al-Aqalta, at: [25.695, 32.5945], radius: 190, levels: [[1250, 0], [1400, 0.4], [1800, 0.55], [1930, 0.75], [1980, 0.6], [2000, 0]]}
+  - {name: "Al-Ba'irat", at: [25.7082, 32.6078], radius: 190, levels: [[1250, 0], [1400, 0.4], [1800, 0.55], [1930, 0.75], [1980, 0.6], [2000, 0]]}
+  - {name: "Naga al-Tawil", at: [25.7201, 32.6672], radius: 180, levels: [[1250, 0], [1400, 0.4], [1800, 0.55], [1930, 0.75], [1980, 0.6], [2000, 0]]}
+  - {name: "Naga al-Tahtani", at: [25.7293, 32.6583], radius: 170, levels: [[1250, 0], [1400, 0.4], [1800, 0.55], [1930, 0.75], [1980, 0.6], [2000, 0]]}
+  - {name: "Naga al-Tina", at: [25.7363, 32.6591], radius: 150, levels: [[1250, 0], [1400, 0.4], [1800, 0.55], [1930, 0.75], [1980, 0.6], [2000, 0]]}
+  - {name: Al-Bayadiya, at: [25.6661, 32.638], radius: 260, levels: [[1250, 0], [1400, 0.4], [1800, 0.55], [1930, 0.75], [1980, 0.6], [2000, 0]]}
+  - {name: "Mansha'at al-Ammari", at: [25.6788, 32.6963], radius: 220, levels: [[1250, 0], [1400, 0.4], [1800, 0.55], [1930, 0.75], [1980, 0.6], [2000, 0]]}
+  - {name: Al-Zayniya, at: [25.756, 32.679], radius: 200, levels: [[1250, 0], [1400, 0.4], [1800, 0.55], [1930, 0.75], [1980, 0.6], [2000, 0]]}
+  - {name: "Gazirat al-Ba'irat", at: [25.703, 32.6265], radius: 150, levels: [[1250, 0], [1400, 0.4], [1800, 0.55], [1930, 0.75], [1980, 0.6], [2000, 0]]}
+  - {name: "Old Karnak", at: [25.71, 32.6575], radius: 160, levels: [[1250, 0], [1400, 0.4], [1800, 0.55], [1930, 0.75], [1980, 0.6], [2000, 0]]}
+  - {name: "Old Gurna, by the temple of Seti I", at: [25.7326, 32.6303], radius: 110, levels: [[1600, 0], [1700, 0.5], [1815, 0.5], [1825, 0]]}
+# How Luxor grew: the years by which these areas were built, all estimates. Satellites give the years since 1975.
+later:
+  - year: 1880
+    areas:
+      - [[25.703, 32.6416], [25.7016, 32.6448], [25.6985, 32.6432], [25.6962, 32.6402], [25.6972, 32.637], [25.7005, 32.6388]]
+  - year: 1925
+    areas:
+      - [[25.7052, 32.643], [25.703, 32.6472], [25.6985, 32.6446], [25.693, 32.643], [25.6935, 32.6352], [25.697, 32.6366], [25.7005, 32.6386]]
+  - year: 1965
+    areas:
+      - [[25.7105, 32.6475], [25.706, 32.653], [25.7005, 32.65], [25.69, 32.6432], [25.688, 32.633], [25.6935, 32.635]]
+# Quarters of small plots built up by their owners.
+crowded:
+  - [[25.7075, 32.643], [25.711, 32.648], [25.706, 32.656], [25.696, 32.652], [25.6965, 32.6446]]
+  - [[25.695, 32.635], [25.695, 32.644], [25.685, 32.644], [25.683, 32.631], [25.689, 32.631]]
+# The ruins, on which programs took walls and stones for houses. Only the houses of OpenStreetMap named here are kept on them.
+site:
+  - [[25.7212, 32.654], [25.7225, 32.66], [25.7205, 32.6625], [25.7145, 32.6612], [25.714, 32.658], [25.7088, 32.656], [25.7086, 32.654], [25.711, 32.6528], [25.7142, 32.6535], [25.718, 32.6552]]
+  - [[25.7012, 32.6402], [25.7004, 32.6409], [25.6978, 32.6388], [25.6984, 32.6374], [25.7003, 32.6386]]
+  - [[25.728, 32.588], [25.74, 32.588], [25.748, 32.596], [25.7475, 32.6085], [25.7395, 32.611], [25.736, 32.62], [25.733, 32.617], [25.73, 32.613], [25.7265, 32.613], [25.723, 32.6095], [25.7215, 32.6125], [25.7195, 32.6105], [25.7215, 32.6055], [25.719, 32.6035], [25.7172, 32.601], [25.719, 32.5985], [25.7215, 32.599]]
+  - [[25.718, 32.5895], [25.7195, 32.5945], [25.715, 32.597], [25.7108, 32.5925], [25.7115, 32.5885], [25.715, 32.588]]
+  - [[25.7334, 32.6275], [25.7334, 32.6296], [25.7315, 32.6296], [25.7315, 32.6274]]
+site_houses: []
+aqueducts: []
+bridge_years: {}
+# Ground without ordinary houses, in the years it was kept open. It is paved, or bare earth, unless `paved` is false.
+squares:
+  - {name: "Precinct of the first stone temple", from: -1965, to: -1450, area: [[25.71945, 32.65867], [25.71843, 32.6609], [25.71643, 32.65977], [25.71745, 32.65754]]}
+  - {name: "Precinct of Amun", from: -1450, to: now, area: [[25.72095, 32.65745], [25.7186, 32.6614], [25.7168, 32.66055], [25.71655, 32.65975], [25.7159, 32.65915], [25.7154, 32.6589], [25.715, 32.65935], [25.71485, 32.65925], [25.71555, 32.65725], [25.71572, 32.6566], [25.71645, 32.65475], [25.7184, 32.65588], [25.7186, 32.65655], [25.71958, 32.65715]]}
+  - {name: "Precinct of Montu", from: -1385, to: now, area: [[25.72109, 32.66037], [25.72051, 32.66173], [25.71909, 32.66087], [25.71984, 32.65958]]}
+  - {name: "Precinct of Mut", from: -1470, to: now, area: [[25.71304, 32.65473], [25.71069, 32.65332], [25.7091, 32.65526], [25.71226, 32.65712]]}
+  - {name: "Ground of the Aten temples", from: -1352, to: -1300, area: [[25.71797, 32.66262], [25.71703, 32.66466], [25.71583, 32.66398], [25.71677, 32.66194]]}
+  - {name: "Square before Karnak", from: 2008, to: now, area: [[25.7208, 32.6522], [25.7199, 32.6555], [25.719, 32.6562], [25.7182, 32.6553], [25.7195, 32.6516]]}
+  - {name: "Ground of the temple of Luxor", from: -1390, to: 640, area: [[25.7, 32.63992], [25.69853, 32.6386], [25.699, 32.63794], [25.70047, 32.63926]]}
+  - {name: "Ground of the temple of Luxor, dug out", from: 1955, to: now, area: [[25.69999, 32.64016], [25.69831, 32.63866], [25.69894, 32.63779], [25.70062, 32.6393]]}
+  - {name: "Square of Abu Haggag", from: 1955, to: now, area: [[25.7013, 32.6402], [25.701, 32.64085], [25.70005, 32.6403], [25.70035, 32.63985]]}
+  - {name: "Precinct of Medinet Habu", from: -1178, to: -1100, area: [[25.72015, 32.59922], [25.71826, 32.60114], [25.7193, 32.60275], [25.72122, 32.60055]]}
+  - {name: "Medinet Habu, dug out", from: 1899, to: now, area: [[25.72015, 32.59922], [25.71826, 32.60114], [25.7193, 32.60275], [25.72122, 32.60055]]}
+  - {name: "Precinct of the temple of Amenhotep III", from: -1362, to: -1210, area: [[25.71861, 32.60917], [25.7213, 32.60356], [25.72519, 32.60586], [25.7225, 32.61146]]}
+  - {name: "Court of Ramesseum", from: -1265, to: now, area: [[25.72622, 32.61064], [25.72796, 32.60834], [25.7295, 32.60978], [25.72776, 32.61208]]}
+# Gardens and groves, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: "Garden of the god at Karnak", spread: 130, from: -1440, to: 300, area: [[25.7222, 32.6565], [25.7215, 32.6592], [25.7204, 32.6585], [25.721, 32.656]]}
+  - {name: "Garden of the palace at Malkata", spread: 110, from: -1374, to: -1336, area: [[25.7164, 32.5932], [25.7158, 32.595], [25.714, 32.594], [25.7146, 32.5924]]}
+  - {name: "Trees before the temple of Mentuhotep", spread: 150, from: -2030, to: -1300, area: [[25.73645, 32.60776], [25.73745, 32.60558], [25.7379, 32.60583], [25.7369, 32.60801]]}
+  - {name: "Garden of the Winter Palace", spread: 120, from: 1907, to: now, area: [[25.6972, 32.6376], [25.6965, 32.6392], [25.695, 32.6382], [25.6958, 32.6368]]}
+  - {name: "Palms north of Karnak", spread: 420, from: 600, to: now, area: [[25.7285, 32.658], [25.727, 32.668], [25.7225, 32.668], [25.7228, 32.659]]}
+  - {name: "Palms south of Luxor", spread: 420, from: 700, to: now, area: [[25.683, 32.63], [25.682, 32.636], [25.672, 32.635], [25.67, 32.629]]}
+  - {name: "Palms of the western levee", spread: 450, from: 700, to: now, area: [[25.718, 32.627], [25.716, 32.632], [25.701, 32.625], [25.703, 32.621]]}
+# The walls around the temples are of mud brick. Those of Nectanebo I and of Ramesses III still stand in large parts. Until 500 they are drawn whole.
+walls:
+  # The courts of the kings named Intef at El-Tarif were cut a few metres into the gravel. The ground here cannot be cut, so banks show their edges. How deep they were is an estimate.
+  - {name: "Edge of the court of Intef I", from: -2120, to: 1900, width: 9, height: 2.6, surface: loess, points: [[25.73829, 32.63171], [25.73653, 32.63396]]}
+  - {name: "Edge of the court of Intef I", from: -2120, to: 1900, width: 9, height: 2.6, surface: loess, points: [[25.73773, 32.63118], [25.73597, 32.63342]]}
+  - {name: "Edge of the court of Intef II", from: -2065, to: 1900, width: 9, height: 2.6, surface: loess, points: [[25.73987, 32.63348], [25.7384, 32.63535]]}
+  - {name: "Edge of the court of Intef II", from: -2065, to: 1900, width: 9, height: 2.6, surface: loess, points: [[25.73931, 32.63295], [25.73785, 32.63481]]}
+  - {name: "Edge of the court of Intef III", from: -2060, to: 1900, width: 9, height: 2.6, surface: loess, points: [[25.74137, 32.63528], [25.7402, 32.63678]]}
+  - {name: "Edge of the court of Intef III", from: -2060, to: 1900, width: 9, height: 2.6, surface: loess, points: [[25.74081, 32.63475], [25.73964, 32.63624]]}
+  # A wall 267 metres long on each side is thought to have stood around the temple of the Middle Kingdom.
+  - {name: "Wall of the Middle Kingdom", from: -1950, to: -1460, width: 5, height: 8, surface: earth, points: [[25.71853, 32.65806], [25.71955, 32.65864], [25.71846, 32.66101], [25.71633, 32.6598], [25.71742, 32.65743], [25.71844, 32.65801]]}
+  - {name: "Wall of Thutmose III, part 1", from: -1448, to: -370, width: 6, height: 11, towers: 17, tower: [2, 6, 1], surface: earth, around: [25.71738, 32.65928], points: [[25.71718, 32.66058], [25.71566, 32.65972], [25.71669, 32.65747], [25.71718, 32.65774]]}
+  - {name: "Wall of Thutmose III, part 2", from: -1448, to: -370, width: 6, height: 11, towers: 17, tower: [2, 6, 1], surface: earth, around: [25.71738, 32.65928], points: [[25.71768, 32.65803], [25.71796, 32.65819]]}
+  - {name: "Wall of Thutmose III, part 3", from: -1448, to: -370, width: 6, height: 11, towers: 17, tower: [2, 6, 1], surface: earth, around: [25.71738, 32.65928], points: [[25.7186, 32.65855], [25.7191, 32.65883], [25.71807, 32.66108], [25.71731, 32.66065]]}
+  - {name: "Wall of Nectanebo I around Karnak, part 1", from: -370, to: 500, width: 12, height: 21, surface: earth, points: [[25.71611, 32.6554], [25.71642, 32.65462], [25.71847, 32.65581], [25.71862, 32.65652]]}
+  - {name: "Wall of Nectanebo I around Karnak, part 2", from: -370, to: 500, width: 12, height: 21, surface: earth, points: [[25.71565, 32.65656], [25.71607, 32.65551]]}
+  - {name: "Wall of Nectanebo I around Karnak, part 3", from: -370, to: 500, width: 12, height: 21, surface: earth, points: [[25.71958, 32.65701], [25.7202, 32.65706], [25.72107, 32.65742], [25.71854, 32.6616], [25.71723, 32.66085]]}
+  - {name: "Wall of Nectanebo I around Karnak, part 4", from: -370, to: 500, width: 12, height: 21, surface: earth, points: [[25.71714, 32.6608], [25.71467, 32.65938], [25.71547, 32.65722]]}
+  - {name: "Wall of Nectanebo I around Karnak, part 1", from: 500, to: now, width: 11, height: 9, surface: earth, points: [[25.71611, 32.6554], [25.71642, 32.65462], [25.71847, 32.65581], [25.71862, 32.65652]]}
+  - {name: "Wall of Nectanebo I around Karnak, part 2", from: 500, to: now, width: 11, height: 9, surface: earth, points: [[25.71565, 32.65656], [25.71607, 32.65551]]}
+  - {name: "Wall of Nectanebo I around Karnak, part 3", from: 500, to: now, width: 11, height: 9, surface: earth, points: [[25.71958, 32.65701], [25.7202, 32.65706], [25.72107, 32.65742], [25.71854, 32.6616], [25.71723, 32.66085]]}
+  - {name: "Wall of Nectanebo I around Karnak, part 4", from: 500, to: now, width: 11, height: 9, surface: earth, points: [[25.71714, 32.6608], [25.71467, 32.65938], [25.71547, 32.65722]]}
+  - {name: "Wall of Montu", from: -370, to: 500, width: 8, height: 12, surface: earth, points: [[25.72079, 32.66113], [25.72051, 32.66173], [25.71909, 32.66087], [25.71984, 32.65958], [25.72109, 32.66037], [25.7211, 32.66048], [25.72084, 32.66103]]}
+  - {name: "Wall of Montu", from: 500, to: now, width: 7, height: 4, surface: earth, points: [[25.72079, 32.66113], [25.72051, 32.66173], [25.71909, 32.66087], [25.71984, 32.65958], [25.72109, 32.66037], [25.7211, 32.66048], [25.72084, 32.66103]]}
+  - {name: "Wall of Mut", from: -370, to: 500, width: 9, height: 14, surface: earth, points: [[25.71265, 32.65591], [25.71304, 32.65473], [25.71124, 32.65361], [25.71069, 32.65332], [25.70945, 32.65471], [25.7091, 32.65526], [25.71058, 32.65617], [25.71226, 32.65712], [25.71261, 32.65606]]}
+  - {name: "Wall of Mut", from: 500, to: now, width: 8, height: 5, surface: earth, points: [[25.71265, 32.65591], [25.71304, 32.65473], [25.71124, 32.65361], [25.71069, 32.65332], [25.70945, 32.65471], [25.7091, 32.65526], [25.71058, 32.65617], [25.71226, 32.65712], [25.71261, 32.65606]]}
+  - {name: "First wall of Mut", from: -1465, to: -370, width: 5, height: 8, surface: earth, points: [[25.71228, 32.65589], [25.71211, 32.65636], [25.71077, 32.65576], [25.71128, 32.65438], [25.71261, 32.65497], [25.71235, 32.65568]]}
+  # The western bank. The wall of Medinet Habu was 18 metres high and 10 thick.
+  - {name: "Wall of Medinet Habu, part 1", from: -1175, to: -1080, width: 10, height: 18, merlons: 4, surface: earth, points: [[25.72066, 32.59966], [25.72021, 32.59909], [25.71812, 32.60116], [25.71872, 32.60203]]}
+  - {name: "Wall of Medinet Habu, part 2", from: -1175, to: -1080, width: 10, height: 18, merlons: 4, surface: earth, points: [[25.71883, 32.6022], [25.7193, 32.60288], [25.72135, 32.60053], [25.72079, 32.59982]]}
+  - {name: "Wall of Medinet Habu, part 1", from: -1080, to: 800, width: 10, height: 16, surface: earth, points: [[25.72066, 32.59966], [25.72021, 32.59909], [25.71812, 32.60116], [25.71872, 32.60203]]}
+  - {name: "Wall of Medinet Habu, part 2", from: -1080, to: 800, width: 10, height: 16, surface: earth, points: [[25.71883, 32.6022], [25.7193, 32.60288], [25.72135, 32.60053], [25.72079, 32.59982]]}
+  - {name: "Wall of Medinet Habu, part 1", from: 800, to: now, width: 9, height: 8, surface: earth, points: [[25.72066, 32.59966], [25.72021, 32.59909], [25.71812, 32.60116], [25.71872, 32.60203]]}
+  - {name: "Wall of Medinet Habu, part 2", from: 800, to: now, width: 9, height: 8, surface: earth, points: [[25.71883, 32.6022], [25.7193, 32.60288], [25.72135, 32.60053], [25.72079, 32.59982]]}
+  - {name: "Wall of the Ramesseum", from: -1262, to: -100, width: 4, height: 8, surface: earth, points: [[25.72672, 32.6111], [25.72621, 32.61063], [25.72795, 32.60834], [25.72951, 32.60979], [25.72777, 32.61208], [25.72727, 32.61161]]}
+  - {name: "Wall of the Ramesseum", from: -100, to: now, width: 4, height: 1.6, surface: earth, points: [[25.72672, 32.6111], [25.72621, 32.61063], [25.72795, 32.60834], [25.72951, 32.60979], [25.72777, 32.61208], [25.72727, 32.61161]]}
+  - {name: "Wall of the temple of Amenhotep III", from: -1360, to: -1205, width: 8, height: 9, surface: earth, points: [[25.7202, 32.6101], [25.71861, 32.60917], [25.7213, 32.60356], [25.72519, 32.60586], [25.7225, 32.61146], [25.72093, 32.61053]]}
+  - {name: "Wall of the temple of Amenhotep III", from: -1205, to: -900, width: 8, height: 2.5, surface: earth, points: [[25.7202, 32.6101], [25.71861, 32.60917], [25.7213, 32.60356], [25.72519, 32.60586], [25.7225, 32.61146], [25.72093, 32.61053]]}
+  - {name: "Wall of the temple of Seti I", from: -1280, to: 400, width: 3, height: 7, towers: 24, tower: [1, 5, 0.6], surface: earth, around: [25.73247, 32.62854], points: [[25.73201, 32.62915], [25.73152, 32.62876], [25.73236, 32.62747], [25.73342, 32.62832], [25.73258, 32.62961], [25.7321, 32.62922]]}
+  - {name: "Wall of the temple of Seti I", from: 1985, to: now, width: 3, height: 3, surface: earth, points: [[25.73201, 32.62915], [25.73152, 32.62876], [25.73236, 32.62747], [25.73342, 32.62832], [25.73258, 32.62961], [25.7321, 32.62922]]}
+  - {name: "Wall of Henket-ankh", from: -1460, to: -900, width: 3, height: 6, surface: earth, points: [[25.72984, 32.61341], [25.72955, 32.61315], [25.73014, 32.61235], [25.73079, 32.61293], [25.7302, 32.61373], [25.72991, 32.61347]]}
+  - {name: "Wall of Henket-ankh", from: 1950, to: now, width: 3, height: 2, surface: earth, points: [[25.72984, 32.61341], [25.72955, 32.61315], [25.73014, 32.61235], [25.73079, 32.61293], [25.7302, 32.61373], [25.72991, 32.61347]]}
+  - {name: "Wall of the temple of Hathor", from: -210, to: now, width: 3.4, height: 6, surface: earth, points: [[25.72878, 32.60205], [25.72881, 32.60188], [25.72918, 32.60195], [25.72911, 32.60236], [25.72874, 32.60229], [25.72877, 32.60211]]}
+  - {name: "Wall of Deir el-Medina", from: -1498, to: -1050, width: 1.4, height: 4, surface: earth, points: [[25.72846, 32.60162], [25.72834, 32.60179], [25.7274, 32.60133], [25.72754, 32.60092], [25.72861, 32.60139], [25.7285, 32.60156]]}
+  - {name: "Wall of Medamud", from: -230, to: 500, width: 6, height: 11, surface: earth, points: [[25.7347, 32.70915], [25.73523, 32.70944], [25.73456, 32.71097], [25.73339, 32.71034], [25.73406, 32.70881], [25.7346, 32.7091]]}
+  - {name: "Wall of Medamud", from: 500, to: now, width: 6, height: 3, surface: earth, points: [[25.7347, 32.70915], [25.73523, 32.70944], [25.73456, 32.71097], [25.73339, 32.71034], [25.73406, 32.70881], [25.7346, 32.7091]]}
+bridges:
+  # The two bridges of today, seven kilometres south of Luxor and north of Karnak.
+  - {name: "Luxor Bridge", from: 1997, to: now, at: [25.63663, 32.59169], bearing: 128, length: 650, width: 20, surface: concrete}
+  - {name: "Northern bridge", from: 2024, to: now, at: [25.7458, 32.6594], bearing: 128, length: 820, width: 26, surface: concrete}
+# Streets before today's, all of them estimates except the ways between the temples. Today's come from OpenStreetMap.
+streets:
+  - {name: "Street of the first town", from: -2402, to: -1968, width: 4, surface: earth, points: [[25.7192, 32.6625], [25.7165, 32.6612], [25.7145, 32.66]]}
+  - {name: "Street from the temple to the river", from: -1965, to: -1290, width: 14, surface: earth, points: [[25.7183, 32.65832], [25.71876, 32.65732]]}
+  - {name: "Main street of the city", from: -1930, to: 300, width: 8, surface: earth, points: [[25.723, 32.6632], [25.7195, 32.6635], [25.715, 32.662], [25.7115, 32.6592], [25.708, 32.6562], [25.7045, 32.6512], [25.7016, 32.6452], [25.6985, 32.642]]}
+  - {name: "Eastern street", from: -1930, to: -80, width: 6, surface: earth, points: [[25.7222, 32.6656], [25.718, 32.667], [25.7135, 32.6648], [25.709, 32.6605], [25.7055, 32.656]]}
+  - {name: "Cross street 1", from: -1930, to: -80, width: 5, surface: earth, points: [[25.7132, 32.6582], [25.7118, 32.664]]}
+  - {name: "Cross street 2", from: -1930, to: -80, width: 5, surface: earth, points: [[25.7105, 32.6535], [25.7075, 32.659]]}
+  - {name: "Cross street 3", from: -1930, to: -80, width: 5, surface: earth, points: [[25.708, 32.648], [25.705, 32.6545]]}
+  - {name: "Cross street 4", from: -1930, to: -80, width: 5, surface: earth, points: [[25.706, 32.6455], [25.703, 32.6505]]}
+  - {name: "Cross street 5", from: -1930, to: -80, width: 5, surface: earth, points: [[25.721, 32.66], [25.7205, 32.6668]]}
+  - {name: "Way from Karnak to Luxor", from: -1470, to: -371, width: 9, surface: earth, points: [[25.71278, 32.65584], [25.7118, 32.6525], [25.70092, 32.64043]]}
+  - {name: "Road from Luxor to Karnak", from: 500, to: 1950, width: 6, surface: earth, points: [[25.7012, 32.6402], [25.705, 32.644], [25.71, 32.6492], [25.715, 32.6532], [25.7185, 32.6553]]}
+  - {name: "Road from Karnak to Medamud", from: -1860, to: 1000, width: 7, surface: earth, points: [[25.72095, 32.6611], [25.7235, 32.6635], [25.7262, 32.672], [25.73, 32.688], [25.733, 32.705], [25.7341, 32.7085]]}
+  - {name: "Causeway of Mentuhotep II", from: -2030, to: -1000, width: 40, surface: earth, points: [[25.73698, 32.60721], [25.73329, 32.61526]]}
+  - {name: "Causeway of Thutmose III", from: -1435, to: -1000, width: 18, surface: earth, points: [[25.73762, 32.60668], [25.735, 32.61235], [25.7326, 32.6176]]}
+  - {name: "Road along the western temples", from: -1450, to: now, width: 7, surface: earth, points: [[25.7318, 32.6305], [25.7318, 32.624], [25.7305, 32.617], [25.7285, 32.613], [25.7266, 32.6114], [25.724, 32.6095], [25.7215, 32.6122], [25.7198, 32.6095], [25.7185, 32.604], [25.7178, 32.603], [25.715, 32.5985], [25.709, 32.593]]}
+  - {name: "Way from the western landing place", from: -1300, to: 1000, width: 8, surface: earth, points: [[25.7215, 32.64], [25.7205, 32.632], [25.7196, 32.624], [25.7192, 32.6165]]}
+  - {name: "Path of the workers over the hill", from: -1496, to: now, width: 2.5, surface: earth, points: [[25.7285, 32.6012], [25.73, 32.6004], [25.7325, 32.6012], [25.735, 32.6022], [25.7372, 32.602], [25.7388, 32.6012], [25.74, 32.6012]]}
+  - {name: "Path to the Valley of the Queens", from: -1290, to: now, width: 3, surface: earth, points: [[25.72745, 32.6011], [25.7273, 32.599], [25.7276, 32.5965], [25.7278, 32.5938]]}
+  - {name: "Way of the royal burials", from: -1500, to: 1900, width: 5, surface: earth, points: [[25.7322, 32.63], [25.7375, 32.627], [25.743, 32.623], [25.7475, 32.616], [25.748, 32.609], [25.7455, 32.605], [25.7425, 32.6025], [25.7403, 32.6015]]}
+  - {name: "Path from the ferry to the colossi", from: 1000, to: 1960, width: 5, surface: earth, points: [[25.7015, 32.6305], [25.706, 32.6235], [25.7135, 32.619], [25.7198, 32.6112], [25.7215, 32.6055]]}
+# Names on the map.
+quarters:
+  - {name: Nile, at: [25.71, 32.643], kind: water, from: -2599, to: now}
+  - {name: "Western arm", at: [25.706, 32.6105], kind: water, from: -2599, to: -300}
+  - {name: "Eastern arm", at: [25.718, 32.67], kind: water, from: -2599, to: 100}
+  - {name: "Birket Habu", at: [25.707, 32.5965], kind: water, from: -1376, to: -1180}
+  - {name: "Sacred lake", at: [25.71685, 32.65874], kind: water, from: -1450, to: now}
+  - {name: Isheru, at: [25.7114, 32.65513], kind: water, from: -1470, to: now}
+  - {name: El-Tarif, at: [25.7393, 32.6345], kind: quarter, from: -2599, to: now}
+  - {name: Waset, at: [25.712, 32.659], kind: quarter, from: -1960, to: -330}
+  - {name: "Karnak (Ipet-sut)", at: [25.7196, 32.66], kind: quarter, from: -1960, to: -300}
+  - {name: Karnak, at: [25.7196, 32.66], kind: quarter, from: -300, to: now}
+  - {name: "Southern sanctuary (Ipet-resyt)", at: [25.6985, 32.64], kind: quarter, from: -1470, to: -300}
+  - {name: "Deir el-Bahari", at: [25.7385, 32.6085], kind: quarter, from: -2030, to: now}
+  - {name: "Valley of the Kings", at: [25.74, 32.603], kind: quarter, from: -1500, to: now}
+  - {name: "Western valley", at: [25.7428, 32.595], kind: quarter, from: -1370, to: now}
+  - {name: "Valley of the Queens", at: [25.7285, 32.5915], kind: quarter, from: -1300, to: now}
+  - {name: "Deir el-Medina", at: [25.728, 32.6013], kind: quarter, from: -1498, to: now}
+  - {name: Asasif, at: [25.7345, 32.6135], kind: quarter, from: -1450, to: now}
+  - {name: "Dra Abu el-Naga", at: [25.7365, 32.6215], kind: quarter, from: -1580, to: now}
+  - {name: Malkata, at: [25.7135, 32.5915], kind: quarter, from: -1378, to: now}
+  - {name: "Medinet Habu", at: [25.7192, 32.5985], kind: quarter, from: -1175, to: now}
+  - {name: Jeme, at: [25.7205, 32.6025], kind: quarter, from: 300, to: 870}
+  - {name: "El-Qurn, the peak", at: [25.7352, 32.5955], kind: quarter, from: -1500, to: now}
+  - {name: Hermonthis, at: [25.621, 32.5385], kind: quarter, from: -2599, to: 900}
+  - {name: Armant, at: [25.621, 32.5385], kind: quarter, from: 900, to: now}
+  - {name: Medamud, at: [25.7352, 32.7065], kind: quarter, from: -2300, to: now}
+  - {name: Luxor, at: [25.6985, 32.644], kind: quarter, from: 900, to: now}
+  - {name: "Sheikh Abd el-Qurna", at: [25.7316, 32.6085], kind: quarter, from: -1480, to: now}
+  - {name: "New Gurna", at: [25.7152, 32.6222], kind: quarter, from: 1946, to: now}
+  - {name: "Banana Island", at: [25.6834, 32.6228], kind: quarter, from: 1900, to: now}

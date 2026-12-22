@@ -92,7 +92,7 @@ function curtain(out: Solids, ring: readonly Flat[], thick: number, high: number
  */
 export function samarran(out: Solids, recipe: Of<'samarran'>, look: Look, seed = 0): void {
   const shape = { ...recipe, courts: [...(recipe.courts ?? []), ...apartments(recipe)] };
-  const { width, depth, height, towers = 15, wall = 2.2, blocks = [], courts, domes = [], aisles, brick, piers, doors = 1, pool } = shape;
+  const { width, depth, height, towers = 15, wall = 2.2, blocks = [], courts, domes = [], aisles, brick, piers, doors = 1, pool, dry } = shape;
   const stone = brick ? BRICK : EARTH;
   const ring = rectangle(0, 0, width, depth);
   if (look === 'grass') return banks(out, shape);
@@ -138,7 +138,7 @@ export function samarran(out: Solids, recipe: Of<'samarran'>, look: Look, seed =
     out.lid(i, 0.2, COURT);
   }
   for (const [x, y, diameter, top] of domes) tomb(out, x, y, top - diameter * 1.05, { diameter, top });
-  if (pool) out.round(pool[0], pool[1], 0, 0.6, pool[2] / 2, pool[2] / 2, STUCCO, 24).disc(pool[0], pool[1], 0.6, pool[2] / 2 - 0.5, WATER, 24);
+  if (pool) out.round(pool[0], pool[1], 0, 0.6, pool[2] / 2, pool[2] / 2, STUCCO, 24).disc(pool[0], pool[1], 0.6, pool[2] / 2 - 0.5, dry ? STUCCO : WATER, 24);
 }
 
 /** The rows of small courts along both sides of a mansion, where its blocks and other courts leave room. */

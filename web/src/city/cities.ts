@@ -177,6 +177,11 @@ export const CITIES = [
     home: { lat: 17.2215, lon: -89.6245, height: 1_500, tilt: 60, heading: -60 },
   },
   {
+    // From the south-west over the old coast, across the forum and the theatres to the amphitheatre, with Vesuvius behind on the left.
+    id: 'pompeii', lat: 40.765, lon: 14.48, reach: 13_000,
+    home: { lat: 40.7497, lon: 14.4868, height: 1_700, tilt: 62, heading: 335 },
+  },
+  {
     // From over the south of Heijō-kyō, up the Suzaku avenue to the palace, with Kōfuku-ji and Tōdai-ji on the right.
     id: 'nara', lat: 34.68, lon: 135.812, reach: 13_000,
     home: { lat: 34.662, lon: 135.803, height: 4_600, tilt: 58, heading: 10 },
@@ -369,6 +374,11 @@ export const CITIES = [
     home: { lat: 39.9566, lon: 26.2391, height: 900, tilt: 60, heading: -20 },
   },
   {
+    // From over the harbour, up the Arcadiane to the theatre, with the library on the right and Ayasuluk far behind.
+    id: 'ephesus', lat: 37.934, lon: 27.338, reach: 13_000,
+    home: { lat: 37.9402, lon: 27.3415, height: 1_700, tilt: 60, heading: 110 },
+  },
+  {
     // From the south along the Imperial Way, with Xiangguo Si in front, the Dragon Pavilion behind and the Iron Pagoda to the right.
     id: 'kaifeng', lat: 34.8, lon: 114.35, reach: 13_000,
     home: { lat: 34.7745, lon: 114.3440, height: 3_600, tilt: 58, heading: 5 },
@@ -440,6 +450,45 @@ export const CITIES = [
     // From over the harbour's mouth to the south-west, with the old city in front, La Cabaña on the left and the Capitolio behind.
     id: 'havana', lat: 23.128, lon: -82.365, reach: 13_000,
     home: { lat: 23.1395, lon: -82.3530, height: 2_100, tilt: 60, heading: 225 },
+  },
+  // Between Monks Mound and St. Louis, so that both lie on its ground (atlas/derivations/city/place.py). It opens over the plaza and the great mound.
+  {
+    id: 'cahokia', lat: 38.65, lon: -90.09, reach: 13_000,
+    home: { lat: 38.6578, lon: -90.0636, height: 1_900, tilt: 60, heading: 12 },
+  },
+  {
+    // From the south over the dug houses, up to the ziggurat, with the plain and the bed of the old river behind it.
+    id: 'ur', lat: 30.98, lon: 46.14, reach: 13_000,
+    home: { lat: 30.9617, lon: 46.1045, height: 1_500, tilt: 58, heading: -25 },
+  },
+  {
+    // From over the valley in the south, with the Great Enclosure in front, the hill behind it and the lake beyond on the right.
+    id: 'great_zimbabwe', lat: -20.25, lon: 30.93, reach: 13_000,
+    home: { lat: -20.2715, lon: 30.9343, height: 900, tilt: 60, heading: -8 },
+  },
+  {
+    // From over the Temple of Bel, up the great street to the tetrapylon, with the valley of the tombs and the castle behind.
+    id: 'palmyra', lat: 34.551, lon: 38.268, reach: 13_000,
+    home: { lat: 34.5503, lon: 38.2695, height: 1_500, tilt: 60, heading: 300 },
+  },
+  {
+    id: 'thebes', lat: 25.718, lon: 32.629, reach: 13_000,
+    home: { lat: 25.7186, lon: 32.6572, height: 1100, tilt: 60, heading: 118 },
+  },
+  {
+    // From the north-east over the old bed of the plain, across the walled palaces of Chan Chan to the sea.
+    id: 'chan_chan', lat: -8.122, lon: -79.06, reach: 13_000,
+    home: { lat: -8.0990, lon: -79.0670, height: 2_000, tilt: 58, heading: 215 },
+  },
+  {
+    // From over the south-west of the great terrace, with the Castillo in the middle, the Warriors behind it and the ball court on the left.
+    id: 'chichen_itza', lat: 20.68, lon: -88.569, reach: 13_000,
+    home: { lat: 20.6832, lon: -88.5685, height: 900, tilt: 60, heading: 25 },
+  },
+  {
+    // From over the north-east of the ruins, with the Palace and its tower in the middle, the Temple of the Inscriptions behind it and the mountains beyond.
+    id: 'palenque', lat: 17.489, lon: -92.035, reach: 13_000,
+    home: { lat: 17.4841, lon: -92.0463, height: 750, tilt: 60, heading: 205 },
   },
 ] as const satisfies readonly CityPlace[];
 
