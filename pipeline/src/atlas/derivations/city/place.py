@@ -359,11 +359,31 @@ HERAT = City("herat", 34.3350, 62.2000, first=-499, low=800.0, base=920.0)
 # the fort and the beach of Thuận An on the sea to the north, Hóa Châu and the lagoon lie on its ground, and the whole citadel on the
 # finer ground in the middle.
 HUE = City("hue", 16.4640, 107.5870, first=-299)
+# Between the Ishtar Gate and Esagila, so that the whole inner city, the palaces and the summer palace at Babil lie on the
+# finer ground in the middle, and the outer wall, Hillah to the south and the plain toward Kish on the rest.
+BABYLON = City("babylon", 32.5400, 44.4240, first=-2299)
 
 # In the fields between Mandalay and Amarapura, so that all four royal cities lie on its ground: Mandalay under its hill in the north-east,
 # Amarapura by its lake, Ava in the south-west and Sagaing across the river, with Mingun 11 km up the river and Kaunghmudaw in the west.
 # The plain lies about 70 m up, and the hills of Sagaing and Mandalay rise to some 250 m.
 MANDALAY = City("mandalay", 21.9550, 96.0550, first=1167, base=70.0)
+
+# West of the terrace of the palaces, which still lies on the finer ground in the middle, so that Marvdasht in the south-west, the
+# cliff of Naqsh-e Rostam and Istakhr in the north and Tol-e Bakun in the south lie on its ground, and no tile of heights east of
+# 53 degrees is needed.
+PERSEPOLIS = City("persepolis", 29.9400, 52.8645, first=-4999, low=1400.0, base=1610.0)
+
+# On the mound of Hisarlık, so that the citadel of every age and the lower city lie on the finer ground in the middle, and Beşik Bay, the
+# tumuli, Kumtepe, Sigeion and Rhoiteion, Kumkale at the mouth of the Dardanelles and, across the strait, the tip of Gallipoli with Cape
+# Helles on the rest. The Scamander's plain lies 2 to 15 m above the sea and the mound rises to about 35 m. The story begins with the
+# village of Kumtepe.
+TROY = City("troy", 39.9575, 26.2389, first=-4799)
+
+# Between the Capitolio and the hill of the Príncipe, so that the walled town with its squares, the castles at the mouth of the
+# harbour, Vedado, the Plaza de la Revolución and Regla lie on the finer ground in the middle, and Guanabacoa, Cojímar, the
+# Almendares, Miramar and the villages of the sugar country to the south on the rest. The land lies 0 to 60 m up and the hills in
+# the south-east rise to about 100 m. Its story begins with the villages of the Taíno and those before them.
+HAVANA = City("havana", 23.1280, -82.3650, first=1000)
 
 # The theatre of Petra, between the Treasury and the street of columns, so that Beidha and Little Petra in the north, Wadi Musa and Basta's
 # plateau in the east and Jabal Harun in the south-west lie on its ground. The basin lies about 900 m up, between the Arabah near the sea's level

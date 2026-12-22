@@ -16,8 +16,9 @@ const STONE = tone(MATERIAL.blocks, [166, 160, 148]);
 const BRICK = tone(MATERIAL.plain, [196, 168, 128]);
 const ROOF = tone(MATERIAL.plain, [168, 144, 110]);
 const PAVING = tone(MATERIAL.terrace, [184, 174, 154]);
-/** Mud brick that the fire turned red and black, and the earth of the rooms the excavators cleared. */
+/** Mud brick that the fire turned red and black, mud brick that only fell, and the earth of the rooms the excavators cleared. */
 const BURNED = tone(MATERIAL.plain, [112, 70, 52]);
+const HEAPS = tone(MATERIAL.plain, [170, 140, 106]);
 const CLEARED = tone(MATERIAL.sand, [176, 158, 128]);
 const GRASS = tone(MATERIAL.grass, [124, 128, 82]);
 
@@ -36,9 +37,10 @@ export function hittite(out: Solids, shape: Of<'hittite'>, look: Look, seed = 0)
   }
   if (gate) return gateway(out, shape, look);
   if (look === 'ruin') {
-    ragged(out, rectangle(0, 0, width, depth), 0, height * 0.55, BURNED, 1.6, seed + 11);
-    if (court) ragged(out, rectangle(0, 0, court[0], court[1]), 0, height * 0.45, BURNED, 1.4, seed + 23);
-    out.lid(rectangle(0, 0, width - 1, depth - 1), 0.5, BURNED);
+    const heaps = shape.fallen ? HEAPS : BURNED;
+    ragged(out, rectangle(0, 0, width, depth), 0, height * 0.55, heaps, 1.6, seed + 11);
+    if (court) ragged(out, rectangle(0, 0, court[0], court[1]), 0, height * 0.45, heaps, 1.4, seed + 23);
+    out.lid(rectangle(0, 0, width - 1, depth - 1), 0.5, heaps);
     return;
   }
   if (look === 'floor') return footings(out, shape, seed);
