@@ -1438,6 +1438,18 @@ Siena in Tuscany, from the bronze axes of the 10th century BCE to today in 32 st
 - **Speed** on this MacBook while the map turns over the town, in a large sharp window, with other work running beside it: 30 frames a second in 1340 (31 ms and 3.8 million triangles) and 28 today (33 ms, 4.2 million). It has not been measured on a real phone.
 - **Size:** 9 MB on disk for all dates. Deriving takes about a minute.
 
+## The city of Antioch (2026-12-22)
+
+From Antigonia in 307 BCE to the years after the earthquakes of 2023 in 33 stages: Seleucus's city, the island with its palace, Epiphaneia, Pompey and Caesar, the street of columns, the first Christians, the earthquake of 115, Shapur's raids, Diocletian's palace, the Great Church, Julian and Daphne, the riot of the statues, Theodosius's wall, the fire and the earthquakes of 525 to 528, Khosrow, Justinian's smaller walls, the caliphs, Byzantium again, the crusaders, 1170, Baybars, the small town in the great walls, the Ottomans, Ibrahim Pasha, 1872, the digs, Hatay joining Turkey, the straight river, and the earthquakes of 2023.
+
+- **What is known:** 106 landmarks. The wall on Mount Silpius, the citadel, the Iron Gate, remains of the hippodrome, the cave church and the mosques stand on their outlines in OpenStreetMap, and the great street runs under Kurtuluş Avenue. The island, the lost eastern arm of the river, the walls in the plain and most public buildings follow two plans on Wikimedia Commons (CC BY-SA 4.0), set on the ground by places that both show. One new shape (`antiochene`) draws the Great Church, the church like a cross, the Iron Gate, the Charonion, the front of the cave church, a fountain wall and fallen buildings.
+- **What is estimated:** every ordinary house from before our time, the side streets, how full each quarter was, the width of the river, when its arm silted up, the shore of the lake, the places of Antigonia, the palace, the Great Church, the church of Cassian and most temples and baths.
+- **2023:** today's outlines show the city before the earthquakes, and no open list says which houses fell. The map takes away a share of the houses in each quarter by chance, after published figures (70 percent of the homes, 80 percent of the old town), and says so.
+- **Debated, and said so in the texts:** the years of Shapur's raids, 637 or 638, the numbers of dead of 115, 526 and 1268, how many people lived here in antiquity, and the vote of 1939.
+- **Known flaws:** the river keeps to today's line at all dates. The ground is today's, although the ancient city lies up to ten metres deeper. What has been built since 2024 is hardly on the map.
+- **Speed** on this MacBook while the map turns over the old city, in a large sharp window and with other work running: 24 frames a second in 350 (38 ms and 2.7 million triangles) and 26 in 2022 (35 ms, 2.9 million). It has not been measured on a real phone.
+- **Size:** 8.7 MB on disk for all dates. Deriving takes 2 to 3 minutes.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

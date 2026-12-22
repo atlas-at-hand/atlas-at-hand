@@ -525,6 +525,12 @@ UXMAL = City("uxmal", 20.3450, -89.7530, first=-499, base=50.0)
 # The city lies about 320 m up, the Arbia in the south-east at 160 and the Montagnola in the west above 600.
 SIENA = City("siena", 43.3180, 11.3310, first=-899, base=300.0)
 
+# Over the city between the Orontes and Mount Silpius, so that the island of the palace, the great street, the whole ring of Justinian's
+# wall with the citadel and today's middle lie on the finer ground, and Daphne 8 km to the south, the gorge of the Orontes, the bank of the
+# drained Lake of Antioch in the north-east and the Amanus in the north-west on the rest. Its story begins with Antigonia, the town
+# before it. The plain lies about 85 m up, Silpius rises to some 500 m and the Amanus to 1,650 m.
+ANTIOCH = City("antioch", 36.2000, 36.1580, first=-306, low=0.0, base=90.0, step=0.026)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

@@ -1111,6 +1111,11 @@ export type Shape =
   | { kind: 'portone'; width: number; depth: number; height: number; way?: number; fore?: [ahead: number, height: number]; plain?: boolean }
   /** A fountain house with a pool behind so many pointed `arches`, of brick or of `stone`. */
   | { kind: 'fonte'; width: number; depth: number; height: number; arches: number; merlons?: boolean; stone?: boolean }
+  /**
+   * Antioch (antioch.ts): Constantine's church of eight sides, a church like a cross with naves `nave` wide, the wall across a gorge, the bust in the
+   * rock, the front of a cave church, a fountain wall, and a house that fell in an earthquake, of concrete floors or of `stone`.
+   */
+  | { kind: 'antiochene'; form: 'octagon' | 'cross' | 'dam' | 'bust' | 'cave' | 'nymphaeum' | 'fallen'; width: number; depth: number; height: number; nave?: number; stone?: boolean }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';

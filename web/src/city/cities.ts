@@ -550,6 +550,11 @@ export const CITIES = [
     id: 'uxmal', lat: 20.345, lon: -89.753, reach: 13_000,
     home: { lat: 20.3602, lon: -89.7705, height: 850, tilt: 60, heading: 15 },
   },
+  {
+    // From over the Orontes, across the old town and the great street, to the walls on Mount Silpius.
+    id: 'antioch', lat: 36.2, lon: 36.158, reach: 13_000,
+    home: { lat: 36.2060, lon: 36.1690, height: 2_600, tilt: 58, heading: 100 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */
