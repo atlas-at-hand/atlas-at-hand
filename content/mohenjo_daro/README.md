@@ -15,6 +15,8 @@ In `derivations/mohenjo_daro/`, `fabric.py` cuts each quarter along the compass 
 ## Not checked or estimated
 
 - The excavators dated by layers. The years given to them here (Intermediate III about 2400 to 2350 BCE, Intermediate II and I to 2150, Late III to 2100, Late II to 2000, Late I to 1850) are estimates, and so are the years of the two great floods.
+- Twelve houses and other small buildings of HR and VS have no period in the reports, and their `built` says so.
+- What Wheeler and Dales thought is from Wikipedia. Their own reports were not read, nor the plans and plates of Marshall and Mackay.
 - The places of buildings inside the dug areas are read from descriptions and can be wrong by 10 to 40 metres. The gates, the towers, the small fort and the wall by Central Street are guesses in shape and size.
 - All quarters outside the dug areas, the second and third long street, the suburbs, the courses of the river before today's and every village before about 1900.
 - The years of the museum, the statue at the entrance, the railway stations and the banks against floods.
