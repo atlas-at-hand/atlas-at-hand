@@ -29,6 +29,9 @@ REBUILT, KEPT, OLD = (1823, 1880, 1995), 0.25, (1600, 1822)
 GROWTH = ((1930, 0.0), (1960, 0.07), (1970, 0.17), (1985, 0.41), (1994, 0.6), (2004, 0.84), (2012, 0.98), (2025, 1.0))
 # A house smaller than this, in square metres, has no more than two floors, and one higher than this, in metres, is a tower.
 SMALL, TOWER = 80, 36
+# An outline in the old city larger than this, in square metres, is a whole block of houses that the map draws as one. The houses that
+# fabric.py lays out stand there until a year between these.
+BLOCK, MERGED = 900, (1925, 1965)
 
 
 def mapped(features: list[Feature], taken: set[str]) -> tuple[list[today.Outline], shapely.Geometry]:
@@ -52,6 +55,8 @@ def buildings(rows: list[today.Outline], data_dir: Path, geography: dict, seed: 
         own, in_old = dice(row.name), old.contains(row.middle)
         if known := started(row.tags, own):
             year = known
+        elif in_old and row.shape.area > BLOCK:
+            year = int(own.integers(*MERGED))
         elif in_old:
             year = int(own.triangular(*REBUILT)) if own.random() > KEPT else int(own.integers(*OLD))
         else:
@@ -84,6 +89,8 @@ def looks(row: today.Outline, year: int, usual: float, *, crowded: bool, old: bo
         height = min(height, 7.2)
     if use in CHURCHES:
         return "church", min(7 + area**0.5 * 0.35, 20)
+    if old and area > BLOCK and use in ("yes", *HOUSES):
+        return stone(rng), min(height, 9.6)
     if use in HALLS or (area > 2500 and use in ("yes", "university", "school", "hospital")):
         return "hall", min(height, rng.uniform(7, 13))
     if (levels := number(row.tags.get("building:levels"))) and levels < 60:

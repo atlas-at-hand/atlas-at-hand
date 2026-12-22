@@ -9,8 +9,8 @@ valley: [[36.10698, 37.11723], [36.10891, 37.11844], [36.11367, 37.12367], [36.1
 
 river:
   # The Quwayq. OpenStreetMap maps it as a line. The key keeps the name of the code it uses (damascus/river.py). Its bed is drawn on today's
-  # line at all dates, although it was made straight in places.
-  barada: {names: [نهر قويق, Kouwaik River, Nahr Quwayq], width: 11}
+  # line at all dates, although it was made straight in places, and a little wider than it is, or it would break into pieces.
+  barada: {names: [نهر قويق, Kouwaik River, Nahr Quwayq], width: 15}
   widths: {river: 8, canal: 6, stream: 4, ditch: 4, drain: 4}
   # The city built over the river in its middle in the 20th century; the year is a guess.
   covered: 1955
@@ -49,7 +49,9 @@ walls:
      parts: [[[36.19700, 37.15160], [36.19845, 37.15143]], [[36.19435, 37.15400], [36.19440, 37.15540]], [[36.19425, 37.15575], [36.19350, 37.15610]], [[36.20345, 37.16715], [36.20230, 37.16775]], [[36.19222, 37.15990], [36.19245, 37.15850]]]}
 
 aqueducts: []
-bridges: []
+bridges:
+  # The road to Antioch must have crossed the river before the western gate. That there was a bridge of stone, its size and its years are guesses.
+  - {name: Bridge on the road to Antioch, from: -299, to: 1955, at: [36.19922, 37.14837], bearing: 98, length: 34, width: 7, surface: quartzite, span: 9, clear: 4}
 bridge_years: {}
 
 # Towns and quarters with the share of their lots that were built on in each year. Between two years the share runs

@@ -9,7 +9,8 @@ export default {
       // The plain gets enough rain for wheat and barley. Fewer fields were tilled when the towns of the Bronze Age had fallen, and
       // after the Mongols and Timur.
       tilled: between([[-2500, 0.4], [-1800, 0.55], [-1590, 0.35], [-300, 0.5], [400, 0.75], [650, 0.55], [962, 0.4], [1200, 0.6], [1261, 0.3], [1401, 0.3], [1580, 0.55], [1800, 0.35], [1900, 0.55], [1970, 0.8]], year),
-      wild: 0.5,
+      // Hardly any wood on the plain.
+      wild: 0.08,
       modern,
       marsh: 0,
       // Paved streets in Beroea, fewer after, stone in the old city again from the 1880s.
@@ -22,8 +23,9 @@ export default {
       yards: between([[-2500, 0.6], [-100, 0.4], [1200, 0.3], [1600, 0.2], [1950, 0.2]], year),
     };
   },
-  paved: [0, 0, -2, -1],
-  green: 0.45,
+  // The lanes of the old city and the slope of the citadel keep their stone.
+  paved: [100, -50, 650, 1000],
+  green: 0.3,
   dry: 0.6,
   banks: 0,
   canals: 1,

@@ -1,6 +1,6 @@
 # Aleppo
 
-The city of Aleppo: `uv run atlas derive aleppo` (@SECONDS@), after fetching `openstreetmap-syria-2026`, `copernicus-dem-glo-30`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`. OpenStreetMap has nearly all of today's houses, so none is laid out by rule.
+The city of Aleppo: `uv run atlas derive aleppo` (about 2 minutes), after fetching `openstreetmap-syria-2026`, `copernicus-dem-glo-30`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`. OpenStreetMap has nearly all of today's houses, so none is laid out by rule.
 
 `content/aleppo/geography.yaml` has the watered `valley` of the Quwayq, the river's names and the aqueduct from Hailan (`river`), the outlines that give the citadel its hill (`hill`), the walls of Beroea and of the Middle Ages with their ruined years, the `towns` with how full each was in each year, the villages, the outlines of the older city for today's houses (`later`), the quarters that people built themselves (`crowded`), and the areas that the war of 2012 to 2016 damaged (`destroyed`), each with the share of its houses that fell, the years in which they fell and the years between which their ruins were cleared. Years after today mean that a ruin still stands.
 
