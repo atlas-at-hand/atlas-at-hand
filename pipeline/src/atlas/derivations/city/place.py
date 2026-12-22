@@ -436,6 +436,11 @@ GREAT_ZIMBABWE = City("great_zimbabwe", -20.2500, 30.9300, first=300, low=700.0,
 # Egypt, not the one in Greece. The plain lies about 75 m up, and the cliffs of the desert rise to some 450 m.
 THEBES = City("thebes", 25.7180, 32.6290, first=-2599, base=75.0)
 
+# In Sultan Kala, east of its middle, so that Gyaur Kala with Erk Kala, Abdullah Khan Kala and Bayramaly lie on the finer ground in the
+# middle or close to it, and the walls of the oasis, the old suburbs, the canals of the Murghab and the villages on the rest. Gonur, 55 km
+# to the north, is far beyond it. The plain lies about 220 m up.
+MERV = City("merv", 37.6600, 62.1800, first=-599, low=100.0, base=220.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
