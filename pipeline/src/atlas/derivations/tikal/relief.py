@@ -71,20 +71,21 @@ def bare(surface: ground.Ground, land: np.ndarray) -> ground.Ground:
 
 
 def levelled(heights: ground.Ground, levels: Iterable[dict], pools: Iterable[tuple[dict, shapely.Geometry]], plaza: tuple[float, float]) -> ground.Ground:
-    """The plazas and acropolises at the heights given by hand, and the reservoirs dug, with banks around them."""
+    """The plazas and acropolises at the heights given by hand, and the reservoirs dug, with banks around them. An entry's own `bank`
+    says how steep they are, for the cliffs of a sinkhole."""
     zero = float(np.median(heights.at(plaza[0] + np.linspace(-40, 40, 9), np.full(9, plaza[1]))))
-    flats = [(place.area(entry["area"]), zero + entry["height"]) for entry in levels]
+    flats = [(place.area(entry["area"]), zero + entry["height"], entry.get("bank", BANK)) for entry in levels]
     for entry, shape in pools:
         if "level" in entry:
-            flats.append((shape, zero + entry["level"] - 1.0))
+            flats.append((shape, zero + entry["level"] - 1.0, entry.get("bank", BANK)))
         elif "dig" in entry:
             edge = shapely.get_coordinates(shape.buffer(12).segmentize(20))
-            flats.append((shape, float(np.percentile(heights.at(edge[:, 0], edge[:, 1]), 25)) - entry["dig"]))
+            flats.append((shape, float(np.percentile(heights.at(edge[:, 0], edge[:, 1]), 25)) - entry["dig"], entry.get("bank", BANK)))
     grids = []
     for grid, half in ((heights.all, place.HALF), (heights.inner, place.INNER)):
         out, step = grid.copy(), 2 * half / grid.shape[0]
         inside = []
-        for shape, level in flats:
+        for shape, level, bank in flats:
             west, south, east, north = shape.buffer(70).bounds
             rows = slice(max(0, int((half - north) / step)), max(0, int((half - south) / step) + 1))
             columns = slice(max(0, int((west + half) / step)), max(0, int((east + half) / step) + 1))
@@ -94,7 +95,7 @@ def levelled(heights: ground.Ground, levels: Iterable[dict], pools: Iterable[tup
             j, i = np.mgrid[rows.start:rows.start + part.shape[0], columns.start:columns.start + part.shape[1]]
             away = shapely.distance(shape, shapely.points((i + 0.5) * step - half, half - (j + 0.5) * step))
             # Beyond 70 metres the land is left alone.
-            slack = np.where(away < 45, away * BANK, 36 + (away - 45) * 20)
+            slack = np.where(away < 45, away * bank, 45 * bank + (away - 45) * 20)
             out[rows, columns] = np.clip(part, level - slack, level + slack)
             inside.append((rows, columns, away <= step * 0.4, level))
         for rows, columns, here, level in inside:
