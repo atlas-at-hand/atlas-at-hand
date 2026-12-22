@@ -20,9 +20,9 @@ from shapely.prepared import prep
 from atlas.catalogue import VectorSet
 from atlas.derivations import city
 from atlas.derivations.budapest import bridges
-from atlas.derivations.budapest import waters as budapest_waters
 from atlas.derivations.city import ground, landmarks, place, shores, terrain, today
 from atlas.derivations.city.buildings import write
+from atlas.derivations.city.shores import Waters
 from atlas.derivations.cologne import fabric, modern, trees
 from atlas.derivations.moscow import waters as moscow_waters
 from atlas.derivations.paris.fabric import new_streets, until
@@ -81,6 +81,19 @@ def without_piers(water: BaseGeometry) -> BaseGeometry:
     return shapely.union_all([shapely.Polygon(p.exterior, [ring for ring in p.interiors if shapely.Polygon(ring).area > PIER]) for p in place.polygons(water)])
 
 
+def waters(geography: dict, whole: BaseGeometry, later: list[tuple[int, BaseGeometry]]) -> Waters:
+    """The Rhine in every age, wider before its quays. Budapest's waters widen all of today's water, but the harbours of the
+    Rhine were dug behind its banks, so that here the banks move without them."""
+    ages = moscow_waters.waters(geography, whole, later).ages
+    natural = whole.difference(shapely.union_all([shape.buffer(0.5) for _, shape in later]))
+    window = shapely.box(-place.HALF, -place.HALF, place.HALF, place.HALF)
+    out = []
+    for last, shape in ages:
+        wider = [natural.buffer(b["by"], quad_segs=4).intersection(place.area(b["area"])) for b in geography["rivers"]["banks"] if last <= place.year(b["until"])]
+        out.append((last, shapely.union_all([shape, *wider]).intersection(window).buffer(2).buffer(-2) if wider else shape))
+    return Waters(whole, out)
+
+
 def _cologne(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     folder = root / record.id
     features = city.osm(data_dir, osm_koeln.SOURCE_ID, osm_koeln.FILE)
@@ -88,7 +101,7 @@ def _cologne(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     resolve(geography, features)
     lakes, green, fields = city.land(features)
     river, water = map(without_piers, moscow_waters.today(features, lakes))
-    ages = budapest_waters.waters(geography, water, moscow_waters.dug(geography, features))
+    ages = waters(geography, water, moscow_waters.dug(geography, features))
     dry = moscow_waters.Dry(ages)
     ground.write_land(folder / "land.webp", [water], [s for s, _ in green], fields)
     earlier = shores.write(folder, ages)

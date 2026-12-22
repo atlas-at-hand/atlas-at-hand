@@ -52,6 +52,18 @@ def test_piers_are_not_islands_but_islands_are():
     assert cologne.without_piers(river).area == pytest.approx(1_000_000 - 10_000)
 
 
+def test_a_wider_rhine_leaves_out_the_harbours_dug_later():
+    with place.visit(place.COLOGNE):
+        geography = place.content("geography")
+        river, basin = shapely.box(-9000, -9000, 9000, 9000), shapely.box(9000, -300, 9400, 300)
+        geography["rivers"] = {"channels": {}, "ponds": {}, "ages": [{"until": 1000}, {"until": "now"}],
+                               "banks": [{"until": 1000, "by": 20, "area": [[50.80, 6.60], [50.80, 7.30], [51.10, 7.30], [51.10, 6.60]]}]}
+        found = cologne.waters(geography, shapely.union_all([river, basin]), [(1880, basin)])
+        assert found.before(1000).contains(shapely.Point(9015, 2000))
+        assert not found.before(1000).contains(shapely.Point(9100, 0))
+        assert found.before(place.NOW).contains(shapely.Point(9100, 0))
+
+
 def quarter(name):
     return Quarter(name, shapely.box(0, 0, 100, 100), np.array([0, 1]), np.array([0.0, 1.0]), 400)
 

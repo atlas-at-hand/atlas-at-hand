@@ -33,6 +33,8 @@ SEEN = 1985
 TOWER = 50
 # The platforms of the main station over the street, which the map has as a house of four floors.
 PLATFORMS = "w191250682"
+# Square metres of the largest house around Great Saint Martin that is thought to stand on an old plot.
+LARGEST = 400
 # The year the bombs ended the houses of the rebuilt part.
 RAZED = 1942
 
@@ -142,8 +144,11 @@ def _twice(row: Outline, part: Rebuilt, levels: float | None, usual: float, war:
     height, seed = _height(row, usual, levels, "Old Town", first, rng), int(rng.integers(1, 32000))
     height = float(np.clip(height, 9, 16))
     kind = "flemish" if rng.random() < 0.6 else "plastered"
-    before = _roof(Building(row.shape, kind, height, first, RAZED, seed=seed), 1.0, row)
     after = _roof(Building(row.shape, "plastered", height, again, place.NOW, seed=seed), 1.0, row)
+    if row.shape.area > LARGEST:
+        # A block of today, where rows of narrow houses stood (fabric.py).
+        return [after]
+    before = _roof(Building(row.shape, kind, height, first, RAZED, seed=seed), 1.0, row)
     event = next((e for e in war.at(row.middle) if e.year == RAZED), None)
     if event is not None:
         ended.append((before, event))
