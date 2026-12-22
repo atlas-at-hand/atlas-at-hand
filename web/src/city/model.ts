@@ -565,7 +565,7 @@ export type Shape =
   | { kind: 'battistero'; width: number; depth: number; height: number; bare?: boolean }
   /** A palace of the commune with merlons, a `gallery` that stands out at its top, and a tower at metres right and ahead of its middle, whose belfry ends at `top`. `court` is the dark of its yard: x, y, width and depth. */
   | {
-      kind: 'comune'; width: number; depth: number; height: number; gallery?: boolean; plain?: boolean; court?: [x: number, y: number, width: number, depth: number];
+      kind: 'comune'; width: number; depth: number; height: number; gallery?: boolean; plain?: boolean; /** Of the red brick of Siena. */ brick?: boolean; court?: [x: number, y: number, width: number, depth: number];
       tower?: { at: [x: number, y: number]; side: number; height: number; top?: number };
     }
   /** A bridge of three flat arches, `depth` long and its `deck` above the water, with shops on both sides up to `height` and a covered `corridor` over those on its left. */
@@ -579,7 +579,7 @@ export type Shape =
    * of marble, stone or plaster or left rough, a bell tower at metres right and ahead of its middle, and an eight-sided dome over the nave.
    */
   | {
-      kind: 'toscana'; width: number; depth: number; height: number; transept?: number; open?: boolean; front?: 'marble' | 'gothic' | 'rough' | 'plaster' | 'stone';
+      kind: 'toscana'; width: number; depth: number; height: number; transept?: number; open?: boolean; /** Of the red brick of Siena, its bell tower with merlons where its `top` is its `height`. */ brick?: boolean; front?: 'marble' | 'gothic' | 'rough' | 'plaster' | 'stone';
       tower?: { x: number; y: number; side: number; height: number; top?: number }; dome?: { along: number; diameter: number; drum: number; top: number };
     }
   /**
@@ -993,6 +993,27 @@ export type Shape =
   | { kind: 'hadba'; width: number; depth: number; base: number; diameter: number; height: number; lean?: number }
   /** A tomb: a cube of brick up to `wall` under a tall roof of `sides` sides up to `height`, with a band of blue `tiles`. */
   | { kind: 'mawsili'; width: number; depth: number; wall: number; height: number; sides?: number; tiles?: boolean }
+  /**
+   * Siena (siena.ts). The cathedral in stripes of white and dark marble: `width` over its transept and `body` over its nave and aisles, `depth` long,
+   * the nave's roof at `height`, a dome `across` on a `drum` that ends at that height, at a share `along` of its depth from the middle, up to `top`, a
+   * bell tower at metres right and ahead of its middle, and its marble `front` and the dome's `lantern` unless they are false.
+   */
+  | {
+      kind: 'assunta'; width: number; depth: number; height: number; body: number; along: number; across: number; drum: number; top: number;
+      front?: boolean; lantern?: boolean; tower?: { at: [x: number, y: number]; side: number; height: number; top: number };
+    }
+  /** The new nave of the cathedral that was given up: its front wall, the arcade of its left aisle, `aisle` wide with so many `bays`, and that aisle's rooms where it is `closed`. `built` is the share of its height that stands. */
+  | { kind: 'nuovo'; width: number; depth: number; height: number; aisle: number; bays: number; closed?: boolean; built?: number }
+  /** The town hall: a middle `centre` wide up to `height` between wings up to `wings`, stone below and brick above, with merlons. */
+  | { kind: 'pubblico'; width: number; depth: number; height: number; centre: number; wings: number }
+  /** Its tower: a shaft of brick `side` wide up to `height`, and a crown of white stone with the bells up to `top`, or the `bare` shaft. */
+  | { kind: 'mangia'; side: number; height: number; top: number; bare?: boolean }
+  /** The brick floor of the Campo between `rays` from its foot to its rim, in metres east and north of its place and above it. `landmarks.yaml` gives the two ends of each as latitudes and longitudes. */
+  | { kind: 'conca'; rays: [x: number, y: number, z: number][][] }
+  /** A gate of the city walls: a tower with a `way` that wide through it, and an outer gate `fore` at metres ahead and of that height. */
+  | { kind: 'portone'; width: number; depth: number; height: number; way?: number; fore?: [ahead: number, height: number]; plain?: boolean }
+  /** A fountain house with a pool behind so many pointed `arches`, of brick or of `stone`. */
+  | { kind: 'fonte'; width: number; depth: number; height: number; arches: number; merlons?: boolean; stone?: boolean }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';

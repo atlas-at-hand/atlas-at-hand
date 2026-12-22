@@ -91,7 +91,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "mansard", "casa", "basamento", "torre", "conduit", "corbel",
          "malwiya", "samarran", "amma", "sulaybiyya", "viewmound",
          "gu", "zedi",
-         "assyrian", "hadba", "mawsili"}
+         "assyrian", "hadba", "mawsili",
+         "assunta", "nuovo", "pubblico", "mangia", "conca", "portone", "fonte"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -119,7 +120,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "mansard", "casa", "basamento",
          "samarran",
          "gu", "zedi",
-         "assyrian", "hadba", "mawsili"}
+         "assyrian", "hadba", "mawsili",
+         "assunta", "nuovo", "fonte"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -262,7 +264,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
     if kind in ("circus", "colonnade"):
         return place.rectangle(x, y, shape["width"], shape["length"], turn)
     if kind in ("pyramid", "tower", "lattice", "clock", "pinnacled", "cased", "kremlin", "belfry", "gojunoto", "campanario",
-                "campanile", "giotto", "chaukhandi"):
+                "campanile", "giotto", "chaukhandi", "mangia"):
         # A gate of two towers stands across the way.
         return place.rectangle(x, y, shape["side"] + shape.get("pair", 0), shape["side"], turn)
     if kind == "teocalli":
@@ -420,6 +422,16 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         a, (wide, deep, _) = np.radians(turn), shape.get("stage") or (46, 10, 9)
         ring = shapely.Point(x, y).buffer(shape["width"] / 2).difference(place.rectangle(*_ahead(x, y, turn, shape["width"]), 2.2 * shape["width"], 2 * shape["width"], turn))
         return shapely.union_all([ring, place.rectangle(x + np.sin(a) * (deep / 2 + 8), y + np.cos(a) * (deep / 2 + 8), wide, deep + 20, turn)])
+    if kind == "conca":
+        # The floor between its rays, from the foot of the first to the foot of the last.
+        first, *middle, last = shape["rays"]
+        ends = [first[0], *(ray[-1] for ray in shape["rays"]), last[0]]
+        return shapely.convex_hull(shapely.MultiPoint([(x + p[0], y + p[1]) for p in ends]))
+    if kind == "assunta":
+        side = shape["tower"]["side"] if shape.get("tower") else 0
+        return shapely.union_all([place.rectangle(x, y, shape["body"] + side, shape["depth"], turn), place.rectangle(*_ahead(x, y, turn, shape["along"] * shape["depth"]), shape["width"], shape["across"], turn)])
+    if kind == "portone" and shape.get("fore"):
+        return place.rectangle(*_ahead(x, y, turn, shape["fore"][0] / 2), shape["width"], shape["depth"] + shape["fore"][0], turn)
     if kind == "malwiya":
         return place.rectangle(x, y, shape["base"], shape["base"], turn)
     if kind == "sulaybiyya":
@@ -732,6 +744,13 @@ def _placed(shape: dict, x: float, y: float, outline: BaseGeometry | None) -> di
             return {**part, "at": [round(px - x, 1), round(py - y, 1)]}
         return {**shape, **{key: [moved(p) for p in shape[key]] for key in ("spires", "domes") if key in shape},
                 **({"portico": moved(shape["portico"])} if "portico" in shape else {})}
+    if shape["kind"] == "conca":
+        # The heights of its points come from the ground (siena/__init__.py).
+        def ray(ends: list) -> list[list[float]]:
+            (ax, ay), (bx, by) = (place.spot(p) for p in ends)
+            return [[round(ax + (bx - ax) * t - x, 1), round(ay + (by - ay) * t - y, 1), 0.0] for t in np.linspace(0, 1, 9).tolist()]
+
+        return {**shape, "rays": [ray(ends) for ends in shape["rays"]]}
     if shape["kind"] not in ("fort", "turrets"):
         return shape
     towers = [(*place.spot(t[:2]), *t[2:]) for t in shape["towers"]]

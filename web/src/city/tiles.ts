@@ -230,6 +230,9 @@ const STYLES: Style[] = [
   style(MATERIAL.plain, 0, 0, some('#ece6d8', '#e5dece', '#f0ebdf', '#ddd4c1', '#e9e1d0'), {
     tiled: 100, roof: MATERIAL.plain, roofs: some('#ebe5d7', '#e2dac9', '#efe9dc', '#dcd2be'), flats: some('#e2dac8', '#d8cfbb'),
   }),
+  // senese (the houses of Siena: bare brick in red and brown, others plastered in ochre, straw and burnt earth, under faded tiles)
+  style(MATERIAL.windows, 3.1, 3.5, some('#a97355', '#b17d5d', '#9d6a4f', '#b98a68', '#c49a74', '#a56f58', '#d3b184', '#c99f72', '#b88064', '#dcc49c'),
+    { tiled: 97, roofs: some('#a8735a', '#9c6a54', '#b08064', '#94634f', '#ab7a62', '#a07058') }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, of a tree, and of a house drawn as a block. */

@@ -187,6 +187,11 @@ export const CITIES = [
     home: { lat: 40.7497, lon: 14.4868, height: 1_700, tilt: 62, heading: 335 },
   },
   {
+    // From over the valley below the old market, across the Campo to the cathedral on its hill.
+    id: 'siena', lat: 43.318, lon: 11.331, reach: 13_000,
+    home: { lat: 43.3182, lon: 11.3305, height: 1_500, tilt: 60, heading: 330 },
+  },
+  {
     // From over the Great Harbour, across Ortygia to the Small Harbour and the city on the mainland, up to the plateau of Epipolae.
     id: 'syracuse', lat: 37.079, lon: 15.266, reach: 13_000,
     home: { lat: 37.0635, lon: 15.2915, height: 2_300, tilt: 60, heading: 345 },

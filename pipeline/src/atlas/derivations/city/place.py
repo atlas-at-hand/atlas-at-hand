@@ -480,6 +480,11 @@ NINEVEH = City("nineveh", 36.3550, 43.1500, first=-5999, low=100.0, base=230.0)
 # Climiti hills in the north-west to some 400 m. Its story begins with the villages of the first farmers.
 SYRACUSE = City("syracuse", 37.0790, 15.2660, first=-5499)
 
+# By the Piazza del Campo, so that the whole walled city on its three ridges lies on the finer ground, and Monteriggioni 12 km to the
+# north-west, the field of Montaperti in the east, the charterhouse of Pontignano, Belcaro and the clay hills of the Crete on the rest.
+# The city lies about 320 m up, the Arbia in the south-east at 160 and the Montagnola in the west above 600.
+SIENA = City("siena", 43.3180, 11.3310, first=-899, base=300.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
