@@ -1337,7 +1337,7 @@ From the first town of about 4200 BCE to today's Shush in 32 stages: the high te
 - **Debated, and said so in the texts:** whether Uruk conquered or settled the town, the hall with six columns, what Shapur II did in 339, the year of the Arab conquest, and what the French monopoly cost. The tomb of Daniel and the Book of Esther are told of as tradition and Scripture.
 - **Known flaws:** the ground is today's in every age, with the pits of the excavators filled, so the first town stands 10 metres and more too high. The rivers are today's at all dates.
 - **Speed** on this MacBook while the map turns over the town, in a large sharp window, with much other work running beside it: 19 frames a second in 481 BCE (49 ms and 1 million triangles), 25 in 950 (38 ms, 0.8 million) and 25 today (37 ms, 1.1 million). Measure it again on an idle computer; other cities draw more triangles faster. It has not been measured on a real phone.
-- **Size:** 3.5 MB on disk for all dates. Deriving takes about two and a half minutes.
+- **Size:** 3.5 MB on disk for all dates. Deriving takes 140 to 240 seconds.
 
 ## Not decided here
 
