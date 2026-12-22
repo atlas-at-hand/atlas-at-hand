@@ -70,21 +70,25 @@ def census(data_dir: Path) -> Census:
     return Census([s for s in sections if s.shape.intersects(window)])
 
 
-def single(lanes: list[dict], apart: float = 48) -> list[dict]:
-    """The old streets with one line each, where today's map has a line for every lane."""
+def single(lanes: list[dict], apart: float = 24) -> list[dict]:
+    """The old streets with one line each, where today's map has a line for every lane.
+
+    A road given its own `apart` in `geography.yaml` is an avenue with side lanes that far from its middle.
+    """
     kept: dict[str, list[shapely.LineString]] = {}
     out = []
     for lane in sorted(lanes, key=lambda lane: -place.line(lane["points"]).length):
         others = kept.setdefault(lane["name"], [])
-        line = place.line(lane["points"])
-        # A street that only crosses another one lies near it for a short way.
-        beside = [p for p in shapely.get_parts(line.intersection(shapely.union_all(others).buffer(apart))) if p.length > 3 * apart]
+        line, wide = place.line(lane["points"]), lane.get("apart")
+        near = shapely.get_parts(line.intersection(shapely.union_all(others).buffer(wide or apart)))
+        # A street that only crosses another one is near it for no more than twice that width.
+        beside = [p for p in near if wide or p.length > 2.2 * apart]
         rest = line.difference(shapely.union_all(beside).buffer(0.5))
         for piece in shapely.get_parts(rest):
             if piece.length > 40:
                 others.append(piece)
                 lon, lat = place.to_globe(*np.array(piece.coords).T)
-                out.append({**lane, "points": np.column_stack([lat, lon]).tolist()})
+                out.append({**{k: v for k, v in lane.items() if k != "apart"}, "points": np.column_stack([lat, lon]).tolist()})
     return out
 
 

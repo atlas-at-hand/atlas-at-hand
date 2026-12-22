@@ -9,7 +9,7 @@ import shapely
 from atlas.derivations.city import place
 from atlas.derivations.city.buildings import Building
 from atlas.derivations.city.today import Outline
-from atlas.derivations.milan import fabric, modern, waters
+from atlas.derivations.milan import fabric, modern, single, waters
 from atlas.importers import milan_dbt
 from atlas.importers.osm import Feature
 
@@ -106,3 +106,20 @@ def test_villages_are_built_of_brick_and_then_plastered():
     quarter, rng = types.SimpleNamespace(), np.random.default_rng(1)
     kinds = [fabric.village(quarter, shapely.box(0, 0, 12, 16), year, year + 50, rng).kind for year in (900, 1300, 1700, 1900)]
     assert kinds == ["house", "cotto", "milanese", "umbertine"]
+
+
+def test_a_street_of_several_lanes_is_one_line():
+    def lane(*points, **more):
+        return {"name": "Main streets", "from": 1171, "points": [list(p) for p in points], **more}
+
+    def lengths(lanes):
+        return [round(place.line(found["points"]).length) for found in single(lanes)]
+
+    # Two lanes side by side, and a street that crosses them.
+    street, other, crossing = lane((45.46, 9.18), (45.47, 9.18)), lane((45.4601, 9.1802), (45.4699, 9.1802)), lane((45.465, 9.175), (45.465, 9.1845))
+    assert len(lengths([street, other, crossing])) == 2
+    assert lengths([crossing])[0] in lengths([street, other, crossing])
+    # The short side lanes of an avenue lie farther from its middle.
+    side = lane((45.461, 9.1808), (45.4618, 9.1808))
+    assert len(lengths([street, side])) == 2
+    assert len(lengths([{**street, "apart": 85}, {**side, "apart": 85}])) == 1
