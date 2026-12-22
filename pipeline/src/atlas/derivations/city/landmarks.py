@@ -69,7 +69,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "halletoren", "stadspoort", "raadhuis", "kerk", "kraan", "staakmolen",
          "ark", "darvoza", "samanid", "kalon", "chorminor", "toqi",
          "arg", "manar",
-         "bowstring", "urns"}
+         "bowstring", "urns",
+         "megaron", "ramp", "trench", "horse"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -78,7 +79,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "ubosot", "prasat", "mezquita",
          "khmer",
          "sahel",
-         "hittite"}
+         "hittite",
+         "megaron"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -94,7 +96,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "khmer": 6,
           "degah": 3, "stupa": 4, "shikhara": 3,
           "sahel": 4,
-          "hittite": 3}
+          "hittite": 3,
+          "megaron": 2}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # Banks of seats on a slope, with a level floor in front.

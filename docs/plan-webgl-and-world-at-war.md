@@ -1056,6 +1056,17 @@ The last capital of the emperors of Vietnam, from villages by the Perfume River 
 - **Speed** on an M1 MacBook with 8 GB while the map turns over the palace, in a large sharp window: 27 frames a second today (34 ms and 5.6 million triangles) and 25 in 1880 (38 ms, 5.8 million). It has not been measured on a real phone.
 - **Size:** 11 MB on disk for all dates. Deriving takes 160 seconds.
 
+## The city of Troy (2026-12-22)
+
+The first of the lost cities: Hisarlık and the plain below it, from the fishers of Kumtepe in 4800 BCE to today in 30 stages: Troy 0, the citadels of Troy I and II, the towns on their ruins, Troy VI and its great walls, the earthquake of about 1300 BCE, the crowded city that burned about 1180 BCE and what can be said of Homer's war, the newcomers, the Greeks of Ilion, Xerxes, Alexander, the league of Athena, the city wall and the temple, Fimbria, Augustus, Hadrian, Caracalla, the Christian city, two earthquakes, the empty hill, the castles of 1659, the search for Troy, Schliemann, Dörpfeld, the landings of 1915, Blegen, Korfmann and the museum of 2018.
+
+- **What is known:** 99 landmarks. The citadel is traced from a public-domain plan and set on the ground by the walls that OpenStreetMap has, to about 5 metres. Four new shapes draw the long halls with porches, the paved ramp, Schliemann's trench and the wooden horse. Today's 8,319 houses are Overture's outlines.
+- **The bay:** the sea has 13 shores before today's, from a line for each age where the rivers' flats ended and the ground's own height beyond it (`derivations/troy/water.py`). They follow what the geologists write about their cores, without a copy of any of their maps.
+- **What is estimated:** every house from before our time, how large and how full the lower city was, most of its ditches and palisades, the line of the Greek city's wall and its streets, and the places of several Roman buildings. The palace of Troy VI is a guess, and its text says so.
+- **Known flaws:** the old bay lies on today's silted plain, up to 9 metres too high at its southern end. The streams keep today's courses. The trench lies between banks on the ground, since a landmark cannot sink it. The lower edge of the mound Kesik Tepe stands a little above its slope.
+- **Speed** on an M1 MacBook with 8 GB while the map turns over the citadel, in a large sharp window: 36 frames a second both today (26 ms and 1.2 million triangles) and in 150 (26 ms, 1.5 million), measured while other cities were being built. It has not been measured on a real phone.
+- **Size:** 3.9 MB on disk for all dates. Deriving takes about 50 seconds.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

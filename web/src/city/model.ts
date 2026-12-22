@@ -620,6 +620,11 @@ export type Shape =
   /** Huế (hue.ts). A bridge of steel arches in a row, with the numbers of the spans that lie in the river, and bronze urns in a row. */
   | { kind: 'bowstring'; length: number; spans: number; width: number; deck: number; height: number; down?: number[] }
   | { kind: 'urns'; count: number; spacing: number; height: number }
+  /** Troy (troy.ts). A long hall with an open `porch` as deep as given, a paved ramp that rises to its back, an excavator's trench between its heaps, and the wooden horse. */
+  | { kind: 'megaron'; width: number; depth: number; height: number; porch: number }
+  | { kind: 'ramp'; width: number; depth: number; height: number }
+  | { kind: 'trench'; width: number; depth: number; height: number }
+  | { kind: 'horse'; width: number; depth: number; height: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte';

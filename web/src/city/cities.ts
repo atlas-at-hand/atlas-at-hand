@@ -328,6 +328,11 @@ export const CITIES = [
     home: { lat: 40.0255, lon: 34.6085, height: 2_600, tilt: 58, heading: 145 },
   },
   {
+    // From over the lower city in the south, up to the citadel, with the plain that was a bay behind it and the straits beyond.
+    id: 'troy', lat: 39.9575, lon: 26.2389, reach: 13_000,
+    home: { lat: 39.9566, lon: 26.2391, height: 900, tilt: 60, heading: -20 },
+  },
+  {
     // From the south along the Imperial Way, with Xiangguo Si in front, the Dragon Pavilion behind and the Iron Pagoda to the right.
     id: 'kaifeng', lat: 34.8, lon: 114.35, reach: 13_000,
     home: { lat: 34.7745, lon: 114.3440, height: 3_600, tilt: 58, heading: 5 },

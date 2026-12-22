@@ -1,0 +1,414 @@
+# The landmarks of Troy, with the recipe each one is drawn from (web/src/city/landmarks.ts and troy.ts know the shapes).
+# The keys are explained at the top of content/rome/landmarks.yaml. The buildings of the citadel stand where the plan
+# "Plan Troy-Hisarlik-en.svg" of Bibi Saint-Pol on Wikimedia Commons (public domain) has them, set on the ground by the walls
+# that OpenStreetMap's mappers drew, to about 5 metres. Sizes are published ones where the README's sources give them, else those
+# of the plan; heights are estimates. New here: a long hall with an open porch (megaron), a paved ramp (ramp), an excavator's
+# trench between its heaps (trench) and the wooden horse (horse). Most dates of the Bronze Age are known to a few decades at best.
+
+# Troy I and II, the first citadels
+- {id: gate-troy-1, name: South gate of Troy I, at: [39.957469, 26.238518], turn: 175, rank: 2, evidence: excavated,
+   shape: {kind: hittite, width: 12, depth: 6, height: 5, gate: true, socle: 3},
+   phases: [[3000 BCE, 2550 BCE, whole], [1893, now, floor]], built: "about 3000 to 2900 BCE; burned about 2550 BCE",
+   text: "The gate of the first citadel, about 3 metres wide between two towers of field stones. The citadel was only about 90 metres across.", wiki: "Troy"}
+- {id: stele-troy-1, name: Stele with a warrior, at: [39.957443, 26.238621], turn: 190, rank: 4, evidence: excavated,
+   shape: {kind: stele, width: 0.8, depth: 0.3, height: 1.4},
+   phases: [[2900 BCE, 2550 BCE, whole]], built: "about 2900 to 2600 BCE",
+   text: "A stone slab with the relief of an armed man, among the oldest large carvings of the region. It is drawn by the gate; where it first stood is not known.", wiki: "Troy"}
+- {id: house-102, name: House 102, at: [39.957969, 26.238109], turn: 194, rank: 3, evidence: excavated,
+   shape: {kind: megaron, width: 7, depth: 18.75, height: 3.6, porch: 3.5},
+   phases: [[2920 BCE, 2550 BCE, whole]], built: "early Troy I",
+   text: "A long house of 7 by 18.75 metres with a porch, one of the oldest of the plan that is called a megaron. It lay in the north of the citadel; its place here is an estimate.", wiki: "https://sites.dartmouth.edu/aegean-prehistory/lessons/lesson-7-narrative/"}
+- {id: ramp, name: Ramp of Troy II, at: [39.957269, 26.237900], turn: 202, rank: 1, evidence: standing,
+   shape: {kind: ramp, width: 5.5, depth: 21, height: 3.5},
+   phases: [[2510 BCE, 2300 BCE, whole], [1873, now, whole]], built: "about 2500 BCE; found by Schliemann in 1873",
+   text: "A ramp of limestone slabs that led up to the south-west gate. Schliemann took the gate for the Scaean Gate of the Iliad, but it is about a thousand years older than any war of the time that Homer tells of.", wiki: "Troy"}
+- {id: gate-fm, name: South-west gate of Troy II, at: [39.957459, 26.238003], turn: 201, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 9, depth: 16.3, height: 7, gate: true, socle: 2.5},
+   phases: [[2510 BCE, 2300 BCE, whole], [1873, now, floor]], built: "about 2500 BCE",
+   text: "The gatehouse at the top of the ramp (gate FM). Near it Schliemann found the hoard that he called Priam's Treasure.", wiki: "Troy"}
+- {id: gate-fo, name: South-east gate of Troy II, at: [39.957339, 26.238758], turn: 145, rank: 2, evidence: excavated,
+   shape: {kind: hittite, width: 9.5, depth: 22.7, height: 7.5, gate: true, socle: 2},
+   phases: [[2450 BCE, 2300 BCE, whole], [1882, now, floor]], built: "in the later part of Troy II",
+   text: "A gate of the later citadel (gate FO), a gatehouse with two pairs of doors. The way to the great halls led through it.", wiki: "https://sites.dartmouth.edu/aegean-prehistory/lessons/lesson-7-narrative/"}
+- {id: gate-fn, name: South gate of Troy II, at: [39.957217, 26.238535], turn: 164, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 10, depth: 11.5, height: 7, gate: true, socle: 2},
+   phases: [[2550 BCE, 2450 BCE, whole], [1882, now, floor]], built: "in the first part of Troy II",
+   text: "The older southern gate of the citadel (gate FN), a passage between two massive towers. It was given up when the wall was moved outward.", wiki: "https://sites.dartmouth.edu/aegean-prehistory/lessons/lesson-7-narrative/"}
+- {id: inner-gate, name: Inner gate of the court, at: [39.957434, 26.238555], turn: 139, rank: 4, evidence: excavated,
+   shape: {kind: megaron, width: 8, depth: 9.6, height: 4.5, porch: 3},
+   phases: [[2510 BCE, 2300 BCE, whole]], built: "about 2500 BCE",
+   text: "A small gatehouse (II C) in a wall with a colonnade on its inside, which shut the court of the great halls off from the rest of the citadel.", wiki: "https://sites.dartmouth.edu/aegean-prehistory/lessons/lesson-7-narrative/"}
+- {id: megaron-2a, name: Great Megaron, at: [39.957679, 26.238252], turn: 138, rank: 1, evidence: excavated,
+   shape: {kind: megaron, width: 14, depth: 30, height: 8, porch: 9},
+   phases: [[2510 BCE, 2300 BCE, whole], [1873, now, floor]], built: "about 2500 BCE; cut in two by Schliemann's trench",
+   text: "Megaron II A, a hall 13 or 14 metres wide with an open porch and a round hearth 4 metres across. Some give its length as 30 metres, others as 45, since Schliemann's trench destroyed a part. It is the largest building of its kind from its time. What went on in it is not known.", wiki: "Troy"}
+- {id: megaron-2b, name: Megaron II B, at: [39.957771, 26.238324], turn: 139, rank: 3, evidence: excavated,
+   shape: {kind: megaron, width: 7.4, depth: 23.9, height: 5.5, porch: 5},
+   phases: [[2510 BCE, 2300 BCE, whole], [1882, now, floor]], built: "about 2500 BCE",
+   text: "A narrower hall beside the great one, with an open porch to the court. Four other halls stood in rows along both sides of the great one.", wiki: "https://sites.dartmouth.edu/aegean-prehistory/lessons/lesson-7-narrative/"}
+- {id: megaron-2e, name: Western megaron, at: [39.957609, 26.238081], turn: 139, rank: 4, evidence: excavated,
+   shape: {kind: megaron, width: 7, depth: 22, height: 5, porch: 4},
+   phases: [[2510 BCE, 2300 BCE, whole]], built: "about 2500 BCE",
+   text: "The hall on the other side of the great megaron (II E), known from scraps of its walls. Its length is an estimate.", wiki: "https://sites.dartmouth.edu/aegean-prehistory/lessons/lesson-7-narrative/"}
+- {id: treasure, name: "Where Priam's Treasure was found", at: [39.957381, 26.237854], turn: 215, rank: 2, evidence: excavated,
+   shape: {kind: basin, width: 4, depth: 3, height: 0.4, dry: true},
+   phases: [[1873, 1890, whole]], built: "hidden about 2400 to 2300 BCE; found in May 1873",
+   text: "By the wall near the ramp Schliemann found cups, axes, and thousands of beads and rings of gold, and named the hoard after the king of the Iliad. It is over a thousand years older. He smuggled it out, and it went to Berlin and in 1945 to Moscow, where the Pushkin Museum shows it. Turkey, Germany and Russia disagree about whose it is.", wiki: "Priam's_Treasure"}
+
+# The citadel of Troy VI and VII. Its houses stood in rings on terraces; the top was cleared away by the Greeks
+- {id: tower-vig, name: North-east bastion, at: [39.957937, 26.239509], turn: 64, rank: 1, evidence: standing,
+   shape: {kind: hittite, width: 18, depth: 8, height: 12, socle: 9},
+   phases: [[1400 BCE, 230 BCE, whole], [1893, now, floor, {kind: hittite, width: 18, depth: 8, height: 12, socle: 6}]], built: "about 1400 BCE",
+   text: "The largest tower of Troy VI, 18 by 8 metres (tower VI g). Its foot of cut stone was at least 9 metres high and guarded a well that reached about 10 metres down. Part of it stands 7 metres high.", wiki: "Troy"}
+- {id: tower-vih, name: East Tower, at: [39.957193, 26.239466], turn: 114, rank: 2, evidence: standing,
+   shape: {kind: hittite, width: 11, depth: 8, height: 10, socle: 5},
+   phases: [[1350 BCE, 230 BCE, whole], [1893, now, floor, {kind: hittite, width: 11, depth: 8, height: 10, socle: 3.5}]], built: "about 1300 BCE, after the wall behind it",
+   text: "A tower 11 metres wide that stands 8 metres out from the wall (tower VI h). It was added late, not long before the citadel fell about 1300 BCE.", wiki: "Troy"}
+- {id: tower-vii, name: South Tower, at: [39.956831, 26.238947], turn: 165, rank: 2, evidence: standing,
+   shape: {kind: hittite, width: 10, depth: 9.5, height: 10, socle: 4},
+   phases: [[1350 BCE, 230 BCE, whole], [1893, now, floor, {kind: hittite, width: 10, depth: 9.5, height: 10, socle: 2}]], built: "about 1300 BCE",
+   text: "The tower beside the South Gate, about 10 metres square (tower VI i). Inside it lay a paved ring around a platform with two columns, perhaps a shrine.", wiki: "Troy"}
+- {id: south-gate, name: South Gate, at: [39.956868, 26.239014], turn: 168, rank: 1, evidence: excavated,
+   shape: {kind: hittite, width: 9, depth: 5, height: 8, gate: true, socle: 4},
+   phases: [[1750 BCE, 230 BCE, whole], [1893, now, floor, {kind: hittite, width: 9, depth: 5, height: 8, gate: true, socle: 1.2}]], built: "about 1750 BCE, the walls beside it from about 1400 BCE",
+   text: "The main gate of Troy VI (gate VI T), with a paved street up into the citadel. Plans of the site also name it the Dardanian Gate, after a gate of the Iliad.", wiki: "Troy"}
+- {id: gate-steles, name: Steles before the South Gate, at: [39.956767, 26.238950], turn: 165, rank: 4, evidence: excavated,
+   shape: {kind: stele, width: 3.2, depth: 0.5, height: 1.8},
+   phases: [[1350 BCE, 1180 BCE, whole]], built: "about 1300 BCE",
+   text: "A row of four stones, perhaps once six, stood upright before the South Tower. They probably belonged to a cult at the gate.", wiki: "https://sites.dartmouth.edu/aegean-prehistory/lessons/lesson-23-narrative/"}
+- {id: east-gate, name: East Gate, at: [39.957525, 26.239557], turn: 20, rank: 2, evidence: standing,
+   shape: {kind: hittite, width: 8, depth: 6, height: 7, gate: true, socle: 4},
+   phases: [[1400 BCE, 1180 BCE, whole], [1893, now, floor, {kind: hittite, width: 8, depth: 6, height: 7, gate: true, socle: 2.5}]], built: "about 1400 BCE",
+   text: "Here the wall overlaps itself, so that whoever came in had to walk along a passage below its top (gate VI S).", wiki: "Troy"}
+- {id: postern, name: Postern gate, at: [39.957840, 26.239550], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 5, depth: 5, height: 6, gate: true, socle: 3},
+   phases: [[1400 BCE, 1180 BCE, whole]], built: "about 1400 BCE",
+   text: "A small gate beside the north-east bastion (gate VI R), through which people went to the well.", wiki: "Troy"}
+- {id: west-gate, name: West Gate, at: [39.957121, 26.237613], turn: 265, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 9, depth: 5, height: 7, gate: true, socle: 4},
+   phases: [[1750 BCE, 1300 BCE, whole]], built: "about 1750 BCE; walled up about 1300 BCE",
+   text: "The gate to the west (gate VI U), about 4 metres wide, the way to the bay. It was walled up after about 1300 BCE.", wiki: "Troy"}
+- {id: house-via, name: House VI A, at: [39.957304, 26.237605], turn: 150, rank: 3, evidence: excavated,
+   shape: {kind: megaron, width: 12.3, depth: 19.2, height: 7, porch: 4},
+   phases: [[1400 BCE, 1300 BCE, whole], [1300 BCE, 1285 BCE, ruin]], built: "Troy VI",
+   text: "A hall with a porch, about 19 by 12 metres, just inside the western wall, in the old plan of the megaron.", wiki: "https://sites.dartmouth.edu/aegean-prehistory/lessons/lesson-23-narrative/"}
+- {id: house-vim, name: House VI M, at: [39.957106, 26.237994], turn: 25, rank: 2, evidence: excavated,
+   shape: {kind: hittite, width: 27, depth: 16.7, height: 8, socle: 3},
+   phases: [[1400 BCE, 1300 BCE, whole], [1300 BCE, 1285 BCE, ruin], [1893, now, floor]], built: "in the later part of Troy VI",
+   text: "A building in the shape of an L around an open court, on a terrace wall 27 metres long that still stands. It belonged to the palace and may have been its storehouse. The L is drawn here as a block with a court.", wiki: "https://sites.dartmouth.edu/aegean-prehistory/lessons/lesson-23-narrative/"}
+- {id: pillar-house, name: Pillar House, at: [39.956972, 26.238755], turn: 183, rank: 1, evidence: excavated,
+   shape: {kind: hittite, width: 26, depth: 12, height: 8, socle: 1.5},
+   phases: [[1400 BCE, 1300 BCE, whole], [1300 BCE, 1285 BCE, ruin], [1893, now, floor]], built: "in the later part of Troy VI",
+   text: "One of the largest houses of the citadel, 26 by 12 metres. Two pillars of stone in its main room carried the columns of an upper floor. The family lived upstairs, over rooms for stores.", wiki: "https://sites.dartmouth.edu/aegean-prehistory/lessons/lesson-23-narrative/"}
+- {id: house-vif, name: House VI F, at: [39.957385, 26.239252], turn: 342, rank: 2, evidence: excavated,
+   shape: {kind: hittite, width: 12, depth: 15.3, height: 8, socle: 2},
+   phases: [[1400 BCE, 1300 BCE, whole], [1300 BCE, 1285 BCE, ruin], [1893, now, floor]], built: "in the middle of Troy VI",
+   text: "A house of about 12 by 15 metres of stone and timber. Bases of stone in its floor held the posts of an upper floor, and traces of a stair are left.", wiki: "https://sites.dartmouth.edu/aegean-prehistory/lessons/lesson-23-narrative/"}
+- {id: house-vie, name: House VI E, at: [39.957519, 26.239303], turn: 213, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 12, depth: 13.8, height: 8, socle: 2.5},
+   phases: [[1400 BCE, 1300 BCE, whole], [1300 BCE, 1285 BCE, ruin], [1893, now, floor]], built: "in the later part of Troy VI",
+   text: "One of the large houses that stood free on the lowest terrace, with their sides turned toward the middle of the citadel like the spokes of a wheel.", wiki: "https://sites.dartmouth.edu/aegean-prehistory/lessons/lesson-23-narrative/"}
+- {id: house-vic, name: House VI C, at: [39.957566, 26.239139], turn: 297, rank: 3, evidence: excavated,
+   shape: {kind: megaron, width: 10.5, depth: 18.3, height: 8, porch: 4},
+   phases: [[1400 BCE, 1300 BCE, whole], [1300 BCE, 1285 BCE, ruin], [1893, now, floor]], built: "in the middle of Troy VI",
+   text: "A long hall with a porch, about 20 by 10 metres. Such halls were still built a thousand years after those of Troy II.", wiki: "https://sites.dartmouth.edu/aegean-prehistory/lessons/lesson-23-narrative/"}
+- {id: house-vig, name: House VI G, at: [39.957342, 26.239382], turn: 203, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 9, depth: 18.0, height: 7, socle: 2},
+   phases: [[1400 BCE, 1300 BCE, whole], [1300 BCE, 1285 BCE, ruin]], built: "in the later part of Troy VI",
+   text: "A house just inside the south-eastern wall, only partly preserved, with its door in the long side.", wiki: "https://sites.dartmouth.edu/aegean-prehistory/lessons/lesson-23-narrative/"}
+- {id: palace, name: Palace on the summit, at: [39.957749, 26.238501], turn: 180, rank: 2, evidence: inferred,
+   shape: {kind: hittite, width: 34, depth: 38, height: 11, court: [14, 14], socle: 2},
+   phases: [[1700 BCE, 1300 BCE, whole], [1290 BCE, 1180 BCE, whole], [1180 BCE, 1080 BCE, ruin]], built: "Troy VI; nothing of it is left",
+   text: "Many archaeologists think that the ruler's palace stood on the highest terrace. The Greeks cut the top of the mound away in the 3rd century BCE, so nobody knows. This building is a guess.", wiki: "Troy"}
+- {id: storehouse-vii, name: Storehouse of Troy VIIa, at: [39.957369, 26.239395], turn: 102, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 9, depth: 13.3, height: 5.5, socle: 1},
+   phases: [[1280 BCE, 1180 BCE, whole], [1180 BCE, 1100 BCE, ruin], [1893, now, floor]], built: "after about 1300 BCE",
+   text: "A house set against the inside of the citadel's wall, with great jars sunk into its floor. In Troy VIIa small houses filled the ground that had been open, and many had such jars, because their single storey left no other room for stores.", wiki: "https://sites.dartmouth.edu/aegean-prehistory/lessons/lesson-27-narrative/"}
+- {id: house-700, name: House 700, at: [39.956880, 26.238803], turn: 186, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 11, depth: 7.3, height: 4, socle: 1},
+   phases: [[1280 BCE, 1180 BCE, whole], [1180 BCE, 1120 BCE, ruin], [1935, now, floor]], built: "after about 1300 BCE",
+   text: "A small house just inside the South Gate. Parts of a human skull lay in it, and more bones outside, probably of someone who died when Troy VIIa was destroyed.", wiki: "https://sites.dartmouth.edu/aegean-prehistory/lessons/lesson-27-narrative/"}
+- {id: terrace-house, name: Terrace House, at: [39.957131, 26.237340], turn: 140, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 14, depth: 10, height: 5, socle: 1.5},
+   phases: [[1290 BCE, 1180 BCE, whole], [1180 BCE, 700 BCE, ruin]], built: "Troy VIIa; a place of worship from about 1050 BCE",
+   text: "A house on the slope below the western wall. After it fell, people held feasts and burned incense in its ruin. Its place and size are estimates.", wiki: "Troy"}
+- {id: water-mine, name: Water mine, at: [39.955791, 26.235826], turn: 250, rank: 2, evidence: excavated,
+   shape: {kind: niche, width: 3, depth: 3, height: 3},
+   phases: [[2600 BCE, now, whole]], built: "about the 3rd millennium BCE; in use until Roman times",
+   text: "A tunnel of about 160 metres in the rock with four shafts up to the surface, which gathered water. Korfmann linked it to the “underground watercourse of the land of Wilusa”, a god that the Hittite treaty with Alaksandu names. The place of its mouth is right to about 40 metres.", wiki: "Troy"}
+- {id: lower-gate, name: Gate of the lower city, at: [39.953309, 26.238759], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 9, depth: 4, height: 5, gate: true, socle: 0.6},
+   phases: [[1450 BCE, 1250 BCE, whole]], built: "about the 15th century BCE",
+   text: "The ditch around the lower city stops here for a gate. Cuttings in the rock behind it held the posts of a palisade. How large and how full the lower city was is much debated: the excavators count 5,000 people or more, their critics about 1,000. The place of the gate is an estimate.", wiki: "Troy"}
+
+# Greek and Roman Ilion
+- {id: west-sanctuary-hall, name: Archaic temple of the West Sanctuary, at: [39.957230, 26.237234], turn: 235, rank: 4, evidence: excavated,
+   shape: {kind: megaron, width: 8, depth: 18, height: 6, porch: 4},
+   phases: [[550 BCE, 290 BCE, whole]], built: "6th century BCE",
+   text: "A building of 18 by 8 metres with two rooms, probably a temple. A capital of the Aeolian kind was found with it.", wiki: "Troy"}
+- {id: temple-a, name: Temple A of the West Sanctuary, at: [39.957068, 26.237187], turn: 235, rank: 3, evidence: excavated,
+   shape: {kind: greek, width: 9, depth: 16, step: 1, column: 5.5, front: 4, side: 6, rows: 1, open: true},
+   phases: [[280 BCE, 85 BCE, whole], [85 BCE, 90, ruin], [90, 500, whole]], built: "3rd century BCE; repaired at the end of the 1st century CE",
+   text: "One of at least two small temples below the western wall. Many clay figures suggest that Cybele was worshipped here, but no text says so. Its columns are a guess.", wiki: "Troy"}
+- {id: temple-b, name: Temple B of the West Sanctuary, at: [39.956906, 26.237398], turn: 235, rank: 4, evidence: excavated,
+   shape: {kind: megaron, width: 8, depth: 13, height: 5.5, porch: 3.5},
+   phases: [[280 BCE, 90 BCE, whole]], built: "3rd century BCE; later a workshop",
+   text: "The second temple of the sanctuary. It lost its use before the Romans burned the place in 85 BCE.", wiki: "Troy"}
+- {id: west-altars, name: Altars of the West Sanctuary, at: [39.956969, 26.237574], turn: 235, rank: 3, evidence: standing,
+   shape: {kind: monument, width: 5, depth: 3.5, height: 1.6},
+   phases: [[650 BCE, 85 BCE, whole], [90, 500, whole], [1935, now, whole]], built: "from the 7th century BCE; a large one from the end of the 1st century CE",
+   text: "Offerings were made here from the time of the first Greek houses into Roman times.", wiki: "Troy"}
+- {id: athena-old, name: First temple of Athena, at: [39.957839, 26.238957], turn: 89, rank: 2, evidence: inferred,
+   shape: {kind: greek, width: 9, depth: 16, step: 0.8, column: 4.5, front: 4, side: 6, rows: 1, open: true, stone: poros},
+   phases: [[600 BCE, 240 BCE, whole]], built: "by the 7th or 6th century BCE; its remains are not known",
+   text: "Xerxes sacrificed a thousand cattle to Athena of Ilion in 480 BCE, and Alexander came in 334 BCE and left his armour. Strabo writes that her temple was then small and plain. How it looked and where it stood is a guess.", wiki: "Troy"}
+- {id: athena, name: Temple of Athena, at: [39.957839, 26.238957], turn: 89, rank: 1, evidence: excavated,
+   shape: {kind: greek, width: 16.4, depth: 35.7, step: 1.4, column: 9, front: 6, side: 12, rows: 1},
+   phases: [[230 BCE, 85 BCE, whole], [85 BCE, 20 BCE, ruin], [20 BCE, 500, whole], [500, 1300, ruin]], built: "about 230 BCE; restored under Augustus",
+   text: "A Doric temple of marble, 35.7 by 16.4 metres, the largest Doric temple in Asia Minor when it was finished. Reliefs on it showed gods against giants and the fall of Troy. Only the pit of its foundations and scattered blocks are left.", wiki: "Troy"}
+- {id: athena-west, name: Western portico of Athena, at: [39.957541, 26.238521], turn: 98, rank: 3, evidence: excavated,
+   shape: {kind: stoa, width: 44, depth: 9, height: 6.5},
+   phases: [[230 BCE, 85 BCE, whole], [85 BCE, 20 BCE, ruin], [20 BCE, 500, whole]], built: "about 230 BCE; restored under Augustus",
+   text: "A hall of columns along the west of the sanctuary. Porticoes stood on three sides of its court of about 109 by 88 metres.", wiki: "Troy"}
+- {id: athena-south, name: Southern portico of Athena, at: [39.957206, 26.239279], turn: 9, rank: 3, evidence: excavated,
+   shape: {kind: stoa, width: 42, depth: 9, height: 6.5},
+   phases: [[230 BCE, 85 BCE, whole], [85 BCE, 20 BCE, ruin], [20 BCE, 500, whole]], built: "about 230 BCE; restored under Augustus",
+   text: "The hall of columns along the south of the sanctuary, on the terrace for which the Greeks levelled the old citadel.", wiki: "Troy"}
+- {id: athena-south-west, name: South-western portico of Athena, at: [39.957261, 26.238644], turn: 9, rank: 3, evidence: excavated,
+   shape: {kind: stoa, width: 27, depth: 9, height: 6.5},
+   phases: [[230 BCE, 85 BCE, whole], [85 BCE, 20 BCE, ruin], [20 BCE, 500, whole]], built: "about 230 BCE; restored under Augustus",
+   text: "The shorter hall of columns west of the sanctuary's gate, near the place where the ramp of Troy II lay buried.", wiki: "Troy"}
+- {id: athena-east, name: Eastern portico of Athena, at: [39.957606, 26.239599], turn: 274, rank: 3, evidence: excavated,
+   shape: {kind: stoa, width: 65, depth: 9, height: 6.5},
+   phases: [[230 BCE, 85 BCE, whole], [85 BCE, 20 BCE, ruin], [20 BCE, 500, whole]], built: "about 230 BCE; restored under Augustus",
+   text: "The hall of columns along the east of the sanctuary, built over the wall and the houses of Troy VI.", wiki: "Troy"}
+- {id: athena-gate, name: Gate of the sanctuary of Athena, at: [39.957212, 26.238919], turn: 187, rank: 3, evidence: excavated,
+   shape: {kind: portico, width: 10, depth: 13, height: 8, columns: 4, porch: [10, 3], colour: marble, roof: tiles},
+   phases: [[230 BCE, 500, whole]], built: "about 230 BCE",
+   text: "The gate building of the sanctuary, with columns before and behind. Its place lies above the gate of Troy VI.", wiki: "Troy"}
+- {id: athena-altar, name: Altar of Athena, at: [39.957819, 26.239309], turn: 269, rank: 4, evidence: excavated,
+   shape: {kind: monument, width: 9, depth: 4, height: 2.2},
+   phases: [[230 BCE, 500, whole]], built: "about 230 BCE",
+   text: "The altar before the temple's front, with a well beside it, where the cattle of the yearly festival were sacrificed.", wiki: "Troy"}
+- {id: theatre-a, name: Great Theatre, at: [39.959029, 26.240660], turn: 320, rank: 1, evidence: excavated,
+   shape: {kind: cavea, diameter: 98.6, height: 21, orchestra: 18.5, angle: 190, stage: [48, 6, 8]},
+   phases: [[306 BCE, 85 BCE, whole], [85 BCE, 12 BCE, ruin], [12 BCE, 480, whole], [480, 1000, ruin]], built: "306 BCE, paid for by Malousios; rebuilt under Augustus",
+   text: "A theatre for about 8,000 to 10,000 people on the northern slope, with a view over the plain to the Hellespont. It served the festival of Athena, which the cities of the region held together. It is mostly under earth, and its place here is right to about 30 metres.", wiki: "Troy"}
+- {id: bouleuterion, name: Bouleuterion, at: [39.956957, 26.239252], turn: 185, rank: 2, evidence: standing,
+   shape: {kind: hall, width: 26, depth: 29, height: 9, face: columns},
+   phases: [[150 BCE, 500, whole], [1893, now, floor, {kind: hittite, width: 26, depth: 29, height: 9, court: [16, 16], socle: 1}]], built: "2nd century BCE; repaired under Augustus",
+   text: "The hall of the city's council, 26 by 29 metres, built over the wall of Troy VI, with seats in a half circle around a floor of coloured marble.", wiki: "Troy"}
+- {id: odeon, name: Odeon, at: [39.956731, 26.238579], turn: 184, rank: 1, evidence: standing,
+   shape: {kind: cavea, diameter: 44.5, height: 11, orchestra: 10, angle: 185, stage: [30, 4, 9], roof: true},
+   phases: [[20 BCE, 480, whole], [1893, now, ruin, {kind: cavea, diameter: 34, height: 5, orchestra: 10, angle: 180}]], built: "under Augustus; its marble stage after Hadrian's visit in 124",
+   text: "A small roofed theatre for music, with room for about 1,700 to 2,100 people. A larger than life statue of the emperor Hadrian in armour stood on its stage. A woman named Aristonoe paid for much of it.", wiki: "Troy"}
+- {id: agora-bath, name: Bath on the agora, at: [39.956394, 26.238325], turn: 192, rank: 2, evidence: standing,
+   shape: {kind: baths, width: 20, depth: 32, height: 10},
+   phases: [[50, 480, whole], [1893, now, floor, {kind: hittite, width: 20, depth: 26, height: 5, rows: 5, socle: 1}]], built: "1st century, on the walls of an older gymnasium; made larger under Hadrian",
+   text: "A bath with floors of mosaic. Some of its walls stand beside the visitors' path.", wiki: "Troy"}
+- {id: gymnasium, name: Gymnasium, at: [39.956394, 26.238325], turn: 192, rank: 4, evidence: inferred,
+   shape: {kind: court, width: 28, depth: 30, height: 5, porch: 4, ground: paving},
+   phases: [[200 BCE, 50, whole]], built: "Hellenistic; the bath later used its walls",
+   text: "Walls under the Roman bath probably belong to a gymnasium, where young men trained and learned. Its size is a guess.", wiki: "Troy"}
+- {id: nymphaeum, name: Nymphaeum, at: [39.956232, 26.238489], turn: 100, rank: 3, evidence: excavated,
+   shape: {kind: block, width: 15.5, depth: 3, height: 7, style: columns},
+   phases: [[125, 480, whole]], built: "under Hadrian, 117 to 138",
+   text: "A wall of fountains of marble with statues, 15.5 metres long, on the outside of the bath. The aqueduct fed it.", wiki: "Troy"}
+- {id: heroon, name: Blue marble building, at: [39.956439, 26.239135], turn: 190, rank: 4, evidence: excavated,
+   shape: {kind: shrine, side: 5, foot: 1.2, height: 6, square: true},
+   phases: [[50, 450, whole]], built: "about the middle of the 1st century",
+   text: "A small square building of blue marble on the agora, perhaps a shrine of a hero. Its place on the square is an estimate.", wiki: "Troy"}
+- {id: seleucus-altar, name: Altar of Seleucus, at: [39.956241, 26.239428], turn: 190, rank: 4, evidence: inferred,
+   shape: {kind: monument, width: 4, depth: 3, height: 2},
+   phases: [[281 BCE, 400, whole]], built: "281 BCE",
+   text: "In 281 BCE the city voted an altar on the agora and a festival for King Seleucus I. An inscription tells of it; the place is a guess.", wiki: "Troy"}
+- {id: agora-stoa, name: Stoa on the agora, at: [39.955899, 26.239193], turn: 10, rank: 3, evidence: inferred,
+   shape: {kind: stoa, width: 80, depth: 10, height: 6.5},
+   phases: [[230 BCE, 450, whole]], built: "Hellenistic",
+   text: "The market square of the Greek city lay south of the citadel. This hall of columns along it is a guess; the square is known, its halls hardly.", wiki: "Troy"}
+- {id: roman-hall-west, name: Hall by the West Sanctuary, at: [39.956673, 26.237692], turn: 190, rank: 4, evidence: excavated,
+   shape: {kind: hall, width: 34, depth: 24, height: 9},
+   phases: [[20 BCE, 480, whole]], built: "under Augustus or soon after",
+   text: "A large building of 34 by 24 metres beside the West Sanctuary. What it was for is not known, and its place is right to about 20 metres.", wiki: "Troy"}
+- {id: roman-hall-south, name: Hall south of the sanctuary of Athena, at: [39.956646, 26.239346], turn: 190, rank: 4, evidence: excavated,
+   shape: {kind: hall, width: 37, depth: 22, height: 9},
+   phases: [[20 BCE, 480, whole]], built: "under Augustus or soon after",
+   text: "A building of 37 by 22 metres, like the one by the West Sanctuary. What it was for is not known. Its place is an estimate.", wiki: "Troy"}
+- {id: north-east-gate, name: North-east gate, at: [39.958354, 26.240073], turn: 50, rank: 3, evidence: excavated,
+   shape: {kind: gate, width: 12, depth: 8, height: 9, tower: 7},
+   phases: [[230 BCE, 500, whole]], built: "about 230 BCE",
+   text: "The only gate of the Greek city's wall that has been dug, by the north-eastern corner of the citadel on the road to the theatre. Its place is right to about 40 metres.", wiki: "Troy"}
+- {id: south-city-gate, name: South gate of Ilion, at: [39.952284, 26.238548], turn: 185, rank: 4, evidence: inferred,
+   shape: {kind: gate, width: 12, depth: 8, height: 9, tower: 7},
+   phases: [[230 BCE, 500, whole]], built: "about 230 BCE",
+   text: "The road to Alexandria Troas must have left the city on this side. The gate has not been found, and its place is a guess.", wiki: "Troy"}
+- {id: lower-bath, name: Bath of the lower city, at: [39.954892, 26.241129], turn: 190, rank: 4, evidence: excavated,
+   shape: {kind: baths, width: 30, depth: 26, height: 11},
+   phases: [[120, 480, whole]], built: "Roman",
+   text: "A second bath stood in the lower city. Only some walls are known, and its place and size are estimates.", wiki: "Troy"}
+- {id: church, name: Church of Ilium, at: [39.955072, 26.243827], turn: 100, rank: 2, evidence: excavated,
+   shape: {kind: church, width: 19, depth: 30, height: 10},
+   phases: [[400, 520, whole], [520, 900, ruin]], built: "about 400; perhaps the bishop's church",
+   text: "The only church that has been found, 30 by 19 metres, in the east of the lower city. Its mosaics showed birds and other animals. Ilium had a bishop until at least the 9th century. Its place is an estimate.", wiki: "Troy"}
+- {id: byzantine-church, name: Village on the mound, at: [39.957230, 26.238783], turn: 270, rank: 4, evidence: inferred,
+   shape: {kind: church, width: 7, depth: 12, height: 5},
+   phases: [[1000, 1350, whole]], built: "a small settlement until the end of Byzantine times",
+   text: "Finds show that a few people lived on the old mound until the 13th or 14th century. The chapel is a guess: no church has been found on it.", wiki: "Troy"}
+- {id: aqueduct-bridge, name: Aqueduct bridge of Kemerdere, osm: w1208956550, turn: 100, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: paving},
+   phases: [[130, now, whole]], built: "2nd century; restored from 2019 to 2021",
+   text: "A Roman bridge that carried water for Ilium over the valley of the Kemer Deresi, about 11 kilometres east of the city. It is drawn here as a plain wall without its arch.", wiki: "https://www.hurriyetdailynews.com/ancient-aqueduct-of-troy-under-restoration-161481"}
+
+# The ruins and their excavators
+- {id: schliemann-trench, name: "Schliemann's great trench", at: [39.957873, 26.238154], turn: 3, rank: 1, evidence: standing,
+   shape: {kind: trench, width: 26, depth: 78, height: 2},
+   phases: [[1872, now, whole]], built: "1871 to 1873",
+   text: "Schliemann cut through the middle of the mound from north to south, up to 40 metres wide and 17 metres deep, down to Troy I. He was looking for Homer's city at the bottom and destroyed much of the later ones on the way, probably also of the one he was looking for. The map cannot sink the ground, so the trench is drawn between low banks.", wiki: "Heinrich_Schliemann"}
+- {id: schliemann-houses, name: "Schliemann's huts", at: [39.957392, 26.240132], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: block, width: 18, depth: 7, height: 4, style: plaster, roof: hip},
+   phases: [[1872, 1915, whole]], built: "1872; more huts in the 1880s",
+   text: "The excavators lived in huts of stone and wood beside the mound. Later houses for the excavation stand near the same spot. Where the first stood is an estimate.", wiki: "Heinrich_Schliemann"}
+- {id: excavation-house, name: Excavation house, osm: w342523370, turn: 170, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 4.5, wall: plaster, roof: tiles},
+   phases: [[1988, now, whole]], built: "used by the excavations since 1988",
+   text: "The house of the archaeologists beside the site. Teams of Tübingen and Cincinnati worked from here from 1988, and since 2014 Rüstem Aslan of Çanakkale leads the digging.", wiki: "Troy"}
+- {id: shelter, name: Shelter over the megaron, osm: w353431681, turn: 140, rank: 3, evidence: standing,
+   shape: {kind: tent, diameter: 22, height: 7, masts: 1},
+   phases: [[2003, now, whole]], built: "2003",
+   text: "A roof like a sail over walls of mud brick of Troy II and III. It is as high as the mound was before Schliemann dug here.", wiki: "Troy"}
+- {id: wooden-horse, name: Wooden horse, at: [39.957320, 26.240918], turn: 110, rank: 1, evidence: standing,
+   shape: {kind: horse, width: 4.5, depth: 11, height: 12.5},
+   phases: [[1975, now, whole]], built: "1975, by the artist İzzet Senemoğlu",
+   text: "A horse of pine wood at the entrance, which visitors can climb into. The Odyssey and the Aeneid tell of such a horse; nothing of one has ever been found. Its place here is right to about 30 metres.", wiki: "Trojan_Horse"}
+- {id: museum, name: Troy Museum, osm: w1033194996, turn: 190, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 16, wall: brick, roof: flat, storey: 30},
+   phases: [[2018, now, whole]], built: "2018, by Yalın Mimarlık",
+   text: "A cube clad in rust-red steel. It holds about 40,000 finds from Troy and the Troad and shows about 2,000 of them, among them the sarcophagus of Polyxena.", wiki: "Troy_Museum"}
+- {id: tevfikiye-mosque, name: Old mosque of Tevfikiye, at: [39.959658, 26.251865], turn: 160, rank: 3, evidence: standing,
+   shape: {kind: hall, width: 11, depth: 14, height: 6},
+   phases: [[1895, now, whole]], built: "1895; restored in 2018",
+   text: "Refugees from Bulgaria founded the village beside Troy after the war of 1877 to 1878. Its men dug for Schliemann and built their houses of reeds and of stones from the ruins. A Greek master from Erenköy built the mosque, all of stones from the site. Its place in the village is an estimate.", wiki: "tr:Tevfikiye,_Çanakkale"}
+
+# The plain and the coast: mounds, towns and the tombs of heroes
+- {id: kumtepe-mound, name: Kumtepe, at: [39.978113, 26.195958], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: kofun, length: 70, diameter: 70, height: 2.5, dome: true},
+   phases: [[2950 BCE, now, whole]], built: "settled from about 4800 BCE",
+   text: "A low mound by the river, the oldest village known in the plain. Its people ate mussels and oysters from the bay that then reached here. It was left when Troy was founded, and most of it was levelled in the 20th century.", wiki: "Kumtepe"}
+- {id: kesik-tepe, name: Kesik Tepe, at: [39.960824, 26.168009], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: kofun, length: 64, diameter: 64, height: 8, dome: true},
+   phases: [[500 BCE, now, whole]], built: "unknown",
+   text: "A cone on the ridge above the Aegean that sailors see from afar. In the 4th century BCE it may have been taken for the tomb of Achilles. It is also called the tumulus of Demetrius. Its age is not known, and the year it appears here is a guess.", wiki: "https://livius.org/articles/place/troy/troy-5/"}
+- {id: sivri-tepe, name: Sivri Tepe, at: [39.925731, 26.165840], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: kofun, length: 70, diameter: 70, height: 12, dome: true},
+   phases: [[480 BCE, now, whole]], built: "an old mound made much larger, probably in the 5th century BCE",
+   text: "A steep tumulus above Beşik Bay. It is a plausible candidate for the mound that the Lesbian settlers of Achilleion and later the Romans took for the tomb of Achilles. The place is read from the shape of the ground, and the date is an estimate.", wiki: "https://livius.org/articles/place/troy/troy-5/"}
+- {id: besik-yassitepe, name: Beşik-Yassıtepe, at: [39.917048, 26.159412], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: kofun, length: 90, diameter: 90, height: 3, dome: true},
+   phases: [[2900 BCE, now, whole]], built: "settled about 3000 BCE",
+   text: "A headland by the bay with houses of the time of Troy I. On the beach below, Korfmann's team dug a cemetery with jars of the 13th century BCE. Ships may have waited in the bay for a wind that let them enter the straits.", wiki: "https://sites.dartmouth.edu/aegean-prehistory/lessons/lesson-23-narrative/"}
+- {id: achilles-sigeion, name: Tomb of Achilles at Sigeion, at: [39.998050, 26.192529], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: kofun, length: 50, diameter: 50, height: 8, dome: true},
+   phases: [[300 BCE, now, whole]], built: "unknown; shown as the tomb of Achilles from late antiquity on",
+   text: "One of several mounds near Sigeion that people have taken for the tomb of Achilles. Who is buried in it, and when it was heaped up, is not known. Its place is read from the shape of the ground.", wiki: "https://livius.org/articles/place/troy/troy-5/"}
+- {id: patroclus, name: Mound named after Patroclus, at: [39.995171, 26.189244], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 30, diameter: 30, height: 4, dome: true},
+   phases: [[300 BCE, now, whole]], built: "unknown",
+   text: "Tradition gave Achilles and his friend Patroclus tombs near Sigeion, where Alexander honoured both in 334 BCE. This smaller mound is a guess.", wiki: "Troy"}
+- {id: in-tepe, name: "İn Tepe, the tomb of Ajax", at: [40.000576, 26.258271], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: kofun, length: 38, diameter: 38, height: 8, dome: true},
+   phases: [[124, now, whole]], built: "rebuilt probably under Hadrian, 117 to 138",
+   text: "The Greeks told that Ajax lay by the shore near Rhoiteion. The mound was rebuilt with vaults inside it, probably under Hadrian, who honoured the Greeks' past. Its place is read from the shape of the ground.", wiki: "Rhoiteion"}
+- {id: ajax-old, name: Old tomb of Ajax, at: [39.999228, 26.253340], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: kofun, length: 30, diameter: 30, height: 5, dome: true},
+   phases: [[600 BCE, 120, whole]], built: "unknown; gone by about 120",
+   text: "Strabo tells of a tomb, a shrine and a statue of Ajax on the shore. Mark Antony took the statue for Cleopatra, and Augustus gave it back. The place is a guess.", wiki: "Rhoiteion"}
+- {id: uvecik-tepe, name: Üvecik Tepe, at: [39.900314, 26.199172], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: kofun, length: 100, diameter: 100, height: 16, dome: true},
+   phases: [[214, now, whole]], built: "about 214",
+   text: "The emperor Caracalla admired Achilles. When his freedman Festus died during the visit to Ilium, he had this huge mound heaped over him.", wiki: "https://livius.org/articles/place/troy/troy-5/"}
+- {id: coban-tepe, name: Çoban Tepe, at: [39.981431, 26.246717], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kofun, length: 60, diameter: 60, height: 3, dome: true},
+   phases: [[600 BCE, now, whole]], built: "unknown",
+   text: "A mound on the hills near the Dümrek that the map of today names. Its age is not known, and the year it appears here is a guess.", wiki: "https://www.openstreetmap.org/way/217554569"}
+- {id: hanay-tepe, name: Hanay Tepe, at: [39.908681, 26.293218], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: kofun, length: 80, diameter: 80, height: 4, dome: true},
+   phases: [[3000 BCE, now, whole]], built: "unknown here; the year is an estimate",
+   text: "A settlement mound up the plain. Frank Calvert, a consul whose family had land here, dug at many old places of the Troad. He was the first who dug at Hisarlık, from 1863, and told Schliemann where to look.", wiki: "Frank_Calvert"}
+- {id: kesik-cut, name: Kesik cut, at: [39.956013, 26.169199], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: basin, width: 14, depth: 260, height: 0.6, dry: true},
+   phases: [[700 BCE, now, whole]], built: "unknown; never finished",
+   text: "A cutting through the coastal ridge west of Troy. It is thought to be a canal between the plain and the Aegean that was never finished. Neither its age nor its use is certain.", wiki: "https://vici.org/vici/11135/"}
+- {id: sigeion-athena, name: Temple of Athena at Sigeion, at: [39.990761, 26.181618], turn: 110, rank: 3, evidence: inferred,
+   shape: {kind: greek, width: 12, depth: 24, step: 1, column: 6, front: 6, side: 11, rows: 1, stone: poros},
+   phases: [[550 BCE, 180 BCE, whole]], built: "6th century BCE",
+   text: "Athens and Mytilene fought over Sigeion at the mouth of the straits. The poet Alcaeus of Mytilene lost his shield as he fled from the battle, and wrote that the Athenians hung it in Athena's temple. Its place and its look are guesses.", wiki: "Sigeion"}
+- {id: sigeion-church, name: Church of Yenişehir, at: [39.992110, 26.182673], turn: 270, rank: 4, evidence: inferred,
+   shape: {kind: church, width: 11, depth: 20, height: 8},
+   phases: [[1750, 1916, whole]], built: "the village stood from Ottoman times to the First World War",
+   text: "Greeks lived in the village of Yenişehir on the site of Sigeion. The First World War and the exchange of peoples of 1923 ended it. Its church stands here as a guess of its place and look.", wiki: "Sigeion"}
+- {id: achilleion-fort, name: Fort of Achilleion, at: [39.915199, 26.151312], turn: 200, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 14, depth: 14, height: 6, court: [6, 6], socle: 1.5},
+   phases: [[580 BCE, 427 BCE, whole]], built: "first half of the 6th century BCE",
+   text: "From this headland Mytilene fought Athens over Sigeion. Its walls have been dug; the building inside them is a guess.", wiki: "Achilleion_(Troad)"}
+- {id: elaeus-protesilaus, name: Sanctuary of Protesilaus, at: [40.060921, 26.227150], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: greek, width: 8, depth: 14, step: 0.8, column: 4.5, front: 4, side: 6, rows: 1, open: true, stone: poros},
+   phases: [[550 BCE, 400, whole]], built: "by the 6th century BCE",
+   text: "Elaeus kept the tomb of Protesilaus, the first Greek to set foot on land at Troy and the first to die. The Persian governor Artayctes desecrated it, and the Athenians crucified him in 479 BCE. Alexander sacrificed here before he crossed. The place is a guess.", wiki: "Elaeus"}
+
+# The forts of the straits and the war of 1915
+- {id: kumkale-fort, name: Kumkale fort, at: [40.007855, 26.198510], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: fort, wall: 8, light: true, towers: [[40.008484, 26.197571, 16, 12], [40.008754, 26.198510, 18, 13], [40.008305, 26.199391, 16, 12], [40.007226, 26.199333, 16, 12], [40.006911, 26.198511, 18, 13], [40.007315, 26.197630, 16, 12]]},
+   phases: [[1659, 1915, whole], [1915, now, ruin]], built: "1658 to 1659, for Turhan Sultan, mother of Mehmed IV",
+   text: "The “sand castle” at the mouth of the Scamander, one of a pair with Seddülbahir across the water, built against Venice. British and French ships broke it in February 1915. On 25 April French troops landed here to draw the defenders away from Cape Helles, and left after two days. Its outline here is an estimate, and it lies in a military zone.", wiki: "Battle_of_Kumkale"}
+- {id: seddulbahir-fort, name: Seddülbahir fort, at: [40.041980, 26.187977], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: fort, wall: 8, light: true, towers: [[40.042609, 26.186778, 20, 14], [40.042745, 26.188035, 18, 14], [40.042385, 26.189151, 16, 13], [40.041441, 26.189034, 16, 12], [40.041126, 26.188036, 20, 12], [40.041665, 26.186920, 20, 14]]},
+   phases: [[1659, 1915, whole], [1915, 2015, ruin], [2015, now, whole]], built: "1658 to 1659; restored by 2023",
+   text: "The “barrier of the sea” on the European side, built with Kumkale. A bombardment on 3 November 1914 blew up its powder and killed 86 Ottoman soldiers. After a long restoration it opened to visitors in 2023. Its outline here is simplified.", wiki: "Seddülbahir"}
+- {id: orhaniye, name: Orhaniye battery, osm: w1135419612, turn: 300, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 5, wall: travertine, roof: grass},
+   phases: [[1890, now, whole]], built: "late 19th century",
+   text: "A battery of heavy guns behind banks of earth on the ridge of Sigeion. It fired the first shot when Allied ships came on 19 February 1915, and fell silent that month. The year it was built is an estimate.", wiki: "Naval_operations_in_the_Dardanelles_campaign"}
+- {id: ertugrul, name: Ertuğrul battery, at: [40.044675, 26.181596], turn: 200, rank: 3, evidence: standing,
+   shape: {kind: rock, width: 90, depth: 40, height: 5},
+   phases: [[1890, now, whole]], built: "late 19th century",
+   text: "A battery above V Beach, which the British called Fort No. 1. The earthwork is drawn as a low bank, and the year it was built is an estimate.", wiki: "Seddülbahir"}
+- {id: river-clyde, name: River Clyde, at: [40.041979, 26.185686], turn: 5, rank: 2, evidence: excavated,
+   shape: {kind: ship, width: 14, depth: 105, height: 15, masts: 2},
+   phases: [[1915, 1919, whole]], built: "a coal ship of 1905; run ashore on 25 April 1915",
+   text: "The British ran this ship onto V Beach with 2,000 men inside, a wooden horse of their own time. Many who came out of the doors cut in her sides were shot down by a few Ottoman soldiers. She was refloated in 1919 and sailed for Spanish owners until 1966.", wiki: "SS_River_Clyde"}
+- {id: helles-memorial, name: Helles Memorial, at: [40.045762, 26.179046], turn: 180, rank: 1, evidence: standing,
+   shape: {kind: obelisk, height: 32, base: true},
+   phases: [[1924, now, whole]], built: "1924, by John James Burnet",
+   text: "An obelisk more than 30 metres high on the tip of the peninsula. It names over 20,000 soldiers of the British Empire who died in the Gallipoli campaign and have no known grave.", wiki: "Helles_Memorial"}
+- {id: martyrs-memorial, name: "Çanakkale Martyrs' Memorial", at: [40.049813, 26.218352], turn: 180, rank: 1, evidence: standing,
+   shape: {kind: arch, width: 25, depth: 25, height: 41.7, openings: 1, four: true},
+   phases: [[1958, now, whole]], built: "1954 to 1958; opened in 1960",
+   text: "Four square pillars under a slab, 41.7 metres high, for the Ottoman soldiers of 1915. It stands on a hill above Morto Bay and is seen from every ship in the straits.", wiki: "Çanakkale_Martyrs'_Memorial"}
+- {id: yahya-cavus, name: Memorial of Sergeant Yahya, at: [40.045296, 26.182805], turn: 190, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 6},
+   phases: [[1992, now, whole]], built: "late 20th century",
+   text: "A memorial to Sergeant Yahya and the few soldiers with him who held V Beach on 25 April 1915. The year it was built is an estimate.", wiki: "tr:Seddülbahir_Kalesi"}
+- {id: v-beach-cemetery, name: V Beach Cemetery, at: [40.043849, 26.183746], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: stele, width: 5, depth: 1.2, height: 4},
+   phases: [[1919, now, whole]], built: "from April 1915",
+   text: "The graves of 696 men, most of them of the landing from the River Clyde. 480 are not known by name.", wiki: "V_Beach_Commonwealth_War_Graves_Commission_Cemetery"}
+- {id: lancashire-cemetery, name: Lancashire Landing Cemetery, at: [40.053628, 26.173387], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: stele, width: 5, depth: 1.2, height: 4},
+   phases: [[1919, now, whole]], built: "from April 1915",
+   text: "1,388 graves above W Beach, where the Lancashire Fusiliers came ashore through barbed wire on 25 April 1915.", wiki: "Lancashire_Landing_Commonwealth_War_Graves_Commission_Cemetery"}
+- {id: pink-farm, name: Pink Farm Cemetery, at: [40.072693, 26.190704], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: stele, width: 5, depth: 1.2, height: 4},
+   phases: [[1919, now, whole]], built: "1915",
+   text: "602 graves by a farm that the soldiers named after the colour of its soil.", wiki: "Pink_Farm_Commonwealth_War_Graves_Commission_Cemetery"}
+- {id: skew-bridge, name: Skew Bridge Cemetery, at: [40.059656, 26.200113], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: stele, width: 5, depth: 1.2, height: 4},
+   phases: [[1919, now, whole]], built: "1915",
+   text: "A British cemetery beside the road from the beaches to the front below Krithia, named after a wooden bridge near it.", wiki: "Landing_at_Cape_Helles"}
+- {id: french-cemetery, name: French cemetery at Morto Bay, at: [40.057339, 26.210936], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: stele, width: 5, depth: 1.2, height: 4},
+   phases: [[1923, now, whole]], built: "1920s",
+   text: "The only French war cemetery on the peninsula, on the slope above Morto Bay, where French troops held the right of the line after they left Kumkale.", wiki: "Morto_Bay"}
+- {id: kumkale-mosque, name: Mosque of Kumkale, osm: w408623612, turn: 160, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 8, wall: plaster, roof: lead},
+   phases: [[1955, now, whole]], built: "20th century",
+   text: "The new village of Kumkale was settled from 1928, away from the shore where the old one lay until 1915. The year of the mosque is an estimate.", wiki: "tr:Kumkale,_Çanakkale"}
