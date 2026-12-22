@@ -14,18 +14,19 @@ waters:
     - {name: Khlong Mae Ramphan, from: 1100, osm: [w284969495, w292175609, w1348220123, w128775232, w128775708, w128777102, w128777450, w128779157, w1348220097, w1348220142, w393592212, w327351634]}
     - {name: Khlong Sao Ho, from: 1292, osm: [w392854820]}
     - {name: Moats of Wat Phra Phai Luang, from: 1190, osm: [w242167808, w242167811, w242171834, w242171835, w392862138, w392862139, w392862140, w392862141, w392862142, w392862143, w392862144]}
+    # Years close together are drawn as one, since each change of the water is a file of its own.
     # The three moats of the walled city. The two outer ones are thought to be later; the year is a guess.
     - {name: Inner moat, from: 1250, osm: [w393193321, w1348438688, w1348438690, w1348202652, w393193323, w1348438697, w1348202671, w1348202658]}
-    - {name: Outer moats, from: 1330, osm: [w356218838, w393192662, w1348202654, w1348438683, w1348202653, w1348202655, w1348202656, w1348202659, w1348202660, w1348202665, w1348202668]}
+    - {name: Outer moats, from: 1345, osm: [w356218838, w393192662, w1348202654, w1348438683, w1348202653, w1348202655, w1348202656, w1348202659, w1348202660, w1348202665, w1348202668]}
     - {name: The four great ponds, from: 1250, osm: [r571815, r571816, r571839, r571840, w56092380, w56092383, w56092384]}
     - name: Ponds of the old city
-      from: 1300
+      from: 1292
       osm: [w56092385, w242167805, w242167807, w242167809, w242167810, w242167812, w242167814, w242167815, w242167816, w242169238, w242169346, w242169350, w242169354, w242169357,
             w242171932, w242171933, w243740397, w246968148, w392857802, w392857804, w772904383, w1347921516]
     - {name: Moat of Wat Mahathat, from: 1345, osm: [w242169153, w242169154, w242169155]}
     - {name: Moat of Noen Prasat, from: 1292, osm: [w242169239, w242169240]}
     - {name: Moats of the temples in the east, from: 1384, osm: [w1348652737, w1348652743, w1348652746, w1348652747]}
-    - {name: Moats of the temples in the south, from: 1400, osm: [w1348652761, r18504361, r18504362, r18504363, r18504364, w464918309, w464918310, w464918311, w464918312, w464918313, w1348202635, w1348202647, w1348202650]}
+    - {name: Moats of the temples in the south, from: 1384, osm: [w1348652761, r18504361, r18504362, r18504363, r18504364, w464918309, w464918310, w464918311, w464918312, w464918313, w1348202635, w1348202647, w1348202650]}
     # The old bank was too low to hold a lake (see the dam in landmarks.yaml). The Irrigation Department built today's; the year is a guess.
     - {name: Saritphong reservoir, from: 1975, osm: [w56048972]}
     - {name: Reservoir in the hills, from: 1975, osm: [w56092375]}
@@ -106,12 +107,12 @@ towns:
   - name: Thani on the east bank
     styles: [[1700, stilt], [1920, wooden]]
     lot: 280
-    levels: [[1790, 0], [1794, 0.08], [1850, 0.14], [1900, 0.2], [1938, 0.28], [1965, 0.34], [1985, 0.15], [2000, 0]]
+    levels: [[1790, 0], [1794, 0.12], [1850, 0.16], [1900, 0.2], [1938, 0.28], [1965, 0.34], [1985, 0.15], [2000, 0]]
     area: [[17.0172, 99.8182], [17.0172, 99.8232], [17.0100, 99.8252], [17.0042, 99.8242], [17.0048, 99.8196], [17.0092, 99.8186], [17.0130, 99.8184]]
   - name: Thani on the west bank
     styles: [[1700, stilt], [1920, wooden]]
     lot: 280
-    levels: [[1790, 0], [1794, 0.04], [1850, 0.1], [1900, 0.15], [1938, 0.2], [1965, 0.28], [1985, 0.12], [2000, 0]]
+    levels: [[1790, 0], [1794, 0.08], [1850, 0.12], [1900, 0.15], [1938, 0.2], [1965, 0.28], [1985, 0.12], [2000, 0]]
     area: [[17.0150, 99.8128], [17.0150, 99.8166], [17.0098, 99.8170], [17.0052, 99.8178], [17.0044, 99.8138]]
 
 # Houses on posts along the water, outside the towns (bangkok/fabric.py), within `reach` metres of the rivers of OpenStreetMap with these ids.
@@ -147,7 +148,7 @@ parks:
 
 # Trees through time (sukhothai/trees.py): `spread` is the square metres for each.
 groves:
-  - {name: Mango grove of the forest monks, kind: round, from: 1292, to: 1620, spread: 170, area: [[17.0190, 99.6838], [17.0190, 99.6905], [17.0140, 99.6905], [17.0140, 99.6838]]}
+  - {name: Mango grove of the forest monks, kind: round, from: 1292, to: 1620, spread: 230, area: [[17.0187, 99.6846], [17.0192, 99.6868], [17.0184, 99.6893], [17.0165, 99.6902], [17.0147, 99.6893], [17.0141, 99.6869], [17.0150, 99.6843], [17.0170, 99.6836]]}
   - {name: Sugar palms by the palace, kind: palm, from: 1292, to: 1500, spread: 120, area: [[17.0184, 99.7046], [17.0184, 99.7056], [17.0176, 99.7056], [17.0176, 99.7046]]}
 # Where bush and trees grew over the empty city, until the ruins were cleared.
 regrowth:
@@ -161,7 +162,7 @@ walls:
   # The banks of earth follow their remains. Their heights and widths are guesses, and so is when each was raised.
   - {name: Inner rampart, from: 1250, to: 1584, width: 15, height: 5.5, surface: bank, osm: &inner [w56048979, w56048973, w1348438687, w1348438686, w1348438700]}
   - {name: Inner rampart, from: 1584, to: now, width: 15, height: 3.2, surface: bank, osm: *inner}
-  - {name: Outer rampart, from: 1330, to: 1584, width: 11, height: 4.2, surface: bank, osm: &outer [w1348438693, w1348438695, w56048975, w56048977, w56048974, w1348438701],
+  - {name: Outer rampart, from: 1345, to: 1584, width: 11, height: 4.2, surface: bank, osm: &outer [w1348438693, w1348438695, w56048975, w56048977, w56048974, w1348438701],
      # The north-eastern corner, which is gone. This line is a guess.
      parts: [[[17.02568, 99.71178], [17.02540, 99.71295], [17.01980, 99.71300], [17.01900, 99.71300]]]}
   - {name: Outer rampart, from: 1584, to: now, width: 11, height: 2.4, surface: bank, osm: *outer}

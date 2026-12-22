@@ -1,6 +1,6 @@
 # Sukhothai
 
-The first great kingdom of the Thais, its ruins, and the new town on the Yom 12 km east: `uv run atlas derive sukhothai` (@@TIME@@), after fetching `openstreetmap-thailand-2026`, `overture-sukhothai-2026`, `copernicus-dem-glo-30`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`. The middle lies between both towns, and the finer ground around the old one.
+The first great kingdom of the Thais, its ruins, and the new town on the Yom 12 km east: `uv run atlas derive sukhothai` (about 4 minutes), after fetching `openstreetmap-thailand-2026`, `overture-sukhothai-2026`, `copernicus-dem-glo-30`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`. The middle lies between both towns, and the finer ground around the old one.
 
 The heart of this city is its temples. They come in three kinds:
 

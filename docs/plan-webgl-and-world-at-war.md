@@ -1433,7 +1433,8 @@ The first great kingdom of the Thais, from a plain at the edge of the Khmer worl
 - **What is debated, and said so in the texts:** the age of the inscription, whether 1238 was a rising against the Khmers, how far Ram Khamhaeng's power reached, who built Wat Si Chum, and whether the bank of Saritphong held a lake.
 - **What is estimated:** the year of more than half of the temples, when each fell to ruin, all roofs, the whole city of wood with its lanes, the villages, fields and woods of every age, when the ramparts were raised, the growth of the new town before 1975 and the year of today's dam. No figure for the old city's people has a source, so none is given.
 - **Known flaws:** the Yom and its canals have today's course at every date.
-@@SPEED@@
+- **Speed** on an M1 MacBook with 8 GB while the map turns over the old city, in a large sharp window and with other work running: 29 frames a second in 1400 (33 ms and 2.4 million triangles), 27 in 1801 and 27 today (35 ms, 2.3 million), and 49 in a window of a phone's size. It has not been measured on a real phone.
+- **Size:** 5.5 MB on disk for all dates. Deriving takes about 4 minutes.
 
 ## Not decided here
 

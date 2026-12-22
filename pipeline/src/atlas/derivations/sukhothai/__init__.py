@@ -38,6 +38,8 @@ TURNS = (1584, 1793)
 TOWN, CROWD, CROWDED, APART = 1900, 300, 25, 1100
 # Metres from a village to the edge of its fields, and the height in metres below which the plain is farmed.
 REACH, PLAIN = 1_700.0, 78.0
+# When the fields of the villages had grown together, which is a guess.
+ALL_FARMED = 1950
 # No road between the towns was paved before this year, which is a guess.
 PAVED = 1950
 NAMES = [{"name": "Sukhodaya", "until": 1238}]
@@ -83,7 +85,8 @@ def _sukhothai(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     inland, green, fields = city.land(features)
     water = canals.waters(features, geography, inland)
     every_water = shapely.union_all([water.today, *(shape for _, shape in water.ages)])
-    heights = waters.relief(terrain.bare(ground.heights(terrain.rasters(data_dir, copernicus_dem.SOURCE_ID)), shapely.Polygon()), every_water)
+    dry = terrain.bare(ground.heights(terrain.rasters(data_dir, copernicus_dem.SOURCE_ID)), shapely.Polygon())
+    heights = waters.relief(dry, every_water)
 
     *_, floors = landmarks.landmarks(entries, features, heights)
     heights = ground.levelled(heights, floors)
@@ -111,10 +114,12 @@ def _sukhothai(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     houses = [*standing, *before, *temples]
     palaces = [(place.area(t["area"]), 1284, 1470) for t in geography["towns"] if t["name"] == "Royal palace"]
     ground.write_cover(folder / "cover.webp", houses, palaces, later=LATER, old_years=OLD_YEARS)
-    level = plain(heights, every_water, PLAIN)
-    farmed = shapely.union_all([shape for shape, _, end, _ in city_fields.spans(geography, [level], REACH) if end >= place.NOW])
-    ground.write_land(folder / "land.webp", [water.today], [s for s, _ in green], [*fields, *place.polygons(farmed.difference(shapely.union_all([s for s, _ in green])))])
-    tilled = city_fields.write(folder, geography, [level], reach=REACH)
+    # Where a pond or a lake was dug later there were fields before, and the map draws water over them. The grounds of the great temples are never fields. By the middle of the 20th century the fields of the villages meet all over the plain.
+    level = plain(dry, shapely.Polygon(), PLAIN).difference(grounds)
+    farming = {**geography, "villages": [*geography["villages"], {"name": "All the plain", "at": [place.here().lat, place.here().lon], "levels": [[ALL_FARMED, 1]], "fields": 4 * place.HALF}]}
+    farmed = shapely.union_all([shape for shape, _, end, _ in city_fields.spans(farming, [level], REACH) if end >= place.NOW])
+    ground.write_land(folder / "land.webp", [water.today], [s for s, _ in green], [*fields, *place.polygons(farmed.difference(shapely.union_all([water.today, *(s for s, _ in green)])))])
+    tilled = city_fields.write(folder, farming, [level], reach=REACH)
 
     middles, starts = np.array([b.shape.centroid.coords[0] for b in standing]), np.array([b.start for b in standing])
     old_town = shapely.prepared.prep(place.area(geography["old"]))

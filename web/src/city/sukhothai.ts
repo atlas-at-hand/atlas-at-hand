@@ -284,7 +284,8 @@ export function mondop(out: Solids, { width, depth, height, wall, buddha, postur
   }
   if (four) {
     // A solid block, with a tall image in a frame of brick on each side.
-    out.box(0, 0, width * 0.62, depth * 0.62, 0.7, 0.7 + wall, skin);
+    // Its plaster has fallen off a ruin, so that the images stand out from the brick.
+    out.box(0, 0, width * 0.62, depth * 0.62, 0.7, 0.7 + wall, look === 'whole' ? skin : SKINS.brick);
     SIDES.forEach(([ax, ay], i) => {
       const [x, y] = [ax * width * 0.34, ay * depth * 0.34];
       if (i === 2) {
