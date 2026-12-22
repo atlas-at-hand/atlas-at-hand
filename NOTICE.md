@@ -639,6 +639,14 @@ today's houses from GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission,
 Joint Research Centre, CC BY 4.0), all changed. The texts, landmarks and outlines
 in `content/bukhara/` are the atlas's own.
 
+The houses, streets, waters, fields and trees of Persepolis (`persepolis/` in a
+release) are derived from OpenStreetMap, under the Open Database License, and so
+are these. The heights of the ground come from the same Copernicus WorldDEM-30
+as at Constantinople, with the same terms, and the density, heights and years of
+many of today's houses from GHS-BUILT-S and GHS-BUILT-H R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), all changed. The texts, landmarks
+and outlines in `content/persepolis/` are the atlas's own.
+
 The houses, streets, waters, fields and trees of Huế (`hue/` in a release) are
 derived from OpenStreetMap and from the buildings of the Overture Maps
 Foundation, which joins data of OpenStreetMap, Google Open Buildings and
@@ -671,6 +679,79 @@ the years and heights of houses built after 1975 from GHS-BUILT-S and
 GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY 4.0),
 changed. The texts, landmarks and outlines in `content/babylon/` are the
 atlas's own, under CC BY-SA 4.0.
+
+The houses, streets, streams, fields and trees of Troy (`troy/` in a release)
+are derived from OpenStreetMap and from the buildings of the Overture Maps
+Foundation, which joins data of OpenStreetMap and Microsoft. Overture offers
+them under the Open Database License, and so are these. The walls and buildings
+of the citadel follow the plan "Plan Troy-Hisarlik-en.svg" by Bibi Saint-Pol on
+Wikimedia Commons, in the public domain. The years of many of today's houses
+come from GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint
+Research Centre, CC BY 4.0), changed, and the heights of the ground from the
+same Copernicus WorldDEM-30 as at Constantinople, with the same terms. The
+texts, landmarks, shores and outlines in `content/troy/` are the atlas's own.
+
+The houses, streets, waters, fields and trees of Havana (`havana/` in a release)
+are derived from OpenStreetMap, under the Open Database License, and so are
+these. The heights and years of many of today's houses come from GHS-BUILT-H and
+GHS-BUILT-S R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed, and the heights of the ground from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms. The texts, landmarks and outlines in
+`content/havana/` are the atlas's own.
+
+The houses, streets, cliffs and trees of Petra (`petra/` in a release) are
+derived from OpenStreetMap and from the buildings of the Overture Maps
+Foundation (release 2026-12-16.0), which joins those of OpenStreetMap and
+Microsoft. Overture offers them under the Open Database License, and so are
+these. The years of many of today's houses and their heights come from
+GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint Research Centre,
+CC BY 4.0), changed, and the heights of the ground from the same Copernicus
+WorldDEM-30 as at Constantinople, with the same terms, changed: cliffs are made
+steeper and gorges cut. The texts, landmarks and outlines in `content/petra/`
+are the atlas's own.
+
+The houses, streets, waters, fields and trees of Mohenjo-daro (`mohenjo_daro/`
+in a release) are derived from OpenStreetMap and from the buildings of the
+Overture Maps Foundation, which joins data of OpenStreetMap, Google Open
+Buildings and Microsoft. Overture offers them under the Open Database License,
+and so are these. The years of many of today's houses come from GHS-BUILT-S
+R2023A (European Commission, Joint Research Centre, CC BY 4.0), changed, and the
+heights of the ground from the same Copernicus WorldDEM-30 as at Constantinople,
+with the same terms. The texts, landmarks and outlines in
+`content/mohenjo_daro/` are the atlas's own.
+
+The houses, streets, waters, fields and trees of Teotihuacan (`teotihuacan/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap, Google Open Buildings and
+Microsoft. Overture offers them under the Open Database License, and so are
+these. The heights and years of many of today's houses come from GHS-BUILT-H and
+GHS-BUILT-S R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed, and the heights of the ground from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms. How far the ancient city reached is read by
+eye from figure 1 of N. Sugiyama, S. Sugiyama, T. Catignani, A. Z. Chase and
+J. C. Fernandez-Diaz, "Humans as geomorphic agents: Lidar detection of the past,
+present and future of the Teotihuacan Valley, Mexico", PLOS ONE 16(9), 2021,
+e0257550, CC BY 4.0, changed. The texts, landmarks and outlines in
+`content/teotihuacan/` are the atlas's own.
+
+The houses, streets, waters and trees of Varanasi (`varanasi/` in a release) are
+derived from OpenStreetMap and from the buildings of the Overture Maps
+Foundation, which joins data of OpenStreetMap, Google Open Buildings and
+Microsoft. Overture offers them under the Open Database License, and so are
+these. The heights and years of many of today's houses come from GHS-BUILT-H and
+GHS-BUILT-S R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed, and the heights of the ground from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms. The texts, landmarks and outlines in
+`content/varanasi/` are the atlas's own.
+
+The ruins' places, paths, waters and forest of Tikal (`tikal/` in a release) are
+derived from OpenStreetMap, and its houses of today from Overture Maps (with data
+from OpenStreetMap, Google Open Buildings, CC BY 4.0, and Microsoft ML Buildings),
+and are offered under the Open Database License as well. The years of today's
+houses come from GHS-BUILT-S R2023A (European Commission, Joint Research Centre,
+CC BY 4.0), changed, and the heights of the ground from the same Copernicus
+WorldDEM-30 as at Constantinople, with the same terms. The texts, landmarks and
+outlines in `content/tikal/` are the atlas's own.
 
 The houses, streets, ruins, shores and trees of Pompeii and the towns under
 Vesuvius (`pompeii/` in a release) are derived from OpenStreetMap, under the Open

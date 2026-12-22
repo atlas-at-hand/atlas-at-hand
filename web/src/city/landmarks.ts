@@ -8,11 +8,16 @@ import { halletoren, kerk, kraan, raadhuis, staakmolen, stadspoort } from './bru
 import { ark, chorminor, darvoza, kalon, samanid, toqi } from './bukhara';
 import { arg, manar } from './herat';
 import { babylonian } from './babylon';
+import { apadana, crag, cruciform, kaba, relief, takht, tentcity } from './persepolis';
 import { domus } from './pompeii';
 import { bowstring, urns } from './hue';
 import { chinthe, kaunghmu, meru, pahto, pyatthat, stelae, teak, turrets } from './mandalay';
+import { horse, megaron, ramp, trench } from './troy';
+import { colonnades, nabtemple, rockcut } from './petra';
+import { chaukhandi, dhamek, ghat, lat, mahal, nagara, trussed } from './varanasi';
 import { battistero, comune, fiore, giotto, ottagono, PIETRAFORTE, shopbridge, toscana } from './florence';
 import { khmer } from './angkor';
+import { balloons, compound, talud } from './teotihuacan';
 import { niche, tianshu } from './luoyang';
 import { chedi, pom, prang, prasat, swing, ubosot, wings } from './bangkok';
 import { dagoba, dian, egg, gatehouse, loop, nest, pagoda, roundhall, stele, tvtower } from './beijing';
@@ -49,7 +54,9 @@ import { cantilever } from './neworleans';
 import { barn, kata, klockstapel, longhouse } from './umea';
 import { degah, shikhara, stupa } from './kathmandu';
 import { sahel } from './timbuktu';
+import { estelas, peten, platform, twins, vaulted } from './tikal';
 import { hittite } from './hattusa';
+import { harappan, khuhi, thul } from './mohenjo';
 import { octagon, portico, sheds, shrine } from './portico';
 import { ragged } from './ruins';
 import { cavea, stade } from './seats';
@@ -77,7 +84,7 @@ const WALLS: Record<string, Surface> = {
 const TRODDEN: Surface = { material: MATERIAL.plain, colour: [176, 158, 128] };
 
 /** Kinds whose towers, path or trace are in metres east and north of the place (placed() in landmarks.py), whatever its turn. */
-const UNTURNED = new Set<Shape['kind']>(['fort', 'bazaar', 'bastions', 'ark', 'arg', 'manar', 'turrets', 'teak']);
+const UNTURNED = new Set<Shape['kind']>(['fort', 'bazaar', 'bastions', 'ark', 'arg', 'manar', 'turrets', 'teak', 'takht', 'crag']);
 
 /** Add everything a landmark was, each phase with its years. */
 export function addLandmark(out: Solids, landmark: Pick<Landmark, 'at' | 'turn' | 'shape' | 'phases' | 'outline'>): void {
@@ -309,6 +316,38 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'pahto': return pahto(out, shape, look);
     case 'chinthe': return chinthe(out, shape, look);
     case 'babylonian': return babylonian(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'apadana': return apadana(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'takht': return takht(out, shape, look);
+    case 'crag': return crag(out, shape);
+    case 'cruciform': return cruciform(out, shape, look);
+    case 'relief': return relief(out, shape);
+    case 'kaba': return kaba(out, shape, look);
+    case 'tentcity': return tentcity(out, shape, look);
+    case 'megaron': return megaron(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'ramp': return ramp(out, shape);
+    case 'trench': return trench(out, shape);
+    case 'horse': return horse(out, shape);
+    case 'rockcut': return rockcut(out, shape, look);
+    case 'nabtemple': return nabtemple(out, shape, look);
+    case 'colonnades': return colonnades(out, shape, look);
+    case 'harappan': return harappan(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'khuhi': return khuhi(out, shape);
+    case 'thul': return thul(out, shape, look);
+    case 'talud': return talud(out, shape, look);
+    case 'compound': return compound(out, shape, look);
+    case 'balloons': return balloons(out, shape);
+    case 'ghat': return ghat(out, shape);
+    case 'mahal': return mahal(out, shape, look);
+    case 'nagara': return nagara(out, shape, look);
+    case 'dhamek': return dhamek(out, shape, look);
+    case 'chaukhandi': return chaukhandi(out, shape, look);
+    case 'lat': return lat(out, shape, look);
+    case 'trussed': return trussed(out, shape);
+    case 'peten': return peten(out, shape, look);
+    case 'vaulted': return vaulted(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'twins': return twins(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'estelas': return estelas(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'platform': return platform(out, shape, look);
     case 'domus': return domus(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'outline': return outline(out, shape, look, landmark);
   }
@@ -931,11 +970,11 @@ function outline(out: Solids, shape: Of<'outline'>, look: Look, { at, outline: r
   const face = {
     brick: patterned(S.brick, MATERIAL.windows, 4, 5), plaster: patterned(S.plaster, MATERIAL.windows, 4.2, shape.storey ?? 5.5), travertine: patterned(S.travertine, MATERIAL.windows, 4.5, shape.storey ?? 6),
     marble: patterned(MARBLE, MATERIAL.windows, 5, 7), glass: patterned(S.glass, MATERIAL.glass, 3, 3.6), concrete: patterned(S.concrete, MATERIAL.flats, 4, 3.4),
-    tezontle: patterned(TEZONTLE, MATERIAL.windows, 4.2, shape.storey ?? 5.5), pietraforte: patterned(PIETRAFORTE, MATERIAL.windows, 4.6, shape.storey ?? 6.5), ruin: S.brick, lead: S.lead,
+    tezontle: patterned(TEZONTLE, MATERIAL.windows, 4.2, shape.storey ?? 5.5), pietraforte: patterned(PIETRAFORTE, MATERIAL.windows, 4.6, shape.storey ?? 6.5), rose: { material: MATERIAL.blocks, colour: [198, 158, 124] } satisfies Surface, ruin: S.brick, lead: S.lead,
   }[look === 'ruin' ? 'ruin' : shape.wall ?? 'plaster'];
   const height = look === 'ruin' ? shape.height * 0.4 : shape.height;
   const pitched = typeof shape.roof === 'object' ? shape.roof : undefined;
-  const roof = look === 'ruin' ? S.brick : pitched ? roofSurface(pitched, S.tiles) : { tiles: S.tiles, flat: S.concrete, lead: S.lead, paving: S.paving, grass: S.grass }[typeof shape.roof === 'object' ? 'tiles' : shape.roof ?? 'tiles'];
+  const roof = look === 'ruin' ? S.brick : pitched ? roofSurface(pitched, S.tiles) : { tiles: S.tiles, flat: S.concrete, lead: S.lead, paving: S.paving, grass: S.grass, earth: TRODDEN }[typeof shape.roof === 'object' ? 'tiles' : shape.roof ?? 'tiles'];
   for (const [outer, ...holes] of rings) {
     if (!outer) continue;
     if (look === 'ruin') {

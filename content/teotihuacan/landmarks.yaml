@@ -1,0 +1,710 @@
+# The landmarks of Teotihuacan, with the recipe each one is drawn from (web/src/city/landmarks.ts knows the shapes).
+# at: its place. turn: the compass direction its front faces; the ancient city turns 15.5 degrees east of north. Three shapes are new
+# here (web/src/city/teotihuacan.ts): `talud`, a platform in steps, with a `tablero` or plain; `compound`, a walled block of rooms around
+# `patios`; and `balloons`. phases: [from, until, look, and a shape of its own if it changed]. `ruin` is bare stone and `grass` a mound.
+# rank: 1 shows its name first. evidence: standing, excavated (its plan is known from remains) or inferred (place or plan is debated).
+# Places of platforms and compounds are those of today's map. Widths are published or the map's. Heights are published where the text
+# gives them, and guesses otherwise. All dates before 1400 can be off by 50 to 100 years.
+
+# The pyramids
+- {id: sun, name: Pyramid of the Sun, at: [19.69238, -98.84362], turn: 285.5, rank: 1, evidence: standing,
+   shape: {kind: talud, width: 223, depth: 223, height: 63, tiers: 5, top: [46, 46], stair: 30, front: [70, 38, 16], shrine: 10, colour: red},
+   phases: [[100, 225, whole, {kind: talud, width: 223, depth: 223, height: 63, tiers: 5, top: [46, 46], stair: 30, shrine: 10, colour: red}], [225, 550, whole], [550, 900, ruin], [900, 1908, grass], [1908, now, ruin]],
+   built: "about 100 to 200 CE",
+   text: "The largest building of the city, about 225 metres wide and 65 metres high today. Most of it was built in one go, some say by 100 CE and others by 200, over a tunnel that ends under its middle. The Aztecs gave it its name. Leopoldo Batres cleared and rebuilt it from 1905 on. The temple on top is lost, and its shape is a guess.", wiki: "Pyramid of the Sun"}
+- {id: moon, name: Pyramid of the Moon, at: [19.69961, -98.84395], turn: 195.5, rank: 1, evidence: standing,
+   shape: {kind: talud, width: 147, depth: 130, height: 43, tiers: 4, top: [34, 30], stair: 22, front: [62, 30, 16], shrine: 8, colour: white},
+   phases: [[250, 300, whole, {kind: talud, width: 89, depth: 89, height: 20, tiers: 3, top: [30, 30], stair: 14, shrine: 6, colour: white}], [300, 350, whole, {kind: talud, width: 104, depth: 104, height: 28, tiers: 4, top: [30, 30], stair: 16, front: [50, 22, 12], shrine: 7, colour: white, tablero: false}], [350, 400, whole, {kind: talud, width: 144, depth: 118, height: 36, tiers: 4, top: [34, 30], stair: 20, front: [58, 26, 14], shrine: 8, colour: white}], [400, 550, whole], [550, 900, ruin], [900, 1910, grass], [1910, 1962, grass], [1962, now, ruin]],
+   built: "about 250 to 400 CE over older temples",
+   text: "It closes the avenue in the north, before the hill of Cerro Gordo. Digging since 1998 found seven buildings one inside the other. People, pumas, eagles and wolves were buried with some of them. The last is 43 metres high. The heights of the older ones are guesses.", wiki: "Pyramid of the Moon"}
+- {id: moon-first, name: First temple of the Moon, at: [19.69927, -98.84405], turn: 195.5, rank: 3, evidence: excavated,
+   shape: {kind: talud, width: 29, depth: 29, height: 9, tiers: 3, shrine: 4, colour: white},
+   phases: [[100, 150, whole, {kind: talud, width: 24, depth: 24, height: 7, tiers: 3, shrine: 4, colour: white}], [150, 250, whole]],
+   built: "about 100 CE",
+   text: "The oldest building inside the Pyramid of the Moon, a platform 23.5 metres wide, and perhaps the first great one of the city. It was cased in slightly larger ones twice before the pyramid grew to 89 metres.", wiki: "Pyramid of the Moon"}
+- {id: feathered-serpent, name: Temple of the Feathered Serpent, at: [19.68190, -98.84617], turn: 285.5, rank: 1, evidence: standing,
+   shape: {kind: talud, width: 65, depth: 65, height: 19, tiers: 6, tablero: true, stair: 13, shrine: 7, colour: red, heads: all},
+   phases: [[200, 300, whole], [300, 550, whole, {kind: talud, width: 65, depth: 65, height: 19, tiers: 6, tablero: true, stair: 13, colour: red, heads: all}], [550, 900, ruin], [900, 1920, grass], [1920, now, ruin, {kind: talud, width: 65, depth: 65, height: 19, tiers: 6, tablero: true, stair: 13, shrine: 7, colour: red, heads: front}]],
+   built: "about 200 CE",
+   text: "Six steps with the heads of feathered serpents and of a second being whose meaning is debated. More than 200 people were sacrificed and buried under it. About 300 CE the temple was desecrated, and a platform was later built over its front, which kept the carvings until Manuel Gamio's dig found them.", wiki: "Temple of the Feathered Serpent, Teotihuacan"}
+- {id: adosada, name: Platform before the Feathered Serpent, at: [19.68204, -98.84667], turn: 285.5, rank: 3, evidence: standing,
+   shape: {kind: talud, width: 50, depth: 32, height: 13, tiers: 3, tablero: true, stair: 14, colour: red},
+   phases: [[350, 550, whole], [550, 900, ruin], [900, 1920, grass], [1920, now, ruin]],
+   built: "4th century, or later",
+   text: "A stepped platform built against the front of the older pyramid, hiding its serpents. The English and Spanish articles differ by two centuries about its date.", wiki: "es:Pirámide de la Serpiente Emplumada"}
+
+# The Ciudadela
+- {id: ciudadela, name: Ciudadela, at: [19.68248, -98.84838], turn: 285.5, rank: 1, evidence: standing,
+   shape: {kind: talud, width: 395, depth: 36, height: 4, tablero: false, top: [388, 28], stair: 30, colour: white},
+   phases: [[200, 550, whole], [550, 900, ruin], [900, 1920, grass], [1920, now, ruin]],
+   built: "about 150 to 250 CE",
+   text: "The Ciudadela is a sunken square of about 400 metres inside a broad platform. As many as 100,000 people could stand in it. The Spaniards took it for a fortress and gave it its name. This side opens to the avenue.", wiki: "Teotihuacan"}
+- {id: ciudadela-north, name: North platform of the Ciudadela, at: [19.68346, -98.84634], turn: 195.5, rank: 3, evidence: standing,
+   shape: {kind: talud, width: 387, depth: 76, height: 6, tablero: false, top: [379, 68], stair: 20, colour: white},
+   phases: [[200, 550, whole], [550, 900, ruin], [900, 1920, grass], [1920, now, ruin]],
+   built: "about 150 to 250 CE",
+   text: "The Ciudadela is a sunken square of about 400 metres inside a broad platform. Four small temple platforms stand on it.", wiki: "Teotihuacan"}
+- {id: ciudadela-south, name: South platform of the Ciudadela, at: [19.68064, -98.84717], turn: 15.5, rank: 3, evidence: standing,
+   shape: {kind: talud, width: 387, depth: 78, height: 6, tablero: false, top: [379, 70], stair: 20, colour: white},
+   phases: [[200, 550, whole], [550, 900, ruin], [900, 1920, grass], [1920, now, ruin]],
+   built: "about 150 to 250 CE",
+   text: "The Ciudadela is a sunken square of about 400 metres inside a broad platform. Four small temple platforms stand on it.", wiki: "Teotihuacan"}
+- {id: ciudadela-east, name: East platform of the Ciudadela, at: [19.68168, -98.84531], turn: 285.5, rank: 3, evidence: standing,
+   shape: {kind: talud, width: 250, depth: 74, height: 6, tablero: false, top: [242, 66], stair: 20, colour: white},
+   phases: [[200, 550, whole], [550, 900, ruin], [900, 1920, grass], [1920, now, ruin]],
+   built: "about 150 to 250 CE",
+   text: "The Ciudadela is a sunken square of about 400 metres inside a broad platform. Three small temple platforms stand on it, behind the great temple.", wiki: "Teotihuacan"}
+- {id: ciudadela-north-1, name: First temple on the north side of the Ciudadela, at: [19.68385, -98.84747], turn: 195.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 23, depth: 22, height: 11, tiers: 2, tablero: true, shrine: 4, colour: red},
+   phases: [[200, 550, whole], [550, 900, ruin], [900, 1920, grass], [1920, now, ruin]],
+   built: "about 200 CE",
+   text: "One of the small platforms that stand in rows on the four sides of the Ciudadela. The temple drawn on it is a guess.", wiki: "Teotihuacan"}
+- {id: ciudadela-north-2, name: Second temple on the north side of the Ciudadela, at: [19.68372, -98.84698], turn: 195.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 23, depth: 22, height: 11, tiers: 2, tablero: true, shrine: 4, colour: red},
+   phases: [[200, 550, whole], [550, 900, ruin], [900, 1920, grass], [1920, now, ruin]],
+   built: "about 200 CE",
+   text: "One of the small platforms that stand in rows on the four sides of the Ciudadela. The temple drawn on it is a guess.", wiki: "Teotihuacan"}
+- {id: ciudadela-north-3, name: Third temple on the north side of the Ciudadela, at: [19.68360, -98.84651], turn: 195.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 23, depth: 22, height: 11, tiers: 2, tablero: true, shrine: 4, colour: red},
+   phases: [[200, 550, whole], [550, 900, ruin], [900, 1920, grass], [1920, now, ruin]],
+   built: "about 200 CE",
+   text: "One of the small platforms that stand in rows on the four sides of the Ciudadela. The temple drawn on it is a guess.", wiki: "Teotihuacan"}
+- {id: ciudadela-north-4, name: Fourth temple on the north side of the Ciudadela, at: [19.68348, -98.84607], turn: 195.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 23, depth: 22, height: 11, tiers: 2, tablero: true, shrine: 4, colour: red},
+   phases: [[200, 550, whole], [550, 900, ruin], [900, 1920, grass], [1920, now, ruin]],
+   built: "about 200 CE",
+   text: "One of the small platforms that stand in rows on the four sides of the Ciudadela. The temple drawn on it is a guess.", wiki: "Teotihuacan"}
+- {id: ciudadela-west-1, name: First temple on the west side of the Ciudadela, at: [19.68326, -98.84820], turn: 105.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 23, depth: 22, height: 9, tiers: 2, tablero: true, shrine: 4, colour: red},
+   phases: [[200, 550, whole], [550, 900, ruin], [900, 1920, grass], [1920, now, ruin]],
+   built: "about 200 CE",
+   text: "One of the small platforms that stand in rows on the four sides of the Ciudadela. The temple drawn on it is a guess.", wiki: "Teotihuacan"}
+- {id: ciudadela-west-2, name: Second temple on the west side of the Ciudadela, at: [19.68278, -98.84834], turn: 105.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 23, depth: 22, height: 9, tiers: 2, tablero: true, shrine: 4, colour: red},
+   phases: [[200, 550, whole], [550, 900, ruin], [900, 1920, grass], [1920, now, ruin]],
+   built: "about 200 CE",
+   text: "One of the small platforms that stand in rows on the four sides of the Ciudadela. The temple drawn on it is a guess.", wiki: "Teotihuacan"}
+- {id: ciudadela-west-3, name: Third temple on the west side of the Ciudadela, at: [19.68228, -98.84849], turn: 105.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 23, depth: 22, height: 9, tiers: 2, tablero: true, shrine: 4, colour: red},
+   phases: [[200, 550, whole], [550, 900, ruin], [900, 1920, grass], [1920, now, ruin]],
+   built: "about 200 CE",
+   text: "One of the small platforms that stand in rows on the four sides of the Ciudadela. The temple drawn on it is a guess.", wiki: "Teotihuacan"}
+- {id: ciudadela-west-4, name: Fourth temple on the west side of the Ciudadela, at: [19.68178, -98.84863], turn: 105.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 23, depth: 22, height: 9, tiers: 2, tablero: true, shrine: 4, colour: red},
+   phases: [[200, 550, whole], [550, 900, ruin], [900, 1920, grass], [1920, now, ruin]],
+   built: "about 200 CE",
+   text: "One of the small platforms that stand in rows on the four sides of the Ciudadela. The temple drawn on it is a guess.", wiki: "Teotihuacan"}
+- {id: ciudadela-south-1, name: First temple on the south side of the Ciudadela, at: [19.68083, -98.84831], turn: 15.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 23, depth: 22, height: 11, tiers: 2, tablero: true, shrine: 4, colour: red},
+   phases: [[200, 550, whole], [550, 900, ruin], [900, 1920, grass], [1920, now, ruin]],
+   built: "about 200 CE",
+   text: "One of the small platforms that stand in rows on the four sides of the Ciudadela. The temple drawn on it is a guess.", wiki: "Teotihuacan"}
+- {id: ciudadela-south-2, name: Second temple on the south side of the Ciudadela, at: [19.68070, -98.84780], turn: 15.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 23, depth: 22, height: 11, tiers: 2, tablero: true, shrine: 4, colour: red},
+   phases: [[200, 550, whole], [550, 900, ruin], [900, 1920, grass], [1920, now, ruin]],
+   built: "about 200 CE",
+   text: "One of the small platforms that stand in rows on the four sides of the Ciudadela. The temple drawn on it is a guess.", wiki: "Teotihuacan"}
+- {id: ciudadela-south-3, name: Third temple on the south side of the Ciudadela, at: [19.68058, -98.84736], turn: 15.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 23, depth: 22, height: 11, tiers: 2, tablero: true, shrine: 4, colour: red},
+   phases: [[200, 550, whole], [550, 900, ruin], [900, 1920, grass], [1920, now, ruin]],
+   built: "about 200 CE",
+   text: "One of the small platforms that stand in rows on the four sides of the Ciudadela. The temple drawn on it is a guess.", wiki: "Teotihuacan"}
+- {id: ciudadela-south-4, name: Fourth temple on the south side of the Ciudadela, at: [19.68047, -98.84692], turn: 15.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 23, depth: 22, height: 11, tiers: 2, tablero: true, shrine: 4, colour: red},
+   phases: [[200, 550, whole], [550, 900, ruin], [900, 1920, grass], [1920, now, ruin]],
+   built: "about 200 CE",
+   text: "One of the small platforms that stand in rows on the four sides of the Ciudadela. The temple drawn on it is a guess.", wiki: "Teotihuacan"}
+- {id: ciudadela-east-1, name: First temple on the east side of the Ciudadela, at: [19.68205, -98.84504], turn: 285.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 23, depth: 22, height: 11, tiers: 2, tablero: true, shrine: 4, colour: red},
+   phases: [[200, 550, whole], [550, 900, ruin], [900, 1920, grass], [1920, now, ruin]],
+   built: "about 200 CE",
+   text: "One of the small platforms that stand in rows on the four sides of the Ciudadela. The temple drawn on it is a guess.", wiki: "Teotihuacan"}
+- {id: ciudadela-east-2, name: Second temple on the east side of the Ciudadela, at: [19.68162, -98.84517], turn: 285.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 23, depth: 22, height: 11, tiers: 2, tablero: true, shrine: 4, colour: red},
+   phases: [[200, 550, whole], [550, 900, ruin], [900, 1920, grass], [1920, now, ruin]],
+   built: "about 200 CE",
+   text: "One of the small platforms that stand in rows on the four sides of the Ciudadela. The temple drawn on it is a guess.", wiki: "Teotihuacan"}
+- {id: ciudadela-east-3, name: Third temple on the east side of the Ciudadela, at: [19.68120, -98.84529], turn: 285.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 23, depth: 22, height: 11, tiers: 2, tablero: true, shrine: 4, colour: red},
+   phases: [[200, 550, whole], [550, 900, ruin], [900, 1920, grass], [1920, now, ruin]],
+   built: "about 200 CE",
+   text: "One of the small platforms that stand in rows on the four sides of the Ciudadela. The temple drawn on it is a guess.", wiki: "Teotihuacan"}
+- {id: ciudadela-altar, name: Altar of the Ciudadela, at: [19.68224, -98.84746], turn: 285.5, rank: 3, evidence: standing,
+   shape: {kind: talud, width: 26, depth: 26, height: 3, tablero: true, stair: 8, sides: true, colour: red},
+   phases: [[200, 550, whole], [550, 900, ruin], [900, 1920, grass], [1920, now, ruin]],
+   built: "about 200 CE",
+   text: "A low platform with four stairs in the middle of the great square.", wiki: "Teotihuacan"}
+- {id: ciudadela-palace-1, name: North palace of the Ciudadela, at: [19.68250, -98.84580], turn: 285.5, rank: 3, evidence: excavated,
+   shape: {kind: compound, width: 66, depth: 66, height: 5, patios: [3, 3], paint: white},
+   phases: [[200, 550, whole], [550, 900, ruin], [900, 1920, grass], [1920, now, ruin]],
+   built: "about 200 to 250 CE",
+   text: "Dwellings of the upper class beside the great temple, with rooms around courts. Their size here is an estimate.", wiki: "Teotihuacan"}
+- {id: ciudadela-palace-2, name: South palace of the Ciudadela, at: [19.68120, -98.84619], turn: 285.5, rank: 3, evidence: excavated,
+   shape: {kind: compound, width: 66, depth: 66, height: 5, patios: [3, 3], paint: white},
+   phases: [[200, 550, whole], [550, 900, ruin], [900, 1920, grass], [1920, now, ruin]],
+   built: "about 200 to 250 CE",
+   text: "Dwellings of the upper class beside the great temple, with rooms around courts. Their size here is an estimate.", wiki: "Teotihuacan"}
+
+# The Plaza of the Moon
+- {id: quetzalpapalotl, name: Palace of Quetzalpapálotl, at: [19.69781, -98.84569], turn: 105.5, rank: 1, evidence: standing,
+   shape: {kind: compound, width: 86, depth: 68, height: 6.5, patios: [3, 2], paint: red},
+   phases: [[450, 550, whole], [550, 900, ruin], [900, 1962, grass], [1962, now, whole]],
+   built: "about 450 to 500 CE, rebuilt in the 1960s",
+   text: "A palace beside the Plaza of the Moon. The pillars of its court carry carved birds, or butterflies, or eagles on a bowl for hearts: scholars read them in different ways. It stands over buildings of about 250 to 300. Others date it to the 4th century. Jorge Acosta found it in 1962.", wiki: "es:Quetzalpapálotl"}
+- {id: water-goddess, name: Goddess of the water, at: [19.69889, -98.84459], turn: 195.5, rank: 4, evidence: excavated,
+   shape: {kind: statue, height: 3.2},
+   phases: [[300, 1890, whole]],
+   built: "between 1 and 650 CE",
+   text: "A figure of a goddess cut from one block of stone, 3.2 metres high and more than 16 tonnes in weight. It was found near the Pyramid of the Moon, and Batres had it taken to Mexico City in 1890. Where it first stood is not known.", wiki: "es:Monolito de Chalchiuhtlicue"}
+- {id: feathered-shells, name: Temple of the Feathered Shells, at: [19.69779, -98.84573], turn: 105.5, rank: 4, evidence: excavated,
+   shape: {kind: talud, width: 34, depth: 26, height: 6, tablero: true, shrine: 4, colour: white},
+   phases: [[250, 450, whole]],
+   built: "about 250 to 300 CE, or the 4th century",
+   text: "A temple with carved shells in feathers, and painted birds with water falling from their beaks. The palace of Quetzalpapálotl was built over it, and a tunnel leads to it today.", wiki: "es:Arte de Teotihuacán"}
+- {id: jaguars, name: Palace of the Jaguars, at: [19.69818, -98.84587], turn: 105.5, rank: 3, evidence: excavated,
+   shape: {kind: compound, width: 38, depth: 34, height: 5, patios: [1, 1], paint: red},
+   phases: [[450, 550, whole], [550, 900, ruin], [900, 1962, grass], [1962, now, ruin]],
+   built: "about 450 to 500 CE",
+   text: "Rooms around a court behind Quetzalpapálotl's palace, with murals of big cats in feathers that hold a conch shell and seem to blow it.", wiki: "es:Arte de Teotihuacán"}
+- {id: moon-altar, name: Altar of the Plaza of the Moon, at: [19.69802, -98.84439], turn: 195.5, rank: 3, evidence: standing,
+   shape: {kind: talud, width: 22, depth: 21, height: 3, tablero: true, stair: 6, sides: true, colour: red},
+   phases: [[300, 550, whole], [550, 900, ruin], [900, 1962, grass], [1962, now, ruin]],
+   built: "about 300 to 400 CE",
+   text: "A low square platform with a stair on each side in the middle of the plaza.", wiki: "es:Arte de Teotihuacán"}
+- {id: moon-altar-2, name: Building of the Altars, at: [19.69867, -98.84420], turn: 195.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 19, depth: 18, height: 3, tablero: true, stair: 5, colour: red},
+   phases: [[300, 550, whole], [550, 900, ruin], [900, 1962, grass], [1962, now, ruin]],
+   built: "about 300 to 400 CE",
+   text: "A small platform at the foot of the pyramid, between the plaza and its stair.", wiki: "es:Arte de Teotihuacán"}
+- {id: moon-plaza-1, name: North-western platform of the Plaza of the Moon, at: [19.69856, -98.84505], turn: 105.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 38, depth: 36, height: 10, tiers: 4, tablero: true, shrine: 4, colour: white},
+   phases: [[300, 550, whole], [550, 900, ruin], [900, 1962, grass], [1962, now, ruin]],
+   built: "about 300 to 400 CE",
+   text: "One of the temple platforms around the Plaza of the Moon, built in steps, with a temple on top that is lost. The temple drawn on it and its height are guesses.", wiki: "es:Arte de Teotihuacán"}
+- {id: moon-plaza-2, name: Western platform of the Plaza of the Moon, at: [19.69824, -98.84518], turn: 105.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 38, depth: 36, height: 10, tiers: 4, tablero: true, shrine: 4, colour: red},
+   phases: [[300, 550, whole], [550, 900, ruin], [900, 1962, grass], [1962, now, ruin]],
+   built: "about 300 to 400 CE",
+   text: "One of the temple platforms around the Plaza of the Moon, built in steps, with a temple on top that is lost. The temple drawn on it and its height are guesses.", wiki: "es:Arte de Teotihuacán"}
+- {id: moon-plaza-3, name: South-western platform of the Plaza of the Moon, at: [19.69791, -98.84524], turn: 105.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 38, depth: 36, height: 10, tiers: 4, tablero: true, shrine: 4, colour: white},
+   phases: [[300, 550, whole], [550, 900, ruin], [900, 1962, grass], [1962, now, ruin]],
+   built: "about 300 to 400 CE",
+   text: "One of the temple platforms around the Plaza of the Moon, built in steps, with a temple on top that is lost. The temple drawn on it and its height are guesses.", wiki: "es:Arte de Teotihuacán"}
+- {id: moon-plaza-4, name: North-eastern platform of the Plaza of the Moon, at: [19.69815, -98.84354], turn: 285.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 38, depth: 36, height: 10, tiers: 4, tablero: true, shrine: 4, colour: red},
+   phases: [[300, 550, whole], [550, 900, ruin], [900, 1962, grass], [1962, now, ruin]],
+   built: "about 300 to 400 CE",
+   text: "One of the temple platforms around the Plaza of the Moon, built in steps, with a temple on top that is lost. The temple drawn on it and its height are guesses.", wiki: "es:Arte de Teotihuacán"}
+- {id: moon-plaza-5, name: Eastern platform of the Plaza of the Moon, at: [19.69781, -98.84361], turn: 285.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 38, depth: 36, height: 10, tiers: 4, tablero: true, shrine: 4, colour: white},
+   phases: [[300, 550, whole], [550, 900, ruin], [900, 1962, grass], [1962, now, ruin]],
+   built: "about 300 to 400 CE",
+   text: "One of the temple platforms around the Plaza of the Moon, built in steps, with a temple on top that is lost. The temple drawn on it and its height are guesses.", wiki: "es:Arte de Teotihuacán"}
+- {id: moon-plaza-6, name: South-eastern platform of the Plaza of the Moon, at: [19.69746, -98.84377], turn: 285.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 38, depth: 36, height: 10, tiers: 4, tablero: true, shrine: 4, colour: red},
+   phases: [[300, 550, whole], [550, 900, ruin], [900, 1962, grass], [1962, now, ruin]],
+   built: "about 300 to 400 CE",
+   text: "One of the temple platforms around the Plaza of the Moon, built in steps, with a temple on top that is lost. The temple drawn on it and its height are guesses.", wiki: "es:Arte de Teotihuacán"}
+- {id: moon-plaza-7, name: Left inner platform of the Plaza of the Moon, at: [19.69877, -98.84462], turn: 195.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 30, depth: 26, height: 7, tiers: 3, tablero: true, shrine: 4, colour: white},
+   phases: [[300, 550, whole], [550, 900, ruin], [900, 1962, grass], [1962, now, ruin]],
+   built: "about 300 to 400 CE",
+   text: "One of the temple platforms around the Plaza of the Moon, built in steps, with a temple on top that is lost. The temple drawn on it and its height are guesses.", wiki: "es:Arte de Teotihuacán"}
+- {id: moon-plaza-8, name: Right inner platform of the Plaza of the Moon, at: [19.69856, -98.84380], turn: 195.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 30, depth: 26, height: 7, tiers: 3, tablero: true, shrine: 4, colour: red},
+   phases: [[300, 550, whole], [550, 900, ruin], [900, 1962, grass], [1962, now, ruin]],
+   built: "about 300 to 400 CE",
+   text: "One of the temple platforms around the Plaza of the Moon, built in steps, with a temple on top that is lost. The temple drawn on it and its height are guesses.", wiki: "es:Arte de Teotihuacán"}
+
+# Along the Avenue of the Dead
+- {id: sun-north, name: North platform of the Pyramid of the Sun, at: [19.69367, -98.84321], turn: 195.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 362, depth: 42, height: 5, tablero: false, top: [354, 34], stair: 12, colour: white},
+   phases: [[200, 550, whole], [550, 900, ruin], [900, 1908, grass], [1908, now, ruin]],
+   built: "about 200 CE, an estimate",
+   text: "A broad platform that closes the ground around the Pyramid of the Sun. Its height is a guess.", wiki: "Pyramid of the Sun"}
+- {id: sun-east, name: East platform of the Pyramid of the Sun, at: [19.69196, -98.84220], turn: 285.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 270, depth: 56, height: 5, tablero: false, top: [262, 48], stair: 12, colour: white},
+   phases: [[200, 550, whole], [550, 900, ruin], [900, 1908, grass], [1908, now, ruin]],
+   built: "about 200 CE, an estimate",
+   text: "A broad platform that closes the ground around the Pyramid of the Sun. Its height is a guess.", wiki: "Pyramid of the Sun"}
+- {id: sun-south, name: South platform of the Pyramid of the Sun, at: [19.69094, -98.84377], turn: 15.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 196, depth: 44, height: 5, tablero: false, top: [188, 36], stair: 12, colour: white},
+   phases: [[200, 550, whole], [550, 900, ruin], [900, 1908, grass], [1908, now, ruin]],
+   built: "about 200 CE, an estimate",
+   text: "A broad platform that closes the ground around the Pyramid of the Sun. Its height is a guess.", wiki: "Pyramid of the Sun"}
+- {id: sun-altar, name: Altar of the Plaza of the Sun, at: [19.69277, -98.84513], turn: 285.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 20, depth: 20, height: 2.5, tablero: true, stair: 6, colour: red},
+   phases: [[250, 550, whole], [550, 900, ruin], [900, 1908, grass], [1908, now, ruin]],
+   built: "between 250 and 550 CE, an estimate",
+   text: "An altar in the middle of the plaza before the Pyramid of the Sun.", wiki: "es:Arte de Teotihuacán"}
+- {id: house-priests, name: House of the Priests, at: [19.69126, -98.84496], turn: 15.5, rank: 3, evidence: excavated,
+   shape: {kind: compound, width: 81, depth: 44, height: 5, patios: [3, 2], paint: white},
+   phases: [[250, 550, whole], [550, 900, ruin], [900, 1908, grass], [1908, now, ruin]],
+   built: "between 250 and 550 CE, an estimate",
+   text: "Rooms and courts beside the Pyramid of the Sun, built like the dwellings in the city's quarters. It is only a guess that priests lived here.", wiki: "es:Arte de Teotihuacán"}
+- {id: palace-sun, name: Palace of the Sun, at: [19.69387, -98.84494], turn: 285.5, rank: 3, evidence: excavated,
+   shape: {kind: compound, width: 77, depth: 60, height: 5, patios: [3, 2], paint: red},
+   phases: [[250, 550, whole], [550, 900, ruin], [900, 1908, grass], [1908, now, ruin]],
+   built: "between 250 and 550 CE, an estimate",
+   text: "Dwellings close to the pyramid with some of the finest murals of the city. Some take it for the house of the high priest.", wiki: "es:Arte de Teotihuacán"}
+- {id: four-temples, name: Patio of the Four Little Temples, at: [19.69371, -98.84602], turn: 105.5, rank: 3, evidence: excavated,
+   shape: {kind: compound, width: 100, depth: 34, height: 5, patios: [3, 1], paint: red},
+   phases: [[250, 550, whole], [550, 900, ruin], [900, 1920, grass], [1920, now, ruin]],
+   built: "between 250 and 550 CE, an estimate",
+   text: "Four temples on the corners of one platform, with an altar in the middle, across the avenue from the Palace of the Sun.", wiki: "es:Arte de Teotihuacán"}
+- {id: viking, name: Viking Group, at: [19.68950, -98.84633], turn: 285.5, rank: 2, evidence: excavated,
+   shape: {kind: compound, width: 80, depth: 70, height: 5, patios: [2, 2], paint: white},
+   phases: [[250, 550, whole], [550, 900, ruin], [900, 1944, grass], [1944, now, ruin]],
+   built: "between 250 and 550 CE, an estimate",
+   text: "A group of rooms south-west of the Pyramid of the Sun, named after the foundation that paid for the dig. Sheets of mica 6 centimetres thick were found here under a layer of volcanic stone, 29 square metres of them.", wiki: "es:Arte de Teotihuacán"}
+- {id: west-plaza, name: West Plaza of the Street of the Dead Complex, at: [19.68845, -98.84784], turn: 105.5, rank: 3, evidence: excavated,
+   shape: {kind: compound, width: 107, depth: 126, height: 6, patios: [2, 3], paint: red},
+   phases: [[250, 550, whole], [550, 900, ruin], [900, 1980, grass], [1980, now, ruin]],
+   built: "between 250 and 550 CE, an estimate",
+   text: "Part of a large group of courts and temples on both sides of the avenue between the river and the Pyramid of the Sun, dug in a campaign of 1980 to 1982.", wiki: "Teotihuacan"}
+- {id: superimposed, name: Superimposed Buildings, at: [19.68692, -98.84825], turn: 105.5, rank: 3, evidence: excavated,
+   shape: {kind: compound, width: 83, depth: 160, height: 5, patios: [2, 3], paint: white},
+   phases: [[250, 550, whole], [550, 900, ruin], [900, 1908, grass], [1908, now, ruin]],
+   built: "between 250 and 550 CE, an estimate",
+   text: "The city often built on top of its older buildings, after taking off only a part of them. Here the older rooms can be seen under the later ones.", wiki: "Teotihuacan"}
+- {id: dead-complex-east, name: East side of the Street of the Dead Complex, at: [19.68707, -98.84713], turn: 285.5, rank: 4, evidence: excavated,
+   shape: {kind: compound, width: 240, depth: 42, height: 5, patios: [6, 1], paint: red},
+   phases: [[250, 550, whole], [550, 900, ruin], [900, 1980, grass], [1980, now, ruin]],
+   built: "between 250 and 550 CE, an estimate",
+   text: "Rooms and courts along the avenue, across from the West Plaza.", wiki: "Teotihuacan"}
+- {id: agriculture, name: Temple of Agriculture, at: [19.69690, -98.84510], turn: 105.5, rank: 3, evidence: standing,
+   shape: {kind: talud, width: 44, depth: 40, height: 8, tiers: 3, tablero: true, shrine: 4, colour: red},
+   phases: [[250, 550, whole], [550, 900, ruin], [900, 1908, grass], [1908, now, ruin]],
+   built: "between 250 and 550 CE, an estimate",
+   text: "Leopoldo Batres found murals here in 1887 with plants and with people who bring offerings to two gods. Only copies are left of them.", wiki: "es:Arte de Teotihuacán"}
+- {id: mythological-animals, name: Temple of the Mythological Animals, at: [19.69639, -98.84529], turn: 105.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 40, depth: 34, height: 7, tiers: 3, tablero: true, shrine: 4, colour: white},
+   phases: [[300, 550, whole], [550, 900, ruin], [900, 1962, grass], [1962, now, ruin]],
+   built: "about 300 to 400 CE",
+   text: "Named after a mural of strange animals, which is now in the museum of anthropology in Mexico City.", wiki: "es:Arte de Teotihuacán"}
+- {id: columns-west, name: Western mound of the Plaza of the Columns, at: [19.69557, -98.84695], turn: 105.5, rank: 3, evidence: excavated,
+   shape: {kind: talud, width: 43, depth: 38, height: 15, tiers: 4, tablero: true, shrine: 5, colour: red},
+   phases: [[150, 450, whole], [450, 900, ruin], [900, now, grass]],
+   built: "about 150 to 450 CE",
+   text: "The largest mound of a group of public buildings north-west of the Pyramid of the Sun. Archaeologists have dug 272 pits and nine tunnels in the group. They found that the ground itself had been cut flat before people built here. Its height is a guess.", wiki: "https://doi.org/10.1371/journal.pone.0257550"}
+- {id: columns-north, name: Northern mound of the Plaza of the Columns, at: [19.69585, -98.84621], turn: 195.5, rank: 4, evidence: excavated,
+   shape: {kind: talud, width: 43, depth: 38, height: 11, tiers: 3, tablero: true, shrine: 4, colour: white},
+   phases: [[150, 450, whole], [450, 900, ruin], [900, now, grass]],
+   built: "about 150 to 450 CE",
+   text: "A platform of the Plaza of the Columns, still under grass for the most part.", wiki: "https://doi.org/10.1371/journal.pone.0257550"}
+- {id: columns-south, name: Southern mound of the Plaza of the Columns, at: [19.69495, -98.84648], turn: 15.5, rank: 4, evidence: excavated,
+   shape: {kind: talud, width: 43, depth: 38, height: 11, tiers: 3, tablero: true, shrine: 4, colour: white},
+   phases: [[150, 450, whole], [450, 900, ruin], [900, now, grass]],
+   built: "about 150 to 450 CE",
+   text: "A platform of the Plaza of the Columns, still under grass for the most part.", wiki: "https://doi.org/10.1371/journal.pone.0257550"}
+- {id: great-compound-north, name: "Great Compound, north wing", at: [19.68481, -98.85043], turn: 195.5, rank: 2, evidence: inferred,
+   shape: {kind: talud, width: 355, depth: 190, height: 4, top: [346, 181], stair: 30, colour: white},
+   phases: [[300, 550, whole], [550, 900, ruin], [900, 1964, grass]],
+   built: "about 300 to 400 CE",
+   text: "Two broad low platforms around a square across from the Ciudadela. The city's great market is thought to have been here. The car park and the market of today lie here. Its outline is an estimate.", wiki: "es:Arte de Teotihuacán"}
+- {id: great-compound-south, name: "Great Compound, south wing", at: [19.68190, -98.85128], turn: 15.5, rank: 3, evidence: inferred,
+   shape: {kind: talud, width: 355, depth: 110, height: 4, top: [346, 101], stair: 30, colour: white},
+   phases: [[300, 550, whole], [550, 900, ruin], [900, 1964, grass]],
+   built: "about 300 to 400 CE",
+   text: "The southern platform of the square across from the Ciudadela.", wiki: "es:Arte de Teotihuacán"}
+- {id: avenue-west-1, name: First platform on the west side of the avenue, at: [19.69577, -98.84541], turn: 105.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 30, depth: 24, height: 6, tiers: 2, tablero: true, shrine: 3.5, colour: white},
+   phases: [[250, 550, whole], [550, 900, ruin], [900, 1962, grass], [1962, now, ruin]],
+   built: "between 250 and 400 CE, an estimate",
+   text: "A platform on the western side of the avenue. Temples stood in rows like this along it for two kilometres. The temple and its height are guesses.", wiki: "Teotihuacan"}
+- {id: avenue-west-2, name: Second platform on the west side of the avenue, at: [19.69517, -98.84559], turn: 105.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 26, depth: 24, height: 6, tiers: 2, tablero: true, shrine: 3.5, colour: red},
+   phases: [[250, 550, whole], [550, 900, ruin], [900, 1962, grass], [1962, now, ruin]],
+   built: "between 250 and 400 CE, an estimate",
+   text: "A platform on the western side of the avenue. Temples stood in rows like this along it for two kilometres. The temple and its height are guesses.", wiki: "Teotihuacan"}
+- {id: avenue-west-3, name: Third platform on the west side of the avenue, at: [19.69477, -98.84571], turn: 105.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 26, depth: 24, height: 6, tiers: 2, tablero: true, shrine: 3.5, colour: white},
+   phases: [[250, 550, whole], [550, 900, ruin], [900, 1962, grass], [1962, now, ruin]],
+   built: "between 250 and 400 CE, an estimate",
+   text: "A platform on the western side of the avenue. Temples stood in rows like this along it for two kilometres. The temple and its height are guesses.", wiki: "Teotihuacan"}
+- {id: avenue-west-4, name: Fourth platform on the west side of the avenue, at: [19.69256, -98.84636], turn: 105.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 26, depth: 24, height: 6, tiers: 2, tablero: true, shrine: 3.5, colour: red},
+   phases: [[250, 550, whole], [550, 900, ruin], [900, 1962, grass], [1962, now, ruin]],
+   built: "between 250 and 400 CE, an estimate",
+   text: "A platform on the western side of the avenue. Temples stood in rows like this along it for two kilometres. The temple and its height are guesses.", wiki: "Teotihuacan"}
+- {id: avenue-west-5, name: Fifth platform on the west side of the avenue, at: [19.69037, -98.84700], turn: 105.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 26, depth: 24, height: 6, tiers: 2, tablero: true, shrine: 3.5, colour: white},
+   phases: [[250, 550, whole], [550, 900, ruin], [900, 1962, grass], [1962, now, ruin]],
+   built: "between 250 and 400 CE, an estimate",
+   text: "A platform on the western side of the avenue. Temples stood in rows like this along it for two kilometres. The temple and its height are guesses.", wiki: "Teotihuacan"}
+- {id: avenue-west-6, name: Sixth platform on the west side of the avenue, at: [19.68951, -98.84726], turn: 105.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 26, depth: 24, height: 6, tiers: 2, tablero: true, shrine: 3.5, colour: red},
+   phases: [[250, 550, whole], [550, 900, ruin], [900, 1962, grass], [1962, now, ruin]],
+   built: "between 250 and 400 CE, an estimate",
+   text: "A platform on the western side of the avenue. Temples stood in rows like this along it for two kilometres. The temple and its height are guesses.", wiki: "Teotihuacan"}
+- {id: avenue-east-1, name: First platform on the east side of the avenue, at: [19.69536, -98.84478], turn: 285.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 26, depth: 24, height: 6, tiers: 2, tablero: true, shrine: 3.5, colour: red},
+   phases: [[250, 550, whole], [550, 900, ruin], [900, 1962, grass], [1962, now, ruin]],
+   built: "between 250 and 400 CE, an estimate",
+   text: "A platform on the eastern side of the avenue. Temples stood in rows like this along it for two kilometres. The temple and its height are guesses.", wiki: "Teotihuacan"}
+- {id: avenue-east-2, name: Second platform on the east side of the avenue, at: [19.69501, -98.84489], turn: 285.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 26, depth: 24, height: 6, tiers: 2, tablero: true, shrine: 3.5, colour: white},
+   phases: [[250, 550, whole], [550, 900, ruin], [900, 1962, grass], [1962, now, ruin]],
+   built: "between 250 and 400 CE, an estimate",
+   text: "A platform on the eastern side of the avenue. Temples stood in rows like this along it for two kilometres. The temple and its height are guesses.", wiki: "Teotihuacan"}
+- {id: avenue-east-3, name: Third platform on the east side of the avenue, at: [19.69464, -98.84499], turn: 285.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 26, depth: 24, height: 6, tiers: 2, tablero: true, shrine: 3.5, colour: red},
+   phases: [[250, 550, whole], [550, 900, ruin], [900, 1962, grass], [1962, now, ruin]],
+   built: "between 250 and 400 CE, an estimate",
+   text: "A platform on the eastern side of the avenue. Temples stood in rows like this along it for two kilometres. The temple and its height are guesses.", wiki: "Teotihuacan"}
+- {id: avenue-east-4, name: Fourth platform on the east side of the avenue, at: [19.69341, -98.84535], turn: 285.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 26, depth: 24, height: 6, tiers: 2, tablero: true, shrine: 3.5, colour: white},
+   phases: [[250, 550, whole], [550, 900, ruin], [900, 1962, grass], [1962, now, ruin]],
+   built: "between 250 and 400 CE, an estimate",
+   text: "A platform on the eastern side of the avenue. Temples stood in rows like this along it for two kilometres. The temple and its height are guesses.", wiki: "Teotihuacan"}
+- {id: avenue-east-5, name: Fifth platform on the east side of the avenue, at: [19.69074, -98.84614], turn: 285.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 26, depth: 24, height: 6, tiers: 2, tablero: true, shrine: 3.5, colour: red},
+   phases: [[250, 550, whole], [550, 900, ruin], [900, 1962, grass], [1962, now, ruin]],
+   built: "between 250 and 400 CE, an estimate",
+   text: "A platform on the eastern side of the avenue. Temples stood in rows like this along it for two kilometres. The temple and its height are guesses.", wiki: "Teotihuacan"}
+- {id: avenue-east-6, name: Sixth platform on the east side of the avenue, at: [19.69018, -98.84631], turn: 285.5, rank: 4, evidence: standing,
+   shape: {kind: talud, width: 26, depth: 24, height: 6, tiers: 2, tablero: true, shrine: 3.5, colour: white},
+   phases: [[250, 550, whole], [550, 900, ruin], [900, 1962, grass], [1962, now, ruin]],
+   built: "between 250 and 400 CE, an estimate",
+   text: "A platform on the eastern side of the avenue. Temples stood in rows like this along it for two kilometres. The temple and its height are guesses.", wiki: "Teotihuacan"}
+- {id: xalla, name: Xalla, at: [19.69591, -98.84140], turn: 195.5, rank: 2, evidence: excavated,
+   shape: {kind: compound, width: 80, depth: 77, height: 6, patios: [3, 3], paint: red},
+   phases: [[250, 550, whole], [550, 900, ruin], [900, now, grass]],
+   built: "between 250 and 550 CE, an estimate",
+   text: "A palace north of the Pyramid of the Sun, dug from 2000 to 2003. Its sculptures were shattered when the city's great buildings burned.", wiki: "Teotihuacan"}
+
+# Where people lived
+- {id: tetitla, name: Tetitla, at: [19.68858, -98.85374], turn: 105.5, rank: 2, evidence: excavated,
+   shape: {kind: compound, width: 73, depth: 67, height: 5, patios: [3, 3], paint: white, cover: true},
+   phases: [[250, 600, whole], [600, 900, ruin], [900, 1963, grass], [1963, now, ruin]],
+   built: "about 250 to 600 CE, an estimate",
+   text: "More murals were found here than anywhere else in the city, in porches, passages and rooms. One shows what are called the sacred hands, and others a figure known as the Great Goddess. Laurette Séjourné dug here in the 1960s. Each compound held several families in rooms around open courts behind one outer wall.", wiki: "es:Arte de Teotihuacán"}
+- {id: zacuala, name: Zacuala, at: [19.69011, -98.85263], turn: 105.5, rank: 2, evidence: excavated,
+   shape: {kind: compound, width: 61, depth: 58, height: 5, patios: [3, 3], paint: red, cover: true},
+   phases: [[250, 600, whole], [600, 900, ruin], [900, 1955, grass], [1955, now, ruin]],
+   built: "about 250 to 600 CE, an estimate",
+   text: "One of the compounds west of the avenue that can be visited. Each compound held several families in rooms around open courts behind one outer wall.", wiki: "es:Arte de Teotihuacán"}
+- {id: yayahuala, name: Yayahuala, at: [19.69138, -98.85290], turn: 105.5, rank: 2, evidence: excavated,
+   shape: {kind: compound, width: 60, depth: 60, height: 5, patios: [3, 3], paint: white},
+   phases: [[250, 600, whole], [600, 900, ruin], [900, 1958, grass], [1958, now, ruin]],
+   built: "about 250 to 600 CE, an estimate",
+   text: "It stands beside Zacuala, with a narrow street between them. Each compound held several families in rooms around open courts behind one outer wall.", wiki: "es:Arte de Teotihuacán"}
+- {id: atetelco, name: Atetelco, at: [19.68961, -98.85721], turn: 105.5, rank: 2, evidence: excavated,
+   shape: {kind: compound, width: 77, depth: 58, height: 5, patios: [3, 2], paint: red, cover: true},
+   phases: [[250, 650, whole], [650, 900, ruin], [900, 1947, grass], [1947, now, ruin]],
+   built: "about 250 to 650 CE, an estimate",
+   text: "Its White Patio has murals of coyotes, a jaguar, people with birds' heads on their hats, and a bird with human hands that holds three darts. Each compound held several families in rooms around open courts behind one outer wall.", wiki: "es:Arte de Teotihuacán"}
+- {id: tepantitla, name: Tepantitla, at: [19.69363, -98.83797], turn: 285.5, rank: 2, evidence: excavated,
+   shape: {kind: compound, width: 44, depth: 38, height: 5, patios: [2, 2], paint: white, cover: true},
+   phases: [[450, 700, whole], [700, 900, ruin], [900, 1942, grass], [1942, now, ruin]],
+   built: "6th to 7th century",
+   text: "A farmer struck its painted walls with his tools in 1942. The murals show priests who sow, and people playing ball, below a great figure with water around it. Alfonso Caso took it for the rain god Tlaloc, and later scholars for a Great Goddess. Each compound held several families in rooms around open courts behind one outer wall.", wiki: "es:Tepantitla"}
+- {id: ventilla, name: La Ventilla, at: [19.68571, -98.85423], turn: 105.5, rank: 2, evidence: excavated,
+   shape: {kind: compound, width: 110, depth: 80, height: 5, patios: [4, 3], paint: white},
+   phases: [[250, 600, whole], [600, 900, ruin], [900, 1992, grass], [1992, now, ruin]],
+   built: "about 250 to 600 CE, an estimate",
+   text: "One of the oldest compounds, enlarged in the 3rd century and given rooms for public use. A stone marker for a ball game was found here. Its place and size here are approximate. Each compound held several families in rooms around open courts behind one outer wall.", wiki: "es:Teotihuacán"}
+- {id: teopancazco, name: Teopancazco, at: [19.67497, -98.84541], turn: 285.5, rank: 2, evidence: excavated,
+   shape: {kind: compound, width: 60, depth: 56, height: 5, patios: [3, 3], paint: red},
+   phases: [[250, 600, whole], [600, 900, ruin]],
+   built: "about 250 to 600 CE, standing about 350",
+   text: "The first compound that was ever dug out in the city, by Leopoldo Batres in 1884. Its people were fairly well off, and its walls showed priests walking to altars. Its plan here is a guess. Each compound held several families in rooms around open courts behind one outer wall.", wiki: "es:Teopancazco"}
+- {id: xolalpan, name: Xolalpan, at: [19.69005, -98.83798], turn: 285.5, rank: 3, evidence: excavated,
+   shape: {kind: compound, width: 58, depth: 56, height: 5, patios: [3, 3], paint: white},
+   phases: [[250, 600, whole], [600, 900, ruin]],
+   built: "about 250 to 600 CE, an estimate",
+   text: "The Swedish archaeologist Sigvald Linné dug here with his wife and a small crew from April to July 1932. Its place and plan here are approximate. Each compound held several families in rooms around open courts behind one outer wall.", wiki: "Teotihuacan"}
+- {id: tlamimilolpa, name: Tlamimilolpa, at: [19.68699, -98.83343], turn: 285.5, rank: 3, evidence: excavated,
+   shape: {kind: compound, width: 66, depth: 60, height: 4.5, patios: [4, 4], paint: white},
+   phases: [[250, 550, whole], [550, 900, ruin]],
+   built: "about 250 to 550 CE, an estimate",
+   text: "A compound at the edge of the city, which gave its name to the years from about 250 to 450. Its place and plan here are approximate. Each compound held several families in rooms around open courts behind one outer wall.", wiki: "es:Teotihuacán"}
+- {id: oztoyahualco, name: Oztoyahualco, at: [19.70931, -98.85266], turn: 195.5, rank: 3, evidence: excavated,
+   shape: {kind: compound, width: 56, depth: 50, height: 4.5, patios: [3, 3], paint: white},
+   phases: [[300, 550, whole], [550, 900, ruin]],
+   built: "about 300 to 550 CE, an estimate",
+   text: "Linda Manzanilla studied this compound and edited a book about it in 1993. Its place and plan here are approximate. Each compound held several families in rooms around open courts behind one outer wall.", wiki: "Linda Manzanilla"}
+- {id: tlailotlacan, name: Tlailotlacan, at: [19.68534, -98.87516], turn: 105.5, rank: 2, evidence: excavated,
+   shape: {kind: compound, width: 52, depth: 46, height: 4.5, patios: [2, 2], paint: stone},
+   phases: [[200, 600, whole], [600, 900, ruin]],
+   built: "about 200 to 600 CE",
+   text: "The quarter of people from Oaxaca, 3 kilometres west of the avenue, with about 15 compounds. They made things in the style of their homeland and built a tomb with an antechamber. Their bones show that mothers and children travelled back and forth.", wiki: "es:Arte de Teotihuacán"}
+- {id: michoacan, name: Structure 19, at: [19.68575, -98.87417], turn: 105.5, rank: 4, evidence: excavated,
+   shape: {kind: compound, width: 44, depth: 40, height: 4.5, patios: [2, 2], paint: white},
+   phases: [[250, 550, whole], [550, 900, ruin]],
+   built: "about 250 CE",
+   text: "Home of about 100 people from what is now Michoacán, beside the quarter of Oaxaca. Its place here is approximate.", wiki: "es:Arte de Teotihuacán"}
+- {id: merchants-1, name: Merchants' quarter, at: [19.69010, -98.83103], turn: 285.5, rank: 2, evidence: excavated,
+   shape: {kind: teocalli, width: 9.5, depth: 9.5, height: 0.5, tiers: 1, twin: false, shrine: 3.2, round: true, colour: adobe},
+   phases: [[300, 550, whole]],
+   built: "about 300 to 550 CE, an estimate",
+   text: "A round house of adobe, 5 to 9.5 metres wide, as on the Gulf coast. About 1,700 people with ties to that coast lived in this quarter in the north of the city, on four hectares. The place of the house is a guess.", wiki: "es:Arte de Teotihuacán"}
+- {id: merchants-2, name: Second round house of the merchants, at: [19.69019, -98.83080], turn: 285.5, rank: 4, evidence: excavated,
+   shape: {kind: teocalli, width: 7, depth: 7, height: 0.5, tiers: 1, twin: false, shrine: 3.2, round: true, colour: adobe},
+   phases: [[300, 550, whole]],
+   built: "about 300 to 550 CE, an estimate",
+   text: "A round house of adobe, 5 to 9.5 metres wide, as on the Gulf coast. About 1,700 people with ties to that coast lived in this quarter in the north of the city, on four hectares. The place of the house is a guess.", wiki: "es:Arte de Teotihuacán"}
+- {id: merchants-3, name: Third round house of the merchants, at: [19.69028, -98.83120], turn: 285.5, rank: 4, evidence: excavated,
+   shape: {kind: teocalli, width: 8, depth: 8, height: 0.5, tiers: 1, twin: false, shrine: 3.2, round: true, colour: adobe},
+   phases: [[300, 550, whole]],
+   built: "about 300 to 550 CE, an estimate",
+   text: "A round house of adobe, 5 to 9.5 metres wide, as on the Gulf coast. About 1,700 people with ties to that coast lived in this quarter in the north of the city, on four hectares. The place of the house is a guess.", wiki: "es:Arte de Teotihuacán"}
+- {id: merchants-4, name: Fourth round house of the merchants, at: [19.68987, -98.83095], turn: 285.5, rank: 4, evidence: excavated,
+   shape: {kind: teocalli, width: 6.5, depth: 6.5, height: 0.5, tiers: 1, twin: false, shrine: 3.2, round: true, colour: adobe},
+   phases: [[300, 550, whole]],
+   built: "about 300 to 550 CE, an estimate",
+   text: "A round house of adobe, 5 to 9.5 metres wide, as on the Gulf coast. About 1,700 people with ties to that coast lived in this quarter in the north of the city, on four hectares. The place of the house is a guess.", wiki: "es:Arte de Teotihuacán"}
+- {id: merchants-hall-1, name: First compound of the merchants, at: [19.68948, -98.83081], turn: 285.5, rank: 4, evidence: inferred,
+   shape: {kind: compound, width: 50, depth: 46, height: 4.5, patios: [2, 2], paint: white},
+   phases: [[350, 550, whole], [550, 900, ruin]],
+   built: "about 350 to 550 CE, an estimate",
+   text: "In later years the people of the merchants' quarter lived in rectangular houses too. This one is a guess.", wiki: "es:Arte de Teotihuacán"}
+- {id: merchants-hall-2, name: Second compound of the merchants, at: [19.69080, -98.83122], turn: 285.5, rank: 4, evidence: inferred,
+   shape: {kind: compound, width: 50, depth: 46, height: 4.5, patios: [2, 2], paint: white},
+   phases: [[350, 550, whole], [550, 900, ruin]],
+   built: "about 350 to 550 CE, an estimate",
+   text: "In later years the people of the merchants' quarter lived in rectangular houses too. This one is a guess.", wiki: "es:Arte de Teotihuacán"}
+
+# Before and after the great city
+- {id: patlachique, name: Temple on Cerro Patlachique, at: [19.63682, -98.84049], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: talud, width: 40, depth: 34, height: 6, tiers: 2, shrine: 0, colour: white},
+   phases: [[-100, 100, whole], [100, 900, ruin], [900, now, grass]],
+   built: "about 100 BCE",
+   text: "Today's map marks ruins of a temple on this hill south of the city. People lived in these hills before Teotihuacan. Its date, size and look are guesses.", wiki: "es:Teotihuacán"}
+- {id: otompan-temple, name: Temple of Otompan, at: [19.69805, -98.75668], turn: 285, rank: 3, evidence: inferred,
+   shape: {kind: teocalli, width: 26, depth: 24, height: 9, tiers: 3, twin: false, shrine: 4, colour: white},
+   phases: [[1400, 1545, whole]],
+   built: "after 1395",
+   text: "Otompan was the town of Otomi refugees, whom the ruler of Texcoco let settle here about 1395. The temple, its place and its look are guesses.", wiki: "Otompan"}
+- {id: acolman-temple, name: Temple of Acolman, at: [19.63259, -98.91283], turn: 285, rank: 3, evidence: inferred,
+   shape: {kind: teocalli, width: 34, depth: 30, height: 8, tiers: 3, twin: false, shrine: 4, colour: white},
+   phases: [[1250, 1539, whole]],
+   built: "before 1500",
+   text: "The monastery stands on the base of an older building, which can be seen in its museum. The temple drawn on it is a guess.", wiki: "Acolman"}
+- {id: teotihuacan-temple, name: Temple of the Aztec town, at: [19.68242, -98.87025], turn: 285, rank: 3, evidence: inferred,
+   shape: {kind: teocalli, width: 24, depth: 22, height: 7, tiers: 3, twin: false, shrine: 4, colour: white},
+   phases: [[1409, 1548, whole]],
+   built: "15th century",
+   text: "The town west of the ruins had its own rulers from 1409. No temple of it is known to us, and this one is a guess.", wiki: "Teotihuacan"}
+
+# The friars and the towns
+- {id: acolman-convent, name: Monastery of San Agustín Acolman, at: [19.63218, -98.91288], turn: 285, rank: 1, evidence: standing,
+   shape: {kind: baroque, width: 17, depth: 62, height: 21, colour: stone},
+   phases: [[1560, now, whole]],
+   built: "1520s to about 1560 or 1580",
+   text: "Franciscans began this monastery in the 1520s, and Augustinians built it in the 1530s and after like a fortress, with battlements, a carved front of the Spanish Renaissance and a cross of stone in its court carved by Indian masters. A flood of 1772 left mud two metres deep, and the church was given up until its rescue from 1920 on.", wiki: "Acolman"}
+- {id: acolman-cloister, name: Cloisters of Acolman, at: [19.63187, -98.91259], turn: 285, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 56, depth: 48, height: 9, courts: 2, wing: 9, colour: plaster, roof: flat},
+   phases: [[1560, now, whole]],
+   built: "1520s to about 1560 or 1580",
+   text: "Two cloisters, a small plain one and a large one with an orange tree, have wall paintings in black and white. They have been a museum since the 1920s.", wiki: "Acolman"}
+- {id: cathedral, name: Cathedral of Teotihuacán, at: [19.68194, -98.86982], turn: 285, rank: 1, evidence: standing,
+   shape: {kind: baroque, width: 16, depth: 48, height: 14, towers: 24, single: true, tower: 6, colour: stone},
+   phases: [[1548, now, whole]],
+   built: "1548, changed in the 17th to 19th centuries",
+   text: "The church of the convent of San Juan Bautista. The year stands on its front. It became a cathedral when the diocese was founded in 2008.", wiki: "es:Catedral de Teotihuacán"}
+- {id: san-juan-convent, name: Convent of San Juan, at: [19.68215, -98.86966], turn: 285, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 40, depth: 36, height: 7, courts: 1, wing: 8, colour: plaster, roof: flat},
+   phases: [[1548, now, whole]],
+   built: "founded in 1548",
+   text: "The cloister beside the church. Its open chapel, with a font for baptism, has six arches on columns. Much of it is still there.", wiki: "Teotihuacán Municipality"}
+- {id: purificacion, name: Church of the Purificación, at: [19.68351, -98.86290], turn: 285, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 12, depth: 34, height: 11, towers: 21, single: true, tower: 5, colour: stone},
+   phases: [[1720, now, whole]],
+   built: "18th century, an estimate",
+   text: "A Baroque front with carved flowers and a tower with twisted columns. Its exact year is not known here.", wiki: "Teotihuacán Municipality"}
+- {id: san-martin, name: Parish church of San Martín, at: [19.70435, -98.83405], turn: 287, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 17, depth: 43, height: 13, towers: 30, tower: 5.5, dome: {diameter: 9, top: 20}, colour: stone},
+   phases: [[1700, 1859, whole, {kind: baroque, width: 17, depth: 43, height: 13, dome: {diameter: 9, top: 20}, colour: stone}], [1859, 1920, whole, {kind: baroque, width: 17, depth: 43, height: 13, towers: 19, tower: 5.5, dome: {diameter: 9, top: 20}, colour: stone}], [1920, now, whole]],
+   built: "towers begun in 1859, finished in 1920",
+   text: "The towers took about 60 years to build, and the village was called San Martín of the Cut-off Towers in that time. A first church of 1594 stood here before. The year of the nave is a guess.", wiki: "es:Municipio de San Martín de las Pirámides"}
+- {id: coatlan, name: Church of Santa María Coatlán, at: [19.68258, -98.83747], turn: 291, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 13, depth: 40, height: 10.8, towers: 20, single: true, tower: 4.2, colour: plaster},
+   phases: [[1700, now, whole]],
+   built: "colonial, the year is not known here",
+   text: "The church of Santa María Coatlán, a village by the ruins. Its name comes from today's map, and its year is a guess.", wiki: "es:Municipio de Teotihuacán"}
+- {id: san-sebastian, name: Church of San Sebastián, at: [19.67510, -98.84501], turn: 287, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 13, depth: 42, height: 11.0, towers: 21, single: true, tower: 4.2, colour: plaster},
+   phases: [[1700, now, whole]],
+   built: "colonial, the year is not known here",
+   text: "The church of San Sebastián Xolalpa, a village by the ruins. Its name comes from today's map, and its year is a guess.", wiki: "es:Municipio de Teotihuacán"}
+- {id: mazapa, name: Church of San Francisco Mazapa, at: [19.69154, -98.83259], turn: 287, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 13, depth: 40, height: 10.8, towers: 18, single: true, tower: 4.2, colour: plaster},
+   phases: [[1545, now, whole]],
+   built: "begun in 1540",
+   text: "Franciscans founded this town in 1527 and began a convent here in 1540. The church drawn here is a guess.", wiki: "es:San Francisco Mazapa"}
+- {id: puxtla, name: Church of Puxtla, at: [19.68232, -98.87516], turn: 285, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 10, depth: 28, height: 9.4, colour: plaster},
+   phases: [[1700, now, whole]],
+   built: "colonial, the year is not known here",
+   text: "The church of the village of Puxtla, which has springs. Its name comes from today's map, and its year is a guess.", wiki: "es:Municipio de Teotihuacán"}
+- {id: maquixco, name: Church of Santa María Maquixco, at: [19.68073, -98.88595], turn: 288, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 12, depth: 34, height: 10.1, towers: 19, single: true, tower: 3.8, colour: plaster},
+   phases: [[1700, now, whole]],
+   built: "colonial, the year is not known here",
+   text: "The church of Santa María Maquixco. Most of the villages of this district are older than the Spaniards. Its name comes from today's map, and its year is a guess.", wiki: "es:Municipio de Teotihuacán"}
+- {id: nepantla, name: Church of San Marcos Nepantla, at: [19.66923, -98.93233], turn: 283, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 14, depth: 42, height: 11.0, towers: 22, single: true, tower: 4.5, colour: plaster},
+   phases: [[1700, now, whole]],
+   built: "colonial, the year is not known here",
+   text: "The village church of San Marcos Nepantla. Its name comes from today's map, and its year is a guess.", wiki: "Acolman"}
+- {id: tenango, name: Church of Tenango, at: [19.63924, -98.92247], turn: 285, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 13, depth: 42, height: 11.0, towers: 21, single: true, tower: 4.2, colour: plaster},
+   phases: [[1700, now, whole]],
+   built: "colonial, the year is not known here",
+   text: "The church of Saint Anthony in the village of Tenango. Its name comes from today's map, and its year is a guess.", wiki: "Acolman"}
+- {id: santa-catarina, name: Church of Santa Catarina, at: [19.63573, -98.92286], turn: 287, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 14, depth: 46, height: 11.5, towers: 22, single: true, tower: 4.5, dome: {diameter: 7.0, top: 18}, colour: plaster},
+   phases: [[1700, now, whole]],
+   built: "colonial, the year is not known here",
+   text: "The parish church of Saint Catherine of Alexandria near Acolman. Its name comes from today's map, and its year is a guess.", wiki: "Acolman"}
+- {id: tepexpan, name: Church of Tepexpan, at: [19.61289, -98.93747], turn: 278, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 15, depth: 52, height: 12, towers: 24, single: true, tower: 4.8, dome: {diameter: 7.5, top: 20}, colour: plaster},
+   phases: [[1530, now, whole]],
+   built: "about 1530, changed since",
+   text: "One of the oldest churches of Mexico, built about 1530 by Augustinian friars as a place to teach the new faith and a store.", wiki: "es:Tepexpan"}
+- {id: tecalco, name: Church of San Pablo Tecalco, at: [19.67264, -98.95898], turn: 288, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 15, depth: 46, height: 11.5, towers: 23, single: true, tower: 4.8, dome: {diameter: 7.5, top: 19}, colour: plaster},
+   phases: [[1700, now, whole]],
+   built: "colonial, the year is not known here",
+   text: "The parish church of San Pablo Tecalco. Its name comes from today's map, and its year is a guess.", wiki: "es:Tecámac"}
+- {id: xonacahuacan, name: Church of Xonacahuacan, at: [19.74411, -98.95189], turn: 299, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 15, depth: 50, height: 12.0, towers: 23, single: true, tower: 4.8, dome: {diameter: 7.5, top: 19}, colour: plaster},
+   phases: [[1700, now, whole]],
+   built: "colonial, the year is not known here",
+   text: "The parish church of San Jerónimo Xonacahuacan. Its name comes from today's map, and its year is a guess.", wiki: "es:Tecámac"}
+- {id: ajoloapan, name: Church of Ajoloapan, at: [19.76085, -98.96077], turn: 289, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 15, depth: 48, height: 11.8, towers: 23, single: true, tower: 4.8, dome: {diameter: 7.5, top: 19}, colour: plaster},
+   phases: [[1700, now, whole]],
+   built: "colonial, the year is not known here",
+   text: "The parish church of Santa María Ajoloapan. Its name comes from today's map, and its year is a guess.", wiki: "es:Tecámac"}
+- {id: otumba-church, name: Parish church of Otumba, at: [19.69878, -98.75628], turn: 285, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 15, depth: 52, height: 12, towers: 25, single: true, tower: 4.8, dome: {diameter: 7.5, top: 20}, colour: stone},
+   phases: [[1560, now, whole]],
+   built: "16th century",
+   text: "The church of the Immaculate Conception in Otumba, the later name of Otompan. Franciscans built it with a convent on an older platform in the 16th century. The front has slender columns and a carved friar's cord.", wiki: "es:Municipio de Otumba"}
+- {id: axapusco, name: Church of Axapusco, at: [19.72359, -98.75793], turn: 302, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 14, depth: 40, height: 10.8, towers: 22, single: true, tower: 4.5, colour: plaster},
+   phases: [[1570, now, whole]],
+   built: "16th century",
+   text: "Franciscans built this church of Saint Stephen in the 16th century. It has a great altarpiece covered in gold leaf. The year it is drawn from is a guess.", wiki: "es:Axapusco"}
+- {id: cuautlancingo, name: Church of Cuautlancingo, at: [19.69314, -98.78395], turn: 285, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 12, depth: 36, height: 10.3, towers: 20, single: true, tower: 3.8, colour: plaster},
+   phases: [[1700, now, whole]],
+   built: "colonial, the year is not known here",
+   text: "The village church of Cuautlancingo, on the road to Otumba. Its name comes from today's map, and its year is a guess.", wiki: "es:Municipio de Otumba"}
+- {id: tepetlaoxtoc-church, name: Church of Tepetlaoxtoc, at: [19.57229, -98.81876], turn: 288, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 16, depth: 54, height: 12, towers: 25, single: true, tower: 5.1, dome: {diameter: 8.0, top: 21}, colour: stone},
+   phases: [[1700, now, whole]],
+   built: "colonial, the year is not known here",
+   text: "The parish church of Mary Magdalene in Tepetlaoxtoc, a town in the hills south of the valley. Its year is a guess.", wiki: "es:Tepetlaoxtoc"}
+
+# Haciendas, the railway and the lake
+- {id: hacienda-cerro-gordo, name: Hacienda San José Cerro Gordo, at: [19.72147, -98.82289], turn: 195, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 70, depth: 60, height: 7, courts: 2, wing: 9, colour: plaster, roof: flat},
+   phases: [[1720, now, whole]],
+   built: "18th century, an estimate",
+   text: "An estate at the foot of Cerro Gordo. On 13 August 1913 a battalion of Zapata's men came here to raid the people of San Martín. Its buildings are guesses.", wiki: "es:Municipio de San Martín de las Pirámides"}
+- {id: hacienda-tlajinga, name: Hacienda Tlajinga, at: [19.66523, -98.85236], turn: 15, rank: 4, evidence: standing,
+   shape: {kind: palace, width: 54, depth: 48, height: 6.5, courts: 1, wing: 9, colour: plaster, roof: flat},
+   phases: [[1720, now, whole]],
+   built: "18th century, an estimate",
+   text: "An old estate that today's map names. Its years and its buildings are guesses.", wiki: "es:Municipio de Teotihuacán"}
+- {id: hacienda-concepcion, name: Hacienda Concepción Tlajinga, at: [19.65904, -98.85740], turn: 15, rank: 4, evidence: standing,
+   shape: {kind: palace, width: 54, depth: 48, height: 6.5, courts: 1, wing: 9, colour: plaster, roof: flat},
+   phases: [[1720, now, whole]],
+   built: "18th century, an estimate",
+   text: "An old estate that today's map names. Its years and its buildings are guesses.", wiki: "es:Municipio de Teotihuacán"}
+- {id: station, name: Station of Teotihuacán, at: [19.67190, -98.84494], turn: 149, rank: 3, evidence: standing,
+   shape: {kind: block, width: 57, depth: 9, height: 6, style: brick, roof: hip},
+   phases: [[1871, now, whole]],
+   built: "after 1871",
+   text: "The station in San Sebastián, a stop on the line from Mexico City to Veracruz, whose first part opened on 1 August 1866. A tourist train came here from 2018 on. The look of the building is a guess.", wiki: "es:Estación de Teotihuacán"}
+
+# The site of today
+- {id: site-museum, name: Site Museum, at: [19.69033, -98.84405], turn: 195, rank: 2, evidence: standing,
+   shape: {kind: block, width: 44, depth: 28, height: 7, style: concrete},
+   phases: [[1994, now, whole]],
+   built: "1994",
+   text: "The third museum of the site. Batres built the first one, which opened in 1910 and was the first museum at a ruin in Mexico, and a second one followed in 1963.", wiki: "es:Leopoldo Batres"}
+- {id: la-gruta, name: La Gruta, at: [19.69304, -98.84036], turn: 105, rank: 4, evidence: standing,
+   shape: {kind: block, width: 24, depth: 12, height: 4, style: plaster},
+   phases: [[1926, now, whole]],
+   built: "cave of volcanic rock, a restaurant since 1926",
+   text: "People of the ancient city may have stored maize in this cave behind the Pyramid of the Sun. From 1906 President Porfirio Díaz gave banquets in it, and since 1926 it is a restaurant. The house at its entrance and its exact place are guesses.", wiki: "es:La Gruta"}
+- {id: mural-museum, name: Museum of the Murals, at: [19.70114, -98.84631], turn: 195, rank: 2, evidence: standing,
+   shape: {kind: block, width: 111, depth: 34, height: 7, style: plaster},
+   phases: [[2001, now, whole]],
+   built: "planned in 1997, opened in 2001",
+   text: "The museum named after the scholar Beatriz de la Fuente shows wall paintings from the houses of the city.", wiki: "es:Municipio de Teotihuacán"}
+- {id: obsidian-museum, name: Library and Museum of Obsidian, at: [19.70475, -98.83434], turn: 195, rank: 4, evidence: standing,
+   shape: {kind: block, width: 22, depth: 13, height: 7, style: plaster},
+   phases: [[2000, now, whole]],
+   built: "the year is not known here",
+   text: "A small museum in San Martín about obsidian, the black glass of volcanoes, which the ancient city cut in hundreds of workshops.", wiki: "es:Municipio de San Martín de las Pirámides"}
+- {id: otumba-museum, name: Museum Gonzalo Carrasco, at: [19.70023, -98.75697], turn: 207, rank: 4, evidence: standing,
+   shape: {kind: block, width: 34, depth: 25, height: 7, style: arches},
+   phases: [[1850, now, whole]],
+   built: "the year is not known here",
+   text: "The house where the painter Gonzalo Carrasco was born. Now it is a museum with eleven rooms on the peoples of the region, the railway, and the drink pulque and its estates. The year of the building is a guess.", wiki: "es:Municipio de Otumba"}
+- {id: market-hall, name: Market of San Juan, at: [19.68422, -98.87245], turn: 195, rank: 4, evidence: standing,
+   shape: {kind: hall, width: 46, depth: 36, height: 7, face: arches},
+   phases: [[1910, now, whole]],
+   built: "early 20th century",
+   text: "On Mondays hundreds of stalls stand between the old monastery and the ruins. In 2005 a home altar of about 450 CE and three graves came to light under it. Its place here is approximate.", wiki: "Teotihuacán Municipality"}
+- {id: store, name: Supermarket of 2004, at: [19.69025, -98.86615], turn: 195, rank: 4, evidence: standing,
+   shape: {kind: block, width: 80, depth: 55, height: 7, style: concrete},
+   phases: [[2004, now, whole]],
+   built: "November 2004",
+   text: "The store of Bodega Aurrerá, which belongs to Wal-Mart, was fought over for years. Two small ancient altars found before it was built are kept in its car park. Its place here is approximate.", wiki: "Teotihuacán Municipality"}
+- {id: balloons, name: Balloons over the valley, at: [19.69212, -98.82769], turn: 285, rank: 3, evidence: standing,
+   shape: {kind: balloons, at: [[0, 40, 12, 16], [-160, 260, 120, 17], [240, 420, 190, 18], [60, 700, 240, 16], [-320, 620, 170, 18], [420, 160, 80, 15], [-420, 1100, 280, 17], [180, 1250, 330, 16]]},
+   phases: [[2005, now, whole]],
+   built: "since 2005",
+   text: "A balloon festival has been held each year since 2005, and balloons rise from here, the Globopuerto Volare. How they hang here is made up.", wiki: "Teotihuacán Municipality"}
+- {id: hotel-villas, name: Hotel Villas Arqueológicas, at: [19.67888, -98.85100], turn: 195, rank: 4, evidence: standing,
+   shape: {kind: palace, width: 107, depth: 71, height: 7, courts: 1, wing: 14, colour: plaster, roof: flat},
+   phases: [[1980, now, whole]],
+   built: "the year is not known here",
+   text: "One of the few hotels near the ruins. Its name comes from today's map, and its year and look are guesses.", wiki: "Teotihuacán Municipality"}
+- {id: station-otumba, name: Old station of Otumba, at: [19.70878, -98.75634], turn: 164, rank: 4, evidence: standing,
+   shape: {kind: block, width: 48, depth: 11, height: 6, style: brick, roof: hip},
+   phases: [[1906, now, whole]],
+   built: "1906",
+   text: "The Mexican Railway built this station on its line to Veracruz. There was fighting here during the Revolution. Today it is a museum of the railway.", wiki: "es:Municipio de Otumba"}
+- {id: station-metepec, name: Old station of Metepec, at: [19.67012, -98.81670], turn: 182, rank: 4, evidence: standing,
+   shape: {kind: block, width: 26, depth: 12, height: 5.5, style: brick, roof: hip},
+   phases: [[1880, now, whole]],
+   built: "19th century, an estimate",
+   text: "A stop on the railway in the south-east of the valley. Its name comes from today's map, and its year and look are guesses.", wiki: "es:Estación de Teotihuacán"}
+- {id: otumba-hall, name: Town hall of Otumba, at: [19.69980, -98.75776], turn: 293, rank: 4, evidence: standing,
+   shape: {kind: block, width: 55, depth: 10, height: 8, style: arches},
+   phases: [[1880, now, whole]],
+   built: "rebuilt in the 19th century",
+   text: "The seat of the municipality of Otumba on its main square, with arches along its front. The year it is drawn from is a guess.", wiki: "es:Municipio de Otumba"}
+- {id: cuanalan-church, name: Church of Cuanalán, at: [19.61461, -98.91624], turn: 287, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 11, depth: 37, height: 10.4, towers: 18, single: true, tower: 3.5, colour: plaster},
+   phases: [[1700, now, whole]],
+   built: "colonial, the year is not known here",
+   text: "The church of Cuanalán by the old dam. The time of the first farmers of the valley is named after this village. Its name comes from today's map, and its year is a guess.", wiki: "es:Teotihuacán"}
+- {id: tepetitlan, name: Church of San Miguel, at: [19.64298, -98.88366], turn: 292, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 13, depth: 34, height: 10.1, towers: 20, single: true, tower: 4.2, colour: plaster},
+   phases: [[1700, now, whole]],
+   built: "colonial, the year is not known here",
+   text: "The church of Saint Michael in a village between San Juan and Acolman. Its name comes from today's map, and its year is a guess.", wiki: "Acolman"}
+- {id: oxtotipac, name: Church of San Nicolás Oxtotipac, at: [19.65420, -98.79320], turn: 285, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 13, depth: 40, height: 10.8, towers: 20, single: true, tower: 4.2, colour: plaster},
+   phases: [[1570, now, whole]],
+   built: "16th century",
+   text: "A church and former convent of the 16th century. In its open chapel stands a font cut from one stone in 1570, and in its court a carved cross four metres high. Its exact place here is a guess.", wiki: "es:Municipio de Otumba"}
+- {id: tezoyuca-church, name: Parish church of San Buenaventura, at: [19.59471, -98.90597], turn: 286, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 16, depth: 42, height: 11.0, towers: 22, single: true, tower: 5.1, dome: {diameter: 8.0, top: 18}, colour: plaster},
+   phases: [[1700, now, whole]],
+   built: "colonial, the year is not known here",
+   text: "The parish church of a town near Tezoyuca. Its name comes from today's map, and its year is a guess.", wiki: "es:Municipio de Tezoyuca"}
+- {id: battle-monument, name: Monument of the Battle of Otumba, at: [19.71363, -98.75840], turn: 285, rank: 3, evidence: standing,
+   shape: {kind: obelisk, height: 8},
+   phases: [[1920, now, whole]],
+   built: "the year is not known here",
+   text: "It honours the Aztec warriors who fell in the battle of 7 July 1520. A cross stood at the place of the battle in the 16th century. Its look and year are guesses.", wiki: "es:Municipio de Otumba"}
