@@ -1189,6 +1189,18 @@ The largest Native city north of Mexico, and St. Louis across the Mississippi, f
 - **Speed:** on an M1 MacBook with 8 GB while the map turns over the city, in a large sharp window: 36 frames a second over Cahokia in 1110 (25 ms and 3.2 million triangles) and over downtown St. Louis today (26 ms, 3.9 million), and 33 there in 1880 (29 ms, 5.4 million), measured while other cities were being built. It has not been measured on a real phone.
 - **Size:** 17 MB on disk for all dates. Deriving takes three and a half minutes.
 
+## The city of Mycenae and the plain of Argos (2026-12-22)
+
+A plain with four towns that lead in turn, from the farmers of Lerna about 6000 BCE to today in 31 stages: the House of the Tiles, the village of the Aspis, the shaft graves, the beehive tombs, the citadel and its Lion Gate, Tiryns and its dam, the fires about 1200 BCE, the crowded Tiryns after them, the Heraion, the fall of Mycenae to Argos in 468 BCE, Pyrrhus, Roman Argos, the Franks, Venetian and Ottoman Nafplio, Palamidi, the first capital of Greece, Schliemann, the railway and the museum. Perseus, Agamemnon and the Trojan War are told as legends.
+
+- **What is known:** 150 landmarks. The walls of Mycenae and Tiryns follow plans with an open licence, set on the ground by what OpenStreetMap has. Six new shapes draw the beehive tombs, the Lion Gate, the shaft graves, a palace hall behind its court, the vaulted galleries and the round building of Tiryns. Today's houses are Overture's outlines.
+- **The finer ground can lie away from the middle** (`fine` of a city in `derivations/city/place.py`), here under Mycenae, 8 kilometres north of the middle of the square. Other cities keep theirs in the middle.
+- **The gulf** came closer to Tiryns in the Bronze Age. Its shores are drawn by hand for each age from what is written about them and from the low ground of today (`derivations/mycenae/water.py`), and can be wrong by a kilometre.
+- **What is estimated:** every house before our time and how full each town was, the city wall of ancient Argos, the lower walls of Nafplio, the old roads, and the heights of buildings that stand only as foundations. The numbers of people in the Bronze Age are given as ranges, with who says what.
+- **Known flaws:** the old gulf lies on today's silted plain, up to 6 metres too high at its northern end. The streams keep today's courses and always hold water. The beehive tombs stand on the slope with banks beside their passages, since a landmark cannot sink into the ground. The heights of today's houses come from their floors or are estimates, because the Commission's server for its height grid was closed.
+- **Speed:** @SPEED@
+- **Size:** @SIZE@
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

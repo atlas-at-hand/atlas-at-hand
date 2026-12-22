@@ -495,6 +495,19 @@ describe('shapes', () => {
     expect(highest({ kind: 'bottle', diameter: 7.6, height: 52, legs: 30 })).toBeGreaterThan(48);
   });
 
+  it('buries a tomb of Mycenae under its mound, and opens the vault of a fallen one', () => {
+    const tomb: Shape = { kind: 'beehive', diameter: 14.5, height: 13.2, dromos: [6, 36], door: [2.7, 5.4], columns: true };
+    expect(highest(tomb)).toBeGreaterThan(5);
+    expect(highest(tomb, 'ruin')).toBeGreaterThan(3);
+    for (const shape of [
+      tomb, { kind: 'liongate', width: 3, depth: 14, height: 7 }, { kind: 'shaftgraves', diameter: 27, height: 1.5, stelae: 9, slabs: true },
+      { kind: 'palatial', width: 13, depth: 23, height: 7, court: [12, 15] }, { kind: 'corbel', width: 1.8, depth: 20, height: 4, bays: 5 }, { kind: 'rundbau', diameter: 28, height: 12 },
+    ] as Shape[]) {
+      for (const look of ['whole', 'ruin', 'floor', 'grass'] as const) expect(Number.isFinite(highest(shape, look)), `${shape.kind} ${look}`).toBe(true);
+    }
+    expect(highest({ kind: 'rundbau', diameter: 28, height: 12 })).toBeGreaterThan(11);
+  });
+
   it('leaves the porch of a megaron open, and lifts a ramp to its back', () => {
     const hall: Shape = { kind: 'megaron', width: 14, depth: 30, height: 8, porch: 9 };
     expect(highest(hall)).toBeCloseTo(8, 1);

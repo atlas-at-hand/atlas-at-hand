@@ -445,6 +445,11 @@ export const CITIES = [
     id: 'cahokia', lat: 38.65, lon: -90.09, reach: 13_000,
     home: { lat: 38.6578, lon: -90.0636, height: 1_900, tilt: 60, heading: 12 },
   },
+  // In the plain between Mycenae and Nafplio, so that both lie on its ground with Argos and Tiryns. It opens over the citadel of Mycenae.
+  {
+    id: 'mycenae', lat: 37.65, lon: 22.76, reach: 13_000,
+    home: { lat: 37.7307, lon: 22.7566, height: 900, tilt: 60, heading: 70 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

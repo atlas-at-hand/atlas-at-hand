@@ -1,0 +1,592 @@
+# The landmarks of the plain of Argos: Mycenae, the Heraion, Argos, Tiryns, Midea, Lerna and Nafplio, with the recipe each one is
+# drawn from (web/src/city/landmarks.ts and mycenae.ts know the shapes). The keys are explained at the top of content/rome/landmarks.yaml.
+# Places are those of OpenStreetMap, and of the plans named in geography.yaml. Sizes are published ones where the README's sources give
+# them, else those of the map; heights are estimates. New here: a beehive tomb (beehive), the Lion Gate (liongate), a circle of royal graves
+# (shaftgraves), the hall of a palace with its court (palatial), a vaulted passage in a wall of boulders (corbel) and the round building of
+# Tiryns (rundbau). Dates before about 700 BCE are known to some decades at best.
+
+# Mycenae: the citadel
+- {id: lion-gate, name: Lion Gate, at: [37.730912, 22.756367], turn: 312, rank: 1, evidence: standing,
+   shape: {kind: liongate, width: 2.95, depth: 13.5, height: 9.5},
+   phases: [[1250 BCE, 468 BCE, whole], [468 BCE, now, ruin]], built: "about 1250 BCE; cleared in 1841",
+   text: "The main gate of the citadel, 3.1 metres high and almost 3 wide under a lintel 4.5 metres long. Over it two lions, or lionesses, stand on either side of a column. Their heads were made apart and are lost. The relief has been in view ever since: Pausanias describes it in the 2nd century CE.", wiki: Lion Gate}
+- {id: grave-circle-a, name: Grave Circle A, at: [37.730489, 22.756441], turn: 2, rank: 1, evidence: excavated,
+   shape: {kind: shaftgraves, diameter: 27.5, height: 1.4, stelae: 9, slabs: true},
+   phases: [[1600 BCE, 1250 BCE, whole, {kind: shaftgraves, diameter: 27.5, height: 0.8, stelae: 9}], [1250 BCE, 1100 BCE, whole], [1100 BCE, 1876, grass], [1876, now, floor]], built: "about 1600 to 1500 BCE; ring of slabs about 1250 BCE; dug in 1876 and 1877",
+   text: "Six shaft graves with 19 people: 8 men, 9 women and 2 children, with about 15 kilograms of gold, masks, swords and cups. When the walls were widened about 1250 BCE, the old graves were taken inside them and ringed with a double row of slabs. Schliemann found five of the graves in 1876, and Stamatakis the sixth in 1877.", wiki: "Grave Circle A, Mycenae"}
+- {id: schliemann-trench, name: Schliemann's dig, at: [37.730507, 22.756384], turn: 140, rank: 3, evidence: excavated,
+   shape: {kind: trench, width: 26, depth: 30, height: 3},
+   phases: [[1876, 1878, whole]], built: "August to December 1876",
+   text: "Heinrich Schliemann looked for the graves of Agamemnon and his companions, which Pausanias places inside the walls. He believed that he had found them. The graves are about 300 years older than the time that the ancients gave to the Trojan War, and nobody knows whether there was an Agamemnon.", wiki: Heinrich Schliemann}
+- {id: palace-mycenae, name: Palace of Mycenae, at: [37.730318, 22.757908], turn: 284, rank: 1, evidence: excavated,
+   shape: {kind: palatial, width: 13, depth: 22, height: 6, court: [12, 15]},
+   phases: [[1400 BCE, 1190 BCE, whole], [1190 BCE, 1050 BCE, ruin], [1050 BCE, 1886, grass], [1886, now, floor]], built: "palaces from about 1400 BCE; burned about 1200 BCE; dug from the 1880s",
+   text: "The hall of the ruler, the megaron: a porch with two columns, a front room and a throne room of about 120 square metres with a round hearth between four columns. It looked on a court. A part of the hall slid down the slope to the south, so its place is partly a reconstruction.", wiki: Mycenae}
+- {id: ramp-mycenae, name: Great Ramp, at: [37.730507, 22.756896], turn: 335, rank: 3, evidence: standing,
+   shape: {kind: ramp, width: 6, depth: 24, height: 4},
+   phases: [[1250 BCE, 468 BCE, whole], [1876, now, whole]], built: "about 1250 BCE",
+   text: "The way up from the Lion Gate, past the granary and the grave circle, to the palace on the hill.", wiki: Mycenae}
+- {id: granary, name: Granary, at: [37.730687, 22.756407], turn: 45, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 13, depth: 11, height: 5},
+   phases: [[1220 BCE, 1130 BCE, whole], [1130 BCE, 900 BCE, ruin], [1921, now, floor]], built: "late 13th or 12th century BCE",
+   text: "A building against the wall beside the gate, named after burned grain in its cellar. People still used it long after the palace had burned.", wiki: "Lion Gate"}
+- {id: warrior-vase-house, name: House of the Warrior Vase, at: [37.730246, 22.756577], turn: 236, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 22, depth: 18, height: 5},
+   phases: [[1250 BCE, 1130 BCE, whole], [1130 BCE, 950 BCE, ruin], [1876, now, floor]], built: "13th century BCE",
+   text: "Schliemann found pieces of a large bowl here, on which a woman raises her arm to a row of soldiers with helmets, shields and spears. The bowl is from the 13th or 12th century BCE, perhaps from the time after the palace had burned.", wiki: Warrior Vase}
+- {id: ramp-house, name: Ramp House, at: [37.730093, 22.756771], turn: 236, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 22, depth: 14, height: 5},
+   phases: [[1250 BCE, 1190 BCE, whole], [1190 BCE, 950 BCE, ruin], [1921, now, floor]], built: "13th century BCE",
+   text: "A house below the great ramp. Beside it Stamatakis found a hoard of gold cups, jewels and a signet ring, perhaps from a robbed shaft grave.", wiki: "Panagiotis Stamatakis"}
+- {id: cult-centre, name: Cult Centre, at: [37.729824, 22.757191], turn: 214, rank: 2, evidence: excavated,
+   shape: {kind: hittite, width: 58, depth: 20, height: 5, court: [16, 8]},
+   phases: [[1250 BCE, 1190 BCE, whole], [1190 BCE, 1000 BCE, ruin], [1968, now, floor]], built: "13th century BCE",
+   text: "A row of shrines on the slope inside the western wall. The diggers found clay figures of people half a metre high, coiled snakes of clay, and a room with a hearth and a painted wall. Tsountas dug the first part in 1886.", wiki: "https://sites.dartmouth.edu/aegean-prehistory/lessons/lesson-26-narrative/", also: ["https://www.argolisculture.gr/en/list-of-monuments/acropolis-of-mycenae/"]}
+- {id: house-of-columns, name: House of Columns, at: [37.730372, 22.758749], turn: 203, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 19, depth: 30, height: 6, court: [8, 9]},
+   phases: [[1250 BCE, 1190 BCE, whole], [1190 BCE, 1000 BCE, ruin], [1890, now, floor]], built: "13th century BCE",
+   text: "A large building in the east of the citadel around a court with columns, beside the workshops. It was probably a part of the palace.", wiki: "https://www.mycenae-excavations.org/research.html"}
+- {id: artisans-workshop, name: Artisans' Workshop, at: [37.730417, 22.758522], turn: 203, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 10, depth: 25, height: 5.5},
+   phases: [[1250 BCE, 1190 BCE, whole], [1190 BCE, 1000 BCE, ruin], [1965, now, floor]], built: "13th century BCE",
+   text: "Two rows of rooms along a yard in the east of the citadel, where craftsmen worked for the palace.", wiki: "https://www.mycenae-excavations.org/research.html"}
+- {id: building-gamma, name: Building Gamma, at: [37.730741, 22.759011], turn: 166, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 25, depth: 9, height: 4.5},
+   phases: [[1240 BCE, 1190 BCE, whole], [1190 BCE, 1000 BCE, ruin], [1965, now, floor]], built: "13th century BCE",
+   text: "A house near the north-eastern end of the citadel. What it was for is not known.", wiki: "https://www.mycenae-excavations.org/research.html"}
+- {id: postern, name: North Gate, at: [37.730849, 22.758567], turn: 10, rank: 3, evidence: standing,
+   shape: {kind: corbel, width: 1.6, depth: 5.5, height: 5},
+   phases: [[1250 BCE, now, whole]], built: "about 1250 BCE",
+   text: "A smaller gate in the northern wall, without a relief. Its opening is square under a lintel; the pointed one here is a simplification.", wiki: Mycenae}
+- {id: cistern-mycenae, name: Secret Cistern, at: [37.730804, 22.759295], turn: 215, rank: 2, evidence: standing,
+   shape: {kind: corbel, width: 1.6, depth: 11, height: 4.4},
+   phases: [[1200 BCE, now, whole]], built: "about 1200 BCE; some scholars say about 1250",
+   text: "A passage under a pointed vault goes through the wall and down 99 steps to a cistern in the rock. Clay pipes brought its water from a spring outside, so that the citadel could stand a siege.", wiki: Mycenae, also: ["https://sites.dartmouth.edu/aegean-prehistory/lessons/lesson-23-narrative/"]}
+- {id: temple-mycenae, name: Temple of Mycenae, at: [37.730570, 22.757760], turn: 171, rank: 3, evidence: excavated,
+   shape: {kind: greek, width: 18, depth: 36, step: 0.8, column: 5, front: 6, side: 12, stone: poros},
+   phases: [[620 BCE, 468 BCE, whole], [468 BCE, 300 BCE, ruin], [300 BCE, 100 BCE, whole], [100 BCE, 400, ruin], [1890, now, floor, {kind: platform, width: 18, depth: 36, height: 0.6, colour: stone}]], built: "7th or 6th century BCE; mended in the 3rd",
+   text: "A temple of Hera or Athena on the top of the hill, over the ruins of the palace. The people of Argos mended it when they founded a village here in the Hellenistic age. Its columns are a reconstruction.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/acropolis-of-mycenae/"}
+
+# Mycenae: graves and houses outside the walls
+- {id: grave-circle-b, name: Grave Circle B, at: [37.730750, 22.754769], turn: 250, rank: 1, evidence: excavated,
+   shape: {kind: shaftgraves, diameter: 28, height: 1.2, stelae: 4},
+   phases: [[1650 BCE, 1500 BCE, whole], [1500 BCE, 1952, grass], [1952, now, floor]], built: "about 1650 to 1550 BCE; found in 1951",
+   text: "The older of the two circles of royal graves: 26 graves, 14 of them shafts, with 24 people. They held weapons, a face mask of electrum and a cup of rock crystal shaped like a duck. Workers who mended the tomb of Clytemnestra found the circle by chance in 1951.", wiki: "Grave Circle B, Mycenae"}
+- {id: tomb-cyclopean, name: Cyclopean Tomb, at: [37.728708, 22.749437], turn: 270, rank: 3, evidence: excavated,
+   shape: {kind: beehive, diameter: 8, height: 8, dromos: [2, 10], door: [1.4, 3]},
+   phases: [[1500 BCE, 1000 BCE, whole], [1000 BCE, 1891, grass], [1891, now, ruin]], built: "about 1500 BCE",
+   text: "Probably the oldest of the nine beehive tombs of Mycenae, built of unworked field stones, 8 metres across. Its vault has fallen in.", wiki: "de:Kyklopengrab (Mykene)"}
+- {id: tomb-epano-phournos, name: Epano Phournos Tomb, at: [37.728447, 22.751904], turn: 163, rank: 3, evidence: excavated,
+   shape: {kind: beehive, diameter: 11, height: 9, dromos: [3, 10], door: [1.8, 4]},
+   phases: [[1490 BCE, 1000 BCE, whole], [1000 BCE, 1889, grass], [1889, now, ruin]], built: "early 15th century BCE",
+   text: "One of the three oldest beehive tombs. Tsountas dug it in the 1880s; people had taken it for a gate. Its size here is an estimate.", wiki: Christos Tsountas}
+- {id: tomb-aegisthus, name: Tomb of Aegisthus, at: [37.730714, 22.755645], turn: 192, rank: 2, evidence: excavated,
+   shape: {kind: beehive, diameter: 13.96, height: 13, dromos: [4.65, 22.45], door: [2.4, 4.8]},
+   phases: [[1480 BCE, 900 BCE, whole], [900 BCE, 1922, grass], [1922, now, ruin]], built: "between about 1510 and 1450 BCE; dug in 1922",
+   text: "One of the oldest large beehive tombs, about 14 metres across. Its vault fell in long ago. The name is modern: it comes from the lover of Clytemnestra in the legend.", wiki: Tomb of Aegisthus}
+- {id: tomb-panagia, name: Panagia Tomb, at: [37.727674, 22.752450], turn: 254, rank: 3, evidence: excavated,
+   shape: {kind: beehive, diameter: 8.2, height: 8, dromos: [3.1, 13.4], door: [1.8, 4]},
+   phases: [[1440 BCE, 1000 BCE, whole], [1000 BCE, 1887, grass], [1887, now, ruin]], built: "between about 1460 and 1400 BCE",
+   text: "A beehive tomb of flat limestone slabs, named after the chapel of the Panagia 100 metres to the east. Its vault has fallen in.", wiki: "de:Panagia-Tholos"}
+- {id: tomb-lion, name: Lion Tomb, at: [37.731523, 22.755554], turn: 340, rank: 2, evidence: excavated,
+   shape: {kind: beehive, diameter: 14, height: 14.5, dromos: [5.4, 22], door: [2.6, 5.4]},
+   phases: [[1450 BCE, 1000 BCE, whole], [1000 BCE, 1892, grass], [1892, now, ruin]], built: "about 1450 BCE",
+   text: "A beehive tomb 14 metres across, named after the Lion Gate close by. Its vault has fallen in, and three large graves lie open in its floor.", wiki: "de:Löwengrab (Mykene)"}
+- {id: tomb-kato-phournos, name: Kato Phournos Tomb, at: [37.731316, 22.749652], turn: 270, rank: 3, evidence: excavated,
+   shape: {kind: beehive, diameter: 10, height: 9, dromos: [3.5, 12], door: [2, 4.2]},
+   phases: [[1430 BCE, 1000 BCE, whole], [1000 BCE, 1889, grass], [1889, now, ruin]], built: "15th century BCE",
+   text: "A beehive tomb on the slope north-west of the citadel, cleared by Tsountas. Its size here is an estimate.", wiki: Christos Tsountas}
+- {id: tomb-genii, name: Tomb of the Genii, at: [37.729877, 22.750346], turn: 301, rank: 2, evidence: standing,
+   shape: {kind: beehive, diameter: 8.4, height: 8, dromos: [3.2, 16], door: [2, 4]},
+   phases: [[1300 BCE, now, whole]], built: "about 1300 BCE; found in 1896",
+   text: "A small beehive tomb whose vault still stands whole. It is named after glass plaques with the figures of genii that Tsountas found in it. It is also called the Tomb of Orestes, without any ground.", wiki: "de:Grab der Genien (Mykene)"}
+- {id: treasury-atreus, name: Treasury of Atreus, earlier: [Great beehive tomb, 150], at: [37.726883, 22.753735], turn: 100, rank: 1, evidence: standing,
+   shape: {kind: beehive, diameter: 14.5, height: 13.2, dromos: [6, 36], door: [2.7, 5.4], columns: true},
+   phases: [[1290 BCE, 1802, whole], [1802, now, whole, {kind: beehive, diameter: 14.5, height: 13.2, dromos: [6, 36], door: [2.7, 5.4]}]], built: "about 1300 to 1250 BCE",
+   text: "The largest and finest beehive tomb of Mycenae: 14.5 metres across and 13.2 high, under the widest dome in the world for more than a thousand years. The inner stone over its door weighs about 120 tonnes. It was a grave, not a treasury; whose is not known. Green columns stood by the door until travellers and Lord Elgin took their pieces away.", wiki: Treasury of Atreus}
+- {id: tomb-clytemnestra, name: Tomb of Clytemnestra, at: [37.730696, 22.755076], turn: 160, rank: 1, evidence: standing,
+   shape: {kind: beehive, diameter: 13.5, height: 13.5, dromos: [6, 37], door: [2.7, 5.5], columns: true},
+   phases: [[1250 BCE, 250 BCE, whole], [250 BCE, 1808, grass], [1808, 1951, ruin], [1951, now, whole, {kind: beehive, diameter: 13.5, height: 13.5, dromos: [6, 37], door: [2.7, 5.5]}]], built: "about 1250 BCE; vault rebuilt in the 1950s",
+   text: "One of the last great beehive tombs. By the 3rd century BCE nobody knew of it any more, and a small theatre was built over its passage. Workers on a water pipe for the village found it in 1808, and Veli Pasha of the Morea is said to have looted it. The name comes from the legend.", wiki: Tomb of Clytemnestra, also: ["de:Grab der Klytaimnestra"]}
+- {id: theatre-mycenae, name: Theatre of Mycenae, at: [37.730408, 22.755213], turn: 175, rank: 3, evidence: excavated,
+   shape: {kind: cavea, diameter: 38, height: 5, orchestra: 11, angle: 180},
+   phases: [[250 BCE, 80 BCE, whole]], built: "3rd century BCE",
+   text: "A small theatre of the Hellenistic village. Its builders did not know that they cut into the passage of a royal tomb. A few of its seats still lie on both sides of that passage.", wiki: "de:Grab der Klytaimnestra"}
+- {id: house-shields, name: House of Shields, at: [37.729518, 22.754758], turn: 98, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 18, depth: 14, height: 5.5},
+   phases: [[1290 BCE, 1230 BCE, whole], [1230 BCE, 1050 BCE, ruin], [1953, now, floor]], built: "13th century BCE; burned before the palace",
+   text: "One of four large houses that stood side by side outside the walls. Many ivory carvings lay in it, some shaped like the tall shields of the time.", wiki: Mycenae}
+- {id: house-oil-merchant, name: House of the Oil Merchant, at: [37.729734, 22.754792], turn: 98, rank: 2, evidence: excavated,
+   shape: {kind: hittite, width: 25, depth: 16, height: 5.5},
+   phases: [[1290 BCE, 1230 BCE, whole], [1230 BCE, 1050 BCE, ruin], [1950, now, floor]], built: "13th century BCE; burned before the palace",
+   text: "Large jars for oil stood in its cellar, and clay tablets in Linear B lay in its rooms. The script writes an early form of Greek. The fire that burned the house baked the tablets and so kept them.", wiki: Linear B}
+- {id: house-sphinxes, name: House of Sphinxes, at: [37.729976, 22.754838], turn: 98, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 25, depth: 14, height: 5.5},
+   phases: [[1290 BCE, 1230 BCE, whole], [1230 BCE, 1050 BCE, ruin], [1953, now, floor]], built: "13th century BCE; burned before the palace",
+   text: "A house named after an ivory plaque with two sphinxes. It may have been a home, a workshop for the palace, or both.", wiki: Mycenae}
+- {id: west-house, name: West House, at: [37.729806, 22.754633], turn: 98, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 26, depth: 9, height: 4.5},
+   phases: [[1290 BCE, 1230 BCE, whole], [1230 BCE, 1050 BCE, ruin], [1958, now, floor]], built: "13th century BCE; burned before the palace",
+   text: "The oldest of the four houses outside the walls.", wiki: Mycenae}
+- {id: petsas-house, name: Petsas House, at: [37.731739, 22.754474], turn: 23, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 28, depth: 26, height: 5, court: [9, 9]},
+   phases: [[1370 BCE, 1320 BCE, whole], [1320 BCE, 1100 BCE, ruin], [1951, now, floor]], built: "14th century BCE; destroyed about 1320 BCE",
+   text: "Home, store and workshop in one, north-west of the citadel. Its people had to do with making pots. Dug in 1950 and 1951, and again from 2000 to 2013.", wiki: "https://research-bulletin.chs.harvard.edu/2018/08/02/report-petsas-house-mycenae/"}
+- {id: panagia-houses, name: Houses on the Panagia ridge, at: [37.727530, 22.754258], turn: 107, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 34, depth: 18, height: 4},
+   phases: [[1290 BCE, 1200 BCE, whole], [1200 BCE, 1050 BCE, ruin], [1963, now, floor]], built: "13th century BCE",
+   text: "Joined houses near the Treasury of Atreus, a rare sight of how a large family of Mycenae lived in the 13th century BCE.", wiki: Mycenae}
+- {id: chavos-bridge, name: Mycenaean bridge, at: [37.721199, 22.753019], turn: 53, rank: 2, evidence: excavated,
+   shape: {kind: corbel, width: 2.2, depth: 6, height: 4.5},
+   phases: [[1300 BCE, 200, whole], [200, now, whole, {kind: corbel, width: 2, depth: 5, height: 2.4}]], built: "13th century BCE",
+   text: "A bridge of boulders over the ravine of the Chavos, on the road from Mycenae to Prosymna. Only one end of it is left. Roads for chariots, with bridges and culverts like this, joined the citadels of the plain.", wiki: Mycenae}
+- {id: museum-mycenae, name: Museum of Mycenae, osm: w146792254, at: [37.731856, 22.756543], turn: 181, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 6, wall: travertine, roof: earth}, phases: [[1997, now, whole]], built: "1984 to 1997; opened in 2003",
+   text: "Work on the museum began in 1984 and stopped several times. It opened in July 2003. It lies on the northern slope below the citadel, with a model of the hill in its first room.", wiki: "el:Αρχαιολογικό Μουσείο Μυκηνών"}
+- {id: fichti-tower, name: Blockhouse of Fichti, at: [37.744251, 22.720661], turn: 170, rank: 3, evidence: standing,
+   shape: {kind: block, width: 11.5, depth: 11, height: 7, style: marble},
+   phases: [[350 BCE, 100 BCE, whole], [100 BCE, now, ruin, {kind: hittite, width: 11.5, depth: 11, height: 4.8}]], built: "probably 4th century BCE",
+   text: "A small fort of many-sided blocks, 11.5 by 11 metres, that watched the road to the north. Its walls still stand up to 4.8 metres high.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/ancient-tower-blockhouse-fichtia/"}
+- {id: berbati-baths, name: Roman baths of Berbati, at: [37.713200, 22.815647], turn: 175, rank: 4, evidence: excavated,
+   shape: {kind: baths, width: 22, depth: 20, height: 7},
+   phases: [[300, 560, whole], [560, now, ruin]], built: "late Roman",
+   text: "The baths of a late Roman farm or villa in the valley of Berbati. The years here are estimates.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/roman-baths-prosymni/"}
+- {id: pyrgouthi, name: Tower of Pyrgouthi, at: [37.712440, 22.825105], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: block, width: 11, depth: 11, height: 8, style: marble},
+   phases: [[300 BCE, 640, whole], [640, now, ruin, {kind: hittite, width: 20, depth: 15, height: 2.4}]], built: "Hellenistic; a farm in the 6th century CE",
+   text: "A Hellenistic tower that became a farmhouse with a wine press. It burned about the 7th century CE, and its fallen roof kept everything on its floors in place.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/pyrgouthi-prosymni/"}
+
+# The Heraion of Argos and Prosymna
+- {id: heraion-old-terrace, name: Terrace of the old temple, at: [37.692465, 22.775252], turn: 196, rank: 2, evidence: standing,
+   shape: {kind: platform, width: 55.8, depth: 34.4, height: 3.4, colour: stone},
+   phases: [[720 BCE, now, whole]], built: "8th or 7th century BCE",
+   text: "A terrace of huge rough blocks, 55.8 by 34.4 metres, which looks older than it is. It carried the first temple of Hera.", wiki: "de:Heraion von Argos"}
+- {id: heraion-old-temple, name: Old temple of Hera, at: [37.692474, 22.775252], turn: 106, rank: 2, evidence: excavated, base: low,
+   shape: {kind: greek, width: 17, depth: 39, step: 3.9, column: 5.5, front: 6, side: 14, stone: poros},
+   phases: [[650 BCE, 423 BCE, whole], [423 BCE, 300 BCE, ruin]], built: "7th century BCE; burned in 423 BCE",
+   text: "One of the oldest large temples of Greece with columns around it. It burned down in 423 BCE when the priestess Chrysis left a light too close to the garlands. The people of Argos counted their years by the priestesses of this temple.", wiki: Heraion of Argos}
+- {id: heraion-new-temple, name: New temple of Hera, at: [37.692015, 22.775059], turn: 106, rank: 1, evidence: excavated,
+   shape: {kind: greek, width: 19, depth: 39, step: 1.2, column: 7.4, front: 6, side: 12, stone: poros},
+   phases: [[410 BCE, 400, whole], [400, 900, ruin], [900, 1892, grass, {kind: earthwork, width: 24, depth: 46, height: 1.2, form: platform}], [1892, now, floor, {kind: platform, width: 19, depth: 39, height: 1, colour: stone}]], built: "about 420 to 410 BCE, by Eupolemos of Argos",
+   text: "The temple that followed the burned one, with 6 by 12 columns. In it sat the statue of Hera in gold and ivory by Polykleitos of Argos. Only its foundation is left.", wiki: Heraion of Argos}
+- {id: heraion-south-stoa, name: South Stoa, at: [37.691620, 22.774979], turn: 196, rank: 3, evidence: excavated,
+   shape: {kind: stoa, width: 45, depth: 9, height: 5.5, stone: poros},
+   phases: [[445 BCE, 400, whole], [400, now, ruin]], built: "5th century BCE",
+   text: "A hall with columns that opened to the plain, at the head of a broad flight of steps up from the road.", wiki: "de:Heraion von Argos"}
+- {id: heraion-north-stoa, name: North Stoa, at: [37.692249, 22.775150], turn: 196, rank: 3, evidence: excavated,
+   shape: {kind: stoa, width: 62.1, depth: 9.2, height: 5, stone: poros},
+   phases: [[590 BCE, 400, whole], [400, now, ruin]], built: "7th or 6th century BCE",
+   text: "A hall of 62 metres at the foot of the old terrace, one of the oldest stoas that are known.", wiki: "de:Heraion von Argos"}
+- {id: heraion-east-hall, name: Hall with three rows of columns, at: [37.691925, 22.775638], turn: 262, rank: 4, evidence: excavated,
+   shape: {kind: block, width: 29, depth: 17, height: 6, style: plaster, roof: hip},
+   phases: [[440 BCE, 400, whole], [400, now, ruin, {kind: hittite, width: 29, depth: 17, height: 1.6}]], built: "5th century BCE",
+   text: "A hall of 29 by 17 metres with three rows of five columns inside. What it was for is not known; perhaps people were let into secret rites here.", wiki: "fr:Héraion d'Argos"}
+- {id: heraion-west-hall, name: Banquet hall, at: [37.691979, 22.774343], turn: 106, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 30, depth: 27, height: 5, court: [14, 12]},
+   phases: [[400 BCE, 400, whole], [400, now, ruin]], built: "about 400 BCE; others say 6th century BCE",
+   text: "Rooms with couches around a court, where the guests of the festival ate. At the festival a hundred oxen were given to Hera.", wiki: "de:Heraion von Argos"}
+- {id: heraion-baths, name: Roman baths of the Heraion, at: [37.691728, 22.773888], turn: 196, rank: 4, evidence: excavated,
+   shape: {kind: baths, width: 24, depth: 18, height: 6},
+   phases: [[120, 400, whole], [400, now, ruin]], built: "Roman",
+   text: "Baths that were added below the terraces in Roman times.", wiki: "fr:Héraion d'Argos"}
+- {id: tholos-prosymna, name: Tomb of Prosymna, at: [37.695955, 22.769843], turn: 250, rank: 2, evidence: excavated,
+   shape: {kind: beehive, diameter: 9.5, height: 9, dromos: [3, 17], door: [2, 4]},
+   phases: [[1450 BCE, 900 BCE, whole], [900 BCE, 1878, grass], [1878, now, ruin]], built: "15th century BCE; dug in 1878",
+   text: "The beehive tomb of the lords of Prosymna, about 550 metres from the later sanctuary. Stamatakis dug it in 1878. Its size here is an estimate from the map.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/tholotos-tafos-prosymnis/"}
+
+# Argos: the Aspis and the Deiras
+- {id: aspis-houses, name: Village of the Aspis, at: [37.643159, 22.723236], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: hittite, width: 26, depth: 12, height: 3.6, court: [8, 5]},
+   phases: [[1800 BCE, 1600 BCE, whole], [1902, now, floor]], built: "about 2000 to 1600 BCE",
+   text: "On this hill lay the main town of the plain before Mycenae grew great. About 1700 BCE its houses stood in a ring along a wall around the top. People left it about 1600 BCE.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/lofos-aspidos-deiras-argos/"}
+- {id: apollo-deiradiotes, name: Sanctuary of Apollo Deiradiotes, at: [37.641918, 22.720647], turn: 115, rank: 2, evidence: excavated,
+   shape: {kind: greek, width: 12, depth: 22, step: 1, column: 5, front: 6, side: 11, stone: poros},
+   phases: [[550 BCE, 400, whole], [400, 520, ruin], [520, 1500, grass, {kind: platform, width: 14, depth: 24, height: 0.6, colour: stone}], [1902, now, floor, {kind: platform, width: 14, depth: 24, height: 0.6, colour: stone}]], built: "cult from the 8th century BCE",
+   text: "Apollo had an oracle here in the saddle between the two hills. Pausanias tells that a priestess tasted the blood of a lamb once a month and then spoke for the god. The temple itself is hardly known, and this one is a guess.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/iera-apollonos-deiradioti-athinas-oksyderkous-lofos-aspidos-argous/"}
+- {id: apollo-altar, name: Altar of Apollo, at: [37.641819, 22.720920], turn: 115, rank: 4, evidence: excavated,
+   shape: {kind: platform, width: 14, depth: 4, height: 1.2, colour: stone},
+   phases: [[550 BCE, 400, whole], [1902, now, floor]], built: "6th to 3rd century BCE",
+   text: "A long altar to the east of the temple.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/iera-apollonos-deiradioti-athinas-oksyderkous-lofos-aspidos-argous/"}
+- {id: deiras-basilica, name: Basilica on the Deiras, at: [37.641936, 22.720636], turn: 295, rank: 4, evidence: excavated,
+   shape: {kind: block, width: 14, depth: 24, height: 8, style: plaster, roof: hip},
+   phases: [[520, 700, whole], [700, 1000, ruin, {kind: hittite, width: 14, depth: 24, height: 2}]], built: "early 6th century",
+   text: "Christians built a church with three aisles over the temple of Apollo.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/iera-apollonos-deiradioti-athinas-oksyderkous-lofos-aspidos-argous/"}
+- {id: athena-oxyderkes, name: Round building of Athena Oxyderkes, at: [37.641738, 22.721181], turn: 115, rank: 4, evidence: excavated,
+   shape: {kind: rotunda, diameter: 9, height: 6},
+   phases: [[300 BCE, 390, whole]], built: "Hellenistic",
+   text: "Remains of a round building on the eastern terrace suggest a temple of Athena the Sharp-sighted. Its height and columns are not known.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/iera-apollonos-deiradioti-athinas-oksyderkous-lofos-aspidos-argous/"}
+- {id: prophet-elias-aspis, name: Church of the Prophet Elias, at: [37.643303, 22.723145], turn: 274, rank: 4, evidence: standing,
+   shape: {kind: block, width: 8, depth: 15, height: 5.5, style: plaster, roof: hip},
+   phases: [[1710, now, whole]], built: "possibly early 18th century",
+   text: "The small church on the top of the Aspis, over the oldest town.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/the-sacred-church-of-prophitis-elias-aspida-hill-argos/"}
+
+# Argos: the Larisa
+- {id: larisa-castle, name: Castle of Larisa, at: [37.638103, 22.715414], turn: 160, rank: 1, evidence: standing,
+   shape: {kind: hittite, width: 26, depth: 22, height: 9},
+   phases: [[960, 1822, whole], [1822, now, ruin]], built: "about the 10th to 12th century, on ancient walls",
+   text: "The castle on the hill of Argos, 289 metres high, on the walls of the ancient upper city. Leon Sgouros held it against the crusaders until 1212. Franks, Venetians and Ottomans enlarged it. In July 1822 Demetrios Ypsilantis kept the army of Dramali busy here for twelve days.", wiki: Larisa (Argos)}
+- {id: zeus-larisaios, name: Temple of Zeus Larisaios, at: [37.638336, 22.715459], turn: 100, rank: 3, evidence: excavated,
+   shape: {kind: greek, width: 11, depth: 20, step: 0.8, column: 4.6, front: 4, side: 0, stone: poros},
+   phases: [[550 BCE, 390, whole], [390, 960, ruin]], built: "about the 6th century BCE",
+   text: "Zeus and Athena had temples on the top of the Larisa. Pausanias saw the one of Zeus without its roof. Only cuttings and stones are left, so its form is a guess.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/larissa-castle-argos/"}
+- {id: larisa-church, name: Church of the Panagia in the castle, at: [37.638525, 22.715493], turn: 280, rank: 4, evidence: excavated,
+   shape: {kind: block, width: 9, depth: 14, height: 7, style: plaster, roof: hip},
+   phases: [[1174, 1700, whole], [1700, now, ruin, {kind: hittite, width: 9, depth: 14, height: 2.5}]], built: "1174",
+   text: "A church of 1174 in the keep, as an inscription says. Its walls still stand low.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/panagia-kastro-karya-argos/", also: [Larisa (Argos)]}
+- {id: portokalousa, name: Monastery of the Panagia Katakekrymeni, at: [37.638437, 22.718775], turn: 60, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 12, depth: 25, height: 8, side: 4, top: 17, tip: stages},
+   phases: [[1000, 1750, whole, {kind: block, width: 9, depth: 18, height: 6, style: plaster, roof: hip}], [1750, now, whole]], built: "believed to be from the 10th century; mostly 18th and 19th",
+   text: "A monastery half in the rock of the Larisa. It is also called Portokalousa, because people throw oranges at newly married couples on its feast on 21 November.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/the-sacred-church-of-the-eisodia-presentation-of-the-theotokos-panagia-portokalousa-argos/"}
+
+# Argos: the ancient city
+- {id: theatre-argos, name: Theatre of Argos, at: [37.631620, 22.719540], turn: 107, rank: 1, evidence: standing,
+   shape: {kind: cavea, diameter: 138, height: 27, orchestra: 26, angle: 170, stage: [38, 7, 6]},
+   phases: [[300 BCE, 400, whole], [400, 1890, grass], [1890, now, ruin]], built: "about 300 BCE; changed under Hadrian",
+   text: "One of the largest theatres of Greece, for about 20,000 people. Its middle part is cut into the rock of the Larisa and still has 83 rows; the sides stood on banks of earth and are gone. The Fourth National Assembly of the Greeks met in it in July and August 1829.", wiki: "el:Αρχαίο θέατρο Άργους"}
+- {id: odeon-argos, name: Odeon of Argos, at: [37.630640, 22.719086], turn: 124, rank: 2, evidence: excavated,
+   shape: {kind: cavea, diameter: 44, height: 10, orchestra: 11, angle: 180, stage: [24, 5, 7], roof: true},
+   phases: [[450 BCE, 100, whole, {kind: cavea, diameter: 56, height: 9, orchestra: 16, angle: 120}], [100, 390, whole], [390, 1950, grass], [1950, now, ruin]], built: "seats in the 5th century BCE; roofed hall in the 2nd century CE",
+   text: "In the 5th century BCE straight rows of seats were cut here into the slope, probably for the assembly of the citizens, since Argos was then a democracy. The Romans built a small roofed theatre over them. The first rows are drawn round here, though they were straight.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/ancient-theatre-argos/"}
+- {id: baths-argos, name: Roman baths, at: [37.631117, 22.720017], turn: 111, rank: 1, evidence: standing,
+   shape: {kind: baths, width: 37, depth: 76, height: 14},
+   phases: [[100, 600, whole], [600, now, ruin]], built: "about 100 CE; baths under Hadrian",
+   text: "Built about 100 CE as a sanctuary, probably of Sarapis or Asclepius, with a crypt that held three sarcophagi, and turned into baths under Hadrian. People bathed here until the 5th or 6th century. A brick wall still stands 11 metres high.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/sarapeion-asklepieion-thermes-a-argos/"}
+- {id: kriterion, name: Kriterion and nymphaeum, at: [37.633212, 22.719652], turn: 112, rank: 2, evidence: standing,
+   shape: {kind: platform, width: 40, depth: 22, height: 4, colour: stone},
+   phases: [[550 BCE, now, whole]], built: "terrace 6th century BCE; nymphaeum 124 to 125 CE",
+   text: "A terrace on the slope with a wall of many-sided stones. Its name means the place of judgement: in the legend, Danaus judged his daughter Hypermnestra here for sparing her husband.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/adrianeio-ydragogeio-kritirio/"}
+- {id: nymphaeum-argos, name: Nymphaeum of Hadrian, at: [37.633275, 22.719584], turn: 112, rank: 3, evidence: standing,
+   shape: {kind: niche, width: 13, depth: 7, height: 8, figure: 2.4},
+   phases: [[125, 450, whole], [450, now, ruin, {kind: hittite, width: 13, depth: 10, height: 5}]], built: "124 to 125 CE", base: low,
+   text: "The end of the aqueduct that Hadrian gave to Argos. The water ran into a basin below a statue of the emperor as a naked hero.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/adrianeio-ydragogeio-kritirio/"}
+- {id: hypostyle-argos, name: Hall with sixteen columns, at: [37.630658, 22.720959], turn: 65, rank: 3, evidence: excavated,
+   shape: {kind: block, width: 33, depth: 33, height: 8, style: plaster, roof: hip},
+   phases: [[460 BCE, 390, whole], [390, 600, ruin, {kind: hittite, width: 33, depth: 33, height: 2.4}], [1952, now, floor, {kind: platform, width: 33, depth: 33, height: 0.5, colour: stone}]], built: "5th century BCE",
+   text: "A square hall on the west side of the agora, probably for the council of the democracy. It is among the buildings that are said to have been destroyed by the Goths of Alaric in 396 or 397. Its place in the fenced ground is an estimate.", wiki: "Argos, Peloponnese"}
+- {id: south-stoa-argos, name: South Stoa of the agora, at: [37.629651, 22.721789], turn: 25, rank: 3, evidence: excavated,
+   shape: {kind: stoa, width: 84, depth: 9, height: 6, stone: poros},
+   phases: [[450 BCE, 390, whole], [390, 600, ruin]], built: "5th century BCE",
+   text: "A long hall of columns along the south side of the agora. Its place and size are estimates.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/the-roman-agora-argos/"}
+- {id: agora-tholos, name: Round fountain of the agora, at: [37.630254, 22.721675], turn: 30, rank: 4, evidence: excavated,
+   shape: {kind: rotunda, diameter: 8, height: 8},
+   phases: [[150, 390, whole]], built: "2nd century CE",
+   text: "A round fountain house in the middle of the agora. Its place and size are estimates.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/the-roman-agora-argos/"}
+- {id: temple-lykeios, name: Temple of Apollo Lykeios, at: [37.630524, 22.722640], turn: 100, rank: 2, evidence: inferred,
+   shape: {kind: greek, width: 16, depth: 34, step: 1, column: 6, front: 6, side: 13, stone: poros},
+   phases: [[600 BCE, 390, whole], [390, 500, ruin]], built: "archaic",
+   text: "The chief sanctuary of the city, as Pausanias says, whose sign was a wolf. It has not been found, and this temple stands by the agora only as a guess.", wiki: "https://en.wikipedia.org/wiki/Argos,_Peloponnese"}
+- {id: aphrodision, name: Sanctuary of Aphrodite, at: [37.629956, 22.718870], turn: 110, rank: 3, evidence: excavated,
+   shape: {kind: greek, width: 6, depth: 13, step: 0.6, column: 4, front: 4, side: 0, stone: poros},
+   phases: [[430 BCE, 390, whole], [390, 600, ruin]], built: "5th century BCE",
+   text: "A small temple of Aphrodite beside the odeon. It was destroyed at the end of the 4th century CE.", wiki: "Argos, Peloponnese"}
+- {id: temple-k, name: Temple K, at: [37.629076, 22.723436], turn: 142, rank: 4, evidence: excavated,
+   shape: {kind: temple, width: 11, depth: 19, podium: 1.6, column: 6.5, front: 4},
+   phases: [[130, 390, whole], [390, 600, ruin], [1990, now, floor, {kind: platform, width: 15, depth: 22, height: 0.7, colour: stone}]], built: "Roman",
+   text: "The excavators call this small Roman temple south-east of the agora by a letter. Its columns are a guess.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/the-roman-agora-argos/"}
+- {id: isis-argos, name: Sanctuary of Isis, at: [37.629778, 22.726127], turn: 110, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 13, depth: 16, height: 5, court: [5, 5]},
+   phases: [[200 BCE, 390, whole], [390, 500, ruin], [1990, now, floor]], built: "Hellenistic and Roman",
+   text: "OpenStreetMap names this small dug ground after Isis, the goddess from Egypt. Its years and form here are estimates.", wiki: "Argos, Peloponnese"}
+- {id: kylarabis, name: Gymnasium of Kylarabis, at: [37.626075, 22.733543], turn: 280, rank: 3, evidence: inferred,
+   shape: {kind: hittite, width: 60, depth: 50, height: 5, court: [40, 32]},
+   phases: [[400 BCE, 390, whole], [390, 500, ruin]], built: "before 272 BCE",
+   text: "The sports ground by the eastern gate, where Pyrrhus let his men in at night in 272 BCE. It has not been found, and its place is an estimate.", wiki: Battle of Argos}
+- {id: basilica-argos, name: Early Christian basilica, at: [37.629068, 22.727592], turn: 278, rank: 3, evidence: excavated,
+   shape: {kind: block, width: 20, depth: 34, height: 10, style: plaster, roof: hip},
+   phases: [[450, 640, whole], [640, 900, ruin, {kind: hittite, width: 20, depth: 34, height: 2.4}], [1990, now, floor, {kind: platform, width: 28, depth: 29, height: 0.4, colour: stone}]], built: "5th or 6th century",
+   text: "One of the churches of late antiquity. Argos had a bishop by 448.", wiki: "Argos, Peloponnese"}
+
+# Argos: Byzantine to modern
+- {id: koimisi-argos, name: Church of the Dormition, at: [37.628167, 22.719314], turn: 292, rank: 3, evidence: standing,
+   shape: {kind: crossed, width: 11, depth: 21, height: 7.5, dome: 5, top: 13},
+   phases: [[1100, now, whole]], built: "about the 11th or 12th century",
+   text: "The old church in the cemetery of Argos, with a dome over four columns, like the ones at Chonika and Merbaka.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/the-sacred-church-of-koimisi-of-the-theotokos-in-neo-iraio/"}
+- {id: mosque-argos, name: Church of Saint Constantine, earlier: [Mosque of the Karamoutza quarter, 1871], at: [37.629059, 22.727876], turn: 324, rank: 3, evidence: standing,
+   shape: {kind: mosque, width: 13, depth: 13, height: 8, dome: 11, top: 13, minarets: [{at: [8, 6], height: 22}]},
+   phases: [[1575, 1822, whole], [1822, 1871, ruin, {kind: block, width: 17, depth: 13, height: 8, style: plaster}], [1871, now, whole, {kind: crossed, width: 15, depth: 20, height: 8, dome: 9, top: 13}]], built: "a mosque of the 16th or 17th century; church since the 19th",
+   text: "The only mosque of Ottoman Argos that still stands. It became a church after the war of independence.", wiki: "Argos, Peloponnese"}
+- {id: barracks-argos, name: Kapodistrias Barracks, osm: w161786598, at: [37.634482, 22.725352], turn: 119, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 8, wall: plaster, roof: tiles}, phases: [[1695, 1790, whole], [1790, 1828, ruin], [1828, now, whole]], built: "1690s, by the Venetians; rebuilt in 1828 and 1829",
+   text: "A hospital of the Venetians, then a market, inn and post of the Ottomans. Kapodistrias made it into barracks for the cavalry. It was to be pulled down in the 1970s, and was listed in 1978 instead. The Byzantine Museum of the Argolid is in its western wing.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/byzantino-mouseio-argolidas-argos/"}
+- {id: town-hall-argos, name: Old town hall of Argos, osm: w802141609, at: [37.634806, 22.729213], turn: 190, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 8, wall: plaster, roof: tiles}, phases: [[1830, now, whole]], built: "1830",
+   text: "Built under Kapodistrias, when Argos rose anew after the war. It has been a court and the seat of the town's elders.", wiki: "el:Άργος"}
+- {id: kallergis-house, name: Archaeological Museum of Argos, earlier: [House of Kallergis, 1957], osm: w161786599, at: [37.634653, 22.726738], turn: 118, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, roof: tiles}, phases: [[1830, now, whole]], built: "1830; museum since 1957 to 1961",
+   text: "The house of General Dimitrios Kallergis, built in 1830. It became the museum of Argos, with a new wing that French archaeologists paid for. It holds an armour of the 8th century BCE from a warrior's grave.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/the-archaeological-museum-of-argos/"}
+- {id: gordon-house, name: House of Gordon, osm: w807740366, at: [37.638682, 22.726304], turn: 115, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, roof: tiles}, phases: [[1829, now, whole]], built: "about 1829",
+   text: "The house of the Scottish officer Thomas Gordon, who fought in the war of independence, wrote its history and found the Heraion in 1831.", wiki: "Argos, Peloponnese"}
+- {id: makrygiannis-house, name: House of Makrygiannis, at: [37.636954, 22.723012], turn: 106, rank: 4, evidence: standing,
+   shape: {kind: block, width: 11, depth: 9, height: 6, style: plaster, roof: hip},
+   phases: [[1830, 1960, whole], [1960, now, ruin, {kind: hittite, width: 11, depth: 9, height: 4}]], built: "about 1830",
+   text: "The general Yannis Makrygiannis was stationed in Argos and began to write his memoirs here on 26 February 1829. The years of his house are estimates.", wiki: "Yannis Makriyannis"}
+- {id: saint-peter-argos, name: Church of Saint Peter, osm: w87806272, at: [37.634761, 22.728350], turn: 270, rank: 1, evidence: standing,
+   shape: {kind: domed, width: 22, depth: 33, height: 12, dome: {diameter: 9, top: 22, surface: lead}, colour: ochre, corners: {diameter: 4, top: 21, surface: lead}},
+   phases: [[1868, now, whole]], built: "after 1865",
+   text: "The main church of Argos, named after Peter, its bishop in the 9th and 10th centuries and now its patron saint. The floor of an older church of Saint Nicholas was found beside it in 2015 and 2016.", wiki: "el:Άργος"}
+- {id: market-argos, name: Neoclassical market, osm: w802050141, at: [37.635957, 22.725760], turn: 35, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 7, wall: plaster, roof: tiles, arcades: 4.5}, phases: [[1889, now, whole]], built: "1889",
+   text: "The market hall of the town, with an open row of arches along its middle.", wiki: "Argos, Peloponnese"}
+- {id: station-argos, name: Argos station, osm: w98651223, at: [37.632029, 22.736335], turn: 257, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 8, wall: plaster, roof: tiles}, phases: [[1886, now, whole]], built: "1886",
+   text: "The railway from Corinth came to Argos in 1886, and a branch ran to Nafplio. The last trains ran in 2011.", wiki: "de:Bahnstrecke Korinth–Kalamata"}
+- {id: school-argos, name: School of Kapodistrias, osm: w802588100, at: [37.633484, 22.727601], turn: 117, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 6, wall: plaster, roof: tiles}, phases: [[1830, now, whole]], built: "1830, by Lampros Zavos",
+   text: "A school for 300 pupils, one of those that Kapodistrias had built all over the new state. It fell into ruin later and was repaired in its present form in 1932.", wiki: "el:Άργος"}
+
+# Tiryns
+- {id: rundbau-tiryns, name: Round building of Tiryns, at: [37.598750, 22.800386], turn: 167, rank: 1, evidence: excavated,
+   shape: {kind: rundbau, diameter: 28, height: 14},
+   phases: [[2500 BCE, 2200 BCE, whole], [2200 BCE, 2050 BCE, ruin], [2050 BCE, 1500 BCE, grass]], built: "between about 2500 and 2200 BCE",
+   text: "A great round building of mud brick, 28 metres across, stood on the top of Tiryns a thousand years before the palace. It may have been a store, a fort or the seat of a ruler. Its height and roof are a reconstruction. The palace was later built over it.", wiki: Tiryns, also: ["https://www.argolisculture.gr/en/list-of-monuments/the-mycenaean-acropolis-of-tiryns/"]}
+- {id: palace-tiryns, name: Palace of Tiryns, at: [37.598894, 22.800323], turn: 167, rank: 1, evidence: excavated,
+   shape: {kind: palatial, width: 13, depth: 24, height: 6.5, court: [20, 16]},
+   phases: [[1380 BCE, 1190 BCE, whole], [1190 BCE, 1120 BCE, ruin], [1050 BCE, 1884, grass], [1884, now, floor]], built: "14th and 13th centuries BCE; dug in 1884 and 1885",
+   text: "The best kept plan of a Mycenaean palace: a hall of 11.8 by 9.8 metres with a round hearth between four columns and a place for the throne, behind a porch and a court with columns on three sides. Frescoes showed women with boxes and a boar hunt.", wiki: Tiryns}
+- {id: building-t, name: Hall in the ruins, at: [37.598885, 22.800341], turn: 167, rank: 3, evidence: excavated,
+   shape: {kind: megaron, width: 7, depth: 21, height: 4.5, porch: 4},
+   phases: [[1120 BCE, 1050 BCE, whole]], built: "12th century BCE",
+   text: "After the fire people built a narrower hall into the ruins of the great one. The throne kept its place. So somebody still wanted to rule in the way of the old kings.", wiki: "de:Tiryns"}
+- {id: small-megaron, name: Small hall of Tiryns, at: [37.599002, 22.800447], turn: 167, rank: 3, evidence: excavated,
+   shape: {kind: palatial, width: 7, depth: 13, height: 5, court: [11, 9]},
+   phases: [[1330 BCE, 1190 BCE, whole], [1190 BCE, 1050 BCE, ruin], [1884, now, floor]], built: "13th century BCE",
+   text: "A second hall with its own court beside the great one.", wiki: "fr:Tirynthe"}
+- {id: gate-tiryns, name: Main gate of Tiryns, at: [37.598984, 22.800818], turn: 5, rank: 2, evidence: standing,
+   shape: {kind: hittite, width: 12, depth: 6, height: 8, gate: true, socle: 3},
+   phases: [[1230 BCE, 1190 BCE, whole], [1190 BCE, now, ruin]], built: "13th century BCE",
+   text: "A gate of the size of the Lion Gate of Mycenae, in a narrow passage between two walls. Whoever broke in stood under attack from both sides. If it had a relief, nothing is left of it.", wiki: Tiryns}
+- {id: propylon-tiryns, name: Great gateway of the palace, at: [37.598507, 22.800697], turn: 77, rank: 3, evidence: excavated,
+   shape: {kind: megaron, width: 13, depth: 13, height: 5.5, porch: 4},
+   phases: [[1230 BCE, 1190 BCE, whole], [1190 BCE, 1000 BCE, ruin], [1884, now, floor, {kind: hittite, width: 13, depth: 13, height: 3}]], built: "13th century BCE",
+   text: "A gate building with two porches between the outer court and the courts of the palace.", wiki: Tiryns}
+- {id: east-gallery, name: East Gallery, at: [37.598534, 22.800885], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: corbel, width: 1.7, depth: 28, height: 5, bays: 6},
+   phases: [[1230 BCE, now, whole]], built: "13th century BCE",
+   text: "A passage inside the wall under a pointed vault of huge stones, with six rooms along it, perhaps stores. Its walls are polished by the flocks of sheep that sheltered here for centuries.", wiki: Tiryns}
+- {id: south-gallery, name: South Gallery, at: [37.598093, 22.800526], turn: 77, rank: 3, evidence: standing,
+   shape: {kind: corbel, width: 1.7, depth: 20, height: 5, bays: 5},
+   phases: [[1230 BCE, now, whole]], built: "13th century BCE",
+   text: "The second vaulted passage in the walls, with five rooms.", wiki: Tiryns}
+- {id: cistern-tiryns, name: Tunnels to the springs, at: [37.600162, 22.799569], turn: 70, rank: 3, evidence: standing,
+   shape: {kind: corbel, width: 1.5, depth: 9, height: 3.6},
+   phases: [[1200 BCE, now, whole]], built: "about 1200 BCE; found in 1962",
+   text: "Two passages lead from the lower citadel under the wall and down to water outside.", wiki: Tiryns}
+- {id: hera-tiryns, name: Temple of Hera at Tiryns, at: [37.598894, 22.800341], turn: 167, rank: 3, evidence: inferred,
+   shape: {kind: megaron, width: 7, depth: 20, height: 5, porch: 3.5},
+   phases: [[750 BCE, 468 BCE, whole], [468 BCE, 100 BCE, ruin]], built: "8th or 7th century BCE",
+   text: "Archaeologists long argued whether the narrow building in the great hall was a temple of Hera or a hall of the 12th century BCE. The goddess had a sanctuary at Tiryns; this temple stands for it and may never have been here.", wiki: "de:Tiryns"}
+- {id: tholos-tiryns, name: Beehive tomb of Tiryns, at: [37.598727, 22.813348], turn: 270, rank: 2, evidence: standing,
+   shape: {kind: beehive, diameter: 8.5, height: 8, dromos: [3, 13], door: [1.8, 3.8]},
+   phases: [[1250 BCE, now, whole]], built: "13th century BCE; dug in 1913",
+   text: "A beehive tomb on the slope of the hill of Profitis Ilias, a kilometre from the citadel. The Romans used it as an oil press. Its place here is right to about 100 metres.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/tholos-tomb-of-tiryns/"}
+- {id: dam-tiryns, name: Dam of Tiryns, at: [37.607721, 22.843143], turn: 136, rank: 1, evidence: standing,
+   shape: {kind: earthwork, width: 300, depth: 60, height: 9, form: ridge},
+   phases: [[1200 BCE, now, whole]], built: "13th or early 12th century BCE",
+   text: "A bank of earth and boulders about 10 metres high and 300 long. With a canal of 1.5 kilometres it sent the stream that ran past Tiryns into another bed, probably after a flood had buried a part of the lower town. The stream still runs in the new bed.", wiki: "de:Damm von Tiryns", also: ["https://www.argolisculture.gr/en/list-of-monuments/the-mycenaean-dam-of-tiryns/"]}
+- {id: farm-school, name: Farm school of Tiryns, at: [37.597248, 22.800487], turn: 155, rank: 3, evidence: standing,
+   shape: {kind: compound, width: 46, depth: 52, height: 7, patios: [1, 2], paint: white},
+   phases: [[1829, now, whole]], built: "1829",
+   text: "The first farm school of Greece, which Kapodistrias founded beside the ruins. It later became a prison.", wiki: Tiryns}
+
+# Midea and Dendra
+- {id: midea-megaron, name: Hall of Midea, at: [37.649792, 22.841554], turn: 200, rank: 3, evidence: excavated,
+   shape: {kind: palatial, width: 8, depth: 15, height: 5, court: [10, 8]},
+   phases: [[1240 BCE, 1190 BCE, whole], [1190 BCE, 1000 BCE, ruin], [1995, now, floor]], built: "13th century BCE",
+   text: "Midea was the third great citadel of the plain, on the highest hill of the three. An earthquake at the end of the 13th century BCE broke its walls and houses, and a skeleton was found crushed below the fallen stones. The place of the hall on the terraces is an estimate.", wiki: Midea (Argolid), also: ["https://www.argolisculture.gr/en/list-of-monuments/the-acropolis-of-midea/"]}
+- {id: midea-east-gate, name: East Gate of Midea, at: [37.649899, 22.843122], turn: 60, rank: 3, evidence: standing,
+   shape: {kind: hittite, width: 11, depth: 6, height: 7, gate: true, socle: 3},
+   phases: [[1250 BCE, 1190 BCE, whole], [1190 BCE, now, ruin]], built: "13th century BCE",
+   text: "One of the two gates of the citadel, with a guard room beside it.", wiki: Midea (Argolid)}
+- {id: midea-west-gate, name: West Gate of Midea, at: [37.650045, 22.840555], turn: 275, rank: 4, evidence: standing,
+   shape: {kind: hittite, width: 11, depth: 6, height: 7, gate: true, socle: 3},
+   phases: [[1250 BCE, 1190 BCE, whole], [1190 BCE, now, ruin]], built: "13th century BCE",
+   text: "The western gate, with stores and workshops behind it.", wiki: Midea (Argolid)}
+- {id: tholos-dendra, name: Beehive tomb of Dendra, at: [37.656745, 22.825295], turn: 250, rank: 2, evidence: excavated,
+   shape: {kind: beehive, diameter: 7.3, height: 7, dromos: [2.5, 17.9], door: [1.6, 3.4]},
+   phases: [[1400 BCE, 900 BCE, whole], [900 BCE, 1926, grass], [1926, now, ruin]], built: "about 1400 BCE; dug in 1926",
+   text: "A royal tomb whose graves had not been robbed. Men and women had been buried in it with a gold cup with octopuses, a silver beaker with hunters and other treasure.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/the-mycenaean-necropolis-at-dendra/"}
+- {id: panoply-dendra, name: Grave of the panoply, at: [37.656655, 22.825681], turn: 250, rank: 3, evidence: excavated,
+   shape: {kind: earthwork, width: 12, depth: 12, height: 1.6, form: cone},
+   phases: [[1400 BCE, 900 BCE, whole], [1960, now, whole]], built: "end of the 15th century BCE; dug in 1960",
+   text: "In a chamber tomb here lay a whole suit of armour of bronze plates, the oldest that is known from Europe, with a helmet of boar's tusks.", wiki: Dendra panoply}
+
+# Lerna and Myloi
+- {id: house-of-the-tiles, name: House of the Tiles, at: [37.551175, 22.718313], turn: 104, rank: 1, evidence: excavated,
+   shape: {kind: block, width: 12, depth: 25, height: 8, style: plaster, roof: hip},
+   phases: [[2350 BCE, 2200 BCE, whole], [2200 BCE, 1700 BCE, grass, {kind: earthwork, width: 19, depth: 19, height: 2.2, form: cone}], [1956, now, floor, {kind: hittite, width: 12, depth: 25, height: 2}]], built: "about 2300 BCE; burned about 2200 BCE",
+   text: "A house of two floors, 12 by 25 metres, under one of the oldest roofs of baked tiles that are known. More than 150 seal marks in clay show that goods were stored and counted here. After the fire people heaped a round mound over the ruin, ringed it with stones and built nothing on it for centuries.", wiki: House of the Tiles}
+- {id: lerna-shelter, name: Shelter over the House of the Tiles, at: [37.551175, 22.718313], turn: 104, rank: 4, evidence: standing, base: low,
+   shape: {kind: pavilion, width: 22, depth: 34, height: 6, colour: grey, open: true},
+   phases: [[1960, now, whole]], built: "about 1960",
+   text: "A roof that keeps the rain off the walls of mud brick.", wiki: Lerna}
+- {id: lerna-shaft-graves, name: Shaft graves of Lerna, at: [37.551292, 22.718143], turn: 100, rank: 4, evidence: excavated,
+   shape: {kind: hittite, width: 6, depth: 8, height: 1.2},
+   phases: [[1700 BCE, 1500 BCE, whole], [1956, now, floor]], built: "between about 1700 and 1600 BCE",
+   text: "Two royal graves, dug into the old mound about the time of the grave circles of Mycenae. They were found empty.", wiki: Lerna}
+- {id: kiveri-castle, name: Castle of Kiveri, at: [37.554733, 22.710166], turn: 60, rank: 2, evidence: standing,
+   shape: {kind: block, width: 13, depth: 13, height: 16, style: marble},
+   phases: [[1250, 1480, whole], [1480, 1850, ruin, {kind: hittite, width: 13, depth: 13, height: 12}], [1850, now, ruin, {kind: hittite, width: 13, depth: 13, height: 6}]], built: "13th century",
+   text: "A castle of the Franks with six towers on the hill of Pontinos, where Pausanias had seen a ruined temple of Athena. It guarded the road to Arcadia. The tower in the middle still stood several floors high in the 19th century.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/castle-kiveri-myloi/"}
+- {id: lerna-mills, name: Mills of Lerna, at: [37.553405, 22.716894], turn: 80, rank: 2, evidence: standing,
+   shape: {kind: block, width: 18, depth: 11, height: 7, style: plaster, roof: hip},
+   phases: [[1690, now, whole]], built: "Ottoman and Venetian",
+   text: "Watermills on the strong springs of Lerna gave the village its name, Myloi. On 25 June 1825 a few hundred Greeks under Ypsilantis and Makrygiannis held them against the army of Ibrahim Pasha and so saved the stores of Nafplio.", wiki: Battle of the Lerna Mills}
+- {id: myloi-station, name: Myloi station, osm: w641697167, at: [37.555617, 22.716915], turn: 70, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 7, wall: plaster, roof: tiles}, phases: [[1886, now, whole]], built: "1886",
+   text: "A station and depot on the line that climbed from here into the mountains to Tripoli.", wiki: "de:Bahnstrecke Korinth–Kalamata"}
+
+# Around the plain
+- {id: pyramid-hellinikon, name: Pyramid of Hellinikon, at: [37.587311, 22.671433], turn: 111, rank: 2, evidence: standing,
+   shape: {kind: talud, width: 13, depth: 15, height: 8, tiers: 1, top: [5, 6]},
+   phases: [[340 BCE, 300, whole], [300, now, ruin, {kind: hittite, width: 13, depth: 14.8, height: 3.5}]], built: "usually dated to the late 4th century BCE",
+   text: "A small fort with sloping walls that looks like the foot of a pyramid. It watched the road to Tegea. A test of the glow of its stones once gave a date in the 3rd millennium BCE; most archaeologists reject that. How its top looked is not known.", wiki: Pyramid of Hellinikon}
+- {id: kefalari-church, name: Zoodochos Pigi of Kefalari, at: [37.596352, 22.687800], turn: 60, rank: 2, evidence: standing,
+   shape: {kind: domed, width: 11, depth: 17, height: 8, dome: {diameter: 5, top: 13, surface: lead}, colour: white},
+   phases: [[1000, 1835, whole], [1835, now, whole]], built: "1835, on much older foundations",
+   text: "A church before a cave, over the spring where the Erasinos comes out of the rock. The ancients believed that its water ran under the mountains from the lake of Stymphalos.", wiki: Kefalari (Argolis)}
+- {id: chonika-church, name: Church of Chonika, at: [37.671133, 22.773668], turn: 285, rank: 2, evidence: standing,
+   shape: {kind: crossed, width: 11, depth: 16, height: 8, dome: 5, top: 14},
+   phases: [[1110, now, whole]], built: "early 12th century",
+   text: "The church of the Dormition, with a dome on four columns and walls of stone framed in brick, one of the finest Byzantine churches of the plain.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/the-sacred-church-of-koimisi-of-the-theotokos-in-neo-iraio/"}
+- {id: merbaka-church, name: Church of Merbaka, at: [37.634614, 22.802779], turn: 253, rank: 2, evidence: standing,
+   shape: {kind: crossed, width: 10, depth: 17, height: 8.5, dome: 5, top: 14.5},
+   phases: [[1280, now, whole]], built: "debated: 12th century, or about 1280",
+   text: "A Byzantine church with Gothic details and bowls from Italy in its walls. Many think that Willem van Moerbeke, the Flemish archbishop of Corinth who translated Aristotle, had it built, and that the village Merbaka kept his name.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/the-sacred-church-of-the-koimisi-of-the-theotokos-dormition-of-the-virgin-of-bermpaka-modern-agia-triada/"}
+- {id: agia-moni, name: Agia Moni, at: [37.563276, 22.830443], turn: 263, rank: 2, evidence: standing,
+   shape: {kind: crossed, width: 11, depth: 19, height: 8, dome: 5, top: 13.5},
+   phases: [[1149, now, whole]], built: "founded in 1144; church of 1149",
+   text: "A convent that Leo, bishop of Argos, founded in 1144. Its spring is held to be the Kanathos, where Hera bathed each year to become a maiden again.", wiki: "de:Nafplio"}
+- {id: paliokastro, name: Paliokastro, at: [37.597521, 22.867036], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: block, width: 9.2, depth: 9.2, height: 10, style: marble},
+   phases: [[310 BCE, 100 BCE, whole], [100 BCE, now, ruin, {kind: hittite, width: 9.2, depth: 9.2, height: 8}]], built: "end of the 4th century BCE",
+   text: "A small fort of grey limestone on a hill east of Agios Adrianos. Its square tower still stands three floors high. Its place on the hill is an estimate.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/palaiokastro-agios-adrianos/"}
+- {id: nea-kios-church, name: Panagia Theomana, osm: w802540486, at: [37.588306, 22.745008], turn: 257, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 13, depth: 22, height: 9, dome: {diameter: 7, top: 16, surface: lead}, colour: white}, phases: [[1930, now, whole]], built: "about 1930",
+   text: "The church of Nea Kios, the town that Greeks from Kios on the Sea of Marmara founded in 1926 and 1927 on drained marsh. They had fled their home in 1922.", wiki: Nea Kios}
+
+# Nafplio: castles and walls
+- {id: bourtzi, name: Bourtzi, osm: w281216338, at: [37.569696, 22.790556], turn: 78, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 7, storey: 9, wall: travertine, roof: paving, towers: [{at: [0, 0], side: 13, height: 15}]},
+   phases: [[1473, now, whole]], built: "about 1471 to 1473, by Antonio Gambello",
+   text: "The Venetians fortified a rock in front of the harbour. A chain or a dam between it and the town could close the port. It was a fort until 1865, then the home of the executioners of the prisoners of Palamidi, and from the 1930s to 1970 a hotel. The tower is drawn square, though it has many sides.", wiki: Bourtzi (Nafplio)}
+- {id: land-gate, name: Land Gate, at: [37.564800, 22.800765], turn: 85, rank: 2, evidence: standing,
+   shape: {kind: arch, width: 13, depth: 6, height: 9, openings: 1},
+   phases: [[1473, 1895, whole], [1997, now, whole]], built: "1470s; new in 1708; put up again at the end of the 20th century",
+   text: "The only gate of Nafplio on the side of the land. A bridge led over the ditch to it, and it was shut every evening. It came down with the eastern walls in 1894 and 1895, and was rebuilt from its old stones about a century later.", wiki: "el:Ναύπλιο"}
+- {id: castello-toro, name: Castello di Toro, osm: w303451622, at: [37.564324, 22.798507], turn: 20, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 10, wall: travertine, roof: paving}, phases: [[1480, now, whole]], built: "1470s and 1480s",
+   text: "The eastern castle of Acronauplia, which Venice added when cannon came into use. A round tower still stands above the town. A hotel of the 1960s took much of its inside.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/akronauplia/"}
+- {id: grimani-bastion, name: Grimani Bastion, at: [37.564090, 22.800503], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: platform, width: 58, depth: 44, height: 9, colour: stone},
+   phases: [[1706, now, whole]], built: "1706",
+   text: "A bastion below the Castello di Toro that guarded the Land Gate. It bears the name of Francesco Grimani, the governor of the Peloponnese for Venice.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/akronauplia/"}
+- {id: five-brothers, name: Five Brothers, at: [37.565459, 22.793197], turn: 280, rank: 3, evidence: standing,
+   shape: {kind: platform, width: 46, depth: 20, height: 5, colour: stone},
+   phases: [[1502, now, whole]], built: "about 1502",
+   text: "A battery at the western end of the town with five old Venetian cannon, which gave it its name.", wiki: "el:Ναύπλιο"}
+- {id: fethiye-mosque, name: Fethiye Mosque, at: [37.564065, 22.795284], turn: 330, rank: 4, evidence: inferred,
+   shape: {kind: mosque, width: 18, depth: 18, height: 9, dome: 12, top: 15, minarets: [{at: [11, 7], height: 26}]},
+   phases: [[1545, 1686, whole]], built: "a church, then a mosque after 1540",
+   text: "A large mosque on the top of Acronauplia, which had been the church of Saint Andrew, as Evliya Celebi writes in 1668. Its place and form are guesses.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/akronauplia/"}
+- {id: grimani-barracks, name: Grimani barracks, at: [37.564191, 22.794070], turn: 140, rank: 4, evidence: inferred,
+   shape: {kind: block, width: 70, depth: 14, height: 9, style: plaster, roof: hip},
+   phases: [[1706, 1790, whole], [1790, 1828, ruin], [1828, 1968, whole]], built: "1706; barracks again from 1828, later a prison",
+   text: "Venice built it for the troops in the castle. Kapodistrias had the ruin rebuilt as barracks, and later it was a military prison. From 1937 the dictator Metaxas held Communists here. About 600 were locked up in April 1941, when the Germans came, and many starved. A hotel stands in its place.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/akronauplia/"}
+- {id: acronauplia-prison, name: Military Hospital of Kapodistrias, at: [37.564019, 22.797100], turn: 350, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 60, depth: 18, height: 10, style: plaster, roof: hip},
+   phases: [[1829, 1960, whole]], built: "about 1828",
+   text: "Kapodistrias, who had been a doctor himself, had the first military hospital of Greece built in the castle, beside its eastern wall. The year when it came down is an estimate.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/akronauplia/"}
+- {id: xenia, name: Xenia Hotel, osm: w238088991, at: [37.563902, 22.799198], turn: 170, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: concrete, roof: flat}, phases: [[1961, now, whole]], built: "1961",
+   text: "One of the state hotels of the time when Greece built up its tourism. It has stood empty for years.", wiki: "fr:Nauplie"}
+- {id: nafplia-palace, name: Nafplia Palace, osm: w540410876, at: [37.564191, 22.794070], turn: 140, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: concrete, roof: flat}, phases: [[1971, now, whole]], built: "1971",
+   text: "A large hotel inside the oldest castle. Many regret today that it was built here.", wiki: Akronafplia}
+- {id: clock-tower, name: Clock Tower, at: [37.564640, 22.796442], turn: 20, rank: 3, evidence: standing,
+   shape: {kind: clock, side: 4, height: 16}, phases: [[1834, 1944, whole], [1949, now, whole]], built: "under King Otto; blown up in 1944, rebuilt in 1949",
+   text: "The tower on Acronauplia whose bell tells the town its hours. The Germans blew up the first one in 1944, and it was put up again in 1949.", wiki: "https://www.visitnafplio.com/buildings.html"}
+- {id: palamidi-andreas, name: Bastion of Saint Andrew, osm: r5185083, at: [37.562281, 22.802975], turn: 300, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, roof: paving}, phases: [[1713, now, whole]], built: "1711 to 1714",
+   text: "The main bastion of Palamidi, 216 metres above the sea, with the house of the commander and a small church of Saint Andrew. Giaxich and Lasalle planned the fort of eight bastions for Venice, each able to fight on when the others had fallen. It was built in three years, and the Ottomans took it after eight days in July 1715.", wiki: Palamidi}
+- {id: palamidi-miltiades, name: Bastion of Miltiades, osm: w281102008, at: [37.562002, 22.804473], turn: 60, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 10, wall: travertine, roof: paving}, phases: [[1713, now, whole]], built: "1711 to 1714",
+   text: "This bastion was a prison from about 1840 to 1926. Tradition shows a dark hole here as the cell of Theodoros Kolokotronis, the general of the revolution, whom the regents of King Otto sentenced to death in 1834 and then pardoned. The Greek article places his cell in the bastion of Saint Andrew.", wiki: Palamidi}
+- {id: palamidi-fokion, name: Bastion of Phocion, osm: w303614370, at: [37.560986, 22.803814], turn: 104, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: travertine, roof: paving}, phases: [[1713, now, whole]], built: "1711 to 1714",
+   text: "One of the southern bastions. The Greeks gave the bastions the names of ancient heroes after 1822.", wiki: "el:Παλαμήδι"}
+- {id: palamidi-robert, name: Bastion of Robert, osm: w238444103, at: [37.563235, 22.802295], turn: 340, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 7, wall: travertine, roof: paving}, phases: [[1713, now, whole]], built: "1711 to 1714",
+   text: "The lowest bastion, on the edge of the rock over the town. It is named after a Frenchman who fell on the Acropolis of Athens.", wiki: Palamidi}
+- {id: palamidi-achilles, name: Bastion of Achilles, osm: r5185082, at: [37.559500, 22.804971], turn: 150, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 5, wall: travertine, roof: paving}, phases: [[1714, now, whole]], built: "1711 to 1714",
+   text: "The lowest and weakest side of the fort. The Ottomans broke in here in 1715, and so did Staikos Staikopoulos with his Greeks in the night of Saint Andrew's day, 30 November 1822.", wiki: Palamidi}
+- {id: palamidi-themistocles, name: Bastion of Themistocles, osm: r5326968, at: [37.560207, 22.804338], turn: 150, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 7, wall: travertine, roof: paving}, phases: [[1713, now, whole]], built: "1711 to 1714",
+   text: "The bastion at the southern end.", wiki: Palamidi}
+- {id: palamidi-leonidas, name: Bastion of Leonidas, osm: r5326967, at: [37.562848, 22.804507], turn: 30, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: travertine, roof: paving}, phases: [[1713, now, whole]], built: "1711 to 1714",
+   text: "The north-eastern bastion, which looks over the road into the town.", wiki: "el:Παλαμήδι"}
+
+# Nafplio: the town
+- {id: naval-warehouse, name: Archaeological Museum of Nafplio, earlier: [Naval warehouse, 1930], osm: w238108374, at: [37.566079, 22.796272], turn: 101, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: {kind: hipped}, arcades: 5}, phases: [[1713, now, whole]], built: "1713",
+   text: "The store of the Venetian fleet, with three floors, on the western side of Syntagma Square. It was later barracks. Since the early 1930s it has been the museum of the plain, with frescoes from Mycenae and Tiryns and the bronze armour of Dendra.", wiki: Archaeological Museum of Nafplion}
+- {id: vouleftikon, name: Vouleftikon, earlier: [Mosque of Agha Pasha, 1825], osm: w276253679, at: [37.565566, 22.796340], turn: 50, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 10, wall: travertine, roof: lead, domes: [{at: [0, 0], diameter: 11, top: 16, surface: lead}]}, phases: [[1730, now, whole]], built: "about 1730; some say 1550",
+   text: "A mosque whose heavy dome fell in once and was built again. From autumn 1825 the parliament of the Greeks at war sat in it, which is what its name means. In 1834 Kolokotronis was tried here.", wiki: "https://www.visitnafplio.com/buildings.html"}
+- {id: trianon, name: Trianon, earlier: [Old mosque, 1828], osm: w744202199, at: [37.565773, 22.797418], turn: 320, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 8.5, wall: plaster, roof: lead, domes: [{at: [0, 1], diameter: 11, top: 14, surface: lead}]}, phases: [[1570, now, whole]], built: "late 16th century",
+   text: "The oldest mosque of the town that still stands. Under Kapodistrias it became a school where older pupils taught younger ones, and in the 20th century a cinema and theatre.", wiki: "https://www.visitnafplio.com/syntagma.html"}
+- {id: national-bank, name: National Bank, osm: w744594263, at: [37.565773, 22.796590], turn: 11, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: rose, roof: flat}, phases: [[1930, now, whole]], built: "1930",
+   text: "A bank with short thick columns that copy those of the Mycenaean palaces.", wiki: "https://www.visitnafplio.com/syntagma.html"}
+- {id: panagia-nafplio, name: Church of the Panagia, osm: w753544177, at: [37.566313, 22.795853], turn: 285, rank: 2, evidence: standing,
+   shape: {kind: steeple, width: 16, depth: 27, height: 9, side: 4.5, top: 22, tip: stages}, phases: [[1500, 1702, whole, {kind: block, width: 12, depth: 20, height: 7, style: plaster, roof: hip}], [1702, now, whole]], built: "15th century; in this form since about 1700",
+   text: "The church of the Birth of Mary. It is also the church of Saint Anastasios, a man of the town who died here for his faith in 1655 and is its patron now. The bell tower dates from 1907.", wiki: "el:Ναύπλιο"}
+- {id: saint-george-nafplio, name: Church of Saint George, osm: w742720815, at: [37.565106, 22.799630], turn: 311, rank: 2, evidence: standing,
+   shape: {kind: crossed, width: 20, depth: 30, height: 9, dome: 7, top: 17, domes: 5}, phases: [[1510, now, whole]], built: "15th or early 16th century",
+   text: "The cathedral of Nafplio, built under Venice and twice used as a mosque by the Ottomans. The throne of King Otto still stands in it.", wiki: "https://www.visitnafplio.com/churches.html"}
+- {id: saint-spyridon, name: Church of Saint Spyridon, osm: w742037356, at: [37.565251, 22.798099], turn: 286, rank: 1, evidence: standing,
+   shape: {kind: block, width: 9, depth: 23, height: 7, style: marble, roof: hip}, phases: [[1702, now, whole]], built: "1702, as is said; early 18th century",
+   text: "A small church in a narrow street. At its door Ioannis Kapodistrias, the first governor of Greece, was shot on the morning of 9 October 1831 by two men of the Mavromichalis family, whose elder he had put in prison.", wiki: Ioannis Kapodistrias}
+- {id: saint-sophia-nafplio, name: Church of Saint Sophia, osm: w786215181, at: [37.565233, 22.796737], turn: 258, rank: 4, evidence: standing,
+   shape: {kind: crossed, width: 7, depth: 16, height: 6, dome: 3.6, top: 10}, phases: [[1400, now, whole]], built: "perhaps 13th century",
+   text: "The oldest church of the lower town, and the only one where the Christians were allowed to hold services from 1715 to about 1780.", wiki: "el:Ναύπλιο"}
+- {id: frangoklissia, name: Frangoklissia, osm: w746174308, at: [37.564801, 22.798110], turn: 317, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 7, wall: plaster, roof: lead, domes: [{at: [0, 0], diameter: 8, top: 12, surface: lead}]}, phases: [[1720, now, whole]], built: "perhaps a convent of the Franks; a mosque; Catholic church since 1839",
+   text: "A mosque that King Otto gave to the Catholics of the town. A wooden arch of 1841 inside bears the names of foreigners who died for the freedom of Greece.", wiki: "https://www.visitnafplio.com/churches.html"}
+- {id: saint-nicholas-nafplio, name: Church of Saint Nicholas, osm: w744767764, at: [37.566924, 22.797124], turn: 277, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 15, depth: 26, height: 9, side: 4, top: 20, tip: stages}, phases: [[1713, now, whole]], built: "1713; largely rebuilt in 1836",
+   text: "The church of the sailors. It stood inside the walls until 1713, when it was moved to the harbour.", wiki: "https://www.visitnafplio.com/churches.html"}
+- {id: customs-nafplio, name: Old Customs House, osm: w744993863, at: [37.567311, 22.796829], turn: 7, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 7, wall: plaster, roof: tiles}, phases: [[1835, now, whole]], built: "19th century, by Stamatios Kleanthis",
+   text: "The customs house on the quay, by one of the architects who planned the new Athens. The year is an estimate.", wiki: "el:Ναύπλιο"}
+- {id: government-palace, name: Government House, at: [37.565439, 22.799959], turn: 180, rank: 2, evidence: inferred,
+   shape: {kind: block, width: 34, depth: 18, height: 10, style: plaster, roof: hip},
+   phases: [[1829, 1929, whole]], built: "1829",
+   text: "Kapodistrias lived and governed here, and King Otto after him, until the capital moved to Athens in 1834. People called it Palataki, the little palace. It burned down in 1929. A statue of Otto stands in its place.", wiki: "el:Ναύπλιο"}
+- {id: military-school, name: War Museum, earlier: [Military school, 1834], osm: w788181284, at: [37.566033, 22.798802], turn: 98, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 11, wall: plaster, roof: tiles}, phases: [[1828, now, whole]], built: "house used from 1828",
+   text: "The first military academy of Greece, which Kapodistrias founded in 1828, had its home here. The house now holds the War Museum.", wiki: "https://www.visitnafplio.com/museums.html"}
+- {id: town-hall-nafplio, name: Town Hall, osm: w788487102, at: [37.565655, 22.800016], turn: 178, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, roof: tiles}, phases: [[1857, now, whole]], built: "1857",
+   text: "It was built as one of the first high schools of free Greece. The town hall moved in after 1972.", wiki: "https://www.visitnafplio.com/threeadmirals.html"}
+- {id: ypsilantis-tomb, name: Tomb of Ypsilantis, at: [37.565385, 22.799800], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: stele, width: 3, depth: 3, height: 5}, phases: [[1843, now, whole]], built: "1843",
+   text: "Demetrios Ypsilantis, who had defended the castle of Argos and the mills of Lerna, died in Nafplio in 1832. His bones have lain in this square since 1843.", wiki: "el:Ναύπλιο"}
+- {id: courthouse-nafplio, name: Courthouse, osm: r11222412, at: [37.565322, 22.801048], turn: 178, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: tiles}, phases: [[1911, now, whole]], built: "1911",
+   text: "The courts of the Argolid. Statues of Polyzoidis and Tertsetis stand before it, the two judges who refused in 1834 to sign the sentence of death on Kolokotronis and were made to by force.", wiki: "el:Ναύπλιο"}
+- {id: station-nafplio, name: Old station, osm: w238108378, at: [37.565294, 22.802433], turn: 4, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 6, wall: plaster, roof: tiles}, phases: [[1886, now, whole]], built: "1886",
+   text: "The end of the branch from Argos. It stands on ground won from the ditch of the fortress.", wiki: Nafplio railway station}
+- {id: lion-bavaria, name: Lion of Bavaria, at: [37.566757, 22.811737], turn: 330, rank: 2, evidence: standing,
+   shape: {kind: relief, width: 8, height: 3.4}, phases: [[1841, now, whole]], built: "1840 to 1841, by Christian Siegel",
+   text: "A sleeping, dying lion cut into the rock. King Ludwig of Bavaria paid for it in memory of the Bavarian soldiers of his son Otto who died of typhus here in 1833 and 1834. Its place is right to about 100 metres.", wiki: "https://www.argolisculture.gr/en/list-of-monuments/the-lion-of-bavaria-nauplio/"}
+- {id: assembly-hall, name: Hall of the Fifth National Assembly, at: [37.565094, 22.809126], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: longhall, width: 34, depth: 16, height: 6}, phases: [[1832, 1833, whole]], built: "summer of 1832",
+   text: "The Fifth National Assembly met in Nafplio in the summer of 1832, confirmed the Bavarian prince Otto as king and broke up on 20 August. The place, the form and the material of its hall are guesses.", wiki: "Panoutsos Notaras"}
+- {id: kyknos-nafplio, name: Kyknos works, at: [37.566896, 22.801299], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: shed, width: 46, depth: 30, height: 8, spans: 3}, phases: [[1915, 1975, whole]], built: "firm founded in 1911",
+   text: "A cannery for the vegetables of the plain, whose firm still has its seat in Nafplio. The place and the years of these works are estimates.", wiki: "el:Ναύπλιο"}

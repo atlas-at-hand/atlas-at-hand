@@ -97,11 +97,12 @@ export function beehive(out: Solids, { diameter, height, dromos: [wide, long], d
     const h = tall((i + 0.35) / steps);
     out.box(s * (wide / 2 + 0.6), (y0 + y1) / 2, 1.2, y1 - y0, -1.5, h, CONGLOMERATE);
     // The hill behind the wall.
-    const [inner, outer] = [s * (wide / 2 + 1.2), s * (wide / 2 + 1.2 + h * 2.1)];
-    const ring: [Point, Point, Point, Point] = [[outer, y0, -1], [outer, y1, -1], [inner, y1, tall((i + 1) / steps)], [inner, y0, tall(i / steps)]];
+    const inner = s * (wide / 2 + 1.2);
+    const outer = (k: number) => s * (wide / 2 + 1.2 + tall(k) * 2.1);
+    const ring: [Point, Point, Point, Point] = [[outer(i / steps), y0, -1], [outer((i + 1) / steps), y1, -1], [inner, y1, tall((i + 1) / steps)], [inner, y0, tall(i / steps)]];
     if (s > 0) out.quad(...ring, TURF);
     else out.quad(ring[1], ring[0], ring[3], ring[2], TURF);
-    if (i === 0) out.triangle(s > 0 ? [outer, y0, -1] : [inner, y0, -1], s > 0 ? [inner, y0, tall(0)] : [inner, y0, tall(0)], s > 0 ? [inner, y0, -1] : [outer, y0, -1], TURF);
+    if (i === 0) out.triangle(s > 0 ? [outer(0), y0, -1] : [inner, y0, -1], [inner, y0, tall(0)], s > 0 ? [inner, y0, -1] : [outer(0), y0, -1], TURF);
   }
 }
 
