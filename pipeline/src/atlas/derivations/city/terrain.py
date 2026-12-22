@@ -57,9 +57,9 @@ def _near(name: str, window: shapely.Polygon) -> bool:
 def bare(surface: ground.Ground, sea: shapely.Geometry) -> ground.Ground:
     """The ground under the houses. The sea lies at 0."""
     grids = []
-    for grid, half in ((surface.all, HALF), (surface.inner, INNER)):
+    for grid, half, middle in ((surface.all, HALF, (0.0, 0.0)), (surface.inner, INNER, surface.fine)):
         step = 2 * half / grid.shape[0]
-        x, y = ground.centres(half, grid.shape[0])
+        x, y = ground.centres(half, grid.shape[0], middle)
         water = shapely.contains_xy(sea, x.ravel(), y.ravel()).reshape(x.shape)
         # Away from the shore, so that the sea does not pull the land down.
         land = np.where(water, np.nan, grid)
@@ -72,7 +72,7 @@ def bare(surface: ground.Ground, sea: shapely.Geometry) -> ground.Ground:
         low = ndimage.zoom(low, np.array(grid.shape) / np.array(low.shape), order=1)
         out = hills + np.minimum(_smooth(low, WIDE / step / 3), 0)
         grids.append(np.where(water, 0.0, np.maximum(np.nan_to_num(out), SHORE)))
-    return ground.Ground(*grids)
+    return ground.Ground(*grids, surface.fine)
 
 
 def _smooth(grid: np.ndarray, sigma: float) -> np.ndarray:

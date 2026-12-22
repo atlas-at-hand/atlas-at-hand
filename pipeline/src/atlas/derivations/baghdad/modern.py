@@ -44,8 +44,11 @@ KEPT = 0.06
 TOWER = 40
 
 
-def outlines(data_dir: Path, features: list[Feature], taken: set[str], source_id: str = SOURCE_ID) -> list[today.Outline]:
-    """Every building of today but the landmarks', on the city's plane, from the Overture extract of `source_id`, with the pieces of one house joined."""
+def outlines(data_dir: Path, features: list[Feature], taken: set[str], source_id: str = SOURCE_ID, smallest: tuple[int, int] = (SMALLEST, 2 * SMALLEST)) -> list[today.Outline]:
+    """Every building of today but the landmarks', on the city's plane, from the Overture extract of `source_id`, with the pieces of one house joined.
+
+    Pieces under the first of the `smallest` square metres are left out, and beyond FAR those under the second.
+    """
     path = raw_path(data_dir, city.lock(source_id).get(overture.FILE).sha256)
     tags = {f.id: f.tags for f in features if "building" in f.tags}
     houses = [h for h in overture.read(path) if not h.underground]
@@ -59,7 +62,7 @@ def outlines(data_dir: Path, features: list[Feature], taken: set[str], source_id
     parts = shapes[keep]
     named = np.array([bool(tags.get(ids[i], {}).get("name")) for i in keep])
     jobs = _groups(parts, alone)
-    SHARED.update(parts=parts, named=named, here=place.here())
+    SHARED.update(parts=parts, named=named, here=place.here(), smallest=smallest)
     try:
         with ProcessPoolExecutor(worker_count(), mp_context=multiprocessing.get_context("fork")) as pool:
             done = list(pool.map(_outlines, jobs, chunksize=4))
@@ -115,7 +118,7 @@ def _outlines(job: tuple[np.ndarray, np.ndarray]) -> list[tuple[int, str, list[b
                 shape = shapely.union_all(grown).buffer(-JOINED / 2 - 0.05, join_style="mitre")
             far = float(np.hypot(*parts[best].centroid.coords[0])) > FAR
             for part, piece in enumerate(place.polygons(shape)):
-                if piece.area < SMALLEST * (2 if far else 1):
+                if piece.area < SHARED["smallest"][1 if far else 0]:
                     continue
                 lots = _lots(piece, named=bool(named[best]), name=f"{chunk[best]}.{part}", row=ROW * (2.2 if far else 1))
                 out.append((int(chunk[best]), f"{g}.{part}", [lot.wkb for lot in lots]))

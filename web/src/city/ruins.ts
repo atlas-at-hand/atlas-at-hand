@@ -43,10 +43,11 @@ export function ragged(out: Solids, points: readonly Flat[], low: number, high: 
  */
 const BREAKS: Partial<Record<Look, ReadonlySet<Shape['kind']>>> = {
   ruin: new Set([
-    'arch', 'bab', 'baroque', 'basilica', 'block', 'cathedral', 'church', 'column', 'comune', 'crystal', 'fort', 'gate', 'hindu', 'keep', 'kremlin',
-    'monument', 'octagon', 'onion', 'roundhall', 'shed', 'spire', 'stadspoort', 'steeple', 'stele', 'tower',
+    'arch', 'bab', 'baroque', 'basilica', 'block', 'cathedral', 'church', 'column', 'comune', 'conecourt', 'crystal', 'fort', 'gate', 'hindu', 'karaindash', 'keep',
+    'kremlin', 'monument', 'octagon', 'onion', 'roundhall', 'shed', 'spire', 'stadspoort', 'steeple', 'stele', 'tower', 'tripartite',
+    'emarat', 'gonbad', 'khoda', 'saadieh', 'taq',
   ]),
-  floor: new Set(['amphitheatre', 'baths', 'block', 'church', 'monument', 'stoa', 'temple']),
+  floor: new Set(['amphitheatre', 'baths', 'block', 'church', 'conecourt', 'karaindash', 'monument', 'stoa', 'temple', 'tripartite']),
 };
 
 /** Whether a phase is drawn as what is left of its shape. */

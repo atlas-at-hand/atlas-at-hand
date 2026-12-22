@@ -187,6 +187,11 @@ export const CITIES = [
     home: { lat: 40.7497, lon: 14.4868, height: 1_700, tilt: 62, heading: 335 },
   },
   {
+    // From over the valley below the old market, across the Campo to the cathedral on its hill.
+    id: 'siena', lat: 43.318, lon: 11.331, reach: 13_000,
+    home: { lat: 43.3182, lon: 11.3305, height: 1_500, tilt: 60, heading: 330 },
+  },
+  {
     // From over the Great Harbour, across Ortygia to the Small Harbour and the city on the mainland, up to the plateau of Epipolae.
     id: 'syracuse', lat: 37.079, lon: 15.266, reach: 13_000,
     home: { lat: 37.0635, lon: 15.2915, height: 2_300, tilt: 60, heading: 345 },
@@ -404,6 +409,11 @@ export const CITIES = [
     home: { lat: 38.8890, lon: -77.0390, height: 4_200, tilt: 59, heading: 85 },
   },
   {
+    // From over the bay, the towers of downtown and Brickell on both sides of the river's mouth, with the port on the right.
+    id: 'miami', lat: 25.775, lon: -80.195, reach: 13_000,
+    home: { lat: 25.7705, lon: -80.1870, height: 3_200, tilt: 58, heading: -62 },
+  },
+  {
     id: 'los_angeles', lat: 34.05, lon: -118.24, reach: 13_000,
     home: { lat: 34.0520, lon: -118.2440, height: 3_000, tilt: 56, heading: 330 },
   },
@@ -451,6 +461,11 @@ export const CITIES = [
   {
     id: 'herat', lat: 34.335, lon: 62.2, reach: 13_000,
     home: { lat: 34.3465, lon: 62.1885, height: 1_900, tilt: 61, heading: 345 },
+  },
+  {
+    // From over the south-west of the walled town, with the citadel on its hill in the middle and the markets in front of it.
+    id: 'aleppo', lat: 36.199, lon: 37.16, reach: 13_000,
+    home: { lat: 36.1978, lon: 37.1602, height: 1_500, tilt: 61, heading: 40 },
   },
   {
     id: 'persepolis', lat: 29.94, lon: 52.8645, reach: 13_000,
@@ -505,6 +520,51 @@ export const CITIES = [
     id: 'nineveh', lat: 36.355, lon: 43.15, reach: 13_000,
     home: { lat: 36.3575, lon: 43.1525, height: 2_300, tilt: 60, heading: 45 },
   },
+  // Between the ancient town and New Corinth, so that Acrocorinth and both seas lie on its ground. It opens over the forum, the temple and the rock.
+  {
+    id: 'corinth', lat: 37.913, lon: 22.898, reach: 13_000,
+    home: { lat: 37.9035, lon: 22.8785, height: 2_300, tilt: 62, heading: 200 },
+  },
+  // In the plain between Mycenae and Nafplio, so that both lie on its ground with Argos and Tiryns. It opens over the citadel of Mycenae.
+  {
+    id: 'mycenae', lat: 37.65, lon: 22.76, reach: 13_000,
+    home: { lat: 37.7307, lon: 22.7566, height: 900, tilt: 60, heading: 70 },
+  },
+  {
+    // From over the south of the palace, up the central court, with the town on the hill and Heraklion and the sea behind.
+    id: 'knossos', lat: 35.3100, lon: 25.1550, reach: 13_000,
+    home: { lat: 35.2965, lon: 25.1634, height: 700, tilt: 58, heading: 10 },
+  },
+  {
+    // Merv, in Turkmenistan. The view looks north over Sultan Kala, the city of the Seljuks, with the older walls of Gyaur Kala and Erk Kala beyond it on the right.
+    id: 'merv', lat: 37.66, lon: 62.18, reach: 13_000,
+    home: { lat: 37.6628, lon: 62.1722, height: 3600, tilt: 55, heading: 20 },
+  },
+  {
+    // From over the southern quarters, with Eanna and its ziggurat in the middle, the White Temple on its left and the wall all around.
+    id: 'uruk', lat: 31.315, lon: 45.638, reach: 13_000,
+    home: { lat: 31.3236, lon: 45.6385, height: 2_300, tilt: 60, heading: -30 },
+  },
+  {
+    // From over the Governor's Palace, with the Nunnery in the middle and the Pyramid of the Magician to its right.
+    id: 'uxmal', lat: 20.345, lon: -89.753, reach: 13_000,
+    home: { lat: 20.3602, lon: -89.7705, height: 850, tilt: 60, heading: 15 },
+  },
+  {
+    // From over the Orontes, across the old town and the great street, to the walls on Mount Silpius.
+    id: 'antioch', lat: 36.2, lon: 36.158, reach: 13_000,
+    home: { lat: 36.2060, lon: 36.1690, height: 2_600, tilt: 58, heading: 100 },
+  },
+  // Between Mit Rahina and Saqqara, so that both lie on the finer ground with Abusir and Dahshur beyond it. It opens over the Step Pyramid.
+  {
+    id: 'memphis', lat: 29.835, lon: 31.225, reach: 13_000,
+    home: { lat: 29.8700, lon: 31.2170, height: 1_500, tilt: 60, heading: 325 },
+  },
+  {
+    // From the south over the old city, past the shrines and Karim Khan's citadel, to the gorge and the tomb of Hafez below the hills.
+    id: 'shiraz', lat: 29.615, lon: 52.543, reach: 13_000,
+    home: { lat: 29.609, lon: 52.5455, height: 3_600, tilt: 60, heading: 20 },
+  },
   {
     // From over the tomb of Daniel and the Shaur in the south-west, up to the Acropolis, with the palace of Darius and the Royal City behind it.
     id: 'susa', lat: 32.189, lon: 48.25, reach: 13_000,
@@ -531,7 +591,8 @@ const metresTo = (city: City, { lat, lon }: Place) => Math.hypot((((lon - city.l
 /** The city that a camera looks at from close by. */
 export function cityUnder({ height, ...place }: Place & { height: number }): City | null {
   if (height > CLOSE) return null;
-  return CITIES.find((city) => metresTo(city, place) < city.reach * 1.2) ?? null;
+  // The nearest one, since the squares of two cities can overlap, as those of Cairo and Memphis do.
+  return [...CITIES].filter((city) => metresTo(city, place) < city.reach * 1.2).sort((a, b) => metresTo(a, place) - metresTo(b, place))[0] ?? null;
 }
 
 /** The nearest of some cities, which the map gets ready first. */

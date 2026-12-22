@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 import shapely
+import shapely.affinity
 from affine import Affine
 from PIL import Image
 from rasterio.features import rasterize
@@ -41,16 +42,19 @@ class Ground:
 
     all: np.ndarray
     inner: np.ndarray
+    # The middle of the finer grid, for a city that has it off its own middle (place.py).
+    fine: tuple[float, float] = (0.0, 0.0)
 
     def at(self, x, y) -> np.ndarray:
         """Metres above the sea, between cell centres as the map draws them."""
         x, y = np.atleast_1d(np.asarray(x, float)), np.atleast_1d(np.asarray(y, float))
         out = _sample(self.all, HALF, x, y)
-        near = np.maximum(np.abs(x), np.abs(y)) / INNER
+        beside = x - self.fine[0], y - self.fine[1]
+        near = np.maximum(np.abs(beside[0]), np.abs(beside[1])) / INNER
         if (near < 1).any():
             part = np.clip((near - 0.92) / 0.08, 0, 1)
             part = part * part * (3 - 2 * part)
-            fine = _sample(self.inner, INNER, x, y)
+            fine = _sample(self.inner, INNER, *beside)
             out = np.where(near < 1, fine * (1 - part) + out * part, out)
         return out
 
@@ -60,10 +64,11 @@ def _sample(grid: np.ndarray, half: float, x: np.ndarray, y: np.ndarray) -> np.n
     return ndimage.map_coordinates(grid, [(half - y) / cell - 0.5, (x + half) / cell - 0.5], order=1, mode="nearest")
 
 
-def centres(half: float, cells: int) -> tuple[np.ndarray, np.ndarray]:
+def centres(half: float, cells: int, middle: tuple[float, float] = (0.0, 0.0)) -> tuple[np.ndarray, np.ndarray]:
     step = 2 * half / cells
     x = -half + (np.arange(cells) + 0.5) * step
-    return np.meshgrid(x, -x)
+    east, north = np.meshgrid(x, -x)
+    return (east + middle[0], north + middle[1]) if middle != (0.0, 0.0) else (east, north)
 
 
 @dataclass
@@ -80,11 +85,11 @@ class Raster:
 def heights(rasters: Iterable[Raster], gaps: bool = False) -> Ground:
     """A source's heights at the cell centres of both grids. Where its tiles overlap, the first one counts. With `gaps`,
     cells that no tile covers stay NaN, for a city that fills them from another source."""
-    sizes = ((HALF, CELLS), (INNER, INNER_CELLS))
-    grids = [np.full((cells, cells), np.nan) for _, cells in sizes]
+    sizes = ((HALF, CELLS, (0.0, 0.0)), (INNER, INNER_CELLS, here().fine))
+    grids = [np.full((cells, cells), np.nan) for _, cells, _ in sizes]
     for raster in rasters:
-        for i, (half, cells) in enumerate(sizes):
-            x, y = centres(half, cells)
+        for i, (half, cells, middle) in enumerate(sizes):
+            x, y = centres(half, cells, middle)
             lon, lat = to_globe(x, y)
             east, north = (np.array(v).reshape(x.shape) for v in transform("EPSG:4326", raster.crs, lon.ravel(), lat.ravel()))
             data = raster.heights
@@ -103,7 +108,7 @@ def heights(rasters: Iterable[Raster], gaps: bool = False) -> Ground:
             grids[i] = np.where(np.isnan(grids[i]), values, grids[i])
     if not gaps and any(np.isnan(grid).any() for grid in grids):
         raise ValueError("the source's tiles do not cover the city")
-    return Ground(*grids)
+    return Ground(*grids, here().fine)
 
 
 def levelled(ground: Ground, floors: list[tuple], margin: float = 24.0) -> Ground:
@@ -112,9 +117,11 @@ def levelled(ground: Ground, floors: list[tuple], margin: float = 24.0) -> Groun
     `floors` has areas and their heights. Where two meet, the later one counts.
     """
     grids = []
-    for grid, half in ((ground.all, HALF), (ground.inner, INNER)):
+    for grid, half, middle in ((ground.all, HALF, (0.0, 0.0)), (ground.inner, INNER, ground.fine)):
         out, step = grid.copy(), 2 * half / grid.shape[0]
         for shape, z in floors:
+            if middle != (0.0, 0.0):
+                shape = shapely.affinity.translate(shape, -middle[0], -middle[1])
             west, south, east, north = shape.buffer(margin + step).bounds
             rows = slice(max(0, int((half - north) / step)), max(0, int((half - south) / step) + 1))
             columns = slice(max(0, int((west + half) / step)), max(0, int((east + half) / step) + 1))
@@ -127,7 +134,7 @@ def levelled(ground: Ground, floors: list[tuple], margin: float = 24.0) -> Groun
             beside = beside * beside * (3 - 2 * beside)
             out[rows, columns] = part * beside + z * (1 - beside)
         grids.append(out)
-    return Ground(*grids)
+    return Ground(*grids, ground.fine)
 
 
 def write_heights(path: Path, grid: np.ndarray) -> None:
