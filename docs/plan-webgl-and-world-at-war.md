@@ -1433,9 +1433,9 @@ The Zapotec city on its hill and the Spanish town in the valley below, from the 
 - **What is estimated:** every ordinary house before 1950, the terraces and homes on the slopes (laid out by rule to match the counts of people), the hamlets of the valley, the line of the wall, the places of Atzompa's buildings, the size of each village, the garrison, how many people lived in the Spanish town, and the year the Jalatlaco was covered.
 - **Debated, and said so in the texts:** who the Danzantes were, what Teotihuacan was to the city, how many people lived there (25,000 or 35,000), when the Aztecs came (1440 to 1495), and why the city was left.
 - **The ground:** the model of the surface shows the pyramids as humps, so the plaza is cut level by hand and the great platforms stand on it as landmarks.
-- **Shared code:** `mexico_city/modern.py` takes the Overture extract and how much detail to keep as arguments, with Mexico City's as the defaults.
-- **Speed** SPEED
-- **Size:** SIZE
+- **Shared code:** `mexico_city/modern.py` takes the Overture extract and how much detail to keep as arguments, with Mexico City's as the defaults. `levelled` in `tikal/relief.py` keeps a fine ground that lies off the middle; Tikal, Uxmal and Chichen Itza have theirs in the middle and stay as they were.
+- **Speed** on this MacBook while the map turns, in a large sharp window and with other work running: 27 frames a second over the ruins in 700 (35 ms, 2.7 million triangles), 28 over Oaxaca in 1770 (32 ms, 2.4 million) and 28 today (32 ms, 2.9 million), and 57 in a window of a phone's size. It has not been measured on a real phone.
+- **Size:** 296,797 houses, 355,458 trees and 45,277 stands of trees in 256 tiles, 13 MB. The derivation takes one and a half to three minutes.
 
 ## Not decided here
 

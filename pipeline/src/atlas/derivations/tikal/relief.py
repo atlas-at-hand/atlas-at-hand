@@ -82,10 +82,11 @@ def levelled(heights: ground.Ground, levels: Iterable[dict], pools: Iterable[tup
             edge = shapely.get_coordinates(shape.buffer(12).segmentize(20))
             flats.append((shape, float(np.percentile(heights.at(edge[:, 0], edge[:, 1]), 25)) - entry["dig"], entry.get("bank", BANK)))
     grids = []
-    for grid, half in ((heights.all, place.HALF), (heights.inner, place.INNER)):
+    for grid, half, (mx, my) in ((heights.all, place.HALF, (0.0, 0.0)), (heights.inner, place.INNER, heights.fine)):
         out, step = grid.copy(), 2 * half / grid.shape[0]
         inside = []
         for shape, level, bank in flats:
+            shape = shapely.affinity.translate(shape, -mx, -my)
             west, south, east, north = shape.buffer(70).bounds
             rows = slice(max(0, int((half - north) / step)), max(0, int((half - south) / step) + 1))
             columns = slice(max(0, int((west + half) / step)), max(0, int((east + half) / step) + 1))
@@ -101,4 +102,4 @@ def levelled(heights: ground.Ground, levels: Iterable[dict], pools: Iterable[tup
         for rows, columns, here, level in inside:
             out[rows, columns][here] = level
         grids.append(out)
-    return ground.Ground(*grids)
+    return ground.Ground(*grids, heights.fine)

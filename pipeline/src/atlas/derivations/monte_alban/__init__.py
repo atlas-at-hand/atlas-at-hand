@@ -16,6 +16,7 @@ from scipy.spatial import cKDTree
 
 from atlas.catalogue import VectorSet
 from atlas.derivations import city
+from atlas.derivations.chichen_itza import _strips
 from atlas.derivations.city import ground, landmarks, lots, place, shores, terrain, today
 from atlas.derivations.city.buildings import write
 from atlas.derivations.cusco import terraces
@@ -27,7 +28,7 @@ from atlas.importers.osm import Feature
 from atlas.sources import SourceRecord, get_source
 
 INPUTS = (osm_mexico.SOURCE_ID, modern.SOURCE_ID, copernicus_dem.SOURCE_ID, ghsl_built.SOURCE_ID, ghsl_height.SOURCE_ID)
-NAMES = [{"name": "Monte Albán", "until": 1200}, {"name": "Huaxyacac", "until": 1522}, {"name": "Antequera", "until": 1821}, {"name": "Oaxaca"}]
+NAMES = [{"name": "Monte Albán", "until": 1484}, {"name": "Huaxyacac", "until": 1522}, {"name": "Antequera", "until": 1821}]
 # Houses from before the Spanish town belong to the city on the hill and the villages of its valley.
 LATER = 1521
 # The codes of the older cover start in 1470 BCE and have steps of 14 years, to reach 2060.
@@ -44,7 +45,7 @@ METHOD = (
     "Landmarks are drawn from their published plans, sizes and dates as simple solids. Where only the place or the ground plan is "
     "known, the rest is a plain reconstruction. The ground is estimated from Copernicus's model of the surface at 30 metres, made level by hand "
     "under the great plaza of Monte Albán and the plazas of Atzompa. Today's buildings are the outlines of Overture Maps, almost all drawn by computers "
-    "from satellite pictures. They take their height from the mean of their hectare as satellites measured it in 2018, and their year from the growth "
+    "from satellite pictures. They take their height from the mean of their hectare as satellites measured it in 2018, with most houses kept to one or two floors, and their year from the growth "
     "of the built-up ground since 1975, or from hand-drawn outlines of the older city. Earlier houses are laid out by rule: homes around small courts on "
     "terraces along the slopes, as many in each age as the counts of people suggest, hamlets on the valley floor, and after 1521 houses around patios "
     "between the streets of the Spanish grid. The villages and quarters are drawn by hand."
@@ -101,7 +102,7 @@ def _monte_alban(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     ground.write_heights(folder / "ground.webp", heights.all)
     ground.write_heights(folder / "inner.webp", heights.inner)
     steps, _ = terraces.walls(geography, heights, features)
-    lines = [*landmarks.lines(geography, features, heights, now), *steps]
+    lines = [*landmarks.lines({**geography, "walls": [*geography["walls"], *_strips(geography["plazas"])]}, features, heights, now), *steps]
     strips = [(shapely.LineString([p[:2] for p in w["points"]]).buffer(w["width"] / 2 + 3), w["from"], w["to"]) for w in lines[:len(lines) - len(steps)]]
 
     rows = modern.outlines(data_dir, features, {e["osm"] for e in entries if "osm" in e})
@@ -124,7 +125,7 @@ def _monte_alban(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     middles, starts = np.array([b.shape.centroid.coords[0] for b in standing]), np.array([b.start for b in standing])
     roads = today.ways(features, shapely.prepared.prep(old), cKDTree(middles), starts, rail_from=RAIL, old_from=1529, motorways_from=1994,
                        water=now.buffer(-3), tolerance=1.5)
-    planted, stands = trees.plant(green, geography, every_water, houses + city.taken_land([*taken, *squares]), heights)
+    planted, stands = trees.plant(green, geography, every_water, houses + city.taken_land([*taken, *(s for s in squares if s[1] < LATER)]), heights)
     tiles = write(folder / "tiles", houses, planted, heights, stands)
 
     parts = {

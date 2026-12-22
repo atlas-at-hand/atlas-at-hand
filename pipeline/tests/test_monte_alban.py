@@ -35,6 +35,17 @@ def test_the_plaza_is_level_after_the_humps_of_the_pyramids_are_taken_off():
     assert flat.at(x, y) == pytest.approx(np.full(9, 1910.0), abs=0.5)
 
 
+def test_levelling_keeps_a_fine_grid_that_lies_off_the_middle():
+    levels = [e for e in place.content("geography")["levels"] if e["height"] == 0]
+    middle = surface(lambda x, y: 1910 + 0.02 * (x + 2960))
+    off = ground.Ground(middle.all, (middle.inner + 0.02 * -900).astype(middle.inner.dtype), (-900.0, 800.0))
+    flat = relief.levelled(off, levels, [], monte_alban.PLAZA)
+    assert flat.fine == (-900.0, 800.0)
+    assert flat.at(np.full(5, -2960.0), np.linspace(-440, 120, 5)) == pytest.approx(np.full(5, 1910.0), abs=0.5)
+    # Away from the plaza the slope stays where it was.
+    assert flat.at(np.array([-1000.0, 1000.0]), np.array([800.0, 2000.0])) == pytest.approx([1949.2, 1989.2], abs=0.5)
+
+
 def test_the_homes_on_the_hill_follow_the_counts_of_people():
     geography = {"hills": place.content("geography")["hills"][:1]}
     made = fabric.hills(geography, surface(cone), shapely.Point(-2980, -200).buffer(150))

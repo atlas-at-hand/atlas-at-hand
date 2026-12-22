@@ -3,7 +3,7 @@
 Their outlines come from Overture Maps, almost all of them drawn by computers from satellite pictures (cleaned as in
 mexico_city/modern.py), since OpenStreetMap has hardly any houses here. In the old city and the quarters of before 1975
 hand-drawn outlines give the year, and elsewhere satellites (city/built.py). Heights are the mean of the houses in each
-hectare, seen from space.
+hectare, seen from space, and houses keep to one or two floors.
 """
 
 from __future__ import annotations
@@ -39,6 +39,9 @@ def looks(row: today.Outline, year: int, usual: float, *, old: bool, rng: np.ran
         return kind, height
     if old or year < 1950:
         return ("courtyard" if year < 1870 else "painted"), min(height, float(rng.uniform(4.2, 5.6) if rng.random() < 0.6 else rng.uniform(7, 9)))
+    if row.shape.area < 600 and not row.tags.get("building:levels") and not row.tags.get("height"):
+        # The mean of a hectare is too rough for single houses, and hardly any here has more than two floors.
+        height = min(height, float(rng.choice([3.6, 6.6, 9.6], p=[0.5, 0.44, 0.06])))
     return kind, min(height, 21.0)
 
 
