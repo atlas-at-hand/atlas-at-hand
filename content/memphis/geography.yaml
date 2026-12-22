@@ -1,0 +1,272 @@
+# The Nile, the canals, walls, quarters, villages, streets and gardens of Memphis and its cemeteries through time. Places are latitude and longitude.
+# Where the river ran is an estimate after surveys: David Jeffreys and the Survey of Memphis (Archaeology International 1999 and 2008) for the river at the
+# city, and Eman Ghoneim and others (Communications Earth and Environment, 2024) for the Ahramat Branch along the pyramids. The living town lies under fields
+# and villages and is hardly known: its edges, how full it was in each century and all its streets are estimates. Today's houses come from Overture Maps
+# (pipeline/src/atlas/derivations/memphis/modern.py). geography.yaml, landmarks.yaml and the texts are written by hand; README.md says what is an estimate.
+# Land below this many metres above the sea, together with the river's, is the plain that the summer flood covered until the dams at Aswan. The desert begins above it.
+plain: 28
+river:
+# The Nile in its ages: until when, and the middle of its bed with the width there. Until about 700 CE it ran close to the eastern edge of the city, whose river
+# wall was found; then it moved away to the east in steps, to where it is today. The years are estimates.
+  ages:
+    - {name: "The river along the walls of Memphis", until: 700, points: [[29.7, 31.262, 480], [29.76, 31.264, 480], [29.79, 31.27, 480], [29.82, 31.2715, 480], [29.85, 31.2685, 480], [29.87, 31.2685, 480], [29.9, 31.2705, 480], [29.93, 31.268, 480], [29.97, 31.2505, 480]]}
+    - {name: "The river half way to its bed of today", until: 1250, points: [[29.7, 31.272, 520], [29.76, 31.276, 520], [29.79, 31.281, 520], [29.82, 31.281, 520], [29.85, 31.279, 520], [29.87, 31.28, 520], [29.9, 31.279, 520], [29.93, 31.274, 520], [29.97, 31.256, 520]]}
+# The western arm, called the Ahramat Branch, ran along the foot of the desert past the temples of the pyramids. It was wide in the Old Kingdom, shrank and moved east,
+# and had lost most of its water by the New Kingdom. Its line is drawn from the maps in the article and from the lie of the land; it can be wrong by hundreds of metres.
+  canals:
+    - {name: "Ahramat Branch of the Nile", from: -3099, to: -1900, width: 290, points: [[29.7, 31.2345], [29.74, 31.2325], [29.76, 31.231], [29.777, 31.2285], [29.795, 31.23], [29.81, 31.229], [29.82, 31.2325], [29.835, 31.2295], [29.85, 31.2292], [29.862, 31.2285], [29.87, 31.23], [29.878, 31.2338], [29.888, 31.2312], [29.896, 31.217], [29.905, 31.2055], [29.925, 31.189], [29.94, 31.175], [29.97, 31.15]]}
+    - {name: "Ahramat Branch, half silted up", from: -1900, to: -1400, width: 130, points: [[29.7, 31.2357], [29.74, 31.2337], [29.76, 31.2322], [29.777, 31.2297], [29.795, 31.2312], [29.81, 31.2302], [29.82, 31.2337], [29.835, 31.2307], [29.85, 31.2304], [29.862, 31.2297], [29.87, 31.2312], [29.878, 31.235], [29.888, 31.2324], [29.896, 31.2182], [29.905, 31.2067], [29.925, 31.1902], [29.94, 31.1762], [29.97, 31.1512]]}
+    - {name: "Ahramat Branch, a channel", from: -1400, to: -900, width: 45, points: [[29.7, 31.2357], [29.74, 31.2337], [29.76, 31.2322], [29.777, 31.2297], [29.795, 31.2312], [29.81, 31.2302], [29.82, 31.2337], [29.835, 31.2307], [29.85, 31.2304], [29.862, 31.2297], [29.87, 31.2312], [29.878, 31.235], [29.888, 31.2324], [29.896, 31.2182], [29.905, 31.2067], [29.925, 31.1902], [29.94, 31.1762], [29.97, 31.1512]]}
+    - {name: "Canal between the river and the western arm", from: -2350, to: -1400, width: 40, points: [[29.847, 31.2662], [29.844, 31.256], [29.8428, 31.244], [29.842, 31.23]]}
+    - {name: "Canal west of the city", from: -1400, to: 700, width: 35, points: [[29.824, 31.27], [29.83, 31.254], [29.84, 31.244], [29.852, 31.243], [29.864, 31.245], [29.876, 31.256], [29.885, 31.267]]}
+# Harbours and lakes that are gone. The lake of Abusir is told of in articles on the pyramids there; the harbours of Unas, Pepi II and the Bent Pyramid too. Their shapes are estimates.
+  basins:
+    - {name: "Lake of Abusir", from: -2500, to: -1900, area: [[29.9, 31.2078], [29.9, 31.213], [29.895, 31.2185], [29.8925, 31.2165], [29.895, 31.2092], [29.8975, 31.2076]]}
+    - {name: "Harbour of Unas", from: -2370, to: -1900, area: [[29.8672, 31.2239], [29.8672, 31.228], [29.8648, 31.228], [29.8645, 31.2236], [29.8655, 31.22345]]}
+    - {name: "Harbour of Pepi II", from: -2260, to: -1900, area: [[29.8426, 31.2185], [29.8424, 31.2285], [29.8402, 31.2285], [29.8398, 31.2192]]}
+    - {name: "Harbour of the Bent Pyramid", from: -2602, to: -1900, area: [[29.7956, 31.2183], [29.7954, 31.229], [29.794, 31.229], [29.7939, 31.2183]]}
+    - {name: "Landing place of the sun temple", from: -2432, to: -1900, area: [[29.9066, 31.1967], [29.9062, 31.2045], [29.9044, 31.206], [29.905, 31.1975]]}
+# Waters of today that were there before our time, with a place in each and the year from which they are shown. The lake of Dahshur, southwest of the town, is most likely the last trace of the western arm (Ghoneim and others); that it is this lake of OpenStreetMap is our reading. The other ponds of today came with the canals of the 19th century.
+  dug:
+    - {name: "Lake of Dahshur", from: -1400, at: [[29.7242, 31.215]]}
+  ponds_from: 1860
+# The quarters, each with the share of its lots built on in each year, between which the share changes evenly. Where two overlap, the ground is the first one's. None is known house by house.
+towns:
+# The oldest town, the White Walls, on the bank of the western arm below the tombs of its officials. Jeffreys places it here; nothing of it has been dug out.
+  - {name: "Inebu-hedj, the White Walls", style: ancient, area: [[29.8725, 31.2252], [29.8728, 31.2285], [29.8775, 31.2315], [29.885, 31.23], [29.8905, 31.2245], [29.8925, 31.219], [29.8915, 31.2155], [29.887, 31.22], [29.882, 31.2238], [29.877, 31.2262]], levels: [[-3200, 0.2], [-3100, 0.42], [-2900, 0.62], [-2650, 0.7], [-2350, 0.62], [-2180, 0.45], [-1950, 0.18], [-1800, 0]]}
+  - {name: "Men-nefer, the town of the pyramid of Pepi I", style: ancient, area: [[29.8562, 31.2232], [29.8566, 31.2266], [29.85, 31.2272], [29.8495, 31.224]], levels: [[-2330, 0], [-2300, 0.6], [-2180, 0.7], [-1950, 0.5], [-1750, 0.25], [-1600, 0]]}
+  - {name: "Djed-Snefru, the town of the pyramids of Sneferu", style: ancient, area: [[29.81, 31.2215], [29.8098, 31.226], [29.804, 31.2262], [29.804, 31.2238], [29.8075, 31.2212]], levels: [[-2600, 0], [-2570, 0.55], [-2300, 0.5], [-2150, 0.25], [-1950, 0.1], [-1800, 0]]}
+  - {name: "Houses by the temple of the Bent Pyramid", style: ancient, area: [[29.7966, 31.2162], [29.7966, 31.218], [29.7956, 31.2181], [29.7954, 31.2164]], levels: [[-2604, 0], [-2598, 0.7], [-2300, 0.6], [-2150, 0.3], [-1800, 0]], exact: true, slack: 2, lot: 130}
+  - {name: "Ba-Kakai, the houses of the priests at Abusir", style: ancient, area: [[29.89455, 31.20268], [29.89452, 31.20405], [29.89422, 31.20405], [29.89424, 31.2027]], levels: [[-2465, 0], [-2455, 0.7], [-2200, 0.6], [-2100, 0]], exact: true, slack: 2, lot: 90}
+# Houses of the Middle Kingdom at Kom el-Fakhry, the oldest that have been found in the plain.
+  - {name: "Kom el-Fakhry", style: ancient, area: [[29.8518, 31.247], [29.8522, 31.2512], [29.8478, 31.252], [29.8465, 31.2482]], levels: [[-2260, 0], [-2200, 0.35], [-1950, 0.6], [-1750, 0.65], [-1600, 0.4], [-1540, 0.5], [-1250, 0.75], [-700, 0.6], [-300, 0.65], [100, 0.6], [400, 0.45], [640, 0.35], [900, 0.1], [1000, 0]]}
+# The city of the New Kingdom and later around the temple of Ptah.
+  - {name: Memphis, style: ancient, area: [[29.8655, 31.2495], [29.8662, 31.26], [29.863, 31.2636], [29.85, 31.2638], [29.844, 31.2625], [29.8425, 31.252], [29.845, 31.247], [29.854, 31.2458], [29.861, 31.247]], levels: [[-1990, 0], [-1940, 0.2], [-1750, 0.32], [-1600, 0.24], [-1500, 0.42], [-1350, 0.68], [-1250, 0.8], [-1100, 0.74], [-900, 0.62], [-700, 0.6], [-660, 0.52], [-560, 0.7], [-300, 0.74], [-100, 0.7], [100, 0.62], [300, 0.52], [500, 0.44], [640, 0.4], [700, 0.26], [850, 0.1], [1000, 0.02], [1100, 0]]}
+  - {name: "The northern suburb of Memphis", style: ancient, area: [[29.885, 31.256], [29.885, 31.264], [29.8662, 31.264], [29.8655, 31.2495], [29.8745, 31.252]], levels: [[-1500, 0], [-1400, 0.12], [-1250, 0.3], [-1000, 0.22], [-560, 0.3], [-200, 0.36], [100, 0.26], [400, 0.14], [640, 0.1], [800, 0]]}
+  - {name: "The southern suburb of Memphis", style: ancient, area: [[29.844, 31.2625], [29.8425, 31.252], [29.83, 31.256], [29.818, 31.2605], [29.819, 31.267], [29.833, 31.2665]], levels: [[-1500, 0], [-1400, 0.12], [-1250, 0.3], [-1000, 0.2], [-560, 0.24], [-200, 0.28], [100, 0.2], [400, 0.1], [640, 0.06], [800, 0]]}
+# Priests, sellers of mummies and keepers of the animals lived between the temples on the edge of the desert, and monks after them.
+  - {name: "Houses of the Anubieion", style: ancient, area: [[29.87625, 31.2233], [29.87625, 31.22575], [29.8742, 31.22575], [29.8742, 31.2233]], levels: [[-560, 0], [-400, 0.35], [-200, 0.5], [50, 0.3], [380, 0.15], [450, 0]], exact: true, lot: 110}
+  - {name: "Houses at the Serapeum", style: ancient, area: [[29.877, 31.2096], [29.877, 31.2118], [29.8763, 31.2118], [29.8763, 31.2106], [29.8764, 31.2096]], levels: [[-370, 0], [-300, 0.4], [-100, 0.5], [100, 0.25], [391, 0]], exact: true, lot: 110}
+  - {name: "Houses of the monks of Jeremiah", style: jeme, area: [[29.8674, 31.2183], [29.86735, 31.2199], [29.8659, 31.21985], [29.8659, 31.2184]], levels: [[480, 0], [530, 0.5], [650, 0.7], [800, 0.55], [930, 0.2], [960, 0]], exact: true, slack: 3, lot: 90}
+# Helwan: the settlement of the governor Abd al-Aziz in 689, and the spa with its straight streets from 1871 on.
+  - {name: "Helwan of Abd al-Aziz", style: village, area: [[29.842, 31.299], [29.8415, 31.306], [29.835, 31.307], [29.8345, 31.3]], levels: [[640, 0.15], [686, 0.2], [692, 0.6], [750, 0.5], [900, 0.35], [1200, 0.3], [1800, 0.4], [1950, 0.6], [1990, 0]]}
+  - {name: Helwan-les-Bains, style: helwan, area: [[29.8555, 31.331], [29.855, 31.344], [29.841, 31.344], [29.8405, 31.332]], levels: [[1870, 0], [1875, 0.12], [1900, 0.35], [1925, 0.5], [1950, 0.65], [1975, 0.4], [1995, 0]], lot: 520}
+# Where excavators cleared houses, so that the feet of their walls lie open.
+excavated:
+  - {name: "Houses of the monks of Jeremiah", from: 1907, to: now, area: [[29.8674, 31.2183], [29.86735, 31.2199], [29.8659, 31.21985], [29.8659, 31.2184]]}
+  - {name: "Kom el-Fakhry", from: 1984, to: now, area: [[29.8505, 31.2494], [29.8505, 31.2502], [29.8498, 31.2502], [29.8498, 31.2494]]}
+# Villages in the plain, round and only roughly known. Those before our time stand for the many that nobody has found. Today's houses take over from the others.
+villages:
+  - {name: "Village north of Abusir", at: [29.915, 31.222], radius: 140, levels: [[-3200, 0.4], [-2600, 0.55], [-2000, 0.55], [-1500, 0.6], [-1100, 0.7], [-600, 0.6], [-100, 0.7], [400, 0.6], [640, 0.55], [1000, 0]]}
+  - {name: "Village on the bank in the north", at: [29.918, 31.252], radius: 160, levels: [[-3200, 0.4], [-2600, 0.55], [-2000, 0.55], [-1500, 0.6], [-1100, 0.7], [-600, 0.6], [-100, 0.7], [400, 0.6], [640, 0.55], [1000, 0]]}
+  - {name: "Village in the middle of the plain", at: [29.88, 31.246], radius: 150, levels: [[-3200, 0.4], [-2600, 0.55], [-2000, 0.55], [-1500, 0.6], [-1100, 0.7], [-600, 0.6], [-100, 0.7], [400, 0.6], [640, 0.55], [1000, 0]]}
+  - {name: "Village of the western levee", at: [29.832, 31.24], radius: 150, levels: [[-3200, 0.4], [-2600, 0.55], [-2000, 0.55], [-1500, 0.6], [-1100, 0.7], [-600, 0.6], [-100, 0.7], [400, 0.6], [640, 0.55], [1000, 0]]}
+  - {name: "Village in the south", at: [29.805, 31.25], radius: 160, levels: [[-3200, 0.4], [-2600, 0.55], [-2000, 0.55], [-1500, 0.6], [-1100, 0.7], [-600, 0.6], [-100, 0.7], [400, 0.6], [640, 0.55], [1000, 0]]}
+  - {name: "Village below Dahshur", at: [29.78, 31.246], radius: 150, levels: [[-3200, 0.4], [-2600, 0.55], [-2000, 0.55], [-1500, 0.6], [-1100, 0.7], [-600, 0.6], [-100, 0.7], [400, 0.6], [640, 0.55], [1000, 0]]}
+  - {name: "Village in the far south", at: [29.752, 31.25], radius: 150, levels: [[-3200, 0.4], [-2600, 0.55], [-2000, 0.55], [-1500, 0.6], [-1100, 0.7], [-600, 0.6], [-100, 0.7], [400, 0.6], [640, 0.55], [1000, 0]]}
+  - {name: "Village on the east bank in the south", at: [29.795, 31.297], radius: 150, levels: [[-3200, 0.4], [-2600, 0.55], [-2000, 0.55], [-1500, 0.6], [-1100, 0.7], [-600, 0.6], [-100, 0.7], [400, 0.6], [640, 0.55], [1000, 0]]}
+  - {name: "Village on the east bank in the north", at: [29.905, 31.292], radius: 150, levels: [[-3200, 0.4], [-2600, 0.55], [-2000, 0.55], [-1500, 0.6], [-1100, 0.7], [-600, 0.6], [-100, 0.7], [400, 0.6], [640, 0.55], [1000, 0]]}
+  - {name: "Town of the people buried at Helwan", at: [29.873, 31.2895], radius: 330, levels: [[-3300, 0.4], [-3000, 0.65], [-2600, 0.5], [-2200, 0.3], [-1500, 0.3], [640, 0.25], [1000, 0]]}
+  - {name: "Troia, the town of the quarrymen, today Tura", at: [29.933, 31.279], radius: 230, levels: [[-2700, 0], [-2580, 0.6], [-1500, 0.6], [-300, 0.65], [600, 0.5], [1200, 0.4], [1800, 0.5], [1950, 0.7], [1990, 0]]}
+  - {name: "Mit Rahina", at: [29.854, 31.251], radius: 250, levels: [[800, 0], [1000, 0.35], [1400, 0.45], [1800, 0.55], [1930, 0.75], [1980, 0.6], [2000, 0]]}
+  - {name: Saqqara, at: [29.8503, 31.2285], radius: 250, levels: [[800, 0], [1000, 0.35], [1400, 0.45], [1800, 0.55], [1930, 0.75], [1980, 0.6], [2000, 0]]}
+  - {name: Abusir, at: [29.8889, 31.2193], radius: 190, levels: [[800, 0], [1000, 0.35], [1400, 0.45], [1800, 0.55], [1930, 0.75], [1980, 0.6], [2000, 0]]}
+  - {name: Badrashin, at: [29.8513, 31.2744], radius: 300, levels: [[800, 0], [1000, 0.35], [1400, 0.45], [1800, 0.55], [1930, 0.75], [1980, 0.6], [2000, 0]]}
+  - {name: Al-Aziziya, at: [29.867, 31.259], radius: 170, levels: [[800, 0], [1000, 0.35], [1400, 0.45], [1800, 0.55], [1930, 0.75], [1980, 0.6], [2000, 0]]}
+  - {name: Dahshur, at: [29.7513, 31.2408], radius: 260, levels: [[800, 0], [1000, 0.35], [1400, 0.45], [1800, 0.55], [1930, 0.75], [1980, 0.6], [2000, 0]]}
+  - {name: "Minshat Dahshur", at: [29.7959, 31.2407], radius: 190, levels: [[800, 0], [1000, 0.35], [1400, 0.45], [1800, 0.55], [1930, 0.75], [1980, 0.6], [2000, 0]]}
+  - {name: Mazghuna, at: [29.764, 31.256], radius: 200, levels: [[800, 0], [1000, 0.35], [1400, 0.45], [1800, 0.55], [1930, 0.75], [1980, 0.6], [2000, 0]]}
+  - {name: Shabramant, at: [29.9408, 31.1901], radius: 240, levels: [[800, 0], [1000, 0.35], [1400, 0.45], [1800, 0.55], [1930, 0.75], [1980, 0.6], [2000, 0]]}
+  - {name: Hawamdiya, at: [29.8929, 31.2673], radius: 240, levels: [[800, 0], [1000, 0.3], [1400, 0.4], [1800, 0.5], [1890, 0.6], [1930, 0.8], [1980, 0.7], [2000, 0]]}
+  - {name: "Zawyet Dahshur", at: [29.747, 31.229], radius: 170, levels: [[800, 0], [1000, 0.35], [1400, 0.45], [1800, 0.55], [1930, 0.75], [1980, 0.6], [2000, 0]]}
+  - {name: Maasara, at: [29.9091, 31.2885], radius: 210, levels: [[800, 0], [1000, 0.35], [1400, 0.45], [1800, 0.55], [1930, 0.75], [1980, 0.6], [2000, 0]]}
+  - {name: "Umm Khinan", at: [29.9115, 31.2488], radius: 210, levels: [[800, 0], [1000, 0.35], [1400, 0.45], [1800, 0.55], [1930, 0.75], [1980, 0.6], [2000, 0]]}
+  - {name: Al-Manawat, at: [29.9105, 31.234], radius: 200, levels: [[800, 0], [1000, 0.35], [1400, 0.45], [1800, 0.55], [1930, 0.75], [1980, 0.6], [2000, 0]]}
+  - {name: "Mit Qadus", at: [29.9244, 31.2257], radius: 190, levels: [[800, 0], [1000, 0.35], [1400, 0.45], [1800, 0.55], [1930, 0.75], [1980, 0.6], [2000, 0]]}
+  - {name: "Abu Ragwan", at: [29.7741, 31.26], radius: 210, levels: [[800, 0], [1000, 0.35], [1400, 0.45], [1800, 0.55], [1930, 0.75], [1980, 0.6], [2000, 0]]}
+  - {name: Tebbin, at: [29.785, 31.2985], radius: 190, levels: [[800, 0], [1000, 0.35], [1400, 0.45], [1800, 0.55], [1930, 0.75], [1980, 0.6], [2000, 0]]}
+# How the towns grew: the years by which these areas were built, all estimates. Satellites give the years since 1975.
+later:
+  - year: 1900
+    areas:
+      - [[29.8555, 31.331], [29.855, 31.344], [29.841, 31.344], [29.8405, 31.332]]
+  - year: 1930
+    areas:
+      - [[29.86, 31.327], [29.86, 31.346], [29.837, 31.346], [29.837, 31.329]]
+      - [[29.8545, 31.27], [29.8545, 31.279], [29.8475, 31.2795], [29.8475, 31.27]]
+      - [[29.8965, 31.2625], [29.8965, 31.2715], [29.8885, 31.2725], [29.8885, 31.263]]
+  - year: 1965
+    areas:
+      - [[29.872, 31.311], [29.87, 31.348], [29.83, 31.35], [29.83, 31.325], [29.845, 31.312]]
+      - [[29.858, 31.268], [29.858, 31.282], [29.844, 31.2825], [29.844, 31.268]]
+      - [[29.9, 31.259], [29.9, 31.2745], [29.885, 31.275], [29.885, 31.26]]
+      - [[29.796, 31.296], [29.796, 31.314], [29.778, 31.315], [29.778, 31.296]]
+# Quarters of small plots built up by their owners.
+crowded:
+  - [[29.862, 31.266], [29.862, 31.283], [29.842, 31.283], [29.842, 31.266]]
+  - [[29.905, 31.256], [29.905, 31.276], [29.883, 31.277], [29.883, 31.257]]
+  - [[29.85, 31.296], [29.85, 31.312], [29.828, 31.312], [29.828, 31.296]]
+# The ruins, on which programs took walls and stones for houses. Only the houses of OpenStreetMap named in site_houses are kept on them.
+site:
+  - [[29.912, 31.085], [29.912, 31.19], [29.905, 31.1985], [29.8985, 31.207], [29.8895, 31.2135], [29.88, 31.2235], [29.8712, 31.2245], [29.8655, 31.2238], [29.8555, 31.2222], [29.849, 31.2222], [29.8425, 31.219], [29.836, 31.2235], [29.828, 31.225], [29.815, 31.2272], [29.802, 31.2252], [29.788, 31.2265], [29.78, 31.2235], [29.758, 31.2225], [29.75, 31.215], [29.748, 31.085]]
+  - [[29.8502, 31.2512], [29.8506, 31.254], [29.85, 31.2562], [29.8486, 31.2562], [29.8484, 31.25]]
+  - [[29.853, 31.2518], [29.853, 31.2534], [29.8517, 31.2534], [29.8517, 31.2516]]
+  - [[29.864, 31.2526], [29.864, 31.2552], [29.8614, 31.2552], [29.8614, 31.2526]]
+  - [[29.9345, 31.159], [29.9345, 31.1636], [29.9312, 31.1636], [29.9312, 31.159]]
+site_houses: []
+aqueducts: []
+bridge_years: {}
+# Ground without ordinary houses, in the years it was kept open. It is paved, or bare earth, unless `paved` is false.
+squares:
+  - {name: "Precinct of the temple of Ptah, Middle Kingdom", from: -1975, to: -1262, area: [[29.8533, 31.2523], [29.8533, 31.2566], [29.8508, 31.2566], [29.8508, 31.2523]]}
+  - {name: "Precinct of the temple of Ptah", from: -1262, to: 620, area: [[29.8543, 31.2579], [29.85, 31.2586], [29.85, 31.2521], [29.8537, 31.2519]]}
+  - {name: "Precinct of the first temple of Ptah", from: -3040, to: -1980, area: [[29.87141, 31.22669], [29.87079, 31.22669], [29.87079, 31.22611], [29.87141, 31.22611]]}
+  - {name: "Precinct of Merenptah", from: -1210, to: 250, area: [[29.85, 31.2588], [29.85, 31.2622], [29.8474, 31.2626], [29.8474, 31.2588]]}
+  - {name: "Way before the south gate", from: -1262, to: 300, area: [[29.85, 31.2512], [29.85, 31.2562], [29.8484, 31.2562], [29.8484, 31.25]]}
+  - {name: "Precinct of the palace of Apries", from: -586, to: -20, area: [[29.8646, 31.252], [29.8646, 31.256], [29.8612, 31.256], [29.8612, 31.252]]}
+  - {name: "Museum of Mit Rahina", from: 1950, to: now, area: [[29.8502, 31.2516], [29.8502, 31.256], [29.8488, 31.256], [29.8488, 31.2516]], paved: false}
+  - {name: "Enclosure of the White Pyramid", from: -1912, to: now, area: [[29.80622, 31.22493], [29.80522, 31.22493], [29.80522, 31.22247], [29.80622, 31.22247]], paved: false}
+  - {name: "Hall of Ramesses II, dug out", from: 1908, to: now, area: [[29.8529, 31.2519], [29.8529, 31.2533], [29.8518, 31.2533], [29.8518, 31.2519]]}
+# Gardens and groves, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: "Garden of the god Ptah", spread: 130, from: -1250, to: 400, area: [[29.8536, 31.2562], [29.8536, 31.2576], [29.851, 31.258], [29.851, 31.257]]}
+  - {name: "Garden of the palace of Apries", spread: 120, from: -580, to: -60, area: [[29.8645, 31.2549], [29.8645, 31.2558], [29.8615, 31.2558], [29.8615, 31.2549]]}
+  - {name: "Palms over the ruins of Memphis", spread: 330, from: 900, to: now, area: [[29.86, 31.252], [29.86, 31.262], [29.844, 31.262], [29.844, 31.254], [29.8545, 31.256]]}
+  - {name: "Palms west of Mit Rahina", spread: 360, from: 900, to: now, area: [[29.861, 31.235], [29.861, 31.2465], [29.844, 31.247], [29.844, 31.234]]}
+  - {name: "Palms at the foot of Saqqara", spread: 360, from: 900, to: now, area: [[29.872, 31.2275], [29.872, 31.234], [29.856, 31.2345], [29.856, 31.228]]}
+  - {name: "Palms below Abusir", spread: 360, from: 900, to: now, area: [[29.897, 31.211], [29.897, 31.218], [29.891, 31.22], [29.891, 31.216]]}
+  - {name: "Palms below Dahshur", spread: 380, from: 900, to: now, area: [[29.8, 31.228], [29.8, 31.238], [29.78, 31.238], [29.78, 31.226]]}
+  - {name: "Palms of Badrashin", spread: 420, from: 900, to: now, area: [[29.844, 31.265], [29.844, 31.276], [29.825, 31.278], [29.825, 31.268]]}
+  - {name: "Japanese Garden of Helwan", spread: 170, from: 1919, to: now, area: [[29.84957, 31.34126], [29.84787, 31.34126], [29.84787, 31.3393], [29.84957, 31.3393]]}
+# Walls and causeways. A causeway to a pyramid had a roof and is drawn as a solid strip; the way inside is not seen. When walls fell is an estimate.
+walls:
+# The wall that gave the city its first name. Nobody has found it, and others think that the white cliff of the desert was meant. Its line is an estimate.
+  - {name: "White Walls (an estimate)", from: -3080, to: -2000, width: 5, height: 7.5, surface: plaster, towers: 40, tower: [2, 8, 1.5], around: [29.881, 31.2262], points: [[29.8725, 31.2252], [29.8728, 31.2282], [29.8775, 31.2312], [29.885, 31.2297], [29.8903, 31.2243], [29.8923, 31.219], [29.8915, 31.2157], [29.887, 31.2202], [29.882, 31.224], [29.8772, 31.2264], [29.8727, 31.2252]]}
+  - {name: "Gisr el-Mudir", from: -2690, to: -1500, width: 15, height: 9.5, surface: travertine, points: [[29.86987, 31.2076], [29.86406, 31.20831], [29.86373, 31.2047], [29.86954, 31.20399], [29.86987, 31.2076]]}
+  - {name: "Gisr el-Mudir", from: -1500, to: now, width: 15, height: 2.4, surface: dust, points: [[29.86987, 31.2076], [29.86406, 31.20831], [29.86373, 31.2047], [29.86954, 31.20399], [29.86987, 31.2076]]}
+  - {name: "Wall of Djoser", from: -2652, to: 400, width: 3, height: 10.5, surface: travertine, towers: 8, tower: [1.6, 4, 0.1], around: [29.8714, 31.2167], points: [[29.87375, 31.21809], [29.86888, 31.21774], [29.86907, 31.21487], [29.87394, 31.21522], [29.87375, 31.21809]]}
+  - {name: "Wall of Djoser", from: 400, to: now, width: 3, height: 2.6, surface: dust, points: [[29.87375, 31.21809], [29.86888, 31.21774], [29.86907, 31.21487], [29.87394, 31.21522], [29.87375, 31.21809]]}
+  - {name: "Wall of Djoser, put up again", from: 1946, to: now, width: 3.4, height: 10.5, surface: travertine, towers: 8, tower: [1.6, 4, 0.1], around: [29.8714, 31.2167], points: [[29.86963, 31.21779], [29.86888, 31.21774], [29.8689, 31.2174]]}
+  - {name: "Wall of Sekhemkhet", from: -2643, to: -2000, width: 3, height: 6, surface: travertine, points: [[29.86877, 31.21474], [29.86412, 31.21437], [29.86423, 31.21246], [29.86888, 31.21283], [29.86877, 31.21474]]}
+  - {name: "Wall of Sekhemkhet", from: -2000, to: now, width: 3, height: 1.2, surface: dust, points: [[29.86877, 31.21474], [29.86412, 31.21437], [29.86423, 31.21246], [29.86888, 31.21283], [29.86877, 31.21474]]}
+  - {name: "Wall of the Bent Pyramid", from: -2600, to: -1000, width: 2.2, height: 6, surface: travertine, points: [[29.79131, 31.21106], [29.78863, 31.21106], [29.78863, 31.20796], [29.79131, 31.20796], [29.79131, 31.21106]]}
+  - {name: "Wall of the Bent Pyramid", from: -1000, to: now, width: 2.2, height: 1.4, surface: dust, points: [[29.79131, 31.21106], [29.78863, 31.21106], [29.78863, 31.20796], [29.79131, 31.20796], [29.79131, 31.21106]]}
+  - {name: "Wall of Senusret III", from: -1858, to: -1000, width: 4, height: 7, surface: plaster, towers: 9, tower: [1.4, 4, 0.1], around: [29.81859, 31.22576], points: [[29.81993, 31.22682], [29.81725, 31.22682], [29.81725, 31.2247], [29.81993, 31.2247], [29.81993, 31.22682]]}
+  - {name: "Wall of Senusret III", from: -1000, to: now, width: 5, height: 1.5, surface: earth, points: [[29.81993, 31.22682], [29.81725, 31.22682], [29.81725, 31.2247], [29.81993, 31.2247], [29.81993, 31.22682]]}
+  - {name: "Wall of Amenemhat III", from: -1845, to: -1000, width: 4, height: 7, surface: plaster, towers: 9, tower: [1.4, 4, 0.1], around: [29.79173, 31.22461], points: [[29.79293, 31.22641], [29.79053, 31.22641], [29.79053, 31.22281], [29.79293, 31.22281], [29.79293, 31.22641]]}
+  - {name: "Wall of Amenemhat III", from: -1000, to: now, width: 5, height: 1.5, surface: earth, points: [[29.79293, 31.22641], [29.79053, 31.22641], [29.79053, 31.22281], [29.79293, 31.22281], [29.79293, 31.22641]]}
+  - {name: "Wall of Amenemhat II", from: -1905, to: -1000, width: 4, height: 7, surface: plaster, towers: 9, tower: [1.4, 4, 0.1], around: [29.80572, 31.2237], points: [[29.80617, 31.22487], [29.80527, 31.22487], [29.80527, 31.22253], [29.80617, 31.22253], [29.80617, 31.22487]]}
+  - {name: "Wall of Amenemhat II", from: -1000, to: now, width: 5, height: 1.5, surface: earth, points: [[29.80617, 31.22487], [29.80527, 31.22487], [29.80527, 31.22253], [29.80617, 31.22253], [29.80617, 31.22487]]}
+# Causeways: whole, and the foot of their walls after their stone had been taken.
+  - {name: "Causeway of Unas", from: -2350, to: -1200, width: 6.7, height: 4.6, surface: travertine, points: [[29.86815, 31.2158], [29.868, 31.218], [29.8672, 31.2205], [29.866, 31.22275]]}
+  - {name: "Causeway of Unas", from: -1200, to: now, width: 6.7, height: 0.8, surface: dust, points: [[29.86815, 31.2158], [29.868, 31.218], [29.8672, 31.2205], [29.866, 31.22275]]}
+  - {name: "Causeway of Sahure", from: -2477, to: -1200, width: 6.7, height: 4.6, surface: travertine, points: [[29.89756, 31.20458], [29.898, 31.20644]]}
+  - {name: "Causeway of Sahure", from: -1200, to: now, width: 6.7, height: 0.8, surface: dust, points: [[29.89756, 31.20458], [29.898, 31.20644]]}
+  - {name: "Causeway of Nyuserre", from: -2436, to: -1200, width: 7.8, height: 4.6, surface: travertine, points: [[29.89545, 31.20508], [29.8954, 31.2062], [29.8963, 31.2084]]}
+  - {name: "Causeway of Nyuserre", from: -1200, to: now, width: 7.8, height: 0.8, surface: dust, points: [[29.89545, 31.20508], [29.8954, 31.2062], [29.8963, 31.2084]]}
+  - {name: "Causeway of Djedkare", from: -2385, to: -1200, width: 6.7, height: 4.6, surface: travertine, points: [[29.85098, 31.22212], [29.8511, 31.2248]]}
+  - {name: "Causeway of Djedkare", from: -1200, to: now, width: 6.7, height: 0.8, surface: dust, points: [[29.85098, 31.22212], [29.8511, 31.2248]]}
+  - {name: "Causeway of Pepi I", from: -2306, to: -1200, width: 6.7, height: 4.6, surface: travertine, points: [[29.85443, 31.22012], [29.8541, 31.2232]]}
+  - {name: "Causeway of Pepi I", from: -1200, to: now, width: 6.7, height: 0.8, surface: dust, points: [[29.85443, 31.22012], [29.8541, 31.2232]]}
+  - {name: "Causeway of Merenre", from: -2279, to: -1200, width: 6.7, height: 4.6, surface: travertine, points: [[29.85065, 31.2159], [29.85, 31.2182]]}
+  - {name: "Causeway of Merenre", from: -1200, to: now, width: 6.7, height: 0.8, surface: dust, points: [[29.85065, 31.2159], [29.85, 31.2182]]}
+  - {name: "Causeway of Pepi II", from: -2248, to: -1200, width: 6.7, height: 4.6, surface: travertine, points: [[29.84033, 31.2147], [29.8412, 31.2162], [29.8415, 31.21775]]}
+  - {name: "Causeway of Pepi II", from: -1200, to: now, width: 6.7, height: 0.8, surface: dust, points: [[29.84033, 31.2147], [29.8412, 31.2162], [29.8415, 31.21775]]}
+  - {name: "Causeway of the sun temple of Nyuserre", from: -2430, to: -1200, width: 7, height: 4, surface: travertine, points: [[29.90425, 31.19465], [29.90548, 31.1963]]}
+  - {name: "Causeway of the sun temple of Nyuserre", from: -1200, to: now, width: 7, height: 0.8, surface: dust, points: [[29.90425, 31.19465], [29.90548, 31.1963]]}
+# The precinct of Ptah, 410 by 580 by 480 by 630 metres, with gaps for its gates, and the walls of other temples. They were of mud brick.
+  - {name: "Wall of the temple of Ptah, part 1", from: -1262, to: 600, width: 9, height: 12, surface: earth, points: [[29.85405, 31.2552], [29.8543, 31.2579], [29.8525, 31.25822]]}
+  - {name: "Wall of the temple of Ptah, part 1", from: 600, to: 1500, width: 12, height: 3, surface: mound, points: [[29.85405, 31.2552], [29.8543, 31.2579], [29.8525, 31.25822]]}
+  - {name: "Wall of the temple of Ptah, part 2", from: -1262, to: 600, width: 9, height: 12, surface: earth, points: [[29.8517, 31.25835], [29.85, 31.2586], [29.85, 31.2548]]}
+  - {name: "Wall of the temple of Ptah, part 2", from: 600, to: 1500, width: 12, height: 3, surface: mound, points: [[29.8517, 31.25835], [29.85, 31.2586], [29.85, 31.2548]]}
+  - {name: "Wall of the temple of Ptah, part 3", from: -1262, to: 600, width: 9, height: 12, surface: earth, points: [[29.85, 31.2542], [29.85, 31.2521], [29.85195, 31.25203]]}
+  - {name: "Wall of the temple of Ptah, part 3", from: 600, to: 1500, width: 12, height: 3, surface: mound, points: [[29.85, 31.2542], [29.85, 31.2521], [29.85195, 31.25203]]}
+  - {name: "Wall of the temple of Ptah, part 4", from: -1262, to: 600, width: 9, height: 12, surface: earth, points: [[29.8528, 31.25198], [29.8537, 31.2519], [29.85395, 31.2546]]}
+  - {name: "Wall of the temple of Ptah, part 4", from: 600, to: 1500, width: 12, height: 3, surface: mound, points: [[29.8528, 31.25198], [29.8537, 31.2519], [29.85395, 31.2546]]}
+  - {name: "River wall of Memphis", from: -1290, to: 500, width: 4, height: 4, surface: travertine, points: [[29.8424, 31.2643], [29.85, 31.2646], [29.858, 31.2648], [29.8665, 31.2646]]}
+  - {name: "River wall of Memphis", from: 500, to: 700, width: 4, height: 2, surface: dust, points: [[29.8424, 31.2643], [29.85, 31.2646], [29.858, 31.2648], [29.8665, 31.2646]]}
+  - {name: "Wall of the northern precinct", from: -590, to: 300, width: 9, height: 11, surface: earth, points: [[29.8606, 31.2512], [29.8652, 31.2512], [29.8652, 31.2572], [29.8606, 31.2572], [29.8606, 31.2512]]}
+  - {name: "Wall of the northern precinct", from: 300, to: 1500, width: 12, height: 3, surface: mound, points: [[29.8606, 31.2512], [29.8652, 31.2512], [29.8652, 31.2572], [29.8606, 31.2572], [29.8606, 31.2512]]}
+  - {name: "Wall of the precinct of Merenptah", from: -1210, to: 300, width: 5, height: 8, surface: earth, points: [[29.8499, 31.2589], [29.8499, 31.2622], [29.8474, 31.2626], [29.8474, 31.2589], [29.8499, 31.2589]]}
+  - {name: "Wall of the Anubieion", from: -560, to: 500, width: 8, height: 10, surface: earth, points: [[29.87632, 31.2258], [29.87408, 31.2258], [29.87408, 31.2232], [29.87632, 31.2232], [29.87632, 31.2258]]}
+  - {name: "Wall of the Anubieion", from: 500, to: 1900, width: 9, height: 2, surface: dust, points: [[29.87632, 31.2258], [29.87408, 31.2258], [29.87408, 31.2232], [29.87632, 31.2232], [29.87632, 31.2258]]}
+  - {name: "Wall of the Bubasteion", from: -560, to: 500, width: 8, height: 10, surface: earth, points: [[29.87389, 31.22616], [29.87141, 31.22616], [29.87141, 31.22304], [29.87389, 31.22304], [29.87389, 31.22616]]}
+  - {name: "Wall of the Bubasteion", from: 500, to: 1900, width: 9, height: 2, surface: dust, points: [[29.87389, 31.22616], [29.87141, 31.22616], [29.87141, 31.22304], [29.87389, 31.22304], [29.87389, 31.22616]]}
+  - {name: "Wall of the Serapeum", from: -375, to: 450, width: 5, height: 8, surface: earth, points: [[29.87687, 31.21099], [29.87553, 31.21099], [29.87553, 31.20861], [29.87687, 31.20861], [29.87687, 31.21099]]}
+  - {name: "Wall of the Serapeum", from: 450, to: 1200, width: 6, height: 2, surface: dust, points: [[29.87687, 31.21099], [29.87553, 31.21099], [29.87553, 31.20861], [29.87687, 31.20861], [29.87687, 31.21099]]}
+  - {name: "Wall of the monastery of Jeremiah", from: 520, to: 960, width: 2.5, height: 5, surface: earth, points: [[29.86755, 31.21998], [29.86585, 31.21998], [29.86585, 31.21822], [29.86755, 31.21822], [29.86755, 31.21998]]}
+bridges:
+  - {name: "Marazik Bridge", from: 1958, to: now, at: [29.79343, 31.29], bearing: 90, length: 900, width: 12, surface: concrete}
+# Streets before today's, all of them estimates except the causeway of the Bent Pyramid and the avenue to the Serapeum. Today's come from OpenStreetMap.
+streets:
+  - {name: "Main street of the White Walls", from: -3099, to: -1950, width: 6, surface: earth, points: [[29.8735, 31.2268], [29.879, 31.2282], [29.885, 31.2262], [29.89, 31.221], [29.8918, 31.217]]}
+  - {name: "Street of the White Walls to the river", from: -3099, to: -1950, width: 5, surface: earth, points: [[29.8808, 31.2248], [29.8806, 31.2306]]}
+  - {name: "Street of the White Walls in the north", from: -3099, to: -1950, width: 5, surface: earth, points: [[29.8868, 31.2205], [29.888, 31.2268]]}
+  - {name: "Way up to the tombs of the officials", from: -3099, to: -2300, width: 4, surface: earth, points: [[29.882, 31.224], [29.8818, 31.2215], [29.88, 31.22]]}
+  - {name: "Causeway of the Bent Pyramid", from: -2600, to: -1000, width: 4, surface: stone, points: [[29.79133, 31.2098], [29.7925, 31.2125], [29.79448, 31.2166]]}
+  - {name: "Way to the harbour of the Bent Pyramid", from: -2600, to: -1500, width: 4, surface: stone, points: [[29.795, 31.217], [29.7948, 31.2183]]}
+  - {name: "Street of Men-nefer", from: -2300, to: -1650, width: 5, surface: earth, points: [[29.856, 31.225], [29.85, 31.2256]]}
+  - {name: "Main street of Memphis", from: -1500, to: 900, width: 9, surface: earth, points: [[29.884, 31.2598], [29.875, 31.2592], [29.8655, 31.259], [29.858, 31.2592], [29.8546, 31.2588], [29.852, 31.2591], [29.8503, 31.2591]]}
+  - {name: "Western street of Memphis", from: -1500, to: 900, width: 7, surface: earth, points: [[29.865, 31.2502], [29.858, 31.2496], [29.853, 31.251], [29.8495, 31.2514], [29.844, 31.253], [29.83, 31.259], [29.819, 31.2635]]}
+  - {name: "Way of the gods from the south gate", from: -1262, to: 500, width: 12, surface: stone, points: [[29.8499, 31.2545], [29.847, 31.2546], [29.8432, 31.256]]}
+  - {name: "Eastern street of Memphis", from: -1500, to: 800, width: 7, surface: earth, points: [[29.864, 31.2625], [29.855, 31.262], [29.8505, 31.2628], [29.845, 31.2615], [29.833, 31.2645]]}
+  - {name: "Cross street 1", from: -1500, to: 800, width: 5, surface: earth, points: [[29.8635, 31.248], [29.864, 31.2625]]}
+  - {name: "Cross street 2", from: -1500, to: 800, width: 5, surface: earth, points: [[29.859, 31.247], [29.8592, 31.263]]}
+  - {name: "Cross street 3", from: -1500, to: 800, width: 5, surface: earth, points: [[29.8555, 31.2462], [29.8556, 31.263]]}
+  - {name: "Cross street 4", from: -1500, to: 800, width: 5, surface: earth, points: [[29.8485, 31.2475], [29.848, 31.252]]}
+  - {name: "Cross street 5", from: -1500, to: 800, width: 5, surface: earth, points: [[29.846, 31.248], [29.8455, 31.2625]]}
+  - {name: "Way to the Serapeum", from: -600, to: 400, width: 8, surface: earth, points: [[29.858, 31.2465], [29.864, 31.24], [29.8705, 31.232], [29.8748, 31.2262]]}
+  - {name: "Way from the Anubieion", from: -375, to: 400, width: 6, surface: earth, points: [[29.8748, 31.2262], [29.8745, 31.2235]]}
+  - {name: "Road from Memphis to the north", from: -1300, to: 640, width: 8, surface: earth, points: [[29.884, 31.2598], [29.9, 31.258], [29.92, 31.25], [29.95, 31.23]]}
+  - {name: "Road from Memphis to the south", from: -1300, to: 640, width: 8, surface: earth, points: [[29.819, 31.2635], [29.8, 31.259], [29.77, 31.253], [29.72, 31.248]]}
+  - {name: "Road below the desert", from: -1000, to: 1900, width: 6, surface: earth, points: [[29.94, 31.195], [29.915, 31.208], [29.895, 31.2185], [29.88, 31.228], [29.865, 31.228], [29.85, 31.23], [29.83, 31.23], [29.81, 31.229], [29.79, 31.23], [29.75, 31.238]]}
+  - {name: "Road from Badrashin to Saqqara", from: 900, to: 1900, width: 6, surface: earth, points: [[29.8515, 31.272], [29.8545, 31.26], [29.8545, 31.25], [29.853, 31.24], [29.8515, 31.23]]}
+  - {name: "Street of Helwan 1", from: 1872, to: 1965, width: 14, surface: earth, points: [[29.8545, 31.3335], [29.8412, 31.3335]]}
+  - {name: "Street of Helwan 2", from: 1872, to: 1965, width: 14, surface: earth, points: [[29.8545, 31.3362], [29.8412, 31.3362]]}
+  - {name: "Street of Helwan 3", from: 1872, to: 1965, width: 14, surface: earth, points: [[29.8545, 31.3389], [29.8412, 31.3389]]}
+  - {name: "Street of Helwan 4", from: 1872, to: 1965, width: 14, surface: earth, points: [[29.8545, 31.3416], [29.8412, 31.3416]]}
+  - {name: "Cross street of Helwan 1", from: 1872, to: 1965, width: 14, surface: earth, points: [[29.8435, 31.3322], [29.8435, 31.3438]]}
+  - {name: "Cross street of Helwan 2", from: 1872, to: 1965, width: 14, surface: earth, points: [[29.8462, 31.3322], [29.8462, 31.3438]]}
+  - {name: "Cross street of Helwan 3", from: 1872, to: 1965, width: 14, surface: earth, points: [[29.8489, 31.3322], [29.8489, 31.3438]]}
+  - {name: "Cross street of Helwan 4", from: 1872, to: 1965, width: 14, surface: earth, points: [[29.8516, 31.3322], [29.8516, 31.3438]]}
+  - {name: "Cross street of Helwan 5", from: 1872, to: 1965, width: 14, surface: earth, points: [[29.8542, 31.3322], [29.8542, 31.3438]]}
+# Names on the map.
+quarters:
+  - {name: Nile, at: [29.858, 31.2685], kind: water, from: -3099, to: 700}
+  - {name: Nile, at: [29.858, 31.2795], kind: water, from: 700, to: 1250}
+  - {name: Nile, at: [29.862, 31.2855], kind: water, from: 1250, to: now}
+  - {name: "Western arm of the Nile", at: [29.845, 31.2293], kind: water, from: -3099, to: -1900}
+  - {name: "Western arm of the Nile", at: [29.845, 31.2305], kind: water, from: -1900, to: -900}
+  - {name: "Lake of Abusir", at: [29.8975, 31.2105], kind: water, from: -2490, to: -1900}
+  - {name: "Lake of Dahshur", at: [29.7242, 31.215], kind: water, from: -1400, to: now}
+  - {name: "Inebu-hedj, the White Walls", at: [29.8825, 31.2265], kind: quarter, from: -3099, to: -1950}
+  - {name: Men-nefer, at: [29.853, 31.225], kind: quarter, from: -2300, to: -1700}
+  - {name: "Kom el-Fakhry", at: [29.8495, 31.2498], kind: quarter, from: -2200, to: now}
+  - {name: Hut-ka-Ptah, at: [29.8522, 31.256], kind: quarter, from: -1262, to: -300}
+  - {name: "Temple of Ptah, Hephaistos of the Greeks", at: [29.8522, 31.256], kind: quarter, from: -300, to: 500}
+  - {name: "Kom Tuman", at: [29.863, 31.254], kind: quarter, from: -585, to: now}
+  - {name: "Kom el-Qala", at: [29.8486, 31.2605], kind: quarter, from: 700, to: now}
+  - {name: "Mit Rahina", at: [29.8545, 31.2505], kind: quarter, from: 1000, to: now}
+  - {name: "North Saqqara", at: [29.879, 31.217], kind: quarter, from: -3000, to: now}
+  - {name: Saqqara, at: [29.87, 31.214], kind: quarter, from: -2660, to: now}
+  - {name: "South Saqqara", at: [29.843, 31.214], kind: quarter, from: -2490, to: now}
+  - {name: Abusir, at: [29.8955, 31.201], kind: quarter, from: -2480, to: now}
+  - {name: "Abu Gorab", at: [29.9025, 31.195], kind: quarter, from: -2430, to: now}
+  - {name: Dahshur, at: [29.8, 31.211], kind: quarter, from: -2600, to: now}
+  - {name: "Zawyet el-Aryan", at: [29.937, 31.156], kind: quarter, from: -2630, to: now}
+  - {name: Mazghuna, at: [29.7645, 31.219], kind: quarter, from: -1790, to: now}
+  - {name: Helwan, at: [29.878, 31.293], kind: quarter, from: -3099, to: 640}
+  - {name: Helwan, at: [29.8385, 31.303], kind: quarter, from: 640, to: 1871}
+  - {name: Helwan-les-Bains, at: [29.8482, 31.3375], kind: quarter, from: 1872, to: 1952}
+  - {name: Helwan, at: [29.8482, 31.3375], kind: quarter, from: 1952, to: now}
+  - {name: Troia, at: [29.933, 31.279], kind: quarter, from: -2580, to: 640}
+  - {name: Tura, at: [29.933, 31.279], kind: quarter, from: 640, to: now}
+  - {name: "Saqqara village", at: [29.8503, 31.2283], kind: quarter, from: 1000, to: now}
+  - {name: Badrashin, at: [29.8513, 31.2744], kind: quarter, from: 1250, to: now}
+  - {name: Hawamdiya, at: [29.8929, 31.2673], kind: quarter, from: 1250, to: now}
+  - {name: "Abusir village", at: [29.8889, 31.2193], kind: quarter, from: 1000, to: now}
+  - {name: Maasara, at: [29.9091, 31.2913], kind: quarter, from: 1000, to: now}
+  - {name: "Dahshur village", at: [29.7513, 31.2408], kind: quarter, from: 1000, to: now}
+  - {name: Shabramant, at: [29.9408, 31.1901], kind: quarter, from: 1000, to: now}
+  - {name: "15 May City", at: [29.8319, 31.356], kind: quarter, from: 1980, to: now}
+  - {name: Tebbin, at: [29.785, 31.2985], kind: quarter, from: 1250, to: now}

@@ -187,6 +187,11 @@ export const CITIES = [
     home: { lat: 40.7497, lon: 14.4868, height: 1_700, tilt: 62, heading: 335 },
   },
   {
+    // From over the valley below the old market, across the Campo to the cathedral on its hill.
+    id: 'siena', lat: 43.318, lon: 11.331, reach: 13_000,
+    home: { lat: 43.3182, lon: 11.3305, height: 1_500, tilt: 60, heading: 330 },
+  },
+  {
     // From over the Great Harbour, across Ortygia to the Small Harbour and the city on the mainland, up to the plateau of Epipolae.
     id: 'syracuse', lat: 37.079, lon: 15.266, reach: 13_000,
     home: { lat: 37.0635, lon: 15.2915, height: 2_300, tilt: 60, heading: 345 },
@@ -546,6 +551,56 @@ export const CITIES = [
     home: { lat: 20.3602, lon: -89.7705, height: 850, tilt: 60, heading: 15 },
   },
   {
+    // From over the Orontes, across the old town and the great street, to the walls on Mount Silpius.
+    id: 'antioch', lat: 36.2, lon: 36.158, reach: 13_000,
+    home: { lat: 36.2060, lon: 36.1690, height: 2_600, tilt: 58, heading: 100 },
+  },
+  // Between Mit Rahina and Saqqara, so that both lie on the finer ground with Abusir and Dahshur beyond it. It opens over the Step Pyramid.
+  {
+    id: 'memphis', lat: 29.835, lon: 31.225, reach: 13_000,
+    home: { lat: 29.8700, lon: 31.2170, height: 1_500, tilt: 60, heading: 325 },
+  },
+  {
+    // From the south over the old city, past the shrines and Karim Khan's citadel, to the gorge and the tomb of Hafez below the hills.
+    id: 'shiraz', lat: 29.615, lon: 52.543, reach: 13_000,
+    home: { lat: 29.609, lon: 52.5455, height: 3_600, tilt: 60, heading: 20 },
+  },
+  {
+    // From over the tomb of Daniel and the Shaur in the south-west, up to the Acropolis, with the palace of Darius and the Royal City behind it.
+    id: 'susa', lat: 32.189, lon: 48.25, reach: 13_000,
+    home: { lat: 32.1905, lon: 48.2485, height: 1_300, tilt: 60, heading: 45 },
+  },
+  {
+    // East of the old town, since the stored heights begin at 35 E. It opens over the enclosure of the tombs, with the old town and Tell er-Rumeideh behind.
+    id: 'hebron', lat: 31.525, lon: 35.14, reach: 13_000,
+    home: { lat: 31.5244, lon: 35.1098, height: 750, tilt: 58, heading: 300 },
+  },
+  {
+    // Over the main plaza of Monte Albán from the south, with the North Platform beyond it.
+    id: 'monte_alban', lat: 17.045, lon: -96.74, reach: 13_000,
+    home: { lat: 17.0395, lon: -96.7687, height: 900, tilt: 57, heading: 15 },
+  },
+  {
+    // From over the south-eastern corner of the walls, across Wat Mahathat and its ponds to Wat Phra Phai Luang and the hills.
+    id: 'sukhothai', lat: 17.015, lon: 99.755, reach: 13_000,
+    home: { lat: 17.0175, lon: 99.7045, height: 1_900, tilt: 60, heading: 320 },
+  },
+  {
+    // From over Deutz, with the cathedral and the Hohenzollern Bridge ahead and Great Saint Martin to the left.
+    id: 'cologne', lat: 50.937, lon: 6.957, reach: 13_000,
+    home: { lat: 50.9402, lon: 6.9592, height: 1500, tilt: 62, heading: -62 },
+  },
+  // West of Delphi, so that Amfissa and Galaxidi lie on its ground with it. It opens over the sanctuary, with the cliffs behind.
+  {
+    id: 'delphi', lat: 38.46, lon: 22.47, reach: 13_000,
+    home: { lat: 38.4822, lon: 22.5012, height: 620, tilt: 58, heading: 335 },
+  },
+  {
+    // From over the isthmus that grew on Alexander's mole, with the old island and its two bays ahead.
+    id: 'tyre', lat: 33.26, lon: 35.215, reach: 13_000,
+    home: { lat: 33.2705, lon: 35.1990, height: 2_300, tilt: 56, heading: 285 },
+  },
+  {
     // From over the south of the old city, with the cathedral in the middle, the castle behind it and Porta Nuova's towers beyond.
     id: 'milan', lat: 45.47, lon: 9.185, reach: 13_000,
     home: { lat: 45.4680, lon: 9.1875, height: 3_000, tilt: 60, heading: 345 },
@@ -571,7 +626,8 @@ const metresTo = (city: City, { lat, lon }: Place) => Math.hypot((((lon - city.l
 /** The city that a camera looks at from close by. */
 export function cityUnder({ height, ...place }: Place & { height: number }): City | null {
   if (height > CLOSE) return null;
-  return CITIES.find((city) => metresTo(city, place) < city.reach * 1.2) ?? null;
+  // The nearest one, since the squares of two cities can overlap, as those of Cairo and Memphis do.
+  return [...CITIES].filter((city) => metresTo(city, place) < city.reach * 1.2).sort((a, b) => metresTo(a, place) - metresTo(b, place))[0] ?? null;
 }
 
 /** The nearest of some cities, which the map gets ready first. */

@@ -12,9 +12,11 @@ from pathlib import Path
 
 import numpy as np
 import shapely
+import shapely.ops
 import shapely.prepared
 from rasterio.warp import transform
 from scipy.spatial import cKDTree
+from shapely.geometry.base import BaseGeometry
 
 from atlas.catalogue import VectorSet
 from atlas.derivations import city
@@ -70,6 +72,18 @@ def census(data_dir: Path) -> Census:
     return Census([s for s in sections if s.shape.intersects(window)])
 
 
+def _led_on(piece: shapely.LineString, line: shapely.LineString, others: BaseGeometry, reach: float) -> shapely.LineString:
+    """A piece of a line whose cut ends run on to the street they were cut from, so that no gap shows between them."""
+    points = list(piece.coords)
+    for end in (0, -1):
+        here = shapely.Point(points[end])
+        if here.distance(line.boundary) < 1 or others.is_empty or not 0 < here.distance(others) < reach:
+            continue
+        there = shapely.ops.nearest_points(here, others)[1].coords[0]
+        points.insert(0, there) if end == 0 else points.append(there)
+    return shapely.LineString(points)
+
+
 def single(lanes: list[dict], apart: float = 24) -> list[dict]:
     """The old streets with one line each, where today's map has a line for every lane.
 
@@ -84,8 +98,10 @@ def single(lanes: list[dict], apart: float = 24) -> list[dict]:
         # A street that only crosses another one is near it for no more than twice that width.
         beside = [p for p in near if wide or p.length > 2.2 * apart]
         rest = line.difference(shapely.union_all(beside).buffer(0.5))
+        joined = shapely.union_all(others)
         for piece in shapely.get_parts(rest):
             if piece.length > 40:
+                piece = _led_on(piece, line, joined, 1.5 * (wide or apart))
                 others.append(piece)
                 lon, lat = place.to_globe(*np.array(piece.coords).T)
                 out.append({**{k: v for k, v in lane.items() if k != "apart"}, "points": np.column_stack([lat, lon]).tolist()})

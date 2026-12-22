@@ -68,6 +68,7 @@ KINDS = ("hut", "house", "insula", "brick", "domus", "medieval", "tower", "palaz
          "quincha",
          "pagan", "pagan_white",
          "minoan",
+         "senese",
          "cotto", "milanese")
 KIND = {name: i for i, name in enumerate(KINDS)}
 # Styles whose HIP roof over four corners web/src/city/tiles.ts draws as a gable instead: a ridge along the two longer

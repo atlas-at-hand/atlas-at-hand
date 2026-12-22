@@ -6,6 +6,7 @@ houses that share a wall, so the large ones are cut into lots again.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from pathlib import Path
 
 import numpy as np
@@ -35,8 +36,14 @@ def missing(rows: list[Outline], data_dir: Path, closed: shapely.Geometry, sourc
     found = [h for h in overture.read(file) if not h.underground and h.dataset != "OpenStreetMap"]
     shapes = [p for h in found for p in shapely.get_parts(place.plane(h.shape)) if p.geom_type == "Polygon"]
     names = [h.id for h in found for p in shapely.get_parts(h.shape) if p.geom_type == "Polygon"]
+    return unmapped(rows, shapes, names, closed)
+
+
+def unmapped(rows: list[Outline], shapes: Sequence[shapely.Polygon], names: list[str], closed: shapely.Geometry, smallest: float = SMALLEST) -> list[Outline]:
+    """Those of `shapes`, on the city's plane, that are not in `rows` yet, with large ones among many others cut into lots.
+    Those whose middle lies on `closed` ground and those under `smallest` square metres are left out."""
     middles = shapely.get_coordinates(shapely.centroid(shapes))
-    inside = (np.abs(middles).max(axis=1) < place.HALF * 0.985) & (shapely.area(shapes) > SMALLEST) & ~shapely.contains_xy(closed, middles[:, 0], middles[:, 1])
+    inside = (np.abs(middles).max(axis=1) < place.HALF * 0.985) & (shapely.area(shapes) > smallest) & ~shapely.contains_xy(closed, middles[:, 0], middles[:, 1])
     shapes, names, middles = [s for s, on in zip(shapes, inside, strict=True) if on], [n for n, on in zip(names, inside, strict=True) if on], middles[inside]
     shapes = [shapely.make_valid(s) for s in shapes]
 
@@ -54,6 +61,6 @@ def missing(rows: list[Outline], data_dir: Path, closed: shapely.Geometry, sourc
             pieces = halves(shapely.Polygon(shape.exterior), LOT, 0.0, dice(names[i])) if row else [shape]
             for part, piece in enumerate(pieces):
                 outline = clean(piece, 1.4)
-                if outline is not None and outline.area > SMALLEST:
+                if outline is not None and outline.area > smallest:
                     out.append(Outline(f"{names[i]}.{part}", {"building": "yes"}, outline, outline.centroid))
     return out

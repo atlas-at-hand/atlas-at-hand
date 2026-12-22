@@ -520,6 +520,64 @@ URUK = City("uruk", 31.3150, 45.6380, first=-4999)
 # Puuc hills lies some 40 m up and the hills reach about 180 m. Its story begins with the first villages.
 UXMAL = City("uxmal", 20.3450, -89.7530, first=-499, base=50.0)
 
+# By the Piazza del Campo, so that the whole walled city on its three ridges lies on the finer ground, and Monteriggioni 12 km to the
+# north-west, the field of Montaperti in the east, the charterhouse of Pontignano, Belcaro and the clay hills of the Crete on the rest.
+# The city lies about 320 m up, the Arbia in the south-east at 160 and the Montagnola in the west above 600.
+SIENA = City("siena", 43.3180, 11.3310, first=-899, base=300.0)
+
+# Over the city between the Orontes and Mount Silpius, so that the island of the palace, the great street, the whole ring of Justinian's
+# wall with the citadel and today's middle lie on the finer ground, and Daphne 8 km to the south, the gorge of the Orontes, the bank of the
+# drained Lake of Antioch in the north-east and the Amanus in the north-west on the rest. Its story begins with Antigonia, the town
+# before it. The plain lies about 85 m up, Silpius rises to some 500 m and the Amanus to 1,650 m.
+ANTIOCH = City("antioch", 36.2000, 36.1580, first=-306, low=0.0, base=90.0, step=0.026)
+
+# In the fields south-west of Mit Rahina, so that the pyramids of Zawyet el-Aryan, Abu Gorab and Abusir in the north, Saqqara, Dahshur and Mazghuna
+# in the south, and Helwan across the Nile all lie on the ground. The finer ground lies north of the middle, under the ruins of Memphis, North
+# Saqqara and Abusir. Giza lies just north of it, on Cairo's ground. The fields lie some 20 m up, the desert plateau 40 to 60 m.
+MEMPHIS = City("memphis", 29.8350, 31.2250, first=-3099, base=20.0, fine=(680.0, 3890.0))
+
+# Between the Arg of Karim Khan and the tomb of Hafez, so that the old town, the Zand quarter, the Quran Gate, Eram and the tomb of Hafez lie on
+# the finer ground in the middle, and the tomb of Saadi 4 km to the east, Qasr-e Abu Nasr 8 km to the east, the airport and the towers and suburbs
+# of today on the rest. The Maharlu lake lies just beyond it. The plain lies about 1,500 m up and the hills around it rise beyond 2,000 m.
+SHIRAZ = City("shiraz", 29.6150, 52.5430, first=-509, low=1400.0, base=1510.0)
+
+# Between the mound of the Apadana and the Shaur, so that the four mounds of Susa, the palace of Artaxerxes II, the tomb of Daniel and most of
+# today's Shush lie on the finer ground in the middle, and the Karkheh in the west and the plain towards the Dez on the rest. Its story begins
+# with the founding of the town about 4200 BCE. The plain lies some 70 to 90 m up, and the Acropolis stands about 35 m over it.
+SUSA = City("susa", 32.1890, 48.2500, first=-4199, base=75.0)
+
+# Three kilometres east of the old town, because the stored tile of heights begins at 35.0 E. The finer ground lies in the west, under
+# the old town, Tell er-Rumeideh and Mamre. Halhul in the north, Kiryat Arba, Bani Na'im on the edge of the desert in the east and Yatta
+# in the south lie on the rest. The hills rise to 1,020 m and fall to some 500 m in the east. Its story begins in the Early Bronze Age.
+HEBRON = City("hebron", 31.5250, 35.1400, first=-3299, low=200.0, base=920.0, fine=(-2700.0, 700.0))
+
+# Between Monte Albán on its hill and the old middle of Oaxaca, so that both lie on the finer ground around `fine`, and Atzompa in the north-west,
+# Cuilapan and Zaachila in the south, the airport and the great tree of El Tule in the east on the rest. San José Mogote, 15 km to the north, and
+# Mitla, 40 km to the east, lie beyond it. The floor of the valley lies about 1,550 m up, the main plaza some 1,940 m, and the mountains in the
+# north-east rise beyond 2,700 m. Its story begins with the farmers' villages.
+MONTE_ALBAN = City("monte_alban", 17.0450, -96.7400, first=-1399, low=1400.0, base=1600.0, step=0.03, fine=(-900.0, 800.0))
+
+# Between the old city and the new, so that the walled city, the temples of the hills and the dam of Saritphong in the west, and today's town on
+# the Yom, 12 km to the east, all lie on its ground. The finer ground lies around the old city and its hills, 5.8 km west of the middle. The plain lies 45 to
+# 80 m up. The story begins with the Khmer shrines.
+SUKHOTHAI = City("sukhothai", 17.0150, 99.7550, first=1100, base=60.0, fine=(-5800.0, 300.0))
+
+# On the Rhine beside the old Roman harbour, so that the whole medieval city inside its wall of 1180, the Neustadt, Deutz and the forts of the
+# inner ring lie on the finer ground in the middle, and Mülheim, the outer forts, Leverkusen's works and the palaces of Brühl on the rest. The low terrace lies some 45 to 55 m up. The story begins with the first farmers of Lindenthal.
+COLOGNE = City("cologne", 50.9370, 6.9570, first=-5299, base=50.0)
+
+# West of Delphi over the gorge of the Pleistos, so that the sanctuary, Marmaria, Kastri and today's village lie on the finer ground
+# around them, and the Corycian cave, Arachova, Krisa, the plain of olives, Amfissa, Itea, Kirrha on the gulf and Galaxidi on the
+# rest. The sanctuary lies 500 to 650 m up, and Mount Parnassus rises above 2,000 m inside the square, so the heights take steps of
+# 4 cm. The story begins with the people of the late Stone Age who used that cave.
+DELPHI = City("delphi", 38.4600, 22.4700, first=-3999, base=500.0, step=0.04, fine=(2500.0, 2400.0))
+
+# On the shore between the old island and Burj el-Shemali, so that the island, Alexander's mole, al-Bass with its tombs and hippodrome, Tell
+# el-Mashuq and the camps of Rashidieh, El Buss and Burj el-Shemali lie on the finer ground in the middle, and the mouth of the Litani in the
+# north, Ras al-Ain with its springs, Hiram's Tomb, Qana in the south-east and the cape of al-Bayada in the south on the rest. All the west is
+# sea. The hills rise to some 400 m. Its story begins with the first town on the island, about 2750 BCE by the word of its priests.
+TYRE = City("tyre", 33.2600, 35.2150, first=-2749)
+
 # Between the castle and the Central Station, so that the Roman and medieval city, its canals and the Spanish walls lie on the
 # finer ground in the middle, and Monza's cathedral 13 km to the north-east, the abbeys of Chiaravalle and Viboldone in the south, San Siro and
 # the fair at Rho in the west on the rest. The plain falls from about 170 m in the north to 95 m in the south.

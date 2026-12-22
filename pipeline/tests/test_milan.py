@@ -123,3 +123,7 @@ def test_a_street_of_several_lanes_is_one_line():
     side = lane((45.461, 9.1808), (45.4618, 9.1808))
     assert len(lengths([street, side])) == 2
     assert len(lengths([{**street, "apart": 85}, {**side, "apart": 85}])) == 1
+    # A lane that runs beside the street and then turns off starts from the street, without a gap.
+    turning = lane((45.461, 9.1801), (45.464, 9.1801), (45.464, 9.186))
+    long, off = [place.line(found["points"]) for found in single([street, turning])]
+    assert off.distance(long) < 0.5 and off.length < place.line(turning["points"]).length

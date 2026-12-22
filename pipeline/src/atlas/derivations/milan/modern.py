@@ -142,7 +142,7 @@ def looks(tags: dict[str, str], area: float, year: int, *, high: float, mean: fl
     if tagged and 2 < tagged < 260 and not number(tags.get("min_height")):
         height = tagged
     if kind == "hall" and height > 16:
-        kind = "flats"
+        kind = "flats" if year >= WAR else kind_of(year, rng)
     if height > 48 and year > 1980:
         kind = "glass"
     return kind, float(height)
