@@ -1388,6 +1388,19 @@ One of the oldest cities that people still live in, around the hill of its citad
 - **Speed** on this MacBook while the map turns over the city, in a large sharp window, with other cities being built beside it: 21 frames a second in 1700 (44 ms and 5.3 million triangles) and 22 in 2010 (44 ms, 7.1 million). It has not been measured on a real phone.
 - **Size:** 13 MB on disk for all dates. Deriving takes about 2.5 minutes.
 
+## The city of Merv (2026-12-22)
+
+Merv in Turkmenistan, a row of cities side by side, each begun next to the one before, from the Persian fortress of 540 BCE to Bayramaly today, in 32 stages: Frada's revolt, Alexandria, Antiochia, the prisoners of Carrhae, the Sasanians, a bishop and a stupa, the last king of kings, the Arab garrison, Abu Muslim, al-Ma'mun, the manors with pleated walls, the Seljuks, the walls of Malik Shah, Sanjar, the Oghuz, his tomb, Yaqut's libraries, the Mongols, the great ruin, Shah Rukh's town, the battle of 1510, Bairam Ali Khan, the emptying of 1789, the Tekes, the Tsar's estate, the excavations, the Karakum Canal and World Heritage.
+
+- **What is known:** 125 landmarks. The ramparts of Erk Kala, Gyaur Kala, Sultan Kala with its suburbs and citadel, and Abdullah Khan Kala follow their lines in OpenStreetMap, and their thickness and towers the published reports. The canals Majan and Hurmuzfarra follow ridges of silt in the model of heights. Five new shapes draw the manors, the tomb of Sanjar, the ice houses, the portals of the Askhabs and camps of felt tents.
+- **What is estimated:** nearly every ordinary house, how full each city was in each century, the gates and streets of Gyaur Kala, Shaim Kala, the canals Razik and As'adi, the villages, and the places of all colleges, libraries and palaces that only books know.
+- **The ground:** the model of heights has the ramparts as hills at all dates, so the derivation takes them out and draws them as lines, first as walls and then as banks of earth. The mounds of old houses inside stay at all dates.
+- **The oasis** dies twice: most trees go after the dam was broken in 1221 and again after 1788, the canals of the time end, and today's canals come from 1895 on.
+- **Debated, and said so in the texts:** whether Merv was ever the largest city of the world, the numbers of the dead of 1221, the fate of the Roman prisoners, the use of the Kepter Khana and whether Haroba was a church.
+- **Speed** on this MacBook while the map turns over Sultan Kala, in a large sharp window (1600 by 1000 at 2x) with other work running: 19 frames a second in 1150 (53 ms and 10.6 million triangles) and 17 over Bayramaly in 2022 (57 ms, 9.3 million). Babylon ran at 18 in the same run, with 4.6 million. In a window of a phone's size it is 31 in 1150. It has not been measured on a real phone.
+- **Size:** 9 MB in 246 tiles, with 133,000 houses through time, of which 46,000 are today's, and 473,000 trees. Deriving takes 2 to 3 minutes.
+- **Known flaws:** the thin canals are drawn wider than they are, or they would break up into dots. The walls of the ruins are as even as banks, without the gaps and slopes that rain has cut. From 1221 the ground of Abdullah Khan Kala is already bare in the shape of the town that was built in 1409.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

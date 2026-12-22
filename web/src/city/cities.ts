@@ -530,6 +530,11 @@ export const CITIES = [
     id: 'knossos', lat: 35.3100, lon: 25.1550, reach: 13_000,
     home: { lat: 35.2965, lon: 25.1634, height: 700, tilt: 58, heading: 10 },
   },
+  {
+    // Merv, in Turkmenistan. The view looks north over Sultan Kala, the city of the Seljuks, with the older walls of Gyaur Kala and Erk Kala beyond it on the right.
+    id: 'merv', lat: 37.66, lon: 62.18, reach: 13_000,
+    home: { lat: 37.6628, lon: 62.1722, height: 3600, tilt: 55, heading: 20 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

@@ -264,7 +264,7 @@ export function menar(out: Solids, { diameter, height, glaze = 'brick' }: Of<'me
  */
 export function bazaar(out: Solids, { width, height, path, stone }: Of<'bazaar'>, look: Look = 'whole'): void {
   const [wall, roof] = stone ? [LIMESTONE, STONE_ROOF] : [MUD, ROOF];
-  const fallen = stone && look === 'ruin';
+  const fallen = look === 'ruin';
   for (let i = 0; i + 1 < path.length; i++) {
     const [a, b] = [path[i]!, path[i + 1]!];
     const length = Math.hypot(b[0] - a[0], b[1] - a[1]);

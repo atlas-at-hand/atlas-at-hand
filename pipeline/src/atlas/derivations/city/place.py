@@ -504,6 +504,11 @@ KNOSSOS = City("knossos", 35.3100, 25.1550, first=-6999)
 # ground in the middle. Its story begins with the village of the Tequesta. No ground is higher than about 7 m.
 MIAMI = City("miami", 25.7750, -80.1950, first=-499)
 
+# Between Sultan Kala and Gyaur Kala, so that both, Erk Kala and most of Abdullah Khan Kala lie on the finer ground in the middle, and Bayramaly, the
+# canals, the villages and the edge of the sands on the rest. The Bronze Age town of Gonur, further north, is beyond it. The plain lies about
+# 230 m up. The story begins with Cyrus.
+MERV = City("merv", 37.6600, 62.1800, first=-539, low=100.0, base=230.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

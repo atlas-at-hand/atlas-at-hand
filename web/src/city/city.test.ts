@@ -7,7 +7,7 @@ import { CITIES, cityUnder } from './cities';
 import { eyeOver, patches, sees, toGlobe, toPlane } from './eye';
 import { GROUNDS } from './grounds';
 import { type CityIndex, cityNameIn, type Look, nameIn, phaseAt, populationAt, type Shape, stageAt } from './model';
-import { addLandmark } from './landmarks';
+import { addLandmark, addLine } from './landmarks';
 import { pushed } from './petersburg';
 import { wings } from './roofs';
 import { MATERIAL } from './materials';
@@ -336,6 +336,31 @@ describe('shapes', () => {
     const all = Array.from({ length: out.count }, (_, i) => i);
     expect(Math.min(...all.map((i) => at(i, 2)))).toBeCloseTo(11, 1);
     expect(Math.max(...all.map((i) => Math.abs(at(i, 1))))).toBeLessThan(50);
+  });
+
+  it('lets the sides of a joined bank meet at its bends, and leaves other banks as they were', () => {
+    const line = { kind: 'wall', name: 'Rampart', from: 0, to: 1, width: 60, height: 20, surface: 'loess', points: [[0, 0, -1.5, 20], [0, 200, -1.5, 20], [200, 200, -1.5, 20]] } as const;
+    const outer = (joined?: boolean) => {
+      const out = new Solids();
+      addLine(out, { ...line, points: line.points.map((p) => [...p] as [number, number, number, number]), ...(joined ? { joined } : {}) });
+      const view = new DataView(out.done());
+      return Array.from({ length: out.count }, (_, i) => [0, 1].map((k) => view.getFloat32(i * SOLID_STRIDE + 4 * k, true)));
+    };
+    const corner = ([x, y]: number[]) => Math.hypot(x! + 30, y! - 230) < 0.1;
+    expect(outer(true).some(corner)).toBe(true);
+    expect(outer().some(corner)).toBe(false);
+  });
+
+  it('builds the manors, the tomb of Sanjar, the ice houses and the tents of Merv as high as their recipes say', () => {
+    const koshk: Shape = { kind: 'koshk', width: 36, depth: 46, height: 16, base: 2, ribs: [18, 22] };
+    expect(highest(koshk)).toBeGreaterThan(15.9);
+    expect(highest(koshk)).toBeLessThan(18);
+    expect(highest(koshk, 'ruin')).toBeLessThan(16);
+    const tomb = { kind: 'sanjar', side: 27, wall: 14, height: 38, dome: 18 } as const;
+    expect(highest(tomb)).toBeCloseTo(38, 0);
+    expect(highest({ kind: 'icehouse', diameter: 20, height: 11 })).toBeCloseTo(11, 0);
+    expect(highest({ kind: 'portals', width: 22, depth: 5, height: 12, count: 2 })).toBeCloseTo(12, 0);
+    expect(highest({ kind: 'yurts', radius: 100, count: 9, height: 3 })).toBeCloseTo(3, 0);
   });
 
   it('builds the citadel of Herat down to the street and its minarets as high as they stood, whole or as stumps', () => {

@@ -1043,6 +1043,19 @@ export type Shape =
   | { kind: 'citadelgate'; width: number; depth: number; height: number; bridge: [length: number, width: number, rise: number]; block: [width: number, depth: number, top: number]; domes?: boolean }
   /** A square minaret in five storeys. `built` is the share of it that stands while it goes up. As a ruin it is a heap of blocks. */
   | { kind: 'storeyed'; side: number; height: number; built?: number }
+  /**
+   * Merv (merv.ts). A mud brick house of the rich: walls of half columns, `ribs` of them along its width and along its depth, on a sloping
+   * foot `base` high, around a `court` if it has one. `height` counts from the ground.
+   */
+  | { kind: 'koshk'; width: number; depth: number; height: number; base: number; ribs: [wide: number, deep: number]; court?: [width: number, depth: number] }
+  /** The tomb of Sultan Sanjar: a cube with walls up to `wall`, a gallery around its top, and a `dome` that wide up to `height`, with its outer shell of blue tiles if `glaze`. */
+  | { kind: 'sanjar'; side: number; wall: number; height: number; dome: number; glaze?: boolean }
+  /** An ice house: a cone of mud brick in `rings`, each further in than the one below. As a ruin its top has fallen in. */
+  | { kind: 'icehouse'; diameter: number; height: number; rings?: number }
+  /** `count` tall tiled portals side by side with nothing behind them. */
+  | { kind: 'portals'; width: number; depth: number; height: number; count: number }
+  /** A camp of `count` round felt tents inside `radius`. */
+  | { kind: 'yurts'; radius: number; count: number; height: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';
@@ -1126,6 +1139,8 @@ export interface Line {
   towerSide?: 1 | -1;
   /** Metres between the merlons along the outer edge of a wall's top. */
   merlons?: number;
+  /** Whether its sides meet at each bend and its ends are closed. Without it a thick wall has a gap at the outer side of every bend. */
+  joined?: boolean;
   /** x, y, and the heights of its foot and its top above the sea. */
   points: [number, number, number, number][];
 }
