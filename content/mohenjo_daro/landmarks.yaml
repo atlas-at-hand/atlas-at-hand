@@ -1,0 +1,489 @@
+# The landmarks of Mohenjo-daro, with the recipe each one is drawn from (web/src/city/landmarks.ts and mohenjo.ts know the shapes). The keys are
+# explained at the top of content/rome/landmarks.yaml. New here: a building of baked brick (`harappan`) with a `court`, an `upper` floor over a
+# share of it, a `pool`, rows of `piers` or `blocks`; a well whose shaft stands free (`khuhi`, also used for round kilns); and the stupa (`thul`).
+# Names of streets, blocks and areas are the excavators'. Sizes are theirs where the texts give them, and otherwise estimates.
+# Places are read from their descriptions, the height model and satellite pictures, and can be wrong by 10 to 40 metres inside the dug areas.
+# Nobody knows the years of a building closer than a century or two. The excavators gave them as periods, which stand here for these years, all
+# estimates: Intermediate III about 2400 to 2350 BCE, Intermediate II and I to 2150, Late III to 2100, Late II to 2000, Late I to 1850.
+
+# The citadel mound: the Great Bath and the buildings around it
+- {id: great-bath, name: Great Bath, at: [27.32545, 68.13278], turn: 180, rank: 1, evidence: excavated,
+   shape: {kind: harappan, width: 32, depth: 54, height: 7.5, plinth: 2, court: [15, 23], pool: [7, 12, 2.4]},
+   phases: [[-2449, -1999, whole], [-1999, -1849, ruin], [1926, now, floor]], built: "in the 3rd millennium BCE, soon after the mound was raised; 2450 to 2000 BCE is an estimate",
+   text: "A tank of 12 by 7 metres and 2.4 metres deep, made tight with bitumen, with stairs at both ends. Verandahs with rows of piers and small rooms stood around it. Many scholars think it was for ritual bathing.", wiki: "Great_Bath,_Mohenjo-daro"}
+- {id: great-bath-well, name: Well of the Great Bath, at: [27.32547, 68.13291], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: khuhi, diameter: 2.6, height: 2.4},
+   phases: [[1926, now, whole]], built: "with the bath",
+   text: "A large well with two walls of brick in a room on the east side of the bath, from which the tank was probably filled.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: granary, name: The so-called Great Granary, at: [27.32533, 68.13234], turn: 0, rank: 1, evidence: excavated,
+   shape: {kind: harappan, width: 50, depth: 27, height: 11, plinth: 3, blocks: [9, 3]},
+   phases: [[-2299, -1999, whole], [-1999, -1849, ruin], [1926, now, floor]], built: "in the city's best centuries; 2300 to 2000 BCE is an estimate",
+   text: "Solid blocks of brick with narrow passages between them. Marshall took them for a hot bath, and Wheeler in 1950 for the base of a granary of timber. No grain was found, and Kenoyer calls it a great hall. The store drawn on top follows Wheeler.", wiki: "Mohenjo-daro"}
+- {id: grand-stairs, name: Western stairs of the citadel, at: [27.32504, 68.13196], turn: 270, rank: 3, evidence: excavated,
+   shape: {kind: steps, width: 7, depth: 16, height: 6},
+   phases: [[-2449, -1849, whole], [1926, now, whole]], built: "with the citadel mound",
+   text: "A flight of stairs 7 metres wide climbed to the citadel from the west. Its exact place and length here are estimates.", wiki: "es:Mohenjo-Daro"}
+- {id: college, name: The so-called College of Priests, at: [27.32542, 68.13312], turn: 90, rank: 1, evidence: excavated,
+   shape: {kind: harappan, width: 70, depth: 24, height: 8, plinth: 1, court: [10, 10], upper: 0.7},
+   phases: [[-2399, -1949, whole], [-1949, -1799, ruin], [1928, now, floor]], built: "in the Intermediate Period, and built anew in the Late Period; 2400 to 1950 BCE is an estimate",
+   text: "One large building of 70 by 24 metres across Main Street from the bath, with outer walls over 1.2 metres thick and a court 10 metres square. Mackay thought it the house of a high priest or a college of priests. Nothing found in it proves that.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: bathrooms, name: Block of bathrooms north of the bath, at: [27.32596, 68.1328], turn: 90, rank: 2, evidence: excavated,
+   shape: {kind: harappan, width: 56, depth: 25, height: 7, plinth: 0.8, court: [34, 2.4], upper: 1},
+   phases: [[-2349, -2049, whole], [-2049, -1899, ruin], [1928, now, floor]], built: "in the Intermediate Period, still used after the second flood; 2350 to 2050 BCE is an estimate",
+   text: "Eight small bathrooms in two rows along a passage, each with its own stairs to an upper floor. The building is 56 by 25 metres, and Mackay knew nothing like it in any other ancient city.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: great-court, name: Great Court, at: [27.32599, 68.13319], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: harappan, width: 40, depth: 48, height: 3.4, plinth: 0.3, court: [36, 44]},
+   phases: [[-2399, -2099, whole], [-2099, -1949, ruin], [1928, now, floor]], built: "in the city's best centuries",
+   text: "A great open court north of the college, with walls 2 metres thick in the south and west. Only a small part is dug, so its size is an estimate. A flood seems to have washed away the ground at its northern end.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: sd-block-8, name: Building south-west of the college, at: [27.32502, 68.13274], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 24, depth: 24, height: 6, plinth: 0.6, court: [8, 8]},
+   phases: [[-2299, -1999, whole], [-1999, -1849, ruin], [1928, now, floor]], built: "in the city's best centuries",
+   text: "A nearly square building between four lanes, filled up with brick after a flood and built over again in Buddhist times. Its size and exact place are estimates.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: sd-cells, name: Row of five cells, at: [27.32499, 68.13242], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 20, depth: 5.5, height: 4, plinth: 0.4},
+   phases: [[-2199, -1999, whole], [-1999, -1849, ruin], [1928, now, floor]], built: "in the city's time; its later centuries are an estimate",
+   text: "Five rooms in a row, each about 3 metres square, between two long, thick walls. What they were for is not known.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: sd-north-fort, name: Small fort north of the citadel, at: [27.32844, 68.13294], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: harappan, width: 26, depth: 18, height: 8, plinth: 2},
+   phases: [[-2349, -2099, whole], [-2099, -1949, ruin]], built: "in the city's best centuries",
+   text: "Mackay describes a building here with an outer wall over 4 metres thick, perhaps a small fort, and stairs outside it like the bathing steps of a river. Floods left clay beside it. Its shape and size are estimates.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: pillared-hall, name: Pillared Hall, at: [27.32386, 68.13274], turn: 0, rank: 1, evidence: excavated,
+   shape: {kind: harappan, width: 27, depth: 27, height: 7, plinth: 0.8, piers: [5, 4]},
+   phases: [[-2299, -1899, whole], [-1899, -1749, ruin], [1927, now, floor]], built: "in the city's best centuries; 2300 to 1900 BCE is an estimate",
+   text: "A hall about 27 metres square, whose roof rested on twenty piers of brick in four rows. Late in the city's life it was divided up, and cutters of shell worked in it. Marshall thought of an assembly hall.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: l-court, name: Court beside the Pillared Hall, at: [27.32368, 68.13301], turn: 270, rank: 3, evidence: excavated,
+   shape: {kind: harappan, width: 18, depth: 20, height: 4.5, plinth: 0.6, court: [13, 14]},
+   phases: [[-2299, -1949, whole], [-1949, -1799, ruin], [1927, now, floor]], built: "in the city's best centuries",
+   text: "A court nearly 18 metres wide with a large well beside it. Its eastern wall has fallen down the slope of the mound.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: l-hall, name: Long hall north of the Pillared Hall, at: [27.32405, 68.13274], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 24, depth: 4.8, height: 5, plinth: 0.6},
+   phases: [[-2299, -1999, whole], [-1999, -1849, ruin], [1927, now, floor]], built: "in the city's best centuries",
+   text: "A long room 3.8 metres wide along the northern side of the Pillared Hall. Its length is an estimate.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: l-well, name: Large well by the Pillared Hall, at: [27.32357, 68.13306], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: khuhi, diameter: 2.4, height: 2.2},
+   phases: [[1927, now, whole]], built: "in the city's time; its years are not known",
+   text: "A large round shaft in the court by the Pillared Hall, at the edge of the mound. It was not cleared, and Mackay was not sure that it was a well.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: south-tower-1, name: Tower of the southern wall 1, at: [27.32299, 68.13363], turn: 150, rank: 3, evidence: inferred,
+   shape: {kind: harappan, width: 9, depth: 7, height: 9, plinth: 1.5},
+   phases: [[-2449, -1949, whole], [-1949, -1799, ruin]], built: "in the city's time",
+   text: "Defensive walls are known at the south of the city. The number, places and sizes of the towers here are estimates.", wiki: "Mohenjo-daro"}
+- {id: south-tower-2, name: Tower of the southern wall 2, at: [27.32324, 68.13367], turn: 150, rank: 4, evidence: inferred,
+   shape: {kind: harappan, width: 9, depth: 7, height: 9, plinth: 1.5},
+   phases: [[-2449, -1949, whole], [-1949, -1799, ruin]], built: "in the city's time",
+   text: "Defensive walls are known at the south of the city. The number, places and sizes of the towers here are estimates.", wiki: "Mohenjo-daro"}
+- {id: south-tower-3, name: Tower of the southern wall 3, at: [27.32285, 68.13325], turn: 150, rank: 4, evidence: inferred,
+   shape: {kind: harappan, width: 9, depth: 7, height: 9, plinth: 1.5},
+   phases: [[-2449, -1949, whole], [-1949, -1799, ruin]], built: "in the city's time",
+   text: "Defensive walls are known at the south of the city. The number, places and sizes of the towers here are estimates.", wiki: "Mohenjo-daro"}
+- {id: west-tower-1, name: Watchtower on the west side 1, at: [27.32477, 68.13175], turn: 270, rank: 4, evidence: inferred,
+   shape: {kind: harappan, width: 8, depth: 7, height: 9, plinth: 1.5},
+   phases: [[-2449, -1949, whole], [-1949, -1799, ruin]], built: "in the city's time",
+   text: "Guard towers are known west of the main settlement. Their places and sizes here are estimates.", wiki: "Mohenjo-daro"}
+- {id: west-tower-2, name: Watchtower on the west side 2, at: [27.32585, 68.13171], turn: 270, rank: 4, evidence: inferred,
+   shape: {kind: harappan, width: 8, depth: 7, height: 9, plinth: 1.5},
+   phases: [[-2449, -1949, whole], [-1949, -1799, ruin]], built: "in the city's time",
+   text: "Guard towers are known west of the main settlement. Their places and sizes here are estimates.", wiki: "Mohenjo-daro"}
+
+# The Buddhist stupa and monastery of the Kushan age
+- {id: stupa, name: Buddhist stupa, at: [27.32545, 68.13345], turn: 90, rank: 1, evidence: standing,
+   shape: {kind: thul, width: 15, depth: 22.5, plinth: 6, diameter: 10.2, height: 17},
+   phases: [[150, 500, whole], [500, 650, ruin], [650, 1922, grass], [1922, now, floor]], built: "about 150, under the Kushans, and used until about 500, by Marshall's estimate",
+   text: "A stupa of mud brick on a high plinth, the top of the citadel mound. Bricks for it were taken from the old city. Banerji came to dig it in 1922 and found the seals of a far older people below. The drum still stands, and its dome is a reconstruction.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: monastery, name: Buddhist monastery, at: [27.32544, 68.13345], turn: 90, rank: 2, evidence: excavated,
+   shape: {kind: harappan, width: 52, depth: 46, height: 4.6, plinth: 0.5, court: [38, 32]},
+   phases: [[190, 500, whole], [500, 600, ruin], [1922, now, floor]], built: "about 190, under King Vasudeva or soon after; repaired in the 3rd century, and later burned",
+   text: "Cells for monks on four sides of the stupa's court, most of them of two rooms. Marshall thought that about forty monks lived here. Coins of the Kushan king Vasudeva and later coins of Sindh date it. Ashes tell of a great fire.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: assembly-hall, name: Assembly hall of the monastery, at: [27.3256, 68.13377], turn: 270, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 13.4, depth: 8, height: 5, plinth: 0.5},
+   phases: [[190, 500, whole], [1922, now, floor]], built: "with the monastery, about 190",
+   text: "A hall of 13 by 8 metres in the north-east corner of the monastery, where Marshall thought that the monks met. A row of pillars carried its roof.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: kushan-building, name: Buddhist building on the southern slope, at: [27.32477, 68.13274], turn: 180, rank: 4, evidence: inferred,
+   shape: {kind: harappan, width: 20, depth: 14, height: 4, plinth: 0.4, court: [8, 5]},
+   phases: [[180, 480, whole], [480, 580, ruin]], built: "in the 2nd or 3rd century",
+   text: "Buddhist masonry and many sherds show that people built on the slope south of the stupa too. Its plan is an estimate.", wiki: "https://archive.org/details/dli.ministry.25759"}
+
+# The HR area of the lower town, dug by Hargreaves in 1925 and Sahni in 1926
+- {id: hr-a-1, name: House I of HR, at: [27.32142, 68.13699], turn: 0, rank: 2, evidence: excavated,
+   shape: {kind: harappan, width: 34, depth: 24, height: 6.6, plinth: 0.8, court: [12, 10], upper: 0.8},
+   phases: [[-2349, -1949, whole], [-1949, -1799, ruin], [1926, now, floor]], built: "in the Intermediate Period, here taken as about 2350 to 2150 BCE",
+   text: "A large building with two courts, one higher than the other and joined by two flights of steps. The limestone head of a bearded man was found in it, and part of a seated figure of alabaster. What the building was for is not known.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: hr-a-2, name: House II of HR, at: [27.3217, 68.13694], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 24, depth: 20, height: 6.6, court: [9, 8], upper: 0.7},
+   phases: [[-2349, -1949, whole], [-1949, -1799, ruin], [1926, now, floor]], built: "in the Intermediate Period, here taken as about 2350 to 2150 BCE",
+   text: "A house with three courts on South Lane. Eight steps lead up to its well, whose rim is worn by ropes.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: hr-a-3, name: House III of HR, at: [27.3217, 68.13717], turn: 270, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 16, depth: 20, height: 6.4, court: [6, 7], upper: 0.6},
+   phases: [[-2349, -1999, whole], [-1999, -1849, ruin], [1926, now, floor]], built: "in the Intermediate Period, here taken as about 2350 to 2150 BCE",
+   text: "A house on Deadman Lane, entered over the street's drain. One of its walls is over 2.6 metres thick.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: hr-a-8, name: House VIII of HR, at: [27.32198, 68.13711], turn: 180, rank: 1, evidence: excavated,
+   shape: {kind: harappan, width: 26, depth: 29.5, height: 7, court: [10, 10], upper: 1, plinth: 0.6},
+   phases: [[-2349, -2149, whole], [-2149, -1999, ruin], [1926, now, floor]], built: "in the Intermediate Period, about 2350 to 2150 BCE here; it burned",
+   text: "The best known house of the city. It is 26 by 30 metres, with a court 10 metres square, a porter's room, a well, a bathroom and stairs to an upper floor with a balcony. Fire destroyed it.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: hr-a-7, name: House VII of HR, at: [27.32198, 68.13682], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 22, depth: 26, height: 6.4, court: [10, 12], upper: 0.6},
+   phases: [[-2299, -1999, whole], [-1999, -1849, ruin], [1926, now, floor]], built: "in the Intermediate Period, here taken as about 2350 to 2150 BCE",
+   text: "A building beside House VIII, with two doors on High Lane and a great court.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: hr-a-9, name: House IX of HR, at: [27.32222, 68.13682], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 20, depth: 18, height: 6.6, court: [7, 7], upper: 0.8},
+   phases: [[-2299, -1999, whole], [-1999, -1849, ruin], [1926, now, floor]], built: "the excavators give no period; here taken as about 2350 to 2150 BCE",
+   text: "A house with a well in its court and the lowest steps of two staircases, one on a block of brick 1.8 metres thick.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: hr-b-5, name: House V of HR, at: [27.32181, 68.1364], turn: 90, rank: 2, evidence: excavated,
+   shape: {kind: harappan, width: 30, depth: 26, height: 7, court: [13, 13], upper: 0.8, plinth: 0.8},
+   phases: [[-2349, -2099, whole], [-2099, -1949, ruin], [1926, now, floor]], built: "in the Intermediate Period, here taken as about 2350 to 2150 BCE",
+   text: "A building with a court of 17 by 13 metres, almost a palace in size. The court was later filled up with mud brick against floods. Fourteen skeletons lay in its entrance room.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: hr-b-6, name: House VI of HR, at: [27.32204, 68.13649], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 11, depth: 14.7, height: 6, court: [4.3, 4.3], upper: 0.8},
+   phases: [[-2099, -1899, whole], [-1899, -1749, ruin], [1926, now, floor]], built: "in the Late Period, here taken as about 2150 to 1900 BCE",
+   text: "A house of the late city on the corner of First Street and First Lane, 15 by 11 metres, with a well, stairs and a court about 4 metres square.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: hr-b-18, name: House XVIII of HR, at: [27.32181, 68.13602], turn: 90, rank: 2, evidence: excavated,
+   shape: {kind: harappan, width: 39, depth: 27, height: 7, court: [16, 11], upper: 0.8, plinth: 0.6},
+   phases: [[-2349, -1999, whole], [-1999, -1849, ruin], [1926, now, floor]], built: "the excavators give no period; here taken as about 2350 to 2150 BCE",
+   text: "The second largest house of this quarter, 39 metres long, with two courts, a bathing room beside a well and two flights of stairs.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: hr-b-19, name: Small houses beside House XVIII, at: [27.32157, 68.13602], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 28, depth: 8, height: 3.6},
+   phases: [[-2299, -1949, whole], [-1949, -1799, ruin], [1926, now, floor]], built: "the excavators give no period; here taken as about 2350 to 2150 BCE",
+   text: "Four very small dwellings, perhaps for the servants of the great house.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: hr-b-23, name: House XXIII of HR, at: [27.32218, 68.13598], turn: 0, rank: 3, evidence: excavated,
+   shape: {kind: harappan, width: 19, depth: 15, height: 6.6, court: [7, 6], upper: 0.8},
+   phases: [[-2349, -1949, whole], [-1949, -1799, ruin], [1926, now, floor]], built: "in the Intermediate Period, here taken as about 2350 to 2150 BCE",
+   text: "A complete house of 19 by 15 metres, with thirteen rooms around a court. Four piers of brick in the court carried a verandah.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: hr-b-30, name: Building XXX of HR, at: [27.32197, 68.1358], turn: 270, rank: 3, evidence: excavated,
+   shape: {kind: harappan, width: 24, depth: 11.6, height: 8, plinth: 2.5},
+   phases: [[-2349, -2099, whole], [-2099, -1949, ruin], [1926, now, floor]], built: "in the Intermediate Period, here taken as about 2350 to 2150 BCE",
+   text: "Nine rooms without doors, filled up with mud brick: the foundations of a high building that is gone. Marshall's excavator thought that it was sacred.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: hr-b-29, name: House XXIX of HR, at: [27.32215, 68.13582], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 14, depth: 12, height: 6, court: [5, 4], upper: 0.5},
+   phases: [[-2049, -1899, whole], [-1899, -1749, ruin], [1926, now, floor]], built: "in the Late Period, here taken as about 2150 to 1900 BCE",
+   text: "A fairly large house with several good rooms on Second Street, built partly of old bricks on older walls.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: hr-b-drinking, name: Shops and a drinking place, at: [27.3222, 68.13557], turn: 90, rank: 3, evidence: excavated,
+   shape: {kind: harappan, width: 30, depth: 7, height: 3.6},
+   phases: [[-2149, -1899, whole], [-1899, -1749, ruin], [1926, now, floor]], built: "the excavators give no period; here taken as about 2150 to 1900 BCE",
+   text: "A row of small buildings that may have been shops. In one, a well, a paved floor and hollows for jars stood ready for thirsty people, and broken goblets covered the ground.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: hr-b-49, name: House XLIX of HR, at: [27.32181, 68.13557], turn: 90, rank: 3, evidence: excavated,
+   shape: {kind: harappan, width: 18, depth: 14, height: 6.4, court: [6, 5], upper: 0.7},
+   phases: [[-2099, -1899, whole], [-1899, -1749, ruin], [1926, now, floor]], built: "in the Late Period, here taken as about 2150 to 1900 BCE",
+   text: "A house of the late city with privies whose drains run through the wall into the street.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: hr-b-53, name: Houses LIII to LV of HR, at: [27.32157, 68.13555], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 26, depth: 10, height: 6, upper: 0.8, court: [14, 3]},
+   phases: [[-2099, -1899, whole], [-1899, -1749, ruin], [1926, now, floor]], built: "the excavators give no period; here taken as about 2150 to 1900 BCE",
+   text: "Three houses in one row on Ninth Lane. The bronze Dancing Girl was found beside a small fireplace in the last of them, House LV.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: hr-b-56, name: House LVI of HR, at: [27.32139, 68.13569], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 11.3, depth: 10, height: 6, court: [4, 3], upper: 0.8},
+   phases: [[-2099, -1899, whole], [-1899, -1749, ruin], [1926, now, floor]], built: "the excavators give no period; here taken as about 2150 to 1900 BCE",
+   text: "A nearly square house of 11 by 10 metres.", wiki: "https://archive.org/details/dli.ernet.236303"}
+
+# The VS area of the lower town, dug by Vats in 1923 and 1925 to 1926
+- {id: vs-1, name: House I of VS, at: [27.32265, 68.13641], turn: 90, rank: 2, evidence: excavated,
+   shape: {kind: harappan, width: 20, depth: 44, height: 7, court: [10, 10.5], upper: 0.8, plinth: 0.6},
+   phases: [[-2349, -2099, whole], [-2099, -1949, ruin], [1924, now, floor]], built: "in the Intermediate Period, here taken as about 2350 to 2150 BCE",
+   text: "A very large house, 44 metres long, with a court of 10.5 by 10 metres and walls up to 1.4 metres thick. Nineteen of its rooms are dug.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: vs-5, name: Houses II to V of VS, at: [27.32285, 68.13638], turn: 270, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 17, depth: 30, height: 6, court: [6, 14], upper: 0.6},
+   phases: [[-2099, -1899, whole], [-1899, -1749, ruin], [1924, now, floor]], built: "in the Late Period, here taken as about 2150 to 1900 BCE",
+   text: "Houses of the late city on top of the mound, more than 3 metres higher than the doors of House I.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: vs-6, name: House VI of VS, at: [27.32284, 68.13663], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 13.7, depth: 10, height: 6, court: [5, 4], upper: 0.7},
+   phases: [[-2099, -1899, whole], [-1899, -1749, ruin], [1924, now, floor]], built: "the excavators give no period; here taken as about 2150 to 1900 BCE",
+   text: "A house of 14 by 10 metres that once stood free on three sides.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: vs-13, name: House XIII of VS, at: [27.32311, 68.13666], turn: 90, rank: 1, evidence: excavated,
+   shape: {kind: harappan, width: 23, depth: 26, height: 7, court: [8, 9], upper: 1, plinth: 0.6},
+   phases: [[-2349, -2049, whole], [-2049, -1899, ruin], [1924, now, floor]], built: "the excavators give no period; here taken as about 2350 to 2150 BCE",
+   text: "A house with 28 rooms on First Street: three doors side by side, a porter's lodge, four courts, three staircases and a pipe in the wall for the upper floor's waste water.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: vs-15, name: Houses XIV and XV of VS, at: [27.3233, 68.13665], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 15, depth: 24, height: 6.4, court: [6, 8], upper: 0.7},
+   phases: [[-2299, -1999, whole], [-1999, -1849, ruin], [1924, now, floor]], built: "the excavators give no period; here taken as about 2350 to 2150 BCE",
+   text: "Two houses beside House XIII, perhaps one at first, with an open court and a narrow staircase.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: vs-9, name: Houses IX to XII of VS, at: [27.32351, 68.13645], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 24, depth: 26, height: 6, court: [6, 16], upper: 0.6},
+   phases: [[-2299, -1949, whole], [-1949, -1799, ruin], [1924, now, floor]], built: "the excavators give no period; here taken as about 2350 to 2150 BCE",
+   text: "Four houses around an open space of 16 by 6 metres, which narrow lanes led to. House IX has niches in its walls and House XI a well and a paved bath.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: vs-18, name: House XVIII of VS, at: [27.32377, 68.13644], turn: 270, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 24.4, depth: 8.2, height: 6, court: [12, 3], upper: 0.7},
+   phases: [[-2149, -1949, whole], [-1949, -1799, ruin], [1924, now, floor]], built: "the excavators give no period; here taken as about 2150 to 1900 BCE",
+   text: "A long house of 24 by 8 metres with a court along one side and a screen wall behind the door.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: vs-19, name: House XIX of VS, at: [27.32377, 68.1366], turn: 90, rank: 3, evidence: excavated,
+   shape: {kind: harappan, width: 22, depth: 17, height: 6, court: [8, 7], upper: 0.7},
+   phases: [[-2049, -1899, whole], [-1899, -1749, ruin], [1924, now, floor]], built: "in the Late Period, here taken as about 2150 to 1900 BCE",
+   text: "A well planned house of the late city with two courts, a kitchen still full of ashes, a bath and a well.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: vs-24, name: House XXIV of VS, at: [27.32355, 68.1367], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 10, depth: 16, height: 4, court: [4, 6]},
+   phases: [[-2099, -1899, whole], [-1899, -1749, ruin], [1924, now, floor]], built: "in the Late Period, here taken as about 2150 to 1900 BCE",
+   text: "A house of 16 by 10 metres without stairs. Thirty vases, lids and bangles were found in one small room.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: vs-27, name: House XXVII of VS, at: [27.32404, 68.13655], turn: 90, rank: 3, evidence: excavated,
+   shape: {kind: harappan, width: 34, depth: 20, height: 6.4, court: [18, 9], upper: 0.5, plinth: 0.5},
+   phases: [[-2349, -2049, whole], [-2049, -1899, ruin], [1924, now, floor]], built: "in the Intermediate Period, here taken as about 2350 to 2150 BCE",
+   text: "A large building of 34 by 20 metres around a wide court, with seven solid rooms along its western side.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: vs-33, name: House XXXIII of VS, at: [27.32403, 68.13684], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 20, depth: 17.7, height: 6.2, court: [7, 6], upper: 0.6},
+   phases: [[-2299, -1999, whole], [-1999, -1849, ruin], [1924, now, floor]], built: "in the Intermediate Period, here taken as about 2350 to 2150 BCE",
+   text: "A house of about 20 by 18 metres. Skeletons lay in the lane at its door.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: vs-35, name: House XXXV of VS, at: [27.32383, 68.13679], turn: 270, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 14.3, depth: 8.2, height: 6, court: [4, 4], upper: 0.7},
+   phases: [[-2299, -1949, whole], [-1949, -1799, ruin], [1924, now, floor]], built: "in the Intermediate Period, here taken as about 2350 to 2150 BCE",
+   text: "A house of 14 by 8 metres with a court and a staircase in the middle. Its door was bricked up when the ground had risen.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: vs-kiln, name: Pottery kiln of VS, at: [27.32364, 68.13671], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: khuhi, diameter: 1.9, height: 0.9},
+   phases: [[-1949, -1849, whole], [1924, now, whole]], built: "the excavators give no period; here taken as about 2150 to 1900 BCE",
+   text: "A round kiln not 2 metres wide, built in a lane that had been closed.", wiki: "https://archive.org/details/dli.ernet.236303"}
+
+# The DK area of the lower town, dug by Dikshit in 1924 to 1925
+- {id: dk-b-2, name: House of the Priest-King, at: [27.32783, 68.13525], turn: 270, rank: 1, evidence: excavated,
+   shape: {kind: harappan, width: 24, depth: 20, height: 6.4, court: [8, 7], upper: 0.6},
+   phases: [[-2299, -1899, whole], [-1899, -1749, ruin], [1925, now, floor]], built: "in the Late Period, on walls of the Intermediate Period; 2300 to 1900 BCE is an estimate",
+   text: "In a passage under the floor of a room here lay the small steatite figure of a bearded man in a robe with trefoils, known as the Priest-King. It probably rolled there when the walls fell. The room may have been a bath with a heated floor. No king or priest is proven.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: dk-b-3, name: "Block 3 of DK, section B", at: [27.32756, 68.13525], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 24, depth: 26, height: 6.2, court: [8, 8], upper: 0.6},
+   phases: [[-2349, -1949, whole], [-1949, -1799, ruin], [1925, now, floor]], built: "in the Intermediate Period, here taken as about 2350 to 2150 BCE",
+   text: "Four houses beside a street nearly 9 metres wide. One wall still stands 4.4 metres high, on an older one.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: dk-c-1, name: "Block 1 of DK, section C", at: [27.32821, 68.13511], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 22, depth: 20, height: 6.2, court: [7, 7], upper: 0.6},
+   phases: [[-2349, -2099, whole], [-2099, -1949, ruin], [1925, now, floor]], built: "in the Intermediate Period, here taken as about 2350 to 2150 BCE",
+   text: "A building with a pier in the middle of one room and a long wall that runs on into a mound nobody has dug.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: dk-c-2, name: "Block 2 of DK, section C", at: [27.32819, 68.13535], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 20, depth: 24, height: 6.4, court: [7, 8], upper: 0.7},
+   phases: [[-2349, -1949, whole], [-1949, -1799, ruin], [1925, now, floor]], built: "in the Intermediate Period, here taken as about 2350 to 2150 BCE",
+   text: "A house whose northern part lies under one of the highest mounds of the area.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: dk-c-3, name: "Block 3 of DK, section C", at: [27.32846, 68.13535], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: harappan, width: 20, depth: 28, height: 7, court: [10, 12], upper: 0.7, plinth: 0.8},
+   phases: [[-2349, -2049, whole], [-2049, -1899, ruin], [1925, now, floor]], built: "in the Intermediate Period, here taken as about 2350 to 2150 BCE",
+   text: "A block with a spacious court and a small well. Mackay thought that it might have been a temple, but was not sure.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: dk-c-5, name: "Block 5 of DK, section C", at: [27.32848, 68.13509], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 24, depth: 18, height: 7, court: [9, 7], upper: 0.8},
+   phases: [[-2349, -2099, whole], [-2099, -1949, ruin], [1925, now, floor]], built: "in the Intermediate Period, here taken as about 2350 to 2150 BCE",
+   text: "One large building with walls too thick for an ordinary house, and a well.", wiki: "https://archive.org/details/dli.ernet.236303"}
+
+# The DK-G area of the lower town, dug by Mackay in 1927 to 1931
+- {id: palace, name: The so-called Palace, at: [27.32614, 68.13677], turn: 180, rank: 1, evidence: excavated,
+   shape: {kind: harappan, width: 46, depth: 34, height: 8, plinth: 1, court: [16, 12], upper: 0.8},
+   phases: [[-2349, -2099, whole], [-2099, -1949, ruin], [1930, now, floor]], built: "in the Intermediate Period, here taken as about 2350 to 2150 BCE",
+   text: "A great building with two courts, joined by a passage with walls on both sides and no doors. Its northern wall is up to 2.1 metres thick. Mackay took it for the palace of a ruler or governor. Its size here is an estimate. The seal of a horned figure among animals, often called Pashupati, was found in it.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: palace-annex, name: Annex of the Palace, at: [27.3262, 68.13706], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 10, depth: 24, height: 6},
+   phases: [[-2299, -2049, whole], [-2049, -1899, ruin], [1930, now, floor]], built: "in the Intermediate Period, here taken as about 2350 to 2150 BCE",
+   text: "Rooms beside the Palace that were later joined to it by two doors, perhaps stores or rooms for servants.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: dkg-1a, name: Block with the double staircase, at: [27.32608, 68.13643], turn: 270, rank: 3, evidence: excavated,
+   shape: {kind: harappan, width: 18, depth: 20, height: 6.6, court: [6, 8], upper: 1},
+   phases: [[-2349, -2099, whole], [-2099, -1949, ruin], [1930, now, floor]], built: "in the Intermediate Period, here taken as about 2350 to 2150 BCE",
+   text: "Two flights of low steps side by side at the end of a wide passage, the only ones of their kind in the city.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: khan, name: The so-called Khan, at: [27.32645, 68.13632], turn: 180, rank: 2, evidence: excavated,
+   shape: {kind: harappan, width: 34, depth: 22, height: 7, plinth: 0.6, court: [18, 9], upper: 0.9},
+   phases: [[-2349, -1999, whole], [-1999, -1849, ruin], [1930, now, floor]], built: "in the Intermediate Period, here taken as about 2350 to 2150 BCE",
+   text: "A very large building around an open court, near a likely gate of the city. Stairs led from the entrance straight to the upper floor. Mackay thought that it was an inn for merchants.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: khan-tower, name: Tower by the Khan, at: [27.3267, 68.13648], turn: 0, rank: 3, evidence: excavated,
+   shape: {kind: harappan, width: 14, depth: 12, height: 9, plinth: 0.6},
+   phases: [[-2349, -2049, whole], [-2049, -1899, ruin], [1930, now, floor]], built: "in the Intermediate Period, here taken as about 2350 to 2150 BCE",
+   text: "A curious building on the corner of a court, perhaps a watch-tower. Four drain holes, one above the other, show how the ground rose.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: dkg-2, name: Block 2 of DK-G, at: [27.32588, 68.13694], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 30, depth: 14, height: 6.4, court: [12, 5], upper: 0.6},
+   phases: [[-2299, -1949, whole], [-1949, -1799, ruin], [1930, now, floor]], built: "in the Intermediate Period, here taken as about 2350 to 2150 BCE",
+   text: "Houses along the southern edge of the mound. Late in the city's life two pottery kilns were built in them.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: dkg-3, name: Block 3 of DK-G, at: [27.32605, 68.13724], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 26, depth: 20, height: 6.4, court: [10, 7], upper: 0.7},
+   phases: [[-2299, -1949, whole], [-1949, -1799, ruin], [1930, now, floor]], built: "in the Intermediate Period, here taken as about 2350 to 2150 BCE",
+   text: "Six houses beside First Street, some with walls thick enough for two floors.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: dkg-5, name: Block 5 of DK-G, at: [27.32632, 68.13726], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 26, depth: 20, height: 7, court: [9, 7], upper: 0.8},
+   phases: [[-2349, -1949, whole], [-1949, -1799, ruin], [1930, now, floor]], built: "in the Intermediate Period, here taken as about 2350 to 2150 BCE",
+   text: "Three houses between First Street and Low Lane. One wall was thick enough to carry a high staircase.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: dkg-6, name: Block 6 of DK-G, at: [27.32656, 68.13728], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 20, depth: 20, height: 6.4, court: [8, 7], upper: 0.7},
+   phases: [[-2349, -1949, whole], [-1949, -1799, ruin], [1930, now, floor]], built: "in the Intermediate Period, here taken as about 2350 to 2150 BCE",
+   text: "Three houses. The first had six doors in its best time.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: dkg-6a, name: Corner house on Central Street, at: [27.32676, 68.13729], turn: 0, rank: 3, evidence: excavated,
+   shape: {kind: harappan, width: 18, depth: 15, height: 7},
+   phases: [[-2149, -1949, whole], [-1949, -1799, ruin], [1930, now, floor]], built: "in the Late Period, here taken as about 2150 to 1900 BCE",
+   text: "A simple house with very thick walls, where the two chief streets of the town met. Its shape suggests a public building.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: dkg-7, name: Block 7 of DK-G, at: [27.32645, 68.13691], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 30, depth: 22, height: 6.6, court: [12, 8], upper: 0.7},
+   phases: [[-2349, -1949, whole], [-1949, -1799, ruin], [1930, now, floor]], built: "in the Intermediate Period, here taken as about 2350 to 2150 BCE",
+   text: "Houses between Low Lane and Long Lane, used until the last days of the city.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: dkg-8a, name: Buttressed hall, at: [27.32667, 68.13699], turn: 90, rank: 3, evidence: excavated,
+   shape: {kind: harappan, width: 12, depth: 24.6, height: 7},
+   phases: [[-2149, -1999, whole], [-1999, -1849, ruin], [1930, now, floor]], built: "in the Late Period, here taken as about 2150 to 1900 BCE",
+   text: "A hall 23 metres long inside, with walls 1.5 metres thick and buttresses along them that may have carried a gallery. Mackay thought of an inn.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: dkg-9, name: Block 9 of DK-G, at: [27.3267, 68.13671], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 24, depth: 22, height: 6.4, court: [9, 8], upper: 0.6},
+   phases: [[-2299, -1899, whole], [-1899, -1749, ruin], [1930, now, floor]], built: "in the Intermediate Period, here taken as about 2350 to 2150 BCE",
+   text: "A group of houses on Central Street. Two kilns stood in one court near the end.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: watch-tower, name: Great building on Central Street, at: [27.32722, 68.13692], turn: 180, rank: 1, evidence: excavated,
+   shape: {kind: harappan, width: 34, depth: 74, height: 9, plinth: 1.6, court: [12, 24], upper: 0.8},
+   phases: [[-2349, -2049, whole], [-2049, -1899, ruin], [1930, now, floor]], built: "in the Intermediate Period, here taken as about 2350 to 2150 BCE",
+   text: "The largest building found in the lower town, 74 by 34 metres. Its western wall is up to 1.75 metres thick, and hardly any of its doors have been found. What it was for is not known.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: dkg-15, name: Block 15 of DK-G, at: [27.32727, 68.13655], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 58, depth: 9, height: 6, upper: 0.7, court: [40, 2]},
+   phases: [[-2099, -1899, whole], [-1899, -1749, ruin], [1930, now, floor]], built: "in the Late Period, here taken as about 2150 to 1900 BCE",
+   text: "One row of houses along West Street, built on rubble after the great flood.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: dkg-14, name: Block 14 of DK-G, at: [27.32706, 68.13638], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 22, depth: 20, height: 6, court: [8, 7], upper: 0.5},
+   phases: [[-1999, -1849, whole], [-1849, -1699, ruin], [1930, now, floor]], built: "in the last phases of the Late Period, here taken as about 2000 to 1850 BCE",
+   text: "Four houses of the late city with a roughly built well.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: dkg-13, name: Block 13 of DK-G, at: [27.32706, 68.13618], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 12, depth: 18, height: 5.6, court: [4, 6], upper: 0.5},
+   phases: [[-1999, -1849, whole], [-1849, -1699, ruin], [1930, now, floor]], built: "in the last phases of the Late Period, here taken as about 2000 to 1850 BCE",
+   text: "Houses at the edge of the mound. Rain has washed most of the first one away. In the second, seven steps of a staircase stand.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: dkg-16, name: Block 16 of DK-G, at: [27.32731, 68.13636], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 18, depth: 20, height: 6, court: [7, 7], upper: 0.5},
+   phases: [[-1999, -1849, whole], [-1849, -1699, ruin], [1930, now, floor]], built: "in the last phases of the Late Period, here taken as about 2000 to 1850 BCE",
+   text: "Houses beside a yard with a public well.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: dkg-17, name: Block 17 of DK-G, at: [27.32756, 68.13636], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 18, depth: 20, height: 6, court: [7, 7], upper: 0.5},
+   phases: [[-2099, -1849, whole], [-1849, -1699, ruin], [1930, now, floor]], built: "in the Late Period, here taken as about 2150 to 1900 BCE",
+   text: "Three houses and a small, very solid building with steep stairs. Mackay thought that it might be a watch-tower over the river and two gates of the city.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: dkg-22, name: Block 22 of DK-G, at: [27.32713, 68.13724], turn: 90, rank: 3, evidence: excavated,
+   shape: {kind: harappan, width: 15.6, depth: 17, height: 7, plinth: 0.6, court: [5, 5], upper: 0.8},
+   phases: [[-2099, -1899, whole], [-1899, -1749, ruin], [1930, now, floor]], built: "in the Late Period, here taken as about 2150 to 1900 BCE",
+   text: "A house of some importance, 16 by 17 metres, with walls 1.3 metres thick at the bottom.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: dkg-21, name: Block 21 of DK-G, at: [27.32698, 68.13723], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 16, depth: 14, height: 6, court: [5, 5], upper: 0.5},
+   phases: [[-2099, -1849, whole], [-1849, -1699, ruin], [1930, now, floor]], built: "in the Late Period, here taken as about 2150 to 1900 BCE",
+   text: "Two houses with a door on Central Street.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: dkg-23, name: Block 23 of DK-G, at: [27.32735, 68.13724], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 22, depth: 18, height: 6, court: [8, 6], upper: 0.6},
+   phases: [[-2099, -1899, whole], [-1899, -1749, ruin], [1930, now, floor]], built: "in the Late Period, here taken as about 2150 to 1900 BCE",
+   text: "Three private houses. The well in one has a high rim, which is rare in this city.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: dkg-25, name: Block 25 of DK-G, at: [27.32697, 68.1378], turn: 270, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 14, depth: 22, height: 4, court: [5, 8]},
+   phases: [[-1999, -1849, whole], [-1849, -1699, ruin], [1930, now, floor]], built: "in the last phases of the Late Period, here taken as about 2000 to 1850 BCE",
+   text: "Houses with thin walls from the city's poor last years, east of First Street.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: dkg-26, name: Block 26 of DK-G, at: [27.3272, 68.1378], turn: 270, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 20, depth: 22, height: 6, court: [8, 8], upper: 0.5},
+   phases: [[-1999, -1849, whole], [-1849, -1699, ruin], [1930, now, floor]], built: "in the last phases of the Late Period, here taken as about 2000 to 1850 BCE",
+   text: "Houses with a door on First Street. Some walls rest on rubble full of sherds.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: dkg-20, name: Block 20 of DK-G, at: [27.32771, 68.13699], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 26, depth: 18, height: 5, court: [10, 7]},
+   phases: [[-1999, -1849, whole], [-1849, -1699, ruin], [1930, now, floor]], built: "in the last phases of the Late Period, here taken as about 2000 to 1850 BCE",
+   text: "The northernmost houses that were dug. The ground sank under them, perhaps in a flood.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: dkg-29, name: Block 29 of DK-G, at: [27.32684, 68.13614], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: harappan, width: 10, depth: 16, height: 4},
+   phases: [[-1999, -1849, whole], [-1849, -1699, ruin], [1930, now, floor]], built: "in the last phases of the Late Period, here taken as about 2000 to 1850 BCE",
+   text: "Two poorly built houses of the last years on low ground.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: kiln-1, name: Pottery kiln of DK-G 1, at: [27.32594, 68.13687], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: khuhi, diameter: 2, height: 1.3},
+   phases: [[-1949, -1849, whole], [1930, now, whole]], built: "in the Late Period, here taken as about 2150 to 1900 BCE",
+   text: "Potters worked here when the city was old and poor. Mackay found at least six kilns in this quarter, one of them in the middle of a street.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: kiln-2, name: Pottery kiln of DK-G 2, at: [27.32593, 68.13701], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: khuhi, diameter: 2, height: 1.3},
+   phases: [[-1949, -1849, whole], [1930, now, whole]], built: "in the Late Period, here taken as about 2150 to 1900 BCE",
+   text: "Potters worked here when the city was old and poor. Mackay found at least six kilns in this quarter, one of them in the middle of a street.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: kiln-3, name: Pottery kiln of DK-G 3, at: [27.32664, 68.13669], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: khuhi, diameter: 2.4, height: 1.3},
+   phases: [[-1949, -1849, whole], [1930, now, whole]], built: "in the Late Period, here taken as about 2150 to 1900 BCE",
+   text: "Potters worked here when the city was old and poor. Mackay found at least six kilns in this quarter, one of them in the middle of a street.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: kiln-4, name: Pottery kiln of DK-G 4, at: [27.32663, 68.13677], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: khuhi, diameter: 1.5, height: 1.3},
+   phases: [[-1949, -1849, whole], [1930, now, whole]], built: "in the Late Period, here taken as about 2150 to 1900 BCE",
+   text: "Potters worked here when the city was old and poor. Mackay found at least six kilns in this quarter, one of them in the middle of a street.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: kiln-5, name: Kiln in Central Street, at: [27.32687, 68.13695], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: khuhi, diameter: 2.2, height: 1.3},
+   phases: [[-1949, -1849, whole], [1930, now, whole]], built: "in the Late Period, here taken as about 2150 to 1900 BCE",
+   text: "Potters worked here when the city was old and poor. Mackay found at least six kilns in this quarter, one of them in the middle of a street.", wiki: "https://archive.org/details/dli.ministry.25759"}
+
+# Gates, fields and heaps at the edge of the lower town
+- {id: first-street-gate, name: North gate of First Street, at: [27.32925, 68.13766], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: harappan, width: 20, depth: 8, height: 8, gate: 5},
+   phases: [[-2449, -1949, whole], [-1949, -1799, ruin]], built: "in the city's time",
+   text: "Mackay thought that First Street left the city by a gate just north of the houses. It has not been found, and its shape is a guess.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: central-street-gate, name: West gate of Central Street, at: [27.32691, 68.13594], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: harappan, width: 16, depth: 9, height: 8, gate: 4},
+   phases: [[-2449, -1949, whole], [-1949, -1799, ruin]], built: "in the city's time",
+   text: "Central Street led to what looked like a gateway in a piece of city wall, on the side of the river. Only a small part was seen, and its shape is a guess.", wiki: "https://archive.org/details/dli.ministry.25759"}
+
+# Wells, which the excavators left standing like towers
+- {id: well-hr-1, name: Well of House II, at: [27.32175, 68.13687], turn: 0, rank: 3, evidence: excavated,
+   shape: {kind: khuhi, diameter: 1.7, height: 2.4},
+   phases: [[1926, now, whole]], built: "in the city's time; its years are not known",
+   text: "A well 1.04 metres wide inside. The excavators cleaned it 12.5 metres deep and did not reach its bottom, because the ground water stands higher now than in the city's time.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: well-hr-8, name: Well of House VIII, at: [27.32187, 68.137], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: khuhi, diameter: 1.6, height: 1.8},
+   phases: [[1926, now, whole]], built: "in the city's time; its years are not known",
+   text: "The well in the south-west corner of House VIII, three steps above the passage. Water was handed through a hole in the wall to the bathroom.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: well-hr-9, name: Well of House IX, at: [27.32216, 68.13675], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: khuhi, diameter: 1.6, height: 2.2},
+   phases: [[1926, now, whole]], built: "in the city's time; its years are not known",
+   text: "The well in the court of House IX, with a paved floor beside it.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: well-hr-5, name: Well of House V, at: [27.32188, 68.13638], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: khuhi, diameter: 1.7, height: 3.4},
+   phases: [[1926, now, whole]], built: "in the city's time; its years are not known",
+   text: "The well beside a paved bath in the late rooms of House V.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: well-hr-43, name: Well of the drinking place, at: [27.32231, 68.13559], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: khuhi, diameter: 1.6, height: 2.8},
+   phases: [[1926, now, whole]], built: "in the city's time; its years are not known",
+   text: "A finely built well in one of the small buildings of HR, where people may have been given water to drink.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: well-vs-13, name: Well of House XIII, at: [27.32305, 68.13653], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: khuhi, diameter: 1.7, height: 3.6},
+   phases: [[1924, now, whole]], built: "in the city's time; its years are not known",
+   text: "The well at the back of House XIII, with a small door beside it that was bricked up later.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: well-vs-11, name: Well of House XI, at: [27.32357, 68.13636], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: khuhi, diameter: 1.5, height: 3},
+   phases: [[1924, now, whole]], built: "in the city's time; its years are not known",
+   text: "A well 86 centimetres wide inside, lined with bricks shaped like wedges, as in all wells of the city.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: well-vs-19, name: Well of House XIX, at: [27.32369, 68.13668], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: khuhi, diameter: 1.5, height: 4},
+   phases: [[1924, now, whole]], built: "in the city's time; its years are not known",
+   text: "The well in the south court of House XIX, with a paved floor around it.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: well-dk-3, name: Well of Block 3, at: [27.32835, 68.13543], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: khuhi, diameter: 1.6, height: 3},
+   phases: [[1925, now, whole]], built: "in the city's time; its years are not known",
+   text: "A well 97 centimetres wide inside, made early and still used in the late city, when a small room was built around it.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: well-dkg-14, name: Well of Block 14, at: [27.327, 68.1363], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: khuhi, diameter: 1.5, height: 4.2},
+   phases: [[1930, now, whole]], built: "in the city's time; its years are not known",
+   text: "A roughly built well of the city's last years, 86 centimetres wide inside.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: well-dkg-16, name: Public well by Block 16, at: [27.3272, 68.13627], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: khuhi, diameter: 1.6, height: 4.6},
+   phases: [[1930, now, whole]], built: "in the city's time; its years are not known",
+   text: "A well 99 centimetres wide inside that stood in a yard open to all. Late in the city's life somebody built a small house on the yard.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: well-dkg-23, name: Well of Block 23, at: [27.32729, 68.13731], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: khuhi, diameter: 1.6, height: 3.8},
+   phases: [[1930, now, whole]], built: "in the city's time; its years are not known",
+   text: "This well has a high rim, so that nobody could fall in. Most rims in the city were level with the floor.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: well-khan, name: Well of the Khan, at: [27.32637, 68.13642], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: khuhi, diameter: 1.7, height: 5.5},
+   phases: [[1930, now, whole]], built: "in the city's time; its years are not known",
+   text: "The well room of the great building by the gate. Its water ran off through a brick chute into the drain of the street.", wiki: "https://archive.org/details/dli.ministry.25759"}
+- {id: well-dkg-8, name: Well of Block 8, at: [27.32661, 68.13689], turn: 0, rank: 3, evidence: excavated,
+   shape: {kind: khuhi, diameter: 1.6, height: 6.5},
+   phases: [[1930, now, whole]], built: "in the city's time; its years are not known",
+   text: "The rims of the wells here were raised again and again as the ground rose. Since the digging some of the shafts stand free.", wiki: "https://archive.org/details/dli.ministry.25759"}
+
+# The site and its surroundings in our time
+- {id: site-museum, name: Mohenjo-daro Museum, osm: w263456012, turn: 160, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 6.5, wall: brick, storey: 3.6},
+   phases: [[1967, now, whole]], built: "in the 1960s; the year is an estimate",
+   text: "The museum by the entrance shows seals, pots, tools and weights from the city. The best known finds are in Karachi and New Delhi.", wiki: "Mohenjo-daro"}
+- {id: site-offices, name: Offices of the site, osm: w263456014, turn: 160, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 4.2, wall: brick},
+   phases: [[1973, now, whole]], built: "in the 20th century; the year is an estimate",
+   text: "One of the buildings by the entrance. Its use and year are estimates.", wiki: "Mohenjo-daro"}
+- {id: site-rest-house, name: House at the entrance, osm: w263456013, turn: 160, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 4.2, wall: brick},
+   phases: [[1927, now, whole]], built: "in the 20th century; the year is an estimate",
+   text: "One of the buildings by the entrance. Marshall had quarters for the officers built here between 1925 and 1927. Whether this is one of them is not known.", wiki: "https://archive.org/details/dli.ernet.236303"}
+- {id: site-house, name: Small house at the entrance, osm: w263456010, turn: 160, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 4, wall: brick},
+   phases: [[1927, now, whole]], built: "in the 20th century; the year is an estimate",
+   text: "One of the buildings by the entrance. Its use and year are estimates.", wiki: "Mohenjo-daro"}
+- {id: priest-king-statue, name: Large copy of the Priest-King, at: [27.32832, 68.13297], turn: 340, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 5},
+   phases: [[2000, now, whole]], built: "in our time; the year and the place are estimates",
+   text: "A copy of the small steatite figure, many times its size, stands at the entrance of the site. The real one is 17.5 centimetres high and in Karachi.", wiki: "Priest-King_(sculpture)"}
+- {id: airport, name: Moenjodaro Airport, osm: w994441031, turn: 195, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, storey: 4},
+   phases: [[1967, now, whole]], built: "1967, its terminal and runway enlarged in 1996",
+   text: "An airport for flights within Pakistan, a few hundred metres from the ruins.", wiki: "Moenjo_Daro_Airport"}
+- {id: cadet-college, name: Cadet College Larkana, at: [27.35202, 68.12779], turn: 150, rank: 2, evidence: standing,
+   shape: {kind: block, width: 90, depth: 24, height: 11, style: plaster},
+   phases: [[1994, now, whole]], built: "planned in 1975, opened in 1994",
+   text: "A college between Dokri and the ruins, planned by Zulfikar Ali Bhutto and opened by his daughter Benazir Bhutto. The main building drawn here is an estimate.", wiki: "Larkana_District"}
+- {id: dokri-station, name: Dokri railway station, at: [27.3799, 68.07152], turn: 135, rank: 3, evidence: standing,
+   shape: {kind: block, width: 36, depth: 10, height: 6, style: brick, roof: hip},
+   phases: [[1878, now, whole]], built: "about 1878, with the Indus Valley State Railway from Kotri; the year is an estimate",
+   text: "A station on the railway from Kotri. Marshall had a road made from here to the ruins in the 1920s. The building drawn here is an estimate.", wiki: "Indus_Valley_State_Railway"}
+- {id: badah-station, name: Badah railway station, at: [27.32963, 68.02925], turn: 135, rank: 4, evidence: standing,
+   shape: {kind: block, width: 30, depth: 9, height: 6, style: brick, roof: hip},
+   phases: [[1878, now, whole]], built: "about 1878, with the Indus Valley State Railway from Kotri; the year is an estimate",
+   text: "The next station south of Dokri. The building drawn here is an estimate.", wiki: "Indus_Valley_State_Railway"}
+- {id: dig-camp, name: "The excavators' camp", at: [27.32801, 68.13254], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 26, depth: 10, height: 4.5, style: brick},
+   phases: [[1925, 1967, whole]], built: "1925",
+   text: "Marshall had a road made from Dokri, houses for the officers and a small museum for the finds beside the citadel. Their exact places are estimates.", wiki: "https://archive.org/details/dli.ernet.236303"}

@@ -1,0 +1,547 @@
+# What lies around the landmarks of Varanasi: its ghats, lakes, towns, villages, streets and gardens through time.
+# Points are [latitude, longitude]. pipeline/src/atlas/derivations/varanasi says how each list is used. The outlines of
+# towns, lakes and lost gardens are drawn by hand from descriptions and from today's map, and are estimates.
+
+# Every ghat from south to north, with a point on it from OpenStreetMap, moved a little where two lay too close. Each
+# reaches to halfway between its neighbours. `from` is the year it was built in stone. The articles that the landmarks
+# link give the years of Assi, Ganga Mahal, Tulsi, Vaccharaja, Jain, Mansarovar, Munshi, Dashashwamedh, Lalita, Manikarnika,
+# Scindia, Sankatha and a few more. All others are estimates within the century in which most were built.
+ghats:
+  from: [25.28830, 83.00690]
+  to: [25.32590, 83.03740]
+  # No palace is drawn over these: the burning grounds, the busiest steps, those below a landmark, and the edges of the city.
+  open: [Assi, Nishadraj, Harishchandra, Lali, Shitala, Dashashwamedh, Prayag, Rajendra Prasad, Man Mandir, Darbhanga, Munshi, Nepali, Lalita, Jalasen, Manikarnika, Dattatreya,
+    Scindia, Panchganga, Bindu Madhava, Adi Shitala, Sakka, Telia Nala, Nishada, Panch Agni, Raj, Khirkiya, Namo]
+  list:
+    - {name: Assi, at: [25.28875, 83.00665], from: 1988}
+    - {name: Ganga Mahal, at: [25.28962, 83.00630], from: 1830}
+    - {name: Rewa, at: [25.28994, 83.00632], from: 1840}
+    - {name: Tulsi, at: [25.29030, 83.00640], from: 1941}
+    - {name: Bhadaini, at: [25.29130, 83.00665], from: 1890}
+    - {name: Janaki, at: [25.29195, 83.00678], from: 1870}
+    - {name: Anandamayi, at: [25.29245, 83.00692], from: 1944}
+    - {name: Vaccharaja, at: [25.29276, 83.00695], from: 1720}
+    - {name: Jain, at: [25.29310, 83.00702], from: 1931}
+    - {name: Nishadraj, at: [25.29360, 83.00715], from: 1850}
+    - {name: Panchkot, at: [25.29390, 83.00718], from: 1880}
+    - {name: Prabhu, at: [25.29450, 83.00725], from: 1900}
+    - {name: Chet Singh, at: [25.29515, 83.00720], from: 1765}
+    - {name: Niranjani, at: [25.29560, 83.00712], from: 1800}
+    - {name: Mahanirvani, at: [25.29600, 83.00705], from: 1800}
+    - {name: Shivala, at: [25.29647, 83.00715], from: 1765}
+    - {name: Gularia, at: [25.29690, 83.00732], from: 1810}
+    - {name: Hanuman, at: [25.29725, 83.00737], from: 1825}
+    - {name: Karnataka, at: [25.29774, 83.00727], from: 1910}
+    - {name: Harishchandra, at: [25.29820, 83.00719], from: 1740}
+    - {name: Lali, at: [25.29858, 83.00715], from: 1780}
+    - {name: Vijayanagaram, at: [25.29890, 83.00722], from: 1890}
+    - {name: Kedar, at: [25.29935, 83.00730], from: 1760, stripes: true}
+    - {name: Chauki, at: [25.30040, 83.00740], from: 1790}
+    - {name: Kshemeshvara, at: [25.30095, 83.00742], from: 1770}
+    - {name: Mansarovar, at: [25.30140, 83.00749], from: 1590}
+    - {name: Narada, at: [25.30180, 83.00755], from: 1788}
+    - {name: Raja, at: [25.30235, 83.00772], from: 1800}
+    - {name: Pandey, at: [25.30310, 83.00815], from: 1805}
+    - {name: Digpatia, at: [25.30370, 83.00845], from: 1830}
+    - {name: Chausathi, at: [25.30430, 83.00885], from: 1670}
+    - {name: Rana Mahal, at: [25.30478, 83.00915], from: 1675}
+    - {name: Darbhanga, at: [25.30522, 83.00954], from: 1812}
+    - {name: Munshi, at: [25.30548, 83.00976], from: 1812}
+    - {name: Ahilyabai, at: [25.30578, 83.00998], from: 1785}
+    - {name: Shitala, at: [25.30612, 83.01015], from: 1740}
+    - {name: Dashashwamedh, at: [25.30655, 83.01035], from: 1735}
+    - {name: Prayag, at: [25.30692, 83.01055], from: 1780}
+    - {name: Rajendra Prasad, at: [25.30722, 83.01072], from: 1780}
+    - {name: Man Mandir, at: [25.30766, 83.01098], from: 1600}
+    - {name: Tripura Bhairavi, at: [25.30815, 83.01140], from: 1785}
+    - {name: Mir, at: [25.30863, 83.01188], from: 1770}
+    - {name: Nepali, at: [25.30930, 83.01250], from: 1810}
+    - {name: Lalita, at: [25.30966, 83.01287], from: 1810}
+    - {name: Jalasen, at: [25.31035, 83.01350], from: 1850}
+    - {name: Manikarnika, at: [25.31095, 83.01410], from: 1372}
+    - {name: Dattatreya, at: [25.31140, 83.01475], from: 1830}
+    - {name: Scindia, at: [25.31190, 83.01525], from: 1830}
+    - {name: Sankatha, at: [25.31232, 83.01567], from: 1825}
+    - {name: Ganga Mahal of Gwalior, at: [25.31260, 83.01590], from: 1865}
+    - {name: Bhonsale, at: [25.31288, 83.01603], from: 1795}
+    - {name: Ganesh, at: [25.31325, 83.01625], from: 1810}
+    - {name: Mehta, at: [25.31368, 83.01656], from: 1962}
+    - {name: Ram, at: [25.31412, 83.01675], from: 1720}
+    - {name: Jatar, at: [25.31440, 83.01695], from: 1860}
+    - {name: Gwalior, at: [25.31460, 83.01720], from: 1860}
+    - {name: Balaji, at: [25.31481, 83.01754], from: 1735}
+    - {name: Panchganga, at: [25.31512, 83.01805], from: 1735}
+    - {name: Bindu Madhava, at: [25.31560, 83.01875], from: 1740}
+    - {name: Brahma, at: [25.31593, 83.01925], from: 1770}
+    - {name: Bundi Parakota, at: [25.31620, 83.01969], from: 1780}
+    - {name: Adi Shitala, at: [25.31659, 83.02015], from: 1772}
+    - {name: Lal, at: [25.31710, 83.02065], from: 1812}
+    - {name: Hanumangarhi, at: [25.31768, 83.02143], from: 1860}
+    - {name: Gai, at: [25.31830, 83.02214], from: 1820}
+    - {name: Badri Narayan, at: [25.31870, 83.02282], from: 1890}
+    - {name: Trilochan, at: [25.31900, 83.02344], from: 1795}
+    - {name: Gola, at: [25.31946, 83.02402], from: 1890}
+    - {name: Nandeshvara, at: [25.31989, 83.02466], from: 1940}
+    - {name: Sakka, at: [25.32065, 83.02592], from: 1890}
+    - {name: Telia Nala, at: [25.32114, 83.02679], from: 1890}
+    - {name: Naya, at: [25.32195, 83.02840], from: 1890}
+    - {name: Prahlada, at: [25.32235, 83.02904], from: 1937}
+    - {name: Nishada, at: [25.32256, 83.02951], from: 1937}
+    - {name: Panch Agni, at: [25.32280, 83.02995], from: 1950}
+    - {name: Raj, at: [25.32341, 83.03104], from: 1887}
+    - {name: Khirkiya, at: [25.32440, 83.03310], from: 1941}
+    - {name: Namo, at: [25.32505, 83.03520], from: 2021}
+
+# The lakes and tanks behind the high bank, which a tunnel drained into the Ganges in the 1820s, when James Prinsep was
+# in the city. Parks and a market lie in their beds. Their outlines are guesses around those parks.
+lakes:
+  - {name: Benia Talab, until: 1826, area: [[25.31680, 83.00340], [25.31720, 83.00560], [25.31600, 83.00700], [25.31440, 83.00760], [25.31320, 83.00660], [25.31300, 83.00480], [25.31360, 83.00340], [25.31500, 83.00290]]}
+  - {name: Mandakini Talab, until: 1826, area: [[25.31930, 83.01190], [25.31960, 83.01400], [25.31900, 83.01470], [25.31845, 83.01410], [25.31770, 83.01380], [25.31750, 83.01290], [25.31820, 83.01170]]}
+  - {name: Machhodari, until: 1826, area: [[25.32210, 83.01980], [25.32250, 83.02180], [25.32150, 83.02350], [25.32010, 83.02300], [25.31950, 83.02090], [25.32010, 83.01920], [25.32120, 83.01890]]}
+  # The pond of Lahartara was once 17 acres, and much of it has been filled and built on.
+  - {name: Lahartara, until: 1960, area: [[25.31600, 82.96780], [25.31600, 82.97180], [25.31400, 82.97200], [25.31380, 82.96800]]}
+
+# The bank inside the bend, which the river covers in the rains and leaves bare in winter.
+sand:
+  - [[25.27700, 83.01750], [25.28600, 83.00950], [25.29500, 83.00950], [25.30300, 83.01150], [25.30900, 83.01550], [25.31400, 83.02150], [25.31850, 83.02850], [25.32150, 83.03550],
+     [25.31850, 83.03780], [25.31300, 83.03200], [25.30600, 83.02650], [25.29600, 83.02330], [25.28700, 83.02250], [25.28000, 83.02330]]
+
+# The parts of the city, each with the share of its ground that was built on in a number of years, which are guesses. The
+# city began on the plateau of Rajghat, stretched along the river by Xuanzang's day, and moved south after 1194.
+towns:
+  - {name: Rajghat, style: city, levels: [[830 BCE, 0], [780 BCE, 0.3], [500 BCE, 0.5], [100, 0.6], [1150, 0.62], [1193, 0.6], [1200, 0.3], [1300, 0.15], [1450, 0.06], [1700, 0.06], [1857, 0.05], [1950, 0.1], [1975, 0.15], [1990, 0]],
+     area: [[25.32470, 83.03400], [25.32420, 83.03050], [25.32700, 83.02900], [25.33050, 83.02980], [25.33280, 83.03250], [25.33320, 83.03700], [25.33150, 83.04080], [25.32950, 83.04250], [25.32780, 83.04100], [25.32600, 83.03750]]}
+  - {name: Trilochan and Adampur, style: city, levels: [[420 BCE, 0], [350 BCE, 0.1], [300, 0.35], [635, 0.5], [1150, 0.55], [1193, 0.55], [1200, 0.32], [1300, 0.32], [1590, 0.45], [1700, 0.45], [1800, 0.65], [1880, 0.75], [1950, 0.85], [1975, 0.85], [1990, 0]],
+     area: [[25.32420, 83.03050], [25.32230, 83.02860], [25.31900, 83.02310], [25.31610, 83.01900], [25.31750, 83.01620], [25.32200, 83.01550], [25.32700, 83.01900], [25.32900, 83.02300], [25.32700, 83.02900]]}
+  - {name: The old city, style: city, levels: [[150 BCE, 0], [1 BCE, 0.08], [400, 0.25], [635, 0.42], [1150, 0.5], [1193, 0.5], [1200, 0.32], [1300, 0.42], [1450, 0.55], [1590, 0.72], [1700, 0.75], [1800, 0.92], [1950, 0.95], [1975, 0.95], [1990, 0]],
+     area: [[25.31610, 83.01900], [25.31450, 83.01690], [25.31150, 83.01470], [25.30940, 83.01230], [25.30690, 83.01030], [25.30650, 83.00700], [25.30950, 83.00620], [25.31300, 83.00780], [25.31700, 83.00850], [25.31950, 83.01100], [25.32200, 83.01550], [25.31750, 83.01620]]}
+  - {name: Bengali Tola and Madanpura, style: city, levels: [[1150, 0], [1300, 0.08], [1590, 0.25], [1700, 0.35], [1780, 0.65], [1830, 0.85], [1950, 0.92], [1975, 0.92], [1990, 0]],
+     area: [[25.30690, 83.01030], [25.30450, 83.00870], [25.30200, 83.00740], [25.29800, 83.00690], [25.29760, 83.00350], [25.30200, 83.00200], [25.30650, 83.00300], [25.30650, 83.00700]]}
+  - {name: Shivala and Assi, style: city, levels: [[1480, 0], [1590, 0.12], [1700, 0.15], [1780, 0.35], [1830, 0.5], [1900, 0.65], [1950, 0.8], [1975, 0.85], [1990, 0]],
+     area: [[25.29800, 83.00690], [25.29400, 83.00690], [25.28850, 83.00620], [25.28830, 83.00330], [25.29250, 83.00250], [25.29760, 83.00350]]}
+  - {name: Chetganj and Lallapura, style: city, levels: [[1550, 0], [1660, 0.12], [1780, 0.3], [1830, 0.45], [1900, 0.65], [1950, 0.8], [1975, 0.85], [1990, 0]],
+     area: [[25.30650, 83.00300], [25.30950, 83.00620], [25.31300, 83.00780], [25.31700, 83.00850], [25.32300, 83.00750], [25.32500, 83.00100], [25.32300, 82.99650], [25.31500, 82.99450], [25.30850, 82.99750]]}
+  - {name: Jaitpura and Alaipura, style: city, levels: [[1035, 0], [1080, 0.1], [1300, 0.18], [1590, 0.35], [1780, 0.45], [1900, 0.6], [1950, 0.75], [1975, 0.8], [1990, 0]],
+     area: [[25.32300, 83.00750], [25.31700, 83.00850], [25.31950, 83.01100], [25.32200, 83.01550], [25.32700, 83.01900], [25.33250, 83.01900], [25.33450, 83.01200], [25.33150, 83.00550], [25.32700, 83.00450]]}
+  - {name: Bhelupur and Khojwan, style: city, levels: [[1700, 0], [1780, 0.1], [1900, 0.3], [1950, 0.5], [1975, 0.65], [1990, 0]],
+     area: [[25.30650, 83.00300], [25.30200, 83.00200], [25.29760, 83.00350], [25.29250, 83.00250], [25.29000, 82.99900], [25.29250, 82.99300], [25.29900, 82.99300], [25.30600, 82.99550]]}
+  - {name: Ramnagar, style: city, lot: 260, levels: [[1000 BCE, 0.08], [1500, 0.1], [1750, 0.2], [1780, 0.45], [1900, 0.6], [1950, 0.7], [1975, 0.75], [1990, 0]],
+     area: [[25.27250, 83.02600], [25.26950, 83.02620], [25.26850, 83.03000], [25.27050, 83.03400], [25.27500, 83.03550], [25.27800, 83.03300], [25.27750, 83.02850]]}
+  # The monasteries of Sarnath, around the stupas and the main shrine, which are landmarks.
+  - {name: Monasteries of Sarnath, style: monastery, lot: 1300, levels: [[330 BCE, 0], [240 BCE, 0.12], [120, 0.3], [450, 0.5], [635, 0.6], [1150, 0.55], [1192, 0.5], [1200, 0]],
+     area: [[25.38260, 83.02180], [25.38260, 83.02420], [25.38190, 83.02560], [25.38000, 83.02520], [25.37960, 83.02300], [25.38050, 83.02160]]}
+  # The cantonment at Sikraul, and the civil station north of it over the Varuna.
+  - {name: Cantonment, style: colonial, lot: 3200, levels: [[1790, 0], [1815, 0.2], [1857, 0.35], [1900, 0.42], [1947, 0.45], [1975, 0.45], [1990, 0]],
+     area: [[25.33000, 82.97300], [25.32950, 82.98500], [25.33200, 82.98950], [25.33850, 82.98950], [25.34020, 82.98100], [25.33900, 82.97300], [25.33500, 82.97000]]}
+  - {name: Civil station, style: colonial, lot: 3200, levels: [[1790, 0], [1830, 0.2], [1900, 0.35], [1947, 0.42], [1975, 0.45], [1990, 0]],
+     area: [[25.34350, 82.97600], [25.34250, 82.98600], [25.34550, 82.99100], [25.35200, 82.98900], [25.35250, 82.97800]]}
+  - {name: Banaras Hindu University, style: colonial, lot: 5200, levels: [[1915, 0], [1925, 0.25], [1950, 0.4], [1975, 0.45], [1990, 0]],
+     area: [[25.27650, 83.00050], [25.27850, 82.99200], [25.27650, 82.98500], [25.27000, 82.98200], [25.26300, 82.98300], [25.25900, 82.98800], [25.25950, 82.99400], [25.26300, 82.99900], [25.27000, 83.00150]]}
+
+# Villages where villages and quarters outside the old city are today. How large each was, and since when, are guesses.
+villages:
+  # Finds at Aktha go back to about 1800 BCE. Its place here is only roughly right.
+  - {name: Aktha, at: [25.34650, 83.01800], radius: 130, from: 1022 BCE}
+  - {name: Shivpur, at: [25.35420, 82.95630], radius: 210}
+  - {name: Khojwan, at: [25.29310, 82.99250], radius: 170}
+  - {name: Nagwa, at: [25.28450, 83.00500], radius: 150}
+  - {name: Chaukaghat, at: [25.33280, 82.99300], radius: 170}
+  - {name: Sarnath, at: [25.37500, 83.02800], radius: 130}
+  - {name: Lahartara, at: [25.31720, 82.97430], radius: 150}
+  - {name: Bazardiha, at: [25.29600, 82.98310], radius: 180}
+  - {name: Saraimohana, at: [25.33550, 83.04550], radius: 160}
+  - {name: Gangpur, at: [25.2024, 82.9365], radius: 150}
+  - {name: Rudauli, at: [25.2048, 82.8971], radius: 150}
+  - {name: Bishesharpur Mafi, at: [25.2068, 83.0268], radius: 150}
+  - {name: Sikra Mau Baraipur, at: [25.2134, 83.0335], radius: 150}
+  - {name: Tikari, at: [25.2260, 82.9796], radius: 150}
+  - {name: Achitpur, at: [25.2286, 83.0334], radius: 150}
+  - {name: Khanav, at: [25.2369, 82.9439], radius: 150}
+  - {name: Bacchaun, at: [25.2374, 82.9237], radius: 150}
+  - {name: Ramna, at: [25.2407, 83.0114], radius: 150}
+  - {name: Rasul Ganj, at: [25.2416, 83.0359], radius: 150}
+  - {name: Dafi, at: [25.2442, 82.9809], radius: 150}
+  - {name: Akhari, at: [25.2454, 82.9537], radius: 150}
+  - {name: Milkipur, at: [25.2526, 83.0376], radius: 150}
+  - {name: Lathiya, at: [25.2533, 82.9385], radius: 150}
+  - {name: Bhadawar, at: [25.2550, 82.9125], radius: 150}
+  - {name: Ramasipur, at: [25.2610, 82.8951], radius: 150}
+  - {name: Kadipur, at: [25.2652, 82.9362], radius: 150}
+  - {name: Mishirpur, at: [25.2677, 82.9199], radius: 150}
+  - {name: Hardattpur, at: [25.2709, 82.8954], radius: 150}
+  - {name: Jagatpur, at: [25.2746, 82.9124], radius: 150}
+  - {name: Dafalpur, at: [25.2763, 82.9258], radius: 150}
+  - {name: Darekhu, at: [25.2828, 82.8984], radius: 150}
+  - {name: Hariharpur, at: [25.2847, 82.9288], radius: 150}
+  - {name: Maniyarpur, at: [25.2880, 82.9093], radius: 150}
+  - {name: Daudpur, at: [25.2931, 82.8936], radius: 150}
+  - {name: Kesharipur, at: [25.2956, 82.9284], radius: 150}
+  - {name: Nibupur, at: [25.2988, 83.0639], radius: 150}
+  - {name: Dulhipur, at: [25.3013, 83.0807], radius: 150}
+  - {name: Lohta, at: [25.3035, 82.9347], radius: 150}
+  - {name: Satpokhari, at: [25.3052, 83.0904], radius: 150}
+  - {name: Dayapur, at: [25.3070, 82.8877], radius: 150}
+  - {name: Malokhar, at: [25.3128, 83.0923], radius: 150}
+  - {name: Bhatti, at: [25.3147, 82.9180], radius: 150}
+  - {name: Jagadishpur, at: [25.3161, 83.1267], radius: 150}
+  - {name: Korauta, at: [25.3163, 82.9054], radius: 150}
+  - {name: Padav, at: [25.3165, 83.0492], radius: 150}
+  - {name: Shakurabad, at: [25.3167, 83.0997], radius: 150}
+  - {name: Barthara, at: [25.3201, 82.9386], radius: 150}
+  - {name: Kakarahiya, at: [25.3264, 82.9192], radius: 150}
+  - {name: Surahi, at: [25.3269, 82.8966], radius: 150}
+  - {name: Chhitauni, at: [25.3336, 82.9280], radius: 150}
+  - {name: Daniyalpur, at: [25.3346, 82.9523], radius: 150}
+  - {name: Mangalpur, at: [25.3353, 82.8964], radius: 150}
+  - {name: Pissaur, at: [25.3425, 82.9435], radius: 150}
+  - {name: Kotwa, at: [25.3440, 82.9265], radius: 150}
+  - {name: Raipura, at: [25.3488, 83.0898], radius: 150}
+  - {name: Kamauli, at: [25.3496, 83.0699], radius: 150}
+  - {name: Koraut, at: [25.3504, 82.9074], radius: 150}
+  - {name: Gaura Kala, at: [25.3628, 83.0739], radius: 150}
+  - {name: Chiraigaon, at: [25.3644, 83.0580], radius: 150}
+  - {name: Lodhan, at: [25.3756, 82.9597], radius: 150}
+  - {name: Harhua, at: [25.3817, 82.9029], radius: 150}
+  - {name: Jalhupur, at: [25.3868, 83.1190], radius: 150}
+  - {name: Umraha, at: [25.3926, 83.0634], radius: 150}
+  - {name: Kaazi Sarai, at: [25.3983, 82.8934], radius: 150}
+  - {name: Birapatti, at: [25.4049, 82.9214], radius: 150}
+  - {name: Narayanpur, at: [25.4113, 83.0956], radius: 150}
+  - {name: Dubkiya, at: [25.4143, 83.0762], radius: 150}
+  - {name: Barthara, at: [25.4162, 83.1300], radius: 150}
+  - {name: Chukahan, at: [25.4242, 83.1185], radius: 150}
+  - {name: Naipura Kalan, at: [25.2449, 82.9918], radius: 125}
+  - {name: Awaleshpur, at: [25.2547, 82.9616], radius: 125}
+  - {name: Susuwahi, at: [25.2561, 82.9773], radius: 125}
+  - {name: Kashipuram, at: [25.2571, 83.0057], radius: 125}
+  - {name: Kandwa, at: [25.2636, 82.9646], radius: 125}
+  - {name: Kanchanpur, at: [25.2707, 82.9587], radius: 125}
+  - {name: Amoghpur, at: [25.2715, 83.1247], radius: 125}
+  - {name: Karaundi, at: [25.2719, 82.9750], radius: 125}
+  - {name: Bhullanpur, at: [25.2866, 82.9635], radius: 125}
+  - {name: Sundarpur, at: [25.2870, 82.9782], radius: 125}
+  - {name: Nai Basti, at: [25.2890, 83.1091], radius: 125}
+  - {name: Shivdaspur, at: [25.2911, 82.9706], radius: 125}
+  - {name: Manrauli, at: [25.2923, 82.9501], radius: 125}
+  - {name: Manduadih, at: [25.2998, 82.9630], radius: 125}
+  - {name: Mahmoorganj, at: [25.3038, 82.9785], radius: 125}
+  - {name: Rath Yatra, at: [25.3078, 82.9935], radius: 125}
+  - {name: Sigra, at: [25.3116, 82.9868], radius: 125}
+  - {name: Bhitari, at: [25.3127, 82.9516], radius: 125}
+  - {name: Chetganj, at: [25.3244, 82.9929], radius: 125}
+  - {name: Jalalipura, at: [25.3378, 83.0232], radius: 125}
+  - {name: Khalispur, at: [25.3411, 83.0439], radius: 125}
+  - {name: Hamrautia, at: [25.3453, 82.9817], radius: 125}
+  - {name: Hukulganj, at: [25.3484, 83.0094], radius: 125}
+  - {name: Panchakroshi, at: [25.3514, 83.0250], radius: 125}
+  - {name: Pandeypur, at: [25.3520, 82.9967], radius: 125}
+  - {name: Salarpur, at: [25.3526, 83.0368], radius: 125}
+  - {name: Paharia, at: [25.3574, 83.0057], radius: 125}
+  - {name: Sikraul, at: [25.3588, 82.9865], radius: 125}
+  - {name: Narayanpur, at: [25.3608, 82.9729], radius: 125}
+  - {name: Tarna, at: [25.3623, 82.9350], radius: 125}
+  - {name: Lamahi, at: [25.3745, 82.9863], radius: 125}
+  - {name: Lalpur, at: [25.3747, 82.9748], radius: 125}
+  - {name: Danganj, at: [25.3763, 83.0004], radius: 125}
+  - {name: Aitha, at: [25.3823, 82.9807], radius: 125}
+  - {name: Sarai Dangari, at: [25.2291, 82.9850], radius: 90}
+  - {name: Gopal Puram, at: [25.2336, 83.0118], radius: 90}
+  - {name: Ashram, at: [25.2486, 83.0219], radius: 90}
+  - {name: Aura, at: [25.2628, 82.9235], radius: 90}
+  - {name: Panditpur, at: [25.2654, 82.9044], radius: 90}
+  - {name: Nakain, at: [25.2775, 82.9349], radius: 90}
+  - {name: Ghamahapur, at: [25.2892, 82.8869], radius: 90}
+  - {name: Bankat, at: [25.3206, 82.9000], radius: 90}
+  - {name: Ayodhyapur, at: [25.3495, 82.9156], radius: 90}
+  - {name: Amara Khaira Chak, at: [25.2531, 82.9458], radius: 90}
+  - {name: Sear Govardhan Dafi, at: [25.2561, 82.9980], radius: 90}
+  - {name: Sadalpur, at: [25.2577, 82.9290], radius: 90}
+  - {name: Pahari, at: [25.2731, 82.9413], radius: 90}
+  - {name: Gokulnaga, at: [25.2748, 82.9646], radius: 90}
+  - {name: Bhikaripur Kala, at: [25.2783, 82.9552], radius: 90}
+  - {name: colonies, at: [25.2815, 82.9958], radius: 90}
+  - {name: Maniyaripur, at: [25.2819, 82.9061], radius: 90}
+  - {name: Nathupur, at: [25.2821, 82.9505], radius: 90}
+  - {name: Parmanandpur, at: [25.2847, 82.9171], radius: 90}
+  - {name: Sarai Nandan, at: [25.2904, 82.9866], radius: 90}
+  - {name: Lakhanpur, at: [25.2934, 82.9396], radius: 90}
+  - {name: Churamanpur, at: [25.3012, 82.9463], radius: 90}
+  - {name: Kamchchha, at: [25.3022, 82.9868], radius: 90}
+  - {name: Lahartara Industrial Estate, at: [25.3059, 82.9611], radius: 90}
+  - {name: Kerakatpur, at: [25.3083, 82.9468], radius: 90}
+  - {name: Mahamudpur, at: [25.3091, 82.9370], radius: 90}
+  - {name: Gudauliya, at: [25.3106, 82.9697], radius: 90}
+  - {name: Maheshpur, at: [25.3146, 82.9651], radius: 90}
+  - {name: Shivpurva, at: [25.3164, 82.9813], radius: 90}
+  - {at: [25.2024, 82.9223], radius: 105}
+  - {at: [25.2026, 82.9618], radius: 105}
+  - {at: [25.2030, 82.9754], radius: 105}
+  - {at: [25.2038, 82.9897], radius: 105}
+  - {at: [25.2029, 83.0082], radius: 105}
+  - {at: [25.2031, 83.0803], radius: 105}
+  - {at: [25.2023, 83.1028], radius: 105}
+  - {at: [25.2037, 83.1170], radius: 105}
+  - {at: [25.2034, 83.1342], radius: 105}
+  - {at: [25.2071, 83.0453], radius: 105}
+  - {at: [25.2073, 83.0591], radius: 105}
+  - {at: [25.2097, 82.9101], radius: 105}
+  - {at: [25.2106, 82.9496], radius: 105}
+  - {at: [25.2151, 82.9313], radius: 105}
+  - {at: [25.2152, 83.0039], radius: 105}
+  - {at: [25.2149, 83.0751], radius: 105}
+  - {at: [25.2134, 83.0885], radius: 105}
+  - {at: [25.2182, 82.8902], radius: 105}
+  - {at: [25.2191, 82.9639], radius: 105}
+  - {at: [25.2159, 82.9872], radius: 105}
+  - {at: [25.2192, 83.0500], radius: 105}
+  - {at: [25.2182, 83.1044], radius: 105}
+  - {at: [25.2165, 83.1214], radius: 105}
+  - {at: [25.2193, 83.0174], radius: 105}
+  - {at: [25.2232, 82.9033], radius: 105}
+  - {at: [25.2241, 82.9406], radius: 105}
+  - {at: [25.2260, 83.0645], radius: 105}
+  - {at: [25.2264, 83.0891], radius: 105}
+  - {at: [25.2284, 83.1135], radius: 105}
+  - {at: [25.2273, 83.1277], radius: 105}
+  - {at: [25.2308, 82.8873], radius: 105}
+  - {at: [25.2335, 82.9591], radius: 105}
+  - {at: [25.2331, 83.0490], radius: 105}
+  - {at: [25.2345, 83.0749], radius: 105}
+  - {at: [25.2354, 82.9023], radius: 105}
+  - {at: [25.2349, 83.1014], radius: 105}
+  - {at: [25.2397, 83.0614], radius: 105}
+  - {at: [25.2417, 83.0860], radius: 105}
+  - {at: [25.2421, 83.1172], radius: 105}
+  - {at: [25.2411, 83.1326], radius: 105}
+  - {at: [25.2476, 82.8877], radius: 105}
+  - {at: [25.2492, 83.0700], radius: 105}
+  - {at: [25.2494, 83.1039], radius: 105}
+  - {at: [25.2515, 83.0545], radius: 105}
+  - {at: [25.2546, 83.0823], radius: 105}
+  - {at: [25.2559, 83.1173], radius: 105}
+  - {at: [25.2546, 83.1314], radius: 105}
+  - {at: [25.2607, 83.0205], radius: 105}
+  - {at: [25.2608, 83.0944], radius: 105}
+  - {at: [25.2651, 83.0382], radius: 105}
+  - {at: [25.2638, 83.0528], radius: 105}
+  - {at: [25.2633, 83.0701], radius: 105}
+  - {at: [25.2689, 83.1079], radius: 105}
+  - {at: [25.2710, 83.0824], radius: 105}
+  - {at: [25.2761, 83.0457], radius: 105}
+  - {at: [25.2760, 83.0632], radius: 105}
+  - {at: [25.2801, 83.0931], radius: 105}
+  - {at: [25.2832, 83.0784], radius: 105}
+  - {at: [25.2831, 83.1319], radius: 105}
+  - {at: [25.2872, 83.0538], radius: 105}
+  - {at: [25.2958, 83.1225], radius: 105}
+  - {at: [25.3014, 82.9036], radius: 105}
+  - {at: [25.3017, 83.0492], radius: 105}
+  - {at: [25.3022, 83.1045], radius: 105}
+  - {at: [25.3104, 83.0712], radius: 105}
+  - {at: [25.3158, 83.1133], radius: 105}
+  - {at: [25.3220, 83.0758], radius: 105}
+  - {at: [25.3250, 83.0599], radius: 105}
+  - {at: [25.3292, 82.9683], radius: 105}
+  - {at: [25.3303, 83.0908], radius: 105}
+  - {at: [25.3275, 83.1199], radius: 105}
+  - {at: [25.3342, 83.1036], radius: 105}
+  - {at: [25.3313, 83.1327], radius: 105}
+  - {at: [25.3357, 83.0701], radius: 105}
+  - {at: [25.3406, 83.1151], radius: 105}
+  - {at: [25.3428, 82.9673], radius: 105}
+  - {at: [25.3439, 83.1286], radius: 105}
+  - {at: [25.3487, 82.8886], radius: 105}
+  - {at: [25.3465, 83.0559], radius: 105}
+  - {at: [25.3484, 83.1048], radius: 105}
+  - {at: [25.3558, 83.1195], radius: 105}
+  - {at: [25.3587, 82.8973], radius: 105}
+  - {at: [25.3605, 83.0961], radius: 105}
+  - {at: [25.3610, 83.1337], radius: 105}
+  - {at: [25.3617, 82.9176], radius: 105}
+  - {at: [25.3645, 83.0417], radius: 105}
+  - {at: [25.3661, 82.8861], radius: 105}
+  - {at: [25.3687, 83.0113], radius: 105}
+  - {at: [25.3706, 83.1070], radius: 105}
+  - {at: [25.3762, 82.9157], radius: 105}
+  - {at: [25.3743, 82.9385], radius: 105}
+  - {at: [25.3759, 83.0656], radius: 105}
+  - {at: [25.3731, 83.0821], radius: 105}
+  - {at: [25.3763, 83.0952], radius: 105}
+  - {at: [25.3752, 83.1244], radius: 105}
+  - {at: [25.3771, 83.0435], radius: 105}
+  - {at: [25.3803, 82.8882], radius: 105}
+  - {at: [25.3817, 83.0163], radius: 105}
+  - {at: [25.3862, 82.9279], radius: 105}
+  - {at: [25.3859, 82.9505], radius: 105}
+  - {at: [25.3878, 82.9681], radius: 105}
+  - {at: [25.3865, 83.0325], radius: 105}
+  - {at: [25.3871, 83.0802], radius: 105}
+  - {at: [25.3849, 83.1052], radius: 105}
+  - {at: [25.3905, 82.9971], radius: 105}
+  - {at: [25.3897, 83.0491], radius: 105}
+  - {at: [25.3952, 82.9082], radius: 105}
+  - {at: [25.3944, 82.9389], radius: 105}
+  - {at: [25.3952, 83.0144], radius: 105}
+  - {at: [25.3950, 83.1315], radius: 105}
+  - {at: [25.3990, 82.9514], radius: 105}
+  - {at: [25.3993, 82.9745], radius: 105}
+  - {at: [25.3988, 83.0342], radius: 105}
+  - {at: [25.3993, 83.0867], radius: 105}
+  - {at: [25.3971, 83.1027], radius: 105}
+  - {at: [25.4002, 82.9879], radius: 105}
+  - {at: [25.4031, 83.0032], radius: 105}
+  - {at: [25.4023, 83.0502], radius: 105}
+  - {at: [25.4030, 83.1182], radius: 105}
+  - {at: [25.4053, 83.0223], radius: 105}
+  - {at: [25.4050, 83.0634], radius: 105}
+  - {at: [25.4102, 82.9047], radius: 105}
+  - {at: [25.4092, 82.9387], radius: 105}
+  - {at: [25.4105, 82.9620], radius: 105}
+  - {at: [25.4131, 82.8909], radius: 105}
+  - {at: [25.4113, 82.9776], radius: 105}
+  - {at: [25.4121, 83.0337], radius: 105}
+  - {at: [25.4177, 82.9895], radius: 105}
+  - {at: [25.4176, 83.0039], radius: 105}
+  - {at: [25.4153, 83.0510], radius: 105}
+  - {at: [25.4162, 83.1082], radius: 105}
+  - {at: [25.4220, 82.9006], radius: 105}
+  - {at: [25.4197, 82.9172], radius: 105}
+  - {at: [25.4207, 82.9342], radius: 105}
+  - {at: [25.4218, 82.9481], radius: 105}
+  - {at: [25.4223, 83.0176], radius: 105}
+  - {at: [25.4243, 82.9641], radius: 105}
+  - {at: [25.4246, 83.0391], radius: 105}
+  - {at: [25.4230, 83.0617], radius: 105}
+  - {at: [25.4249, 83.0865], radius: 105}
+
+# The city at the end of the 1850s, around 1909, in 1950 and in 1965, which says when today's houses there were first
+# built. They are estimates. Satellites give the years after that.
+later:
+  - year: 1860
+    areas:
+      - [[25.32470, 83.03350], [25.32230, 83.02860], [25.31900, 83.02310], [25.31450, 83.01690], [25.31150, 83.01470], [25.30940, 83.01230], [25.30690, 83.01030], [25.30200, 83.00740], [25.29400, 83.00690], [25.28850, 83.00620], [25.28830, 83.00330], [25.29250, 83.00250], [25.29760, 83.00200],
+         [25.30200, 82.99900], [25.30850, 82.99750], [25.31500, 82.99450], [25.32300, 82.99650], [25.32700, 83.00450], [25.33150, 83.00550], [25.33450, 83.01200], [25.33250, 83.01900], [25.32900, 83.02300], [25.32700, 83.02900]]
+      - [[25.27250, 83.02600], [25.26950, 83.02620], [25.26850, 83.03000], [25.27050, 83.03400], [25.27500, 83.03550], [25.27800, 83.03300], [25.27750, 83.02850]]
+  - year: 1909
+    areas:
+      - [[25.32470, 83.03350], [25.32230, 83.02860], [25.31900, 83.02310], [25.31450, 83.01690], [25.31150, 83.01470], [25.30940, 83.01230], [25.30690, 83.01030], [25.30200, 83.00740], [25.29400, 83.00690], [25.28830, 83.00650], [25.28800, 83.00000], [25.29000, 82.99300],
+         [25.29900, 82.99100], [25.30850, 82.99000], [25.32000, 82.98900], [25.32700, 82.99300], [25.33000, 82.99900], [25.33600, 83.00500], [25.33600, 83.01700], [25.33250, 83.02300], [25.32900, 83.02900]]
+      - [[25.33000, 82.97300], [25.32950, 82.98500], [25.33200, 82.98950], [25.33850, 82.98950], [25.34020, 82.98100], [25.33900, 82.97300], [25.33500, 82.97000]]
+      - [[25.34350, 82.97600], [25.34250, 82.98600], [25.34550, 82.99100], [25.35200, 82.98900], [25.35250, 82.97800]]
+      - [[25.27250, 83.02600], [25.26950, 83.02620], [25.26850, 83.03000], [25.27050, 83.03400], [25.27500, 83.03550], [25.27800, 83.03300], [25.27750, 83.02850]]
+  - year: 1950
+    areas:
+      - [[25.27650, 83.00050], [25.27850, 82.99200], [25.27650, 82.98500], [25.27000, 82.98200], [25.26300, 82.98300], [25.25900, 82.98800], [25.25950, 82.99400], [25.26300, 82.99900], [25.27000, 83.00150]]
+      - [[25.28830, 83.00650], [25.28500, 83.00600], [25.28400, 82.99800], [25.29000, 82.98700], [25.30300, 82.98500], [25.32000, 82.98100], [25.32900, 82.98500], [25.34000, 82.99000], [25.34100, 83.01000], [25.33900, 83.02500], [25.33100, 83.03500], [25.32470, 83.03350],
+         [25.31450, 83.01690], [25.30690, 83.01030], [25.29400, 83.00690]]
+  - year: 1965
+    areas:
+      - [[25.29450, 82.95100], [25.29500, 82.96600], [25.28500, 82.96900], [25.27800, 82.96600], [25.27850, 82.95200], [25.28600, 82.94900]]
+
+# Where houses of one floor in large gardens still stand between newer ones.
+bungalows:
+  - [[25.33000, 82.97300], [25.32950, 82.98500], [25.33200, 82.98950], [25.33850, 82.98950], [25.34020, 82.98100], [25.33900, 82.97300], [25.33500, 82.97000]]
+  - [[25.27650, 83.00050], [25.27850, 82.99200], [25.27650, 82.98500], [25.27000, 82.98200], [25.26300, 82.98300], [25.25900, 82.98800], [25.25950, 82.99400], [25.26300, 82.99900], [25.27000, 83.00150]]
+
+# Small temples between the houses, by rule: those before the sack of 1194, those of the centuries before 1669, and
+# those from the Marathas on. Many of the first set and an unknown number of the second were destroyed in those years.
+shrines:
+  - {from: 500, to: 1194, count: 60, area: [[25.33200, 83.03200], [25.32900, 83.04100], [25.32450, 83.03350], [25.31900, 83.02310], [25.31150, 83.01470], [25.31300, 83.00900], [25.32000, 83.01200], [25.32900, 83.02300]]}
+  - {from: 1300, to: 1669, count: 45, area: [[25.32000, 83.02400], [25.31150, 83.01470], [25.30690, 83.01030], [25.30200, 83.00740], [25.30300, 83.00200], [25.31300, 83.00780], [25.32000, 83.01200]]}
+  - {from: 1735, to: now, count: 170, area: [[25.32250, 83.02850], [25.31150, 83.01470], [25.30690, 83.01030], [25.29400, 83.00690], [25.28850, 83.00600], [25.28900, 83.00200], [25.30300, 83.00200], [25.31300, 83.00780], [25.32000, 83.01200]]}
+
+# Open ground without houses.
+squares:
+  # The paved courts that lead from the temple of Vishwanath down to the river, on OpenStreetMap's outline.
+  - {name: Kashi Vishwanath Dham, from: 2021, to: now, area: [[25.31137, 83.01086], [25.31128, 83.01113], [25.31124, 83.01198], [25.31113, 83.01233], [25.31105, 83.01303], [25.31109, 83.01357], [25.31090, 83.01390], [25.31068, 83.01383], [25.31053, 83.01346], [25.30997, 83.01321], [25.30994, 83.01264], [25.31053, 83.01258], [25.31049, 83.01108], [25.31018, 83.01105], [25.31021, 83.01046], [25.31057, 83.01047], [25.31070, 83.01001], [25.31167, 83.01001], [25.31166, 83.01087]]}
+  - {name: Parade ground, from: 1810, to: 1947, area: [[25.33350, 82.97250], [25.33350, 82.97650], [25.33000, 82.97650], [25.33000, 82.97350]]}
+
+# Groves and gardens, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  # The deer park of Sarnath, and the Forest of Bliss that old texts put around the city's south.
+  - {name: Deer park, spread: 240, from: 1000 BCE, to: now, area: [[25.38450, 83.02250], [25.38450, 83.02600], [25.38280, 83.02650], [25.38260, 83.02250]]}
+  - {name: Groves of Sarnath, spread: 380, from: 1000 BCE, to: 1900, area: [[25.38900, 83.01700], [25.38900, 83.03300], [25.38450, 83.03300], [25.38450, 83.01900], [25.37800, 83.01900], [25.37600, 83.01700]]}
+  - {name: Anandavana, spread: 420, from: 1000 BCE, to: 1720, area: [[25.30650, 83.00500], [25.30200, 83.00500], [25.29000, 83.00400], [25.28700, 82.99700], [25.29500, 82.99300], [25.30800, 82.99500]]}
+  - {name: Groves by the lakes, spread: 420, from: 1000 BCE, to: 1550, area: [[25.31250, 83.00850], [25.31300, 82.99700], [25.32300, 82.99700], [25.32600, 83.00500], [25.32100, 83.01050], [25.31750, 83.00950]]}
+  - {name: Benia Bagh, spread: 380, from: 1830, to: now, area: [[25.31587, 83.00393], [25.31491, 83.00344], [25.31378, 83.00390], [25.31357, 83.00607], [25.31439, 83.00688], [25.31502, 83.00711], [25.31618, 83.00571], [25.31659, 83.00500]]}
+  - {name: Machhodari Park, spread: 260, from: 1830, to: now, area: [[25.32016, 83.02021], [25.32086, 83.02052], [25.32119, 83.02150], [25.32098, 83.02227], [25.32039, 83.02202], [25.31994, 83.02096]]}
+  - {name: Company Garden, spread: 240, from: 1830, to: now, area: [[25.31920, 83.01230], [25.31930, 83.01380], [25.31820, 83.01400], [25.31800, 83.01260]]}
+  - {name: Garden of Rambagh, spread: 220, from: 1765, to: now, area: [[25.28110, 83.03780], [25.28110, 83.03900], [25.27950, 83.03900], [25.27950, 83.03780]]}
+  - {name: Garden of Lal Khan's tomb, spread: 260, from: 1773, to: now, area: [[25.32660, 83.03400], [25.32640, 83.03530], [25.32550, 83.03520], [25.32560, 83.03390]]}
+  - {name: Nadesar, spread: 320, from: 1800, to: now, area: [[25.33900, 82.98550], [25.33900, 82.99000], [25.33550, 82.99000], [25.33550, 82.98600]]}
+
+walls:
+  # Built in 1857 to hold the plateau and the crossing of the river. Their line is a guess along the plateau's edge.
+  - {name: Earthworks of Rajghat, from: 1857, to: 1885, width: 9, height: 4, surface: earth, points: [[25.32480, 83.03250], [25.32650, 83.02990], [25.33000, 83.03050], [25.33220, 83.03300], [25.33260, 83.03700]]}
+
+# The Malviya Bridge is a landmark. Today's other bridges have no year in the map, so all of these years are estimates.
+bridges:
+  - {name: Bridge from Samneghat to Ramnagar, from: 2017, to: now, at: [25.27128, 83.01961], bearing: 85, length: 1040, width: 12, surface: concrete, span: 45}
+  - {name: Vishwa Sundari Bridge, from: 1998, to: now, at: [25.25555, 83.02741], bearing: 75, length: 1300, width: 24, surface: concrete, span: 60}
+  - {name: Bridge of the ring road, from: 2023, to: now, at: [25.33354, 83.10070], bearing: 0, length: 1430, width: 26, surface: concrete, span: 45}
+  - {name: Bridge below the city, from: 2015, to: now, at: [25.34748, 83.13247], bearing: 143, length: 480, width: 8, surface: concrete, span: 40}
+  - {name: Bridge above the city, from: 2015, to: now, at: [25.20757, 82.93321], bearing: 164, length: 448, width: 8, surface: concrete, span: 40}
+  # Over the Varuna.
+  - {name: Old bridge of the cantonment, from: 1820, to: now, at: [25.34029, 82.98099], bearing: 160, length: 75, width: 9, surface: travertine, span: 14}
+  - {name: New Varuna Bridge, from: 1980, to: now, at: [25.34065, 82.98192], bearing: 162, length: 85, width: 12, surface: concrete, span: 28}
+  - {name: Bridge of the road to Sarnath, from: 1794, to: now, at: [25.34169, 83.02301], bearing: 178, length: 95, width: 10, surface: travertine, span: 14}
+  - {name: Railway bridge over the Varuna, from: 1899, to: now, at: [25.34076, 83.02806], bearing: 170, length: 60, width: 10, surface: concrete, span: 20}
+  - {name: Railway bridge of the Lucknow line, from: 1872, to: now, at: [25.33760, 82.95966], bearing: 148, length: 80, width: 10, surface: concrete, span: 20}
+  - {name: Bridge below the city station, from: 1970, to: now, at: [25.34144, 83.00935], bearing: 2, length: 70, width: 8, surface: concrete}
+  - {name: Bridge west of the cantonment, from: 1970, to: now, at: [25.34188, 82.96611], bearing: 169, length: 60, width: 8, surface: concrete}
+bridge_years: {}
+# The spans of the Malviya Bridge over the sand and the bank, north and south of its trusses.
+aqueducts:
+  - {name: Malviya Bridge, from: 1887, to: now, width: 9, height: 12.5, surface: brick, span: 33, points: [[25.31895, 83.03666], [25.31604, 83.03847]]}
+  - {name: Malviya Bridge, from: 1887, to: now, width: 9, height: 10.5, surface: brick, span: 33, points: [[25.32484, 83.03302], [25.32508, 83.03286]]}
+
+# Roads and lanes that are older than today's, along today's streets. Those before 1800 are estimates.
+streets:
+  - {name: The road to Sarnath, from: 500 BCE, to: 1900, width: 8, surface: earth, trees: true, points: [[25.33150, 83.03050], [25.33700, 83.02500], [25.34170, 83.02300], [25.34900, 83.02420], [25.35700, 83.02500], [25.36500, 83.02450], [25.37290, 83.02400], [25.37900, 83.02350]]}
+  - {name: The road west, from: 500 BCE, to: 1900, width: 9, surface: earth, trees: true, points: [[25.32650, 83.02950], [25.32700, 83.02000], [25.32400, 83.01000], [25.32450, 82.99900], [25.32300, 82.98800], [25.31800, 82.97500], [25.31000, 82.95800], [25.30300, 82.93800], [25.29300, 82.91500], [25.28000, 82.89000]]}
+  - {name: The road to Jaunpur, from: 1300, to: 1900, width: 8, surface: earth, trees: true, points: [[25.32400, 83.00500], [25.33000, 82.99700], [25.33470, 82.99640], [25.34300, 82.98800], [25.35000, 82.97200], [25.35600, 82.95800], [25.36800, 82.93800], [25.38200, 82.90500]]}
+  - {name: The street of Rajghat, from: 750 BCE, to: 1300, width: 7, surface: earth, points: [[25.32500, 83.03250], [25.32750, 83.03380], [25.33000, 83.03650], [25.32980, 83.04050]]}
+  - {name: The way along the river, from: 300, to: 1500, width: 6, surface: earth, points: [[25.32750, 83.03000], [25.32350, 83.02700], [25.31980, 83.02250], [25.31700, 83.01800], [25.31400, 83.01500], [25.31050, 83.01150], [25.30700, 83.00900]]}
+  - {name: Kachauri Gali and Thatheri Bazaar, from: 1300, to: now, width: 4, surface: stone, points: [[25.31850, 83.01750], [25.31600, 83.01520], [25.31350, 83.01270], [25.31150, 83.01150], [25.30900, 83.01000], [25.30720, 83.00900]]}
+  - {name: Chowk, from: 1600, to: now, width: 9, surface: stone, points: [[25.31900, 83.01250], [25.31550, 83.01080], [25.31200, 83.00920], [25.30950, 83.00780], [25.30920, 83.00600]]}
+  - {name: The road to Dashashwamedh, from: 1735, to: now, width: 10, surface: stone, points: [[25.30920, 83.00600], [25.30820, 83.00800], [25.30720, 83.00950]]}
+  - {name: Madanpura road, from: 1600, to: now, width: 8, surface: stone, points: [[25.30920, 83.00600], [25.30500, 83.00540], [25.30050, 83.00500], [25.29500, 83.00470], [25.28950, 83.00430]]}
+  - {name: The road to Assi and Nagwa, from: 1590, to: 1900, width: 7, surface: earth, trees: true, points: [[25.28950, 83.00430], [25.28500, 83.00500], [25.28000, 83.00500], [25.27600, 83.00800], [25.27100, 83.01300]]}
+  - {name: The road from Ramnagar, from: 1750, to: 1900, width: 8, surface: earth, trees: true, points: [[25.27050, 83.02650], [25.27700, 83.03200], [25.28400, 83.03900], [25.29300, 83.04500], [25.30500, 83.04700], [25.31500, 83.04500]]}
+  - {name: The road to Patna, from: 500 BCE, to: 1900, width: 9, surface: earth, trees: true, points: [[25.31750, 83.03900], [25.31300, 83.05200], [25.30300, 83.07300], [25.29200, 83.09500], [25.28300, 83.12000], [25.27500, 83.14000]]}
+  - {name: Panchkroshi road, from: 1200, to: 1950, width: 5, surface: earth, trees: true, points: [[25.28500, 82.99900], [25.27800, 82.98400], [25.26900, 82.96000], [25.27000, 82.94000], [25.28000, 82.92000], [25.30000, 82.91000], [25.32500, 82.92000], [25.34500, 82.94000], [25.35400, 82.95700], [25.35200, 82.98500], [25.35100, 83.01000], [25.34500, 83.02600], [25.33600, 83.04200]]}
+
+# The wide roads laid out with the cantonment, the civil station, the university and the town of the locomotive works.
+avenues:
+  - {year: 1815, area: [[25.33000, 82.97300], [25.32950, 82.98500], [25.33200, 82.98950], [25.33850, 82.98950], [25.34020, 82.98100], [25.33900, 82.97300], [25.33500, 82.97000]]}
+  - {year: 1830, area: [[25.34350, 82.97600], [25.34250, 82.98600], [25.34550, 82.99100], [25.35200, 82.98900], [25.35250, 82.97800]]}
+  - {year: 1918, area: [[25.27750, 83.00150], [25.27950, 82.99200], [25.27700, 82.98400], [25.27000, 82.98100], [25.26250, 82.98200], [25.25800, 82.98800], [25.25850, 82.99500], [25.26300, 83.00000], [25.27000, 83.00250]]}
+  - {year: 1958, area: [[25.29450, 82.95100], [25.29500, 82.96600], [25.28500, 82.96900], [25.27800, 82.96600], [25.27850, 82.95200], [25.28600, 82.94900]]}
+
+# Names on the map.
+quarters:
+  - {name: Ganges, at: [25.30600, 83.01450], kind: water, from: 1000 BCE, to: now}
+  - {name: Varuna, at: [25.33500, 83.04050], kind: water, from: 1000 BCE, to: now}
+  - {name: Kashi, at: [25.32850, 83.03550], kind: quarter, from: 800 BCE, to: 1300}
+  - {name: Rajghat, at: [25.32850, 83.03550], kind: quarter, from: 1300, to: now}
+  - {name: Mrigadava, at: [25.38350, 83.02400], kind: quarter, from: 1000 BCE, to: 1194}
+  - {name: Sarnath, at: [25.37700, 83.02400], kind: quarter, from: 1194, to: now}
+  - {name: Trilochan, at: [25.32000, 83.02100], kind: quarter, from: 1700, to: now}
+  - {name: Chowk, at: [25.31300, 83.01050], kind: quarter, from: 1600, to: now}
+  - {name: Godowlia, at: [25.30900, 83.00550], kind: quarter, from: 1830, to: now}
+  - {name: Bengali Tola, at: [25.30300, 83.00600], kind: quarter, from: 1780, to: now}
+  - {name: Madanpura, at: [25.30300, 83.00350], kind: quarter, from: 1600, to: now}
+  - {name: Assi, at: [25.28950, 83.00350], kind: quarter, from: 1600, to: now}
+  - {name: Alaipura, at: [25.33000, 83.01200], kind: quarter, from: 1050, to: now}
+  - {name: Chetganj, at: [25.31900, 82.99900], kind: quarter, from: 1790, to: now}
+  - {name: Kabir Chaura, at: [25.32150, 83.00700], kind: quarter, from: 1500, to: now}
+  - {name: Bhelupur, at: [25.29950, 82.99700], kind: quarter, from: 1800, to: now}
+  - {name: Cantonment, at: [25.33450, 82.97900], kind: quarter, from: 1810, to: now}
+  - {name: Ramnagar, at: [25.27350, 83.03000], kind: quarter, from: 1750, to: now}
+  - {name: Lanka, at: [25.27900, 83.00150], kind: quarter, from: 1920, to: now}
+  - {name: Banaras Hindu University, at: [25.26900, 82.99300], kind: quarter, from: 1916, to: now}
+  - {name: Sigra, at: [25.31300, 82.98600], kind: quarter, from: 1950, to: now}
+  - {name: Lahartara, at: [25.31650, 82.97150], kind: quarter, from: 1398, to: now}
+  - {name: Banaras Locomotive Works, at: [25.28700, 82.95900], kind: quarter, from: 1956, to: now}
+  - {name: Shivpur, at: [25.35420, 82.95630], kind: quarter, from: 1000, to: now}
+  - {name: Pandeypur, at: [25.35200, 82.99670], kind: quarter, from: 1900, to: now}
