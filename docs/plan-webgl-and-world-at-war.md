@@ -1117,11 +1117,11 @@ The capital of Chimor by the sea in the north of Peru, with the Moche temples be
 
 - **What is known:** 117 landmarks. The ten palaces have the outlines and the walls that OpenStreetMap gives them, and the churches, big houses and huacas stand where it has them.
 - **What is debated:** the order and years of the palaces. The atlas draws the older reckoning, from Chayhuac about 900 on. A study of 2025 finds no town before about 1100. The texts say so.
-- **What is estimated:** the rooms inside the palaces, laid out by rule after the plan they share; how far the quarters of cane reached and how full they were; every house from before our time; the old course of the Moche; the lanes between the palaces, the canals, the roads before today's and the railways; and the bastions of the oval wall, which are drawn evenly spaced.
-- **Known flaws:** the fields of the valley are as wide in every age, though the canals reached farthest under Chimor. Gates, barracks, bullring and station have approximate places.
-- **Shared code:** `outlines` in `lima/modern.py` takes the name of the Overture source; Lima stays as it was. `ciudadela`, `huaca` and `caballitos` are new kinds of landmark.
-- **Speed** SPEED
-- **Size:** 8.5 MB on disk for all dates. Deriving takes about 100 seconds.
+- **What is estimated:** the rooms inside the palaces, laid out by rule after the plan they share; how far the quarters of cane reached and how full they were; every house from before our time; the old course of the Moche; the lanes between the palaces, the canals, the roads before today's and the railways; the bastions of the oval wall, which are drawn evenly spaced; and when the streets got asphalt, about 1930.
+- **Known flaws:** the fields of the valley are as wide in every age, though the canals reached farthest under Chimor. Gates, barracks, bullring and station have approximate places. Salaverry lies near the edge of the city's ground, which fades into the map there.
+- **Shared code:** `outlines` in `lima/modern.py` takes the name of the Overture source; Lima stays as it was. `ciudadela`, `huaca` and `caballitos` are new kinds of landmark, and `quincha` (cane and clay under flat roofs) is a new house style.
+- **Speed** on an M1 MacBook with 8 GB while the map turns over the city, in a large sharp window and while other cities were being built: 33 frames a second over Trujillo today (29 ms and 2.2 million triangles), and 26 to 27 over the palaces in 1460 (36 ms, 1.4 million). Havana, measured in the same minute, gave 40 to 43 (22 to 24 ms, 1.6 to 1.7 million), so the palaces of 1460 are slow for their number of triangles. Why is not known. It has not been measured on a real phone.
+- **Size:** 8.3 MB on disk for all dates. Deriving takes 100 to 140 seconds.
 
 ## Not decided here
 
