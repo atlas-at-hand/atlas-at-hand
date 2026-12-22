@@ -53,11 +53,11 @@ describe('ruins', () => {
         }
       }
     }
-    // These two tombs were pulled down to the ground in 2012.
-    expect(empty).toEqual(['timbuktu attouaty', 'timbuktu el-micky']);
-    // Mounds, tombs cut into the rock, fountains and gates of the Inca, a core of rubble, platforms of bare stone, a low bridge, steps for foundations, and the vaulted tanks of Carthage.
+    // Earth covered the two courts of Knossos, and the two tombs of Timbuktu were pulled down to the ground in 2012.
+    expect(empty.sort()).toEqual(['knossos palace-court', 'knossos west-court', 'timbuktu attouaty', 'timbuktu el-micky']);
+    // Mounds, tombs cut into the rock, fountains and gates of the Inca, a core of rubble, platforms of bare stone, a low bridge, steps for foundations, the vaulted tanks of Carthage, and the open courts, burial grounds and steps of Knossos.
     expect([...whole].sort()).toEqual([
-      'hypogeum', 'jerusalem ecce-homo', 'kaifeng zhou-bridge', 'minar', 'palmyrene', 'platform', 'rock', 'sheds', 'steps', 'wasi',
+      'hypogeum', 'jerusalem ecce-homo', 'kaifeng zhou-bridge', 'minar', 'minoan', 'palmyrene', 'platform', 'rock', 'sheds', 'steps', 'theatral', 'wasi',
     ]);
   }, 60_000);
 

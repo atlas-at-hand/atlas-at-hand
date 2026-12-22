@@ -491,6 +491,11 @@ CORINTH = City("corinth", 37.9130, 22.8980, first=-6499)
 # Tiryns, Midea and Lerna. The finer ground lies in the north, under Mycenae and the Heraion of Argos.
 MYCENAE = City("mycenae", 37.6500, 22.7600, first=-5999, fine=(300.0, 7200.0))
 
+# Between the palace on the hill of Kephala and Candia's walls, so that the palace and its town lie on the finer ground in the middle, and
+# Heraklion with its harbour, Poros-Katsambas and Amnisos on the coast, Mount Juktas (811 m), Archanes and Anemospilia on the rest. It all
+# lies east of 25.0 E, where the stored tile of heights begins. The story begins with the farmers of about 7000 BCE.
+KNOSSOS = City("knossos", 35.3100, 25.1550, first=-6999)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

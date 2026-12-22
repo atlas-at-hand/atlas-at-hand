@@ -515,6 +515,11 @@ export const CITIES = [
     id: 'mycenae', lat: 37.65, lon: 22.76, reach: 13_000,
     home: { lat: 37.7307, lon: 22.7566, height: 900, tilt: 60, heading: 70 },
   },
+  {
+    // From over the south of the palace, up the central court, with the town on the hill and Heraklion and the sea behind.
+    id: 'knossos', lat: 35.3100, lon: 25.1550, reach: 13_000,
+    home: { lat: 35.2965, lon: 25.1634, height: 700, tilt: 58, heading: 10 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

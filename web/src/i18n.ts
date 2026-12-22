@@ -331,6 +331,7 @@ const en = {
   'cityEnterText.quito': 'See Quito up close, from the Inca town in its valley under Pichincha to the colonial city of churches and today.',
   'cityEnterText.machu_picchu': 'See the Inca build Machu Picchu on its ridge, the forest take it, and its ruins cleared again, up close.',
   'cityEnterText.ur': 'See Ur up close, from a village of reeds and the royal graves to the ziggurat of the moon god, the desert mound and Nasiriyah today.',
+  'cityEnterText.knossos': 'See the palace of Knossos rise and burn, and Chandax become Candia and Heraklion, up close.',
   'cityEnterText.troy': 'See the nine cities of Troy rise one on another, its bay fill with silt, and the excavators open the hill, up close.',
   'cityEnterText.ephesus': 'See Ephesus move after its shore, from the temple of Artemis by the sea to the harbour city of Rome and the hill of Saint John, up close.',
   'cityEnterText.hattusa': 'See Hattusa, the Hittite capital, rise, burn and come out of the ground again, up close.',
