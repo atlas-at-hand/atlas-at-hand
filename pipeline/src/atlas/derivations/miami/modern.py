@@ -40,6 +40,8 @@ EARLIEST = ((75, 1965), (48, 1950), (22, 1920))
 CHURCH, HALL = ("RELIGIOUS",), ("WAREHOUSE", "MANUFACTURING", "INDUSTRIAL", "MINERAL", "HEAVY IND", "AUTOMOTIVE", "SHOPPING CENTER", "AIRPORT", "UTILITY", "SERVICE STATION")
 SINGLE = ("SINGLE FAMILY", "2 LIVING UNITS", "MOBILE HOME", "TOWNHOUSE")
 MOBILE = "MOBILE HOME PARK : MOBILE"
+# Private ground without a building on the roll.
+VACANT = ("VACANT LAND - COMMERCIAL", "VACANT RESIDENTIAL")
 
 
 # An outline of more square metres than the first is a block of several buildings, and one of more than the second and
@@ -64,9 +66,17 @@ def outlines(rows: list[Row], wet: shapely.Geometry) -> list[Outline]:
     return [o for part in spread(lambda i: _cleaned(rows[i * size:(i + 1) * size], wet), 96) for o in part]
 
 
+def _gone(row: Row) -> bool:
+    """Whether the outline is of a building that was taken down, such as the Mandarin Oriental in 2026: the roll calls its
+    ground vacant, and the county gives it no year, height or floors."""
+    return row.use.startswith(VACANT) and not (row.year or row.height or row.floors)
+
+
 def _cleaned(rows: list[Row], wet: shapely.Geometry) -> list[Outline]:
     out = []
     for row in rows:
+        if _gone(row):
+            continue
         for part, shape in enumerate(place.polygons(place.plane(row.shape))):
             middle = shape.centroid
             far = max(abs(middle.x), abs(middle.y))

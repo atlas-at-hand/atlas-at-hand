@@ -134,6 +134,16 @@ def test_large_undated_buildings_are_not_older_than_the_city():
     assert modern.years([big, small]).tolist() == [0, 1900]
 
 
+def test_a_building_that_was_taken_down_is_not_drawn():
+    def drawn(use, year=0, height=0, floors=0):
+        row = county.Row("m1", shapely.transform(shapely.box(0, 0, 40, 40), lambda p: np.column_stack(place.to_globe(*p.T))), year, height, floors, use, False)
+        return bool(modern._cleaned([row], shapely.Point(9_000, 9_000).buffer(1)))
+
+    vacant = "VACANT LAND - COMMERCIAL : VACANT LAND"
+    assert not drawn(vacant)
+    assert drawn(vacant, height=6.3) and drawn(vacant, year=1950) and drawn("HOTEL OR MOTEL : HOTEL")
+
+
 def test_a_block_with_a_tower_becomes_a_base_and_its_tower():
     row = county.Row("m1", shapely.box(0, 0, 1, 1), 2008, 170, 0, "", False)
     block = modern.Outline(row, "m1.0", shapely.box(0, 0, 80, 60), shapely.Point(40, 30))

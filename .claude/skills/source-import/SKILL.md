@@ -681,7 +681,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - The county's ArcGIS service gives the outlines (`BuildingFootprintUBIDFolio_gdb`) as GeoJSON, 2,000 to a page, ordered by OBJECTID, with heights in feet and the roll's year. Ask for `maxAllowableOffset`, because the outlines have three corners at each corner of a house. A page past the last building is empty, and an error comes as JSON with status 200, so `importers/miami_dade_buildings.py` refuses a page without `features`. One page in ten failed that way: take its entry out of the lock file and fetch again, which gets only what the lock lacks.
 - A parcel of condominiums has no year there. Its first year comes from the roll (`PaGISView_gdb`), which the service counts by `PARENT_FOLIO`. The roll also names owners, so never ask for all its fields.
-- The county publishes the data as is, without a licence. Florida's law gives a county no copyright in its public records (Microdecisions v. Skinner, 2004), and that is why the record calls them public domain.
+- The county publishes the data as is, without a licence. The record calls them public domain because of Florida's public records law (Microdecisions v. Skinner, 2004), but the ruling itself could not be read: its page answers 403 to automated requests. The record says what was read.
 - Years such as 9998 stand for unknown. A tower on the parcel of an old house carries the house's year.
 
 ### noaa-shorelines-miami
