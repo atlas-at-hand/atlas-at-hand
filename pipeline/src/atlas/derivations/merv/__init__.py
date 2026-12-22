@@ -13,6 +13,8 @@ from pathlib import Path
 
 import numpy as np
 import shapely
+from affine import Affine
+from rasterio.features import shapes
 from scipy import ndimage
 from scipy.spatial import cKDTree
 
@@ -86,14 +88,12 @@ def oasis(rows: np.ndarray, valley: shapely.Geometry, parks: shapely.Geometry, s
 
 def sown(fields: list[shapely.Geometry], ruins: shapely.Geometry, seed: int = 1895, share: float = 0.68) -> list[shapely.Geometry]:
     """The fields of today outside the ruins, less patches of salty and fallow ground laid out by chance. These and the ruins dry up in the years in which the oasis lies empty."""
-    step = 125.0
-    noise = np.random.default_rng(seed).normal(size=(int(2 * place.HALF / step),) * 2)
-    noise = ndimage.gaussian_filter(noise, 1.3)
-    x, y = ground.centres(place.HALF, len(noise))
-    bare = noise > np.quantile(noise, share)
-    half = step / 2
-    patches = shapely.union_all(shapely.box(x[bare] - half, y[bare] - half, x[bare] + half, y[bare] + half))
-    return [part for part in shapely.get_parts(shapely.union_all(fields).difference(shapely.union(ruins.buffer(30), patches.buffer(-20).buffer(20)))) if part.area > 2_000]
+    step = 25.0
+    noise = ndimage.gaussian_filter(np.random.default_rng(seed).normal(size=(int(2 * place.HALF / step),) * 2), 6.0)
+    kept = (noise < np.quantile(noise, share)).astype(np.uint8)
+    found = [shapely.geometry.shape(s) for s, value in shapes(kept, transform=Affine(step, 0, -place.HALF, 0, -step, place.HALF)) if value == 1]
+    soft = shapely.union_all([s.simplify(step) for s in found])
+    return [part for part in shapely.get_parts(shapely.union_all(fields).intersection(soft).difference(ruins.buffer(30))) if part.area > 2_000]
 
 
 def _merv(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
