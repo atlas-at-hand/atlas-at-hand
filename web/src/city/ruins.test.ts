@@ -7,9 +7,9 @@ import { SOLID_STRIDE, Solids } from './solids';
 
 type Recipe = { id: string; turn?: number; shape: Shape; phases: [from: number | string, to: number | string, look: Look, own?: Shape][] };
 
-const built = (shape: Shape, look: Look, { id = '', turn = 0, own = false } = {}) => {
+const built = (shape: Shape, look: Look, { turn = 0, own = false } = {}) => {
   const out = new Solids();
-  addLandmark(out, { id, at: [0, 0, 0], turn, outline: [[[[0, 0], [20, 0], [20, 12], [0, 12]]]], shape, phases: [{ from: 0, to: 1, look, ...(own ? { shape } : {}) }] });
+  addLandmark(out, { at: [0, 0, 0], turn, outline: [[[[0, 0], [20, 0], [20, 12], [0, 12]]]], shape, phases: [{ from: 0, to: 1, look, ...(own ? { shape } : {}) }] });
   return out;
 };
 const same = (a: Solids, b: Solids) => Buffer.compare(a.gathered, b.gathered) === 0;
@@ -45,18 +45,18 @@ describe('ruins', () => {
           const shape = placed(own ?? usual);
           // The pipeline makes this fort's trace from its outline.
           if (shape.kind === 'bastions') continue;
-          const left = built(shape, look, { id, turn, own: own !== undefined });
+          const left = built(shape, look, { turn, own: own !== undefined });
           if (!left.count) empty.push(`${city} ${id}`);
-          if (same(left, built(shape, 'whole', { id, turn }))) whole.add(['arch', 'block', 'column'].includes(shape.kind) ? `${city} ${id}` : shape.kind);
+          if (same(left, built(shape, 'whole', { turn }))) whole.add(['arch', 'block', 'column'].includes(shape.kind) ? `${city} ${id}` : shape.kind);
         }
       }
     }
     // These two tombs were pulled down to the ground in 2012.
     expect(empty).toEqual(['timbuktu attouaty', 'timbuktu el-micky']);
-    // Mounds, tombs cut into the rock, fountains and gates of the Inca, a core of rubble, ramparts, the vaulted tanks of Carthage, and what a recipe gives as the ruin itself.
+    // Mounds, tombs cut into the rock, fountains and gates of the Inca, a core of rubble, ramparts, platforms of bare stone, a low bridge, the vaulted tanks of Carthage, and what a recipe gives as the ruin itself.
     expect([...whole].sort()).toEqual([
-      'ayutthaya wat-lokaya-buddha', 'ayutthaya wat-yai-chai-mongkhon-buddha', 'damascus barzah', 'damascus east-propylaeum', 'damascus jobar-synagogue', 'damascus west-propylaeum', 'delhi ridge-pillar',
-      'hypogeum', 'jerusalem ecce-homo', 'jerusalem hurva', 'minar', 'monoliths', 'palmyrene', 'rock', 'sheds', 'stepped', 'wasi',
+      'damascus barzah', 'damascus east-propylaeum', 'damascus jobar-synagogue', 'damascus west-propylaeum', 'delhi ridge-pillar',
+      'hypogeum', 'jerusalem ecce-homo', 'jerusalem hurva', 'kaifeng zhou-bridge', 'minar', 'monoliths', 'palmyrene', 'platform', 'rock', 'sheds', 'stepped', 'wasi',
     ]);
   }, 60_000);
 

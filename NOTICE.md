@@ -665,6 +665,15 @@ CC BY 4.0), changed, and the heights of the ground from the same Copernicus
 WorldDEM-30 as at Constantinople, with the same terms. The texts, landmarks and
 outlines in `content/mandalay/` are the atlas's own.
 
+The houses, monuments, streets, waters and trees of Bagan (`bagan/` in a
+release) are derived from OpenStreetMap and from Overture Maps, whose outlines
+there are from OpenStreetMap and Microsoft ML Buildings, all under the Open
+Database License, and so are these. The years and heights of many houses built
+after 1975 come from GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission,
+Joint Research Centre, CC BY 4.0), changed, and the heights of the ground from
+the same Copernicus WorldDEM-30 as at Constantinople, with the same terms. The
+texts, landmarks and outlines in `content/bagan/` are the atlas's own.
+
 The houses, streets, waters, walls and trees of Babylon and Hillah (`babylon/`
 in a release) are derived from OpenStreetMap and from the buildings of the
 Overture Maps Foundation, which joins data of OpenStreetMap and Microsoft. Both
@@ -690,6 +699,18 @@ come from GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint
 Research Centre, CC BY 4.0), changed, and the heights of the ground from the
 same Copernicus WorldDEM-30 as at Constantinople, with the same terms. The
 texts, landmarks, shores and outlines in `content/troy/` are the atlas's own.
+
+The houses, streets, streams, fields and trees of Ephesus (`ephesus/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap and Microsoft. Overture
+offers them under the Open Database License, and so are these. The city walls
+and many monuments follow the plan "Ephesos overall plan.svg" by Marsyas on
+Wikimedia Commons (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/),
+changed. The years of many of today's houses come from GHS-BUILT-S R2023A
+(European Commission, Joint Research Centre, CC BY 4.0), changed, and the
+heights of the ground from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms. The texts, landmarks, shores and
+outlines in `content/ephesus/` are the atlas's own.
 
 The houses, streets, waters, fields and trees of Havana (`havana/` in a release)
 are derived from OpenStreetMap, under the Open Database License, and so are
@@ -752,6 +773,17 @@ houses come from GHS-BUILT-S R2023A (European Commission, Joint Research Centre,
 CC BY 4.0), changed, and the heights of the ground from the same Copernicus
 WorldDEM-30 as at Constantinople, with the same terms. The texts, landmarks and
 outlines in `content/tikal/` are the atlas's own.
+
+The ruins' places, streets, rivers and forest of Palenque (`palenque/` in a
+release) are derived from OpenStreetMap, and its houses of today from Overture
+Maps (with data from OpenStreetMap, Google Open Buildings, CC BY 4.0, and
+Microsoft ML Buildings), and are offered under the Open Database License as well.
+The years and heights of today's houses come from GHS-BUILT-S and GHS-BUILT-H
+R2023A (European Commission, Joint Research Centre, CC BY 4.0), changed, and the
+heights of the ground from the same Copernicus WorldDEM-30 as at Constantinople,
+with the same terms. The texts, landmarks and outlines in `content/palenque/` are
+the atlas's own. The counts of buildings in each part of the city are those that
+Edwin Barnhart published in 2001; his map was not copied.
 
 The houses, streets, ruins, shores and trees of Pompeii and the towns under
 Vesuvius (`pompeii/` in a release) are derived from OpenStreetMap, under the Open
@@ -823,6 +855,28 @@ Commission, Joint Research Centre, CC BY 4.0), changed, and the heights of the
 ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
 terms. The texts, landmarks and outlines in `content/thebes/` are the atlas's
 own.
+
+The ruins' places, paths and waters of Chichen Itza (`chichen_itza/` in a release)
+are derived from OpenStreetMap, and its houses of today from Overture Maps (with
+data from OpenStreetMap, Google Open Buildings, CC BY 4.0, and Microsoft ML
+Buildings), and are offered under the Open Database License as well. The years of
+today's houses come from GHS-BUILT-S R2023A (European Commission, Joint Research
+Centre, CC BY 4.0), changed, and the heights of the ground from the same
+Copernicus WorldDEM-30 as at Constantinople, with the same terms. The texts,
+landmarks and outlines in `content/chichen_itza/` are the atlas's own.
+
+The houses, streets, waters, walls and trees of Samarra (`samarra/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap and Microsoft. Both are under
+the Open Database License, and so are these. Places, sizes and dates of the ruins
+follow A. Northedge and D. Kennet, *Archaeological Atlas of Samarra* (British
+Institute for the Study of Iraq, 2015), which is cited for these facts; none of
+its plans, maps or texts is copied. The heights of the ground come from the same
+Copernicus WorldDEM-30 as at Constantinople, with the same terms, changed, and
+the years and heights of houses built after 1975 from GHS-BUILT-S and
+GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed. The texts, landmarks and outlines in `content/samarra/` are the atlas's
+own, under CC BY-SA 4.0.
 
 The houses, streets, canals and trees of Herat (`herat/` in a release) are
 derived from OpenStreetMap, under the Open Database License, and so are these.
@@ -1103,3 +1157,16 @@ Commission, Joint Research Centre, CC BY 4.0), changed. The levels of the sea
 before today are fitted to the shore displacement model of the Geological Survey
 of Sweden (SGU, CC0) and to the land uplift that SMHI gives for Holmsund. The
 texts, landmarks and outlines in `content/umea/` are the atlas's own.
+
+The houses, streets, waters, walls and trees of Nineveh and Mosul (`nineveh/` in
+a release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap and Microsoft. Both are under
+the Open Database License, and so are these. The gates of Nineveh, its royal
+road and the old bed of the Tigris follow plans on Wikimedia Commons by Fredarch
+and Zunkir (both CC BY-SA 3.0), changed, and the wall of Mosul was compared with
+Carsten Niebuhr's plan of 1766 (public domain). The walls of Nineveh and the
+heights of the ground come from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms, changed, and the years and heights of houses
+built after 1975 from GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission,
+Joint Research Centre, CC BY 4.0), changed. The texts, landmarks and outlines in
+`content/nineveh/` are the atlas's own, under CC BY-SA 4.0.

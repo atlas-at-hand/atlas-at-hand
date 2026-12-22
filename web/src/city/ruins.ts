@@ -48,14 +48,12 @@ const BREAKS: Partial<Record<Look, ReadonlySet<Shape['kind']>>> = {
   ]),
   floor: new Set(['amphitheatre', 'baths', 'block', 'church', 'monument', 'stoa', 'temple']),
 };
-/** Two Buddhas whose halls burned. They lie in the open, and no wall of theirs could break. */
-const BUDDHAS: ReadonlySet<string> = new Set(['wat-lokaya-buddha', 'wat-yai-chai-mongkhon-buddha']);
 
 /** Whether a phase is drawn as what is left of its shape. */
-export function breaks({ id, shape: usual }: { id?: string; shape: Shape }, { look, shape: own }: Pick<Phase, 'look' | 'shape'>): boolean {
+export function breaks({ shape: usual }: { shape: Shape }, { look, shape: own }: Pick<Phase, 'look' | 'shape'>): boolean {
   // Given for the ruin alone, an arch, a column or a low block is itself what was left.
   if (own && (own.kind === 'arch' || own.kind === 'column' || (own.kind === 'block' && own.height <= 8))) return false;
-  return (BREAKS[look]?.has((own ?? usual).kind) ?? false) && !(id !== undefined && BUDDHAS.has(id));
+  return BREAKS[look]?.has((own ?? usual).kind) ?? false;
 }
 
 /** What lies this low, in metres, is still there: floors, steps and the feet of walls. */

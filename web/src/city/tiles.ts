@@ -222,6 +222,14 @@ const STYLES: Style[] = [
   // quincha (the rooms of Chan Chan and of the Moche: cane and clay on a foot of cobbles, without windows, under flat roofs of
   // mats and mud)
   style(MATERIAL.plain, 0, 0, some('#bfa27a', '#b39670', '#c9ae88', '#a98d68', '#c2a884', '#d2bc98'), { flats: some('#c4aa80', '#b89d74', '#cdb58e', '#ab9169', '#bfa67f') }),
+  // pagan (the lesser monuments of Bagan as they stand: warm red brick that lost its stucco, with a trace of it here and there), pagan_white
+  // (the same under their stucco and whitewash)
+  style(MATERIAL.plain, 0, 0, some('#ae6c4e', '#a4654a', '#b87657', '#9b5f47', '#b47254', '#c08a6b', '#a96a4c', '#c9a78c'), {
+    tiled: 100, roof: MATERIAL.plain, roofs: some('#a96a4d', '#b27354', '#9e6148', '#ba7d5e', '#a4664a'), flats: some('#a8714f', '#b07a58', '#9d6a4c'),
+  }),
+  style(MATERIAL.plain, 0, 0, some('#ece6d8', '#e5dece', '#f0ebdf', '#ddd4c1', '#e9e1d0'), {
+    tiled: 100, roof: MATERIAL.plain, roofs: some('#ebe5d7', '#e2dac9', '#efe9dc', '#dcd2be'), flats: some('#e2dac8', '#d8cfbb'),
+  }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, of a tree, and of a house drawn as a block. */

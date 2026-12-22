@@ -442,6 +442,38 @@ THEBES = City("thebes", 25.7180, 32.6290, first=-2599, base=75.0)
 # fishers of Huanchaco.
 CHAN_CHAN = City("chan_chan", -8.1220, -79.0600, first=-1499)
 
+# Between El Castillo and Old Chichen, so that every group of the ruins with its sacbes and cenotes lies on the finer ground in the middle, with
+# Pisté beside it and the cave of Balankanche and the villages of the plain on the rest. Its story begins with the first farmers of the plain.
+# The land lies some 25 m up.
+CHICHEN_ITZA = City("chichen_itza", 20.6800, -88.5690, first=-499)
+
+# A kilometre south of the great theatre, so that the Greek and Roman city, the harbour, the Artemision and the hill of Ayasuluk with Selçuk
+# lie on the finer ground in the middle, and the delta of the Cayster and the beach of Pamucak in the west, Kuşadası in the south-west,
+# Şirince in the east, the aqueduct bridges and the mausoleum of Belevi in the north-east on the rest. The plain lies 0 to 10 m above the
+# sea and the hills around it rise to some 600 m. The story begins with the village of Çukuriçi Höyük.
+EPHESUS = City("ephesus", 37.9340, 27.3380, first=-6699)
+
+# East of the ruins, so that the whole Maya town on its shelf at the foot of the mountains lies on the finer ground in the middle, and
+# Santo Domingo de Palenque, the airport and the station of the Tren Maya, the plain towards the Usumacinta and the first ranges of the Sierra
+# on the rest. The plain lies about 40 m up, the plazas some 145 m, and the ridges behind them rise beyond 700 m.
+PALENQUE = City("palenque", 17.4890, -92.0350, first=-225, base=180.0)
+
+# North of the caliphs' palace, so that the Great Mosque with its spiral minaret, the shrine and today's town 6 to 7 km to the south and the
+# mosque of Abu Dulaf 11 km to the north both lie on its ground, with the palace of al-'Ashiq across the Tigris and the racecourses in the
+# east. The palace city of al-Ja'fari in the north and Balkuwara and the octagon of al-Qadisiyya in the south lie beyond it, since the ruins
+# are 40 km long. The river runs about 60 m up and the plain lies 65 to 80 m up.
+SAMARRA = City("samarra", 34.2640, 43.8550, first=-5499, base=65.0)
+
+# South-east of the walls of Old Bagan, so that the walled city, Myinkaba, New Bagan, Pwasaw and Minnanthu lie on the finer ground or just
+# beside it, and Nyaung-U, the Shwezigon and the caves of the Kyaukgu in the north-east, the hills of Tuyin and Tantkyi, Thiripyitsaya and
+# the river's sandbanks on the rest. The river lies 50 m up, the plain 70 to 110 m and the hills up to 410 m.
+BAGAN = City("bagan", 21.1650, 94.8700, first=650, base=60.0)
+
+# Between Kuyunjik and the old city of Mosul, on the flats of the Tigris, so that the whole wall of Nineveh and most of the old city lie on the
+# finer ground in the middle, and Tell Arpachiyah 6 km to the east, the university, the airport and all of today's Mosul on the rest. Its
+# story begins with the first village on Kuyunjik about 6000 BCE. The river runs about 215 m up, and the hills around rise to some 400 m.
+NINEVEH = City("nineveh", 36.3550, 43.1500, first=-5999, low=100.0, base=230.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

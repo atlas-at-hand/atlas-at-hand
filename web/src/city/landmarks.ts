@@ -13,6 +13,7 @@ import { apadana, crag, cruciform, kaba, relief, takht, tentcity } from './perse
 import { domus } from './pompeii';
 import { palmyrene } from './palmyra';
 import { bowstring, urns } from './hue';
+import { gu, zedi } from './bagan';
 import { chinthe, kaunghmu, meru, pahto, pyatthat, stelae, teak, turrets } from './mandalay';
 import { horse, megaron, ramp, trench } from './troy';
 import { colonnades, nabtemple, rockcut } from './petra';
@@ -60,8 +61,13 @@ import { cantilever } from './neworleans';
 import { barn, kata, klockstapel, longhouse } from './umea';
 import { degah, shikhara, stupa } from './kathmandu';
 import { sahel } from './timbuktu';
+import { amma, malwiya, samarran, sulaybiyya, viewmound } from './samarra';
 import { estelas, peten, platform, twins, vaulted } from './tikal';
+import { caracol, dais, guerreros, hypostyle, kukulkan, pelota, puuc } from './chichen';
+import { aedicula, crossdomes, necropolis } from './ephesus';
+import { assyrian, hadba, mawsili } from './nineveh';
 import { hittite } from './hattusa';
+import { basamento, casa, conduit, corbel, mansard, torre } from './palenque';
 import { harappan, khuhi, thul } from './mohenjo';
 import { octagon, portico, sheds, shrine } from './portico';
 import { breaks, ragged, Remains } from './ruins';
@@ -85,6 +91,8 @@ const WALLS: Record<string, Surface> = {
   plaster: { material: MATERIAL.plain, colour: [214, 200, 170] }, mound: { material: MATERIAL.grass, colour: [104, 116, 70] },
   // The laterite of Angkor's walls, weathered dark red-brown and grey with lichen.
   laterite: { material: MATERIAL.blocks, colour: [112, 98, 88] },
+  // The rammed earth and worn banks of Samarra, and its pale yellow brick.
+  dust: { material: MATERIAL.plain, colour: [188, 164, 124] }, yellowbrick: { material: MATERIAL.blocks, colour: [190, 156, 110] },
 };
 /** The trodden earth on top of a causeway. */
 const TRODDEN: Surface = { material: MATERIAL.plain, colour: [176, 158, 128] };
@@ -93,7 +101,7 @@ const TRODDEN: Surface = { material: MATERIAL.plain, colour: [176, 158, 128] };
 const UNTURNED = new Set<Shape['kind']>(['fort', 'bazaar', 'bastions', 'ark', 'arg', 'manar', 'turrets', 'teak', 'takht', 'crag', 'sphinxes']);
 
 /** Add everything a landmark was, each phase with its years. */
-export function addLandmark(out: Solids, landmark: Pick<Landmark, 'at' | 'turn' | 'shape' | 'phases' | 'outline'> & { id?: string }): void {
+export function addLandmark(out: Solids, landmark: Pick<Landmark, 'at' | 'turn' | 'shape' | 'phases' | 'outline'>): void {
   for (const phase of landmark.phases) {
     out.shown(phase.from, phase.to);
     const shape = phase.shape ?? landmark.shape;
@@ -385,6 +393,32 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'ciudadela': return ciudadela(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'huaca': return huaca(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'caballitos': return caballitos(out, shape, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'kukulkan': return kukulkan(out, shape, look);
+    case 'guerreros': return guerreros(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'hypostyle': return hypostyle(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'pelota': return pelota(out, shape, look);
+    case 'dais': return dais(out, shape, look);
+    case 'caracol': return caracol(out, shape, look);
+    case 'puuc': return puuc(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'aedicula': return aedicula(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'necropolis': return necropolis(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'crossdomes': return crossdomes(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'mansard': return mansard(out, shape, look);
+    case 'casa': return casa(out, shape, look);
+    case 'basamento': return basamento(out, shape, look);
+    case 'torre': return torre(out, shape, look);
+    case 'conduit': return conduit(out, shape, look);
+    case 'corbel': return corbel(out, shape, look);
+    case 'malwiya': return malwiya(out, shape);
+    case 'samarran': return samarran(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'amma': return amma(out, shape);
+    case 'sulaybiyya': return sulaybiyya(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'viewmound': return viewmound(out, shape, look);
+    case 'gu': return gu(out, shape, look);
+    case 'zedi': return zedi(out, shape, look);
+    case 'assyrian': return assyrian(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'hadba': return hadba(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'mawsili': return mawsili(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
