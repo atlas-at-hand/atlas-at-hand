@@ -4,6 +4,7 @@
 import earcut from 'earcut';
 import { windmill } from './amsterdam';
 import { campanile } from './venice';
+import { battistero, comune, fiore, giotto, ottagono, PIETRAFORTE, shopbridge, toscana } from './florence';
 import { khmer } from './angkor';
 import { niche, tianshu } from './luoyang';
 import { chedi, pom, prang, prasat, swing, ubosot, wings } from './bangkok';
@@ -269,6 +270,13 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'hittite': return hittite(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'setback': return setback(out, shape);
     case 'liberty': return liberty(out, shape);
+    case 'fiore': return fiore(out, shape);
+    case 'battistero': return battistero(out, shape);
+    case 'comune': return comune(out, shape);
+    case 'shopbridge': return shopbridge(out, shape);
+    case 'giotto': return giotto(out, shape);
+    case 'ottagono': return ottagono(out, shape);
+    case 'toscana': return toscana(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
@@ -890,7 +898,7 @@ function outline(out: Solids, shape: Of<'outline'>, look: Look, { at, outline: r
   const face = {
     brick: patterned(S.brick, MATERIAL.windows, 4, 5), plaster: patterned(S.plaster, MATERIAL.windows, 4.2, shape.storey ?? 5.5), travertine: patterned(S.travertine, MATERIAL.windows, 4.5, shape.storey ?? 6),
     marble: patterned(MARBLE, MATERIAL.windows, 5, 7), glass: patterned(S.glass, MATERIAL.glass, 3, 3.6), concrete: patterned(S.concrete, MATERIAL.flats, 4, 3.4),
-    tezontle: patterned(TEZONTLE, MATERIAL.windows, 4.2, shape.storey ?? 5.5), ruin: S.brick, lead: S.lead,
+    tezontle: patterned(TEZONTLE, MATERIAL.windows, 4.2, shape.storey ?? 5.5), pietraforte: patterned(PIETRAFORTE, MATERIAL.windows, 4.6, shape.storey ?? 6.5), ruin: S.brick, lead: S.lead,
   }[look === 'ruin' ? 'ruin' : shape.wall ?? 'plaster'];
   const height = look === 'ruin' ? shape.height * 0.4 : shape.height;
   const pitched = typeof shape.roof === 'object' ? shape.roof : undefined;

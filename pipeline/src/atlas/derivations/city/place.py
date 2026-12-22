@@ -334,6 +334,12 @@ HILLEROD = City("hillerod", 55.9320, 12.3060, first=1000, base=40.0)
 # inland, in 1000 BCE. The ground lies near the sea's level by the river and rises to about 100 m in the hills.
 UMEA = City("umea", 63.8080, 20.2600, first=-999, base=10.0)
 
+# In the Piazza della Signoria, so that the Roman town, the walls of Arnolfo, the Oltrarno, Boboli, San Miniato and the Viali lie
+# on the finer ground in the middle, and Fiesole on its hill 5 km to the north-east, the villas of Castello, the Certosa
+# at Galluzzo, the airport at Peretola and the plain to Sesto and Scandicci on the rest. The Arno runs about 45 m up and
+# the hills around rise to 700 m.
+FLORENCE = City("florence", 43.7700, 11.2540, base=50.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

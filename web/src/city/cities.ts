@@ -362,6 +362,11 @@ export const CITIES = [
     id: 'umea', lat: 63.808, lon: 20.26, reach: 13_000,
     home: { lat: 63.8150, lon: 20.2450, height: 3_200, tilt: 58, heading: 40 },
   },
+  {
+    // From over the hill of San Miniato, with the bridges in front and the cathedral behind them.
+    id: 'florence', lat: 43.77, lon: 11.254, reach: 13_000,
+    home: { lat: 43.7705, lon: 11.2555, height: 3_000, tilt: 60, heading: 335 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

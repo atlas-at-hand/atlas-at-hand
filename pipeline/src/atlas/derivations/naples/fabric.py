@@ -79,8 +79,9 @@ def _lost(quarter: Quarter, shape: shapely.Polygon, start: int, end: int, rng: n
     return roofed(building, 0.4) if rng.random() < 0.3 else building
 
 
-def villages(entries: list[dict], centres: np.ndarray, closed: BaseGeometry, seed: int = 1100) -> list[Building]:
-    """The casali around the city until it swallowed them. `centres` are places of today's oldest houses there.
+def villages(entries: list[dict], centres: np.ndarray, closed: BaseGeometry, seed: int = 1100, house=None) -> list[Building]:
+    """The casali around the city until it swallowed them. `centres` are places of today's oldest houses there, and `house`
+    makes a house of another city's villages.
 
     A village is denser along its street and looser at its edge, which is uneven, and each has a size of its own.
     """
@@ -100,17 +101,17 @@ def villages(entries: list[dict], centres: np.ndarray, closed: BaseGeometry, see
         middle, whole = (_patch(x, y, r * part, rng) for part in (0.55, 1.1))
         for part, shape in ((1.0, middle), (0.45, whole.difference(middle))):
             found.append(Quarter(entry["name"], shape, years, shares * part, 380))
-    return laid_out(found, closed, [], _village, turns=(), rng=rng, lot=380, lasts=(100, 240))
+    return laid_out(found, closed, [], house or _village, turns=(), rng=rng, lot=380, lasts=(100, 240))
 
 
 def _village(quarter: Quarter, shape: shapely.Polygon, start: int, end: int, rng: np.random.Generator) -> Building:
     kind = "house" if start < BYZANTINE else "byzantine" if start < NORMAN else "medieval" if start < 1600 else "palazzo" if start < 1880 else "umbertine"
     height = rng.uniform(3, 6) if kind in ("house", "byzantine", "medieval") else rng.uniform(6, 11)
-    building = Building(_part(shape, rng), kind, height, start, end, seed=int(rng.integers(1, 32000)))
+    building = Building(part(shape, rng), kind, height, start, end, seed=int(rng.integers(1, 32000)))
     return roofed(building, 0.4) if rng.random() < 0.6 else building
 
 
-def _part(shape: shapely.Polygon, rng: np.random.Generator) -> shapely.Polygon:
+def part(shape: shapely.Polygon, rng: np.random.Generator) -> shapely.Polygon:
     """The house on a lot, with its yard beside it."""
     pieces = list(halves(shape, shape.area * 0.6, 0.0, rng))
     return shapely.geometry.polygon.orient(max(pieces, key=lambda p: p.area)) if pieces else shape

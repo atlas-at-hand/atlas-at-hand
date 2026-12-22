@@ -194,6 +194,9 @@ const STYLES: Style[] = [
   style(MATERIAL.timber, 1.8, 2.8, LIMEWASH, { gable: true, tiled: 95, roofs: [...RED_TILES, colour('#3d3a38')], flats: IRON }),
   style(MATERIAL.windows, 3, 3.1, some('#a4523e', '#9c4a37', '#b0614a', '#8f4434', '#b86e54', '#d6bd86', '#cdb07c', '#ede8dd'),
     { gable: true, tiled: 92, roofs: [...RED_TILES, colour('#5e6166')], flats: LEADS }),
+  // tuscan (the houses and palaces of Florence: plaster in cream, straw and ochre, a few fronts of brown stone, under red-brown tiles)
+  style(MATERIAL.windows, 3.3, 3.9, some('#e4d3ac', '#dcc48f', '#e9dcc0', '#d6b67e', '#d9c9a8', '#cda56c', '#b39a72', '#e6cf9f', '#a88f68'),
+    { tiled: 97, roofs: some('#a9694c', '#9f6148', '#b37455', '#965a44', '#ae7a5c', '#a4705a') }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, of a tree, and of a house drawn as a block. */

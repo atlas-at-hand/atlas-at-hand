@@ -1,4 +1,4 @@
-"""The bare ground of Rome, Venice and Naples and around them, every 10 metres (TINITALY 1.1, Tarquini et al. 2023)."""
+"""The bare ground of Rome, Venice, Naples and Florence and around them, every 10 metres (TINITALY 1.1, Tarquini et al. 2023)."""
 
 from __future__ import annotations
 
@@ -11,7 +11,8 @@ SOURCE_ID = "tinitaly-1.1"
 ROME = ("w46575", "w46580", "w46075", "w46080")
 VENICE = ("w50070", "w50075", "w50570", "w50575")
 NAPLES = ("w45090", "w45095")
-TILES = ROME + VENICE + NAPLES
+FLORENCE = ("w48065", "w48565")
+TILES = ROME + VENICE + NAPLES + FLORENCE
 DOWNLOADS = [Download(f"{t}_s10.zip", f"https://tinitaly.pi.ingv.it/data_1.1/{t}_s10/{t}_s10.zip", None) for t in TILES]
 CRS = "EPSG:32632"
 NODATA = -9999.0

@@ -546,9 +546,36 @@ export type Shape =
   | { kind: 'longhouse'; width: number; depth: number; height: number }
   | { kind: 'barn'; width: number; depth: number; height: number; count?: number; paint?: 'red' | 'grey' }
   | { kind: 'klockstapel'; width: number; depth: number; height: number }
+  /**
+   * Florence (florence.ts). Santa Maria del Fiore with its front to the west: `width` over its apses, `depth` long, the nave's
+   * roof at `height`, the top of the `drum`, the dome `across` and the cross at `top`. `built` is how far it had come, and
+   * `front` clads its front in marble.
+   */
+  | { kind: 'fiore'; width: number; depth: number; height: number; drum: number; top: number; across: number; built?: 'nave' | 'drum' | 'dome' | 'whole'; front?: boolean }
+  /** The baptistery: an octagon `width` across in marble, or of `bare` stone, under a pyramid. */
+  | { kind: 'battistero'; width: number; depth: number; height: number; bare?: boolean }
+  /** A palace of the commune with merlons, a `gallery` that stands out at its top, and a tower at metres right and ahead of its middle, whose belfry ends at `top`. `court` is the dark of its yard: x, y, width and depth. */
+  | {
+      kind: 'comune'; width: number; depth: number; height: number; gallery?: boolean; plain?: boolean; court?: [x: number, y: number, width: number, depth: number];
+      tower?: { at: [x: number, y: number]; side: number; height: number; top?: number };
+    }
+  /** A bridge of three flat arches, `depth` long and its `deck` above the water, with shops on both sides up to `height` and a covered `corridor` over those on its left. */
+  | { kind: 'shopbridge'; width: number; depth: number; height: number; deck: number; corridor?: boolean }
+  /** Giotto's bell tower of marble, with a flat top. */
+  | { kind: 'giotto'; side: number; height: number }
+  /** An eight-sided chapel `width` across, its walls up to `height`, under a pointed dome of tiles with a lantern up to `top`. `foot` is where it begins, over a church. */
+  | { kind: 'ottagono'; width: number; depth: number; height: number; top: number; foot?: number; stone?: 'plaster' | 'stone' | 'marble' }
+  /**
+   * A church of Florence: a nave between aisles, or without them where it is `open`, with its roof at `height`, a `transept` that wide, a front
+   * of marble, stone or plaster or left rough, a bell tower at metres right and ahead of its middle, and an eight-sided dome over the nave.
+   */
+  | {
+      kind: 'toscana'; width: number; depth: number; height: number; transept?: number; open?: boolean; front?: 'marble' | 'gothic' | 'rough' | 'plaster' | 'stone';
+      tower?: { x: number; y: number; side: number; height: number; top?: number }; dome?: { along: number; diameter: number; drum: number; top: number };
+    }
   | {
       kind: 'outline'; height: number; storey?: number;
-      wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle';
+      wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte';
       roof?: 'tiles' | 'flat' | 'lead' | 'paving' | 'grass' | Pitched;
       /** Small domes all over the roof, this many metres apart. */
       vaults?: number;

@@ -1,0 +1,519 @@
+# The landmarks of Florence, with the recipe each one is drawn from (web/src/city/landmarks.ts and florence.ts know the
+# shapes). The keys are explained at the top of content/rome/landmarks.yaml. New here, in florence.ts: fiore is the
+# cathedral, battistero the baptistery, giotto the bell tower, comune a palace of the commune with merlons and a tower,
+# toscana a church with the front that it had or never got, ottagono an eight-sided chapel under a pointed dome of tiles,
+# and shopbridge the Ponte Vecchio. Most fronts stayed bare stone for centuries, and several still are.
+
+# Roman Florentia
+- {id: capitolium, name: Capitolium, at: [43.77150, 11.25330], turn: 90, rank: 2, evidence: excavated,
+   shape: {kind: temple, width: 24, depth: 34, podium: 3.5, column: 11, front: 6},
+   phases: [[20 BCE, 500, whole], [500, 900, ruin]], built: "late 1st century BCE, made larger under Hadrian",
+   text: "The main temple of the colony, on the west side of the forum. Its remains came to light when the Old Market was cleared from 1885.", wiki: Florentia_(Roman_city)}
+- {id: theatre, name: Theatre of Florentia, at: [43.76945, 11.25690], turn: 95, rank: 2, evidence: excavated,
+   shape: {kind: cavea, diameter: 100, height: 18, orchestra: 24, angle: 180, stage: [56, 8, 14], arches: true},
+   phases: [[50, 540, whole], [540, 1100, ruin]], built: "1st century",
+   text: "The theatre of the colony lay on the slope below the Piazza della Signoria. Its walls stand in the cellars of the Palazzo Vecchio and the Palazzo Gondi.", wiki: Florentia_(Roman_city)}
+- {id: amphitheatre, name: Amphitheatre of Florentia, osm: w272379110, turn: 32, rank: 2, evidence: excavated,
+   shape: {kind: amphitheatre, length: 113, width: 90, height: 20, arena: [64, 40], storeys: 2},
+   phases: [[125, 540, whole], [540, 1080, ruin]], built: "about 124 to 130",
+   text: "It stood outside the walls and held about 20,000 people. Medieval houses were built into its vaults, and the Via Torta and the Piazza Peruzzi still bend along its oval.", wiki: Florentia_(Roman_city)}
+- {id: baths-signoria, name: Baths by the theatre, at: [43.76985, 11.25590], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: baths, width: 42, depth: 34, height: 11}, phases: [[125, 480, whole]], built: "2nd century",
+   text: "Baths of the Roman town, found in digs under the Piazza della Signoria.", wiki: Piazza_della_Signoria}
+- {id: baths-capitoline, name: Baths of the Campidoglio, at: [43.77062, 11.25330], turn: 0, rank: 3, evidence: excavated,
+   shape: {kind: baths, width: 46, depth: 34, height: 11}, phases: [[60, 480, whole]], built: "1st century",
+   text: "The baths south of the Capitolium. The Via delle Terme, the street of the baths, keeps their memory.", wiki: Florentia_(Roman_city)}
+- {id: isis, name: Temple of Isis, at: [43.77010, 11.25930], turn: 270, rank: 3, evidence: excavated,
+   shape: {kind: temple, width: 12, depth: 20, podium: 2, column: 7, front: 4}, phases: [[130, 400, whole]], built: "2nd century",
+   text: "A temple of the Egyptian goddess outside the east wall. Its traces were found by the Piazza San Firenze and again in 2008.", wiki: Florentia_(Roman_city)}
+- {id: theatre-fiesole, name: Roman theatre of Fiesole, osm: w166738740, turn: 20, rank: 2, evidence: standing,
+   shape: {kind: cavea, diameter: 66, height: 9, orchestra: 20, angle: 180, stage: [40, 6, 8]},
+   phases: [[20 BCE, 400, whole], [400, 1809, grass], [1873, now, ruin]], built: "late 1st century BCE",
+   text: "The theatre of Faesulae, cut into the slope with a view over the valley of the Mugnone. Digs brought its 19 rows of seats back in the 19th century, and plays are given in it each summer.", wiki: Fiesole}
+- {id: temple-fiesole, name: Temple of Fiesole, osm: w166738737, turn: 113, rank: 3, evidence: excavated,
+   shape: {kind: temple, width: 16, depth: 26, podium: 2, column: 6, front: 4},
+   phases: [[330 BCE, 80 BCE, whole], [60 BCE, 400, whole], [1910, now, floor]], built: "4th century BCE, rebuilt by the Romans in the 1st",
+   text: "An Etruscan temple with three rooms, burnt when Sulla took the town and built again by the Romans on the same spot.", wiki: "it:Area_archeologica_di_Fiesole"}
+- {id: baths-fiesole, name: Baths of Fiesole, osm: w166738741, turn: 200, rank: 3, evidence: standing,
+   shape: {kind: baths, width: 44, depth: 30, height: 9}, phases: [[10, 450, whole], [1892, now, ruin]], built: "1st century, repaired under Hadrian",
+   text: "The baths of Faesulae along the Etruscan wall. Three of their arches were set up again.", wiki: Fiesole}
+
+# The cathedral and its square
+- {id: santa-reparata, name: Santa Reparata, at: [43.77311, 11.25605], turn: 271, rank: 2, evidence: excavated,
+   shape: {kind: toscana, width: 26, depth: 59, height: 15, front: plaster, tower: {x: 16, y: -22, side: 6, height: 26}},
+   phases: [[450, 1375, whole]], built: "5th or 6th century, rebuilt several times",
+   text: "The old cathedral of Florence, named after a young martyr of Caesarea. The new cathedral rose around it, and its last walls came down in 1375. Its floor of mosaic lies under the nave.", wiki: "Santa_Reparata,_Florence"}
+- {id: duomo, name: Florence Cathedral, at: [43.77313, 11.25663], turn: 271, rank: 1, evidence: standing,
+   shape: {kind: fiore, width: 97, depth: 155, height: 45, drum: 56, top: 114.5, across: 45.5, front: true},
+   phases: [[1380, 1418, whole, {kind: fiore, width: 97, depth: 155, height: 45, drum: 56, top: 114.5, across: 45.5, built: nave}],
+     [1418, 1430, whole, {kind: fiore, width: 97, depth: 155, height: 45, drum: 56, top: 114.5, across: 45.5, built: drum}],
+     [1430, 1461, whole, {kind: fiore, width: 97, depth: 155, height: 45, drum: 56, top: 114.5, across: 45.5, built: dome}],
+     [1461, 1887, whole, {kind: fiore, width: 97, depth: 155, height: 45, drum: 56, top: 114.5, across: 45.5}], [1887, now, whole]],
+   built: "1296 to 1436, its lantern 1461, its front 1887",
+   text: "Santa Maria del Fiore, begun by Arnolfo di Cambio in 1296. Filippo Brunelleschi raised its dome from 1420 to 1436 without a frame of wood under it. It is still the largest dome of brick ever built.", wiki: Florence_Cathedral}
+- {id: baptistery, name: Baptistery of Saint John, osm: w166821303, turn: 90, rank: 1, evidence: standing,
+   shape: {kind: battistero, width: 30, depth: 30, height: 38},
+   phases: [[1059, 1150, whole, {kind: battistero, width: 30, depth: 30, height: 36, bare: true}], [1150, now, whole]],
+   built: "11th and 12th centuries, its lantern 1150",
+   text: "All Florentines were baptized here until the end of the 19th century, Dante among them. Its bronze doors are by Andrea Pisano and Lorenzo Ghiberti, whose eastern pair Michelangelo is said to have called the Gates of Paradise.", wiki: Florence_Baptistery}
+- {id: campanile, name: Giotto's Campanile, osm: w251650632, turn: 271, rank: 1, evidence: standing,
+   shape: {kind: giotto, side: 14.5, height: 84.7}, phases: [[1359, now, whole]], built: "1334 to 1359",
+   text: "Giotto began the bell tower in 1334 and saw only its lowest storey. Andrea Pisano and Francesco Talenti finished it, without the spire that Giotto had drawn.", wiki: Giotto's_Campanile}
+- {id: bigallo, name: Loggia del Bigallo, osm: w166821304, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, arcades: 6}, phases: [[1358, now, whole]], built: "1352 to 1358",
+   text: "Lost and abandoned children were shown under this small loggia so that their families might find them.", wiki: Loggia_del_Bigallo}
+- {id: opera-duomo, name: Museo dell'Opera del Duomo, osm: w456578419, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, roof: {kind: hipped, pitch: 18}}, phases: [[1450, now, whole]], built: "15th century, a museum since 1891",
+   text: "The yard where the stones of the cathedral were cut. Michelangelo carved his David here from 1501 to 1504. The original doors of the baptistery and the statues of the bell tower are in the museum.", wiki: "Museo_dell'Opera_del_Duomo_(Florence)"}
+- {id: archbishop, name: Archbishop's Palace, at: [43.77315, 11.25415], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 62, depth: 46, height: 18, courts: 1, wing: 13, colour: plaster},
+   phases: [[1100, 1895, whole], [1895, now, whole]], built: "Middle Ages, rebuilt from 1573, its front set back in 1895",
+   text: "The seat of the bishops, archbishops since 1419. Its front was moved back about 50 metres in 1895 to widen the square of the baptistery.", wiki: "it:Palazzo_Arcivescovile_(Firenze)"}
+
+# The Piazza della Signoria and the palaces of the commune
+- {id: palazzo-vecchio, name: Palazzo Vecchio, osm: w361442652, turn: 281, rank: 1, evidence: standing,
+   shape: {kind: comune, width: 51, depth: 28, height: 43, gallery: true, tower: {at: [-6, 9.5], side: 7.4, height: 68, top: 94}},
+   phases: [[1302, 1315, whole, {kind: comune, width: 51, depth: 28, height: 43, gallery: true, tower: {at: [-6, 9.5], side: 7.4, height: 52}}], [1315, now, whole]],
+   built: "1299 to 1315", earlier: [Palazzo dei Priori, 1540],
+   text: "The town hall, built by Arnolfo di Cambio on the ground of the banished Uberti, for the priors of the guilds. Its tower, 94 metres high, takes in an older one. Duke Cosimo I lived here from 1540, and it has been the city hall again since 1872.", wiki: Palazzo_Vecchio}
+- {id: palazzo-vecchio-east, name: New wings of the Palazzo Vecchio, osm: r1461712, turn: 101, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 27, wall: pietraforte, roof: {kind: hipped, pitch: 16}}, phases: [[1495, now, whole]], built: "from 1494",
+   text: "The Hall of the Five Hundred was built in 1494 for the great council of Savonarola's republic. The dukes made the wings behind it.", wiki: Palazzo_Vecchio}
+- {id: loggia-lanzi, name: Loggia dei Lanzi, osm: w43284457, turn: 11, rank: 2, evidence: standing,
+   shape: {kind: hall, width: 38, depth: 14, height: 21, face: arches}, phases: [[1382, now, whole]], built: "1376 to 1382",
+   text: "Three wide arches for the ceremonies of the republic. Statues such as Cellini's Perseus stand under them. It is named after the lances of Cosimo I's German guards.", wiki: Loggia_dei_Lanzi}
+- {id: uffizi, name: Uffizi, osm: w477279033, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 25, wall: plaster, storey: 7, roof: {kind: hipped, pitch: 17}}, phases: [[1581, now, whole]], built: "1560 to 1581",
+   text: "Giorgio Vasari built these long wings for the offices of Cosimo I's state. The Medici kept their art on the top floor. Anna Maria Luisa, the last of them, left it all to the city, and it opened to the public in 1769.", wiki: Uffizi}
+- {id: neptune, name: Fountain of Neptune, osm: w159395911, turn: 300, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 9}, phases: [[1574, now, whole]], built: "1560 to 1574",
+   text: "Bartolomeo Ammannati's white giant. Florentines call it il Biancone.", wiki: "Fountain_of_Neptune,_Florence"}
+- {id: mercanzia, name: Tribunale della Mercanzia, osm: w307129120, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 19, wall: pietraforte}, phases: [[1359, now, whole]], built: "1359",
+   text: "The court where merchants settled their quarrels.", wiki: Piazza_della_Signoria}
+- {id: generali, name: Palazzo delle Assicurazioni Generali, osm: w307129123, turn: 101, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 25, wall: pietraforte, roof: {kind: hipped, pitch: 17}}, phases: [[1871, now, whole]], built: "1871",
+   text: "An insurance company's house in the style of the Renaissance, on the place of an old loggia of the Pisans.", wiki: Piazza_della_Signoria}
+- {id: bargello, name: Bargello, osm: r1461750, turn: 277, rank: 1, evidence: standing,
+   shape: {kind: comune, width: 41, depth: 66, height: 27, court: [0, -4, 17, 20], tower: {at: [15.6, 27.8], side: 6.6, height: 48, top: 57}},
+   phases: [[1261, now, whole]], built: "from 1255", earlier: [Palazzo del Podestà, 1574],
+   text: "The oldest public building of Florence, for the captain of the people and then for the podestà, the city's judge from outside. It was a prison until 1859, and since 1865 it has been the museum of sculpture with the Davids of Donatello and Verrocchio.", wiki: Bargello}
+- {id: badia, name: Badia Fiorentina, osm: w249686037, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 17, wall: pietraforte, roof: {kind: gable, pitch: 24}}, phases: [[978, now, whole]], built: "founded in 978, rebuilt 1284 to 1310 and 1627 to 1631",
+   text: "An abbey founded by Willa, the mother of Margrave Hugh of Tuscany, who is buried in it. Dante heard its bells ring the hours.", wiki: Badia_Fiorentina}
+- {id: badia-tower, name: Bell tower of the Badia, at: [43.77059, 11.25748], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 6, depth: 6, height: 8, side: 6.6, top: 70, tip: spire, brick: true}, phases: [[1330, now, whole]], built: "1310 to 1330",
+   text: "Six-sided and pointed, with rows of twin windows.", wiki: Badia_Fiorentina}
+- {id: orsanmichele, name: Orsanmichele, osm: w442508011, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: block, width: 22, depth: 33, height: 40, style: brick, roof: hip}, base: low,
+   phases: [[1290, 1337, whole, {kind: hall, width: 22, depth: 33, height: 13, face: arches}], [1380, now, whole]], built: "1337 to 1404",
+   text: "A grain market with stores above it, turned into the church of the guilds from 1380. Each guild paid for a statue in its outer walls, by Donatello, Ghiberti and Verrocchio among others.", wiki: Orsanmichele}
+- {id: arte-lana, name: Palazzo dell'Arte della Lana, osm: w95537272, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: comune, width: 20, depth: 24, height: 22}, phases: [[1308, now, whole]], built: "1308, restored in 1905",
+   text: "The hall of the wool guild, which at its height gave work to a third of the city.", wiki: "it:Palazzo_dell'Arte_della_Lana"}
+- {id: mercato-nuovo, name: Mercato Nuovo, osm: w27590454, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: hall, width: 23, depth: 30, height: 13, face: arches}, phases: [[1551, now, whole]], built: "1547 to 1551",
+   text: "A loggia for the trade in silk and gold. Visitors rub the snout of its bronze boar, il Porcellino, for luck.", wiki: "it:Loggia_del_Mercato_Nuovo"}
+
+# Towers. Families of the 11th to the 13th century built more than a hundred, and the commune cut them to about 29 metres in 1250.
+- {id: castagna, name: Torre della Castagna, osm: w307545803, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 6.6, height: 29, stone: true}, phases: [[1050, now, whole]], built: "11th century",
+   text: "The first priors of the guilds met here in 1282, before their palace was built.", wiki: "it:Torre_della_Castagna"}
+- {id: pagliazza, name: Torre della Pagliazza, osm: w307544516, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: spire, diameter: 11, height: 17, cap: none, stone: stone}, phases: [[600, now, whole]], built: "6th or 7th century",
+   text: "A round tower on the wall of a Roman bath, perhaps the oldest building of the city that still stands. It was a women's prison in the Middle Ages, with straw for beds.", wiki: "it:Torre_della_Pagliazza"}
+- {id: mannelli, name: Torre dei Mannelli, osm: w306692132, turn: 25, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 9, height: 26, stone: true}, phases: [[1150, now, whole]], built: "12th century",
+   text: "The family refused to let Vasari pull its tower down, so the grand dukes' corridor turns around it on brackets.", wiki: Vasari_Corridor}
+- {id: amidei, name: Torre degli Amidei, osm: w306692130, turn: 298, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 8.4, height: 24, stone: true}, phases: [[1220, 1944, whole], [1950, now, whole]], built: "early 13th century, rebuilt after 1944",
+   text: "Men of the Amidei killed Buondelmonte de' Buondelmonti, a murder that chronicles name as the start of the feud of Guelphs and Ghibellines.", wiki: "it:Torre_degli_Amidei"}
+- {id: marsili, name: Torre dei Marsili, osm: w306818331, turn: 17, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 8, height: 23, stone: true}, phases: [[1180, now, whole]], built: "12th century",
+   text: "A tower on the Borgo San Jacopo, with an Annunciation of the Della Robbia workshop over its door.", wiki: "it:Torre_dei_Marsili"}
+- {id: alberti, name: Torre degli Alberti, osm: w307106612, turn: 200, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 11.5, height: 22, stone: true}, phases: [[1290, now, whole]], built: "end of the 13th century",
+   text: "A tower of five sides at the head of the Ponte alle Grazie. It belonged to the family of the architect Leon Battista Alberti.", wiki: "it:Torre_degli_Alberti"}
+- {id: buondelmonti, name: Torre dei Buondelmonti, osm: w676068955, turn: 200, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 6.2, height: 27, stone: true}, phases: [[1150, now, whole]], built: "12th century",
+   text: "One of the towers on the street of the baths.", wiki: "it:Torre_dei_Buondelmonti"}
+
+# The river and its bridge
+- {id: ponte-vecchio, name: Ponte Vecchio, osm: r5342094, turn: 205, rank: 1, evidence: standing, base: low,
+   shape: {kind: shopbridge, width: 20, depth: 95, height: 21, deck: 9.5, corridor: true},
+   phases: [[1345, 1565, whole, {kind: shopbridge, width: 20, depth: 95, height: 18, deck: 9.5}], [1565, now, whole]], built: "1345",
+   text: "Three flat arches of stone instead of the many round ones that the flood of 1333 swept away. Butchers had its shops until a decree of the Medici gave them to goldsmiths. In 1944 the German army left it standing and blew up the streets on both sides.", wiki: Ponte_Vecchio}
+- {id: corridor-north, name: Vasari Corridor, at: [43.76816, 11.25410], turn: 207, rank: 3, evidence: standing,
+   shape: {kind: hall, width: 92, depth: 5, height: 13, face: arches}, phases: [[1565, now, whole]], built: "1565",
+   text: "A covered way of almost a kilometre from the Palazzo Vecchio over the Uffizi and the bridge to the Palazzo Pitti, built in five months for the wedding of Francesco de' Medici.", wiki: Vasari_Corridor}
+
+# Churches of the old city
+- {id: san-lorenzo, name: San Lorenzo, osm: w599900778, turn: 104, rank: 1, evidence: standing,
+   shape: {kind: toscana, width: 34, depth: 84, height: 29, transept: 58, front: rough, tower: {x: -16.6, y: -29.8, side: 5.5, height: 44, top: 54}},
+   phases: [[393, 1050, whole, {kind: toscana, width: 22, depth: 44, height: 14, front: rough}], [1059, 1425, whole, {kind: toscana, width: 28, depth: 60, height: 18, front: rough}], [1470, now, whole]],
+   built: "consecrated in 393, rebuilt by 1059 and from 1419",
+   text: "The first cathedral of the city and later the parish church of the Medici. Brunelleschi's building was largely complete by 1459. Michelangelo drew a front for it in 1518 that was never built, so its stone is still bare.", wiki: "Basilica_of_San_Lorenzo,_Florence"}
+- {id: principi, name: Medici Chapels, osm: w24883267, turn: 284, rank: 2, evidence: standing,
+   shape: {kind: ottagono, width: 35, depth: 35, height: 36, top: 59, stone: stone}, phases: [[1640, now, whole]], built: "begun in 1604",
+   text: "The Chapel of the Princes holds the tombs of the grand dukes under a dome of 59 metres, second in the city to the cathedral's. Michelangelo's New Sacristy, with his figures of Day and Night, is beside it.", wiki: Medici_Chapels}
+- {id: laurentian, name: Laurentian Library, at: [43.77462, 11.25395], turn: 104, rank: 3, evidence: standing,
+   shape: {kind: block, width: 11, depth: 50, height: 17, style: plaster, roof: hip}, phases: [[1571, now, whole]], built: "1525 to 1571",
+   text: "Michelangelo's library for the books of the Medici, with a stair that flows down into its entrance hall.", wiki: Laurentian_Library}
+- {id: santa-maria-novella, name: Santa Maria Novella, osm: w449369047, turn: 182, rank: 1, evidence: standing,
+   shape: {kind: toscana, width: 28, depth: 99, height: 31, transept: 61, front: marble, tower: {x: 25, y: -25.8, side: 7, height: 57, top: 69}},
+   phases: [[1094, 1290, whole, {kind: toscana, width: 16, depth: 34, height: 12, front: rough, open: true}],
+     [1360, 1470, whole, {kind: toscana, width: 28, depth: 99, height: 31, transept: 61, front: rough, tower: {x: 25, y: -25.8, side: 7, height: 57, top: 69}}], [1470, now, whole]],
+   built: "1279 to about 1360, its front 1470",
+   text: "The church of the Dominicans. Leon Battista Alberti finished its marble front in 1470 for Giovanni Rucellai, whose name runs across it. Masaccio's Trinity is inside.", wiki: Santa_Maria_Novella}
+- {id: smn-cloister, name: Great Cloister of Santa Maria Novella, at: [43.77560, 11.24850], turn: 182, rank: 3, evidence: standing,
+   shape: {kind: court, width: 62, depth: 58, height: 11, porch: 6, ground: grass}, phases: [[1360, now, whole]], built: "1340 to 1360",
+   text: "Popes stayed here in the 15th century, and the Council of Florence of 1439 held its first meetings here. It later housed a school of the Carabinieri.", wiki: Santa_Maria_Novella}
+- {id: santa-croce, name: Santa Croce, osm: w777563049, turn: 299, rank: 1, evidence: standing,
+   shape: {kind: toscana, width: 39, depth: 115, height: 34, transept: 74, front: gothic, tower: {x: -26.4, y: -48, side: 6.5, height: 58, top: 78}},
+   phases: [[1230, 1294, whole, {kind: toscana, width: 20, depth: 45, height: 13, front: rough, open: true}],
+     [1385, 1842, whole, {kind: toscana, width: 39, depth: 115, height: 34, transept: 74, front: rough}],
+     [1842, 1863, whole, {kind: toscana, width: 39, depth: 115, height: 34, transept: 74, front: rough, tower: {x: -26.4, y: -48, side: 6.5, height: 58, top: 78}}], [1863, now, whole]],
+   built: "1294 to 1385, consecrated in 1442, its tower 1842, its front 1863",
+   text: "The church of the Franciscans, with frescoes by Giotto. Michelangelo, Galileo, Machiavelli and Rossini are buried in it.", wiki: "Santa_Croce,_Florence"}
+- {id: pazzi-chapel, name: Pazzi Chapel, osm: w307539790, turn: 299, rank: 2, evidence: standing,
+   shape: {kind: domed, width: 18, depth: 19, height: 13, dome: {diameter: 11.5, top: 24, surface: lead}, porticos: 1}, phases: [[1478, now, whole]], built: "about 1442 to 1478",
+   text: "A small chapel in the first cloister of Santa Croce, planned by Brunelleschi in circles and squares of grey stone and white plaster.", wiki: Pazzi_Chapel}
+- {id: santo-spirito, name: Santo Spirito, osm: w24881563, turn: 208, rank: 1, evidence: standing,
+   shape: {kind: toscana, width: 34, depth: 97, height: 29, transept: 58, front: plaster, tower: {x: 28, y: 5.9, side: 7, height: 60, top: 70}, dome: {along: -0.24, diameter: 15, drum: 34, top: 47}},
+   phases: [[1290, 1471, whole, {kind: toscana, width: 24, depth: 60, height: 20, front: rough}],
+     [1487, 1570, whole, {kind: toscana, width: 34, depth: 97, height: 29, transept: 58, front: rough, dome: {along: -0.24, diameter: 15, drum: 34, top: 47}}],
+     [1570, 1792, whole, {kind: toscana, width: 34, depth: 97, height: 29, transept: 58, front: rough, tower: {x: 28, y: 5.9, side: 7, height: 60, top: 70}, dome: {along: -0.24, diameter: 15, drum: 34, top: 47}}], [1792, now, whole]],
+   built: "1444 to 1487, its bell tower 1570, its plain front 18th century",
+   text: "Brunelleschi's last church, for the Augustinians of the Oltrarno. The old one burnt in 1471. The young Michelangelo studied the dead of its hospital, and carved a crucifix of wood for its prior.", wiki: "Santo_Spirito,_Florence"}
+- {id: carmine, name: Santa Maria del Carmine, osm: w118425485, turn: 9, rank: 2, evidence: standing,
+   shape: {kind: toscana, width: 24, depth: 88, height: 25, transept: 48, open: true, front: rough}, phases: [[1328, now, whole]], built: "begun in 1268, rebuilt inside after the fire of 1771",
+   text: "The church of the Carmelites. Masaccio and Masolino painted the Brancacci Chapel from 1425, a school for every painter after them. The fire of 1771 spared it.", wiki: "Santa_Maria_del_Carmine,_Florence"}
+- {id: annunziata, name: Santissima Annunziata, osm: w234428743, turn: 224, rank: 2, evidence: standing,
+   shape: {kind: toscana, width: 26, depth: 66, height: 24, open: true, front: stone}, phases: [[1262, 1444, whole, {kind: toscana, width: 18, depth: 48, height: 15, open: true, front: rough}], [1481, now, whole]],
+   built: "founded in 1250, rebuilt 1444 to 1481, its portico 1601",
+   text: "The church of the Servites, loved for its painting of the Annunciation, whose face an angel is said to have finished. Florentine couples bring it their wedding flowers.", wiki: "Santissima_Annunziata,_Florence"}
+- {id: annunziata-tribune, name: Tribune of the Annunziata, at: [43.77735, 11.26172], turn: 224, rank: 3, evidence: standing,
+   shape: {kind: rotunda, diameter: 31, height: 21, dome: 7, surface: brick}, phases: [[1481, now, whole]], built: "1444 to 1481",
+   text: "A round choir begun by Michelozzo and finished by Leon Battista Alberti.", wiki: "Santissima_Annunziata,_Florence"}
+- {id: san-marco, name: San Marco, osm: w225706552, turn: 210, rank: 2, evidence: standing,
+   shape: {kind: toscana, width: 21, depth: 53, height: 20, open: true, front: plaster}, phases: [[1200, 1438, whole, {kind: toscana, width: 19, depth: 50, height: 16, open: true, front: rough}], [1443, 1778, whole, {kind: toscana, width: 21, depth: 53, height: 20, open: true, front: rough}], [1778, now, whole]],
+   built: "12th or 13th century, rebuilt 1437 to 1443, its front 1778",
+   text: "The church of the convent of Savonarola, who was seized here in April 1498.", wiki: "San_Marco,_Florence"}
+- {id: san-marco-convent, name: Convent of San Marco, osm: r1575764, turn: 210, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 11, wall: plaster, roof: {kind: hipped, pitch: 20}}, phases: [[1443, now, whole]], built: "1437 to 1443",
+   text: "Michelozzo rebuilt it for Cosimo de' Medici. Fra Angelico painted a fresco in each friar's cell.", wiki: "San_Marco,_Florence"}
+- {id: santa-trinita, name: Santa Trinita, osm: w478272186, turn: 120, rank: 2, evidence: standing,
+   shape: {kind: toscana, width: 26, depth: 44, height: 24, transept: 38, front: stone}, phases: [[1080, 1258, whole, {kind: toscana, width: 18, depth: 32, height: 13, front: rough}], [1280, 1594, whole, {kind: toscana, width: 26, depth: 44, height: 24, transept: 38, front: rough}], [1594, now, whole]],
+   built: "11th century, rebuilt 1258 to 1280, its front 1594",
+   text: "The mother church of the Vallumbrosan monks. Domenico Ghirlandaio painted Lorenzo de' Medici and his friends in its Sassetti Chapel.", wiki: Santa_Trinita}
+- {id: santi-apostoli, name: Santi Apostoli, osm: w451785463, turn: 290, rank: 3, evidence: standing,
+   shape: {kind: toscana, width: 13, depth: 30, height: 14, front: rough}, phases: [[1080, now, whole]], built: "11th century",
+   text: "A plaque on its front says that Charlemagne founded it. It is one of the few churches of the 11th century that kept their shape.", wiki: "Santi_Apostoli,_Florence"}
+- {id: san-gaetano, name: San Gaetano, osm: w234429578, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: toscana, width: 30, depth: 50, height: 25, open: true, front: stone, dome: {along: -0.25, diameter: 11, drum: 29, top: 38}}, phases: [[1648, now, whole]], built: "1604 to 1648",
+   text: "The finest baroque church of a city that built little in that style.", wiki: "San_Gaetano,_Florence"}
+- {id: santa-maria-maggiore, name: Santa Maria Maggiore, osm: w234429579, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: toscana, width: 21, depth: 29, height: 19, front: rough}, phases: [[1250, now, whole]], built: "10th century, rebuilt in the 13th",
+   text: "Dante's teacher Brunetto Latini is buried here.", wiki: "Santa_Maria_Maggiore,_Florence"}
+- {id: san-pancrazio, name: San Pancrazio, osm: w116673459, turn: 297, rank: 3, evidence: standing,
+   shape: {kind: toscana, width: 22, depth: 42, height: 17, open: true, front: stone}, phases: [[1157, now, whole]], built: "10th century, rebuilt in the 14th",
+   text: "An old church closed in 1808 and used for the lottery and for cigars. It has been the museum of the sculptor Marino Marini since 1988.", wiki: "San_Pancrazio,_Florence"}
+- {id: santo-stefano, name: Santo Stefano al Ponte, osm: w253942619, turn: 295, rank: 3, evidence: standing,
+   shape: {kind: toscana, width: 18, depth: 46, height: 17, open: true, front: stone}, phases: [[1116, now, whole]], built: "first named in 1116, rebuilt about 1233 and from 1631 to 1655",
+   text: "The church by the head of the Ponte Vecchio, damaged by the mines of 1944 and by the bomb of 1993.", wiki: "Santo_Stefano_al_Ponte"}
+- {id: santa-felicita, name: Santa Felicita, osm: w159394659, turn: 318, rank: 3, evidence: standing,
+   shape: {kind: toscana, width: 16, depth: 46, height: 18, open: true, front: plaster}, phases: [[400, 1055, whole, {kind: toscana, width: 20, depth: 40, height: 11, front: rough}], [1059, 1736, whole, {kind: toscana, width: 16, depth: 44, height: 14, open: true, front: rough}], [1739, now, whole]],
+   built: "about 400, rebuilt in the 11th century and 1736 to 1739",
+   text: "On the burial ground of the first Christians of the city, many of them Greeks and Syrians. The grand dukes heard mass from a balcony on the Vasari Corridor. Pontormo's Deposition is inside.", wiki: "Santa_Felicita,_Florence"}
+- {id: san-jacopo, name: San Jacopo sopr'Arno, osm: w306811250, turn: 201, rank: 3, evidence: standing,
+   shape: {kind: toscana, width: 9, depth: 36, height: 12, open: true, front: stone, tower: {x: 6, y: -14, side: 3.6, height: 22, top: 27}}, phases: [[1078, now, whole]], built: "named in 1078, its portico moved here in 1580, its tower 1660",
+   text: "A small church with its back to the river and an old portico of green and white marble.", wiki: "San_Jacopo_sopr'Arno"}
+- {id: santa-margherita, name: Santa Margherita de' Cerchi, osm: w307544546, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: pietraforte}, phases: [[1032, now, whole]], built: "first named in 1032",
+   text: "The parish church of the Portinari and the Donati, the families of Dante's Beatrice and of his wife Gemma.", wiki: "Santa_Margherita_de'_Cerchi"}
+- {id: ognissanti, name: Ognissanti, osm: w167273908, turn: 211, rank: 3, evidence: standing,
+   shape: {kind: toscana, width: 24, depth: 56, height: 20, transept: 44, open: true, front: plaster}, phases: [[1256, 1627, whole, {kind: toscana, width: 22, depth: 52, height: 17, open: true, front: rough}], [1637, now, whole]], built: "13th century, rebuilt from 1627, its front 1637",
+   text: "The church of the Umiliati, lay brothers who brought the weaving of wool to Florence. Botticelli is buried in it.", wiki: "Ognissanti,_Florence"}
+- {id: cestello, name: San Frediano in Cestello, osm: w118416085, turn: 18, rank: 2, evidence: standing,
+   shape: {kind: toscana, width: 25, depth: 52, height: 22, front: rough, dome: {along: -0.2, diameter: 13, drum: 31, top: 46}, tower: {x: 14, y: -12, side: 4.4, height: 33, top: 39}}, phases: [[1689, now, whole]], built: "1680 to 1689",
+   text: "The dome that marks the Oltrarno from across the river. Its front of plain brick was left without its marble.", wiki: San_Frediano_in_Cestello}
+- {id: sant-ambrogio, name: Sant'Ambrogio, osm: w599901040, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: toscana, width: 14, depth: 42, height: 16, open: true, front: plaster}, phases: [[988, now, whole]], built: "first named in 988, its front 1880",
+   text: "By tradition it stands where Saint Ambrose stayed when he came to the city in 393.", wiki: "Sant'Ambrogio,_Florence"}
+- {id: maddalena-pazzi, name: Santa Maria Maddalena dei Pazzi, osm: w303278550, turn: 300, rank: 3, evidence: standing,
+   shape: {kind: toscana, width: 22, depth: 56, height: 17, open: true, front: plaster}, phases: [[1250, 1481, whole, {kind: toscana, width: 16, depth: 44, height: 13, open: true, front: rough}], [1500, now, whole]], built: "about 1250, rebuilt 1481 to 1500",
+   text: "Giuliano da Sangallo rebuilt this convent, and Perugino painted a great Crucifixion in its chapter house.", wiki: "Santa_Maria_Maddalena_dei_Pazzi"}
+- {id: rotonda-angeli, name: Santa Maria degli Angeli, osm: w113484938, turn: 100, rank: 3, evidence: standing,
+   shape: {kind: octagon, diameter: 28, height: 13}, phases: [[1437, 1936, ruin], [1936, now, whole]], built: "begun in 1434, stopped in 1437, finished in the 1930s",
+   text: "Brunelleschi's eight-sided church for the Camaldolese monks. War with Lucca took its money, and its walls stood without a roof for centuries.", wiki: "Santa_Maria_degli_Angeli,_Florence"}
+- {id: san-firenze, name: San Firenze, osm: r4084510, turn: 286, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: pietraforte, roof: {kind: hipped, pitch: 20}}, phases: [[1772, now, whole]], built: "1645 to 1772",
+   text: "Two church fronts joined by a palace, built for the Oratorians. It was the courthouse until 2012.", wiki: "it:Complesso_di_San_Firenze"}
+- {id: synagogue, name: Great Synagogue, osm: w102979678, turn: 303, rank: 2, evidence: standing,
+   shape: {kind: domed, width: 29, depth: 42, height: 20, cross: true, dome: {diameter: 16, top: 46, surface: green}}, phases: [[1882, now, whole]], built: "1874 to 1882",
+   text: "Its green dome followed the end of the ghetto. The Germans used it as a garage, and partisans took most of the charges from it before they could go off in 1944.", wiki: Great_Synagogue_of_Florence}
+- {id: russian-church, name: Russian Church of the Nativity, osm: w111183867, turn: 253, rank: 3, evidence: standing,
+   shape: {kind: crossed, width: 17, depth: 23, height: 13, dome: 6, top: 32, domes: 5}, phases: [[1903, now, whole]], built: "1899 to 1903",
+   text: "The first Russian church in Italy, with five domes of coloured tiles.", wiki: "it:Chiesa_russa_ortodossa_della_Natività"}
+
+# Palaces of families
+- {id: palazzo-medici, name: Palazzo Medici Riccardi, osm: r1379977, turn: 294, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 25, wall: pietraforte, storey: 8, roof: {kind: hipped, pitch: 16}}, phases: [[1460, now, whole]], built: "1444 to 1484", earlier: [Palazzo Medici, 1659],
+   text: "Michelozzo built it for Cosimo de' Medici, rough stone below and smooth above, as a pattern for the palaces of the city. The young Michelangelo lived here as a guest of Lorenzo.", wiki: Palazzo_Medici_Riccardi}
+- {id: palazzo-strozzi, name: Palazzo Strozzi, osm: r2951949, turn: 89, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 32, wall: pietraforte, storey: 10, roof: tiles}, phases: [[1538, now, whole]], built: "1489 to 1538",
+   text: "Filippo Strozzi, back from exile, wanted a house larger than the Medici's, and bought and pulled down many for its ground. It shows exhibitions today.", wiki: Palazzo_Strozzi}
+- {id: palazzo-rucellai, name: Palazzo Rucellai, osm: r4103996, turn: 168, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 21, wall: travertine, storey: 7, roof: flat}, phases: [[1451, now, whole]], built: "1446 to 1451",
+   text: "Leon Battista Alberti drew the first front of a house with the classical orders, one above the other.", wiki: Palazzo_Rucellai}
+- {id: palazzo-pitti, name: Palazzo Pitti, osm: r1637338, turn: 328, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 33, wall: pietraforte, storey: 12, roof: {kind: hipped, pitch: 12}},
+   phases: [[1465, 1560, whole, {kind: block, width: 55, depth: 24, height: 33, style: brick, roof: hip}], [1590, now, whole]], built: "1458, enlarged from 1560 to the 18th century",
+   text: "The banker Luca Pitti began it to outdo the Medici, who bought it in 1549. It housed the grand dukes, Napoleon's sister Elisa, and the kings of Italy, and holds five museums today.", wiki: Palazzo_Pitti}
+- {id: palazzo-davanzati, name: Palazzo Davanzati, osm: w307153268, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 27, wall: pietraforte, storey: 6, roof: tiles}, phases: [[1350, now, whole]], built: "mid-14th century, its loggia 16th century",
+   text: "A tall house of the 14th century with its painted rooms, now the Museum of the Old Florentine House.", wiki: Palazzo_Davanzati}
+- {id: palazzo-spini, name: Palazzo Spini Feroni, osm: r4101722, turn: 300, rank: 3, evidence: standing,
+   shape: {kind: comune, width: 30, depth: 30, height: 29}, phases: [[1295, now, whole]], built: "from 1289",
+   text: "A fortress of a banker at the head of the bridge. It was the city hall when Florence was the capital, and has belonged to the shoemaker Ferragamo since 1938.", wiki: Palazzo_Spini_Feroni}
+- {id: palazzo-antinori, name: Palazzo Antinori, osm: r1610588, turn: 103, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: pietraforte, roof: tiles}, phases: [[1469, now, whole]], built: "1461 to 1469",
+   text: "The winemakers of this name have owned it since 1506.", wiki: Palazzo_Antinori}
+- {id: palazzo-gondi, name: Palazzo Gondi, osm: r4084512, turn: 88, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: pietraforte, storey: 7, roof: tiles}, phases: [[1490, now, whole]], built: "1490",
+   text: "Giuliano da Sangallo's palace over the seats of the Roman theatre. Leonardo da Vinci's father rented a house on its ground.", wiki: Palazzo_Gondi}
+- {id: palazzo-pazzi, name: Palazzo Pazzi, osm: r4084508, turn: 275, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: pietraforte, storey: 7, roof: tiles}, phases: [[1469, now, whole]], built: "1458 to 1469",
+   text: "The family lost it after the plot of 1478 against the Medici.", wiki: Palazzo_Pazzi}
+- {id: palazzo-nonfinito, name: Palazzo Nonfinito, osm: r4098970, turn: 275, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 19, wall: pietraforte, storey: 8, roof: tiles}, phases: [[1604, now, whole]], built: "begun in 1593",
+   text: "The unfinished palace. It has held the museum of anthropology since 1919.", wiki: Palazzo_Nonfinito}
+- {id: palazzo-corsini, name: Palazzo Corsini, osm: r4103612, turn: 200, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, storey: 7, roof: tiles}, phases: [[1700, now, whole]], built: "1656 to 1737",
+   text: "The baroque palace on the river of the family of Pope Clement XII.", wiki: Palazzo_Corsini_(Via_del_Parione)}
+- {id: palazzo-bartolini, name: Palazzo Bartolini Salimbeni, osm: r4101721, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 21, wall: travertine, storey: 7, roof: tiles}, phases: [[1523, now, whole]], built: "1520 to 1523",
+   text: "People mocked its architect Baccio d'Agnolo for putting the windows of a church on a house.", wiki: Palazzo_Bartolini_Salimbeni}
+- {id: justice-column, name: Column of Justice, at: [43.77003, 11.25128], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: column, height: 15, diameter: 1.5}, phases: [[1565, now, whole]], built: "1565",
+   text: "A column of granite from the Baths of Caracalla, given by Pope Pius IV to Cosimo I.", wiki: Santa_Trinita}
+- {id: casa-buonarroti, name: Casa Buonarroti, osm: w204144329, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles}, phases: [[1620, now, whole]], built: "early 17th century",
+   text: "Michelangelo owned houses on this corner. His great-nephew made them into a memorial to him.", wiki: Casa_Buonarroti}
+
+# Hospitals, schools and stores
+- {id: innocenti, name: Ospedale degli Innocenti, osm: r7085758, turn: 314, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, storey: 6, roof: {kind: hipped, pitch: 18}}, phases: [[1445, now, whole]], built: "1419 to 1445",
+   text: "Brunelleschi's foundling hospital, with a loggia of slim columns that is often called the first building of the Renaissance. It took in children until 1875.", wiki: Ospedale_degli_Innocenti}
+- {id: santa-maria-nuova, name: Santa Maria Nuova, at: [43.77345, 11.25985], turn: 217, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 96, depth: 70, height: 13, courts: 2, wing: 12, colour: plaster}, phases: [[1288, now, whole]], built: "founded in 1288, its portico planned by Buontalenti",
+   text: "The oldest hospital of the city still at work, founded by Folco Portinari, the father of Dante's Beatrice.", wiki: Hospital_of_Santa_Maria_Nuova}
+- {id: accademia, name: Galleria dell'Accademia, osm: r1583912, turn: 210, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: {kind: hipped, pitch: 18}}, phases: [[1784, now, whole]], built: "a hospital of the 14th century, an academy since 1784",
+   text: "Michelangelo's David was brought here from the Piazza della Signoria in 1873.", wiki: Galleria_dell'Accademia}
+- {id: granaio, name: Granaio dell'Abbondanza, osm: r1632267, turn: 208, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, roof: tiles}, phases: [[1695, now, whole]], built: "1695",
+   text: "Cosimo III's granary against bad years, later barracks.", wiki: "it:Granaio_dell'Abbondanza"}
+- {id: murate, name: Le Murate, osm: r1609313, turn: 195, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: {kind: hipped, pitch: 18}}, phases: [[1424, now, whole]], built: "1424, a prison from 1845 to 1985",
+   text: "A convent of walled-in nuns, where Catherine de' Medici lived as a child. It became a prison, and now has flats and cafés.", wiki: "it:Complesso_monumentale_delle_Murate"}
+- {id: loggia-pesce, name: Loggia del Pesce, osm: w204145494, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: hall, width: 31, depth: 6, height: 9, face: arches}, phases: [[1955, now, whole]], built: "1569, moved here in 1955",
+   text: "Vasari's fish market. It stood in the Old Market until that was cleared.", wiki: "it:Loggia_del_Pesce"}
+- {id: loggia-pesce-old, name: Fish market, at: [43.77155, 11.25465], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: hall, width: 31, depth: 6, height: 9, face: arches}, phases: [[1569, 1889, whole]], built: "1569",
+   text: "Vasari's loggia for the fish sellers in the Old Market, taken down when the quarter was cleared.", wiki: "it:Loggia_del_Pesce"}
+- {id: abbondanza, name: Column of Abundance, at: [43.77149, 11.25442], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: column, height: 14, diameter: 1.2}, phases: [[1431, 1888, whole], [1956, now, whole]], built: "1431, set up again in 1956",
+   text: "It marks the crossing of the two main streets of the Roman town.", wiki: "Piazza_della_Repubblica,_Florence"}
+- {id: arch-repubblica, name: Arch of the Piazza della Repubblica, at: [43.77151, 11.25335], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: arch, width: 26, depth: 8, height: 24, openings: 1}, phases: [[1895, now, whole]], built: "1895",
+   text: "Its words say that the ancient centre of the city was given new life from squalor of centuries. Many Florentines mourned what was lost.", wiki: "Piazza_della_Repubblica,_Florence"}
+
+# Gates and forts
+- {id: porta-romana, name: Porta Romana, osm: w167972690, turn: 204, rank: 2, evidence: standing,
+   shape: {kind: tower, side: 16, height: 19, stone: true}, phases: [[1327, 1530, whole, {kind: tower, side: 16, height: 33, stone: true}], [1530, now, whole]], built: "1327",
+   text: "The largest gate of the last walls, on the road to Siena and Rome.", wiki: "Porta_Romana,_Florence"}
+- {id: porta-san-frediano, name: Porta San Frediano, osm: w118932420, turn: 285, rank: 2, evidence: standing,
+   shape: {kind: tower, side: 17, height: 22, stone: true}, phases: [[1332, now, whole]], built: "1332",
+   text: "The gate towards Pisa, with its wooden doors still in place. Charles VIII of France rode in through it in 1494.", wiki: Porta_San_Frediano}
+- {id: porta-san-niccolo, name: Porta San Niccolò, osm: w72915036, turn: 88, rank: 2, evidence: standing,
+   shape: {kind: tower, side: 13, height: 45, stone: true}, phases: [[1324, now, whole]], built: "1324",
+   text: "The only gate that kept its full height. Most others were cut down for the siege of 1529.", wiki: "it:Porta_San_Niccolò"}
+- {id: porta-san-gallo, name: Porta San Gallo, osm: w72905103, turn: 34, rank: 2, evidence: standing,
+   shape: {kind: tower, side: 13, height: 21, stone: true}, phases: [[1327, 1529, whole, {kind: tower, side: 13, height: 35, stone: true}], [1529, now, whole]], built: "1284 to 1327",
+   text: "The gate towards Bologna, alone in its square since the walls beside it came down.", wiki: San_Gallo_Gate}
+- {id: porta-alla-croce, name: Porta alla Croce, osm: w72905107, turn: 106, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 12, height: 21, stone: true}, phases: [[1310, 1529, whole, {kind: tower, side: 12, height: 35, stone: true}], [1529, now, whole]], built: "1284 to 1310",
+   text: "The gate towards Arezzo, in the middle of the Piazza Beccaria.", wiki: "it:Porta_alla_Croce"}
+- {id: porta-al-prato, name: Porta al Prato, osm: w72915039, turn: 327, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 14, height: 20, stone: true}, phases: [[1310, 1529, whole, {kind: tower, side: 14, height: 34, stone: true}], [1529, now, whole]], built: "begun in 1285",
+   text: "The gate towards Prato, by the meadow where cloth was dried.", wiki: "it:Porta_al_Prato"}
+- {id: porta-san-giorgio, name: Porta San Giorgio, osm: w707346991, turn: 212, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 8, height: 12, stone: true}, phases: [[1324, 1529, whole, {kind: tower, side: 8, height: 22, stone: true}], [1529, now, whole]], built: "1324",
+   text: "A small gate on the hill, cut down in 1529 on the advice of Michelangelo, who had charge of the defences.", wiki: "it:Porta_San_Giorgio_(Firenze)"}
+- {id: porta-san-miniato, name: Porta San Miniato, at: [43.76395, 11.26205], turn: 160, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 8, depth: 3, height: 9, openings: 1}, phases: [[1320, now, whole]], built: "about 1320",
+   text: "A plain opening in the wall, from which steps climb to San Miniato.", wiki: "it:Porta_San_Miniato"}
+- {id: porta-a-pinti, name: Porta a Pinti, at: [43.77800, 11.26755], turn: 45, rank: 3, evidence: inferred,
+   shape: {kind: tower, side: 12, height: 21, stone: true}, phases: [[1310, 1529, whole, {kind: tower, side: 12, height: 33, stone: true}], [1529, 1865, whole]], built: "early 14th century",
+   text: "The gate towards Fiesole, taken down with the walls in 1865.", wiki: "it:Mura_di_Firenze"}
+- {id: porta-a-faenza, name: Porta a Faenza, at: [43.78110, 11.24905], turn: 330, rank: 3, evidence: excavated,
+   shape: {kind: tower, side: 12, height: 33, stone: true}, phases: [[1310, 1534, whole]], built: "early 14th century",
+   text: "The gate towards Faenza. The Fortezza da Basso was built over it, and its foot is still inside.", wiki: Fortezza_da_Basso}
+- {id: torre-zecca, name: Torre della Zecca, osm: w72905106, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 9.5, height: 25, stone: true}, phases: [[1330, now, whole]], built: "early 14th century",
+   text: "The tower where the walls met the river upstream. It is named after the mills of the mint, which were set up beside it in the 16th century.", wiki: "it:Torre_della_Zecca"}
+- {id: torre-serpe, name: Torre della Serpe, osm: w72915046, turn: 330, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 8.5, height: 13, stone: true}, phases: [[1333, now, whole]], built: "early 14th century",
+   text: "A tower of the west wall, alone beside the road.", wiki: "it:Mura_di_Firenze"}
+- {id: fortezza-da-basso, name: Fortezza da Basso, osm: w24735341, turn: 160, rank: 1, evidence: standing,
+   shape: {kind: bastions, height: 12, rampart: 18, gorge: 50, parapet: 2}, phases: [[1537, now, whole]], built: "1534 to 1537",
+   text: "Duke Alessandro de' Medici built it to hold the city down after the last republic. Antonio da Sangallo the Younger drew its five bastions. It has been a hall for fairs since 1967.", wiki: Fortezza_da_Basso}
+- {id: belvedere, name: Forte di Belvedere, osm: w24879633, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: bastions, height: 10, rampart: 8, gorge: 16, parapet: 1.5}, phases: [[1595, now, whole]], built: "1590 to 1595",
+   text: "Bernardo Buontalenti's fort above the Boboli Gardens, to guard the Palazzo Pitti and the grand duke's treasure.", wiki: Belvedere_(fort)}
+- {id: palazzina-belvedere, name: Palazzina di Belvedere, at: [43.76310, 11.25365], turn: 0, rank: 3, evidence: standing, base: low,
+   shape: {kind: block, width: 42, depth: 17, height: 24, style: plaster, roof: hip}, phases: [[1570, now, whole]], built: "about 1570",
+   text: "The villa in the middle of the fort, older than its ramparts.", wiki: Belvedere_(fort)}
+
+# The hill of San Miniato and the avenue of the hills
+- {id: san-miniato, name: San Miniato al Monte, osm: w184781037, turn: 311, rank: 1, evidence: standing,
+   shape: {kind: toscana, width: 22, depth: 54, height: 21, front: marble, tower: {x: 15.4, y: -14.3, side: 8, height: 29, top: 29.5}},
+   phases: [[1062, 1207, whole, {kind: toscana, width: 22, depth: 54, height: 21, front: rough}], [1207, 1523, whole, {kind: toscana, width: 22, depth: 54, height: 21, front: marble}], [1523, now, whole]],
+   built: "begun in 1013, its marble front from about 1090",
+   text: "The church of the city's first martyr, who is said to have picked up his head and climbed this hill. Michelangelo wrapped its bell tower in mattresses against the cannon of 1530.", wiki: San_Miniato_al_Monte}
+- {id: san-salvatore, name: San Salvatore al Monte, osm: w91371849, turn: 296, rank: 3, evidence: standing,
+   shape: {kind: toscana, width: 23, depth: 50, height: 19, front: plaster}, phases: [[1504, now, whole]], built: "1499 to 1504",
+   text: "Michelangelo called this plain church of the Franciscans his pretty country girl.", wiki: "it:Chiesa_di_San_Salvatore_al_Monte"}
+- {id: porte-sante, name: Cimitero delle Porte Sante, at: [43.75893, 11.26480], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: block, width: 24, depth: 12, height: 8, style: marble}, phases: [[1865, now, whole]], built: "opened in 1848",
+   text: "The cemetery inside the ramparts that Michelangelo threw up around San Miniato. Carlo Collodi, who wrote Pinocchio, lies here.", wiki: "it:Cimitero_delle_Porte_Sante"}
+- {id: david-piazzale, name: David of the Piazzale, at: [43.76292, 11.26500], turn: 300, rank: 2, evidence: standing,
+   shape: {kind: statue, height: 14}, phases: [[1873, now, whole]], built: "1873",
+   text: "A bronze copy of Michelangelo's David, pulled up the hill by nine pairs of oxen in 1873. It stands in the middle of the terrace that Giuseppe Poggi laid out in 1869.", wiki: Piazzale_Michelangelo}
+- {id: san-niccolo-church, name: San Niccolò Oltrarno, osm: w599897663, turn: 20, rank: 3, evidence: standing,
+   shape: {kind: toscana, width: 18, depth: 35, height: 15, open: true, front: plaster}, phases: [[1184, now, whole]], built: "first named in 1184, rebuilt after the flood of 1557",
+   text: "The parish church of the quarter below San Miniato. The Arno flooded it in 1557 and again in 1966.", wiki: "San_Niccolò_Oltrarno"}
+- {id: istituto-arte, name: Royal Stables of the Porta Romana, osm: r1605873, turn: 84, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: tiles}, phases: [[1865, now, whole]], built: "19th century",
+   text: "Stables of the Palazzo Pitti, an art school since 1924.", wiki: "it:Liceo_artistico_statale_di_Porta_Romana"}
+- {id: poggio-imperiale, name: Villa del Poggio Imperiale, osm: r5826404, turn: 340, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, roof: {kind: hipped, pitch: 16}}, phases: [[1624, now, whole]], built: "1622 to 1625, its front 1807",
+   text: "The villa of the grand duchesses at the end of an avenue of cypresses, a school for girls since 1865.", wiki: Villa_del_Poggio_Imperiale}
+- {id: torre-gallo, name: Torre del Gallo, osm: r3678348, turn: 335, rank: 3, evidence: standing,
+   shape: {kind: comune, width: 40, depth: 30, height: 13, tower: {at: [-10, 6], side: 8, height: 32}}, phases: [[1190, now, whole]], built: "12th century, rebuilt from 1904 to 1906",
+   text: "A castle on the hill of Arcetri, once of the Galli family.", wiki: Torre_del_Gallo}
+- {id: il-gioiello, name: Villa Il Gioiello, osm: w305680902, turn: 251, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 8, wall: plaster}, phases: [[1427, now, whole]], built: "first named in 1427",
+   text: "Galileo Galilei took this house in 1631, and was held in it from 1634 until he died in 1642.", wiki: "Villa_Il_Gioiello"}
+- {id: arcetri, name: Arcetri Observatory, at: [43.75065, 11.25470], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 26, depth: 15, height: 9, dome: {diameter: 10, top: 18, surface: lead}}, phases: [[1872, now, whole]], built: "1872",
+   text: "The observatory of the kingdom's capital years, near the house of Galileo.", wiki: Arcetri_Observatory}
+- {id: certosa, name: Florence Charterhouse, osm: r1719070, turn: 304, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: {kind: hipped, pitch: 20}, towers: [{at: [-6, 12], side: 6, height: 34}]}, phases: [[1370, now, whole]], built: "founded in 1341",
+   text: "Niccolò Acciaioli, who had grown rich in Naples, founded this monastery on its own hill. Pontormo fled here from the plague in 1523.", wiki: Florence_Charterhouse}
+
+# The new quarters of the 19th and 20th centuries
+- {id: mercato-centrale, name: Mercato Centrale, osm: w480015428, turn: 236, rank: 2, evidence: standing,
+   shape: {kind: shed, width: 68, depth: 80, height: 22, spans: 3, face: stone}, phases: [[1874, now, whole]], built: "1870 to 1874",
+   text: "Giuseppe Mengoni's hall of iron and glass took over the trade of the Old Market.", wiki: "Mercato_Centrale_(Florence)"}
+- {id: leopolda, name: Stazione Leopolda, osm: w269666091, turn: 214, rank: 3, evidence: standing,
+   shape: {kind: shed, width: 52, depth: 160, height: 15, spans: 2, face: stone}, phases: [[1848, now, whole]], built: "1848",
+   text: "The station of the line to Pisa and Livorno, named after the grand duke and opened in June 1848. It holds fairs and meetings today.", wiki: "it:Stazione_Leopolda_(Firenze)"}
+- {id: maria-antonia, name: Maria Antonia Station, at: [43.77640, 11.24840], turn: 90, rank: 3, evidence: inferred,
+   shape: {kind: shed, width: 40, depth: 130, height: 14, spans: 1, face: stone}, phases: [[1848, 1934, whole]], built: "1848",
+   text: "The station of the line to Prato and Pistoia, close behind the apse of Santa Maria Novella.", wiki: Firenze_Santa_Maria_Novella_railway_station}
+- {id: smn-station, name: Santa Maria Novella Station, osm: r3324492, turn: 160, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 13, wall: pietraforte, roof: flat}, phases: [[1934, now, whole]], built: "1932 to 1934",
+   text: "Giovanni Michelucci and the Tuscan Group drew this low front of brown stone with a fall of glass, one of the first modern buildings of Italy.", wiki: Firenze_Santa_Maria_Novella_railway_station}
+- {id: teatro-pergola, name: Teatro della Pergola, osm: r4103318, turn: 216, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster}, phases: [[1656, now, whole]], built: "1656, rebuilt later",
+   text: "One of the oldest opera houses of Italy. Verdi's Macbeth was first given here in 1847.", wiki: Teatro_della_Pergola}
+- {id: teatro-verdi, name: Teatro Verdi, osm: r1598978, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: plaster}, phases: [[1854, now, whole]], built: "1854", earlier: [Teatro Pagliano, 1901],
+   text: "Built on the ground of the old prison, the Stinche.", wiki: Teatro_Verdi_(Florence)}
+- {id: stinche, name: Le Stinche, at: [43.77005, 11.26085], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: palace, width: 56, depth: 48, height: 13, courts: 1, wing: 7, colour: brick, roof: flat}, phases: [[1304, 1833, whole]], built: "from 1299",
+   text: "The prison of the commune, a square of high walls without windows. It was named after a castle whose people were its first prisoners.", wiki: "it:Carcere_delle_Stinche"}
+- {id: triumphal-arch, name: Lorraine Arch, osm: w72905104, turn: 26, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 22, depth: 7, height: 17, openings: 3}, phases: [[1745, now, whole]], built: "1737 to 1745",
+   text: "A triumphal arch for Francis Stephen of Lorraine, the first grand duke after the Medici, who stayed in Florence for three months.", wiki: "it:Arco_di_Trionfo_(Firenze)"}
+- {id: english-cemetery, name: English Cemetery, at: [43.77768, 11.26835], turn: 225, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 12, depth: 5, height: 8, openings: 1}, phases: [[1828, now, whole]], built: "1827",
+   text: "The burial ground of the Protestants, an oval mound among the traffic. Elizabeth Barrett Browning lies here.", wiki: "English_Cemetery,_Florence"}
+- {id: archaeological-museum, name: National Archaeological Museum, at: [43.77645, 11.26210], turn: 300, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 60, depth: 48, height: 17, courts: 1, wing: 12, colour: plaster}, phases: [[1621, now, whole]], built: "1619 to 1621", earlier: [Palazzo della Crocetta, 1880],
+   text: "The palace of the princess Maria Maddalena de' Medici. It has held the bronze Chimera of Arezzo and the François Vase since 1880.", wiki: "National_Archaeological_Museum,_Florence"}
+- {id: biblioteca-nazionale, name: National Central Library, osm: w102979687, turn: 280, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: travertine, storey: 7, roof: tiles, towers: [{at: [-52, 24], side: 9, height: 36}, {at: [-58, -10], side: 9, height: 36}]}, phases: [[1935, now, whole]], built: "1911 to 1935",
+   text: "The largest library of Italy beside Rome's. The flood of 1966 soaked about a million of its books, and young people from many countries carried them out of the mud.", wiki: National_Central_Library_(Florence)}
+- {id: stibbert, name: Villa Stibbert, osm: w110550813, turn: 288, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster}, phases: [[1880, now, whole]], built: "19th century",
+   text: "Frederick Stibbert filled his house with armour from Europe, Turkey and Japan, and left it to the city in 1906.", wiki: Museo_Stibbert}
+- {id: pyramid-cascine, name: Pyramid of the Cascine, osm: w473813641, turn: 14, rank: 3, evidence: standing,
+   shape: {kind: pyramid, side: 13, height: 12}, phases: [[1795, now, whole]], built: "end of the 18th century",
+   text: "An ice house for the grand dukes' farm in the shape of a pyramid.", wiki: Parco_delle_Cascine}
+- {id: manifattura, name: Manifattura Tabacchi, osm: w306222198, turn: 113, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: concrete, storey: 5, roof: flat}, phases: [[1940, now, whole]], built: "1933 to 1940",
+   text: "The state's cigar works, where Tuscan cigars were rolled until 2001.", wiki: "it:Manifattura_Tabacchi_(Firenze)"}
+- {id: stadium, name: Stadio Artemio Franchi, osm: w28653500, turn: 127, rank: 1, evidence: standing,
+   shape: {kind: stadium, length: 258, width: 158, height: 18, field: [120, 78]}, phases: [[1932, now, whole]], built: "1930 to 1932",
+   text: "Pier Luigi Nervi's stadium of bare concrete, with stairs that wind up its outside and a tower of 70 metres. Fiorentina plays here.", wiki: Stadio_Artemio_Franchi}
+- {id: marathon-tower, name: Tower of Marathon, at: [43.78112, 11.28195], turn: 307, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 5, height: 70, stone: true}, phases: [[1932, now, whole]], built: "1932",
+   text: "The slim tower on the east side of the pitch.", wiki: Stadio_Artemio_Franchi}
+- {id: palasport, name: Nelson Mandela Forum, osm: w43976329, turn: 33, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: concrete, roof: flat}, phases: [[1985, now, whole]], built: "1985",
+   text: "The city's hall for concerts and sports.", wiki: Nelson_Mandela_Forum}
+- {id: archivio, name: State Archives, osm: w73028002, turn: 280, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: concrete, storey: 4.5, roof: flat}, phases: [[1988, now, whole]], built: "1974 to 1988",
+   text: "Seventy-five kilometres of shelves of papers from the 8th century on, moved out of the Uffizi in 1987 and 1988.", wiki: State_Archives_of_Florence}
+- {id: justice, name: Palace of Justice, osm: w83535818, turn: 224, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 42, wall: concrete, storey: 4, roof: flat}, phases: [[2012, now, whole]], built: "2000 to 2012",
+   text: "Leonardo Ricci drew these jagged towers in the 1980s, up to 76 metres high, for the new quarter of Novoli. He did not live to see them.", wiki: "it:Palazzo_di_Giustizia_(Firenze)"}
+- {id: opera, name: Opera di Firenze, osm: r3609352, turn: 214, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: concrete, roof: flat, towers: [{at: [20, 10], side: 30, height: 37}]}, phases: [[2014, now, whole]], built: "2008 to 2014",
+   text: "The house of the Maggio Musicale, Italy's oldest music festival, held since 1933.", wiki: Teatro_del_Maggio_Musicale_Fiorentino}
+- {id: comunale, name: Teatro Comunale, at: [43.77520, 11.24020], turn: 200, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 48, depth: 70, height: 20, style: plaster, roof: hip}, phases: [[1862, 2014, whole]], built: "1862",
+   text: "An open arena that got its roof in 1882, home of the Maggio Musicale until the new opera opened.", wiki: "Teatro_Comunale,_Florence"}
+
+# Villas and churches around the city
+- {id: careggi, name: Villa Medici at Careggi, osm: w120394014, turn: 198, rank: 2, evidence: standing,
+   shape: {kind: comune, width: 34, depth: 42, height: 17}, phases: [[1417, now, whole]], built: "bought in 1417, enlarged by Michelozzo",
+   text: "Marsilio Ficino gathered the friends of Plato here. Cosimo de' Medici died in it in 1464, and Lorenzo in 1492.", wiki: Villa_Medici_at_Careggi}
+- {id: petraia, name: Villa La Petraia, osm: r9962141, turn: 204, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles, towers: [{at: [0, 4], side: 8, height: 32}]}, phases: [[1364, now, whole]], built: "14th century, rebuilt from 1588",
+   text: "A villa of the Medici above terraces of gardens, later a favourite house of King Victor Emmanuel II.", wiki: Villa_La_Petraia}
+- {id: castello, name: Villa di Castello, osm: r2004952, turn: 217, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: tiles}, phases: [[1427, now, whole]], built: "before 1427, its garden from 1538",
+   text: "Cosimo I grew up here. Botticelli's Birth of Venus hung in it, and its garden was a pattern for others across Europe. The Accademia della Crusca, which keeps the Italian language, has its seat in it.", wiki: Villa_di_Castello}
+- {id: villa-medici-fiesole, name: Villa Medici in Fiesole, at: [43.80560, 11.28880], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: block, width: 30, depth: 25, height: 15, style: plaster, roof: hip}, phases: [[1457, now, whole]], built: "1451 to 1457",
+   text: "Often called the first villa made only for its view and its garden.", wiki: "Villa_Medici,_Fiesole"}
+- {id: fiesole-cathedral, name: Fiesole Cathedral, osm: w140234638, turn: 211, rank: 2, evidence: standing,
+   shape: {kind: toscana, width: 21, depth: 50, height: 16, front: rough, tower: {x: 14, y: 6, side: 6, height: 38, top: 42}},
+   phases: [[1028, 1213, whole, {kind: toscana, width: 21, depth: 40, height: 14, front: rough}], [1213, now, whole]], built: "1028, its bell tower 1213",
+   text: "Bishop Jacopo the Bavarian built it inside the town with stones of older buildings.", wiki: Fiesole_Cathedral}
+- {id: badia-fiesolana, name: Badia Fiesolana, osm: w184277050, turn: 294, rank: 2, evidence: standing,
+   shape: {kind: toscana, width: 20, depth: 50, height: 18, open: true, front: rough}, phases: [[1028, now, whole]], built: "1025 to 1028, rebuilt 1456 to 1467",
+   text: "The cathedral of Fiesole until 1028. A small old front of white and green marble is set in its bare one. The European University Institute has worked here since 1976.", wiki: Badia_Fiesolana}
+- {id: vincigliata, name: Castle of Vincigliata, osm: r6879639, turn: 142, rank: 3, evidence: standing,
+   shape: {kind: comune, width: 24, depth: 24, height: 13, tower: {at: [-6, 6], side: 7, height: 30}}, phases: [[1200, 1400, whole], [1400, 1855, ruin], [1865, now, whole]], built: "13th century, rebuilt 1855 to 1865",
+   text: "John Temple Leader, a rich Englishman, built this ruin up into a castle of his dreams. It held captured British generals in the Second World War.", wiki: Vincigliata}
+- {id: villa-demidoff, name: Villa Demidoff, osm: w182673309, turn: 197, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster}, phases: [[1872, now, whole]], built: "1872",
+   text: "The Demidoff family lived in this wing of the lost Medici villa of Pratolino.", wiki: Villa_di_Pratolino}
+- {id: pratolino, name: Villa of Pratolino, at: [43.85930, 11.30430], turn: 190, rank: 2, evidence: inferred,
+   shape: {kind: block, width: 60, depth: 36, height: 20, style: plaster, roof: hip}, phases: [[1581, 1822, whole]], built: "1569 to 1581",
+   text: "Buontalenti built it for Francesco I, with grottoes and moving figures driven by water. The grand duke Ferdinand III had it blown up in 1822.", wiki: Villa_di_Pratolino}
+- {id: colossus, name: Apennine Colossus, at: [43.86120, 11.30350], turn: 190, rank: 2, evidence: standing,
+   shape: {kind: statue, height: 11}, phases: [[1580, now, whole]], built: "about 1580",
+   text: "Giambologna's giant of brick and stone bends over a pond, with rooms inside his body.", wiki: Apennine_Colossus}
+- {id: indiano, name: Monument to the Indian, at: [43.79070, 11.19750], turn: 300, rank: 3, evidence: standing,
+   shape: {kind: shrine, side: 6, foot: 2.5, height: 11, square: true}, phases: [[1874, now, whole]], built: "1870s",
+   text: "The young maharaja Rajaram of Kolhapur died in Florence in 1870 and was burnt here, where two rivers meet, as his faith asks.", wiki: "it:Monumento_all'Indiano"}
+- {id: war-cemetery, name: Florence War Cemetery, at: [43.76918, 11.34310], turn: 200, rank: 3, evidence: standing,
+   shape: {kind: obelisk, height: 6}, phases: [[1946, now, whole]], built: "chosen in November 1944",
+   text: "Soldiers of the Commonwealth who fell around the city in the summer of 1944 lie here by the river.", wiki: "Florence_War_Cemetery"}

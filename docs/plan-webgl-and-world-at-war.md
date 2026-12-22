@@ -1003,6 +1003,16 @@ A town of Mats's choice, smaller than the capitals, from a bay of the Gulf of Bo
 - **Speed** on this Linux machine's graphics card while the map turns over the middle: 60 frames a second at a phone's size (1.9 ms and 4.4 million triangles in 1895, 2.0 ms today) and 2.5 ms with 6.5 million triangles at 1400 by 900 in 1925. It has not been measured on a real phone.
 - **Size:** 16 MB on disk for all dates. Deriving takes about 3 minutes.
 
+## The city of Florence (2026-12-22)
+
+The city on the Arno, from huts at a ford in 1000 BCE to today in 31 stages: the Etruscans of Fiesole, the colony of Florentia, Hadrian's bridge, the town of 1,000 people after the Gothic war, Margrave Hugh, Matilda's walls, the city of towers, the florin, the great works of 1299, the last walls and the flood of 1333, the Black Death, the Ciompi, the dome, Cosimo de' Medici, the Pazzi, Savonarola, David, the siege, Cosimo I, Galileo, the last of the Medici, the railways, the capital of Italy, the clearing of the Old Market, the station of 1934, the bridges of 1944, the flood of 1966, the bomb of 1993 and today.
+
+- **What is known:** 150 landmarks, most on their outlines in OpenStreetMap, sized by published figures where they exist. Seven new shapes draw the cathedral as it rose, the baptistery, Giotto's bell tower, the palaces of the commune, the churches with their finished or missing fronts, the Chapel of the Princes and the Ponte Vecchio. Today's 151,000 houses are OpenStreetMap's, and Istat's census of 2011 gives the periods in which the homes of each section were built. The last walls follow OpenStreetMap where they stand. The ground is TINITALY at 10 metres.
+- **What is estimated:** the year of a house within its census period, and of every house before 1919 from eleven drawn outlines of the city. The houses before today's stand on the same lots, which keeps the colony's grid in the middle. More than a hundred towers are known by name, but those here stand on lots drawn by chance. The Old Market with its ghetto, cleared from 1885, Faesulae and the villages are laid out by rule. The walls before 1284 are drawn to within tens of metres, and so are the places of the Capitolium, the baths and the temple of Isis.
+- **Known flaws:** the Arno keeps today's banks in every age, although it was wider and had islands, and the Mugnone and the moats are too narrow to show as water. The ground is today's, some metres above the Roman town. The flood of 1966 is told but not drawn. Prato lies just outside the ground that is drawn, so it is left out.
+- **Speed** on an M1 MacBook with 8 GB while the map turns over the middle, in a large sharp window: 40 frames a second today (23 ms and 3.5 million triangles) and 36 in 1400 (26 ms, 3.9 million). It has not been measured on a real phone.
+- **Size:** 13 MB on disk for all dates. Deriving takes 80 seconds.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

@@ -1,0 +1,347 @@
+# Where Florence was built up and when, its walls, bridges and streets. Places are latitude and longitude.
+# The outlines are drawn by hand from general knowledge of published maps (the plan of Stefano Buonsignori of 1584, the
+# plans of the capital years and the usual reconstructions of the walls) and are approximate. Houses inside them are
+# estimates: the pipeline lays out lots and gives each house its years (pipeline/src/atlas/derivations/florence/).
+
+# The city inside the last walls, where most houses that stand are old.
+old: [[43.77750, 11.24180], [43.78100, 11.24850], [43.78320, 11.25500], [43.78370, 11.26100], [43.78080, 11.26650], [43.77500, 11.26950], [43.77050, 11.27000], [43.76680, 11.26900],
+  [43.76560, 11.26500], [43.76350, 11.26350], [43.76330, 11.25750], [43.76230, 11.25300], [43.76100, 11.24250], [43.76500, 11.24110], [43.76800, 11.24050], [43.77080, 11.24020], [43.77300, 11.24150]]
+
+# The Mercato Vecchio and the ghetto, cleared from 1885 to 1895 for the Piazza della Repubblica and the blocks around it.
+# Today's houses here are of its years.
+cleared: [[43.77290, 11.25210], [43.77290, 11.25510], [43.77050, 11.25510], [43.77050, 11.25260], [43.77130, 11.25170], [43.77165, 11.25165]]
+
+# The streets on both sides of the Ponte Vecchio that the German army blew up in the night of 3 August 1944. Houses here
+# that are older than today's end then and are rebuilt a few years later.
+mined: [[43.76920, 11.25320], [43.76950, 11.25480], [43.76790, 11.25530], [43.76620, 11.25500], [43.76600, 11.25250], [43.76680, 11.25180], [43.76840, 11.25010], [43.76900, 11.24980], [43.76880, 11.25150]]
+
+# How much of the lots of the city that stood was built on, through its lean and full centuries. Between two years the
+# share runs straight. The Black Death of 1348 more than halved the people, and gardens stayed inside the walls until
+# the 19th century.
+occupied: [[30 BCE, 0.4], [50, 0.8], [200, 0.85], [400, 0.65], [540, 0.3], [600, 0.22], [774, 0.3], [1000, 0.55], [1172, 0.85], [1330, 0.97], [1350, 0.9], [1370, 0.75], [1450, 0.78],
+  [1550, 0.85], [1750, 0.92], [1870, 1]]
+
+# Towns and villages before today's lots, with the share of their lots that were built on in each year. Between two
+# years the share runs straight. A place belongs to the first quarter that holds it.
+early:
+  # Huts of the 10th to the 8th century BCE, known from their graves under the centre of the city.
+  - name: Village at the ford
+    lot: 260
+    levels: [[1000 BCE, 0], [950 BCE, 0.12], [850 BCE, 0.3], [740 BCE, 0.25], [690 BCE, 0]]
+    area: [[43.77200, 11.25200], [43.77190, 11.25500], [43.77030, 11.25500], [43.77030, 11.25200]]
+  # Vipsul or Visul, the Etruscan town on its hill, which became Roman Faesulae and then the seat of a bishop. Florence
+  # took it in 1125.
+  - name: Faesulae
+    lot: 260
+    levels: [[850 BCE, 0], [700 BCE, 0.06], [500 BCE, 0.15], [350 BCE, 0.4], [100 BCE, 0.5], [80 BCE, 0.35], [100, 0.5], [350, 0.35], [550, 0.15], [900, 0.2], [1120, 0.25], [1130, 0.08], [1500, 0.12], [1800, 0.15], [1860, 0]]
+    area: [[43.80830, 11.28900], [43.80960, 11.29200], [43.80930, 11.29550], [43.80720, 11.29650], [43.80500, 11.29500], [43.80450, 11.29150], [43.80600, 11.28870]]
+
+# The quarter that was cleared from 1885, with its crooked lanes, towers and courts on the lots of the Roman town.
+lost:
+  - name: Mercato Vecchio
+    levels: [[35 BCE, 0], [18 BCE, 0.5], [100, 0.8], [250, 0.8], [400, 0.6], [560, 0.25], [780, 0.35], [1000, 0.65], [1172, 0.92], [1330, 0.98], [1370, 0.85], [1550, 0.95], [1884, 0.95]]
+    area: [[43.77290, 11.25210], [43.77290, 11.25510], [43.77050, 11.25510], [43.77050, 11.25260], [43.77130, 11.25170], [43.77165, 11.25165]]
+
+# The ground lived on by each year. Today's lots take the year of their first house from it: some time between the
+# outline that first holds them and the one before. Outside the last outline, satellites tell when the ground was built on.
+growth:
+  # The colony inside its walls.
+  - year: 15 BCE
+    areas:
+      - [[43.77325, 11.25150], [43.77325, 11.25780], [43.76990, 11.25780], [43.76980, 11.25500], [43.77000, 11.25150]]
+  # The suburbs down to the river port, to the theatre and the baths, and over the bridge along the Via Cassia.
+  - year: 150
+    areas:
+      - [[43.77430, 11.25100], [43.77430, 11.25780], [43.77200, 11.25950], [43.76850, 11.26080], [43.76720, 11.25750], [43.76830, 11.25450], [43.76850, 11.25200], [43.76980, 11.25020], [43.77250, 11.25050]]
+      - [[43.76750, 11.25200], [43.76740, 11.25400], [43.76620, 11.25400], [43.76560, 11.25100], [43.76620, 11.25030]]
+  # Matilda's city of 1078, and the boroughs at its gates.
+  - year: 1078
+    areas:
+      - [[43.77450, 11.25080], [43.77450, 11.25800], [43.77200, 11.25950], [43.76850, 11.26000], [43.76720, 11.25750], [43.76820, 11.25450], [43.76860, 11.25150], [43.76980, 11.25000], [43.77250, 11.25020]]
+      - [[43.76750, 11.25150], [43.76740, 11.25420], [43.76600, 11.25420], [43.76530, 11.25050], [43.76620, 11.25000]]
+  # Inside the walls of 1172 to 1175, with the three boroughs over the river.
+  - year: 1180
+    areas:
+      - [[43.77000, 11.24800], [43.77220, 11.24870], [43.77320, 11.25000], [43.77540, 11.25230], [43.77600, 11.25450], [43.77490, 11.25650], [43.77380, 11.25920], [43.77220, 11.26120], [43.76970, 11.26060],
+         [43.76720, 11.25960], [43.76740, 11.25600], [43.76830, 11.25300], [43.76930, 11.25000]]
+      - [[43.76860, 11.24950], [43.76760, 11.25300], [43.76740, 11.25450], [43.76620, 11.25700], [43.76550, 11.25620], [43.76580, 11.25300], [43.76430, 11.24850], [43.76480, 11.24720], [43.76700, 11.24800], [43.76820, 11.24850]]
+  # The boroughs of the 13th century along the roads out: Ognissanti, San Gallo, Pinti, Santa Croce, San Frediano, San Niccolò.
+  - year: 1290
+    areas:
+      - [[43.77220, 11.24450], [43.77430, 11.24650], [43.77620, 11.24850], [43.77730, 11.25100], [43.77900, 11.25600], [43.78100, 11.25900], [43.78050, 11.26080], [43.77750, 11.26000], [43.77500, 11.26250],
+         [43.77200, 11.26550], [43.77000, 11.26600], [43.76800, 11.26450], [43.76690, 11.26250], [43.76720, 11.25600], [43.76830, 11.25300], [43.76930, 11.25000], [43.77080, 11.24700]]
+      - [[43.76980, 11.24400], [43.76860, 11.24950], [43.76760, 11.25300], [43.76740, 11.25450], [43.76620, 11.25800], [43.76580, 11.26150], [43.76470, 11.26150], [43.76500, 11.25600], [43.76560, 11.25300], [43.76300, 11.24700],
+         [43.76200, 11.24420], [43.76300, 11.24350], [43.76550, 11.24500], [43.76800, 11.24350]]
+  # Great Florence before the plague, almost up to its new walls.
+  - year: 1335
+    areas:
+      - [[43.77320, 11.24250], [43.77650, 11.24400], [43.77850, 11.24800], [43.77950, 11.25100], [43.78050, 11.25600], [43.78280, 11.26050], [43.78200, 11.26230], [43.77900, 11.26150], [43.77720, 11.26650], [43.77450, 11.26600],
+         [43.77180, 11.26950], [43.77050, 11.26980], [43.76850, 11.26750], [43.76690, 11.26450], [43.76700, 11.25800], [43.76830, 11.25300], [43.76930, 11.25000], [43.77150, 11.24550]]
+      - [[43.77050, 11.24050], [43.76990, 11.24350], [43.76860, 11.24950], [43.76760, 11.25300], [43.76740, 11.25450], [43.76630, 11.25800], [43.76560, 11.26350], [43.76450, 11.26350], [43.76500, 11.25600], [43.76560, 11.25300],
+         [43.76350, 11.24800], [43.76120, 11.24300], [43.76180, 11.24180], [43.76550, 11.24380], [43.76750, 11.24200], [43.76900, 11.24050]]
+  # The city of the grand dukes: new streets towards the wall in the north and the west.
+  - year: 1620
+    areas:
+      - [[43.77500, 11.24150], [43.77850, 11.24450], [43.78050, 11.24900], [43.78150, 11.25500], [43.78330, 11.26050], [43.78200, 11.26350], [43.77950, 11.26400], [43.77800, 11.26750], [43.77450, 11.26800],
+         [43.77180, 11.27000], [43.77000, 11.27000], [43.76750, 11.26850], [43.76680, 11.26450], [43.76700, 11.25800], [43.76830, 11.25300], [43.76930, 11.25000], [43.77150, 11.24500]]
+      - [[43.77080, 11.24020], [43.76990, 11.24350], [43.76860, 11.24950], [43.76760, 11.25300], [43.76740, 11.25450], [43.76630, 11.25800], [43.76550, 11.26450], [43.76380, 11.26380], [43.76450, 11.25600], [43.76500, 11.25200],
+         [43.76350, 11.24800], [43.76080, 11.24280], [43.76180, 11.24150], [43.76550, 11.24250], [43.76750, 11.24080]]
+  # The new quarters of the last grand dukes, round the Piazza dell'Indipendenza and at Barbano.
+  - year: 1855
+    areas:
+      - [[43.77600, 11.24100], [43.77980, 11.24500], [43.78150, 11.24950], [43.78230, 11.25400], [43.78370, 11.26100], [43.78250, 11.26450], [43.77950, 11.26750], [43.77500, 11.26950], [43.77050, 11.27050],
+         [43.76680, 11.26950], [43.76660, 11.26450], [43.76700, 11.25800], [43.76830, 11.25300], [43.76930, 11.25000], [43.77150, 11.24450]]
+      - [[43.77100, 11.24000], [43.76990, 11.24350], [43.76860, 11.24950], [43.76760, 11.25300], [43.76740, 11.25450], [43.76630, 11.25800], [43.76550, 11.26500], [43.76350, 11.26400], [43.76420, 11.25600], [43.76480, 11.25200],
+         [43.76350, 11.24800], [43.76050, 11.24280], [43.76180, 11.24130], [43.76800, 11.24030]]
+  # The capital's ring of boulevards, with new quarters at the Mattonaia, San Jacopino, the Savonarola and outside San Frediano.
+  - year: 1885
+    areas:
+      - [[43.77650, 11.23800], [43.78050, 11.24300], [43.78350, 11.24750], [43.78450, 11.25300], [43.78650, 11.25800], [43.78700, 11.26300], [43.78450, 11.26750], [43.78000, 11.27150], [43.77500, 11.27350], [43.77000, 11.27600],
+         [43.76650, 11.27500], [43.76640, 11.26450], [43.76700, 11.25800], [43.76830, 11.25300], [43.76930, 11.25000], [43.77180, 11.24300], [43.77350, 11.23900]]
+      - [[43.77150, 11.23500], [43.77100, 11.24050], [43.76990, 11.24350], [43.76860, 11.24950], [43.76760, 11.25300], [43.76740, 11.25450], [43.76630, 11.25800], [43.76550, 11.26650], [43.76250, 11.26450], [43.76350, 11.25600], [43.76400, 11.25200],
+         [43.76250, 11.24800], [43.75950, 11.24250], [43.76180, 11.24000], [43.76700, 11.23900], [43.76900, 11.23500]]
+  # The plan of Poggi filled: the Campo di Marte, the Cure, San Salvi, Rifredi and the Pignone.
+  - year: 1915
+    areas:
+      - [[43.78050, 11.23300], [43.78550, 11.24000], [43.79000, 11.24000], [43.79450, 11.23900], [43.79700, 11.24400], [43.79200, 11.25000], [43.79000, 11.25900], [43.79100, 11.26800], [43.78700, 11.27500], [43.78000, 11.28000], [43.77400, 11.28400],
+         [43.76900, 11.28600], [43.76650, 11.28300], [43.76640, 11.26450], [43.76700, 11.25800], [43.76830, 11.25300], [43.76930, 11.25000], [43.77180, 11.24300], [43.77500, 11.23500]]
+      - [[43.77250, 11.22800], [43.77100, 11.24050], [43.76990, 11.24350], [43.76860, 11.24950], [43.76760, 11.25300], [43.76740, 11.25450], [43.76630, 11.25800], [43.76550, 11.27600], [43.76250, 11.27400], [43.76250, 11.26450], [43.76350, 11.25600],
+         [43.76250, 11.25000], [43.75700, 11.24400], [43.75900, 11.23800], [43.76600, 11.23500], [43.76850, 11.22800]]
+  # Between the wars: Novoli's edge, Statuto, Coverciano, the Gavinana and the Via Pisana.
+  - year: 1940
+    areas:
+      - [[43.78550, 11.22300], [43.79200, 11.23000], [43.80100, 11.23000], [43.80500, 11.24000], [43.80000, 11.25300], [43.79500, 11.26000], [43.79400, 11.27200], [43.78700, 11.28000], [43.78300, 11.29200], [43.77500, 11.30000],
+         [43.76750, 11.30200], [43.76600, 11.28300], [43.76640, 11.26450], [43.76700, 11.25800], [43.76830, 11.25300], [43.76930, 11.25000], [43.77180, 11.24300], [43.77700, 11.22900]]
+      - [[43.77500, 11.21500], [43.77100, 11.24050], [43.76990, 11.24350], [43.76860, 11.24950], [43.76760, 11.25300], [43.76740, 11.25450], [43.76630, 11.25800], [43.76530, 11.28800], [43.75800, 11.28600], [43.75800, 11.27400], [43.76250, 11.26450],
+         [43.76350, 11.25600], [43.76250, 11.25000], [43.75600, 11.24400], [43.75800, 11.23500], [43.76500, 11.22800], [43.76700, 11.21500]]
+
+# Villages and towns around the city until it reached them, laid out by rule. `at` is near their old church or square,
+# and they take their place from today's oldest houses close by. `radius` is in metres.
+villages:
+  - {name: Fiesole, at: [43.80690, 11.29250], radius: 230, levels: [[1130, 0.1], [1400, 0.25], [1800, 0.4], [1900, 0.5], [1960, 0]]}
+  - {name: San Domenico, at: [43.80010, 11.28300], radius: 110, levels: [[1400, 0.1], [1800, 0.25], [1950, 0]]}
+  - {name: Settignano, at: [43.78330, 11.32250], radius: 200, levels: [[1100, 0.2], [1500, 0.4], [1850, 0.55], [1960, 0]]}
+  - {name: Ponte a Mensola, at: [43.77830, 11.31000], radius: 130, levels: [[1100, 0.2], [1600, 0.35], [1950, 0]]}
+  - {name: Coverciano, at: [43.77650, 11.30050], radius: 130, levels: [[1300, 0.15], [1800, 0.35], [1940, 0]]}
+  - {name: Rovezzano, at: [43.76800, 11.31250], radius: 200, levels: [[1100, 0.25], [1500, 0.4], [1850, 0.6], [1960, 0]]}
+  - {name: Badia a Ripoli, at: [43.75750, 11.28950], radius: 150, levels: [[800, 0.12], [1300, 0.25], [1850, 0.5], [1950, 0]]}
+  - {name: Bagno a Ripoli, at: [43.75100, 11.32000], radius: 200, levels: [[1100, 0.15], [1600, 0.35], [1850, 0.5], [1965, 0]]}
+  - {name: Ponte a Ema, at: [43.74150, 11.29500], radius: 160, levels: [[1200, 0.2], [1600, 0.35], [1850, 0.5], [1965, 0]]}
+  - {name: Grassina, at: [43.72750, 11.29350], radius: 200, levels: [[1200, 0.15], [1600, 0.3], [1880, 0.5], [1965, 0]]}
+  - {name: Antella, at: [43.72500, 11.32100], radius: 170, levels: [[1100, 0.2], [1600, 0.35], [1880, 0.5], [1965, 0]]}
+  - {name: Pian dei Giullari, at: [43.74950, 11.25550], radius: 150, levels: [[1200, 0.15], [1500, 0.35], [1950, 0]]}
+  - {name: Galluzzo, at: [43.73900, 11.22650], radius: 230, levels: [[1100, 0.15], [1500, 0.35], [1850, 0.55], [1950, 0]]}
+  - {name: Tavarnuzze, at: [43.71000, 11.21600], radius: 180, levels: [[1200, 0.12], [1700, 0.3], [1880, 0.45], [1965, 0]]}
+  - {name: Impruneta, at: [43.68480, 11.25450], radius: 260, levels: [[1060, 0.2], [1400, 0.4], [1850, 0.6], [1960, 0]]}
+  - {name: Soffiano, at: [43.76450, 11.21700], radius: 130, levels: [[1100, 0.15], [1600, 0.3], [1940, 0]]}
+  - {name: Legnaia, at: [43.77050, 11.21300], radius: 180, levels: [[1100, 0.2], [1500, 0.4], [1850, 0.55], [1945, 0]]}
+  - {name: Ponte a Greve, at: [43.76750, 11.19000], radius: 170, levels: [[1200, 0.15], [1600, 0.35], [1850, 0.5], [1960, 0]]}
+  - {name: Scandicci, at: [43.75450, 11.18500], radius: 180, levels: [[1300, 0.1], [1700, 0.25], [1880, 0.4], [1960, 0]]}
+  - {name: Badia a Settimo, at: [43.77900, 11.15050], radius: 180, levels: [[1000, 0.15], [1400, 0.3], [1850, 0.4], [1965, 0]]}
+  - {name: Lastra a Signa, at: [43.76950, 11.10700], radius: 230, levels: [[1200, 0.2], [1420, 0.55], [1850, 0.7], [1960, 0]]}
+  - {name: Signa, at: [43.78150, 11.09750], radius: 230, levels: [[964, 0.2], [1400, 0.4], [1850, 0.6], [1960, 0]]}
+  - {name: San Donnino, at: [43.79100, 11.15200], radius: 180, levels: [[1200, 0.15], [1600, 0.35], [1850, 0.5], [1965, 0]]}
+  - {name: Brozzi, at: [43.79300, 11.16800], radius: 230, levels: [[1100, 0.2], [1500, 0.4], [1850, 0.6], [1960, 0]]}
+  - {name: Peretola, at: [43.79480, 11.20300], radius: 200, levels: [[1100, 0.2], [1500, 0.45], [1850, 0.6], [1950, 0]]}
+  - {name: Novoli, at: [43.79300, 11.21900], radius: 130, levels: [[1200, 0.12], [1700, 0.3], [1940, 0]]}
+  - {name: Rifredi, at: [43.79900, 11.23950], radius: 200, levels: [[1100, 0.2], [1500, 0.35], [1850, 0.55], [1925, 0]]}
+  - {name: Careggi, at: [43.80800, 11.24700], radius: 120, levels: [[1300, 0.12], [1700, 0.25], [1940, 0]]}
+  - {name: Castello, at: [43.81700, 11.22700], radius: 200, levels: [[1100, 0.2], [1550, 0.4], [1850, 0.55], [1950, 0]]}
+  - {name: Quinto, at: [43.82650, 11.21500], radius: 180, levels: [[1100, 0.2], [1550, 0.35], [1850, 0.5], [1955, 0]]}
+  - {name: Sesto Fiorentino, at: [43.83350, 11.20000], radius: 320, levels: [[900, 0.2], [1400, 0.35], [1850, 0.6], [1955, 0]]}
+  - {name: Calenzano, at: [43.86250, 11.16600], radius: 170, levels: [[1100, 0.2], [1500, 0.4], [1850, 0.45], [1965, 0]]}
+  - {name: Campi Bisenzio, at: [43.82500, 11.13300], radius: 300, levels: [[1100, 0.25], [1500, 0.5], [1850, 0.65], [1960, 0]]}
+  - {name: Trespiano, at: [43.82450, 11.28250], radius: 130, levels: [[1200, 0.15], [1700, 0.3], [1950, 0]]}
+  - {name: Compiobbi, at: [43.77600, 11.35800], radius: 130, levels: [[1200, 0.15], [1700, 0.35], [1965, 0]]}
+  - {name: Ponte a Rifredi, at: [43.79500, 11.24000], radius: 130, levels: [[1300, 0.15], [1700, 0.35], [1915, 0]]}
+  - {name: Le Cure, at: [43.78680, 11.26850], radius: 130, levels: [[1300, 0.12], [1750, 0.35], [1890, 0]]}
+
+# Squares and grounds without ordinary houses, in the years they were kept open.
+squares:
+  # The forum of the colony where the Piazza della Repubblica is now, then the smaller Old Market.
+  - {name: Forum, from: 25 BCE, to: 650, area: [[43.77100, 11.25370], [43.77100, 11.25470], [43.77200, 11.25470], [43.77200, 11.25370]]}
+  - {name: Mercato Vecchio, from: 900, to: 1888, area: [[43.77115, 11.25380], [43.77115, 11.25450], [43.77180, 11.25450], [43.77180, 11.25380]]}
+  - {name: Piazza della Repubblica, from: 1888, to: now, area: [[43.77112, 11.25351], [43.77111, 11.25449], [43.77190, 11.25452], [43.77191, 11.25353]]}
+  # Begun where the houses of the Uberti were pulled down.
+  - {name: Piazza della Signoria, from: 1268, to: now, area: [[43.76941, 11.25513], [43.76915, 11.25591], [43.76950, 11.25601], [43.76949, 11.25654], [43.76992, 11.25677], [43.77002, 11.25522]]}
+  - {name: Piazza San Giovanni, from: 500, to: now, area: [[43.77289, 11.25442], [43.77273, 11.25454], [43.77282, 11.25534], [43.77338, 11.25536], [43.77351, 11.25450]]}
+  - {name: Piazza del Duomo, from: 1296, to: now, area: [[43.77356, 11.25531], [43.77262, 11.25532], [43.77255, 11.25788], [43.77325, 11.25770], [43.77368, 11.25709], [43.77369, 11.25684], [43.77351, 11.25652]]}
+  - {name: Piazza Santa Croce, from: 1230, to: now, area: [[43.76895, 11.26045], [43.76834, 11.26197], [43.76893, 11.26244], [43.76939, 11.26082]]}
+  - {name: Piazza Santa Maria Novella, from: 1287, to: now, area: [[43.77322, 11.24877], [43.77276, 11.24949], [43.77330, 11.25004], [43.77344, 11.25023], [43.77420, 11.25006], [43.77421, 11.24917]]}
+  - {name: Piazza dell'Unità Italiana, from: 1287, to: now, area: [[43.77505, 11.24984], [43.77467, 11.24982], [43.77453, 11.25026], [43.77483, 11.25123], [43.77526, 11.25076]]}
+  - {name: Piazza San Lorenzo, from: 1420, to: now, area: [[43.77505, 11.25404], [43.77494, 11.25464], [43.77464, 11.25455], [43.77458, 11.25498], [43.77506, 11.25514], [43.77540, 11.25410]]}
+  - {name: Piazza della Santissima Annunziata, from: 1300, to: now, area: [[43.77638, 11.26006], [43.77603, 11.26062], [43.77654, 11.26113], [43.77685, 11.26066]]}
+  - {name: Piazza San Marco, from: 1300, to: now, area: [[43.77780, 11.25805], [43.77740, 11.25906], [43.77792, 11.25949], [43.77836, 11.25848]]}
+  - {name: Piazza del Carmine, from: 1317, to: now, area: [[43.76845, 11.24336], [43.76803, 11.24412], [43.76942, 11.24509], [43.76948, 11.24491], [43.76889, 11.24444], [43.76911, 11.24389]]}
+  - {name: Piazza Santo Spirito, from: 1301, to: now, area: [[43.76655, 11.24780], [43.76620, 11.24840], [43.76680, 11.24890], [43.76712, 11.24800]]}
+  - {name: Piazza dei Pitti, from: 1458, to: now, area: [[43.76524, 11.24875], [43.76489, 11.24905], [43.76569, 11.25085], [43.76624, 11.25061], [43.76540, 11.24885]]}
+  - {name: Piazza Ognissanti, from: 1256, to: now, area: [[43.77209, 11.24498], [43.77186, 11.24560], [43.77217, 11.24597], [43.77250, 11.24554]]}
+  - {name: Piazza dell'Indipendenza, from: 1845, to: now, area: [[43.77933, 11.25246], [43.77878, 11.25373], [43.78050, 11.25518], [43.78060, 11.25514], [43.78110, 11.25398]]}
+  - {name: Piazza d'Azeglio, from: 1866, to: now, area: [[43.77410, 11.26652], [43.77346, 11.26764], [43.77349, 11.26783], [43.77469, 11.26890], [43.77479, 11.26888], [43.77534, 11.26776]]}
+  - {name: Piazza Beccaria, from: 1870, to: now, area: [[43.77073, 11.27014], [43.77034, 11.27049], [43.77024, 11.27124], [43.77034, 11.27152], [43.77065, 11.27172], [43.77089, 11.27164], [43.77109, 11.27139], [43.77120, 11.27072], [43.77109, 11.27035]]}
+  - {name: Piazza della Libertà, from: 1870, to: now, area: [[43.78480, 11.26100], [43.78380, 11.26060], [43.78320, 11.26200], [43.78360, 11.26280], [43.78450, 11.26290]]}
+  - {name: Piazza dei Ciompi, from: 1936, to: now, area: [[43.77096, 11.26443], [43.77082, 11.26491], [43.77141, 11.26526], [43.77140, 11.26470]]}
+  - {name: Piazzale Michelangelo, from: 1869, to: now, area: [[43.76270, 11.26393], [43.76226, 11.26438], [43.76214, 11.26493], [43.76226, 11.26562], [43.76239, 11.26595], [43.76296, 11.26602], [43.76324, 11.26417]]}
+  - {name: Campo di Marte, from: 1890, to: 1931, area: [[43.78150, 11.27900], [43.78300, 11.28350], [43.77850, 11.28700], [43.77700, 11.28250]]}
+  # The forum of Faesulae, and the square of the cathedral on it.
+  - {name: Piazza Mino, from: 80 BCE, to: now, area: [[43.80698, 11.29186], [43.80625, 11.29335], [43.80686, 11.29371], [43.80701, 11.29273], [43.80726, 11.29221]]}
+
+# Gardens and groves, with trees in them. `spread` is the square metres for each tree, and `wood` makes them mostly
+# broad-leaved. Today's parks come from OpenStreetMap from 1890 on.
+gardens:
+  - {name: Boboli Gardens, from: 1550, to: 1890, spread: 130, area: [[43.76539, 11.25080], [43.76619, 11.25180], [43.76539, 11.25301], [43.76486, 11.25321], [43.76400, 11.25355], [43.76297, 11.25316], [43.76184, 11.25264]]}
+  - {name: Boboli Gardens, wood: true, from: 1618, to: 1890, spread: 110, area: [[43.76439, 11.25012], [43.76184, 11.25264], [43.76128, 11.25012], [43.76089, 11.24718], [43.76040, 11.24459], [43.76071, 11.24225], [43.76106, 11.24230], [43.76367, 11.24569], [43.76345, 11.24743]]}
+  - {name: Cascine, wood: true, from: 1563, to: 1890, spread: 260, area: [[43.79013, 11.19678], [43.78877, 11.20010], [43.78612, 11.20513], [43.78244, 11.21337], [43.78036, 11.21856], [43.77762, 11.22599], [43.77527, 11.23464], [43.77613, 11.23455], [43.77774, 11.23105],
+      [43.77823, 11.22942], [43.78086, 11.22302], [43.78200, 11.22068], [43.78380, 11.21706], [43.78700, 11.21000], [43.79100, 11.20100]]}
+  - {name: Giardino dei Semplici, from: 1545, to: 1890, spread: 110, area: [[43.77862, 11.26007], [43.77804, 11.26136], [43.77856, 11.26193], [43.77810, 11.26284], [43.77851, 11.26329], [43.77984, 11.26102]]}
+  - {name: Giardino della Gherardesca, from: 1590, to: 1890, spread: 130, area: [[43.77744, 11.26405], [43.77648, 11.26595], [43.77791, 11.26704], [43.77994, 11.26534], [43.77890, 11.26419]]}
+  - {name: Giardino Torrigiani, from: 1815, to: 1890, spread: 120, area: [[43.76660, 11.24099], [43.76295, 11.24147], [43.76299, 11.24302], [43.76511, 11.24358], [43.76609, 11.24302], [43.76681, 11.24151]]}
+  - {name: Orti Oricellari, from: 1498, to: 1890, spread: 110, area: [[43.77602, 11.24323], [43.77539, 11.24367], [43.77551, 11.24417], [43.77608, 11.24440], [43.77653, 11.24372]]}
+  - {name: Garden of Castello, from: 1538, to: 1890, spread: 160, area: [[43.82002, 11.22761], [43.81876, 11.22978], [43.82089, 11.23213], [43.82206, 11.23029]]}
+  - {name: Park of Pratolino, wood: true, from: 1570, to: 1890, spread: 420, area: [[43.85000, 11.30045], [43.85250, 11.29700], [43.85800, 11.29500], [43.86350, 11.29950], [43.86350, 11.31000], [43.85887, 11.30943], [43.85363, 11.30602]]}
+  # Orchards and kitchen gardens of the convents between the last houses and the wall.
+  - {name: Orchards by the north wall, from: 1335, to: 1845, spread: 190, area: [[43.77750, 11.24250], [43.78030, 11.24850], [43.78200, 11.25500], [43.78050, 11.25550], [43.77880, 11.24900], [43.77600, 11.24450]]}
+  - {name: Orchards by the east wall, from: 1335, to: 1862, spread: 190, area: [[43.78150, 11.26350], [43.77950, 11.26720], [43.77450, 11.26900], [43.77350, 11.26600], [43.77700, 11.26600], [43.77950, 11.26250]]}
+  - {name: Orchards of the Camaldoli and the Carmine, from: 1335, to: 1870, spread: 190, area: [[43.76780, 11.24090], [43.76820, 11.24260], [43.76580, 11.24480], [43.76300, 11.24330], [43.76200, 11.24180]]}
+  # The wood of oaks on the slope below San Miniato, and the hills towards Fiesole.
+  - {name: Monte alle Croci, wood: true, from: 1000 BCE, to: 1500, spread: 260, area: [[43.76350, 11.26250], [43.76300, 11.26700], [43.75800, 11.26850], [43.75750, 11.26300], [43.76050, 11.26150]]}
+  - {name: Monte Ceceri, wood: true, from: 1000 BCE, to: 1890, spread: 420, area: [[43.80450, 11.29700], [43.80400, 11.30600], [43.79700, 11.31000], [43.79400, 11.30200], [43.80000, 11.29600]]}
+
+# Walls. `points` is a line drawn by hand, and `osm` names stretches that stand.
+walls:
+  # The brick walls of the colony with round towers, dated by digs under the Via del Proconsolo to 30 to 15 BCE. They stood,
+  # patched, until the Middle Ages.
+  - {name: Walls of Florentia, around: [43.77160, 11.25460], from: 20 BCE, to: 1050, width: 2, height: 8, surface: brick, towers: 60, tower: [6, 6, 3],
+     points: [[43.77330, 11.25140], [43.77330, 11.25785], [43.76985, 11.25785], [43.76970, 11.25500], [43.76990, 11.25140], [43.77330, 11.25140]]}
+  # Matilda of Tuscany's walls of 1078 took in the baptistery and the cathedral of Santa Reparata, and ran down to the river.
+  - {name: Walls of Matilda, around: [43.77100, 11.25460], from: 1078, to: 1175, width: 2, height: 9, surface: tuff, towers: 60, tower: [6, 6, 4],
+     points: [[43.76870, 11.25120], [43.77000, 11.25090], [43.77330, 11.25100], [43.77440, 11.25250], [43.77430, 11.25780], [43.77250, 11.25840], [43.76980, 11.25830], [43.76750, 11.25700]]}
+  # The first walls of the commune. Later houses grew over them, and streets such as the Via de' Fossi and the Via del
+  # Giglio still follow them.
+  - {name: Walls of 1172 to 1175, around: [43.77100, 11.25460], from: 1175, to: 1330, width: 2.2, height: 11, surface: tuff, towers: 75, tower: [7, 7, 8],
+     points: [[43.77020, 11.24800], [43.77220, 11.24870], [43.77320, 11.25000], [43.77540, 11.25230], [43.77600, 11.25450], [43.77490, 11.25650], [43.77380, 11.25920], [43.77220, 11.26120], [43.76970, 11.26060], [43.76750, 11.25970], [43.76690, 11.25945]]}
+  # Over the river the backs of the houses and a palisade closed the boroughs until about 1258, when walls were begun there.
+  - {name: Walls of the Oltrarno, around: [43.76650, 11.25100], from: 1258, to: 1330, width: 2, height: 9, surface: tuff, towers: 85, tower: [6, 6, 5],
+     points: [[43.76900, 11.24650], [43.76620, 11.24650], [43.76380, 11.24780], [43.76480, 11.25150], [43.76510, 11.25500], [43.76560, 11.25800], [43.76580, 11.25880]]}
+  # The last walls, 8.5 km long with 73 towers, begun in 1284 and closed in 1333. These stretches stand in the Oltrarno.
+  - {name: Walls of 1333, around: [43.76900, 11.25500], from: 1333, to: now, width: 2, height: 11, surface: tuff, towers: 115, tower: [8, 10, 5], merlons: 3,
+     osm: [w30430358, w118821960, w118821962, w118932463, w118932485, w119943564, w140235977, w690890820, w781628029]}
+  # The walls north of the river, taken down from 1865 for the boulevards.
+  - {name: Walls of 1333, around: [43.77200, 11.25500], from: 1333, to: 1534, width: 2, height: 11, surface: tuff, towers: 115, tower: [10, 12, 11], merlons: 3,
+     points: [[43.77965, 11.24560], [43.78090, 11.24930], [43.78260, 11.25250]]}
+  - {name: Walls of 1333, around: [43.77200, 11.25500], from: 1333, to: 1867, width: 2, height: 11, surface: tuff, towers: 115, tower: [10, 12, 9], merlons: 3,
+     points: [[43.77400, 11.23990], [43.77630, 11.24100], [43.77805, 11.24245], [43.77965, 11.24560]]}
+  - {name: Walls of 1333, around: [43.77200, 11.25500], from: 1333, to: 1867, width: 2, height: 11, surface: tuff, towers: 115, tower: [10, 12, 9], merlons: 3,
+     points: [[43.78260, 11.25250], [43.78330, 11.25600], [43.78390, 11.26150], [43.78230, 11.26500], [43.77950, 11.26830], [43.77680, 11.26920], [43.77400, 11.26990], [43.77070, 11.27085], [43.76700, 11.27080]]}
+  - {name: Walls of 1333, around: [43.76700, 11.25000], from: 1333, to: 1870, width: 2, height: 11, surface: tuff, towers: 115, tower: [10, 12, 9], merlons: 3,
+     points: [[43.76590, 11.26560], [43.76480, 11.26540], [43.76330, 11.26430]]}
+  # The Etruscan walls of Fiesole, of great blocks without mortar. Two stretches stand.
+  - {name: Etruscan walls of Fiesole, around: [43.80700, 11.29250], from: 300 BCE, to: now, width: 2.6, height: 4, surface: travertine, osm: [w989844911, w465856794]}
+  - {name: Etruscan walls of Fiesole, around: [43.80700, 11.29250], from: 300 BCE, to: 1125, width: 2.6, height: 7, surface: travertine, towers: 180, tower: [6, 7, 2],
+     points: [[43.80830, 11.28850], [43.80980, 11.29150], [43.80960, 11.29600], [43.80730, 11.29720], [43.80470, 11.29560], [43.80410, 11.29130], [43.80590, 11.28800], [43.80830, 11.28850]]}
+
+# The Ponte Vecchio of 1345 is a landmark. `osm` bridges of today take their years from bridge_years.
+bridges:
+  # The bridge of the Via Cassia, a little above the Ponte Vecchio, of wood on piers of stone.
+  - {name: Roman bridge, from: 40 BCE, to: 560, at: [43.76790, 11.25345], bearing: 25, length: 105, width: 6, surface: wood}
+  # The bridge that a document of 996 names, swept away in 1117, and the one of stone after it, swept away in 1333.
+  - {name: Old bridge, from: 960, to: 1117, at: [43.76795, 11.25315], bearing: 25, length: 105, width: 6, surface: wood}
+  - {name: Old bridge, from: 1120, to: 1333, at: [43.76795, 11.25315], bearing: 25, length: 105, width: 9, surface: tuff}
+  - {name: Ponte alla Carraia, from: 1218, to: 1274, at: [43.76990, 11.24680], bearing: 20, length: 125, width: 7, surface: wood}
+  - {name: Ponte alla Carraia, from: 1276, to: 1304, at: [43.76990, 11.24680], bearing: 20, length: 125, width: 7, surface: wood}
+  - {name: Ponte alla Carraia, from: 1306, to: 1333, at: [43.76990, 11.24680], bearing: 20, length: 125, width: 7, surface: wood}
+  - {name: Ponte alla Carraia, from: 1335, to: 1944, at: [43.76990, 11.24680], bearing: 20, length: 125, width: 9, surface: tuff}
+  - {name: Ponte alle Grazie, from: 1237, to: 1944, at: [43.76620, 11.25880], bearing: 24, length: 130, width: 9, surface: tuff}
+  - {name: Ponte Santa Trinita, from: 1252, to: 1259, at: [43.76885, 11.25010], bearing: 25, length: 100, width: 7, surface: wood}
+  - {name: Ponte Santa Trinita, from: 1261, to: 1333, at: [43.76885, 11.25010], bearing: 25, length: 100, width: 8, surface: tuff}
+  - {name: Ponte Santa Trinita, from: 1346, to: 1557, at: [43.76885, 11.25010], bearing: 25, length: 100, width: 8, surface: tuff}
+  - {name: Ponte Santa Trinita, from: 1569, to: 1944, at: [43.76885, 11.25010], bearing: 25, length: 100, width: 11, surface: travertine}
+  - {name: Ponte Santa Trinita, from: 1958, to: now, at: [43.76885, 11.25010], bearing: 25, length: 100, width: 11, surface: travertine}
+  - {name: Ponte alla Carraia, from: 1948, to: now, at: [43.76990, 11.24680], bearing: 20, length: 125, width: 12, surface: tuff}
+  # The iron bridges on chains of the Seguin brothers.
+  - {name: Ponte San Ferdinando, from: 1836, to: 1944, at: [43.76560, 11.27050], bearing: 5, length: 110, width: 7, surface: wood}
+  - {name: Ponte San Leopoldo, from: 1837, to: 1932, at: [43.77400, 11.23300], bearing: 30, length: 120, width: 7, surface: wood}
+# The year today's bridges on the map were opened. Four were blown up in August 1944 and stand again since.
+bridge_years:
+  Ponte alle Grazie: 1953
+  Ponte Amerigo Vespucci: 1957
+  Ponte della Vittoria: 1946
+  Ponte San Niccolò: 1949
+  Ponte Giovanni da Verrazzano: 1969
+  Ponte a Varlungo: 1981
+  Ponte all'Indiano: 1978
+
+aqueducts:
+  # The aqueduct from Monte Morello and the Val Marina, known from a few footings. Its last stretch over the plain is a guess.
+  - {name: Roman aqueduct, from: 100, to: 560, width: 2.2, height: 8, span: 6, surface: brick, points: [[43.80200, 11.23600], [43.79500, 11.24000], [43.78700, 11.24600], [43.78000, 11.25000], [43.77450, 11.25300]]}
+
+# Streets and roads, kept in use as long as given. The streets of the Roman grid are still the streets of the centre.
+streets:
+  - {name: Cardo maximus, from: 25 BCE, to: now, width: 6, surface: stone, points: [[43.77330, 11.25445], [43.77190, 11.25450], [43.77110, 11.25450], [43.76985, 11.25440]]}
+  - {name: Decumanus maximus, from: 25 BCE, to: now, width: 6, surface: stone, points: [[43.77151, 11.25136], [43.77151, 11.25358], [43.77150, 11.25533], [43.77149, 11.25793]]}
+  - {name: Via dei Calzaiuoli, from: 25 BCE, to: now, width: 5, surface: stone, points: [[43.77273, 11.25538], [43.77182, 11.25534], [43.77001, 11.25527]]}
+  - {name: Via Porta Rossa, from: 25 BCE, to: now, width: 5, surface: stone, points: [[43.77021, 11.25780], [43.77021, 11.25528], [43.77021, 11.25266], [43.77030, 11.25135]]}
+  - {name: Via de' Tornabuoni, from: 25 BCE, to: now, width: 6, surface: stone, points: [[43.77330, 11.25130], [43.77151, 11.25136], [43.76990, 11.25095], [43.76930, 11.25040]]}
+  - {name: Via del Proconsolo, from: 25 BCE, to: now, width: 6, surface: stone, points: [[43.77258, 11.25783], [43.77099, 11.25790], [43.77021, 11.25775], [43.76930, 11.25770]]}
+  - {name: Via de' Cerretani, from: 25 BCE, to: now, width: 6, surface: stone, points: [[43.77300, 11.25140], [43.77312, 11.25445]]}
+  # The Via Cassia from the south over the bridge, through the forum and out towards Pistoia.
+  - {name: Via Cassia, from: 150 BCE, to: 1868, width: 6, surface: earth, points: [[43.71000, 11.21600], [43.72000, 11.22300], [43.73000, 11.22350], [43.73900, 11.22600], [43.74780, 11.23178], [43.75236, 11.23855], [43.76000, 11.24157], [43.76110, 11.24215]]}
+  - {name: Via Romana, from: 150 BCE, to: now, width: 5, surface: stone, points: [[43.76119, 11.24231], [43.76286, 11.24379], [43.76392, 11.24577], [43.76492, 11.24777], [43.76560, 11.25010], [43.76640, 11.25200], [43.76735, 11.25275]]}
+  - {name: Via Por Santa Maria, from: 40 BCE, to: now, width: 5, surface: stone, points: [[43.76844, 11.25345], [43.76891, 11.25380], [43.76989, 11.25440]]}
+  - {name: Via Faenza and the road to Pistoia, from: 100, to: now, width: 5, surface: stone, points: [[43.77330, 11.25445], [43.77496, 11.25274], [43.77632, 11.25189], [43.77769, 11.25107], [43.77911, 11.25032], [43.78080, 11.24930]]}
+  - {name: Road to Pistoia, from: 100, to: 1870, width: 5, surface: earth, points: [[43.78080, 11.24930], [43.78500, 11.24200], [43.79000, 11.22900], [43.79300, 11.21700], [43.79480, 11.20300], [43.79300, 11.16800], [43.79900, 11.14000], [43.80500, 11.10500]]}
+  - {name: Road to Sesto and Prato, from: 100, to: 1870, width: 5, surface: earth, points: [[43.78500, 11.24200], [43.79500, 11.24000], [43.80700, 11.23500], [43.81700, 11.22700], [43.82650, 11.21500], [43.83350, 11.20000], [43.84500, 11.17500], [43.86000, 11.15500], [43.87600, 11.11500]]}
+  - {name: Borgo San Lorenzo and Via San Gallo, from: 100, to: now, width: 5, surface: stone, points: [[43.77346, 11.25453], [43.77458, 11.25498], [43.77560, 11.25540], [43.77712, 11.25618], [43.77938, 11.25786], [43.78140, 11.25981], [43.78356, 11.26160]]}
+  - {name: Via Bolognese, from: 200 BCE, to: 1870, width: 5, surface: earth, points: [[43.78356, 11.26160], [43.79000, 11.26300], [43.79900, 11.26800], [43.80800, 11.27400], [43.81569, 11.27976], [43.82582, 11.28620], [43.83153, 11.28766], [43.84400, 11.29400], [43.86136, 11.29902]]}
+  - {name: Road to Fiesole, from: 200 BCE, to: 1870, width: 4, surface: earth, points: [[43.77780, 11.26720], [43.78680, 11.26850], [43.79400, 11.27400], [43.80010, 11.28300], [43.80400, 11.28800], [43.80690, 11.29250]]}
+  - {name: Via Aretina, from: 150 BCE, to: 1870, width: 5, surface: earth, points: [[43.77088, 11.27018], [43.76980, 11.28500], [43.76900, 11.30000], [43.76850, 11.31250], [43.76900, 11.33000], [43.77240, 11.35074], [43.77739, 11.35913]]}
+  - {name: Borgo degli Albizi and Borgo la Croce, from: 100, to: now, width: 5, surface: stone, points: [[43.77149, 11.25793], [43.77147, 11.26202], [43.77143, 11.26450], [43.77139, 11.26734], [43.77088, 11.27018]]}
+  - {name: Borgo Pinti, from: 1050, to: now, width: 4.5, surface: stone, points: [[43.77179, 11.26178], [43.77379, 11.26359], [43.77580, 11.26541], [43.77783, 11.26721]]}
+  - {name: Borgo Santi Apostoli, from: 1050, to: now, width: 4, surface: stone, points: [[43.76892, 11.25381], [43.76943, 11.25214], [43.76982, 11.25139]]}
+  - {name: Borgo San Jacopo, from: 1050, to: now, width: 4, surface: stone, points: [[43.76735, 11.25260], [43.76820, 11.24978]]}
+  - {name: Borgo San Frediano, from: 1050, to: now, width: 5, surface: stone, points: [[43.76820, 11.24978], [43.76907, 11.24655], [43.76958, 11.24450], [43.77005, 11.24243], [43.77049, 11.24036]]}
+  - {name: Via Pisana, from: 100, to: 1870, width: 5, surface: earth, points: [[43.77049, 11.24036], [43.77066, 11.23000], [43.77019, 11.21816], [43.76867, 11.19670], [43.76700, 11.18200], [43.76371, 11.17600], [43.76631, 11.15341], [43.76844, 11.13727], [43.76950, 11.10700]]}
+  - {name: Via de' Bardi and Via San Niccolò, from: 1050, to: now, width: 4, surface: stone, points: [[43.76735, 11.25300], [43.76640, 11.25540], [43.76560, 11.25800], [43.76500, 11.26100], [43.76480, 11.26480]]}
+  - {name: Via Maggio, from: 1255, to: now, width: 7, surface: stone, points: [[43.76530, 11.24812], [43.76817, 11.24978]]}
+  - {name: Via de' Serragli, from: 1250, to: now, width: 5, surface: stone, points: [[43.76930, 11.24640], [43.76620, 11.24480], [43.76330, 11.24300], [43.76130, 11.24220]]}
+  - {name: Via Ghibellina, from: 1258, to: now, width: 6, surface: stone, points: [[43.77062, 11.25785], [43.77018, 11.26182], [43.76936, 11.26574], [43.76857, 11.26966]]}
+  - {name: Via de' Benci, from: 1240, to: now, width: 5, surface: stone, points: [[43.76680, 11.25930], [43.76840, 11.26000], [43.77010, 11.26060]]}
+  - {name: Via dei Servi, from: 1250, to: now, width: 6, surface: stone, points: [[43.77353, 11.25719], [43.77443, 11.25825], [43.77534, 11.25930], [43.77624, 11.26036]]}
+  - {name: Via Larga, from: 1300, to: now, width: 9, surface: stone, points: [[43.77479, 11.25585], [43.77580, 11.25657], [43.77776, 11.25810], [43.77994, 11.25982], [43.78325, 11.26244]]}
+  - {name: Via de' Martelli, from: 1100, to: now, width: 6, surface: stone, points: [[43.77340, 11.25535], [43.77479, 11.25585]]}
+  - {name: Via della Scala, from: 1230, to: now, width: 5, surface: stone, points: [[43.77315, 11.24899], [43.77444, 11.24713], [43.77576, 11.24529], [43.77706, 11.24344], [43.77805, 11.24245]]}
+  - {name: Borgo Ognissanti, from: 1250, to: now, width: 6, surface: stone, points: [[43.77117, 11.24755], [43.77220, 11.24603], [43.77325, 11.24451], [43.77432, 11.24302], [43.77630, 11.24100]]}
+  - {name: Via della Vigna Nuova, from: 1100, to: now, width: 5, surface: stone, points: [[43.77151, 11.25136], [43.77130, 11.25032], [43.77097, 11.24818]]}
+  - {name: Via dell'Oriuolo, from: 1100, to: now, width: 5, surface: stone, points: [[43.77258, 11.25783], [43.77204, 11.26069], [43.77169, 11.26210]]}
+  - {name: Road to Impruneta, from: 1060, to: 1870, width: 4, surface: earth, points: [[43.73000, 11.22350], [43.72000, 11.23000], [43.70500, 11.24000], [43.68900, 11.25300]]}
+  - {name: Road to Ripoli and the Chianti, from: 1050, to: 1870, width: 4, surface: earth, points: [[43.76480, 11.26480], [43.76250, 11.27700], [43.75750, 11.28950], [43.74900, 11.29200], [43.74150, 11.29500], [43.72750, 11.29350], [43.70500, 11.30000]]}
+  - {name: Viale dei Colli, from: 1870, to: now, width: 11, surface: earth, points: [[43.76011, 11.24241], [43.75908, 11.24804], [43.75672, 11.24878], [43.75598, 11.25040]]}
+
+# Names on the map of the city. `kind` is hill, quarter or water.
+quarters:
+  - {name: Arno, at: [43.77250, 11.23800], kind: water, from: 1000 BCE, to: now}
+  - {name: Mugnone, at: [43.78650, 11.26500], kind: water, from: 1000 BCE, to: now}
+  - {name: Monte alle Croci, at: [43.75950, 11.26500], kind: hill, from: 1000 BCE, to: now}
+  - {name: Arcetri, at: [43.75150, 11.25500], kind: hill, from: 1000 BCE, to: now}
+  - {name: Bellosguardo, at: [43.76250, 11.23350], kind: hill, from: 1000 BCE, to: now}
+  - {name: Hill of Fiesole, at: [43.80900, 11.28950], kind: hill, from: 1000 BCE, to: now}
+  - {name: Monte Ceceri, at: [43.80150, 11.30150], kind: hill, from: 1000 BCE, to: now}
+  - {name: Montughi, at: [43.79300, 11.25700], kind: hill, from: 1000 BCE, to: now}
+  - {name: Faesulae, at: [43.80650, 11.29300], kind: quarter, from: 500 BCE, to: 600}
+  - {name: Fiesole, at: [43.80650, 11.29300], kind: quarter, from: 600, to: now}
+  - {name: Oltrarno, at: [43.76750, 11.24700], kind: quarter, from: 1000, to: now}
+  - {name: San Niccolò, at: [43.76480, 11.26150], kind: quarter, from: 1100, to: now}
+  - {name: San Frediano, at: [43.76900, 11.24200], kind: quarter, from: 1200, to: now}
+  - {name: Mercato Vecchio, at: [43.77150, 11.25420], kind: quarter, from: 1000, to: 1888}
+  - {name: Campo di Marte, at: [43.77900, 11.28200], kind: quarter, from: 1890, to: now}
+  - {name: Le Cure, at: [43.78750, 11.26900], kind: quarter, from: 1880, to: now}
+  - {name: Rifredi, at: [43.79700, 11.24000], kind: quarter, from: 1100, to: now}
+  - {name: Careggi, at: [43.80600, 11.24800], kind: quarter, from: 1400, to: now}
+  - {name: Novoli, at: [43.79200, 11.21800], kind: quarter, from: 1940, to: now}
+  - {name: Isolotto, at: [43.77300, 11.21300], kind: quarter, from: 1954, to: now}
+  - {name: Gavinana, at: [43.76050, 11.28100], kind: quarter, from: 1930, to: now}
+  - {name: Galluzzo, at: [43.73900, 11.22650], kind: quarter, from: 1400, to: now}
+  - {name: Settignano, at: [43.78330, 11.32250], kind: quarter, from: 1200, to: now}
+  - {name: Sesto Fiorentino, at: [43.83350, 11.20000], kind: quarter, from: 1000, to: now}
+  - {name: Scandicci, at: [43.75450, 11.18500], kind: quarter, from: 1880, to: now}
+  - {name: Le Piagge, at: [43.79080, 11.16900], kind: quarter, from: 1985, to: now}
