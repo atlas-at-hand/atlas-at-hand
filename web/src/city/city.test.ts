@@ -403,9 +403,32 @@ describe('shapes', () => {
     expect(highest({ kind: 'estelas', width: 3, depth: 4, count: 1, spacing: 3, height: 3 })).toBeLessThan(4);
   });
 
-  it('turns every stair of a temple of Tikal to the outside', () => {
+  it('builds Chichen Itza as high as it was, and leaves bare stone and mounds after it', () => {
+    const castillo: Shape = { kind: 'kukulkan', width: 55.3, height: 24, tiers: 9, top: 0.36, temple: 6, stair: 9 };
+    expect(highest(castillo)).toBeCloseTo(30.9, 0);
+    expect(highest(castillo, 'grass')).toBeLessThan(30);
+    // The first form has no temple yet.
+    expect(highest(castillo, 'early')).toBeLessThan(26);
+    const court: Shape = { kind: 'pelota', length: 168, width: 70, height: 8, wall: 95, alley: 36 };
+    for (const look of ['whole', 'ruin'] as const) expect(highest(court, look)).toBeCloseTo(8, 1);
+    const hall: Shape = { kind: 'hypostyle', width: 76, depth: 9, height: 5.5, rows: 2, base: 2, patio: [28, 28] };
+    expect(highest(hall, 'ruin')).toBeLessThan(highest(hall));
+    expect(highest({ kind: 'dais', width: 14, depth: 56, height: 1.5, flights: 1, skulls: true })).toBeCloseTo(4.7, 0);
+    // The rack is of wood and is gone from the ruin.
+    expect(highest({ kind: 'dais', width: 14, depth: 56, height: 1.5, flights: 1, skulls: true }, 'ruin')).toBeCloseTo(1.5, 0);
+    expect(highest({ kind: 'caracol', width: 67, depth: 52, base: 6, upper: [28, 25, 3.8], diameter: 12, height: 22 })).toBeCloseTo(22, 0);
+    expect(highest({ kind: 'puuc', width: 8, depth: 4.6, height: 6, doors: 1, base: 0.5, masks: true, comb: 3 })).toBeCloseTo(9.5, 0);
+    const warriors: Shape = { kind: 'guerreros', width: 40, depth: 38, height: 11.5, temple: [25, 21, 6], porch: [44, 13] };
+    expect(highest(warriors)).toBeGreaterThan(17);
+    expect(highest(warriors, 'ruin')).toBeLessThan(16);
+  });
+
+  it.each<Shape>([
+    { kind: 'peten', width: 60, depth: 60, height: 18, radial: true, top: 0.4, stair: 14 },
+    { kind: 'kukulkan', width: 55.3, height: 24 },
+  ])('turns every stair of a temple of Tikal and Chichen Itza to the outside', (shape) => {
     const out = new Solids();
-    addLandmark(out, { at: [0, 0, 0], turn: 0, shape: { kind: 'peten', width: 60, depth: 60, height: 18, radial: true, top: 0.4, stair: 14 }, phases: [{ from: 0, to: 1, look: 'whole' }] });
+    addLandmark(out, { at: [0, 0, 0], turn: 0, shape, phases: [{ from: 0, to: 1, look: 'whole' }] });
     const view = new DataView(out.done());
     const corner = (i: number) => [0, 4, 8].map((at) => view.getFloat32(i * SOLID_STRIDE + at, true)) as [number, number, number];
     let slopes = 0;

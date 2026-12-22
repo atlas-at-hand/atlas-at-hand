@@ -407,6 +407,11 @@ VARANASI = City("varanasi", 25.3150, 83.0100, first=-999, base=80.0)
 # rest. Its story begins with the first farmers about 1000 BCE. The ridges lie 200 to 260 m up, with the swamps some 50 m below them.
 TIKAL = City("tikal", 17.2220, -89.6230, first=-999, low=100.0, base=240.0)
 
+# Between El Castillo and Old Chichen, so that every group of the ruins with its sacbes and cenotes lies on the finer ground in the middle, with
+# Pisté beside it and the cave of Balankanche and the villages of the plain on the rest. Its story begins with the first farmers of the plain.
+# The land lies some 25 m up.
+CHICHEN_ITZA = City("chichen_itza", 20.6800, -88.5690, first=-499)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

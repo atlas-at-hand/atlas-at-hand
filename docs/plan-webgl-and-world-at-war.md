@@ -1167,6 +1167,18 @@ The Maya city in the forest of Petén, from the first farmers about 1000 BC to t
 - **Speed** on an M1 MacBook with 8 GB while the map turns over the ruins, in a large sharp window: 39 frames a second today (24 ms and 8.6 million triangles) and 29 in 820 (34 ms, 9.9 million). It has not been measured on a real phone.
 - **Size:** 6 MB on disk for all dates. Deriving takes about a minute.
 
+## The city of Chichen Itza (2026-12-22)
+
+The Maya city beside its cenotes on the plain of Yucatán, from the first farmers about 500 BC to the museum and the Tren Maya of 2024 in 30 stages: the Temple of the Stuccoes, the Itza, Kʼakʼupakal and the fire rites, the great terrace and its ball court, the pyramid of the feathered serpent over two older ones, the question of Tula, the end of building in the 11th century, the pilgrims to the Sacred Cenote, Hunac Ceel, Montejo's Ciudad Real, the cattle ranch, Stephens and Catherwood, Thompson's dredge, the Carnegie Institution, the boys of the chultun and the visitors of today.
+
+- **What is known:** 107 landmarks. Those of the centre have the places and turns of OpenStreetMap and published sizes and dates. Seven new shapes draw the pyramids with serpents, the temples behind columned halls, the halls and the Mercado, the Great Ball Court, the dance platforms and the skull rack, the Caracol, and the Puuc houses with their masks.
+- **What is debated:** the last form of the Castillo (900 to 1000, or 1200), what the likeness to Tula means, and when and how the city ended (1025 to 1050, 1100, 1194 or 1221). The stages tell the views side by side. The paint is a reconstruction.
+- **What is estimated:** every house of the people and of the later villages before 1975, how many people there were beyond one published number, the places of some fifteen outer groups and of the houses in the Initial Series Group, the sacbes outside the ruins, and how much forest was cut for the city and for the cattle.
+- **The ground:** `derivations/chichen_itza/relief.py` takes the lowest heights around each place as the plain and keeps the dips of the sinkholes. The great terrace and the two great cenotes are set by hand.
+- **Known flaws:** the ground does not change with time, so the terraces are there before the city. The walls of the Sacred Cenote lean. Most small buildings and more than 50 sacbes are missing, because their survey is not open.
+- **Speed** on an M1 MacBook with 8 GB while the map turns over the ruins, in a large sharp window: 23 frames a second today (42 ms and 10.7 million triangles) and 25 in 1000 (39 ms, 10.2 million). It has not been measured on a real phone.
+- **Size:** 5 MB on disk for all dates. Deriving takes about a minute.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

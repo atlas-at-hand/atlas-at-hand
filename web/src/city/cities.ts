@@ -435,6 +435,11 @@ export const CITIES = [
     id: 'havana', lat: 23.128, lon: -82.365, reach: 13_000,
     home: { lat: 23.1395, lon: -82.3530, height: 2_100, tilt: 60, heading: 225 },
   },
+  {
+    // From over the south-west of the great terrace, with the Castillo in the middle, the Warriors behind it and the ball court on the left.
+    id: 'chichen_itza', lat: 20.68, lon: -88.569, reach: 13_000,
+    home: { lat: 20.6832, lon: -88.5685, height: 900, tilt: 60, heading: 25 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

@@ -531,6 +531,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - The whole country from Geofabrik, as it was on 1 January 2026, like the other extracts. Reading the 26 km around the Zócalo takes about 4 minutes the first time. Overture has about four times as many outlines there, so the houses come from `overture-mexico-city-2026`.
 - Around Teotihuacan it has about 1,700 buildings, among them the platforms of the ancient city as `historic` areas, which `content/teotihuacan/landmarks.yaml` takes its places from. The San Juan is a `waterway=river` line only below the ruins.
+- Around Chichen Itza it maps the ruins of the centre as `building` or `historic` areas turned as they are, with the Sacred Cenote and the Xtoloc cenote as `natural=water`. The buildings inside the Initial Series Group and every outer group are missing. For Pisté and the villages Overture has nine times as many outlines (`overture-chichen-itza-2026`), nearly half of them Microsoft's.
 
 ### openstreetmap-peru-2026
 

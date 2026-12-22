@@ -767,6 +767,37 @@ export type Shape =
   | { kind: 'estelas'; width: number; depth: number; count: number; spacing: number; height: number; rows?: number; gap?: number; altars?: boolean }
   /** A low platform with a stair on its front. */
   | { kind: 'platform'; width: number; depth: number; height: number; colour?: 'red' | 'white' | 'stone' }
+  /**
+   * Chichen Itza (chichen.ts). A square pyramid `height` high in `tiers`, whose top is the share `top` of its foot, with a stair `stair`
+   * wide on every side, or on its front only if `single`, serpents' heads at the foot of the front one, and a temple `temple` high on top.
+   */
+  | {
+      kind: 'kukulkan'; width: number; height: number; tiers?: number; top?: number; temple?: number; stair?: number; single?: boolean; serpents?: boolean;
+      colour?: 'red' | 'white' | 'stone';
+    }
+  /** A wide temple with pillars inside on a pyramid of few tiers, with one stair (none if `stair` is 0), and a hall of columns `porch` at its foot. */
+  | {
+      kind: 'guerreros'; width: number; depth: number; height: number; tiers?: number; temple: [width: number, depth: number, height: number];
+      porch?: [width: number, depth: number]; stair?: number; colour?: 'red' | 'white' | 'stone';
+    }
+  /** A hall of columns `rows` deep on a platform `base` high, with vaults or `thatch`, `open` at the back too, or with a columned yard `patio` behind it. */
+  | {
+      kind: 'hypostyle'; width: number; depth: number; height: number; rows?: number; base?: number; patio?: [width: number, depth: number]; thatch?: boolean;
+      open?: boolean; colour?: 'red' | 'white' | 'stone';
+    }
+  /** The Great Ball Court: an `alley` between two upright walls `wall` long and `height` high, inside a yard `length` by `width`. */
+  | { kind: 'pelota'; length: number; width: number; height: number; wall: number; alley: number }
+  /** A low platform with stairs on `flights` of its sides: `round`, with `skulls` and their rack, with `serpents` at its stairs, or with a roof on `posts`. */
+  | {
+      kind: 'dais'; width: number; depth: number; height: number; flights?: 0 | 1 | 2 | 4; round?: boolean; skulls?: boolean; serpents?: boolean; posts?: boolean;
+    }
+  /** The Caracol: a round tower `diameter` wide and `height` high from the ground, on a terrace `base` high and a smaller one, `upper`. */
+  | { kind: 'caracol'; width: number; depth: number; base: number; upper: [width: number, depth: number, height: number]; diameter: number; height: number }
+  /** A Puuc house with a wall of stone mosaic above its doors, on a terrace `base` high, with `masks`, a roof `comb`, doors on both `sides`, or an `upper` house on top. */
+  | {
+      kind: 'puuc'; width: number; depth: number; height: number; doors?: number; base?: number; terrace?: [width: number, depth: number]; masks?: boolean;
+      comb?: number; upper?: [width: number, depth: number, height: number]; sides?: boolean; colour?: 'red' | 'white' | 'stone';
+    }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';
