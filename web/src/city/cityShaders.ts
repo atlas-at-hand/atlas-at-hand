@@ -166,6 +166,11 @@ uniform float green;
 uniform float dry;
 // 1 where fields climb slopes.
 uniform float slopes;
+// The two colours of the bare rock in the desert, where the city's own differs, and between which places east of the middle
+// (west, east, and how softly it ends) it lies. A width of 0 leaves it out.
+uniform vec3 rockPale;
+uniform vec3 rockDark;
+uniform vec3 rockBelt;
 // How much sand lies at the banks of the water.
 uniform float banks;
 // How far from the middle quays take the sand from the banks.
@@ -381,6 +386,13 @@ void main() {
     vec3 sand = mix(vec3(0.75, 0.65, 0.48), vec3(0.67, 0.57, 0.42), smoothstep(0.3, 0.7, clouds(at.xy / 420.0)));
     sand *= 0.92 + 0.10 * tufts + 0.06 * blades;
     vec3 rock = mix(vec3(0.72, 0.64, 0.50), vec3(0.60, 0.52, 0.40), smoothstep(0.35, 0.65, noise(vec2(at.z / 4.0, length(at.xy) / 300.0))));
+    if (rockBelt.y > rockBelt.x) {
+      // Layers of the city's own rock, and sand of the same colour, thinner, between them.
+      float own = smoothstep(rockBelt.x - rockBelt.z, rockBelt.x + rockBelt.z, at.x + 500.0 * (patches - 0.5)) * smoothstep(rockBelt.y + rockBelt.z, rockBelt.y - rockBelt.z, at.x + 500.0 * (patches - 0.5));
+      vec3 layers = mix(rockPale, rockDark, smoothstep(0.3, 0.7, noise(vec2(at.z / 7.0, length(at.xy) / 260.0)))) * (0.92 + 0.1 * tufts + 0.06 * blades);
+      rock = mix(rock, layers, own);
+      sand = mix(sand, mix(sand, rockPale, 0.55), own);
+    }
     sand = mix(sand, rock, smoothstep(0.985, 0.93, normal.z));
     soil = mix(sand, soil, max(valley, wooded * modern));
   }

@@ -354,6 +354,20 @@ describe('shapes', () => {
     expect(highest({ kind: 'chinthe', height: 29, gap: 60 }, 'ruin')).toBeLessThan(20);
   });
 
+  it('cuts the fronts of Petra into cliffs that are higher than they are, and leaves the walls of its temples as high as they stand', () => {
+    const front = (style: 'treasury' | 'monastery' | 'steps', width: number, height: number): Shape => ({ kind: 'rockcut', width: width + 30, depth: 24, height: height + 12, facade: [width, height], style });
+    for (const shape of [front('treasury', 25, 39), front('monastery', 48, 47), front('steps', 9, 14)]) {
+      const high = highest(shape);
+      expect(high).toBeGreaterThan(shape.kind === 'rockcut' ? shape.facade[1] : 0);
+      expect(high).toBeLessThan(75);
+    }
+    const temple: Shape = { kind: 'nabtemple', width: 32, depth: 32, height: 23, podium: 3, columns: 4 };
+    expect(highest(temple)).toBeGreaterThan(22);
+    expect(highest({ ...temple, stands: 0.9 }, 'ruin')).toBeGreaterThan(highest({ ...temple, stands: 0.2 }, 'ruin'));
+    const street: Shape = { kind: 'colonnades', length: 220, width: 6, height: 6.5, spacing: 5, shops: 6, standing: 0.2 };
+    expect(highest(street)).toBeGreaterThan(6);
+  });
+
   it('draws the baked brick buildings, wells and stupa of Mohenjo-daro at their heights, and low walls where they are dug', () => {
     const house: Shape = { kind: 'harappan', width: 26, depth: 30, height: 7, court: [10, 10], upper: 1 };
     const bath: Shape = { kind: 'harappan', width: 32, depth: 54, height: 7.5, plinth: 2, court: [15, 23], pool: [7, 12, 2.4] };
