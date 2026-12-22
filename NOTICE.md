@@ -631,6 +631,16 @@ heights of houses built after 1975 from GHS-BUILT-H R2023A (European Commission,
 Joint Research Centre, CC BY 4.0), all changed. The texts, landmarks and
 outlines in `content/naples/` are the atlas's own.
 
+The houses, streets, canals and trees of Bruges (`bruges/` in a release) are
+derived from OpenStreetMap, under the Open Database License, and so are these.
+The heights of the ground and the roofs come from the Digitaal Hoogtemodel
+Vlaanderen II (source: Digitaal Vlaanderen) and the years of listed buildings
+from the Inventaris Onroerend Erfgoed (source: agentschap Onroerend Erfgoed),
+both under the Flemish free open data licence, and the ages of the outer suburbs
+from GHS-BUILT-S R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+all changed. The texts, landmarks and outlines in `content/bruges/` are the
+atlas's own.
+
 The houses, streets, river, walls and trees of Florence (`florence/` in a
 release) are derived from OpenStreetMap, under the Open Database License, and so
 are these. The heights of the ground come from TINITALY 1.1 (INGV, CC BY 4.0),

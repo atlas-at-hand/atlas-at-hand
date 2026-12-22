@@ -264,6 +264,16 @@ describe('shapes', () => {
     expect(slopeOf(house(hipped))).toBe(39);
   });
 
+  it('ends the gables of some Flemish houses in steps, each narrower than the one below', () => {
+    // The same house as above, in the style flemish of buildings.KINDS. The seed decides whether it has steps.
+    const house = (seed: number) => new Int16Array([1, 1, 0, 0, 77 + (1 << 8), 4, 0, seed, -15, 0, 40, 35, 39, 1600, 9999, 0, 0, 80, 0, 80, 160, 0, 160]).buffer;
+    const count = (seed: number) => readTile(house(seed)).groups[0]!.walls.byteLength / WALL_STRIDE;
+    expect([count(3), count(0)]).toEqual([6, 14]);
+    const view = new DataView(readTile(house(0)).groups[0]!.walls);
+    const steps = Array.from({ length: 5 }, (_, i) => (4 + i) * WALL_STRIDE).map((at) => [Math.abs(view.getInt16(at, true) - view.getInt16(at + 4, true)), view.getInt16(at + 8, true), view.getInt16(at + 10, true)]);
+    expect(steps).toEqual([[80, 40, 47], [64, 47, 54], [48, 54, 61], [32, 61, 68], [16, 68, 80]]);
+  });
+
   const highest = (shape: CityIndex['landmarks'][number]['shape']) => {
     const out = new Solids();
     addLandmark(out, { at: [0, 0, 30], turn: 0, shape, phases: [{ from: 0, to: 1, look: 'whole' }] });
@@ -276,6 +286,15 @@ describe('shapes', () => {
     expect(highest(church)).toBeCloseTo(96, 0);
     expect(highest({ ...church, burned: true } as typeof church)).toBeLessThan(80);
     expect(highest({ kind: 'lattice', side: 125, height: 330 })).toBeCloseTo(330, 0);
+  });
+
+  it('builds the belfry of Bruges as high as it was in each age, and a church up to its tower', () => {
+    const belfry = { kind: 'halletoren', width: 43, depth: 86, height: 19, side: 14 } as const;
+    expect(highest({ ...belfry, top: 83 })).toBeCloseTo(83, 0);
+    expect(highest({ ...belfry, top: 60, built: 'wood' })).toBeCloseTo(60, 0);
+    const church = { kind: 'kerk', width: 20, depth: 60, height: 14 } as const;
+    expect(highest(church)).toBeLessThan(40);
+    expect(highest({ kind: 'staakmolen', width: 5, depth: 6, height: 14 })).toBeGreaterThan(13);
   });
 
   it('stands the towers of a turned castle east and north of its place, where the pipeline put them, with square ones along the walls', () => {

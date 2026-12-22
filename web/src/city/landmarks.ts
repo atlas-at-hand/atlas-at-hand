@@ -4,6 +4,7 @@
 import earcut from 'earcut';
 import { windmill } from './amsterdam';
 import { campanile } from './venice';
+import { halletoren, kerk, kraan, raadhuis, staakmolen, stadspoort } from './bruges';
 import { battistero, comune, fiore, giotto, ottagono, PIETRAFORTE, shopbridge, toscana } from './florence';
 import { khmer } from './angkor';
 import { niche, tianshu } from './luoyang';
@@ -277,6 +278,12 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'giotto': return giotto(out, shape);
     case 'ottagono': return ottagono(out, shape);
     case 'toscana': return toscana(out, shape);
+    case 'halletoren': return halletoren(out, shape);
+    case 'stadspoort': return stadspoort(out, shape);
+    case 'raadhuis': return raadhuis(out, shape);
+    case 'kerk': return kerk(out, shape);
+    case 'kraan': return kraan(out, shape);
+    case 'staakmolen': return staakmolen(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

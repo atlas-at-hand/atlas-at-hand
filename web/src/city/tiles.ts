@@ -27,6 +27,8 @@ interface Style {
    * with the walls going up to it at both ends. GABLED in buildings.py lists these styles.
    */
   gable?: boolean;
+  /** How many of a hundred houses with such a gable have it end in steps above the roof, as in Flanders. */
+  stepped?: number;
 }
 
 const some = (...hex: string[]) => hex.map(colour);
@@ -197,6 +199,13 @@ const STYLES: Style[] = [
   // tuscan (the houses and palaces of Florence: plaster in cream, straw and ochre, a few fronts of brown stone, under red-brown tiles)
   style(MATERIAL.windows, 3.3, 3.9, some('#e4d3ac', '#dcc48f', '#e9dcc0', '#d6b67e', '#d9c9a8', '#cda56c', '#b39a72', '#e6cf9f', '#a88f68'),
     { tiled: 97, roofs: some('#a9694c', '#9f6148', '#b37455', '#965a44', '#ae7a5c', '#a4705a') }),
+  // flemish (the houses of Bruges: red and yellow-brown brick, many whitewashed or painted in cream, under orange tiles,
+  // the gable to the street often in steps), flemish_wooden (its houses before brick: fronts of dark boards and timber
+  // under thatch, boards and the first tiles)
+  style(MATERIAL.windows, 2.4, 3.2, some('#a5654c', '#99583f', '#b27a5a', '#8c5341', '#c2a071', '#b8946a', '#efe9dc', '#e8dfc9', '#a86f55', '#e6d3a8'),
+    { gable: true, stepped: 55, tiled: 92, roofs: some('#b5623f', '#a85a3c', '#bf6e49', '#9c5540', '#b4694b', '#8f4f3c'), flats: some('#8a837a', '#968e84', '#7d776f') }),
+  style(MATERIAL.timber, 1.9, 2.7, some('#8a7358', '#78634c', '#cbb893', '#6a5743', '#b8a37e', '#9a8263'),
+    { gable: true, tiled: 95, roofs: some('#8f7a54', '#83704d', '#9a8560', '#7a6a55', '#a3694c', '#6f6355'), flats: some('#83704d', '#7a6a55') }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, of a tree, and of a house drawn as a block. */
@@ -384,6 +393,10 @@ function paint({ style, roof, seed }: House) {
   };
 }
 
+/** The steps of a stepped gable, and how far the last one stands above the ridge, in decimetres. */
+const STEPS = 5;
+const STEP_ABOVE = 5;
+
 /** The highest gable a wall's last byte holds, in decimetres. */
 const HIGHEST_GABLE = 255;
 
@@ -446,7 +459,17 @@ function houseShape(out: { walls: Bytes; roofs: Bytes; corners: number[] }, ring
       const size = Math.hypot(...normal) || 1;
       face([[...p, low], [...q, low], [...r, top], [...s, top]], [0, 1, 2, 0, 2, 3], normal.map((x) => x / size), false);
     }
-    for (const [p, q] of [[b, c], [d, a]] as const) out.walls.row(WALL_STRIDE, [...p, ...q, foot, low, from, to], [...paints.wall, rise]);
+    const steps = (seed * 53) % 100 < (house.style.stepped ?? 0) ? STEPS : 0;
+    for (const [p, q] of [[b, c], [d, a]] as const) {
+      if (!steps) out.walls.row(WALL_STRIDE, [...p, ...q, foot, low, from, to], [...paints.wall, rise]);
+      // Each step is a wall of its own, narrower than the one below, whose corners stand out above the roof.
+      for (let i = 0; i < steps; i++) {
+        const cut = i / (2 * steps);
+        const [x, y] = [cut, 1 - cut].map((t): Flat => [Math.round(p[0] + (q[0] - p[0]) * t), Math.round(p[1] + (q[1] - p[1]) * t)]) as [Flat, Flat];
+        const level = (n: number) => Math.round(low + (rise * n) / steps);
+        out.walls.row(WALL_STRIDE, [...x, ...y, level(i), level(i + 1) + (i === steps - 1 ? STEP_ABOVE : 0), from, to], wall);
+      }
+    }
   } else if (roof === HIP) {
     const inner = inset(rings[0]!, slope);
     slopes(rings[0]!, inner);

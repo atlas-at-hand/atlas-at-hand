@@ -1,0 +1,368 @@
+# The water of Bruges and where it was built up, through time: the creeks to the sea, the canals that were dug, filled and
+# vaulted, the edge of the town in each age, its walls, the quarters that are gone, and the villages around it. Places are
+# latitude and longitude. The outlines are drawn by hand from today's streets and waters and from what the sources of the
+# stages say. They are approximate, often by fifty metres or more. The creeks before 1300 follow the ridges and hollows
+# that the height model of Flanders still shows in the polders, and can be wrong by several hundred metres.
+
+# Land won from the sea, each piece with the year by which it was land. Only what is land today counts of each area.
+fills:
+  # The mole of Zeebrugge, built from 1896 and opened in 1907: its line is that of today's Leopold II-dam, which lies inside
+  # the harbour that was built around it from the 1970s and opened in 1985. The beach before it is an estimate.
+  - {name: The mole of Zeebrugge, year: 1906, area: [[51.33836, 3.18015], [51.34026, 3.18375], [51.34217, 3.18756], [51.34398, 3.19108], [51.34520, 3.19423], [51.34622, 3.19730], [51.34684, 3.20090], [51.34714, 3.20497], [51.34714, 3.20850], [51.34646, 3.20850], [51.34646, 3.20503], [51.34616, 3.20110], [51.34558, 3.19770], [51.34460, 3.19477], [51.34342, 3.19172], [51.34163, 3.18824], [51.33974, 3.18445], [51.33784, 3.18085]]}
+  - {name: The outer harbour of Zeebrugge, year: 1985, area: [[51.3300, 3.1600], [51.3345, 3.1720], [51.3365, 3.1860], [51.3385, 3.2000], [51.3400, 3.2130], [51.3412, 3.2295], [51.3690, 3.2350], [51.3690, 3.1600]]}
+  # Zwin and marsh north-east of Damme lie in `rivers`.
+
+islands: []
+
+# The canals of the old town, drawn at least 15 metres wide (waters.py). Names of canals are OpenStreetMap's.
+reien: [Augustijnenrei, Bakkersrei, Coupure, Dijver, Eekhoutrei, Gouden-Handrei, Groenerei, Kapucijnenrei, Kraanrei, Lange Rei, Sint-Annarei, Speelmansrei, Spiegelrei]
+
+# Waters that were dug, with the year they first held water, and for those that are gone, the year they were filled.
+# `canals` are names of today's canals in OpenStreetMap, `within` keeps only their part in an area, `along` with `reach`
+# takes today's water within so many metres of a line, `osm` a named water, and `points` or `streets` with `width` draw
+# one that is gone.
+dug:
+  # The moat of 1127, dug in a hurry after the murder of Count Charles the Good. In the south and east it used the Reie.
+  - {name: Speelmansrei, from: 1127, canals: [Speelmansrei], reach: 14}
+  - {name: Augustijnenrei and Gouden-Handrei, from: 1127, canals: [Augustijnenrei, Gouden-Handrei], reach: 14}
+  - {name: Kapucijnenrei, from: 1127, canals: [Kapucijnenrei], reach: 14}
+  - {name: Groenerei, from: 1000, canals: [Groenerei], reach: 14}
+  - {name: Smedenrei, from: 1127, to: 1838, width: 15, points: [[51.2064, 3.2177], [51.2058, 3.2180], [51.2050, 3.2184], [51.2045, 3.2191], [51.2040, 3.2194]]}
+  # The river between the Dijver and the Spiegelrei, through the Water Hall, vaulted from the north from 1787.
+  - {name: Kraanrei by the Jan van Eyckplein, from: 1000, to: 1787, width: 16, points: [[51.2116, 3.2258], [51.2115, 3.2250], [51.2112, 3.2247]]}
+  - {name: Kraanrei by the Kraanplein, from: 1000, to: 1794, width: 15, points: [[51.2112, 3.2247], [51.2106, 3.2247], [51.2101, 3.2250]]}
+  - {name: Kraanrei behind the Markt, from: 1000, to: 1856, width: 15, points: [[51.2101, 3.2250], [51.2095, 3.2253], [51.2088, 3.2254], [51.2082, 3.2256], [51.2079, 3.2260]]}
+  # Small canals that were filled.
+  - {name: Pandreitje, from: 1200, to: 1780, width: 13, streets: [Pandreitje]}
+  - {name: Vuldersreitje by the Molenmeers, from: 1127, to: 1783, width: 12, points: [[51.2098, 3.2316], [51.2103, 3.2330], [51.2110, 3.2338]]}
+  - {name: Vuldersreitje, from: 1127, to: 1962, width: 12, points: [[51.2110, 3.2338], [51.2116, 3.2352], [51.2110, 3.2368], [51.2103, 3.2380], [51.2100, 3.2395]]}
+  - {name: Vuil Reitje, from: 1200, to: 1812, width: 12, streets: [Annuntiatenstraat]}
+  # The moat of 1297 to 1300, twice as broad after the bastions were laid out from 1614. Its western half still holds water.
+  - {name: The moat in the west, from: 1299, canals: [Smedenvest, Boeverievest, Begijnenvest, Katelijnevest, Vestingsgracht], reach: 45}
+  - {name: The moat by the Ezelpoort, from: 1299, along: [[51.2160, 3.2160], [51.2150, 3.2150], [51.2120, 3.2135], [51.2092, 3.2127]], reach: 60}
+  - {name: The moat in the south, from: 1299, along: [[51.1985, 3.2185], [51.1980, 3.2230], [51.1990, 3.2275]], reach: 110}
+  - {name: Pond by the Smedenpoort, from: 1614, osm: [Bloedput]}
+  - {name: The moat in the north, from: 1299, to: 1897, width: 36, points: [[51.2160, 3.2160], [51.2172, 3.2175], [51.2186, 3.2190], [51.2199, 3.2208], [51.2207, 3.2230], [51.2212, 3.2260], [51.2214, 3.2290], [51.2216, 3.2322]]}
+  - {name: Minnewater, from: 1260, osm: [Minnewater]}
+  # The moats of the forts around: Sluis in the 1580s, Damme from 1617, the Fort van Beieren of 1702.
+  - {name: The moat of Sluis, from: 1585, along: [[51.3060, 3.3850], [51.3130, 3.3930]], reach: 900}
+  - {name: The moat of Damme, from: 1617, along: [[51.2508, 3.2800], [51.2522, 3.2840]], reach: 520}
+  - {name: The moat of the Fort van Beieren, from: 1702, along: [[51.2380, 3.2535], [51.2386, 3.2550]], reach: 230}
+  # The canals to Ghent and Ostend, widened many times since.
+  - {name: Kanaal Gent-Brugge, from: 1622, canals: [Kanaal Gent-Brugge], reach: 90}
+  - {name: Kanaal Gent-Oostende, from: 1622, canals: [Kanaal Gent-Oostende, Kanaal Brugge-Oostende], reach: 70}
+  - {name: Handelsdok, from: 1665, osm: [Handelsdok]}
+  - {name: Coupure, from: 1753, canals: [Coupure], reach: 40, within: [[51.2088, 3.2318], [51.2092, 3.2330], [51.2060, 3.2380], [51.2035, 3.2380], [51.2040, 3.2350]]}
+  # The canal of Napoleon, dug as far as Damme by 1814 and to Sluis from 1818, when it was led through Damme.
+  - {name: Damse Vaart, from: 1814, canals: [Damse Vaart, Kanaal van Brugge naar Sluis], reach: 40}
+  - {name: Leopoldkanaal, from: 1854, canals: [Leopoldkanaal], reach: 30}
+  - {name: Schipdonkkanaal, from: 1860, canals: [Schipdonkkanaal, Kanaal van Schipdonk], reach: 40}
+  - {name: Afleidingsvaart, from: 1950, canals: [Afleidingsvaart], reach: 40}
+  # The sea port of 1896 to 1907 and its canal, and the docks of the 1970s and 1980s.
+  - {name: Boudewijnkanaal, from: 1905, canals: [Boudewijnkanaal], reach: 130, within: [[51.2240, 3.1500], [51.2240, 3.2600], [51.3450, 3.2600], [51.3450, 3.1500]]}
+  - {name: The docks at Bruges, from: 1905, along: [[51.2275, 3.2110], [51.2400, 3.2130]], reach: 380}
+  - {name: The western dock at Bruges, from: 1905, along: [[51.2262, 3.2170], [51.2340, 3.2175]], reach: 140}
+  - {name: The eastern dock at Bruges, from: 1905, along: [[51.2262, 3.2212], [51.2305, 3.2222]], reach: 170}
+  - {name: The channel from the Visart lock, from: 1905, along: [[51.3290, 3.1995], [51.3390, 3.2010]], reach: 230}
+  - {name: The dock behind the mole, from: 1952, along: [[51.3345, 3.1870], [51.3400, 3.1930]], reach: 330}
+  - {name: The docks of the navy, from: 1952, osm: [2e Militair Tijdok, 1ste Militair Tijdok]}
+  # The channel to the great lock of 1985 and the docks behind it.
+  - {name: The channel to the Pierre Vandamme lock, from: 1985, along: [[51.3420, 3.2150], [51.3340, 3.2170], [51.3150, 3.2190]], reach: 700}
+  - {name: The inner port of Zeebrugge, from: 1985, osm: [Verbindingsdok, Zuidelijk Insteekdok, Noordelijk Insteekdok, Pierre Vandammesluis]}
+  - {name: The docks south of the coast road, from: 1905, osm: [Prins Filipdok, Oud-Ferrydok]}
+  # Pits that gave sand for motorways and the port, and ponds for boating. Their years are estimates.
+  - {name: Sand pits, from: 1973, osm: [Sint-Pietersplas, Lac van Loppem, Cloedtse Put, Klein strand, Roksemput, Meer van Heist, Zegemeer, Put van de Cloedt, De put van Meetkerke, "Kenny's paradijs", Waggelwater, Meibosvijvers, Polderwind, Put van Vlissegem, Het Duivelsnest, AllWaves, Watermolenvijver]}
+
+# Older waters that a later canal took over or that silted up (waters.py), each `width` metres wide. A creek that opened
+# towards the sea has the width of its `mouth` at its first point.
+rivers:
+  # The creek that brought ships to the Roman settlement by today's Fort Lapin. It silted up from the 3rd century.
+  - {name: The Roman creek, from: -1000, to: 270, width: 45, mouth: 420, points: &creek [[51.3380, 3.1580], [51.3300, 3.1650], [51.3150, 3.1720], [51.3000, 3.1700], [51.2850, 3.1800], [51.2700, 3.1850], [51.2550, 3.1950], [51.2400, 3.2100], [51.2300, 3.2200], [51.2222, 3.2290], [51.2208, 3.2322]]}
+  - {name: The creek of the counts, from: 270, to: 1050, width: 22, mouth: 260, points: *creek}
+  # The way to the sea in the 11th and 12th century, by Koolkerke to the Zwin's older arm.
+  - {name: Oude Zwin, from: 700, to: 1200, width: 20, mouth: 240, points: [[51.3640, 3.3090], [51.3400, 3.3000], [51.3200, 3.2900], [51.3000, 3.2800], [51.2850, 3.2720], [51.2720, 3.2640], [51.2600, 3.2560], [51.2500, 3.2480], [51.2400, 3.2450], [51.2300, 3.2420], [51.2222, 3.2335], [51.2208, 3.2325]]}
+  # The Zwin, torn open to beyond Damme by the storm of October 1134, and its silting.
+  - {name: Zwin, from: 1134, to: 1250, width: 150, mouth: 1500, points: &zwin [[51.3370, 3.4180], [51.3200, 3.4100], [51.3090, 3.3990], [51.3010, 3.3800], [51.2945, 3.3500], [51.2870, 3.3290], [51.2790, 3.3150], [51.2700, 3.3080], [51.2620, 3.2960], [51.2535, 3.2830]]}
+  - {name: Zwin, from: 1250, to: 1420, width: 80, mouth: 1000, points: *zwin}
+  - {name: Zwin, from: 1420, to: 1550, width: 35, mouth: 600, points: *zwin}
+  - {name: Zwin and the Verse Vaart, from: 1550, to: 1814, width: 18, mouth: 300, points: *zwin}
+  - {name: The Zwin beyond Sluis, from: 1814, to: 1872, width: 14, mouth: 220, points: [[51.3370, 3.4180], [51.3200, 3.4100], [51.3095, 3.3940]]}
+  - {name: The reach from the storm to Bruges, from: 1134, to: 1180, width: 30, points: &reie [[51.2535, 3.2830], [51.2470, 3.2720], [51.2390, 3.2620], [51.2300, 3.2470], [51.2222, 3.2335], [51.2208, 3.2325]]}
+  # The canal from the Dampoort to the dam at Damme, for barges, until the Damse Vaart took its place.
+  - {name: The canal to Damme, from: 1180, to: 1814, width: 18, points: *reie}
+  # The canal of 1269 from Ghent to Damme.
+  - {name: Lieve, from: 1269, to: 1814, width: 14, points: [[51.2520, 3.2835], [51.2500, 3.2920], [51.2470, 3.3010], [51.2430, 3.3080], [51.2410, 3.3250], [51.2400, 3.3600], [51.2360, 3.4100]]}
+  # The river Reie above the town, before the canal to Ghent.
+  - {name: Reie, from: -3000, to: 1622, width: 14, canals: [Kanaal Gent-Brugge], within: [[51.1985, 3.2150], [51.1985, 3.2450], [51.1000, 3.4200], [51.0900, 3.2000]]}
+  - {name: Reie by the Minnewater, from: -3000, to: 1260, width: 14, points: [[51.1970, 3.2275], [51.1985, 3.2242], [51.2010, 3.2238], [51.2016, 3.2239]]}
+  - {name: The feeder of the moat, from: 1260, to: 1622, width: 14, points: [[51.1970, 3.2275], [51.1985, 3.2242]]}
+  # The river through the later town and on to the creek, before it was led into canals.
+  - {name: Reie in the town, from: -3000, to: 1000, width: 15, points: [[51.2079, 3.2260], [51.2088, 3.2254], [51.2101, 3.2250], [51.2112, 3.2247], [51.2116, 3.2258]]}
+  # The moat of 1297 in the east, before the canal to Ghent was led through it.
+  - {name: The moat in the east, from: 1299, to: 1622, width: 34, canals: [Kanaal Gent-Brugge], within: [[51.1985, 3.2240], [51.1985, 3.2300], [51.2060, 3.2420], [51.2160, 3.2440], [51.2225, 3.2350], [51.2210, 3.2310], [51.2060, 3.2350]]}
+  # The Ieperlee, dug along an old river from 1166, before the canal to Ostend.
+  - {name: Ieperlee, from: 1166, to: 1622, width: 14, canals: [Kanaal Gent-Oostende]}
+
+# The ground with houses by each year. A lot takes a year between the last outline that leaves it out and the first that
+# holds it. Each outline adds to those before it. The first ones follow the sand ridge that the Steenstraat, the Burg and
+# the Hoogstraat lie on. After 1850 they are the first suburbs outside the gates.
+growth:
+  - year: 900
+    areas:
+      - [[51.2094, 3.2258], [51.2094, 3.2282], [51.2080, 3.2278], [51.2074, 3.2262], [51.2064, 3.2246], [51.2072, 3.2235], [51.2084, 3.2238]]
+  - year: 1050
+    areas:
+      - [[51.2101, 3.2236], [51.2101, 3.2285], [51.2095, 3.2308], [51.2087, 3.2288], [51.2075, 3.2266], [51.2060, 3.2246], [51.2058, 3.2215], [51.2075, 3.2212], [51.2090, 3.2222]]
+      - [[51.2142, 3.2262], [51.2150, 3.2284], [51.2135, 3.2286], [51.2134, 3.2264]]
+  - year: 1127
+    areas:
+      - &first [[51.2050, 3.2187], [51.2064, 3.2179], [51.2078, 3.2179], [51.2100, 3.2191], [51.2112, 3.2201], [51.2121, 3.2219], [51.2130, 3.2241], [51.2133, 3.2262], [51.2134, 3.2284], [51.2126, 3.2291], [51.2112, 3.2307], [51.2098, 3.2311], [51.2091, 3.2297], [51.2080, 3.2272], [51.2070, 3.2258], [51.2060, 3.2247], [51.2045, 3.2250], [51.2036, 3.2238], [51.2031, 3.2232], [51.2036, 3.2200], [51.2045, 3.2192]]
+  # The streets beyond the gates of the first wall.
+  - year: 1200
+    areas:
+      - [[51.2106, 3.2312], [51.2108, 3.2385], [51.2090, 3.2385], [51.2090, 3.2312]]
+      - [[51.2122, 3.2206], [51.2152, 3.2165], [51.2145, 3.2153], [51.2110, 3.2192]]
+      - [[51.2134, 3.2228], [51.2165, 3.2235], [51.2168, 3.2283], [51.2134, 3.2285]]
+      - [[51.2040, 3.2252], [51.2010, 3.2288], [51.2000, 3.2275], [51.2012, 3.2245], [51.2032, 3.2236]]
+      - [[51.2070, 3.2172], [51.2062, 3.2128], [51.2046, 3.2126], [51.2020, 3.2152], [51.2018, 3.2166], [51.2045, 3.2187]]
+      - [[51.2135, 3.2294], [51.2140, 3.2342], [51.2108, 3.2342], [51.2108, 3.2312]]
+  - year: 1260
+    areas:
+      - [[51.2092, 3.2300], [51.2078, 3.2352], [51.2045, 3.2332], [51.2035, 3.2262], [51.2045, 3.2252], [51.2062, 3.2250], [51.2078, 3.2268]]
+      - [[51.2040, 3.2194], [51.2034, 3.2234], [51.2010, 3.2236], [51.2012, 3.2200], [51.2025, 3.2196]]
+      - [[51.2168, 3.2225], [51.2200, 3.2262], [51.2212, 3.2322], [51.2196, 3.2310], [51.2165, 3.2284]]
+  # Most of the ground within the second wall. Its edges stayed gardens and bleaching fields.
+  - year: 1300
+    areas:
+      - &second [[51.2152, 3.2166], [51.2170, 3.2188], [51.2185, 3.2212], [51.2196, 3.2240], [51.2208, 3.2300], [51.2208, 3.2328], [51.2185, 3.2330], [51.2160, 3.2352], [51.2132, 3.2385], [51.2090, 3.2394], [51.2065, 3.2372], [51.2035, 3.2328], [51.2005, 3.2292], [51.1998, 3.2260], [51.2002, 3.2210], [51.2010, 3.2160], [51.2045, 3.2126], [51.2100, 3.2142], [51.2145, 3.2152]]
+  # New quarters where the ramparts and the moat in the north lay, and the first suburbs outside the gates.
+  - year: 1885
+    areas:
+      - [[51.2060, 3.2112], [51.2068, 3.2095], [51.2052, 3.2050], [51.2040, 3.2058], [51.2050, 3.2112]]
+      - [[51.2126, 3.2412], [51.2136, 3.2440], [51.2146, 3.2500], [51.2132, 3.2505], [51.2112, 3.2440], [51.2112, 3.2412]]
+      - [[51.2038, 3.2378], [51.2035, 3.2420], [51.2010, 3.2470], [51.2000, 3.2460], [51.2015, 3.2400], [51.2028, 3.2368]]
+      - [[51.1988, 3.2300], [51.1975, 3.2345], [51.1955, 3.2375], [51.1948, 3.2365], [51.1962, 3.2320], [51.1978, 3.2290]]
+  - year: 1912
+    areas:
+      - [[51.2160, 3.2162], [51.2172, 3.2166], [51.2205, 3.2205], [51.2212, 3.2240], [51.2200, 3.2240], [51.2185, 3.2212], [51.2170, 3.2188], [51.2152, 3.2166]]
+      - [[51.2228, 3.2250], [51.2262, 3.2240], [51.2300, 3.2300], [51.2290, 3.2370], [51.2230, 3.2350]]
+      - [[51.2190, 3.2390], [51.2190, 3.2440], [51.2145, 3.2500], [51.2090, 3.2470], [51.2085, 3.2418], [51.2140, 3.2412]]
+      - [[51.2055, 3.2402], [51.2045, 3.2470], [51.1995, 3.2490], [51.1950, 3.2420], [51.1950, 3.2350], [51.1985, 3.2310], [51.2025, 3.2370]]
+      - [[51.2095, 3.2112], [51.2085, 3.2060], [51.2060, 3.1985], [51.2020, 3.1930], [51.2005, 3.1945], [51.2025, 3.2040], [51.2048, 3.2112]]
+      - [[51.1968, 3.2180], [51.1960, 3.2230], [51.1880, 3.2170], [51.1880, 3.2110], [51.1920, 3.2110]]
+  - year: 1938
+    areas:
+      - [[51.2212, 3.2205], [51.2195, 3.2160], [51.2182, 3.2085], [51.2145, 3.2060], [51.2100, 3.2075], [51.2090, 3.2112], [51.2155, 3.2145]]
+      - [[51.2310, 3.2250], [51.2320, 3.2380], [51.2240, 3.2400], [51.2230, 3.2230]]
+      - [[51.2215, 3.2400], [51.2205, 3.2500], [51.2145, 3.2580], [51.2075, 3.2520], [51.2075, 3.2425]]
+      - [[51.2060, 3.2420], [51.2045, 3.2540], [51.1960, 3.2560], [51.1925, 3.2450], [51.1930, 3.2350]]
+      - [[51.2090, 3.2060], [51.2070, 3.1930], [51.2010, 3.1820], [51.1950, 3.1850], [51.1970, 3.2000], [51.2010, 3.2080]]
+      - [[51.1960, 3.2240], [51.1870, 3.2220], [51.1840, 3.2110], [51.1870, 3.2070], [51.1930, 3.2090]]
+
+# The share of the old town's lots with a house on them. Many stood empty after the wars of the 16th century.
+occupied: [[850, 0.55], [1127, 0.75], [1300, 1], [1480, 1], [1540, 0.92], [1590, 0.72], [1625, 0.74], [1670, 0.88], [1800, 0.92], [1900, 1]]
+
+# Areas where fires ended the houses.
+burned:
+  - {name: The fire of 1280 around the Markt, year: 1280, areas: [[[51.2094, 3.2230], [51.2094, 3.2256], [51.2076, 3.2256], [51.2076, 3.2230]]]}
+
+# Quarters that are gone without a building on the same ground, with the share of their lots built on in each year.
+lost:
+  # The settlement of the 2nd and 3rd century by the creek, known from finds of 1899 and 1900.
+  - {name: The Roman settlement by Fort Lapin, area: [[51.2222, 3.2305], [51.2243, 3.2318], [51.2238, 3.2352], [51.2220, 3.2345]], levels: [[90, 0], [150, 0.3], [230, 0.3], [268, 0.15], [270, 0]]}
+  - {name: Roman farms by the later Burg, area: [[51.2092, 3.2240], [51.2092, 3.2280], [51.2068, 3.2275], [51.2068, 3.2240]], levels: [[60, 0], [150, 0.1], [260, 0.1], [272, 0]]}
+  # The houses that made way for the station and its tracks on and around 't Zand.
+  - {name: Houses by the Capuchins at 't Zand, area: [[51.2045, 3.2162], [51.2045, 3.2184], [51.2012, 3.2184], [51.2012, 3.2162]], levels: [[1180, 0], [1300, 0.6], [1590, 0.35], [1700, 0.45], [1837, 0.45], [1838, 0]]}
+  # The north of Damme, larger inside its first walls, and lost to the star fort and to the canal.
+  - {name: Damme's older quarters, area: [[51.2535, 3.2790], [51.2548, 3.2845], [51.2520, 3.2875], [51.2492, 3.2850], [51.2495, 3.2795]], levels: [[1165, 0], [1210, 0.5], [1290, 0.8], [1380, 0.65], [1450, 0.45], [1520, 0.3], [1617, 0.12], [1700, 0.1], [1818, 0]]}
+  # The harbours on the Zwin that are gone.
+  - {name: Monnikerede, area: [[51.2752, 3.3085], [51.2768, 3.3120], [51.2755, 3.3140], [51.2738, 3.3105]], levels: [[1210, 0], [1270, 0.6], [1400, 0.8], [1480, 0.5], [1550, 0.25], [1640, 0]]}
+  - {name: Hoeke's harbour, area: [[51.2905, 3.3270], [51.2925, 3.3320], [51.2908, 3.3345], [51.2885, 3.3295]], levels: [[1000, 0], [1250, 0.5], [1330, 0.8], [1450, 0.5], [1550, 0.15], [1600, 0]]}
+
+# No houses before today's stand here: the ramparts, and the ground of the great convents and gardens.
+closed:
+  # The strip between the rampart of 1297 and its moat, in the west, the east and the south.
+  - [[51.2005, 3.2148], [51.2024, 3.2136], [51.2045, 3.2131], [51.2100, 3.2138], [51.2125, 3.2145], [51.2151, 3.2158], [51.2183, 3.2197], [51.2195, 3.2216], [51.2202, 3.2237], [51.2207, 3.2263], [51.2211, 3.2312], [51.2218, 3.2310], [51.2213, 3.2260], [51.2208, 3.2233], [51.2200, 3.2210], [51.2187, 3.2189], [51.2153, 3.2149], [51.2127, 3.2135], [51.2101, 3.2128], [51.2046, 3.2121], [51.2022, 3.2126], [51.2003, 3.2139]]
+  - [[51.2209, 3.2335], [51.2166, 3.2370], [51.2141, 3.2386], [51.2118, 3.2395], [51.2095, 3.2398], [51.2077, 3.2391], [51.2061, 3.2373], [51.2007, 3.2299], [51.1995, 3.2278], [51.1990, 3.2256], [51.1989, 3.2247], [51.1983, 3.2249], [51.1984, 3.2259], [51.1990, 3.2283], [51.2002, 3.2305], [51.2057, 3.2380], [51.2076, 3.2401], [51.2096, 3.2408], [51.2119, 3.2405], [51.2142, 3.2396], [51.2169, 3.2379], [51.2211, 3.2344]]
+  - [[51.1989, 3.2231], [51.1998, 3.2193], [51.2005, 3.2149], [51.1999, 3.2147], [51.1992, 3.2190], [51.1983, 3.2228]]
+  - [[51.2182, 3.2300], [51.2186, 3.2350], [51.2160, 3.2352], [51.2158, 3.2300]]
+  - [[51.2057, 3.2288], [51.2057, 3.2318], [51.2042, 3.2314], [51.2042, 3.2288]]
+
+# Old roads, along today's streets of these names. The first follows the sand ridge between the Roman forts of Oudenburg
+# and Aardenburg.
+streets:
+  - {name: The road between Oudenburg and Aardenburg, from: 100, to: 900, width: 5, surface: earth, names: [Zuidzandstraat, Steenstraat, Breidelstraat, Hoogstraat, Langestraat, Smedenstraat]}
+  - {name: The road between Oudenburg and Aardenburg in the young town, from: 900, to: 1250, width: 5.5, surface: earth, names: [Smedenstraat, Zuidzandstraat, Steenstraat, Breidelstraat, Hoogstraat, Langestraat]}
+  - {name: The main streets, from: 1250, to: now, width: 6.5, surface: stone, names: [Zuidzandstraat, Steenstraat, Breidelstraat, Hoogstraat, Langestraat, Smedenstraat, Vlamingstraat, Ezelstraat, Mariastraat, Katelijnestraat, Wollestraat, Noordzandstraat, Geldmuntstraat, Sint-Jakobsstraat, Philipstockstraat, Academiestraat, Gentpoortstraat, Boeveriestraat]}
+
+# Streets of the old town that were cut later than the town around them. Every other one shows from the year in which the
+# town reached it (derivations/bruges/roads.py).
+cut:
+  - {from: 1753, names: [Coupure, Coupurebrug]}
+  - {from: 1810, names: [Burgstraat]}
+  - {from: 1868, names: [Adriaan Willaertstraat, Niklaas Desparsstraat, Collaert Mansionstraat, Jozef Suvéestraat, Pieter Pourbusstraat, Willem de Dekenstraat, Gieterijstraat, Werkhuisstraat, Muntplein, Artoisstraat, Hugo Losschaertstraat]}
+  - {from: 1900, names: [Guido Gezellelaan, Hoefijzerlaan, Koning Albert I-laan, Gulden-Vlieslaan, Elf-Julistraat, Koningsbrug, Komvest, James Wealestraat, Leffingestraat]}
+  - {from: 1955, names: [Albrecht Rodenbachstraat, Hugo Verrieststraat, Stijn Streuvelsstraat, Achiel Van Ackerplein, Boudewijn Ravestraat, Boudewijn Ostenstraat, Julius en Maurits Sabbestraat, Joris Dumeryplein, Bilkske, Pater Damiaanstraat,
+      Zilverpand, Sentillenhof, Duinenabdijstraat, Visspaanstraat, Kantwerkstersplein, Sint-Claradreef, Roger Morsastraat, Geerolfstraat, Simonne Danneelsstraat, Oliebaan, Park, Van Voldenstraat, Vizierstraat, Kwekersstraat,
+      Professor Doctor Joseph Sebrechtsstraat, Guido Gezelleplein, Site Oud Sint-Jan]}
+
+# The roads to the villages, each along the shortest way on today's roads between these places. Their courses and their
+# first years are estimates.
+roads:
+  - {name: The road from Oudenburg to Aardenburg, from: 100, width: 5.5, via: [[51.1880, 3.0500], [51.1966, 3.1802], [51.2046, 3.2124], [51.2126, 3.2401], [51.2141, 3.2500], [51.2230, 3.3000], [51.2458, 3.3396], [51.2520, 3.4000]]}
+  - {name: To Torhout, from: 950, width: 5.5, via: [[51.2046, 3.2124], [51.1650, 3.1500], [51.1240, 3.1300]]}
+  - {name: To Kortrijk, from: 950, width: 5.5, via: [[51.1990, 3.2275], [51.1823, 3.2356], [51.1550, 3.2355], [51.1150, 3.2500]]}
+  - {name: To Ghent, from: 1000, width: 5.5, via: [[51.2126, 3.2401], [51.2130, 3.2820], [51.2013, 3.3226], [51.2080, 3.4000]]}
+  - {name: To Assebroek and Oedelem, from: 1100, width: 5, via: [[51.2030, 3.2347], [51.1951, 3.2517], [51.1750, 3.3400]]}
+  - {name: To Blankenberge, from: 1050, width: 5, via: [[51.2155, 3.2156], [51.2295, 3.2055], [51.2655, 3.1564], [51.3118, 3.1328]]}
+  - {name: To Lissewege, from: 1050, width: 5, via: [[51.2200, 3.2310], [51.2421, 3.2490], [51.2747, 3.2281], [51.2942, 3.1990]]}
+  - {name: From Dudzele to Westkapelle, from: 1100, width: 4.5, via: [[51.2747, 3.2281], [51.3152, 3.2504], [51.3145, 3.3028]]}
+  - {name: To Heist, from: 1200, width: 4.5, via: [[51.3152, 3.2504], [51.3394, 3.2359]]}
+  - {name: The dike to Damme, from: 1180, width: 5, via: [[51.2200, 3.2310], [51.2513, 3.2815]]}
+  - {name: From Damme to Sluis, from: 1200, width: 5, via: [[51.2513, 3.2815], [51.2774, 3.2954], [51.2926, 3.3308], [51.3130, 3.3700], [51.3085, 3.3865]]}
+  - {name: From Oostkerke to Westkapelle, from: 1150, width: 4, via: [[51.2774, 3.2954], [51.3145, 3.3028]]}
+  - {name: From Dudzele to Oostkerke, from: 1150, width: 4, via: [[51.2747, 3.2281], [51.2774, 3.2954]]}
+  - {name: From Damme to Moerkerke, from: 1200, width: 4, via: [[51.2513, 3.2815], [51.2313, 3.3080], [51.2458, 3.3396], [51.2782, 3.3569]]}
+  - {name: To Meetkerke and Houtave, from: 1100, width: 4.5, via: [[51.2295, 3.2055], [51.2354, 3.1517], [51.2362, 3.1108], [51.2740, 3.0988]]}
+  - {name: To Stalhille and Ostend, from: 1100, width: 4.5, via: [[51.2046, 3.2124], [51.2080, 3.1700], [51.2144, 3.0712], [51.2160, 3.0450]]}
+  - {name: From Zuienkerke to Wenduine, from: 1150, width: 4, via: [[51.2655, 3.1564], [51.2740, 3.0988], [51.2981, 3.0822]]}
+  - {name: From Blankenberge along the dunes, from: 1300, width: 4, via: [[51.2981, 3.0822], [51.3037, 3.1424], [51.3118, 3.1328], [51.2942, 3.1990]]}
+  - {name: To Sint-Michiels and Loppem, from: 1050, width: 4.5, via: [[51.2046, 3.2124], [51.1884, 3.2120], [51.1552, 3.1956], [51.1432, 3.1359]]}
+  - {name: To Snellegem and Jabbeke, from: 1000, width: 4.5, via: [[51.1966, 3.1802], [51.1891, 3.1429], [51.1693, 3.1226], [51.1826, 3.0936]]}
+
+# Farms stand along the roads of the country from this year.
+farms_from: 1050
+
+# The walls. That of 1127 was a palisade on a bank, and of stone from about 1200; it lost its use when the wall of 1297
+# was built, and its last pieces stand in gardens. The second wall was a bank with a palisade and nine gates of stone,
+# never a wall of stone all around. From 1614 it was broadened, with bastions. The town bought it in 1806 and made it a
+# promenade, on which the mills stand.
+walls:
+  # The castle on the Burg: a bank with a palisade round one hectare at first, and from about 950 a wall of stone round one and
+  # a half, with four gates. Its line is an estimate from where the gates stood.
+  - {name: The first castle, from: 840, to: 945, width: 7, height: 4, surface: bank, around: [51.2086, 3.2268], points: &castle [[51.2080, 3.2260], [51.2086, 3.2258], [51.2091, 3.2261], [51.2092, 3.2269], [51.2091, 3.2276], [51.2086, 3.2279], [51.2081, 3.2277], [51.2079, 3.2269], [51.2080, 3.2260]]}
+  - {name: The castle of Arnulf, from: 945, to: 1140, width: 2.2, height: 8, surface: tuff, towers: 55, tower: [7, 12, 3], around: [51.2086, 3.2268], points: *castle}
+  # The first 300 metres of the mole stood on open piles, so that the current could carry the sand away.
+  - {name: The viaduct of the mole, from: 1906, to: 1985, width: 11, height: 3.5, surface: wood, points: [[51.3352, 3.1750], [51.3382, 3.1807]]}
+  - {name: The quay of the mole, from: 1906, to: 1985, width: 66, height: 3.5, surface: concrete, points: [[51.3381, 3.1805], [51.3400, 3.1841], [51.3419, 3.1879], [51.3437, 3.1914], [51.3449, 3.1945], [51.3459, 3.1975], [51.3465, 3.2010], [51.3468, 3.2050], [51.3468, 3.2083]]}
+  - {name: The palisade of 1127, from: 1127, to: 1200, width: 1.4, height: 5, surface: wood, towers: 90, tower: [5, 5, 3], around: [51.2085, 3.2245],
+     points: &ring [[51.2046, 3.2196], [51.2063, 3.2182], [51.2078, 3.2182], [51.2100, 3.2194], [51.2111, 3.2204], [51.2120, 3.2222], [51.2129, 3.2243], [51.2131, 3.2263], [51.2132, 3.2282], [51.2124, 3.2288], [51.2111, 3.2304], [51.2099, 3.2307], [51.2093, 3.2296], [51.2083, 3.2274], [51.2072, 3.2253], [51.2060, 3.2243], [51.2046, 3.2240], [51.2036, 3.2232], [51.2038, 3.2205], [51.2046, 3.2196]]}
+  - {name: The first wall, from: 1200, to: 1320, width: 1.8, height: 7, surface: tuff, towers: 80, tower: [6, 9, 2], around: [51.2085, 3.2245], points: *ring}
+  - {name: The rampart of 1297, from: 1298, to: 1614, width: 14, height: 5, surface: bank, around: [51.2090, 3.2270], points: &rampart
+     [[51.2006, 3.2150], [51.2024, 3.2138], [51.2045, 3.2133], [51.2075, 3.2137], [51.2100, 3.2140], [51.2125, 3.2147], [51.2150, 3.2160], [51.2168, 3.2182], [51.2182, 3.2199], [51.2194, 3.2217], [51.2201, 3.2238], [51.2206, 3.2264], [51.2208, 3.2292], [51.2210, 3.2312]]}
+  - {name: The rampart of 1297 in the east, from: 1298, to: 1614, width: 14, height: 5, surface: bank, around: [51.2090, 3.2270], points: &east
+     [[51.2208, 3.2333], [51.2190, 3.2347], [51.2165, 3.2368], [51.2140, 3.2384], [51.2118, 3.2393], [51.2095, 3.2396], [51.2078, 3.2389], [51.2062, 3.2371], [51.2046, 3.2350], [51.2028, 3.2324], [51.2008, 3.2297], [51.1996, 3.2277], [51.1991, 3.2255], [51.1990, 3.2247]]}
+  - {name: The rampart of 1297 in the south, from: 1298, to: 1614, width: 14, height: 5, surface: bank, around: [51.2090, 3.2270], points: &south
+     [[51.1990, 3.2232], [51.1994, 3.2214], [51.1999, 3.2194], [51.2003, 3.2170], [51.2006, 3.2150]]}
+  - {name: The rampart with its bastions, from: 1614, to: 1808, width: 24, height: 5.5, surface: bank, around: [51.2090, 3.2270], points: *rampart}
+  - {name: The rampart with its bastions in the east, from: 1614, to: 1808, width: 24, height: 5.5, surface: bank, around: [51.2090, 3.2270], points: *east}
+  - {name: The rampart with its bastions in the south, from: 1614, to: 1808, width: 24, height: 5.5, surface: bank, around: [51.2090, 3.2270], points: *south}
+
+# Bridges near this place may be as old as the water under them.
+old_town: [51.2085, 3.2262]
+bridges: []
+# The years of bridges that are older or younger than the water under them. The others stand from the year it was dug.
+bridge_years:
+  Canadabrug: 1948
+  Warandebrug: 1905
+  Boudewijn: 1905
+
+squares:
+  - {name: Markt, from: 1000, to: now, area: [[51.20935, 3.2238], [51.20925, 3.2250], [51.2084, 3.2251], [51.2083, 3.2239]]}
+  - {name: Burg, from: 950, to: now, area: [[51.2088, 3.2264], [51.2088, 3.2272], [51.2082, 3.2272], [51.2082, 3.2264]]}
+  - {name: Jan van Eyckplein, from: 1788, to: now, area: [[51.2118, 3.2248], [51.2117, 3.2258], [51.2114, 3.2258], [51.2113, 3.2248]]}
+  - {name: Simon Stevinplein, from: 1000, to: now, area: [[51.2069, 3.2226], [51.2068, 3.2234], [51.2064, 3.2233], [51.2065, 3.2224]]}
+  - {name: "'t Zand", from: 1200, to: now, area: [[51.2060, 3.2176], [51.2058, 3.2186], [51.2040, 3.2190], [51.2040, 3.2178]]}
+  - {name: Vismarkt, from: 1745, to: now, area: [[51.2085, 3.2284], [51.2084, 3.2290], [51.2081, 3.2288], [51.2082, 3.2282]]}
+  - {name: Woensdagmarkt, from: 1200, to: now, area: [[51.2125, 3.2252], [51.2124, 3.2258], [51.2121, 3.2257], [51.2121, 3.2251]]}
+  - {name: Garenmarkt, from: 1250, to: now, area: [[51.2060, 3.2286], [51.2059, 3.2290], [51.2053, 3.2287], [51.2054, 3.2283]]}
+
+# Gardens, orchards and bleaching fields where no house stood while they lasted.
+gardens:
+  - {name: The orchards of the Potterie and the Dunes, from: 1300, to: 1960, spread: 420, area: [[51.2190, 3.2318], [51.2192, 3.2340], [51.2160, 3.2362], [51.2158, 3.2325]]}
+  - {name: The bleaching fields by the Kruisvest, from: 1300, to: 1870, spread: 900, area: [[51.2156, 3.2345], [51.2156, 3.2368], [51.2122, 3.2388], [51.2124, 3.2365]]}
+  - {name: The garden of the Beguinage, from: 1245, to: now, spread: 130, area: [[51.2017, 3.2226], [51.2017, 3.2234], [51.2009, 3.2233], [51.2009, 3.2225]]}
+  - {name: The gardens of the Franciscans, from: 1240, to: now, spread: 170, area: [[51.2062, 3.2305], [51.2060, 3.2318], [51.2050, 3.2315], [51.2052, 3.2300]]}
+  - {name: The garden of the Princes' Court, from: 1396, to: 1660, spread: 240, area: [[51.2090, 3.2193], [51.2088, 3.2206], [51.2078, 3.2203], [51.2080, 3.2190]]}
+  - {name: The gardens by the Boeverievest, from: 1300, to: 1900, spread: 380, area: [[51.2035, 3.2136], [51.2035, 3.2152], [51.2010, 3.2165], [51.2010, 3.2150]]}
+  - {name: The gardens behind the Vlamingdam, from: 1300, to: 1880, spread: 400, area: [[51.2150, 3.2180], [51.2175, 3.2205], [51.2165, 3.2215], [51.2140, 3.2195]]}
+  - {name: The promenade on the ramparts, from: 1810, to: now, spread: 190, area: [[51.2100, 3.2137], [51.2100, 3.2146], [51.2024, 3.2146], [51.2024, 3.2136]]}
+  - {name: The promenade of the Kruisvest, from: 1810, to: now, spread: 260, area: [[51.2205, 3.2336], [51.2140, 3.2388], [51.2140, 3.2382], [51.2204, 3.2331]]}
+aqueducts: []
+
+# The Beguinage, whose houses are limewashed.
+white: [[51.2022, 3.2218], [51.2023, 3.2234], [51.2018, 3.2239], [51.2008, 3.2238], [51.2004, 3.2230], [51.2006, 3.2216]]
+
+# The villages around the town until it reached them, each with the share of its ground built on in each year. After 1900
+# today's houses are most of them.
+villages:
+  - {name: Damme, at: [51.2513, 3.2815], radius: 260, levels: &damme [[1165, 0], [1200, 0.6], [1290, 0.95], [1400, 0.9], [1470, 0.75], [1560, 0.45], [1700, 0.4], [1900, 0.45]]}
+  - {name: Sint-Kruis, at: [51.2141, 3.2500], radius: 200, levels: &old [[950, 0], [1100, 0.25], [1300, 0.4], [1600, 0.3], [1800, 0.45], [1900, 0.6]]}
+  - {name: Assebroek, at: [51.1951, 3.2517], radius: 180, levels: &village [[1000, 0], [1150, 0.2], [1300, 0.35], [1590, 0.25], [1800, 0.4], [1900, 0.55]]}
+  - {name: Sint-Michiels, at: [51.1884, 3.2120], radius: 190, levels: *village}
+  - {name: Sint-Andries, at: [51.1966, 3.1802], radius: 200, levels: *village}
+  - {name: Sint-Baafs, at: [51.2020, 3.2046], radius: 160, levels: *village}
+  - {name: Sint-Pieters-op-de-Dijk, at: [51.2295, 3.2055], radius: 180, levels: *village}
+  - {name: Koolkerke, at: [51.2421, 3.2490], radius: 180, levels: *village}
+  - {name: Dudzele, at: [51.2747, 3.2281], radius: 230, levels: *old}
+  - {name: Lissewege, at: [51.2942, 3.1990], radius: 240, levels: *old}
+  - {name: Oostkerke, at: [51.2774, 3.2954], radius: 170, levels: *old}
+  - {name: Hoeke, at: [51.2926, 3.3308], radius: 140, levels: *old}
+  - {name: Lapscheure, at: [51.2782, 3.3569], radius: 170, levels: &late [[1640, 0], [1660, 0.3], [1800, 0.4], [1900, 0.55]]}
+  - {name: Moerkerke, at: [51.2458, 3.3396], radius: 220, levels: *village}
+  - {name: Sijsele, at: [51.2013, 3.3226], radius: 240, levels: *old}
+  - {name: Vivenkapelle, at: [51.2313, 3.3080], radius: 130, levels: *village}
+  - {name: Male, at: [51.2130, 3.2820], radius: 150, levels: *village}
+  - {name: Oostkamp, at: [51.1550, 3.2355], radius: 280, levels: *old}
+  - {name: Loppem, at: [51.1552, 3.1956], radius: 200, levels: *village}
+  - {name: Varsenare, at: [51.1891, 3.1429], radius: 200, levels: *village}
+  - {name: Jabbeke, at: [51.1826, 3.0936], radius: 220, levels: *village}
+  - {name: Snellegem, at: [51.1693, 3.1226], radius: 180, levels: *old}
+  - {name: Zedelgem, at: [51.1432, 3.1359], radius: 260, levels: *village}
+  - {name: Meetkerke, at: [51.2354, 3.1517], radius: 160, levels: *village}
+  - {name: Houtave, at: [51.2362, 3.1108], radius: 170, levels: *old}
+  - {name: Zuienkerke, at: [51.2655, 3.1564], radius: 190, levels: *old}
+  - {name: Nieuwmunster, at: [51.2740, 3.0988], radius: 140, levels: *village}
+  - {name: Stalhille, at: [51.2144, 3.0712], radius: 150, levels: *village}
+  - {name: Uitkerke, at: [51.3037, 3.1424], radius: 200, levels: *old}
+  - {name: Blankenberge, at: [51.3118, 3.1328], radius: 380, levels: [[1150, 0], [1270, 0.45], [1450, 0.6], [1600, 0.35], [1800, 0.5], [1880, 0.8], [1900, 0.9]]}
+  - {name: Wenduine, at: [51.2981, 3.0822], radius: 200, levels: *village}
+  - {name: Heist, at: [51.3394, 3.2359], radius: 220, levels: *village}
+  - {name: Ramskapelle, at: [51.3152, 3.2504], radius: 140, levels: *village}
+  - {name: Westkapelle, at: [51.3145, 3.3028], radius: 220, levels: *old}
+  - {name: Sluis, at: [51.3085, 3.3865], radius: 420, levels: [[1270, 0], [1300, 0.4], [1390, 0.95], [1500, 0.8], [1587, 0.5], [1800, 0.5], [1900, 0.6]]}
+  - {name: Sint Anna ter Muiden, at: [51.3130, 3.3700], radius: 160, levels: [[1200, 0], [1242, 0.6], [1400, 0.6], [1500, 0.35], [1900, 0.3]]}
+  - {name: Zeebrugge, at: [51.3305, 3.2030], radius: 260, levels: [[1896, 0], [1905, 0.4], [1914, 0.6]]}
+  - {name: Steenbrugge, at: [51.1823, 3.2356], radius: 140, levels: *village}
+
+# Names on the map.
+quarters:
+  - {name: Sint-Anna, at: [51.2130, 3.2335], kind: quarter, from: 1200, to: now}
+  - {name: Sint-Gillis, at: [51.2160, 3.2262], kind: quarter, from: 1200, to: now}
+  - {name: Ezelstraat, at: [51.2130, 3.2185], kind: quarter, from: 1200, to: now}
+  - {name: Oude Burg, at: [51.2073, 3.2242], kind: quarter, from: 900, to: 1500}
+  - {name: Magdalena, at: [51.2055, 3.2330], kind: quarter, from: 1250, to: now}
+  - {name: West-Brugge, at: [51.2048, 3.2150], kind: quarter, from: 1200, to: now}
+  - {name: Minnewater, at: [51.1998, 3.2240], kind: water, from: 1260, to: now}
+  - {name: Langerei, at: [51.2175, 3.2286], kind: water, from: 1050, to: now}
+  - {name: Spiegelrei, at: [51.2122, 3.2275], kind: water, from: 1050, to: now}
+  - {name: Dijver, at: [51.2064, 3.2254], kind: water, from: 1050, to: now}
+  - {name: Coupure, at: [51.2070, 3.2345], kind: water, from: 1753, to: now}
+  - {name: Handelskom, at: [51.2224, 3.2265], kind: water, from: 1665, to: now}
+  - {name: Reie, at: [51.1900, 3.2300], kind: water, from: -999, to: 1622}
+  - {name: Kanaal Gent-Brugge, at: [51.1850, 3.2330], kind: water, from: 1622, to: now}
+  - {name: Kanaal Brugge-Oostende, at: [51.2180, 3.1900], kind: water, from: 1622, to: now}
+  - {name: Damse Vaart, at: [51.2370, 3.2580], kind: water, from: 1814, to: now}
+  - {name: Boudewijnkanaal, at: [51.2650, 3.2110], kind: water, from: 1905, to: now}
+  - {name: Zwin, at: [51.2900, 3.3380], kind: water, from: 1134, to: 1700}
+  - {name: North Sea, at: [51.3300, 3.0900], kind: water, from: -999, to: now}
+  - {name: Damme, at: [51.2513, 3.2825], kind: quarter, from: 1180, to: now}
+  - {name: Lissewege, at: [51.2942, 3.1990], kind: quarter, from: 1100, to: now}
+  - {name: Zeebrugge, at: [51.3310, 3.2010], kind: quarter, from: 1905, to: now}
+  - {name: Blankenberge, at: [51.3125, 3.1320], kind: quarter, from: 1270, to: now}
+  - {name: Sluis, at: [51.3085, 3.3865], kind: quarter, from: 1290, to: now}
+  - {name: Sint-Kruis, at: [51.2141, 3.2530], kind: quarter, from: 1100, to: now}
+  - {name: Assebroek, at: [51.1980, 3.2480], kind: quarter, from: 1150, to: now}
+  - {name: Sint-Andries, at: [51.1980, 3.1850], kind: quarter, from: 1100, to: now}
+  - {name: Sint-Michiels, at: [51.1890, 3.2120], kind: quarter, from: 1150, to: now}
+  - {name: Sint-Jozef, at: [51.2270, 3.2310], kind: quarter, from: 1900, to: now}

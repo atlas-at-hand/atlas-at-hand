@@ -65,7 +65,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "setback", "liberty",
          "cantilever",
          "kata", "longhouse", "barn", "klockstapel",
-         "fiore", "battistero", "comune", "shopbridge", "giotto", "ottagono", "toscana"}
+         "fiore", "battistero", "comune", "shopbridge", "giotto", "ottagono", "toscana",
+         "halletoren", "stadspoort", "raadhuis", "kerk", "kraan", "staakmolen"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -211,6 +212,13 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
     if kind in ("hanging", "bascule", "barrier", "wheel", "noria", "cantilever", "shopbridge"):
         # The towers stand in the water or beside it, and the road runs high over the houses.
         return shapely.Point(x, y).buffer(2)
+    if kind == "kerk" and shape.get("tower"):
+        # The tower may stand beside the nave.
+        a, (right, ahead) = np.radians(turn), shape["tower"]["at"]
+        spot = x + np.cos(a) * right + np.sin(a) * ahead, y - np.sin(a) * right + np.cos(a) * ahead
+        side = shape["tower"]["side"] * 1.12
+        wide = max(shape["width"], shape.get("transept", 0) * 0.8)
+        return shapely.union_all([place.rectangle(x, y, wide, shape["depth"], turn), place.rectangle(*spot, side, side, turn)])
     if kind == "gate":
         return place.rectangle(x, y, shape["width"] + 2 * shape["tower"], shape["tower"] * 1.1, turn)
     if kind == "mosque" and shape.get("court"):
@@ -400,6 +408,11 @@ def placed(shape: dict, x: float, y: float, outline: BaseGeometry | None = None,
     A part more than `near` metres from the place raises: it was most likely written in metres, and would stand thousands of
     kilometres away.
     """
+    if shape["kind"] == "outline":
+        # The parts of an outline are written in metres already. Degrees would stand up to 180 metres off, unnoticed.
+        city = place.here()
+        if any(abs(p["at"][0] - city.lat) < 0.5 and abs(p["at"][1] - city.lon) < 0.5 for key in ("towers", "domes", "minarets") for p in shape.get(key, []) if "at" in p):
+            raise ValueError(f"{of}: write the parts of an outline in metres east and north of its place, not as [latitude, longitude]")
     out = _placed(shape, x, y, outline)
     if (far := reach(out)) > near:
         raise ValueError(f"{of}: a part of its {shape['kind']} lies {far:,.0f} m from its place; write each as [latitude, longitude]")

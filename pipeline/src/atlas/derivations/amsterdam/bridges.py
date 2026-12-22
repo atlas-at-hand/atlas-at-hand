@@ -17,13 +17,14 @@ from atlas.importers.osm import Feature
 
 ROADS = {"motorway", "trunk", "primary", "secondary", "tertiary", "unclassified", "residential", "living_street", "pedestrian", "cycleway"}
 # Bridges in the old city were never older than this, and those of the polders are of our time: their first year, and
-# metres from the Dam where the polders begin.
+# metres from the Dam, or from the geography's `old_town`, where the polders begin.
 OLDEST, LONGEST = 1300, 400
 POLDERS, FARTHER = 1850, 3000.0
 
 
 def todays(geography: dict, features: list[Feature], water: shores.Waters) -> list[dict]:
     years = geography["bridge_years"]
+    middle = shapely.Point(place.spot(geography["old_town"]) if "old_town" in geography else (0, 0))
     today = water.today.buffer(-1)
     shapely.prepare([today, *(shape for _, shape in water.ages)])
     found: dict[tuple[str, bool], list] = {}
@@ -39,7 +40,7 @@ def todays(geography: dict, features: list[Feature], water: shores.Waters) -> li
         for whole in shapely.get_parts(shapely.line_merge(shapely.union_all(pieces))):
             if not today.intersects(whole) or not 6 < whole.length < LONGEST:
                 continue
-            year = years.get(name) or (1890 if rail else _dug(water, whole))
+            year = years.get(name) or (1890 if rail else _dug(water, whole, middle))
             wide = 10 if rail else 16 if whole.length > 60 else 12
             # The canal bridges arch a little over the street; the map makes others high enough for ships.
             low = {"clear": 2.4} if whole.length < 60 and not rail else {}
@@ -47,11 +48,11 @@ def todays(geography: dict, features: list[Feature], water: shores.Waters) -> li
     return out
 
 
-def _dug(water: shores.Waters, bridge: shapely.LineString) -> int:
+def _dug(water: shores.Waters, bridge: shapely.LineString, town: shapely.Point) -> int:
     """The first year from which the middle of a bridge lay in the water and its ends on land in every age."""
     middle = bridge.interpolate(0.5, normalized=True)
     ends = shapely.points(np.array([bridge.coords[0], bridge.coords[-1]])[:, :2])
-    since = OLDEST if middle.distance(shapely.Point(0, 0)) < FARTHER else POLDERS
+    since = OLDEST if middle.distance(town) < FARTHER else POLDERS
     for until, shape in water.ages:
         if not shape.contains(middle) or shapely.contains(shape, ends).any():
             since = max(since, until)

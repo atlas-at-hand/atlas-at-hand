@@ -340,6 +340,12 @@ UMEA = City("umea", 63.8080, 20.2600, first=-999, base=10.0)
 # the hills around rise to 700 m.
 FLORENCE = City("florence", 43.7700, 11.2540, base=50.0)
 
+# In the polders 5.7 km north of the Burg, so that the outer harbour of Zeebrugge with its moles lies on its ground as well as
+# the old town, Damme and the arms of the Zwin at Hoeke and Sluis, and the woods and castles in the south. The finer ground
+# in the middle covers only the north of the old town, but there the land is flat: the polders lie about at the level of the
+# sea and the sand in the south rises to 30 m.
+BRUGES = City("bruges", 51.2600, 3.2300, first=200)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

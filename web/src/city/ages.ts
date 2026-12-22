@@ -48,6 +48,8 @@ export interface Ground {
   banks?: number;
   /** How far from the middle `quays` take the sand from the banks, in metres: 4,500 if not given. */
   quaysWithin?: number;
+  /** The middle of the dense town, metres east and north of the ground's, if they differ: no grass between its houses. */
+  denseAround?: readonly [x: number, y: number];
   /** 1 where narrow water takes the dark colour of deep water and mirrors less of the sky, so that canals read as water. */
   canals?: number;
   /** 1 where the fields are wet rice in small beds between banks of earth, as in the Red River's delta. */

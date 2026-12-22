@@ -1013,6 +1013,16 @@ The city on the Arno, from huts at a ford in 1000 BCE to today in 31 stages: the
 - **Speed** on an M1 MacBook with 8 GB while the map turns over the middle, in a large sharp window: 40 frames a second today (23 ms and 3.5 million triangles) and 36 in 1400 (26 ms, 3.9 million). It has not been measured on a real phone.
 - **Size:** 13 MB on disk for all dates. Deriving takes 80 seconds.
 
+## The city of Bruges (2026-12-22)
+
+The city on the Reie with its ports, from a Roman settlement in 200 CE to today in 31 stages: the empty marsh, the castle against the Norsemen, Arnulf's wall of stone, the murder of Charles the Good in 1127, the storm that opened the Zwin and the founding of Damme, the fair, the burning of the belfry in 1280, the second wall, the Matins of Bruges and the Golden Spurs, the Black Death, the dukes of Burgundy, the wedding of 1468, Maximilian held on the Markt, the town of Marcus Gerards's map, the religious wars, the canals to Ostend, the end of the cathedral, the first railway, Zeebrugge, the raid of 1918, the freeing of 1944, the merged commune and today.
+
+- **What is known:** 145 landmarks, most on their outlines in OpenStreetMap. Six new shapes draw the belfry and halls in five ages, the gates, the town halls, the churches with their towers, the crane and the post mills. Today's 109,000 houses are OpenStreetMap's, on both sides of the Dutch border, with heights and roof slopes from the laser model of Flanders. The inventory of built heritage gives listed houses their centuries, and a house with an old core and a later front has two forms.
+- **What is estimated:** the years of houses that are not listed, and all houses before today's, on today's lots from nine drawn outlines of the town. The creeks before 1300, the width of the Zwin in each century, the line of the castle's wall and the courses of the country roads are estimates. The lost ports of Monnikerede and Hoeke are laid out by rule.
+- **Known flaws:** the ground is today's, and so is its height above the sea. The coast has today's line in every age. The narrow canals of the old town are drawn a few metres too wide, so that they show. North of the city's square the map's own coast shows today's harbour walls of Zeebrugge in every year.
+- **Speed** on an M1 MacBook with 8 GB while the map turns over the old town, in a large sharp window: 36 frames a second today (26 ms and 3.3 million triangles) and 34 in 1450 (28 ms, 4.0 million). It has not been measured on a real phone.
+- **Size:** 14 MB on disk for all dates. Deriving takes 130 seconds.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

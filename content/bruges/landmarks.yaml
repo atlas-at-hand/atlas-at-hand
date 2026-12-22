@@ -1,0 +1,477 @@
+# The landmarks of Bruges, with the recipe each one is drawn from (web/src/city/landmarks.ts and bruges.ts know the
+# shapes). The keys are explained at the top of content/rome/landmarks.yaml. New here, in bruges.ts: halletoren is the
+# belfry over its halls, stadspoort a gate between two towers, raadhuis a Gothic town hall, kerk a church of Flanders,
+# kraan the town's crane and staakmolen a post mill. Heights of what stands were read from the height model of Flanders.
+
+# The Burg
+- {id: arnulf-donatian, name: Chapel of Saint Donatian, at: [51.20885, 3.22710], turn: 270, rank: 2, evidence: excavated,
+   shape: {kind: rotunda, diameter: 25, height: 20, aisle: 4, roof: lead}, phases: [[950, 1180, whole]], built: "10th century",
+   text: "The church of the counts in their castle, a building of sixteen sides after the chapel of Charlemagne in Aachen. Count Charles the Good was murdered in it on 2 March 1127.", wiki: "nl:Sint-Donaaskathedraal"}
+- {id: st-donatian, name: Saint Donatian's Cathedral, at: [51.20890, 3.22730], turn: 262, rank: 1, evidence: excavated,
+   shape: {kind: kerk, width: 34, depth: 84, height: 27, high: true, transept: 46, choir: 0.34, ambulatory: true, stone: tournai, tower: {at: [0, 34], side: 14, height: 36, top: 50, tip: pyramid}},
+   phases: [[1180, 1799, whole]], built: "late 12th century, its nave 14th",
+   text: "The main church of the town, and its cathedral from 1559. Jan van Eyck was buried here. It was sold under the French and pulled down in 1799 and 1800. Its foundations lie under a hotel.", wiki: "St._Donatian's_Cathedral"}
+- {id: steen, name: Het Steen, at: [51.20842, 3.22625], turn: 80, rank: 2, evidence: inferred,
+   shape: {kind: keep, width: 16, depth: 22, height: 19, turret: 3}, phases: [[1088, 1689, whole], [1689, 1784, ruin]], built: "by 1088",
+   text: "The stone house of the counts on the Burg, later the prison of the town. It burned in 1689, and its ruin was cleared in 1784 and 1785.", wiki: "nl:Het_Steen_(Brugge)"}
+- {id: holy-blood, name: Basilica of the Holy Blood, osm: w39262789, at: [51.20812, 3.22669], turn: 10, rank: 1, evidence: standing,
+   shape: {kind: kerk, width: 15, depth: 27, height: 20, naves: 2, choir: 0.2, stone: sand, tower: {at: [6, 11], side: 4, height: 22, top: 27, tip: spire}},
+   phases: [[1149, 1530, whole, {kind: kerk, width: 12, depth: 26, height: 15, naves: 1, choir: 0.2, stone: tournai}], [1530, now, whole]], built: "1139 to 1149, its upper chapel 15th century, rebuilt after 1823",
+   text: "Two chapels above each other. The lower one is still Romanesque. The upper one holds a cloth that is said to bear the blood of Christ, which is carried through the town every year on Ascension Day.", wiki: Basilica_of_the_Holy_Blood}
+- {id: town-hall, name: Town Hall, osm: w825379781, at: [51.20822, 3.22690], turn: 323, rank: 1, evidence: standing,
+   shape: {kind: raadhuis, width: 25, depth: 19, height: 27, eaves: 15}, phases: [[1421, now, whole]], built: "1376 to 1421",
+   text: "One of the oldest town halls of the Low Countries. Statues of the counts stand in the niches of its front. The French broke the first ones in 1792.", wiki: "nl:Stadhuis_van_Brugge"}
+- {id: civil-registry, name: Old Civil Registry, osm: w218075612, turn: 316, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 12, wall: travertine, roof: {kind: gable, pitch: 52, colour: slate, gables: stepped}}, phases: [[1537, now, whole]], built: "1534 to 1537",
+   text: "The office of the clerks of the court, the first front of the Renaissance in the town. Gilt figures of Justice, Moses and Aaron stand on its gables.", wiki: "nl:Oude_Civiele_Griffie"}
+- {id: liberty, name: Palace of the Liberty of Bruges, at: [51.20838, 3.22775], turn: 250, rank: 2, evidence: standing,
+   shape: {kind: facade, width: 48, depth: 14, height: 13, colour: white, roof: {kind: hipped, colour: slate}}, phases: [[1520, 1722, whole, {kind: facade, width: 48, depth: 14, height: 11, colour: brick, roof: {kind: gable, gables: stepped, colour: slate, dormers: true}}], [1727, now, whole]], built: "from 1520, its front 1722 to 1727",
+   text: "The seat of the Brugse Vrije, which ruled the country around the town as a member of its own beside Bruges, Ghent and Ypres. Its great carved chimney of 1531 honours Charles V.", wiki: "nl:Brugse_Vrije"}
+- {id: provost, name: Provost's House, at: [51.20880, 3.22655], turn: 170, rank: 3, evidence: standing,
+   shape: {kind: facade, width: 34, depth: 12, height: 14, colour: sand, roof: {kind: hipped, colour: slate, dormers: true}}, phases: [[1666, now, whole]], built: "1665 to 1666",
+   text: "The house of the provosts of Saint Donatian's, in a proud Baroque. Justice and Peace sit on its gate.", wiki: "nl:Sint-Donaasproosdij"}
+
+# The Markt
+- {id: belfry, name: Belfry and Halls, osm: r206668, at: [51.20797, 3.22507], turn: 325, rank: 1, evidence: standing,
+   shape: {kind: halletoren, width: 43, depth: 86, height: 19, side: 14, top: 83},
+   phases: [[1240, 1280, whole, {kind: halletoren, width: 43, depth: 60, height: 16, side: 13, top: 60, built: wood}], [1296, 1487, whole, {kind: halletoren, width: 43, depth: 60, height: 17, side: 14, top: 76, built: spire}],
+     [1487, 1493, whole, {kind: halletoren, width: 43, depth: 60, height: 19, side: 14, top: 102, built: steeple}], [1493, 1502, whole, {kind: halletoren, width: 43, depth: 60, height: 19, side: 14, top: 80, built: octagon}],
+     [1502, 1741, whole, {kind: halletoren, width: 43, depth: 86, height: 19, side: 14, top: 102, built: steeple}], [1741, 1753, whole, {kind: halletoren, width: 43, depth: 86, height: 19, side: 14, top: 80, built: octagon}],
+     [1753, 1822, whole, {kind: halletoren, width: 43, depth: 86, height: 19, side: 14, top: 80, built: octagon}], [1822, now, whole]],
+   built: "about 1240, again from 1280, its octagon 1483 to 1487",
+   text: "Under the tower lay the market hall for cloth and wool, and in it the chest with the charters of the town. The first tower burned in 1280. Lightning burned the spires in 1493 and 1741, and the tower has had none since. It is 83 metres high and leans 87 centimetres to the south-east.", wiki: Belfry_of_Bruges}
+- {id: waterhalle, name: Water Hall, at: [51.20912, 3.22516], turn: 258, rank: 1, evidence: excavated,
+   shape: {kind: facade, width: 95, depth: 24, height: 17, colour: brick, storey: 8, roof: {kind: gable, pitch: 47, colour: slate, gables: stepped, dormers: true}}, phases: [[1294, 1787, whole]], built: "about 1284 to 1294",
+   text: "Boats came in under this hall from the canal, and cranes lifted their goods into it, dry in any weather. It was 95 metres long and about 30 high. Ships had long stopped coming to the Markt when it was pulled down in 1787.", wiki: "nl:Waterhalle"}
+- {id: markt-range, name: New Houses of the Markt, at: [51.20912, 3.22524], turn: 258, rank: 3, evidence: excavated,
+   shape: {kind: facade, width: 90, depth: 18, height: 14, colour: white, storey: 4.5, roof: {kind: hipped, colour: slate}}, phases: [[1791, 1878, whole]], built: "1787 to 1791",
+   text: "A range of houses in one classical front took the place of the Water Hall. The provincial government bought its middle in 1850. It burned in 1878.", wiki: "nl:Provinciaal_Hof"}
+- {id: provinciaal-hof, name: Provincial Court, osm: w221397599, turn: 258, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 17, wall: travertine, roof: {kind: gable, pitch: 58, colour: slate, dormers: true}, towers: [{at: [-14.4, 4.8], side: 4, height: 30}, {at: [-11.6, -10.8], side: 4, height: 30}]},
+   phases: [[1892, now, whole]], built: "1887 to 1892, and to 1920",
+   text: "The house of the province of West Flanders, in the Gothic that the town wished for again in the 19th century.", wiki: "nl:Provinciaal_Hof"}
+- {id: post-office, name: Post Office, at: [51.20872, 3.22520], turn: 258, rank: 3, evidence: standing,
+   shape: {kind: facade, width: 24, depth: 24, height: 15, colour: brick, roof: {kind: gable, pitch: 58, gables: stepped, colour: slate, dormers: true}}, phases: [[1891, now, whole]], built: "1887 to 1891",
+   text: "The post office beside the Provincial Court, by the same architects and in the same manner, but of red brick.", wiki: "nl:Provinciaal_Hof"}
+- {id: historium, name: Historium, osm: w221397597, turn: 258, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: {kind: gable, pitch: 58, colour: slate, gables: stepped, dormers: true}, towers: [{at: [-8.4, 6.2], side: 4, height: 27}]}, phases: [[1914, now, whole]], built: "1910 to 1914",
+   text: "The last piece of the neo-Gothic side of the Markt. Since 2012 it is a museum of the town in the days of Jan van Eyck.", wiki: "nl:Historium"}
+- {id: st-christopher, name: Saint Christopher's Chapel, at: [51.20895, 3.22440], turn: 262, rank: 3, evidence: excavated,
+   shape: {kind: kerk, width: 14, depth: 26, height: 12, naves: 1, choir: 0.3, stone: tournai, tower: {at: [0, 10], side: 5, height: 15, top: 21, tip: spire}}, phases: [[1050, 1786, whole]], built: "before 1127, perhaps by 961",
+   text: "A small church in the middle of the market. Its last building was pulled down in 1786.", wiki: "nl:Sint-Christoffelkerk_(Brugge)"}
+- {id: cranenburg, name: Cranenburg, osm: w100656161, turn: 76, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: {kind: gable, pitch: 58, gables: stepped}}, phases: [[1390, 1822, whole, {kind: facade, width: 12, depth: 16, height: 11, colour: wood, roof: {kind: gable, pitch: 58}}], [1822, 1955, whole, {kind: facade, width: 12, depth: 16, height: 12, colour: white, roof: {kind: hipped}}], [1956, now, whole]], built: "14th century, its front 1956",
+   text: "The citizens locked up Maximilian of Austria here in 1488. From its windows the court had watched the tournament for the wedding of Charles the Bold in 1468. It had a wooden front until 1822.", wiki: Cranenburg_House}
+- {id: breydel, name: Breydel and De Coninck, osm: w354948557, turn: 145, rank: 3, evidence: standing,
+   shape: {kind: monument, width: 7, depth: 7, height: 11}, phases: [[1887, now, whole]], built: "1887",
+   text: "A butcher and a weaver who led the rising of 1302 against the French. Two crowds unveiled them in 1887, once for the citizens and once with the king.", wiki: "nl:Markt_(Brugge)"}
+
+# The churches
+- {id: our-lady, name: Church of Our Lady, osm: w92235134, at: [51.20466, 3.22448], turn: 246, rank: 1, evidence: standing,
+   shape: {kind: kerk, width: 46, depth: 74, height: 27, high: true, transept: 48, choir: 0.42, ambulatory: true, tower: {at: [21, 2], side: 14, height: 68, top: 115.6, tip: brick}},
+   phases: [[900, 1230, whole, {kind: kerk, width: 16, depth: 38, height: 14, naves: 1, choir: 0.3, stone: tournai, tower: {at: [0, 15], side: 7, height: 20, top: 27, tip: pyramid}}],
+     [1230, 1340, whole, {kind: kerk, width: 28, depth: 74, height: 25, high: true, transept: 44, choir: 0.42, ambulatory: true, stone: tournai, tower: {at: [17, 2], side: 14, height: 34, top: 34, tip: flat}}],
+     [1340, now, whole]],
+   built: "from about 1230, its tower about 1270 to 1340",
+   text: "Its tower of brick is 115.6 metres high, one of the tallest that brick has built. Inside are the Madonna that Michelangelo carved, and the tombs of Charles the Bold and Mary of Burgundy.", wiki: "Church_of_Our_Lady,_Bruges"}
+- {id: st-salvator, name: Saint Salvator's Cathedral, osm: r13261411, at: [51.20553, 3.22158], turn: 229, rank: 1, evidence: standing,
+   shape: {kind: kerk, width: 38, depth: 96, height: 28, high: true, transept: 54, choir: 0.4, ambulatory: true, tower: {at: [0, 42], side: 15, height: 56, top: 79, tip: crown}},
+   phases: [[850, 1127, whole, {kind: kerk, width: 15, depth: 36, height: 13, naves: 1, choir: 0.3, stone: tournai}], [1127, 1310, whole, {kind: kerk, width: 24, depth: 70, height: 19, high: true, transept: 36, choir: 0.3, stone: tournai, tower: {at: [0, 28], side: 14, height: 30, top: 38, tip: pyramid}}],
+     [1310, 1845, whole, {kind: kerk, width: 38, depth: 96, height: 28, high: true, transept: 54, choir: 0.4, ambulatory: true, tower: {at: [0, 42], side: 15, height: 40, top: 50, tip: pyramid}}], [1846, now, whole]],
+   built: "13th to 16th century, its tower raised from 1843",
+   text: "A parish church that became the cathedral in 1834, after Saint Donatian's was gone. The top of its tower is of the 19th century.", wiki: "St._Salvator's_Cathedral"}
+- {id: st-james, name: Saint James's Church, osm: w135907202, at: [51.21056, 3.22062], turn: 234, rank: 2, evidence: standing,
+   shape: {kind: kerk, width: 34, depth: 56, height: 22, naves: 3, transept: 42, choir: 0.34, tower: {at: [0, -8], side: 11, height: 36, top: 50, tip: pyramid}},
+   phases: [[1255, 1478, whole, {kind: kerk, width: 13, depth: 42, height: 19, naves: 1, transept: 26, choir: 0.3, tower: {at: [0, -4], side: 9, height: 28, top: 40, tip: pyramid}}], [1478, now, whole]],
+   built: "about 1240, made larger from 1457 to 1512",
+   text: "The church of the rich quarter around the Princes' Court. The dukes of Burgundy and the merchants from Italy paid for its larger naves.", wiki: "nl:Sint-Jakobskerk_(Brugge)"}
+- {id: st-giles, name: Saint Giles's Church, osm: w76434979, at: [51.21478, 3.22686], turn: 279, rank: 2, evidence: standing,
+   shape: {kind: kerk, width: 30, depth: 54, height: 19, naves: 3, choir: 0.24, tower: {at: [1, 0], side: 10, height: 46, top: 46, tip: flat}},
+   phases: [[1277, 1470, whole, {kind: kerk, width: 24, depth: 44, height: 18, high: true, transept: 28, choir: 0.3, stone: tournai, tower: {at: [0, -2], side: 9, height: 28, top: 36, tip: pyramid}}], [1470, 1750, whole, {kind: kerk, width: 30, depth: 54, height: 19, naves: 3, choir: 0.24, tower: {at: [1, 0], side: 10, height: 34, top: 42, tip: pyramid}}], [1750, now, whole]],
+   built: "13th century, widened 1462 to 1479, its tower raised about 1750",
+   text: "The church of the northern quarter. The painter Hans Memling was buried in its churchyard in 1494.", wiki: "nl:Sint-Gilliskerk_(Brugge)"}
+- {id: st-anne, name: Saint Anne's Church, osm: w75984027, at: [51.21207, 3.23224], turn: 239, rank: 2, evidence: standing,
+   shape: {kind: kerk, width: 16, depth: 58, height: 20, naves: 1, choir: 0.22, tower: {at: [0, 27], side: 7, height: 28, top: 42, tip: spire}}, phases: [[1497, 1580, whole, {kind: kerk, width: 22, depth: 40, height: 15, naves: 3, choir: 0.2}], [1621, now, whole]], built: "1497, and again from 1611 to 1621",
+   text: "Pulled down in part under the Calvinists after 1580 and built anew. Behind its plain walls lies one of the richest Baroque rooms of the town.", wiki: "nl:Sint-Annakerk_(Brugge)"}
+- {id: st-walburga, name: Saint Walburga's Church, osm: w100664915, at: [51.21144, 3.22922], turn: 235, rank: 2, evidence: standing,
+   shape: {kind: church, width: 28, depth: 62, height: 30, facade: true}, phases: [[1642, now, whole]], built: "1619 to 1642",
+   text: "The church of the Jesuits, by Pieter Huyssens, who belonged to the order himself. The parish of Saint Walburga moved in after the order was closed in 1773.", wiki: "nl:Sint-Walburgakerk_(Brugge)"}
+- {id: old-walburga, name: Old Church of Saint Walburga, at: [51.21040, 3.22850], turn: 262, rank: 3, evidence: inferred,
+   shape: {kind: kerk, width: 24, depth: 44, height: 18, naves: 3, choir: 0.28, tower: {at: [0, -3], side: 8, height: 26, top: 36, tip: pyramid}}, phases: [[1239, 1781, whole]], built: "1214 to 1239",
+   text: "The first church of this name, on the east side of the old town. It was pulled down in 1781, after the parish had taken the church of the Jesuits.", wiki: "nl:Sint-Walburgakerk_(Brugge)"}
+- {id: magdalene, name: Magdalene Church, osm: w100827173, at: [51.20519, 3.23201], turn: 190, rank: 2, evidence: standing,
+   shape: {kind: kerk, width: 24, depth: 58, height: 21, naves: 3, transept: 32, choir: 0.24, tower: {at: [-8, 24], side: 8, height: 34, top: 58, tip: spire}}, phases: [[1853, now, whole]], built: "1851 to 1853, its tower 1856",
+   text: "One of the first churches of the Gothic Revival on the continent. English families who lived in Bruges at the time brought the taste with them.", wiki: "nl:Heilige_Magdalenakerk_(Brugge)"}
+- {id: jerusalem, name: Jerusalem Church, osm: w162179408, at: [51.21239, 3.23372], turn: 266, rank: 2, evidence: standing,
+   shape: {kind: kerk, width: 10, depth: 20, height: 13, naves: 1, choir: 0.06, tower: {at: [0, -6], side: 8, height: 22, top: 30, tip: spire}}, phases: [[1429, now, whole]], built: "first half of the 15th century",
+   text: "The Adornes family, merchants from Genoa, built this church after the Holy Sepulchre in Jerusalem, where members of the family had been. It still belongs to their descendants.", wiki: "nl:Jeruzalemkerk_(Brugge)"}
+- {id: potterie, name: Our Lady of the Pottery, osm: w180918952, turn: 268, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, roof: {kind: gable, pitch: 55, gables: stepped}}, phases: [[1276, now, whole]], built: "founded 1276, its church 14th to 17th century",
+   text: "A hospital for travellers and later a home for old people, which it still is. Part of it is a museum.", wiki: "nl:Onze-Lieve-Vrouw_ter_Potterie"}
+- {id: st-peter-chapel, name: Saint Peter's Chapel, osm: w102148938, turn: 258, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: {kind: hipped, colour: slate}}, phases: [[1090, 1723, whole, {kind: kerk, width: 11, depth: 20, height: 12, naves: 1, choir: 0.25, stone: tournai}], [1725, now, whole]], built: "about 1080, again 1723 to 1725",
+   text: "A chapel near the first gates of the castle, now used by the Protestants of the town.", wiki: "nl:Sint-Pieterskapel_(Brugge)"}
+- {id: holy-family, name: Church of the Holy Family, osm: w305761058, turn: 311, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 11, wall: brick, roof: {kind: gable, pitch: 52, colour: slate}}, phases: [[1903, now, whole]], built: "1903",
+   text: "A chapel of the start of the 20th century in the eastern quarter.", wiki: "nl:Brugge"}
+
+# Hospitals, convents and almshouses
+- {id: st-john, name: Saint John's Hospital, at: [51.20432, 3.22372], turn: 66, rank: 1, evidence: standing,
+   shape: {kind: kerk, width: 46, depth: 50, height: 20, naves: 3, choir: 0.0, roof: tiles, tower: {at: [-19, -16], side: 5, height: 24, top: 33, tip: spire}}, phases: [[1200, 1310, whole, {kind: kerk, width: 28, depth: 42, height: 17, naves: 2, choir: 0.0, stone: tournai, roof: tiles}], [1310, now, whole]], built: "about 1150, its wards about 1200 to 1310",
+   text: "One of the oldest hospitals of Europe that still stands. It took in the sick, pilgrims and travellers, and nursed until the 1970s. Hans Memling painted the shrine of Saint Ursula for it.", wiki: "Old_St._John's_Hospital"}
+- {id: st-john-new, name: The hospital of the 19th century, at: [51.20362, 3.22235], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 96, depth: 70, height: 14, courts: 3, wing: 13, colour: brick, roof: tiles}, phases: [[1856, now, whole]], built: "1856",
+   text: "Large wards behind the medieval hospital. The sick moved out to the new hospital in Sint-Pieters in the 1970s, and it is now a place for fairs and shows.", wiki: "Old_St._John's_Hospital"}
+- {id: beguinage, name: Beguinage, osm: w243593536, at: [51.20116, 3.22341], turn: 268, rank: 1, evidence: standing,
+   shape: {kind: kerk, width: 20, depth: 38, height: 17, naves: 3, choir: 0.2, tower: {at: [4, 0], side: 3, height: 17, top: 23, tip: spire}}, phases: [[1245, 1584, whole, {kind: kerk, width: 20, depth: 34, height: 14, naves: 3, choir: 0.2}], [1605, now, whole]], built: "founded 1244 or 1245, its church rebuilt about 1605",
+   text: "Beguines lived here in small white houses around a lawn, without the vows of nuns. There are none any more. Benedictine sisters have lived here since 1927.", wiki: "nl:Begijnhof_Ten_Wijngaerde"}
+- {id: eekhout, name: Eekhout Abbey, at: [51.20540, 3.22640], turn: 262, rank: 2, evidence: inferred,
+   shape: {kind: kerk, width: 22, depth: 48, height: 18, naves: 3, choir: 0.3, tower: {at: [0, 20], side: 8, height: 28, top: 40, tip: spire}}, phases: [[1146, 1796, whole]], built: "1130, an abbey from 1146",
+   text: "An abbey of Augustinian canons on an island in the river, named after its oak wood. It was sold and pulled down under the French. The Groeninge Museum stands on its ground.", wiki: "nl:Eekhoutabdij"}
+- {id: dominicans, name: Dominican Friary, at: [51.20905, 3.23290], turn: 262, rank: 2, evidence: excavated,
+   shape: {kind: kerk, width: 26, depth: 74, height: 22, high: true, choir: 0.36, tower: {at: [0, -8], side: 4, height: 24, top: 34, tip: spire}}, phases: [[1240, 1300, whole, {kind: kerk, width: 12, depth: 40, height: 15, naves: 1, choir: 0.36}], [1300, 1390, whole, {kind: kerk, width: 26, depth: 74, height: 22, high: true, choir: 0.36}], [1390, 1796, whole]], built: "founded 1233, its church 1280 to 1320, its tower 1390",
+   text: "The friars of Saint Dominic had one of the largest churches of the town by the Langestraat. The French closed it in 1796.", wiki: "nl:Predikherenklooster_(Brugge)"}
+- {id: franciscans, name: Franciscan Friary, at: [51.20600, 3.23080], turn: 262, rank: 2, evidence: inferred,
+   shape: {kind: kerk, width: 24, depth: 70, height: 21, high: true, choir: 0.36, tower: {at: [0, -8], side: 4, height: 23, top: 32, tip: spire}}, phases: [[1260, 1796, whole]], built: "13th century",
+   text: "The Friars Minor were given this ground in 1246. The French closed the friary in 1796, and its garden is now the Queen Astrid Park.", wiki: "nl:Koningin_Astridpark_(Brugge)"}
+- {id: augustinians, name: Augustinian Friary, at: [51.21385, 3.22415], turn: 235, rank: 2, evidence: inferred,
+   shape: {kind: kerk, width: 24, depth: 62, height: 20, naves: 2, choir: 0.34, tower: {at: [0, -8], side: 4, height: 22, top: 31, tip: spire}}, phases: [[1300, 1796, whole]], built: "founded 1286",
+   text: "The friary by the northern canal. Merchants from many countries had chapels in its church. Only the name of the canal and a few buildings are left.", wiki: "nl:Augustijnenklooster_(Brugge)"}
+- {id: carmelites-old, name: Carmelite Friary, at: [51.21400, 3.23080], turn: 262, rank: 3, evidence: inferred,
+   shape: {kind: kerk, width: 22, depth: 58, height: 19, naves: 1, choir: 0.36, tower: {at: [0, -8], side: 4, height: 21, top: 30, tip: spire}}, phases: [[1270, 1796, whole]], built: "13th century",
+   text: "The merchants of the Hansa and those of Scotland and England met in the church of these friars. The Carmersstraat has its name from them.", wiki: "nl:Hanzekantoor_van_Brugge"}
+- {id: charterhouse-old, name: Genadedal Charterhouse, at: [51.21500, 3.25500], turn: 262, rank: 3, evidence: inferred,
+   shape: {kind: palace, width: 80, depth: 64, height: 7, courts: 1, wing: 8, colour: brick, roof: tiles}, phases: [[1318, 1578, whole]], built: "1318",
+   text: "The house of the Carthusians outside the Kruispoort. It was destroyed in 1578, and the monks moved into the town.", wiki: "nl:Genadedal"}
+- {id: charterhouse, name: Charterhouse Church, osm: w221397600, at: [51.20700, 3.22548], turn: 318, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: {kind: gable, pitch: 55, colour: slate}}, phases: [[1632, now, whole]], built: "17th century",
+   text: "The church of the Carthusian nuns, who fled into the town from their house in Sint-Andries during the wars of religion.", wiki: "nl:Brugge"}
+- {id: dunes, name: Abbey of the Dunes, osm: w180787465, at: [51.21848, 3.23063], turn: 289, rank: 2, evidence: standing,
+   shape: {kind: domed, width: 22, depth: 60, height: 21, porticos: 0, colour: sand, dome: {diameter: 10, top: 36, surface: lead}}, phases: [[1788, now, whole]], built: "abbey from 1628, its church 1775 to 1788",
+   text: "Cistercian monks of the abbey in the dunes of Koksijde moved into the town in 1627. Their house has been the seminary of the diocese since 1833.", wiki: "nl:Grootseminarie_van_Brugge"}
+- {id: dunes-cloister, name: Cloister of the Dunes, at: [51.21800, 3.23130], turn: 289, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 62, depth: 60, height: 13, courts: 1, wing: 11, colour: brick, roof: tiles}, phases: [[1642, now, whole]], built: "1628 to 1642",
+   text: "The wings around the cloister of the abbey, with some of the largest vaulted walks of the town.", wiki: "nl:Grootseminarie_van_Brugge"}
+- {id: english-convent, name: English Convent, at: [51.21470, 3.23385], turn: 170, rank: 2, evidence: standing,
+   shape: {kind: domed, width: 16, depth: 34, height: 13, porticos: 0, colour: sand, dome: {diameter: 11, top: 29, surface: lead}}, phases: [[1739, now, whole]], built: "founded 1629, its church 1736 to 1739",
+   text: "A convent of English nuns, for whom Catholic life at home was forbidden. They fled to England in 1794 and came back in 1802.", wiki: "nl:Engels_Klooster"}
+- {id: carmelite-church, name: Carmelite Church, osm: w160894385, turn: 233, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: brick, roof: {kind: gable, pitch: 52, colour: slate}}, phases: [[1691, now, whole]], built: "1688 to 1691",
+   text: "The church of the Discalced Carmelites in the Ezelstraat, who still live beside it.", wiki: "nl:Karmelietenkerk_(Brugge)"}
+- {id: godelieve, name: Abbey of Saint Godelieve, osm: r13317890, turn: 137, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, roof: {kind: gable, pitch: 52}}, phases: [[1626, now, whole]], built: "from 1623",
+   text: "Benedictine nuns from Gistel fled from the wars into the town in 1586 and settled here in 1623. The abbey closed in the 21st century.", wiki: "nl:Sint-Godelieveabdij_(Brugge)"}
+- {id: bogarden, name: Bogarden School, at: [51.20160, 3.22600], turn: 60, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 70, depth: 52, height: 11, courts: 2, wing: 10, colour: brick, roof: tiles}, phases: [[1269, 1513, whole, {kind: palace, width: 50, depth: 42, height: 8, courts: 1, wing: 8, colour: brick, roof: tiles}], [1513, now, whole]], built: "founded 1269, a school since 1513",
+   text: "A house of lay brothers who wove cloth. The town made it a school for poor boys in 1513, and it is now the academy of arts.", wiki: "nl:Bogardenschool"}
+- {id: st-francis-xavier, name: Saint Francis Xavier Hospital, osm: w535225807, turn: 346, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: brick, roof: tiles}, phases: [[1910, now, whole]], built: "20th century",
+   text: "A hospital of the 20th century in the northern part of the old town.", wiki: "nl:Brugge"}
+
+# Merchants and princes
+- {id: poortersloge, name: Burghers' Lodge, osm: w507543580, at: [51.21134, 3.22531], turn: 62, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: {kind: gable, pitch: 55, colour: slate, gables: stepped}, towers: [{at: [-2.1, 3.3], side: 4, height: 39}]}, phases: [[1417, now, whole]], built: "1395 to 1417",
+   text: "The club of the rich burghers, where they met the foreign merchants. The small bear in a niche of its front is an old friend of the town.", wiki: "nl:Poortersloge"}
+- {id: tolhuis, name: Toll House, osm: w229313674, turn: 170, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, roof: {kind: gable, pitch: 58, colour: slate, gables: stepped}}, phases: [[1302, 1477, whole, {kind: facade, width: 20, depth: 24, height: 10, colour: brick, roof: {kind: gable, pitch: 58, gables: stepped}}], [1477, now, whole]], built: "about 1200, its front 1477",
+   text: "Ships paid the toll of the counts here before they came to the Markt. The narrow house beside it belonged to the porters who carried the goods.", wiki: "nl:Tolhuis_(Brugge)"}
+- {id: genoese-lodge, name: Genoese Lodge, osm: w155769314, turn: 268, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: {kind: gable, pitch: 55, colour: slate}}, phases: [[1399, now, whole]], built: "1399",
+   text: "The house of the merchants from Genoa. In the 17th century the weavers of says, a light woollen cloth, moved in. Since 2008 it has been a museum about chips.", wiki: "nl:Saaihalle"}
+- {id: beurze, name: House of Van der Beurze, at: [51.21130, 3.22345], turn: 100, rank: 2, evidence: standing,
+   shape: {kind: facade, width: 11, depth: 18, height: 13, colour: sand, roof: {kind: gable, pitch: 58, gables: stepped, colour: slate}}, phases: [[1276, 1453, whole, {kind: facade, width: 11, depth: 18, height: 10, colour: brick, roof: {kind: gable, pitch: 58, gables: stepped}}], [1453, now, whole]], built: "1276, rebuilt 1453",
+   text: "The inn of the Van der Beurze family, who also acted as brokers. Merchants traded on the square in front of it, and many languages took their word for an exchange from its name: bourse, Börse, beurs.", wiki: "nl:Van_der_Beurze"}
+- {id: hansa-house, name: House of the Easterlings, at: [51.21330, 3.22600], turn: 160, rank: 1, evidence: excavated,
+   shape: {kind: facade, width: 22, depth: 30, height: 16, colour: sand, roof: {kind: gable, pitch: 55, gables: stepped, colour: slate, dormers: true}, spires: [{at: [51.21322, 3.22612], side: 4, height: 24, top: 34, skin: lead}]}, phases: [[1481, 1767, whole]], built: "from 1478",
+   text: "The house of the merchants of the Hansa from the towns of northern Germany. It came late, when their trade was already moving to Antwerp. Only parts of its walls are left.", wiki: "nl:Hanzekantoor_van_Brugge"}
+- {id: crane, name: The Crane, at: [51.21085, 3.22492], turn: 100, rank: 2, evidence: inferred,
+   shape: {kind: kraan, width: 6, depth: 8, height: 14}, phases: [[1290, 1771, whole]], built: "13th century, renewed many times",
+   text: "The crane of the town lifted barrels of wine off the ships. Men walked in its two wheels to turn it. The meat hall took its place in the 1770s.", wiki: "nl:Geschiedenis_van_Brugge"}
+- {id: bladelin, name: Bladelin Court, osm: w508015829, turn: 221, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: {kind: gable, pitch: 58, gables: stepped, dormers: true}, towers: [{at: [-10.9, -3.0], side: 4, height: 23}]}, phases: [[1440, now, whole]], built: "from about 1435",
+   text: "Pieter Bladelin, treasurer of the duke, built this house. The bank of the Medici of Florence had its office here from 1466.", wiki: "nl:Hof_Bladelin"}
+- {id: prinsenhof, name: Princes' Court, at: [51.20850, 3.21990], turn: 150, rank: 1, evidence: excavated,
+   shape: {kind: facade, width: 64, depth: 22, height: 13, colour: brick, storey: 5.5, roof: {kind: gable, pitch: 58, gables: stepped, dormers: true, colour: slate}, spires: [{at: [51.20858, 3.21960], side: 7, height: 24, top: 34, skin: lead}, {at: [51.20842, 3.22020], side: 5, height: 20, top: 28, skin: lead}]},
+   phases: [[1396, 1662, whole]], built: "from 1396, made larger about 1430",
+   text: "The palace of the dukes of Burgundy. Charles the Bold married Margaret of York here in 1468, with nine days of feasts. Mary of Burgundy died in it in 1482. After that the court rarely came, and it was sold in the 17th century.", wiki: "nl:Prinsenhof_(Brugge)"}
+- {id: gruuthuse, name: Gruuthuse, osm: w221477841, turn: 157, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 14, wall: brick, roof: {kind: gable, pitch: 58, gables: stepped, dormers: true, colour: slate}, towers: [{at: [-13.6, 3.2], side: 5, height: 29}]}, phases: [[1465, now, whole]], built: "15th century, restored 1883 to 1895",
+   text: "The house of the lords of Gruuthuse, who held the tax on gruit, the herbs in beer. Louis of Gruuthuse sheltered Edward IV of England here in 1470 and 1471. A window of its chapel looks into the Church of Our Lady.", wiki: Gruuthusemuseum}
+- {id: watervliet, name: Watervliet Court, osm: w221397598, turn: 321, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 11, wall: brick, roof: {kind: gable, pitch: 58, gables: stepped, dormers: true}}, phases: [[1470, now, whole]], built: "15th century",
+   text: "A large town house in the Oude Burg, home to officials of the dukes and to scholars around Erasmus and Vives.", wiki: "nl:Hof_van_Watervliet"}
+- {id: hof-de-gros, name: De Gros Court, osm: w260506690, turn: 312, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 11, wall: brick, roof: {kind: gable, pitch: 58, gables: stepped, dormers: true}}, phases: [[1500, now, whole]], built: "about 1500",
+   text: "The town house of the De Gros family, officials of the dukes. The tomb of Ferry de Gros is in Saint James's Church.", wiki: "nl:Sint-Jakobskerk_(Brugge)"}
+- {id: tanners, name: Tanners' House, at: [51.20755, 3.22740], turn: 235, rank: 2, evidence: standing,
+   shape: {kind: facade, width: 11, depth: 14, height: 10, colour: brick, roof: {kind: gable, pitch: 58, gables: stepped}, spires: [{at: [51.20752, 3.22748], side: 3, height: 18, top: 24, skin: lead}]}, phases: [[1631, now, whole]], built: "1630 to 1631",
+   text: "The guild house of the tanners at the Rozenhoedkaai, where rosaries were sold and where most visitors now take their picture of Bruges.", wiki: "nl:Huidenvettershuis"}
+- {id: fish-market, name: Fish Market, osm: w29174834, at: [51.20795, 3.22830], turn: 230, rank: 2, evidence: standing,
+   shape: {kind: colonnade, length: 26, width: 32, height: 5, deep: 4}, phases: [[1821, now, whole]], built: "1821",
+   text: "A market under columns of the Tuscan order. Before 1745 fish was sold on the Markt.", wiki: "nl:Vismarkt_(Brugge)"}
+- {id: st-sebastian, name: Saint Sebastian's Guild, at: [51.21530, 3.23700], turn: 170, rank: 3, evidence: standing,
+   shape: {kind: facade, width: 24, depth: 9, height: 8, colour: brick, roof: {kind: gable, pitch: 55, gables: stepped}, spires: [{at: [51.21536, 3.23690], side: 4, height: 17, top: 24, skin: lead}]}, phases: [[1572, now, whole]], built: "the guild's since 1572",
+   text: "The archers of Bruges bought this house and garden in 1572 and still shoot here. Charles II of England, in exile in the town from 1656, was a friend of the guild.", wiki: "nl:Sint-Sebastiaansgilde_(Brugge)"}
+
+# Gates, towers and mills
+- {id: kruispoort, name: Kruispoort, osm: w100857109, at: [51.21256, 3.24012], turn: 71, rank: 1, evidence: standing,
+   shape: {kind: stadspoort, width: 22, depth: 12, height: 13, tower: 8, white: true}, phases: [[1304, 1382, whole, {kind: stadspoort, width: 22, depth: 12, height: 13, tower: 8}], [1406, 1760, whole, {kind: stadspoort, width: 22, depth: 12, height: 13, tower: 8, white: true, fore: [26, 12, 8]}], [1760, now, whole]], built: "1297 to 1304, rebuilt 1400 to 1406",
+   text: "The gate of the road to Aardenburg. Ghent broke down its first building in 1382. Its outer gate on the bridge went in 1760.", wiki: "nl:Kruispoort_(Brugge)"}
+- {id: gentpoort, name: Gentpoort, osm: w100855928, at: [51.20303, 3.23462], turn: 121, rank: 1, evidence: standing,
+   shape: {kind: stadspoort, width: 19, depth: 13, height: 14, tower: 7.5}, phases: [[1299, 1382, whole], [1407, 1782, whole, {kind: stadspoort, width: 19, depth: 13, height: 14, tower: 7.5, fore: [26, 11, 8]}], [1782, now, whole]], built: "1297 to 1299, rebuilt about 1400",
+   text: "The gate of the road to Ghent, by the same master as the Kruispoort. From 2011 to 2019 it was a museum of the walls.", wiki: "nl:Gentpoort"}
+- {id: smedenpoort, name: Smedenpoort, osm: w171232255, at: [51.20459, 3.21234], turn: 252, rank: 1, evidence: standing,
+   shape: {kind: stadspoort, width: 21, depth: 11, height: 13, tower: 7, square: true}, phases: [[1299, 1367, whole, {kind: stadspoort, width: 19, depth: 11, height: 11, tower: 6.5}], [1368, 1615, whole, {kind: stadspoort, width: 21, depth: 11, height: 13, tower: 7, fore: [24, 11, 8]}], [1615, now, whole]], built: "1297 to 1299, rebuilt 1367 and 1368",
+   text: "The gate of the smiths. A skull of bronze on its wall recalls the man who in 1691 meant to open the gate to the army of Louis XIV. The skull there at first was his own.", wiki: "nl:Smedenpoort"}
+- {id: ezelpoort, name: Ezelpoort, osm: w364433027, at: [51.21548, 3.21566], turn: 325, rank: 1, evidence: standing,
+   shape: {kind: stadspoort, width: 19, depth: 11, height: 9, tower: 7}, phases: [[1370, 1615, whole, {kind: stadspoort, width: 19, depth: 11, height: 14, tower: 7, fore: [24, 11, 8]}], [1615, now, whole]], built: "1369 and 1370, rebuilt in the 17th century",
+   text: "The gate to Ostend, also called the Ostend Gate. It still stands in the water of the moat.", wiki: "nl:Ezelpoort"}
+- {id: katelijnepoort, name: Katelijnepoort, at: [51.19905, 3.22790], turn: 160, rank: 2, evidence: excavated,
+   shape: {kind: stadspoort, width: 22, depth: 12, height: 14, tower: 8, white: true}, phases: [[1299, 1382, whole, {kind: stadspoort, width: 20, depth: 12, height: 13, tower: 7}], [1406, 1782, whole, {kind: stadspoort, width: 22, depth: 12, height: 14, tower: 8, white: true, fore: [24, 12, 8]}], [1782, 1862, ruin]], built: "1297, rebuilt in the early 15th century",
+   text: "The southern gate, of white stone. Its inner part came down in 1782 and the rest in 1862.", wiki: "nl:Katelijnepoort_(Brugge)"}
+- {id: boeveriepoort, name: Boeveriepoort, at: [51.20130, 3.21460], turn: 225, rank: 2, evidence: excavated,
+   shape: {kind: stadspoort, width: 20, depth: 11, height: 12, tower: 7}, phases: [[1312, 1863, whole]], built: "1312, rebuilt 1366 and 1367",
+   text: "The south-western gate, near the railway. The town pulled it down in 1863.", wiki: "nl:Boeveriepoort"}
+- {id: dampoort, name: Dampoort, at: [51.22075, 3.23265], turn: 45, rank: 2, evidence: excavated,
+   shape: {kind: stadspoort, width: 24, depth: 13, height: 14, tower: 8, fore: [28, 14, 9]}, phases: [[1299, 1660, whole], [1660, 1871, whole, {kind: facade, width: 22, depth: 9, height: 11, colour: grey, roof: {kind: hipped, colour: slate}}]], built: "from 1297, one new gate 1660",
+   text: "Three gates by the water, where the ships from Damme came in. One new gate took their place in 1660, and it was gone by about 1870.", wiki: "nl:Dampoort_(Brugge)"}
+- {id: old-smedenpoort, name: First Smedenpoort, at: [51.20560, 3.21850], turn: 245, rank: 3, evidence: inferred,
+   shape: {kind: stadspoort, width: 14, depth: 8, height: 10, tower: 5}, phases: [[1190, 1420, whole]], built: "12th century",
+   text: "One of the six or seven gates of the first wall. Each stood at a bridge over the moat of 1127, and most were pulled down one by one after the second wall was built.", wiki: "nl:Brugse_stadspoorten"}
+- {id: old-south-gate, name: First southern gate, at: [51.20350, 3.22420], turn: 165, rank: 3, evidence: inferred,
+   shape: {kind: stadspoort, width: 14, depth: 8, height: 10, tower: 5}, phases: [[1190, 1410, whole]], built: "12th century",
+   text: "The gate of the first wall by Our Lady's bridge, on the road to Ghent and Kortrijk.", wiki: "nl:Brugse_stadspoorten"}
+- {id: old-north-gate, name: First northern gate, at: [51.21315, 3.22590], turn: 340, rank: 3, evidence: inferred,
+   shape: {kind: stadspoort, width: 14, depth: 8, height: 10, tower: 5}, phases: [[1190, 1400, whole]], built: "12th century",
+   text: "The gate of the first wall towards the later quarter of Saint Giles.", wiki: "nl:Brugse_stadspoorten"}
+- {id: poertoren, name: Powder Tower, osm: w221477842, turn: 189, rank: 2, evidence: standing,
+   shape: {kind: spire, diameter: 8, height: 18, cap: none}, phases: [[1398, now, whole]], built: "1397 and 1398",
+   text: "A round tower that guarded the way of the river into the Minnewater, later a store for gunpowder. Its twin on the other bank was pulled down in 1621.", wiki: "nl:Poertoren"}
+- {id: poertoren-twin, name: Second water tower, at: [51.19872, 3.22430], turn: 189, rank: 3, evidence: excavated,
+   shape: {kind: spire, diameter: 8, height: 18, cap: none}, phases: [[1401, 1621, whole]], built: "1400 and 1401",
+   text: "The twin of the Powder Tower.", wiki: "nl:Poertoren"}
+- {id: sashuis, name: Lock House, osm: w260520424, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 5, wall: brick, roof: {kind: gable, pitch: 58, gables: stepped}}, phases: [[1519, now, whole]], built: "1519",
+   text: "The house at the lock that holds the water of the Minnewater above the canals of the town.", wiki: "nl:Minnewater"}
+- {id: st-janshuismolen, name: Saint John's House Mill, osm: w218084313, turn: 80, rank: 1, evidence: standing,
+   shape: {kind: staakmolen, width: 5, depth: 6.5, height: 15, sails: 22}, phases: [[1770, now, whole]], built: "1770",
+   text: "The only mill of the ramparts that still stands where it was built. It grinds grain, and it is open in the summer.", wiki: "nl:Sint-Janshuismolen"}
+- {id: bonne-chiere, name: Bonne Chière Mill, osm: w997701668, turn: 80, rank: 2, evidence: standing,
+   shape: {kind: staakmolen, width: 5, depth: 6.5, height: 15, sails: 22}, phases: [[1876, 1903, whole], [1911, now, whole]], built: "1844, rebuilt after a storm in 1903",
+   text: "It was built in Olsene and sold to a miller of Bruges in 1876. A storm threw it down in 1903, and part of it fell into the canal.", wiki: "nl:Bonne-Chièremolen"}
+- {id: koelewei, name: Koelewei Mill, osm: w509642176, turn: 60, rank: 3, evidence: standing,
+   shape: {kind: staakmolen, width: 5, depth: 6.5, height: 15, sails: 22}, phases: [[1996, now, whole]], built: "1765, here since 1996",
+   text: "A mill of the 18th century that worked until 1958 elsewhere. The town set it up again near the Dampoort.", wiki: "nl:Koeleweimolen"}
+- {id: papegaai, name: New Parrot Mill, osm: w520400139, turn: 70, rank: 3, evidence: standing,
+   shape: {kind: staakmolen, width: 5, depth: 6.5, height: 15, sails: 22}, phases: [[1970, now, whole]], built: "here since about 1970",
+   text: "One of the four mills that stand on the ramparts today. In the 16th century there were more than twenty.", wiki: "nl:Brugse_Vesten"}
+
+# Theatres, museums and stations
+- {id: theatre, name: City Theatre, osm: w93386780, turn: 249, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, wall: travertine, storey: 6, roof: {kind: hipped, colour: slate, rise: 6}}, phases: [[1869, now, whole]], built: "1867 to 1869",
+   text: "A royal theatre in the manner of Paris. A quarter of small streets was cleared for it in 1864.", wiki: "nl:Stadsschouwburg_(Brugge)"}
+- {id: groeninge, name: Groeninge Museum, at: [51.20580, 3.22665], turn: 40, rank: 1, evidence: standing,
+   shape: {kind: facade, width: 34, depth: 62, height: 7, colour: brick, roof: flat}, phases: [[1930, now, whole]], built: "1929 to 1930",
+   text: "The museum of painting, on the ground of the Eekhout Abbey. It shows works by Jan van Eyck, Hugo van der Goes, Hans Memling and Gerard David, who all worked in Bruges.", wiki: Groeningemuseum}
+- {id: brusk, name: BRUSK, at: [51.20545, 3.22800], turn: 60, rank: 2, evidence: standing,
+   shape: {kind: shed, width: 64, depth: 40, height: 17, spans: 3, face: brick}, phases: [[2026, now, whole]], built: "opened on 8 May 2026",
+   text: "A hall for exhibitions beside the Groeninge Museum, by the architects Robbrecht en Daem and Olivier Salens.", wiki: "nl:BRUSK"}
+- {id: concertgebouw, name: Concertgebouw, osm: w92039703, turn: 348, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 22, wall: brick, storey: 9, roof: flat, towers: [{at: [-7.4, 67.3], side: 16, height: 28}, {at: [1.6, -1.7], side: 26, height: 34}]}, phases: [[2002, now, whole]], built: "2002",
+   text: "A concert hall for the year in which Bruges was a Capital of Culture of Europe. It is clad in 68,000 red tiles and rests on 4,696 springs that keep the noise of the traffic out.", wiki: "nl:Concertgebouw_(Brugge)"}
+- {id: station-first, name: First railway station, at: [51.20420, 3.21790], turn: 80, rank: 2, evidence: excavated,
+   shape: {kind: portico, width: 46, depth: 14, height: 9, columns: 6, porch: [14, 4], colour: white}, phases: [[1844, 1879, whole]], built: "1844",
+   text: "The first trains came to 't Zand from Ghent on 12 August 1838. The first real station followed in 1844. It was taken down in 1879 and set up again in Ronse, where it still stands.", wiki: "nl:Station_Brugge"}
+- {id: station-second, name: Second railway station, at: [51.20420, 3.21790], turn: 80, rank: 2, evidence: excavated,
+   shape: {kind: facade, width: 92, depth: 22, height: 13, colour: brick, roof: {kind: gable, pitch: 40, gables: stepped, colour: slate, dormers: true}, spires: [{at: [51.20455, 3.21798], side: 6, height: 25, top: 38, skin: lead}, {at: [51.20386, 3.21800], side: 6, height: 25, top: 38, skin: lead}]}, phases: [[1886, 1948, whole]], built: "1879 to 1886",
+   text: "A station in the Gothic of the town, on 't Zand. The railway cut the west of the town in two until it was moved outside the walls.", wiki: "nl:Station_Brugge"}
+- {id: station, name: Bruges Station, at: [51.19790, 3.21760], turn: 45, rank: 2, evidence: standing,
+   shape: {kind: block, width: 110, depth: 20, height: 12, style: brick}, phases: [[1939, now, whole]], built: "1935 to 1939",
+   text: "The station of today. Its move out of the town was decided in 1899, begun in 1910 and held up by the First World War.", wiki: "nl:Station_Brugge"}
+- {id: station-sint-pieters, name: Station of Sint-Pieters, at: [51.22785, 3.20885], turn: 60, rank: 3, evidence: excavated,
+   shape: {kind: facade, width: 70, depth: 18, height: 13, colour: brick, roof: {kind: gable, pitch: 55, gables: stepped, colour: slate}, spires: [{at: [51.22800, 3.20900], side: 7, height: 24, top: 34, skin: lead}]}, phases: [[1909, 1957, whole]], built: "1904 to 1909",
+   text: "A great station for the crowds that the new sea port was to bring. They did not come, and it was pulled down in 1957.", wiki: "nl:Station_Brugge-Sint-Pieters"}
+- {id: water-tower, name: Water tower at the Gentpoortvest, osm: w297992823, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: spire, diameter: 11, height: 35, cap: cone, stone: red}, phases: [[1925, now, whole]], built: "1925",
+   text: "A water tower on the southern rampart.", wiki: "nl:Brugse_Vesten"}
+- {id: gist-factory, name: Yeast and Spirit Factory, at: [51.21930, 3.22860], turn: 100, rank: 3, evidence: standing,
+   shape: {kind: block, width: 60, depth: 40, height: 16, style: brick}, phases: [[1926, now, whole]], built: "1926",
+   text: "A factory of the Dutch yeast works of Delft at the end of the Langerei.", wiki: "nl:Geschiedenis_van_Brugge"}
+
+# Around the town
+- {id: damme-hall-old, name: First town hall of Damme, at: [51.25165, 3.28170], turn: 314, rank: 3, evidence: excavated,
+   shape: {kind: facade, width: 34, depth: 20, height: 9, colour: wood, roof: {kind: gable, pitch: 58}}, phases: [[1241, 1461, whole]], built: "1241",
+   text: "A hall mostly of wood from the time when Damme was the port of Bruges.", wiki: "nl:Stadhuis_van_Damme"}
+- {id: damme-hall, name: Town Hall of Damme, osm: w51043286, at: [51.25165, 3.28170], turn: 314, rank: 1, evidence: standing,
+   shape: {kind: raadhuis, width: 29, depth: 18, height: 19, eaves: 10, turrets: 2, bell: 28}, phases: [[1467, now, whole]], built: "1464 to 1467",
+   text: "A third smaller than the hall it took the place of, as the port was already silting up. The stairs, the beams and much of the stone were renewed in the 19th century.", wiki: "nl:Stadhuis_van_Damme"}
+- {id: damme-church, name: Our Lady of Damme, at: [51.24948, 3.28238], turn: 271, rank: 1, evidence: standing,
+   shape: {kind: kerk, width: 33, depth: 43, height: 21, naves: 3, choir: 0.45}, phases: [[1225, 1725, whole, {kind: kerk, width: 34, depth: 84, height: 24, naves: 3, transept: 44, choir: 0.28, stone: tournai, tower: {at: [0, 38], side: 13, height: 45, top: 60, tip: spire}}], [1725, now, whole]], built: "about 1210 to 1225, cut short in 1725",
+   text: "A church for more than 5,000 people. When few were left and money was short, the nave and the transept were pulled down in 1725.", wiki: "nl:Onze-Lieve-Vrouw-Hemelvaartkerk_(Damme)"}
+- {id: damme-tower, name: Tower of Damme, at: [51.24951, 3.28150], turn: 271, rank: 2, evidence: standing,
+   shape: {kind: kerk, width: 13.5, depth: 13.5, height: 20, naves: 1, choir: 0, stone: tournai, tower: {at: [0, 0], side: 13.5, height: 45, top: 45, tip: flat}}, phases: [[1725, now, whole]], built: "13th century",
+   text: "The tower stands alone, with the ruin of the nave between it and the church.", wiki: "nl:Onze-Lieve-Vrouw-Hemelvaartkerk_(Damme)"}
+- {id: damme-st-catherine, name: Saint Catherine of Damme, at: [51.25330, 3.28520], turn: 262, rank: 3, evidence: inferred,
+   shape: {kind: kerk, width: 22, depth: 46, height: 17, naves: 3, choir: 0.26, tower: {at: [0, 18], side: 8, height: 26, top: 38, tip: spire}}, phases: [[1270, 1572, whole]], built: "13th century",
+   text: "The second church of the port, destroyed in 1572 in the wars of religion.", wiki: "nl:Damme_(België)"}
+- {id: damme-fort, name: Fortress of Damme, at: [51.25170, 3.28200], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: bastions, height: 5, rampart: 16, trace: [[51.25467, 3.28255], [51.25504, 3.28300], [51.25574, 3.28200], [51.25504, 3.28100], [51.25467, 3.28145], [51.25382, 3.27864], [51.25428, 3.27845], [51.25422, 3.27695], [51.25329, 3.27720], [51.25328, 3.27796], [51.25137, 3.27726], [51.25157, 3.27657], [51.25080, 3.27570], [51.25034, 3.27702], [51.25071, 3.27750], [51.24918, 3.27945], [51.24896, 3.27878], [51.24806, 3.27920], [51.24841, 3.28059], [51.24888, 3.28044], [51.24888, 3.28356], [51.24841, 3.28341], [51.24806, 3.28480], [51.24896, 3.28522], [51.24918, 3.28455], [51.25071, 3.28650], [51.25034, 3.28698], [51.25080, 3.28830], [51.25157, 3.28743], [51.25137, 3.28674], [51.25328, 3.28604], [51.25329, 3.28680], [51.25422, 3.28705], [51.25428, 3.28555], [51.25382, 3.28536]], core: [[[51.25444, 3.28200], [51.25341, 3.27858], [51.25109, 3.27773], [51.24923, 3.28010], [51.24923, 3.28390], [51.25109, 3.28627], [51.25341, 3.28542]]], faces: []}, phases: [[1620, 1715, whole], [1715, now, grass]], built: "1609 to 1621",
+   text: "A star with seven bastions against the Dutch in Sluis, on ground of which most of the old town had to give way. Marlborough took it in 1709. Its banks and moats can still be seen from the air.", wiki: "nl:Damme_(België)"}
+- {id: fort-beieren, name: Fort van Beieren, at: [51.23805, 3.254], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: bastions, height: 4, rampart: 10, trace: [[51.23886, 3.25451], [51.23905, 3.25482], [51.23951, 3.25444], [51.23917, 3.25381], [51.23892, 3.25400], [51.23837, 3.25271], [51.23857, 3.25241], [51.23832, 3.25167], [51.23793, 3.25222], [51.23805, 3.25261], [51.23724, 3.25349], [51.23705, 3.25318], [51.23659, 3.25356], [51.23693, 3.25419], [51.23718, 3.25400], [51.23773, 3.25529], [51.23753, 3.25559], [51.23778, 3.25633], [51.23817, 3.25578], [51.23805, 3.25539]], core: [[[51.23874, 3.25421], [51.23818, 3.25290], [51.23736, 3.25379], [51.23792, 3.25510]]], faces: []}, phases: [[1703, 1748, whole], [1748, now, grass]], built: "1702 and 1703",
+   text: "A square fort with four bastions that French troops threw up in the War of the Spanish Succession. It was never attacked. The province opened it as a park after 1998.", wiki: "nl:Fort_van_Beieren"}
+- {id: schellemolen, name: Schelle Mill, osm: w240397742, turn: 250, rank: 2, evidence: standing,
+   shape: {kind: windmill, diameter: 8, height: 16, sails: 24, brick: true}, phases: [[1867, now, whole]], built: "1867",
+   text: "A mill of brick on the Damse Vaart, in place of a mill of wood.", wiki: "nl:Damme_(België)"}
+- {id: male, name: Castle of Male, osm: r3643652, turn: 344, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: {kind: gable, pitch: 55, colour: slate, gables: stepped}, towers: [{at: [-10.4, -5.7], side: 14, height: 24}]}, phases: [[1160, 1382, whole], [1382, 1397, ruin], [1397, now, whole]], built: "12th century, rebuilt after the Second World War",
+   text: "A castle of the counts of Flanders. Louis of Male, the last of them before the dukes of Burgundy, was born here in 1329. It was an abbey from 1954 to 2013.", wiki: "nl:Grafelijk_Slot_van_Male"}
+- {id: ter-doest-abbey, name: Ter Doest Abbey, at: [51.28240, 3.20290], turn: 262, rank: 2, evidence: excavated,
+   shape: {kind: kerk, width: 28, depth: 78, height: 24, high: true, transept: 46, choir: 0.3, ambulatory: true, tower: {at: [0, -14], side: 5, height: 26, top: 38, tip: spire}}, phases: [[1210, 1571, whole]], built: "abbey from 1106, Cistercian from 1175",
+   text: "The monks of Ter Doest drained and farmed the polders around Lissewege. One of their lay brothers, Willem van Saeftinghe, fought at Courtrai in 1302.", wiki: "nl:Abdij_Ter_Doest"}
+- {id: ter-doest, name: Barn of Ter Doest, osm: w138891306, turn: 342, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 7, wall: brick, storey: 12, roof: {kind: gable, pitch: 57}}, phases: [[1385, now, whole]], built: "late 14th century",
+   text: "The great barn of the abbey, 50 metres long. Two rows of ten posts of oak carry its roof, from trees felled between 1370 and 1385.", wiki: "nl:Abdij_Ter_Doest"}
+- {id: lissewege, name: Church of Lissewege, osm: w158932570, at: [51.29418, 3.19901], turn: 281, rank: 1, evidence: standing,
+   shape: {kind: kerk, width: 24, depth: 64, height: 22, high: true, transept: 36, choir: 0.36, tower: {at: [0, 27], side: 13, height: 49, top: 49, tip: flat}}, phases: [[1260, now, whole]], built: "13th century",
+   text: "A great church of brick for a small village, and a mark for sailors from far away. It burned in 1586, in the wars of religion, and was mended for a smaller flock.", wiki: "nl:Onze-Lieve-Vrouw-Bezoekingskerk_(Lissewege)"}
+- {id: st-andrew-old, name: Old Abbey of Saint Andrew, at: [51.19680, 3.18110], turn: 262, rank: 2, evidence: excavated,
+   shape: {kind: kerk, width: 26, depth: 66, height: 20, high: true, transept: 40, choir: 0.3, stone: tournai, tower: {at: [0, 28], side: 9, height: 30, top: 42, tip: spire}}, phases: [[1117, 1796, whole]], built: "founded 1100, monks from 1117",
+   text: "A Benedictine abbey that Count Robert II founded in 1100, during his crusade. The French closed it.", wiki: "nl:Sint-Andriesabdij"}
+- {id: st-andrew, name: Saint Andrew's Abbey, osm: w791810671, at: [51.15972, 3.15921], turn: 266, rank: 2, evidence: standing,
+   shape: {kind: kerk, width: 24, depth: 78, height: 19, high: true, choir: 0.24, stone: brick, roof: tiles}, phases: [[1901, now, whole]], built: "from 1899",
+   text: "The abbey of Zevenkerken, with a church of seven naves after the great basilicas of Rome. A school belongs to it.", wiki: "nl:Sint-Andriesabdij"}
+- {id: steenbrugge, name: Saint Peter's Abbey, osm: w161286316, turn: 260, rank: 3, evidence: standing,
+   shape: {kind: kerk, width: 18, depth: 52, height: 20, high: true, choir: 0.28, tower: {at: [2, -1], side: 5, height: 23, top: 33, tip: spire}}, phases: [[1879, now, whole]], built: "from 1875, a monastery from 1879",
+   text: "The Benedictine abbey of Steenbrugge at the canal to Ghent. Its name is on the beers of a brewery.", wiki: "nl:Sint-Pietersabdij_(Brugge)"}
+- {id: tillegem, name: Tillegem Castle, osm: w218103965, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 11, wall: brick, roof: {kind: hipped, colour: slate, pitch: 52}}, phases: [[1400, now, whole]], built: "Middle Ages, much changed in the 19th century",
+   text: "A castle in a wide moat in the woods south of the town, now a park of the province.", wiki: "nl:Kasteel_Tillegem"}
+- {id: rooigem, name: Rooigem Castle, osm: w260095385, turn: 235, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, roof: {kind: hipped, colour: slate}}, phases: [[1720, now, whole]], built: "18th century",
+   text: "The country house of the bishops of Bruges until 1794, with a French garden full of statues.", wiki: "nl:Kasteel_Rooigem"}
+- {id: beisbroek, name: Beisbroek Castle, osm: w577538375, turn: 232, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: {kind: hipped, colour: slate}}, phases: [[1835, now, whole]], built: "about 1835",
+   text: "A house in the woods and heaths of Sint-Andries. The public observatory of the town is in it.", wiki: "nl:Kasteel_Beisbroek"}
+- {id: loppem, name: Loppem Castle, osm: w109995671, turn: 243, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: {kind: gable, pitch: 58, gables: stepped, dormers: true, colour: slate}, towers: [{at: [8.7, 5.0], side: 6, height: 25}]}, phases: [[1862, now, whole]], built: "1859 to 1862",
+   text: "A neo-Gothic country house. King Albert I stayed here at the end of the First World War and formed the government that gave all men the same vote.", wiki: "nl:Loppem"}
+- {id: st-peter-dike, name: Saint Peter on the Dike, osm: w138533551, turn: 251, rank: 3, evidence: standing,
+   shape: {kind: kerk, width: 14, depth: 36, height: 13, naves: 2, choir: 0.24, tower: {at: [0, 2], side: 6, height: 15, top: 21, tip: pyramid}}, phases: [[1150, now, whole]], built: "Middle Ages, changed many times",
+   text: "The old church of Sint-Pieters-op-den-Dijk, the dike that kept the sea from the north of the town.", wiki: "nl:Sint-Pieterskerk_(Brugge)"}
+- {id: christ-king, name: Church of Christ the King, osm: w176456748, turn: 204, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, storey: 9, roof: {kind: gable, pitch: 42}, towers: [{at: [0.3, -1.2], side: 12, height: 38}]}, phases: [[1932, now, whole]], built: "1931 to 1932",
+   text: "The church of a new quarter outside the Ezelpoort.", wiki: "nl:Christus-Koningkerk_(Brugge)"}
+- {id: provinciehuis, name: Province House Boeverbos, osm: w142093641, turn: 249, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: concrete, roof: flat}, phases: [[1974, now, whole]], built: "1974",
+   text: "The offices of the province of West Flanders, on the ground of a former country house.", wiki: "nl:Provinciehuis_Boeverbos"}
+- {id: stadium, name: Jan Breydel Stadium, at: [51.19334, 3.18059], turn: 343, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 188, width: 146, height: 24, field: [72, 108], roof: true}, phases: [[1975, now, whole]], built: "1974 to 1975, made larger for 2000",
+   text: "The home of Club Brugge and Cercle Brugge, named after a hero of 1302. Games of the European Championship of 2000 were played here.", wiki: "nl:Jan_Breydelstadion"}
+- {id: brugeoise, name: La Brugeoise, at: [51.18750, 3.23060], turn: 80, rank: 2, evidence: standing,
+   shape: {kind: shed, width: 260, depth: 130, height: 12, spans: 9, face: brick}, phases: [[1905, now, whole]], built: "1905",
+   text: "Works for bridges, trains and trams by the canal to Ghent. Trams for many towns of the world came from here.", wiki: "nl:La_Brugeoise_et_Nivelles"}
+- {id: az-sint-jan, name: Saint John's Hospital in Sint-Pieters, at: [51.22040, 3.19230], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: block, width: 170, depth: 22, height: 38, style: flats}, phases: [[1977, now, whole]], built: "1970s",
+   text: "The largest hospital of the town. It goes back to the medieval one, which it replaced.", wiki: "nl:AZ_Sint-Jan"}
+
+# The villages and the old harbours
+- {id: dudzele, name: Church of Dudzele, osm: w260346512, turn: 264, rank: 3, evidence: standing,
+   shape: {kind: kerk, width: 20, depth: 44, height: 15, naves: 3, choir: 0.24}, phases: [[1170, 1872, whole, {kind: kerk, width: 26, depth: 56, height: 19, high: true, transept: 38, choir: 0.3, stone: tournai, tower: {at: [9, 24], side: 8, height: 34, top: 42, tip: pyramid}}], [1873, now, whole]], built: "12th century, rebuilt 1872 to 1873",
+   text: "A great Romanesque church stood here. A piece of one of its towers is left beside the smaller church of today.", wiki: "nl:Sint-Pietersbandenkerk_(Dudzele)"}
+- {id: dudzele-tower, name: Ruin of Dudzele, at: [51.27455, 3.22770], turn: 264, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 7, height: 18}, phases: [[1873, now, ruin]], built: "12th century",
+   text: "What is left of the southern tower of the Romanesque church.", wiki: "nl:Sint-Pietersbandenkerk_(Dudzele)"}
+- {id: oostkerke, name: Church of Oostkerke, osm: w99248320, turn: 266, rank: 2, evidence: standing,
+   shape: {kind: kerk, width: 22, depth: 54, height: 17, naves: 3, choir: 0.24, tower: {at: [0, 20], side: 12, height: 33, top: 33, tip: flat}}, phases: [[1350, 1944, whole], [1954, now, whole]], built: "14th century, rebuilt after 1944",
+   text: "Its heavy tower without a spire was a mark for ships on the Zwin. It was blown up in 1944 and built again.", wiki: "nl:Oostkerke_(Damme)"}
+- {id: oostkerke-castle, name: Oostkerke Castle, osm: w99248314, turn: 258, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 7, wall: brick, roof: {kind: gable, pitch: 52}}, phases: [[1380, now, whole]], built: "14th century, much changed",
+   text: "The moated castle of the lords of Oostkerke, now with a garden of the 20th century.", wiki: "nl:Oostkerke_(Damme)"}
+- {id: hoeke, name: Church of Hoeke, osm: w157436860, turn: 274, rank: 2, evidence: standing,
+   shape: {kind: kerk, width: 10, depth: 35, height: 12, naves: 1, choir: 0.24}, phases: [[1300, now, whole]], built: "13th century, smaller today",
+   text: "The church of a harbour on the Zwin that had its rights from the 13th century. Merchants from Germany stored their goods in Hoeke.", wiki: "nl:Hoeke_(België)"}
+- {id: monnikerede, name: Church of Monnikerede, at: [51.27050, 3.30440], turn: 265, rank: 3, evidence: excavated,
+   shape: {kind: kerk, width: 10, depth: 24, height: 12, naves: 1, choir: 0.26}, phases: [[1270, 1600, whole]], built: "13th century",
+   text: "A small harbour that got the rights of a town in 1266. About 600 people lived in it around 1400. Nothing of it stands above the ground.", wiki: "nl:Monnikerede"}
+- {id: sluis-belfry, name: Town Hall of Sluis, at: [51.30835, 3.38660], turn: 250, rank: 2, evidence: standing,
+   shape: {kind: raadhuis, width: 22, depth: 16, height: 18, eaves: 9, turrets: 1, bell: 36}, phases: [[1396, 1944, whole], [1960, now, whole]], built: "from 1390, rebuilt after 1944",
+   text: "The town hall of the outer port of Bruges, with the only belfry of the Netherlands. The town was destroyed in October 1944 and built up again.", wiki: "nl:Sluis_(stad)"}
+- {id: sluis-castle, name: Castle of Sluis, at: [51.31060, 3.38180], turn: 0, rank: 2, evidence: excavated,
+   shape: {kind: fort, wall: 10, cones: true, towers: [[51.31060, 3.38263, 13, 17], [51.31097, 3.38239, 13, 17], [51.31112, 3.38180, 13, 17], [51.31097, 3.38121, 13, 17], [51.31060, 3.38097, 13, 17], [51.31023, 3.38121, 13, 17], [51.31008, 3.38180, 13, 17], [51.31023, 3.38239, 13, 17]]}, phases: [[1386, 1820, castle]], built: "from 1385",
+   text: "The great castle that Philip the Bold built to guard the mouth of the Zwin and the ships of Bruges. The French damaged it in 1794, and it was pulled down in 1820.", wiki: "nl:Sluis_(stad)"}
+- {id: st-anna-muiden, name: Tower of Sint Anna ter Muiden, at: [51.31320, 3.36930], turn: 262, rank: 3, evidence: standing,
+   shape: {kind: kerk, width: 14, depth: 34, height: 12, naves: 1, choir: 0.24, tower: {at: [0, 13], side: 9, height: 26, top: 32, tip: pyramid}}, phases: [[1300, now, whole]], built: "14th century",
+   text: "The church of a small town that got its rights in 1242 and lost its harbour early.", wiki: "nl:Sint_Anna_ter_Muiden"}
+- {id: zeebrugge-lock, name: Visart Lock, at: [51.33020, 3.20090], turn: 340, rank: 2, evidence: standing,
+   shape: {kind: basin, width: 22, depth: 200, height: 1}, phases: [[1904, now, whole]], built: "1896 to 1904",
+   text: "The first lock between the sea and the canal to Bruges. The British tried to block its channel with three old ships in April 1918.", wiki: "nl:Visartsluis"}
+- {id: lighthouse, name: Lighthouse of the Mole, at: [51.34680, 3.20840], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: spire, diameter: 6, height: 22, cap: dome, stone: white}, phases: [[1905, 1914, whole], [1920, 1940, whole], [1951, now, whole]], built: "1897 to 1905",
+   text: "The light at the end of the old mole. It was badly damaged in both World Wars and rebuilt each time. Since the 1980s it stands in the middle of the port.", wiki: "nl:Vuurtoren_van_Zeebrugge"}
+- {id: st-donatus-zeebrugge, name: Saint Donatus of Zeebrugge, osm: w87704034, turn: 292, rank: 3, evidence: standing,
+   shape: {kind: kerk, width: 26, depth: 44, height: 14, naves: 3, choir: 0.2, tower: {at: [-7, 17], side: 6, height: 22, top: 32, tip: spire}}, phases: [[1911, 1918, whole], [1920, 1944, whole], [1951, now, whole]], built: "1910 and 1911",
+   text: "The church of the new port, burned in both World Wars and built again each time.", wiki: "nl:Sint-Donaaskerk_(Zeebrugge)"}
+- {id: blankenberge-anthony, name: Saint Anthony of Blankenberge, osm: w173267013, turn: 268, rank: 3, evidence: standing,
+   shape: {kind: kerk, width: 26, depth: 34, height: 14, naves: 3, choir: 0.2, tower: {at: [10, 9], side: 7, height: 20, top: 28, tip: spire}}, phases: [[1358, now, whole]], built: "14th century",
+   text: "The old church of the fishermen of Blankenberge.", wiki: "nl:Blankenberge"}
+- {id: blankenberge-roch, name: Saint Roch of Blankenberge, osm: w156487583, turn: 232, rank: 3, evidence: standing,
+   shape: {kind: kerk, width: 28, depth: 76, height: 22, high: true, transept: 34, choir: 0.24, tower: {at: [0, 32], side: 9, height: 34, top: 54, tip: spire}}, phases: [[1889, now, whole]], built: "1884 to 1889",
+   text: "The church that the seaside resort built when the old one had become too small.", wiki: "nl:Blankenberge"}
+- {id: koolkerke, name: Church of Koolkerke, osm: w257580004, at: [51.24213, 3.24895], turn: 260, rank: 3, evidence: standing,
+   shape: {kind: kerk, width: 24, depth: 40, height: 14, naves: 3, choir: 0.24, tower: {at: [0, 12], side: 6, height: 17, top: 26, tip: spire}}, phases: [[1860, now, whole]], built: "1860, with parts of the 14th century",
+   text: "The church of a village on the Oude Zwin, the older way of ships to Bruges. The first one stood here from about 1150.", wiki: "nl:Koolkerke"}
+- {id: sint-kruis, name: Church of Sint-Kruis, osm: w146618142, at: [51.21404, 3.25002], turn: 253, rank: 3, evidence: standing,
+   shape: {kind: kerk, width: 24, depth: 45, height: 17, naves: 3, choir: 0.24, tower: {at: [3, 20], side: 7, height: 24, top: 39, tip: spire}}, phases: [[1857, now, whole]], built: "19th century",
+   text: "The church of the village outside the Kruispoort. This building is of the 19th century.", wiki: "nl:Brugge"}
+- {id: sint-andries, name: Church of Sint-Andries, osm: w93969429, at: [51.19663, 3.18016], turn: 261, rank: 3, evidence: standing,
+   shape: {kind: kerk, width: 20, depth: 33, height: 15, naves: 3, choir: 0.24, tower: {at: [6, 13], side: 6, height: 22, top: 37, tip: spire}}, phases: [[1870, now, whole]], built: "19th century",
+   text: "The church of the village that grew around the old abbey of Saint Andrew.", wiki: "nl:Sint-Andries_(Brugge)"}
+- {id: sint-michiels, name: Church of Sint-Michiels, osm: w92291844, at: [51.18838, 3.21198], turn: 289, rank: 3, evidence: standing,
+   shape: {kind: kerk, width: 24, depth: 48, height: 14, naves: 3, choir: 0.24, tower: {at: [4, 7], side: 8, height: 19, top: 28, tip: spire}}, phases: [[1954, now, whole]], built: "1950 to 1954",
+   text: "The church of the village south of the town. American bombs destroyed the one before it on 29 May 1944.", wiki: "nl:Sint-Michielskerk_(Brugge)"}
+- {id: zuienkerke, name: Church of Zuienkerke, osm: w90393233, at: [51.26550, 3.15642], turn: 255, rank: 3, evidence: standing,
+   shape: {kind: kerk, width: 20, depth: 30, height: 13, naves: 3, choir: 0.24, tower: {at: [1, 7], side: 7, height: 19, top: 28, tip: spire}}, phases: [[1300, now, whole]], built: "tower about 1300",
+   text: "A church of the polders, by the dike of about the year 1000.", wiki: "nl:Zuienkerke"}
+- {id: houtave, name: Church of Houtave, osm: w90099095, at: [51.23625, 3.11084], turn: 256, rank: 3, evidence: standing,
+   shape: {kind: kerk, width: 18, depth: 40, height: 13, naves: 3, choir: 0.24, tower: {at: [-1, 0], side: 7, height: 16, top: 20, tip: pyramid}}, phases: [[1300, now, whole]], built: "Middle Ages, much changed",
+   text: "A church of the polders. The village is one of the oldest on the plain.", wiki: "nl:Zuienkerke"}
+- {id: meetkerke, name: Church of Meetkerke, osm: w132817491, at: [51.23538, 3.15170], turn: 259, rank: 3, evidence: standing,
+   shape: {kind: kerk, width: 14, depth: 28, height: 11, naves: 1, choir: 0.24, tower: {at: [-2, 8], side: 6, height: 17, top: 27, tip: spire}}, phases: [[1300, now, whole]], built: "13th century, cut short after the 16th",
+   text: "The nave was pulled down after the wars of the 16th century, and the tower over the crossing became the west tower.", wiki: "nl:Meetkerke"}
+- {id: uitkerke, name: Church of Uitkerke, osm: w173448641, at: [51.30368, 3.14245], turn: 269, rank: 3, evidence: standing,
+   shape: {kind: kerk, width: 24, depth: 42, height: 14, naves: 3, choir: 0.24, tower: {at: [9, 15], side: 8, height: 20, top: 30, tip: spire}}, phases: [[1350, now, whole]], built: "old tower, church rebuilt 1892",
+   text: "A Gothic church with an old tower. It lies on a mound that kept it above the floods.", wiki: "nl:Uitkerke"}
+- {id: jabbeke, name: Church of Jabbeke, osm: w87967737, at: [51.18258, 3.09359], turn: 254, rank: 3, evidence: standing,
+   shape: {kind: kerk, width: 24, depth: 48, height: 16, naves: 3, choir: 0.24, tower: {at: [0, 18], side: 8, height: 25, top: 40, tip: spire}}, phases: [[1871, now, whole]], built: "19th century",
+   text: "The church of the village on the road to Ostend.", wiki: "nl:Jabbeke"}
+- {id: sijsele, name: Church of Sijsele, osm: w144194273, at: [51.20125, 3.32264], turn: 268, rank: 3, evidence: standing,
+   shape: {kind: kerk, width: 20, depth: 46, height: 15, naves: 3, choir: 0.24, tower: {at: [6, 17], side: 7, height: 22, top: 35, tip: spire}}, phases: [[1895, now, whole]], built: "late 19th century",
+   text: "The church of a village on the road to Ghent.", wiki: "nl:Sijsele"}
+- {id: moerkerke, name: Church of Moerkerke, osm: w230689255, at: [51.24585, 3.33962], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: kerk, width: 28, depth: 52, height: 18, naves: 3, choir: 0.24, tower: {at: [0, 20], side: 8, height: 22, top: 34, tip: spire}}, phases: [[1870, now, whole]], built: "1870",
+   text: "The church of the village on the road to Aardenburg. The one before it was destroyed in 1600 and rebuilt fifty years later.", wiki: "nl:Moerkerke"}
+- {id: vivenkapelle, name: Church of Vivenkapelle, osm: w132818214, at: [51.23130, 3.30793], turn: 287, rank: 3, evidence: standing,
+   shape: {kind: kerk, width: 20, depth: 38, height: 15, naves: 3, choir: 0.24, tower: {at: [2, -3], side: 6, height: 22, top: 38, tip: spire}}, phases: [[1867, now, whole]], built: "19th century",
+   text: "A church in the English manner of the Gothic Revival, with its school and convent beside it.", wiki: "nl:Moerkerke"}
+- {id: lapscheure, name: Church of Lapscheure, osm: w326125835, at: [51.27816, 3.35686], turn: 268, rank: 3, evidence: standing,
+   shape: {kind: kerk, width: 18, depth: 36, height: 15, naves: 3, choir: 0.24, tower: {at: [0, -14], side: 6, height: 19, top: 30, tip: spire}}, phases: [[1652, now, whole]], built: "1650 to 1652",
+   text: "The old village drowned in the wars, when the dikes were cut. The new one was built further inland in the 17th century.", wiki: "nl:Lapscheure"}
+- {id: ramskapelle, name: Church of Ramskapelle, osm: w87900679, at: [51.31518, 3.25040], turn: 269, rank: 3, evidence: standing,
+   shape: {kind: kerk, width: 14, depth: 38, height: 13, naves: 1, choir: 0.24}, phases: [[1864, now, whole]], built: "1863 to 1864, with an older tower",
+   text: "The church of a village on the land behind the dunes.", wiki: "nl:Ramskapelle_(Knokke-Heist)"}
+- {id: heist, name: Church of Heist, osm: w537235370, at: [51.33942, 3.23587], turn: 271, rank: 3, evidence: standing,
+   shape: {kind: kerk, width: 26, depth: 54, height: 17, naves: 3, choir: 0.24}, phases: [[1875, now, whole]], built: "19th century",
+   text: "The church of the fishing village that became a resort.", wiki: "nl:Heist_(West-Vlaanderen)"}
+- {id: oostkamp, name: Church of Oostkamp, osm: w160530937, at: [51.15505, 3.23552], turn: 275, rank: 3, evidence: standing,
+   shape: {kind: kerk, width: 28, depth: 44, height: 13, naves: 3, choir: 0.24, tower: {at: [1, 3], side: 9, height: 21, top: 32, tip: spire}}, phases: [[1200, now, whole]], built: "Middle Ages, much changed",
+   text: "The church of the village on the road to Kortrijk.", wiki: "nl:Oostkamp"}
+- {id: loppem-church, name: Church of Loppem, osm: w507418212, at: [51.15516, 3.19558], turn: 265, rank: 3, evidence: standing,
+   shape: {kind: kerk, width: 24, depth: 36, height: 15, naves: 3, choir: 0.24}, phases: [[1500, now, whole]], built: "Middle Ages, much changed",
+   text: "The church of the village beside the castle of Loppem.", wiki: "nl:Loppem"}
+- {id: assebroek, name: Church of Saint Catherine, osm: w451769155, at: [51.19646, 3.23644], turn: 302, rank: 3, evidence: standing,
+   shape: {kind: kerk, width: 26, depth: 42, height: 18, naves: 3, choir: 0.24, tower: {at: [7, -8], side: 8, height: 26, top: 40, tip: pyramid}}, phases: [[1934, now, whole]], built: "20th century",
+   text: "The church of the quarters by the canal to Ghent. The old Saint Catherine outside the walls was pulled down in 1578, so that no enemy could use it.", wiki: "nl:Assebroek"}
+- {id: st-joseph, name: Church of Saint Joseph, osm: w76767641, at: [51.22552, 3.23224], turn: 279, rank: 3, evidence: standing,
+   shape: {kind: kerk, width: 24, depth: 44, height: 15, naves: 3, choir: 0.24, tower: {at: [-12, 1], side: 6, height: 22, top: 33, tip: spire}}, phases: [[1900, now, whole]], built: "about 1900",
+   text: "The church of the quarter Sint-Jozef by the port canal.", wiki: "nl:Koolkerke"}
