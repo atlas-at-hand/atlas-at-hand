@@ -61,9 +61,9 @@ class War:
         yield start, end, None
 
 
-def ruins(ended: list[tuple[Building, Event]], later: list[Building], seed: int = 1944, since: int = 1945) -> list[Building]:
+def ruins(ended: list[tuple[Building, Event]], later: list[Building], seed: int = 1944, since: int = 1945, gaps: tuple[float, float] = (2, 6)) -> list[Building]:
     """Burned-out shells and heaps of rubble of the houses that the war ended, until the rubble was cleared or a later
-    house, built in the year `since` or after it, took their ground."""
+    house, built in the year `since` or after it, took their ground. Two lanes broken through each shell are twice `gaps` wide."""
     rng = np.random.default_rng(seed)
     out = []
     for b, event in ended:
@@ -82,7 +82,7 @@ def ruins(ended: list[tuple[Building, Event]], later: list[Building], seed: int 
             continue
         walls = b.shape.difference(b.shape.buffer(-rng.uniform(0.7, 1.1)))
         (x, y), turn = b.shape.centroid.coords[0], rng.uniform(0, np.pi)
-        cuts = shapely.union_all([shapely.LineString([(x - 60 * np.cos(a), y - 60 * np.sin(a)), (x + 60 * np.cos(a), y + 60 * np.sin(a))]).buffer(rng.uniform(2, 6))
+        cuts = shapely.union_all([shapely.LineString([(x - 60 * np.cos(a), y - 60 * np.sin(a)), (x + 60 * np.cos(a), y + 60 * np.sin(a))]).buffer(rng.uniform(*gaps))
                                   for a in (turn, turn + rng.uniform(1.0, 2.1))])
         top = b.height + b.rise * 0.5
         for piece in place.polygons(walls.difference(cuts)):

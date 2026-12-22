@@ -1,0 +1,257 @@
+# The landmarks of Tyre, with the recipe each one is drawn from (web/src/city/landmarks.ts, tyre.ts and palmyra.ts know the shapes). The keys
+# are explained at the top of content/rome/landmarks.yaml. Where OpenStreetMap has a ruin or a building, the place is its own. Of the Phoenician city
+# hardly a stone is in sight, so its temples, palace and yards stand where ancient writers and today's scholars make them likely, and can be wrong by hundreds
+# of metres. Where a text says "Its place is not known", the place is a guess, and so are nearly all sizes.
+# New here is the kind `tyrian`: Melqart's temple (temple, with `pillars` of gold and emerald), siege towers on wheels (engine), purple works (dyeworks),
+# Hiram's Tomb (tomb), the springs of Ras al-Ain (cistern), the burial ground of urns (urnfield) and the hall with seats on four sides (arena).
+
+# The Phoenician island
+- {id: melqart, name: Temple of Melqart, at: [33.2722, 35.1928], turn: 100, rank: 1, evidence: inferred,
+   shape: {kind: tyrian, form: temple, width: 62, depth: 92, height: 16, pillars: true},
+   phases: [["2749 BCE", "960 BCE", whole, {kind: tyrian, form: temple, width: 30, depth: 44, height: 8}], ["960 BCE", 290, whole], [290, 312, ruin]],
+   built: "2750 BCE by the word of its priests, new under Hiram I",
+   text: "The god of the city, whom Greeks took for Heracles. Herodotus saw two pillars here, one of gold and one of emerald. The temple was never found. It probably stood where a church, the great mosque and St Mark's rose later. Plan, size and end are guesses.", wiki: Melqart}
+- {id: astarte, name: Temple of Astarte, at: [33.2743, 35.1930], turn: 100, rank: 2, evidence: inferred,
+   shape: {kind: tyrian, form: temple, width: 40, depth: 60, height: 11}, phases: [["960 BCE", 320, whole]], built: "under Hiram I, 10th century BCE",
+   text: "Hiram built temples for Melqart, Astarte and Baal Shamem, Josephus wrote a thousand years later. Its place is not known.", wiki: "History_of_Tyre,_Lebanon"}
+- {id: baal-shamem, name: Temple of Baal Shamem, at: [33.2678, 35.1924], turn: 100, rank: 3, evidence: inferred,
+   shape: {kind: tyrian, form: temple, width: 34, depth: 50, height: 10}, phases: [["960 BCE", "332 BCE", whole]], built: "under Hiram I, 10th century BCE",
+   text: "The temple of the lord of heaven, perhaps on the islet that Hiram joined to the city. Its place is not known.", wiki: "History_of_Tyre,_Lebanon"}
+- {id: royal-palace, name: Royal palace, at: [33.2707, 35.1932], turn: 100, rank: 2, evidence: inferred,
+   shape: {kind: palace, width: 60, depth: 74, height: 11, courts: 2, wing: 12, colour: travertine, roof: flat}, phases: [["1000 BCE", "274 BCE", whole]], built: "estimated",
+   text: "Kings ruled Tyre from before Abi-Milku's letters until the 3rd century BCE. Its place is not known, and the building is a guess.", wiki: King_of_Tyre}
+- {id: eurychoros, name: Eurychoros, at: [33.2741, 35.1954], turn: 10, rank: 3, evidence: inferred,
+   shape: {kind: court, width: 80, depth: 60, height: 5, porch: 5, ground: paving, open: true}, phases: [["950 BCE", "332 BCE", whole]], built: "under Hiram I, 10th century BCE",
+   text: "The \"wide place\", new ground that Hiram won from the shallow sea on the east side. The halls around it are a guess.", wiki: Hiram_I}
+- {id: north-jetty, name: Northern jetty, at: [33.2761, 35.1956], turn: 0, rank: 3, evidence: excavated,
+   shape: {kind: hall, width: 85, depth: 13, height: 2}, phases: [["500 BCE", 500, floor]], built: "4th to 6th century BCE",
+   text: "Two walls of long stones side by side, 13 metres wide, now lie under water east of the harbour. They sheltered the Sidonian harbour.", wiki: "Tyre,_Lebanon"}
+- {id: south-breakwater, name: Southern breakwater, at: [33.2669, 35.1952], turn: 0, rank: 3, evidence: excavated,
+   shape: {kind: hall, width: 130, depth: 10, height: 2}, phases: [["900 BCE", 20, floor]], built: "before Alexander, year not known",
+   text: "Divers found this wall of two faces in 2019. It may have closed the harbour that looked to Egypt, but it has not been dug and dated. Others put that harbour elsewhere.", wiki: "Tyre,_Lebanon"}
+- {id: ship-sheds, name: Ship sheds, at: [33.2727, 35.1946], turn: 80, rank: 4, evidence: inferred, shape: {kind: sheds, width: 48, depth: 34, height: 7, count: 8},
+   phases: [["700 BCE", "332 BCE", whole]], built: "estimated", text: "Tyre's warships sailed with the fleets of Persia. The sheds for them are a guess.", wiki: "History_of_Tyre,_Lebanon"}
+- {id: trader-north, name: Trading ships, at: [33.2754, 35.1968], turn: 200, rank: 4, evidence: inferred, shape: {kind: ship, width: 7, depth: 24, height: 6, masts: 1},
+   phases: [["1350 BCE", 640, whole]], built: "from the 2nd millennium BCE", text: "Ships from Tyre sailed as far as Spain with purple cloth, glass and metal.", wiki: "History_of_Tyre,_Lebanon"}
+- {id: trader-south, name: Ships for Egypt, at: [33.2677, 35.1954], turn: 170, rank: 4, evidence: inferred, shape: {kind: ship, width: 7, depth: 24, height: 6, masts: 1},
+   phases: [["960 BCE", 1, whole]], built: "estimated", text: "The southern harbour opened towards Egypt. Its place is debated.", wiki: "Tyre,_Lebanon"}
+- {id: dyeworks-north, name: Purple dye works, at: [33.2756, 35.1929], turn: 10, rank: 2, evidence: inferred, shape: {kind: tyrian, form: dyeworks, width: 38, depth: 26, height: 5},
+   phases: [["1500 BCE", "332 BCE", whole]], built: "by the middle of the 2nd millennium BCE",
+   text: "It took thousands of sea snails to make a gram of purple dye. They lay in vats for days with a great stench. The place is a guess.", wiki: Tyrian_purple}
+- {id: dyeworks-south, name: Later dye works, at: [33.2684, 35.1932], turn: 190, rank: 3, evidence: inferred, shape: {kind: tyrian, form: dyeworks, width: 40, depth: 28, height: 5},
+   phases: [["320 BCE", 1100, whole]], built: "estimated", text: "Tyre's purple coloured the cloth of emperors, and dyers still worked here in the time of the crusaders. The place is a guess.", wiki: "History_of_Tyre,_Lebanon"}
+
+# The mainland before Alexander
+- {id: ushu, name: Ushu, at: [33.2392, 35.2150], turn: 300, rank: 1, evidence: inferred, shape: {kind: gate, width: 16, depth: 10, height: 9, tower: 7},
+   phases: [["1900 BCE", "332 BCE", whole]], built: "by the 2nd millennium BCE",
+   text: "The town on the mainland, Ushu in Egypt's letters and Palaetyrus to the Greeks, gave the island water, wood and graves. Many look for it at Tell Rashidieh. Alexander pulled it down for his mole. The gate is a guess.", wiki: Ushu}
+- {id: ushu-temple, name: Temple in the old town, at: [33.2364, 35.2150], turn: 280, rank: 3, evidence: inferred, shape: {kind: tyrian, form: temple, width: 32, depth: 46, height: 9},
+   phases: [["1000 BCE", "332 BCE", whole]], built: "estimated", text: "The Tyrians told Alexander to make his offering to Heracles here, on the mainland. He wanted the temple on the island. Its place is not known.", wiki: "Siege_of_Tyre_(332_BC)"}
+- {id: urnfield, name: Burial ground of urns, at: [33.2716, 35.2130], turn: 0, rank: 2, evidence: excavated, shape: {kind: tyrian, form: urnfield, width: 60, depth: 44, height: 1.4},
+   phases: [["950 BCE", "600 BCE", whole], ["600 BCE", "300 BCE", grass]], built: "from the end of the 10th century BCE",
+   text: "The Phoenicians burned their dead and buried the ashes in jars on this beach beside a creek, often two jars for one person. The graves came to light in 1997.", wiki: "fr:Nécropole_d'Al-Bass_(Tyr)"}
+- {id: hiram-tomb, name: Hiram's Tomb, osm: w1336854075, turn: 90, rank: 1, evidence: standing, shape: {kind: tyrian, form: tomb, width: 3, depth: 4, height: 7},
+   phases: [["500 BCE", now, whole]], built: "probably under the Persians",
+   text: "A stone coffin with a heavy lid on a foot of great blocks. It has the name of King Hiram, who lived centuries earlier.", wiki: "Hiram's_Tomb"}
+- {id: tell-mashouk, name: Shrine of Tell Mashouk, at: [33.2680, 35.2247], turn: 270, rank: 3, evidence: inferred, shape: {kind: tyrian, form: temple, width: 22, depth: 32, height: 8},
+   phases: [["900 BCE", 390, whole], [390, 700, ruin]], built: "estimated",
+   text: "A rock rises from the plain opposite the island. Harbours of the Bronze and Iron Ages are thought to lie near it. The shrine on it is a guess.", wiki: "de:Ruinen_von_Tyros"}
+
+# Sieges
+- {id: assyrian-camp, name: Assyrian camp, at: [33.2465, 35.2170], turn: 330, rank: 2, evidence: inferred, shape: {kind: tentcity, radius: 150, rows: 6, tents: 150},
+   phases: [["725 BCE", "720 BCE", whole]], built: "about 725 to 720 BCE", text: "The army of Shalmaneser V besieged the island for about five years. The place of the camp is a guess.", wiki: "History_of_Tyre,_Lebanon"}
+- {id: babylonian-camp, name: Babylonian camp, at: [33.2655, 35.2135], turn: 290, rank: 2, evidence: inferred, shape: {kind: tentcity, radius: 180, rows: 7, tents: 200},
+   phases: [["586 BCE", "573 BCE", whole]], built: "586 to 573 BCE", text: "Nebuchadnezzar's soldiers stayed for thirteen years. The place of the camp is a guess.", wiki: "Siege_of_Tyre_(586–573_BC)"}
+- {id: macedonian-camp, name: Alexander's camp, at: [33.2688, 35.2115], turn: 290, rank: 2, evidence: inferred, shape: {kind: tentcity, radius: 190, rows: 7, tents: 220},
+   phases: [["332 BCE", "331 BCE", whole]], built: "January to July 332 BCE", text: "Alexander's army besieged the city for seven months while it built the mole. The place of the camp is a guess.", wiki: "Siege_of_Tyre_(332_BC)"}
+- {id: alexander-tower-north, name: Alexander's siege towers, at: [33.27073, 35.19800], turn: 285, rank: 1, evidence: inferred, shape: {kind: tyrian, form: engine, width: 14, depth: 14, height: 46},
+   phases: [["332 BCE", "331 BCE", whole]], built: "332 BCE",
+   text: "Two towers some 50 metres high rolled to the end of the mole to cover the workers. The Tyrians sent a burning ship against them and set both on fire. Alexander had more built.", wiki: "Siege_of_Tyre_(332_BC)"}
+- {id: alexander-tower-south, name: Second siege tower, at: [33.27041, 35.19800], turn: 285, rank: 3, evidence: inferred, shape: {kind: tyrian, form: engine, width: 14, depth: 14, height: 46},
+   phases: [["332 BCE", "331 BCE", whole]], built: "332 BCE", text: "The towers were covered with hides against burning arrows.", wiki: "Siege_of_Tyre_(332_BC)"}
+- {id: fire-ship, name: Fire ship, at: [33.2708, 35.1972], turn: 110, rank: 3, evidence: inferred, shape: {kind: ship, width: 10, depth: 30, height: 7, masts: 2},
+   phases: [["332 BCE", "331 BCE", whole]], built: "332 BCE", text: "The Tyrians filled an old transport for horses with wood, pitch and sulphur and let it run burning against the mole.", wiki: "Siege_of_Tyre_(332_BC)"}
+- {id: fleet-north, name: Ships of Sidon and Cyprus, at: [33.2768, 35.1978], turn: 200, rank: 3, evidence: inferred, shape: {kind: ship, width: 6, depth: 36, height: 5, masts: 1, war: true},
+   phases: [["332 BCE", "331 BCE", whole]], built: "332 BCE", text: "Other Phoenician towns and Cyprus went over to Alexander with some 200 ships and shut Tyre's two harbours.", wiki: "Siege_of_Tyre_(332_BC)"}
+- {id: fleet-south, name: Ships with battering rams, at: [33.2652, 35.1956], turn: 330, rank: 3, evidence: inferred, shape: {kind: ship, width: 8, depth: 36, height: 6, masts: 1, war: true},
+   phases: [["332 BCE", "331 BCE", whole]], built: "332 BCE", text: "Rams on ships broke through the wall in the south of the island, and Alexander's men stormed in.", wiki: "Siege_of_Tyre_(332_BC)"}
+- {id: antigonus-camp, name: Camp of Antigonus, at: [33.2688, 35.2115], turn: 290, rank: 2, evidence: inferred, shape: {kind: tentcity, radius: 150, rows: 6, tents: 150},
+   phases: [["315 BCE", "313 BCE", whole]], built: "315 to 314 BCE", text: "Antigonus besieged the garrison of Ptolemy by land and later by sea. The place of the camp is a guess.", wiki: "Siege_of_Tyre_(314_BC)"}
+
+# The Greek and Roman city
+- {id: agora, name: Market of the free city, at: [33.27325, 35.1932], turn: 100, rank: 3, evidence: inferred, shape: {kind: court, width: 70, depth: 60, height: 7, porch: 6, ground: paving},
+   phases: [["126 BCE", 551, whole], [551, 640, ruin]], built: "estimated", text: "Tyre was free from 126 BCE, and like other Greek cities it must have had a market with halls. Its place and form are guesses.", wiki: "History_of_Tyre,_Lebanon"}
+- {id: mina-street, name: Street of columns, at: [33.26876, 35.19586], turn: 140, rank: 1, evidence: excavated, shape: {kind: colonnades, length: 160, width: 11, height: 7.5, spacing: 4.5},
+   phases: [[100, 551, whole], [551, 1100, ruin], [1946, now, ruin]], built: "Roman, laid with mosaics later",
+   text: "A wide street led from the city to the southern shore between columns of marble. Emir Chehab's teams dug it out from 1946 on.", wiki: "Tyre,_Lebanon"}
+- {id: mina-arena, name: Hall with seats on four sides, osm: r9171886, turn: 50, rank: 1, evidence: excavated, shape: {kind: tyrian, form: arena, width: 36, depth: 45, height: 6},
+   phases: [[330, 551, whole], [551, 1100, ruin], [1960, now, ruin]], built: "late Roman, year not known",
+   text: "Rows of seats run around all four sides of a long field near the street of columns. Its form is drawn from the ruins, and its height is a guess.", wiki: "fr:Tyr"}
+- {id: palaestra, name: Palaestra, at: [33.2694, 35.1947], turn: 50, rank: 2, evidence: excavated, shape: {kind: court, width: 34, depth: 34, height: 7, porch: 5, ground: paving},
+   phases: [[150, 551, whole], [551, 1100, ruin], [1960, now, ruin, {kind: court, width: 34, depth: 34, height: 3.5, porch: 4, ground: paving}]], built: "Roman",
+   text: "A court with columns around it for athletes, beside the baths and the street.", wiki: "fr:Tyr"}
+- {id: roman-baths, name: Roman baths, at: [33.26822, 35.1964], turn: 50, rank: 2, evidence: excavated, shape: {kind: baths, width: 46, depth: 40, height: 12},
+   phases: [[120, 551, whole], [551, 1100, ruin], [1960, now, vaults]], built: "Roman",
+   text: "The baths stood on vaults, on ground that builders had won from the sea by the old southern harbour. Emir Chehab's teams uncovered them.", wiki: "Tyre,_Lebanon"}
+- {id: water-tower, name: End of the aqueduct, at: [33.2706, 35.1964], turn: 280, rank: 4, evidence: inferred, shape: {kind: tower, side: 9, height: 12, stone: true},
+   phases: [[130, 640, whole]], built: "2nd century", text: "At the edge of the city the water of Ras al-Ain was shared out. The tower is estimated.", wiki: "History_of_Tyre,_Lebanon"}
+- {id: bass-arch, name: Arch of al-Bass, at: [33.27052, 35.21051], turn: 92, rank: 1, evidence: standing, shape: {kind: arch, width: 19, depth: 8, height: 21, openings: 3},
+   phases: [[130, 551, whole], [551, 700, ruin], [700, 1960, grass], [1965, now, whole]], built: "2nd century, set up again in the 20th",
+   text: "The gate of the Roman city over the road from the mainland, 21 metres high. It fell in 551, and its stones lay under the sand until they were dug out and put together again.", wiki: Tyre_Necropolis}
+- {id: bass-arch-east, name: Eastern arch, at: [33.2703, 35.2139], turn: 92, rank: 3, evidence: excavated, shape: {kind: arch, width: 14, depth: 5, height: 13, openings: 1},
+   phases: [[50, 551, whole], [551, 700, ruin], [700, 1960, grass], [1965, now, ruin]], built: "Roman, year not known", text: "A smaller arch stood over the road 315 metres farther east.", wiki: Tyre_Necropolis}
+- {id: bass-road, name: Road of al-Bass, at: [33.27040, 35.2122], turn: 2, rank: 2, evidence: excavated, shape: {kind: colonnades, length: 250, width: 12, height: 7, spacing: 4.5},
+   phases: [[150, 551, whole], [551, 700, ruin], [1965, now, ruin]], built: "2nd century, paved again under Byzantium",
+   text: "Travellers to the city walked along this road, through the graves and under the arch.", wiki: Tyre_Necropolis}
+- {id: necropolis-inner, name: Necropolis of al-Bass, at: [33.27038, 35.2115], turn: 2, rank: 1, evidence: excavated, shape: {kind: necropolis, length: 125, gap: 22, height: 4, rows: 2},
+   phases: [[120, 640, whole], [640, 1000, ruin], [1000, 1957, grass], [1960, now, ruin]], built: "2nd to 6th century",
+   text: "More than forty tomb houses and hundreds of coffins line the road. Archaeologists found 825 graves with almost 4,000 people in them.", wiki: Tyre_Necropolis}
+- {id: necropolis-outer, name: Eastern tombs, at: [33.27034, 35.2130], turn: 2, rank: 3, evidence: excavated, shape: {kind: necropolis, length: 125, gap: 22, height: 3.6, rows: 2},
+   phases: [[150, 640, whole], [640, 1000, ruin], [1000, 1957, grass], [1960, now, ruin]], built: "2nd to 6th century",
+   text: "The words on the coffins tell what the dead had worked as. Later people were buried in the same graves again.", wiki: Tyre_Necropolis}
+- {id: hippodrome, name: Hippodrome, at: [33.26835, 35.20985], turn: 356, rank: 1, evidence: excavated, shape: {kind: circus, length: 480, width: 90, height: 11, obelisks: 1},
+   phases: [[130, 640, whole], [640, 900, ruin], [900, 1950, grass], [1965, now, ruin]], built: "2nd century, perhaps begun in the 1st",
+   text: "The track for chariot races was 480 metres long, with seats for some 20,000 people. Sand buried it. Today a part of the seats stands again.", wiki: Tyre_Hippodrome}
+- {id: apollo-shrine, name: Shrine of Apollo, at: [33.2698, 35.2109], turn: 356, rank: 2, evidence: excavated, shape: {kind: palmyrene, form: temple, width: 9, depth: 15, height: 7, columns: 4, standing: 0},
+   phases: [["50 BCE", 640, whole], [640, 1000, ruin], [1965, now, floor]], built: "1st century BCE",
+   text: "Christians made this small shrine theirs. A painting in it from 440 may be the earliest known picture of Mary.", wiki: Tyre_Necropolis}
+- {id: ras-al-ain, name: Springs of Ras al-Ain, at: [33.22834, 35.21646], turn: 0, rank: 1, evidence: standing, shape: {kind: tyrian, form: cistern, width: 20, depth: 20, height: 7.6},
+   phases: [[100, now, whole]], built: "ancient, often mended",
+   text: "Four strong basins hold the springs in until the water stands high enough to run to the city, some six kilometres away. Aqueducts carried it there in Roman times. The water still flows.", wiki: "Deir_Qanoun_Ras_al-Ain"}
+- {id: ras-al-ain-second, name: Second spring, at: [33.22776, 35.21784], turn: 0, rank: 4, evidence: standing, shape: {kind: tyrian, form: cistern, width: 14, depth: 14, height: 4},
+   phases: [[100, now, whole]], built: "ancient, often mended", text: "One of the smaller basins of Ras al-Ain. Water still runs through it.", wiki: "Deir_Qanoun_Ras_al-Ain"}
+- {id: ras-al-ain-third, name: Third spring, at: [33.22766, 35.21756], turn: 0, rank: 4, evidence: standing, shape: {kind: tyrian, form: cistern, width: 12, depth: 12, height: 4},
+   phases: [[100, now, whole]], built: "ancient, often mended", text: "One of the smaller basins of Ras al-Ain.", wiki: "Deir_Qanoun_Ras_al-Ain"}
+
+# Christians and Byzantium
+- {id: paulinus, name: Cathedral of Paulinus, at: [33.2722, 35.1929], turn: 100, rank: 1, evidence: inferred, shape: {kind: church, width: 26, depth: 58, height: 17, atrium: 24},
+   phases: [[315, 551, whole], [551, 640, ruin]], built: "opened in 315, in place of a church that was torn down",
+   text: "Eusebius gave the speech at its opening and wrote it down. Traces of an early church under a bombed block of flats, found after 1995, may be its remains. Others put it on the ruins of the temple of Melqart, as here.", wiki: "Tyre,_Lebanon"}
+- {id: bass-church, name: Church by the arch, at: [33.2710, 35.2112], turn: 280, rank: 3, evidence: excavated, shape: {kind: church, width: 16, depth: 28, height: 10},
+   phases: [[480, 640, whole], [640, 900, ruin], [1965, now, floor]], built: "5th or early 6th century", text: "One of two churches that stood among the graves.", wiki: Tyre_Necropolis}
+- {id: bass-church-second, name: Second church of al-Bass, at: [33.2697, 35.2117], turn: 280, rank: 4, evidence: excavated, shape: {kind: church, width: 14, depth: 24, height: 9},
+   phases: [[500, 640, whole], [640, 900, ruin], [1965, now, floor]], built: "5th or early 6th century", text: "The other of the two churches among the graves.", wiki: Tyre_Necropolis}
+- {id: byzantine-church, name: Byzantine church, at: [33.27037, 35.1952], turn: 280, rank: 3, evidence: inferred, shape: {kind: church, width: 22, depth: 44, height: 14},
+   phases: [[450, 1100, whole], [1100, 1129, ruin]], built: "Byzantine", text: "The crusaders built their cathedral where this church had stood. Its plan and years are estimates.", wiki: "Cathedral_of_the_Holy_Cross,_Tyre"}
+
+# Caliphs and Fatimids
+- {id: arsenal, name: Yards of the caliph's fleet, at: [33.2727, 35.1946], turn: 80, rank: 3, evidence: inferred, shape: {kind: sheds, width: 48, depth: 34, height: 7, count: 8},
+   phases: [[645, 1124, whole]], built: "from the 640s on", text: "Muawiya sent his first fleet against Cyprus from Tyre. The sheds are a guess.", wiki: "History_of_Tyre,_Lebanon"}
+- {id: early-mosque, name: First mosque, at: [33.2722, 35.1929], turn: 338, rank: 3, evidence: inferred, shape: {kind: cairene, width: 28, depth: 30, height: 7, court: [14, 12], plan: arcades, colour: stone},
+   phases: [[660, 975, whole]], built: "estimated", text: "The Muslims of the city must have had a mosque from the first caliphs on. This one is a guess on the ground of the later great mosque.", wiki: "History_of_Tyre,_Lebanon"}
+- {id: fatimid-mosque, name: Great Mosque, at: [33.2722, 35.1929], turn: 338, rank: 1, evidence: inferred,
+   shape: {kind: cairene, width: 46, depth: 54, height: 10, court: [26, 24], plan: arcades, colour: stone, portal: 13, minarets: [{at: [-19, 22], height: 26, style: syrian}]},
+   phases: [[975, 1124, whole]], built: "under the Fatimids", text: "It probably stood on or near the ruins of churches and, at the bottom of all, the temple of Melqart. The crusaders' church of St Mark took its place.", wiki: "History_of_Tyre,_Lebanon"}
+- {id: glass-furnaces, name: Glass furnaces, at: [33.2688, 35.1946], turn: 50, rank: 2, evidence: excavated, shape: {kind: vaults, width: 26, depth: 14, height: 4, count: 4},
+   phases: [[700, 1100, whole], [1100, 1291, ruin]], built: "early centuries of Islam",
+   text: "In the ruins by the southern shore stood furnaces that could melt more than fifty tonnes of glass at a time.", wiki: "History_of_Tyre,_Lebanon"}
+- {id: sugar-mill, name: Sugar mill, at: [33.2480, 35.2190], turn: 0, rank: 3, evidence: inferred, shape: {kind: vaults, width: 24, depth: 16, height: 5, count: 3},
+   phases: [[950, 1291, whole], [1291, 1500, ruin]], built: "estimated", text: "Fields of sugar cane lay around the city, and Venice later had a stake in them. The place of the mill is a guess.", wiki: "History_of_Tyre,_Lebanon"}
+- {id: land-gate, name: Land gate, at: [33.2708, 35.1984], turn: 100, rank: 2, evidence: inferred, shape: {kind: gate, width: 22, depth: 14, height: 14, tower: 9},
+   phases: [[850, 1291, whole], [1291, 1500, ruin]], built: "estimated",
+   text: "The way into the walled city by land. Its place and form are estimates.", wiki: "History_of_Tyre,_Lebanon"}
+
+# Crusaders
+- {id: baldwin-tower, name: Baldwin's siege towers, at: [33.2712, 35.2003], turn: 285, rank: 2, evidence: inferred, shape: {kind: tyrian, form: engine, width: 10, depth: 10, height: 26},
+   phases: [[1111, 1112, whole], [1112, 1116, ruin]], built: "1111 to 1112", text: "Two towers of wood, higher than the city's stone ones. The defenders let a burning tree with pitch and fat fall on them.", wiki: "Siege_of_Tyre_(1111–1112)"}
+- {id: baldwin-tower-second, name: Second tower of 1111, at: [33.2703, 35.2003], turn: 285, rank: 4, evidence: inferred, shape: {kind: tyrian, form: engine, width: 10, depth: 10, height: 26},
+   phases: [[1111, 1112, whole], [1112, 1116, ruin]], built: "1111 to 1112", text: "Eustace Grenier paid for the two towers.", wiki: "Siege_of_Tyre_(1111–1112)"}
+- {id: crusader-camp, name: Camp of the crusaders, at: [33.2700, 35.2046], turn: 285, rank: 2, evidence: inferred, shape: {kind: tentcity, radius: 150, rows: 6, tents: 150},
+   phases: [[1111, 1112, whole], [1124, 1125, whole]], built: "1111 and 1124", text: "The army lay before the walls and cut the city off from the land. The place is estimated.", wiki: Venetian_Crusade}
+- {id: venetian-galley, name: Venetian fleet, at: [33.2752, 35.1990], turn: 180, rank: 3, evidence: inferred, shape: {kind: ship, width: 7, depth: 40, height: 6, masts: 1, war: true},
+   phases: [[1124, 1126, whole]], built: "1124", text: "The doge Domenico Michiel brought the ships that closed the harbour.", wiki: Venetian_Crusade}
+- {id: st-mark, name: Church of St Mark, at: [33.2722, 35.1929], turn: 280, rank: 2, evidence: inferred, shape: {kind: church, width: 24, depth: 50, height: 16, tower: 30},
+   phases: [[1125, 1291, whole], [1291, 1500, ruin]], built: "after 1124", text: "The church in the Venetians' third of the city was built on the ruins of the great mosque. Its form is a guess.", wiki: "Cathedral_of_the_Holy_Cross,_Tyre"}
+- {id: holy-cross, name: Cathedral of the Holy Cross, at: [33.27037, 35.1952], turn: 280, rank: 1, evidence: excavated,
+   shape: {kind: church, width: 24, depth: 66, height: 21, transept: 36},
+   phases: [[1129, 1291, whole], [1291, 1760, ruin], [1760, now, ruin, {kind: court, width: 26, depth: 66, height: 1.6, porch: 0}]], built: "1129",
+   text: "The archbishops of Tyre held office here, among them the historian William, and kings and queens of Jerusalem were crowned. Barbarossa's bones are said to lie here. It was destroyed in 1291.", wiki: "Cathedral_of_the_Holy_Cross,_Tyre"}
+- {id: castle, name: Royal castle, at: [33.2726, 35.1974], turn: 100, rank: 2, evidence: inferred, shape: {kind: keep, width: 34, depth: 34, height: 22, turret: 8},
+   phases: [[1130, 1291, whole], [1291, 1500, ruin]], built: "12th century, estimated", text: "A seat for the lords of Tyre and the king's men. Its place is not known, and the form is a guess.", wiki: Lordship_of_Tyre}
+- {id: venetian-fondaco, name: Venetian court, at: [33.2738, 35.1935], turn: 190, rank: 3, evidence: inferred, shape: {kind: cairene, width: 40, depth: 34, height: 9, court: [24, 18], plan: arcades, colour: stone, portal: 10},
+   phases: [[1125, 1257, whole]], built: "after 1124", text: "Venice had a third of the city. In 1257 the lord of Tyre drove the Venetians out. The place and the building are guesses.", wiki: "History_of_Tyre,_Lebanon"}
+- {id: genoese-court, name: Genoese court, at: [33.2750, 35.1933], turn: 10, rank: 4, evidence: inferred, shape: {kind: cairene, width: 32, depth: 28, height: 9, court: [18, 14], plan: arcades, colour: stone, portal: 10},
+   phases: [[1190, 1291, whole]], built: "estimated", text: "Genoa and Pisa had quarters in the city too. The place and the building are guesses.", wiki: "History_of_Tyre,_Lebanon"}
+- {id: chain-tower, name: Harbour tower, at: [33.2735, 35.1969], turn: 0, rank: 3, evidence: inferred, shape: {kind: tower, side: 10, height: 16, stone: true},
+   phases: [[1000, 1291, whole], [1291, 1700, ruin]], built: "estimated", text: "Towers guarded the narrow entrance of the harbour. This one is a guess.", wiki: "Tyre,_Lebanon"}
+- {id: mubarakeh, name: Al-Mobarakeh Tower, at: [33.2760, 35.19432], turn: 0, rank: 2, evidence: standing, shape: {kind: tower, side: 8, height: 11, stone: true},
+   phases: [[1000, 1291, whole], [1291, 1750, ruin], [1750, now, whole]], built: "on old foundations, used again under Nasif al-Nassar",
+   text: "A square tower by the harbour. Honor Frost, who dived here in the 1960s, thought that it may go back to the time after Alexander.", wiki: "Tyre,_Lebanon"}
+- {id: jazairien, name: Al-Jazairien Tower, at: [33.2718, 35.1976], turn: 10, rank: 3, evidence: excavated, shape: {kind: tower, side: 14, height: 16, stone: true},
+   phases: [[1190, 1291, whole], [1291, 1900, ruin], [2005, now, ruin, {kind: tower, side: 14, height: 2.5, stone: true}]], built: "12th or 13th century",
+   text: "Maps of the 18th and 19th centuries show this tower. Its foot came to light in our time near Jumblatt Square, over an older water channel. Its place is estimated.", wiki: Tyre_ruins}
+- {id: orchard-tower, name: Watchtower, at: [33.2713, 35.1924], turn: 10, rank: 4, evidence: standing, shape: {kind: tower, side: 9, height: 12, stone: true},
+   phases: [[1190, 1291, whole], [1291, now, ruin]], built: "time of the crusaders", text: "A tower of the crusaders is left in an orchard of the city. Its place is estimated.", wiki: Tyre_ruins}
+- {id: saladin-camp, name: Saladin's camp, at: [33.2700, 35.2046], turn: 285, rank: 2, evidence: inferred, shape: {kind: tentcity, radius: 170, rows: 7, tents: 180},
+   phases: [[1187, 1188, whole]], built: "12 November 1187 to 1 January 1188", text: "Saladin's army shot at the walls with seventeen engines. After his ships were beaten it went away. The place is estimated.", wiki: "Siege_of_Tyre_(1187)"}
+- {id: saladin-galley, name: Saladin's galleys, at: [33.2746, 35.2005], turn: 160, rank: 3, evidence: inferred, shape: {kind: ship, width: 6, depth: 38, height: 5, masts: 1, war: true},
+   phases: [[1187, 1188, whole]], built: "1187", text: "Ten galleys closed the harbour. On 30 December 17 Christian galleys took five of them by surprise.", wiki: "Siege_of_Tyre_(1187)"}
+- {id: hippodrome-church, name: Church of the Saviour, at: [33.2670, 35.2099], turn: 280, rank: 4, evidence: excavated, shape: {kind: church, width: 12, depth: 20, height: 9},
+   phases: [[1130, 1291, whole], [1291, 1900, ruin]], built: "time of the crusaders", text: "Jesus is said to have sat on a rock here and eaten. Hundreds of pilgrims left their names on the walls of this church in the old hippodrome.", wiki: Tyre_Necropolis}
+
+# The Ottomans
+- {id: khan-sour, name: Khan Sour, at: [33.2724, 35.1951], turn: 10, rank: 1, evidence: standing, shape: {kind: cairene, width: 46, depth: 42, height: 10, court: [28, 24], plan: arcades, colour: stone, portal: 11},
+   phases: [[1610, 1635, whole], [1635, 1750, ruin], [1750, 1982, whole], [1982, now, ruin]], built: "about 1610, for Fakhr al-Din's brother Yunus", text: "Its ruins lie in the middle of the souk. A palace of the Maan emirs, then the Franciscans', a garrison under Nasif al-Nassar, an inn for traders and a base of French troops. It was partly destroyed in 1982 and is falling down. Its place on the map is estimated.", wiki: "History_of_Tyre,_Lebanon"}
+- {id: old-mosque, name: Old Mosque, osm: w98495071, turn: 338, rank: 2, evidence: standing,
+   shape: {kind: cairene, width: 24, depth: 28, height: 8, colour: stone, domes: [{at: [-5, -4], diameter: 8, top: 14}, {at: [5, -4], diameter: 8, top: 14}], minarets: [{at: [9, 11], height: 24, style: syrian}]},
+   phases: [[1755, now, whole]], built: "middle of the 18th century", text: "The mosque of the Shia community in the old town, probably this one. George Mashakka, a Christian merchant, helped to pay for it.", wiki: "History_of_Tyre,_Lebanon"}
+- {id: sunni-mosque, name: Great Mosque of the Sunnis, osm: w887496305, turn: 338, rank: 3, evidence: standing,
+   shape: {kind: cairene, width: 20, depth: 24, height: 8, colour: stone, domes: [{at: [0, -3], diameter: 9, top: 14}], minarets: [{at: [7, 9], height: 22, style: syrian}]},
+   phases: [[1800, now, whole]], built: "Ottoman, year not known", text: "The mosque of the Sunni community stands by the old markets, probably here.", wiki: Tyre_ruins}
+- {id: serail, name: Serail, at: [33.27335, 35.1971], turn: 10, rank: 2, evidence: standing, shape: {kind: facade, width: 34, depth: 26, height: 10, colour: sand, storey: 5, roof: flat},
+   phases: [[1752, now, whole]], built: "about 1750", text: "Nasif al-Nassar had his headquarters here by the northern port. It was partly destroyed in 1982, and the police use it today. Its place on the map is estimated.", wiki: "History_of_Tyre,_Lebanon"}
+- {id: souk, name: Souk, at: [33.2729, 35.1958], turn: 10, rank: 2, evidence: standing, shape: {kind: vaults, width: 70, depth: 14, height: 5, count: 12},
+   phases: [[1755, now, whole]], built: "about 1750", text: "Nasif's market drew people back to the empty town, and it is a market still. Its place on the map is estimated.", wiki: "History_of_Tyre,_Lebanon"}
+- {id: st-thomas-melkite, name: St Thomas, Melkite cathedral, at: [33.2744, 35.1942], turn: 280, rank: 2, evidence: standing, shape: {kind: church, width: 16, depth: 28, height: 11, facade: true, tower: 18},
+   phases: [[1752, now, whole]], built: "1752, paid for by George Mashakka", text: "A trader who had come to the new town gave the money. A chapel is for Frumentius of Tyre, the first bishop of Ethiopia. Its place on the map is estimated.", wiki: "Tyre,_Lebanon"}
+- {id: khan-rabu, name: Khan Rabu, at: [33.2730, 35.1966], turn: 10, rank: 2, evidence: standing, shape: {kind: cairene, width: 40, depth: 38, height: 9, court: [24, 20], plan: arcades, colour: stone, portal: 10},
+   phases: [[1810, 2000, whole], [2000, now, ruin]], built: "1810", text: "An inn for traders around a wide court with a fountain, soon the centre of the town's trade. A part has fallen in. Its place on the map is estimated.", wiki: "History_of_Tyre,_Lebanon"}
+- {id: mamluk-house, name: Beit el-Medina, at: [33.2733, 35.1945], turn: 10, rank: 3, evidence: standing, shape: {kind: facade, width: 20, depth: 18, height: 9, colour: sand, storey: 4.5, roof: flat},
+   phases: [[1820, now, whole]], built: "early 19th century, estimated", text: "The house of the Mamlouk family, a leading one of the 19th century. Its place on the map is estimated.", wiki: "Tyre,_Lebanon"}
+- {id: orthodox-church, name: St Thomas, Greek Orthodox church, at: [33.2756, 35.1937], turn: 280, rank: 3, evidence: standing, shape: {kind: church, width: 14, depth: 24, height: 10, facade: true},
+   phases: [[1860, now, whole]], built: "1860", text: "The church of the Greek Orthodox of the town is named after the apostle Thomas too. Its place on the map is estimated.", wiki: "History_of_Tyre,_Lebanon"}
+- {id: latin-church, name: Church of the Holy Land, at: [33.2747, 35.1934], turn: 280, rank: 4, evidence: standing, shape: {kind: church, width: 12, depth: 24, height: 10, facade: true},
+   phases: [[1861, now, whole]], built: "about 1860", text: "The Franciscans built it for the Latin Catholics. Its place on the map is estimated.", wiki: "History_of_Tyre,_Lebanon"}
+- {id: sisters-school, name: School of the Sisters of St Joseph, at: [33.2752, 35.1926], turn: 270, rank: 4, evidence: standing, shape: {kind: facade, width: 40, depth: 16, height: 11, colour: sand, storey: 5, roof: {kind: hipped}},
+   phases: [[1882, now, whole]], built: "1882", text: "The Sisters of Saint Joseph of the Apparition founded it on the western shore of the Christian quarter. Its place on the map is estimated.", wiki: "History_of_Tyre,_Lebanon"}
+- {id: our-lady, name: Our Lady of the Seas, osm: w98495070, turn: 280, rank: 2, evidence: standing, shape: {kind: church, width: 16, depth: 30, height: 12, facade: true, tower: 20},
+   phases: [[1906, now, whole]], built: "finished in 1906", text: "The cathedral of the Maronites stands near the harbour.", wiki: "History_of_Tyre,_Lebanon"}
+- {id: sepp-dig, name: Sepp's dig, at: [33.27037, 35.1952], turn: 280, rank: 3, evidence: excavated, shape: {kind: vaults, width: 26, depth: 12, height: 2, count: 3},
+   phases: [[1874, 1876, whole]], built: "1874", text: "Johann Nepomuk Sepp looked here for the bones of emperor Barbarossa and did not find them.", wiki: "Cathedral_of_the_Holy_Cross,_Tyre"}
+- {id: rashidieh-farm, name: Reşid Pasha's farm, at: [33.2373, 35.2158], turn: 270, rank: 3, evidence: inferred, shape: {kind: facade, width: 40, depth: 24, height: 8, colour: sand, storey: 4, roof: {kind: hipped}},
+   phases: [[1856, 1936, whole]], built: "1856", text: "The Ottoman statesman Reşid Pasha owned the land by the springs, and the hill has its name from him. The building is an estimate.", wiki: Rashidieh}
+- {id: lighthouse, name: Lighthouse, at: [33.2746, 35.1924], turn: 0, rank: 2, evidence: standing, shape: {kind: spire, diameter: 5, height: 17, cap: none, stone: white, galleries: 1},
+   phases: [[1900, now, whole]], built: "year not known", text: "It shows ships the western end of the old island. Its place on the map is estimated.", wiki: Tyre_ruins}
+
+# Our time
+- {id: jafariya, name: Jafariya School, at: [33.2712, 35.2017], turn: 0, rank: 2, evidence: standing, shape: {kind: block, width: 60, depth: 20, height: 13, style: plaster},
+   phases: [[1938, 1950, whole, {kind: block, width: 26, depth: 16, height: 8, style: plaster}], [1950, now, whole]], built: "founded in 1938, new building in 1950",
+   text: "Imam Sharaf al-Din gave his house for a school for girls and boys, and Tyrians in Africa helped to pay for the new building. Refugees from Palestine found shelter in it. Its place on the map is estimated.", wiki: "History_of_Tyre,_Lebanon"}
+- {id: bass-camp, name: El Buss camp, at: [33.2728, 35.2096], turn: 0, rank: 2, evidence: standing, shape: {kind: block, width: 26, depth: 12, height: 7, style: plaster},
+   phases: [[1937, now, whole]], built: "1930s for Armenians, for Palestinians from about 1950", text: "The smallest of the three camps, beside the Roman graves. In 2018 some 12,300 people were registered. The house stands for the camp.", wiki: Al-Buss_refugee_camp}
+- {id: rashidieh-camp, name: Rashidieh camp, at: [33.2404, 35.2147], turn: 270, rank: 2, evidence: standing, shape: {kind: block, width: 40, depth: 14, height: 7, style: plaster},
+   phases: [[1936, now, whole]], built: "1936 for Armenians, later for Palestinians",
+   text: "The camp by the beach stands where Ushu may lie. In 2018 some 34,600 people were registered. The house stands for the camp.", wiki: "Tyre,_Lebanon"}
+- {id: burj-camp, name: Burj el-Shemali camp, at: [33.2675, 35.2355], turn: 0, rank: 2, evidence: standing, shape: {kind: block, width: 36, depth: 14, height: 7, style: plaster},
+   phases: [[1956, now, whole]], built: "tents from 1948, houses later", text: "More than 200 civilians are thought to have died in the camp in June 1982, many of them in shelters. In 2018 some 24,900 people were registered. The house stands for the camp.", wiki: Burj_el-Shamali}
+- {id: rest-house, name: Rest House, osm: w897502905, turn: 190, rank: 2, evidence: standing, shape: {kind: block, width: 70, depth: 16, height: 8, style: plaster},
+   phases: [[1970, now, whole]], built: "estimated", text: "More than 1,000 civilians found shelter with the Red Cross in this beach hotel in June 1982. In October 2019 a crowd set it on fire.", wiki: "History_of_Tyre,_Lebanon"}
+- {id: rivoli, name: Rivoli cinema, at: [33.2716, 35.1993], turn: 0, rank: 3, evidence: standing, shape: {kind: block, width: 20, depth: 34, height: 13, style: concrete},
+   phases: [[1959, now, whole]], built: "1959", text: "One of the best cinemas of the country in its day. It closed in 1988, and in 2018 a troupe of actors opened it again as a free national theatre. Its place on the map is estimated.", wiki: "Tyre,_Lebanon"}
+- {id: barracks, name: Barracks, at: [33.2652, 35.2156], turn: 0, rank: 3, evidence: standing, shape: {kind: facade, width: 70, depth: 14, height: 9, colour: sand, storey: 4.5, roof: {kind: hipped}},
+   phases: [[1950, now, whole]], built: "estimated", text: "Fighters of the Popular Front for the Liberation of Palestine attacked these barracks of the Lebanese army in 1975. UN troops had to give up a base in them in 1978. The place is estimated.", wiki: "History_of_Tyre,_Lebanon"}
+- {id: hq-first, name: Headquarters of 1982, at: [33.2683, 35.2178], turn: 0, rank: 1, evidence: inferred, shape: {kind: block, width: 26, depth: 18, height: 26, style: concrete},
+   phases: [[1978, 1982, whole], [1982, 1984, ruin, {kind: antiochene, form: fallen, width: 26, depth: 18, height: 6}]], built: "about 1978, estimated",
+   text: "The seat of Israel's military government fell on 11 November 1982. About 75 Israelis and 14 to 27 prisoners died. Israel spoke of a gas leak for decades. The place is estimated.", wiki: "1982–1983_Tyre_headquarters_bombings"}
+- {id: hq-second, name: Headquarters of 1983, at: [33.2628, 35.2146], turn: 0, rank: 3, evidence: inferred, shape: {kind: block, width: 24, depth: 16, height: 10, style: concrete},
+   phases: [[1978, 1983, whole], [1983, 1985, ruin, {kind: antiochene, form: fallen, width: 24, depth: 16, height: 4}]], built: "estimated",
+   text: "A truck with a bomb drove into the next headquarters on 4 November 1983. It killed 28 Israelis and 32 Lebanese and Palestinian prisoners. The place is estimated.", wiki: "1982–1983_Tyre_headquarters_bombings"}
+- {id: elissa-square, name: Elissa Square, at: [33.2723, 35.2034], turn: 0, rank: 3, evidence: standing, shape: {kind: basin, width: 22, depth: 22, height: 1},
+   phases: [[1995, now, whole]], built: "estimated", text: "The roundabout has its name from the princess who founded Carthage. In October 2019 crowds protested here against corruption, and tents stood in it for months. Its place on the map is estimated.", wiki: "History_of_Tyre,_Lebanon"}
+- {id: struck-block, name: Block destroyed in 2024, at: [33.2717, 35.2006], turn: 10, rank: 2, evidence: inferred, shape: {kind: block, width: 24, depth: 18, height: 25, style: flats},
+   phases: [[1996, 2024, whole], [2024, now, ruin, {kind: antiochene, form: fallen, width: 26, depth: 20, height: 5}]], built: "1990s, estimated",
+   text: "It stands for the seven buildings that Israeli bombs destroyed in the city on 23 October 2024. More than 400 flats were damaged. The place is estimated.", wiki: 2024_Tyre_airstrikes}
+- {id: qana-memorial, name: Memorial of Qana, at: [33.2102, 35.2985], turn: 0, rank: 2, evidence: standing, shape: {kind: court, width: 50, depth: 20, height: 3, porch: 0, ground: marble, open: true},
+   phases: [[1996, now, whole]], built: "1996", text: "Israeli shells hit a post of the United Nations on 18 April 1996, where some 800 people had sought shelter. 106 civilians died. Israel said that it had aimed at Hezbollah nearby. A UN inquiry found a technical error unlikely. Its place on the map is estimated.", wiki: Qana_massacre}
+- {id: qana-grotto, name: Grotto of Qana, at: [33.2125, 35.3030], turn: 0, rank: 3, evidence: standing, shape: {kind: antiochene, form: cave, width: 12, depth: 10, height: 7},
+   phases: [[100, now, whole]], built: "year not known", text: "Some hold that this village is the Cana where Jesus turned water into wine. Others look for it in Galilee. Its place on the map is estimated.", wiki: Qana}

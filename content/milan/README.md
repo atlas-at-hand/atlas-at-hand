@@ -1,0 +1,9 @@
+# Milan
+
+The city of Milan: `uv run atlas derive milan`, after fetching `openstreetmap-nord-ovest-2026`, `milan-dbt-2020`, `tinitaly-1.1`, `istat-census-2011-lombardia` and `ghs-built-h-r2023a`. OpenStreetMap gives today's houses, streets, parks and canals, the city's own survey of 2020 gives the heights of houses inside the commune, TINITALY gives the bare ground at 10 metres, Istat's census of 2011 gives the periods in which the homes of each census section were built, and GHSL gives the mean heights outside the commune.
+
+`content/milan/geography.yaml` has the `growth` of the city from the Roman town of 49 BCE to 1945, the `old` city inside the Spanish walls, the village of the Insubres in `early`, how full the city's lots were in each century (`occupied`), the `waters` with the years in which canals and basins were dug and covered, the walls of the Roman town, of Maximian, of 1156 and 1171 and of the Spanish governors, the bridges over the canals, the main streets and the villages around.
+
+In `derivations/milan/`, `modern.py` gives today's houses their years from the census and the growth outlines and their heights from the city's survey, and lays out the houses before them on the same lots. All of them end in 539 and in 1162, when the city was destroyed, and some in the bombs of 1943. `waters.py` makes the water of each age, `fabric.py` lays out the first village, the villages and the farms, `churches.py` draws the lesser churches of OpenStreetMap, and `trees.py` plants the parks, the avenues and the rows along the ditches of the plain.
+
+The shapes made for Milan are in `web/src/city/milan.ts`: the cathedral as it rose, the castle, the Galleria, the Velasca and Pirelli towers, San Siro by its rings, the planted towers, San Lorenzo, the churches of Lombard brick, the hall of the commune, the toll houses and the columns of San Lorenzo. The house styles `cotto` (bare brick of the Middle Ages) and `milanese` (plaster in ochre) are new too.
