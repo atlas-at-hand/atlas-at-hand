@@ -1,0 +1,26 @@
+// Names readers may look for that differ from the ones shown, for Miami and its landmarks (search.ts).
+
+export default {
+  Miami: 'Miami Beach Magic City Fort Dallas Tequesta Coral Gables Little Havana Overtown Coconut Grove South Beach Hialeah Brickell Miami-Dade',
+  'Miami Circle': 'Brickell Point Tequesta circle', 'Mission of Tequesta': 'Jesuit mission 1567 Villareal', 'Cape Florida Light': 'Cape Florida Lighthouse Key Biscayne Bill Baggs',
+  'Fort Dallas': 'Seminole Wars barracks slave quarters', "Julia Tuttle's house": 'Mother of Miami', "Brickell's trading post": 'William Brickell Mary Brickell',
+  'Royal Palm Hotel': 'Flagler hotel', 'Florida East Coast Railway station': 'FEC Flagler railroad depot', MiamiCentral: 'Brightline station Virgin MiamiCentral',
+  'Gesu Church': 'Gesù Holy Name', 'Old Post Office': 'First Federal Savings AmeriFirst', "Burdine's": 'Burdines Macy\'s',
+  'Freedom Tower': 'Miami News Tower Torre de la Libertad Cuban Refugee Center Ellis Island of the South', 'Miami-Dade County Courthouse': 'Dade County Courthouse City Hall',
+  'Olympia Theater': 'Gusman Center', 'Security Building': 'Capital Lofts', 'Meyer-Kiser Building': 'Dade Commonwealth Building',
+  'Bayfront Park': 'Bandshell Cermak Zangara Noguchi', 'Sears Tower': 'Sears Roebuck', 'Shrine Building': 'Boulevard Shops', 'Lyric Theater': 'Black Archives Little Broadway',
+  'Hampton House': 'Hampton House Motel Booker Terrace', 'Liberty Square': 'Pork & Beans Liberty City projects', 'The Barnacle': 'Barnacle Historic State Park Ralph Munroe',
+  Vizcaya: 'Villa Vizcaya James Deering museum gardens', 'Miami City Hall': 'Pan American Seaplane Base Dinner Key Pan Am', 'Dinner Key Auditorium': 'Coconut Grove Convention Center',
+  'Miami Marine Stadium': 'Ralph Middleton Munroe Marine Stadium Virginia Key', 'Miami Seaquarium': 'Lolita Tokitae Flipper',
+  'Biltmore Hotel': 'Miami Biltmore', 'Douglas Entrance': 'La Puerta del Sol', 'Coral Gables Museum': 'Coral Gables Police and Fire Station', 'University of Miami': 'UM Hurricanes Richter Library',
+  'Tower Theater': 'Calle Ocho cinema', 'Bay of Pigs Monument': 'Brigade 2506 Cuban Memorial Boulevard', 'Orange Bowl': 'Burdine Stadium Miami Dolphins', 'loanDepot park': 'Marlins Park Miami Marlins',
+  'Jackson Memorial Hospital': 'JMH City Hospital', 'The Alamo': 'Miami City Hospital Building No. 1', 'Hialeah Park': 'Hialeah Race Track flamingos',
+  'Miami International Airport': 'MIA Pan American Field 36th Street Airport', 'Nu Stadium': 'Miami Freedom Park Inter Miami Messi', 'Miami Jai-Alai Fronton': 'Casino Miami',
+  'Bacardi Building': 'YoungArts Bacardi Imports Tower', 'Biscayne House of Refuge': 'life-saving station', 'Flagler Monument': 'Flagler Memorial Island Monument Island',
+  'Casa Casuarina': 'Versace Mansion Villa Casuarina', 'Raleigh Hotel': 'Rosewood The Raleigh', 'Delano Hotel': 'Delano South Beach', 'Saxony Hotel': 'Faena Hotel', Wolfsonian: 'Wolfsonian-FIU',
+  Fontainebleau: 'Fontainebleau Miami Beach La Ronde', 'Miami Beach Convention Center': 'Republican National Convention 1968 1972', 'Fillmore Miami Beach': 'Jackie Gleason Theater',
+  'Champlain Towers South': 'Surfside condominium collapse', 'Southeast Financial Center': 'First Union Financial Center Wachovia', 'Miami Tower': 'CenTrust Tower Bank of America Tower',
+  'Citigroup Center': 'Miami Center Edward Ball Building', 'Kaseya Center': 'American Airlines Arena FTX Arena Miami Heat', 'Arsht Center': 'Carnival Center Ziff Ballet Opera House Knight Concert Hall',
+  'Pérez Art Museum': 'PAMM Miami Art Museum', 'Frost Museum of Science': 'Miami Science Museum', 'Brickell Arch': 'Espirito Santo Plaza', 'Four Seasons Tower': 'Four Seasons Hotel Miami',
+  'One Thousand Museum': 'Scorpion Tower Zaha Hadid', 'Jungle Island': 'Parrot Jungle', 'Port of Miami': 'PortMiami Dodge Island',
+} satisfies Record<string, string>;

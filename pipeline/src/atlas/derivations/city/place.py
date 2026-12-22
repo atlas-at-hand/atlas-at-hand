@@ -496,6 +496,11 @@ MYCENAE = City("mycenae", 37.6500, 22.7600, first=-5999, fine=(300.0, 7200.0))
 # lies east of 25.0 E, where the stored tile of heights begins. The story begins with the farmers of about 7000 BCE.
 KNOSSOS = City("knossos", 35.3100, 25.1550, first=-6999)
 
+# At the mouth of the Miami River, so that the whole bay with Miami Beach and Key Biscayne to Cape Florida, Coral Gables, Hialeah's
+# race track and the airport lie on its ground, and downtown, Overtown, Brickell and the islands of the causeways on the finer
+# ground in the middle. Its story begins with the village of the Tequesta. No ground is higher than about 7 m.
+MIAMI = City("miami", 25.7750, -80.1950, first=-499)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

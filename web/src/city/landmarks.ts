@@ -51,6 +51,7 @@ import { pharos, tilted } from './alexandria';
 import { kofun } from './nara';
 import { cheomseong, mound, seoktap } from './gyeongju';
 import { ballcourt, baroque, TEZONTLE, teocalli } from './mexico';
+import { deco } from './miami';
 import { ta, tai } from './xian';
 import { umayyad } from './damascus';
 import { campanario, mezquita, noria } from './cordoba';
@@ -432,6 +433,7 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'theatral': return theatral(out, shape, look);
     case 'horns': return horns(out, shape);
     case 'lobed': return lobed(out, shape);
+    case 'deco': return deco(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
@@ -1089,7 +1091,10 @@ function outline(out: Solids, shape: Of<'outline'>, look: Look, { at, outline: r
   if (shape.vaults && look !== 'ruin') for (const [outer] of rings) if (outer) domesOver(out, outer, height, shape.vaults);
   for (const { at: [x, y], height: tall, galleries } of look === 'ruin' ? [] : shape.minarets ?? []) minaret(out, x, y, tall, galleries ?? 1);
   for (const { at: [x, y], ...dome } of look === 'ruin' ? [] : shape.domes ?? []) domed(out, x, y, height, dome);
-  for (const { at: [x, y], side, height: high } of look === 'ruin' ? [] : shape.towers ?? []) bellTower(out, x, y, side, high, shape.wall === 'brick' ? S.brick : S.travertine, shape.roof === 'lead' ? S.slate : S.tiles);
+  for (const { at: [x, y], side, height: high, flat } of look === 'ruin' ? [] : shape.towers ?? []) {
+    if (flat) out.box(x, y, side, side, -3, high, face, S.concrete);
+    else bellTower(out, x, y, side, high, shape.wall === 'brick' ? S.brick : S.travertine, shape.roof === 'lead' ? S.slate : S.tiles);
+  }
 }
 
 /** A wall around the city, a bridge or an aqueduct: a strip with a height and a width along a line. */

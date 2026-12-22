@@ -93,7 +93,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "gu", "zedi",
          "assyrian", "hadba", "mawsili",
          "beehive", "liongate", "shaftgraves", "palatial", "postern", "rundbau",
-         "minoan", "kouloura", "theatral", "horns", "lobed"}
+         "minoan", "kouloura", "theatral", "horns", "lobed",
+         "deco"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
