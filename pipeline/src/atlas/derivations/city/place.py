@@ -480,6 +480,11 @@ NINEVEH = City("nineveh", 36.3550, 43.1500, first=-5999, low=100.0, base=230.0)
 # Climiti hills in the north-west to some 400 m. Its story begins with the villages of the first farmers.
 SYRACUSE = City("syracuse", 37.0790, 15.2660, first=-5499)
 
+# Between the mound of the Apadana and the Shaur, so that the four mounds of Susa, the palace of Artaxerxes II, the tomb of Daniel and most of
+# today's Shush lie on the finer ground in the middle, and the Karkheh in the west and the plain towards the Dez on the rest. Its story begins
+# with the founding of the town about 4200 BCE. The plain lies some 70 to 90 m up, and the Acropolis stands about 35 m over it.
+SUSA = City("susa", 32.1890, 48.2500, first=-4199, base=75.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

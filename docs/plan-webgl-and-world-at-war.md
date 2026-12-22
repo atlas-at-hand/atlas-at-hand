@@ -1328,6 +1328,17 @@ Syracuse in Sicily, from the farmers of Stentinello around 5500 BCE to today in 
 - **Speed** on this MacBook while the map turns over the town, in a large sharp window, with other work running beside it: 40 frames a second in 241 BCE (24 ms and 1.8 million triangles) and 38 today (24 ms, 1.3 million). It has not been measured on a real phone.
 - **Size:** 6 MB on disk for all dates. Deriving takes 90 to 180 seconds.
 
+## The city of Susa (2026-12-22)
+
+From the first town of about 4200 BCE to today's Shush in 32 stages: the high terrace and the painted beakers, counting with clay, the Proto-Elamite script, Akkad, Puzur-Inshushinak, the great city of the Sukkalmah, Untash-Napirisha, the spoils of Shutruk-Nahhunte, the sack by Ashurbanipal, the palace of Darius, the palace on the Shaur, Alexander's weddings, Seleucia on the Eulaios, the Parthians, Shapur II, the Arab conquest, the new town on the eastern mound, silk and sugar, the coffin on the bridge, the 13th century, Loftus, the Dieulafoys, de Morgan, Ghirshman, the statue of Darius, the war of 1980 to 1988 and UNESCO's list.
+
+- **What is known:** 111 landmarks. The ruins of the Persian palaces, the castle and the tomb stand where OpenStreetMap has them, and the temples and digs follow free plans set on the ground by those ruins. No new shapes: the columned halls are Persepolis's, the temples Babylon's.
+- **What is estimated:** every ordinary house, nearly every street, how full each mound was in each century, the temple tower that was never found, the walls of the Elamites and of the Arab town, all gardens, and the places of the gymnasium, the stadium, the church and the synagogue. Today's houses are laid out by rule between today's streets, because no open map has their outlines.
+- **Debated, and said so in the texts:** whether Uruk conquered or settled the town, the hall with six columns, what Shapur II did in 339, the year of the Arab conquest, and what the French monopoly cost. The tomb of Daniel and the Book of Esther are told of as tradition and Scripture.
+- **Known flaws:** the ground is today's in every age, with the pits of the excavators filled, so the first town stands 10 metres and more too high. The rivers are today's at all dates.
+- **Speed** SPEED
+- **Size:** SIZE
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).
