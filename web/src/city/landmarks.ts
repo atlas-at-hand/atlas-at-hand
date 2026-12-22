@@ -54,6 +54,7 @@ import { barn, kata, klockstapel, longhouse } from './umea';
 import { degah, shikhara, stupa } from './kathmandu';
 import { sahel } from './timbuktu';
 import { estelas, peten, platform, twins, vaulted } from './tikal';
+import { assyrian, hadba, mawsili } from './nineveh';
 import { hittite } from './hattusa';
 import { harappan, khuhi, thul } from './mohenjo';
 import { octagon, portico, sheds, shrine } from './portico';
@@ -347,6 +348,9 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'twins': return twins(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'estelas': return estelas(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'platform': return platform(out, shape, look);
+    case 'assyrian': return assyrian(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'hadba': return hadba(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'mawsili': return mawsili(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

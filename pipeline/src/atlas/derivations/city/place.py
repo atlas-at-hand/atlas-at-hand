@@ -407,6 +407,11 @@ VARANASI = City("varanasi", 25.3150, 83.0100, first=-999, base=80.0)
 # rest. Its story begins with the first farmers about 1000 BCE. The ridges lie 200 to 260 m up, with the swamps some 50 m below them.
 TIKAL = City("tikal", 17.2220, -89.6230, first=-999, low=100.0, base=240.0)
 
+# Between Kuyunjik and the old city of Mosul, on the flats of the Tigris, so that the whole wall of Nineveh and most of the old city lie on the
+# finer ground in the middle, and Tell Arpachiyah 6 km to the east, the university, the airport and all of today's Mosul on the rest. Its
+# story begins with the first village on Kuyunjik about 6000 BCE. The river runs about 215 m up, and the hills around rise to some 400 m.
+NINEVEH = City("nineveh", 36.3550, 43.1500, first=-5999, low=100.0, base=230.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

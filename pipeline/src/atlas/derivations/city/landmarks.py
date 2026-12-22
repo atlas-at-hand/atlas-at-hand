@@ -78,7 +78,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "harappan", "khuhi", "thul",
          "talud", "compound", "balloons",
          "ghat", "mahal", "nagara", "dhamek", "chaukhandi", "lat", "trussed",
-         "peten", "vaulted", "twins", "estelas", "platform"}
+         "peten", "vaulted", "twins", "estelas", "platform",
+         "assyrian", "hadba", "mawsili"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -95,7 +96,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "nabtemple", "colonnades",
          "harappan", "thul",
          "talud", "compound",
-         "peten", "vaulted", "twins", "estelas", "platform"}
+         "peten", "vaulted", "twins", "estelas", "platform",
+         "assyrian", "hadba", "mawsili"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -119,7 +121,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "nabtemple": 5, "colonnades": 2,
           "harappan": 1, "thul": 3,
           "talud": 3, "compound": 2,
-          "peten": 5, "vaulted": 4, "twins": 4, "estelas": 1, "platform": 1}
+          "peten": 5, "vaulted": 4, "twins": 4, "estelas": 1, "platform": 1,
+          "assyrian": 3, "hadba": 2, "mawsili": 2}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # How far the foot of the stair of a platform of Teotihuacan stands out before it (web/src/city/teotihuacan.ts).

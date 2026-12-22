@@ -1022,3 +1022,16 @@ Commission, Joint Research Centre, CC BY 4.0), changed. The levels of the sea
 before today are fitted to the shore displacement model of the Geological Survey
 of Sweden (SGU, CC0) and to the land uplift that SMHI gives for Holmsund. The
 texts, landmarks and outlines in `content/umea/` are the atlas's own.
+
+The houses, streets, waters, walls and trees of Nineveh and Mosul (`nineveh/` in
+a release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap and Microsoft. Both are under
+the Open Database License, and so are these. The gates of Nineveh, its royal
+road and the old bed of the Tigris follow plans on Wikimedia Commons by Fredarch
+and Zunkir (both CC BY-SA 3.0), changed, and the wall of Mosul was compared with
+Carsten Niebuhr's plan of 1766 (public domain). The walls of Nineveh and the
+heights of the ground come from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms, changed, and the years and heights of houses
+built after 1975 from GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission,
+Joint Research Centre, CC BY 4.0), changed. The texts, landmarks and outlines in
+`content/nineveh/` are the atlas's own, under CC BY-SA 4.0.

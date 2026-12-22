@@ -1167,6 +1167,18 @@ The Maya city in the forest of Petén, from the first farmers about 1000 BC to t
 - **Speed** on an M1 MacBook with 8 GB while the map turns over the ruins, in a large sharp window: 39 frames a second today (24 ms and 8.6 million triangles) and 29 in 820 (34 ms, 9.9 million). It has not been measured on a real phone.
 - **Size:** 6 MB on disk for all dates. Deriving takes about a minute.
 
+## The cities of Nineveh and Mosul (2026-12-22)
+
+From a village of the Hassuna culture in 6000 BCE to today in 33 stages: the traders of Uruk, Ninevite 5, Akkad and the goddess Ishtar, Shamshi-Adad, the statue that went to Egypt, the Middle Assyrian palaces, Ashurnasirpal II, Sennacherib's capital, Esarhaddon, Ashurbanipal, the fall of 612 BCE, Xenophon, the Parthian town, the monasteries and Khosrow II's fort, the battle of 627, the founding of Mosul, Marwan II, the Hamdanids, the Uqaylids, Nur ad-Din, Badr al-Din Lu'lu', the Mongols, Timur, Nader Shah's siege, Layard and Rassam, the British, the railway, the university, the war after 2003, the Islamic State, the battle of 2017 and the rebuilding.
+
+- **What is known:** NLAND landmarks. The walls of Nineveh follow their mounds on the Copernicus model, the gates a free plan set on the ground by them, and the palaces OpenStreetMap. Mosul's wall follows the ring of streets that took its place. Three new shapes draw Assyrian palaces and gates on dressed stone with winged bulls (`assyrian`), the leaning minaret (`hadba`) and the tombs under tall roofs of many sides (`mawsili`). Today's houses are Overture's outlines, but on the mounds only those that OpenStreetMap has too.
+- **What is estimated:** every ordinary house from before our time, the streets of Nineveh except its royal road, the canal and moat, the gates that nobody dug, the older walls of Mosul, the places of some 20 mosques whose articles name only a quarter, the years of most buildings of the 20th century, and which houses of the old town fell in 2017 and were built again.
+- **The river that moved:** the Tigris ran beside the western wall of Nineveh and runs up to 1.5 kilometres farther west today. When it moved is not known, so 300 is an estimate.
+- **Debated, and said so in the texts:** how many people lived in Nineveh (75,000 to 150,000), whether the Hanging Gardens stood here, who blew up the Great Mosque, and how many civilians died in the battle for Mosul (2,521 to 40,000, with who says what). Jonah is told of as Scripture.
+- **Known flaws:** the ground is today's in every age, so the mound of Kuyunjik is as high for the first village as for Sennacherib. The city walls stand on the mounds that fell from them and are drawn lower than they were.
+- **Speed** SPEED
+- **Size:** SIZE
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).
