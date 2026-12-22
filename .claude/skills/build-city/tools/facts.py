@@ -32,7 +32,7 @@ def ask(**query) -> dict:
 
 def titles(city: str) -> None:
     folder = REPO / "content" / city
-    cited = {landmark["wiki"] for landmark in yaml.safe_load((folder / "landmarks.yaml").read_text())}
+    cited = {title for landmark in yaml.safe_load((folder / "landmarks.yaml").read_text()) for title in (landmark["wiki"], *landmark.get("also", []))}
     for file in folder.glob("*.yaml"):
         cited |= {urllib.parse.unquote(link).replace("_", " ") for link in re.findall(r'en\.wikipedia\.org/wiki/([^"\s\]]+)', file.read_text())}
     cited = sorted(cited)
