@@ -151,6 +151,11 @@ export const CITIES = [
     home: { lat: 21.9925, lon: 96.095, height: 3_000, tilt: 57, heading: 20 },
   },
   {
+    // From the north over the Ishtar Gate, along the Processional Way to the temple tower and Esagila, with the river on the right.
+    id: 'babylon', lat: 32.54, lon: 44.424, reach: 13_000,
+    home: { lat: 32.5405, lon: 44.4218, height: 1_900, tilt: 58, heading: 165 },
+  },
+  {
     // From over the south-west, with the citadel mound and its stupa in front and the lower town behind.
     id: 'mohenjo_daro', lat: 27.329, lon: 68.138, reach: 13_000,
     home: { lat: 27.3255, lon: 68.1345, height: 900, tilt: 57, heading: 50 },
@@ -338,6 +343,11 @@ export const CITIES = [
     home: { lat: 40.0255, lon: 34.6085, height: 2_600, tilt: 58, heading: 145 },
   },
   {
+    // From over the lower city in the south, up to the citadel, with the plain that was a bay behind it and the straits beyond.
+    id: 'troy', lat: 39.9575, lon: 26.2389, reach: 13_000,
+    home: { lat: 39.9566, lon: 26.2391, height: 900, tilt: 60, heading: -20 },
+  },
+  {
     // From the south along the Imperial Way, with Xiangguo Si in front, the Dragon Pavilion behind and the Iron Pagoda to the right.
     id: 'kaifeng', lat: 34.8, lon: 114.35, reach: 13_000,
     home: { lat: 34.7745, lon: 114.3440, height: 3_600, tilt: 58, heading: 5 },
@@ -395,6 +405,15 @@ export const CITIES = [
   {
     id: 'herat', lat: 34.335, lon: 62.2, reach: 13_000,
     home: { lat: 34.3465, lon: 62.1885, height: 1_900, tilt: 61, heading: 345 },
+  },
+  {
+    id: 'persepolis', lat: 29.94, lon: 52.8645, reach: 13_000,
+    home: { lat: 29.935, lon: 52.8902, height: 900, tilt: 60, heading: 70 },
+  },
+  {
+    // From over the harbour's mouth to the south-west, with the old city in front, La Cabaña on the left and the Capitolio behind.
+    id: 'havana', lat: 23.128, lon: -82.365, reach: 13_000,
+    home: { lat: 23.1395, lon: -82.3530, height: 2_100, tilt: 60, heading: 225 },
   },
 ] as const satisfies readonly CityPlace[];
 

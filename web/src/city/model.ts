@@ -4,6 +4,9 @@
 /** How a landmark looked: whole, or as what time left of it. The pipeline's checks know the same words. */
 export type Look = 'whole' | 'ruin' | 'early' | 'grass' | 'garden' | 'castle' | 'floor' | 'vaults';
 
+/** A side of a building, as its front faces its `turn`. */
+export type Side = 'front' | 'right' | 'back' | 'left';
+
 /** In metres to the right of the building's middle and in front of it. */
 export interface Minaret {
   at: [x: number, y: number];
@@ -365,10 +368,10 @@ export type Shape =
    * A fort of bastions (petersburg.ts): ramparts `height` high and `rampart` wide along its `trace`, around its yards (`core`),
    * in metres east and north of its place. In `landmarks.yaml` a `trace` and the `at` of a face are latitudes and longitudes.
    * Their faces are of earth grown over with grass until the `stone` year of the nearest of its `faces`, then of brick, and of
-   * granite from its `granite` year where they look within 80 degrees of `toward`.
+   * granite from its `granite` year where they look within 80 degrees of `toward`. A `facing` replaces the granite, on every side.
    */
   | {
-      kind: 'bastions'; height: number; rampart: number; gorge?: number; parapet?: number;
+      kind: 'bastions'; height: number; rampart: number; gorge?: number; parapet?: number; facing?: 'limestone';
       trace: [x: number, y: number][]; core: [x: number, y: number][][];
       faces: { at: [x: number, y: number]; stone?: number; granite?: number; toward?: number; name?: string }[];
     }
@@ -471,9 +474,9 @@ export type Shape =
   /**
    * Hattusa (hattusa.ts). A building of mud brick on a footing of stone `socle` high, under a flat roof of earth: rooms around a
    * `court`, a `cella` at the back that stands higher (width, depth and height), rows of storerooms across its depth (`rows`),
-   * or a `gate` of two towers with the way between them.
+   * or a `gate` of two towers with the way between them. `fallen` walls are pale heaps as a ruin, not burned red.
    */
-  | { kind: 'hittite'; width: number; depth: number; height: number; court?: [width: number, depth: number]; cella?: [width: number, depth: number, height: number]; rows?: number; gate?: boolean; socle?: number }
+  | { kind: 'hittite'; width: number; depth: number; height: number; court?: [width: number, depth: number]; cella?: [width: number, depth: number, height: number]; rows?: number; gate?: boolean; socle?: number; fallen?: boolean }
   /** The Temple: a porch `width` wide and `height` high, and the house behind it `body` wide and high. */
   | { kind: 'hekhal'; width: number; depth: number; height: number; body: [width: number, height: number] }
   /** Venice (venice.ts). A bell tower: a square shaft, an open belfry up to `height`, a cube `attic` high, and a spire up to `top`. */
@@ -635,6 +638,50 @@ export type Shape =
   | { kind: 'meru'; diameter: number; height: number }
   | { kind: 'pahto'; side: number; height: number }
   | { kind: 'chinthe'; height: number; gap: number }
+  /**
+   * Babylon (babylon.ts). Walls of brick with buttresses around `courts` (the middle, to the right and ahead of the building's, then the size),
+   * with the gate `door` metres to the right of the front's middle and a glazed front on halls behind courts at least `throne` wide.
+   */
+  | {
+      kind: 'babylonian'; width: number; depth: number; height: number; baked?: boolean; courts?: [x: number, y: number, width: number, depth: number][]; door?: number; throne?: number;
+      /** A temple tower: the side and the top of each step, from below up, and the width, reach and top of the stair before it. */
+      tiers?: [side: number, top: number][]; stair?: [width: number, out: number, top: number];
+      gate?: boolean; glazed?: 'lions' | 'beasts'; /** Steps of a garden. */ terraces?: number; /** Rebuilt without roofs. */ roofless?: boolean; /** Without battlements, towers and blue brick. */ plain?: boolean;
+    }
+  /**
+   * Persepolis (persepolis.ts). A columned hall under a flat roof, `width` by `depth` over walls `wall` thick, `height` above its `plinth`, with
+   * `columns` in rows across and along, `column` high. `porches` with `rows` of `count` columns stand on its sides, `deep` out of the wall and `wide`
+   * along it, between corner towers `towers` metres higher than the roof, and closed `rooms` on others. `stairs` climb the plinth on these sides and
+   * `bulls` guard these. Each side has so many `doors`, with `frames` of stone that outlive the walls. `standing` columns are left as a ruin.
+   */
+  | {
+      kind: 'apadana'; width: number; depth: number; height: number; wall: number; columns: [across: number, along: number]; column: number;
+      porches?: { side: Side; rows: number; count: number; deep: number; wide?: number }[]; rooms?: { side: Side; deep: number; height: number }[];
+      towers?: number; plinth?: number; stairs?: Side[]; bulls?: Side[]; doors?: number; frames?: boolean; standing?: number;
+    }
+  /**
+   * The terrace: walls along `trace` down to `drop` metres below its top, with `steps` of other heights on it, and a double `stair` up its wall that
+   * faces `turn`, `width` wide in each flight, that climbs `height` metres to `top`. All places are in metres east and north of its own; `landmarks.yaml` gives latitudes and longitudes.
+   */
+  | {
+      kind: 'takht'; trace: [x: number, y: number][]; drop: number; steps?: { trace: [x: number, y: number][]; height: number }[];
+      stair?: { at: [x: number, y: number]; turn: number; width: number; height: number; top?: number };
+    }
+  /** A cliff whose face runs along `path`, looking to the right of one who walks it, and goes back `deep` into the hill. The path is in metres as the terrace's trace. */
+  | { kind: 'crag'; path: [x: number, y: number][]; height: number; deep: number }
+  /** A royal tomb, a cross cut into the rock, its foot `lift` above the ground. `cut` is the rock around it, where no crag stands. */
+  | { kind: 'cruciform'; width: number; height: number; lift?: number; cut?: [width: number, depth: number, height: number] }
+  /** A relief of the Sasanians with `riders` or standing `people`. `rock` is the depth and the height of its own rock, where no crag stands. */
+  | { kind: 'relief'; width: number; height: number; lift?: number; riders?: number; people?: number; rock?: [depth: number, height: number] }
+  /** The Cube of Zoroaster, with a stair that comes out `stair` metres. As a ruin the top of the stair is broken. */
+  | { kind: 'kaba'; side: number; height: number; stair?: number }
+  /** The tents of 1971 in `rows` around a fountain, and the `great` ones for the welcome and the feast, `ahead` of it. As a ruin their frames. */
+  | { kind: 'tentcity'; radius: number; rows: number; tents: number; great?: { honour: number; hall: [width: number, depth: number]; ahead: number } }
+  /** Troy (troy.ts). A long hall with an open `porch` as deep as given, a paved ramp that rises to its back, an excavator's trench between its heaps, and the wooden horse. */
+  | { kind: 'megaron'; width: number; depth: number; height: number; porch: number }
+  | { kind: 'ramp'; width: number; depth: number; height: number }
+  | { kind: 'trench'; width: number; depth: number; height: number }
+  | { kind: 'horse'; width: number; depth: number; height: number }
   /**
    * Mohenjo-daro (mohenjo.ts). A building of baked brick on a platform `plinth` high: rooms around a `court`, with an `upper`
    * floor over that share of its depth at the back; a tank `pool` (width, depth, how deep) in the court; or rows of `piers`
