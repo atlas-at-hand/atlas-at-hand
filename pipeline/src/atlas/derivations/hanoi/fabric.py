@@ -61,7 +61,9 @@ def _ranks(seed: int) -> Callable[[Quarter, list[shapely.Polygon], np.random.Gen
     return ranks
 
 
-def towns(geography: dict, features: list[Feature], closed: BaseGeometry, seed: int = 1010, turns: tuple[int, ...] = TURNS, tube_turns: tuple[int, ...] = TUBE_TURNS) -> list[Building]:
+def towns(geography: dict, features: list[Feature], closed: BaseGeometry, seed: int = 1010, turns: tuple[int, ...] = TURNS, tube_turns: tuple[int, ...] = TUBE_TURNS,
+          made: Callable[..., Building] | None = None) -> list[Building]:
+    """The houses of the towns. `made` builds one from its style, lot and years where a city has houses of its own, else `house` does."""
     rng = np.random.default_rng(seed)
     entries = [_drawn(entry) for entry in geography["towns"]]
     styles = {entry["name"]: entry["style"] for entry in entries}
@@ -74,7 +76,7 @@ def towns(geography: dict, features: list[Feature], closed: BaseGeometry, seed: 
             if end >= q.years[-1] and q.shares[-1] > 0:
                 # What stands at the end of the levels stays until a building of today takes its place.
                 end = place.NOW
-            return house(style, shape, start, end, rng)
+            return (made or house)(style, shape, start, end, rng)
 
         if style == "tube":
             out += _tubes(quarter, lanes(features, quarter.area), closed, rng, seed + i, tube_turns)

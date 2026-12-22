@@ -69,7 +69,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "halletoren", "stadspoort", "raadhuis", "kerk", "kraan", "staakmolen",
          "ark", "darvoza", "samanid", "kalon", "chorminor", "toqi",
          "arg", "manar",
-         "bowstring", "urns"}
+         "bowstring", "urns",
+         "pyatthat", "turrets", "stelae", "teak", "kaunghmu", "meru", "pahto", "chinthe"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -78,7 +79,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "ubosot", "prasat", "mezquita",
          "khmer",
          "sahel",
-         "hittite"}
+         "hittite",
+         "pyatthat", "stelae", "kaunghmu", "meru", "pahto"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -94,7 +96,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "khmer": 6,
           "degah": 3, "stupa": 4, "shikhara": 3,
           "sahel": 4,
-          "hittite": 3}
+          "hittite": 3,
+          "pyatthat": 3, "stelae": 3, "kaunghmu": 8, "meru": 5}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # Banks of seats on a slope, with a level floor in front.
@@ -226,6 +229,17 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         side = shape["tower"]["side"] * 1.12
         wide = max(shape["width"], shape.get("transept", 0) * 0.8)
         return shapely.union_all([place.rectangle(x, y, wide, shape["depth"], turn), place.rectangle(*spot, side, side, turn)])
+    if kind == "turrets":
+        # They stand on a wall, which takes the land.
+        return shapely.Point(x, y).buffer(2)
+    if kind == "teak":
+        return shapely.LineString([(x + px, y + py) for px, py in shape["path"]]).buffer(shape["width"], cap_style="flat")
+    if kind in ("kaunghmu", "meru"):
+        return shapely.Point(x, y).buffer(shape["diameter"] / 2)
+    if kind == "pahto":
+        return place.rectangle(x, y, shape["side"] * 1.42, shape["side"] * 1.42, turn)
+    if kind == "chinthe":
+        return place.rectangle(x, y, shape["gap"] + shape["height"] * 0.6, shape["height"] * 0.9, turn)
     if kind == "urns":
         return place.rectangle(x, y, shape["count"] * shape["spacing"], 8, turn)
     if kind == "gate":
@@ -359,7 +373,7 @@ def top(shape: dict) -> float:
     # Minarets and towers given by their height only, as in Delhi.
     highs += [shape[key] for key in ("minarets", "towers", "corners") if isinstance(shape.get(key), (int, float))]
     if isinstance(shape.get("towers"), list):
-        highs += [t if shape["kind"] == "cathedral" else t[3] if shape["kind"] in ("fort", "khmer", "arg") else t["height"] for t in shape["towers"]]
+        highs += [t if shape["kind"] == "cathedral" else t[3] if shape["kind"] in ("fort", "khmer", "arg", "turrets") else t["height"] for t in shape["towers"]]
     if shape["kind"] == "cathedral":
         highs += [shape.get("spire", 0), shape.get("crossing", 0)]
     if shape["kind"] == "teocalli":
@@ -431,9 +445,9 @@ def placed(shape: dict, x: float, y: float, outline: BaseGeometry | None = None,
 def reach(shape: dict) -> float:
     """How far the farthest part of a placed recipe lies from its place, in metres."""
     kind = shape["kind"]
-    if kind == "fort":
+    if kind in ("fort", "turrets"):
         points = [t[:2] for t in shape["towers"]]
-    elif kind == "bazaar":
+    elif kind in ("bazaar", "teak"):
         points = shape["path"]
     elif kind == "facade":
         points = [p["at"] for key in ("spires", "domes") for p in shape.get(key, [])] + ([shape["portico"]["at"]] if "portico" in shape else [])
@@ -454,7 +468,7 @@ def _placed(shape: dict, x: float, y: float, outline: BaseGeometry | None) -> di
         towers = [(*place.spot(t[:2]), *t[2:]) for t in shape.get("towers", [])]
         return {**shape, "trace": [[round(px - x, 1), round(py - y, 1)] for px, py in list(trace.exterior.coords)[:-1]],
                 **({"towers": [[round(tx - x, 1), round(ty - y, 1), wide, high] for tx, ty, wide, high in towers]} if towers else {})}
-    if shape["kind"] == "bazaar":
+    if shape["kind"] in ("bazaar", "teak"):
         return {**shape, "path": [[round(px - x, 1), round(py - y, 1)] for px, py in (place.spot(p) for p in shape["path"])]}
     if shape["kind"] == "facade":
         def moved(part: dict) -> dict:
@@ -462,7 +476,7 @@ def _placed(shape: dict, x: float, y: float, outline: BaseGeometry | None) -> di
             return {**part, "at": [round(px - x, 1), round(py - y, 1)]}
         return {**shape, **{key: [moved(p) for p in shape[key]] for key in ("spires", "domes") if key in shape},
                 **({"portico": moved(shape["portico"])} if "portico" in shape else {})}
-    if shape["kind"] != "fort":
+    if shape["kind"] not in ("fort", "turrets"):
         return shape
     towers = [(*place.spot(t[:2]), *t[2:]) for t in shape["towers"]]
     return {**shape, "towers": [[round(tx - x, 1), round(ty - y, 1), wide, high] for tx, ty, wide, high in towers]}
