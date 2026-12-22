@@ -359,6 +359,9 @@ HERAT = City("herat", 34.3350, 62.2000, first=-499, low=800.0, base=920.0)
 # the fort and the beach of Thuận An on the sea to the north, Hóa Châu and the lagoon lie on its ground, and the whole citadel on the
 # finer ground in the middle.
 HUE = City("hue", 16.4640, 107.5870, first=-299)
+# Between the Ishtar Gate and Esagila, so that the whole inner city, the palaces and the summer palace at Babil lie on the
+# finer ground in the middle, and the outer wall, Hillah to the south and the plain toward Kish on the rest.
+BABYLON = City("babylon", 32.5400, 44.4240, first=-2299)
 
 # In the fields between Mandalay and Amarapura, so that all four royal cities lie on its ground: Mandalay under its hill in the north-east,
 # Amarapura by its lake, Ava in the south-west and Sagaing across the river, with Mingun 11 km up the river and Kaunghmudaw in the west.

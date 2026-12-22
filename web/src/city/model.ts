@@ -635,6 +635,16 @@ export type Shape =
   | { kind: 'meru'; diameter: number; height: number }
   | { kind: 'pahto'; side: number; height: number }
   | { kind: 'chinthe'; height: number; gap: number }
+  /**
+   * Babylon (babylon.ts). Walls of brick with buttresses around `courts` (the middle, to the right and ahead of the building's, then the size),
+   * with the gate `door` metres to the right of the front's middle and a glazed front on halls behind courts at least `throne` wide.
+   */
+  | {
+      kind: 'babylonian'; width: number; depth: number; height: number; baked?: boolean; courts?: [x: number, y: number, width: number, depth: number][]; door?: number; throne?: number;
+      /** A temple tower: the side and the top of each step, from below up, and the width, reach and top of the stair before it. */
+      tiers?: [side: number, top: number][]; stair?: [width: number, out: number, top: number];
+      gate?: boolean; glazed?: 'lions' | 'beasts'; /** Steps of a garden. */ terraces?: number; /** Rebuilt without roofs. */ roofless?: boolean; /** Without battlements, towers and blue brick. */ plain?: boolean;
+    }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte';

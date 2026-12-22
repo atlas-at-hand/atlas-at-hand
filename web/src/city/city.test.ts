@@ -363,6 +363,21 @@ describe('shapes', () => {
     expect(highest({ kind: 'urns', count: 9, spacing: 5.6, height: 2.6 })).toBeCloseTo(2.6, 1);
   });
 
+  it('builds the temple tower of Babylon in steps, and leaves a stump and low walls where it was dug', () => {
+    const tower: Shape = { kind: 'babylonian', width: 91, depth: 91, height: 66, tiers: [[91, 25], [78, 35], [60, 41], [51, 47], [42, 53], [30, 66]], stair: [9, 52, 35] };
+    // The battlements of the temple on top rise a little higher.
+    expect(highest(tower)).toBeGreaterThan(66);
+    expect(highest(tower)).toBeLessThan(69);
+    expect(highest(tower, 'ruin')).toBeLessThan(27);
+    expect(highest(tower, 'floor')).toBeLessThan(3);
+    const temple: Shape = { kind: 'babylonian', width: 33, depth: 52, height: 10, courts: [[0, 6, 14, 20]] };
+    expect(highest(temple)).toBeGreaterThan(12);
+    expect(highest(temple, 'floor')).toBeLessThan(3.1);
+    expect(highest(temple, 'grass')).toBeLessThan(1);
+    expect(highest({ kind: 'babylonian', width: 30, depth: 48, height: 24, gate: true, glazed: 'beasts' })).toBeLessThan(27);
+    expect(highest({ kind: 'babylonian', width: 120, depth: 84, height: 24, terraces: 5 })).toBeGreaterThan(26);
+  });
+
   it('stands the towers of a turned castle east and north of its place, where the pipeline put them, with square ones along the walls', () => {
     const fort: Shape = { kind: 'fort', wall: 8, towers: [[100, 0, 10, 20], [100, 40, 10, 20], [140, 40, 10, 20]] };
     const corners = (shape: Shape, turn: number) => {
