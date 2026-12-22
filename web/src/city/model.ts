@@ -623,6 +623,31 @@ export type Shape =
   /** Huế (hue.ts). A bridge of steel arches in a row, with the numbers of the spans that lie in the river, and bronze urns in a row. */
   | { kind: 'bowstring'; length: number; spans: number; width: number; deck: number; height: number; down?: number[] }
   | { kind: 'urns'; count: number; spacing: number; height: number }
+  /** A Burmese hall `wall` high on a platform `base` high, under `roofs` roofs or white `flat` terraces, with a spire of `tiers` on a square of `side`, `ahead` of its middle. */
+  | {
+      kind: 'pyatthat'; width: number; depth: number; height: number; tiers: number; base?: number; wall?: number; roofs?: number; side?: number; ahead?: number;
+      colour?: 'teak' | 'red' | 'gold' | 'white' | 'ochre'; flat?: boolean;
+    }
+  /** Pavilions along a city wall `foot` high: each its place, its side and its top. */
+  | { kind: 'turrets'; towers: [x: number, y: number, side: number, top: number][]; foot: number }
+  /** Rows of small white stupas around an open court. */
+  | { kind: 'stelae'; width: number; depth: number; height: number; pitch: number; hole: number }
+  /** A foot bridge of teak posts along a path. */
+  | { kind: 'teak'; path: [x: number, y: number][]; width: number; height: number }
+  | { kind: 'kaunghmu'; diameter: number; height: number; gold?: boolean }
+  | { kind: 'meru'; diameter: number; height: number }
+  | { kind: 'pahto'; side: number; height: number }
+  | { kind: 'chinthe'; height: number; gap: number }
+  /**
+   * Babylon (babylon.ts). Walls of brick with buttresses around `courts` (the middle, to the right and ahead of the building's, then the size),
+   * with the gate `door` metres to the right of the front's middle and a glazed front on halls behind courts at least `throne` wide.
+   */
+  | {
+      kind: 'babylonian'; width: number; depth: number; height: number; baked?: boolean; courts?: [x: number, y: number, width: number, depth: number][]; door?: number; throne?: number;
+      /** A temple tower: the side and the top of each step, from below up, and the width, reach and top of the stair before it. */
+      tiers?: [side: number, top: number][]; stair?: [width: number, out: number, top: number];
+      gate?: boolean; glazed?: 'lions' | 'beasts'; /** Steps of a garden. */ terraces?: number; /** Rebuilt without roofs. */ roofless?: boolean; /** Without battlements, towers and blue brick. */ plain?: boolean;
+    }
   /**
    * Persepolis (persepolis.ts). A columned hall under a flat roof, `width` by `depth` over walls `wall` thick, `height` above its `plinth`, with
    * `columns` in rows across and along, `column` high. `porches` with `rows` of `count` columns stand on its sides, `deep` out of the wall and `wide`

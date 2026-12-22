@@ -1,0 +1,539 @@
+# The landmarks of Babylon and Hillah, with the recipe each one is drawn from (web/src/city/landmarks.ts and babylon.ts know
+# the shapes). The keys are explained at the top of content/rome/landmarks.yaml. The places of the palaces, the temples, the
+# gate and the theatre are those of OpenStreetMap, or read from the plans that the README names, and can be wrong by 20 to 50
+# metres; those of the western city are rougher still. Sizes are the excavators' where the README's sources give them.
+# Heights are estimates. Years before 1000 BCE follow the middle chronology.
+# New here: the Babylonian building (babylonian), walls of mud brick or baked brick (`baked`) with buttresses and stepped
+# battlements around its `courts` (each x, y, width, depth from the middle), a `throne` room behind courts at least that
+# wide, a temple tower of `tiers` (side and top) with its `stair`, a double `gate`, `glazed` walls of blue brick with lions
+# or bulls and dragons, and gardens on `terraces`. Its looks: `whole`, `ruin`, `grass` for the mound it became, and `floor`
+# for the walls the excavators cleared. `roofless` are walls built again without roofs.
+
+# The palaces and the northern gate
+- {id: ishtar-gate, name: "Ishtar Gate", at: [32.54373, 44.42252], turn: 347, rank: 1, evidence: excavated,
+   shape: {kind: babylonian, width: 30, depth: 48, height: 24, gate: true, glazed: beasts, baked: true},
+   phases: [[-568, 100, whole], [100, 500, ruin], [500, 1902, grass], [1902, now, floor]],
+   built: "about 569 BCE, for Nebuchadnezzar II",
+   text: "The northern gate of the inner city, two gates in a row through the double wall, faced with blue glazed brick on which bulls and dragons walk. The street was raised several times, so the lower animals of plain brick ended under the ground, where they still are. Koldewey dug the gate out from 1902, and its glazed front was put together again in Berlin.", wiki: Ishtar_Gate}
+- {id: old-north-gate, name: "Northern gate before Nebuchadnezzar", at: [32.54373, 44.42252], turn: 347, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 26, depth: 30, height: 15, gate: true},
+   phases: [[-1150, -688, whole], [-688, -668, ruin], [-668, -568, whole]],
+   built: "at the latest in the 11th century BCE",
+   text: "The list of the city's temples and gates already names a gate of Ishtar in the north wall. How it looked before Nebuchadnezzar is not known.", wiki: Ishtar_Gate}
+- {id: lions-west, name: "Lions of the Processional Way, western wall", at: [32.54482, 44.42195], turn: 78, rank: 3, evidence: excavated,
+   shape: {kind: babylonian, width: 180, depth: 7, height: 12, glazed: lions, baked: true},
+   phases: [[-568, 100, whole], [100, 400, ruin], [400, 1902, grass], [1902, now, floor]],
+   built: "about 569 BCE",
+   text: "North of the gate the street ran between walls of glazed brick with rows of walking lions, about 120 in all. Whoever attacked the gate had to pass between them.", wiki: Ishtar_Gate}
+- {id: lions-east, name: "Lions of the Processional Way, eastern wall", at: [32.54493, 44.42250], turn: 258, rank: 3, evidence: excavated,
+   shape: {kind: babylonian, width: 180, depth: 7, height: 12, glazed: lions, baked: true},
+   phases: [[-568, 100, whole], [100, 400, ruin], [400, 1902, grass], [1902, now, floor]],
+   built: "about 569 BCE",
+   text: "The wall on the other side of the street, with lions that walk towards whoever comes to the city.", wiki: Ishtar_Gate}
+- {id: south-palace, name: "Southern Palace", at: [32.54218, 44.42131], turn: 354, rank: 1, evidence: excavated,
+   shape: {kind: babylonian, width: 308, depth: 185, height: 12, courts: [[-130, 10, 26, 50], [-79, 12, 30, 30], [-14, 14, 66, 55], [49, 2, 32, 36], [101, -6, 44, 55]], throne: 60, baked: true},
+   phases: [[-604, 60, whole], [60, 500, ruin], [500, 1900, grass], [1900, 1987, floor], [1987, now, whole, {kind: babylonian, width: 308, depth: 185, height: 9, courts: [[-130, 10, 26, 50], [-79, 12, 30, 30], [-14, 14, 66, 55], [49, 2, 32, 36], [101, -6, 44, 55]], throne: 60, baked: true, roofless: true}]],
+   built: "from Nabopolassar to the Persian kings, mostly for Nebuchadnezzar II; walls built again from 1978 to 1987",
+   text: "The main palace of the kings, 322 by 190 metres, in a row of five courts. South of the largest court lay the throne room, 52 metres long, its walls of glazed brick with lions and palms. Alexander the Great may have died here in 323 BCE. Under Saddam Hussein its walls were built up again on the old feet, with his name on many bricks.", wiki: Babylon}
+- {id: vaulted-building, name: "Vaulted Building", at: [32.54270, 44.42274], turn: 354, rank: 3, evidence: excavated,
+   shape: {kind: babylonian, width: 50, depth: 40, height: 14, baked: true},
+   phases: [[-600, 60, whole]],
+   built: "about 600 BCE",
+   text: "Vaulted rooms in the corner of the palace, probably a store. Tablets found here list rations of oil and grain, also for Jehoiachin, the captive king of Judah. Koldewey took it for the foot of the Hanging Gardens, which is no longer believed.", wiki: Jehoiachin's_Rations_Tablets}
+- {id: north-palace, name: "Northern Palace", at: [32.54423, 44.42064], turn: 348, rank: 2, evidence: excavated,
+   shape: {kind: babylonian, width: 180, depth: 118, height: 15, courts: [[-45, 8, 40, 44], [40, 8, 44, 48]], baked: true},
+   phases: [[-585, 60, whole], [60, 500, ruin], [500, now, grass]],
+   built: "about 580 BCE, for Nebuchadnezzar II",
+   text: "A second palace on a terrace outside the wall, perhaps the king's own house. Statues and stones from conquered lands stood in it, some more than a thousand years old. Brick diggers left little of it, and its mound is called Kasr, the castle.", wiki: Babylon}
+- {id: north-outwork, name: "Northern outwork", at: [32.54553, 44.42032], turn: 348, rank: 3, evidence: excavated,
+   shape: {kind: babylonian, width: 210, depth: 40, height: 13, baked: true},
+   phases: [[-575, 60, whole], [60, 400, ruin], [400, now, grass]],
+   built: "about 570 BCE",
+   text: "Thick walls before the Northern Palace, against enemies and the river's floods.", wiki: Babylon}
+- {id: west-outwork, name: "Western Outwork", at: [32.54246, 44.41886], turn: 351, rank: 3, evidence: excavated,
+   shape: {kind: babylonian, width: 108, depth: 225, height: 11, baked: true},
+   phases: [[-575, 60, whole], [60, 400, ruin], [400, now, grass]],
+   built: "about 570 BCE, for Nebuchadnezzar II",
+   text: "A block of 230 by 110 metres in the river before the palace, with walls 18 to 21 metres thick. It was a fort, a store, or the ground of the royal gardens.", wiki: Babylon}
+- {id: hanging-gardens, name: "Hanging Gardens (doubtful)", at: [32.54236, 44.41886], turn: 81, rank: 1, evidence: inferred,
+   shape: {kind: babylonian, width: 120, depth: 84, height: 24, terraces: 5, baked: true},
+   phases: [[-570, 1, whole]],
+   built: "said to be about 580 BCE, for Nebuchadnezzar II",
+   text: "One of the Seven Wonders of the World, which may never have stood here. Greek and Roman writers tell of gardens on high terraces, but no text of Babylon names them and nobody has found them. They are drawn on the Western Outwork, where some scholars place them. Stephanie Dalley looks for them in Nineveh.", wiki: Hanging_Gardens_of_Babylon}
+- {id: persian-building, name: "Persian Building", at: [32.54286, 44.41957], turn: 84, rank: 3, evidence: excavated,
+   shape: {kind: block, width: 35, depth: 17, height: 9, style: columns},
+   phases: [[-400, 1, whole]],
+   built: "5th or 4th century BCE, the year an estimate",
+   text: "A small hall of columns, 35 by 20 metres, that a Persian king added west of the palace. Pieces of glazed brick with guards and rosettes, as in Susa, were found in it.", wiki: Babylon}
+- {id: east-outwork, name: "Eastern Outwork", at: [32.54557, 44.42418], turn: 348, rank: 3, evidence: excavated,
+   shape: {kind: babylonian, width: 190, depth: 190, height: 9, courts: [[0, 0, 150, 150]]},
+   phases: [[-575, 60, whole]],
+   built: "about 570 BCE",
+   text: "Thick walls around a deep basin east of the street. The excavators thought of a fort. Later scholars take it for a great water tank for the palace and its gardens.", wiki: Babylon}
+- {id: old-palace, name: "Palace of the first kings", at: [32.54036, 44.42121], turn: 78, rank: 2, evidence: inferred,
+   shape: {kind: babylonian, width: 120, depth: 90, height: 9, courts: [[-28, 4, 30, 34], [26, 4, 30, 34]]},
+   phases: [[-1864, -1594, whole], [-1594, -1500, ruin], [-1500, -1450, grass]],
+   built: "about 1865 BCE, for Sumu-la-El",
+   text: "Sumu-la-El, the second king of the first dynasty, built a palace, and Hammurabi ruled from Babylon a century later. Its remains lie under the ground water, if there are any. The place is an estimate.", wiki: Sumu-la-El}
+- {id: middle-palace, name: "Palace before Nebuchadnezzar", at: [32.54211, 44.42120], turn: 354, rank: 2, evidence: inferred,
+   shape: {kind: babylonian, width: 170, depth: 120, height: 10, courts: [[-46, 6, 40, 46], [40, 6, 44, 50]]},
+   phases: [[-1400, -688, whole], [-688, -668, ruin], [-668, -604, whole]],
+   built: "from the time of the Kassites",
+   text: "The Kassite kings, their successors and the Assyrian governors had a palace in the city. In 648 BCE Shamash-shum-ukin, king of Babylon, died in the flames when his brother Ashurbanipal of Assyria took the city. The place is an estimate.", wiki: Shamash-shum-ukin}
+- {id: summer-palace, name: "Summer Palace", at: [32.56541, 44.42469], turn: 354, rank: 2, evidence: excavated,
+   shape: {kind: babylonian, width: 250, depth: 250, height: 16, courts: [[-55, 0, 66, 70], [55, 0, 66, 70]], baked: true},
+   phases: [[-574, 224, whole], [224, 900, ruin], [900, now, grass]],
+   built: "about 575 BCE, for Nebuchadnezzar II",
+   text: "A palace of 250 metres square at the northern tip of the outer wall, on the river. It has its name from shafts that seem to have led cool wind into the rooms. The Greeks gave it a court with columns, and the Parthians made it a fort. The mound still carries the city's old name, Babil.", wiki: Babylon}
+- {id: akitu-house, name: "New Year's House", at: [32.55016, 44.42336], turn: 168, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 90, depth: 75, height: 9, courts: [[0, 8, 40, 34]]},
+   phases: [[-1100, -688, whole], [-688, -665, ruin], [-665, -100, whole], [-100, 200, ruin]],
+   built: "at the latest in the 7th century BCE",
+   text: "The house outside the inner walls to which the statues of the gods went in the feast of the New Year, the akitu. Walls found north of the palaces in the 1960s are perhaps its remains. The place here is an estimate.", wiki: Akitu}
+
+# The temples
+- {id: etemenanki, name: "Etemenanki, the temple tower", at: [32.53630, 44.42108], turn: 168, rank: 1, evidence: excavated,
+   shape: {kind: babylonian, width: 91, depth: 91, height: 66, tiers: [[91, 25], [78, 35], [60, 41], [51, 47], [42, 53], [30, 66]], stair: [9, 52, 35]},
+   phases: [[-1300, -688, early, {kind: babylonian, width: 73, depth: 73, height: 36, tiers: [[73, 16], [58, 24], [42, 30], [24, 36]], stair: [8, 34, 24]}], [-688, -655, ruin, {kind: babylonian, width: 73, depth: 73, height: 36, tiers: [[73, 16], [58, 24], [42, 30], [24, 36]], stair: [8, 34, 24]}], [-655, -594, early, {kind: babylonian, width: 73, depth: 73, height: 36, tiers: [[73, 16], [58, 24], [42, 30], [24, 36]], stair: [8, 34, 24]}], [-594, -482, whole], [-482, -322, ruin], [-322, 1885, grass], [1885, now, floor]],
+   built: "perhaps from the 14th to 12th century BCE; built anew by Nabopolassar and Nebuchadnezzar II, finished about 590 BCE",
+   text: "The House of the Foundation of Heaven and Earth, the model of the Tower of Babel: six steps and a temple of blue brick, 91 metres wide at its foot. A tablet makes it as high as wide. Most scholars now think of about 60 metres. Alexander had what was left cleared away to build it anew, but died first. Brick diggers took the rest, and water fills the hollow.", wiki: Etemenanki}
+- {id: esagila, name: "Esagila, the temple of Marduk", at: [32.53379, 44.42142], turn: 78, rank: 1, evidence: excavated,
+   shape: {kind: babylonian, width: 79, depth: 86, height: 15, courts: [[0, 0, 32, 38]], baked: true},
+   phases: [[-1864, -1594, early, {kind: babylonian, width: 60, depth: 62, height: 9, courts: [[0, 0, 26, 28]]}], [-1594, -1570, ruin, {kind: babylonian, width: 60, depth: 62, height: 9}], [-1570, -688, whole], [-688, -676, ruin], [-676, 120, whole], [120, 400, ruin], [400, 1900, grass], [1900, 1917, floor], [1917, now, grass]],
+   built: "from the first dynasty; built anew by Esarhaddon and by Nebuchadnezzar II",
+   text: "The house of Marduk, god of the city and of the empire, whose golden statue the kings took by the hand at New Year. Hittites, Assyrians and Elamites carried it off. The temple was still in use in the 1st century CE. It lies under more than 20 metres of rubble, below the shrine of Amran ibn Ali, where Koldewey found it in 1900.", wiki: Esagila}
+- {id: esagila-forecourt, name: "Forecourt of Esagila", at: [32.53399, 44.42242], turn: 78, rank: 3, evidence: excavated,
+   shape: {kind: babylonian, width: 108, depth: 96, height: 10, courts: [[0, 2, 81, 72]]},
+   phases: [[-1150, -688, whole], [-688, -668, ruin], [-668, 100, whole], [100, 400, ruin], [400, now, grass]],
+   built: "before the 7th century BCE",
+   text: "The great eastern court of the temple, 103 by 81 metres. Here the gods of the land met at New Year to settle what the year would bring.", wiki: Esagila}
+- {id: esagila-south, name: "Court of Ishtar and Zababa", at: [32.53315, 44.42224], turn: 78, rank: 4, evidence: excavated,
+   shape: {kind: babylonian, width: 52, depth: 100, height: 9, courts: [[0, 0, 30, 76]]},
+   phases: [[-1150, -688, whole], [-688, -668, ruin], [-668, 100, whole], [100, 400, ruin], [400, now, grass]],
+   built: "before the 7th century BCE",
+   text: "A third court on the south side of Marduk's temple, for Ishtar and for Zababa, the god of Kish.", wiki: Esagila}
+- {id: precinct-stores-north, name: "Northern storehouse of the tower", at: [32.53820, 44.42352], turn: 78, rank: 4, evidence: excavated,
+   shape: {kind: babylonian, width: 130, depth: 62, height: 8, courts: [[0, 0, 96, 30]]},
+   phases: [[-655, 100, whole], [100, 400, ruin], [400, now, grass]],
+   built: "7th or 6th century BCE",
+   text: "One of two great houses around courts inside the eastern wall of the tower's ground. They were probably stores and offices of the rich temple.", wiki: Etemenanki}
+- {id: precinct-stores-south, name: "Southern storehouse of the tower", at: [32.53645, 44.42427], turn: 78, rank: 4, evidence: excavated,
+   shape: {kind: babylonian, width: 130, depth: 62, height: 8, courts: [[0, 0, 96, 30]]},
+   phases: [[-655, 100, whole], [100, 400, ruin], [400, now, grass]],
+   built: "7th or 6th century BCE",
+   text: "The southern of the two storehouses. Between them the great gate opened to the Processional Way.", wiki: Etemenanki}
+- {id: precinct-gate, name: "Gate of the temple tower", at: [32.53744, 44.42445], turn: 78, rank: 3, evidence: excavated,
+   shape: {kind: babylonian, width: 26, depth: 22, height: 12, gate: true},
+   phases: [[-655, 100, whole], [100, 400, ruin], [400, now, grass]],
+   built: "7th or 6th century BCE",
+   text: "The main gate from the Processional Way to the ground around the temple tower.", wiki: Etemenanki}
+- {id: precinct-priests, name: "Houses of the priests", at: [32.53531, 44.42213], turn: 348, rank: 4, evidence: inferred,
+   shape: {kind: babylonian, width: 190, depth: 30, height: 7, courts: [[-68, 0, 20, 14], [-22, 0, 20, 14], [22, 0, 20, 14], [68, 0, 20, 14]]},
+   phases: [[-655, 100, whole], [100, 400, ruin], [400, now, grass]],
+   built: "7th or 6th century BCE",
+   text: "Rows of houses with courts along the southern wall of the tower's ground, probably for priests.", wiki: Etemenanki}
+- {id: ninmakh, name: "Temple of Ninmakh", osm: r16802644, turn: 333, rank: 2, evidence: excavated,
+   shape: {kind: babylonian, width: 33, depth: 52, height: 10, courts: [[0, 6, 14, 20]]},
+   phases: [[-668, 1, whole], [1, 400, ruin], [400, 1900, grass], [1900, 1960, floor], [1960, now, whole]],
+   built: "last built in the 6th century BCE; built again in the 1960s",
+   text: "Emakh, the temple of the mother goddess, inside the Ishtar Gate. A vestibule leads to a court with a well, and behind it to the room of the statue. It was the first building of Babylon that was built up again on its old feet.", wiki: Babylon}
+- {id: nabu-temple, name: "Temple of Nabu sha hare", osm: r13261225, turn: 78, rank: 2, evidence: excavated,
+   shape: {kind: babylonian, width: 33, depth: 35, height: 9, courts: [[0, 3, 13, 14]]},
+   phases: [[-668, 1, whole], [1, 400, ruin], [400, 1979, grass], [1979, 1985, floor], [1985, now, whole]],
+   built: "last built in the 6th century BCE; built again in the 1980s",
+   text: "A temple of Nabu, the god of writing, beside the Processional Way. More than two thousand tablets with school exercises lay in it, which young scribes had given to the god. It was found in 1979.", wiki: Babylon}
+- {id: ishtar-agade, name: "Temple of Ishtar of Agade", osm: r13261219, turn: 168, rank: 2, evidence: excavated,
+   shape: {kind: babylonian, width: 36, depth: 30, height: 9, courts: [[0, 2, 13, 14]]},
+   phases: [[-1790, -1594, whole], [-1594, -1500, ruin], [-1400, -688, whole], [-688, -665, ruin], [-665, 1, whole], [1, 400, ruin], [400, 1910, grass], [1910, 1981, floor], [1981, now, whole]],
+   built: "last built in the 6th century BCE; built again about 1981",
+   text: "A temple among the houses of Merkes, for the Ishtar of the lost city of Agade.", wiki: Babylon}
+- {id: ishhara, name: "Temple of Ishhara", at: [32.53117, 44.42411], turn: 168, rank: 3, evidence: excavated,
+   shape: {kind: babylonian, width: 42, depth: 44, height: 9, courts: [[-4, 3, 16, 18]]},
+   phases: [[-1100, -688, whole], [-688, -668, ruin], [-668, 1, whole], [1, 400, ruin], [400, 1901, grass], [1901, 1990, floor], [1990, now, grass]],
+   built: "last built in the 6th century BCE",
+   text: "A temple in the south of the city, first known only as temple Z. Iraqi archaeologists worked around it again from 1987 to 1989.", wiki: Babylon}
+- {id: ninurta, name: "Temple of Ninurta", at: [32.53094, 44.42592], turn: 78, rank: 3, evidence: excavated,
+   shape: {kind: babylonian, width: 42, depth: 45, height: 9, courts: [[0, 6, 20, 18]]},
+   phases: [[-1100, -688, whole], [-688, -668, ruin], [-668, 1, whole], [1, 400, ruin], [400, 1901, grass], [1901, 1990, floor], [1990, now, grass]],
+   built: "last built in the 6th century BCE",
+   text: "The temple of Ninurta, the god of war, in the southern quarter Shuanna. Iraqi archaeologists worked around it from 1987 to 1989.", wiki: Babylon}
+- {id: annunitum, name: "Temple of Annunitum", at: [32.53568, 44.42213], turn: 78, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 24, depth: 26, height: 6, courts: [[0, 2, 9, 9]]},
+   phases: [[-2210, -1870, whole]],
+   built: "about 2210 BCE, for Shar-Kali-Sharri of Akkad",
+   text: "A year of king Shar-Kali-Sharri has its name from the temples of Annunitum and Ilaba that he founded in Babylon. It is the oldest sure word of the city. Where the temples stood is not known.", wiki: Shar-Kali-Sharri}
+- {id: ilaba, name: "Temple of Ilaba", at: [32.53613, 44.42283], turn: 78, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 22, depth: 24, height: 6, courts: [[0, 2, 8, 8]]},
+   phases: [[-2210, -1870, whole]],
+   built: "about 2210 BCE, for Shar-Kali-Sharri of Akkad",
+   text: "The temple of the war god of the kings of Akkad, founded with that of Annunitum. The place is an estimate.", wiki: Shar-Kali-Sharri}
+- {id: west-ishtar, name: "Temple of Ishtar in the west", at: [32.53768, 44.41093], turn: 78, rank: 4, evidence: inferred,
+   shape: {kind: babylonian, width: 40, depth: 44, height: 9, courts: [[0, 4, 16, 18]]},
+   phases: [[-1100, -688, whole], [-688, -668, ruin], [-668, 1, whole], [1, 300, ruin], [300, now, grass]],
+   built: "at the latest in the 11th century BCE",
+   text: "One of five temples of the goddess in the city. The list of the city's 43 temples names it. Nobody has dug in the western city, and its place is an estimate.", wiki: Babylon}
+- {id: west-enlil, name: "Temple of Enlil", at: [32.53398, 44.41488], turn: 78, rank: 4, evidence: inferred,
+   shape: {kind: babylonian, width: 40, depth: 44, height: 9, courts: [[0, 4, 16, 18]]},
+   phases: [[-1100, -688, whole], [-688, -668, ruin], [-668, 1, whole], [1, 300, ruin], [300, now, grass]],
+   built: "at the latest in the 11th century BCE",
+   text: "The house of the old king of the gods, whose place Marduk took. The list of the city's 43 temples names it. Nobody has dug in the western city, and its place is an estimate.", wiki: Babylon}
+- {id: west-ea, name: "Temple of Ea", at: [32.53286, 44.41274], turn: 78, rank: 4, evidence: inferred,
+   shape: {kind: babylonian, width: 40, depth: 44, height: 9, courts: [[0, 4, 16, 18]]},
+   phases: [[-1100, -688, whole], [-688, -668, ruin], [-668, 1, whole], [1, 300, ruin], [300, now, grass]],
+   built: "at the latest in the 11th century BCE",
+   text: "A temple of Ea, god of the sweet water below the earth and father of Marduk. The list of the city's 43 temples names it. Nobody has dug in the western city, and its place is an estimate.", wiki: Babylon}
+- {id: west-adad, name: "Temple of Adad", at: [32.53196, 44.41612], turn: 78, rank: 4, evidence: inferred,
+   shape: {kind: babylonian, width: 40, depth: 44, height: 9, courts: [[0, 4, 16, 18]]},
+   phases: [[-1100, -688, whole], [-688, -668, ruin], [-668, 1, whole], [1, 300, ruin], [300, now, grass]],
+   built: "at the latest in the 11th century BCE",
+   text: "A temple of the storm god, near the south-western gates. The list of the city's 43 temples names it. Nobody has dug in the western city, and its place is an estimate.", wiki: Babylon}
+
+# The other gates of the inner walls
+- {id: marduk-gate, name: "Marduk Gate", at: [32.54184, 44.43456], turn: 76, rank: 3, evidence: excavated,
+   shape: {kind: babylonian, width: 28, depth: 26, height: 17, gate: true},
+   phases: [[-1150, -688, whole], [-688, -665, ruin], [-665, 1, whole], [1, 400, ruin], [400, now, grass]],
+   built: "at the latest in the 11th century BCE; last built by Nebuchadnezzar II",
+   text: "The eastern gate, on the street that leads from the middle of the city to the road to Kish. It was dug and found to be built like the Ishtar Gate, without glazed brick.", wiki: Walls_of_Babylon}
+- {id: zababa-gate, name: "Zababa Gate", at: [32.53532, 44.43700], turn: 76, rank: 3, evidence: excavated,
+   shape: {kind: babylonian, width: 28, depth: 26, height: 17, gate: true},
+   phases: [[-1150, -688, whole], [-688, -665, ruin], [-665, 1, whole], [1, 400, ruin], [400, now, grass]],
+   built: "at the latest in the 11th century BCE; last built by Nebuchadnezzar II",
+   text: "The south-eastern gate, named after the god of Kish. Its second name was: he hates his attacker.", wiki: Walls_of_Babylon}
+- {id: urash-gate, name: "Urash Gate", at: [32.52870, 44.42523], turn: 156, rank: 3, evidence: excavated,
+   shape: {kind: babylonian, width: 28, depth: 26, height: 17, gate: true},
+   phases: [[-1150, -688, whole], [-688, -665, ruin], [-665, 1, whole], [1, 400, ruin], [400, now, grass]],
+   built: "at the latest in the 11th century BCE; last built by Nebuchadnezzar II",
+   text: "The southern gate, named after the god of Dilbat, where its road led. Its second name was: the enemy is loathsome to him.", wiki: Walls_of_Babylon}
+- {id: enlil-gate, name: "Enlil Gate", at: [32.53937, 44.41217], turn: 340, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 28, depth: 26, height: 17, gate: true},
+   phases: [[-1150, -688, whole], [-688, -665, ruin], [-665, 1, whole], [1, 400, ruin]],
+   built: "at the latest in the 11th century BCE; last built by Nebuchadnezzar II",
+   text: "The northern gate of the western city. One account lets the army of Cyrus come in here in 539 BCE. Its place is only roughly known.", wiki: Walls_of_Babylon}
+- {id: kings-gate, name: "King's Gate", at: [32.53320, 44.40875], turn: 252, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 28, depth: 26, height: 17, gate: true},
+   phases: [[-1150, -688, whole], [-688, -665, ruin], [-665, 1, whole], [1, 400, ruin]],
+   built: "at the latest in the 11th century BCE; last built by Nebuchadnezzar II",
+   text: "The western gate, the only one not named after a god. Its place is only roughly known.", wiki: Walls_of_Babylon}
+- {id: adad-gate, name: "Adad Gate", at: [32.52802, 44.41093], turn: 252, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 28, depth: 26, height: 17, gate: true},
+   phases: [[-1150, -688, whole], [-688, -665, ruin], [-665, 1, whole], [1, 400, ruin]],
+   built: "at the latest in the 11th century BCE; last built by Nebuchadnezzar II",
+   text: "The south-western gate, named after the storm god. Its place is only roughly known.", wiki: Walls_of_Babylon}
+- {id: shamash-gate, name: "Shamash Gate", at: [32.52698, 44.41958], turn: 195, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 28, depth: 26, height: 17, gate: true},
+   phases: [[-1150, -688, whole], [-688, -665, ruin], [-665, 1, whole], [1, 400, ruin]],
+   built: "at the latest in the 11th century BCE; last built by Nebuchadnezzar II",
+   text: "The southern gate of the western city, named after the sun god. Its place is only roughly known.", wiki: Walls_of_Babylon}
+
+# Houses and gardens
+- {id: merkes-great-house, name: "Great House of Merkes", at: [32.54058, 44.42626], turn: 168, rank: 3, evidence: excavated,
+   shape: {kind: babylonian, width: 42, depth: 45, height: 7, courts: [[-6, 2, 14, 15], [13, -10, 7, 8]], plain: true},
+   phases: [[-590, -300, whole], [-300, -250, ruin], [-250, 60, whole], [60, 300, ruin], [300, 1909, grass], [1909, 2005, floor], [2005, now, grass]],
+   built: "6th century BCE",
+   text: "One of the largest houses dug in Babylon. The houses of Merkes covered from about 200 to 1,900 square metres, rich and poor side by side, with 8 to 20 rooms around a court.", wiki: Babylon}
+- {id: merkes-house-2, name: "House with a court of columns", at: [32.53835, 44.42657], turn: 168, rank: 4, evidence: excavated,
+   shape: {kind: babylonian, width: 30, depth: 32, height: 6, courts: [[0, 2, 13, 13]], plain: true},
+   phases: [[-560, 60, whole], [60, 300, ruin], [300, 1909, grass], [1909, 2005, floor], [2005, now, grass]],
+   built: "6th century BCE, changed in Greek times",
+   text: "In one of the houses of Merkes four bases of columns stood in the court: its owner had made it a courtyard in the Greek way. Which of the houses it was is an estimate.", wiki: Babylon}
+- {id: merkes-house-3, name: "House in Merkes", at: [32.53785, 44.42519], turn: 168, rank: 4, evidence: excavated,
+   shape: {kind: babylonian, width: 26, depth: 28, height: 6, courts: [[0, 2, 10, 11]], plain: true},
+   phases: [[-560, 60, whole], [60, 300, ruin], [300, 1909, grass], [1909, 2005, floor], [2005, now, grass]],
+   built: "6th century BCE",
+   text: "A house of mud brick with blank walls to the street, rooms around a court, and graves below its floors.", wiki: Babylon}
+- {id: naditum-house, name: "House of the nadītum women", at: [32.54080, 44.42431], turn: 168, rank: 4, evidence: inferred,
+   shape: {kind: babylonian, width: 24, depth: 26, height: 5, courts: [[0, 2, 9, 9]], plain: true},
+   phases: [[-1780, -1594, whole], [-1594, -1520, ruin]],
+   built: "18th century BCE",
+   text: "In Hammurabi's time Merkes was called the eastern new city. Tablets found there tell of the nadītum, women given to a god, who traded and owned land. The house is an example.", wiki: Babylon}
+- {id: diviner-house, name: "House of a diviner", at: [32.53964, 44.42576], turn: 168, rank: 4, evidence: inferred,
+   shape: {kind: babylonian, width: 24, depth: 24, height: 5, courts: [[0, 2, 9, 9]], plain: true},
+   phases: [[-1330, -1220, whole], [-1220, -1150, ruin]],
+   built: "about the 14th or 13th century BCE",
+   text: "Among the few finds from the time of the Kassites are the tablets of a man who read the future from signs. Which house was his is an estimate.", wiki: Babylon}
+- {id: new-city-house, name: "House in the New City", osm: r16848314, turn: 168, rank: 4, evidence: excavated,
+   shape: {kind: babylonian, width: 40, depth: 42, height: 7, courts: [[-5, 2, 14, 15]], plain: true},
+   phases: [[-590, 60, whole], [60, 300, ruin], [300, 1960, grass], [1960, now, floor]],
+   built: "6th century BCE",
+   text: "One of the large houses that were found east of the palaces.", wiki: Babylon}
+- {id: bit-milki, name: "House of the Council", at: [32.52984, 44.42432], turn: 156, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 38, depth: 34, height: 7, courts: [[0, 3, 16, 14]], plain: true},
+   phases: [[-300, 60, whole], [60, 200, ruin]],
+   built: "at the latest in the 3rd century BCE",
+   text: "Under Greek and Parthian kings the council of the temple spoke for the Babylonians. It met in a house in the Juniper Garden, a park with temples probably near the Urash Gate.", wiki: Babylon}
+
+# The Greeks
+- {id: greek-theatre, name: "Greek theatre", at: [32.54236, 44.43023], turn: 172, rank: 1, evidence: excavated,
+   shape: {kind: cavea, diameter: 110, height: 12, orchestra: 22, angle: 200, stage: [58, 14, 8]},
+   phases: [[-170, 220, whole], [220, 600, ruin], [600, 1904, grass], [1904, 1987, ruin], [1987, now, whole]],
+   built: "about 170 BCE, repaired in the 2nd century CE; built again about 1987",
+   text: "The theatre of the Greek citizens, whose seats of mud brick lean on a heap of rubble, probably that of the temple tower. An inscription tells of repairs under the Parthians. In our time it was built again for the Babylon Festival.", wiki: Babylon}
+- {id: palaestra, name: "Court with columns by the theatre", at: [32.54180, 44.43032], turn: 172, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 78, depth: 54, height: 7, porch: 6},
+   phases: [[-145, 220, whole], [220, 500, ruin]],
+   built: "about 140 BCE",
+   text: "A large court with columns around it, south of the theatre, from the end of Greek or the start of Parthian rule. It was a gymnasium or the market place of the Greeks.", wiki: Babylon}
+
+# The ruins, their visitors and the city rebuilt
+- {id: lion, name: "Lion of Babylon", at: [32.54361, 44.42167], turn: 78, rank: 2, evidence: standing,
+   shape: {kind: block, width: 2.6, depth: 1.2, height: 3, style: marble},
+   phases: [[1790, now, whole]],
+   built: "more than 2,600 years old",
+   text: "A lion of black basalt over a man who lies on his back, two metres long. It may have come here as booty, perhaps from the Hittites. Travellers told of it from about 1790, and it has become a sign of Iraq. On the map it is a plain block.", wiki: Lion_of_Babylon_(statue)}
+- {id: amran-shrine, name: "Shrine of Amran ibn Ali", at: [32.53218, 44.42155], turn: 200, rank: 3, evidence: standing,
+   shape: {kind: cairene, width: 16, depth: 18, height: 6, domes: [{at: [0, -4], diameter: 8, top: 13, style: green}], colour: brick},
+   phases: [[1250, now, whole]],
+   built: "in the Middle Ages, an estimate",
+   text: "The mosque with the tomb of Amran ibn Ali on the southern mound, which has its name from him. The shrine is the reason why the temple of Marduk below could be dug only in part. Its size is an estimate.", wiki: Babylon}
+- {id: expedition-house, name: "House of the German expedition", at: [32.54162, 44.41803], turn: 80, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 26, depth: 22, height: 7, courts: [[0, 1, 9, 8]]},
+   phases: [[1899, 1986, whole]],
+   built: "1899",
+   text: "Robert Koldewey lived in the village of Qwaresh from 1899 until British troops came near in 1917, and dug all year round with more than 200 people. The place of the house is an estimate.", wiki: Robert_Koldewey}
+- {id: replica-gate, name: "Copy of the Ishtar Gate", osm: w1229864719, turn: 355, rank: 2, evidence: standing,
+   shape: {kind: babylonian, width: 12, depth: 6, height: 12, gate: true, glazed: beasts, baked: true},
+   phases: [[1962, now, whole]],
+   built: "1960s, the year an estimate",
+   text: "A gate at about half the size of the old one, at the entrance to the ruins.", wiki: Ishtar_Gate}
+- {id: babel-hall, name: "Tower of Babel Hall", osm: w1229880826, turn: 168, rank: 3, evidence: standing,
+   shape: {kind: babylonian, width: 32, depth: 30, height: 8},
+   phases: [[1987, now, whole]],
+   built: "1980s, an estimate",
+   text: "A hall for visitors by the entrance, in the style of the old city.", wiki: Babylon}
+- {id: saddam-palace, name: "Palace of Saddam Hussein", osm: w48230546, turn: 122, rank: 1, evidence: standing,
+   shape: {kind: babylonian, width: 66, depth: 66, height: 22, tiers: [[66, 8], [52, 15], [38, 22]], plain: true},
+   phases: [[1989, now, whole]],
+   built: "late 1980s, the year an estimate",
+   text: "The president had the village of Qwaresh cleared away and a hill heaped up, and built a palace on it in the shape of a temple tower, over the ruins and the river. ", wiki: Babylon}
+- {id: guest-house-1, name: "Guest house of the palace", osm: w646938687, turn: 25, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9},
+   phases: [[1989, now, whole]],
+   built: "about 1989, an estimate",
+   text: "One of the houses built below the president's palace. Later it became part of a holiday resort. What it was built for is an estimate.", wiki: Babylon}
+- {id: guest-house-2, name: "Second guest house", osm: w938419399, turn: 25, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9},
+   phases: [[1989, now, whole]],
+   built: "about 1989, an estimate",
+   text: "One of the houses built below the president's palace. Later it became part of a holiday resort. What it was built for is an estimate.", wiki: Babylon}
+- {id: guest-house-3, name: "Third guest house", osm: w938419400, turn: 22, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9},
+   phases: [[1989, now, whole]],
+   built: "about 1989, an estimate",
+   text: "One of the houses built below the president's palace. Later it became part of a holiday resort. What it was built for is an estimate.", wiki: Babylon}
+- {id: guest-house-4, name: "Fourth guest house", osm: w646938691, turn: 25, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9},
+   phases: [[1989, now, whole]],
+   built: "about 1989, an estimate",
+   text: "One of the houses built below the president's palace. Later it became part of a holiday resort. What it was built for is an estimate.", wiki: Babylon}
+- {id: palace-hall, name: "Hall below the palace", osm: w938419398, turn: 124, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9},
+   phases: [[1989, now, whole]],
+   built: "about 1989, an estimate",
+   text: "One of the houses built below the president's palace. Later it became part of a holiday resort. What it was built for is an estimate.", wiki: Babylon}
+- {id: festival-villa-1, name: "First house by the lake", osm: r16857033, turn: 168, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 6},
+   phases: [[1987, now, whole]],
+   built: "about 1987, an estimate",
+   text: "A house by the lake that was made beside the theatre when the ruins were rebuilt for the Babylon Festival.", wiki: Babylon}
+- {id: festival-villa-2, name: "Second house by the lake", osm: r16857036, turn: 168, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 6},
+   phases: [[1987, now, whole]],
+   built: "about 1987, an estimate",
+   text: "A house by the lake that was made beside the theatre when the ruins were rebuilt for the Babylon Festival.", wiki: Babylon}
+- {id: festival-villa-3, name: "Third house by the lake", osm: w1232481489, turn: 168, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 6},
+   phases: [[1987, now, whole]],
+   built: "about 1987, an estimate",
+   text: "A house by the lake that was made beside the theatre when the ruins were rebuilt for the Babylon Festival.", wiki: Babylon}
+- {id: festival-villa-4, name: "Fourth house by the lake", osm: r16857024, turn: 168, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 6},
+   phases: [[1987, now, whole]],
+   built: "about 1987, an estimate",
+   text: "A house by the lake that was made beside the theatre when the ruins were rebuilt for the Babylon Festival.", wiki: Babylon}
+- {id: camp-alpha, name: "Camp Alpha", at: [32.54081, 44.42752], turn: 168, rank: 2, evidence: inferred,
+   shape: {kind: sheds, width: 110, depth: 60, height: 4, count: 6},
+   phases: [[2003, 2005, whole]],
+   built: "2003",
+   text: "American marines and then Polish troops had their base among the ruins until 2005. They levelled ground, dug more than twelve trenches into old layers and crushed old pavements with heavy vehicles. The place of the tents is an estimate.", wiki: Babylon}
+- {id: camp-helipad, name: "Helicopter ground of Camp Alpha", at: [32.54297, 44.42667], turn: 168, rank: 4, evidence: inferred,
+   shape: {kind: steps, width: 110, depth: 70, height: 0.4},
+   phases: [[2003, 2005, whole]],
+   built: "2003",
+   text: "A part of the site was levelled for helicopters, amid heavy criticism. The place is an estimate.", wiki: Babylon}
+
+# Hillah
+- {id: radd-al-shams-dome, name: "Dome of Mashhad al-Shams", osm: w1156606501, turn: 200, rank: 1, evidence: standing,
+   shape: {kind: muqarnas, diameter: 9, height: 22, drum: 7},
+   phases: [[1120, now, whole]],
+   built: "in the time of the Seljuks, about the 12th century",
+   text: "A cone of niches, 22 metres high, over the place where the sun is said to have stood still so that Ali could say his prayer. Local tradition puts a Babylonian temple of the sun here. In 2022 cracks were found in the dome.", wiki: ar:مشهد_رد_الشمس}
+- {id: radd-al-shams, name: "Mashhad al-Shams", osm: r15633339, turn: 200, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 5},
+   phases: [[1000, now, whole]],
+   built: "10th or 11th century, much rebuilt",
+   text: "The mosque beside the dome, made under the Buyids, with an open court and a small graveyard.", wiki: ar:مشهد_رد_الشمس}
+- {id: hillah-great-mosque, name: "Great Mosque of Hillah", osm: w617323883, turn: 200, rank: 2, evidence: inferred,
+   shape: {kind: cairene, width: 30, depth: 48, height: 7, court: [18, 16], domes: [{at: [0, -10], diameter: 9, top: 14, style: green}], minarets: [{at: [11, 19], height: 24, style: iraqi}], colour: brick},
+   phases: [[1713, now, whole]],
+   built: "1713, for the governor Yusuf Bey",
+   text: "The mosque by the great market. In June 1920 the people met here to demand independence, days before the revolt against the British. It is taken to be the mosque that OpenStreetMap has beside the market.", wiki: ar:الحلة}
+- {id: hillah-souk, name: "Great Market of Hillah", at: [32.48183, 44.43862], turn: 161, rank: 2, evidence: standing,
+   shape: {kind: bazaar, width: 9, height: 6, path: [[32.48375, 44.43784], [32.48251, 44.43834], [32.48115, 44.43889], [32.47992, 44.43939]]},
+   phases: [[1720, now, whole]],
+   built: "at the latest in the 18th century",
+   text: "The covered market near the Old Bridge, with side streets for goldsmiths and cloth. Until the 1970s its booksellers were known far around.", wiki: ar:الحلة}
+- {id: hillah-small-souk, name: "Market of the eastern bank", at: [32.48100, 44.44170], turn: 80, rank: 4, evidence: inferred,
+   shape: {kind: bazaar, width: 7, height: 5, path: [[32.48109, 44.44106], [32.48090, 44.44234]]},
+   phases: [[1790, now, whole]],
+   built: "end of the 18th century",
+   text: "Suq al-Ammar in the smaller half of the city, where merchants bought grain and dates from the villages. Its place is an estimate.", wiki: ar:الحلة}
+- {id: mahdi-shrine, name: "Shrine of the Mahdi", at: [32.48100, 44.43818], turn: 200, rank: 4, evidence: inferred,
+   shape: {kind: cairene, width: 13, depth: 15, height: 6, domes: [{at: [0, -3], diameter: 7, top: 12, style: green}], colour: brick},
+   phases: [[1300, now, whole]],
+   built: "in the Middle Ages, an estimate",
+   text: "A shrine in the great market that is ascribed to the hidden twelfth imam. Hillah was a centre of Shia learning from the 12th to the 15th century. The building's place and look are estimates.", wiki: ar:الحلة}
+- {id: sharqiya-school, name: "First school of Hillah", at: [32.48379, 44.43914], turn: 80, rank: 4, evidence: inferred,
+   shape: {kind: block, width: 32, depth: 18, height: 8, style: brick},
+   phases: [[1920, 1990, whole]],
+   built: "about 1920",
+   text: "The Sharqiya school began in 1918 with twenty children on the upper floor of the Great Mosque, and then moved to a house by the river. The place and both later years are estimates.", wiki: Hillah}
+- {id: hillah-station, name: "Hillah railway station", osm: w1229695820, turn: 284, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 7},
+   phases: [[1975, now, whole]],
+   built: "an estimate",
+   text: "The station on the line from Baghdad to Basra. The year of the building is an estimate.", wiki: ar:الحلة}
+- {id: hillah-silo, name: "Grain silo of Hillah", at: [32.52107, 44.44735], turn: 38, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 120, depth: 28, height: 42, style: concrete},
+   phases: [[1978, now, whole]],
+   built: "an estimate",
+   text: "Silos and stores for the grain of the province, with a rail yard. Only its place is known, so its year and height are estimates.", wiki: ar:الحلة}
+- {id: marjan-heart, name: "Heart centre of Marjan Hospital", osm: w1296068076, turn: 168, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14},
+   phases: [[2008, now, whole]],
+   built: "an estimate",
+   text: "A centre for the heart in the grounds of Marjan Hospital, one of five public hospitals of the city. The year is an estimate.", wiki: ar:الحلة}
+- {id: marjan-oncology, name: "Cancer centre of Marjan Hospital", osm: w1296068074, turn: 168, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12},
+   phases: [[2010, now, whole]],
+   built: "an estimate",
+   text: "A centre for treating cancer in the grounds of Marjan Hospital. The year is an estimate.", wiki: ar:الحلة}
+- {id: marjan-lungs, name: "Intensive care of Marjan Hospital", osm: w1296068079, turn: 168, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10},
+   phases: [[1985, now, whole]],
+   built: "an estimate",
+   text: "A ward of Marjan Hospital, which teaches the students of the university. The year is an estimate.", wiki: ar:الحلة}
+- {id: marjan-digestive, name: "Digestive centre of Marjan Hospital", osm: w1296068073, turn: 168, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 11},
+   phases: [[2005, now, whole]],
+   built: "an estimate",
+   text: "A part of Marjan Hospital. The year is an estimate.", wiki: ar:الحلة}
+- {id: bdc-mall, name: "BDC Mall", osm: w1297157468, turn: 168, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 21},
+   phases: [[2016, now, whole]],
+   built: "an estimate",
+   text: "A shopping centre of five floors by the Bab al-Hussein bridge. The year is an estimate.", wiki: ar:الحلة}
+- {id: hillah-museum, name: "Hillah Contemporary Museum", osm: w1284793901, turn: 168, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 7},
+   phases: [[1950, now, whole]],
+   built: "an estimate",
+   text: "The city's museum of its last centuries, in a house by the river. The year is an estimate.", wiki: ar:الحلة}
+- {id: hillah-municipality, name: "Municipality of Hillah", osm: w1284795895, turn: 168, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 8},
+   phases: [[1960, now, whole]],
+   built: "an estimate",
+   text: "The city hall, by the river. The year is an estimate.", wiki: ar:الحلة}
+- {id: imam-kadhim-college, name: "Imam al-Kadhim College", osm: r19655161, turn: 168, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12},
+   phases: [[2008, now, whole]],
+   built: "an estimate",
+   text: "A college of Islamic studies and other subjects. The year is an estimate.", wiki: ar:الحلة}
+- {id: women-hospital, name: "Babylon hospital for women and children", at: [32.47507, 44.43324], turn: 140, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 90, depth: 40, height: 17, style: concrete},
+   phases: [[1985, now, whole]],
+   built: "an estimate",
+   text: "A public hospital near the shrine gate of the old town. Its place is OpenStreetMap's, its year and shape are estimates.", wiki: ar:الحلة}
+- {id: turkish-hospital, name: "Imam al-Sadiq Hospital", at: [32.46809, 44.40733], turn: 171, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 150, depth: 60, height: 28, style: concrete},
+   phases: [[2017, now, whole]],
+   built: "2010s",
+   text: "A teaching hospital that people call the Turkish Hospital, after the firm that built it. Its place is OpenStreetMap's, its year and shape are estimates.", wiki: ar:الحلة}
+- {id: nursing-college, name: "College of Nursing", at: [32.46112, 44.41883], turn: 8, rank: 4, evidence: inferred,
+   shape: {kind: block, width: 80, depth: 40, height: 13, style: concrete},
+   phases: [[2005, now, whole]],
+   built: "an estimate",
+   text: "A college of the University of Babylon, which was founded in 1991 and has its main grounds south of the city.", wiki: ar:الحلة}
+- {id: street-60-flats, name: "Flats on Street 60", at: [32.47061, 44.40885], turn: 178, rank: 4, evidence: inferred,
+   shape: {kind: block, width: 110, depth: 16, height: 14, style: flats},
+   phases: [[1985, now, whole]],
+   built: "an estimate",
+   text: "Blocks of flats on the widest street of the city, where most houses are low. The year and the shape are estimates.", wiki: ar:الحلة}
+- {id: water-tower, name: "Water tower of Hillah", at: [32.49502, 44.42846], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: rotunda, diameter: 16, height: 20, surface: concrete},
+   phases: [[1965, now, whole]],
+   built: "an estimate",
+   text: "A water tower of 20 metres. Its year is an estimate.", wiki: ar:الحلة}
+- {id: sharifa-shrine, name: "Shrine of Sharifa bint al-Hasan", at: [32.46616, 44.34399], turn: 200, rank: 2, evidence: standing,
+   shape: {kind: cairene, width: 70, depth: 80, height: 9, court: [44, 34], domes: [{at: [0, -16], diameter: 13, top: 24, style: green}], minarets: [{at: [27, 32], height: 32, style: iraqi}], colour: brick},
+   phases: [[1800, 1995, early, {kind: cairene, width: 18, depth: 18, height: 6, domes: [{at: [0, -4], diameter: 8, top: 13, style: green}], colour: brick}], [1995, now, whole]],
+   built: "an old shrine, rebuilt large in our time",
+   text: "The shrine of a daughter of Hasan, the second imam, among the palm groves on the way to Kufa. Pilgrims ask her for healing. The years are estimates.", wiki: ar:الحلة}
+- {id: mosque-south, name: "Mosque on the southern road", osm: w617323882, turn: 200, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 44, depth: 46, height: 7, domes: [{at: [0, -9], diameter: 17.0, top: 13, style: green}], minarets: [{at: [17, 18], height: 24, style: iraqi}], colour: brick},
+   phases: [[1975, now, whole]],
+   built: "an estimate",
+   text: "A mosque whose own name OpenStreetMap does not have. Its year and look are estimates.", wiki: ar:الحلة}
+- {id: mosque-far-south, name: "Small mosque in the south", osm: w617172760, turn: 200, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 15, depth: 16, height: 7, domes: [{at: [0, -3], diameter: 6.0, top: 13, style: green}], minarets: [{at: [6, 6], height: 24, style: iraqi}], colour: brick},
+   phases: [[1980, now, whole]],
+   built: "an estimate",
+   text: "A mosque whose own name OpenStreetMap does not have. Its year and look are estimates.", wiki: ar:الحلة}
+- {id: mosque-hospital, name: "Mosque of Marjan Hospital", osm: w1296068080, turn: 200, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 24, depth: 26, height: 7, domes: [{at: [0, -5], diameter: 9.0, top: 13, style: green}], minarets: [{at: [9, 10], height: 24, style: iraqi}], colour: brick},
+   phases: [[1990, now, whole]],
+   built: "an estimate",
+   text: "A mosque whose own name OpenStreetMap does not have. Its year and look are estimates.", wiki: ar:الحلة}
+- {id: mosque-north, name: "Mosque in the north of Hillah", osm: w1296473673, turn: 200, rank: 4, evidence: standing,
+   shape: {kind: cairene, width: 20, depth: 23, height: 7, domes: [{at: [0, -5], diameter: 8.0, top: 13, style: green}], minarets: [{at: [8, 9], height: 24, style: iraqi}], colour: brick},
+   phases: [[1990, now, whole]],
+   built: "an estimate",
+   text: "A mosque whose own name OpenStreetMap does not have. Its year and look are estimates.", wiki: ar:الحلة}
+- {id: gas-power-station, name: "Hillah gas power station", at: [32.54221, 44.32127], turn: 7, rank: 3, evidence: standing,
+   shape: {kind: power, width: 90, depth: 40, height: 16, top: 32, chimneys: [[-30, 0], [0, 0], [30, 0]]},
+   phases: [[2012, now, whole]],
+   built: "2012",
+   text: "Gas turbines that make power for the province, by the road to Karbala. The shape is an estimate.", wiki: ar:الحلة}
+- {id: ibn-idris-shrine, name: "Shrine of Ibn Idris al-Hilli", at: [32.47840, 44.43423], turn: 200, rank: 4, evidence: inferred,
+   shape: {kind: cairene, width: 16, depth: 20, height: 6, domes: [{at: [0, -4], diameter: 8, top: 14, style: green}], colour: brick},
+   phases: [[1290, now, whole]],
+   built: "in the Middle Ages, much rebuilt",
+   text: "The tomb of a scholar of law from Hillah, of the 12th century. Its place in the old town and its look are estimates.", wiki: ar:الحلة}
+- {id: muhaqqiq-shrine, name: "Shrine of al-Muhaqqiq al-Hilli", at: [32.48316, 44.43605], turn: 200, rank: 4, evidence: inferred,
+   shape: {kind: cairene, width: 16, depth: 20, height: 6, domes: [{at: [0, -4], diameter: 8, top: 14, style: green}], colour: brick},
+   phases: [[1290, now, whole]],
+   built: "in the Middle Ages, much rebuilt",
+   text: "The tomb of a great teacher of Shia law from the 13th century, when students came to Hillah from far away. Its place in the old town and its look are estimates.", wiki: ar:الحلة}
+- {id: ibn-tawus-shrine, name: "Shrine of Ibn Tawus", at: [32.48613, 44.43466], turn: 200, rank: 4, evidence: inferred,
+   shape: {kind: cairene, width: 16, depth: 20, height: 6, domes: [{at: [0, -4], diameter: 8, top: 14, style: green}], colour: brick},
+   phases: [[1290, now, whole]],
+   built: "in the Middle Ages, much rebuilt",
+   text: "The tomb of a scholar of the 13th century, when Hillah was spared by the Mongols. The people of the city call it by the name of Sayyid Ali Abu al-Nur. Its place in the old town and its look are estimates.", wiki: ar:الحلة}
+- {id: rushdiya-school, name: "Ottoman school", at: [32.48172, 44.43786], turn: 80, rank: 4, evidence: inferred,
+   shape: {kind: block, width: 28, depth: 16, height: 8, style: brick},
+   phases: [[1890, 1916, whole]],
+   built: "late 19th century, an estimate",
+   text: "The Rushdiya, one of the modern schools that the Ottomans opened, with lessons in Turkish, stood by the market. The place and the years are estimates.", wiki: Hillah}
+- {id: hammurabi-statue, name: "Statue of Hammurabi", at: [32.54261, 44.42571], turn: 260, rank: 3, evidence: inferred,
+   shape: {kind: statue, height: 7},
+   phases: [[1980, now, whole]],
+   built: "20th century",
+   text: "A work of Salman Dawood, an artist of Hillah, near the ruins. Its exact place and year are estimates.", wiki: ar:الحلة}
+- {id: egibi-house, name: "House of the Egibi family", at: [32.53317, 44.42677], turn: 168, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 34, depth: 36, height: 7, courts: [[0, 2, 14, 15]], plain: true},
+   phases: [[-600, -480, whole]],
+   built: "6th century BCE",
+   text: "About 1,700 tablets tell of five generations of this family of Shuanna, who traded in dates and grain, lent money, and served kings from Nebuchadnezzar II to Xerxes. Which house was theirs is not known.", wiki: Babylon}
+- {id: street-shrine, name: "Street altar", at: [32.53737, 44.42451], turn: 78, rank: 4, evidence: inferred,
+   shape: {kind: babylonian, width: 7, depth: 6, height: 4},
+   phases: [[-1100, -688, whole], [-660, 1, whole]],
+   built: "at the latest in the 11th century BCE",
+   text: "The list of the city's temples counts hundreds of small altars, seats and niches of gods in the streets. This is one example, at a crossing in Merkes.", wiki: Babylon}
