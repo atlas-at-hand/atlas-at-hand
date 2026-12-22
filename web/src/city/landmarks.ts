@@ -21,6 +21,7 @@ import { colonnades, nabtemple, rockcut } from './petra';
 import { chaukhandi, dhamek, ghat, lat, mahal, nagara, trussed } from './varanasi';
 import { bottle, catenary, deckarch, earthwork, henge, post, steamboat, thatched } from './cahokia';
 import { reedboat, reedhall, shaftgrave, shelter, ziggurat } from './ur';
+import { anu, conecourt, gareus, karaindash, tripartite } from './uruk';
 import { boulders, daga, monoliths, stonecone } from './zimbabwe';
 import { caballitos, ciudadela, huaca } from './chimu';
 import { beehive, liongate, palatial, postern, rundbau, shaftgraves } from './mycenae';
@@ -443,6 +444,11 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'icehouse': return icehouse(out, shape, look);
     case 'portals': return portals(out, shape, look);
     case 'yurts': return yurts(out, shape, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'tripartite': return tripartite(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'conecourt': return conecourt(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'anu': return anu(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'karaindash': return karaindash(out, shape);
+    case 'gareus': return gareus(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

@@ -708,10 +708,10 @@ export type Shape =
   | { kind: 'kaba'; side: number; height: number; stair?: number }
   /** The tents of 1971 in `rows` around a fountain, and the `great` ones for the welcome and the feast, `ahead` of it. As a ruin their frames. */
   | { kind: 'tentcity'; radius: number; rows: number; tents: number; great?: { honour: number; hall: [width: number, depth: number]; ahead: number } }
-  /** Troy (troy.ts). A long hall with an open `porch` as deep as given, a paved ramp that rises to its back, an excavator's trench between its heaps, and the wooden horse. */
+  /** Troy (troy.ts). A long hall with an open `porch` as deep as given, a paved ramp that rises to its back, an excavator's trench between its heaps (`bare` where no grass grows), and the wooden horse. */
   | { kind: 'megaron'; width: number; depth: number; height: number; porch: number }
   | { kind: 'ramp'; width: number; depth: number; height: number }
-  | { kind: 'trench'; width: number; depth: number; height: number }
+  | { kind: 'trench'; width: number; depth: number; height: number; bare?: boolean }
   | { kind: 'horse'; width: number; depth: number; height: number }
   /**
    * Petra (petra.ts). A front cut into a cliff, `facade` wide and high, with the piece of cliff around it, `width` by `depth` by `height`. Its place
@@ -1056,6 +1056,21 @@ export type Shape =
   | { kind: 'portals'; width: number; depth: number; height: number; count: number }
   /** A camp of `count` round felt tents inside `radius`. */
   | { kind: 'yurts'; radius: number; count: number; height: number }
+  /**
+   * Uruk (uruk.ts). A temple or hall with a long hall between rows of rooms, on a `podium` so many metres high. `cross` gives the hall a wider
+   * head, `skin` is what covers its walls, and `altar` a table for offerings before its front.
+   */
+  | { kind: 'tripartite'; width: number; depth: number; height: number; podium?: number; skin?: 'mud' | 'lime' | 'red' | 'stone' | 'cones'; cross?: boolean; altar?: boolean }
+  /**
+   * A court with cones of coloured clay in its walls, or a hall of `pillars` (rows, how many in each, how thick), `roofed` or open, round or
+   * `square`. `benches` makes it a sunken court with steps so many metres high around it.
+   */
+  | { kind: 'conecourt'; width: number; depth: number; height: number; pillars?: [rows: number, count: number, thick: number]; roofed?: boolean; square?: boolean; benches?: number }
+  /** A high terrace of mud brick that leans in to its `top`, with a white `temple` (width, depth, height) on it. Not whole, it is the mound that was left. */
+  | { kind: 'anu'; width: number; depth: number; height: number; top: [width: number, depth: number]; temple?: [width: number, depth: number, height: number] }
+  /** The Kassite temple with gods and goddesses of moulded brick, and the Parthian temple of Gareus. */
+  | { kind: 'karaindash'; width: number; depth: number; height: number }
+  | { kind: 'gareus'; width: number; depth: number; height: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';

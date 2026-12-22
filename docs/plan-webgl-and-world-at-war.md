@@ -1401,6 +1401,18 @@ Merv in Turkmenistan, a row of cities side by side, each begun next to the one b
 - **Size:** 9 MB in 246 tiles, with 133,000 houses through time, of which 46,000 are today's, and 473,000 trees. Deriving takes 2 to 3 minutes.
 - **Known flaws:** the thin canals are drawn wider than they are, or they would break up into dots. The walls of the ruins are as even as banks, without the gaps and slopes that rain has cut. From 1221 the ground of Abdullah Khan Kala is already bare in the shape of the town that was built in 1409.
 
+## The city of Uruk (2026-12-22)
+
+The first great city, from two villages by the marsh about 5000 BCE to World Heritage in the desert in 32 stages: the Ubaid shrines, the cones of stone, the Limestone Temple, the halls of Eanna, the first tablets, the White Temple, the Uruk Vase and the Mask, the wall, Gilgamesh, the treaty with Lagash, Lugalzagesi and Sargon, Utu-hengal, Ur-Nammu's ziggurat, the fall of Ur, Sin-kashid's palace, the empty city, Karaindash's temple, Merodach-baladan, Ishtar's estate, the end of its archives, the Bit Resh and the Irigal, the fire, the last tablet, Gareus, the end of the city, Loftus, the German digs, the war of 2003 and 2016.
+
+- **What is known:** 114 landmarks. The city wall, the ziggurat and the Stone Building stand where OpenStreetMap has them. The early buildings of Eanna and the district of Anu, and the temples and courts of the last thousand years, follow plans on Wikimedia Commons that the wall sets on the ground, to 10 metres in the middle case. Five new shapes draw the halls between rows of rooms, the courts and pillars with cones of clay, the terrace of the White Temple, Karaindash's temple and that of Gareus.
+- **What is estimated:** every ordinary house, since no quarter of the great time has been dug, all streets, the canals' lines and years, the marshes, the villages, the year the Euphrates left (drawn at 900 BCE), the places of the gates and of the temples known only from texts, and nearly all heights.
+- **Debated, and said so in the texts:** the dates of Eanna's levels, on which the articles differ by a century or two, whether its halls were temples, how Uruk's culture reached Syria, how many people lived here (25,000 to 80,000), whether Gilgamesh lived, and who began the Rammed-Earth Building.
+- **Known flaws:** the mounds are in the ground at all dates, so the first villages stand on hills that their own ruins made. The city wall shows as a low bank before it was built. What lay sunk in the ground, such as the Great Court, stands between banks. Only the north of al-Khidhr fits in the square.
+- **Shared code:** `ur/fabric.py` takes its turns, sacks and sizes of lots as arguments, with Ur's as the defaults, so that both cities use it. The excavators' trench of Troy (`troy.ts`) can have banks without grass.
+- **Speed** on an M1 MacBook, with other work running: 38 frames a second in 2800 BCE, 36 in 200 BCE and 29 today. Ur had 30 in 2030 BCE in the same run.
+- **Size:** 110,541 houses and 24,657 trees in 253 tiles, 5.5 MB. The derivation takes 2 minutes.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

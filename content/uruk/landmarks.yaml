@@ -1,0 +1,610 @@
+# The landmarks of Uruk and al-Khidhr, with the recipe each one is drawn from (web/src/city/landmarks.ts knows the shapes).
+# at: its place. turn: the compass direction its front faces. osm: a building of OpenStreetMap, for its outline and place.
+# phases: [from, until, look, and a shape of its own if it changed]. `now` is today. rank: 1 shows its name first.
+# evidence: standing, excavated (its plan is known from remains) or inferred (its place, its plan or both are not known).
+# Years are astronomical: -3299 is 3300 BCE. Those before 2300 BCE can be wrong by a century or two, and articles differ on the levels of
+# Eanna. Places and sizes in Eanna follow plans by Lamassu Design Gurdjieff, and those of the last age a plan by Zunkir (Wikimedia Commons, CC BY-SA 3.0).
+# What stood above the ground is a simple reconstruction, and all heights are guesses unless the text gives one.
+#
+# New here: halls and temples of the time of Uruk (tripartite), courts and pillar halls with cones of clay (conecourt), the terrace of the
+# White Temple (anu), the temple of Karaindash (karaindash) and that of Gareus (gareus), all in web/src/city/uruk.ts.
+
+# The first villages
+- {id: ubaid-eanna, name: "First shrine at Eanna", at: [31.32300, 45.64016], turn: 48.8, rank: 3, evidence: inferred,
+   shape: {kind: tripartite, width: 14, depth: 18, height: 4.5, podium: 0.8, altar: true},
+   phases: [[-4299, -3650, whole]],
+   built: "about 4300 BCE, an estimate",
+   text: "The Stone-Cone Temple and the Limestone Temple were built over shrines of the Ubaid time. This one stands for them. Its place and shape are guesses.", wiki: "Uruk"}
+- {id: ubaid-kullaba-1, name: "First temple of Kullaba", at: [31.32314, 45.63524], turn: 40, rank: 3, evidence: excavated,
+   shape: {kind: tripartite, width: 12, depth: 17, height: 4.5, podium: 0.6, altar: true},
+   phases: [[-4299, -3800, whole]],
+   built: "about 4300 BCE, an estimate",
+   text: "Two buildings of the Ubaid time, perhaps temples, lay below the Stone Building. Their shapes here are guesses.", wiki: "fr:Uruk"}
+- {id: ubaid-kullaba-2, name: "Second temple of Kullaba", at: [31.32344, 45.63488], turn: 40, rank: 4, evidence: excavated,
+   shape: {kind: tripartite, width: 11, depth: 15, height: 4.2, podium: 0.5},
+   phases: [[-4199, -3600, whole]],
+   built: "about 4200 BCE, an estimate",
+   text: "The second of the two buildings of the Ubaid time that lay below the Stone Building.", wiki: "fr:Uruk"}
+- {id: reed-hall-eanna, name: "Reed hall of Eanna", at: [31.32248, 45.64076], turn: 20, rank: 4, evidence: inferred,
+   shape: {kind: reedhall, width: 6, depth: 18, height: 5},
+   phases: [[-4990, -3700, whole]],
+   built: "an example",
+   text: "A hall of bundled reeds like the mudhif that the people of the marshes still build. A stone trough from Uruk shows one of about 3300 BCE. The first villagers may have had them too.", wiki: "Mudhif"}
+- {id: reed-hall-kullaba, name: "Reed hall of Kullaba", at: [31.32246, 45.63453], turn: 70, rank: 4, evidence: inferred,
+   shape: {kind: reedhall, width: 5, depth: 14, height: 4.5},
+   phases: [[-4990, -3800, whole]],
+   built: "an example",
+   text: "An example of the halls that people build from the reeds of the marsh.", wiki: "Mudhif"}
+- {id: reed-boat-1, name: "Boat of reeds", at: [31.32237, 45.65858], turn: 355, rank: 4, evidence: inferred,
+   shape: {kind: reedboat, width: 3.5, depth: 11, height: 6},
+   phases: [[-4990, -3400, whole]],
+   built: "an example",
+   text: "The Euphrates carried rafts and small boats, and was once rich in fish, where it went over into the marshes.", wiki: "de:Uruk"}
+
+# Eanna, levels VI and V
+- {id: stone-cone-temple, name: "Stone-Cone Temple", at: [31.32472, 45.63783], turn: 48.8, rank: 1, evidence: excavated,
+   shape: {kind: tripartite, width: 20.9, depth: 31.1, height: 8, podium: 0.8, skin: cones},
+   phases: [[-3499, -3300, whole], [-3300, -3270, ruin], [1932, 1990, floor]],
+   built: "about 3500 BCE; articles put it in level VI or V",
+   text: "Cones of red, white and grey stone pressed into its walls make the first known mosaic. It stood inside a wall of limestone with buttresses. Later it was torn down with force and its goods buried in the Riemchen Building.", wiki: "Uruk"}
+- {id: limestone-temple, name: "Limestone Temple", at: [31.32400, 45.64064], turn: 48.8, rank: 1, evidence: excavated,
+   shape: {kind: tripartite, width: 29.6, depth: 78.5, height: 13, podium: 2, skin: cones},
+   phases: [[-3399, -3240, whole], [-3240, -3200, floor], [1930, now, floor]],
+   built: "about 3400 BCE, level V",
+   text: "About 78 by 30 metres, larger than any building before it in Sumer. The stone came from an outcrop some 60 kilometres away. Whether all its walls were of stone or only their foot is not known. They had cones of clay too.", wiki: "Uruk"}
+
+# Eanna, level IVb
+- {id: riemchen, name: "Riemchen Building", at: [31.32489, 45.63790], turn: 48.8, rank: 2, evidence: excavated,
+   shape: {kind: tripartite, width: 18.5, depth: 17.4, height: 4.5, skin: red},
+   phases: [[-3299, -3200, whole], [1931, 1975, floor]],
+   built: "about 3300 BCE, level IVb",
+   text: "A small building sunk into the ground where the Stone-Cone Temple had stood, full of burned vessels and other goods. A fire was kept in it. It gave its name to the small square bricks of the age, 16 centimetres thick.", wiki: "Uruk"}
+- {id: temple-a, name: "Building A", at: [31.32348, 45.64005], turn: 48.8, rank: 3, evidence: excavated,
+   shape: {kind: tripartite, width: 33.9, depth: 20.2, height: 9, skin: lime, cross: false},
+   phases: [[-3299, -3200, whole], [1931, 1975, floor]],
+   built: "about 3300 BCE, level IVb",
+   text: "A hall between two rows of rooms, 738 square metres, the usual plan of the great buildings of the time.", wiki: "Uruk"}
+- {id: temple-b, name: "Building B", at: [31.32383, 45.63951], turn: 48.8, rank: 3, evidence: excavated,
+   shape: {kind: tripartite, width: 14.3, depth: 23.9, height: 8, skin: lime},
+   phases: [[-3299, -3200, whole], [1931, 1975, floor]],
+   built: "about 3300 BCE, level IVb",
+   text: "A smaller hall between rows of rooms, 338 square metres.", wiki: "Uruk"}
+- {id: building-f, name: "Building F", at: [31.32450, 45.63873], turn: 48.8, rank: 4, evidence: excavated,
+   shape: {kind: tripartite, width: 27.8, depth: 16.1, height: 7.5, skin: mud},
+   phases: [[-3299, -3200, whole], [1931, 1975, floor]],
+   built: "about 3300 BCE, level IVb",
+   text: "One of four halls of much the same plan around a court. Nobody knows if gods, officials or guests used them.", wiki: "Uruk"}
+- {id: building-g, name: "Building G", at: [31.32450, 45.63911], turn: 48.8, rank: 4, evidence: excavated,
+   shape: {kind: tripartite, width: 20, depth: 36.3, height: 8, skin: mud},
+   phases: [[-3299, -3200, whole], [1931, 1975, floor]],
+   built: "about 3300 BCE, level IVb",
+   text: "One of the halls around the northern court, 734 square metres.", wiki: "Uruk"}
+- {id: building-h, name: "Building H", at: [31.32479, 45.63918], turn: 48.8, rank: 4, evidence: excavated,
+   shape: {kind: tripartite, width: 24.8, depth: 15.9, height: 7.5, skin: mud},
+   phases: [[-3299, -3200, whole], [1931, 1975, floor]],
+   built: "about 3300 BCE, level IVb",
+   text: "One of the halls around the northern court, 628 square metres.", wiki: "Uruk"}
+- {id: building-k, name: "Building K", at: [31.32415, 45.63911], turn: 48.8, rank: 4, evidence: excavated,
+   shape: {kind: tripartite, width: 13.9, depth: 13.7, height: 7, skin: mud},
+   phases: [[-3299, -3200, whole]],
+   built: "about 3300 BCE, level IVb",
+   text: "A small building beside the square building E.", wiki: "Uruk"}
+- {id: building-j, name: "Building J", at: [31.32400, 45.63872], turn: 48.8, rank: 4, evidence: excavated,
+   shape: {kind: tripartite, width: 15.2, depth: 13.3, height: 6, skin: mud},
+   phases: [[-3299, -3200, whole]],
+   built: "about 3300 BCE, level IVb",
+   text: "A small building in the west of Eanna. Only parts of its plan are known.", wiki: "Uruk"}
+- {id: building-e, name: "Square Building E", at: [31.32367, 45.63898], turn: 48.8, rank: 2, evidence: excavated,
+   shape: {kind: babylonian, width: 53.3, depth: 56.5, height: 7, courts: [[0, 0, 26, 26]], plain: true},
+   phases: [[-3299, -3100, whole], [1931, 1975, floor]],
+   built: "about 3300 BCE, level IVb, or earlier",
+   text: "Four halls around a square court, each open to it through many doors, 2,905 square metres. It was first taken for a palace and later for a place where many people met.", wiki: "Uruk"}
+- {id: cone-court, name: "Court of the cone mosaics", at: [31.32361, 45.64023], turn: 48.8, rank: 1, evidence: excavated,
+   shape: {kind: conecourt, width: 35.2, depth: 22.4, height: 6},
+   phases: [[-3299, -3200, whole], [1931, 1960, floor]],
+   built: "about 3300 BCE, level IVb",
+   text: "The walls of this court were set with cones of clay, their heads dipped in red, black and white, in stripes, zigzags and lozenges. A piece of the walls stands in Berlin.", wiki: "de:Stiftmosaik"}
+- {id: round-pillars, name: "Hall of the round pillars", at: [31.32375, 45.64005], turn: 48.8, rank: 2, evidence: excavated,
+   shape: {kind: conecourt, width: 10.9, depth: 22.8, height: 7, pillars: [2, 4, 2.6], roofed: true},
+   phases: [[-3299, -3200, whole], [1931, 1960, floor]],
+   built: "about 3300 BCE, level IVb",
+   text: "Two rows of thick round pillars covered with cones of clay, on a platform at the end of the mosaic court.", wiki: "Uruk"}
+- {id: temple-n, name: "Building N", at: [31.32392, 45.63993], turn: 48.8, rank: 4, evidence: inferred,
+   shape: {kind: tripartite, width: 26, depth: 24, height: 9, skin: cones},
+   phases: [[-3299, -3200, whole]],
+   built: "about 3300 BCE, level IVb",
+   text: "The third part of the Cone-Mosaic Temple, beside its hall and its court.", wiki: "ar:الوركاء"}
+
+# Eanna, level IVa
+- {id: temple-c, name: "Building C", at: [31.32414, 45.63938], turn: 48.8, rank: 2, evidence: excavated,
+   shape: {kind: tripartite, width: 54.8, depth: 24.3, height: 11, skin: lime, cross: true},
+   phases: [[-3199, -3080, whole], [-3080, -3050, ruin], [1931, 1990, floor]],
+   built: "about 3200 BCE, level IVa",
+   text: "A hall with a wider head, like a T, 1,314 square metres. It stood on a terrace made of the rubble of the halls before it.", wiki: "Uruk"}
+- {id: temple-d, name: "Building D", at: [31.32374, 45.63977], turn: 48.8, rank: 1, evidence: excavated,
+   shape: {kind: tripartite, width: 43.3, depth: 57.6, height: 14, skin: lime, cross: true},
+   phases: [[-3199, -3080, whole], [-3080, -3050, ruin], [1931, 1990, floor]],
+   built: "about 3200 BCE, level IVa",
+   text: "The greatest building of its time, some 80 by 50 metres, with deep niches all around. Its floor plan is known, its use is not.", wiki: "Uruk"}
+- {id: building-m, name: "Building M", at: [31.32439, 45.63866], turn: 48.8, rank: 4, evidence: excavated,
+   shape: {kind: tripartite, width: 30, depth: 14.8, height: 7, skin: mud},
+   phases: [[-3199, -3080, whole], [-3080, -3050, ruin]],
+   built: "about 3200 BCE, level IVa",
+   text: "A hall between rooms on the western edge of the great terrace.", wiki: "Uruk"}
+- {id: red-temple, name: "Red Temple", at: [31.32413, 45.64058], turn: 48.8, rank: 2, evidence: excavated,
+   shape: {kind: tripartite, width: 25, depth: 45.2, height: 9, skin: red},
+   phases: [[-3199, -3080, whole], [-3080, -3050, ruin]],
+   built: "about 3200 BCE, level IVa",
+   text: "It stood where the Limestone Temple had been and has its name from the red wash on its walls. Its height and the inside of its plan are guesses.", wiki: "Uruk"}
+- {id: great-hall, name: "Great Hall", at: [31.32455, 45.63899], turn: 48.8, rank: 3, evidence: excavated,
+   shape: {kind: tripartite, width: 41.5, depth: 21.1, height: 9, skin: lime},
+   phases: [[-3199, -3080, whole], [1931, 1975, floor]],
+   built: "about 3200 BCE, level IVa",
+   text: "A single wide hall, 821 square metres, on the great terrace.", wiki: "Uruk"}
+- {id: pillar-hall, name: "Pillar Hall", at: [31.32432, 45.63892], turn: 48.8, rank: 3, evidence: excavated,
+   shape: {kind: conecourt, width: 18, depth: 12, height: 6, pillars: [2, 3, 1.8], roofed: true, square: true},
+   phases: [[-3199, -3080, whole], [1931, 1960, floor]],
+   built: "about 3200 BCE, level IVa",
+   text: "An open hall on square pillars, covered with cones of clay on all sides, 219 square metres.", wiki: "Uruk"}
+- {id: great-court, name: "Great Court", at: [31.32416, 45.63833], turn: 48.8, rank: 2, evidence: excavated,
+   shape: {kind: conecourt, width: 53.3, depth: 54.3, height: 2, benches: 1.2},
+   phases: [[-3199, -2960, whole], [-2960, -2900, grass], [1932, 1990, grass]],
+   built: "about 3200 BCE, level IVa",
+   text: "A sunken court, 2,873 square metres, with two rows of benches around it covered in cones of clay. People may have met here. The map's ground has no holes, so the benches stand on a bank.", wiki: "Uruk"}
+
+# Eanna, level III
+- {id: baths, name: "Baths of Eanna", at: [31.32441, 45.63967], turn: 48.8, rank: 3, evidence: excavated,
+   shape: {kind: babylonian, width: 62, depth: 50, height: 4.5, courts: [[-14, 0, 18, 28], [16, 8, 16, 16]], plain: true},
+   phases: [[-3079, -2850, whole], [1931, 1960, floor]],
+   built: "about 3100 BCE, level III",
+   text: "Baths and a maze of rooms took the place of the great halls around the Great Court. The plan is simplified and the height is a guess.", wiki: "Uruk"}
+- {id: terrace-iii, name: "Terrace of Inanna", at: [31.32449, 45.64019], turn: 48.8, rank: 1, evidence: excavated,
+   shape: {kind: ziggurat, width: 46, depth: 42, height: 8.5, tiers: [[46, 42, 2], [18, 14, 8.5]], stair: [5, 6, 2], temple: white},
+   phases: [[-3049, -2105, whole]],
+   built: "about 3050 BCE, an estimate; level III",
+   text: "The old buildings were levelled for a terrace 2 metres high. What stood on it is gone, perhaps an early temple of Inanna. The ziggurat of Ur-Nammu came on the same place a thousand years later. The temple drawn here is a guess.", wiki: "fr:Uruk"}
+- {id: sammelfund, name: "Store of the Uruk Vase", at: [31.32509, 45.63947], turn: 48.8, rank: 2, evidence: inferred,
+   shape: {kind: block, width: 12, depth: 8, height: 3.6, style: plaster},
+   phases: [[-3049, -2850, whole]],
+   built: "about 3000 BCE, level III",
+   text: "Diggers found a hoard of temple goods here, and near it on 2 January 1934 the pieces of an alabaster vase, about a metre high, on which people bring gifts to Inanna. The building and its exact place are guesses. The vase was looted in April 2003 and given back, broken, that June.", wiki: "Warka_Vase"}
+- {id: mask, name: "Where the Mask of Uruk was found", at: [31.32498, 45.63992], turn: 48.8, rank: 2, evidence: inferred,
+   shape: {kind: shelter, width: 5, depth: 6, height: 2.8},
+   phases: [[1939, 1940, whole]],
+   built: "found on 22 February 1939",
+   text: "The face of a woman in white marble, 21 centimetres high, made about 3100 BCE. She may be Inanna. Thieves took it from the museum in Baghdad in April 2003, and military police found it that September. The place is an estimate.", wiki: "Mask_of_Warka"}
+- {id: lion-stele, name: "Stele of the lion hunt", at: [31.32485, 45.63900], turn: 48.8, rank: 2, evidence: inferred,
+   shape: {kind: stele, width: 0.8, depth: 0.5, height: 1.2},
+   phases: [[-3099, -2900, whole]],
+   built: "about 3200 BCE",
+   text: "A block of basalt on which a man with a band around his hair, perhaps the ruler, hunts lions with spear and bow. It lay in level III and looks older. Its place is an estimate.", wiki: "Uruk"}
+- {id: rammed-earth, name: "Rammed-Earth Building", at: [31.32460, 45.63922], turn: 48.8, rank: 2, evidence: excavated,
+   shape: {kind: babylonian, width: 75, depth: 104, height: 5, courts: [[0, 22, 30, 26], [-16, -26, 18, 18], [18, -26, 16, 18]], plain: true, roofless: true},
+   phases: [[-2349, -2333, whole], [-2333, -2200, ruin], [1931, 1960, floor]],
+   built: "about 2350 BCE, or about 2900 BCE",
+   text: "A maze of rooms on some 10,000 square metres, probably a palace. One article puts it at about 2900 BCE. Another thinks that Lugalzagesi began it and that Sargon's victory stopped the work, and so it is drawn here, without roofs.", wiki: "fr:Uruk"}
+
+# The district of Anu, or Kullaba
+- {id: white-temple, name: "White Temple on its terrace", at: [31.32320, 45.63528], turn: 40, rank: 1, evidence: excavated,
+   shape: {kind: anu, width: 66, depth: 60, height: 13, top: [46, 42], temple: [22.3, 17.5, 7]},
+   phases: [[-3799, -3500, whole, {kind: anu, width: 42, depth: 38, height: 5, top: [33, 29], temple: [16, 12, 5]}], [-3500, -3150, whole, {kind: anu, width: 56, depth: 50, height: 9, top: [41, 36], temple: [18, 14, 6]}], [-3150, -2900, whole], [-2900, -299, ruin], [1931, now, floor]],
+   built: "terrace from about 4000 BCE, temple about 3150 BCE",
+   text: "A temple of 22.3 by 17.5 metres, white with plaster, on a terrace 13 metres high that was raised again and again. Its walls still stand 3 metres high. That it belonged to the god Anu is a guess from the temple that stood here 3,000 years later.", wiki: "fr:Uruk"}
+- {id: stone-building, name: "Stone Building", at: [31.32351, 45.63488], turn: 29, rank: 2, evidence: excavated,
+   shape: {kind: tripartite, width: 25, depth: 30, height: 4, skin: stone},
+   phases: [[-3499, -3100, whole], [-3100, -2900, grass], [1965, now, floor]],
+   built: "about 3500 BCE; articles put it early in the 4th millennium or in level VI",
+   text: "A maze of limestone walls at the foot of the terrace, about 25 by 30 metres. Its diggers thought of an empty tomb, others think of a temple. It was destroyed on purpose and covered with layers of clay and stone.", wiki: "Uruk"}
+
+# The city of Inanna
+- {id: kiln-1, name: "Kilns of the potters", at: [31.32678, 45.63074], turn: 130, rank: 4, evidence: inferred,
+   shape: {kind: rotunda, diameter: 5, height: 2, dome: 1.8, surface: brick},
+   phases: [[-3600, -2900, whole]],
+   built: "an example",
+   text: "Three quarters of the potsherds of the time are plain bowls with a slanting rim, pressed in moulds by the thousand. Perhaps they held a worker's ration of barley. The place is a guess.", wiki: "Beveled_rim_bowl"}
+- {id: kiln-2, name: "Kiln in the north", at: [31.33407, 45.64390], turn: 130, rank: 4, evidence: inferred,
+   shape: {kind: rotunda, diameter: 5, height: 2, dome: 1.8, surface: brick},
+   phases: [[-3500, -2600, whole]],
+   built: "an example",
+   text: "Pots made on the fast wheel, bowls pressed in moulds and cones for the walls were fired in kilns like this. The place is a guess.", wiki: "Beveled_rim_bowl"}
+- {id: kiln-3, name: "Kiln in the south", at: [31.31680, 45.64063], turn: 130, rank: 4, evidence: inferred,
+   shape: {kind: rotunda, diameter: 5, height: 2, dome: 1.8, surface: brick},
+   phases: [[-3300, -2600, whole]],
+   built: "an example",
+   text: "An example of the many workshops. Texts name potters, smiths, weavers and brewers.", wiki: "Beveled_rim_bowl"}
+- {id: byre, name: "Reed byre of Inanna", at: [31.32004, 45.63126], turn: 60, rank: 3, evidence: inferred,
+   shape: {kind: reedhall, width: 8, depth: 24, height: 6},
+   phases: [[-3299, -2800, whole]],
+   built: "an example",
+   text: "Two lambs come out of a hut of reeds to the sheep beside it on a stone trough from Uruk, now in London. It may have been a holy thing in a temple of Inanna. The place is a guess.", wiki: "Uruk_Trough"}
+- {id: kushim, name: "House of Kushim", at: [31.32642, 45.63842], turn: 48.8, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 14, depth: 18, height: 4, style: plaster},
+   phases: [[-3199, -3000, whole]],
+   built: "about 3200 BCE",
+   text: "The sign Kushim on 18 tablets about barley may be the first name of a person ever written, or the title of an office. One tablet counts 28,086 measures of barley in 37 months. The house is imagined.", wiki: "Kushim_(Uruk_period)"}
+- {id: tablet-house, name: "House of the tablets", at: [31.32309, 45.64116], turn: 48.8, rank: 2, evidence: inferred,
+   shape: {kind: block, width: 18, depth: 12, height: 4.2, style: plaster},
+   phases: [[-3299, -2900, whole]],
+   built: "an example",
+   text: "Eanna's officials counted grain, sheep, beer and workers on wet clay. Some 5,000 of their tablets were found, nearly all in rubble, so nobody knows the rooms in which they wrote. This house is imagined.", wiki: "fr:Uruk"}
+- {id: wharf-boat-1, name: "Boat with grain", at: [31.33228, 45.63537], turn: 124, rank: 4, evidence: inferred,
+   shape: {kind: reedboat, width: 3.5, depth: 12, height: 6, planks: true},
+   phases: [[-3400, -1739, whole]],
+   built: "an example",
+   text: "Canals ran through the city to the river. An article calls it a Venice in the desert.", wiki: "Uruk"}
+- {id: wharf-boat-2, name: "Boat on the southern canal", at: [31.32069, 45.64263], turn: 65, rank: 4, evidence: inferred,
+   shape: {kind: reedboat, width: 3, depth: 10, height: 5},
+   phases: [[-3300, -1739, whole]],
+   built: "an example",
+   text: "The magnetic survey found canals all through the city. How they ran in each age is not known in detail.", wiki: "Uruk"}
+- {id: river-boat-1, name: "Trader from the north", at: [31.32561, 45.65890], turn: 352, rank: 3, evidence: inferred,
+   shape: {kind: reedboat, width: 5, depth: 18, height: 9, planks: true},
+   phases: [[-3700, -3000, whole]],
+   built: "an example",
+   text: "Settlements with the pots, seals and houses of Uruk lie far up the Euphrates in Syria and Turkey. Trade, settlers, war or fashion could each explain them, and scholars disagree. Timber, copper and stone came down the river.", wiki: "Uruk_period"}
+- {id: river-boat-2, name: "Boat of the third dynasty", at: [31.32003, 45.65837], turn: 5, rank: 4, evidence: inferred,
+   shape: {kind: reedboat, width: 4, depth: 15, height: 8, planks: true},
+   phases: [[-2100, -1739, whole]],
+   built: "an example",
+   text: "Barley, wool, dates and reeds went to and from Ur by water. An example.", wiki: "fr:Uruk"}
+
+# The city wall and its gates
+- {id: north-gate, name: "North gate", at: [31.33702, 45.63956], turn: 355, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 26, depth: 18, height: 12, courts: [[0, 0, 5, 9]], gate: true, plain: true},
+   phases: [[-2899, -2333, whole], [-2333, -2118, ruin], [-2118, -2003, whole], [-2003, -1870, ruin], [-1870, -1738, whole], [-1738, -1500, ruin]],
+   built: "about 2900 BCE, an estimate",
+   text: "The wall comes to a point here. How the gate looked is a guess.", wiki: "Uruk"}
+- {id: south-gate, name: "South gate", at: [31.30966, 45.64181], turn: 185, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 26, depth: 18, height: 12, courts: [[0, 0, 5, 9]], gate: true, plain: true},
+   phases: [[-2899, -2333, whole], [-2333, -2118, ruin], [-2118, -2003, whole], [-2003, -1870, ruin], [-1870, -1738, whole], [-1738, -1500, ruin]],
+   built: "about 2900 BCE, an estimate",
+   text: "The southern tip of the wall. How the gate looked is a guess.", wiki: "Uruk"}
+- {id: east-gate, name: "East gate", at: [31.32280, 45.65211], turn: 100, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 26, depth: 18, height: 12, courts: [[0, 0, 5, 9]], gate: true, plain: true},
+   phases: [[-2899, -2333, whole], [-2333, -2118, ruin], [-2118, -2003, whole], [-2003, -1870, ruin], [-1870, -1738, whole], [-1738, -1500, ruin]],
+   built: "about 2900 BCE, an estimate",
+   text: "The road to Larsa left here. The place and the shape are estimates.", wiki: "Uruk"}
+- {id: west-gate, name: "West gate", at: [31.32455, 45.62457], turn: 280, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 26, depth: 18, height: 12, courts: [[0, 0, 5, 9]], gate: true, plain: true},
+   phases: [[-2899, -2333, whole], [-2333, -2118, ruin], [-2118, -2003, whole], [-2003, -1870, ruin], [-1870, -1738, whole], [-1738, -1500, ruin]],
+   built: "about 2900 BCE, an estimate",
+   text: "The road into the desert left here. The place and the shape are estimates.", wiki: "Uruk"}
+- {id: gilgamesh-bastion, name: "Look-out of the epic", at: [31.33234, 45.64760], turn: 40, rank: 1, evidence: inferred,
+   shape: {kind: tower, side: 12, height: 14},
+   phases: [[-2899, -2333, whole], [-2118, -2003, whole], [-1870, -1738, whole]],
+   built: "about 2900 BCE",
+   text: "At the end of the epic Gilgamesh comes home without eternal life and shows his boatman the great wall of Uruk. Old texts call him its builder. The dig dates the wall to about 3000 to 2900 BCE. If he lived, he probably lived later. It had square and half-round towers all along. This one is an example.", wiki: "Epic_of_Gilgamesh"}
+
+# Kings of Uruk, Akkad and Ur
+- {id: namma-temple, name: "Temple of Namma", at: [31.32435, 45.63347], turn: 48.8, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 24, depth: 30, height: 7, courts: [[0, 2, 10, 10]], plain: true},
+   phases: [[-2379, -2200, whole], [-2200, -2100, grass]],
+   built: "about 2380 BCE",
+   text: "A foundation peg of limestone says that Lugal-kisalsi, king of Uruk and king of Ur, built this temple for Namma, the wife of An. The place and the plan are guesses.", wiki: "Uruk"}
+- {id: ziggurat, name: "Ziggurat of Eanna", at: [31.32449, 45.64019], turn: 48.8, rank: 1, evidence: standing, osm: w1311535415,
+   shape: {kind: ziggurat, width: 55, depth: 51.5, height: 30, tiers: [[55, 51.5, 11.2], [38, 35, 19], [22, 19, 30]], stair: [7, 24, 11.2], temple: white, stump: 14},
+   phases: [[-2105, -2090, whole, {kind: ziggurat, width: 55, depth: 51.5, height: 8, tiers: [[55, 51.5, 5], [44, 40, 8]], stair: [7, 14, 5], temple: white, stump: 8}], [-2090, -1739, whole], [-1739, -1390, ruin], [-1390, -140, whole], [-140, 1912, ruin], [1912, now, floor]],
+   built: "about 2100 BCE by Ur-Nammu; mended by many kings to the Persians",
+   text: "The temple tower of Inanna, 55 by 51.5 metres. Three stairs met on its first step, 11.2 metres up. It was perhaps 30 metres high with a temple on top. Its core of mud brick still stands 14 metres high.", wiki: "fr:Uruk"}
+- {id: ziggurat-court, name: "Court of the ziggurat", at: [31.32500, 45.64066], turn: 46.7, rank: 3, evidence: excavated,
+   shape: {kind: babylonian, width: 110, depth: 218, height: 6, courts: [[0, 0, 90, 198]], plain: true},
+   phases: [[-2095, -2003, whole], [-2003, -1900, ruin], [-1900, -1739, whole], [-1739, -1410, ruin], [-1410, -200, whole], [-200, 100, ruin], [1930, 1990, floor]],
+   built: "about 2095 BCE; the plan is that of about 600 BCE",
+   text: "Walls with rows of rooms around the tower. The holy ground of Ishtar's temple grew to 330 by 350 metres in the time of Babylon.", wiki: "fr:Uruk"}
+- {id: giparu, name: "House of the priestess", at: [31.32408, 45.64147], turn: 48.8, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 38, depth: 30, height: 5.5, courts: [[-6, 0, 12, 12], [11, 2, 7, 8]], plain: true},
+   phases: [[-2095, -2003, whole], [-2003, -1950, ruin]],
+   built: "about 2095 BCE, an estimate",
+   text: "In hymns King Shulgi of Ur comes to Uruk by boat, puts on fine clothes and marries the goddess Inanna. A priestess may have taken her part, or nobody at all. The house and its place are guesses.", wiki: "fr:Uruk"}
+- {id: boat-heaven, name: "Boat of Heaven", at: [31.32815, 45.64023], turn: 355, rank: 3, evidence: inferred,
+   shape: {kind: reedboat, width: 4.5, depth: 17, height: 9, planks: true},
+   phases: [[-2095, -1739, whole]],
+   built: "an example",
+   text: "The festival of the Boat of Heaven was held every year in the tenth month, for the boat in which Inanna sailed to Eridu and back in a myth. How it looked is a guess.", wiki: "fr:Uruk"}
+- {id: found-boat, name: "Boat found in 2022", at: [31.33595, 45.65537], turn: 130, rank: 2, evidence: excavated,
+   shape: {kind: reedboat, width: 1.6, depth: 7, height: 0.6},
+   phases: [[-2000, -1980, whole], [2022, 2023, whole]],
+   built: "about 2000 BCE",
+   text: "A boat of about 2000 BCE, very well kept, came to light outside the city. The digs found it in 2022. The place here is an estimate.", wiki: "fr:Uruk"}
+
+# The kingdom of Sin-kashid
+- {id: sinkashid, name: "Palace of Sin-kashid", at: [31.32548, 45.62747], turn: 30, rank: 1, evidence: excavated,
+   shape: {kind: babylonian, width: 145, depth: 100, height: 8, courts: [[34, -6, 36, 36], [-40, 14, 20, 18], [-42, -24, 18, 16], [2, 30, 12, 14]], plain: true},
+   phases: [[-1859, -1739, whole], [-1739, -1500, ruin], [-1500, 1930, grass], [1930, now, floor]],
+   built: "about 1860 BCE",
+   text: "King Sin-kashid's palace, about 145 by 100 metres, close to the western wall. A court led to the throne room, and six pillars of baked brick held the roof of another hall. Bricks and small cones with his name from its walls are in museums all over the world. Only foundations are left.", wiki: "fr:Uruk"}
+- {id: lugalbanda-temple, name: "Temple of Lugalbanda and Ninsun", at: [31.32561, 45.63126], turn: 48.8, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 34, depth: 46, height: 8, courts: [[0, 6, 14, 16]], plain: true},
+   phases: [[-1849, -1739, whole], [-1739, -1600, ruin]],
+   built: "about 1850 BCE",
+   text: "Sin-kashid built it for Lugalbanda, an earlier king of the city who had become a god, and his wife Ninsun. In the epic they are the parents of Gilgamesh. The place is a guess.", wiki: "Sîn-kāšid"}
+- {id: nish-inishu, name: "House of Nish-inishu", at: [31.32525, 45.63074], turn: 48.8, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 24, depth: 22, height: 5, courts: [[0, 0, 9, 9]], plain: true},
+   phases: [[-1849, -1739, whole], [-1739, -1650, ruin]],
+   built: "about 1850 BCE",
+   text: "Sin-kashid's daughter Nish-inishu was high priestess of Lugalbanda and lived in a house built for her. The place is a guess.", wiki: "Sîn-kāšid"}
+- {id: nanaya-old, name: "Temple of Nanaya", at: [31.32647, 45.64163], turn: 48.8, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 28, depth: 38, height: 7.5, courts: [[0, 5, 12, 13]], plain: true},
+   phases: [[-1849, -1739, whole], [-1739, -1600, ruin]],
+   built: "about 1850 BCE",
+   text: "A temple by Sin-kashid for Nanaya, a goddess of love who stood close to Inanna. The place is a guess.", wiki: "Sîn-kāšid"}
+- {id: ninisina, name: "Egalmah, temple of Ninisina", at: [31.32130, 45.63305], turn: 48.8, rank: 4, evidence: inferred,
+   shape: {kind: babylonian, width: 26, depth: 34, height: 7, courts: [[0, 4, 11, 12]], plain: true},
+   phases: [[-1849, -1739, whole], [-1739, -1600, ruin]],
+   built: "about 1850 BCE",
+   text: "Sin-kashid built it for the goddess of healing. The place is a guess.", wiki: "Sîn-kāšid"}
+- {id: enki, name: "Temple of Enki", at: [31.32130, 45.63737], turn: 48.8, rank: 4, evidence: inferred,
+   shape: {kind: babylonian, width: 24, depth: 30, height: 7, courts: [[0, 3, 10, 11]], plain: true},
+   phases: [[-1849, -1739, whole], [-1739, -1600, ruin]],
+   built: "about 1850 BCE",
+   text: "A temple of Sin-kashid for the god of fresh water and wisdom. The place is a guess.", wiki: "Sîn-kāšid"}
+- {id: ishkur, name: "Temple of Ishkur and Adad", at: [31.32314, 45.64326], turn: 48.8, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 26, depth: 34, height: 7.5, courts: [[0, 4, 11, 12]], plain: true},
+   phases: [[-1819, -1739, whole], [-1739, -1600, ruin], [-700, -200, whole], [-200, 0, ruin]],
+   built: "about 1820 BCE, an estimate",
+   text: "A clay cone says that the priest Ubar-Adad built a house for the storm god under King Ilum-gamil. A district of the city was called after Adad's temple in the time of Babylon. The place is a guess.", wiki: "Uruk"}
+
+# Kassites, Assyrians and Babylonians
+- {id: karaindash, name: "Temple of Karaindash", at: [31.32515, 45.64232], turn: 46.7, rank: 1, evidence: excavated,
+   shape: {kind: karaindash, width: 14, depth: 18, height: 8},
+   phases: [[-1414, -250, whole], [-250, -100, ruin], [1928, 1960, floor]],
+   built: "about 1415 BCE, an estimate",
+   text: "A small temple of Inanna, 14 by 18 metres, built by the Kassite king Karaindash. In its niches bearded gods and goddesses of moulded brick pour streams of water. Part of the front stands in Berlin.", wiki: "fr:Uruk"}
+- {id: east-court, name: "Eastern court of Eanna", at: [31.32509, 45.64231], turn: 46.7, rank: 4, evidence: excavated,
+   shape: {kind: babylonian, width: 88, depth: 108, height: 5.5, courts: [[0, 0, 70, 90]], plain: true},
+   phases: [[-1390, -250, whole], [-250, 0, ruin]],
+   built: "about 1390 BCE by Kurigalzu, an estimate",
+   text: "The second great court of Ishtar's temple, perhaps the one that texts call the lower court. The temple of Karaindash still stood in it a thousand years after its king.", wiki: "fr:Uruk"}
+- {id: ishtar-temple, name: "Temple of Ishtar", at: [31.32527, 45.64066], turn: 46.7, rank: 2, evidence: excavated,
+   shape: {kind: babylonian, width: 24, depth: 30, height: 8, courts: [[0, 4, 10, 10]]},
+   phases: [[-714, -200, whole], [-200, 0, ruin], [1930, 1960, floor]],
+   built: "about 715 BCE by Merodach-baladan II",
+   text: "Merodach-baladan, a leader of the Chaldeans who took Babylon from the Assyrians twice, built it before the ziggurat for the Lady of Uruk.", wiki: "fr:Uruk"}
+- {id: nanaya-temple, name: "Temple of Nanaya before the ziggurat", at: [31.32499, 45.64096], turn: 46.7, rank: 2, evidence: excavated,
+   shape: {kind: babylonian, width: 24, depth: 30, height: 8, courts: [[0, 4, 10, 10]]},
+   phases: [[-714, -200, whole], [-200, 0, ruin], [1930, 1960, floor]],
+   built: "about 715 BCE by Merodach-baladan II",
+   text: "The twin of Ishtar's temple, for Nanaya, whom texts call the Queen of Uruk.", wiki: "fr:Uruk"}
+- {id: wall-temple, name: "Temple in the court wall", at: [31.32550, 45.64150], turn: 46.7, rank: 4, evidence: excavated,
+   shape: {kind: babylonian, width: 30, depth: 22, height: 7, courts: [[0, 2, 9, 8]]},
+   phases: [[-700, -200, whole], [-200, 0, ruin]],
+   built: "about 700 BCE, an estimate",
+   text: "A third small temple, dug in the wall north-east of the ziggurat. Whose it was is not known.", wiki: "fr:Uruk"}
+- {id: archive, name: "Archive of Eanna", at: [31.32566, 45.64084], turn: 46.7, rank: 2, evidence: excavated,
+   shape: {kind: babylonian, width: 16, depth: 60, height: 5.5, courts: [[0, -14, 7, 12], [0, 14, 7, 12]], plain: true},
+   phases: [[-649, -484, whole], [-484, -200, whole], [-200, 0, ruin]],
+   built: "about 650 BCE",
+   text: "Rooms along the court with at least 10,000 tablets of the temple from about 650 to 500 BCE. The temple held 10,000 to 17,000 hectares of fields and perhaps 100,000 sheep. The archive ends about 480 BCE, early in the reign of Xerxes.", wiki: "fr:Uruk"}
+- {id: ningishzida, name: "Temple of Ningishzida", at: [31.32462, 45.64268], turn: 46.7, rank: 3, evidence: excavated,
+   shape: {kind: babylonian, width: 22, depth: 34, height: 7.5, courts: [[0, 5, 10, 11]]},
+   phases: [[-2059, -2003, whole], [-2003, -1739, ruin], [-714, -250, whole], [-250, 0, ruin]],
+   built: "about 2060 BCE by Shulgi; again about 715 BCE by Merodach-baladan II",
+   text: "A clay cylinder says that Merodach-baladan rebuilt the temple that Shulgi of Ur had founded for the god Ningishzida. Only part of it was dug.", wiki: "Marduk-apla-iddina_II"}
+- {id: south-courts, name: "Southern courts of Eanna", at: [31.32399, 45.64026], turn: 42, rank: 4, evidence: excavated,
+   shape: {kind: babylonian, width: 120, depth: 46, height: 5, courts: [[-38, 0, 28, 28], [0, 0, 28, 28], [38, 0, 28, 28]], plain: true},
+   phases: [[-690, -200, whole], [-200, 0, ruin]],
+   built: "about 690 BCE, an estimate",
+   text: "Smaller courts south of the two great ones, with stores, workshops, kitchens and breweries for the meals of the gods.", wiki: "fr:Uruk"}
+- {id: quay-boat, name: "Boat at the quay of Eanna", at: [31.32876, 45.64000], turn: 350, rank: 3, evidence: inferred,
+   shape: {kind: reedboat, width: 4, depth: 15, height: 8, planks: true},
+   phases: [[-690, 225, whole]],
+   built: "an example",
+   text: "The King's Canal came in from the north-west and a branch ended at the quay of Eanna. Boats brought dates and barley from the temple's land.", wiki: "fr:Uruk"}
+- {id: takkiru-boat, name: "Boat on the Takkiru canal", at: [31.32014, 45.63958], turn: 86, rank: 4, evidence: inferred,
+   shape: {kind: reedboat, width: 3.5, depth: 12, height: 6, planks: true},
+   phases: [[-690, 225, whole]],
+   built: "an example",
+   text: "The second canal of the city in the time of Babylon came from the south-west or the west.", wiki: "fr:Uruk"}
+- {id: lugalirra, name: "Temple of Lugalirra", at: [31.32660, 45.64600], turn: 48.8, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 24, depth: 32, height: 7.5, courts: [[0, 4, 10, 11]]},
+   phases: [[-689, -200, whole], [-200, 0, ruin]],
+   built: "about 690 BCE, an estimate",
+   text: "One of the five districts of Uruk under Assyria and Babylon had its name from this temple. The others were called after the temple of Adad, the Royal Orchard, the Ishtar Gate and the Shamash Gate. The place is a guess.", wiki: "Uruk"}
+- {id: ishtar-gate, name: "Ishtar Gate of Uruk", at: [31.33448, 45.64516], turn: 38, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 22, depth: 16, height: 10, courts: [[0, 0, 4, 8]], gate: true, plain: true},
+   phases: [[-689, -100, whole], [-100, 100, ruin]],
+   built: "about 690 BCE, an estimate",
+   text: "A gate that gave a district its name. Where in the wall it stood is not known.", wiki: "Uruk"}
+- {id: shamash-gate, name: "Shamash Gate", at: [31.32075, 45.65100], turn: 110, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 22, depth: 16, height: 10, courts: [[0, 0, 4, 8]], gate: true, plain: true},
+   phases: [[-689, -100, whole], [-100, 100, ruin]],
+   built: "about 690 BCE, an estimate",
+   text: "The gate of the sun god, whose great temple stood at Larsa to the south-east. Where in the wall this gate stood is not known.", wiki: "Uruk"}
+- {id: cook-house, name: "House of the temple cook", at: [31.32408, 45.64295], turn: 50, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 20, depth: 24, height: 4.6, courts: [[0, 0, 8, 8]], plain: true},
+   phases: [[-569, -480, whole]],
+   built: "about 570 BCE",
+   text: "Bel-suppe-muhur cooked for the gods and traded in shares of temple posts. 81 tablets of his family are from 570 to 546 BCE. The house and its place are imagined.", wiki: "fr:Uruk"}
+- {id: egibi-house, name: "House of Nabu-etir-napshati", at: [31.32309, 45.64242], turn: 50, rank: 4, evidence: inferred,
+   shape: {kind: babylonian, width: 24, depth: 28, height: 4.8, courts: [[0, 0, 10, 10]], plain: true},
+   phases: [[-549, -480, whole]],
+   built: "about 550 BCE",
+   text: "He belonged to the Egibi, a rich family from Babylon. 202 of his tablets are known, mostly loans. The house and its place are imagined.", wiki: "fr:Uruk"}
+
+# The city of Anu under Persians and Greeks
+- {id: bit-resh, name: "Bit Resh, temple of Anu", at: [31.32455, 45.63614], turn: 38.7, rank: 1, evidence: excavated,
+   shape: {kind: babylonian, width: 161, depth: 214, height: 7.5, courts: [[0, -66, 86, 62], [0, -10, 58, 34], [0, 38, 48, 36], [52, 56, 32, 40], [-52, 56, 32, 40], [58, 8, 26, 38], [-58, 8, 26, 38], [64, -64, 20, 50], [-64, -64, 20, 50], [0, 84, 40, 24]]},
+   phases: [[-316, -107, whole], [-107, 150, ruin], [150, 1912, grass], [1912, now, floor]],
+   built: "before 317 BCE; rebuilt in 244 and 201 BCE",
+   text: "\"Head Temple\", 213 by 167 metres, with at least nine courts and 22 chapels. Anu, god of the sky, took the first place from Ishtar here. Two governors, both called Anu-uballit, rebuilt it: the first had the Greek name Nikarchos, the second Kephalon. It burned about 108 BCE or later.", wiki: "de:Bit_Resch"}
+- {id: anu-antu, name: "Temple of Anu and Antu", at: [31.32408, 45.63569], turn: 38.7, rank: 1, evidence: excavated,
+   shape: {kind: babylonian, width: 74.6, depth: 52.75, height: 13, courts: [[0, 8, 26, 18]], baked: true},
+   phases: [[-316, -243, whole, {kind: babylonian, width: 66, depth: 48, height: 9, courts: [[0, 8, 24, 16]]}], [-243, -107, whole], [-107, 150, ruin], [1912, now, floor]],
+   built: "new in 201 BCE by Anu-uballit Kephalon",
+   text: "The hall of the sky god and his wife, 74.6 by 52.75 metres, of about two and a half million baked bricks, with blue glazed bricks on its front. It is among the last great temples built in the old Mesopotamian way.", wiki: "de:Bit_Resch"}
+- {id: anu-ziggurat, name: "Ziggurat of Anu", at: [31.32329, 45.63504], turn: 38.7, rank: 1, evidence: excavated,
+   shape: {kind: ziggurat, width: 104, depth: 104, height: 36, tiers: [[104, 104, 12], [76, 76, 22], [48, 48, 29], [24, 24, 36]], stair: [10, 26, 12], temple: blue, stump: 13},
+   phases: [[-299, -107, whole], [-107, 1931, ruin]],
+   built: "about 300 BCE; work in 244 and 201 BCE",
+   text: "Some 110 metres on a side, by one article the largest ziggurat ever built in Mesopotamia. It covered the mound of the White Temple. On the night of a great feast priests climbed it, waited for the stars of Anu and Antu, and lit a torch. Its height is a guess.", wiki: "fr:Uruk"}
+- {id: irigal, name: "Irigal, or Eshgal", at: [31.32215, 45.63697], turn: 38.4, rank: 1, evidence: excavated,
+   shape: {kind: babylonian, width: 191, depth: 205, height: 7.5, courts: [[0, 20, 120, 110], [0, -72, 60, 30], [-74, 20, 18, 60], [74, 20, 18, 60]]},
+   phases: [[-299, -100, whole], [-100, 150, ruin], [150, 1912, grass], [1912, now, floor]],
+   built: "about 300 BCE; finished by Anu-uballit Kephalon about 201 BCE",
+   text: "The temple of Ishtar and Nanaya in the last age of the old gods, inside a wall of 205 by 198 metres.", wiki: "fr:Uruk"}
+- {id: irigal-temple, name: "Hall of Ishtar in the Irigal", at: [31.32177, 45.63662], turn: 38.4, rank: 2, evidence: excavated,
+   shape: {kind: babylonian, width: 70, depth: 44, height: 12, courts: [[0, 7, 26, 14]], baked: true},
+   phases: [[-299, -100, whole], [-100, 150, ruin]],
+   built: "about 201 BCE",
+   text: "The main building of the Irigal, with the halls of the goddesses behind a court. Its front had glazed bricks. The plan is simplified.", wiki: "fr:Uruk"}
+- {id: bit-akitu, name: "Bit Akitu", at: [31.33236, 45.65185], turn: 222, rank: 1, evidence: excavated,
+   shape: {kind: babylonian, width: 140, depth: 140, height: 7, courts: [[0, 0, 90, 90]]},
+   phases: [[-299, -100, whole], [-100, 150, ruin], [150, 1954, grass], [1954, now, floor]],
+   built: "about 300 BCE, an estimate",
+   text: "The house of the festival outside the city wall, 140 metres square around a court of 90. The statue of Anu came here in a procession from the Bit Resh.", wiki: "fr:Uruk"}
+- {id: library, name: "Library of the Bit Resh", at: [31.32381, 45.63684], turn: 38.7, rank: 2, evidence: excavated,
+   shape: {kind: babylonian, width: 20, depth: 14, height: 6, courts: [[0, 0, 6, 5]], plain: true},
+   phases: [[-229, -107, whole], [-107, 50, ruin]],
+   built: "in use by 229 BCE",
+   text: "Singers of laments from the family of Sin-leqi-unninni kept rituals, hymns, mathematics and tables of the stars here. By tradition their ancestor wrote the Epic of Gilgamesh in its last form.", wiki: "fr:Uruk"}
+- {id: iqisha, name: "House of the exorcists", at: [31.32098, 45.63900], turn: 40, rank: 2, evidence: excavated,
+   shape: {kind: babylonian, width: 22, depth: 26, height: 4.8, courts: [[0, 0, 9, 9]], plain: true},
+   phases: [[-429, -299, whole], [-299, -220, whole], [1969, now, floor]],
+   built: "5th to 3rd century BCE, an estimate",
+   text: "Families of exorcists lived here one after another, the last of them the descendants of Ekur-zakir, and left their tablets of spells and rites. The best known of them is Iqishaya. The place is an estimate.", wiki: "fr:Uruk"}
+- {id: kephalon-house, name: "House of Anu-uballit Kephalon", at: [31.32543, 45.63358], turn: 38, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 34, depth: 40, height: 5.5, courts: [[0, -8, 12, 12], [0, 12, 12, 10]], plain: true},
+   phases: [[-219, -180, whole], [-180, -100, whole]],
+   built: "about 220 BCE",
+   text: "The family of Ahutu ruled the city for the kings from Seleucus's line. Texts also name a royal palace, which nobody has found. The house and its place are imagined.", wiki: "fr:Uruk"}
+- {id: tumulus-1, name: "Great tumulus of Frehat en-Nufegi", at: [31.35385, 45.63979], turn: 180, rank: 2, evidence: excavated,
+   shape: {kind: viewmound, diameter: 52, height: 12, top: 6},
+   phases: [[-189, 1965, whole], [1965, now, whole]],
+   built: "about 200 BCE",
+   text: "Two mounds north of the city each cover a rich grave with a wine jar from Greek lands, scrapers for athletes and a wreath of olive leaves in gold. Perhaps the two men called Anu-uballit lie here.", wiki: "fr:Uruk"}
+- {id: tumulus-2, name: "Second tumulus of Frehat en-Nufegi", at: [31.35453, 45.64037], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: viewmound, diameter: 42, height: 9, top: 6},
+   phases: [[-179, 1965, whole], [1965, now, whole]],
+   built: "about 200 BCE",
+   text: "The second of the two mounds. They were first thought to be from the time of the Parthians.", wiki: "fr:Uruk"}
+
+# Under the Parthians
+- {id: gareus, name: "Temple of Gareus", at: [31.31683, 45.64187], turn: 38, rank: 1, evidence: standing,
+   shape: {kind: gareus, width: 10.7, depth: 13.7, height: 11},
+   phases: [[110, 230, whole], [230, 1972, floor], [1972, now, floor]],
+   built: "about 110 CE",
+   text: "A small temple of baked brick, 13.7 by 10.7 metres, with half columns and blind arches in the Greek way and a room for the god in the Babylonian way. A Greek inscription names the god Gareus and the people who built it, the Dollamenoi. Nothing else is known of either. Its walls still stand more than 8 metres high.", wiki: "Temple_of_Gareus"}
+- {id: parthian-bath, name: "Bath by the temple of Gareus", at: [31.31608, 45.64116], turn: 38, rank: 3, evidence: excavated,
+   shape: {kind: block, width: 16, depth: 12, height: 4.5, style: brick},
+   phases: [[110, 230, whole], [230, 300, ruin]],
+   built: "about 110 CE, an estimate",
+   text: "A small bath stood near the temple. Its shape and exact place are estimates.", wiki: "de:Gareus-Tempel"}
+- {id: apse-building, name: "Building with the apse", at: [31.31725, 45.64295], turn: 38, rank: 3, evidence: excavated,
+   shape: {kind: babylonian, width: 14, depth: 24, height: 6, courts: [[0, 7, 8, 6]], plain: true},
+   phases: [[150, 260, whole], [260, 350, ruin]],
+   built: "about 150 CE, an estimate",
+   text: "The digger Lenzen took this hall with a round end for a temple of Mithras. It could also have been a church of early Christians or Gnostics. The place and the shape are estimates.", wiki: "fr:Uruk"}
+- {id: stucco-house, name: "House with stucco", at: [31.31932, 45.63926], turn: 40, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 30, depth: 34, height: 5.5, courts: [[0, 2, 13, 14]], plain: true},
+   phases: [[60, 230, whole], [230, 320, ruin]],
+   built: "about 60 CE, an estimate",
+   text: "Houses of the time of the Parthians had walls with painted stucco. People buried their dead under the houses and courts, some in glazed coffins. This house is an example.", wiki: "de:Uruk"}
+- {id: almanac, name: "House of the last almanac", at: [31.32606, 45.63453], turn: 38, rank: 2, evidence: inferred,
+   shape: {kind: babylonian, width: 18, depth: 20, height: 4.6, courts: [[0, 0, 7, 7]], plain: true},
+   phases: [[40, 95, whole]],
+   built: "79 or 80 CE",
+   text: "A tablet from Uruk with the paths of the planets for the year 79 or 80 CE is by some accounts the last dated text in cuneiform. More than 3,300 years lie between it and the first tablets in Eanna. The house is imagined.", wiki: "Uruk"}
+- {id: mandaean-house, name: "House with magic bowls", at: [31.34495, 45.64906], turn: 30, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 12, depth: 9, height: 3.4, style: plaster},
+   phases: [[450, 640, whole], [640, 720, ruin]],
+   built: "about 450 CE, an estimate",
+   text: "Bowls with spells in Mandaic show that a few Mandaeans lived by the empty city. The house is an example.", wiki: "Uruk"}
+
+# Travellers and diggers
+- {id: loftus-camp, name: "Loftus's tents", at: [31.32363, 45.63821], turn: 200, rank: 2, evidence: inferred,
+   shape: {kind: shelter, width: 8, depth: 5, height: 3},
+   phases: [[1850, 1855, whole]],
+   built: "1850 and 1854",
+   text: "William Kennett Loftus dug here for a month in 1850 and again from January to April 1854. He found a wall with coloured cones, coffins and tablets, and admitted that he dug badly, because his backers wanted large finds for the museum. The place is an estimate.", wiki: "William_Loftus_(archaeologist)"}
+- {id: loftus-trench, name: "Loftus's wall of cones", at: [31.32386, 45.63879], turn: 48.8, rank: 3, evidence: excavated,
+   shape: {kind: trench, width: 12, depth: 16, height: 2},
+   phases: [[1854, 1912, whole]],
+   built: "1854",
+   text: "The first wall with cones of clay that anyone had seen since antiquity. The place is an estimate.", wiki: "William_Loftus_(archaeologist)"}
+- {id: dig-house, name: "House of the German expedition", at: [31.32592, 45.63774], turn: 20, rank: 2, evidence: inferred,
+   shape: {kind: block, width: 30, depth: 18, height: 4, style: brick},
+   phases: [[1928, now, whole]],
+   built: "1928, an estimate",
+   text: "Julius Jordan began to dig in 1912, and the work went on from 1928 to 1939 and from 1954. The Germans have spent 39 seasons here by one count. OpenStreetMap has a group of houses here, and that they are the expedition's is a guess.", wiki: "de:Uruk"}
+- {id: deep-sounding, name: "Deep sounding of Eanna", at: [31.32336, 45.63998], turn: 48.8, rank: 4, evidence: excavated,
+   shape: {kind: trench, width: 20, depth: 24, height: 3, bare: true},
+   phases: [[1931, now, whole]],
+   built: "1931, an estimate",
+   text: "A shaft down to the first village gave the 18 levels by which the whole early history of southern Iraq is dated. Level XVIII is the oldest. The place is an estimate.", wiki: "Uruk"}
+- {id: trench-court, name: "Trench in the Great Court", at: [31.32444, 45.63821], turn: 48.8, rank: 4, evidence: excavated,
+   shape: {kind: trench, width: 16, depth: 26, height: 2, bare: true},
+   phases: [[1932, now, whole]],
+   built: "1932, an estimate",
+   text: "One of the trenches in the west of Eanna, among the buildings of level IV. An example.", wiki: "de:Uruk"}
+- {id: trench-north, name: "Trench north of the ziggurat", at: [31.32566, 45.64116], turn: 48.8, rank: 4, evidence: excavated,
+   shape: {kind: trench, width: 18, depth: 30, height: 2, bare: true},
+   phases: [[1929, now, whole]],
+   built: "1929, an estimate",
+   text: "A trench through the courts of the time of Babylon. An example.", wiki: "de:Uruk"}
+- {id: trench-irigal, name: "Trench in the Irigal", at: [31.32157, 45.63642], turn: 48.8, rank: 4, evidence: excavated,
+   shape: {kind: trench, width: 16, depth: 34, height: 1.6, bare: true},
+   phases: [[1913, now, whole]],
+   built: "1913, an estimate",
+   text: "The digs of 1912 and 1913 followed the walls of the last temples. An example.", wiki: "de:Uruk"}
+- {id: trench-palace, name: "Trench at the palace of Sin-kashid", at: [31.32489, 45.62789], turn: 48.8, rank: 4, evidence: excavated,
+   shape: {kind: trench, width: 12, depth: 30, height: 1.6, bare: true},
+   phases: [[1959, now, whole]],
+   built: "1959, an estimate",
+   text: "The palace was dug after the Second World War. An example.", wiki: "de:Uruk"}
+- {id: trench-west, name: "Trench in the west of the city", at: [31.32363, 45.63210], turn: 48.8, rank: 4, evidence: excavated,
+   shape: {kind: trench, width: 14, depth: 20, height: 1.5, bare: true},
+   phases: [[1982, now, whole]],
+   built: "1982, an estimate",
+   text: "Rainer Boehmer led the work from 1980. Between 1983 and 1989 his team surveyed the whole ground of the city and dug small trenches to fill gaps. An example.", wiki: "de:Rainer_Michael_Boehmer"}
+- {id: trench-wall, name: "Dig at the city wall", at: [31.32498, 45.65105], turn: 70, rank: 4, evidence: excavated,
+   shape: {kind: trench, width: 10, depth: 24, height: 1.5, bare: true},
+   phases: [[2016, now, whole]],
+   built: "2016, an estimate",
+   text: "Since 2016 the German Archaeological Institute works again at Uruk, at the wall and in the land around it. An example of the trenches.", wiki: "Uruk"}
+- {id: survey-tent, name: "Tent of the magnetic survey", at: [31.31797, 45.64453], turn: 200, rank: 3, evidence: inferred,
+   shape: {kind: shelter, width: 6, depth: 5, height: 2.8},
+   phases: [[2001, 2003, whole]],
+   built: "2001",
+   text: "Margarete van Ess, Jörg Fassbinder and Helmut Becker walked over part of the city with magnetometers and found canals, gardens and houses without digging. In 2003 newspapers wrote that they had found the grave of Gilgamesh. Fassbinder said that it only might be. The place is an example.", wiki: "Uruk"}
+
+# Today
+- {id: guard-house, name: "House by the eastern wall", at: [31.31843, 45.65606], turn: 100, rank: 4, evidence: standing, osm: w795794685,
+   shape: {kind: block, width: 5, depth: 4, height: 3, style: concrete},
+   phases: [[1990, now, whole]],
+   built: "an estimate",
+   text: "A small house on the east side of the ruins. Satellite pictures of 2005 showed that reports of looting at Uruk after the war of 2003 were wrong. What the house is for is a guess.", wiki: "de:Uruk"}
+- {id: visitors, name: "House for visitors", at: [31.32121, 45.62475], turn: 160, rank: 3, evidence: standing, osm: w795794683,
+   shape: {kind: block, width: 10, depth: 5, height: 3.5, style: concrete},
+   phases: [[2000, now, whole]],
+   built: "an estimate",
+   text: "Where the road reaches the ruins. Since July 2016 Uruk is World Heritage with Ur, Eridu and four marshes. The year of the house is an estimate.", wiki: "Ahwar_of_Southern_Iraq"}
+- {id: khidr-shrine, name: "Shrine of al-Khidr", at: [31.19896, 45.54703], turn: 200, rank: 1, evidence: standing,
+   shape: {kind: cairene, width: 26, depth: 26, height: 7, domes: [{at: [0, -4], diameter: 9, top: 14, style: green}], minarets: [{at: [10, 10], height: 24, style: iraqi}], colour: brick},
+   phases: [[1850, 1960, whole, {kind: cairene, width: 12, depth: 12, height: 4.5, domes: [{at: [0, 0], diameter: 6, top: 9, style: green}], colour: brick}], [1960, now, whole]],
+   built: "an estimate",
+   text: "The town of al-Khidhr has its name from this shrine by the Euphrates. Al-Khidr is a wise man whom many Muslims link with green things and water. The years and the look are estimates.", wiki: "ar:الخضر_(العراق)"}
+- {id: qurtuba-school, name: "Qurtuba primary school", at: [31.19841, 45.54657], turn: 200, rank: 4, evidence: standing,
+   shape: {kind: block, width: 40, depth: 16, height: 7, style: concrete},
+   phases: [[1960, now, whole]],
+   built: "an estimate",
+   text: "A school for boys by the river in al-Khidhr. The year is an estimate.", wiki: "ar:الخضر_(العراق)"}
+- {id: maraya-school, name: "Al-Maraya primary school", at: [31.20718, 45.54787], turn: 200, rank: 4, evidence: standing,
+   shape: {kind: block, width: 34, depth: 20, height: 7, style: concrete},
+   phases: [[1985, now, whole]],
+   built: "an estimate",
+   text: "A school for girls in the north of al-Khidhr. The year is an estimate.", wiki: "ar:الخضر_(العراق)"}
+- {id: mihrab-school, name: "Shahid al-Mihrab primary school", at: [31.21884, 45.54161], turn: 200, rank: 4, evidence: standing,
+   shape: {kind: block, width: 26, depth: 14, height: 7, style: concrete},
+   phases: [[2004, now, whole]],
+   built: "an estimate",
+   text: "A school among the farms north of al-Khidhr. The year is an estimate.", wiki: "ar:الخضر_(العراق)"}
+- {id: health-centre, name: "Health centre of al-Khidhr", at: [31.20125, 45.55151], turn: 200, rank: 4, evidence: standing,
+   shape: {kind: block, width: 28, depth: 22, height: 7, style: concrete},
+   phases: [[1980, now, whole]],
+   built: "an estimate",
+   text: "The office for the clinics of the district. The year is an estimate.", wiki: "ar:الخضر_(العراق)"}
+- {id: police, name: "Police of al-Khidhr", at: [31.20172, 45.55246], turn: 200, rank: 4, evidence: standing, osm: w1308146013,
+   shape: {kind: block, width: 36, depth: 24, height: 7, style: concrete},
+   phases: [[1975, now, whole]],
+   built: "an estimate",
+   text: "The main police station of the district, which was founded in 1971. The year of the building is an estimate.", wiki: "ar:قضاء_الخضر"}
