@@ -545,6 +545,11 @@ export const CITIES = [
     id: 'uxmal', lat: 20.345, lon: -89.753, reach: 13_000,
     home: { lat: 20.3602, lon: -89.7705, height: 850, tilt: 60, heading: 15 },
   },
+  {
+    // From over Deutz, with the cathedral and the Hohenzollern Bridge ahead and Great Saint Martin to the left.
+    id: 'cologne', lat: 50.937, lon: 6.957, reach: 13_000,
+    home: { lat: 50.9402, lon: 6.9592, height: 1500, tilt: 62, heading: -62 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

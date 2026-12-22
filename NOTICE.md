@@ -875,6 +875,16 @@ ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
 terms. The texts, landmarks and outlines in `content/uxmal/` are the atlas's
 own.
 
+The houses, streets, waters, walls, bridges and trees of Cologne (`cologne/` in
+a release) are derived from OpenStreetMap, and are offered under the Open
+Database License as well. The years of today's houses come from GHS-BUILT-S
+R2023A and the heights of some of them from GHS-BUILT-H R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed, and the heights of the
+ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
+terms. The texts, landmarks and outlines in `content/cologne/` are the atlas's
+own, written from the articles of the German Wikipedia (CC BY-SA 4.0) that each
+landmark names.
+
 The houses, streets, waters, walls and trees of Samarra (`samarra/` in a
 release) are derived from OpenStreetMap and from the buildings of the Overture
 Maps Foundation, which joins data of OpenStreetMap and Microsoft. Both are under

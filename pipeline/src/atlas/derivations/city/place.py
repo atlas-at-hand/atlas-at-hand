@@ -520,6 +520,10 @@ URUK = City("uruk", 31.3150, 45.6380, first=-4999)
 # Puuc hills lies some 40 m up and the hills reach about 180 m. Its story begins with the first villages.
 UXMAL = City("uxmal", 20.3450, -89.7530, first=-499, base=50.0)
 
+# On the Rhine beside the old Roman harbour, so that the whole medieval city inside its wall of 1180, the Neustadt, Deutz and the forts of the
+# inner ring lie on the finer ground in the middle, and Mülheim, the outer forts, Leverkusen's works and the palaces of Brühl on the rest. The low terrace lies some 45 to 55 m up. The story begins with the first farmers of Lindenthal.
+COLOGNE = City("cologne", 50.9370, 6.9570, first=-5299, base=50.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

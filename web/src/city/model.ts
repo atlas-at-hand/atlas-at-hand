@@ -1090,6 +1090,20 @@ export type Shape =
   | { kind: 'portal'; width: number; depth: number; height: number; span: number; base?: number }
   /** The mouth of a cistern for rain in the middle of a round floor of plaster `diameter` wide. */
   | { kind: 'chultun'; diameter: number }
+  /**
+   * Cologne (cologne.ts). The cathedral as far as it was `built`; a Romanesque church of the Rhineland with towers of [side, eaves, top,
+   * number of sides]; a gate or a tower of the wall of 1180; the tower of the town hall; a bridge that hangs from one tower shaped
+   * like an A, `at` metres along it; and a house shaped like a crane, whose upper `arm` metres reach out over the quay.
+   */
+  | { kind: 'dom'; width: number; depth: number; height: number; tower: number; built?: 'choir' | 'crane' | 'nave' | 'whole' }
+  | {
+      kind: 'romanik'; width: number; depth: number; height: number; choir?: 'apse' | 'trefoil' | 'flat'; transept?: number; crossing?: Turm; corners?: boolean;
+      pair?: Turm; at?: 'choir' | 'west'; west?: Turm; decagon?: [across: number, eaves: number, top: number]; stone?: 'tuff' | 'basalt';
+    }
+  | { kind: 'torburg'; width: number; depth: number; height: number; tower?: number; form?: 'twin' | 'keep' | 'watch'; roofs?: boolean }
+  | { kind: 'ratsturm'; side: number; height: number; top: number }
+  | { kind: 'schraegseil'; length: number; width: number; deck: number; high: number; at: number; piers?: number[] }
+  | { kind: 'kranhaus'; width: number; depth: number; height: number; arm: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';
@@ -1103,6 +1117,9 @@ export type Shape =
       /** Bell towers, or with `flat` plain square blocks in the outline's own wall under a flat roof, as in a skyscraper. */
       towers?: { at: [number, number]; side: number; height: number; flat?: boolean }[];
     };
+
+/** A tower of a Romanesque church of Cologne: 4 sides if the last is not given. */
+export type Turm = [side: number, eaves: number, top: number, sides?: number];
 
 /** The names of roof colours (ROOF_COLOURS in roofs.ts). */
 export type RoofColour = 'tiles' | 'slate' | 'lead' | 'copper' | 'iron' | 'green' | 'red';
