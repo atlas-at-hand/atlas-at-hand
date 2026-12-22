@@ -379,6 +379,11 @@ PERSEPOLIS = City("persepolis", 29.9400, 52.8645, first=-4999, low=1400.0, base=
 # village of Kumtepe.
 TROY = City("troy", 39.9575, 26.2389, first=-4799)
 
+# Between Monks Mound and St. Louis, so that Monks Mound, the Grand Plaza and Mound 72 lie on the finer ground in the middle, and the
+# mounds of East St. Louis and St. Louis, downtown with its Arch, the French village of Cahokia, Mitchell and Collinsville on the rest.
+# The bottom land beside the Mississippi lies about 125 m up, and the bluffs rise to some 190 m.
+CAHOKIA = City("cahokia", 38.6500, -90.0900, first=600, low=90.0, base=125.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

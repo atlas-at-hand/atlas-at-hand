@@ -135,6 +135,8 @@ from atlas.importers import (
     usgs_3dep_los_angeles,
     osm_louisiana,
     usgs_3dep_new_orleans,
+    osm_missouri_illinois,
+    usgs_3dep_cahokia,
 )
 
 DOWNLOADS = {
@@ -267,6 +269,8 @@ DOWNLOADS = {
     usgs_3dep_los_angeles.SOURCE_ID: usgs_3dep_los_angeles.DOWNLOADS,
     osm_louisiana.SOURCE_ID: osm_louisiana.DOWNLOADS,
     usgs_3dep_new_orleans.SOURCE_ID: usgs_3dep_new_orleans.DOWNLOADS,
+    osm_missouri_illinois.SOURCE_ID: osm_missouri_illinois.DOWNLOADS,
+    usgs_3dep_cahokia.SOURCE_ID: usgs_3dep_cahokia.DOWNLOADS,
 }
 
 # Sources this repository holds itself. Each function builds their files and returns the folder.

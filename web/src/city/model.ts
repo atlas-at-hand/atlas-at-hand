@@ -682,6 +682,23 @@ export type Shape =
   | { kind: 'ramp'; width: number; depth: number; height: number }
   | { kind: 'trench'; width: number; depth: number; height: number }
   | { kind: 'horse'; width: number; depth: number; height: number }
+  /**
+   * Cahokia (cahokia.ts). A mound of earth: a `platform`, a `cone` or a `ridge`, with the blocks of its `terraces` (x, y,
+   * width, depth and height of the top), a `ramp` that wide up its front and a `hall` of thatch on top (width, depth,
+   * height) inside a `fence`. A circle of posts, great houses of thatch in a row, one big post, the Gateway Arch with the
+   * share of it that is `built`, a bridge on arches under its road, a steamboat and a water tower shaped like a bottle.
+   */
+  | {
+      kind: 'earthwork'; width: number; depth: number; height: number; form: 'platform' | 'cone' | 'ridge';
+      terraces?: [number, number, number, number, number][]; ramp?: number; hall?: [number, number, number]; fence?: boolean;
+    }
+  | { kind: 'henge'; diameter: number; posts: number; height: number; off?: number }
+  | { kind: 'thatched'; width: number; depth: number; height: number; round?: boolean; count?: number }
+  | { kind: 'post'; diameter: number; height: number }
+  | { kind: 'catenary'; width: number; height: number; foot: number; built?: number }
+  | { kind: 'deckarch'; length: number; spans: number; width: number; deck: number; rise: number; approach?: number }
+  | { kind: 'steamboat'; width: number; depth: number; height: number; stern?: boolean }
+  | { kind: 'bottle'; diameter: number; height: number; legs: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte';

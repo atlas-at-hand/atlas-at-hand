@@ -323,6 +323,7 @@ const en = {
   'cityEnterText.uppsala': 'See Uppsala rise out of the sea, from the royal mounds of Gamla Uppsala to the cathedral town and the city of today, up close.',
   'cityEnterText.hillerod': 'See Hillerød grow from villages in the forest to a castle on three islands, a town at its gate and the palace by Lake Esrum, up close.',
   'cityEnterText.umea': 'See the shore of the Gulf of Bothnia fall back from Umeå as the land rises, and the town of timber grow and burn and become the city of birches, up close.',
+  'cityEnterText.cahokia': 'See the mounds and plazas of Cahokia rise and empty, and St. Louis grow across the Mississippi, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',

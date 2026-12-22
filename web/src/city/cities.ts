@@ -405,6 +405,11 @@ export const CITIES = [
     id: 'persepolis', lat: 29.94, lon: 52.8645, reach: 13_000,
     home: { lat: 29.935, lon: 52.8902, height: 900, tilt: 60, heading: 70 },
   },
+  // Between Monks Mound and St. Louis, so that both lie on its ground (atlas/derivations/city/place.py). It opens over the plaza and the great mound.
+  {
+    id: 'cahokia', lat: 38.65, lon: -90.09, reach: 13_000,
+    home: { lat: 38.6578, lon: -90.0636, height: 1_900, tilt: 60, heading: 12 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */
