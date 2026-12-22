@@ -301,12 +301,12 @@ export class CityLayer {
   /** Metres above the sea at a place in the city's metres. */
   heightAt(x: number, y: number): number {
     if (!this.made) return 0;
-    const { index: { half, inner }, heights } = this.made;
-    const near = Math.max(Math.abs(x), Math.abs(y)) / inner;
+    const { index: { half, inner, inner_at: [east, north] = [0, 0] }, heights } = this.made;
+    const near = Math.max(Math.abs(x - east), Math.abs(y - north)) / inner;
     const all = sample(heights.all, half, x, y);
     if (near >= 1) return all;
     const part = smooth(0.92, 1, near);
-    return sample(heights.inner, inner, x, y) * (1 - part) + all * part;
+    return sample(heights.inner, inner, x - east, y - north) * (1 - part) + all * part;
   }
 
   /** How far to lift the camera's middle above the sea, so that it circles the ground and never goes below it. */
@@ -923,6 +923,7 @@ export class CityLayer {
     gl.uniform1f(program.at('wide'), eye.wide);
     gl.uniform1f(program.at('year'), this.year);
     gl.uniform2f(program.at('halves'), index.half, index.inner);
+    gl.uniform2fv(program.at('innerAt'), index.inner_at ?? [0, 0]);
     gl.uniform3fv(program.at('sun'), SUN);
     gl.uniform3fv(program.at('hazeColour'), HAZE);
     gl.uniform1f(program.at('haze'), haze);
@@ -1117,6 +1118,7 @@ export class CityLayer {
       gl.uniform1f(program.at('wide'), 1);
       gl.uniform1f(program.at('grow'), 1);
       gl.uniform2f(program.at('halves'), this.made!.index.half, this.made!.index.inner);
+      gl.uniform2fv(program.at('innerAt'), this.made!.index.inner_at ?? [0, 0]);
       // Blocks turn their walls towards the eye, here the sun. The shaders take it out again from where they place things.
       gl.uniform3fv(program.at('eye'), [cx + SUN[0] * 20_000, cy + SUN[1] * 20_000, cz + SUN[2] * 20_000]);
     };

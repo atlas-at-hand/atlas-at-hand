@@ -794,6 +794,18 @@ export type Shape =
   | { kind: 'deckarch'; length: number; spans: number; width: number; deck: number; rise: number; approach?: number }
   | { kind: 'steamboat'; width: number; depth: number; height: number; stern?: boolean }
   | { kind: 'bottle'; diameter: number; height: number; legs: number }
+  /**
+   * Mycenae (mycenae.ts). A beehive tomb: a chamber `diameter` across and `height` high under a mound, a passage (`dromos`, width and
+   * length) and a `door` (width and height), with green half columns where it has `columns`. The Lion Gate: `width` of its opening and
+   * `depth` of the court before it. A circle of graves inside a wall, of upright `slabs` or of field stones. The hall of a palace
+   * behind its `court`. A vaulted passage through a wall, with doors to `bays` along it. The round building of Tiryns.
+   */
+  | { kind: 'beehive'; diameter: number; height: number; dromos: [width: number, length: number]; door: [width: number, height: number]; columns?: boolean }
+  | { kind: 'liongate'; width: number; depth: number; height: number }
+  | { kind: 'shaftgraves'; diameter: number; height: number; stelae: number; slabs?: boolean }
+  | { kind: 'palatial'; width: number; depth: number; height: number; court: [width: number, depth: number] }
+  | { kind: 'corbel'; width: number; depth: number; height: number; bays?: number }
+  | { kind: 'rundbau'; diameter: number; height: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';
@@ -939,6 +951,8 @@ export interface CityIndex {
   /** Half the side of the ground, and of the finer ground in the middle, in metres. */
   half: number;
   inner: number;
+  /** The middle of the finer ground, where it is not the city's own: metres east and north. */
+  inner_at?: [x: number, y: number];
   first_year: number;
   ground: string;
   inner_ground: string;

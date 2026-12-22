@@ -16,6 +16,7 @@ import { horse, megaron, ramp, trench } from './troy';
 import { colonnades, nabtemple, rockcut } from './petra';
 import { chaukhandi, dhamek, ghat, lat, mahal, nagara, trussed } from './varanasi';
 import { bottle, catenary, deckarch, earthwork, henge, post, steamboat, thatched } from './cahokia';
+import { beehive, corbel, liongate, palatial, rundbau, shaftgraves } from './mycenae';
 import { battistero, comune, fiore, giotto, ottagono, PIETRAFORTE, shopbridge, toscana } from './florence';
 import { khmer } from './angkor';
 import { balloons, compound, talud } from './teotihuacan';
@@ -358,6 +359,12 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'deckarch': return deckarch(out, shape);
     case 'steamboat': return steamboat(out, shape);
     case 'bottle': return bottle(out, shape);
+    case 'beehive': return beehive(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'liongate': return liongate(out, shape, look);
+    case 'shaftgraves': return shaftgraves(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'palatial': return palatial(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'corbel': return corbel(out, shape);
+    case 'rundbau': return rundbau(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

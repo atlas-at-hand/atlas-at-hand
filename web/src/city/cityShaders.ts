@@ -35,17 +35,18 @@ bool there(vec2 years) { return year >= years.x && year < years.y; }
 const vec4 NOWHERE = vec4(2.0, 2.0, 2.0, 1.0);
 `;
 
-/** Heights of the ground: coarse everywhere, and finer in the middle. */
+/** Heights of the ground: coarse everywhere, and finer in the middle, or around `innerAt` where a city has that. */
 const GROUND = `
 uniform highp sampler2D ground;
 uniform sampler2D innerGround;
 uniform vec2 halves;
+uniform vec2 innerAt;
 float groundAt(vec2 at) {
-  vec2 inside = abs(at) / halves.y;
+  vec2 inside = abs(at - innerAt) / halves.y;
   float all = textureLod(ground, at / halves.x * vec2(0.5, -0.5) + 0.5, 0.0).r;
   float near = max(inside.x, inside.y);
   if (near >= 1.0) return all;
-  return mix(textureLod(innerGround, at / halves.y * vec2(0.5, -0.5) + 0.5, 0.0).r, all, smoothstep(0.92, 1.0, near));
+  return mix(textureLod(innerGround, (at - innerAt) / halves.y * vec2(0.5, -0.5) + 0.5, 0.0).r, all, smoothstep(0.92, 1.0, near));
 }
 `;
 

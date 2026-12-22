@@ -92,6 +92,7 @@ AREAS = {
     "overture-mohenjo-daro-2026": Area(27.3290, 68.1380, "2026-12-16.0"),
     "overture-teotihuacan-2026": Area(19.6880, -98.8480, "2026-12-16.0"),
     "overture-cahokia-2026": Area(38.6500, -90.0900, "2026-12-16.0"),
+    "overture-mycenae-2026": Area(37.6500, 22.7600, "2026-12-16.0"),
 }
 
 

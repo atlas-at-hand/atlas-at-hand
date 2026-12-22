@@ -36,6 +36,8 @@ class City:
     # Metres between two codes of the heights (ground.py). 16 bits of 2 cm span 1,310 m; a coarser step lets a city
     # among high mountains keep its peaks.
     step: float = 0.02
+    # The middle of the finer ground, in metres east and north of the city's, where the place that needs it lies off the middle.
+    fine: tuple[float, float] = (0.0, 0.0)
 
     @property
     def content(self) -> Path:
@@ -417,11 +419,15 @@ POMPEII = City("pompeii", 40.7650, 14.4800, first=-899, low=-30.0, step=0.025)
 # The bottom land beside the Mississippi lies about 125 m up, and the bluffs rise to some 190 m.
 CAHOKIA = City("cahokia", 38.6500, -90.0900, first=600, low=90.0, base=125.0)
 
+# In the plain of Argos, so that Mycenae in the north and Nafplio with Palamidi 19 km south of it both lie on the ground, with Argos,
+# Tiryns, Midea and Lerna. The finer ground lies in the north, under Mycenae and the Heraion of Argos.
+MYCENAE = City("mycenae", 37.6500, 22.7600, first=-5999, fine=(300.0, 7200.0))
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
 
-# Half the side of the ground, and of the finer ground in the middle, in metres.
+# Half the side of the ground, and of the finer ground in the middle, or around the city's `fine`, in metres.
 HALF, INNER = 13_000.0, 3_200.0
 # A year that never comes, for what still stands. It fits the 16 bits the map stores.
 NOW = 9_999
