@@ -19,6 +19,9 @@ THIN = ((4000, 1.6), (7000, 3.0), (10000, 5.0))
 
 # Trees among the halls of the court are planted again every this many years.
 GROVE_AGE = 80
+# No tree is planted after this year.
+TODAY = 2020
+
 
 def plant(green: list, avenues: list, geography: dict, water: BaseGeometry, buildings: list[Building], villages: list[tuple[dict, BaseGeometry]]) -> np.ndarray:
     trees = Planting(water, buildings, seed=1010)
@@ -33,10 +36,14 @@ def plant(green: list, avenues: list, geography: dict, water: BaseGeometry, buil
     for grove in geography["groves"]:
         # Halls came and went among them, so each tree is planted again in each age, and stands while no hall needs its place.
         shape, first, last = place.area(grove["area"]), place.year(grove["from"]), place.year(grove["to"])
+        # The last trees of a grove that is still there stand until today.
+        ages = [(start, min(start + GROVE_AGE, last)) for start in range(first, min(last, TODAY), GROVE_AGE)]
+        if last > TODAY:
+            ages[-1] = (ages[-1][0], last)
         for x, y in scatter(shape, int(shape.area / grove["spread"]), rng):
             height = rng.uniform(8, 18)
-            for start in range(first, last, GROVE_AGE):
-                trees.add(x, y, height, "round", start + int(rng.integers(0, 15)), min(start + GROVE_AGE, last))
+            for start, end in ages:
+                trees.add(x, y, height, "round", start + int(rng.integers(0, 15)), end)
     for garden in geography["gardens"]:
         shape, first, last = place.area(garden["area"]), place.year(garden["from"]), place.year(garden["to"])
         for x, y in scatter(shape, int(shape.area / garden.get("spread", 200)), rng):

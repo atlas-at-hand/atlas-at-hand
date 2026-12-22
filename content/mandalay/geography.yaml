@@ -1,0 +1,489 @@
+# The rivers, moats, walls, towns and villages of Ava, Sagaing, Amarapura and Mandalay through time. Places are latitude and longitude.
+# The walls and the moat of Mandalay, the moats of Amarapura and Ava and the wall of Ava's palace follow OpenStreetMap, where they
+# or their ruins are mapped. The walls of Amarapura stand inside its moats. Ava's city walls are drawn along the moats, and where
+# those are gone they are estimates. The towns before 1885 and the villages are drawn by hand and are estimates. Today's houses
+# come from OpenStreetMap (pipeline/src/atlas/derivations/hanoi/modern.py).
+
+# Water that came or went (derivations/hue/water.py). All of today's water is there at every date, but for `dry`: water of today that
+# was land in the years named, by its ids on the map or by an `area`. `wet` is water that is no more, as a line with a width.
+waters:
+  dry:
+    - {name: Moat of Mandalay, from: 1167, to: 1858, area: [[21.98186, 96.10672], [21.98307, 96.08426], [22.0039, 96.08556], [22.00269, 96.10802], [21.98186, 96.10672], [21.98343, 96.10522],
+      [22.0013, 96.10633], [22.00233, 96.08706], [21.98446, 96.08595], [21.98343, 96.10522]]}
+    # Ava's moats. That the outer one is as old as the city is a guess.
+    - {name: Moats of Ava, from: 1167, to: 1365, osm: [w374872581, w374872575, w374872576, w374872577, w374915232, w435147479, w435147480]}
+    - {name: Moats of Amarapura, from: 1167, to: 1783, area: [[21.9270, 96.0600], [21.9270, 96.0615], [21.9110, 96.0615], [21.9110, 96.0750], [21.9250, 96.0762], [21.9250, 96.0776], [21.9094, 96.0776],
+      [21.9094, 96.0600]]}
+    # Kandawgyi and Taungthaman are old arms of the river, which floods filled and dikes now hold. Their size before is a guess, so they are drawn as today.
+    - {name: Ponds of our time, from: 1167, to: 1965, area: [[22.0230, 96.0950], [22.0230, 96.1400], [22.0045, 96.1400], [22.0045, 96.1140], [22.0100, 96.0950]]}
+  wet:
+    # The parts of Amarapura's moats that were filled for the railway, roads and houses.
+    - {name: Amarapura moat west, from: 1783, to: 1895, width: 26, line: [[21.9264, 96.0606], [21.9100, 96.0605]]}
+    - {name: Amarapura moat north, from: 1783, to: 1895, width: 26, line: [[21.9264, 96.0606], [21.9259, 96.0772]]}
+    - {name: Amarapura moat east, from: 1783, to: 1895, width: 26, line: [[21.9259, 96.0772], [21.9102, 96.0769]]}
+    - {name: Amarapura moat south, from: 1783, to: 1895, width: 26, line: [[21.9102, 96.0769], [21.9100, 96.0605]]}
+    # Ava's moat where it is dry today.
+    - {name: Ava moat west, from: 1365, to: 1845, width: 24, line: [[21.8597, 95.9722], [21.8560, 95.9727], [21.8536, 95.9724], [21.8517, 95.9732], [21.8508, 95.9765], [21.8509, 95.9820], [21.8519, 95.9860]]}
+    - {name: Ava moat east, from: 1365, to: 1845, width: 24, line: [[21.8519, 95.9860], [21.8545, 95.9866], [21.8590, 95.9866], [21.8602, 95.9838]]}
+    - {name: Moat of Ava's palace, from: 1365, to: 1845, width: 18, line: [[21.8581, 95.9774], [21.8577, 95.9834], [21.8536, 95.9830], [21.8539, 95.9772], [21.8581, 95.9774]]}
+
+walls:
+  # Ava. The city wall runs from the Irrawaddy around the city to the Myitnge, and its zigzag line was said to have the shape of a seated lion.
+  - {name: City wall of Ava, from: 1365, to: 1841, width: 5, height: 7, surface: brick, merlons: 2.4, around: [21.8560, 95.9800], towers: 130, tower: [3, 7, 2], points: &ava-wall
+     [[21.8592, 95.9732], [21.8560, 95.9734], [21.8538, 95.9730], [21.8521, 95.9739], [21.8513, 95.9765], [21.8513, 95.9820], [21.8523, 95.9855], [21.8545, 95.9860], [21.8586, 95.9859], [21.8596, 95.9836],
+      [21.8600, 95.9790], [21.8596, 95.9750], [21.8592, 95.9732]]}
+  - {name: Ruined wall of Ava, from: 1841, to: now, width: 11, height: 2.4, surface: bank, points: [[21.8592, 95.9732], [21.8560, 95.9734], [21.8538, 95.9730], [21.8521, 95.9739], [21.8513, 95.9765],
+      [21.8513, 95.9820], [21.8523, 95.9855], [21.8545, 95.9860], [21.8586, 95.9859]]}
+  - {name: Outer wall of Ava, from: 1365, to: 1841, width: 5, height: 5, surface: brick, points: [[21.8576, 95.9616], [21.8543, 95.9617], [21.8514, 95.9612], [21.8489, 95.9606], [21.8485, 95.9630],
+      [21.8440, 95.9629], [21.8421, 95.9662], [21.8428, 95.9692], [21.8450, 95.9716], [21.8455, 95.9742], [21.8447, 95.9775], [21.8462, 95.9797], [21.8462, 95.9845]]}
+  - {name: Ruined outer wall of Ava, from: 1841, to: now, width: 10, height: 1.8, surface: bank, points: [[21.8576, 95.9616], [21.8543, 95.9617], [21.8514, 95.9612], [21.8489, 95.9606], [21.8485, 95.9630],
+      [21.8440, 95.9629], [21.8421, 95.9662], [21.8428, 95.9692], [21.8450, 95.9716], [21.8455, 95.9742], [21.8447, 95.9775], [21.8462, 95.9797]]}
+  - {name: Palace wall of Ava, from: 1365, to: 1841, width: 5, height: 6.5, surface: brick, merlons: 2.4, around: [21.8558, 95.9800], points: &ava-palace [[21.8578, 95.9778], [21.8574, 95.9830],
+      [21.8539, 95.9827], [21.8542, 95.9776], [21.8578, 95.9778]]}
+  - {name: Ruined palace wall of Ava, from: 1841, to: now, width: 12, height: 2.6, surface: bank, points: *ava-palace}
+  # Amarapura, a square inside its moats.
+  - {name: City wall of Amarapura, from: 1783, to: 1868, width: 5, height: 7, surface: brick, merlons: 2.4, around: [21.9180, 96.0690], towers: 135, tower: [3, 8, 3], points: &amarapura-wall [[21.9260, 96.0610], [21.9255, 96.0767], [21.9106, 96.0764], [21.9104, 96.0609], [21.9260, 96.0610]]}
+  - {name: Palace wall of Amarapura, from: 1783, to: 1857, width: 2, height: 5, surface: wood, points: &amarapura-palace [[21.9205, 96.0652], [21.9204, 96.0713], [21.9160, 96.0711], [21.9161, 96.0650],
+      [21.9205, 96.0652]]}
+  # Mandalay. Each side has three gates, where the wall is open under a pavilion (walls-north and the others in landmarks.yaml).
+  - {name: North wall 1, from: 1859, to: now, width: 3, height: 6.9, surface: brick, merlons: 2.6, around: [21.99289, 96.09615], points: [[22.00274, 96.08678], [22.00246, 96.09172]]}
+  - {name: North wall 2, from: 1859, to: now, width: 3, height: 6.9, surface: brick, merlons: 2.6, around: [21.99289, 96.09615], points: [[22.00246, 96.0918], [22.00219, 96.0967]]}
+  - {name: North wall 3, from: 1859, to: now, width: 3, height: 6.9, surface: brick, merlons: 2.6, around: [21.99289, 96.09615], points: [[22.00218, 96.09678], [22.00191, 96.10168]]}
+  - {name: North wall 4, from: 1859, to: now, width: 3, height: 6.9, surface: brick, merlons: 2.6, around: [21.99289, 96.09615], points: [[22.00191, 96.10176], [22.00163, 96.1067]]}
+  - {name: East wall 1, from: 1859, to: now, width: 3, height: 6.9, surface: brick, merlons: 2.6, around: [21.99289, 96.09615], points: [[22.00163, 96.1067], [21.99702, 96.10641]]}
+  - {name: East wall 2, from: 1859, to: now, width: 3, height: 6.9, surface: brick, merlons: 2.6, around: [21.99289, 96.09615], points: [[21.99695, 96.1064], [21.99238, 96.10611]]}
+  - {name: East wall 3, from: 1859, to: now, width: 3, height: 6.9, surface: brick, merlons: 2.6, around: [21.99289, 96.09615], points: [[21.9923, 96.10611], [21.98773, 96.10582]]}
+  - {name: East wall 4, from: 1859, to: now, width: 3, height: 6.9, surface: brick, merlons: 2.6, around: [21.99289, 96.09615], points: [[21.98766, 96.10581], [21.98305, 96.10552]]}
+  - {name: South wall 1, from: 1859, to: now, width: 3, height: 6.9, surface: brick, merlons: 2.6, around: [21.99289, 96.09615], points: [[21.98305, 96.10552], [21.98332, 96.10058]]}
+  - {name: South wall 2, from: 1859, to: now, width: 3, height: 6.9, surface: brick, merlons: 2.6, around: [21.99289, 96.09615], points: [[21.98332, 96.1005], [21.98359, 96.0956]]}
+  - {name: South wall 3, from: 1859, to: now, width: 3, height: 6.9, surface: brick, merlons: 2.6, around: [21.99289, 96.09615], points: [[21.9836, 96.09551], [21.98387, 96.09061]]}
+  - {name: South wall 4, from: 1859, to: now, width: 3, height: 6.9, surface: brick, merlons: 2.6, around: [21.99289, 96.09615], points: [[21.98387, 96.09053], [21.98414, 96.08559]]}
+  - {name: West wall 1, from: 1859, to: now, width: 3, height: 6.9, surface: brick, merlons: 2.6, around: [21.99289, 96.09615], points: [[21.98414, 96.08559], [21.98875, 96.08589]]}
+  - {name: West wall 2, from: 1859, to: now, width: 3, height: 6.9, surface: brick, merlons: 2.6, around: [21.99289, 96.09615], points: [[21.98883, 96.08589], [21.9934, 96.08618]]}
+  - {name: West wall 3, from: 1859, to: now, width: 3, height: 6.9, surface: brick, merlons: 2.6, around: [21.99289, 96.09615], points: [[21.99348, 96.08619], [21.99805, 96.08648]]}
+  - {name: West wall 4, from: 1859, to: now, width: 3, height: 6.9, surface: brick, merlons: 2.6, around: [21.99289, 96.09615], points: [[21.99813, 96.08648], [22.00274, 96.08678]]}
+  # The palace stood behind a stockade of teak and an inner wall of brick, both gone since the British cleared them.
+  - {name: Palace stockade, from: 1859, to: 1886, width: 1.6, height: 6, surface: wood, points: [[21.98982, 96.09911], [21.99019, 96.09233], [21.99594, 96.09269], [21.99557, 96.09947], [21.98982, 96.09911]]}
+  - {name: Inner palace wall, from: 1859, to: 1886, width: 2, height: 4, surface: plaster, points: [[21.99011, 96.09884], [21.99044, 96.09264], [21.99565, 96.09296], [21.99532, 96.09916], [21.99011, 96.09884]]}
+
+bridges:
+  # Bridges over the moat of Mandalay. There were five in all; those on the east and the south are causeways on today's map, which stand for them.
+  - {name: North bridge of Mandalay, from: 1859, to: now, at: [22.00271, 96.09677], bearing: 3.3, length: 84, width: 9, surface: wood, span: 6, clear: 2.2}
+  - {name: West bridge of Mandalay, from: 1859, to: now, at: [21.99347, 96.08562], bearing: 273.3, length: 84, width: 9, surface: wood, span: 6, clear: 2.2}
+  - {name: Southwest bridge of Mandalay, from: 1859, to: now, at: [21.98882, 96.08533], bearing: 273.3, length: 84, width: 9, surface: wood, span: 6, clear: 2.2}
+  - {name: Bridge to Ava, from: 1365, to: 1845, at: [21.8508, 95.9790], bearing: 3, length: 60, width: 5, surface: wood, span: 6, clear: 2.5}
+
+bridge_years: {}
+aqueducts: []
+
+# Towns with the share of their lots built on in each year. `style` is how their houses looked (derivations/hanoi/fabric.py and
+# derivations/mandalay/houses.py). `inside` takes the ground inside a wall instead of an area. A place belongs to the first town that holds it.
+# All shares are estimates.
+towns:
+  - name: Palace of Mandalay
+    style: teak
+    lot: 1100
+    levels: [[1857, 0], [1859, 0.6], [1885, 0.62], [1888, 0.12], [1945, 0.05], [1946, 0]]
+    area: [[21.9902, 96.09874], [21.99053, 96.09274], [21.99556, 96.09306], [21.99523, 96.09906]]
+  - name: Walled city of Mandalay
+    style: bamboo
+    lot: 900
+    levels: [[1857, 0], [1859, 0.75], [1871, 0.85], [1885, 0.92], [1889, 0.7], [1891, 0]]
+    area: [[21.98348, 96.10517], [21.98451, 96.086], [22.00228, 96.08711], [22.00125, 96.10628]]
+  - name: Fort Dufferin
+    style: barracks
+    lot: 5200
+    levels: [[1891, 0], [1892, 0.4], [1941, 0.5], [1945, 0.05], [1950, 0.2], [1990, 0]]
+    area: [[21.98348, 96.10517], [21.98451, 96.086], [22.00228, 96.08711], [22.00125, 96.10628]]
+  - name: Mandalay
+    style: bamboo
+    lot: 620
+    levels: [[1857, 0], [1859, 0.55], [1866, 0.75], [1885, 0.9], [1886, 0.8], [1891, 0.82], [1892, 0.7], [1903, 0.88], [1905, 0.72], [1920, 0.9], [1941, 0.95], [1942, 0.38], [1945, 0.32], [1955, 0.7], [1965, 0.92]]
+    area: &mandalay [[22.0040, 96.0846], [21.9826, 96.0834], [21.9814, 96.1070], [21.9760, 96.1066], [21.9690, 96.1000], [21.9640, 96.0870], [21.9640, 96.0700], [21.9720, 96.0640], [21.9800, 96.0660],
+      [21.9895, 96.0670], [21.9975, 96.0720], [22.0045, 96.0745]]
+  - name: East and north suburbs
+    style: bamboo
+    lot: 900
+    levels: [[1857, 0], [1862, 0.25], [1885, 0.4], [1892, 0.3], [1941, 0.45], [1945, 0.2], [1965, 0.6]]
+    area: [[22.0035, 96.1085], [21.9820, 96.1082], [21.9815, 96.1180], [22.0000, 96.1185]]
+  - name: North town
+    style: bamboo
+    lot: 900
+    levels: [[1857, 0], [1864, 0.3], [1885, 0.45], [1941, 0.5], [1945, 0.25], [1965, 0.6]]
+    area: [[22.0045, 96.0745], [22.0045, 96.0950], [22.0130, 96.0950], [22.0130, 96.0790]]
+  - name: Riverside
+    style: bamboo
+    lot: 800
+    levels: [[1857, 0], [1865, 0.25], [1885, 0.45], [1941, 0.55], [1942, 0.3], [1965, 0.7]]
+    area: [[21.9890, 96.0615], [21.9890, 96.0670], [21.9720, 96.0640], [21.9640, 96.0700], [21.9560, 96.0690], [21.9560, 96.0570], [21.9720, 96.0570]]
+  - name: Mahamuni
+    style: bamboo
+    lot: 900
+    levels: [[1784, 0], [1786, 0.35], [1810, 0.4], [1859, 0.4], [1885, 0.6], [1941, 0.65], [1945, 0.4], [1965, 0.7]]
+    area: [[21.9640, 96.0730], [21.9640, 96.0840], [21.9450, 96.0820], [21.9450, 96.0730]]
+  # Amarapura
+  - name: Palace of Amarapura
+    style: teak
+    lot: 1300
+    levels: [[1782, 0], [1784, 0.6], [1821, 0.6], [1824, 0.05], [1841, 0.05], [1842, 0.5], [1857, 0.6], [1859, 0]]
+    inside: Palace wall of Amarapura
+  - name: Royal city of Amarapura
+    style: bamboo
+    lot: 720
+    levels: [[1782, 0], [1784, 0.6], [1809, 0.92], [1810, 0.2], [1816, 0.65], [1821, 0.75], [1827, 0.25], [1841, 0.25], [1843, 0.65], [1857, 0.8], [1860, 0.15], [1900, 0.12], [1965, 0.3]]
+    inside: City wall of Amarapura
+  - name: Amarapura
+    style: bamboo
+    lot: 720
+    levels: [[1773, 0.05], [1783, 0.4], [1809, 0.9], [1810, 0.3], [1818, 0.7], [1827, 0.4], [1841, 0.4], [1845, 0.7], [1857, 0.8], [1861, 0.4], [1900, 0.45], [1965, 0.75]]
+    area: &amarapura [[21.9255, 96.0600], [21.9180, 96.0540], [21.9040, 96.0420], [21.8960, 96.0330], [21.8910, 96.0340], [21.8935, 96.0420], [21.8950, 96.0490], [21.9000, 96.0515], [21.9080, 96.0560],
+      [21.9104, 96.0605]]
+  - name: North of Amarapura
+    style: bamboo
+    lot: 900
+    levels: [[1784, 0], [1790, 0.25], [1809, 0.5], [1810, 0.1], [1820, 0.3], [1827, 0.12], [1857, 0.3], [1900, 0.25], [1965, 0.6]]
+    area: [[21.9262, 96.0640], [21.9262, 96.0760], [21.9380, 96.0780], [21.9380, 96.0730], [21.9300, 96.0680]]
+  # Ava
+  - name: Palace of Ava
+    style: teak
+    lot: 1100
+    levels: [[1364, 0], [1366, 0.5], [1511, 0.6], [1527, 0.15], [1555, 0.4], [1599, 0.5], [1752, 0.6], [1754, 0], [1764, 0.5], [1783, 0.5], [1785, 0.05], [1822, 0.55], [1838, 0.55], [1840, 0]]
+    inside: Palace wall of Ava
+  - name: Inner city of Ava
+    style: bamboo
+    lot: 640
+    levels: [[1364, 0], [1366, 0.4], [1400, 0.75], [1500, 0.85], [1527, 0.35], [1555, 0.45], [1600, 0.7], [1650, 0.85], [1751, 0.9], [1754, 0.05], [1764, 0.5], [1782, 0.75], [1785, 0.15], [1820, 0.12],
+      [1823, 0.65], [1838, 0.85], [1839, 0.35], [1845, 0.12], [1900, 0.14], [1965, 0.2]]
+    inside: City wall of Ava
+  - name: Outer city of Ava
+    style: bamboo
+    lot: 900
+    levels: [[1365, 0], [1400, 0.2], [1500, 0.32], [1527, 0.12], [1600, 0.25], [1650, 0.35], [1751, 0.4], [1754, 0.04], [1765, 0.2], [1782, 0.3], [1785, 0.1], [1824, 0.28], [1838, 0.32], [1845, 0.08],
+      [1900, 0.1], [1965, 0.14]]
+    area: [[21.8576, 95.9616], [21.8514, 95.9612], [21.8489, 95.9606], [21.8485, 95.9630], [21.8440, 95.9629], [21.8421, 95.9662], [21.8428, 95.9692], [21.8450, 95.9716], [21.8447, 95.9775], [21.8462, 95.9797],
+      [21.8462, 95.9845], [21.8512, 95.9852], [21.8505, 95.9790], [21.8514, 95.9730], [21.8595, 95.9718]]
+  - name: Suburb of Ava
+    style: bamboo
+    lot: 1000
+    levels: [[1365, 0], [1420, 0.2], [1527, 0.1], [1650, 0.25], [1751, 0.3], [1754, 0.04], [1782, 0.2], [1824, 0.25], [1845, 0.1], [1900, 0.15], [1965, 0.3]]
+    area: [[21.8455, 95.9762], [21.8455, 95.9843], [21.8340, 95.9850], [21.8340, 95.9770]]
+  # Sagaing
+  - name: Sagaing
+    style: bamboo
+    lot: 760
+    levels: [[1167, 0.05], [1300, 0.1], [1315, 0.35], [1340, 0.55], [1364, 0.2], [1400, 0.25], [1650, 0.32], [1759, 0.25], [1761, 0.45], [1764, 0.3], [1885, 0.4], [1930, 0.5], [1941, 0.55], [1942, 0.4], [1965, 0.7]]
+    area: &sagaing [[21.8880, 95.9750], [21.8880, 95.9880], [21.8800, 95.9910], [21.8735, 95.9840], [21.8722, 95.9760], [21.8718, 95.9640], [21.8790, 95.9660]]
+  # Mingun: the camp of the builders, and the village that is left of it.
+  - name: Mingun
+    style: bamboo
+    lot: 800
+    levels: [[1789, 0], [1792, 0.5], [1810, 0.35], [1819, 0.12], [1840, 0.1], [1900, 0.15], [1965, 0.35]]
+    area: [[22.0580, 96.0150], [22.0580, 96.0185], [22.0430, 96.0195], [22.0430, 96.0165]]
+
+fires:
+  - {name: The Shan take Ava, year: 1527, area: *ava-wall}
+  - {name: Ava burns, year: 1754, area: *ava-wall}
+  - {name: Great fire of Amarapura, year: 1810, area: *amarapura-wall}
+  - {name: Fire of Ava, year: 1821, area: *ava-wall}
+  - {name: Fires of 1892, year: 1892, area: [[21.9826, 96.0834], [21.9800, 96.0660], [21.9720, 96.0640], [21.9690, 96.0834]]}
+fields: []
+
+# How much of a village's lots were built on.
+villages:
+  - {name: Tha Yet Kan South, at: [22.06581, 96.10771], radius: 181, levels: &late [[1783, 0.02], [1860, 0.25], [1900, 0.4], [1950, 0.6]]}
+  - {name: Pe Hlaw Hpo, at: [22.06357, 96.1294], radius: 156, levels: &old [[1167, 0.18], [1300, 0.25], [1527, 0.25], [1755, 0.25], [1885, 0.45], [1950, 0.6]]}
+  - {name: Kan Lel Ywar Thit, at: [22.0613, 96.11384], radius: 113, levels: &new [[1500, 0.05], [1650, 0.2], [1783, 0.3], [1885, 0.45], [1950, 0.6]]}
+  - {name: Nan Dar, at: [22.05436, 96.1066], radius: 127, levels: *late}
+  - {name: Myaung U, at: [22.05635, 96.09811], radius: 118, levels: *new}
+  - {name: Da Na Theik Di, at: [22.05336, 96.11845], radius: 186, levels: *late}
+  - {name: Nan Dar South, at: [22.04188, 96.10471], radius: 177, levels: *new}
+  - {name: Shwe Kyin, at: [22.03809, 96.10221], radius: 130, levels: *late}
+  - {name: Aung Chan Thar, at: [22.02825, 96.0976], radius: 184, levels: *late}
+  - {name: Kan Thit kone, at: [22.02612, 96.09075], radius: 177, levels: *late}
+  - {name: Ma Gyi Pin Sauk, at: [22.03445, 96.10041], radius: 187, levels: *old}
+  - {name: Yae Wun, at: [22.03207, 96.0882], radius: 174, levels: *new}
+  - {name: Shwe Lay, at: [21.87462, 96.01195], radius: 175, levels: *old}
+  - {name: Chaung Gwa, at: [21.87731, 96.02389], radius: 170, levels: *late}
+  - {name: Pan Chi, at: [21.87912, 96.02822], radius: 112, levels: *late}
+  - {name: Pan Be South, at: [21.88152, 96.03244], radius: 137, levels: *late}
+  - {name: Sin Taw See, at: [21.88521, 96.03423], radius: 166, levels: *late}
+  - {name: Hin Thar, at: [21.89077, 96.0348], radius: 148, levels: *old}
+  - {name: Shan Ka Lay Kyun, at: [21.92722, 96.05015], radius: 174, levels: *late}
+  - {name: Sa Kyin Wa, at: [21.89431, 96.03111], radius: 174, levels: *new}
+  - {name: U Yin, at: [21.8454, 95.99278], radius: 130, levels: *late}
+  - {name: Pan Taw Myay, at: [21.84858, 95.98989], radius: 143, levels: *late}
+  - {name: Doke Ye, at: [21.85158, 96.00057], radius: 133, levels: *late}
+  - {name: Sauk Taw Wa South, at: [21.85363, 96.11465], radius: 136, levels: *late}
+  - {name: Kan Yoe, at: [21.8465, 96.15784], radius: 165, levels: *old}
+  - {name: Pauk Chaing, at: [21.86814, 96.14268], radius: 177, levels: *new}
+  - {name: Min Su, at: [21.85836, 96.1285], radius: 127, levels: *old}
+  - {name: Hpyauk Seik Kone, at: [21.86529, 96.09775], radius: 162, levels: *old}
+  - {name: Tha Yet Ta Pin, at: [22.00596, 96.06448], radius: 115, levels: *late}
+  - {name: Tei Tar, at: [22.00889, 96.05618], radius: 176, levels: *new}
+  - {name: Min Ye Hla, at: [22.01534, 96.05404], radius: 120, levels: *old}
+  - {name: Kan Gyi Kone, at: [22.04686, 95.93447], radius: 149, levels: *late}
+  - {name: Se Thay Taw, at: [22.04082, 95.96338], radius: 136, levels: *late}
+  - {name: Sar Yay East, at: [21.99967, 95.9388], radius: 146, levels: *old}
+  - {name: Myitnge, at: [21.85418, 96.06856], radius: 169, levels: *late}
+  - {name: Patheingyi, at: [22.01256, 96.1543], radius: 150, levels: *new}
+  - {name: War Yon Pin Man Gyi Chan, at: [21.844, 96.12936], radius: 137, levels: *late}
+  - {name: Sa Kyin, at: [21.98603, 95.96481], radius: 154, levels: *old}
+  - {name: Yae Khar, at: [21.98155, 95.98055], radius: 115, levels: *old}
+  - {name: Kyauk Tar North, at: [21.96376, 95.9828], radius: 185, levels: *late}
+  - {name: Ywar Thar Yar, at: [22.01888, 95.97653], radius: 161, levels: *old}
+  - {name: Kho Taung, at: [21.9679, 96.01741], radius: 177, levels: *old}
+  - {name: Ahr Laung, at: [21.935, 96.00434], radius: 131, levels: *new}
+  - {name: Kyauk Tar South, at: [21.95842, 95.98261], radius: 128, levels: *old}
+  - {name: Than Ma Taw, at: [21.93613, 96.14839], radius: 184, levels: *new}
+  - {name: Yet Kan Taw, at: [21.85261, 96.03476], radius: 171, levels: *new}
+  - {name: Zay Tan, at: [21.8476, 96.04166], radius: 119, levels: *late}
+  - {name: Hnan Gyi Hnan Kye, at: [22.01702, 96.1759], radius: 153, levels: *late}
+  - {name: Village 49, at: [22.04225, 96.01866], radius: 174, levels: *late}
+  - {name: Htan Myint, at: [22.0223, 96.01579], radius: 140, levels: *old}
+  - {name: Htann Myint Myauk, at: [22.0301, 96.01725], radius: 110, levels: *new}
+  - {name: Zae Seik, at: [22.04932, 96.01804], radius: 134, levels: *late}
+  - {name: War Chet, at: [21.92296, 96.0014], radius: 167, levels: *late}
+  - {name: Ta Laing Sin, at: [22.01418, 96.01294], radius: 159, levels: *old}
+  - {name: Kan Nar Taw, at: [21.87365, 95.95843], radius: 169, levels: *late}
+  - {name: Shin Hpyu Shin Hla, at: [21.91071, 96.00091], radius: 113, levels: *late}
+  - {name: Min Kun, at: [22.05308, 96.01678], radius: 112, levels: *late}
+  - {name: Gon Hnyin Taung, at: [21.87552, 95.95071], radius: 109, levels: *old}
+  - {name: Myay Taing, at: [21.95849, 96.01153], radius: 140, levels: *old}
+  - {name: Te Gyi, at: [21.89305, 95.94238], radius: 119, levels: *new}
+  - {name: Nay Pu Kone, at: [21.89319, 95.947], radius: 136, levels: *late}
+  - {name: Pauk Taw, at: [21.96275, 96.01448], radius: 149, levels: *old}
+  - {name: Kyet Htauk, at: [21.95159, 96.00901], radius: 114, levels: *late}
+  - {name: Nyaung Kone, at: [21.88421, 95.94894], radius: 157, levels: *old}
+  - {name: Kin, at: [22.06689, 96.01553], radius: 156, levels: *late}
+  - {name: Shar Yaung, at: [22.05835, 96.01805], radius: 157, levels: *new}
+  - {name: Kyaung Taw Gyi, at: [21.88483, 95.9567], radius: 188, levels: *new}
+  - {name: Pei Ngar Se, at: [21.93852, 96.0061], radius: 133, levels: *new}
+  - {name: Let Pan, at: [21.9981, 96.01023], radius: 121, levels: *late}
+  - {name: Zee Chaung, at: [21.90408, 95.94907], radius: 123, levels: *late}
+  - {name: Tha Lun Hpyu, at: [21.88054, 95.94403], radius: 130, levels: *old}
+  - {name: Tha Pyay Pin, at: [21.88937, 95.95001], radius: 116, levels: *new}
+  - {name: U Yin 73, at: [21.89785, 95.94852], radius: 151, levels: *late}
+  - {name: Kywei Lu, at: [21.87976, 95.93925], radius: 159, levels: *late}
+  - {name: Myauk Kaing West, at: [21.84793, 96.04932], radius: 154, levels: *old}
+  - {name: Myauk Kaing East, at: [21.84889, 96.0545], radius: 181, levels: *new}
+  - {name: Ngar Yar Pyar, at: [21.84879, 95.94526], radius: 152, levels: *new}
+  - {name: Kyee Pin, at: [21.84215, 95.93227], radius: 132, levels: *new}
+  - {name: Si Mee Htun, at: [21.89523, 96.06654], radius: 112, levels: *late}
+  - {name: Kan Peit, at: [21.85263, 96.0511], radius: 186, levels: *late}
+  - {name: Shar Taw Lay, at: [21.8562, 96.08899], radius: 124, levels: *new}
+  - {name: Thar Yar Kone East, at: [21.858, 96.06281], radius: 119, levels: *late}
+  - {name: Min, at: [21.84336, 96.09987], radius: 146, levels: *late}
+  - {name: Ka Ti Par West, at: [21.85534, 96.03036], radius: 115, levels: *old}
+  - {name: U Yin Tor, at: [21.84796, 96.06255], radius: 126, levels: *late}
+  - {name: Nat Yae Kan, at: [21.87779, 96.08962], radius: 106, levels: *old}
+  - {name: Myit Tu, at: [21.84623, 96.03447], radius: 187, levels: *new}
+  - {name: Kyee Myin Daing, at: [21.84303, 95.98906], radius: 105, levels: *late}
+  - {name: Let Pan Zin, at: [21.86632, 96.03489], radius: 153, levels: *old}
+  - {name: Tha Yet Tan, at: [21.86777, 96.05618], radius: 122, levels: *late}
+  - {name: Myit Laung, at: [21.85246, 96.08032], radius: 110, levels: *new}
+  - {name: Sin Boe, at: [21.87724, 96.15368], radius: 173, levels: *new}
+  - {name: Taung Tha Man, at: [21.8908, 96.06315], radius: 181, levels: *old}
+  - {name: Si Pin, at: [21.87485, 96.11306], radius: 130, levels: *old}
+  - {name: Sauk Taw Wa North, at: [21.85782, 96.11282], radius: 164, levels: *new}
+  - {name: Nwar Noet Taw Su, at: [21.88083, 96.06766], radius: 139, levels: *late}
+  - {name: Min Te Kone, at: [21.86969, 96.15752], radius: 123, levels: *late}
+  - {name: Ta Moke Soe, at: [21.85404, 96.15572], radius: 119, levels: *old}
+  - {name: Pon Nar Su, at: [21.843, 96.03814], radius: 117, levels: *late}
+  - {name: Oe Bo, at: [21.89434, 96.0746], radius: 128, levels: *old}
+  - {name: Thar Yar Kone, at: [21.86098, 96.05499], radius: 149, levels: *old}
+  - {name: Set Kwayt, at: [21.84631, 96.07627], radius: 130, levels: *new}
+  - {name: Daung Yway, at: [21.85979, 96.1512], radius: 132, levels: *new}
+  - {name: Mon Pale, at: [21.84777, 96.08524], radius: 156, levels: *old}
+  - {name: Mei Taw Su, at: [21.86873, 96.12915], radius: 185, levels: *late}
+  - {name: Pyi Lone Kyaw, at: [21.86235, 96.11271], radius: 121, levels: *late}
+  - {name: Shwe Khe, at: [21.89486, 96.02441], radius: 139, levels: *late}
+  - {name: Te Nan Thar, at: [21.8743, 96.06013], radius: 188, levels: *old}
+  - {name: Da None, at: [21.86468, 96.07602], radius: 188, levels: *new}
+  - {name: Thar Hla Aye, at: [21.84836, 96.17113], radius: 183, levels: *old}
+  - {name: U Yin Lay, at: [21.84835, 96.0122], radius: 118, levels: *new}
+  - {name: Ywar Thit, at: [22.06149, 96.15348], radius: 176, levels: *new}
+  - {name: Zee Pin Kone, at: [22.02407, 96.06346], radius: 164, levels: *late}
+  - {name: Ywar Shey, at: [21.91076, 96.15526], radius: 105, levels: *old}
+  - {name: U Yin Lay 115, at: [21.89462, 96.15891], radius: 141, levels: *old}
+  - {name: Set Hteik, at: [22.05232, 96.14365], radius: 125, levels: *old}
+  - {name: Let Kaung, at: [21.92258, 96.1586], radius: 110, levels: *old}
+  - {name: Set Yeik North, at: [22.00003, 96.06326], radius: 140, levels: *new}
+  - {name: Lein Pin, at: [21.97703, 96.17792], radius: 155, levels: *late}
+  - {name: Done Kone, at: [22.03005, 96.07209], radius: 125, levels: *late}
+  - {name: Me Kin Kone, at: [22.01598, 96.14005], radius: 171, levels: *new}
+  - {name: Sin Ywar Gyi, at: [22.03829, 96.14852], radius: 159, levels: *new}
+  - {name: Yan Kin Taung, at: [21.97861, 96.16543], radius: 156, levels: *new}
+  - {name: Nay Rit Sa Ya, at: [22.04222, 96.14664], radius: 134, levels: *new}
+  - {name: Su Kar Kin, at: [22.05567, 96.0712], radius: 125, levels: *new}
+  - {name: Ma Naw Ma Ya, at: [22.05895, 96.14533], radius: 180, levels: *old}
+  - {name: Dhamma Kya, at: [21.96496, 96.03524], radius: 140, levels: *old}
+  - {name: Ye Htut, at: [22.01912, 96.0652], radius: 173, levels: *new}
+  - {name: Kyun Sin, at: [22.00708, 96.02998], radius: 161, levels: *old}
+  - {name: Hin Ywet Su, at: [21.98332, 96.04548], radius: 110, levels: *late}
+  - {name: Maing Kone, at: [21.98875, 96.15409], radius: 118, levels: *late}
+  - {name: Kyi Kone, at: [21.99133, 96.1596], radius: 112, levels: *new}
+  - {name: Tu Kone, at: [21.99262, 96.12644], radius: 136, levels: *old}
+  - {name: Pyawbwe, at: [22.04932, 96.05323], radius: 119, levels: *new}
+  - {name: Nyaung Pin Thar, at: [22.01528, 96.1608], radius: 173, levels: *late}
+  - {name: Bant Kwe, at: [21.93403, 96.17803], radius: 158, levels: *new}
+  - {name: Thone Ein, at: [21.91685, 96.16601], radius: 179, levels: *late}
+  - {name: Nwe Ni, at: [22.03097, 96.1289], radius: 105, levels: *old}
+  - {name: Pauk Myaing, at: [22.05073, 96.0954], radius: 150, levels: *late}
+  - {name: Thant Zin Kone, at: [21.92631, 96.15024], radius: 138, levels: *old}
+  - {name: Thit Cho Kone, at: [22.0091, 96.16413], radius: 152, levels: *new}
+  - {name: Kan Kaw Ywar Haung, at: [21.97571, 96.13395], radius: 168, levels: *new}
+  - {name: Swei Hla, at: [22.06692, 96.155], radius: 131, levels: *old}
+  - {name: Tha Le Kone, at: [21.91545, 96.15611], radius: 113, levels: *old}
+  - {name: Nyaung Wun, at: [21.88415, 96.16302], radius: 116, levels: *new}
+  - {name: Kyan Khin, at: [22.02424, 96.08301], radius: 180, levels: *new}
+  - {name: Nyaung Pin Thar 147, at: [21.96993, 96.03606], radius: 176, levels: *old}
+  - {name: Gway Gyi Kone, at: [21.96063, 96.14099], radius: 157, levels: *new}
+  - {name: Kywe Yae Kone, at: [22.02324, 96.13232], radius: 166, levels: *late}
+  - {name: Yae Htwet, at: [22.00042, 96.17726], radius: 172, levels: *new}
+  - {name: Kan Thar, at: [22.04974, 96.14815], radius: 141, levels: *late}
+  - {name: Bant Tin, at: [21.92618, 96.17102], radius: 144, levels: *late}
+  - {name: Pon Nar Kone, at: [21.9844, 96.15527], radius: 105, levels: *old}
+  - {name: Nyein Chan Thar Zan, at: [22.03872, 96.14387], radius: 152, levels: *old}
+  - {name: Nat Sein, at: [22.04676, 96.1446], radius: 108, levels: *old}
+  - {name: Than To, at: [21.97808, 96.0453], radius: 158, levels: *late}
+  - {name: Gyaint Gyi, at: [21.99686, 96.02299], radius: 121, levels: *new}
+  - {name: Win Chan, at: [22.03932, 96.07349], radius: 147, levels: *old}
+  - {name: Ahr Laung 159, at: [22.04549, 96.05343], radius: 131, levels: *old}
+  - {name: Village 160, at: [21.927, 95.94174], radius: 143, levels: *old}
+  - {name: Village 161, at: [21.92338, 95.94567], radius: 142, levels: *old}
+  - {name: Village 162, at: [21.92092, 95.94933], radius: 108, levels: *old}
+  - {name: Village 163, at: [21.93307, 95.9348], radius: 171, levels: *new}
+  - {name: Sin Ywar Gyi 164, at: [22.0654, 96.08299], radius: 168, levels: *old}
+  - {name: Su Kar Middle, at: [22.06154, 96.07532], radius: 124, levels: *late}
+  - {name: U Daung, at: [22.05196, 96.04493], radius: 126, levels: *late}
+  - {name: Sin Kyun, at: [22.06254, 96.04453], radius: 179, levels: *new}
+  - {name: Ywar Thar Aye, at: [22.06902, 96.05062], radius: 135, levels: *new}
+  - {name: Pauk Wea, at: [22.03537, 96.05305], radius: 181, levels: *late}
+  - {name: Sin Ywar Lay, at: [22.069, 96.07599], radius: 106, levels: *late}
+  - {name: Sun Lun, at: [22.04901, 96.04144], radius: 129, levels: *old}
+  - {name: Tha Min Chan North, at: [22.02858, 96.05884], radius: 130, levels: *old}
+  - {name: Chaung Pauk, at: [22.06196, 96.06565], radius: 144, levels: *old}
+  - {name: Mya Thi Dar, at: [22.06043, 96.0506], radius: 184, levels: *old}
+  - {name: Nan Taw Kyun, at: [22.05185, 96.03756], radius: 149, levels: *old}
+  - {name: Shwekyimyint village, at: [21.988, 96.079], radius: 150, levels: [[1167, 0.25], [1767, 0.4], [1855, 0.45], [1857, 0]]}
+  - {name: Aungbinle village, at: [21.976, 96.098], radius: 150, levels: [[1167, 0.25], [1767, 0.4], [1855, 0.45], [1857, 0]]}
+  - {name: Nan Oo village, at: [21.995, 96.1], radius: 140, levels: [[1167, 0.25], [1767, 0.4], [1855, 0.45], [1857, 0]]}
+  - {name: Kan Kauk village, at: [21.97, 96.078], radius: 140, levels: [[1167, 0.25], [1767, 0.4], [1855, 0.45], [1857, 0]]}
+  - {name: River village, at: [21.978, 96.066], radius: 130, levels: [[1167, 0.25], [1767, 0.4], [1855, 0.45], [1857, 0]]}
+  - {name: Hill village, at: [22.007, 96.1], radius: 130, levels: [[1167, 0.25], [1767, 0.4], [1855, 0.45], [1857, 0]]}
+  - {name: Taungthaman village, at: [21.913, 96.066], radius: 170, levels: [[1167, 0.25], [1693, 0.4], [1781, 0.45], [1783, 0]]}
+  - {name: Lake village, at: [21.906, 96.051], radius: 150, levels: [[1167, 0.25], [1693, 0.4], [1781, 0.45], [1783, 0]]}
+  - {name: Village of the ferry, at: [21.895, 96.04], radius: 150, levels: [[1167, 0.25], [1693, 0.4], [1781, 0.45], [1783, 0]]}
+  - {name: Ava village, at: [21.8555, 95.975], radius: 150, levels: [[1167, 0.25], [1275, 0.4], [1363, 0.45], [1365, 0]]}
+  - {name: Confluence village, at: [21.857, 95.985], radius: 130, levels: [[1167, 0.25], [1275, 0.4], [1363, 0.45], [1365, 0]]}
+  - {name: Village at the arms, at: [21.844, 95.972], radius: 140, levels: [[1167, 0.25], [1275, 0.4], [1363, 0.45], [1365, 0]]}
+
+# The city of before the satellites saw it, for the years of today's houses.
+later:
+  - year: 1890
+    areas:
+      - *mandalay
+  - year: 1960
+    areas:
+      - [[22.0130, 96.0790], [22.0130, 96.0950], [22.0045, 96.0950], [22.0035, 96.1180], [21.9760, 96.1180], [21.9640, 96.1000], [21.9560, 96.0840], [21.9440, 96.0820], [21.9440, 96.0720], [21.9560, 96.0570],
+      [21.9720, 96.0570], [21.9900, 96.0620], [22.0045, 96.0745]]
+      - *amarapura
+      - *sagaing
+old_town: [Mandalay]
+french:
+  - {name: Civil lines, area: [[21.9826, 96.0880], [21.9814, 96.1070], [21.9760, 96.1066], [21.9720, 96.0960], [21.9725, 96.0880]]}
+# War and fire that took houses of today's quarters: of those older than it, `share` were built again soon after.
+bombed:
+  - {name: Mandalay 1942 and 1945, year: 1945, share: 0.75, area: *mandalay}
+  - {name: Fire of 1981, year: 1981, share: 0.7, area: [[21.9895, 96.0670], [21.9975, 96.0720], [21.9975, 96.0830], [21.9890, 96.0825]]}
+  - {name: Fire of 1984, year: 1984, share: 0.7, area: [[21.9800, 96.0660], [21.9800, 96.0800], [21.9720, 96.0790], [21.9720, 96.0640]]}
+squares:
+  - {name: Court before the audience hall, from: 1859, to: now, paved: false, area: [[21.99241, 96.09846], [21.99247, 96.0974], [21.99319, 96.09744], [21.99313, 96.0985]]}
+  - {name: Court of Kuthodaw, from: 1862, to: now, area: [[22.00432, 96.11323], [22.00436, 96.11251], [22.00502, 96.11255], [22.00498, 96.11327]]}
+  - {name: Court of Mahamuni, from: 1785, to: now, area: [[21.95143, 96.07892], [21.95148, 96.07805], [21.95229, 96.0781], [21.95224, 96.07897]]}
+  - {name: Court of Kaunghmudaw, from: 1648, to: now, area: [[21.93211, 95.93867], [21.93218, 95.93722], [21.93353, 95.93731], [21.93346, 95.93876]]}
+  - {name: Court of Eindawya, from: 1847, to: now, area: [[21.98117, 96.07291], [21.98122, 96.07204], [21.98203, 96.07209], [21.98198, 96.07296]]}
+  - {name: Court of Shwekyimyint, from: 1852, to: now, area: [[21.98628, 96.08118], [21.98631, 96.0805], [21.98694, 96.08054], [21.98691, 96.08122]]}
+  - {name: Court of the Pahtodawgyi, from: 1820, to: now, area: [[21.91087, 96.05696], [21.91093, 96.05594], [21.91187, 96.056], [21.91181, 96.05702]]}
+  - {name: Court of Hsinbyume, from: 1816, to: now, paved: false, area: [[22.05531, 96.01704], [22.05536, 96.01603], [22.05629, 96.01608], [22.05624, 96.01709]]}
+  - {name: Railway yard, from: 1889, to: now, paved: false, area: [[21.97294, 96.08564], [21.97298, 96.08506], [21.98106, 96.08556], [21.98102, 96.08614]]}
+gardens:
+  - {name: Palace garden, spread: 220, from: 1859, to: now, area: [[21.9956, 96.09741], [21.99576, 96.0945], [21.9972, 96.09459], [21.99704, 96.0975]]}
+  - {name: Zoo, spread: 260, from: 1989, to: now, area: [[22.0060, 96.0960], [22.0060, 96.1015], [22.0036, 96.1015], [22.0036, 96.0960]]}
+  - {name: Slopes of Mandalay Hill, spread: 330, from: 1860, to: now, area: [[22.0205, 96.1030], [22.0205, 96.1130], [22.0060, 96.1120], [22.0060, 96.1035]]}
+  - {name: Hills of Sagaing, spread: 700, from: 1330, to: now, area: [[21.9220, 95.9900], [21.9220, 96.0030], [21.9000, 96.0010], [21.8880, 95.9980], [21.8900, 95.9870], [21.9060, 95.9850]]}
+groves:
+  - {name: Trees of Fort Dufferin, spread: 900, from: 1890, to: now, area: [[21.98357, 96.10508], [21.98459, 96.0861], [22.00219, 96.0872], [22.00117, 96.10618]]}
+  - {name: Yards of Mandalay, spread: 1500, from: 1862, to: 1985, area: *mandalay}
+  - {name: Yards of Ava, spread: 1600, from: 1370, to: now, area: *ava-wall}
+  - {name: Yards of Amarapura, spread: 1500, from: 1786, to: 1985, area: *amarapura}
+
+# Old roads, which houses keep off. Today's main roads are drawn as earth tracks before they were built (derivations/hue/__init__.py).
+# The streets inside the walled city of Mandalay are drawn by its plan of twelve by twelve squares.
+streets:
+  - {name: Walled city lane 1, from: 1859, to: 1888, width: 6, surface: earth, points: [[22.00246, 96.08843], [21.98423, 96.08726]]}
+  - {name: Walled city street 1, from: 1859, to: 1888, width: 6, surface: earth, points: [[22.00118, 96.08688], [22.00009, 96.1064]]}
+  - {name: Walled city lane 2, from: 1859, to: 1888, width: 6, surface: earth, points: [[22.00237, 96.09009], [21.98414, 96.08892]]}
+  - {name: Walled city street 2, from: 1859, to: 1888, width: 6, surface: earth, points: [[21.99963, 96.08678], [21.99854, 96.1063]]}
+  - {name: Walled city lane 3, from: 1859, to: 1888, width: 9, surface: earth, points: [[22.00228, 96.09175], [21.98405, 96.09058]]}
+  - {name: Walled city street 3, from: 1859, to: 1888, width: 9, surface: earth, points: [[21.99808, 96.08668], [21.99699, 96.1062]]}
+  - {name: Walled city lane 4, from: 1859, to: 1888, width: 6, surface: earth, points: [[22.00218, 96.09341], [21.99617, 96.09302]]}
+  - {name: Walled city lane 4, from: 1859, to: 1888, width: 6, surface: earth, points: [[21.98997, 96.09263], [21.98396, 96.09224]]}
+  - {name: Walled city street 4, from: 1859, to: 1888, width: 6, surface: earth, points: [[21.99653, 96.08658], [21.99617, 96.09302]]}
+  - {name: Walled city street 4, from: 1859, to: 1888, width: 6, surface: earth, points: [[21.9958, 96.09966], [21.99544, 96.1061]]}
+  - {name: Walled city lane 5, from: 1859, to: 1888, width: 6, surface: earth, points: [[22.00209, 96.09507], [21.99608, 96.09468]]}
+  - {name: Walled city lane 5, from: 1859, to: 1888, width: 6, surface: earth, points: [[21.98988, 96.09429], [21.98386, 96.0939]]}
+  - {name: Walled city street 5, from: 1859, to: 1888, width: 6, surface: earth, points: [[21.99498, 96.08648], [21.99462, 96.09292]]}
+  - {name: Walled city street 5, from: 1859, to: 1888, width: 6, surface: earth, points: [[21.99425, 96.09956], [21.99389, 96.106]]}
+  - {name: Walled city lane 6, from: 1859, to: 1888, width: 9, surface: earth, points: [[22.002, 96.09673], [21.99599, 96.09634]]}
+  - {name: Walled city lane 6, from: 1859, to: 1888, width: 9, surface: earth, points: [[21.98979, 96.09595], [21.98377, 96.09556]]}
+  - {name: Walled city street 6, from: 1859, to: 1888, width: 9, surface: earth, points: [[21.99343, 96.08638], [21.99307, 96.09282]]}
+  - {name: Walled city street 6, from: 1859, to: 1888, width: 9, surface: earth, points: [[21.9927, 96.09946], [21.99234, 96.1059]]}
+  - {name: Walled city lane 7, from: 1859, to: 1888, width: 6, surface: earth, points: [[22.00191, 96.09839], [21.99589, 96.098]]}
+  - {name: Walled city lane 7, from: 1859, to: 1888, width: 6, surface: earth, points: [[21.98969, 96.09761], [21.98368, 96.09722]]}
+  - {name: Walled city street 7, from: 1859, to: 1888, width: 6, surface: earth, points: [[21.99188, 96.08628], [21.99152, 96.09273]]}
+  - {name: Walled city street 7, from: 1859, to: 1888, width: 6, surface: earth, points: [[21.99115, 96.09936], [21.99079, 96.10581]]}
+  - {name: Walled city lane 8, from: 1859, to: 1888, width: 6, surface: earth, points: [[22.00181, 96.10005], [21.9958, 96.09966]]}
+  - {name: Walled city lane 8, from: 1859, to: 1888, width: 6, surface: earth, points: [[21.9896, 96.09927], [21.98359, 96.09888]]}
+  - {name: Walled city street 8, from: 1859, to: 1888, width: 6, surface: earth, points: [[21.99033, 96.08619], [21.98997, 96.09263]]}
+  - {name: Walled city street 8, from: 1859, to: 1888, width: 6, surface: earth, points: [[21.9896, 96.09927], [21.98924, 96.10571]]}
+  - {name: Walled city lane 9, from: 1859, to: 1888, width: 9, surface: earth, points: [[22.00172, 96.10171], [21.98349, 96.10054]]}
+  - {name: Walled city street 9, from: 1859, to: 1888, width: 9, surface: earth, points: [[21.98878, 96.08609], [21.98769, 96.10561]]}
+  - {name: Walled city lane 10, from: 1859, to: 1888, width: 6, surface: earth, points: [[22.00163, 96.10337], [21.9834, 96.1022]]}
+  - {name: Walled city street 10, from: 1859, to: 1888, width: 6, surface: earth, points: [[21.98723, 96.08599], [21.98614, 96.10551]]}
+  - {name: Walled city lane 11, from: 1859, to: 1888, width: 6, surface: earth, points: [[22.00154, 96.10503], [21.98331, 96.10386]]}
+  - {name: Walled city street 11, from: 1859, to: 1888, width: 6, surface: earth, points: [[21.98568, 96.08589], [21.98459, 96.10541]]}
+  - {name: Road from Mandalay to Amarapura, from: 1784, to: 1900, width: 9, surface: earth, points: [[21.9826, 96.0834], [21.9640, 96.0800], [21.9530, 96.0765], [21.9400, 96.0745], [21.9275, 96.0668],
+      [21.9190, 96.0575], [21.9040, 96.0465], [21.8965, 96.0370]]}
+  - {name: Road to the river landing, from: 1859, to: 1900, width: 9, surface: earth, points: [[21.9935, 96.0846], [21.9905, 96.0620]]}
+  - {name: Axis of Amarapura, from: 1783, to: 1868, width: 9, surface: earth, points: [[21.9181, 96.0608], [21.9181, 96.0650]]}
+  - {name: East road of Amarapura, from: 1783, to: 1868, width: 9, surface: earth, points: [[21.9182, 96.0712], [21.9182, 96.0768]]}
+  - {name: North road of Amarapura, from: 1783, to: 1868, width: 9, surface: earth, points: [[21.9260, 96.0688], [21.9205, 96.0683]]}
+  - {name: South road of Amarapura, from: 1783, to: 1868, width: 9, surface: earth, points: [[21.9160, 96.0681], [21.9105, 96.0686]]}
+  - {name: Street of Ava, from: 1365, to: 1845, width: 8, surface: earth, points: [[21.8592, 95.9742], [21.8582, 95.9850]]}
+  - {name: South street of Ava, from: 1365, to: 1845, width: 8, surface: earth, points: [[21.8540, 95.9800], [21.8508, 95.9790], [21.8462, 95.9790], [21.8340, 95.9800]]}
+  - {name: West street of Ava, from: 1365, to: 1845, width: 8, surface: earth, points: [[21.8530, 95.9860], [21.8530, 95.9740], [21.8538, 95.9680], [21.8545, 95.9617]]}
+  - {name: Road to Bagaya, from: 1593, to: now, width: 5, surface: earth, points: [[21.8530, 95.9740], [21.8488, 95.9725], [21.8488, 95.9685]]}
+  - {name: Road to Kaunghmudaw, from: 1636, to: 1934, width: 7, surface: earth, points: [[21.8780, 95.9790], [21.8870, 95.9780], [21.9040, 95.9640], [21.9190, 95.9500], [21.9325, 95.9390]]}
+  - {name: River road of Mingun, from: 1790, to: now, width: 5, surface: earth, points: [[22.0570, 96.0180], [22.0510, 96.0193], [22.0430, 96.0196]]}
+  - {name: Crocodile Street, from: 1859, to: 1900, width: 9, surface: earth, points: [[21.9870, 96.0838], [21.9800, 96.0732], [21.9720, 96.0716]]}
+quarters:
+  - {name: Shwekyimyint, at: [21.9880, 96.0800], kind: quarter, from: 1167, to: 1857}
+  - {name: Sagaing, at: [21.8810, 95.9800], kind: quarter, from: 1167, to: now}
+  - {name: Sagaing Hills, at: [21.9070, 95.9930], kind: hill, from: 1167, to: now}
+  - {name: Ava, at: [21.8560, 95.9770], kind: quarter, from: 1365, to: now}
+  - {name: Amarapura, at: [21.9180, 96.0690], kind: quarter, from: 1783, to: 1860}
+  - {name: Amarapura, at: [21.9035, 96.0480], kind: quarter, from: 1860, to: now}
+  - {name: Mingun, at: [22.0530, 96.0170], kind: quarter, from: 1790, to: now}
+  - {name: Mandalay Hill, at: [22.0130, 96.1080], kind: hill, from: 1167, to: now}
+  - {name: Mandalay, at: [21.9770, 96.0800], kind: quarter, from: 1857, to: now}
+  - {name: Fort Dufferin, at: [21.9960, 96.0990], kind: quarter, from: 1886, to: 1948}
+  - {name: Palace, at: [21.9935, 96.0960], kind: quarter, from: 1859, to: 1886}
+  - {name: Irrawaddy, at: [21.9550, 96.0400], kind: water, from: 1167, to: now}
+  - {name: Myitnge, at: [21.8470, 95.9862], kind: water, from: 1167, to: now}
+  - {name: Taungthaman Lake, at: [21.9000, 96.0600], kind: water, from: 1167, to: now}
+  - {name: Kandawgyi Lake, at: [21.9420, 96.0640], kind: water, from: 1167, to: now}
+  - {name: Chanmyathazi, at: [21.9400, 96.1000], kind: quarter, from: 1990, to: now}
+  - {name: Pyigyitagon, at: [21.9040, 96.1040], kind: quarter, from: 1990, to: now}
+  - {name: Patheingyi, at: [22.0120, 96.1540], kind: quarter, from: 1700, to: now}
+  - {name: Yankin Hill, at: [21.9880, 96.1700], kind: hill, from: 1167, to: now}
