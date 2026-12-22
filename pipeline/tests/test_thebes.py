@@ -1,5 +1,8 @@
 """Thebes: the Nile in its older beds, the temples along their axes, the walls with open gates, and houses of each age."""
 
+import json
+import os
+
 import numpy as np
 import pytest
 import shapely
@@ -8,6 +11,12 @@ from atlas.derivations import thebes
 from atlas.derivations.city import ground, landmarks, place
 from atlas.derivations.city.buildings import Building
 from atlas.derivations.thebes import fabric, river
+from atlas.importers.osm import Feature
+from atlas.paths import REPO
+
+# Every landmark as the release has it, which web/src/city/city.test.ts builds. ATLAS_WRITE_GL_CASE=1 writes it again after a
+# change of the landmarks.
+SHAPES = REPO / "shared/city-shapes/thebes.json"
 
 
 @pytest.fixture(autouse=True)
@@ -109,3 +118,24 @@ def test_the_tomb_builders_leave_the_feet_of_their_walls_once_for_each_lot():
     feet = fabric.feet("Deir el-Medina", houses, place.content("geography")["excavated"])
     assert len(feet) == 1
     assert (feet[0].start, feet[0].end) == (1922, place.NOW)
+
+
+class Flat:
+    """Level ground, 75 metres above the sea."""
+
+    def at(self, x, _):
+        return np.full(np.shape(np.atleast_1d(x)), 75.0)
+
+
+def test_the_shared_case_has_every_landmark_as_the_release_does():
+    """The recipes pass through here unread, and only the web app builds them. So it needs the same ones to test."""
+    entries = place.content("landmarks")
+    # OpenStreetMap's outlines are not in the repository, so a plain block stands for each.
+    corners = [place.to_globe(x, y) for x, y in ((0, 0), (44, 0), (44, 26), (0, 26))]
+    blocks = [Feature(e["osm"], {}, shapely.Polygon(corners)) for e in entries if "osm" in e]
+    marks, *_ = landmarks.landmarks(entries, blocks, Flat())
+    made = [{key: m[key] for key in ("id", "at", "turn", "top", "shape", "phases", "outline") if key in m} for m in marks]
+    if os.environ.get("ATLAS_WRITE_GL_CASE"):
+        SHAPES.parent.mkdir(exist_ok=True)
+        SHAPES.write_text("[\n" + ",\n".join(json.dumps(m, separators=(",", ":")) for m in made) + "\n]\n")
+    assert json.loads(SHAPES.read_text()) == json.loads(json.dumps(made))

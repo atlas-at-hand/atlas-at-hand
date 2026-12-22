@@ -1,5 +1,5 @@
 import { gunzipSync } from 'node:zlib';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { halfFloats } from '../gl/half';
 import { limitCamera, type View } from '../gl/view';
@@ -280,6 +280,27 @@ describe('shapes', () => {
     const view = new DataView(out.done());
     return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 30;
   };
+
+  it('builds every landmark of a city’s content in every phase, about as high as the pipeline says', () => {
+    // The pipeline passes the recipes on unread, so one that is written wrong would stop the whole city here. The pipeline's
+    // tests write these files (pipeline/tests/test_thebes.py).
+    const folder = new URL('../../../shared/city-shapes/', import.meta.url);
+    const wrong: string[] = [];
+    for (const name of readdirSync(folder)) {
+      for (const landmark of JSON.parse(readFileSync(new URL(name, folder)).toString()) as (Parameters<typeof addLandmark>[1] & { id: string; top: number })[]) {
+        for (const phase of landmark.phases) {
+          const out = new Solids();
+          addLandmark(out, { ...landmark, at: [0, 0, 0], phases: [phase] });
+          const view = new DataView(out.done());
+          const corners = Array.from({ length: out.count }, (_, i) => [0, 1, 2].map((k) => view.getFloat32(i * SOLID_STRIDE + 4 * k, true)));
+          const high = Math.max(...corners.map((corner) => corner[2]!));
+          const sound = corners.length > 0 && corners.every((corner) => corner.every((v) => Math.abs(v) < 1500));
+          if (!sound || high > landmark.top * 1.35 + 4) wrong.push(`${name} ${landmark.id} from ${phase.from}: ${corners.length} corners, ${high.toFixed(1)} m high, not ${landmark.top}`);
+        }
+      }
+    }
+    expect(wrong).toEqual([]);
+  });
 
   it('builds a cathedral up to its spire, and a tower of iron on four legs', () => {
     const church: Parameters<typeof highest>[0] = { kind: 'cathedral', width: 41, depth: 128, height: 43, transept: 48, towers: [69, 69], spire: 96 };
