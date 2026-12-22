@@ -1438,6 +1438,18 @@ Siena in Tuscany, from the bronze axes of the 10th century BCE to today in 32 st
 - **Speed** on this MacBook while the map turns over the town, in a large sharp window, with other work running beside it: 30 frames a second in 1340 (31 ms and 3.8 million triangles) and 28 today (33 ms, 4.2 million). It has not been measured on a real phone.
 - **Size:** 9 MB on disk for all dates. Deriving takes about a minute.
 
+## The city of Genoa (2026-12-22)
+
+Genoa in Liguria, from the bare hill of 800 BCE to today in 32 stages: the walled town of traders on Castello, Mago's raid, Roman Genua, the bishops from Milan, the Carolingian wall, the Fatimid raid, the First Crusade, the Ripa, the walls against Barbarossa, Palazzo San Giorgio, Meloria, the first doge, the Black Death, the bank, Columbus, Andrea Doria, the Strada Nuova, Rubens, the New Walls, the plague of 1657, the French bombs, Balilla, the siege of 1800, the rising of 1849, the Thousand, Greater Genoa's port, the bombs of the Second World War, Morandi's viaduct, the Expo, the collapse of 2018 and today.
+
+- **What is known:** 167 landmarks, most of them on their outlines in OpenStreetMap, the New Walls and their forts, and the breakwaters and piers of today. Today's houses take their years from the census of 2011. The ground is TINITALY.
+- **What is estimated:** every house before today, the towers of the families, the older rings of the walls, every coast before today's and many of the years when land was won from the sea, the years of the lanes of the old town, the share of houses that the bombs destroyed, and the villages.
+- **What is debated:** how many people Genoa had before 1800, how many were carried off in 935, and how many died in 1348 and in 1657. The texts say so.
+- **Known flaws:** the ground is today's at all times, so the hills of San Benigno and Sant'Andrea, which were cut away, are missing. The Bisagno below Brignole is drawn as today, under its cover. The container quays lie as they do now from the year of the first moles. The road tunnels under the hills are not drawn.
+- **Shared code:** the kinds of landmark and the two styles of houses that are new here stand at the end of their lists, and nothing that other cities use has changed. The quays are Lisbon's.
+- **Speed**: SPEED
+- **Size:** SIZE
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

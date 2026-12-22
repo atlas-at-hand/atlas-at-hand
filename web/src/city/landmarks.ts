@@ -25,6 +25,7 @@ import { anu, conecourt, gareus, karaindash, tripartite } from './uruk';
 import { boulders, daga, monoliths, stonecone } from './zimbabwe';
 import { caballitos, ciudadela, huaca } from './chimu';
 import { beehive, liongate, palatial, postern, rundbau, shaftgraves } from './mycenae';
+import { bigo, bolla, ferraris, flyover, gantries, lanterna, ligure, matitone, morandi, sanlorenzo, scafo, soprana } from './genoa';
 import { assunta, conca, fonte, mangia, nuovo, portone, pubblico } from './siena';
 import { battistero, comune, fiore, giotto, ottagono, PIETRAFORTE, shopbridge, toscana } from './florence';
 import { khmer } from './angkor';
@@ -106,7 +107,7 @@ const WALLS: Record<string, Surface> = {
 const TRODDEN: Surface = { material: MATERIAL.plain, colour: [176, 158, 128] };
 
 /** Kinds whose towers, path or trace are in metres east and north of the place (placed() in landmarks.py), whatever its turn. */
-const UNTURNED = new Set<Shape['kind']>(['conca', 'fort', 'bazaar', 'bastions', 'ark', 'arg', 'manar', 'turrets', 'teak', 'takht', 'crag', 'sphinxes']);
+const UNTURNED = new Set<Shape['kind']>(['conca', 'fort', 'bazaar', 'bastions', 'ark', 'arg', 'manar', 'turrets', 'teak', 'takht', 'crag', 'sphinxes', 'flyover']);
 
 /** Add everything a landmark was, each phase with its years. */
 export function addLandmark(out: Solids, landmark: Pick<Landmark, 'at' | 'turn' | 'shape' | 'phases' | 'outline'>): void {
@@ -321,6 +322,18 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'conca': return conca(out, shape);
     case 'portone': return portone(out, shape);
     case 'fonte': return fonte(out, shape);
+    case 'lanterna': return lanterna(out, shape);
+    case 'sanlorenzo': return sanlorenzo(out, shape);
+    case 'ligure': return ligure(out, shape, look);
+    case 'soprana': return soprana(out, shape, look);
+    case 'bigo': return bigo(out, shape);
+    case 'bolla': return bolla(out, shape);
+    case 'matitone': return matitone(out, shape);
+    case 'morandi': return morandi(out, shape, look);
+    case 'scafo': return scafo(out, shape);
+    case 'flyover': return flyover(out, shape);
+    case 'gantries': return gantries(out, shape);
+    case 'ferraris': return ferraris(out, shape);
     case 'halletoren': return halletoren(out, shape);
     case 'stadspoort': return stadspoort(out, shape);
     case 'raadhuis': return raadhuis(out, shape);

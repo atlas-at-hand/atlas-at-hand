@@ -1111,6 +1111,39 @@ export type Shape =
   | { kind: 'portone'; width: number; depth: number; height: number; way?: number; fore?: [ahead: number, height: number]; plain?: boolean }
   /** A fountain house with a pool behind so many pointed `arches`, of brick or of `stone`. */
   | { kind: 'fonte'; width: number; depth: number; height: number; arches: number; merlons?: boolean; stone?: boolean }
+  /**
+   * Genoa (genoa.ts). The Lanterna: a square shaft `side` wide up to `lower`, a smaller one on it, each under a terrace, and the lamp's house up to
+   * `height`. With `merlons` it is the medieval tower with its open fire.
+   */
+  | { kind: 'lanterna'; side: number; lower: number; height: number; merlons?: boolean }
+  /** San Lorenzo: a nave between aisles, its `front` in stripes with a bell tower on the right up to `tower` and a loggia on the left, and an eight-sided dome over the crossing. */
+  | { kind: 'sanlorenzo'; width: number; depth: number; height: number; tower?: number; dome?: { diameter: number; top: number }; front?: boolean }
+  /**
+   * A church of Genoa under slate, its front with a gable, a round window and a door, in `stripes` of white and black or in grey stone; a nave between
+   * aisles, or one room where it is `open`. Its tower, square or with 8 `sides`, stands at metres right and ahead of its middle, with a spire up to `top`.
+   */
+  | {
+      kind: 'ligure'; width: number; depth: number; height: number; stripes?: boolean; open?: boolean; apse?: boolean;
+      tower?: { x: number; y: number; side: number; height: number; top: number; sides?: 4 | 8 };
+    }
+  /** A gate of the walls of 1155: a pointed `way` between two towers with round fronts, `tower` across. */
+  | { kind: 'soprana'; width: number; depth: number; height: number; tower: number; way: number }
+  /** The Bigo: white arms of steel that spread `reach` metres from one foot, with a round lift. The Biosphere: a ball of glass. The Matitone: a tower of eight sides with a point. */
+  | { kind: 'bigo'; height: number; reach: number }
+  | { kind: 'bolla'; diameter: number }
+  | { kind: 'matitone'; diameter: number; height: number }
+  /**
+   * Morandi's viaduct over the Polcevera, its front along it: `towers` at metres along it, each with four stays cased in concrete, and the `gap` that fell. Heights
+   * count from the ground of the valley. The bridge that took its place, on oval piers `pitch` metres apart.
+   */
+  | { kind: 'morandi'; length: number; width: number; deck: number; height: number; towers: number[]; gap?: [from: number, to: number] }
+  | { kind: 'scafo'; length: number; width: number; deck: number; pitch: number }
+  /** A road on posts along a path, in metres east and north of its place. `landmarks.yaml` gives latitudes and longitudes. */
+  | { kind: 'flyover'; path: [x: number, y: number][]; width: number; height: number; pitch?: number }
+  /** Cranes for containers in a row, their arms out over the water at their front. */
+  | { kind: 'gantries'; count: number; spacing: number; height: number }
+  /** The stadium of 1989: straight red stands and a square tower at each corner up to `tower`. */
+  | { kind: 'ferraris'; width: number; depth: number; height: number; tower: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';

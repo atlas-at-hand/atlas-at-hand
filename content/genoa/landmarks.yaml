@@ -1,0 +1,691 @@
+# The landmarks of Genoa, with the recipe each one is drawn from (web/src/city/landmarks.ts, naples.ts, siena.ts and genoa.ts know
+# the shapes). The keys are explained at the top of content/rome/landmarks.yaml. New here, in genoa.ts: lanterna is the lighthouse,
+# sanlorenzo the cathedral, ligure a Romanesque church of the coast, soprana a gate between two round towers, bigo the masts of the
+# old port, bolla a ball of glass, matitone the pencil tower, morandi and scafo the two bridges over the Polcevera, flyover a long
+# strip on pillars, gantries the cranes of a port and ferraris the football ground. Dates come from the articles that each entry names.
+
+# Before the Middle Ages
+- {id: oppidum, name: Oppidum of Castello, at: [44.40515, 8.93010], turn: 20, rank: 1, evidence: inferred,
+   shape: {kind: thatched, width: 9, depth: 14, height: 6},
+   phases: [[500 BCE, 205 BCE, whole]], built: "early 5th century BCE",
+   text: "The walled town of the Ligurians on the hill of Castello, perhaps under Etruscan rule. A stretch of its wall of the 5th century BCE has been found. This house is a guess.", wiki: "it:Storia_di_Genova", also: ["it:Mura_di_Genova"]}
+- {id: santandrea-tombs, name: Cemetery of Sant'Andrea, at: [44.40690, 8.93480], turn: 0, rank: 2, evidence: excavated,
+   shape: {kind: urns, count: 24, spacing: 5, height: 1},
+   phases: [[500 BCE, 251 BCE, whole]], built: "6th to 3rd century BCE",
+   text: "A large cemetery older than Roman rule. Its graves are like those of the Etruscans. Most of them were dug from 1898 to 1910, when the hill was cut away.", wiki: "it:Portoria", also: ["it:Storia_di_Genova"]}
+- {id: roman-lorenzo, name: Cemetery under San Lorenzo, at: [44.40763, 8.93151], turn: 240, rank: 3, evidence: excavated,
+   shape: {kind: urns, count: 12, spacing: 4.5, height: 1},
+   phases: [[50, 590, whole]], built: "Roman times",
+   text: "The dead of Roman Genua lay here. From the middle of the 3rd century on Christians were buried in this place too, long before the cathedral.", wiki: "it:Cattedrale_di_San_Lorenzo_(Genova)"}
+
+# Churches of the Middle Ages
+- {id: san-siro-early, name: Church of the Twelve Apostles, at: [44.41159, 8.93022], turn: 312.9, rank: 1, evidence: inferred,
+   shape: {kind: ligure, width: 16, depth: 30, height: 11, apse: true},
+   phases: [[550, 1020, whole]], built: "probably 6th century, by tradition 4th; its year is an estimate",
+   text: "The first cathedral, outside the town on the road to the west. It was later named after the bishop Syrus. After the raid of 935 the see moved to San Lorenzo inside the walls. What it looked like is not known.", wiki: "it:Chiesa_di_San_Siro_(Genova)", also: ["San_Siro,_Genoa"]}
+- {id: san-siro, name: San Siro, at: [44.41159, 8.93022], turn: 312.9, rank: 2, evidence: standing,
+   shape: {kind: toscana, width: 35, depth: 67, height: 24, front: marble, dome: {along: -0.22, diameter: 13, drum: 32, top: 42}},
+   phases: [[1025, 1584, whole, {kind: ligure, width: 22, depth: 48, height: 17, apse: true, tower: {x: -14, y: -6, side: 7, height: 30, top: 38}}], [1619, now, whole]], built: "rebuilt from 1584 to 1619, its front 1821",
+   text: "Benedictines had an abbey here. Fire destroyed part of the old church in 1580, and the Theatines built this one. Its medieval bell tower was pulled down in 1904, because it was about to fall.", wiki: "it:Chiesa_di_San_Siro_(Genova)", also: ["San_Siro,_Genoa"]}
+- {id: san-lorenzo, name: Genoa Cathedral, at: [44.40763, 8.93151], turn: 297.6, rank: 1, evidence: standing,
+   shape: {kind: sanlorenzo, width: 37, depth: 77, height: 27, tower: 60, dome: {diameter: 13, top: 46}, front: true},
+   phases: [[900, 1098, whole, {kind: ligure, width: 18, depth: 38, height: 12, apse: true}], [1118, 1230, whole, {kind: sanlorenzo, width: 32, depth: 78, height: 23}], [1230, 1312, whole, {kind: sanlorenzo, width: 37, depth: 77, height: 27, front: true}], [1312, 1522, whole, {kind: sanlorenzo, width: 37, depth: 77, height: 27, tower: 48, front: true}], [1522, 1556, whole, {kind: sanlorenzo, width: 37, depth: 77, height: 27, tower: 60, front: true}], [1556, now, whole]], built: "consecrated in 1118, its front from the early 13th century, its tower 1522, its dome from 1550",
+   text: "San Lorenzo, striped in white marble and dark stone. Pope Gelasius II consecrated it on 10 October 1118. One of the two towers that were planned was never raised. A British shell of 1941 went through the roof and did not explode.", wiki: "Genoa_Cathedral", also: ["it:Cattedrale_di_San_Lorenzo_(Genova)", "Operation_Grog"]}
+- {id: castello, name: Santa Maria di Castello, at: [44.40556, 8.92922], turn: 331.9, rank: 1, evidence: standing,
+   shape: {kind: ligure, width: 28, depth: 55, height: 16, apse: true, tower: {x: 11, y: -20, side: 6, height: 22, top: 24}},
+   phases: [[1140, now, whole]], built: "12th century, its cloisters 1445 to 1462; its year is an estimate",
+   text: "The church on the oldest hill of the city, on columns taken from Roman buildings. Dominicans came in 1442 and built the cloisters. Giusto d'Alemagna painted an Annunciation there in 1451.", wiki: "it:Chiesa_di_Santa_Maria_di_Castello_(Genova)", also: ["Santa_Maria_di_Castello"]}
+- {id: san-donato, name: San Donato, at: [44.40570, 8.93162], turn: 307.8, rank: 2, evidence: standing,
+   shape: {kind: ligure, width: 14, depth: 39, height: 14, apse: true, tower: {x: 0, y: -9, side: 8, height: 29, top: 33, sides: 8}},
+   phases: [[1130, now, whole]], built: "12th century, its tower raised by one storey in the restoration of the 19th; its year is an estimate",
+   text: "A Romanesque church with an eight-sided tower over its crossing, the only one of its kind in Genoa. Alfredo d'Andrade added the third row of windows to it.", wiki: "it:Chiesa_di_San_Donato_(Genova)", also: ["San_Donato,_Genoa"]}
+- {id: san-cosma, name: Santi Cosma e Damiano, at: [44.40652, 8.92882], turn: 302.2, rank: 3, evidence: standing,
+   shape: {kind: ligure, width: 18, depth: 24, height: 13, apse: true},
+   phases: [[1049, now, whole]], built: "standing in 1049, made larger soon after",
+   text: "The church of the barbers and surgeons, named after two doctors. French bombs burned its roof in 1684, and others hit it in November 1942.", wiki: "it:Chiesa_dei_Santi_Cosma_e_Damiano_(Genova)"}
+- {id: commenda, name: San Giovanni di Prè, at: [44.41575, 8.92206], turn: 270.1, rank: 1, evidence: standing,
+   shape: {kind: ligure, width: 17, depth: 34, height: 17, apse: true, tower: {x: -11, y: -14, side: 7, height: 28, top: 38}},
+   phases: [[1180, now, whole]], built: "from 1180",
+   text: "Two churches one over the other, and the house of the Knights of Saint John beside them, once on the shore. Pilgrims and crusaders waited here for ships to the Holy Land. The house holds a museum of Italian emigration since 2022.", wiki: "it:Commenda_di_San_Giovanni_di_Pré"}
+- {id: santo-stefano, name: Santo Stefano, at: [44.40635, 8.93897], turn: 265.4, rank: 1, evidence: standing,
+   shape: {kind: ligure, width: 20, depth: 42, height: 18, open: true, stripes: true, apse: true, tower: {x: -9, y: -17, side: 6.5, height: 26, top: 29}},
+   phases: [[1217, now, whole]], built: "972, this church 1217, restored from 1946 to 1955",
+   text: "An abbey founded in 972 to make good what the raiders had burned. By tradition Christopher Columbus was baptised here. A larger new church stood beside it from 1908, and the war left both in ruins.", wiki: "it:Chiesa_di_Santo_Stefano_(Genova)", also: ["Santo_Stefano,_Genoa"]}
+- {id: san-matteo, name: San Matteo, at: [44.40822, 8.93312], turn: 301.6, rank: 1, evidence: standing,
+   shape: {kind: ligure, width: 14, depth: 24, height: 13, stripes: true},
+   phases: [[1125, 1278, whole, {kind: ligure, width: 11, depth: 20, height: 10}], [1278, now, whole]], built: "1125, rebuilt in 1278",
+   text: "The church of the Doria on their own square, in black and white stripes. The deeds of the family are carved along its front. Andrea Doria, who had it made new inside from 1543 on, lies in the crypt.", wiki: "it:Chiesa_di_San_Matteo_(Genova)", also: ["San_Matteo,_Genoa"]}
+- {id: sant-agostino, name: Sant'Agostino, at: [44.40480, 8.93230], turn: 284.9, rank: 2, evidence: standing,
+   shape: {kind: ligure, width: 23, depth: 67, height: 19, stripes: true, tower: {x: -13, y: -20, side: 7, height: 36, top: 50}},
+   phases: [[1270, now, whole]], built: "from 1260, its tower by 1282; its year is an estimate",
+   text: "The church of the Augustinian friars, whose spire is covered with coloured tiles. It closed in 1798 and is a hall today. The museum of sculpture beside it opened in 1939.", wiki: "it:Chiesa_di_Sant'Agostino_(Genova)", also: ["Sant'Agostino,_Genoa", "it:Museo_di_Sant'Agostino"]}
+- {id: san-domenico, name: San Domenico, at: [44.40800, 8.93480], turn: 217, rank: 1, evidence: inferred,
+   shape: {kind: ligure, width: 30, depth: 76, height: 22, stripes: true, apse: true, tower: {x: -19, y: -24, side: 7, height: 34, top: 46}},
+   phases: [[1250, 1820, whole], [1820, 1825, ruin]], built: "about 1250, its front 1440",
+   text: "One of the largest churches of the city, with the house of the Dominicans. It was pulled down in the 1820s to make room for the opera house and the academy. Its size here is a guess.", wiki: "it:Chiesa_di_San_Domenico_(Genova)"}
+- {id: san-francesco, name: San Francesco di Castelletto, at: [44.41200, 8.93230], turn: 198, rank: 1, evidence: inferred,
+   shape: {kind: ligure, width: 30, depth: 72, height: 22, stripes: true, apse: true, tower: {x: -19, y: -22, side: 7, height: 34, top: 46}},
+   phases: [[1302, 1820, whole]], built: "13th century; its year is an estimate",
+   text: "The great church of the Franciscans on the slope below the fort. Doges had their tombs here. It was pulled down in the early 19th century, and a garden lies over it. Its size here is a guess.", wiki: "it:Chiesa_di_San_Francesco_di_Castelletto"}
+- {id: san-marco, name: San Marco al Molo, osm: w207937540, turn: 315.7, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1173, now, whole]], built: "between 1163 and 1188; its year is an estimate",
+   text: "The church of the people who worked on the pier. The lion of Saint Mark on its wall was taken from Pula in 1380, in the war with Venice.", wiki: "it:Chiesa_di_San_Marco_al_Molo"}
+- {id: vigne, name: Santa Maria delle Vigne, at: [44.40960, 8.93152], turn: 283.2, rank: 1, evidence: standing,
+   shape: {kind: toscana, width: 33, depth: 65, height: 23, front: marble, tower: {x: 14, y: -14, side: 7, height: 33, top: 46}, dome: {along: -0.24, diameter: 11, drum: 29, top: 38}},
+   phases: [[1100, 1640, whole, {kind: ligure, width: 22, depth: 46, height: 16, apse: true, tower: {x: 14, y: -14, side: 7, height: 33, top: 46}}], [1640, now, whole]], built: "about 1100, rebuilt in the 17th century, its front 1842; its years are estimates",
+   text: "Our Lady of the Vineyards, once outside the walls. Only the bell tower is left of the Romanesque church. It stands on an arch over the lane.", wiki: "it:Basilica_di_Santa_Maria_delle_Vigne"}
+- {id: san-luca, name: San Luca, at: [44.41041, 8.93021], turn: 268.9, rank: 3, evidence: standing,
+   shape: {kind: toscana, width: 15, depth: 31, height: 16, open: true, front: plaster, dome: {along: 0, diameter: 9, drum: 19, top: 26}},
+   phases: [[1188, 1626, whole, {kind: ligure, width: 11, depth: 18, height: 10}], [1650, now, whole]], built: "1188, rebuilt from 1626 to 1650",
+   text: "The family church of the Spinola and the Grimaldi. Domenico Piola painted it from wall to dome.", wiki: "it:Chiesa_di_San_Luca_(Genova)"}
+- {id: san-giorgio-church, name: San Giorgio, at: [44.40718, 8.92928], turn: 292.4, rank: 3, evidence: standing,
+   shape: {kind: toscana, width: 19, depth: 25, height: 17, open: true, front: plaster, dome: {along: 0, diameter: 13, drum: 22, top: 31}},
+   phases: [[964, 1695, whole, {kind: ligure, width: 12, depth: 20, height: 10}], [1701, now, whole]], built: "standing in the 10th century, this church 1695 to 1701",
+   text: "Perhaps founded for the garrison of the Byzantines, who had soldiers here in the 6th century. The war banner of the republic with Saint George on it was kept here.", wiki: "it:Chiesa_di_San_Giorgio_(Genova)"}
+- {id: san-torpete, name: San Torpete, at: [44.40714, 8.92899], turn: 299, rank: 3, evidence: standing,
+   shape: {kind: toscana, width: 18, depth: 20, height: 17, open: true, front: plaster, dome: {along: 0, diameter: 11, drum: 21, top: 29}},
+   phases: [[1180, 1730, whole, {kind: ligure, width: 11, depth: 18, height: 10}], [1733, now, whole]], built: "12th century, this church 1730 to 1733",
+   text: "The church of the merchants of Pisa, and later of the Cattaneo family. It stands almost side by side with San Giorgio.", wiki: "it:Chiesa_di_San_Torpete"}
+- {id: maddalena, name: Santa Maria Maddalena, at: [44.41019, 8.93303], turn: 86.2, rank: 3, evidence: standing,
+   shape: {kind: toscana, width: 19, depth: 43, height: 19, open: true, front: plaster},
+   phases: [[1140, 1588, whole, {kind: ligure, width: 12, depth: 22, height: 11}], [1620, now, whole]], built: "before the 12th century, rebuilt from the late 16th; its year is an estimate",
+   text: "Caffaro, the first historian of the city, writes of a fire here in 1140. The quarter behind the Strada Nuova has its name.", wiki: "it:Chiesa_di_Santa_Maria_Maddalena_(Genova)"}
+- {id: armeni, name: San Bartolomeo degli Armeni, osm: w153216881, turn: 193.9, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1308, now, whole]], built: "1308",
+   text: "Monks from the mountains of Armenia, who had fled before the Turks, founded this church. A block of flats of 1883 hides all but its tower. It holds a cloth painted with the face of Christ. A doge had it from the emperor in Constantinople and gave it to the monks in 1388.", wiki: "it:Chiesa_di_San_Bartolomeo_degli_Armeni"}
+- {id: san-benigno, name: Abbey of San Benigno, at: [44.40760, 8.90390], turn: 100, rank: 2, evidence: inferred,
+   shape: {kind: ligure, width: 20, depth: 44, height: 15, apse: true, tower: {x: -13, y: -12, side: 6, height: 26, top: 33}},
+   phases: [[1132, 1798, whole], [1798, 1815, ruin]], built: "early 12th century, an abbey from 1155; its last year is an estimate",
+   text: "The Benedictines on the ridge above the lighthouse kept this abbey for centuries. The hill became barracks and was cut away from the 1920s on. Its size here is a guess.", wiki: "it:Abbazia_di_San_Benigno_(Genova)", also: ["it:San_Benigno_(Genova)"]}
+- {id: san-giuliano-abbey, name: San Giuliano, osm: w234456772, turn: 161, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1282, now, whole]], built: "standing in 1282",
+   text: "A small monastery on the rocks by the sea. Franciscans, Carthusians and Benedictines lived in it.", wiki: "it:Abbazia_di_San_Giuliano_(Genova)"}
+- {id: boschetto, name: San Nicolò del Boschetto, osm: r5636271, turn: 276, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1312, 1410, whole, {kind: ligure, width: 10, depth: 18, height: 9}], [1410, now, whole]], built: "a chapel of 1311, the abbey from the 15th century; its year is an estimate",
+   text: "The abbey of the Grimaldi in the valley of the Polcevera, named after a small wood. Factories closed it in during the 20th century.", wiki: "it:Abbazia_di_San_Nicolò_del_Boschetto"}
+- {id: certosa, name: San Bartolomeo della Certosa, osm: w143691420, turn: 229, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1297, now, whole]], built: "1297, rebuilt in the 16th century",
+   text: "A monastery of the Carthusians in the Polcevera valley. The quarter of Certosa is named after it.", wiki: "it:Chiesa_di_San_Bartolomeo_della_Certosa"}
+- {id: cella, name: Santa Maria della Cella, at: [44.40986, 8.89152], turn: 286.5, rank: 3, evidence: standing,
+   shape: {kind: toscana, width: 36, depth: 58, height: 20, front: marble, dome: {along: -0.2, diameter: 11, drum: 26, top: 35}},
+   phases: [[1206, 1640, whole, {kind: ligure, width: 18, depth: 36, height: 13}], [1640, now, whole]], built: "early 13th century, much changed since; its years are estimates",
+   text: "The church of the Doria in Sampierdarena. By tradition the bones of Saint Augustine rested here on their way from Sardinia to Pavia about 725.", wiki: "it:Chiesa_di_Santa_Maria_della_Cella"}
+- {id: incoronata, name: Our Lady Crowned of Coronata, at: [44.42702, 8.87787], turn: 187, rank: 3, evidence: standing,
+   shape: {kind: toscana, width: 47, depth: 29, height: 17, front: plaster},
+   phases: [[1157, 1500, whole, {kind: ligure, width: 11, depth: 20, height: 10}], [1500, now, whole]], built: "standing in 1157; the year of today's church is an estimate",
+   text: "A place of pilgrimage on the hill above Cornigliano. The doge Tomaso Fregoso came in 1420 to give thanks for a victory in Corsica.", wiki: "it:Santuario_di_Nostra_Signora_Incoronata"}
+- {id: struppa, name: San Siro di Struppa, at: [44.45390, 9.00434], turn: 251.5, rank: 3, evidence: standing,
+   shape: {kind: ligure, width: 15, depth: 26, height: 12, apse: true, tower: {x: -9, y: -6, side: 5, height: 20, top: 25}},
+   phases: [[1025, now, whole]], built: "an abbey in 1025",
+   text: "A Romanesque church in the valley of the Bisagno, where Saint Syrus is said to have been born.", wiki: "it:Chiesa_di_San_Siro_di_Struppa"}
+- {id: badia, name: Badia di Sant'Andrea, osm: w27781599, turn: 216.1, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1131, now, whole]], built: "12th century, a villa later",
+   text: "An abbey of the Cistercians in Cornigliano. Pope Innocent IV lay ill here in 1245 on his way to Lyon.", wiki: "it:Badia_di_Sant'Andrea_(Genova)"}
+- {id: albaro, name: San Francesco d'Albaro, at: [44.39942, 8.96036], turn: 193.4, rank: 3, evidence: standing,
+   shape: {kind: toscana, width: 20, depth: 44, height: 16, front: plaster},
+   phases: [[1324, now, whole]], built: "1323 to 1324, on the site of a chapel of the 13th century",
+   text: "Franciscans from the abbey of San Giuliano moved up the hill to this church. The Cebà family paid for it.", wiki: "it:Chiesa_di_San_Francesco_d'Albaro"}
+
+# The commune: walls, towers and the port
+- {id: lanterna, name: Lanterna, at: [44.40455, 8.90464], turn: 75, rank: 1, evidence: standing,
+   shape: {kind: lanterna, side: 9, lower: 40, height: 77},
+   phases: [[1128, 1512, whole, {kind: lanterna, side: 9, lower: 30, height: 55, merlons: true}], [1512, 1543, ruin, {kind: lanterna, side: 9, lower: 30, height: 45, merlons: true}], [1543, now, whole]], built: "1128, this tower 1543",
+   text: "The lighthouse of Genoa and the sign of the city, 77 metres high on a rock of 40. Genoese guns badly damaged the first tower when they shot at the French, who held a fort at its foot from 1507. Lightning broke its battlements in 1602.", wiki: "it:Lanterna_di_Genova", also: ["Lighthouse_of_Genoa"]}
+- {id: porta-soprana, name: Porta Soprana, at: [44.40556, 8.93449], turn: 101.4, rank: 1, evidence: standing,
+   shape: {kind: soprana, width: 32, depth: 12, height: 16, tower: 31, way: 4.6},
+   phases: [[1155, now, whole]], built: "1155, restored from 1882 on",
+   text: "The east gate of the walls against Barbarossa. Its inscription says: if you bring peace, you may touch these gates. The towers had been cut and built over. Alfredo d'Andrade gave them back what he took for their old look.", wiki: "it:Porta_Soprana", also: ["it:Mura_di_Genova"]}
+- {id: porta-vacca, name: Porta dei Vacca, at: [44.41295, 8.92724], turn: 319.4, rank: 2, evidence: standing,
+   shape: {kind: soprana, width: 30, depth: 11, height: 15, tower: 29, way: 4.4},
+   phases: [[1159, now, whole]], built: "1155 to 1159",
+   text: "The west gate of the walls of 1155, on the road along the coast. Its towers were dressed as houses in 1782.", wiki: "it:Porta_dei_Vacca", also: ["it:Mura_di_Genova"]}
+- {id: porta-aurea, name: Porta Aurea, at: [44.40830, 8.93690], turn: 70, rank: 2, evidence: inferred,
+   shape: {kind: soprana, width: 28, depth: 11, height: 14, tower: 27, way: 4.4},
+   phases: [[1159, 1750, whole], [1750, 1961, ruin]], built: "1155 to 1159, pulled down in the early 1960s; the year when its towers were cut is an estimate",
+   text: "The gate on the hill of Piccapietra. Its towers were cut down in the 18th century. The rest went with the whole quarter when the new office blocks were built.", wiki: "it:Portoria", also: ["it:Mura_di_Genova"]}
+- {id: embriaci, name: Torre degli Embriaci, at: [44.40591, 8.92936], turn: 275, rank: 1, evidence: standing,
+   shape: {kind: campanile, side: 8.5, height: 41, top: 41, spire: flat, stone: true},
+   phases: [[1150, now, whole]], built: "12th century; its year is an estimate",
+   text: "The tower of the family of Guglielmo Embriaco, 41 metres high. When a law of 1196 had all towers cut to 80 palms, about 20 metres, this one was spared. Its battlements are of 1926.", wiki: "it:Torre_Embriaci", also: ["Embriaco_family"]}
+- {id: castelletto, name: Castelletto, at: [44.41330, 8.93330], turn: 190, rank: 1, evidence: inferred,
+   shape: {kind: fort, wall: 11, square: true, towers: [[44.41313, 8.93253, 20, 16], [44.41313, 8.93367, 20, 16], [44.41367, 8.93367, 20, 16], [44.41367, 8.93253, 20, 16]]},
+   phases: [[952, 1161, whole, {kind: fort, wall: 6, square: true, towers: [[44.41314, 8.93302, 9, 9], [44.41314, 8.93358, 9, 9], [44.41346, 8.93358, 9, 9], [44.41346, 8.93302, 9, 9]]}], [1161, 1402, whole, {kind: fort, wall: 8, square: true, towers: [[44.41310, 8.93292, 14, 16], [44.41310, 8.93368, 14, 16], [44.41350, 8.93368, 14, 16], [44.41350, 8.93292, 14, 16]]}], [1402, 1528, whole], [1528, 1530, ruin], [1819, 1849, whole, {kind: fort, wall: 9, square: true, towers: [[44.41305, 8.93280, 14, 11], [44.41305, 8.93380, 14, 11], [44.41355, 8.93380, 14, 11], [44.41355, 8.93280, 14, 11]]}]], built: "first named in 952, rebuilt in 1402 and 1819, torn down in 1528 and 1849",
+   text: "The fort over the roofs, from which governors held the city down. The people tore it down after the French left in 1528, and again in the revolt of 1849. Flats and a lookout stand there now. Its plan here is a guess.", wiki: "it:Castelletto_(Genova)"}
+- {id: palazzo-san-giorgio, name: Palazzo San Giorgio, osm: r1524226, turn: 276.8, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 21, wall: plaster, arcades: 6, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1260, 1571, whole, {kind: comune, width: 28, depth: 26, height: 19, brick: true}], [1571, now, whole]], built: "1257 to 1260, enlarged towards the sea in 1570",
+   text: "Built for Guglielmo Boccanegra with the sea at its feet, then a customs house, a prison and from the 15th century the Bank of Saint George. The painted front on the harbour is newer. The port authority has worked here since 1903.", wiki: "Palazzo_San_Giorgio", also: ["it:Palazzo_San_Giorgio_(Genova)"]}
+- {id: palazzo-ducale, name: Palazzo Ducale, osm: r3019158, turn: 125.3, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 25, wall: plaster, arcades: 6, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1339, 1591, whole, {kind: outline, height: 17, wall: brick, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}}], [1591, now, whole]], built: "from the late 13th century, rebuilt from 1591, its marble front after the fire of 1777",
+   text: "The palace of the doges. The tower of the people, later called Grimaldina, rang the councils together and was a prison. Andrea Vannone made one great building of many old ones. The G8 of 2001 met here.", wiki: "it:Palazzo_Ducale_(Genova)", also: ["Doge's_Palace,_Genoa"]}
+- {id: grimaldina, name: Torre del Popolo, at: [44.40762, 8.93235], turn: 136.2, rank: 2, evidence: standing,
+   shape: {kind: campanile, side: 8, height: 46, top: 46, spire: flat, belfry: 4},
+   phases: [[1307, now, whole]], built: "about 1300; its year is an estimate",
+   text: "The tower of the people in the palace of the doges. Political prisoners sat in its cells.", wiki: "it:Palazzo_Ducale_(Genova)"}
+- {id: lamba-doria, name: Palazzo Lamba Doria, at: [44.40841, 8.93250], turn: 125.2, rank: 3, evidence: standing,
+   shape: {kind: comune, width: 14, depth: 30, height: 18, plain: true},
+   phases: [[1278, now, whole]], built: "second half of the 13th century; its year is an estimate",
+   text: "The republic gave this striped house to the admiral Lamba Doria after his victory at Curzola in 1298.", wiki: "it:Palazzo_Lamba_Doria"}
+- {id: branca-doria, name: Palazzo Branca Doria, at: [44.40808, 8.93291], turn: 307.5, rank: 3, evidence: standing,
+   shape: {kind: comune, width: 28, depth: 48, height: 19, plain: true},
+   phases: [[1276, now, whole]], built: "about 1276",
+   text: "One of the houses of the Doria around the square of San Matteo. The family built them anew together with their church.", wiki: "it:Palazzo_Branca_Doria", also: ["it:Piazza_San_Matteo_(Genova)"]}
+- {id: arsenal, name: Arsenal and Darsena, at: [44.41425, 8.92465], turn: 200, rank: 2, evidence: inferred,
+   shape: {kind: sheds, width: 110, depth: 45, height: 11, count: 8},
+   phases: [[1283, 1885, whole]], built: "from the 13th century; its years are estimates",
+   text: "The republic built and kept its galleys in sheds beside a closed basin, the Darsena. Prisoners and slaves rowed many of them. The Galata museum shows a galley on its slip.", wiki: "it:Arsenale_di_Genova", also: ["it:Galata_-_Museo_del_mare"]}
+- {id: columbus-house, name: House of Columbus, osm: w198253017, turn: 256, rank: 1, evidence: inferred,
+   shape: {kind: facade, height: 8, colour: brick, storey: 3.5, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1455, 1684, whole, {kind: block, width: 6, depth: 9, height: 13, style: plaster, roof: slate}], [1710, now, whole]], built: "about 1455, rebuilt in the early 18th century; that year is an estimate",
+   text: "Christopher Columbus lived in a house at this place from about 1455 to 1470. French bombs destroyed it in 1684. What stands here was built in the 18th century on its remains.", wiki: "Christopher_Columbus_House", also: ["it:Casa_di_Cristoforo_Colombo_(Genova)"]}
+- {id: grazie-nuova, name: Santa Maria delle Grazie la Nuova, osm: w227715386, turn: 241.5, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1480, now, whole]], built: "15th century; its year is an estimate",
+   text: "Nuns lived on this hill until the early 19th century. The church is a place for concerts and music research now, the Casa Paganini.", wiki: "it:Chiesa_di_Santa_Maria_delle_Grazie_la_Nuova"}
+- {id: pammatone, name: Pammatone hospital, at: [44.40790, 8.93800], turn: 220, rank: 1, evidence: inferred,
+   shape: {kind: court, width: 72, depth: 62, height: 17, porch: 5, stone: true},
+   phases: [[1429, 1758, whole, {kind: court, width: 46, depth: 40, height: 11, porch: 4, stone: true}], [1766, 1942, whole], [1942, 1962, ruin]], built: "founded in 1422, enlarged from 1758 to 1766; its first year is an estimate",
+   text: "The notary Bartolomeo Bosco bought three houses for a women's hospital, which grew into the main one of the city. The stone of Balilla flew close by. Bombs ruined it, and only the columns of its court stand, inside the law courts.", wiki: "it:Ospedale_di_Pammatone"}
+
+# Andrea Doria, the new street and the rolli
+- {id: villa-principe, name: Villa del Principe, osm: w22703883, turn: 190.2, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}, arcades: 6},
+   phases: [[1533, now, whole]], built: "1529 to 1533",
+   text: "The house of the admiral Andrea Doria outside the city. Perin del Vaga, a pupil of Raphael, decorated it, and Charles V was a guest in 1529 and 1533. The gardens reached the sea until the railway and the port cut them off.", wiki: "Villa_del_Principe", also: ["it:Villa_del_Principe"]}
+- {id: porta-siberia, name: Porta del Molo, osm: w20438564, turn: 113.6, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 11, wall: travertine, roof: paving},
+   phases: [[1553, now, whole]], built: "1551 to 1553, by Galeazzo Alessi",
+   text: "The gate and gun platform on the old pier, also called Porta Siberia. It guarded the harbour and took the customs on what came in by sea.", wiki: "it:Porta_Siberia"}
+- {id: abbondanza, name: Magazzini dell'Abbondanza, osm: w207937529, turn: 299.7, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1567, now, whole]], built: "1556 to 1567",
+   text: "The granary of the republic, which kept bread cheap in bad years.", wiki: "it:Magazzini_dell'Abbondanza"}
+- {id: carignano, name: Santa Maria Assunta di Carignano, at: [44.40203, 8.93502], turn: 303, rank: 1, evidence: standing,
+   shape: {kind: domed, width: 50, depth: 50, height: 24, cross: true, dome: {diameter: 18, top: 62, surface: lead}, corners: {diameter: 6, top: 33, surface: lead}, colour: yellow},
+   phases: [[1570, 1603, whole, {kind: block, width: 50, depth: 50, height: 20, style: plaster}], [1603, now, whole]], built: "first stone on 10 March 1552, its dome 1603",
+   text: "The church of the Sauli family on its hill, a square with a cross in it and a dome over the middle, planned by Galeazzo Alessi. Only two of its four bell towers were built.", wiki: "it:Basilica_di_Santa_Maria_Assunta_(Genova)", also: ["Galeazzo_Alessi"]}
+- {id: ponte-carignano, name: Carignano bridge, at: [44.40380, 8.93370], turn: 25, rank: 2, evidence: standing,
+   shape: {kind: deckarch, length: 110, spans: 4, width: 11, deck: 27, rise: 9},
+   phases: [[1724, now, whole]], built: "1718 to 1724",
+   text: "Domenico Sauli paid for a bridge to his family's church, high over the houses of the valley. The quarter below was torn down around 1970.", wiki: "it:Basilica_di_Santa_Maria_Assunta_(Genova)", also: ["it:Carignano_(Genova)"]}
+- {id: gesu, name: Chiesa del Gesù, at: [44.40668, 8.93333], turn: 313.5, rank: 1, evidence: standing,
+   shape: {kind: toscana, width: 36, depth: 46, height: 24, front: marble, dome: {along: -0.12, diameter: 13, drum: 32, top: 43}},
+   phases: [[569, 1589, whole, {kind: ligure, width: 16, depth: 28, height: 12}], [1606, now, whole]], built: "from 1589; the year of its first use is an estimate",
+   text: "The church of the Jesuits beside the palace of the doges, with works by Rubens. The clergy of Milan had their church here from 569 on, when they fled from the Lombards.", wiki: "it:Chiesa_del_Gesù_e_dei_Santi_Ambrogio_e_Andrea"}
+- {id: banchi, name: San Pietro in Banchi, osm: w820163935, turn: 91.6, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 19, wall: plaster, storey: 6, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}, domes: [{at: [0, 0], diameter: 9, top: 30, surface: lead}]},
+   phases: [[1585, now, whole]], built: "1572 to 1585",
+   text: "A church on top of shops. The senate kept a vow of the plague of 1579 when it had the church finished. The rent and sale of the shops below paid for it.", wiki: "it:Chiesa_di_San_Pietro_in_Banchi"}
+- {id: loggia-banchi, name: Loggia dei Mercanti, osm: w23523479, turn: 268.1, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, arcades: 9, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1415, 1589, whole, {kind: stoa, width: 26, depth: 12, height: 7}], [1595, now, whole]], built: "1415, rebuilt from 1589 to 1595",
+   text: "Merchants and money changers met here. From 1855 it housed the stock exchange, until that moved to Piazza De Ferrari in 1912.", wiki: "it:Loggia_dei_Mercanti_(Genova)", also: ["it:Piazza_Banchi"]}
+- {id: palazzo-tursi, name: Palazzo Doria-Tursi, osm: r1524216, turn: 198, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 21, colour: pink, storey: 5.5, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1579, now, whole]], built: "from 1565, its loggias 1597; its year is an estimate",
+   text: "The largest palace of the Strada Nuova, built for the banker Niccolò Grimaldi. The city has governed itself from here since 1848. Paganini's violin, the Cannone, is on show.", wiki: "Palazzo_Doria_Tursi", also: ["it:Palazzo_Doria-Tursi"]}
+- {id: palazzo-rosso, name: Palazzo Rosso, osm: r1524221, turn: 18.3, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 29, colour: red, storey: 5.5, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1677, now, whole]], built: "1671 to 1677",
+   text: "The red palace of the brothers Brignole-Sale. The last of the family gave it to the city in 1874 with all its pictures.", wiki: "it:Palazzo_Rosso_(Genova)", also: ["Palazzo_Rosso,_Genoa"]}
+- {id: palazzo-bianco, name: Palazzo Bianco, osm: w22977475, turn: 198.3, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 20, colour: white, storey: 5.5, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1540, now, whole]], built: "1530 to 1540, changed from 1714 to 1716",
+   text: "The white palace, left to the city by the duchess of Galliera in 1889 as a gallery. It was badly damaged in 1942 and opened again in 1950.", wiki: "it:Palazzo_Bianco_(Genova)"}
+- {id: palazzo-podesta, name: Palazzo Nicolosio Lomellino, osm: w22977884, turn: 198.6, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 21, colour: blue, storey: 5.5, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1565, now, whole]], built: "1559 to 1565",
+   text: "Its whole front is covered with stucco, the first in Genoa of that size. A fountain with tritons closes its court.", wiki: "it:Palazzo_Nicolosio_Lomellino"}
+- {id: palazzo-tobia, name: Palazzo Tobia Pallavicino, osm: w22977576, turn: 17.2, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 19, colour: yellow, storey: 5.5, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1561, now, whole]], built: "1558 to 1561",
+   text: "The palace of a trader in alum, planned by Giovan Battista Castello. Its golden gallery is a work of the 18th century. The chamber of commerce sits in it.", wiki: "it:Palazzo_Tobia_Pallavicino"}
+- {id: palazzo-lercari, name: Palazzo Lercari-Parodi, osm: r1524215, turn: 198.3, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 20, colour: grey, storey: 5.5, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1578, now, whole]], built: "1571 to 1578",
+   text: "Two figures without noses hold up its door. A legend has a Lercari cut off the noses and ears of his enemies.", wiki: "it:Palazzo_Lercari-Parodi"}
+- {id: palazzo-agspinola, name: Palazzo Angelo Giovanni Spinola, osm: r1524220, turn: 18.3, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 20, colour: ochre, storey: 5.5, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1576, now, whole]], built: "from 1558 to 1576; its years are estimates",
+   text: "One of the first palaces on the new street, with a painted front.", wiki: "it:Palazzo_Angelo_Giovanni_Spinola", also: ["it:Via_Garibaldi_(Genova)"]}
+- {id: palazzo-doria-spinola, name: Palazzo Doria-Spinola, osm: r1285143, turn: 274.3, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 20, colour: ochre, storey: 5.5, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1543, now, whole]], built: "1541 to 1543",
+   text: "The palace of the admiral Antonio Doria by the gate of Acquasola. Via Roma cut off its corner in 1877. The prefect works here.", wiki: "it:Palazzo_Doria-Spinola"}
+- {id: palazzo-meridiana, name: Palazzo della Meridiana, osm: r1532405, turn: 197.2, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 20, colour: yellow, storey: 5.5, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1544, now, whole]], built: "1536 to 1544",
+   text: "Built for Gerolamo Grimaldi before the Strada Nuova was laid out, and named after the sundial on its front.", wiki: "it:Palazzo_della_Meridiana"}
+- {id: palazzo-pellicceria, name: Palazzo Spinola di Pellicceria, osm: r1524218, turn: 273, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 22, colour: yellow, storey: 5.5, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1593, now, whole]], built: "1593",
+   text: "Built for Francesco Grimaldi on medieval houses. The Spinola gave it to the state in 1958 with its rooms as they were, and it is a national gallery.", wiki: "Palazzo_Spinola_di_Pellicceria", also: ["it:Palazzo_Spinola_di_Pellicceria"]}
+- {id: palazzo-reale, name: Palazzo Reale, osm: r1532374, turn: 35.9, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 25, colour: red, storey: 5.5, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1650, now, whole]], built: "1643 to 1650, enlarged after 1677",
+   text: "Built for the Balbi, sold to the Durazzo in 1677 and to the kings of Sardinia in 1824. It has a hall of mirrors and a garden above the old port.", wiki: "it:Palazzo_Reale_(Genova)", also: ["Palazzo_Reale_(Genoa)"]}
+- {id: universita, name: Palace of the University, osm: r6981309, turn: 215.4, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 22, colour: yellow, storey: 5.5, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1640, now, whole]], built: "finished in 1640",
+   text: "The college of the Jesuits, the seat of the university since 1775. Two marble lions guard the stairs, and its court climbs the slope.", wiki: "it:Palazzo_dell'Università_di_Genova", also: ["University_of_Genoa"]}
+- {id: palazzo-balbi-senarega, name: Palazzo Balbi Senarega, osm: r1532375, turn: 36.2, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 22, colour: ochre, storey: 5.5, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1620, now, whole]], built: "from 1616; its year is an estimate",
+   text: "One of the seven palaces that the Balbi family built along a street of their own.", wiki: "it:Via_Balbi"}
+- {id: palazzo-durazzo, name: Palazzo Durazzo-Pallavicini, osm: r1917383, turn: 219.7, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 22, colour: yellow, storey: 5.5, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1620, now, whole]], built: "early 17th century; its year is an estimate",
+   text: "A palace of the Balbi on their street, of the highest class in the list of 1664.", wiki: "it:Palazzo_Durazzo-Pallavicini", also: ["it:Via_Balbi"]}
+- {id: palazzo-belimbau, name: Palazzo Belimbau, osm: w107716424, turn: 19.3, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 22, colour: red, storey: 5.5, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1594, now, whole]], built: "finished in 1594",
+   text: "Antoniotto Cattaneo built it. Lazzaro Tavarone painted the deeds of Columbus on the ceiling of its hall in the early 17th century.", wiki: "it:Palazzo_Belimbau"}
+- {id: palazzo-cattaneo-adorno, name: Palazzo Cattaneo-Adorno, osm: w22977705, turn: 198.4, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 19, colour: ochre, storey: 5.5, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1588, now, whole]], built: "1583 to 1588",
+   text: "Two cousins of the Spinola built two houses behind one front.", wiki: "it:Palazzo_Cattaneo-Adorno"}
+- {id: annunziata, name: Annunziata del Vastato, at: [44.41433, 8.92820], turn: 173.9, rank: 1, evidence: standing,
+   shape: {kind: toscana, width: 54, depth: 76, height: 24, front: plaster, tower: {x: -13, y: -22, side: 6, height: 36, top: 42}, dome: {along: -0.2, diameter: 14, drum: 33, top: 45}},
+   phases: [[1537, 1843, whole], [1843, now, whole, {kind: toscana, width: 54, depth: 76, height: 24, front: marble, tower: {x: -13, y: -22, side: 6, height: 36, top: 42}, dome: {along: -0.2, diameter: 14, drum: 33, top: 45}}]], built: "first stone on 20 July 1520, its dome after 1591, its porch 19th century; its years are estimates",
+   text: "The church of the Lomellini, who had grown rich on the coral of Tabarka. Gold and frescoes cover all of it inside. Bombs did great harm in the Second World War.", wiki: "it:Basilica_della_Santissima_Annunziata_del_Vastato", also: ["Basilica_della_Santissima_Annunziata_del_Vastato"]}
+- {id: palazzetto-criminale, name: Palazzetto Criminale, osm: r5721732, turn: 216.3, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1600, now, whole]], built: "late 16th century; its year is an estimate",
+   text: "The court and the prison for common prisoners, behind the palace of the doges. The archive of the state was here from 1817 on.", wiki: "it:Palazzetto_Criminale"}
+- {id: villa-cambiaso, name: Villa Giustiniani-Cambiaso, osm: w354207661, turn: 185, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 18, colour: white, storey: 5.5, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1548, now, whole]], built: "1548",
+   text: "Galeazzo Alessi's first villa in Genoa, a block with a loggia that later ones copied. The school of engineering is in it.", wiki: "it:Villa_Giustiniani-Cambiaso"}
+- {id: peschiere, name: Villa delle Peschiere, osm: w86364376, turn: 218.2, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 17, colour: yellow, storey: 5.5, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1560, now, whole]], built: "about 1560",
+   text: "Named after its fish ponds. Charles Dickens was a guest and wrote of the view from its garden.", wiki: "it:Villa_Pallavicino_delle_Peschiere"}
+- {id: rosazza, name: Villa Rosazza, osm: w25110629, turn: 149.7, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 15, colour: yellow, storey: 5.5, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1565, now, whole]], built: "1565, changed in 1787",
+   text: "A villa above the sea, called the Scoglietto, the little rock. Its garden climbs the hill behind it.", wiki: "it:Villa_Rosazza"}
+- {id: villa-scassi, name: Villa Imperiale Scassi, osm: w30759120, turn: 202, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 18, colour: white, storey: 5.5, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1563, now, whole]], built: "about 1560; its year is an estimate",
+   text: "Called the Beauty, one of three great villas of Sampierdarena named after a virtue each. A hospital took its upper garden.", wiki: "it:Villa_Imperiale_Scassi"}
+- {id: villa-fortezza, name: "Villa Grimaldi, the Fortress", osm: w143091463, turn: 206.1, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 19, colour: sand, storey: 5.5, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1567, now, whole]], built: "about 1560 to 1567",
+   text: "Called the Fortress, because it is massive and plain. The French used it as a hospital in the siege of 1800.", wiki: "it:Villa_Grimaldi_(Sampierdarena)"}
+- {id: villa-terralba, name: Villa Imperiale, osm: w23856582, turn: 198.9, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 15, colour: yellow, storey: 5.5, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1502, now, whole]], built: "1502",
+   text: "The king of France, Louis XII, opened it in 1502 on his visit to Genoa.", wiki: "it:Villa_Imperiale_(Genova)"}
+- {id: villa-rostan, name: Villa Lomellini Rostan, osm: w98719683, turn: 188.5, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 16, colour: yellow, storey: 5.5, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1568, now, whole]], built: "1564 to 1568",
+   text: "A villa of the Lomellini in Multedo, which had a garden with a lake.", wiki: "it:Villa_Lomellini_Rostan"}
+- {id: villa-paradiso, name: Villa Saluzzo Bombrini, osm: w43656152, turn: 195.1, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 17, colour: white, storey: 5.5, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1595, now, whole]], built: "1590s; its year is an estimate",
+   text: "Called the Paradise, high over the sea in Albaro. Lord Byron lived in another villa of the family close by for some months in 1822 and 1823.", wiki: "it:Villa_Saluzzo_Bombrini"}
+- {id: villa-durazzo-bombrini, name: Villa Durazzo Bombrini, osm: w43659817, turn: 193.7, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 17, colour: yellow, storey: 5.5, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1752, now, whole]], built: "1752",
+   text: "A villa in the French manner on what was the beach of Cornigliano. The steelworks had its offices here.", wiki: "it:Villa_Durazzo_Bombrini"}
+- {id: villa-rossi, name: Villa Rossi Martini, osm: w109266100, turn: 187.3, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 14, colour: pink, storey: 5.5, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1680, now, whole]], built: "17th century; its year is an estimate",
+   text: "A villa of the Lomellini in Sestri, whose park is open to all.", wiki: "it:Villa_Rossi_Martini"}
+- {id: villa-gruber, name: Villa Gruber De Mari, osm: w268116089, turn: 185.1, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 14, colour: yellow, storey: 5.5, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1600, now, whole]], built: "16th century, changed later; its year is an estimate",
+   text: "The doge Stefano De Mari stayed here in 1664. Its park is public.", wiki: "it:Villa_Gruber_De_Mari"}
+- {id: nervi-serra, name: Villa Saluzzo Serra, osm: w23093076, turn: 196.8, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 13, colour: yellow, storey: 5.5, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1600, now, whole]], built: "16th century; its year is an estimate",
+   text: "A villa in the parks of Nervi. The city has kept its gallery of modern art here since 1928.", wiki: "it:Galleria_d'arte_moderna_(Genova)"}
+
+# The republic from 1600 to 1797
+- {id: albergo, name: Albergo dei Poveri, osm: r1532626, turn: 192.8, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 26, wall: plaster, storey: 6.5, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1660, now, whole]], built: "begun in 1652, finished in 1835; its year is an estimate",
+   text: "A huge shelter for the poor of the city, founded by Emanuele Brignole, who is buried in it under a stone without a name. The plague of 1656 stopped the work.", wiki: "it:Albergo_dei_Poveri_(Genova)"}
+- {id: consolazione, name: Our Lady of Consolation, at: [44.40589, 8.94136], turn: 201.1, rank: 2, evidence: standing,
+   shape: {kind: toscana, width: 26, depth: 57, height: 24, front: marble, dome: {along: -0.18, diameter: 14, drum: 32, top: 43}},
+   phases: [[1693, 1769, whole, {kind: toscana, width: 26, depth: 57, height: 24, front: rough}], [1769, 1864, whole, {kind: toscana, width: 26, depth: 57, height: 24, front: rough, dome: {along: -0.18, diameter: 14, drum: 32, top: 43}}], [1864, now, whole]], built: "1681 to 1706, its dome 1769, its front 1864",
+   text: "The Augustinians had to leave their old church on the hill for the New Walls and built this one. It lies on Via XX Settembre since that street was cut.", wiki: "it:Chiesa_della_Consolazione_(Genova)"}
+- {id: vittore, name: Santi Vittore e Carlo, at: [44.41521, 8.92635], turn: 215.3, rank: 3, evidence: standing,
+   shape: {kind: toscana, width: 38, depth: 44, height: 20, open: true, front: marble, dome: {along: -0.15, diameter: 10, drum: 25, top: 33}},
+   phases: [[1635, now, whole]], built: "1629 to 1635, its loggia 1743",
+   text: "The church of the barefoot Carmelites on the street of the Balbi, planned by Bartolomeo Bianco.", wiki: "it:Chiesa_dei_Santi_Vittore_e_Carlo"}
+- {id: san-filippo, name: San Filippo Neri, at: [44.41297, 8.92916], turn: 95.3, rank: 3, evidence: standing,
+   shape: {kind: toscana, width: 12, depth: 25, height: 22, open: true, front: marble},
+   phases: [[1712, now, whole]], built: "1674 to 1712, its front 1738",
+   text: "The church of the Oratorians, with an oratory of the middle of the 18th century beside it.", wiki: "it:Chiesa_di_San_Filippo_Neri_(Genova)"}
+- {id: madonnetta, name: La Madonnetta, osm: w266382978, turn: 146, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1696, now, whole]], built: "1695 to 1696",
+   text: "A place of pilgrimage on an old brick lane up the hill, named after a small Madonna of alabaster. The square in front has eight sides and a floor of black and white pebbles.", wiki: "it:Santuario_della_Madonnetta"}
+- {id: oregina, name: Our Lady of Loreto, at: [44.42373, 8.92413], turn: 183.1, rank: 2, evidence: standing,
+   shape: {kind: toscana, width: 25, depth: 39, height: 17, open: true, front: plaster, dome: {along: -0.1, diameter: 9, drum: 20, top: 28}},
+   phases: [[1655, now, whole]], built: "1650 to 1655",
+   text: "The song of Goffredo Mameli and Michele Novaro was heard in public for the first time on the square before it, on 10 December 1847. It is the national anthem of Italy now.", wiki: "it:Santuario_di_Nostra_Signora_di_Loreto_(Genova)"}
+- {id: san-francesco-paola, name: San Francesco da Paola, at: [44.41830, 8.91356], turn: 171.5, rank: 3, evidence: standing,
+   shape: {kind: toscana, width: 47, depth: 32, height: 17, open: true, front: plaster, tower: {x: -10, y: -14, side: 5, height: 26, top: 31}},
+   phases: [[1500, now, whole]], built: "late 15th century; its year is an estimate",
+   text: "The church of the sailors, 132 metres above the port. Its bell of the sea rings at dusk for those who drowned.", wiki: "it:Santuario_di_San_Francesco_da_Paola_(Genova)"}
+- {id: sestri-assunta, name: Our Lady of the Assumption in Sestri, at: [44.42456, 8.84910], turn: 20.1, rank: 3, evidence: standing,
+   shape: {kind: toscana, width: 25, depth: 56, height: 22, open: true, front: plaster},
+   phases: [[1620, now, whole]], built: "early 17th century; its year is an estimate",
+   text: "It was built almost on the beach and turns its back to the sea. The shore has moved far away since.", wiki: "it:Sestri_Ponente"}
+- {id: san-siro-nervi, name: San Siro in Nervi, at: [44.38468, 9.03884], turn: 274.2, rank: 3, evidence: standing,
+   shape: {kind: toscana, width: 29, depth: 51, height: 17, open: true, front: plaster, tower: {x: -9, y: -12, side: 5, height: 27, top: 34}},
+   phases: [[1700, now, whole]], built: "standing in the 13th century, rebuilt later; its year is an estimate",
+   text: "The parish church of Nervi, larger than the medieval one, which had grown too small in the 17th century.", wiki: "it:Chiesa_di_San_Siro_(Nervi)"}
+- {id: boccadasse, name: Sant'Antonio in Boccadasse, at: [44.38974, 8.97334], turn: 185.9, rank: 2, evidence: standing,
+   shape: {kind: toscana, width: 26, depth: 36, height: 12, open: true, front: plaster, tower: {x: -6, y: -8, side: 3.6, height: 17, top: 22}},
+   phases: [[1620, now, whole]], built: "early 17th century, its bell tower 1827; its year is an estimate",
+   text: "The church of the fishing village of Boccadasse. The fishermen built it as a chapel.", wiki: "it:Chiesa_di_Sant'Antonio_in_Boccadasse", also: ["Boccadasse"]}
+- {id: teatro-agostino, name: Teatro Sant'Agostino, at: [44.40480, 8.93150], turn: 30, rank: 3, evidence: standing,
+   shape: {kind: block, width: 26, depth: 38, height: 17, style: plaster, roof: slate},
+   phases: [[1702, now, whole]], built: "1702, much changed in the 19th and 20th centuries",
+   text: "A theatre that Nicolò Maria Pallavicino built near the church of the same name. The company of the Teatro della Tosse has played here since 1986.", wiki: "it:Teatro_Sant'Agostino"}
+- {id: porta-archi, name: Porta degli Archi, at: [44.40592, 8.93943], turn: 105, rank: 2, evidence: inferred,
+   shape: {kind: arch, width: 16, depth: 8, height: 13, openings: 1},
+   phases: [[1550, 1893, whole]], built: "16th century; its year is an estimate",
+   text: "The east gate of the bastions, also called Porta dell'Arco. When Via XX Settembre was cut through here, its marble was taken apart and put up again in Via Banderali in 1896.", wiki: "it:Ponte_Monumentale_(Genova)", also: ["it:Mura_di_Genova"]}
+- {id: porta-pila, name: Porta Pila, at: [44.40480, 8.94605], turn: 105, rank: 2, evidence: inferred,
+   shape: {kind: arch, width: 18, depth: 9, height: 14, openings: 1},
+   phases: [[1633, 1896, whole]], built: "about 1633; its years are estimates",
+   text: "The gate of the New Walls on the plain of the Bisagno, by Bartolomeo Bianco. It was moved behind Brignole station when the walls there came down.", wiki: "Walls_of_Genoa", also: ["it:Mura_di_Genova"]}
+- {id: porta-lanterna, name: Porta della Lanterna, at: [44.40500, 8.90430], turn: 285, rank: 2, evidence: inferred,
+   shape: {kind: arch, width: 18, depth: 10, height: 13, openings: 1},
+   phases: [[1643, 1877, whole]], built: "1633 to 1643",
+   text: "The west gate of the New Walls, below the lighthouse. Everyone who came along the coast passed under it. It was pulled down in 1877. The one of 1831 beside it stands, though it was moved.", wiki: "it:Mura_di_Genova", also: ["it:Lanterna_di_Genova"]}
+
+# Forts on the hills
+- {id: sperone, name: Fort Sperone, osm: w1190186427, turn: 25.3, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, roof: paving},
+   phases: [[1826, now, whole]], built: "a castle of the 14th century, this fort until 1830; its year is an estimate",
+   text: "The fort at the top of the New Walls, 512 metres up on Monte Peralto, where the two arms of the wall meet.", wiki: "it:Forte_Sperone", also: ["Fort_Sperone"]}
+- {id: begato, name: Fort Begato, osm: r1682255, turn: 326.4, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 12, wall: travertine, roof: paving},
+   phases: [[1836, now, whole]], built: "1818 to 1836",
+   text: "Rebels held it in 1849. A British bomb destroyed one of its four corners in 1941.", wiki: "it:Forte_Begato"}
+- {id: castellaccio, name: Fort Castellaccio, osm: w684989077, turn: 326.3, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 10, wall: travertine, roof: paving},
+   phases: [[1836, now, whole]], built: "a castle of 1319, this fort 1830 to 1836",
+   text: "The Guelphs built a castle on this hill in 1319. The fort of the kings looks down on the city as much as on its enemies.", wiki: "it:Forte_Castellaccio"}
+- {id: specola, name: Torre Specola, osm: w307524239, turn: 337, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: paving},
+   phases: [[1825, now, whole]], built: "1817 to 1825",
+   text: "A tower of red brick with eight sides, on the rock where the condemned were hanged from the 16th century to the end of the 18th.", wiki: "it:Forte_Castellaccio"}
+- {id: tenaglia, name: Fort Tenaglia, osm: w78197990, turn: 331.3, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 8, wall: travertine, roof: paving},
+   phases: [[1633, now, whole]], built: "1633, changed from 1815 to 1831",
+   text: "The Pincers, a horn-shaped work before the New Walls that looks down the Polcevera valley.", wiki: "it:Forte_Tenaglia"}
+- {id: crocetta, name: Fort Crocetta, osm: w78197988, turn: 344.3, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: travertine, roof: paving},
+   phases: [[1818, now, whole]], built: "1818, enlarged from 1827 on",
+   text: "It took the place of a monastery on the hill above Sampierdarena.", wiki: "it:Forte_Crocetta"}
+- {id: fort-giuliano, name: Fort San Giuliano, osm: w108762274, turn: 359.4, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: travertine, roof: paving},
+   phases: [[1836, now, whole]], built: "1826 to 1836",
+   text: "A fort over the cliffs of Albaro. The seaside road, Corso Italia, runs below it since the early 20th century.", wiki: "it:Forte_San_Giuliano"}
+- {id: fort-martino, name: Fort San Martino, osm: w114730175, turn: 356.4, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: travertine, roof: paving},
+   phases: [[1832, now, whole]], built: "1820 to 1832",
+   text: "On 14 January 1944 Fascist militia and the SS shot prisoners in its ditch.", wiki: "it:Forte_San_Martino"}
+- {id: richelieu, name: Fort Richelieu, osm: w19783033, turn: 323.7, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 8, wall: travertine, roof: paving},
+   phases: [[1747, now, whole]], built: "1747, made higher in 1799",
+   text: "Built on the hill of Menegu when Austria besieged the city, and named after the French duke who helped to defend it.", wiki: "it:Forte_Richelieu"}
+- {id: quezzi, name: Fort Quezzi, osm: w32700021, turn: 329, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 7, wall: travertine, roof: paving},
+   phases: [[1809, now, whole]], built: "begun in 1747, finished in 1809",
+   text: "It lay unfinished and in ruins in the siege of 1800. The French built it up again, and little of it is left.", wiki: "it:Forte_Quezzi"}
+- {id: torre-quezzi, name: Torre Quezzi, osm: w19783169, turn: 39.4, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: travertine, roof: paving},
+   phases: [[1823, now, whole]], built: "1818 to 1823",
+   text: "A round tower 17 metres high, one of three that were finished before the plan was dropped.", wiki: "it:Torre_Quezzi"}
+- {id: san-bernardino, name: Torre San Bernardino, osm: w23652516, turn: 335.9, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: paving},
+   phases: [[1825, now, whole]], built: "1820 to 1825",
+   text: "A slim round tower of brick before the New Walls, much like Torre Quezzi.", wiki: "it:Torre_San_Bernardino"}
+- {id: monteratti, name: Fort Monteratti, osm: w19783152, turn: 326.4, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 11, wall: travertine, roof: paving},
+   phases: [[1842, now, whole]], built: "1831 to 1842",
+   text: "A long barracks on the ridge 564 metres up, where French and Austrians fought in 1800.", wiki: "it:Forte_Monteratti"}
+- {id: puin, name: Fort Puin, osm: w13860282, turn: 4.8, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: travertine, roof: paving},
+   phases: [[1828, now, whole]], built: "1815 to 1828",
+   text: "A square tower within a wall, between the Sperone and the Diamante.", wiki: "it:Forte_Puin"}
+- {id: fratello, name: Fort Fratello Minore, osm: w13860294, turn: 2.5, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: travertine, roof: paving},
+   phases: [[1830, now, whole]], built: "1816 to 1830",
+   text: "One of the two forts of the Brothers. The larger one on the next hill is gone.", wiki: "it:Forte_Fratello_Minore"}
+- {id: diamante, name: Fort Diamante, osm: w13860289, turn: 36.4, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 12, wall: travertine, roof: paving},
+   phases: [[1758, now, whole]], built: "1756 to 1758",
+   text: "A fort on a peak of 667 metres that bars the ridge to the city. The French held it in 1800 against the Austrians. The army gave it up in 1914.", wiki: "it:Forte_Diamante"}
+- {id: fort-giorgio, name: Fort San Giorgio, osm: w112499729, turn: 36.8, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: travertine, roof: paving},
+   phases: [[1828, now, whole]], built: "1818 to 1828, an observatory later",
+   text: "It kept the sea road and the city in check. The people half destroyed it in 1848. The navy has made its charts of the sea here since the 1870s.", wiki: "it:Forte_San_Giorgio", also: ["it:Istituto_idrografico_della_Marina"]}
+
+# Under the kings: 1815 to 1900
+- {id: carlo-felice, name: Teatro Carlo Felice, osm: w24033163, turn: 307.6, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 30, wall: marble, roof: flat, towers: [{at: [0, -26], side: 34, height: 62, flat: true}]},
+   phases: [[1828, 1943, whole, {kind: outline, height: 24, wall: plaster, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}}], [1943, 1987, ruin], [1991, now, whole]], built: "1825 to 1828, rebuilt by 1991",
+   text: "The opera house by Carlo Barabino, named after a king. Bombs burned it out. Its outer walls rose again as they had been, with a tower for the stage behind, after plans of Aldo Rossi, Ignazio Gardella and Fabio Reinhart.", wiki: "it:Teatro_Carlo_Felice", also: ["Teatro_Carlo_Felice"]}
+- {id: accademia, name: Academy of Fine Arts, osm: w450196680, turn: 128, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}, arcades: 7},
+   phases: [[1831, now, whole]], built: "1826 to 1831",
+   text: "Barabino built it on the ground of the convent of San Domenico, for the art school and the public library.", wiki: "it:Palazzo_dell'Accademia_ligustica_di_belle_arti", also: ["it:Accademia_ligustica_di_belle_arti"]}
+- {id: terrazze, name: Marble Terraces, at: [44.41110, 8.92785], turn: 251, rank: 2, evidence: inferred,
+   shape: {kind: block, width: 360, depth: 13, height: 8, style: arches},
+   phases: [[1844, 1885, whole]], built: "from the 1830s to the 1840s; its years are estimates",
+   text: "A promenade of marble 13 metres wide on a row of arches along the port. It took the place of the old sea wall, and gave way to the traffic of the docks after 40 years. All of it was 410 metres long.", wiki: "it:Terrazze_di_marmo"}
+- {id: villetta, name: Chiossone museum, osm: w43311482, turn: 226.9, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 11, wall: concrete, roof: flat},
+   phases: [[1802, 1942, whole, {kind: outline, height: 12, wall: plaster, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}}], [1942, 1953, ruin], [1971, now, whole]], built: "the villa from 1802, the museum opened in 1971",
+   text: "The marquis Di Negro had a villa on this bastion, where Canova, Manzoni, Byron, Stendhal and Paganini were guests. A bomb hit it on 22 October 1942. A museum of Japanese and Chinese art stands there now, collected by the engraver Edoardo Chiossone.", wiki: "it:Villetta_Di_Negro", also: ["it:Museo_d'arte_orientale_Edoardo_Chiossone"]}
+- {id: staglieno, name: Staglieno cemetery, at: [44.43010, 8.95041], turn: 164.4, rank: 1, evidence: standing,
+   shape: {kind: domed, width: 27, depth: 27, height: 14, porticos: 1, dome: {diameter: 25, top: 28, surface: lead}, colour: grey},
+   phases: [[1851, 1870, whole, {kind: court, width: 150, depth: 130, height: 9, porch: 6, stone: true}], [1870, now, whole]], built: "1844 to 1851, its Pantheon later; that year is an estimate",
+   text: "One of the great cemeteries of Europe, opened on 2 January 1851. Giuseppe Mazzini is buried here. The domed church at the head of the stairs is a copy of the Pantheon in Rome.", wiki: "it:Cimitero_monumentale_di_Staglieno", also: ["Monumental_Cemetery_of_Staglieno"]}
+- {id: staglieno-court, name: Arcades of Staglieno, at: [44.42910, 8.95065], turn: 164.4, rank: 3, evidence: standing,
+   shape: {kind: court, width: 170, depth: 150, height: 10, porch: 7, stone: true, ground: grass},
+   phases: [[1851, now, whole]], built: "1844 to 1851, longer since",
+   text: "The richer families of the city had statues made of their dead and of those who mourn them, and set them up in these arcades.", wiki: "it:Cimitero_monumentale_di_Staglieno", also: ["Monumental_Cemetery_of_Staglieno"]}
+- {id: principe, name: Piazza Principe station, osm: w18462349, turn: 179.5, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, storey: 6, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1860, now, whole]], built: "1860; the line to Turin opened in 1854",
+   text: "The main station, by Alessandro Mazzucchetti. When the line to Turin opened in February 1854, a provisional one had to do.", wiki: "it:Stazione_di_Genova_Piazza_Principe", also: ["Genova_Piazza_Principe_railway_station"]}
+- {id: immacolata, name: Santa Maria Immacolata, at: [44.41176, 8.94132], turn: 154, rank: 3, evidence: standing,
+   shape: {kind: toscana, width: 38, depth: 52, height: 25, front: marble, dome: {along: -0.22, diameter: 14, drum: 34, top: 46}},
+   phases: [[1873, now, whole]], built: "1856 to 1873",
+   text: "The first church of the new quarters on Via Assarotti, dressed in marble like those of the Renaissance.", wiki: "it:Chiesa_di_Santa_Maria_Immacolata_(Genova)"}
+- {id: galleria-mazzini, name: Galleria Mazzini, at: [44.40886, 8.93620], turn: 237, rank: 2, evidence: standing,
+   shape: {kind: crystal, width: 12, depth: 160, height: 20},
+   phases: [[1876, now, whole]], built: "1874 to 1876",
+   text: "A street under glass, after the passages of Paris. Its lamps were cast in Berlin.", wiki: "it:Galleria_Mazzini_(Genova)"}
+- {id: vittorio, name: Vittorio Emanuele II, at: [44.41007, 8.93826], turn: 200, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 11},
+   phases: [[1886, now, whole]], built: "18 July 1886",
+   text: "The first king of united Italy on horseback in Piazza Corvetto, by Francesco Barzaghi.", wiki: "it:Monumento_a_Vittorio_Emanuele_II_(Genova)"}
+- {id: galliera, name: Galliera hospital, osm: w1255285234, turn: 156, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1888, now, whole]], built: "1877 to 1888",
+   text: "The duchess of Galliera had it built in memory of her son Andrea, who died at sixteen. Shells hit it in February 1941.", wiki: "it:Ospedale_Galliera"}
+- {id: albertis, name: Castello d'Albertis, at: [44.41822, 8.92473], turn: 146.8, rank: 2, evidence: standing,
+   shape: {kind: fort, wall: 12, square: true, towers: [[44.41778, 8.92619, 10, 16], [44.41778, 8.92661, 10, 16], [44.41802, 8.92661, 10, 16], [44.41802, 8.92619, 10, 16]]},
+   phases: [[1892, now, whole]], built: "1886 to 1892",
+   text: "The captain Enrico d'Albertis built his castle on a bastion and filled it with things from his voyages round the world. It is a museum of world cultures.", wiki: "it:Castello_d'Albertis", also: ["Castello_d'Albertis"]}
+- {id: ponte-monumentale, name: Ponte Monumentale, at: [44.40595, 8.93945], turn: 109.5, rank: 1, evidence: standing,
+   shape: {kind: arch, width: 30, depth: 20, height: 21, openings: 1},
+   phases: [[1895, now, whole]], built: "1893 to 1895",
+   text: "Corso Podestà crosses Via XX Settembre on this arch, where the city wall ran. The names of the fallen of the Resistance were put up in it in 1949.", wiki: "it:Ponte_Monumentale_(Genova)"}
+- {id: cotone, name: Cotton warehouses, osm: w725294304, turn: 341.4, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 18.8, wall: brick, storey: 4, roof: {kind: gable, pitch: 18, rise: 4}},
+   phases: [[1901, now, whole]], built: "1893 to 1901",
+   text: "A store 310 metres long on the old pier, where bales of cotton were lifted from ships. It holds a congress centre and a library since 1992.", wiki: "it:Magazzini_del_Cotone"}
+- {id: mercato, name: Mercato Orientale, osm: w694990028, turn: 200.3, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, arcades: 7, roof: flat},
+   phases: [[1899, now, whole]], built: "1893 to 1899, in a cloister of 1684 to 1706",
+   text: "The great food market, in the cloister that the monks of the Consolation never finished.", wiki: "it:Mercato_Orientale"}
+- {id: marassi-prison, name: Marassi prison, osm: w11696107, turn: 232.7, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1898, now, whole]], built: "opened on 13 November 1898",
+   text: "The prison of the city, wall to wall with the football stadium.", wiki: "it:Carcere_di_Marassi"}
+- {id: mackenzie, name: Castello Mackenzie, osm: w54168632, turn: 158.7, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 16, wall: brick, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}, towers: [{at: [6, 2], side: 8, height: 38, flat: true}]},
+   phases: [[1905, now, whole]], built: "1893 to 1905",
+   text: "The dream castle of an insurance man, Evan Mackenzie, and the first work of Gino Coppedè. It mixes every style that he liked.", wiki: "Castello_Mackenzie", also: ["it:Castello_Mackenzie"]}
+- {id: raggio, name: Castello Raggio, at: [44.41538, 8.86017], turn: 200, rank: 2, evidence: inferred,
+   shape: {kind: setback, width: 34, depth: 28, height: 18, tiers: [[9, 9, 34]], face: limestone},
+   phases: [[1881, 1951, whole]], built: "from 1881",
+   text: "A white castle on a rock in the sea at Cornigliano, after Miramare by Trieste. Bombs had damaged it badly, and it was pulled down on 14 April 1951 to make room for steel and the airport.", wiki: "it:Castello_Raggio"}
+- {id: ansaldo, name: Ansaldo works, at: [44.41240, 8.88240], turn: 180, rank: 2, evidence: inferred,
+   shape: {kind: shed, width: 150, depth: 110, height: 13, spans: 7, face: brick},
+   phases: [[1853, 2000, whole]], built: "1853; its last year is an estimate",
+   text: "The workshops at the mouth of the Polcevera, the Fiumara, built the first locomotive of Italy. Later they made ships' engines and guns. A shopping centre and flats stand here now.", wiki: "it:Ansaldo", also: ["it:Sampierdarena"]}
+- {id: shipyard, name: Sestri shipyard, at: [44.42222, 8.84422], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: gantries, count: 3, spacing: 95, height: 60},
+   phases: [[1931, now, whole]], built: "from 1815, its cranes 20th century; their year is an estimate",
+   text: "Ships have been built on this beach since 1815. The Rex slid into the water here on 1 August 1931, the Andrea Doria on 16 June 1951. Cruise ships are built now.", wiki: "it:Cantiere_navale_di_Sestri_Ponente", also: ["SS_Rex", "SS_Andrea_Doria"]}
+- {id: miramare, name: Hotel Miramare, osm: r3621193, turn: 151, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 30, colour: white, storey: 5.5, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1908, now, whole]], built: "1906 to 1908",
+   text: "A grand hotel above the port, opened on 12 December 1908. It was a hospital in the First World War. F. Scott Fitzgerald stayed for one night in 1924.", wiki: "it:Grand_Hotel_Miramare"}
+
+# The 20th century
+- {id: turcke, name: Castello Türcke, osm: w158580354, turn: 172.1, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: flat, towers: [{at: [0, 0], side: 8, height: 27, flat: true}]},
+   phases: [[1903, now, whole]], built: "1903",
+   text: "A castle by Gino Coppedè over the rocks of Boccadasse, for a Swiss engineer.", wiki: "it:Castello_Türcke"}
+- {id: brignole, name: Brignole station, osm: w988663262, turn: 220.6, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, storey: 6, roof: {kind: hipped, pitch: 35, rise: 6, colour: slate}},
+   phases: [[1868, 1905, whole, {kind: block, width: 60, depth: 14, height: 7, style: plaster, roof: hip}], [1905, now, whole]], built: "1868 in wood, this station 1905",
+   text: "The second main station of the city. Its front is decorated with stucco and with stone from Lake Maggiore.", wiki: "it:Stazione_di_Genova_Brignole", also: ["Genova_Brignole_railway_station"]}
+- {id: borsa, name: Palazzo della Borsa, osm: r1877999, turn: 327, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 28, wall: travertine, storey: 7, roof: {kind: hipped, pitch: 30, rise: 6, colour: slate}},
+   phases: [[1912, now, whole]], built: "1906 to 1912",
+   text: "The round-cornered stock exchange of what was then the first money market of Italy, on ground where Sant'Andrea hill had stood.", wiki: "it:Palazzo_della_Borsa_(Genova)", also: ["it:Piazza_De_Ferrari"]}
+- {id: regione, name: Palace of the Region, osm: w24033202, turn: 39.8, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 27, wall: travertine, storey: 6.5, roof: flat},
+   phases: [[1924, now, whole]], built: "1912 to 1924",
+   text: "Cesare Gamba planned it for the shipping line Navigazione Generale Italiana. The region of Liguria governs from here.", wiki: "it:Palazzo_della_Regione_Liguria"}
+- {id: banca-italia, name: Bank of Italy, osm: r3030892, turn: 236.7, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 25, wall: travertine, storey: 6.5, roof: flat},
+   phases: [[1915, now, whole]], built: "decided in 1905; its year is an estimate",
+   text: "The Genoese house of the national bank, near Piazza Dante.", wiki: "it:Palazzo_della_Banca_d'Italia_(Genova)"}
+- {id: doria-museum, name: Museum of natural history, osm: r294914, turn: 200.2, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1912, now, whole]], built: "1905 to 1912",
+   text: "Giacomo Doria founded the museum in 1867 and was too ill to see this house opened on 17 October 1912.", wiki: "it:Museo_di_storia_naturale_Giacomo_Doria"}
+- {id: stadium, name: Stadio Luigi Ferraris, at: [44.41649, 8.95252], turn: 51.2, rank: 1, evidence: standing,
+   shape: {kind: ferraris, width: 211, depth: 124, height: 26, tower: 38},
+   phases: [[1911, 1987, whole, {kind: stadium, length: 170, width: 120, height: 11, field: [105, 68]}], [1989, now, whole]], built: "opened on 22 January 1911, rebuilt from 1987 to 1989 by Vittorio Gregotti",
+   text: "The oldest football ground in use in Italy, home of Genoa and Sampdoria. It got its four towers for the World Cup of 1990.", wiki: "it:Stadio_Luigi_Ferraris", also: ["Stadio_Luigi_Ferraris"]}
+- {id: marittima, name: Stazione Marittima, osm: r5436239, turn: 188.3, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, storey: 7, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1890, 1930, whole, {kind: outline, height: 12, wall: plaster, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}}], [1930, now, whole]], built: "1884 to 1890, this one finished in 1930",
+   text: "Liners left the Ponte dei Mille for New York and Buenos Aires, among them the Rex and the Andrea Doria. Cruise ships tie up here now.", wiki: "it:Stazione_marittima_di_Genova", also: ["SS_Rex"]}
+- {id: colombia, name: Hotel Colombia, osm: r7123664, turn: 179.3, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 31, colour: ochre, storey: 5.5, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}},
+   phases: [[1928, now, whole]], built: "1921 to 1928",
+   text: "A grand hotel for people on their way to the liners, by the main station. It houses the library of the university since 2013.", wiki: "it:Hotel_Colombia_Excelsior"}
+- {id: synagogue, name: Synagogue, at: [44.41248, 8.94170], turn: 162.4, rank: 2, evidence: standing,
+   shape: {kind: rotunda, diameter: 24, height: 17, dome: 26, surface: concrete},
+   phases: [[1935, now, whole]], built: "1935",
+   text: "A massive block of concrete under a great dome. On 3 November 1943 the SS forced the caretaker to call the community here. About 50 Jews were seized and died in Auschwitz.", wiki: "it:Sinagoga_di_Genova"}
+- {id: piacentini, name: Torre Piacentini, at: [44.40483, 8.93587], turn: 207.2, rank: 1, evidence: standing,
+   shape: {kind: setback, width: 30, depth: 26, height: 70, tiers: [[24, 22, 88], [18, 17, 108]], face: brick},
+   phases: [[1940, now, whole]], built: "1935 to 1940",
+   text: "A tower of 31 floors and 108 metres, the tallest habitable building in Italy until 1954. The old quarter of Ponticello was pulled down for it.", wiki: "it:Torre_Piacentini", also: ["Piacentini_Tower"]}
+- {id: vittoria, name: Victory Arch, at: [44.40308, 8.94496], turn: 19.7, rank: 1, evidence: standing,
+   shape: {kind: arch, width: 30, depth: 22, height: 27, openings: 1, four: true},
+   phases: [[1931, now, whole]], built: "1924 to 1931",
+   text: "A memorial to the dead of the First World War, by Marcello Piacentini with the artists Dazzi and Edoardo De Albertis. The square around it lies where the bastions of the New Walls stood.", wiki: "it:Piazza_della_Vittoria_(Genova)"}
+- {id: mille, name: Monument to the Thousand, at: [44.38946, 8.99193], turn: 190, rank: 2, evidence: standing,
+   shape: {kind: statue, height: 9},
+   phases: [[1915, now, whole]], built: "5 May 1915, by Eugenio Baroni",
+   text: "From this rock Garibaldi's men were rowed out to their two steamers in the night of 5 May 1860.", wiki: "it:Scoglio_di_Quarto", also: ["it:Partenza_della_spedizione_dei_Mille_da_Quarto"]}
+- {id: steelworks, name: Cornigliano steelworks, at: [44.41000, 8.86900], turn: 170, rank: 1, evidence: standing,
+   shape: {kind: power, width: 420, depth: 150, height: 30, top: 75, chimneys: [[-150, 20], [-60, 20], [40, 20], [130, 20]]},
+   phases: [[1953, 2005, whole], [2005, now, whole, {kind: shed, width: 420, depth: 150, height: 26, spans: 6}]], built: "a first one 1942, this one from 1953",
+   text: "The works named after Oscar Sinigaglia stand on land won from the sea. The first one never ran, because German troops took it apart. The last blast furnace went out in 2005 after long protests against its smoke. Sheet steel is still coated here.", wiki: "it:Acciaierie_di_Cornigliano", also: ["it:Cornigliano"]}
+- {id: biscione, name: Biscione, osm: w23619920, turn: 186.2, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, roof: flat, storey: 3},
+   phases: [[1968, now, whole]], built: "1956 to 1968",
+   text: "The Big Snake, five blocks of flats that follow the slope of the hill of Quezzi, each over 300 metres long. The longest has 540 metres.", wiki: "it:Biscione_(Genova)"}
+- {id: sopraelevata, name: Sopraelevata, at: [44.41000, 8.92870], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: flyover, width: 16, height: 9, path: [[44.41018, 8.90514], [44.41113, 8.90824], [44.41169, 8.90914], [44.41270, 8.91034], [44.41394, 8.91304], [44.41432, 8.91416], [44.41459, 8.91621], [44.41540, 8.92064], [44.41524, 8.92202], [44.41493, 8.92310], [44.41455, 8.92391], [44.41288, 8.92654], [44.41241, 8.92705], [44.41146, 8.92778], [44.41083, 8.92807], [44.41025, 8.92814], [44.40817, 8.92805], [44.40714, 8.92759], [44.40626, 8.92748], [44.40570, 8.92765], [44.40502, 8.92815], [44.40382, 8.92948], [44.40241, 8.93080], [44.40072, 8.93194], [44.39983, 8.93286], [44.39901, 8.93353], [44.39855, 8.93426], [44.39802, 8.93550], [44.39778, 8.93666], [44.39751, 8.93879], [44.39723, 8.93969], [44.39682, 8.94069], [44.39660, 8.94191]]},
+   phases: [[1965, now, whole]], built: "opened on 25 August 1965",
+   text: "The elevated road of steel along the old port, 4.6 kilometres long on 210 pillars. It runs between the old town and the sea.", wiki: "it:Sopraelevata_Aldo_Moro"}
+- {id: morandi, name: Polcevera viaduct, at: [44.42590, 8.88800], turn: 299.4, rank: 1, evidence: inferred,
+   shape: {kind: morandi, length: 1102, width: 18, deck: 45, height: 90, towers: [-310, -100, 105]},
+   phases: [[1967, 2018, whole], [2018, 2019, ruin, {kind: morandi, length: 1102, width: 18, deck: 45, height: 90, towers: [-310, -100], gap: [-20, 230]}]], built: "1963 to 1967, by Riccardo Morandi",
+   text: "The bridge of concrete stays on three towers of 90 metres. A tower and the road on it fell on 14 August 2018, and 43 people died. What was left was blown up on 28 June 2019.", wiki: "it:Viadotto_Polcevera", also: ["it:Crollo_del_viadotto_Polcevera", "Ponte_Morandi"]}
+- {id: san-giorgio-bridge, name: Genoa San Giorgio bridge, at: [44.42590, 8.88800], turn: 299.4, rank: 1, evidence: standing,
+   shape: {kind: scafo, length: 1067, width: 31, deck: 45, pitch: 50},
+   phases: [[2020, now, whole]], built: "2019 to 2020, by Renzo Piano",
+   text: "A bridge of steel like the hull of a ship, on 18 pillars. It opened in August 2020, when the names of the 43 dead were read out.", wiki: "it:Viadotto_Genova_San_Giorgio", also: ["Genoa-Saint_George_Bridge"]}
+- {id: airport, name: Airport terminal, osm: w18605423, turn: 13.3, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: concrete, roof: flat},
+   phases: [[1986, now, whole]], built: "the airport 1962, its terminal 1986",
+   text: "Its runway of three kilometres lies on land won from the sea. A hill was cut away for the stone. It is named after Columbus.", wiki: "it:Aeroporto_di_Genova-Sestri_Ponente", also: ["Genoa_Cristoforo_Colombo_Airport"]}
+- {id: matitone, name: Matitone, at: [44.41125, 8.90669], turn: 338.7, rank: 1, evidence: standing,
+   shape: {kind: matitone, diameter: 34, height: 109},
+   phases: [[1992, now, whole]], built: "finished in 1992",
+   text: "The Big Pencil, an office tower with eight sides and a pointed roof, 109 metres high. It stands where the hill of San Benigno was.", wiki: "it:Matitone", also: ["Matitone"]}
+- {id: wtc, name: World Trade Center, at: [44.40846, 8.90053], turn: 24.2, rank: 3, evidence: standing,
+   shape: {kind: setback, width: 34, depth: 34, height: 102, face: glass},
+   phases: [[1990, now, whole]], built: "about 1990; its year is an estimate",
+   text: "An office tower of 25 floors and 102 metres among the roads to the port.", wiki: "it:World_Trade_Center_(Genova)"}
+- {id: lambruschini, name: Corte Lambruschini, at: [44.40491, 8.94841], turn: 198.5, rank: 3, evidence: standing,
+   shape: {kind: setback, width: 34, depth: 30, height: 80, face: glass},
+   phases: [[1990, now, whole]], built: "1987 to 1990",
+   text: "Office towers and a theatre by Brignole station, where a yard of poor people's flats and a market had stood.", wiki: "it:Corte_Lambruschini"}
+
+# The old port since 1992, and new works
+- {id: bigo, name: Bigo, at: [44.40859, 8.92709], turn: 267.5, rank: 1, evidence: standing,
+   shape: {kind: bigo, height: 60, reach: 36},
+   phases: [[1992, now, whole]], built: "opened on 15 May 1992, by Renzo Piano",
+   text: "White masts like the derricks of a cargo ship. They hold up a tent and a lift with a round view over the port.", wiki: "it:Bigo_(Genova)", also: ["Genoa_Expo_92"]}
+- {id: aquarium, name: Aquarium, osm: w22978285, turn: 270.4, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 16, wall: concrete, roof: flat},
+   phases: [[1992, now, whole]], built: "1992, longer since 1998",
+   text: "The largest aquarium of Italy, built for the Expo on a pier and open to the public since October 1993. A ship was joined to it in 1998.", wiki: "Aquarium_of_Genoa", also: ["it:Acquario_di_Genova"]}
+- {id: biosphere, name: Biosphere, at: [44.40983, 8.92548], turn: 5.7, rank: 2, evidence: standing,
+   shape: {kind: bolla, diameter: 20},
+   phases: [[2001, now, whole]], built: "2001, by Renzo Piano",
+   text: "A ball of glass 20 metres across with a small rainforest in it, made for the G8 of 2001.", wiki: "it:Biosfera_(Genova)", also: ["Biosphere_(Genoa)"]}
+- {id: galata, name: Galata museum of the sea, osm: w207920143, turn: 120.9, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, wall: glass, roof: flat},
+   phases: [[1885, 2003, whole, {kind: outline, height: 16, wall: plaster, roof: {kind: hipped, pitch: 24, rise: 5, colour: slate}}], [2004, now, whole]], built: "a warehouse of the late 19th century, rebuilt in 2004",
+   text: "The largest building of the old Darsena, named after the Genoese colony by Constantinople. It has a full galley and rooms on emigration.", wiki: "it:Galata_-_Museo_del_mare", also: ["Galata_Museo_del_mare"]}
+- {id: neptune, name: Neptune, at: [44.41096, 8.92702], turn: 249.3, rank: 3, evidence: standing,
+   shape: {kind: ship, width: 16, depth: 62, height: 45, masts: 3, war: true},
+   phases: [[1992, now, whole]], built: "1985; the year of its arrival is an estimate",
+   text: "A Spanish warship that never was, built in Tunisia for Roman Polanski's film Pirates. It lies at the Ponte Calvi.", wiki: "it:Neptune_(vascello)"}
+- {id: palasport, name: Palasport, at: [44.39553, 8.94113], turn: 354.1, rank: 2, evidence: standing,
+   shape: {kind: tent, diameter: 160, height: 27},
+   phases: [[1962, now, whole]], built: "1962, rebuilt for the new waterfront",
+   text: "A round hall 160 metres across under a roof hung from cables, one of the first of that size in Europe. A shopping centre opened in it on 27 March 2026.", wiki: "it:Fiera_di_Genova", also: ["it:Waterfront_di_Levante"]}
+- {id: padiglione-b, name: Blue pavilion, osm: w27124779, turn: 23.8, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: glass, roof: flat},
+   phases: [[2009, now, whole]], built: "2008, by Jean Nouvel",
+   text: "The newest hall of the fair, also called the Blue Pavilion. It took the place of one of the 1960s.", wiki: "it:Padiglione_B", also: ["it:Fiera_di_Genova"]}
+- {id: containers, name: Container cranes of Sampierdarena, at: [44.40459, 8.91000], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: gantries, count: 5, spacing: 70, height: 70},
+   phases: [[1969, now, whole]], built: "the terminal of 1969; the cranes are newer",
+   text: "The port has handled containers since 1969. The basin of Sampierdarena in front of the lighthouse was won from the sea in the 20th century.", wiki: "it:Porto_di_Genova", also: ["Port_of_Genoa"]}
+- {id: pilots, name: Pilots' tower, at: [44.40159, 8.92241], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: setback, width: 10, depth: 10, height: 54, face: glass},
+   phases: [[1996, 2013, whole]], built: "about 1996; its year is an estimate",
+   text: "The ship Jolly Nero hit the tower of the harbour pilots at five past eleven in the night of 7 May 2013. It fell, and nine people died.", wiki: "it:Tragedia_della_torre_dei_piloti_di_Genova"}

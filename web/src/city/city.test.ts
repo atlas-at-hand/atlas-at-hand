@@ -1075,6 +1075,22 @@ describe('shapes', () => {
     expect(highest({ kind: 'conca', rays: [ray(-40), ray(0), ray(40)] })).toBeCloseTo(6, 0);
   });
 
+  it('builds Genoa’s lighthouse, cathedral, gates, bridges and port as high as their recipes say', () => {
+    for (const [shape, top] of [
+      [{ kind: 'lanterna', side: 9, lower: 40, height: 77 }, 77], [{ kind: 'lanterna', side: 8, lower: 24, height: 40, merlons: true }, 40],
+      [{ kind: 'sanlorenzo', width: 38, depth: 95, height: 28, tower: 60, dome: { diameter: 13, top: 50 }, front: true }, 60],
+      [{ kind: 'ligure', width: 16, depth: 34, height: 16, stripes: true, tower: { x: 4, y: -8, side: 6, height: 26, top: 33, sides: 8 } }, 33],
+      [{ kind: 'bigo', height: 60, reach: 40 }, 60], [{ kind: 'bolla', diameter: 20 }, 20], [{ kind: 'matitone', diameter: 40, height: 109 }, 109],
+      [{ kind: 'morandi', length: 1182, width: 18, deck: 45, height: 90, towers: [-200, 0, 200] }, 90],
+      [{ kind: 'scafo', length: 1067, width: 30, deck: 45, pitch: 50 }, 71],
+      [{ kind: 'ferraris', width: 170, depth: 130, height: 28, tower: 44 }, 44], [{ kind: 'gantries', count: 3, spacing: 60, height: 70 }, 70],
+      [{ kind: 'flyover', path: [[0, 0], [80, 0], [160, 30]], width: 16, height: 8 }, 9],
+    ] as const) expect(Math.abs(highest(shape as Parameters<typeof highest>[0]) - top), shape.kind).toBeLessThan(4);
+    const gate = highest({ kind: 'soprana', width: 28, depth: 12, height: 20, tower: 9, way: 5 });
+    expect(gate).toBeGreaterThanOrEqual(20);
+    expect(gate).toBeLessThan(28);
+  });
+
   it('builds the pyramids, the Sphinx and the mosques of Cairo as high as they are', () => {
     const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
       const out = new Solids();

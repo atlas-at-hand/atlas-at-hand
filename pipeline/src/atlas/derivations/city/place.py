@@ -525,6 +525,11 @@ UXMAL = City("uxmal", 20.3450, -89.7530, first=-499, base=50.0)
 # The city lies about 320 m up, the Arbia in the south-east at 160 and the Montagnola in the west above 600.
 SIENA = City("siena", 43.3180, 11.3310, first=-899, base=300.0)
 
+# On the hill of Castelletto above the old port, so that the harbour, the old town and the New Walls lie on the finer ground, and Sestri
+# Ponente with the airport and the port of Pra' in the west, the valley of the Polcevera to Pontedecimo, the forts on the ridges up to 670 m,
+# Staglieno in the valley of the Bisagno, Quarto and Nervi in the east on the rest. Half of the square is the sea.
+GENOA = City("genoa", 44.4180, 8.9230, first=-799)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

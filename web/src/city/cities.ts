@@ -192,6 +192,11 @@ export const CITIES = [
     home: { lat: 43.3182, lon: 11.3305, height: 1_500, tilt: 60, heading: 330 },
   },
   {
+    // From over the breakwater, across the old port with the Lanterna on its left, to the old town, the villas on the slopes and the forts on the ridge.
+    id: 'genoa', lat: 44.418, lon: 8.923, reach: 13_000,
+    home: { lat: 44.4095, lon: 8.9275, height: 3_200, tilt: 62, heading: 15 },
+  },
+  {
     // From over the Great Harbour, across Ortygia to the Small Harbour and the city on the mainland, up to the plateau of Epipolae.
     id: 'syracuse', lat: 37.079, lon: 15.266, reach: 13_000,
     home: { lat: 37.0635, lon: 15.2915, height: 2_300, tilt: 60, heading: 345 },
