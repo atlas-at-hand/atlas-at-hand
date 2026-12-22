@@ -24,7 +24,7 @@ from atlas.derivations.delhi.trees import dry
 # apart than in a real grove and are drawn larger, so that there are fewer to draw.
 MIDDLE = (-2950.0, -100.0)
 PLOT = (60.0, 40.0)
-RINGS = ((3_000, 0.36, 11.0, 1.3), (7_000, 0.17, 12.0, 1.2), (place.HALF * 3, 0.05, 13.0, 1.1))
+RINGS = ((3_000, 0.36, 13.5, 1.45), (7_000, 0.17, 15.0, 1.35), (place.HALF * 3, 0.05, 16.0, 1.2))
 # The share of the plots that are vineyards, for which Hebron has been known since the Bible. The rest are olives.
 VINES = 0.5
 # Today's houses closer than this, in metres, end the grove trees around them.
