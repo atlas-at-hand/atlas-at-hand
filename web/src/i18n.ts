@@ -343,6 +343,7 @@ const en = {
   'cityEnterText.umea': 'See the shore of the Gulf of Bothnia fall back from Umeå as the land rises, and the town of timber grow and burn and become the city of birches, up close.',
   'cityEnterText.cahokia': 'See the mounds and plazas of Cahokia rise and empty, and St. Louis grow across the Mississippi, up close.',
   'cityEnterText.chan_chan': 'See the painted temples of the Moche, the walled palaces of Chan Chan and the Spanish city of Trujillo beside them, up close.',
+  'cityEnterText.uruk': 'See Uruk grow from two villages by the marsh into the first great city, with its first tablets, its wall and its last temples, and fall empty, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',

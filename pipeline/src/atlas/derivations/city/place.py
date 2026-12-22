@@ -480,6 +480,12 @@ NINEVEH = City("nineveh", 36.3550, 43.1500, first=-5999, low=100.0, base=230.0)
 # Climiti hills in the north-west to some 400 m. Its story begins with the villages of the first farmers.
 SYRACUSE = City("syracuse", 37.0790, 15.2660, first=-5499)
 
+# Between the two temple quarters, so that Eanna, the Anu district, the whole city wall and today's village of al-Warka lie on the finer ground
+# in the middle, and the plain on every side, with the small tells, the old beds of the Euphrates and al-Khidhr on today's river in the south, on
+# the rest. The plain lies about 5 to 10 m above the sea and the mounds of Uruk rise to some 25 m. The story begins with the villages of the
+# Ubaid time.
+URUK = City("uruk", 31.3150, 45.6380, first=-4999)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

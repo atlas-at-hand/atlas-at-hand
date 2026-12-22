@@ -91,7 +91,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "mansard", "casa", "basamento", "torre", "conduit", "corbel",
          "malwiya", "samarran", "amma", "sulaybiyya", "viewmound",
          "gu", "zedi",
-         "assyrian", "hadba", "mawsili"}
+         "assyrian", "hadba", "mawsili",
+         "tripartite", "conecourt", "anu", "karaindash", "gareus"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -119,7 +120,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "mansard", "casa", "basamento",
          "samarran",
          "gu", "zedi",
-         "assyrian", "hadba", "mawsili"}
+         "assyrian", "hadba", "mawsili",
+         "tripartite", "conecourt", "anu", "karaindash", "gareus"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -155,7 +157,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "mansard": 4, "casa": 3, "basamento": 3, "conduit": 1, "corbel": 1,
           "malwiya": 4, "samarran": 4, "amma": 3, "sulaybiyya": 8,
           "gu": 3, "zedi": 3,
-          "assyrian": 3, "hadba": 2, "mawsili": 2}
+          "assyrian": 3, "hadba": 2, "mawsili": 2,
+          "tripartite": 4, "conecourt": 3, "anu": 6, "karaindash": 3, "gareus": 4}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # How far the foot of the stair of a platform of Teotihuacan stands out before it (web/src/city/teotihuacan.ts).
@@ -409,6 +412,8 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return place.rectangle(x, y, shape["count"] * shape["spacing"], 8, turn)
     if kind == "monoliths":
         return place.rectangle(x, y, shape["count"] * shape["spacing"], 1, turn)
+    if kind == "tripartite" and shape.get("podium"):
+        return place.rectangle(x, y, shape["width"] + 5, shape["depth"] + 5, turn)
     if kind in ("babylonian", "ziggurat") and shape.get("stair"):
         # The stair stands out of the front of a temple tower.
         a, reach = np.radians(turn), shape["stair"][1]
@@ -575,7 +580,7 @@ def top(shape: dict) -> float:
         highs += [p["top"] for p in shape.get("spires", [])] + [d["top"] for d in shape.get("domes", [])]
     if shape["kind"] == "domed":
         highs += [shape["dome"]["top"], (shape.get("corners") or {}).get("top", 0), (shape.get("tower") or {}).get("top", 0)]
-    if "top" in shape and shape["kind"] not in ("drum", "talud", "mansard", "viewmound"):
+    if "top" in shape and shape["kind"] not in ("drum", "talud", "mansard", "viewmound", "anu"):
         highs.append(shape["top"])
     elif isinstance(dome, dict):
         highs.append(dome["top"])
@@ -604,6 +609,10 @@ def top(shape: dict) -> float:
         highs.append(shape["height"] + shape.get("shrine", shape["height"] * 0.25) * (1.3 if shape.get("round") else 1))
     if shape["kind"] == "talud":
         highs.append(shape["height"] + shape.get("shrine", 0))
+    if shape["kind"] == "tripartite":
+        highs.append(shape.get("podium", 0) + shape["height"])
+    if shape["kind"] == "anu" and shape.get("temple"):
+        highs.append(shape["height"] + shape["temple"][2] + 0.5)
     if shape["kind"] == "balloons":
         highs.append(max(z + 1.25 * wide for _, _, z, wide in shape["at"]))
     if shape["kind"] == "peten":

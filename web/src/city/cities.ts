@@ -505,6 +505,11 @@ export const CITIES = [
     id: 'nineveh', lat: 36.355, lon: 43.15, reach: 13_000,
     home: { lat: 36.3575, lon: 43.1525, height: 2_300, tilt: 60, heading: 45 },
   },
+  {
+    // From over the southern quarters, with Eanna and its ziggurat in the middle, the White Temple on its left and the wall all around.
+    id: 'uruk', lat: 31.315, lon: 45.638, reach: 13_000,
+    home: { lat: 31.3236, lon: 45.6385, height: 2_300, tilt: 60, heading: -30 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

@@ -1178,3 +1178,17 @@ many of today's houses from Istat's census of 2011 (CC BY 4.0), and the years an
 heights of houses built after 1975 from GHS-BUILT-S and GHS-BUILT-H R2023A
 (European Commission, Joint Research Centre, CC BY 4.0), all changed. The texts,
 landmarks and outlines in `content/syracuse/` are the atlas's own.
+
+The houses, streets, waters, fields and trees of Uruk (`uruk/` in a release) are
+derived from OpenStreetMap and from the buildings of the Overture Maps
+Foundation, which joins data of OpenStreetMap and Microsoft. Overture offers
+them under the Open Database License, and so are these. The early buildings of
+Eanna and of the district of Anu follow the plans "Eanna5", "Eanna4b",
+"Eanna4a", "Eanna3", "Eanna neosumerian" and "Anu district" by Lamassu Design
+Gurdjieff, and the temples and courts of the last thousand years the plan "Uruk
+seleucide.svg" by Zunkir, all on Wikimedia Commons (CC BY-SA 3.0), changed. The
+years of many of today's houses come from GHS-BUILT-S and GHS-BUILT-H R2023A
+(European Commission, Joint Research Centre, CC BY 4.0), changed, and the
+heights of the ground from the same Copernicus WorldDEM-30 as at Constantinople,
+with the same terms, changed. The texts, landmarks, canals and outlines in
+`content/uruk/` are the atlas's own, under CC BY-SA 4.0.

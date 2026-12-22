@@ -734,6 +734,26 @@ describe('shapes', () => {
     expect(high({ kind: 'shelter', width: 26, depth: 38, height: 9 }, 'ruin')).toBeLessThan(10.5);
   });
 
+  it('builds the halls, courts and terrace of Uruk, and leaves the mound of the White Temple with its walls', () => {
+    const hall: Shape = { kind: 'tripartite', width: 30, depth: 78, height: 13, podium: 2, skin: 'stone' };
+    expect(highest(hall)).toBeCloseTo(15, 1);
+    expect(highest(hall, 'floor')).toBeLessThan(5);
+    expect(highest(hall, 'grass')).toBeLessThan(2);
+    // A sunken court has benches on a bank, and no walls.
+    expect(highest({ kind: 'conecourt', width: 53, depth: 54, height: 2, benches: 1.2 })).toBeCloseTo(1.2, 1);
+    expect(highest({ kind: 'conecourt', width: 18, depth: 12, height: 6, pillars: [2, 3, 1.8], roofed: true, square: true })).toBeCloseTo(6.7, 1);
+    const terrace: Shape = { kind: 'anu', width: 66, depth: 60, height: 13, top: [46, 42], temple: [22.3, 17.5, 7] };
+    expect(highest(terrace)).toBeCloseTo(20.5, 1);
+    expect(highest(terrace, 'ruin')).toBeCloseTo(12, 0);
+    // The walls of the temple still stand up to 3 metres.
+    expect(highest(terrace, 'floor')).toBeGreaterThan(13);
+    expect(highest(terrace, 'floor')).toBeLessThan(15);
+    expect(highest({ kind: 'karaindash', width: 14, depth: 18, height: 8 })).toBeCloseTo(9, 1);
+    expect(highest({ kind: 'gareus', width: 10.7, depth: 13.7, height: 11 })).toBeCloseTo(11, 1);
+    // Its ruin still stands more than 8 metres high.
+    expect(highest({ kind: 'gareus', width: 10.7, depth: 13.7, height: 11 }, 'floor')).toBeCloseTo(8.4, 0);
+  });
+
   it('builds the temples, tombs and streets of Palmyra, and leaves rubble where they were blown up', () => {
     const bel: Shape = { kind: 'palmyrene', form: 'bel', width: 55, depth: 30, height: 18 };
     expect(highest(bel)).toBeGreaterThan(18);
