@@ -1463,6 +1463,17 @@ The first capital of a united Egypt with the cemeteries of its people on the edg
 - **Speed:** 26 milliseconds a frame over the temple of Ptah in 1250 BCE and 29 over Saqqara today, on a computer with other work, against 30 for Babylon in the same run.
 - **Size:** 11 MB in 164 tiles with 353,498 houses and 36,351 trees. The derivation takes 76 seconds on an idle computer and took 217 on a busy one.
 
+## The city of Shiraz (2026-12-22)
+
+A city that is spared, chosen and broken in turn, from the workers of Tirazzish on Persepolis' clay tablets to today in 32 stages: Bahram II's flower for his queen, Qasr-e Abu Nasr, the new city of 693, the Friday mosque of the Saffarids, Adud al-Dawla's palace, the first wall, the atabegs who paid the Mongols, Saadi and Hafez, Timur, the Khan's school, the sieges of 1724 and 1744, Karim Khan's capital, the walls torn down, the earthquake of 1853, the Báb and what was done to his house and followers, the houses among orange trees, the pogrom of 1910, the straight streets of the 1930s, the arts festival, the revolution, the flood of 2019 and the attack at Shah Cheragh in 2022. Persepolis is a city of its own in the atlas and only told of.
+
+- **What is known:** 140 landmarks, those that stand on their outlines in OpenStreetMap, which also has nearly every house of the old city. Six new shapes draw the shrines with domes like pears, the pavilion of Hafez, the house for the Quran in the Friday mosque, the mansions with a porch under a tiled crest, the Quran Gate and the tomb of Saadi. The wall follows the streets that ring the old city, through the crossings named after its six gates. Its round was compared with Pascal Coste's plan of 1840.
+- **What is estimated:** every house before 1950 and how full the town was, the first city and its wall, the places of Adud al-Dawla's palace, library, hospital and soldiers' town, the first forms of the great mosques and shrines, how long ruins stood after an earthquake, and the years of most small mosques, baths and houses of the 19th century, whose articles give only the dynasty. Outside the old city most of today's houses are laid out by rule, as many by each year as the censuses allow.
+- **Population:** some figures of the sources are left out, because they do not fit the size of the walled town, such as 200,000 people in 1410. The 200,000 of the 16th century are shown with that doubt.
+- **Known flaws:** the Khoshk, whose name means dry, always holds water. The villages of the plain keep today's names, and how old each is, is not known.
+- **Speed:** on an M1 MacBook with 8 GB while the map turns over the old city, in a large sharp window: 24 frames a second in 1780 (39 ms and 7.9 million triangles), 23 in 1300 (42 ms, 7.4 million) and 22 today (42 ms, 8.3 million), most of them houses and trees. Other cities were being built at the time, which slowed it, so measure again on a quiet computer. It has not been measured on a real phone.
+- **Size:** 14 MB on disk for all dates. Deriving takes about two and a half minutes on a quiet computer.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

@@ -1129,6 +1129,23 @@ export type Shape =
   | { kind: 'lying'; length: number; stone?: 'limestone' | 'granite' }
   | { kind: 'qasr'; width: number; depth: number; base: number; height: number }
   | { kind: 'sedcourt'; width: number; depth: number; height: number; count: number }
+  /**
+   * Shapes of Shiraz (shiraz.ts): a shrine under a dome like a pear, whose `diameter` is that of its belly, behind a porch of columns. The
+   * open pavilion over the tomb of Hafez, with columns `column` metres high. The house for the Quran with four round towers `tower` across.
+   * A mansion whose porch is `open` wide and `ahead` deep on its columns, under a tiled crest. A gate with a room over its arch. The tomb
+   * of Saadi, a cube under a dome `span` across beside a gallery `porch` high.
+   */
+  | {
+      kind: 'gonbad'; width: number; depth: number; height: number; porch?: [depth: number, columns: number];
+      dome: { diameter: number; top: number; at?: [number, number]; glaze?: 'floral' | 'turquoise' | 'brick' };
+      /** Their height is counted from the roof. */
+      minarets?: { at: [number, number]; height: number }[];
+    }
+  | { kind: 'hafezieh'; diameter: number; column: number; height: number; columns?: number }
+  | { kind: 'khoda'; width: number; depth: number; height: number; tower: number }
+  | { kind: 'emarat'; width: number; depth: number; height: number; porch: [open: number, ahead: number, columns: number]; crest?: number; colour?: 'brick' | 'plaster' }
+  | { kind: 'taq'; width: number; depth: number; height: number; arch: [width: number, height: number]; room?: number }
+  | { kind: 'saadieh'; width: number; depth: number; height: number; span: number; porch: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';

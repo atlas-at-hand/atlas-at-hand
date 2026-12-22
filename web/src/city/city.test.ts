@@ -1425,6 +1425,31 @@ describe('shapes', () => {
     expect(top(observatory, 'ruin')).toBeCloseTo(8.5, 0);
   });
 
+  it('builds the shrines, mansions, gate and poets’ tombs of Shiraz as high as their recipes say', () => {
+    const high = (shape: Shape, look: 'whole' | 'ruin' = 'whole') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 1500], turn: 30, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      return Math.max(...Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true))) - 1500;
+    };
+    const cases: [Shape, number, number][] = [
+      // The spike on a dome stands a little above its top.
+      [{ kind: 'gonbad', width: 50, depth: 68, height: 12, porch: [7, 10], dome: { diameter: 17, top: 37, at: [0, -8] }, minarets: [{ at: [-22, 24], height: 11 }] }, 37, 40],
+      [{ kind: 'hafezieh', diameter: 13, column: 10, height: 15.5 }, 15.5, 17.5],
+      [{ kind: 'hafezieh', diameter: 8, column: 4.5, height: 9.5, columns: 4 }, 9.5, 11.5],
+      [{ kind: 'khoda', width: 12, depth: 14, height: 6.5, tower: 3.4 }, 6.4, 7.5],
+      [{ kind: 'emarat', width: 36, depth: 14, height: 14, porch: [12, 6, 2], crest: 6 }, 19.5, 21],
+      [{ kind: 'emarat', width: 26, depth: 11, height: 9, porch: [9, 4, 2] }, 9, 10],
+      [{ kind: 'taq', width: 22.5, depth: 7, height: 17, arch: [9.5, 11.5], room: 5 }, 17, 19],
+      [{ kind: 'saadieh', width: 30, depth: 17, height: 17, span: 8, porch: 5 }, 16.5, 19],
+    ];
+    for (const [shape, least, most] of cases) {
+      expect(high(shape), shape.kind).toBeGreaterThanOrEqual(least);
+      expect(high(shape), shape.kind).toBeLessThanOrEqual(most);
+      expect(high(shape, 'ruin'), shape.kind).toBeLessThanOrEqual(high(shape));
+    }
+  });
+
   it('builds the stone pagodas and Cheomseongdae of Gyeongju as high as their recipes say', () => {
     const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
       const out = new Solids();

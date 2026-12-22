@@ -27,7 +27,7 @@ GARDEN = {"round": 0.75, "cypress": 0.25}
 # trees to draw.
 MIDDLE = (-300.0, -1300.0)
 PLOT = (90.0, 65.0)
-RINGS = ((4_500, 0.42, 18.0, 1.65), (7_500, 0.18, 19.0, 1.45), (place.HALF * 1.5, 0.06, 20.0, 1.2))
+RINGS = ((4_500, 0.42, 18.0, 1.65), (7_500, 0.18, 19.0, 1.45), (np.inf, 0.06, 20.0, 1.2))
 # Metres between the poplars of a row, and between the trees along a canal.
 POPLARS, CANAL = 12.0, 16.0
 # Houses closer than this, in metres, end the orchard trees around them.

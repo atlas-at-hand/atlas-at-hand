@@ -536,6 +536,11 @@ ANTIOCH = City("antioch", 36.2000, 36.1580, first=-306, low=0.0, base=90.0, step
 # Saqqara and Abusir. Giza lies just north of it, on Cairo's ground. The fields lie some 20 m up, the desert plateau 40 to 60 m.
 MEMPHIS = City("memphis", 29.8350, 31.2250, first=-3099, base=20.0, fine=(680.0, 3890.0))
 
+# Between the Arg of Karim Khan and the tomb of Hafez, so that the old town, the Zand quarter, the Quran Gate, Eram and the tomb of Hafez lie on
+# the finer ground in the middle, and the tomb of Saadi 4 km to the east, Qasr-e Abu Nasr 8 km to the east, the airport and the towers and suburbs
+# of today on the rest. The Maharlu lake lies just beyond it. The plain lies about 1,500 m up and the hills around it rise beyond 2,000 m.
+SHIRAZ = City("shiraz", 29.6150, 52.5430, first=-509, low=1400.0, base=1510.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

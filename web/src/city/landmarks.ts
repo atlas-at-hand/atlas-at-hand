@@ -80,6 +80,7 @@ import { basamento, casa, conduit, corbel, mansard, torre } from './palenque';
 import { harappan, khuhi, thul } from './mohenjo';
 import { horns, kouloura, lobed, minoan, theatral } from './knossos';
 import { octagon, portico, sheds, shrine } from './portico';
+import { emarat, gonbad, hafezieh, khoda, saadieh, taq } from './shiraz';
 import { breaks, ragged, Remains } from './ruins';
 import { cavea, stade } from './seats';
 import { liberty, setback } from './newyork';
@@ -473,6 +474,12 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'lying': return lying(out, shape, look);
     case 'qasr': return qasr(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'sedcourt': return sedcourt(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'gonbad': return gonbad(out, shape);
+    case 'hafezieh': return hafezieh(out, shape);
+    case 'khoda': return khoda(out, shape);
+    case 'emarat': return emarat(out, shape);
+    case 'taq': return taq(out, shape);
+    case 'saadieh': return saadieh(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

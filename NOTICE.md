@@ -647,6 +647,16 @@ many of today's houses from GHS-BUILT-S and GHS-BUILT-H R2023A (European
 Commission, Joint Research Centre, CC BY 4.0), all changed. The texts, landmarks
 and outlines in `content/persepolis/` are the atlas's own.
 
+The houses, streets, waters, fields and trees of Shiraz (`shiraz/` in a release)
+are derived from OpenStreetMap, under the Open Database License, and so are
+these. Where OpenStreetMap has few houses, the atlas lays them out by rule
+between its streets, with their number, heights and years from GHS-BUILT-S and
+GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed. The heights of the ground come from the same Copernicus WorldDEM-30 as
+at Constantinople, with the same terms. The round of the city's walls was
+compared with the plan of Pascal Coste (1840), in the public domain. The texts,
+landmarks and outlines in `content/shiraz/` are the atlas's own.
+
 The houses, streets, waters, fields and trees of Huế (`hue/` in a release) are
 derived from OpenStreetMap and from the buildings of the Overture Maps
 Foundation, which joins data of OpenStreetMap, Google Open Buildings and
