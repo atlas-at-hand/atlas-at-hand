@@ -677,6 +677,11 @@ export type Shape =
   | { kind: 'kaba'; side: number; height: number; stair?: number }
   /** The tents of 1971 in `rows` around a fountain, and the `great` ones for the welcome and the feast, `ahead` of it. As a ruin their frames. */
   | { kind: 'tentcity'; radius: number; rows: number; tents: number; great?: { honour: number; hall: [width: number, depth: number]; ahead: number } }
+  /** Troy (troy.ts). A long hall with an open `porch` as deep as given, a paved ramp that rises to its back, an excavator's trench between its heaps, and the wooden horse. */
+  | { kind: 'megaron'; width: number; depth: number; height: number; porch: number }
+  | { kind: 'ramp'; width: number; depth: number; height: number }
+  | { kind: 'trench'; width: number; depth: number; height: number }
+  | { kind: 'horse'; width: number; depth: number; height: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte';

@@ -373,6 +373,12 @@ MANDALAY = City("mandalay", 21.9550, 96.0550, first=1167, base=70.0)
 # 53 degrees is needed.
 PERSEPOLIS = City("persepolis", 29.9400, 52.8645, first=-4999, low=1400.0, base=1610.0)
 
+# On the mound of Hisarlık, so that the citadel of every age and the lower city lie on the finer ground in the middle, and Beşik Bay, the
+# tumuli, Kumtepe, Sigeion and Rhoiteion, Kumkale at the mouth of the Dardanelles and, across the strait, the tip of Gallipoli with Cape
+# Helles on the rest. The Scamander's plain lies 2 to 15 m above the sea and the mound rises to about 35 m. The story begins with the
+# village of Kumtepe.
+TROY = City("troy", 39.9575, 26.2389, first=-4799)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

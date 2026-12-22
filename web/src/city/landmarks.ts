@@ -11,6 +11,7 @@ import { babylonian } from './babylon';
 import { apadana, crag, cruciform, kaba, relief, takht, tentcity } from './persepolis';
 import { bowstring, urns } from './hue';
 import { chinthe, kaunghmu, meru, pahto, pyatthat, stelae, teak, turrets } from './mandalay';
+import { horse, megaron, ramp, trench } from './troy';
 import { battistero, comune, fiore, giotto, ottagono, PIETRAFORTE, shopbridge, toscana } from './florence';
 import { khmer } from './angkor';
 import { niche, tianshu } from './luoyang';
@@ -316,6 +317,10 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'relief': return relief(out, shape);
     case 'kaba': return kaba(out, shape, look);
     case 'tentcity': return tentcity(out, shape, look);
+    case 'megaron': return megaron(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'ramp': return ramp(out, shape);
+    case 'trench': return trench(out, shape);
+    case 'horse': return horse(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

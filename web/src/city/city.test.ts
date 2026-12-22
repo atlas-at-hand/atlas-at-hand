@@ -414,6 +414,21 @@ describe('shapes', () => {
     expect(span(tents).high).toBeCloseTo(7.6, 1);
   });
 
+  it('leaves the porch of a megaron open, and lifts a ramp to its back', () => {
+    const hall: Shape = { kind: 'megaron', width: 14, depth: 30, height: 8, porch: 9 };
+    expect(highest(hall)).toBeCloseTo(8, 1);
+    const left = (look: 'floor' | 'ruin') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 30], turn: 90, shape: hall, phases: [{ from: 0, to: 1, look }] });
+      return out.heights(0)[1] - 30;
+    };
+    expect(left('floor')).toBeLessThan(1);
+    expect(left('ruin')).toBeLessThan(6);
+    expect(highest({ kind: 'ramp', width: 5.5, depth: 21, height: 3.5 })).toBeCloseTo(4.1, 1);
+    expect(highest({ kind: 'trench', width: 26, depth: 78, height: 4 })).toBeCloseTo(4, 1);
+    expect(highest({ kind: 'horse', width: 4.5, depth: 11, height: 12.5 })).toBeCloseTo(12.5, 1);
+  });
+
   it('stands the towers of a turned castle east and north of its place, where the pipeline put them, with square ones along the walls', () => {
     const fort: Shape = { kind: 'fort', wall: 8, towers: [[100, 0, 10, 20], [100, 40, 10, 20], [140, 40, 10, 20]] };
     const corners = (shape: Shape, turn: number) => {
