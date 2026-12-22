@@ -1,7 +1,7 @@
 // Walls that time broke, for ruins of every kind, and what is left of a building whose shape knows no ruin of its own.
 
 import { MATERIAL, type Surface, SURFACES as S } from './materials';
-import type { Phase, Shape } from './model';
+import type { Look, Phase, Shape } from './model';
 import { dice, type Frame, type Point, Solids } from './solids';
 
 type Flat = readonly [number, number];
@@ -38,18 +38,24 @@ export function ragged(out: Solids, points: readonly Flat[], low: number, high: 
 }
 
 /**
- * Kinds that a ruin leaves as they were: a mound, what is cut into the rock, the Inca's fountains and gates, a core of rubble,
- * ramparts of earth, and the vaulted tanks of Carthage, in which families still live.
+ * Kinds whose shape draws the whole building for these looks, so that `Remains` draws what is left. A new kind needs a look of
+ * its own or a place here; ruins.test.ts names those that rightly stay whole.
  */
-const STANDS: ReadonlySet<Shape['kind']> = new Set(['rock', 'hypogeum', 'wasi', 'minar', 'bastions', 'sheds']);
-/** Kinds that are themselves what was left where a recipe gives them for the ruin alone, such as the one arch of a gate. */
-const REMAINS: ReadonlySet<Shape['kind']> = new Set(['arch', 'column', 'monoliths', 'stepped', 'palmyrene']);
+const BREAKS: Partial<Record<Look, ReadonlySet<Shape['kind']>>> = {
+  ruin: new Set([
+    'arch', 'bab', 'baroque', 'basilica', 'block', 'cathedral', 'church', 'column', 'comune', 'crystal', 'fort', 'gate', 'hindu', 'keep', 'kremlin',
+    'monument', 'octagon', 'onion', 'roundhall', 'shed', 'spire', 'stadspoort', 'steeple', 'stele', 'tower',
+  ]),
+  floor: new Set(['amphitheatre', 'baths', 'block', 'church', 'monument', 'stoa', 'temple']),
+};
 /** Two Buddhas whose halls burned. They lie in the open, and no wall of theirs could break. */
 const BUDDHAS: ReadonlySet<string> = new Set(['wat-lokaya-buddha', 'wat-yai-chai-mongkhon-buddha']);
 
-/** Whether a landmark called a ruin rightly looks as it did when it was whole. */
-export function stands({ id, shape }: { id?: string; shape: Shape }, phase: Pick<Phase, 'shape'>): boolean {
-  return STANDS.has((phase.shape ?? shape).kind) || (phase.shape !== undefined && REMAINS.has(phase.shape.kind)) || (id !== undefined && BUDDHAS.has(id));
+/** Whether a phase is drawn as what is left of its shape. */
+export function breaks({ id, shape: usual }: { id?: string; shape: Shape }, { look, shape: own }: Pick<Phase, 'look' | 'shape'>): boolean {
+  // Given for the ruin alone, an arch, a column or a low block is itself what was left.
+  if (own && (own.kind === 'arch' || own.kind === 'column' || (own.kind === 'block' && own.height <= 8))) return false;
+  return (BREAKS[look]?.has((own ?? usual).kind) ?? false) && !(id !== undefined && BUDDHAS.has(id));
 }
 
 /** What lies this low, in metres, is still there: floors, steps and the feet of walls. */

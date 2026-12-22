@@ -53,9 +53,9 @@ describe('ruins', () => {
     }
     // These two tombs were pulled down to the ground in 2012.
     expect(empty).toEqual(['timbuktu attouaty', 'timbuktu el-micky']);
-    // Mounds, tombs cut into the rock, fountains and gates of the Inca, a core of rubble, the vaulted tanks of Carthage, and what a recipe gives as the ruin itself.
+    // Mounds, tombs cut into the rock, fountains and gates of the Inca, a core of rubble, ramparts, the vaulted tanks of Carthage, and what a recipe gives as the ruin itself.
     expect([...whole].sort()).toEqual([
-      'ayutthaya wat-lokaya-buddha', 'ayutthaya wat-yai-chai-mongkhon-buddha', 'damascus east-propylaeum', 'damascus west-propylaeum', 'delhi ridge-pillar',
+      'ayutthaya wat-lokaya-buddha', 'ayutthaya wat-yai-chai-mongkhon-buddha', 'damascus barzah', 'damascus east-propylaeum', 'damascus jobar-synagogue', 'damascus west-propylaeum', 'delhi ridge-pillar',
       'hypogeum', 'jerusalem ecce-homo', 'jerusalem hurva', 'minar', 'monoliths', 'palmyrene', 'rock', 'sheds', 'stepped', 'wasi',
     ]);
   }, 60_000);
