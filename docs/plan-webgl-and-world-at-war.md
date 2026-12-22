@@ -1364,6 +1364,15 @@ Knossos and Heraklion on the north coast of Crete, from the first farmers on the
 - **Speed** on an M1 MacBook with 8 GB while the map turns over the palace, in a large sharp window and while other cities were being built: 24 frames a second today (40 ms and 1.9 million triangles), 31 in 1500 BCE (31 ms, 1.5 million) and 30 in 1650 (32 ms, 1.8 million). Over the old city it is 37 today (26 ms, 1.3 million) and 33 in 1650 (29 ms, 1.5 million). It has not been measured on a real phone.
 - **Size:** about 6 MB on disk for all dates. Deriving takes about two minutes.
 
+## The city of Hebron (2026-12-22)
+
+Hebron, al-Khalil in Arabic, from the caves on Tell er-Rumeideh about 3300 BCE to today in 32 stages: the walled towns of the Early and Middle Bronze Age, the graves of the Late Bronze Age, Judah and its stamped jars, the Babylonians, Edomites and Maccabees, Herod's enclosure over the cave and its twin at Mamre, the revolts against Rome and the captives sold at the fair, the Byzantine church, the first Muslims and the table of Abraham, the crusaders and the bones of 1119, Saladin's pulpit, the Mamluk quarters and the seventh step, the synagogue of 1540, glass and leather, Ibrahim Pasha's sack of 1834, the hospital of Beit Hadassah, the massacre of 1929 in which 67 Jews were killed, Jordan, the war of 1967, Kiryat Arba, the killings of 1980 and the massacre of 1994 in which 29 Muslims were killed, the Hebron Protocol of 1997 with H1 and H2, and UNESCO's list of 2017.
+
+- **Even-handed:** scripture and tradition are told as such, places have the names that both sides use, every count of dead says who killed whom, and the status of the settlements is told as the international community and as Israel see it. Keep it so.
+- **What is known:** 115 landmarks. Herod's walls are drawn from their published size and stand on OpenStreetMap's parts of the mosque, and the quarters, pools and cemeteries follow the map of the Survey of Palestine of the 1940s, Schick's plan of 1898 and the United Nations' map of 2011, all in the public domain. One new shape, `haram`, draws a walled place of Herod's masons with the church or the mosque that later ages put into it, for Hebron and for Mamre. Today's houses are Overture's, since OpenStreetMap has about one in eight.
+- **What is estimated:** the lines of the walls on the hill between the few spots that were dug, every house before today's, the castle that was pulled down in the 1960s, the table of Abraham, the villages, all country roads (on the lines of today's), the vineyards, and the years of most small mosques. `content/hebron/README.md` lists what is a guess.
+- **Shared code:** only the shape `haram` at the end of the lists. Other cities are untouched.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

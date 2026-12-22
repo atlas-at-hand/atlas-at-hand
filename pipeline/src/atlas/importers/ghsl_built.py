@@ -29,7 +29,7 @@ TILES = ("R5_C21",  # Istanbul, Athens, Knossos, Ephesus and Corinth
          "R8_C28",  # Bangkok and Ayutthaya
          "R4_C21",  # Kyiv
          "R8_C29",  # Angkor
-         "R6_C22",  # Jerusalem
+         "R6_C22",  # Jerusalem and Hebron
          "R5_C19",  # Tunis
          "R5_C20",  # Naples
          "R3_C18",  # Edinburgh and Dublin

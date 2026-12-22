@@ -496,6 +496,11 @@ MYCENAE = City("mycenae", 37.6500, 22.7600, first=-5999, fine=(300.0, 7200.0))
 # lies east of 25.0 E, where the stored tile of heights begins. The story begins with the farmers of about 7000 BCE.
 KNOSSOS = City("knossos", 35.3100, 25.1550, first=-6999)
 
+# Three kilometres east of the old town, because the stored tile of heights begins at 35.0 E. The finer ground lies in the west, under
+# the old town, Tell er-Rumeideh and Mamre. Halhul in the north, Kiryat Arba, Bani Na'im on the edge of the desert in the east and Yatta
+# in the south lie on the rest. The hills rise to 1,020 m and fall to some 500 m in the east. Its story begins in the Early Bronze Age.
+HEBRON = City("hebron", 31.5250, 35.1400, first=-3299, low=200.0, base=920.0, fine=(-2700.0, 700.0))
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

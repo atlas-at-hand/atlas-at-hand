@@ -1219,3 +1219,16 @@ come from GHS-BUILT-S R2023A (European Commission, Joint Research Centre, CC BY
 4.0), changed, and the heights of the ground from the same Copernicus
 WorldDEM-30 as at Constantinople, with the same terms. The texts, landmarks,
 shores and outlines in `content/knossos/` are the atlas's own.
+
+The houses, streets and trees of Hebron (`hebron/` in a release) are derived from
+OpenStreetMap and from the buildings of the Overture Maps Foundation (release
+2026-12-16.0), which joins those of OpenStreetMap and Microsoft. Overture offers
+them under the Open Database License, and so are these. The quarters, pools and
+cemeteries of the old town follow the map of Hebron of the Survey of Palestine of
+the 1940s and Conrad Schick's plan of 1898, both in the public domain, and the
+United Nations' map of the centre of 2011 (OCHA, public domain), all on Wikimedia
+Commons. The years of many of today's houses and their heights come from
+GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC
+BY 4.0), changed, and the heights of the ground from the same Copernicus
+WorldDEM-30 as at Constantinople, with the same terms. The texts, landmarks and
+outlines in `content/hebron/` are the atlas's own, under CC BY-SA 4.0.

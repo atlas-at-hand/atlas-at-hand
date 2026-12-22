@@ -520,6 +520,11 @@ export const CITIES = [
     id: 'knossos', lat: 35.3100, lon: 25.1550, reach: 13_000,
     home: { lat: 35.2965, lon: 25.1634, height: 700, tilt: 58, heading: 10 },
   },
+  {
+    // East of the old town, since the stored heights begin at 35 E. It opens over the enclosure of the tombs, with the old town and Tell er-Rumeideh behind.
+    id: 'hebron', lat: 31.525, lon: 35.14, reach: 13_000,
+    home: { lat: 31.5244, lon: 35.1098, height: 750, tilt: 58, heading: 300 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */
