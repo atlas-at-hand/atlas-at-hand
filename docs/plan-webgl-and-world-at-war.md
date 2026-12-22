@@ -1333,12 +1333,12 @@ Syracuse in Sicily, from the farmers of Stentinello around 5500 BCE to today in 
 The Maya city of the Puuc hills, a land without rivers, from the first villages to the museum of 2026 in 32 stages: Xcoch and its cave, the oldest temple, the cisterns and ponds for the rain, the five steps of the Pyramid of the Magician, Lord Chac, the ball court, the Nunnery and the Governor's Palace, the droughts and the end about 950, the huts in the courts, the Xiu and the league that scholars doubt, the cattle ranch, Stephens and Catherwood, the Caste War, Empress Carlota, Blom's copy for Chicago, the Queen and the rain, and the finds south of the House of the Doves.
 
 - **What is known:** 122 landmarks at Uxmal, Nohpat, Xcoch, Kabah and Santa Elena. Those in the middle of Uxmal and Kabah have the places and turns of OpenStreetMap and published sizes. Four new shapes draw the oval pyramid, the long houses with mosaic friezes, the gates and the cisterns.
-- **What is debated:** what the Governor's Palace looks at, whether Uxmal and Chichen Itza were allies, how much the droughts had to do with the end, and when the Xiu came. The texts tell the views side by side.
+- **What is debated:** what the Governor's Palace looks at, whether Uxmal and Chichen Itza were allies, how much the droughts had to do with the end, and when the Xiu came. Some think that Chichen Itza took Uxmal in the end. The texts tell the views side by side.
 - **What is estimated:** every house of the people before 1975, how many people there were, the places of Nohpat, Xcoch and Cehtzuc (read from mounds in the terrain), the ponds, the cisterns, the wall, the line of the white way between its ends, the paths, and most single years.
 - **The ground:** `derivations/uxmal/relief.py` takes the forest off, keeps the hills and takes the pyramids off where the great ruins are.
 - **Known flaws:** the ground does not change with time, so the terraces are there before the city. Santa Elena and Kabah lie near the edge of the fine ground. Most small buildings are missing, because the surveys are not open.
 - **Speed** SPEED
-- **Size:** SIZE
+- **Size:** 5.9 MB on disk for all dates. Deriving takes a minute and a half.
 
 ## Not decided here
 
