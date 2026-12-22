@@ -1,0 +1,143 @@
+# The land of Tikal by hand (pipeline/src/atlas/derivations/tikal). Places are latitude and longitude. The reservoirs, the plazas and
+# the causeways are drawn from descriptions and from the shape of the ground, and can be wrong by tens of metres. Corriental and
+# Perdido lie "south of the city centre" (Tankersley and others 2020); where exactly, and where the two aguadas lay, is an estimate.
+
+# Levels built into the ground (tikal/relief.py), in metres above or below the Great Plaza, later ones over earlier ones. The bedrock of
+# the Central Acropolis lies a few metres above the plaza, the North Acropolis 12 m, and the full Palace Reservoir about 16 m below
+# the bedrock of the acropolis (253 and 237 m above the sea, by Wikipedia and Harrison). The others are estimates.
+levels:
+  - {name: Mundo Perdido, height: 15, area: [[17.21923, -89.62866], [17.21906, -89.62613], [17.22085, -89.62600], [17.22102, -89.62853]]}
+  - {name: Plaza of the Seven Temples, height: 17, area: [[17.21905, -89.62633], [17.21897, -89.62539], [17.22063, -89.62524], [17.22071, -89.62618]]}
+  - {name: Terrace of the South Acropolis, height: 19, area: [[17.21937, -89.62535], [17.21931, -89.62403], [17.22047, -89.62397], [17.22054, -89.62528]]}
+  - {name: Terrace of Temple V, height: 9, area: [[17.21951, -89.62415], [17.21934, -89.62337], [17.22002, -89.62320], [17.22020, -89.62399]]}
+  - {name: Bat Palace, height: 12, area: [[17.22154, -89.62795], [17.22139, -89.62706], [17.22221, -89.62690], [17.22236, -89.62780]]}
+  - {name: Temple III, height: 9, area: [[17.22182, -89.62635], [17.22169, -89.62576], [17.22218, -89.62564], [17.22231, -89.62623]]}
+  - {name: Terrace of Temple IV, height: 20, area: [[17.22317, -89.63041], [17.22299, -89.62931], [17.22428, -89.62908], [17.22447, -89.63017]]}
+  - {name: Group H, height: 5, area: [[17.22868, -89.62322], [17.22857, -89.62106], [17.22992, -89.62099], [17.23003, -89.62315]]}
+  - {name: Terrace of Temple VI, height: -24, area: [[17.21430, -89.61503], [17.21414, -89.61430], [17.21466, -89.61417], [17.21483, -89.61491]]}
+  - {name: Group G, height: -16, area: [[17.21865, -89.62045], [17.21853, -89.61966], [17.21911, -89.61957], [17.21923, -89.62035]]}
+  - {name: Group F, height: -6, area: [[17.22226, -89.61976], [17.22216, -89.61905], [17.22276, -89.61895], [17.22287, -89.61966]]}
+  - {name: West Plaza, height: 0, area: [[17.22209, -89.62529], [17.22192, -89.62436], [17.22321, -89.62410], [17.22338, -89.62503]]}
+  - {name: East Plaza, height: -2, area: [[17.22163, -89.62277], [17.22148, -89.62166], [17.22258, -89.62149], [17.22274, -89.62261]]}
+  - {name: Great Plaza, height: 0, area: [[17.22180, -89.62449], [17.22153, -89.62285], [17.22225, -89.62272], [17.22253, -89.62435]]}
+  - {name: Terrace of the North Acropolis, height: 4, area: [[17.22242, -89.62406], [17.22226, -89.62289], [17.22257, -89.62284], [17.22272, -89.62402]]}
+  - {name: Central Acropolis, height: 5, area: [[17.22098, -89.62397], [17.22068, -89.62221], [17.22144, -89.62207], [17.22174, -89.62383]]}
+  - {name: North Acropolis, height: 12, area: [[17.22271, -89.62391], [17.22258, -89.62296], [17.22317, -89.62288], [17.22329, -89.62383]]}
+
+# Water by years (angkor/waters.py). `level` is its height against the Great Plaza, and `dig` how far it lies below the ground around it.
+# There is no spring or river: the rain of the rainy season filled the reservoirs. The first solid date for the great system is
+# about 370. The ponds of today are old reservoirs too, or were dug for the visitors.
+waters:
+  river: 1956
+  ponds: 1956
+  others: 1956
+  entries:
+    - {name: Temple Reservoir, from: 300 BCE, to: 900, level: -8, rough: 3, area: [[17.22130, -89.62468], [17.22117, -89.62424], [17.22103, -89.62394], [17.22065, -89.62390], [17.22042, -89.62411], [17.22049, -89.62449], [17.22087, -89.62473]]}
+    - {name: Palace Reservoir, from: 370, to: 900, level: -13, rough: 3, area: [[17.22069, -89.62368], [17.22058, -89.62309], [17.22053, -89.62244], [17.22063, -89.62202], [17.22015, -89.62200], [17.22008, -89.62245], [17.22009, -89.62294], [17.22024, -89.62338], [17.22040, -89.62375]]}
+    - {name: Hidden Reservoir, from: 370, to: 900, level: -20, rough: 3, area: [[17.22069, -89.62181], [17.22072, -89.62125], [17.22049, -89.62078], [17.22008, -89.62085], [17.22000, -89.62140], [17.22015, -89.62183]]}
+    - {name: Perdido Reservoir, from: 300, to: 900, dig: 5, rough: 3, area: [[17.21805, -89.62778], [17.21826, -89.62779], [17.21850, -89.62796], [17.21861, -89.62832], [17.21854, -89.62860], [17.21841, -89.62881], [17.21818, -89.62879], [17.21798, -89.62854], [17.21782, -89.62822], [17.21790, -89.62794]]}
+    - {name: Corriental Reservoir, from: 200 BCE, to: 930, dig: 5, rough: 3, area: [[17.21222, -89.61611], [17.21243, -89.61643], [17.21258, -89.61681], [17.21235, -89.61722], [17.21217, -89.61762], [17.21182, -89.61777], [17.21146, -89.61782], [17.21130, -89.61747], [17.21111, -89.61714], [17.21126, -89.61669], [17.21149, -89.61628], [17.21186, -89.61616]]}
+    - {name: Aguada in the north, from: 400, to: 900, dig: 4, rough: 3, area: [[17.22908, -89.61843], [17.22935, -89.61840], [17.22960, -89.61861], [17.22975, -89.61892], [17.22974, -89.61920], [17.22964, -89.61943], [17.22940, -89.61945], [17.22917, -89.61925], [17.22902, -89.61898], [17.22891, -89.61864]]}
+    - {name: Aguada in the west, from: 400, to: 900, dig: 4, rough: 3, area: [[17.22047, -89.63359], [17.22069, -89.63367], [17.22086, -89.63389], [17.22091, -89.63421], [17.22087, -89.63454], [17.22065, -89.63465], [17.22042, -89.63459], [17.22026, -89.63432], [17.22018, -89.63401], [17.22031, -89.63376]]}
+    - {name: Pond by the museum, from: 250, to: now, osm: [w196697929]}
+
+# Floors of white stucco over limestone, each a rectangle. They are drawn as low platforms.
+plazas:
+  - {name: Great Plaza, from: 150 BCE, to: 950, area: [[17.22181, -89.62448], [17.22154, -89.62285], [17.22224, -89.62272], [17.22252, -89.62435]]}
+  - {name: North Acropolis, from: 200 BCE, to: 950, area: [[17.22271, -89.62390], [17.22259, -89.62297], [17.22316, -89.62289], [17.22328, -89.62382]]}
+  - {name: Terrace of the North Acropolis, from: 250, to: 950, area: [[17.22244, -89.62404], [17.22228, -89.62290], [17.22255, -89.62286], [17.22270, -89.62400]]}
+  - {name: Mundo Perdido, from: 500 BCE, to: 950, area: [[17.21940, -89.62818], [17.21926, -89.62621], [17.22061, -89.62611], [17.22074, -89.62808]]}
+  - {name: Low Plaza, from: 250, to: 950, area: [[17.21951, -89.62854], [17.21946, -89.62788], [17.22081, -89.62778], [17.22085, -89.62844]]}
+  - {name: West Plaza, from: 600, to: 950, area: [[17.22210, -89.62527], [17.22194, -89.62438], [17.22319, -89.62412], [17.22336, -89.62501]]}
+  - {name: East Plaza, from: 510, to: 950, area: [[17.22165, -89.62275], [17.22150, -89.62167], [17.22257, -89.62151], [17.22271, -89.62260]]}
+  - {name: Plaza of the Seven Temples, from: 600, to: 950, area: [[17.21921, -89.62629], [17.21913, -89.62541], [17.22048, -89.62528], [17.22055, -89.62617]]}
+  - {name: Central Acropolis, from: 100 BCE, to: 950, area: [[17.22099, -89.62394], [17.22070, -89.62223], [17.22143, -89.62210], [17.22172, -89.62380]]}
+  - {name: South Acropolis, from: 400, to: 950, area: [[17.21941, -89.62530], [17.21935, -89.62408], [17.22043, -89.62402], [17.22049, -89.62524]]}
+  - {name: Temple IV, from: 741, to: 950, area: [[17.22315, -89.62989], [17.22306, -89.62933], [17.22430, -89.62910], [17.22439, -89.62966]]}
+  - {name: Group H, from: 700, to: 950, area: [[17.22889, -89.62316], [17.22882, -89.62175], [17.22972, -89.62171], [17.22979, -89.62312]]}
+  - {name: Temple V, from: 650, to: 950, area: [[17.21997, -89.62397], [17.21983, -89.62333], [17.22004, -89.62327], [17.22018, -89.62392]]}
+  - {name: Temple VI, from: 766, to: 950, area: [[17.21424, -89.61496], [17.21416, -89.61459], [17.21465, -89.61447], [17.21473, -89.61484]]}
+
+# How the houses lay (tikal/fabric.py): `groups` of houses around a court in each square kilometre of dry land up to `until` metres
+# from the Great Plaza at the height of the city, and the share of them lived in by year. The map of the centre counts some 3,000
+# buildings on 16 square kilometres; 4 to 8 km out, Webster and others counted 59 a square kilometre. All of it is an estimate.
+settled:
+  - {until: 1600, groups: 58, stone: 0.3, levels: [["1000 BCE", 0.0], ["800 BCE", 0.02], ["600 BCE", 0.06], ["350 BCE", 0.16], [1, 0.32], [250, 0.45], [550, 0.7], [650, 0.68], [700, 0.75], [800, 1.0], [830, 1.0], [870, 0.35], [900, 0.16], [950, 0.05], [1000, 0.02], [1050, 0.0]]}
+  - {until: 4600, groups: 34, stone: 0.08, levels: [["900 BCE", 0.0], ["600 BCE", 0.03], ["350 BCE", 0.1], [1, 0.22], [250, 0.35], [550, 0.6], [650, 0.6], [700, 0.7], [800, 1.0], [830, 1.0], [870, 0.25], [900, 0.08], [950, 0.02], [1000, 0.0]]}
+  - {until: 13000, groups: 18, stone: 0.03, levels: [["700 BCE", 0.0], ["350 BCE", 0.06], [1, 0.15], [250, 0.22], [550, 0.4], [650, 0.45], [700, 0.6], [800, 1.0], [830, 1.0], [870, 0.2], [900, 0.05], [950, 0.0]]}
+
+# The share of the forest on dry land that was cut by year, at distances from the Great Plaza, and the years between which it came back
+# (tikal/trees.py). There are traces of farming from about 1000 BC on; the numbers are estimates.
+clearing:
+  years: ["1000 BCE", "700 BCE", "400 BCE", "100 BCE", 250, 550, 700, 830]
+  shares:
+    - {at: 0, cut: [0.02, 0.15, 0.45, 0.8, 0.9, 0.93, 0.96, 0.98]}
+    - {at: 1800, cut: [0.01, 0.08, 0.25, 0.55, 0.7, 0.8, 0.87, 0.92]}
+    - {at: 4500, cut: [0.0, 0.03, 0.1, 0.28, 0.42, 0.53, 0.64, 0.76]}
+    - {at: 8000, cut: [0.0, 0.01, 0.05, 0.14, 0.26, 0.36, 0.48, 0.6]}
+    - {at: 13000, cut: [0.0, 0.0, 0.02, 0.08, 0.16, 0.24, 0.34, 0.46]}
+  back: [870, 960, 1080]
+
+# Ground cleared again for diggers and visitors, from a year on.
+open:
+  - {name: Centre of the ruins, from: 1957, area: [[17.22227, -89.62451], [17.22290, -89.62413], [17.22335, -89.62375], [17.22326, -89.62291], [17.22254, -89.62244], [17.22218, -89.62178], [17.22146, -89.62187], [17.22083, -89.62244], [17.22092, -89.62366], [17.22173, -89.62432]]}
+  - {name: Mundo Perdido, from: 1981, area: [[17.22083, -89.62846], [17.22101, -89.62790], [17.22083, -89.62639], [17.21930, -89.62615], [17.21930, -89.62827]]}
+  - {name: Plaza of the Seven Temples, from: 2005, area: [[17.21912, -89.62630], [17.21904, -89.62542], [17.22057, -89.62528], [17.22064, -89.62616]]}
+  - {name: Group Q, from: 1960, area: [[17.22551, -89.61999], [17.22573, -89.61923], [17.22533, -89.61872], [17.22479, -89.61886], [17.22470, -89.61970], [17.22501, -89.62001]]}
+  - {name: Camp, inns and museums, from: 1956, area: [[17.22407, -89.61641], [17.22488, -89.61566], [17.22578, -89.61377], [17.22686, -89.61245], [17.22785, -89.61048], [17.22704, -89.60963], [17.22470, -89.61038], [17.22254, -89.61170], [17.22272, -89.61274], [17.22380, -89.61321], [17.22407, -89.61490]]}
+  - {name: Airstrip, from: 1951, area: [[17.22672, -89.60982], [17.22998, -89.60224], [17.22945, -89.60198], [17.22619, -89.60954]]}
+  - {name: Foot of Temple IV, from: 1965, area: [[17.22343, -89.62945], [17.22339, -89.62923], [17.22392, -89.62913], [17.22396, -89.62935]]}
+  - {name: Foot of Temple V, from: 1995, area: [[17.22000, -89.62389], [17.21988, -89.62334], [17.22011, -89.62328], [17.22023, -89.62383]]}
+
+# The earthworks, low banks with a ditch on their outer side. The northern one runs 4.6 km north of the Great Plaza for 12.8 km with gaps,
+# and the western and eastern ones lie 6 to 8 km out (Webster and others 2007). Their course here is drawn by hand between the
+# swamps, not from the survey. When they were dug is debated: 400 is one estimate for the northern one, and parts may be of after 550.
+walls:
+  - {name: Northern earthwork, from: 400, to: now, width: 7, height: 2.2, surface: bank, points: [[17.25842, -89.67385], [17.26175, -89.66726], [17.26139, -89.65973], [17.26382, -89.65219], [17.26301, -89.64466], [17.26445, -89.63713], [17.26337, -89.62959], [17.26391, -89.62112], [17.26283, -89.61358], [17.26409, -89.60699], [17.26247, -89.60040], [17.26175, -89.59475], [17.25932, -89.59004]]}
+  - {name: Western earthwork, from: 450, to: now, width: 7, height: 1.6, surface: bank, points: [[17.23008, -89.68797], [17.22289, -89.68938], [17.21569, -89.68749], [17.20850, -89.68890], [17.20131, -89.68608], [17.19411, -89.68796], [17.18692, -89.68419]]}
+  - {name: Eastern earthwork, from: 550, to: now, width: 7, height: 1.6, surface: bank, points: [[17.20850, -89.56369], [17.20131, -89.56134], [17.19501, -89.56275]]}
+  - {name: Eastern earthwork in the south, from: 550, to: now, width: 7, height: 1.6, surface: bank, points: [[17.19052, -89.56369], [17.18332, -89.56605], [17.17703, -89.57029], [17.17343, -89.57594]]}
+
+bridges: []
+bridge_years: {}
+aqueducts: []
+
+# The causeways, of packed limestone with stucco, a little over the ground. Their course follows today's paths, made straight, and their width
+# is an estimate, but for the oldest one, which was 49 m wide.
+causeways:
+  - {name: Causeway from the Mundo Perdido to the North Acropolis, from: 200 BCE, to: 650, width: 49, points: [[17.22065, -89.62673], [17.22146, -89.62582], [17.22218, -89.62479], [17.22245, -89.62405]]}
+  - {name: Maler Causeway, from: 700, to: 950, width: 24, points: [[17.22254, -89.62234], [17.22380, -89.62210], [17.22525, -89.62195], [17.22704, -89.62195], [17.22870, -89.62206]]}
+  - {name: Maudslay Causeway, from: 741, to: 950, width: 24, points: [[17.22416, -89.62914], [17.22515, -89.62849], [17.22657, -89.62720], [17.22793, -89.62499], [17.22840, -89.62385], [17.22888, -89.62291]]}
+  - {name: Tozzer Causeway, from: 741, to: 950, width: 30, points: [[17.22358, -89.62914], [17.22317, -89.62827], [17.22290, -89.62707], [17.22270, -89.62599], [17.22258, -89.62513]]}
+  - {name: Méndez Causeway, from: 766, to: 950, width: 24, points: [[17.22153, -89.62187], [17.22090, -89.62083], [17.22024, -89.61984], [17.21930, -89.61895], [17.21812, -89.61773], [17.21673, -89.61641], [17.21551, -89.61522], [17.21475, -89.61471]]}
+  - {name: Way of Group Q, from: 771, to: 950, width: 14, points: [[17.22520, -89.62193], [17.22470, -89.62131], [17.22463, -89.62018]]}
+  - {name: Palace dam, from: 370, to: 950, width: 14, points: [[17.22085, -89.62193], [17.22038, -89.62191], [17.21991, -89.62195]]}
+
+# The trail of the first visitors from the south is a guess; the airstrip lies where the map of today shows it.
+streets:
+  - {name: Trail of the first visitors, from: 1848, to: 1956, width: 4, surface: earth, points: [[17.10688, -89.68040], [17.13296, -89.68295], [17.15724, -89.66630], [17.18513, -89.64748], [17.20491, -89.62959], [17.21570, -89.62018], [17.22182, -89.62206]]}
+  - {name: Old airstrip, from: 1951, to: now, width: 30, surface: earth, points: [[17.22972, -89.60212], [17.22646, -89.60968]]}
+
+quarters:
+  - {name: Great Plaza, at: [17.22203, -89.62360], kind: quarter, from: 200 BCE, to: now}
+  - {name: North Acropolis, at: [17.22308, -89.62340], kind: quarter, from: 350 BCE, to: now}
+  - {name: Central Acropolis, at: [17.22121, -89.62300], kind: quarter, from: 350 BCE, to: now}
+  - {name: Mundo Perdido, at: [17.21964, -89.62726], kind: quarter, from: 600 BCE, to: now}
+  - {name: Plaza of the Seven Temples, at: [17.21984, -89.62582], kind: quarter, from: 600, to: now}
+  - {name: East Plaza, at: [17.22227, -89.62206], kind: quarter, from: 510, to: now}
+  - {name: West Plaza, at: [17.22283, -89.62469], kind: quarter, from: 600, to: now}
+  - {name: Group H, at: [17.22892, -89.62234], kind: quarter, from: 700, to: now}
+  - {name: Maler Causeway, at: [17.22704, -89.62196], kind: quarter, from: 700, to: now}
+  - {name: Maudslay Causeway, at: [17.22731, -89.62611], kind: quarter, from: 741, to: now}
+  - {name: Tozzer Causeway, at: [17.22301, -89.62752], kind: quarter, from: 741, to: now}
+  - {name: Méndez Causeway, at: [17.21741, -89.61707], kind: quarter, from: 766, to: now}
+  - {name: Temple Reservoir, at: [17.22083, -89.62432], kind: water, from: 300 BCE, to: 950}
+  - {name: Palace Reservoir, at: [17.22034, -89.62291], kind: water, from: 370, to: 950}
+  - {name: Hidden Reservoir, at: [17.22038, -89.62131], kind: water, from: 370, to: 950}
+  - {name: Perdido Reservoir, at: [17.21822, -89.62827], kind: water, from: 300, to: 950}
+  - {name: Corriental Reservoir, at: [17.21184, -89.61697], kind: water, from: 200 BCE, to: 950}
+  - {name: Bajo de Santa Fe, at: [17.22469, -89.57404], kind: water, from: 1000 BCE, to: now}
+  - {name: Northern earthwork, at: [17.26373, -89.63148], kind: quarter, from: 400, to: now}
+  - {name: Western earthwork, at: [17.21390, -89.68843], kind: quarter, from: 450, to: now}
+  - {name: Eastern earthwork, at: [17.19861, -89.56275], kind: quarter, from: 550, to: now}
+  - {name: Old airstrip, at: [17.22809, -89.60590], kind: quarter, from: 1951, to: now}

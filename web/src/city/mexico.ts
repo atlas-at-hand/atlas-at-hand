@@ -14,6 +14,8 @@ const tinted = (base: Surface, colour: Colour): Surface => ({ ...base, colour })
 const STUCCO: Surface = { material: MATERIAL.plain, colour: [232, 224, 206] };
 const OCHRE_RED: Surface = { material: MATERIAL.plain, colour: [168, 84, 62] };
 const BASALT: Surface = { material: MATERIAL.blocks, colour: [128, 118, 106] };
+/** A ruin under the forest. */
+const GROWN: Surface = { material: MATERIAL.foliage, colour: [74, 88, 50] };
 const STEPS: Surface = { material: MATERIAL.seats, colour: [214, 204, 186], a: 0, b: 0 };
 const THATCH: Surface = { material: MATERIAL.thatch, colour: [168, 140, 92] };
 /** The huacas of the coast of Peru (content/lima): adobe and mud plaster, and the bare, worn adobe of their ruins. */
@@ -35,7 +37,7 @@ const ANDES_DOME: Surface = { material: MATERIAL.blocks, colour: [150, 136, 120]
 const GLAZED: Surface = { material: MATERIAL.tiles, colour: [196, 170, 104] };
 
 /** Four sloping sides from a rectangle to a smaller one above it, and a lid. */
-function frustum(out: Solids, x: number, y: number, [w0, d0]: Flat, low: number, [w1, d1]: Flat, high: number, side: Surface, top: Surface | null = side): void {
+export function frustum(out: Solids, x: number, y: number, [w0, d0]: Flat, low: number, [w1, d1]: Flat, high: number, side: Surface, top: Surface | null = side): void {
   const [foot, head] = [rectangle(x, y, w0, d0), rectangle(x, y, w1, d1)];
   foot.forEach((from, i) => {
     const j = (i + 1) % 4;
@@ -48,7 +50,7 @@ function frustum(out: Solids, x: number, y: number, [w0, d0]: Flat, low: number,
 }
 
 /** A flight of steps from the ground in front up to a height, between two balustrades. */
-function stair(out: Solids, x: number, wide: number, from: number, to: number, high: number, stone: Surface, steps: Surface): void {
+export function stair(out: Solids, x: number, wide: number, from: number, to: number, high: number, stone: Surface, steps: Surface): void {
   const [l, r] = [x - wide / 2, x + wide / 2];
   out.quad([l, from, 0], [r, from, 0], [r, to, high], [l, to, high], steps, [[0, 0], [wide, 0], [wide, Math.hypot(from - to, high)], [0, Math.hypot(from - to, high)]]);
   for (const [edge, side] of [[l, -1], [r, 1]] as const) {
@@ -148,6 +150,11 @@ function courts(out: Solids, y: number, w: number, d: number, z: number, top: bo
 
 /** A court for the ball game: a long alley between two sloping banks, closed at its ends, in the shape of an I. */
 export function ballcourt(out: Solids, { length, width, height }: Of<'ballcourt'>, look: Look): void {
+  if (look === 'grass') {
+    // Two long mounds under the forest.
+    for (const side of [-1, 1]) frustum(out, side * width * 0.32, 0, [width * 0.36, length * 0.62], -1, [width * 0.16, length * 0.5], height * 0.8, GROWN);
+    return;
+  }
   const stone = look === 'ruin' ? BASALT : STUCCO;
   const alley = width * 0.28;
   const bank = (width - alley) / 2;

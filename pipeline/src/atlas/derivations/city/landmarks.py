@@ -72,6 +72,17 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "bowstring", "urns",
          "pyatthat", "turrets", "stelae", "teak", "kaunghmu", "meru", "pahto", "chinthe",
          "babylonian",
+         "apadana", "takht", "crag", "cruciform", "relief", "kaba", "tentcity",
+         "megaron", "ramp", "trench", "horse",
+         "rockcut", "nabtemple", "colonnades",
+         "harappan", "khuhi", "thul",
+         "talud", "compound", "balloons",
+         "ghat", "mahal", "nagara", "dhamek", "chaukhandi", "lat", "trussed",
+         "peten", "vaulted", "twins", "estelas", "platform",
+         "domus",
+         "earthwork", "henge", "thatched", "post", "catenary", "deckarch", "steamboat", "bottle",
+         "ziggurat", "shaftgrave", "reedhall", "reedboat", "shelter",
+         "daga", "stonecone", "monoliths", "boulders",
          "palmyrene"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
@@ -83,7 +94,16 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "sahel",
          "hittite",
          "pyatthat", "stelae", "kaunghmu", "meru", "pahto",
-         "babylonian"}
+         "babylonian",
+         "apadana", "tentcity",
+         "megaron",
+         "nabtemple", "colonnades",
+         "harappan", "thul",
+         "talud", "compound",
+         "peten", "vaulted", "twins", "estelas", "platform",
+         "domus",
+         "earthwork",
+         "ziggurat"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -101,11 +121,27 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "sahel": 4,
           "hittite": 3,
           "pyatthat": 3, "stelae": 3, "kaunghmu": 8, "meru": 5,
-          "babylonian": 3, "palmyrene": 3}
+          "babylonian": 3,
+          "apadana": 3,
+          "megaron": 2,
+          "nabtemple": 5, "colonnades": 2,
+          "harappan": 1, "thul": 3,
+          "talud": 3, "compound": 2,
+          "peten": 5, "vaulted": 4, "twins": 4, "estelas": 1, "platform": 1,
+          "domus": 2,
+          "earthwork": 4, "henge": 3, "thatched": 2,
+          "ziggurat": 2, "shaftgrave": 1, "reedhall": 1,
+          "palmyrene": 3}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
+# How far the foot of the stair of a platform of Teotihuacan stands out before it (web/src/city/teotihuacan.ts).
+TALUD_STAIR = 4.2
+# The same for the pyramids of Tikal, whose top may be another share of their foot (web/src/city/tikal.ts).
+PETEN_TOP, PETEN_RUN = 0.46, 0.8
 # Banks of seats on a slope, with a level floor in front.
 SEATED = {"cavea", "stade"}
+# How far the ground is made level before a front cut into a cliff, in metres, if it has no terrace, and how far into the cliff.
+FORECOURT, INTO = 14.0, 8.0
 # A pitched roof over a facade or an outline (web/src/city/roofs.ts and `Pitched` in model.ts), and the names of its colours.
 ROOF_KEYS = {"kind", "pitch", "rise", "colour", "gables", "dormers"}
 ROOF_COLOURS = {"tiles", "slate", "lead", "copper", "iron", "green", "red"}
@@ -122,6 +158,24 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return outline
     if kind == "bastions":
         return ramparts(shape, x, y)
+    if kind == "apadana":
+        return shapely.union_all([place.rectangle(x, y, shape["width"], shape["depth"], turn), *_sides(shape, x, y, turn)])
+    if kind == "takht":
+        return shapely.Polygon([(x + a, y + b) for a, b in shape["trace"]])
+    if kind == "crag":
+        # The ground before its face, so that it takes its height from there.
+        return shapely.LineString([(x + a, y + b) for a, b in shape["path"]]).buffer(-6, single_sided=True)
+    if kind in ("cruciform", "relief"):
+        return place.rectangle(*_ahead(x, y, turn, 2), shape["width"], 4, turn)
+    if kind == "kaba":
+        return place.rectangle(x, y, shape["side"] + 3, shape["side"] + 3, turn)
+    if kind == "tentcity":
+        great = shape.get("great")
+        parts = [shapely.Point(x, y).buffer(shape["radius"] + 18)]
+        if great:
+            wide, deep = great["hall"]
+            parts.append(place.rectangle(*_ahead(x, y, turn, great["ahead"] + great["honour"] / 2 + deep / 2), max(wide, great["honour"]), deep + great["honour"] * 2, turn))
+        return shapely.union_all(parts)
     if kind in ("ark", "arg"):
         # The ring behind the walls' edge, on the high ground they hold, so that the landmark's place takes its height from there.
         trace = shapely.Polygon([(x + a, y + b) for a, b in shape["trace"]])
@@ -131,7 +185,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         a, r = np.radians(turn), shape["curve"]
         return shapely.union_all([place.rectangle(x, y, shape["width"], shape["depth"], turn),
                                   place.rectangle(x + np.sin(a) * (shape["depth"] / 2 + r * 0.25), y + np.cos(a) * (shape["depth"] / 2 + r * 0.25), 2 * r, r * 0.5, turn)])
-    if kind in ("tholos", "rotunda", "playhouse", "tent", "mast", "minar", "petals", "spindle", "dovecote", "menar", "torreon", "windmill", "observatory", "kalon", "manar"):
+    if kind in ("tholos", "rotunda", "playhouse", "tent", "mast", "minar", "petals", "spindle", "dovecote", "menar", "torreon", "windmill", "observatory", "kalon", "manar", "khuhi", "dhamek", "lat", "henge", "post", "bottle", "daga", "stonecone"):
         return shapely.Point(x, y).buffer(shape["diameter"] / 2 + shape.get("aisle", 0))
     if kind == "drum":
         return place.rectangle(x, y, shape["base"], shape["base"], turn) if shape.get("base") else shapely.Point(x, y).buffer(shape["diameter"] / 2 + 4)
@@ -147,6 +201,15 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         # The stage closes the half circle a little in front of its middle.
         front = place.rectangle(x + np.sin(a) * (r + r * 0.28), y + np.cos(a) * (r + r * 0.28), 2 * r, 2 * r, turn)
         return circle.difference(front)
+    if kind == "rockcut" and not shape.get("free"):
+        # Its place is the foot of the front, with the cliff behind it and a terrace before it.
+        ahead = shape["terrace"][0] if shape.get("terrace") else 0
+        return place.rectangle(*_ahead(x, y, turn, (ahead - shape["depth"]) / 2), shape["width"], shape["depth"] + ahead, turn)
+    if kind == "nabtemple" and shape.get("court"):
+        wide, deep = shape["court"]
+        return shapely.union_all([place.rectangle(x, y, shape["width"] + 4, shape["depth"] + 4, turn), place.rectangle(*_ahead(x, y, turn, (shape["depth"] + deep) / 2), wide, deep, turn)])
+    if kind == "colonnades":
+        return place.rectangle(x, y, shape["length"], shape["width"] + 10 + 2 * shape.get("shops", 0), turn)
     if kind == "pantheon":
         a = np.radians(turn)
         return shapely.union_all([shapely.Point(x, y).buffer(28), place.rectangle(x + np.sin(a) * 36, y + np.cos(a) * 36, 34, 24, turn)])
@@ -156,7 +219,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
     if kind in ("circus", "colonnade"):
         return place.rectangle(x, y, shape["width"], shape["length"], turn)
     if kind in ("pyramid", "tower", "lattice", "clock", "pinnacled", "cased", "kremlin", "belfry", "gojunoto", "campanario",
-                "campanile", "giotto"):
+                "campanile", "giotto", "chaukhandi"):
         # A gate of two towers stands across the way.
         return place.rectangle(x, y, shape["side"] + shape.get("pair", 0), shape["side"], turn)
     if kind == "teocalli":
@@ -164,6 +227,19 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         out = max(0.0, shape["depth"] * (TEOCALLI_TOP[1] / 2 - 0.04) + max(shape["height"] * TEOCALLI_RUN, 4) - shape["depth"] / 2)
         if shape.get("round"):
             return shapely.union_all([shapely.Point(x, y).buffer(shape["width"] / 2), place.rectangle(*_ahead(x, y, turn, shape["width"] / 2), shape["width"] * 0.4, out * 2 + 4, turn)])
+        return place.rectangle(*_ahead(x, y, turn, out / 2), shape["width"], shape["depth"] + out, turn)
+    if kind == "talud":
+        # The stair, and a platform built against the front with a stair of its own (web/src/city/teotihuacan.ts).
+        out = (shape["front"][1] - 1 if shape.get("front") else 0) + TALUD_STAIR
+        return place.rectangle(*_ahead(x, y, turn, out / 2), shape["width"], shape["depth"] + out, turn)
+    if kind == "balloons":
+        # They fly over the houses.
+        return shapely.Point(x, y).buffer(2)
+    if kind == "peten":
+        # The stair stands out of the front, or of every side.
+        out = max(1.5, shape["height"] * PETEN_RUN - shape["depth"] / 2 * (1 - shape.get("top", PETEN_TOP)))
+        if shape.get("radial"):
+            return place.rectangle(x, y, shape["width"] + out * 2, shape["depth"] + out * 2, turn)
         return place.rectangle(*_ahead(x, y, turn, out / 2), shape["width"], shape["depth"] + out, turn)
     if kind == "ballcourt":
         return place.rectangle(x, y, shape["width"], shape["length"], turn)
@@ -223,7 +299,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         ring = shapely.Polygon([(x + t[0], y + t[1]) for t in shape["towers"]])
         # One with a `town` in it takes no more than its walls.
         return shapely.union_all([ring.exterior.buffer(4) if shape.get("town") else ring, *(shapely.Point(x + t[0], y + t[1]).buffer(t[2] / 2) for t in shape["towers"])])
-    if kind in ("hanging", "bascule", "barrier", "wheel", "noria", "cantilever", "shopbridge", "bowstring"):
+    if kind in ("hanging", "bascule", "barrier", "wheel", "noria", "cantilever", "shopbridge", "bowstring", "trussed", "deckarch"):
         # The towers stand in the water or beside it, and the road runs high over the houses.
         return shapely.Point(x, y).buffer(2)
     if kind == "kerk" and shape.get("tower"):
@@ -244,9 +320,15 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return place.rectangle(x, y, shape["side"] * 1.42, shape["side"] * 1.42, turn)
     if kind == "chinthe":
         return place.rectangle(x, y, shape["gap"] + shape["height"] * 0.6, shape["height"] * 0.9, turn)
+    if kind == "catenary":
+        # Only its two feet stand on the ground.
+        a, away = np.radians(turn), (shape["width"] - shape["foot"]) / 2
+        return shapely.union_all([place.rectangle(x + np.cos(a) * s * away, y - np.sin(a) * s * away, shape["foot"], shape["foot"], turn) for s in (-1, 1)])
     if kind == "urns":
         return place.rectangle(x, y, shape["count"] * shape["spacing"], 8, turn)
-    if kind == "babylonian" and shape.get("stair"):
+    if kind == "monoliths":
+        return place.rectangle(x, y, shape["count"] * shape["spacing"], 1, turn)
+    if kind in ("babylonian", "ziggurat") and shape.get("stair"):
         # The stair stands out of the front of a temple tower.
         a, reach = np.radians(turn), shape["stair"][1]
         ahead = (shape["depth"] + reach) / 2
@@ -331,6 +413,18 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
     return place.rectangle(x, y, width, depth, turn)
 
 
+def _sides(shape: dict, x: float, y: float, turn: float) -> list[BaseGeometry]:
+    """The porches of a columned hall, with the towers at their ends, and the rooms along its other sides (web/src/city/persepolis.ts)."""
+    out = []
+    for part in [*shape.get("porches", []), *shape.get("rooms", [])]:
+        ends = part["side"] in ("front", "back")
+        length, half = (shape["width"], shape["depth"] / 2) if ends else (shape["depth"], shape["width"] / 2)
+        length = part.get("wide", length) + (1.7 * part["deep"] if "towers" in shape and "rows" in part else 0)
+        away = turn + {"front": 0, "right": 90, "back": 180, "left": 270}[part["side"]]
+        out.append(place.rectangle(*_ahead(x, y, away, half + part["deep"] / 2), length, part["deep"], away))
+    return out
+
+
 def keyhole(shape: dict, x: float, y: float, turn: float) -> BaseGeometry:
     """The foot of a tomb of Japan's Kofun period, `length` long with its front towards `turn`: a round mound
     `diameter` across at the back, or one with square corners if it is `square`, and a front that widens to `width`.
@@ -351,6 +445,12 @@ def _ahead(x: float, y: float, turn: float, by: float) -> tuple[float, float]:
     return x + np.sin(a) * by, y + np.cos(a) * by
 
 
+def forecourt(shape: dict, x: float, y: float, turn: float) -> BaseGeometry:
+    """The level ground before a front cut into a cliff, and a little into it, so that no slope covers the front."""
+    ahead = max(shape["terrace"][0] if shape.get("terrace") else 0, FORECOURT)
+    return place.rectangle(*_ahead(x, y, turn, (ahead - INTO) / 2), shape["facade"][0] + 4, ahead + INTO, turn)
+
+
 def terraces(shape: dict, x: float, y: float, turn: float) -> list[tuple[BaseGeometry, float]]:
     """The slope under the seats of a theatre as rings with a level floor each, from the highest to the orchestra."""
     all_, inner, outer = footprint(shape, "whole", x, y, turn, None), shape["orchestra"] / 2, shape["diameter"] / 2
@@ -368,11 +468,19 @@ def top(shape: dict) -> float:
         highs.append(shape["step"] + shape["column"] * 1.3 + shape["width"] * 0.13)
     elif shape["kind"] in OWN:
         highs.append(14)
+    if shape["kind"] == "apadana":
+        highs.append(shape.get("plinth", 0) + shape["height"] + shape.get("towers", 0) + 2)
+    if shape["kind"] == "takht":
+        highs += [step["height"] + 1 for step in shape.get("steps", [])]
+    if shape["kind"] == "tentcity":
+        highs.append(15 if "great" in shape else 8)
+    if shape["kind"] in ("cruciform", "relief"):
+        highs.append(shape.get("lift", 0) + shape["height"])
     if shape["kind"] == "facade":
         highs += [p["top"] for p in shape.get("spires", [])] + [d["top"] for d in shape.get("domes", [])]
     if shape["kind"] == "domed":
         highs += [shape["dome"]["top"], (shape.get("corners") or {}).get("top", 0), (shape.get("tower") or {}).get("top", 0)]
-    if "top" in shape and shape["kind"] != "drum":
+    if "top" in shape and shape["kind"] not in ("drum", "talud"):
         highs.append(shape["top"])
     elif isinstance(dome, dict):
         highs.append(dome["top"])
@@ -391,8 +499,18 @@ def top(shape: dict) -> float:
         highs += [t if shape["kind"] == "cathedral" else t[3] if shape["kind"] in ("fort", "khmer", "arg", "turrets") else t["height"] for t in shape["towers"]]
     if shape["kind"] == "cathedral":
         highs += [shape.get("spire", 0), shape.get("crossing", 0)]
+    if shape["kind"] == "earthwork" and shape.get("hall"):
+        highs.append(shape["height"] + shape["hall"][2])
     if shape["kind"] == "teocalli":
         highs.append(shape["height"] + shape.get("shrine", shape["height"] * 0.25) * (1.3 if shape.get("round") else 1))
+    if shape["kind"] == "talud":
+        highs.append(shape["height"] + shape.get("shrine", 0))
+    if shape["kind"] == "balloons":
+        highs.append(max(z + 1.25 * wide for _, _, z, wide in shape["at"]))
+    if shape["kind"] == "peten":
+        highs.append(shape["height"] + shape.get("shrine", 0) + shape.get("comb", 0))
+    if shape["kind"] == "vaulted":
+        highs.append(shape.get("base", 1) + shape["height"] + shape.get("comb", 0))
     if shape["kind"] == "baroque":
         highs.append(shape.get("towers", 0))
     if shape["kind"] in ("stadium", "tent"):
@@ -468,6 +586,10 @@ def reach(shape: dict) -> float:
         points = [p["at"] for key in ("spires", "domes") for p in shape.get(key, [])] + ([shape["portico"]["at"]] if "portico" in shape else [])
     elif kind in ("ark", "arg"):
         points = [*shape["trace"], *(t[:2] for t in shape.get("towers", []))]
+    elif kind == "takht":
+        points = shape["trace"]
+    elif kind == "crag":
+        points = shape["path"]
     elif kind == "bastions":
         points = [*shape["trace"], *(f["at"] for f in shape["faces"])]
     else:
@@ -483,7 +605,15 @@ def _placed(shape: dict, x: float, y: float, outline: BaseGeometry | None) -> di
         towers = [(*place.spot(t[:2]), *t[2:]) for t in shape.get("towers", [])]
         return {**shape, "trace": [[round(px - x, 1), round(py - y, 1)] for px, py in list(trace.exterior.coords)[:-1]],
                 **({"towers": [[round(tx - x, 1), round(ty - y, 1), wide, high] for tx, ty, wide, high in towers]} if towers else {})}
-    if shape["kind"] in ("bazaar", "teak"):
+    if shape["kind"] == "takht":
+        def ring(points: list) -> list[list[float]]:
+            return [[round(px - x, 1), round(py - y, 1)] for px, py in list(shapely.geometry.polygon.orient(place.area(points)).exterior.coords)[:-1]]
+
+        stair = shape.get("stair")
+        sx, sy = place.spot(stair["at"]) if stair else (x, y)
+        return {**shape, "trace": ring(shape["trace"]), "steps": [{**s, "trace": ring(s["trace"])} for s in shape.get("steps", [])],
+                **({"stair": {**stair, "at": [round(float(sx - x), 1), round(float(sy - y), 1)]}} if stair else {})}
+    if shape["kind"] in ("bazaar", "teak", "crag"):
         return {**shape, "path": [[round(px - x, 1), round(py - y, 1)] for px, py in (place.spot(p) for p in shape["path"])]}
     if shape["kind"] == "facade":
         def moved(part: dict) -> dict:
@@ -562,12 +692,16 @@ def landmarks(entries: list[dict], features: list[Feature], ground) -> tuple[lis
         if entry["shape"]["kind"] in SEATED:
             # The slope goes up behind the seats, so only the floor in front of them counts.
             under = shapely.Point(x, y).buffer(entry["shape"].get("orchestra", 30) / 2)
+        elif entry["shape"]["kind"] == "rockcut" and not entry["shape"].get("free"):
+            under = forecourt(entry["shape"], x, y, turn)
         spots = np.array([p.coords[0] for p in (under.centroid, *shapely.points(shapely.get_coordinates(under.segmentize(12).exterior if under.geom_type == "Polygon" else under)))])
         heights = ground.at(spots[:, 0], spots[:, 1])
         z = float(np.min(heights) if entry.get("base") == "low" else np.median(heights))
         whole = placed(entry["shape"], x, y, outline, entry["id"])
         if whole["kind"] == "cavea":
             floors += [(entry["rank"], floor, z + over) for floor, over in terraces(whole, x, y, turn)]
+        elif whole["kind"] == "rockcut" and not whole.get("free"):
+            floors.append((entry["rank"], forecourt(whole, x, y, turn), z))
         elif (whole["kind"] in LEVEL or whole.get("level")) and entry.get("base") != "low":
             floors.append((entry["rank"], footprint(whole, "whole", x, y, turn, outline), z))
         lon, lat = place.to_globe(x, y)
@@ -576,7 +710,7 @@ def landmarks(entries: list[dict], features: list[Feature], ground) -> tuple[lis
             "lat": round(float(lat), 6), "lon": round(float(lon), 6), "turn": turn, "rank": entry["rank"],
             "top": round(max(top(whole), roof_top(whole, outline)), 1),
             "shape": whole, "phases": phases, "built": entry["built"], "text": entry["text"],
-            "sources": [wiki(entry["wiki"])], "evidence": entry["evidence"],
+            "sources": [wiki(title) for title in (entry["wiki"], *entry.get("also", []))], "evidence": entry["evidence"],
         }
         if "earlier" in entry:
             name, until = entry["earlier"]

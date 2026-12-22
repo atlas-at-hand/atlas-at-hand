@@ -9,7 +9,7 @@ from atlas.fetch import Download
 SOURCE_ID = "ghs-built-s-r2023a"
 EPOCHS = tuple(range(1975, 2021, 5))
 # Tiles of 1,000 by 1,000 km, counted from the map's north-west corner.
-TILES = ("R5_C21",  # Istanbul
+TILES = ("R5_C21",  # Istanbul, Athens, Knossos, Ephesus and Corinth
          "R6_C21",  # Cairo and Alexandria
          "R5_C28",  # Beijing and Xi'an
          "R5_C22", "R5_C23",  # Baghdad and Damascus
@@ -41,13 +41,13 @@ TILES = ("R5_C21",  # Istanbul
          "R7_C18",  # Timbuktu
          "R10_C11",  # Quito
          "R4_C19",  # Florence and Bruges
-         "R7_C28",  # Mandalay
+         "R7_C28",  # Mandalay and Bagan
          "R7_C11",  # Havana
          "R5_C12",  # Washington and New York
          "R5_C8",  # Los Angeles
          "R6_C10",  # New Orleans
          "R6_C11",  # Miami
-         "R7_C10",  # Tikal
+         "R7_C10",  # Tikal, Chichen Itza and Palenque
          "R12_C22",  # Great Zimbabwe
          "R5_C11",  # Cahokia
          "R2_C20")  # Umeå

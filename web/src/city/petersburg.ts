@@ -223,6 +223,8 @@ const SLOPE: Surface = { material: MATERIAL.grass, colour: [98, 108, 64] };
 const FACED = {
   brick: { material: MATERIAL.blocks, colour: [156, 86, 64] },
   granite: { material: MATERIAL.blocks, colour: [160, 132, 122] },
+  // The grey coral limestone of Havana's forts.
+  limestone: { material: MATERIAL.blocks, colour: [166, 156, 138] },
 } satisfies Record<string, Surface>;
 
 /** The side of a ring that runs anticlockwise looks out to its right. */
@@ -285,8 +287,8 @@ export function bastions(out: Solids, shape: Of<'bastions'>, { from, to }: Phase
     const [nx, ny] = outward(a, b);
     const toward = ((face?.toward ?? 180) * Math.PI) / 180;
     const stone = face?.stone ?? Infinity;
-    const granite = face?.granite !== undefined && nx * Math.sin(toward) + ny * Math.cos(toward) > 0.17 ? face.granite : Infinity;
-    const spans: [number, number, Surface | null][] = [[from, stone, null], [stone, granite, FACED.brick], [granite, to, FACED.granite]];
+    const granite = face?.granite !== undefined && (shape.facing !== undefined || nx * Math.sin(toward) + ny * Math.cos(toward) > 0.17) ? face.granite : Infinity;
+    const spans: [number, number, Surface | null][] = [[from, stone, null], [stone, granite, FACED.brick], [granite, to, shape.facing ? FACED[shape.facing] : FACED.granite]];
     for (const [start, end, skin] of spans) {
       const [shown, until] = [Math.max(start, from), Math.min(end, to)];
       if (shown >= until) continue;
