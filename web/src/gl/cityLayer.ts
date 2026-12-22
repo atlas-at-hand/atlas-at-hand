@@ -938,12 +938,13 @@ export class CityLayer {
     const { ground, way } = this.programs;
     this.use(ground, seen, haze);
     gl.uniform2fv(ground.at('yearCode'), yearCodes(this.year, index.old_years));
-    const { ages, paved, green, roofs, dry = 0, slopes = 0, wetland = WETLAND, waysBelow = HOUSES_BELOW, yardsAround = YARDS_AROUND, banks = 1, canals = 0, quaysWithin = 4_500, paddies = 0, silt = 0, lawns = 0, paddyGrid, fields = 0 } = GROUNDS[this.city.id];
+    const { ages, paved, green, roofs, dry = 0, slopes = 0, wetland = WETLAND, waysBelow = HOUSES_BELOW, yardsAround = YARDS_AROUND, banks = 1, canals = 0, quaysWithin = 4_500, denseAround = [0, 0], paddies = 0, silt = 0, lawns = 0, paddyGrid, fields = 0 } = GROUNDS[this.city.id];
     const { stone, asphalt, wild, ...rest } = ages(this.year);
     const ownFields = this.made!.textures.fields ? fields : 0;
     for (const [name, value] of Object.entries({ yards: 0, strips: 0, ...rest, ownFields, fieldCode: fieldCode(this.year), wildness: wild, stoned: stone, asphalted: asphalt, green, dry, slopes, banks, canals, quaysWithin, paddies, siltAlpha: silt, lawns, sea: index.sea ? 1 : 0, tide: index.tide ?? 0, tideBelow: index.tide_below ?? 10, seaBelow: index.sea_below ?? 1e6 })) gl.uniform1f(ground.at(name), value);
     gl.uniform4fv(ground.at('keeps'), paved);
     gl.uniform4fv(ground.at('yardsAround'), yardsAround);
+    gl.uniform2fv(ground.at('denseAround'), denseAround);
     gl.uniform4fv(ground.at('wetland'), wetland);
     gl.uniform4fv(ground.at('paddyGrid'), paddyGrid ? [...paddyGrid.at, paddyGrid.side, paddyGrid.turn] : [0, 0, 0, 0]);
     gl.uniform4fv(ground.at('paddyBox'), paddyGrid?.box ?? [0, 0, 0, 0]);

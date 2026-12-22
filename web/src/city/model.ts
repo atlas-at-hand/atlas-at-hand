@@ -573,6 +573,25 @@ export type Shape =
       kind: 'toscana'; width: number; depth: number; height: number; transept?: number; open?: boolean; front?: 'marble' | 'gothic' | 'rough' | 'plaster' | 'stone';
       tower?: { x: number; y: number; side: number; height: number; top?: number }; dome?: { along: number; diameter: number; drum: number; top: number };
     }
+  /**
+   * Bruges (bruges.ts). The halls around their court under roofs up to `height`, and the belfry in the middle of their front,
+   * `side` wide up to `top`: over a stone foot of `wood`, two storeys under a `spire`, or the octagon with its `steeple`, bare or with its `crown`.
+   */
+  | { kind: 'halletoren'; width: number; depth: number; height: number; side: number; top: number; built?: 'wood' | 'spire' | 'steeple' | 'octagon' | 'crown' }
+  /** A gate between two towers `tower` across, `width` over both, their eaves at `height`. `fore` is the gate on the bridge before it: metres ahead, width and height. */
+  | { kind: 'stadspoort'; width: number; depth: number; height: number; tower: number; square?: boolean; white?: boolean; flat?: boolean; fore?: [ahead: number, width: number, height: number] }
+  /** A Gothic town hall, its roof from `eaves` up to `height`, with turrets along its front and a bell turret up to `bell`. */
+  | { kind: 'raadhuis'; width: number; depth: number; height: number; eaves: number; turrets?: number; bell?: number }
+  /** A church of Flanders: naves of one height, or a `high` one between aisles, a transept that wide, a `choir` over that share of its depth, and a tower at metres right and ahead of its middle. */
+  | {
+      kind: 'kerk'; width: number; depth: number; height: number; naves?: 1 | 2 | 3; high?: boolean; transept?: number; choir?: number; ambulatory?: boolean;
+      stone?: 'brick' | 'sand' | 'tournai'; roof?: 'slate' | 'tiles';
+      tower?: { at: [x: number, y: number]; side: number; height: number; top: number; tip?: 'spire' | 'brick' | 'pyramid' | 'saddle' | 'crown' | 'flat' };
+    }
+  /** The town's crane with its two tread wheels. */
+  | { kind: 'kraan'; width: number; depth: number; height: number }
+  /** A post mill, the ridge of its house at `height`, with sails that long from tip to tip. */
+  | { kind: 'staakmolen'; width: number; depth: number; height: number; sails?: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte';

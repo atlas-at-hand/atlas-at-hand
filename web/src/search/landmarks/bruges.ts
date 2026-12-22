@@ -1,0 +1,25 @@
+// Names readers may look for that differ from the ones shown, for Bruges and its landmarks (search.ts).
+
+export default {
+  Bruges: 'Brugge Bryggia Brügge Brujas Brugia Venice of the North',
+  'Belfry and Halls': 'Belfort van Brugge Hallen Hallentoren Belfry of Bruges bell tower Market Hall', 'Water Hall': 'Waterhalle', 'Town Hall': 'Stadhuis van Brugge',
+  'Basilica of the Holy Blood': 'Heilig-Bloedbasiliek Sint-Basilius Saint Basil', "Saint Donatian's Cathedral": 'Sint-Donaaskathedraal Sint-Donaaskerk Saint Donatus',
+  'Old Civil Registry': 'Oude Civiele Griffie', 'Palace of the Liberty of Bruges': 'Brugse Vrije Landhuis van het Brugse Vrije Franc of Bruges', "Provost's House": 'Proosdij',
+  'Provincial Court': 'Provinciaal Hof', 'Breydel and De Coninck': 'Jan Breydel en Pieter de Coninck Markt statue Battle of the Golden Spurs',
+  'Church of Our Lady': "Onze-Lieve-Vrouwekerk Michelangelo Madonna of Bruges tomb of Charles the Bold", "Saint Salvator's Cathedral": 'Sint-Salvatorskathedraal',
+  "Saint James's Church": 'Sint-Jakobskerk', "Saint Giles's Church": 'Sint-Gilliskerk Hans Memling', "Saint Anne's Church": 'Sint-Annakerk', "Saint Walburga's Church": 'Sint-Walburgakerk',
+  'Magdalene Church': 'Heilige Magdalenakerk Sint-Magdalena', 'Jerusalem Church': 'Jeruzalemkerk Adornes Kantcentrum Lace Centre', 'Our Lady of the Pottery': 'Onze-Lieve-Vrouw ter Potterie Potterie Museum',
+  "Saint John's Hospital": 'Sint-Janshospitaal Memling Museum Hans Memling', Beguinage: 'Begijnhof Ten Wijngaerde Béguinage Wijngaard', 'Eekhout Abbey': 'Eekhoutabdij',
+  'Dominican Friary': 'Predikherenklooster', 'Augustinian Friary': 'Augustijnenklooster', 'Franciscan Friary': 'Minderbroeders', 'Abbey of the Dunes': 'Duinenabdij Grootseminarie Great Seminary Ten Duinen',
+  'English Convent': 'Engels Klooster Nazareth', 'Bogarden School': 'Bogardenschool', "Burghers' Lodge": 'Poortersloge Beertje van de Loge', 'Toll House': 'Tolhuis Pijndershuisje',
+  'Genoese Lodge': 'Genuese Loge Saaihalle Friet Museum', 'House of Van der Beurze': 'Huis ter Beurze bourse stock exchange', 'House of the Easterlings': 'Oosterlingenhuis Hanseatic League Hansa Kontor',
+  'The Crane': 'Stadskraan Kraanplein Kraanrei', 'Bladelin Court': 'Hof Bladelin Medici Bank', "Princes' Court": 'Prinsenhof Duke of Burgundy palace', Gruuthuse: 'Gruuthusemuseum Lodewijk van Gruuthuse',
+  "Tanners' House": 'Huidenvettershuis Huidenvettersplein Rozenhoedkaai', 'Fish Market': 'Vismarkt', "Saint Sebastian's Guild": 'Schuttersgilde Sint-Sebastiaan archers', Kruispoort: "Holy Cross Gate Porte Sainte-Croix",
+  Gentpoort: 'Ghent Gate', Smedenpoort: "Blacksmiths' Gate", Ezelpoort: "Donkey's Gate Oostendse Poort Ostend Gate", 'Powder Tower': 'Poertoren Minnewater', 'Lock House': 'Sashuis Minnewater Lake of Love',
+  "Saint John's House Mill": 'Sint-Janshuismolen windmill', 'Bonne Chière Mill': 'Bonne-Chieremolen windmill', 'Koelewei Mill': 'Koeleweimolen windmill', 'New Parrot Mill': 'Nieuwe Papegaai windmill',
+  'City Theatre': 'Koninklijke Stadsschouwburg', 'Groeninge Museum': 'Groeningemuseum Jan van Eyck Flemish Primitives', Concertgebouw: 'concert hall', 'Bruges Station': 'Station Brugge railway station',
+  'Town Hall of Damme': 'Stadhuis van Damme', 'Our Lady of Damme': 'Onze-Lieve-Vrouw-Hemelvaartkerk Damme', 'Fort van Beieren': 'Fort of Bavaria', 'Castle of Male': 'Slot van Male Sint-Trudoabdij',
+  'Ter Doest Abbey': 'Abdij Ter Doest', 'Barn of Ter Doest': 'Schuur van Ter Doest tithe barn', "Saint Andrew's Abbey": 'Sint-Andriesabdij Zevenkerken', "Saint Peter's Abbey": 'Sint-Pietersabdij Steenbrugge',
+  'Loppem Castle': 'Kasteel van Loppem King Albert', 'Jan Breydel Stadium': 'Jan Breydelstadion Club Brugge Cercle Brugge', 'Town Hall of Sluis': 'Belfort van Sluis Sluys', 'Castle of Sluis': 'Kasteel van Sluis Sluys',
+  'Visart Lock': 'Visartsluis Zeebrugge', 'Lighthouse of the Mole': 'Zeebrugge raid Mole lighthouse',
+} satisfies Record<string, string>;

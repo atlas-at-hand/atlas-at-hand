@@ -367,6 +367,11 @@ export const CITIES = [
     id: 'florence', lat: 43.77, lon: 11.254, reach: 13_000,
     home: { lat: 43.7705, lon: 11.2555, height: 3_000, tilt: 60, heading: 335 },
   },
+  {
+    // From over the Minnewater, north along the Reie to the three towers and the belfry.
+    id: 'bruges', lat: 51.26, lon: 3.23, reach: 13_000,
+    home: { lat: 51.2085, lon: 3.2262, height: 2_100, tilt: 60, heading: 12 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

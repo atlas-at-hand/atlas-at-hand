@@ -170,6 +170,7 @@ uniform float slopes;
 uniform float banks;
 // How far from the middle quays take the sand from the banks.
 uniform float quaysWithin;
+uniform vec2 denseAround;
 // 1 where narrow water is as dark as deep water and mirrors less.
 uniform float canals;
 // 1 where the fields are wet rice, in small level beds between banks of earth.
@@ -407,7 +408,7 @@ void main() {
   vec3 paved = mix(earth, stone, stoned);
   paved = mix(paved, asphalt, asphalted * smoothstep(keeps.z, keeps.w, length(at.xy - keeps.xy)));
   // Gardens inside the blocks of today.
-  paved = mix(paved, grass * 0.9, modern * (0.75 - 0.62 * dry) * smoothstep(1300.0, 2400.0, length(at.xy)) * smoothstep(0.56, 0.68, clouds(at.xy / 38.0)));
+  paved = mix(paved, grass * 0.9, modern * (0.75 - 0.62 * dry) * smoothstep(1300.0, 2400.0, length(at.xy - denseAround)) * smoothstep(0.56, 0.68, clouds(at.xy / 38.0)));
   paved = mix(paved, mix(grass, wood, 0.4), modern * smoothstep(0.35, 0.65, ground.g) * 0.95);
   // Kitchen gardens and orchards behind the houses before our time, fewer in the crowded middle.
   paved = mix(paved, grass * 0.92, yards * smoothstep(yardsAround.z, yardsAround.w, length(at.xy - yardsAround.xy)) * smoothstep(0.42 - 0.3 * lawns, 0.6 - 0.3 * lawns, clouds(at.xy / 30.0 + 5.0)));

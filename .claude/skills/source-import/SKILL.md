@@ -674,3 +674,17 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### usgs-3dep-13-new-orleans-2026
 
 - Four tiles of one degree from the USGS's public bucket (`prd-tnm`), NAD83 longitude and latitude, metres above NAVD88. The tiles have no published md5, so the lock holds the first download's SHA-256 only. Most of the city lies below 0, down to about -3 m in Lakeview and New Orleans East, and the levees and floodwalls of today stand out. Lake Pontchartrain lies flat at -0.6 m, and the river has no single level, so the map draws all water at 0.
+
+### openstreetmap-belgium-2026 and openstreetmap-zeeland-2026
+
+- Geofabrik cuts both extracts near the border, so the ground around Sluis is only in Zeeland's. Bruges reads both. A way that crosses the border can be in both, so keep each number once.
+
+### dhmv-2-bruges
+
+- Ask the coverage service for version 1.0.0. Version 2.0.1 wraps its GeoTIFF in a MIME message. Squares of more than a few kilometres at 1 metre time out; `RESX` and `RESY` take one cell of each block without averaging.
+- Heights count from the Belgian datum TAW, 2.33 metres below the mean sea.
+
+### onroerend-erfgoed-bruges-2026
+
+- The map service has the outlines but no dates. The web interface filters on one term of its list of dates at a time, 50 buildings to a page, and a wider term also returns the buildings of the narrower ones below it.
+- A date can be that of a front, of a core behind it or of a rebuilding. Many outlines are whole blocks or streets, which say nothing of one house.

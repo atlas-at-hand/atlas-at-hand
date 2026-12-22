@@ -59,11 +59,12 @@ KINDS = ("hut", "house", "insula", "brick", "domus", "medieval", "tower", "palaz
          "marrakshi",
          "harled", "ashlar",
          "swedish_log", "swedish_red", "swedish_plastered", "danish_thatched", "danish_tiled", "danish_brick",
-         "tuscan")
+         "tuscan",
+         "flemish", "flemish_wooden")
 KIND = {name: i for i, name in enumerate(KINDS)}
 # Styles whose HIP roof over four corners web/src/city/tiles.ts draws as a gable instead: a ridge along the two longer
 # sides, as high as the hip's rise, with the wall going up to it at both ends. `roofed` gives them that roof.
-GABLED = ("swedish_log", "swedish_red", "swedish_plastered", "danish_thatched", "danish_tiled", "danish_brick")
+GABLED = ("swedish_log", "swedish_red", "swedish_plastered", "danish_thatched", "danish_tiled", "danish_brick", "flemish", "flemish_wooden")
 # Flat; sloping up to a ridge from all sides; sloping down on both sides of a ridge between the outline and one court;
 # steep along the outline and every court with a flat top, as Mansart built them.
 FLAT, HIP, RING, MANSARD = 0, 1, 2, 3
