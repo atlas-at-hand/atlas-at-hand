@@ -23,6 +23,7 @@ import { reedboat, reedhall, shaftgrave, shelter, ziggurat } from './ur';
 import { boulders, daga, monoliths, stonecone } from './zimbabwe';
 import { caballitos, ciudadela, huaca } from './chimu';
 import { beehive, liongate, palatial, postern, rundbau, shaftgraves } from './mycenae';
+import { bentpyramid, heap, lying, niched, qasr, sedcourt, steppyramid, suntemple } from './memphis';
 import { battistero, comune, fiore, giotto, ottagono, PIETRAFORTE, shopbridge, toscana } from './florence';
 import { khmer } from './angkor';
 import { balloons, compound, talud } from './teotihuacan';
@@ -426,6 +427,14 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'palatial': return palatial(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'postern': return postern(out, shape);
     case 'rundbau': return rundbau(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'steppyramid': return steppyramid(out, shape, look);
+    case 'bentpyramid': return bentpyramid(out, shape, look);
+    case 'heap': return heap(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'suntemple': return suntemple(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'niched': return niched(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'lying': return lying(out, shape, look);
+    case 'qasr': return qasr(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'sedcourt': return sedcourt(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

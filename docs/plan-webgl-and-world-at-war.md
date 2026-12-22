@@ -1352,6 +1352,19 @@ A plain with four towns that lead in turn, from the farmers of Lerna about 6000 
 - **Speed:** on an M1 MacBook with 8 GB while the map turns over the town, in a large sharp window: 28 frames a second over Mycenae in 1241 BCE (34 ms and 1.1 million triangles), 25 over Argos in 165 (37 ms, 3.3 million) and 19 over Nafplio today (51 ms, 1.9 million). Other cities were being built at the time, which slowed it, so measure again on a quiet computer. It has not been measured on a real phone.
 - **Size:** 7.7 MB on disk for all dates. Deriving takes about a minute and a half.
 
+## The city of Memphis in Egypt (2026-12-22)
+
+The first capital of a united Egypt with the cemeteries of its people on the edge of the desert, from the White Walls about 3100 BCE to today in 34 stages: the great tombs of the 1st dynasty, the Gisr el-Mudir, Djoser and the first pyramid, two step pyramids left unfinished, Sneferu at Dahshur, Shepseskaf's bench, Abusir and the temples of the sun, Unas and the Pyramid Texts, Pepi I and the name Men-nefer, Pepi II, the broken kingdom, the brick pyramids, the Hyksos, the princes and Peru-nefer, Tutankhamun's court, Ramesses II and the house of Ptah, Merenptah, the Libyan kings, the Assyrians in 671 BCE, the Persians, the last Egyptian kings, Alexander, the decree of 196 BCE, Strabo's time, the legion, the monks of Jeremiah, Fustat, Abd al-Latif, Mariette, Petrie and the spa of Helwan, the colossus that left for Cairo and today.
+
+- **What is known:** 155 landmarks. The pyramids and tombs stand where OpenStreetMap or the articles have them, with their published sizes, and big pyramids are seen being built, whole, bare and as heaps. Eight new shapes draw step pyramids, the Bent Pyramid, heaps, temples of the sun, tombs with niches, a lying giant, a palace on its platform and the court of the Sed festival.
+- **What is estimated:** the whole living town, its wall, all streets, the villages, the harbours, the first temple of Ptah, all of the great temple but its west hall, the years in which casings and temples went, and the line and years of every old bed of the Nile.
+- **The river:** two beds before today's, after the Survey of Memphis, and a western arm along the pyramids that shrinks in three steps, after an article of 2024 on the Ahramat Branch. The temples in the valley stand at its water.
+- **Debated, and said so in the texts:** who founded the city, what the White Walls were, where the port of Peru-nefer lay, when Alexander was crowned, and how many people lived here: published figures for the Old Kingdom go from 6,000 to 30,000.
+- **The seam with Cairo:** the two squares meet at about 29.917 N. Giza belongs to Cairo. SEAMTEXT
+- **Known flaws:** the summer flood is not drawn, nor that the plain has risen by several metres. The deep shaft of Zawyet el-Aryan and the galleries under the desert show only as doors or low ground.
+- **Speed:** SPEEDTEXT
+- **Size:** SIZETEXT
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

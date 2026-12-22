@@ -491,6 +491,11 @@ CORINTH = City("corinth", 37.9130, 22.8980, first=-6499)
 # Tiryns, Midea and Lerna. The finer ground lies in the north, under Mycenae and the Heraion of Argos.
 MYCENAE = City("mycenae", 37.6500, 22.7600, first=-5999, fine=(300.0, 7200.0))
 
+# In the fields south-west of Mit Rahina, so that the pyramids of Zawyet el-Aryan, Abu Gorab and Abusir in the north, Saqqara, Dahshur and Mazghuna
+# in the south, and Helwan across the Nile all lie on the ground. The finer ground lies north of the middle, under the ruins of Memphis, North
+# Saqqara and Abusir. Giza lies just north of it, on Cairo's ground. The fields lie some 20 m up, the desert plateau 40 to 60 m.
+MEMPHIS = City("memphis", 29.8350, 31.2250, first=-3099, base=20.0, fine=(680.0, 3890.0))
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
