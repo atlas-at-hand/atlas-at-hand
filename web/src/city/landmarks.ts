@@ -64,7 +64,7 @@ import { estelas, peten, platform, twins, vaulted } from './tikal';
 import { hittite } from './hattusa';
 import { harappan, khuhi, thul } from './mohenjo';
 import { octagon, portico, sheds, shrine } from './portico';
-import { ragged } from './ruins';
+import { ragged, Remains, stands } from './ruins';
 import { cavea, stade } from './seats';
 import { liberty, setback } from './newyork';
 import { circle, dice, oval, rectangle, Solids } from './solids';
@@ -92,15 +92,31 @@ const TRODDEN: Surface = { material: MATERIAL.plain, colour: [176, 158, 128] };
 /** Kinds whose towers, path or trace are in metres east and north of the place (placed() in landmarks.py), whatever its turn. */
 const UNTURNED = new Set<Shape['kind']>(['fort', 'bazaar', 'bastions', 'ark', 'arg', 'manar', 'turrets', 'teak', 'takht', 'crag', 'sphinxes']);
 
+type Drawn = Pick<Landmark, 'at' | 'turn' | 'shape' | 'phases' | 'outline'> & { id?: string };
+
 /** Add everything a landmark was, each phase with its years. */
-export function addLandmark(out: Solids, landmark: Pick<Landmark, 'at' | 'turn' | 'shape' | 'phases' | 'outline'>): void {
+export function addLandmark(out: Solids, landmark: Drawn): void {
   for (const phase of landmark.phases) {
-    out.shown(phase.from, phase.to);
-    const shape = phase.shape ?? landmark.shape;
-    const { at: [x, y, z], turn } = landmark;
-    out.at({ x, y, z, turn: UNTURNED.has(shape.kind) ? 0 : turn });
-    draw(out, shape, phase, landmark);
+    if ((phase.look === 'ruin' || phase.look === 'floor') && !stands(landmark, phase) && drawnWhole(landmark, phase)) {
+      add(new Remains(out, phase.look === 'floor'), landmark, { ...phase, look: 'whole' });
+    } else add(out, landmark, phase);
   }
+}
+
+function add(out: Solids, landmark: Drawn, phase: Phase): void {
+  out.shown(phase.from, phase.to);
+  const shape = phase.shape ?? landmark.shape;
+  const { at: [x, y, z], turn } = landmark;
+  out.at({ x, y, z, turn: UNTURNED.has(shape.kind) ? 0 : turn });
+  draw(out, shape, phase, landmark);
+}
+
+/** Whether a landmark's shape does not know the look of a phase, and draws the whole building for it. */
+function drawnWhole(landmark: Drawn, phase: Phase): boolean {
+  const [now, whole] = [new Solids(), new Solids()];
+  add(now, landmark, phase);
+  add(whole, landmark, { ...phase, look: 'whole' });
+  return now.count === whole.count && now.gathered.every((byte, i) => byte === whole.gathered[i]);
 }
 
 function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 'at' | 'turn' | 'outline'>): void {
