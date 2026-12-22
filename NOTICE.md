@@ -657,6 +657,20 @@ CC BY 4.0), changed, and the heights of the ground from the same Copernicus
 WorldDEM-30 as at Constantinople, with the same terms. The texts, landmarks and
 outlines in `content/mandalay/` are the atlas's own.
 
+The houses, streets, waters, fields and trees of Teotihuacan (`teotihuacan/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap, Google Open Buildings and
+Microsoft. Overture offers them under the Open Database License, and so are
+these. The heights and years of many of today's houses come from GHS-BUILT-H and
+GHS-BUILT-S R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed, and the heights of the ground from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms. How far the ancient city reached is read by
+eye from figure 1 of N. Sugiyama, S. Sugiyama, T. Catignani, A. Z. Chase and
+J. C. Fernandez-Diaz, "Humans as geomorphic agents: Lidar detection of the past,
+present and future of the Teotihuacan Valley, Mexico", PLOS ONE 16(9), 2021,
+e0257550, CC BY 4.0, changed. The texts, landmarks and outlines in
+`content/teotihuacan/` are the atlas's own.
+
 The houses, streets, canals and trees of Herat (`herat/` in a release) are
 derived from OpenStreetMap, under the Open Database License, and so are these.
 The heights of the ground come from the same Copernicus WorldDEM-30 as at

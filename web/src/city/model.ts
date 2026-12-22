@@ -635,6 +635,18 @@ export type Shape =
   | { kind: 'meru'; diameter: number; height: number }
   | { kind: 'pahto'; side: number; height: number }
   | { kind: 'chinthe'; height: number; gap: number }
+  /**
+   * Teotihuacan (teotihuacan.ts). A platform of `tiers` bodies, plain slopes or each with a `tablero`, up to a flat `top` ([width, depth]). `stair` is the width
+   * of its stair, `sides` gives it one on every side, `front` is the platform built against its front ([width, depth, height]), `shrine` the height of the
+   * temple on top, and `heads` rows of stone serpents' heads. An apartment compound with columns and rows of `patios`, as a ruin under sheet roofs with `cover`.
+   * Balloons, each at metres to the right, in front and up, with its width.
+   */
+  | {
+      kind: 'talud'; width: number; depth: number; height: number; tiers?: number; top?: [width: number, depth: number]; tablero?: boolean; stair?: number; sides?: boolean;
+      front?: [width: number, depth: number, height: number]; shrine?: number; colour?: 'red' | 'white'; heads?: 'all' | 'front';
+    }
+  | { kind: 'compound'; width: number; depth: number; height: number; patios: [columns: number, rows: number]; paint?: 'white' | 'red' | 'stone'; cover?: boolean }
+  | { kind: 'balloons'; at: [right: number, ahead: number, up: number, width: number][] }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte';

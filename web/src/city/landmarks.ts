@@ -11,6 +11,7 @@ import { bowstring, urns } from './hue';
 import { chinthe, kaunghmu, meru, pahto, pyatthat, stelae, teak, turrets } from './mandalay';
 import { battistero, comune, fiore, giotto, ottagono, PIETRAFORTE, shopbridge, toscana } from './florence';
 import { khmer } from './angkor';
+import { balloons, compound, talud } from './teotihuacan';
 import { niche, tianshu } from './luoyang';
 import { chedi, pom, prang, prasat, swing, ubosot, wings } from './bangkok';
 import { dagoba, dian, egg, gatehouse, loop, nest, pagoda, roundhall, stele, tvtower } from './beijing';
@@ -306,6 +307,9 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'meru': return meru(out, shape, look);
     case 'pahto': return pahto(out, shape, look);
     case 'chinthe': return chinthe(out, shape, look);
+    case 'talud': return talud(out, shape, look);
+    case 'compound': return compound(out, shape, look);
+    case 'balloons': return balloons(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

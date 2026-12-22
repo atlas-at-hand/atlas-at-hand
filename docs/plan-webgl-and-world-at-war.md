@@ -1067,6 +1067,17 @@ The royal cities of Burma around Mandalay, from the pagoda Shwekyimyint of 1167 
 - **Speed** on an M1 MacBook with 8 GB while the map turns over the walled city, in a large sharp window: 27 frames a second today (36 ms and 3.1 million triangles) and 25 in 1880 (39 ms, 3.4 million). It has not been measured on a real phone.
 - **Size:** 11 MB on disk for all dates. Deriving takes 140 seconds.
 
+## The city of Teotihuacan (2026-12-22)
+
+The city of the great pyramids in Mexico, from farming villages in 600 BCE to today in 32 stages: the first town, the avenue, the pyramids of the Sun and the Moon as they grew, the Ciudadela and the sacrifices under the temple of the Feathered Serpent, the compounds, the quarters of people from Oaxaca and the Gulf coast, Tikal in 378, the city at its height, the dry years, the great fire of about 550, the smaller town after it, the villages among the ruins, the Acolhua and the Aztecs, the battle of Otumba in 1520, the convents, the first dig, the floods at Acolman, the railway, Batres, Gamio, the great project of the 1960s, UNESCO in 1987 and the site of today.
+
+- **What is known:** 137 landmarks. The pyramids, the platforms along the avenue and the excavated compounds stand where today's map has them, and the pyramids grow in the steps that archaeologists found inside them. Three new shapes draw the platforms (`talud`), the compounds (`compound`) and the balloons over the ruins, and one new house style the ordinary compounds. Today's 62,000 houses and blocks are Overture's outlines, joined where they stand close together.
+- **What is estimated:** about 2,000 compounds on the city's grid. Their number and the grid are known, but no open map places each one, so they are laid out by rule. How far the city reached is read by eye from an overview map under CC BY 4.0. Every ordinary house of other ages, the villages, the numbers of people in each age, the old bed of the San Juan, the lake's shore, the woods and the fields of every age are estimates too, and so are the heights and colours of the temples. The villages' churches carry guessed years, and their texts say so.
+- **Dates:** scholars differ by 50 to 100 years. The map follows the newer dates, with the fire about 550, and the texts name the older ones.
+- **Known flaws:** the rivers are drawn about three times as wide as they are, and with water in them, though they are dry for most of the year. The ground under the pyramids is a plane through what lies around them.
+- **Speed:** 60 frames a second in 450, with 0.8 million triangles, and 58 today, in a window of 1440 by 900.
+- **Size:** 7 MB in all, derived in about a minute.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

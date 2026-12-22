@@ -206,6 +206,9 @@ const STYLES: Style[] = [
     { gable: true, stepped: 55, tiled: 92, roofs: some('#b5623f', '#a85a3c', '#bf6e49', '#9c5540', '#b4694b', '#8f4f3c'), flats: some('#8a837a', '#968e84', '#7d776f') }),
   style(MATERIAL.timber, 1.9, 2.7, some('#8a7358', '#78634c', '#cbb893', '#6a5743', '#b8a37e', '#9a8263'),
     { gable: true, tiled: 95, roofs: some('#8f7a54', '#83704d', '#9a8560', '#7a6a55', '#a3694c', '#6f6355'), flats: some('#83704d', '#7a6a55') }),
+  // teotihuacano (the apartment compounds of Teotihuacan: blind walls of adobe and volcanic stone under lime plaster, most of them
+  // white and some painted red, under flat roofs of plaster)
+  style(MATERIAL.plain, 0, 0, some('#ece5d2', '#e6ddc6', '#efe9da', '#e0d5bb', '#e9e1cd', '#a9493a', '#c98f78', '#dccfb2'), { flats: some('#d9cfb8', '#cfc4ab', '#e0d7c3', '#c8bca2') }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, of a tree, and of a house drawn as a block. */
