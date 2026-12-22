@@ -127,7 +127,7 @@ def test_the_landmarks_that_mycenae_brought_take_their_land():
     # The passage runs out of the front, here to the east.
     west, _, east, _ = landmarks.footprint(tomb, "whole", 0, 0, 90, None).bounds
     assert east > 36 and west > -15
-    assert {"beehive", "liongate", "shaftgraves", "palatial", "corbel", "rundbau"} <= landmarks.KINDS
+    assert {"beehive", "liongate", "shaftgraves", "palatial", "postern", "rundbau"} <= landmarks.KINDS
 
 
 def test_towns_grow_outward_and_the_oldest_cover_reaches_the_first_ones():

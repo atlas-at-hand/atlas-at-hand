@@ -268,7 +268,7 @@ export function palatial(out: Solids, { width, depth, height, court: [cw, cd] }:
  * A passage `width` wide and `depth` long through a wall of boulders `height` high, under a vault that comes to a point, with a dark way in to
  * the front. `steps` go down inside it, and `bays` are the doors of the rooms along its left side.
  */
-export function corbel(out: Solids, { width, depth, height, bays = 0 }: Of<'corbel'>): void {
+export function postern(out: Solids, { width, depth, height, bays = 0 }: Of<'postern'>): void {
   const [half, d] = [width / 2, depth / 2];
   const thick = Math.max(1.6, height * 0.45);
   const [spring, peak] = [height * 0.4, height * 0.86];

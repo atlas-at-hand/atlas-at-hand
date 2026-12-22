@@ -1,0 +1,426 @@
+# The landmarks of Great Zimbabwe and the country around it, with the recipe each one is drawn from (web/src/city/landmarks.ts knows the shapes).
+# The keys are explained at the top of content/rome/landmarks.yaml. New here (web/src/city/zimbabwe.ts): the daga, a round house of clay
+# under thatch, of which rain leaves the stump of the wall (ruin) and at last the floor; the stonecone, a solid tower of dry stone; monoliths,
+# standing stones in a row, with or without birds; and boulders. The walls themselves are lines in walls.yaml. The named enclosures are marked by a
+# house of clay whose place and size are guesses. Hall's book of 1905 gives most sizes, from before the repairs of the 20th century.
+
+- {id: conical-tower, name: "Conical Tower", at: [-20.273068, 30.934573], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: stonecone, diameter: 5.5, height: 9.1, crown: 2.2},
+   phases: [[1350, now, whole]], built: "14th century (the year is an estimate)",
+   text: "A solid tower of stone laid without mortar, 5.5 m across its foot and about 9 m high, between the outer wall and an older inner wall. Diggers looked for a room in it and found none. What it stood for is not known; a grain store, a sign of plenty, is one guess. It is on the coat of arms of Zimbabwe.", wiki: "Great Zimbabwe"}
+- {id: small-tower, name: "Small Conical Tower", at: [-20.273162, 30.934525], turn: 0, rank: 3, evidence: excavated,
+   shape: {kind: stonecone, diameter: 1.9, height: 3.2, crown: 0.9},
+   phases: [[1350, 1890, whole], [1890, now, whole, {kind: stonecone, diameter: 1.9, height: 0.9, crown: 1.6}]], built: "14th century (the year and the first height are estimates)",
+   text: "A second, much smaller cone beside the great one. It was almost whole in 1891. In the years after, the trunk of a large tree pushed its top over.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: great-enclosure, name: "Great Enclosure", at: [-20.272771, 30.934429], turn: 0, rank: 1, evidence: inferred,
+   shape: {kind: daga, diameter: 9.5, height: 7, veranda: true},
+   phases: [[1290, 1470, whole], [1470, 1902, ruin], [1902, now, floor]], built: "13th and 14th centuries (the house and its years are estimates)",
+   text: "The largest building of its age in southern Africa: an oval of dry stone about 250 m around, up to 11 m high and 5 m thick on its eastern side. It was put up in the 13th and 14th centuries, around older walls. Houses of clay stood inside. Some take it for a royal home, others for a place of rites. This house in it is drawn by guess.", wiki: "Great Zimbabwe"}
+- {id: enclosure-1, name: "Round enclosure (No. 1)", at: [-20.272726, 30.934305], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: daga, diameter: 7.5, height: 5.5, veranda: true},
+   phases: [[1280, 1460, whole], [1460, 1902, ruin], [1902, now, floor]], built: "13th century (the house and its years are estimates)",
+   text: "A round court 17 m across near the north entrance, the best kept of the rooms in the Great Enclosure. Its walls are older than the outer wall beside it, and up to 1.7 m thick.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: enclosure-3, name: "North-west enclosure (No. 3)", at: [-20.272699, 30.934132], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: daga, diameter: 5, height: 4.2},
+   phases: [[1300, 1450, whole], [1450, 1902, ruin], [1902, now, floor]], built: "14th century (the house and its years are estimates)",
+   text: "The yard just inside the north-west entrance. Old men told Hall in 1902 that their people had walled up gaps in the walls some sixty years before, to keep cattle in.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: enclosure-4, name: "West enclosure (No. 4)", at: [-20.272816, 30.934065], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: daga, diameter: 5.5, height: 4.5},
+   phases: [[1300, 1450, whole], [1450, 1902, ruin], [1902, now, floor]], built: "14th century (the house and its years are estimates)",
+   text: "The most westerly yard, wide along the outer wall and narrow towards the middle. Its walls were mostly rubble by 1902.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: enclosure-5, name: "Yard of the west entrance (No. 5)", at: [-20.27296, 30.934113], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: daga, diameter: 6, height: 4.7},
+   phases: [[1310, 1450, whole], [1450, 1902, ruin], [1902, now, floor]], built: "14th century (the house and its years are estimates)",
+   text: "The yard behind the west entrance, about 40 m long beside the outer wall. Low walls once divided it.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: enclosure-6, name: "South-west enclosure (No. 6)", at: [-20.27313, 30.934257], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: daga, diameter: 5.5, height: 4.5},
+   phases: [[1310, 1450, whole], [1450, 1902, ruin], [1902, now, floor]], built: "14th century (the house and its years are estimates)",
+   text: "A yard between the outer wall and the rounded enclosure No. 7. Hall drew several floors of clay here, one above the other.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: enclosure-7, name: "Rounded enclosure (No. 7)", at: [-20.273068, 30.934333], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: daga, diameter: 6.5, height: 5.0},
+   phases: [[1290, 1460, whole], [1460, 1902, ruin], [1902, now, floor]], built: "13th century (the house and its years are estimates)",
+   text: "A court shaped like a quarter of a circle, 17 m long, with two doorways that still stand. A fig tree 15 m high grew in its wall in 1902.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: enclosure-9, name: "Court by the platform (No. 9)", at: [-20.273068, 30.934458], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: daga, diameter: 4.5, height: 3.9},
+   phases: [[1300, 1450, whole], [1450, 1902, ruin], [1902, now, floor]], built: "14th century (the house and its years are estimates)",
+   text: "A small court west of the platform, between the enclosures 7 and 10. Two ways of laying stone meet in its wall.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: enclosure-10, name: "Buried enclosure (No. 10)", at: [-20.272924, 30.934362], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: daga, diameter: 5, height: 4.2},
+   phases: [[1300, 1450, whole], [1450, 1902, ruin], [1902, now, floor]], built: "14th century (the house and its years are estimates)",
+   text: "Farmers of the 19th century filled this court with stones, laid a floor of clay on top and built a round house on it. Nobody knew of the court until it was dug out in August 1902.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: enclosure-12, name: "Enclosure No. 12", at: [-20.272987, 30.934592], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: daga, diameter: 4.5, height: 3.9},
+   phases: [[1320, 1450, whole], [1450, 1902, ruin], [1902, now, floor]], built: "14th century (the house and its years are estimates)",
+   text: "A court beside the wall of the parallel passage, with a low bench of stone along its eastern side.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: enclosure-14, name: "Enclosure No. 14", at: [-20.27287, 30.934583], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: daga, diameter: 6, height: 4.7},
+   phases: [[1300, 1450, whole], [1450, 1902, ruin], [1902, now, floor]], built: "14th century (the house and its years are estimates)",
+   text: "The court where the inner passage opens into the building, about 14 by 13 m.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: enclosure-15, name: "Enclosure No. 15", at: [-20.272771, 30.934506], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: daga, diameter: 4.5, height: 3.9},
+   phases: [[1290, 1450, whole], [1450, 1902, ruin], [1902, now, floor]], built: "13th century (the house and its years are estimates)",
+   text: "In 1903 this court was full of soil, ash and bones to a depth of 3.7 m, with a big tree on top. Below lay floor upon floor of clay, from many generations.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: platform, name: "The Platform", at: [-20.273018, 30.934516], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: rock, width: 4.5, depth: 4, height: 1.5},
+   phases: [[1340, now, whole]], built: "14th century (the year is an estimate)",
+   text: "A raised floor of stone with steps, beside the Conical Tower. What happened on it is not known.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: parallel-passage, name: "Parallel Passage", at: [-20.272906, 30.934702], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: monoliths, count: 1, spacing: 1, height: 0.6},
+   phases: [[1340, now, whole]], built: "14th century (the year is an estimate)",
+   text: "A narrow way between the outer wall and an older inner wall, about 59 m long and in places less than a metre wide. It leads from the north entrance to the Conical Tower, out of sight of the yards inside.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: chevron, name: "Chevron pattern", at: [-20.273041, 30.934784], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: monoliths, count: 2, spacing: 2, height: 1.4},
+   phases: [[1340, now, whole]], built: "14th century (the year is an estimate)",
+   text: "Two rows of slanting stones form a zigzag along the top of the outer wall, on its eastern side only. Tall stones once stood on the wall above them; this pair at the foot of the wall marks the place.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: north-entrance, name: "North Entrance", at: [-20.272564, 30.934381], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: monoliths, count: 2, spacing: 2.2, height: 1.5},
+   phases: [[1330, now, whole]], built: "14th century (the year and the two posts are estimates)",
+   text: "The main way in, with rounded ends of wall on both sides and curved steps built into the wall. The parallel passage starts here.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: west-entrance, name: "West Entrance", at: [-20.272901, 30.933969], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: monoliths, count: 2, spacing: 2.2, height: 1.5},
+   phases: [[1330, now, whole]], built: "14th century (the year and the two posts are estimates)",
+   text: "The way in for today's visitors, and the widest of the three doorways. Its lintel fell long ago.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: northwest-entrance, name: "North-West Entrance", at: [-20.272591, 30.934065], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: monoliths, count: 2, spacing: 2.2, height: 1.5},
+   phases: [[1330, now, whole]], built: "14th century (the year and the two posts are estimates)",
+   text: "The smallest of the three doorways. A passage of walls joins it to the ruins on the north side.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: hill-complex, name: "Western Enclosure", at: [-20.267267, 30.933758], turn: 0, rank: 1, evidence: inferred,
+   shape: {kind: daga, diameter: 8.5, height: 6.5, veranda: true},
+   phases: [[1100, 1450, whole], [1450, 1902, ruin], [1902, now, floor]], built: "from the 11th century (the house and its years are estimates)",
+   text: "The oldest and largest court on the hill, on the edge of a cliff about 27 m high. Its curved western wall is 42 m long on the inside, nearly 8 m high and up to 4.4 m thick. Many layers of clay houses lay in it, one on top of the other. It was probably the home of the first rulers, or a place where rain was prayed for.", wiki: "Great Zimbabwe"}
+- {id: western-towers, name: "Towers and stones on the west wall", at: [-20.267312, 30.933518], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: monoliths, count: 6, spacing: 3.4, height: 2.6},
+   phases: [[1200, now, whole]], built: "12th or 13th century (an estimate)",
+   text: "Small round towers and tall slabs of slate and granite stood in a row on top of the western wall. Sixteen of the slabs were still upright in 1902. They are drawn at the foot of the wall.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: eastern-enclosure, name: "Eastern Enclosure", at: [-20.267267, 30.934391], turn: 0, rank: 1, evidence: inferred,
+   shape: {kind: daga, diameter: 5.5, height: 4.5},
+   phases: [[1150, 1450, whole], [1450, 1902, ruin], [1902, now, floor]], built: "12th century (the house and its years are estimates)",
+   text: "A court among boulders at the hill's eastern end, below a cliff more than 20 m high. Slots in a platform here seem made for the tall posts with birds, and offerings may have been made to them. Its wall carries a band of stones set like teeth.", wiki: "Great Zimbabwe"}
+- {id: birds, name: "Soapstone birds", at: [-20.267231, 30.934285], turn: 20, rank: 1, evidence: inferred,
+   shape: {kind: monoliths, count: 6, spacing: 1.6, height: 1.7, birds: true},
+   phases: [[1330, 1889, whole], [1889, 1891, whole, {kind: monoliths, count: 5, spacing: 1.6, height: 1.7, birds: true}], [1891, now, ruin, {kind: monoliths, count: 3, spacing: 2.4, height: 0.6}]], built: "probably 13th to 15th century (the year is an estimate)",
+   text: "Eight birds carved from soapstone have been found, about 40 cm high, on posts as tall as a person. Most came from the hill's eastern enclosure. Willi Posselt took one in 1889 and Theodore Bent took four more in 1891. Four came home in 1981 and the last in April 2026. Exactly where each one stood is not known.", wiki: "Zimbabwe Bird"}
+- {id: balcony, name: "The Balcony", at: [-20.267132, 30.934304], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: boulders, width: 16, depth: 11, height: 13},
+   phases: [[300, now, whole]], built: "a natural rock, walled from the 12th century",
+   text: "A great boulder that hangs over the eastern enclosure, with a wall along its edge. From here one looks down into the court. A bench behind it leads to a cave.", wiki: "Great Zimbabwe"}
+- {id: cleft-rock, name: "Cleft Rock", at: [-20.267078, 30.934141], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: boulders, width: 22, depth: 9, height: 12},
+   phases: [[300, now, whole]], built: "natural rock",
+   text: "Two walls of granite about 12 m high with a gap of little more than a metre between them. It may have been a way up to the hill from the north.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: bird-rock-hill, name: "Boulders above the Eastern Enclosure", at: [-20.267132, 30.934525], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: boulders, width: 26, depth: 14, height: 17},
+   phases: [[300, now, whole]], built: "natural rock",
+   text: "The granite here split into blocks as large as houses, and the builders ran their walls from one to the next. One boulder has a shape like the soapstone birds, which may be why this end of the hill was chosen.", wiki: "Great Zimbabwe"}
+- {id: south-cliff, name: "South Cliff", at: [-20.267582, 30.933883], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: boulders, width: 70, depth: 14, height: 15},
+   phases: [[300, now, whole]], built: "natural rock",
+   text: "The hill falls away here in a wall of bare rock, about 27 m high. The western enclosure stands on its edge.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: north-boulders, name: "Boulders of the north summit", at: [-20.266835, 30.934026], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: boulders, width: 34, depth: 18, height: 9},
+   phases: [[300, now, whole]], built: "natural rock",
+   text: "Smooth boulders of granite on the northern top of the hill, where chief Mokomo of the Mugabe people had his village in the 19th century.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: west-boulders, name: "Boulders above the Water Gate", at: [-20.266664, 30.933164], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: boulders, width: 26, depth: 16, height: 7},
+   phases: [[300, now, whole]], built: "natural rock",
+   text: "Boulders beside the old way up from the north-west. Walls fill the gaps between them.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: east-boulders, name: "Boulders of the eastern slope", at: [-20.267312, 30.934985], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: boulders, width: 38, depth: 20, height: 9},
+   phases: [[300, now, whole]], built: "natural rock",
+   text: "Blocks of granite that broke from the cliffs and rolled down the slope.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: south-boulders, name: "Boulders at the foot of the hill", at: [-20.268076, 30.934314], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: boulders, width: 30, depth: 16, height: 7},
+   phases: [[300, now, whole]], built: "natural rock",
+   text: "Fallen blocks at the foot of the southern cliff, near the old stair to the hill.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: platform-enclosure, name: "Platform Enclosure", at: [-20.267024, 30.933835], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: daga, diameter: 5, height: 4.2},
+   phases: [[1180, 1450, whole], [1450, 1902, ruin], [1902, now, floor]], built: "12th or 13th century (the house and its years are estimates)",
+   text: "A court north of the western enclosure, on the flat top of a boulder. Steps lead from it to a raised platform.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: recess-enclosure, name: "Recess Enclosure", at: [-20.267402, 30.934429], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: daga, diameter: 4, height: 3.7},
+   phases: [[1250, 1450, whole], [1450, 1902, ruin], [1902, now, floor]], built: "13th century (the house and its years are estimates)",
+   text: "A small court south of the eastern enclosure. Its wall has a row of five narrow upright grooves, which perhaps held posts.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: gold-furnace, name: "Gold Furnace Enclosure", at: [-20.267231, 30.93465], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: daga, diameter: 4.5, height: 3.9},
+   phases: [[1250, 1450, whole], [1450, 1902, ruin], [1902, now, floor]], built: "13th century (the house and its years are estimates)",
+   text: "A sunken court between cliffs and boulders. Bent believed in 1891 that he had found furnaces for gold here.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: south-enclosures, name: "South Enclosures", at: [-20.267357, 30.934189], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: daga, diameter: 4.5, height: 3.9},
+   phases: [[1200, 1450, whole], [1450, 1902, ruin], [1902, now, floor]], built: "12th or 13th century (the house and its years are estimates)",
+   text: "Three narrow courts on the edge of the southern cliff, joined by passages. Part of their outer wall has fallen over the edge.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: west-terrace, name: "Terraces of the hill", at: [-20.266952, 30.933068], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: daga, diameter: 6, height: 4.7},
+   phases: [[1200, 1450, whole], [1450, 1902, ruin], [1902, now, floor]], built: "12th or 13th century (the house and its years are estimates)",
+   text: "Walls hold up level ground on the western slope, wide enough for several houses.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: north-terrace, name: "Northern terraces", at: [-20.266745, 30.933691], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: daga, diameter: 5.5, height: 4.5},
+   phases: [[1200, 1450, whole], [1450, 1902, ruin], [1902, now, floor]], built: "12th or 13th century (the house and its years are estimates)",
+   text: "Level ground held by walls on the hill's northern shoulder.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: water-gate, name: "Water Gate", at: [-20.26626, 30.93231], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: daga, diameter: 6, height: 4.7},
+   phases: [[1220, 1450, whole], [1450, 1902, ruin], [1902, now, floor]], built: "13th century (the house and its years are estimates)",
+   text: "A walled court at the north-western foot of the hill, where a path between walls starts to climb to the western enclosure. Its doorway is less than 90 cm wide.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: nw-ascent, name: "North-West Ascent", at: [-20.266529, 30.932732], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: monoliths, count: 2, spacing: 1.8, height: 1.3},
+   phases: [[1220, now, whole]], built: "13th century (an estimate)",
+   text: "An old way up between two walls, from the Water Gate to the top. The posts mark its course.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: se-ascent, name: "Ancient Ascent", at: [-20.267717, 30.933576], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: monoliths, count: 2, spacing: 1.8, height: 1.3},
+   phases: [[1200, now, whole]], built: "12th or 13th century (an estimate)",
+   text: "The steep way up from the valley, through clefts in the rock so narrow that people must walk one by one. Steps of stone are laid in the gaps. The posts mark its upper end.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: mugabe-village, name: "Village of chief Mugabe", at: [-20.266637, 30.93418], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: daga, diameter: 6, height: 4.7},
+   phases: [[1835, 1899, whole], [1899, 1910, ruin], [1910, now, floor]], built: "about 1835",
+   text: "The people of chief Mugabe lived on the hill's northern side among the old walls when Mauch, Posselt and Bent came. Hall heard that they came in the 1830s. The village had moved away by 1902. The chief's house is drawn by guess.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: ruin-one, name: "No. 1 Ruins", at: [-20.272033, 30.933461], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: daga, diameter: 7, height: 5.2, veranda: true},
+   phases: [[1330, 1460, whole], [1460, 1902, ruin], [1902, now, floor]], built: "14th century (the house and its years are estimates)",
+   text: "A group of yards 58 m north of the Great Enclosure, joined to it by a wall. Tall aloes grew along its walls in 1902, and candelabra trees inside.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: ridge-ruins, name: "Ridge Ruins", at: [-20.271458, 30.932723], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: daga, diameter: 6.5, height: 5.0},
+   phases: [[1350, 1480, whole], [1480, 1902, ruin], [1902, now, floor]], built: "14th century (the house and its years are estimates)",
+   text: "An oval court on a bare back of granite, reached by a passage between walls 75 m long. Its walls still stand up to 2.7 m high.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: mauch-ruins, name: "Mauch Ruins", at: [-20.272258, 30.934985], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: daga, diameter: 6, height: 4.7, veranda: true},
+   phases: [[1330, 1500, whole], [1500, 1902, ruin], [1902, now, floor]], built: "14th century (the house and its years are estimates)",
+   text: "Yards with high walls on the edge of the rock north-east of the Great Enclosure, part of the Upper Valley Ruins. Named in colonial times after Karl Mauch.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: renders-ruins, name: "Renders Ruins", at: [-20.271835, 30.934631], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: daga, diameter: 6.5, height: 5.0, veranda: true},
+   phases: [[1330, 1510, whole], [1510, 1902, ruin], [1902, now, floor]], built: "14th century (the house and its years are estimates)",
+   text: "The best kept ruins in the middle of the valley, 90 by 60 m. Diggers found much gold in one yard in 1903, with glass and glazed pottery from overseas, which show how far the city's trade reached. Named after Adam Renders, a hunter who lived nearby from 1868.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: posselt-ruins, name: "Posselt Ruins", at: [-20.271116, 30.935004], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: daga, diameter: 7, height: 5.2, veranda: true},
+   phases: [[1400, 1550, whole], [1550, 1902, ruin], [1902, now, floor]], built: "about 1400 (the house and its years are estimates)",
+   text: "Two oval courts side by side, the larger 53 m long, with a small conical tower. Part of the Lower Valley Ruins, which were lived in last.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: philips-ruins, name: "Philips Ruins", at: [-20.271152, 30.935695], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: daga, diameter: 6.5, height: 5.0},
+   phases: [[1400, 1550, whole], [1550, 1902, ruin], [1902, now, floor]], built: "about 1400 (the house and its years are estimates)",
+   text: "A court of 43 by 46 m with a finely curved wall. The best kept of the soapstone birds was found here in March 1903, lying upside down beside a small conical tower. A crocodile is carved on its post.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: maund-ruins, name: "Maund Ruins", at: [-20.270819, 30.936433], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: daga, diameter: 6, height: 4.7},
+   phases: [[1420, 1560, whole], [1560, 1902, ruin], [1902, now, floor]], built: "15th century (the house and its years are estimates)",
+   text: "A small group of thick, well laid walls. Later people hardly touched it, so diggers found its plan of round houses joined by walls nearly whole.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: east-ruins, name: "East Ruins", at: [-20.27036, 30.937948], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: daga, diameter: 6, height: 4.7},
+   phases: [[1350, 1480, whole], [1480, 1902, ruin], [1902, now, floor]], built: "14th century (the house and its years are estimates)",
+   text: "A court on a rise east of the valley, 43 by 28 m, with walls about 3 m high. Whoever came from the coast passed by here.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: southeast-ruins, name: "South-East Ruins", at: [-20.272474, 30.941265], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: daga, diameter: 5.5, height: 4.5},
+   phases: [[1370, 1490, whole], [1490, 1902, ruin], [1902, now, floor]], built: "14th century (the house and its years are estimates)",
+   text: "About eight small courts on a bare top of rock, with a wide view over the valley. Holes for a board game, isafuba, are cut into the granite.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: outspan-ruins, name: "Outspan Ruins", at: [-20.268391, 30.931965], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: daga, diameter: 5, height: 4.2},
+   phases: [[1280, 1450, whole], [1450, 1902, ruin], [1902, now, floor]], built: "13th or 14th century (the house and its years are estimates)",
+   text: "Walls near the south-western gap in the inner perimeter wall, with a small conical tower 2.7 m high built into them.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: upper-valley, name: "Upper Valley Ruins", at: [-20.272213, 30.935369], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: daga, diameter: 6, height: 4.7},
+   phases: [[1330, 1510, whole], [1510, 1902, ruin], [1902, now, floor]], built: "14th century (the house and its years are estimates)",
+   text: "Yards and passages east of the Great Enclosure. Rulers may have lived here after they left the Great Enclosure.", wiki: "Great Zimbabwe"}
+- {id: middle-valley, name: "Yards north of the Great Enclosure", at: [-20.272213, 30.934142], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: daga, diameter: 6, height: 4.7},
+   phases: [[1330, 1500, whole], [1500, 1902, ruin], [1902, now, floor]], built: "14th century (the house and its years are estimates)",
+   text: "A tangle of low walls between the Great Enclosure and the Renders Ruins, too broken to read as a plan.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: valley-daga, name: "Clay house in the valley", at: [-20.271512, 30.935225], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: daga, diameter: 5.5, height: 4.5},
+   phases: [[1400, 1540, whole], [1540, 1902, ruin], [1902, now, floor]], built: "about 1400 (the house and its years are estimates)",
+   text: "Clay from rotten granite, daga, dries nearly as hard as brick. The best houses had thick solid walls of it, with polished floors and benches moulded into them. This one stands for many.", wiki: "Great Zimbabwe"}
+- {id: inner-wall, name: "Inner Perimeter Wall", at: [-20.269335, 30.934793], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: monoliths, count: 2, spacing: 3, height: 1.8},
+   phases: [[1220, now, whole]], built: "13th century (an estimate)",
+   text: "A wall of dry stone around the foot of the hill. It is 1 to 2 m high today, and how high it was is not known. The posts mark a gap in it.", wiki: "Great Zimbabwe"}
+- {id: outer-wall, name: "Outer Perimeter Wall", at: [-20.266682, 30.930201], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: monoliths, count: 2, spacing: 3, height: 1.8},
+   phases: [[1300, now, whole]], built: "about 1300 (an estimate)",
+   text: "A second, longer wall farther out, west and north of the hill. The study of 2017 counts many huts outside the walls as well.", wiki: "https://doi.org/10.1371/journal.pone.0178335"}
+- {id: car-park-homes, name: "Homes in the west", at: [-20.269425, 30.928083], turn: 0, rank: 3, evidence: excavated,
+   shape: {kind: daga, diameter: 5.5, height: 4.5},
+   phases: [[1450, 1660, whole], [1660, 1902, ruin], [1902, now, floor]], built: "about 1450",
+   text: "Floors of huts found where cars park today belong to the time from 1450 to 1660, when the centre was already emptying.", wiki: "https://doi.org/10.1371/journal.pone.0178335"}
+- {id: curio-homes, name: "Homes by the curio shop", at: [-20.26956, 30.931438], turn: 0, rank: 3, evidence: excavated,
+   shape: {kind: daga, diameter: 5, height: 4.2},
+   phases: [[1330, 1450, whole], [1450, 1902, ruin], [1902, now, floor]], built: "14th century (the house and its years are estimates)",
+   text: "Thirty floors of huts came to light around the curio shop of today, about three times as many as in any walled court. Ordinary families lived close together there. The place shown is approximate.", wiki: "https://doi.org/10.1371/journal.pone.0178335"}
+- {id: hill-farmers, name: "First farmers on the hill", at: [-20.266907, 30.933854], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: daga, diameter: 4, height: 3.7},
+   phases: [[300, 900, whole], [900, 1000, floor]], built: "about 300 (an estimate)",
+   text: "Potsherds and remains of about 20 huts tell of farmers here between 300 and 900. This house stands for theirs.", wiki: "https://doi.org/10.1371/journal.pone.0178335"}
+- {id: gumanye-house, name: "House of the 10th century", at: [-20.267537, 30.934074], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: daga, diameter: 4.5, height: 3.9},
+   phases: [[920, 1010, whole], [1010, 1100, floor]], built: "10th century",
+   text: "Huts of poles and clay from the time just before the first stone walls. The study of 2017 counts 87. This one stands for them.", wiki: "https://doi.org/10.1371/journal.pone.0178335"}
+- {id: kraal-enclosure, name: "Cattle in the Great Enclosure", at: [-20.272852, 30.934218], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: daga, diameter: 3.4, height: 3.2},
+   phases: [[1836, 1845, whole]], built: "about 1836",
+   text: "Hall heard that herders used the Great Enclosure as a cattle pen in the 1830s and 1840s, with a few huts in it. This hut is drawn by guess.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: bentberg, name: "Bentberg (Matusu)", at: [-20.276755, 30.931774], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: boulders, width: 60, depth: 40, height: 12},
+   phases: [[300, now, whole]], built: "natural rock",
+   text: "The hill just south of the Great Enclosure, more than 70 m high. Broken terrace walls run up to its top. The Rozvi had a village at its foot, and Bent camped there in 1891; the hill got his name.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: rusivanga, name: Rusivanga, at: [-20.26911, 30.924344], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: boulders, width: 44, depth: 30, height: 9},
+   phases: [[300, now, whole]], built: "natural rock",
+   text: "A hill of granite west of the ruins, nearly 60 m high, with old walls and floors on it. At least thirty boards for the game isafuba are cut into the rock near its top.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: bent-camp, name: "Bent's camp", at: [-20.274192, 30.933979], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: daga, diameter: 4, height: 3.6},
+   phases: [[1891, 1892, whole]], built: "June 1891",
+   text: "Theodore and Mabel Bent camped here in June and July 1891, at the foot of the hill that got their name. A clump of castor-oil trees marked the place ten years later. A hut stands for the tents and huts of the camp.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: havilah-camp, name: "Havilah Camp", at: [-20.270073, 30.932569], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: daga, diameter: 5, height: 4.2},
+   phases: [[1902, 1905, whole]], built: "1902",
+   text: "The huts from which Richard Hall cleared the ruins between 1902 and 1904, on a low knoll of granite.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: wilson-grave, name: "Grave of the Shangani Patrol", at: [-20.270684, 30.932704], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: rock, width: 3, depth: 2, height: 1.2},
+   phases: [[1894, 1904, whole]], built: "August 1894",
+   text: "Major Allan Wilson and his men, who died in December 1893 while they hunted the Ndebele king Lobengula, were buried here beside the ruins in August 1894. Hall describes the tomb of granite. In 1904 they were moved to the Matobo Hills.", wiki: "Shangani Patrol"}
+- {id: zimbabwe-spring, name: "Chisikana Spring", at: [-20.271575, 30.931946], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: boulders, width: 7, depth: 5, height: 1.6},
+   phases: [[300, now, whole]], built: "a natural spring",
+   text: "Hall calls it the Zimbabwe Spring: a spring below the Ridge Ruins that gives good water in the driest season. The Posselt brothers camped beside it in 1888 and 1889.", wiki: "https://doi.org/10.1016/j.ancene.2022.100357"}
+- {id: mystic-bar, name: "Mojejeje, the bar on the road", at: [-20.26965, 30.936327], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: boulders, width: 4, depth: 3, height: 0.7},
+   phases: [[1700, now, whole]], built: "not known (the first year is a guess)",
+   text: "A vein of paler stone crosses the granite here. Travellers tapped along it with a stone before they went on, to be strong on the way and find their hosts at home.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: chenga-ruin, name: "Ruin near Chenga's village", at: [-20.270323, 30.95181], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: daga, diameter: 5, height: 4.2},
+   phases: [[1350, 1480, whole], [1480, 1902, ruin], [1902, now, floor]], built: "14th or 15th century (the house and its years are estimates)",
+   text: "Walls run between and over large boulders above a stream, on 6,000 square metres of ground. Hall's workers told him that the Rozvi built it. Its age is not known.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: madavid-ruin, name: "Ruin on the path to Madavid", at: [-20.280753, 30.966433], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: daga, diameter: 4.5, height: 3.9},
+   phases: [[1350, 1480, whole], [1480, 1902, ruin], [1902, now, floor]], built: "14th or 15th century (the house and its years are estimates)",
+   text: "A small round of walls on a knoll, 16 by 13 m, that uses the boulders there. Nobody had dug in it by 1904, and its age is not known.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: bingura-ruin, name: "Ruin on Bingura's path", at: [-20.272303, 30.925782], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: daga, diameter: 5, height: 4.2},
+   phases: [[1300, 1450, whole], [1450, 1902, ruin], [1902, now, floor]], built: "14th century (the house and its years are estimates)",
+   text: "One wall still stood nearly 2 m high here in 1902, with heaps of stone where the others had been.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: bingura-village, name: "Bingura's village", at: [-20.283991, 30.89836], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: daga, diameter: 5.5, height: 4.5},
+   phases: [[1850, 1950, whole], [1950, 1960, ruin], [1960, now, floor]], built: "19th century (the house and its years are estimates)",
+   text: "The nearest village of the Nemanwa people after they were driven from the ruins, as Hall heard. It lay two miles west-south-west; the exact place is not known.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: chenga-village, name: "Chenga's village", at: [-20.270053, 30.956268], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: daga, diameter: 5.5, height: 4.5},
+   phases: [[1850, 1945, whole], [1945, 1960, ruin], [1960, now, floor]], built: "19th century (the house and its years are estimates)",
+   text: "A village on the ridge of Beroma around 1902, with a wide view over the valley of the Mapudzi.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: lumbo-rocks, name: "Lumbo Rocks", at: [-20.292268, 30.929329], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: boulders, width: 36, depth: 30, height: 30},
+   phases: [[300, now, whole]], built: "natural rock",
+   text: "A square pillar of granite about 30 m high on top of a hill, split into four by narrow cracks. It is a landmark for miles around. It is placed on the highest hill of the ridge that Hall describes.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: mugabe-rest, name: "Mugabe's village after the hill", at: [-20.266952, 30.929425], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: daga, diameter: 6, height: 4.8},
+   phases: [[1899, 1940, whole], [1940, 1960, floor]], built: "about 1899 (the house and its years are estimates)",
+   text: "The village of chief Mugabe stood on a hill just north of the road to Fort Victoria when Hall was here.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: museum, name: "Great Zimbabwe Museum", osm: w335665073, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 4, wall: plaster, roof: {kind: hipped, colour: iron}},
+   phases: [[1965, now, whole]], built: "20th century (the year is an estimate)",
+   text: "The small museum at the ruins keeps seven of the soapstone birds. The eighth came back from Cape Town in April 2026 and joins them.", wiki: "https://www.myjoyonline.com/zimbabwes-iconic-stone-birds-were-taken-by-colonialists-finally-theyre-all-back-home/"}
+- {id: hotel, name: "Great Zimbabwe Hotel", osm: w335665015, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 5, wall: plaster, roof: {kind: hipped, colour: red}},
+   phases: [[1902, now, whole]], built: "1902, rebuilt since (the years are not known)",
+   text: "Opened in 1902 for white visitors to the ruins. Africans were kept out of the hotel, and of much of the site. Its present buildings are later. Its relations with the keepers of the monument and with the villages around are often tense.", wiki: "Great Zimbabwe"}
+- {id: shona-village, name: "Shona Village", at: [-20.270235, 30.937142], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: daga, diameter: 5.5, height: 4.5},
+   phases: [[1962, now, whole]], built: "20th century (the year is an estimate)",
+   text: "A group of round houses under thatch in the valley, built to show visitors how people have lived here from the time of the city until today.", wiki: "https://newsday.co.zw/amp/life-amp-style/article/56096/museums-are-zims-conduits-for-its-culture-heritage"}
+- {id: willoughby-camp, name: "Willoughby's camp", at: [-20.271359, 30.933212], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: daga, diameter: 3.6, height: 3.4},
+   phases: [[1892, 1893, whole]], built: "November 1892",
+   text: "Sir John Willoughby camped here at the end of 1892 and dug in several of the ruins. His men went through the floors in a hurry, and little was written down.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: camp-ruins, name: "Camp Ruins", at: [-20.269785, 30.932473], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: daga, diameter: 4.5, height: 3.9},
+   phases: [[1330, 1460, whole], [1460, 1902, ruin], [1902, now, floor]], built: "14th century (the house and its years are estimates)",
+   text: "Two walled courts on a low knoll of granite, with walls that ran around the whole knoll once. Hall lived among them for two years. Pieces of sea-green china were found here.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: pasosa, name: "Pasosa ruins", at: [-20.26331, 30.928658], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: daga, diameter: 4.5, height: 3.9},
+   phases: [[1330, 1460, whole], [1460, 1902, ruin], [1902, now, floor]], built: "14th century (the house and its years are estimates)",
+   text: "Two small ruins on a knoll north-west of the hill, 55 m apart, near huts of Mugabe's people in 1902. The place is approximate.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: dhaka-west, name: "Clay pits in the west", at: [-20.267852, 30.930959], turn: 0, rank: 3, evidence: excavated,
+   shape: {kind: boulders, width: 6, depth: 4, height: 1.1},
+   phases: [[1050, now, whole]], built: "from the 11th century",
+   text: "People dug clay for their houses here, and rain and springs filled the hollows. The largest pits near the hill are 65 m long and up to 2 m deep. All together they could hold at least 18,000 cubic metres of water.", wiki: "https://doi.org/10.1016/j.ancene.2022.100357"}
+- {id: dhaka-north, name: "Clay pits north of the hill", at: [-20.265288, 30.932876], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: boulders, width: 5, depth: 4, height: 1},
+   phases: [[1050, now, whole]], built: "from the 11th century",
+   text: "More pits lie below the hill's northern side, outside the inner wall. Reeds and grass grow in them today, and some still hold water after the rains.", wiki: "https://doi.org/10.1016/j.ancene.2022.100357"}
+- {id: finger-rock, name: "Finger Rock", at: [-20.306208, 30.927315], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: monoliths, count: 1, spacing: 1, height: 14},
+   phases: [[300, now, whole]], built: "natural rock",
+   text: "A tall finger of granite on the ridge above Morgenster that stands out against the sky. The exact place and the height are estimates.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: chipopopo, name: "Chipo-popo Falls", at: [-20.261958, 30.961635], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: boulders, width: 16, depth: 12, height: 5},
+   phases: [[300, now, whole]], built: "natural rock",
+   text: "A stream drops over ledges of granite into a ravine beside the old road to the Mutirikwe, two and a half miles from the ruins as Hall has it. The exact place is not known.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: frond-glen, name: "Frond Glen", at: [-20.273022, 30.948791], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: boulders, width: 14, depth: 10, height: 5},
+   phases: [[300, now, whole]], built: "a natural ravine",
+   text: "A narrow ravine east of the South-East Ruins, where tree ferns, wild palms and royal ferns grew in the shade in 1902.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: schlichter-gorge, name: "Schlichter Gorge", at: [-20.283274, 30.943902], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: boulders, width: 30, depth: 18, height: 8},
+   phases: [[300, now, whole]], built: "a natural gorge",
+   text: "The stream from the valley of the ruins runs south here between steep walls of rock and large boulders. Visitors of 1902 named it. The place is approximate.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: suku-dingle, name: "Suku Dingle", at: [-20.28957, 30.932301], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: boulders, width: 10, depth: 7, height: 3},
+   phases: [[300, now, whole]], built: "a natural ravine",
+   text: "People came from miles around to dig the white clay of this stream and paint their houses with it, and still did when Hall saw it. The place is approximate.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: wuwuli, name: "Caves of Wuwuli", at: [-20.337234, 30.928561], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: boulders, width: 40, depth: 24, height: 12},
+   phases: [[300, now, whole]], built: "natural rock",
+   text: "A stream runs through deep caves in this ravine. When Ndebele raiders came in the 19th century, women, cattle and grain were hidden inside. Chief Chipfuno Mugabe was shot in the village here in 1892.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: baranazimba, name: "Baranazimba's old village", at: [-20.28912, 30.925973], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: daga, diameter: 5, height: 4.2},
+   phases: [[1840, 1895, whole], [1895, 1930, ruin], [1930, now, floor]], built: "19th century (the house and its years are estimates)",
+   text: "A village high among boulders on a steep hill beside the path to Morgenster, hard to reach for raiders. It was empty by 1902, when its people lived nearer the road to Fort Victoria.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: lumbo-village, name: "Lumbo's village", at: [-20.292808, 30.924055], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: daga, diameter: 5, height: 4.2},
+   phases: [[1860, 1945, whole], [1945, 1960, ruin], [1960, now, floor]], built: "19th century (the house and its years are estimates)",
+   text: "The village of headman Lumbo lay west of the rocks that bear his name.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: morgenster-mission, name: "Morgenster Mission", at: [-20.310524, 30.927555], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: facade, width: 16, depth: 10, height: 4, colour: white, roof: thatch},
+   phases: [[1892, 1925, whole]], built: "1891",
+   text: "Andries Louw of the Dutch Reformed Church in South Africa founded this mission in September 1891, with the leave of chief Mugabe, and named it Morgenster, the morning star, after his parents' home. The first house stood near here; its place and form are estimates.", wiki: "https://dacb.org/stories/zimbabwe/louw-andries2/"}
+- {id: morgenster-church, name: "Morgenster Church", osm: w1072920677, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 7, wall: brick, roof: {kind: gable, colour: red}},
+   phases: [[1930, now, whole]], built: "20th century (the year is an estimate)",
+   text: "The church of the mission. The Reformed Church in Zimbabwe grew from here and also runs schools, a teachers' college and a college for ministers.", wiki: "Reformed Church in Zimbabwe"}
+- {id: morgenster-hospital, name: "Morgenster Hospital", osm: r14285621, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 4.5, wall: plaster, roof: {kind: hipped, colour: red}},
+   phases: [[1930, now, whole]], built: "20th century (the year is an estimate)",
+   text: "Dr John Helm came to the mission in 1894 as its first doctor. The mission still has a hospital.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: nemanwa-church, name: "Reformed Church of Nemanwa", osm: w1177566121, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 5, wall: brick, roof: {kind: gable, colour: iron}},
+   phases: [[1990, now, whole]], built: "late 20th century (the year is an estimate)",
+   text: "A parish church in the small town of Nemanwa, one of many of the church that Morgenster founded.", wiki: "Reformed Church in Zimbabwe"}
+- {id: nemanwa, name: "Council offices of Nemanwa", at: [-20.271943, 30.915044], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: facade, width: 34, depth: 11, height: 4, colour: white, roof: iron},
+   phases: [[1985, now, whole]], built: "since the 1980s (the year is an estimate)",
+   text: "Nemanwa is a small town with shops, schools and churches on the road to the ruins, named after the people who lived around the hill before the 1830s. The building stands for the offices of the council.", wiki: "https://www.gutenberg.org/ebooks/62501"}
+- {id: chirichoga-school, name: "Chirichoga Primary School", at: [-20.276349, 30.910346], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: facade, width: 48, depth: 8, height: 3.6, colour: brick, roof: iron},
+   phases: [[1975, now, whole]], built: "20th century (the year is an estimate)",
+   text: "A school of Nemanwa. Its place is the map's; its form is an estimate.", wiki: "Masvingo Province"}
+- {id: kyle-dam, name: "Kyle Dam", at: [-20.250644, 31.032903], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: boulders, width: 14, depth: 9, height: 4},
+   phases: [[1960, now, whole]], built: "1960",
+   text: "A curved wall of concrete across a gorge of the Mutirikwe, finished in 1960. The lake behind it covers about 90 square kilometres when full, and its water goes to the sugar estates of the lowveld. A road runs along the top.", wiki: "Lake Mutirikwe"}
+- {id: boat-club, name: "Kyle Boat Club", at: [-20.257361, 31.018432], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: facade, width: 18, depth: 9, height: 3.5, colour: white, roof: thatch},
+   phases: [[1965, now, whole]], built: "after 1960 (the year and the form are estimates)",
+   text: "A club on the southern shore of the lake. In the droughts of the 1980s the water drew far back from the shore.", wiki: "Lake Mutirikwe"}
+- {id: game-reserve, name: "Kyle Game Reserve", osm: w1330198467, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 3.2, wall: plaster, roof: tiles},
+   phases: [[1967, now, whole]], built: "after 1960 (the year is an estimate)",
+   text: "The office of the park on the lake's northern shore, where white rhinos and other large animals were brought back.", wiki: "Masvingo"}
+- {id: bushmead, name: "Bushmead water works", at: [-20.181148, 30.918368], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: facade, width: 26, depth: 14, height: 5, colour: grey, roof: flat},
+   phases: [[1965, now, whole]], built: "after 1960 (the year and the form are estimates)",
+   text: "Masvingo drinks water from the lake, which is cleaned here.", wiki: "Masvingo"}
+- {id: road-shops, name: "Shops at the airport road", osm: w338532922, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 5.5, wall: plaster, roof: flat},
+   phases: [[2005, now, whole]], built: "21st century (the year is an estimate)",
+   text: "A supermarket and a petrol station on the southern edge of Masvingo, where the road to the ruins leaves the town.", wiki: "Masvingo"}
+- {id: homestead-today, name: "A homestead of today", at: [-20.314562, 30.87227], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: daga, diameter: 5.5, height: 4.5},
+   phases: [[1995, now, whole]], built: "since the 1990s (an estimate)",
+   text: "Many families here have a round kitchen under thatch beside square houses of brick under metal sheets. The round house has changed little since the time of the city.", wiki: "Architecture of Zimbabwe"}
+- {id: homestead-old, name: "A farmers' homestead", at: [-20.282825, 30.915618], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: daga, diameter: 5, height: 4.2},
+   phases: [[1250, 1420, whole], [1420, 1500, ruin], [1500, now, floor]], built: "13th century (the house and its years are estimates)",
+   text: "Most people of the kingdom were farmers who lived in small groups of round houses with a pen for their cattle, not in the city. This one stands for the many around it.", wiki: "Kingdom of Zimbabwe"}

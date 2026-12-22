@@ -8,7 +8,7 @@ The middle lies in the open plain, so that Mycenae in the north and Palamidi 19 
 
 In `derivations/mycenae/`, `relief.py` makes the bare ground, which keeps the hills as sharp as the satellites saw them and takes the roofs off the towns. `water.py` makes the gulf of each age. `fabric.py` lays out the houses: those of the Bronze Age and those of the later towns have other lots, before and after 800 BCE, and what one of the `FIRES` ended becomes heaps. `modern.py` takes today's houses from Overture, and `trees.py` plants oaks, olives and the orange groves of the 20th century.
 
-The shapes made for the plain are in `web/src/city/mycenae.ts`: `beehive` (a tomb under its mound, whole, fallen in or grown over), `liongate`, `shaftgraves`, `palatial` (a hall behind its court), `corbel` (a vaulted passage in a wall) and `rundbau`.
+The shapes made for the plain are in `web/src/city/mycenae.ts`: `beehive` (a tomb under its mound, whole, fallen in or grown over), `liongate`, `shaftgraves`, `palatial` (a hall behind its court), `postern` (a vaulted passage in a wall) and `rundbau`.
 
 ## Sources
 

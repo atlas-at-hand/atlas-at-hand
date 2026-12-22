@@ -1,0 +1,279 @@
+# Where Syracuse was built up and when, its shores, walls and streets. Places are latitude and longitude.
+# The outlines are drawn by hand and are approximate. The course of the walls of Dionysius on the plateau is
+# OpenStreetMap's; the rest of the walls, the ancient quarters, the works of the siege of 414 and the shores before the
+# 19th century are estimates. Houses inside the outlines are estimates too: the pipeline lays out lots and gives each house
+# its years (pipeline/src/atlas/derivations/syracuse/).
+
+# Ortygia, where most houses that stand are old.
+old: [[37.06500, 15.28950], [37.06620, 15.29250], [37.06620, 15.29700], [37.06100, 15.30000], [37.05800, 15.29850], [37.05650, 15.29650], [37.05200, 15.29700],
+  [37.05200, 15.29350], [37.05750, 15.29150], [37.06250, 15.29000]]
+
+# How much of the lots of Ortygia was built on through its lean and full centuries. Between two years the share runs straight.
+occupied: [[733 BCE, 0.12], [700 BCE, 0.25], [600 BCE, 0.5], [485 BCE, 0.7], [400 BCE, 0.75], [350 BCE, 0.5], [330 BCE, 0.65], [240 BCE, 0.85], [205 BCE, 0.6],
+  [21 BCE, 0.65], [200, 0.75], [280, 0.6], [400, 0.65], [550, 0.7], [800, 0.75], [877, 0.75], [882, 0.15], [950, 0.35], [1040, 0.5], [1200, 0.65],
+  [1350, 0.6], [1500, 0.75], [1600, 0.9], [1692, 0.95], [1695, 0.5], [1730, 0.85], [1800, 0.95], [1950, 1]]
+
+# Land won from the sea, and the year by which it was land. Today's shore is the map's. The areas reach out into the
+# water on purpose, because only today's land inside them counts, and where two hold a place the later one counts. All
+# are estimates. Those with `paved` are quays.
+fills:
+  # The shallow water between the island and the mainland, before the Greeks joined them.
+  - {name: Isthmus, year: 540 BCE, area: [[37.06330, 15.28930], [37.06480, 15.28880], [37.06720, 15.28780], [37.06720, 15.29180], [37.06560, 15.29180], [37.06430, 15.29200]]}
+  # The quays that took the place of the Spanish walls and ditches on both sides of the canal.
+  - {name: Quay of the Marina, paved: true, year: 1880, area: [[37.06330, 15.29020], [37.06300, 15.29110], [37.06150, 15.29130], [37.05840, 15.29220], [37.05780, 15.29200], [37.05800, 15.29050], [37.06180, 15.28980]]}
+  - {name: Riva Garibaldi and the station by the sea, paved: true, year: 1892, area: [[37.06600, 15.28000], [37.06560, 15.28400], [37.06430, 15.28930], [37.06340, 15.28970], [37.06300, 15.28800], [37.06380, 15.28000]]}
+  - {name: Riva della Posta, paved: true, year: 1895, area: [[37.06520, 15.29110], [37.06720, 15.29110], [37.06720, 15.29370], [37.06560, 15.29440], [37.06510, 15.29250]]}
+  - {name: Molo Zanagora, paved: true, year: 1885, area: [[37.06220, 15.28980], [37.06200, 15.29090], [37.06140, 15.29090], [37.06110, 15.29020]]}
+  - {name: Molo Sant'Antonio, paved: true, year: 1930, area: [[37.06380, 15.28250], [37.06365, 15.28500], [37.06345, 15.28870], [37.06080, 15.28870], [37.06080, 15.28250]]}
+  - {name: Breakwaters of the Small Harbour, paved: true, year: 1930, area: [[37.07000, 15.29240], [37.06980, 15.29350], [37.06800, 15.29400], [37.06760, 15.29330], [37.06940, 15.29180]]}
+  # The parking ground on the northern shore of Ortygia and the pier beside it.
+  - {name: Riva Nazario Sauro, paved: true, year: 1975, area: [[37.06610, 15.29180], [37.06760, 15.29180], [37.06800, 15.29400], [37.06800, 15.29800], [37.06560, 15.29760], [37.06480, 15.29640], [37.06590, 15.29420]]}
+  # The piers of the refineries and of the tanker terminal on the northern bay.
+  - {name: Piers of the refineries, paved: true, year: 1958, area: [[37.19600, 15.19700], [37.19600, 15.23000], [37.16500, 15.23000], [37.16500, 15.19950], [37.17500, 15.20050]]}
+  - {name: Pier of Santa Panagia, paved: true, year: 1979, area: [[37.11050, 15.25300], [37.11600, 15.25400], [37.11600, 15.27000], [37.10800, 15.26500], [37.10850, 15.25900]]}
+
+# The canal that made Ortygia an island again, dug in 1552, with the island of the ravelin in its middle. Before that year
+# it was land.
+canal:
+  year: 1552
+  area: [[37.06400, 15.29099], [37.06417, 15.29048], [37.06431, 15.29055], [37.06444, 15.29023], [37.06460, 15.29012], [37.06470, 15.29009], [37.06484, 15.29021], [37.06497, 15.29047],
+    [37.06508, 15.29070], [37.06525, 15.29107], [37.06570, 15.29102], [37.06570, 15.29140], [37.06500, 15.29140], [37.06446, 15.29154], [37.06411, 15.29114]]
+  island: [[37.06467, 15.29040], [37.06433, 15.29069], [37.06461, 15.29106], [37.06479, 15.29114], [37.06500, 15.29110]]
+
+# The ground of the Spanish fortress at the northern end of Ortygia, where no house stood. The Umbertine blocks took it after 1885.
+fortress:
+  from: 1552
+  to: 1885
+  area: [[37.06190, 15.29080], [37.06300, 15.28950], [37.06450, 15.29110], [37.06700, 15.29110], [37.06700, 15.29500], [37.06600, 15.29460], [37.06540, 15.29400], [37.06450, 15.29390],
+    [37.06450, 15.29220], [37.06220, 15.29160]]
+
+# Places before today's lots, with the share of their lots that were built on in each year. Between two years the share runs
+# straight. Every lot has a rank of its own, so a quarter empties and fills up lot by lot. A place belongs to the first
+# quarter that holds it.
+early:
+  # The first farmers, in a village inside a ditch on the shore north of the plateau.
+  - name: Stentinello
+    lot: 260
+    slack: 1
+    levels: [[5500 BCE, 0.5], [4600 BCE, 0.5], [4400 BCE, 0]]
+    area: [[37.11440, 15.23860], [37.11440, 15.24020], [37.11370, 15.24080], [37.11300, 15.24040], [37.11290, 15.23900], [37.11360, 15.23810]]
+  # The village of the Bronze Age on the peninsula of Thapsos: round huts, and later houses with square rooms.
+  - name: Thapsos
+    lot: 240
+    levels: [[1600 BCE, 0], [1500 BCE, 0.25], [1300 BCE, 0.4], [1100 BCE, 0.25], [900 BCE, 0.1], [850 BCE, 0]]
+    area: [[37.15830, 15.22680], [37.15780, 15.23050], [37.15500, 15.23020], [37.15400, 15.22780], [37.15560, 15.22800]]
+  # The village on the height of Ortygia before the Greeks.
+  - name: Village on Ortygia
+    lot: 260
+    slack: 2
+    levels: [[2200 BCE, 0], [2000 BCE, 0.12], [1400 BCE, 0.15], [900 BCE, 0.2], [740 BCE, 0.22], [733 BCE, 0]]
+    area: [[37.06200, 15.29250], [37.06180, 15.29560], [37.05900, 15.29500], [37.05860, 15.29330], [37.05980, 15.29260]]
+  - name: Achradina
+    grid: 5
+    levels: [[700 BCE, 0], [650 BCE, 0.08], [550 BCE, 0.25], [485 BCE, 0.35], [470 BCE, 0.6], [400 BCE, 0.7], [350 BCE, 0.4], [330 BCE, 0.55], [240 BCE, 0.85], [212 BCE, 0.8],
+      [205 BCE, 0.5], [21 BCE, 0.5], [100, 0.6], [250, 0.55], [285, 0.35], [400, 0.35], [535, 0.2], [700, 0.12], [830, 0.08], [870, 0.06], [878, 0]]
+    area: [[37.06600, 15.28000], [37.06640, 15.28800], [37.06780, 15.28780], [37.06930, 15.29120], [37.07050, 15.29180], [37.07200, 15.29330], [37.07500, 15.29500], [37.07750, 15.29520],
+      [37.07750, 15.28350], [37.07300, 15.28150], [37.06950, 15.27900], [37.06700, 15.27850]]
+  - name: Neapolis
+    grid: 157
+    levels: [[520 BCE, 0], [470 BCE, 0.1], [415 BCE, 0.25], [400 BCE, 0.35], [350 BCE, 0.2], [330 BCE, 0.35], [240 BCE, 0.75], [212 BCE, 0.65], [205 BCE, 0.35], [21 BCE, 0.4], [100, 0.5],
+      [250, 0.45], [285, 0.2], [400, 0.12], [500, 0]]
+    area: [[37.06700, 15.27850], [37.06950, 15.27900], [37.07300, 15.28150], [37.07750, 15.28350], [37.07750, 15.27900], [37.07650, 15.27400], [37.07450, 15.27050], [37.07150, 15.27050], [37.06850, 15.27400]]
+  - name: Tyche
+    grid: 5
+    levels: [[520 BCE, 0], [480 BCE, 0.15], [415 BCE, 0.35], [400 BCE, 0.45], [350 BCE, 0.25], [330 BCE, 0.35], [240 BCE, 0.65], [212 BCE, 0.5], [205 BCE, 0.15], [100, 0.12], [250, 0.1], [300, 0.03], [350, 0]]
+    area: [[37.07750, 15.27900], [37.07750, 15.29520], [37.08050, 15.29750], [37.08450, 15.29650], [37.08500, 15.28800], [37.08350, 15.27900]]
+  # Houses and yards between the quarters and the walls on the plateau.
+  - name: Epipolae
+    lot: 900
+    levels: [[402 BCE, 0.01], [380 BCE, 0.06], [240 BCE, 0.1], [212 BCE, 0.08], [205 BCE, 0]]
+    area: [[37.08500, 15.28800], [37.08450, 15.29650], [37.09500, 15.29700], [37.10200, 15.29200], [37.10200, 15.27000], [37.09400, 15.26000], [37.08300, 15.25500], [37.07900, 15.26300],
+      [37.07700, 15.27300], [37.07750, 15.27900], [37.08350, 15.27900]]
+  # The small settlement round the temple of Zeus outside the city.
+  - name: Polichne
+    lot: 320
+    levels: [[640 BCE, 0], [560 BCE, 0.2], [415 BCE, 0.3], [300 BCE, 0.2], [212 BCE, 0.12], [150 BCE, 0]]
+    area: [[37.05350, 15.25550], [37.05330, 15.25950], [37.05100, 15.26000], [37.05030, 15.25700], [37.05100, 15.25450]]
+
+# The ground lived on by each year. Today's lots take the year of their first house from it: some time between the outline
+# that first holds them and the one before. The census of 2011 dates the houses since 1919.
+growth:
+  # The first houses of the Corinthians, on the height of Ortygia.
+  - year: 700 BCE
+    areas:
+      - [[37.06480, 15.29150], [37.06480, 15.29600], [37.06000, 15.29700], [37.05750, 15.29500], [37.05750, 15.29280], [37.06200, 15.29130]]
+  - year: 600 BCE
+    areas:
+      - [[37.06420, 15.29080], [37.06680, 15.29250], [37.06680, 15.29750], [37.06100, 15.30000], [37.05800, 15.29850], [37.05650, 15.29650], [37.05460, 15.29600], [37.05460, 15.29400], [37.05750, 15.29150], [37.06250, 15.29000]]
+  # The Umbertine quarter on the ground of the Spanish fortress, and the Borgata of Santa Lucia.
+  - year: 1890
+    areas:
+      - [[37.06420, 15.29080], [37.06680, 15.29250], [37.06680, 15.29750], [37.06100, 15.30000], [37.05800, 15.29850], [37.05650, 15.29650], [37.05460, 15.29600], [37.05460, 15.29400], [37.05750, 15.29150], [37.06250, 15.29000]]
+      - [[37.07320, 15.28900], [37.07300, 15.29250], [37.07050, 15.29180], [37.07080, 15.28850]]
+  - year: 1915
+    areas:
+      - [[37.06420, 15.29080], [37.06680, 15.29250], [37.06680, 15.29750], [37.06100, 15.30000], [37.05800, 15.29850], [37.05650, 15.29650], [37.05460, 15.29600], [37.05460, 15.29400], [37.05750, 15.29150], [37.06250, 15.29000]]
+      - [[37.07550, 15.28700], [37.07550, 15.29350], [37.07000, 15.29200], [37.06900, 15.29000], [37.06680, 15.28850], [37.06600, 15.29150], [37.06400, 15.29000], [37.06650, 15.28200], [37.06850, 15.28150], [37.06900, 15.28700]]
+  - year: 1940
+    areas:
+      - [[37.06420, 15.29080], [37.06680, 15.29250], [37.06680, 15.29750], [37.06100, 15.30000], [37.05800, 15.29850], [37.05650, 15.29650], [37.05460, 15.29600], [37.05460, 15.29400], [37.05750, 15.29150], [37.06250, 15.29000]]
+      - [[37.07800, 15.28400], [37.07800, 15.29550], [37.07000, 15.29200], [37.06680, 15.28850], [37.06600, 15.29150], [37.06400, 15.29000], [37.06650, 15.27900], [37.06900, 15.27800], [37.07400, 15.28100]]
+
+# Villages and small towns around the city, in the houses that stood before today's.
+villages:
+  - {name: Melilli, at: [37.17900, 15.12620], radius: 260, levels: [[1100, 0.1], [1300, 0.35], [1692, 0.7], [1696, 0.25], [1750, 0.6], [1900, 0.75], [1960, 0]]}
+  - {name: Floridia, at: [37.08228, 15.15231], radius: 360, levels: [[1627, 0], [1660, 0.25], [1692, 0.35], [1696, 0.2], [1800, 0.55], [1900, 0.75], [1965, 0]]}
+  - {name: Belvedere, at: [37.09190, 15.20780], radius: 220, levels: [[1626, 0], [1660, 0.2], [1692, 0.3], [1696, 0.15], [1800, 0.45], [1900, 0.65], [1965, 0]]}
+  - {name: Priolo, at: [37.15600, 15.18600], radius: 230, levels: [[1807, 0], [1830, 0.25], [1900, 0.55], [1950, 0.6], [1965, 0]]}
+  - {name: Cassibile, at: [36.97450, 15.19700], radius: 150, levels: [[1850, 0], [1870, 0.3], [1930, 0.5], [1965, 0]]}
+  # The seaside village on the coast of Priolo that had to give way to a refinery.
+  - {name: Marina di Melilli, at: [37.13300, 15.21700], radius: 190, levels: [[1954, 0.1], [1958, 0.5], [1970, 0.9], [1977, 0.7], [1981, 0]]}
+
+# Squares and grounds without ordinary houses, in the years they were kept open. Those with `grass` were not paved.
+squares:
+  # The agora of the Greek city and the forum of the Roman one.
+  - {name: Agora, from: 600 BCE, to: 440, area: [[37.06790, 15.28420], [37.06810, 15.28600], [37.06650, 15.28680], [37.06560, 15.28560], [37.06620, 15.28400]]}
+  # The holy ground of the temples on the top of Ortygia, and the square of the cathedral after it.
+  - {name: Piazza Duomo, from: 700 BCE, to: now, area: [[37.06030, 15.29300], [37.05990, 15.29335], [37.05860, 15.29345], [37.05860, 15.29310], [37.05930, 15.29285]]}
+  - {name: Precinct of Apollo, from: 600 BCE, to: 500, area: [[37.06450, 15.29230], [37.06440, 15.29370], [37.06350, 15.29370], [37.06350, 15.29240]]}
+  - {name: Piazza Archimede, from: 1878, to: now, area: [[37.06155, 15.29360], [37.06155, 15.29405], [37.06100, 15.29420], [37.06100, 15.29360]]}
+  - {name: Piazza Santa Lucia, from: 1885, to: now, area: [[37.07290, 15.29095], [37.07270, 15.29185], [37.07135, 15.29215], [37.07125, 15.29115]]}
+  # The ground before the Spanish fortress was kept free of houses.
+  - {name: Field of fire of the fortress, grass: true, from: 1552, to: 1885, area: [[37.06900, 15.28000], [37.07000, 15.29000], [37.06800, 15.28800], [37.06600, 15.28900], [37.06500, 15.29050], [37.06380, 15.28950], [37.06550, 15.28000]]}
+
+# The quarries of the Greek city, whose ground is OpenStreetMap's. No house stands in them.
+quarries: [w324540028, w324540027, w324540029, w322684013, w322890981, r17148027]
+
+# Gardens and groves, with trees in them. `spread` is the square metres for each tree, and `wood` makes them mostly
+# broad-leaved. Today's parks come from OpenStreetMap from 1890 on.
+gardens:
+  - {name: Grove of Apollo Temenites, wood: true, from: 700 BCE, to: 480 BCE, spread: 160, area: [[37.07750, 15.27350], [37.07720, 15.27650], [37.07550, 15.27600], [37.07560, 15.27300]]}
+  - {name: Papyrus and poplars of the Ciane, wood: true, from: 250 BCE, to: now, spread: 220, area: [[37.04260, 15.23450], [37.04400, 15.23800], [37.04900, 15.24700], [37.04850, 15.24780], [37.04330, 15.23900], [37.04180, 15.23560]]}
+  - {name: Garden of the Capuchins, from: 1590, to: 1890, spread: 130, area: [[37.08020, 15.29420], [37.08000, 15.29600], [37.07860, 15.29560], [37.07850, 15.29430]]}
+  - {name: Orchards of Santa Lucia, from: 1100, to: 1880, spread: 260, area: [[37.07700, 15.28500], [37.07600, 15.29350], [37.07350, 15.29350], [37.07350, 15.28600]]}
+
+# Walls. `points` is a line drawn by hand, `osm` a line of the map.
+walls:
+  # The wall of the city of Gelon, on the mainland round Achradina. Its course is an estimate.
+  - {name: Wall of the city of Gelon, around: [37.07100, 15.28700], from: 485 BCE, to: 390 BCE, width: 3, height: 6, surface: travertine, towers: 90, tower: [7, 7, 2],
+     points: [[37.06580, 15.27900], [37.06850, 15.27780], [37.07200, 15.27980], [37.07500, 15.28150], [37.07800, 15.28350], [37.07900, 15.28800], [37.07880, 15.29480]]}
+  # The wall that the Syracusans added in the winter of 415 to take in the theatre and the holy ground of Apollo. An estimate.
+  - {name: Wall of the winter of 415, around: [37.07100, 15.28700], from: 414 BCE, to: 390 BCE, width: 3, height: 6, surface: travertine, towers: 90, tower: [7, 7, 2],
+     points: [[37.06700, 15.27700], [37.07050, 15.27250], [37.07450, 15.27200], [37.07800, 15.27450], [37.08050, 15.27900], [37.07900, 15.28350]]}
+  # The round fort of the Athenians on the plateau, and their double wall down to the Great Harbour. An estimate.
+  - {name: Fort of the Athenians (the Circle), around: [37.08250, 15.26300], from: 414 BCE, to: 413 BCE, width: 2.5, height: 4, surface: travertine,
+     points: [[37.08360, 15.26300], [37.08330, 15.26440], [37.08250, 15.26500], [37.08170, 15.26440], [37.08140, 15.26300], [37.08170, 15.26160], [37.08250, 15.26100], [37.08330, 15.26160], [37.08360, 15.26300]]}
+  - {name: Double wall of the Athenians, around: [37.07100, 15.28700], from: 414 BCE, to: 413 BCE, width: 2, height: 3.5, surface: travertine,
+     points: [[37.08140, 15.26330], [37.07700, 15.26700], [37.07200, 15.26950], [37.06850, 15.27250], [37.06580, 15.27650]]}
+  - {name: Double wall of the Athenians, around: [37.06000, 15.25500], from: 414 BCE, to: 413 BCE, width: 2, height: 3.5, surface: travertine,
+     points: [[37.08150, 15.26200], [37.07660, 15.26520], [37.07130, 15.26760], [37.06760, 15.27060], [37.06500, 15.27500]]}
+  - {name: Unfinished wall of the Athenians to the north, around: [37.08500, 15.28800], from: 414 BCE, to: 413 BCE, width: 2, height: 1.5, surface: travertine,
+     points: [[37.08360, 15.26350], [37.08700, 15.26400], [37.09100, 15.26550]]}
+  # The third counter-wall of the Syracusans, which kept the Athenians from closing the ring. An estimate.
+  - {name: Counter-wall of the Syracusans, around: [37.08000, 15.26000], from: 414 BCE, to: 390 BCE, width: 2.5, height: 4, surface: travertine,
+     points: [[37.08000, 15.27600], [37.08450, 15.26900], [37.08900, 15.26000], [37.09050, 15.24800], [37.09150, 15.23400]]}
+  # The walls of Dionysius round the whole plateau. The map has their course on the northern and the southern edge.
+  - {name: Walls of Dionysius, osm: [w300405034, w300405038, w403310486, w901492945], around: [37.08900, 15.26500], from: 401 BCE, to: 200 BCE, width: 3.3, height: 6, surface: travertine, towers: 110, tower: [8, 8, 3]}
+  - {name: Remains of the walls of Dionysius, osm: [w300405034, w300405038, w403310486, w901492945], around: [37.08900, 15.26500], from: 200 BCE, to: now, width: 3.3, height: 1.4, surface: travertine}
+  # The two arms from the fort of Euryalus to the walls on the edges of the plateau, from the map's outline of the ruins.
+  - {name: Walls of Euryalus, around: [37.09250, 15.23000], from: 401 BCE, to: 200 BCE, width: 4, height: 7, surface: travertine, towers: 60, tower: [8, 8, 3],
+     points: [[37.09158, 15.22320], [37.09166, 15.22352], [37.09200, 15.22370], [37.09205, 15.22390], [37.09228, 15.22385], [37.09250, 15.22350], [37.09258, 15.22385], [37.09320, 15.22435], [37.09324, 15.22466]]}
+  - {name: Walls of Euryalus, around: [37.09250, 15.23000], from: 401 BCE, to: 200 BCE, width: 4, height: 7, surface: travertine, towers: 60, tower: [8, 8, 3],
+     points: [[37.09166, 15.22355], [37.09133, 15.22402], [37.09126, 15.22480], [37.09136, 15.22536], [37.09136, 15.22700], [37.09131, 15.22745]]}
+  - {name: Remains of the walls of Euryalus, around: [37.09250, 15.23000], from: 200 BCE, to: now, width: 4, height: 2.2, surface: travertine,
+     points: [[37.09158, 15.22320], [37.09166, 15.22352], [37.09200, 15.22370], [37.09205, 15.22390], [37.09228, 15.22385], [37.09250, 15.22350], [37.09258, 15.22385], [37.09320, 15.22435], [37.09324, 15.22466]]}
+  - {name: Remains of the walls of Euryalus, around: [37.09250, 15.23000], from: 200 BCE, to: now, width: 4, height: 2.2, surface: travertine,
+     points: [[37.09166, 15.22355], [37.09133, 15.22402], [37.09126, 15.22480], [37.09136, 15.22536], [37.09136, 15.22700], [37.09131, 15.22745]]}
+  # The stretches of which little is left: down from the plateau to the Great Harbour, and along the sea in the north and east.
+  - {name: Walls of Dionysius, around: [37.08900, 15.26500], from: 401 BCE, to: 200 BCE, width: 3.3, height: 6, surface: travertine, towers: 110, tower: [8, 8, 3],
+     points: [[37.07708, 15.26116], [37.07520, 15.26500], [37.07300, 15.26980], [37.06950, 15.27200], [37.06560, 15.27750]]}
+  - {name: Walls of Dionysius, around: [37.08900, 15.26500], from: 401 BCE, to: 200 BCE, width: 3.3, height: 6, surface: travertine, towers: 110, tower: [8, 8, 3],
+     points: [[37.10189, 15.25882], [37.10260, 15.26250], [37.10240, 15.26570]]}
+  - {name: Walls of Dionysius along the sea, around: [37.08900, 15.26500], from: 399 BCE, to: 200 BCE, width: 3, height: 5, surface: travertine, towers: 130, tower: [7, 7, 3],
+     points: [[37.10640, 15.26983], [37.10640, 15.27300], [37.10500, 15.27750], [37.10700, 15.28150], [37.10850, 15.28500], [37.10750, 15.29000], [37.10500, 15.29350], [37.10050, 15.29600], [37.09250, 15.29920],
+       [37.09000, 15.29900], [37.08500, 15.29920], [37.08050, 15.30000], [37.07880, 15.29640], [37.07400, 15.29500], [37.07150, 15.29330], [37.07000, 15.29180], [37.06900, 15.29080]]}
+  # The citadel of the tyrants on Ortygia: a wall across the isthmus and round the island, pulled down by Timoleon.
+  - {name: Citadel of Dionysius, around: [37.06000, 15.29500], from: 404 BCE, to: 342 BCE, width: 4, height: 9, surface: travertine, towers: 60, tower: [9, 9, 4],
+     points: [[37.06330, 15.29110], [37.06420, 15.29160], [37.06500, 15.29210], [37.06550, 15.29340], [37.06560, 15.29500]]}
+  - {name: Outer wall of the citadel, around: [37.06000, 15.29500], from: 404 BCE, to: 342 BCE, width: 3.5, height: 8, surface: travertine, towers: 60, tower: [8, 8, 3],
+     points: [[37.06480, 15.28820], [37.06600, 15.28780], [37.06740, 15.28760]]}
+  # The walls round the island, from late Roman times to the Normans and Swabians.
+  - {name: Walls of Ortygia, around: [37.06000, 15.29500], from: 550, to: 1552, width: 3, height: 7, surface: travertine, towers: 75, tower: [7, 7, 3],
+     points: [[37.05560, 15.29420], [37.05700, 15.29330], [37.05780, 15.29280], [37.05850, 15.29250], [37.06050, 15.29195], [37.06200, 15.29155], [37.06330, 15.29110], [37.06420, 15.29160], [37.06500, 15.29210],
+       [37.06550, 15.29340], [37.06560, 15.29480], [37.06500, 15.29560], [37.06420, 15.29610], [37.06290, 15.29620], [37.06200, 15.29720], [37.06100, 15.29810], [37.05950, 15.29820], [37.05840, 15.29720], [37.05790, 15.29590],
+       [37.05770, 15.29520], [37.05690, 15.29470], [37.05560, 15.29530]]}
+  # The Spanish walls: on the west and north side pulled down after 1885, in the east still along the sea.
+  - {name: Spanish walls, around: [37.06000, 15.29500], from: 1552, to: 1888, width: 6, height: 8, surface: travertine,
+     points: [[37.05560, 15.29420], [37.05700, 15.29330], [37.05780, 15.29280], [37.05850, 15.29250], [37.06050, 15.29195], [37.06200, 15.29155], [37.06330, 15.29100]]}
+  - {name: Spanish walls, around: [37.06000, 15.29500], from: 1552, to: 1888, width: 6, height: 8, surface: travertine,
+     points: [[37.06540, 15.29210], [37.06570, 15.29340], [37.06570, 15.29480], [37.06500, 15.29570]]}
+  - {name: Sea walls, osm: [w520330949, w520334857, w520340791, w524394668], around: [37.06000, 15.29500], from: 1552, to: now, width: 2.5, height: 1.4, surface: travertine}
+  - {name: Walls of Castello Maniace, osm: [w978254615, w978254617, w978254618], around: [37.05350, 15.29500], from: 1600, to: now, width: 2.5, height: 3, surface: travertine}
+
+# The ways over the canal: drawbridges, the stone bridge of the 1890s and the one of 2004 beside it.
+bridges:
+  - {name: The drawbridges of the fortress, from: 1552, to: 1889, width: 5, clear: 2.5, span: 9, surface: wood, at: [37.06470, 15.29107], bearing: 109, length: 126}
+  - {name: Ponte Umbertino, from: 1890, to: now, width: 14, clear: 3.4, span: 13, surface: travertine, at: [37.06470, 15.29110], bearing: 109, length: 126}
+  - {name: Ponte Santa Lucia, from: 2004, to: now, width: 15, clear: 3.0, span: 24, surface: concrete, at: [37.06416, 15.29077], bearing: 113, length: 56}
+bridge_years: {}
+aqueducts: []
+
+# Streets and roads, kept in use as long as given.
+streets:
+  # The street of the Greeks from the temple of Apollo to that of Athena, today's Via Dione and Via Roma, and others of the island.
+  - {name: Street of the temples, from: 720 BCE, to: now, width: 4, surface: stone, points: [[37.06400, 15.29370], [37.06291, 15.29339], [37.06155, 15.29402], [37.06102, 15.29423], [37.05949, 15.29471], [37.05845, 15.29473], [37.05761, 15.29522]]}
+  - {name: Via Cavour, from: 700 BCE, to: now, width: 3, surface: stone, points: [[37.06370, 15.29250], [37.06294, 15.29275], [37.06102, 15.29316], [37.06017, 15.29322]]}
+  - {name: Street to the spring of Arethusa, from: 700 BCE, to: now, width: 3, surface: stone, points: [[37.05871, 15.29334], [37.05805, 15.29317], [37.05758, 15.29291]]}
+  - {name: Via della Maestranza, from: 600 BCE, to: now, width: 4, surface: stone, points: [[37.06102, 15.29423], [37.06078, 15.29702], [37.06091, 15.29782], [37.06107, 15.29825]]}
+  - {name: Mastrarua, from: 1000, to: now, width: 5, surface: stone, points: [[37.06556, 15.29398], [37.06457, 15.29523], [37.06313, 15.29584], [37.06096, 15.29800]]}
+  - {name: Via della Giudecca, from: 400, to: now, width: 3, surface: stone, points: [[37.06086, 15.29624], [37.05972, 15.29646], [37.05910, 15.29617]]}
+  - {name: Corso Matteotti, from: 1935, to: now, width: 12, surface: asphalt, points: [[37.06349, 15.29261], [37.06147, 15.29365]]}
+  # The way from the island to the mainland, on the causeway of the 6th century BCE.
+  - {name: Way over the isthmus, from: 540 BCE, to: 1552, width: 6, surface: stone, points: [[37.06400, 15.29230], [37.06455, 15.29158], [37.06490, 15.29034], [37.06625, 15.28562], [37.06680, 15.28390]]}
+  - {name: Way through the fortress, from: 1552, to: 1885, width: 5, surface: earth, points: [[37.06400, 15.29230], [37.06455, 15.29158], [37.06490, 15.29034], [37.06625, 15.28562], [37.06680, 15.28390]]}
+  # The road to Helorus, along which the Athenians came and went.
+  - {name: Road to Helorus, from: 700 BCE, to: 1880, width: 6, surface: earth, points: [[37.06680, 15.28390], [37.06850, 15.27950], [37.06850, 15.27350], [37.06500, 15.27250], [37.05944, 15.27053], [37.05587, 15.26616], [37.05436, 15.26531],
+      [37.05083, 15.26448], [37.04771, 15.26199], [37.03604, 15.25681], [37.01859, 15.25523], [37.00821, 15.24744], [36.99217, 15.22218], [36.98221, 15.20652], [36.96400, 15.19000]]}
+  # The road to Akrai in the west and that to Leontini and Catania by the northern gate.
+  - {name: Road to Akrai, from: 660 BCE, to: 1880, width: 5, surface: earth, points: [[37.06850, 15.27350], [37.07088, 15.26907], [37.07141, 15.26555], [37.07106, 15.26334], [37.07300, 15.24500], [37.07500, 15.22500], [37.07900, 15.18000], [37.08228, 15.15400],
+      [37.09500, 15.13000]]}
+  - {name: Road to Leontini and Catania, from: 700 BCE, to: 1880, width: 6, surface: earth, points: [[37.06680, 15.28390], [37.07380, 15.28169], [37.08100, 15.28050], [37.08591, 15.27345], [37.09283, 15.27008], [37.10229, 15.26584],
+      [37.10313, 15.25821], [37.10414, 15.25628], [37.11097, 15.23935], [37.12619, 15.22055], [37.13130, 15.21275], [37.14126, 15.20153], [37.15246, 15.19154], [37.17000, 15.18700], [37.19500, 15.18300]]}
+  - {name: Road over Epipolae, from: 480 BCE, to: now, width: 5, surface: earth, points: [[37.08000, 15.27900], [37.08132, 15.27157], [37.08216, 15.26846], [37.08196, 15.26452], [37.08237, 15.25901], [37.08434, 15.24842], [37.08605, 15.24205],
+      [37.08789, 15.23589], [37.08935, 15.23044], [37.09010, 15.22811], [37.09034, 15.22433], [37.09015, 15.22345], [37.08957, 15.22250], [37.08957, 15.22040], [37.09003, 15.21875], [37.09163, 15.20900]]}
+  - {name: Road to Plemmyrion, from: 500 BCE, to: 1880, width: 4, surface: earth, points: [[37.04771, 15.26199], [37.04531, 15.26366], [37.04306, 15.27144], [37.03907, 15.27548], [37.03288, 15.28145], [37.02800, 15.29500], [37.01900, 15.31500], [37.00500, 15.33000]]}
+  # The main streets of the ancient quarters on the mainland, today lines of the park and of modern streets. Estimates.
+  - {name: Wide street of Achradina, from: 480 BCE, to: 878, width: 8, surface: stone, points: [[37.06950, 15.27850], [37.07180, 15.28500], [37.07260, 15.28900], [37.07270, 15.29350]]}
+  - {name: Street of the theatre, from: 470 BCE, to: 500, width: 6, surface: stone, points: [[37.06850, 15.27850], [37.07150, 15.27790], [37.07380, 15.27680], [37.07530, 15.27560]]}
+  - {name: Street of the Tombs, from: 240 BCE, to: now, width: 4, surface: stone, points: [[37.07640, 15.27530], [37.07720, 15.27600], [37.07800, 15.27620]]}
+  # Carts to the wells and quarries, and later the paths to San Giovanni, Santa Lucia and the Capuchins.
+  - {name: Way to San Giovanni, from: 300, to: 1885, width: 4, surface: earth, points: [[37.06850, 15.28330], [37.07300, 15.28450], [37.07680, 15.28420]]}
+  - {name: Way to Santa Lucia and the Capuchins, from: 1100, to: 1885, width: 4, surface: earth, points: [[37.06700, 15.28500], [37.06950, 15.28850], [37.07270, 15.29080], [37.07600, 15.29250], [37.07830, 15.29480]]}
+
+# Names on the map of the city. `kind` is hill, quarter or water.
+quarters:
+  - {name: Great Harbour, at: [37.05500, 15.28200], kind: water, from: 5500 BCE, to: now}
+  - {name: Small Harbour, at: [37.06820, 15.29130], kind: water, from: 5500 BCE, to: now}
+  - {name: Ionian Sea, at: [37.05000, 15.35000], kind: water, from: 5500 BCE, to: now}
+  - {name: Bay of Augusta, at: [37.17000, 15.25000], kind: water, from: 5500 BCE, to: now}
+  - {name: Ortygia, at: [37.06050, 15.29400], kind: quarter, from: 733 BCE, to: now}
+  - {name: Achradina, at: [37.07200, 15.28800], kind: quarter, from: 550 BCE, to: 878}
+  - {name: Neapolis, at: [37.07150, 15.27600], kind: quarter, from: 415 BCE, to: 500}
+  - {name: Tyche, at: [37.08100, 15.28700], kind: quarter, from: 480 BCE, to: 300}
+  - {name: Epipolae, at: [37.09200, 15.25000], kind: hill, from: 733 BCE, to: now}
+  - {name: Plemmyrion, at: [37.02600, 15.30500], kind: hill, from: 733 BCE, to: now}
+  - {name: Thapsos, at: [37.15150, 15.23600], kind: hill, from: 1600 BCE, to: now}
+  - {name: Lysimeleia, at: [37.06300, 15.26300], kind: water, from: 733 BCE, to: 1880}
+  - {name: Graziella, at: [37.06430, 15.29480], kind: quarter, from: 1600, to: now}
+  - {name: Giudecca, at: [37.05980, 15.29700], kind: quarter, from: 400, to: now}
+  - {name: Santa Lucia, at: [37.07180, 15.28950], kind: quarter, from: 1885, to: now}
+  - {name: Tiche, at: [37.08700, 15.28100], kind: quarter, from: 1960, to: now}
+  - {name: Neapolis, at: [37.07900, 15.27100], kind: quarter, from: 1960, to: now}
+  - {name: Grottasanta, at: [37.09000, 15.29000], kind: quarter, from: 1955, to: now}
+  - {name: Epipoli, at: [37.08700, 15.25200], kind: quarter, from: 1960, to: now}
+  - {name: Santa Panagia, at: [37.10000, 15.28000], kind: quarter, from: 1975, to: now}
+  - {name: Belvedere, at: [37.09190, 15.20780], kind: quarter, from: 1650, to: now}
+  - {name: Floridia, at: [37.08228, 15.15231], kind: quarter, from: 1640, to: now}
+  - {name: Priolo Gargallo, at: [37.15600, 15.18600], kind: quarter, from: 1815, to: now}
+  - {name: Cassibile, at: [36.97450, 15.19700], kind: quarter, from: 1860, to: now}
+  - {name: Melilli, at: [37.17900, 15.12620], kind: quarter, from: 1200, to: now}
