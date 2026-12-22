@@ -8,6 +8,7 @@ that of the arm along the temples of the west bank. All are in content/thebes/ge
 
 from __future__ import annotations
 
+import numpy as np
 import shapely
 from shapely.geometry.base import BaseGeometry
 
@@ -19,13 +20,30 @@ from atlas.derivations.city.shores import Waters
 
 __all__ = ["bed", "on_land", "today", "waters"]
 
+# How far beyond their last points the old beds run along today's, in metres.
+MEET = 300
+
 
 def bed(points: list[list[float]], river: BaseGeometry) -> BaseGeometry:
     """The river of an age: its own course near Karnak, and today's bed south of its first point and north of its last."""
     half = place.HALF
     south, north = (place.spot(p[:2])[1] for p in (points[0], points[-1]))
     beyond = river.intersection(shapely.union_all([shapely.box(-half, -half, half, south), shapely.box(-half, north, half, half)]))
-    return shapely.union_all([rough(course(points), 9.0, 420), beyond]).buffer(15).buffer(-15)
+    met = [*_across(river, south - MEET, south), *points[1:-1], *_across(river, north, north + MEET)]
+    return shapely.union_all([rough(course(met), 9.0, 420), beyond]).buffer(40).buffer(-40)
+
+
+def _across(river: BaseGeometry, *heights: float) -> list[list[float]]:
+    """The middle and the width of today's river at these heights on the map, so that an older bed meets it without a step."""
+    half, found = place.HALF, []
+    for y in heights:
+        parts = shapely.get_parts(river.intersection(shapely.LineString([(-half, y), (half, y)])))
+        first, last = min(p.bounds[0] for p in parts), max(p.bounds[2] for p in parts)
+        found.append(((first + last) / 2, y, last - first))
+    (x, y, _), (u, v, _) = found
+    slant = abs(v - y) / float(np.hypot(u - x, v - y))
+    lon, lat = place.to_globe(np.array([x, u]), np.array([y, v]))
+    return [[float(a), float(b), wide * slant] for a, b, (_, _, wide) in zip(lat, lon, found, strict=True)]
 
 
 def waters(geography: dict, river: BaseGeometry, whole: BaseGeometry) -> Waters:

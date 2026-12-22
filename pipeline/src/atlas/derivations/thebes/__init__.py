@@ -78,8 +78,8 @@ def plain(heights: ground.Ground, top: float) -> BaseGeometry:
     step = 2 * place.HALF / grid.shape[0]
     low = ndimage.binary_opening(grid < top, iterations=3)
     found = [shapely.geometry.shape(s) for s, v in shapes(low.astype(np.uint8), transform=Affine(step, 0, -place.HALF, 0, -step, place.HALF)) if v == 1]
-    # Mounds of old villages and the banks of the canals stand in the plain and belong to it.
-    whole = shapely.union_all([shapely.Polygon(s.exterior, [r for r in s.interiors if shapely.Polygon(r).area > 400_000]).simplify(step) for s in found if s.area > 3_000_000])
+    # Mounds of towns, old and new, and the banks of the canals stand in the plain and belong to it.
+    whole = shapely.union_all([shapely.Polygon(s.exterior).simplify(step) for s in found if s.area > 3_000_000])
     return shapely.make_valid(whole).buffer(0)
 
 
@@ -88,6 +88,9 @@ def _thebes(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     features = city.osm(data_dir, osm_egypt.SOURCE_ID, osm_egypt.FILE)
     geography, entries = place.content("geography"), place.content("landmarks")
     inland, green, _ = city.land(features)
+    # The map has the valleys of the tombs as cemeteries, but nothing grows there.
+    ruins = shapely.union_all([place.area(area) for area in geography["site"]])
+    green = [(shape, dense) for shape, dense in green if shape.intersection(ruins).area < shape.area / 2]
     nile, water = river.today(features, inland)
     waters = river.waters(geography, nile, water)
     surface = ground.heights(terrain.rasters(data_dir, copernicus_dem.SOURCE_ID))
@@ -96,7 +99,8 @@ def _thebes(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     earlier = baghdad._shores(folder, waters)
 
     *_, floors = landmarks.landmarks(entries, features, heights)
-    heights = ground.levelled(heights, floors)
+    bay = shapely.Point(place.spot(geography["bay"]["at"])).buffer(geography["bay"]["radius"])
+    heights = ground.levelled(ground.levelled(heights, [f for f in floors if bay.intersects(f[0])], margin=geography["bay"]["slope"]), floors)
     marks, taken, _ = landmarks.landmarks(entries, features, heights)
     squares = [(place.area(s["area"]), place.year(s["from"]), place.year(s["to"])) for s in geography["squares"]]
     paved = [square for square, s in zip(squares, geography["squares"], strict=True) if s.get("paved", True)]
@@ -116,7 +120,9 @@ def _thebes(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     before = landmarks.cleared([*towns, *villages, *fabric.farms(valley, near, waters)], [*taken, *squares, *strips])
     houses = [*standing, *landmarks.replaced(before, standing)]
     ground.write_cover(folder / "cover.webp", houses, paved, later=LATER, old_years=OLD_YEARS)
-    ground.write_land(folder / "land.webp", [water], [s for s, _ in green], cairo_modern.fields(valley, water, standing), valley=[valley])
+    # Ground that is still kept open is bare earth, neither field nor meadow.
+    tilled = valley.difference(shapely.union_all([shape for shape, _, last in squares if last == place.NOW]))
+    ground.write_land(folder / "land.webp", [water], [s for s, _ in green], cairo_modern.fields(tilled, water, standing), valley=[tilled])
 
     middles, starts = np.array([b.shape.centroid.coords[0] for b in standing]), np.array([b.start for b in standing])
     roads = today.ways(features, shapely.prepared.prep(old), cKDTree(middles), starts, rail_from=1898, old_from=1880, motorways_from=1985, water=water.buffer(-3), tolerance=1.5)
