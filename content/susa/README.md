@@ -8,7 +8,7 @@ The ruins of the Persian palaces, the castle and the tomb of Daniel stand where 
 
 `geography.yaml` has the quarters (`towns`) with the share of their lots built on in each year, the villages of the plain, and the `river` with the lines of OpenStreetMap that ran at all dates. `derivations/susa/river.py` makes the water from them: canals from 1963, when the dam on the Dez was finished, and ponds later. `pits` and `levelled` say where `__init__.py` fills the pits of the excavators and makes the terrace of the palace flat (`mended`).
 
-`fabric.py` lays out the houses. Those that ended in 647 BCE, in 339 and in the 13th century become heaps (`FIRES`). `modern.py` makes most of today's houses by rule between today's streets, as around Isfahan and Persepolis, because no open map has their outlines. `trees.py` plants thickets along the Karkheh and the Dez.
+`fabric.py` lays out the houses. Those that ended in 647 BCE, in 339 and in the 13th century become heaps (`FIRES`). `modern.py` makes most of today's houses by rule between today's streets, as around Isfahan and Persepolis, because OpenStreetMap has few of their outlines. `trees.py` plants thickets along the Karkheh and the Dez.
 
 No shape was made for this city. The columned halls are Persepolis's (`apadana`), the temples Babylon's (`babylonian`), the houses that were dug `hittite`, and the cone of Daniel's tomb Baghdad's (`muqarnas`).
 
