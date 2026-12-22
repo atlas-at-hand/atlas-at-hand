@@ -1,0 +1,189 @@
+# The rivers, the walls, the quarters and the villages of the plain of Persepolis through time. Places are latitude and longitude. The outline
+# of the terrace, the mounds of Bakun and the site of Istakhr are those of OpenStreetMap. The lower town of Parsa is drawn from descriptions: it lay
+# south, west and north-west of the terrace, open and with gardens between its houses, down to Firuzi 3 kilometres away. Its quarters, streets,
+# gardens and the shares of built land are estimates and can be wrong by a few hundred metres. So are the villages before today.
+
+# The key keeps the name of the code it uses (damascus/river.py). The Polvar runs along the plain into the Kor. OpenStreetMap maps both as
+# lines, and they are drawn this many metres wide, though they run low in summer. Both have moved in their beds, and here they keep today's.
+river:
+  barada: {names: [رود پلوار, رود کر, رود کر شاخ کل یدالله], width: 24}
+  widths: {river: 24, canal: 5, stream: 3, ditch: 3}
+  covered: 1950
+  # Today's ponds and basins came after this year, a guess.
+  ponds_from: 1965
+  canals:
+    # Satellite pictures show a canal of 15 kilometres that brought water from the hills of Sayedan to the terrace. Its line here is an estimate.
+    - {name: Canal from Sayedan, from: -510, to: -300, width: 4, points: [[29.99749, 52.99742], [30.00649, 52.98808], [29.99931, 52.97250], [29.99753, 52.94757], [29.99574, 52.93615], [29.98855, 52.92680], [29.98766, 52.89980], [29.97507, 52.88423], [29.96788, 52.88371], [29.96518, 52.88267], [29.95799, 52.88215], [29.94989, 52.88163], [29.94360, 52.88266], [29.94090, 52.88629], [29.93865, 52.88775]]}
+
+# The ground in front of the cliffs that the excavators and the masons cleared, in metres above the sea. The satellites' model smears the cliff over it.
+cuts:
+  - {name: Naqsh-e Rostam, level: 1619.6, area: [[29.98826, 52.87158], [29.98839, 52.87211], [29.98880, 52.87367], [29.98896, 52.87415], [29.98912, 52.87460], [29.98920, 52.87508], [29.98927, 52.87550], [29.98942, 52.87596], [29.98954, 52.87644], [29.98963, 52.87700], [29.98892, 52.87706], [29.98847, 52.87613], [29.98811, 52.87499], [29.98789, 52.87384], [29.98757, 52.87239], [29.98766, 52.87166]]}
+  - {name: Naqsh-e Rajab, level: 1624, area: [[29.96633, 52.88649], [29.96638, 52.88682], [29.96642, 52.88692], [29.96653, 52.88693], [29.96659, 52.88682], [29.96664, 52.88651]]}
+  - {name: Court of the tomb of Artaxerxes III, level: 1642, area: [[29.93581, 52.89260], [29.93601, 52.89246], [29.93588, 52.89223], [29.93567, 52.89238]]}
+  - {name: Court of the tomb of Artaxerxes II, level: 1655, area: [[29.93314, 52.89461], [29.93340, 52.89447], [29.93331, 52.89424], [29.93304, 52.89439]]}
+  - {name: Unfinished tomb, level: 1611, area: [[29.92520, 52.89520], [29.92547, 52.89512], [29.92541, 52.89485], [29.92514, 52.89495]]}
+
+walls:
+  # Istakhr. Its walls held 1,400 by 650 metres, with a ditch that got its water from the Polvar. The line follows the outline of the site on today's map.
+  # They were there before Papak took the town in 205. The first year is a guess.
+  - {name: Walls of Istakhr, from: -100, to: 1044, width: 6, height: 9, surface: earth, towers: 38, tower: [8, 8, 2], around: [29.98118, 52.90914], ditch: 12, points: &istakhr [[29.97798, 52.90373], [29.98010, 52.90180], [29.98339, 52.90419], [29.98431, 52.90631], [29.98369, 52.90906], [29.98342, 52.91248], [29.98278, 52.91361], [29.98219, 52.91555], [29.98166, 52.91644], [29.98060, 52.91661], [29.98066, 52.91482], [29.97996, 52.91401], [29.98000, 52.91315], [29.97891, 52.91284], [29.97882, 52.91149], [29.97829, 52.90898], [29.97914, 52.90838], [29.97841, 52.90628], [29.97875, 52.90494], [29.97851, 52.90437]]}
+  - {name: Remains of the walls of Istakhr, from: 1044, to: now, width: 14, height: 1.8, surface: loess, points: *istakhr}
+  # The wall on the hill east of the terrace, with towers. Its line and the year it fell are estimates.
+  - {name: Wall on the Mountain of Mercy, from: -505, to: -330, width: 5, height: 11, surface: earth, towers: 30, tower: [8, 8, 2], around: [29.93550, 52.89210], points: &hill [[29.93730, 52.89161], [29.93703, 52.89252], [29.93649, 52.89345], [29.93568, 52.89395], [29.93478, 52.89402], [29.93406, 52.89356], [29.93395, 52.89264]]}
+  - {name: Remains of the wall on the Mountain of Mercy, from: -330, to: 1200, width: 9, height: 2.4, surface: loess, points: *hill}
+  # Sasanian walls of mud brick with towers around the place before the tombs, found by Herzfeld. Their line is an estimate.
+  - {name: Wall around Naqsh-e Rostam, from: 260, to: 700, width: 4, height: 7, surface: earth, towers: 28, tower: [7, 7, 1], around: [29.98856, 52.87416], points: &rostam [[29.98826, 52.87218], [29.98783, 52.87231], [29.98769, 52.87333], [29.98783, 52.87447], [29.98813, 52.87551], [29.98856, 52.87613], [29.98937, 52.87625]]}
+  - {name: Remains of the wall around Naqsh-e Rostam, from: 700, to: 1939, width: 10, height: 1.6, surface: loess, points: *rostam}
+
+aqueducts: []
+bridges:
+  # A geographer praised the bridge of Istakhr in 985. Its place and size are estimates.
+  - {name: Bridge of Istakhr, from: 300, to: 1100, at: [29.98480, 52.90806], bearing: 5, length: 46, width: 6, surface: brick, span: 9, clear: 4}
+  # Pol-e Khan, the bridge of the road from Shiraz: five arches of brick on piers of stone, 101 metres long and 5 wide, built by the governor Emam Qoli Khan early in the 17th century.
+  - {name: Pol-e Khan, from: 1620, to: now, at: [29.85148, 52.77008], bearing: 33, length: 101, width: 5, surface: brick, span: 14, clear: 9}
+bridge_years: {}
+
+# Darius, Alexander, the Sasanians, the Arabs, the end of Istakhr: houses changed with each.
+turns: [-518, -330, 224, 643, 1044]
+
+towns:
+  # The mounds of Bakun. Layer III showed houses wall to wall without lanes.
+  - {name: Tol-e Bakun A, style: bakun, walled: true, lot: 95, levels: [[-5019, 0.8], [-4100, 0.85], [-3900, 0.5], [-3500, 0]],
+     area: [[29.91453, 52.88533], [29.91475, 52.88592], [29.91431, 52.88643], [29.91403, 52.88643], [29.91346, 52.88626], [29.91297, 52.88599], [29.91290, 52.88563], [29.91301, 52.88515], [29.91323, 52.88483], [29.91346, 52.88472], [29.91366, 52.88480], [29.91376, 52.88495]]}
+  - {name: Tol-e Bakun B, style: bakun, walled: true, lot: 95, levels: [[-5019, 0.7], [-4700, 0.5], [-4500, 0]],
+     area: [[29.91314, 52.88910], [29.91353, 52.88890], [29.91369, 52.88814], [29.91312, 52.88769], [29.91270, 52.88760], [29.91247, 52.88801], [29.91239, 52.88837], [29.91255, 52.88895]]}
+  # The lower town of Parsa. First the houses of rich families south of the terrace.
+  - {name: Southern town, style: mansion, lot: 2100, levels: [[-525, 0], [-509, 0.25], [-480, 0.5], [-331, 0.55], [-328, 0.25], [-200, 0.15], [0, 0.05], [100, 0]], ruins: [-330, 200],
+     area: [[29.93186, 52.88946], [29.93199, 52.89273], [29.92938, 52.89314], [29.92723, 52.89241], [29.92741, 52.88961], [29.92993, 52.88878]]}
+  - {name: Town below the terrace, style: parsa, lot: 620, levels: &parsa [[-520, 0], [-509, 0.18], [-480, 0.34], [-450, 0.4], [-331, 0.42], [-328, 0.3], [-250, 0.24], [-100, 0.12], [100, 0.04], [224, 0]],
+     area: [[29.93703, 52.88069], [29.93622, 52.88484], [29.93496, 52.88712], [29.93190, 52.88826], [29.92777, 52.88712], [29.92723, 52.88276], [29.93191, 52.87986]]}
+  - {name: Northern town, style: parsa, lot: 620, levels: *parsa,
+     area: [[29.94054, 52.88152], [29.93982, 52.88505], [29.93829, 52.88764], [29.94054, 52.88868], [29.94378, 52.88775], [29.94503, 52.88505], [29.94432, 52.88214]]}
+  # Persepolis West, laid out along straight lines, with built and green plots.
+  - {name: Persepolis West, style: parsa, lot: 760, levels: [[-520, 0], [-500, 0.12], [-470, 0.24], [-331, 0.28], [-328, 0.16], [-200, 0.08], [0, 0]],
+     area: [[29.93766, 52.86782], [29.93775, 52.87903], [29.93146, 52.87924], [29.92831, 52.87778], [29.92939, 52.86886]]}
+  # Workers lived in villages around. This one lay where Firuzi is today.
+  - {name: Firuzi, style: village, levels: [[-540, 0.05], [-500, 0.2], [-330, 0.2], [-200, 0.08], [0, 0]],
+     area: [[29.93191, 52.85257], [29.93155, 52.85910], [29.92831, 52.85952], [29.92813, 52.85309]]}
+  # Istakhr inside its walls, and a suburb towards the river.
+  - {name: Istakhr, style: town, walled: true, ruins: [1044, 1500], levels: [[-520, 0], [-480, 0.05], [-330, 0.08], [-316, 0.14], [-280, 0.24], [-150, 0.42], [200, 0.55], [224, 0.65], [400, 0.8], [640, 0.8], [650, 0.45], [700, 0.45], [800, 0.42], [985, 0.32], [1043, 0.26], [1045, 0.02], [1100, 0.015], [1300, 0]],
+     area: [[29.97816, 52.90373], [29.98010, 52.90201], [29.98326, 52.90430], [29.98415, 52.90631], [29.98353, 52.90904], [29.98326, 52.91244], [29.98264, 52.91353], [29.98204, 52.91545], [29.98157, 52.91627], [29.98077, 52.91641], [29.98082, 52.91474], [29.98012, 52.91393], [29.98015, 52.91299], [29.97906, 52.91267], [29.97898, 52.91143], [29.97847, 52.90908], [29.97932, 52.90844], [29.97859, 52.90628], [29.97893, 52.90494]]}
+  - {name: Suburb of Istakhr, style: town, levels: [[200, 0], [300, 0.12], [640, 0.2], [650, 0.08], [985, 0.06], [1044, 0]], ruins: [650, 1100],
+     area: [[29.98082, 52.91704], [29.97911, 52.92036], [29.97686, 52.92077], [29.97668, 52.91797], [29.97956, 52.91496]]}
+
+# Villages at OpenStreetMap's places with the share of their lots built on in each year. Names of the villages of the past are not known, so
+# today's stand for them, and all shares are guesses. The plain had few people from about 900 to 550 BCE, and was laid waste in the 18th century.
+villages:
+  - {name: Kenareh, at: [29.91126, 52.86415], radius: 330, levels: &old [[-540, 0], [-500, 0.12], [-331, 0.2], [-200, 0.1], [224, 0.2], [640, 0.25], [985, 0.25], [1050, 0.1], [1400, 0.15], [1620, 0.3], [1722, 0.28], [1765, 0.08], [1850, 0.15], [1930, 0.35], [1960, 0.45]]}
+  - {name: Kushk, at: [29.89227, 52.84273], radius: 300, levels: *old}
+  - {name: Firuzi, at: [29.92611, 52.83523], radius: 240, levels: *old}
+  - {name: Zangiabad, at: [29.97508, 52.85627], radius: 300, levels: *old}
+  - {name: Shams-Abad Borzu, at: [29.96574, 52.85264], radius: 230, levels: *old}
+  - {name: Hosein-Abad, at: [29.99117, 52.86333], radius: 210, levels: *old}
+  - {name: Haji-Abad, at: [29.99105, 52.92126], radius: 260, levels: *old}
+  - {name: Jelian, at: [29.95195, 52.86548], radius: 170, levels: *old}
+  - {name: Shams-Abad Takht, at: [29.90665, 52.90529], radius: 170, levels: *old}
+  - {name: Rashmeyjan, at: [29.87812, 52.85467], radius: 200, levels: *old}
+  - {name: Fathabad, at: [29.93847, 52.80000], radius: 280, levels: *old}
+  - {name: Deh-Bid, at: [29.91716, 52.80055], radius: 210, levels: *old}
+  - {name: Jevenjan, at: [29.92614, 52.81267], radius: 150, levels: *old}
+  - {name: Emad-Abad, at: [29.90399, 52.76999], radius: 210, levels: *old}
+  - {name: Raja-Abad, at: [29.84682, 52.87619], radius: 280, levels: *old}
+  - {name: Mohammad-Abad, at: [29.88419, 52.91640], radius: 210, levels: *old}
+  - {name: Ez-Abad, at: [29.87105, 52.95895], radius: 190, levels: *old}
+  - {name: Soltan Velayat, at: [29.85715, 52.98559], radius: 300, levels: *old}
+  - {name: Taj-Abad, at: [29.84005, 52.95126], radius: 190, levels: *old}
+  - {name: Hashtijan, at: [29.98664, 52.95958], radius: 170, levels: *old}
+  - {name: Falaf Tahuneh, at: [30.00516, 52.95017], radius: 220, levels: *old}
+  - {name: Hasan-Abad Sanjarlu, at: [29.95875, 52.96361], radius: 220, levels: *old}
+  - {name: Khaled-Abad, at: [29.99704, 52.81914], radius: 170, levels: *old}
+  - {name: Shul, at: [30.01642, 52.86788], radius: 200, levels: *old}
+  - {name: Tal-e Kamin, at: [30.01680, 52.83004], radius: 200, levels: *old}
+  - {name: Qasem-Abad, at: [30.04378, 52.83366], radius: 230, levels: *old}
+  - {name: Esfandaran, at: [29.98652, 52.73737], radius: 200, levels: *old}
+  - {name: Ahmad-Abad, at: [30.00547, 52.77679], radius: 170, levels: *old}
+  - {name: Dowlat-Abad, at: [29.83777, 52.82101], radius: 200, levels: *old}
+
+# The first streets of Marvdasht, by the sugar factory, around which its houses grew. By hand and approximate.
+later:
+  - year: 1940
+    areas:
+      - [[29.8672, 52.7972], [29.8712, 52.8010], [29.8688, 52.8052], [29.8638, 52.8044], [29.8630, 52.7996]]
+# The ground that belongs to the city today. Outside it are villages.
+marvdasht: [[29.8520, 52.7780], [29.8600, 52.7740], [29.8760, 52.7830], [29.8880, 52.7960], [29.9020, 52.8000], [29.9030, 52.8180], [29.9080, 52.8280], [29.9080, 52.8420], [29.8960, 52.8370], [29.8820, 52.8380], [29.8690, 52.8290], [29.8520, 52.8170], [29.8470, 52.8010]]
+# Where the orchards stand thickest: between the terrace and Marvdasht.
+middle: [29.9150, 52.8550]
+
+# Grounds without ordinary houses, in the years they were kept open.
+squares:
+  - {name: Before the first way up, from: -515, to: -330, paved: false, area: [[29.93298, 52.88982], [29.93316, 52.89148], [29.93208, 52.89138], [29.93199, 52.88972]]}
+
+# The gardens. Clay tablets name a garden at Nupistash, perhaps Naqsh-e Rostam. The rest are estimates from surveys that found open ground between the houses.
+gardens:
+  - {name: Gardens west of the terrace, from: -505, to: -300, spread: 330, trees: {cypress: 0.45, round: 0.55}, area: [[29.93730, 52.88007], [29.93766, 52.88806], [29.93532, 52.88858], [29.93316, 52.88920], [29.93208, 52.88785], [29.93586, 52.88484], [29.93676, 52.88069]]}
+  - {name: Gardens of Persepolis West, from: -505, to: -300, spread: 420, trees: {cypress: 0.3, round: 0.7}, area: [[29.93766, 52.86782], [29.93775, 52.87903], [29.93146, 52.87924], [29.92831, 52.87778], [29.92939, 52.86886]]}
+  - {name: Gardens of Firuzi, from: -535, to: -300, spread: 360, trees: {cypress: 0.4, round: 0.6}, area: [[29.94216, 52.85256], [29.94234, 52.86108], [29.93317, 52.86180], [29.93298, 52.85308]]}
+  - {name: Garden of Nupistash, from: -505, to: -300, spread: 300, trees: {cypress: 0.4, round: 0.6}, area: [[29.98676, 52.87260], [29.98757, 52.87654], [29.98820, 52.87675], [29.98784, 52.87447], [29.98757, 52.87250]]}
+  - {name: Park of Istakhr, from: 700, to: 1044, spread: 260, trees: {cypress: 0.3, round: 0.7}, area: [[29.98550, 52.90915], [29.98406, 52.91538], [29.98630, 52.91642], [29.98766, 52.91019]]}
+  # The park planted for the celebration of 1971.
+  - {name: Park of 1971, from: 1970, to: now, spread: 90, trees: {pine: 0.6, cypress: 0.25, round: 0.15}, area: [[29.92939, 52.88307], [29.93424, 52.88474], [29.93496, 52.88536], [29.93550, 52.88733], [29.93424, 52.88806], [29.93190, 52.88899], [29.92975, 52.88764], [29.92894, 52.88588]]}
+
+streets:
+  # Achaemenid. The royal road from Susa to Persepolis is known from the tablets, its line in the plain is not. All lines are estimates.
+  - {name: Street to the stairs of Persepolis, from: -500, to: -200, width: 12, surface: earth, points: [[29.93615, 52.88837], [29.93507, 52.88474], [29.93343, 52.87924], [29.93424, 52.86761], [29.93568, 52.85931]], trees: [-10, 10]}
+  - {name: Street along the terrace, from: -518, to: 100, width: 8, surface: earth, points: [[29.94378, 52.88775], [29.93892, 52.88806], [29.93703, 52.88797], [29.93532, 52.88837], [29.93289, 52.88920], [29.93253, 52.89065], [29.93235, 52.89252]]}
+  - {name: Street of the southern town, from: -510, to: 0, width: 7, surface: earth, points: [[29.93262, 52.88941], [29.93028, 52.88992], [29.92723, 52.89086], [29.92291, 52.88961], [29.91662, 52.88733]]}
+  - {name: Street through the southern town, from: -505, to: 0, width: 5, surface: earth, points: [[29.92984, 52.88889], [29.93010, 52.89107], [29.93028, 52.89299]]}
+  - {name: Street of the lower town, from: -510, to: 100, width: 6, surface: earth, points: [[29.93209, 52.88007], [29.93235, 52.88370], [29.93226, 52.88816]]}
+  - {name: Cross street of the lower town, from: -505, to: 100, width: 5, surface: earth, points: [[29.93703, 52.88214], [29.93280, 52.88318], [29.92759, 52.88505]]}
+  - {name: Street of the northern town, from: -505, to: 100, width: 6, surface: earth, points: [[29.94234, 52.88173], [29.94198, 52.88484], [29.94117, 52.88798]]}
+  - {name: Streets of Persepolis West, from: -500, to: -100, width: 6, surface: earth, points: [[29.93766, 52.87343], [29.93388, 52.87353], [29.92894, 52.87332]]}
+  - {name: Street of Persepolis West, from: -500, to: -100, width: 6, surface: earth, points: [[29.93137, 52.86865], [29.93146, 52.87353], [29.93191, 52.87924], [29.93209, 52.88007]]}
+  - {name: Way to the gate of Tol-e Ajori, from: -539, to: -200, width: 9, surface: earth, points: [[29.93568, 52.85931], [29.93802, 52.85890], [29.94018, 52.85935], [29.94162, 52.85993], [29.95079, 52.86294], [29.96338, 52.86761], [29.97148, 52.87332], [29.98676, 52.87384]]}
+  - {name: Way to Firuzi, from: -535, to: 0, width: 6, surface: earth, points: [[29.93802, 52.85890], [29.93730, 52.85744], [29.93191, 52.85641], [29.92831, 52.85599]]}
+  - {name: Road to Naqsh-e Rostam and Pasargadae, from: -518, to: 1935, width: 6, surface: earth, points: [[29.94378, 52.88775], [29.95079, 52.88505], [29.95888, 52.88422], [29.96608, 52.88609], [29.96932, 52.88547], [29.97147, 52.89108], [29.97759, 52.90032], [29.97866, 52.90401]]}
+  - {name: Road up the Polvar valley, from: -300, to: 1935, width: 6, surface: earth, points: [[29.98109, 52.91662], [29.97866, 52.92264], [29.97775, 52.93406], [29.97864, 52.95067], [29.98672, 52.96729], [29.99750, 52.99119]]}
+  - {name: Way to the tombs, from: -505, to: 1935, width: 5, surface: earth, points: [[29.96932, 52.88547], [29.97957, 52.88007], [29.98676, 52.87571]]}
+  - {name: Road to Shiraz, from: -300, to: 1935, width: 6, surface: earth, points: [[29.93703, 52.88797], [29.92471, 52.88006], [29.90493, 52.86139], [29.88514, 52.83753], [29.86624, 52.80228], [29.85183, 52.77035]]}
+  # The wide pavement before the great stairs.
+  - {name: Forecourt of the terrace, from: 1971, to: now, width: 30, surface: asphalt, points: [[29.93530, 52.88480], [29.93634, 52.88829]]}
+  # Istakhr. Only a few lanes can be seen on the ground, and these are estimates.
+  - {name: Main street of Istakhr, from: -280, to: 1100, width: 8, surface: earth, points: [[29.97866, 52.90401], [29.97983, 52.90624], [29.98100, 52.90883], [29.98145, 52.91267], [29.98109, 52.91652]]}
+  - {name: Street over the bridge to Naqsh-e Rostam, from: -280, to: 1100, width: 6, surface: earth, points: [[29.98100, 52.90883], [29.98280, 52.90842], [29.98480, 52.90806], [29.98856, 52.90842], [29.98905, 52.90210], [29.98760, 52.89100], [29.98700, 52.88200], [29.98690, 52.87600]]}
+  - {name: Southern street of Istakhr, from: 100, to: 1050, width: 5, surface: earth, points: [[29.98100, 52.90883], [29.97983, 52.90946], [29.97893, 52.91091]]}
+  - {name: Western street of Istakhr, from: 100, to: 1050, width: 5, surface: earth, points: [[29.98046, 52.90271], [29.98100, 52.90499], [29.98208, 52.90857], [29.98280, 52.91226]]}
+  - {name: Eastern street of Istakhr, from: 100, to: 1050, width: 5, surface: earth, points: [[29.98145, 52.91267], [29.98280, 52.91226]]}
+
+# Names on the map.
+quarters:
+  - {name: Polvar, at: [29.95754, 52.86087], kind: water, from: -4999, to: now}
+  - {name: Kor, at: [29.95073, 52.74099], kind: water, from: -4999, to: now}
+  - {name: Mountain of Mercy (Kuh-e Rahmat), at: [29.93190, 52.90290], kind: quarter, from: -4999, to: now}
+  - {name: Lower town of Parsa, at: [29.93101, 52.88318], kind: quarter, from: -505, to: -100}
+  - {name: Southern town, at: [29.92876, 52.89148], kind: quarter, from: -505, to: -200}
+  - {name: Persepolis West, at: [29.93281, 52.87301], kind: quarter, from: -505, to: -200}
+  - {name: Bagh-e Firuzi, at: [29.93496, 52.85620], kind: quarter, from: -535, to: -200}
+  - {name: Nupistash, at: [29.98721, 52.87468], kind: quarter, from: -505, to: -300}
+  - {name: Istakhr, at: [29.98028, 52.90759], kind: quarter, from: -280, to: now}
+  - {name: Marvdasht, at: [29.8790, 52.8080], kind: quarter, from: 1940, to: now}
+  - {name: Kenareh, at: [29.91126, 52.86415], kind: quarter, from: 1620, to: now}
+  - {name: Kushk, at: [29.89227, 52.84273], kind: quarter, from: 1620, to: now}
+  - {name: Firuzi, at: [29.92611, 52.83523], kind: quarter, from: 1620, to: now}
+  - {name: Zangiabad, at: [29.97508, 52.85627], kind: quarter, from: 1620, to: now}
+  - {name: Haji-Abad, at: [29.99105, 52.92126], kind: quarter, from: 1620, to: now}
+  - {name: Fathabad, at: [29.93847, 52.80000], kind: quarter, from: 1620, to: now}
+
+# The protected ground around the ruins, bare earth where no fields are drawn.
+bare:
+  - [[29.93703, 52.88827], [29.93739, 52.89169], [29.93622, 52.89314], [29.93190, 52.89314], [29.92939, 52.89241], [29.92984, 52.88920], [29.93208, 52.88858], [29.93316, 52.88909]]
+  - [[29.98757, 52.87166], [29.98793, 52.87686], [29.98964, 52.87727], [29.98829, 52.87156]]
+  - [[29.97798, 52.90373], [29.98010, 52.90180], [29.98339, 52.90419], [29.98431, 52.90631], [29.98369, 52.90906], [29.98342, 52.91248], [29.98278, 52.91361], [29.98219, 52.91555], [29.98166, 52.91644], [29.98060, 52.91661], [29.98066, 52.91482], [29.97996, 52.91401], [29.98000, 52.91315], [29.97891, 52.91284], [29.97882, 52.91149], [29.97829, 52.90898], [29.97914, 52.90838], [29.97841, 52.90628], [29.97875, 52.90494]]
+  - [[29.91482, 52.88468], [29.91482, 52.88650], [29.91284, 52.88650], [29.91284, 52.88468]]
+  - [[29.91374, 52.88753], [29.91374, 52.88915], [29.91234, 52.88915], [29.91234, 52.88753]]
+  - [[29.93982, 52.88515], [29.94009, 52.88650], [29.93865, 52.88661], [29.93856, 52.88526]]
+
+# Programs that look for houses in satellite pictures take ruins for houses. No outline inside these grounds counts as a house.
+digs:
+  - [[29.93703, 52.88827], [29.93739, 52.89169], [29.93622, 52.89314], [29.93334, 52.89210], [29.92939, 52.89241], [29.92984, 52.88920], [29.93208, 52.88858], [29.93316, 52.88909]]
+  - [[29.98793, 52.87166], [29.98838, 52.87686], [29.99000, 52.87727], [29.98856, 52.87156]]
+  - [[29.93190, 52.88318], [29.93190, 52.88468], [29.93289, 52.88468], [29.93289, 52.88318]]

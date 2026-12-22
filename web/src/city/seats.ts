@@ -12,11 +12,13 @@ const EARTH: Surface = { ...S.sand, colour: [186, 166, 124] };
 const WALL: Surface = { ...S.tuff, colour: [196, 176, 138] };
 
 /** Rows of seats around a round floor. The back of the building lies up the slope, and its front down it. */
-export function cavea(out: Solids, { diameter, height, orchestra, angle = 200, stage, arches, roof }: Of<'cavea'>, look: Look): void {
+export function cavea(out: Solids, { diameter, height, orchestra, angle = 200, stage, arches, roof, rose }: Of<'cavea'>, look: Look): void {
   const [r, inner] = [diameter / 2, orchestra / 2];
   const range = [270 - angle / 2, 270 + angle / 2] as const;
   const sides = 36;
-  const rows = patterned(look === 'ruin' ? WORN : S.marble, MATERIAL.seats, 1, 1);
+  const rows = patterned(rose ? { ...S.marble, colour: [196, 138, 112] } : look === 'ruin' ? WORN : S.marble, MATERIAL.seats, 1, 1);
+  // A theatre cut from red rock has walls of the same rock.
+  const wall = rose ? { ...WALL, colour: [176, 126, 100] } satisfies Surface : WALL;
   out.disc(0, 0, 0.3, inner, look === 'whole' || look === 'ruin' ? S.paving : EARTH, 28);
   if (look === 'early' || look === 'grass') {
     // Benches of wood, or nothing but the ground.
@@ -25,19 +27,19 @@ export function cavea(out: Solids, { diameter, height, orchestra, angle = 200, s
   } else if (look === 'ruin') {
     // The lower rows are left, and grass grows where the upper ones were.
     const [part, mid] = [height * 0.45, inner + (r - inner) * 0.45];
-    out.round(0, 0, part, 0.6, mid, inner, rows, sides, range).round(0, 0, height, part, r, mid, patterned({ ...S.grass, colour: [150, 142, 98] }, MATERIAL.grass, 0, 0), sides, range);
-    out.round(0, 0, -6, height, r + 0.5, r, WALL, sides, range);
+    out.round(0, 0, part, 0.6, mid, inner, rows, sides, range).round(0, 0, height, part, r, mid, rose ? patterned({ ...S.marble, colour: [182, 128, 104] }, MATERIAL.seats, 1, 1.6) : patterned({ ...S.grass, colour: [150, 142, 98] }, MATERIAL.grass, 0, 0), sides, range);
+    out.round(0, 0, -6, height, r + 0.5, r, wall, sides, range);
   } else {
     const [walk, z] = [inner + (r - inner) * 0.56, height * 0.54];
     out.round(0, 0, z, 0.8, walk - 1.5, inner, rows, sides, range).round(0, 0, z, z, walk, walk - 1.5, S.paving, sides, range);
     out.round(0, 0, height, z + 0.8, r - 0.8, walk, rows, sides, range).round(0, 0, z, z + 0.8, walk, walk, S.marble, sides, range);
-    out.round(0, 0, height + 0.8, height + 0.8, r, r - 0.8, WALL, sides, range).round(0, 0, -8, height + 0.8, r, r, patterned(WALL, MATERIAL.blocks, 0, 0), sides, range);
+    out.round(0, 0, height + 0.8, height + 0.8, r, r - 0.8, wall, sides, range).round(0, 0, -8, height + 0.8, r, r, patterned(wall, MATERIAL.blocks, 0, 0), sides, range);
   }
   // Walls hold the two ends of the bank.
   for (const at of range) {
     const a = (at * Math.PI) / 180;
     const [p, q] = [[inner * Math.cos(a), inner * Math.sin(a)], [r * Math.cos(a), r * Math.sin(a)]] as const;
-    const face = look === 'early' || look === 'grass' ? EARTH : patterned(WALL, MATERIAL.blocks, 0, 0);
+    const face = look === 'early' || look === 'grass' ? EARTH : patterned(wall, MATERIAL.blocks, 0, 0);
     out.quad([...p, -6], [...q, -6], [...q, height], [...p, 0.8], face).quad([...q, -6], [...p, -6], [...p, 0.8], [...q, height], face);
   }
   if (!stage) return;
