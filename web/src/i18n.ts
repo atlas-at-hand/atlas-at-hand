@@ -269,6 +269,7 @@ const en = {
   'cityEnterText.petra': 'See Petra grow from a camp of nomads to the rock-cut capital of the Nabataeans, fall silent, and draw visitors again, up close.',
   'cityEnterText.mandalay': 'See the royal cities of Burma rise and fall by the Irrawaddy, from Sagaing and Ava to Amarapura and Mandalay, up close.',
   'cityEnterText.babylon': 'See Babylon by the Euphrates up close, from a small town to the city of the Ishtar Gate and the temple tower, and its ruins beside Hillah.',
+  'cityEnterText.samarra': 'See the caliphs\' city of Samarra spread along the Tigris and fall empty, with its spiral minaret, palaces and racecourses, and the town around the golden dome, up close.',
   'cityEnterText.mohenjo_daro': 'See Mohenjo-daro rise on the plain of the Indus, with its Great Bath and its streets of brick, lie empty for ages and be dug out again, up close.',
   'cityEnterText.teotihuacan': 'See the city of the great pyramids grow from farming villages, stand at its height, burn, and come to light again, up close.',
   'cityEnterText.tikal': 'See Tikal grow from clearings in the forest to a city of red temples, empty in the tenth century and come out of the trees again, up close.',

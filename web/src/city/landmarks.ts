@@ -53,6 +53,7 @@ import { cantilever } from './neworleans';
 import { barn, kata, klockstapel, longhouse } from './umea';
 import { degah, shikhara, stupa } from './kathmandu';
 import { sahel } from './timbuktu';
+import { amma, malwiya, samarran, sulaybiyya, viewmound } from './samarra';
 import { estelas, peten, platform, twins, vaulted } from './tikal';
 import { hittite } from './hattusa';
 import { harappan, khuhi, thul } from './mohenjo';
@@ -78,6 +79,8 @@ const WALLS: Record<string, Surface> = {
   plaster: { material: MATERIAL.plain, colour: [214, 200, 170] }, mound: { material: MATERIAL.grass, colour: [104, 116, 70] },
   // The laterite of Angkor's walls, weathered dark red-brown and grey with lichen.
   laterite: { material: MATERIAL.blocks, colour: [112, 98, 88] },
+  // The rammed earth and worn banks of Samarra, and its pale yellow brick.
+  dust: { material: MATERIAL.plain, colour: [188, 164, 124] }, yellowbrick: { material: MATERIAL.blocks, colour: [190, 156, 110] },
 };
 /** The trodden earth on top of a causeway. */
 const TRODDEN: Surface = { material: MATERIAL.plain, colour: [176, 158, 128] };
@@ -347,6 +350,11 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'twins': return twins(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'estelas': return estelas(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'platform': return platform(out, shape, look);
+    case 'malwiya': return malwiya(out, shape);
+    case 'samarran': return samarran(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'amma': return amma(out, shape);
+    case 'sulaybiyya': return sulaybiyya(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'viewmound': return viewmound(out, shape, look);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

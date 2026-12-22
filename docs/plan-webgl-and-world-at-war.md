@@ -1167,6 +1167,18 @@ The Maya city in the forest of Petén, from the first farmers about 1000 BC to t
 - **Speed** on an M1 MacBook with 8 GB while the map turns over the ruins, in a large sharp window: 39 frames a second today (24 ms and 8.6 million triangles) and 29 in 820 (34 ms, 9.9 million). It has not been measured on a real phone.
 - **Size:** 6 MB on disk for all dates. Deriving takes about a minute.
 
+## The city of Samarra (2026-12-22)
+
+From the farmers of the painted bowls in 5500 BCE to today in 31 stages: Sur-marrati, the death of Julian, the canal of Khosrow, Harun al-Rashid's unfinished octagon, al-Mu'tasim's new capital of 836, the camps of the Turks and Iranians, the Great Mosque and the Malwiya, the racecourses, al-Mutawakkiliyya, the murder of 861, the four caliphs killed, the imams and their house, al-Ashiq, the return to Baghdad, the pilgrim town, the battle of 1733, the golden dome, Mirza Shirazi, Herzfeld, 1917, the barrage, the bombings and the rebuilt dome. One pipeline, `derivations/samarra/`, on the shared parts of Baghdad, Babylon and Cairo, with `content/samarra/` for what a person wrote.
+
+- **What is known:** 148 landmarks. Those that stand are on their outlines in OpenStreetMap. The palaces, mansions, mosques, racecourses and canals of the caliphs follow the site catalogue of Northedge and Kennet's *Archaeological Atlas of Samarra* (2015), which is cited for places, sizes and dates; none of its plans is copied. Five new shapes: the spiral tower, long walls with half-round towers around halls, courts and mosques, the Public Gate, the tomb with eight sides and the mound of the races. Today's houses are Overture Maps' outlines.
+- **What is estimated:** every ordinary house from before our time, most streets, which way most palaces are turned and what stood inside them, the wall of the 10th century, the villages, gardens and palms, the river's bed under the lake, and the order of the racecourses.
+- **Left out:** the caliphs' city was longer than the square. Al-Ja'fari lies a kilometre north of it, and Balkuwara, Tell es-Sawwan and the octagon of al-Qadisiyya 2 to 6 kilometres south. The stages name them.
+- **Debated, and said so in the texts:** which ruin belongs to which name, whose tomb the Qubbat al-Sulaybiyya is, where Sur-marrati and Sumere lay, how the imams died, the twelfth imam, who bombed the shrine, and how many people lived in the city (200,000 to 280,000).
+- **Known flaws:** the houses of the caliphs' city are more regular than its real streets. Low banks of the old houses lie also where nothing shows today. Around the shrine today's houses are few, because the outlines lack them or because they were cleared. The Tigris keeps today's bed at all dates before the barrage, and its western arm under the lake is a guess.
+- **Speed** on the MacBook that built it, while the map turns over the Great Mosque in a window of 1400 by 900: 59 frames a second in 861 (15 ms and 1.3 million triangles) and 58 today (15 ms, 0.8 million). It has not been measured on a real phone.
+- **Size:** 9 MB, with 222,000 houses of all ages, 23,500 of them today's. It derives in 2 to 3 minutes.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

@@ -1,0 +1,781 @@
+# The landmarks of Samarra, with the recipe each one is drawn from (web/src/city/landmarks.ts and samarra.ts know the shapes).
+# The keys are explained at the top of content/rome/landmarks.yaml. The mosques, the shrine, the Public Gate, the round basin and
+# al-Ashiq stand where OpenStreetMap has them. The palaces and mansions stand where the catalogue of A. Northedge and D. Kennet,
+# Archaeological Atlas of Samarra (2015), puts their corner, with its lengths; which way they are turned is an estimate, so they can
+# be wrong by 50 to 200 metres. What stood inside their walls is drawn by rule after the few that were dug: a hall between two
+# courts, and rows of small courts beside it. Heights are estimates. Few palaces have a name that is sure.
+# New here: the spiral tower (malwiya), walls with half-round towers around halls, courts and mosques (samarran), the Public Gate
+# (amma), the eight-sided tomb (sulaybiyya) and the mound at the racecourse (viewmound). Their look `grass` is the low banks that
+# still show from the air.
+
+# The Great Mosque
+- {id: great-mosque, name: "Great Mosque of al-Mutawakkil", at: [34.20578, 43.87976], turn: 18, rank: 1, evidence: standing,
+   shape: {kind: samarran, width: 156, depth: 239, height: 10.5, wall: 2.7, towers: 15, doors: 3, brick: true, aisles: [110, 162, 12]},
+   phases: [[851, 1258, whole], [1258, now, floor]],
+   built: "848 to 851",
+   text: "When it was finished it was the largest mosque in the world, 239 by 156 metres, with a wide court between halls of 17 aisles. Dark blue glass covered its walls. Its roofs fell and its bricks were carried off; the outer wall with 44 half-round towers still stands.", wiki: Great_Mosque_of_Samarra}
+- {id: malwiya, name: "Malwiya, the spiral minaret", at: [34.20718, 43.88028], turn: 198, rank: 1, evidence: standing,
+   shape: {kind: malwiya, base: 33, podium: 3, diameter: 26, height: 52, turns: 5, ramp: [25, 9]},
+   phases: [[851, 2005, whole], [2005, now, whole, {kind: malwiya, base: 33, podium: 3, diameter: 26, height: 51, turns: 5, broken: true}]],
+   built: "about 848 to 852, restored from 1956",
+   text: "A ramp winds five times around this tower to a small round house 52 metres up. The name means the twisted one. It stands outside the mosque, and a bridge led to it. Scholars disagree on whether the old temple towers of Mesopotamia gave the idea. In 2005 an explosion broke its top. American snipers had used it as a post, and some sources blame rebels for the bomb.", wiki: Great_Mosque_of_Samarra}
+- {id: sur-isa, name: "Sur Isa", at: [34.21100, 43.87762], turn: 13, rank: 2, evidence: inferred,
+   shape: {kind: samarran, width: 211, depth: 421, height: 5.5, towers: 14, doors: 1, blocks: [[0, -25, 60, 60, 10]], courts: [[0, 57, 80, 96], [0, 156, 80, 96], [0, -131, 80, 146]], wings: [34, 32]},
+   phases: [[850, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 850",
+   text: "A great walled palace beside the Great Mosque, laid out along the same line. Its gate lies in the north-western corner, on a street to the avenue.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: first-mosque, name: "First mosque of the city", at: [34.19601, 43.87285], turn: 13, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 90, depth: 130, height: 7, wall: 2, towers: 15, doors: 2, aisles: [62, 80, 8]},
+   phases: [[836, 850, whole]],
+   built: "836",
+   text: "Al-Mu'tasim's mosque by the markets soon grew too small, and al-Mutawakkil pulled it down for the new one in the park. It stood somewhere near here, under today's old town. Its size is an estimate.", wiki: Abbasid_Samarra}
+- {id: bath-one, name: "Bath by the mosque", at: [34.20747, 43.87561], turn: 108, rank: 4, evidence: excavated,
+   shape: {kind: samarran, width: 26, depth: 30, height: 5, brick: true, towers: 40, domes: [[-5, -4, 7, 9], [5, -4, 7, 9]]},
+   phases: [[852, 900, whole], [900, 1000, ruin]],
+   built: "9th century",
+   text: "Herzfeld found a bath here in 1911, opposite the western gates of the Great Mosque. Only ash and painted plaster were left.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+
+# The palace of the caliphs
+- {id: bab-al-amma, name: "Bab al-Amma, the Public Gate", at: [34.23011, 43.87065], turn: 282, rank: 1, evidence: standing,
+   shape: {kind: amma, width: 56, depth: 21, height: 12.5},
+   phases: [[836, 1000, whole, {kind: amma, width: 56, depth: 21, height: 12.5, plastered: true}], [1000, now, whole]],
+   built: "836",
+   text: "Three arched halls of baked brick, open to the river, are what still stands of the palace. The caliph's subjects came up to them from the water. Here enemies of the state were put to death and shown to the people.", wiki: Abbasid_Samarra, also: ["Samarra"]}
+- {id: dar-al-amma, name: "Dar al-Amma, the public palace", at: [34.22991, 43.87180], turn: 282, rank: 1, evidence: excavated,
+   shape: {kind: samarran, width: 200, depth: 172, height: 8, brick: true, towers: 18, blocks: [[0, -22, 74, 74, 12]], courts: [[0, 46, 70, 52], [-68, -22, 44, 70], [68, -22, 44, 70], [-68, 46, 50, 52], [68, 46, 50, 52]], domes: [[0, -22, 16, 20]]},
+   phases: [[836, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "836, for al-Mu'tasim",
+   text: "The larger house of the palace, where the caliph sat in audience and the treasury was kept. A dome stood in the middle of four long halls. Henri Viollet dug here from 1908 and Ernst Herzfeld in 1913. They found walls of carved plaster and pieces of paintings.", wiki: Abbasid_Samarra}
+- {id: great-court, name: "Great court of the palace", at: [34.22943, 43.87455], turn: 282, rank: 3, evidence: excavated,
+   shape: {kind: samarran, width: 186, depth: 330, height: 6, towers: 24, brick: true, courts: [[0, 0, 90, 60]], pool: [0, 110, 24]},
+   phases: [[836, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 836",
+   text: "Behind the audience halls lay a court of 344 by 186 metres, with water running through it, on the way to the grounds for games.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: round-basin, name: "Round basin of the palace", at: [34.23139, 43.87323], turn: 12, rank: 2, evidence: excavated,
+   shape: {kind: samarran, width: 81, depth: 81, height: 3.5, towers: 20, brick: true, pool: [0, 0, 60]},
+   phases: [[840, 892, whole], [892, 1000, ruin], [1000, 1936, grass], [1936, 1986, floor], [1986, now, whole]],
+   built: "9th century, dug out from 1936 and rebuilt from 1986 to 1990",
+   text: "A round pool sunk in a square of 80 metres, with rooms around it that stayed cool in the summer. Iraqi archaeologists cleared and restored it.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: small-basin, name: "Small basin, the Lions' Den", at: [34.22912, 43.87673], turn: 282, rank: 3, evidence: excavated,
+   shape: {kind: samarran, width: 52, depth: 60, height: 4, towers: 20, brick: true, courts: [[0, 0, 40, 46]]},
+   phases: [[840, 892, whole], [892, 1000, ruin], [1000, 1983, grass], [1983, now, whole]],
+   built: "9th century, restored from 1983 to 1987",
+   text: "A square basin cut deep into the ground with rooms around it. A frieze of camels in plaster ran along its wall. People later called it the den of the caliph's lions.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: polo-ground, name: "Polo ground and lodge", at: [34.22874, 43.87847], turn: 102, rank: 3, evidence: excavated,
+   shape: {kind: samarran, width: 150, depth: 90, height: 6, brick: true, towers: 18, blocks: [[0, 10, 46, 40, 10]], courts: [[-48, 0, 40, 60], [48, 0, 40, 60]]},
+   phases: [[848, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "9th century",
+   text: "Between the great court and the hunting park lay a long ground for polo. From this lodge the court watched the races in the park on the other side.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: jawsaq, name: "Al-Jawsaq al-Khaqani", at: [34.23383, 43.87528], turn: 12, rank: 1, evidence: excavated,
+   shape: {kind: samarran, width: 450, depth: 315, height: 7, towers: 22, blocks: [[-60, 20, 90, 90, 12], [110, 40, 60, 60, 9], [-160, -80, 60, 50, 8]], courts: [[-60, 110, 90, 70], [-60, -80, 90, 90], [110, 115, 70, 70], [110, -50, 70, 90], [-165, 90, 70, 90], [-165, 0, 70, 60], [190, 30, 50, 120], [190, -90, 50, 80], [30, -110, 60, 60]], domes: [[-60, 20, 18, 20]]},
+   phases: [[836, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "836, by Khaqan Urtuj for al-Mu'tasim",
+   text: "The caliph's own house, inside a wall of its own. Al-Mu'tasim was buried in it in 842. After 861 it was a prison too: guards locked up princes and caliphs here, and al-Muhtadi was killed in 870.", wiki: Abbasid_Samarra}
+- {id: river-pavilion, name: "Pavilion by the river", at: [34.23106, 43.86527], turn: 282, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 40, depth: 34, height: 6, brick: true, towers: 16, domes: [[0, 0, 10, 13]]},
+   phases: [[840, 892, whole], [892, 1000, ruin]],
+   built: "9th century",
+   text: "The palace garden ran down to the water and ended at a pavilion. The lake of the barrage covers its place now.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: al-umari, name: "Al-Umari, a palace on the slope", at: [34.22506, 43.87112], turn: 283, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 128, depth: 96, height: 5.5, towers: 14, doors: 1, brick: true, blocks: [[0, -6, 54, 25, 8.5]], courts: [[0, 26, 59, 33], [0, -32, 59, 21]], wings: [28, 26]},
+   phases: [[838, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 838",
+   text: "A brick palace on two steps of the slope down to the river, just south of the caliph's house.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: qasr-al-ahmar, name: "Al-Qasr al-Ahmar, the red palace", at: [34.23446, 43.88015], turn: 103, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 277, depth: 212, height: 5.5, towers: 14, doors: 1, blocks: [[0, -13, 60, 55, 9]], courts: [[0, 59, 80, 82], [0, -72, 80, 56]], wings: [34, 32]},
+   phases: [[850, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 850",
+   text: "A large house built against the eastern wall of the palace. Soldiers of the First World War dug trenches through its ruins.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: haruni, name: "Al-Haruni", at: [34.23334, 43.84046], turn: 270, rank: 1, evidence: inferred,
+   shape: {kind: samarran, width: 250, depth: 600, height: 5.5, towers: 14, doors: 1, brick: true, blocks: [[0, -36, 80, 80, 11]], courts: [[0, 78, 80, 142], [0, 223, 80, 142], [0, -186, 80, 215]], wings: [34, 32]},
+   phases: [[844, 892, whole], [892, 1100, ruin], [1100, 1955, grass]],
+   built: "842 to 847, for al-Wathiq",
+   text: "Al-Wathiq built his palace on the bank of the Tigris and named it after himself, for he was born Harun. Al-Mutawakkil lived here until 859. It was all of baked brick, so later builders took it apart. Since the barrage was built its last mounds lie in the lake; which of them is the palace is not wholly certain.", wiki: Abbasid_Samarra, also: ["Al-Wathiq"]}
+
+# The houses of generals and officials, south of the palace
+- {id: wasif, name: "House of Wasif", at: [34.22127, 43.87607], turn: 13, rank: 2, evidence: inferred,
+   shape: {kind: samarran, width: 225, depth: 409, height: 5.5, towers: 14, doors: 1, blocks: [[0, -25, 60, 60, 9]], courts: [[0, 55, 80, 93], [0, 151, 80, 93], [0, -128, 80, 140]], wings: [34, 32]},
+   phases: [[837, 849, whole], [849, 852, ruin]],
+   built: "about 837",
+   text: "The Turkish general Wasif had the largest allotment south of the palace. When the caliph gave him al-Afshin's palace in al-Matira, other houses rose inside these walls.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf", also: ["Wasif_al-Turki"]}
+- {id: itakh, name: "House of Itakh", at: [34.22454, 43.87532], turn: 13, rank: 2, evidence: inferred,
+   shape: {kind: samarran, width: 160, depth: 250, height: 5.5, towers: 14, doors: 1, blocks: [[0, -15, 60, 60, 9]], courts: [[0, 68, 74, 101], [0, -84, 74, 71]], wings: [34, 32]},
+   phases: [[838, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 838",
+   text: "Itakh was a slave from the land of the Khazars who had been a cook. He became one of the most powerful men of the state, until al-Mutawakkil threw him into prison, where he died of thirst in 849. That this was his house is a proposal.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf", also: ["Itakh"]}
+- {id: bugha-kabir, name: "House H189, perhaps of Bugha the Elder", at: [34.22177, 43.87195], turn: 13, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 108, depth: 217, height: 5.5, towers: 14, doors: 1, blocks: [[0, -13, 45, 45, 8.5]], courts: [[0, 58, 50, 90], [0, -70, 50, 64]], wings: [22, 32]},
+   phases: [[850, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 850",
+   text: "A brick hall of 45 by 45 metres stands in the middle of this house. The two courts in front of it are set at an angle, and nobody knows why.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf", also: ["Bugha_al-Kabir"]}
+- {id: bugha-saghir, name: "House H28, perhaps of Bugha the Younger", at: [34.21787, 43.87192], turn: 13, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 204, depth: 206, height: 5.5, towers: 14, doors: 1, blocks: [[0, -12, 60, 54, 9]], courts: [[0, 57, 80, 79], [0, -69, 80, 55]], wings: [34, 32]},
+   phases: [[850, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 850",
+   text: "A square mansion with several halls. Herzfeld dug a house with carved plaster in its corner in 1911.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: mansion-h188, name: "Mansion on the bluff", at: [34.22094, 43.86966], turn: 283, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 216, depth: 205, height: 5.5, towers: 14, doors: 1, blocks: [[0, -12, 60, 53, 8.5]], courts: [[0, 57, 80, 79], [0, -69, 80, 55]], wings: [34, 32]},
+   phases: [[850, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 850",
+   text: "A square house behind walls with half-round towers, high over the river.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: mansion-h196, name: "Mansion H196", at: [34.21703, 43.86937], turn: 13, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 135, depth: 180, height: 5.5, towers: 14, doors: 1, blocks: [[0, -11, 38, 53, 8.5]], courts: [[0, 51, 62, 66], [0, -62, 62, 44]], wings: [29, 32]},
+   phases: [[850, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 850",
+   text: "A walled house with a brick hall of 38 by 53 metres.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: mansion-h176, name: "House facing the palace", at: [34.22438, 43.87305], turn: 13, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 103, depth: 101, height: 5.5, towers: 14, doors: 1, blocks: [[0, -6, 43, 26, 8.5]], courts: [[0, 27, 47, 34], [0, -33, 47, 22]], wings: [21, 26]},
+   phases: [[840, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 840",
+   text: "An almost square house. Its brick gate looked at the caliph's palace across the street.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: mansion-h177, name: "Court house H177", at: [34.22334, 43.87282], turn: 13, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 105, depth: 117, height: 5.5, towers: 14, doors: 1, blocks: [[0, -7, 44, 30, 8.5]], courts: [[0, 32, 48, 41], [0, -39, 48, 27]], wings: [21, 26]},
+   phases: [[840, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 840",
+   text: "A square house beside the one that faces the palace.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: house-h122, name: "House on the old avenue", at: [34.22286, 43.87483], turn: 13, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 81, depth: 107, height: 5.5, towers: 14, doors: 1, blocks: [[0, -6, 34, 28, 8.5]], courts: [[0, 29, 37, 37], [0, -35, 37, 25]], wings: [15, 26]},
+   phases: [[852, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 852",
+   text: "When the city was turned towards the new mosque, houses were built over the first avenue to the palace. This is one of them.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: mansion-h164, name: "House of six apartments", at: [34.21203, 43.87461], turn: 13, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 87, depth: 113, height: 5.5, towers: 14, doors: 1, blocks: [[0, -7, 37, 29, 8.5]], courts: [[0, 31, 40, 40], [0, -38, 40, 26]], wings: [16, 26]},
+   phases: [[845, 892, whole], [892, 1000, ruin], [1000, 1995, grass]],
+   built: "about 845",
+   text: "A hall in the middle and at least six small courts around it, one for each household of the family.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: palace-h140, name: "Palace north of the mosque", at: [34.21686, 43.87839], turn: 13, rank: 2, evidence: inferred,
+   shape: {kind: samarran, width: 224, depth: 458, height: 5.5, towers: 14, doors: 1, blocks: [[0, -27, 60, 60, 10]], courts: [[0, 60, 80, 106], [0, 169, 80, 106], [0, -142, 80, 163]], wings: [34, 32]},
+   phases: [[850, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 850",
+   text: "One of the largest palaces of al-Mutawakkil's time: a square brick block with courts on both sides, inside a wall of 224 by 458 metres. Its name is not known. The old texts name twenty palaces, and few can be matched with a ruin.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf", also: ["Al-Mutawakkil"]}
+- {id: small-palace-h50, name: "Small palace by the park", at: [34.22092, 43.87995], turn: 13, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 60, depth: 131, height: 5.5, towers: 14, doors: 1, blocks: [[0, -8, 25, 34, 8.5]], courts: [[0, 36, 28, 47], [0, -44, 28, 31]]},
+   phases: [[851, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 851",
+   text: "The main house of a quarter laid out together with the cloverleaf racecourse.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: review-ground, name: "Review ground", at: [34.21988, 43.87898], turn: 13, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 112, depth: 112, height: 3.5, towers: 20, blocks: [[0, 42, 26, 16, 7], [0, -42, 26, 16, 7]]},
+   phases: [[851, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 851",
+   text: "Troops or horses were shown on this square field, between two brick halls.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: al-ahmadi, name: "Al-Ahmadi (perhaps)", at: [34.21628, 43.88044], turn: 103, rank: 2, evidence: inferred,
+   shape: {kind: samarran, width: 77, depth: 126, height: 5.5, towers: 14, doors: 1, blocks: [[0, -8, 32, 33, 8.5]], courts: [[0, 34, 35, 46], [0, -42, 35, 30]], wings: [14, 26]},
+   phases: [[876, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "after 870",
+   text: "A small, late palace beside the abandoned racecourse. It is the only ruin found so far that could be al-Ahmadi, a palace of al-Mu'tamid, the last caliph to live in Samarra.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf", also: ["Al-Mu'tamid"]}
+
+# Houses that were dug. They gave the carved plaster that is called the styles of Samarra
+- {id: house-4, name: "House number 4", at: [34.22174, 43.87857], turn: 103, rank: 3, evidence: excavated,
+   shape: {kind: samarran, width: 125, depth: 64, height: 5.5, towers: 14, doors: 1, blocks: [[0, -4, 52, 17, 8.5]], courts: [[0, 17, 58, 19], [0, -21, 58, 11]], wings: [27, 26]},
+   phases: [[851, 892, whole], [892, 1000, ruin], [1000, 1936, grass], [1936, now, ruin]],
+   built: "about 851, dug in 1936 and again in 1982 and 1983",
+   text: "A house of an officer or official, 125 by 64 metres. It was partly restored, with new panels of plaster in the old patterns.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf", also: ["Stucco_decoration_in_Islamic_architecture"]}
+- {id: house-1, name: "House number 1", at: [34.22165, 43.87542], turn: 13, rank: 3, evidence: excavated,
+   shape: {kind: samarran, width: 37, depth: 169, height: 5.5, towers: 14, doors: 1, blocks: [[0, -10, 16, 44, 8.5]], courts: [[0, 47, 17, 64], [0, -57, 17, 44]]},
+   phases: [[852, 892, whole], [892, 1000, ruin], [1000, 1936, grass], [1936, now, ruin]],
+   built: "about 852, dug in 1936 and 1937",
+   text: "A narrow house of two courts, built inside the old allotment of Wasif. Its rooms had panels of carved plaster.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf", also: ["Stucco_decoration_in_Islamic_architecture"]}
+- {id: house-2, name: "House number 2", at: [34.22180, 43.87474], turn: 13, rank: 4, evidence: excavated,
+   shape: {kind: samarran, width: 31, depth: 113, height: 5.5, towers: 14, doors: 1, blocks: [[0, -7, 13, 29, 8.5]], courts: [[0, 31, 14, 40], [0, -38, 14, 26]]},
+   phases: [[852, 892, whole], [892, 1000, ruin], [1000, 1936, grass], [1936, now, ruin]],
+   built: "about 852, dug in 1936",
+   text: "A grand gate, two courts and a hall between them. It is only the middle of a larger house.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: house-tabl, name: "House of the drum beaters", at: [34.21440, 43.87615], turn: 103, rank: 4, evidence: excavated,
+   shape: {kind: samarran, width: 80, depth: 56, height: 5.5, towers: 14, doors: 1, blocks: [[0, -3, 34, 15, 8.5]], courts: [[0, 15, 37, 15], [0, -18, 37, 9]], wings: [15, 26]},
+   phases: [[851, 892, whole], [892, 1000, ruin], [1000, 1981, grass], [1981, now, ruin]],
+   built: "9th century, dug in 1981",
+   text: "One of the houses that Iraqi archaeologists cleared when they mapped the ruins again. Its name, Dar Mudaqq al-Tabl, is that of the place.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: house-5, name: "House number 5", at: [34.21359, 43.88036], turn: 103, rank: 4, evidence: excavated,
+   shape: {kind: samarran, width: 84, depth: 86, height: 5.5, towers: 14, doors: 1, blocks: [[0, -5, 35, 22, 8.5]], courts: [[0, 23, 39, 28], [0, -28, 39, 18]], wings: [16, 26]},
+   phases: [[851, 892, whole], [892, 1000, ruin], [1000, 1983, grass], [1983, now, ruin]],
+   built: "about 851, dug in 1983",
+   text: "A hall in the shape of a T, and a room with four square pillars, with plaster in the bevelled style.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: house-12, name: "House number 12", at: [34.21187, 43.87545], turn: 13, rank: 4, evidence: excavated,
+   shape: {kind: samarran, width: 42, depth: 44, height: 5.5, towers: 14, doors: 1, blocks: [[0, -3, 18, 11, 8.5]], courts: [[0, 11, 19, 10], [0, -14, 19, 4]]},
+   phases: [[850, 892, whole], [892, 1000, ruin], [1000, 1911, grass], [1911, now, ruin]],
+   built: "9th century, dug in 1911",
+   text: "Ernst Herzfeld dug this house in the first months of the German expedition. He sorted its carved plaster into styles that are still used in books today.", wiki: Ernst_Herzfeld, also: ["Stucco_decoration_in_Islamic_architecture"]}
+- {id: house-13, name: "House of the parrots", at: [34.21232, 43.87543], turn: 13, rank: 4, evidence: excavated,
+   shape: {kind: samarran, width: 28, depth: 41, height: 5.5, towers: 14, doors: 1, blocks: [[0, -2, 12, 11, 8.5]], courts: [[0, 10, 13, 8], [0, -12, 13, 4]]},
+   phases: [[850, 892, whole], [892, 1000, ruin], [1000, 1911, grass], [1911, now, ruin]],
+   built: "about 850, dug in 1911",
+   text: "Herzfeld's house number 13. A row of parrots was painted on the wall of one of its rooms.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+
+# In the park east of the city: races, hunting and prayers in the open
+- {id: tell-al-aliq, name: "Tell al-Aliq, the mound of the races", at: [34.24345, 43.89508], turn: 180, rank: 1, evidence: standing,
+   shape: {kind: viewmound, diameter: 130, height: 21.6, top: 32, moat: 30, pavilion: 20},
+   phases: [[850, 892, whole], [892, now, ruin]],
+   built: "about 850",
+   text: "A hill made by hand, 21 metres high, with a ditch around it. The caliph sat in a pavilion on its top and watched the horses start below him, run five kilometres south and come back. Herzfeld found painted plaster up there in 1913.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: al-madrasa, name: "Al-Madrasa, courts by the mound", at: [34.24909, 43.89573], turn: 193, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 116, depth: 118, height: 5.5, towers: 14, doors: 1, blocks: [[0, -7, 49, 31, 8.5]], courts: [[0, 32, 53, 42], [0, -39, 53, 28]], wings: [24, 26]},
+   phases: [[851, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 851",
+   text: "A group of courts by the racing mound, perhaps for guests, horses or guards. The name, the school, is a late one.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: musalla-park, name: "Festival ground in the park", at: [34.22970, 43.89968], turn: 13, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 301, depth: 404, height: 3.5, towers: 30, doors: 3, blocks: [[0, -192, 44, 12, 5]]},
+   phases: [[872, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "9th century",
+   text: "On the two great feasts everybody prayed together under the open sky, in walled fields like this one. Samarra had at least five.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: musalla-mosque, name: "Festival ground by the Great Mosque", at: [34.20500, 43.88876], turn: 13, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 388, depth: 497, height: 3.5, towers: 30, doors: 3, blocks: [[0, -238, 44, 12, 5]]},
+   phases: [[852, 892, whole], [892, 1000, ruin], [1000, 1975, grass]],
+   built: "about 852",
+   text: "A field for prayers of 388 by 497 metres. Today's quarters cover it.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: musalla-river, name: "Festival ground by the river", at: [34.24094, 43.85344], turn: 5, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 386, depth: 516, height: 3.5, towers: 30, doors: 3, blocks: [[0, -248, 44, 12, 5]]},
+   phases: [[840, 892, whole], [892, 1000, ruin], [1000, 1955, grass]],
+   built: "9th century",
+   text: "A walled field for the prayers of the feasts, below the bluff. A canal cut through it. The reeds of the lake cover it now.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: musalla-north, name: "Festival ground of al-Mutawakkiliyya", at: [34.34292, 43.84288], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 366, depth: 513, height: 3.5, towers: 30, doors: 3, blocks: [[0, -246, 44, 12, 5]]},
+   phases: [[860, 861, whole], [861, 950, ruin], [950, now, grass]],
+   built: "about 860",
+   text: "The best-kept of the fields for prayer, at the foot of the canal's bank. Its niche towards Mecca was of baked brick.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: musalla-east, name: "Festival ground beyond the canal", at: [34.36082, 43.84800], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 405, depth: 557, height: 3.5, towers: 30, doors: 3, blocks: [[0, -268, 44, 12, 5]]},
+   phases: [[860, 861, whole], [861, 950, ruin], [950, now, grass]],
+   built: "about 860",
+   text: "The largest of the fields for prayer, 405 by 557 metres, east of the great canal.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: unfinished-terrace, name: "Terrace of the unfinished palace", at: [34.24287, 43.92997], turn: 242, rank: 3, evidence: excavated,
+   shape: {kind: samarran, width: 111, depth: 88, height: 3, towers: 200},
+   phases: [[841, 850, floor], [850, now, grass]],
+   built: "about 841, never finished",
+   text: "Someone, probably al-Mu'tasim, began a palace on the bank of the great canal, with a walled ground of 1,650 by 2,670 metres before it. Nothing was built on the terrace but a few walls.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: farm-y13, name: "Farm on the canal", at: [34.24625, 43.90512], turn: 90, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 90, depth: 76, height: 3.5, towers: 200, courts: [[0, 20, 60, 30], [-18, -18, 34, 34], [18, -18, 34, 34]]},
+   phases: [[560, 841, whole], [841, 1000, ruin], [1000, now, grass]],
+   built: "in Sasanian times",
+   text: "One of the farms that the great canal of the Persian kings watered. The wall of the unfinished enclosure cut through it.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: weir, name: "Weir on the great canal", at: [34.23531, 43.94499], turn: 130, rank: 3, evidence: standing,
+   shape: {kind: samarran, width: 34, depth: 14, height: 4, brick: true, towers: 60},
+   phases: [[560, 1100, whole], [1100, now, ruin]],
+   built: "in Sasanian or early Abbasid times",
+   text: "A dam raised the water of the Qatul here, so that it ran into three smaller canals. One of them went south to the octagon that Harun al-Rashid began.", wiki: Nahrawan_Canal, also: ["Samarra"]}
+
+# North of the palace
+- {id: tell-al-wazir, name: "Tell al-Wazir", at: [34.26644, 43.85474], turn: 270, rank: 2, evidence: inferred,
+   shape: {kind: samarran, width: 166, depth: 248, height: 5.5, towers: 14, doors: 1, blocks: [[0, -15, 60, 60, 10]], courts: [[0, 68, 76, 100], [0, -83, 76, 70]], wings: [34, 32]},
+   phases: [[838, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 838",
+   text: "A palace with its halls on the edge of the bluff and a court behind them. The quarter was called al-Waziriyya, the vizier's.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: hiraqla, name: "Square house of brick", at: [34.24893, 43.85510], turn: 90, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 52, depth: 52, height: 8, brick: true, towers: 60, domes: [[0, 0, 12, 15]]},
+   phases: [[838, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "early 9th century",
+   text: "A square house with a round tower at each corner and perhaps a dome in the middle. It looks like the monument that Harun al-Rashid built near Raqqa for his victory over Heraclea.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: enclosure-g46, name: "Old enclosure", at: [34.25805, 43.85245], turn: 90, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 92, depth: 85, height: 5.5, towers: 14, doors: 1, blocks: [[0, -5, 39, 22, 8.5]], courts: [[0, 23, 42, 27], [0, -28, 42, 17]], wings: [18, 26]},
+   phases: [[600, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "in Sasanian or early Abbasid times",
+   text: "Older than the city around it, or built by other masons: its plan is unlike that of any other house here.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: house-of-the-basin, name: "House with a basin", at: [34.24822, 43.86015], turn: 5, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 128, depth: 156, height: 5.5, towers: 14, doors: 1, blocks: [[0, -9, 54, 41, 8.5]], courts: [[0, 43, 59, 58], [0, -52, 59, 40]], wings: [28, 32]},
+   phases: [[838, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 838",
+   text: "A square pool of 46 by 48 metres lay north of its hall. Seven more courts are known.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: mansion-x151, name: "House cut by a road", at: [34.24138, 43.86457], turn: 98, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 170, depth: 106, height: 5.5, towers: 14, doors: 1, blocks: [[0, -6, 60, 28, 8.5]], courts: [[0, 29, 78, 36], [0, -35, 78, 24]], wings: [34, 26]},
+   phases: [[838, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 838",
+   text: "A house of nine courts. A road of later times runs straight through it.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: storehouses, name: "Storehouses", at: [34.23782, 43.86594], turn: 100, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 192, depth: 92, height: 5, towers: 24, doors: 2, blocks: [[-48, -22, 84, 40, 6.5], [48, -22, 84, 40, 6.5]], courts: [[-48, 24, 84, 38], [48, 24, 84, 38]]},
+   phases: [[838, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 838",
+   text: "Two blocks of twelve long store-rooms each, near the palace and the river, with a yard in front.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: mansion-x320, name: "House X320", at: [34.24119, 43.88102], turn: 190, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 85, depth: 142, height: 5.5, towers: 14, doors: 1, brick: true, blocks: [[0, -9, 36, 37, 8.5]], courts: [[0, 39, 39, 53], [0, -48, 39, 35]], wings: [16, 26]},
+   phases: [[845, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 845",
+   text: "A dome and a hall in the shape of a T faced each other across a court.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: palace-x1, name: "Palace on the edge of the park", at: [34.24426, 43.88575], turn: 103, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 168, depth: 157, height: 7, brick: true, towers: 16, blocks: [[0, 0, 64, 64, 11]], courts: [[0, 56, 60, 44], [0, -56, 60, 44], [-56, 0, 44, 60], [56, 0, 44, 60], [-56, 56, 42, 42], [56, 56, 42, 42], [-56, -56, 42, 42], [56, -56, 42, 42]], domes: [[0, 0, 14, 18]]},
+   phases: [[845, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 845",
+   text: "A square palace of baked brick. Open halls on its sides looked out over the park.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+
+# The camp of the Turks at al-Karkh, and the older towns by the river
+- {id: sur-ashnas, name: "Sur Ashnas", at: [34.28582, 43.84716], turn: 353, rank: 1, evidence: standing,
+   shape: {kind: samarran, width: 370, depth: 260, height: 8, wall: 3, towers: 18, blocks: [[0, -86, 80, 70, 11], [-110, -95, 60, 50, 7]], courts: [[0, 45, 170, 120], [-125, 40, 90, 120], [125, 40, 90, 120], [100, -90, 70, 60]]},
+   phases: [[836, 892, whole], [892, 1000, ruin], [1000, now, floor, {kind: samarran, width: 370, depth: 246, height: 4, wall: 3, towers: 18}]],
+   built: "836, for the general Ashinas",
+   text: "Al-Mu'tasim gave the Turk Ashinas and his men a camp of their own, away from the people, and no strangers were allowed to live in it. The house of the general still has walls of rammed earth several metres high. In 2015 there was fighting around it.", wiki: Ashinas, also: ["Abbasid_Samarra"]}
+- {id: karkh-f463, name: "Second palace of al-Karkh", at: [34.29099, 43.85080], turn: 173, rank: 2, evidence: inferred,
+   shape: {kind: samarran, width: 382, depth: 245, height: 5.5, towers: 14, doors: 1, blocks: [[0, -15, 60, 60, 9]], courts: [[0, 67, 80, 98], [0, -82, 80, 68]], wings: [34, 32]},
+   phases: [[840, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 840",
+   text: "The second largest house of the camp, 382 by 245 metres, with a small polo ground on its eastern side.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: karkh-f352, name: "House on the avenue of al-Karkh", at: [34.29509, 43.84445], turn: 83, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 165, depth: 150, height: 5.5, towers: 14, doors: 1, blocks: [[0, -9, 60, 39, 8.5]], courts: [[0, 41, 76, 56], [0, -50, 76, 38]], wings: [34, 26]},
+   phases: [[841, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 840",
+   text: "Large houses stood along the avenue of the camp. They were probably those of Turkish officers.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: karkh-f256, name: "Second house on the avenue of al-Karkh", at: [34.30060, 43.84367], turn: 263, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 105, depth: 150, height: 5.5, towers: 14, doors: 1, blocks: [[0, -9, 44, 39, 8.5]], courts: [[0, 41, 48, 56], [0, -50, 48, 38]], wings: [21, 26]},
+   phases: [[841, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 840",
+   text: "One of the officers' houses on the eastern side of the avenue.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: karkh-f255, name: "Third house on the avenue of al-Karkh", at: [34.30047, 43.84183], turn: 83, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 112, depth: 130, height: 5.5, towers: 14, doors: 1, blocks: [[0, -8, 47, 34, 8.5]], courts: [[0, 35, 52, 47], [0, -43, 52, 31]], wings: [23, 26]},
+   phases: [[841, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 840",
+   text: "A house of an officer on the western side, joined to a long building in the next street.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: karkh-f571, name: "Fourth house on the avenue of al-Karkh", at: [34.30485, 43.84282], turn: 263, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 96, depth: 110, height: 5.5, towers: 14, doors: 1, blocks: [[0, -7, 40, 29, 8.5]], courts: [[0, 30, 44, 39], [0, -37, 44, 25]], wings: [19, 26]},
+   phases: [[841, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 840",
+   text: "Probably the house of an officer. Ashinas died in 844, and his men stayed.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: karkh-f195, name: "Fifth house on the avenue of al-Karkh", at: [34.30638, 43.84281], turn: 263, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 145, depth: 160, height: 5.5, towers: 14, doors: 1, blocks: [[0, -10, 60, 42, 8.5]], courts: [[0, 44, 67, 60], [0, -54, 67, 40]], wings: [32, 32]},
+   phases: [[841, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 840",
+   text: "A large house near the northern end of the camp.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: karkh-f168, name: "Sixth house on the avenue of al-Karkh", at: [34.30862, 43.84221], turn: 263, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 102, depth: 110, height: 5.5, towers: 14, doors: 1, blocks: [[0, -7, 43, 29, 8.5]], courts: [[0, 30, 47, 39], [0, -37, 47, 25]], wings: [21, 26]},
+   phases: [[841, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 840",
+   text: "Perhaps two houses side by side.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: stables, name: "Stables of al-Karkh", at: [34.29041, 43.84097], turn: 353, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 85, depth: 127, height: 4.5, towers: 40, courts: [[0, 0, 77, 119]]},
+   phases: [[841, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 840",
+   text: "Long galleries around a yard. Buildings like this are thought to be stables, and the army of Samarra rode.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: building-f107, name: "Yards of al-Karkh", at: [34.31441, 43.84111], turn: 80, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 128, depth: 72, height: 5.5, towers: 14, doors: 1, blocks: [[0, -4, 54, 19, 8.5]], courts: [[0, 19, 59, 22], [0, -23, 59, 14]], wings: [28, 26]},
+   phases: [[845, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 845",
+   text: "Three courts and a basin at the northern end of the camp. Nobody lived in it; what it was for is not known.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: citadel, name: "Citadel of Shaykh Wali", at: [34.30350, 43.82455], turn: 65, rank: 2, evidence: inferred,
+   shape: {kind: samarran, width: 80, depth: 80, height: 9, wall: 4, towers: 16, courts: [[0, 8, 50, 44]]},
+   phases: [[540, 1258, whole], [1258, 1600, ruin], [1600, now, grass]],
+   built: "in Sasanian times",
+   text: "A fort of mud brick in the old town of Karkh Fayruz, open to the river, which may have taken its western wall.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: wali-mosque, name: "Mosque of Shaykh Wali", at: [34.29840, 43.82910], turn: 353, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 52, depth: 52, height: 7, brick: true, towers: 60, aisles: [30, 24, 4]},
+   phases: [[950, 1258, whole], [1258, 1500, ruin], [1500, now, grass]],
+   built: "at an unknown time in the Middle Ages",
+   text: "The small town in the ruins had a mosque of baked brick. Only the stump of its minaret is left.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: peacock-monastery, name: "Dayr al-Tawawis (perhaps)", at: [34.31058, 43.82262], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 65, depth: 62, height: 4, towers: 200, blocks: [[-20, 0, 14, 40, 6.5]], courts: [[14, 0, 30, 50]]},
+   phases: [[570, 900, whole], [900, 1100, ruin], [1100, now, grass]],
+   built: "in Sasanian times or later",
+   text: "A walled yard with what may have been a church on its southern side. Old texts speak of a monastery of the peacocks near here. Christians lived in this land before and beside the caliphs, and the patriarch of the Church of the East had his seat in Samarra from 860.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: mansion-e103, name: "House by the great canal", at: [34.30251, 43.87499], turn: 90, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 82, depth: 124, height: 5.5, towers: 14, doors: 1, blocks: [[0, -7, 34, 32, 8.5]], courts: [[0, 34, 38, 44], [0, -41, 38, 30]], wings: [15, 26]},
+   phases: [[842, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "9th century",
+   text: "A large house beside the canal, near a small town that the old writers called al-Ajamma.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+
+# Between al-Karkh and the new city, mostly from the last decades of the capital
+- {id: palace-u165, name: "Palace with a garden on the river", at: [34.31809, 43.81908], turn: 70, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 278, depth: 480, height: 5.5, towers: 14, doors: 1, blocks: [[0, -29, 60, 60, 10]], courts: [[0, 61, 80, 113], [0, 177, 80, 113], [0, -148, 80, 172]], wings: [34, 32]},
+   phases: [[863, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 863",
+   text: "The avenue of a camp ran straight into its three courts, to a brick hall that opened on a garden by the Tigris.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: palace-u62, name: "Palace of the last years", at: [34.32073, 43.81647], turn: 70, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 234, depth: 372, height: 5.5, towers: 14, doors: 1, blocks: [[0, -22, 60, 60, 10]], courts: [[0, 53, 80, 82], [0, 138, 80, 82], [0, -118, 80, 125]], wings: [34, 32]},
+   phases: [[866, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "after 861",
+   text: "A broad gate, a stable on the right and two courts led to its hall. A garden lay behind it.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: mosque-u82, name: "Mosque of a camp", at: [34.32476, 43.81971], turn: 345, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 90, depth: 115, height: 6, towers: 18, doors: 2, aisles: [60, 66, 8]},
+   phases: [[864, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "after 861",
+   text: "Each camp had a mosque of its own, so that its men need not go into the city.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: house-u185, name: "House with a platform", at: [34.32503, 43.82602], turn: 340, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 51, depth: 103, height: 5.5, towers: 14, doors: 1, blocks: [[0, -6, 21, 27, 8.5]], courts: [[0, 28, 23, 35], [0, -34, 23, 23]]},
+   phases: [[866, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "after 861",
+   text: "A house of two courts from the years when four caliphs were killed one after another.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+
+# The new city of al-Mutawakkil in the north
+- {id: abu-dulaf, name: "Mosque of Abu Dulaf", at: [34.36091, 43.80163], turn: 10, rank: 1, evidence: standing,
+   shape: {kind: samarran, width: 135, depth: 214, height: 9, wall: 1.7, towers: 14, doors: 3, brick: true, aisles: [100, 150, 14], piers: 16},
+   phases: [[860, 900, whole], [900, now, ruin]],
+   built: "859 to 861",
+   text: "The great mosque of the new city. Its outer wall of mud brick has sunk, but the brick arches of its halls still stand in long rows around the court. The city around it was lived in for less than two years.", wiki: Abu_Dulaf_Mosque}
+- {id: abu-dulaf-minaret, name: "Minaret of Abu Dulaf", at: [34.36204, 43.80178], turn: 190, rank: 1, evidence: standing,
+   shape: {kind: malwiya, base: 12, podium: 2.7, diameter: 10.5, height: 32, turns: 4},
+   phases: [[860, now, whole]],
+   built: "about 860",
+   text: "A smaller sister of the Malwiya, 32 metres high. The mosque that Ibn Tulun built in Cairo in the 870s has a winding minaret too. He had spent years of his youth in Samarra.", wiki: Abu_Dulaf_Mosque}
+- {id: house-t8, name: "House number 1 on the grand avenue", at: [34.35020, 43.82021], turn: 251, rank: 3, evidence: excavated,
+   shape: {kind: samarran, width: 109, depth: 227, height: 5.5, towers: 14, doors: 1, blocks: [[0, -14, 46, 59, 8.5]], courts: [[0, 63, 50, 89], [0, -77, 50, 61]], wings: [22, 32]},
+   phases: [[859, 861, whole], [861, 960, ruin], [960, 1981, grass], [1981, now, ruin]],
+   built: "about 859, dug in 1981",
+   text: "Dug in 1981. The avenue in front of it was wide enough for an army, and houses like this stood on both sides for kilometres.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf", also: ["Al-Mutawakkil"]}
+- {id: house-t3, name: "House number 5 of 1940", at: [34.34917, 43.82087], turn: 251, rank: 4, evidence: excavated,
+   shape: {kind: samarran, width: 122, depth: 223, height: 5.5, towers: 14, doors: 1, blocks: [[0, -13, 51, 58, 8.5]], courts: [[0, 62, 56, 87], [0, -75, 56, 61]], wings: [26, 32]},
+   phases: [[859, 861, whole], [861, 960, ruin], [960, 1940, grass], [1940, now, ruin]],
+   built: "about 859, dug in 1940",
+   text: "Benches stood on both sides of its gate, for those who waited. Two courts led to three halls side by side.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf", also: ["Al-Mutawakkil"]}
+- {id: house-t9, name: "House number 3 on the grand avenue", at: [34.34591, 43.81883], turn: 65, rank: 3, evidence: excavated,
+   shape: {kind: samarran, width: 108, depth: 212, height: 5.5, towers: 14, doors: 1, blocks: [[0, -13, 45, 55, 8.5]], courts: [[0, 59, 50, 82], [0, -72, 50, 56]], wings: [22, 32]},
+   phases: [[859, 861, whole], [861, 960, ruin], [960, 1981, grass], [1981, now, ruin]],
+   built: "about 859, dug in 1981",
+   text: "The eastern half was dug and rebuilt in 1981. All of it was put up in about a year, of rammed earth and mud brick.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf", also: ["Al-Mutawakkil"]}
+- {id: house-t5, name: "House number 11 of 1939", at: [34.34251, 43.82484], turn: 252, rank: 4, evidence: excavated,
+   shape: {kind: samarran, width: 110, depth: 175, height: 5.5, towers: 14, doors: 1, blocks: [[0, -10, 46, 46, 8.5]], courts: [[0, 49, 51, 66], [0, -59, 51, 46]], wings: [23, 32]},
+   phases: [[859, 861, whole], [861, 960, ruin], [960, 1939, grass], [1939, now, ruin]],
+   built: "about 859, dug in 1939",
+   text: "One of the houses that Iraqi archaeologists dug before the Second World War.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf", also: ["Al-Mutawakkil"]}
+- {id: house-t4, name: "House with an underground room", at: [34.34064, 43.81758], turn: 336, rank: 4, evidence: excavated,
+   shape: {kind: samarran, width: 102, depth: 76, height: 5.5, towers: 14, doors: 1, blocks: [[0, -5, 43, 20, 8.5]], courts: [[0, 20, 47, 24], [0, -25, 47, 14]], wings: [21, 26]},
+   phases: [[859, 861, whole], [861, 960, ruin], [960, 1940, grass], [1940, now, ruin]],
+   built: "about 859, dug in 1940",
+   text: "A flight of steps led to a cool room dug under the ground, where people spent the hot hours.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf", also: ["Al-Mutawakkil"]}
+- {id: unfinished-t7, name: "Unfinished mansion", at: [34.34893, 43.80505], turn: 14, rank: 2, evidence: inferred,
+   shape: {kind: samarran, width: 184, depth: 432, height: 4, towers: 14, doors: 1, blocks: [[0, -26, 60, 60, 8.5]], courts: [[0, 57, 80, 100], [0, 160, 80, 100], [0, -134, 80, 151]], wings: [34, 32]},
+   phases: [[860, 861, floor], [861, 960, ruin], [960, now, grass]],
+   built: "about 860, never finished",
+   text: "The outer walls, five small courts and a row of stores were ready when the caliph was killed. Of the great halls only the plan was laid out on the ground.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: mansion-t817, name: "Mansion with eleven courts", at: [34.34667, 43.82244], turn: 251, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 119, depth: 224, height: 5.5, towers: 14, doors: 1, blocks: [[0, -13, 50, 58, 8]], courts: [[0, 63, 55, 87], [0, -76, 55, 61]], wings: [25, 32]},
+   phases: [[859, 861, whole], [861, 960, ruin], [960, now, grass]],
+   built: "about 859",
+   text: "The stable lay to the left of the gate, and the hall at the far end.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: mansion-t836, name: "Mansion at an angle", at: [34.34519, 43.82361], turn: 261, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 165, depth: 231, height: 5.5, towers: 14, doors: 1, blocks: [[0, -14, 60, 60, 9]], courts: [[0, 64, 76, 90], [0, -78, 76, 62]], wings: [34, 32]},
+   phases: [[859, 861, whole], [861, 960, ruin], [960, now, grass]],
+   built: "about 859",
+   text: "Its inner courts are turned another way than its walls.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: mansion-t776, name: "Mansion by the avenue", at: [34.34804, 43.82157], turn: 251, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 117, depth: 225, height: 5.5, towers: 14, doors: 1, blocks: [[0, -14, 49, 58, 8]], courts: [[0, 62, 54, 88], [0, -76, 54, 60]], wings: [25, 32]},
+   phases: [[859, 861, whole], [861, 960, ruin], [960, now, grass]],
+   built: "about 859",
+   text: "A central gate, a stable and a hall, like its neighbours.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: complex-t888, name: "Pavilion with a polo ground", at: [34.34380, 43.82425], turn: 258, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 132, depth: 202, height: 5.5, towers: 14, doors: 1, blocks: [[0, -12, 55, 53, 8]], courts: [[0, 56, 61, 78], [0, -68, 61, 54]], wings: [29, 32]},
+   phases: [[859, 861, whole], [861, 960, ruin], [960, now, grass]],
+   built: "about 859",
+   text: "A brick pavilion on the avenue looked at a polo ground of 40 by 136 metres.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf", also: ["Al-Mutawakkil"]}
+- {id: mansion-t491, name: "Mansion of three courts", at: [34.34852, 43.81712], turn: 71, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 110, depth: 228, height: 5.5, towers: 14, doors: 1, blocks: [[0, -14, 46, 59, 8]], courts: [[0, 63, 51, 89], [0, -77, 51, 61]], wings: [23, 32]},
+   phases: [[859, 861, whole], [861, 960, ruin], [960, now, grass]],
+   built: "about 859",
+   text: "Three courts one behind the other, with gates on the avenue and at the back.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: complex-t490, name: "Court of thirteen apartments", at: [34.34732, 43.81410], turn: 345, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 202, depth: 245, height: 5.5, towers: 14, doors: 1, blocks: [[0, -15, 60, 60, 9]], courts: [[0, 67, 80, 98], [0, -82, 80, 68]], wings: [34, 32]},
+   phases: [[859, 861, whole], [861, 960, ruin], [960, now, grass]],
+   built: "about 859",
+   text: "A yard with eight small dwellings on one side and five on others, and no hall. Perhaps guards or servants lived here.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf", also: ["Al-Mutawakkil"]}
+- {id: mansion-t532, name: "House of a commander", at: [34.33984, 43.80796], turn: 345, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 102, depth: 252, height: 5.5, towers: 14, doors: 1, blocks: [[0, -15, 43, 60, 8]], courts: [[0, 69, 47, 102], [0, -84, 47, 72]], wings: [21, 32]},
+   phases: [[859, 861, whole], [861, 960, ruin], [960, now, grass]],
+   built: "about 859",
+   text: "The largest house of its camp, with a double row of small courts.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: mansion-t611, name: "House with a dome", at: [34.33879, 43.81220], turn: 350, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 81, depth: 166, height: 5.5, towers: 14, doors: 1, blocks: [[0, -10, 34, 43, 8]], courts: [[0, 46, 37, 62], [0, -56, 37, 42]], wings: [15, 32]},
+   phases: [[859, 861, whole], [861, 960, ruin], [960, now, grass]],
+   built: "about 859",
+   text: "Four open halls around a domed room, the same plan as the caliph's own palaces in small.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: complex-t107, name: "Walled blocks by the mosque", at: [34.36822, 43.80273], turn: 66, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 147, depth: 520, height: 5.5, towers: 14, doors: 1, blocks: [[0, -31, 60, 60, 9]], courts: [[0, 64, 68, 124], [0, 192, 68, 124], [0, -159, 68, 190]], wings: [33, 32]},
+   phases: [[859, 861, whole], [861, 960, ruin], [960, now, grass]],
+   built: "about 859",
+   text: "A compound of 520 by 147 metres on the avenue, half filled with courts, stores and small dwellings.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf", also: ["Al-Mutawakkil"]}
+- {id: block-t62, name: "House around a platform", at: [34.37054, 43.80079], turn: 350, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 117, depth: 124, height: 5.5, towers: 14, doors: 1, blocks: [[0, -7, 49, 32, 8]], courts: [[0, 34, 54, 44], [0, -41, 54, 30]], wings: [25, 26]},
+   phases: [[859, 861, whole], [861, 960, ruin], [960, now, grass]],
+   built: "about 859",
+   text: "Rooms on four sides of a court with a raised platform of 39 by 50 metres in it.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: house-t269, name: "House with its own polo ground", at: [34.36663, 43.81350], turn: 320, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 120, depth: 173, height: 5.5, towers: 14, doors: 1, blocks: [[0, -10, 50, 45, 8]], courts: [[0, 48, 55, 65], [0, -58, 55, 45]], wings: [25, 32]},
+   phases: [[859, 861, whole], [861, 960, ruin], [960, now, grass]],
+   built: "about 859",
+   text: "A stable, a court, a hall, and a small ground for polo.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: complex-t331, name: "Double compound by the canal", at: [34.36392, 43.81915], turn: 50, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 212, depth: 322, height: 5.5, towers: 14, doors: 1, blocks: [[0, -19, 60, 60, 9]], courts: [[0, 84, 80, 141], [0, -104, 80, 103]], wings: [34, 32]},
+   phases: [[859, 861, whole], [861, 960, ruin], [960, now, grass]],
+   built: "about 859",
+   text: "Two walled yards with a mosque and two square basins. In the east its walls climb the bank of the canal.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: house-t345, name: "Long house to the canal", at: [34.36288, 43.82089], turn: 50, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 138, depth: 413, height: 5.5, towers: 14, doors: 1, blocks: [[0, -25, 58, 60, 8]], courts: [[0, 56, 63, 94], [0, 153, 63, 94], [0, -129, 63, 142]], wings: [30, 32]},
+   phases: [[859, 861, whole], [861, 960, ruin], [960, now, grass]],
+   built: "about 859",
+   text: "A narrow plot of 413 metres that ran from the street to the canal's bank.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: qubbat-hajwal, name: "Qubbat Hajwal", at: [34.35586, 43.80967], turn: 345, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 35, depth: 58, height: 5.5, towers: 14, doors: 1, blocks: [[0, -3, 15, 15, 8.5]], courts: [[0, 15, 16, 15], [0, -18, 16, 9]]},
+   phases: [[859, 861, whole], [861, 960, ruin], [960, now, grass]],
+   built: "about 859",
+   text: "A small building with two courts, over a cellar of two rooms.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: qalat-mahuza, name: "Fort of al-Mahuza", at: [34.36190, 43.78864], turn: 90, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 160, depth: 150, height: 8, wall: 3.5, towers: 22, blocks: [[0, -20, 50, 40, 7]], courts: [[0, 35, 60, 40]]},
+   phases: [[560, 861, whole], [861, 1200, ruin], [1200, now, grass]],
+   built: "in Sasanian times",
+   text: "A fort of mud brick on the bank of the river, in a village that was old when the caliph chose it for his new city.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: qabr-abi-dulaf, name: "Tomb of Abu Dulaf", at: [34.35775, 43.78894], turn: 270, rank: 3, evidence: excavated,
+   shape: {kind: samarran, width: 20, depth: 18, height: 5, wall: 1.2, towers: 40, brick: true, domes: [[0, -3, 7, 10]]},
+   phases: [[1100, 1300, whole], [1300, 1979, grass], [1979, now, ruin]],
+   built: "between the 11th and the 13th century, dug in 1979",
+   text: "A small shrine with a court and a mosque, from long after the caliphs. Its name has passed to the great mosque nearby.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: hudayd-gate, name: "Gate of the great hunting park", at: [34.37281, 43.82408], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 33, depth: 32, height: 8, wall: 3, brick: true, towers: 14, blocks: [[-9, 0, 10, 26, 8], [9, 0, 10, 26, 8]]},
+   phases: [[560, 861, whole], [861, 1100, ruin], [1100, now, grass]],
+   built: "in Sasanian or early Abbasid times",
+   text: "A brick gate in a wall that enclosed a park for game almost 25 kilometres long, probably for the Persian kings.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+
+# South of the Great Mosque, along the great avenue. Today's town covers most of it
+- {id: muntarad, name: "Al-Muntarad", at: [34.20109, 43.87698], turn: 13, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 161, depth: 229, height: 5.5, towers: 14, doors: 1, blocks: [[0, -14, 40, 46, 8.5]], courts: [[0, 60, 74, 96], [0, -74, 74, 68]], wings: [34, 32]},
+   phases: [[841, 892, whole], [892, 1000, ruin], [1000, 1950, grass]],
+   built: "about 841",
+   text: "A large house with a brick hall of 40 by 46 metres. The town wall of the 19th century ran over its corner.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: fadl, name: "House of al-Fadl ibn Marwan (perhaps)", at: [34.19671, 43.87637], turn: 283, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 130, depth: 100, height: 5.5, towers: 14, doors: 1, blocks: [[0, -6, 55, 26, 8.5]], courts: [[0, 27, 60, 34], [0, -33, 60, 22]], wings: [28, 26]},
+   phases: [[838, 892, whole], [892, 1000, ruin], [1000, 1834, grass]],
+   built: "about 838",
+   text: "Al-Fadl was the first vizier of al-Mu'tasim. His house lay on the avenue near the first mosque; this one fits the description.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: ibn-abi-duad, name: "House of Ibn Abi Du'ad (perhaps)", at: [34.19570, 43.87441], turn: 283, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 120, depth: 90, height: 5.5, towers: 14, doors: 1, blocks: [[0, -5, 50, 23, 8.5]], courts: [[0, 24, 55, 29], [0, -29, 55, 19]], wings: [25, 26]},
+   phases: [[839, 892, whole], [892, 1000, ruin], [1000, 1834, grass]],
+   built: "about 839",
+   text: "Ibn Abi Du'ad was chief judge under three caliphs and defended the teaching that the Quran was created. People who denied it were questioned and flogged. This house by the first mosque may have been his.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: house-j1102, name: "House on the avenue", at: [34.20108, 43.86999], turn: 103, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 141, depth: 136, height: 5.5, towers: 14, doors: 1, blocks: [[0, -8, 66, 66, 8.5]], courts: [[0, 45, 65, 34], [0, -53, 65, 18]], wings: [31, 26]},
+   phases: [[840, 892, whole], [892, 1000, ruin], [1000, 1834, grass]],
+   built: "about 840",
+   text: "A square brick hall of 78 by 85 metres stood in this house. The later town wall crossed it.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: mansion-j527, name: "House of many courts", at: [34.19951, 43.88016], turn: 13, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 121, depth: 123, height: 5.5, towers: 14, doors: 1, blocks: [[0, -7, 51, 32, 8.5]], courts: [[0, 34, 56, 44], [0, -41, 56, 30]], wings: [26, 26]},
+   phases: [[852, 892, whole], [892, 1000, ruin], [1000, 1965, grass]],
+   built: "about 852",
+   text: "One of the main houses of a quarter laid out with the Great Mosque.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: mansion-j524, name: "Double house", at: [34.20065, 43.87874], turn: 13, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 129, depth: 190, height: 5.5, towers: 14, doors: 1, blocks: [[0, -11, 54, 49, 8.5]], courts: [[0, 53, 59, 72], [0, -64, 59, 50]], wings: [28, 32]},
+   phases: [[852, 892, whole], [892, 1000, ruin], [1000, 1965, grass]],
+   built: "about 852",
+   text: "A walled block in two parts, with a mosque and the galleries of a stable.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: complex-j153, name: "Palace on the avenue of the river", at: [34.19138, 43.87191], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 142, depth: 250, height: 5.5, towers: 14, doors: 1, blocks: [[0, -15, 60, 60, 9]], courts: [[0, 68, 65, 101], [0, -84, 65, 71]], wings: [31, 32]},
+   phases: [[838, 892, whole], [892, 1000, ruin], [1000, 1960, grass]],
+   built: "about 838",
+   text: "Perhaps the main house of the Maghariba, soldiers from the west of the empire. A pavilion stood in a basin in its court.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: hall-j154, name: "Hall of the assembly (perhaps)", at: [34.19205, 43.87395], turn: 270, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 90, depth: 100, height: 5.5, towers: 14, doors: 1, blocks: [[0, -6, 38, 40, 8.5]], courts: [[0, 30, 41, 27], [0, -36, 41, 15]], wings: [17, 26]},
+   phases: [[840, 892, whole], [892, 1000, ruin], [1000, 1960, grass]],
+   built: "about 840",
+   text: "A brick hall of 38 by 40 metres on the great avenue.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: mansion-j268, name: "House with a long court", at: [34.18568, 43.87927], turn: 240, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 75, depth: 203, height: 5.5, towers: 14, doors: 1, blocks: [[0, -12, 32, 53, 8.5]], courts: [[0, 56, 34, 78], [0, -68, 34, 54]], wings: [13, 32]},
+   phases: [[840, 892, whole], [892, 1000, ruin], [1000, 1965, grass]],
+   built: "about 840",
+   text: "A brick gate on the avenue opened to a court of 53 by 143 metres.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: mansion-j291, name: "House of five courts", at: [34.18192, 43.88151], turn: 240, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 97, depth: 128, height: 5.5, towers: 14, doors: 1, blocks: [[0, -8, 41, 33, 8.5]], courts: [[0, 35, 45, 46], [0, -43, 45, 30]], wings: [19, 26]},
+   phases: [[842, 892, whole], [892, 1000, ruin], [1000, 1985, grass]],
+   built: "about 842",
+   text: "Five small dwellings behind one wall on the great avenue.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: mansion-j662, name: "House with a hall and a basin", at: [34.18750, 43.89055], turn: 193, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 118, depth: 79, height: 5.5, towers: 14, doors: 1, blocks: [[0, -5, 50, 21, 8.5]], courts: [[0, 21, 54, 25], [0, -26, 54, 15]], wings: [25, 26]},
+   phases: [[852, 892, whole], [892, 1000, ruin], [1000, 1985, grass]],
+   built: "about 852",
+   text: "Its open hall looked at a pool. It was probably the main house of a small quarter.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: usaybiin, name: "Tell al-Usaybiin", at: [34.18698, 43.89200], turn: 13, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 96, depth: 65, height: 5.5, towers: 14, doors: 1, blocks: [[0, -4, 40, 17, 8.5]], courts: [[0, 17, 44, 19], [0, -21, 44, 11]], wings: [19, 26]},
+   phases: [[852, 892, whole], [892, 1000, ruin], [1000, 1985, grass]],
+   built: "about 852",
+   text: "A house with buttressed walls and a hall between two courts.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: horse-court, name: "Yard for horses (perhaps)", at: [34.17991, 43.89337], turn: 283, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 99, depth: 146, height: 5.5, towers: 14, doors: 1, blocks: [[0, -9, 42, 38, 8.5]], courts: [[0, 40, 46, 54], [0, -49, 46, 36]], wings: [20, 26]},
+   phases: [[852, 892, whole], [892, 1000, ruin], [1000, 1995, grass]],
+   built: "about 852",
+   text: "A wide court with an open hall at its end, on the avenue. Horses may have been shown here.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: sur-wastani, name: "Sur al-Wastani", at: [34.18230, 43.88350], turn: 70, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 240, depth: 172, height: 5.5, towers: 14, doors: 1, blocks: [[0, -10, 60, 45, 8.5]], courts: [[0, 48, 80, 65], [0, -58, 80, 45]], wings: [34, 32]},
+   phases: [[842, 892, whole], [892, 1000, ruin], [1000, 1985, grass]],
+   built: "about 842",
+   text: "Several houses inside uneven walls, with a brick hall in the middle.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: double-gate, name: "House with a double gate", at: [34.17331, 43.88579], turn: 240, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 99, depth: 110, height: 5.5, towers: 14, doors: 1, blocks: [[0, -7, 42, 29, 8.5]], courts: [[0, 30, 46, 39], [0, -37, 46, 25]], wings: [20, 26]},
+   phases: [[852, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 852",
+   text: "Two grand gates one behind the other, with an open space between them, on the avenue.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: workshops, name: "Workshops (perhaps)", at: [34.17057, 43.88721], turn: 240, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 150, depth: 209, height: 5.5, towers: 14, doors: 1, blocks: [[0, -13, 60, 54, 8.5]], courts: [[0, 58, 69, 81], [0, -71, 69, 55]], wings: [34, 32]},
+   phases: [[852, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 852",
+   text: "Courts with rows of rooms that were not dwellings.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: potters, name: "Potters' yard", at: [34.16376, 43.89450], turn: 340, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 100, depth: 108, height: 3.5, towers: 14, doors: 1, blocks: [[0, -6, 42, 28, 8.5]], courts: [[0, 30, 46, 37], [0, -36, 46, 25]], wings: [20, 26]},
+   phases: [[850, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 850",
+   text: "Kilns stood here. The glazed bowls of Samarra's time, some painted with a shine of copper and silver, were copied from Egypt to Iran. The finest were probably made in Baghdad, Basra or Kufa.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: hasan-ibn-sahl, name: "Palace on the bluff", at: [34.18326, 43.86822], turn: 255, rank: 2, evidence: inferred,
+   shape: {kind: samarran, width: 476, depth: 522, height: 6, towers: 24, blocks: [[-110, 60, 86, 86, 11], [140, 90, 56, 56, 9]], courts: [[-110, -55, 120, 120], [140, 20, 70, 60], [-210, 60, 40, 90], [-210, -50, 40, 100], [-20, 60, 50, 90], [-20, -50, 40, 110], [210, 60, 40, 90], [140, -60, 90, 70], [-110, -170, 180, 90], [120, -170, 180, 90]], domes: [[-110, 60, 18, 20]]},
+   phases: [[838, 892, whole], [892, 1000, ruin], [1000, 1960, grass]],
+   built: "about 838",
+   text: "Two palaces in one wall by the river, with a review ground between them. The larger has the plan of the caliph's own: a square hall, a court, and a garden towards the water.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+
+# Al-Matira in the south
+- {id: dar-al-afshin, name: "Palace of al-Afshin, Sur Jubayriyya", at: [34.17367, 43.87380], turn: 80, rank: 1, evidence: inferred,
+   shape: {kind: samarran, width: 360, depth: 396, height: 5.5, towers: 14, doors: 1, blocks: [[0, -24, 70, 70, 11]], courts: [[0, 58, 80, 87], [0, 148, 80, 87], [0, -127, 80, 130]], wings: [34, 32]},
+   phases: [[837, 892, whole], [892, 1050, ruin], [1050, now, grass]],
+   built: "about 837",
+   text: "The prince and general al-Afshin beat the rebel Babak and came home in triumph. Soon he was accused of treason and of keeping to his old faith, and he died in prison in 841. A ramp led from the river up to his palace, and a polo ground lay along its western side.", wiki: Khaydhar_ibn_Kawus_al-Afshin, also: ["https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"]}
+- {id: matira-k3, name: "Second house of al-Matira", at: [34.17355, 43.87730], turn: 350, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 126, depth: 193, height: 5.5, towers: 14, doors: 1, blocks: [[0, -12, 53, 50, 8.5]], courts: [[0, 53, 58, 74], [0, -65, 58, 50]], wings: [27, 32]},
+   phases: [[838, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 838",
+   text: "Probably the largest house of the camp after the general's.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: muster-ground, name: "Muster ground of al-Matira", at: [34.17175, 43.88148], turn: 250, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 104, depth: 110, height: 5.5, towers: 14, doors: 1, blocks: [[0, -7, 44, 29, 8.5]], courts: [[0, 30, 48, 39], [0, -37, 48, 25]], wings: [21, 26]},
+   phases: [[838, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 838",
+   text: "At the other end of the street from the palace gate. The soldiers may have gathered here.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: dayr-abdun, name: "Dayr Abdun (perhaps)", at: [34.16560, 43.87514], turn: 270, rank: 4, evidence: inferred,
+   shape: {kind: samarran, width: 65, depth: 70, height: 4.5, brick: true, towers: 200, blocks: [[0, -20, 40, 18, 7]], courts: [[0, 14, 44, 36]]},
+   phases: [[600, 1000, whole], [1000, 1250, ruin], [1250, now, grass]],
+   built: "before the caliphs",
+   text: "Probably a Christian monastery in the old village of al-Matira.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+
+# The west bank
+- {id: al-ashiq, name: "Qasr al-Ashiq", at: [34.24129, 43.80881], turn: 11, rank: 1, evidence: standing,
+   shape: {kind: samarran, width: 93, depth: 140, height: 13, wall: 3, towers: 15, brick: true, blocks: [[0, -8, 30, 34, 15]], courts: [[0, 42, 56, 46], [0, -46, 56, 40], [-33, -4, 22, 40], [33, -4, 22, 40]]},
+   phases: [[882, 1000, whole], [1000, 1985, ruin], [1985, now, floor, {kind: samarran, width: 93, depth: 140, height: 11, wall: 3, towers: 15, brick: true}]],
+   built: "877 to 882, for al-Mu'tamid",
+   earlier: ["Al-Ma'shuq", 1300],
+   text: "The last great palace of Samarra, on a high foot of brick over a ditch. Old writers call it al-Ma'shuq, the beloved; today it is al-Ashiq, the lover. It was dug in the 1960s, and its outer walls were built up again in the 1980s.", wiki: Qasr_al-'Ashiq}
+- {id: sulaybiyya, name: "Qubbat al-Sulaybiyya", at: [34.22799, 43.79902], turn: 14, rank: 1, evidence: standing,
+   shape: {kind: sulaybiyya, diameter: 19, height: 7, dome: {diameter: 7.4, top: 13}},
+   phases: [[862, 1100, whole], [1100, 1975, ruin], [1975, now, whole]],
+   built: "about 862, dome built again in the 1970s",
+   text: "A small tomb with eight sides and a covered walk around its room. It is thought to be the one that Hubshiya, the Greek mother of al-Muntasir, built for him in 862, and then it would be the first known tomb with a dome in Islam. Herzfeld found three graves in it. Not all scholars agree that it was built as a tomb.", wiki: Al-Muntasir, also: ["Abbasid_architecture"]}
+- {id: huwaysilat-lower, name: "Lower palace of al-Huwaysilat", at: [34.29954, 43.78995], turn: 90, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 138, depth: 138, height: 5.5, towers: 14, doors: 1, blocks: [[0, -8, 58, 36, 10]], courts: [[0, 38, 63, 50], [0, -46, 63, 34]], wings: [30, 26]},
+   phases: [[838, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 838",
+   text: "A square palace with a dome and four open halls. The river has eaten its eastern half.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: huwaysilat-upper, name: "Upper palace of al-Huwaysilat", at: [34.29443, 43.78928], turn: 75, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 187, depth: 50, height: 5, towers: 18, blocks: [[0, 0, 40, 30, 9]], courts: [[-55, 0, 55, 36], [55, 0, 55, 36]]},
+   phases: [[838, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 838",
+   text: "A hall on a hill by the canal of the west bank. A bunker of the First World War destroyed its middle.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: umm-al-sakhr, name: "Tell Umm al-Sakhr", at: [34.26670, 43.80176], turn: 80, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 125, depth: 113, height: 5.5, towers: 14, doors: 1, blocks: [[0, -7, 52, 29, 9]], courts: [[0, 31, 58, 40], [0, -38, 58, 26]], wings: [27, 26]},
+   phases: [[838, 892, whole], [892, 1000, ruin], [1000, now, grass]],
+   built: "about 838",
+   text: "A square palace on the canal, with a second walled yard of the same size to the south.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+- {id: garden-pavilion, name: "Pavilion of the walled garden", at: [34.25385, 43.81696], turn: 90, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 40, depth: 40, height: 6, brick: true, towers: 60, domes: [[0, 0, 10, 13]]},
+   phases: [[840, 892, whole], [892, 1000, ruin], [1000, 1955, grass]],
+   built: "about 840",
+   text: "Al-Mu'tasim had a bridge built to the west bank and laid out orchards and gardens there. In the middle of this square garden stood a pavilion.", wiki: Abbasid_Samarra}
+- {id: garden-pavilion-2, name: "Pavilion of the long garden", at: [34.22240, 43.81142], turn: 90, rank: 3, evidence: inferred,
+   shape: {kind: samarran, width: 30, depth: 30, height: 6, brick: true, towers: 60, domes: [[0, 0, 10, 13]]},
+   phases: [[840, 892, whole], [892, 1000, ruin], [1000, 1955, grass]],
+   built: "about 840",
+   text: "A pavilion of 30 by 30 metres in a garden of 810 metres.", wiki: "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"}
+
+# Older than the caliphs
+- {id: huwaysh-tell, name: "Mound of al-Huwaysh", at: [34.19398, 43.82340], turn: 315, rank: 2, evidence: inferred,
+   shape: {kind: samarran, width: 90, depth: 70, height: 8, wall: 4, towers: 24, courts: [[0, 8, 50, 34]]},
+   phases: [[-690, -600, whole], [-600, -300, ruin], [-300, 1975, grass]],
+   built: "about 690 BCE",
+   earlier: ["Sur-marrati (perhaps)", -600],
+   text: "In 690 BCE Sennacherib, king of Assyria, founded a town called Sur-marrati again. A stone with his words is in Baltimore. The Assyrian fort in al-Huwaysh is one candidate for it, but that is not certain.", wiki: Sur-marrati}
+- {id: square-fort, name: "Square fort by the river", at: [34.19580, 43.86532], turn: 270, rank: 2, evidence: inferred,
+   shape: {kind: samarran, width: 35, depth: 35, height: 8, wall: 3, towers: 12, courts: [[0, 0, 24, 24]]},
+   phases: [[300, 700, whole], [700, 1000, ruin], [1000, 1955, grass]],
+   built: "in Sasanian or early Abbasid times",
+   text: "A small fort left a mound on the bank. Roman writers name a fort Sumere here, which the army passed in June 363 after the emperor Julian had been killed. Whether this is that fort is not known.", wiki: Battle_of_Samarra_(363), also: ["https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"]}
+
+# The shrine and the town around it
+- {id: imam-house, name: "House of Ali al-Hadi", at: [34.19892, 43.87350], turn: 186, rank: 2, evidence: inferred,
+   shape: {kind: samarran, width: 44, depth: 52, height: 5, towers: 200, blocks: [[0, -8, 18, 14, 6]], courts: [[0, 12, 26, 18]]},
+   phases: [[848, 944, whole]],
+   built: "before 848",
+   text: "Al-Mutawakkil had Ali al-Hadi, a descendant of the Prophet, brought from Medina to Samarra, where his guards could watch him. He bought this house from a Christian. He was buried in it in 868, and his son Hasan al-Askari in 874. For Twelver Shi'a they are the tenth and the eleventh imam.", wiki: Ali_al-Hadi, also: ["Hasan_al-Askari"]}
+- {id: shrine, name: "Al-Askari Shrine", at: [34.19892, 43.87350], turn: 186, rank: 1, evidence: standing,
+   shape: {kind: cairene, width: 52, depth: 52, height: 12, colour: brick, domes: [{at: [0, -4], diameter: 20, top: 36, style: gold}], minarets: [{at: [-17, 24], height: 36, style: golden}, {at: [17, 24], height: 36, style: golden}]},
+   phases: [[944, 1209, early, {kind: cairene, width: 30, depth: 30, height: 7, colour: brick, domes: [{at: [0, 0], diameter: 9, top: 15, style: plain}]}], [1209, 1785, early, {kind: cairene, width: 38, depth: 43, height: 9, colour: brick, domes: [{at: [0, -2], diameter: 13, top: 22, style: plain}]}], [1785, 1868, early, {kind: cairene, width: 38, depth: 43, height: 11, colour: brick, domes: [{at: [0, -2], diameter: 20, top: 34, style: tiled}], minarets: [{at: [-15, 19], height: 30, style: iraqi}, {at: [15, 19], height: 30, style: iraqi}]}], [1868, 2006, whole], [2006, 2007, early, {kind: cairene, width: 52, depth: 52, height: 11, colour: brick, minarets: [{at: [-17, 24], height: 36, style: golden}, {at: [17, 24], height: 36, style: golden}]}], [2007, 2009, early, {kind: cairene, width: 52, depth: 52, height: 11, colour: brick}], [2009, 2015, whole, {kind: cairene, width: 52, depth: 52, height: 12, colour: brick, domes: [{at: [0, -4], diameter: 20, top: 36, style: plain}], minarets: [{at: [-17, 24], height: 36, style: iraqi}, {at: [17, 24], height: 36, style: iraqi}]}], [2015, now, whole]],
+   built: "tombs of 868 and 874, first dome 944, this building about 1785 to 1868, rebuilt 2009 to 2015",
+   text: "The tombs of Ali al-Hadi and Hasan al-Askari, the tenth and the eleventh imam of Twelver Shi'a. Sunnis of Samarra honour it as well. Bombs destroyed the golden dome on 22 February 2006 and the two minarets on 13 June 2007. The dome has been golden again since 2015.", wiki: Al-Askari_Shrine}
+- {id: serdab, name: "Mosque of the Serdab", osm: w1096889891, turn: 186, rank: 1, evidence: standing,
+   shape: {kind: cairene, width: 48, depth: 60, height: 8, colour: brick, court: [30, 24], domes: [{at: [0, -20], diameter: 11, top: 20, style: tiled}]},
+   phases: [[1209, 1800, early, {kind: cairene, width: 29, depth: 34, height: 8, colour: brick, domes: [{at: [0, -5], diameter: 8, top: 14, style: plain}]}], [1800, now, whole]],
+   built: "door of 1209, dome from about 1800",
+   text: "Under a dome with coloured tiles lies the serdab, a cool cellar of the imams' house. Twelver Shi'a believe that the twelfth imam, Muhammad al-Mahdi, was hidden from the world by God and will return, and many come here to pray for it. Other Muslims do not believe that he is hidden, and older writers disagreed on whether Hasan al-Askari had a son. The caliph al-Nasir gave a wooden door in 1209. The Sunnis of the town long held their Friday prayers in the mosque above.", wiki: Muhammad_al-Mahdi, also: ["ar:العتبة العسكرية"]}
+- {id: clock-gate, name: "Southern gate with its clock", at: [34.19835, 43.87344], turn: 186, rank: 3, evidence: standing,
+   shape: {kind: cairene, width: 22, depth: 9, height: 11, colour: brick, minarets: [{at: [0, 0], height: 25, style: iraqi}]},
+   phases: [[1810, 1878, early, {kind: cairene, width: 20, depth: 8, height: 10, colour: brick}], [1878, 2007, whole], [2007, now, early, {kind: cairene, width: 22, depth: 9, height: 11, colour: brick}]],
+   built: "clock tower of 1878",
+   text: "The court of the shrine had a clock over its main gate. The tower was blown up in July 2007, a month after the minarets.", wiki: Al-Askari_Shrine, also: ["Samarra", "https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"]}
+- {id: new-mosque, name: "New mosque beside the shrine", osm: w1188251536, turn: 186, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: flat},
+   phases: [[1990, now, whole]],
+   built: "end of the 20th century",
+   text: "The courts of the shrine were joined into one large court in the 1980s, and halls for prayer were built around it.", wiki: Al-Askari_Shrine, also: ["https://www.bisi.ac.uk/wp-content/uploads/publications/Archaeological%20Atlas%20of%20Samarra,%20part%201.pdf"]}
+- {id: school-shirazi, name: "School of Mirza Shirazi", at: [34.19997, 43.87415], turn: 186, rank: 3, evidence: inferred,
+   shape: {kind: cairene, width: 38, depth: 34, height: 8, colour: brick, court: [20, 16]},
+   phases: [[1877, 1995, whole]],
+   built: "after 1874",
+   text: "Mirza Shirazi, the leading Shi'a scholar of his time, moved from Najaf to Samarra in 1874, and scholars and students followed. From here he told the Iranians in December 1891 to stop smoking until the shah took back a tobacco monopoly he had sold to a Briton. Almost everybody obeyed. The place of the school is an estimate.", wiki: Mirza_al-Shirazi, also: ["Tobacco_Protest"]}
+- {id: ottoman-school, name: "Ottoman school", at: [34.19997, 43.87132], turn: 186, rank: 4, evidence: inferred,
+   shape: {kind: cairene, width: 30, depth: 28, height: 7, colour: brick, court: [16, 12]},
+   phases: [[1898, 1990, whole]],
+   built: "end of the 19th century",
+   text: "The Ottoman state answered Shirazi's school with two Sunni ones. Their places are estimates.", wiki: Mirza_al-Shirazi}
+- {id: gate-baghdad, name: "Gate of Baghdad", at: [34.19799, 43.87639], turn: 102, rank: 3, evidence: inferred,
+   shape: {kind: cairene, width: 14, depth: 10, height: 9, colour: brick},
+   phases: [[1785, 1936, whole]],
+   built: "1785, or only 1834",
+   text: "One of the four gates in the town wall of fifteen sides, which was put up with bricks from the ruins and taken down in 1936. The road to Baghdad began here, on the eastern side.", wiki: Timeline_of_Samarra}
+- {id: gate-south, name: "Southern gate", at: [34.19573, 43.87173], turn: 198, rank: 3, evidence: inferred,
+   shape: {kind: cairene, width: 14, depth: 10, height: 9, colour: brick},
+   phases: [[1785, 1936, whole]],
+   built: "1785, or only 1834",
+   text: "One of the four gates in the town wall of fifteen sides, which was put up with bricks from the ruins and taken down in 1936. Its place in that direction is an estimate.", wiki: Timeline_of_Samarra}
+- {id: gate-north, name: "Northern gate", at: [34.20164, 43.87322], turn: 6, rank: 3, evidence: inferred,
+   shape: {kind: cairene, width: 14, depth: 10, height: 9, colour: brick},
+   phases: [[1785, 1936, whole]],
+   built: "1785, or only 1834",
+   text: "One of the four gates in the town wall of fifteen sides, which was put up with bricks from the ruins and taken down in 1936. Through it people went out to the Great Mosque and its tower. Its place in that direction is an estimate.", wiki: Timeline_of_Samarra}
+- {id: gate-west, name: "River gate", at: [34.19862, 43.86922], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: cairene, width: 14, depth: 10, height: 9, colour: brick},
+   phases: [[1785, 1936, whole]],
+   built: "1785, or only 1834",
+   text: "One of the four gates in the town wall of fifteen sides, which was put up with bricks from the ruins and taken down in 1936. Those who came over the bridge of boats used it. Its place in that direction is an estimate.", wiki: Timeline_of_Samarra}
+
+# Today's river works and town
+- {id: barrage, name: "Samarra Barrage", at: [34.19709, 43.85587], turn: 162, rank: 1, evidence: standing,
+   shape: {kind: block, width: 252, depth: 14, height: 9, style: arches},
+   phases: [[1956, now, whole]],
+   built: "1956",
+   text: "Seventeen gates hold back the Tigris. When the river is high they send its water into a canal to the hollow of Tharthar, 65 kilometres away, so that it no longer floods Baghdad. Many people who lived on the low land above it had to leave.", wiki: Samarra_Barrage, also: ["Lake_Tharthar"]}
+- {id: regulator, name: "Regulator of the Tharthar canal", at: [34.19664, 43.84553], turn: 175, rank: 3, evidence: standing,
+   shape: {kind: block, width: 300, depth: 12, height: 8, style: arches},
+   phases: [[1956, now, whole]],
+   built: "1956",
+   text: "Thirty-six gates open to the canal that leads flood water west to Lake Tharthar.", wiki: Samarra_Barrage, also: ["Lake_Tharthar"]}
+- {id: power-station, name: "Power station at the barrage", at: [34.19646, 43.85402], turn: 162, rank: 3, evidence: standing,
+   shape: {kind: block, width: 70, depth: 22, height: 16, style: concrete},
+   phases: [[1972, now, whole]],
+   built: "1972",
+   text: "The water that falls through the dam drives turbines of 84 megawatts.", wiki: Samarra_Barrage}
+- {id: hospital, name: "Samarra Hospital", at: [34.20090, 43.88003], turn: 13, rank: 4, evidence: standing,
+   shape: {kind: block, width: 80, depth: 36, height: 18, style: concrete},
+   phases: [[1980, now, whole]],
+   built: "second half of the 20th century",
+   text: "The general hospital of the town and the villages around it. Its size and year here are estimates.", wiki: Samarra}
+- {id: university, name: "University of Samarra", at: [34.20031, 43.88756], turn: 13, rank: 3, evidence: standing,
+   shape: {kind: block, width: 90, depth: 50, height: 16, style: concrete},
+   phases: [[2000, now, whole]],
+   built: "college of 2000, university of 2012",
+   text: "It has a faculty of archaeology. Fighters of the Islamic State took its buildings in June 2014.", wiki: "ar:جامعة سامراء", also: ["Samarra"]}
+- {id: drug-works, name: "Medicine factory", at: [34.21077, 43.88585], turn: 18, rank: 3, evidence: standing,
+   shape: {kind: block, width: 120, depth: 60, height: 12, style: concrete},
+   phases: [[1965, now, whole]],
+   built: "1965",
+   text: "The state's drug works, which stands on ground of the caliphs' hunting park.", wiki: Timeline_of_Samarra}
+- {id: silo, name: "Grain silos", at: [34.24499, 43.76785], turn: 10, rank: 4, evidence: standing,
+   shape: {kind: block, width: 150, depth: 40, height: 32, style: concrete},
+   phases: [[1985, now, whole]],
+   built: "end of the 20th century",
+   text: "Stores for the wheat of the plain west of the Tigris, which canals from the river water. Their year and height are estimates.", wiki: Samarra_District}
+- {id: station, name: "Railway station", at: [34.18863, 43.85201], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: block, width: 46, depth: 14, height: 8, style: plaster},
+   phases: [[1918, now, whole]],
+   built: "line of 1914 to 1918",
+   text: "The Germans and Ottomans built the railway from Baghdad, and its first stretch reached Samarra in 1914. In April 1917 British and Indian troops fought for it along the line.", wiki: Samarra_offensive}

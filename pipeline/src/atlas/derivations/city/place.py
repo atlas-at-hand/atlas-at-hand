@@ -407,6 +407,12 @@ VARANASI = City("varanasi", 25.3150, 83.0100, first=-999, base=80.0)
 # rest. Its story begins with the first farmers about 1000 BCE. The ridges lie 200 to 260 m up, with the swamps some 50 m below them.
 TIKAL = City("tikal", 17.2220, -89.6230, first=-999, low=100.0, base=240.0)
 
+# North of the caliphs' palace, so that the Great Mosque with its spiral minaret, the shrine and today's town 6 to 7 km to the south and the
+# mosque of Abu Dulaf 11 km to the north both lie on its ground, with the palace of al-'Ashiq across the Tigris and the racecourses in the
+# east. The palace city of al-Ja'fari in the north and Balkuwara and the octagon of al-Qadisiyya in the south lie beyond it, since the ruins
+# are 40 km long. The river runs about 60 m up and the plain lies 65 to 80 m up.
+SAMARRA = City("samarra", 34.2640, 43.8550, first=-5499, base=65.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
