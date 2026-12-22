@@ -566,6 +566,12 @@ SUKHOTHAI = City("sukhothai", 17.0150, 99.7550, first=1100, base=60.0, fine=(-58
 # inner ring lie on the finer ground in the middle, and Mülheim, the outer forts, Leverkusen's works and the palaces of Brühl on the rest. The low terrace lies some 45 to 55 m up. The story begins with the first farmers of Lindenthal.
 COLOGNE = City("cologne", 50.9370, 6.9570, first=-5299, base=50.0)
 
+# West of Delphi over the gorge of the Pleistos, so that the sanctuary, Marmaria, Kastri and today's village lie on the finer ground
+# around them, and the Corycian cave, Arachova, Krisa, the plain of olives, Amfissa, Itea, Kirrha on the gulf and Galaxidi on the
+# rest. The sanctuary lies 500 to 650 m up, and Mount Parnassus rises above 2,000 m inside the square, so the heights take steps of
+# 4 cm. The story begins with the people of the late Stone Age who used that cave.
+DELPHI = City("delphi", 38.4600, 22.4700, first=-3999, base=500.0, step=0.04, fine=(2500.0, 2400.0))
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

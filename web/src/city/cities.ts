@@ -590,6 +590,11 @@ export const CITIES = [
     id: 'cologne', lat: 50.937, lon: 6.957, reach: 13_000,
     home: { lat: 50.9402, lon: 6.9592, height: 1500, tilt: 62, heading: -62 },
   },
+  // West of Delphi, so that Amfissa and Galaxidi lie on its ground with it. It opens over the sanctuary, with the cliffs behind.
+  {
+    id: 'delphi', lat: 38.46, lon: 22.47, reach: 13_000,
+    home: { lat: 38.4822, lon: 22.5012, height: 620, tilt: 58, heading: 335 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

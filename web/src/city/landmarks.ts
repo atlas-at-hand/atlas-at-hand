@@ -39,6 +39,7 @@ import { bab, cairene, cased, hindu, lotus, mastabas, minaretOf, pylon, sphinx }
 import { kancha, rock, torreon } from './cusco';
 import { wasi } from './machu';
 import { darwaza, masjid, mausoleum, minar, pavilion, petals } from './delhi';
+import { castalia, exvoto, grotto, peripteros, stadion, treasury, votive } from './delphi';
 import { basin, crossed, domesOver, forum, fort, hanging, minaret, mosque, pylons, sophia, spire } from './domes';
 import { cathedral, lattice } from './gothic';
 import { candle, kairo, kondo, otorii, shinden, tenshukaku, tou } from './kyoto';
@@ -328,6 +329,13 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'conca': return conca(out, shape);
     case 'portone': return portone(out, shape);
     case 'fonte': return fonte(out, shape);
+    case 'treasury': return treasury(out, shape, look);
+    case 'peripteros': return peripteros(out, shape, look);
+    case 'votive': return votive(out, shape, look);
+    case 'exvoto': return exvoto(out, shape, look);
+    case 'stadion': return stadion(out, shape, look);
+    case 'castalia': return castalia(out, shape, look);
+    case 'grotto': return grotto(out, shape);
     case 'halletoren': return halletoren(out, shape);
     case 'stadspoort': return stadspoort(out, shape);
     case 'raadhuis': return raadhuis(out, shape);

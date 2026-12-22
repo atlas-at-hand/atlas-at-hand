@@ -1223,6 +1223,29 @@ export type Shape =
   | { kind: 'ratsturm'; side: number; height: number; top: number }
   | { kind: 'schraegseil'; length: number; width: number; deck: number; high: number; at: number; piers?: number[] }
   | { kind: 'kranhaus'; width: number; depth: number; height: number; arm: number }
+  /**
+   * Delphi (delphi.ts). A treasury: one room behind a porch with two columns or maidens between the ends of its walls, `height` metres to its eaves,
+   * or with `prostyle` columns that stand free. `stands` is the share of its walls that a ruin keeps.
+   */
+  | {
+      kind: 'treasury'; width: number; depth: number; height: number; order: 'doric' | 'ionic' | 'aeolic' | 'maidens' | 'plain';
+      step?: number; stone?: 'marble' | 'poros'; prostyle?: number; painted?: boolean; stands?: number;
+    }
+  /** A round building with columns around a round `room`, or around nothing. `standing` columns are left in a ruin, or were put up again. */
+  | { kind: 'peripteros'; diameter: number; height: number; columns: number; room: number; step?: number; stone?: 'marble' | 'poros'; standing?: number }
+  /** A `gift` that is `crown` high on a tall shaft with a `foot` so wide and so deep. A ruin keeps `stump` metres of the shaft. */
+  | {
+      kind: 'votive'; height: number; foot: [width: number, depth: number]; shaft: 'column' | 'pillar' | 'acanthus' | 'snakes';
+      gift: 'sphinx' | 'rider' | 'chariot' | 'dancers' | 'tripod' | 'bull' | 'figure' | 'gold'; crown: number; stump?: number;
+    }
+  /** A row of `figures` of bronze, `tall` metres high, on a base, or with `round` along the back of a half circle. The first `horses` of them are horses. */
+  | { kind: 'exvoto'; width: number; depth: number; height: number; figures: number; tall: number; round?: boolean; horses?: number }
+  /** A stadium on a slope, with `rows` of seats on its `uphill` side (1 is the right of one who looks out of the entrance, -1 the left) and on the other, and the Romans' `arch`. */
+  | { kind: 'stadion'; track: [width: number, length: number]; rows: [uphill: number, downhill: number]; height: number; uphill?: 1 | -1; arch?: boolean }
+  /** The fountain of Castalia, a paved `court` before a wall with spouts, a front cut into the `rock`, or a round `pool`. */
+  | { kind: 'castalia'; width: number; depth: number; height: number; form: 'court' | 'rock' | 'pool' }
+  /** The mouth of a cave in a face of rock. */
+  | { kind: 'grotto'; width: number; depth: number; height: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';

@@ -1532,6 +1532,18 @@ The city on the Rhine from the first farmers of about 5300 BCE to today in 32 st
 - **Speed** on an M1 MacBook while the map turns over the Old Town, in a large sharp window and with other work running: 28 frames a second in 1700 (34 ms and 8.2 million triangles). The ruins of 1945 and today have not been measured, nor has a real phone.
 - **Size:** 348,116 houses and pieces of ruins, 292,646 trees and 80,634 stands in 256 tiles, 18 MB. The derivation takes 5 minutes.
 
+## The city of Delphi (2026-12-22)
+
+The sanctuary under the cliffs of Parnassus and its valley, from the cave above it about 4000 BCE to today in 31 stages: Bronze Age Kirrha and Krisa, the first gifts, the First Sacred War, the temple of the Alcmaeonids, the Persians, the gifts for Marathon and Aegospotami, the landslide of 373 BCE, the round house of Athena, the Phocians and the gold, the third temple, the Galatians, the kings of Pergamon, Nero, Hadrian and Plutarch, the Christian town, the castle of Salona, Cyriacus, the village of Kastri, the steamship at Itea, the ships of Galaxidi, the great dig, the Delphic Festival and today.
+
+- **What is known:** 111 landmarks. The places in the two sanctuaries and the gymnasium follow plans with an open licence, set on the ground by what OpenStreetMap has. Seven new shapes draw treasuries, round buildings with columns, gifts on tall shafts, rows of statues, a stadium on a slope, the springs and the cave.
+- **The ground:** the model of the surface has cells of 30 metres and knows no terrace. `derivations/delphi/relief.py` cuts the terraces into the slope by hand-written heights, sets each building level at its own height, and makes the walls that hold the terraces up.
+- **What is debated:** whether a vapour under the temple moved the Pythia, what she said and how, whether the First Sacred War happened as it was told, and several dates. The texts say so.
+- **What is estimated:** the heights of the terraces, every house before our time and how full each town was, the village of Kastri, the old shore of Kirrha, the walls of the lower towns, the old roads, and the heights of buildings that stand only as foundations. The places of the hippodrome, the basilicas and a few others are guesses, and their texts say so.
+- **Known flaws:** the cliffs are less steep than in truth. The ground is today's at all times, so the hollow of the theatre shows before the theatre was built. The rivers always hold water. The statues of marble families are drawn in bronze, and the bronze chariot in gold.
+- **Speed:** on this MacBook while the map turns over the town, in a large sharp window, with other work running beside it: 34 frames a second over Delphi in 150 (27 ms and 2.5 million triangles) and 29 over Amfissa today (32 ms, 2.8 million). It has not been measured on a real phone.
+- **Size:** 6 MB on disk for all dates. Deriving takes a minute to a minute and a half.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).
