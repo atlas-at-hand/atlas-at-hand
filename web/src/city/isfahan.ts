@@ -2,8 +2,10 @@
 // palaces with a porch of tall wooden columns, brick minarets of the Seljuks, the covered bazaar and the towers of the
 // pigeons in the fields. landmarks.ts calls them. Sizes are those of the recipe in content/isfahan/landmarks.yaml.
 
+import { LIMESTONE, STONE_ROOF } from './aleppo';
 import { type Colour, MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
 import type { Glaze, Look, Shape } from './model';
+import { ragged } from './ruins';
 import { circle, dice, rectangle, type Solids } from './solids';
 
 type Of<K extends Shape['kind']> = Extract<Shape, { kind: K }>;
@@ -18,6 +20,7 @@ const glazed = (glaze: Glaze): Surface => (glaze === 'brick' ? { ...BRICK, colou
 const TILES: Surface = { material: MATERIAL.plain, colour: [62, 104, 146] };
 const ROOF: Surface = { material: MATERIAL.terrace, colour: [196, 176, 140] };
 const COURT: Surface = { ...S.paving, colour: [206, 196, 176] };
+const DEBRIS: Surface = { material: MATERIAL.sand, colour: [176, 164, 142] };
 const WOOD: Surface = { material: MATERIAL.plain, colour: [120, 88, 60] };
 
 /** A tall arched portal that stands out of a wall and over it, the pishtaq. Its arch looks to +y, or to -y where `back`. */
@@ -259,7 +262,9 @@ export function menar(out: Solids, { diameter, height, glaze = 'brick' }: Of<'me
  * The covered bazaar: a lane under a row of small brick domes with openings for light, between shops. `path` runs along it in
  * metres from the landmark's place, and the domes over a crossing are larger.
  */
-export function bazaar(out: Solids, { width, height, path }: Of<'bazaar'>): void {
+export function bazaar(out: Solids, { width, height, path, stone }: Of<'bazaar'>, look: Look = 'whole'): void {
+  const [wall, roof] = stone ? [LIMESTONE, STONE_ROOF] : [MUD, ROOF];
+  const fallen = look === 'ruin';
   for (let i = 0; i + 1 < path.length; i++) {
     const [a, b] = [path[i]!, path[i + 1]!];
     const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -267,13 +272,19 @@ export function bazaar(out: Solids, { width, height, path }: Of<'bazaar'>): void
     const [dx, dy] = [(b[0] - a[0]) / length, (b[1] - a[1]) / length];
     const [nx, ny] = [-dy * (width / 2), dx * (width / 2)];
     const ring: Flat[] = [[a[0] - nx, a[1] - ny], [b[0] - nx, b[1] - ny], [b[0] + nx, b[1] + ny], [a[0] + nx, a[1] + ny]];
-    out.prism(ring, -2, height, MUD, ROOF);
+    if (fallen) {
+      // Walls without their vaults, and rubble in the lane.
+      ragged(out, ring, 0, height * 0.8, wall, 1.1, 17 + i);
+      out.lid(ring, 0.5, DEBRIS);
+      continue;
+    }
+    out.prism(ring, -2, height, wall, roof);
     const bays = Math.max(1, Math.round(length / (width * 0.9)));
     for (let k = 0; k < bays; k++) {
       const t = (k + 0.5) / bays;
-      out.dome(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, height, width * 0.38, width * 0.28, MUD, { sides: 8, rings: 2, open: width * 0.06 });
+      out.dome(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, height, width * 0.38, width * 0.28, stone ? roof : wall, { sides: 8, rings: 2, open: width * 0.06 });
     }
-    if (i > 0) out.dome(a[0], a[1], height, width * 0.6, width * 0.45, MUD, { sides: 10, rings: 3, open: width * 0.1 });
+    if (i > 0) out.dome(a[0], a[1], height, width * 0.6, width * 0.45, stone ? roof : wall, { sides: 10, rings: 3, open: width * 0.1 });
   }
 }
 

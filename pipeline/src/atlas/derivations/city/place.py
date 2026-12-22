@@ -427,6 +427,9 @@ CAHOKIA = City("cahokia", 38.6500, -90.0900, first=600, low=90.0, base=125.0)
 # to the south-west, does not fit. The plain lies 3 to 8 m above the sea and the mound of Ur rises to about 20 m. The story begins
 # with the village of the Ubaid time. The finer ground in the middle holds none of the mound, whose cells are 20 m wide.
 UR = City("ur", 30.9800, 46.1400, first=-4499)
+# The citadel, on its hill between the covered markets and the plain of the Quwayq. The river's gardens, the villages around the city, and the
+# springs of Hailan in the north, whose water an aqueduct brought to it, all lie on its ground. The city lies about 390 m up.
+ALEPPO = City("aleppo", 36.1990, 37.1600, first=-2499, low=200.0, base=390.0)
 
 # Two and a half kilometres north of the Great Enclosure, so that the hill, the valley and the Great Enclosure lie on the finer ground in the
 # middle, and Lake Mutirikwe with its dam in the north-east, the road to Masvingo in the north-west and the hills around on the rest.
@@ -495,6 +498,53 @@ MYCENAE = City("mycenae", 37.6500, 22.7600, first=-5999, fine=(300.0, 7200.0))
 # Heraklion with its harbour, Poros-Katsambas and Amnisos on the coast, Mount Juktas (811 m), Archanes and Anemospilia on the rest. It all
 # lies east of 25.0 E, where the stored tile of heights begins. The story begins with the farmers of about 7000 BCE.
 KNOSSOS = City("knossos", 35.3100, 25.1550, first=-6999)
+
+# At the mouth of the Miami River, so that the whole bay with Miami Beach and Key Biscayne to Cape Florida, Coral Gables, Hialeah's
+# race track and the airport lie on its ground, and downtown, Overtown, Brickell and the islands of the causeways on the finer
+# ground in the middle. Its story begins with the village of the Tequesta. No ground is higher than about 7 m.
+MIAMI = City("miami", 25.7750, -80.1950, first=-499)
+
+# Between Sultan Kala and Gyaur Kala, so that both, Erk Kala and most of Abdullah Khan Kala lie on the finer ground in the middle, and Bayramaly, the
+# canals, the villages and the edge of the sands on the rest. The Bronze Age town of Gonur, further north, is beyond it. The plain lies about
+# 230 m up. The story begins with Cyrus.
+MERV = City("merv", 37.6600, 62.1800, first=-539, low=100.0, base=230.0)
+
+# Between the two temple quarters, so that Eanna, the Anu district, the whole city wall and today's village of al-Warka lie on the finer ground
+# in the middle, and the plain on every side, with the small tells, the old beds of the Euphrates and al-Khidhr on today's river in the south, on
+# the rest. The plain lies about 5 to 10 m above the sea and the mounds of Uruk rise to some 25 m. The story begins with the villages of the
+# Ubaid time.
+URUK = City("uruk", 31.3150, 45.6380, first=-4999)
+
+# South-east of the ruins, so that all of Uxmal with its wall lies on the finer ground in the middle, and the causeway of 18 km by Nohpat to
+# Kabah and its arch, and Santa Elena beyond the hills, on the rest. Muna, 14 km to the north, lies beyond it. The plain at the foot of the
+# Puuc hills lies some 40 m up and the hills reach about 180 m. Its story begins with the first villages.
+UXMAL = City("uxmal", 20.3450, -89.7530, first=-499, base=50.0)
+
+# By the Piazza del Campo, so that the whole walled city on its three ridges lies on the finer ground, and Monteriggioni 12 km to the
+# north-west, the field of Montaperti in the east, the charterhouse of Pontignano, Belcaro and the clay hills of the Crete on the rest.
+# The city lies about 320 m up, the Arbia in the south-east at 160 and the Montagnola in the west above 600.
+SIENA = City("siena", 43.3180, 11.3310, first=-899, base=300.0)
+
+# Over the city between the Orontes and Mount Silpius, so that the island of the palace, the great street, the whole ring of Justinian's
+# wall with the citadel and today's middle lie on the finer ground, and Daphne 8 km to the south, the gorge of the Orontes, the bank of the
+# drained Lake of Antioch in the north-east and the Amanus in the north-west on the rest. Its story begins with Antigonia, the town
+# before it. The plain lies about 85 m up, Silpius rises to some 500 m and the Amanus to 1,650 m.
+ANTIOCH = City("antioch", 36.2000, 36.1580, first=-306, low=0.0, base=90.0, step=0.026)
+
+# In the fields south-west of Mit Rahina, so that the pyramids of Zawyet el-Aryan, Abu Gorab and Abusir in the north, Saqqara, Dahshur and Mazghuna
+# in the south, and Helwan across the Nile all lie on the ground. The finer ground lies north of the middle, under the ruins of Memphis, North
+# Saqqara and Abusir. Giza lies just north of it, on Cairo's ground. The fields lie some 20 m up, the desert plateau 40 to 60 m.
+MEMPHIS = City("memphis", 29.8350, 31.2250, first=-3099, base=20.0, fine=(680.0, 3890.0))
+
+# Between the Arg of Karim Khan and the tomb of Hafez, so that the old town, the Zand quarter, the Quran Gate, Eram and the tomb of Hafez lie on
+# the finer ground in the middle, and the tomb of Saadi 4 km to the east, Qasr-e Abu Nasr 8 km to the east, the airport and the towers and suburbs
+# of today on the rest. The Maharlu lake lies just beyond it. The plain lies about 1,500 m up and the hills around it rise beyond 2,000 m.
+SHIRAZ = City("shiraz", 29.6150, 52.5430, first=-509, low=1400.0, base=1510.0)
+
+# Between the mound of the Apadana and the Shaur, so that the four mounds of Susa, the palace of Artaxerxes II, the tomb of Daniel and most of
+# today's Shush lie on the finer ground in the middle, and the Karkheh in the west and the plain towards the Dez on the rest. Its story begins
+# with the founding of the town about 4200 BCE. The plain lies some 70 to 90 m up, and the Acropolis stands about 35 m over it.
+SUSA = City("susa", 32.1890, 48.2500, first=-4199, base=75.0)
 
 # Three kilometres east of the old town, because the stored tile of heights begins at 35.0 E. The finer ground lies in the west, under
 # the old town, Tell er-Rumeideh and Mamre. Halhul in the north, Kiryat Arba, Bani Na'im on the edge of the desert in the east and Yatta

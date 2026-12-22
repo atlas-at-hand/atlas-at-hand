@@ -66,8 +66,8 @@ export function ramp(out: Solids, { width, depth, height }: Of<'ramp'>): void {
   slab(w, w + 0.7, 0.6, STONE);
 }
 
-/** An excavator's trench `width` wide that runs `depth` along its front's direction: bare earth between two heaps `height` high, with old walls across it. */
-export function trench(out: Solids, { width, depth, height }: Of<'trench'>): void {
+/** An excavator's trench `width` wide that runs `depth` along its front's direction: bare earth between two heaps `height` high, with old walls across it. The heaps are under grass, or `bare` in the desert. */
+export function trench(out: Solids, { width, depth, height, bare }: Of<'trench'>): void {
   const [w, d] = [width / 2, depth / 2];
   const heap = width * 0.24;
   out.lid(rectangle(0, 0, width - 1, depth), 0.12, EARTH);
@@ -77,7 +77,7 @@ export function trench(out: Solids, { width, depth, height }: Of<'trench'>): voi
       const [y0, y1] = side > 0 ? [-d, d] : [d, -d];
       out.quad([x(a), y0, za], [x(a), y1, za], [x(b), y1, zb], [x(b), y0, zb], surface);
     };
-    strip(0, -1, heap * 0.6, height, TURF);
+    strip(0, -1, heap * 0.6, height, bare ? EARTH : TURF);
     strip(heap * 0.6, height, heap, 0, EARTH);
     for (const y of [d, -d]) {
       const face = [[x(0), y, -1], [x(heap * 0.6), y, height], [x(heap), y, 0]] as const;
