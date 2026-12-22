@@ -1,0 +1,446 @@
+# Where Cologne was built up and when, what fires, sieges and the war destroyed, its walls, the Rhine and its harbours,
+# squares, gardens, bridges and the villages around it. Places are latitude and longitude, drawn by hand from today's
+# streets, from the finds of the Roman wall in OpenStreetMap and from the descriptions in the German Wikipedia, and
+# approximate. `osm` takes an area or a line from OpenStreetMap.
+
+# The land inside the wall of 1180, with the bank of the Rhine.
+old_town: &inside [[50.92373, 6.96690], [50.92274, 6.96313], [50.92196, 6.95930], [50.92245, 6.95700], [50.92423, 6.95309], [50.92512, 6.95108], [50.92550, 6.95020], [50.92660, 6.94760], [50.92762, 6.94545], [50.92905, 6.94345], [50.92985, 6.94270], [50.93060, 6.94205], [50.93320, 6.94080], [50.93460, 6.94035], [50.93641, 6.94016], [50.93840, 6.94055], [50.94064, 6.94100], [50.94180, 6.94130], [50.94435, 6.94375], [50.94500, 6.94425], [50.94567, 6.94625], [50.94608, 6.94749], [50.94868, 6.95370], [50.94931, 6.95686], [50.94945, 6.95900], [50.94942, 6.96210], [50.94934, 6.96530], [50.94850, 6.96541], [50.94730, 6.96456], [50.94610, 6.96387], [50.94490, 6.96331], [50.94370, 6.96290], [50.94250, 6.96267], [50.94130, 6.96259], [50.94010, 6.96258], [50.93890, 6.96270], [50.93770, 6.96291], [50.93530, 6.96313], [50.93410, 6.96322], [50.93290, 6.96323], [50.93170, 6.96292], [50.93050, 6.96298], [50.92930, 6.96316], [50.92810, 6.96353], [50.92690, 6.96416]]
+
+# Parts of today's city whose houses without a year of their own take one by rule (modern.py), with the share of their
+# houses that is older than the war. The first area that holds a house counts.
+zones:
+  - {name: Old Town, survived: 0.06, since: [1820, 1914], area: *inside}
+  - name: New Town
+    survived: 0.3
+    since: [1882, 1914]
+    area: &newtown [[50.9545, 6.9715], [50.9562, 6.9650], [50.9556, 6.9520], [50.9520, 6.9440], [50.9480, 6.9395], [50.9430, 6.9330], [50.9355, 6.9312], [50.9310, 6.9325],
+                    [50.9270, 6.9365], [50.9235, 6.9420], [50.9195, 6.9470], [50.9170, 6.9560], [50.9172, 6.9705], [50.9240, 6.9675], [50.9500, 6.9660]]
+  - name: Deutz
+    survived: 0.15
+    since: [1860, 1914]
+    area: &deutz [[50.9440, 6.9685], [50.9430, 6.9760], [50.9390, 6.9850], [50.9310, 6.9860], [50.9240, 6.9860], [50.9290, 6.9730], [50.9340, 6.9692]]
+  - name: Ehrenfeld
+    survived: 0.4
+    since: [1865, 1930]
+    area: &ehrenfeld [[50.9440, 6.9280], [50.9505, 6.9320], [50.9590, 6.9200], [50.9565, 6.9050], [50.9490, 6.9020], [50.9440, 6.9130]]
+  - name: Nippes
+    survived: 0.45
+    since: [1865, 1930]
+    area: &nippes [[50.9590, 6.9420], [50.9700, 6.9420], [50.9700, 6.9600], [50.9655, 6.9665], [50.9590, 6.9620]]
+  - name: Lindenthal and Sülz
+    survived: 0.45
+    since: [1880, 1935]
+    area: &lindenthal [[50.9360, 6.9280], [50.9360, 6.9050], [50.9240, 6.9060], [50.9080, 6.9120], [50.9060, 6.9250], [50.9160, 6.9340], [50.9250, 6.9330], [50.9290, 6.9260]]
+  - name: Bayenthal and Marienburg
+    survived: 0.4
+    since: [1885, 1935]
+    area: &bayenthal [[50.9160, 6.9560], [50.9150, 6.9728], [50.9000, 6.9820], [50.8950, 6.9700], [50.9050, 6.9560]]
+  - name: Kalk
+    survived: 0.3
+    since: [1870, 1930]
+    area: &kalk [[50.9450, 7.0000], [50.9440, 7.0140], [50.9330, 7.0160], [50.9330, 6.9940], [50.9400, 6.9930]]
+  - name: Mülheim
+    survived: 0.25
+    since: [1860, 1930]
+    area: &muelheim [[50.9780, 7.0020], [50.9790, 7.0150], [50.9600, 7.0200], [50.9550, 7.0080], [50.9590, 6.9960], [50.9640, 6.9988]]
+
+# Houses around Great Saint Martin were built again after the war with narrow fronts, many on their old plots. Each of
+# today's stands from a year in `since` until the bombs of 1942, and again from a year in `rebuilt` (modern.py).
+rebuilt:
+  - name: The quarter around Great Saint Martin
+    since: [1560, 1760]
+    rebuilt: [1948, 1965]
+    area: [[50.93995, 6.96050], [50.93995, 6.96300], [50.93640, 6.96310], [50.93590, 6.96110], [50.93600, 6.95960], [50.93760, 6.95960], [50.93850, 6.95990]]
+
+# Places before today's streets had their houses, with the share of their lots that were built on in each year. Between
+# two years the share runs straight. Where two of them hold a place in the same years, it belongs to the first.
+early:
+  - name: The first farmers
+    lot: 1500
+    levels: [[5302 BCE, 0], [5300 BCE, 0.4], [5000 BCE, 0.45], [4900 BCE, 0]]
+    area: [[50.9236, 6.8832], [50.9236, 6.8872], [50.9208, 6.8874], [50.9207, 6.8835]]
+  - name: Oppidum Ubiorum
+    lot: 520
+    levels: [[22 BCE, 0], [19 BCE, 0.22], [10, 0.32], [45, 0.4], [47, 0]]
+    area: &oppidum [[50.94130, 6.95250], [50.94150, 6.95950], [50.93763, 6.95890], [50.93385, 6.95905], [50.93300, 6.95600], [50.93260, 6.95250]]
+  - name: The colony, east
+    lot: 460
+    levels: [[47, 0], [50, 0.45], [70, 0.7], [120, 0.92], [250, 0.92], [310, 0.8], [400, 0.55], [454, 0.35], [456, 0]]
+    area: *oppidum
+  - name: The colony, west
+    lot: 620
+    levels: [[47, 0], [50, 0.2], [80, 0.45], [150, 0.75], [250, 0.75], [310, 0.5], [400, 0.25], [454, 0.12], [456, 0]]
+    area: &roman [[50.94093, 6.94655], [50.94108, 6.94873], [50.94141, 6.95324], [50.94155, 6.95770], [50.94160, 6.95960], [50.94026, 6.95967], [50.93763, 6.95903], [50.93499, 6.95911], [50.93373, 6.95922], [50.93366, 6.95860], [50.93350, 6.95752], [50.93278, 6.95626], [50.93117, 6.95316], [50.93103, 6.95143], [50.93068, 6.94800], [50.93149, 6.94693], [50.93217, 6.94638], [50.93289, 6.94591], [50.93409, 6.94569], [50.93763, 6.94558], [50.93876, 6.94553], [50.94000, 6.94644]]
+  - name: The island in the harbour
+    lot: 420
+    levels: [[60, 0], [100, 0.1], [200, 0.3], [300, 0.2], [400, 0.08], [454, 0]]
+    area: [[50.94040, 6.96080], [50.94030, 6.96240], [50.93400, 6.96260], [50.93400, 6.96080]]
+  - name: The northern suburb
+    lot: 520
+    levels: [[40, 0], [60, 0.15], [150, 0.5], [250, 0.45], [280, 0.1], [355, 0]]
+    area: [[50.94210, 6.95480], [50.94210, 6.95760], [50.95000, 6.95830], [50.95000, 6.95560]]
+  - name: The southern suburb
+    lot: 520
+    levels: [[40, 0], [60, 0.2], [150, 0.55], [250, 0.5], [280, 0.1], [355, 0]]
+    area: [[50.93200, 6.95500], [50.93240, 6.95830], [50.92300, 6.96050], [50.92280, 6.95780]]
+  - name: The western suburb
+    lot: 560
+    levels: [[40, 0], [60, 0.15], [150, 0.5], [250, 0.45], [280, 0.08], [355, 0]]
+    area: [[50.93760, 6.94520], [50.93560, 6.94520], [50.93590, 6.93500], [50.93760, 6.93500]]
+  - name: Divitia
+    lot: 640
+    levels: [[312, 0], [315, 0.8], [400, 0.7], [402, 0.25], [700, 0.25], [990, 0]]
+    area: [[50.93850, 6.96920], [50.93850, 6.97090], [50.93750, 6.97100], [50.93750, 6.96925]]
+  - name: The fleet's fort
+    lot: 560
+    levels: [[10, 0], [15, 0.4], [30, 0.4], [50, 0.45], [100, 0.7], [250, 0.7], [270, 0]]
+    area: [[50.90560, 6.97500], [50.90540, 6.97820], [50.90300, 6.97900], [50.90310, 6.97560]]
+  - name: The Frankish town
+    lot: 640
+    levels: [[456, 0], [459, 0.25], [600, 0.2], [750, 0.25], [800, 0.4], [880, 0.5], [900, 0.35], [950, 0]]
+    area: *oppidum
+
+# The city from the 10th century on, along today's streets: the share of the lots that had a house in each year. The first
+# district that holds a place counts.
+districts:
+  - {name: The old core and the Rhine suburb, old: true, levels: [[890, 0], [900, 0.35], [950, 0.5], [1000, 0.6], [1106, 0.8], [1250, 0.94], [1500, 0.92], [1800, 0.92], [1900, 0.97]],
+     area: [[50.94200, 6.95200], [50.94200, 6.96330], [50.93300, 6.96420], [50.93240, 6.95950], [50.93200, 6.95300]]}
+  - {name: The town inside the walls of 1106, old: true, levels: [[980, 0], [1050, 0.2], [1106, 0.4], [1180, 0.6], [1250, 0.8], [1500, 0.75], [1800, 0.75], [1870, 0.95]],
+     area: [[50.94800, 6.96470], [50.94790, 6.95900], [50.94747, 6.95600], [50.94637, 6.95250], [50.94480, 6.95050], [50.94130, 6.94750], [50.93900, 6.94230], [50.93650, 6.94220], [50.93280, 6.94400], [50.93040, 6.94650],
+            [50.92950, 6.95400], [50.92860, 6.95900], [50.92860, 6.96530], [50.94000, 6.96340]]}
+  - {name: Along Severinstraße, old: true, levels: [[1000, 0], [1100, 0.2], [1180, 0.45], [1300, 0.75], [1800, 0.75], [1880, 0.95]],
+     area: [[50.92900, 6.95620], [50.92900, 6.95980], [50.92240, 6.96060], [50.92220, 6.95930], [50.92250, 6.95800]]}
+  - {name: The vineyards inside the wall of 1180, old: true, levels: [[1150, 0], [1180, 0.08], [1300, 0.2], [1500, 0.18], [1800, 0.2], [1840, 0.45], [1880, 0.92]], area: *inside}
+  - {name: The New Town, levels: [[1881, 0], [1886, 0.25], [1895, 0.6], [1905, 0.8], [1914, 0.94]], area: *newtown}
+  - {name: Deutz, levels: [[1000, 0], [1010, 0.15], [1230, 0.35], [1580, 0.4], [1800, 0.5], [1860, 0.7], [1910, 0.9]],
+     area: [[50.94050, 6.96950], [50.94000, 6.97700], [50.93500, 6.97950], [50.93250, 6.97500], [50.93380, 6.97020]]}
+  - {name: Deutz beyond its ramparts, levels: [[1840, 0], [1875, 0.3], [1914, 0.75], [1935, 0.85]], area: *deutz}
+  - {name: Ehrenfeld, levels: [[1844, 0], [1860, 0.3], [1888, 0.6], [1914, 0.9]], area: *ehrenfeld}
+  - {name: Bickendorf, levels: [[1300, 0], [1400, 0.03], [1900, 0.1], [1914, 0.3], [1935, 0.7]], area: [[50.9620, 6.9130], [50.9620, 6.8990], [50.9500, 6.8960], [50.9490, 6.9020], [50.9565, 6.9050]]}
+  - {name: Nippes, levels: [[1830, 0], [1865, 0.3], [1890, 0.6], [1914, 0.9]], area: *nippes}
+  - {name: Riehl, levels: [[1855, 0], [1895, 0.3], [1914, 0.5], [1930, 0.75]], area: [[50.9600, 6.9690], [50.9680, 6.9670], [50.9685, 6.9840], [50.9640, 6.9870], [50.9595, 6.9790]]}
+  - {name: Lindenthal and Sülz, levels: [[1843, 0], [1880, 0.3], [1900, 0.5], [1914, 0.7], [1930, 0.88]], area: *lindenthal}
+  - {name: Braunsfeld, levels: [[1870, 0], [1905, 0.3], [1930, 0.6]], area: [[50.9440, 6.9130], [50.9440, 6.8950], [50.9360, 6.8950], [50.9360, 6.9130]]}
+  - {name: Zollstock, levels: [[1880, 0], [1905, 0.3], [1930, 0.7]], area: [[50.9140, 6.9330], [50.9130, 6.9490], [50.9010, 6.9470], [50.9030, 6.9290]]}
+  - {name: Bayenthal and Marienburg, levels: [[1850, 0], [1885, 0.3], [1914, 0.65], [1935, 0.75]], area: *bayenthal}
+  - {name: Kalk, levels: [[1845, 0], [1862, 0.3], [1890, 0.7], [1914, 0.92]], area: *kalk}
+  - {name: Humboldt and Gremberg, levels: [[1870, 0], [1900, 0.35], [1930, 0.7]], area: [[50.9330, 6.9940], [50.9330, 7.0250], [50.9250, 7.0250], [50.9260, 6.9920]]}
+  - {name: The old town of Mülheim, levels: [[1100, 0], [1250, 0.15], [1322, 0.3], [1650, 0.35], [1750, 0.5], [1850, 0.75], [1914, 0.92]],
+     area: [[50.95980, 6.99560], [50.96400, 6.99880], [50.96900, 7.00060], [50.96850, 7.00450], [50.96050, 7.00450]]}
+  - {name: Mülheim, levels: [[1840, 0], [1872, 0.3], [1914, 0.78], [1930, 0.88]], area: *muelheim}
+
+# What sieges, fires and the war ended. Inside an area, each house that stands in `year` ends then with the chance of
+# `share`; it may be built again within `until` with the chance of `rebuilt`, or else waits for today's house on its
+# ground. Houses that the Second World War ended leave ruins until a year in `cleared`. The first area that holds a house
+# counts for each year. The areas and shares are estimates from the destruction that the articles describe: 262 raids left
+# about 95 percent of the Old Town destroyed.
+destroyed:
+  - {name: The Franks take the town, year: 355, share: 0.45, until: 370, rebuilt: 0.6, area: *roman}
+  - {name: The raids of the Norsemen, year: 881, share: 0.6, until: 895, rebuilt: 0.8, area: *roman}
+  - {name: The fire of 1150, year: 1150, share: 0.6, until: 1160, rebuilt: 1, area: [[50.94050, 6.95980], [50.94050, 6.96330], [50.93500, 6.96330], [50.93500, 6.95980]]}
+  - {name: Deutz destroyed in the Cologne War, year: 1583, share: 0.9, until: 1620, rebuilt: 0.8, area: *deutz}
+  - {name: The thousand bombers and the raids of 1942, year: 1942, share: 0.4, until: 1944, rebuilt: 0, cleared: [1946, 1958], area: *inside}
+  - {name: The raids of 1942 on the New Town, year: 1942, share: 0.25, until: 1944, rebuilt: 0, cleared: [1946, 1956], area: *newtown}
+  - {name: The raids of June and July 1943, year: 1943, share: 0.65, until: 1945, rebuilt: 0, cleared: [1946, 1958], area: *inside}
+  - {name: The raids of 1943 on the New Town, year: 1943, share: 0.25, until: 1945, rebuilt: 0, cleared: [1946, 1956], area: *newtown}
+  - {name: The raids of 1943 on the right bank, year: 1943, share: 0.45, until: 1945, rebuilt: 0, cleared: [1946, 1956], area: *deutz}
+  - {name: The raids of 1943 on Kalk, year: 1943, share: 0.25, until: 1945, rebuilt: 0, cleared: [1946, 1956], area: *kalk}
+  - {name: The raids of 1944 on Mülheim, year: 1944, share: 0.6, until: 1945, rebuilt: 0, cleared: [1946, 1956], area: *muelheim}
+  - {name: The last raids, year: 1945, share: 0.65, until: 1946, rebuilt: 0, cleared: [1946, 1958], area: *inside}
+  - {name: The last raids on the New Town, year: 1945, share: 0.35, until: 1946, rebuilt: 0, cleared: [1946, 1956], area: *newtown}
+  - {name: The last raids on Deutz, year: 1945, share: 0.5, until: 1946, rebuilt: 0, cleared: [1946, 1956], area: *deutz}
+  - {name: The last raids on Ehrenfeld, year: 1945, share: 0.35, until: 1946, rebuilt: 0, cleared: [1946, 1956], area: *ehrenfeld}
+  - {name: The last raids on Nippes, year: 1945, share: 0.3, until: 1946, rebuilt: 0, cleared: [1946, 1956], area: *nippes}
+  - {name: The last raids on Lindenthal and Sülz, year: 1945, share: 0.3, until: 1946, rebuilt: 0, cleared: [1946, 1956], area: *lindenthal}
+  - {name: The last raids on Bayenthal, year: 1945, share: 0.25, until: 1946, rebuilt: 0, cleared: [1946, 1956], area: *bayenthal}
+  - {name: The last raids on Kalk, year: 1945, share: 0.35, until: 1946, rebuilt: 0, cleared: [1946, 1956], area: *kalk}
+
+# Villages around the town, by their old churches, with the share of their lots built on in each year, until the city
+# swallowed them. Those that lie in a district above are part of it.
+villages:
+  - {name: Longerich, at: [50.9973, 6.9065], radius: 260, levels: &village [[850, 0], [950, 0.2], [1300, 0.35], [1800, 0.45], [1900, 0.5], [1950, 0.4], [1965, 0]]}
+  - {name: Niehl, at: [50.9930, 6.9615], radius: 240, levels: *village}
+  - {name: Merheim on the left bank, at: [50.9800, 6.9440], radius: 220, levels: *village}
+  - {name: Merkenich, at: [51.0265, 6.9594], radius: 220, levels: *village}
+  - {name: Rheinkassel, at: [51.0409, 6.9361], radius: 200, levels: *village}
+  - {name: Esch, at: [51.0182, 6.8874], radius: 220, levels: *village}
+  - {name: Bocklemünd, at: [50.9760, 6.8650], radius: 220, levels: *village}
+  - {name: Müngersdorf, at: [50.9365, 6.8800], radius: 230, levels: *village}
+  - {name: Junkersdorf, at: [50.9325, 6.8567], radius: 230, levels: *village}
+  - {name: Lövenich, at: [50.9452, 6.8296], radius: 260, levels: *village}
+  - {name: Weiden, at: [50.9346, 6.8303], radius: 200, levels: *village}
+  - {name: Kriel, at: [50.9196, 6.9040], radius: 160, levels: *village}
+  - {name: Efferen, at: [50.9040, 6.8800], radius: 230, levels: *village}
+  - {name: Hermülheim, at: [50.8814, 6.8842], radius: 240, levels: *village}
+  - {name: Hürth, at: [50.8706, 6.8679], radius: 230, levels: *village}
+  - {name: Rondorf, at: [50.8700, 6.9470], radius: 230, levels: *village}
+  - {name: Meschenich, at: [50.8602, 6.9269], radius: 220, levels: *village}
+  - {name: Rodenkirchen, at: [50.8945, 6.9935], radius: 240, levels: *village}
+  - {name: Weiß, at: [50.8772, 7.0170], radius: 220, levels: *village}
+  - {name: Sürth, at: [50.8644, 7.0110], radius: 220, levels: *village}
+  - {name: Godorf, at: [50.8495, 6.9720], radius: 200, levels: *village}
+  - {name: Poll, at: [50.9130, 6.9930], radius: 240, levels: *village}
+  - {name: Westhoven, at: [50.9010, 7.0230], radius: 200, levels: *village}
+  - {name: Ensen, at: [50.8974, 7.0345], radius: 220, levels: *village}
+  - {name: Porz, at: [50.8840, 7.0520], radius: 240, levels: *village}
+  - {name: Zündorf, at: [50.8700, 7.0420], radius: 230, levels: *village}
+  - {name: Urbach, at: [50.8860, 7.0850], radius: 220, levels: *village}
+  - {name: Heumar, at: [50.9200, 7.0800], radius: 220, levels: *village}
+  - {name: Merheim on the right bank, at: [50.9487, 7.0517], radius: 230, levels: *village}
+  - {name: Brück, at: [50.9452, 7.0799], radius: 230, levels: *village}
+  - {name: Buchheim, at: [50.9566, 7.0215], radius: 200, levels: *village}
+  - {name: Dünnwald, at: [50.9993, 7.0317], radius: 230, levels: *village}
+  - {name: Flittard, at: [50.9990, 6.9945], radius: 220, levels: *village}
+  - {name: Stammheim, at: [50.9890, 6.9955], radius: 220, levels: *village}
+  - {name: Dellbrück, at: [50.9745, 7.0700], radius: 220, levels: *village}
+  - {name: Wiesdorf, at: [51.0324, 6.9900], radius: 220, levels: *village}
+  - {name: Pulheim, at: [50.9990, 6.8060], radius: 230, levels: *village}
+  - {name: Bensberg, at: [50.9630, 7.1590], radius: 220, levels: *village}
+
+# The Rhine and its side arms before today's water. The arm behind the Roman island ran under today's Alter Markt and
+# Heumarkt, 60 to 70 metres wide, and silted up in the 2nd and 3rd centuries. The island of the Werthchen lay where the Rheinauhafen is.
+# An old arm, the Schnellert, ran where the harbour of Deutz was dug. The harbour of 1811 to 1829 by the Bastei was filled
+# in the 1880s. Until the stone quays of the 19th century the river lay wider. The courses and years are estimates.
+rivers:
+  channels:
+    harbour: [[50.9434, 6.9637, 60], [50.9420, 6.9620, 60], [50.9406, 6.9607, 65], [50.9386, 6.9604, 65], [50.9365, 6.9602, 65], [50.9350, 6.9603, 60], [50.9338, 6.9607, 60], [50.9328, 6.9619, 60], [50.9316, 6.9642, 60]]
+    silting: [[50.9434, 6.9637, 40], [50.9420, 6.9620, 35], [50.9406, 6.9608, 32], [50.9386, 6.9605, 30], [50.9365, 6.9603, 30], [50.9350, 6.9604, 30], [50.9338, 6.9608, 32], [50.9328, 6.9620, 36], [50.9316, 6.9642, 45]]
+    pools: [[50.9434, 6.9637, 24], [50.9420, 6.9621, 16], [50.9406, 6.9609, 10], [50.9395, 6.9606, 7]]
+    werthchen: [[50.9329, 6.9641, 45], [50.9318, 6.9638, 42], [50.9300, 6.9637, 40], [50.9280, 6.9644, 40], [50.9262, 6.9654, 40], [50.9246, 6.9669, 38], [50.9234, 6.9682, 40]]
+    schnellert: [[50.9300, 6.9711, 50], [50.9270, 6.9736, 45], [50.9240, 6.9767, 40], [50.9210, 6.9798, 35], [50.9190, 6.9815, 20]]
+    haven: [[50.9507, 6.9665, 12], [50.9507, 6.9650, 50], [50.9508, 6.9625, 50], [50.9508, 6.9598, 50]]
+  ponds: {}
+  banks:
+    - {until: 300, by: 45, area: &west_bank [[50.9490, 6.9600], [50.9490, 6.9700], [50.9300, 6.9680], [50.9240, 6.9700], [50.9240, 6.9620], [50.9330, 6.9590]]}
+    - {until: 1000, by: 32, area: *west_bank}
+    - {until: 1400, by: 18, area: *west_bank}
+    - {until: 1847, by: 9, area: *west_bank}
+    - {until: 1847, by: 22, area: [[51.0400, 6.9300], [51.0400, 7.0100], [50.9500, 7.0100], [50.9200, 6.9850], [50.8700, 7.0700], [50.8300, 7.0400], [50.8300, 6.9700], [50.8900, 6.9700], [50.9300, 6.9670],
+                                   [50.9500, 6.9660], [50.9700, 6.9900], [50.9900, 6.9700], [51.0100, 6.9400]]}
+  ages:
+    - {until: 150, channels: [harbour, werthchen, schnellert]}
+    - {until: 220, channels: [silting, werthchen, schnellert]}
+    - {until: 300, channels: [pools, werthchen, schnellert]}
+    - {until: 1000, channels: [werthchen, schnellert]}
+    - {until: 1400, channels: [werthchen, schnellert]}
+    - {until: 1828, channels: [werthchen, schnellert]}
+    - {until: 1847, channels: [werthchen, schnellert, haven]}
+    - {until: 1879, channels: [schnellert, haven]}
+    - {until: 1888, channels: [schnellert, haven]}
+    - {until: 1906, channels: [schnellert]}
+    - {until: 1924}
+    - {until: 1927}
+    - {until: 1959}
+    - {until: 1966}
+    - {until: 1998}
+    - {until: now}
+
+# Waters of today that were dug or dammed later, with the year from which they held water. The pits for gravel and brown
+# coal have no years in the map; most were left to fill from the 1930s to the 1970s, and 1960 stands for all of them.
+dug:
+  - {name: The harbour behind the Werthchen, from: 1848, osm: [w10072086]}
+  - {name: Harbour of Mülheim, from: 1880, area: [[50.9608, 6.9925], [50.9590, 6.9945], [50.9515, 6.9850], [50.9520, 6.9830], [50.9545, 6.9820], [50.9570, 6.9880]]}
+  - {name: The ponds of the zoo and the Volksgarten, from: 1889, osm: [r2321811, r7362563, w49929638, r101945]}
+  - {name: Harbour of Deutz, from: 1907, area: [[50.9305, 6.9709], [50.9280, 6.9738], [50.9205, 6.9820], [50.9196, 6.9800], [50.9270, 6.9728], [50.9300, 6.9702]]}
+  - {name: Harbour of Niehl, from: 1925, osm: [w402387183]}
+  - {name: Aachener Weiher and the canals of Lindenthal, from: 1925, osm: [w4979228, w5104844, w7705811, w11025898]}
+  - {name: The ponds of the outer green belt, from: 1928, osm: [r78183, w23897058, r1152541]}
+  - {name: Harbour of Godorf, from: 1928, osm: [w556811632, w556811635, w556811636]}
+  - {name: Fühlinger See, from: 1967, osm: [r1626029]}
+  - {name: Pond of the MediaPark, from: 1999, osm: [w23543193]}
+  - {name: Pits for gravel and brown coal, from: 1960, osm: [r10307125, r1061487, r1118708, r12611524, r14721338, r17149706, r17149731, r17162793, r17433862, r2270356, r2387828, r2540779, r2730682, r3107469, r3152392, r3152393, r3480775, r3820671, r4053997, r4053998, r4221894, r5316416, r5478415, r553784, r7060, r7434998, r86248, r89707, r9404144, w10070814, w1008968687, w10316882, w10316953, w10316976, w1049537781, w1054009786, w1104449723, w1118083793, w1118083794, w1160384071, w1252944873, w125956067, w1303851532, w1329466927, w1329466928, w1329466929, w134976711, w141253059, w141973140, w144878638, w145733703, w1461451980, w146242884, w146878536, w147061813, w147608562, w156839050, w160261612, w160737220, w165350129, w165350130, w170675549, w174136480, w175075592, w183416212, w184062876, w188513218, w19746571, w19746590, w19746604, w19746655, w19747136, w19747156, w19747283, w19747400, w19747423, w19747468, w19747522, w19748922, w19748939, w19748942, w19754124, w200420792, w202521053, w202524704, w22329253, w223758024, w225430981, w22761517, w22761958, w22761961, w22761986, w22763177, w23074994, w23130675, w232211733, w232211734, w23286794, w23286796, w23557919, w23594934, w23632613, w23632658, w23634751, w23634754, w23636101, w23636258, w23649585, w23680617, w23840688, w25191870, w25786732, w25787607, w26171665, w26171728, w26171863, w26171915, w26171972, w26172155, w26348212, w26397140, w26452841, w26452973, w26452997, w26584385, w26997924, w27923548, w279454301, w28498982, w28499060, w28868440, w28899237, w28973087, w29314670, w29314675, w29427717, w30015287, w30015296, w30015315, w30015339, w30015348, w30015360, w30015369, w301616312, w30420704, w30420709, w30421611, w30421613, w30421846, w30421847, w30421848, w31026211, w31142314, w31142573, w31744357, w321097340, w323292262, w323292263, w32507086, w32619299, w328663360, w33094862, w33363222, w33550440, w35277360, w35277361, w35443723, w35882225, w36520552, w37104310, w37104311, w371182963, w37827543, w38231735, w38231736, w38231737, w38231738, w390964676, w40558407, w41916797, w41917125, w41917127, w42140123, w429685691, w431251519, w442584583, w453012570, w459563717, w459563722, w459563724, w460190548, w47033297, w47033730, w4730997, w4793276, w52249282, w556811634, w558624347, w561009653, w56789355, w573701086, w603900018, w635948026, w64795636, w64795637, w6674620, w685600145, w690524709, w701745683, w709573341, w71336960, w764638550, w884186239, w90774915, w908167191, w908167192, w908167193, w908167194, w9098945, w9098983, w914473994, w91449735, w920651920, w9715940, w9716378, w983918125, w986146118, w986727855, w986727856, w99405060, w9955081]}
+
+# Squares and grounds without ordinary houses, in the years they were kept open.
+squares:
+  - {name: Roman forum, from: 20, to: 400, area: [[50.93680, 6.95540], [50.93685, 6.95760], [50.93550, 6.95770], [50.93545, 6.95540]]}
+  - {name: Alter Markt, from: 922, to: now, area: [[50.93930, 6.95975], [50.93925, 6.96040], [50.93795, 6.96020], [50.93800, 6.95965]]}
+  - {name: Heumarkt, from: 957, to: now, osm: r3538248}
+  - {name: Neumarkt, from: 1076, to: now, osm: r4080149}
+  - {name: Chlodwigplatz, from: 1886, to: now, osm: r1666242}
+  - {name: Ebertplatz, from: 1890, to: now, osm: r7718879}
+  - {name: Offenbachplatz, from: 1957, to: now, osm: r1771374}
+  - {name: Heinrich-Böll-Platz, from: 1986, to: now, osm: w15993541}
+  - {name: Quatermarkt, from: 1200, to: now, osm: w23913841}
+  - {name: Fischmarkt, from: 1200, to: now, osm: r7859023}
+  - {name: Kurt-Hackenberg-Platz, from: 1986, to: now, osm: w586972805}
+  - {name: The precinct of the cathedral, from: 870, to: 1248, area: [[50.94170, 6.95640], [50.94170, 6.95960], [50.94060, 6.95960], [50.94060, 6.95640]]}
+  - {name: Domplatte, from: 1970, to: now, area: [[50.94165, 6.95655], [50.94165, 6.95920], [50.94045, 6.95900], [50.94045, 6.95700]]}
+
+# Gardens that the city kept, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: The gardens of St Gereon, spread: 260, from: 1000, to: 1802, area: [[50.94420, 6.94480], [50.94420, 6.94640], [50.94270, 6.94720], [50.94270, 6.94480]]}
+  - {name: The gardens of St Pantaleon, spread: 260, from: 980, to: 1802, area: [[50.92940, 6.94650], [50.92900, 6.94950], [50.92720, 6.94900], [50.92760, 6.94620]]}
+  - {name: The gardens of the charterhouse, spread: 260, from: 1334, to: 1794, area: [[50.92640, 6.95050], [50.92560, 6.95330], [50.92440, 6.95300], [50.92520, 6.95080]]}
+  - {name: The gardens of St Severin, spread: 280, from: 950, to: 1802, area: [[50.92420, 6.96030], [50.92420, 6.96180], [50.92280, 6.96190], [50.92280, 6.96020]]}
+  - {name: Melaten cemetery, spread: 220, from: 1810, to: now, osm: w4890561}
+  - {name: The Flora, spread: 220, from: 1864, to: now, osm: w155328236}
+  - {name: Stadtgarten, spread: 200, from: 1829, to: now, osm: r1151574}
+  - {name: Volksgarten, spread: 200, from: 1889, to: now, osm: w150031301}
+  - {name: Rheinpark, spread: 320, from: 1914, to: now, osm: w4532738}
+
+# Vineyards, gardens and orchards inside the wall of 1180, until houses filled it, and in the villages' fields beyond.
+orchards:
+  - {count: 2600, from: 1180, to: 1850, area: [[50.94860, 6.95200], [50.94400, 6.94400], [50.94000, 6.94130], [50.94100, 6.94700], [50.94500, 6.95050], [50.94760, 6.95500]]}
+  - {count: 3000, from: 1180, to: 1860, area: [[50.93600, 6.94060], [50.93000, 6.94320], [50.92700, 6.94780], [50.92300, 6.95700], [50.92860, 6.95600], [50.93000, 6.94800], [50.93300, 6.94420]]}
+  - {count: 1100, from: 1180, to: 1870, area: [[50.92820, 6.96060], [50.92820, 6.96450], [50.92400, 6.96600], [50.92300, 6.96100]]}
+  - {count: 700, from: 1180, to: 1870, area: [[50.94880, 6.95750], [50.94880, 6.96400], [50.94760, 6.96400], [50.94760, 6.95750]]}
+  - {count: 1500, from: 500, to: 950, area: [[50.94000, 6.94680], [50.94030, 6.95200], [50.93200, 6.95200], [50.93100, 6.94850], [50.93500, 6.94620]]}
+  - {count: 1800, from: 1700, to: 1890, area: [[50.96000, 6.94000], [50.96000, 6.96200], [50.95200, 6.96500], [50.95100, 6.94500]]}
+
+# Forests. What the first farmers found is known from pollen only in outline; the woods between the villages are estimates.
+forests:
+  - {name: The forest of the first farmers, from: 5300 BCE, to: 900 BCE, area: [[50.9560, 6.8500], [50.9560, 6.9560], [50.9340, 6.9570], [50.9180, 6.9630], [50.9000, 6.9750], [50.8950, 6.8500], [50.9200, 6.8500], [50.9200, 6.8815], [50.9196, 6.8890], [50.9245, 6.8890], [50.9245, 6.8815], [50.9202, 6.8813], [50.9202, 6.8500]]}
+  - {name: The forest on the right bank, from: 5300 BCE, to: 300 BCE, area: [[50.9700, 7.0050], [50.9700, 7.0500], [50.9100, 7.0500], [50.9100, 6.9950], [50.9350, 6.9800], [50.9560, 6.9950]]}
+  - {name: Königsforst, from: 5300 BCE, to: now, area: [[50.9500, 7.1000], [50.9500, 7.1380], [50.9100, 7.1380], [50.9080, 7.1050]]}
+  - {name: The woods of the Ville, from: 5300 BCE, to: 1900, area: [[50.8800, 6.7750], [50.8800, 6.8400], [50.8250, 6.8700], [50.8250, 6.7750]]}
+  - {name: Gremberg wood, from: 5300 BCE, to: now, area: [[50.9190, 6.9960], [50.9190, 7.0080], [50.9130, 7.0090], [50.9120, 6.9990]]}
+
+# The walls. `osm` takes the lines of the walls that stand from the map.
+walls:
+  - {name: Rampart of the town of the Ubii, from: 9, to: 80, width: 6, height: 3, surface: bank, ditch: 6, points: [[50.94093, 6.94655], [50.94108, 6.94873], [50.94141, 6.95324], [50.94155, 6.95770], [50.94160, 6.95960], [50.94026, 6.95967], [50.93763, 6.95903], [50.93499, 6.95911], [50.93373, 6.95922], [50.93366, 6.95860], [50.93350, 6.95752], [50.93278, 6.95626], [50.93117, 6.95316], [50.93103, 6.95143], [50.93068, 6.94800], [50.93149, 6.94693], [50.93217, 6.94638], [50.93289, 6.94591], [50.93409, 6.94569], [50.93763, 6.94558], [50.93876, 6.94553], [50.94000, 6.94644], [50.94093, 6.94655]]}
+  - {name: Roman wall, from: 80, to: 960, width: 2.5, height: 8, surface: tuff, towers: 140, tower: [9, 9, 3], around: [50.9365, 6.9525], points: [[50.94093, 6.94655], [50.94108, 6.94873], [50.94141, 6.95324], [50.94155, 6.95770], [50.94160, 6.95960], [50.94026, 6.95967], [50.93763, 6.95903], [50.93499, 6.95911], [50.93373, 6.95922], [50.93366, 6.95860], [50.93350, 6.95752], [50.93278, 6.95626], [50.93117, 6.95316], [50.93103, 6.95143], [50.93068, 6.94800], [50.93149, 6.94693], [50.93217, 6.94638], [50.93289, 6.94591], [50.93409, 6.94569], [50.93763, 6.94558], [50.93876, 6.94553], [50.94000, 6.94644], [50.94093, 6.94655]]}
+  - {name: Roman wall, from: 960, to: 1180, width: 2.5, height: 6, surface: tuff,
+     points: [[50.94160, 6.95960], [50.94155, 6.95770], [50.94141, 6.95324], [50.94108, 6.94873], [50.94093, 6.94655], [50.94000, 6.94644], [50.93876, 6.94553], [50.93763, 6.94558], [50.93409, 6.94569], [50.93289, 6.94591], [50.93217, 6.94638], [50.93149, 6.94693], [50.93068, 6.94800], [50.93103, 6.95143], [50.93117, 6.95316], [50.93278, 6.95626], [50.93350, 6.95752], [50.93373, 6.95922]]}
+  - {name: Roman wall, from: 1180, to: now, width: 2.5, height: 3.5, surface: tuff, osm: [w111265516, w821622061, w986977671, w870881985, w386702531]}
+  - {name: Wall of the Rhine suburb, from: 948, to: 1200, width: 5, height: 4, surface: bank, ditch: 8, parts: [[[50.94160, 6.95970], [50.94190, 6.96230]], [[50.93373, 6.95922], [50.93330, 6.96090], [50.93300, 6.96330]]]}
+  - {name: Rampart of 1106, from: 1106, to: 1200, width: 7, height: 4.5, surface: bank, ditch: 8,
+     parts: [[[50.94780, 6.96400], [50.94747, 6.96140], [50.94745, 6.95664], [50.94637, 6.95301], [50.94480, 6.95080], [50.94108, 6.94873]],
+             [[50.94000, 6.94350], [50.93832, 6.94215], [50.93650, 6.94230], [50.93560, 6.94350], [50.93500, 6.94560]],
+             [[50.93110, 6.95080], [50.93054, 6.95159], [50.92895, 6.95576], [50.92870, 6.96048], [50.92870, 6.96400]]]}
+  - {name: Rampart of 1180, from: 1180, to: 1191, width: 9, height: 4, surface: bank, ditch: 12, points: &land_wall [[50.92373, 6.96690], [50.92274, 6.96313], [50.92196, 6.95930], [50.92245, 6.95700], [50.92423, 6.95309], [50.92512, 6.95108], [50.92550, 6.95020], [50.92660, 6.94760], [50.92762, 6.94545], [50.92905, 6.94345], [50.92985, 6.94270], [50.93060, 6.94205], [50.93320, 6.94080], [50.93460, 6.94035], [50.93641, 6.94016], [50.93840, 6.94055], [50.94064, 6.94100], [50.94180, 6.94130], [50.94435, 6.94375], [50.94500, 6.94425], [50.94567, 6.94625], [50.94608, 6.94749], [50.94868, 6.95370], [50.94931, 6.95686], [50.94945, 6.95900], [50.94942, 6.96210], [50.94934, 6.96530]]}
+  - {name: Medieval wall, from: 1191, to: 1882, width: 3, height: 7.5, surface: tuff, towers: 115, tower: [8, 8, 4], merlons: 3, ditch: 14, around: [50.9365, 6.9560], points: *land_wall}
+  - {name: Medieval wall along the Rhine, from: 1220, to: 1850, width: 2, height: 5.5, surface: tuff, towers: 230, tower: [6, 6, 4], merlons: 3, around: [50.9365, 6.9540], points: [[50.94934, 6.96530], [50.94850, 6.96541], [50.94730, 6.96456], [50.94610, 6.96387], [50.94490, 6.96331], [50.94370, 6.96290], [50.94250, 6.96267], [50.94130, 6.96259], [50.94010, 6.96258], [50.93890, 6.96270], [50.93770, 6.96291], [50.93530, 6.96313], [50.93410, 6.96322], [50.93290, 6.96323], [50.93170, 6.96292], [50.93050, 6.96298], [50.92930, 6.96316], [50.92810, 6.96353], [50.92690, 6.96416], [50.92373, 6.96690]]}
+  - {name: Medieval wall, from: 1882, to: now, width: 2.5, height: 6, surface: tuff, osm: [w249181404, w249499612, w249499614, w422164073, w983264015]}
+  - {name: Earthworks before the wall, from: 1630, to: 1882, width: 9, height: 3.5, surface: bank, ditch: 10, points: [[50.92304, 6.96555], [50.92222, 6.96467], [50.92242, 6.96312], [50.92209, 6.96120], [50.92177, 6.95961], [50.92132, 6.95809], [50.92210, 6.95713], [50.92271, 6.95561], [50.92332, 6.95425], [50.92336, 6.95268], [50.92428, 6.95212], [50.92488, 6.95077], [50.92547, 6.94940], [50.92548, 6.94782], [50.92640, 6.94722], [50.92708, 6.94580], [50.92778, 6.94457], [50.92804, 6.94305], [50.92905, 6.94290], [50.93007, 6.94197], [50.93104, 6.94133], [50.93167, 6.94012], [50.93262, 6.94057], [50.93371, 6.94015], [50.93474, 6.93985], [50.93553, 6.93889], [50.93639, 6.93968], [50.93749, 6.93988], [50.93853, 6.94009], [50.93942, 6.93939], [50.94017, 6.94042], [50.94133, 6.94072], [50.94231, 6.94122], [50.94330, 6.94116], [50.94372, 6.94258], [50.94474, 6.94361], [50.94549, 6.94467], [50.94636, 6.94542], [50.94626, 6.94699], [50.94681, 6.94835], [50.94739, 6.94974], [50.94830, 6.95035], [50.94830, 6.95192], [50.94892, 6.95344], [50.94926, 6.95502], [50.95004, 6.95602], [50.94966, 6.95755], [50.94975, 6.95936], [50.94974, 6.96103], [50.95027, 6.96237], [50.94969, 6.96365]]}
+  - {name: Rampart of the New Town, from: 1891, to: 1919, width: 14, height: 5, surface: bank, ditch: 16,
+     points: [[50.9560, 6.9730], [50.9578, 6.9650], [50.9572, 6.9510], [50.9530, 6.9425], [50.9485, 6.9375], [50.9432, 6.9305], [50.9355, 6.9290], [50.9305, 6.9305], [50.9262, 6.9345], [50.9225, 6.9405], [50.9180, 6.9455], [50.9155, 6.9560], [50.9160, 6.9712]]}
+  - {name: Ramparts of Deutz, from: 1816, to: 1888, width: 12, height: 4.5, surface: bank, ditch: 14, points: [[50.9430, 6.9700], [50.9435, 6.9760], [50.9400, 6.9815], [50.9350, 6.9822], [50.9315, 6.9780], [50.9310, 6.9718]]}
+
+# The last stretch of the aqueduct from the Eifel, which came into the town on arches along Luxemburger Straße.
+aqueducts:
+  - {name: Eifel Aqueduct, from: 80, to: 260, width: 2.4, height: 8, span: 6, surface: tuff,
+     points: [[50.88241, 6.88041], [50.89770, 6.89875], [50.90907, 6.91569], [50.91774, 6.92437], [50.92939, 6.93916], [50.93421, 6.94185], [50.93567, 6.94430], [50.93595, 6.94614]]}
+
+# Bridges that are gone, by their middle, compass direction and length. Today's come from the map (budapest/bridges.py),
+# with their years in `bridge_years`: by name, or by the number of the way where the map gives no name. An empty list is a
+# bridge that is a landmark of its own (landmarks.yaml).
+bridges:
+  - {name: Constantine's bridge, from: 312, to: 410, at: [50.93735, 6.96560], bearing: 97, length: 430, width: 11, surface: wood, span: 21}
+  - {name: Pontoon bridge to Deutz, from: 1822, to: 1915, at: [50.93690, 6.96590], bearing: 90, length: 400, width: 8, surface: wood, clear: 1.2}
+  - {name: Pontoon bridge to Mülheim, from: 1888, to: 1927, at: [50.96290, 6.99430], bearing: 125, length: 400, width: 8, surface: wood, clear: 1.2}
+bridge_years:
+  w49601865: 1948
+  w256617815: 1980
+  w48003744: 1966
+  w338209143: 1966
+  w274976186: 1966
+  w909673375: 1965
+  w909673377: 1965
+  Severinsbrücke: []
+  w114327984: []
+  w133859191: []
+  w147637349: []
+  w150046957: []
+  w150046970: []
+  w150046971: []
+  w150046973: []
+  w150046974: []
+  w150046975: []
+  w150046983: []
+  w150046984: []
+  w150046986: []
+  w150046987: []
+  w150046993: []
+  w150046996: []
+  w150047001: []
+  w150047004: []
+  w150047006: []
+  w157424490: []
+  w24050876: []
+  w24050884: []
+  w291360564: []
+  w291360565: []
+  w292323944: []
+  w295393332: []
+  w295393333: []
+  w295393334: []
+  w369362112: []
+  w369362113: []
+  w38484599: []
+  w456227018: []
+  w456227019: []
+  w456227029: []
+  w456227031: []
+  w456227033: []
+  w476991221: []
+  w476991222: []
+  w499374396: []
+  w684214882: []
+  w8659392: []
+
+# Streets drawn by hand: the Roman grid, of which some lines are known from digs and the rest are estimated at the same
+# distances, and the roads out of the town. The streets of the eastern half stayed in use until the lanes of the medieval
+# town took their place, which are today's streets.
+streets:
+  - {name: Main street from north to south, from: 19 BCE, to: 1000, width: 10, surface: stone, points: [[50.93288, 6.95627], [50.94145, 6.95674]]}
+  - {name: Main street from west to east, from: 19 BCE, to: 1000, width: 10, surface: stone, points: [[50.93629, 6.94574], [50.93683, 6.95894]]}
+  - {name: A street from north to south, from: 50, to: 500, width: 6, surface: stone, points: [[50.93403, 6.94582], [50.93938, 6.94611]]}
+  - {name: A street from north to south, from: 50, to: 500, width: 6, surface: stone, points: [[50.93137, 6.94723], [50.94094, 6.94776]]}
+  - {name: A street from north to south, from: 50, to: 500, width: 6, surface: stone, points: [[50.93082, 6.94869], [50.94105, 6.94926]]}
+  - {name: A street from north to south, from: 50, to: 500, width: 6, surface: stone, points: [[50.93098, 6.95019], [50.94116, 6.95076]]}
+  - {name: A street from north to south, from: 20, to: 1000, width: 6, surface: stone, points: [[50.93112, 6.95169], [50.94127, 6.95226]]}
+  - {name: A street from north to south, from: 20, to: 1000, width: 6, surface: stone, points: [[50.93128, 6.95319], [50.94135, 6.95376]]}
+  - {name: A street from north to south, from: 20, to: 1000, width: 6, surface: stone, points: [[50.93208, 6.95473], [50.9414, 6.95525]]}
+  - {name: A street from north to south, from: 20, to: 1000, width: 6, surface: stone, points: [[50.93362, 6.9578], [50.94149, 6.95824]]}
+  - {name: A street from west to east, from: 50, to: 500, width: 6, surface: stone, points: [[50.93184, 6.94677], [50.93218, 6.95492]]}
+  - {name: A street from west to east, from: 50, to: 500, width: 6, surface: stone, points: [[50.93272, 6.94615], [50.93315, 6.95674]]}
+  - {name: A street from west to east, from: 20, to: 1000, width: 6, surface: stone, points: [[50.9336, 6.94589], [50.93414, 6.95907]]}
+  - {name: A street from west to east, from: 20, to: 1000, width: 6, surface: stone, points: [[50.93449, 6.94579], [50.93504, 6.95899]]}
+  - {name: A street from west to east, from: 20, to: 1000, width: 6, surface: stone, points: [[50.93539, 6.94576], [50.93593, 6.95897]]}
+  - {name: A street from west to east, from: 20, to: 1000, width: 6, surface: stone, points: [[50.93718, 6.94571], [50.93772, 6.95894]]}
+  - {name: A street from west to east, from: 20, to: 1000, width: 6, surface: stone, points: [[50.93812, 6.94567], [50.93868, 6.95917]]}
+  - {name: A street from west to east, from: 20, to: 1000, width: 6, surface: stone, points: [[50.93907, 6.94588], [50.93963, 6.9594]]}
+  - {name: A street from west to east, from: 50, to: 500, width: 6, surface: stone, points: [[50.94004, 6.94656], [50.94057, 6.95954]]}
+  - {name: Road to Bonn, from: 5, to: 1880, width: 8, surface: earth, points: [[50.93200, 6.95640], [50.93076, 6.95679], [50.92208, 6.95926], [50.90593, 6.96394], [50.89318, 6.96732], [50.8700, 6.9720], [50.8400, 6.9760]]}
+  - {name: Road to Neuss, from: 5, to: 1880, width: 8, surface: earth, points: [[50.94172, 6.95650], [50.94395, 6.95585], [50.94579, 6.95640], [50.94912, 6.95685], [50.96300, 6.95200], [50.9800, 6.9440], [51.0100, 6.9180], [51.0450, 6.8800]]}
+  - {name: Road to Aachen, from: 5, to: 1880, width: 8, surface: earth, points: [[50.93640, 6.94540], [50.93641, 6.94016], [50.93690, 6.92800], [50.93720, 6.90000], [50.93750, 6.86000], [50.94130, 6.82540], [50.9400, 6.7900]]}
+  - {name: Road to Trier, from: 5, to: 1880, width: 8, surface: earth, points: [[50.93060, 6.94690], [50.92985, 6.94270], [50.92300, 6.93300], [50.91000, 6.91500], [50.89500, 6.89400], [50.8810, 6.8740], [50.8600, 6.8480]]}
+  - {name: Road to Venlo, from: 100, to: 1880, width: 7, surface: earth, points: [[50.93990, 6.94560], [50.94064, 6.94100], [50.94519, 6.92793], [50.94917, 6.91834], [50.95422, 6.91050], [50.95646, 6.90384], [50.9720, 6.8720], [50.9900, 6.8300]]}
+  - {name: Road to Deutz and the east, from: 315, to: 1880, width: 7, surface: earth, points: [[50.93800, 6.97090], [50.93750, 6.98000], [50.94000, 7.00500], [50.94300, 7.0400], [50.9450, 7.0800], [50.9600, 7.1300]]}
+  - {name: Road to Mülheim, from: 1100, to: 1880, width: 7, surface: earth, points: [[50.93900, 6.97300], [50.94700, 6.98000], [50.95500, 6.99100], [50.96300, 7.00200], [50.9760, 7.0080], [50.9990, 7.0290]]}
+
+# Streets of today that were cut through old houses, with the year they opened and their width. The years of all but the
+# Nord-Süd-Fahrt are estimates.
+opened:
+  - {street: Nord-Süd-Fahrt, year: 1962, width: 40}
+  - {street: Tunisstraße, year: 1962, width: 36}
+  - {street: Neven-DuMont-Straße, year: 1962, width: 14}
+  - {street: Cäcilienstraße, year: 1950, width: 28}
+  - {street: Pipinstraße, year: 1950, width: 28}
+  - {street: Komödienstraße, year: 1950, width: 18}
+
+# Names on the map of the city. `kind` is hill, quarter or water.
+quarters:
+  - {name: Rhine, at: [50.9445, 6.9662], kind: water, from: 1000, to: now}
+  - {name: Rhenus, at: [50.9445, 6.9662], kind: water, from: 1, to: 500}
+  - {name: Harbour, at: [50.9365, 6.9602], kind: water, from: 1, to: 200}
+  - {name: Divitia, at: [50.9380, 6.9720], kind: quarter, from: 315, to: 1000}
+  - {name: Deutz, at: [50.9365, 6.9750], kind: quarter, from: 1003, to: now}
+  - {name: Niederich, at: [50.9455, 6.9590], kind: quarter, from: 1106, to: 1500}
+  - {name: Airsbach, at: [50.9305, 6.9600], kind: quarter, from: 1106, to: 1500}
+  - {name: Werthchen, at: [50.9285, 6.9658], kind: quarter, from: 1400, to: 1890}
+  - {name: Old Town, at: [50.9365, 6.9530], kind: quarter, from: 1882, to: now}
+  - {name: New Town, at: [50.9470, 6.9420], kind: quarter, from: 1886, to: now}
+  - {name: Ehrenfeld, at: [50.9500, 6.9170], kind: quarter, from: 1845, to: now}
+  - {name: Nippes, at: [50.9640, 6.9520], kind: quarter, from: 1860, to: now}
+  - {name: Riehl, at: [50.9640, 6.9760], kind: quarter, from: 1880, to: now}
+  - {name: Lindenthal, at: [50.9300, 6.9150], kind: quarter, from: 1850, to: now}
+  - {name: Sülz, at: [50.9180, 6.9230], kind: quarter, from: 1850, to: now}
+  - {name: Bayenthal, at: [50.9100, 6.9680], kind: quarter, from: 1870, to: now}
+  - {name: Kalk, at: [50.9390, 7.0050], kind: quarter, from: 1860, to: now}
+  - {name: Mülheim, at: [50.9640, 7.0060], kind: quarter, from: 1100, to: now}
+  - {name: Rodenkirchen, at: [50.8925, 6.9900], kind: quarter, from: 950, to: now}
+  - {name: Porz, at: [50.8850, 7.0560], kind: quarter, from: 1100, to: now}
+  - {name: Chorweiler, at: [51.0210, 6.8970], kind: quarter, from: 1972, to: now}
+  - {name: Leverkusen, at: [51.0330, 6.9920], kind: quarter, from: 1930, to: now}
+  - {name: Königsforst, at: [50.9300, 7.1180], kind: quarter, from: 1000, to: now}

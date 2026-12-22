@@ -226,7 +226,7 @@ export type Shape =
   /** A church of New Spain. `towers` is the top of its bell towers on the front, one of them where it is `single`, and `tower` their side. */
   | {
       kind: 'baroque'; width: number; depth: number; height: number; towers?: number; single?: boolean; tower?: number; dome?: { diameter: number; top: number };
-      transept?: number; colour?: 'tezontle' | 'stone' | 'plaster' | 'ochre' | 'andesite'; atrium?: number;
+      transept?: number; colour?: 'tezontle' | 'stone' | 'plaster' | 'ochre' | 'andesite' | 'cantera'; atrium?: number;
     }
   /** Cusco (cusco.ts). A walled compound of the Inca with `rooms` along each side, or a great `hall` on a square. `curve` closes its back with a round wall, and `fine` is fitted stone rather than field stone. */
   | { kind: 'kancha'; width: number; depth: number; height: number; rooms?: number; hall?: boolean; curve?: boolean; fine?: boolean }
@@ -1030,6 +1030,16 @@ export type Shape =
   | { kind: 'horns'; width: number; height: number }
   /** The Morosini fountain of Candia: a basin of eight lobes, four lions and a bowl on their backs, once with a statue. */
   | { kind: 'lobed'; diameter: number; height: number; statue?: boolean }
+  /**
+   * Hebron (hebron.ts). A walled place of Herod's time, its yard `floor` above the ground before its walls, with what later ages put
+   * into it: a `parapet`, a `hall` at its back (depth, height of the aisles and of the ridge, 0 for a flat roof), `rooms` for the
+   * cenotaphs, a `minaret` at two or four corners, a `cover` over the yard, a `basilica` (width, depth, height), or a `tree` that high.
+   */
+  | {
+      kind: 'haram'; width: number; depth: number; height: number; thick: number; floor: number; parapet?: number;
+      hall?: [depth: number, aisle: number, ridge: number]; rooms?: boolean; minaret?: { height: number; count: 2 | 4 }; cover?: boolean;
+      basilica?: [width: number, depth: number, height: number]; tree?: number;
+    }
   /** A tree in a walled place, as Minoan rings show it. */
   /** Miami (miami.ts). An Art Deco hotel with rounded corners, a shade over each row of windows and a fin or tower in the middle of its front up to `top`. */
   | {
@@ -1112,6 +1122,108 @@ export type Shape =
   /** A fountain house with a pool behind so many pointed `arches`, of brick or of `stone`. */
   | { kind: 'fonte'; width: number; depth: number; height: number; arches: number; merlons?: boolean; stone?: boolean }
   /**
+   * Antioch (antioch.ts): Constantine's church of eight sides, a church like a cross with naves `nave` wide, the wall across a gorge, the bust in the
+   * rock, the front of a cave church, a fountain wall, and a house that fell in an earthquake, of concrete floors or of `stone`.
+   */
+  | { kind: 'antiochene'; form: 'octagon' | 'cross' | 'dam' | 'bust' | 'cave' | 'nymphaeum' | 'fallen'; width: number; depth: number; height: number; nave?: number; stone?: boolean }
+  /**
+   * Memphis (memphis.ts). A pyramid in `steps`, of which only `done` were finished. A pyramid that turns less steep at `bend` of its height, where it is `neck` of
+   * its side across. What is left of a pyramid that fell apart, perhaps with a steep `core` (side and height). A temple of the sun with an obelisk on a `base`
+   * that many metres across. A tomb of mud brick with niches like a palace. A colossus on its back. A palace on a platform `base` high. Two rows of dummy chapels.
+   */
+  | { kind: 'steppyramid'; width: number; depth: number; height: number; steps: number; done?: number }
+  | { kind: 'bentpyramid'; side: number; height: number; bend: number; neck: number }
+  | { kind: 'heap'; side: number; height: number; stone?: 'limestone' | 'mudbrick' | 'dark'; core?: [side: number, height: number] }
+  | { kind: 'suntemple'; width: number; depth: number; height: number; base: number }
+  | { kind: 'niched'; width: number; depth: number; height: number; niches?: number }
+  | { kind: 'lying'; length: number; stone?: 'limestone' | 'granite' }
+  | { kind: 'qasr'; width: number; depth: number; base: number; height: number }
+  | { kind: 'sedcourt'; width: number; depth: number; height: number; count: number }
+  /**
+   * Shapes of Shiraz (shiraz.ts): a shrine under a dome like a pear, whose `diameter` is that of its belly, behind a porch of columns. The
+   * open pavilion over the tomb of Hafez, with columns `column` metres high. The house for the Quran with four round towers `tower` across.
+   * A mansion whose porch is `open` wide and `ahead` deep on its columns, under a tiled crest. A gate with a room over its arch. The tomb
+   * of Saadi, a cube under a dome `span` across beside a gallery `porch` high.
+   */
+  | {
+      kind: 'gonbad'; width: number; depth: number; height: number; porch?: [depth: number, columns: number];
+      dome: { diameter: number; top: number; at?: [number, number]; glaze?: 'floral' | 'turquoise' | 'brick' };
+      /** Their height is counted from the roof. */
+      minarets?: { at: [number, number]; height: number }[];
+    }
+  | { kind: 'hafezieh'; diameter: number; column: number; height: number; columns?: number }
+  | { kind: 'khoda'; width: number; depth: number; height: number; tower: number }
+  | { kind: 'emarat'; width: number; depth: number; height: number; porch: [open: number, ahead: number, columns: number]; crest?: number; colour?: 'brick' | 'plaster' }
+  | { kind: 'taq'; width: number; depth: number; height: number; arch: [width: number, height: number]; room?: number }
+  | { kind: 'saadieh'; width: number; depth: number; height: number; span: number; porch: number }
+  /**
+   * Monte Albán (zapotec.ts). A platform of `tiers`, each a slope under the Zapotecs' hanging panel, with a broad `stair` on its front, 0 for none, and a
+   * `temple` (width, depth, height) with two columns on top. `lift` is the height of the platform it stands on, and `slabs` how many carved
+   * stones stand along its front to the right of the stair.
+   */
+  | { kind: 'zapotec'; width: number; depth: number; height: number; tiers?: number; stair?: number; temple?: [width: number, depth: number, height: number]; lift?: number; slabs?: number; colour?: 'white' | 'red' }
+  /** The same with a plan like the head of an arrow, whose stair is its base, with carved `slabs` in the walls behind. */
+  | { kind: 'arrowhead'; width: number; depth: number; height: number; temple?: [width: number, depth: number, height: number]; slabs?: number; lift?: number }
+  /** A great platform with a `stair` on its front, a hall of two rows of `columns` at the head of it, and behind that a sunken `patio` so many metres `deep`. */
+  | { kind: 'sunkcourt'; width: number; depth: number; height: number; patio: [width: number, depth: number]; deep: number; stair: number; columns?: number }
+  /** A basilica without a roof, its three naves between so many round `arches`, with two round towers on its front. */
+  | { kind: 'arcaded'; width: number; depth: number; height: number; arches?: number }
+  /** An open-air theatre whose seats fan down a hillside over `angle` degrees to a `stage`, with the top of its `sail` of cloth above the stage, if it has one. */
+  | { kind: 'velaria'; diameter: number; height: number; angle?: number; stage: [width: number, depth: number, height: number]; sail?: number }
+  /** A Montezuma cypress with a crown `diameter` wide and a `trunk` so many metres across. */
+  | { kind: 'ahuehuete'; diameter: number; height: number; trunk: number }
+  /**
+   * Sukhothai (sukhothai.ts). A tower under a closed lotus bud on terraces `side` wide, in stucco or bare brick. With `ring` eight smaller towers
+   * stand around it on one platform, four of them of Khmer form.
+   */
+  | { kind: 'phum'; side: number; height: number; surface?: 'white' | 'worn' | 'brick' | 'laterite'; ring?: boolean }
+  /**
+   * A bell-shaped stupa on square terraces, which take up `base` of its height, with so many `elephants` on each side of the lowest one, `niches` for a
+   * Buddha on each side, and a square of columns `gallery` metres wide around it.
+   */
+  | {
+      kind: 'lankan'; side: number; height: number; base?: number; tiers?: number; elephants?: number; niches?: boolean; gallery?: number;
+      surface?: 'white' | 'worn' | 'brick' | 'laterite';
+    }
+  /**
+   * A hall with `rows` rows of columns on a platform `base` high, open over low walls or `closed`, under roofs in tiers, with a Buddha at the back, seated and
+   * `buddha` metres wide or standing and so many high. `statue` is what covers the image once the roof is gone. A ruin keeps its columns and the image.
+   */
+  | {
+      kind: 'wihan'; width: number; depth: number; height: number; base?: number; rows?: number; buddha?: number; posture?: 'seated' | 'standing'; closed?: boolean;
+      columns?: 'laterite' | 'brick'; statue?: 'white' | 'worn' | 'brick' | 'laterite';
+    }
+  /**
+   * A square shrine with thick walls `wall` high and a tall slit of a door, around a Buddha `buddha` metres wide who sits or so many high who stands, with a `porch`
+   * where given. With `four` images on the outer sides of a block instead. A ruin has lost its roof.
+   */
+  | {
+      kind: 'mondop'; width: number; depth: number; height: number; wall: number; buddha?: number; posture?: 'seated' | 'standing'; four?: boolean; porch?: number;
+      statue?: 'white' | 'worn' | 'brick'; roof?: 'steps' | 'gable';
+    }
+  /** `count` Khmer towers side by side, `gap` metres apart, with a `hall` (width, depth) before them where given. Of a ruin those numbered in `left` stand. */
+  | { kind: 'prangs'; side: number; height: number; count: number; gap: number; surface?: 'white' | 'worn' | 'brick' | 'laterite'; hall?: [width: number, depth: number]; left?: number[]; stump?: number }
+  /** `count` potters' kilns side by side, `spacing` metres apart and `length` long. */
+  | { kind: 'kilns'; count: number; spacing: number; length?: number }
+  /** A gate through ramparts of earth, with a watch house of teak over the road. */
+  | { kind: 'pratu'; width: number; depth: number; height: number; passage?: number }
+  /** A Buddha in the open on a plinth, who sits, stands or walks. */
+  | { kind: 'phra'; height: number; posture?: 'seated' | 'standing' | 'walking'; surface?: 'white' | 'worn' | 'brick' | 'laterite' | 'gold'; plinth?: number }
+  /**
+   * Cologne (cologne.ts). The cathedral as far as it was `built`; a Romanesque church of the Rhineland with towers of [side, eaves, top,
+   * number of sides]; a gate or a tower of the wall of 1180; the tower of the town hall; a bridge that hangs from one tower shaped
+   * like an A, `at` metres along it; and a house shaped like a crane, whose upper `arm` metres reach out over the quay.
+   */
+  | { kind: 'dom'; width: number; depth: number; height: number; tower: number; built?: 'choir' | 'crane' | 'nave' | 'whole' }
+  | {
+      kind: 'romanik'; width: number; depth: number; height: number; choir?: 'apse' | 'trefoil' | 'flat'; transept?: number; crossing?: Turm; corners?: boolean;
+      pair?: Turm; at?: 'choir' | 'west'; west?: Turm; decagon?: [across: number, eaves: number, top: number]; stone?: 'tuff' | 'basalt';
+    }
+  | { kind: 'torburg'; width: number; depth: number; height: number; tower?: number; form?: 'twin' | 'keep' | 'watch'; roofs?: boolean }
+  | { kind: 'ratsturm'; side: number; height: number; top: number }
+  | { kind: 'schraegseil'; length: number; width: number; deck: number; high: number; at: number; piers?: number[] }
+  | { kind: 'kranhaus'; width: number; depth: number; height: number; arm: number }
+  /**
    * Delphi (delphi.ts). A treasury: one room behind a porch with two columns or maidens between the ends of its walls, `height` metres to its eaves,
    * or with `prostyle` columns that stand free. `stands` is the share of its walls that a ruin keeps.
    */
@@ -1147,6 +1259,9 @@ export type Shape =
       /** Bell towers, or with `flat` plain square blocks in the outline's own wall under a flat roof, as in a skyscraper. */
       towers?: { at: [number, number]; side: number; height: number; flat?: boolean }[];
     };
+
+/** A tower of a Romanesque church of Cologne: 4 sides if the last is not given. */
+export type Turm = [side: number, eaves: number, top: number, sides?: number];
 
 /** The names of roof colours (ROOF_COLOURS in roofs.ts). */
 export type RoofColour = 'tiles' | 'slate' | 'lead' | 'copper' | 'iron' | 'green' | 'red';

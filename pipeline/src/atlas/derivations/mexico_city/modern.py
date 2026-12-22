@@ -38,9 +38,9 @@ KEPT = 0.3
 TOWER = 42
 
 
-def outlines(data_dir: Path, features: list[Feature], taken: set[str]) -> list[today.Outline]:
-    """Every building of today but the landmarks', on the city's plane."""
-    path = raw_path(data_dir, city.lock(SOURCE_ID).get(overture.FILE).sha256)
+def outlines(data_dir: Path, features: list[Feature], taken: set[str], source_id: str = SOURCE_ID, detail: tuple = DETAIL) -> list[today.Outline]:
+    """Every building of today but the landmarks', on the city's plane, from the Overture extract of `source_id`."""
+    path = raw_path(data_dir, city.lock(source_id).get(overture.FILE).sha256)
     tags = {f.id: f.tags for f in features if "building" in f.tags}
     houses = [h for h in overture.read(path) if not h.underground]
     ids = [(h.record or "").split("@")[0] if h.dataset == "OpenStreetMap" else "" for h in houses]
@@ -58,16 +58,16 @@ def outlines(data_dir: Path, features: list[Feature], taken: set[str]) -> list[t
         jobs.append((house.id, osm, own, shape))
     # Cleaning the outlines takes long, so it is spread over processes, in parts that keep their order.
     size = -(-len(jobs) // 64)
-    return [row for part in spread(lambda i: _cleaned(jobs[i * size:(i + 1) * size]), 64) for row in part]
+    return [row for part in spread(lambda i: _cleaned(jobs[i * size:(i + 1) * size], detail), 64) for row in part]
 
 
-def _cleaned(jobs: list[tuple]) -> list[today.Outline]:
+def _cleaned(jobs: list[tuple], detail: tuple = DETAIL) -> list[today.Outline]:
     out = []
     for name, osm, own, shape in jobs:
         for part, piece in enumerate(place.polygons(shape)):
             middle = piece.centroid
             far = max(abs(middle.x), abs(middle.y))
-            tolerance, smallest = next((t, s) for reach, t, s in DETAIL if far < reach)
+            tolerance, smallest = next((t, s) for reach, t, s in detail if far < reach)
             if piece.area < smallest or far > place.HALF * 0.985:
                 continue
             for at, lot in enumerate(_lots(piece, named=bool(own.get("name")), name=f"{name}.{part}", tolerance=tolerance)):

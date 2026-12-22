@@ -1,0 +1,654 @@
+# The landmarks of Cologne, with the recipe each one is drawn from (web/src/city/landmarks.ts knows the shapes). The keys are
+# explained at the top of content/rome/landmarks.yaml. The outlines and places of what stands come from OpenStreetMap. What
+# is gone is placed from the German Wikipedia's coordinates and descriptions, to about 30 metres at best. Heights and forms of
+# what is gone are estimates unless the text gives them. Most of the inner city was in ruins from 1942 to the 1950s.
+
+# The first farmers
+- {id: lindenthal, name: Village of Lindenthal, at: [50.9222, 6.8850], turn: 325, rank: 1, evidence: excavated,
+   shape: {kind: longhouse, width: 7, depth: 32, height: 6.5}, phases: [[5300 BCE, 4900 BCE, whole]],
+   built: "by farmers of the Linear Pottery culture; lived in, left and lived in again over several centuries",
+   text: "The largest of the long houses is drawn here. More than 100 plans of houses were found when the village was dug from 1929 to 1934, but they did not all stand at once. The village lay on good soil beside a brook, and in some of its years a ditch ran around it. How long it lasted is debated.",
+   wiki: "de:Geschichte_der_Stadt_Köln", also: ["de:Linearbandkeramische_Kultur"]}
+
+# The Roman town
+- {id: ubiermonument, name: Ubier Monument, at: [50.93373, 6.95920], turn: 100, rank: 2, evidence: excavated,
+   shape: {kind: tower, side: 10, height: 13, stone: true}, phases: [[5, 90, whole]],
+   built: "on oak piles from trees cut in the year 4",
+   text: "The oldest stone building in Germany with a known date, a square tower of tuff blocks at the south-east corner of the town of the Ubii, perhaps a tower of its harbour. It still stands 6.5 metres high in a cellar on An der Malzmühle. How tall it was is not known.",
+   wiki: "de:Colonia_Claudia_Ara_Agrippinensium", also: ["de:Oppidum_Ubiorum"]}
+- {id: altar-of-the-ubii, name: Altar of the Ubii, at: [50.93615, 6.9546], turn: 90, rank: 1, evidence: inferred,
+   shape: {kind: steps, width: 24, depth: 24, height: 5}, phases: [[1, 50, whole]],
+   built: "before the year 9, when a priest of the altar is named",
+   text: "The altar where the peoples of a Roman province of Germania were to honour Rome and its emperor. Segimundus, a kinsman of Arminius, was its priest in the year 9. It gave the town its later name. Where it stood is not known; it is drawn where the ring of the forum was built later.",
+   wiki: "de:Colonia_Claudia_Ara_Agrippinensium"}
+- {id: forum, name: Forum, at: [50.93615, 6.9546], turn: 90, rank: 1, evidence: excavated,
+   shape: {kind: forum, diameter: 135, height: 11}, phases: [[60, 400, whole], [400, 700, ruin]],
+   built: "in the 1st century, over a ring of underground passages 135 metres across",
+   text: "The western end of the forum, where the two main streets met. A ring-shaped building closed the square, and the altar of the Ubii may have stood within it. Parts of the passages under it are kept in cellars on Schildergasse. What stood above them is estimated.",
+   wiki: "de:Colonia_Claudia_Ara_Agrippinensium"}
+- {id: capitol, name: Capitoline Temple, at: [50.93458, 6.95880], turn: 95, rank: 2, evidence: excavated,
+   shape: {kind: temple, width: 29.5, depth: 33, podium: 4.4, column: 11, front: 6}, phases: [[80, 400, whole], [400, 690, ruin]],
+   built: "in the second half of the 1st century",
+   text: "The temple of Jupiter, Juno and Minerva stood in a walled yard above the harbour and faced the Rhine. The church of St Maria im Kapitol was built on its base and kept its name.",
+   wiki: "de:St._Maria_im_Kapitol"}
+- {id: mars-temple, name: Temple of Mars, at: [50.93743, 6.95849], turn: 95, rank: 3, evidence: inferred,
+   shape: {kind: temple, width: 18, depth: 26, podium: 3, column: 9, front: 4}, phases: [[75, 400, whole]],
+   built: "in the second half of the 1st century",
+   text: "Walls found here since 1887 are thought to be of the temple of Mars, where a sword said to have been Caesar's was kept. The street names Obenmarspforten and Marsplatz recall it. Its size is a guess.",
+   wiki: "de:Marstempel_(Köln)"}
+- {id: praetorium, name: Praetorium, at: [50.93835, 6.95905], turn: 95, rank: 1, evidence: excavated,
+   shape: {kind: palace, width: 170, depth: 55, height: 13, courts: 1, wing: 16, colour: plaster, roof: tiles},
+   phases: [[15, 184, whole, {kind: palace, width: 148, depth: 26, height: 9, courts: 0, wing: 12, colour: plaster, roof: tiles}], [185, 355, whole], [355, 376, ruin],
+            [376, 780, whole, {kind: domed, width: 92, depth: 26, height: 12, dome: {diameter: 14, top: 21, surface: lead}, colour: ochre}]],
+   built: "first walls perhaps from the years 13 to 17, rebuilt in 184 and 185 and again in the late 4th century",
+   text: "The palace of the governor of Lower Germany, on the edge of the slope above the Rhine. In the 2nd century it covered nearly four blocks. Its last building had an eight-sided hall in the middle. Its walls were found in 1953 under the town hall and can be visited. When it fell is not known for certain.",
+   wiki: "de:Colonia_Claudia_Ara_Agrippinensium", also: ["de:Archäologische_Zone_Köln"]}
+- {id: thermae, name: Roman Baths, at: [50.93445, 6.95160], turn: 0, rank: 3, evidence: excavated,
+   shape: {kind: baths, width: 90, depth: 70, height: 16}, phases: [[120, 400, whole], [400, 880, ruin]],
+   built: "2nd or 3rd century, in use into the 4th",
+   text: "The town's large baths, with a round room 18 metres across. Churches stand on their walls: St Peter and St Cäcilien. The plan drawn here is a guess around the few rooms that were dug.",
+   wiki: "de:Colonia_Claudia_Ara_Agrippinensium"}
+- {id: dionysus-house, name: House of the Dionysus Mosaic, at: [50.94055, 6.95895], turn: 95, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 42, depth: 60, height: 7, gardens: [[0, 0, 18, 26]]}, phases: [[100, 355, whole]],
+   built: "a house of the 1st and 2nd centuries; its mosaic is of about 220",
+   text: "A rich house around a garden near the north gate. Its dining room had a floor of about a million stones that shows Dionysus and his followers. Workers found it in 1941 while digging an air-raid shelter beside the cathedral, and the Romano-Germanic Museum was built over it.",
+   wiki: "de:Römisch-Germanisches_Museum"}
+- {id: island-hall, name: Court on the Island, at: [50.93861, 6.96167], turn: 90, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 71, depth: 76, height: 5, porch: 5, ground: grass}, phases: [[60, 150, whole]],
+   built: "1st century",
+   text: "A walled square with a pool 34 metres long on the island in the Rhine, perhaps a ground for sport. It was buried in the middle of the 2nd century, when storehouses were built on it.",
+   wiki: "de:Groß_St._Martin"}
+- {id: horrea, name: Storehouses on the Island, at: [50.93861, 6.96167], turn: 90, rank: 2, evidence: excavated,
+   shape: {kind: sheds, width: 84, depth: 70, height: 11, count: 4}, phases: [[150, 400, whole], [400, 960, ruin]],
+   built: "middle of the 2nd century",
+   text: "Halls with three aisles stood around a yard on the island, across the harbour from the town, and are thought to have held goods landed from ships. Great St Martin rests on the walls of one of them.",
+   wiki: "de:Groß_St._Martin"}
+- {id: north-gate, name: Roman North Gate, at: [50.94155, 6.95680], turn: 5, rank: 2, evidence: excavated,
+   shape: {kind: gate, width: 30, depth: 9, height: 14, tower: 8}, phases: [[90, 1106, whole], [1106, 1826, whole, {kind: arch, width: 13, depth: 8, height: 9, openings: 1}], [1972, now, ruin, {kind: arch, width: 4, depth: 2, height: 5, openings: 1}]],
+   built: "late 1st century, changed in the 3rd",
+   text: "The road to Neuss and Xanten left the town here. The letters CCAA, for the town's name, stood over its arch, which is in the Romano-Germanic Museum. In the Middle Ages it was called the Priests' Gate. One of its side arches is set up in front of the cathedral.",
+   wiki: "de:Colonia_Claudia_Ara_Agrippinensium", also: ["de:Stadtmauer_(Köln)"]}
+- {id: west-gate, name: Roman West Gate, at: [50.93637, 6.94558], turn: 275, rank: 3, evidence: excavated,
+   shape: {kind: gate, width: 26, depth: 8, height: 13, tower: 7}, phases: [[90, 1100, whole]],
+   built: "late 1st century",
+   text: "The gate where Schildergasse, the main street from the Rhine, left the town towards the west. The middle one of three on this side.",
+   wiki: "de:Stadtmauer_(Köln)"}
+- {id: south-gate, name: Roman South Gate, at: [50.93285, 6.95635], turn: 185, rank: 3, evidence: excavated,
+   shape: {kind: gate, width: 26, depth: 8, height: 13, tower: 7}, phases: [[90, 1100, whole]],
+   built: "late 1st century",
+   text: "The gate of the road to Bonn, at the end of the main street. The street name Hohe Pforte, high gate, keeps its memory.",
+   wiki: "de:Hohe_Pforte", also: ["de:Stadtmauer_(Köln)"]}
+- {id: roman-tower, name: Roman Tower, at: [50.94093, 6.94662], turn: 320, rank: 1, evidence: standing,
+   shape: {kind: spire, diameter: 9.2, height: 8, cap: none, stone: banded}, phases: [[90, 1833, whole], [1833, 1898, whole, {kind: spire, diameter: 9.2, height: 12, cap: none, stone: banded}], [1899, now, whole]],
+   built: "with the wall of the late 1st century, its patterns perhaps from the 3rd; battlements of 1898",
+   text: "The north-west corner tower of the Roman wall, with patterns of circles, squares and little temples in stones of different colours. It stands because it became the latrine of a convent. The city bought it in 1873 to save it.",
+   wiki: "de:Römerturm_(Köln)"}
+- {id: helenenturm, name: Helen Tower, at: [50.94000, 6.94644], turn: 275, rank: 3, evidence: standing,
+   shape: {kind: spire, diameter: 9.2, height: 8, cap: none, stone: stone}, phases: [[90, 1180, whole], [1180, now, ruin]],
+   built: "with the wall of the late 1st century",
+   text: "The next tower south of the Roman Tower. Half of its core stands.", wiki: "de:Römerturm_(Köln)"}
+- {id: fleet-fort, name: Fort of the Rhine Fleet, at: [50.9043, 6.9770], turn: 80, rank: 2, evidence: excavated,
+   shape: {kind: fort, wall: 5, town: true, square: true, towers: [[50.90337, 6.97911, 6, 8], [50.90319, 6.97749, 6, 8], [50.90315, 6.97714, 6, 8], [50.90297, 6.97552, 6, 8], [50.90399, 6.97524, 6, 8], [50.90421, 6.97518, 6, 8], [50.90523, 6.97489, 6, 8], [50.90541, 6.97651, 6, 8], [50.90545, 6.97686, 6, 8], [50.90563, 6.97848, 6, 8], [50.90461, 6.97876, 6, 8], [50.90439, 6.97882, 6, 8]]}, phases: [[100, 270, whole]],
+   built: "middle of the 1st century in timber, with a stone wall from about 90 to 100",
+   text: "The Classis Germanica, the fleet that guarded the Rhine, had its base here, 3 kilometres south of the town, from the middle of the 1st century until about 270. A camp of a legion lay here before it. Villas of Marienburg stand on it now.",
+   wiki: "de:Flottenkastell_Alteburg"}
+- {id: poblicius, name: Tomb of Poblicius, at: [50.92105, 6.95965], turn: 95, rank: 2, evidence: excavated,
+   shape: {kind: shrine, side: 5, foot: 5, height: 14.7, square: true}, phases: [[40, 400, whole]],
+   built: "first half of the 1st century, for Lucius Poblicius, a veteran of the Fifth Legion",
+   text: "One of the tombs that lined the road to Bonn. Two brothers dug its stones out from under their parents' shop on Chlodwigplatz from 1965 to 1967. It is put together again in the Romano-Germanic Museum.",
+   wiki: "de:Grabmal_des_Poblicius"}
+- {id: weiden-tomb, name: Roman Tomb of Weiden, at: [50.94130, 6.82540], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: shrine, side: 7, foot: 2, height: 6, square: true}, phases: [[150, 400, whole]],
+   built: "2nd century, below the ground",
+   text: "A burial chamber with stone chairs and couches, found beside the road to Aachen. The building above it is gone and is drawn as a guess.",
+   wiki: "de:Colonia_Claudia_Ara_Agrippinensium"}
+- {id: muengersdorf-villa, name: Roman Farm at Müngersdorf, at: [50.93020, 6.87250], turn: 170, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 60, depth: 26, height: 7}, phases: [[60, 400, whole]],
+   built: "1st century, enlarged later and used into the 4th",
+   text: "One of many farms that fed the town. Its main house, barns and graves were dug in 1926, when a playing field was laid out beside the stadium.",
+   wiki: "de:Villa_rustica_(Köln-Müngersdorf)"}
+- {id: divitia, name: Divitia, at: [50.93800, 6.97010], turn: 277, rank: 1, evidence: excavated,
+   shape: {kind: fort, wall: 9, town: true, towers: [[50.93871, 6.96922, 14, 13], [50.93868, 6.96962, 14, 13], [50.93864, 6.97013, 14, 13], [50.93863, 6.97031, 14, 13], [50.93859, 6.97083, 14, 13], [50.93856, 6.97123, 14, 13], [50.93824, 6.97117, 14, 13], [50.93792, 6.97111, 14, 13], [50.93761, 6.97104, 14, 13], [50.93729, 6.97098, 14, 13], [50.93732, 6.97058, 14, 13], [50.93736, 6.97007, 14, 13], [50.93737, 6.96989, 14, 13], [50.93741, 6.96937, 14, 13], [50.93744, 6.96897, 14, 13], [50.93776, 6.96903, 14, 13], [50.93808, 6.96909, 14, 13], [50.93839, 6.96916, 14, 13]]}, phases: [[315, 960, whole], [960, 1243, ruin]],
+   built: "from 308, finished by about 315",
+   text: "A square fort for 900 men that guarded the eastern end of Constantine's bridge, with 18 round towers and two gates. Sixteen barracks stood inside. The army left it in about 401, and Franks moved in. The name Deutz comes from Divitia. Its walls were pulled down in the 10th or the 13th century.",
+   wiki: "de:Kastell_Divitia"}
+- {id: st-gereon-oval, name: Oval Hall of St Gereon, at: [50.94328, 6.94570], turn: 275, rank: 2, evidence: standing,
+   shape: {kind: rotunda, diameter: 27, height: 15, dome: 20, surface: brick}, phases: [[360, 1219, whole]],
+   built: "between about 350 and 365, over graves outside the wall",
+   text: "An oval hall with nine niches under a dome 23.7 metres long, one of the finest late Roman buildings north of the Alps. Nobody knows who built it, or whether it was a tomb, a memorial or a church. The Franks called the church in it the Golden Saints. Its walls still stand 16.5 metres high inside St Gereon.",
+   wiki: "de:St._Gereon_(Köln)"}
+
+# The cathedral
+- {id: cathedral, name: Cologne Cathedral, at: [50.94129, 6.95813], turn: 268, rank: 1, evidence: standing,
+   shape: {kind: dom, width: 86, depth: 145, height: 61, tower: 157},
+   phases: [[870, 1248, whole, {kind: romanik, width: 27, depth: 95, height: 20, choir: apse, transept: 46, crossing: [10, 24, 33, 4], pair: [6, 20, 26], at: west, stone: tuff}],
+            [1248, 1290, ruin, {kind: romanik, width: 27, depth: 95, height: 20, choir: apse, transept: 46, stone: tuff}],
+            [1290, 1410, whole, {kind: dom, width: 86, depth: 145, height: 61, tower: 157, built: choir}],
+            [1410, 1863, whole, {kind: dom, width: 86, depth: 145, height: 61, tower: 157, built: crane}],
+            [1863, 1880, whole, {kind: dom, width: 86, depth: 145, height: 61, tower: 157, built: nave}],
+            [1880, now, whole]],
+   built: "1248 to about 1525, and 1842 to 1880",
+   text: "Archbishop Konrad von Hochstaden laid the first stone on 15 August 1248, for a church worthy of the relics of the Three Kings. The choir was consecrated in 1322. Work on the south tower stopped 59 metres up in the 15th century, and the wooden crane on it was the mark of the city for some 400 years. Work began again in 1842, and in 1880 the towers of 157 metres were the tallest buildings in the world. About 70 bombs hit the church in the Second World War, and nine of its 22 great vaults fell in, but it stood. Before it stood the Old Cathedral of 870.",
+   wiki: "de:Kölner_Dom", also: ["Cologne_Cathedral", "de:Hildebold-Dom"], earlier: [Old Cathedral, 1248]}
+- {id: st-maria-ad-gradus, name: St Maria ad Gradus, at: [50.94128, 6.95965], turn: 88, rank: 3, evidence: excavated,
+   shape: {kind: romanik, width: 24, depth: 55, height: 20, choir: apse, transept: 42, pair: [6, 26, 34], at: choir, stone: tuff}, phases: [[1062, 1085, whole], [1090, 1817, whole]],
+   built: "finished in about 1062, burned in 1085 and built again",
+   text: "A church between the cathedral and the Rhine, named after the steps that led up to it. Queen Richeza of Poland was buried here. It was a storehouse after 1802 and was pulled down in 1817.",
+   wiki: "de:St._Maria_ad_Gradus_(Köln)"}
+
+# The twelve Romanesque churches
+- {id: great-st-martin, name: Great St Martin, osm: w25270980, turn: 266, rank: 1, evidence: standing,
+   shape: {kind: romanik, width: 24, depth: 56, height: 30, choir: trefoil, crossing: [15, 52, 75], corners: true},
+   phases: [[960, 1150, whole, {kind: romanik, width: 20, depth: 46, height: 16, choir: apse}], [1172, 1378, whole], [1378, 1460, whole, {kind: romanik, width: 24, depth: 56, height: 30, choir: trefoil, crossing: [15, 52, 54], corners: true}],
+            [1460, 1942, whole], [1942, 1965, ruin], [1965, now, whole]],
+   built: "after the fire of 1150; choir consecrated in 1172",
+   text: "The tower of this abbey, 75 metres high with four slender turrets, marked the river front of the city for centuries while the cathedral stood unfinished. The church stands on the walls of a Roman storehouse. Bombs wrecked it in 1942 and 1943. The tower was back in 1965, and services began again in 1985.",
+   wiki: "de:Groß_St._Martin"}
+- {id: st-maria-im-kapitol, name: St Maria im Kapitol, osm: w30079415, turn: 251, rank: 1, evidence: standing,
+   shape: {kind: romanik, width: 32, depth: 73, height: 23, choir: trefoil, west: [11, 26, 34], stone: tuff},
+   phases: [[690, 1040, whole, {kind: romanik, width: 14, depth: 34, height: 12, choir: flat}], [1065, 1170, whole], [1170, 1637, whole, {kind: romanik, width: 32, depth: 73, height: 23, choir: trefoil, west: [11, 50, 66], stone: tuff}],
+            [1637, 1945, whole], [1945, 1984, ruin], [1984, now, whole]],
+   built: "a church of about 690 in the Roman temple; the present one consecrated in 1049 and 1065",
+   text: "Plectrude, the wife of the Frankish mayor Pippin, founded a church in the Roman temple of the Capitoline gods. The church of the 11th century has three apses set like a clover leaf, which became the model for others along the Rhine. Its wooden doors are of about 1065. The great west tower fell in 1637. Bombed in the war, the church was whole again in 1984.",
+   wiki: "de:St._Maria_im_Kapitol"}
+- {id: st-gereon, name: St Gereon, osm: w38246033, turn: 274, rank: 1, evidence: standing,
+   shape: {kind: romanik, width: 20, depth: 84, height: 24, choir: apse, pair: [8, 36, 48], decagon: [28, 34, 48]},
+   phases: [[1219, 1942, whole], [1942, 1949, ruin], [1949, now, whole]],
+   built: "long choir from 1060 to 1062, its two towers from 1151 to 1156, ten-sided hall from 1219 to 1227",
+   text: "The builders of 1219 raised a ten-sided hall around the oval one of late Roman times, whose walls are still in it. Its vault is one of the widest built in the Middle Ages north of the Alps. A bomb tore open one side of the hall in 1942.",
+   wiki: "de:St._Gereon_(Köln)"}
+- {id: st-aposteln, name: St Aposteln, osm: w282443595, turn: 271, rank: 1, evidence: standing,
+   shape: {kind: romanik, width: 26, depth: 80, height: 28, choir: trefoil, crossing: [13, 34, 42, 8], pair: [5, 38, 48, 8], west: [13, 46, 67]},
+   phases: [[1030, 1200, whole, {kind: romanik, width: 26, depth: 70, height: 20, choir: flat, west: [13, 24, 30]}], [1200, 1943, whole], [1943, 1957, ruin], [1957, now, whole]],
+   built: "early 11th century, west tower from 1150, choir in about 1200",
+   text: "The church at the end of Neumarkt. Archbishop Heribert or Pilgrim, who came after him and is buried in it, had it built. Its choir of three equal apses with a small eight-sided tower over the middle, of about 1200, looks over the square. The west tower is about 67 metres high.",
+   wiki: "de:St._Aposteln"}
+- {id: st-severin, name: St Severin, osm: w248656007, turn: 252, rank: 2, evidence: standing,
+   shape: {kind: romanik, width: 24, depth: 74, height: 21, choir: apse, pair: [6, 28, 38], at: choir, west: [12, 52, 79]},
+   phases: [[350, 900, whole, {kind: hall, width: 9, depth: 14, height: 7, apse: true}], [900, 1237, whole, {kind: romanik, width: 20, depth: 55, height: 16, choir: apse}], [1237, 1393, whole, {kind: romanik, width: 24, depth: 74, height: 21, choir: apse, pair: [6, 28, 38], at: choir, west: [10, 30, 40]}],
+            [1393, 1540, whole, {kind: romanik, width: 24, depth: 74, height: 21, choir: apse, pair: [6, 28, 38], at: choir, west: [12, 30, 32]}], [1540, 1942, whole], [1942, 1954, ruin], [1954, now, whole]],
+   built: "a small hall of the 4th century in the graveyard of the road to Bonn, the choir of 1237, the tower from 1393 to the middle of the 16th century",
+   text: "The church grew out of a hall in the Roman and Frankish graveyard south of the town, and holds the shrine of Bishop Severin, who lived in about 400. Under it the graves can be seen.",
+   wiki: "de:St._Severin_(Köln)"}
+- {id: st-ursula, name: St Ursula, osm: w27780576, turn: 267, rank: 2, evidence: standing,
+   shape: {kind: romanik, width: 24, depth: 60, height: 20, choir: apse, west: [11, 42, 62]},
+   phases: [[500, 1135, whole, {kind: romanik, width: 18, depth: 32, height: 12, choir: apse}], [1135, 1942, whole], [1942, 1949, ruin], [1949, now, whole]],
+   built: "12th century, the choir in the 13th, the crown on the tower in 1680",
+   text: "The legend of Ursula and her 11,000 virgins, killed by the Huns before Cologne, grew around the Roman graveyard here. When the city wall was dug in 1106, the bones found were taken for theirs. Eleven black flames in the city's arms stand for them. The golden chamber of the church is lined with bones.",
+   wiki: "de:St._Ursula_(Köln)"}
+- {id: st-andreas, name: St Andreas, osm: w25284355, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: romanik, width: 24, depth: 58, height: 22, choir: flat, transept: 32, crossing: [13, 38, 52, 8]},
+   phases: [[974, 1200, whole, {kind: romanik, width: 20, depth: 45, height: 15, choir: flat}], [1200, 1943, whole], [1943, 1947, ruin], [1947, now, whole]],
+   built: "a church of 974, rebuilt in about 1200; choir of the 15th century",
+   text: "A church below the cathedral with an eight-sided tower. The scholar Albertus Magnus lies in its crypt. His bones came here from the church of the Dominicans, which was pulled down.",
+   wiki: "de:St._Andreas_(Köln)"}
+- {id: st-kunibert, name: St Kunibert, osm: w316013323, turn: 290, rank: 2, evidence: standing,
+   shape: {kind: romanik, width: 24, depth: 64, height: 24, choir: apse, transept: 36, pair: [6, 40, 52], at: choir, west: [12, 48, 72]},
+   phases: [[690, 1210, whole, {kind: romanik, width: 16, depth: 36, height: 13, choir: apse}], [1247, 1830, whole], [1830, 1860, whole, {kind: romanik, width: 24, depth: 64, height: 24, choir: apse, transept: 36, pair: [6, 40, 52], at: choir}], [1860, 1944, whole], [1944, 1955, ruin], [1955, 1993, whole, {kind: romanik, width: 24, depth: 50, height: 24, choir: apse, pair: [6, 40, 52], at: choir}], [1993, now, whole]],
+   built: "1210 to 1247, over a church of the 7th century",
+   text: "The youngest of the twelve Romanesque churches of Cologne, consecrated a year before the first stone of the cathedral was laid. The west tower was too heavy for what stood under it. It burned in 1376, fell in a storm in 1830 and was brought down by a bomb in 1944. The west part was finished again in 1993.",
+   wiki: "de:St._Kunibert_(Köln)"}
+- {id: st-pantaleon, name: St Pantaleon, osm: w10212387, turn: 301, rank: 2, evidence: standing,
+   shape: {kind: romanik, width: 24, depth: 66, height: 19, choir: apse, at: west, pair: [6, 30, 38, 8], west: [11, 26, 36], transept: 34},
+   phases: [[980, 1757, whole], [1757, 1890, whole, {kind: romanik, width: 24, depth: 62, height: 19, choir: apse, west: [9, 34, 48]}], [1890, 1942, whole], [1942, 1955, ruin], [1955, now, whole]],
+   built: "abbey of 957, westwork of about 980, aisles of about 1160",
+   text: "The church of an abbey founded by Archbishop Bruno, brother of Emperor Otto I. The empress Theophanu, who came from Constantinople, was buried here in 991. One of the towers of its west front fell in 1757. The front was given its old form again from 1890 to 1892.",
+   wiki: "de:St._Pantaleon_(Köln)"}
+- {id: st-georg, name: St Georg, osm: w31776681, turn: 267, rank: 2, evidence: standing,
+   shape: {kind: romanik, width: 22, depth: 54, height: 17, choir: apse, transept: 30, west: [16, 20, 26], stone: tuff},
+   phases: [[1067, 1943, whole], [1945, 1964, ruin], [1964, now, whole]],
+   built: "1059 to 1067, the west part in the 12th century",
+   text: "The only church on columns of the 11th century that is left in the Rhineland. Archbishop Anno II founded it beside the south gate of the Roman town. The thick walls of its west part were to carry a tower that was never built.",
+   wiki: "de:St._Georg_(Köln)"}
+- {id: st-caecilien, name: St Cäcilien, osm: w24463323, turn: 269, rank: 2, evidence: standing,
+   shape: {kind: romanik, width: 20, depth: 50, height: 17, choir: apse, stone: tuff}, phases: [[888, 1130, whole, {kind: romanik, width: 14, depth: 34, height: 12, choir: apse}], [1160, 1943, whole], [1943, 1956, ruin], [1956, now, whole]],
+   built: "about 1160, for a convent of noble women of the 9th century",
+   text: "A plain church without a tower on the ground of the Roman baths. Since 1956 it has held the Schnütgen Museum of medieval art.",
+   wiki: "de:St._Cäcilien_(Köln)"}
+- {id: st-maria-lyskirchen, name: St Maria Lyskirchen, osm: w36785191, turn: 274, rank: 2, evidence: standing,
+   shape: {kind: romanik, width: 19, depth: 29, height: 16, choir: apse, pair: [5, 26, 36], at: choir}, phases: [[1225, now, whole]],
+   built: "1198 to about 1225",
+   text: "The church of the boatmen, and the smallest of the twelve. It is the only one whose painted vaults of the 13th century came through the war. A mark on its door shows how high the Rhine stood in 1784.",
+   wiki: "de:St._Maria_Lyskirchen"}
+
+# Other churches and houses of religious orders
+- {id: minorites, name: Minorite Church, osm: w25219546, turn: 276, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, wall: travertine, roof: {kind: gable, pitch: 52, colour: slate}, towers: [{at: [6, 0], side: 3, height: 44}]}, phases: [[1260, 1942, whole], [1942, 1958, ruin], [1958, now, whole]],
+   built: "13th and 14th centuries, for the Franciscans",
+   text: "A long church without towers, as the order's rule wished. The philosopher Duns Scotus is buried in it, and so is Adolph Kolping, who cared for travelling craftsmen here in the 19th century.",
+   wiki: "de:Minoritenkirche_(Köln)"}
+- {id: antoniter, name: Antoniterkirche, osm: w332472755, turn: 267, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, roof: {kind: gable, pitch: 50, colour: slate}}, phases: [[1378, 1942, whole], [1942, 1952, ruin], [1952, now, whole]],
+   built: "about 1350 to 1378, for the Hospital Brothers of St Anthony",
+   text: "The first church of the Protestants of Cologne, who could not hold services in the city before the French came. They were given it in 1802. Ernst Barlach's Floating Angel hangs in it.",
+   wiki: "de:Antoniterkirche_(Köln)"}
+- {id: st-kolumba, name: St Kolumba, at: [50.93842, 6.95425], turn: 266, rank: 2, evidence: standing,
+   shape: {kind: kerk, width: 26, depth: 42, height: 20, naves: 3, tower: {at: [0, 20], side: 9, height: 32, top: 46, tip: spire}}, phases: [[1000, 1450, whole, {kind: romanik, width: 14, depth: 30, height: 13, choir: apse}], [1450, 1943, whole], [1943, 2003, ruin]],
+   built: "first named in 980; the last church, with five aisles, was late Gothic",
+   text: "The church of the largest parish of the medieval city. Only stumps of its walls and a figure of Mary were left after the war, and a chapel was built in the ruins for her. The archbishop's art museum has stood over them since 2007.",
+   wiki: "de:St._Kolumba_(Köln)"}
+- {id: st-peter, name: St Peter, osm: w24463332, turn: 268, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: {kind: hipped, pitch: 40, colour: slate}, towers: [{at: [-21, 0], side: 9, height: 30}]}, phases: [[1170, 1513, whole, {kind: romanik, width: 14, depth: 30, height: 13, choir: apse, west: [8, 24, 34]}], [1533, 1943, whole], [1943, 1960, ruin], [1960, now, whole]],
+   built: "1512 to 1533, with a tower of about 1170",
+   text: "A late Gothic parish church beside St Cäcilien. Peter Paul Rubens, who lived in Cologne as a child, painted the Crucifixion of St Peter for it.",
+   wiki: "de:St._Peter_(Köln)"}
+- {id: charterhouse, name: Charterhouse, osm: w34999318, turn: 284, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: {kind: gable, pitch: 55, colour: slate}, towers: [{at: [0, 0], side: 2.5, height: 32}]}, phases: [[1393, 1945, whole], [1945, 1953, ruin], [1953, now, whole]],
+   built: "founded in 1334, church consecrated in 1393",
+   text: "The house of the Carthusian monks, The French closed it in 1794 and it became a hospital. Since 1928 it has been a Protestant church.",
+   wiki: "de:Kartäuserkirche_(Köln)"}
+- {id: jesuit-church, name: St Mariä Himmelfahrt, osm: w27274393, turn: 261, rank: 2, evidence: standing,
+   shape: {kind: romanik, width: 24, depth: 66, height: 27, choir: apse, transept: 32, pair: [7, 38, 48], at: west}, phases: [[1629, 1943, whole], [1943, 1960, ruin], [1960, now, whole]],
+   built: "1618 to 1629, for the Jesuits",
+   text: "A baroque church with Gothic windows and vaults, for a long time the largest in Cologne after the cathedral. Much of it was paid for by the dukes of Bavaria, whose family held the archbishop's seat. It was rebuilt after the war until 1979.",
+   wiki: "de:St._Mariä_Himmelfahrt_(Köln)"}
+- {id: kupfergasse, name: St Maria in der Kupfergasse, osm: w29207390, turn: 358, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: brick, roof: {kind: gable, pitch: 50, colour: slate}}, phases: [[1715, 1944, whole], [1944, 1955, ruin], [1955, now, whole]],
+   built: "chapel from 1673 to 1675, church of 1715",
+   text: "A brick church built around the chapel of a black Madonna, which people still visit every day. Nuns who had fled a war in the Netherlands brought the figure to Cologne.",
+   wiki: "de:St._Maria_in_der_Kupfergasse"}
+- {id: st-alban, name: Old St Alban, osm: w25048555, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: travertine, roof: {kind: gable, pitch: 48, colour: slate}}, phases: [[1200, 1668, whole, {kind: romanik, width: 14, depth: 24, height: 12, choir: apse}], [1672, 1943, whole], [1943, now, ruin]],
+   built: "first named in 1172, rebuilt from 1668 to 1672",
+   text: "A parish church kept as a ruin beside the Gürzenich in memory of the dead of the world wars. A copy of Käthe Kollwitz's Mourning Parents kneels in it.",
+   wiki: "de:Alt_St._Alban"}
+- {id: st-johann-baptist, name: St Johann Baptist, osm: w221021510, turn: 262, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: concrete, roof: {kind: gable, pitch: 35, colour: slate}}, phases: [[1210, 1944, whole, {kind: romanik, width: 20, depth: 42, height: 15, choir: apse, west: [8, 26, 38]}], [1944, 1962, ruin, {kind: romanik, width: 20, depth: 42, height: 15, choir: apse}], [1962, now, whole]],
+   built: "a parish first named in 948; rebuilt from 1960 to 1962",
+   text: "A Romanesque parish church of the southern suburb, rebuilt in new forms after the war. Its tower of 44 metres leaned over in 2004, when a tunnel of the underground was being dug beside it, and was set upright again.",
+   wiki: "de:St._Johann_Baptist_(Köln)"}
+- {id: st-mauritius, name: St Mauritius, osm: r3434384, turn: 251, rank: 3, evidence: standing,
+   shape: {kind: romanik, width: 26, depth: 58, height: 20, choir: apse, west: [9, 44, 72]}, phases: [[1141, 1859, whole, {kind: romanik, width: 20, depth: 40, height: 15, choir: apse, pair: [5, 24, 32], stone: tuff}], [1865, 1943, whole], [1943, 1957, ruin], [1957, now, whole]],
+   built: "1135 to 1141; a new church of 1861 to 1865; a smaller one inside its walls from 1956",
+   text: "The church of 1141 was the first in Cologne with vaults over the nave and the aisles alike. It was pulled down in 1859 for a larger one, which was bombed and rebuilt in a smaller form.",
+   wiki: "de:St._Mauritius_(Köln)"}
+- {id: st-brigiden, name: St Brigiden, at: [50.93895, 6.96125], turn: 268, rank: 3, evidence: inferred,
+   shape: {kind: romanik, width: 16, depth: 30, height: 13, choir: apse, west: [7, 26, 38]}, phases: [[1172, 1804, whole]],
+   built: "named from 1172",
+   text: "The parish church of the merchants' quarter by the Rhine, wall to wall with Great St Martin. It was closed and pulled down under the French. Its form is estimated.",
+   wiki: "de:St._Brigiden_(Köln)"}
+- {id: carmelites, name: Carmelite Monastery, at: [50.93128, 6.95612], turn: 255, rank: 3, evidence: inferred,
+   shape: {kind: kerk, width: 18, depth: 55, height: 21, naves: 1, tower: {at: [0, 0], side: 2.5, height: 26, top: 34, tip: spire}}, phases: [[1300, 1810, whole]],
+   built: "from the 13th century",
+   text: "The friars bought the ground for this house in 1256, and the French closed it in 1802. Its church is gone, and a school stands on its ground. Its form is estimated.",
+   wiki: "de:Karmeliterkloster_Köln"}
+- {id: deutz-abbey, name: Deutz Abbey, osm: w27007834, turn: 266, rank: 2, evidence: standing,
+   shape: {kind: romanik, width: 20, depth: 42, height: 17, choir: apse, west: [7, 26, 40], stone: tuff},
+   phases: [[1020, 1376, whole, {kind: domed, width: 30, depth: 34, height: 16, dome: {diameter: 20, top: 28, surface: lead}, colour: grey}], [1400, 1632, whole, {kind: romanik, width: 20, depth: 42, height: 18, choir: apse, pair: [6, 30, 42]}], [1663, 1943, whole], [1945, 1974, ruin], [1974, now, whole]],
+   built: "founded in 1002 or 1003 in the walls of the Roman fort, a round church consecrated in 1020, the present one from 1659 to 1663",
+   text: "Archbishop Heribert founded the abbey opposite the city. Its first church was round under a dome, after the palace chapel at Aachen. It was wrecked in the many wars fought over Deutz, and only the church of the 17th century is left.",
+   wiki: "de:Abtei_Deutz", also: ["de:Deutz_(Köln)", "de:Kastell_Divitia"]}
+- {id: melaten, name: Melaten, at: [50.93680, 6.91930], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 7, depth: 14, height: 9, side: 3, top: 14, tip: spire}, phases: [[1245, 1942, whole], [1942, 1952, ruin], [1952, now, whole]],
+   built: "leper house named in 1243, chapel consecrated in 1245, rebuilt in a plainer form in 1952",
+   text: "The city's house for lepers stood here on the road to Aachen, far outside the walls, and beside it the place where the city put people to death. The French made the ground the cemetery of Cologne, which opened in 1810. The chapel still stands at its edge.",
+   wiki: "de:Melaten-Friedhof"}
+
+# The town of the council, the merchants and the Jewish community
+- {id: town-hall, name: Town Hall, osm: w16186002, turn: 280, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 17, wall: travertine, roof: {kind: hipped, pitch: 45, colour: slate}},
+   phases: [[1150, 1330, whole, {kind: longhall, width: 11, depth: 32, height: 11}], [1330, 1943, whole, {kind: palace, width: 60, depth: 24, height: 16, courts: 1, wing: 9, colour: travertine, roof: lead}], [1943, 1972, ruin, {kind: palace, width: 60, depth: 24, height: 16, courts: 1, wing: 9, colour: travertine, roof: lead}], [1972, now, whole]],
+   built: "a house of the citizens named from 1135, the hall of about 1330, the porch from 1569 to 1573",
+   text: "The oldest town hall in Germany: a house of the citizens stood here in the Jewish quarter in 1135. Envoys of the towns of the Hanse met in Cologne in 1367, perhaps in the hall of about 1330. The porch with its arches is one of the finest works of the Renaissance on the Rhine. Bombs left ruins, and it was rebuilt after the war.",
+   wiki: "de:Kölner_Rathaus"}
+- {id: council-tower, name: Council Tower, osm: w42402338, turn: 281, rank: 1, evidence: standing,
+   shape: {kind: ratsturm, side: 14, height: 46, top: 61}, phases: [[1414, 1943, whole], [1943, 1975, ruin], [1975, now, whole]],
+   built: "1407 to 1414",
+   text: "The guilds built this tower of 61 metres after they had thrown out the old families that ruled the city and had taken the council in 1396. It was made to keep the city's papers and charters safe. 124 new stone figures were set up on it between 1988 and 1995.",
+   wiki: "de:Kölner_Rathaus", also: ["de:Geschichte_der_Stadt_Köln"]}
+- {id: spanish-building, name: Spanish Building, osm: r287649, turn: 186, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: brick, roof: {kind: hipped, pitch: 30, colour: slate}}, phases: [[1615, 1942, whole, {kind: facade, width: 34, depth: 20, height: 14, colour: brick, roof: gable}], [1956, now, whole]],
+   built: "1608 to 1615, and in new forms from 1954 to 1956",
+   text: "The council's building across the square from the town hall. Its name, of the 19th century, recalls a meeting of the Spanish side in it in August 1623, during the Thirty Years' War.",
+   wiki: "de:Kölner_Rathaus"}
+- {id: synagogue-medieval, name: Medieval Synagogue, at: [50.93808, 6.95868], turn: 95, rank: 2, evidence: excavated,
+   shape: {kind: longhall, width: 10, depth: 15, height: 10}, phases: [[1000, 1096, whole], [1105, 1426, whole], [1426, 1943, whole, {kind: steeple, width: 11, depth: 22, height: 13, side: 3, top: 24, tip: spire}]],
+   built: "by the early 11th century at the latest, rebuilt after 1096; a chapel of the council from 1426",
+   text: "The heart of the Jewish quarter, beside the town hall. Crusaders murdered the Jews of Cologne and wrecked the synagogue in 1096. In the night to 24 August 1349, townspeople blamed them for the plague, killed most of them and burned the quarter. Some came back in 1372. The council threw them out in 1424 and made the synagogue its chapel, St Mary in Jerusalem.",
+   wiki: "de:Kölner_Judenviertel", also: ["de:Geschichte_der_Stadt_Köln"]}
+- {id: miqua, name: MiQua, osm: w34309348, turn: 185, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: flat}, phases: [[2015, now, early, {kind: outline, height: 7, wall: concrete, roof: flat}]],
+   built: "under construction in the 2010s and 2020s",
+   text: "The museum over the dug-out Jewish quarter and the Roman governor's palace. It is still being built, and will show both under one roof.",
+   wiki: "de:Archäologische_Zone_Köln"}
+- {id: guerzenich, name: Gürzenich, osm: w334084497, turn: 88, rank: 1, evidence: standing,
+   shape: {kind: block, width: 54, depth: 23, height: 24, style: brick, roof: slate}, phases: [[1447, 1943, whole], [1943, 1955, ruin], [1955, now, whole]],
+   built: "1441 to 1447",
+   text: "The city's hall for feasts, with one of the largest rooms of its time. Emperor Friedrich III was received here in 1474, and Maximilian I held an imperial diet in it in 1505. Concerts were given in it from 1857 to 1986, and the societies of the carnival still meet in it.",
+   wiki: "de:Gürzenich"}
+- {id: overstolzenhaus, name: Overstolzenhaus, osm: w334388944, turn: 264, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: {kind: gable, pitch: 52, colour: slate, gables: stepped}}, phases: [[1230, 1942, whole], [1942, 1957, ruin], [1957, now, whole]],
+   built: "about 1230",
+   text: "Blithildis Overstolz, of a rich family of the city, had this house built. It is one of the two oldest town houses of such families left in Germany, with the House of the Three Kings in Trier.",
+   wiki: "de:Overstolzenhaus"}
+- {id: stapelhaus, name: Stapelhaus, osm: w329198770, turn: 84, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, roof: {kind: gable, pitch: 52, colour: slate}, towers: [{at: [0, -26], side: 5, height: 28}]}, phases: [[1561, 1942, whole], [1942, 1950, ruin], [1950, now, whole]],
+   built: "1558 to 1561, as a slaughterhouse and a store for fish",
+   text: "Ships on the Rhine had to unload in Cologne and offer their goods for sale for three days, a right the city held from 1259 until the 19th century. Fish was checked and stored in this house.",
+   wiki: "de:Stapelhaus"}
+- {id: zeughaus, name: Armoury, osm: w831105899, turn: 351, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, roof: {kind: gable, pitch: 52, colour: slate, gables: stepped}, towers: [{at: [10, 9], side: 5, height: 20}]}, phases: [[1606, 1942, whole], [1942, 1958, ruin], [1958, now, whole]],
+   built: "1594 to 1606",
+   text: "The city's store of weapons. Its south side stands on the Roman wall. It held the City Museum from 1958 to 2021.",
+   wiki: "de:Zeughaus_(Köln)"}
+- {id: hackeney-court, name: Hackeney House, at: [50.93692, 6.94770], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: facade, width: 40, depth: 18, height: 14, colour: sand, roof: gable, spires: [{at: [50.93692, 6.94753], side: 5, height: 24, top: 28, skin: lead}]}, phases: [[1510, 1828, whole]],
+   built: "1507 to about 1520",
+   text: "The house of Nicasius Hackeney, a servant of Emperor Maximilian, who stayed here. The stone horses' heads on its tower belong to the tale of Richmodis, a wife buried alive during the plague who came home, whose horses ran up the stairs. A new tower on Neumarkt still has them.",
+   wiki: "de:Richmodis-Haus", also: ["de:Neumarkt_(Köln)"]}
+- {id: neumarkt-mill, name: Windmill on Neumarkt, at: [50.93604, 6.94700], turn: 250, rank: 3, evidence: inferred,
+   shape: {kind: windmill, diameter: 9, height: 18}, phases: [[1392, 1596, whole], [1596, 1741, whole, {kind: spire, diameter: 9, height: 18, cap: cone, stone: stone}]],
+   built: "1392",
+   text: "The council had a windmill in the middle of the great cattle market. It was a prison from 1596 and was gone by 1741.",
+   wiki: "de:Neumarkt_(Köln)"}
+
+# The walls of 1180
+- {id: eigelstein-gate, name: Eigelstein Gate, osm: w51570458, turn: 5, rank: 2, evidence: standing,
+   shape: {kind: torburg, width: 30, depth: 13, height: 24, form: twin}, phases: [[1240, now, whole]],
+   built: "between 1228 and 1248, restored from 1889 to 1892",
+   text: "The gate of the road north to Neuss. Napoleon and Joséphine rode in through it in September 1804, under the ringing of the bells and the firing of guns.",
+   wiki: "de:Eigelsteintorburg"}
+- {id: hahnen-gate, name: Hahnen Gate, osm: w50997849, turn: 277, rank: 1, evidence: standing,
+   shape: {kind: torburg, width: 27, depth: 13, height: 23, form: twin}, phases: [[1240, 1943, whole], [1943, 1948, ruin], [1948, now, whole]],
+   built: "first half of the 13th century, restored in about 1890",
+   text: "Kings who had been crowned in Aachen rode into the city through this gate to pray at the shrine of the Three Kings.",
+   wiki: "de:Hahnentorburg"}
+- {id: severin-gate, name: Severin Gate, osm: w42693266, turn: 170, rank: 2, evidence: standing,
+   shape: {kind: torburg, width: 32, depth: 13, height: 18, tower: 30, form: keep}, phases: [[1230, now, whole]],
+   built: "first half of the 13th century",
+   text: "The gate of the road to Bonn, with a six-sided tower of seven storeys. Cologne greeted Isabella of England here in 1235, on her way to marry Emperor Friedrich II.",
+   wiki: "de:Severinstorburg"}
+- {id: ulre-gate, name: Ulrepforte, osm: w35006256, turn: 234, rank: 3, evidence: standing,
+   shape: {kind: torburg, width: 20, depth: 11, height: 12, tower: 23, form: watch, roofs: true}, phases: [[1230, 1450, whole, {kind: torburg, width: 20, depth: 10, height: 14, form: twin}], [1450, now, whole]],
+   built: "early 13th century, a windmill on it from about 1450",
+   text: "A small gate that was walled up in the 15th century and carried a windmill of the Carthusian monks. In 1268 the archbishop's men came through a hole under the wall here and were beaten back. A stone in the wall beside it recalls the fight.",
+   wiki: "de:Ulrepforte"}
+- {id: friesen-gate, name: Friesen Gate, at: [50.94064, 6.94100], turn: 277, rank: 3, evidence: inferred, shape: &keep {kind: torburg, width: 24, depth: 12, height: 14, tower: 24, form: keep}, phases: [[1230, 1882, whole]],
+   built: "13th century", text: "The gate of the road to Venlo, with one tower of six sides, the only one of its kind. It was pulled down with the wall from 1881.", wiki: "de:Stadtmauer_(Köln)"}
+- {id: ehren-gate, name: Ehren Gate, at: [50.93840, 6.94055], turn: 282, rank: 3, evidence: inferred, shape: *keep, phases: [[1230, 1882, whole]],
+   built: "13th century", text: "The gate at the end of Ehrenstraße, with an eight-sided tower. It was pulled down with the wall from 1881.", wiki: "de:Stadtmauer_(Köln)"}
+- {id: gereon-gate, name: Gereon Gate, at: [50.94435, 6.94375], turn: 295, rank: 3, evidence: inferred, shape: &twin {kind: torburg, width: 26, depth: 12, height: 20, form: twin}, phases: [[1230, 1882, whole]],
+   built: "13th century", text: "The gate beside St Gereon, where the road to Krefeld began, much like the Eigelstein Gate. It was pulled down with the wall from 1881.", wiki: "de:Stadtmauer_(Köln)"}
+- {id: schaafen-gate, name: Schaafen Gate, at: [50.93460, 6.94035], turn: 270, rank: 3, evidence: inferred, shape: *twin, phases: [[1230, 1882, whole]],
+   built: "13th century", text: "A gate south of the Hahnen Gate, much like the Eigelstein Gate. It was pulled down with the wall from 1881.", wiki: "de:Stadtmauer_(Köln)"}
+- {id: weyer-gate, name: Weyer Gate, at: [50.92985, 6.94270], turn: 222, rank: 2, evidence: inferred, shape: *twin, phases: [[1230, 1889, whole]],
+   built: "13th century", text: "The gate of the road to Luxembourg and Trier. The first bastion of the city in the Italian manner was built in front of it from 1583 to 1589.", wiki: "de:Stadtmauer_(Köln)"}
+- {id: bach-gate, name: Bach Gate, at: [50.92892, 6.94362], turn: 232, rank: 3, evidence: inferred, shape: *twin, phases: [[1230, 1730, whole], [1730, 1882, whole, {kind: windmill, diameter: 12, height: 30}]],
+   built: "13th century", text: "It had been walled up by 1572. The windmill of St Pantaleon, 30 metres high, stood on it from 1730.", wiki: "de:Stadtmauer_(Köln)"}
+- {id: pantaleon-gate, name: Pantaleon Gate, at: [50.92660, 6.94760], turn: 213, rank: 3, evidence: inferred, shape: *twin, phases: [[1230, 1882, whole]],
+   built: "13th century", text: "A gate near the abbey of St Pantaleon. It had been walled up by 1572 and was opened again in 1843 for the railway to Bonn.", wiki: "de:Stadtmauer_(Köln)"}
+- {id: kahlenhausen-gate, name: Kahlenhausen Gate, at: [50.94942, 6.96210], turn: 10, rank: 3, evidence: inferred, shape: {kind: torburg, width: 18, depth: 10, height: 15, form: twin}, phases: [[1230, 1882, whole]],
+   built: "13th century", text: "A small gate near the Rhine on the north side, walled up in about 1530.", wiki: "de:Stadtmauer_(Köln)"}
+- {id: bayenturm, name: Bayenturm, osm: w26230282, turn: 110, rank: 1, evidence: standing,
+   shape: {kind: torburg, width: 14, depth: 14, height: 24, tower: 35, form: watch}, phases: [[1220, 1943, whole], [1943, 1987, ruin], [1987, now, whole]],
+   built: "about 1220, the eight-sided top in about 1325",
+   text: "The strong tower where the wall met the Rhine at the southern end of the city. The citizens took it from the archbishop in June 1262. Who has the tower had the power, a saying of the city goes. It holds an archive of the women's movement today.",
+   wiki: "de:Bayenturm"}
+- {id: kunibert-tower, name: Kunibert Tower, at: [50.94890, 6.96545], turn: 90, rank: 2, evidence: inferred,
+   shape: {kind: torburg, width: 14, depth: 14, height: 20, tower: 28, form: watch}, phases: [[1240, 1888, whole]],
+   built: "named from 1244",
+   text: "The strong tower at the northern end of the river front, the twin of the Bayenturm. A covered way on arches ran from it into the Rhine. The city kept prisoners in it.",
+   wiki: "de:Kunibertsturm"}
+- {id: weckschnapp, name: Weckschnapp, osm: w360935175, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: spire, diameter: 6, height: 15, cap: cone, stone: stone}, phases: [[1446, now, whole]],
+   built: "named from 1446; much of it is of the 19th and 20th centuries",
+   text: "A small tower at the northern end of the wall. The tale says that prisoners reached for a loaf of bread hung over a trap door and fell through it into the Rhine. It was told of the tower that stood in the river and was moved to this one later.",
+   wiki: "de:Weckschnapp"}
+- {id: gereon-mill, name: Gereon's Mill, osm: w282852380, turn: 330, rank: 3, evidence: standing,
+   shape: {kind: spire, diameter: 12, height: 17, cap: none, stone: stone}, phases: [[1400, 1850, whole, {kind: windmill, diameter: 12, height: 22}], [1850, now, whole]],
+   built: "a tower of the wall, later a windmill; named from 1446",
+   text: "One of the 52 towers of the wall. A windmill was built on it. It had been sold to a private owner in 1838, which saved it when the wall was pulled down. A piece of the wall 113 metres long stands beside it.",
+   wiki: "de:Gereonsmühle"}
+- {id: bottmuehle, name: Bottmühle, osm: w249181383, turn: 230, rank: 3, evidence: standing,
+   shape: {kind: windmill, diameter: 12, height: 20, brick: true}, phases: [[1588, 1677, whole, {kind: staakmolen, width: 5, depth: 6, height: 14}], [1678, 1850, whole], [1850, now, whole, {kind: spire, diameter: 12, height: 20, cap: none, stone: stone}]],
+   built: "a wooden mill of 1587, in stone from 1677 to 1678",
+   text: "A windmill on a gun platform behind the wall near St Severin. It gave the city flour when an enemy might stop the mills on the Rhine.",
+   wiki: "de:Bottmühle"}
+- {id: rhine-mills, name: Mills on the Rhine, at: [50.93960, 6.96440], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: sheds, width: 90, depth: 12, height: 8, count: 9}, phases: [[1000, 1790, whole]],
+   built: "mills on boats, from the Middle Ages to the 18th century",
+   text: "The city's corn was ground on mills that floated on the river, moored to the bed of the river. The windmills of the city worked when these could not. How they lay is estimated.",
+   wiki: "de:Neumarkt_(Köln)", also: ["de:Kölner_Stadtansicht_von_1570"]}
+
+# Prussia's fortress, the first bridges and the railway
+- {id: appellhof, name: Court of Appeal, osm: w24234937, turn: 177, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: travertine, roof: {kind: hipped, pitch: 30, colour: slate}}, phases: [[1826, 1884, whole, {kind: facade, width: 70, depth: 40, height: 12, colour: yellow, roof: iron}], [1893, now, whole]],
+   built: "1824 to 1826, and a new building from 1884 to 1893",
+   text: "The court that kept the law of the French in the Prussian Rhineland. From 1933 to 1945 special courts of the Nazis sat here and passed more than 120 sentences of death for political reasons.",
+   wiki: "de:Justizgebäude_am_Appellhofplatz"}
+- {id: alte-wache, name: Alte Wache, osm: w111265518, turn: 171, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: {kind: hipped, pitch: 20, colour: slate}}, phases: [[1841, 1943, whole], [1943, 1955, ruin], [1955, now, whole]],
+   built: "1840 to 1841", text: "One of three guardhouses that the Prussian army built in the city in those years. This one stands beside the Armoury, and shows of the City Museum were held in it.", wiki: "de:Alte_Wache_(Köln)"}
+- {id: malakoff-tower, name: Malakoff Tower, osm: w36785190, turn: 91, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 12, height: 20, stone: false}, phases: [[1855, now, whole]],
+   built: "1852 to 1855", text: "A brick tower with which the Prussian army guarded the entrance to the harbour. An iron swing bridge beside it opened the way for ships.", wiki: "de:Malakoffturm_(Köln)"}
+- {id: fort-one, name: Fort I, osm: w24027004, turn: 149, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: brick, roof: grass}, phases: [[1830, now, whole]],
+   built: "a work of 1830, made into Fort I from 1841 to 1847", text: "One of the forts that Prussia set in a ring in front of the medieval wall. The treaty of Versailles had the fortress taken down after 1919. The park around Fort I is of 1914 and has been called the Peace Park since 1985.", wiki: "de:Friedenspark_(Köln)", also: ["de:Festungsring_Köln"]}
+- {id: fort-ten, name: Fort X, osm: w155422545, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, roof: grass}, phases: [[1825, now, whole]],
+   built: "1819 to 1825", text: "A fort of the inner ring on the north side of the city. A rose garden was laid out on its rampart in 1919 and 1920.", wiki: "de:Festungsring_Köln"}
+- {id: fort-four, name: Fort IV, osm: w26718115, turn: 223, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: brick, roof: grass}, phases: [[1825, now, whole]],
+   built: "1822 to 1825", text: "The city made the Volksgarten, its people's park, around this fort from 1887 to 1889.", wiki: "de:Volksgarten_(Köln)", also: ["de:Festungsring_Köln"]}
+- {id: cathedral-bridge, name: Cathedral Bridge, at: [50.94139, 6.96570], turn: 90, rank: 2, evidence: inferred,
+   shape: {kind: trussed, length: 413, spans: 4, width: 17, deck: 15, height: 9}, phases: [[1859, 1909, whole]],
+   built: "1855 to 1859",
+   text: "The first fixed bridge at Cologne since the Romans', in line with the cathedral. Trains and carts crossed side by side between nets of iron bars that looked like a cage, and gates of iron could close its ends. People called it the Mousetrap.",
+   wiki: "de:Dombrücke"}
+- {id: hohenzollern-bridge, name: Hohenzollern Bridge, at: [50.94144, 6.96570], turn: 90, rank: 1, evidence: standing,
+   shape: {kind: bowstring, length: 409, spans: 3, width: 30, deck: 15, height: 24}, phases: [[1911, 1945, whole], [1948, now, whole]],
+   built: "1907 to 1911, rebuilt from 1946 to 1959, a third row of arches in 1989",
+   text: "The busiest railway bridge in Germany. German soldiers blew it up on 6 March 1945, when American troops had reached the city. Trains ran again in 1948. It had a road beside the tracks and stone towers at its ends until the war. Couples hang padlocks on its railings.",
+   wiki: "de:Hohenzollernbrücke_(Köln)"}
+- {id: main-station, name: Main Station, osm: w461757215, turn: 236, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 24, wall: glass, roof: lead}, phases: [[1859, 1892, whole, {kind: shed, width: 60, depth: 130, height: 16, spans: 1, face: stone}], [1894, 1944, whole], [1944, 1950, ruin], [1950, now, whole]],
+   built: "1857 to 1859, and in its present form from 1889 to 1894",
+   text: "The great hall of steel over the tracks is 255 metres long, and its middle span 64 metres wide. The station was put right beside the cathedral, so that trains could cross the bridge in line with it. Its front building is of 1957.",
+   wiki: "de:Köln_Hauptbahnhof"}
+- {id: deutz-suspension-bridge, name: Deutz Suspension Bridge, at: [50.93645, 6.96596], turn: 85, rank: 2, evidence: inferred,
+   shape: {kind: hanging, length: 185, side: 92, width: 18, deck: 12, height: 30}, phases: [[1915, 1945, whole]],
+   built: "1913 to 1915",
+   text: "A suspension bridge for trams, carts and people. It was named after President Hindenburg in 1935. It fell into the Rhine in February 1945 while it was being repaired, full of refugees and army cars. The bridge of 1948 on its place is a box girder of steel.",
+   wiki: "de:Deutzer_Brücke"}
+- {id: south-bridge, name: South Bridge, at: [50.91715, 6.97345], turn: 70, rank: 2, evidence: standing,
+   shape: {kind: bowstring, length: 368, spans: 3, width: 12, deck: 15, height: 24}, phases: [[1910, 1945, whole], [1950, now, whole]],
+   built: "1906 to 1910, rebuilt in 1950",
+   text: "A bridge for goods trains with three arches of steel. Bombs brought it down on 6 January 1945.", wiki: "de:Südbrücke_(Köln)"}
+- {id: muelheim-bridge, name: Mülheim Bridge, at: [50.96455, 6.99470], turn: 118, rank: 2, evidence: standing,
+   shape: {kind: hanging, length: 315, side: 91, width: 27, deck: 15, height: 52}, phases: [[1929, 1944, whole], [1951, now, whole]],
+   built: "1927 to 1929 and 1949 to 1951",
+   text: "The first bridge here, with a span of 315 metres, was the longest in the world of those that anchor their cables in their own deck. The army had already put explosives on it, and a bomb set them off in October 1944. A bridge of boats crossed the river here from 1888 to 1927.",
+   wiki: "de:Mülheimer_Brücke"}
+- {id: rodenkirchen-bridge, name: Rodenkirchen Bridge, at: [50.89975, 6.99060], turn: 36, rank: 2, evidence: standing,
+   shape: {kind: hanging, length: 378, side: 94, width: 27, deck: 15, height: 59}, phases: [[1941, 1945, whole], [1954, 1994, whole], [1994, now, whole, {kind: hanging, length: 378, side: 94, width: 52, deck: 15, height: 59}]],
+   built: "1938 to 1941, rebuilt from 1952 to 1954, doubled from 1990 to 1994",
+   text: "A bridge of the motorway round the city. It fell on 28 January 1945 after air raids. A twin was built against its side for the traffic of the 1990s.",
+   wiki: "de:Rheinbrücke_Köln-Rodenkirchen"}
+- {id: severin-bridge, name: Severin Bridge, at: [50.93085, 6.96790], turn: 79, rank: 1, evidence: standing,
+   shape: {kind: schraegseil, length: 691, width: 30, deck: 16, high: 77, at: 120}, phases: [[1959, now, whole]],
+   built: "1956 to 1959",
+   text: "A steel bridge that hangs from one tower shaped like an A near the right bank, so that nothing competes with the cathedral. At least five workers died in September 1956 when a caisson for its pier tilted.",
+   wiki: "de:Severinsbrücke"}
+
+# Churches and buildings of the growing city
+- {id: glockengasse-synagogue, name: Glockengasse Synagogue, at: [50.93824, 6.95280], turn: 175, rank: 2, evidence: inferred,
+   shape: {kind: domed, width: 28, depth: 30, height: 16, cross: true, dome: {diameter: 11, top: 38, surface: gold}, corners: {diameter: 3, top: 24, surface: gold}, colour: ochre}, phases: [[1861, 1938, whole]],
+   built: "until August 1861",
+   text: "A synagogue in a Moorish style, by Ernst Friedrich Zwirner, who led the work on the cathedral. The banker Abraham Oppenheim paid for it. Nazis burned it in the night of 9 November 1938. The opera house stands beside its site, and a plaque there recalls it.",
+   wiki: "de:Synagoge_Glockengasse"}
+- {id: roonstrasse-synagogue, name: Roonstraße Synagogue, osm: w218771692, turn: 42, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, wall: travertine, roof: {kind: gable, pitch: 45, colour: slate}, towers: [{at: [0, 0], side: 13, height: 36}]}, phases: [[1899, 1938, whole], [1938, 1959, ruin], [1959, now, whole]],
+   built: "1895 to 1899, rebuilt from 1957 to 1959",
+   text: "The large synagogue of the New Town. It was burned in November 1938 and rebuilt after the war; Chancellor Konrad Adenauer, once the city's mayor, had pressed for it. Pope Benedict XVI visited it in 2005.",
+   wiki: "de:Synagoge_Köln"}
+- {id: trinitatis, name: Trinitatis Church, osm: w161720374, turn: 82, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, roof: {kind: gable, pitch: 25, colour: slate}, towers: [{at: [-13, 9], side: 5, height: 41}]}, phases: [[1860, 1943, whole], [1943, 1965, ruin], [1965, now, whole]],
+   built: "1857 to 1860", text: "The first church in Cologne that was built for Protestants.", wiki: "de:Trinitatiskirche_(Köln)"}
+- {id: christuskirche, name: Christuskirche, osm: w258875335, turn: 121, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 14, depth: 33, height: 14, side: 9, top: 77, tip: spire}, phases: [[1894, 1944, whole, {kind: steeple, width: 24, depth: 50, height: 20, side: 9, top: 77, tip: spire}], [1951, 2014, whole], [2016, now, whole]],
+   built: "1891 to 1894; its nave replaced by a new building in 2016", text: "A Protestant church of the New Town, whose tower of 77 metres outlived the bombs. A plain hall took the place of the nave in 1951. Flats and offices with a church room between them have leaned against it since 2016.", wiki: "de:Christuskirche_(Köln)"}
+- {id: st-agnes, name: St Agnes, osm: w155424472, turn: 183, rank: 2, evidence: standing,
+   shape: {kind: steeple, width: 34, depth: 80, height: 32, side: 12, top: 61, tip: none}, phases: [[1901, 1944, whole], [1944, 1958, ruin], [1958, now, whole]],
+   built: "1896 to 1901", text: "The second largest church of Cologne after the cathedral. The landowner Peter Joseph Roeckerath paid for it and named it after his wife.", wiki: "de:St._Agnes_(Köln)"}
+- {id: herz-jesu, name: Herz Jesu, osm: w27610708, turn: 51, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: travertine, roof: {kind: gable, pitch: 45, colour: slate}, towers: [{at: [20, 14], side: 9, height: 58}]}, phases: [[1909, 1944, whole], [1944, 1957, ruin], [1957, now, whole]],
+   built: "1893 to 1900, tower from 1906 to 1909", text: "A church on the Ring. Its nave was destroyed in 1944 and 1945 and built again from 1953 to 1957. The tower is the old one.", wiki: "de:Herz-Jesu-Kirche_(Köln)"}
+- {id: st-heribert, name: St Heribert, osm: w20353552, turn: 272, rank: 3, evidence: standing,
+   shape: {kind: romanik, width: 28, depth: 70, height: 24, choir: trefoil, pair: [8, 40, 56], at: west, crossing: [12, 32, 42, 8]}, phases: [[1896, 1944, whole], [1944, 1951, ruin], [1951, now, whole]],
+   built: "1891 to 1896", text: "The parish church of Deutz, called the Cathedral of Deutz. It holds the shrine of Archbishop Heribert, which came from the old abbey church.", wiki: "de:St._Heribert_(Köln)"}
+- {id: st-paul, name: St Paul, osm: w202844056, turn: 215, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: travertine, roof: {kind: gable, pitch: 50, colour: slate}, towers: [{at: [-14, -20], side: 9, height: 50}]}, phases: [[1908, 1944, whole], [1944, 1953, ruin], [1953, now, whole]],
+   built: "1906 to 1908", text: "A church of the southern New Town in Gothic forms. The three points of its tower were not built again after the war.", wiki: "de:St._Paul_(Köln)"}
+- {id: st-clemens-muelheim, name: St Clemens in Mülheim, osm: w38078899, turn: 284, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: {kind: gable, pitch: 45, colour: slate}, towers: [{at: [-10, 3], side: 6, height: 34}]}, phases: [[1255, 1720, whole, {kind: romanik, width: 12, depth: 24, height: 10, choir: apse}], [1720, 1944, whole], [1944, 1952, ruin], [1952, now, whole]],
+   built: "a church here by 1255, enlarged until 1720; tower restored in 1755", text: "The boatmen's church of Mülheim, a town of its own that belonged to the dukes of Berg, Cologne's rivals, until it joined the city in 1914.", wiki: "de:St._Clemens_(Köln-Mülheim)"}
+- {id: st-engelbert, name: St Engelbert, osm: w323315361, turn: 236, rank: 3, evidence: standing,
+   shape: {kind: tent, diameter: 34, height: 20, cone: true}, phases: [[1932, now, whole]],
+   built: "1930 to 1932", text: "Dominikus Böhm's church of brick and concrete vaults, one of the first modern churches in Germany.", wiki: "de:St._Engelbert_(Köln)"}
+- {id: hohenstaufenbad, name: Hohenstaufen Baths, at: [50.93410, 6.93870], turn: 260, rank: 3, evidence: inferred,
+   shape: {kind: palace, width: 60, depth: 80, height: 14, courts: 1, wing: 20, colour: brick, roof: lead}, phases: [[1885, 1943, whole], [1943, 1958, ruin]],
+   built: "1884 to 1885", text: "The first great public baths of the city, on the new Ring. They were damaged in the war and pulled down in 1958.", wiki: "de:Hohenstaufenbad"}
+- {id: opera-ring, name: Opera House on the Ring, at: [50.93610, 6.93830], turn: 85, rank: 2, evidence: inferred,
+   shape: {kind: domed, width: 50, depth: 85, height: 24, porticos: 1, dome: {diameter: 22, top: 40, surface: lead}, colour: grey}, phases: [[1902, 1944, whole], [1944, 1958, ruin]],
+   built: "1899 to 1902", text: "An opera house for 1,800 people outside the Hahnen Gate. Bombs wrecked it in the spring of 1944. It could still have been rebuilt, but it was pulled down in 1958.", wiki: "de:Opernhaus_am_Habsburgerring"}
+- {id: flora, name: Flora, osm: w363009217, turn: 133, rank: 2, evidence: standing,
+   shape: {kind: crystal, width: 57, depth: 30, height: 18}, phases: [[1864, 1914, whole], [1914, now, whole, {kind: palace, width: 75, depth: 36, height: 12, courts: 0, wing: 16, colour: plaster, roof: lead}]],
+   built: "1864, rebuilt in stone in 1914 and 2014", text: "The palace of glass of a garden laid out by Peter Joseph Lenné in the 1860s. It is the botanical garden of the city today.", wiki: "de:Flora_(Köln)"}
+- {id: zoo-elephant-house, name: Old Elephant House of the Zoo, osm: w235012742, turn: 133, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 40, depth: 16, height: 9, dome: {diameter: 9, top: 18, surface: green}, colour: yellow}, phases: [[1863, now, whole]],
+   built: "1863 for giraffes and antelopes, enlarged for the elephants in 1874", text: "The zoo of Cologne opened in July 1860 and is the third oldest in Germany. Its old elephant house borrows its forms from temples of India.", wiki: "de:Kölner_Zoo"}
+- {id: high-court, name: Higher Regional Court, osm: r1865779, turn: 1, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 25, wall: travertine, roof: {kind: hipped, pitch: 40, colour: slate}}, phases: [[1911, now, whole]],
+   built: "1907 to 1911", text: "The court of appeal moved into this large building in the New Town in October 1911.", wiki: "de:Oberlandesgericht_Köln"}
+- {id: rheinau-warehouse, name: Siebengebirge Warehouse, osm: w27169202, turn: 85, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, roof: {kind: gable, pitch: 45, colour: slate}}, phases: [[1910, now, whole]],
+   built: "1909 to 1910", text: "The long storehouse of the Rheinau Harbour, with seven pointed gables that people compare to the Seven Hills up the river. The harbour of 1898 became a quarter of flats, offices and museums after 2000.", wiki: "de:Rheinauhafen"}
+- {id: chocolate-museum, name: Chocolate Museum, osm: w334606061, turn: 357, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 16, wall: glass, roof: lead}, phases: [[1898, 1993, whole, {kind: block, width: 36, depth: 48, height: 14, style: brick, roof: slate}], [1993, now, whole]],
+   built: "1993, beside the customs house of 1898", text: "A museum in the shape of a ship at the tip of the harbour, founded by the chocolate maker Hans Imhoff. Stollwerck made chocolate in the south of the city from the 19th century.", wiki: "de:Schokoladenmuseum_Köln"}
+- {id: bismarck-tower, name: Bismarck Tower, osm: w262841131, turn: 80, rank: 3, evidence: standing,
+   shape: {kind: monument, width: 11, depth: 9, height: 27}, phases: [[1903, now, whole]],
+   built: "1902 to 1903", text: "A tower of 27 metres by the Rhine with the figure of Bismarck as a knight. The chocolate maker Heinrich Stollwerck paid for a large part of it.", wiki: "de:Bismarckturm_(Köln)"}
+- {id: helios-tower, name: Helios Tower, osm: w338873037, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: spire, diameter: 6, height: 44, cap: dome, stone: red}, phases: [[1895, now, whole]],
+   built: "end of the 19th century", text: "A lighthouse 44 metres high far from any sea. The Helios electric company of Ehrenfeld used it to try out lamps and to show what it made.", wiki: "de:Helios_(Elektrotechnikunternehmen)"}
+
+# The city of Adenauer and the years of the Nazis
+- {id: hansa-tower, name: Hansahochhaus, osm: w90655214, turn: 240, rank: 2, evidence: standing,
+   shape: {kind: block, width: 20, depth: 18, height: 65, style: brick}, phases: [[1925, now, whole]],
+   built: "1924 to 1925", text: "An office tower of 17 floors, 65 metres high. For a short time it was the tallest building of its kind in Europe.", wiki: "de:Hansahochhaus"}
+- {id: bastei, name: Bastei, osm: w32726156, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: spire, diameter: 22, height: 14, cap: cone, stone: stone}, phases: [[1924, 1943, whole], [1958, now, whole]],
+   built: "1924, rebuilt in 1958", text: "A round restaurant that hangs out over the Rhine, over the wall of the old fortress.", wiki: "de:Bastei_(Köln)"}
+- {id: fair-halls, name: Rhine Halls, osm: r3781535, turn: 277, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, wall: brick, roof: flat}, phases: [[1924, 1928, whole, {kind: shed, width: 220, depth: 180, height: 12, spans: 6, face: brick}], [1928, 1944, whole], [1944, 1950, ruin], [1950, now, whole]],
+   built: "halls of 1924, brick fronts of 1928",
+   text: "The halls of the trade fair, which Mayor Konrad Adenauer opened in May 1924. Jews, Sinti and Roma were held here from 1940 on before trains took them away to the camps in the east, where most were killed. A television company has used the halls since 2010.",
+   wiki: "de:Rheinhallen", also: ["de:Koelnmesse"]}
+- {id: fair-tower, name: Fair Tower, osm: w32878250, turn: 277, rank: 2, evidence: standing,
+   shape: {kind: tower, side: 10, height: 80, steps: 2}, phases: [[1928, now, whole]],
+   built: "1928, for the Pressa", text: "A brick tower of 85 metres, built for the great show of the press of 1928, to which 43 countries came.", wiki: "de:Messeturm_Köln"}
+- {id: staatenhaus, name: Staatenhaus, osm: w4532739, turn: 27, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: brick, roof: flat}, phases: [[1928, now, whole]],
+   built: "1927 to 1928", text: "A curved hall in which other countries showed their newspapers at the Pressa. The opera played in it from 2015 to 2026 while its own house was being repaired.", wiki: "de:Pressa", also: ["de:Oper_Köln"]}
+- {id: stadium, name: Müngersdorf Stadium, at: [50.93345, 6.87513], turn: 5, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 220, width: 180, height: 33, field: [105, 68], roof: true}, phases: [[1923, 1973, whole, {kind: stadium, length: 230, width: 160, height: 9, field: [105, 68]}], [1975, 2002, whole, {kind: stadium, length: 260, width: 210, height: 22, field: [105, 68], roof: true}], [2004, now, whole]],
+   built: "1923, 1975 and 2004", text: "The football ground of 1. FC Köln. The first stadium was laid out on land that the taking down of the fortress had set free. Games of the World Cup of 2006 were played in the present one.", wiki: "de:Rheinenergiestadion"}
+- {id: university, name: University, osm: r3472110, turn: 68, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, wall: travertine, roof: flat}, phases: [[1934, now, whole]],
+   built: "1929 to 1934", text: "The university of 1388, founded by the city itself, was closed by the French in 1798. The city opened it again in 1919. This is its main building.", wiki: "de:Universität_zu_Köln"}
+- {id: el-de-haus, name: EL-DE Haus, osm: w328487148, turn: 176, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 19, wall: travertine, roof: {kind: hipped, pitch: 35, colour: slate}}, phases: [[1935, now, whole]],
+   built: "1934 to 1935", text: "The secret police of the Nazis, the Gestapo, had its office here from 1935 to 1945. People were tortured in the cellar, and many were hanged in the yard. Some 1,800 writings of prisoners are left on the walls of the cells. It is a memorial and a museum now.", wiki: "de:EL-DE-Haus"}
+- {id: disch-house, name: Disch House, at: [50.93807, 6.95414], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: block, width: 44, depth: 24, height: 24, style: flats}, phases: [[1930, now, whole]],
+   built: "1929 to 1930", text: "An office house with a curved front of bands of windows and pale stone, a work of the modern style of the 1920s.", wiki: "de:Disch-Haus"}
+- {id: bayer-cross, name: Bayer Cross, at: [51.02219, 6.98847], turn: 255, rank: 3, evidence: standing,
+   shape: {kind: wheel, diameter: 51, height: 105}, phases: [[1933, 1944, whole, {kind: wheel, diameter: 72, height: 118}], [1958, now, whole]],
+   built: "1933 and 1958", text: "The sign of the Bayer works at Leverkusen, a cross in a ring of lamps, 51 metres across. The first one, of 72 metres, hung between two chimneys and was switched off in 1939, when the war began.", wiki: "de:Bayer-Kreuz"}
+
+# The rebuilt city
+- {id: opera, name: Opera House, osm: w23566809, turn: 96, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: concrete, roof: flat, towers: [{at: [-14, 18], side: 18, height: 34}, {at: [-14, -18], side: 18, height: 34}]}, phases: [[1957, now, whole]],
+   built: "1954 to 1957", text: "Wilhelm Riphahn's opera house with sloping blocks for its workshops, built on ground cleared by the bombs. It was closed for repairs in 2012, and the work took until 2026.", wiki: "de:Oper_Köln"}
+- {id: playhouse, name: Playhouse, osm: w23566808, turn: 97, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: concrete, roof: flat}, phases: [[1962, now, whole]],
+   built: "1962", text: "The theatre beside the opera, by the same architect. A petition of citizens stopped a plan to pull it down in 2010.", wiki: "de:Schauspiel_Köln"}
+- {id: four-slabs, name: Vierscheibenhaus, osm: w23567654, turn: 171, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 30, wall: glass, roof: flat}, phases: [[1970, now, whole]],
+   built: "1966 to 1970", text: "Offices of the West German Broadcasting Corporation, in four long slabs that lie beside and over one another, 165 metres from end to end.", wiki: "de:Vierscheibenhaus"}
+- {id: gerling, name: Gerling Tower, osm: w38246021, turn: 3, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 56, wall: travertine, roof: flat}, phases: [[1953, now, whole]],
+   built: "1953", text: "The tower of an insurance company, whose offices around it made up a quarter of their own. The sculptor Arno Breker, who had worked for the Nazis, had a hand in its design.", wiki: "de:Gerling-Konzern"}
+- {id: cable-car, name: Cable Car, at: [50.95360, 6.97700], turn: 137, rank: 3, evidence: standing,
+   shape: {kind: hanging, length: 480, side: 220, width: 2, deck: 32, height: 50}, phases: [[1957, now, whole]],
+   built: "1957, for the Federal Garden Show", text: "It runs 935 metres from the zoo to the Rhine Park. It is drawn as a thin hanging bridge.", wiki: "de:Kölner_Seilbahn"}
+- {id: germanic-museum, name: Romano-Germanic Museum, osm: r965473, turn: 179, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: concrete, roof: flat}, phases: [[1974, now, whole]],
+   built: "1967 to 1974", text: "The museum of Roman Cologne, over the floor of the house with the Dionysus mosaic. It holds the tomb of Poblicius and one of the largest collections of Roman glass. It has been closed for repairs since 2019.", wiki: "de:Römisch-Germanisches_Museum"}
+- {id: museum-ludwig, name: Museum Ludwig and Philharmonie, osm: w10154135, turn: 200, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 20, wall: travertine, roof: {kind: gable, pitch: 25, colour: slate}}, phases: [[1986, now, whole]],
+   built: "1980 to 1986", text: "A museum of modern art under roofs like waves of zinc. The city's concert hall lies below the ground beside it; guards keep people off the square above it during concerts, because steps can be heard inside.", wiki: "de:Museum_Ludwig", also: ["de:Kölner_Philharmonie"]}
+- {id: old-archive, name: City Archive, at: [50.93080, 6.95720], turn: 262, rank: 2, evidence: standing,
+   shape: {kind: block, width: 26, depth: 48, height: 21, style: concrete}, phases: [[1971, 2009, whole], [2009, 2011, ruin]],
+   built: "1969 to 1971",
+   text: "The largest city archive north of the Alps, with papers of more than a thousand years. On 3 March 2009 it fell into a pit of the underground railway that was being built in front of it, with two houses beside it. Two people died. Most of the papers were dug out of the rubble and are still being repaired.",
+   wiki: "de:Historisches_Archiv_mit_Rheinischem_Bildarchiv"}
+- {id: new-archive, name: New City Archive, osm: r6743208, turn: 47, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: travertine, roof: flat}, phases: [[2021, now, whole]],
+   built: "2016 to 2021", text: "The house of the city's archive since September 2021, twelve years after the old one fell down.", wiki: "de:Historisches_Archiv_mit_Rheinischem_Bildarchiv"}
+- {id: colonia-house, name: Colonia House, osm: w1371910972, turn: 286, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 147, wall: concrete, roof: flat, storey: 3}, phases: [[1973, now, whole]],
+   built: "1970 to 1973", text: "The tallest block of flats in Europe until 1976, 147 metres high, by the Rhine in Riehl.", wiki: "de:Colonia-Haus"}
+- {id: uni-center, name: Uni-Center, osm: w32648088, turn: 34, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 100, wall: concrete, roof: flat, storey: 3}, phases: [[1973, now, whole]],
+   built: "1971 to 1973", text: "Joined towers of up to 134 metres near the university, one of the largest blocks of flats in Europe.", wiki: "de:Uni-Center_(Köln)"}
+- {id: ring-tower, name: Ringturm, osm: w200069869, turn: 18, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 98, wall: concrete, roof: flat, storey: 3}, phases: [[1973, now, whole]],
+   built: "1973", text: "A tower at Ebertplatz, 109 metres high with its top.", wiki: "de:Ringturm_(Köln)"}
+- {id: court-tower, name: Justizzentrum, osm: r17625170, turn: 115, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 40, wall: concrete, roof: flat, towers: [{at: [0, 0], side: 34, height: 100, flat: true}]}, phases: [[1981, now, whole]],
+   built: "until 1981", text: "The tower of the regional and local courts, 105 metres high.", wiki: "de:Justizzentrum_Köln"}
+- {id: colonius, name: Colonius, osm: w515897895, turn: 0, rank: 1, evidence: standing,
+   shape: {kind: tvtower, diameter: 15, height: 266, pod: [150, 172, 40]}, phases: [[1981, now, whole]],
+   built: "1978 to 1981", text: "The telecommunications tower, 266 metres high since a new aerial was put on it. Its viewing platform has been closed since 1999.", wiki: "de:Colonius"}
+- {id: dw-tower, name: Deutsche Welle Tower, at: [50.90275, 6.96108], turn: 160, rank: 3, evidence: standing,
+   shape: {kind: block, width: 60, depth: 34, height: 120, style: glass}, phases: [[1980, 2019, whole], [2019, 2021, whole, {kind: block, width: 60, depth: 34, height: 60, style: concrete}]],
+   built: "1974 to 1980", text: "The house of Germany's foreign broadcaster until it moved to Bonn, one reason being the asbestos in it. It was taken down from the top between 2019 and 2021, the tallest building ever pulled down in Germany.", wiki: "de:Funkhaus_am_Raderberggürtel"}
+- {id: radio-tower, name: Deutschlandfunk, osm: w262753492, turn: 161, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: concrete, roof: flat, towers: [{at: [0, 0], side: 28, height: 98, flat: true}]}, phases: [[1980, now, whole]],
+   built: "1974 to 1980", text: "The house of the national radio, planned together with the tower of Deutsche Welle beside it.", wiki: "de:Deutschlandfunk", also: ["de:Funkhaus_am_Raderberggürtel"]}
+- {id: lufthansa-tower, name: Lanxess Tower, osm: w32877606, turn: 265, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: glass, roof: flat, towers: [{at: [0, 0], side: 30, height: 95, flat: true}]}, phases: [[1970, now, whole]],
+   built: "opened in 1970, rebuilt until 2013", text: "The seat of the airline Lufthansa until 2007, and of a chemical company since 2013. It stands where Constantine's bridge reached the fort of Divitia.", wiki: "de:Lanxess_Tower"}
+- {id: koelnturm, name: KölnTurm, osm: w23113718, turn: 172, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 148, wall: glass, roof: flat, storey: 4}, phases: [[2001, now, whole]],
+   built: "1999 to 2001", text: "The tallest office tower of the city, 148 metres high and 165 with its mast, in the MediaPark, a quarter laid out on an old goods yard.", wiki: "de:Kölnturm"}
+- {id: koelntriangle, name: KölnTriangle, osm: w21113435, turn: 300, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 103, wall: glass, roof: flat, storey: 4}, phases: [[2006, now, whole]],
+   built: "2004 to 2006", text: "A tower of 103 metres opposite the cathedral, with a platform for visitors. While it was being built, UNESCO put the cathedral on its list of World Heritage in danger, because towers here would spoil the view of it.", wiki: "de:Kölntriangle"}
+- {id: arena, name: Cologne Arena, osm: w7827669, turn: 279, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 28, wall: glass, roof: lead}, phases: [[1998, now, whole]],
+   built: "1996 to 1998", text: "A hall for some 20,000 people under an arch of steel, which is not drawn. People call it the Henkelmännchen, a lunch pot with a handle.", wiki: "de:Lanxess_Arena"}
+- {id: musical-dome, name: Musical Dome, osm: w16367389, turn: 21, rank: 3, evidence: standing,
+   shape: {kind: tent, diameter: 62, height: 27, masts: 4}, phases: [[1996, now, whole]],
+   built: "1996", text: "A theatre in a blue tent beside the station, meant to stand for a few years.", wiki: "de:Musical_Dome"}
+- {id: world-city-house, name: Weltstadthaus, osm: w23568054, turn: 181, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 34, wall: glass, roof: lead}, phases: [[2005, now, whole]],
+   built: "2005", text: "Renzo Piano's department store of glass and wood on Schildergasse, called the Whale, beside the Antoniterkirche.", wiki: "de:Weltstadthaus_(Köln)"}
+- {id: wallraf, name: Wallraf-Richartz Museum, osm: w334084512, turn: 2, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 28, wall: travertine, roof: flat}, phases: [[2001, now, whole]],
+   built: "2001", text: "The city's collection of old paintings, begun with the gift of the scholar Ferdinand Franz Wallraf of 1824. The temple of Mars may have stood here.", wiki: "de:Wallraf-Richartz-Museum_&_Fondation_Corboud"}
+- {id: kolumba, name: Kolumba, osm: w23799547, turn: 176, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 17, wall: brick, roof: flat, towers: [{at: [8, 8], side: 14, height: 24, flat: true}]}, phases: [[2007, now, whole]],
+   built: "2003 to 2007", text: "The art museum of the archbishopric, by Peter Zumthor. Its pale brick walls rise from the ruins of the church of St Kolumba and shelter the diggings and the chapel of 1950.", wiki: "de:Kolumba_(Museum)"}
+- {id: crane-house-north, name: Crane House North, osm: r3138412, turn: 77, rank: 1, evidence: standing, shape: &kran {kind: kranhaus, width: 34, depth: 70, height: 62, arm: 22}, phases: [[2010, now, whole]],
+   built: "2008 to 2010", text: "One of three towers like cranes that reach out over the quay of the Rheinau Harbour. This one holds flats.", wiki: "de:Kranhäuser"}
+- {id: crane-house-middle, name: Crane House Middle, osm: r184729, turn: 76, rank: 1, evidence: standing, shape: *kran, phases: [[2008, now, whole]],
+   built: "2006 to 2008", text: "The first of the three to be finished, with offices, 62 metres high.", wiki: "de:Kranhäuser"}
+- {id: crane-house-south, name: Crane House South, osm: r184725, turn: 75, rank: 1, evidence: standing, shape: *kran, phases: [[2009, now, whole]],
+   built: "opened in May 2009", text: "The southern one of the three towers of the Rheinau Harbour, with offices.", wiki: "de:Kranhäuser"}
+- {id: central-mosque, name: Central Mosque, osm: w151467218, turn: 127, rank: 1, evidence: standing,
+   shape: {kind: domed, width: 46, depth: 46, height: 14, dome: {diameter: 26, top: 35, surface: lead}, colour: grey}, phases: [[2017, now, whole]],
+   built: "2009 to 2017", text: "The mosque of the Turkish-Islamic union DITIB in Ehrenfeld, with shells of concrete and two minarets of 55 metres. It was disputed while it was planned: a far-right group protested against it.", wiki: "de:DITIB-Zentralmoschee_Köln", also: ["de:Ehrenfeld_(Köln)"]}

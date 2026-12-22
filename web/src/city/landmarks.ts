@@ -2,6 +2,7 @@
 // recipe. What a recipe leaves out, such as the number of steps or the pitch of a roof, follows the usual one of its kind.
 
 import earcut from 'earcut';
+import { antiochene } from './antioch';
 import { windmill } from './amsterdam';
 import { campanile } from './venice';
 import { halletoren, kerk, kraan, raadhuis, staakmolen, stadspoort } from './bruges';
@@ -26,6 +27,7 @@ import { boulders, daga, monoliths, stonecone } from './zimbabwe';
 import { caballitos, ciudadela, huaca } from './chimu';
 import { beehive, liongate, palatial, postern, rundbau, shaftgraves } from './mycenae';
 import { assunta, conca, fonte, mangia, nuovo, portone, pubblico } from './siena';
+import { bentpyramid, heap, lying, niched, qasr, sedcourt, steppyramid, suntemple } from './memphis';
 import { battistero, comune, fiore, giotto, ottagono, PIETRAFORTE, shopbridge, toscana } from './florence';
 import { khmer } from './angkor';
 import { balloons, compound, talud } from './teotihuacan';
@@ -74,11 +76,16 @@ import { caracol, dais, guerreros, hypostyle, kukulkan, pelota, puuc } from './c
 import { aedicula, crossdomes, necropolis } from './ephesus';
 import { assyrian, hadba, mawsili } from './nineveh';
 import { adivino, chultun, portal, range } from './uxmal';
+import { ahuehuete, arcaded, arrowhead, sunkcourt, velaria, zapotec } from './zapotec';
+import { kilns, lankan, mondop, phra, phum, prangs, pratu, wihan } from './sukhothai';
+import { dom, kranhaus, ratsturm, romanik, schraegseil, torburg } from './cologne';
 import { hittite } from './hattusa';
 import { basamento, casa, conduit, corbel, mansard, torre } from './palenque';
 import { harappan, khuhi, thul } from './mohenjo';
 import { horns, kouloura, lobed, minoan, theatral } from './knossos';
+import { haram } from './hebron';
 import { octagon, portico, sheds, shrine } from './portico';
+import { emarat, gonbad, hafezieh, khoda, saadieh, taq } from './shiraz';
 import { breaks, ragged, Remains } from './ruins';
 import { cavea, stade } from './seats';
 import { liberty, setback } from './newyork';
@@ -470,6 +477,42 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'range': return range(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'portal': return portal(out, shape, look);
     case 'chultun': return chultun(out, shape, look);
+    case 'antiochene': return antiochene(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'steppyramid': return steppyramid(out, shape, look);
+    case 'bentpyramid': return bentpyramid(out, shape, look);
+    case 'heap': return heap(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'suntemple': return suntemple(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'niched': return niched(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'lying': return lying(out, shape, look);
+    case 'qasr': return qasr(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'sedcourt': return sedcourt(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'gonbad': return gonbad(out, shape);
+    case 'hafezieh': return hafezieh(out, shape);
+    case 'khoda': return khoda(out, shape);
+    case 'emarat': return emarat(out, shape);
+    case 'taq': return taq(out, shape);
+    case 'saadieh': return saadieh(out, shape);
+    case 'haram': return haram(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'zapotec': return zapotec(out, shape, look);
+    case 'arrowhead': return arrowhead(out, shape, look);
+    case 'sunkcourt': return sunkcourt(out, shape, look);
+    case 'arcaded': return arcaded(out, shape, look);
+    case 'velaria': return velaria(out, shape, look);
+    case 'ahuehuete': return ahuehuete(out, shape, look);
+    case 'phum': return phum(out, shape, look);
+    case 'lankan': return lankan(out, shape, look);
+    case 'wihan': return wihan(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'mondop': return mondop(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'prangs': return prangs(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'kilns': return kilns(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'pratu': return pratu(out, shape, look);
+    case 'phra': return phra(out, shape, look);
+    case 'dom': return dom(out, shape);
+    case 'romanik': return romanik(out, shape);
+    case 'torburg': return torburg(out, shape);
+    case 'ratsturm': return ratsturm(out, shape);
+    case 'schraegseil': return schraegseil(out, shape);
+    case 'kranhaus': return kranhaus(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
