@@ -355,6 +355,11 @@ BUKHARA = City("bukhara", 39.7700, 64.4340, first=-499, low=100.0, base=220.0)
 # Malan bridge over the Hari Rud lie on its ground. The valley lies about 920 m up and the hills in the north rise above 1,300.
 HERAT = City("herat", 34.3350, 62.2000, first=-499, low=800.0, base=920.0)
 
+# On the south bank of the Perfume River across from the citadel, so that the tombs of Gia Long and Minh Mạng in the hills to the south,
+# the fort and the beach of Thuận An on the sea to the north, Hóa Châu and the lagoon lie on its ground, and the whole citadel on the
+# finer ground in the middle.
+HUE = City("hue", 16.4640, 107.5870, first=-299)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

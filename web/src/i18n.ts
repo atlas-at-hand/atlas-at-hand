@@ -263,6 +263,7 @@ const en = {
   'cityEnterText.stockholm': 'See Stockholm rise with the land on its islands between the lake and the sea, from the Bronze Age to today, up close.',
   'cityEnterText.tokyo': 'See Edo grow around its castle and become Tokyo, up close.',
   'cityEnterText.kyoto': 'See Heian-kyō laid out on its grid and Kyoto grow among its temples, up close.',
+  'cityEnterText.hue': 'See the capital of the Nguyễn grow by the Perfume River, with its citadel, palaces and the tombs of the emperors, up close.',
   'cityEnterText.hanoi': 'See Cổ Loa, the citadel of Thăng Long and the old quarter by the Red River grow into Hanoi, up close.',
   'cityEnterText.nara': 'See Heijō-kyō laid out on its grid among the tombs and rice fields, its temples rise and its palace go back to fields, up close.',
   'cityEnterText.isfahan': 'See Isfahan grow from Jay and Yahudiyya into the capital of Shah Abbas, up close.',

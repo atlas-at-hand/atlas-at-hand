@@ -44,8 +44,8 @@ HIGH, LARGE = 22.0, 600.0
 JOIN, SMOOTH, FAR_JOIN, FAR_SMOOTH = 2.0, 2.5, 4.0, 8.0
 
 
-def outlines(data_dir: Path, features: list[Feature], taken: set[str]) -> list[today.Outline]:
-    return baghdad.outlines(data_dir, features, taken, SOURCE_ID)
+def outlines(data_dir: Path, features: list[Feature], taken: set[str], source: str = SOURCE_ID) -> list[today.Outline]:
+    return baghdad.outlines(data_dir, features, taken, source)
 
 
 def buildings(rows: list[today.Outline], data_dir: Path, geography: dict, land: list) -> list[Building]:
@@ -76,10 +76,10 @@ def _tile(indices: list[int]) -> list[Building]:
     shared = common.SHARED
     geography = shared["geography"]
     with place.visit(shared["here"]):
-        old = prep(place.area(next(t for t in geography["towns"] if t["name"] == "Old quarter")["area"]))
+        old = prep(_areas([t for t in geography["towns"] if t["name"] in geography.get("old_town", ["Old quarter"])]))
         french = prep(_areas(geography["french"]))
         later = Growth(geography["later"], np.random.default_rng(indices[0]), before=25)
-        bombed = [(prep(place.area(b["area"])), place.year(b["year"])) for b in geography["bombed"]]
+        bombed = [(prep(place.area(b["area"])), place.year(b["year"]), b.get("share")) for b in geography["bombed"]]
         out = []
         for i in indices:
             row = shared["rows"][i]
@@ -99,8 +99,8 @@ def _tile(indices: list[int]) -> list[Building]:
                 # Most houses of before Đổi Mới made way for higher ones after it.
                 if year < 1986 and own.random() < (0.35 if french.contains(row.middle) else 0.6):
                     year = max(drawn, int(own.integers(1988, 2022)))
-            for area, when in bombed:
-                if area.contains(row.middle) and year <= when:
+            for area, when, share in bombed:
+                if area.contains(row.middle) and year <= when and (share is None or own.random() < share):
                     year = int(own.integers(when + 1, when + 12))
             kind, height, pitch = looks(row, year, float(shared["mean"][i]), french=french.contains(row.middle), rng=own)
             b = Building(row.shape, kind, height, min(year, 2025), place.NOW, seed=int(own.integers(1, 32000)))

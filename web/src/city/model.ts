@@ -617,6 +617,9 @@ export type Shape =
   | { kind: 'arg'; trace: [x: number, y: number][]; towers: [x: number, y: number, diameter: number, height: number][]; drop: number; height: number }
   /** A tiled minaret of the Timurids that stands alone, `narrow` across at its top, which leans `lean` metres to the west. As a ruin it is a stump. */
   | { kind: 'manar'; diameter: number; narrow: number; height: number; balconies?: 1 | 2; lean?: number }
+  /** Huế (hue.ts). A bridge of steel arches in a row, with the numbers of the spans that lie in the river, and bronze urns in a row. */
+  | { kind: 'bowstring'; length: number; spans: number; width: number; deck: number; height: number; down?: number[] }
+  | { kind: 'urns'; count: number; spacing: number; height: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte';

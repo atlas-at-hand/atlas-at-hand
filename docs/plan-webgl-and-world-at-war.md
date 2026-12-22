@@ -1045,6 +1045,17 @@ The city below the hills of the Hari Rud, from a town of the Persian kings in 50
 - **Speed** on an M1 MacBook with 8 GB while the map turns over the old city, in a large sharp window: 27 frames a second today (35 ms and 7.3 million triangles) and 29 in 1500 (32 ms, 5.7 million). It has not been measured on a real phone.
 - **Size:** 12 MB on disk for all dates. Deriving takes 70 seconds.
 
+## The city of Huế (2026-12-22)
+
+The last capital of the emperors of Vietnam, from villages by the Perfume River in 300 BCE to today in 30 stages: Lâm Ấp, the Cham rampart of Thành Lồi, the raid of 446, the towers of Liễu Cốc, the wedding gift of 1306, the fortress of Hóa Châu, Nguyễn Hoàng, the pagoda of Thiên Mụ, the lords at Kim Long and Phú Xuân, the Trịnh, Quang Trung, Gia Long and his citadel, Minh Mạng, Thiệu Trị, the tomb of Tự Đức, Thuận An in 1883, the fall of the capital in 1885, the bridge, the French town, the end of the empire, the burning of the palace in 1947, 1963, the battle of 1968, 1975, UNESCO in 1993 and the city of today.
+
+- **What is known:** 111 landmarks, those that stand on their outlines in OpenStreetMap where it has them. The citadel and the palace follow the map, and Hóa Châu's ramparts a survey by archaeologists. Two new shapes draw the bridge of Trường Tiền, with the spans that fell in 1904, 1946 and 1968, and the nine urns. Today's 97,896 houses are Overture's outlines, joined where they stand close together.
+- **What is estimated:** every ordinary house from before our time, the lines of Thành Lồi and of the lords' palaces, the river beds that the citadel was built over, the width of the lagoon's mouths in each age, which houses the battles destroyed, and the heights of the lost palaces.
+- **The plain:** wet rice lies only on ground that is low and level today (`derivations/hue/plain.py`), so that the hills of the tombs keep their woods. The map draws a city's own fields with the beds of wet rice where its ground says so (`paddies`).
+- **Known flaws:** the edges of the plain are squares of 52 metres, which show from straight above where scrub meets rice. The coast is today's in every age but for the mouths.
+- **Speed** on an M1 MacBook with 8 GB while the map turns over the palace, in a large sharp window: 27 frames a second today (34 ms and 5.6 million triangles) and 25 in 1880 (38 ms, 5.8 million). It has not been measured on a real phone.
+- **Size:** 11 MB on disk for all dates. Deriving takes 160 seconds.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

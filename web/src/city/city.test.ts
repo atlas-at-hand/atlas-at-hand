@@ -336,6 +336,15 @@ describe('shapes', () => {
     expect(top(arg, 'ruin').high).toBeLessThan(whole.high);
   });
 
+  it('raises the arches of Trường Tiền over its road, and lays a fallen span in the river', () => {
+    const bridge: Shape = { kind: 'bowstring', length: 402, spans: 6, width: 6.2, deck: 7, height: 13.5 };
+    expect(highest(bridge)).toBeGreaterThan(13);
+    expect(highest(bridge)).toBeLessThan(14.5);
+    // With every span down no arch is left at its height.
+    expect(highest({ ...bridge, down: [1, 2, 3, 4, 5, 6] })).toBeLessThan(highest(bridge) - 1);
+    expect(highest({ kind: 'urns', count: 9, spacing: 5.6, height: 2.6 })).toBeCloseTo(2.6, 1);
+  });
+
   it('stands the towers of a turned castle east and north of its place, where the pipeline put them, with square ones along the walls', () => {
     const fort: Shape = { kind: 'fort', wall: 8, towers: [[100, 0, 10, 20], [100, 40, 10, 20], [140, 40, 10, 20]] };
     const corners = (shape: Shape, turn: number) => {

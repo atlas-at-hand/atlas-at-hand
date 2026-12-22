@@ -7,6 +7,7 @@ import { campanile } from './venice';
 import { halletoren, kerk, kraan, raadhuis, staakmolen, stadspoort } from './bruges';
 import { ark, chorminor, darvoza, kalon, samanid, toqi } from './bukhara';
 import { arg, manar } from './herat';
+import { bowstring, urns } from './hue';
 import { battistero, comune, fiore, giotto, ottagono, PIETRAFORTE, shopbridge, toscana } from './florence';
 import { khmer } from './angkor';
 import { niche, tianshu } from './luoyang';
@@ -294,6 +295,8 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'toqi': return toqi(out, shape, look);
     case 'arg': return arg(out, shape, look);
     case 'manar': return manar(out, shape, look);
+    case 'bowstring': return bowstring(out, shape);
+    case 'urns': return urns(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

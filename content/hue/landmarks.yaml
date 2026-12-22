@@ -1,0 +1,365 @@
+# The landmarks of Huế, with the recipe each one is drawn from (web/src/city/landmarks.ts knows the shapes).
+# at: its place. turn: the compass direction its front faces. osm: a building of OpenStreetMap, for its outline and place.
+# phases: [from, until, look, and a shape of its own if it changed]. `now` is today, `whole` and `ruin` are looks.
+# rank: 1 shows its name first. evidence: standing, excavated (its plan is known from remains) or inferred (place or plan is debated).
+# Widths and depths are published ones or those of the outline on the map. Heights are published where the text gives them, and guesses otherwise.
+
+# Before the Nguyễn
+- {id: hoa-chau-hall, name: Hall of Hóa Châu, at: [16.54076, 107.56591], turn: 140, rank: 3, evidence: inferred,
+   shape: {kind: kondo, width: 22, depth: 12, height: 8, roof: irimoya, cover: tiles, walls: wood, base: 1}, phases: [[1307, 1636, whole]],
+   built: "14th century", text: "The Trần governed their new province from this citadel, which the Cham had built in the 8th or 9th century. Digging found tiles and pottery of their time in the inner ring. The hall itself is a guess.", wiki: "vi:Hóa Châu"}
+- {id: lieu-coc, name: Twin towers of Liễu Cốc, at: [16.50868, 107.51672], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: hindu, width: 7, depth: 7, height: 14, top: 0.35}, phases: [[900, 1400, whole], [1400, now, ruin]],
+   built: "late 9th and early 10th century", text: "Two brick towers of the Cham side by side, one larger than the other. Only stumps of them are left. Archaeologists dug here in 2024 and 2025.", wiki: "vi:Tháp Liễu Cốc"}
+- {id: hon-chen-cham, name: Temple of Pô Nagar, at: [16.42186, 107.56272], turn: 100, rank: 3, evidence: inferred,
+   shape: {kind: hindu, width: 6, depth: 6, height: 11, top: 0.35}, phases: [[900, 1500, whole]],
+   built: "date unknown", text: "By tradition the Cham worshipped their goddess Pô Nagar on this hill above a deep pool of the river. The Vietnamese kept her as Thiên Y A Na.", wiki: "vi:Điện Hòn Chén"}
+
+# The lords
+- {id: kim-long-hall, name: Palace of Kim Long, at: [16.46220, 107.56480], turn: 160, rank: 1, evidence: inferred,
+   shape: {kind: kondo, width: 38, depth: 18, height: 11, roof: irimoya, cover: tiles, walls: wood, base: 1.2}, phases: [[1636, 1687, whole]],
+   built: "1636", text: "The lord Nguyễn Phúc Lan moves his seat to the village of Kim Long, and two generations rule the south from here. Nothing of it is left above the ground.", wiki: "vi:Nguyễn Phúc Lan"}
+- {id: phu-xuan-hall, name: Palace of Phú Xuân, at: [16.47230, 107.58270], turn: 143, rank: 1, evidence: inferred,
+   shape: {kind: kondo, width: 42, depth: 20, height: 12, roof: irimoya, cover: tiles, walls: red, base: 1.4}, phases: [[1687, 1803, whole]],
+   built: "1687, enlarged after 1738", text: "The seat of the last Nguyễn lords, then of the Trịnh garrison and of the Tây Sơn emperor Quang Trung. The citadel of 1805 took its place. The hall and its place are estimates.", wiki: Phú_Xuân}
+- {id: nui-ban, name: Altar on Bân Hill, at: [16.44210, 107.59030], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: roundhall, diameter: 17, height: 4.5, roofs: 0, terrace: [70, 4.5, 3]}, phases: [[1788, 1801, whole], [1801, now, grass]],
+   built: "1788", text: "Nguyễn Huệ had this hill cut into three round steps, and on 22 December 1788 took the title of emperor on it as Quang Trung, before he marched north against the Qing.", wiki: "vi:Núi Bân"}
+- {id: quang-trung-statue, name: Statue of Quang Trung, at: [16.44120, 107.59010], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 21}, phases: [[2010, now, whole]],
+   built: "about 2010", text: "A granite statue, 21 metres high with its base, in front of the hill where he became emperor.", wiki: "vi:Núi Bân"}
+
+# Thiên Mụ
+- {id: thien-mu-tower, name: Phước Duyên Tower, osm: w205795043, turn: 168, rank: 1, evidence: standing,
+   shape: {kind: pagoda, diameter: 13, height: 21, eaves: 7, sides: 8, style: storeys, surface: brick, tiles: grey}, phases: [[1844, now, whole]],
+   built: "1844", text: "An eight-sided tower of brick in seven storeys, each for one Buddha, on the river bank before the pagoda of Thiên Mụ. It is the sign of the city.", wiki: Thiên_Mụ_Temple}
+- {id: thien-mu, name: Thiên Mụ Pagoda, osm: w205794919, turn: 168, rank: 1, evidence: standing,
+   shape: {kind: kondo, width: 30, depth: 26, height: 11, roof: irimoya, cover: tiles, walls: wood, base: 0.8},
+   phases: [[1601, 1714, whole, {kind: kondo, width: 16, depth: 12, height: 8, roof: irimoya, cover: tiles, walls: wood, base: 0.6}], [1714, now, whole]],
+   built: "1601, much enlarged in 1714, rebuilt after the storm of 1904", text: "Nguyễn Hoàng built the pagoda on a hill where, people said, an old woman in red and green had foretold a lord who would raise a temple.", wiki: Thiên_Mụ_Temple}
+- {id: thien-mu-gate, name: Gate of Thiên Mụ, at: [16.45262, 107.54497], turn: 168, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 14, depth: 6, height: 7, roof: irimoya, cover: tiles, walls: red, storeys: 2, gate: true, base: 0.5}, phases: [[1714, now, whole]],
+   built: "18th century, rebuilt in 1907", text: "The three-door gate into the court of the pagoda, with wooden guardians in its passages.", wiki: Thiên_Mụ_Temple}
+
+# The pagodas
+- {id: bao-quoc, name: Báo Quốc Pagoda, osm: w1170979640, turn: 110, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 26, depth: 18, height: 8.5, roof: irimoya, cover: tiles, walls: wood, base: 0.6}, phases: [[1670, now, whole]],
+   built: "1670, enlarged in 1808", text: "A pagoda on Hàm Long hill, founded by a monk from China. Schools for monks have been held in it since the 1930s.", wiki: Báo_Quốc_Temple}
+- {id: tu-dam, name: Từ Đàm Pagoda, osm: w631871502, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: kondo, width: 30, depth: 24, height: 12, roof: irimoya, cover: tiles, walls: white, base: 1},
+   phases: [[1690, 1938, whole, {kind: kondo, width: 20, depth: 14, height: 8, roof: irimoya, cover: tiles, walls: wood, base: 0.6}], [1938, 1968, whole], [1968, 1970, ruin], [1970, now, whole]],
+   built: "late 17th century, rebuilt in 1938 and 2006", text: "The Buddhist movement of 1963 was led from this pagoda. The battle of 1968 damaged it badly.", wiki: Từ_Đàm_Temple}
+- {id: quoc-an, name: Quốc Ân Pagoda, osm: w631871434, turn: 215, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 12, depth: 22, height: 8, roof: irimoya, cover: tiles, walls: wood, base: 0.6}, phases: [[1684, 1786, whole], [1806, now, whole]],
+   built: "1682 to 1684, rebuilt from 1806", text: "Founded by the monk Nguyên Thiều from China. It was wrecked in the war of 1786.", wiki: "vi:Chùa Quốc Ân"}
+- {id: tu-hieu, name: Từ Hiếu Pagoda, osm: w519775822, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: kondo, width: 26, depth: 24, height: 9, roof: irimoya, cover: tiles, walls: wood, base: 0.7}, phases: [[1848, now, whole]],
+   built: "1843, enlarged in 1848", text: "Eunuchs of the court paid for this pagoda in the pine woods and were buried beside it. The monk Thích Nhất Hạnh entered it as a boy, and died here in 2022.", wiki: "vi:Chùa Từ Hiếu"}
+- {id: dieu-de, name: Diệu Đế Pagoda, osm: w771244228, turn: 235, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 32, depth: 21, height: 9, roof: irimoya, cover: tiles, walls: wood, base: 0.7}, phases: [[1844, now, whole]],
+   built: "1844", text: "The emperor Thiệu Trị turned the house he was born in into a pagoda by the Đông Ba canal.", wiki: "vi:Chùa Diệu Đế"}
+- {id: hon-chen, name: Hòn Chén Temple, at: [16.42186, 107.56272], turn: 100, rank: 2, evidence: standing,
+   shape: {kind: kondo, width: 16, depth: 14, height: 8, roof: irimoya, cover: tiles, walls: red, base: 1}, phases: [[1832, now, whole]],
+   built: "1832, rebuilt in 1886", text: "The temple of the goddess Thiên Y A Na on a steep hill above the river. Processions of boats come to it twice a year.", wiki: "vi:Điện Hòn Chén"}
+
+# The gates of the citadel
+- {id: ngan-gate, name: Ngăn Gate, osm: w619851622, turn: 143, rank: 3, evidence: standing, shape: &gate {kind: gatehouse, width: 17, depth: 13, base: 6.6, height: 16, style: hall, hall: [10, 6.5], arches: 1, walls: grey, tiles: grey, eaves: 2},
+   phases: &gated [[1809, 1829, whole, {kind: gatehouse, width: 17, depth: 13, base: 6.6, height: 8, style: open, arches: 1, walls: grey}], [1829, now, whole]],
+   built: "1809, its upper storey 1829", text: "The gate beside the flag tower, called Thể Nhơn. Only the emperor and his court used it.", wiki: "vi:Kinh thành Huế"}
+- {id: quang-duc-gate, name: Quảng Đức Gate, osm: w173609941, turn: 143, rank: 3, evidence: standing, shape: *gate, phases: *gated,
+   built: "1809, its upper storey 1829", text: "The gate on the south side west of the flag tower.", wiki: "vi:Kinh thành Huế"}
+- {id: thuong-tu-gate, name: Thượng Tứ Gate, osm: w173614468, turn: 143, rank: 2, evidence: standing, shape: *gate, phases: *gated,
+   built: "1809, its upper storey 1829", text: "Its proper name is Đông Nam, the southeast gate. People named it after the imperial stables inside it.", wiki: "vi:Kinh thành Huế"}
+- {id: dong-ba-gate, name: Đông Ba Gate, osm: w695810694, turn: 53, rank: 2, evidence: standing, shape: *gate,
+   phases: [[1809, 1829, whole, {kind: gatehouse, width: 17, depth: 13, base: 6.6, height: 8, style: open, arches: 1, walls: grey}], [1829, 1968, whole], [1968, 1971, ruin], [1971, now, whole]],
+   built: "1809, its upper storey 1829", text: "The east gate, Chính Đông, towards the market. Soldiers fought for its tower in February 1968.", wiki: Battle_of_Huế}
+- {id: trai-gate, name: Trài Gate, osm: w174746317, turn: 53, rank: 4, evidence: standing, shape: *gate, phases: *gated,
+   built: "1809, its upper storey 1829", text: "The northeast gate, Đông Bắc, towards the soldiers' camp.", wiki: "vi:Kinh thành Huế"}
+- {id: hau-gate, name: Hậu Gate, osm: w367959063, turn: 323, rank: 4, evidence: standing, shape: *gate, phases: *gated,
+   built: "1809, its upper storey 1831", text: "The north gate, Chính Bắc, at the back of the citadel.", wiki: "vi:Kinh thành Huế"}
+- {id: an-hoa-gate, name: An Hòa Gate, osm: w367959065, turn: 323, rank: 3, evidence: standing, shape: *gate, phases: *gated,
+   built: "1809, its upper storey 1831", text: "The northwest gate, Tây Bắc, on the road north.", wiki: "vi:Kinh thành Huế"}
+- {id: chanh-tay-gate, name: Chánh Tây Gate, osm: w367959066, turn: 233, rank: 3, evidence: standing, shape: *gate, phases: *gated,
+   built: "1809, its upper storey 1829", text: "The west gate.", wiki: "vi:Kinh thành Huế"}
+- {id: huu-gate, name: Hữu Gate, osm: w367959068, turn: 233, rank: 4, evidence: standing, shape: *gate, phases: *gated,
+   built: "1809, its upper storey 1829", text: "The southwest gate, Tây Nam.", wiki: "vi:Kinh thành Huế"}
+- {id: nha-do-gate, name: Nhà Đồ Gate, osm: w617748935, turn: 143, rank: 4, evidence: standing, shape: *gate, phases: *gated,
+   built: "1809, its upper storey 1829", text: "The gate at the western end of the south side, Chính Nam, named after the arsenal inside it.", wiki: "vi:Kinh thành Huế"}
+- {id: tran-binh-gate, name: Trấn Bình Gate, osm: w367959083, turn: 53, rank: 3, evidence: standing,
+   shape: {kind: gatehouse, width: 20, depth: 13, base: 6, height: 7.5, style: open, arches: 1, walls: grey}, phases: [[1805, now, whole]],
+   built: "about 1805", text: "The passage from the citadel to the Trấn Bình fort at its northeast corner, which the French held as Mang Cá from 1884.", wiki: "vi:Trấn Bình đài"}
+- {id: dong-thanh-thuy-quan, name: Đông Thành Thủy Quan, osm: w619851621, turn: 53, rank: 4, evidence: standing,
+   shape: {kind: block, width: 60, depth: 6, height: 7, style: brick}, phases: [[1808, now, whole]],
+   built: "about 1808, in stone from 1830", text: "The water gate through which the Ngự Hà leaves the citadel.", wiki: "vi:Sông Ngự Hà"}
+
+# The flag tower and the river front
+- {id: flag-tower, name: Flag Tower, osm: w218427614, turn: 143, rank: 1, evidence: standing,
+   shape: {kind: tai, width: 82, depth: 54, height: 17.5, tiers: 3, faced: true}, phases: [[1807, now, whole]],
+   built: "1807", text: "Three terraces of brick, 17.5 metres high, on the citadel's wall before the palace. The flag of whoever held Huế has flown here: in 1968 another one, for more than three weeks.", wiki: "vi:Kỳ đài (Kinh thành Huế)"}
+- {id: flag-mast, name: Mast of the Flag Tower, at: [16.46633, 107.58027], turn: 143, rank: 4, evidence: standing,
+   shape: {kind: mast, diameter: 1, height: 47}, phases: [[1807, 1904, whole], [1905, 1947, whole], [1948, now, whole, {kind: mast, diameter: 1.4, height: 54.5}]],
+   built: "1807, of concrete since 1948", text: "A storm broke the wooden mast in 1904, and shells its iron successor in 1947. The concrete one of 1948 is 37 metres high.", wiki: "vi:Kỳ đài (Kinh thành Huế)"}
+- {id: cannons-west, name: Holy Cannons, at: [16.46592, 107.57837], turn: 143, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 32, depth: 8, height: 5, roof: gable, cover: tiles, walls: wood, gate: true, base: 0.5}, phases: [[1917, now, whole]],
+   built: "cast in 1803 and 1804, here since 1917", text: "Nine bronze guns that Gia Long had cast from the bronze of the Tây Sơn. They are named after the seasons and the elements and were never fired. Five of them lie here.", wiki: "vi:Cửu vị thần công"}
+- {id: cannons-east, name: Holy Cannons, at: [16.46792, 107.58123], turn: 143, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 26, depth: 8, height: 5, roof: gable, cover: tiles, walls: wood, gate: true, base: 0.5}, phases: [[1917, now, whole]],
+   built: "cast in 1803 and 1804, here since 1917", text: "Four of the nine guns, those of the seasons.", wiki: "vi:Cửu vị thần công"}
+- {id: phu-van-lau, name: Phu Văn Lâu, at: [16.46510, 107.58140], turn: 143, rank: 2, evidence: standing,
+   shape: {kind: kondo, width: 11, depth: 11, height: 11.5, roof: irimoya, cover: tiles, walls: red, storeys: 2, base: 0.8}, phases: [[1819, now, whole]],
+   built: "1819, rebuilt after the storm of 1904", text: "The pavilion where the emperor's edicts and the names of the best scholars were posted.", wiki: "vi:Phu Văn Lâu"}
+- {id: nghenh-luong, name: Nghênh Lương Pavilion, at: [16.46435, 107.58195], turn: 143, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 9, depth: 14, height: 7, roof: irimoya, cover: tiles, walls: red, gate: true, base: 0.9}, phases: [[1852, now, whole]],
+   built: "1852, rebuilt several times", text: "A pavilion at the water's edge, where the emperor took the cool air of the river.", wiki: "vi:Nghênh Lương Đình"}
+- {id: thuong-bac, name: Thương Bạc House, osm: w239568223, turn: 143, rank: 4, evidence: standing,
+   shape: {kind: octagon, diameter: 14, height: 9}, phases: [[1936, now, whole]],
+   built: "1936", text: "A pavilion in memory of the office of the 1870s where the court received foreign envoys by the river.", wiki: Perfume_River}
+
+# The Imperial City
+- {id: ngo-mon, name: Ngọ Môn, osm: w172657562, turn: 143, rank: 1, evidence: standing,
+   shape: {kind: gatehouse, width: 58, depth: 15, base: 5.2, height: 17, style: hall, hall: [44, 9], arches: 5, walls: grey, tiles: yellow, eaves: 2, wings: [13, 11]}, phases: [[1833, now, whole]],
+   built: "1833", text: "The Meridian Gate, the main way into the palace. The middle door was the emperor's alone. On 30 August 1945 Bảo Đại gave up the throne from the pavilion on top.", wiki: "Meridian_Gate_(Huế)"}
+- {id: nam-khuyet, name: Nam Khuyết Đài, osm: w172657562, turn: 143, rank: 4, evidence: inferred,
+   shape: {kind: gatehouse, width: 40, depth: 16, base: 5, height: 13, style: hall, hall: [24, 9], arches: 2, walls: grey, tiles: grey}, phases: [[1804, 1833, whole]],
+   built: "1804", text: "The platform with the pavilion Càn Nguyên that stood here before the Ngọ Môn.", wiki: "Meridian_Gate_(Huế)"}
+- {id: thai-hoa, name: Thái Hòa Palace, osm: w531031566, turn: 143, rank: 1, evidence: standing,
+   shape: {kind: dian, width: 44, depth: 31, height: 12, roof: hip, eaves: 2, tiles: yellow, terrace: [2.3, 2]},
+   phases: [[1833, now, whole]],
+   built: "1805, moved here and enlarged in 1833, restored until 2024", text: "The hall of the throne, where the emperor received the court on great days. Mandarins stood in the yard before it by their ranks.", wiki: "vi:Hoàng thành Huế"}
+- {id: dai-cung-mon, name: Đại Cung Môn, at: [16.46912, 107.57807], turn: 143, rank: 3, evidence: excavated,
+   shape: {kind: dian, width: 24, depth: 12, height: 10, roof: gable, tiles: yellow, terrace: [1, 1]}, phases: [[1833, 1947, whole], [1947, now, ruin]],
+   built: "1833", text: "The great gate from the court of the throne to the Purple Forbidden City. It burned in 1947.", wiki: "vi:Tử Cấm thành (Huế)"}
+- {id: ta-vu, name: Tả Vu, osm: w172657574, turn: 233, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 30, depth: 18, height: 8, roof: gable, tiles: grey, terrace: [0.8, 1]}, phases: [[1819, now, whole]],
+   built: "early 19th century, changed in 1899", text: "The hall where civil mandarins made ready for an audience.", wiki: "vi:Tử Cấm thành (Huế)"}
+- {id: huu-vu, name: Hữu Vu, osm: w172657572, turn: 53, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 30, depth: 18, height: 8, roof: gable, tiles: grey, terrace: [0.8, 1]}, phases: [[1819, now, whole]],
+   built: "early 19th century, changed in 1899", text: "The hall of the military mandarins, across the yard from the civil ones.", wiki: "vi:Tử Cấm thành (Huế)"}
+- {id: can-chanh, name: Cần Chánh Palace, osm: w285990343, turn: 143, rank: 2, evidence: excavated,
+   shape: {kind: dian, width: 40, depth: 28, height: 12, roof: hip, eaves: 2, tiles: yellow, terrace: [1.2, 1]}, phases: [[1804, 1947, whole], [1947, now, ruin]],
+   built: "1804", text: "The hall where the emperor worked and held ordinary audiences. It burned in February 1947, and its floor is left. Rebuilding is planned.", wiki: "vi:Tử Cấm thành (Huế)"}
+- {id: can-thanh, name: Càn Thành Palace, osm: w285990344, turn: 143, rank: 3, evidence: excavated,
+   shape: {kind: dian, width: 48, depth: 30, height: 12, roof: hip, tiles: yellow, terrace: [1.2, 1]}, phases: [[1811, 1947, whole], [1947, now, ruin]],
+   built: "1811", text: "The emperor's own house. It was destroyed in 1947.", wiki: "vi:Tử Cấm thành (Huế)"}
+- {id: khon-thai, name: Khôn Thái Palace, osm: w695949048, turn: 143, rank: 3, evidence: excavated,
+   shape: {kind: dian, width: 60, depth: 30, height: 11, roof: hip, tiles: yellow, terrace: [1, 1]}, phases: [[1804, 1947, whole], [1947, now, ruin]],
+   built: "1804", text: "The house of the emperor's first wife, destroyed in 1947.", wiki: "vi:Tử Cấm thành (Huế)"}
+- {id: kien-trung, name: Kiến Trung Palace, osm: w285990348, turn: 143, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 13, storey: 5.5, wall: plaster, roof: {kind: hipped, colour: red}}, phases: [[1923, 1947, whole], [1947, 2019, ruin], [2023, now, whole]],
+   built: "1921 to 1923, rebuilt 2019 to 2023", text: "A palace that mixes France, the Italian Renaissance and Vietnam, covered with pieces of broken porcelain. Khải Định died in it, and Bảo Đại lived in it. It was destroyed in 1947.", wiki: "vi:Điện Kiến Trung"}
+- {id: minh-vien, name: Minh Viễn Pavilion, at: [16.47165, 107.57634], turn: 143, rank: 3, evidence: excavated,
+   shape: {kind: kondo, width: 18, depth: 18, height: 15, roof: irimoya, cover: gold, walls: red, storeys: 3, base: 1}, phases: [[1827, 1876, whole]],
+   built: "1827", text: "A tower of three storeys at the back of the palace, from which Minh Mạng looked out over his city. Kiến Trung later took its place.", wiki: "vi:Điện Kiến Trung"}
+- {id: thai-binh-lau, name: Thái Bình Lâu, at: [16.47080, 107.57790], turn: 143, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 14, depth: 14, height: 9, roof: irimoya, cover: tiles, walls: white, storeys: 2, base: 0.8}, phases: [[1921, now, whole]],
+   built: "1919 to 1921", text: "Khải Định's reading pavilion by a small pond, covered in mosaics of porcelain. It lived through the fire of 1947.", wiki: "vi:Tử Cấm thành (Huế)"}
+- {id: duyet-thi, name: Duyệt Thị Đường, osm: w172657563, turn: 233, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 38, depth: 22, height: 12, roof: hip, tiles: grey, terrace: [0.8, 1]}, phases: [[1826, now, whole]],
+   built: "1826", text: "The theatre of the court, the oldest that stands in Vietnam. Court music is played in it again.", wiki: "vi:Duyệt Thị Đường"}
+- {id: truong-lang-east, name: Trường Lang, osm: w617944738, turn: 143, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 5, wall: plaster, roof: tiles}, phases: [[1804, 1947, whole], [2010, now, whole]],
+   built: "early 19th century, rebuilt in our time", text: "Long covered walks that joined the palaces of the Purple Forbidden City.", wiki: "vi:Tử Cấm thành (Huế)"}
+- {id: truong-lang-west, name: Trường Lang, osm: w239445952, turn: 143, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 5, wall: plaster, roof: tiles}, phases: [[1804, 1947, whole], [2010, now, whole]],
+   built: "early 19th century, rebuilt in our time", text: "The covered walk on the western side.", wiki: "vi:Tử Cấm thành (Huế)"}
+- {id: the-mieu, name: Thế Miếu, osm: w172657567, turn: 143, rank: 1, evidence: standing,
+   shape: {kind: dian, width: 55, depth: 28, height: 11, roof: hip, eaves: 2, tiles: yellow, terrace: [0.9, 1]}, phases: [[1822, now, whole]],
+   built: "1821 to 1822", text: "The temple of the Nguyễn emperors, with an altar for each. Three whom the French had sent into exile got theirs in 1959.", wiki: "vi:Hoàng thành Huế"}
+- {id: hien-lam-cac, name: Hiển Lâm Các, osm: w172657564, turn: 143, rank: 2, evidence: standing,
+   shape: {kind: kondo, width: 23, depth: 13, height: 17, roof: irimoya, cover: tiles, walls: red, storeys: 3, base: 1.5}, phases: [[1822, now, whole]],
+   built: "1821 to 1822", text: "A wooden pavilion of three storeys and 17 metres, the highest in the palace. It honours those who founded the dynasty, and nothing was allowed to stand higher.", wiki: "vi:Hiển Lâm Các"}
+- {id: nine-urns, name: Nine Urns, at: [16.46683, 107.57698], turn: 323, rank: 1, evidence: standing,
+   shape: {kind: urns, count: 9, spacing: 5.6, height: 2.6}, phases: [[1837, now, whole]],
+   built: "cast 1835 to 1837", text: "Nine bronze urns of about two and a half tonnes each, one for each emperor. Their 162 pictures show the seas, mountains, rivers, plants, animals and weapons of the empire.", wiki: "vi:Cửu Đỉnh (nhà Nguyễn)"}
+- {id: hung-mieu, name: Hưng Miếu, osm: w172657565, turn: 143, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 20, depth: 19, height: 8.5, roof: hip, tiles: grey, terrace: [0.8, 1]}, phases: [[1804, 1947, whole], [1951, now, whole]],
+   built: "1804, rebuilt in 1951", text: "The temple of Gia Long's parents. It burned in 1947, and a house from elsewhere was put up in its place.", wiki: "vi:Hoàng thành Huế"}
+- {id: thai-mieu, name: Thái Miếu, osm: w172657566, turn: 143, rank: 3, evidence: excavated,
+   shape: {kind: dian, width: 50, depth: 26, height: 11, roof: hip, tiles: yellow, terrace: [0.9, 1]},
+   phases: [[1804, 1947, whole], [1972, now, whole, {kind: dian, width: 28, depth: 17, height: 8, roof: gable, tiles: grey, terrace: [0.9, 1]}]],
+   built: "1804, a smaller hall since 1972", text: "The temple of the nine Nguyễn lords, on the eastern side of the palace. The great hall burned in 1947.", wiki: "vi:Hoàng thành Huế"}
+- {id: trieu-mieu, name: Triệu Miếu, osm: w172657570, turn: 143, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 23, depth: 22, height: 9, roof: hip, tiles: grey, terrace: [0.8, 1]}, phases: [[1804, now, whole]],
+   built: "1804", text: "The temple of Nguyễn Kim, the forefather of the lords.", wiki: "vi:Hoàng thành Huế"}
+- {id: phung-tien, name: Phụng Tiên Palace, osm: w285990349, turn: 143, rank: 3, evidence: excavated,
+   shape: {kind: dian, width: 54, depth: 27, height: 11, roof: hip, tiles: yellow, terrace: [0.9, 1]}, phases: [[1837, 1947, whole], [1947, now, ruin]],
+   built: "1837", text: "The women of the court were not let into the Thế Miếu, so they honoured the emperors here. It burned in February 1947.", wiki: "vi:Hoàng thành Huế"}
+- {id: dien-tho, name: Diên Thọ Palace, osm: w172763420, turn: 143, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 36, depth: 26, height: 9.5, roof: hip, tiles: grey, terrace: [0.8, 1]}, phases: [[1804, now, whole]],
+   earlier: [Trường Thọ Palace, 1820], built: "1804, rebuilt in 1849", text: "The house of the emperor's mother, with its own gardens, chapel and pavilion over the water.", wiki: "vi:Cung Diên Thọ"}
+- {id: truong-sanh, name: Trường Sanh Palace, osm: w172763427, turn: 143, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 24, depth: 21, height: 8.5, roof: hip, tiles: grey, terrace: [0.8, 1]}, phases: [[1821, now, whole]],
+   earlier: [Trường Ninh Palace, 1923], built: "1821, rebuilt in 1846, restored in 2007", text: "A garden house for the emperor's grandmother, behind a winding canal.", wiki: "vi:Cung Trường Sanh"}
+- {id: tu-phuong-vo-su, name: Tứ Phương Vô Sự Pavilion, osm: w172802373, turn: 143, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 14, depth: 13, height: 10, roof: irimoya, cover: tiles, walls: white, storeys: 2, base: 1}, phases: [[1923, now, whole]],
+   built: "1923, restored in 2010", text: "The pavilion 'Peace on all sides' above the north gate, where the emperor's children had lessons.", wiki: "vi:Hoàng thành Huế"}
+- {id: noi-vu, name: Phủ Nội Vụ, osm: w172763419, turn: 143, rank: 4, evidence: standing,
+   shape: {kind: block, width: 44, depth: 12, height: 9, style: plaster, roof: hip}, phases: [[1837, now, whole]],
+   built: "1837", text: "The storehouse of the court's treasures, later an art school.", wiki: "vi:Hoàng thành Huế"}
+- {id: hien-nhon, name: Hiển Nhơn Gate, osm: w264099611, turn: 53, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 14, depth: 7, height: 10, roof: irimoya, cover: tiles, walls: white, storeys: 2, gate: true, base: 0.4},
+   phases: [[1805, 1968, whole], [1968, 1977, ruin], [1977, now, whole]],
+   built: "1805, covered with porcelain in 1833", text: "The east gate of the palace, used by men. It was badly damaged in 1968.", wiki: "vi:Hoàng thành Huế"}
+- {id: chuong-duc, name: Chương Đức Gate, osm: w531016858, turn: 233, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 13, depth: 6, height: 10, roof: irimoya, cover: tiles, walls: white, storeys: 2, gate: true, base: 0.4}, phases: [[1804, now, whole]],
+   built: "1804, rebuilt in 1921", text: "The west gate of the palace, used by women.", wiki: "vi:Hoàng thành Huế"}
+- {id: hoa-binh, name: Hòa Bình Gate, at: [16.47212, 107.57627], turn: 323, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 12, depth: 6, height: 8, roof: irimoya, cover: tiles, walls: white, gate: true, base: 0.4}, phases: [[1804, now, whole]],
+   built: "1804", text: "The north gate of the palace, for the emperor when he went out.", wiki: "vi:Hoàng thành Huế"}
+
+# In the citadel
+- {id: tang-tho-lau, name: Tàng Thơ Lâu, osm: w173151284, turn: 143, rank: 3, evidence: standing,
+   shape: {kind: block, width: 40, depth: 15, height: 11, style: brick, roof: hip}, phases: [[1825, now, whole]],
+   built: "1825", text: "The archive of the empire on an island in the Học Hải lake, where water kept the land registers safe from fire.", wiki: "vi:Kinh thành Huế"}
+- {id: tinh-tam-pavilion, name: Tịnh Tâm Lake, at: [16.47740, 107.57560], turn: 143, rank: 2, evidence: standing,
+   shape: {kind: kondo, width: 12, depth: 12, height: 9, roof: irimoya, cover: tiles, walls: red, storeys: 2, base: 0.8}, phases: [[1838, 1947, whole], [1960, now, whole, {kind: octagon, diameter: 9, height: 8}]],
+   built: "1838", text: "A garden of islands and lotus ponds in what was a bed of the river. Its pavilions fell into ruin, and one was put up in 1960.", wiki: "vi:Hồ Tịnh Tâm"}
+- {id: quoc-tu-giam, name: Imperial Academy, osm: w531031518, turn: 143, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 30, depth: 20, height: 10, roof: hip, tiles: grey, terrace: [0.8, 1]}, phases: [[1908, now, whole]],
+   built: "1908", text: "The school of the empire, moved here from beside the Temple of Literature after the storm of 1904.", wiki: "vi:Quốc Tử Giám (Huế)"}
+- {id: long-an, name: Long An Palace, osm: w695810710, turn: 143, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 36, depth: 28, height: 10, roof: hip, eaves: 2, tiles: grey, terrace: [1.1, 1]}, phases: [[1909, now, whole]],
+   built: "1845, moved here in 1909", text: "A wooden palace of Thiệu Trị with poems carved in its beams. Since 1923 it has been the museum of the court's treasures.", wiki: "vi:Bảo tàng Cổ vật Cung đình Huế"}
+- {id: xa-tac, name: Xã Tắc Altar, at: [16.46504, 107.57121], turn: 143, rank: 3, evidence: excavated,
+   shape: {kind: tai, width: 70, depth: 70, height: 2.8, tiers: 2, faced: true}, phases: [[1806, 1945, whole], [1945, 2008, grass], [2008, now, whole]],
+   built: "1806", text: "The altar of the land and the grain, with earth from every part of the empire. The rites came back in 2008.", wiki: "vi:Đàn Xã Tắc (Huế)"}
+- {id: observatory, name: Quan Tượng Đài, at: [16.46217, 107.57074], turn: 143, rank: 4, evidence: standing,
+   shape: {kind: tai, width: 28, depth: 28, height: 4, tiers: 1, faced: true, hall: [7, 7, 5], roof: pyramid, tiles: grey}, phases: [[1827, now, whole]],
+   built: "1827", text: "The court's observatory on the southwestern bastion, where officials watched the stars and the weather.", wiki: "vi:Kinh thành Huế"}
+
+# West along the river
+- {id: van-mieu, name: Temple of Literature, osm: w1075014562, turn: 168, rank: 2, evidence: excavated,
+   shape: {kind: dian, width: 32, depth: 26, height: 11, roof: hip, tiles: yellow, terrace: [1.5, 1]}, phases: [[1808, 1947, whole], [1947, now, ruin]],
+   built: "1808", text: "The temple of Confucius. Thirty-two stelae name the doctors of the examinations from 1822 to 1919. The main hall was destroyed in 1947, the stelae stand.", wiki: "vi:Văn miếu Huế"}
+- {id: vo-mieu, name: Temple of the Military, at: [16.45265, 107.54035], turn: 168, rank: 4, evidence: excavated,
+   shape: {kind: dian, width: 26, depth: 20, height: 9, roof: hip, tiles: green, terrace: [1, 1]}, phases: [[1835, 1947, whole], [1947, now, ruin]],
+   built: "1835", text: "Minh Mạng wanted a temple for great generals beside the one for scholars. Little of it is left.", wiki: "vi:Võ miếu (Huế)"}
+- {id: academy-old, name: First Academy, at: [16.45310, 107.53700], turn: 168, rank: 4, evidence: inferred,
+   shape: {kind: dian, width: 30, depth: 18, height: 9, roof: hip, tiles: grey, terrace: [0.8, 1]}, phases: [[1803, 1908, whole]],
+   built: "1803, enlarged in 1821", text: "Gia Long's school for the sons of the court, beside the Temple of Literature. It moved into the citadel in 1908.", wiki: "vi:Quốc Tử Giám (Huế)"}
+- {id: ho-quyen, name: Hổ Quyền, osm: r19381147, turn: 190, rank: 2, evidence: standing,
+   shape: {kind: amphitheatre, length: 58, width: 58, height: 5.8, arena: [44, 44], storeys: 1}, phases: [[1830, now, whole]],
+   built: "1830", text: "The arena where an elephant fought a tiger before the court. The elephant, for royal power, was meant to win. The last fight was in 1904.", wiki: "vi:Hổ Quyền"}
+- {id: voi-re, name: Voi Ré Temple, at: [16.44530, 107.55770], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 16, depth: 14, height: 7, roof: irimoya, cover: tiles, walls: wood, base: 0.6}, phases: [[1817, now, whole]],
+   built: "early 19th century", text: "A temple of Gia Long's time beside the grave of a war elephant that died here of grief, the story goes, and to the four bravest elephants of the army.", wiki: "vi:Điện Voi Ré"}
+
+# The altar of heaven
+- {id: nam-giao, name: Nam Giao Altar, osm: w1174199414, turn: 172, rank: 1, evidence: standing,
+   shape: {kind: tai, width: 165, depth: 165, height: 1.9, tiers: 2, faced: true}, phases: [[1807, 1977, whole], [1977, 1992, grass], [1992, now, whole]],
+   built: "1806 to 1807", text: "The altar where the emperor made the offering to Heaven, first each year and from 1891 every three years. The last rite of the dynasty was in March 1945.", wiki: "vi:Đàn Nam Giao triều Nguyễn"}
+- {id: nam-giao-round, name: Round terrace of Nam Giao, osm: w1174199416, turn: 172, rank: 4, evidence: standing,
+   shape: {kind: roundhall, diameter: 20, height: 4.7, roofs: 0, terrace: [41, 4.7, 1]}, phases: [[1807, now, whole]],
+   built: "1807", text: "The highest terrace is round for the heaven, on square ones for the earth.", wiki: "vi:Đàn Nam Giao triều Nguyễn"}
+- {id: trai-cung, name: Fasting Palace, osm: w1174199428, turn: 82, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 22, depth: 14, height: 7, roof: irimoya, cover: tiles, walls: wood, base: 0.6}, phases: [[1807, now, whole]],
+   built: "1807", text: "The emperor fasted here before the rite.", wiki: "vi:Đàn Nam Giao triều Nguyễn"}
+
+# The tombs
+- {id: gia-long-hall, name: Tomb of Gia Long, osm: w1341764049, turn: 191, rank: 1, evidence: standing,
+   shape: {kind: dian, width: 20, depth: 18, height: 9, roof: hip, tiles: grey, terrace: [1, 1]}, phases: [[1815, now, whole]],
+   built: "1814 to 1820", text: "The first emperor lies beside his first wife among the hills, far up the river. This is the hall Minh Thành, for the offerings to them.", wiki: Tomb_of_Gia_Long}
+- {id: gia-long-grave, name: Graves of Gia Long and Thừa Thiên, osm: w1341764947, turn: 191, rank: 4, evidence: standing,
+   shape: {kind: kairo, width: 30, depth: 70, height: 3.6, walls: white, cover: tiles, floor: brick}, phases: [[1820, now, whole]],
+   built: "1814 to 1820", text: "Two plain stone graves side by side within a wall, at the top of six terraces.", wiki: Tomb_of_Gia_Long}
+- {id: gia-long-stele, name: Stele house of Gia Long, osm: w1341765617, turn: 191, rank: 4, evidence: standing, shape: &stele-house {kind: kondo, width: 11, depth: 11, height: 9, roof: irimoya, cover: tiles, walls: white, storeys: 2, base: 1},
+   phases: [[1820, now, whole]], built: "1820", text: "The stele tells of Gia Long's deeds in the words of his son Minh Mạng.", wiki: Tomb_of_Gia_Long}
+- {id: minh-mang-gate, name: Hiển Đức Gate, osm: w206627337, turn: 97, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 14, depth: 9, height: 9, roof: irimoya, cover: gold, walls: red, storeys: 2, gate: true, base: 0.8}, phases: [[1843, now, whole]],
+   built: "1840 to 1843", text: "The gate to the part of the tomb where the emperor was honoured.", wiki: "vi:Lăng Minh Mạng"}
+- {id: minh-mang-stele, name: Stele house of Minh Mạng, osm: w206627336, turn: 97, rank: 4, evidence: standing, shape: *stele-house, phases: [[1841, now, whole]],
+   built: "1841", text: "It holds the stele that Thiệu Trị wrote for his father.", wiki: "vi:Lăng Minh Mạng"}
+- {id: minh-mang-hall, name: Tomb of Minh Mạng, osm: w206627338, turn: 97, rank: 1, evidence: standing,
+   shape: {kind: dian, width: 24, depth: 22, height: 10, roof: hip, tiles: yellow, terrace: [1, 1]}, phases: [[1843, now, whole]],
+   built: "1840 to 1843", text: "Gates, halls, bridges and lakes on one straight line of 700 metres, inside an oval wall. This is the hall Sùng Ân, with the tablets of the emperor and his wife.", wiki: "vi:Lăng Minh Mạng"}
+- {id: minh-lau, name: Minh Lâu, osm: w206627339, turn: 97, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 13, depth: 13, height: 10, roof: irimoya, cover: gold, walls: red, storeys: 2, base: 1.5}, phases: [[1843, now, whole]],
+   built: "1840 to 1843", text: "The Pavilion of Light, for the emperor's soul on moonlit nights, on three terraces for heaven, earth and water.", wiki: "vi:Lăng Minh Mạng"}
+- {id: minh-mang-mound, name: Mound of Minh Mạng, osm: w206627350, turn: 97, rank: 4, evidence: standing,
+   shape: {kind: tai, width: 80, depth: 80, height: 9, top: 0.5}, phases: [[1841, now, grass]],
+   built: "1841", text: "A round wall encloses a hill of pines. Where in it the emperor lies was kept secret.", wiki: "vi:Lăng Minh Mạng"}
+- {id: thieu-tri-hall, name: Tomb of Thiệu Trị, osm: w264285105, turn: 311, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 23, depth: 22, height: 10, roof: hip, tiles: yellow, terrace: [1, 1]}, phases: [[1848, now, whole]],
+   built: "1848", text: "It was built in less than ten months, and has no wall around it. This is the hall Biểu Đức for the emperor and his wife Từ Dụ.", wiki: "vi:Lăng Thiệu Trị"}
+- {id: thieu-tri-stele, name: Stele house of Thiệu Trị, osm: w1075011937, turn: 311, rank: 4, evidence: standing, shape: *stele-house, phases: [[1848, now, whole]],
+   built: "1848", text: "It holds the stele that Tự Đức wrote for his father, with more than 2,500 characters.", wiki: "vi:Lăng Thiệu Trị"}
+- {id: thieu-tri-mound, name: Mound of Thiệu Trị, osm: w1075011936, turn: 311, rank: 4, evidence: standing,
+   shape: {kind: tai, width: 72, depth: 72, height: 7, top: 0.5}, phases: [[1848, now, grass]],
+   built: "1848", text: "The round wall of the grave, across a half-moon lake.", wiki: "vi:Lăng Thiệu Trị"}
+- {id: tu-duc-hall, name: Tomb of Tự Đức, osm: w205805254, turn: 86, rank: 1, evidence: standing,
+   shape: {kind: dian, width: 30, depth: 24, height: 10, roof: hip, tiles: grey, terrace: [1, 1]}, phases: [[1867, now, whole]],
+   built: "1864 to 1867", text: "A palace for his lifetime as much as a tomb. Tự Đức wrote poems by its lake. The hard work on it led soldiers and workers to rise against him in 1866. This is the hall Hòa Khiêm.", wiki: Tomb_of_Tự_Đức}
+- {id: luong-khiem, name: Lương Khiêm Hall, osm: w205805246, turn: 86, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 26, depth: 18, height: 9, roof: hip, tiles: grey, terrace: [0.8, 1]}, phases: [[1867, now, whole]],
+   built: "1867", text: "The emperor slept here, and later his mother Từ Dụ was honoured in it.", wiki: Tomb_of_Tự_Đức}
+- {id: minh-khiem, name: Minh Khiêm Theatre, osm: w205805268, turn: 176, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 22, depth: 16, height: 9, roof: hip, tiles: grey, terrace: [0.6, 1]}, phases: [[1867, now, whole]],
+   built: "1867", text: "The emperor's own theatre, one of the oldest left in Vietnam.", wiki: Tomb_of_Tự_Đức}
+- {id: xung-khiem, name: Xung Khiêm Pavilion, osm: w205805258, turn: 300, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 14, depth: 14, height: 7, roof: irimoya, cover: tiles, walls: wood, gate: true, base: 1.2}, phases: [[1867, now, whole]],
+   built: "1865", text: "A wooden pavilion on posts over the lake, where the emperor read and wrote.", wiki: Tomb_of_Tự_Đức}
+- {id: tu-duc-stele, name: Stele house of Tự Đức, osm: w205805244, turn: 86, rank: 3, evidence: standing,
+   shape: {kind: kondo, width: 17, depth: 17, height: 12, roof: irimoya, cover: tiles, walls: white, storeys: 2, base: 1}, phases: [[1875, now, whole]],
+   built: "about 1875", text: "A stele of about 20 tonnes. The emperor had no son, so he wrote its text himself, and judged his own reign hard.", wiki: Tomb_of_Tự_Đức}
+- {id: tu-duc-grave, name: Grave of Tự Đức, osm: w205805234, turn: 86, rank: 4, evidence: standing,
+   shape: {kind: kairo, width: 34, depth: 40, height: 3.2, walls: white, cover: tiles, floor: brick}, phases: [[1883, now, whole]],
+   built: "1883", text: "A plain stone house inside a wall, across the pond from the stele.", wiki: Tomb_of_Tự_Đức}
+- {id: dong-khanh, name: Tomb of Đồng Khánh, osm: w264285407, turn: 145, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 25, depth: 24, height: 10, roof: hip, tiles: yellow, terrace: [1.2, 1]}, phases: [[1889, now, whole]],
+   built: "1888 to 1923", text: "Built under four emperors in 35 years: the older halls are of lacquered wood, the grave of concrete with coloured glass. This is the hall Ngưng Hy.", wiki: "vi:Lăng Đồng Khánh"}
+- {id: duc-duc, name: Tomb of Dục Đức, osm: w674765719, turn: 200, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 24, depth: 20, height: 9, roof: hip, tiles: grey, terrace: [0.8, 1]}, phases: [[1899, now, whole]],
+   built: "the grave 1889, the hall Long Ân 1899", text: "Dục Đức was emperor for three days in 1883 and died in prison. His son Thành Thái and grandson Duy Tân, both sent into exile by the French, lie here too.", wiki: "vi:Lăng Dục Đức"}
+- {id: khai-dinh, name: Tomb of Khải Định, osm: w242940960, turn: 223, rank: 1, evidence: standing,
+   shape: {kind: dian, width: 35, depth: 26, height: 17, roof: gable, tiles: black, terrace: [6, 3, 4], walls: grey}, phases: [[1931, now, whole]],
+   built: "1920 to 1931", text: "Concrete, slate, porcelain and glass on a hillside, up 127 steps. Khải Định raised the land tax by 30 percent to pay for it.", wiki: Tomb_of_Khải_Định}
+- {id: khai-dinh-stele, name: Stele house of Khải Định, osm: w242940961, turn: 223, rank: 4, evidence: standing,
+   shape: {kind: octagon, diameter: 12, height: 11}, phases: [[1931, now, whole]],
+   built: "1920 to 1931", text: "An eight-sided house of concrete between two obelisks and rows of stone mandarins.", wiki: Tomb_of_Khải_Định}
+
+# The French years and the south bank
+- {id: truong-tien, name: Trường Tiền Bridge, at: [16.46902, 107.58871], turn: 133, rank: 1, evidence: standing,
+   shape: {kind: bowstring, length: 402, spans: 6, width: 6.2, deck: 7, height: 13.5},
+   phases: [[1900, 1904, whole], [1904, 1906, whole, {kind: bowstring, length: 402, spans: 6, width: 6.2, deck: 7, height: 13.5, down: [2, 3, 4, 5]}], [1906, 1937, whole],
+            [1937, 1946, whole, {kind: bowstring, length: 402, spans: 6, width: 11, deck: 7, height: 13.5}], [1946, 1953, whole, {kind: bowstring, length: 402, spans: 6, width: 11, deck: 7, height: 13.5, down: [3, 4]}],
+            [1953, 1968, whole, {kind: bowstring, length: 402, spans: 6, width: 11, deck: 7, height: 13.5}], [1968, 1970, whole, {kind: bowstring, length: 402, spans: 6, width: 11, deck: 7, height: 13.5, down: [3, 4]}],
+            [1970, now, whole]],
+   earlier: [Thành Thái Bridge, 1907], built: "1899 to 1900", text: "Six spans of steel arches over the Perfume River. A storm and flood threw four of them down in 1904, and mines broke the bridge in 1946 and 1968.", wiki: "vi:Cầu Trường Tiền"}
+- {id: quoc-hoc, name: Quốc Học High School, osm: w695775640, turn: 323, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 10, storey: 4.5, wall: plaster, roof: {kind: hipped, colour: red}}, phases: [[1915, now, whole]],
+   built: "founded in 1896, its buildings from 1915", text: "The school of the French years for officials of the court. Hồ Chí Minh, Võ Nguyên Giáp and Ngô Đình Diệm were all pupils here.", wiki: Quốc_Học_–_Huế_High_School_for_the_Gifted}
+- {id: morin, name: Hotel Morin, osm: r3231165, turn: 323, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, storey: 4.2, wall: plaster, roof: {kind: hipped, colour: red}}, phases: [[1901, now, whole]],
+   built: "1901", text: "The first large hotel of the city, by the bridge. From 1957 the university held its classes in it.", wiki: "vi:Khách sạn Saigon Morin"}
+- {id: station, name: Huế Station, osm: w175063593, turn: 60, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 10, storey: 4.5, wall: plaster, roof: {kind: hipped, colour: red}}, phases: [[1908, now, whole]],
+   built: "1908", text: "Built for the railway from Đông Hà to Đà Nẵng, and now a station of the line from Hanoi to Hồ Chí Minh City.", wiki: "vi:Ga Huế"}
+- {id: phu-cam, name: Phủ Cam Cathedral, osm: w118792054, turn: 341, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: concrete, roof: {kind: gable, colour: slate}, towers: [{at: [-9, 34], side: 7, height: 43}, {at: [9, 34], side: 7, height: 43}]},
+   phases: [[1684, 1698, whole, {kind: church, width: 16, depth: 34, height: 11, roof: lead}], [1902, 1963, whole, {kind: cathedral, width: 18, depth: 50, height: 16, towers: [26, 26]}], [1967, now, whole]],
+   built: "1963 to 2000", text: "A lord had the first stone church of this parish torn down in 1698. The one of 1902 made way for this one of concrete, which took 37 years to finish.", wiki: Phủ_Cam_Cathedral}
+- {id: redemptorist, name: Church of the Redemptorists, osm: w1172894102, turn: 323, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 28, wall: concrete, roof: {kind: gable, colour: slate}, towers: [{at: [0, 24], side: 9, height: 53}]}, phases: [[1962, now, whole]],
+   built: "1959 to 1962", text: "A church of concrete and stone with a tower of 53 metres, designed by Nguyễn Mỹ Lộc.", wiki: "vi:Nhà thờ Dòng Chúa Cứu Thế, Huế"}
+- {id: an-dinh, name: An Định Palace, osm: w1172897446, turn: 160, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 15, storey: 5, wall: plaster, roof: {kind: hipped, colour: red}}, phases: [[1919, now, whole]],
+   built: "1917 to 1919", text: "Khải Định had a house by the An Cựu river from 1902, and as emperor rebuilt it with his own money. Bảo Đại's family moved here for a time after he gave up the throne in 1945.", wiki: "vi:Cung An Định"}
+- {id: dong-ba-market, name: Đông Ba Market, osm: w172641246, turn: 115, rank: 2, evidence: standing,
+   shape: {kind: block, width: 72, depth: 43, height: 14, style: concrete},
+   phases: [[1899, 1967, whole, {kind: block, width: 60, depth: 30, height: 7, style: plaster, roof: hip}], [1968, 1969, ruin], [1987, now, whole]],
+   built: "here since 1899, rebuilt in 1987", text: "The great market of the city, by the river. The older market stood outside the Đông Ba gate and burned in 1885.", wiki: "vi:Chợ Đông Ba"}
+- {id: hospital, name: Huế Central Hospital, osm: r3240530, turn: 323, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, storey: 3.8, wall: concrete, roof: flat},
+   phases: [[1894, 1944, whole, {kind: block, width: 60, depth: 14, height: 8, style: plaster, roof: hip}], [1972, now, whole]],
+   built: "founded in 1894, rebuilt in 1972", text: "The first hospital of Western medicine in Vietnam.", wiki: "vi:Bệnh viện Trung ương Huế"}
+- {id: da-vien-rail, name: Dã Viên Railway Bridge, at: [16.45985, 107.57038], turn: 160, rank: 3, evidence: standing,
+   shape: {kind: cantilever, length: 260, span: 130, width: 5, deck: 8, height: 15}, phases: [[1908, now, whole]],
+   built: "1908, rebuilt after wars and a storm", text: "The railway crosses the river by the island of Dã Viên, the white tiger that guards the citadel's west in its geomancy.", wiki: "vi:Cầu Dã Viên"}
+
+# The sea and the villages
+- {id: tran-hai, name: Trấn Hải Fort, at: [16.55463, 107.65480], turn: 45, rank: 2, evidence: standing,
+   shape: {kind: spire, diameter: 90, height: 4.4, cap: none, stone: stone}, phases: [[1813, 1883, whole], [1883, now, ruin]],
+   built: "1813", text: "A round fort with a moat, which guarded the way from the sea to the capital. French ships shelled it on 18 August 1883, and marines took it two days later.", wiki: "vi:Trấn Hải thành"}
+- {id: thanh-toan, name: Thanh Toàn Bridge, at: [16.46679, 107.64270], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: kondo, width: 5, depth: 17, height: 6.5, roof: irimoya, cover: tiles, walls: wood, gate: true, base: 1.6}, phases: [[1776, now, whole]],
+   built: "1776, repaired many times", text: "A wooden bridge under a tiled roof, with benches for travellers. Trần Thị Đạo, a woman of the village, paid for it.", wiki: "vi:Cầu ngói Thanh Toàn"}

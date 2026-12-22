@@ -141,6 +141,11 @@ export const CITIES = [
     home: { lat: 21.017, lon: 105.866, height: 4_200, tilt: 58, heading: -40 },
   },
   {
+    // From over the south bank, with Trường Tiền bridge on the right, the flag tower and the palace behind it across the river.
+    id: 'hue', lat: 16.464, lon: 107.587, reach: 13_000,
+    home: { lat: 16.4655, lon: 107.5815, height: 2_600, tilt: 58, heading: -37 },
+  },
+  {
     // From over the south of Heijō-kyō, up the Suzaku avenue to the palace, with Kōfuku-ji and Tōdai-ji on the right.
     id: 'nara', lat: 34.68, lon: 135.812, reach: 13_000,
     home: { lat: 34.662, lon: 135.803, height: 4_600, tilt: 58, heading: 10 },
