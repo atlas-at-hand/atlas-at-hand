@@ -35,7 +35,7 @@ const ANDES_DOME: Surface = { material: MATERIAL.blocks, colour: [150, 136, 120]
 const GLAZED: Surface = { material: MATERIAL.tiles, colour: [196, 170, 104] };
 
 /** Four sloping sides from a rectangle to a smaller one above it, and a lid. */
-function frustum(out: Solids, x: number, y: number, [w0, d0]: Flat, low: number, [w1, d1]: Flat, high: number, side: Surface, top: Surface | null = side): void {
+export function frustum(out: Solids, x: number, y: number, [w0, d0]: Flat, low: number, [w1, d1]: Flat, high: number, side: Surface, top: Surface | null = side): void {
   const [foot, head] = [rectangle(x, y, w0, d0), rectangle(x, y, w1, d1)];
   foot.forEach((from, i) => {
     const j = (i + 1) % 4;
@@ -48,7 +48,7 @@ function frustum(out: Solids, x: number, y: number, [w0, d0]: Flat, low: number,
 }
 
 /** A flight of steps from the ground in front up to a height, between two balustrades. */
-function stair(out: Solids, x: number, wide: number, from: number, to: number, high: number, stone: Surface, steps: Surface): void {
+export function stair(out: Solids, x: number, wide: number, from: number, to: number, high: number, stone: Surface, steps: Surface): void {
   const [l, r] = [x - wide / 2, x + wide / 2];
   out.quad([l, from, 0], [r, from, 0], [r, to, high], [l, to, high], steps, [[0, 0], [wide, 0], [wide, Math.hypot(from - to, high)], [0, Math.hypot(from - to, high)]]);
   for (const [edge, side] of [[l, -1], [r, 1]] as const) {

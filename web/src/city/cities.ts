@@ -156,6 +156,16 @@ export const CITIES = [
     home: { lat: 32.5405, lon: 44.4218, height: 1_900, tilt: 58, heading: 165 },
   },
   {
+    // From over the south-west, with the citadel mound and its stupa in front and the lower town behind.
+    id: 'mohenjo_daro', lat: 27.329, lon: 68.138, reach: 13_000,
+    home: { lat: 27.3255, lon: 68.1345, height: 900, tilt: 57, heading: 50 },
+  },
+  {
+    // From over the south of the avenue, up it to the Pyramid of the Moon before Cerro Gordo, with the Ciudadela and the Pyramid of the Sun on the right.
+    id: 'teotihuacan', lat: 19.688, lon: -98.848, reach: 13_000,
+    home: { lat: 19.6885, lon: -98.8465, height: 2_300, tilt: 60, heading: 15 },
+  },
+  {
     // From over the south of Heijō-kyō, up the Suzaku avenue to the palace, with Kōfuku-ji and Tōdai-ji on the right.
     id: 'nara', lat: 34.68, lon: 135.812, reach: 13_000,
     home: { lat: 34.662, lon: 135.803, height: 4_600, tilt: 58, heading: 10 },
@@ -401,6 +411,11 @@ export const CITIES = [
     // From the south-west over the old city, with the Ark on the left and the Kalan minaret in front.
     id: 'bukhara', lat: 39.77, lon: 64.434, reach: 13_000,
     home: { lat: 39.7750, lon: 64.4135, height: 1_900, tilt: 61, heading: 25 },
+  },
+  {
+    // From over the basin in the west, with the colonnaded street and the temples in front and the Royal Tombs in the cliff behind them.
+    id: 'petra', lat: 30.329, lon: 35.443, reach: 13_000,
+    home: { lat: 30.3295, lon: 35.4440, height: 1_700, tilt: 62, heading: 95 },
   },
   {
     id: 'herat', lat: 34.335, lon: 62.2, reach: 13_000,

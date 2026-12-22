@@ -1111,6 +1111,39 @@ The city by the deep bay on Cuba's north coast, from Taíno villages in 1000 to 
 - **Speed** on an M1 MacBook with 8 GB while the map turns over the old city, in a large sharp window and while other cities were being built: 46 frames a second today (20 ms and 1.6 million triangles) and 42 in 1850 (23 ms, 1.7 million). It has not been measured on a real phone.
 - **Size:** 8.6 MB on disk for all dates. Deriving takes about 150 seconds.
 
+## The city of Petra (2026-12-22)
+
+The capital of the Nabataeans in the mountains of Jordan, from the first farmers of Beidha about 7000 BCE to today in 33 stages: the village that burned and was built again with corners, Edom and Umm el-Biyara, the tents of 312 BCE, the platform found in 2016, Aretas III, the Great Temple, Aretas IV with his garden, theatre and Treasury, the Monastery, Rabbel II, Rome, Hadrian, the bishops, the earthquake of 363, the church in the Urn Tomb, the papyri, the castles of the Crusaders, Baybars, Aaron's shrine, Burckhardt, the flood of 1963, the Bedul's move to Umm Sayhoun, and the visitors of our time.
+
+- **What is known:** 111 landmarks, 50 of them fronts or rows of fronts cut into the rock, at OpenStreetMap's places where it has them. Three new shapes draw the fronts with a piece of cliff around each, the temples with their courts, and the street of columns.
+- **The rock:** heights of the ground come in cells of 30 metres, which smooth cliffs and close gorges. `derivations/petra/relief.py` makes steep ground steeper, sharpens it along the cliffs of OpenStreetMap, and cuts the Siq and four other gorges with a level floor. Behind each front it raises the ground to the height of the front's cliff. A city's ground may have a belt of its own coloured rock from west to east (`rock` in `web/src/city/ages.ts`).
+- **What is estimated:** every ordinary house and tent before about 1975, how full each quarter was, the shape of the cliff around each tomb, the number of tombs in the rows, the city walls between the parts that are known, the streets away from the colonnaded one, and the years of about 50 landmarks, which their texts call guesses.
+- **Known flaws:** each front's piece of cliff shows as a block with straight edges. The Treasury lies in shade and is only seen from steep above, through its narrow court. The Street of Facades has three rows where the real one has four. The ground's cells of 6 metres leave ragged edges along the Siq and hide parts of the streets and castle walls. From 30 kilometres up the town is only specks.
+- **Speed** on an M1 MacBook with 8 GB while the map turns over the city: 36 frames a second today (27 ms and 0.7 million triangles) and 35 in the year 100 in a large sharp window, and 60 in a window of a phone's size. It has not been measured on a real phone.
+- **Size:** 4 MB on disk for all dates. Deriving takes 37 seconds.
+
+## The city of Mohenjo-daro (2026-12-22)
+
+The great city of the Indus Civilisation in Sindh, from a village on the plain in 2800 BCE to today in 32 stages: the platform and the streets, the Great Bath, the wells and drains, two great floods, the ships of Meluhha, the best houses, the craftsmen, the Priest-King, the poor late city and its end, the empty mounds, Alexander, the stupa and its monks, the caliphs, the Samma, the Kalhoras, British rule, the railway, Banerji, Marshall and Mackay, the barrage at Sukkur, Wheeler, the airport, the World Heritage List, the flood of 2010, the rain of 2022 and the site of today.
+
+- **What is known:** 116 landmarks, with sizes, layers and names from the reports of Marshall (1931) and Mackay (1938). The mounds have the height that satellites measured. Three new shapes draw buildings of baked brick around their courts, with the walls that stand open since the digs, wells whose shafts stand free, and the stupa on its plinth. Today's houses are Overture's.
+- **What is estimated:** nine tenths of the ancient city, which nobody has dug, with its streets and suburbs. The years of the excavators' layers and of the floods, the places of buildings inside the dug areas (10 to 40 metres), the courses of the Indus before the 19th century, and all villages before our time are estimates too.
+- **Walls that come to light:** `derivations/mohenjo_daro/fabric.py` lets each house fall to a heap, and in the dug areas its walls stand open from the year of the digging.
+- **Known flaws:** the plain has today's height in every age, though it lay about seven metres lower in the city's time, so the mounds should stand higher over it. The villages between 325 BCE and 1700 are few and small, and the fields reach far beyond them.
+- **Speed** on an M1 MacBook with 8 GB while the map turns over the citadel, in a large sharp window: 27 frames a second in 2200 BCE (34 ms and 1.4 million triangles) and 27 today (34 ms, 0.9 million). Other work ran beside it. It has not been measured on a real phone.
+- **Size:** 4 MB on disk for all dates. Deriving takes 60 seconds.
+
+## The city of Teotihuacan (2026-12-22)
+
+The city of the great pyramids in Mexico, from farming villages in 600 BCE to today in 32 stages: the first town, the avenue, the pyramids of the Sun and the Moon as they grew, the Ciudadela and the sacrifices under the temple of the Feathered Serpent, the compounds, the quarters of people from Oaxaca and the Gulf coast, Tikal in 378, the city at its height, the dry years, the great fire of about 550, the smaller town after it, the villages among the ruins, the Acolhua and the Aztecs, the battle of Otumba in 1520, the convents, the first dig, the floods at Acolman, the railway, Batres, Gamio, the great project of the 1960s, UNESCO in 1987 and the site of today.
+
+- **What is known:** 137 landmarks. The pyramids, the platforms along the avenue and the excavated compounds stand where today's map has them, and the pyramids grow in the steps that archaeologists found inside them. Three new shapes draw the platforms (`talud`), the compounds (`compound`) and the balloons over the ruins, and one new house style the ordinary compounds. Today's 62,000 houses and blocks are Overture's outlines, joined where they stand close together.
+- **What is estimated:** about 2,000 compounds on the city's grid. Their number and the grid are known, but no open map places each one, so they are laid out by rule. How far the city reached is read by eye from an overview map under CC BY 4.0. Every ordinary house of other ages, the villages, the numbers of people in each age, the old bed of the San Juan, the lake's shore, the woods and the fields of every age are estimates too, and so are the heights and colours of the temples. The villages' churches carry guessed years, and their texts say so.
+- **Dates:** scholars differ by 50 to 100 years. The map follows the newer dates, with the fire about 550, and the texts name the older ones.
+- **Known flaws:** the rivers are drawn about three times as wide as they are, and with water in them, though they are dry for most of the year. The ground under the pyramids is a plane through what lies around them.
+- **Speed:** 60 frames a second in 450, with 0.8 million triangles, and 58 today, in a window of 1440 by 900.
+- **Size:** 7 MB in all, derived in about a minute.
+
 ## The city of Varanasi (2026-12-22)
 
 The city on the high west bank of the Ganges, from villages in 1000 BCE to today in 32 stages: Kashi at Rajghat, the first sermon at Sarnath, Ashoka's pillar, the Dhamek stupa of the Guptas, Xuanzang, the Gahadavalas, the sack of 1194, Kabir and Ravidas, Akbar's temples, Tulsidas, the destruction of 1669, the Marathas' ghats, Ramnagar, Chait Singh and Hastings, Prinsep's drained lakes, 1857, the railway and its bridge, the university, independence, and the Vishwanath corridor of 2021.
