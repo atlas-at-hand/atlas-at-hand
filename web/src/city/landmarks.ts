@@ -56,6 +56,7 @@ import { cantilever } from './neworleans';
 import { barn, kata, klockstapel, longhouse } from './umea';
 import { degah, shikhara, stupa } from './kathmandu';
 import { sahel } from './timbuktu';
+import { citadelgate, storeyed } from './aleppo';
 import { estelas, peten, platform, twins, vaulted } from './tikal';
 import { hittite } from './hattusa';
 import { harappan, khuhi, thul } from './mohenjo';
@@ -234,7 +235,7 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'talar': return talar(out, shape);
     case 'dovecote': return dovecote(out, shape);
     case 'menar': return menar(out, shape, look);
-    case 'bazaar': return bazaar(out, shape);
+    case 'bazaar': return bazaar(out, shape, look);
     case 'observatory': return observatory(out, shape, look);
     case 'pharos': return pharos(out, shape, look);
     case 'tilted': return tilted(out, shape);
@@ -364,6 +365,8 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'reedhall': return reedhall(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'reedboat': return reedboat(out, shape);
     case 'shelter': return shelter(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'citadelgate': return citadelgate(out, shape, look);
+    case 'storeyed': return storeyed(out, shape, look);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

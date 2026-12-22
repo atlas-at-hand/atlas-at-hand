@@ -329,7 +329,7 @@ export type Shape =
    * A covered lane of the bazaar under a row of small domes, along `path` in metres east and north of its place. `landmarks.yaml`
    * gives the path as latitudes and longitudes.
    */
-  | { kind: 'bazaar'; width: number; height: number; path: [x: number, y: number][] }
+  | { kind: 'bazaar'; width: number; height: number; path: [x: number, y: number][]; /** Of stone instead of mud brick. As a ruin its vaults have fallen in. */ stone?: boolean }
   /** The Umayyad Mosque: walls, a `court` in front, and a prayer hall `hall` metres deep at the back under a dome. */
   | {
       kind: 'umayyad'; width: number; depth: number; height: number; court: [width: number, depth: number]; hall: number;
@@ -617,7 +617,11 @@ export type Shape =
    * `towers` of x, y, diameter and height over that ground. Both are in metres east and north of its place; `landmarks.yaml` gives them as
    * latitudes and longitudes.
    */
-  | { kind: 'arg'; trace: [x: number, y: number][]; towers: [x: number, y: number, diameter: number, height: number][]; drop: number; height: number }
+  | {
+      kind: 'arg'; trace: [x: number, y: number][]; towers: [x: number, y: number, diameter: number, height: number][]; drop: number; height: number;
+      /** Of cut limestone with square towers, as at Aleppo, instead of mud brick with round ones. */
+      stone?: boolean;
+    }
   /** A tiled minaret of the Timurids that stands alone, `narrow` across at its top, which leans `lean` metres to the west. As a ruin it is a stump. */
   | { kind: 'manar'; diameter: number; narrow: number; height: number; balconies?: 1 | 2; lean?: number }
   /** Huế (hue.ts). A bridge of steel arches in a row, with the numbers of the spans that lie in the river, and bronze urns in a row. */
@@ -808,6 +812,13 @@ export type Shape =
   | { kind: 'reedhall'; width: number; depth: number; height: number }
   | { kind: 'reedboat'; width: number; depth: number; height: number; planks?: boolean }
   | { kind: 'shelter'; width: number; depth: number; height: number }
+  /**
+   * Aleppo (aleppo.ts). The entrance of the citadel: an outer tower at the street, a `bridge` on arches (length, width, and how high its far
+   * end is) and the gate `block` behind it (width, depth, and its top over the street), with nine `domes` on its hall.
+   */
+  | { kind: 'citadelgate'; width: number; depth: number; height: number; bridge: [length: number, width: number, rise: number]; block: [width: number, depth: number, top: number]; domes?: boolean }
+  /** A square minaret in five storeys. `built` is the share of it that stands while it goes up. As a ruin it is a heap of blocks. */
+  | { kind: 'storeyed'; side: number; height: number; built?: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';

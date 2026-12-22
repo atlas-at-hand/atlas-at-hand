@@ -259,7 +259,9 @@ export function menar(out: Solids, { diameter, height, glaze = 'brick' }: Of<'me
  * The covered bazaar: a lane under a row of small brick domes with openings for light, between shops. `path` runs along it in
  * metres from the landmark's place, and the domes over a crossing are larger.
  */
-export function bazaar(out: Solids, { width, height, path }: Of<'bazaar'>): void {
+export function bazaar(out: Solids, { width, height, path, stone }: Of<'bazaar'>, look: Look = 'whole'): void {
+  const [wall, roof] = stone ? [LIMESTONE, STONE_ROOF] : [MUD, ROOF];
+  const fallen = stone && look === 'ruin';
   for (let i = 0; i + 1 < path.length; i++) {
     const [a, b] = [path[i]!, path[i + 1]!];
     const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -267,13 +269,19 @@ export function bazaar(out: Solids, { width, height, path }: Of<'bazaar'>): void
     const [dx, dy] = [(b[0] - a[0]) / length, (b[1] - a[1]) / length];
     const [nx, ny] = [-dy * (width / 2), dx * (width / 2)];
     const ring: Flat[] = [[a[0] - nx, a[1] - ny], [b[0] - nx, b[1] - ny], [b[0] + nx, b[1] + ny], [a[0] + nx, a[1] + ny]];
-    out.prism(ring, -2, height, MUD, ROOF);
+    if (fallen) {
+      // Walls without their vaults, and rubble in the lane.
+      ragged(out, ring, 0, height * 0.8, wall, 1.1, 17 + i);
+      out.lid(ring, 0.5, DEBRIS);
+      continue;
+    }
+    out.prism(ring, -2, height, wall, roof);
     const bays = Math.max(1, Math.round(length / (width * 0.9)));
     for (let k = 0; k < bays; k++) {
       const t = (k + 0.5) / bays;
-      out.dome(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, height, width * 0.38, width * 0.28, MUD, { sides: 8, rings: 2, open: width * 0.06 });
+      out.dome(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, height, width * 0.38, width * 0.28, stone ? roof : wall, { sides: 8, rings: 2, open: width * 0.06 });
     }
-    if (i > 0) out.dome(a[0], a[1], height, width * 0.6, width * 0.45, MUD, { sides: 10, rings: 3, open: width * 0.1 });
+    if (i > 0) out.dome(a[0], a[1], height, width * 0.6, width * 0.45, stone ? roof : wall, { sides: 10, rings: 3, open: width * 0.1 });
   }
 }
 

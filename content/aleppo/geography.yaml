@@ -1,0 +1,271 @@
+# The river and its aqueduct, the walls, the quarters, the villages and the damage of the war at Aleppo through time. Places are latitude and
+# longitude. The walls of the Middle Ages run between the gates, whose places are known, and are right to some tens of metres. The wall of
+# Hellenistic Beroea is drawn on the oldest part of that line, with its east side guessed. Nobody has dug the Bronze Age town, so its outline is
+# a guess. The quarters outside the walls, their shares and the villages are estimates too. Today's houses come from OpenStreetMap, which has
+# nearly all of them (pipeline/src/atlas/derivations/aleppo/modern.py).
+
+# The gardens and orchards along the Quwayq, a strip on both banks drawn by hand. Around it lie fields without water from the river.
+valley: [[36.10698, 37.11723], [36.10891, 37.11844], [36.11367, 37.12367], [36.12021, 37.12404], [36.12241, 37.12498], [36.12405, 37.12686], [36.12735, 37.13367], [36.12905, 37.13455], [36.13027, 37.13415], [36.13582, 37.12891], [36.14612, 37.12768], [36.16313, 37.13808], [36.18069, 37.14053], [36.18423, 37.13799], [36.18704, 37.13441], [36.19266, 37.13169], [36.19728, 37.13201], [36.19994, 37.13497], [36.20123, 37.14273], [36.20192, 37.14394], [36.21197, 37.14492], [36.21496, 37.14912], [36.21882, 37.15023], [36.23096, 37.16163], [36.23573, 37.16082], [36.23867, 37.15942], [36.24588, 37.1597], [36.24791, 37.16102], [36.2556, 37.16964], [36.25931, 37.17181], [36.27161, 37.17357], [36.27331, 37.1755], [36.27914, 37.18663], [36.28478, 37.19423], [36.29089, 37.19295], [36.29307, 37.19389], [36.29611, 37.19703], [36.30627, 37.19618], [36.30854, 37.19696], [36.31064, 37.20015], [36.31354, 37.21092], [36.31336, 37.21439], [36.31129, 37.21734], [36.30819, 37.21799], [36.30522, 37.21569], [36.30331, 37.20954], [36.30226, 37.20836], [36.29339, 37.20889], [36.28882, 37.20565], [36.28403, 37.20722], [36.28143, 37.20662], [36.27172, 37.19373], [36.26671, 37.18454], [36.25644, 37.18295], [36.25031, 37.17932], [36.24282, 37.17119], [36.23812, 37.17087], [36.23541, 37.16955], [36.2312, 37.17088], [36.22916, 37.17051], [36.2139, 37.15598], [36.20996, 37.15429], [36.20807, 37.15132], [36.19779, 37.1512], [36.19676, 37.14945], [36.19571, 37.14282], [36.19458, 37.14152], [36.19126, 37.14273], [36.18931, 37.14587], [36.18557, 37.14861], [36.18338, 37.15277], [36.18029, 37.15429], [36.15987, 37.15146], [36.1443, 37.14168], [36.1397, 37.14236], [36.13459, 37.14779], [36.13243, 37.14895], [36.12194, 37.14674], [36.11978, 37.14483], [36.11615, 37.13795], [36.10936, 37.13708], [36.1041, 37.13187], [36.09909, 37.13191], [36.09715, 37.1307], [36.09578, 37.12875], [36.09509, 37.12418], [36.09696, 37.12003], [36.09886, 37.11871], [36.10421, 37.11716]]
+
+river:
+  # The Quwayq. OpenStreetMap maps it as a line. The key keeps the name of the code it uses (damascus/river.py). Its bed is drawn on today's
+  # line at all dates, although it was made straight in places.
+  barada: {names: [نهر قويق, Kouwaik River, Nahr Quwayq], width: 11}
+  widths: {river: 8, canal: 6, stream: 4, ditch: 4}
+  # The city built over the river in its middle in the 20th century; the year is a guess.
+  covered: 1955
+  # Today's reservoirs and ponds came after this year, a guess.
+  ponds_from: 1970
+  canals:
+    # The aqueduct from the springs of Hailan, about 10 km north of the city, to the gate that was once called the Aqueduct Gate, now Bab
+    # al-Hadid. It is held to be Roman and was restored in 1218. Its first and last year and its course are estimates: the course follows the
+    # slope of today's ground with an even fall, and is drawn a little wide so that it can be seen.
+    - {name: Aqueduct of Hailan, from: 100, to: 1900, width: 4, points: [[36.28838, 37.20485], [36.28695, 37.20351], [36.28443, 37.20351], [36.28407, 37.20306], [36.28299, 37.20306], [36.28083, 37.20128], [36.27831, 37.20128], [36.27688, 37.19771], [36.27652, 37.19547], [36.27508, 37.19369], [36.27436, 37.19369], [36.27364, 37.1928], [36.27328, 37.18967], [36.27256, 37.18878], [36.27076, 37.18342], [36.26897, 37.18119], [36.26753, 37.1803], [36.26537, 37.1803], [36.26465, 37.18119], [36.26465, 37.18253], [36.26393, 37.18342], [36.26321, 37.18342], [36.26069, 37.1803], [36.25961, 37.1803], [36.25853, 37.18164], [36.25853, 37.18387], [36.25709, 37.18565], [36.25422, 37.18565], [36.25278, 37.18431], [36.25206, 37.18431], [36.25134, 37.18342], [36.24882, 37.18342], [36.24846, 37.18297], [36.24414, 37.18297], [36.2427, 37.1852], [36.24163, 37.1852], [36.23911, 37.18252], [36.23911, 37.18119], [36.23767, 37.1794], [36.23695, 37.17762], [36.23695, 37.17672], [36.23587, 37.17539], [36.23551, 37.1736], [36.23479, 37.17271], [36.23371, 37.17271], [36.23227, 37.17093], [36.23048, 37.17093], [36.22976, 37.17003], [36.22904, 37.17003], [36.22796, 37.17137], [36.22796, 37.17316], [36.22832, 37.17405], [36.2276, 37.17494], [36.2258, 37.17494], [36.22508, 37.17538], [36.22328, 37.17761], [36.22292, 37.17895], [36.22184, 37.18029], [36.2204, 37.18029], [36.21788, 37.18341], [36.2168, 37.18341], [36.21572, 37.1843], [36.21393, 37.1843], [36.21321, 37.18341], [36.21285, 37.18118], [36.21321, 37.18029], [36.21501, 37.1785], [36.21501, 37.17449], [36.21573, 37.1736], [36.21717, 37.1736], [36.21824, 37.17226], [36.21968, 37.16869], [36.2186, 37.16736], [36.21753, 37.16736], [36.21573, 37.16557], [36.21429, 37.16557], [36.21321, 37.16691], [36.21249, 37.16691], [36.21033, 37.16468], [36.20961, 37.16468], [36.20853, 37.16602], [36.20673, 37.16602], [36.20565, 37.16691], [36.20422, 37.16736]]}
+
+walls:
+  # Hellenistic Beroea, a town on a square plan between the river and the citadel. Its west side and most of its north side lie under the
+  # medieval walls. The east side, with the hill of the citadel outside it, is a guess.
+  - {name: Walls of Beroea, from: -299, to: 540, width: 4, height: 9, surface: quartzite, towers: 45, tower: [7, 9, 2], around: [36.1995, 37.1560],
+     points: &beroea [[36.19440, 37.15560], [36.19470, 37.15350], [36.19500, 37.15185], [36.19868, 37.15140], [36.20194, 37.15190], [36.20385, 37.15255], [36.20405, 37.15500], [36.20395, 37.15800], [36.20380, 37.16040], [36.20200, 37.16020], [36.20060, 37.15975], [36.19940, 37.15960], [36.19800, 37.15990], [36.19650, 37.15960], [36.19460, 37.15860], [36.19440, 37.15560]]}
+  # The Persians burned the town in 540 and the emperor Justinian rebuilt it. In the 7th century the walls were in a poor state.
+  - {name: City walls, from: 550, to: 962, width: 4, height: 8, surface: quartzite, towers: 55, tower: [7, 8, 1], around: [36.1995, 37.1560], points: *beroea}
+  - {name: City walls, from: 964, to: 1215, width: 4, height: 9, surface: quartzite, towers: 48, tower: [7, 9, 2], around: [36.1995, 37.1560], points: *beroea}
+  # Al-Zahir Ghazi, the son of Saladin, and his heirs moved the walls out to the east and the south, so that the citadel stood in the middle.
+  # They were about five kilometres long. The Mongols broke them in 1260 and Timur in 1400. The Mamluks built them again.
+  - {name: City walls, from: 1215, to: 1260, width: 5, height: 11, surface: quartzite, towers: 50, tower: [9, 11, 3], merlons: 3, around: [36.1985, 37.1600],
+     points: &ring [[36.19440, 37.15560], [36.19470, 37.15350], [36.19500, 37.15185], [36.19868, 37.15140], [36.20194, 37.15190], [36.20385, 37.15255], [36.20405, 37.15500], [36.20395, 37.15800], [36.20390, 37.16060], [36.20405, 37.16400], [36.20350, 37.16700], [36.20190, 37.16790], [36.19990, 37.16770], [36.19900, 37.16710], [36.19650, 37.16670], [36.19420, 37.16610], [36.19260, 37.16420], [36.19210, 37.16030], [36.19245, 37.15850], [36.19330, 37.15620], [36.19440, 37.15560]]}
+  - {name: City walls in ruins, from: 1260, to: 1292, width: 5, height: 3.5, surface: quartzite, points: *ring}
+  - {name: City walls, from: 1292, to: 1400, width: 5, height: 10, surface: quartzite, towers: 50, tower: [9, 11, 3], around: [36.1985, 37.1600], points: *ring}
+  - {name: City walls in ruins, from: 1400, to: 1417, width: 5, height: 4, surface: quartzite, points: *ring}
+  - {name: City walls, from: 1417, to: 1822, width: 5, height: 11, surface: quartzite, towers: 50, tower: [9, 11, 3], merlons: 3, around: [36.1985, 37.1600], points: *ring}
+  # After the earthquake of 1822 the walls were no longer kept up, and houses and streets took their place piece by piece. The years are guesses.
+  - {name: Remains of the city walls, from: 1822, to: 1905, width: 5, height: 6, surface: quartzite, points: *ring}
+  # Stretches of the wall that stand beside the gates in the west, the south and the north-east. How far each reaches is an estimate.
+  - {name: City walls, from: 1905, to: now, width: 4, height: 8, surface: quartzite,
+     parts: [[[36.19700, 37.15160], [36.19845, 37.15143]], [[36.19435, 37.15400], [36.19440, 37.15540]], [[36.19425, 37.15575], [36.19350, 37.15610]], [[36.20345, 37.16715], [36.20230, 37.16775]], [[36.19222, 37.15990], [36.19245, 37.15850]]]}
+
+aqueducts: []
+bridges: []
+bridge_years: {}
+
+# Towns and quarters with the share of their lots that were built on in each year. Between two years the share runs
+# straight. A place belongs to the first quarter that holds it. `style` is how their houses looked (fabric.py). All shares are estimates. They
+# follow what the sources say of sacks, plagues, earthquakes and growth.
+towns:
+  # Houses on the hill of the citadel. The palace city of the 13th century, the 2,000 people of 1556, the 1,400 of 1679, and only soldiers after
+  # the earthquake of 1822.
+  - {name: Citadel, style: old, lot: 200, levels: [[-2510, 0.12], [-1800, 0.2], [-1000, 0.15], [-300, 0.2], [540, 0.25], [962, 0.3], [1000, 0.4], [1200, 0.55], [1259, 0.6], [1261, 0.04], [1292, 0.12], [1399, 0.3], [1401, 0.02], [1417, 0.3], [1556, 0.65], [1679, 0.55], [1821, 0.5], [1823, 0]],
+     area: &hill [[36.19902, 37.16150], [36.19875, 37.16195], [36.19866, 37.16290], [36.19880, 37.16370], [36.19908, 37.16430], [36.19945, 37.16440], [36.19980, 37.16400], [36.19995, 37.16330], [36.19996, 37.16240], [36.19980, 37.16180], [36.19945, 37.16150]]}
+  # The town of the Bronze Age, of which nothing is dug. It is drawn from the low hill of Tell al-Aqaba in the west to the foot of the citadel.
+  # Its size, about 35 hectares, is a guess. Under Beroea and later it belongs to the walled town.
+  - {name: Early town, style: old, walled: true, slack: 3, levels: [[-2510, 0.3], [-2300, 0.4], [-2200, 0.2], [-2000, 0.35], [-1800, 0.75], [-1600, 0.75], [-1594, 0.25], [-1500, 0.45], [-1200, 0.3], [-1000, 0.3], [-850, 0.35], [-700, 0.25], [-331, 0.15], [-300, 0.25], [-100, 0.55], [100, 0.72], [400, 0.78], [539, 0.78], [541, 0.2], [560, 0.45], [636, 0.45], [720, 0.55], [900, 0.62], [961, 0.78], [963, 0.12], [1000, 0.3], [1090, 0.55], [1137, 0.55], [1139, 0.3], [1175, 0.68], [1259, 0.92], [1261, 0.12], [1300, 0.4], [1347, 0.6], [1350, 0.45], [1399, 0.62], [1401, 0.1], [1430, 0.4], [1516, 0.75], [1700, 0.92], [1821, 0.92], [1823, 0.45], [1860, 0.72], [1900, 0.88], [2000, 0.88]],
+     area: [[36.20180, 37.15200], [36.20200, 37.15420], [36.20150, 37.15700], [36.20130, 37.15930], [36.20000, 37.16010], [36.19830, 37.16040], [36.19730, 37.16010], [36.19700, 37.15800], [36.19680, 37.15560], [36.19700, 37.15350], [36.19740, 37.15175], [36.19868, 37.15155]]}
+  # The quarters that lost their houses to Gutton's plan: the blocks at Bab al-Faraj and Bab al-Jinan came down from 1954 to 1983.
+  - {name: Bab al-Faraj, style: old, walled: true, levels: &west [[-331, 0], [-300, 0.12], [-100, 0.5], [100, 0.7], [400, 0.76], [539, 0.76], [541, 0.18], [560, 0.42], [636, 0.42], [720, 0.52], [900, 0.58], [961, 0.75], [963, 0.1], [1000, 0.28], [1090, 0.52], [1137, 0.52], [1139, 0.3], [1175, 0.65], [1259, 0.9], [1261, 0.1], [1300, 0.38], [1347, 0.58], [1350, 0.43], [1399, 0.6], [1401, 0.08], [1430, 0.38], [1516, 0.73], [1700, 0.9], [1821, 0.9], [1823, 0.45], [1860, 0.7], [1900, 0.86], [2000, 0.86]],
+     area: [[36.20385, 37.15255], [36.20405, 37.15500], [36.20395, 37.15800], [36.20200, 37.15800], [36.20200, 37.15190]]}
+  - {name: Walled town in the west, style: old, walled: true, levels: *west, area: *beroea}
+  # The ground that al-Zahir Ghazi took inside the walls, thinly built before.
+  - {name: Walled town in the east, style: old, walled: true, levels: [[900, 0.03], [961, 0.08], [963, 0.01], [1100, 0.06], [1200, 0.2], [1230, 0.6], [1259, 0.78], [1261, 0.08], [1300, 0.3], [1347, 0.5], [1350, 0.38], [1399, 0.55], [1401, 0.07], [1430, 0.35], [1516, 0.7], [1700, 0.9], [1821, 0.9], [1823, 0.45], [1860, 0.7], [1900, 0.86], [2000, 0.86]],
+     area: *ring}
+  # Cemeteries outside the walls. Tombs in walled yards.
+  - {name: Cemetery outside Bab Qinnasrin, style: tombs, levels: &tombs [[900, 0.02], [1200, 0.15], [1500, 0.25], [1900, 0.4], [2000, 0.42]],
+     area: [[36.19420, 37.15230], [36.19400, 37.15540], [36.19310, 37.15590], [36.19160, 37.15640], [36.19080, 37.15330], [36.19280, 37.15220]]}
+  - {name: Cemetery of the Righteous (al-Salihin), style: tombs, levels: *tombs,
+     area: [[36.19080, 37.16100], [36.19080, 37.16560], [36.18880, 37.16580], [36.18850, 37.16380], [36.18720, 37.16340], [36.18720, 37.16250], [36.18900, 37.16080]]}
+  - {name: Cemetery on the northern hill, style: tombs, levels: *tombs,
+     area: [[36.21170, 37.16540], [36.21160, 37.16820], [36.20950, 37.16850], [36.20880, 37.16720], [36.21000, 37.16580]]}
+  - {name: Cemetery in the east, style: tombs, levels: *tombs, area: [[36.20080, 37.17400], [36.20080, 37.17630], [36.19870, 37.17640], [36.19860, 37.17440]]}
+  - {name: Cemetery in the north-east, style: tombs, levels: *tombs, area: [[36.20440, 37.17600], [36.20420, 37.17740], [36.20060, 37.17740], [36.20180, 37.17560]]}
+  # Jdeideh, the quarter that the Christians founded outside the north-western walls after Timur's sack, by 1420.
+  - {name: Jdeideh, style: old, levels: [[1400, 0], [1405, 0.02], [1420, 0.1], [1450, 0.35], [1516, 0.55], [1600, 0.85], [1821, 0.92], [1823, 0.5], [1849, 0.75], [1851, 0.6], [1870, 0.85], [2000, 0.88]],
+     area: [[36.20500, 37.15370], [36.20800, 37.15400], [36.20930, 37.15500], [36.20940, 37.15780], [36.20820, 37.15860], [36.20470, 37.15800], [36.20460, 37.15600]]}
+  # The suburbs before Bab al-Nasr and Bab al-Hadid grew under the Mamluks and most of all under the Ottomans.
+  - {name: Northern suburbs, style: old, levels: &suburb [[1180, 0], [1259, 0.12], [1261, 0.01], [1300, 0.06], [1399, 0.25], [1401, 0.03], [1450, 0.25], [1516, 0.5], [1600, 0.75], [1700, 0.85], [1821, 0.88], [1823, 0.45], [1860, 0.7], [1900, 0.88], [2000, 0.88]],
+     area: [[36.20450, 37.15820], [36.20820, 37.15860], [36.20940, 37.15780], [36.21060, 37.15950], [36.21060, 37.16480], [36.20880, 37.16560], [36.20420, 37.16690], [36.20420, 37.16100]]}
+  - {name: Banqusa and the eastern suburbs, style: old, levels: *suburb,
+     area: [[36.20420, 37.16690], [36.20600, 37.16660], [36.20620, 37.16950], [36.20720, 37.17050], [36.20720, 37.17600], [36.20430, 37.17600], [36.20100, 37.17400], [36.19850, 37.17360], [36.19550, 37.17330], [36.19550, 37.16960], [36.19900, 37.16800], [36.20200, 37.16840]]}
+  - {name: Before Bab al-Nairab, style: old, levels: *suburb,
+     area: [[36.19370, 37.16850], [36.19380, 37.17350], [36.19170, 37.17460], [36.18800, 37.17150], [36.18800, 37.16860]]}
+  # The quarter of the shrines and schools of the Ayyubids south of the walls.
+  - {name: Maqamat and Firdaws, style: old, levels: [[1180, 0], [1259, 0.15], [1261, 0.01], [1300, 0.05], [1399, 0.12], [1401, 0.02], [1516, 0.2], [1700, 0.3], [1821, 0.32], [1823, 0.2], [1900, 0.45], [1950, 0.7]],
+     area: [[36.19190, 37.15900], [36.19170, 37.16180], [36.18900, 37.16080], [36.18640, 37.16020], [36.18560, 37.15500], [36.18720, 37.15480], [36.18950, 37.15830]]}
+  - {name: Kallaseh, style: old, levels: *suburb,
+     area: [[36.19460, 37.14980], [36.19470, 37.15110], [36.19250, 37.15200], [36.18930, 37.15290], [36.18780, 37.15280], [36.18780, 37.15050], [36.19100, 37.15000]]}
+  - {name: Masharqa, style: old, levels: *suburb, area: [[36.20080, 37.14250], [36.20120, 37.14620], [36.19920, 37.14700], [36.19880, 37.14250]]}
+  # Houses in rows along the roads out of the gates.
+  - {name: Road to Antioch, style: road, levels: &road [[-300, 0], [100, 0.12], [539, 0.12], [541, 0.02], [900, 0.1], [963, 0.02], [1259, 0.3], [1261, 0.03], [1399, 0.15], [1401, 0.03], [1600, 0.35], [1822, 0.4], [1900, 0.5], [1950, 0.5]],
+     area: [[36.19850, 37.15100], [36.19900, 37.15100], [36.19950, 37.14830], [36.19900, 37.14830]]}
+  - {name: Road to the north, style: road, levels: *road, area: [[36.21060, 37.16170], [36.21060, 37.16240], [36.21700, 37.16420], [36.21700, 37.16340]]}
+  - {name: Road to the Euphrates, style: road, levels: *road, area: [[36.19380, 37.17350], [36.19430, 37.17350], [36.19270, 37.18150], [36.19210, 37.18150]]}
+  - {name: Road to Damascus, style: road, levels: *road, area: [[36.18600, 37.15980], [36.18600, 37.16050], [36.17800, 37.15980], [36.17800, 37.15900]]}
+  # The first quarters on European lines, from the 1870s on: Aziziyeh, Jamiliyeh and Sulaymaniyeh, and Midan and others that Armenian refugees
+  # built after 1915.
+  - {name: Aziziyeh, style: modern, levels: [[1868, 0], [1885, 0.3], [1920, 0.65], [1950, 0.8]], area: [[36.20850, 37.14980], [36.21250, 37.15060], [36.21270, 37.15600], [36.20940, 37.15760], [36.20930, 37.15500]]}
+  - {name: Baron Street and Bustan Kulab, style: modern, levels: [[1882, 0], [1905, 0.3], [1935, 0.7], [1950, 0.8]], area: [[36.20240, 37.14950], [36.20240, 37.15160], [36.20390, 37.15230], [36.20820, 37.15200], [36.20820, 37.14960]]}
+  - {name: Jamiliyeh, style: modern, levels: [[1882, 0], [1900, 0.25], [1930, 0.6], [1950, 0.75]], area: [[36.20420, 37.14050], [36.20420, 37.14600], [36.20860, 37.14600], [36.20900, 37.14050]]}
+  - {name: Sulaymaniyeh, style: modern, levels: [[1890, 0], [1920, 0.35], [1950, 0.75]], area: [[36.20940, 37.15780], [36.21270, 37.15600], [36.21600, 37.15600], [36.21600, 37.16080], [36.21060, 37.16100]]}
+  - {name: Midan, style: modern, levels: [[1919, 0], [1930, 0.4], [1950, 0.75]], area: [[36.21600, 37.15900], [36.21600, 37.16700], [36.22150, 37.16600], [36.22150, 37.15980]]}
+
+# Villages of the plain, at the places that Wikidata and OpenStreetMap give, with the share of their lots built on in each year. Most are older
+# than any record of them. Their sizes and all shares are guesses. The city has reached many of them since 1960.
+villages:
+  - {name: Hailan, at: [36.28865, 37.21113], radius: 230, levels: &old [[-2510, 0.12], [-1600, 0.25], [-1200, 0.12], [-300, 0.15], [400, 0.4], [600, 0.3], [961, 0.32], [1259, 0.35], [1261, 0.12], [1399, 0.25], [1401, 0.12], [1600, 0.3], [1800, 0.2], [1900, 0.32], [1960, 0.5]]}
+  - {name: Al-Nayrab, at: [36.17556, 37.22778], radius: 300, levels: *old}
+  - {name: Hreibel, at: [36.13238, 37.17483], radius: 190, levels: *old}
+  - {name: Thabiyeh, at: [36.13627, 37.20147], radius: 200, levels: *old}
+  - {name: Naqqarin, at: [36.22293, 37.24670], radius: 230, levels: *old}
+  - {name: Saqlaya, at: [36.12506, 37.19026], radius: 170, levels: *old}
+  - {name: Al-Muslimiyah, at: [36.27917, 37.19028], radius: 240, levels: *old}
+  - {name: Kafr Hamrah, at: [36.25265, 37.07912], radius: 260, levels: *old}
+  - {name: Tell Shughayb, at: [36.13689, 37.24141], radius: 230, levels: *old}
+  - {name: Haddadin, at: [36.10088, 37.16728], radius: 200, levels: *old}
+  - {name: Maarat al-Artiq, at: [36.25056, 37.05361], radius: 250, levels: *old}
+  - {name: Wudayhi, at: [36.10017, 37.12651], radius: 190, levels: *old}
+  - {name: Khan al-Asal, at: [36.16722, 37.03917], radius: 240, levels: *old}
+  - {name: Tiyara, at: [36.20501, 37.28977], radius: 200, levels: *old}
+  - {name: Shaykh Zayat, at: [36.25670, 37.27185], radius: 190, levels: *old}
+  - {name: Shaykh Najjar, at: [36.27278, 37.25639], radius: 240, levels: *old}
+  - {name: Huraytan, at: [36.28703, 37.08332], radius: 330, levels: *old}
+  - {name: Kafr Dael, at: [36.21667, 37.02083], radius: 200, levels: *old}
+  - {name: Sayfat, at: [36.31100, 37.17397], radius: 190, levels: *old}
+  - {name: Khan Tuman, at: [36.11750, 37.05083], radius: 210, levels: *old}
+  - {name: Kafr Saghir, at: [36.29291, 37.25426], radius: 200, levels: *old}
+  - {name: Qarras, at: [36.09615, 37.07987], radius: 190, levels: *old}
+  - {name: Ansari, at: [36.18330, 37.13640], radius: 180, levels: *old}
+  - {name: Shaykh Maqsud, at: [36.23400, 37.15400], radius: 160, levels: [[1300, 0], [1500, 0.1], [1900, 0.2], [1960, 0.45]]}
+  - {name: Ain al-Tal, at: [36.24060, 37.17150], radius: 170, levels: *old}
+  - {name: Ramouseh, at: [36.15500, 37.14900], radius: 180, levels: *old}
+
+# The ground with houses by each year, for today's buildings. The first is the old town inside and outside the walls. The outlines of 1935 and
+# 1960 are drawn by hand from the growth that historians describe, and are approximate.
+later:
+  - year: 1900
+    areas:
+      - *ring
+      - [[36.20500, 37.15370], [36.20800, 37.15400], [36.20930, 37.15500], [36.20940, 37.15780], [36.21060, 37.15950], [36.21060, 37.16480], [36.20880, 37.16560], [36.20600, 37.16660], [36.20620, 37.16950], [36.20720, 37.17050], [36.20720, 37.17600], [36.20430, 37.17600], [36.20100, 37.17400], [36.19850, 37.17360], [36.19550, 37.17330], [36.19550, 37.16960], [36.19900, 37.16700], [36.20200, 37.16780], [36.20350, 37.16690], [36.20400, 37.16400], [36.20380, 37.16040], [36.20395, 37.15600]]
+      - [[36.19370, 37.16850], [36.19380, 37.17350], [36.19170, 37.17460], [36.18800, 37.17150], [36.18800, 37.16860]]
+      - [[36.19190, 37.15900], [36.19170, 37.16180], [36.18900, 37.16080], [36.18640, 37.16020], [36.18560, 37.15500], [36.18720, 37.15480], [36.18950, 37.15830]]
+      - [[36.19460, 37.14980], [36.19470, 37.15110], [36.19250, 37.15200], [36.18930, 37.15290], [36.18780, 37.15280], [36.18780, 37.15050], [36.19100, 37.15000]]
+      - [[36.20080, 37.14250], [36.20120, 37.14620], [36.19920, 37.14700], [36.19880, 37.14250]]
+  - year: 1935
+    areas:
+      - [[36.20240, 37.14950], [36.20240, 37.15230], [36.20500, 37.15400], [36.20930, 37.15500], [36.20940, 37.15780], [36.21060, 37.16100], [36.21650, 37.16080], [36.21600, 37.15300], [36.21250, 37.15060], [36.20850, 37.14960]]
+      - [[36.20320, 37.14000], [36.20320, 37.14600], [36.20860, 37.14600], [36.21000, 37.14000]]
+      - [[36.21450, 37.15900], [36.21450, 37.16500], [36.22000, 37.16500], [36.22000, 37.15980]]
+  - year: 1960
+    areas:
+      - [[36.20150, 37.13350], [36.20150, 37.14700], [36.21300, 37.14550], [36.21900, 37.13700], [36.21700, 37.13000], [36.20900, 37.13000]]
+      - [[36.21200, 37.15050], [36.21060, 37.16480], [36.21700, 37.17400], [36.22350, 37.17200], [36.22350, 37.16200], [36.21600, 37.15200]]
+      - [[36.20720, 37.17050], [36.20720, 37.18000], [36.19550, 37.18000], [36.18800, 37.17600], [36.18800, 37.16860], [36.19550, 37.16960], [36.20430, 37.17600]]
+      - [[36.19500, 37.14300], [36.19500, 37.15100], [36.18300, 37.15400], [36.17900, 37.16100], [36.17700, 37.15500], [36.18700, 37.14500]]
+
+# Quarters that people built themselves, most without a permit, from the 1960s on: rough concrete and cinder block, two to five storeys, around the
+# east, the south and the north of the city.
+crowded:
+  - [[36.21400, 37.17100], [36.24500, 37.17000], [36.24500, 37.21500], [36.18500, 37.21500], [36.16500, 37.19500], [36.16500, 37.16500], [36.18600, 37.16500], [36.19500, 37.17500]]
+  - [[36.18600, 37.15000], [36.18600, 37.16500], [36.16500, 37.16500], [36.16500, 37.15000]]
+  - [[36.18600, 37.12600], [36.18000, 37.14700], [36.16300, 37.14800], [36.16300, 37.12200]]
+  - [[36.24100, 37.14400], [36.24100, 37.15900], [36.23000, 37.15900], [36.22500, 37.14400]]
+
+# The houses that the war of 2012 to 2016 destroyed or broke open, as shares of the houses in each area (war.py). UN satellites counted about
+# 33,500 damaged buildings in the city, and an estimated 30 per cent of the old city is said to be destroyed. Which houses fell is not taken
+# from any map: the areas are drawn by hand along the front line and in the east, and the shares are estimates. A place belongs to the first area that
+# holds it. Ruins stand until a year between those of `cleared`; years after today mean that many still stand.
+destroyed:
+  - {name: The covered markets, years: [2012, 2015], share: 0.45, cleared: [2017, 2032], area: [[36.20000, 37.15480], [36.20020, 37.16030], [36.19640, 37.16050], [36.19700, 37.15480]]}
+  - {name: South of the citadel, years: [2013, 2016], share: 0.6, cleared: [2017, 2036], area: [[36.19790, 37.15950], [36.19780, 37.16620], [36.19420, 37.16620], [36.19420, 37.15950]]}
+  - {name: Around the al-Hatab Square, years: [2013, 2016], share: 0.45, cleared: [2017, 2034], area: [[36.20850, 37.15560], [36.20850, 37.15850], [36.20600, 37.15850], [36.20600, 37.15560]]}
+  - {name: North of the citadel, years: [2013, 2016], share: 0.32, cleared: [2018, 2036], area: [[36.21000, 37.15850], [36.21000, 37.16650], [36.20080, 37.16700], [36.20080, 37.15850]]}
+  - {name: The rest of the walled city, years: [2012, 2016], share: 0.24, cleared: [2018, 2036], area: *ring}
+  - {name: Karm al-Jabal and the east side of the old city, years: [2013, 2016], share: 0.32, cleared: [2018, 2040], area: [[36.21000, 37.16650], [36.21000, 37.18000], [36.19400, 37.17800], [36.19400, 37.16700]]}
+  - {name: Kallaseh and Bustan al-Qasr, years: [2012, 2016], share: 0.14, cleared: [2018, 2038], area: [[36.19700, 37.14200], [36.19700, 37.15140], [36.18300, 37.15500], [36.18300, 37.14600]]}
+  - {name: Salah al-Din and Sayf al-Dawla, years: [2012, 2016], share: 0.16, cleared: [2018, 2036], area: [[36.19300, 37.11400], [36.19300, 37.12700], [36.18000, 37.12700], [36.18000, 37.11400]]}
+  - {name: Ansari and Sukkari, years: [2012, 2016], share: 0.12, cleared: [2018, 2038], area: [[36.18600, 37.12600], [36.18300, 37.14600], [36.16300, 37.14900], [36.16300, 37.12200]]}
+  - {name: Handarat, years: [2013, 2016], share: 0.65, cleared: [2019, 2042], area: [[36.27400, 37.16600], [36.27400, 37.17900], [36.26500, 37.17900], [36.26500, 37.16600]]}
+  - {name: Layramoun and the north-west, years: [2012, 2016], share: 0.2, cleared: [2018, 2038], area: [[36.25600, 37.10600], [36.25600, 37.13600], [36.23700, 37.13600], [36.23200, 37.10600]]}
+  - {name: Bani Zayd and Ashrafiyeh, years: [2012, 2016], share: 0.16, cleared: [2018, 2036], area: [[36.24000, 37.13200], [36.24000, 37.14700], [36.22600, 37.14700], [36.22600, 37.13200]]}
+  - {name: Eastern districts, years: [2012, 2016], share: 0.085, cleared: [2018, 2042], area: [[36.24500, 37.16800], [36.24500, 37.21800], [36.16500, 37.21500], [36.16500, 37.15000], [36.18300, 37.15300], [36.19400, 37.17500], [36.21200, 37.17500]]}
+
+# Grounds without ordinary houses, in the years they were kept open. They are paved, or bare earth, unless `paved` is false.
+squares:
+  - {name: The slope and the moat of the citadel, paved: false, from: -2499, to: now, area: [[36.20083, 37.16204], [36.20081, 37.16410], [36.20076, 37.16434], [36.20051, 37.16481], [36.20015, 37.16519], [36.19967, 37.16544], [36.19911, 37.16554], [36.19872, 37.16540], [36.19848, 37.16517], [36.19792, 37.16352], [36.19795, 37.16166], [36.19833, 37.16090], [36.19860, 37.16063], [36.19887, 37.16046], [36.19942, 37.16038], [36.20005, 37.16070], [36.20029, 37.16089], [36.20070, 37.16157]]}
+  - {name: Square before the citadel, from: 1213, to: now, area: [[36.19795, 37.16150], [36.19795, 37.16290], [36.19745, 37.16290], [36.19745, 37.16110]]}
+  # The racecourse of Nur al-Din is said to have been green. Its place is not known, so it is left out here.
+  - {name: Al-Hatab Square, from: 1450, to: now, area: [[36.20730, 37.15672], [36.20738, 37.15722], [36.20702, 37.15725], [36.20698, 37.15680]]}
+  - {name: Farhat Square, from: 1870, to: now, area: [[36.20722, 37.15490], [36.20722, 37.15565], [36.20698, 37.15565], [36.20698, 37.15490]]}
+  - {name: Square of Bab al-Faraj, from: 1899, to: now, area: [[36.20425, 37.15235], [36.20425, 37.15310], [36.20385, 37.15310], [36.20385, 37.15235]]}
+  - {name: Saadallah al-Jabiri Square, from: 1947, to: now, area: [[36.20735, 37.14700], [36.20735, 37.14805], [36.20640, 37.14805], [36.20640, 37.14700]]}
+  # Cleared for Gutton's plan, and empty or built with offices since.
+  - {name: Cleared ground at Bab al-Faraj, from: 1978, to: 2004, area: [[36.20520, 37.15330], [36.20470, 37.15480], [36.20410, 37.15480], [36.20410, 37.15330]]}
+  - {name: Car park at Bab Qinnasrin, from: 1985, to: now, area: [[36.19430, 37.15360], [36.19430, 37.15490], [36.19360, 37.15490], [36.19360, 37.15360]]}
+
+# Gardens, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: Gardens of the palace of Halbas, spread: 130, from: 945, to: 962, area: [[36.20180, 37.14900], [36.20180, 37.15120], [36.19980, 37.15100], [36.19960, 37.14920]]}
+  - {name: Public Park, spread: 130, from: 1949, to: now, area: [[36.21230, 37.14640], [36.21240, 37.14830], [36.21080, 37.14980], [36.20800, 37.14930], [36.20790, 37.14700], [36.21000, 37.14580]]}
+  - {name: Al-Sabil Park, spread: 130, from: 1895, to: now, area: [[36.22040, 37.13230], [36.22000, 37.13430], [36.21800, 37.13440], [36.21800, 37.13230]]}
+
+# Streets of every age. Houses keep off them.
+streets:
+  # The main street of Beroea, from the western gate to the citadel, which had colonnades. The covered markets stand on its line.
+  - {name: Straight street of Beroea, from: -299, to: 600, width: 14, surface: stone, points: &straight [[36.19868, 37.15165], [36.19872, 37.15450], [36.19868, 37.15700], [36.19860, 37.15960]]}
+  - {name: Straight street, from: 600, to: now, width: 5, surface: stone, points: *straight}
+  - {name: Street of Bab Qinnasrin, from: -299, to: now, width: 5, surface: stone, points: [[36.19450, 37.15560], [36.19600, 37.15610], [36.19730, 37.15670], [36.19850, 37.15660]]}
+  - {name: Street of Bab al-Jinan, from: -299, to: now, width: 5, surface: stone, points: [[36.20194, 37.15210], [36.20110, 37.15350], [36.20060, 37.15600], [36.20020, 37.15720]]}
+  - {name: Street of Bab al-Faraj, from: -299, to: 1954, width: 5, surface: stone, points: [[36.20380, 37.15280], [36.20220, 37.15470], [36.20060, 37.15600]]}
+  - {name: Street of Bab al-Nasr, from: -299, to: now, width: 5, surface: stone, points: [[36.20375, 37.16030], [36.20250, 37.16010], [36.20120, 37.15900], [36.19990, 37.15860]]}
+  - {name: Street of Bab al-Hadid, from: 1215, to: now, width: 5, surface: stone, points: [[36.20340, 37.16670], [36.20220, 37.16600], [36.20110, 37.16500]]}
+  - {name: Street of Bab al-Ahmar, from: 1215, to: now, width: 5, surface: stone, points: [[36.19900, 37.16680], [36.19880, 37.16570]]}
+  - {name: Street of Bab al-Nairab, from: 1215, to: now, width: 6, surface: stone, points: [[36.19425, 37.16590], [36.19500, 37.16420], [36.19580, 37.16260], [36.19740, 37.16200]]}
+  - {name: Street of Bab al-Maqam, from: 1230, to: now, width: 6, surface: stone, points: [[36.19225, 37.16040], [36.19350, 37.16120], [36.19500, 37.16210], [36.19580, 37.16260]]}
+  - {name: Street of Banqusa, from: 1250, to: now, width: 6, surface: stone, points: [[36.20370, 37.16740], [36.20330, 37.17000], [36.20190, 37.17300], [36.20060, 37.17420]]}
+  - {name: Street of the Moat, from: 1500, to: now, width: 9, surface: stone, points: [[36.20425, 37.16690], [36.20430, 37.16350], [36.20430, 37.16070], [36.20490, 37.15800], [36.20560, 37.15500], [36.20590, 37.15320]]}
+  - {name: Road to Antioch, from: -299, to: 1900, width: 7, surface: earth, points: [[36.19868, 37.15120], [36.19920, 37.14850], [36.19960, 37.14500], [36.20030, 37.13800], [36.19900, 37.12900], [36.18900, 37.10500], [36.17900, 37.06000], [36.17200, 37.03000]]}
+  - {name: Road to the north, from: -299, to: 1900, width: 7, surface: earth, points: [[36.20430, 37.16120], [36.20900, 37.16160], [36.21700, 37.16380], [36.23000, 37.16700], [36.24500, 37.17000], [36.27700, 37.18900], [36.30500, 37.20800]]}
+  - {name: Road to the east, from: -299, to: 1900, width: 7, surface: earth, points: [[36.19410, 37.16650], [36.19400, 37.17300], [36.19230, 37.18200], [36.18700, 37.20500], [36.17800, 37.22600], [36.17300, 37.28000]]}
+  - {name: Road to Damascus, from: -299, to: 1900, width: 7, surface: earth, points: [[36.19190, 37.16020], [36.18600, 37.16010], [36.17800, 37.15940], [36.16500, 37.15700], [36.14000, 37.14600], [36.12000, 37.13500], [36.09800, 37.11500]]}
+
+# Names on the map.
+quarters:
+  - {name: Tell al-Aqaba, at: [36.19990, 37.15230], kind: hill, from: -2499, to: now}
+  - {name: Mount Jawshan, at: [36.19420, 37.13280], kind: hill, from: -2499, to: now}
+  - {name: Quwayq, at: [36.18200, 37.14720], kind: water, from: -2499, to: now}
+  - {name: Quwayq, at: [36.24480, 37.16540], kind: water, from: -2499, to: now}
+  - {name: Aqueduct of Hailan, at: [36.23911, 37.18200], kind: water, from: 100, to: 1900}
+  - {name: Halab, at: [36.19960, 37.15650], kind: quarter, from: -2499, to: -299}
+  - {name: Beroea, at: [36.19960, 37.15650], kind: quarter, from: -299, to: 637}
+  - {name: Aleppo, at: [36.19960, 37.15650], kind: quarter, from: 637, to: 1215}
+  - {name: Jallum, at: [36.19620, 37.15420], kind: quarter, from: 1215, to: now}
+  - {name: Al-Aqaba, at: [36.20040, 37.15330], kind: quarter, from: 1215, to: now}
+  - {name: Bahsita, at: [36.20330, 37.15400], kind: quarter, from: 1300, to: now}
+  - {name: Farafira, at: [36.20230, 37.16110], kind: quarter, from: 1237, to: now}
+  - {name: Bayyada, at: [36.20170, 37.16550], kind: quarter, from: 1215, to: now}
+  - {name: Al-Asila, at: [36.19590, 37.16500], kind: quarter, from: 1215, to: now}
+  - {name: Qasila, at: [36.19330, 37.16340], kind: quarter, from: 1215, to: now}
+  - {name: Jdeideh, at: [36.20760, 37.15620], kind: quarter, from: 1420, to: now}
+  - {name: Qastal al-Harami, at: [36.20800, 37.16150], kind: quarter, from: 1450, to: now}
+  - {name: Banqusa, at: [36.20230, 37.17100], kind: quarter, from: 1350, to: now}
+  - {name: Kallaseh, at: [36.19000, 37.15160], kind: quarter, from: 1400, to: now}
+  - {name: Masharqa, at: [36.20000, 37.14400], kind: quarter, from: 1400, to: now}
+  - {name: Maqamat, at: [36.18900, 37.15960], kind: quarter, from: 1217, to: now}
+  - {name: Aziziyeh, at: [36.21070, 37.15380], kind: quarter, from: 1880, to: now}
+  - {name: Jamiliyeh, at: [36.20650, 37.14250], kind: quarter, from: 1890, to: now}
+  - {name: Sulaymaniyeh, at: [36.21450, 37.15900], kind: quarter, from: 1900, to: now}
+  - {name: Midan, at: [36.21900, 37.16300], kind: quarter, from: 1925, to: now}
+  - {name: Sheikh Maqsoud, at: [36.23400, 37.15400], kind: quarter, from: 1960, to: now}
+  - {name: Ashrafiyeh, at: [36.22780, 37.14310], kind: quarter, from: 1965, to: now}
+  - {name: Salah al-Din, at: [36.18700, 37.11970], kind: quarter, from: 1970, to: now}
+  - {name: Hamdaniyeh, at: [36.18120, 37.10830], kind: quarter, from: 1985, to: now}
+  - {name: New Aleppo, at: [36.20000, 37.09800], kind: quarter, from: 1995, to: now}
+  - {name: Sukkari, at: [36.17220, 37.14090], kind: quarter, from: 1970, to: now}
+  - {name: Hanano, at: [36.22740, 37.20260], kind: quarter, from: 1985, to: now}
+  - {name: Al-Sakhour, at: [36.21750, 37.19030], kind: quarter, from: 1970, to: now}
+  - {name: Handarat, at: [36.26940, 37.17280], kind: quarter, from: 1965, to: now}
+  - {name: Nayrab camp, at: [36.17330, 37.22040], kind: quarter, from: 1949, to: now}
+  - {name: Al-Nayrab, at: [36.17556, 37.22778], kind: quarter, from: -2499, to: now}
+  - {name: Hailan, at: [36.28865, 37.21113], kind: quarter, from: -2499, to: now}
+  - {name: Khan Tuman, at: [36.11750, 37.05083], kind: quarter, from: -2499, to: now}
+  - {name: Khan al-Asal, at: [36.16722, 37.03917], kind: quarter, from: -2499, to: now}
+  - {name: Huraytan, at: [36.28703, 37.08332], kind: quarter, from: -2499, to: now}
+  - {name: Al-Muslimiyah, at: [36.27917, 37.19028], kind: quarter, from: -2499, to: now}
+  - {name: Shaykh Najjar, at: [36.27278, 37.25639], kind: quarter, from: -2499, to: now}
