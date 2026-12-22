@@ -417,6 +417,12 @@ POMPEII = City("pompeii", 40.7650, 14.4800, first=-899, low=-30.0, step=0.025)
 # The bottom land beside the Mississippi lies about 125 m up, and the bluffs rise to some 190 m.
 CAHOKIA = City("cahokia", 38.6500, -90.0900, first=600, low=90.0, base=125.0)
 
+# In the plain between the ziggurat and Nasiriyah, so that Ur with its harbours lies in the west, Tell al-Ubaid and the bed of the
+# old Euphrates beyond it, the air base of Tallil in the south-west and Nasiriyah on today's river in the north-east. Eridu, 20 km
+# to the south-west, does not fit. The plain lies 3 to 8 m above the sea and the mound of Ur rises to about 20 m. The story begins
+# with the village of the Ubaid time. The finer ground in the middle holds none of the mound, whose cells are 20 m wide.
+UR = City("ur", 30.9800, 46.1400, first=-4499)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

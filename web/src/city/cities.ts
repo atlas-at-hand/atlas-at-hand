@@ -445,6 +445,11 @@ export const CITIES = [
     id: 'cahokia', lat: 38.65, lon: -90.09, reach: 13_000,
     home: { lat: 38.6578, lon: -90.0636, height: 1_900, tilt: 60, heading: 12 },
   },
+  {
+    // From the south over the dug houses, up to the ziggurat, with the plain and the bed of the old river behind it.
+    id: 'ur', lat: 30.98, lon: 46.14, reach: 13_000,
+    home: { lat: 30.9617, lon: 46.1045, height: 1_500, tilt: 58, heading: -25 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

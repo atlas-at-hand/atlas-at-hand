@@ -80,7 +80,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "ghat", "mahal", "nagara", "dhamek", "chaukhandi", "lat", "trussed",
          "peten", "vaulted", "twins", "estelas", "platform",
          "domus",
-         "earthwork", "henge", "thatched", "post", "catenary", "deckarch", "steamboat", "bottle"}
+         "earthwork", "henge", "thatched", "post", "catenary", "deckarch", "steamboat", "bottle",
+         "ziggurat", "shaftgrave", "reedhall", "reedboat", "shelter"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -99,7 +100,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "talud", "compound",
          "peten", "vaulted", "twins", "estelas", "platform",
          "domus",
-         "earthwork"}
+         "earthwork",
+         "ziggurat"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -125,7 +127,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "talud": 3, "compound": 2,
           "peten": 5, "vaulted": 4, "twins": 4, "estelas": 1, "platform": 1,
           "domus": 2,
-          "earthwork": 4, "henge": 3, "thatched": 2}
+          "earthwork": 4, "henge": 3, "thatched": 2,
+          "ziggurat": 2, "shaftgrave": 1, "reedhall": 1}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # How far the foot of the stair of a platform of Teotihuacan stands out before it (web/src/city/teotihuacan.ts).
@@ -321,7 +324,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return shapely.union_all([place.rectangle(x + np.cos(a) * s * away, y - np.sin(a) * s * away, shape["foot"], shape["foot"], turn) for s in (-1, 1)])
     if kind == "urns":
         return place.rectangle(x, y, shape["count"] * shape["spacing"], 8, turn)
-    if kind == "babylonian" and shape.get("stair"):
+    if kind in ("babylonian", "ziggurat") and shape.get("stair"):
         # The stair stands out of the front of a temple tower.
         a, reach = np.radians(turn), shape["stair"][1]
         ahead = (shape["depth"] + reach) / 2

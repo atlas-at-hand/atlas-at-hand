@@ -564,6 +564,22 @@ describe('shapes', () => {
     expect(highest({ kind: 'chaukhandi', side: 60, height: 20, tiers: 3 })).toBeCloseTo(20, 1);
   });
 
+  it('raises the temple tower of Ur in stages, wears it down to its stump, and puts new brick around that', () => {
+    const tower: Shape = { kind: 'ziggurat', width: 62.5, depth: 43, height: 25, tiers: [[62.5, 43, 11], [36, 26, 17], [12, 8, 25]], stair: [7, 28, 11], temple: 'white', stump: 17 };
+    const high = (shape: Shape, look: Look) => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 30], turn: 90, shape, phases: [{ from: 0, to: 1, look }] });
+      return out.heights(0)[1] - 30;
+    };
+    expect(high(tower, 'whole')).toBeCloseTo(25, 1);
+    for (const look of ['ruin', 'floor'] as const) expect(high(tower, look)).toBeCloseTo(17, 1);
+    expect(high({ ...tower, rebuilt: true }, 'whole')).toBeCloseTo(17, 1);
+    expect(high({ kind: 'shaftgrave', width: 12, depth: 9, height: 2, ramp: [3, 8], chamber: [4, 3] }, 'whole')).toBeLessThan(2.5);
+    expect(high({ kind: 'reedhall', width: 6, depth: 16, height: 5 }, 'whole')).toBeCloseTo(5.6, 1);
+    expect(high({ kind: 'reedboat', width: 3, depth: 14, height: 7 }, 'whole')).toBeCloseTo(7, 1);
+    expect(high({ kind: 'shelter', width: 26, depth: 38, height: 9 }, 'ruin')).toBeLessThan(10.5);
+  });
+
   it('stands the towers of a turned castle east and north of its place, where the pipeline put them, with square ones along the walls', () => {
     const fort: Shape = { kind: 'fort', wall: 8, towers: [[100, 0, 10, 20], [100, 40, 10, 20], [140, 40, 10, 20]] };
     const corners = (shape: Shape, turn: number) => {
