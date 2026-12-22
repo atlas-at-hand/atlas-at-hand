@@ -525,6 +525,12 @@ UXMAL = City("uxmal", 20.3450, -89.7530, first=-499, base=50.0)
 # The city lies about 320 m up, the Arbia in the south-east at 160 and the Montagnola in the west above 600.
 SIENA = City("siena", 43.3180, 11.3310, first=-899, base=300.0)
 
+# West of Delphi over the gorge of the Pleistos, so that the sanctuary, Marmaria, Kastri and today's village lie on the finer ground
+# around them, and the Corycian cave, Arachova, Krisa, the plain of olives, Amfissa, Itea, Kirrha on the gulf and Galaxidi on the
+# rest. The sanctuary lies 500 to 650 m up, and Mount Parnassus rises above 2,000 m inside the square, so the heights take steps of
+# 4 cm. The story begins with the people of the late Stone Age who used that cave.
+DELPHI = City("delphi", 38.4600, 22.4700, first=-3999, base=500.0, step=0.04, fine=(2500.0, 2400.0))
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

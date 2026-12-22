@@ -1283,3 +1283,15 @@ years of many of today's houses come from GHS-BUILT-S and GHS-BUILT-H R2023A
 heights of the ground from the same Copernicus WorldDEM-30 as at Constantinople,
 with the same terms, changed. The texts, landmarks, canals and outlines in
 `content/uruk/` are the atlas's own, under CC BY-SA 4.0.
+
+The houses, streets, streams, walls and trees of Delphi and its valley (`delphi/`
+in a release) are derived from OpenStreetMap and from the buildings of the
+Overture Maps Foundation, which joins data of OpenStreetMap and Microsoft.
+Overture offers them under the Open Database License, and so are these. The
+places of the temples, treasuries, gifts and walls of the two sanctuaries and of
+the gymnasium follow plans by Tomisti on Wikimedia Commons, under CC BY-SA 4.0,
+changed. The years of many of today's houses come from GHS-BUILT-S R2023A
+(European Commission, Joint Research Centre, CC BY 4.0), changed, and the heights
+of the ground from the same Copernicus WorldDEM-30 as at Constantinople, with
+the same terms, changed. The texts, landmarks, terraces and outlines in
+`content/delphi/` are the atlas's own, under CC BY-SA 4.0.

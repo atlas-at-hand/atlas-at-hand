@@ -18,7 +18,7 @@ const RED: Surface = { ...S.marble, colour: [150, 74, 58] };
 const RUBBLE: Surface = { ...S.travertine, colour: [196, 178, 146] };
 
 /** One column with its capital: a wide cushion under a slab, scrolls, or a tall basket of leaves. */
-function pillar(out: Solids, x: number, y: number, low: number, high: number, radius: number, stone: Surface, order: Order, sides = 9): void {
+export function pillar(out: Solids, x: number, y: number, low: number, high: number, radius: number, stone: Surface, order: Order, sides = 9): void {
   if (order === 'doric') {
     const [neck, cap] = [radius * 0.77, radius * 0.95];
     out.round(x, y, low, low + high - cap, radius, neck, stone, sides);
@@ -34,7 +34,7 @@ function pillar(out: Solids, x: number, y: number, low: number, high: number, ra
 }
 
 /** Three steps that go around a building. */
-function crepis(out: Solids, width: number, depth: number, high: number, stone: Surface, x = 0, y = 0): void {
+export function crepis(out: Solids, width: number, depth: number, high: number, stone: Surface, x = 0, y = 0): void {
   for (let i = 0; i < 3; i++) out.box(x, y, width + (2 - i) * high * 0.85, depth + (2 - i) * high * 0.85, i === 0 ? -9 : 0, (high * (i + 1)) / 3, stone);
 }
 

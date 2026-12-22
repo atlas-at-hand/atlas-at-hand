@@ -714,6 +714,20 @@ describe('shapes', () => {
     expect(out.heights(0)[1] - 1100).toBeLessThan(0.5);
   });
 
+  it('sets the gifts of Delphi on their shafts, and leaves a stump of them', () => {
+    expect(highest({ kind: 'votive', height: 12.45, foot: [2.2, 2.2], shaft: 'column', gift: 'sphinx', crown: 2.3 })).toBeCloseTo(12.45, 0);
+    expect(highest({ kind: 'votive', height: 12.45, foot: [2.2, 2.2], shaft: 'column', gift: 'sphinx', crown: 2.3, stump: 1.1 }, 'ruin')).toBeLessThan(2);
+    for (const shape of [
+      { kind: 'treasury', width: 6.6, depth: 9.7, height: 6.4, order: 'doric', stone: 'marble', painted: true }, { kind: 'peripteros', diameter: 14.8, height: 13.5, columns: 20, room: 8.6, step: 1, stone: 'marble', standing: 3 },
+      { kind: 'exvoto', width: 18.6, depth: 5, height: 1, figures: 37, tall: 1.9 }, { kind: 'stadion', track: [25.5, 178], rows: [12, 6], height: 5.4, uphill: -1, arch: true },
+      { kind: 'castalia', width: 10, depth: 10, height: 0.4, form: 'pool' }, { kind: 'castalia', width: 13, depth: 6, height: 9, form: 'rock' }, { kind: 'grotto', width: 14, depth: 18, height: 12 },
+    ] as Shape[]) {
+      const whole = highest(shape);
+      expect(whole, shape.kind).toBeGreaterThan(0.3);
+      for (const look of ['ruin', 'floor'] as const) expect(highest(shape, look), `${shape.kind} ${look}`).toBeLessThanOrEqual(whole + 0.01);
+    }
+  });
+
   it('buries a tomb of Mycenae under its mound, and opens the vault of a fallen one', () => {
     const tomb: Shape = { kind: 'beehive', diameter: 14.5, height: 13.2, dromos: [6, 36], door: [2.7, 5.4], columns: true };
     expect(highest(tomb)).toBeGreaterThan(5);

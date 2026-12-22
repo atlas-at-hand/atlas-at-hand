@@ -99,7 +99,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "koshk", "sanjar", "icehouse", "portals", "yurts",
          "tripartite", "conecourt", "anu", "karaindash", "gareus",
          "adivino", "range", "portal", "chultun",
-         "assunta", "nuovo", "pubblico", "mangia", "conca", "portone", "fonte"}
+         "assunta", "nuovo", "pubblico", "mangia", "conca", "portone", "fonte",
+         "treasury", "peripteros", "votive", "exvoto", "stadion", "castalia", "grotto"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -133,7 +134,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "koshk", "sanjar",
          "tripartite", "conecourt", "anu", "karaindash", "gareus",
          "adivino", "range", "portal", "chultun",
-         "assunta", "nuovo", "fonte"}
+         "assunta", "nuovo", "fonte",
+         "treasury", "peripteros", "stadion"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -174,7 +176,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "minoan": 1, "kouloura": 1, "theatral": 1, "lobed": 3,
           "koshk": 4, "sanjar": 10, "icehouse": 4, "portals": 6,
           "tripartite": 4, "conecourt": 3, "anu": 6, "karaindash": 3, "gareus": 4,
-          "adivino": 5, "range": 3, "portal": 2, "chultun": 1}
+          "adivino": 5, "range": 3, "portal": 2, "chultun": 1,
+          "treasury": 1, "peripteros": 2, "exvoto": 1, "castalia": 2, "grotto": 3}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # How far the foot of the stair of a platform of Teotihuacan stands out before it (web/src/city/teotihuacan.ts).
@@ -347,6 +350,19 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return place.rectangle(x, y, shape["width"] + out, shape["depth"] + out, turn)
     if kind == "chultun":
         return shapely.Point(x, y).buffer(shape["diameter"] / 2, quad_segs=5)
+    if kind == "peripteros":
+        return shapely.Point(x, y).buffer(shape["diameter"] / 2)
+    if kind == "votive":
+        return place.rectangle(x, y, *shape["foot"], turn)
+    if kind == "exvoto" and shape.get("round"):
+        return shapely.Point(x, y).buffer(shape["width"] / 2)
+    if kind == "stadion":
+        # The track with its round end, and the seats beside it, which step back 0.72 metres each (web/src/city/delphi.ts).
+        (wide, long), (many, few) = shape["track"], shape["rows"]
+        a, aside = np.radians(turn), shape.get("uphill", 1) * (many - few) * 0.36
+        behind = wide / 2 + few * 0.72
+        middle = _ahead(x + np.cos(a) * aside, y - np.sin(a) * aside, turn, -behind / 2)
+        return place.rectangle(*middle, wide + (many + few) * 0.72 + 2, long + behind, turn)
     if kind in ("ballcourt", "pelota"):
         return place.rectangle(x, y, shape["width"], shape["length"], turn)
     if kind == "baroque" and shape.get("atrium"):
