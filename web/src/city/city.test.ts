@@ -664,6 +664,23 @@ describe('shapes', () => {
     expect(ridge(way).count).toBeGreaterThan(ridge({ ...way, left: 0.3 }, 'ruin').count);
   });
 
+  it('builds the churches and the gate of Antioch, and what an earthquake leaves of a house', () => {
+    const church: Shape = { kind: 'antiochene', form: 'octagon', width: 56, depth: 78, height: 44 };
+    expect(highest(church)).toBeCloseTo(44, 0);
+    expect(highest(church, 'ruin')).toBeLessThan(12);
+    const cross: Shape = { kind: 'antiochene', form: 'cross', width: 78, depth: 78, height: 20, nave: 11 };
+    expect(highest(cross)).toBeCloseTo(20, 0);
+    expect(highest(cross, 'floor')).toBeLessThan(1);
+    const dam: Shape = { kind: 'antiochene', form: 'dam', width: 26, depth: 3.5, height: 18 };
+    expect(highest(dam)).toBeGreaterThan(18);
+    expect(highest(dam, 'ruin')).toBeLessThanOrEqual(18);
+    const cave: Shape = { kind: 'antiochene', form: 'cave', width: 16, depth: 16, height: 12 };
+    expect(highest(cave)).toBeGreaterThan(12);
+    const flats: Shape = { kind: 'antiochene', form: 'fallen', width: 134, depth: 20, height: 9 };
+    expect(highest(flats, 'ruin')).toBeLessThan(14);
+    expect(highest(flats, 'ruin')).toBeGreaterThan(4);
+  });
+
   it('stands the towers of a turned castle east and north of its place, where the pipeline put them, with square ones along the walls', () => {
     const fort: Shape = { kind: 'fort', wall: 8, towers: [[100, 0, 10, 20], [100, 40, 10, 20], [140, 40, 10, 20]] };
     const corners = (shape: Shape, turn: number) => {

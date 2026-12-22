@@ -856,6 +856,11 @@ export type Shape =
   | { kind: 'hypogeum'; width: number; height: number; count?: number; spacing?: number; court?: number; stone?: EgyptianStone }
   /** Storerooms side by side under vaults of mud brick. */
   | { kind: 'vaults'; width: number; depth: number; height: number; count: number }
+  /**
+   * Antioch (antioch.ts): Constantine's church of eight sides, a church like a cross with naves `nave` wide, the wall across a gorge, the bust in the
+   * rock, the front of a cave church, a fountain wall, and a house that fell in an earthquake, of concrete floors or of `stone`.
+   */
+  | { kind: 'antiochene'; form: 'octagon' | 'cross' | 'dam' | 'bust' | 'cave' | 'nymphaeum' | 'fallen'; width: number; depth: number; height: number; nave?: number; stone?: boolean }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';

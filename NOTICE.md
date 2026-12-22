@@ -814,6 +814,19 @@ heights of houses built after 1975 from GHS-BUILT-S and GHS-BUILT-H R2023A
 landmarks and outlines in `content/palmyra/` are the atlas's own, under CC BY-SA
 4.0.
 
+The houses, streets, water and trees of Antioch (`antioch/` in a release) are
+derived from OpenStreetMap and from the buildings of Overture Maps
+(OpenStreetMap and Microsoft ML Buildings), both under the Open Database License,
+and so are these. The walls, the island, the lost arm of the river and the places
+of most ancient buildings follow the plan "Antioch on the Orontes" by
+UndercoverClassicist, and the medieval gates and the wall by the river the plan
+"Antiochia 1098" by محک, both on Wikimedia Commons under CC BY-SA 4.0, changed.
+The heights of the ground come from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms, changed, and the years and heights of houses
+built after 1975 from GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission,
+Joint Research Centre, CC BY 4.0), changed. The texts, landmarks and outlines in
+`content/antioch/` are the atlas's own, under CC BY-SA 4.0.
+
 The houses, streets, waters, walls and trees of Thebes and Luxor (`thebes/` in a
 release) are derived from OpenStreetMap and from the buildings of the Overture
 Maps Foundation, which joins data of OpenStreetMap, Microsoft and Google. Both

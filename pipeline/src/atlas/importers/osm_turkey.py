@@ -1,4 +1,4 @@
-"""Today's Istanbul from OpenStreetMap (osm.py reads it)."""
+"""Istanbul and the other cities of Turkey today, from OpenStreetMap (osm.py reads it)."""
 
 from atlas.fetch import Download
 
