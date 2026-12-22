@@ -532,6 +532,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Around Hangzhou (`overture-hangzhou-2026`) 188,491 outlines come from Shi and others (2023) and 37,447 from OpenStreetMap.
 - Around Lima (`overture-lima-2026`) 666,000 outlines come from Google, 228,844 from Microsoft and 108,399 from OpenStreetMap.
 - Around Chan Chan and Trujillo (`overture-chan-chan-2026`) 228,726 outlines come from Google, 72,446 from Microsoft and 8,344 from OpenStreetMap. Some of them are walls and mounds of the ruins, so `derivations/chan_chan/modern.py` keeps only OpenStreetMap's inside `ruins` of `content/chan_chan/geography.yaml`.
+- Around Mycenae and Nafplio (`overture-mycenae-2026`) 40,252 outlines come from Microsoft and 7,547 from OpenStreetMap, none with a year. The programs took walls and shelters of the excavations for houses, so `derivations/mycenae/modern.py` leaves them out inside `sites`. The railway of the Peloponnese is `railway=disused` there, and some dry stream beds are drawn as water (`DRY` in `derivations/mycenae/water.py`).
 
 ### inegi-mdt-5m-mexico-city
 

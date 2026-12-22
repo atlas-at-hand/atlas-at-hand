@@ -91,7 +91,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "mansard", "casa", "basamento", "torre", "conduit", "corbel",
          "malwiya", "samarran", "amma", "sulaybiyya", "viewmound",
          "gu", "zedi",
-         "assyrian", "hadba", "mawsili"}
+         "assyrian", "hadba", "mawsili",
+         "beehive", "liongate", "shaftgraves", "palatial", "postern", "rundbau"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -119,7 +120,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "mansard", "casa", "basamento",
          "samarran",
          "gu", "zedi",
-         "assyrian", "hadba", "mawsili"}
+         "assyrian", "hadba", "mawsili",
+         "liongate", "shaftgraves", "palatial", "rundbau"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -155,7 +157,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "mansard": 4, "casa": 3, "basamento": 3, "conduit": 1, "corbel": 1,
           "malwiya": 4, "samarran": 4, "amma": 3, "sulaybiyya": 8,
           "gu": 3, "zedi": 3,
-          "assyrian": 3, "hadba": 2, "mawsili": 2}
+          "assyrian": 3, "hadba": 2, "mawsili": 2,
+          "liongate": 3, "shaftgraves": 3, "palatial": 2, "rundbau": 3}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # How far the foot of the stair of a platform of Teotihuacan stands out before it (web/src/city/teotihuacan.ts).
@@ -223,7 +226,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         a, r = np.radians(turn), shape["curve"]
         return shapely.union_all([place.rectangle(x, y, shape["width"], shape["depth"], turn),
                                   place.rectangle(x + np.sin(a) * (shape["depth"] / 2 + r * 0.25), y + np.cos(a) * (shape["depth"] / 2 + r * 0.25), 2 * r, r * 0.5, turn)])
-    if kind in ("tholos", "rotunda", "playhouse", "tent", "mast", "minar", "petals", "spindle", "dovecote", "menar", "torreon", "windmill", "observatory", "kalon", "manar", "khuhi", "dhamek", "lat", "henge", "post", "bottle", "daga", "stonecone"):
+    if kind in ("tholos", "rotunda", "playhouse", "tent", "mast", "minar", "petals", "spindle", "dovecote", "menar", "torreon", "windmill", "observatory", "kalon", "manar", "khuhi", "dhamek", "lat", "henge", "post", "bottle", "daga", "stonecone", "shaftgraves", "rundbau"):
         return shapely.Point(x, y).buffer(shape["diameter"] / 2 + shape.get("aisle", 0))
     if kind == "drum":
         return place.rectangle(x, y, shape["base"], shape["base"], turn) if shape.get("base") else shapely.Point(x, y).buffer(shape["diameter"] / 2 + 4)
@@ -401,6 +404,17 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return place.rectangle(x, y, shape["base"], shape["base"], turn)
     if kind == "chinthe":
         return place.rectangle(x, y, shape["gap"] + shape["height"] * 0.6, shape["height"] * 0.9, turn)
+    if kind == "beehive":
+        # The chamber stands at the landmark's place, and the passage runs out of its front (web/src/city/mycenae.ts).
+        r, (wide, long) = shape["diameter"] / 2, shape["dromos"]
+        return shapely.union_all([shapely.Point(x, y).buffer(r + 5), place.rectangle(*_ahead(x, y, turn, r + long / 2), wide + 5, long + 4, turn)])
+    if kind == "liongate":
+        return place.rectangle(x, y, shape["width"] + 16, shape["depth"], turn)
+    if kind == "palatial":
+        wide, deep = shape["court"]
+        return shapely.union_all([place.rectangle(x, y, shape["width"], shape["depth"], turn), place.rectangle(*_ahead(x, y, turn, (shape["depth"] + deep) / 2), wide + 2, deep + 1, turn)])
+    if kind == "postern":
+        return place.rectangle(x, y, shape["width"] + 4, shape["depth"], turn)
     if kind == "catenary":
         # Only its two feet stand on the ground.
         a, away = np.radians(turn), (shape["width"] - shape["foot"]) / 2

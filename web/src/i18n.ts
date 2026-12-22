@@ -344,6 +344,7 @@ const en = {
   'cityEnterText.umea': 'See the shore of the Gulf of Bothnia fall back from Umeå as the land rises, and the town of timber grow and burn and become the city of birches, up close.',
   'cityEnterText.cahokia': 'See the mounds and plazas of Cahokia rise and empty, and St. Louis grow across the Mississippi, up close.',
   'cityEnterText.chan_chan': 'See the painted temples of the Moche, the walled palaces of Chan Chan and the Spanish city of Trujillo beside them, up close.',
+  'cityEnterText.mycenae': 'See the plain of Argos through 8,000 years: Mycenae with its Lion Gate, Tiryns of the great walls, Argos and Nafplio, the first capital of Greece, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',

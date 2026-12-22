@@ -510,6 +510,11 @@ export const CITIES = [
     id: 'corinth', lat: 37.913, lon: 22.898, reach: 13_000,
     home: { lat: 37.9035, lon: 22.8785, height: 2_300, tilt: 62, heading: 200 },
   },
+  // In the plain between Mycenae and Nafplio, so that both lie on its ground with Argos and Tiryns. It opens over the citadel of Mycenae.
+  {
+    id: 'mycenae', lat: 37.65, lon: 22.76, reach: 13_000,
+    home: { lat: 37.7307, lon: 22.7566, height: 900, tilt: 60, heading: 70 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

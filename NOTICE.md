@@ -1192,3 +1192,17 @@ many of today's houses from Istat's census of 2011 (CC BY 4.0), and the years an
 heights of houses built after 1975 from GHS-BUILT-S and GHS-BUILT-H R2023A
 (European Commission, Joint Research Centre, CC BY 4.0), all changed. The texts,
 landmarks and outlines in `content/syracuse/` are the atlas's own.
+
+The houses, streets, streams, walls and trees of Mycenae and the plain of Argos
+(`mycenae/` in a release) are derived from OpenStreetMap and from the buildings
+of the Overture Maps Foundation, which joins data of OpenStreetMap and
+Microsoft. Overture offers them under the Open Database License, and so are
+these. The walls of Mycenae follow the plans "Mycenae fortifications 1st
+enceinte.svg", "2nd" and "3rd" by Martin Leveneur, and its tombs "Late Bronze
+Age Tombs at Mycenae.svg" by UndercoverClassicist, both under CC BY-SA 4.0, and
+the walls of Tiryns "BurchtTiryns2.JPG" by Napoleon Vier, under CC BY-SA 3.0, all
+on Wikimedia Commons and changed. The years of many of today's houses come from
+GHS-BUILT-S R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed, and the heights of the ground from the same Copernicus WorldDEM-30 as
+at Constantinople, with the same terms. The texts, landmarks, shores and
+outlines in `content/mycenae/` are the atlas's own, under CC BY-SA 4.0.
