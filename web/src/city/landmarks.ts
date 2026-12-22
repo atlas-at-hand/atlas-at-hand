@@ -13,6 +13,7 @@ import { apadana, crag, cruciform, kaba, relief, takht, tentcity } from './perse
 import { domus } from './pompeii';
 import { palmyrene } from './palmyra';
 import { bowstring, urns } from './hue';
+import { gu, zedi } from './bagan';
 import { chinthe, kaunghmu, meru, pahto, pyatthat, stelae, teak, turrets } from './mandalay';
 import { horse, megaron, ramp, trench } from './troy';
 import { colonnades, nabtemple, rockcut } from './petra';
@@ -411,6 +412,8 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'amma': return amma(out, shape);
     case 'sulaybiyya': return sulaybiyya(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'viewmound': return viewmound(out, shape, look);
+    case 'gu': return gu(out, shape, look);
+    case 'zedi': return zedi(out, shape, look);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

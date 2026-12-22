@@ -1293,6 +1293,17 @@ From the farmers of the painted bowls in 5500 BCE to today in 31 stages: Sur-mar
 - **Speed** on the MacBook that built it, while the map turns over the Great Mosque in a window of 1400 by 900: 59 frames a second in 861 (15 ms and 1.3 million triangles) and 58 today (15 ms, 0.8 million). It has not been measured on a real phone.
 - **Size:** 9 MB, with 222,000 houses of all ages, 23,500 of them today's. It derives in 2 to 3 minutes.
 
+## The city of Bagan (2026-12-22)
+
+The plain of temples by the Irrawaddy in Myanmar, from villages about 650 to the years after the coup of 2021 in 31 stages: the walls of brick, Anawrahta and Thaton, the captive king Manuha, Kyansittha's Ananda and the inscription in four languages, the Shwegugyi of seven months, the Thatbyinnyu, the unfinished Dhammayangyi, the Sulamani, five-sided Dhammayazika, the monks of Minnanthu, the Mingalazedi, the king who fled, the empty centuries, the paintings of 1794, Thomann in 1899, the crossing of 1945, the earthquakes of 1975 and 2016, the clearing of Old Bagan in 1990 and World Heritage.
+
+- **What is known:** 124 landmarks, nearly all on their outlines or points in OpenStreetMap, and the places of some 1,500 lesser monuments. The three walls that stand follow the map. Two new shapes draw the hollow temples (`gu`) and the solid pagodas (`zedi`), and two new house styles the lesser ones, white under stucco and later in bare brick. Today's houses are Overture's outlines.
+- **What is estimated:** the year, height and often the kind of nearly every lesser monument. `ages` in `content/bagan/geography.yaml` gives each part of the plain the years when most was built there, after what surveys say of the plain as a whole. 1,800 more small monuments are laid out by rule for the thousands that are gone. The whole city of wood is an estimate: its quarters, how full they were, and every house. So are the west wall, the ground that the river took, and the fields of every age, since the map has next to no farmland here.
+- **What scholars dispute** is in the texts: when the city was founded and walled, whether Thaton was conquered, how many people lived here (50,000 to 200,000), whether the Mongols came, and the rebuilding since the 1990s.
+- **Known flaws:** the Irrawaddy has today's course and islands in every age. The dry moat by the walls is missing. Some 700 monuments that no open map has are missing too, unless one counts the made-up ones.
+- **Speed** on an M1 MacBook with 8 GB while the map turns over the walled city, in a large sharp window and with other work running: 28 frames a second in 1200 (35 ms and 4.6 million triangles) and 29 in 2019 (33 ms, 4.3 million), and 47 in a window of a phone's size. It has not been measured on a real phone.
+- **Size:** 5.6 MB, derived in 2 minutes.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

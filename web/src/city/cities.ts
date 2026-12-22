@@ -151,6 +151,11 @@ export const CITIES = [
     home: { lat: 21.9925, lon: 96.095, height: 3_000, tilt: 57, heading: 20 },
   },
   {
+    // From over the Shwesandaw, across the Ananda and the Thatbyinnyu to the walls and the bend of the river.
+    id: 'bagan', lat: 21.165, lon: 94.87, reach: 13_000,
+    home: { lat: 21.1685, lon: 94.8655, height: 1_700, tilt: 62, heading: -30 },
+  },
+  {
     // From the north over the Ishtar Gate, along the Processional Way to the temple tower and Esagila, with the river on the right.
     id: 'babylon', lat: 32.54, lon: 44.424, reach: 13_000,
     home: { lat: 32.5405, lon: 44.4218, height: 1_900, tilt: 58, heading: 165 },

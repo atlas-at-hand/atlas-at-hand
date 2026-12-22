@@ -492,6 +492,26 @@ describe('shapes', () => {
     expect(highest(warriors, 'ruin')).toBeLessThan(16);
   });
 
+  it('gives the temples and pagodas of Bagan their heights, and breaks the points of ruins', () => {
+    const temple: Shape = { kind: 'gu', width: 50, depth: 50, height: 61.3, storeys: 2, porches: 4, porch: 12, even: false, surface: 'white' };
+    expect(highest(temple)).toBeCloseTo(61.3, 0);
+    expect(highest(temple, 'ruin')).toBeLessThan(55);
+    expect(highest({ ...temple, tower: 'stupa', gilded: true })).toBeCloseTo(61.3, 0);
+    // Without a tower only the walls are left of its height.
+    expect(highest({ kind: 'gu', width: 20, depth: 16, height: 8, body: 6, terraces: 1, tower: 'none' })).toBeLessThan(8.1);
+    // A ruin without a tower has no roof, and a gate leaves its road open.
+    const monastery: Shape = { kind: 'gu', width: 24, depth: 20, height: 8, body: 6, terraces: 1, tower: 'none' };
+    expect(highest(monastery, 'ruin')).toBeLessThan(6);
+    const gate: Shape = { kind: 'gu', width: 18, depth: 9, height: 9, passage: 5 };
+    expect(highest(gate)).toBeCloseTo(9, 0);
+    expect(highest(gate, 'ruin')).toBeLessThan(8.5);
+    const pagoda: Shape = { kind: 'zedi', base: 54, height: 38, sides: 5, surface: 'gold' };
+    expect(highest(pagoda)).toBeCloseTo(38, 0);
+    expect(highest(pagoda, 'ruin')).toBeLessThan(32);
+    for (const form of ['bell', 'bulb', 'dome', 'gourd'] as const) expect(highest({ kind: 'zedi', base: 9, height: 14, terraces: 1, form, round: 0.85 })).toBeCloseTo(14, 0);
+    expect(highest(pagoda, 'floor')).toBeLessThan(21);
+  });
+
   it.each<Shape>([
     { kind: 'peten', width: 60, depth: 60, height: 18, radial: true, top: 0.4, stair: 14 },
     { kind: 'kukulkan', width: 55.3, height: 24 },

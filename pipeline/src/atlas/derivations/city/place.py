@@ -464,6 +464,11 @@ PALENQUE = City("palenque", 17.4890, -92.0350, first=-225, base=180.0)
 # are 40 km long. The river runs about 60 m up and the plain lies 65 to 80 m up.
 SAMARRA = City("samarra", 34.2640, 43.8550, first=-5499, base=65.0)
 
+# South-east of the walls of Old Bagan, so that the walled city, Myinkaba, New Bagan, Pwasaw and Minnanthu lie on the finer ground or just
+# beside it, and Nyaung-U, the Shwezigon and the caves of the Kyaukgu in the north-east, the hills of Tuyin and Tantkyi, Thiripyitsaya and
+# the river's sandbanks on the rest. The river lies 50 m up, the plain 70 to 110 m and the hills up to 410 m.
+BAGAN = City("bagan", 21.1650, 94.8700, first=650, base=60.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

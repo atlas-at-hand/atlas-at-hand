@@ -665,6 +665,15 @@ CC BY 4.0), changed, and the heights of the ground from the same Copernicus
 WorldDEM-30 as at Constantinople, with the same terms. The texts, landmarks and
 outlines in `content/mandalay/` are the atlas's own.
 
+The houses, monuments, streets, waters and trees of Bagan (`bagan/` in a
+release) are derived from OpenStreetMap and from Overture Maps, whose outlines
+there are from OpenStreetMap and Microsoft ML Buildings, all under the Open
+Database License, and so are these. The years and heights of many houses built
+after 1975 come from GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission,
+Joint Research Centre, CC BY 4.0), changed, and the heights of the ground from
+the same Copernicus WorldDEM-30 as at Constantinople, with the same terms. The
+texts, landmarks and outlines in `content/bagan/` are the atlas's own.
+
 The houses, streets, waters, walls and trees of Babylon and Hillah (`babylon/`
 in a release) are derived from OpenStreetMap and from the buildings of the
 Overture Maps Foundation, which joins data of OpenStreetMap and Microsoft. Both
