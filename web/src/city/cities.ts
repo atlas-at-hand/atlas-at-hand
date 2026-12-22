@@ -151,9 +151,20 @@ export const CITIES = [
     home: { lat: 21.9925, lon: 96.095, height: 3_000, tilt: 57, heading: 20 },
   },
   {
+    // From over the Shwesandaw, across the Ananda and the Thatbyinnyu to the walls and the bend of the river.
+    id: 'bagan', lat: 21.165, lon: 94.87, reach: 13_000,
+    home: { lat: 21.1685, lon: 94.8655, height: 1_700, tilt: 62, heading: -30 },
+  },
+  {
     // From the north over the Ishtar Gate, along the Processional Way to the temple tower and Esagila, with the river on the right.
     id: 'babylon', lat: 32.54, lon: 44.424, reach: 13_000,
     home: { lat: 32.5405, lon: 44.4218, height: 1_900, tilt: 58, heading: 165 },
+  },
+  {
+    // From the north over the Malwiya and the Great Mosque to the golden dome in the town and the barrage on the Tigris. The middle lies between them and
+    // al-Mutawakkil's northern city, which is why the square ends before al-Ja'fari in the north and Balkuwara in the south.
+    id: 'samarra', lat: 34.264, lon: 43.855, reach: 13_000,
+    home: { lat: 34.2035, lon: 43.877, height: 2_000, tilt: 60, heading: 200 },
   },
   {
     // From over the south-west, with the citadel mound and its stupa in front and the lower town behind.
@@ -174,6 +185,11 @@ export const CITIES = [
     // From the south-west over the old coast, across the forum and the theatres to the amphitheatre, with Vesuvius behind on the left.
     id: 'pompeii', lat: 40.765, lon: 14.48, reach: 13_000,
     home: { lat: 40.7497, lon: 14.4868, height: 1_700, tilt: 62, heading: 335 },
+  },
+  {
+    // From over the Great Harbour, across Ortygia to the Small Harbour and the city on the mainland, up to the plateau of Epipolae.
+    id: 'syracuse', lat: 37.079, lon: 15.266, reach: 13_000,
+    home: { lat: 37.0635, lon: 15.2915, height: 2_300, tilt: 60, heading: 345 },
   },
   {
     // From over the south of Heijō-kyō, up the Suzaku avenue to the palace, with Kōfuku-ji and Tōdai-ji on the right.
@@ -368,6 +384,11 @@ export const CITIES = [
     home: { lat: 39.9566, lon: 26.2391, height: 900, tilt: 60, heading: -20 },
   },
   {
+    // From over the harbour, up the Arcadiane to the theatre, with the library on the right and Ayasuluk far behind.
+    id: 'ephesus', lat: 37.934, lon: 27.338, reach: 13_000,
+    home: { lat: 37.9402, lon: 27.3415, height: 1_700, tilt: 60, heading: 110 },
+  },
+  {
     // From the south along the Imperial Way, with Xiangguo Si in front, the Dragon Pavilion behind and the Iron Pagoda to the right.
     id: 'kaifeng', lat: 34.8, lon: 114.35, reach: 13_000,
     home: { lat: 34.7745, lon: 114.3440, height: 3_600, tilt: 58, heading: 5 },
@@ -381,6 +402,11 @@ export const CITIES = [
     // From over the Lincoln Memorial, along the Mall to the Monument and the Capitol.
     id: 'washington', lat: 38.8915, lon: -77.03, reach: 13_000,
     home: { lat: 38.8890, lon: -77.0390, height: 4_200, tilt: 59, heading: 85 },
+  },
+  {
+    // From over the bay, the towers of downtown and Brickell on both sides of the river's mouth, with the port on the right.
+    id: 'miami', lat: 25.775, lon: -80.195, reach: 13_000,
+    home: { lat: 25.7705, lon: -80.1870, height: 3_200, tilt: 58, heading: -62 },
   },
   {
     id: 'los_angeles', lat: 34.05, lon: -118.24, reach: 13_000,
@@ -432,6 +458,11 @@ export const CITIES = [
     home: { lat: 34.3465, lon: 62.1885, height: 1_900, tilt: 61, heading: 345 },
   },
   {
+    // From over the south-west of the walled town, with the citadel on its hill in the middle and the markets in front of it.
+    id: 'aleppo', lat: 36.199, lon: 37.16, reach: 13_000,
+    home: { lat: 36.1978, lon: 37.1602, height: 1_500, tilt: 61, heading: 40 },
+  },
+  {
     id: 'persepolis', lat: 29.94, lon: 52.8645, reach: 13_000,
     home: { lat: 29.935, lon: 52.8902, height: 900, tilt: 60, heading: 70 },
   },
@@ -463,6 +494,41 @@ export const CITIES = [
   {
     id: 'thebes', lat: 25.718, lon: 32.629, reach: 13_000,
     home: { lat: 25.7186, lon: 32.6572, height: 1100, tilt: 60, heading: 118 },
+  },
+  {
+    // From the north-east over the old bed of the plain, across the walled palaces of Chan Chan to the sea.
+    id: 'chan_chan', lat: -8.122, lon: -79.06, reach: 13_000,
+    home: { lat: -8.0990, lon: -79.0670, height: 2_000, tilt: 58, heading: 215 },
+  },
+  {
+    // From over the south-west of the great terrace, with the Castillo in the middle, the Warriors behind it and the ball court on the left.
+    id: 'chichen_itza', lat: 20.68, lon: -88.569, reach: 13_000,
+    home: { lat: 20.6832, lon: -88.5685, height: 900, tilt: 60, heading: 25 },
+  },
+  {
+    // From over the north-east of the ruins, with the Palace and its tower in the middle, the Temple of the Inscriptions behind it and the mountains beyond.
+    id: 'palenque', lat: 17.489, lon: -92.035, reach: 13_000,
+    home: { lat: 17.4841, lon: -92.0463, height: 750, tilt: 60, heading: 205 },
+  },
+  {
+    // From over the old bed of the Tigris in the south-west, with the palace on its mound in front and the walls behind it.
+    id: 'nineveh', lat: 36.355, lon: 43.15, reach: 13_000,
+    home: { lat: 36.3575, lon: 43.1525, height: 2_300, tilt: 60, heading: 45 },
+  },
+  // Between the ancient town and New Corinth, so that Acrocorinth and both seas lie on its ground. It opens over the forum, the temple and the rock.
+  {
+    id: 'corinth', lat: 37.913, lon: 22.898, reach: 13_000,
+    home: { lat: 37.9035, lon: 22.8785, height: 2_300, tilt: 62, heading: 200 },
+  },
+  // In the plain between Mycenae and Nafplio, so that both lie on its ground with Argos and Tiryns. It opens over the citadel of Mycenae.
+  {
+    id: 'mycenae', lat: 37.65, lon: 22.76, reach: 13_000,
+    home: { lat: 37.7307, lon: 22.7566, height: 900, tilt: 60, heading: 70 },
+  },
+  {
+    // From over the south of the palace, up the central court, with the town on the hill and Heraklion and the sea behind.
+    id: 'knossos', lat: 35.3100, lon: 25.1550, reach: 13_000,
+    home: { lat: 35.2965, lon: 25.1634, height: 700, tilt: 58, heading: 10 },
   },
   {
     // Merv, in Turkmenistan. The view looks north over Sultan Kala, the city of the Seljuks, with the older walls of Gyaur Kala and Erk Kala beyond it on the right.

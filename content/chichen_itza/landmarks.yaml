@@ -1,0 +1,1526 @@
+# The buildings of Chichen Itza, drawn as simple solids (web/src/city/chichen.ts). `at` is the middle, `turn` the compass direction the
+# front looks to, and `phases` give how a building looked from one year to another: `whole` with its roof and paint, `ruin` the bare
+# stone, also in the first centuries after the city, `grass` a mound under trees, and `early` a first form. A phase may have a shape of its
+# own, for the older buildings that lie inside later ones. Places and turns in the centre are read from OpenStreetMap. Where a
+# text says so, the place, the size or the year is an estimate. No unlicensed survey map was used.
+
+- id: castillo
+  name: "El Castillo, the Temple of Kukulkan"
+  at: [20.68299, -88.56864]
+  turn: 24
+  rank: 1
+  evidence: standing
+  shape: {kind: kukulkan, width: 55.3, height: 24, tiers: 9, top: 0.36, temple: 6, stair: 9}
+  phases:
+    - [650, 880, whole, {kind: kukulkan, width: 18, height: 10, tiers: 5, top: 0.45, temple: 0, single: true, serpents: false, colour: red}]
+    - [880, 950, whole, {kind: kukulkan, width: 33, height: 17, tiers: 9, top: 0.42, temple: 5, single: true, serpents: false}]
+    - [950, 1150, whole]
+    - [1150, 1350, ruin]
+    - [1350, 1927, grass]
+    - [1927, now, ruin]
+  built: "About 900 to 1000 by most, about 1200 by others"
+  text: "The temple of the feathered serpent, 24 m high with a temple of 6 m on top. Four stairs of 91 steps and the last step make 365. Inside lies an older pyramid, half as wide, with a red jaguar throne, and in 2016 a third one was found inside that. Sources date the two older ones anywhere from 200 to 900. The white and red paint is a reconstruction."
+  wiki: "El_Castillo,_Chichen_Itza"
+- id: great-ball-court
+  name: "Great Ball Court"
+  at: [20.68451, -88.57006]
+  turn: 16
+  rank: 1
+  evidence: standing
+  shape: {kind: pelota, length: 168, width: 70, height: 8, wall: 95, alley: 36}
+  phases:
+    - [900, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, 1927, grass]
+    - [1927, now, ruin]
+  built: "About 900; one stone gives 864"
+  text: "The largest ball court of ancient America, 168 by 70 m. Its walls are 95 m long and 8 m high, with a stone ring carved with serpents high on each. Reliefs on the benches show a player who has lost his head. Whether he was a winner, a loser or a symbol is debated. A date of 864 on a sculpture may be that of its opening."
+  wiki: "Chichen_Itza"
+- id: upper-temple-jaguars
+  name: "Upper Temple of the Jaguars"
+  at: [20.68409, -88.56990]
+  turn: 286
+  rank: 2
+  evidence: standing
+  shape: {kind: guerreros, width: 15, depth: 12, height: 8, temple: [13, 9, 6], tiers: 1, stair: 0}
+  phases:
+    - [900, 1100, whole]
+    - [1100, 1450, ruin]
+    - [1450, 1927, grass]
+    - [1927, now, ruin]
+  built: "About 900 to 1100"
+  text: "On the south end of the east wall, looking down into the court between two columns shaped as serpents. Wall paintings inside show a battle around a town. They were still bright when travellers copied them, and have faded since."
+  wiki: "Chichen_Itza"
+- id: lower-temple-jaguars
+  name: "Lower Temple of the Jaguars"
+  at: [20.68408, -88.56977]
+  turn: 106
+  rank: 3
+  evidence: standing
+  shape: {kind: puuc, width: 12, depth: 5, height: 5.5, doors: 1, base: 0.4}
+  phases:
+    - [900, 1100, whole]
+    - [1100, 1450, ruin]
+    - [1450, 1927, grass]
+    - [1927, now, ruin]
+  built: "About 900 to 1100"
+  text: "A room at the outer foot of the wall, open to the great terrace. Its walls are covered with rows of carved warriors, and a stone jaguar stands between the pillars as a seat."
+  wiki: "Chichen_Itza"
+- id: north-temple
+  name: "North Temple, the Temple of the Bearded Man"
+  at: [20.68526, -88.56981]
+  turn: 196
+  rank: 2
+  evidence: standing
+  shape: {kind: puuc, width: 10, depth: 7, height: 6.5, doors: 1, base: 4, terrace: [18, 12]}
+  phases:
+    - [900, 1100, whole]
+    - [1100, 1450, ruin]
+    - [1450, 1927, grass]
+    - [1927, now, ruin]
+  built: "About 900 to 1100"
+  text: "A small temple with two columns, on the low wall that ends the ball court in the north. The reliefs inside show a ruler with what looks like a beard."
+  wiki: "Chichen_Itza"
+- id: south-temple
+  name: "South Temple"
+  at: [20.68371, -88.57034]
+  turn: 17
+  rank: 3
+  evidence: standing
+  shape: {kind: hypostyle, width: 30, depth: 8, height: 6, rows: 2, base: 2}
+  phases:
+    - [900, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, 1927, grass]
+    - [1927, now, ruin]
+  built: "About 900 to 1100"
+  text: "The broad building at the south end of the ball court, with six square pillars in its front. Only its lower part stands."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: tzompantli
+  name: "Tzompantli, the Platform of the Skulls"
+  at: [20.68433, -88.56937]
+  turn: 108
+  rank: 1
+  evidence: excavated
+  shape: {kind: dais, width: 56, depth: 14, height: 1.5, flights: 1, skulls: true}
+  phases:
+    - [900, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, 1927, grass]
+    - [1927, now, ruin]
+  built: "About 900 to 1200"
+  text: "Rows of skulls are carved around a platform 1.5 m high, shaped as a T. Real heads were set on poles above them. The custom and its name are known from central Mexico. There the skulls were strung sideways, here they are carved one above the other. The rack drawn on it is a reconstruction."
+  wiki: "Tzompantli"
+- id: eagles-jaguars
+  name: "Platform of the Eagles and Jaguars"
+  at: [20.68404, -88.56933]
+  turn: 18
+  rank: 2
+  evidence: excavated
+  shape: {kind: dais, width: 9.5, depth: 9.5, height: 2, flights: 4, serpents: true}
+  phases:
+    - [900, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, 1927, grass]
+    - [1927, now, ruin]
+  built: "About 900 to 1200"
+  text: "A square platform with a stair on each side. Its panels show eagles and jaguars that hold human hearts. In 1875 Augustus Le Plongeon dug here and found the reclining figure he named Chaacmol. The name stuck to all such figures."
+  wiki: "Chichen_Itza"
+- id: venus
+  name: "Platform of Venus"
+  at: [20.68399, -88.56831]
+  turn: 16
+  rank: 2
+  evidence: excavated
+  shape: {kind: dais, width: 16.5, depth: 16.5, height: 2.4, flights: 4, serpents: true}
+  phases:
+    - [900, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, 1927, grass]
+    - [1927, now, ruin]
+  built: "About 900 to 1200"
+  text: "Named after its signs for the planet Venus. It lies between the Castillo and the way to the Sacred Cenote. Inside, archaeologists found many large cones of stone. Nobody knows what they were for."
+  wiki: "Chichen_Itza"
+- id: platform-columns
+  name: "Hall at the head of the way to the cenote"
+  at: [20.68506, -88.56856]
+  turn: 18
+  rank: 4
+  evidence: excavated
+  shape: {kind: hypostyle, width: 39, depth: 5, height: 4.5, rows: 2, base: 0.6, open: true}
+  phases:
+    - [950, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, 1995, grass]
+    - [1995, now, ruin]
+  built: "Uncertain"
+  text: "A long narrow base with columns by the gate from the terrace to the Sacred Cenote. Its use and its year are not known; both the year and the roof drawn here are estimates."
+  wiki: "Chichen_Itza"
+- id: warriors
+  name: "Temple of the Warriors"
+  at: [20.68314, -88.56712]
+  turn: 291
+  rank: 1
+  evidence: standing
+  shape: {kind: guerreros, width: 40, depth: 38, height: 11.5, temple: [25, 21, 6], tiers: 4, stair: 10}
+  phases:
+    - [900, 1000, whole, {kind: guerreros, width: 27, depth: 25, height: 8, temple: [20, 16, 5], tiers: 3, stair: 8}]
+    - [1000, 1150, whole]
+    - [1150, 1350, ruin]
+    - [1350, 1925, grass]
+    - [1925, now, ruin]
+  built: "About 900 to 1200"
+  text: "A broad pyramid of four steps, 40 m wide, behind a forest of pillars carved with warriors. A reclining figure, a chacmool, lies before two serpent columns. Inside is an older temple with painted pillars. Carnegie archaeologists put it together again from 1925 to 1928. It looks much like Pyramid B at Tula, some 1,100 km away, and why is still debated."
+  wiki: "Chichen_Itza"
+- id: warriors-hall
+  name: "Northwest Colonnade"
+  at: [20.68324, -88.56740]
+  turn: 291
+  rank: 3
+  evidence: excavated
+  shape: {kind: hypostyle, width: 44, depth: 13, height: 5.5, rows: 4, base: 1, open: true}
+  phases:
+    - [1000, 1150, whole]
+    - [1150, 1280, ruin]
+    - [1280, 1926, grass]
+    - [1926, now, ruin]
+  built: "About 1000 to 1150"
+  text: "The hall in front of the Temple of the Warriors. Its square pillars are carved with warriors on all sides, and some of them may be portraits. Carvings and roof were painted."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: west-colonnade
+  name: "West Colonnade"
+  at: [20.68238, -88.56772]
+  turn: 291
+  rank: 2
+  evidence: excavated
+  shape: {kind: hypostyle, width: 118, depth: 13, height: 5.5, rows: 5, base: 1, open: true}
+  phases:
+    - [1000, 1150, whole]
+    - [1150, 1280, ruin]
+    - [1280, 1926, grass]
+    - [1926, now, ruin]
+  built: "About 900 to 1200"
+  text: "Five rows of round columns along the east side of the great terrace. The whole platform is some 183 m long. They bore a roof of beams, mortar or vaults, which has fallen. Part of the group called the Thousand Columns."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: west-colonnade-temple
+  name: "House at the end of the colonnade"
+  at: [20.68195, -88.56809]
+  turn: 291
+  rank: 4
+  evidence: excavated
+  shape: {kind: hypostyle, width: 18, depth: 14, height: 5.5, rows: 2, base: 1.6}
+  phases:
+    - [1000, 1150, whole]
+    - [1150, 1280, ruin]
+    - [1280, 1926, grass]
+    - [1926, now, ruin]
+  built: "About 900 to 1200"
+  text: "A building with three vaulted rooms, where the platform of the West Colonnade turns to the west."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: large-tables
+  name: "Temple of the Large Tables"
+  at: [20.68373, -88.56712]
+  turn: 292
+  rank: 2
+  evidence: standing
+  shape: {kind: guerreros, width: 37, depth: 30, height: 9, temple: [24, 19, 5.5], tiers: 4, stair: 8}
+  phases:
+    - [950, 1150, whole]
+    - [1150, 1280, ruin]
+    - [1280, 2000, grass]
+    - [2000, now, ruin]
+  built: "About 900 to 1200"
+  text: "Named after the altar slabs at the back of its temple, which small stone men carry on their raised hands. Two serpent columns stand in its door. It was dug and mended by the INAH only in the late 20th century."
+  wiki: "Chichen_Itza"
+- id: gallery-2d6
+  name: "Gallery with a court, Structure 2D6"
+  at: [20.68415, -88.56714]
+  turn: 292
+  rank: 4
+  evidence: excavated
+  shape: {kind: hypostyle, width: 34, depth: 8, height: 5, rows: 2, base: 1, patio: [18, 18], colour: white}
+  phases:
+    - [950, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, 2009, grass]
+    - [2009, now, ruin]
+  built: "About 900 to 1200"
+  text: "A long columned gallery with a square court behind it, as at the Mercado, just north of the Temple of the Large Tables. Its year is an estimate."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: north-colonnade
+  name: "North Colonnade"
+  at: [20.68270, -88.56683]
+  turn: 200
+  rank: 2
+  evidence: excavated
+  shape: {kind: hypostyle, width: 104, depth: 18, height: 6, rows: 5, base: 1.2}
+  phases:
+    - [1000, 1150, whole]
+    - [1150, 1280, ruin]
+    - [1280, 1927, grass]
+    - [1927, now, ruin]
+  built: "About 900 to 1200"
+  text: "The north side of the Court of the Thousand Columns: 243 columns and 13 pillars, with a bench along the back wall. A carved altar shows a procession. A passage leads under it to a small ball court."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: ball-court-2d9
+  name: "Ball court behind the Temple of the Warriors"
+  at: [20.68315, -88.56648]
+  turn: 20
+  rank: 4
+  evidence: inferred
+  shape: {kind: ballcourt, length: 28, width: 18, height: 3}
+  phases:
+    - [950, 1150, whole]
+    - [1150, 1280, ruin]
+    - [1280, now, grass]
+  built: "Uncertain"
+  text: "A small ball court lies in the yard behind the Temple of the Warriors. Its place here is an estimate from descriptions. Its year is an estimate."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: northeast-colonnade
+  name: "Northeast Colonnade"
+  at: [20.68236, -88.56615]
+  turn: 246
+  rank: 3
+  evidence: excavated
+  shape: {kind: hypostyle, width: 46, depth: 14, height: 6, rows: 3, base: 2}
+  phases:
+    - [950, 1150, whole]
+    - [1150, 1280, ruin]
+    - [1280, 1998, grass]
+    - [1998, now, ruin]
+  built: "Two phases, between 900 and 1200"
+  text: "A gallery with rooms behind it. Later a second floor was added. A channel along its foot takes the rain from the court to a sinkhole."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: sculptured-columns
+  name: "Temple of the Sculptured Columns"
+  at: [20.68192, -88.56612]
+  turn: 290
+  rank: 3
+  evidence: excavated
+  shape: {kind: hypostyle, width: 38, depth: 13, height: 6, rows: 3, base: 2}
+  phases:
+    - [950, 1150, whole]
+    - [1150, 1280, ruin]
+    - [1280, 1998, grass]
+    - [1998, now, ruin]
+  built: "About 900 to 1200"
+  text: "A gallery with some 40 carved figures on its columns, and a chacmool by the altar inside. Part of its frieze, with crosses and rings, is laid out in front of it."
+  wiki: "Chichen_Itza"
+- id: small-tables
+  name: "Temple of the Small Tables"
+  at: [20.68164, -88.56636]
+  turn: 285
+  rank: 3
+  evidence: excavated
+  shape: {kind: guerreros, width: 24, depth: 22, height: 7, temple: [16, 12, 5], tiers: 3, stair: 6}
+  phases:
+    - [950, 1150, whole]
+    - [1150, 1280, ruin]
+    - [1280, now, grass]
+  built: "About 900 to 1200"
+  text: "A mound that has not been restored. Two rooms with carved pillars stood on top."
+  wiki: "Chichen_Itza"
+- id: thompsons-temple
+  name: "Thompson's Temple"
+  at: [20.68214, -88.56581]
+  turn: 285
+  rank: 4
+  evidence: excavated
+  shape: {kind: puuc, width: 14, depth: 8, height: 5, doors: 3, base: 2}
+  phases:
+    - [950, 1150, whole]
+    - [1150, 1280, ruin]
+    - [1280, 1998, grass]
+    - [1998, now, ruin]
+  built: "About 900 to 1200"
+  text: "A small building of two levels, with friezes of jaguars and signs of the god Kʼawiil. It is also called the palace of Ahau Balam Kauil. Its place in the row on the east side of the court is an estimate."
+  wiki: "Chichen_Itza"
+- id: ball-court-3e2
+  name: "Ball court behind the Small Tables"
+  at: [20.68153, -88.56594]
+  turn: 15
+  rank: 4
+  evidence: inferred
+  shape: {kind: ballcourt, length: 26, width: 17, height: 3}
+  phases:
+    - [950, 1150, whole]
+    - [1150, 1280, ruin]
+    - [1280, now, grass]
+  built: "Uncertain"
+  text: "One of at least twelve ball courts of the city. Two late houses stood beside it. Its place here is an estimate from descriptions. Its year is an estimate."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: southeast-colonnade
+  name: "Southeast Colonnade"
+  at: [20.68097, -88.56641]
+  turn: 285
+  rank: 3
+  evidence: excavated
+  shape: {kind: hypostyle, width: 44, depth: 12, height: 5.5, rows: 3, base: 1.5}
+  phases:
+    - [950, 1150, whole]
+    - [1150, 1280, ruin]
+    - [1280, now, grass]
+  built: "About 900 to 1200"
+  text: "The south-east corner of the court, a gallery in the shape of an L with rooms behind. One of its two wings is drawn."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: steam-bath
+  name: "Steam Bath"
+  at: [20.68129, -88.56623]
+  turn: 285
+  rank: 3
+  evidence: excavated
+  shape: {kind: puuc, width: 9, depth: 7, height: 3.6, doors: 1, base: 0.4}
+  phases:
+    - [950, 1150, whole]
+    - [1150, 1280, ruin]
+    - [1280, 1935, grass]
+    - [1935, now, ruin]
+  built: "About 900 to 1200"
+  text: "A waiting room with columns, a water basin and a low chamber, where stones were heated and water poured on them."
+  wiki: "Chichen_Itza"
+- id: mercado
+  name: "El Mercado, the Market"
+  at: [20.68126, -88.56687]
+  turn: 3
+  rank: 2
+  evidence: excavated
+  shape: {kind: hypostyle, width: 76, depth: 9, height: 5.5, rows: 2, base: 2, patio: [28, 28]}
+  phases:
+    - [950, 1150, whole]
+    - [1150, 1280, ruin]
+    - [1280, 1932, grass]
+    - [1932, now, ruin]
+  built: "About 900 to 1200"
+  text: "A gallery 81 m long on a platform 2 m high, and behind it a sunken court with 25 slender columns. Early explorers took it for a market. Archaeologists now think of ceremonies, or of a house for the powerful. A carved bench showed a row of captives."
+  wiki: "Chichen_Itza"
+- id: ball-court-3d4
+  name: "Ball court in the Court of the Columns"
+  at: [20.68156, -88.56767]
+  turn: 112
+  rank: 3
+  evidence: excavated
+  shape: {kind: ballcourt, length: 46, width: 32, height: 3.6}
+  phases:
+    - [950, 1150, whole]
+    - [1150, 1280, ruin]
+    - [1280, now, grass]
+  built: "About 900 to 1200"
+  text: "Structure 3D4 in the south-west of the court. It has not been restored."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: cenote-bath
+  name: "Temple at the edge of the Sacred Cenote"
+  at: [20.68739, -88.56790]
+  turn: 12
+  rank: 3
+  evidence: standing
+  shape: {kind: puuc, width: 9, depth: 6, height: 3.6, doors: 1, base: 0.6}
+  phases:
+    - [950, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, 1966, grass]
+    - [1966, now, ruin]
+  built: "Uncertain"
+  text: "A small house on the southern brink, taken for a steam bath for those who took part in the rites. Stephens noted it in 1842. Its year is an estimate."
+  wiki: "Sacred_Cenote"
+- id: dredge
+  name: "Thompson's dredge"
+  at: [20.68754, -88.56804]
+  turn: 40
+  rank: 3
+  evidence: inferred
+  shape: {kind: mast, diameter: 1.2, height: 14}
+  phases:
+    - [1904, 1911, whole]
+  built: "1904 to 1910"
+  text: "With a bucket on a pulley Edward H. Thompson dredged the cenote. It brought up jade, gold, copper, cloth, copal and bones. In 1909 he dived there himself, with two Greek divers. Most of the finds went to the Peabody Museum at Harvard. The form of the derrick is a guess."
+  wiki: "Edward_Herbert_Thompson"
+- id: chultun-boys
+  name: "Chultun of the Children"
+  at: [20.68973, -88.56588]
+  turn: 0
+  rank: 2
+  evidence: excavated
+  shape: {kind: dais, width: 4, depth: 4, height: 0.5, round: true, flights: 0}
+  phases:
+    - [600, 1150, whole]
+    - [1150, 1967, grass]
+    - [1967, now, ruin]
+  built: "Used from the early 7th to the mid 12th century"
+  text: "A cistern joined to a small cave, found in 1967 during work on an airstrip. More than 100 children lay in it. The DNA of 64 was read in 2024: all were boys, a quarter had a close relative among the others, and two pairs were identical twins. The ring here only marks the place, which is an estimate."
+  wiki: "https://doi.org/10.1038/s41586-024-07509-7"
+- id: osario
+  name: "El Osario, the High Priest's Grave"
+  at: [20.68141, -88.57082]
+  turn: 106
+  rank: 1
+  evidence: standing
+  shape: {kind: kukulkan, width: 25, height: 9.5, tiers: 7, top: 0.5, temple: 5, stair: 6}
+  phases:
+    - [950, 1150, whole]
+    - [1150, 1280, ruin]
+    - [1280, 1993, grass]
+    - [1993, now, ruin]
+  built: "Carved dates of 998, or of the 9th century"
+  text: "A smaller sister of the Castillo with four stairs, seven tiers and serpents. From the temple a shaft leads down into a cave 12 m below. Thompson found skeletons and jade there in the late 19th century and took it for the grave of a high priest, which archaeologists now doubt."
+  wiki: "Chichen_Itza"
+- id: osario-round
+  name: "Round Platform"
+  at: [20.68130, -88.57051]
+  turn: 106
+  rank: 4
+  evidence: excavated
+  shape: {kind: dais, width: 9, depth: 9, height: 1.2, round: true, flights: 2}
+  phases:
+    - [950, 1150, whole]
+    - [1150, 1280, ruin]
+    - [1280, 1993, grass]
+    - [1993, now, ruin]
+  built: "About 900 to 1150"
+  text: "The first of three small platforms in a line from the Osario to the east."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: osario-venus
+  name: "Platform of Venus at the Osario"
+  at: [20.68125, -88.57038]
+  turn: 106
+  rank: 3
+  evidence: excavated
+  shape: {kind: dais, width: 7.5, depth: 7.5, height: 1.8, flights: 4, serpents: true}
+  phases:
+    - [950, 1150, whole]
+    - [1150, 1280, ruin]
+    - [1280, 1993, grass]
+    - [1993, now, ruin]
+  built: "About 900 to 1150"
+  text: "A smaller version of the platform on the great terrace."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: tombs
+  name: "Platform of the Tombs"
+  at: [20.68120, -88.57026]
+  turn: 106
+  rank: 3
+  evidence: excavated
+  shape: {kind: dais, width: 8, depth: 8, height: 1.2, flights: 0, posts: true}
+  phases:
+    - [950, 1150, whole]
+    - [1150, 1280, ruin]
+    - [1280, 1993, grass]
+    - [1993, now, ruin]
+  built: "About 900 to 1150"
+  text: "A square base without a stair. Six columns carried a roof of leaves over two graves."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: metates
+  name: "House of the Metates"
+  at: [20.68114, -88.57127]
+  turn: 106
+  rank: 4
+  evidence: excavated
+  shape: {kind: hypostyle, width: 14, depth: 9, height: 4, rows: 2, base: 0.8, thatch: true}
+  phases:
+    - [950, 1150, whole]
+    - [1150, 1280, ruin]
+    - [1280, 1995, grass]
+    - [1995, now, ruin]
+  built: "About 900 to 1150"
+  text: "Probably a home of the wealthy, on the edge of the Osario terrace. Metates are stones to grind maize on."
+  wiki: "Chichen_Itza"
+- id: mestizas
+  name: "House of the Mestizas"
+  at: [20.68096, -88.57116]
+  turn: 16
+  rank: 4
+  evidence: excavated
+  shape: {kind: hypostyle, width: 13, depth: 8, height: 4, rows: 2, base: 0.8, thatch: true}
+  phases:
+    - [950, 1150, whole]
+    - [1150, 1280, ruin]
+    - [1280, 1995, grass]
+    - [1995, now, ruin]
+  built: "About 900 to 1150"
+  text: "The neighbour of the House of the Metates, and probably a home too."
+  wiki: "Chichen_Itza"
+- id: xtoloc-temple
+  name: "Temple of Xtoloc"
+  at: [20.68080, -88.56877]
+  turn: 287
+  rank: 2
+  evidence: excavated
+  shape: {kind: hypostyle, width: 20, depth: 8, height: 5.5, rows: 2, base: 1.4}
+  phases:
+    - [950, 1150, whole]
+    - [1150, 1280, ruin]
+    - [1280, 1998, grass]
+    - [1998, now, ruin]
+  built: "About 900 to 1150"
+  text: "It looks west over the way from the Osario, near the rim of the Xtoloc cenote, from which the city may have drunk. Its pillars are carved with people, plants and birds. Xtoloc means iguana."
+  wiki: "Chichen_Itza"
+- id: red-house
+  name: "Casa Colorada, the Red House"
+  at: [20.68015, -88.57152]
+  turn: 280
+  rank: 1
+  evidence: standing
+  shape: {kind: puuc, width: 14, depth: 7, height: 6, doors: 3, base: 6, terrace: [19, 17], comb: 2.6, colour: red}
+  phases:
+    - [860, 1100, whole]
+    - [1100, 1450, ruin]
+    - [1450, 1928, grass]
+    - [1928, now, ruin]
+  built: "About 850 to 870"
+  text: "One of the oldest and best kept houses, on a high base. A long text inside tells of fire rites that Kʼakʼupakal and a lord of Ek Balam led in 869 and 870. Red paint in its rooms gave the name. Its Maya name, Chichanchob, may mean \"small holes\"."
+  wiki: "Chichen_Itza"
+- id: red-house-ball-court
+  name: "Ball court of the Red House"
+  at: [20.68010, -88.57127]
+  turn: 100
+  rank: 3
+  evidence: excavated
+  shape: {kind: ballcourt, length: 24, width: 18, height: 3}
+  phases:
+    - [890, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, 2010, grass]
+    - [2010, now, ruin]
+  built: "About 890"
+  text: "It leans against the back of the Red House and was restored in 2009 and 2010. In 2023 a stone disc with two ball players was found here. Its date seems to equal 14 December 894."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: arch-3c27
+  name: "Arch of the Red House"
+  at: [20.68030, -88.57129]
+  turn: 10
+  rank: 4
+  evidence: excavated
+  shape: {kind: arch, width: 6, depth: 3, height: 5, openings: 1}
+  phases:
+    - [894, 1100, whole]
+  built: "About 894"
+  text: "The gate to the small ball court. The stone disc with the ball players of 2023 fell from it. Its place here is an estimate from descriptions."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: deer-house
+  name: "House of the Deer"
+  at: [20.68052, -88.57202]
+  turn: 190
+  rank: 3
+  evidence: standing
+  shape: {kind: puuc, width: 15, depth: 7, height: 5.5, doors: 3, base: 5.5, terrace: [19, 18], comb: 2}
+  phases:
+    - [870, 1100, whole]
+    - [1100, 1450, ruin]
+    - [1450, 1996, grass]
+    - [1996, now, ruin]
+  built: "About 850 to 900"
+  text: "The Red House's smaller twin. A painting of a deer on its wall gave it the name and is gone. Half of the house has fallen."
+  wiki: "Chichen_Itza"
+- id: altar-central
+  name: "Mounds of the Red House court"
+  at: [20.68013, -88.57202]
+  turn: 100
+  rank: 4
+  evidence: excavated
+  shape: {kind: dais, width: 18, depth: 11, height: 2.2, flights: 1}
+  phases:
+    - [870, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, now, grass]
+  built: "About 850 to 900"
+  text: "One of the buildings that are only heaps of stone today. A broken stela was found in this court in 1990. Its year is an estimate."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: caracol
+  name: "El Caracol, the Observatory"
+  at: [20.67927, -88.57073]
+  turn: 296
+  rank: 1
+  evidence: standing
+  shape: {kind: caracol, width: 67, depth: 52, base: 6, upper: [28, 25, 3.8], diameter: 12, height: 22}
+  phases:
+    - [850, 900, early]
+    - [900, 1100, whole]
+    - [1100, 1450, ruin]
+    - [1450, 1925, grass]
+    - [1925, now, ruin]
+  built: "About 850 to 930"
+  text: "A round tower with a winding stair, which gave it the name of a snail. The builders changed their plan several times. Its doors and windows seem to look to where Venus and other lights rise or set, so many take it for an observatory. A stone disc found here may tell of a new founding of the city in 930."
+  wiki: "El_Caracol,_Chichen_Itza"
+- id: caracol-southwest
+  name: "South-west annex of the Caracol"
+  at: [20.67897, -88.57115]
+  turn: 296
+  rank: 4
+  evidence: excavated
+  shape: {kind: hypostyle, width: 16, depth: 9, height: 5, rows: 2, base: 1.6}
+  phases:
+    - [930, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, 1930, grass]
+    - [1930, now, ruin]
+  built: "About 930"
+  text: "A small temple behind columns, on a platform before the terrace of the Caracol. Its year is an estimate."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: caracol-bath
+  name: "Steam bath south of the Caracol"
+  at: [20.67872, -88.57096]
+  turn: 206
+  rank: 4
+  evidence: excavated
+  shape: {kind: puuc, width: 9, depth: 7, height: 3.4, doors: 1, base: 0.4}
+  phases:
+    - [900, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, 1930, grass]
+    - [1930, now, ruin]
+  built: "About 900"
+  text: "One of several steam baths of the city. Its place here is an estimate from descriptions. Its year is an estimate."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: sculptured-panels
+  name: "Temple of the Sculptured Panels"
+  at: [20.67859, -88.57063]
+  turn: 293
+  rank: 3
+  evidence: standing
+  shape: {kind: guerreros, width: 18, depth: 16, height: 6, temple: [11, 7, 4.5], tiers: 2, porch: [20, 8], stair: 4}
+  phases:
+    - [950, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, 1935, grass]
+    - [1935, now, ruin]
+  built: "About 900 to 1100"
+  text: "Named after the reliefs on the side walls of its columned hall, with warriors, birds and plants. A stair flies over the hall to a small temple on the upper floor."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: monjas
+  name: "Las Monjas, the Nunnery"
+  at: [20.67815, -88.57136]
+  turn: 11
+  rank: 1
+  evidence: standing
+  shape: {kind: puuc, width: 32, depth: 14, height: 5.5, doors: 5, base: 10, terrace: [50, 30], masks: true, upper: [10, 5, 4]}
+  phases:
+    - [840, 870, whole, {kind: platform, width: 30, depth: 20, height: 3}]
+    - [870, 900, whole, {kind: puuc, width: 32, depth: 14, height: 5.5, doors: 5, base: 10, terrace: [50, 30], masks: true}]
+    - [900, 1100, whole]
+    - [1100, 1450, ruin]
+    - [1450, 1932, grass]
+    - [1932, now, ruin]
+  built: "About 840 to 920, in at least four steps"
+  text: "The Spaniards saw many small rooms and thought of nuns. It was rather the palace of the rulers. A broad stair climbs to a house on a solid base 10 m high, which grew over older ones. Carved lintels carry dates of 880 and the name of Kʼakʼupakal. A gap in the wall of the base shows an older stage."
+  wiki: "Chichen_Itza"
+- id: monjas-annex
+  name: "East wing of the Nunnery"
+  at: [20.67810, -88.57100]
+  turn: 101
+  rank: 2
+  evidence: standing
+  shape: {kind: puuc, width: 14, depth: 21, height: 7.5, doors: 1, base: 0.6, masks: true, sides: true}
+  phases:
+    - [880, 1100, whole]
+    - [1100, 1450, ruin]
+    - [1450, 1932, grass]
+    - [1932, now, ruin]
+  built: "880"
+  text: "Its eastern front is a wall of masks of the rain god with curled noses, and a ruler sits over the door in a frame of feathers. It is in the Chenes style of the south. A lintel names 8 February 880."
+  wiki: "Chichen_Itza"
+- id: iglesia
+  name: "La Iglesia, the Church"
+  at: [20.67820, -88.57079]
+  turn: 281
+  rank: 1
+  evidence: standing
+  shape: {kind: puuc, width: 8, depth: 4.6, height: 6, doors: 1, base: 0.5, masks: true, comb: 3}
+  phases:
+    - [875, 1100, whole]
+    - [1100, 1450, ruin]
+    - [1450, 1928, grass]
+    - [1928, now, ruin]
+  built: "About 850 to 900"
+  text: "It never was a church. It is one small room of 8 by 4 m under a façade and a roof comb full of masks, in all more than 9 m high. Beside the great mask sit an armadillo, a snail, a turtle and a crab, perhaps the Bacabs of Maya belief."
+  wiki: "de:Chichén_Itzá"
+- id: monjas-court-east
+  name: "East building of the Nunnery court"
+  at: [20.67800, -88.57065]
+  turn: 281
+  rank: 4
+  evidence: excavated
+  shape: {kind: hypostyle, width: 17, depth: 9, height: 4.5, rows: 2, base: 0.8}
+  phases:
+    - [900, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, 1932, grass]
+    - [1932, now, ruin]
+  built: "About 850 to 950"
+  text: "One of three ruined halls with columns around the yard of the east wing. Its year is an estimate."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: monjas-court-south
+  name: "South building of the Nunnery court"
+  at: [20.67788, -88.57088]
+  turn: 11
+  rank: 4
+  evidence: standing
+  shape: {kind: puuc, width: 12, depth: 7, height: 5, doors: 1, base: 0.5, masks: true}
+  phases:
+    - [880, 1100, whole]
+    - [1100, 1450, ruin]
+    - [1450, 1932, grass]
+    - [1932, now, ruin]
+  built: "About 850 to 950"
+  text: "A small vaulted house with masks of the rain god over its two doors. Its year is an estimate."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: akab-dzib
+  name: "Akab Dzib, the House of Dark Writing"
+  at: [20.67826, -88.56964]
+  turn: 291
+  rank: 1
+  evidence: standing
+  shape: {kind: puuc, width: 50, depth: 15, height: 6, doors: 7, base: 0.6, sides: true}
+  phases:
+    - [870, 1100, whole]
+    - [1100, 1450, ruin]
+    - [1450, 2005, grass]
+    - [2005, now, ruin]
+  built: "About 850 to 880"
+  text: "A palace of 18 rooms, 50 m long and 6 m high. A lintel shows a lord on his throne in signs that nobody could read when the house got its present name. They are read now: they name Yahawal Choʼ Kʼakʼ and a date of 870 or 879. The old name was \"the flat house with the excessive number of chambers\"."
+  wiki: "Akab_Dzib"
+- id: serie-arch
+  name: "Arch of the Initial Series Group"
+  at: [20.67235, -88.57261]
+  turn: 14
+  rank: 2
+  evidence: standing
+  shape: {kind: arch, width: 9, depth: 4, height: 6, openings: 1}
+  phases:
+    - [870, 1100, whole]
+    - [1100, 1450, ruin]
+    - [1450, 2000, grass]
+    - [2000, now, ruin]
+  built: "About 870 to 900"
+  text: "The gate in the north-west corner of the walled terrace, where the sacbe from the city ends. It has been restored."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: initial-series
+  name: "Temple of the Initial Series"
+  at: [20.67171, -88.57171]
+  turn: 284
+  rank: 1
+  evidence: excavated
+  shape: {kind: guerreros, width: 24, depth: 20, height: 5.5, temple: [14, 9, 5], tiers: 3, stair: 7}
+  phases:
+    - [650, 860, whole, {kind: platform, width: 18, depth: 14, height: 2.5, colour: red}]
+    - [870, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, 2000, grass]
+    - [2000, now, ruin]
+  built: "In four phases, from about 650 on"
+  text: "Its lintel carries the only full date of the long calendar found in the city, 30 July 878. The stone was used again in a later temple. Inside lies the Temple of the Stuccoes, one of the oldest buildings known here."
+  wiki: "https://www.mesoweb.com/Simposio/pdf/27/Gonzalez_et_al.2014.pdf"
+- id: casa-yugo
+  name: "House of the Yoke"
+  at: [20.67215, -88.57186]
+  turn: 194
+  rank: 3
+  evidence: excavated
+  shape: {kind: hypostyle, width: 22, depth: 9, height: 5, rows: 2, base: 1.2}
+  phases:
+    - [900, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, 2000, grass]
+    - [2000, now, ruin]
+  built: "About 900 to 1100"
+  text: "A columned hall of 22 by 9 m with a broad stair on the north side of the square. It may have served for meetings. Its place within the group is an estimate."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: casa-tambor
+  name: "House of the Drum"
+  at: [20.67223, -88.57220]
+  turn: 284
+  rank: 4
+  evidence: excavated
+  shape: {kind: puuc, width: 16, depth: 9, height: 4.5, doors: 3, base: 1}
+  phases:
+    - [880, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, 2000, grass]
+    - [2000, now, ruin]
+  built: "About 850 to 1100"
+  text: "A house with several rooms on a low platform. Its place within the group is an estimate. Its year is an estimate."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: serie-altar
+  name: "Altar with graves"
+  at: [20.67216, -88.57246]
+  turn: 14
+  rank: 4
+  evidence: excavated
+  shape: {kind: dais, width: 4, depth: 4, height: 0.8, flights: 0}
+  phases:
+    - [900, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, 2000, grass]
+    - [2000, now, ruin]
+  built: "About 900"
+  text: "A small altar between the arch and the houses. Several people were buried in it and around it. Its place within the group is an estimate."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: turtle
+  name: "Platform of the Great Turtle"
+  at: [20.67181, -88.57212]
+  turn: 14
+  rank: 2
+  evidence: excavated
+  shape: {kind: dais, width: 9.6, depth: 9.6, height: 1.2, round: true, flights: 2}
+  phases:
+    - [900, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, 2000, grass]
+    - [2000, now, ruin]
+  built: "About 850 to 1000"
+  text: "A round platform with stone parts that make it a turtle, the earth in Maya belief. Inside, an older one held a grave and an offering of flint knives."
+  wiki: "https://www.mesoweb.com/Simposio/pdf/27/Gonzalez_et_al.2014.pdf"
+- id: casa-chacmool
+  name: "House of the Chac Mool"
+  at: [20.67189, -88.57256]
+  turn: 104
+  rank: 3
+  evidence: excavated
+  shape: {kind: puuc, width: 4, depth: 4, height: 3.4, doors: 1, base: 1.2, terrace: [6, 5]}
+  phases:
+    - [900, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, 2000, grass]
+    - [2000, now, ruin]
+  built: "About 900 to 1000"
+  text: "A shrine of 3 by 3 m on a base of 6 by 4 m. In front lay a chacmool, and in it a man of high rank, named 10 Deer."
+  wiki: "https://mesoweb.com/Simposio/pdf/22/Schmidt.2009.pdf"
+- id: gallery-moon
+  name: "Gallery of the Moon"
+  at: [20.67129, -88.57160]
+  turn: 284
+  rank: 3
+  evidence: excavated
+  shape: {kind: hypostyle, width: 32, depth: 9, height: 5, rows: 2, base: 1.4, patio: [21, 20]}
+  phases:
+    - [950, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, 2000, grass]
+    - [2000, now, ruin]
+  built: "About 900 to 1100"
+  text: "A long room behind four carved columns, and a court with 36 columns behind it. Its place within the group is an estimate."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: cabecitas
+  name: "House of the Little Heads"
+  at: [20.67147, -88.57219]
+  turn: 194
+  rank: 4
+  evidence: excavated
+  shape: {kind: puuc, width: 9, depth: 6, height: 4.2, doors: 1, base: 1.4}
+  phases:
+    - [880, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, 2000, grass]
+    - [2000, now, ruin]
+  built: "About 850 to 1000"
+  text: "A house of one room between the two squares. Its stair leads to the southern one. Its place within the group is an estimate."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: owls
+  name: "Temple of the Owls"
+  at: [20.67120, -88.57254]
+  turn: 104
+  rank: 2
+  evidence: excavated
+  shape: {kind: puuc, width: 13, depth: 7, height: 4.2, doors: 3, base: 0.8, masks: true}
+  phases:
+    - [870, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, 2002, grass]
+    - [2002, now, ruin]
+  built: "About 870"
+  text: "Ten owls, turtles and cacao pods adorn its front. A painted stone in the vault showed the god Kʼawiil with a bowl, as he comes out of a serpent. The house had fallen down and was put together again from 1999 to 2002."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: monkeys
+  name: "Gallery of the Monkeys"
+  at: [20.67118, -88.57292]
+  turn: 104
+  rank: 3
+  evidence: excavated
+  shape: {kind: hypostyle, width: 46, depth: 9, height: 5, rows: 2, base: 1}
+  phases:
+    - [880, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, 2004, grass]
+    - [2004, now, ruin]
+  built: "About 870 to 1000"
+  text: "A long gallery whose frieze is full of monkeys. For the Maya they went with cacao and with joy. Its place within the group is an estimate."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: phalli
+  name: "House of the Phalli"
+  at: [20.67094, -88.57201]
+  turn: 14
+  rank: 3
+  evidence: excavated
+  shape: {kind: puuc, width: 26, depth: 11, height: 5, doors: 3, base: 0.8}
+  phases:
+    - [880, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, 2002, grass]
+    - [2002, now, ruin]
+  built: "About 850 to 1000"
+  text: "The north side of a palace of three joined houses with galleries and courts. Lords who draw their own blood are carved inside. Its place within the group is an estimate."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: snails
+  name: "House of the Snails"
+  at: [20.67068, -88.57226]
+  turn: 14
+  rank: 2
+  evidence: excavated
+  shape: {kind: puuc, width: 40, depth: 12, height: 5.5, doors: 5, base: 1, upper: [18, 8, 4.5]}
+  phases:
+    - [880, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, 2002, grass]
+    - [2002, now, ruin]
+  built: "About 850 to 1000"
+  text: "The largest house of the palace, with two floors. A carved bench of stone with 34 figures, 18 of them prisoners, was found inside. Its place within the group is an estimate."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: dancing-jaguars
+  name: "Temple of the Dancing Jaguars"
+  at: [20.67060, -88.57198]
+  turn: 284
+  rank: 4
+  evidence: excavated
+  shape: {kind: puuc, width: 13, depth: 8, height: 4.5, doors: 1, base: 4}
+  phases:
+    - [900, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, 2002, grass]
+    - [2002, now, ruin]
+  built: "About 900 to 1000"
+  text: "A temple on the upper floor of the palace, behind two columns. Its place within the group is an estimate. Its year is an estimate."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: atlantes
+  name: "House of the Atlantean Columns"
+  at: [20.67073, -88.57173]
+  turn: 284
+  rank: 3
+  evidence: excavated
+  shape: {kind: hypostyle, width: 14, depth: 9, height: 4.5, rows: 2, base: 0.8}
+  phases:
+    - [900, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, 2002, grass]
+    - [2002, now, ruin]
+  built: "About 900 to 1000"
+  text: "Two carved men held up its flat roof with their hands. Its place within the group is an estimate."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: castillo-viejo
+  name: "Castillo Viejo, the Old Castle"
+  at: [20.67075, -88.57495]
+  turn: 104
+  rank: 2
+  evidence: excavated
+  shape: {kind: kukulkan, width: 26, height: 8, tiers: 4, top: 0.52, temple: 4.5, stair: 6, serpents: false}
+  phases:
+    - [900, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, now, grass]
+  built: "About 870 to 1000"
+  text: "The main pyramid of the Southwest Group, with a stair on each side. Warriors are carved on the pillars of its temple. Texts on them name a lord, Twelve Darkness, who was unknown before. Its place here is an estimate from descriptions."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: southwest-north
+  name: "North hall of the Southwest Group"
+  at: [20.67139, -88.57450]
+  turn: 194
+  rank: 4
+  evidence: inferred
+  shape: {kind: hypostyle, width: 40, depth: 10, height: 5, rows: 2, base: 1.2}
+  phases:
+    - [900, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, now, grass]
+  built: "Uncertain"
+  text: "About a dozen buildings stand around the squares of this group. Three of them are drawn as plain halls. Their form, place and year are guesses."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: southwest-east
+  name: "East hall of the Southwest Group"
+  at: [20.67084, -88.57399]
+  turn: 284
+  rank: 4
+  evidence: inferred
+  shape: {kind: hypostyle, width: 34, depth: 10, height: 5, rows: 2, base: 1.2}
+  phases:
+    - [900, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, now, grass]
+  built: "Uncertain"
+  text: "One of the buildings around the main square, drawn as a plain hall. Its form, place and year are guesses."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: southwest-south
+  name: "South hall of the Southwest Group"
+  at: [20.67040, -88.57449]
+  turn: 14
+  rank: 4
+  evidence: inferred
+  shape: {kind: puuc, width: 24, depth: 9, height: 4.8, doors: 3, base: 1}
+  phases:
+    - [880, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, now, grass]
+  built: "Uncertain"
+  text: "One of the buildings around the main square. Its form, place and year are guesses."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: residential-temple
+  name: "Temple between the Nunnery and Old Chichen"
+  at: [20.67460, -88.57140]
+  turn: 284
+  rank: 4
+  evidence: inferred
+  shape: {kind: kukulkan, width: 16, height: 5, tiers: 2, top: 0.55, temple: 3.5, stair: 5, single: true, serpents: false}
+  phases:
+    - [900, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, now, grass]
+  built: "Uncertain"
+  text: "Recent surveys found five more groups along the way south. One is for ceremonies, with a pyramid 5 m high and a temple of two rooms. Its place here is an estimate from descriptions. Its year is an estimate."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: three-lintels
+  name: "Temple of the Three Lintels"
+  at: [20.66291, -88.57400]
+  turn: 14
+  rank: 2
+  evidence: standing
+  shape: {kind: puuc, width: 18, depth: 8, height: 5.5, doors: 3, base: 0.8, masks: true}
+  phases:
+    - [871, 1100, whole]
+    - [1100, 1450, ruin]
+    - [1450, 1930, grass]
+    - [1930, now, ruin]
+  built: "About 871 to 880"
+  text: "A house of three rooms in the pure Puuc style, with masks on its corners. Its lintels carry texts. Under it lay graves of 600 to 650. The Carnegie archaeologists put it up again. Its place here is an estimate from descriptions."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: four-lintels
+  name: "Temple of the Four Lintels"
+  at: [20.66336, -88.57381]
+  turn: 194
+  rank: 3
+  evidence: excavated
+  shape: {kind: puuc, width: 18, depth: 8, height: 5, doors: 3, base: 0.8}
+  phases:
+    - [881, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, now, grass]
+  built: "881"
+  text: "It has fallen down. Its lintels tell of fire rites for the lords of the city in 881. Its place here is an estimate from descriptions."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: northwest-group
+  name: "Northwest Group"
+  at: [20.68437, -88.57232]
+  turn: 106
+  rank: 4
+  evidence: inferred
+  shape: {kind: hypostyle, width: 26, depth: 9, height: 5, rows: 2, base: 1.2}
+  phases:
+    - [950, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, now, grass]
+  built: "Uncertain"
+  text: "A group of buildings just west of the ball court, by the sacbe to Cumtun. One hall stands for it. Its place here is an estimate from descriptions. Its year is an estimate."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: poxil
+  name: "Poxil Group"
+  at: [20.69403, -88.56645]
+  turn: 196
+  rank: 4
+  evidence: inferred
+  shape: {kind: hypostyle, width: 28, depth: 10, height: 5, rows: 2, base: 1.4}
+  phases:
+    - [950, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, now, grass]
+  built: "Uncertain"
+  text: "A group north of the cenote, at the end of one of two sacbes that run side by side. One hall stands for it. Its place here is an estimate from descriptions. Its year is an estimate."
+  wiki: "https://www.mesoweb.org/publications/ISG/InitialSeriesGroup.pdf"
+- id: san-francisco-group
+  name: "Pyramid of the San Francisco Group"
+  at: [20.69367, -88.56453]
+  turn: 196
+  rank: 3
+  evidence: inferred
+  shape: {kind: kukulkan, width: 20, height: 6.5, tiers: 4, top: 0.52, temple: 4, stair: 5, serpents: false}
+  phases:
+    - [950, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, now, grass]
+  built: "Uncertain"
+  text: "After the Castillo and the Osario, one of the few pyramids of the city with a stair on each side. Its place here is an estimate from descriptions. Its year is an estimate."
+  wiki: "https://www.mesoweb.org/publications/ISG/InitialSeriesGroup.pdf"
+- id: chultun-group
+  name: "Ball court of the Chultun Group"
+  at: [20.68045, -88.55564]
+  turn: 95
+  rank: 3
+  evidence: inferred
+  shape: {kind: ballcourt, length: 60, width: 34, height: 4}
+  phases:
+    - [950, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, now, grass]
+  built: "Uncertain"
+  text: "A group 1.3 km east of the Castillo with a large ball court, which shows its rank. Its place here is an estimate from descriptions. Its year is an estimate."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: caritas
+  name: "Caritas Group"
+  at: [20.68036, -88.56304]
+  turn: 285
+  rank: 4
+  evidence: inferred
+  shape: {kind: hypostyle, width: 24, depth: 9, height: 5, rows: 2, base: 1.2}
+  phases:
+    - [950, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, now, grass]
+  built: "Uncertain"
+  text: "One of the groups in the south-east that sacbes tie to the centre. One hall stands for it. Its place here is an estimate from descriptions. Its year is an estimate."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: bovedas
+  name: "Bóvedas Group"
+  at: [20.67847, -88.56150]
+  turn: 285
+  rank: 4
+  evidence: inferred
+  shape: {kind: puuc, width: 24, depth: 9, height: 5, doors: 3, base: 1}
+  phases:
+    - [900, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, now, grass]
+  built: "Uncertain"
+  text: "A group at the end of Sacbe 6. Its name means vaults. One house stands for it. Its place here is an estimate from descriptions. Its year is an estimate."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: plazas-group
+  name: "Plazas Group"
+  at: [20.67775, -88.55881]
+  turn: 285
+  rank: 4
+  evidence: inferred
+  shape: {kind: hypostyle, width: 30, depth: 10, height: 5, rows: 2, base: 1.4}
+  phases:
+    - [950, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, now, grass]
+  built: "Uncertain"
+  text: "The far end of the sacbe to the south-east. One hall stands for it. Its place here is an estimate from descriptions. Its year is an estimate."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: far-east-group
+  name: "Far East Group"
+  at: [20.68270, -88.56169]
+  turn: 285
+  rank: 4
+  evidence: inferred
+  shape: {kind: guerreros, width: 18, depth: 16, height: 5, temple: [12, 8, 4.5], tiers: 3, stair: 5}
+  phases:
+    - [950, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, now, grass]
+  built: "Uncertain"
+  text: "A sacbe ran here from the Northeast Colonnade. One temple stands for the group. Its place here is an estimate from descriptions. Its year is an estimate."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: cumtun
+  name: "Cumtun"
+  at: [20.72613, -88.61573]
+  turn: 135
+  rank: 4
+  evidence: inferred
+  shape: {kind: guerreros, width: 16, depth: 14, height: 5, temple: [11, 8, 4.5], tiers: 2, stair: 5}
+  phases:
+    - [950, 1100, whole]
+    - [1100, 1280, ruin]
+    - [1280, now, grass]
+  built: "Uncertain"
+  text: "A small town 6.5 km away, at the end of Sacbe 2. One temple stands for it. Its place here is an estimate from descriptions. Its year is an estimate."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"
+- id: balankanche
+  name: "Balankanche cave"
+  at: [20.65823, -88.53478]
+  turn: 0
+  rank: 1
+  evidence: standing
+  shape: {kind: dais, width: 12, depth: 12, height: 1, flights: 1}
+  phases:
+    - [900, 1100, whole]
+    - [1100, 1959, grass]
+    - [1959, now, ruin]
+  built: "Used for more than 2,000 years"
+  text: "A shrine deep in the ground. In 1959 the guide José Humberto Gómez found a false wall, and behind it caves where pots, censers and small stone tools still stood where the Maya had left them. They were for the rain god Chaac, and for Tlaloc, the one of central Mexico. The platform by its mouth is drawn from descriptions."
+  wiki: "Chichen_Itza"
+- id: balamku
+  name: "Balamkú cave"
+  at: [20.65878, -88.56842]
+  turn: 0
+  rank: 3
+  evidence: excavated
+  shape: {kind: dais, width: 4, depth: 4, height: 0.5, round: true, flights: 0}
+  phases:
+    - [800, 1100, whole]
+    - [1100, 1966, grass]
+    - [1966, now, ruin]
+  built: "About 700 to 1000"
+  text: "A narrow cave 2.7 km south of the Castillo. In 2019 archaeologists told of more than 200 censers that stood in it untouched. The ring here only marks the place. Its place here is an estimate from descriptions."
+  wiki: "de:Chichén_Itzá"
+- id: ik-kil
+  name: "Ik Kil"
+  at: [20.66147, -88.55026]
+  turn: 200
+  rank: 2
+  evidence: standing
+  shape: {kind: hall, width: 22, depth: 12, height: 4.5}
+  phases:
+    - [1995, now, whole]
+  built: "Late 20th century"
+  text: "An open cenote with its water about 26 m below the ground, where visitors swim. Divers have found bones and jewellery in it. A restaurant and a hotel stand beside it. Their year here is an estimate."
+  wiki: "Ik_Kil"
+- id: montejo-house
+  name: "House of Montejo the Younger"
+  at: [20.68355, -88.56919]
+  turn: 200
+  rank: 3
+  evidence: inferred
+  shape: {kind: hypostyle, width: 18, depth: 8, height: 4, rows: 2, base: 0.4, thatch: true}
+  phases:
+    - [1533, 1535, whole]
+  built: "1533 and 1534"
+  text: "Ciudad Real, the first Spanish capital in the inland of Yucatán, had houses of poles and palm leaves in the style of the land. None has been found, so this one and those around it are guesses."
+  wiki: "Francisco_de_Montejo_the_Younger"
+- id: hacienda
+  name: "Hacienda Chichén"
+  at: [20.67631, -88.56908]
+  turn: 20
+  rank: 1
+  evidence: standing
+  shape: {kind: hall, width: 34, depth: 14, height: 6}
+  phases:
+    - [1700, 1847, whole]
+    - [1847, 1895, ruin]
+    - [1895, now, whole]
+  built: "By the 18th century; rebuilt from 1894"
+  text: "A cattle ranch, built with stones of the ruins. In 1588 there was a ranch here already. It was left in 1847 in the Caste War. Edward H. Thompson bought it in 1894 and rebuilt it. The Carnegie archaeologists lived here from 1924, and it is now a hotel. The first year of the house is an estimate."
+  wiki: "Hacienda_Chichén"
+- id: hacienda-church
+  name: "Chapel of the hacienda"
+  at: [20.67665, -88.56854]
+  turn: 200
+  rank: 3
+  evidence: standing
+  shape: {kind: church, width: 8, depth: 17, height: 7}
+  phases:
+    - [1750, 1847, whole]
+    - [1847, 1895, ruin]
+    - [1895, now, whole]
+  built: "Colonial"
+  text: "Stephens saw a small church here in 1842, and another traveller found it whole but overgrown in 1888. It was built with stones from the Maya buildings, and still stands. Its place and its first year are estimates."
+  wiki: "Hacienda_Chichén"
+- id: hacienda-cottages
+  name: "Cottages of the archaeologists"
+  at: [20.67717, -88.56936]
+  turn: 110
+  rank: 4
+  evidence: standing
+  shape: {kind: hall, width: 16, depth: 8, height: 4}
+  phases:
+    - [1924, now, whole]
+  built: "1923"
+  text: "Small houses for the diggers of the Carnegie Institution. Guests of the hotel sleep in them now."
+  wiki: "https://yucatantoday.com/en/blog/hacienda-chichen-historical-and-ecological-legacy"
+- id: mayaland
+  name: "Hotel Mayaland"
+  at: [20.67931, -88.56789]
+  turn: 290
+  rank: 2
+  evidence: standing
+  shape: {kind: block, width: 62, depth: 18, height: 8, style: plaster}
+  phases:
+    - [1930, now, whole]
+  built: "1930"
+  text: "Fernando Barbachano Peón, who began tourism in Yucatán, opened it between the ruins and the hacienda. From its garden one looks at the Caracol."
+  wiki: "Chichen_Itza"
+- id: villas
+  name: "Villas Arqueológicas"
+  at: [20.67646, -88.56689]
+  turn: 20
+  rank: 4
+  evidence: standing
+  shape: {kind: block, width: 48, depth: 40, height: 7, style: plaster}
+  phases:
+    - [1977, now, whole]
+  built: "Late 20th century"
+  text: "A hotel around a court near the southern entrance. Its year is an estimate."
+  wiki: "Chichen_Itza"
+- id: old-visitor-centre
+  name: "First visitor centre"
+  at: [20.68258, -88.57188]
+  turn: 107
+  rank: 3
+  evidence: standing
+  shape: {kind: block, width: 70, depth: 36, height: 6, style: plaster}
+  phases:
+    - [1986, now, whole]
+  built: "1980s"
+  text: "The way to the ruins led through this hall until the new entrance by the museum opened. Its year is an estimate."
+  wiki: "Chichen_Itza"
+- id: great-museum
+  name: "Great Museum of Chichén Itzá"
+  at: [20.68968, -88.56699]
+  turn: 195
+  rank: 1
+  evidence: standing
+  shape: {kind: block, width: 150, depth: 40, height: 9, style: glass}
+  phases:
+    - [2024, now, whole]
+  built: "2024"
+  text: "It opened on 29 February 2024 on the old airstrip, with more than 400 objects from the city, among them chacmools and finds from the cenotes. The new entrance for visitors is beside it. The form is simplified."
+  wiki: "https://inah.gob.mx/images/boletines/2024/113/Boletin%20113.pdf"
+- id: pavarotti
+  name: "Hall in the hotel gardens"
+  at: [20.67979, -88.56671]
+  turn: 290
+  rank: 4
+  evidence: standing
+  shape: {kind: rotunda, diameter: 20, height: 6}
+  phases:
+    - [2000, now, whole]
+  built: "Uncertain"
+  text: "A round building that OpenStreetMap marks among the hotels. Its form and year are estimates."
+  wiki: "Chichen_Itza"
+- id: station
+  name: "Chichén Itzá station, Tren Maya"
+  at: [20.72072, -88.54880]
+  turn: 30
+  rank: 2
+  evidence: standing
+  shape: {kind: block, width: 150, depth: 34, height: 12, style: glass}
+  phases:
+    - [2024, now, whole]
+  built: "2024"
+  text: "The railway from Campeche to Cancún began to run on 15 December 2023, and this station opened in February 2024, some 5 km north of the ruins. The line is to bring work and visitors, and is blamed for the forest that was cut for it."
+  wiki: "Tren_Maya"
+- id: station-hotel
+  name: "Hotel of the Tren Maya"
+  at: [20.69614, -88.55684]
+  turn: 20
+  rank: 4
+  evidence: standing
+  shape: {kind: block, width: 80, depth: 30, height: 9, style: plaster}
+  phases:
+    - [2024, now, whole]
+  built: "2024"
+  text: "A hotel of the railway, north of the ruins. Its form is simplified."
+  wiki: "Tren_Maya"
+- id: airport
+  name: "Airport of Chichén Itzá"
+  at: [20.64117, -88.44712]
+  turn: 0
+  rank: 4
+  evidence: standing
+  shape: {kind: block, width: 60, depth: 28, height: 8, style: plaster}
+  phases:
+    - [2000, now, whole]
+  built: "About 2000"
+  text: "A small airport near the village of Kaua, 13 km east of the ruins. Its year is an estimate."
+  wiki: "Chichen_Itza"
+- id: airfield-1930
+  name: "Old airstrip"
+  at: [20.69070, -88.56400]
+  turn: 16
+  rank: 4
+  evidence: standing
+  shape: {kind: hall, width: 14, depth: 8, height: 4}
+  phases:
+    - [1930, 1985, whole]
+  built: "20th century"
+  text: "Small aeroplanes brought visitors here. Workers who widened the strip in 1967 found the chultun with the children. The hut stands for the field; its years are estimates."
+  wiki: "https://doi.org/10.1038/s41586-024-07509-7"
+- id: piste-church
+  name: "Church of Pisté"
+  at: [20.69924, -88.58832]
+  turn: 110
+  rank: 2
+  evidence: standing
+  shape: {kind: church, width: 11, depth: 26, height: 9}
+  phases:
+    - [1610, now, whole]
+  built: "Colonial"
+  text: "The village church. Stephens rested in Pisté in March 1842 before he rode on to the ruins. Its place, form and first year are estimates."
+  wiki: "Pisté,_Yucatán"
+- id: piste-hall
+  name: "Town hall of Pisté"
+  at: [20.69860, -88.58834]
+  turn: 20
+  rank: 4
+  evidence: standing
+  shape: {kind: hall, width: 34, depth: 10, height: 6}
+  phases:
+    - [1950, now, whole]
+  built: "20th century"
+  text: "Pisté belongs to Tinum and had 6,496 people in 2020. Many of them work with the visitors of the ruins, as guides, cooks and carvers. Its year is an estimate."
+  wiki: "Pisté,_Yucatán"
+- id: piste-culture
+  name: "House of Culture, Pisté"
+  at: [20.69881, -88.58444]
+  turn: 200
+  rank: 4
+  evidence: standing
+  shape: {kind: hall, width: 30, depth: 16, height: 6}
+  phases:
+    - [1985, now, whole]
+  built: "Late 20th century"
+  text: "A hall for the village. Its year is an estimate."
+  wiki: "Pisté,_Yucatán"
+- id: hotel-chichen
+  name: "Hotel Chichén Itzá, Pisté"
+  at: [20.69607, -88.58511]
+  turn: 20
+  rank: 4
+  evidence: standing
+  shape: {kind: block, width: 56, depth: 34, height: 8, style: plaster}
+  phases:
+    - [1970, now, whole]
+  built: "Late 20th century"
+  text: "One of the larger hotels of Pisté. Its year is an estimate."
+  wiki: "Pisté,_Yucatán"
+- id: calakoop-church
+  name: "Church of X-Calakoop"
+  at: [20.65199, -88.52579]
+  turn: 200
+  rank: 4
+  evidence: standing
+  shape: {kind: church, width: 9, depth: 18, height: 7}
+  phases:
+    - [1940, now, whole]
+  built: "20th century"
+  text: "The church of the village beside the Balankanche cave. Its year is an estimate."
+  wiki: "Chichen_Itza"
+- id: san-francisco-church
+  name: "Church of San Francisco Grande"
+  at: [20.69996, -88.47243]
+  turn: 200
+  rank: 4
+  evidence: standing
+  shape: {kind: church, width: 10, depth: 22, height: 8}
+  phases:
+    - [1750, now, whole]
+  built: "Colonial"
+  text: "A village church on the plain east of the ruins. Its year is an estimate."
+  wiki: "Chichen_Itza"
+- id: xocempich-church
+  name: "Church of Xocempich"
+  at: [20.77164, -88.57206]
+  turn: 110
+  rank: 4
+  evidence: standing
+  shape: {kind: church, width: 10, depth: 24, height: 8}
+  phases:
+    - [1700, now, whole]
+  built: "Colonial"
+  text: "A village church on the plain north of the ruins. Its place here is an estimate from descriptions. Its year is an estimate."
+  wiki: "Chichen_Itza"
+- id: light-show
+  name: "Sound and light on the terrace"
+  at: [20.68270, -88.56919]
+  turn: 204
+  rank: 4
+  evidence: standing
+  shape: {kind: mast, diameter: 0.5, height: 5}
+  phases:
+    - [1993, now, whole]
+  built: "Late 20th century"
+  text: "In the evening coloured light plays on the Castillo for visitors. Its year is an estimate."
+  wiki: "https://themayanruinswebsite.com/chichen-itza.html"

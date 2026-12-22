@@ -1,0 +1,231 @@
+# The walls, towns, villages, waters and roads of Bagan through time. Places are latitude and longitude.
+# The three walls that stand follow OpenStreetMap, where their remains are mapped. The river took the fourth, so its line is a guess.
+# The city of wood is gone without a plan. Its quarters are drawn by hand where the early monuments, the mounds of potsherds and the
+# villages of today lie close together, and how full they were in each century is an estimate. Villages lie where villages lie today.
+
+# Water that came or went (derivations/hue/water.py). `dry` is water of today that was land in the years named, `wet` is water that is no more.
+waters:
+  dry:
+    # The river has eaten the west side of the walled city. How wide the lost ground was, and when it went, is a guess.
+    - {name: Lost west side of the walled city, from: 650, to: 1450, area: [[21.17777, 94.86055], [21.17723, 94.85804], [21.17399, 94.85553], [21.17075, 94.85361], [21.16693, 94.85110], [21.16635, 94.85361], [21.17399, 94.85843], [21.17669, 94.86132]]}
+    # The reservoir of Mya Kan: an inscription that stood on its bank gives it to Kyansittha, before 1098. One historian gives it to Kyaswa (1235 to 1249).
+    - {name: Mya Kan, from: 650, to: 1090, osm: [w203463472]}
+    # Village tanks, whose age nobody knows. The larger ones by the old villages are drawn from the 12th century on.
+    - {name: Village tanks, from: 650, to: 1150, osm: [w161788441, w161788439, w161788438, w161788430, w161788429, w243007936, w1293626831]}
+    # Basins by the road that OpenStreetMap marks as “moat?”, and other ponds dug or cleared in our time.
+    - {name: Basins of our time, from: 650, to: 1990, osm: [w255774939, w1293626823, w1293626824, w1293626825, w1293626826, w1293626827, w310888375, r4285256, w397330907, w380239365, w1347787485, w724737967, w376761748, r7199674, w396180212]}
+  wet: []
+
+walls:
+  # The wall of brick around some 140 hectares. The chronicles give it to Pyinbya in 849. Radiocarbon dates the remains to about 980 or 1020.
+  - {name: North wall, from: 1000, to: 1300, width: 4, height: 6.5, surface: brick, merlons: 2.2, around: [21.17250, 94.86100], points: [[21.17678, 94.85893], [21.17714, 94.86087], [21.17749, 94.86297]]}
+  - {name: East wall, north of the gate, from: 1000, to: 1300, width: 4, height: 6.5, surface: brick, merlons: 2.2, around: [21.17250, 94.86100], points: [[21.17749, 94.86297], [21.17612, 94.86390], [21.17523, 94.86413], [21.17346, 94.86439], [21.17233, 94.86449]]}
+  - {name: East wall, south of the gate, from: 1000, to: 1300, width: 4, height: 6.5, surface: brick, merlons: 2.2, around: [21.17250, 94.86100], points: [[21.17210, 94.86450], [21.17146, 94.86461], [21.16998, 94.86459], [21.16805, 94.86445], [21.16788, 94.86397], [21.16748, 94.86322]]}
+  - {name: South wall, from: 1000, to: 1300, width: 4, height: 6.5, surface: brick, merlons: 2.2, around: [21.17250, 94.86100], points: [[21.16748, 94.86322], [21.16740, 94.86272], [21.16776, 94.86213], [21.16750, 94.86046], [21.16770, 94.85962], [21.16726, 94.85780]]}
+  - {name: South wall, west, from: 1000, to: 1300, width: 4, height: 6.5, surface: brick, merlons: 2.2, around: [21.17250, 94.86100], points: [[21.16717, 94.85754], [21.16696, 94.85552], [21.16700, 94.85435], [21.16720, 94.85334]]}
+  - {name: West wall, from: 1000, to: 1400, width: 4, height: 6.5, surface: brick, merlons: 2.2, around: [21.17250, 94.86100], points: [[21.16720, 94.85334], [21.16725, 94.85206], [21.17093, 94.85418], [21.17408, 94.85611], [21.17696, 94.85828], [21.17678, 94.85893]]}
+  - {name: Ruined north wall, from: 1300, to: now, width: 6, height: 2.6, surface: brick, points: [[21.17678, 94.85893], [21.17714, 94.86087], [21.17749, 94.86297]]}
+  - {name: Ruined east wall, north of the gate, from: 1300, to: now, width: 6, height: 2.6, surface: brick, points: [[21.17749, 94.86297], [21.17612, 94.86390], [21.17523, 94.86413], [21.17346, 94.86439], [21.17233, 94.86449]]}
+  - {name: Ruined east wall, south of the gate, from: 1300, to: now, width: 6, height: 2.6, surface: brick, points: [[21.17210, 94.86450], [21.17146, 94.86461], [21.16998, 94.86459], [21.16805, 94.86445], [21.16788, 94.86397], [21.16748, 94.86322]]}
+  - {name: Ruined south wall, from: 1300, to: now, width: 6, height: 2.6, surface: brick, points: [[21.16748, 94.86322], [21.16740, 94.86272], [21.16776, 94.86213], [21.16750, 94.86046], [21.16770, 94.85962], [21.16726, 94.85780]]}
+  - {name: Ruined south wall, west, from: 1300, to: now, width: 6, height: 2.6, surface: brick, points: [[21.16717, 94.85754], [21.16696, 94.85552], [21.16700, 94.85435], [21.16720, 94.85334]]}
+  # A bank with a fence, as the city of 849 may have had before the wall. Nothing of it has been found.
+  - {name: Bank before the wall, from: 849, to: 1000, width: 7, height: 2.4, surface: bank, points: [[21.17678, 94.85893], [21.17714, 94.86087], [21.17749, 94.86297], [21.17612, 94.86390], [21.17523, 94.86413], [21.17346, 94.86439], [21.17233, 94.86449], [21.17146, 94.86461], [21.16998, 94.86459], [21.16805, 94.86445], [21.16788, 94.86397], [21.16748, 94.86322], [21.16740, 94.86272], [21.16776, 94.86213], [21.16750, 94.86046], [21.16770, 94.85962], [21.16726, 94.85780], [21.16717, 94.85754], [21.16696, 94.85552], [21.16700, 94.85435], [21.16720, 94.85334], [21.16725, 94.85206], [21.17093, 94.85418], [21.17408, 94.85611], [21.17696, 94.85828], [21.17678, 94.85893]]}
+
+bridges: []
+bridge_years: {}
+aqueducts: []
+
+# How much of a town's lots were built on in each year. `teak`: halls and houses of the court and of rich families. `bamboo`: houses on posts under thatch.
+towns:
+  - {name: Walled city, style: teak, lot: 1500, levels: [[848, 0], [849, 0.12], [1000, 0.3], [1060, 0.5], [1110, 0.62], [1200, 0.72], [1280, 0.6], [1300, 0.35], [1369, 0.12], [1370, 0]], area: [[21.17678, 94.85893], [21.17714, 94.86087], [21.17749, 94.86297], [21.17612, 94.86390], [21.17523, 94.86413], [21.17346, 94.86439], [21.17233, 94.86449], [21.17146, 94.86461], [21.16998, 94.86459], [21.16805, 94.86445], [21.16788, 94.86397], [21.16748, 94.86322], [21.16740, 94.86272], [21.16776, 94.86213], [21.16750, 94.86046], [21.16770, 94.85962], [21.16726, 94.85780], [21.16717, 94.85754], [21.16696, 94.85552], [21.16700, 94.85435], [21.16720, 94.85334], [21.16725, 94.85206], [21.17093, 94.85418], [21.17408, 94.85611], [21.17696, 94.85828]]}
+  - {name: Riverside to Nyaung-U, style: bamboo, lot: 640, levels: [[649, 0], [650, 0.015], [849, 0.04], [1000, 0.12], [1060, 0.25], [1150, 0.42], [1220, 0.46], [1280, 0.38], [1300, 0.2], [1380, 0.04], [1390, 0]], area: [[21.17804, 94.86383], [21.18083, 94.86363], [21.18290, 94.86942], [21.18478, 94.87502], [21.18595, 94.88061], [21.19045, 94.88447], [21.19468, 94.88833], [21.18973, 94.89469], [21.18343, 94.89218], [21.17849, 94.88447], [21.17471, 94.87675], [21.17435, 94.86942], [21.17543, 94.86537]]}
+  - {name: Nyaung-U, style: bamboo, lot: 640, levels: [[649, 0], [650, 0.02], [849, 0.05], [1000, 0.12], [1090, 0.25], [1200, 0.38], [1280, 0.33], [1300, 0.22], [1400, 0.12], [1500, 0.12], [1760, 0.18], [1885, 0.3], [1950, 0.45], [1975, 0.55]], area: [[21.19665, 94.89267], [21.20151, 94.89942], [21.20439, 94.90569], [21.20672, 94.91341], [21.20654, 94.92016], [21.20007, 94.91823], [21.19197, 94.91148], [21.18748, 94.90376], [21.18928, 94.89604], [21.19333, 94.89074]]}
+  - {name: Riverside to Myinkaba, style: bamboo, lot: 640, levels: [[649, 0], [650, 0.02], [849, 0.05], [1000, 0.15], [1060, 0.28], [1150, 0.42], [1220, 0.44], [1280, 0.36], [1300, 0.18], [1380, 0.04], [1390, 0]], area: [[21.16644, 94.85496], [21.16266, 94.85370], [21.15870, 94.85467], [21.15421, 94.85496], [21.14701, 94.85419], [21.14072, 94.85419], [21.14072, 94.86132], [21.14656, 94.86595], [21.15331, 94.86682], [21.15996, 94.86537], [21.16626, 94.86402]]}
+  - {name: Thiripyitsaya, style: bamboo, lot: 640, levels: [[649, 0], [650, 0.02], [849, 0.06], [1044, 0.15], [1150, 0.28], [1220, 0.28], [1280, 0.22], [1300, 0.1], [1380, 0.03], [1390, 0]], area: [[21.14018, 94.85399], [21.13352, 94.85380], [21.12633, 94.85139], [21.11823, 94.85110], [21.10789, 94.85178], [21.10654, 94.85891], [21.11734, 94.86132], [21.12723, 94.86373], [21.13802, 94.86402], [21.14018, 94.86132]]}
+  - {name: Among the temples, style: bamboo, lot: 640, levels: [[1000, 0], [1001, 0.02], [1105, 0.08], [1170, 0.16], [1230, 0.2], [1280, 0.15], [1300, 0.06], [1360, 0]], area: [[21.17399, 94.86595], [21.17426, 94.87675], [21.17804, 94.88447], [21.17129, 94.88910], [21.15691, 94.88929], [21.15151, 94.88061], [21.15331, 94.86807], [21.16050, 94.86614], [21.16680, 94.86537]]}
+  - {name: Pwasaw, style: bamboo, lot: 640, levels: [[849, 0], [850, 0.03], [1150, 0.1], [1200, 0.25], [1250, 0.3], [1285, 0.22], [1300, 0.1], [1360, 0]], area: [[21.14791, 94.88012], [21.15286, 94.88543], [21.15376, 94.89411], [21.15016, 94.90375], [21.14431, 94.90953], [21.13892, 94.90085], [21.13892, 94.89121], [21.14027, 94.88253]]}
+  - {name: Minnanthu, style: bamboo, lot: 640, levels: [[1100, 0], [1101, 0.03], [1200, 0.14], [1230, 0.26], [1285, 0.24], [1300, 0.1], [1360, 0]], area: [[21.15690, 94.89459], [21.16770, 94.89411], [21.17444, 94.89797], [21.17399, 94.90761], [21.16679, 94.91002], [21.15690, 94.90857], [21.15376, 94.90182]]}
+  # The villages after the kings. Old Bagan's people lived inside the walls until 1990.
+  - {name: Village of Old Bagan, style: bamboo, lot: 640, levels: [[1371, 0], [1372, 0.08], [1500, 0.08], [1760, 0.1], [1885, 0.16], [1930, 0.28], [1975, 0.45], [1989, 0.55], [1990, 0]], area: [[21.17660, 94.86036], [21.17705, 94.86286], [21.17399, 94.86421], [21.16824, 94.86431], [21.16770, 94.86306], [21.16788, 94.86045], [21.16770, 94.85785], [21.16878, 94.85631], [21.17129, 94.85766], [21.17444, 94.85891], [21.17579, 94.86026]]}
+  - {name: Village south of the walls, style: bamboo, lot: 640, levels: [[1840, 0], [1841, 0.05], [1885, 0.1], [1930, 0.18], [1975, 0.35], [1989, 0.42], [1990, 0]], area: [[21.16671, 94.85553], [21.16284, 94.85496], [21.16266, 94.85939], [21.16680, 94.86306], [21.16707, 94.86036]]}
+  - {name: Village of Myinkaba, style: bamboo, lot: 560, levels: [[1391, 0], [1392, 0.12], [1500, 0.14], [1760, 0.18], [1885, 0.28], [1950, 0.45], [1975, 0.55]], area: [[21.15194, 94.85542], [21.15152, 94.85585], [21.15136, 94.85913], [21.15220, 94.85958], [21.15203, 94.86076], [21.15149, 94.86194], [21.15137, 94.86281], [21.15128, 94.86399], [21.15161, 94.86412], [21.15161, 94.86488], [21.15115, 94.86490], [21.15113, 94.86595], [21.15155, 94.86600], [21.15170, 94.86622], [21.15192, 94.86583], [21.15236, 94.86587], [21.15290, 94.86540], [21.15292, 94.86518], [21.15450, 94.86514], [21.15470, 94.86499], [21.15481, 94.86443], [21.15566, 94.86405], [21.15793, 94.86199], [21.15759, 94.85948], [21.15839, 94.85928], [21.15816, 94.85768], [21.15736, 94.85763], [21.15296, 94.85638], [21.15271, 94.85560]]}
+  - {name: Taungbi, style: bamboo, lot: 560, levels: [[1391, 0], [1392, 0.12], [1500, 0.14], [1760, 0.18], [1885, 0.28], [1950, 0.45], [1975, 0.55]], area: [[21.17856, 94.86567], [21.17594, 94.86517], [21.17595, 94.86544], [21.17569, 94.86544], [21.17619, 94.86816], [21.17748, 94.86808], [21.17755, 94.86867], [21.17854, 94.86877], [21.18008, 94.86832], [21.18017, 94.86740], [21.17973, 94.86743], [21.17962, 94.86636], [21.17870, 94.86591]]}
+  - {name: Taungbi, north, style: bamboo, lot: 560, levels: [[1391, 0], [1392, 0.12], [1500, 0.14], [1760, 0.18], [1885, 0.28], [1950, 0.45], [1975, 0.55]], area: [[21.18070, 94.86491], [21.18053, 94.86502], [21.18073, 94.86623], [21.18033, 94.86640], [21.18015, 94.86828], [21.18113, 94.86830], [21.18139, 94.86768], [21.18248, 94.86768], [21.18330, 94.86730], [21.18332, 94.86672], [21.18197, 94.86623], [21.18195, 94.86591], [21.18128, 94.86589], [21.18117, 94.86518]]}
+  - {name: Wetkyi-in, style: bamboo, lot: 560, levels: [[1391, 0], [1392, 0.12], [1500, 0.14], [1760, 0.18], [1885, 0.28], [1950, 0.45], [1975, 0.55]], area: [[21.18884, 94.88336], [21.18732, 94.88416], [21.18441, 94.88495], [21.18534, 94.88695], [21.18660, 94.88863], [21.18755, 94.88826], [21.18855, 94.88747], [21.19138, 94.88646], [21.19073, 94.88543], [21.18997, 94.88621], [21.18951, 94.88602], [21.18926, 94.88518], [21.18929, 94.88385]]}
+  - {name: Village of Minnanthu, style: bamboo, lot: 560, levels: [[1361, 0], [1362, 0.12], [1500, 0.14], [1760, 0.18], [1885, 0.28], [1950, 0.45], [1975, 0.55]], area: [[21.15735, 94.90015], [21.15714, 94.90079], [21.15699, 94.90083], [21.15705, 94.90205], [21.15609, 94.90212], [21.15568, 94.90399], [21.15746, 94.90417], [21.15884, 94.90224], [21.15890, 94.90064]]}
+  - {name: West Pwasaw, style: bamboo, lot: 560, levels: [[1361, 0], [1362, 0.12], [1500, 0.14], [1760, 0.18], [1885, 0.28], [1950, 0.45], [1975, 0.55]], area: [[21.14710, 94.89316], [21.14721, 94.89577], [21.14804, 94.89613], [21.14799, 94.89744], [21.14855, 94.89761], [21.14875, 94.89675], [21.14913, 94.89685], [21.14921, 94.89653], [21.15009, 94.89658], [21.15033, 94.89643], [21.15060, 94.89397], [21.14851, 94.89367], [21.14853, 94.89333], [21.14796, 94.89329], [21.14792, 94.89360], [21.14736, 94.89355], [21.14736, 94.89321]]}
+  - {name: East Pwasaw, style: bamboo, lot: 560, levels: [[1361, 0], [1362, 0.12], [1500, 0.14], [1760, 0.18], [1885, 0.28], [1950, 0.45], [1975, 0.55]], area: [[21.14469, 94.90112], [21.14439, 94.90141], [21.14397, 94.90264], [21.14424, 94.90424], [21.14483, 94.90437], [21.14488, 94.90471], [21.14523, 94.90476], [21.14522, 94.90508], [21.14609, 94.90531], [21.14634, 94.90486], [21.14673, 94.90490], [21.14700, 94.90454], [21.14754, 94.90467], [21.14761, 94.90416], [21.14714, 94.90236], [21.14647, 94.90248], [21.14625, 94.90174], [21.14515, 94.90152]]}
+
+fires: []
+fields: []
+
+# How much of a village's lots were built on. That a village of today is as old as `old` or `new` say is a guess.
+villages:
+  - {name: Mei Za Li Pin Kone, at: [21.27912, 94.97437], radius: 123, levels: &new [[1500, 0.06], [1700, 0.18], [1783, 0.24], [1885, 0.35], [1950, 0.5]]}
+  - {name: Ah Shey Nga Kyaw, at: [21.27561, 94.95481], radius: 125, levels: *new}
+  - {name: Hnone Po Kone, at: [21.27450, 94.97142], radius: 124, levels: &mid [[1100, 0.1], [1200, 0.22], [1300, 0.15], [1760, 0.22], [1885, 0.35], [1950, 0.5]]}
+  - {name: Than Pu Yar Pin Kone, at: [21.27078, 94.96686], radius: 87, levels: *new}
+  - {name: Le Chaung Pauk, at: [21.26949, 94.96088], radius: 225, levels: *new}
+  - {name: Ah Nauk Nga Kyaw, at: [21.26946, 94.94671], radius: 135, levels: *mid}
+  - {name: Si Gaung, at: [21.26492, 94.76913], radius: 163, levels: *new}
+  - {name: Be Gyi, at: [21.26303, 94.92224], radius: 176, levels: *new}
+  - {name: Ywā Thā Aye, at: [21.26267, 94.96645], radius: 70, levels: *mid}
+  - {name: Be Gyi Ywar Thit, at: [21.26264, 94.92723], radius: 139, levels: *new}
+  - {name: Hleit Chaung Pauk, at: [21.26113, 94.94438], radius: 108, levels: *new}
+  - {name: Ku Lar Chaung, at: [21.26035, 94.91685], radius: 70, levels: *mid}
+  - {name: Aung Thā, at: [21.25952, 94.91022], radius: 159, levels: *new}
+  - {name: Village, at: [21.25841, 94.90237], radius: 70, levels: *new}
+  - {name: Shar Pin Kaing, at: [21.25248, 94.93322], radius: 155, levels: *mid}
+  - {name: Aing Shay, at: [21.25168, 94.85026], radius: 241, levels: *new}
+  - {name: Bonta, at: [21.25114, 94.95270], radius: 138, levels: *new}
+  - {name: Yele Zidaw, at: [21.24947, 94.95547], radius: 170, levels: *mid}
+  - {name: Moe Nat Kone, at: [21.24725, 94.88090], radius: 135, levels: *new}
+  - {name: Ah Nauk Nan Gat, at: [21.24714, 94.91245], radius: 113, levels: *new}
+  - {name: Htan Taw Chauk, at: [21.24683, 94.87742], radius: 139, levels: *mid}
+  - {name: Ah Nauk Nan Gat 2, at: [21.24670, 94.90471], radius: 196, levels: *new}
+  - {name: Za Lote, at: [21.24663, 94.93708], radius: 176, levels: *new}
+  - {name: Myit Chay, at: [21.24561, 94.85395], radius: 330, levels: *mid}
+  - {name: U Yin, at: [21.24334, 94.90049], radius: 75, levels: *new}
+  - {name: Nyaung Pin, at: [21.24220, 94.89473], radius: 136, levels: *new}
+  - {name: Village 2, at: [21.24201, 94.87223], radius: 96, levels: *mid}
+  - {name: Kū Kyunn, at: [21.24162, 94.93052], radius: 169, levels: &old [[650, 0.1], [900, 0.16], [1200, 0.26], [1300, 0.18], [1760, 0.22], [1885, 0.35], [1950, 0.5]]}
+  - {name: Zi Kyun, at: [21.24100, 94.91915], radius: 146, levels: &late [[1820, 0.05], [1885, 0.25], [1950, 0.45]]}
+  - {name: Let Pan Kyun, at: [21.24097, 94.94331], radius: 215, levels: *mid}
+  - {name: Swea Gyi, at: [21.23737, 94.85163], radius: 208, levels: *new}
+  - {name: Kyet Shar, at: [21.23647, 94.86044], radius: 174, levels: *new}
+  - {name: Thein Taw, at: [21.23307, 94.83573], radius: 125, levels: *mid}
+  - {name: Yay Cho, at: [21.23231, 94.79728], radius: 90, levels: *new}
+  - {name: Village 3, at: [21.23143, 94.88588], radius: 123, levels: *new}
+  - {name: Shar Pin, at: [21.23070, 94.89724], radius: 142, levels: *mid}
+  - {name: Htauk Shar Pin, at: [21.22995, 94.91465], radius: 149, levels: *late}
+  - {name: Tha Hpan Pin, at: [21.22868, 94.90433], radius: 129, levels: *new}
+  - {name: Nyaung Nibin, at: [21.22548, 94.83262], radius: 298, levels: *mid}
+  - {name: None Poet, at: [21.22541, 94.90158], radius: 93, levels: *new}
+  - {name: Kyun Ka Lay, at: [21.22506, 94.89373], radius: 70, levels: *new}
+  - {name: Palin Lay, at: [21.22390, 94.98691], radius: 118, levels: *mid}
+  - {name: Palingyi, at: [21.21583, 94.97668], radius: 243, levels: *new}
+  - {name: Nyaung Hla, at: [21.21363, 94.82676], radius: 211, levels: *old}
+  - {name: Aing Gyi, at: [21.20235, 94.82194], radius: 165, levels: *old}
+  - {name: Kan Gyi Su, at: [21.19834, 94.81918], radius: 267, levels: *old}
+  - {name: Village 4, at: [21.19134, 94.84871], radius: 116, levels: *new}
+  - {name: Ngwe Thaung, at: [21.19112, 94.83161], radius: 161, levels: *mid}
+  - {name: Pauktaw, at: [21.19054, 94.81357], radius: 209, levels: *new}
+  - {name: Chantha Gyi, at: [21.18555, 94.83198], radius: 102, levels: *late}
+  - {name: Taung Pon, at: [21.18363, 94.83129], radius: 78, levels: *late}
+  - {name: Yetwin Nyaungbin, at: [21.18326, 94.97808], radius: 135, levels: *new}
+  - {name: Myo Soe, at: [21.18326, 94.80756], radius: 177, levels: *new}
+  - {name: Myene Lay, at: [21.18313, 94.94359], radius: 186, levels: *mid}
+  - {name: Kambani, at: [21.18278, 94.96950], radius: 110, levels: *new}
+  - {name: Sitha, at: [21.17557, 94.95937], radius: 92, levels: *new}
+  - {name: Hpyauk Seikpin, at: [21.15434, 94.91634], radius: 255, levels: *old}
+  - {name: Tant Kyi, at: [21.15256, 94.80241], radius: 173, levels: *old}
+  - {name: Thanzin Kye, at: [21.14995, 94.92170], radius: 171, levels: *new}
+  - {name: Thi Ri Gyi, at: [21.14783, 94.81750], radius: 174, levels: *mid}
+  - {name: Kontangyi, at: [21.14341, 94.91201], radius: 159, levels: *old}
+  - {name: Seik Kha Wa, at: [21.14026, 94.80030], radius: 266, levels: *old}
+  - {name: Thu-htay-kan, at: [21.13702, 94.88584], radius: 189, levels: *old}
+  - {name: Village 5, at: [21.12891, 94.83504], radius: 234, levels: *late}
+  - {name: Zigon, at: [21.12771, 94.82744], radius: 263, levels: *late}
+  - {name: Seik Kha Wa 2, at: [21.12611, 94.79867], radius: 211, levels: *old}
+  - {name: Taung-ba, at: [21.12512, 94.96203], radius: 209, levels: *old}
+  - {name: Ywar Yar (North), at: [21.11740, 94.79805], radius: 154, levels: *new}
+  - {name: Kū, at: [21.11507, 94.98301], radius: 191, levels: *mid}
+  - {name: Ywar Yar (South), at: [21.11109, 94.79826], radius: 157, levels: *new}
+  - {name: Nwar-kyoet-Aing, at: [21.10912, 94.87784], radius: 213, levels: *new}
+  - {name: Village 6, at: [21.10806, 94.85571], radius: 208, levels: *mid}
+  - {name: Taung-shae, at: [21.10497, 94.97523], radius: 147, levels: *new}
+  - {name: Nyaung-do, at: [21.10292, 94.93667], radius: 249, levels: *old}
+  - {name: Village 7, at: [21.10010, 94.85393], radius: 178, levels: *mid}
+  - {name: Yae Nan Chat, at: [21.09978, 94.79991], radius: 185, levels: *new}
+  - {name: Taungkhwin, at: [21.09953, 94.97820], radius: 135, levels: *new}
+  - {name: Shin Mein, at: [21.09371, 94.98014], radius: 192, levels: *mid}
+  - {name: Yae Nan Chat Ywar Thit, at: [21.08741, 94.80288], radius: 119, levels: *new}
+  - {name: Let-Wea, at: [21.08303, 94.93891], radius: 221, levels: *old}
+  - {name: Village 8, at: [21.07650, 94.85785], radius: 201, levels: *mid}
+  - {name: Kyaukkan, at: [21.06887, 94.90861], radius: 153, levels: *new}
+  - {name: Village 9, at: [21.06633, 94.74914], radius: 82, levels: *new}
+  - {name: Kan Nibauk, at: [21.06332, 94.90354], radius: 187, levels: *mid}
+  - {name: Ashae Kan Twin, at: [21.06132, 94.75619], radius: 133, levels: *new}
+  - {name: Thebyindaw, at: [21.05864, 94.95292], radius: 235, levels: *new}
+  - {name: Dan Kyin, at: [21.05411, 94.98423], radius: 314, levels: *mid}
+
+# Quarters whose years are known, for today's houses: none of them is older.
+later:
+  - year: 1990
+    areas:
+      - [[21.13505, 94.85303], [21.13820, 94.85573], [21.13748, 94.86132], [21.13712, 94.87405], [21.13352, 94.87675], [21.12903, 94.87540], [21.12678, 94.86904], [21.12669, 94.85747], [21.12948, 94.85265]]
+old_town: []
+french: []
+bombed: []
+squares:
+  - {name: Court of the Ananda, from: 1105, to: now, paved: false, area: [[21.17026, 94.86666], [21.16988, 94.86830], [21.17141, 94.86871], [21.17180, 94.86707]]}
+  - {name: Court of the Shwezigon, from: 1086, to: now, paved: false, area: [[21.19475, 94.89307], [21.19456, 94.89450], [21.19590, 94.89470], [21.19609, 94.89327]]}
+  - {name: Court of the Shwesandaw, from: 1057, to: now, paved: false, area: [[21.16346, 94.86548], [21.16317, 94.86635], [21.16398, 94.86667], [21.16428, 94.86580]]}
+  - {name: Court of the Dhammayazika, from: 1196, to: now, paved: false, area: [[21.14436, 94.88276], [21.14436, 94.88411], [21.14562, 94.88411], [21.14562, 94.88276]]}
+  - {name: Court of the Sulamani, from: 1183, to: now, paved: false, area: [[21.16428, 94.88053], [21.16423, 94.88197], [21.16558, 94.88202], [21.16563, 94.88058]]}
+  - {name: Court of the Dhammayangyi, from: 1168, to: now, paved: false, area: [[21.16142, 94.87201], [21.16127, 94.87354], [21.16270, 94.87370], [21.16285, 94.87217]]}
+  - {name: Court of the Mingalazedi, from: 1274, to: now, paved: false, area: [[21.16070, 94.85703], [21.16057, 94.85837], [21.16182, 94.85851], [21.16195, 94.85717]]}
+  - {name: Court of the Gawdawpalin, from: 1204, to: now, paved: false, area: [[21.16950, 94.85598], [21.16944, 94.85714], [21.17043, 94.85719], [21.17049, 94.85603]]}
+  - {name: Court of the Htilominlo, from: 1212, to: now, paved: false, area: [[21.17810, 94.87874], [21.17805, 94.87980], [21.17904, 94.87985], [21.17909, 94.87880]]}
+  - {name: Court of the Nagayon, from: 1090, to: now, paved: false, area: [[21.14745, 94.85866], [21.14729, 94.85961], [21.14827, 94.85980], [21.14842, 94.85885]]}
+gardens:
+  - {name: Golf course, spread: 900, from: 1995, to: now, area: [[21.17471, 94.89662], [21.18343, 94.89643], [21.18658, 94.89990], [21.18568, 94.90453], [21.17849, 94.90376], [21.17453, 94.90134]]}
+  - {name: Sanctuary of Lawkananda, spread: 700, from: 1995, to: now, area: [[21.12651, 94.85120], [21.12048, 94.85168], [21.12048, 94.85554], [21.12588, 94.85602]]}
+groves:
+  - {name: Trees of the walled city, spread: 1500, from: 860, to: now, area: [[21.17660, 94.86036], [21.17705, 94.86286], [21.17399, 94.86421], [21.16824, 94.86431], [21.16770, 94.86306], [21.16788, 94.86045], [21.16770, 94.85785], [21.16878, 94.85631], [21.17129, 94.85766], [21.17444, 94.85891], [21.17579, 94.86026]]}
+  - {name: Yards of the riverside north, spread: 2000, from: 1000, to: 1380, area: [[21.17804, 94.86383], [21.18083, 94.86363], [21.18290, 94.86942], [21.18478, 94.87502], [21.18595, 94.88061], [21.19045, 94.88447], [21.19468, 94.88833], [21.18973, 94.89469], [21.18343, 94.89218], [21.17849, 94.88447], [21.17471, 94.87675], [21.17435, 94.86942], [21.17543, 94.86537]]}
+  - {name: Yards of the riverside south, spread: 2000, from: 1000, to: 1380, area: [[21.16644, 94.85496], [21.16266, 94.85370], [21.15870, 94.85467], [21.15421, 94.85496], [21.14701, 94.85419], [21.14072, 94.85419], [21.14072, 94.86132], [21.14656, 94.86595], [21.15331, 94.86682], [21.15996, 94.86537], [21.16626, 94.86402]]}
+  - {name: Yards of Nyaung-U, spread: 2000, from: 1000, to: now, area: [[21.19665, 94.89267], [21.20151, 94.89942], [21.20439, 94.90569], [21.20672, 94.91341], [21.20654, 94.92016], [21.20007, 94.91823], [21.19197, 94.91148], [21.18748, 94.90376], [21.18928, 94.89604], [21.19333, 94.89074]]}
+  - {name: Trees of the plain after the kings, spread: 5200, from: 1400, to: now, area: [[21.16635, 94.85553], [21.17489, 94.86518], [21.18928, 94.88447], [21.19108, 94.91148], [21.13891, 94.91146], [21.13802, 94.88446], [21.11104, 94.85554], [21.14252, 94.85457]]}
+  - {name: Streets of New Bagan, spread: 2400, from: 1992, to: now, area: [[21.13505, 94.85303], [21.13820, 94.85573], [21.13748, 94.86132], [21.13712, 94.87405], [21.13352, 94.87675], [21.12903, 94.87540], [21.12678, 94.86904], [21.12669, 94.85747], [21.12948, 94.85265]]}
+
+# Old roads, which houses keep off. No plan of them survives, so they run from the gates to the villages and the great monuments, and are estimates.
+# Today's main roads are drawn as earth tracks before they were built (derivations/hue/__init__.py).
+streets:
+  # The runway is OpenStreetMap's (way 23395248). No source found says when it was laid, so the year is a guess.
+  - {name: Runway, from: 1960, to: now, width: 30, surface: asphalt, points: [[21.19067, 94.93046], [21.16727, 94.93025]]}
+  - {name: Road to Nyaung-U, from: 849, to: 1890, width: 7, surface: earth, points: [[21.17221, 94.86454], [21.17408, 94.86711], [21.17606, 94.87096], [21.17831, 94.87579], [21.18119, 94.88061], [21.18568, 94.88640], [21.19198, 94.89170], [21.19423, 94.89460]]}
+  - {name: Street from the gate to the river, from: 849, to: 1300, width: 8, surface: earth, points: [[21.17221, 94.86454], [21.17264, 94.86325], [21.17275, 94.86036], [21.17251, 94.85814], [21.17219, 94.85553]]}
+  - {name: Street north and south, from: 849, to: 1300, width: 6, surface: earth, points: [[21.17696, 94.86026], [21.17309, 94.85997], [21.17040, 94.85978], [21.16779, 94.85949]]}
+  - {name: Road to Myinkaba, from: 849, to: 1890, width: 7, surface: earth, points: [[21.16779, 94.85949], [21.16545, 94.85920], [21.16185, 94.85958], [21.15781, 94.86026], [21.15331, 94.85978], [21.14881, 94.85853], [21.14342, 94.85814], [21.13712, 94.85718]]}
+  - {name: Road to Thiripyitsaya, from: 1040, to: 1890, width: 6, surface: earth, points: [[21.13712, 94.85718], [21.12993, 94.85554], [21.12273, 94.85554], [21.11554, 94.85612], [21.10834, 94.85554]]}
+  - {name: Road to the Shwesandaw, from: 1057, to: 1890, width: 5, surface: earth, points: [[21.16738, 94.86322], [21.16554, 94.86460], [21.16446, 94.86537]]}
+  - {name: Road to the Ananda, from: 1100, to: 1890, width: 6, surface: earth, points: [[21.17221, 94.86454], [21.17165, 94.86595], [21.17130, 94.86682]]}
+  - {name: Road to Minnanthu, from: 1160, to: 1890, width: 6, surface: earth, points: [[21.16446, 94.86537], [21.16338, 94.86904], [21.16293, 94.87164], [21.16329, 94.87482], [21.16392, 94.88042], [21.16320, 94.88639], [21.16230, 94.89411], [21.15942, 94.89941], [21.15852, 94.90100]]}
+  - {name: Road to Pwasaw, from: 1150, to: 1890, width: 6, surface: earth, points: [[21.15601, 94.86007], [21.15565, 94.86190], [21.15461, 94.86421], [21.15421, 94.86711], [21.15106, 94.87386], [21.14656, 94.88157], [21.14629, 94.88832], [21.14746, 94.89507], [21.14611, 94.90278]]}
+  - {name: Road from Pwasaw to Minnanthu, from: 1190, to: 1890, width: 5, surface: earth, points: [[21.14746, 94.89507], [21.15241, 94.89893], [21.15852, 94.90100], [21.16113, 94.90124], [21.16302, 94.90182], [21.16455, 94.90298], [21.16949, 94.90318], [21.17309, 94.90424]]}
+  - {name: Road to the Mya Kan, from: 1090, to: 1890, width: 5, surface: earth, points: [[21.14611, 94.90278], [21.13891, 94.91339], [21.12992, 94.92688], [21.12362, 94.93749]]}
+  - {name: Road from Nyaung-U to Minnanthu, from: 1200, to: 1890, width: 5, surface: earth, points: [[21.17309, 94.90424], [21.18118, 94.90472], [21.18928, 94.90376], [21.19467, 94.90183]]}
+
+# The lesser monuments (derivations/bagan/monuments.py). Inside `zone` an outline on OpenStreetMap without any tag, away from houses, counts as a
+# monument too. `built` says when most of those in an area were built: the first year, the one with most, and the last. The first area that holds
+# a monument counts. They follow what surveys say of the plain as a whole, not of each: a strip along the river first, the clusters in the east last.
+monuments:
+  zone: [[21.18299, 94.84926], [21.18973, 94.87193], [21.20097, 94.89219], [21.20726, 94.92209], [21.18927, 94.92401], [21.18478, 94.91340], [21.13712, 94.91339], [21.13532, 94.89410], [21.13802, 94.87579], [21.13757, 94.86566], [21.12453, 94.86566], [21.10205, 94.86132], [21.10205, 94.84927]]
+  ages:
+    - {name: Walled city, built: [960, 1090, 1280], area: [[21.17678, 94.85893], [21.17714, 94.86087], [21.17749, 94.86297], [21.17612, 94.86390], [21.17523, 94.86413], [21.17346, 94.86439], [21.17233, 94.86449], [21.17146, 94.86461], [21.16998, 94.86459], [21.16805, 94.86445], [21.16788, 94.86397], [21.16748, 94.86322], [21.16740, 94.86272], [21.16776, 94.86213], [21.16750, 94.86046], [21.16770, 94.85962], [21.16726, 94.85780], [21.16717, 94.85754], [21.16696, 94.85552], [21.16700, 94.85435], [21.16720, 94.85334], [21.16725, 94.85206], [21.17093, 94.85418], [21.17408, 94.85611], [21.17696, 94.85828]]}
+    - {name: Riverside north, built: [1040, 1160, 1290], area: [[21.17804, 94.86383], [21.18083, 94.86363], [21.18290, 94.86942], [21.18478, 94.87502], [21.18595, 94.88061], [21.19045, 94.88447], [21.19468, 94.88833], [21.18973, 94.89469], [21.18343, 94.89218], [21.17849, 94.88447], [21.17471, 94.87675], [21.17435, 94.86942], [21.17543, 94.86537]]}
+    - {name: Riverside south, built: [1040, 1130, 1290], area: [[21.16644, 94.85496], [21.16266, 94.85370], [21.15870, 94.85467], [21.15421, 94.85496], [21.14701, 94.85419], [21.14072, 94.85419], [21.14072, 94.86132], [21.14656, 94.86595], [21.15331, 94.86682], [21.15996, 94.86537], [21.16626, 94.86402]]}
+    - {name: Thiripyitsaya, built: [1040, 1150, 1290], area: [[21.14018, 94.85399], [21.13352, 94.85380], [21.12633, 94.85139], [21.11823, 94.85110], [21.10789, 94.85178], [21.10654, 94.85891], [21.11734, 94.86132], [21.12723, 94.86373], [21.13802, 94.86402], [21.14018, 94.86132]]}
+    - {name: Minnanthu, built: [1180, 1245, 1297], area: [[21.15690, 94.89459], [21.16770, 94.89411], [21.17444, 94.89797], [21.17399, 94.90761], [21.16679, 94.91002], [21.15690, 94.90857], [21.15376, 94.90182]]}
+    - {name: Pwasaw, built: [1160, 1235, 1297], area: [[21.14791, 94.88012], [21.15286, 94.88543], [21.15376, 94.89411], [21.15016, 94.90375], [21.14431, 94.90953], [21.13892, 94.90085], [21.13892, 94.89121], [21.14027, 94.88253]]}
+  elsewhere: [1080, 1195, 1295]
+  # Of some 10,000 monuments about 2,230 stand, and OpenStreetMap places two in three of those. This many of the vanished ones are laid out by rule among them.
+  lost: 1800
+
+quarters:
+  - {name: Walled city, at: [21.17129, 94.86036], kind: quarter, from: 849, to: 1300}
+  - {name: Old Bagan, at: [21.17129, 94.86036], kind: quarter, from: 1300, to: now}
+  - {name: Myinkaba, at: [21.15430, 94.86074], kind: quarter, from: 650, to: now}
+  - {name: Nyaung-U, at: [21.19674, 94.90569], kind: quarter, from: 650, to: now}
+  - {name: Wetkyi-in, at: [21.18757, 94.88601], kind: quarter, from: 1300, to: now}
+  - {name: Taungbi, at: [21.17849, 94.86701], kind: quarter, from: 1300, to: now}
+  - {name: Pwasaw, at: [21.14746, 94.89603], kind: quarter, from: 1150, to: now}
+  - {name: Minnanthu, at: [21.15690, 94.90230], kind: quarter, from: 1190, to: now}
+  - {name: Thiripyitsaya, at: [21.10295, 94.85393], kind: quarter, from: 650, to: now}
+  - {name: New Bagan, at: [21.13173, 94.86422], kind: quarter, from: 1990, to: now}
+  - {name: Tuyin hills, at: [21.10652, 94.95339], kind: hill, from: 650, to: now}
+  - {name: Tantkyi hills, at: [21.14159, 94.77936], kind: hill, from: 650, to: now}
+  - {name: Myit Chay, at: [21.24561, 94.85395], kind: quarter, from: 1700, to: now}
+  - {name: Kyun Chaung, at: [21.18028, 94.80731], kind: quarter, from: 1970, to: now}
