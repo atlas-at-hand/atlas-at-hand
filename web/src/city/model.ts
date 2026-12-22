@@ -365,10 +365,10 @@ export type Shape =
    * A fort of bastions (petersburg.ts): ramparts `height` high and `rampart` wide along its `trace`, around its yards (`core`),
    * in metres east and north of its place. In `landmarks.yaml` a `trace` and the `at` of a face are latitudes and longitudes.
    * Their faces are of earth grown over with grass until the `stone` year of the nearest of its `faces`, then of brick, and of
-   * granite from its `granite` year where they look within 80 degrees of `toward`.
+   * granite from its `granite` year where they look within 80 degrees of `toward`. A `facing` replaces the granite, on every side.
    */
   | {
-      kind: 'bastions'; height: number; rampart: number; gorge?: number; parapet?: number;
+      kind: 'bastions'; height: number; rampart: number; gorge?: number; parapet?: number; facing?: 'limestone';
       trace: [x: number, y: number][]; core: [x: number, y: number][][];
       faces: { at: [x: number, y: number]; stone?: number; granite?: number; toward?: number; name?: string }[];
     }

@@ -1056,6 +1056,17 @@ The last capital of the emperors of Vietnam, from villages by the Perfume River 
 - **Speed** on an M1 MacBook with 8 GB while the map turns over the palace, in a large sharp window: 27 frames a second today (34 ms and 5.6 million triangles) and 25 in 1880 (38 ms, 5.8 million). It has not been measured on a real phone.
 - **Size:** 11 MB on disk for all dates. Deriving takes 160 seconds.
 
+## The city of Havana (2026-12-22)
+
+The city by the deep bay on Cuba's north coast, from Taíno villages in 1000 to today in 33 stages: Ocampo's careening, the town that moves, the ceiba of 1519, the fire of 1555, La Fuerza, the Zanja Real and the Morro, the wall, the British in 1762, La Cabaña, the cathedral, sugar and slavery, the railway of 1837, the hurricane of 1846, the end of the wall, the Maine, the Malecón, the Capitolio, Vedado's towers, the revolution, the art schools, decay and restoration, the Maleconazo, the tornado of 2019, the Saratoga and today.
+
+- **What is known:** 205 landmarks, those that stand on their outlines in OpenStreetMap where it has them, and the forts drawn from their own ground plans. OpenStreetMap has nearly every house of the old city, Vedado, Miramar and Marianao, and the streets everywhere.
+- **What is estimated:** the houses of today in Regla, Guanabacoa, San Miguel del Padrón and the south, laid out by rule between the streets as dense as satellites saw each hectare, and every house from before our time. So are the places of the villages before the Spanish, the wall between the pieces that stand, the course of the Zanja Real, the shore before the wharves and the Malecón, the country roads, and the places and sizes of ships and of many buildings that are gone.
+- **Known flaws:** the chain across the harbour's mouth is told of but not drawn. The population of 1750 is doubtful. Overture Maps may have outlines to replace the houses laid out by rule, but its download stalled, and Microsoft's outlines are under CDLA Permissive 2.0, which the atlas has not accepted.
+- **Shared code:** a fort of bastions can take a `facing` of limestone; other forts stay as they were.
+- **Speed** on an M1 MacBook with 8 GB while the map turns over the old city, in a large sharp window and while other cities were being built: 46 frames a second today (20 ms and 1.6 million triangles) and 42 in 1850 (23 ms, 1.7 million). It has not been measured on a real phone.
+- **Size:** 8.6 MB on disk for all dates. Deriving takes about 150 seconds.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

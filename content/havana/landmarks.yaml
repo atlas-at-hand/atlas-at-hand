@@ -1,0 +1,670 @@
+# The landmarks of Havana, with the recipe each one is drawn from (web/src/city/landmarks.ts knows the shapes). The keys are
+# explained at the top of content/rome/landmarks.yaml. Outlines of what stands come from OpenStreetMap. Heights without a
+# published figure are guesses from the number of floors. The forts are the `bastions` of Copenhagen in stone, and the churches the
+# baroque churches of Mexico City in stone or plaster. The faces of the bastions are measured from their outlines.
+
+# The harbour's forts
+- {id: fuerza-vieja, name: Old Fort, at: [23.14155, -82.35075], turn: 70, rank: 3, evidence: inferred,
+   shape: {kind: fort, wall: 6, square: true, towers: [[23.14172, -82.35092, 6, 8], [23.14172, -82.35058, 6, 8], [23.14138, -82.35058, 6, 8], [23.14138, -82.35092, 6, 8]]},
+   phases: [[1540, 1555, whole], [1555, 1582, ruin]], built: "about 1540, after a raid of 1537",
+   text: "Havana's first fort. Jacques de Sores took it in 1555 and burnt the town. It was pulled down in 1582. Its place and shape are guesses.", wiki: Castillo de la Real Fuerza}
+- {id: fuerza, name: Castillo de la Real Fuerza, osm: r161506, turn: 112, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 10, wall: travertine, roof: paving, towers: [{at: [-17, 8], side: 6, height: 20}]},
+   phases: [[1562, 1577, whole, {kind: outline, height: 4, wall: travertine, roof: paving}], [1577, 1634, whole, {kind: outline, height: 10, wall: travertine, roof: paving}], [1634, now, whole]], built: "1558 to 1577, its tower 1634",
+   text: "Perhaps the oldest stone fort in the Americas, with four bastions and a moat. Enslaved people and French prisoners did most of the work. It stands too far inside the harbour to guard it, and the governors lived in it. The bronze weathervane La Giraldilla on its tower became the city's emblem.", wiki: Castillo de la Real Fuerza}
+- {id: morro, name: El Morro, osm: w23918434, turn: 250, rank: 1, evidence: standing, earlier: ["the tower on the Morro", 1589],
+   shape: {kind: bastions, height: 14, facing: limestone, rampart: 16, gorge: 34, parapet: 2, faces: &morro [{at: [23.15017, -82.35726], stone: 1589, granite: 1589, toward: 183}, {at: [23.15006, -82.35693], stone: 1589, granite: 1589, toward: 217}, {at: [23.14996, -82.35663], stone: 1589, granite: 1589, toward: 180}, {at: [23.15008, -82.35637], stone: 1589, granite: 1589, toward: 161}, {at: [23.15013, -82.35598], stone: 1589, granite: 1589, toward: 176}, {at: [23.15031, -82.35590], stone: 1589, granite: 1589, toward: 41}, {at: [23.15042, -82.35618], stone: 1589, granite: 1589, toward: 319}, {at: [23.15065, -82.35640], stone: 1589, granite: 1589, toward: 65}, {at: [23.15093, -82.35644], stone: 1589, granite: 1589, toward: 182}, {at: [23.15111, -82.35635], stone: 1589, granite: 1589, toward: 81}, {at: [23.15125, -82.35660], stone: 1589, granite: 1589, toward: 348}, {at: [23.15114, -82.35681], stone: 1589, granite: 1589, toward: 268}, {at: [23.15090, -82.35690], stone: 1589, granite: 1589, toward: 339}, {at: [23.15062, -82.35724], stone: 1589, granite: 1589, toward: 295}, {at: [23.15035, -82.35731], stone: 1589, granite: 1589, toward: 250}, {at: [23.15024, -82.35742], stone: 1589, granite: 1589, toward: 297}]},
+   phases: [[1590, 1630, whole, {kind: bastions, height: 7, facing: limestone, rampart: 16, gorge: 34, parapet: 0.5, faces: *morro}], [1630, 1762, whole], [1762, 1763, ruin], [1763, now, whole]], built: "1589 to 1630, to plans of Battista Antonelli",
+   text: "The castle of the Three Kings on the rock at the harbour's mouth. In 1762 British miners blew a breach in its bastion on 30 July, after a siege of 44 days. Spain got it back in 1763 and repaired it.", wiki: "Morro Castle (Havana)"}
+- {id: morro-tower, name: Watchtower of the Morro, at: [23.15028, -82.35712], turn: 250, rank: 3, evidence: inferred,
+   shape: {kind: spire, diameter: 6, height: 10, cap: none, stone: white}, phases: [[1563, 1762, whole]], built: "1563",
+   text: "A white tower on the rock, from which guards watched for sails, long before the castle. The British guns brought the castle's tower down in 1762.", wiki: "Morro Castle (Havana)"}
+- {id: morro-lighthouse, name: Lighthouse of the Morro, at: [23.15023, -82.35720], turn: 250, rank: 2, evidence: standing, base: low,
+   shape: {kind: spire, diameter: 6, height: 39, cap: dome, stone: white}, phases: [[1764, 1844, whole, {kind: spire, diameter: 6, height: 27, cap: dome, stone: white}], [1845, now, whole]], built: "1845, in place of an older one",
+   text: "The light of the Morro, a round tower of 25 metres on the castle's bastion.", wiki: "Morro Castle (Havana)"}
+- {id: punta, name: Castillo de la Punta, osm: w23870781, turn: 340, rank: 1, evidence: standing,
+   shape: {kind: bastions, height: 6, facing: limestone, rampart: 12, gorge: 26, parapet: 1.5, faces: &punta [{at: [23.14651, -82.35789], stone: 1589, granite: 1589, toward: 238}, {at: [23.14628, -82.35781], stone: 1589, granite: 1589, toward: 267}, {at: [23.14603, -82.35792], stone: 1589, granite: 1589, toward: 282}, {at: [23.14592, -82.35774], stone: 1589, granite: 1589, toward: 176}, {at: [23.14585, -82.35741], stone: 1589, granite: 1589, toward: 219}, {at: [23.14594, -82.35730], stone: 1589, granite: 1589, toward: 88}, {at: [23.14618, -82.35717], stone: 1589, granite: 1589, toward: 149}, {at: [23.14629, -82.35714], stone: 1589, granite: 1589, toward: 18}, {at: [23.14643, -82.35763], stone: 1589, granite: 1589, toward: 32}]},
+   phases: [[1590, 1600, whole, {kind: bastions, height: 3, facing: limestone, rampart: 12, gorge: 26, parapet: 0.5, faces: *punta}], [1600, now, whole]], built: "from 1589",
+   text: "The small fort across from the Morro. A storm wrecked it in 1595 while it was being built. From 1630 a chain of logs and iron from here to the Morro could close the harbour. It has been a museum since 2002.", wiki: San Salvador de la Punta Fortress}
+- {id: cabana, name: La Cabaña, osm: w23880668, turn: 215, rank: 1, evidence: standing,
+   shape: {kind: bastions, height: 12, facing: limestone, rampart: 22, gorge: 60, parapet: 2, faces: &cabana [{at: [23.14756, -82.35194], stone: 1763, granite: 1763, toward: 237}, {at: [23.14693, -82.35120], stone: 1763, granite: 1763, toward: 206}, {at: [23.14670, -82.35044], stone: 1763, granite: 1763, toward: 186}, {at: [23.14637, -82.34988], stone: 1763, granite: 1763, toward: 235}, {at: [23.14557, -82.34893], stone: 1763, granite: 1763, toward: 217}, {at: [23.14497, -82.34818], stone: 1763, granite: 1763, toward: 254}, {at: [23.14484, -82.34746], stone: 1763, granite: 1763, toward: 182}, {at: [23.14524, -82.34719], stone: 1763, granite: 1763, toward: 47}, {at: [23.14556, -82.34777], stone: 1763, granite: 1763, toward: 322}, {at: [23.14612, -82.34826], stone: 1763, granite: 1763, toward: 65}, {at: [23.14681, -82.34869], stone: 1763, granite: 1763, toward: 14}, {at: [23.14693, -82.34851], stone: 1763, granite: 1763, toward: 159}, {at: [23.14745, -82.34830], stone: 1763, granite: 1763, toward: 82}, {at: [23.14783, -82.34885], stone: 1763, granite: 1763, toward: 353}, {at: [23.14756, -82.34937], stone: 1763, granite: 1763, toward: 278}, {at: [23.14747, -82.35020], stone: 1763, granite: 1763, toward: 10}, {at: [23.14781, -82.35093], stone: 1763, granite: 1763, toward: 108}, {at: [23.14830, -82.35151], stone: 1763, granite: 1763, toward: 25}, {at: [23.14829, -82.35220], stone: 1763, granite: 1763, toward: 276}]},
+   phases: [[1764, 1774, whole, {kind: bastions, height: 6, facing: limestone, rampart: 22, gorge: 60, parapet: 0.5, faces: *cabana}], [1774, now, whole]], built: "1763 to 1774",
+   text: "The fortress of San Carlos on the hill from which the British shelled the Morro in 1762, about 700 metres long and one of the largest in the Americas. It was later a prison, and in 1959 Che Guevara commanded it while officials of Batista were tried and shot here. A gun is fired every evening at nine.", wiki: La Cabaña}
+- {id: atares, name: Castillo de Atarés, osm: w23880669, turn: 28, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 9, wall: travertine, roof: paving}, phases: [[1767, now, whole]], built: "1763 to 1767",
+   text: "A fort of six sides on the hill at the head of the bay, built after the British had gone to guard the way in from the country. On 9 November 1933 the army shelled rebels in it.", wiki: "es:Castillo de Atarés"}
+- {id: principe, name: Castillo del Príncipe, osm: r4451464, turn: 86, rank: 2, evidence: standing,
+   shape: {kind: bastions, height: 10, facing: limestone, rampart: 18, gorge: 38, parapet: 2, faces: &principe [{at: [23.13119, -82.38684], stone: 1767, granite: 1767, toward: 250}, {at: [23.13100, -82.38666], stone: 1767, granite: 1767, toward: 180}, {at: [23.13072, -82.38654], stone: 1767, granite: 1767, toward: 266}, {at: [23.13040, -82.38661], stone: 1767, granite: 1767, toward: 335}, {at: [23.13017, -82.38676], stone: 1767, granite: 1767, toward: 283}, {at: [23.13001, -82.38662], stone: 1767, granite: 1767, toward: 170}, {at: [23.13011, -82.38640], stone: 1767, granite: 1767, toward: 118}, {at: [23.13017, -82.38612], stone: 1767, granite: 1767, toward: 185}, {at: [23.13006, -82.38588], stone: 1767, granite: 1767, toward: 272}, {at: [23.12991, -82.38568], stone: 1767, granite: 1767, toward: 198}, {at: [23.13020, -82.38542], stone: 1767, granite: 1767, toward: 98}, {at: [23.13069, -82.38520], stone: 1767, granite: 1767, toward: 140}, {at: [23.13099, -82.38516], stone: 1767, granite: 1767, toward: 57}, {at: [23.13152, -82.38527], stone: 1767, granite: 1767, toward: 93}, {at: [23.13173, -82.38549], stone: 1767, granite: 1767, toward: 326}, {at: [23.13148, -82.38572], stone: 1767, granite: 1767, toward: 268}, {at: [23.13129, -82.38603], stone: 1767, granite: 1767, toward: 345}, {at: [23.13131, -82.38638], stone: 1767, granite: 1767, toward: 74}, {at: [23.13139, -82.38666], stone: 1767, granite: 1767, toward: 355}]},
+   phases: [[1767, 1779, whole, {kind: bastions, height: 5, facing: limestone, rampart: 18, gorge: 38, parapet: 0.5, faces: *principe}], [1779, now, whole]], built: "1767 to 1779",
+   text: "A fort with five uneven sides on the hill of Aróstegui, the last of the ring of forts built after 1762. It held a garrison of about 1,000 and was a prison until the 1970s.", wiki: "es:Castillo del Príncipe (La Habana)"}
+- {id: cojimar-fort, name: Fort of Cojímar, osm: w208114772, turn: 333, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 9, wall: travertine, roof: paving, towers: [{at: [0, 0], side: 9, height: 12}]},
+   phases: [[1649, 1762, whole], [1762, 1767, ruin], [1767, now, whole]], built: "1649",
+   text: "A small fort at the mouth of the Cojímar, finished in July 1649. The British landed near here on 7 June 1762, and their ships knocked it to pieces. The year of its repair is an estimate.", wiki: Cojímar}
+- {id: chorrera, name: Torreón de la Chorrera, at: [23.13210, -82.40955], turn: 320, rank: 2, evidence: standing,
+   shape: {kind: block, width: 18, depth: 14, height: 12, style: plaster},
+   phases: [[1646, 1762, whole], [1762, 1767, ruin], [1767, now, whole]], built: "1646, rebuilt after 1762",
+   text: "A square tower that guarded the mouth of the Almendares, where ships took water. The British shelled it in 1762. The year of its rebuilding is an estimate.", wiki: Torreón de la Chorrera}
+- {id: san-lazaro-tower, name: Torreón de San Lázaro, at: [23.14161, -82.37410], turn: 340, rank: 2, evidence: standing,
+   shape: {kind: spire, diameter: 4.6, height: 9.1, cap: none, stone: stone}, phases: [[1665, now, whole]], built: "about 1665",
+   text: "A round watchtower on the cove of San Lázaro, from which fires warned the town of ships. The cove was filled when the Malecón came.", wiki: Torreón de San Lázaro}
+- {id: santa-clara-battery, name: Battery of Santa Clara, at: [23.14370, -82.38010], turn: 320, rank: 3, evidence: excavated,
+   shape: {kind: facade, width: 110, depth: 34, height: 5, colour: sand, roof: flat}, phases: [[1799, 1928, whole]], built: "1797 to 1799",
+   text: "Guns on the rock of Taganana. New ones came in 1895, and in 1898 they fired at American ships. The Hotel Nacional took the place, and two of the guns are left in its garden.", wiki: "es:Batería de Santa Clara"}
+- {id: twelve-apostles, name: Battery of the Twelve Apostles, at: [23.14920, -82.35560], turn: 215, rank: 4, evidence: standing,
+   shape: {kind: facade, width: 70, depth: 14, height: 4, colour: sand, roof: flat}, phases: [[1764, now, whole]], built: "in the 18th century",
+   text: "Twelve guns by the water below the Morro. The year is an estimate.", wiki: "Morro Castle (Havana)"}
+
+# Plaza de Armas
+- {id: parroquial-mayor, name: Parroquial Mayor, at: [23.14000, -82.35020], turn: 70, rank: 2, evidence: inferred,
+   shape: {kind: baroque, width: 20, depth: 46, height: 12, towers: 24, single: true, tower: 7, colour: plaster},
+   phases: [[1521, 1555, whole, {kind: facade, width: 12, depth: 24, height: 7, colour: wood, roof: thatch}], [1574, 1741, whole], [1741, 1773, ruin]], built: "first of wood and palm, of stone from the 1570s",
+   text: "The main parish church on the square. Sores burnt the first one in 1555. When the warship Invencible blew up in the harbour in 1741, the church cracked, and the parish moved to the Jesuits' church in the 1770s. Its shape is a guess.", wiki: Palacio de los Capitanes Generales}
+- {id: capitanes-generales, name: Palace of the Captains General, osm: r161499, turn: 70, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, storey: 6, arcades: 6, roof: flat}, phases: [[1776, 1791, whole, {kind: outline, height: 6, wall: travertine, storey: 6, arcades: 5, roof: flat}], [1791, now, whole]], built: "1776 to 1791, by Antonio Fernández de Trebejos",
+   text: "The governors lived here, with a prison in the west wing until 1834. The Spanish flag came down here on 1 January 1899. The American governors and then the presidents of Cuba, until 1920, had it after them. It has been the City Museum since 1968.", wiki: Palacio de los Capitanes Generales}
+- {id: segundo-cabo, name: Palacio del Segundo Cabo, osm: w621767182, turn: 160, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, storey: 6, arcades: 5, roof: flat}, phases: [[1770, 1776, whole, {kind: outline, height: 6, wall: travertine, storey: 6, arcades: 5, roof: flat}], [1776, now, whole]], built: "from 1770, by Antonio Fernández de Trebejos",
+   text: "The royal post office, whose moderate baroque set the pattern for the palace beside it. The deputy governor had his offices here in the 19th century, and the Senate in the 20th.", wiki: "es:Palacio del Segundo Cabo"}
+- {id: templete, name: El Templete, osm: w31868962, turn: 246, rank: 2, evidence: standing,
+   shape: {kind: portico, width: 8, depth: 11, height: 8, columns: 4, porch: [8, 3], colour: ochre}, phases: [[1828, now, whole]], built: "1828",
+   text: "A small temple by a ceiba tree, where by tradition the first mass was said on 16 November 1519. People walk around the tree on that day each year.", wiki: El Templete}
+- {id: santa-isabel, name: Palace of the Counts of Santovenia, osm: r163364, turn: 241, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, storey: 5, arcades: 5, roof: flat}, phases: [[1790, now, whole]], built: "in the late 18th century",
+   text: "A palace on the east side of the square, a hotel from 1867 and again since 1997. The year it was built is an estimate.", wiki: "es:Hotel Santa Isabel"}
+
+# The cathedral and its square
+- {id: cathedral, name: Havana Cathedral, osm: w23870813, turn: 156, rank: 1, evidence: standing,
+   shape: {kind: baroque, width: 34, depth: 50, height: 17, towers: 32, tower: 8, dome: {diameter: 10, top: 28}, colour: andesite},
+   phases: [[1748, 1777, early], [1777, now, whole]], built: "1748 to 1777",
+   text: "The Jesuits began it as their church, where a marsh had been. They were driven out in 1767, and it became the cathedral. One of its towers is wider than the other. What were held to be the bones of Columbus lay here from 1796 to 1898.", wiki: Havana Cathedral}
+- {id: conde-lombillo, name: Casa de Lombillo, osm: r207761, turn: 256, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 11, wall: travertine, storey: 5, arcades: 4, roof: flat}, phases: [[1741, now, whole]], built: "about 1741",
+   text: "One of the great houses that went up around the square in the 18th century.", wiki: Plaza de la Catedral}
+- {id: marques-arcos, name: Palace of the Marqués de Arcos, osm: r207764, turn: 248, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 11, wall: travertine, storey: 5, arcades: 4, roof: flat}, phases: [[1741, now, whole]], built: "about 1741",
+   text: "A great house on the square, with a portico of columns.", wiki: Plaza de la Catedral}
+- {id: aguas-claras, name: Palace of the Marqués de Aguas Claras, osm: r207763, turn: 68, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 11, wall: travertine, storey: 5, arcades: 4, roof: flat}, phases: [[1760, now, whole]], built: "in the middle of the 18th century",
+   text: "A great house on the west side of the square, today a restaurant. The year is an estimate.", wiki: Plaza de la Catedral}
+- {id: casa-bayona, name: Casa del Conde de Bayona, osm: w39328021, turn: 336, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, storey: 5, roof: tiles}, phases: [[1720, now, whole]], built: "from 1720, by Governor Luis Chacón",
+   text: "The oldest house on the square, on its south side. It has been the Museum of Colonial Art since 1969.", wiki: "es:Museo de Arte Colonial de La Habana"}
+- {id: penalver, name: Palace of the Conde de Peñalver, osm: r5858906, turn: 154, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, storey: 5, roof: flat}, phases: [[1790, now, whole]], built: "in the 18th century",
+   text: "A house with a patio beside the cathedral. The year is an estimate.", wiki: Old Havana}
+- {id: san-carlos, name: Seminary of San Carlos, at: [23.14190, -82.35235], turn: 30, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 62, depth: 56, height: 12, courts: 1, wing: 10, colour: travertine, roof: flat}, phases: [[1774, now, whole]], built: "a seminary since 1774",
+   text: "The Jesuits' college behind the cathedral, a seminary after them. The priest Félix Varela taught here and was the first to teach his pupils to think of Cuba as a country of its own. Its size is a guess.", wiki: Havana Cathedral}
+
+# Plaza de San Francisco and the wharves
+- {id: san-francisco, name: San Francisco de Asís, osm: w38575195, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: baroque, width: 24, depth: 46, height: 18, towers: 42, single: true, tower: 9, colour: andesite},
+   phases: [[1575, 1591, early, {kind: baroque, width: 20, depth: 42, height: 13, colour: plaster}], [1591, 1719, whole, {kind: baroque, width: 20, depth: 42, height: 13, towers: 26, single: true, tower: 7, colour: plaster}], [1719, 1738, early], [1738, now, whole]], built: "1548 to 1591, rebuilt 1716 to 1738",
+   text: "The church of the Franciscans, with the tallest tower of the old town, 42 metres. The British used it in 1762, and Catholics did not go back to it. It has been a customs store and a post office, and is a concert hall today.", wiki: Basilica Menor de San Francisco de Asís}
+- {id: san-francisco-convent, name: Convent of San Francisco, at: [23.13672, -82.34853], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 46, depth: 60, height: 13, courts: 1, wing: 10, colour: travertine, roof: flat}, phases: [[1591, now, whole]], built: "1591, rebuilt by 1739",
+   text: "The cloisters of the friars, a museum of sacred art today. Their size is a guess.", wiki: Basilica Menor de San Francisco de Asís}
+- {id: lonja, name: Lonja del Comercio, osm: w31745082, turn: 206, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 28, wall: travertine, storey: 4.6, roof: flat, domes: [{at: [0, 0], diameter: 14, top: 42}]}, phases: [[1909, now, whole]], built: "1907 to 1909, by Tomás Mur",
+   text: "The exchange where the city traded in food, with a bronze Mercury on its dome. It was restored as offices from 1995.", wiki: "es:Lonja del Comercio de La Habana"}
+- {id: lions-fountain, name: Fountain of the Lions, osm: w513176337, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: monument, width: 5, depth: 5, height: 4}, phases: [[1836, now, whole]], built: "1836, by Giuseppe Gaggini",
+   text: "A fountain of marble with four lions, where ships and carts took water.", wiki: Basilica Menor de San Francisco de Asís}
+- {id: customs-house, name: Customs House, at: [23.13720, -82.34740], turn: 280, rank: 3, evidence: standing,
+   shape: {kind: facade, width: 190, depth: 24, height: 18, colour: yellow, storey: 6, roof: flat}, phases: [[1914, now, whole]], built: "about 1914",
+   text: "The long front of the piers of San Francisco, one of which takes the cruise ships. Its size and year are estimates.", wiki: Havana Harbor}
+- {id: pier-san-francisco, name: Pier of San Francisco, at: [23.13765, -82.34590], turn: 280, rank: 4, evidence: standing,
+   shape: {kind: shed, width: 32, depth: 170, height: 12, spans: 1, face: stone}, phases: [[1914, now, whole]], built: "about 1914",
+   text: "One of three covered piers into the bay. Size and year are estimates.", wiki: Havana Harbor}
+- {id: pier-machina, name: Pier of La Machina, at: [23.13660, -82.34570], turn: 280, rank: 4, evidence: standing,
+   shape: {kind: shed, width: 32, depth: 170, height: 12, spans: 1, face: stone}, phases: [[1914, now, whole]], built: "about 1914",
+   text: "Its name is that of the crane that set the masts of ships here before. Size and year are estimates.", wiki: Havana Harbor}
+- {id: pier-santa-clara, name: Pier of Santa Clara, at: [23.13560, -82.34555], turn: 280, rank: 4, evidence: standing,
+   shape: {kind: shed, width: 30, depth: 160, height: 11, spans: 1, face: stone}, phases: [[1914, 2012, whole]], built: "about 1914",
+   text: "The third of the covered piers. Size and years are estimates.", wiki: Havana Harbor}
+- {id: kazan, name: Our Lady of Kazan, osm: w574597439, turn: 264, rank: 3, evidence: standing,
+   shape: {kind: onion, width: 17, depth: 20, height: 13, top: 30, domes: 5, dome: 5, gilt: gold, wall: white}, phases: [[2008, now, whole]], built: "2008",
+   text: "The Russian Orthodox cathedral on the harbour, a sign of ties that came back after the Soviet years.", wiki: "Our Lady of Kazan Orthodox Cathedral"}
+- {id: san-jose, name: Warehouses of San José, osm: w230119250, turn: 129, rank: 3, evidence: standing,
+   shape: {kind: shed, width: 150, depth: 58, height: 12, spans: 3, face: brick}, phases: [[1887, now, whole]], built: "1849 to 1887",
+   text: "Warehouses founded in 1847 for sugar and other goods, a market for crafts since November 2009.", wiki: "es:Almacenes de San José"}
+- {id: coliseo, name: Coliseo Theatre, at: [23.13200, -82.34905], turn: 100, rank: 3, evidence: inferred,
+   shape: {kind: block, width: 30, depth: 46, height: 13, style: plaster, roof: hip}, phases: [[1775, 1846, whole]], built: "1775",
+   text: "Havana's first theatre, on the Alameda de Paula. The hurricane of 1846 ruined it. Its size is a guess.", wiki: Coliseo of Havana}
+- {id: paula, name: San Francisco de Paula, osm: w129477130, turn: 344, rank: 2, evidence: standing,
+   shape: {kind: domed, width: 18, depth: 27, height: 11, dome: {diameter: 10, top: 22, surface: lead}, colour: ochre},
+   phases: [[1668, 1730, whole, {kind: baroque, width: 14, depth: 26, height: 9, colour: plaster}], [1730, 1745, ruin, {kind: baroque, width: 14, depth: 26, height: 9, colour: plaster}], [1745, now, whole]], built: "1668, rebuilt 1745",
+   text: "The church of a hospital for women. A hurricane destroyed the first in 1730. The hospital has gone, and the church stands alone in the harbour road.", wiki: "es:Iglesia de San Francisco de Paula (La Habana)"}
+- {id: shipyard, name: Royal Shipyard, at: [23.12905, -82.35450], turn: 200, rank: 1, evidence: inferred,
+   shape: {kind: sheds, width: 96, depth: 62, height: 13, count: 4}, phases: [[1735, 1902, whole]], built: "here since the 1730s",
+   text: "The largest shipyard of the Spanish empire in the 18th century, which launched 74 warships of cedar and mahogany. Enslaved people and convicts worked beside the shipwrights. It closed in 1902, and the station took its land. Its sheds are drawn by guess.", wiki: Royal Shipyard of Havana}
+- {id: trinidad, name: Santísima Trinidad, at: [23.12690, -82.35235], turn: 150, rank: 2, evidence: inferred,
+   shape: {kind: ship, width: 16, depth: 61, height: 52, masts: 3}, phases: [[1769, 1770, whole]], built: "launched in 1769",
+   text: "The largest warship of its time, built in this yard. With 140 guns on four decks in the end, she was lost after Trafalgar in 1805.", wiki: "Spanish ship Nuestra Señora de la Santísima Trinidad"}
+
+# Plaza Vieja and the convents
+- {id: palacio-cueto, name: Palacio Cueto, osm: w314335700, turn: 249, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, storey: 4.4, roof: flat}, phases: [[1908, now, whole]], built: "about 1908",
+   text: "A house in the style of Gaudí's Barcelona on the corner of Plaza Vieja, once a hotel.", wiki: "es:Plaza Vieja (La Habana)"}
+- {id: plaza-vieja-market, name: Market of Queen Cristina, at: [23.13598, -82.35030], turn: 250, rank: 4, evidence: inferred,
+   shape: {kind: court, width: 40, depth: 48, height: 6, porch: 5}, phases: [[1836, 1908, whole]], built: "1836",
+   text: "A market of stone arcades that filled the middle of Plaza Vieja in the 19th century. Its size is a guess.", wiki: "es:Plaza Vieja (La Habana)"}
+- {id: plaza-vieja-fountain, name: Fountain of Plaza Vieja, at: [23.13598, -82.35030], turn: 250, rank: 4, evidence: standing,
+   shape: {kind: monument, width: 5, depth: 5, height: 5}, phases: [[1998, now, whole]], built: "in the 1990s",
+   text: "A copy of an older fountain, put up when the car park of the 1950s was taken out from under the square. The year is an estimate.", wiki: Plaza Vieja, Havana}
+- {id: santo-domingo, name: Convent of Santo Domingo, osm: r398242, turn: 253, rank: 2, evidence: excavated,
+   shape: {kind: outline, height: 20, wall: concrete, storey: 4, roof: flat, towers: [{at: [30, 22], side: 7, height: 31}]},
+   phases: [[1578, 1902, whole, {kind: palace, width: 80, depth: 60, height: 12, courts: 2, wing: 10, colour: plaster, roof: tiles}], [1902, 1957, whole, {kind: palace, width: 80, depth: 60, height: 12, courts: 2, wing: 10, colour: plaster, roof: tiles}], [1958, 2006, whole, {kind: outline, height: 16, wall: concrete, storey: 4, roof: flat}], [2006, now, whole]], built: "1578, today's building 2006",
+   text: "The friars' convent where the University of Havana opened on 5 January 1728. It was pulled down in 1957 for offices. The new house of 2006 has glass walls and a bell tower after the old one, and holds a college of the university.", wiki: "es:Colegio Universitario San Gerónimo de La Habana"}
+- {id: santa-clara, name: Convent of Santa Clara, osm: r3890054, turn: 254, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, storey: 5, roof: tiles}, phases: [[1643, now, whole]], built: "1638 to 1643",
+   text: "The first convent for women in the city, with three cloisters. The nuns left it for a new house in Lawton in 1921, and restorers work in it today.", wiki: Convento de Santa Clara de Asis}
+- {id: belen, name: Convent of Belén, osm: r3756642, turn: 350, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, storey: 6, roof: flat, towers: [{at: [44, 40], side: 7, height: 22}]}, phases: [[1720, now, whole]], built: "1712 to 1720",
+   text: "A hospital for the poor by the brothers of Bethlehem. The Jesuits had a school and an observatory here from 1854. The arch over Calle Acosta dates from 1772 to 1775.", wiki: "Arco de Belén, Havana"}
+- {id: merced, name: La Merced, osm: w220942840, turn: 253, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 34, depth: 58, height: 17, dome: {diameter: 12, top: 32}, colour: plaster},
+   phases: [[1755, 1865, whole, {kind: baroque, width: 30, depth: 52, height: 14, colour: plaster}], [1867, now, whole]], built: "from 1755, rebuilt 1865 to 1867",
+   text: "The church of the order that bought captives free, with a dome and walls painted by Cuban artists. In Santería its virgin is Obatalá.", wiki: "es:Iglesia Nuestra Señora de la Merced (La Habana)"}
+- {id: espiritu-santo, name: Espíritu Santo, osm: w23945193, turn: 262, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 26, depth: 52, height: 12, towers: 22, single: true, tower: 6, colour: plaster},
+   phases: [[1635, 1648, whole, {kind: baroque, width: 14, depth: 30, height: 8, colour: plaster}], [1648, now, whole]], built: "1635, larger from 1648",
+   text: "One of the oldest churches that stand in Havana. From 1773 it was the one church of the city where a hunted man had the right of asylum.", wiki: "Iglesia del Espíritu Santo, Havana"}
+- {id: santo-cristo, name: Santo Cristo del Buen Viaje, osm: w292762417, turn: 75, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 22, depth: 50, height: 13, towers: 25, tower: 6, colour: plaster},
+   phases: [[1604, 1693, whole, {kind: baroque, width: 10, depth: 20, height: 7, colour: plaster}], [1693, now, whole]], built: "a chapel of 1604, rebuilt 1693",
+   text: "The last station of the Way of the Cross that began at San Francisco. Sailors and travellers prayed here for a good voyage.", wiki: "es:Iglesia del Santo Cristo del Buen Viaje (La Habana)"}
+- {id: santo-angel, name: Santo Ángel Custodio, osm: w23945176, turn: 252, rank: 2, evidence: standing,
+   shape: {kind: cathedral, width: 22, depth: 42, height: 15, towers: [0, 0], spire: 36},
+   phases: [[1695, 1846, whole, {kind: baroque, width: 20, depth: 40, height: 12, towers: 22, single: true, tower: 6, colour: plaster}], [1846, 1866, early, {kind: baroque, width: 20, depth: 40, height: 12, colour: plaster}], [1871, now, whole]], built: "1695, in Gothic forms from 1866 to 1871",
+   text: "The church on the hill of Peña Pobre. The hurricane of 1846 took its tower, and it was given pinnacles when it was rebuilt. Félix Varela and José Martí were baptised here.", wiki: "es:Iglesia del Santo Ángel Custodio"}
+- {id: san-agustin, name: San Francisco el Nuevo, osm: w567603136, turn: 256, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 24, depth: 56, height: 14, dome: {diameter: 9, top: 24}, colour: plaster}, phases: [[1633, now, whole]], built: "from 1633",
+   text: "The church of the Augustinians, which the Franciscans took over in 1842.", wiki: "es:Iglesia de San Francisco el Nuevo"}
+- {id: san-felipe, name: San Felipe Neri, at: [23.13865, -82.35245], turn: 70, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 18, depth: 40, height: 13, dome: {diameter: 8, top: 22}, colour: plaster}, phases: [[1693, 1926, whole, {kind: baroque, width: 18, depth: 40, height: 13, towers: 23, single: true, tower: 6, dome: {diameter: 8, top: 22}, colour: plaster}], [1928, now, whole]], built: "1693",
+   text: "An oratory that was sold to a bank in 1924, lost its bell tower, and has been a concert hall since 2004. Its size is a guess.", wiki: "es:Oratorio de San Felipe Neri (La Habana)"}
+- {id: casa-marti, name: Birthplace of José Martí, osm: w23872475, turn: 340, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 7, wall: plaster, storey: 3.5, roof: tiles}, phases: [[1810, now, whole]], built: "about 1810",
+   text: "José Martí, the poet who became the voice of Cuba's independence, was born in this small house by the city wall on 28 January 1853.", wiki: José Martí}
+- {id: archive, name: National Archive, osm: w23872271, turn: 257, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, storey: 5, roof: flat}, phases: [[1944, now, whole]], built: "1944",
+   text: "The papers of the colony and the republic.", wiki: "es:La Habana Vieja"}
+
+# Las Murallas and the Prado
+- {id: tacon-prison, name: Tacón's prison, at: [23.14487, -82.35735], turn: 280, rank: 3, evidence: inferred,
+   shape: {kind: palace, width: 110, depth: 76, height: 11, courts: 2, wing: 12, colour: plaster, roof: flat}, phases: [[1836, 1939, whole]], built: "1834 to 1836, by Governor Tacón",
+   text: "The prison outside the walls. José Martí was held here at 16 before he was sent to break stones. A few cells are left in the park. Its size and years are estimates.", wiki: José Martí}
+- {id: tacon-theatre, name: Teatro Tacón, at: [23.13692, -82.35925], turn: 80, rank: 1, evidence: excavated,
+   shape: {kind: block, width: 46, depth: 62, height: 18, style: plaster, roof: hip}, phases: [[1838, 1908, whole]], built: "1838",
+   text: "One of the great theatres of its time, built by the Catalan merchant Francisco Marty, with room for well over 2,000 people. The Galician Centre was built around its stage. Its size is a guess.", wiki: Tacón Theatre}
+- {id: gran-teatro, name: Gran Teatro de La Habana, osm: r19355360, turn: 80, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 24, wall: travertine, storey: 6, arcades: 6, roof: flat, towers: [{at: [27, 26], side: 8, height: 40}, {at: [33, -26], side: 8, height: 40}, {at: [-27, 26], side: 7, height: 36}]},
+   phases: [[1908, 1914, whole, {kind: outline, height: 12, wall: travertine, storey: 6, arcades: 6, roof: flat}], [1914, now, whole]], built: "1906 to 1914, as the Galician Centre, by Paul Belau",
+   text: "The people from Galicia built this palace for their club around the old theatre. The National Ballet dances here. It opened again on 1 January 2016.", wiki: Great Theatre of Havana}
+- {id: inglaterra, name: Hotel Inglaterra, osm: w30852456, turn: 79, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 19, wall: plaster, storey: 5, arcades: 5, roof: flat}, phases: [[1875, 1915, whole, {kind: outline, height: 13, wall: plaster, storey: 5, arcades: 5, roof: flat}], [1915, now, whole]], built: "1875",
+   text: "The oldest hotel of the city that is still open. The pavement in front was called the Acera del Louvre, and young people met on it.", wiki: Hotel Inglaterra}
+- {id: telegrafo, name: Hotel Telégrafo, osm: w23906192, turn: 81, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, storey: 5, arcades: 5, roof: flat}, phases: [[1888, 1964, whole], [1964, 2000, ruin], [2001, now, whole]], built: "here since 1888, reopened 2001",
+   text: "A hotel on Parque Central, rebuilt in 1911. Part of it fell down in 1964, and it opened again in 2001.", wiki: "es:Hotel Telégrafo"}
+- {id: payret, name: Teatro Payret, osm: w23906160, turn: 260, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, storey: 6, roof: flat}, phases: [[1877, now, whole]], built: "1877, rebuilt 1951",
+   text: "A theatre across from the Capitolio, later a cinema.", wiki: Hotel Inglaterra}
+- {id: asturiano, name: Centro Asturiano, osm: w23872621, turn: 351, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 28, wall: travertine, storey: 7, roof: flat, towers: [{at: [-24, 24], side: 7, height: 38}, {at: [26, 20], side: 7, height: 38}, {at: [-22, -26], side: 7, height: 38}, {at: [26, -24], side: 7, height: 38}]},
+   phases: [[1885, 1918, whole, {kind: outline, height: 13, wall: plaster, storey: 6, roof: flat}], [1927, now, whole]], built: "1924 to 1927, by Manuel del Busto, after a fire in 1918",
+   text: "The club of the people from Asturias, answering the Galicians across the park. It has shown the National Museum's art of the world since 2001.", wiki: "es:Palacio del Centro Asturiano"}
+- {id: manzana, name: Manzana de Gómez, osm: r161455, turn: 263, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 25, wall: plaster, storey: 5, arcades: 6, roof: flat}, phases: [[1894, 1917, whole, {kind: outline, height: 7, wall: plaster, storey: 7, arcades: 6, roof: flat}], [1917, now, whole]], built: "from 1890, four floors more 1916 to 1918",
+   text: "A whole block with an arcade in the shape of an X, the first of its kind in Cuba. It has been a luxury hotel since 2017.", wiki: Manzana de Gómez}
+- {id: plaza-hotel, name: Hotel Plaza, osm: r5882912, turn: 199, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 21, wall: plaster, storey: 5, arcades: 5, roof: flat}, phases: [[1909, now, whole]], built: "the late 19th century, a hotel about 1909",
+   text: "A family palace on the ground of the old wall, enlarged into a hotel in the early 20th century.", wiki: "es:Hotel Plaza (La Habana)"}
+- {id: marti-statue, name: Statue of José Martí, osm: w1203771554, turn: 79, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 10}, phases: [[1905, now, whole]], built: "1905",
+   text: "The first statue of Martí in Cuba, in the middle of Parque Central, with 28 royal palms for the day of his birth.", wiki: Parque Central, Havana}
+- {id: bacardi, name: Bacardí Building, osm: w40705994, turn: 252, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 31, wall: brick, storey: 4, roof: flat, towers: [{at: [0, 0], side: 13, height: 47}]}, phases: [[1930, now, whole]], built: "1930",
+   text: "The offices of the rum makers, in Art Deco with granite from Bavaria and coloured tiles, with the bronze bat of the house on top, 47 metres high.", wiki: "Bacardi Building (Havana)"}
+- {id: sevilla, name: Hotel Sevilla, osm: w350690288, turn: 188, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, storey: 4, roof: flat}, phases: [[1908, now, whole]], built: "1908",
+   text: "A hotel in Moorish forms after the patio of the Alhambra.", wiki: Hotel Sevilla}
+- {id: sevilla-tower, name: Tower of the Hotel Sevilla, osm: w350690284, turn: 278, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 42, wall: plaster, storey: 3.8, roof: flat}, phases: [[1924, now, whole]], built: "1924",
+   text: "Ten floors on the Prado, with a ballroom on the roof.", wiki: Hotel Sevilla}
+- {id: casino-espanol, name: Casino Español, osm: w352413787, turn: 97, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: travertine, storey: 6, roof: flat}, phases: [[1914, now, whole]], built: "1914",
+   text: "The club of the Spanish, today a palace for weddings.", wiki: "es:Casino Español de La Habana"}
+- {id: velasco, name: Palacio Velasco-Sarrá, osm: w23906143, turn: 8, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 20, wall: travertine, storey: 5, roof: flat, domes: [{at: [-6, 14], diameter: 6, top: 29}]}, phases: [[1912, now, whole]], built: "1912",
+   text: "A house in Art Nouveau at the end of the Prado, the embassy of Spain today.", wiki: "es:Palacio Velasco-Sarrá"}
+- {id: presidential-palace, name: Presidential Palace, osm: w23872614, turn: 8, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 23, wall: travertine, storey: 6, roof: flat, domes: [{at: [0, 6], diameter: 14, top: 45}]}, phases: [[1920, now, whole]], built: "opened in 1920, by Carlos Maruri and Paul Belau",
+   text: "The seat of the presidents from Menocal to Batista. On 13 March 1957 students stormed it to kill Batista and failed. It has been the Museum of the Revolution since 1974.", wiki: "Museum of the Revolution (Cuba)"}
+- {id: granma, name: Granma Memorial, osm: w352413927, turn: 197, rank: 3, evidence: standing,
+   shape: {kind: block, width: 14, depth: 30, height: 9, style: glass}, phases: [[1976, now, whole]], built: "1976",
+   text: "The yacht on which Fidel Castro and 81 others came from Mexico in 1956, in a house of glass.", wiki: "Museum of the Revolution (Cuba)"}
+- {id: bellas-artes, name: Museum of Fine Arts, osm: r5305176, turn: 109, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 16, wall: concrete, storey: 5, roof: flat},
+   phases: [[1884, 1950, whole, {kind: outline, height: 10, wall: brick, storey: 10, arcades: 6, roof: tiles}], [1954, now, whole]], built: "1954, by Alfonso Rodríguez Pichardo",
+   text: "Cuba's art, around a court of ramps. The market of Colón stood on this block before; its look is a guess.", wiki: National Museum of Fine Arts of Havana}
+- {id: gomez-monument, name: Monument to Máximo Gómez, osm: w1204505102, turn: 12, rank: 2, evidence: standing,
+   shape: {kind: monument, width: 20, depth: 20, height: 22}, phases: [[1935, now, whole]], built: "1935, by Aldo Gamba",
+   text: "The general who led the army of independence, on his horse at the harbour's mouth.", wiki: "es:Monumento al General Máximo Gómez (La Habana)"}
+- {id: india, name: Fountain of the India, osm: w231875833, turn: 200, rank: 3, evidence: standing,
+   shape: {kind: monument, width: 7, depth: 7, height: 6}, phases: [[1837, now, whole]], built: "1837, by Giuseppe Gaggini",
+   text: "The city as a young woman of the land, with a crown of feathers and a horn of fruit, in Italian marble.", wiki: Fuente de la India}
+- {id: packard, name: Hotel Packard, osm: r8632325, turn: 99, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 36, wall: glass, storey: 3.6, roof: flat}, phases: [[1931, 1990, whole, {kind: outline, height: 24, wall: plaster, storey: 4, roof: flat}], [1990, 2014, ruin, {kind: outline, height: 24, wall: plaster, storey: 4, roof: flat}], [2018, now, whole]], built: "2018, behind the front of an older hotel",
+   text: "A new hotel of 10 floors that kept the ruined front of the old Packard. The years before 2018 are estimates.", wiki: Paseo del Prado, Havana}
+- {id: prado-malecon, name: Royalton Paseo del Prado, osm: w23906180, turn: 47, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 32, wall: glass, storey: 3.6, roof: flat}, phases: [[2019, now, whole]], built: "2019",
+   text: "A hotel of glass where the Prado meets the Malecón. The year is an estimate.", wiki: Paseo del Prado, Havana}
+
+# The Capitolio and around
+- {id: villanueva, name: Villanueva Station, at: [23.13505, -82.35965], turn: 80, rank: 1, evidence: inferred,
+   shape: {kind: facade, width: 110, depth: 34, height: 11, colour: ochre, storey: 5, roof: flat}, phases: [[1839, 1912, whole]], built: "1839",
+   text: "Havana's first station, for the railway that had opened to Bejucal on 19 November 1837, the first in Latin America. The Capitolio stands on its ground. Its size and look are guesses.", wiki: Havana Central railway station}
+- {id: capitolio, name: El Capitolio, osm: r12639209, turn: 79, rank: 1, evidence: standing,
+   shape: {kind: domed, width: 207, depth: 78, height: 22, porticos: 1, dome: {diameter: 32, top: 92, surface: gold, columns: true}, colour: white},
+   phases: [[1917, 1926, whole, {kind: facade, width: 120, depth: 60, height: 12, colour: grey, roof: flat}], [1926, 1929, whole, {kind: facade, width: 207, depth: 70, height: 16, colour: white, storey: 5, roof: flat}], [1929, now, whole]], built: "1926 to 1929, by Raúl Otero, Govantes and Cabarrocas",
+   text: "The seat of the congress of the republic, under a dome of almost 92 metres, then among the highest in the world. President Machado had it built in three years with thousands of workers. The Academy of Sciences had it after 1959. It has been restored since 2010, its dome gilded, and the National Assembly meets here.", wiki: El Capitolio}
+- {id: partagas, name: Partagás Factory, osm: w30852464, turn: 81, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, storey: 5, roof: flat}, phases: [[1845, now, whole]], built: "1845",
+   text: "The cigar factory of Jaime Partagás behind the Capitolio. A reader read to the workers as they rolled.", wiki: Real Fabrica de Tabacos Partagás}
+- {id: upmann, name: H. Upmann Factory, osm: w414307709, turn: 81, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, storey: 4.5, roof: flat}, phases: [[1890, now, whole]], built: "in the late 19th century",
+   text: "A cigar factory. The year is an estimate.", wiki: Real Fabrica de Tabacos Partagás}
+- {id: aldama, name: Palacio de Aldama, osm: w23918095, turn: 83, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, storey: 6, arcades: 6, roof: flat}, phases: [[1844, now, whole]], built: "from 1840, by Manuel José Carrerá",
+   text: "The palace of a sugar family that wished Cuba free of Spain. Spanish volunteers stormed and looted it on 24 January 1869.", wiki: Palacio de Aldama}
+- {id: teatro-marti, name: Teatro Martí, osm: w349654571, turn: 352, rank: 3, evidence: standing, earlier: [Teatro Irijoa, 1900],
+   shape: {kind: outline, height: 13, wall: plaster, storey: 6, roof: tiles}, phases: [[1884, now, whole]], built: "1884",
+   text: "The theatre of Cuban comedy, open on all sides to the breeze. The assembly that wrote the constitution of 1901 met in it. It stood closed for decades and opened again on 24 February 2014.", wiki: Teatro Martí}
+- {id: saratoga, name: Hotel Saratoga, osm: w1058609103, turn: 246, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, storey: 4.2, arcades: 5, roof: flat}, phases: [[1880, 1933, whole, {kind: outline, height: 12, wall: plaster, storey: 5, arcades: 5, roof: flat}], [1933, 2022, whole], [2022, 2024, ruin]], built: "1880, a hotel since 1933",
+   text: "On 6 May 2022 gas exploded while the hotel stood empty for repairs. Forty-seven people died, in the building and on the street.", wiki: Hotel Saratoga}
+- {id: baptist, name: Baptist Church, osm: w23906169, turn: 151, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, storey: 5, roof: flat}, phases: [[1889, now, whole]], built: "the end of the 19th century",
+   text: "Its dome fell in when the hotel next door exploded in 2022. The year of the building is an estimate.", wiki: Hotel Saratoga}
+- {id: central-station, name: Central Station, osm: w23872644, turn: 333, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 22, wall: plaster, storey: 5, roof: flat, towers: [{at: [-20, 12], side: 9, height: 38}, {at: [8, 24], side: 9, height: 38}]}, phases: [[1912, now, whole]], built: "1912, by Kenneth Murchison",
+   text: "The station on the land of the old shipyard, with two towers. It closed in 2015 for repairs that have taken far longer than the three years planned.", wiki: Havana Central railway station}
+- {id: station-platforms, name: Platforms of the Central Station, osm: w23872643, turn: 243, rank: 4, evidence: standing,
+   shape: {kind: shed, width: 43, depth: 150, height: 8, spans: 3, face: brick}, phases: [[1912, now, whole]], built: "1912",
+   text: "The roofs over the tracks.", wiki: Havana Central railway station}
+
+# Centro Habana
+- {id: plaza-vapor, name: Plaza del Vapor, osm: w1173554360, turn: 83, rank: 2, evidence: excavated,
+   shape: {kind: court, width: 84, depth: 123, height: 13, porch: 10, open: true}, phases: [[1836, 1872, whole], [1876, 1959, whole]], built: "1835, rebuilt after a fire in 1872",
+   text: "The largest market of the city, a whole block of three floors named after a painting of the first steamship. People came here to buy lottery tickets. It was pulled down in 1959, and a park took its place.", wiki: "Plaza del Vapor, Havana"}
+- {id: caridad, name: La Caridad del Cobre, osm: r9365418, turn: 273, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 22, depth: 48, height: 14, towers: 27, single: true, tower: 7, colour: plaster}, phases: [[1739, 1814, whole, {kind: baroque, width: 12, depth: 28, height: 8, colour: plaster}], [1814, now, whole]], built: "early 19th century",
+   text: "The parish of Guadalupe, now of the patron saint of Cuba, whom many also honour as Ochún. The years are estimates.", wiki: Centro Habana}
+- {id: monserrate, name: Church of Monserrate, osm: w317201604, turn: 265, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 17, depth: 50, height: 13, towers: 27, tower: 5, colour: plaster}, phases: [[1844, now, whole]], built: "1844",
+   text: "A parish church on Calle Galiano with two towers.", wiki: Centro Habana}
+- {id: beneficencia, name: Casa de Beneficencia, at: [23.13965, -82.37100], turn: 80, rank: 2, evidence: excavated,
+   shape: {kind: palace, width: 170, depth: 130, height: 11, courts: 4, wing: 12, colour: plaster, roof: flat}, phases: [[1794, 1958, whole]], built: "1794",
+   text: "A home for orphans and foundlings, who all were given the surname Valdés. It was pulled down at the end of the 1950s for a bank tower that became the hospital.", wiki: La Casa de Beneficencia y Maternidad de La Habana}
+- {id: san-lazaro-hospital, name: Hospital of San Lázaro, at: [23.14090, -82.37560], turn: 340, rank: 3, evidence: excavated,
+   shape: {kind: palace, width: 100, depth: 80, height: 8, courts: 2, wing: 10, colour: plaster, roof: tiles}, phases: [[1781, 1916, whole]], built: "1781",
+   text: "A hospital for people with leprosy by the sea, outside the town. Its size is a guess.", wiki: "Hospital de San Lázaro, Havana"}
+- {id: espada-cemetery, name: Espada Cemetery, at: [23.13960, -82.37640], turn: 165, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 120, depth: 150, height: 4, porch: 3, ground: grass}, phases: [[1806, 1908, whole]], built: "1806",
+   text: "Havana's first cemetery, founded by Bishop Espada when burials in the churches were stopped. It closed in 1878 and was cleared in 1908.", wiki: Espada Cemetery}
+- {id: sagrado-corazon, name: Sagrado Corazón de Jesús, osm: w23920006, turn: 169, rank: 1, evidence: standing, earlier: ["the church on Calle Reina", 1923],
+   shape: {kind: steeple, width: 30, depth: 56, height: 22, side: 9, top: 50, tip: spire},
+   phases: [[1914, 1923, whole, {kind: facade, width: 30, depth: 56, height: 10, colour: sand, roof: flat}], [1923, now, whole]], built: "1914 to 1923, by Eugenio Dediot",
+   text: "The Gothic church of the Jesuits on Calle Reina. Its tower, 50 metres high, is seen from many parts of the city.", wiki: "es:Iglesia del Sagrado Corazón de Jesús y San Ignacio de Loyola"}
+- {id: masonic, name: National Masonic Temple, osm: w23920003, turn: 173, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 46, wall: concrete, storey: 4, roof: flat}, phases: [[1955, now, whole]], built: "1955",
+   text: "Eleven floors for the lodges of Cuba, with a globe on top. The Masons still have part of it.", wiki: National Masonic Temple of Cuba}
+- {id: telephone, name: Telephone Company, osm: w39227288, turn: 83, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 28, wall: travertine, storey: 5, roof: flat, towers: [{at: [0, 0], side: 14, height: 62}]}, phases: [[1927, now, whole]], built: "1927, by Leonardo Morales",
+   text: "The exchange of the Cuban Telephone Company, 62 metres high, then the tallest building of the city.", wiki: Centro Habana}
+- {id: encanto, name: El Encanto, osm: w23905468, turn: 83, rank: 3, evidence: excavated,
+   shape: {kind: facade, width: 60, depth: 45, height: 26, colour: white, storey: 4.5, roof: flat}, phases: [[1920, 1961, whole]], built: "a store since 1888, here larger from about 1920",
+   text: "The best-known department store of the city, taken over by the state in 1960. Agents of the CIA burnt it down on 13 April 1961, days before the landing at the Bay of Pigs, and Fe del Valle died in it. A park bears her name. Its size and first year are estimates.", wiki: Centro Habana}
+- {id: epoca, name: La Época, osm: w346392734, turn: 264, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 22, wall: concrete, storey: 4.5, roof: flat}, phases: [[1954, now, whole]], built: "about 1954",
+   text: "A department store on Galiano. The year is an estimate.", wiki: Centro Habana}
+- {id: fin-siglo, name: Fin de Siglo, osm: w414044833, turn: 81, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, storey: 4.5, arcades: 5, roof: flat}, phases: [[1910, now, whole]], built: "the early 20th century",
+   text: "A store that opened at the end of the 19th century. The year of the building is an estimate.", wiki: Centro Habana}
+- {id: deauville, name: Hotel Deauville, osm: w276956026, turn: 337, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 46, wall: concrete, storey: 3.2, roof: flat}, phases: [[1957, now, whole]], built: "1957",
+   text: "A hotel of 14 floors on the Malecón. Crowds looted its casino in the first days of January 1959.", wiki: "es:Hotel Deauville (La Habana)"}
+- {id: chinatown-gate, name: Gate of Chinatown, osm: w352408643, turn: 95, rank: 3, evidence: standing,
+   shape: {kind: gate, width: 16, depth: 5, height: 12, tower: 3}, phases: [[1999, now, whole]], built: "1999",
+   text: "A gift of the Chinese government. Workers came from China from 1847 on contracts that left many no better off than slaves, and their children made this quarter.", wiki: "es:Barrio chino de La Habana"}
+- {id: jai-alai, name: Frontón Jai Alai, at: [23.13833, -82.37139], turn: 175, rank: 3, evidence: standing,
+   shape: {kind: shed, width: 40, depth: 78, height: 15, spans: 1, face: brick}, phases: [[1901, 2010, whole], [2010, now, ruin]], built: "1901",
+   text: "A hall for Basque pelota, with bets, that held about 800. It is in ruins. Its size and the year of its decay are estimates.", wiki: "es:Frontón Jai Alai de La Habana"}
+- {id: ameijeiras, name: Hermanos Ameijeiras Hospital, osm: w252175538, turn: 356, rank: 1, evidence: standing,
+   shape: {kind: skyscraper, width: 53, depth: 34, height: 112, form: blade}, phases: [[1960, 1982, whole, {kind: block, width: 53, depth: 34, height: 84, style: concrete}], [1982, now, whole]], built: "opened in 1982, begun as a bank before 1959",
+   text: "The tower of Batista's national bank, of which only the frame stood in 1959. Finished as a hospital of 24 floors, it became a sign of what the revolution spends on care.", wiki: Hermanos Ameijeiras Hospital}
+- {id: maceo, name: Monument to Antonio Maceo, osm: w231859636, turn: 160, rank: 2, evidence: standing,
+   shape: {kind: monument, width: 14, depth: 14, height: 22}, phases: [[1916, now, whole]], built: "1916, by Domenico Boni",
+   text: "The Bronze Titan, the Black general of the wars of independence, who fell in 1896. He rides with his back to the sea.", wiki: "Antonio Maceo monument, Havana"}
+- {id: cuatro-caminos, name: Market of Cuatro Caminos, osm: r4223989, turn: 188, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, storey: 6, arcades: 5, roof: flat}, phases: [[1920, now, whole]], built: "1920",
+   text: "The great market hall where the old roads met. It was rebuilt as a shopping centre in 2019.", wiki: Centro Habana}
+- {id: tallapiedra, name: Tallapiedra Power Station, at: [23.12520, -82.35850], turn: 62, rank: 3, evidence: standing,
+   shape: {kind: power, width: 110, depth: 60, height: 26, top: 62, chimneys: [[-30, 0], [0, 0], [30, 0]]}, phases: [[1915, now, whole]], built: "about 1915",
+   text: "It lit the city through much of the 20th century. Its size and year are estimates.", wiki: Havana Harbor}
+- {id: cristina, name: Cristina Station, osm: w194910494, turn: 178, rank: 3, evidence: standing,
+   shape: {kind: shed, width: 24, depth: 92, height: 9, spans: 1, face: brick}, phases: [[1859, now, whole]], built: "1859",
+   text: "The end of the western railway, a museum of trains today.", wiki: Rail transport in Cuba}
+- {id: pilar, name: Church of El Pilar, osm: w437450994, turn: 330, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 26, depth: 42, height: 13, towers: 26, single: true, tower: 7, colour: plaster}, phases: [[1814, now, whole]], built: "early 19th century",
+   text: "The parish church of the quarter between the old town and El Cerro. The year is an estimate.", wiki: "Cerro, Havana"}
+
+# El Cerro, Jesús del Monte and the south
+- {id: santovenia, name: Quinta de Santovenia, osm: w418393414, turn: 347, rank: 3, evidence: standing,
+   shape: {kind: portico, width: 58, depth: 42, height: 9, columns: 10, porch: [40, 5], colour: white}, phases: [[1841, now, whole]], built: "about 1841",
+   text: "The summer house of a count in El Cerro, where the rich moved for cooler air before Vedado was built. Nuns have cared for old people here since 1886.", wiki: "Cerro, Havana"}
+- {id: salvador-cerro, name: El Salvador del Mundo, osm: w462958230, turn: 118, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 12, depth: 28, height: 11, towers: 22, single: true, tower: 6, colour: plaster}, phases: [[1843, now, whole]], built: "1843",
+   text: "The parish church of El Cerro.", wiki: "Cerro, Havana"}
+- {id: jesus-del-monte, name: Church of Jesús del Monte, osm: w373552234, turn: 291, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 18, depth: 40, height: 12, towers: 24, single: true, tower: 7, colour: plaster}, phases: [[1695, now, whole]], built: "1695",
+   text: "A hill church on the road to the south. Tobacco farmers rose against the crown's monopoly here, and eleven of them were hanged in 1723.", wiki: Diez de Octubre}
+- {id: latinoamericano, name: Estadio Latinoamericano, osm: w665673095, turn: 63, rank: 2, evidence: standing, earlier: [Gran Stadium, 1961],
+   shape: {kind: stadium, length: 196, width: 190, height: 24, field: [120, 110]}, phases: [[1946, 1971, whole, {kind: stadium, length: 180, width: 176, height: 18, field: [120, 110]}], [1971, now, whole]], built: "1946, larger in 1971",
+   text: "The home of Cuban baseball, for 55,000. The Industriales play here.", wiki: Estadio Latinoamericano}
+- {id: deportiva, name: Coliseo de la Ciudad Deportiva, osm: w38780946, turn: 29, rank: 2, evidence: standing,
+   shape: {kind: rotunda, diameter: 88, height: 14, dome: 29, surface: concrete}, phases: [[1958, now, whole]], built: "1958",
+   text: "A hall for sports under a wide dome of concrete.", wiki: "Cerro, Havana"}
+- {id: averhoff, name: Averhoff's Castle, osm: w228598878, turn: 286, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 12, wall: travertine, storey: 5, roof: flat, towers: [{at: [12, 0], side: 7, height: 20}]}, phases: [[1917, now, whole]], built: "1912 to 1917",
+   text: "The country house of Octavio Averhoff, a minister of Machado, like a castle on its hill. It is a school today.", wiki: "es:Castillo de Averhoff"}
+- {id: finca-vigia, name: Finca Vigía, at: [23.06775, -82.29615], turn: 60, rank: 1, evidence: standing,
+   shape: {kind: facade, width: 30, depth: 16, height: 6, colour: white, storey: 5, roof: flat}, phases: [[1886, now, whole]], built: "1886, by Miguel Pascual y Baguer",
+   text: "Ernest Hemingway lived here from 1939 to 1960 and wrote The Old Man and the Sea. His books and his boat are where he left them.", wiki: Finca Vigía}
+- {id: finca-tower, name: Tower of Finca Vigía, at: [23.06790, -82.29590], turn: 60, rank: 4, evidence: standing,
+   shape: {kind: block, width: 6, depth: 6, height: 12, style: plaster}, phases: [[1947, now, whole]], built: "1947",
+   text: "A tower with a room for writing and rooms for his cats.", wiki: Finca Vigía}
+- {id: rosario, name: Santa María del Rosario, osm: w320574236, turn: 287, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 22, depth: 50, height: 14, towers: 24, single: true, tower: 6, colour: plaster}, phases: [[1766, now, whole]], built: "1760 to 1766",
+   text: "The church of the small town of the Counts of Casa Bayona, with gilded altars. In its paintings by Nicolás de la Escalera appear the first Black people of Cuban art.", wiki: Iglesia de Santa María del Rosario}
+
+# Vedado
+- {id: colon-cemetery, name: Colón Cemetery, osm: w223386544, turn: 1, rank: 1, evidence: standing,
+   shape: {kind: rotunda, diameter: 22, height: 13, dome: 24, surface: concrete}, phases: [[1886, now, whole]], built: "the cemetery from 1871, its chapel 1886",
+   text: "One of the great cemeteries of the world, 57 hectares laid out like a city, with streets, squares and marble houses for the dead. The round chapel stands where the main ways cross.", wiki: "Colon Cemetery, Havana"}
+- {id: cemetery-gate, name: Gate of Colón Cemetery, at: [23.12635, -82.39885], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 34, depth: 7, height: 21, openings: 3}, phases: [[1877, now, whole]], built: "in the 1870s, by Calixto de Loira",
+   text: "The main gate, with figures of faith, hope and charity. Its architect was among the first to be buried here.", wiki: "Colon Cemetery, Havana"}
+- {id: molinos, name: Quinta de los Molinos, at: [23.13215, -82.38000], turn: 150, rank: 3, evidence: standing,
+   shape: {kind: portico, width: 34, depth: 26, height: 10, columns: 8, porch: [30, 4], colour: ochre}, phases: [[1837, now, whole]], built: "in the 1830s",
+   text: "The summer house of the captains general, among gardens where snuff mills had turned on the Zanja Real. General Máximo Gómez stayed here in 1899.", wiki: "es:Quinta de los Molinos"}
+- {id: university-aula, name: University of Havana, at: [23.13645, -82.38205], turn: 45, rank: 1, evidence: standing, earlier: [Pirotecnia Militar, 1902],
+   shape: {kind: portico, width: 58, depth: 30, height: 17, columns: 10, porch: [34, 7], colour: marble}, phases: [[1850, 1902, whole, {kind: facade, width: 60, depth: 40, height: 6, colour: ochre, roof: flat}], [1927, now, whole]], built: "here since 1902, the main buildings to 1940",
+   text: "The university moved to this hill from the old town in 1902, into barracks of the Spanish army. Students led protests from here against Machado and Batista. The building at the head of the steps is drawn.", wiki: University of Havana}
+- {id: university-steps, name: Steps of the University, osm: w420149990, turn: 45, rank: 3, evidence: standing,
+   shape: {kind: steps, width: 46, depth: 60, height: 9}, phases: [[1927, now, whole]], built: "1927",
+   text: "The 88 steps, with the bronze Alma Mater of 1919 at their head.", wiki: University of Havana}
+- {id: aula-magna, name: Aula Magna, at: [23.13600, -82.38270], turn: 45, rank: 4, evidence: standing,
+   shape: {kind: portico, width: 24, depth: 44, height: 14, columns: 6, porch: [20, 5], colour: marble}, phases: [[1911, now, whole]], built: "1911",
+   text: "The great hall, where the ashes of Félix Varela lie. Its place on the hill is approximate.", wiki: University of Havana}
+- {id: napoleon, name: Napoleonic Museum, osm: w23905399, turn: 45, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: travertine, storey: 5, roof: tiles}, phases: [[1929, now, whole]], built: "1929",
+   text: "The Florentine house of the politician Orestes Ferrara, with a collection on Napoleon since 1961.", wiki: Napoleon Museum (Havana)}
+- {id: jm-gomez, name: Monument to José Miguel Gómez, osm: w414877445, turn: 323, rank: 3, evidence: standing,
+   shape: {kind: monument, width: 26, depth: 16, height: 20}, phases: [[1936, now, whole]], built: "1936",
+   text: "The second president, in a curve of columns at the head of the Avenida de los Presidentes.", wiki: "es:Monumento a José Miguel Gómez (La Habana)"}
+- {id: hotel-nacional, name: Hotel Nacional, osm: w23866797, turn: 140, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 30, wall: plaster, storey: 3.8, roof: tiles, towers: [{at: [12, -14], side: 11, height: 47}, {at: [-12, 14], side: 11, height: 47}]}, phases: [[1930, now, whole]], built: "1930, by McKim, Mead and White",
+   text: "The grand hotel on the rock over the Malecón. In October 1933 soldiers besieged army officers in it. In December 1946 the heads of the American mafia met here.", wiki: Hotel Nacional de Cuba}
+- {id: maine-monument, name: Monument to the Maine, osm: w220957302, turn: 6, rank: 1, evidence: standing,
+   shape: {kind: monument, width: 14, depth: 9, height: 13}, phases: [[1925, now, whole]], built: "1925",
+   text: "Two columns and guns of the ship, for the sailors who died. A crowd pulled down its bronze eagle in 1961.", wiki: "Monument to the Victims of the USS Maine (Havana)"}
+- {id: us-embassy, name: United States Embassy, osm: w23887651, turn: 9, rank: 1, evidence: standing,
+   shape: {kind: block, width: 66, depth: 16, height: 27, style: glass}, phases: [[1953, now, whole]], built: "1953, by Harrison and Abramovitz",
+   text: "Seven floors of glass and stone on the Malecón. The two countries broke off relations in January 1961. An American office opened in it in 1977, and it became an embassy again in 2015.", wiki: "Embassy of the United States, Havana"}
+- {id: focsa, name: FOCSA, osm: w23866811, turn: 142, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 121, wall: concrete, storey: 3.2, roof: flat}, phases: [[1955, 1956, whole, {kind: outline, height: 50, wall: concrete, storey: 3.2, roof: flat}], [1956, now, whole]], built: "1954 to 1956, by Ernesto Gómez Sampera",
+   text: "A town in one house: 39 floors and 121 metres of concrete without a steel frame, with flats, shops and a school. It was the tallest building of Cuba until 2025.", wiki: FOCSA Building}
+- {id: someillan, name: Someillán Building, osm: w252057866, turn: 50, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 109, wall: concrete, storey: 3.5, roof: flat}, phases: [[1957, now, whole]], built: "1957",
+   text: "A slim tower of flats, 109 metres high.", wiki: "es:Edificio Someillán"}
+- {id: capri, name: Hotel Capri, osm: w252055014, turn: 231, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 62, wall: concrete, storey: 3.4, roof: flat}, phases: [[1957, now, whole]], built: "1957",
+   text: "A hotel with a pool on its roof and a casino. The mobster Santo Trafficante had his hand in it.", wiki: Hotel Capri}
+- {id: habana-libre, name: Habana Libre, osm: w350171200, turn: 51, rank: 1, evidence: standing, earlier: [Havana Hilton, 1959],
+   shape: {kind: block, width: 88, depth: 21, height: 92, style: glass}, phases: [[1958, now, whole]], built: "1958, by Welton Becket",
+   text: "The Havana Hilton opened in March 1958. In January 1959 Fidel Castro moved in and ran the country from room 2324 for three months.", wiki: Hotel Tryp Habana Libre}
+- {id: radiocentro, name: Radiocentro and Cine Yara, osm: w251397438, turn: 135, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: concrete, storey: 5, roof: flat}, phases: [[1947, now, whole]], built: "1947",
+   text: "Radio, later television, and the cinema Warner under one roof, after the Radio City of New York.", wiki: Radiocentro CMQ Building}
+- {id: seguro-medico, name: Edificio del Seguro Médico, osm: w243833705, turn: 230, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: concrete, storey: 4, roof: flat, towers: [{at: [0, 0], side: 24, height: 90}]}, phases: [[1958, now, whole]], built: "1955 to 1958, by Antonio Quintana",
+   text: "Eighteen floors of flats over five of offices on La Rampa, 90 metres high, the Ministry of Health today.", wiki: "Edificio del Seguro Médico, Havana"}
+- {id: pabellon-cuba, name: Pabellón Cuba, osm: w259751829, turn: 230, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: concrete, storey: 13, roof: flat}, phases: [[1963, now, whole]], built: "1963",
+   text: "An open hall of concrete among trees on La Rampa.", wiki: La Rampa}
+- {id: coppelia, name: Coppelia, at: [23.13967, -82.38439], turn: 45, rank: 2, evidence: standing,
+   shape: {kind: rotunda, diameter: 40, height: 8, dome: 12, surface: concrete}, phases: [[1966, now, whole]], built: "1966, by Mario Girona",
+   text: "The ice cream parlour of the revolution, a round pavilion of concrete in a park, with 26 flavours at first and long queues ever since.", wiki: "Coppelia (ice cream parlor)"}
+- {id: torre-k, name: Torre K, osm: w1107738384, turn: 51, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 155, wall: glass, storey: 3.7, roof: flat}, phases: [[2020, 2022, whole, {kind: outline, height: 70, wall: concrete, storey: 3.7, roof: flat}], [2022, now, whole]], built: "2018 to 2025",
+   text: "A hotel of 42 floors and 155 metres, the tallest building in Cuba. Many ask why the state builds hotels while homes fall down and few tourists come.", wiki: "es:Torre K"}
+- {id: lopez-serrano, name: López Serrano Building, osm: w350367364, turn: 141, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 40, wall: plaster, storey: 3.8, roof: flat, towers: [{at: [0, 0], side: 13, height: 54}]}, phases: [[1932, now, whole]], built: "1932, by Ricardo Mira",
+   text: "The first tall house of flats in the city, in Art Deco. The senator Eduardo Chibás lived at its top.", wiki: López Serrano Building}
+- {id: solimar, name: Edificio Solimar, osm: w931820336, turn: 74, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 26, wall: concrete, storey: 3.4, roof: flat}, phases: [[1944, now, whole]], built: "1944",
+   text: "Flats with balconies in waves.", wiki: Centro Habana}
+- {id: calixto-garcia, name: Monument to Calixto García, at: [23.14501, -82.39591], turn: 330, rank: 4, evidence: standing,
+   shape: {kind: monument, width: 14, depth: 14, height: 15}, phases: [[1951, 2017, whole]], built: "1951",
+   text: "The general of the wars of independence, on the Malecón until the sea had damaged the monument.", wiki: "es:Monumento al General Calixto García (La Habana)"}
+- {id: calixto-garcia-miramar, name: Monument to Calixto García, at: [23.09190, -82.46500], turn: 60, rank: 4, evidence: standing,
+   shape: {kind: monument, width: 14, depth: 14, height: 15}, phases: [[2019, now, whole]], built: "1951, here since 2019",
+   text: "The monument moved from the Malecón to a roundabout of Quinta Avenida, away from the waves. Its place is approximate.", wiki: "es:Monumento al General Calixto García (La Habana)"}
+- {id: giron, name: Girón Building, osm: w259777451, turn: 347, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 56, wall: concrete, storey: 3, roof: flat}, phases: [[1967, now, whole]], built: "1967, by Antonio Quintana",
+   text: "Two slabs of flats made with sliding forms, joined by bridges.", wiki: "es:Malecón de La Habana"}
+- {id: giron-2, name: "Girón Building, second slab", osm: w259777453, turn: 348, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 56, wall: concrete, storey: 3, roof: flat}, phases: [[1967, now, whole]], built: "1967",
+   text: "The second of the two slabs.", wiki: "es:Malecón de La Habana"}
+- {id: casa-americas, name: Casa de las Américas, osm: w350478203, turn: 320, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: concrete, storey: 5, roof: flat, towers: [{at: [0, 0], side: 9, height: 40}]}, phases: [[1953, now, whole]], built: "about 1953",
+   text: "A house for the writers and artists of Latin America since April 1959. The year of the building is an estimate.", wiki: Casa de las Américas}
+- {id: presidente, name: Hotel Presidente, osm: w23919894, turn: 51, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 38, wall: plaster, storey: 3.8, roof: flat}, phases: [[1928, now, whole]], built: "1928",
+   text: "One of the first tall hotels of Vedado.", wiki: Vedado}
+- {id: riviera, name: Hotel Riviera, at: [23.13955, -82.40375], turn: 320, rank: 2, evidence: standing,
+   shape: {kind: block, width: 70, depth: 20, height: 66, style: concrete}, phases: [[1957, now, whole]], built: "1957, by Polevitzky",
+   text: "Meyer Lansky's hotel of 21 floors, which opened on 10 December 1957 with a casino under a shell. The state took it over in October 1960.", wiki: Hotel Habana Riviera}
+- {id: riviera-casino, name: Casino of the Riviera, at: [23.14005, -82.40425], turn: 320, rank: 4, evidence: standing,
+   shape: {kind: domed, width: 24, depth: 24, height: 5, porticos: 0, dome: {diameter: 26, top: 11, surface: gold}, colour: white}, phases: [[1957, now, whole]], built: "1957",
+   text: "A shell covered in gold tiles.", wiki: Hotel Habana Riviera}
+- {id: cohiba, name: Meliá Cohiba, at: [23.13935, -82.40270], turn: 320, rank: 3, evidence: standing,
+   shape: {kind: block, width: 80, depth: 22, height: 80, style: glass}, phases: [[1994, now, whole]], built: "1994",
+   text: "A hotel of 22 floors from the years when Cuba turned to tourism to survive.", wiki: Melia Cohiba Hotel}
+- {id: grand-aston, name: Grand Aston, at: [23.14324, -82.39824], turn: 320, rank: 4, evidence: standing,
+   shape: {kind: block, width: 110, depth: 24, height: 88, style: glass}, phases: [[2022, now, whole]], built: "2022",
+   text: "Two towers of 25 floors on the Malecón, drawn as one.", wiki: "es:Malecón de La Habana"}
+- {id: amadeo-roldan, name: Teatro Amadeo Roldán, osm: w23919854, turn: 139, rank: 4, evidence: standing, earlier: [Auditórium, 1959],
+   shape: {kind: outline, height: 20, wall: concrete, storey: 5, roof: flat}, phases: [[1929, 1977, whole], [1977, 1999, ruin], [1999, now, whole]], built: "1929, rebuilt 1999 after a fire in 1977",
+   text: "The concert hall of the society Pro-Arte Musical.", wiki: Amadeo Roldán Theatre}
+- {id: beth-shalom, name: Beth Shalom, osm: w312320219, turn: 319, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: concrete, storey: 6, roof: flat}, phases: [[1953, now, whole]], built: "about 1953",
+   text: "The largest synagogue of Cuba. Most of its people left after 1959.", wiki: Vedado}
+- {id: vedado-church, name: Sagrado Corazón del Vedado, osm: w349936887, turn: 50, rank: 4, evidence: standing,
+   shape: {kind: cathedral, width: 20, depth: 58, height: 17, towers: [0, 38]}, phases: [[1898, now, whole]], built: "about 1898",
+   text: "The parish church of El Vedado on Calle Línea. The year is an estimate.", wiki: Vedado}
+- {id: carmen, name: Church of El Carmen, osm: w220958274, turn: 88, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 36, depth: 54, height: 20, towers: 60, single: true, tower: 11, colour: stone}, phases: [[1927, now, whole]], built: "1923 to 1927",
+   text: "A church on Infanta with a virgin of bronze on its tall tower.", wiki: Centro Habana}
+- {id: minrex, name: Ministry of Foreign Affairs, osm: w256644142, turn: 51, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 24, wall: concrete, storey: 3.8, roof: flat}, phases: [[1958, now, whole]], built: "the late 1950s",
+   text: "Built as offices. The year is an estimate.", wiki: Vedado}
+
+# Plaza de la Revolución
+- {id: ermita, name: Ermita de los Catalanes, at: [23.12270, -82.38660], turn: 20, rank: 4, evidence: excavated,
+   shape: {kind: baroque, width: 12, depth: 26, height: 9, towers: 16, single: true, tower: 5, colour: plaster}, phases: [[1850, 1952, whole]], built: "in the 19th century",
+   text: "A chapel of the Catalans on their hill, pulled down for the memorial. Its shape and first year are guesses.", wiki: José Martí Memorial}
+- {id: marti-memorial, name: José Martí Memorial, osm: w23876175, turn: 20, rank: 1, evidence: standing,
+   shape: {kind: spire, diameter: 28, height: 109, cap: none, stone: white}, phases: [[1954, 1958, whole, {kind: spire, diameter: 28, height: 40, cap: none, stone: white}], [1958, now, whole]], built: "1953 to 1958",
+   text: "A tower on the plan of a star, 109 metres high, with an 18-metre Martí of white marble by Juan José Sicre at its foot. Batista built the square, and Fidel Castro spoke in it to a million people.", wiki: José Martí Memorial}
+- {id: palace-revolution, name: Palace of the Revolution, osm: r2961543, turn: 19, rank: 2, evidence: standing, earlier: [Palace of Justice, 1965],
+   shape: {kind: outline, height: 24, wall: travertine, storey: 5, roof: flat}, phases: [[1957, now, whole]], built: "1957",
+   text: "Built for the supreme court, it has been the seat of the government and the Communist Party since 1965.", wiki: Palace of the Revolution}
+- {id: national-library, name: National Library, osm: w1068759361, turn: 282, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: travertine, storey: 5, roof: flat, towers: [{at: [0, 0], side: 20, height: 56}]}, phases: [[1957, now, whole]], built: "1952 to 1957",
+   text: "The library, which had been in La Fuerza, moved into this tower in the 1950s.", wiki: National Library José Martí}
+- {id: national-theatre, name: National Theatre, osm: w328266465, turn: 115, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: concrete, storey: 6, roof: flat}, phases: [[1959, 1979, whole, {kind: outline, height: 18, wall: concrete, storey: 18, roof: flat}], [1979, now, whole]], built: "1952 to 1979, by Arroyo and Menéndez",
+   text: "Begun in 1952, first used in 1960, and finished for a summit of the Non-Aligned countries in September 1979.", wiki: "es:Teatro Nacional de Cuba"}
+- {id: minint, name: Ministry of the Interior, at: [23.12570, -82.38670], turn: 200, rank: 2, evidence: standing,
+   shape: {kind: block, width: 90, depth: 16, height: 36, style: concrete}, phases: [[1953, now, whole]], built: "1953, for the court of auditors",
+   text: "The face of Che Guevara in steel has covered its front since 1993. He worked here as minister of industry.", wiki: Plaza de la Revolución}
+- {id: communications, name: Ministry of Communications, osm: w323524057, turn: 220, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 28, wall: concrete, storey: 4.5, roof: flat}, phases: [[1957, now, whole]], built: "about 1957",
+   text: "Camilo Cienfuegos has looked from its front in steel since 2009.", wiki: Plaza de la Revolución}
+- {id: minfar, name: Ministry of the Armed Forces, at: [23.12069, -82.38466], turn: 290, rank: 3, evidence: standing,
+   shape: {kind: block, width: 90, depth: 20, height: 56, style: concrete}, phases: [[1960, now, whole]], built: "the 1950s, for the city hall",
+   text: "The year and the size are estimates.", wiki: Plaza de la Revolución}
+- {id: bus-terminal, name: Bus Terminal, osm: w23876218, turn: 288, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: concrete, storey: 4.5, roof: flat}, phases: [[1951, now, whole]], built: "1951",
+   text: "Buses leave from here for the whole island.", wiki: Plaza de la Revolución}
+
+# Miramar and the west
+- {id: pote-clock, name: Clock of Fifth Avenue, osm: w1159046364, turn: 49, rank: 3, evidence: standing,
+   shape: {kind: clock, side: 5, height: 16}, phases: [[1924, now, whole]], built: "in the early 1920s",
+   text: "The clock tower at the start of Quinta Avenida, the emblem of Miramar.", wiki: "es:Miramar (La Habana)"}
+- {id: santa-rita, name: Santa Rita, osm: w352201048, turn: 321, rank: 3, evidence: standing,
+   shape: {kind: steeple, width: 18, depth: 56, height: 14, side: 8, top: 32, tip: lantern}, phases: [[1941, now, whole]], built: "1941",
+   text: "Wives and mothers of prisoners, the Ladies in White, went to mass here on Sundays from 2003.", wiki: "es:Miramar (La Habana)"}
+- {id: jesus-miramar, name: Jesús de Miramar, osm: w1082815597, turn: 315, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 36, depth: 74, height: 20, cross: true, dome: {diameter: 22, top: 50, surface: lead}, colour: grey}, phases: [[1953, now, whole]], built: "1948 to 1953",
+   text: "The second largest church of Cuba, in Roman and Byzantine forms, with the largest organ.", wiki: "es:Iglesia de Jesús (Miramar)"}
+- {id: san-antonio, name: San Antonio de Padua, osm: w343546051, turn: 222, rank: 4, evidence: standing,
+   shape: {kind: steeple, width: 18, depth: 43, height: 14, side: 7, top: 30, tip: none}, phases: [[1950, now, whole]], built: "1950",
+   text: "A church of the Franciscans in plain concrete.", wiki: "es:Miramar (La Habana)"}
+- {id: karl-marx, name: Teatro Karl Marx, osm: w146234235, turn: 320, rank: 3, evidence: standing, earlier: [Teatro Blanquita, 1975],
+   shape: {kind: outline, height: 22, wall: concrete, storey: 6, roof: flat}, phases: [[1949, now, whole]], built: "1949",
+   text: "One of the largest theatres in the world when it opened, with 5,500 seats. The Communist Party held its first congress here in 1975.", wiki: Karl Marx Theatre}
+- {id: russian-embassy, name: Embassy of Russia, at: [23.11330, -82.43555], turn: 315, rank: 1, evidence: standing, earlier: [Embassy of the Soviet Union, 1991],
+   shape: {kind: skyscraper, width: 26, depth: 26, height: 88, form: stepped}, phases: [[1980, 1987, whole, {kind: skyscraper, width: 26, depth: 26, height: 45, form: stepped}], [1987, now, whole]], built: "1978 to 1987, by Aleksandr Rochegov",
+   text: "A tower of concrete like a sword or a control tower, from the years when Moscow kept Cuba's economy going. Its height is an estimate.", wiki: "Embassy of Russia, Havana"}
+- {id: la-puntilla, name: Edificio Sierra Maestra, osm: w146234222, turn: 320, rank: 4, evidence: standing, earlier: [Hotel Rosita de Hornedo, 1960],
+   shape: {kind: outline, height: 38, wall: concrete, storey: 3.4, roof: flat}, phases: [[1955, now, whole]], built: "1955",
+   text: "A hotel and flats at the mouth of the Almendares, at which exiles fired from boats in 1962.", wiki: "es:Hotel Sierra Maestra"}
+- {id: neptuno, name: Hotel Neptuno, at: [23.11035, -82.44105], turn: 315, rank: 4, evidence: standing,
+   shape: {kind: block, width: 56, depth: 18, height: 72, style: concrete}, phases: [[1979, now, whole]], built: "1979",
+   text: "One of a pair of hotel towers on the shore, now empty.", wiki: "Miramar, Havana"}
+- {id: triton, name: Hotel Tritón, at: [23.11118, -82.44030], turn: 315, rank: 4, evidence: standing,
+   shape: {kind: block, width: 56, depth: 18, height: 72, style: concrete}, phases: [[1979, now, whole]], built: "1979",
+   text: "The second of the pair.", wiki: "Miramar, Havana"}
+- {id: la-tropical, name: Estadio Pedro Marrero, osm: w1170872914, turn: 60, rank: 3, evidence: standing, earlier: [La Tropical, 1961],
+   shape: {kind: stadium, length: 220, width: 180, height: 12, field: [160, 100]}, phases: [[1929, now, whole]], built: "1929",
+   text: "The stadium of a brewery, where Cuba's baseball league played until 1946. It is a football ground today, for 30,000.", wiki: Pedro Marrero Stadium}
+- {id: tropicana, name: Tropicana, at: [23.09426, -82.41905], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: rotunda, diameter: 44, height: 7, dome: 15, surface: concrete}, phases: [[1952, now, whole]], built: "a club since 1939, its arches 1952",
+   text: "The cabaret under the stars. The hall of glass arches is by Max Borges. Only that hall is drawn, and its place in the garden is approximate.", wiki: Tropicana Club}
+- {id: belen-college, name: Belén College, at: [23.09600, -82.41330], turn: 95, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 180, depth: 120, height: 17, courts: 4, wing: 14, colour: plaster, roof: flat}, phases: [[1925, now, whole]], built: "1925",
+   text: "The Jesuits' school moved here from the old town. Fidel Castro went to it. It has been a military institute since the 1960s. Its plan is simplified.", wiki: "Colegio de Belén, Havana"}
+- {id: columbia, name: Camp Columbia, at: [23.08950, -82.42750], turn: 60, rank: 2, evidence: standing, earlier: [Camp Columbia, 1959],
+   shape: {kind: palace, width: 160, depth: 60, height: 10, courts: 3, wing: 12, colour: plaster, roof: flat}, phases: [[1899, 1933, whole, {kind: sheds, width: 200, depth: 60, height: 6, count: 8}], [1933, now, whole]], built: "1898, by the army of the United States",
+   text: "The largest army camp of the island. Batista took power here in 1933 and in 1952 and fled from its airfield on 1 January 1959. It was made into the school town Ciudad Libertad. One building stands for all.", wiki: Marianao}
+- {id: obelisk-marianao, name: Obelisk of Marianao, at: [23.08560, -82.42560], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: obelisk, height: 40}, phases: [[1944, now, whole]], built: "1944",
+   text: "A light for the aeroplanes of Columbia, about 40 metres high. It first honoured the coup of 1933, and then the doctor Carlos Finlay, who found that a mosquito carries yellow fever. People call it the Syringe.", wiki: "es:Obelisco de Marianao"}
+- {id: coney-island, name: Coney Island Park, at: [23.09700, -82.45230], turn: 0, rank: 4, evidence: standing, earlier: [Coney Island Park, 1970],
+   shape: {kind: wheel, diameter: 36, height: 40}, phases: [[1951, now, whole]], built: "about 1951",
+   text: "A fair on the beach of Marianao. Only its wheel is drawn, and the years are estimates.", wiki: "Playa, Havana"}
+- {id: casino-nacional, name: Gran Casino Nacional, at: [23.08950, -82.45330], turn: 40, rank: 3, evidence: excavated,
+   shape: {kind: palace, width: 80, depth: 50, height: 10, courts: 1, wing: 14, colour: plaster, roof: tiles}, phases: [[1920, 1960, whole]], built: "about 1920",
+   text: "The casino of the rich in the 1920s, near the race track of Oriental Park. Place, size and years are estimates.", wiki: Marianao}
+- {id: art-plastic, name: School of Plastic Arts, osm: w288494562, turn: 218, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 6, wall: brick, storey: 6, vaults: 14}, phases: [[1965, now, whole]], built: "1961 to 1965, by Ricardo Porro",
+   text: "On the golf course of the old Country Club, three architects built five schools of brick and vaults, because steel was short. They were called too fine for the times and left unfinished.", wiki: "National Art Schools (Cuba)"}
+- {id: art-dance, name: School of Modern Dance, osm: w288494560, turn: 356, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 6, wall: brick, storey: 6, vaults: 13}, phases: [[1965, now, whole]], built: "1961 to 1965, by Ricardo Porro",
+   text: "Vaults like glass that has been struck.", wiki: "National Art Schools (Cuba)"}
+- {id: art-ballet, name: School of Ballet, osm: w288494561, turn: 31, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 7, wall: brick, storey: 7, vaults: 18}, phases: [[1965, now, whole]], built: "1961 to 1965, by Vittorio Garatti",
+   text: "Domes in a bend of the Quibú, nearly finished when it was given up. The forest grew through it.", wiki: "National Art Schools (Cuba)"}
+- {id: art-music, name: School of Music, osm: w288494558, turn: 23, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 5, wall: brick, storey: 5, vaults: 11}, phases: [[1965, now, whole]], built: "1961 to 1965, by Vittorio Garatti",
+   text: "A curve of practice rooms along the river, called the Worm.", wiki: "National Art Schools (Cuba)"}
+- {id: art-drama, name: School of Dramatic Arts, osm: w288495179, turn: 46, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 7, wall: brick, storey: 5, roof: flat}, phases: [[1965, now, whole]], built: "1961 to 1965, by Roberto Gottardi",
+   text: "Lanes and small courts like a town behind walls.", wiki: "National Art Schools (Cuba)"}
+- {id: pabexpo, name: Pabexpo, osm: w195575109, turn: 22, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 11, wall: concrete, storey: 11, roof: flat}, phases: [[1987, now, whole]], built: "the 1980s",
+   text: "Halls for fairs in the quarter of the congress centre. The year is an estimate.", wiki: "Playa, Havana"}
+- {id: quemados, name: Church of Los Quemados, osm: w376153890, turn: 302, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 20, depth: 38, height: 11, towers: 22, single: true, tower: 6, colour: plaster}, phases: [[1747, now, whole]], built: "in the 18th century",
+   text: "The old church of Marianao. The year is an estimate.", wiki: Marianao}
+
+# Across the bay and the east
+- {id: christ, name: Christ of Havana, at: [23.14389, -82.34500], turn: 230, rank: 1, evidence: standing,
+   shape: {kind: cristo, height: 20, foot: 3}, phases: [[1958, now, whole]], built: "1958, by Jilma Madera",
+   text: "Twenty metres of white marble from Carrara, unveiled on Christmas Eve 1958, a week before Batista fled.", wiki: Christ of Havana}
+- {id: observatory, name: National Observatory, at: [23.14440, -82.34230], turn: 230, rank: 3, evidence: standing,
+   shape: {kind: observatory, diameter: 9, height: 12}, phases: [[1908, now, whole]], built: "about 1908",
+   text: "The weather service on the hill of Casablanca, which warns of hurricanes. The year is an estimate.", wiki: "Casablanca, Havana"}
+- {id: casablanca-station, name: Hershey Station, at: [23.14195, -82.33960], turn: 188, rank: 4, evidence: standing,
+   shape: {kind: shed, width: 14, depth: 40, height: 6, spans: 1, face: brick}, phases: [[1918, now, whole]], built: "about 1918",
+   text: "Electric trains of the chocolate maker Hershey ran from here to his sugar mill and on to Matanzas.", wiki: Hershey Electric Railway}
+- {id: casablanca-church, name: Church of Casablanca, osm: w427319623, turn: 188, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 12, depth: 28, height: 9, towers: 17, single: true, tower: 5, colour: plaster}, phases: [[1850, now, whole]], built: "in the 19th century",
+   text: "The year is an estimate.", wiki: "Casablanca, Havana"}
+- {id: regla-church, name: Our Lady of Regla, osm: w39075952, turn: 254, rank: 1, evidence: standing,
+   shape: {kind: baroque, width: 20, depth: 52, height: 11, towers: 23, single: true, tower: 6, colour: plaster},
+   phases: [[1687, 1692, whole, {kind: facade, width: 8, depth: 14, height: 5, colour: wood, roof: thatch}], [1694, 1811, whole, {kind: baroque, width: 12, depth: 28, height: 8, colour: plaster}], [1811, now, whole]], built: "first in 1687, today's church about 1811",
+   text: "The pilgrim Manuel Antonio built a hermitage here in 1687, which a hurricane took in 1692. The Black Virgin came from Spain in 1694. She is the patron of the harbour, and in Santería she is Yemayá of the sea.", wiki: Our Lady of Regla}
+- {id: regla-power, name: Power Station of Regla, at: [23.12880, -82.33690], turn: 58, rank: 4, evidence: standing,
+   shape: {kind: power, width: 120, depth: 60, height: 28, top: 70, chimneys: [[-36, 0], [0, 0], [36, 0]]}, phases: [[1927, now, whole]], built: "the 1920s",
+   text: "Its size and year are estimates.", wiki: Regla}
+- {id: refinery, name: Refinery Ñico López, at: [23.13350, -82.32600], turn: 60, rank: 3, evidence: standing, earlier: [Belot refinery, 1960],
+   shape: {kind: power, width: 130, depth: 80, height: 22, top: 78, chimneys: [[-40, 10], [30, -15]]}, phases: [[1935, now, whole]], built: "in the 20th century",
+   text: "The oil refinery that gives the bay its flame and much of its dirt. The state took it over in 1960, when foreign companies would not refine Soviet oil. Its size and year are estimates.", wiki: Regla}
+- {id: guanabacoa-church, name: Nuestra Señora de la Asunción, osm: w343227709, turn: 260, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 20, depth: 58, height: 12, towers: 23, single: true, tower: 6, colour: plaster}, phases: [[1578, 1721, whole, {kind: baroque, width: 12, depth: 30, height: 8, colour: plaster}], [1748, now, whole]], built: "1721 to 1748",
+   text: "The parish church of Guanabacoa, a town founded for the Taíno in 1554. The years are estimates.", wiki: "es:Guanabacoa"}
+- {id: guanabacoa-domingo, name: Santo Domingo of Guanabacoa, osm: w343275691, turn: 263, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 22, depth: 48, height: 14, towers: 27, single: true, tower: 7, colour: plaster}, phases: [[1748, now, whole]], built: "in the 18th century",
+   text: "The church of the Dominicans, with a carved wooden ceiling. The year is an estimate.", wiki: "es:Guanabacoa"}
+- {id: guanabacoa-francisco, name: San Francisco of Guanabacoa, osm: r6286387, turn: 257, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, storey: 5, roof: tiles}, phases: [[1720, now, whole]], built: "in the 18th century",
+   text: "A Franciscan convent and later a school of the Piarists. The year is an estimate.", wiki: "es:Guanabacoa"}
+- {id: naval-hospital, name: Naval Hospital, at: [23.15297, -82.33270], turn: 340, rank: 4, evidence: standing,
+   shape: {kind: block, width: 110, depth: 20, height: 36, style: concrete}, phases: [[1958, now, whole]], built: "the late 1950s",
+   text: "The first large building across the bay once the tunnel had opened. The year and size are estimates.", wiki: Habana del Este}
+- {id: panamericano, name: Estadio Panamericano, osm: r6243114, turn: 14, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 250, width: 180, height: 22, field: [160, 90]}, phases: [[1991, now, whole]], built: "1991",
+   text: "Built for the Pan American Games of August 1991, as the Soviet Union fell apart and Cuba ran out of oil.", wiki: Estadio Panamericano}
+- {id: velodrome, name: Velodrome, osm: w38453921, turn: 147, rank: 4, evidence: standing,
+   shape: {kind: stadium, length: 150, width: 110, height: 11, field: [110, 70]}, phases: [[1991, now, whole]], built: "1991",
+   text: "A cycling track of the same games.", wiki: 1991 Pan American Games}
+- {id: cojimar-church, name: Church of Cojímar, osm: w420150039, turn: 263, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 12, depth: 28, height: 9, towers: 17, single: true, tower: 5, colour: plaster}, phases: [[1900, now, whole]], built: "about 1900",
+   text: "The church of the fishing village. The year is an estimate.", wiki: Cojímar}
+
+# Ships
+- {id: scuttled, name: Ships sunk behind the chain, at: [23.14780, -82.35600], turn: 130, rank: 2, evidence: inferred,
+   shape: {kind: ship, width: 14, depth: 50, height: 40, masts: 3}, phases: [[1762, 1763, whole]], built: "June 1762",
+   text: "The Spanish sank the Asia, the Europa and the Neptuno behind the chain to close the harbour, which also locked their own fleet in. One of the three is drawn.", wiki: Siege of Havana}
+- {id: british-fleet, name: British fleet, at: [23.15600, -82.36600], turn: 60, rank: 2, evidence: inferred,
+   shape: {kind: ship, width: 15, depth: 54, height: 46, masts: 3}, phases: [[1762, 1763, whole]], built: "June to August 1762",
+   text: "Admiral Pocock's fleet with 21 ships of the line lay off the harbour. Two are drawn.", wiki: Siege of Havana}
+- {id: british-fleet-2, name: British ship of the line, at: [23.15450, -82.37200], turn: 70, rank: 4, evidence: inferred,
+   shape: {kind: ship, width: 15, depth: 54, height: 46, masts: 3}, phases: [[1762, 1763, whole]], built: "June to August 1762",
+   text: "The second.", wiki: Siege of Havana}
+- {id: careened, name: Ocampo's ship, at: [23.13450, -82.34550], turn: 40, rank: 2, evidence: inferred,
+   shape: {kind: ship, width: 7, depth: 23, height: 24, masts: 3}, phases: [[1508, 1509, whole]], built: "1508",
+   text: "Sebastián de Ocampo mended his ships in this bay. Where they lay, and their size, are guesses.", wiki: History of Havana}
+- {id: maine, name: USS Maine, at: [23.13554, -82.34273], turn: 160, rank: 1, evidence: excavated,
+   shape: {kind: ship, width: 17, depth: 99, height: 34, masts: 2, war: true}, phases: [[1898, 1899, whole]], built: "in Havana from 25 January 1898",
+   text: "The American battleship blew up here on the night of 15 February 1898, and 261 of her crew died. Newspapers blamed a Spanish mine, and war followed in April. Later studies think a fire in her coal is likelier. The wreck was raised in 1911 and 1912 and sunk at sea.", wiki: "USS Maine (1889)"}
+- {id: coubre, name: La Coubre, at: [23.12610, -82.35310], turn: 140, rank: 3, evidence: inferred,
+   shape: {kind: ship, width: 16, depth: 120, height: 14, masts: 0}, phases: [[1960, 1961, whole]], built: "4 March 1960",
+   text: "A French ship with arms from Belgium blew up twice at the wharf. Between 75 and 100 people died. At the funeral march Alberto Korda took his picture of Che Guevara.", wiki: La Coubre explosion}
