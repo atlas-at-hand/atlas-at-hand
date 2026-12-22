@@ -32,13 +32,15 @@ class Quarter:
     shares: np.ndarray
     # Square metres of a lot, larger in a palace.
     lot: float
+    # Within how many years after the levels say so a lot is built on or left.
+    slack: int = 8
 
     def spans(self, rank: float, rng: np.random.Generator) -> list[tuple[int, int]]:
         """The years in which more than `rank` of the quarter was built on."""
         every = np.arange(self.years[0], self.years[-1] + 1)
         on = np.interp(every, self.years, self.shares) > rank
         edges = np.flatnonzero(np.diff(np.concatenate([[False], on, [False]]).astype(int)))
-        return [(int(every[a]) + int(rng.integers(0, 8)), int(every[min(b, len(every) - 1)]) + int(rng.integers(0, 8))) for a, b in zip(edges[::2], edges[1::2], strict=True)]
+        return [(int(every[a]) + int(rng.integers(0, self.slack)), int(every[min(b, len(every) - 1)]) + int(rng.integers(0, self.slack))) for a, b in zip(edges[::2], edges[1::2], strict=True)]
 
 
 def quarters(entries: list[dict], lot: float = LOT) -> list[Quarter]:
@@ -47,7 +49,8 @@ def quarters(entries: list[dict], lot: float = LOT) -> list[Quarter]:
     for entry in entries:
         shape = place.area(entry["area"])
         years = np.array([place.year(y) for y, _ in entry["levels"]])
-        out.append(Quarter(entry["name"], shape.difference(before), years, np.array([share for _, share in entry["levels"]], float), entry.get("lot", lot)))
+        out.append(Quarter(entry["name"], shape.difference(before), years, np.array([share for _, share in entry["levels"]], float), entry.get("lot", lot),
+                           entry.get("slack", 8)))
         before = before.union(shape)
     return out
 
