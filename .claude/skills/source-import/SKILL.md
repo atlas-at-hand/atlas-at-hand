@@ -557,6 +557,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Around Chan Chan and Trujillo (`overture-chan-chan-2026`) 228,726 outlines come from Google, 72,446 from Microsoft and 8,344 from OpenStreetMap. Some of them are walls and mounds of the ruins, so `derivations/chan_chan/modern.py` keeps only OpenStreetMap's inside `ruins` of `content/chan_chan/geography.yaml`.
 - Around Mycenae and Nafplio (`overture-mycenae-2026`) 40,252 outlines come from Microsoft and 7,547 from OpenStreetMap, none with a year. The programs took walls and shelters of the excavations for houses, so `derivations/mycenae/modern.py` leaves them out inside `sites`. The railway of the Peloponnese is `railway=disused` there, and some dry stream beds are drawn as water (`DRY` in `derivations/mycenae/water.py`).
 - Around Hebron (`overture-hebron-2026`) 79,126 outlines come from Microsoft and 11,087 from OpenStreetMap, none with a year. In the old town the programs join whole blocks, so nameless outlines over 1,200 square metres are left out there as in Jerusalem, and houses laid out by rule stay.
+- Around Sukhothai (`overture-sukhothai-2026`) 59,145 outlines come from Google, 16,630 from Microsoft and 1,604 from OpenStreetMap. The programs took the small stupas of Wat Mahathat for houses, so `derivations/sukhothai/modern.py` leaves out what lies in the grounds of a ruin.
 
 ### inegi-mdt-5m-mexico-city
 
@@ -592,6 +593,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - The whole country from Geofabrik, as it was on 1 January 2026, 0.31 GB. Geofabrik's server stalled on it several times, and once a proxy answered with a page of HTML that ended up inside the file, so osmium could not read it ("failed to uncompress data"). Fetch it in pieces that can be resumed, look for `<html` in each piece, and fetch again those that have it. The server did not answer for the md5 file, so its lock says `md5_verified: false`.
 - It has about a fifth of the outlines that Overture has around Bangkok, so the houses come from Overture. The Chao Phraya's middle line is a `waterway=river` named แม่น้ำเจ้าพระยา. Most canals are lines only, with few widths, and many have pieces under roads with `tunnel=culvert`. The Grand Palace's walls are its outline, tagged `barrier=city_wall`.
+- Around Sukhothai it has about 1,600 outlines of houses against 77,379 in Overture, but most of the ruins: 408 with a name or a number of the Fine Arts Department (`K.35`), as outlines or as points, some of them twice. The ramparts of the old city are closed `barrier=city_wall` pieces and the moats and ponds `natural=water`; the north-eastern corner of the outer rampart is missing. The stupas of Wat Mahathat are partly mapped.
 
 ### openstreetmap-pakistan-2026
 

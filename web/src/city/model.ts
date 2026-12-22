@@ -1172,6 +1172,43 @@ export type Shape =
   | { kind: 'velaria'; diameter: number; height: number; angle?: number; stage: [width: number, depth: number, height: number]; sail?: number }
   /** A Montezuma cypress with a crown `diameter` wide and a `trunk` so many metres across. */
   | { kind: 'ahuehuete'; diameter: number; height: number; trunk: number }
+  /**
+   * Sukhothai (sukhothai.ts). A tower under a closed lotus bud on terraces `side` wide, in stucco or bare brick. With `ring` eight smaller towers
+   * stand around it on one platform, four of them of Khmer form.
+   */
+  | { kind: 'phum'; side: number; height: number; surface?: 'white' | 'worn' | 'brick' | 'laterite'; ring?: boolean }
+  /**
+   * A bell-shaped stupa on square terraces, which take up `base` of its height, with so many `elephants` on each side of the lowest one, `niches` for a
+   * Buddha on each side, and a square of columns `gallery` metres wide around it.
+   */
+  | {
+      kind: 'lankan'; side: number; height: number; base?: number; tiers?: number; elephants?: number; niches?: boolean; gallery?: number;
+      surface?: 'white' | 'worn' | 'brick' | 'laterite';
+    }
+  /**
+   * A hall with `rows` rows of columns on a platform `base` high, open over low walls or `closed`, under roofs in tiers, with a Buddha at the back, seated and
+   * `buddha` metres wide or standing and so many high. `statue` is what covers the image once the roof is gone. A ruin keeps its columns and the image.
+   */
+  | {
+      kind: 'wihan'; width: number; depth: number; height: number; base?: number; rows?: number; buddha?: number; posture?: 'seated' | 'standing'; closed?: boolean;
+      columns?: 'laterite' | 'brick'; statue?: 'white' | 'worn' | 'brick' | 'laterite';
+    }
+  /**
+   * A square shrine with thick walls `wall` high and a tall slit of a door, around a Buddha `buddha` metres wide who sits or so many high who stands, with a `porch`
+   * where given. With `four` images on the outer sides of a block instead. A ruin has lost its roof.
+   */
+  | {
+      kind: 'mondop'; width: number; depth: number; height: number; wall: number; buddha?: number; posture?: 'seated' | 'standing'; four?: boolean; porch?: number;
+      statue?: 'white' | 'worn' | 'brick'; roof?: 'steps' | 'gable';
+    }
+  /** `count` Khmer towers side by side, `gap` metres apart, with a `hall` (width, depth) before them where given. Of a ruin those numbered in `left` stand. */
+  | { kind: 'prangs'; side: number; height: number; count: number; gap: number; surface?: 'white' | 'worn' | 'brick' | 'laterite'; hall?: [width: number, depth: number]; left?: number[]; stump?: number }
+  /** `count` potters' kilns side by side, `spacing` metres apart and `length` long. */
+  | { kind: 'kilns'; count: number; spacing: number; length?: number }
+  /** A gate through ramparts of earth, with a watch house of teak over the road. */
+  | { kind: 'pratu'; width: number; depth: number; height: number; passage?: number }
+  /** A Buddha in the open on a plinth, who sits, stands or walks. */
+  | { kind: 'phra'; height: number; posture?: 'seated' | 'standing' | 'walking'; surface?: 'white' | 'worn' | 'brick' | 'laterite' | 'gold'; plinth?: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';

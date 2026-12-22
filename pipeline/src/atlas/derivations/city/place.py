@@ -557,6 +557,11 @@ HEBRON = City("hebron", 31.5250, 35.1400, first=-3299, low=200.0, base=920.0, fi
 # north-east rise beyond 2,700 m. Its story begins with the farmers' villages.
 MONTE_ALBAN = City("monte_alban", 17.0450, -96.7400, first=-1399, low=1400.0, base=1600.0, step=0.03, fine=(-900.0, 800.0))
 
+# Between the old city and the new, so that the walled city, the temples of the hills and the dam of Saritphong in the west, and today's town on
+# the Yom, 12 km to the east, all lie on its ground. The finer ground lies around the old city and its hills, 5.8 km west of the middle. The plain lies 45 to
+# 80 m up. The story begins with the Khmer shrines.
+SUKHOTHAI = City("sukhothai", 17.0150, 99.7550, first=1100, base=60.0, fine=(-5800.0, 300.0))
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
