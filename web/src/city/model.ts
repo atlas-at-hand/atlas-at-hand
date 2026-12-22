@@ -111,7 +111,7 @@ export type Shape =
   /** A long hall open to its front, with wings that stand out if it has them. */
   | { kind: 'stoa'; width: number; depth: number; height: number; storeys?: 1 | 2; wings?: number; ionic?: boolean; stone?: 'marble' | 'poros' }
   /** Seats on a slope, over an angle of so many degrees, with a stage in front. */
-  | { kind: 'cavea'; diameter: number; height: number; orchestra: number; angle?: number; stage?: [width: number, depth: number, height: number]; arches?: boolean; roof?: boolean }
+  | { kind: 'cavea'; diameter: number; height: number; orchestra: number; angle?: number; stage?: [width: number, depth: number, height: number]; arches?: boolean; roof?: boolean; /** Cut out of the rose rock of Petra. */ rose?: boolean }
   /** A running track between banks of seats, open at its front. */
   | { kind: 'stade'; length: number; width: number; height: number; track: [width: number, length: number] }
   /** A house with a porch of columns under a gable, and lower wings if it has them. */
@@ -635,10 +635,27 @@ export type Shape =
   | { kind: 'meru'; diameter: number; height: number }
   | { kind: 'pahto'; side: number; height: number }
   | { kind: 'chinthe'; height: number; gap: number }
+  /**
+   * Petra (petra.ts). A front cut into a cliff, `facade` wide and high, with the piece of cliff around it, `width` by `depth` by `height`. Its place
+   * is the foot of the front. `row` is many plain tombs side by side and in tiers, `terrace` a court on vaults before it, so deep and so high,
+   * and `free` a tomb cut free of the rock on all sides.
+   */
+  | {
+      kind: 'rockcut'; width: number; depth: number; height: number; facade: [width: number, height: number];
+      style: 'treasury' | 'monastery' | 'storeys' | 'corinthian' | 'arched' | 'urn' | 'gable' | 'steps' | 'crows' | 'obelisks' | 'cave';
+      columns?: number; row?: [count: number, tiers: number]; terrace?: [depth: number, height: number]; free?: boolean;
+    }
+  /** A built temple of the Nabataeans with `columns` across its porch, a `court` before it, `colonnades` rows of columns on each side of that, and `seats` inside if it has them. `stands` is the share of the walls' height that a ruin keeps. */
+  | {
+      kind: 'nabtemple'; width: number; depth: number; height: number; podium: number; columns: number; court?: [width: number, depth: number];
+      colonnades?: number; seats?: number; stands?: number;
+    }
+  /** A street `width` wide between two rows of columns, with shops `shops` deep behind them. `standing` is the share of the columns that stand in a ruin. */
+  | { kind: 'colonnades'; length: number; width: number; height: number; spacing: number; shops?: number; standing?: number }
   | {
       kind: 'outline'; height: number; storey?: number;
-      wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte';
-      roof?: 'tiles' | 'flat' | 'lead' | 'paving' | 'grass' | Pitched;
+      wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';
+      roof?: 'tiles' | 'flat' | 'lead' | 'paving' | 'grass' | 'earth' | Pitched;
       /** Small domes all over the roof, this many metres apart. */
       vaults?: number;
       /** The height of the arcades along its foot. */

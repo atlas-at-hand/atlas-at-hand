@@ -1067,6 +1067,17 @@ The royal cities of Burma around Mandalay, from the pagoda Shwekyimyint of 1167 
 - **Speed** on an M1 MacBook with 8 GB while the map turns over the walled city, in a large sharp window: 27 frames a second today (36 ms and 3.1 million triangles) and 25 in 1880 (39 ms, 3.4 million). It has not been measured on a real phone.
 - **Size:** 11 MB on disk for all dates. Deriving takes 140 seconds.
 
+## The city of Petra (2026-12-22)
+
+The capital of the Nabataeans in the mountains of Jordan, from the first farmers of Beidha about 7000 BCE to today in 33 stages: the village that burned and was built again with corners, Edom and Umm el-Biyara, the tents of 312 BCE, the platform found in 2016, Aretas III, the Great Temple, Aretas IV with his garden, theatre and Treasury, the Monastery, Rabbel II, Rome, Hadrian, the bishops, the earthquake of 363, the church in the Urn Tomb, the papyri, the castles of the Crusaders, Baybars, Aaron's shrine, Burckhardt, the flood of 1963, the Bedul's move to Umm Sayhoun, and the visitors of our time.
+
+- **What is known:** 111 landmarks, 50 of them fronts or rows of fronts cut into the rock, at OpenStreetMap's places where it has them. Three new shapes draw the fronts with a piece of cliff around each, the temples with their courts, and the street of columns.
+- **The rock:** heights of the ground come in cells of 30 metres, which smooth cliffs and close gorges. `derivations/petra/relief.py` makes steep ground steeper, sharpens it along the cliffs of OpenStreetMap, and cuts the Siq and four other gorges with a level floor. Behind each front it raises the ground to the height of the front's cliff. A city's ground may have a belt of its own coloured rock from west to east (`rock` in `web/src/city/ages.ts`).
+- **What is estimated:** every ordinary house and tent before about 1975, how full each quarter was, the shape of the cliff around each tomb, the number of tombs in the rows, the city walls between the parts that are known, the streets away from the colonnaded one, and the years of about 50 landmarks, which their texts call guesses.
+- **Known flaws:** each front's piece of cliff shows as a block with straight edges. The Treasury lies in shade and is only seen from steep above, through its narrow court. The Street of Facades has three rows where the real one has four. The ground's cells of 6 metres leave ragged edges along the Siq and hide parts of the streets and castle walls. From 30 kilometres up the town is only specks.
+- **Speed** on an M1 MacBook with 8 GB while the map turns over the city: 36 frames a second today (27 ms and 0.7 million triangles) and 35 in the year 100 in a large sharp window, and 60 in a window of a phone's size. It has not been measured on a real phone.
+- **Size:** 4 MB on disk for all dates. Deriving takes 37 seconds.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

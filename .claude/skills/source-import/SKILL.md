@@ -379,6 +379,10 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Syria from Geofabrik, as it was on 1 January 2026. Inside the walls of Damascus and in Midan it has few houses, so the houses come from Overture. Of the walls only the citadel's and a stretch from Bab Kisan to Bab Sharqi are lines; the district of the old city (`r13442508`) follows the rest, but runs up to 100 m outside them in the south-east. The Barada and most canals of the Ghouta are `waterway` lines, many of them unnamed `river`s, and stretches under streets are `tunnel=culvert` or `tunnel=yes`.
 
+### openstreetmap-jordan-2026
+
+- Jordan from Geofabrik, as it was on 1 January 2026. Of the ruins of Petra it has outlines of the temples, churches, markets and dug houses, and points for about 40 tombs. A tomb's point often lies on the cliff above its front, 15 to 30 metres behind the foot of the rock. `natural=cliff` lines run along the Siq, the Royal Tombs, al-Habis and Umm el-Biyara, and `derivations/petra/relief.py` sharpens the ground along them. In Wadi Musa it has few houses, so they come from Overture.
+
 ### openstreetmap-uzbekistan-2026
 
 - Uzbekistan from Geofabrik, as it was on 1 January 2026; its address is under `asia/uzbekistan/`. In Samarkand it has about 111,000 building outlines, most of the city, and the outline of Afrasiab (`w110296439`, a national park of ruins), the hills of Chupan-ata (`w631559749`) and the Registan's madrasas as relations. The Zarafshan, the Siab, the Dargom and the canals are `waterway` lines; the river's wide gravel bed is `water` areas.

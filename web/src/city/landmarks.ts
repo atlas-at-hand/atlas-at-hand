@@ -9,6 +9,7 @@ import { ark, chorminor, darvoza, kalon, samanid, toqi } from './bukhara';
 import { arg, manar } from './herat';
 import { bowstring, urns } from './hue';
 import { chinthe, kaunghmu, meru, pahto, pyatthat, stelae, teak, turrets } from './mandalay';
+import { colonnades, nabtemple, rockcut } from './petra';
 import { battistero, comune, fiore, giotto, ottagono, PIETRAFORTE, shopbridge, toscana } from './florence';
 import { khmer } from './angkor';
 import { niche, tianshu } from './luoyang';
@@ -306,6 +307,9 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'meru': return meru(out, shape, look);
     case 'pahto': return pahto(out, shape, look);
     case 'chinthe': return chinthe(out, shape, look);
+    case 'rockcut': return rockcut(out, shape, look);
+    case 'nabtemple': return nabtemple(out, shape, look);
+    case 'colonnades': return colonnades(out, shape, look);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
@@ -927,11 +931,11 @@ function outline(out: Solids, shape: Of<'outline'>, look: Look, { at, outline: r
   const face = {
     brick: patterned(S.brick, MATERIAL.windows, 4, 5), plaster: patterned(S.plaster, MATERIAL.windows, 4.2, shape.storey ?? 5.5), travertine: patterned(S.travertine, MATERIAL.windows, 4.5, shape.storey ?? 6),
     marble: patterned(MARBLE, MATERIAL.windows, 5, 7), glass: patterned(S.glass, MATERIAL.glass, 3, 3.6), concrete: patterned(S.concrete, MATERIAL.flats, 4, 3.4),
-    tezontle: patterned(TEZONTLE, MATERIAL.windows, 4.2, shape.storey ?? 5.5), pietraforte: patterned(PIETRAFORTE, MATERIAL.windows, 4.6, shape.storey ?? 6.5), ruin: S.brick, lead: S.lead,
+    tezontle: patterned(TEZONTLE, MATERIAL.windows, 4.2, shape.storey ?? 5.5), pietraforte: patterned(PIETRAFORTE, MATERIAL.windows, 4.6, shape.storey ?? 6.5), rose: { material: MATERIAL.blocks, colour: [198, 158, 124] } satisfies Surface, ruin: S.brick, lead: S.lead,
   }[look === 'ruin' ? 'ruin' : shape.wall ?? 'plaster'];
   const height = look === 'ruin' ? shape.height * 0.4 : shape.height;
   const pitched = typeof shape.roof === 'object' ? shape.roof : undefined;
-  const roof = look === 'ruin' ? S.brick : pitched ? roofSurface(pitched, S.tiles) : { tiles: S.tiles, flat: S.concrete, lead: S.lead, paving: S.paving, grass: S.grass }[typeof shape.roof === 'object' ? 'tiles' : shape.roof ?? 'tiles'];
+  const roof = look === 'ruin' ? S.brick : pitched ? roofSurface(pitched, S.tiles) : { tiles: S.tiles, flat: S.concrete, lead: S.lead, paving: S.paving, grass: S.grass, earth: TRODDEN }[typeof shape.roof === 'object' ? 'tiles' : shape.roof ?? 'tiles'];
   for (const [outer, ...holes] of rings) {
     if (!outer) continue;
     if (look === 'ruin') {
