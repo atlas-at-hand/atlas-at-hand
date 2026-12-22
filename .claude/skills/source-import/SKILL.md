@@ -673,6 +673,26 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Two tiles of the third-of-an-arc-second 3DEP grid, `n35w119` and `n34w119`, as GeoTIFFs in NAD83 with heights in metres above NAVD88. They join at 34 degrees north, inside the city's square, so `derivations/los_angeles/__init__.py` merges them with rasterio before cutting the square.
 
+### openstreetmap-florida-2026
+
+- Florida from Geofabrik (`north-america/us/florida`), as it was on 1 January 2026, 0.63 GB. Around Miami its buildings were imported in 2016 from the county's outlines, but without their years, so the houses come from the county itself.
+
+### miami-dade-buildings-2026
+
+- The county's ArcGIS service gives the outlines (`BuildingFootprintUBIDFolio_gdb`) as GeoJSON, 2,000 to a page, ordered by OBJECTID, with heights in feet and the roll's year. Ask for `maxAllowableOffset`, because the outlines have three corners at each corner of a house. A page past the last building is empty, and an error comes as JSON with status 200, so `importers/miami_dade_buildings.py` refuses a page without `features`. One page in ten failed that way: take its entry out of the lock file and fetch again, which gets only what the lock lacks.
+- A parcel of condominiums has no year there. Its first year comes from the roll (`PaGISView_gdb`), which the service counts by `PARENT_FOLIO`. The roll also names owners, so never ask for all its fields.
+- The county publishes the data as is, without a licence. Florida's law gives a county no copyright in its public records (Microdecisions v. Skinner, 2004), and that is why the record calls them public domain.
+- Years such as 9998 stand for unknown. A tower on the parcel of an old house carries the house's year.
+
+### noaa-shorelines-miami
+
+- NOAA's shoreline explorer serves one zip per sheet from `nsde.ngs.noaa.gov`; the older address `nosimagery.noaa.gov` does not answer. A sheet's zip holds the vectors of its whole project in an Access database, which `access-parser` reads through `uv run --no-project --with access-parser`. The field with a shape's name is `f_name` in some projects and `F_NAME` in others.
+- The dates in a zip's `.met` files are those of the scan in some, and of the survey in others.
+
+### usgs-3dep-13-miami-2026
+
+- One tile, `n26w081`, in NAD83 with heights in metres above NAVD88. Far out in the ocean it has no data.
+
 ### openstreetmap-louisiana-2026
 
 - Louisiana from Geofabrik (`north-america/us/louisiana/`; the old path answers 301), as it was on 1 January 2026. In the square of New Orleans it has about 551,000 building outlines, most of them the city's own footprints, imported in 2013 under CC0, with many sheds and garages. Few have `start_date`. Lake Pontchartrain and the Mississippi are `natural=water` areas, and there is no coastline in the square. The city's own footprints (data.nola.gov) have no years, so they add nothing.

@@ -1056,6 +1056,18 @@ The last capital of the emperors of Vietnam, from villages by the Perfume River 
 - **Speed** on an M1 MacBook with 8 GB while the map turns over the palace, in a large sharp window: 27 frames a second today (34 ms and 5.6 million triangles) and 25 in 1880 (38 ms, 5.8 million). It has not been measured on a real phone.
 - **Size:** 11 MB on disk for all dates. Deriving takes 160 seconds.
 
+## The city of Miami (2026-12-22)
+
+Miami from the Tequesta's village at the river's mouth in 500 BCE to today in 32 stages: the Miami Circle, Ponce de León, the Spanish missions of 1567 and 1743, settlers from the Bahamas, the Cape Florida Light, Fort Dallas and the Seminole wars, the plantation and the Village of Miami, the Brickells' store, Julia Tuttle, Flagler's railway and the city of 1896, the Royal Palm Hotel, Government Cut, the drainage of the Everglades, Collins's bridge and Miami Beach, Vizcaya, the made islands, the land boom, the hurricane of 1926, the flying boats, Art Deco and Liberty Square, the war, the Fontainebleau, the Cuban exiles, the motorway through Overtown, Mariel and the riots of 1980, the towers and the Metrorail, Hurricane Andrew, the boom of 2008, Surfside and the rising sea.
+
+- **What is known:** 155 landmarks, most on their outlines in OpenStreetMap, with heights from it, from articles or estimated. Today's 194,561 buildings are Miami-Dade County's outlines with its heights, 95 percent of its outlines with a year from the property roll. The shores of Biscayne Bay in 1928, 1935, 1945 and 1973 are the government's surveys. The ground is USGS 3DEP's bare ground at 10 metres.
+- **What is estimated:** the year the city reached each street block, from the oldest of today's buildings in it or from hand-drawn outlines for 1897 to 1920; 76,385 houses before today's along the blocks' edges; the bay's shores before 1928, which are the first surveys without the islands, fills and cuts that came later; the Tequesta's villages, the homesteads and the plantation; and the pine woods, mangroves, hammocks and marsh, which follow the height of today's ground.
+- **The bay:** 11 ages of shores. Land and houses on made islands are never older than the island. The new shape `deco` draws the Art Deco hotels.
+- **Known flaws:** the beach is a strip of bare ground of one width, and the ground between it and the first houses is grass. Dodge Island and the airport are green between their buildings. Blocks that the county draws as one, and for which OpenStreetMap has no towers, get one estimated tower on a low base. The canals north of the Little River and west of Coral Gables have guessed years. Coral Gables looks thin in 1925. The cruise ship is a stack of blocks.
+- **Shared code:** the motorways and the older houses of `los_angeles/` take another city's years and looks, and give Los Angeles the same houses as before. A tower of an `outline` can be `flat`, a plain block under a flat roof, for skyscrapers.
+- **Speed** on an M1 MacBook with 8 GB while the map turns over downtown: 41 frames a second today in a large sharp window (23 ms and 3.0 million triangles), 37 in 1930 (26 ms, 3.4 million) and 60 in a window of a phone's size. It has not been measured on a real phone.
+- **Size:** 14 MB on disk for all dates. Deriving takes 3 to 4 minutes, and took 8 while other cities were built on the same computer.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

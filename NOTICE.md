@@ -893,6 +893,20 @@ GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint Research Centre,
 CC BY 4.0), changed. The texts, landmarks and outlines in `content/new_orleans/`
 are the atlas's own.
 
+The houses, streets, waters and trees of Miami (`miami/` in a release) are
+derived from OpenStreetMap, under the Open Database License, and from
+Miami-Dade County's map of building outlines and its property appraiser's roll,
+public records of the county that it publishes as open data without a licence and
+without warranty. The older shores of Biscayne Bay come from the surveys of the
+U.S. Coast and Geodetic Survey and of NOAA's National Geodetic Survey, changed, and
+the heights of the ground from the 3D Elevation Program of the U.S. Geological
+Survey. Both are in the public domain. The years and heights of houses without a
+year come from GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint
+Research Centre, CC BY 4.0), changed. The houses, streets, waters and trees are
+under the Open Database License. The texts, landmarks and outlines in
+`content/miami/` are the atlas's own, but for the shores in `surveys.yaml`, which
+are in the public domain.
+
 The houses, streets, waters and trees of Uppsala (`uppsala/` in a release) are
 derived from OpenStreetMap, © OpenStreetMap contributors, under the Open Database
 License, and so are these. The heights and years of many of today's houses come

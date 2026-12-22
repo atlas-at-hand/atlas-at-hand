@@ -620,6 +620,11 @@ export type Shape =
   /** Huế (hue.ts). A bridge of steel arches in a row, with the numbers of the spans that lie in the river, and bronze urns in a row. */
   | { kind: 'bowstring'; length: number; spans: number; width: number; deck: number; height: number; down?: number[] }
   | { kind: 'urns'; count: number; spacing: number; height: number }
+  /** Miami (miami.ts). An Art Deco hotel with rounded corners, a shade over each row of windows and a fin or tower in the middle of its front up to `top`. */
+  | {
+      kind: 'deco'; width: number; depth: number; height: number; storeys: number; top?: number; round?: number; porch?: number;
+      colour?: 'white' | 'cream' | 'pink' | 'green' | 'blue' | 'yellow'; trim?: 'white' | 'pink' | 'green' | 'blue' | 'yellow' | 'dark';
+    }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte';
@@ -630,7 +635,8 @@ export type Shape =
       arcades?: number;
       minarets?: Minaret[];
       domes?: (Dome & { at: [number, number] })[];
-      towers?: { at: [number, number]; side: number; height: number }[];
+      /** Bell towers, or with `flat` plain square blocks in the outline's own wall under a flat roof, as in a skyscraper. */
+      towers?: { at: [number, number]; side: number; height: number; flat?: boolean }[];
     };
 
 /** The names of roof colours (ROOF_COLOURS in roofs.ts). */

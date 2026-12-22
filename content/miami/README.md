@@ -1,0 +1,13 @@
+# Miami
+
+The city of Miami: `uv run atlas derive miami` (3 to 4 minutes), after fetching `openstreetmap-florida-2026`, `miami-dade-buildings-2026`, `noaa-shorelines-miami`, `usgs-3dep-13-miami-2026`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`. Today's houses are the county's outlines with its heights and the years of its property roll, so most of their years are known. The county draws whole blocks downtown as one outline, which `modern.sharpened` takes apart with OpenStreetMap's buildings, or else into a base and one estimated tower. OpenStreetMap gives the streets, parks and water, and the outlines of the landmarks.
+
+The middle of the square lies downtown, so that Miami Beach up to Surfside, Key Biscayne, Coral Gables, the airport, Hialeah and Liberty City are all inside it.
+
+`content/miami/surveys.yaml` holds the shores of Biscayne Bay as the government surveyed them in 1928, 1935, 1945 and 1973 (`noaa-shorelines-miami`): for each year the ground it covers and the land in it. It was read once from the source's Access databases and simplified to 8 metres (see `importers/noaa_shorelines_miami.py`), and is not edited by hand. The survey called 1973 is of 1971 to 1975. `content/miami/geography.yaml` says in `shores` which surveys an age starts from, and in `filled`, `cuts`, `channels` and `dug` when each island, cut, stream and lake came or went. An island in `filled` is named by a point in it. The file also has the `zones` whose houses look different, the `growth` of the first town for four dates, the ground `cleared` for the Royal Palm Hotel, Overtown's renewal and Government Center, the Tequesta's `villages`, the `farms` before the railway, the first roads and the `hammocks`. The sand of the ocean beaches is two wide strips among the `streets`, one along the old shore and one along today's.
+
+Miami builds as Los Angeles does. `derivations/los_angeles/fabric.py` finds the street blocks, the year the city reached each and the houses before today's, with Miami's own looks. In `derivations/miami/`, `waters.py` makes the bay of each age, `modern.py` today's buildings, `fabric.py` the older houses, the Tequesta's villages and the homesteads, `trees.py` the pines, mangroves, hammocks and palms, and `roads.py` has the years of the motorways, which clear the houses on their ground.
+
+Streets on made ground start the year after the ground does (`roads.on_land`).
+
+The shape made for Miami is `deco` in `web/src/city/miami.ts`, the Art Deco hotel with its rounded corners, its shades over the windows and its fin. No house style is new: `painted`, the flats in pastel colours, `whitewashed`, `wooden` and `jutaku` come from other cities.

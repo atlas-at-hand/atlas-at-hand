@@ -69,7 +69,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "halletoren", "stadspoort", "raadhuis", "kerk", "kraan", "staakmolen",
          "ark", "darvoza", "samanid", "kalon", "chorminor", "toqi",
          "arg", "manar",
-         "bowstring", "urns"}
+         "bowstring", "urns",
+         "deco"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",

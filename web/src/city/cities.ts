@@ -343,6 +343,11 @@ export const CITIES = [
     home: { lat: 38.8890, lon: -77.0390, height: 4_200, tilt: 59, heading: 85 },
   },
   {
+    // From over the bay, the towers of downtown and Brickell on both sides of the river's mouth, with the port on the right.
+    id: 'miami', lat: 25.775, lon: -80.195, reach: 13_000,
+    home: { lat: 25.7705, lon: -80.1870, height: 3_200, tilt: 58, heading: -62 },
+  },
+  {
     id: 'los_angeles', lat: 34.05, lon: -118.24, reach: 13_000,
     home: { lat: 34.0520, lon: -118.2440, height: 3_000, tilt: 56, heading: 330 },
   },

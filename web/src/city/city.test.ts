@@ -336,6 +336,25 @@ describe('shapes', () => {
     expect(top(arg, 'ruin').high).toBeLessThan(whole.high);
   });
 
+  it('puts flat blocks on an outline, and bell towers with pointed roofs', () => {
+    const roof = (flat: boolean) => {
+      const out = new Solids();
+      const shape = { kind: 'outline', height: 10, wall: 'glass', roof: 'flat', towers: [{ at: [0, 0], side: 20, height: 100, flat }] } satisfies Shape;
+      addLandmark(out, { at: [0, 0, 0], turn: 0, outline: [[[[-30, -30], [30, -30], [30, 30], [-30, 30]]]], shape, phases: [{ from: 0, to: 1, look: 'whole' }] });
+      const view = new DataView(out.done());
+      const corners = Array.from({ length: out.count }, (_, i) => [0, 8].map((at) => view.getFloat32(i * SOLID_STRIDE + at, true)));
+      return Math.max(...corners.filter(([, z]) => z! > 99.9).map(([x]) => x!));
+    };
+    expect(roof(true)).toBeCloseTo(10);
+    expect(roof(false)).toBeLessThan(5);
+  });
+
+  it('builds an Art Deco hotel up to its fin', () => {
+    const hotel = { kind: 'deco', width: 20, depth: 40, height: 14, storeys: 4 } as const;
+    expect(highest(hotel)).toBeCloseTo(15.2, 1);
+    expect(highest({ ...hotel, top: 22, colour: 'pink', trim: 'green' })).toBeCloseTo(22, 1);
+  });
+
   it('raises the arches of Trường Tiền over its road, and lays a fallen span in the river', () => {
     const bridge: Shape = { kind: 'bowstring', length: 402, spans: 6, width: 6.2, deck: 7, height: 13.5 };
     expect(highest(bridge)).toBeGreaterThan(13);

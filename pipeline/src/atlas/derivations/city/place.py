@@ -360,6 +360,11 @@ HERAT = City("herat", 34.3350, 62.2000, first=-499, low=800.0, base=920.0)
 # finer ground in the middle.
 HUE = City("hue", 16.4640, 107.5870, first=-299)
 
+# At the mouth of the Miami River, so that the whole bay with Miami Beach and Key Biscayne to Cape Florida, Coral Gables, Hialeah's
+# race track and the airport lie on its ground, and downtown, Overtown, Brickell and the islands of the causeways on the finer
+# ground in the middle. Its story begins with the village of the Tequesta. No ground is higher than about 7 m.
+MIAMI = City("miami", 25.7750, -80.1950, first=-499)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
