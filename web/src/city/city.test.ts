@@ -512,6 +512,21 @@ describe('shapes', () => {
     expect(highest(pagoda, 'floor')).toBeLessThan(21);
   });
 
+  it('builds Uxmal as high as it was, and lets its roofs and towers of masks fall', () => {
+    const magician: Shape = { kind: 'adivino', width: 69, depth: 49, height: 28, temple: 6 };
+    expect(highest(magician)).toBeCloseTo(34, 0);
+    // The temple on its top still stood when it was a mound under trees.
+    expect(highest(magician, 'grass')).toBeLessThan(highest(magician));
+    const nunnery: Shape = { kind: 'range', width: 81, depth: 9, height: 7.6, doors: 11, base: 6, terrace: [92, 22], stair: 29, frieze: 'lattice', masks: true, stacks: [7, 5] };
+    expect(highest(nunnery)).toBeCloseTo(18.6, 0);
+    expect(highest(nunnery, 'grass')).toBeLessThan(highest(nunnery, 'ruin'));
+    const plain: Shape = { kind: 'range', width: 30, depth: 8, height: 5 };
+    expect(highest(plain)).toBeCloseTo(6, 0);
+    expect(highest(plain, 'ruin')).toBeLessThan(highest(plain) + 0.1);
+    expect(highest({ kind: 'portal', width: 9, depth: 4, height: 6, span: 4.3, base: 2 })).toBeCloseTo(8, 0);
+    expect(highest({ kind: 'chultun', diameter: 7 })).toBeLessThan(1);
+  });
+
   it.each<Shape>([
     { kind: 'peten', width: 60, depth: 60, height: 18, radial: true, top: 0.4, stair: 14 },
     { kind: 'kukulkan', width: 55.3, height: 24 },

@@ -480,6 +480,11 @@ NINEVEH = City("nineveh", 36.3550, 43.1500, first=-5999, low=100.0, base=230.0)
 # Climiti hills in the north-west to some 400 m. Its story begins with the villages of the first farmers.
 SYRACUSE = City("syracuse", 37.0790, 15.2660, first=-5499)
 
+# South-east of the ruins, so that all of Uxmal with its wall lies on the finer ground in the middle, and the causeway of 18 km by Nohpat to
+# Kabah and its arch, and Santa Elena beyond the hills, on the rest. Muna, 14 km to the north, lies beyond it. The plain at the foot of the
+# Puuc hills lies some 40 m up and the hills reach about 180 m. Its story begins with the first villages.
+UXMAL = City("uxmal", 20.3450, -89.7530, first=-499, base=50.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

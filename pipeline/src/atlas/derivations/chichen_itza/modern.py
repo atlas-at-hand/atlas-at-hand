@@ -25,10 +25,10 @@ ROAD, LEAST = 1923, 16
 SMALL, THATCHED = 45, 0.45
 
 
-def outlines(data_dir: Path, features: list[Feature], ruins: list) -> list[today.Outline]:
+def outlines(data_dir: Path, features: list[Feature], ruins: list, source: str = SOURCE_ID) -> list[today.Outline]:
     """Today's outlines, without those on a landmark's land or tagged as historic."""
     landmarks = shapely.STRtree(ruins)
-    return [row for row in baghdad.outlines(data_dir, features, set(), SOURCE_ID)
+    return [row for row in baghdad.outlines(data_dir, features, set(), source)
             if row.shape.area >= LEAST and not row.tags.get("historic") and not row.tags.get("ruins") and not len(landmarks.query(row.shape, predicate="intersects"))]
 
 

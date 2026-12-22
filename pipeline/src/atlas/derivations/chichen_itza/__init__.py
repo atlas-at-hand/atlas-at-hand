@@ -167,15 +167,15 @@ def _strips(plazas: list[dict]) -> list[dict]:
     return out
 
 
-def _paths(features: list) -> list[dict]:
-    """The footpaths of today between the ruins, trodden since the excavations began."""
+def _paths(features: list, middle: tuple[float, float] = (0.0, 0.0), reach: float = 3500, start: int = PATHS) -> list[dict]:
+    """The footpaths of today between the ruins, up to `reach` metres from `middle`, trodden since the excavations began."""
     out = []
     for f in features:
         if f.shape.geom_type != "LineString" or f.tags.get("highway") not in ("path", "footway", "track"):
             continue
         line = place.plane(f.shape)
-        if np.hypot(*line.centroid.coords[0]) < 3500 and line.length > 40:
-            out.append({"from": PATHS, "to": place.NOW, "width": 3.0, "surface": "earth", "points": np.round(np.array(line.simplify(1.5).coords), 1).tolist()})
+        if np.hypot(*np.subtract(line.centroid.coords[0], middle)) < reach and line.length > 40:
+            out.append({"from": start, "to": place.NOW, "width": 3.0, "surface": "earth", "points": np.round(np.array(line.simplify(1.5).coords), 1).tolist()})
     return out
 
 

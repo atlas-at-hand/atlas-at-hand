@@ -91,7 +91,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "mansard", "casa", "basamento", "torre", "conduit", "corbel",
          "malwiya", "samarran", "amma", "sulaybiyya", "viewmound",
          "gu", "zedi",
-         "assyrian", "hadba", "mawsili"}
+         "assyrian", "hadba", "mawsili",
+         "adivino", "range", "portal", "chultun"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -119,7 +120,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "mansard", "casa", "basamento",
          "samarran",
          "gu", "zedi",
-         "assyrian", "hadba", "mawsili"}
+         "assyrian", "hadba", "mawsili",
+         "adivino", "range", "portal", "chultun"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -155,7 +157,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "mansard": 4, "casa": 3, "basamento": 3, "conduit": 1, "corbel": 1,
           "malwiya": 4, "samarran": 4, "amma": 3, "sulaybiyya": 8,
           "gu": 3, "zedi": 3,
-          "assyrian": 3, "hadba": 2, "mawsili": 2}
+          "assyrian": 3, "hadba": 2, "mawsili": 2,
+          "adivino": 5, "range": 3, "portal": 2, "chultun": 1}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # How far the foot of the stair of a platform of Teotihuacan stands out before it (web/src/city/teotihuacan.ts).
@@ -313,6 +316,19 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return place.rectangle(x, y, shape["length"], shape["width"], turn)
     if kind == "torre":
         return place.rectangle(x, y, shape["side"], shape["side"], turn)
+    if kind == "adivino":
+        # The stairs reach out before it and behind (web/src/city/uxmal.ts).
+        front = shape["depth"] * 0.4 + shape["height"] * 0.363 if shape.get("mouth", True) else shape["depth"] / 2
+        return place.rectangle(*_ahead(x, y, turn, (front - shape["depth"] * 0.54) / 2), shape["width"], front + shape["depth"] * 0.54, turn)
+    if kind == "range":
+        wide, deep = shape.get("terrace") or (shape["width"] + 3, shape["depth"] + 3)
+        out = shape.get("base", 1)
+        return place.rectangle(*_ahead(x, y, turn, out / 2), wide, deep + out, turn)
+    if kind == "portal":
+        out = shape.get("base", 1.5) * 2 + 5
+        return place.rectangle(x, y, shape["width"] + out, shape["depth"] + out, turn)
+    if kind == "chultun":
+        return shapely.Point(x, y).buffer(shape["diameter"] / 2, quad_segs=5)
     if kind in ("ballcourt", "pelota"):
         return place.rectangle(x, y, shape["width"], shape["length"], turn)
     if kind == "baroque" and shape.get("atrium"):
@@ -616,6 +632,14 @@ def top(shape: dict) -> float:
         highs.append(shape["height"] + shape["temple"][2])
     if shape["kind"] == "hypostyle":
         highs.append(shape.get("base", 1) + shape["height"])
+    if shape["kind"] == "adivino":
+        highs.append(shape["height"] + shape["temple"])
+    if shape["kind"] == "range":
+        highs.append(shape.get("base", 1) + shape["height"] + max((shape.get("stacks") or (0, 0))[1], (shape.get("gables") or (0, 0))[1]))
+    if shape["kind"] == "portal":
+        highs.append(shape.get("base", 1.5) + shape["height"])
+    if shape["kind"] == "chultun":
+        highs.append(0.5)
     if shape["kind"] == "puuc":
         highs.append(shape.get("base", 0.6) + shape["height"] + max(shape.get("comb", 0), (shape.get("upper") or (0, 0, 0))[2]))
     if shape["kind"] == "mansard":

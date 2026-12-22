@@ -66,6 +66,7 @@ import { estelas, peten, platform, twins, vaulted } from './tikal';
 import { caracol, dais, guerreros, hypostyle, kukulkan, pelota, puuc } from './chichen';
 import { aedicula, crossdomes, necropolis } from './ephesus';
 import { assyrian, hadba, mawsili } from './nineveh';
+import { adivino, chultun, portal, range } from './uxmal';
 import { hittite } from './hattusa';
 import { basamento, casa, conduit, corbel, mansard, torre } from './palenque';
 import { harappan, khuhi, thul } from './mohenjo';
@@ -419,6 +420,10 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'assyrian': return assyrian(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'hadba': return hadba(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'mawsili': return mawsili(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'adivino': return adivino(out, shape, look);
+    case 'range': return range(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'portal': return portal(out, shape, look);
+    case 'chultun': return chultun(out, shape, look);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
