@@ -1360,10 +1360,10 @@ The first capital of a united Egypt with the cemeteries of its people on the edg
 - **What is estimated:** the whole living town, its wall, all streets, the villages, the harbours, the first temple of Ptah, all of the great temple but its west hall, the years in which casings and temples went, and the line and years of every old bed of the Nile.
 - **The river:** two beds before today's, after the Survey of Memphis, and a western arm along the pyramids that shrinks in three steps, after an article of 2024 on the Ahramat Branch. The temples in the valley stand at its water.
 - **Debated, and said so in the texts:** who founded the city, what the White Walls were, where the port of Peru-nefer lay, when Alexander was crowned, and how many people lived here: published figures for the Old Kingdom go from 6,000 to 30,000.
-- **The seam with Cairo:** the two squares meet at about 29.917 N. Giza belongs to Cairo. SEAMTEXT
-- **Known flaws:** the summer flood is not drawn, nor that the plain has risen by several metres. The deep shaft of Zawyet el-Aryan and the galleries under the desert show only as doors or low ground.
+- **The seam with Cairo:** the two squares meet at about 29.917 N. Giza belongs to Cairo. The map shows the nearer of the two, so Cairo takes over on the way north to Giza, and at the edge of each square the ground fades into the plain map.
+- **Known flaws:** the summer flood is not drawn, nor that the plain has risen by several metres. Quarries of our time at Dahshur and Tura lie in the ground at all dates. The deep shaft of Zawyet el-Aryan and the galleries under the desert show only as doors or low ground.
 - **Speed:** SPEEDTEXT
-- **Size:** SIZETEXT
+- **Size:** 11 MB in 164 tiles with 353,498 houses and 36,351 trees. The derivation takes 76 seconds on an idle computer and took 217 on a busy one.
 
 ## Not decided here
 
