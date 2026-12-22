@@ -214,6 +214,10 @@ const STYLES: Style[] = [
   // flat roofs of earth on beams)
   style(MATERIAL.plain, 0, 0, some('#a86c4c', '#b37553', '#9d6446', '#b98061', '#ab7250', '#c2946f', '#a5704f', '#bfa07a'),
     { flats: some('#b3966f', '#a88b66', '#bca27c', '#9f835f', '#b59c78') }),
+  // minoan (the town houses of Knossos: plaster in pale and warm colours between beams of timber, two or three floors under flat
+  // roofs, as on the plaques of the Town Mosaic)
+  style(MATERIAL.timber, 2.8, 3, some('#e2d2ae', '#d9c49a', '#e8dcc0', '#d2b888', '#dcb898', '#cfb48c', '#e4d6b8'),
+    { flats: some('#bfa983', '#b39d78', '#c8b48f', '#ab9570') }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, of a tree, and of a house drawn as a block. */

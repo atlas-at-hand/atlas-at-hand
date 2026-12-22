@@ -75,7 +75,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "apadana", "takht", "crag", "cruciform", "relief", "kaba", "tentcity",
          "megaron", "ramp", "trench", "horse",
          "rockcut", "nabtemple", "colonnades",
-         "harappan", "khuhi", "thul"}
+         "harappan", "khuhi", "thul",
+         "minoan", "kouloura", "theatral", "horns", "lobed"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -90,7 +91,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "apadana", "tentcity",
          "megaron",
          "nabtemple", "colonnades",
-         "harappan", "thul"}
+         "harappan", "thul",
+         "minoan", "theatral"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -112,7 +114,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "apadana": 3,
           "megaron": 2,
           "nabtemple": 5, "colonnades": 2,
-          "harappan": 1, "thul": 3}
+          "harappan": 1, "thul": 3,
+          "minoan": 1, "kouloura": 1, "theatral": 1, "lobed": 3}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # Banks of seats on a slope, with a level floor in front.
@@ -162,7 +165,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         a, r = np.radians(turn), shape["curve"]
         return shapely.union_all([place.rectangle(x, y, shape["width"], shape["depth"], turn),
                                   place.rectangle(x + np.sin(a) * (shape["depth"] / 2 + r * 0.25), y + np.cos(a) * (shape["depth"] / 2 + r * 0.25), 2 * r, r * 0.5, turn)])
-    if kind in ("tholos", "rotunda", "playhouse", "tent", "mast", "minar", "petals", "spindle", "dovecote", "menar", "torreon", "windmill", "observatory", "kalon", "manar", "khuhi"):
+    if kind in ("tholos", "rotunda", "playhouse", "tent", "mast", "minar", "petals", "spindle", "dovecote", "menar", "torreon", "windmill", "observatory", "kalon", "manar", "khuhi", "kouloura", "lobed"):
         return shapely.Point(x, y).buffer(shape["diameter"] / 2 + shape.get("aisle", 0))
     if kind == "drum":
         return place.rectangle(x, y, shape["base"], shape["base"], turn) if shape.get("base") else shapely.Point(x, y).buffer(shape["diameter"] / 2 + 4)
@@ -199,6 +202,8 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
                 "campanile", "giotto"):
         # A gate of two towers stands across the way.
         return place.rectangle(x, y, shape["side"] + shape.get("pair", 0), shape["side"], turn)
+    if kind == "horns":
+        return place.rectangle(x, y, shape["width"] + 1, shape["width"] * 0.22 + 1, turn)
     if kind == "teocalli":
         # The stair stands out of the front.
         out = max(0.0, shape["depth"] * (TEOCALLI_TOP[1] / 2 - 0.04) + max(shape["height"] * TEOCALLI_RUN, 4) - shape["depth"] / 2)

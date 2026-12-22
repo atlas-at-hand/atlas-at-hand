@@ -712,6 +712,28 @@ export type Shape =
   | { kind: 'khuhi'; diameter: number; height: number }
   /** A Buddhist stupa: a plinth `width` by `depth` and `plinth` high, and a dome `diameter` across with a parasol up to `height`. */
   | { kind: 'thul'; width: number; depth: number; plinth: number; diameter: number; height: number }
+  /**
+   * A palace, a villa or a town house of Minoan Crete (knossos.ts) on a ground `width` by `depth`. `blocks` are its parts from its
+   * middle, each with a height of its own, `restored` those built up in concrete by Arthur Evans, on posts where the last number is 1. `court` is a
+   * paved court, `wells` are light wells, and a row of `columns` runs along the depth where `along` says so.
+   */
+  | {
+      kind: 'minoan'; width: number; depth: number; height: number;
+      blocks?: [x: number, y: number, width: number, depth: number, height: number][];
+      restored?: [x: number, y: number, width: number, depth: number, height: number, posts?: number][];
+      court?: [x: number, y: number, width: number, depth: number]; wells?: [x: number, y: number, width: number, depth: number][];
+      columns?: { at: [x: number, y: number]; length: number; count: number; height: number; along?: boolean; low?: number }[];
+      horns?: boolean; relief?: boolean;
+    }
+  /** A round pit walled with rubble in the west court of a Minoan palace. */
+  | { kind: 'kouloura'; diameter: number; height: number }
+  /** A paved place with rows of shallow steps on two sides. */
+  | { kind: 'theatral'; width: number; depth: number; height: number }
+  /** A great pair of horns of limestone, the sign of a Minoan shrine. */
+  | { kind: 'horns'; width: number; height: number }
+  /** The Morosini fountain of Candia: a basin of eight lobes, four lions and a bowl on their backs, once with a statue. */
+  | { kind: 'lobed'; diameter: number; height: number; statue?: boolean }
+  /** A tree in a walled place, as Minoan rings show it. */
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';

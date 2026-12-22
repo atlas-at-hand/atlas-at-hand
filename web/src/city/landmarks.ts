@@ -53,6 +53,7 @@ import { degah, shikhara, stupa } from './kathmandu';
 import { sahel } from './timbuktu';
 import { hittite } from './hattusa';
 import { harappan, khuhi, thul } from './mohenjo';
+import { horns, kouloura, lobed, minoan, theatral } from './knossos';
 import { octagon, portico, sheds, shrine } from './portico';
 import { ragged } from './ruins';
 import { cavea, stade } from './seats';
@@ -329,6 +330,11 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'harappan': return harappan(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'khuhi': return khuhi(out, shape);
     case 'thul': return thul(out, shape, look);
+    case 'minoan': return minoan(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'kouloura': return kouloura(out, shape, look);
+    case 'theatral': return theatral(out, shape, look);
+    case 'horns': return horns(out, shape);
+    case 'lobed': return lobed(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

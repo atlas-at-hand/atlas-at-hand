@@ -420,6 +420,11 @@ export const CITIES = [
     id: 'havana', lat: 23.128, lon: -82.365, reach: 13_000,
     home: { lat: 23.1395, lon: -82.3530, height: 2_100, tilt: 60, heading: 225 },
   },
+  {
+    // From over the south of the palace, up the central court, with the town on the hill and Heraklion and the sea behind.
+    id: 'knossos', lat: 35.3100, lon: 25.1550, reach: 13_000,
+    home: { lat: 35.2965, lon: 25.1634, height: 700, tilt: 58, heading: 10 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

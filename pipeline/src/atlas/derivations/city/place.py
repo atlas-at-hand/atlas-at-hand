@@ -394,6 +394,11 @@ PETRA = City("petra", 30.3290, 35.4430, first=-6999, low=100.0, base=900.0, step
 # Dokri and the Indus lie within 6 km, and Larkana 26 km to the north is too far. The plain lies about 47 m up.
 MOHENJO_DARO = City("mohenjo_daro", 27.3290, 68.1380, first=-2799, base=47.0)
 
+# Between the palace on the hill of Kephala and Candia's walls, so that the palace and its town lie on the finer ground in the middle, and
+# Heraklion with its harbour, Poros-Katsambas and Amnisos on the coast, Mount Juktas (811 m), Archanes and Anemospilia on the rest. It all
+# lies east of 25.0 E, where the stored tile of heights begins. The story begins with the farmers of about 7000 BCE.
+KNOSSOS = City("knossos", 35.3100, 25.1550, first=-6999)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

@@ -460,6 +460,38 @@ describe('shapes', () => {
     expect(highest({ kind: 'horse', width: 4.5, depth: 11, height: 12.5 })).toBeCloseTo(12.5, 1);
   });
 
+  it('builds the palace of Knossos room by room, in concrete where Evans rebuilt it, and sinks the pits of its west court', () => {
+    const pieces = (shape: Shape, look: Look) => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 30], turn: 0, shape, phases: [{ from: 0, to: 1, look }] });
+      return out.count;
+    };
+    const wing: Shape = { kind: 'minoan', width: 22, depth: 11, height: 7, blocks: [[0, 0, 22, 11, 7]], restored: [[0, 0, 22, 11, 7]], wells: [[7, 0, 4.5, 5]], columns: [{ at: [-2, -5], length: 8, count: 3, height: 4.2 }] };
+    const court: Shape = { kind: 'minoan', width: 28, depth: 53, height: 0.4, blocks: [], court: [0, 0, 28, 53] };
+    const north: Shape = { kind: 'minoan', width: 24, depth: 17, height: 8, relief: true, blocks: [[-9, 0, 6, 17, 8], [9, 0, 6, 17, 8]], restored: [[-9, 0, 6, 17, 8]] };
+    // The rim around the light well stands a little over the roof.
+    expect(highest(wing)).toBeGreaterThan(7);
+    expect(highest(wing)).toBeLessThan(8);
+    expect(highest(wing, 'early')).toBeLessThan(highest(wing));
+    expect(highest(wing, 'floor')).toBeLessThan(2);
+    // What Evans rebuilt stands again from the year he did it, and what he did not keeps its footings.
+    expect(highest(wing, 'castle')).toBeCloseTo(7, 1);
+    expect(highest({ ...wing, restored: undefined, columns: undefined }, 'castle')).toBeLessThan(2);
+    expect(highest(wing, 'ruin')).toBeLessThan(5.5);
+    // A court is paving alone, and grass over a building is a low mound.
+    expect(highest(court)).toBeLessThan(1);
+    expect(highest(wing, 'grass')).toBeLessThan(1);
+    expect(highest(north)).toBeCloseTo(8, 0);
+    const pit: Shape = { kind: 'kouloura', diameter: 5.2, height: 0.8 };
+    expect(highest(pit)).toBeCloseTo(0.8, 1);
+    expect(pieces(pit, 'grass')).toBe(0);
+    expect(highest({ kind: 'theatral', width: 28, depth: 17, height: 4 })).toBeGreaterThan(4);
+    expect(highest({ kind: 'horns', width: 3.4, height: 2.2 })).toBeCloseTo(2.5, 1);
+    const fountain: Shape = { kind: 'lobed', diameter: 12, height: 4.2 };
+    expect(highest(fountain)).toBeCloseTo(4.2, 1);
+    expect(highest({ ...fountain, statue: true })).toBeGreaterThan(6);
+  });
+
   it('stands the towers of a turned castle east and north of its place, where the pipeline put them, with square ones along the walls', () => {
     const fort: Shape = { kind: 'fort', wall: 8, towers: [[100, 0, 10, 20], [100, 40, 10, 20], [140, 40, 10, 20]] };
     const corners = (shape: Shape, turn: number) => {
