@@ -98,6 +98,7 @@ from atlas.importers import (
     osm_zimbabwe,
     osm_mazowieckie,
     gugik_nmt_warsaw,
+    osm_koeln,
     osm_lithuania,
     osm_henan,
     overture,
@@ -148,6 +149,7 @@ from atlas.importers import (
     osm_florida,
     usgs_3dep_miami,
     miami_dade_buildings,
+    microsoft_buildings,
     noaa_shorelines_miami,
 )
 
@@ -247,9 +249,11 @@ DOWNLOADS = {
     osm_zimbabwe.SOURCE_ID: osm_zimbabwe.DOWNLOADS,
     osm_mazowieckie.SOURCE_ID: osm_mazowieckie.DOWNLOADS,
     gugik_nmt_warsaw.SOURCE_ID: gugik_nmt_warsaw.DOWNLOADS,
+    osm_koeln.SOURCE_ID: osm_koeln.DOWNLOADS,
     osm_lithuania.SOURCE_ID: osm_lithuania.DOWNLOADS,
     osm_henan.SOURCE_ID: osm_henan.DOWNLOADS,
     **overture.DOWNLOADS,
+    **microsoft_buildings.DOWNLOADS,
     plateau.SOURCE_ID: plateau.DOWNLOADS,
     plateau_kyoto.SOURCE_ID: plateau_kyoto.DOWNLOADS,
     sahara_edge.SOURCE_ID: sahara_edge.DOWNLOADS,

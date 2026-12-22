@@ -137,8 +137,9 @@ def rafts(geography: dict, water: shores.Waters, seed: int = 1851) -> list[Build
     return out
 
 
-def towns(geography: dict, features: list[Feature], closed: BaseGeometry, seed: int = 1783) -> list[Building]:
-    """The quarters of the walled towns, the palaces, and the Chinese and later quarters, laid out between today's lanes."""
+def towns(geography: dict, features: list[Feature], closed: BaseGeometry, seed: int = 1783, turns: tuple[int, ...] = TURNS) -> list[Building]:
+    """The quarters of the walled towns, the palaces, and the Chinese and later quarters, laid out between today's lanes. The houses
+    changed in the years `turns` when the city did, as Sukhothai's did in others."""
     styles = {entry["name"]: [(place.year(y), s) for y, s in entry["styles"]] for entry in geography["towns"]}
     found = filled(quarters(geography["towns"], lot=LOT))
     lanes_ = lanes(features, shapely.union_all([q.area for q in found]), half=2.0)
@@ -147,7 +148,7 @@ def towns(geography: dict, features: list[Feature], closed: BaseGeometry, seed: 
         style = [s for year, s in styles[quarter.name] if year <= start][-1:] or [styles[quarter.name][0][1]]
         return house(style[0], shape, start, end, rng)
 
-    return laid_out(found, shapely.union_all([closed, lanes_]), geography["gardens"], build, turns=TURNS, rng=np.random.default_rng(seed), lot=LOT,
+    return laid_out(found, shapely.union_all([closed, lanes_]), geography["gardens"], build, turns=turns, rng=np.random.default_rng(seed), lot=LOT,
                     block=2200, lasts=LASTS)
 
 
@@ -187,7 +188,7 @@ def _shrunk(shape: shapely.Polygon, rng: np.random.Generator, long: float, deep:
     return form if form.geom_type == "Polygon" and form.area > 12 else shape
 
 
-def villages(geography: dict, closed: BaseGeometry, features: list[Feature], seed: int = 1700) -> list[Building]:
+def villages(geography: dict, closed: BaseGeometry, features: list[Feature], seed: int = 1700, turns: tuple[int, ...] = TURNS) -> list[Building]:
     """Villages at the places that keep their names, strung along the nearest canal, each of its own size and shape."""
     rng = np.random.default_rng(seed)
     lines = [f for f in features if f.shape.geom_type == "LineString" and f.tags.get("waterway") in WATERS and f.tags.get("name")]
@@ -203,7 +204,7 @@ def villages(geography: dict, closed: BaseGeometry, features: list[Feature], see
     def build(quarter: Quarter, shape: shapely.Polygon, start: int, end: int, rng: np.random.Generator) -> Building:
         return stilt(_shrunk(shape, rng, rng.uniform(0.45, 0.7), None), start, end, rng, 0.1 if start < 1800 else 0.25)
 
-    return laid_out(entries, closed, [], build, turns=TURNS, rng=rng, lot=340, block=1800, lasts=LASTS)
+    return laid_out(entries, closed, [], build, turns=turns, rng=rng, lot=340, block=1800, lasts=LASTS)
 
 
 def farms(features: list[Feature], water: BaseGeometry, near: BaseGeometry, data_dir: Path, seed: int = 1855) -> list[Building]:

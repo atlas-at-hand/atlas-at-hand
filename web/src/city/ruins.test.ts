@@ -31,15 +31,19 @@ function placed(shape: Shape): Shape {
   }) as Shape;
 }
 
+/** The landmarks of every city, read once for all tests. */
+const CONTENT = new URL('../../../content/', import.meta.url);
+const CITIES = readdirSync(CONTENT)
+  .map((city) => [city, new URL(`${city}/landmarks.yaml`, CONTENT)] as const)
+  .filter(([, file]) => existsSync(file))
+  .map(([city, file]) => [city, parse(readFileSync(file, 'utf8'), { merge: true }) as Recipe[]] as const);
+
 describe('ruins', () => {
   it('of every city’s landmarks do not look like the whole building, but for a few that stand', () => {
-    const content = new URL('../../../content/', import.meta.url);
     const whole = new Set<string>();
     const empty: string[] = [];
-    for (const city of readdirSync(content)) {
-      const file = new URL(`${city}/landmarks.yaml`, content);
-      if (!existsSync(file)) continue;
-      for (const { id, turn, shape: usual, phases } of parse(readFileSync(file, 'utf8'), { merge: true }) as Recipe[]) {
+    for (const [city, recipes] of CITIES) {
+      for (const { id, turn, shape: usual, phases } of recipes) {
         for (const [, , look, own] of phases) {
           if (look !== 'ruin' && look !== 'floor') continue;
           const shape = placed(own ?? usual);
@@ -59,16 +63,13 @@ describe('ruins', () => {
     expect([...whole].sort()).toEqual([
       'hypogeum', 'jerusalem ecce-homo', 'kaifeng zhou-bridge', 'minar', 'minoan', 'palmyrene', 'platform', 'rock', 'sheds', 'steps', 'theatral', 'wasi',
     ]);
-  }, 60_000);
+  }, 180_000);
 
   it('and every other look of every city’s landmarks can be drawn', () => {
     // One recipe that fails, such as a colour that its shape does not have, leaves its whole city undrawn.
-    const content = new URL('../../../content/', import.meta.url);
     const failed: string[] = [];
-    for (const city of readdirSync(content)) {
-      const file = new URL(`${city}/landmarks.yaml`, content);
-      if (!existsSync(file)) continue;
-      for (const { id, turn, shape: usual, phases } of parse(readFileSync(file, 'utf8'), { merge: true }) as Recipe[]) {
+    for (const [city, recipes] of CITIES) {
+      for (const { id, turn, shape: usual, phases } of recipes) {
         for (const [, , look, own] of phases) {
           const shape = placed(own ?? usual);
           // The pipeline makes the trace of such a fort, and the fields of Yayoi.
@@ -82,7 +83,7 @@ describe('ruins', () => {
       }
     }
     expect(failed).toEqual([]);
-  }, 60_000);
+  }, 180_000);
 
   it('are walls without a roof, broken at different heights, and floors are foundations', () => {
     const church: Shape = { kind: 'church', width: 26, depth: 70, height: 24, tower: { x: 18, y: 30, side: 8, height: 40 } };

@@ -13,7 +13,7 @@ You need a free GitHub account, nothing more.
 - **Coasts, ice, landscape, a city, a text or a figure:** open a [correction](https://github.com/atlas-at-hand/atlas-at-hand/issues/new?template=correction.yml).
 - **States, borders, peoples, wars or place names:** these come from World at War. Open a [correction there](https://github.com/atlas-at-hand/world-at-war/issues/new?template=correction.yml).
 - **Something on the site is broken:** open a [bug report](https://github.com/atlas-at-hand/atlas-at-hand/issues/new?template=bug.yml).
-- **A data source the atlas should use:** [suggest it](https://github.com/atlas-at-hand/atlas-at-hand/issues/new?template=source.yml). Its licence must let the atlas publish what it makes from it: public domain, CC0, CC BY, CC BY-SA, ODbL or OGL.
+- **A data source the atlas should use:** [suggest it](https://github.com/atlas-at-hand/atlas-at-hand/issues/new?template=source.yml). Its licence must let the atlas publish what it makes from it: public domain, CC0, CC BY, CC BY-SA, ODbL, OGL or CDLA Permissive 2.0.
 - **A question or an idea:** start a [discussion](https://github.com/atlas-at-hand/atlas-at-hand/discussions).
 
 ## Changing the code or the content

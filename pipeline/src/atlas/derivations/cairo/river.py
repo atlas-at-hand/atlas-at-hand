@@ -104,8 +104,8 @@ def relief(surface: ground.Ground, bare: ground.Ground, water: BaseGeometry, mou
     The model of heights holds the pyramids as hills. What lies around them says how high the ground is under them.
     """
     grids = []
-    for raw, grid, half in ((surface.all, bare.all, place.HALF), (surface.inner, bare.inner, place.INNER)):
-        x, y = ground.centres(half, grid.shape[0])
+    for raw, grid, half, middle in ((surface.all, bare.all, place.HALF, (0.0, 0.0)), (surface.inner, bare.inner, place.INNER, surface.fine)):
+        x, y = ground.centres(half, grid.shape[0], middle)
         wet = shapely.contains_xy(water, x.ravel(), y.ravel()).reshape(x.shape)
         out = grid.copy()
         if wet.any():
@@ -119,10 +119,10 @@ def relief(surface: ground.Ground, bare: ground.Ground, water: BaseGeometry, mou
                 continue
             ring = shapely.get_coordinates(mound.buffer(25).exterior.segmentize(25))
             cell = 2 * half / grid.shape[0]
-            column, row = (np.clip(((v + half) / cell).astype(int), 0, grid.shape[0] - 1) for v in (ring[:, 0], -ring[:, 1]))
+            column, row = (np.clip(((v + half) / cell).astype(int), 0, grid.shape[0] - 1) for v in (ring[:, 0] - middle[0], middle[1] - ring[:, 1]))
             # A sloping plane through the ground around the mound.
             rows = np.column_stack([ring, np.ones(len(ring))])
             plane, *_ = np.linalg.lstsq(rows, out[row, column], rcond=None)
             out[inside] = plane[0] * x[inside] + plane[1] * y[inside] + plane[2]
         grids.append(out)
-    return ground.Ground(*grids)
+    return ground.Ground(*grids, surface.fine)
