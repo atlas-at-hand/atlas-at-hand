@@ -61,6 +61,10 @@ KINDS = ("hut", "house", "insula", "brick", "domus", "medieval", "tower", "palaz
          "swedish_log", "swedish_red", "swedish_plastered", "danish_thatched", "danish_tiled", "danish_brick",
          "tuscan",
          "flemish", "flemish_wooden",
+         "nabataean", "tent",
+         "harappan",
+         "teotihuacano",
+         "roofless",
          "quincha")
 KIND = {name: i for i, name in enumerate(KINDS)}
 # Styles whose HIP roof over four corners web/src/city/tiles.ts draws as a gable instead: a ridge along the two longer

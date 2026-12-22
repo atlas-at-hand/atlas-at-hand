@@ -164,8 +164,15 @@ uniform vec4 yardsAround;
 uniform float green;
 // 1 where only the land that the river waters is green, and desert lies around it.
 uniform float dry;
+// How far that land has gone back to bare ground, except where fields and woods are today.
+uniform float withered;
 // 1 where fields climb slopes.
 uniform float slopes;
+// The two colours of the bare rock in the desert, where the city's own differs, and between which places east of the middle
+// (west, east, and how softly it ends) it lies. A width of 0 leaves it out.
+uniform vec3 rockPale;
+uniform vec3 rockDark;
+uniform vec3 rockBelt;
 // How much sand lies at the banks of the water.
 uniform float banks;
 // How far from the middle quays take the sand from the banks.
@@ -381,8 +388,15 @@ void main() {
     vec3 sand = mix(vec3(0.75, 0.65, 0.48), vec3(0.67, 0.57, 0.42), smoothstep(0.3, 0.7, clouds(at.xy / 420.0)));
     sand *= 0.92 + 0.10 * tufts + 0.06 * blades;
     vec3 rock = mix(vec3(0.72, 0.64, 0.50), vec3(0.60, 0.52, 0.40), smoothstep(0.35, 0.65, noise(vec2(at.z / 4.0, length(at.xy) / 300.0))));
+    if (rockBelt.y > rockBelt.x) {
+      // Layers of the city's own rock, and sand of the same colour, thinner, between them.
+      float own = smoothstep(rockBelt.x - rockBelt.z, rockBelt.x + rockBelt.z, at.x + 500.0 * (patches - 0.5)) * smoothstep(rockBelt.y + rockBelt.z, rockBelt.y - rockBelt.z, at.x + 500.0 * (patches - 0.5));
+      vec3 layers = mix(rockPale, rockDark, smoothstep(0.3, 0.7, noise(vec2(at.z / 7.0, length(at.xy) / 260.0)))) * (0.92 + 0.1 * tufts + 0.06 * blades);
+      rock = mix(rock, layers, own);
+      sand = mix(sand, mix(sand, rockPale, 0.55), own);
+    }
     sand = mix(sand, rock, smoothstep(0.985, 0.93, normal.z));
-    soil = mix(sand, soil, max(valley, wooded * modern));
+    soil = mix(sand, soil, max(valley * (1.0 - withered * (1.0 - fieldsNow)), wooded * modern));
   }
   // The low ground by the river was marsh until it was drained.
   float low = marsh * (1.0 - dry) * (1.0 - smoothstep(wetland.x, wetland.y, at.z)) * (1.0 - smoothstep(wetland.z, wetland.w, length(at.xy)));
