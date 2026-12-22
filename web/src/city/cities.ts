@@ -505,6 +505,11 @@ export const CITIES = [
     id: 'nineveh', lat: 36.355, lon: 43.15, reach: 13_000,
     home: { lat: 36.3575, lon: 43.1525, height: 2_300, tilt: 60, heading: 45 },
   },
+  // Between the ancient town and New Corinth, so that Acrocorinth and both seas lie on its ground. It opens over the forum, the temple and the rock.
+  {
+    id: 'corinth', lat: 37.913, lon: 22.898, reach: 13_000,
+    home: { lat: 37.9035, lon: 22.8785, height: 2_300, tilt: 62, heading: 200 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

@@ -480,6 +480,11 @@ NINEVEH = City("nineveh", 36.3550, 43.1500, first=-5999, low=100.0, base=230.0)
 # Climiti hills in the north-west to some 400 m. Its story begins with the villages of the first farmers.
 SYRACUSE = City("syracuse", 37.0790, 15.2660, first=-5499)
 
+# Between the ancient town and New Corinth, so that ancient Corinth, Acrocorinth, the harbour of Lechaion and most of today's town lie on the
+# finer ground in the middle, and the Isthmus with its canal, Isthmia, Kenchreai, Loutraki and Cleonae on the rest. Its story begins with
+# the first farmers. Acrocorinth rises to 575 m and the hills of Gerania to almost 1,070 m inside the square.
+CORINTH = City("corinth", 37.9130, 22.8980, first=-6499)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

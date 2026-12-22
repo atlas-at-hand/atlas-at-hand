@@ -1141,6 +1141,8 @@ export interface CityIndex {
   first_year: number;
   ground: string;
   inner_ground: string;
+  /** The heights of the whole ground before a year in which people changed the land itself, such as by cutting a canal through it. */
+  ground_before?: { until: number; path: string };
   cover: string;
   land: string;
   /** The same pictures with half the cells each way, for phones. Releases before 2026-12-18 have none. */

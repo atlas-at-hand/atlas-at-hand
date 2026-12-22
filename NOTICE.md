@@ -878,6 +878,20 @@ GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY 4.0),
 changed. The texts, landmarks and outlines in `content/samarra/` are the atlas's
 own, under CC BY-SA 4.0.
 
+The houses, streets, waters and trees of Corinth (`corinth/` in a release) are
+derived from OpenStreetMap and from the buildings of the Overture Maps
+Foundation, which joins data of OpenStreetMap and Microsoft, under the Open
+Database License, and so are these. The heights of the ground come from the same
+Copernicus WorldDEM-30 as at Constantinople, with the same terms, and the years of
+many of today's houses from GHS-BUILT-S R2023A (European Commission, Joint
+Research Centre, CC BY 4.0), changed. In `content/corinth/`, the city walls,
+Acrocorinth, the harbour basin, the direction and spacing of the Roman streets,
+Hadrian's aqueduct and the places and plans of many buildings are adapted from
+the geographic data of Corinth Excavations, American School of Classical Studies
+at Athens, by James Herbst (CC BY-SA 4.0), and the streets of the Ottoman village
+from its copy of the plan of 1829 by Peytier and others. The rest of that folder
+is the atlas's own. All of it is under CC BY-SA 4.0.
+
 The houses, streets, canals and trees of Herat (`herat/` in a release) are
 derived from OpenStreetMap, under the Open Database License, and so are these.
 The heights of the ground come from the same Copernicus WorldDEM-30 as at

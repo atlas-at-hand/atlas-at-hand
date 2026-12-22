@@ -47,16 +47,17 @@ describe('ruins', () => {
           if (shape.kind === 'bastions') continue;
           const left = built(shape, look, { turn, own: own !== undefined });
           if (!left.count) empty.push(`${city} ${id}`);
+          // A base or a stump that a recipe gives for the ruin is low enough to tell.
+          if (own && top(left) < top(built(placed(usual), 'whole', { turn })) * 0.75) continue;
           if (same(left, built(shape, 'whole', { turn }))) whole.add(['arch', 'block', 'column'].includes(shape.kind) ? `${city} ${id}` : shape.kind);
         }
       }
     }
     // These two tombs were pulled down to the ground in 2012.
     expect(empty).toEqual(['timbuktu attouaty', 'timbuktu el-micky']);
-    // Mounds, tombs cut into the rock, fountains and gates of the Inca, a core of rubble, ramparts, platforms of bare stone, a low bridge, steps for foundations, the vaulted tanks of Carthage, and what a recipe gives as the ruin itself.
+    // Mounds, tombs cut into the rock, fountains and gates of the Inca, a core of rubble, platforms of bare stone, a low bridge, steps for foundations, and the vaulted tanks of Carthage.
     expect([...whole].sort()).toEqual([
-      'damascus barzah', 'damascus east-propylaeum', 'damascus jobar-synagogue', 'damascus west-propylaeum', 'delhi ridge-pillar',
-      'hypogeum', 'jerusalem ecce-homo', 'jerusalem hurva', 'kaifeng zhou-bridge', 'minar', 'monoliths', 'palmyrene', 'platform', 'rock', 'sheds', 'stepped', 'steps', 'syracuse altar-of-hieron', 'wasi',
+      'hypogeum', 'jerusalem ecce-homo', 'kaifeng zhou-bridge', 'minar', 'palmyrene', 'platform', 'rock', 'sheds', 'steps', 'wasi',
     ]);
   }, 60_000);
 
