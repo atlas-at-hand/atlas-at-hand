@@ -76,7 +76,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "megaron", "ramp", "trench", "horse",
          "rockcut", "nabtemple", "colonnades",
          "harappan", "khuhi", "thul",
-         "talud", "compound", "balloons"}
+         "talud", "compound", "balloons",
+         "ghat", "mahal", "nagara", "dhamek", "chaukhandi", "lat", "trussed"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -167,7 +168,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         a, r = np.radians(turn), shape["curve"]
         return shapely.union_all([place.rectangle(x, y, shape["width"], shape["depth"], turn),
                                   place.rectangle(x + np.sin(a) * (shape["depth"] / 2 + r * 0.25), y + np.cos(a) * (shape["depth"] / 2 + r * 0.25), 2 * r, r * 0.5, turn)])
-    if kind in ("tholos", "rotunda", "playhouse", "tent", "mast", "minar", "petals", "spindle", "dovecote", "menar", "torreon", "windmill", "observatory", "kalon", "manar", "khuhi"):
+    if kind in ("tholos", "rotunda", "playhouse", "tent", "mast", "minar", "petals", "spindle", "dovecote", "menar", "torreon", "windmill", "observatory", "kalon", "manar", "khuhi", "dhamek", "lat"):
         return shapely.Point(x, y).buffer(shape["diameter"] / 2 + shape.get("aisle", 0))
     if kind == "drum":
         return place.rectangle(x, y, shape["base"], shape["base"], turn) if shape.get("base") else shapely.Point(x, y).buffer(shape["diameter"] / 2 + 4)
@@ -201,7 +202,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
     if kind in ("circus", "colonnade"):
         return place.rectangle(x, y, shape["width"], shape["length"], turn)
     if kind in ("pyramid", "tower", "lattice", "clock", "pinnacled", "cased", "kremlin", "belfry", "gojunoto", "campanario",
-                "campanile", "giotto"):
+                "campanile", "giotto", "chaukhandi"):
         # A gate of two towers stands across the way.
         return place.rectangle(x, y, shape["side"] + shape.get("pair", 0), shape["side"], turn)
     if kind == "teocalli":
@@ -275,7 +276,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         ring = shapely.Polygon([(x + t[0], y + t[1]) for t in shape["towers"]])
         # One with a `town` in it takes no more than its walls.
         return shapely.union_all([ring.exterior.buffer(4) if shape.get("town") else ring, *(shapely.Point(x + t[0], y + t[1]).buffer(t[2] / 2) for t in shape["towers"])])
-    if kind in ("hanging", "bascule", "barrier", "wheel", "noria", "cantilever", "shopbridge", "bowstring"):
+    if kind in ("hanging", "bascule", "barrier", "wheel", "noria", "cantilever", "shopbridge", "bowstring", "trussed"):
         # The towers stand in the water or beside it, and the road runs high over the houses.
         return shapely.Point(x, y).buffer(2)
     if kind == "kerk" and shape.get("tower"):
@@ -669,7 +670,7 @@ def landmarks(entries: list[dict], features: list[Feature], ground) -> tuple[lis
             "lat": round(float(lat), 6), "lon": round(float(lon), 6), "turn": turn, "rank": entry["rank"],
             "top": round(max(top(whole), roof_top(whole, outline)), 1),
             "shape": whole, "phases": phases, "built": entry["built"], "text": entry["text"],
-            "sources": [wiki(entry["wiki"])], "evidence": entry["evidence"],
+            "sources": [wiki(title) for title in (entry["wiki"], *entry.get("also", []))], "evidence": entry["evidence"],
         }
         if "earlier" in entry:
             name, until = entry["earlier"]

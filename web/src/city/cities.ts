@@ -302,6 +302,11 @@ export const CITIES = [
     home: { lat: 27.168, lon: 78.012, height: 3_600, tilt: 58, heading: 40 },
   },
   {
+    // From over the sand across the Ganges, with Dashashwamedh in the middle and the ghats running away on both sides.
+    id: 'varanasi', lat: 25.315, lon: 83.01, reach: 13_000,
+    home: { lat: 25.3095, lon: 83.0135, height: 1_500, tilt: 62, heading: -62 },
+  },
+  {
     // From over the Liffey by Temple Bar, west-south-west up the river to the castle, Christ Church and the Liberties.
     id: 'dublin', lat: 53.3455, lon: -6.262, reach: 13_000,
     home: { lat: 53.3445, lon: -6.2640, height: 3_200, tilt: 56, heading: 250 },

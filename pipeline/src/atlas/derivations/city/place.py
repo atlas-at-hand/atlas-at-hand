@@ -398,6 +398,10 @@ MOHENJO_DARO = City("mohenjo_daro", 27.3290, 68.1380, first=-2799, base=47.0)
 # the east, the convent of Acolman and the old shore of Lake Texcoco in the south-west on the rest. The valley lies about 2,280 m up.
 TEOTIHUACAN = City("teotihuacan", 19.6880, -98.8480, first=-599, low=2100.0, base=2280.0)
 
+# West of the old city, so that the ghats lie on the finer ground in the middle, and Sarnath 7 km to the north, the mound of
+# Rajghat, the university in the south and the fort of Ramnagar across the Ganges on the rest. The plain lies about 80 m up.
+VARANASI = City("varanasi", 25.3150, 83.0100, first=-999, base=80.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

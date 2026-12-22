@@ -13,6 +13,7 @@ import { bowstring, urns } from './hue';
 import { chinthe, kaunghmu, meru, pahto, pyatthat, stelae, teak, turrets } from './mandalay';
 import { horse, megaron, ramp, trench } from './troy';
 import { colonnades, nabtemple, rockcut } from './petra';
+import { chaukhandi, dhamek, ghat, lat, mahal, nagara, trussed } from './varanasi';
 import { battistero, comune, fiore, giotto, ottagono, PIETRAFORTE, shopbridge, toscana } from './florence';
 import { khmer } from './angkor';
 import { balloons, compound, talud } from './teotihuacan';
@@ -333,6 +334,13 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'talud': return talud(out, shape, look);
     case 'compound': return compound(out, shape, look);
     case 'balloons': return balloons(out, shape);
+    case 'ghat': return ghat(out, shape);
+    case 'mahal': return mahal(out, shape, look);
+    case 'nagara': return nagara(out, shape, look);
+    case 'dhamek': return dhamek(out, shape, look);
+    case 'chaukhandi': return chaukhandi(out, shape, look);
+    case 'lat': return lat(out, shape, look);
+    case 'trussed': return trussed(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
