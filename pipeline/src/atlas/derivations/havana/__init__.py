@@ -21,11 +21,11 @@ from atlas.derivations.city.buildings import write
 from atlas.derivations.havana import fabric, modern, trees, water
 from atlas.derivations.hue.water import ages
 from atlas.derivations.lima.water import sea_level
-from atlas.importers import copernicus_dem, ghsl_built, ghsl_height, osm_cuba
+from atlas.importers import copernicus_dem, ghsl_built, ghsl_height, microsoft_buildings, osm_cuba
 from atlas.importers.osm import Feature
 from atlas.sources import SourceRecord, get_source
 
-INPUTS = (osm_cuba.SOURCE_ID, copernicus_dem.SOURCE_ID, ghsl_built.SOURCE_ID, ghsl_height.SOURCE_ID)
+INPUTS = (osm_cuba.SOURCE_ID, microsoft_buildings.HAVANA, copernicus_dem.SOURCE_ID, ghsl_built.SOURCE_ID, ghsl_height.SOURCE_ID)
 NAMES = [{"name": "Guaicanamar", "until": 1514}, {"name": "Puerto de Carenas", "until": 1519}, {"name": "San Cristóbal de La Habana", "until": 1700}]
 # Houses from before the Spanish belong to the villages. What was built later still stands or grew into today's city.
 LATER = 1519
@@ -37,8 +37,9 @@ FARMS = (((1580, 1720, 1800, 1900), 150, (9, 18)), ((1720, 1840, 1890, 1960), 33
 METHOD = (
     "Landmarks are drawn from their published plans, sizes and dates as simple solids. Where only the place or the ground plan is known, the rest "
     "is a plain reconstruction. The ground is estimated from Copernicus's model of the surface at 30 metres, with the sea at 0. Today's buildings "
-    "are OpenStreetMap's outlines. Where it lacks most of them, above all in Regla, Guanabacoa, San Miguel del Padrón and the south, houses are laid "
-    "out by rule on lots between today's streets, as dense as satellites saw each hectare. All take their height from the mean of their hectare, as satellites measured it in 2018, where the map has no "
+    "are OpenStreetMap's outlines. Where it has none, above all in Regla, Guanabacoa, San Miguel del Padrón and the south, they are outlines that "
+    "Microsoft's programs drew from pictures taken from above between 2014 and 2024, with rows of joined houses cut into lots. Where satellites see built ground and neither has a house near, "
+    "houses are laid out by rule between today's streets, as dense as satellites saw each hectare. All take their height from the mean of their hectare, as satellites measured it in 2018, where the map has no "
     "number of floors. Their years are estimates: by a rule for each part of the city that was full "
     "before 1960, from hand-drawn outlines of the growing city elsewhere, and from the growth of the built-up ground since 1975. Earlier houses are "
     "laid out by rule between today's streets, as many in each age as a quarter is thought to have had: huts of palm leaves in the villages of the "
@@ -46,14 +47,15 @@ METHOD = (
     "drawn by hand."
 )
 UNCERTAINTY = (
-    "No single house before 1950, and none of those laid out by rule today, is evidence of a house in that place, and the years and heights of most houses since then are estimates. The "
+    "No single house before 1950, and none of those laid out by rule today, is evidence of a house in that place, and the years and heights of most houses since then are estimates. "
+    "Nobody checked Microsoft's outlines one by one: its programs missed about a quarter of the houses it tested in the Caribbean and joined some that share walls. The "
     "places and sizes of the villages before the Spanish are guesses, since little of them has been dug up. How full each quarter was in each "
     "century is an estimate, as are the trace of the city walls between the pieces that stand, the course of the Zanja Real, the shore before the "
     "wharves and the Malecón, and the lines of the country roads. The ground is today's, estimated from a model of roofs, and can be wrong by "
     "several metres."
 )
 ATTRIBUTION = (
-    "© OpenStreetMap contributors (ODbL); heights produced using "
+    "© OpenStreetMap contributors (ODbL); building outlines by Microsoft (CDLA Permissive 2.0, https://cdla.dev/permissive-2-0/), changed; heights produced using "
     "Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA, "
     "all rights reserved; GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, JRC, CC BY 4.0)"
 )
@@ -129,7 +131,11 @@ def _havana(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     rows = today.outlines(features, {e["osm"] for e in entries if "osm" in e})
     old = lots.outlines(geography["later"])[0][1]
     shut = shapely.union_all([whole.buffer(4), *(shape for shape, _ in green), *(shape for shape, _, to in squares if to >= place.NOW), *(shape for shape, *_ in taken)])
-    ruled = modern.laid_out(features, rows, shut, data_dir, geography)
+    mapped = len(rows)
+    land = modern.unmapped_land(features, shut, geography)
+    rows += modern.traced(rows, land, data_dir)
+    drawn = len(rows) - mapped
+    ruled = modern.laid_out(features, rows, land, data_dir)
     rows += ruled
     standing = landmarks.cleared(modern.buildings(rows, data_dir, geography, made), [*taken, *squares, *strips])
 
@@ -166,7 +172,7 @@ def _havana(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     }
     records = [record, *(get_source(name) for name in INPUTS)]
     product = city.publish(root, records, parts, title="Havana", method=METHOD, uncertainty=UNCERTAINTY, attribution=ATTRIBUTION)
-    print(f"{len(houses):,} houses ({len(standing):,} of today, {len(ruled):,} of them by rule), {len(planted):,} trees, {len(marks)} landmarks, {len(tiles)} tiles")
+    print(f"{len(houses):,} houses ({len(standing):,} of today, from {mapped:,} outlines of OpenStreetMap, {drawn:,} of Microsoft and {len(ruled):,} by rule), {len(planted):,} trees, {len(marks)} landmarks, {len(tiles)} tiles")
     return product
 
 

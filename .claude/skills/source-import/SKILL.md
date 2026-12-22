@@ -386,9 +386,16 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 ### openstreetmap-cuba-2026
 
-- Cuba from Geofabrik, as it was on 1 January 2026. Its download link redirects to a file with the date in its name, so the importer names that file. Around Havana it has nearly every house of the old city, Vedado, Miramar and Marianao, but hardly any on some 5,000 hectares that satellites see as built on: Regla, Guanabacoa, San Miguel del Padrón and the south. `havana/modern.py` lays those out by rule. About one in 4,000 has a `start_date`.
+- Cuba from Geofabrik, as it was on 1 January 2026. Its download link redirects to a file with the date in its name, so the importer names that file. Around Havana it has nearly every house of the old city, Vedado, Miramar and Marianao, but hardly any on some 5,000 hectares that satellites see as built on: Regla, Guanabacoa, San Miguel del Padrón and the south. `havana/modern.py` takes those from Microsoft's outlines. About one in 4,000 has a `start_date`.
 - The reservoirs and quarry ponds are `natural=water` without a `water` tag, and the Almendares and the Jaimanitas `water=river`, so `derivations/havana/water.py` tells what was dry land by the tag. The hills' many ponds are all from the 20th century.
 - Streets carry two names, today's and the old one in brackets, such as `Avenida Salvador Allende (Carlos III)`. The names of the old town's streets repeat elsewhere in the province, so `calzadas` in `content/havana/geography.yaml` keeps them within an outline.
+
+### microsoft-buildings-havana-2026
+
+- Microsoft's own files, `GlobalMLBuildingFootprints`, for places where neither OpenStreetMap nor a stored extract of Overture has the houses. `atlas.importers.microsoft_buildings` says how to add a city: a line in `FILES` and a source record. The world is cut by country and by quadkey of level 9. The list of files is `dataset-links.csv`, linked at the end of the updates in the repository's README, which moves with every release. The README does not say how long older releases stay, so keep `data/raw/`.
+- The licence is CDLA Permissive 2.0, which the atlas's owner accepted on 2026-12-22. Whoever shares the data must make the agreement's text available with it: name `LICENSES/CDLA-Permissive-2.0.txt` in `NOTICE.md` and link https://cdla.dev/permissive-2-0/ in the city's credits. Overture offers the same outlines under the ODbL.
+- The files are gzipped GeoJSON lines although they end in `.csv.gz`. `height` and `confidence` are `null` for every outline around Havana, and `-1` in older releases. No outline says when its picture was taken: the README says 2014 to 2024 in one place and 2014 to 2021 in another.
+- Around Havana the outlines follow single houses, with a middle size of 92 square metres, and 80,000 pairs lie less than a metre apart. So they are not joined as Baghdad's pieces are. In the old middle of Guanabacoa they join parts of blocks, which `unmapped` in `derivations/athens/gaps.py` cuts into lots.
 
 ### openstreetmap-guatemala-2026
 
