@@ -1059,6 +1059,22 @@ describe('shapes', () => {
     expect(highest({ kind: 'playhouse', diameter: 30, height: 11 })).toBeLessThan(18);
   });
 
+  it('builds Siena’s cathedral, town hall, tower, gates and fountains as their recipes say', () => {
+    const duomo = { kind: 'assunta', width: 56, depth: 92, height: 29, body: 28, along: -0.09, across: 20, drum: 36, top: 52 } as const;
+    for (const [shape, top] of [
+      [duomo, 52], [{ ...duomo, tower: { at: [-15, 7], side: 7, height: 66, top: 77 } }, 77], [{ kind: 'nuovo', width: 45, depth: 58, height: 40, aisle: 10, bays: 5, closed: true }, 40],
+      [{ kind: 'mangia', side: 7, height: 70, top: 88 }, 88], [{ kind: 'mangia', side: 7, height: 36, top: 36, bare: true }, 36],
+    ] as const) expect(Math.abs(highest(shape as Parameters<typeof highest>[0]) - top), shape.kind).toBeLessThan(3);
+    // Merlons and a small belfry stand above the walls.
+    const merloned: Extract<Parameters<typeof highest>[0], { height: number }>[] = [
+      { kind: 'pubblico', width: 59, depth: 38, height: 31, centre: 20, wings: 24 }, { kind: 'portone', width: 22, depth: 11, height: 24, way: 5, fore: [20, 13] }, { kind: 'fonte', width: 24, depth: 11, height: 10, arches: 3, merlons: true },
+    ];
+    for (const shape of merloned) expect([shape.kind, highest(shape) >= shape.height && highest(shape) < shape.height * 1.3]).toEqual([shape.kind, true]);
+    // The floor of the Campo lies where its rays say, just above the ground.
+    const ray = (x: number): [number, number, number][] => [[0, 0, 0], [x, 50, 6]];
+    expect(highest({ kind: 'conca', rays: [ray(-40), ray(0), ray(40)] })).toBeCloseTo(6, 0);
+  });
+
   it('builds the pyramids, the Sphinx and the mosques of Cairo as high as they are', () => {
     const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
       const out = new Solids();

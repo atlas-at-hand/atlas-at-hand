@@ -25,6 +25,7 @@ import { anu, conecourt, gareus, karaindash, tripartite } from './uruk';
 import { boulders, daga, monoliths, stonecone } from './zimbabwe';
 import { caballitos, ciudadela, huaca } from './chimu';
 import { beehive, liongate, palatial, postern, rundbau, shaftgraves } from './mycenae';
+import { assunta, conca, fonte, mangia, nuovo, portone, pubblico } from './siena';
 import { battistero, comune, fiore, giotto, ottagono, PIETRAFORTE, shopbridge, toscana } from './florence';
 import { khmer } from './angkor';
 import { balloons, compound, talud } from './teotihuacan';
@@ -105,7 +106,7 @@ const WALLS: Record<string, Surface> = {
 const TRODDEN: Surface = { material: MATERIAL.plain, colour: [176, 158, 128] };
 
 /** Kinds whose towers, path or trace are in metres east and north of the place (placed() in landmarks.py), whatever its turn. */
-const UNTURNED = new Set<Shape['kind']>(['fort', 'bazaar', 'bastions', 'ark', 'arg', 'manar', 'turrets', 'teak', 'takht', 'crag', 'sphinxes']);
+const UNTURNED = new Set<Shape['kind']>(['conca', 'fort', 'bazaar', 'bastions', 'ark', 'arg', 'manar', 'turrets', 'teak', 'takht', 'crag', 'sphinxes']);
 
 /** Add everything a landmark was, each phase with its years. */
 export function addLandmark(out: Solids, landmark: Pick<Landmark, 'at' | 'turn' | 'shape' | 'phases' | 'outline'>): void {
@@ -313,6 +314,13 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'giotto': return giotto(out, shape);
     case 'ottagono': return ottagono(out, shape);
     case 'toscana': return toscana(out, shape);
+    case 'assunta': return assunta(out, shape);
+    case 'nuovo': return nuovo(out, shape);
+    case 'pubblico': return pubblico(out, shape);
+    case 'mangia': return mangia(out, shape);
+    case 'conca': return conca(out, shape);
+    case 'portone': return portone(out, shape);
+    case 'fonte': return fonte(out, shape);
     case 'halletoren': return halletoren(out, shape);
     case 'stadspoort': return stadspoort(out, shape);
     case 'raadhuis': return raadhuis(out, shape);

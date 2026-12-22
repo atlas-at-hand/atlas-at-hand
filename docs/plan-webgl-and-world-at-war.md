@@ -1425,6 +1425,19 @@ The Maya city of the Puuc hills, a land without rivers, from the first villages 
 - **Speed** on an M1 MacBook with 8 GB while the map turns over the ruins, in a large sharp window and with other work running: 24 frames a second in 920 (39 ms and 8.9 million triangles, most of them trees), 23 in 1500 (41 ms, 8.9 million) and 26 today (37 ms, 8.7 million), and 46 in a window of a phone's size. It has not been measured on a real phone.
 - **Size:** 5.9 MB on disk for all dates. Deriving takes a minute and a half.
 
+## The city of Siena (2026-12-22)
+
+Siena in Tuscany, from the bronze axes of the 10th century BCE to today in 32 stages: the Etruscan house, the two hills, Saena Iulia, the patron of 394, the Lombards, Sigeric on the road to Rome, the consuls, the market field, Fontebranda, Montaperti, the bankers, the Nine, Lorenzetti's town, the great nave, the Black Death, the nave given up, Catherine, Bernardino, the Monte Pio, Petrucci, the Spanish citadel, the siege, the fortress of the Medici, Galileo and the Palio, the seventeen wards, the earthquake and the massacre in the ghetto, the railway, the 1930s, the war, the Campo without cars and today.
+
+- **What is known:** 153 landmarks, nearly all on their outlines in OpenStreetMap, and the last walls with their gates. Today's houses take their years from the census of 2011. The ground is TINITALY.
+- **What is estimated:** every house before today, the towers of the families, the quarters that emptied after the plague, the older rings of the walls, the shape of the Spanish citadel, of the old cathedral and of the castle of Montaperti, the year of the ponds in the hills (1955), and the population before 1861.
+- **What is debated:** how many died in 1348 (the articles used say about half, and nobody counted), where the wall of the colony ran (none is drawn), and whether the tower of the town hall was begun in 1325 or 1338. The texts say so.
+- **The empty valleys:** between 1300 and 1348 houses stand in six quarters inside the last walls that are gardens today, so that the reader sees the town shrink after the plague.
+- **Known flaws:** the ground is today's at all times. San Francesco is missing from 1330 to 1475, while it was built. The hospital of Le Scotte, the two large cemeteries and the convent of the Abbadia Nuova are drawn as plain shapes.
+- **Shared code:** the kinds `toscana` and `comune` of Florence can be of `brick`, and `tinitaly.py` has the tiles of Siena.
+- **Speed** on this MacBook while the map turns over the town, in a large sharp window, with other work running beside it: 30 frames a second in 1340 (31 ms and 3.8 million triangles) and 28 today (33 ms, 4.2 million). It has not been measured on a real phone.
+- **Size:** 9 MB on disk for all dates. Deriving takes about a minute.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

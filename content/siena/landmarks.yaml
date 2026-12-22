@@ -1,0 +1,498 @@
+# The landmarks of Siena, with the recipe each one is drawn from (web/src/city/landmarks.ts, florence.ts and siena.ts know the
+# shapes). The keys are explained at the top of content/rome/landmarks.yaml. New here, in siena.ts: assunta is the cathedral,
+# nuovo the nave that was given up, pubblico the town hall, mangia its tower, conca the brick floor of the Campo, portone a gate
+# of the walls, and fonte a fountain house with pointed arches. Dates come from the articles that each entry names.
+
+# Before the Middle Ages
+- {id: etruscan-house, name: Etruscan house, at: [43.31668, 11.32862], turn: 200, rank: 2, evidence: excavated,
+   shape: {kind: thatched, width: 9, depth: 16, height: 6}, phases: [[680 BCE, 560 BCE, whole]], built: "7th century BCE",
+   text: "A large house with a foot of stone and walls of wood and clay, on an open space that may have been fenced. The diggers think that a leading family lived in it. Its size here is a guess.", wiki: "it:Saena_Iulia"}
+- {id: roman-gate, name: Gate under the cathedral, at: [43.31806, 11.32885], turn: 320, rank: 3, evidence: inferred,
+   shape: {kind: arch, width: 11, depth: 6, height: 11, openings: 1}, phases: [[10, 395, whole]], built: "1st century",
+   text: "A massive pillar found under the cathedral, by a ramp cut into the rock, may be left of a gate of the colony. Three dogs and a horse were buried close by in a ritual. The shape here is a guess.", wiki: "it:Saena_Iulia"}
+- {id: roman-baths, name: Building with two apses, at: [43.31672, 11.32838], turn: 215, rank: 3, evidence: excavated,
+   shape: {kind: hall, width: 24, depth: 14, height: 8}, phases: [[380, 540, whole], [540, 640, ruin]], built: "second half of the 4th or 5th century",
+   text: "A large building with two apses that face each other, found under Santa Maria della Scala. It may have been baths, the hall of a rich house or a shrine of the nymphs. Its size here is a guess.", wiki: "it:Saena_Iulia"}
+- {id: villa-bozzone, name: Villa of Campo all'Oro, at: [43.31150, 11.38760], turn: 90, rank: 3, evidence: excavated,
+   shape: {kind: hall, width: 46, depth: 34, height: 7, face: columns}, phases: [[45, 370, whole]], built: "from the 1st to the 4th century",
+   text: "A Roman country house with baths, mosaics and a porch of columns on its east side, dug up from 1896 to 1898 near the church of Bozzone. New digs go on.", wiki: "it:Pieve_di_San_Giovanni_Battista_al_Bozzone", also: ["it:Saena_Iulia"]}
+
+# The hill of the cathedral
+- {id: old-cathedral, name: Old cathedral, at: [43.31779, 11.32898], turn: 216, rank: 1, evidence: inferred,
+   shape: {kind: toscana, width: 22, depth: 48, height: 15, front: stone, tower: {x: -14, y: 6, side: 6.5, height: 28}}, phases: [[1000, 1262, whole]], built: "before 1058, rebuilt from the 12th century on",
+   text: "Pope Nicholas II was elected in the old cathedral in December 1058. Today's church took its place bit by bit, from the 12th century on. What the old one looked like is not known.", wiki: Siena_Cathedral}
+- {id: duomo, name: Siena Cathedral, at: [43.31779, 11.32898], turn: 216.4, rank: 1, evidence: standing,
+   shape: {kind: assunta, width: 56, depth: 92, height: 29, body: 28, along: -0.092, across: 20, drum: 36, top: 52, tower: {at: [-15.5, 7.2], side: 7, height: 66, top: 77}},
+   phases: [[1262, 1313, whole, {kind: assunta, width: 56, depth: 92, height: 26, body: 28, along: -0.092, across: 20, drum: 34, top: 46, front: false, lantern: false}],
+     [1313, 1667, whole, {kind: assunta, width: 56, depth: 92, height: 29, body: 28, along: -0.092, across: 20, drum: 36, top: 48, lantern: false, tower: {at: [-15.5, 7.2], side: 7, height: 66, top: 77}}], [1667, now, whole]],
+   built: "its dome 1263 to 1264, its tower 1313, its front from 1284 to the 1370s",
+   text: "Santa Maria Assunta, in stripes of white and dark marble. Giovanni Pisano made the lower half of the front, Nicola Pisano the pulpit. From 1317 the choir was made longer, out over the baptistery below. Duccio's Maestà was carried here from his workshop in 1311.", wiki: Siena_Cathedral, also: ["it:Duomo_di_Siena"]}
+- {id: duomo-nuovo, name: Duomo Nuovo, at: [43.31754, 11.32962], turn: 126.4, rank: 1, evidence: standing,
+   shape: {kind: nuovo, width: 45, depth: 58, height: 40, aisle: 10, bays: 5, closed: true}, base: low,
+   phases: [[1341, 1346, whole, {kind: nuovo, width: 45, depth: 58, height: 40, aisle: 10, bays: 5, built: 0.45}], [1346, 1357, whole, {kind: nuovo, width: 45, depth: 58, height: 40, aisle: 10, bays: 5, built: 0.98}], [1357, now, whole]],
+   built: "decided on 23 August 1339, stopped in 1348, given up in 1357",
+   text: "The nave of what was to be the largest church in Christendom. Its bare front, the Facciatone, can be climbed. Five bays of its aisle were walled up and hold the museum of the cathedral. The square beside them is the floor of the nave.", wiki: "it:Duomo_di_Siena"}
+- {id: baptistery, name: Baptistery of San Giovanni, at: [43.31813, 11.32932], turn: 36.4, rank: 2, evidence: standing,
+   shape: {kind: block, width: 23, depth: 4, height: 24, style: marble}, base: low, phases: [[1382, now, whole]], built: "1317 to 1325, its front 1355 to 1382",
+   text: "It lies under the choir of the cathedral, whose weight it carries over the steep slope. Its Gothic front was never finished. Donatello, Ghiberti and Jacopo della Quercia worked on the font.", wiki: "it:Battistero_di_San_Giovanni_(Siena)"}
+- {id: scala, name: Santa Maria della Scala, osm: w275972216, turn: 36, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 19, wall: brick, storey: 4.8, roof: {kind: hipped, pitch: 18, rise: 5}},
+   phases: [[1090, 1290, whole, {kind: outline, height: 10, wall: travertine, roof: {kind: hipped, pitch: 18, rise: 4}}], [1290, now, whole]], built: "first named on 29 March 1090, enlarged until the 15th century",
+   text: "One of the first hospitals of Europe, named after the steps of the cathedral across the square. It took in pilgrims, the sick and foundlings, and owned farms all over the country. It is a museum now.", wiki: "Santa_Maria_della_Scala_(Siena)"}
+- {id: annunziata, name: Santissima Annunziata, osm: w48174025, turn: 36, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 23, wall: brick, roof: {kind: gable, pitch: 24}}, phases: [[1257, 1466, whole, {kind: outline, height: 16, wall: brick, roof: {kind: gable, pitch: 24}}], [1471, now, whole]], built: "1257, rebuilt in the second half of the 15th century",
+   text: "The church of the hospital, taller than the wards around it since the 15th century.", wiki: "it:Chiesa_della_Santissima_Annunziata_(Siena)"}
+- {id: palazzo-reale, name: Palazzo Reale, osm: r3757204, turn: 306, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, wall: brick, storey: 4.6, roof: {kind: hipped, pitch: 18, rise: 5}}, phases: [[1594, now, whole]], built: "1590 to 1594",
+   text: "The house of the Medici governors, built after plans of Buontalenti on older houses of the Petrucci. It stands on ground meant for the great nave. The prefect of the province works here now.", wiki: "it:Palazzo_Reale_(Siena)"}
+- {id: archbishop, name: Archbishop's Palace, osm: w275960447, turn: 126, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: brick, roof: {kind: hipped, pitch: 18, rise: 5}}, phases: [[1670, now, whole]], built: "from 1665, its brick floors 1718 to 1723",
+   text: "It took the place of houses of the canons, and a loggia by the cathedral was torn down for it.", wiki: "it:Palazzo_Arcivescovile_(Siena)"}
+- {id: capitano, name: Palazzo del Capitano, osm: r16025412, turn: 49, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: brick, storey: 6, roof: {kind: hipped, pitch: 18, rise: 5}}, phases: [[1290, now, whole]], built: "13th century, its merlons 1854",
+   text: "The house of the captain of war and of the captain of the people, two officers of the commune. The front got its merlons and coats of arms in 1854.", wiki: "it:Palazzo_del_Capitano_del_Popolo_(Siena)"}
+- {id: magnifico, name: Palazzo del Magnifico, osm: r3757205, turn: 306, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 17, wall: brick, storey: 5.5, roof: {kind: hipped, pitch: 18, rise: 5}}, phases: [[1508, now, whole]], built: "finished in 1508",
+   text: "The palace of Pandolfo Petrucci, who ruled Siena without a title. Pinturicchio, Signorelli and others painted its rooms. Most of those paintings are now in other countries.", wiki: "it:Palazzo_del_Magnifico"}
+- {id: vallepiatta, name: San Sebastiano in Vallepiatta, osm: w47800501, turn: 240, rank: 3, evidence: standing,
+   shape: {kind: toscana, width: 16, depth: 21, height: 11, open: true, brick: true, front: rough, dome: {along: 0.05, diameter: 9, drum: 15, top: 21}}, phases: [[1514, now, whole]], built: "from 1493, in use by 1514",
+   text: "The church of the weavers who lived below the cathedral, probably planned by Francesco di Giorgio. It has belonged to the ward of the Selva since 1818.", wiki: "it:Chiesa_di_San_Sebastiano_in_Vallepiatta"}
+
+# The Campo and around it
+- {id: customs, name: Customs house and mint, at: [43.31804, 11.33208], turn: 318, rank: 2, evidence: inferred,
+   shape: {kind: block, width: 40, depth: 16, height: 11, style: brick, roof: hip}, phases: [[1194, 1297, whole]], built: "standing in 1194",
+   text: "The first public buildings on the market field, against the wall that parted it. The town hall grew out of them. Their size is a guess.", wiki: "it:Piazza_del_Campo"}
+- {id: palazzo-pubblico, name: Palazzo Pubblico, at: [43.31804, 11.33208], turn: 318.4, rank: 1, evidence: standing,
+   shape: {kind: pubblico, width: 59, depth: 38, height: 31, centre: 20, wings: 24}, phases: [[1310, 1680, whole, {kind: pubblico, width: 59, depth: 38, height: 31, centre: 20, wings: 18}], [1680, now, whole]], built: "1297 to 1310, its wings raised in 1680",
+   text: "The town hall, stone below and brick above, bent a little like the square in front. Simone Martini and Ambrogio Lorenzetti painted its halls. The town council still meets here.", wiki: Palazzo_Pubblico, also: ["it:Palazzo_Pubblico_(Siena)"]}
+- {id: mangia, name: Torre del Mangia, at: [43.31829, 11.33220], turn: 318.4, rank: 1, evidence: standing,
+   shape: {kind: mangia, side: 7.2, height: 70, top: 88}, phases: [[1338, 1343, whole, {kind: mangia, side: 7.2, height: 36, top: 36, bare: true}], [1343, 1348, whole, {kind: mangia, side: 7.2, height: 70, top: 70, bare: true}], [1348, now, whole]], built: "1338 to 1348, or begun in 1325",
+   text: "The bell tower of the town hall, 88 metres high and 102 with its lightning rod. Its books of payments begin in 1338, and a chronicle has the first stone laid in 1325. It is named after its first bell ringer, called Mangiaguadagni because he ate up his wages.", wiki: Torre_del_Mangia, also: ["it:Torre_del_Mangia"]}
+- {id: rinnovati, name: Teatro dei Rinnovati, at: [43.31790, 11.33262], turn: 48, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 46, depth: 40, height: 20, courts: 1, wing: 15, colour: brick}, phases: [[1342, now, whole]], built: "1327 to 1342, a theatre since 1560",
+   text: "The hall of the Great Council, over the prisons at the back of the town hall. It became a theatre in 1560. That one was destroyed in 1647 and the next burned in 1742. Today's opened in 1750.", wiki: "it:Teatro_dei_Rinnovati", also: ["it:Palazzo_Pubblico_(Siena)"]}
+- {id: cappella, name: Cappella di Piazza, osm: w252463679, turn: 318, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 12, wall: marble, arcades: 8, roof: tiles}, phases: [[1376, now, whole]], built: "from 1352, its pillars 1376, its vault 1461 to 1468",
+   text: "A marble chapel at the foot of the tower. The people who had lived through the plague of 1348 promised it to the Virgin.", wiki: "it:Cappella_di_Piazza"}
+- {id: campo, name: Brick shell of the Campo, at: [43.318252, 11.331765], turn: 318, rank: 2, evidence: standing,
+   shape: {kind: conca, rays: [[[43.318252, 11.331765], [43.318669, 11.332379]], [[43.318252, 11.331765], [43.318793, 11.332156]], [[43.318252, 11.331765], [43.318856, 11.331890]], [[43.318252, 11.331765], [43.318853, 11.331611]],
+     [[43.318252, 11.331765], [43.318782, 11.331348]], [[43.318252, 11.331765], [43.318650, 11.331136]], [[43.318252, 11.331765], [43.318479, 11.330986]], [[43.318252, 11.331765], [43.318275, 11.331063]], [[43.318252, 11.331765], [43.318128, 11.331193]],
+     [[43.318252, 11.331765], [43.317989, 11.331265]]]}, phases: [[1334, now, whole]], built: "1333 to 1334",
+   text: "Nine wedges of brick between strips of pale stone, one for each member of the government of the Nine. Twice a summer the Palio is run around them on a track of earth.", wiki: Piazza_del_Campo, also: ["it:Piazza_del_Campo"]}
+- {id: fonte-gaia, name: Fonte Gaia, osm: w231064592, turn: 141, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 2.2, wall: marble, roof: flat}, phases: [[1346, now, whole]], built: "1346, its reliefs 1409 to 1419, a copy ordered in 1859",
+   text: "The first fountain on the Campo, fed by tunnels from the hills. Jacopo della Quercia carved its marble. Worn and broken, it was replaced with a copy by Tito Sarrocchi. The original is in Santa Maria della Scala.", wiki: Fonte_Gaia, also: ["it:Fonte_Gaia"]}
+- {id: sansedoni, name: Palazzo Sansedoni, osm: w742479615, turn: 200, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: brick, storey: 5, roof: {kind: hipped, pitch: 18, rise: 5}, towers: [{at: [22, 2], side: 7, height: 27}]},
+   phases: [[1340, 1760, whole, {kind: outline, height: 22, wall: brick, storey: 5, roof: {kind: hipped, pitch: 18, rise: 5}, towers: [{at: [22, 2], side: 7, height: 45}]}], [1760, now, whole]], built: "early 13th century, enlarged from 1339",
+   text: "Its long front follows the curve of the Campo. The tower beside it was once nearly as tall as the one of the town hall and was cut down in 1760. How tall is a guess here.", wiki: Palazzo_Sansedoni, also: ["it:Palazzo_Sansedoni"]}
+- {id: chigi-zondadari, name: Palazzo Chigi Zondadari, osm: w742479614, turn: 235, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 21, wall: plaster, storey: 4.5, roof: {kind: hipped, pitch: 18, rise: 5}}, phases: [[1724, now, whole]], built: "14th century, rebuilt in 1724",
+   text: "A palace on the lower side of the Campo, made new after plans by Antonio Valeri.", wiki: "it:Palazzo_Chigi_Zondadari"}
+- {id: mercanzia, name: Loggia della Mercanzia, osm: w279710618, turn: 230, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 21, wall: travertine, arcades: 10, roof: {kind: hipped, pitch: 18}}, phases: [[1428, 1650, whole, {kind: outline, height: 14, wall: travertine, arcades: 10, roof: {kind: hipped, pitch: 18}}], [1650, now, whole]], built: "1417 to 1428, its upper floor in the 17th century",
+   text: "The hall of the court of the merchants, where the three thirds of the town meet. Its judges were known for being fair, and traders from elsewhere used it.", wiki: "it:Loggia_della_Mercanzia"}
+- {id: patrizi, name: Palazzo Patrizi, osm: w1293035768, turn: 256, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: brick, roof: {kind: hipped, pitch: 18, rise: 5}}, phases: [[1500, now, whole]], built: "its year is an estimate",
+   text: "The seat of the Intronati, the Stunned Ones, an academy of scholars and playwrights founded in 1525.", wiki: "it:Palazzo_Patrizi"}
+- {id: rozzi, name: Teatro dei Rozzi, at: [43.31893, 11.33063], turn: 320, rank: 3, evidence: standing,
+   shape: {kind: block, width: 22, depth: 26, height: 17, style: plaster, roof: hip}, phases: [[1817, now, whole]], built: "opened in 1817",
+   text: "The theatre of the Rozzi, the Rough Ones, a club that twelve craftsmen founded in 1531 to put on plays.", wiki: "it:Teatro_dei_Rozzi"}
+
+# The Terzo di Città
+- {id: chigi-saracini, name: Palazzo Chigi-Saracini, osm: r17726597, turn: 250, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 19, wall: brick, storey: 5.5, roof: {kind: hipped, pitch: 18, rise: 5}, towers: [{at: [18, -14], side: 7, height: 33}]}, phases: [[1190, now, whole]], built: "from the 12th century, enlarged after 1770",
+   text: "Begun by the Marescotti. It is told that the outcome of the battle of Montaperti was called down from its tower. Since 1932 the Accademia Chigiana teaches music here.", wiki: Palazzo_Chigi-Saracini}
+- {id: papesse, name: Palazzo delle Papesse, osm: w1293619901, turn: 65, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: pietraforte, storey: 6.5, roof: {kind: hipped, pitch: 18, rise: 5}}, phases: [[1495, now, whole]], built: "1460 to 1495",
+   text: "Caterina Piccolomini, a sister of Pope Pius II, had it built. Galileo stayed here with the archbishop from July to December 1633.", wiki: "it:Palazzo_delle_Papesse"}
+- {id: forteguerri, name: Torre dei Forteguerri, osm: w312811751, turn: 40, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 6.3, height: 24, stone: true}, phases: [[1200, 1549, whole, {kind: tower, side: 6.3, height: 36, stone: true}], [1549, now, whole]], built: "standing in 1283",
+   text: "A tower house by the oldest gate of the town. A bridge over the street once joined it to the palace across. Its heights are guesses.", wiki: "it:Torre_dei_Forteguerri"}
+- {id: bardi, name: Palazzo Bardi alla Postierla, osm: w1293619912, turn: 48, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: brick, roof: {kind: hipped, pitch: 18, rise: 5}}, phases: [[1513, now, whole]], built: "early 16th century",
+   text: "Made out of the fortified houses of the Forteguerri. Sodoma painted its front, as Beccafumi did that of the house across.", wiki: "it:Palazzo_Bardi_alla_Postierla"}
+- {id: borghesi, name: Palazzo Borghesi, osm: w1387344941, turn: 320, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: brick, roof: {kind: hipped, pitch: 18, rise: 5}}, phases: [[1250, now, whole]], built: "first half of the 13th century, rebuilt 1513 to 1514",
+   text: "Domenico Beccafumi painted gods and heroes on its front in 1513, in a contest with Sodoma. The paintings have faded away.", wiki: "it:Palazzo_Borghesi"}
+- {id: chigi-postierla, name: Palazzo Chigi alla Postierla, osm: w275972202, turn: 145, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, roof: {kind: hipped, pitch: 18, rise: 5}}, phases: [[1573, now, whole]], built: "second half of the 16th century",
+   text: "Perhaps by the architect called Il Riccio. Flemish paintings of 1573 cover two of its halls.", wiki: "it:Palazzo_Chigi_alla_Postierla"}
+- {id: buonsignori, name: Palazzo Buonsignori, osm: w204177161, turn: 255, rank: 2, evidence: standing,
+   shape: {kind: comune, width: 19, depth: 24, height: 20, plain: true, brick: true}, phases: [[1445, now, whole]], built: "15th century",
+   text: "A brick palace with merlons in the manner of the town hall. With the Palazzo Brigidi beside it, it holds the national gallery of paintings from Siena, opened in 1932.", wiki: "it:Palazzo_Buonsignori"}
+- {id: brigidi, name: Palazzo Brigidi, osm: w1387344943, turn: 240, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: brick, storey: 5.5, roof: {kind: hipped, pitch: 18, rise: 5}}, phases: [[1350, now, whole]], built: "14th century",
+   text: "A palace with two rows of windows on thin marble columns, now part of the gallery of paintings.", wiki: "it:Palazzo_Brigidi"}
+- {id: san-pietro-scale, name: San Pietro alle Scale, osm: w1186548508, turn: 296, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: brick, roof: {kind: gable, pitch: 24}}, phases: [[1260, now, whole]], built: "Middle Ages, later rebuilt; its year is an estimate",
+   text: "A small parish church on a flight of steps above the street. It holds paintings by Liberale da Verona and Francesco Rustici.", wiki: "it:Chiesa_di_San_Pietro_alle_Scale"}
+- {id: sant-agostino, name: Sant'Agostino, osm: w1189435410, turn: 48, rank: 2, evidence: standing,
+   shape: {kind: toscana, width: 20, depth: 66, height: 19, transept: 39, open: true, brick: true, front: rough}, phases: [[1330, now, whole]], built: "begun in 1258, made new inside from 1747 to 1755",
+   text: "The church of the Augustinian friars. Vanvitelli redid its inside after a fire. Its portico in front is of 1818 to 1819.", wiki: "it:Chiesa_di_Sant'Agostino_(Siena)"}
+- {id: tolomei-college, name: Convitto Tolomei, osm: r5952771, turn: 320, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: brick, storey: 4.6, roof: {kind: hipped, pitch: 18, rise: 5}}, phases: [[1480, now, whole]], built: "the friars' convent, a school from the 19th century; its years are estimates",
+   text: "The convent of Sant'Agostino took in the boarding school that Celso Tolomei had founded by his will in 1628. A grammar school and a school of music use it now.", wiki: "it:Convitto_Tolomei"}
+- {id: porta-arco, name: Porta all'Arco, osm: w1306642180, turn: 150, rank: 3, evidence: standing,
+   shape: {kind: portone, width: 9, depth: 3, height: 9, way: 4, plain: true}, phases: [[1200, now, whole]], built: "12th century",
+   text: "A gate of the walls begun in 1180, on the spot of an older one to Castelvecchio. The street passes under it.", wiki: "it:Porta_all'Arco_(Siena)"}
+- {id: due-porte, name: Arco delle Due Porte, osm: w1297680836, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: portone, width: 11, depth: 3.5, height: 9, way: 4, plain: true}, phases: [[1050, now, whole]], built: "11th century",
+   text: "The gate to the west had two openings. One was walled up in the 13th century, after an attack from Florence.", wiki: "it:Arco_delle_Due_Porte"}
+- {id: san-giuseppe, name: San Giuseppe, osm: w1186559509, turn: 321, rank: 3, evidence: standing,
+   shape: {kind: ottagono, width: 19, depth: 19, height: 14, top: 26}, phases: [[1653, now, whole]], built: "1522 to 1653",
+   text: "The church of the carpenters, a Greek cross under a dome of eight sides. The ward of the Onda has met in it since 1787.", wiki: "it:Chiesa_di_San_Giuseppe_(Siena)"}
+- {id: san-quirico, name: Santi Quirico e Giulitta, osm: w48174271, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, roof: {kind: gable, pitch: 24}}, phases: [[1180, now, whole]], built: "12th to 13th century, rebuilt in 1598",
+   text: "Its front shows both ages: grey stone of the Middle Ages, and red brick of 1598.", wiki: "it:Chiesa_dei_Santi_Quirico_e_Giulitta_(Siena)"}
+- {id: santa-margherita, name: Santa Margherita in Castelvecchio, osm: w48182735, turn: 288, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: {kind: gable, pitch: 24}}, phases: [[1693, now, whole]], built: "end of the 17th century, consecrated in 1693",
+   text: "The chapel of a convent in the oldest part of the town.", wiki: "it:Chiesa_e_convento_di_Santa_Margherita_in_Castelvecchio"}
+- {id: carmine, name: San Niccolò al Carmine, osm: w1192005303, turn: 313, rank: 2, evidence: standing,
+   shape: {kind: toscana, width: 15, depth: 36, height: 18, open: true, brick: true, front: rough, tower: {x: 9, y: -19, side: 6.2, height: 38, top: 42}},
+   phases: [[1350, 1650, whole, {kind: toscana, width: 15, depth: 36, height: 18, open: true, brick: true, front: rough}], [1650, now, whole]], built: "from the middle of the 13th century, mostly 14th, changed in 1517, its tower 17th century",
+   text: "The church of the Carmelite friars, whose convent swallowed an older church of the 8th century. The changes of 1517 are ascribed to Baldassarre Peruzzi. The height of the tower is a guess.", wiki: "it:Chiesa_e_convento_di_San_Niccolò_del_Carmine"}
+- {id: celsi-pollini, name: Palazzo Celsi Pollini, osm: w275957479, turn: 46, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, storey: 4.2, roof: {kind: hipped, pitch: 18}}, phases: [[1525, now, whole]], built: "1525",
+   text: "A palace by Baldassarre Peruzzi, across from the church of the Carmine.", wiki: "it:Palazzo_Celsi_Pollini"}
+- {id: chiocciola, name: Santi Pietro e Paolo, osm: w47984377, turn: 300, rank: 3, evidence: standing,
+   shape: {kind: toscana, width: 15, depth: 26, height: 15, open: true, brick: true, front: plaster, dome: {along: -0.15, diameter: 11, drum: 20, top: 27}}, phases: [[1645, now, whole]], built: "1614 to 1645",
+   text: "Built by Flaminio del Turco for a convent of nuns. The ward of the Chiocciola has used it since 1814.", wiki: "it:Chiesa_dei_Santi_Pietro_e_Paolo_(Siena)"}
+- {id: santa-lucia, name: Santi Niccolò e Lucia, osm: w47889080, turn: 35, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: {kind: gable, pitch: 24}}, phases: [[1606, now, whole]], built: "14th century, rebuilt early in the 17th",
+   text: "It began with a shelter for the poor and sick. Francesco Vanni painted its altar in 1606.", wiki: "it:Chiesa_dei_Santi_Niccolò_e_Lucia"}
+- {id: santa-marta, name: Santa Marta, osm: w1217117026, turn: 319, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: {kind: gable, pitch: 24}}, phases: [[1328, now, whole]], built: "founded in 1328, rebuilt from 1535",
+   text: "The church of a convent that a rich widow, Emilia d'Elci, founded for nuns who never left it.", wiki: "it:Chiesa_e_convento_di_Santa_Marta"}
+- {id: maddalena, name: Santa Maria Maddalena, osm: w47926881, turn: 228, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: {kind: gable, pitch: 24}}, phases: [[1545, now, whole]], built: "after 1539, its front 1839",
+   text: "Nuns of the Maddalena got this convent in 1539 and had it rebuilt.", wiki: "it:Chiesa_e_convento_di_Santa_Maria_Maddalena_(Siena)"}
+- {id: bisdomini, name: Palazzo Bisdomini, osm: w1297680811, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: travertine, roof: {kind: hipped, pitch: 18, rise: 5}}, phases: [[1210, now, whole]], built: "early 13th century",
+   text: "A house of the first great families, faced with blocks of the rough grey limestone of the hills.", wiki: "it:Palazzo_Bisdomini"}
+- {id: venturi-gallerani, name: Palazzo Venturi Gallerani, osm: w1296717236, turn: 150, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: {kind: hipped, pitch: 18, rise: 5}}, phases: [[1660, now, whole]], built: "17th century",
+   text: "A town house of the Venturi Gallerani. Luigi Ademollo painted its main floor in 1794.", wiki: "it:Palazzo_Venturi_Gallerani"}
+
+# The Terzo di Camollia
+- {id: san-domenico, name: San Domenico, osm: w28396159, turn: 312, rank: 1, evidence: standing,
+   shape: {kind: toscana, width: 24, depth: 94, height: 25, transept: 58, open: true, brick: true, front: rough, tower: {x: 26.5, y: -10, side: 8, height: 48, top: 48}},
+   phases: [[1265, 1340, whole, {kind: toscana, width: 24, depth: 94, height: 21, open: true, brick: true, front: rough}], [1340, 1798, whole, {kind: toscana, width: 24, depth: 94, height: 25, transept: 58, open: true, brick: true, front: rough, tower: {x: 26.5, y: -10, side: 8, height: 62, top: 62}}], [1798, now, whole]],
+   built: "1226 to 1265, enlarged until 1465, its tower 1340",
+   text: "The plain brick church of the Dominican friars on the edge of the valley. Catherine of Siena took the habit of their order, and her head is kept here. The tower was lowered in the 18th century and got its merlons after the earthquake of 1798. Its heights here are guesses.", wiki: "Basilica_of_San_Domenico,_Siena", also: ["it:Basilica_di_San_Domenico_(Siena)"]}
+- {id: catherine, name: Sanctuary of Saint Catherine, osm: w50059765, turn: 338, rank: 2, evidence: standing,
+   shape: {kind: toscana, width: 16, depth: 26, height: 14, open: true, brick: true, front: plaster}, phases: [[1623, now, whole]], built: "her father's house, a chapel from 1464, this church 1623",
+   text: "Catherine was born here in 1347, a daughter of the dyer Jacopo Benincasa. The town bought the house after she was made a saint in 1461. This church holds the cross from Pisa before which she is said to have received the wounds of Christ in 1375.", wiki: "it:Santuario_di_Santa_Caterina_(Siena)", also: [Catherine_of_Siena]}
+- {id: fontebranda, name: Fontebranda, osm: w48923357, turn: 155, rank: 1, evidence: standing,
+   shape: {kind: fonte, width: 24, depth: 11, height: 10, arches: 3, merlons: true}, phases: [[1081, 1246, whole, {kind: fonte, width: 14, depth: 9, height: 6, arches: 2, stone: true}], [1246, now, whole]], built: "named in 1081, enlarged in 1193, rebuilt in 1246",
+   text: "The best filled of the town's fountains, with three basins one below the other: for drinking, for animals and for washing. Its last water served dyers and tanners.", wiki: "it:Fontebranda"}
+- {id: paradiso, name: Santa Caterina del Paradiso, osm: w50079284, turn: 72, rank: 3, evidence: standing,
+   shape: {kind: ottagono, width: 15, depth: 15, height: 12, top: 21}, phases: [[1626, now, whole]], built: "1620 to 1626",
+   text: "The oratory of the ward of the Drago since 1787, before that of Dominican nuns.", wiki: "it:Oratorio_di_Santa_Caterina_del_Paradiso"}
+- {id: sapienza, name: San Pellegrino alla Sapienza, osm: w50844951, turn: 226, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: {kind: gable, pitch: 24}}, phases: [[1240, now, whole]], built: "named in 1240, rebuilt in 1767",
+   text: "The church of a hospital that was closed in 1408. Its name came in 1816 from a church torn down to make the Piazza Indipendenza.", wiki: "it:Chiesa_di_San_Pellegrino_alla_Sapienza"}
+- {id: palazzo-tolomei, name: Palazzo Tolomei, osm: w278481943, turn: 80, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, wall: pietraforte, storey: 6.5, roof: {kind: hipped, pitch: 18}}, phases: [[1205, 1267, whole, {kind: outline, height: 15, wall: pietraforte, roof: {kind: hipped, pitch: 18}}], [1275, now, whole]], built: "before 1205, rebuilt 1270 to 1275",
+   text: "The oldest private palace of the town, built by bankers on the side of the pope. The Ghibellines wrecked it in 1267, and its upper floors are new since then.", wiki: "Palazzo_Tolomei,_Siena", also: ["it:Palazzo_Tolomei_(Siena)"]}
+- {id: san-cristoforo, name: San Cristoforo, osm: w45444510, turn: 250, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: travertine, roof: {kind: gable, pitch: 24}}, phases: [[1100, 1798, whole], [1800, now, whole, {kind: portico, width: 14, depth: 30, height: 14, columns: 2, porch: [9, 2]}]], built: "11th to 12th century, rebuilt after 1798",
+   text: "The council of Siena met in this church before there was a town hall, also on the eve of Montaperti. The earthquake of 1798 broke it, and it got a new front.", wiki: "it:Chiesa_di_San_Cristoforo_(Siena)"}
+- {id: bichi-ruspoli, name: Palazzo Bichi Ruspoli, osm: w1293027149, turn: 70, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: brick, roof: {kind: hipped, pitch: 18}, towers: [{at: [0, -8], side: 6, height: 24}]}, phases: [[1250, now, whole]], built: "13th century, partly rebuilt in the 18th",
+   text: "Three buildings joined into one, among them a tower of the 13th century.", wiki: "it:Palazzo_Bichi_Ruspoli"}
+- {id: salimbeni, name: Palazzo Salimbeni, osm: w1292896847, turn: 233, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 20, wall: travertine, storey: 6.5, roof: {kind: hipped, pitch: 18, rise: 5}}, phases: [[1350, now, whole]], built: "14th century, changed from 1877",
+   text: "The castle of the Salimbeni, a family of bankers. The republic took it in 1419, a public pawn bank had rooms here from 1472, and Monte dei Paschi bought it in 1866. Giuseppe Partini gave it its Gothic looks.", wiki: Palazzo_Salimbeni, also: ["it:Palazzo_Salimbeni"]}
+- {id: rocca-salimbeni, name: Rocca Salimbeni, osm: w1292896858, turn: 233, rank: 3, evidence: standing,
+   shape: {kind: comune, width: 20, depth: 22, height: 26, plain: true, brick: true}, phases: [[1250, now, whole]], built: "Middle Ages, restored in the 19th century; its year is an estimate",
+   text: "The fortified back of the houses of the Salimbeni, over the gardens behind the bank.", wiki: "it:Palazzo_Salimbeni"}
+- {id: spannocchi, name: Palazzo Spannocchi, osm: w1292896837, turn: 325, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 21, wall: pietraforte, storey: 6, roof: {kind: hipped, pitch: 18, rise: 5}}, phases: [[1473, now, whole]], built: "1470 to 1473, its side to the square 1880",
+   text: "Ambrogio Spannocchi, treasurer of Pope Pius II, had it built in the manner of Florence, with stone heads under the eaves.", wiki: "it:Palazzo_Spannocchi"}
+- {id: tantucci, name: Palazzo Tantucci, osm: w1292896848, turn: 145, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: brick, roof: {kind: hipped, pitch: 18, rise: 5}}, phases: [[1548, now, whole]], built: "1548",
+   text: "A palace by Il Riccio for Mariano Tantucci. The bank has had offices in it since 1868.", wiki: "it:Palazzo_Tantucci"}
+- {id: cinughi, name: Palazzo Cinughi de' Pazzi, osm: w1292896838, turn: 233, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: brick, roof: {kind: hipped, pitch: 18, rise: 5}}, phases: [[1350, now, whole]], built: "14th century",
+   text: "A Gothic house front of brick on the main street of Camollia.", wiki: "it:Palazzo_Cinughi_de'_Pazzi"}
+- {id: neve, name: Santa Maria delle Nevi, osm: w28838206, turn: 236, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: travertine, roof: {kind: gable, pitch: 24}}, phases: [[1477, now, whole]], built: "1471 to 1477",
+   text: "A small church of a bishop, Giovanni Cinughi. On its altar stands the Madonna of the Snow by Matteo di Giovanni.", wiki: "it:Chiesa_di_Santa_Maria_delle_Nevi"}
+- {id: san-donato, name: San Donato, osm: w53271879, turn: 209, rank: 3, evidence: standing,
+   shape: {kind: toscana, width: 20, depth: 42, height: 17, open: true, front: stone, dome: {along: -0.2, diameter: 10, drum: 20, top: 27}}, phases: [[1147, now, whole]], built: "founded after 1109, its front of 1940 to 1942; its year is an estimate",
+   text: "The abbey of San Michele of the monks of Vallombrosa, now called after San Donato, whose own church was swallowed by the bank.", wiki: "it:Chiesa_di_San_Donato_(Siena)"}
+- {id: provenzano, name: Santa Maria di Provenzano, osm: w53890174, turn: 203, rank: 2, evidence: standing,
+   shape: {kind: domed, width: 18, depth: 46, height: 20, cross: true, porticos: 0, dome: {diameter: 13, top: 40, surface: lead}, colour: white}, phases: [[1611, now, whole]], built: "1595 to 1611",
+   text: "It was built for a broken clay Madonna that people prayed to. A Spanish soldier shot at the figure in 1552, and it came to be known for miracles. The Palio of 2 July is run in her honour.", wiki: "it:Chiesa_di_Santa_Maria_di_Provenzano"}
+- {id: san-pietro-ovile, name: San Pietro a Ovile, osm: w53887151, turn: 293, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: {kind: gable, pitch: 24}}, phases: [[1150, now, whole]], built: "named in the 12th century",
+   text: "It stands by the ground of the Salvani, whose castle was torn down after they lost the battle of Colle in 1269.", wiki: "it:Chiesa_di_San_Pietro_a_Ovile"}
+- {id: elisabetta, name: Sant'Elisabetta della Visitazione, osm: w53268556, turn: 341, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: brick, roof: {kind: gable, pitch: 24}}, phases: [[1901, now, whole]], built: "1884 to 1901",
+   text: "The church of the Sisters of the Poor, an order that Savina Petrilli founded in 1873.", wiki: "it:Chiesa_di_Sant'Elisabetta_della_Visitazione"}
+- {id: turamini, name: Palazzo Turamini, osm: w1387351256, turn: 50, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: brick, roof: {kind: hipped, pitch: 18, rise: 5}}, phases: [[1550, now, whole]], built: "on a medieval house, enlarged in the 16th century",
+   text: "The town house of the Turamini, bankers who also owned the castle of Belcaro.", wiki: "it:Palazzo_Turamini"}
+- {id: poste, name: Palazzo delle Poste, osm: w1387351248, turn: 221, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: travertine, storey: 5.5, roof: {kind: hipped, pitch: 18, rise: 5}}, phases: [[1912, now, whole]], built: "1910 to 1912",
+   text: "The post office, on the ground of a convent torn down for the new square.", wiki: "it:Palazzo_delle_Poste_(Siena)"}
+- {id: sant-andrea, name: Sant'Andrea, osm: w50123704, turn: 252, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: travertine, roof: {kind: gable, pitch: 24}, towers: [{at: [8, 6], side: 4, height: 19}]}, phases: [[1175, now, whole]], built: "named in 1175",
+   text: "A parish church on the road to Camollia, taken back to its medieval looks in the 20th century.", wiki: "it:Chiesa_di_Sant'Andrea_(Siena)"}
+- {id: san-rocco, name: Oratory of San Rocco, osm: w1193136273, turn: 313, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: {kind: gable, pitch: 24}}, phases: [[1511, now, whole]], built: "from 1511",
+   text: "The chapel of the ward of the Lupa, the she-wolf, since 1789.", wiki: "it:Oratorio_di_San_Rocco_(Siena)"}
+- {id: santo-stefano, name: Santo Stefano alla Lizza, osm: w50133108, turn: 229, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: {kind: gable, pitch: 24}}, phases: [[1190, now, whole]], built: "end of the 12th century, rebuilt 1671 to 1675",
+   text: "The gardens of the Lizza were laid out in front of it in 1779. Concerts are given in it now.", wiki: "it:Chiesa_di_Santo_Stefano_alla_Lizza"}
+- {id: fontegiusta, name: Santa Maria in Portico a Fontegiusta, osm: w50185501, turn: 51, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 15, wall: brick, roof: {kind: gable, pitch: 24}}, phases: [[1484, now, whole]], built: "1479 to 1484",
+   text: "A thanks for the victory over Florence at Poggio Imperiale in 1479. Unusually, its nave and aisles are of one height.", wiki: "it:Chiesa_di_Santa_Maria_in_Portico_a_Fontegiusta"}
+- {id: magione, name: San Pietro alla Magione, osm: w50301319, turn: 238, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 11, wall: travertine, roof: {kind: gable, pitch: 24}}, phases: [[998, now, whole]], built: "named in 998, rebuilt in the 12th century",
+   text: "A church on the pilgrims' road just inside Porta Camollia. The Templars had it by 1148, and from 1312 the order that became the knights of Malta.", wiki: "it:Chiesa_di_San_Pietro_alla_Magione"}
+- {id: palazzo-luti, name: Palazzo Luti, osm: w1387351243, turn: 238, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: brick, roof: {kind: hipped, pitch: 18, rise: 5}}, phases: [[1270, now, whole]], built: "13th century",
+   text: "A palace across the street from the church of the Templars.", wiki: "it:Palazzo_Luti"}
+- {id: bankitalia, name: Banca d'Italia, osm: w53267028, turn: 65, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: brick, storey: 4, roof: {kind: hipped, pitch: 18, rise: 5}}, phases: [[1992, now, whole]], built: "planned from 1984; its year is an estimate",
+   text: "One of the few new buildings inside the walls.", wiki: "it:Palazzo_della_Banca_d'Italia_(Siena)"}
+- {id: garibaldi, name: Garibaldi monument, at: [43.32362, 11.32625], turn: 100, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 9}, phases: [[1896, now, whole]], built: "1896",
+   text: "Garibaldi on his horse, by Raffaello Romanelli, unveiled on the day of the taking of Rome.", wiki: "it:Monumento_a_Garibaldi_(Siena)"}
+- {id: citadel, name: Spanish citadel, at: [43.32215, 11.32440], turn: 60, rank: 1, evidence: inferred,
+   shape: {kind: bastions, height: 7, rampart: 10, gorge: 26, trace: [[43.32110, 11.32250], [43.32075, 11.32330], [43.32070, 11.32405], [43.32150, 11.32420], [43.32210, 11.32465], [43.32225, 11.32560], [43.32310, 11.32600], [43.32360, 11.32530], [43.32330, 11.32440], [43.32355, 11.32330], [43.32320, 11.32240], [43.32230, 11.32270], [43.32180, 11.32220]],
+     faces: [{at: [43.32110, 11.32250], stone: 1549}, {at: [43.32310, 11.32600], stone: 1549}]},
+   phases: [[1549, 1561, whole]], built: "from 1548",
+   text: "Built for Charles V with stone from the towers of the town. The people pulled at its walls in 1552, then needed them in the siege. It was made to hold the town, and its real shape was more like an L. This one is a guess.", wiki: "it:Fortezza_Medicea_(Siena)"}
+- {id: fortezza, name: Medici fortress, osm: r16532023, turn: 60, rank: 1, evidence: standing,
+   shape: {kind: bastions, height: 12, rampart: 13, gorge: 36, parapet: 1.4, faces: [{at: [43.32350, 11.32310], stone: 1561}, {at: [43.32120, 11.32370], stone: 1561}]},
+   phases: [[1563, now, whole]], built: "1561 to 1563",
+   text: "Fortezza Santa Barbara, by Baldassarre Lanci for Cosimo de' Medici: a rectangle of brick with a bastion on each corner. It was disarmed at the end of the 18th century, and the inside became a public garden in 1937.", wiki: "it:Fortezza_Medicea_(Siena)"}
+- {id: stadium, name: Stadio Artemio Franchi, osm: w28359912, turn: 37, rank: 3, evidence: standing,
+   shape: {kind: stadium, length: 190, width: 140, height: 9, field: [110, 70]}, phases: [[1923, now, whole]], built: "1923",
+   text: "The football ground lies in a hollow between San Domenico and the fortress.", wiki: "Stadio_Artemio_Franchi_(Siena)"}
+- {id: fonte-nuova, name: Fonte Nuova, osm: w53047560, turn: 55, rank: 2, evidence: standing,
+   shape: {kind: fonte, width: 16, depth: 10, height: 10, arches: 2}, phases: [[1303, now, whole]], built: "1298 to 1303",
+   text: "A tall fountain house of brick with two arches, between the houses above Porta Ovile.", wiki: "it:Fonte_Nuova_(Siena)"}
+- {id: fonte-ovile, name: Fonte d'Ovile, osm: w142274200, turn: 113, rank: 3, evidence: standing,
+   shape: {kind: fonte, width: 11, depth: 8, height: 7, arches: 2}, phases: [[1262, now, whole]], built: "1262",
+   text: "A fountain outside Porta Ovile, for travellers and for the people of the slope below the walls.", wiki: "it:Fonte_d'Ovile"}
+- {id: san-francesco, name: San Francesco, osm: w45779387, turn: 218, rank: 1, evidence: standing,
+   shape: {kind: toscana, width: 26, depth: 90, height: 25, transept: 58, open: true, brick: true, front: stone, tower: {x: -17, y: -2, side: 7.5, height: 45, top: 50}},
+   phases: [[1255, 1330, whole, {kind: toscana, width: 18, depth: 50, height: 16, open: true, brick: true, front: rough}], [1475, 1765, whole, {kind: toscana, width: 26, depth: 90, height: 25, transept: 58, open: true, brick: true, front: marble}],
+     [1765, 1894, whole, {kind: toscana, width: 26, depth: 90, height: 25, transept: 58, open: true, brick: true, front: marble, tower: {x: -17, y: -2, side: 7.5, height: 45, top: 50}}], [1894, now, whole]],
+   built: "1228 to 1255, rebuilt from 1326 to 1475, its front 1894 to 1913",
+   text: "The church of the Franciscans, one vast room under an open roof. It burned in 1655. Its older front had bands of white and green marble. Between 1326 and 1475 it was a building site, which the atlas leaves out. The heights are estimates.", wiki: "San_Francesco,_Siena", also: ["it:Basilica_di_San_Francesco_(Siena)"]}
+- {id: bernardino, name: Oratory of San Bernardino, at: [43.32190, 11.33470], turn: 308, rank: 3, evidence: standing,
+   shape: {kind: toscana, width: 13, depth: 26, height: 15, open: true, brick: true, front: rough}, phases: [[1490, now, whole]], built: "second half of the 15th century",
+   text: "It stands where Bernardino used to preach. Sodoma, Beccafumi and Girolamo del Pacchia painted its upper room.", wiki: "Oratory_of_San_Bernardino,_Siena", also: ["it:Oratorio_di_San_Bernardino_(Siena)"]}
+
+# The Terzo di San Martino
+- {id: piccolomini, name: Palazzo Piccolomini, osm: r349911, turn: 25, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: pietraforte, storey: 7, roof: {kind: hipped, pitch: 18, rise: 5}}, phases: [[1495, now, whole]], built: "1469 to 1495, or from 1460",
+   text: "The palace of the nephews of Pope Pius II. It holds the archive of the state, with the painted covers of the republic's account books.", wiki: "Palazzo_Piccolomini,_Siena", also: ["it:Palazzo_Piccolomini_(Siena)"]}
+- {id: logge-papa, name: Logge del Papa, osm: w45665404, turn: 300, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 9, wall: travertine, arcades: 7, roof: {kind: hipped, pitch: 18}}, phases: [[1462, now, whole]], built: "1462",
+   text: "Three arches that Pius II gave to his family for its feasts and meetings, by Antonio Federighi.", wiki: "it:Logge_del_Papa"}
+- {id: san-martino, name: San Martino, osm: w45665402, turn: 310, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: travertine, roof: {kind: gable, pitch: 24}}, phases: [[1090, 1537, whole], [1537, 1738, whole, {kind: toscana, width: 18, depth: 38, height: 18, open: true, brick: true, front: stone}], [1738, now, whole, {kind: toscana, width: 18, depth: 38, height: 18, open: true, brick: true, front: stone, tower: {x: 11, y: -12, side: 5.5, height: 32, top: 36}}]], built: "named in the 8th century, rebuilt in 1537, its front 1613, its tower 1738",
+   text: "One of the oldest parishes outside the first walls. It gave its name to this third of the town.", wiki: "San_Martino,_Siena", also: ["it:Chiesa_di_San_Martino_(Siena)"]}
+- {id: synagogue, name: Synagogue, osm: r14542084, turn: 217, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: {kind: hipped, pitch: 18}}, phases: [[1786, now, whole]], built: "1786",
+   text: "The prayer hall of the ghetto, by Giuseppe del Rosso, plain outside as the law asked. Plaques recall the thirteen killed on 28 June 1799 and the Jews of Siena murdered in the Holocaust. It opened again in 2025 after repairs.", wiki: Siena_Synagogue, also: ["it:Sinagoga_di_Siena"]}
+- {id: san-vigilio, name: San Vigilio, osm: w1192143273, turn: 266, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: {kind: gable, pitch: 24}}, phases: [[1090, now, whole]], built: "11th century, its front after 1759",
+   text: "Founded by the Ugurgieri, later a church of the Jesuits. It is the chapel of the university now.", wiki: "it:Chiesa_di_San_Vigilio_(Siena)"}
+- {id: university, name: University of Siena, osm: r17922538, turn: 204, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 17, wall: brick, storey: 5, roof: {kind: hipped, pitch: 18, rise: 5}}, phases: [[1650, now, whole]], built: "a house of the Jesuits, of the university since 1816; its year is an estimate",
+   text: "The university is first surely known from 1240 and has its main seat here since 1816. It has about 16,000 students.", wiki: University_of_Siena, also: ["it:Università_degli_Studi_di_Siena"]}
+- {id: ugurgieri, name: Castellare degli Ugurgieri, osm: r16127698, turn: 200, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 17, wall: travertine, roof: {kind: hipped, pitch: 18, rise: 5}}, phases: [[1215, now, whole]], built: "early 13th century",
+   text: "The only fortified courtyard of a noble family that is still whole. One narrow passage leads into it.", wiki: "it:Castellare_degli_Ugurgieri"}
+- {id: rinuccini, name: Palazzo Rinuccini, osm: w1306637795, turn: 120, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: brick, roof: {kind: hipped, pitch: 18, rise: 5}}, phases: [[1275, now, whole]], built: "second half of the 13th century",
+   text: "One of the best kept Gothic houses of the town.", wiki: "it:Palazzo_Rinuccini_(Siena)"}
+- {id: petroni, name: Palazzo Petroni, osm: r17922537, turn: 215, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: brick, roof: {kind: hipped, pitch: 18, rise: 5}, towers: [{at: [8, -8], side: 6, height: 24}]}, phases: [[1195, now, whole]], built: "end of the 12th century, changed in the 16th",
+   text: "The house of the family of Cardinal Riccardo Petroni, who founded the charterhouse of Maggiano.", wiki: "it:Palazzo_Petroni"}
+- {id: sozzini, name: Palazzo Sozzini-Malavolti, osm: w1387357199, turn: 35, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: {kind: hipped, pitch: 18, rise: 5}}, phases: [[1470, now, whole]], built: "15th century, rebuilt in the 18th",
+   text: "A town house with a garden of the 19th century by Agostino Fantastici.", wiki: "it:Palazzo_Sozzini-Malavolti"}
+- {id: de-vecchi, name: Palazzo de' Vecchi, osm: w1387344959, turn: 40, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: {kind: hipped, pitch: 18, rise: 5}}, phases: [[1612, now, whole]], built: "15th century, as it is from 1606 to 1612",
+   text: "A house of the de' Vecchi family on the road to Rome.", wiki: "it:Palazzo_de'_Vecchi"}
+- {id: san-giovannino, name: San Giovannino della Staffa, osm: w45758888, turn: 217, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: {kind: gable, pitch: 24}}, phases: [[1537, now, whole]], built: "its front 1537, on a church of the 13th century",
+   text: "A small church of a brotherhood, used by the ward of the Leocorno, the unicorn.", wiki: "it:Chiesa_di_San_Giovannino_della_Staffa"}
+- {id: san-giorgio, name: San Giorgio, osm: w1184135752, turn: 211, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: {kind: gable, pitch: 24}, towers: [{at: [6, 9], side: 5, height: 34}]}, phases: [[1262, now, whole]], built: "on a church of 1081, after 1260, as it is from 1731 to 1738",
+   text: "Built in thanks for the victory at Montaperti. Its bell tower has 38 windows, by tradition one for each company of the army. The height here is a guess.", wiki: "it:Chiesa_di_San_Giorgio_(Siena)"}
+- {id: santo-spirito, name: Santo Spirito, osm: w47003836, turn: 172, rank: 2, evidence: standing,
+   shape: {kind: toscana, width: 21, depth: 58, height: 18, open: true, brick: true, front: rough, dome: {along: -0.22, diameter: 12, drum: 23, top: 32}}, phases: [[1504, now, whole]], built: "1498 to 1504, its door 1519",
+   text: "A plain brick church, rebuilt with the help of Pandolfo Petrucci.", wiki: "Santo_Spirito,_Siena"}
+- {id: san-girolamo, name: San Girolamo, osm: w1183978709, turn: 256, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: {kind: gable, pitch: 24}}, phases: [[1430, now, whole]], built: "begun in 1428, for a convent of 1354",
+   text: "The church of the Gesuati, lay brothers who cared for the sick.", wiki: "it:Chiesa_e_convento_di_San_Girolamo"}
+- {id: refugio, name: San Raimondo al Refugio, osm: w47188200, turn: 324, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: travertine, roof: {kind: gable, pitch: 24}}, phases: [[1601, now, whole]], built: "from 1601, its marble front 1660",
+   text: "Built by Aurelio Chigi for a home of girls without parents. Pope Alexander VII paid for the front.", wiki: "it:Chiesa_di_San_Raimondo_al_Refugio"}
+- {id: san-galgano, name: Palazzo San Galgano, osm: w1291529898, turn: 230, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: pietraforte, storey: 6, roof: {kind: hipped, pitch: 18, rise: 5}}, phases: [[1476, now, whole]], built: "after 1474",
+   text: "The town house of the monks of San Galgano, an abbey in the country. The university uses it.", wiki: "it:Palazzo_San_Galgano"}
+- {id: bianchi-bandinelli, name: Palazzo Bianchi Bandinelli, osm: r372919, turn: 40, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, storey: 4.8, roof: {kind: hipped, pitch: 18, rise: 5}}, phases: [[1804, now, whole]], built: "1795 to 1804",
+   text: "The palace of a family that gave Napoleon's Siena its mayor. Houses were torn down for it.", wiki: "it:Palazzo_Bianchi_Bandinelli"}
+- {id: servi, name: Santa Maria dei Servi, osm: w47191910, turn: 321, rank: 1, evidence: standing,
+   shape: {kind: toscana, width: 26, depth: 64, height: 21, transept: 37, brick: true, front: rough, tower: {x: -15, y: 27, side: 7, height: 38, top: 44}}, phases: [[1260, 1528, whole, {kind: toscana, width: 22, depth: 48, height: 16, open: true, front: rough, tower: {x: -15, y: 27, side: 7, height: 38, top: 44}}], [1528, now, whole]],
+   built: "from the 13th century, its nave 1471 to 1528",
+   text: "The church of the Servite friars on its own hill, with a front that was never finished. Coppo di Marcovaldo, a painter from Florence whom Siena held after Montaperti, made its Madonna in 1261.", wiki: "it:Basilica_di_Santa_Maria_dei_Servi_(Siena)"}
+- {id: trinita, name: Oratory of the Trinity, osm: w47191425, turn: 200, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: {kind: gable, pitch: 24}}, phases: [[1509, now, whole]], built: "14th century, redone from 1509",
+   text: "The chapel of a brotherhood behind the church of the Servi, now of the ward of Valdimontone.", wiki: "it:Oratorio_della_Compagnia_della_Santissima_Trinità_(Siena)"}
+- {id: san-leonardo, name: San Leonardo, osm: w47189070, turn: 289, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 11, wall: travertine, roof: {kind: gable, pitch: 24}}, phases: [[1173, now, whole]], built: "1173, its front 1938",
+   text: "A church of the knights of Saint John, later of Malta. The ward of Valdimontone has its museum here.", wiki: "it:Chiesa_di_San_Leonardo_(Siena)"}
+- {id: san-gaetano, name: San Gaetano di Thiene, osm: w47088268, turn: 174, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: {kind: gable, pitch: 24}}, phases: [[1705, now, whole]], built: "1683 to 1705",
+   text: "The ward of the Nicchio built this chapel itself.", wiki: "it:Chiesa_di_San_Gaetano_di_Thiene_(Siena)"}
+- {id: fonte-pispini, name: Fonte dei Pispini, osm: w1187897487, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 2.4, wall: travertine, roof: flat}, phases: [[1937, now, whole]], built: "about 1545, moved here in 1937",
+   text: "People of this quarter asked for a fountain in 1356 and got one around 1470. This richer one followed around 1545. It was moved here so that the army could drive into its barracks.", wiki: "it:Fonte_dei_Pispini"}
+- {id: fonte-san-maurizio, name: Fonte di San Maurizio, osm: w278491150, turn: 24, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 3, wall: travertine, roof: flat}, phases: [[1363, now, whole]], built: "a cistern in 1293, new in 1363",
+   text: "A fountain by the old gate of San Maurizio, where the road to Rome left the town.", wiki: "it:Fonte_di_San_Maurizio"}
+- {id: fonte-follonica, name: Fonte di Follonica, osm: w275954620, turn: 95, rank: 2, evidence: standing,
+   shape: {kind: fonte, width: 24, depth: 13, height: 10, arches: 3, merlons: true, stone: true}, phases: [[1249, 1520, whole], [2010, now, whole, {kind: fonte, width: 24, depth: 13, height: 7, arches: 3, stone: true}]], built: "1226, enlarged 1247 to 1253",
+   text: "A large fountain in a valley that emptied after the plague. Earth buried it from the 16th century on. It has been dug out again since 2003.", wiki: "it:Fonte_di_Follonica"}
+- {id: abbadia-nuova, name: Abbadia Nuova, osm: w1189439042, turn: 200, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 92, depth: 62, height: 12, courts: 1, wing: 11, colour: brick}, phases: [[1200, now, whole]], built: "end of the 12th century, rebuilt from 1577",
+   text: "An abbey, then a convent, now barracks. German troops destroyed its church on 2 July 1944, as they left the town. Its shape here is a plain one.", wiki: "it:Monastero_dell'Abbadia_Nuova"}
+- {id: san-niccolo, name: Former psychiatric hospital of San Niccolò, osm: r374178, turn: 340, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 16, wall: brick, storey: 5, roof: {kind: hipped, pitch: 18, rise: 5}}, phases: [[1890, now, whole]], built: "1870 to 1890, for a hospital opened in 1818",
+   text: "The hospital opened in 1818 in a convent of the 14th century and grew into a small town of its own by Porta Romana. The university took it over.", wiki: "it:Ex_ospedale_psichiatrico_di_San_Niccolò"}
+
+# The gates
+- {id: antiporto, name: Antiporto di Camollia, osm: w184961884, turn: 302, rank: 2, evidence: standing,
+   shape: {kind: portone, width: 17, depth: 12, height: 16, way: 4.6}, phases: [[1270, now, whole]], built: "1270",
+   text: "An outer gate on the road from Florence, built against the enemies in the north.", wiki: "it:Antiporto_di_Camollia"}
+- {id: porta-camollia, name: Porta Camollia, osm: w1188902475, turn: 322, rank: 1, evidence: standing,
+   shape: {kind: portone, width: 15, depth: 4, height: 13, way: 4.6, plain: true}, phases: [[1220, 1555, whole, {kind: portone, width: 15, depth: 9, height: 17, way: 4.6}], [1604, now, whole]], built: "13th century, rebuilt in 1604",
+   text: "The north gate, on the road from Florence and France. The siege wrecked it, and it was built anew in 1604. Over its arch stands in Latin: Siena opens its heart to you wider than this gate.", wiki: "it:Porta_Camollia"}
+- {id: porta-ovile, name: Porta Ovile, osm: r16171645, turn: 73, rank: 2, evidence: standing,
+   shape: {kind: portone, width: 14, depth: 8, height: 14, way: 4.4, fore: [14, 9]}, phases: [[1246, now, whole]], built: "1246, changed in the 14th century",
+   text: "The east gate below San Francesco, one of the best kept.", wiki: "it:Porta_Ovile"}
+- {id: porta-pispini, name: Porta Pispini, osm: r16171643, turn: 103, rank: 2, evidence: standing,
+   shape: {kind: portone, width: 18, depth: 9, height: 20, way: 5, fore: [16, 11]}, phases: [[1328, now, whole]], built: "from 1326",
+   text: "It was called San Viene, because by tradition the bones of Saint Ansanus came into the town here in 1107.", wiki: "it:Porta_Pispini"}
+- {id: porta-romana, name: Porta Romana, osm: r16171644, turn: 184, rank: 1, evidence: standing,
+   shape: {kind: portone, width: 22, depth: 11, height: 24, way: 5.4, fore: [20, 13]}, phases: [[1328, now, whole]], built: "1327 to 1328",
+   text: "The great gate to Rome, by Agnolo di Ventura and Agostino di Giovanni, with an outer gate in front.", wiki: "it:Porta_Romana_(Siena)"}
+- {id: porta-giustizia, name: Porta Giustizia, at: [43.31247, 11.33664], turn: 150, rank: 3, evidence: inferred,
+   shape: {kind: portone, width: 13, depth: 7, height: 14, way: 4}, phases: [[1325, 1600, whole]], built: "from 1323",
+   text: "A gate in the valley between the hills, for the new quarter of Santa Maria. The plague emptied the quarter, and later those condemned to death were led out here. Little is left of it.", wiki: "it:Porta_Giustizia"}
+- {id: porta-tufi, name: Porta Tufi, osm: r17449750, turn: 164, rank: 2, evidence: standing,
+   shape: {kind: portone, width: 14, depth: 7, height: 14, way: 4.4}, phases: [[1326, now, whole]], built: "1325 to 1326",
+   text: "A plain gate to the south, named after the soft rock of the hill.", wiki: "it:Porta_Tufi"}
+- {id: porta-san-marco, name: Porta San Marco, osm: r17449752, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: portone, width: 15, depth: 7, height: 14, way: 4.6}, phases: [[1326, now, whole]], built: "1325 to 1326",
+   text: "The gate to the Maremma and the sea. Later works of defence in front of it were taken down in the 19th century.", wiki: "it:Porta_San_Marco_(Siena)"}
+- {id: porta-laterina, name: Porta Laterina, osm: r17449756, turn: 243, rank: 3, evidence: standing,
+   shape: {kind: portone, width: 13, depth: 6, height: 12, way: 4}, phases: [[1330, now, whole]], built: "14th century",
+   text: "It was walled up in the siege of 1554 and opened again for the cemetery outside.", wiki: "it:Porta_Laterina"}
+- {id: porta-fontebranda, name: Porta Fontebranda, osm: r17449757, turn: 240, rank: 2, evidence: standing,
+   shape: {kind: portone, width: 10, depth: 4, height: 8, way: 3.8, plain: true}, phases: [[1257, now, whole]], built: "1257",
+   text: "The gate at the bottom of the valley, near the fountain.", wiki: "it:Porta_di_Fontebranda"}
+- {id: bastion-pispini, name: Bastion of Pispini, osm: r17449748, turn: 70, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: brick, roof: paving}, phases: [[1530, now, whole]], built: "1527 to 1532",
+   text: "One of the few works that Baldassarre Peruzzi could add to the old walls when cannon had made them weak.", wiki: "it:Porta_Pispini"}
+
+# Outside the walls
+- {id: santa-petronilla, name: Santa Petronilla, osm: r17203710, turn: 120, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 11, wall: brick, roof: {kind: hipped, pitch: 20}}, phases: [[1622, now, whole]], built: "1622",
+   text: "A convent of the Capuchins, on the ground of an older one of the Poor Clares that the war of 1555 destroyed.", wiki: "it:Chiesa_di_Santa_Petronilla_(Siena)"}
+- {id: palazzo-diavoli, name: Palazzo dei Diavoli, osm: w732074232, turn: 30, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 12, wall: brick, roof: {kind: hipped, pitch: 20}, towers: [{at: [14, 6], side: 8, height: 21}]}, phases: [[1390, now, whole]], built: "14th century, enlarged in 1460",
+   text: "The house of the Turchi with a round tower, called the palace of the devils. One tale says that the name comes from the victory of 1526, for which devils were given the credit.", wiki: "it:Palazzo_dei_Diavoli_(Siena)"}
+- {id: osservanza, name: Basilica dell'Osservanza, osm: w1308846040, turn: 189, rank: 1, evidence: standing,
+   shape: {kind: domed, width: 17, depth: 42, height: 14, porticos: 1, dome: {diameter: 11, top: 25, surface: lead}, colour: ochre}, phases: [[1490, 1944, whole], [1949, now, whole]], built: "about 1490, rebuilt by 1949",
+   text: "The convent on the hill of Capriola where Bernardino lived. Bombs wrecked it on 23 January 1944, and it was built up again as it had been.", wiki: "Basilica_dell'Osservanza"}
+- {id: maggiano, name: Charterhouse of Maggiano, osm: r7408229, turn: 330, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 9, wall: brick, roof: {kind: hipped, pitch: 20}, towers: [{at: [0, 0], side: 6, height: 23}]}, phases: [[1316, now, whole]], built: "founded in 1316, a hotel since the 1970s",
+   text: "Cardinal Riccardo Petroni gave it to the Carthusians. The war of 1554 burned it. The grand duke closed it in 1782 and had the cells of the monks torn down.", wiki: "it:Certosa_di_Maggiano"}
+- {id: pontignano, name: Charterhouse of Pontignano, osm: r3075339, turn: 154, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 8, wall: plaster, roof: {kind: hipped, pitch: 20}}, phases: [[1350, now, whole]], built: "founded in 1343, rebuilt by 1607",
+   text: "Monks lived here in small houses around a court until 1810. The university bought it in 1959.", wiki: Certosa_di_Pontignano}
+- {id: belcaro, name: Castle of Belcaro, osm: r9168746, turn: 78, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: {kind: hipped, pitch: 20}}, phases: [[1190, 1269, whole], [1377, now, whole]], built: "about 1190, as it is from 1525",
+   text: "Ruined in 1258 and again in 1269, it was given to Catherine of Siena in 1376, who made a convent of it. The banker Crescenzio Turamini had it rebuilt from 1525. It was attacked in 1554.", wiki: "it:Castello_di_Belcaro"}
+- {id: quattro-torra, name: Castle of the Four Towers, osm: r1978197, turn: 144, rank: 2, evidence: standing,
+   shape: {kind: comune, width: 26, depth: 26, height: 15, plain: true, brick: true, tower: {at: [-10, 10], side: 6.5, height: 23, top: 23}}, phases: [[1350, now, whole]], built: "14th century",
+   text: "A square castle on a hill in the east. In the war of 1555 the general of the emperor's army lodged here. Only one of its towers is drawn.", wiki: "it:Castello_delle_Quattro_torra"}
+- {id: lecceto, name: Hermitage of Lecceto, osm: r3551234, turn: 97, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 10, wall: travertine, roof: {kind: hipped, pitch: 20}, towers: [{at: [8, 0], side: 7, height: 21}]}, phases: [[1223, now, whole]], built: "1189 to 1223",
+   text: "A house of Augustinian hermits in woods of holm oak. Catherine of Siena had friends here, among them the Englishman William Flete.", wiki: "it:Eremo_di_San_Salvatore_di_Lecceto"}
+- {id: monteriggioni, name: Walls of Monteriggioni, at: [43.38984, 11.22426], turn: 105, rank: 1, evidence: standing,
+   shape: {kind: portone, width: 9, depth: 8, height: 15, way: 4, plain: true}, phases: [[1219, now, whole]], built: "1213 to 1219",
+   text: "A ring of walls with fourteen towers that Siena set on the road to Florence. Dante compares them to giants. The town was betrayed to its enemies in 1554.", wiki: Monteriggioni}
+- {id: monteriggioni-church, name: Santa Maria Assunta in Monteriggioni, osm: w119205979, turn: 207, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: travertine, roof: {kind: gable, pitch: 24}}, phases: [[1235, now, whole]], built: "13th century",
+   text: "The church on the only square of the small town.", wiki: Monteriggioni}
+- {id: cuna, name: Grange of Cuna, osm: r14217955, turn: 94, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, wall: brick, roof: {kind: hipped, pitch: 20, rise: 6}}, phases: [[1314, now, whole]], built: "from about 1314",
+   text: "The fortified barn of the hospital Santa Maria della Scala, where grain of its many farms was kept.", wiki: "it:Grancia_di_Cuna"}
+- {id: bozzone, name: San Giovanni Battista al Bozzone, at: [43.31130, 11.38820], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: hall, width: 12, depth: 24, height: 9}, phases: [[1150, now, whole]], built: "named in 1101, made new in 1930",
+   text: "A country church beside the remains of a Roman villa. Its place here is approximate.", wiki: "it:Pieve_di_San_Giovanni_Battista_al_Bozzone"}
+- {id: montaperti, name: Pyramid of Montaperti, at: [43.31540, 11.43940], turn: 270, rank: 1, evidence: standing,
+   shape: {kind: pyramid, side: 7, height: 6}, phases: [[1850, now, whole]], built: "19th century; its year is an estimate",
+   text: "It marks the hill by the stream Arbia where Siena beat Florence on 4 September 1260. Farinata degli Uberti, an exile from Florence, fought on Siena's side.", wiki: Battle_of_Montaperti, also: ["it:Battaglia_di_Montaperti"]}
+- {id: montaperti-castle, name: Castle of Montaperti, at: [43.31540, 11.43940], turn: 270, rank: 1, evidence: inferred,
+   shape: {kind: comune, width: 24, depth: 22, height: 9, plain: true, tower: {at: [-8, 6], side: 6, height: 17, top: 17}}, phases: [[1050, 1300, whole]], built: "11th century; its shape and its end are guesses",
+   text: "A castle of the Berardenghi family stood on this hill, where a small pyramid now recalls the battle of 1260.", wiki: "it:Battaglia_di_Montaperti"}
+- {id: vicobello, name: Villa Vicobello, osm: w184933160, turn: 190, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, storey: 4.4, roof: {kind: hipped, pitch: 20}}, phases: [[1525, now, whole]], built: "probably in the 1520s",
+   text: "A country house of the Chigi with a famous garden of lemon trees.", wiki: "it:Villa_Chigi_di_Vicobello"}
+- {id: cetinale, name: Villa Cetinale, osm: w84632365, turn: 225, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, storey: 4.4, roof: {kind: hipped, pitch: 20}}, phases: [[1678, now, whole]], built: "1676 to 1678",
+   text: "Carlo Fontana built it for Cardinal Flavio Chigi. A long stair behind it climbs to a hermitage of 1716.", wiki: "it:Villa_Cetinale"}
+- {id: geggiano, name: Villa di Geggiano, osm: w140900778, turn: 164, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: {kind: hipped, pitch: 20}}, phases: [[1768, now, whole]], built: "1768, on a farmhouse",
+   text: "Made for a wedding of the Bianchi Bandinelli, with a small theatre of clipped hedges in the garden.", wiki: "it:Villa_di_Geggiano"}
+- {id: apparita, name: Villa L'Apparita, osm: w198120161, turn: 48, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 10, wall: brick, arcades: 8, roof: {kind: hipped, pitch: 20}}, phases: [[1530, now, whole]], built: "16th century",
+   text: "A farmhouse with two rows of arches, ascribed to Baldassarre Peruzzi, that looks at the town from the south.", wiki: "it:Villa_L'Apparita"}
+- {id: il-pavone, name: Villa Il Pavone, osm: w185247929, turn: 97, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: {kind: hipped, pitch: 20}}, phases: [[1828, now, whole]], built: "from 1825",
+   text: "Agostino Fantastici built the villa and a garden with sphinxes and a pyramid outside Porta Romana.", wiki: "it:Villa_Il_Pavone"}
+- {id: pavone-pyramid, name: Pyramid of Il Pavone, osm: w1212111588, turn: 45, rank: 3, evidence: standing,
+   shape: {kind: pyramid, side: 10, height: 9}, phases: [[1828, now, whole]], built: "from 1825",
+   text: "A pyramid in the garden of the villa, where the archaeologist Ranuccio Bianchi Bandinelli is buried.", wiki: "it:Villa_Il_Pavone"}
+- {id: misericordia, name: Cemetery of the Misericordia, at: [43.30990, 11.33330], turn: 344, rank: 2, evidence: standing,
+   shape: {kind: court, width: 84, depth: 90, height: 7, porch: 6, ground: grass}, phases: [[1843, now, whole]], built: "1843, enlarged 1866 to 1875",
+   text: "The burial ground of a brotherhood outside Porta Tufi, with chapels full of works by artists of Siena. Its courts are drawn as one.", wiki: "it:Camposanto_della_Misericordia_di_Siena"}
+- {id: laterino, name: Cemetery of the Laterino, at: [43.31330, 11.32100], turn: 60, rank: 3, evidence: standing,
+   shape: {kind: court, width: 90, depth: 70, height: 5, porch: 5, ground: grass}, phases: [[1786, now, whole]], built: "1784 to 1786",
+   text: "The town cemetery, laid out when burials in churches were forbidden.", wiki: "it:Cimitero_del_Laterino"}
+- {id: old-station, name: Old railway station, osm: w141801148, turn: 42, rank: 2, evidence: standing,
+   shape: {kind: block, width: 31, depth: 16, height: 12, style: plaster, roof: hip}, phases: [[1850, now, whole]], built: "1850",
+   text: "The end of the line from Empoli, below Porta Ovile. A first, provisional stop north of the hill opened on 14 October 1849, before the tunnel of Montarioso was through.", wiki: "it:Stazione_di_Siena"}
+- {id: station, name: Siena railway station, osm: w141801167, turn: 210, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 10, wall: travertine, storey: 5, roof: flat}, phases: [[1935, now, whole]], built: "opened in 1935",
+   text: "The new station by Angiolo Mazzoni in the valley north of the town. A chain of escalators climbs from it to Porta Camollia.", wiki: Siena_railway_station}
+- {id: garage-fiat, name: Garage Fiat, osm: w136723979, turn: 28, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, storey: 4.5, roof: flat, towers: [{at: [-16, 10], side: 7, height: 20}]}, phases: [[1923, now, whole]], built: "1922 to 1923",
+   text: "A garage with a corner tower outside the fortress, by Bettino Marchetti.", wiki: "it:Garage_Fiat"}
+- {id: scotte, name: Hospital of Le Scotte, at: [43.34355, 11.32890], turn: 191, rank: 2, evidence: standing,
+   shape: {kind: block, width: 190, depth: 46, height: 28, style: concrete}, phases: [[1975, now, whole]], built: "from 1962, mostly after 1970",
+   text: "The university hospital on a hill in the north, which took over from Santa Maria della Scala after nine centuries. Its many blocks are drawn as one.", wiki: "it:Ospedale_Santa_Maria_alle_Scotte"}
+- {id: mens-sana, name: Palasport Mens Sana, osm: w60438104, turn: 60, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: concrete, roof: flat}, phases: [[1976, now, whole]], built: "1976",
+   text: "The hall of the basketball team Mens Sana, which won eight titles of Italy.", wiki: "it:PalaEstra"}
+- {id: mps-centre, name: Offices of Monte dei Paschi, osm: w141802001, turn: 43, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: brick, storey: 4, roof: flat}, phases: [[1998, now, whole]], built: "1993 to 1998",
+   text: "The bank moved many of its people here, just outside the walls.", wiki: "it:Centro_direzionale_della_Banca_Monte_dei_Paschi_di_Siena"}
+- {id: corpus-domini, name: Corpus Domini, osm: w987682935, turn: 133, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, roof: flat}, phases: [[1994, now, whole]], built: "1994",
+   text: "The church of the new quarter of San Miniato, by Augusto Mazzini. Its roof gave trouble, and it closed for services early in the 21st century.", wiki: "it:Chiesa_del_Corpus_Domini_(Siena)"}

@@ -520,6 +520,11 @@ URUK = City("uruk", 31.3150, 45.6380, first=-4999)
 # Puuc hills lies some 40 m up and the hills reach about 180 m. Its story begins with the first villages.
 UXMAL = City("uxmal", 20.3450, -89.7530, first=-499, base=50.0)
 
+# By the Piazza del Campo, so that the whole walled city on its three ridges lies on the finer ground, and Monteriggioni 12 km to the
+# north-west, the field of Montaperti in the east, the charterhouse of Pontignano, Belcaro and the clay hills of the Crete on the rest.
+# The city lies about 320 m up, the Arbia in the south-east at 160 and the Montagnola in the west above 600.
+SIENA = City("siena", 43.3180, 11.3310, first=-899, base=300.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

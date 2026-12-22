@@ -662,6 +662,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### istat-census-2011-toscana
 
 - The census of Tuscany shares its table of counts with Lazio's and has its own shapes (`R09_11_WGS84.zip`, region 9). Florence reads the sections of every commune that its square touches. The ground needs the TINITALY tiles `w48065` and `w48565`.
+- Siena reads the same sections and the TINITALY tiles `w48065`, `w48070`, `w47565` and `w47570`, since it lies near a corner of four.
 
 ### openstreetmap-nepal-2026
 
