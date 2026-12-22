@@ -79,6 +79,7 @@ import { hittite } from './hattusa';
 import { basamento, casa, conduit, corbel, mansard, torre } from './palenque';
 import { harappan, khuhi, thul } from './mohenjo';
 import { horns, kouloura, lobed, minoan, theatral } from './knossos';
+import { haram } from './hebron';
 import { octagon, portico, sheds, shrine } from './portico';
 import { emarat, gonbad, hafezieh, khoda, saadieh, taq } from './shiraz';
 import { breaks, ragged, Remains } from './ruins';
@@ -480,6 +481,7 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'emarat': return emarat(out, shape);
     case 'taq': return taq(out, shape);
     case 'saadieh': return saadieh(out, shape);
+    case 'haram': return haram(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

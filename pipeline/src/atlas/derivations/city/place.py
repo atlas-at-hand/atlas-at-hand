@@ -546,6 +546,11 @@ SHIRAZ = City("shiraz", 29.6150, 52.5430, first=-509, low=1400.0, base=1510.0)
 # with the founding of the town about 4200 BCE. The plain lies some 70 to 90 m up, and the Acropolis stands about 35 m over it.
 SUSA = City("susa", 32.1890, 48.2500, first=-4199, base=75.0)
 
+# Three kilometres east of the old town, because the stored tile of heights begins at 35.0 E. The finer ground lies in the west, under
+# the old town, Tell er-Rumeideh and Mamre. Halhul in the north, Kiryat Arba, Bani Na'im on the edge of the desert in the east and Yatta
+# in the south lie on the rest. The hills rise to 1,020 m and fall to some 500 m in the east. Its story begins in the Early Bronze Age.
+HEBRON = City("hebron", 31.5250, 35.1400, first=-3299, low=200.0, base=920.0, fine=(-2700.0, 700.0))
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

@@ -748,6 +748,21 @@ describe('shapes', () => {
     expect(highest({ kind: 'rundbau', diameter: 28, height: 12 })).toBeGreaterThan(11);
   });
 
+  it('raises Herod\'s enclosure at Hebron, with the minarets and the hall of later ages in it, and leaves its lowest stones as a ruin', () => {
+    const walls: Shape = { kind: 'haram', width: 34.5, depth: 59, height: 16, thick: 2.65, floor: 6.5 };
+    expect(highest(walls)).toBeGreaterThan(15.9);
+    expect(highest(walls)).toBeLessThan(18);
+    expect(highest({ ...walls, hall: [21.5, 10, 16.5] })).toBeGreaterThan(22);
+    const mosque: Shape = { ...walls, parapet: 3, hall: [21.5, 10, 16.5], rooms: true, minaret: { height: 34, count: 2 }, cover: true };
+    expect(highest(mosque)).toBeGreaterThan(33);
+    expect(highest(mosque)).toBeLessThan(38);
+    const mamre: Shape = { kind: 'haram', width: 49, depth: 65, height: 7, thick: 2, floor: 0.6, basilica: [28, 20, 11] };
+    expect(highest(mamre)).toBeGreaterThan(10);
+    for (const look of ['ruin', 'floor'] as const) expect(highest(mamre, look)).toBeLessThan(8);
+    // An old tree in a low fence, as the oak of Mamre.
+    expect(highest({ kind: 'haram', width: 13, depth: 13, height: 1.3, thick: 0.4, floor: 0.2, tree: 11 })).toBeCloseTo(11.2, 1);
+  });
+
   it('leaves the porch of a megaron open, and lifts a ramp to its back', () => {
     const hall: Shape = { kind: 'megaron', width: 14, depth: 30, height: 8, porch: 9 };
     expect(highest(hall)).toBeCloseTo(8, 1);

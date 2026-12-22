@@ -435,6 +435,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### openstreetmap-israel-and-palestine-2026
 
 - Israel and Palestine from Geofabrik, as it was on 1 January 2026; its address is under `asia/israel-and-palestine/`. Around Jerusalem it has about 117,000 building outlines. The Ottoman walls of the Old City are `barrier=city_wall` lines; the Temple Mount / Haram al-Sharif, the Dome of the Rock (`w4709536`), al-Aqsa (`w280309331`), the Holy Sepulchre (`w1022672085`) and the Citadel (`r136164`) are areas. The barrier is `barrier=wall` (concrete) and `barrier=fence` lines named "Separation Barrier" or "Separation Wall", about 56 km of wall and 60 km of fence in the city's square. Many old buildings have names in Hebrew, Arabic and English, and few have `start_date`.
+- Around Hebron it has only about 11,000 building outlines, against some 90,000 with Overture's, so the houses come from Overture. The mosque with its parts (`w1302827171`, `w1302827163` to `w1302827170`), the Sultan's Pool (`w110072247`) and the houses of the settlements in the centre are mapped, but the tell has no walls and the villages have few names. Points are not kept, so shops, checkpoints and the oak have no place there.
 - Israel's own open data (the Survey of Israel, the municipality's GIS) and the Survey of Palestine maps of the Mandate were not used. Their terms for publishing what is derived were not checked.
 ### openstreetmap-tunisia-2026
 
@@ -555,6 +556,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Around Lima (`overture-lima-2026`) 666,000 outlines come from Google, 228,844 from Microsoft and 108,399 from OpenStreetMap.
 - Around Chan Chan and Trujillo (`overture-chan-chan-2026`) 228,726 outlines come from Google, 72,446 from Microsoft and 8,344 from OpenStreetMap. Some of them are walls and mounds of the ruins, so `derivations/chan_chan/modern.py` keeps only OpenStreetMap's inside `ruins` of `content/chan_chan/geography.yaml`.
 - Around Mycenae and Nafplio (`overture-mycenae-2026`) 40,252 outlines come from Microsoft and 7,547 from OpenStreetMap, none with a year. The programs took walls and shelters of the excavations for houses, so `derivations/mycenae/modern.py` leaves them out inside `sites`. The railway of the Peloponnese is `railway=disused` there, and some dry stream beds are drawn as water (`DRY` in `derivations/mycenae/water.py`).
+- Around Hebron (`overture-hebron-2026`) 79,126 outlines come from Microsoft and 11,087 from OpenStreetMap, none with a year. In the old town the programs join whole blocks, so nameless outlines over 1,200 square metres are left out there as in Jerusalem, and houses laid out by rule stay.
 
 ### inegi-mdt-5m-mexico-city
 

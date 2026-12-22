@@ -356,6 +356,7 @@ const en = {
   'cityEnterText.memphis': 'See Memphis, the first capital of Egypt, up close through 5,000 years: the temple of Ptah and the pyramids of Saqqara, Abusir and Dahshur.',
   'cityEnterText.shiraz': 'See the city of Saadi and Hafez pass from fire temples to shrines, become Karim Khan’s capital, and spread over its gardens, up close.',
   'cityEnterText.susa': 'See the first town of Susa with its high terrace, the temples of Elam, the palace of Darius, the city of silk and sugar and the tomb of Daniel, up close.',
+  'cityEnterText.hebron': 'See Hebron, al-Khalil, grow from a walled hill of the Bronze Age to the town around the tombs of Abraham and Sarah, holy to Jews, Christians and Muslims, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',

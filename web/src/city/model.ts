@@ -1030,6 +1030,16 @@ export type Shape =
   | { kind: 'horns'; width: number; height: number }
   /** The Morosini fountain of Candia: a basin of eight lobes, four lions and a bowl on their backs, once with a statue. */
   | { kind: 'lobed'; diameter: number; height: number; statue?: boolean }
+  /**
+   * Hebron (hebron.ts). A walled place of Herod's time, its yard `floor` above the ground before its walls, with what later ages put
+   * into it: a `parapet`, a `hall` at its back (depth, height of the aisles and of the ridge, 0 for a flat roof), `rooms` for the
+   * cenotaphs, a `minaret` at two or four corners, a `cover` over the yard, a `basilica` (width, depth, height), or a `tree` that high.
+   */
+  | {
+      kind: 'haram'; width: number; depth: number; height: number; thick: number; floor: number; parapet?: number;
+      hall?: [depth: number, aisle: number, ridge: number]; rooms?: boolean; minaret?: { height: number; count: 2 | 4 }; cover?: boolean;
+      basilica?: [width: number, depth: number, height: number]; tree?: number;
+    }
   /** A tree in a walled place, as Minoan rings show it. */
   /** Miami (miami.ts). An Art Deco hotel with rounded corners, a shade over each row of windows and a fin or tower in the middle of its front up to `top`. */
   | {

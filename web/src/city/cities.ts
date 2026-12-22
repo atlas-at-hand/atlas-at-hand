@@ -570,6 +570,11 @@ export const CITIES = [
     id: 'susa', lat: 32.189, lon: 48.25, reach: 13_000,
     home: { lat: 32.1905, lon: 48.2485, height: 1_300, tilt: 60, heading: 45 },
   },
+  {
+    // East of the old town, since the stored heights begin at 35 E. It opens over the enclosure of the tombs, with the old town and Tell er-Rumeideh behind.
+    id: 'hebron', lat: 31.525, lon: 35.14, reach: 13_000,
+    home: { lat: 31.5244, lon: 35.1098, height: 750, tilt: 58, heading: 300 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

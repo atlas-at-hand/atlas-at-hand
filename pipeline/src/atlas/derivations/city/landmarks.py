@@ -102,7 +102,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "assunta", "nuovo", "pubblico", "mangia", "conca", "portone", "fonte",
          "antiochene",
          "steppyramid", "bentpyramid", "heap", "suntemple", "niched", "lying", "qasr", "sedcourt",
-         "gonbad", "hafezieh", "khoda", "emarat", "taq", "saadieh"}
+         "gonbad", "hafezieh", "khoda", "emarat", "taq", "saadieh",
+         "haram"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -138,7 +139,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "adivino", "range", "portal", "chultun",
          "assunta", "nuovo", "fonte",
          "steppyramid", "bentpyramid", "heap", "suntemple", "niched", "lying", "qasr", "sedcourt",
-         "gonbad", "hafezieh", "khoda", "emarat", "saadieh"}
+         "gonbad", "hafezieh", "khoda", "emarat", "saadieh",
+         "haram"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -182,7 +184,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "adivino": 5, "range": 3, "portal": 2, "chultun": 1,
           "antiochene": 3,
           "steppyramid": 6, "bentpyramid": 12, "heap": 6, "suntemple": 4, "niched": 5, "lying": 3, "qasr": 5, "sedcourt": 1,
-          "gonbad": 4, "hafezieh": 3, "khoda": 2, "emarat": 4, "saadieh": 4}
+          "gonbad": 4, "hafezieh": 3, "khoda": 2, "emarat": 4, "saadieh": 4,
+          "haram": 2}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # How far the foot of the stair of a platform of Teotihuacan stands out before it (web/src/city/teotihuacan.ts).
