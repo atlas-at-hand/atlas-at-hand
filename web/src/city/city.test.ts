@@ -745,6 +745,31 @@ describe('shapes', () => {
     expect(floor.count).toBeLessThan(ruin.count);
   });
 
+  it('builds the temples, theatres, baths and ships of Corinth, and leaves its ruins lower than they were', () => {
+    const top = (shape: Shape, look: Look = 'whole') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 70], turn: 71, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      const zs = Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true));
+      expect(zs.length).toBeGreaterThan(0);
+      expect(zs.every(Number.isFinite)).toBe(true);
+      return Math.max(...zs) - 70;
+    };
+    const temple = { kind: 'greek', width: 21.5, depth: 53.8, step: 1.6, column: 7.2, front: 6, side: 15, stone: 'poros' } as const;
+    expect(top(temple)).toBeGreaterThan(9);
+    expect(top({ ...temple, standing: 7 }, 'ruin')).toBeLessThan(top(temple));
+    const theatre: Shape = { kind: 'cavea', diameter: 124, height: 20, orchestra: 27, angle: 200, stage: [60, 14, 17] };
+    expect(top(theatre)).toBeGreaterThanOrEqual(17);
+    expect(top(theatre, 'ruin')).toBeLessThan(top(theatre));
+    const others: Shape[] = [
+      { kind: 'stade', length: 200, width: 60, height: 7, track: [27, 181] }, { kind: 'circus', length: 390, width: 58, height: 5, obelisks: 1 },
+      { kind: 'sheds', width: 90, depth: 28, height: 6, count: 6 }, { kind: 'ship', width: 7, depth: 24, height: 4, masts: 1 },
+      { kind: 'cairene', width: 5.4, depth: 13, height: 4.5, domes: [{ at: [0, 1], diameter: 4, top: 7 }] }, { kind: 'rock', width: 14, depth: 15, height: 7.5 },
+      { kind: 'spire', diameter: 4, height: 16, cap: 'dome', stone: 'white' },
+    ];
+    for (const shape of others) expect(top(shape)).toBeGreaterThan(3);
+  });
+
   it('builds the compounds, towers and carved rocks of Cusco as high as their recipes say', () => {
     const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
       const out = new Solids();

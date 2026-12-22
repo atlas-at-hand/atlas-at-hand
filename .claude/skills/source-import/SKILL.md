@@ -267,6 +267,8 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - The whole country from Geofabrik, as it was on 1 January 2026. The western suburbs of Athens have streets but few houses: from Perama to Korydallos about one in ten of those that Overture has, and in Haidari about half. Compare the outlines with the built ground of GHS-BUILT-S per square kilometre before trusting an extract, because the map looks whole from its streets.
 - Ruins and foundations are tagged `building` too, so leave out what lies on a `historic=archaeological_site`, or it becomes a block of flats.
+- Around Corinth it has 7,600 of the 72,000 buildings that Overture has (`overture-corinth-2026`), nearly all in New Corinth, Loutraki and ancient Corinth, so the houses come from Overture. The Corinth Canal is a middle line (w165079335) and a coastline that runs along both of its banks. The basin of Lechaion is `natural=water` (w327916155).
+- Corinth Excavations (American School of Classical Studies at Athens) publishes its plans as shapefiles under CC BY-SA 4.0: city walls, Acrocorinth, structures of each age, Hadrian's aqueduct and the plan of 1829, set on the ground. They fit OpenStreetMap to a few metres. The site corinth.ascsa.net, with the finds, refuses automated requests; the files are on ascsa.edu.gr.
 
 ### openstreetmap-iraq-2026
 

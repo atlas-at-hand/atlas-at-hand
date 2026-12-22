@@ -445,6 +445,11 @@ export const CITIES = [
     id: 'cahokia', lat: 38.65, lon: -90.09, reach: 13_000,
     home: { lat: 38.6578, lon: -90.0636, height: 1_900, tilt: 60, heading: 12 },
   },
+  // Between the ancient town and New Corinth, so that Acrocorinth and both seas lie on its ground. It opens over the forum, the temple and the rock.
+  {
+    id: 'corinth', lat: 37.913, lon: 22.898, reach: 13_000,
+    home: { lat: 37.9035, lon: 22.8785, height: 2_300, tilt: 62, heading: 200 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

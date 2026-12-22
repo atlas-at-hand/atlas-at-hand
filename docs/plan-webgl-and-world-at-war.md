@@ -1189,6 +1189,18 @@ The largest Native city north of Mexico, and St. Louis across the Mississippi, f
 - **Speed:** on an M1 MacBook with 8 GB while the map turns over the city, in a large sharp window: 36 frames a second over Cahokia in 1110 (25 ms and 3.2 million triangles) and over downtown St. Louis today (26 ms, 3.9 million), and 33 there in 1880 (29 ms, 5.4 million), measured while other cities were being built. It has not been measured on a real phone.
 - **Size:** 17 MB on disk for all dates. Deriving takes three and a half minutes.
 
+## The city of Corinth (2026-12-22)
+
+Corinth between its two seas, from the first farmers about 6500 BCE to today in 31 stages: Korakou, the hamlets of the Bacchiads, the colonies, the tyrants and the Diolkos, the Temple of Apollo, the wall across the Isthmus in 480 BCE, the long walls, Philip's league, Aratus's night, the freedom of 196 BCE, the emptied city after Mummius, Caesar's colony, Paul and Gallio, Nero's cuttings, the marble city, the Hexamilion, the great basilica, the silk town, the Franks, the Ottomans, Venice, the bey, the War of Independence, the earthquake of 1858 and New Corinth, the canal, 1928, 1942 and the town of today. Lechaion, Kenchreai, Isthmia, Loutraki, Perachora, Kleonai and Tenea are on its ground too.
+
+- **What is known:** 143 landmarks: 41 stand, 90 are known from excavations and 12 are inferred. The city walls, Acrocorinth, the harbour basin, Hadrian's aqueduct, the direction and spacing of the Roman streets and many buildings follow the open plans of Corinth Excavations. The streets of the Ottoman village follow the plan of 1829. Today's 72,000 buildings have Overture's outlines.
+- **What is estimated:** every house before about 1975, how full each quarter was, the Greek streets, the roads across the country (the easiest ways over today's ground), most of the Diolkos and the Hexamilion, and the moles of both harbours.
+- **Debated, and said so in the texts:** how empty the city lay from 146 to 44 BCE, when the Diolkos was built, how many people lived here, and Strabo's thousand temple slaves.
+- **A second ground:** the canal is a trench through a ridge of 60 to 80 metres. An index may hold `ground_before`, the heights up to a year (`derivations/corinth/water.py`), and `cityLayer.ts` draws the land on them until then. Only Corinth has one.
+- **Known flaws:** the sea stands at today's height in every age, though the shore at Kenchreai has sunk and that at Perachora has risen. Nero's trenches show only as banks of earth. Many shapes have no ruined look, so some ruins are drawn as plain walls.
+- **Speed:** SPEED
+- **Size:** SIZE
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

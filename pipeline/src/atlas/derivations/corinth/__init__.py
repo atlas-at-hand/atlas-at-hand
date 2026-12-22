@@ -46,8 +46,8 @@ METHOD = (
 )
 UNCERTAINTY = (
     "Every house before about 1975 is an estimate: no single one is evidence of a house in that place. How many people lived in ancient "
-    "Corinth is not known; estimates for its best times run from about 70,000 to several hundred thousand, and the map draws a city at the "
-    "lower end. How empty the city lay between 146 and 44 BCE is debated. The line of the city's eastern and northern walls is "
+    "Corinth is not known: 90,000 is often given for about 400 BCE, and Donald Engels reckons 72,500 to 116,000 for the Roman city with "
+    "Lechaion. The quarters drawn here would hold fewer. How empty the city lay between 146 and 44 BCE is debated. The line of the city's eastern and northern walls is "
     "partly inferred, and so are most of the Hexamilion between its fort and the gulf and the wall of 480 BCE, which is drawn on the same line. "
     "Of the Diolkos about 1,100 metres are traced, near its western end; the rest of its line can be wrong by hundreds of metres. The moles of "
     "Lechaion and Kenchreai have estimated shapes, and the sea stands at today's height in every age, though parts of the coast sank or rose by "

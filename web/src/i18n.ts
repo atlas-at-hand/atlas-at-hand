@@ -269,6 +269,7 @@ const en = {
   'cityEnterText.petra': 'See Petra grow from a camp of nomads to the rock-cut capital of the Nabataeans, fall silent, and draw visitors again, up close.',
   'cityEnterText.mandalay': 'See the royal cities of Burma rise and fall by the Irrawaddy, from Sagaing and Ava to Amarapura and Mandalay, up close.',
   'cityEnterText.pompeii': 'See Pompeii grow under Vesuvius, be buried in 79 and come out of the ground again, with Herculaneum, Oplontis, Stabiae and the towns of today, up close.',
+  'cityEnterText.corinth': 'See Corinth between its two seas, from the first farmers and the city of the tyrants to the Roman colony, Acrocorinth, the canal and the new town on the coast, up close.',
   'cityEnterText.babylon': 'See Babylon by the Euphrates up close, from a small town to the city of the Ishtar Gate and the temple tower, and its ruins beside Hillah.',
   'cityEnterText.mohenjo_daro': 'See Mohenjo-daro rise on the plain of the Indus, with its Great Bath and its streets of brick, lie empty for ages and be dug out again, up close.',
   'cityEnterText.teotihuacan': 'See the city of the great pyramids grow from farming villages, stand at its height, burn, and come to light again, up close.',
