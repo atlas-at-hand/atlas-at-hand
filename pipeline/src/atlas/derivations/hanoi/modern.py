@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import gc
 import multiprocessing
+from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -48,9 +49,10 @@ def outlines(data_dir: Path, features: list[Feature], taken: set[str], source: s
     return baghdad.outlines(data_dir, features, taken, source)
 
 
-def buildings(rows: list[today.Outline], data_dir: Path, geography: dict, land: list) -> list[Building]:
+def buildings(rows: list[today.Outline], data_dir: Path, geography: dict, land: list, dated: Callable[..., Building] | None = None) -> list[Building]:
     """Every building of today with its years, kind and height, without those whose ground `land` takes, the low ones
-    outside the middle joined into blocks. A tile of the map at a time, in parallel."""
+    outside the middle joined into blocks. A tile of the map at a time, in parallel. A city whose houses are not Hanoi's gives
+    `dated`, which makes the building of an outline from the outline, the year that satellites saw it and the mean height around it."""
     x, y = np.array([[r.middle.x, r.middle.y] for r in rows]).T
     seen = built.years(built.shares(data_dir, x, y), np.array([dice(r.name).random() for r in rows]))
     mean = built.heights(data_dir, x, y)
@@ -58,7 +60,7 @@ def buildings(rows: list[today.Outline], data_dir: Path, geography: dict, land: 
     for i, (px, py) in enumerate(zip(x.tolist(), y.tolist(), strict=True)):
         tiles.setdefault(tile_of(px, py), []).append(i)
     common.SHARED.clear()
-    common.SHARED.update(rows=rows, seen=seen, mean=mean, geography=geography, land=land, here=place.here())
+    common.SHARED.update(rows=rows, seen=seen, mean=mean, geography=geography, land=land, dated=dated, here=place.here())
     try:
         gc.freeze()
         with ProcessPoolExecutor(common.worker_count(), mp_context=multiprocessing.get_context("fork")) as pool:
@@ -72,39 +74,48 @@ def _areas(entries: list) -> BaseGeometry:
     return shapely.union_all([place.area(e["area"]) for e in entries])
 
 
-def _tile(indices: list[int]) -> list[Building]:
+def _dated(indices: list[int]) -> list[Building]:
     shared = common.SHARED
     geography = shared["geography"]
+    old = prep(_areas([t for t in geography["towns"] if t["name"] in geography.get("old_town", ["Old quarter"])]))
+    french = prep(_areas(geography["french"]))
+    later = Growth(geography["later"], np.random.default_rng(indices[0]), before=25)
+    bombed = [(prep(place.area(b["area"])), place.year(b["year"]), b.get("share")) for b in geography["bombed"]]
+    out = []
+    for i in indices:
+        row = shared["rows"][i]
+        own = dice(row.name)
+        if known := started(row.tags, own):
+            year = known
+        elif old.contains(row.middle):
+            kept = own.random() < KEPT and row.shape.area < 400
+            year = int(own.integers(1850, 1890)) if kept else int(own.triangular(*REBUILT))
+            if row.shape.area > 800:
+                # Large outlines there are rows of houses joined by the programs, or blocks of our time.
+                year = max(year, int(own.integers(1990, 2016)))
+        else:
+            drawn = int(shared["seen"][i])
+            # Outside the old quarter nothing of today stands from before the French city.
+            year = max(later.year(row.middle) or drawn, int(own.integers(1890, 1900)))
+            # Most houses of before Đổi Mới made way for higher ones after it.
+            if year < 1986 and own.random() < (0.35 if french.contains(row.middle) else 0.6):
+                year = max(drawn, int(own.integers(1988, 2022)))
+        for area, when, share in bombed:
+            if area.contains(row.middle) and year <= when and (share is None or own.random() < share):
+                year = int(own.integers(when + 1, when + 12))
+        kind, height, pitch = looks(row, year, float(shared["mean"][i]), french=french.contains(row.middle), rng=own)
+        b = Building(row.shape, kind, height, min(year, 2025), place.NOW, seed=int(own.integers(1, 32000)))
+        out.append(roofed(b, pitch) if pitch else b)
+    return out
+
+
+def _tile(indices: list[int]) -> list[Building]:
+    shared = common.SHARED
     with place.visit(shared["here"]):
-        old = prep(_areas([t for t in geography["towns"] if t["name"] in geography.get("old_town", ["Old quarter"])]))
-        french = prep(_areas(geography["french"]))
-        later = Growth(geography["later"], np.random.default_rng(indices[0]), before=25)
-        bombed = [(prep(place.area(b["area"])), place.year(b["year"]), b.get("share")) for b in geography["bombed"]]
-        out = []
-        for i in indices:
-            row = shared["rows"][i]
-            own = dice(row.name)
-            if known := started(row.tags, own):
-                year = known
-            elif old.contains(row.middle):
-                kept = own.random() < KEPT and row.shape.area < 400
-                year = int(own.integers(1850, 1890)) if kept else int(own.triangular(*REBUILT))
-                if row.shape.area > 800:
-                    # Large outlines there are rows of houses joined by the programs, or blocks of our time.
-                    year = max(year, int(own.integers(1990, 2016)))
-            else:
-                drawn = int(shared["seen"][i])
-                # Outside the old quarter nothing of today stands from before the French city.
-                year = max(later.year(row.middle) or drawn, int(own.integers(1890, 1900)))
-                # Most houses of before Đổi Mới made way for higher ones after it.
-                if year < 1986 and own.random() < (0.35 if french.contains(row.middle) else 0.6):
-                    year = max(drawn, int(own.integers(1988, 2022)))
-            for area, when, share in bombed:
-                if area.contains(row.middle) and year <= when and (share is None or own.random() < share):
-                    year = int(own.integers(when + 1, when + 12))
-            kind, height, pitch = looks(row, year, float(shared["mean"][i]), french=french.contains(row.middle), rng=own)
-            b = Building(row.shape, kind, height, min(year, 2025), place.NOW, seed=int(own.integers(1, 32000)))
-            out.append(roofed(b, pitch) if pitch else b)
+        if shared["dated"]:
+            out = [shared["dated"](shared["rows"][i], int(shared["seen"][i]), float(shared["mean"][i])) for i in indices]
+        else:
+            out = _dated(indices)
         if shared["land"]:
             out = landmarks.cleared(out, shared["land"])
         if not out:

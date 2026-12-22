@@ -1,0 +1,438 @@
+# The landmarks of Chan Chan, the Moche valley and Trujillo, with the recipe each one is drawn from (web/src/city/landmarks.ts
+# knows the shapes). The keys are explained at the top of content/rome/landmarks.yaml. The palaces (ciudadela), the platforms of
+# adobe (huaca) and the boats of reed (caballitos) are made for this city in web/src/city/chimu.ts. The outlines of the palaces
+# come from OpenStreetMap, which agree with the plan in https://www.scielo.cl/pdf/bmchap/v25n1/0718-6894-bmchap-25-01-13.pdf.
+# Their courts and rooms are laid out by rule, and where a well or a burial platform lay is a guess, except for the well of
+# Tschudi. The order and the years of the palaces follow the older reckoning, which is debated (README.md). Sizes of huacas
+# are those published, and where only the ground of the site is known, the height is a guess and the text says so.
+
+# The first villages and the Moche
+- {id: gramalote-temple, name: Temple of Gramalote, at: [-8.09950, -79.10640], turn: 240, rank: 2, evidence: excavated,
+   shape: {kind: huaca, width: 22, depth: 16, height: 1.6, parts: [[0, 0, 22, 16, 1.2, 1]], walls: [[0, 14, 20, 11, 1.6]]},
+   phases: [[1450 BCE, 1200 BCE, whole], [1200 BCE, now, ruin]], built: "between 1500 and 1200 BCE",
+   text: "The small temple on the higher, north-eastern side of a village of fishermen, dug by Gabriel Prieto. The people of Gramalote caught sharks and rays, and stood at the beginning of the long history of fishing at Huanchaco. Its shape here is a guess.", wiki: Pampas Gramalote}
+- {id: cerro-arena-hall, name: Houses of Cerro Arena, at: [-8.13900, -78.96700], turn: 300, rank: 3, evidence: excavated,
+   shape: {kind: kancha, width: 46, depth: 34, height: 3, rooms: 3},
+   phases: [[400 BCE, 300 BCE, whole], [300 BCE, 1500, ruin]], built: "in the 4th century BCE",
+   text: "One of the larger compounds of field stone in the hilltop town of the Salinar time, which had about 2,000 buildings on the ridges of Cerro Arena. Its plan and its place on the hill are guesses.", wiki: Salinar culture}
+- {id: huaca-del-sol, name: Huaca del Sol, at: [-8.13137, -78.99515], turn: 29, rank: 1, evidence: standing,
+   shape: {kind: huaca, width: 160, depth: 342, height: 48, parts: [[0, 0, 136, 342, 18, 4], [0, -20, 160, 122, 18, 4], [0, -20, 103, 103, 46, 6], [0, -125, 90, 80, 26, 2]], ramps: [[0, 171, 7, 90, 0, 18], [0, 31, 7, 60, 18, 45]], paint: moche},
+   phases: [[100, 250, whole, {kind: huaca, width: 100, depth: 180, height: 16, parts: [[0, 0, 100, 180, 9, 2], [0, -20, 60, 60, 16, 2]], ramps: [[0, 90, 6, 45, 0, 9]], paint: moche}],
+            [250, 450, whole, {kind: huaca, width: 130, depth: 260, height: 30, parts: [[0, 0, 110, 260, 13, 3], [0, -20, 130, 100, 13, 3], [0, -20, 84, 84, 30, 4]], ramps: [[0, 130, 6, 65, 0, 13], [0, 22, 6, 45, 13, 29]], paint: moche}],
+            [450, 850, whole], [850, 1605, ruin],
+            [1605, now, ruin, {kind: huaca, width: 140, depth: 228, height: 41, parts: [[32, -25, 76, 228, 17, 3], [26, -30, 62, 100, 41, 4], [22, -110, 60, 60, 24, 2]]}]],
+   built: "in eight stages, done by about 450",
+   text: "A platform of over 130 million adobes, once about 340 by 160 metres and perhaps 50 high, probably the seat of the rulers. After the river was turned against it early in the 17th century to wash out its treasures, about a third is left, up to 41 metres high. More than a hundred marks on the bricks are thought to name the communities that made them.", wiki: Huaca del Sol}
+- {id: huaca-de-la-luna, name: Huaca de la Luna, at: [-8.13455, -78.99125], turn: 24, rank: 1, evidence: standing,
+   shape: {kind: huaca, width: 230, depth: 240, height: 30, parts: [[0, 0, 95, 95, 30, 7], [100, -22, 52, 60, 14, 3], [130, 66, 70, 50, 12, 3]], walls: [[-10, 100, 150, 102, 5], [72, 24, 40, 40, 4], [150, -22, 40, 56, 4]], ramps: [[-38, 47, 7, 78, 0, 28]], paint: moche},
+   phases: [[100, 350, whole, {kind: huaca, width: 130, depth: 170, height: 15, parts: [[0, 0, 70, 70, 15, 4]], walls: [[0, 72, 90, 72, 4]], ramps: [[-28, 35, 6, 40, 0, 14]], paint: moche}],
+            [350, 600, whole, {kind: huaca, width: 150, depth: 200, height: 23, parts: [[0, 0, 86, 86, 23, 5]], walls: [[-6, 88, 130, 88, 4.5]], ramps: [[-34, 43, 6, 60, 0, 22]], paint: moche}],
+            [600, 850, whole], [850, 1991, ruin],
+            [1991, now, ruin, {kind: huaca, width: 230, depth: 240, height: 30, parts: [[0, 0, 95, 95, 30, 7], [100, -22, 52, 60, 14, 3], [130, 66, 70, 50, 12, 3]], walls: [[-10, 100, 150, 102, 5], [150, -22, 40, 56, 4]], roof: [6, 6, 78, 84, 34]}]],
+   built: "from about 100 to about 600, in at least six stages",
+   text: "The temple of the Moche at the foot of Cerro Blanco. Every few generations it was filled in and a larger one built around it, which kept the older paintings. Its front above the great square shows prisoners, fishermen, crabs with knives and a fanged god in steps of bright colours. Remains of dozens of sacrificed men lay in the courts behind.", wiki: Huaca de la Luna}
+- {id: moche-compound, name: Houses of the Moche town, at: [-8.13290, -78.99320], turn: 24, rank: 3, evidence: excavated,
+   shape: {kind: kancha, width: 34, depth: 26, height: 3.2, rooms: 4},
+   phases: [[300, 800, whole], [800, 1500, ruin]], built: "in the time of the great huacas",
+   text: "Between the two huacas lay a town of streets, squares and compounds, small and large. This compound stands for many and is not a plan of one of them.", wiki: "es:Huacas del Sol y de la Luna"}
+- {id: huaca-chica, name: Huaca Chica, at: [-8.14445, -78.99808], turn: 30, rank: 4, evidence: standing,
+   shape: {kind: huaca, width: 50, depth: 40, height: 7},
+   phases: [[600, 1470, whole], [1470, now, ruin]], built: "at a date we do not know",
+   text: "A small mound south of the great huacas. Its age, size and height here are guesses.", wiki: Huaca}
+
+# Chan Chan: the walled palaces, in the order of the older reckoning
+- {id: chayhuac, name: Chayhuac An, at: [-8.11431, -79.07241], turn: 20, rank: 1, evidence: standing,
+   shape: {kind: ciudadela, width: 350, depth: 448, height: 8, platform: [90, -40, 60, 74, 8], well: [-60, -150, 60, 40], rest: 0.35},
+   phases: [[880, 910, early], [910, 1475, whole], [1475, now, ruin]], built: "about 900 by the older reckoning",
+   text: "The palace nearest the sea, held to be the first and linked by some with the legendary founder Tacaynamo. A study of 2025 dates its walls to the 14th century instead. Much of it is worn down among fields and trees.", wiki: Chan Chan}
+- {id: tello, name: Tsuts An (Tello), at: [-8.10645, -79.07674], turn: 18, rank: 2, evidence: standing,
+   shape: {kind: ciudadela, width: 158, depth: 190, height: 6, rest: 0.4},
+   phases: [[950, 1475, whole], [1475, now, ruin]], built: "about 950 by the older reckoning",
+   text: "The smallest of the compounds, long named after the archaeologist Julio C. Tello. It is so small that not everyone counts it as a palace.", wiki: Chan Chan}
+- {id: uhle, name: Xllangchic An (Uhle), at: [-8.10814, -79.07108], turn: 19, rank: 1, evidence: standing,
+   shape: {kind: ciudadela, width: 296, depth: 192, height: 7, platform: [96, -14, 44, 44, 7], rest: 0.4},
+   phases: [[980, 1010, early], [1010, 1475, whole], [1475, now, ruin]], built: "about 1000 by the older reckoning",
+   text: "An early compound of two parts, long named after the German archaeologist Max Uhle. Trees and fields cover its eastern side.", wiki: Chan Chan}
+- {id: uhle-north, name: "Xllangchic An, north-west part", at: [-8.10579, -79.07266], turn: 16, rank: 3, evidence: standing,
+   shape: {kind: ciudadela, width: 138, depth: 200, height: 6, rest: 0.4},
+   phases: [[1040, 1475, whole], [1475, now, ruin]], built: "in the 11th century by the older reckoning",
+   text: "The second part of the compound called Uhle, which reaches north-west to the walls of Bandelier.", wiki: Chan Chan}
+- {id: laberinto, name: Fechech An (Laberinto), at: [-8.10433, -79.07845], turn: 18, rank: 1, evidence: standing,
+   shape: {kind: ciudadela, width: 274, depth: 550, height: 9, platform: [80, -40, 56, 70, 9], well: [-50, -205, 60, 36], rest: 0.5},
+   phases: [[1120, 1150, early], [1150, 1480, whole], [1480, now, ruin]], built: "about 1120 by the older reckoning",
+   text: "The palace called the Labyrinth, after its many small courts and corridors. It is held to be the first with the three sectors that the later palaces share: courts in the north, storerooms and the burial platform in the middle, and an open sector with a well in the south.", wiki: Chan Chan}
+- {id: gran-chimu, name: Utzh An (Gran Chimú), at: [-8.09752, -79.06774], turn: 18, rank: 1, evidence: standing,
+   shape: {kind: ciudadela, width: 380, depth: 602, height: 11, platform: [118, -60, 76, 92, 11], well: [-80, -225, 90, 46], rest: 0.6},
+   phases: [[1210, 1250, early], [1250, 1480, whole], [1480, now, ruin]], built: "in the 13th century by the older reckoning",
+   text: "The largest palace, about 22 hectares, and its newer name means 'big house'. Its walls still reach some of their old height, though the road to Huanchaco passes close by. In 2026 archaeologists found a mausoleum with more than 30 people in it.", wiki: Chan Chan}
+- {id: velarde, name: Ñing An (Velarde), at: [-8.09825, -79.07608], turn: 19, rank: 1, evidence: standing,
+   shape: {kind: ciudadela, width: 304, depth: 632, height: 9, platform: [92, -70, 58, 72, 9], well: [-60, -245, 70, 40], rest: 0.5},
+   phases: [[1320, 1345, early], [1345, 1480, whole], [1480, now, ruin]], built: "in the 14th century by the older reckoning",
+   text: "The north-western palace, with an annex before its gate. Little of it has been dug.", wiki: Chan Chan}
+- {id: squier, name: Fochic An (Squier), at: [-8.09716, -79.07159], turn: 19, rank: 1, evidence: standing,
+   shape: {kind: ciudadela, width: 340, depth: 392, height: 9, rest: 0.55},
+   phases: [[1350, 1480, whole], [1480, now, ruin]], built: "in the 14th century by the older reckoning",
+   text: "Long named after the American traveller George Squier, who drew the reliefs of Chan Chan in the 19th century and warned of the damage that looters did. It is drawn without a burial platform, which is a guess.", wiki: Chan Chan}
+- {id: bandelier, name: Ñain An (Bandelier), at: [-8.10357, -79.07075], turn: 21, rank: 1, evidence: standing,
+   shape: {kind: ciudadela, width: 322, depth: 396, height: 9, platform: [96, -44, 56, 66, 9], well: [-70, -135, 56, 36], rest: 0.5},
+   phases: [[1380, 1405, early], [1405, 1480, whole], [1480, now, ruin]], built: "in the late 14th century by the older reckoning",
+   text: "Long named after the archaeologist Adolph Bandelier. The road from the main road to Tschudi runs along its western side.", wiki: Chan Chan}
+- {id: tschudi, name: Nik An (Tschudi), at: [-8.11094, -79.07507], turn: 18, rank: 1, evidence: standing,
+   shape: {kind: ciudadela, width: 204, depth: 434, height: 10, well: [18, -26, 126, 36], rest: 0.55},
+   phases: [[1410, 1480, whole], [1480, 1964, ruin],
+            [1964, 2000, floor], [2000, now, floor, {kind: ciudadela, width: 204, depth: 434, height: 10, well: [18, -26, 126, 36], covers: true}]], built: "about 1410 by the older reckoning",
+   text: "The palace that visitors see, long called Tschudi after a Swiss naturalist. Reliefs of fish, nets, waves and birds run along the walls of its courts and corridors, which have been dug out and repaired since the middle of the 20th century. In the middle lies a large walk-in well, still full of water and reeds. The year from which it is drawn repaired is an estimate.", wiki: Chan Chan}
+- {id: tschudi-east, name: "Nik An, east side", at: [-8.11202, -79.07396], turn: 18, rank: 3, evidence: standing,
+   shape: {kind: ciudadela, width: 96, depth: 282, height: 9, platform: [6, -40, 48, 56, 9], rest: 0.5},
+   phases: [[1420, 1435, early], [1435, 1480, whole], [1480, now, ruin]], built: "in the 15th century by the older reckoning",
+   text: "The eastern part of the palace, with a burial platform. Most of what looters left of these platforms are pits. How this part was laid out is a guess.", wiki: Chan Chan}
+- {id: rivero, name: Chol An (Rivero), at: [-8.11152, -79.07803], turn: 15, rank: 1, evidence: standing,
+   shape: {kind: ciudadela, width: 176, depth: 385, height: 9, platform: [50, -20, 46, 52, 8], well: [-30, -145, 40, 28], rest: 0.6},
+   phases: [[1440, 1455, early], [1455, 1480, whole], [1480, 1998, ruin], [1998, now, floor, {kind: ciudadela, width: 176, depth: 385, height: 9, platform: [50, -20, 46, 52, 8], well: [-30, -145, 40, 28]}]], built: "about 1440 by the older reckoning",
+   text: "The last palace, and the smallest of the great ones, long named after Mariano de Rivero. It stands inside two walls, the outer one of adobe and the inner one of rammed earth. Its first court measures 72 by 79 metres. The years of the digs and repairs drawn here are estimates.", wiki: "https://www.scielo.cl/pdf/bmchap/v25n1/0718-6894-bmchap-25-01-13.pdf"}
+
+# The huacas in and around Chan Chan
+- {id: huaca-obispo, name: Huaca El Obispo, at: [-8.08830, -79.06552], turn: 24, rank: 2, evidence: standing,
+   shape: {kind: huaca, width: 120, depth: 100, height: 16, parts: [[0, 0, 120, 100, 9, 2], [0, -10, 72, 60, 16, 2]], ramps: [[0, 50, 6, 40, 0, 9], [0, 20, 5, 24, 9, 16]], paint: chimu},
+   phases: [[1150, 1480, whole], [1480, now, ruin]], built: "between 1100 and 1350, by the site museum's reckoning",
+   text: "A temple mound at the northern edge of Chan Chan, one of the largest of the city by the ground it covers. Its height and form are guesses.", wiki: Chan Chan}
+- {id: huaca-las-conchas, name: Huaca Las Conchas, at: [-8.09859, -79.06096], turn: 18, rank: 2, evidence: standing,
+   shape: {kind: huaca, width: 96, depth: 84, height: 10, parts: [[0, 0, 96, 84, 6, 2], [0, -8, 56, 46, 10, 1]], ramps: [[0, 42, 6, 28, 0, 6], [0, 15, 5, 14, 6, 10]], paint: chimu},
+   phases: [[1150, 1480, whole], [1480, now, ruin]], built: "between 1100 and 1350, by the site museum's reckoning",
+   text: "A temple mound east of Gran Chimú, named after shells. Its height and form are guesses.", wiki: Chan Chan}
+- {id: huaca-toledo, name: Huaca Toledo, at: [-8.10318, -79.06726], turn: 22, rank: 2, evidence: standing,
+   shape: {kind: huaca, width: 90, depth: 90, height: 21, parts: [[0, 0, 90, 90, 21, 7]], ramps: [[-38, 45, 5, 34, 0, 20], [38, 45, 5, 34, 0, 20]]},
+   phases: [[1370, 1480, whole], [1480, 1580, ruin], [1580, now, ruin, {kind: huaca, width: 90, depth: 90, height: 16, parts: [[-22, 0, 46, 88, 16, 4], [26, 14, 34, 54, 10, 3]]}]], built: "about 1350 to 1400",
+   text: "A stepped mound just outside Bandelier, 90 metres on each side and over 20 high, with stairs in its corners, which is rare on this coast. It has no reliefs. It is named after a Spaniard who is said to have dug treasure out of it in the 16th century.", wiki: "https://andina.pe/agencia/noticia-la-huaca-toledo-fue-un-edificio-ceremonial-complejo-chan-chan-630019.aspx"}
+- {id: huaca-el-higo, name: Huaca El Higo, at: [-8.11559, -79.06393], turn: 21, rank: 2, evidence: standing,
+   shape: {kind: huaca, width: 110, depth: 130, height: 11, parts: [[0, 0, 110, 130, 6, 2], [0, -20, 66, 60, 11, 2]], ramps: [[0, 65, 6, 28, 0, 6], [0, 10, 5, 18, 6, 11]]},
+   phases: [[950, 1480, whole], [1480, now, ruin]], built: "between 850 and 1100, by the site museum's reckoning",
+   text: "A temple mound among the fields south-east of the palaces, one of the early ones of Chan Chan. Its height and form are guesses.", wiki: "es:Chan Chan"}
+- {id: huaca-tacaynamo, name: Huaca Tacaynamo, at: [-8.07975, -79.04534], turn: 297, rank: 3, evidence: excavated,
+   shape: {kind: huaca, width: 60, depth: 70, height: 6, parts: [[0, -6, 32, 34, 6, 2]], walls: [[0, 0, 58, 68, 4]], ramps: [[0, 11, 4, 16, 0, 6]], paint: chimu},
+   phases: [[1050, 1480, whole], [1480, now, ruin]], built: "between 850 and 1100, by the site museum's reckoning",
+   text: "A walled platform near Huaca Arco Iris, named after the founder of the legend. Carved figures of wood were found here, as at Huaca Arco Iris. Its height is a guess.", wiki: "es:Tacaynamo"}
+- {id: huaca-arco-iris, name: Huaca Arco Iris, at: [-8.07647, -79.04894], turn: 287, rank: 1, evidence: standing,
+   shape: {kind: huaca, width: 58, depth: 52, height: 7.5, parts: [[0, -4, 38, 32, 7.5, 2]], walls: [[0, 0, 57, 51, 5]], ramps: [[0, 12, 4, 12, 0, 4]], paint: chimu},
+   phases: [[1100, 1480, whole], [1480, 1963, ruin], [1963, now, whole]], built: "about 1100",
+   text: "Two platforms with fourteen storerooms inside a high wall with a single gate. All walls are covered with one relief: a rainbow, or a serpent with two heads, over two figures. It was plastered in ochre and white. Richard Schaedel dug here from 1948 to 1950, and Francisco Iriarte led its repair in the 1960s. It is also called Huaca del Dragón.", wiki: "es:Huaca del Dragón"}
+- {id: huaca-esmeralda, name: Huaca Esmeralda, at: [-8.10470, -79.04499], turn: 287, rank: 1, evidence: standing,
+   shape: {kind: huaca, width: 41, depth: 65, height: 7, parts: [[0, 0, 41, 65, 3.5, 1], [0, -14, 34, 34, 7, 1]], ramps: [[0, 32, 6, 14, 0, 3.5], [0, 3, 6, 12, 3.5, 7]], paint: chimu},
+   phases: [[1100, 1480, whole], [1480, 1925, ruin], [1925, now, whole]], built: "in the early time of the Chimú",
+   text: "Two platforms of about 65 by 41 metres with ramps in the middle, in the village of Mansiche. Their reliefs show fishing nets with fish, and sea otters. It may have been a temple, or the seat of a lord. A landowner dug it out of the sand in 1923, and the rains of 1925 washed much away. Its height is a guess.", wiki: Huaca Esmeralda}
+- {id: huaca-north, name: Huaca north of Fochic An, at: [-8.08941, -79.07209], turn: 14, rank: 4, evidence: standing,
+   shape: {kind: huaca, width: 70, depth: 60, height: 8},
+   phases: [[1150, 1480, whole], [1480, now, ruin]], built: "by the Chimú, at a date we do not know",
+   text: "One of several mounds on the plain north of the palaces, without a name on the maps. Its size, height and age are guesses.", wiki: Chan Chan}
+- {id: huaca-north-west, name: Huaca north-west of Fochic An, at: [-8.08513, -79.07176], turn: 27, rank: 4, evidence: standing,
+   shape: {kind: huaca, width: 46, depth: 40, height: 6},
+   phases: [[1150, 1480, whole], [1480, now, ruin]], built: "by the Chimú, at a date we do not know",
+   text: "One of several mounds on the plain north of the palaces, without a name on the maps. Its height and age are guesses.", wiki: Chan Chan}
+- {id: huaca-north-east, name: Huaca north-east of Utzh An, at: [-8.08969, -79.05732], turn: 16, rank: 4, evidence: standing,
+   shape: {kind: huaca, width: 42, depth: 50, height: 6},
+   phases: [[1150, 1480, whole], [1480, now, ruin]], built: "by the Chimú, at a date we do not know",
+   text: "A mound near today's Panamericana, without a name on the maps. Its height and age are guesses.", wiki: Chan Chan}
+- {id: huaca-west, name: Huaca west of Ñing An, at: [-8.09474, -79.08170], turn: 18, rank: 4, evidence: standing,
+   shape: {kind: huaca, width: 90, depth: 80, height: 7},
+   phases: [[1200, 1480, whole], [1480, now, ruin]], built: "by the Chimú, at a date we do not know",
+   text: "The site is mapped as a mound of the time before the Spanish, about 500 metres long. Only one platform is drawn, and its size, height and age are guesses.", wiki: Chan Chan}
+- {id: huaca-parana, name: Huaca Paraná, at: [-8.11860, -79.02650], turn: 43, rank: 4, evidence: standing,
+   shape: {kind: huaca, width: 44, depth: 58, height: 5},
+   phases: [[1000, 1480, whole], [1480, now, ruin]], built: "before the Spanish, at a date we do not know",
+   text: "A small mound that is left among the houses just south of the old city. Its height and age are guesses.", wiki: Huaca}
+- {id: las-llamas, name: Las Llamas, at: [-8.09600, -79.10510], turn: 300, rank: 2, evidence: excavated,
+   shape: {kind: huaca, width: 30, depth: 24, height: 0.6, parts: [[0, 0, 30, 24, 0.6, 1]]},
+   phases: [[1450, 1455, whole]], built: "about 1450",
+   text: "In 2011 archaeologists began to dig out more than 140 children and over 200 young llamas here, 350 metres from the sea. Cuts across the breastbones suggest that their hearts were taken. It is the largest known offering of children in the Americas. The low platform that is drawn is only a mark.", wiki: "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0211691"}
+- {id: caballitos-gramalote, name: Boats of reed, at: [-8.10080, -79.10830], turn: 215, rank: 4, evidence: inferred,
+   shape: {kind: caballitos, width: 24, depth: 4, height: 3.6, count: 12},
+   phases: [[1500 BCE, 1200 BCE, whole]], built: "in the time of the village",
+   text: "Bundles of reeds tied into boats for one man, stood up to dry. Pictures of them are known from the Moche on. That the fishermen of Gramalote had them is a guess.", wiki: Caballito de totora}
+- {id: caballitos-old, name: Caballitos de totora, at: [-8.07975, -79.12110], turn: 235, rank: 2, evidence: inferred,
+   shape: {kind: caballitos, width: 40, depth: 4, height: 4, count: 20},
+   phases: [[200, 1900, whole]], built: "by the fishermen of Huanchaco",
+   text: "The 'little horses' of totora reed that fishermen ride through the surf, sitting or kneeling on them, with a paddle of cane. Moche potters modelled them, and the reeds grow in ponds dug behind the beach. How many stood here is a guess.", wiki: Caballito de totora}
+- {id: caballitos-now, name: Caballitos de totora, at: [-8.07975, -79.12110], turn: 235, rank: 1, evidence: standing,
+   shape: {kind: caballitos, width: 26, depth: 4, height: 4.5, count: 13},
+   phases: [[1900, now, whole]], built: "by the fishermen of Huanchaco",
+   text: "Some fishermen of Huanchaco still go out on boats of totora reed, which they stand up on the beach to dry. A boat is three to four metres long and weighs about 50 kilos. In 2013 the beach became a World Surfing Reserve.", wiki: Huanchaco}
+
+# Trujillo: churches and convents
+- {id: cathedral, name: Cathedral of Trujillo, osm: w554533410, turn: 221, rank: 1, evidence: standing,
+   shape: {kind: baroque, width: 38, depth: 64, height: 16, towers: 28, tower: 8, dome: {diameter: 12, top: 26}, colour: ochre},
+   phases: [[1540, 1619, whole, {kind: baroque, width: 20, depth: 46, height: 9, colour: plaster}], [1619, 1625, ruin, {kind: baroque, width: 20, depth: 46, height: 9, colour: plaster}],
+            [1625, 1635, whole, {kind: baroque, width: 24, depth: 50, height: 10, colour: plaster}], [1635, 1647, ruin, {kind: baroque, width: 24, depth: 50, height: 10, colour: plaster}],
+            [1666, 1970, whole], [1970, 1990, whole, {kind: baroque, width: 38, depth: 64, height: 16, towers: 20, tower: 8, colour: ochre}], [1990, now, whole]], built: "1647 to 1666",
+   text: "The seat of the bishops, and now archbishops, of Trujillo on the north-eastern side of the square. The earthquakes of 1619 and 1635 destroyed its forerunners. The one of 1970 brought down the bell tower and the dome, and the repair took about twenty years.", wiki: "es:Catedral de Trujillo (Perú)"}
+- {id: compania, name: Church of the Compañía, osm: w468924703, turn: 132, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 22, depth: 50, height: 13, towers: 19, tower: 6, single: true, dome: {diameter: 9, top: 20}, colour: plaster},
+   phases: [[1633, now, whole]], built: "1632 to 1633",
+   text: "The church of the Jesuits at the western corner of the main square, by the Jesuit builder Diego de la Puente, with arches, vaults and domes. The order was driven out of the Spanish lands in 1767.", wiki: "es:Centro histórico de Trujillo (Perú)"}
+- {id: university-old, name: Old university, at: [-8.11190, -79.03060], turn: 132, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 60, depth: 62, height: 8, courts: 1, wing: 9, colour: plaster, roof: flat},
+   phases: [[1640, now, whole]], built: "as the college of the Jesuits, in the 17th century",
+   text: "The house beside the Jesuits' church, where the university of Trujillo has its great hall. Bolívar and his minister Sánchez Carrión founded the university in May 1824. Its size, and since when it is its own, are guesses.", wiki: National University of Trujillo}
+- {id: santo-domingo, name: Santo Domingo, osm: w111216587, turn: 134, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 28, depth: 64, height: 14, towers: 22, tower: 7, dome: {diameter: 10, top: 20}, colour: ochre},
+   phases: [[1550, 1619, whole, {kind: baroque, width: 18, depth: 44, height: 9, colour: plaster}], [1619, 1638, ruin, {kind: baroque, width: 18, depth: 44, height: 9, colour: plaster}], [1642, now, whole]], built: "1638 to 1642",
+   text: "The church of the Dominicans at Pizarro and Bolognesi streets, with twin towers on a broad front, and wall paintings in its crypt. The church before it is a guess.", wiki: "es:Centro histórico de Trujillo (Perú)"}
+- {id: san-francisco, name: San Francisco, osm: w111216561, turn: 135, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 26, depth: 60, height: 14, towers: 23, tower: 7, single: true, dome: {diameter: 9, top: 20}, colour: ochre},
+   phases: [[1550, 1619, whole, {kind: baroque, width: 18, depth: 44, height: 9, colour: plaster}], [1619, 1650, ruin, {kind: baroque, width: 18, depth: 44, height: 9, colour: plaster}], [1660, now, whole]], built: "in the 17th century",
+   text: "The church of the Franciscans at Independencia and Gamarra streets, with altars of many colours and an old pulpit. From 1874 its closed convent housed the San Juan school, where the poet César Vallejo taught.", wiki: "es:Centro histórico de Trujillo (Perú)"}
+- {id: san-francisco-convent, name: Convent of San Francisco, at: [-8.10862, -79.02712], turn: 135, rank: 4, evidence: standing,
+   shape: {kind: palace, width: 52, depth: 66, height: 8, courts: 1, wing: 9, colour: plaster, roof: flat},
+   phases: [[1660, now, whole]], built: "in the 17th century",
+   text: "The cloister of the Franciscans, and since 1874 the home of the San Juan school, founded in 1854. Its size is a guess.", wiki: "es:Colegio Nacional San Juan (Trujillo)"}
+- {id: san-agustin, name: San Agustín, osm: w111216568, turn: 314, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 28, depth: 70, height: 14, towers: 23, tower: 7, single: true, dome: {diameter: 9, top: 20}, colour: plaster},
+   phases: [[1560, 1619, whole, {kind: baroque, width: 18, depth: 44, height: 9, colour: plaster}], [1619, 1650, ruin, {kind: baroque, width: 18, depth: 44, height: 9, colour: plaster}], [1660, now, whole]], built: "in the 16th and 17th centuries",
+   text: "The church of the Augustinians on Bolívar street, with a gilded baroque high altar, a carved pulpit and pictures of the apostles on its walls. When it was built again after 1619 is a guess.", wiki: "es:Centro histórico de Trujillo (Perú)"}
+- {id: la-merced, name: La Merced, osm: w1460828742, turn: 229, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 24, depth: 58, height: 14, towers: 22, tower: 7, dome: {diameter: 10, top: 22}, colour: plaster},
+   phases: [[1640, now, whole]], built: "in the 17th century",
+   text: "The church of the Mercedarians on Pizarro street, by the Portuguese builder Alonso de las Nieves, with an organ in rococo style.", wiki: "es:Centro histórico de Trujillo (Perú)"}
+- {id: santa-clara, name: Santa Clara, osm: w111216584, turn: 223, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 14, depth: 55, height: 12, towers: 18, tower: 5, single: true, colour: plaster},
+   phases: [[1620, now, whole]], built: "in the colonial time; the outside is later",
+   text: "The church of the nuns of Santa Clara at Independencia and Junín streets, with three carved altars. The year from which it is drawn is a guess.", wiki: "es:Centro histórico de Trujillo (Perú)"}
+- {id: santa-clara-convent, name: Convent of Santa Clara, at: [-8.10800, -79.02585], turn: 223, rank: 4, evidence: standing,
+   shape: {kind: palace, width: 74, depth: 84, height: 7, courts: 2, wing: 9, colour: plaster, roof: flat},
+   phases: [[1600, now, whole]], built: "from the late 16th century",
+   text: "A walled convent of nuns that still fills much of its block. Its courts are drawn by rule.", wiki: "es:Centro histórico de Trujillo (Perú)"}
+- {id: el-carmen, name: El Carmen, at: [-8.10908, -79.02372], turn: 222, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 18, depth: 48, height: 13, towers: 20, tower: 6, single: true, dome: {diameter: 9, top: 20}, colour: plaster},
+   phases: [[1760, now, whole]], built: "in the 18th century",
+   text: "The church of the Carmelite nuns at Bolívar and Colón streets, known for altars covered in gold leaf and for about 150 paintings, a Last Supper by Otto van Veen, the teacher of Rubens, among them. The century of its building is our reading.", wiki: "es:Centro histórico de Trujillo (Perú)"}
+- {id: el-carmen-convent, name: Convent of El Carmen, at: [-8.10965, -79.02345], turn: 222, rank: 4, evidence: standing,
+   shape: {kind: palace, width: 76, depth: 90, height: 7, courts: 2, wing: 9, colour: plaster, roof: flat},
+   phases: [[1730, now, whole]], built: "in the 18th century",
+   text: "The house of the Carmelite nuns, which fills most of a block. Its courts are drawn by rule.", wiki: "es:Centro histórico de Trujillo (Perú)"}
+- {id: belen, name: Belén, at: [-8.11454, -79.02734], turn: 43, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 18, depth: 42, height: 12, towers: 19, tower: 6, single: true, dome: {diameter: 8, top: 18}, colour: plaster},
+   phases: [[1720, now, whole]], built: "1710 to 1720",
+   text: "The church of the Bethlehemite brothers, who ran the hospital beside it, at Almagro and Ayacucho streets. It holds a Holy Family carved in stone.", wiki: "es:Centro histórico de Trujillo (Perú)"}
+- {id: hospital-belen, name: Hospital Belén, at: [-8.11490, -79.02800], turn: 43, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 88, depth: 80, height: 10, courts: 2, wing: 12, colour: plaster, roof: flat},
+   phases: [[1680, 1930, whole, {kind: palace, width: 64, depth: 60, height: 6, courts: 1, wing: 9, colour: plaster, roof: flat}], [1930, now, whole]], built: "from 1551; with the Bethlehemites from 1680",
+   text: "Its beginnings go back to 1551. The Bethlehemite brothers founded their convent and hospital here in 1680, and it is still a public hospital. The years and shapes of its buildings are guesses.", wiki: "es:Historia de Trujillo (Perú)"}
+- {id: santa-ana, name: Santa Ana, osm: w461159985, turn: 227, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 18, depth: 31, height: 9, towers: 13, tower: 5, single: true, colour: plaster},
+   phases: [[1620, now, whole]], built: "in the colonial time",
+   text: "A small church at Orbegoso and Zepita streets, built much like those of the Indian villages of Mansiche and Huamán, with baroque paintings and carvings. The year from which it is drawn is a guess.", wiki: "es:Centro histórico de Trujillo (Perú)"}
+- {id: santa-rosa, name: Santa Rosa, osm: w255870804, turn: 223, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 14, depth: 27, height: 9, towers: 13, tower: 4, single: true, colour: plaster},
+   phases: [[1717, now, whole]], built: "1715 to 1717",
+   text: "A small church at San Martín and Estete streets, which Francisco Risco gave in thanks.", wiki: "es:Centro histórico de Trujillo (Perú)"}
+- {id: san-lorenzo, name: San Lorenzo, osm: w523824395, turn: 311, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 24, depth: 47, height: 12, towers: 18, tower: 5, single: true, dome: {diameter: 8, top: 17}, colour: ochre},
+   phases: [[1760, now, whole]], built: "in the 18th century",
+   text: "A church at Ayacucho and Colón streets with twisted columns and a high altar in gold leaf. The century of its building is our reading.", wiki: "es:Centro histórico de Trujillo (Perú)"}
+- {id: mansiche, name: San Salvador de Mansiche, at: [-8.10260, -79.04340], turn: 196, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 14, depth: 44, height: 11, towers: 16, tower: 5, colour: plaster},
+   phases: [[1600, now, whole]], built: "in the colonial time",
+   text: "The church of the Indian village of Mansiche on the road to Huanchaco, where many descendants of the people of Chan Chan lived. The city has grown around it. The year from which it is drawn is a guess.", wiki: "es:Centro histórico de Trujillo (Perú)"}
+- {id: huanchaco-church, name: Church of Huanchaco, osm: w234962190, turn: 269, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 14, depth: 46, height: 10, towers: 17, tower: 6, single: true, colour: plaster},
+   phases: [[1540, now, whole]], built: "in the 16th century, and rebuilt since",
+   text: "The old church on the hill above the beach, seen from far out at sea. Every February its Virgen del Socorro is carried down through the streets of the town. The years are estimates.", wiki: "es:Huanchaco"}
+- {id: moche-church, name: Santa Lucía de Moche, osm: w1030406714, turn: 284, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 16, depth: 46, height: 11, towers: 16, tower: 5, colour: plaster},
+   phases: [[1610, now, whole]], built: "in the colonial time, and rebuilt since",
+   text: "The parish church of the town of Moche, whose people have fished and farmed by the river since long before the Spanish. The year from which it is drawn is a guess.", wiki: "es:Distrito de Moche"}
+
+# Trujillo: the square, houses and public buildings
+- {id: casa-urquiaga, name: Casa Urquiaga, osm: r19973993, turn: 312, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 9, colour: blue, storey: 5, roof: flat}, phases: [[1780, now, whole]], built: "in the 18th and 19th centuries",
+   text: "A blue house on the main square with three courts and iron window cages, also called Calonge. Simón Bolívar lodged in it, and his desk is shown. It belongs to the central bank.", wiki: "es:Casa Urquiaga"}
+- {id: casa-emancipacion, name: Casa de la Emancipación, osm: r7551382, turn: 312, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 8, colour: yellow, storey: 5, roof: flat}, phases: [[1700, now, whole]], built: "in the colonial time",
+   text: "The house at Pizarro and Gamarra streets from which the Marquis of Torre Tagle led the move to independence in 1820. The first congress of Peru met here, and President Riva Agüero governed from it. Its year is an estimate.", wiki: "es:Centro histórico de Trujillo (Perú)"}
+- {id: palacio-iturregui, name: Palacio Iturregui, osm: r20001853, turn: 312, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 12, colour: white, storey: 6, roof: flat}, phases: [[1842, now, whole]], built: "1842",
+   text: "A house of two floors in the classical style, with tall windows behind iron grilles, marble from Italy and gilded rooms, built for Juan Manuel Iturregui. The rebels of 1932 had their prefecture here, and captive officers and policemen were killed in it. It is now a club.", wiki: "es:Palacio Iturregui"}
+- {id: casa-bracamonte, name: Casa Bracamonte, osm: w127794231, turn: 132, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 7, colour: ochre, storey: 5, roof: flat}, phases: [[1720, now, whole]], built: "in the colonial time",
+   text: "A house on the main square, also called Lizarzaburu, with a large grilled window on one side of its doorway and a closed wooden balcony on the other. Its year is an estimate.", wiki: "es:Centro histórico de Trujillo (Perú)"}
+- {id: casa-mayorazgo, name: Casa del Mayorazgo de Facalá, osm: w127794235, turn: 312, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 9, colour: white, storey: 5, roof: flat}, phases: [[1720, now, whole]], built: "in the colonial time",
+   text: "A corner house at Pizarro and Bolognesi streets with some of the finest wooden balconies of the city, built by the owners of the sugar estate of Facalá. The first flag of independence is said to have been designed here in 1820.", wiki: "es:Centro histórico de Trujillo (Perú)"}
+- {id: casa-ganoza, name: Casa Ganoza Chopitea, osm: w468947769, turn: 132, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 7, colour: red, storey: 5, roof: flat}, phases: [[1750, now, whole]], built: "in the 18th century",
+   text: "The house with the doorway of the lions, on Independencia street: two lions sit on a rococo gable over its baroque doorway. Its year is an estimate.", wiki: "es:Centro histórico de Trujillo (Perú)"}
+- {id: casa-orbegoso, name: Casa Orbegoso, at: [-8.11174, -79.02755], turn: 42, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 40, depth: 48, height: 7, courts: 1, wing: 9, colour: plaster, roof: flat}, phases: [[1780, now, whole]], built: "in the 18th and 19th centuries",
+   text: "The house of Marshal Luis José de Orbegoso, a leader of the fight for independence and later president of Peru. It holds his furniture, pictures and silver. Its size is a guess.", wiki: "es:Centro histórico de Trujillo (Perú)"}
+- {id: casa-aranda, name: Casa de los Condes de Aranda, at: [-8.11150, -79.02550], turn: 312, rank: 4, evidence: standing,
+   shape: {kind: palace, width: 32, depth: 40, height: 7, courts: 1, wing: 8, colour: plaster, roof: flat}, phases: [[1700, now, whole]], built: "in the colonial time",
+   text: "One of the houses of the great landowners, on Bolívar street. Its size and year are guesses.", wiki: "es:Centro histórico de Trujillo (Perú)"}
+- {id: casa-risco, name: Casa Risco, at: [-8.11089, -79.02428], turn: 312, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 38, depth: 38, height: 7, courts: 1, wing: 8, colour: plaster, roof: flat}, phases: [[1650, now, whole]], built: "in the colonial time",
+   text: "A house at Junín and Ayacucho streets, named after its last private owners. Since 1995 it has been the university's museum of archaeology. Its size and year are guesses.", wiki: "es:Centro histórico de Trujillo (Perú)"}
+- {id: casa-airaldi, name: Casona Airaldi, osm: r19977526, turn: 312, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 7, colour: pink, storey: 5, roof: flat}, phases: [[1800, now, whole]], built: "in the 18th or 19th century",
+   text: "A large house with courts on Bolívar street, a block from the main square. Its year is a guess.", wiki: "es:Centro histórico de Trujillo (Perú)"}
+- {id: casa-vallejo, name: House of César Vallejo, at: [-8.10995, -79.02905], turn: 42, rank: 4, evidence: standing,
+   shape: {kind: palace, width: 24, depth: 28, height: 8, courts: 1, wing: 7, colour: plaster, roof: flat}, phases: [[1850, now, whole]], built: "in the 19th century",
+   text: "The poet César Vallejo, born in the highland town of Santiago de Chuco in 1892, lodged in this house at Orbegoso and San Martín streets as a student. A long wooden balcony runs along its front. Its size and year are guesses.", wiki: "es:Centro histórico de Trujillo (Perú)"}
+- {id: municipal-palace, name: Municipal palace, osm: w110959961, turn: 312, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 11.5, colour: ochre, storey: 5.5, roof: flat},
+   phases: [[1545, 1619, whole, {kind: palace, width: 40, depth: 36, height: 6, courts: 1, wing: 8, colour: plaster, roof: flat}], [1625, 1914, whole, {kind: palace, width: 42, depth: 38, height: 8, courts: 1, wing: 8, colour: plaster, roof: flat}], [1916, now, whole]], built: "in the early 20th century",
+   text: "The town hall on the main square, where the council of the city has met since the 16th century. The sugar planter Víctor Larco Herrera, mayor from 1913 to 1917, had the present house built. The older ones are guesses.", wiki: "es:Plaza de Armas de Trujillo"}
+- {id: archbishops-palace, name: Archbishop's palace, osm: w468954297, turn: 221, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 10, colour: blue, storey: 5, roof: flat}, phases: [[1700, now, whole]], built: "in the colonial time, and rebuilt since",
+   text: "The house of the bishops beside the cathedral. Trujillo has had an archbishop since 1943. Its year is an estimate.", wiki: "es:Plaza de Armas de Trujillo"}
+- {id: regional-government, name: Seat of the regional government, osm: r7549856, turn: 42, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 10, colour: white, storey: 5, roof: flat}, phases: [[1930, now, whole]], built: "in the 20th century",
+   text: "The government of the region of La Libertad, on the south-western side of the main square. The region bears the name, 'freedom', that Trujillo's department received for its part in the war of independence. The year is an estimate.", wiki: Trujillo, Peru}
+- {id: hotel-costa, name: Hotel on the main square, osm: r7552019, turn: 132, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 11, colour: yellow, storey: 4, roof: flat}, phases: [[1945, now, whole]], built: "in the 1940s",
+   text: "The large hotel on the north-western side of the main square, in the style of a colonial house. Its year is an estimate.", wiki: "es:Plaza de Armas de Trujillo"}
+- {id: freedom-monument, name: Freedom Monument, at: [-8.11178, -79.02867], turn: 312, rank: 1, evidence: standing,
+   shape: {kind: column, height: 25, diameter: 4.5}, phases: [[1929, now, whole]], built: "1925 to 1929",
+   text: "Independence was proclaimed on this square in 1820. The sculptor Edmund Moeller won a competition with 104 models for a monument to it, made it in Germany, and President Leguía opened it on 4 July 1929. Its figures stand for slavery, struggle and freedom. It is 25 metres high.", wiki: "es:Monumento a la Libertad (Trujillo)"}
+- {id: old-fountain, name: Fountain of the main square, at: [-8.11178, -79.02867], turn: 312, rank: 4, evidence: inferred,
+   shape: {kind: column, height: 5, diameter: 3}, phases: [[1750, 1925, whole]], built: "at a date we do not know",
+   text: "A marble fountain in Italian baroque style stood in the middle of the main square until the Freedom Monument took its place. It was moved to the Plazuela El Recreo in the 1930s. The year from which it is drawn is a guess.", wiki: "es:Plazuela El Recreo"}
+- {id: recreo-fountain, name: Fountain of El Recreo, at: [-8.10698, -79.02368], turn: 222, rank: 3, evidence: standing,
+   shape: {kind: column, height: 5, diameter: 3}, phases: [[1930, now, whole]], built: "moved here in the 1930s",
+   text: "The marble fountain from the main square, now under the old fig trees of the Plazuela El Recreo. Beside it stands the old chamber from which water ran to the houses of the city.", wiki: "es:Plazuela El Recreo"}
+- {id: teatro-municipal, name: Municipal theatre, osm: w111289587, turn: 312, rank: 2, evidence: standing,
+   shape: {kind: facade, height: 14, colour: ochre, storey: 6, roof: flat},
+   phases: [[1867, 1910, whole], [1910, 1920, ruin], [1923, now, whole]], built: "1867, and rebuilt by 1923",
+   text: "The city bought a private theatre of 1867 in 1874 and opened it as its own a year later. On 21 February 1910 a film caught fire during a show, and 54 people died. It opened again in 1923.", wiki: "es:Teatro Municipal de Trujillo"}
+- {id: teatro-san-juan, name: Teatro San Juan, at: [-8.10867, -79.02707], turn: 132, rank: 4, evidence: standing,
+   shape: {kind: facade, width: 20, depth: 34, height: 10, colour: yellow, storey: 5, roof: flat}, phases: [[1950, now, whole]], built: "in the 20th century",
+   text: "The hall of the San Juan school beside San Francisco, used for plays and concerts. Its year is a guess.", wiki: "es:Colegio Nacional San Juan (Trujillo)"}
+- {id: toy-museum, name: Toy museum, osm: w1424155150, turn: 132, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 8, colour: green, storey: 4, roof: flat}, phases: [[1880, now, whole]], built: "in the 19th century",
+   text: "The painter Gerardo Chávez opened his museum of old toys in this house in 2001. The year of the house is a guess.", wiki: "es:Trujillo (Perú)"}
+- {id: central-market, name: Central market, at: [-8.11225, -79.02569], turn: 312, rank: 3, evidence: standing,
+   shape: {kind: shed, width: 88, depth: 56, height: 9, spans: 3}, phases: [[1930, 2026, whole], [2026, now, whole]], built: "in the 20th century",
+   text: "The market hall of the old city, with 337 stalls. The city closed it in 2025 because its roof was about to fall, and in July 2026 the stall holders shut it to replace the roof. The year it was built is a guess.", wiki: "es:Mercado Central de Trujillo"}
+- {id: post-office, name: Post office, osm: w110959963, turn: 42, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 8, colour: sand, storey: 4, roof: flat}, phases: [[1940, now, whole]], built: "in the 20th century",
+   text: "The main post office, on Independencia street. Its year is a guess.", wiki: Trujillo, Peru}
+- {id: seminary, name: Seminary of San Carlos and San Marcelo, at: [-8.11020, -79.02990], turn: 132, rank: 3, evidence: inferred,
+   shape: {kind: palace, width: 54, depth: 56, height: 7, courts: 1, wing: 9, colour: plaster, roof: flat}, phases: [[1625, 1930, whole]], built: "1625",
+   text: "A school for priests that Bishop Carlos Marcelo Corne founded on 4 November 1625. For centuries it was the main place of learning in the north. The school lives on elsewhere in the city. Where it stood in the old town is a guess.", wiki: "es:Colegio Seminario San Carlos y San Marcelo"}
+
+# Trujillo beyond the oval, the ports and the valley since independence
+- {id: miraflores-cemetery, name: Miraflores cemetery, at: [-8.10190, -79.02430], turn: 222, rank: 3, evidence: standing,
+   shape: {kind: portico, width: 34, depth: 16, height: 9, columns: 6, porch: [18, 4], colour: white}, phases: [[1831, now, whole]], built: "from 1831",
+   text: "The general cemetery of the city, begun on 2 December 1831 on land that Juan José Pinillos gave, and enlarged in 1876 and 1903. Víctor Raúl Haya de la Torre, the founder of APRA, lies here. The gate that is drawn is a guess.", wiki: "es:Cementerio General de Miraflores"}
+- {id: barracks, name: O'Donovan barracks, at: [-8.11940, -79.02200], turn: 200, rank: 3, evidence: inferred,
+   shape: {kind: palace, width: 90, depth: 80, height: 6, courts: 1, wing: 9, colour: plaster, roof: flat}, phases: [[1900, 1950, whole]], built: "in the early 20th century",
+   text: "The artillery barracks at the entrance to the city. Workers of the Laredo sugar estate and students of the San Juan school stormed it at two in the morning on 7 July 1932, which began the rising. Its place, its shape and its years here are guesses.", wiki: 1932 Trujillo uprising}
+- {id: estadio-mansiche, name: Estadio Mansiche, at: [-8.10616, -79.03201], turn: 32, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 180, width: 130, height: 14, field: [105, 68]},
+   phases: [[1946, 1984, whole, {kind: stadium, length: 170, width: 110, height: 6, field: [105, 68]}], [1984, 2004, whole, {kind: stadium, length: 176, width: 120, height: 9, field: [105, 68]}], [2004, now, whole]], built: "1944 to 1946",
+   text: "Opened on 12 October 1946 on the ground of an orchard and of a stretch of the old city wall, where rubbish had piled up since colonial times. It was rebuilt for the Copa América of 2004, and holds about 20,000.", wiki: "es:Estadio Mansiche"}
+- {id: coliseo-gran-chimu, name: Coliseo Gran Chimú, osm: w111220695, turn: 76, rank: 2, evidence: standing,
+   shape: {kind: rotunda, diameter: 80, height: 11, dome: 23, surface: concrete}, phases: [[1971, now, whole]], built: "1965 to 1971",
+   text: "A hall under a round roof by the architect Walter Weberhofer. Every January couples from all over Peru dance the marinera here for the national prize. The world championship of women's volleyball came in 1982.", wiki: "es:Coliseo Gran Chimú"}
+- {id: coliseo-inca, name: Coliseo Inca, osm: w255870803, turn: 130, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 11, colour: grey, storey: 5, roof: flat}, phases: [[1960, now, whole]], built: "in the 20th century",
+   text: "A sports hall inside the oval of the old wall. Its year is a guess.", wiki: "es:Trujillo (Perú)"}
+- {id: olympic-pool, name: Olympic pool, at: [-8.10648, -79.02965], turn: 42, rank: 4, evidence: standing,
+   shape: {kind: basin, width: 50, depth: 21, height: 1}, phases: [[1965, now, whole]], built: "in the 20th century",
+   text: "The swimming pool of the Mansiche sports ground. Its year is a guess.", wiki: "es:Estadio Mansiche"}
+- {id: hospital-regional, name: Hospital Regional Docente, at: [-8.10557, -79.03677], turn: 292, rank: 3, evidence: standing,
+   shape: {kind: block, width: 110, depth: 22, height: 26, style: concrete}, phases: [[1963, now, whole]], built: "1961 to 1963",
+   text: "The teaching hospital of the region, opened on 29 May 1963 on land that the city gave. In 2020 it became the main hospital for Covid patients. Its shape is roughly drawn.", wiki: "es:Hospital Regional Docente de Trujillo"}
+- {id: hospital-lazarte, name: Hospital Víctor Lazarte Echegaray, at: [-8.09980, -79.01205], turn: 303, rank: 4, evidence: standing,
+   shape: {kind: block, width: 90, depth: 24, height: 22, style: concrete}, phases: [[1951, now, whole]], built: "in the middle of the 20th century",
+   text: "The hospital of the social insurance. Its year and shape are guesses.", wiki: "es:Trujillo (Perú)"}
+- {id: hospital-puerta, name: Hospital Virgen de la Puerta, at: [-8.05510, -79.05786], turn: 297, rank: 4, evidence: standing,
+   shape: {kind: block, width: 150, depth: 60, height: 18, style: concrete}, phases: [[2014, now, whole]], built: "in the 2010s",
+   text: "A large hospital of the social insurance in La Esperanza, named after the Virgin of Otuzco in the hills. Its year is an estimate and its shape a guess.", wiki: "es:Trujillo (Perú)"}
+- {id: unt-library, name: University library, osm: w376779178, turn: 310, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 14, colour: white, storey: 4.5, roof: flat}, phases: [[1990, now, whole]], built: "in the late 20th century",
+   text: "The central library on the campus of the National University of Trujillo, south-west of the old city. A mosaic of about a kilometre and a half runs along the wall of the campus. The year of the library is a guess.", wiki: "es:Universidad Nacional de Trujillo"}
+- {id: unt-stadium, name: University stadium, at: [-8.11796, -79.04053], turn: 8, rank: 4, evidence: standing,
+   shape: {kind: stadium, length: 185, width: 94, height: 5, field: [105, 62]}, phases: [[1970, now, whole]], built: "in the 20th century",
+   text: "The sports ground of the National University of Trujillo. Its year is a guess.", wiki: National University of Trujillo}
+- {id: upao, name: Universidad Privada Antenor Orrego, at: [-8.12751, -79.03234], turn: 309, rank: 3, evidence: standing,
+   shape: {kind: block, width: 90, depth: 24, height: 26, style: glass}, phases: [[1995, now, whole]], built: "from the 1990s",
+   text: "A private university, founded by law in 1988 and named after the writer and philosopher Antenor Orrego. It had about 27,000 students in 2022. One building stands for many, and its year and shape are guesses.", wiki: "es:Universidad Privada Antenor Orrego"}
+- {id: upao-tower, name: Torre UPAO, osm: w1281821774, turn: 66, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 48, colour: white, storey: 3.4, roof: flat}, phases: [[2019, now, whole]], built: "about 2020",
+   text: "A tower of 14 floors that belongs to the Antenor Orrego university. Its year is an estimate.", wiki: "es:Universidad Privada Antenor Orrego"}
+- {id: ucv, name: Universidad César Vallejo, osm: w520558227, turn: 40, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 24, colour: white, storey: 4, roof: flat}, phases: [[1998, now, whole]], built: "from the 1990s",
+   text: "A private university founded on 12 November 1991 by the politician César Acuña, with branches in many cities. The year of the building is a guess.", wiki: "es:Universidad César Vallejo"}
+- {id: estadio-chan-chan, name: Estadio Chan Chan, at: [-8.11802, -79.01623], turn: 155, rank: 4, evidence: standing,
+   shape: {kind: stadium, length: 200, width: 130, height: 8, field: [105, 68]}, phases: [[2013, now, whole]], built: "in the 21st century",
+   text: "A stadium for 5,500 in the quarter of Chicago, part of the Mochica Chimú sports ground. Trujillo held the Bolivarian Games in 2013. The year of the stadium is an estimate.", wiki: "es:Trujillo (Perú)"}
+- {id: hermelinda, name: La Hermelinda market, at: [-8.09118, -79.02534], turn: 13, rank: 3, evidence: standing,
+   shape: {kind: sheds, width: 190, depth: 480, height: 8, count: 9}, phases: [[1985, now, whole]], built: "in the late 20th century",
+   text: "The great wholesale market of the north side, between the old city and Florencia de Mora. Its year is a guess and its halls are drawn by rule.", wiki: "es:Trujillo (Perú)"}
+- {id: union-market, name: La Unión market, osm: w468950450, turn: 44, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 7, colour: grey, storey: 4, roof: flat}, phases: [[1970, now, whole]], built: "in the 20th century",
+   text: "A market in La Unión, one of the first quarters to grow outside the wall. Its year is a guess.", wiki: "es:Trujillo (Perú)"}
+- {id: wholesale-market, name: Wholesale market, at: [-8.11170, -79.01990], turn: 311, rank: 4, evidence: standing,
+   shape: {kind: sheds, width: 140, depth: 100, height: 8, count: 4}, phases: [[1965, now, whole]], built: "in the 20th century",
+   text: "The older wholesale market, just outside Avenida España. Its year is a guess and its halls are drawn by rule.", wiki: "es:Trujillo (Perú)"}
+- {id: site-museum, name: Site museum of Chan Chan, at: [-8.10004, -79.06572], turn: 18, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 56, depth: 44, height: 5, courts: 1, wing: 12, colour: plaster, roof: flat}, phases: [[1990, now, whole]], built: "about 1990",
+   text: "The museum by the road to Huanchaco, with finds from the ruins and models that show the city as it was. Its year is an estimate and its shape a guess.", wiki: "es:Museo de Sitio Chan Chan"}
+- {id: huacas-museum, name: Museo Huacas de Moche, at: [-8.14182, -78.99240], turn: 24, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 60, depth: 48, height: 6, courts: 1, wing: 14, colour: plaster, roof: flat}, phases: [[2010, now, whole]], built: "2010",
+   text: "Opened on 24 June 2010 for what is found between and in the great huacas. It bears the name of Santiago Uceda, who led the digs until his death in 2018. Its shape is a guess.", wiki: "es:Museo Huacas de Moche"}
+- {id: modern-art, name: Museum of modern art, at: [-8.10998, -78.99510], turn: 3, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 60, depth: 46, height: 7, courts: 1, wing: 13, colour: plaster, roof: flat}, phases: [[2006, now, whole]], built: "2006",
+   text: "The painter Gerardo Chávez opened this museum among the fields east of the city in 2006, with works from his own collection. Its shape is a guess.", wiki: "es:Trujillo (Perú)"}
+- {id: huaco-moche, name: Moche fertility jar, at: [-8.12223, -78.99956], turn: 300, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 5}, phases: [[2022, now, whole]], built: "2022",
+   text: "A large copy of a Moche jar in the shape of a man with an enormous phallus. The mayor of Moche, Arturo Fernández, had it set up by the road to the huacas in 2022, and visitors come to be photographed with it.", wiki: "es:Distrito de Moche"}
+- {id: airport, name: Airport terminal, osm: w292649084, turn: 107, rank: 3, evidence: standing,
+   shape: {kind: facade, height: 9, colour: white, storey: 4.5, roof: flat}, phases: [[1960, now, whole]], built: "in the 20th century",
+   text: "The airport at Huanchaco, named after the pilot Carlos Martínez de Pinillos. Its runway of about three kilometres passes a short way behind the beach. The years are estimates.", wiki: "es:Aeropuerto Internacional Capitán FAP Carlos Martínez de Pinillos"}
+- {id: huanchaco-pier, name: Pier of Huanchaco, at: [-8.07839, -79.12160], turn: 306, rank: 2, evidence: standing,
+   shape: {kind: block, width: 7, depth: 148, height: 4, style: arches}, phases: [[1891, now, whole]], built: "in the late 19th century",
+   text: "A long pier with two small pavilions at its end, once for cargo and now for strollers and anglers. Huanchaco was the port of Trujillo until Salaverry took its trade. The year is an estimate.", wiki: "es:Huanchaco"}
+- {id: salaverry-pier, name: Port of Salaverry, at: [-8.22480, -78.98300], turn: 260, rank: 2, evidence: standing,
+   shape: {kind: block, width: 28, depth: 228, height: 4, style: concrete}, phases: [[1870, 1960, whole, {kind: block, width: 8, depth: 200, height: 4, style: arches}], [1962, now, whole]], built: "founded in 1870, rebuilt in the 1960s",
+   text: "Founded in 1870 to take the sugar of the valleys to sea, with a railway inland. An English company rebuilt it in the 1960s, with two piers of about 230 metres. Large cruise ships call here.", wiki: Salaverry}
+- {id: salaverry-silos, name: Silos of Salaverry, at: [-8.22560, -78.97990], turn: 80, rank: 4, evidence: standing,
+   shape: {kind: power, width: 40, depth: 70, height: 22, top: 26, chimneys: []}, phases: [[1980, now, whole]], built: "in the 20th century",
+   text: "Stores for grain and sugar at the port. Their year and shape are guesses.", wiki: Salaverry}
+- {id: laredo-house, name: Hacienda house of Laredo, at: [-8.09223, -78.96046], turn: 265, rank: 3, evidence: standing,
+   shape: {kind: facade, width: 34, depth: 44, height: 8, colour: white, storey: 5, roof: flat}, phases: [[1880, now, whole]], built: "in the 19th century",
+   text: "The house of the estate that Gaspar Remírez de Laredo bought in the 18th century, gave its name and turned to sugar. The Chopitea family owned it from 1867 and the Gildemeisters after them, until the state took it in 1968. Its year is an estimate.", wiki: "es:Distrito de Laredo"}
+- {id: laredo-mill, name: Sugar mill of Laredo, at: [-8.08900, -78.96300], turn: 265, rank: 3, evidence: standing,
+   shape: {kind: power, width: 110, depth: 70, height: 18, top: 44, chimneys: [[-20, 0], [20, 0]]}, phases: [[1912, now, whole]], built: "1912",
+   text: "The mill that made Laredo one of the great sugar estates of the valley. Workers from here led the storming of the barracks in 1932. Its place in the town and its shape are roughly drawn.", wiki: "es:Distrito de Laredo"}
+- {id: portada-sierra-copy, name: Portada de la Sierra, at: [-8.10673, -79.02327], turn: 58, rank: 3, evidence: standing,
+   shape: {kind: gate, width: 13, depth: 3, height: 7, tower: 2}, phases: [[1990, now, whole]], built: "in the 20th century, as a copy",
+   text: "A copy of one of the five gates of the old wall, at the end of Pizarro street behind the Plazuela El Recreo. The original opened to the road into the highlands. The year of the copy is a guess.", wiki: "es:Muralla de Trujillo"}
+- {id: gate-mansiche, name: Portada de Mansiche, at: [-8.10733, -79.02999], turn: 311, rank: 2, evidence: inferred,
+   shape: {kind: gate, width: 16, depth: 8, height: 8, tower: 0}, phases: [[1689, 1890, whole]], built: "1687 to 1690",
+   text: "The gate for the royal road north and for Huanchaco. It is gone, but the corner kept its name: in July 1932 riflemen held up the army here. Its place and shape are roughly drawn.", wiki: "es:Muralla de Trujillo"}
+- {id: gate-huaman, name: Portada de Huamán, at: [-8.11523, -79.03163], turn: 233, rank: 3, evidence: inferred,
+   shape: {kind: gate, width: 14, depth: 8, height: 7, tower: 0}, phases: [[1689, 1890, whole]], built: "1687 to 1690",
+   text: "The gate in the south-west, on the way to the village of Huamán and the beach. Its place and shape are roughly drawn.", wiki: "es:Muralla de Trujillo"}
+- {id: gate-miraflores, name: Portada de Miraflores, at: [-8.10518, -79.02601], turn: 16, rank: 3, evidence: inferred,
+   shape: {kind: gate, width: 14, depth: 8, height: 7, tower: 0}, phases: [[1689, 1890, whole]], built: "1687 to 1690",
+   text: "The gate in the north-east. From 1831 the dead of the city left through this side for the new cemetery of Miraflores. Its place and shape are roughly drawn.", wiki: "es:Muralla de Trujillo"}
+- {id: gate-sierra, name: Portada de la Sierra, at: [-8.10740, -79.02202], turn: 45, rank: 3, evidence: inferred,
+   shape: {kind: gate, width: 14, depth: 8, height: 7, tower: 0}, phases: [[1689, 1890, whole]], built: "1687 to 1690",
+   text: "The gate for the road into the highlands, la sierra. A copy stands near its place today. Its place and shape are roughly drawn.", wiki: "es:Muralla de Trujillo"}
+- {id: gate-moche, name: Portada de Moche, at: [-8.11374, -79.02375], turn: 136, rank: 3, evidence: inferred,
+   shape: {kind: gate, width: 14, depth: 8, height: 7, tower: 0}, phases: [[1689, 1890, whole]], built: "1687 to 1690",
+   text: "The southern gate, for the road over the river to Moche and on to Lima. Its place and shape are roughly drawn.", wiki: "es:Muralla de Trujillo"}
+- {id: station, name: Railway station, at: [-8.11065, -79.02075], turn: 290, rank: 3, evidence: inferred,
+   shape: {kind: shed, width: 24, depth: 70, height: 9, spans: 1}, phases: [[1876, 1967, whole]], built: "in the 1870s",
+   text: "The station of the railway that joined the port of Salaverry with the city and the sugar estates. It lay opposite the piece of the old wall that still stands. Its years and shape are estimates.", wiki: "es:Muralla de Trujillo"}
+- {id: bullring, name: Plaza de Toros, at: [-8.10915, -79.02030], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: amphitheatre, length: 76, width: 76, height: 8, arena: [42, 42], storeys: 2}, phases: [[1900, 2008, whole]], built: "about 1900",
+   text: "The bullring of Trujillo, just outside the old wall. A shopping centre has taken its place and its name. Its years and size are guesses.", wiki: "es:Centro histórico de Trujillo (Perú)"}
+- {id: real-plaza, name: Real Plaza, at: [-8.13213, -79.03106], turn: 40, rank: 3, evidence: standing,
+   shape: {kind: block, width: 260, depth: 150, height: 14, style: concrete}, phases: [[2007, now, whole]], built: "2007",
+   text: "One of the city's two large shopping centres, opened on 15 November 2007. On the evening of 21 February 2025 the roof over its food court fell in and killed eight people. Its shape is a guess.", wiki: Real Plaza Trujillo}
+- {id: mall-aventura, name: Mallplaza Trujillo, at: [-8.10360, -79.04760], turn: 16, rank: 3, evidence: standing,
+   shape: {kind: block, width: 280, depth: 150, height: 14, style: concrete}, phases: [[2007, now, whole]], built: "2007",
+   text: "A shopping centre on Avenida Mansiche, opened on 30 November 2007 as Mall Aventura Plaza. It took its present name in 2025. Its shape is a guess.", wiki: Mall Aventura Plaza Trujillo}
+- {id: huaman-church, name: Church of Santiago de Huamán, at: [-8.13730, -79.04010], turn: 300, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 14, depth: 38, height: 9, towers: 13, colour: plaster}, phases: [[1700, now, whole]], built: "in the colonial period",
+   text: "The church of the village of Huamán. Its front mixes the baroque with local taste and has painted walls. In May the feast of the Lord of Huamán fills the square. Its place is approximate and its year a guess.", wiki: "es:Trujillo (Perú)"}

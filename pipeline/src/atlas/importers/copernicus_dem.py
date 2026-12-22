@@ -68,7 +68,7 @@ TILES = ("N40_00_E028", "N40_00_E029", "N41_00_E028", "N41_00_E029",  # Istanbul
          "S12_00_W077", "S12_00_W078", "S13_00_W077", "S13_00_W078",  # Lima
          "S01_00_W079",  # Quito
          "N37_00_W006", "N37_00_W007",  # Seville
-         "N43_00_E011",  # Florence
+         "N43_00_E011",  # Florence and Siena
          "N51_00_E003",  # Bruges
          "N39_00_E064",  # Bukhara
          "N34_00_E062",  # Herat
@@ -92,11 +92,29 @@ TILES = ("N40_00_E028", "N40_00_E029", "N41_00_E028", "N41_00_E029",  # Istanbul
          "N30_00_E046", "N31_00_E046",  # Ur
          "S21_00_E030", "S21_00_E031",  # Great Zimbabwe
          "N38_00_W090", "N38_00_W091",  # Cahokia
-         "S09_00_W080",  # Chan Chan
+         "S08_00_W079", "S08_00_W080", "S09_00_W079", "S09_00_W080",  # Chan Chan
          "N35_00_E025",  # Knossos
          "N25_00_E032",  # Thebes
          "N63_00_E019", "N63_00_E020",  # Umeå
-         "N56_00_E012")  # Hillerød
+         "N56_00_E012",  # Hillerød
+         "N37_00_E027", "N38_00_E027",  # Ephesus
+         "N21_00_E094",  # Bagan
+         "N20_00_W089",  # Chichen Itza
+         "N36_00_E043",  # Nineveh
+         "N34_00_E043", "N34_00_E044",  # Samarra
+         "N36_00_E015", "N37_00_E015",  # Syracuse
+         "N17_00_W092", "N17_00_W093",  # Palenque
+         "N37_00_E022", "N38_00_E022",  # Corinth
+         "N36_00_E037",  # Aleppo
+         "N33_00_E072",  # Taxila
+         "N15_00_E076",  # Hampi
+         "N14_00_E038",  # Axum
+         "S08_00_E110",  # Borobudur
+         "N36_00_E036",  # Antioch
+         "N37_00_E062",  # Merv
+         "N31_00_E045",  # Uruk
+         "N32_00_E048",  # Susa
+         "N20_00_W090")  # Uxmal
 _NAMES = [f"Copernicus_DSM_COG_10_{t}_00_DEM" for t in TILES]
 DOWNLOADS = [Download(f"{n}.tif", f"https://copernicus-dem-30m.s3.amazonaws.com/{n}/{n}.tif", None) for n in _NAMES]
 CRS = "EPSG:4326"

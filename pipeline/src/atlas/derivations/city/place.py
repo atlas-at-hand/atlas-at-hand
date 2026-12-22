@@ -36,6 +36,8 @@ class City:
     # Metres between two codes of the heights (ground.py). 16 bits of 2 cm span 1,310 m; a coarser step lets a city
     # among high mountains keep its peaks.
     step: float = 0.02
+    # The middle of the finer ground, in metres east and north of the city's, where the place that needs it lies off the middle.
+    fine: tuple[float, float] = (0.0, 0.0)
 
     @property
     def content(self) -> Path:
@@ -359,6 +361,140 @@ HERAT = City("herat", 34.3350, 62.2000, first=-499, low=800.0, base=920.0)
 # the fort and the beach of Thuận An on the sea to the north, Hóa Châu and the lagoon lie on its ground, and the whole citadel on the
 # finer ground in the middle.
 HUE = City("hue", 16.4640, 107.5870, first=-299)
+# Between the Ishtar Gate and Esagila, so that the whole inner city, the palaces and the summer palace at Babil lie on the
+# finer ground in the middle, and the outer wall, Hillah to the south and the plain toward Kish on the rest.
+BABYLON = City("babylon", 32.5400, 44.4240, first=-2299)
+# On the great street by the theatre of Palmyra, so that the ruins, the spring, the valley of the tombs, the castle and the new
+# town lie on the finer ground in the middle, and the oasis, the salt flat and the airfield on the rest. About 400 m above the sea.
+PALMYRA = City("palmyra", 34.5510, 38.2680, first=-2499, low=340.0, base=400.0)
+
+# In the fields between Mandalay and Amarapura, so that all four royal cities lie on its ground: Mandalay under its hill in the north-east,
+# Amarapura by its lake, Ava in the south-west and Sagaing across the river, with Mingun 11 km up the river and Kaunghmudaw in the west.
+# The plain lies about 70 m up, and the hills of Sagaing and Mandalay rise to some 250 m.
+MANDALAY = City("mandalay", 21.9550, 96.0550, first=1167, base=70.0)
+
+# West of the terrace of the palaces, which still lies on the finer ground in the middle, so that Marvdasht in the south-west, the
+# cliff of Naqsh-e Rostam and Istakhr in the north and Tol-e Bakun in the south lie on its ground, and no tile of heights east of
+# 53 degrees is needed.
+PERSEPOLIS = City("persepolis", 29.9400, 52.8645, first=-4999, low=1400.0, base=1610.0)
+
+# On the mound of Hisarlık, so that the citadel of every age and the lower city lie on the finer ground in the middle, and Beşik Bay, the
+# tumuli, Kumtepe, Sigeion and Rhoiteion, Kumkale at the mouth of the Dardanelles and, across the strait, the tip of Gallipoli with Cape
+# Helles on the rest. The Scamander's plain lies 2 to 15 m above the sea and the mound rises to about 35 m. The story begins with the
+# village of Kumtepe.
+TROY = City("troy", 39.9575, 26.2389, first=-4799)
+
+# Between the Capitolio and the hill of the Príncipe, so that the walled town with its squares, the castles at the mouth of the
+# harbour, Vedado, the Plaza de la Revolución and Regla lie on the finer ground in the middle, and Guanabacoa, Cojímar, the
+# Almendares, Miramar and the villages of the sugar country to the south on the rest. The land lies 0 to 60 m up and the hills in
+# the south-east rise to about 100 m. Its story begins with the villages of the Taíno and those before them.
+HAVANA = City("havana", 23.1280, -82.3650, first=1000)
+
+# The theatre of Petra, between the Treasury and the street of columns, so that Beidha and Little Petra in the north, Wadi Musa and Basta's
+# plateau in the east and Jabal Harun in the south-west lie on its ground. The basin lies about 900 m up, between the Arabah near the sea's level
+# and hills of 1,700 m, which takes a coarser step.
+PETRA = City("petra", 30.3290, 35.4430, first=-6999, low=100.0, base=900.0, step=0.026)
+
+# Half a kilometre east of the citadel mound, in the lower town, so that all the mounds lie on the finer ground in the middle. The airport,
+# Dokri and the Indus lie within 6 km, and Larkana 26 km to the north is too far. The plain lies about 47 m up.
+MOHENJO_DARO = City("mohenjo_daro", 27.3290, 68.1380, first=-2799, base=47.0)
+
+# Between the Ciudadela and San Juan Teotihuacán, so that the whole ancient city lies on the finer ground, and Cerro Gordo in the north, Otumba in
+# the east, the convent of Acolman and the old shore of Lake Texcoco in the south-west on the rest. The valley lies about 2,280 m up.
+TEOTIHUACAN = City("teotihuacan", 19.6880, -98.8480, first=-599, low=2100.0, base=2280.0)
+
+# West of the old city, so that the ghats lie on the finer ground in the middle, and Sarnath 7 km to the north, the mound of
+# Rajghat, the university in the south and the fort of Ramnagar across the Ganges on the rest. The plain lies about 80 m up.
+VARANASI = City("varanasi", 25.3150, 83.0100, first=-999, base=80.0)
+
+# Between the Great Plaza and the Lost World, so that the whole centre with its causeways, reservoirs and twin-pyramid groups lies on the finer
+# ground in the middle, and the earthworks in the north, the great swamps in the east and west and the farms of today in the south on the
+# rest. Its story begins with the first farmers about 1000 BCE. The ridges lie 200 to 260 m up, with the swamps some 50 m below them.
+TIKAL = City("tikal", 17.2220, -89.6230, first=-999, low=100.0, base=240.0)
+
+# 1.6 km north of the ancient town, so that Pompeii, the villas around it, Oplontis and Boscoreale lie on the finer ground in the
+# middle, and Herculaneum 11 km to the west, Vesuvius with its crater, Stabiae and Castellammare in the south and the mouth of the Sarno
+# on the rest. Vesuvius rises to 1,281 m.
+POMPEII = City("pompeii", 40.7650, 14.4800, first=-899, low=-30.0, step=0.025)
+
+# Between Monks Mound and St. Louis, so that Monks Mound, the Grand Plaza and Mound 72 lie on the finer ground in the middle, and the
+# mounds of East St. Louis and St. Louis, downtown with its Arch, the French village of Cahokia, Mitchell and Collinsville on the rest.
+# The bottom land beside the Mississippi lies about 125 m up, and the bluffs rise to some 190 m.
+CAHOKIA = City("cahokia", 38.6500, -90.0900, first=600, low=90.0, base=125.0)
+
+# In the plain between the ziggurat and Nasiriyah, so that Ur with its harbours lies in the west, Tell al-Ubaid and the bed of the
+# old Euphrates beyond it, the air base of Tallil in the south-west and Nasiriyah on today's river in the north-east. Eridu, 20 km
+# to the south-west, does not fit. The plain lies 3 to 8 m above the sea and the mound of Ur rises to about 20 m. The story begins
+# with the village of the Ubaid time. The finer ground in the middle holds none of the mound, whose cells are 20 m wide.
+UR = City("ur", 30.9800, 46.1400, first=-4499)
+
+# Two and a half kilometres north of the Great Enclosure, so that the hill, the valley and the Great Enclosure lie on the finer ground in the
+# middle, and Lake Mutirikwe with its dam in the north-east, the road to Masvingo in the north-west and the hills around on the rest.
+# The valley lies about 1,050 m up and the hills reach some 1,500 m.
+GREAT_ZIMBABWE = City("great_zimbabwe", -20.2500, 30.9300, first=300, low=700.0, base=1050.0)
+
+# In the fields of the west bank beside the river, so that Karnak, Luxor temple, the temples along the edge of the western desert and the Valley of
+# the Kings all lie on the finer ground in the middle, and Armant's side of the plain, Tod's and the airport on the rest. This is the Thebes of
+# Egypt, not the one in Greece. The plain lies about 75 m up, and the cliffs of the desert rise to some 450 m.
+THEBES = City("thebes", 25.7180, 32.6290, first=-2599, base=75.0)
+
+# South-east of the walled palaces of Chan Chan, so that they, the Huaca Esmeralda and the oval of old Trujillo lie on the finer ground in
+# the middle, and Huanchaco, La Esperanza, the Huacas del Sol y de la Luna and, near the edge, the port of Salaverry on the rest. The plain
+# rises from the sea to about 60 m, and Cerro Blanco, Cerro Cabras and Cerro Campana stand out of it. The story begins with the
+# fishers of Huanchaco.
+CHAN_CHAN = City("chan_chan", -8.1220, -79.0600, first=-1499)
+
+# Between El Castillo and Old Chichen, so that every group of the ruins with its sacbes and cenotes lies on the finer ground in the middle, with
+# Pisté beside it and the cave of Balankanche and the villages of the plain on the rest. Its story begins with the first farmers of the plain.
+# The land lies some 25 m up.
+CHICHEN_ITZA = City("chichen_itza", 20.6800, -88.5690, first=-499)
+
+# A kilometre south of the great theatre, so that the Greek and Roman city, the harbour, the Artemision and the hill of Ayasuluk with Selçuk
+# lie on the finer ground in the middle, and the delta of the Cayster and the beach of Pamucak in the west, Kuşadası in the south-west,
+# Şirince in the east, the aqueduct bridges and the mausoleum of Belevi in the north-east on the rest. The plain lies 0 to 10 m above the
+# sea and the hills around it rise to some 600 m. The story begins with the village of Çukuriçi Höyük.
+EPHESUS = City("ephesus", 37.9340, 27.3380, first=-6699)
+
+# East of the ruins, so that the whole Maya town on its shelf at the foot of the mountains lies on the finer ground in the middle, and
+# Santo Domingo de Palenque, the airport and the station of the Tren Maya, the plain towards the Usumacinta and the first ranges of the Sierra
+# on the rest. The plain lies about 40 m up, the plazas some 145 m, and the ridges behind them rise beyond 700 m.
+PALENQUE = City("palenque", 17.4890, -92.0350, first=-225, base=180.0)
+
+# North of the caliphs' palace, so that the Great Mosque with its spiral minaret, the shrine and today's town 6 to 7 km to the south and the
+# mosque of Abu Dulaf 11 km to the north both lie on its ground, with the palace of al-'Ashiq across the Tigris and the racecourses in the
+# east. The palace city of al-Ja'fari in the north and Balkuwara and the octagon of al-Qadisiyya in the south lie beyond it, since the ruins
+# are 40 km long. The river runs about 60 m up and the plain lies 65 to 80 m up.
+SAMARRA = City("samarra", 34.2640, 43.8550, first=-5499, base=65.0)
+
+# South-east of the walls of Old Bagan, so that the walled city, Myinkaba, New Bagan, Pwasaw and Minnanthu lie on the finer ground or just
+# beside it, and Nyaung-U, the Shwezigon and the caves of the Kyaukgu in the north-east, the hills of Tuyin and Tantkyi, Thiripyitsaya and
+# the river's sandbanks on the rest. The river lies 50 m up, the plain 70 to 110 m and the hills up to 410 m.
+BAGAN = City("bagan", 21.1650, 94.8700, first=650, base=60.0)
+
+# Between Kuyunjik and the old city of Mosul, on the flats of the Tigris, so that the whole wall of Nineveh and most of the old city lie on the
+# finer ground in the middle, and Tell Arpachiyah 6 km to the east, the university, the airport and all of today's Mosul on the rest. Its
+# story begins with the first village on Kuyunjik about 6000 BCE. The river runs about 215 m up, and the hills around rise to some 400 m.
+NINEVEH = City("nineveh", 36.3550, 43.1500, first=-5999, low=100.0, base=230.0)
+
+# On the mainland between the theatre and the Grotticelle, so that Ortygia with the Castello Maniace, the theatre, Achradina and the Olympieion
+# lie on the finer ground in the middle, and the castle of Euryalus and the walls of Dionysius on Epipolae, Plemmyrion, Thapsos 9 km to the
+# north, Priolo with its refineries and Cassibile 13 km to the south on the rest. The plateau of Epipolae rises to about 150 m and the
+# Climiti hills in the north-west to some 400 m. Its story begins with the villages of the first farmers.
+SYRACUSE = City("syracuse", 37.0790, 15.2660, first=-5499)
+
+# Between the ancient town and New Corinth, so that ancient Corinth, Acrocorinth, the harbour of Lechaion and most of today's town lie on the
+# finer ground in the middle, and the Isthmus with its canal, Isthmia, Kenchreai, Loutraki and Cleonae on the rest. Its story begins with
+# the first farmers. Acrocorinth rises to 575 m and the hills of Gerania to almost 1,070 m inside the square.
+CORINTH = City("corinth", 37.9130, 22.8980, first=-6499)
+
+# In the plain of Argos, so that Mycenae in the north and Nafplio with Palamidi 19 km south of it both lie on the ground, with Argos,
+# Tiryns, Midea and Lerna. The finer ground lies in the north, under Mycenae and the Heraion of Argos.
+MYCENAE = City("mycenae", 37.6500, 22.7600, first=-5999, fine=(300.0, 7200.0))
+
+# Between the palace on the hill of Kephala and Candia's walls, so that the palace and its town lie on the finer ground in the middle, and
+# Heraklion with its harbour, Poros-Katsambas and Amnisos on the coast, Mount Juktas (811 m), Archanes and Anemospilia on the rest. It all
+# lies east of 25.0 E, where the stored tile of heights begins. The story begins with the farmers of about 7000 BCE.
+KNOSSOS = City("knossos", 35.3100, 25.1550, first=-6999)
 
 # At the mouth of the Miami River, so that the whole bay with Miami Beach and Key Biscayne to Cape Florida, Coral Gables, Hialeah's
 # race track and the airport lie on its ground, and downtown, Overtown, Brickell and the islands of the causeways on the finer
@@ -369,7 +505,7 @@ MIAMI = City("miami", 25.7750, -80.1950, first=-499)
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
 
-# Half the side of the ground, and of the finer ground in the middle, in metres.
+# Half the side of the ground, and of the finer ground in the middle, or around the city's `fine`, in metres.
 HALF, INNER = 13_000.0, 3_200.0
 # A year that never comes, for what still stands. It fits the 16 bits the map stores.
 NOW = 9_999

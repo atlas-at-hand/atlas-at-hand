@@ -1,0 +1,1450 @@
+# The buildings of Tikal, drawn as simple solids (web/src/city/tikal.ts). `at` is the middle, `turn` the compass direction the
+# front looks to, and `phases` give how a building looked from one year to another: `whole` painted red over stucco, `grass` a
+# mound under the forest, and `ruin` the bare stone that archaeologists dug out and mended. A phase may have a shape of its
+# own, for the older buildings that lie inside later ones. Places and turns are read from OpenStreetMap, whose ways follow
+# the published maps of the ruins. Where a text says so, the place, the size or the year is an estimate.
+
+- id: temple-i
+  name: "Temple I, the Temple of the Great Jaguar"
+  at: [17.22205, -89.62304]
+  turn: 277
+  rank: 1
+  evidence: standing
+  shape: {kind: peten, width: 34, depth: 30, height: 30.5, tiers: 9, top: 0.44, shrine: 6.5, comb: 10, stair: 9}
+  phases:
+    - [740, 950, whole]
+    - [950, 1955, grass]
+    - [1955, now, ruin]
+  built: "740 to 750"
+  text: "The tomb of King Jasaw Chan K'awiil I, who beat Calakmul in 695 and was buried under it in 734. Heights of 47 and of 55 m are given for it, and 47 m is drawn. It has nine tiers for the nine levels of the underworld. A great seated king covered its roof comb. The red paint is a reconstruction."
+  wiki: "Tikal_Temple_I"
+- id: temple-ii
+  name: "Temple II, the Temple of the Masks"
+  at: [17.22221, -89.62417]
+  turn: 100
+  rank: 1
+  evidence: standing
+  shape: {kind: peten, width: 41, depth: 37.6, height: 17.9, tiers: 3, top: 0.52, shrine: 9.8, comb: 12.3, stair: 10.4}
+  phases:
+    - [700, 950, whole]
+    - [950, 1958, grass]
+    - [1958, now, ruin]
+  built: "About 700"
+  text: "Jasaw Chan K'awiil built it opposite the place of his own tomb, probably for his wife, who may be the woman carved on its lintel. Their son finished it. No tomb has been found. It was about 42 m high and is 38 m today."
+  wiki: "Tikal_Temple_II"
+- id: temple-iii
+  name: "Temple III, the Temple of the Jaguar Priest"
+  at: [17.22199, -89.62607]
+  turn: 103
+  rank: 1
+  evidence: standing
+  shape: {kind: peten, width: 36, depth: 30, height: 38, tiers: 9, top: 0.42, shrine: 7, comb: 10, stair: 9}
+  phases:
+    - [810, 950, whole]
+    - [950, now, grass]
+  built: "About 810"
+  text: "The last of the great temples, 55 m high. The stela at its foot names King Dark Sun. Only its shrine and roof comb have been restored, and the pyramid is still under the trees."
+  wiki: "Tikal_Temple_III"
+- id: temple-iv
+  name: "Temple IV, the Temple of the Two-headed Serpent"
+  at: [17.22371, -89.62988]
+  turn: 100
+  rank: 1
+  evidence: standing
+  shape: {kind: peten, width: 88, depth: 65, height: 42.8, tiers: 7, top: 0.44, shrine: 8.9, comb: 12.9, stair: 16.3}
+  phases:
+    - [741, 950, whole]
+    - [950, now, grass]
+  built: "About 741"
+  text: "Built by Yik'in Chan K'awiil, the son of Jasaw Chan K'awiil. With 65 m it is the highest building of the city. Two of its carved lintels are in Basel. Most of its pyramid is still a wooded hill, and from its top one sees the other temples rise from the forest."
+  wiki: "Tikal_Temple_IV"
+- id: temple-v
+  name: "Temple V"
+  at: [17.21968, -89.62372]
+  turn: 13
+  rank: 1
+  evidence: standing
+  shape: {kind: peten, width: 51, depth: 36, height: 38, tiers: 7, top: 0.42, shrine: 6.5, comb: 12.5, stair: 20}
+  phases:
+    - [650, 950, whole]
+    - [950, 1995, grass]
+    - [1995, now, ruin]
+  built: "Second half of the 7th century"
+  text: "The second highest temple, 57 m, and the first of the six great ones. Its corners are rounded. Whose memory it served is not known. Modesto Méndez climbed it on 26 February 1848."
+  wiki: "Tikal_Temple_V"
+- id: temple-vi
+  name: "Temple VI, the Temple of the Inscriptions"
+  at: [17.21451, -89.61447]
+  turn: 283
+  rank: 1
+  evidence: standing
+  shape: {kind: peten, width: 26, depth: 21, height: 12, tiers: 4, top: 0.6, shrine: 6, comb: 12, stair: 8}
+  phases:
+    - [766, 950, whole]
+    - [950, now, grass]
+  built: "766"
+  text: "It stands alone at the end of the Méndez Causeway. Its roof comb, 12 m high, carries a long text that takes the city's history back to the 12th century BC. Archaeologists learned of the temple only in 1951."
+  wiki: "Tikal_Temple_VI"
+- id: temple-33
+  name: "Temple 33"
+  at: [17.22254, -89.62346]
+  turn: 190
+  rank: 1
+  evidence: excavated
+  shape: {kind: peten, width: 30, depth: 27, height: 19, tiers: 7, top: 0.42, shrine: 6, comb: 8, stair: 9}
+  phases:
+    - [457, 680, whole, {kind: peten, width: 27, depth: 27, height: 9, tiers: 3, top: 0.55, shrine: 5, masks: true, stair: 8}]
+    - [680, 950, whole]
+    - [950, 1965, grass]
+    - [1965, now, ruin, {kind: peten, width: 27, depth: 27, height: 9, tiers: 3, top: 0.55, shrine: 5, masks: true, stair: 8}]
+  built: "457, and in its last form towards 700"
+  text: "The tomb of King Sihyaj Chan K'awiil II, who died in 456. The first temple was low, with great masks beside its stair. In the late 7th century a pyramid 33 m high was built over it. Archaeologists took that one down in 1965, so the older one shows again."
+  wiki: "Tikal_Temple_33"
+- id: temple-34
+  name: "Temple 34"
+  at: [17.22259, -89.62372]
+  turn: 190
+  rank: 2
+  evidence: excavated
+  shape: {kind: peten, width: 20, depth: 20, height: 11, tiers: 4, shrine: 5, comb: 4, stair: 6}
+  phases:
+    - [412, 950, whole]
+    - [950, 1959, grass]
+    - [1959, now, ruin]
+  built: "Early 5th century"
+  text: "Sihyaj Chan K'awiil II built it over the tomb of his father, Yax Nuun Ahiin I, who came to the throne in 379 with the backing of Teotihuacan. The king lay there with at least nine sacrificed people and a crocodile without a head."
+  wiki: "North_Acropolis,_Tikal"
+- id: temple-32
+  name: "Temple 32"
+  at: [17.22256, -89.62318]
+  turn: 190
+  rank: 2
+  evidence: excavated
+  shape: {kind: peten, width: 20, depth: 18, height: 13, tiers: 4, shrine: 5, comb: 4, stair: 6}
+  phases:
+    - [630, 950, whole]
+    - [950, 1965, grass]
+    - [1965, now, ruin]
+  built: "First half of the 7th century"
+  text: "The tomb of the king whom archaeologists call Animal Skull. He ruled in the quiet century after the defeat of 562."
+  wiki: "North_Acropolis,_Tikal"
+- id: temple-35
+  name: "Temple 35"
+  at: [17.22263, -89.62392]
+  turn: 190
+  rank: 3
+  evidence: excavated
+  shape: {kind: peten, width: 18, depth: 16, height: 15, tiers: 5, shrine: 5, comb: 5, stair: 6}
+  phases:
+    - [690, 950, whole]
+    - [950, now, grass]
+  built: "Late Classic, about 600 to 900"
+  text: "The westernmost of the row that faces the Great Plaza. Nobody has dug here. It may hold the tomb of King Nuun Ujol Chaak. Its year is an estimate."
+  wiki: "North_Acropolis,_Tikal"
+- id: temple-29
+  name: "Temple 29"
+  at: [17.22246, -89.62293]
+  turn: 278
+  rank: 3
+  evidence: excavated
+  shape: {kind: peten, width: 11, depth: 10, height: 3.5, tiers: 2, top: 0.75, shrine: 4, stair: 4}
+  phases:
+    - [450, 950, whole]
+    - [950, now, grass]
+  built: "Early Classic, about 250 to 600"
+  text: "Stela 40, with a portrait of King K'an Chitam from 468, was found at its foot in 1996. It has not been dug, and its year here is an estimate."
+  wiki: "North_Acropolis,_Tikal"
+- id: temple-30
+  name: "Temple 30"
+  at: [17.22257, -89.62295]
+  turn: 278
+  rank: 3
+  evidence: excavated
+  shape: {kind: peten, width: 11, depth: 10, height: 3.5, tiers: 2, top: 0.75, shrine: 4, stair: 4}
+  phases:
+    - [450, 950, whole]
+    - [950, now, grass]
+  built: "Early Classic, about 250 to 600"
+  text: "The middle one of three small temples in a row, which face west across the terrace. It has not been dug, and its year here is an estimate."
+  wiki: "North_Acropolis,_Tikal"
+- id: temple-31
+  name: "Temple 31"
+  at: [17.22267, -89.62296]
+  turn: 278
+  rank: 3
+  evidence: excavated
+  shape: {kind: peten, width: 11, depth: 10, height: 3.5, tiers: 2, top: 0.75, shrine: 4, stair: 4}
+  phases:
+    - [450, 950, whole]
+    - [950, now, grass]
+  built: "Early Classic, about 250 to 600"
+  text: "The third of the row. Its rooms are full of the rubble of their fallen vaults. It has not been dug, and its year here is an estimate."
+  wiki: "North_Acropolis,_Tikal"
+- id: north-acropolis-early
+  name: "First North Acropolis"
+  at: [17.22288, -89.62340]
+  turn: 190
+  rank: 2
+  evidence: excavated
+  shape: {kind: platform, width: 46, depth: 40, height: 2.5, colour: red}
+  phases:
+    - ["351 BCE", "151 BCE", whole]
+    - ["151 BCE", 250, whole, {kind: peten, width: 40, depth: 36, height: 5, tiers: 2, top: 0.7, shrine: 3.5, masks: true, colour: red}]
+  built: "From about 350 BC"
+  text: "The first buildings here date from about 350 BC. In the 2nd century BC a platform with smaller ones before it stood here, and it grew in the 1st century AD. One of the graves under it may be that of Yax Ehb Xook, the founder of the dynasty. Its form is simplified."
+  wiki: "North_Acropolis,_Tikal"
+- id: temple-22
+  name: "Temple 22"
+  at: [17.22304, -89.62337]
+  turn: 190
+  rank: 2
+  evidence: excavated
+  shape: {kind: peten, width: 29, depth: 21, height: 10, tiers: 4, shrine: 5, comb: 5, masks: true, stair: 8}
+  phases:
+    - [250, 350, whole, {kind: peten, width: 22, depth: 17, height: 6, tiers: 3, shrine: 4, masks: true}]
+    - [350, 950, whole]
+    - [950, 1960, grass]
+    - [1960, now, ruin]
+  built: "About 250, 350 and the 5th century"
+  text: "The northern temple of the acropolis, built three times over the older ones. The second had great masks of stucco. Archaeologists laid the older forms bare."
+  wiki: "North_Acropolis,_Tikal"
+- id: temple-23
+  name: "Temple 23"
+  at: [17.22296, -89.62362]
+  turn: 100
+  rank: 3
+  evidence: excavated
+  shape: {kind: peten, width: 23, depth: 14, height: 8, tiers: 3, shrine: 4.5, comb: 4, masks: true, stair: 6}
+  phases:
+    - [250, 950, whole]
+    - [950, 1960, grass]
+    - [1960, now, ruin]
+  built: "Middle of the 3rd century"
+  text: "It looks east across the court to its twin, Temple 24. Partly restored."
+  wiki: "North_Acropolis,_Tikal"
+- id: temple-24
+  name: "Temple 24"
+  at: [17.22291, -89.62312]
+  turn: 280
+  rank: 3
+  evidence: excavated
+  shape: {kind: peten, width: 23, depth: 14, height: 8, tiers: 3, shrine: 4.5, comb: 4, masks: true, stair: 6}
+  phases:
+    - [250, 950, whole]
+    - [950, now, grass]
+  built: "About 250"
+  text: "The twin of Temple 23 on the east side of the court. It has not been dug."
+  wiki: "North_Acropolis,_Tikal"
+- id: temple-26
+  name: "Temple 26"
+  at: [17.22277, -89.62340]
+  turn: 190
+  rank: 2
+  evidence: excavated
+  shape: {kind: peten, width: 21, depth: 13, height: 8, tiers: 3, shrine: 5, comb: 5, masks: true, stair: 7}
+  phases:
+    - [250, 950, whole]
+    - [950, 1960, grass]
+    - [1960, now, ruin]
+  built: "About 250"
+  text: "The middle temple of the acropolis. Beneath it lay a man without his head, in a grave of about 100. A mask of greenstone took its place. He may be Yax Ehb Xook, the founder of the dynasty."
+  wiki: "North_Acropolis,_Tikal"
+- id: temple-25
+  name: "Temple 25"
+  at: [17.22279, -89.62361]
+  turn: 190
+  rank: 4
+  evidence: excavated
+  shape: {kind: peten, width: 13, depth: 11, height: 6, tiers: 3, shrine: 4, stair: 4}
+  phases:
+    - [250, 950, whole]
+    - [950, now, grass]
+  built: "About 250"
+  text: "On the south-west corner of the acropolis. A second temple was later built right over the first."
+  wiki: "North_Acropolis,_Tikal"
+- id: temple-27
+  name: "Temple 27"
+  at: [17.22274, -89.62318]
+  turn: 190
+  rank: 4
+  evidence: excavated
+  shape: {kind: peten, width: 13, depth: 11, height: 6, tiers: 3, shrine: 4, stair: 4}
+  phases:
+    - [250, 950, whole]
+    - [950, now, grass]
+  built: "About 250"
+  text: "The pair of Temple 25 on the south-east corner."
+  wiki: "North_Acropolis,_Tikal"
+- id: temple-20
+  name: "Temple 20"
+  at: [17.22316, -89.62359]
+  turn: 10
+  rank: 3
+  evidence: excavated
+  shape: {kind: peten, width: 16, depth: 13, height: 8, tiers: 3, shrine: 4.5, comb: 3, stair: 5}
+  phases:
+    - [550, 950, whole]
+    - [950, now, grass]
+  built: "About 550"
+  text: "It stands on the north-west corner of the acropolis and looks north, away from the court."
+  wiki: "North_Acropolis,_Tikal"
+- id: temple-21
+  name: "Temple 21"
+  at: [17.22311, -89.62309]
+  turn: 10
+  rank: 3
+  evidence: excavated
+  shape: {kind: peten, width: 16, depth: 13, height: 8, tiers: 3, shrine: 4.5, comb: 3, stair: 5}
+  phases:
+    - [550, 950, whole]
+    - [950, now, grass]
+  built: "About 550"
+  text: "The pair of Temple 20 on the north-east corner, also looking north."
+  wiki: "North_Acropolis,_Tikal"
+- id: building-28
+  name: "Building 28, a guardroom"
+  at: [17.22284, -89.62294]
+  turn: 98
+  rank: 4
+  evidence: excavated
+  shape: {kind: vaulted, width: 11, depth: 5, height: 4, doors: 1, base: 0.8}
+  phases:
+    - [550, 950, whole]
+    - [950, now, grass]
+  built: "About the 6th century"
+  text: "A room across the top of the eastern stair, with curtains and benches. Everyone who came up had to pass through it."
+  wiki: "North_Acropolis,_Tikal"
+- id: great-plaza-stelae
+  name: "Stelae of the Great Plaza"
+  at: [17.22226, -89.62349]
+  turn: 190
+  rank: 2
+  evidence: standing
+  shape: {kind: estelas, width: 72, depth: 10, count: 9, spacing: 8, height: 2.5, rows: 2, gap: 5}
+  phases:
+    - [740, 950, whole]
+    - [950, 1957, grass]
+    - [1957, now, ruin]
+  built: "5th to 9th century"
+  text: "By the 9th century 43 stelae and 30 altars stood at the North Acropolis. In the 8th century the kings had monuments brought here from all over the city. The rows drawn here stand for them."
+  wiki: "North_Acropolis,_Tikal"
+- id: stela-29
+  name: "Stela 29"
+  at: [17.22234, -89.62582]
+  turn: 190
+  rank: 3
+  evidence: excavated
+  shape: {kind: estelas, width: 3.2, depth: 4.0, count: 1, spacing: 3.2, height: 2.6}
+  phases:
+    - [292, 560, whole]
+  built: "292"
+  text: "It bears the oldest date of the long calendar known from the Maya lowlands, equal to 292, and the first sign of the city's name. It was smashed in the 6th century or later, and its upper part was found in a rubbish tip near Temple III in 1959. Where it stood is not known."
+  wiki: "Tikal"
+- id: stela-39
+  name: "Stela 39"
+  at: [17.21975, -89.62645]
+  turn: 274
+  rank: 3
+  evidence: excavated
+  shape: {kind: estelas, width: 3.2, depth: 4.0, count: 1, spacing: 3.2, height: 2.6}
+  phases:
+    - [376, 950, whole]
+    - [950, 1983, grass]
+    - [1983, now, ruin]
+  built: "376"
+  text: "King Chak Tok Ich'aak I treads on a captive. Two years later he was dead. The lower half was later carried into a temple of the Mundo Perdido and honoured there to the end of the city."
+  wiki: "Mundo_Perdido,_Tikal"
+- id: stela-4
+  name: "Stela 4"
+  at: [17.22246, -89.62377]
+  turn: 190
+  rank: 3
+  evidence: excavated
+  shape: {kind: estelas, width: 3.2, depth: 4.0, count: 1, spacing: 3.2, height: 2.6}
+  phases:
+    - [396, 950, whole]
+    - [950, 1957, grass]
+    - [1957, now, ruin]
+  built: "396"
+  text: "King Yax Nuun Ahiin I, seen from the front like the figures of Teotihuacan. It was later set up again before his tomb, Temple 34."
+  wiki: "North_Acropolis,_Tikal"
+- id: stela-1
+  name: "Stela 1"
+  at: [17.22265, -89.62333]
+  turn: 190
+  rank: 3
+  evidence: excavated
+  shape: {kind: estelas, width: 3.2, depth: 4.0, count: 1, spacing: 3.2, height: 2.6}
+  phases:
+    - [451, 950, whole]
+    - [950, 1957, grass]
+    - [1957, now, ruin]
+  built: "451"
+  text: "King Sihyaj Chan K'awiil II, standing. The stela was found upright on the North Acropolis, before Temple 26."
+  wiki: "https://es.wikipedia.org/wiki/Tikal"
+- id: stela-31
+  name: "Stela 31"
+  at: [17.22239, -89.62355]
+  turn: 190
+  rank: 3
+  evidence: excavated
+  shape: {kind: estelas, width: 3.2, depth: 4.0, count: 1, spacing: 3.2, height: 2.6}
+  phases:
+    - [445, 680, whole]
+  built: "445"
+  text: "King Sihyaj Chan K'awiil II with the signs of his rank, and his father on both sides, dressed as a warrior of Teotihuacan. The long text on its back tells of the arrival of Siyaj K'ak' in 378. It was later broken, and its upper part was buried inside Temple 33."
+  wiki: "Tikal_Temple_33"
+- id: stela-40
+  name: "Stela 40"
+  at: [17.22245, -89.62303]
+  turn: 278
+  rank: 3
+  evidence: excavated
+  shape: {kind: estelas, width: 3.2, depth: 4.0, count: 1, spacing: 3.2, height: 2.6}
+  phases:
+    - [468, 950, whole]
+    - [950, 1996, grass]
+    - [1996, now, ruin]
+  built: "468"
+  text: "King K'an Chitam, holding up a headdress in the style of Teotihuacan. It was found only in 1996."
+  wiki: "North_Acropolis,_Tikal"
+- id: stela-6
+  name: "Stela 6"
+  at: [17.22241, -89.62385]
+  turn: 190
+  rank: 3
+  evidence: excavated
+  shape: {kind: estelas, width: 3.2, depth: 4.0, count: 1, spacing: 3.2, height: 2.6}
+  phases:
+    - [514, 950, whole]
+    - [950, 1957, grass]
+    - [1957, now, ruin]
+  built: "514"
+  text: "It names the Lady of Tikal, who became queen as a child of six and ruled beside male partners."
+  wiki: "Lady_of_Tikal"
+- id: stela-17
+  name: "Stela 17"
+  at: [17.22240, -89.62196]
+  turn: 190
+  rank: 3
+  evidence: excavated
+  shape: {kind: estelas, width: 3.2, depth: 4.0, count: 1, spacing: 3.2, height: 2.6}
+  phases:
+    - [557, 950, whole]
+    - [950, 1957, grass]
+    - [1957, now, ruin]
+  built: "557"
+  text: "The last stela before a silence of more than a century. King Wak Chan K'awiil set it up five years before his defeat. Its place here is approximate."
+  wiki: "Wak_Chan_Kʼawiil"
+- id: stela-5
+  name: "Stela 5"
+  at: [17.22238, -89.62289]
+  turn: 190
+  rank: 3
+  evidence: excavated
+  shape: {kind: estelas, width: 3.2, depth: 4.0, count: 1, spacing: 3.2, height: 2.6}
+  phases:
+    - [744, 950, whole]
+    - [950, 1957, grass]
+    - [1957, now, ruin]
+  built: "744"
+  text: "Dedicated by Yik'in Chan K'awiil in the year in which he beat Naranjo."
+  wiki: "Tikal"
+- id: stela-21
+  name: "Stela 21 and Altar 9"
+  at: [17.21445, -89.61473]
+  turn: 283
+  rank: 3
+  evidence: excavated
+  shape: {kind: estelas, width: 3.2, depth: 4.0, count: 1, spacing: 3.2, height: 2.6}
+  phases:
+    - [736, 950, whole]
+    - [950, 1957, grass]
+    - [1957, now, ruin]
+  built: "736"
+  text: "The feet of Yik'in Chan K'awiil are all that is left of his portrait. A bound prisoner lies carved on the altar before it."
+  wiki: "Tikal_Temple_VI"
+- id: stela-43
+  name: "Stela 43 and Altar 35"
+  at: [17.22360, -89.62933]
+  turn: 100
+  rank: 3
+  evidence: excavated
+  shape: {kind: estelas, width: 3.2, depth: 4.0, count: 1, spacing: 3.2, height: 2.6}
+  phases:
+    - [741, 950, whole]
+    - [950, 1957, grass]
+    - [1957, now, ruin]
+  built: "About 741"
+  text: "A plain pair in the middle at the foot of the stair of Temple IV."
+  wiki: "Tikal_Temple_IV"
+- id: stela-24
+  name: "Stela 24 and Altar 7"
+  at: [17.22193, -89.62581]
+  turn: 103
+  rank: 3
+  evidence: excavated
+  shape: {kind: estelas, width: 3.2, depth: 4.0, count: 1, spacing: 3.2, height: 2.6}
+  phases:
+    - [810, 950, whole]
+    - [950, 1957, grass]
+    - [1957, now, ruin]
+  built: "810"
+  text: "Set up at the foot of Temple III for the end of a k'atun. Both were broken long ago, and three pieces still give the name of King Dark Sun. The altar is counted as Altar 6 by some."
+  wiki: "Tikal"
+- id: stela-11
+  name: "Stela 11"
+  at: [17.22218, -89.62362]
+  turn: 190
+  rank: 2
+  evidence: standing
+  shape: {kind: estelas, width: 3.2, depth: 4.0, count: 1, spacing: 3.2, height: 2.9}
+  phases:
+    - [869, 950, whole]
+    - [950, 1957, grass]
+    - [1957, now, ruin]
+  built: "869"
+  text: "The last monument of the city. King Jasaw Chan K'awiil II set it up in the Great Plaza in 869, almost sixty years after the one before."
+  wiki: "Tikal"
+- id: great-plaza-ballcourt
+  name: "Ball court of the Great Plaza"
+  at: [17.22178, -89.62315]
+  turn: 10
+  rank: 3
+  evidence: standing
+  shape: {kind: ballcourt, length: 24, width: 17, height: 3}
+  phases:
+    - [700, 950, whole]
+    - [950, 1962, grass]
+    - [1962, now, ruin]
+  built: "Late Classic"
+  text: "A small court between Temple I and the palaces. The year is an estimate."
+  wiki: "Tikal"
+- id: palace-5d-71
+  name: "Structure 5D-71"
+  at: [17.22151, -89.62325]
+  turn: 10
+  rank: 2
+  evidence: excavated
+  shape: {kind: vaulted, width: 46, depth: 11, height: 6, doors: 9, base: 3}
+  phases:
+    - [600, 950, whole]
+    - [950, 1964, grass]
+    - [1964, now, ruin]
+  built: "Late Classic, over a platform from before our era"
+  text: "The palace on the south side of the Great Plaza. Under it lay a platform of stone from between 350 BC and AD 1. The year of the building on view is an estimate."
+  wiki: "Central_Acropolis"
+- id: palace-5d-46
+  name: "Palace of Chak Tok Ich'aak"
+  at: [17.22115, -89.62228]
+  turn: 280
+  rank: 1
+  evidence: excavated
+  shape: {kind: vaulted, width: 37, depth: 21, height: 6, doors: 7, base: 2.5}
+  phases:
+    - [350, 950, whole]
+    - [950, 1965, grass]
+    - [1965, now, ruin]
+  built: "About 350"
+  text: "The house of King Chak Tok Ich'aak I, as a pot buried under its western stair says. He died on the day the strangers from the west arrived in 378, but his house was kept and honoured for five more centuries."
+  wiki: "Central_Acropolis"
+- id: irma
+  name: "Irma Structure"
+  at: [17.22094, -89.62234]
+  turn: 190
+  rank: 3
+  evidence: excavated
+  shape: {kind: vaulted, width: 16, depth: 9, height: 4, doors: 3, base: 1.2, thatch: true}
+  phases:
+    - ["301 BCE", 350, whole]
+  built: "Between 350 BC and AD 1"
+  text: "The first royal house may have been this one: a stone platform with posts for a house of wood and thatch. It was found under later floors."
+  wiki: "Central_Acropolis"
+- id: malers-palace
+  name: "Maler's Palace"
+  at: [17.22104, -89.62338]
+  turn: 21
+  rank: 2
+  evidence: standing
+  shape: {kind: vaulted, width: 38, depth: 11, height: 9, doors: 5, storeys: 2, base: 1.5}
+  phases:
+    - [700, 950, whole]
+    - [950, 1964, grass]
+    - [1964, now, ruin]
+  built: "Late Classic"
+  text: "Structure 5D-65. Its western room looks out over a high wall like the shrine of a temple. It is named after Teoberto Maler, who wrote the first description of the palaces in 1911. The year is an estimate."
+  wiki: "Central_Acropolis"
+- id: palace-5d-57
+  name: "Structure 5D-57"
+  at: [17.22146, -89.62239]
+  turn: 190
+  rank: 2
+  evidence: excavated
+  shape: {kind: vaulted, width: 26, depth: 10, height: 6, doors: 5, base: 1.5}
+  phases:
+    - [697, 950, whole]
+    - [950, 1965, grass]
+    - [1965, now, ruin]
+  built: "Soon after 695"
+  text: "Pictures and a short text on its outside show the capture of a man allied with Calakmul by Jasaw Chan K'awiil I in 695. It was probably his palace. Its place among the courts is approximate here."
+  wiki: "Central_Acropolis"
+- id: palace-5d-52
+  name: "Structure 5D-52"
+  at: [17.22097, -89.62290]
+  turn: 190
+  rank: 3
+  evidence: standing
+  shape: {kind: vaulted, width: 24, depth: 13, height: 10, doors: 5, storeys: 3, base: 1}
+  phases:
+    - [720, 950, whole]
+    - [950, 1964, grass]
+    - [1964, now, ruin]
+  built: "Late Classic"
+  text: "It looks south over the Palace Reservoir and stands on an older house that looked north. The year and the place among the courts are estimates."
+  wiki: "Central_Acropolis"
+- id: palace-5d-60
+  name: "Structure 5D-60"
+  at: [17.22153, -89.62264]
+  turn: 10
+  rank: 4
+  evidence: excavated
+  shape: {kind: vaulted, width: 18, depth: 8, height: 7, doors: 3, base: 3}
+  phases:
+    - [740, 950, whole]
+    - [950, 1965, grass]
+    - [1965, now, ruin]
+  built: "Late Classic"
+  text: "Towards Temple I it shows a high front in terraces like a temple, but there is no shrine behind it. The year is an estimate."
+  wiki: "Central_Acropolis"
+- id: palace-court
+  name: "Palaces of the Central Acropolis"
+  at: [17.22117, -89.62266]
+  turn: 13
+  rank: 3
+  evidence: standing
+  shape: {kind: vaulted, width: 30, depth: 24, height: 6, base: 1, court: true}
+  phases:
+    - [550, 950, whole]
+    - [950, 1964, grass]
+    - [1964, now, ruin]
+  built: "Mostly Early and Late Classic"
+  text: "The acropolis holds 43 buildings around six courts, each court at a level of its own. This one stands for several whose plans are not drawn singly."
+  wiki: "Central_Acropolis"
+- id: palace-west
+  name: "Western court of the Central Acropolis"
+  at: [17.22128, -89.62349]
+  turn: 100
+  rank: 4
+  evidence: standing
+  shape: {kind: vaulted, width: 20, depth: 18, height: 5.5, base: 1, court: true}
+  phases:
+    - [600, 950, whole]
+    - [950, 1964, grass]
+    - [1964, now, ruin]
+  built: "Early and Late Classic"
+  text: "Houses around the first court from the west. Few graves were found under them, so many may have been houses for priests, pupils or guests of the court rather than for families."
+  wiki: "Central_Acropolis"
+- id: east-plaza-twins
+  name: "First twin pyramids"
+  at: [17.22225, -89.62195]
+  turn: 8
+  rank: 2
+  evidence: excavated
+  shape: {kind: twins, width: 92, depth: 62, side: 17, height: 6, stelae: 5}
+  phases:
+    - [510, 680, whole]
+  built: "Early 6th century"
+  text: "The oldest pair of twin pyramids of the city, used for several ends of k'atuns. It was found in 1965 under the later ball court. The northern yard and the southern house are drawn by the rule of later groups."
+  wiki: "Twin-pyramid_complex"
+- id: east-ballcourt
+  name: "Ball court of the East Plaza"
+  at: [17.22187, -89.62213]
+  turn: 10
+  rank: 2
+  evidence: excavated
+  shape: {kind: ballcourt, length: 38, width: 26, height: 4}
+  phases:
+    - [682, 950, whole]
+    - [950, 1965, grass]
+    - [1965, now, ruin]
+  built: "Late 7th century"
+  text: "Built over the oldest pair of twin pyramids, in the reign of Nuun Ujol Chaak or his son."
+  wiki: "Tikal"
+- id: structure-5d-43
+  name: "Structure 5D-43"
+  at: [17.22161, -89.62209]
+  turn: 10
+  rank: 3
+  evidence: excavated
+  shape: {kind: peten, width: 18, depth: 16, height: 5, tiers: 2, top: 0.8, shrine: 5, tablero: true, stair: 6}
+  phases:
+    - [682, 950, whole]
+    - [950, 1965, grass]
+    - [1965, now, ruin]
+  built: "Late 7th century"
+  text: "A temple with stairs on three sides at the end of the ball court. Its sides have the slopes and panels of Mexico, with discs and signs for the star."
+  wiki: "Tikal"
+- id: sweat-house
+  name: "Sweat house"
+  at: [17.22184, -89.62169]
+  turn: 190
+  rank: 4
+  evidence: inferred
+  shape: {kind: vaulted, width: 10, depth: 8, height: 4, doors: 1, base: 0.6}
+  phases:
+    - [700, 950, whole]
+    - [950, 1965, grass]
+    - [1965, now, ruin]
+  built: "Late Classic"
+  text: "OpenStreetMap marks a sweat house beside the East Plaza, a small stone building for steam baths. Its size and year are estimates."
+  wiki: "Tikal"
+- id: structure-5d-73
+  name: "Structure 5D-73"
+  at: [17.22180, -89.62415]
+  turn: 10
+  rank: 2
+  evidence: excavated
+  shape: {kind: peten, width: 22, depth: 20, height: 8, tiers: 3, top: 0.6, stair: 7}
+  phases:
+    - [766, 950, whole]
+    - [950, 1962, grass]
+    - [1962, now, ruin]
+  built: "Middle of the 8th century"
+  text: "A flat pyramid beside Temple II with a rich royal grave, Burial 196. The dead king may be Yik'in Chan K'awiil, the builder of Temple IV. The year is an estimate."
+  wiki: "Yikʼin_Chan_Kʼawiil"
+- id: structure-5d-15
+  name: "Structure 5D-15"
+  at: [17.22330, -89.62453]
+  turn: 190
+  rank: 4
+  evidence: standing
+  shape: {kind: vaulted, width: 35, depth: 11, height: 6, doors: 7, base: 1.5}
+  phases:
+    - [700, 950, whole]
+    - [950, now, grass]
+  built: "Late Classic"
+  text: "A long house on the north side of the West Plaza. The year is an estimate."
+  wiki: "Tikal"
+- id: structure-5d-11
+  name: "Structure 5D-11"
+  at: [17.22249, -89.62500]
+  turn: 100
+  rank: 4
+  evidence: excavated
+  shape: {kind: peten, width: 20, depth: 18, height: 8, tiers: 3, shrine: 4.5, stair: 6}
+  phases:
+    - [720, 950, whole]
+    - [950, now, grass]
+  built: "Late Classic"
+  text: "A temple in the West Plaza that covered the canal which had led the rain from the plaza to the Temple Reservoir. The place and year are estimates."
+  wiki: "https://www.penn.museum/sites/expedition/a-marvel-of-maya-engineering/"
+- id: lost-world-pyramid
+  name: "Lost World Pyramid"
+  at: [17.21999, -89.62725]
+  turn: 274
+  rank: 1
+  evidence: standing
+  shape: {kind: peten, width: 67.5, depth: 72, height: 30.7, tiers: 10, radial: true, top: 0.34, stair: 15, masks: true}
+  phases:
+    - ["601 BCE", "501 BCE", whole, {kind: peten, width: 23.5, depth: 23.5, height: 2.9, tiers: 3, radial: true, top: 0.6, stair: 7, colour: white}]
+    - ["501 BCE", "301 BCE", whole, {kind: peten, width: 37, depth: 37, height: 7.8, tiers: 4, radial: true, top: 0.5, stair: 9, colour: white}]
+    - ["301 BCE", "51 BCE", whole, {kind: peten, width: 38, depth: 38, height: 9.5, tiers: 6, radial: true, top: 0.45, stair: 10, masks: true}]
+    - ["51 BCE", 250, whole, {kind: peten, width: 60, depth: 60, height: 18, tiers: 8, radial: true, top: 0.4, stair: 14, masks: true}]
+    - [250, 350, whole, {kind: peten, width: 67.5, depth: 72, height: 25, tiers: 8, radial: true, top: 0.42, stair: 15, masks: true}]
+    - [350, 450, whole, {kind: peten, width: 67.5, depth: 72, height: 28, tiers: 9, radial: true, top: 0.38, stair: 15, masks: true}]
+    - [450, 950, whole]
+    - [950, 1980, grass]
+    - [1980, now, ruin]
+  built: "Five times between 600 BC and 300"
+  text: "The oldest pyramid of the city, built five times, each over the one before. From its east stair one saw the sun rise over three temples at the solstices and equinoxes. The last form had eight tiers at first, and a ninth and a tenth were added between the 4th and the early 6th century, up to about 31 m. It has stairs on all four sides, and traces show that it was painted blue and red. The height of its earlier steps is an estimate."
+  wiki: "Mundo_Perdido,_Tikal"
+- id: east-platform
+  name: "East Platform of the Mundo Perdido"
+  at: [17.21975, -89.62627]
+  turn: 274
+  rank: 2
+  evidence: excavated
+  shape: {kind: platform, width: 112, depth: 18, height: 4, colour: white}
+  phases:
+    - ["601 BCE", 100, whole, {kind: platform, width: 80, depth: 14, height: 1.8, colour: white}]
+    - [100, 950, whole]
+    - [950, 1980, grass]
+    - [1980, now, ruin]
+  built: "From about 600 BC"
+  text: "The long platform on which the sun rose, seen from the pyramid. Its three temples date from about 100. Six graves of the 4th century in it may be those of a royal line that lost its power in 378."
+  wiki: "Mundo_Perdido,_Tikal"
+- id: structure-5d-84
+  name: "Structure 5D-84"
+  at: [17.22004, -89.62626]
+  turn: 274
+  rank: 3
+  evidence: excavated
+  shape: {kind: peten, width: 16, depth: 14, height: 8, tiers: 3, top: 0.62, shrine: 4, stair: 5}
+  phases:
+    - [100, 950, whole]
+    - [950, 1981, grass]
+    - [1981, now, ruin]
+  built: "About 100"
+  text: "One of the three temples of about 100 over which the sun rose, the northern one."
+  wiki: "Mundo_Perdido,_Tikal"
+- id: structure-5d-86
+  name: "Structure 5D-86"
+  at: [17.21975, -89.62626]
+  turn: 274
+  rank: 3
+  evidence: excavated
+  shape: {kind: peten, width: 16, depth: 14, height: 9, tiers: 3, top: 0.62, shrine: 4, stair: 5}
+  phases:
+    - [100, 950, whole]
+    - [950, 1981, grass]
+    - [1981, now, ruin]
+  built: "About 100"
+  text: "The middle temple of the three. Two great masks of a guardian spirit flank a door inside it. The first royal grave of the Mundo Perdido lay here."
+  wiki: "Mundo_Perdido,_Tikal"
+- id: structure-5d-88
+  name: "Structure 5D-88"
+  at: [17.21934, -89.62626]
+  turn: 274
+  rank: 3
+  evidence: excavated
+  shape: {kind: peten, width: 16, depth: 14, height: 8, tiers: 3, top: 0.62, shrine: 4, stair: 5}
+  phases:
+    - [100, 950, whole]
+    - [950, 1981, grass]
+    - [1981, now, ruin]
+  built: "About 100"
+  text: "The southern one of the three temples of about 100."
+  wiki: "Mundo_Perdido,_Tikal"
+- id: structure-5d-87
+  name: "Temple of the Skulls"
+  at: [17.21954, -89.62623]
+  turn: 94
+  rank: 2
+  evidence: excavated
+  shape: {kind: peten, width: 16, depth: 14, height: 11, tiers: 3, top: 0.62, shrine: 4, stair: 5}
+  phases:
+    - [700, 950, whole]
+    - [950, 1981, grass]
+    - [1981, now, ruin]
+  built: "About 700"
+  text: "A temple that turned its back on the old plaza of the sun and faced the Plaza of the Seven Temples. Three carved skulls sit in a niche of its stair."
+  wiki: "Mundo_Perdido,_Tikal"
+- id: structure-5d-82
+  name: "Structure 5D-82"
+  at: [17.22062, -89.62599]
+  turn: 190
+  rank: 4
+  evidence: excavated
+  shape: {kind: vaulted, width: 24, depth: 11, height: 5, doors: 3, base: 2}
+  phases:
+    - [350, 950, whole]
+    - [950, 1983, grass]
+    - [1983, now, ruin]
+  built: "4th century"
+  text: "North of the East Platform. Its first form was a half-round platform with one room and a frieze of stucco, on which archaeologists see the god Itzamna."
+  wiki: "Mundo_Perdido,_Tikal"
+- id: talud-tablero-temple
+  name: "Talud-Tablero Temple"
+  at: [17.22070, -89.62797]
+  turn: 183
+  rank: 1
+  evidence: standing
+  shape: {kind: peten, width: 37, depth: 37, height: 16.4, tiers: 6, top: 0.6, shrine: 6, comb: 5, tablero: true, stair: 11, colour: red}
+  phases:
+    - [270, 350, whole, {kind: peten, width: 21, depth: 21, height: 7, tiers: 3, top: 0.6, shrine: 0, comb: 0, tablero: true, stair: 6, colour: red}]
+    - [350, 600, whole, {kind: peten, width: 32, depth: 32, height: 11.8, tiers: 4, top: 0.6, shrine: 0, comb: 0, tablero: true, stair: 10, colour: red}]
+    - [600, 950, whole]
+    - [950, 1981, grass]
+    - [1981, now, ruin]
+  built: "Five times between about 270 and 700"
+  text: "Structure 5C-49. Its sides have sloping walls under upright panels, as at Teotihuacan in distant Mexico. The last form carried a shrine and a roof comb. When archaeologists came, a jaguar lived in it."
+  wiki: "Mundo_Perdido,_Tikal"
+- id: structure-5c-53
+  name: "Structure 5C-53"
+  at: [17.22007, -89.62797]
+  turn: 94
+  rank: 3
+  evidence: excavated
+  shape: {kind: peten, width: 18, depth: 17, height: 2, tiers: 1, top: 0.92, radial: true, tablero: true, stair: 6, colour: white}
+  phases:
+    - [600, 950, whole]
+    - [950, 1982, grass]
+    - [1982, now, ruin]
+  built: "About 600"
+  text: "A low platform with stairs on four sides and nothing on it, in the style of Teotihuacan."
+  wiki: "Mundo_Perdido,_Tikal"
+- id: structure-5c-51
+  name: "Structure 5C-51"
+  at: [17.22056, -89.62841]
+  turn: 94
+  rank: 4
+  evidence: excavated
+  shape: {kind: vaulted, width: 34, depth: 12, height: 5, doors: 6, base: 3}
+  phases:
+    - [450, 950, whole]
+    - [950, 1982, grass]
+    - [1982, now, ruin]
+  built: "5th century"
+  text: "On the western edge of the Mundo Perdido, rebuilt in the 5th century with the slopes and panels of Mexico."
+  wiki: "Mundo_Perdido,_Tikal"
+- id: structure-5c-52
+  name: "Structure 5C-52"
+  at: [17.22005, -89.62844]
+  turn: 94
+  rank: 4
+  evidence: excavated
+  shape: {kind: vaulted, width: 44, depth: 14, height: 5, doors: 7, base: 3}
+  phases:
+    - [450, 950, whole]
+    - [950, 1982, grass]
+    - [1982, now, ruin]
+  built: "5th century"
+  text: "The western end of the plaza, in the same style."
+  wiki: "Mundo_Perdido,_Tikal"
+- id: structure-6c-24
+  name: "Structure 6C-24"
+  at: [17.21934, -89.62801]
+  turn: 7
+  rank: 4
+  evidence: excavated
+  shape: {kind: vaulted, width: 34, depth: 10, height: 5, doors: 6, base: 3}
+  phases:
+    - [450, 950, whole]
+    - [950, 1982, grass]
+    - [1982, now, ruin]
+  built: "5th century"
+  text: "Part of the row that closes the Mundo Perdido on the south."
+  wiki: "Mundo_Perdido,_Tikal"
+- id: structure-6c-25
+  name: "Structure 6C-25"
+  at: [17.21929, -89.62738]
+  turn: 5
+  rank: 4
+  evidence: excavated
+  shape: {kind: vaulted, width: 34, depth: 10, height: 5, doors: 6, base: 3}
+  phases:
+    - [500, 950, whole]
+    - [950, now, grass]
+  built: "Early Classic"
+  text: "It closes the plaza of the great pyramid on the south, beside 6C-24. The year is an estimate."
+  wiki: "Mundo_Perdido,_Tikal"
+- id: structure-5c-45
+  name: "Palace, Structure 5C-45"
+  at: [17.22085, -89.62726]
+  turn: 278
+  rank: 3
+  evidence: excavated
+  shape: {kind: vaulted, width: 34, depth: 11, height: 6, doors: 5, base: 1.5}
+  phases:
+    - [740, 950, whole]
+    - [950, 1982, grass]
+    - [1982, now, ruin]
+  built: "7th and 8th centuries"
+  text: "One of three long houses around a court open to the north. Families of rank lived here for about a hundred years after the rest of the city had emptied."
+  wiki: "Mundo_Perdido,_Tikal"
+- id: structure-5c-46
+  name: "Palace, Structure 5C-46"
+  at: [17.22072, -89.62750]
+  turn: 8
+  rank: 3
+  evidence: excavated
+  shape: {kind: vaulted, width: 35, depth: 10, height: 6, doors: 5, base: 1.5}
+  phases:
+    - [680, 950, whole]
+    - [950, 1982, grass]
+    - [1982, now, ruin]
+  built: "7th and 8th centuries"
+  text: "The southern house of the palace in the north of the Mundo Perdido."
+  wiki: "Mundo_Perdido,_Tikal"
+- id: structure-5c-47
+  name: "Palace, Structure 5C-47"
+  at: [17.22096, -89.62759]
+  turn: 99
+  rank: 3
+  evidence: excavated
+  shape: {kind: vaulted, width: 29, depth: 10, height: 6, doors: 5, base: 1.5}
+  phases:
+    - [710, 950, whole]
+    - [950, 1982, grass]
+    - [1982, now, ruin]
+  built: "7th and 8th centuries"
+  text: "The western house of the same palace."
+  wiki: "Mundo_Perdido,_Tikal"
+- id: structure-5d-77
+  name: "Structure 5D-77"
+  at: [17.22069, -89.62662]
+  turn: 186
+  rank: 4
+  evidence: excavated
+  shape: {kind: vaulted, width: 27, depth: 7, height: 5, doors: 5, base: 1}
+  phases:
+    - [680, 950, whole]
+    - [950, now, grass]
+  built: "Late Classic"
+  text: "A long house on the north side of the plaza, still strengthened when most of the city had emptied. Its north wall fell in 1979. The year is an estimate."
+  wiki: "Mundo_Perdido,_Tikal"
+- id: group-6c-16
+  name: "Group 6C-16"
+  at: [17.21714, -89.62705]
+  turn: 8
+  rank: 2
+  evidence: excavated
+  shape: {kind: vaulted, width: 46, depth: 40, height: 4.5, base: 1.5, court: true, colour: red}
+  phases:
+    - [300, 550, whole]
+    - [550, now, grass]
+  built: "About 300 to 550"
+  text: "Houses of a noble family with masks of stucco, wall paintings of ball players and slopes and panels as in Teotihuacan. The place and the years are approximate."
+  wiki: "Tikal"
+- id: ciudadela
+  name: "Citadel in the style of Teotihuacan"
+  at: [17.21696, -89.62554]
+  turn: 285
+  rank: 1
+  evidence: excavated
+  shape: {kind: peten, width: 36, depth: 34, height: 9, tiers: 4, top: 0.6, shrine: 0, tablero: true, stair: 10}
+  phases:
+    - [250, 560, whole]
+    - [560, now, grass]
+  built: "About 1,800 years ago"
+  text: "A pyramid at the east side of a closed yard, like a smaller copy of the great citadel of Teotihuacan, and turned by the same 15.5 degrees. It was taken for a hill until lasers measured the ground from the air. It may have been built for people from Teotihuacan. Its exact place, size and years are estimates."
+  wiki: "https://www.brown.edu/news/2021-09-28/tikal"
+- id: ciudadela-yard
+  name: "Yard of the citadel"
+  at: [17.21682, -89.62611]
+  turn: 285
+  rank: 3
+  evidence: excavated
+  shape: {kind: platform, width: 80, depth: 84, height: 1.2, colour: white}
+  phases:
+    - [250, 560, whole]
+    - [560, now, grass]
+  built: "About 1,800 years ago"
+  text: "The closed yard before the pyramid. Its size is an estimate."
+  wiki: "https://www.brown.edu/news/2021-09-28/tikal"
+- id: structure-5d-93
+  name: "Seven Temples, Structure 5D-93"
+  at: [17.21931, -89.62542]
+  turn: 276
+  rank: 4
+  evidence: excavated
+  shape: {kind: peten, width: 11, depth: 9, height: 2.3, tiers: 1, top: 0.72, shrine: 3.5, comb: 0, stair: 3.5}
+  phases:
+    - [750, 950, whole]
+    - [950, 2006, grass]
+    - [2006, now, ruin]
+  built: "Late Classic, about 600 to 900"
+  text: "The southernmost of the seven temples in a row that give the plaza its name."
+  wiki: "Plaza_of_the_Seven_Temples"
+- id: structure-5d-94
+  name: "Seven Temples, Structure 5D-94"
+  at: [17.21944, -89.62541]
+  turn: 276
+  rank: 4
+  evidence: excavated
+  shape: {kind: peten, width: 11, depth: 9, height: 2.3, tiers: 1, top: 0.72, shrine: 3.5, comb: 0, stair: 3.5}
+  phases:
+    - [750, 950, whole]
+    - [950, 2006, grass]
+    - [2006, now, ruin]
+  built: "Late Classic, about 600 to 900"
+  text: "A single platform 2.3 m high with a small shrine."
+  wiki: "Plaza_of_the_Seven_Temples"
+- id: structure-5d-95
+  name: "Seven Temples, Structure 5D-95"
+  at: [17.21955, -89.62539]
+  turn: 276
+  rank: 4
+  evidence: excavated
+  shape: {kind: peten, width: 11, depth: 9, height: 2.3, tiers: 1, top: 0.72, shrine: 3.5, comb: 0, stair: 3.5}
+  phases:
+    - [750, 950, whole]
+    - [950, 2006, grass]
+    - [2006, now, ruin]
+  built: "Late Classic, about 600 to 900"
+  text: "Before it, under the floor of the plaza, lay a round platform from between 400 and 200 BC."
+  wiki: "Plaza_of_the_Seven_Temples"
+- id: structure-5d-96
+  name: "Seven Temples, Structure 5D-96"
+  at: [17.21971, -89.62536]
+  turn: 276
+  rank: 2
+  evidence: excavated
+  shape: {kind: peten, width: 17, depth: 14, height: 4.8, tiers: 2, top: 0.72, shrine: 4.5, comb: 3, stair: 5}
+  phases:
+    - [750, 950, whole]
+    - [950, 2006, grass]
+    - [2006, now, ruin]
+  built: "Late Classic, about 600 to 900"
+  text: "The middle and largest of the seven, 2.5 m higher than the others. Skulls and crossed bones are carved on its back wall."
+  wiki: "Plaza_of_the_Seven_Temples"
+- id: structure-5d-97
+  name: "Seven Temples, Structure 5D-97"
+  at: [17.21987, -89.62534]
+  turn: 276
+  rank: 4
+  evidence: excavated
+  shape: {kind: peten, width: 11, depth: 9, height: 2.3, tiers: 1, top: 0.72, shrine: 3.5, comb: 0, stair: 3.5}
+  phases:
+    - [750, 950, whole]
+    - [950, 2006, grass]
+    - [2006, now, ruin]
+  built: "Late Classic, about 600 to 900"
+  text: "One of the seven, all but alike."
+  wiki: "Plaza_of_the_Seven_Temples"
+- id: structure-5d-98
+  name: "Seven Temples, Structure 5D-98"
+  at: [17.21999, -89.62533]
+  turn: 276
+  rank: 4
+  evidence: excavated
+  shape: {kind: peten, width: 11, depth: 9, height: 2.3, tiers: 1, top: 0.72, shrine: 3.5, comb: 0, stair: 3.5}
+  phases:
+    - [750, 950, whole]
+    - [950, 2006, grass]
+    - [2006, now, ruin]
+  built: "Late Classic, about 600 to 900"
+  text: "The sixth from the south."
+  wiki: "Plaza_of_the_Seven_Temples"
+- id: structure-5d-99
+  name: "Seven Temples, Structure 5D-99"
+  at: [17.22010, -89.62533]
+  turn: 276
+  rank: 4
+  evidence: excavated
+  shape: {kind: peten, width: 11, depth: 9, height: 2.3, tiers: 1, top: 0.72, shrine: 3.5, comb: 0, stair: 3.5}
+  phases:
+    - [750, 950, whole]
+    - [950, 2006, grass]
+    - [2006, now, ruin]
+  built: "Late Classic, about 600 to 900"
+  text: "The northernmost of the seven."
+  wiki: "Plaza_of_the_Seven_Temples"
+- id: triple-ballcourt-1
+  name: "Triple ball court, middle"
+  at: [17.22056, -89.62573]
+  turn: 5
+  rank: 2
+  evidence: excavated
+  shape: {kind: ballcourt, length: 30, width: 17, height: 3.5}
+  phases:
+    - [650, 950, whole]
+    - [950, 2007, grass]
+    - [2007, now, ruin]
+  built: "Late Classic, about 600 to 900"
+  text: "The middle one of three ball courts side by side, a row that no other Maya city has. The other two were added later."
+  wiki: "Plaza_of_the_Seven_Temples"
+- id: triple-ballcourt-2
+  name: "Triple ball court, west"
+  at: [17.22056, -89.62591]
+  turn: 5
+  rank: 4
+  evidence: excavated
+  shape: {kind: ballcourt, length: 30, width: 17, height: 3.5}
+  phases:
+    - [720, 950, whole]
+    - [950, 2007, grass]
+    - [2007, now, ruin]
+  built: "Late Classic, about 600 to 900"
+  text: "The western court, added beside the first."
+  wiki: "Plaza_of_the_Seven_Temples"
+- id: triple-ballcourt-3
+  name: "Triple ball court, east"
+  at: [17.22056, -89.62555]
+  turn: 5
+  rank: 4
+  evidence: excavated
+  shape: {kind: ballcourt, length: 30, width: 17, height: 3.5}
+  phases:
+    - [720, 950, whole]
+    - [950, 2007, grass]
+    - [2007, now, ruin]
+  built: "Late Classic, about 600 to 900"
+  text: "The eastern court. All three were dug in 2007."
+  wiki: "Plaza_of_the_Seven_Temples"
+- id: structure-5d-90
+  name: "Palace, Structure 5D-90"
+  at: [17.21911, -89.62615]
+  turn: 5
+  rank: 4
+  evidence: excavated
+  shape: {kind: vaulted, width: 30, depth: 11, height: 6, doors: 5, base: 1.5}
+  phases:
+    - [700, 950, whole]
+    - [950, 2005, grass]
+    - [2005, now, ruin]
+  built: "Late Classic, about 600 to 900"
+  text: "The western of three palaces on the south side. Much was found here from the city's last years, so people still lived in it at the end."
+  wiki: "Plaza_of_the_Seven_Temples"
+- id: structure-5d-91
+  name: "Palace, Structure 5D-91"
+  at: [17.21911, -89.62580]
+  turn: 5
+  rank: 4
+  evidence: excavated
+  shape: {kind: vaulted, width: 35, depth: 11, height: 6, doors: 5, base: 1.5}
+  phases:
+    - [650, 950, whole]
+    - [950, 2005, grass]
+    - [2005, now, ruin]
+  built: "Late Classic, about 600 to 900"
+  text: "The middle palace, facing the ball court across the plaza."
+  wiki: "Plaza_of_the_Seven_Temples"
+- id: structure-5d-92
+  name: "Palace, Structure 5D-92"
+  at: [17.21911, -89.62549]
+  turn: 5
+  rank: 4
+  evidence: excavated
+  shape: {kind: vaulted, width: 18, depth: 11, height: 6, doors: 3, base: 1.5}
+  phases:
+    - [700, 950, whole]
+    - [950, 2005, grass]
+    - [2005, now, ruin]
+  built: "Late Classic, about 600 to 900"
+  text: "The eastern palace, added like the western one to an older middle."
+  wiki: "Plaza_of_the_Seven_Temples"
+- id: south-acropolis
+  name: "South Acropolis"
+  at: [17.21992, -89.62466]
+  turn: 183
+  rank: 2
+  evidence: standing
+  shape: {kind: peten, width: 54, depth: 58, height: 13, tiers: 4, top: 0.62, stair: 15, shrine: 4}
+  phases:
+    - [500, 950, whole]
+    - [950, now, grass]
+  built: "Before and during the Classic period"
+  text: "A pyramid and palaces on a platform of more than 20,000 square metres. Hardly anyone has dug here, so its form and year are estimates."
+  wiki: "Tikal"
+- id: bat-palace
+  name: "Bat Palace"
+  at: [17.22196, -89.62760]
+  turn: 102
+  rank: 2
+  evidence: standing
+  shape: {kind: vaulted, width: 49, depth: 12, height: 9, doors: 8, storeys: 2, base: 1.5}
+  phases:
+    - [750, 950, whole]
+    - [950, 1970, grass]
+    - [1970, now, ruin]
+  built: "Late Classic"
+  text: "Also called the Palace of the Windows, for its low windows. It has two floors, and pictures scratched into its walls. The years of building and repair are estimates."
+  wiki: "Tikal"
+- id: group-l
+  name: "Group L"
+  at: [17.22016, -89.63122]
+  turn: 6
+  rank: 3
+  evidence: excavated
+  shape: {kind: twins, width: 105, depth: 80, side: 20, height: 8}
+  phases:
+    - [672, 740, whole]
+  built: "Probably 672"
+  text: "Twin pyramids for the end of a k'atun, 20 years of 360 days. They were taken down about 740, probably for the stones of Temple IV. The year is that of the k'atun."
+  wiki: "Twin-pyramid_complex"
+- id: group-m
+  name: "Group M"
+  at: [17.22910, -89.62389]
+  turn: 6
+  rank: 3
+  evidence: excavated
+  shape: {kind: twins, width: 104, depth: 80, side: 20, height: 8}
+  phases:
+    - [692, 950, whole]
+    - [950, now, grass]
+  built: "692"
+  text: "The first twin pyramids of Jasaw Chan K'awiil I. Its Stela 30 is the first dated monument that has come down to us after the silence that followed 562."
+  wiki: "Twin-pyramid_complex"
+- id: group-n
+  name: "Group N"
+  at: [17.22218, -89.62870]
+  turn: 6
+  rank: 2
+  evidence: excavated
+  shape: {kind: twins, width: 112, depth: 96, side: 22, height: 9}
+  phases:
+    - [711, 950, whole]
+    - [950, now, grass]
+  built: "711"
+  text: "Jasaw Chan K'awiil I built it for the k'atun of 711. Its Stela 16 shows him, and Altar 5 shows two lords with the bones of a noblewoman."
+  wiki: "Twin-pyramid_complex"
+- id: group-o
+  name: "Group O"
+  at: [17.22514, -89.62330]
+  turn: 6
+  rank: 3
+  evidence: excavated
+  shape: {kind: twins, width: 110, depth: 90, side: 21, height: 9}
+  phases:
+    - [731, 950, whole]
+    - [950, now, grass]
+  built: "Probably 731"
+  text: "The stela and the altar in its yard are plain. The group is probably of 731."
+  wiki: "Twin-pyramid_complex"
+- id: group-p
+  name: "Group P"
+  at: [17.22939, -89.62267]
+  turn: 6
+  rank: 3
+  evidence: excavated
+  shape: {kind: twins, width: 104, depth: 86, side: 21, height: 9}
+  phases:
+    - [751, 950, whole]
+    - [950, now, grass]
+  built: "751"
+  text: "It stands where the Maudslay and the Maler Causeways meet. Its Stela 20 and Altar 8 are in Guatemala City."
+  wiki: "Twin-pyramid_complex"
+- id: group-q
+  name: "Group Q"
+  at: [17.22517, -89.61940]
+  turn: 6
+  rank: 1
+  evidence: excavated
+  shape: {kind: twins, width: 140, depth: 118, side: 25, height: 11}
+  phases:
+    - [771, 950, whole]
+    - [950, 1960, grass]
+    - [1960, now, ruin]
+  built: "771"
+  text: "The largest pair of twin pyramids, built by Yax Nuun Ahiin II in 771. Much of it has been restored, so it shows best how such a group looked: two pyramids, plain stelae in a row, a walled yard with the king's stela, and a long house with nine doors."
+  wiki: "Twin-pyramid_complex"
+- id: group-r
+  name: "Group R"
+  at: [17.22529, -89.62070]
+  turn: 6
+  rank: 2
+  evidence: excavated
+  shape: {kind: twins, width: 124, depth: 108, side: 23, height: 10}
+  phases:
+    - [790, 950, whole]
+    - [950, now, grass]
+  built: "790"
+  text: "The last of the twin pyramids, for the k'atun of 790. King Yax Nuun Ahiin II set up its Stela 19."
+  wiki: "Twin-pyramid_complex"
+- id: group-h-north
+  name: "Group H, north temple"
+  at: [17.22973, -89.62179]
+  turn: 184
+  rank: 2
+  evidence: standing
+  shape: {kind: peten, width: 42, depth: 31, height: 14, tiers: 4, shrine: 6, comb: 6, stair: 11}
+  phases:
+    - [700, 950, whole]
+    - [950, now, grass]
+  built: "Late Classic"
+  text: "One of the temples around the large plaza in the north of the city, where two causeways end. The year is an estimate."
+  wiki: "Tikal"
+- id: group-h-east
+  name: "Group H, east temple"
+  at: [17.22915, -89.62158]
+  turn: 270
+  rank: 3
+  evidence: standing
+  shape: {kind: peten, width: 40, depth: 25, height: 12, tiers: 4, shrine: 6, comb: 5, stair: 10}
+  phases:
+    - [720, 950, whole]
+    - [950, now, grass]
+  built: "Late Classic"
+  text: "The temple on the east side of the same plaza. The year is an estimate."
+  wiki: "Tikal"
+- id: rock-relief
+  name: "Carving of two captives"
+  at: [17.22818, -89.62195]
+  turn: 90
+  rank: 3
+  evidence: standing
+  shape: {kind: platform, width: 8, depth: 6, height: 0.9, colour: stone}
+  phases:
+    - [700, now, whole]
+  built: "Late Classic"
+  text: "Two bound prisoners are cut into the bedrock beside the Maler Causeway. The year is an estimate."
+  wiki: "Tikal"
+- id: group-g
+  name: "Group G, the Palace of the Grooves"
+  at: [17.21888, -89.62001]
+  turn: 9
+  rank: 2
+  evidence: standing
+  shape: {kind: vaulted, width: 62, depth: 44, height: 7, base: 2, court: true}
+  phases:
+    - [700, 950, whole]
+    - [950, 1970, grass]
+    - [1970, now, ruin]
+  built: "Late Classic"
+  text: "One of the largest palaces away from the centre, with 29 vaulted rooms. A giant mask framed one of its doors. The years of building and repair are estimates."
+  wiki: "Tikal"
+- id: group-f
+  name: "Group F"
+  at: [17.22251, -89.61936]
+  turn: 9
+  rank: 3
+  evidence: inferred
+  shape: {kind: vaulted, width: 56, depth: 48, height: 6, base: 2, court: true}
+  phases:
+    - [700, 950, whole]
+    - [950, now, grass]
+  built: "Late Classic"
+  text: "A palace around a court, east of the East Plaza. OpenStreetMap gives its place. Its plan and year are estimates."
+  wiki: "Tikal"
+- id: penn-camp
+  name: "Camp of the archaeologists"
+  at: [17.22493, -89.61181]
+  turn: 61
+  rank: 3
+  evidence: standing
+  shape: {kind: hall, width: 36, depth: 11, height: 4.5}
+  phases:
+    - [1956, now, whole]
+  built: "1956"
+  text: "The University of Pennsylvania worked here from 1956 to 1970. It dug the centre, drew a map of 16 square kilometres and recorded more than 200 monuments. Its camp lay by an old reservoir. The building is simplified."
+  wiki: "https://www.penn.museum/sites/expedition/a-marvel-of-maya-engineering/"
+- id: morley-museum
+  name: "Sylvanus G. Morley Museum"
+  at: [17.22401, -89.61240]
+  turn: 95
+  rank: 2
+  evidence: standing
+  shape: {kind: hall, width: 60, depth: 15, height: 5.5}
+  phases:
+    - [1964, now, whole]
+  built: "1964"
+  text: "The museum of the site, finished in 1964. Altar 19, from inside Temple 33, is kept here."
+  wiki: "Tikal"
+- id: stela-museum
+  name: "Museum of Stone"
+  at: [17.22373, -89.61240]
+  turn: 185
+  rank: 4
+  evidence: standing
+  shape: {kind: hall, width: 26, depth: 16, height: 6}
+  phases:
+    - [1990, now, whole]
+  built: "Late 20th century"
+  text: "Stelae and altars that had to be brought out of the rain. The year is an estimate."
+  wiki: "Tikal"
+- id: tikal-inn
+  name: "Tikal Inn"
+  at: [17.22722, -89.61069]
+  turn: 248
+  rank: 4
+  evidence: standing
+  shape: {kind: hall, width: 36, depth: 14, height: 5}
+  phases:
+    - [1970, now, whole]
+  built: "20th century"
+  text: "One of the few hotels inside the park, beside the old airstrip. The year is an estimate."
+  wiki: "Tikal"
+- id: lime-kilns
+  name: "Lime kilns"
+  at: [17.22168, -89.62943]
+  turn: 190
+  rank: 4
+  evidence: inferred
+  shape: {kind: platform, width: 7, depth: 7, height: 1.6, colour: stone}
+  phases:
+    - [700, 950, whole]
+    - [950, now, grass]
+  built: "Uncertain"
+  text: "OpenStreetMap marks lime kilns here. Lime for stucco was burnt from the local stone. The kilns may be modern or ancient, and the year is an estimate."
+  wiki: "Tikal"

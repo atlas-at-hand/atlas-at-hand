@@ -18,6 +18,8 @@ export interface Ages {
   fresh: number;
   /** How much of the city's ground had gone back to grass and gardens between its houses. */
   thin: number;
+  /** In a `dry` country: how far the valley has gone back to bare ground, except where today's fields and woods are. */
+  withered?: number;
   /** Gardens inside the blocks before our time, as `modern` draws them today. */
   yards?: number;
   /** Where the ground has `fields`: the share of them still in the strips of open fields, before they were enclosed in blocks. */
@@ -38,6 +40,11 @@ export interface Ground {
   fields?: number;
   /** 1 where the country beyond the river's valley is desert. */
   dry?: number;
+  /**
+   * The colour of the desert's bare rock where the city's own differs, pale and dark in its layers, and where it lies: from how
+   * far west to how far east of the ground's middle in metres, and over how many metres it ends. Only with `dry`.
+   */
+  rock?: { pale: readonly [number, number, number]; dark: readonly [number, number, number]; belt: readonly [west: number, east: number, soft: number] };
   /** 1 where fields climb slopes, as in the Andes, and not only the flat land. */
   slopes?: number;
   /** The colour of roofs from far away, in old times and today, as shares of red, green and blue. */
@@ -58,6 +65,8 @@ export interface Ground {
   silt?: number;
   /** How much more of the yards between old buildings is grass, from 0 to 1, where the city's courts had lawns and trees. */
   lawns?: number;
+  /** 1 where `wild` is the share of the land under forest, up to all of it. Otherwise woods cover half the land at most. */
+  closedWoods?: number;
   /** Below which height in metres the streets are drawn, where long avenues across fields would show as lines from higher up. */
   waysBelow?: number;
   /** Above which height in metres walls, banks and bridges along lines are left out, where they would draw thin lines across the fields. */

@@ -136,6 +136,8 @@ interface Made {
   textures: Record<'ground' | 'innerGround' | 'cover' | 'land', WebGLTexture> & { fields?: WebGLTexture };
   /** The same heights for the page itself. */
   heights: { all: Heights; inner: Heights };
+  /** The whole ground before people changed the land, and until which year. */
+  before: { until: number; texture: WebGLTexture; heights: Heights } | null;
   runs: Run[];
   /** The groups of landmarks of all years, of which the layer holds those of the year shown. */
   groups: SolidGroup[];
@@ -266,7 +268,7 @@ export class CityLayer {
     for (const tile of [...this.tiles.values(), ...this.blocks.values()]) this.dropTile(tile);
     for (const target of this.targets.values()) this.dropTarget(target);
     this.targets.clear();
-    for (const texture of [...Object.values(this.made?.textures ?? {}), ...[...this.shores.values()].map((shore) => shore.texture)]) gl.deleteTexture(texture);
+    for (const texture of [...Object.values(this.made?.textures ?? {}), ...(this.made?.before ? [this.made.before.texture] : []), ...[...this.shores.values()].map((shore) => shore.texture)]) gl.deleteTexture(texture);
     this.shores.clear();
     for (const { array, buffer } of this.solids.values()) {
       gl.deleteVertexArray(array);
@@ -301,12 +303,18 @@ export class CityLayer {
   /** Metres above the sea at a place in the city's metres. */
   heightAt(x: number, y: number): number {
     if (!this.made) return 0;
-    const { index: { half, inner }, heights } = this.made;
-    const near = Math.max(Math.abs(x), Math.abs(y)) / inner;
-    const all = sample(heights.all, half, x, y);
+    const { index: { half, inner, inner_at: [east, north] = [0, 0] }, heights } = this.made;
+    const near = Math.max(Math.abs(x - east), Math.abs(y - north)) / inner;
+    const all = sample(this.earlierGround()?.heights ?? heights.all, half, x, y);
     if (near >= 1) return all;
     const part = smooth(0.92, 1, near);
-    return sample(heights.inner, inner, x, y) * (1 - part) + all * part;
+    return sample(heights.inner, inner, x - east, y - north) * (1 - part) + all * part;
+  }
+
+  /** The ground before people changed the land, if that is what the year shows. */
+  private earlierGround(): Made['before'] {
+    const before = this.made?.before ?? null;
+    return before && this.year < before.until ? before : null;
   }
 
   /** How far to lift the camera's middle above the sea, so that it circles the ground and never goes below it. */
@@ -467,8 +475,8 @@ export class CityLayer {
       const shapes = await this.client.index(this.indexUrl, this.year);
       const { index } = shapes;
       const shores = [...new Set((index.shores ?? []).map(({ path, half }) => sized(path, half)))];
-      const [ground, inner, cover, land, fields, ...earlier] = await Promise.all(
-        [index.ground, index.inner_ground, sized(index.cover, index.cover_half), sized(index.land, index.land_half), index.fields && sized(index.fields, index.fields_half), ...shores]
+      const [ground, inner, cover, land, fields, old, ...earlier] = await Promise.all(
+        [index.ground, index.inner_ground, sized(index.cover, index.cover_half), sized(index.land, index.land_half), index.fields && sized(index.fields, index.fields_half), index.ground_before?.path, ...shores]
           .map((path) => path === undefined ? undefined : loadBlob(this.files(path))),
       );
       // Their files are small. A picture is decoded and sent to the GPU only while its years are shown.
@@ -483,11 +491,17 @@ export class CityLayer {
         land: kept(await this.opened(land!, (image) => this.inFrame(() => this.picture(image, gl.LINEAR)))),
         ...(fields && { fields: kept(await this.opened(fields, (image) => this.inFrame(() => this.picture(image, gl.NEAREST)))) }),
       };
+      let before: Made['before'] = null;
+      if (old && index.ground_before) {
+        const earlierHeights = await this.opened(old, (image) => decode(image, index));
+        const halves = halfFloats(metresOf(earlierHeights));
+        before = { until: index.ground_before.until, heights: earlierHeights, texture: kept(await this.inFrame(() => this.numbers(earlierHeights.cells, halves))) };
+      }
       const ways = await this.inFrame(() => this.uploadWays(shapes.ways, buffers));
       for (const group of shapes.made) await this.inFrame(() => this.uploadSolids(group));
       const shore = this.shoreShown(index);
       if (shore !== null) await this.loadShore(shore);
-      this.made = { index, textures: made, heights, runs: shapes.runs, groups: shapes.groups, ways, buffers };
+      this.made = { index, textures: made, heights, before, runs: shapes.runs, groups: shapes.groups, ways, buffers };
     } catch (error) {
       if (!this.device.gl.isContextLost()) {
         for (const texture of textures) this.device.gl.deleteTexture(texture);
@@ -908,6 +922,7 @@ export class CityLayer {
     for (const [name, texture] of Object.entries(this.made!.textures)) this.device.bind(name as keyof Made['textures'], texture);
     // A city without fields of its own never reads them, but its unit still needs a picture.
     if (!this.made!.textures.fields) this.device.bind('fields', this.made!.textures.cover);
+    if (this.earlierGround()) this.device.bind('ground', this.earlierGround()!.texture);
     this.device.bind('shade', this.shadow.texture);
   }
 
@@ -923,6 +938,7 @@ export class CityLayer {
     gl.uniform1f(program.at('wide'), eye.wide);
     gl.uniform1f(program.at('year'), this.year);
     gl.uniform2f(program.at('halves'), index.half, index.inner);
+    gl.uniform2fv(program.at('innerAt'), index.inner_at ?? [0, 0]);
     gl.uniform3fv(program.at('sun'), SUN);
     gl.uniform3fv(program.at('hazeColour'), HAZE);
     gl.uniform1f(program.at('haze'), haze);
@@ -938,10 +954,10 @@ export class CityLayer {
     const { ground, way } = this.programs;
     this.use(ground, seen, haze);
     gl.uniform2fv(ground.at('yearCode'), yearCodes(this.year, index.old_years));
-    const { ages, paved, green, roofs, dry = 0, slopes = 0, wetland = WETLAND, waysBelow = HOUSES_BELOW, yardsAround = YARDS_AROUND, banks = 1, canals = 0, quaysWithin = 4_500, denseAround = [0, 0], paddies = 0, silt = 0, lawns = 0, paddyGrid, fields = 0 } = GROUNDS[this.city.id];
+    const { ages, paved, green, roofs, dry = 0, slopes = 0, wetland = WETLAND, waysBelow = HOUSES_BELOW, yardsAround = YARDS_AROUND, banks = 1, canals = 0, quaysWithin = 4_500, denseAround = [0, 0], paddies = 0, silt = 0, lawns = 0, closedWoods = 0, paddyGrid, fields = 0, rock } = GROUNDS[this.city.id];
     const { stone, asphalt, wild, ...rest } = ages(this.year);
     const ownFields = this.made!.textures.fields ? fields : 0;
-    for (const [name, value] of Object.entries({ yards: 0, strips: 0, ...rest, ownFields, fieldCode: fieldCode(this.year), wildness: wild, stoned: stone, asphalted: asphalt, green, dry, slopes, banks, canals, quaysWithin, paddies, siltAlpha: silt, lawns, sea: index.sea ? 1 : 0, tide: index.tide ?? 0, tideBelow: index.tide_below ?? 10, seaBelow: index.sea_below ?? 1e6 })) gl.uniform1f(ground.at(name), value);
+    for (const [name, value] of Object.entries({ yards: 0, strips: 0, withered: 0, ...rest, ownFields, fieldCode: fieldCode(this.year), wildness: wild, stoned: stone, asphalted: asphalt, green, dry, slopes, banks, canals, quaysWithin, paddies, siltAlpha: silt, lawns, closedWoods, sea: index.sea ? 1 : 0, tide: index.tide ?? 0, tideBelow: index.tide_below ?? 10, seaBelow: index.sea_below ?? 1e6 })) gl.uniform1f(ground.at(name), value);
     gl.uniform4fv(ground.at('keeps'), paved);
     gl.uniform4fv(ground.at('yardsAround'), yardsAround);
     gl.uniform2fv(ground.at('denseAround'), denseAround);
@@ -949,6 +965,9 @@ export class CityLayer {
     gl.uniform4fv(ground.at('paddyGrid'), paddyGrid ? [...paddyGrid.at, paddyGrid.side, paddyGrid.turn] : [0, 0, 0, 0]);
     gl.uniform4fv(ground.at('paddyBox'), paddyGrid?.box ?? [0, 0, 0, 0]);
     gl.uniform1f(ground.at('paddyGridInside'), paddyGrid?.inside ?? 0);
+    gl.uniform3fv(ground.at('rockPale'), rock?.pale ?? [0, 0, 0]);
+    gl.uniform3fv(ground.at('rockDark'), rock?.dark ?? [0, 0, 0]);
+    gl.uniform3fv(ground.at('rockBelt'), rock?.belt ?? [0, 0, 1]);
     gl.uniform3fv(ground.at('oldRoofs'), roofs[0]);
     gl.uniform3fv(ground.at('newRoofs'), roofs[1]);
     const entry = index.shores?.find(({ until }) => this.year < until);
@@ -1114,6 +1133,7 @@ export class CityLayer {
       gl.uniform1f(program.at('wide'), 1);
       gl.uniform1f(program.at('grow'), 1);
       gl.uniform2f(program.at('halves'), this.made!.index.half, this.made!.index.inner);
+      gl.uniform2fv(program.at('innerAt'), this.made!.index.inner_at ?? [0, 0]);
       // Blocks turn their walls towards the eye, here the sun. The shaders take it out again from where they place things.
       gl.uniform3fv(program.at('eye'), [cx + SUN[0] * 20_000, cy + SUN[1] * 20_000, cz + SUN[2] * 20_000]);
     };
@@ -1128,7 +1148,7 @@ export class CityLayer {
   }
 
   private bindGroundHeights(): void {
-    this.device.bind('ground', this.made!.textures.ground);
+    this.device.bind('ground', this.earlierGround()?.texture ?? this.made!.textures.ground);
     this.device.bind('innerGround', this.made!.textures.innerGround);
   }
 

@@ -1,0 +1,283 @@
+# The waters, quarters, villages, walls, streets and roads of Havana through time, written by hand for the derivation in
+# pipeline/src/atlas/derivations/havana. Places are [latitude, longitude], read from OpenStreetMap where something still
+# stands. Shares of built land and the years between the named ones are estimates.
+
+# Land that was water until its `year`; `band` keeps only what lies within that many metres of today's sea. The outlines
+# are drawn by hand along the streets that mark the old shore, and the years of the harbour's wharves are estimates.
+fills:
+  # The marsh that gave the Plaza de la Ciénaga its name, where the cathedral stands. Its shape and year are guesses.
+  - {name: Ciénaga, year: 1590, area: [[23.1416, -82.3520], [23.1412, -82.3513], [23.1405, -82.3514], [23.1407, -82.3521]]}
+  # The strip in front of the sea wall, from La Punta to La Fuerza, filled for the Avenida del Puerto in the 1920s.
+  - {name: Avenida del Puerto, year: 1927,
+     area: [[23.1462, -82.3562], [23.1450, -82.3559], [23.1441, -82.3546], [23.1430, -82.3531], [23.1422, -82.3515], [23.1419, -82.3500], [23.1413, -82.3489], [23.1400, -82.3483],
+            [23.1398, -82.3460], [23.1425, -82.3465], [23.1470, -82.3535]]}
+  # The long wharves of San Francisco, La Machina and Santa Clara, built into the bay from about 1910.
+  - {name: Wharves of San Francisco, year: 1912, area: [[23.1398, -82.3481], [23.1385, -82.3480], [23.1365, -82.3475], [23.1345, -82.3470], [23.1345, -82.3425], [23.1398, -82.3425]]}
+  - {name: Wharves of Paula and San José, year: 1910, area: [[23.1312, -82.3478], [23.1306, -82.3489], [23.1296, -82.3496], [23.1284, -82.3508], [23.1277, -82.3524], [23.1268, -82.3538], [23.1258, -82.3535], [23.1270, -82.3480], [23.1300, -82.3455]]}
+  # The spit of the coal wharves, today's Haiphong terminal, and the wharves at the head of the bay.
+  - {name: Haiphong terminal, year: 1914, area: [[23.1275, -82.3440], [23.1238, -82.3508], [23.1212, -82.3508], [23.1188, -82.3498], [23.1205, -82.3462], [23.1262, -82.3425]]}
+  - {name: Container terminal, year: 1950, area: [[23.1212, -82.3462], [23.1200, -82.3435], [23.1160, -82.3412], [23.1130, -82.3420], [23.1138, -82.3462], [23.1165, -82.3476], [23.1192, -82.3482]]}
+  - {name: Wharves of Atarés, year: 1914, band: 90, area: [[23.1240, -82.3592], [23.1190, -82.3582], [23.1190, -82.3510], [23.1225, -82.3510], [23.1255, -82.3560]]}
+  # The cove of San Lázaro, filled when the Malecón passed it, today's Parque Maceo.
+  - {name: Cove of San Lázaro, year: 1903, area: [[23.1428, -82.3738], [23.1415, -82.3738], [23.1409, -82.3727], [23.1410, -82.3714], [23.1428, -82.3710]]}
+  # The Malecón: to Calle Crespo in 1902, the monument of the Maine by 1921, the Avenida de los Presidentes in the 1930s
+  # and the mouth of the Almendares in 1958 (es.wikipedia: Malecón habanero).
+  - {name: Malecón to Crespo, year: 1902, band: 40, area: [[23.1475, -82.3586], [23.1450, -82.3575], [23.1405, -82.3632], [23.1440, -82.3632]]}
+  - {name: Malecón to the Maine, year: 1915, band: 40, area: [[23.1440, -82.3632], [23.1405, -82.3632], [23.1405, -82.3760], [23.1440, -82.3826], [23.1475, -82.3826], [23.1440, -82.3720]]}
+  - {name: Malecón to Presidentes, year: 1932, band: 45, area: [[23.1475, -82.3826], [23.1440, -82.3826], [23.1440, -82.3945], [23.1485, -82.3945], [23.1485, -82.3850]]}
+  - {name: Malecón to the Almendares, year: 1956, band: 45, area: [[23.1485, -82.3945], [23.1440, -82.3945], [23.1370, -82.4055], [23.1330, -82.4080], [23.1330, -82.4100], [23.1385, -82.4100]]}
+
+# Before this year the reservoirs and quarry ponds were dry ground. Most were dammed in the 1960s and 1970s, among them the
+# lake of Parque Lenin. One year stands for all.
+lakes: 1970
+
+# Quarters on lots between today's streets, with the share of the lots that were built on in each year.
+towns:
+  - {name: The first streets, style: old, lot: 320,
+     levels: [[1518, 0], [1519, 0.12], [1540, 0.25], [1554, 0.35], [1555, 0.08], [1570, 0.4], [1600, 0.65], [1650, 0.82], [1700, 0.9], [1930, 0.95]],
+     area: [[23.1424, -82.3528], [23.1420, -82.3508], [23.1412, -82.3492], [23.1402, -82.3485], [23.1385, -82.3481], [23.1362, -82.3478], [23.1362, -82.3510], [23.1385, -82.3528]]}
+  - {name: Inside the walls, north and west, style: old, lot: 340,
+     levels: [[1560, 0.02], [1600, 0.2], [1650, 0.45], [1700, 0.7], [1762, 0.86], [1800, 0.92], [1930, 0.95]],
+     area: [[23.1438, -82.3554], [23.1430, -82.3535], [23.1424, -82.3528], [23.1385, -82.3528], [23.1362, -82.3510], [23.1340, -82.3515], [23.1343, -82.3563], [23.1366, -82.3570], [23.1388, -82.3569], [23.1412, -82.3561]]}
+  - {name: Inside the walls, south, style: old, lot: 340,
+     levels: [[1570, 0.02], [1600, 0.12], [1650, 0.32], [1700, 0.58], [1762, 0.8], [1800, 0.9], [1930, 0.95]],
+     area: [[23.1362, -82.3510], [23.1362, -82.3478], [23.1340, -82.3480], [23.1312, -82.3492], [23.1296, -82.3500], [23.1284, -82.3513], [23.1281, -82.3520], [23.1310, -82.3543], [23.1343, -82.3563], [23.1340, -82.3515]]}
+  # The land of the walls and the open field before them, sold as lots after 1863.
+  - {name: Las Murallas, style: out, lot: 520,
+     levels: [[1864, 0], [1875, 0.25], [1890, 0.55], [1910, 0.8], [1930, 0.92]],
+     area: [[23.1444, -82.3580], [23.1440, -82.3566], [23.1412, -82.3572], [23.1388, -82.3580], [23.1366, -82.3581], [23.1343, -82.3576], [23.1322, -82.3563], [23.1300, -82.3551], [23.1306, -82.3572], [23.1325, -82.3582], [23.1345, -82.3589], [23.1385, -82.3589]]}
+  - {name: Guadalupe, style: out, lot: 360,
+     levels: [[1690, 0.02], [1740, 0.12], [1770, 0.28], [1800, 0.45], [1840, 0.68], [1880, 0.86], [1920, 0.95]],
+     area: [[23.1342, -82.3606], [23.1335, -82.3645], [23.1328, -82.3695], [23.1308, -82.3692], [23.1285, -82.3680], [23.1258, -82.3645], [23.1275, -82.3617], [23.1308, -82.3592], [23.1326, -82.3592]]}
+  - {name: Jesús María, style: out, lot: 340,
+     levels: [[1700, 0.03], [1750, 0.2], [1800, 0.5], [1840, 0.68], [1880, 0.85], [1920, 0.94]],
+     area: [[23.1308, -82.3588], [23.1272, -82.3615], [23.1252, -82.3596], [23.1262, -82.3572], [23.1294, -82.3566]]}
+  - {name: Colón and Monserrate, style: out, lot: 360,
+     levels: [[1740, 0.02], [1800, 0.14], [1840, 0.5], [1870, 0.8], [1900, 0.93]],
+     area: [[23.1448, -82.3590], [23.1428, -82.3618], [23.1417, -82.3645], [23.1333, -82.3642], [23.1342, -82.3606], [23.1385, -82.3599]]}
+  - {name: San Lázaro, style: out, lot: 380,
+     levels: [[1760, 0.02], [1820, 0.1], [1850, 0.4], [1870, 0.65], [1900, 0.88], [1920, 0.94]],
+     area: [[23.1417, -82.3645], [23.1415, -82.3700], [23.1405, -82.3706], [23.1330, -82.3698], [23.1333, -82.3642]]}
+  - {name: Cayo Hueso and Pueblo Nuevo, style: out, lot: 380,
+     levels: [[1800, 0.02], [1850, 0.08], [1870, 0.25], [1900, 0.6], [1925, 0.93]],
+     area: [[23.1404, -82.3712], [23.1413, -82.3742], [23.1405, -82.3778], [23.1330, -82.3790], [23.1318, -82.3775], [23.1322, -82.3705]]}
+  - {name: Los Sitios and El Pilar, style: out, lot: 360,
+     levels: [[1790, 0.03], [1830, 0.15], [1870, 0.42], [1900, 0.68], [1925, 0.92]],
+     area: [[23.1310, -82.3700], [23.1312, -82.3770], [23.1240, -82.3755], [23.1200, -82.3712], [23.1215, -82.3680], [23.1235, -82.3652], [23.1258, -82.3645], [23.1285, -82.3680]]}
+  - {name: El Cerro, style: villa, lot: 900,
+     levels: [[1803, 0.02], [1843, 0.3], [1870, 0.45], [1900, 0.6], [1930, 0.85]],
+     area: [[23.1215, -82.3680], [23.1200, -82.3712], [23.1165, -82.3795], [23.1120, -82.3880], [23.1085, -82.3900], [23.1088, -82.3850], [23.1125, -82.3780], [23.1165, -82.3712], [23.1190, -82.3672]]}
+  - {name: Jesús del Monte, style: village, lot: 420,
+     levels: [[1690, 0.03], [1765, 0.12], [1850, 0.32], [1900, 0.55], [1920, 0.85]],
+     area: [[23.1172, -82.3712], [23.1165, -82.3685], [23.1090, -82.3652], [23.1030, -82.3640], [23.0955, -82.3648], [23.0955, -82.3685], [23.1030, -82.3676], [23.1090, -82.3692]]}
+  # El Vedado and El Carmelo, laid out from 1859 on land where building had been forbidden.
+  - {name: El Vedado, style: villa, lot: 950,
+     levels: [[1859, 0.01], [1880, 0.08], [1900, 0.28], [1915, 0.6], [1930, 0.9]],
+     area: [[23.1446, -82.3955], [23.1405, -82.4035], [23.1385, -82.4062], [23.1330, -82.4085], [23.1300, -82.4095], [23.1262, -82.4040], [23.1310, -82.3965], [23.1335, -82.3905], [23.1385, -82.3850], [23.1400, -82.3820], [23.1440, -82.3820], [23.1457, -82.3870]]}
+
+# Villages with the share of their lots that were built on in each year. The places and sizes of those before 1514 are
+# guesses, but for Guaicanamar, where Regla stands. Of the towns around the bay the years are in their articles, and the
+# shares between them are estimates.
+villages:
+  - {name: Guaicanamar, at: [23.1300, -82.3345], size: [300, 220], turn: 20, levels: [[995, 0], [1000, 0.5], [1500, 0.6], [1519, 0.35], [1573, 0.2], [1600, 0]]}
+  - {name: Village at the mouth of the Almendares, at: [23.1290, -82.4075], size: [260, 180], turn: 30, levels: [[995, 0], [1000, 0.5], [1510, 0.6], [1520, 0]]}
+  - {name: Village at Cojímar, at: [23.1625, -82.2945], size: [260, 180], turn: 60, levels: [[995, 0], [1000, 0.45], [1510, 0.55], [1540, 0]]}
+  - {name: Village in the hills of Guanabacoa, at: [23.1235, -82.3030], size: [280, 200], turn: 100, levels: [[995, 0], [1000, 0.4], [1510, 0.55], [1553, 0.35], [1554, 0]]}
+  - {name: Village by the Luyanó, at: [23.1090, -82.3500], size: [240, 180], turn: 10, levels: [[1095, 0], [1100, 0.5], [1510, 0.5], [1525, 0]]}
+  - {name: Village by the harbour mouth, at: [23.1425, -82.3390], size: [220, 120], turn: 95, levels: [[995, 0], [1000, 0.5], [1510, 0.5], [1522, 0]]}
+  - {name: Village by the Quibú, at: [23.0890, -82.4590], size: [240, 180], turn: 40, levels: [[1195, 0], [1200, 0.5], [1510, 0.5], [1530, 0]]}
+  # The Spanish town before 1519 moved from the south coast to the north; a settlement at La Chorrera came before the one on the bay.
+  - {name: The Spanish at La Chorrera, at: [23.1300, -82.4055], size: [260, 200], turn: 45, levels: [[1514, 0], [1515, 0.45], [1518, 0.45], [1522, 0]]}
+  - {name: Guanabacoa, at: [23.1258, -82.3045], size: [950, 800], turn: 20, levels: [[1554, 0.06], [1600, 0.12], [1700, 0.28], [1762, 0.42], [1850, 0.65], [1900, 0.78], [1940, 0.88]]}
+  - {name: Regla, at: [23.1290, -82.3345], size: [560, 640], turn: 20, levels: [[1690, 0.03], [1755, 0.08], [1778, 0.2], [1810, 0.38], [1850, 0.62], [1900, 0.8], [1940, 0.9]]}
+  - {name: Casablanca, at: [23.1437, -82.3395], size: [560, 130], turn: 92, levels: [[1740, 0.05], [1762, 0.14], [1846, 0.48], [1858, 0.52], [1900, 0.7], [1940, 0.85]]}
+  - {name: Cojímar, at: [23.1650, -82.2965], size: [520, 420], turn: 70, levels: [[1649, 0.02], [1831, 0.05], [1850, 0.15], [1880, 0.3], [1910, 0.5], [1943, 0.8]]}
+  - {name: Puentes Grandes, at: [23.1010, -82.4045], size: [420, 300], turn: 60, levels: [[1750, 0.05], [1827, 0.25], [1880, 0.5], [1920, 0.75]]}
+  - {name: Marianao, at: [23.0790, -82.4275], size: [800, 560], turn: 60, levels: [[1765, 0.02], [1830, 0.1], [1863, 0.3], [1900, 0.5], [1930, 0.8]]}
+  - {name: Santa María del Rosario, at: [23.0610, -82.2585], size: [340, 300], turn: 40, levels: [[1732, 0.05], [1766, 0.25], [1850, 0.4], [1950, 0.6]]}
+  - {name: San Miguel del Padrón, at: [23.0790, -82.3125], size: [260, 200], turn: 30, levels: [[1750, 0.05], [1830, 0.2], [1900, 0.35], [1930, 0.6]]}
+  - {name: El Calvario, at: [23.0560, -82.3295], size: [280, 200], turn: 60, levels: [[1740, 0.05], [1830, 0.2], [1900, 0.35], [1940, 0.6]]}
+  - {name: Arroyo Naranjo, at: [23.0365, -82.3680], size: [420, 180], turn: 0, levels: [[1780, 0.05], [1845, 0.25], [1900, 0.4], [1930, 0.65]]}
+  - {name: Los Quemados, at: [23.0785, -82.4245], size: [320, 260], turn: 60, levels: [[1720, 0.05], [1800, 0.2], [1880, 0.4], [1920, 0.7]]}
+  - {name: Luyanó, at: [23.1062, -82.3570], size: [420, 220], turn: 80, levels: [[1750, 0.03], [1850, 0.15], [1890, 0.35], [1920, 0.8]]}
+
+# Where the built city had reached by each year, for the years of today's houses before satellites saw them. The first is the
+# town inside the walls, which OpenStreetMap's streets still show.
+later:
+  - year: 1700
+    areas:
+      - [[23.1444, -82.3562], [23.1430, -82.3535], [23.1420, -82.3508], [23.1412, -82.3490], [23.1398, -82.3482], [23.1362, -82.3476], [23.1340, -82.3476], [23.1312, -82.3488], [23.1294, -82.3498], [23.1278, -82.3521], [23.1307, -82.3546], [23.1345, -82.3568], [23.1366, -82.3574], [23.1388, -82.3573], [23.1412, -82.3565]]
+  - year: 1850
+    areas:
+      - [[23.1455, -82.3578], [23.1420, -82.3640], [23.1414, -82.3705], [23.1330, -82.3705], [23.1240, -82.3705], [23.1225, -82.3660], [23.1255, -82.3600], [23.1262, -82.3565]]
+      - [[23.1300, -82.3085], [23.1300, -82.3010], [23.1220, -82.3000], [23.1215, -82.3085]]
+      - [[23.1325, -82.3380], [23.1320, -82.3315], [23.1265, -82.3315], [23.1262, -82.3370]]
+  - year: 1900
+    areas:
+      - [[23.1435, -82.3830], [23.1310, -82.3800], [23.1235, -82.3790], [23.1130, -82.3890], [23.1080, -82.3895], [23.1130, -82.3770], [23.1155, -82.3710], [23.0950, -82.3700], [23.0950, -82.3635], [23.1100, -82.3640], [23.1200, -82.3650]]
+      - [[23.1455, -82.3945], [23.1330, -82.4090], [23.1290, -82.4090], [23.1390, -82.3890], [23.1430, -82.3840]]
+      - [[23.0835, -82.4340], [23.0840, -82.4210], [23.0745, -82.4210], [23.0745, -82.4340]]
+      - [[23.1315, -82.3095], [23.1315, -82.2995], [23.1205, -82.2985], [23.1200, -82.3095]]
+      - [[23.1452, -82.3445], [23.1440, -82.3355], [23.1425, -82.3355], [23.1428, -82.3445]]
+      - [[23.1675, -82.2995], [23.1675, -82.2940], [23.1630, -82.2940], [23.1630, -82.2995]]
+  - year: 1920
+    areas:
+      - [[23.1470, -82.3890], [23.1330, -82.4095], [23.1240, -82.4100], [23.1250, -82.3930], [23.1080, -82.3990], [23.0990, -82.4060], [23.0980, -82.3830], [23.0880, -82.3740], [23.0880, -82.3560], [23.1060, -82.3480], [23.1120, -82.3560]]
+      - [[23.1315, -82.4130], [23.1230, -82.4290], [23.1180, -82.4270], [23.1255, -82.4120]]
+      - [[23.0900, -82.4370], [23.0900, -82.4200], [23.0720, -82.4180], [23.0720, -82.4370]]
+      - [[23.1330, -82.3400], [23.1330, -82.3230], [23.1230, -82.3220], [23.1220, -82.3370]]
+  - year: 1940
+    areas:
+      - [[23.1470, -82.3890], [23.1330, -82.4095], [23.1200, -82.4330], [23.1040, -82.4500], [23.0850, -82.4650], [23.0720, -82.4500], [23.0720, -82.4180], [23.0850, -82.4080], [23.0750, -82.3850], [23.0720, -82.3570], [23.0850, -82.3380], [23.1040, -82.3360], [23.1120, -82.3560]]
+      - [[23.1330, -82.3400], [23.1330, -82.2985], [23.1190, -82.2975], [23.1110, -82.3200], [23.1200, -82.3370]]
+      - [[23.0400, -82.3720], [23.0400, -82.3630], [23.0330, -82.3630], [23.0330, -82.3720]]
+      - [[23.1690, -82.3010], [23.1690, -82.2930], [23.1620, -82.2930], [23.1610, -82.3010]]
+  - year: 1959
+    areas:
+      - [[23.1470, -82.3890], [23.1330, -82.4095], [23.1200, -82.4330], [23.1080, -82.4550], [23.0930, -82.4900], [23.0700, -82.4900], [23.0560, -82.4650], [23.0600, -82.4250], [23.0560, -82.3950], [23.0420, -82.3750], [23.0420, -82.3550], [23.0640, -82.3350], [23.0600, -82.3000], [23.0900, -82.2980], [23.1040, -82.3300], [23.1120, -82.3560]]
+      - [[23.1340, -82.3400], [23.1360, -82.2950], [23.1160, -82.2900], [23.1070, -82.3200], [23.1160, -82.3370]]
+      - [[23.0450, -82.3750], [23.0450, -82.3600], [23.0300, -82.3600], [23.0300, -82.3750]]
+      - [[23.1715, -82.3020], [23.1715, -82.2920], [23.1590, -82.2920], [23.1580, -82.3050]]
+      - [[23.0480, -82.2800], [23.0480, -82.2560], [23.0300, -82.2560], [23.0300, -82.2800]]
+
+# Parts that were full before 1960, where little was built since. modern.py has the shares of each age.
+zones:
+  old:
+    - [[23.1444, -82.3562], [23.1430, -82.3535], [23.1420, -82.3508], [23.1412, -82.3490], [23.1398, -82.3482], [23.1362, -82.3476], [23.1340, -82.3476], [23.1312, -82.3488], [23.1294, -82.3498], [23.1278, -82.3521], [23.1307, -82.3546], [23.1345, -82.3568], [23.1366, -82.3574], [23.1388, -82.3573], [23.1412, -82.3565]]
+  centro:
+    - [[23.1455, -82.3582], [23.1425, -82.3640], [23.1415, -82.3745], [23.1428, -82.3785], [23.1318, -82.3800], [23.1235, -82.3760], [23.1190, -82.3710], [23.1225, -82.3650], [23.1255, -82.3600], [23.1300, -82.3562], [23.1345, -82.3577], [23.1412, -82.3572]]
+  vedado:
+    - [[23.1468, -82.3880], [23.1450, -82.3960], [23.1385, -82.4065], [23.1290, -82.4105], [23.1245, -82.4060], [23.1270, -82.3955], [23.1320, -82.3920], [23.1375, -82.3860], [23.1395, -82.3800], [23.1428, -82.3790]]
+
+squares:
+  - {name: Plaza de Armas, from: 1519, to: now, osm: w291229411}
+  - {name: Plaza de San Francisco, from: 1575, to: now, osm: w34965972}
+  - {name: Plaza Vieja, from: 1559, to: now, osm: w34966687}
+  - {name: Plaza de la Catedral, from: 1600, to: now, osm: w36978157}
+  - {name: Plaza del Cristo, from: 1640, to: now, area: [[23.13615, -82.35645], [23.13625, -82.35585], [23.13570, -82.35580], [23.13562, -82.35640]]}
+  - {name: Parque Central, from: 1877, to: now, osm: w23872622}
+  - {name: Campo de Marte, from: 1790, to: 1892, area: [[23.1342, -82.3602], [23.1340, -82.3585], [23.1330, -82.3583], [23.1322, -82.3592], [23.1325, -82.3608]]}
+  - {name: Parque de la Fraternidad, from: 1892, to: now, osm: w312325266}
+  - {name: Plaza de la Revolución, from: 1953, to: now, area: [[23.1252, -82.3872], [23.1252, -82.3850], [23.1238, -82.3843], [23.1232, -82.3862], [23.1240, -82.3877]]}
+  - {name: Tribuna Antiimperialista, from: 2000, to: now, osm: w23905430}
+  - {name: Airfield of Columbia, from: 1915, to: 1950, area: [[23.0915, -82.4330], [23.0935, -82.4270], [23.0885, -82.4245], [23.0865, -82.4320]]}
+
+gardens:
+  - {name: Paseo del Prado, from: 1772, to: now, osm: r16033413, spread: 70}
+  - {name: Quinta de los Molinos, from: 1839, to: now, osm: w23876215, spread: 90}
+  - {name: Botanical garden, from: 1817, to: 1837, spread: 90, area: [[23.1366, -82.3601], [23.1366, -82.3592], [23.1343, -82.3592], [23.1343, -82.3601]]}
+  - {name: Alameda de Paula, from: 1777, to: now, osm: w34967721, spread: 80}
+  - {name: Gardens of La Tropical, from: 1904, to: now, spread: 110, area: [[23.1105, -82.4090], [23.1085, -82.4080], [23.1065, -82.4095], [23.1070, -82.4125], [23.1095, -82.4125]]}
+  - {name: Bosque de La Habana, from: 1000, to: now, spread: 90, osm: w211496512}
+  - {name: Parque Coppelia, from: 1966, to: now, osm: r19895834, spread: 90}
+  - {name: Parque John Lennon, from: 1905, to: now, osm: w23919819, spread: 110}
+  - {name: Parque Víctor Hugo, from: 1905, to: now, osm: w23905417, spread: 110}
+
+# The land wall of 1674 to 1740 ran where Avenida de las Misiones, Monserrate and Egido lie today, with nine bastions; pieces
+# stand by the station. Its line between them, and the bastions' places and shapes, are drawn by rule along these streets.
+walls:
+  - {name: City wall, from: 1690, to: 1865, width: 5, height: 10, surface: quartzite,
+     points: [[23.1457, -82.3569], [23.14455, -82.35637], [23.14447, -82.35654], [23.1441, -82.3567], [23.14394, -82.35631], [23.14399, -82.35612], [23.1437, -82.356], [23.14258, -82.35629], [23.1426, -82.35649], [23.14239, -82.35684], [23.14204, -82.35663], [23.14199, -82.35645], [23.1412, -82.35665], [23.14058, -82.35686], [23.14061, -82.35705], [23.14042, -82.35742], [23.14006, -82.35723], [23.13999, -82.35705], [23.1388, -82.35745], [23.13859, -82.35746], [23.13858, -82.35766], [23.1383, -82.35796], [23.138, -82.35768], [23.13798, -82.35749], [23.1366, -82.35755], [23.13653, -82.35753], [23.13646, -82.35771], [23.13611, -82.35791], [23.13591, -82.35754], [23.13594, -82.35734], [23.13453, -82.35691], [23.13444, -82.35708], [23.13406, -82.35721], [23.13392, -82.35681], [23.13398, -82.35663], [23.13267, -82.35593], [23.13257, -82.35609], [23.13218, -82.35619], [23.13207, -82.35578], [23.13214, -82.3556], [23.13088, -82.35481], [23.13077, -82.35497], [23.13038, -82.35506], [23.13027, -82.35465], [23.13035, -82.35447], [23.1294, -82.35385], [23.12914, -82.3536], [23.12901, -82.35373], [23.12861, -82.35374], [23.12858, -82.35331], [23.12868, -82.35315], [23.12865, -82.35312], [23.12815, -82.3526], [23.1277, -82.35215]]}
+  - {name: Sea wall and Cortina de Valdés, from: 1733, to: 1900, width: 4, height: 7, surface: quartzite,
+     points: [[23.1457, -82.3569], [23.1449, -82.3558], [23.1440, -82.3545], [23.14300, -82.35335], [23.14215, -82.35214], [23.14183, -82.35154], [23.14163, -82.35075]]}
+  - {name: Sea wall of Paula and San Isidro, from: 1735, to: 1880, width: 4, height: 6, surface: quartzite,
+     points: [[23.12770, -82.35215], [23.1284, -82.3512], [23.1295, -82.3498], [23.1306, -82.3490]]}
+  - {name: Seawall of the Malecón, from: 1902, to: now, width: 1.6, height: 1.6, surface: concrete, osm: [w288533437]}
+  # What was left standing: by the station, and by the street of Teniente Rey.
+  - {name: Remains of the city wall, from: 1865, to: now, width: 5, height: 8, surface: quartzite, parts: [[[23.12944, -82.35384], [23.12868, -82.35312]], [[23.12842, -82.35290], [23.12820, -82.35262]], [[23.13083, -82.35473], [23.13061, -82.35455]]]}
+
+aqueducts: []
+
+# The bridges over the Almendares that are gone. The iron and concrete ones that stand are streets of today's map.
+bridges:
+  - {name: Puentes Grandes, at: [23.1003, -82.4078], bearing: 60, length: 60, width: 7, from: 1700, to: 1900, span: 12}
+  - {name: Puente de Pote, at: [23.1275, -82.4113], bearing: 70, length: 90, width: 10, from: 1921, to: 1958, span: 30, surface: iron}
+bridge_years: {}
+
+# The Zanja Real brought water of the Almendares from 1592. Its line is drawn roughly: from the dam of El Husillo along
+# the Cerro to today's Calle Zanja and the gate of the wall. The first railway of 1837 left from the Villanueva station.
+streets:
+  - {name: Zanja Real, from: 1592, to: 1900, width: 3, surface: water,
+     points: [[23.0935, -82.4005], [23.1000, -82.3960], [23.1055, -82.3880], [23.1095, -82.3850], [23.1150, -82.3850], [23.1200, -82.3835], [23.1262, -82.3812], [23.1310, -82.3802], [23.1337, -82.3782], [23.1350, -82.3700], [23.1354, -82.3620], [23.1362, -82.3575]]}
+  - {name: Railway to Bejucal, from: 1837, to: 1912, width: 5, surface: rail,
+     points: [[23.1355, -82.3597], [23.1345, -82.3650], [23.1330, -82.3720], [23.1305, -82.3785], [23.1245, -82.3815], [23.1180, -82.3850], [23.1100, -82.3920], [23.1000, -82.3950], [23.0800, -82.3960], [23.0600, -82.3985], [23.0400, -82.3995], [23.0150, -82.3960]]}
+  - {name: Tram road to El Carmelo, from: 1859, to: 1901, width: 5, surface: rail,
+     points: [[23.1448, -82.3585], [23.1428, -82.3620], [23.1408, -82.3700], [23.1400, -82.3780], [23.1428, -82.3830], [23.1430, -82.3880], [23.1390, -82.3970], [23.1335, -82.4065], [23.1310, -82.4088]]}
+  - {name: Runway of Columbia, from: 1928, to: 2014, width: 45, surface: asphalt, points: [[23.0960, -82.4345], [23.0880, -82.4235]]}
+
+# Roads of old Havana along today's streets of these names (OpenStreetMap): earth, then paved from `stone`. The years are
+# estimates: the first streets from the founding, those outside the walls with their quarters.
+calzadas:
+  - {names: [Oficios, Mercaderes, Obispo, "O'Reilly", Tacón], from: 1519, stone: 1700, within: [[23.1430, -82.3576], [23.1430, -82.3478], [23.1325, -82.3470], [23.1325, -82.3576]]}
+  - {names: [Cuba, San Ignacio, Aguiar, Habana, Compostela, Lamparilla, Obrapía, Amargura, Muralla, Brasil (Teniente Rey), Inquisidor], from: 1575, stone: 1760, within: [[23.1440, -82.3572], [23.1440, -82.3478], [23.1280, -82.3480], [23.1280, -82.3540], [23.1345, -82.3572]]}
+  - {names: [Máximo Gómez (Monte), Calzada del Cerro], from: 1592, stone: 1800}
+  - {names: [Calzada de Puentes Grandes, Calzada de Puentes Grandes (Avenida 51)], from: 1700, stone: 1830}
+  - {names: [Calzada del 10 de Octubre, Calzada del Diez de Octubre], from: 1690, stone: 1845}
+  - {names: [Calzada de Luyanó, Carretera Central (Calzada de Güines), Carretera Central (Calzada de Guines)], from: 1700, stone: 1845}
+  - {names: [Calzada de Bejucal, Calzada de Managua], from: 1714, stone: 1845}
+  - {names: [Calzada de Guanabacoa, Calzada Vieja de Guanabacoa], from: 1600, stone: 1845}
+  - {names: [Avenida Simón Bolívar (Reina)], from: 1735, stone: 1835}
+  - {names: [Avenida Salvador Allende (Carlos III)], from: 1836, stone: 1836}
+  - {names: [San Lázaro], from: 1580, stone: 1840, within: [[23.1460, -82.3570], [23.1460, -82.3825], [23.1370, -82.3825], [23.1370, -82.3570]]}
+  - {names: [Avenida de Italia (Galiano), Padre Varela (Belascoaín), Infanta], from: 1800, stone: 1842}
+  - {names: [Paseo de Martí (Paseo del Prado)], from: 1772, stone: 1834}
+
+canals: []
+
+avenues:
+  - {name: Paseo del Prado, from: 1834, points: [[23.1445, -82.3583], [23.1386, -82.3593]]}
+  - {name: Paseo de Tacón, from: 1836, points: [[23.1318, -82.3705], [23.1309, -82.3795]]}
+  - {name: Calle Línea, from: 1890, points: [[23.1445, -82.3850], [23.1325, -82.4070]]}
+  - {name: Avenida de los Presidentes, from: 1905, points: [[23.1450, -82.3955], [23.1350, -82.3870]]}
+  - {name: Paseo, from: 1905, points: [[23.1405, -82.4025], [23.1300, -82.3925]]}
+  - {name: Calle 17, from: 1905, points: [[23.1432, -82.3840], [23.1300, -82.4060]]}
+  - {name: Quinta Avenida, from: 1922, points: [[23.1285, -82.4125], [23.1150, -82.4330], [23.1050, -82.4440], [23.0935, -82.4600]]}
+
+# Quarters whose yards and streets were planted between two years: villas in gardens.
+shaded:
+  - {years: [1890, 1930], areas: [[[23.1455, -82.3870], [23.1445, -82.3960], [23.1385, -82.4060], [23.1290, -82.4100], [23.1250, -82.4055], [23.1330, -82.3910], [23.1400, -82.3830]]]}
+  - {years: [1920, 1960], areas: [[[23.1310, -82.4135], [23.1190, -82.4330], [23.1080, -82.4460], [23.1000, -82.4440], [23.1100, -82.4280], [23.1250, -82.4130]]]}
+  - {years: [1925, 1965], areas: [[[23.0950, -82.4600], [23.0950, -82.4400], [23.0800, -82.4420], [23.0780, -82.4650], [23.0880, -82.4720]]]}
+  - {years: [1840, 1880], areas: [[[23.1165, -82.3795], [23.1120, -82.3880], [23.1085, -82.3900], [23.1088, -82.3850], [23.1125, -82.3780], [23.1165, -82.3725]]]}
+
+quarters:
+  - {name: Straits of Florida, at: [23.1720, -82.3700], kind: water, from: 1000, to: now}
+  - {name: Bay of Havana, at: [23.1300, -82.3410], kind: water, from: 1000, to: now}
+  - {name: Cove of Marimelena, at: [23.1370, -82.3310], kind: water, from: 1000, to: now}
+  - {name: Cove of Guasabacoa, at: [23.1180, -82.3410], kind: water, from: 1000, to: now}
+  - {name: Cove of Atarés, at: [23.1235, -82.3545], kind: water, from: 1000, to: now}
+  - {name: Casiguaguas, at: [23.1235, -82.4112], kind: water, from: 1000, to: 1519}
+  - {name: La Chorrera, at: [23.1235, -82.4112], kind: water, from: 1519, to: 1700}
+  - {name: Almendares, at: [23.1235, -82.4112], kind: water, from: 1700, to: now}
+  - {name: Ejército Rebelde Reservoir, at: [23.0230, -82.3320], kind: water, from: 1970, to: now}
+  - {name: Peña Pobre, at: [23.1425, -82.3555], kind: hill, from: 1519, to: 1900}
+  - {name: Hill of La Cabaña, at: [23.1470, -82.3490], kind: hill, from: 1000, to: now}
+  - {name: Hill of Aróstegui, at: [23.1330, -82.3850], kind: hill, from: 1700, to: 1902}
+  - {name: Taganana, at: [23.1436, -82.3807], kind: hill, from: 1519, to: 1930}
+  - {name: Hill of the Catalans, at: [23.1227, -82.3866], kind: hill, from: 1720, to: 1953}
+  - {name: Guaicanamar, at: [23.1300, -82.3345], kind: quarter, from: 1000, to: 1600}
+  - {name: Intramuros, at: [23.1355, -82.3525], kind: quarter, from: 1674, to: 1863}
+  - {name: La Habana Vieja, at: [23.1355, -82.3525], kind: quarter, from: 1863, to: now}
+  - {name: Guadalupe, at: [23.1310, -82.3650], kind: quarter, from: 1720, to: 1900}
+  - {name: Jesús María, at: [23.1283, -82.3590], kind: quarter, from: 1720, to: now}
+  - {name: San Lázaro, at: [23.1380, -82.3675], kind: quarter, from: 1780, to: 1950}
+  - {name: Barrio Chino, at: [23.1347, -82.3633], kind: quarter, from: 1878, to: now}
+  - {name: Centro Habana, at: [23.1368, -82.3685], kind: quarter, from: 1950, to: now}
+  - {name: El Cerro, at: [23.1140, -82.3815], kind: quarter, from: 1803, to: now}
+  - {name: Jesús del Monte, at: [23.1060, -82.3668], kind: quarter, from: 1690, to: now}
+  - {name: La Víbora, at: [23.0880, -82.3640], kind: quarter, from: 1900, to: now}
+  - {name: Luyanó, at: [23.1062, -82.3545], kind: quarter, from: 1880, to: now}
+  - {name: El Vedado, at: [23.1375, -82.3950], kind: quarter, from: 1859, to: now}
+  - {name: Nuevo Vedado, at: [23.1155, -82.3985], kind: quarter, from: 1950, to: now}
+  - {name: Miramar, at: [23.1190, -82.4240], kind: quarter, from: 1916, to: now}
+  - {name: Cubanacán, at: [23.0880, -82.4490], kind: quarter, from: 1920, to: now}
+  - {name: Marianao, at: [23.0790, -82.4275], kind: quarter, from: 1765, to: now}
+  - {name: Puentes Grandes, at: [23.1010, -82.4045], kind: quarter, from: 1750, to: now}
+  - {name: Regla, at: [23.1285, -82.3335], kind: quarter, from: 1687, to: now}
+  - {name: Casablanca, at: [23.1437, -82.3395], kind: quarter, from: 1762, to: now}
+  - {name: Guanabacoa, at: [23.1258, -82.3045], kind: quarter, from: 1554, to: now}
+  - {name: Cojímar, at: [23.1650, -82.2965], kind: quarter, from: 1649, to: now}
+  - {name: Santa María del Rosario, at: [23.0610, -82.2585], kind: quarter, from: 1732, to: now}
+  - {name: Arroyo Naranjo, at: [23.0365, -82.3680], kind: quarter, from: 1780, to: now}
+  - {name: Alamar, at: [23.1610, -82.2760], kind: quarter, from: 1971, to: now}
+  - {name: Villa Panamericana, at: [23.1570, -82.3060], kind: quarter, from: 1991, to: now}

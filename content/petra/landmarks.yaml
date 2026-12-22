@@ -1,0 +1,368 @@
+# The landmarks of Petra and the places around it, with the recipe each one is drawn from (web/src/city/landmarks.ts knows the shapes).
+# at: its place. turn: the compass direction its front faces. osm: a building of OpenStreetMap, for its outline and place.
+# phases: [from, until, look, and a shape of its own if it changed]. `now` is today, `whole` and `ruin` are looks.
+# rank: 1 shows its name first. evidence: standing, excavated (its plan is known from remains) or inferred (place or plan is debated).
+# A front cut into the rock (`rockcut`) stands at the foot of its cliff, with a piece of cliff drawn around it: `facade` is the front, and the size
+# of the cliff is a guess. Sizes in the texts are published. Other widths and heights are guesses from pictures of the map.
+# Few tombs have an inscription. Where the text gives no source for a date, the first century is the age of most of Petra's great tombs.
+
+# The Treasury and the way in
+- {id: treasury, name: The Treasury, at: [30.32212, 35.45168], turn: 72, rank: 1, evidence: standing,
+   shape: {kind: rockcut, width: 64, depth: 26, height: 62, facade: [25, 39], style: treasury}, phases: [[20, 40, early], [40, now, whole]],
+   built: "early 1st century", text: "Al-Khazneh, 25 metres wide and almost 40 high, cut out of one cliff, probably from the top down. It was a tomb, perhaps of King Aretas IV or his family. The Bedouin believed that a treasure lay in the urn on its top, and shot at it. Graves were found under its court in 2003.", wiki: Al-Khazneh}
+- {id: siq-dam-arch, name: Arch of the Siq, at: [30.32184, 35.46111], turn: 98, rank: 2, evidence: excavated,
+   shape: {kind: arch, width: 9, depth: 3, height: 16, openings: 1}, phases: [[1, 1896, whole]],
+   built: "1st century, fell in 1896", text: "An arch 16 metres high stood over the entrance of the Siq. Travellers of the 19th century drew it. It fell in 1896, and only traces are left on both walls, too small to draw.", wiki: Siq}
+- {id: camel-relief, name: Relief of the camels, at: [30.32235, 35.45561], turn: 190, rank: 3, evidence: standing,
+   shape: {kind: rockcut, width: 16, depth: 8, height: 14, facade: [8, 4], style: cave}, phases: [[50, now, whole]],
+   built: "date unknown", text: "On the wall of the Siq a camel and its drivers are cut, coming home to the city. They are badly worn. The year is a guess.", wiki: Siq}
+- {id: siq-shrine, name: Shrine in the Siq, at: [30.32313, 35.45714], turn: 170, rank: 4, evidence: standing,
+   shape: {kind: rockcut, width: 12, depth: 7, height: 14, facade: [3, 5], style: gable, columns: 2}, phases: [[50, now, whole]],
+   built: "date unknown", text: "Niches with square stones for the gods line the Siq. The largest is framed by two pilasters under a frieze. The year is a guess.", wiki: Siq}
+- {id: obelisk-tomb, name: Obelisk Tomb, at: [30.32134, 35.46319], turn: 325, rank: 1, evidence: standing,
+   shape: {kind: rockcut, width: 28, depth: 18, height: 19, facade: [15, 13], style: obelisks}, phases: [[-40, now, whole]],
+   built: "1st century BCE", text: "Four obelisks and a worn figure between them stand on a tomb by the way to the Siq. Below it lies a hall for feasts with three benches. An inscription across the way, in Greek and Nabataean, names one Abdmankou, who made a tomb for himself and his family.", wiki: Petra}
+- {id: bab-triclinium, name: Bab as-Siq Triclinium, at: [30.32139, 35.46302], turn: 325, rank: 3, evidence: standing,
+   shape: {kind: rockcut, width: 24, depth: 12, height: 13, facade: [14, 10], style: gable, columns: 6}, phases: [[-20, now, whole]],
+   built: "1st century BCE", text: "A hall for feasts in honour of the dead, with benches on three sides, under a front with broken gables.", wiki: Petra}
+- {id: djinn-1, name: Djinn Blocks, at: [30.32220, 35.46424], turn: 190, rank: 1, evidence: standing,
+   shape: {kind: rockcut, width: 8, depth: 8, height: 9, facade: [8, 9], style: crows, free: true}, phases: [[-150, now, whole]],
+   built: "3rd or 2nd century BCE", text: "Cubes of rock cut free on all sides, among the oldest tombs of Petra. Their name comes from the djinns, the spirits.", wiki: Petra}
+- {id: djinn-2, name: Second djinn block, at: [30.32224, 35.46399], turn: 190, rank: 4, evidence: standing,
+   shape: {kind: rockcut, width: 7, depth: 7, height: 7, facade: [7, 7], style: storeys, free: true}, phases: [[-150, now, whole]],
+   built: "3rd or 2nd century BCE", text: "A block tomb with flat pillars cut on its sides.", wiki: Petra}
+- {id: djinn-3, name: Third djinn block, at: [30.32227, 35.46446], turn: 200, rank: 4, evidence: standing,
+   shape: {kind: rockcut, width: 6, depth: 6, height: 6, facade: [6, 6], style: crows, free: true}, phases: [[-150, now, whole]],
+   built: "3rd or 2nd century BCE", text: "The smallest of the three blocks by the road.", wiki: Petra}
+- {id: madras, name: Al-Madras, at: [30.32053, 35.46193], turn: 330, rank: 3, evidence: standing,
+   shape: {kind: rockcut, width: 26, depth: 12, height: 15, facade: [12, 6], style: cave, row: [3, 1]}, phases: [[-50, now, whole]],
+   built: "date unknown", text: "A holy place among the rocks south of the Siq's entrance, with rooms, steps, niches and basins cut into the stone. The year is a guess.", wiki: Nabataean_religion}
+- {id: aqueduct-tunnel, name: Water channel to al-Khubtha, at: [30.33403, 35.46347], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: rockcut, width: 14, depth: 10, height: 9, facade: [3, 3], style: cave}, phases: [[1, now, whole]],
+   built: "date unknown", text: "Channels cut into the rock brought the water of the springs around the mountain of al-Khubtha to the city. Here one runs through a tunnel. The year is a guess.", wiki: Nabataean_architecture}
+
+# The Outer Siq
+- {id: facades, name: Street of Facades, at: [30.32411, 35.44761], turn: 30, rank: 1, evidence: standing,
+   shape: {kind: rockcut, width: 96, depth: 22, height: 40, facade: [90, 32], style: crows, row: [8, 3]}, phases: [[-90, now, whole]],
+   built: "about 1st century BCE", text: "Rows of tombs cut above one another on four levels, crowned with steps like the towers of Assyria. Sand and floods have buried the feet of the lowest.", wiki: Petra}
+- {id: facades-east, name: Tombs of the Outer Siq, at: [30.32431, 35.44934], turn: 275, rank: 4, evidence: standing,
+   shape: {kind: rockcut, width: 60, depth: 18, height: 36, facade: [52, 22], style: crows, row: [5, 2]}, phases: [[-40, now, whole]],
+   built: "date unknown", text: "Tombs on the other side of the gorge, across from the Street of Facades. Their number here and the year are guesses.", wiki: Petra}
+- {id: tomb-825, name: Tomb of the seventeen graves, at: [30.32296, 35.45019], turn: 30, rank: 3, evidence: inferred,
+   shape: {kind: rockcut, width: 26, depth: 16, height: 34, facade: [13, 18], style: steps, columns: 2}, phases: [[30, now, whole]],
+   built: "about 1st century", text: "A front with a great pair of steps on its top, on the way from the Treasury to the theatre. Its exact place here is an estimate.", wiki: Petra}
+- {id: uneishu, name: Tomb of Uneishu, at: [30.32488, 35.44792], turn: 250, rank: 2, evidence: standing,
+   shape: {kind: rockcut, width: 26, depth: 16, height: 26, facade: [13, 17], style: steps, columns: 2}, phases: [[60, now, whole]],
+   built: "date unknown", text: "A tomb with eleven graves above a court of 15 by 12 metres, across from the theatre. In 1896 a slab was found in it with the name of Uneishu, brother of Shaqilat, a minister of the queen. The year is a guess.", wiki: Petra}
+- {id: theatre, name: Theatre, at: [30.32485, 35.44702], turn: 60, rank: 1, evidence: standing,
+   shape: {kind: cavea, diameter: 92, height: 21, orchestra: 25, stage: [44, 7, 9], rose: true},
+   phases: [[25, 363, whole], [363, now, ruin]],
+   built: "under Aretas IV, about 25", text: "Cut out of the rock under Aretas IV, right through a row of older tombs, whose rooms still open above the seats. It held about 8,500 people. The earthquake of 363 broke the stage. It was dug out from 1961.", wiki: Petra_Theater}
+- {id: theatre-tombs, name: Tombs above the theatre, at: [30.32458, 35.44654], turn: 60, rank: 4, evidence: standing,
+   shape: {kind: rockcut, width: 80, depth: 14, height: 36, facade: [70, 8], style: cave, row: [9, 1]}, phases: [[25, now, whole]],
+   built: "before the theatre", text: "The rooms of tombs that lost their fronts when the theatre was cut.", wiki: Petra_Theater}
+- {id: princess-tomb, name: Princess Tomb, at: [30.32479, 35.44911], turn: 275, rank: 4, evidence: standing,
+   shape: {kind: rockcut, width: 22, depth: 14, height: 34, facade: [11, 14], style: steps, columns: 2}, phases: [[40, now, whole]],
+   built: "date unknown", text: "One of the tombs high above the way to the theatre. The year is a guess.", wiki: Petra}
+
+# The Royal Tombs
+- {id: urn-tomb, name: Urn Tomb, at: [30.32757, 35.44903], turn: 275, rank: 1, evidence: standing, earlier: [Tomb of a king, 446],
+   shape: {kind: rockcut, width: 48, depth: 26, height: 52, facade: [17, 26], style: urn, terrace: [21, 11]}, phases: [[45, 70, early], [70, now, whole]],
+   built: "about 70", text: "Named after the urn on its gable, with a court before it on storeys of vaults. It is thought to be a king's tomb, but whose is debated. In 446 or 447 Bishop Jason made its chamber of 19 by 17 metres a church, as an inscription on its wall says.", wiki: Petra}
+- {id: silk-tomb, name: Silk Tomb, at: [30.32806, 35.44912], turn: 283, rank: 2, evidence: standing,
+   shape: {kind: rockcut, width: 30, depth: 20, height: 50, facade: [11, 19], style: steps, columns: 4}, phases: [[60, now, whole]],
+   built: "1st century", text: "A small front with four half columns, named after its rock, which runs in bands of red, white and yellow like watered silk.", wiki: Petra}
+- {id: corinthian-tomb, name: Corinthian Tomb, at: [30.32860, 35.44940], turn: 300, rank: 1, evidence: standing,
+   shape: {kind: rockcut, width: 44, depth: 24, height: 54, facade: [27, 28], style: corinthian, columns: 8}, phases: [[50, 70, early], [70, now, whole]],
+   built: "1st century", text: "28 metres high. Its upper half repeats the Treasury, and its lower half has doors of different sizes. Wind and rain have worn it more than its neighbours.", wiki: Petra}
+- {id: palace-tomb, name: Palace Tomb, at: [30.32918, 35.44977], turn: 300, rank: 1, evidence: standing,
+   shape: {kind: rockcut, width: 66, depth: 28, height: 58, facade: [49, 46], style: storeys, columns: 18}, phases: [[80, 100, early], [100, now, whole]],
+   built: "about 100", text: "The widest of the Royal Tombs, 49 metres wide and 46 high, with four doors below and rows of small columns above. The cliff was too low for it, so a part of its top was built of blocks. It is of the end of the 1st century, perhaps of the time of Rabbel II, the last king.", wiki: Palace_Tomb}
+- {id: florentinus, name: Tomb of Sextius Florentinus, at: [30.33055, 35.45070], turn: 335, rank: 1, evidence: standing,
+   shape: {kind: rockcut, width: 30, depth: 20, height: 40, facade: [12, 17], style: arched, columns: 4}, phases: [[128, now, whole]],
+   built: "127 to 129", text: "The tomb of a Roman governor of Arabia under Hadrian, one of the few in Petra whose owner and age are known. A Latin inscription over the door names him.", wiki: Petra}
+- {id: khubtha-row, name: Tombs under al-Khubtha, at: [30.33091, 35.45134], turn: 330, rank: 4, evidence: standing,
+   shape: {kind: rockcut, width: 62, depth: 18, height: 34, facade: [54, 18], style: crows, row: [6, 2]}, phases: [[1, now, whole]],
+   built: "date unknown", text: "Lesser tombs along the foot of the mountain. Their number here and the year are guesses.", wiki: Petra}
+- {id: carmine, name: Carmine Tomb, at: [30.33156, 35.45223], turn: 325, rank: 3, evidence: standing,
+   shape: {kind: rockcut, width: 26, depth: 16, height: 36, facade: [12, 18], style: steps, columns: 4}, phases: [[60, now, whole]],
+   built: "date unknown", text: "Named after the deep red of its rock. The year is a guess.", wiki: Petra}
+- {id: dorotheos, name: House of Dorotheos, at: [30.33282, 35.45407], turn: 310, rank: 2, evidence: standing,
+   shape: {kind: rockcut, width: 60, depth: 20, height: 34, facade: [44, 11], style: cave, row: [7, 1]}, phases: [[30, 363, whole], [363, now, whole]],
+   built: "date unknown", text: "A large and rich house, partly cut into the rock, with some twenty rooms and two halls for feasts. The name Dorotheos was found in it. The year is a guess.", wiki: Petra}
+- {id: mughar, name: Mughar an-Nasara, at: [30.33575, 35.45442], turn: 42, rank: 2, evidence: standing,
+   shape: {kind: rockcut, width: 60, depth: 18, height: 24, facade: [52, 14], style: crows, row: [6, 1]}, phases: [[1, now, whole]],
+   built: "date unknown", text: "The Caves of the Christians: a quarter of tombs, houses and halls in the rock north of the city, named after crosses cut on their walls. The year is a guess.", wiki: Petra}
+- {id: mughar-south, name: Tombs of Mughar an-Nasara, at: [30.33476, 35.45269], turn: 235, rank: 4, evidence: standing,
+   shape: {kind: rockcut, width: 54, depth: 16, height: 24, facade: [46, 14], style: crows, row: [5, 1]}, phases: [[1, now, whole]],
+   built: "date unknown", text: "More fronts on the side towards the city. Their number here is a guess.", wiki: Petra}
+
+# The street and the temples
+- {id: colonnaded-street, name: Colonnaded Street, at: [30.32912, 35.44354], turn: 7, rank: 1, evidence: excavated,
+   shape: {kind: colonnades, length: 280, width: 6, height: 7, spacing: 5, shops: 6}, phases: [[76, 363, whole], [363, now, ruin]],
+   built: "about 76 to 114", text: "The main street, six metres wide and paved, with columns and shops along its sides. Excavators of the Great Temple date it about 76, others to the first years under Rome. 240 metres of it are left. The columns that stand today were set up again.", wiki: Petra_Roman_Road}
+- {id: temenos-gate, name: Temenos Gate, at: [30.32929, 35.44200], turn: 97, rank: 1, evidence: standing,
+   shape: {kind: arch, width: 20, depth: 5, height: 14, openings: 3}, phases: [[110, 363, whole], [363, now, ruin]],
+   built: "early 2nd century", text: "A gate with three ways between the street and the holy court of Qasr al-Bint. It was built after the end of the first century.", wiki: Petra}
+- {id: great-temple, name: Great Temple, at: [30.32817, 35.44226], turn: 6, rank: 1, evidence: excavated,
+   shape: {kind: nabtemple, width: 28, depth: 42, height: 20, podium: 2, columns: 4, court: [52, 72], colonnades: 3, seats: 600}, phases: [[-20, 363, whole], [363, now, ruin]],
+   built: "from about 25 BCE", text: "The largest building of the city, with its courts 7,560 square metres. A small theatre of some 600 seats was built inside it, so it may have been a council hall and no temple. Capitals with heads of elephants stood in its court. Dug from 1993 by Brown University.", wiki: Great_Temple_(Petra)}
+- {id: qasr-al-bint, name: Qasr al-Bint, at: [30.32949, 35.44012], turn: 18, rank: 1, evidence: standing,
+   shape: {kind: nabtemple, width: 29, depth: 28, height: 23, podium: 4, columns: 4, stands: 0.9}, phases: [[1, 270, whole], [270, now, ruin]],
+   built: "about the turn of the era", text: "The main temple of the city, and its best kept building that was built and not cut: its walls still stand 23 metres high. It was burned about 268 to 272. Its Arabic name means the palace of Pharaoh's daughter.", wiki: Qasr_al-Bint}
+- {id: altar, name: Altar of Qasr al-Bint, at: [30.32986, 35.44027], turn: 198, rank: 3, evidence: excavated,
+   shape: {kind: rock, width: 12, depth: 14, height: 3}, phases: [[1, 363, whole], [363, now, ruin]],
+   built: "about the turn of the era", text: "The altar stood in the open before the temple, once covered with marble. Two stairs led up to it.", wiki: Qasr_al-Bint}
+- {id: exedra, name: Exedra, osm: w115662024, turn: 108, rank: 4, evidence: excavated,
+   shape: {kind: outline, height: 7, wall: marble, roof: flat}, phases: [[165, 270, whole], [270, now, ruin]],
+   built: "2nd century", text: "A building with an apse on the west side of the holy court. The year is a guess.", wiki: Qasr_al-Bint}
+- {id: winged-lions, name: Temple of the Winged Lions, at: [30.33044, 35.44254], turn: 198, rank: 1, evidence: excavated,
+   shape: {kind: nabtemple, width: 19, depth: 20, height: 15, podium: 1, columns: 2, court: [22, 62], colonnades: 1}, phases: [[27, 363, whole], [363, now, ruin]],
+   built: "under Aretas IV", text: "A temple of a goddess, perhaps al-Uzza, with winged lions on the capitals around its altar. Workshops beside it made oils, figures and painted pots. It fell in the earthquake of 363 and has been dug since 1973.", wiki: Temple_of_the_Winged_Lions}
+- {id: garden-pavilion, name: Pavilion of the pool, at: [30.32840, 35.44290], turn: 7, rank: 3, evidence: excavated,
+   shape: {kind: pavilion, width: 11, depth: 14, height: 7, colour: buff}, phases: [[-5, 200, whole], [200, now, ruin]],
+   built: "under Aretas IV", text: "It stood on an island in a pool of 43 by 23 metres, above a garden with terraces, trees and channels: water shown off in a dry land. The garden was dug from 1998. Before that it was called the Lower Market.", wiki: Petra_Pool_and_Garden_Complex}
+- {id: middle-market, name: Middle Market, osm: w115512700, turn: 7, rank: 4, evidence: inferred,
+   shape: {kind: outline, height: 5, wall: rose, roof: earth}, phases: [[60, 363, whole], [363, now, ruin, {kind: outline, height: 1.2, wall: rose, roof: earth}]],
+   built: "date unknown", text: "A terrace above the street, never dug. It is called a market, but its use is unknown. Its height and year are guesses.", wiki: Petra}
+- {id: upper-market, name: Upper Market, osm: w115512701, turn: 7, rank: 3, evidence: inferred,
+   shape: {kind: outline, height: 5, wall: rose, roof: earth}, phases: [[60, 363, whole], [363, now, ruin, {kind: outline, height: 1.2, wall: rose, roof: earth}]],
+   built: "date unknown", text: "A terrace with an arch and a stair up from the street. Its use is unknown, and its height and year are guesses.", wiki: Petra}
+- {id: nymphaeum, name: Nymphaeum, at: [30.32900, 35.44506], turn: 197, rank: 2, evidence: excavated,
+   shape: {kind: hall, width: 40, depth: 9, height: 9, face: columns}, phases: [[140, 363, whole], [363, now, ruin]],
+   built: "after 130", text: "A public fountain where two wadis meet at the head of the street, the only great building here that is surely later than Hadrian's visit. Floods took most of it.", wiki: Nabataean_architecture}
+- {id: royal-palace, name: Royal Palace, osm: w115512693, turn: 187, rank: 3, evidence: inferred,
+   shape: {kind: outline, height: 9, wall: rose, roof: earth}, phases: [[20, 363, whole], [363, now, ruin, {kind: outline, height: 1.2, wall: rose, roof: earth}]],
+   built: "date unknown", text: "Ruins across the wadi from the street are called the Royal Palace on the map. Nobody has shown that the kings lived there. Height and year are guesses.", wiki: Petra}
+- {id: baths, name: Baths, at: [30.32901, 35.44178], turn: 7, rank: 3, evidence: excavated,
+   shape: {kind: rotunda, diameter: 10, height: 8, dome: 7}, phases: [[60, 363, whole], [363, now, ruin]],
+   built: "date unknown", text: "Rooms under a dome beside the Great Temple. Early travellers took them for baths. The year is a guess.", wiki: Petra}
+- {id: baths-hall, name: Hall of the baths, osm: r4640276, turn: 7, rank: 4, evidence: excavated,
+   shape: {kind: outline, height: 5, wall: rose, roof: earth}, phases: [[60, 363, whole], [363, now, ruin, {kind: outline, height: 1.2, wall: rose, roof: earth}]],
+   built: "date unknown", text: "The rooms between the Great Temple and the gate. Height and year are guesses.", wiki: Petra}
+- {id: zibb-firaun, name: Pharaoh's Column, at: [30.32740, 35.44157], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: column, height: 9, diameter: 1.4}, phases: [[1, now, whole]],
+   built: "date unknown", text: "Zibb Firaun, a lone column among fallen drums on the hill of Katute. The building it belonged to has not been dug. The year is a guess.", wiki: Petra}
+- {id: zantur-iv, name: Villa of az-Zantur, osm: w115515467, turn: 33, rank: 2, evidence: excavated,
+   shape: {kind: outline, height: 6, wall: plaster, roof: earth}, phases: [[20, 363, whole], [363, now, ruin, {kind: outline, height: 1.4, wall: travertine, roof: paving}]],
+   built: "about 20", text: "A rich house on top of az-Zantur, with stucco and wall paintings, dug by Swiss archaeologists. People lived in it until the earthquake of 363.", wiki: Petra}
+- {id: zantur-i, name: Houses of az-Zantur, osm: w115515464, turn: 55, rank: 4, evidence: excavated,
+   shape: {kind: outline, height: 4, wall: plaster, roof: earth}, phases: [[20, 419, whole], [419, now, ruin, {kind: outline, height: 1.2, wall: travertine, roof: paving}]],
+   built: "1st century", text: "Terraced houses on the slope south of the street. Some seem to have been lived in after 363, which is an estimate here.", wiki: Petra}
+- {id: zantur-low, name: Lower houses of az-Zantur, osm: w115515460, turn: 39, rank: 4, evidence: excavated,
+   shape: {kind: outline, height: 4, wall: plaster, roof: earth}, phases: [[20, 363, whole], [363, now, ruin, {kind: outline, height: 1.2, wall: travertine, roof: paving}]],
+   built: "date unknown", text: "Foundations of houses at the foot of the hill. Height and year are guesses.", wiki: Petra}
+- {id: conway-tower, name: Conway Tower, at: [30.33292, 35.44451], turn: 320, rank: 2, evidence: inferred,
+   shape: {kind: rotunda, diameter: 24, height: 9, dome: 0}, phases: [[-50, 363, whole], [363, now, ruin]],
+   built: "1st century BCE", text: "A round tower of big rough blocks in the northern city wall, named after Agnes Conway, who dug here in 1929. Its place on the ridge is approximate.", wiki: Petra}
+
+# Churches
+- {id: ridge-church, name: Ridge Church, at: [30.33155, 35.44402], turn: 243, rank: 2, evidence: excavated,
+   shape: {kind: church, width: 14, depth: 19, height: 8}, phases: [[350, 363, whole], [363, 370, ruin], [370, 620, whole], [620, now, ruin]],
+   built: "3rd or 4th century", text: "Thought to be the oldest church of Petra, built of older stones over two family tombs. It was changed after the earthquake of 363.", wiki: Ridge_Church}
+- {id: byzantine-church, name: Byzantine Church, at: [30.33063, 35.44440], turn: 265, rank: 1, evidence: excavated,
+   shape: {kind: church, width: 16, depth: 27, height: 11, atrium: 16}, phases: [[475, 600, whole], [600, 1993, ruin], [1993, now, floor]],
+   built: "second half of the 5th century", text: "A church with three aisles and floors of mosaic: seasons, animals and people. It burned about 600. In December 1993 some 140 burned papyrus rolls were found in a side room: the papers of the family of the deacon Theodoros. A roof has covered it since the excavation.", wiki: Byzantine_Church_(Petra)}
+- {id: petra-church-roof, name: Shelter over the church, at: [30.33063, 35.44436], turn: 265, rank: 4, evidence: standing,
+   shape: {kind: tent, diameter: 30, height: 8}, phases: [[1998, now, whole]],
+   built: "about 1998", text: "A light roof over the mosaics of the Byzantine Church. Its year is a guess.", wiki: Byzantine_Church_(Petra)}
+- {id: blue-chapel, name: Blue Chapel, at: [30.33116, 35.44423], turn: 244, rank: 2, evidence: excavated,
+   shape: {kind: church, width: 11, depth: 15, height: 8}, phases: [[500, 620, whole], [620, now, ruin]],
+   built: "5th or 6th century", text: "A chapel with columns of blue Egyptian granite, taken from an older building. Some of them stand again.", wiki: Byzantine_Church_(Petra)}
+- {id: harun-monastery, name: Monastery of Aaron, at: [30.31718, 35.40415], turn: 286, rank: 1, evidence: excavated,
+   shape: {kind: church, width: 24, depth: 34, height: 10, atrium: 24}, phases: [[480, 749, whole], [749, 1220, whole, {kind: church, width: 16, depth: 24, height: 8}], [1220, now, ruin]],
+   built: "5th century", text: "A church and a house for pilgrims on the shoulder of Aaron's mountain. Baldwin I visited it about 1100, and in 1217 the pilgrim Thietmar still found two Greek monks here.", wiki: Tomb_of_Aaron_(Jordan)}
+
+# The High Place and Wadi Farasa
+- {id: high-place, name: High Place of Sacrifice, at: [30.32148, 35.44699], turn: 270, rank: 1, evidence: standing,
+   shape: {kind: rock, width: 14.5, depth: 6.5, height: 1.2}, phases: [[-50, now, whole]],
+   built: "date unknown", text: "On the top of Jabal al-Madhbah a court of 14.5 by 6.5 metres is cut into the rock, with benches, an altar and a basin. Animals were offered here to the gods. A path with steps in the rock leads up to it. The year is a guess.", wiki: Jebel_al-Madhbah}
+- {id: obelisk-1, name: The two obelisks, at: [30.32034, 35.44800], turn: 250, rank: 2, evidence: standing,
+   shape: {kind: obelisk, height: 6.5, base: false}, phases: [[-50, now, whole]],
+   built: "date unknown", text: "They were not set up. The whole top of the mountain around them was cut away and carried off as stone, six to seven metres deep. They may stand for the gods Dushara and al-Uzza. The year is a guess.", wiki: Jebel_al-Madhbah}
+- {id: obelisk-2, name: Second obelisk, at: [30.32050, 35.44774], turn: 250, rank: 4, evidence: standing,
+   shape: {kind: obelisk, height: 6, base: false}, phases: [[-50, now, whole]],
+   built: "date unknown", text: "Cut from the same rock as the first, some thirty metres away. The year is a guess.", wiki: Jebel_al-Madhbah}
+- {id: madhbah-fort, name: Fort by the High Place, at: [30.32086, 35.44742], turn: 200, rank: 3, evidence: standing,
+   shape: {kind: hall, width: 20, depth: 7, height: 7}, phases: [[1107, 1188, whole], [1188, now, ruin]],
+   built: "Middle Ages", text: "Walls of a small fort by the stair to the High Place. Its age is not known. Some take it for a post of the Crusaders.", wiki: Jebel_al-Madhbah}
+- {id: lion-fountain, name: Lion Fountain, at: [30.32015, 35.44626], turn: 245, rank: 2, evidence: standing,
+   shape: {kind: rockcut, width: 14, depth: 8, height: 8, facade: [4.5, 2.5], style: cave}, phases: [[1, now, whole]],
+   built: "date unknown", text: "A lion 4.5 metres long, cut into the rock beside the stair. Water of a channel above ran out of its mouth. The year is a guess.", wiki: Nabataean_religion}
+- {id: garden-temple, name: Garden Temple, at: [30.32043, 35.44535], turn: 270, rank: 2, evidence: standing,
+   shape: {kind: rockcut, width: 24, depth: 14, height: 16, facade: [8, 7], style: gable, columns: 4}, phases: [[40, now, whole]],
+   built: "1st century", text: "Two free columns between two pillars, before a small room, perhaps the guard's of the great cistern beside it, 28 metres long.", wiki: Nabataean_architecture}
+- {id: soldier-tomb, name: Tomb of the Roman Soldier, at: [30.32086, 35.44479], turn: 290, rank: 1, evidence: standing,
+   shape: {kind: rockcut, width: 32, depth: 18, height: 26, facade: [15, 14], style: gable, columns: 4}, phases: [[60, now, whole]],
+   built: "third quarter of the 1st century", text: "14 metres high, with a man in Roman armour between two others. Their long hair is not that of Romans or Greeks. A court with columns joined the tomb with a banquet hall across from it.", wiki: Tomb_of_the_Roman_Soldier}
+- {id: coloured-triclinium, name: Coloured Triclinium, at: [30.32100, 35.44444], turn: 110, rank: 2, evidence: standing,
+   shape: {kind: rockcut, width: 26, depth: 14, height: 16, facade: [13, 8], style: cave}, phases: [[60, now, whole]],
+   built: "third quarter of the 1st century", text: "The banquet hall of the Soldier's Tomb. It is carved much more richly than the tomb, with half columns and niches along its walls, in rock of many colours. Its place across the court is approximate.", wiki: Tomb_of_the_Roman_Soldier}
+- {id: renaissance-tomb, name: Renaissance Tomb, at: [30.32140, 35.44473], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: rockcut, width: 26, depth: 14, height: 26, facade: [11, 15], style: arched, columns: 2}, phases: [[110, now, whole]],
+   built: "perhaps 2nd century", text: "Named after the arch with three urns over its door, which looks like the work of a later age.", wiki: Petra}
+- {id: broken-pediment, name: Broken Pediment Tomb, at: [30.32167, 35.44470], turn: 272, rank: 3, evidence: standing,
+   shape: {kind: rockcut, width: 24, depth: 14, height: 26, facade: [10, 9], style: gable, columns: 4}, phases: [[50, now, whole]],
+   built: "date unknown", text: "A front whose gable is open in the middle, as on the upper storey of the Treasury. The year is a guess.", wiki: Petra}
+- {id: farasa-triclinium, name: Triclinium of Wadi Farasa, at: [30.32335, 35.44483], turn: 274, rank: 4, evidence: standing,
+   shape: {kind: rockcut, width: 24, depth: 14, height: 22, facade: [11, 9], style: storeys, columns: 4}, phases: [[40, now, whole]],
+   built: "date unknown", text: "A hall for feasts at the way from the High Place to the city. The year is a guess.", wiki: Petra}
+- {id: farasa-row, name: Tombs of Wadi Farasa, at: [30.32239, 35.44478], turn: 272, rank: 4, evidence: standing,
+   shape: {kind: rockcut, width: 66, depth: 16, height: 28, facade: [58, 16], style: crows, row: [6, 2]}, phases: [[-20, now, whole]],
+   built: "date unknown", text: "Tombs line the west side of the mountain. Their number here and the year are guesses.", wiki: Petra}
+- {id: platform, name: Great Platform, osm: w425418526, turn: 100, rank: 2, evidence: excavated,
+   shape: {kind: outline, height: 2, wall: rose, roof: earth}, phases: [[-149, 600, whole], [600, now, ruin, {kind: outline, height: 0.6, wall: rose, roof: earth}]],
+   built: "about 150 BCE", text: "Satellite pictures and drones showed in 2016 a platform of 56 by 49 metres that nobody had described, with a smaller one inside it and a great stair on its east side. It may be of the first time of the city.", wiki: Petra}
+- {id: platform-shrine, name: Building on the platform, at: [30.32010, 35.43900], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: hall, width: 8.5, depth: 8.5, height: 5}, phases: [[-149, 600, whole], [600, now, ruin]],
+   built: "about 150 BCE", text: "A small square building of 8.5 by 8.5 metres that opened to the east. Its height is a guess.", wiki: Petra}
+- {id: snake-monument, name: Snake Monument, at: [30.31689, 35.43187], turn: 345, rank: 2, evidence: standing,
+   shape: {kind: rockcut, width: 7, depth: 7, height: 7, facade: [7, 7], style: urn, free: true}, phases: [[1, now, whole]],
+   built: "date unknown", text: "A coiled snake on a block of rock, on the old way to Aaron's mountain. The year is a guess.", wiki: Petra}
+- {id: snake-tombs, name: Tombs by the Snake Monument, at: [30.31731, 35.43168], turn: 345, rank: 4, evidence: standing,
+   shape: {kind: rockcut, width: 44, depth: 14, height: 14, facade: [36, 8], style: cave, row: [6, 1]}, phases: [[1, now, whole]],
+   built: "date unknown", text: "Caves and block tombs. Bedouin families lived in some of them into our time. The year is a guess.", wiki: Bedul}
+
+# Al-Habis, Umm el-Biyara and Wadi Siyagh
+- {id: habis-castle, name: Al-Habis Castle, at: [30.32925, 35.43842], turn: 90, rank: 1, evidence: standing,
+   shape: {kind: keep, width: 12, depth: 10, height: 9, turret: 2}, phases: [[1116, 1188, whole], [1188, now, ruin]],
+   built: "12th century", text: "A small castle of the Crusaders on the rock above the old city. A stair in the rock leads up to it.", wiki: Petra}
+- {id: unfinished-tomb, name: Unfinished Tomb, at: [30.32927, 35.43945], turn: 80, rank: 2, evidence: standing,
+   shape: {kind: rockcut, width: 32, depth: 16, height: 34, facade: [16, 15], style: treasury}, phases: [[100, now, early]],
+   built: "date unknown", text: "Only its upper part is cut, which suggests that the masons worked from the top down. The year is a guess.", wiki: Petra}
+- {id: columbarium, name: Columbarium, at: [30.32893, 35.43944], turn: 76, rank: 3, evidence: standing,
+   shape: {kind: rockcut, width: 24, depth: 14, height: 32, facade: [12, 10], style: cave}, phases: [[50, now, whole]],
+   built: "date unknown", text: "A room whose walls are covered with small square niches. Whether they held urns or doves nobody knows. The year is a guess.", wiki: Petra}
+- {id: old-museum, name: Old Petra Museum, at: [30.33012, 35.43955], turn: 60, rank: 2, evidence: standing, earlier: [Cave of al-Habis, 1963],
+   shape: {kind: rockcut, width: 34, depth: 16, height: 34, facade: [18, 10], style: cave, row: [3, 1]}, phases: [[50, now, whole]],
+   built: "museum from 1963", text: "A cave hall in the side of al-Habis, where the finds of Petra were shown from 1963. The year of the cave is a guess.", wiki: Old_Petra_Museum}
+- {id: painted-room, name: Painted room of Wadi Siyagh, at: [30.33071, 35.43810], turn: 350, rank: 3, evidence: standing,
+   shape: {kind: rockcut, width: 26, depth: 12, height: 20, facade: [14, 7], style: cave, row: [2, 1]}, phases: [[30, now, whole]],
+   built: "date unknown", text: "Rooms in the rock of Wadi Siyagh, one with paintings of columns and doors on its walls. The year is a guess.", wiki: Petra}
+- {id: siyagh-quarry, name: Quarry of Wadi Siyagh, at: [30.33035, 35.43628], turn: 160, rank: 4, evidence: standing,
+   shape: {kind: rock, width: 40, depth: 22, height: 12}, phases: [[-50, now, whole]],
+   built: "date unknown", text: "Here the Nabataeans cut stone for the city. Its size and year here are guesses.", wiki: Nabataean_religion}
+- {id: biyara-tombs, name: Tombs under Umm el-Biyara, at: [30.32648, 35.43633], turn: 85, rank: 3, evidence: standing,
+   shape: {kind: rockcut, width: 110, depth: 20, height: 46, facade: [98, 20], style: crows, row: [9, 1]}, phases: [[1, now, whole]],
+   built: "date unknown", text: "Large fronts at the foot of the mountain, looking over the city. Their number here and the year are guesses.", wiki: Petra}
+- {id: biyara-cisterns, name: Cisterns of Umm el-Biyara, at: [30.32729, 35.43357], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: basin, width: 7, depth: 7, height: 0.8}, phases: [[-50, now, whole]],
+   built: "date unknown", text: "Umm el-Biyara means the mother of cisterns: bottles cut deep into the rock hold rain on the top. The first settlers may have been Edomites. The year is a guess.", wiki: Nabataean_architecture}
+- {id: biyara-bath, name: Bath on Umm el-Biyara, at: [30.32684, 35.43519], turn: 85, rank: 3, evidence: excavated,
+   shape: {kind: hall, width: 18, depth: 11, height: 6, face: arches}, phases: [[60, 363, whole], [363, now, ruin]],
+   built: "date unknown", text: "A rich bath on the mountain, probably part of a royal residence. German and British archaeologists found it in 2011. Its place on the edge and its year are guesses.", wiki: Petra}
+
+# The Monastery and the way up
+- {id: monastery, name: The Monastery, at: [30.33818, 35.43093], turn: 232, rank: 1, evidence: standing, earlier: [Hall of Obodas, 400],
+   shape: {kind: rockcut, width: 84, depth: 34, height: 62, facade: [48, 47], style: monastery}, phases: [[45, 70, early], [70, now, whole]],
+   built: "middle of the 1st century", text: "Ad Deir, 48 metres wide and 47 high, the largest front of Petra. It was no tomb but perhaps a hall for feasts of a brotherhood of the god-king Obodas. Crosses inside gave it its name. Nearly 800 steps lead up to it.", wiki: Ad_Deir}
+- {id: deir-court, name: Court of the Monastery, at: [30.33796, 35.43060], turn: 232, rank: 4, evidence: excavated,
+   shape: {kind: court, width: 46, depth: 44, height: 4, porch: 3, stone: true, open: true}, phases: [[60, 363, whole], [363, now, ruin, {kind: court, width: 46, depth: 44, height: 2, porch: 3, stone: true, open: true}]],
+   built: "1st century", text: "Remains of a wall and a row of columns show that the ground before the front was a walled court. Its size here is a guess.", wiki: Ad_Deir}
+- {id: tomb-468, name: Tomb 468, at: [30.33948, 35.42610], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: rockcut, width: 26, depth: 14, height: 22, facade: [12, 13], style: gable, columns: 4}, phases: [[60, now, whole]],
+   built: "date unknown", text: "A front on the edge of the mountains behind the Monastery, over the drop to the Araba. The year is a guess.", wiki: Petra}
+- {id: lion-triclinium, name: Tomb of the Lions, at: [30.33504, 35.43872], turn: 86, rank: 2, evidence: standing,
+   shape: {kind: rockcut, width: 22, depth: 12, height: 18, facade: [9, 9], style: gable, columns: 2}, phases: [[50, now, whole]],
+   built: "1st century", text: "Two worn lions guard the door on the way up to the Monastery. A head of Medusa ends the frieze above them on each side.", wiki: Petra}
+- {id: turkmaniyya, name: Turkmaniyya Tomb, at: [30.33702, 35.44662], turn: 97, rank: 1, evidence: standing,
+   shape: {kind: rockcut, width: 34, depth: 16, height: 26, facade: [15, 15], style: steps, columns: 4}, phases: [[40, now, whole]],
+   built: "1st century", text: "The lower half of its front has broken away. Above it is an inscription in Nabataean, which William Bankes copied in 1818. Few tombs of Petra have one.", wiki: Nabataean_religion}
+- {id: turkmaniyya-row, name: Tombs of Wadi Turkmaniyya, at: [30.33476, 35.44477], turn: 75, rank: 4, evidence: standing,
+   shape: {kind: rockcut, width: 70, depth: 16, height: 20, facade: [60, 12], style: crows, row: [6, 1]}, phases: [[1, now, whole]],
+   built: "date unknown", text: "Tombs along the northern way out of the city. Their number here and the year are guesses.", wiki: Petra}
+
+# Jabal Harun
+- {id: tomb-of-aaron, name: Tomb of Aaron, at: [30.31698, 35.40638], turn: 253, rank: 1, evidence: standing,
+   shape: {kind: qubba, width: 10, depth: 8, height: 5, drum: [6, 6], dome: {diameter: 6, top: 9.5}}, phases: [[1320, now, whole]],
+   built: "renewed in 1319 or 1320", text: "The shrine of the prophet Harun, Aaron the brother of Moses, on the highest top near Petra, about 1,350 metres up. An inscription dates it to 719 of the Hijra, under Sultan al-Nasir Muhammad. Jews, Christians and Muslims have all looked for Aaron's grave here.", wiki: Tomb_of_Aaron_(Jordan)}
+
+# Beidha, Little Petra and the north
+- {id: little-petra-temple, name: Temple of Little Petra, at: [30.37436, 35.44987], turn: 345, rank: 2, evidence: standing,
+   shape: {kind: rockcut, width: 26, depth: 14, height: 30, facade: [9, 12], style: gable, columns: 2}, phases: [[30, now, whole]],
+   built: "1st century", text: "A hall behind a porch with columns under a gable, on the south wall of the first court of Little Petra. It may have been a temple.", wiki: Little_Petra}
+- {id: little-petra, name: Little Petra, at: [30.37424, 35.44859], turn: 180, rank: 1, evidence: standing,
+   shape: {kind: rockcut, width: 60, depth: 14, height: 26, facade: [50, 9], style: cave, row: [6, 1]}, phases: [[30, now, whole]],
+   built: "1st century", text: "Siq al-Barid, the cold gorge: three open places joined by a canyon of 450 metres, with halls and houses in its walls. It was a suburb of Petra, probably for traders with their caravans.", wiki: Little_Petra}
+- {id: painted-house, name: Painted House, at: [30.37406, 35.44827], turn: 2, rank: 2, evidence: standing,
+   shape: {kind: rockcut, width: 26, depth: 12, height: 26, facade: [11, 9], style: cave}, phases: [[40, now, whole]],
+   built: "1st century", text: "A dining room up a stair, with vines, birds and children with wings painted on its ceiling. Soot of Bedouin fires hid them until they were cleaned by 2010.", wiki: Little_Petra}
+- {id: beidha-temple, name: Shrine east of Beidha, at: [30.37082, 35.44884], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: hall, width: 9, depth: 7, height: 2.5}, phases: [[-7000, -6500, whole]],
+   built: "7th millennium BCE", text: "A building some metres east of the village, perhaps for worship. No image of a god was found in it. Its place and height are approximate.", wiki: Beidha_(archaeological_site)}
+- {id: beidha-houses, name: Rebuilt houses of Beidha, at: [30.37050, 35.44701], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: hall, width: 12, depth: 7, height: 3}, phases: [[2011, now, whole]],
+   built: "about 2011", text: "A project of 2010 planned to show visitors how the first farmers lived. These copies of their houses stand by the excavation. Place and year are approximate.", wiki: Beidha_(archaeological_site)}
+- {id: ammarin-camp, name: Ammarin Camp, at: [30.38155, 35.44951], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: tent, diameter: 24, height: 4}, phases: [[2000, now, whole]],
+   built: "date unknown", text: "Tents for visitors north of Little Petra, run by Bedouin. The year is a guess.", wiki: Little_Petra}
+- {id: baja, name: Ba'ja, at: [30.41341, 35.46129], turn: 200, rank: 3, evidence: excavated,
+   shape: {kind: rock, width: 50, depth: 34, height: 3}, phases: [[-6500, now, whole]],
+   built: "about 7000 BCE", text: "A village of early farmers on a shelf between gorges, reached only by climbing through a canyon. Some 600 people may have lived here.", wiki: Ba'ja}
+
+# Sabra
+- {id: sabra-theatre, name: Theatre of Sabra, at: [30.27757, 35.41354], turn: 330, rank: 1, evidence: standing,
+   shape: {kind: cavea, diameter: 42, height: 11, orchestra: 14, rose: true}, phases: [[60, 363, whole], [363, now, ruin]],
+   built: "1st century", text: "A small theatre in a Nabataean town eight kilometres south of Petra. Léon de Laborde found it in 1828.", wiki: Wadi_Sabra_(river)}
+
+# The Crusaders and the villages
+- {id: wuayra, name: Al-Wu'ayra Castle, at: [30.33277, 35.46573], turn: 158, rank: 1, evidence: standing,
+   shape: {kind: fort, wall: 7, light: true, square: true, towers: [[30.33210, 35.46540, 8, 12], [30.33215, 35.46588, 8, 11], [30.33278, 35.46605, 7, 10], [30.33342, 35.46615, 8, 12], [30.33348, 35.46571, 7, 10], [30.33278, 35.46542, 7, 10]]},
+   phases: [[1107, 1189, whole], [1189, now, ruin]],
+   built: "founded by Baldwin I, after 1100", text: "Li Vaux Moyse, the castle of the Valley of Moses, with a valley all around it. Its gatehouse is hollowed out of a single rock beside the bridge. Saladin's army took it in 1188. Then it was left.", wiki: Wu'ayra_Castle}
+- {id: wuayra-gate, name: Gatehouse of al-Wu'ayra, at: [30.33189, 35.46551], turn: 150, rank: 3, evidence: standing,
+   shape: {kind: rockcut, width: 9, depth: 8, height: 9, facade: [9, 9], style: cave, free: true}, phases: [[1107, now, whole]],
+   built: "after 1100", text: "A room cut into a pillar of rock at the end of the bridge. Whoever wanted to enter had to walk through it.", wiki: Wu'ayra_Castle}
+- {id: wuayra-church, name: Church of al-Wu'ayra, at: [30.33331, 35.46578], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: hall, width: 6, depth: 13, height: 6, apse: true}, phases: [[1107, 1189, whole], [1189, now, ruin]],
+   built: "after 1100", text: "A church with one hall of 13 by 6 metres in the north-western corner of the castle.", wiki: Wu'ayra_Castle}
+- {id: ain-musa, name: Spring of Moses, at: [30.32512, 35.49747], turn: 250, rank: 1, evidence: standing,
+   shape: {kind: qubba, width: 9, depth: 7, height: 3.5, drum: [4, 4.2], dome: {diameter: 3.6, top: 6}}, phases: [[1975, now, whole]],
+   built: "house over the spring of our time", text: "Ain Musa, where Moses is said to have struck water from the rock. The Nabataeans led it to Petra in channels. The low house with domes over it is modern, and its year is a guess.", wiki: Wadi_Musa}
+- {id: nawafla-cistern, name: Cistern of Khirbat an-Nawafla, at: [30.32764, 35.48676], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: basin, width: 15, depth: 15, height: 0.8}, phases: [[-40, 1400, whole], [1400, now, whole, {kind: basin, width: 15, depth: 15, height: 0.6, dry: true}]],
+   built: "1st century BCE", text: "The village's cistern, 15 by 15 metres, held more than 530 cubic metres. One of the oldest known olive presses of the Nabataeans was found nearby. When the cistern fell dry is a guess.", wiki: Khirbat_an-Nawafla}
+- {id: nawafla-church, name: Church of an-Nawafla, at: [30.32728, 35.48780], turn: 270, rank: 4, evidence: inferred,
+   shape: {kind: church, width: 11, depth: 17, height: 8}, phases: [[450, 750, whole], [750, 1300, ruin]],
+   built: "5th or 6th century", text: "Carved crosses and a large building point to a church in the village. Its place, size and year here are guesses.", wiki: Khirbat_an-Nawafla}
+- {id: beit-zaman, name: Beit Zaman, at: [30.32681, 35.48723], turn: 200, rank: 3, evidence: standing,
+   shape: {kind: hall, width: 44, depth: 14, height: 7, face: arches}, phases: [[2003, now, whole]],
+   built: "after 2000", text: "The village of the Nawafla was left in 1975. After the excavations of 1997 to 2000 its houses became a hotel. The year is a guess.", wiki: Khirbat_an-Nawafla}
+- {id: taybet-zaman, name: Taybet Zaman, at: [30.25483, 35.45987], turn: 270, rank: 2, evidence: standing,
+   shape: {kind: hall, width: 40, depth: 12, height: 6, face: arches}, phases: [[1880, 1965, whole], [1965, 1994, ruin], [1994, now, whole]],
+   built: "19th century, hotel since the 1990s", text: "The old stone village of Taybeh. Its people moved to new houses in the 1960s, and the old ones became a hotel. The years are approximate.", wiki: Taybeh,_Petra}
+
+# Our time
+- {id: nazzal, name: Nazzal's Camp, osm: w856914133, turn: 23, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 6, wall: travertine, roof: flat}, phases: [[1943, now, whole]],
+   built: "date unknown", text: "An early hotel for visitors, beside Qasr al-Bint. Today it serves archaeologists. The year is a guess.", wiki: Petra}
+- {id: guest-house, name: Petra Guest House, osm: w41022794, turn: 120, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: travertine, roof: flat}, phases: [[1978, now, whole]],
+   built: "date unknown", text: "The hotel at the gate of the park. The year is a guess.", wiki: Petra}
+- {id: crowne-plaza, name: Crowne Plaza, osm: w92732371, turn: 190, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, roof: flat}, phases: [[1985, now, whole]],
+   built: "date unknown", text: "A hotel above the visitor centre. In 1991 Wadi Musa had four hotels, in 2019 forty-five. The year of this one is a guess.", wiki: Tourism_in_Jordan}
+- {id: movenpick, name: Mövenpick Resort Petra, osm: w330741818, turn: 250, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: flat}, phases: [[1996, now, whole]],
+   built: "1996", text: "A large hotel by the gate of the park, opened in 1996. Its architect was Rasem Badran.", wiki: Mövenpick_Resort_Petra}
+- {id: nabataean-castle, name: Grand Mercure Petra, osm: w303936539, turn: 300, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: travertine, roof: flat}, phases: [[1999, now, whole]],
+   built: "date unknown", text: "A hotel on the edge of the high land south of Wadi Musa, long called Mövenpick Nabataean Castle and now Grand Mercure. The year is a guess.", wiki: Tourism_in_Jordan}
+- {id: marriott, name: Petra Marriott, osm: w92736725, turn: 273, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 17, wall: travertine, roof: flat}, phases: [[1998, now, whole]],
+   built: "date unknown", text: "One of the hotels along the road to Taybeh. The year is a guess.", wiki: Tourism_in_Jordan}
+- {id: grand-view, name: Grand View Hotel, osm: w303608606, turn: 271, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: flat}, phases: [[1997, now, whole]],
+   built: "date unknown", text: "A hotel on the scenic road above Petra. The year is a guess.", wiki: Tourism_in_Jordan}
+- {id: visitor-centre, name: Visitor Centre, osm: w331738634, turn: 172, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 6, wall: travertine, roof: flat}, phases: [[2013, now, whole]],
+   built: "date unknown", text: "Here visitors buy their tickets. In 2019 more than a million came, the most until then. The year of the building is a guess.", wiki: Petra}
+- {id: petra-museum, name: Petra Museum, osm: w156571190, turn: 231, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 9, wall: concrete, roof: flat}, phases: [[2019, now, whole]],
+   built: "2019", text: "1,800 square metres about Petra and its people, beside the visitor centre. Built with help from Japan and opened in April 2019.", wiki: Petra}
+- {id: great-mosque, name: Great Mosque of Wadi Musa, osm: w92785451, turn: 344, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 9, wall: travertine, roof: flat, minarets: [{at: [15, 12], height: 32}]}, phases: [[1980, now, whole]],
+   built: "date unknown", text: "The main mosque of the town, on the square in its middle. Year, height and the minaret's place are guesses.", wiki: Wadi_Musa}
+- {id: solar-farm, name: Solar field of Umm Sayhoun, at: [30.34307, 35.45188], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: basin, width: 40, depth: 30, height: 0.8, dry: true}, phases: [[2012, now, whole]],
+   built: "date unknown", text: "Panels beside the village of the Bedul. The year is a guess.", wiki: Bedul}

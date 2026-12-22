@@ -1,0 +1,432 @@
+# The landmarks of Syracuse and its surroundings (derivations/city/landmarks.py says what each field means). Dates and sizes
+# are from the articles named with each. Where a place or a form is a guess, the text says so. `osm` takes the outline of
+# the map, and `at` a place.
+
+# Before the Greeks
+- {id: stentinello, name: "Village of Stentinello", at: [37.11360, 15.23930], turn: 60, rank: 2, evidence: excavated,
+   shape: {kind: steps, width: 3, depth: 3, height: 0.4}, phases: [[5500 BCE, 4400 BCE, whole], [1890, now, ruin]], built: "about 6000 to 5000 BCE",
+   text: "One of the first farming villages of Sicily, inside an oval ditch cut into the rock. Its pottery, pressed with patterns before it was fired, gave its name to a whole culture.", wiki: "Stentinello_culture"}
+- {id: thapsos-village, name: "Village of Thapsos", at: [37.15600, 15.22950], turn: 180, rank: 1, evidence: excavated,
+   shape: {kind: kancha, width: 26, depth: 22, height: 3, rooms: 3}, phases: [[1400 BCE, 1150 BCE, whole], [1968, now, ruin]], built: "middle Bronze Age",
+   text: "A port of the Bronze Age on a flat peninsula, with round huts and later houses in rows round paved courts. Pots from Mycenaean Greece and Malta lay in its rock tombs.", wiki: "Thapsos"}
+- {id: thapsos-tombs, name: "Tombs of Thapsos", at: [37.15300, 15.23500], turn: 70, rank: 4, evidence: excavated,
+   shape: {kind: rock, width: 60, depth: 25, height: 2.5}, phases: [[1500 BCE, now, whole]], built: "middle Bronze Age",
+   text: "Round rooms cut into the low rock of the peninsula, where whole families lay. Paolo Orsi dug them out in 1894 and 1895.", wiki: "it:Thapsos"}
+
+# Temples
+- {id: temple-of-apollo, name: "Temple of Apollo", at: [37.06392, 15.29307], turn: 95, rank: 1, evidence: excavated,
+   shape: {kind: greek, width: 21.5, depth: 55.4, step: 1.5, column: 8, front: 6, side: 17, stone: poros, painted: true},
+   phases: [[580 BCE, 500, whole], [500, 1558, whole, {kind: church, width: 22, depth: 55, height: 12}], [1558, 1890, whole, {kind: block, width: 24, depth: 56, height: 11, style: plaster, roof: hip}],
+     [1890, now, ruin, {kind: greek, width: 21.5, depth: 55.4, step: 1.5, column: 8, front: 6, side: 17, stone: poros, gap: [0.1, 1], standing: 2}]], built: "early 6th century BCE",
+   text: "One of the oldest great stone temples of the Greek West, with 42 columns each cut from one block. An inscription on its step names the builder. It became a church, a mosque, a church again and a Spanish barracks, and was found again about 1890.", wiki: "Temple_of_Apollo_(Syracuse)"}
+- {id: cathedral, name: "Cathedral of Syracuse", earlier: ["Temple of Athena", 600], osm: w44683104, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: toscana, width: 24, depth: 78, height: 19, front: stone},
+   phases: [[474 BCE, 600, whole, {kind: greek, width: 22, depth: 55, step: 1, column: 8.6, front: 6, side: 14, painted: true}],
+     [600, 1693, whole, {kind: church, width: 24, depth: 72, height: 15}], [1693, 1754, early, {kind: church, width: 24, depth: 72, height: 15}], [1754, now, whole]], built: "about 474 to 460 BCE, a church since the 7th century, the front 1725 to 1753",
+   text: "Gelon's family built the temple after the victory at Himera in 480 BCE. In the 7th century the gaps between its columns were walled up to make a church, and the columns still stand in its walls. It was a mosque after 878. The front by Andrea Palma replaced one that fell in 1693.", wiki: "Cathedral_of_Syracuse"}
+- {id: artemision, name: "Ionic Temple", at: [37.05990, 15.29405], turn: 90, rank: 2, evidence: excavated,
+   shape: {kind: greek, width: 25, depth: 59, step: 1.2, column: 4, front: 6, side: 16, order: ionic, open: true}, phases: [[530 BCE, 485 BCE, early], [485 BCE, 300, ruin, {kind: greek, width: 25, depth: 59, step: 1.2, column: 4, front: 6, side: 16, order: ionic, gap: [0, 1], standing: 3}]], built: "second half of the 6th century BCE, never finished",
+   text: "A temple 59 metres long beside that of Athena, probably of Artemis. It was one of the few Ionic temples in the West and was left unfinished. Its base lies under the town hall.", wiki: "it:Artemision_di_Siracusa"}
+- {id: olympieion, name: "Temple of Olympian Zeus", at: [37.05161, 15.25733], turn: 98, rank: 1, evidence: excavated,
+   shape: {kind: greek, width: 20.5, depth: 60, step: 1.5, column: 8, front: 6, side: 17, stone: poros, painted: true},
+   phases: [[575 BCE, 500, whole], [500, now, ruin, {kind: greek, width: 20.5, depth: 60, step: 1.5, column: 8, front: 6, side: 17, stone: poros, gap: [0, 1], standing: 1}]], built: "early 6th century BCE",
+   text: "A Doric temple outside the city, on a rise by the Ciane. Armies that besieged Syracuse camped near it more than once. Two of its columns still stand.", wiki: "it:Tempio_di_Zeus_(Siracusa)"}
+- {id: demeter-kore, name: "Sanctuary of Demeter and Kore", at: [37.07336, 15.28567], turn: 95, rank: 2, evidence: excavated,
+   shape: {kind: court, width: 34, depth: 40, height: 3.5, porch: 0}, phases: [[450 BCE, 212 BCE, whole], [1975, now, ruin]], built: "5th century BCE",
+   text: "A holy place of Demeter and her daughter in Achradina, dug out beside Piazza della Vittoria. Thousands of small clay figures of women with a torch and a piglet were found here.", wiki: "it:Acradina"}
+- {id: temple-gymnasium, name: "Roman Gymnasium", at: [37.06764, 15.28050], turn: 90, rank: 2, evidence: excavated,
+   shape: {kind: court, width: 50, depth: 60, height: 6, porch: 5}, phases: [[70, 450, whole], [1864, now, ruin]], built: "second half of the 1st century",
+   text: "A court of columns, 60 by 50 metres, with a small theatre and a temple of marble inside. It was called a gymnasium when it was found in 1864, but nobody knows for sure what it was for.", wiki: "it:Ginnasio_romano"}
+- {id: temple-in-gymnasium, name: "Temple in the Roman Gymnasium", at: [37.06757, 15.28040], turn: 90, rank: 4, evidence: excavated,
+   shape: {kind: temple, width: 10, depth: 17.5, podium: 2, column: 6, front: 4, standing: 0}, phases: [[70, 450, whole], [1864, now, ruin]], built: "second half of the 1st century",
+   text: "A temple of marble on a high base, perhaps for gods from the East. Its back was the stage of the small theatre.", wiki: "it:Ginnasio_romano"}
+
+# Neapolis: theatre, altar, amphitheatre and quarries
+- {id: greek-theatre, name: "Greek Theatre", at: [37.07585, 15.27515], turn: 175, rank: 1, evidence: excavated,
+   shape: {kind: cavea, diameter: 138, height: 26, orchestra: 22, angle: 180, stage: [48, 9, 9]},
+   phases: [[470 BCE, 238 BCE, early, {kind: cavea, diameter: 90, height: 18, orchestra: 20, angle: 170, stage: [28, 7, 5]}], [238 BCE, 450, whole], [450, 1526, ruin], [1526, now, ruin, {kind: cavea, diameter: 105, height: 18, orchestra: 22, angle: 180}]], built: "5th century BCE, rebuilt under Hieron II between 238 and 215 BCE",
+   text: "Among the largest theatres of the Greek world, 138 metres wide and cut into the hill. Aeschylus had plays put on here. The Spanish took the upper rows and the stage for their walls. Greek plays are given in it again since 1914.", wiki: "Greek_Theatre_of_Syracuse"}
+- {id: altar-of-hieron, name: "Altar of Hieron", at: [37.07437, 15.27725], turn: 247, rank: 1, evidence: excavated,
+   shape: {kind: block, width: 198, depth: 22.8, height: 11, style: marble}, phases: [[235 BCE, 400, whole], [400, 1530, ruin, {kind: block, width: 198, depth: 22.8, height: 6, style: marble}], [1530, now, ruin, {kind: steps, width: 198, depth: 22.8, height: 1.6}]], built: "3rd century BCE, under Hieron II",
+   text: "The longest altar known from the Greek world, about 198 metres. Whole herds of bulls were offered at such feasts to Zeus of freedom. The Spanish carried its blocks away in the 16th century, and the base cut in the rock is left.", wiki: "Altar_of_Hieron"}
+- {id: nymphaeum, name: "Cave of the Nymphaeum", at: [37.07650, 15.27515], turn: 175, rank: 3, evidence: standing,
+   shape: {kind: stoa, width: 48, depth: 8, height: 6, stone: poros}, phases: [[238 BCE, 400, whole], [400, now, ruin]], built: "cut into the rock above the theatre",
+   text: "Water of the Greek aqueduct still runs out of this cave above the theatre. Statues of the Muses stood at its mouth, and actors are thought to have met here.", wiki: "it:Grotta_del_Ninfeo"}
+- {id: street-of-tombs, name: "Street of the Tombs", at: [37.07735, 15.27600], turn: 100, rank: 4, evidence: standing,
+   shape: {kind: trench, width: 8, depth: 90, height: 3}, phases: [[240 BCE, now, whole]], built: "Greek, reused by the Byzantines",
+   text: "A road cut 150 metres through the rock behind the theatre. Its walls are full of niches for the dead who were honoured as heroes, and of later Christian tombs.", wiki: "it:Via_dei_Sepolcri"}
+- {id: roman-amphitheatre, name: "Roman Amphitheatre", at: [37.07422, 15.27922], turn: 314, rank: 1, evidence: excavated,
+   shape: {kind: amphitheatre, length: 140, width: 119, height: 15, arena: [70, 40], storeys: 1}, phases: [[30, 440, whole], [440, 1530, ruin], [1839, now, ruin, {kind: amphitheatre, length: 140, width: 119, height: 7, arena: [70, 40], storeys: 1}]], built: "early Empire, 1st century",
+   text: "Half cut into the rock and half built, about 140 by 119 metres, one of the largest of the Roman world. The Spanish used its upper parts as a quarry. It was cleared in 1839.", wiki: "Roman_amphitheatre_of_Syracuse"}
+- {id: augustan-arch, name: "Arch of Augustus", at: [37.07355, 15.28020], turn: 120, rank: 4, evidence: excavated,
+   shape: {kind: arch, width: 10, depth: 6, height: 13, openings: 1}, phases: [[20 BCE, 500, whole], [1950, now, ruin, {kind: steps, width: 10, depth: 6, height: 1}]], built: "time of Augustus",
+   text: "An arch over the road from Achradina to the theatre, about 13 metres high. Only its foundations are left near the amphitheatre.", wiki: "it:Arco_augusteo_di_Siracusa"}
+- {id: ear-of-dionysius, name: "Ear of Dionysius", at: [37.07660, 15.27605], turn: 150, rank: 1, evidence: standing,
+   shape: {kind: rock, width: 26, depth: 45, height: 7}, phases: [[450 BCE, now, whole]], built: "cut as a quarry or a cistern by the Greeks",
+   text: "A cave 65 metres deep and 23 high in the shape of an ear, where a whisper sounds loud. The painter Caravaggio gave it its name in 1608, from a tale that the tyrant listened to his prisoners here.", wiki: "Ear_of_Dionysius"}
+- {id: latomia-paradiso, name: "Latomia del Paradiso", at: [37.07700, 15.27680], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: rock, width: 14, depth: 14, height: 9}, phases: [[480 BCE, now, whole]], built: "quarry since the 6th or 5th century BCE",
+   text: "One of the great stone quarries that built the Greek city. Their roofs fell long ago, and lemons and laurels grow in them now.", wiki: "it:Parco_archeologico_della_Neapolis"}
+- {id: latomia-cappuccini, name: "Latomia dei Cappuccini", at: [37.07945, 15.29560], turn: 180, rank: 1, evidence: standing,
+   shape: {kind: rock, width: 12, depth: 12, height: 14}, phases: [[550 BCE, now, whole]], built: "quarry since the 6th century BCE",
+   text: "The largest quarry of Syracuse, 23,000 square metres between walls up to 40 metres high. Athenian prisoners of 413 BCE were kept in quarries like this one, and most died. The Capuchins made it a garden.", wiki: "it:Latomia_dei_Cappuccini"}
+- {id: latomia-philosopher, name: "Quarry of the Philosopher", at: [37.09020, 15.23150], turn: 200, rank: 3, evidence: standing,
+   shape: {kind: rock, width: 24, depth: 16, height: 6}, phases: [[402 BCE, now, whole]], built: "402 to 397 BCE",
+   text: "The quarry on the plateau that gave stone for Euryalus and the walls. It is said that Dionysius locked up the poet Philoxenus here for not liking his verses.", wiki: "it:Latomia_del_Filosofo"}
+- {id: grotticelle, name: "Necropolis of the Grotticelle", at: [37.07830, 15.28063], turn: 160, rank: 3, evidence: excavated,
+   shape: {kind: rock, width: 40, depth: 18, height: 4}, phases: [[450 BCE, now, whole]], built: "Greek, Roman and Byzantine",
+   text: "Rock tombs beside the quarries. One with a gable is shown as the tomb of Archimedes, but it is a Roman tomb of a later time. Cicero found the real one overgrown in 75 BCE, and it is lost.", wiki: "it:Tomba_di_Archimede"}
+- {id: fusco, name: "Necropolis of Fusco", at: [37.07150, 15.26600], turn: 180, rank: 4, evidence: excavated,
+   shape: {kind: rock, width: 30, depth: 20, height: 1.5}, phases: [[720 BCE, 200 BCE, whole]], built: "from the end of the 8th century BCE",
+   text: "The first cemetery of the Greek city, by the road to the west. Its oldest graves help to date the founding of Syracuse.", wiki: "it:Siracusa_(città_antica)"}
+- {id: greek-baths, name: "Greek Baths", at: [37.07947, 15.27630], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 24, depth: 24, height: 5, atria: [[0, 0, 5, 5]]}, phases: [[250 BCE, 212 BCE, whole], [1933, now, ruin]], built: "middle of the 3rd century BCE",
+   text: "A public bath with two round rooms, where people sat in small tubs along the wall. It was found in 1933.", wiki: "it:Bagni_greci_di_Siracusa"}
+
+# The harbours, the walls and Euryalus
+- {id: arsenal, name: "Arsenal of Dionysius", at: [37.06950, 15.28960], turn: 152, rank: 2, evidence: excavated,
+   shape: {kind: sheds, width: 90, depth: 42, height: 7, count: 14}, phases: [[404 BCE, 212 BCE, whole]], built: "404 BCE",
+   text: "Dionysius had 160 roofed sheds built for his warships round the harbour, most of them for two ships each. Slots cut in the rock for the ships were found near the Small Harbour.", wiki: "it:Arsenale_greco_di_Siracusa"}
+- {id: arsenal-west, name: "Ship Sheds of the Small Harbour", at: [37.06800, 15.28830], turn: 100, rank: 4, evidence: inferred,
+   shape: {kind: sheds, width: 90, depth: 40, height: 7, count: 14}, phases: [[404 BCE, 212 BCE, whole]], built: "404 BCE",
+   text: "More of the 160 ship sheds of Dionysius. Where most of them stood is not known, and this row is a guess.", wiki: "it:Arsenale_greco_di_Siracusa"}
+- {id: euryalus, name: "Euryalus Fortress", osm: w281730580, turn: 270, rank: 1, evidence: excavated,
+   shape: {kind: fort, wall: 9, square: true, towers: [[37.09138, 15.22245, 5, 13], [37.09131, 15.22245, 5, 13], [37.09124, 15.22245, 5, 13], [37.09117, 15.22245, 5, 13], [37.09110, 15.22245, 5, 13], [37.09118, 15.22322, 8, 11], [37.09158, 15.22320, 7, 11]]},
+   phases: [[401 BCE, 212 BCE, whole], [212 BCE, now, ruin, {kind: fort, wall: 3, square: true, towers: [[37.09138, 15.22245, 5, 9], [37.09131, 15.22245, 5, 7], [37.09124, 15.22245, 5, 9], [37.09117, 15.22245, 5, 8], [37.09110, 15.22245, 5, 6], [37.09118, 15.22322, 8, 4], [37.09158, 15.22320, 7, 4]]}]], built: "402 to 397 BCE, rebuilt until the time of Hieron II",
+   text: "The fort of Dionysius at the highest point of the walls, where the plateau is narrowest. Five great towers for catapults stood behind three ditches cut in the rock, joined by tunnels. In 212 BCE its commander gave it up to the Romans without a fight.", wiki: "Euryalus_fortress"}
+- {id: euryalus-ditch, name: "Ditches of Euryalus", at: [37.09122, 15.22205], turn: 270, rank: 4, evidence: standing,
+   shape: {kind: trench, width: 17, depth: 60, height: 6}, phases: [[401 BCE, now, whole]], built: "4th and 3rd centuries BCE",
+   text: "The inner of three ditches before the fort, up to 9 metres deep, with the piers of a drawbridge.", wiki: "it:Castello_Eurialo"}
+- {id: hexapylon, name: "Hexapylon", at: [37.10240, 15.26580], turn: 335, rank: 2, evidence: inferred,
+   shape: {kind: gate, width: 30, depth: 12, height: 9, tower: 13}, phases: [[401 BCE, 200 BCE, whole]], built: "402 BCE",
+   text: "The main gate of the north, on the road to Leontini and Catania. Here the men of Marcellus climbed the wall in the night of a feast of Artemis in 212 BCE. The gate stood near Scala Greca, but its exact place is not known.", wiki: "it:Mura_dionigiane"}
+- {id: trypylon, name: "Trypylon", at: [37.09207, 15.22388], turn: 240, rank: 3, evidence: excavated,
+   shape: {kind: gate, width: 24, depth: 10, height: 8, tower: 11}, phases: [[401 BCE, 200 BCE, whole], [200 BCE, now, ruin, {kind: domus, width: 24, depth: 10, height: 3}]], built: "4th century BCE",
+   text: "The gate with three passages beside Euryalus, through which the road over the plateau left the city.", wiki: "it:Castello_Eurialo"}
+- {id: porta-scea, name: "Porta Scea", at: [37.10290, 15.26640], turn: 340, rank: 4, evidence: excavated,
+   shape: {kind: gate, width: 14, depth: 8, height: 7, tower: 10}, phases: [[401 BCE, 200 BCE, whole], [200 BCE, now, ruin, {kind: domus, width: 14, depth: 8, height: 3}]], built: "4th century BCE",
+   text: "A gate cut deep into the rock beside today's road of Scala Greca. The way through it bends as it climbs, and the ruts of an old road lie below it. Its place here is about right.", wiki: "it:Porta_Scea"}
+- {id: porta-urbica, name: "City Gate of Dionysius", at: [37.06362, 15.29167], turn: 300, rank: 3, evidence: excavated,
+   shape: {kind: gate, width: 32, depth: 10, height: 9, tower: 13}, phases: [[404 BCE, 200, whole], [1977, now, ruin, {kind: domus, width: 32, depth: 10, height: 2.5}]], built: "about 400 BCE",
+   text: "The gate of the citadel of the tyrants on Ortygia, between two towers. It was found in 1977.", wiki: "it:Porta_urbica_(Siracusa)"}
+- {id: palace-of-hieron, name: "Palace of the Kings", at: [37.05440, 15.29500], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: domus, width: 70, depth: 60, height: 8, gardens: [[0, 0, 36, 30]]}, phases: [[270 BCE, 300, whole]], built: "3rd century BCE",
+   text: "Hieron II lived on Ortygia, and later the Roman governors used his palace. Nothing of it has been found, so the place and the form are guesses.", wiki: "Ortygia"}
+- {id: castle-of-dionysius, name: "Castle of Dionysius", at: [37.06505, 15.29330], turn: 300, rank: 2, evidence: inferred,
+   shape: {kind: domus, width: 60, depth: 45, height: 10, yards: [[0, 0, 28, 18]], upper: [22, 14, 14, 14, 9]}, phases: [[404 BCE, 342 BCE, whole]], built: "404 BCE",
+   text: "The tyrant lived behind walls near the way to the mainland, with his bodyguard round him. Plato stayed in the citadel. Timoleon had it pulled down and courts of law built there. Its place is a guess.", wiki: "it:Isola_di_Ortigia"}
+- {id: syracusia, name: "The Syracusia", at: [37.06090, 15.28700], turn: 200, rank: 2, evidence: inferred,
+   shape: {kind: ship, width: 14, depth: 55, height: 30, masts: 3}, phases: [[241 BCE, 238 BCE, whole]], built: "about 240 BCE",
+   text: "The giant ship of Hieron II, about 55 metres long, with gardens, a bath and a library. Archimedes is said to have launched it. It fitted few harbours, sailed once to Alexandria and was given to Ptolemy.", wiki: "Syracusia"}
+- {id: athenian-fleet, name: "Fleet of the Athenians", at: [37.05600, 15.27400], turn: 80, rank: 2, evidence: inferred,
+   shape: {kind: ship, width: 6, depth: 36, height: 12, masts: 1, war: true}, phases: [[414 BCE, 413 BCE, whole]], built: "414 BCE",
+   text: "More than a hundred warships of Athens lay in the Great Harbour. In September 413 BCE the Syracusans closed its mouth and beat them inside it. One ship stands for all here.", wiki: "Sicilian_Expedition"}
+- {id: claw-of-archimedes, name: "Machines of Archimedes", at: [37.07180, 15.29330], turn: 100, rank: 2, evidence: inferred,
+   shape: {kind: lattice, side: 6, height: 16}, phases: [[214 BCE, 212 BCE, whole]], built: "before 213 BCE",
+   text: "Cranes on the sea wall gripped Roman ships by the bow and let them fall, as Polybius and Livy tell. Mirrors that burned the ships are first told of much later and are debated. The crane is drawn by guess.", wiki: "Claw_of_Archimedes"}
+
+# The spring, Rome and the first Christians
+- {id: arethusa, name: "Fountain of Arethusa", osm: w27286241, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: basin, width: 24, depth: 18, height: 1.5}, phases: [[733 BCE, now, whole]], built: "a spring by the sea, inside a fort from 1540 to 1847",
+   text: "Fresh water rises here a few steps from the salt sea, and papyrus grows in it. The Greeks told that the nymph Arethusa fled under the sea from the river Alpheus in Greece and came up here.", wiki: "Fountain_of_Arethusa"}
+- {id: agora, name: "Agora of Achradina", at: [37.06720, 15.28530], turn: 160, rank: 2, evidence: excavated,
+   shape: {kind: stoa, width: 90, depth: 12, height: 8, wings: 0, stone: poros}, phases: [[400 BCE, 400, whole], [1920, now, ruin, {kind: stoa, width: 60, depth: 12, height: 5, wings: 0, stone: poros}]], built: "5th to 3rd century BCE, and Roman",
+   text: "The market square of the Greek and Roman city. Marble columns of a Roman porch stand in the gardens of the Foro Siracusano. The hall here is a plain guess.", wiki: "it:Foro_siracusano"}
+- {id: prytaneion, name: "Council House", at: [37.06740, 15.28440], turn: 160, rank: 4, evidence: inferred,
+   shape: {kind: domus, width: 30, depth: 26, height: 7, yards: [[0, 0, 14, 12]]}, phases: [[460 BCE, 300, whole]], built: "5th century BCE",
+   text: "The democracy that followed the tyrants in 466 BCE met by the agora. Cicero praised the council house and the town hall there. The place is a guess.", wiki: "it:Acradina"}
+- {id: san-giovanni, name: "San Giovanni alle Catacombe", osm: w325739021, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: church, width: 20, depth: 34, height: 10}, phases: [[550, 827, whole], [827, 1100, ruin, {kind: domus, width: 20, depth: 34, height: 9, yards: [[0, 0, 19, 33]]}], [1100, 1693, whole], [1693, now, ruin, {kind: domus, width: 20, depth: 34, height: 9, yards: [[0, 0, 19, 33]]}]], built: "6th century, rebuilt by the Normans",
+   text: "The church stands over the crypt of Saint Marcian, by tradition the first bishop. The Arabs camped at it in 878. The earthquake of 1693 took its roof, and it was never put back.", wiki: "it:Chiesa_di_San_Giovanni_alle_catacombe"}
+- {id: catacombs, name: "Catacombs of San Giovanni", at: [37.07670, 15.28490], turn: 180, rank: 2, evidence: excavated,
+   shape: {kind: steps, width: 6, depth: 8, height: 1}, phases: [[315, now, whole]], built: "about 315 to 360",
+   text: "Thousands of graves along a wide gallery cut from a Greek water channel. Only those of Rome are larger. Paolo Orsi dug here from 1893.", wiki: "it:Catacombe_di_San_Giovanni"}
+- {id: baths-of-daphne, name: "Baths of Daphne", at: [37.06950, 15.28850], turn: 150, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 30, depth: 24, height: 6, yards: [[-6, 0, 10, 12]]}, phases: [[300, 700, whole], [1934, now, ruin]], built: "3rd or 4th century",
+   text: "Found in 1934, these may be the baths where the chamberlain of Constans II killed the emperor in 668. That is only a guess.", wiki: "it:Terme_di_Dafne"}
+- {id: palace-of-constans, name: "Residence of Constans II", at: [37.06470, 15.29500], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: domus, width: 46, depth: 40, height: 9, colour: plaster, yards: [[0, 0, 20, 16]]}, phases: [[663, 669, whole]], built: "663",
+   text: "The emperor of Constantinople moved his court to Syracuse and made it for five years the seat of the empire. Where he lived is not known, and this is a guess.", wiki: "Constans_II"}
+- {id: san-pietro, name: "San Pietro", osm: w437722745, turn: 274, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 8, wall: travertine, roof: tiles}, phases: [[380, now, whole]], built: "4th century, widened in the 7th and 8th",
+   text: "One of the oldest churches of the city, by tradition founded by bishop Germanus. It is now used for concerts and talks.", wiki: "it:Basilica_di_San_Pietro_(Siracusa)"}
+- {id: san-martino, name: "San Martino", osm: w175759917, turn: 269, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 9, wall: travertine, roof: tiles}, phases: [[1130, now, whole]], built: "12th century, on an older church",
+   text: "A small old church with a pointed doorway of 1338. The place held a church since the 6th century.", wiki: "it:Chiesa_di_San_Martino_(Siracusa)"}
+- {id: miqwe, name: "Jewish Bath", at: [37.05945, 15.29640], turn: 280, rank: 2, evidence: excavated,
+   shape: {kind: facade, height: 9, width: 14, depth: 14, colour: sand, roof: flat}, phases: [[600, now, whole]], built: "early Middle Ages, exact date unknown",
+   text: "Pools for the ritual bath in a hall cut into the rock, ten metres below a house of the Giudecca and filled by ground water. Two more are known nearby. The Jews had to leave Sicily in 1492.", wiki: "it:Miqwè_di_Siracusa"}
+- {id: san-giovannello, name: "San Giovannello", at: [37.05966, 15.29690], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: church, width: 14, depth: 24, height: 9}, phases: [[1380, 1693, whole], [1693, now, ruin, {kind: domus, width: 14, depth: 24, height: 9, yards: [[0, 0, 13, 23]]}]], built: "14th century, on an older church",
+   text: "A roofless church in the Giudecca, as it looked in 1380. An inscription of the medieval synagogue was found here.", wiki: "it:Chiesa_di_San_Giovannello_(Siracusa)"}
+
+# Normans, Swabians and the queens
+- {id: castello-maniace, name: "Castello Maniace", osm: r4113996, turn: 317, rank: 1, evidence: standing,
+   shape: {kind: fort, wall: 13, towers: [[37.05371, 15.29560, 14, 17], [37.05343, 15.29601, 14, 17], [37.05312, 15.29566, 14, 17], [37.05341, 15.29526, 14, 17]]},
+   phases: [[1239, now, whole]], built: "1232 to 1240, by Riccardo da Lentini",
+   text: "The castle of the emperor Frederick II on the tip of the island, named for the Byzantine general George Maniakes who had taken the city two centuries before. Later it belonged to the queens of Sicily. The powder in it blew up on 5 November 1704 and took part of the building.", wiki: "Castello_Maniace"}
+- {id: castello-marieth, name: "Castello Marieth", at: [37.06590, 15.28950], turn: 60, rank: 2, evidence: inferred,
+   shape: {kind: fort, wall: 11, square: true, towers: [[37.06615, 15.28915, 9, 14], [37.06618, 15.28985, 9, 14], [37.06568, 15.28990, 9, 14], [37.06565, 15.28918, 9, 14]]}, phases: [[1050, 1545, whole]], built: "between the Arabs and the Normans",
+   text: "The castle that held the neck of land between Ortygia and the mainland. The earthquake of 1542 damaged it, and the Spanish pulled it down for their new fortress. Its exact place and form are guesses.", wiki: "it:Isola_di_Ortigia"}
+- {id: santa-lucia-sepolcro, name: "Santa Lucia al Sepolcro", osm: w306264519, turn: 270, rank: 1, evidence: standing,
+   shape: {kind: toscana, width: 22, depth: 44, height: 13, front: stone, tower: {x: 13, y: 15, side: 6, height: 20, top: 26}}, phases: [[1100, now, whole]], built: "about 1100, much changed",
+   text: "It stands where Saint Lucy is said to have been killed on 13 December 304. The doorway and the foot of the tower are Norman. Caravaggio painted her burial for it in 1608.", wiki: "it:Santuario_di_Santa_Lucia_al_Sepolcro"}
+- {id: sepolcro, name: "Tomb of Saint Lucy", osm: w47747527, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: octagon, diameter: 17, height: 12}, phases: [[1630, now, whole]], built: "1629 to 1630, by Giovanni Vermexio",
+   text: "An eight-sided chapel, half under the ground, over the place where the saint was buried. Relics held to be hers were taken to Constantinople and are in Venice today.", wiki: "it:Santuario_di_Santa_Lucia_al_Sepolcro"}
+- {id: san-nicolo, name: "San Nicolò ai Cordari", osm: w304690677, turn: 268, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 8, wall: travertine, roof: tiles}, phases: [[1090, now, whole]], built: "11th century",
+   text: "A Norman church over a Roman cistern by the amphitheatre. The funeral of Jordan, son of Count Roger, was held here. The ropemakers who worked in the caves near it had it from 1577.", wiki: "it:Chiesa_di_San_Nicolò_ai_Cordari"}
+- {id: palazzo-bellomo, name: "Palazzo Bellomo", osm: w754711931, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, roof: tiles}, phases: [[1250, 1450, early, {kind: facade, width: 26, depth: 26, height: 7, colour: sand, roof: flat}], [1450, now, whole]], built: "13th and 15th centuries",
+   text: "A house like a fort below and with fine Catalan windows above. Since 1948 it is a museum, with the Annunciation by Antonello da Messina of 1474.", wiki: "it:Museo_di_palazzo_Bellomo"}
+- {id: palazzo-montalto, name: "Palazzo Mergulese-Montalto", osm: w438259863, turn: 250, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, roof: tiles}, phases: [[1397, now, whole]], built: "1397",
+   text: "The best Gothic house of the city, with windows of two and three lights. An inscription over the door gives the year 1397. It was a hospital in the cholera of 1837.", wiki: "it:Palazzo_Montalto"}
+- {id: carmine, name: "Chiesa del Carmine", osm: w174866874, turn: 276, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 14, wall: plaster, roof: tiles}, phases: [[1370, now, whole]], built: "14th century, changed after 1693",
+   text: "The church of the Carmelites at the old Mastrarua. Some parts of the 14th century show in its later walls.", wiki: "it:Chiesa_del_Carmine_(Siracusa)"}
+- {id: san-cristoforo, name: "San Cristoforo", osm: w176792424, turn: 246, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, roof: tiles}, phases: [[1390, now, whole]], built: "14th century (guess), rebuilt later",
+   text: "One of the many small churches that stood in almost every lane of Ortygia.", wiki: "it:Chiese_di_Siracusa"}
+- {id: san-tommaso, name: "San Tommaso Apostolo", osm: w176792425, turn: 276, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: travertine, roof: tiles}, phases: [[1200, now, whole]], built: "Middle Ages (guess)",
+   text: "A small old church on the way from the temple of Apollo to the middle of the island.", wiki: "it:Chiese_di_Siracusa"}
+- {id: santa-maria-miracoli, name: "Santa Maria dei Miracoli", osm: w176833595, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: travertine, roof: tiles}, phases: [[1501, now, whole]], built: "rebuilt after 1693",
+   text: "It was the church of Saint George until a picture of the Madonna in it was said to have ended the plague of 1500 and 1501. Its fine doorway is older than the earthquake of 1693.", wiki: "Santa_Maria_dei_Miracoli,_Syracuse"}
+
+# The Spanish fortress
+- {id: spanish-front, name: "Porta Ligny", at: [37.06475, 15.29165], turn: 290, rank: 1, evidence: inferred,
+   shape: {kind: arch, width: 16, depth: 9, height: 14, openings: 1}, phases: [[1673, 1893, whole]], built: "1673",
+   text: "The great gate of the fortress, named for the viceroy, the prince of Ligne. To reach the city one crossed one drawbridge after another. It was pulled down in 1893 with the walls.", wiki: "it:Porta_Ligny"}
+- {id: land-front, name: "Spanish Land Front", at: [37.06480, 15.29120], turn: 295, rank: 2, evidence: inferred,
+   shape: {kind: bastions, height: 9, rampart: 14, gorge: 20, parapet: 1.5, facing: limestone,
+     trace: [[37.06390, 15.29120], [37.06420, 15.29125], [37.06425, 15.29155], [37.06475, 15.29168], [37.06510, 15.29150], [37.06550, 15.29160], [37.06555, 15.29215], [37.06500, 15.29225], [37.06440, 15.29205], [37.06395, 15.29165]],
+     faces: [{at: [37.06480, 15.29165], stone: 1552, granite: 1552, toward: 295}]},
+   phases: [[1552, 1888, whole]], built: "middle of the 16th century",
+   text: "Two bastions and a wall closed the island against the land behind a canal dug in 1552. Stones of the theatre, the amphitheatre and the altar went into them. The town bought the walls in 1885 and pulled them down. The outline is a rough estimate.", wiki: "it:Storia_di_Siracusa_in_epoca_moderna"}
+- {id: hornwork, name: "Outer Works of the Fortress", at: [37.06600, 15.28780], turn: 285, rank: 3, evidence: inferred,
+   shape: {kind: bastions, height: 6, rampart: 14, gorge: 24, parapet: 1.5, facing: limestone,
+     trace: [[37.06500, 15.29000], [37.06480, 15.28880], [37.06530, 15.28720], [37.06590, 15.28480], [37.06640, 15.28600], [37.06715, 15.28510], [37.06720, 15.28700], [37.06690, 15.28850], [37.06640, 15.28870], [37.06570, 15.28960]],
+     faces: [{at: [37.06600, 15.28500], stone: 1600, granite: 1600, toward: 285}]},
+   phases: [[1600, 1888, whole]], built: "17th century",
+   text: "More walls and ditches before the first ones, so that the way into the city led through several gates. Pieces are left near the Foro Siracusano. The outline is a rough estimate from them.", wiki: "it:Isola_di_Ortigia"}
+- {id: porta-marina, name: "Porta Marina", at: [37.06186, 15.29168], turn: 250, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 14, depth: 6, height: 10, openings: 1}, phases: [[1500, now, whole]], built: "15th or 16th century",
+   text: "The gate from the town to the quay of the Great Harbour, with a Catalan frame of stone. It is one of the few parts of the western walls that were kept.", wiki: "it:Isola_di_Ortigia"}
+- {id: forte-san-giovannello, name: "Forte San Giovannello", osm: w307804241, turn: 50, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 9, wall: travertine, roof: paving}, phases: [[1600, now, whole]], built: "about 1600",
+   text: "A bastion on the sea at the north-east corner of the island, one of the few parts of the Spanish walls that were kept.", wiki: "it:Isola_di_Ortigia"}
+- {id: forte-vigliena, name: "Forte Vigliena", osm: w174517401, turn: 90, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 7, wall: travertine, roof: paving}, phases: [[1702, now, whole]], built: "early 18th century (guess)",
+   text: "A small fort on the eastern shore of the island, for guns that looked out to sea.", wiki: "it:Siracusa"}
+- {id: vignazza, name: "Bastione della Vignazza", osm: r4216787, turn: 140, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 6, wall: travertine, roof: paving}, phases: [[1680, now, whole]], built: "17th century",
+   text: "The low work in the shape of a diamond at the very tip of the island, added before Castello Maniace by the engineer Carlos de Grunembergh.", wiki: "it:Castello_Maniace"}
+- {id: caserma-abela, name: "Caserma Abela", at: [37.05480, 15.29478], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: facade, width: 90, depth: 14, height: 9, colour: sand, storey: 4.5, roof: {kind: hipped}}, phases: [[1735, now, whole]], built: "1735",
+   text: "Barracks before the castle, built for the engineers of the army.", wiki: "it:Siracusa"}
+- {id: mills, name: "Spanish Mills", at: [37.07640, 15.27435], turn: 170, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 7, height: 9, stone: true}, phases: [[1577, now, whole]], built: "after 1576",
+   text: "The water of the old Greek aqueduct Galermi turned mills in the seats of the Greek theatre, after a flood had destroyed those on the Anapo in 1558. One miller's house still stands over the seats.", wiki: "it:Mulini_di_Galerme"}
+
+# Baroque Ortygia
+- {id: piazza-duomo, name: "Piazza Duomo", at: [37.05945, 15.29315], turn: 90, rank: 1, evidence: standing,
+   shape: {kind: steps, width: 1, depth: 1, height: 0.2}, phases: [[1700, now, whole]], built: "in its form after 1693",
+   text: "A long curved square of pale stone on the highest ground of the island, where the first Greek temples stood. Below it a passage leads down to the harbour. People hid there from the bombs in the Second World War.", wiki: "it:Ipogeo_di_piazza_Duomo"}
+- {id: palazzo-vermexio, name: "Palazzo Vermexio", osm: w437347519, turn: 265, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 24, storey: 9, wall: travertine, roof: flat}, phases: [[1633, 1870, early, {kind: facade, width: 23, depth: 23, height: 20, colour: sand, storey: 9.5, roof: flat}], [1870, now, whole]], built: "1629 to 1633, by Giovanni Vermexio",
+   text: "The town hall, built as the palace of the Senate of the city. It was a perfect cube until a floor was put on top. The architect left his sign, a small lizard, on the corner of the roof.", wiki: "it:Palazzo_del_Vermexio"}
+- {id: palazzo-arcivescovile, name: "Archbishop's Palace", osm: w174517400, turn: 270, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles}, phases: [[1618, now, whole]], built: "from 1618, by Andrea Vermexio, changed until about 1800",
+   text: "The seat of the archbishop beside the cathedral, with lemon trees in its garden and an old library. A vaulted chapel in its court is left from the palace of Swabian times.", wiki: "it:Palazzo_Arcivescovile_(Siracusa)"}
+- {id: palazzo-beneventano, name: "Palazzo Beneventano del Bosco", osm: r4114028, turn: 110, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 17, wall: travertine, roof: tiles}, phases: [[1450, 1693, whole, {kind: facade, width: 30, depth: 30, height: 11, colour: sand, roof: red}], [1779, now, whole]], built: "15th century, rebuilt from 1778 by Luciano Alì",
+   text: "The house of the 15th century fell in 1693. Baron Guglielmo Beneventano had this one built with a court and a grand stair. The king of the Two Sicilies stayed in it.", wiki: "it:Palazzo_Beneventano_del_Bosco"}
+- {id: palazzo-arezzo, name: "Palazzo Arezzo della Targia", osm: r13156422, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, roof: tiles}, phases: [[1775, now, whole]], built: "18th century, by Luciano Alì",
+   text: "A palace whose front follows the curve of Piazza Duomo, with nine balconies.", wiki: "it:Palazzo_Arezzo_della_Targia"}
+- {id: palazzo-borgia, name: "Palazzo Borgia del Casale", osm: w753544190, turn: 70, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: tiles}, phases: [[1760, now, whole]], built: "about 1760",
+   text: "A palace with bulging iron balconies next to Santa Lucia alla Badia.", wiki: "it:Palazzo_Borgia_del_Casale"}
+- {id: palazzo-soprintendenza, name: "Old Archaeological Museum", osm: w753544183, turn: 85, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: tiles}, phases: [[1886, now, whole]], built: "opened in 1886",
+   text: "The museum of antiquities opened here in 1886. Paolo Orsi, who dug all over eastern Sicily, ran it from 1895 to 1934. The finds moved to a new house in 1988, and the coins stayed.", wiki: "it:Museo_archeologico_regionale_Paolo_Orsi"}
+- {id: santa-lucia-badia, name: "Santa Lucia alla Badia", osm: w174517407, turn: 4, rank: 1, evidence: standing,
+   shape: {kind: toscana, width: 13, depth: 40, height: 17, front: stone}, phases: [[1450, 1693, whole, {kind: church, width: 13, depth: 36, height: 11}], [1703, now, whole]], built: "1695 to 1703, by Luciano Caracciolo",
+   text: "The church of the Cistercian nuns closes the south end of Piazza Duomo with its tall front. It took the place of one that fell in 1693. Caravaggio's Burial of Saint Lucy hung in it for some years.", wiki: "it:Chiesa_di_Santa_Lucia_alla_Badia"}
+- {id: collegio, name: "Church of the Jesuits", osm: w175759912, turn: 273, rank: 2, evidence: standing,
+   shape: {kind: toscana, width: 28, depth: 60, height: 26, front: stone}, phases: [[1687, now, whole]], built: "1635 to 1687",
+   text: "The church of the Jesuits, whose huge front fills a narrow street. It took 52 years to build.", wiki: "it:Chiesa_di_San_Giuseppe_e_Sant'Ignazio_di_Loyola"}
+- {id: spirito-santo, name: "Spirito Santo", osm: w176792421, turn: 259, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 17, depth: 34, height: 14, dome: {diameter: 10, top: 25}, colour: stone}, phases: [[1727, now, whole]], built: "1727, by Pompeo Picherali",
+   text: "A white front by the sea near Castello Maniace, and the only dome of the city that shows from outside.", wiki: "it:Chiesa_dello_Spirito_Santo_(Siracusa)"}
+- {id: san-filippo-apostolo, name: "San Filippo Apostolo", osm: w174517417, turn: 279, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles}, phases: [[1743, now, whole]], built: "1743, over an older church",
+   text: "The church of the Giudecca. Stairs lead down 18 metres below it to water, perhaps one of the baths of the Jews.", wiki: "it:Chiesa_di_San_Filippo_Apostolo"}
+- {id: san-filippo-neri, name: "San Filippo Neri", osm: w438195051, turn: 241, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: tiles}, phases: [[1669, now, whole]], built: "1650 to 1669, restored by 1770",
+   text: "A church by the family of Vermexio with a lizard on its front.", wiki: "it:Chiesa_di_San_Filippo_Neri_(Siracusa)"}
+- {id: san-francesco, name: "San Francesco all'Immacolata", osm: w175759916, turn: 97, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 20, depth: 46, height: 14, single: true, tower: 5, towers: 21, colour: stone}, phases: [[1769, now, whole]], built: "Middle Ages, changed in 1613 and in the 18th century",
+   text: "The church of the Franciscans was first named for Saint Andrew. It was done up in 1613, and its rounded front is of the 18th century.", wiki: "San_Francesco_all'Immacolata,_Siracusa"}
+- {id: san-giuseppe, name: "San Giuseppe", osm: w174517405, turn: 270, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles}, phases: [[1773, now, whole]], built: "finished in 1773",
+   text: "It stands on a small square that once had a large convent on either side.", wiki: "San_Giuseppe,_Siracusa"}
+- {id: san-paolo, name: "San Paolo Apostolo", osm: w175759918, turn: 261, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: tiles}, phases: [[1650, now, whole]], built: "17th century (guess)",
+   text: "A small church close to the temple of Apollo. The apostle Paul stayed three days in Syracuse on his way to Rome.", wiki: "San_Paolo_Apostolo,_Siracusa"}
+- {id: concezione, name: "Santa Maria della Concezione", osm: w176792426, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: tiles}, phases: [[1650, now, whole]], built: "17th century (guess)",
+   text: "The church of a convent of Benedictine nuns, which King William II had founded outside the walls in 1169.", wiki: "it:Chiese_di_Siracusa"}
+- {id: san-benedetto, name: "San Benedetto", osm: w754711932, turn: 180, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: tiles}, phases: [[1626, now, whole]], built: "17th century, rebuilt after 1693",
+   text: "The church of the Benedictine nuns beside Palazzo Bellomo.", wiki: "it:Chiesa_di_San_Benedetto_(Siracusa)"}
+- {id: palazzo-impellizzeri, name: "Palazzo Impellizzeri", osm: w438195053, turn: 4, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles}, phases: [[1894, now, whole]], built: "1894",
+   text: "A late palace in Rococo style in Via Maestranza, with a frieze of flowers and faces.", wiki: "it:Palazzo_Impellizzeri"}
+- {id: palazzo-gargallo, name: "Palazzo Gargallo", osm: w437347494, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: plaster, roof: tiles}, phases: [[1700, now, whole]], built: "after 1693 (guess)",
+   text: "One of the houses of the family of Tommaso Gargallo, who suggested where the theatre of the town should be. Mario Tommaso Gargallo brought the Greek plays back in 1914.", wiki: "it:Istituto_nazionale_del_dramma_antico"}
+- {id: palazzo-bonanno, name: "Palazzo Bonanno", osm: r13181703, turn: 184, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 15, wall: travertine, roof: tiles}, phases: [[1400, now, whole]], built: "Middle Ages, much changed",
+   text: "A large house with an old court and stair in Via Maestranza.", wiki: "it:Isola_di_Ortigia"}
+- {id: capuchins, name: "Convent of the Capuchins", osm: w302268830, turn: 326, rank: 2, evidence: standing,
+   shape: {kind: church, width: 15, depth: 32, height: 11}, phases: [[1590, 1693, whole], [1700, now, whole]], built: "from 1582, rebuilt after 1693",
+   text: "The friars left their first house by the theatre because of bad air and moved here in 1582. They grew vegetables and fruit in the old quarry below for centuries.", wiki: "it:Convento_dei_Cappuccini_(Siracusa)"}
+- {id: tonnara, name: "Tuna Station of Santa Panagia", at: [37.10680, 15.27850], turn: 350, rank: 3, evidence: standing,
+   shape: {kind: domus, width: 60, depth: 36, height: 7, yards: [[0, 0, 36, 16]]}, phases: [[1700, 1970, whole], [1970, now, ruin]], built: "after 1693, on an older one",
+   text: "Tuna were caught here in chambers of nets from the Middle Ages until about 1970, when refineries had come to the bay.", wiki: "it:Tonnara_di_Santa_Panagia"}
+- {id: magnisi-tower, name: "Tower of Magnisi", osm: w158484577, turn: 121, rank: 3, evidence: standing,
+   shape: {kind: spire, diameter: 14, height: 11, cap: none, stone: stone}, phases: [[1806, now, whole]], built: "1806",
+   text: "A round gun tower that the British built for fear of a French landing, on the flat peninsula where the Bronze Age village of Thapsos had stood.", wiki: "it:Thapsos"}
+- {id: marcellus-spire, name: "Guglia di Marcello", osm: w329435229, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: monument, width: 7, depth: 7, height: 8}, phases: [[100 BCE, now, whole]], built: "Roman",
+   text: "A Roman tomb that had an obelisk on top. People tell that Marcellus set it up when he had taken Syracuse in 212 BCE.", wiki: "it:Priolo_Gargallo"}
+- {id: san-foca, name: "Basilica of San Focà", osm: w299867936, turn: 270, rank: 3, evidence: excavated,
+   shape: {kind: outline, height: 8, wall: travertine, roof: tiles}, phases: [[450, 900, whole], [900, now, ruin]], built: "5th century",
+   text: "One of the oldest Christian churches of Sicily, in the plain near Priolo, built by bishop Germanus as it is told.", wiki: "it:Priolo_Gargallo"}
+
+# The provincial capital since 1860
+- {id: bourbon-prison, name: "Bourbon Prison", osm: r4113997, turn: 40, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, roof: flat}, phases: [[1853, now, whole]], built: "1853",
+   text: "The Bourbon kings had it built when the old prison behind the cathedral was too small for the rebels of the city. It stands empty.", wiki: "it:Siracusa"}
+- {id: villa-politi, name: "Villa Politi", at: [37.07850, 15.29400], turn: 20, rank: 2, evidence: standing,
+   shape: {kind: facade, width: 60, depth: 18, height: 14, colour: ochre, storey: 4.5, roof: {kind: hipped}}, phases: [[1862, now, whole]], built: "1862",
+   text: "A hotel over the quarry of the Capuchins, planned by the Austrian Maria Theresa Laudien, who had married Salvatore Politi. Winston Churchill and his wife were guests here after the war.", wiki: "it:Villa_Politi"}
+- {id: station, name: "Siracusa Station", osm: w399818412, turn: 29, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 10, wall: plaster, roof: tiles}, phases: [[1871, now, whole]], built: "opened on 19 January 1871",
+   text: "The end of the railway along the coast from Messina and Catania. The line to Noto followed in 1886.", wiki: "it:Stazione_di_Siracusa"}
+- {id: marittima, name: "Siracusa Marittima", osm: w174940305, turn: 199, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, roof: tiles}, phases: [[1892, now, whole]], built: "opened on 13 August 1892",
+   text: "Trains ran to the quay here, so that travellers could step on the ships to Malta and Libya.", wiki: "it:Stazione_di_Siracusa"}
+- {id: siracusa-nuova, name: "Siracusa Nuova Station", osm: w400071610, turn: 206, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 7, wall: plaster, roof: tiles}, phases: [[1915, now, whole]], built: "1915",
+   text: "The start of the narrow line to Solarino, Ragusa and Vizzini, open from 1915 to 1956.", wiki: "it:Ferrovia_Siracusa-Ragusa-Vizzini"}
+- {id: ponte-umbertino, name: "Ponte Umbertino", at: [37.06470, 15.29108], turn: 19, rank: 1, evidence: standing,
+   shape: {kind: arch, width: 1, depth: 1, height: 0.5, openings: 1}, phases: [[1890, now, whole]], built: "end of the 19th century",
+   text: "The stone bridge over the canal to Ortygia, named for King Umberto I. It took the place of the drawbridges when the Spanish walls came down.", wiki: "it:Siracusa"}
+- {id: teatro-comunale, name: "Teatro Comunale", osm: w174517408, turn: 0, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 19, wall: travertine, roof: tiles}, phases: [[1897, now, whole]], built: "1872 to 1897",
+   text: "It took 25 years, several architects and two demolished churches to build. It closed in 1962 for repairs and opened again on 26 December 2016.", wiki: "it:Teatro_Comunale_(Siracusa)"}
+- {id: old-market, name: "Antico Mercato", osm: r3949692, turn: 200, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 8, wall: plaster, roof: tiles}, phases: [[1900, now, whole]], built: "1899 to 1900",
+   text: "A market hall round a court, built where the Spanish walls had stood. It was the market of the city until the end of the 1980s.", wiki: "it:Antico_Mercato"}
+- {id: fountain-diana, name: "Fountain of Diana", at: [37.06127, 15.29387], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: monument, width: 9, depth: 9, height: 5.1}, phases: [[1907, now, whole]], built: "1906 to 1907, by Giulio Moschetti",
+   text: "Diana with her bow stands over Arethusa, who turns into a spring as Alpheus looks on. The square, Piazza Archimede, was cut out of old houses in 1878.", wiki: "it:Fontana_di_Diana"}
+- {id: des-etrangers, name: "Hotel des Étrangers", osm: w410109702, turn: 250, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: plaster, roof: tiles}, phases: [[1906, now, whole]], built: "1906",
+   text: "The hotel of rich winter guests, by the spring of Arethusa. It was shut from 1963 to 2003. A tomb of the Bronze Age was found under it.", wiki: "it:Hotel_Des_Etrangers"}
+- {id: prefettura, name: "Palace of the Prefect", osm: r6492216, turn: 355, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, roof: tiles}, phases: [[1880, now, whole]], built: "19th century (guess)",
+   text: "The seat of the state's man in the province. Syracuse lost the rank of capital to Noto after the revolt of 1837 and had it back in 1865.", wiki: "it:Siracusa"}
+- {id: umberto-hospital, name: "Umberto I Hospital", at: [37.07386, 15.28303], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: facade, width: 90, depth: 16, height: 14, colour: sand, storey: 4.5, roof: {kind: hipped}}, phases: [[1935, now, whole]], built: "first half of the 20th century (guess)",
+   text: "The main hospital of the city, built over one of its Greek cemeteries.", wiki: "it:Siracusa"}
+- {id: seaplane-base, name: "Seaplane Base", osm: w217207022, turn: 200, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, roof: flat}, phases: [[1924, now, whole]], built: "from 1923",
+   text: "Seaplanes on the way from Rome and Naples to Tripoli came down in the Great Harbour in the 1920s and 1930s. The air force still has a radar centre here.", wiki: "it:Idroscalo_di_Siracusa"}
+- {id: stadium, name: "Stadio Nicola De Simone", osm: w359175407, turn: 0, rank: 3, evidence: standing,
+   shape: {kind: stadium, length: 135, width: 95, height: 8, field: [105, 65]}, phases: [[1932, now, whole]], built: "opened in 1932",
+   text: "The football ground of the city in the Borgata, with about 6,000 seats. It bears the name of a player who died after a match in 1979.", wiki: "it:Stadio_Nicola_De_Simone"}
+- {id: san-tommaso-pantheon, name: "San Tommaso al Pantheon", osm: w47374348, turn: 30, rank: 3, evidence: standing,
+   shape: {kind: domed, width: 22, depth: 22, height: 15, dome: {diameter: 18, top: 27, surface: lead}, colour: ochre}, phases: [[1930, now, whole]], built: "from 1919, by Gaetano Rapisardi",
+   text: "A round church for the dead of the First World War at the entrance of the city.", wiki: "it:Chiesa_di_San_Tommaso_al_Pantheon"}
+- {id: africa-monument, name: "Monument to the Fallen in Africa", osm: w174247556, turn: 114, rank: 2, evidence: standing,
+   shape: {kind: monument, width: 20, depth: 14, height: 14}, phases: [[1968, now, whole]], built: "1930s, set up here in the 1960s",
+   text: "Romano Romanelli made these bronze soldiers under fascism for Addis Ababa. They never got there, and after the war they were put together on this cliff by the sea.", wiki: "it:Monumento_ai_caduti_italiani_d'Africa"}
+- {id: war-cemetery, name: "Syracuse War Cemetery", osm: w241136269, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: steps, width: 6, depth: 6, height: 1}, phases: [[1943, now, whole]], built: "1943",
+   text: "More than a thousand soldiers of the Commonwealth lie here. Many had come in gliders in the night before the landing of 10 July 1943.", wiki: "it:Syracuse_War_Cemetery"}
+- {id: ponte-grande, name: "Ponte Grande", at: [37.05485, 15.26555], turn: 23, rank: 2, evidence: inferred,
+   shape: {kind: stoa, width: 1, depth: 1, height: 0.5}, phases: [[1500, now, whole]], built: "an old bridge, replaced in the 20th century",
+   text: "The bridge over the Anapo on the road into Syracuse. In the night of 9 July 1943 British soldiers in gliders took it. Of 87 men who held it the next day, 15 were still unhurt when it was lost, and it was won back soon after.", wiki: "Operation_Ladbroke"}
+- {id: murro-light, name: "Lighthouse of Capo Murro di Porco", osm: w176712719, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: spire, diameter: 6, height: 20, cap: dome, stone: white}, phases: [[1859, now, whole]], built: "19th century (guess)",
+   text: "The light on the eastern point of Plemmyrion. In the night before 10 July 1943 about 150 British soldiers came down in gliders near the cape and took a radio station.", wiki: "Operation_Ladbroke"}
+
+# Since the war
+- {id: sanctuary, name: "Madonna delle Lacrime", at: [37.07472, 15.28552], turn: 200, rank: 1, evidence: standing,
+   shape: {kind: tent, diameter: 72, height: 94, cone: true}, phases: [[1968, 1987, early, {kind: drum, diameter: 72, height: 5, top: statue}], [1994, now, whole]], built: "1966 to 1994, by Michel Andrault and Pierre Parat",
+   text: "A cone of concrete ribs, 103 metres with its crypt and the statue on top. It holds a small plaster Madonna that was seen to weep in a house of the Borgata from 29 August to 1 September 1953.", wiki: "it:Basilica_santuario_Madonna_delle_Lacrime"}
+- {id: museo-orsi, name: "Paolo Orsi Museum", osm: r4114017, turn: 180, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 9, wall: concrete, roof: flat}, phases: [[1970, now, whole]], built: "planned in 1961, opened in 1988",
+   text: "The archaeological museum in the park of Villa Landolina, one of the largest in Europe. It shows finds from all of eastern Sicily.", wiki: "it:Museo_archeologico_regionale_Paolo_Orsi"}
+- {id: cittadella, name: "Cittadella dello Sport", osm: w306360114, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: concrete, roof: flat}, phases: [[1994, now, whole]], built: "1959 to 1964, the hall about 1994",
+   text: "Pools, courts and fields planned by the football referee Concetto Lo Bello. The hall was finished three years after his death.", wiki: "it:Cittadella_dello_sport_(Siracusa)"}
+- {id: courthouse, name: "Courthouse", osm: w175176764, turn: 70, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 24, wall: concrete, roof: flat}, phases: [[1995, now, whole]], built: "end of the 20th century (guess)",
+   text: "The new courts in the modern city on the plateau.", wiki: "it:Siracusa"}
+- {id: racecourse, name: "Ippodromo del Mediterraneo", osm: w223401996, turn: 0, rank: 4, evidence: standing,
+   shape: {kind: steps, width: 40, depth: 10, height: 6}, phases: [[1995, now, whole]], built: "opened in 1995",
+   text: "A track for horse races on the road to the south.", wiki: "it:Ippodromo_del_Mediterraneo"}
+- {id: refinery-south, name: "Refinery of Priolo", at: [37.12126, 15.21519], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: power, width: 70, depth: 120, height: 22, top: 100, chimneys: [[-20, -40], [10, 0], [25, 45]]}, phases: [[1975, now, whole]], built: "from the early 1970s",
+   text: "The ISAB refinery. The people of the seaside village of Marina di Melilli had to leave their homes for it in the 1970s.", wiki: "it:Polo_petrolchimico_siracusano"}
+- {id: petrochemical, name: "Petrochemical Works", at: [37.15500, 15.20050], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: power, width: 90, depth: 160, height: 25, top: 90, chimneys: [[-30, -60], [0, -20], [20, 40]]}, phases: [[1956, now, whole]], built: "from 1956",
+   text: "One of the largest groups of refineries and chemical plants in Europe stretches along the coast to Augusta. It gave work to thousands and left the ground and the sea polluted.", wiki: "it:Polo_petrolchimico_siracusano"}
+- {id: refinery-north, name: "Northern Refinery", at: [37.17950, 15.19600], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: power, width: 70, depth: 100, height: 22, top: 100, chimneys: [[-20, 0], [0, 0], [20, 0], [35, 0]]}, phases: [[1960, now, whole]], built: "second half of the 20th century",
+   text: "Part of the chain of plants along the bay. The first refinery was begun at Augusta in 1949 by Angelo Moratti.", wiki: "it:Polo_petrolchimico_siracusano"}
+- {id: archimede-solar, name: "Archimede Solar Plant", osm: w398951520, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: basin, width: 200, depth: 150, height: 1}, phases: [[2010, now, whole]], built: "opened in 2010",
+   text: "Rows of mirrors like troughs heat molten salt for a power station at Priolo. The plant is named after Archimedes and his legendary burning mirrors.", wiki: "it:Priolo_Gargallo"}
+- {id: santa-panagia-pier, name: "Tanker Pier of Santa Panagia", at: [37.10905, 15.25729], turn: 60, rank: 4, evidence: standing,
+   shape: {kind: ship, width: 40, depth: 240, height: 30, masts: 0}, phases: [[1979, now, whole]], built: "about 1979",
+   text: "Tankers bring crude oil for the refinery to this long pier, the last large piece of the petrochemical works to be built.", wiki: "it:Polo_petrolchimico_siracusano"}
+
+# Towns and country
+- {id: belvedere-church, name: "Church of Belvedere", osm: w175769753, turn: 294, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 12, depth: 24, height: 10, single: true, tower: 4, towers: 16, colour: stone}, phases: [[1700, now, whole]], built: "18th century",
+   text: "The village on the ridge west of Euryalus was founded from 1626 on. It looks over the whole city and its harbour.", wiki: "it:Belvedere_(Siracusa)"}
+- {id: floridia-church, name: "San Bartolomeo, Floridia", osm: w209048536, turn: 191, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 27, depth: 44, height: 16, towers: 24, tower: 6, colour: stone}, phases: [[1720, now, whole]], built: "18th century",
+   text: "The main church of Floridia, a farming town founded in 1627. On 11 August 2021 a station near it measured 48.8 degrees, the highest temperature known in Europe.", wiki: "it:Floridia"}
+- {id: melilli-san-sebastiano, name: "San Sebastiano, Melilli", osm: w301941755, turn: 100, rank: 4, evidence: standing,
+   shape: {kind: baroque, width: 24, depth: 46, height: 16, dome: {diameter: 10, top: 27}, colour: stone}, phases: [[1751, now, whole]], built: "18th century",
+   text: "Melilli lies on the slope of the hills. Its people keep the feast of Saint Sebastian on 4 May.", wiki: "it:Melilli"}
+- {id: cassibile-church, name: "Old Church of Cassibile", osm: w410976796, turn: 90, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, roof: tiles}, phases: [[1870, now, whole]], built: "1870",
+   text: "The church of a farm village begun in 1850. Close by, Italy signed the armistice with the Allies on 3 September 1943.", wiki: "it:Cassibile"}
+- {id: ciane-spring, name: "Spring of the Ciane", osm: w304013733, turn: 113, rank: 2, evidence: standing,
+   shape: {kind: basin, width: 20, depth: 8, height: 0.6}, phases: [[733 BCE, now, whole]], built: "a spring",
+   text: "Here, as the poets tell, Hades went down with Persephone, and the nymph Cyane who tried to stop him wept until she became water. Papyrus lines the stream, perhaps since a gift of Ptolemy to Hieron II.", wiki: "Ciane"}
+- {id: villa-tremilia, name: "Villa Bonanno", osm: w301674299, turn: 200, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 8, wall: travertine, roof: flat}, phases: [[1810, 1950, whole], [1950, now, ruin]], built: "19th century",
+   text: "An empty country house like a castle at Tremilia, below the edge of the plateau. The Scotsman Gould Francis Leckie got the church land here in 1800.", wiki: "it:Siracusa"}
+- {id: plemmyrion-forts, name: "Forts of Plemmyrion", at: [37.03900, 15.30350], turn: 330, rank: 4, evidence: inferred,
+   shape: {kind: steps, width: 40, depth: 40, height: 2.5}, phases: [[414 BCE, 413 BCE, whole]], built: "414 BCE",
+   text: "Nicias built three forts on the point across the mouth of the harbour for his stores. Gylippus took them at dawn while the fleets fought. The place is a guess.", wiki: "Sicilian_Expedition"}
+- {id: athenian-camp, name: "Camp of the Athenians", at: [37.05350, 15.26950], turn: 90, rank: 3, evidence: inferred,
+   shape: {kind: tentcity, radius: 90, rows: 4, tents: 60}, phases: [[415 BCE, 413 BCE, whole]], built: "415 BCE",
+   text: "The Athenians landed by the temple of Zeus in 415 BCE and later lay in the marsh by the harbour, where fever killed many. The place and the tents are guesses.", wiki: "Sicilian_Expedition"}
+- {id: roman-camp, name: "Camp of the Romans", at: [37.11300, 15.23200], turn: 160, rank: 4, evidence: inferred,
+   shape: {kind: tentcity, radius: 100, rows: 4, tents: 60}, phases: [[213 BCE, 211 BCE, whole]], built: "213 BCE",
+   text: "Marcellus camped north of the walls, by the road to Leontini. The place and the tents are guesses.", wiki: "Siege_of_Syracuse_(213–212_BC)"}
+- {id: convoy-port, name: "Harbour under the Bombs", at: [37.06300, 15.28500], turn: 200, rank: 4, evidence: inferred,
+   shape: {kind: ship, width: 14, depth: 90, height: 14, masts: 2}, phases: [[1940, 1944, whole]], built: "1940 to 1943",
+   text: "Convoys for Libya passed here. The liner Conte Rosso left with 2,729 men and was sunk off the coast on 24 May 1941 by a British submarine, and about 1,300 died. One ship stands for all.", wiki: "SS_Conte_Rosso"}
