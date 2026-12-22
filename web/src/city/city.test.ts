@@ -410,6 +410,12 @@ describe('shapes', () => {
     expect(highest({ ...temple, tower: 'stupa', gilded: true })).toBeCloseTo(61.3, 0);
     // Without a tower only the walls are left of its height.
     expect(highest({ kind: 'gu', width: 20, depth: 16, height: 8, body: 6, terraces: 1, tower: 'none' })).toBeLessThan(8.1);
+    // A ruin without a tower has no roof, and a gate leaves its road open.
+    const monastery: Shape = { kind: 'gu', width: 24, depth: 20, height: 8, body: 6, terraces: 1, tower: 'none' };
+    expect(highest(monastery, 'ruin')).toBeLessThan(6);
+    const gate: Shape = { kind: 'gu', width: 18, depth: 9, height: 9, passage: 5 };
+    expect(highest(gate)).toBeCloseTo(9, 0);
+    expect(highest(gate, 'ruin')).toBeLessThan(8.5);
     const pagoda: Shape = { kind: 'zedi', base: 54, height: 38, sides: 5, surface: 'gold' };
     expect(highest(pagoda)).toBeCloseTo(38, 0);
     expect(highest(pagoda, 'ruin')).toBeLessThan(32);

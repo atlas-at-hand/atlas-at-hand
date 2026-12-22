@@ -1175,7 +1175,8 @@ The plain of temples by the Irrawaddy in Myanmar, from villages about 650 to the
 - **What is estimated:** the year, height and often the kind of nearly every lesser monument. `ages` in `content/bagan/geography.yaml` gives each part of the plain the years when most was built there, after what surveys say of the plain as a whole. 1,800 more small monuments are laid out by rule for the thousands that are gone. The whole city of wood is an estimate: its quarters, how full they were, and every house. So are the west wall, the ground that the river took, and the fields of every age, since the map has next to no farmland here.
 - **What scholars dispute** is in the texts: when the city was founded and walled, whether Thaton was conquered, how many people lived here (50,000 to 200,000), whether the Mongols came, and the rebuilding since the 1990s.
 - **Known flaws:** the Irrawaddy has today's course and islands in every age. The dry moat by the walls is missing. Some 700 monuments that no open map has are missing too, unless one counts the made-up ones.
-@@SPEED@@
+- **Speed** on an M1 MacBook with 8 GB while the map turns over the walled city, in a large sharp window and with other work running: 28 frames a second in 1200 (35 ms and 4.6 million triangles) and 29 in 2019 (33 ms, 4.3 million), and 47 in a window of a phone's size. It has not been measured on a real phone.
+- **Size:** 5.6 MB, derived in 2 minutes.
 
 ## Not decided here
 

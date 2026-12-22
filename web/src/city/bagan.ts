@@ -104,9 +104,27 @@ function bell(out: Solids, r: number, low: number, top: number, form: 'bell' | '
   out.round(0, 0, z + span * 1.12, top, r * last * 0.24, 0.04, tip, 10);
 }
 
+/** The two shrines of a gate, joined over the road while it is whole. */
+function shrines(out: Solids, width: number, depth: number, height: number, passage: number, skin: Surface, look: Look): void {
+  const wide = (width - passage) / 2;
+  for (const s of [-1, 1]) {
+    const x = (s * (passage + wide)) / 2;
+    out.box(x, 0, wide + 0.6, depth + 0.6, -1.5, 0.5, skin);
+    if (look === 'floor') continue;
+    out.box(x, 0, wide, depth, 0, height * 0.66, skin);
+    door(out, x, depth / 2 + 0.2, 0, wide * 0.45, 0, height * 0.5, skin);
+    if (look === 'ruin') ragged(out, rectangle(x, 0, wide * 0.86, depth * 0.86), height * 0.66, height * 0.9, skin, 0.9, Math.round(width * 5) + s);
+  }
+  if (look === 'whole') {
+    out.box(0, 0, width, depth, height * 0.66, height * 0.86, skin);
+    out.box(0, 0, width * 0.7, depth * 0.7, height * 0.86, height, skin);
+  }
+}
+
 /**
  * A hollow temple: a body of brick with porches at its front or on all four sides, terraces with small stupas at their corners, a second
- * body on top where it has two `storeys`, and a tower. As a ruin its tower is broken and its porches lie open.
+ * body on top where it has two `storeys`, and a tower. As a ruin its tower is broken and its porches lie open, and one that never had a
+ * tower has lost its flat roof and shows its walls and the cells inside. With a `passage` it is a gate, two shrines with a road between them.
  */
 export function gu(out: Solids, shape: Of<'gu'>, look: Look): void {
   const { width, depth, height, storeys = 1, porches = 1, porch = Math.min(width, depth) * 0.3, tower = 'sikhara', surface = 'white', gilded = false, terraces = 3 } = shape;
@@ -114,6 +132,15 @@ export function gu(out: Solids, shape: Of<'gu'>, look: Look): void {
   const ruin = look === 'ruin';
   const skin = SKINS[surface];
   const body = shape.body ?? height * (storeys === 2 ? 0.27 : 0.34);
+  if (shape.passage) return shrines(out, width, depth, height, shape.passage, ruin ? BRICK : skin, look);
+  if (ruin && tower === 'none') {
+    out.box(0, 0, width + side * 0.06 + 1, depth + side * 0.06 + 1, -1.5, 0.4, BRICK);
+    const seed = Math.round(width * 11);
+    ragged(out, rectangle(0, 0, width, depth), 0, body * 0.95, BRICK, Math.min(1.4, side * 0.12), seed);
+    if (side > 12) ragged(out, rectangle(0, 0, width * 0.5, depth * 0.5), 0, body * 0.85, BRICK, 1.2, seed + 1);
+    ragged(out, rectangle(0, (depth + porch) / 2, side * 0.46, porch), 0, body * 0.6, BRICK, Math.min(1, porch * 0.4), seed + 2);
+    return;
+  }
   out.box(0, 0, width + side * 0.06 + 1, depth + side * 0.06 + 1, -1.5, Math.min(1.2, body * 0.14), skin);
   if (look === 'floor') return;
   const windows = side > 12 ? patterned(skin, MATERIAL.windows, Math.max(4, width / 7), body * 0.9) : skin;
@@ -136,10 +163,7 @@ export function gu(out: Solids, shape: Of<'gu'>, look: Look): void {
     }
     door(out, dx * (width / 2 + reach + 0.2), dy * (depth / 2 + reach + 0.2), dx ? 1 : 0, wide * 0.4, 0, body * 0.72, skin);
   }
-  if (tower === 'none') {
-    if (ruin) ragged(out, rectangle(0, 0, width * 0.9, depth * 0.9), body, body * 1.25, BRICK, 1.4, Math.round(width * 11));
-    return;
-  }
+  if (tower === 'none') return;
   let z = body;
   let [w, d] = [width * 0.94, depth * 0.94];
   const rise = side * STEP;

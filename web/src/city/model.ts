@@ -774,6 +774,8 @@ export type Shape =
   | {
       kind: 'gu'; width: number; depth: number; height: number; body?: number; storeys?: 1 | 2; porches?: 1 | 4; porch?: number; even?: boolean; terraces?: number;
       tower?: 'sikhara' | 'stupa' | 'none'; surface?: 'brick' | 'white' | 'worn' | 'stone' | 'ochre'; gilded?: boolean;
+      /** Metres of road between its two halves, for a gate with a shrine on each side. */
+      passage?: number;
     }
   /**
    * A solid pagoda: `terraces` with four or five `sides` that take up `foot` of its height, and a bell, a bulb, a dome or a gourd under a
