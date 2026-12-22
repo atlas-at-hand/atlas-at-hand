@@ -22,6 +22,7 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
    - Lesser known: Hanno along Africa, Pytheas to the north, Zhang Qian to the west, Faxian and Xuanzang to India, the Norse to Vinland, Ibn Battuta, the Polynesian voyages, Bering, Barth in the Sahara, Nain Singh in Tibet.
 
 - [ ] **Overgrown ruins drawn whole.** 18 landmarks with the look `grass` look like the whole building, such as `thermae-maiores` in Budapest, `caliphal-baths` in Córdoba, `quay` in Thebes and `nam-giao` in Hue. `Remains` in `web/src/city/ruins.ts` could leave a low mound. *Suggested place.*
+- [ ] **Credits that cover the map.** On a computer the credits stand open over the lower third of the map near a city, and over more than half of it in the compare view in a small window. On a phone they fold into a button. *Suggested place.*
 
 ## Priority 3: open to everyone
 

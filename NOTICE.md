@@ -714,11 +714,17 @@ outlines in `content/ephesus/` are the atlas's own.
 
 The houses, streets, waters, fields and trees of Havana (`havana/` in a release)
 are derived from OpenStreetMap, under the Open Database License, and so are
-these. The heights and years of many of today's houses come from GHS-BUILT-H and
-GHS-BUILT-S R2023A (European Commission, Joint Research Centre, CC BY 4.0),
-changed, and the heights of the ground from the same Copernicus WorldDEM-30 as at
-Constantinople, with the same terms. The texts, landmarks and outlines in
-`content/havana/` are the atlas's own.
+these. Many of today's houses, above all in Regla, Guanabacoa, San Miguel del
+Padrón and the south, follow outlines of Microsoft's GlobalMLBuildingFootprints
+(release 2026-11-12, https://github.com/microsoft/GlobalMLBuildingFootprints),
+changed. Microsoft shares them under the Community Data License Agreement –
+Permissive – Version 2.0. Its text is in `LICENSES/CDLA-Permissive-2.0.txt` and
+at https://cdla.dev/permissive-2-0/, and must stay available to whoever gets
+these outlines. The heights and years of many of today's houses come from
+GHS-BUILT-H and GHS-BUILT-S R2023A (European Commission, Joint Research Centre,
+CC BY 4.0), changed, and the heights of the ground from the same Copernicus
+WorldDEM-30 as at Constantinople, with the same terms. The texts, landmarks and
+outlines in `content/havana/` are the atlas's own.
 
 The houses, streets, cliffs and trees of Petra (`petra/` in a release) are
 derived from OpenStreetMap and from the buildings of the Overture Maps

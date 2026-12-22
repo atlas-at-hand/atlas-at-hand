@@ -1,5 +1,7 @@
 """Havana: the land won from the sea, the reservoirs that were valleys, the old roads, and the houses of each age."""
 
+from types import SimpleNamespace
+
 import numpy as np
 import pytest
 import shapely
@@ -77,6 +79,13 @@ def test_houses_of_the_old_city_are_older_than_1960_and_low_before_1915():
         assert house.start < 1960 and (house.start >= 1915 or house.height <= 18)
 
 
+def test_a_small_house_of_the_suburbs_is_low_beside_blocks_of_flats():
+    house, block = (Outline(name, {"building": "yes"}, shape, shape.centroid) for name, shape in (("small", shapely.box(0, 0, 10, 12)), ("large", shapely.box(0, 0, 20, 30))))
+    rng = np.random.default_rng(5)
+    assert max(modern.looks(house, 1950, 14.0, None, rng)[1] for _ in range(100)) < 8
+    assert max(modern.looks(block, 1950, 14.0, None, rng)[1] for _ in range(100)) > 13
+
+
 def test_nothing_stands_on_new_land_before_it_was_land():
     row = Outline("w9.0", {"building": "yes"}, shapely.box(0, 0, 15, 25), shapely.Point(7, 12))
     assert modern._building(row, 1975, 8.0, float("nan"), 1912, "old").start > 1912
@@ -90,7 +99,23 @@ def test_the_land_wall_has_nine_bastions():
     assert len(tips) == 9
 
 
-def test_houses_by_rule_come_only_where_the_map_lacks_most_roofs():
+def test_houses_by_rule_come_only_where_no_house_is_near():
     house = shapely.box(20, 20, 80, 80)
-    x, y = np.array([50.0, 250.0, 450.0]), np.array([50.0, 50.0, 50.0])
-    assert modern.thin([Outline("w1", {"building": "yes"}, house, house.centroid)], x, y, np.array([4000.0, 4000.0, 0.0])).tolist() == [False, True, False]
+    ground = modern.near([Outline("w1", {"building": "yes"}, house, house.centroid)])
+    assert ground.equals(shapely.box(-100, -100, 200, 200))
+
+
+def test_microsofts_outlines_fill_the_gaps_and_keep_off_streets_and_closed_ground(monkeypatch, tmp_path):
+    street = Feature("w1", {"highway": "residential"}, globe(shapely.LineString([(4000, -4000), (4000, -3000)])))
+    mapped = shapely.box(4020, -3500, 4032, -3490)
+    drawn = {"same": shapely.box(4021, -3501, 4033, -3491), "new": shapely.box(4060, -3500, 4072, -3490), "shed": shapely.box(4080, -3500, 4085, -3495),
+             "street": shapely.box(3998, -3400, 4008, -3390), "park": shapely.box(4210, -3500, 4222, -3490), "around": shapely.box(4100, -3500, 4140, -3470), "old city": shapely.box(400, 1500, 412, 1510)}
+    monkeypatch.setattr(modern.microsoft_buildings, "read", lambda path, box: map(globe, drawn.values()))
+    monkeypatch.setattr(modern.city, "lock", lambda name: SimpleNamespace(files=[SimpleNamespace(name="032.csv.gz", sha256="0" * 64)]))
+    old = {"zones": {"old": [square(300, 1400, 300)]}}
+    inside = shapely.box(4110, -3490, 4115, -3485)
+    known = [Outline(f"w{i}.0", {"building": "yes"}, shape, shape.centroid) for i, shape in enumerate((mapped, inside), 2)]
+    land = modern.unmapped_land([street], shapely.box(4200, -3600, 4300, -3400), old)
+    rows = modern.traced(known, land, tmp_path)
+    assert [r.name for r in rows] == ["032-1.0"]
+    assert rows[0].shape.symmetric_difference(drawn["new"]).area < 0.1
