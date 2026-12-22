@@ -8,6 +8,7 @@ import { halletoren, kerk, kraan, raadhuis, staakmolen, stadspoort } from './bru
 import { ark, chorminor, darvoza, kalon, samanid, toqi } from './bukhara';
 import { arg, manar } from './herat';
 import { bowstring, urns } from './hue';
+import { chaukhandi, dhamek, ghat, lat, mahal, nagara, trussed } from './varanasi';
 import { battistero, comune, fiore, giotto, ottagono, PIETRAFORTE, shopbridge, toscana } from './florence';
 import { khmer } from './angkor';
 import { niche, tianshu } from './luoyang';
@@ -297,6 +298,13 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'manar': return manar(out, shape, look);
     case 'bowstring': return bowstring(out, shape);
     case 'urns': return urns(out, shape);
+    case 'ghat': return ghat(out, shape);
+    case 'mahal': return mahal(out, shape, look);
+    case 'nagara': return nagara(out, shape, look);
+    case 'dhamek': return dhamek(out, shape, look);
+    case 'chaukhandi': return chaukhandi(out, shape, look);
+    case 'lat': return lat(out, shape, look);
+    case 'trussed': return trussed(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

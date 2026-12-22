@@ -345,6 +345,38 @@ describe('shapes', () => {
     expect(highest({ kind: 'urns', count: 9, spacing: 5.6, height: 2.6 })).toBeCloseTo(2.6, 1);
   });
 
+  /** Every corner of a shape at the origin with its front to the north, as x, y and height. */
+  const spots = (shape: Shape, look: 'whole' | 'ruin' = 'whole') => {
+    const out = new Solids();
+    addLandmark(out, { at: [0, 0, 0], turn: 0, shape, phases: [{ from: 0, to: 1, look }] });
+    const view = new DataView(out.done());
+    return Array.from({ length: out.count }, (_, i) => [0, 1, 2].map((k) => view.getFloat32(i * SOLID_STRIDE + 4 * k, true)) as [number, number, number]);
+  };
+
+  it('leads the steps of a ghat from the lane down into the river, and stands a palace on its blank wall', () => {
+    const ghat: Shape = { kind: 'ghat', width: 80, depth: 38, height: 12 };
+    const highestBetween = (from: number, to: number) => Math.max(...spots(ghat).filter(([, y]) => y >= from && y <= to).map(([, , z]) => z));
+    expect(highest(ghat)).toBeCloseTo(12, 1);
+    expect(highestBetween(12, 19)).toBeLessThan(3.5);
+    expect(highestBetween(-16, -10)).toBeGreaterThan(8);
+    const palace: Shape = { kind: 'mahal', width: 60, depth: 40, height: 24, base: 12, towers: 9 };
+    const high = (look: 'whole' | 'ruin') => Math.max(...spots(palace, look).map(([, , z]) => z));
+    expect(high('whole')).toBeCloseTo(24, 0);
+    expect(high('ruin')).toBeLessThan(18);
+  });
+
+  it('leans the spire of Ratneshwar, and breaks the pillar of Sarnath to a stump', () => {
+    const temple: Shape = { kind: 'nagara', width: 9, depth: 13, height: 13 };
+    const tip = (shape: Shape) => spots(shape).reduce((a, b) => (b[2] > a[2] ? b : a));
+    expect(tip(temple)[2]).toBeCloseTo(13, 1);
+    expect(tip({ ...temple, lean: 9 })[0] - tip(temple)[0]).toBeCloseTo(13 * Math.tan(Math.PI / 20), 0);
+    const pillar: Shape = { kind: 'lat', height: 15, diameter: 0.7, lions: true };
+    expect(highest(pillar)).toBeCloseTo(15, 0);
+    expect(Math.max(...spots(pillar, 'ruin').map(([, , z]) => z))).toBeLessThan(3);
+    expect(highest({ kind: 'dhamek', diameter: 28, height: 39, ring: 13 })).toBeCloseTo(39, 1);
+    expect(highest({ kind: 'chaukhandi', side: 60, height: 20, tiers: 3 })).toBeCloseTo(20, 1);
+  });
+
   it('stands the towers of a turned castle east and north of its place, where the pipeline put them, with square ones along the walls', () => {
     const fort: Shape = { kind: 'fort', wall: 8, towers: [[100, 0, 10, 20], [100, 40, 10, 20], [140, 40, 10, 20]] };
     const corners = (shape: Shape, turn: number) => {

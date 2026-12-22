@@ -302,6 +302,7 @@ const en = {
   'cityEnterText.edinburgh': 'See Edinburgh grow from the Castle Rock down the Royal Mile, and the New Town and Leith beside it, up close.',
   'cityEnterText.timbuktu': 'See the camp by a well on the edge of the Sahara grow into a town of mud-brick mosques and scholars, up close.',
   'cityEnterText.agra': 'See Agra grow from the Lodis\' town to the Mughal capital of Agra Fort and the Taj Mahal, up close.',
+  'cityEnterText.varanasi': 'See Varanasi grow along the Ganges, with its ghats, temples and mosques, and the stupas of Sarnath, up close.',
   'cityEnterText.dublin': 'See Dublin up close, from the Viking town by the black pool to the Georgian squares and the docks today.',
   'cityEnterText.hangzhou': 'See Hangzhou grow between West Lake and the Qiantang, from Kuahuqiao to Lin\'an of the Southern Song and today, up close.',
   'cityEnterText.warsaw': 'See Warsaw grow from its castle on the Vistula, burn in 1944 and rise again, up close.',

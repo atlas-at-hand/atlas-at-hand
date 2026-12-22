@@ -1056,6 +1056,17 @@ The last capital of the emperors of Vietnam, from villages by the Perfume River 
 - **Speed** on an M1 MacBook with 8 GB while the map turns over the palace, in a large sharp window: 27 frames a second today (34 ms and 5.6 million triangles) and 25 in 1880 (38 ms, 5.8 million). It has not been measured on a real phone.
 - **Size:** 11 MB on disk for all dates. Deriving takes 160 seconds.
 
+## The city of Varanasi (2026-12-22)
+
+The city on the high west bank of the Ganges, from villages in 1000 BCE to today in 32 stages: Kashi at Rajghat, the first sermon at Sarnath, Ashoka's pillar, the Dhamek stupa of the Guptas, Xuanzang, the Gahadavalas, the sack of 1194, Kabir and Ravidas, Akbar's temples, Tulsidas, the destruction of 1669, the Marathas' ghats, Ramnagar, Chait Singh and Hastings, Prinsep's drained lakes, 1857, the railway and its bridge, the university, independence, and the Vishwanath corridor of 2021.
+
+- **What is known:** 124 landmarks, those that stand on their outlines in OpenStreetMap where it has them, the ghats in their order and place, and nearly all of today's houses. The steps are the face of the city, so 78 ghats each have a flight of their own on a bank that `derivations/varanasi/ghats.py` shapes. Seven new shapes draw the steps, the palaces above them, temples under clustered spires, Sarnath's stupa, mound and pillar, and the bridge of steel trusses.
+- **What is estimated:** every house from before our time, how full each quarter was and how the city moved south from Rajghat, the outlines of the lakes that were drained in the 1820s, the years of most ghats within their century, the 39 plain palaces over ghats whose own is not a landmark, the places of 275 small temples, and the look of the temples destroyed in 1194 and 1669.
+- **The temple of Vishwanath and the Gyanvapi mosque** are told from both sides: what was torn down and built and when, that historians debate why and what stood there before, and that the matter is before the courts.
+- **Known flaws:** the ghats differ only in width, height, stripes and what stands on them, and the ground between two of them can show a narrow seam where the bank bends. The fort of Ramnagar is one block without its courts. Most of the foreign temples of Sarnath have an estimated year and a plain look. The river always stands as low as in winter.
+- **Speed** on an M1 MacBook with 8 GB while the map turns over the old city, in a large sharp window: 32 frames a second today (30 ms and 2.8 million triangles) and 34 in 1800 (29 ms, 2.7 million). It has not been measured on a real phone.
+- **Size:** 15 MB on disk for all dates. Deriving takes 2 minutes.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

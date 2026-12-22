@@ -360,6 +360,10 @@ HERAT = City("herat", 34.3350, 62.2000, first=-499, low=800.0, base=920.0)
 # finer ground in the middle.
 HUE = City("hue", 16.4640, 107.5870, first=-299)
 
+# West of the old city, so that the ghats lie on the finer ground in the middle, and Sarnath 7 km to the north, the mound of
+# Rajghat, the university in the south and the fort of Ramnagar across the Ganges on the rest. The plain lies about 80 m up.
+VARANASI = City("varanasi", 25.3150, 83.0100, first=-999, base=80.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

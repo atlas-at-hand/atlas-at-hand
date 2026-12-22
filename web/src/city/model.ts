@@ -620,6 +620,29 @@ export type Shape =
   /** Huế (hue.ts). A bridge of steel arches in a row, with the numbers of the spans that lie in the river, and bronze urns in a row. */
   | { kind: 'bowstring'; length: number; spans: number; width: number; deck: number; height: number; down?: number[] }
   | { kind: 'urns'; count: number; spacing: number; height: number }
+  /**
+   * Varanasi (varanasi.ts). A ghat: steps `width` wide that fall `height` over `depth` metres into the river at its front. Its heights
+   * count from the water. Round `platforms` stand out of the steps, with priests' `umbrellas` of straw, and small `shrines` on the landings.
+   */
+  | { kind: 'ghat'; width: number; depth: number; height: number; platforms?: number; umbrellas?: number; shrines?: number; stripes?: true }
+  /**
+   * A palace over the river on a blank wall up to `base`, with floors of windows and balconies up to `height`, round bastions `towers` across
+   * at its front corners and `between` them, kiosks, a portico of `columns`, and the `instruments` of an observatory on its roof.
+   */
+  | {
+      kind: 'mahal'; width: number; depth: number; height: number; base: number; towers?: number; between?: number;
+      colour?: 'chunar' | 'red' | 'cream' | 'white'; chhatris?: true; columns?: true; instruments?: true;
+    }
+  /** A north Indian temple: a spire with lesser spires against it over the sanctum, a `hall` under a low dome before it, or one at each of its `corners`. It leans `lean` degrees. */
+  | { kind: 'nagara'; width: number; depth: number; height: number; colour?: 'stone' | 'red' | 'white' | 'ochre' | 'gold'; hall?: false; corners?: true; lean?: number }
+  /** Sarnath: the Dhamek stupa, faced with stone up to `ring` under a narrower drum of brick. */
+  | { kind: 'dhamek'; diameter: number; height: number; ring: number }
+  /** The stupa of Chaukhandi: square terraces, or a mound as a ruin, with a `tower` of eight sides on top, given by its width and height. */
+  | { kind: 'chaukhandi'; side: number; height: number; tiers: number; tower?: [width: number, height: number] }
+  /** A polished pillar of Ashoka's, with four `lions` under a wheel. As a ruin it is a stump. */
+  | { kind: 'lat'; height: number; diameter: number; lions?: true }
+  /** A bridge of flat steel trusses in a row on stone piers, with trains between them and a road on top. Its front looks along it. */
+  | { kind: 'trussed'; length: number; spans: number; width: number; deck: number; height: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte';
