@@ -163,8 +163,10 @@ def villages(geography: dict, closed: BaseGeometry, seed: int = 1911) -> list[Bu
         middle = blob.centroid
         lots = [shapely.affinity.rotate(shape, turn, origin=middle) for shape in _yards(shapely.affinity.rotate(blob, -turn, origin=middle), rng)]
         lots = [shape for shape in lots if not closed.intersects(shape)]
-        for shape, rank in zip(lots, ranks(quarter, lots, rng).tolist(), strict=True):
-            for start, end in quarter.spans(rank * 0.9, rng):
+        # A village is small, and has houses everywhere from its first year.
+        for shape, rank in zip(lots, ((rng.permutation(len(lots)) + 0.5) / max(len(lots), 1)).tolist(), strict=True):
+            for start, end in quarter.spans(rank, rng):
+                start, end = max(start, place.here().first - 1), min(end, int(years[-1]))
                 if end >= years[-1] and quarter.shares[-1] > 0:
                     end = place.NOW
                 while end - start >= 12:

@@ -140,3 +140,11 @@ def test_every_building_of_the_city_is_gone_before_the_stupa_and_open_after_its_
 def test_the_new_shapes_take_their_own_ground():
     assert landmarks.footprint({"kind": "khuhi", "diameter": 2, "height": 3}, "whole", 0, 0, 0, None).area == pytest.approx(np.pi, rel=0.05)
     assert landmarks.footprint({"kind": "harappan", "width": 30, "depth": 10, "height": 6}, "whole", 0, 0, 90, None).bounds == pytest.approx((-5, -15, 5, 15), abs=0.01)
+
+
+def test_no_quarter_takes_the_ground_of_another():
+    """What two areas hold belongs to the first, whose houses may be long gone."""
+    areas = [(t["name"], place.area(t["area"])) for t in place.content("geography")["towns"]]
+    for i, (name, area) in enumerate(areas):
+        for other, shape in areas[i + 1:]:
+            assert area.intersection(shape).area < 0.12 * min(area.area, shape.area), f"{name} and {other}"

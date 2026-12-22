@@ -123,16 +123,19 @@ def _mohenjo_daro(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet
     town_houses = fabric.towns(geography, shapely.union_all([always, ancient]))
     village_houses = fabric.villages(geography, always.buffer(4))
     town = shapely.union_all([place.area(t["area"]) for t in geography["towns"]])
+    # The walls that the excavators cleared stand for good. The old houses of the villages give way to today's.
+    village_houses = hanoi.settled(village_houses, standing, np.random.default_rng(1975))
     before = landmarks.cleared([*town_houses, *village_houses], [*taken, *squares, *strips, *wet])
-    before = hanoi.settled(before, standing, np.random.default_rng(1975))
     houses = [*standing, *landmarks.replaced(before, standing)]
     # The walls in the excavations stand among the ruins for good.
     ground.write_cover(folder / "cover.webp", [b for b in houses if not (b.kind == "harappan" and b.start > LATER)],
                        [square for square, s in zip(squares, geography["squares"], strict=True) if s.get("paved", True)], later=LATER, old_years=OLD_YEARS)
     # OpenStreetMap has no fields here. All of the ground is plain, so what neither water nor houses cover is farmland.
     window = shapely.box(-place.HALF, -place.HALF, place.HALF, place.HALF)
+    # The river waters the whole plain in every age, and only the mounds stay dry.
     farmland = window.difference(shapely.union_all([always, site]))
-    ground.write_land(folder / "land.webp", [whole], [s for s, _ in green], open_land(farmland, whole, standing))
+    ground.write_land(folder / "land.webp", [whole], [s for s, _ in green], open_land(farmland, whole, standing),
+                      valley=place.polygons(window.difference(site)))
     farmed = city_fields.write(folder, geography, place.polygons(farmland), reach=2_200)
 
     middles, starts = np.array([b.shape.centroid.coords[0] for b in standing]), np.array([b.start for b in standing])
