@@ -80,6 +80,7 @@ def _corinth(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     old_ground, heights = water.cut(raised(terrain.bare(surface, sea), changes.sunk()), geography)
     green = [(part, dense) for shape, dense in green for part in place.polygons(shape.difference(waters.today)) if part.area > 300]
     earlier = write_waters(folder, waters, ([waters.today], [s for s, _ in green], fields))
+    water.straighten(folder / "land.webp", geography)
 
     *_, floors = landmarks.landmarks(entries, features, heights)
     heights, old_ground = ground.levelled(heights, floors), ground.levelled(old_ground, floors)
@@ -115,7 +116,7 @@ def _corinth(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     # Roads end at the canal's rims, where the bridges begin.
     gorge = water.axis(geography).buffer(geography["canal"]["cut"], cap_style="flat")
     roads = today.ways(features, village, cKDTree(middles), starts, rail_from=1885, old_from=1860, motorways_from=1973, water=sea.buffer(-3).union(gorge), tolerance=1.5, earliest=1890)
-    drawn = [s for s in city.streets(geography["streets"], waters.today) if s["points"]]
+    drawn = [s for part, wet_ in water.crossing(geography["streets"], geography, waters.today) for s in city.streets(part, wet_) if s["points"]]
     drawn += city.streets(fabric.grid(geography["grid"]), large)
     planted = trees.plant(green, trees.orchards(features), waters, houses + city.taken_land(taken), standing, town, geography, heights)
     tiles = write(folder / "tiles", houses, planted, heights)

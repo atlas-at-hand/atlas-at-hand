@@ -27,11 +27,13 @@ EARTH = 1955
 # The first year of a house in the two towns that the earthquake of April 1928 levelled.
 ANEW = 1929
 PITCH = 0.4
+# Most houses are small and stand alone, so little is left out, near the middle and far from it.
+SMALLEST = (25, 30)
 
 
 def outlines(data_dir: Path, features: list[Feature], taken: set[str], ruins: BaseGeometry) -> list[today.Outline]:
     """Overture's outlines, without the walls of excavations that the programs took for houses."""
-    rows = baghdad.outlines(data_dir, features, taken, SOURCE_ID)
+    rows = baghdad.outlines(data_dir, features, taken, SOURCE_ID, SMALLEST)
     shapely.prepare(ruins)
     return [r for r in rows if not (ruins.contains(r.middle) and set(r.tags) <= {"building"})]
 

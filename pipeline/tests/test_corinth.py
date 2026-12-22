@@ -4,6 +4,8 @@ towns of six ages on the same ground."""
 import numpy as np
 import pytest
 import shapely
+from PIL import Image
+from scipy import ndimage
 
 from atlas.derivations import corinth
 from atlas.derivations.city import ground, place
@@ -60,6 +62,21 @@ def test_the_ground_before_the_canal_is_whole_and_todays_has_a_trench():
     # Away from the canal nothing changes, and neither does the finer ground in the middle.
     assert before.at(6000, 0)[0] == after.at(6000, 0)[0] == model.at(6000, 0)[0]
     assert np.array_equal(before.inner, model.inner)
+
+
+def test_the_banks_of_the_canal_in_the_land_picture_run_straight(tmp_path):
+    slanted = {"canal": {"line": [spot(5000, 3000), spot(9000, -3000)], "width": 24.6, "cut": 44, "dug": 1882, "open": 1893}}
+    path = tmp_path / "land.webp"
+    ground.write_land(path, [water.axis(slanted).buffer(12.3)], [], [])
+    water.straighten(path, slanted)
+    red = np.array(Image.open(path))[..., 0].astype(float)
+    # Along both banks the map finds the edge of the water within a few metres.
+    line = water.axis(slanted)
+    for side in (-12.3, 12.3):
+        points = np.array([line.parallel_offset(side).interpolate(d).coords[0] for d in range(400, 6000, 37)])
+        step = 2 * place.HALF / red.shape[0]
+        edge = ndimage.map_coordinates(red, [(place.HALF - points[:, 1]) / step - 0.5, (points[:, 0] + place.HALF) / step - 0.5], order=1)
+        assert np.abs(edge - 128).max() < 8
 
 
 def test_the_streets_of_the_colony_run_two_ways_leave_the_forum_free_and_last_longer_inside_the_late_wall():
@@ -119,3 +136,13 @@ def test_every_wall_street_and_bridge_runs_forwards_in_time():
     for part in ("walls", "streets", "bridges", "squares", "gardens", "groves", "quarters"):
         for entry in geography[part]:
             assert place.year(entry["from"]) < place.year(entry["to"]), entry["name"]
+
+
+def test_a_road_over_the_isthmus_is_whole_until_the_canal_opens():
+    road = {"name": "Over", "from": -600, "to": 2000, "width": 5, "points": [spot(6000, 0), spot(8000, 0)]}
+    aside = {"name": "Beside", "from": -600, "to": 2000, "width": 5, "points": [spot(5000, 0), spot(6000, 0)]}
+    wet = water.axis({"canal": canal()}).buffer(12.3)
+    (before, dry), (after, cut) = water.crossing([road, aside], {"canal": canal()}, wet)
+    assert [(s["name"], s["from"], s["to"]) for s in before] == [("Over", -600, 1893)]
+    assert [(s["name"], s["from"], s["to"]) for s in after] == [("Over", 1893, 2000), ("Beside", -600, 2000)]
+    assert dry.is_empty and cut is wet
