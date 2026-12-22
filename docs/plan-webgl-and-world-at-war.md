@@ -1413,6 +1413,18 @@ The first great city, from two villages by the marsh about 5000 BCE to World Her
 - **Speed** on an M1 MacBook, with other work running: 38 frames a second in 2800 BCE, 36 in 200 BCE and 29 today. Ur had 30 in 2030 BCE in the same run.
 - **Size:** 110,541 houses and 24,657 trees in 253 tiles, 5.5 MB. The derivation takes 2 minutes.
 
+## The city of Uxmal (2026-12-22)
+
+The Maya city of the Puuc hills, a land without rivers, from the first villages to the museum of 2026 in 32 stages: Xcoch and its cave, the oldest temple, the cisterns and ponds for the rain, the five steps of the Pyramid of the Magician, Lord Chac, the ball court, the Nunnery and the Governor's Palace, the droughts and the end about 950, the huts in the courts, the Xiu and the league that scholars doubt, the cattle ranch, Stephens and Catherwood, the Caste War, Empress Carlota, Blom's copy for Chicago, the Queen and the rain, and the finds south of the House of the Doves.
+
+- **What is known:** 122 landmarks at Uxmal, Nohpat, Xcoch, Kabah and Santa Elena. Those in the middle of Uxmal and Kabah have the places and turns of OpenStreetMap and published sizes. Four new shapes draw the oval pyramid, the long houses with mosaic friezes, the gates and the cisterns.
+- **What is debated:** what the Governor's Palace looks at, whether Uxmal and Chichen Itza were allies, how much the droughts had to do with the end, and when the Xiu came. Some think that Chichen Itza took Uxmal in the end. The texts tell the views side by side.
+- **What is estimated:** every house of the people before 1975, how many people there were, the places of Nohpat, Xcoch and Cehtzuc (read from mounds in the terrain), the ponds, the cisterns, the wall, the line of the white way between its ends, the paths, and most single years.
+- **The ground:** `derivations/uxmal/relief.py` takes the forest off, keeps the hills and takes the pyramids off where the great ruins are.
+- **Known flaws:** the ground does not change with time, so the terraces are there before the city. Santa Elena and Kabah lie near the edge of the fine ground. Most small buildings are missing, because the surveys are not open.
+- **Speed** on an M1 MacBook with 8 GB while the map turns over the ruins, in a large sharp window and with other work running: 24 frames a second in 920 (39 ms and 8.9 million triangles, most of them trees), 23 in 1500 (41 ms, 8.9 million) and 26 today (37 ms, 8.7 million), and 46 in a window of a phone's size. It has not been measured on a real phone.
+- **Size:** 5.9 MB on disk for all dates. Deriving takes a minute and a half.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

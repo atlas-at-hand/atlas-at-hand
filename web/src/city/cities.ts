@@ -540,6 +540,11 @@ export const CITIES = [
     id: 'uruk', lat: 31.315, lon: 45.638, reach: 13_000,
     home: { lat: 31.3236, lon: 45.6385, height: 2_300, tilt: 60, heading: -30 },
   },
+  {
+    // From over the Governor's Palace, with the Nunnery in the middle and the Pyramid of the Magician to its right.
+    id: 'uxmal', lat: 20.345, lon: -89.753, reach: 13_000,
+    home: { lat: 20.3602, lon: -89.7705, height: 850, tilt: 60, heading: 15 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

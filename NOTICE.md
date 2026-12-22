@@ -865,6 +865,16 @@ Centre, CC BY 4.0), changed, and the heights of the ground from the same
 Copernicus WorldDEM-30 as at Constantinople, with the same terms. The texts,
 landmarks and outlines in `content/chichen_itza/` are the atlas's own.
 
+The ruins' places, paths and the streets of Santa Elena at Uxmal (`uxmal/` in a
+release) are derived from OpenStreetMap, and its houses of today from Overture
+Maps (with data from OpenStreetMap, Google Open Buildings, CC BY 4.0, and
+Microsoft ML Buildings), and are offered under the Open Database License as
+well. The years of today's houses come from GHS-BUILT-S R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed, and the heights of the
+ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
+terms. The texts, landmarks and outlines in `content/uxmal/` are the atlas's
+own.
+
 The houses, streets, waters, walls and trees of Samarra (`samarra/` in a
 release) are derived from OpenStreetMap and from the buildings of the Overture
 Maps Foundation, which joins data of OpenStreetMap and Microsoft. Both are under

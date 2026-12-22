@@ -1,0 +1,13 @@
+// Names readers may look for that differ from the ones shown, for Uxmal and its landmarks (search.ts).
+
+export default {
+  Uxmal: 'Oxmal Puuc Yucatán Mexico Maya city Kabah Nohpat Xcoch Santa Elena Nohcacab Ruta Puuc thrice built', 'Pyramid of the Magician': 'Pirámide del Adivino Temple of the Magician Dwarf Pyramid Pyramid of the Soothsayer Casa del Enano',
+  'House of the Birds': 'Casa de los Pájaros Quadrangle of the Birds Cuadrángulo de los Pájaros', 'North building of the Nunnery': 'Cuadrángulo de las Monjas Nunnery Quadrangle Las Monjas', 'South building of the Nunnery': 'Cuadrángulo de las Monjas Nunnery Quadrangle Las Monjas',
+  'East building of the Nunnery': 'Nunnery Quadrangle Las Monjas', 'West building of the Nunnery': 'Nunnery Quadrangle Las Monjas House of the Feathered Serpent', 'Temple of Venus': 'Templo de Venus', 'Ball Court': 'Juego de Pelota ballcourt', 'House of the Iguana': 'Casa de la Iguana Temple of the Columns',
+  "Governor's Palace": 'Palacio del Gobernador House of the Governor Casa del Gobernador', 'Jaguar Throne': 'Trono del Jaguar two-headed jaguar', 'The Picote, a stone column': 'Picota whipping post', 'House of the Turtles': 'Casa de las Tortugas House of the Tortoises',
+  'Great Pyramid': 'Gran Pirámide Temple of the Macaws Templo de las Guacamayas', 'House of the Doves': 'El Palomar Casa de las Palomas House of the Pigeons Dovecote', 'Triadic Temple, the South Temple': 'Templo Sur Grupo Triádico', 'Round Structure': 'Estructura Circular Round Pyramid Chak Chel',
+  'Pyramid of the Cemetery Group': 'Grupo del Cementerio', 'Platform of the Stelae': 'Plataforma de las Estelas', 'Stela 14': 'Lord Chac Chan Chak Kakʼnal Ajaw Estela 14', 'Pyramid of the North Group': 'Grupo Norte', 'Pyramid of the Old Woman': 'Pirámide de la Vieja House of the Old Woman Casa de la Vieja',
+  'Temple of the Phalli': 'Templo de los Falos', 'Arch of Uxmal': 'Arco de Uxmal sacbe', 'Chultun south of the Nunnery': 'chultún cistern rain', 'Pyramid of Cehtzuc': 'Cehtzuc Venus', 'Great pyramid of Nohpat': 'Nohpat Nohpat sacbe', 'Great pyramid of Xcoch': 'Xcoch', 'Cave and well of Xcoch': 'cenote cueva gruta Xcoch',
+  'Arch of Kabah': 'Arco de Kabah Kabáh', 'Codz Poop, the Palace of the Masks': 'Palacio de los Mascarones Codz Pop Kodz Poop', 'Teocalli of Kabah': 'Kabah Structure 2C3', 'Palace of Kabah': 'Palacio Kabáh', 'Great Pyramid of Kabah': 'Gran Pirámide de Kabáh',
+  'Archaeological Museum of the Puuc': 'Museo Arqueológico del Puuc Kabah', 'Old Hacienda Uxmal': 'Simón Peón', 'Church of Santa Elena': 'Nohcacab iglesia San Mateo', 'School and store of Villa Carlota': 'Colonia Carlota Germans', 'Hotel Tren Maya Nuevo Uxmal': 'Maya Train hotel SEDENA',
+} satisfies Record<string, string>;

@@ -1071,6 +1071,25 @@ export type Shape =
   /** The Kassite temple with gods and goddesses of moulded brick, and the Parthian temple of Gareus. */
   | { kind: 'karaindash'; width: number; depth: number; height: number }
   | { kind: 'gareus'; width: number; depth: number; height: number }
+  /**
+   * The Pyramid of the Magician at Uxmal (uxmal.ts): an oval pyramid `width` by `depth` at its foot and `height` high, with stairs before and
+   * behind and a long temple `temple` high on top. With `mouth` a lower temple whose door is the mouth of a mask stands over the front stair.
+   */
+  | { kind: 'adivino'; width: number; depth: number; height: number; temple: number; mouth?: boolean; back?: boolean }
+  /**
+   * A long Puuc house on a terrace `base` high (uxmal.ts), with a wall of stone mosaic above its doors: its pattern is `frieze`. `arch` is the width of
+   * a passage through its middle, `wings` the share of its length that each wing takes beyond two vaulted passages, `stacks` piles of masks and
+   * `gables` pierced walls on the roof (count, height), `columns` how many stand in its open front. Of a `fallen` one the ruin has only its back.
+   */
+  | {
+      kind: 'range'; width: number; depth: number; height: number; doors?: number; base?: number; terrace?: [width: number, depth: number]; stair?: number;
+      frieze?: 'frets' | 'drums' | 'lattice'; masks?: boolean; arch?: number; wings?: number; stacks?: [count: number, height: number]; gables?: [count: number, height: number];
+      columns?: number; sides?: boolean; fallen?: boolean; colour?: 'red' | 'white' | 'stone';
+    }
+  /** An arch of overlapping stones that stands alone on a low platform, `span` wide inside. */
+  | { kind: 'portal'; width: number; depth: number; height: number; span: number; base?: number }
+  /** The mouth of a cistern for rain in the middle of a round floor of plaster `diameter` wide. */
+  | { kind: 'chultun'; diameter: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';
