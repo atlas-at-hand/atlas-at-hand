@@ -1209,8 +1209,8 @@ One of the oldest cities that people still live in, around the hill of its citad
 - **The war of 2012 to 2016:** about 14,800 houses fall, by chance, in areas drawn by hand along the front line and in the east, with the shares that descriptions give (`destroyed` in the geography). No open data set says which houses fell. Those that OpenStreetMap maps as ruins fall for certain. Ruins stand until a year of their own, many beyond today. The texts name who is said to have done what, and give ranges for the dead with their sources.
 - **The years of today's houses** follow the population (`GROWTH` in `derivations/aleppo/modern.py`), as at Herat, because satellites take pale stone for bare earth.
 - **Known flaws:** the hill has its smooth medieval slope and its height of today in every age. The Quwayq runs in today's bed. Only the bridge on the road to Antioch is drawn, and other old roads run through the water. In Jdeideh and the rest of the old city OpenStreetMap draws some whole blocks as one building; they take the place of laid-out houses between 1925 and 1965.
-- **Speed** @SPEED@ It has not been measured on a real phone.
-- **Size:** 13 MB on disk for all dates. Deriving takes about 2 minutes.
+- **Speed** on this MacBook while the map turns over the city, in a large sharp window, with other cities being built beside it: 21 frames a second in 1700 (44 ms and 5.3 million triangles) and 22 in 2010 (44 ms, 7.1 million). It has not been measured on a real phone.
+- **Size:** 13 MB on disk for all dates. Deriving takes about 2.5 minutes.
 
 ## Not decided here
 
