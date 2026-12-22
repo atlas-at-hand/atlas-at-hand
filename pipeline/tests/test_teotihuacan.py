@@ -136,3 +136,12 @@ def test_earth_roads_lead_to_the_towns_until_the_main_roads_are_built():
     road = {"points": [[0, 0], [10, 0]], "width": 9, "surface": "asphalt", "from": 1950, "to": 2026}
     (path,) = teotihuacan.paths([road, {**road, "from": 1995}, {**road, "surface": "rail", "from": 1866}])
     assert (path["from"], path["to"], path["width"], path["surface"]) == (teotihuacan.PATHS_FROM, 1950, 4, "earth")
+
+
+def test_the_railway_has_one_track_until_the_second_is_laid():
+    def rail(*points):
+        return {"points": [list(p) for p in points], "width": 5, "surface": "rail", "from": 1866, "to": 2026}
+
+    road = {**rail((0, 5), (900, 5)), "surface": "asphalt", "from": 1900}
+    first, beside, away, link = rail((0, 0), (1000, 0)), rail((0, 6), (990, 6)), rail((500, 0), (500, 700)), rail((1000, 0), (1015, 3))
+    assert [w["from"] for w in teotihuacan.single_track([beside, first, road, away, link])] == [teotihuacan.SECOND_TRACK, 1866, 1900, 1866, 1866]

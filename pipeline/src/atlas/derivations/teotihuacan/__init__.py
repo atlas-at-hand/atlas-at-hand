@@ -39,6 +39,8 @@ LATER = 1890
 OLD_YEARS = (-610, 10)
 # From this year on earth roads run along today's main roads. Wide roads that came since NEW_ROADS had none before them.
 PATHS_FROM, NEW_ROADS = 1560, 1985
+# When the railways got their second track is not known here, so this year is a guess. A line so near a longer one for most of its length is one.
+SECOND_TRACK, BESIDE = 1950, 30.0
 # The ancient city's own ground: nothing of its houses stands on what it kept open, in any of its ages.
 ANCIENT = 700
 # The highest fields of the floor of the valley, in metres above the sea.
@@ -59,8 +61,9 @@ UNCERTAINTY = (
     "people that differ between scholars. Heights of temples, the colours of walls and the houses before the compounds are guesses. The villages "
     "before and after the city, their number, size and shape are estimates, though people live at most of these places today. The rivers are drawn "
     "wider than they are, and were often dry. Their bed before the city led them into its grid, the shore of Lake Texcoco and the woods are drawn "
-    "roughly. Today's fields are taken to cover the level ground outside the towns and the ruins. The years and heights of most houses of today are estimates. The ground is today's, estimated from a model of roofs, with the "
-    "pyramids taken away, and can be wrong by a few metres."
+    "roughly. Today's fields are taken to cover the level ground outside the towns and the ruins. The years and heights "
+    "of most houses of today are estimates. All railways are drawn from 1866, the year of the first, and their second track from 1950, which is a "
+    "guess. The ground is today's, estimated from a model of roofs, with the pyramids taken away, and can be wrong by a few metres."
 )
 ATTRIBUTION = (
     "© OpenStreetMap contributors (ODbL); buildings Overture Maps Foundation (ODbL), with data from OpenStreetMap, Google and Microsoft; heights "
@@ -78,6 +81,18 @@ def paths(roads: list[dict]) -> list[dict]:
     """Earth roads along today's main roads until those were built, so that no village lies without a way to it."""
     return [{**r, "from": PATHS_FROM, "to": r["from"], "width": min(r["width"], 4), "surface": "earth"} for r in roads
             if r["surface"] != "rail" and PATHS_FROM < r["from"] < NEW_ROADS]
+
+
+def single_track(roads: list[dict]) -> list[dict]:
+    """The railways with one track until SECOND_TRACK. Short links between tracks stay, since they close the gaps in the first one."""
+    lines = {i: shapely.LineString(r["points"]) for i, r in enumerate(roads) if r["surface"] == "rail"}
+    first, second = shapely.Polygon(), set()
+    for i, line in sorted(lines.items(), key=lambda item: -item[1].length):
+        if line.length > 50 and line.intersection(first).length > line.length / 2:
+            second.add(i)
+        else:
+            first = first.union(line.buffer(BESIDE))
+    return [{**r, "from": max(r["from"], SECOND_TRACK)} if i in second else r for i, r in enumerate(roads)]
 
 
 def mounds(entries: list[dict], features: list, surface: ground.Ground) -> shapely.Geometry:
@@ -136,8 +151,8 @@ def _teotihuacan(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     middles, starts = np.array([b.shape.centroid.coords[0] for b in standing]), np.array([b.start for b in standing])
     old_towns = shapely.union_all([place.area(points) for points in geography["later"][0]["areas"]])
     # The railway from Mexico City reached the valley in 1866, and the motorway to the pyramids came with the great dig of the 1960s.
-    roads = today.ways(features, prep(old_towns), cKDTree(middles), starts, rail_from=1866, old_from=LATER, motorways_from=1964,
-                       water=rivers.buffer(-3), tolerance=1.5)
+    roads = single_track(today.ways(features, prep(old_towns), cKDTree(middles), starts, rail_from=1866, old_from=LATER, motorways_from=1964,
+                                    water=rivers.buffer(-3), tolerance=1.5))
     planted = plant(green, geography, dry, shapely.union_all([whole, *(c.shape for c in made if c.wet and c.end > ANCIENT)]), rivers, heights, houses + city.taken_land(taken))
     tiles = write(folder / "tiles", houses, planted, heights)
 
