@@ -30,6 +30,8 @@ LATER = 1500
 OLD_YEARS = (-7010, 34)
 # Square metres per tree on the grounds of the excavations.
 DIG = 800
+# Water lies at the sea's height below this many metres, and a stream above it on the ground it runs through.
+SEA_BELOW = 3.0
 # What the place was called over time, for the search.
 NAMES = [{"name": "Knossos", "until": 828}, {"name": "Chandax", "until": 1204}, {"name": "Candia", "until": 1669},
          {"name": "Kandiye", "until": 1898}, {"name": "Heraklion", "until": place.NOW + 1}]
@@ -86,7 +88,7 @@ def _knossos(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     wet = waters.Wet(ages)
     green = [(part, dense) for shape, dense in [*green, *((s, DIG) for s in digs)]
              for part in place.polygons(shape.difference(water_today)) if part.area > 300]
-    heights = waters.raised(terrain.bare(surface, water_today), sunk)
+    heights = waters.raised(terrain.bare(surface, sea), sunk)
     earlier = waters.write(folder, ages, ([water_today], [s for s, _ in green], fields))
 
     *_, floors = landmarks.landmarks(entries, features, heights)
@@ -120,7 +122,7 @@ def _knossos(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     tiles = write(folder / "tiles", houses, planted, heights)
 
     parts = {
-        "names": NAMES, "sea": True, "old_years": OLD_YEARS, "shores": earlier,
+        "names": NAMES, "sea": True, "sea_below": SEA_BELOW, "old_years": OLD_YEARS, "shores": earlier,
         "tiles": tiles, "landmarks": marks, "lines": lines, "ways": [*city.streets(geography["streets"]), *roads],
         "quarters": [city.quarter(q, heights) for q in geography["quarters"]],
     }

@@ -9,17 +9,19 @@
 
 # The rivers, which the map has only as lines. The Kairatos runs past the palace to the sea at Katsambas, the Vlychia
 # south of the palace, and the Giofyros, Karteros, Almyros and Gazanos through the plain around the city. Most hold
-# water only in winter.
-rivers: {w527887687: 7, w100875017: 7, w80264871: 3, w380422014: 20, w375056230: 12, w380422013: 12, w380422015: 12, w1376320118: 10, w80501943: 12, w59050629: 14, w874779976: 12, w516592649: 9, w370166391: 9}
-rivers_from: {}
+# water only in winter. Each is drawn at least 14 metres wide, wider than most of them are, because a cell of the map's
+# water is 13 metres and a narrower line breaks into pieces.
+rivers: {w527887687: 14, w100875017: 14, w80264871: 14, w380422014: 20, w375056230: 14, w380422013: 14, w380422015: 14, w1376320118: 14, w80501943: 14, w59050629: 14, w874779976: 14, w516592649: 14, w370166391: 14}
 
-# How the shore changed. The port was built out into the sea from 1928, the mole to the Koules from 1523, and the
-# ferry quays in the 1960s and 1970s. Before the Bronze Age the sea stood some metres lower, which the derivation draws
+# How the shore changed. The rocks and the mole to the Koules are drawn from about 1300. The port of today, its
+# breakwater and all its quays, is drawn from 1930, a guess: no article we have gives its years. Before the Bronze Age the sea stood some metres lower, which the derivation draws
 # as a strip of land along the whole coast: a token of a coast that cannot be drawn from land heights alone.
 waters:
-  - {name: Venetian mole, water: [[7000 BCE, 1523]], area: [[35.34287, 25.134336], [35.342376, 25.135163], [35.342196, 25.136265], [35.342555, 25.136926], [35.343275, 25.137367], [35.343994, 25.136926], [35.344174, 25.136045], [35.343814, 25.135053], [35.343275, 25.134392]]}
-  - {name: The new port, water: [[7000 BCE, 1928]], area: [[35.344174, 25.137698], [35.342555, 25.137808], [35.341476, 25.139571], [35.340937, 25.142326], [35.341027, 25.145081], [35.341656, 25.146404], [35.341746, 25.150041], [35.341206, 25.152245], [35.341116, 25.153678], [35.342016, 25.154669], [35.344174, 25.15489], [35.345973, 25.15522], [35.34912, 25.153347], [35.35002, 25.143979], [35.345073, 25.137808]]}
-  - {name: The ferry quays, water: [[7000 BCE, 1975]], area: [[35.341206, 25.152245], [35.342016, 25.154669], [35.340577, 25.15522], [35.338778, 25.154118], [35.339048, 25.152245]]}
+  - {name: Venetian mole, water: [[7000 BCE, 1303]], area: [[35.34287, 25.134336], [35.342376, 25.135163], [35.342196, 25.136265], [35.342555, 25.136926], [35.343275, 25.137367], [35.343994, 25.136926], [35.344174, 25.136045], [35.343814, 25.135053], [35.343275, 25.134392]]}
+  - {name: The new port, water: [[7000 BCE, 1930]], area: [[35.344174, 25.137698], [35.342555, 25.137808], [35.341476, 25.139571], [35.340937, 25.142326], [35.341027, 25.145081], [35.341656, 25.146404], [35.341746, 25.15004], [35.341206, 25.152245], [35.339048, 25.152245], [35.338778, 25.154118], [35.340577, 25.15522], [35.342016, 25.154669], [35.344174, 25.15489], [35.345973, 25.15522], [35.3491, 25.1556], [35.3491, 25.159], [35.354, 25.159], [35.354, 25.143], [35.347, 25.1366], [35.345, 25.1376]]}
+  # The map's line of the Kairatos ends 400 metres from the old shore, where the stream now runs under the port. This
+  # last stretch is drawn by hand, and gives way to the port in the same year.
+  - {name: The mouth of the Kairatos, water: [[7000 BCE, 1930]], area: [[35.337046, 25.155424], [35.338124, 25.154763], [35.339297, 25.154266], [35.339338, 25.154412], [35.338173, 25.154906], [35.337094, 25.155567], [35.335938, 25.156032], [35.335899, 25.155885]]}
   - {name: The marinas west of the city, water: [[7000 BCE, 1998]], area: [[35.352268, 25.040386], [35.353167, 25.045896], [35.356765, 25.046447], [35.356765, 25.040386]]}
 
 # The walls. The Venetian enceinte is the map's, and stands; the wall of Arab and Byzantine Chandax is drawn by hand

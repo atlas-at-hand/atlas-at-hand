@@ -1,11 +1,11 @@
 """The sea at Knossos and Heraklion in every age.
 
-Today's coast is OpenStreetMap's. content/knossos/geography.yaml has what people built into it: the mole to the Koules
-of 1523, the port of 1928, the ferry quays of the 1970s and the marinas. Before the Bronze Age the sea stood some
-metres lower, which cannot be drawn from land heights alone, since the model of the ground has nothing below the water.
-A strip of land along the whole coast stands for it: 120 metres wide before 3000 BCE and 70 before the first century,
-a token of a lower sea rather than a measurement. The streams of the plain are the map's lines, as wide as the
-geography says.
+Today's coast is OpenStreetMap's. content/knossos/geography.yaml has what people built into it: the rocks and the mole
+to the Koules from about 1300, the port of today from 1930 and the marinas. Before the Bronze Age
+the sea stood some metres lower, which cannot be drawn from land heights alone, since the model of the ground has
+nothing below the water. A strip of land along the whole coast stands for it: 120 metres wide before 3000 BCE and 70
+before the first century, a token of a lower sea rather than a measurement. The streams of the plain are the map's
+lines, as wide as the geography says.
 """
 
 from __future__ import annotations
