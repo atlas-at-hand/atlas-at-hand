@@ -590,6 +590,10 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Southern Italy from Geofabrik, as it was on 1 January 2026 (`sud-260101.osm.pbf`, 395 MB). In the square of Naples it has about 340,000 building outlines, but only about 250 with `start_date`, 7,000 with `building:levels` and 6,200 with `height`. The coast is `natural=coastline`, and the long breakwaters of the port are land.
 - The census of Campania shares its table of counts (`dati-cpa_2011.zip`) with Lazio's and has its own shapes (`R15_11_WGS84.zip`). `istat_2011.read` takes the region's number, and Naples reads the sections of every commune that its square touches.
 
+### istat-census-2011-toscana
+
+- The census of Tuscany shares its table of counts with Lazio's and has its own shapes (`R09_11_WGS84.zip`, region 9). Florence reads the sections of every commune that its square touches. The ground needs the TINITALY tiles `w48065` and `w48565`.
+
 ### openstreetmap-nepal-2026
 
 - The whole country from Geofabrik, as it was on 1 January 2026, 0.41 GB. Kathmandu Living Labs, the Humanitarian OpenStreetMap Team and many others drew nearly every house of the valley: 428,620 buildings in the 26 km square, so `derivations/kathmandu/modern.py` leaves out small unnamed outlines farther than 5, 7 and 9.5 km from the middle to keep the folder at 20 MB. Of the 901,438 buildings in the box that is read, 37,202 have `building:levels`, 10,109 a `start_date` and 559 a `height`, so heights come from GHSL for most.

@@ -287,6 +287,7 @@ const en = {
   'cityEnterText.kyiv': 'See Kyiv up close, from the hill of its princes above the Dnieper to the capital of Ukraine.',
   'cityEnterText.copenhagen': 'See Copenhagen grow from a harbour by Absalon\'s castle to a city of ramparts, canals and made land, up close.',
   'cityEnterText.toledo': 'See Toledo on its rock in the gorge of the Tagus, from Toletum to the city of three faiths and today, up close.',
+  'cityEnterText.florence': 'See Florence grow from a Roman camp at a ford into the city of the Medici and its great dome, up close.',
   'cityEnterText.naples': 'See Naples grow from Greek Neapolis on its bay into the capital of a kingdom, up close.',
   'cityEnterText.tunis': 'See Phoenician and Roman Carthage, and Tunis growing beside its lake, up close.',
   'cityEnterText.kathmandu': 'See the towns of the Kathmandu valley grow from the Licchavis to the three Malla cities, their temples rise in tiered roofs, and the city fill the valley, up close.',
