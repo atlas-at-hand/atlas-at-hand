@@ -61,6 +61,29 @@ describe('ruins', () => {
     ]);
   }, 60_000);
 
+  it('and every other look of every city’s landmarks can be drawn', () => {
+    // One recipe that fails, such as a colour that its shape does not have, leaves its whole city undrawn.
+    const content = new URL('../../../content/', import.meta.url);
+    const failed: string[] = [];
+    for (const city of readdirSync(content)) {
+      const file = new URL(`${city}/landmarks.yaml`, content);
+      if (!existsSync(file)) continue;
+      for (const { id, turn, shape: usual, phases } of parse(readFileSync(file, 'utf8'), { merge: true }) as Recipe[]) {
+        for (const [, , look, own] of phases) {
+          const shape = placed(own ?? usual);
+          // The pipeline makes the trace of such a fort, and the fields of Yayoi.
+          if (shape.kind === 'bastions' || shape.kind === 'tanbo') continue;
+          try {
+            built(shape, look, { turn, own: own !== undefined });
+          } catch (error) {
+            failed.push(`${city} ${id}, ${look}: ${String(error)}`);
+          }
+        }
+      }
+    }
+    expect(failed).toEqual([]);
+  }, 60_000);
+
   it('are walls without a roof, broken at different heights, and floors are foundations', () => {
     const church: Shape = { kind: 'church', width: 26, depth: 70, height: 24, tower: { x: 18, y: 30, side: 8, height: 40 } };
     const ruin = corners(built(church, 'ruin'));
