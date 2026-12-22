@@ -88,7 +88,8 @@ def test_nothing_is_built_on_the_water():
     waters = Waters(shapely.box(-20, -500, 20, 500), [])
     made = fabric.villages({"villages": [{"name": "A", "at": list(reversed(place.to_globe(0, 0))), "radius": 100, "levels": [[-1000, 0.8], [1000, 0.8]]}]}, waters, shapely.Polygon())
     assert made
-    assert all(b.shape.intersection(waters.today).area < 0.5 * b.shape.area for b in made)
+    # `on_land` looks at the middle of each house, so one may reach over the bank.
+    assert not any(waters.today.contains(b.shape.centroid) for b in made)
 
 
 def test_the_town_grows_as_its_people_do_and_from_the_tomb():
