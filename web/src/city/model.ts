@@ -1251,6 +1251,41 @@ export type Shape =
    * stone coffin on a high foot, a spring held in by eight walls, a burial ground of urns, and a hall with seats on four sides.
    */
   | { kind: 'tyrian'; form: 'temple' | 'engine' | 'dyeworks' | 'tomb' | 'cistern' | 'urnfield' | 'arena'; width: number; depth: number; height: number; pillars?: boolean }
+  /**
+   * Milan (milan.ts). The cathedral with its front to the west: `width` over its transept, `depth` long, the nave's roof at `height` and the
+   * Madonna's head at `top`. `built` is how far it had come: the choir, the tower over the crossing with half the nave, the nave with a rough
+   * front, the great spire, or all of it with its front.
+   */
+  | { kind: 'duomo'; width: number; depth: number; height: number; top: number; built?: 'choir' | 'dome' | 'nave' | 'spire' | 'whole' }
+  /** The castle: walls up to `height` around a yard and two courts, corner towers up to `high`, those in front round and `round` across where given, and a gate `tower`. As `barracks` its towers are cut down. */
+  | { kind: 'castello'; width: number; depth: number; height: number; high?: number; round?: number; tower?: number; barracks?: boolean }
+  /** Two covered streets `street` wide that cross under glass, between blocks up to `height`, with a dome up to `top`. */
+  | { kind: 'galleria'; width: number; depth: number; height: number; street: number; top: number }
+  /** A tower whose floors above the share `neck` of its height stand out on struts. */
+  | { kind: 'velasca'; width: number; depth: number; height: number; neck?: number }
+  /** A football ground with `rings` of stands. `roof` is the top of the four towers that carry its roof on red girders. */
+  | { kind: 'sansiro'; length: number; width: number; height: number; field: [number, number]; rings?: 1 | 2 | 3; roof?: number }
+  /** A tower of flats with trees on its balconies. */
+  | { kind: 'bosco'; width: number; depth: number; height: number }
+  /** San Lorenzo: four round bays around a hall, four corner `towers`, and a dome on a `drum` up to `top`, or a `bare` low roof of eight sides. `court` is the yard in front. */
+  | { kind: 'lorenzo'; width: number; depth: number; height: number; drum: number; top: number; towers: number; court?: number; bare?: boolean }
+  /**
+   * A brick church of Lombardy under one gable, or with a higher `nave`. `atrium` is the depth of the yard before it, `towers` stand at metres right
+   * and ahead of its middle, `lantern` is the eight-sided tower over its roof, as a tall `spire` in rings at Chiaravalle, and `tribune` a domed cube as Bramante's.
+   */
+  | {
+      kind: 'lombarda'; width: number; depth: number; height: number; nave?: boolean; plastered?: boolean; front?: 'brick' | 'plaster' | 'stone' | 'striped' | 'marble';
+      transept?: number; atrium?: number; towers?: { x: number; y: number; side: number; height: number; tip?: 'flat' | 'cone'; stone?: boolean }[];
+      lantern?: { along: number; across: number; top: number; spire?: boolean }; tribune?: { side: number; height: number; top: number };
+    }
+  /** A hall of the commune over open arches, so many along its side, with an `attic` above it. */
+  | { kind: 'broletto'; width: number; depth: number; height: number; arches: number; attic?: boolean }
+  /** The Pirelli Tower: a slab whose ends narrow to an edge. */
+  | { kind: 'pirellone'; width: number; depth: number; height: number; /** The top of a mast on its roof. */ spire?: number }
+  /** Two houses of the customs, `gap` apart, beside the road through a gate. */
+  | { kind: 'caselli'; width: number; depth: number; height: number; gap: number }
+  /** A row of `count` columns that carry a wall with an arch in the middle. */
+  | { kind: 'colonne'; width: number; depth: number; height: number; count: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';

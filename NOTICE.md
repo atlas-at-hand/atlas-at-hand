@@ -1400,3 +1400,13 @@ changed. The years of many of today's houses come from GHS-BUILT-S R2023A
 of the ground from the same Copernicus WorldDEM-30 as at Constantinople, with
 the same terms, changed. The texts, landmarks, terraces and outlines in
 `content/delphi/` are the atlas's own, under CC BY-SA 4.0.
+
+The houses, streets, canals, rivers, walls and trees of Milan (`milan/` in a
+release) are derived from OpenStreetMap, under the Open Database License, and so
+are these. The heights of houses inside the commune come from the topographic
+database (DBT 2020) of the Comune di Milano (CC BY 4.0), and outside it from
+GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY 4.0). The
+heights of the ground come from TINITALY 1.1 (INGV, CC BY 4.0), and the ages of
+many of today's houses from Istat's census of 2011 (CC BY 4.0). All are changed.
+The texts, landmarks, canals and outlines in `content/milan/` are the atlas's
+own.

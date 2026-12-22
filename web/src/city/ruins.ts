@@ -44,7 +44,7 @@ export function ragged(out: Solids, points: readonly Flat[], low: number, high: 
 const BREAKS: Partial<Record<Look, ReadonlySet<Shape['kind']>>> = {
   ruin: new Set([
     'arch', 'bab', 'baroque', 'basilica', 'block', 'cathedral', 'church', 'column', 'comune', 'conecourt', 'crystal', 'fort', 'gate', 'hindu', 'karaindash', 'keep',
-    'kremlin', 'monument', 'octagon', 'onion', 'roundhall', 'shed', 'spire', 'stadspoort', 'steeple', 'stele', 'tower', 'tripartite',
+    'kremlin', 'lombarda', 'monument', 'octagon', 'onion', 'ottagono', 'roundhall', 'shed', 'spire', 'stadspoort', 'steeple', 'stele', 'tower', 'tripartite',
     'emarat', 'gonbad', 'khoda', 'saadieh', 'taq',
     'romanik', 'torburg', 'ratsturm', 'forum', 'kerk',
   ]),

@@ -108,7 +108,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "phum", "lankan", "wihan", "mondop", "prangs", "kilns", "pratu", "phra",
          "dom", "romanik", "torburg", "ratsturm", "schraegseil", "kranhaus",
          "treasury", "peripteros", "votive", "exvoto", "stadion", "castalia", "grotto",
-         "tyrian"}
+         "tyrian",
+         "duomo", "castello", "galleria", "velasca", "sansiro", "bosco", "lorenzo", "lombarda", "broletto", "pirellone", "caselli", "colonne"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -150,7 +151,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "phum", "lankan", "wihan", "mondop", "prangs", "kilns", "pratu", "phra",
          "dom", "romanik", "torburg", "kranhaus",
          "treasury", "peripteros", "stadion",
-         "tyrian"}
+         "tyrian",
+         "castello", "galleria", "sansiro", "lorenzo"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -200,7 +202,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "phum": 2, "lankan": 2, "wihan": 2, "mondop": 2, "prangs": 3, "kilns": 2, "pratu": 1, "phra": 2,
           "dom": 6, "romanik": 3, "torburg": 3,
           "treasury": 1, "peripteros": 2, "exvoto": 1, "castalia": 2, "grotto": 3,
-          "tyrian": 3}
+          "tyrian": 3,
+          "duomo": 5, "castello": 6, "galleria": 1, "sansiro": 8, "lorenzo": 3, "lombarda": 2}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # How far the foot of the stair of a platform of Teotihuacan stands out before it (web/src/city/teotihuacan.ts).
@@ -394,7 +397,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         behind = wide / 2 + few * 0.72
         middle = _ahead(x + np.cos(a) * aside, y - np.sin(a) * aside, turn, -behind / 2)
         return place.rectangle(*middle, wide + (many + few) * 0.72 + 2, long + behind, turn)
-    if kind in ("ballcourt", "pelota"):
+    if kind in ("ballcourt", "pelota", "sansiro"):
         return place.rectangle(x, y, shape["width"], shape["length"], turn)
     if kind == "baroque" and shape.get("atrium"):
         return place.rectangle(*_ahead(x, y, turn, shape["atrium"] / 2), max(shape["width"] * 1.7, shape.get("transept", 0)), shape["depth"] + shape["atrium"], turn)
@@ -482,6 +485,11 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         side = shape["tower"]["side"] * 1.12
         wide = max(shape["width"], shape.get("transept", 0) * 0.8)
         return shapely.union_all([place.rectangle(x, y, wide, shape["depth"], turn), place.rectangle(*spot, side, side, turn)])
+    if kind == "lombarda" and shape.get("towers"):
+        # The bell towers may stand beside the church.
+        a, wide = np.radians(turn), max(shape["width"], shape.get("transept", 0))
+        spots = [(x + np.cos(a) * t["x"] + np.sin(a) * t["y"], y - np.sin(a) * t["x"] + np.cos(a) * t["y"], t["side"]) for t in shape["towers"]]
+        return shapely.union_all([place.rectangle(x, y, wide, shape["depth"], turn), *(place.rectangle(tx, ty, side, side, turn) for tx, ty, side in spots)])
     if kind == "turrets":
         # They stand on a wall, which takes the land.
         return shapely.Point(x, y).buffer(2)
@@ -714,6 +722,8 @@ def top(shape: dict) -> float:
         highs.append(shape["height"] + shape.get("plinth", 0))
     if shape["kind"] == "bekhen" and shape.get("masts"):
         highs.append(shape["height"] * 1.22)
+    if shape["kind"] == "pirellone":
+        highs.append(shape.get("spire", 0))
     if shape["kind"] == "djeser":
         highs.append(sum(high for _, high in shape["terraces"]) + max(7, (shape.get("tomb") or [0, 0])[1]))
     if shape["kind"] == "takht":
@@ -809,6 +819,12 @@ def top(shape: dict) -> float:
         highs.append(shape.get("lift", 0) + shape.get("base", 1 if shape["kind"] == "casa" else 0) + shape["height"] + shape.get("comb", 0))
     if shape["kind"] == "baroque":
         highs.append(shape.get("towers", 0))
+    if shape["kind"] == "castello":
+        highs += [shape.get("high", shape["height"] * 1.45), shape.get("tower", 0)]
+    if shape["kind"] == "lombarda":
+        highs += [(shape.get(part) or {}).get("top", 0) for part in ("lantern", "tribune")]
+    if shape["kind"] == "sansiro":
+        highs.append(shape.get("roof", 0))
     if shape["kind"] in ("stadium", "tent"):
         highs += [shape.get("arch", 0), shape["height"] * 1.9 if shape.get("masts") else 0]
     return float(max(highs))

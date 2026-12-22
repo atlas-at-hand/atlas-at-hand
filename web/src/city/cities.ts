@@ -600,6 +600,11 @@ export const CITIES = [
     id: 'tyre', lat: 33.26, lon: 35.215, reach: 13_000,
     home: { lat: 33.2705, lon: 35.1990, height: 2_300, tilt: 56, heading: 285 },
   },
+  {
+    // From over the south of the old city, with the cathedral in the middle, the castle behind it and Porta Nuova's towers beyond.
+    id: 'milan', lat: 45.47, lon: 9.185, reach: 13_000,
+    home: { lat: 45.4680, lon: 9.1875, height: 3_000, tilt: 60, heading: 345 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

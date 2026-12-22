@@ -41,7 +41,7 @@ describe('places', () => {
     expect(cityUnder({ lat: 41.9, lon: 12.5, height: 50_000 })).toBeNull();
     expect(cityUnder({ lat: 41.03, lon: 29, height: 5_000 })?.id).toBe('constantinople');
     expect(cityUnder({ lat: 51.48, lon: 0, height: 5_000 })?.id).toBe('london');
-    expect(cityUnder({ lat: 45.4, lon: 9.2, height: 5_000 })).toBeNull();
+    expect(cityUnder({ lat: 46.5, lon: 8, height: 5_000 })).toBeNull();
     // Abusir is in reach of Cairo too, but nearer to Memphis, and the pyramids of Giza are Cairo's.
     expect(cityUnder({ lat: 29.8975, lon: 31.2034, height: 5_000 })?.id).toBe('memphis');
     expect(cityUnder({ lat: 29.9792, lon: 31.1342, height: 5_000 })?.id).toBe('cairo');

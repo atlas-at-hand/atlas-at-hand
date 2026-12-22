@@ -578,6 +578,11 @@ DELPHI = City("delphi", 38.4600, 22.4700, first=-3999, base=500.0, step=0.04, fi
 # sea. The hills rise to some 400 m. Its story begins with the first town on the island, about 2750 BCE by the word of its priests.
 TYRE = City("tyre", 33.2600, 35.2150, first=-2749)
 
+# Between the castle and the Central Station, so that the Roman and medieval city, its canals and the Spanish walls lie on the
+# finer ground in the middle, and Monza's cathedral 13 km to the north-east, the abbeys of Chiaravalle and Viboldone in the south, San Siro and
+# the fair at Rho in the west on the rest. The plain falls from about 170 m in the north to 95 m in the south.
+MILAN = City("milan", 45.4700, 9.1850, first=-589, low=60.0, base=120.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
