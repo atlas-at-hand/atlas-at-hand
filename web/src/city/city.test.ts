@@ -354,6 +354,20 @@ describe('shapes', () => {
     expect(highest({ kind: 'chinthe', height: 29, gap: 60 }, 'ruin')).toBeLessThan(20);
   });
 
+  it('cuts the fronts of Petra into cliffs that are higher than they are, and leaves the walls of its temples as high as they stand', () => {
+    const front = (style: 'treasury' | 'monastery' | 'steps', width: number, height: number): Shape => ({ kind: 'rockcut', width: width + 30, depth: 24, height: height + 12, facade: [width, height], style });
+    for (const shape of [front('treasury', 25, 39), front('monastery', 48, 47), front('steps', 9, 14)]) {
+      const high = highest(shape);
+      expect(high).toBeGreaterThan(shape.kind === 'rockcut' ? shape.facade[1] : 0);
+      expect(high).toBeLessThan(75);
+    }
+    const temple: Shape = { kind: 'nabtemple', width: 32, depth: 32, height: 23, podium: 3, columns: 4 };
+    expect(highest(temple)).toBeGreaterThan(22);
+    expect(highest({ ...temple, stands: 0.9 }, 'ruin')).toBeGreaterThan(highest({ ...temple, stands: 0.2 }, 'ruin'));
+    const street: Shape = { kind: 'colonnades', length: 220, width: 6, height: 6.5, spacing: 5, shops: 6, standing: 0.2 };
+    expect(highest(street)).toBeGreaterThan(6);
+  });
+
   it('raises the arches of Trường Tiền over its road, and lays a fallen span in the river', () => {
     const bridge: Shape = { kind: 'bowstring', length: 402, spans: 6, width: 6.2, deck: 7, height: 13.5 };
     expect(highest(bridge)).toBeGreaterThan(13);

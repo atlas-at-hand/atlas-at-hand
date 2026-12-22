@@ -385,6 +385,11 @@ TROY = City("troy", 39.9575, 26.2389, first=-4799)
 # the south-east rise to about 100 m. Its story begins with the villages of the Taíno and those before them.
 HAVANA = City("havana", 23.1280, -82.3650, first=1000)
 
+# The theatre of Petra, between the Treasury and the street of columns, so that Beidha and Little Petra in the north, Wadi Musa and Basta's
+# plateau in the east and Jabal Harun in the south-west lie on its ground. The basin lies about 900 m up, between the Arabah near the sea's level
+# and hills of 1,700 m, which takes a coarser step.
+PETRA = City("petra", 30.3290, 35.4430, first=-6999, low=100.0, base=900.0, step=0.026)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

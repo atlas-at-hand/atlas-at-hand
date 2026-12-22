@@ -398,6 +398,11 @@ export const CITIES = [
     home: { lat: 39.7750, lon: 64.4135, height: 1_900, tilt: 61, heading: 25 },
   },
   {
+    // From over the basin in the west, with the colonnaded street and the temples in front and the Royal Tombs in the cliff behind them.
+    id: 'petra', lat: 30.329, lon: 35.443, reach: 13_000,
+    home: { lat: 30.3295, lon: 35.4440, height: 1_700, tilt: 62, heading: 95 },
+  },
+  {
     id: 'herat', lat: 34.335, lon: 62.2, reach: 13_000,
     home: { lat: 34.3465, lon: 62.1885, height: 1_900, tilt: 61, heading: 345 },
   },

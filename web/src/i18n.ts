@@ -266,6 +266,7 @@ const en = {
   'cityEnterText.persepolis': 'See the palaces of the Persian kings rise on their terrace and burn, Istakhr of the Sasanians and the tombs in the cliff, up close.',
   'cityEnterText.havana': 'See Havana grow from a few huts by a deep bay into a walled city of forts, sugar and slaves, and then along the Malecón to Vedado, up close.',
   'cityEnterText.hue': 'See the capital of the Nguyễn grow by the Perfume River, with its citadel, palaces and the tombs of the emperors, up close.',
+  'cityEnterText.petra': 'See Petra grow from a camp of nomads to the rock-cut capital of the Nabataeans, fall silent, and draw visitors again, up close.',
   'cityEnterText.mandalay': 'See the royal cities of Burma rise and fall by the Irrawaddy, from Sagaing and Ava to Amarapura and Mandalay, up close.',
   'cityEnterText.babylon': 'See Babylon by the Euphrates up close, from a small town to the city of the Ishtar Gate and the temple tower, and its ruins beside Hillah.',
   'cityEnterText.hanoi': 'See Cổ Loa, the citadel of Thăng Long and the old quarter by the Red River grow into Hanoi, up close.',
