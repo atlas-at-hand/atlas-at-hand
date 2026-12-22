@@ -64,6 +64,7 @@ import { estelas, peten, platform, twins, vaulted } from './tikal';
 import { caracol, dais, guerreros, hypostyle, kukulkan, pelota, puuc } from './chichen';
 import { aedicula, crossdomes, necropolis } from './ephesus';
 import { hittite } from './hattusa';
+import { basamento, casa, conduit, corbel, mansard, torre } from './palenque';
 import { harappan, khuhi, thul } from './mohenjo';
 import { octagon, portico, sheds, shrine } from './portico';
 import { ragged } from './ruins';
@@ -396,6 +397,12 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'aedicula': return aedicula(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'necropolis': return necropolis(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'crossdomes': return crossdomes(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'mansard': return mansard(out, shape, look);
+    case 'casa': return casa(out, shape, look);
+    case 'basamento': return basamento(out, shape, look);
+    case 'torre': return torre(out, shape, look);
+    case 'conduit': return conduit(out, shape, look);
+    case 'corbel': return corbel(out, shape, look);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

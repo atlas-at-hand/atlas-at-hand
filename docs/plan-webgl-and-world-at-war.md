@@ -1268,6 +1268,19 @@ The city that moved after its shore, from the farmers of Çukuriçi Höyük in 6
 - **Speed** on an M1 MacBook with 8 GB while the map turns over the city, in a large sharp window: 25 frames a second in 2026 and 24 in 200 CE, while other cities were being built on the same computer. It has not been measured on a real phone.
 - **Size:** 5.9 MB on disk for all dates. Deriving takes two to three minutes while other cities are being built.
 
+## The city of Palenque (2026-12-22)
+
+The Maya city of Lakamha' at the foot of the mountains of Chiapas, from the first villages by its streams to the Tren Maya in 32 stages: the first platform, K'uk' Bahlam, the queen Yohl Ik'nal, the attacks of Calakmul, King Pakal and his grave, the White House, the vaulted streams, the three temples of 692, the king taken captive in 711, the south in the time of Ahkal Mo' Nahb, the last date of 799, the forest, the Chol town of 1567, the explorers, Ruz, the meeting of 1973 at which the kings got their names back, the Red Queen and the rising of 1994, the survey of 2000 and the railway.
+
+- **What is known:** 131 landmarks. Those in the centre stand on their outlines in OpenStreetMap, with published sizes and dates. Six new shapes draw the broad temples with mansard roofs and light combs, the galleries of the Palace, its platform, the tower, the vaulted streams and a bridge. A building over an older one shows the older one in its own years. Today's houses have Overture's outlines.
+- **What is estimated:** every house of the people, laid out as many to a group as the survey of 1998 to 2000 counted. Its map is not free to copy, so the groups and temples outside the centre are placed from its words and can lie a hundred metres off. How much of the forest was cut, the courses of most streams and paths, the years of many temples, the old town, the years of the pastures and how many storeys today's houses have are estimates too.
+- **Debated, and said so in the texts:** how many people lived there (4,147 to 6,220, or close to 8,000), who the Red Queen was, where Toktahn lay, what the tower was for, and why the city was left.
+- **The ground under the forest:** `derivations/palenque/relief.py` takes 14 metres off Copernicus's model inside the national park. The step at the park's edge (11 metres in the middle, 4 to 16 for half of it) and two aqueducts with surveyed heights (12 and 18 metres) support that number.
+- **Shared code:** a line of the ground can have the surface `water`, which draws small streams. Havana's Zanja Real already had it and was drawn brown before. A city's ground can set `closedWoods`, with which the forest covers up to all of the land instead of half of it at most. Only Palenque does.
+- **Known flaws:** the ground is the same in every year, so terraces and platforms are there before the city. Terraces outside three groups, quarries and caves are missing.
+- **Speed** on an M1 MacBook with 8 GB while the map turns over the ruins, in a large sharp window, with other cities being built beside it: 33 frames a second today (29 ms and 8.0 million triangles) and 26 in 780 (36 ms, 8.5 million). It has not been measured on a real phone.
+- **Size:** 7 MB on disk for all dates. Deriving takes about a minute.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

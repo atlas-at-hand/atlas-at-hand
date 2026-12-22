@@ -453,6 +453,11 @@ CHICHEN_ITZA = City("chichen_itza", 20.6800, -88.5690, first=-499)
 # sea and the hills around it rise to some 600 m. The story begins with the village of Çukuriçi Höyük.
 EPHESUS = City("ephesus", 37.9340, 27.3380, first=-6699)
 
+# East of the ruins, so that the whole Maya town on its shelf at the foot of the mountains lies on the finer ground in the middle, and
+# Santo Domingo de Palenque, the airport and the station of the Tren Maya, the plain towards the Usumacinta and the first ranges of the Sierra
+# on the rest. The plain lies about 40 m up, the plazas some 145 m, and the ridges behind them rise beyond 700 m.
+PALENQUE = City("palenque", 17.4890, -92.0350, first=-225, base=180.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

@@ -424,6 +424,54 @@ describe('shapes', () => {
     expect(highest({ kind: 'estelas', width: 3, depth: 4, count: 1, spacing: 3, height: 3 })).toBeLessThan(4);
   });
 
+  it('builds the broad temples, the galleries and the tower of Palenque as high as they were', () => {
+    const temple: Shape = { kind: 'mansard', width: 56, depth: 42.5, height: 27.2, tiers: 8, top: [29, 15], back: 8, temple: [25.5, 10.5, 8.4], doors: 5, comb: 3, stair: 9.5, kept: true };
+    expect(highest(temple)).toBeCloseTo(38.6, 0);
+    // Its vaults never fell, so it stands as high under the forest and as a ruin.
+    expect(highest(temple, 'grass')).toBeCloseTo(38.6, 0);
+    expect(highest(temple, 'ruin')).toBeCloseTo(38.6, 0);
+    // Another temple has only the feet of its walls left, and is a mound under the trees.
+    const fallen: Shape = { kind: 'mansard', width: 24, depth: 20, height: 9, temple: [15, 7, 6], comb: 1.8 };
+    expect(highest(fallen)).toBeCloseTo(16.8, 0);
+    expect(highest(fallen, 'ruin')).toBeLessThan(12.5);
+    expect(highest(fallen, 'grass')).toBeLessThan(13);
+    expect(highest({ kind: 'casa', width: 28, depth: 8.5, height: 6, lift: 8, base: 0.6, colour: 'white', kept: true })).toBeCloseTo(14.6, 0);
+    expect(highest({ kind: 'casa', width: 34, depth: 26, height: 4.6, base: 1.5, court: true })).toBeCloseTo(6.1, 0);
+    expect(highest({ kind: 'basamento', width: 73, depth: 97, height: 8, stair: 40, left: 44 })).toBeCloseTo(8, 0);
+    const tower: Shape = { kind: 'torre', side: 7.2, height: 16, storeys: 3, lift: 8 };
+    expect(highest(tower)).toBeCloseTo(24, 0);
+    expect(highest({ ...tower, open: true }, 'grass')).toBeLessThan(23);
+    expect(highest({ kind: 'conduit', length: 58, width: 4.4, height: 1.1, fallen: 1 }, 'ruin')).toBeLessThan(1.1);
+    expect(highest({ kind: 'corbel', width: 10, length: 10, height: 3, span: 2.4 })).toBeCloseTo(3, 0);
+  });
+
+  it('turns every sloping face of Palenque to the outside', () => {
+    const shapes: Shape[] = [
+      { kind: 'mansard', width: 30, depth: 24, height: 12, tiers: 5, back: 4, temple: [20, 8, 6.5], comb: 2 },
+      { kind: 'basamento', width: 73, depth: 97, height: 8, stair: 40, left: 44, right: 16, rear: 12 },
+      { kind: 'casa', width: 27, depth: 9, height: 6, base: 2, both: true },
+      { kind: 'casa', width: 34, depth: 26, height: 4.6, base: 1.5, court: true },
+    ];
+    for (const shape of shapes) {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 0], turn: 0, shape, phases: [{ from: 0, to: 1, look: 'whole' }] });
+      const view = new DataView(out.done());
+      const corner = (i: number) => [0, 4, 8].map((at) => view.getFloat32(i * SOLID_STRIDE + at, true)) as [number, number, number];
+      let slopes = 0;
+      for (let i = 0; i + 2 < out.count; i += 3) {
+        const [a, b, c] = [corner(i), corner(i + 1), corner(i + 2)];
+        const [u, v] = [b.map((n, k) => n - a[k]!), c.map((n, k) => n - a[k]!)] as [number[], number[]];
+        const up = u[0]! * v[1]! - u[1]! * v[0]!;
+        const size = Math.hypot(u[1]! * v[2]! - u[2]! * v[1]!, u[2]! * v[0]! - u[0]! * v[2]!, up);
+        if (size > 1 && Math.abs(up) / size > 0.05 && Math.abs(up) / size < 0.99) {
+          slopes += 1;
+          expect(up, shape.kind).toBeGreaterThan(0);
+        }
+      }
+      expect(slopes, shape.kind).toBeGreaterThan(4);
+    }
+  });
+
   it('builds Chichen Itza as high as it was, and leaves bare stone and mounds after it', () => {
     const castillo: Shape = { kind: 'kukulkan', width: 55.3, height: 24, tiers: 9, top: 0.36, temple: 6, stair: 9 };
     expect(highest(castillo)).toBeCloseTo(30.9, 0);

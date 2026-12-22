@@ -765,6 +765,17 @@ CC BY 4.0), changed, and the heights of the ground from the same Copernicus
 WorldDEM-30 as at Constantinople, with the same terms. The texts, landmarks and
 outlines in `content/tikal/` are the atlas's own.
 
+The ruins' places, streets, rivers and forest of Palenque (`palenque/` in a
+release) are derived from OpenStreetMap, and its houses of today from Overture
+Maps (with data from OpenStreetMap, Google Open Buildings, CC BY 4.0, and
+Microsoft ML Buildings), and are offered under the Open Database License as well.
+The years and heights of today's houses come from GHS-BUILT-S and GHS-BUILT-H
+R2023A (European Commission, Joint Research Centre, CC BY 4.0), changed, and the
+heights of the ground from the same Copernicus WorldDEM-30 as at Constantinople,
+with the same terms. The texts, landmarks and outlines in `content/palenque/` are
+the atlas's own. The counts of buildings in each part of the city are those that
+Edwin Barnhart published in 2001; his map was not copied.
+
 The houses, streets, ruins, shores and trees of Pompeii and the towns under
 Vesuvius (`pompeii/` in a release) are derived from OpenStreetMap, under the Open
 Database License, and so are these. The heights of the ground come from TINITALY
