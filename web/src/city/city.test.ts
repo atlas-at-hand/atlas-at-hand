@@ -316,6 +316,26 @@ describe('shapes', () => {
     expect(Math.max(...all.map((i) => Math.abs(at(i, 1))))).toBeLessThan(50);
   });
 
+  it('builds the citadel of Herat down to the street and its minarets as high as they stood, whole or as stumps', () => {
+    expect(highest({ kind: 'manar', diameter: 9.5, narrow: 6, height: 70 })).toBeCloseTo(70, 1);
+    const stump: Shape = { kind: 'manar', diameter: 8.5, narrow: 7.7, height: 12 };
+    const top = (shape: Shape, look: 'whole' | 'ruin') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 30], turn: 90, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      const rows = Array.from({ length: out.count }, (_, i) => [0, 1, 2].map((k) => view.getFloat32(i * SOLID_STRIDE + 4 * k, true)));
+      return { high: Math.max(...rows.map((r) => r[2]!)) - 30, low: Math.min(...rows.map((r) => r[2]!)) - 30, north: Math.max(...rows.map((r) => Math.abs(r[1]!))) };
+    };
+    expect(top(stump, 'ruin').high).toBeLessThan(15);
+    const arg: Shape = { kind: 'arg', drop: 14, height: 5, trace: [[-60, -40], [60, -40], [60, 40], [-60, 40]], towers: [[-60, -40, 12, 9], [60, 40, 12, 9]] };
+    const whole = top(arg, 'whole');
+    expect(whole.high).toBeCloseTo(10.2, 1);
+    expect(whole.low).toBeCloseTo(-14, 1);
+    // The trace runs east and north of its place whatever the turn.
+    expect(whole.north).toBeLessThan(50);
+    expect(top(arg, 'ruin').high).toBeLessThan(whole.high);
+  });
+
   it('stands the towers of a turned castle east and north of its place, where the pipeline put them, with square ones along the walls', () => {
     const fort: Shape = { kind: 'fort', wall: 8, towers: [[100, 0, 10, 20], [100, 40, 10, 20], [140, 40, 10, 20]] };
     const corners = (shape: Shape, turn: number) => {

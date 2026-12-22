@@ -1,0 +1,223 @@
+# The rivers, the canals, the walls, the quarters and the villages of Herat through time. Places are latitude and longitude. The city wall
+# follows the measures that British engineers took in 1885, about 1,600 by 1,500 yards, laid inside today's ring of streets, and its gates
+# stand at the ends of the four main streets. The old mound of Kuhandiz has its place from OpenStreetMap's cemetery there. The first towns,
+# the suburbs, the gardens, the shares of built land and the villages are estimates and can be wrong by a hundred metres or more. Today's
+# houses come from OpenStreetMap, which has nearly all of them.
+
+# The land that the Hari Rud and its canals water. North of the New Canal the gravel of the foothills begins.
+valley: [[34.37629, 62.05835], [34.38172, 62.09648], [34.38534, 62.12917], [34.37996, 62.15096], [34.37412, 62.16731], [34.37322, 62.18366], [34.37232, 62.20000], [34.37052, 62.20981], [34.36648, 62.21634], [34.36333, 62.22506], [34.36332, 62.23922], [34.36377, 62.25012], [34.36151, 62.26754], [34.36330, 62.27844], [34.36644, 62.29805], [34.36822, 62.31985], [34.36999, 62.34164], [34.23599, 62.34142], [34.23154, 62.29790], [34.23336, 62.25439], [34.22528, 62.22719], [34.22708, 62.20000], [34.22888, 62.16737], [34.22347, 62.13474], [34.23424, 62.10210], [34.23779, 62.05858]]
+# Where the orchards stand thickest: south of the walls.
+middle: [34.31432, 62.19129]
+
+river:
+  # The Hari Rud. OpenStreetMap maps it as a line, and it is drawn this many metres wide, though it runs dry in summer. The key keeps the
+  # name of the code it uses (damascus/river.py). The river has moved its bed over the centuries, and here it keeps today's at all dates. The Kar Bar
+  # and the canals are drawn on today's lines too. The stream beds in the hills, dry most of the year, are left out.
+  barada: {names: [Hari], width: 60}
+  widths: {river: 9, canal: 8, stream: 4, ditch: 4}
+  covered: 1950
+  # Today's ponds came after this year, a guess.
+  ponds_from: 1965
+  canals:
+    # The Royal Canal of Abu Sa'id, dug from 1467 to 1469 along the foot of the hills, from north-east of Gazurgah to the west. Its course and
+    # the year it ran dry are estimates.
+    - {name: Juy-i Sultani, from: 1469, to: 1600, width: 8, points: [[34.36645, 62.28062], [34.37321, 62.26102], [34.37411, 62.24903], [34.37168, 62.24249], [34.37052, 62.23269], [34.37097, 62.22506], [34.37232, 62.21634], [34.37349, 62.20763], [34.37457, 62.19673], [34.37484, 62.18475], [34.37547, 62.17167], [34.37816, 62.16077]]}
+
+walls:
+  # Haraiva, the first town, around today's cemetery of Kuhandiz and the ridge of the citadel. Remains of a mud brick wall stand along the
+  # north side of the cemetery. The rest of the line and the years are estimates.
+  - {name: Walls of the first town, from: -499, to: -200, width: 6, height: 8, surface: earth, towers: 45, tower: [8, 8, 1], around: [34.35029, 62.18867],
+     points: &haraiva [[34.34678, 62.18736], [34.34894, 62.18704], [34.35191, 62.18709], [34.35366, 62.18780], [34.35389, 62.18911], [34.35375, 62.19020], [34.35254, 62.19074], [34.34939, 62.19074], [34.34660, 62.19041]]}
+  - {name: Remains of the first town, from: -200, to: 1885, width: 16, height: 2, surface: loess, points: *haraiva}
+  # The square city. Geographers of the 10th century already describe a strong wall with four gates and a moat. The year it was laid out
+  # is an estimate, and so are the years in which the Mongols, the Kart kings and Timur threw the walls down and raised them.
+  - {name: Earthwork of the first square wall, from: -300, to: 1222, width: 40, height: 6, surface: loess, ditch: 14,
+     parts: &gaps [[[34.34680, 62.18698], [34.34680, 62.18648]], [[34.34680, 62.18618], [34.34680, 62.18295], [34.34034, 62.18295]], [[34.34009, 62.18295], [34.33446, 62.18296], [34.33446, 62.19067]], [[34.33446, 62.19097], [34.33446, 62.19853], [34.34032, 62.19853]], [[34.34058, 62.19853], [34.34680, 62.19853], [34.34680, 62.19580]], [[34.34680, 62.19549], [34.34680, 62.19025]]]}
+  - {name: First walls of the square city, from: -300, to: 1222, width: 6, height: 15, surface: earth, towers: 50, tower: [9, 9, 2], around: [34.34058, 62.19074], parts: *gaps}
+  # The earthwork on which the city wall stood: about 76 metres wide and 15 high, with a ditch 14 metres wide.
+  - {name: Earthwork, from: 1222, to: 1950, width: 76, height: 15, surface: loess, ditch: 14, parts: *gaps}
+  - {name: Walls of the Kart kings, from: 1251, to: 1381, width: 5, height: 22, surface: earth, towers: 42, tower: [9, 9, 2], around: [34.34058, 62.19074], parts: *gaps}
+  # The wall on top: 7.6 metres high, with about 150 half-round towers. An army commander pulled it down about 1950.
+  - {name: City walls, from: 1410, to: 1950, width: 4.5, height: 22.6, surface: earth, towers: 37, tower: [9, 9, 1], merlons: 3, around: [34.34058, 62.19074], parts: *gaps}
+  # The lower work at the foot of the citadel, which stood about 90 metres out from the line of the wall. Its first year is an estimate.
+  - {name: New citadel (Ark-i Nau), from: 1450, to: 1950, width: 4, height: 9, surface: earth, towers: 35, tower: [8, 8, 1], merlons: 3, around: [34.34669, 62.18867],
+     points: [[34.34696, 62.18709], [34.34757, 62.18715], [34.34763, 62.18867], [34.34757, 62.19007], [34.34669, 62.19014]]}
+
+aqueducts: []
+bridges:
+  # The Malan bridge of brick, on the line of today's road over it: 230 metres long, with 22 arches today and 17 in the 19th century.
+  - {name: Malan bridge, from: 1111, to: 1972, at: [34.28614, 62.19133], bearing: 11.5, length: 246, width: 8, surface: brick, span: 13, clear: 8}
+  - {name: Malan bridge, from: 1995, to: now, at: [34.28614, 62.19133], bearing: 11.5, length: 246, width: 8, surface: brick, span: 10.5, clear: 8}
+  - {name: Bridge over the Kar Bar, from: 1111, to: now, at: [34.32731, 62.19117], bearing: 2, length: 26, width: 8, surface: brick, span: 8, clear: 4}
+# The Pashtun bridge on the road to Kandahar, upstream of the old one.
+bridge_years: {بلوار قهرمان ملی: 1962}
+
+# Alexander, the Arabs, the Mongols, Timur, the Uzbeks, the Abdali and the siege of 1838: houses changed with each.
+turns: [-330, 652, 1222, 1381, 1507, 1717, 1838]
+# The four bazaar streets, which meet at the Chahar Suq. Houses stand closest along them.
+spines:
+  - [[34.34021, 62.18295], [34.34019, 62.19056], [34.34046, 62.19853]]
+  - [[34.33446, 62.19083], [34.34019, 62.19056], [34.34493, 62.19069], [34.34661, 62.19093]]
+# The cisterns and pools of the quarters. A German map of 1916 and 1917 marks 20 cisterns. The places of these open pools are laid out by rule,
+# and their years are estimates.
+pools: {every: 260, dug: [1400, 1660], filled: [1930, 1975]}
+
+# Towns and quarters with the share of their lots that were built on in each year. Between two years the share runs
+# straight. A place belongs to the first quarter that holds it. `style` is how their houses looked (samarkand/fabric.py).
+# All shares are estimates.
+towns:
+  - {name: Citadel, style: palace, walled: true, lot: 420, levels: [[-300, 0.3], [900, 0.6], [1221, 0.6], [1222, 0.05], [1300, 0.4], [1381, 0.4], [1415, 0.7], [1510, 0.65], [1720, 0.45], [1900, 0.3], [1950, 0.1], [1960, 0]],
+     area: &arg [[34.34656, 62.18742], [34.34608, 62.18750], [34.34582, 62.18766], [34.34563, 62.18815], [34.34550, 62.18862], [34.34567, 62.18878], [34.34563, 62.18913], [34.34559, 62.18949], [34.34558, 62.18988], [34.34579, 62.18990], [34.34597, 62.18989], [34.34599, 62.18946], [34.34603, 62.18922], [34.34613, 62.18893], [34.34615, 62.18872], [34.34622, 62.18845], [34.34631, 62.18824], [34.34660, 62.18802], [34.34665, 62.18771]]}
+  - {name: Haraiva, style: sogdian, walled: true, levels: [[-509, 0.4], [-331, 0.45], [-329, 0.35], [-200, 0.15], [250, 0.08], [900, 0.06], [1200, 0.05], [1222, 0]],
+     area: *haraiva}
+  # The west of the old city, on the front line from 1979 to 1992. Bombs and shells emptied it.
+  - {name: West of the old city, style: old, walled: true, ruins: [1983, 1996], levels: &square [[-331, 0.02], [-300, 0.08], [-100, 0.2], [250, 0.42], [650, 0.5], [950, 0.85], [1180, 0.92], [1221, 0.85], [1222, 0.02], [1236, 0.04], [1251, 0.25], [1300, 0.45], [1381, 0.5], [1400, 0.55], [1425, 0.82], [1500, 0.95], [1510, 0.72], [1600, 0.78], [1716, 0.6], [1732, 0.4], [1800, 0.7], [1836, 0.72], [1838, 0.3], [1857, 0.28], [1885, 0.3], [1911, 0.36], [1930, 0.62], [1960, 0.85], [1978, 0.92]],
+     area: [[34.33477, 62.18334], [34.34647, 62.18333], [34.34647, 62.18595], [34.34399, 62.18649], [34.34019, 62.18693], [34.33477, 62.18671]]}
+  # The old city inside the wall. The ruins are the empty houses behind the bazaars that travellers saw after the siege of 1838.
+  - {name: Old city, style: old, walled: true, ruins: [1838, 1925], levels: *square,
+     area: &city [[34.33477, 62.18334], [34.34647, 62.18333], [34.34647, 62.19815], [34.33478, 62.19815]]}
+  # The suburbs of the 10th to the 12th century outside the gates, the few houses of later times there, and the villages whose streets reached the
+  # gates until 1885, when the ground before the walls was cleared.
+  - {name: Suburbs, style: old, levels: [[700, 0], [850, 0.12], [950, 0.32], [1200, 0.42], [1222, 0.01], [1300, 0.03], [1420, 0.12], [1500, 0.22], [1510, 0.12], [1716, 0.05], [1838, 0.03], [1884, 0.08], [1886, 0], [1940, 0.03]],
+     area: [[34.32942, 62.17713], [34.34714, 62.17713], [34.34777, 62.18235], [34.33392, 62.18236], [34.33392, 62.19902], [34.34777, 62.19902], [34.34759, 62.20436], [34.32942, 62.20436]]}
+  # The northern suburb of the Timurids, between the wall and the Injil canal along the avenue called Khiyaban. Its ruins became the
+  # mounds of brick and pottery that the engineers of 1885 saw there.
+  - {name: Khiyaban, style: old, ruins: [1600, 1945], levels: [[850, 0.05], [950, 0.2], [1200, 0.3], [1222, 0.01], [1300, 0.05], [1400, 0.12], [1420, 0.4], [1470, 0.55], [1500, 0.72], [1510, 0.5], [1530, 0.28], [1600, 0.16], [1716, 0.04], [1800, 0.02], [1930, 0.02]],
+     area: &khiyaban [[34.34804, 62.17876], [34.35793, 62.17876], [34.35856, 62.18529], [34.36018, 62.18693], [34.36153, 62.19673], [34.35838, 62.20218], [34.34804, 62.20218]]}
+  # Between the canals and the hills, gardens and shrines after the Royal Canal brought water there.
+  - {name: Between the canals, style: old, levels: [[1440, 0.03], [1469, 0.06], [1500, 0.22], [1510, 0.14], [1530, 0.06], [1600, 0.03], [1720, 0]],
+     area: [[34.35793, 62.17876], [34.35856, 62.18529], [34.36018, 62.18693], [34.36153, 62.19673], [34.35838, 62.20218], [34.36108, 62.21307], [34.36962, 62.21307], [34.37187, 62.20000], [34.37187, 62.17875]]}
+
+# Villages of the valley, at OpenStreetMap's places or where its houses stand close together, with the share of their lots built on in each year.
+# Where the map gives no name, they are called after the way they lie from the city. Their sizes and all shares are guesses. The city has
+# reached many of them since 1960.
+villages:
+  - {name: Gazurgah, at: [34.37366, 62.24195], radius: 300, levels: [[1000, 0.05], [1200, 0.1], [1222, 0.03], [1400, 0.1], [1430, 0.3], [1500, 0.45], [1550, 0.25], [1750, 0.15], [1900, 0.25], [1960, 0.4]]}
+  - {name: Injil, at: [34.30172, 62.24659], radius: 300, levels: &old [[-509, 0.04], [0, 0.1], [700, 0.2], [1000, 0.35], [1221, 0.3], [1223, 0.03], [1300, 0.14], [1450, 0.4], [1520, 0.28], [1720, 0.2], [1836, 0.25], [1838, 0.1], [1885, 0.22], [1930, 0.35], [1960, 0.45]]}
+  - {name: "Nowin", at: [34.29417, 62.23146], radius: 280, levels: *old}
+  - {name: "Turkan", at: [34.29848, 62.23375], radius: 220, levels: *old}
+  - {name: "Sawrestan", at: [34.30874, 62.23266], radius: 240, levels: *old}
+  - {name: "Aziz Rud", at: [34.30495, 62.25596], radius: 220, levels: *old}
+  - {name: "Qala-i Azim Khan", at: [34.32734, 62.26643], radius: 260, levels: *old}
+  - {name: "Qala-i Dildar", at: [34.31879, 62.26795], radius: 230, levels: *old}
+  - {name: "Malan", at: [34.29273, 62.18824], radius: 320, levels: *old}
+  - {name: "Ghalwar", at: [34.34848, 62.15207], radius: 300, levels: *old}
+  - {name: "Azadan", at: [34.37545, 62.13789], radius: 280, levels: *old}
+  - {name: "Saq Salman", at: [34.39973, 62.12534], radius: 220, levels: *old}
+  - {name: "Khwaja Kalla", at: [34.32331, 62.17169], radius: 260, levels: *old}
+  - {name: "Naw Abad in the east", at: [34.34488, 62.25773], radius: 320, levels: *old}
+  - {name: "Ghaibathan", at: [34.35252, 62.26209], radius: 240, levels: *old}
+  - {name: "South bank, by the bridge", at: [34.27475, 62.19456], radius: 280, levels: *old}
+  - {name: "South bank, west", at: [34.27654, 62.17062], radius: 260, levels: *old}
+  - {name: "South bank, east", at: [34.26935, 62.20979], radius: 260, levels: *old}
+  - {name: "On the road to Kandahar", at: [34.24417, 62.19238], radius: 280, levels: *old}
+  - {name: "Guzara, north", at: [34.24597, 62.22067], radius: 300, levels: *old}
+  - {name: "Guzara, east", at: [34.25496, 62.23155], radius: 280, levels: *old}
+  - {name: "East on the Kar Bar", at: [34.31069, 62.27730], radius: 270, levels: *old}
+  - {name: "Far east on the Kar Bar", at: [34.32688, 62.28603], radius: 280, levels: *old}
+  - {name: "East by the canal", at: [34.34124, 62.31436], radius: 280, levels: *old}
+  - {name: "South-east", at: [34.29990, 62.27512], radius: 240, levels: *old}
+  - {name: "Far south-east", at: [34.27111, 62.29686], radius: 230, levels: *old}
+  - {name: "West on the Kar Bar", at: [34.31968, 62.11398], radius: 240, levels: *old}
+  - {name: "Far west on the Kar Bar", at: [34.32325, 62.07695], radius: 250, levels: *old}
+  - {name: "West by the river", at: [34.29271, 62.12707], radius: 240, levels: *old}
+  - {name: "Far west by the river", at: [34.28011, 62.10749], radius: 230, levels: *old}
+  - {name: "South-west", at: [34.25316, 62.16410], radius: 250, levels: *old}
+  - {name: "Far south-west", at: [34.26034, 62.14668], radius: 230, levels: *old}
+  - {name: "West", at: [34.34305, 62.09870], radius: 240, levels: *old}
+  - {name: "North-west", at: [34.37992, 62.09866], radius: 230, levels: *old}
+  - {name: "Pashtun bridge", at: [34.27744, 62.24027], radius: 240, levels: *old}
+  - {name: "Between the rivers, west", at: [34.30531, 62.13794], radius: 220, levels: *old}
+  - {name: "Between the rivers, east", at: [34.28732, 62.25334], radius: 220, levels: *old}
+
+# The ground with houses by each year, for today's buildings. The first is the old city inside its wall. Outside it satellites say when
+# the ground was built on. A new town grew north of the wall in the 1950s. The outlines of 1950 and 1965 are drawn by hand and are approximate.
+later:
+  - year: 1920
+    areas:
+      - *city
+  - year: 1950
+    areas:
+      - [[34.34795, 62.19020], [34.35209, 62.19020], [34.35254, 62.20218], [34.34795, 62.20218]]
+  - year: 1965
+    areas:
+      - [[34.34777, 62.17876], [34.35568, 62.17876], [34.35748, 62.19237], [34.35703, 62.20763], [34.35209, 62.21634], [34.34309, 62.21743], [34.34264, 62.20436], [34.34759, 62.20000]]
+      - [[34.33383, 62.17931], [34.34777, 62.17930], [34.34777, 62.18235], [34.33383, 62.18236]]
+      - [[34.32691, 62.18911], [34.33383, 62.18911], [34.33383, 62.19347], [34.32691, 62.19347]]
+
+# Grounds without ordinary houses, in the years they were kept open. They are paved, or bare earth, unless `paved` is false.
+squares:
+  # The market before the citadel, where the covered bazaar ended.
+  - {name: Market before the citadel, from: 1410, to: now, area: [[34.34507, 62.18780], [34.34516, 62.18856], [34.34516, 62.19063], [34.34543, 62.19087], [34.34554, 62.19087], [34.34543, 62.19014], [34.34534, 62.18856], [34.34554, 62.18782]]}
+  # The citadel, whose inner buildings are landmarks.
+  - {name: Citadel, from: 1960, to: now, area: *arg}
+  # The graves of Kuhandiz.
+  - {name: Kuhandiz, paved: false, from: 1222, to: now, area: [[34.35346, 62.18733], [34.35380, 62.18928], [34.35381, 62.18975], [34.35330, 62.18975], [34.35288, 62.18987], [34.35299, 62.18953], [34.35303, 62.18932], [34.35297, 62.18930], [34.35257, 62.18900], [34.35253, 62.18837], [34.35200, 62.18837], [34.35187, 62.18787], [34.35184, 62.18724], [34.35213, 62.18724], [34.35232, 62.18753], [34.35264, 62.18752], [34.35264, 62.18723]]}
+  # The graveyards south and south-west of the wall, levelled in 1885 and in use again later.
+  - {name: Graveyards in the south, paved: false, from: 1250, to: 1960, area: [[34.33356, 62.18203], [34.33032, 62.18203], [34.33032, 62.19935], [34.33356, 62.19935]]}
+  - {name: Graveyard of Sultan Agha, paved: false, from: 1960, to: now, area: [[34.33326, 62.18257], [34.33320, 62.18899], [34.33230, 62.18813], [34.33113, 62.18650], [34.33122, 62.18253]]}
+  # The gardens of the Musalla since its mosque and schools were blown up.
+  - {name: Musalla, paved: false, from: 1885, to: now, area: [[34.35768, 62.18357], [34.35775, 62.18453], [34.35798, 62.18551], [34.35856, 62.18535], [34.35946, 62.18524], [34.35973, 62.18588], [34.35993, 62.18693], [34.35996, 62.18747], [34.35919, 62.18774], [34.35874, 62.18673], [34.35811, 62.18682], [34.35809, 62.18626], [34.35561, 62.18639], [34.35530, 62.18418]]}
+
+# Gardens, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  # The gardens of the Timurids. The Garden of the Ravens lay close to the Musalla, the White Garden and the World-Adorning Garden in the north-east. Their outlines
+  # and the years in which they fell into ruin are estimates.
+  - {name: Bagh-i Zaghan, spread: 170, from: 1330, to: 1620, area: [[34.35163, 62.17331], [34.35703, 62.17331], [34.35703, 62.17865], [34.35164, 62.17865]]}
+  - {name: Bagh-i Safid, spread: 170, from: 1410, to: 1600, area: [[34.35029, 62.20283], [34.35434, 62.20283], [34.35434, 62.20763], [34.35029, 62.20763]]}
+  - {name: Bagh-i Jahan-ara, spread: 170, from: 1470, to: 1640, area: [[34.35928, 62.21362], [34.36782, 62.21362], [34.36333, 62.22342], [34.35928, 62.22342]]}
+  - {name: Bagh-i Shahr, spread: 150, from: 1399, to: 1850, area: [[34.34363, 62.19118], [34.34525, 62.19118], [34.34525, 62.19368], [34.34363, 62.19368]]}
+  - {name: Takht-i Safar, spread: 180, from: 1480, to: 1620, area: &safar [[34.37052, 62.22070], [34.37322, 62.22234], [34.37457, 62.22452], [34.37322, 62.22506], [34.37007, 62.22343], [34.36917, 62.22201]]}
+  - {name: Takht-i Safar, spread: 200, from: 1935, to: now, area: *safar}
+  # Parks of today, from OpenStreetMap.
+  - {name: Garden of the Musalla, spread: 260, from: 1950, to: now, area: [[34.35768, 62.18357], [34.35775, 62.18453], [34.35789, 62.18491], [34.35762, 62.18491], [34.35762, 62.18584], [34.35694, 62.18584], [34.35694, 62.18633], [34.35561, 62.18639], [34.35546, 62.18537], [34.35622, 62.18537], [34.35620, 62.18394]]}
+  - {name: Bagh-i Millat, spread: 220, from: 2005, to: now, area: [[34.37601, 62.20937], [34.37637, 62.21035], [34.37529, 62.21286], [34.37394, 62.21275], [34.37304, 62.21068], [34.37313, 62.20948]]}
+  - {name: Park of the Great Mosque, spread: 150, from: 2005, to: now, area: [[34.34255, 62.19694], [34.34362, 62.19696], [34.34359, 62.19895], [34.34254, 62.19895]]}
+  - {name: Park-i Farhang, spread: 140, from: 1950, to: now, area: [[34.34831, 62.19586], [34.34871, 62.19586], [34.34878, 62.19871], [34.34840, 62.19871]]}
+  - {name: Park below the citadel, spread: 170, from: 1960, to: now, area: [[34.34669, 62.18726], [34.34678, 62.18753], [34.34669, 62.18813], [34.34635, 62.18845], [34.34615, 62.19020], [34.34489, 62.19027], [34.34494, 62.18911], [34.34543, 62.18780], [34.34550, 62.18791], [34.34512, 62.18954], [34.34525, 62.19003], [34.34611, 62.19007], [34.34626, 62.18856], [34.34669, 62.18802], [34.34665, 62.18747]]}
+  - {name: Bagh-i Azadi, spread: 200, from: 1950, to: now, area: [[34.36081, 62.20708], [34.36198, 62.20708], [34.36198, 62.20882], [34.36081, 62.20882]]}
+
+# The main streets of the city and the roads out of its gates. Those inside follow today's streets, which are thought to keep the lines of the square plan.
+# The roads outside follow today's main roads or are estimates. They keep their course until asphalt replaces them.
+streets:
+  - {name: Street to the Khush gate, from: -300, to: now, width: 8, surface: earth, points: [[34.34019, 62.19056], [34.34024, 62.19274], [34.34033, 62.19556], [34.34046, 62.19897]]}
+  - {name: Street to the Iraq gate, from: -300, to: now, width: 8, surface: earth, points: [[34.34019, 62.19056], [34.34020, 62.18693], [34.34021, 62.18252]]}
+  - {name: Street to the Kandahar gate, from: -300, to: now, width: 8, surface: earth, points: [[34.34019, 62.19056], [34.33680, 62.19069], [34.33392, 62.19080]]}
+  - {name: Street to the citadel, from: -300, to: now, width: 8, surface: earth, points: [[34.34019, 62.19056], [34.34309, 62.19061], [34.34493, 62.19069], [34.34543, 62.19093], [34.34660, 62.19093]]}
+  - {name: Street to the Malik gate, from: 1250, to: now, width: 7, surface: earth, points: [[34.34493, 62.19069], [34.34494, 62.18954], [34.34543, 62.18780], [34.34606, 62.18715], [34.34680, 62.18633], [34.34822, 62.18595]]}
+  - {name: Street of the Chahar Bagh, from: 1400, to: now, width: 7, surface: earth, points: [[34.34318, 62.19061], [34.34313, 62.19308], [34.34308, 62.19453]]}
+  - {name: Street to the Qutbichaq gate, from: 1200, to: now, width: 7, surface: earth, points: [[34.34033, 62.19556], [34.34246, 62.19564]]}
+  - {name: Street north of the Great Mosque, from: 1200, to: now, width: 7, surface: earth, points: [[34.34372, 62.19566], [34.34579, 62.19564], [34.34831, 62.19564]]}
+  - {name: Khiyaban, from: 1397, to: 1950, width: 14, surface: earth, points: [[34.34680, 62.18633], [34.34822, 62.18595], [34.35106, 62.18609], [34.35353, 62.18649], [34.35568, 62.18657], [34.35802, 62.18655], [34.36018, 62.18625], [34.36243, 62.18595], [34.36568, 62.18573], [34.37187, 62.18551]]}
+  - {name: Road to the hills and Kushk, from: -499, to: 1950, width: 7, surface: earth, points: [[34.37187, 62.18551], [34.37817, 62.18910], [34.38536, 62.19019], [34.40695, 62.19106], [34.42943, 62.19346], [34.45101, 62.19891]]}
+  - {name: Road to Mashhad, from: -499, to: 1950, width: 8, surface: earth, points: [[34.34021, 62.18252], [34.34309, 62.16515], [34.34982, 62.13464], [34.36464, 62.10195], [34.38528, 62.05942]]}
+  - {name: Road to Ghurian, from: -300, to: 1950, width: 7, surface: earth, points: [[34.34021, 62.18252], [34.33859, 62.16733], [34.33948, 62.12921], [34.34305, 62.09108], [34.34481, 62.05949]]}
+  - {name: Road to Malan and Kandahar, from: -300, to: 1111, width: 8, surface: earth, points: [[34.33392, 62.19080], [34.32743, 62.19117], [34.32241, 62.19109], [34.30802, 62.19096], [34.29093, 62.19075], [34.28722, 62.19161]]}
+  - {name: Road to Malan and Kandahar, from: 1111, to: 1962, width: 8, surface: earth, points: [[34.33392, 62.19080], [34.32743, 62.19117], [34.32241, 62.19109], [34.30802, 62.19096], [34.29093, 62.19075], [34.28722, 62.19161]]}
+  - {name: Road south of the Hari Rud, from: -300, to: 1962, width: 8, surface: earth, points: [[34.28505, 62.19107], [34.28327, 62.19055], [34.27913, 62.18924], [34.26126, 62.19021], [34.24147, 62.19456], [34.21899, 62.20218]]}
+  - {name: Road to Obeh and Kabul, from: -300, to: 1950, width: 7, surface: earth, points: [[34.34046, 62.19897], [34.34219, 62.21634], [34.34444, 62.24357], [34.34847, 62.27625], [34.35204, 62.30893], [34.35560, 62.34053]]}
+  - {name: Road to Gazurgah, from: 1000, to: 1950, width: 7, surface: earth, points: [[34.34831, 62.19564], [34.35568, 62.20327], [34.36468, 62.21525], [34.37007, 62.22615], [34.37411, 62.23759]]}
+  - {name: Road to Azadan, from: 850, to: 1950, width: 6, surface: earth, points: [[34.34822, 62.18595], [34.35748, 62.17168], [34.36467, 62.15424], [34.37545, 62.13789]]}
+
+# Names on the map.
+quarters:
+  - {name: Hari Rud, at: [34.28553, 62.16735], kind: water, from: -499, to: now}
+  - {name: Kar Bar, at: [34.32196, 62.21416], kind: water, from: -499, to: now}
+  - {name: Injil canal, at: [34.36189, 62.19564], kind: water, from: -499, to: now}
+  - {name: Haraiva, at: [34.35074, 62.18867], kind: quarter, from: -499, to: -200}
+  - {name: Kuhandiz, at: [34.35263, 62.18845], kind: quarter, from: 700, to: now}
+  - {name: Old city, at: [34.33725, 62.19390], kind: quarter, from: 1950, to: now}
+  - {name: Bar Durrani, at: [34.34309, 62.18639], kind: quarter, from: 1750, to: now}
+  - {name: Qutbichaq, at: [34.34534, 62.19390], kind: quarter, from: 1450, to: now}
+  - {name: Momandha, at: [34.33725, 62.18639], kind: quarter, from: 1750, to: now}
+  - {name: Khiyaban, at: [34.35523, 62.18911], kind: quarter, from: 1397, to: 1885}
+  - {name: Musalla, at: [34.35802, 62.18595], kind: quarter, from: 1417, to: now}
+  - {name: Bagh-i Zaghan, at: [34.35433, 62.17603], kind: quarter, from: 1330, to: 1620}
+  - {name: Bagh-i Safid, at: [34.35236, 62.20523], kind: quarter, from: 1410, to: 1600}
+  - {name: Bagh-i Jahan-ara, at: [34.36243, 62.21798], kind: quarter, from: 1470, to: 1640}
+  - {name: Shahr-i Naw, at: [34.35299, 62.20545], kind: quarter, from: 1955, to: now}
+  - {name: Gazurgah, at: [34.37276, 62.24195], kind: quarter, from: 1000, to: now}
+  - {name: Takht-i Safar, at: [34.37232, 62.22343], kind: quarter, from: 1480, to: now}
+  - {name: Malan, at: [34.29318, 62.18911], kind: quarter, from: 1111, to: now}
+  - {name: Injil, at: [34.30172, 62.24659], kind: quarter, from: 1000, to: now}
+  - {name: Jibra'il, at: [34.37869, 62.14083], kind: quarter, from: 1995, to: now}
