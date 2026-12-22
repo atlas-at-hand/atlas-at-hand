@@ -35,8 +35,9 @@ def plant(green: list, geography: dict, valley: BaseGeometry, rivers: BaseGeomet
         kinds = garden.get("trees", GARDEN)
         for x, y in scatter(shape, int(shape.area / garden.get("spread", 200)), rng):
             kind = str(rng.choice(list(kinds), p=list(kinds.values())))
+            gone = int(rng.integers(0, 20))  # A garden left alone dies over some years, and a burned one at once.
             trees.add(x, y, rng.uniform(8, 15) if kind in ("palm", "cypress") else rng.uniform(5, 10), kind,
-                      first + int(rng.integers(0, max(1, min(20, (last - first) // 3)))), min(last + int(rng.integers(0, 20)), place.NOW))
+                      first + int(rng.integers(0, max(1, min(20, (last - first) // 3)))), min(last + (0 if garden.get("burned") else gone), place.NOW))
     shapely.prepare([valley, rivers, large])
     first = place.here().first
     for x, y in rng.uniform(-place.HALF, place.HALF, (THICKETS, 2)):
