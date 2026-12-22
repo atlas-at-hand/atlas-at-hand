@@ -1086,8 +1086,8 @@ From the first town by the spring Efqa in 2500 BCE to today in 32 stages: Tadmor
 - **What is estimated:** every ordinary house from before our time, side streets, caravan roads, how full each quarter was, the size of the oasis in each age, which outline is the tomb of Elahbel, Atenatan or Kitot, the places of the three tombs under the ground, and the years in which the columns fell.
 - **Debated, and said so in the texts:** Solomon's Tadmor, how much was destroyed in 273, how many people lived here under Zenobia, and who built the castle.
 - **Known flaws:** the ruins have about as many columns as stand, not the very ones. The tombs under the ground show only their stairs. How much of the new town was destroyed in the war is not drawn house by house.
-- **Speed** SPEED
-- **Size:** 2.5 MB on disk. Deriving takes 20 to 30 seconds.
+- **Speed** on this MacBook while the map turns over the ruins, in a large sharp window (1600 by 1000 at 2x) with other work running: 26 frames a second in 260 (38 ms and 4.2 million triangles) and 24 in 2010 (41 ms, 4.1 million). Babylon ran at 24 in the same run. In a window of a phone's size it is 48 in 260. It has not been measured on a real phone.
+- **Size:** 2.5 MB on disk. Deriving takes 20 to 50 seconds.
 
 ## Not decided here
 

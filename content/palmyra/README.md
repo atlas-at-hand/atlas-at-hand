@@ -1,6 +1,6 @@
 # Palmyra
 
-The ancient city of Palmyra and the town Tadmur beside it: `uv run atlas derive palmyra`, after fetching `openstreetmap-syria-2026`, `overture-palmyra-2026`, `copernicus-dem-glo-30`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`. It takes 20 to 30 seconds.
+The ancient city of Palmyra and the town Tadmur beside it: `uv run atlas derive palmyra`, after fetching `openstreetmap-syria-2026`, `overture-palmyra-2026`, `copernicus-dem-glo-30`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`. It takes 20 to 50 seconds.
 
 The middle of the square lies on the great street by the theatre, so that the ruins, the spring Efqa, the valley of the tombs, the castle and the new town are on the finer ground, and the oasis, a part of the salt flat and the airfield on the rest.
 
