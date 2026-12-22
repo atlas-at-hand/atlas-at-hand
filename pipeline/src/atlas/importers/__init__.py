@@ -94,6 +94,7 @@ from atlas.importers import (
     osm_pakistan,
     osm_scotland,
     osm_zhejiang,
+    osm_zimbabwe,
     osm_mazowieckie,
     gugik_nmt_warsaw,
     osm_lithuania,
@@ -140,6 +141,8 @@ from atlas.importers import (
     usgs_3dep_los_angeles,
     osm_louisiana,
     usgs_3dep_new_orleans,
+    osm_missouri_illinois,
+    usgs_3dep_cahokia,
 )
 
 DOWNLOADS = {
@@ -234,6 +237,7 @@ DOWNLOADS = {
     osm_scotland.SOURCE_ID: osm_scotland.DOWNLOADS,
     osm_india_central.SOURCE_ID: osm_india_central.DOWNLOADS,
     osm_zhejiang.SOURCE_ID: osm_zhejiang.DOWNLOADS,
+    osm_zimbabwe.SOURCE_ID: osm_zimbabwe.DOWNLOADS,
     osm_mazowieckie.SOURCE_ID: osm_mazowieckie.DOWNLOADS,
     gugik_nmt_warsaw.SOURCE_ID: gugik_nmt_warsaw.DOWNLOADS,
     osm_lithuania.SOURCE_ID: osm_lithuania.DOWNLOADS,
@@ -277,6 +281,8 @@ DOWNLOADS = {
     usgs_3dep_los_angeles.SOURCE_ID: usgs_3dep_los_angeles.DOWNLOADS,
     osm_louisiana.SOURCE_ID: osm_louisiana.DOWNLOADS,
     usgs_3dep_new_orleans.SOURCE_ID: usgs_3dep_new_orleans.DOWNLOADS,
+    osm_missouri_illinois.SOURCE_ID: osm_missouri_illinois.DOWNLOADS,
+    usgs_3dep_cahokia.SOURCE_ID: usgs_3dep_cahokia.DOWNLOADS,
 }
 
 # Sources this repository holds itself. Each function builds their files and returns the folder.

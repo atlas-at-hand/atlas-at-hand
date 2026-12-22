@@ -1,0 +1,167 @@
+# The land of Chichen Itza by hand (pipeline/src/atlas/derivations/chichen_itza). Places are latitude and longitude. The terraces are
+# drawn as plain rectangles around the buildings that stood on them, so their edges can be wrong by tens of metres.
+
+# Terraces built into the ground (chichen_itza/relief.py), in metres above the plain just around each. The published size of the great
+# terrace is 272 by 252 m; it is drawn wider here, so that the Great Ball Court stands on it too. The heights are estimates.
+levels:
+  - {name: Great Terrace, rise: 2.2, area: [[20.68332, -88.57091], [20.68207, -88.56726], [20.68424, -88.56642], [20.68548, -88.57007]]}
+  - {name: Court of the Thousand Columns, rise: 1.6, area: [[20.68146, -88.56831], [20.68080, -88.56637], [20.68241, -88.56575], [20.68307, -88.56769]]}
+  - {name: Terrace of the Osario, rise: 1.8, area: [[20.68094, -88.57164], [20.68055, -88.57026], [20.68158, -88.56992], [20.68197, -88.57130]]}
+  - {name: Terrace of the Red House, rise: 1.2, area: [[20.67986, -88.57230], [20.67970, -88.57136], [20.68068, -88.57117], [20.68083, -88.57212]]}
+  - {name: Terrace of the Nunnery, rise: 1.0, area: [[20.67787, -88.57167], [20.67765, -88.57044], [20.67844, -88.57027], [20.67867, -88.57150]]}
+  - {name: Initial Series Group, rise: 2.0, area: [[20.67066, -88.57321], [20.67028, -88.57158], [20.67211, -88.57109], [20.67249, -88.57272]]}
+  - {name: Southwest Group, rise: 2.0, area: [[20.67045, -88.57549], [20.67008, -88.57391], [20.67139, -88.57356], [20.67176, -88.57515]]}
+  - {name: Group of the Three Lintels, rise: 1.2, area: [[20.66260, -88.57459], [20.66243, -88.57355], [20.66323, -88.57340], [20.66340, -88.57444]]}
+
+# Water by years (angkor/waters.py). The plain has no river and no lake; the rain sinks through the limestone. `dig` is how far the water
+# lies below the ground around it, and `bank` how steep the sides are, in metres up for each metre out. The Sacred Cenote is about 60 m
+# wide and its water some 20 m or more down (27 m by Wikipedia). Its walls are nearly upright; they lean here, because the ground has cells of 6 m.
+waters:
+  river: 1995
+  ponds: 1995
+  others: 1995
+  entries:
+    - {name: Sacred Cenote, from: "600 BCE", to: now, dig: 20, bank: 3.5, area: [[20.68774, -88.56744], [20.68785, -88.56747], [20.68794, -88.56754], [20.68797, -88.56767], [20.68798, -88.56780], [20.68794, -88.56792], [20.68785, -88.56799], [20.68774, -88.56802], [20.68764, -88.56799], [20.68755, -88.56792], [20.68750, -88.56780], [20.68751, -88.56767], [20.68755, -88.56755], [20.68764, -88.56746]]}
+    - {name: Xtoloc Cenote, from: "600 BCE", to: now, dig: 16, bank: 1.6, area: [[20.68026, -88.56885], [20.68035, -88.56884], [20.68044, -88.56886], [20.68051, -88.56895], [20.68054, -88.56907], [20.68055, -88.56918], [20.68050, -88.56928], [20.68042, -88.56933], [20.68033, -88.56936], [20.68025, -88.56929], [20.68017, -88.56921], [20.68013, -88.56910], [20.68014, -88.56899], [20.68018, -88.56889]]}
+    - {name: Ik Kil, from: "600 BCE", to: now, osm: [w49475814]}
+    - {name: Cenote or pond 1, from: "600 BCE", to: now, osm: [w172044293]}
+    - {name: Cenote or pond 2, from: "600 BCE", to: now, osm: [w172230050]}
+    - {name: Cenote or pond 3, from: "600 BCE", to: now, osm: [w200660248]}
+    - {name: Cenote or pond 4, from: "600 BCE", to: now, osm: [w220677046]}
+    - {name: Cenote or pond 5, from: "600 BCE", to: now, osm: [w232053604]}
+    - {name: Cenote or pond 6, from: "600 BCE", to: now, osm: [w235491865]}
+    - {name: Cenote or pond 7, from: "600 BCE", to: now, osm: [w235491905]}
+    - {name: Cenote or pond 8, from: "600 BCE", to: now, osm: [w421395701]}
+    - {name: Cenote or pond 9, from: "600 BCE", to: now, osm: [w257808954]}
+
+# Floors of white plaster over limestone, each a rectangle. They are drawn as low platforms.
+plazas:
+  - {name: Great Terrace, from: 900, to: 1150, area: [[20.68334, -88.57086], [20.68212, -88.56728], [20.68422, -88.56647], [20.68543, -88.57004]]}
+  - {name: Court of the Thousand Columns, from: 900, to: 1150, area: [[20.68165, -88.56788], [20.68125, -88.56670], [20.68235, -88.56628], [20.68275, -88.56745]]}
+  - {name: Osario Group, from: 950, to: 1150, area: [[20.68096, -88.57160], [20.68058, -88.57028], [20.68156, -88.56996], [20.68194, -88.57128]]}
+  - {name: Red House Group, from: 850, to: 1100, area: [[20.67989, -88.57226], [20.67975, -88.57139], [20.68065, -88.57122], [20.68079, -88.57209]]}
+  - {name: Nunnery Group, from: 850, to: 1100, area: [[20.67791, -88.57161], [20.67770, -88.57048], [20.67841, -88.57033], [20.67861, -88.57146]]}
+  - {name: Initial Series Group, from: 860, to: 1100, area: [[20.67069, -88.57317], [20.67032, -88.57160], [20.67208, -88.57113], [20.67245, -88.57270]]}
+  - {name: Southwest Group, from: 860, to: 1100, area: [[20.67048, -88.57544], [20.67013, -88.57394], [20.67135, -88.57362], [20.67170, -88.57511]]}
+  - {name: Three Lintels, from: 871, to: 1100, area: [[20.66264, -88.57454], [20.66248, -88.57359], [20.66319, -88.57346], [20.66335, -88.57440]]}
+
+# How the houses lay (tikal/fabric.py): `groups` of houses around a court in each square kilometre up to `until` metres from the middle at the
+# height of the city, and the share of them lived in by year. All of it is an estimate: the city is said to have covered some 10 to 15 square
+# kilometres, and to have held some 35,000 people. Farmers before 600 left pots, but no known house.
+settled:
+  - {until: 1500, groups: 95, stone: 0.12, levels: [["500 BCE", 0.0], ["400 BCE", 0.01], [1, 0.02], [500, 0.04], [600, 0.08], [700, 0.2], [800, 0.42], [870, 0.7], [950, 1.0], [1000, 1.0], [1050, 0.55], [1100, 0.25], [1200, 0.1], [1300, 0.05], [1450, 0.04], [1540, 0.03], [1580, 0.0]]}
+  - {until: 3000, groups: 40, stone: 0.05, levels: [["500 BCE", 0.0], ["400 BCE", 0.01], [1, 0.03], [500, 0.05], [600, 0.08], [700, 0.18], [800, 0.4], [870, 0.65], [950, 1.0], [1000, 1.0], [1050, 0.5], [1100, 0.25], [1200, 0.14], [1300, 0.1], [1450, 0.09], [1540, 0.08], [1580, 0.0]]}
+  - {until: 13000, groups: 6, stone: 0.01, levels: [["500 BCE", 0.0], ["400 BCE", 0.06], [1, 0.15], [500, 0.2], [600, 0.25], [800, 0.5], [950, 1.0], [1000, 1.0], [1050, 0.7], [1100, 0.45], [1300, 0.35], [1540, 0.35], [1580, 0.0]]}
+
+# The villages after the Spanish conquest (chichen_itza/fabric.py), with an estimate of how many houses each had by year, until
+# satellites and outlines know better. In 2020 Pisté had 6,496 people. The Caste War of 1847 emptied many villages of the east.
+villages:
+  - {name: Pisté, at: [20.69888, -88.58775], turn: 10, levels: [[1550, 20], [1600, 60], [1800, 110], [1847, 120], [1852, 25], [1900, 45], [1950, 110], [1970, 150], [1974, 150], [1976, 0]]}
+  - {name: X-Calakoop, at: [20.65248, -88.52623], turn: 0, levels: [[1890, 0], [1930, 14], [1972, 30], [1976, 0]]}
+  - {name: San Francisco Grande, at: [20.70057, -88.47243], turn: 0, levels: [[1690, 0], [1720, 12], [1845, 30], [1852, 4], [1920, 20], [1972, 30], [1976, 0]]}
+  - {name: Xocempich, at: [20.77209, -88.57217], turn: 0, levels: [[1590, 0], [1620, 15], [1845, 40], [1852, 8], [1920, 30], [1972, 45], [1976, 0]]}
+  - {name: Popolá, at: [20.59542, -88.65057], turn: 0, levels: [[1590, 0], [1620, 12], [1845, 40], [1852, 6], [1920, 20], [1972, 35], [1976, 0]]}
+  - {name: Ticimul, at: [20.59771, -88.55201], turn: 0, levels: [[1690, 0], [1720, 10], [1845, 30], [1852, 4], [1920, 15], [1972, 30], [1976, 0]]}
+  - {name: Chankom, at: [20.56956, -88.51559], turn: 0, levels: [[1875, 0], [1890, 8], [1930, 45], [1972, 70], [1976, 0]]}
+  - {name: Xcatún, at: [20.63212, -88.54383], turn: 0, levels: [[1900, 0], [1930, 8], [1972, 20], [1976, 0]]}
+  - {name: Chendzonot, at: [20.63043, -88.63648], turn: 0, levels: [[1900, 0], [1930, 8], [1972, 20], [1976, 0]]}
+  - {name: Ciudad Real, at: [20.68360, -88.56900], turn: 20, levels: [[1532, 0], [1533, 40], [1534, 40], [1535, 0]]}
+  - {name: Hacienda, at: [20.67586, -88.57044], turn: 0, levels: [[1585, 0], [1600, 6], [1840, 14], [1847, 14], [1850, 0]]}
+
+# The share of the forest that was cut by year, at distances from the middle, and the years between which it came back
+# (tikal/trees.py). All of it is an estimate.
+clearing:
+  years: ["500 BCE", 1, 600, 750, 870, 960]
+  shares:
+    - {at: 0, cut: [0.02, 0.08, 0.3, 0.6, 0.9, 0.97]}
+    - {at: 1800, cut: [0.02, 0.07, 0.22, 0.5, 0.82, 0.92]}
+    - {at: 4000, cut: [0.01, 0.06, 0.14, 0.3, 0.55, 0.75]}
+    - {at: 13000, cut: [0.01, 0.05, 0.1, 0.2, 0.35, 0.5]}
+  back: [1060, 1200, 1420]
+
+# The cattle ranch among the ruins and the fields of Pisté (chichen_itza/trees.py): the share of the forest that made room for them. A cattle
+# ranch stood here by 1588, and in 1842 the ground between the ruins was mostly open. The outlines are
+# estimates, and so is the ground that the Spaniards cleared in 1533.
+pastures:
+  - {name: Ciudad Real, from: 1533, to: 1540, open: 0.9, area: [[20.68320, -88.57074], [20.68215, -88.56767], [20.68418, -88.56688], [20.68522, -88.56995]]}
+  - {name: Around the ruins, from: 1585, to: 1895, open: 0.6, area: [[20.67946, -88.55683], [20.68348, -88.55779], [20.68648, -88.56105], [20.68821, -88.56518], [20.68847, -88.56958], [20.68839, -88.57407], [20.68633, -88.57792], [20.68290, -88.57967], [20.67946, -88.58051], [20.67530, -88.58179], [20.67225, -88.57833], [20.67081, -88.57393], [20.66970, -88.56958], [20.66945, -88.56454], [20.67191, -88.56041], [20.67541, -88.55771]]}
+  - {name: Around Pisté, from: 1580, to: 1975, open: 0.45, area: [[20.69844, -88.57515], [20.70244, -88.57656], [20.70587, -88.57914], [20.70816, -88.58309], [20.71028, -88.58775], [20.70867, -88.59266], [20.70633, -88.59689], [20.70242, -88.59890], [20.69843, -88.60069], [20.69462, -88.59842], [20.69149, -88.59579], [20.68777, -88.59286], [20.68870, -88.58775], [20.68751, -88.58251], [20.69031, -88.57833], [20.69407, -88.57554]]}
+
+# Ground cleared again for diggers and visitors, from a year on.
+open:
+  - {name: Great Terrace, from: 1924, area: [[20.68311, -88.57124], [20.68173, -88.56717], [20.68426, -88.56619], [20.68565, -88.57025]]}
+  - {name: Thousand Columns, from: 1927, area: [[20.68162, -88.56840], [20.68091, -88.56632], [20.68260, -88.56566], [20.68331, -88.56774]]}
+  - {name: Way to the cenote, from: 1924, area: [[20.68489, -88.56838], [20.68484, -88.56800], [20.68752, -88.56760], [20.68757, -88.56798]]}
+  - {name: Osario Group, from: 1993, area: [[20.68092, -88.57165], [20.68048, -88.57008], [20.68159, -88.56972], [20.68204, -88.57128]]}
+  - {name: Red House Group, from: 1926, area: [[20.67971, -88.57242], [20.67950, -88.57118], [20.68065, -88.57097], [20.68086, -88.57220]]}
+  - {name: Caracol and Nunnery, from: 1925, area: [[20.67795, -88.57203], [20.67752, -88.57016], [20.67953, -88.56963], [20.67996, -88.57149]]}
+  - {name: Akab Dzib, from: 1998, area: [[20.67802, -88.57022], [20.67782, -88.56969], [20.67849, -88.56941], [20.67869, -88.56995]]}
+  - {name: Initial Series Group, from: 2000, area: [[20.67069, -88.57315], [20.67033, -88.57162], [20.67208, -88.57115], [20.67244, -88.57269]]}
+  - {name: Hotels and hacienda, from: 1923, area: [[20.67730, -88.56987], [20.67892, -88.56842], [20.67982, -88.56775], [20.67946, -88.56650], [20.67730, -88.56612], [20.67586, -88.56612], [20.67577, -88.56958]]}
+  - {name: Old visitor centre, from: 1986, area: [[20.68229, -88.57302], [20.68189, -88.57164], [20.68284, -88.57133], [20.68323, -88.57271]]}
+  - {name: Airstrip and new museum, from: 1930, area: [[20.68953, -88.56958], [20.68890, -88.56938], [20.69007, -88.56419], [20.69079, -88.56073], [20.69160, -88.56092], [20.69061, -88.56708]]}
+
+walls: []
+bridges: []
+bridge_years: {}
+aqueducts: []
+
+# The sacbes, "white ways" of packed limestone with plaster. More than 70 are known, but their survey is not open. Those within the ruins follow
+# today's paths, made straight. The outer ones are drawn as straight lines from descriptions, and their courses are estimates.
+causeways:
+  - {name: Sacbe 1 to the Sacred Cenote, from: 900, to: 1550, width: 9, points: [[20.68500, -88.56819], [20.68585, -88.56806], [20.68665, -88.56794], [20.68743, -88.56783]]}
+  - {name: Sacbe 10 to the Osario, from: 900, to: 1100, width: 8, points: [[20.68315, -88.56963], [20.68243, -88.56994], [20.68180, -88.57035]]}
+  - {name: Sacbe 15 to the Xtoloc temple, from: 950, to: 1100, width: 7, points: [[20.68115, -88.57004], [20.68099, -88.56958], [20.68083, -88.56892]]}
+  - {name: Sacbe 4 to the Red House and the Caracol, from: 850, to: 1100, width: 8, points: [[20.68070, -88.57083], [20.68018, -88.57097], [20.67946, -88.57113], [20.67865, -88.57117]]}
+  - {name: Sacbe 7 to Old Chichen, from: 850, to: 1100, width: 7, points: [[20.67863, -88.57131], [20.67847, -88.57151], [20.67740, -88.57229], [20.67569, -88.57237], [20.67318, -88.57313], [20.67239, -88.57280]]}
+  - {name: Way between the Initial Series and Southwest Groups, from: 870, to: 1100, width: 7, points: [[20.67137, -88.57304], [20.67114, -88.57367]]}
+  - {name: Sacbe 7 to the Three Lintels, from: 880, to: 1100, width: 6, points: [[20.67038, -88.57323], [20.66741, -88.57352], [20.66471, -88.57381], [20.66336, -88.57396]]}
+  - {name: Sacbe 19 to the Chultun Group, from: 900, to: 1100, width: 6, points: [[20.68189, -88.56594], [20.68171, -88.56304], [20.68117, -88.55939], [20.68054, -88.55622]]}
+  - {name: Way to the eastern groups, from: 900, to: 1100, width: 6, points: [[20.68086, -88.56746], [20.67982, -88.56496], [20.67865, -88.56169], [20.67784, -88.55900]]}
+  - {name: Way to the Northwest Group, from: 900, to: 1100, width: 6, points: [[20.68423, -88.57063], [20.68432, -88.57150], [20.68435, -88.57217]]}
+  - {name: Way to the Poxil Group, from: 900, to: 1100, width: 6, points: [[20.68809, -88.56756], [20.69079, -88.56708], [20.69367, -88.56650]]}
+  - {name: Way to the San Francisco Group, from: 900, to: 1100, width: 6, points: [[20.68800, -88.56703], [20.69061, -88.56583], [20.69331, -88.56467]]}
+  - {name: Sacbe 2 to Cumtun, from: 900, to: 1100, width: 6, points: [[20.68540, -88.57217], [20.69349, -88.58054], [20.70536, -88.59304], [20.71597, -88.60457], [20.72568, -88.61535]]}
+
+# The roads before the motor road of 1923. The camino real ran through the ruins, as Stephens tells; its course and those of the lanes
+# between the villages are estimates.
+streets:
+  - {name: Camino real from Pisté to Valladolid, from: 1560, to: 1923, width: 5, surface: earth, points: [[20.70113, -88.59496], [20.69915, -88.59015], [20.69529, -88.58342], [20.68944, -88.57765], [20.68504, -88.57333], [20.68342, -88.57140], [20.68193, -88.57015], [20.67964, -88.56862], [20.67658, -88.56756], [20.67281, -88.56496], [20.66831, -88.55843], [20.66246, -88.54689], [20.65661, -88.53440], [20.65212, -88.52575], [20.64132, -88.50653], [20.62782, -88.48252], [20.61161, -88.44698]]}
+  - {name: Road west from Pisté, from: 1560, to: 1923, width: 5, surface: earth, points: [[20.70113, -88.59496], [20.70697, -88.61226], [20.71326, -88.63630], [20.72134, -88.66515], [20.72852, -88.69112]]}
+  - {name: Way to the hacienda, from: 1700, to: 1923, width: 4, surface: earth, points: [[20.67838, -88.56813], [20.67748, -88.56871], [20.67649, -88.56908]]}
+  - {name: Lane north from Pisté, from: 1600, to: 1923, width: 4, surface: earth, points: [[20.69978, -88.58919], [20.71777, -88.58535], [20.74655, -88.57766], [20.77128, -88.57217]]}
+  - {name: Lane south from Pisté, from: 1600, to: 1923, width: 4, surface: earth, points: [[20.69799, -88.58967], [20.67280, -88.60072], [20.64762, -88.62090], [20.63097, -88.63627], [20.59634, -88.65018]]}
+  - {name: Lane to San Francisco Grande, from: 1600, to: 1923, width: 4, surface: earth, points: [[20.66966, -88.56035], [20.67730, -88.53536], [20.68808, -88.50171], [20.70021, -88.47286]]}
+  - {name: Square of Pisté, from: 1560, to: 1923, width: 8, surface: earth, points: [[20.70005, -88.58900], [20.69817, -88.58784]]}
+  - {name: Lane across Pisté, from: 1560, to: 1923, width: 5, surface: earth, points: [[20.69709, -88.59159], [20.69897, -88.58775], [20.70068, -88.58457]]}
+  - {name: Lane in the east of Pisté, from: 1600, to: 1923, width: 5, surface: earth, points: [[20.69601, -88.58707], [20.69835, -88.58592], [20.70176, -88.58496]]}
+  - {name: Thompson's tramway, from: 1895, to: 1926, width: 2, surface: earth, points: [[20.67613, -88.56908], [20.67424, -88.57092], [20.67056, -88.57304], [20.66651, -88.57361], [20.66336, -88.57396]]}
+  - {name: Old airstrip, from: 1930, to: 1985, width: 28, surface: earth, points: [[20.68935, -88.56842], [20.69016, -88.56496], [20.69111, -88.56112]]}
+
+quarters:
+  - {name: Great Terrace, at: [20.68387, -88.56871], kind: quarter, from: 900, to: now}
+  - {name: Sacred Cenote, at: [20.68774, -88.56773], kind: water, from: "500 BCE", to: now}
+  - {name: Xtoloc Cenote, at: [20.68034, -88.56909], kind: water, from: "500 BCE", to: now}
+  - {name: Thousand Columns, at: [20.68216, -88.56708], kind: quarter, from: 900, to: now}
+  - {name: Osario Group, at: [20.68126, -88.57063], kind: quarter, from: 950, to: now}
+  - {name: Red House Group, at: [20.68036, -88.57169], kind: quarter, from: 850, to: now}
+  - {name: Nunnery Group, at: [20.67825, -88.57111], kind: quarter, from: 850, to: now}
+  - {name: Old Chichen, at: [20.67137, -88.57217], kind: quarter, from: 1841, to: now}
+  - {name: Initial Series Group, at: [20.67164, -88.57215], kind: quarter, from: 878, to: now}
+  - {name: Southwest Group, at: [20.67092, -88.57453], kind: quarter, from: 900, to: now}
+  - {name: Group of the Three Lintels, at: [20.66291, -88.57400], kind: quarter, from: 871, to: now}
+  - {name: Chultun Group, at: [20.68054, -88.55554], kind: quarter, from: 900, to: now}
+  - {name: Pisté, at: [20.69870, -88.58775], kind: quarter, from: 1560, to: now}
+  - {name: Ciudad Real, at: [20.68360, -88.56900], kind: quarter, from: 1533, to: 1535}
+  - {name: Hacienda Chichén, at: [20.67649, -88.56919], kind: quarter, from: 1588, to: now}
+  - {name: Balankanche, at: [20.65823, -88.53478], kind: quarter, from: 900, to: now}
+  - {name: Ik Kil, at: [20.66111, -88.55050], kind: water, from: "500 BCE", to: now}
+  - {name: X-Calakoop, at: [20.65221, -88.52623], kind: quarter, from: 1900, to: now}
+  - {name: San Francisco Grande, at: [20.70048, -88.47238], kind: quarter, from: 1700, to: now}
+  - {name: Xocempich, at: [20.77200, -88.57217], kind: quarter, from: 1700, to: now}
+  - {name: Xcatún, at: [20.63212, -88.54383], kind: quarter, from: 1920, to: now}
+  - {name: Popolá, at: [20.59542, -88.65057], kind: quarter, from: 1700, to: now}
+  - {name: Ticimul, at: [20.59709, -88.55201], kind: quarter, from: 1700, to: now}
+  - {name: Chankom, at: [20.56956, -88.51559], kind: quarter, from: 1880, to: now}
+  - {name: Chendzonot, at: [20.63043, -88.63648], kind: quarter, from: 1920, to: now}
+  - {name: Tren Maya station, at: [20.72072, -88.54880], kind: quarter, from: 2024, to: now}

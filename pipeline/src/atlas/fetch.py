@@ -69,6 +69,10 @@ class ChecksumMismatch(RuntimeError):
     pass
 
 
+class NotTheFile(RuntimeError):
+    """The server sent something else than the file."""
+
+
 def raw_path(data_dir: Path, sha256: str) -> Path:
     return data_dir / "raw" / "sha256" / sha256[:2] / sha256
 
@@ -165,6 +169,13 @@ def _chunks(download: Download, target: Path) -> Iterator[bytes]:
             yield chunk
 
 
+def _refuse_page(download: Download, start: bytes) -> None:
+    """Some servers answer with a web page and no error when they are closed or have moved. That page is not the file."""
+    page = start.lstrip().lower().startswith((b"<!doctype html", b"<html"))
+    if page and not download.name.endswith((".html", ".htm")):
+        raise NotTheFile(f"{download.name}: the server sent a web page instead of the file")
+
+
 def _download_once(download: Download, data_dir: Path, today: dt.date) -> LockedFile:
     tmp_dir = data_dir / "raw" / "tmp"
     tmp_dir.mkdir(parents=True, exist_ok=True)
@@ -172,6 +183,8 @@ def _download_once(download: Download, data_dir: Path, today: dt.date) -> Locked
     with tempfile.NamedTemporaryFile(dir=tmp_dir, delete=False) as tmp:
         try:
             for chunk in _chunks(download, Path(tmp.name)):
+                if size == 0:
+                    _refuse_page(download, chunk)
                 if download.write is None:
                     tmp.write(chunk)
                 md5.update(chunk)
