@@ -100,7 +100,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "tripartite", "conecourt", "anu", "karaindash", "gareus",
          "adivino", "range", "portal", "chultun",
          "assunta", "nuovo", "pubblico", "mangia", "conca", "portone", "fonte",
-         "antiochene"}
+         "antiochene",
+         "tyrian"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -134,7 +135,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "koshk", "sanjar",
          "tripartite", "conecourt", "anu", "karaindash", "gareus",
          "adivino", "range", "portal", "chultun",
-         "assunta", "nuovo", "fonte"}
+         "assunta", "nuovo", "fonte",
+         "tyrian"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -176,7 +178,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "koshk": 4, "sanjar": 10, "icehouse": 4, "portals": 6,
           "tripartite": 4, "conecourt": 3, "anu": 6, "karaindash": 3, "gareus": 4,
           "adivino": 5, "range": 3, "portal": 2, "chultun": 1,
-          "antiochene": 3}
+          "antiochene": 3,
+          "tyrian": 3}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # How far the foot of the stair of a platform of Teotihuacan stands out before it (web/src/city/teotihuacan.ts).

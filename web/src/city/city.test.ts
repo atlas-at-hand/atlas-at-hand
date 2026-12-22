@@ -996,6 +996,21 @@ describe('shapes', () => {
     expect(highest(flats, 'ruin')).toBeGreaterThan(4);
   });
 
+  it('builds the temple, the siege tower and the cisterns of Tyre, and leaves low walls of a temple in a ruin', () => {
+    const temple: Shape = { kind: 'tyrian', form: 'temple', width: 46, depth: 62, height: 17, pillars: true };
+    expect(highest(temple)).toBeCloseTo(17, 0);
+    expect(highest(temple, 'ruin')).toBeLessThan(10);
+    expect(highest({ kind: 'tyrian', form: 'engine', width: 20, depth: 20, height: 50 })).toBeCloseTo(50, 0);
+    expect(highest({ kind: 'tyrian', form: 'engine', width: 20, depth: 20, height: 50 }, 'ruin')).toBeLessThan(4);
+    expect(highest({ kind: 'tyrian', form: 'tomb', width: 4, depth: 3, height: 7 })).toBeCloseTo(7, 0);
+    expect(highest({ kind: 'tyrian', form: 'cistern', width: 20, depth: 20, height: 6 })).toBeCloseTo(6, 0);
+    expect(highest({ kind: 'tyrian', form: 'dyeworks', width: 40, depth: 26, height: 4 })).toBeGreaterThan(2.5);
+    expect(highest({ kind: 'tyrian', form: 'urnfield', width: 60, depth: 40, height: 1.2 })).toBeLessThan(1.6);
+    const arena: Shape = { kind: 'tyrian', form: 'arena', width: 32, depth: 45, height: 8 };
+    expect(highest(arena)).toBeCloseTo(9, 0);
+    expect(highest(arena, 'ruin')).toBeLessThan(6);
+  });
+
   it('stands the towers of a turned castle east and north of its place, where the pipeline put them, with square ones along the walls', () => {
     const fort: Shape = { kind: 'fort', wall: 8, towers: [[100, 0, 10, 20], [100, 40, 10, 20], [140, 40, 10, 20]] };
     const corners = (shape: Shape, turn: number) => {

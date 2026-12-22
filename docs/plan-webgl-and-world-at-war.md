@@ -1450,6 +1450,18 @@ From Antigonia in 307 BCE to the years after the earthquakes of 2023 in 33 stage
 - **Speed** on this MacBook while the map turns over the old city, in a large sharp window and with other work running: 24 frames a second in 350 (38 ms and 2.7 million triangles) and 26 in 2022 (35 ms, 2.9 million). It has not been measured on a real phone.
 - **Size:** 8.7 MB on disk for all dates. Deriving takes 2 to 3 minutes.
 
+## The city of Tyre (2026-12-22)
+
+From the town on a rock in the sea of 2750 BCE to the wars of 2024 and 2026 in 32 stages: Abi-Milku's letters, Hiram, Elissa, the sieges of Assyria and Babylon, Herodotus, Alexander's mole, Antigonus, the free city, Paul, Hadrian, Severus, Paulinus's cathedral, Byzantium, 551, the caliphs, the revolt of 996, the crusaders and Venice, Conrad and Saladin, 1202, 1291, Fakhr al-Din, Nasif al-Nassar, 1837, Renan and Sepp, the French mandate, the refugees of 1948, the war years, the World Heritage and 2006, and 2024.
+
+- **The sea:** an island with islets until 332 BCE, then the mole, then an isthmus that sand widened. `shores` in `content/tyre/geography.yaml` has the changes, and `derivations/alexandria/waters.py` makes the water of each age from them. The forms follow the study of de Graauw, Brocard and Goiran of 2024, drawn anew.
+- **What is known:** 96 landmarks. The hippodrome, the arch, the ruins of the City Site, the tower by the harbour, Hiram's Tomb, the springs of Ras al-Ain and three houses of prayer stand where OpenStreetMap has them. One new shape (`tyrian`) draws the Phoenician temples, the siege towers, the dye works, Hiram's Tomb, the springs, the burial ground of urns and the hall with seats on four sides.
+- **What is estimated:** the outline of the island, how much of it sank and when (551 on the map), the southern harbour (put behind the breakwater found in 2019), the line of the mole and the walls, every Phoenician building, the camps of the besiegers, every ordinary house from before our time, and the places of the khans, the Serail and most churches of the old town.
+- **Debated, and said so in the texts:** where the Egyptian harbour lay, how the ground in the south sank, what became of the people in 1291, what destroyed the headquarters of 1982, and how many people died in 1982.
+- **Known flaws:** the ground is today's, although the ruins of al-Bass lie three metres and more under it. Houses that the last wars destroyed are not known one by one, and one block stands for them. In the 14th century the fallen houses lie as flat heaps in rows, closer together than real ruins would.
+- **Speed** on this MacBook while the map turns over the city, in a window of 1,400 by 900 with other work running: 37 frames a second in 2024 (24 ms and 1.4 million triangles) and 38 in 198 and 1190 (23 ms, 1.3 and 1.2 million). It has not been measured on a real phone.
+- **Size:** 5.9 MB on disk for all dates. Deriving takes 2 to 3 minutes.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

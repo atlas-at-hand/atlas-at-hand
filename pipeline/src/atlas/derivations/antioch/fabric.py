@@ -96,18 +96,18 @@ def house(style: str, shape: shapely.Polygon, start: int, end: int, rng: np.rand
     return roofed(Building(courtyard(shape, 4.6) if throw < 0.4 else shape, "medieval" if rng.random() < 0.5 else "mudbrick", rng.uniform(4, 8.5), start, end, seed=seed), 0.34)
 
 
-def heaps(houses: list[Building]) -> list[Building]:
-    """What was left of the houses that an earthquake or an army ended, until a new house took the lot."""
+def heaps(houses: list[Building], falls: dict[int, tuple[int, int]] = FALLS) -> list[Building]:
+    """What was left of the houses that an earthquake or an army ended, until a new house took the lot. `falls` are the years of a city, as FALLS."""
     later: dict[tuple[int, int], list[int]] = {}
     for b in houses:
         later.setdefault(_lot(b), []).append(b.start)
     out = []
     for b in houses:
-        fall = next((year for year in FALLS if year - 2 <= b.end <= year + 5 and b.start < year - 2), None)
+        fall = next((year for year in falls if year - 2 <= b.end <= year + 5 and b.start < year - 2), None)
         if fall is None:
             continue
         rng = np.random.default_rng(b.seed)
-        end = min([b.end + int(rng.integers(*FALLS[fall])), *(s for s in later[_lot(b)] if s > b.end)])
+        end = min([b.end + int(rng.integers(*falls[fall])), *(s for s in later[_lot(b)] if s > b.end)])
         if end - b.end >= 1:
             out.append(Building(shapely.Polygon(b.shape.exterior), "adobe", rng.uniform(0.7, 2.1), b.end, end, seed=b.seed, paved=False))
     return out

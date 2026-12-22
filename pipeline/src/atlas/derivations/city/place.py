@@ -531,6 +531,12 @@ SIENA = City("siena", 43.3180, 11.3310, first=-899, base=300.0)
 # before it. The plain lies about 85 m up, Silpius rises to some 500 m and the Amanus to 1,650 m.
 ANTIOCH = City("antioch", 36.2000, 36.1580, first=-306, low=0.0, base=90.0, step=0.026)
 
+# On the shore between the old island and Burj el-Shemali, so that the island, Alexander's mole, al-Bass with its tombs and hippodrome, Tell
+# el-Mashuq and the camps of Rashidieh, El Buss and Burj el-Shemali lie on the finer ground in the middle, and the mouth of the Litani in the
+# north, Ras al-Ain with its springs, Hiram's Tomb, Qana in the south-east and the cape of al-Bayada in the south on the rest. All the west is
+# sea. The hills rise to some 400 m. Its story begins with the first town on the island, about 2750 BCE by the word of its priests.
+TYRE = City("tyre", 33.2600, 35.2150, first=-2749)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

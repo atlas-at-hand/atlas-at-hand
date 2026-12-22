@@ -1116,6 +1116,11 @@ export type Shape =
    * rock, the front of a cave church, a fountain wall, and a house that fell in an earthquake, of concrete floors or of `stone`.
    */
   | { kind: 'antiochene'; form: 'octagon' | 'cross' | 'dam' | 'bust' | 'cave' | 'nymphaeum' | 'fallen'; width: number; depth: number; height: number; nave?: number; stone?: boolean }
+  /**
+   * Tyre (tyre.ts): a Phoenician temple in its court, with `pillars` of gold and emerald, a siege tower on wheels, works for purple dye, a
+   * stone coffin on a high foot, a spring held in by eight walls, a burial ground of urns, and a hall with seats on four sides.
+   */
+  | { kind: 'tyrian'; form: 'temple' | 'engine' | 'dyeworks' | 'tomb' | 'cistern' | 'urnfield' | 'arena'; width: number; depth: number; height: number; pillars?: boolean }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';

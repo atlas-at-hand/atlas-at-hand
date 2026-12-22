@@ -38,8 +38,8 @@ def plant(green: list, avenues: list, geography: dict, waters, towns: BaseGeomet
     return dry(trees.all(), waters)
 
 
-def country(trees: Planting, geography: dict, towns: BaseGeometry, standing: list[Building], heights: ground.Ground) -> None:
-    """Groves in rows and loose trees outside the city, each until today's houses reach it."""
+def country(trees: Planting, geography: dict, towns: BaseGeometry, standing: list[Building], heights: ground.Ground, since: int = -306) -> None:
+    """Groves in rows and loose trees outside the city from the year `since` on, each until today's houses reach it."""
     rng = trees.rng
     near = cKDTree(np.array([b.shape.centroid.coords[0] for b in standing]))
     starts = np.array([b.start for b in standing])
@@ -57,7 +57,7 @@ def country(trees: Planting, geography: dict, towns: BaseGeometry, standing: lis
             continue
         done += 1
         flat = shapely.contains_xy(valley, x, y)
-        first = -306 if rng.random() < 0.5 else int(rng.integers(-250, 1800))
+        first = since if rng.random() < 0.5 else int(rng.integers(-250, 1800))
         turn = rng.uniform(0, np.pi)
         c, s = np.cos(turn), np.sin(turn)
         wide, deep = rng.uniform(50, 110), rng.uniform(40, 90)
@@ -68,7 +68,7 @@ def country(trees: Planting, geography: dict, towns: BaseGeometry, standing: lis
             _until(trees, near, starts, x + c * a - s * b, y + s * a + c * b, ("round" if flat and rng.random() < 0.75 else "olive"), rng.uniform(4.5, 8.5) if flat else rng.uniform(4, 6.5), first)
     for x, y in rng.uniform(-place.HALF * 0.97, place.HALF * 0.97, (LOOSE, 2)):
         if not shapely.contains_xy(towns, x, y) and not shapely.contains_xy(valley, x, y):
-            _until(trees, near, starts, x, y, str(rng.choice(["round", "olive", "pine"], p=[0.55, 0.3, 0.15])), rng.uniform(3.5, 9), -306)
+            _until(trees, near, starts, x, y, str(rng.choice(["round", "olive", "pine"], p=[0.55, 0.3, 0.15])), rng.uniform(3.5, 9), since)
 
 
 def _until(trees: Planting, near: cKDTree, starts: np.ndarray, x: float, y: float, kind: str, height: float, first: int) -> None:

@@ -555,6 +555,11 @@ export const CITIES = [
     id: 'antioch', lat: 36.2, lon: 36.158, reach: 13_000,
     home: { lat: 36.2060, lon: 36.1690, height: 2_600, tilt: 58, heading: 100 },
   },
+  {
+    // From over the isthmus that grew on Alexander's mole, with the old island and its two bays ahead.
+    id: 'tyre', lat: 33.26, lon: 35.215, reach: 13_000,
+    home: { lat: 33.2705, lon: 35.1990, height: 2_300, tilt: 56, heading: 285 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

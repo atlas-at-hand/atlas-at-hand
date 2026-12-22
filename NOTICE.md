@@ -859,6 +859,14 @@ built after 1975 from GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission,
 Joint Research Centre, CC BY 4.0), changed. The texts, landmarks and outlines in
 `content/antioch/` are the atlas's own, under CC BY-SA 4.0.
 
+The houses, streets, water and trees of Tyre (`tyre/` in a release) are derived
+from OpenStreetMap under the Open Database License, and so are these. The heights
+of the ground come from the same Copernicus WorldDEM-30 as at Constantinople,
+with the same terms, changed, and the years and heights of houses built after
+1975 from GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint Research
+Centre, CC BY 4.0), changed. The texts, landmarks and outlines in `content/tyre/`
+are the atlas's own, under CC BY-SA 4.0.
+
 The houses, streets, waters, walls and trees of Thebes and Luxor (`thebes/` in a
 release) are derived from OpenStreetMap and from the buildings of the Overture
 Maps Foundation, which joins data of OpenStreetMap, Microsoft and Google. Both
