@@ -515,6 +515,11 @@ export const CITIES = [
     id: 'mycenae', lat: 37.65, lon: 22.76, reach: 13_000,
     home: { lat: 37.7307, lon: 22.7566, height: 900, tilt: 60, heading: 70 },
   },
+  {
+    // From the south over the old city, past the shrines and Karim Khan's citadel, to the gorge and the tomb of Hafez below the hills.
+    id: 'shiraz', lat: 29.615, lon: 52.543, reach: 13_000,
+    home: { lat: 29.609, lon: 52.5455, height: 3_600, tilt: 60, heading: 20 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

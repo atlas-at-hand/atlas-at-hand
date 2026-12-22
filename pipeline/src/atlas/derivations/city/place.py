@@ -491,6 +491,11 @@ CORINTH = City("corinth", 37.9130, 22.8980, first=-6499)
 # Tiryns, Midea and Lerna. The finer ground lies in the north, under Mycenae and the Heraion of Argos.
 MYCENAE = City("mycenae", 37.6500, 22.7600, first=-5999, fine=(300.0, 7200.0))
 
+# Between the Arg of Karim Khan and the tomb of Hafez, so that the old town, the Zand quarter, the Quran Gate, Eram and the tomb of Hafez lie on
+# the finer ground in the middle, and the tomb of Saadi 4 km to the east, Qasr-e Abu Nasr 8 km to the east, the airport and the towers and suburbs
+# of today on the rest. The Maharlu lake lies just beyond it. The plain lies about 1,500 m up and the hills around it rise beyond 2,000 m.
+SHIRAZ = City("shiraz", 29.6150, 52.5430, first=-509, low=1400.0, base=1510.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
