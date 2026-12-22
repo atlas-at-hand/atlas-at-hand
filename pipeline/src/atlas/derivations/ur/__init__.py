@@ -19,7 +19,7 @@ from atlas.derivations import baghdad, city
 from atlas.derivations.babylon import river as babylon_river
 from atlas.derivations.baghdad.river import valley as watered
 from atlas.derivations.cairo import modern as cairo_modern
-from atlas.derivations.cairo.river import relief
+from atlas.derivations.cairo.river import relief, rough
 from atlas.derivations.city import ground, landmarks, lots, place, terrain, today
 from atlas.derivations.city.buildings import write
 from atlas.derivations.ur import fabric, modern, river, trees
@@ -34,8 +34,9 @@ LATER = 1700
 OLD_YEARS = (-4520, 25)
 # The model of heights has the ziggurat as a hill, which its landmark draws. This many metres around it are taken as part of that hill.
 AROUND_TOWER = 14.0
-# How far from the Euphrates and from the canals that run today the land is under crops, in metres. An estimate: the rest is dry.
-FIELDS_BY_RIVER, FIELDS_BY_CANAL = 1900.0, 260.0
+# How far from today's Euphrates the land is under crops, in metres, and how much and over what length its edge wanders. An
+# estimate: the rest is dry, except where OpenStreetMap has green land.
+FIELDS_BY_RIVER = (1500.0, 420.0, 2600.0)
 # The larger streets of old Nasiriyah are lanes of earth from the first year until they get asphalt in the second.
 LANES = (1875, 1935)
 TOWER = "w1060285722"
@@ -117,9 +118,8 @@ def _ur(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     before = landmarks.cleared([*towns, *villages, *fabric.farms(valley, near, waters)], [*taken, *squares, *strips])
     houses = [*standing, *landmarks.replaced(before, standing)]
     ground.write_cover(folder / "cover.webp", houses, paved, later=LATER, old_years=OLD_YEARS)
-    canals = [place.plane(f.shape) for f in features if f.tags.get("waterway") in ("canal", "ditch") and f.shape.geom_type == "LineString"]
-    watered_today = shapely.union_all([euphrates.buffer(FIELDS_BY_RIVER), *(c.buffer(FIELDS_BY_CANAL) for c in canals)])
-    crops = shapely.intersection(valley, watered_today).difference(place.area(geography["site"]).buffer(150))
+    reach, uneven, wave = FIELDS_BY_RIVER
+    crops = shapely.intersection(valley, rough(euphrates.buffer(reach), uneven, wave))
     ground.write_land(folder / "land.webp", [whole], [s for s, _ in green], cairo_modern.fields(crops, whole, standing), valley=[valley])
 
     middles, starts = np.array([b.shape.centroid.coords[0] for b in standing]), np.array([b.start for b in standing])

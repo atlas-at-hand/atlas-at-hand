@@ -1,6 +1,8 @@
 """What Ur has that other cities do not: harbours and lakes that come and go with a river that left, a village of reeds, a city
 that was sacked and emptied twice, and a temple tower on a rectangle."""
 
+from dataclasses import replace
+
 import numpy as np
 import pytest
 import shapely
@@ -9,7 +11,7 @@ from atlas.derivations import ur
 from atlas.derivations.city import ground, landmarks, place
 from atlas.derivations.city.buildings import Building
 from atlas.derivations.city.shores import Waters
-from atlas.derivations.ur import fabric, river
+from atlas.derivations.ur import fabric, modern, river
 
 
 @pytest.fixture(autouse=True)
@@ -111,3 +113,9 @@ def test_the_content_keeps_its_buildings_out_of_the_old_river():
 def test_the_oldest_cover_reaches_the_first_village():
     first, step = ur.OLD_YEARS
     assert first < place.UR.first and first + 254 * step >= ur.LATER
+
+
+def test_no_house_of_nasiriyah_is_older_than_the_town():
+    small, large = (Building(shapely.box(0, 0, side, side), "bayed", 7, 1790, place.NOW, seed=9) for side in (12, 40))
+    assert 1872 <= modern.founded(small).start < 1915
+    assert modern.founded(large).start >= 1960 and modern.founded(replace(small, start=1950)).start == 1950

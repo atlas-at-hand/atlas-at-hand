@@ -18,7 +18,7 @@ export default {
       quays: smooth(1965, 1990, year) * 0.6,
       fresh: smooth(1945, 1990, year),
       // Weeds between the huts of the first village and in the fallen houses. The ground dries out as the river and the canals
-      // leave, and today only the land by the Euphrates and its canals is green again.
+      // leave, and today only the land by the Euphrates is green again.
       thin: between([[-4500, 0.5], [-3000, 0.2], [-2050, 0.03], [-2000, 0.2], [-1850, 0.03], [-1720, 0.35], [-1350, 0.1], [-900, 0.2], [-560, 0.05], [-300, 0.2], [1870, 0.15], [1960, 0.05]], year),
       withered: between([[-4000, 0], [-3000, 0.1], [-2050, 0.05], [-1750, 0.1], [-1600, 0.5], [-1350, 0.3], [-1000, 0.5], [-560, 0.3], [-350, 0.5], [-200, 0.85], [100, 0.92]], year),
     };
