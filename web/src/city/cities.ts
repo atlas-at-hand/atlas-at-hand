@@ -565,6 +565,11 @@ export const CITIES = [
     id: 'shiraz', lat: 29.615, lon: 52.543, reach: 13_000,
     home: { lat: 29.609, lon: 52.5455, height: 3_600, tilt: 60, heading: 20 },
   },
+  {
+    // From over the tomb of Daniel and the Shaur in the south-west, up to the Acropolis, with the palace of Darius and the Royal City behind it.
+    id: 'susa', lat: 32.189, lon: 48.25, reach: 13_000,
+    home: { lat: 32.1905, lon: 48.2485, height: 1_300, tilt: 60, heading: 45 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

@@ -1474,6 +1474,17 @@ A city that is spared, chosen and broken in turn, from the workers of Tirazzish 
 - **Speed:** on an M1 MacBook with 8 GB while the map turns over the old city, in a large sharp window: 24 frames a second in 1780 (39 ms and 7.9 million triangles), 23 in 1300 (42 ms, 7.4 million) and 22 today (42 ms, 8.3 million), most of them houses and trees. Other cities were being built at the time, which slowed it, so measure again on a quiet computer. It has not been measured on a real phone.
 - **Size:** 14 MB on disk for all dates. Deriving takes about two and a half minutes on a quiet computer.
 
+## The city of Susa (2026-12-22)
+
+From the first town of about 4200 BCE to today's Shush in 32 stages: the high terrace and the painted beakers, counting with clay, the Proto-Elamite script, Akkad, Puzur-Inshushinak, the great city of the Sukkalmah, Untash-Napirisha, the spoils of Shutruk-Nahhunte, the sack by Ashurbanipal, the palace of Darius, the palace on the Shaur, Alexander's weddings, Seleucia on the Eulaios, the Parthians, Shapur II, the Arab conquest, the new town on the eastern mound, silk and sugar, the coffin on the bridge, the 13th century, Loftus, the Dieulafoys, de Morgan, Ghirshman, the statue of Darius, the war of 1980 to 1988 and UNESCO's list.
+
+- **What is known:** 111 landmarks. The ruins of the Persian palaces, the castle and the tomb stand where OpenStreetMap has them, and the temples and digs follow free plans set on the ground by those ruins. No new shapes: the columned halls are Persepolis's, the temples Babylon's.
+- **What is estimated:** every ordinary house, nearly every street, how full each mound was in each century, the temple tower that was never found, the walls of the Elamites and of the Arab town, all gardens, and the places of the gymnasium, the stadium, the church and the synagogue. Today's houses are laid out by rule between today's streets, because OpenStreetMap has few of their outlines.
+- **Debated, and said so in the texts:** whether Uruk conquered or settled the town, the hall with six columns, what Shapur II did in 339, the year of the Arab conquest, and what the French monopoly cost. The tomb of Daniel and the Book of Esther are told of as tradition and Scripture.
+- **Known flaws:** the ground is today's in every age, with the pits of the excavators filled, so the first town stands 10 metres and more too high. The rivers are today's at all dates.
+- **Speed** on this MacBook while the map turns over the town, in a large sharp window, with much other work running beside it: 19 frames a second in 481 BCE (49 ms and 1 million triangles), 25 in 950 (38 ms, 0.8 million) and 25 today (37 ms, 1.1 million). Measure it again on an idle computer; other cities draw more triangles faster. It has not been measured on a real phone.
+- **Size:** 3.5 MB on disk for all dates. Deriving takes 140 to 240 seconds.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

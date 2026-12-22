@@ -541,6 +541,11 @@ MEMPHIS = City("memphis", 29.8350, 31.2250, first=-3099, base=20.0, fine=(680.0,
 # of today on the rest. The Maharlu lake lies just beyond it. The plain lies about 1,500 m up and the hills around it rise beyond 2,000 m.
 SHIRAZ = City("shiraz", 29.6150, 52.5430, first=-509, low=1400.0, base=1510.0)
 
+# Between the mound of the Apadana and the Shaur, so that the four mounds of Susa, the palace of Artaxerxes II, the tomb of Daniel and most of
+# today's Shush lie on the finer ground in the middle, and the Karkheh in the west and the plain towards the Dez on the rest. Its story begins
+# with the founding of the town about 4200 BCE. The plain lies some 70 to 90 m up, and the Acropolis stands about 35 m over it.
+SUSA = City("susa", 32.1890, 48.2500, first=-4199, base=75.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

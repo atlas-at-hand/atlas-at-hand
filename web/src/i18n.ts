@@ -355,6 +355,7 @@ const en = {
   'cityEnterText.uruk': 'See Uruk grow from two villages by the marsh into the first great city, with its first tablets, its wall and its last temples, and fall empty, up close.',
   'cityEnterText.memphis': 'See Memphis, the first capital of Egypt, up close through 5,000 years: the temple of Ptah and the pyramids of Saqqara, Abusir and Dahshur.',
   'cityEnterText.shiraz': 'See the city of Saadi and Hafez pass from fire temples to shrines, become Karim Khan’s capital, and spread over its gardens, up close.',
+  'cityEnterText.susa': 'See the first town of Susa with its high terrace, the temples of Elam, the palace of Darius, the city of silk and sugar and the tomb of Daniel, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',
