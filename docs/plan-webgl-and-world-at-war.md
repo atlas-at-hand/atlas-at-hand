@@ -1067,6 +1067,50 @@ The royal cities of Burma around Mandalay, from the pagoda Shwekyimyint of 1167 
 - **Speed** on an M1 MacBook with 8 GB while the map turns over the walled city, in a large sharp window: 27 frames a second today (36 ms and 3.1 million triangles) and 25 in 1880 (39 ms, 3.4 million). It has not been measured on a real phone.
 - **Size:** 11 MB on disk for all dates. Deriving takes 140 seconds.
 
+## The city of Babylon (2026-12-22)
+
+From a small town of the kings of Akkad in 2300 BCE to today in 32 stages: the governors of Ur, the first kings, Hammurabi, the Hittite sack, the Kassites, Tukulti-Ninurta, Marduk's return, the raids, the double kings of Assyria, Sennacherib's destruction, Esarhaddon, the war of the brothers, Nabopolassar, Nebuchadnezzar II, the Ishtar Gate and the tower, Cyrus, the revolts against Xerxes, Alexander, Seleucia, the Greek theatre, the last tablet, Trajan, the village Babel, Hillah in 1101, the brick diggers, Koldewey, Hillah in 1917, Saddam Hussein's rebuilding, Camp Alpha and the World Heritage of 2019.
+
+- **What is known:** 103 landmarks, those that stand or can be seen as ruins on their outlines in OpenStreetMap. The walls, moats, gates, bridge and Processional Way follow four free plans of the dig, set on the ground by the ruins. One new shape (`babylonian`) draws the buildings around courts, the temple tower in steps, the double gates and the glazed walls. Today's houses, about 90,000, are Overture's outlines, but of those inside the ruins only the real ones, because the programs took old walls for houses.
+- **What is estimated:** every ordinary house from before our time, most streets, the canals, the whole western city, which nobody has dug, the places of temples known only from the list Tintir, the years of most of Hillah's buildings, and the year 700 in which the river takes its new bed.
+- **Debated, and said so in the texts:** the dates before 1000 BCE (middle chronology), how much Sennacherib destroyed, what became of the tower under Xerxes, its height (drawn at 66 metres), and the Hanging Gardens, which stand as doubtful on the Western Outwork.
+- **Known flaws:** seen from 30 km up the fields around the ancient city fade into the desert of the satellite picture. The Lion of Babylon is a plain block. The ruins of the inner walls are low mounds of one width.
+- **Speed** on this MacBook while the map turns over the palaces, in a large sharp window: 33 frames a second in 561 BCE (29 ms and 4.2 million triangles) and 31 today (30 ms, 3.2 million), and 38 over Hillah. It has not been measured on a real phone.
+- **Size:** 7.8 MB on disk for all dates. Deriving takes 82 seconds.
+
+## The city of Persepolis (2026-12-22)
+
+The terrace of the Persian kings and its plain, from the potters of Tol-e Bakun in 5000 BCE to today in 30 stages: the Elamite relief, the Babylonian gate of Tol-e Ajori, Darius and his terrace, the clay tablets, Xerxes, the Hall of a Hundred Columns, the four tombs, Artaxerxes III, Alexander's fire, the Frataraka, Istakhr, Ardashir, Shapur I, the Arab conquest, the Buyids, the end of Istakhr, the travellers, Niebuhr, Farhad Mirza, the Chicago expedition, the sugar factory of Marvdasht, the Shah's tents of 1971, UNESCO in 1979 and the surveys of the town beneath the fields.
+
+- **What is known:** 78 landmarks. The halls stand at the places of their ruins on OpenStreetMap with the number of columns that their diggers found. Seven new shapes draw columned halls that keep so many columns as ruins, the terrace, cliffs, royal tombs, reliefs, the Cube of Zoroaster and the tents.
+- **What is estimated:** the slope before the terrace, how high the walls of mud brick stood, how many columns stood between the counts of 1621 and our time, the lower town with its gardens and streets, the line of most walls, the canal from Sayedan, everything inside Istakhr, the villages before today, and every house of today that is not on OpenStreetMap.
+- **The ground:** the satellites' heights have the terrace in them and smear the cliffs. So the terrace is taken out and drawn as a building, and the ground before the tombs is cut down to its level by hand (`cuts`).
+- **Known flaws:** the satellites smooth the hills, so the rock around the two tombs above the terrace and around the reliefs of Naqsh-e Rajab stands out of the slope as blocks. The cliff of Naqsh-e Rostam is straighter than the real one. Only one fire altar is drawn, and a petrochemical works shows no more than its main hall. The houses that are laid out by rule can stand where today's map has a yard.
+- **Speed** on an M1 MacBook with 8 GB while the map turns over the terrace, in a large sharp window and with other work running: 36 frames a second today (27 ms and 2.4 million triangles) and 33 in 441 BCE (28 ms, 2.5 million). It has not been measured on a real phone.
+- **Size:** 6 MB on disk for all dates. Deriving takes 50 seconds.
+
+## The city of Troy (2026-12-22)
+
+The first of the lost cities: Hisarlık and the plain below it, from the fishers of Kumtepe in 4800 BCE to today in 30 stages: Troy 0, the citadels of Troy I and II, the towns on their ruins, Troy VI and its great walls, the earthquake of about 1300 BCE, the crowded city that burned about 1180 BCE and what can be said of Homer's war, the newcomers, the Greeks of Ilion, Xerxes, Alexander, the league of Athena, the city wall and the temple, Fimbria, Augustus, Hadrian, Caracalla, the Christian city, two earthquakes, the empty hill, the castles of 1659, the search for Troy, Schliemann, Dörpfeld, the landings of 1915, Blegen, Korfmann and the museum of 2018.
+
+- **What is known:** 99 landmarks. The citadel is traced from a public-domain plan and set on the ground by the walls that OpenStreetMap has, to about 5 metres. Four new shapes draw the long halls with porches, the paved ramp, Schliemann's trench and the wooden horse. Today's 8,319 houses are Overture's outlines.
+- **The bay:** the sea has 13 shores before today's, from a line for each age where the rivers' flats ended and the ground's own height beyond it (`derivations/troy/water.py`). They follow what the geologists write about their cores, without a copy of any of their maps.
+- **What is estimated:** every house from before our time, how large and how full the lower city was, most of its ditches and palisades, the line of the Greek city's wall and its streets, and the places of several Roman buildings. The palace of Troy VI is a guess, and its text says so.
+- **Known flaws:** the old bay lies on today's silted plain, up to 9 metres too high at its southern end. The streams keep today's courses. The trench lies between banks on the ground, since a landmark cannot sink it. The lower edge of the mound Kesik Tepe stands a little above its slope.
+- **Speed** on an M1 MacBook with 8 GB while the map turns over the citadel, in a large sharp window: 36 frames a second both today (26 ms and 1.2 million triangles) and in 150 (26 ms, 1.5 million), measured while other cities were being built. It has not been measured on a real phone.
+- **Size:** 3.9 MB on disk for all dates. Deriving takes about 50 seconds.
+
+## The city of Havana (2026-12-22)
+
+The city by the deep bay on Cuba's north coast, from Taíno villages in 1000 to today in 33 stages: Ocampo's careening, the town that moves, the ceiba of 1519, the fire of 1555, La Fuerza, the Zanja Real and the Morro, the wall, the British in 1762, La Cabaña, the cathedral, sugar and slavery, the railway of 1837, the hurricane of 1846, the end of the wall, the Maine, the Malecón, the Capitolio, Vedado's towers, the revolution, the art schools, decay and restoration, the Maleconazo, the tornado of 2019, the Saratoga and today.
+
+- **What is known:** 205 landmarks, those that stand on their outlines in OpenStreetMap where it has them, and the forts drawn from their own ground plans. OpenStreetMap has nearly every house of the old city, Vedado, Miramar and Marianao, and the streets everywhere.
+- **What is estimated:** the houses of today in Regla, Guanabacoa, San Miguel del Padrón and the south, laid out by rule between the streets as dense as satellites saw each hectare, and every house from before our time. So are the places of the villages before the Spanish, the wall between the pieces that stand, the course of the Zanja Real, the shore before the wharves and the Malecón, the country roads, and the places and sizes of ships and of many buildings that are gone.
+- **Known flaws:** the chain across the harbour's mouth is told of but not drawn. The population of 1750 is doubtful. Overture Maps may have outlines to replace the houses laid out by rule, but its download stalled, and Microsoft's outlines are under CDLA Permissive 2.0, which the atlas has not accepted.
+- **Shared code:** a fort of bastions can take a `facing` of limestone; other forts stay as they were.
+- **Speed** on an M1 MacBook with 8 GB while the map turns over the old city, in a large sharp window and while other cities were being built: 46 frames a second today (20 ms and 1.6 million triangles) and 42 in 1850 (23 ms, 1.7 million). It has not been measured on a real phone.
+- **Size:** 8.6 MB on disk for all dates. Deriving takes about 150 seconds.
+
 ## The city of Tikal (2026-12-22)
 
 The Maya city in the forest of Petén, from the first farmers about 1000 BC to the lidar survey of 2018 in 32 stages: the pyramid for watching the sun, the North Acropolis, the founder Yax Ehb Xook, the strangers from Teotihuacan in 378, the defeat of 562, Jasaw Chan K'awiil and Temples I and II, Yik'in Chan K'awiil and Temple IV, the twin pyramids, the droughts, the last stela of 869, the forest's return, Méndez and Tut, and the excavations.

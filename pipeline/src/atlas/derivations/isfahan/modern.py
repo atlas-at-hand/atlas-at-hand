@@ -10,6 +10,7 @@ an estimate of the city's grain, and no single one is evidence of a house in tha
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from pathlib import Path
 
 import numpy as np
@@ -80,8 +81,11 @@ def blocks(features: list[Feature], closed: BaseGeometry) -> list[shapely.Polygo
     return [p for part in spread(piece, 256) for p in part]
 
 
-def made_up(pieces: list[shapely.Polygon], data_dir: Path, seed: int = 1598) -> list[Building]:
-    """Houses on lots between the streets, as dense as satellites saw the built-up ground, each on the north of its lot."""
+def made_up(pieces: list[shapely.Polygon], data_dir: Path, seed: int = 1598, part: Callable[[shapely.Polygon], shapely.Polygon | None] | None = None) -> list[Building]:
+    """Houses on lots between the streets, as dense as satellites saw the built-up ground, each on the north of its lot.
+
+    `part` cuts the house out of its lot in another way.
+    """
 
     def cut(i: int) -> list[shapely.Polygon]:
         rng = np.random.default_rng(seed + i)
@@ -103,7 +107,7 @@ def made_up(pieces: list[shapely.Polygon], data_dir: Path, seed: int = 1598) -> 
         # The share of the hectare that roofs cover. A house takes about 62 % of its lot, and streets about a fifth of the hectare.
         if throw > min(1.0, share / 10_000 / (DEPTH * 0.78)):
             continue
-        house = _north_part(plot)
+        house = (part or _north_part)(plot)
         if house is None:
             continue
         out.append(Building(house, "house", float(high), int(year), place.NOW, seed=int(rng.integers(1, 32000))))

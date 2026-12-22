@@ -639,6 +639,14 @@ today's houses from GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission,
 Joint Research Centre, CC BY 4.0), all changed. The texts, landmarks and outlines
 in `content/bukhara/` are the atlas's own.
 
+The houses, streets, waters, fields and trees of Persepolis (`persepolis/` in a
+release) are derived from OpenStreetMap, under the Open Database License, and so
+are these. The heights of the ground come from the same Copernicus WorldDEM-30
+as at Constantinople, with the same terms, and the density, heights and years of
+many of today's houses from GHS-BUILT-S and GHS-BUILT-H R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), all changed. The texts, landmarks
+and outlines in `content/persepolis/` are the atlas's own.
+
 The houses, streets, waters, fields and trees of Huế (`hue/` in a release) are
 derived from OpenStreetMap and from the buildings of the Overture Maps
 Foundation, which joins data of OpenStreetMap, Google Open Buildings and
@@ -656,6 +664,40 @@ GHS-BUILT-H and GHS-BUILT-S R2023A (European Commission, Joint Research Centre,
 CC BY 4.0), changed, and the heights of the ground from the same Copernicus
 WorldDEM-30 as at Constantinople, with the same terms. The texts, landmarks and
 outlines in `content/mandalay/` are the atlas's own.
+
+The houses, streets, waters, walls and trees of Babylon and Hillah (`babylon/`
+in a release) are derived from OpenStreetMap and from the buildings of the
+Overture Maps Foundation, which joins data of OpenStreetMap and Microsoft. Both
+are under the Open Database License, and so are these. The lines of the city
+walls, the moats, the old bed of the Euphrates and the Processional Way follow
+plans on Wikimedia Commons, changed: "Map of Babylon with major areas" by
+Projectstudy (CC BY-SA 4.0), "Babylone site fr.png" by Zunkir and "Babylon
+map.png" by Jona Lendering of Livius (both CC BY-SA 3.0), and Robert Koldewey's
+plan of 1919 (public domain). The heights of the ground come from the same
+Copernicus WorldDEM-30 as at Constantinople, with the same terms, changed, and
+the years and heights of houses built after 1975 from GHS-BUILT-S and
+GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed. The texts, landmarks and outlines in `content/babylon/` are the
+atlas's own, under CC BY-SA 4.0.
+
+The houses, streets, streams, fields and trees of Troy (`troy/` in a release)
+are derived from OpenStreetMap and from the buildings of the Overture Maps
+Foundation, which joins data of OpenStreetMap and Microsoft. Overture offers
+them under the Open Database License, and so are these. The walls and buildings
+of the citadel follow the plan "Plan Troy-Hisarlik-en.svg" by Bibi Saint-Pol on
+Wikimedia Commons, in the public domain. The years of many of today's houses
+come from GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint
+Research Centre, CC BY 4.0), changed, and the heights of the ground from the
+same Copernicus WorldDEM-30 as at Constantinople, with the same terms. The
+texts, landmarks, shores and outlines in `content/troy/` are the atlas's own.
+
+The houses, streets, waters, fields and trees of Havana (`havana/` in a release)
+are derived from OpenStreetMap, under the Open Database License, and so are
+these. The heights and years of many of today's houses come from GHS-BUILT-H and
+GHS-BUILT-S R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed, and the heights of the ground from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms. The texts, landmarks and outlines in
+`content/havana/` are the atlas's own.
 
 The ruins' places, paths, waters and forest of Tikal (`tikal/` in a release) are
 derived from OpenStreetMap, and its houses of today from Overture Maps (with data
