@@ -1,6 +1,6 @@
 # Susa and Shush
 
-The city of the Elamites and of the Persian kings, and the town beside it: `uv run atlas derive susa`, after fetching `openstreetmap-iran-2026`, `copernicus-dem-glo-30`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`. It takes about three minutes.
+The city of the Elamites and of the Persian kings, and the town beside it: `uv run atlas derive susa`, after fetching `openstreetmap-iran-2026`, `copernicus-dem-glo-30`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`. It takes about two and a half minutes.
 
 The middle of the square lies between the Acropolis and the Royal City. The four mounds, the tomb of Daniel, the Shaur, today's town and the plain from the hills beyond the Karkheh to the Dez are inside it. Chogha Zanbil, Haft Tepe and Ivan-e Karkheh lie outside or on its very edge, so they are only told of.
 
