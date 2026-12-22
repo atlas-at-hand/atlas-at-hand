@@ -146,6 +146,16 @@ export const CITIES = [
     home: { lat: 16.4655, lon: 107.5815, height: 2_600, tilt: 58, heading: -37 },
   },
   {
+    // From over the south-west of the walled city, across the moat to the palace, with Mandalay Hill behind.
+    id: 'mandalay', lat: 21.955, lon: 96.055, reach: 13_000,
+    home: { lat: 21.9925, lon: 96.095, height: 3_000, tilt: 57, heading: 20 },
+  },
+  {
+    // From the north over the Ishtar Gate, along the Processional Way to the temple tower and Esagila, with the river on the right.
+    id: 'babylon', lat: 32.54, lon: 44.424, reach: 13_000,
+    home: { lat: 32.5405, lon: 44.4218, height: 1_900, tilt: 58, heading: 165 },
+  },
+  {
     // From over the south of Heijō-kyō, up the Suzaku avenue to the palace, with Kōfuku-ji and Tōdai-ji on the right.
     id: 'nara', lat: 34.68, lon: 135.812, reach: 13_000,
     home: { lat: 34.662, lon: 135.803, height: 4_600, tilt: 58, heading: 10 },
@@ -390,6 +400,10 @@ export const CITIES = [
   {
     id: 'herat', lat: 34.335, lon: 62.2, reach: 13_000,
     home: { lat: 34.3465, lon: 62.1885, height: 1_900, tilt: 61, heading: 345 },
+  },
+  {
+    id: 'persepolis', lat: 29.94, lon: 52.8645, reach: 13_000,
+    home: { lat: 29.935, lon: 52.8902, height: 900, tilt: 60, heading: 70 },
   },
 ] as const satisfies readonly CityPlace[];
 

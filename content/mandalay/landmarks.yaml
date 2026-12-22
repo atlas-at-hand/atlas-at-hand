@@ -1,0 +1,414 @@
+# The landmarks of Mandalay, Amarapura, Ava, Sagaing and Mingun, with the recipe each one is drawn from (web/src/city/landmarks.ts knows the shapes).
+# at: its place. turn: the compass direction its front faces. osm: a building of OpenStreetMap, for its outline and place.
+# phases: [from, until, look, and a shape of its own if it changed]. `now` is today, `whole` and `ruin` are looks.
+# rank: 1 shows its name first. evidence: standing, excavated (its plan is known from remains) or inferred (place or plan is debated).
+# Widths and depths are those of the outline on the map. Heights are published where the text gives them, and guesses otherwise.
+
+# Before Ava
+- {id: shwekyimyint, name: Shwekyimyint Pagoda, at: [21.98661, 96.08086], turn: 183, rank: 1, evidence: standing,
+   shape: {kind: chedi, diameter: 34, height: 32, surface: gold, redented: true},
+   phases: [[1167, 1852, whole, {kind: chedi, diameter: 20, height: 18, surface: white}], [1852, now, whole]],
+   built: "1167, a new pagoda over it in 1852", text: "Min Shin Saw, a prince of Pagan, founded it when he came here to grow rice by the lake of Aungbinle. It is 690 years older than the city around it. Images of the Buddha found in the palace in 1885 are kept here.", wiki: Shwekyimyint_Pagoda}
+- {id: shwe-kyet-yet, name: Shwe Kyet Yet, at: [21.87526, 96.00417], turn: 300, rank: 2, evidence: standing,
+   shape: {kind: chedi, diameter: 16, height: 17, surface: white}, phases: [[1190, now, whole]],
+   built: "12th century", text: "A pagoda on the rocks above the bend of the river, across from Sagaing, with smaller ones around it.", wiki: Irrawaddy_Bridge}
+- {id: shwe-kyet-kya, name: Shwe Kyet Kya, at: [21.87921, 96.00332], turn: 290, rank: 3, evidence: standing,
+   shape: {kind: chedi, diameter: 15, height: 18, surface: gold}, phases: [[1190, now, whole]],
+   built: "12th century", text: "The second of the two old pagodas on the river's bank by the bridges.", wiki: Irrawaddy_Bridge}
+
+# Sagaing
+- {id: sagaing-palace, name: Palace of Sagaing, at: [21.87850, 95.97900], turn: 93, rank: 1, evidence: inferred,
+   shape: {kind: pyatthat, width: 44, depth: 20, height: 26, tiers: 7, base: 2, wall: 5, roofs: 2, side: 11, colour: gold}, phases: [[1315, 1365, whole], [1760, 1764, whole]],
+   built: "1315, again 1760", text: "The seat of the kings of Sagaing from 1315 to 1364, and of Naungdawgyi from 1760 to 1763. Nothing is left of it. Its place in the town and its shape are guesses.", wiki: Sagaing_Kingdom}
+- {id: soon-u-ponya-shin, name: Soon U Ponya Shin, at: [21.90205, 95.99249], turn: 170, rank: 1, evidence: standing,
+   shape: {kind: chedi, diameter: 24, height: 29, surface: gold, redented: true}, phases: [[1312, 2025, whole], [2025, 2026, ruin], [2026, now, whole]],
+   built: "1312", text: "By tradition the minister Ponnya founded it in 1312, on one of the highest of Sagaing's hills. The earthquake of 2025 damaged its spire. Repairs were finished in 2026.", wiki: Sun_U_Ponnyashin_Pagoda}
+- {id: umin-thonze, name: Umin Thonze, at: [21.91154, 95.99051], turn: 110, rank: 1, evidence: standing,
+   shape: {kind: pyatthat, width: 52, depth: 14, height: 13, tiers: 3, base: 2, wall: 5.5, roofs: 1, side: 8, colour: white}, phases: [[1332, 1838, whole], [1838, 1847, ruin], [1847, now, whole]],
+   built: "founded between 1327 and 1335, rebuilt in 1847", text: "The “thirty caves”: a curved gallery in the hillside with 45 seated images of the Buddha. The earthquake of 1838 or 1839 destroyed it, and Pagan Min had it rebuilt.", wiki: Umin_Thonze_Pagoda}
+- {id: htupayon, name: Htupayon Pagoda, osm: w751252083, turn: 190, rank: 1, evidence: standing,
+   shape: {kind: dagoba, base: 45, diameter: 30, height: 49},
+   phases: [[1455, 1839, whole], [1839, 2016, whole, {kind: dagoba, base: 45, diameter: 30, height: 24}], [2016, now, whole]],
+   built: "1444 to 1455, finished again in 2016", text: "King Narapati began it in 1444. An old inscription gives it 49 metres. It stands on the Sagaing Fault, and earthquakes broke it time after time. After 1839 it stood unfinished for long.", wiki: Htupayon_Pagoda}
+- {id: hsinmyashin, name: Hsinmyashin Pagoda, osm: w1236774786, turn: 200, rank: 2, evidence: standing,
+   shape: {kind: chedi, diameter: 33, height: 36, surface: gold, redented: true}, phases: [[1430, 1485, whole], [1485, 1505, ruin], [1505, 1955, whole], [1955, now, whole]],
+   built: "15th century", text: "The Pagoda of Many Elephants, by the road from Sagaing to Kaunghmudaw. Earthquakes broke it more than once.", wiki: Sagaing}
+- {id: maha-see-khon-gyi, name: Maha See Khon Gyi, osm: w249658934, turn: 168, rank: 4, evidence: standing,
+   shape: {kind: chedi, diameter: 36, height: 34, surface: gold}, phases: [[1850, now, whole]],
+   built: "date unknown", text: "A large pagoda in the north of Sagaing. Its year here is a guess.", wiki: Sagaing}
+- {id: lay-kyun-man-aung, name: Lay Kyun Man Aung, at: [21.89535, 95.99896], turn: 110, rank: 3, evidence: standing,
+   shape: {kind: chedi, diameter: 26, height: 26, surface: white}, phases: [[1700, now, whole]],
+   built: "date unknown", text: "One of the white and gilded pagodas on the hills of Sagaing above the river. Its year here is a guess.", wiki: Sagaing}
+- {id: loka-man-aung, name: Loka Man Aung, at: [21.89775, 96.00007], turn: 110, rank: 4, evidence: standing,
+   shape: {kind: chedi, diameter: 18, height: 21, surface: gold}, phases: [[1750, now, whole]],
+   built: "date unknown", text: "A pagoda on the last hill before the river. Its year here is a guess.", wiki: Sagaing}
+- {id: sagaing-hill-1, name: Pagoda on Sagaing Hill, at: [21.90335, 95.99148], turn: 110, rank: 4, evidence: standing, shape: &hill-stupa {kind: chedi, diameter: 14, height: 17, surface: white},
+   phases: [[1680, now, whole]], built: "date unknown", text: "Pagodas crown nearly every top of these hills, and thousands of monks and nuns live between them. Its year here is a guess.", wiki: Sagaing}
+- {id: sagaing-hill-2, name: Pagoda on Sagaing Hill, at: [21.89969, 95.99455], turn: 110, rank: 4, evidence: standing, shape: *hill-stupa, phases: [[1600, now, whole]],
+   built: "date unknown", text: "One of the many pagodas on the hills. Its year here is a guess.", wiki: Sagaing}
+- {id: sagaing-hill-3, name: Pagoda on Sagaing Hill, at: [21.89853, 95.99528], turn: 110, rank: 4, evidence: standing, shape: {kind: chedi, diameter: 17, height: 19, surface: gold}, phases: [[1720, now, whole]],
+   built: "date unknown", text: "One of the many pagodas on the hills. Its year here is a guess.", wiki: Sagaing}
+- {id: sagaing-hill-4, name: Pagoda on Sagaing Hill, at: [21.90606, 95.99212], turn: 110, rank: 4, evidence: standing, shape: {kind: chedi, diameter: 20, height: 22, surface: white}, phases: [[1640, now, whole]],
+   built: "date unknown", text: "One of the many pagodas on the hills. Its year here is a guess.", wiki: Sagaing}
+- {id: sagaing-hill-5, name: Pagoda on Sagaing Hill, at: [21.89303, 95.99659], turn: 110, rank: 4, evidence: standing, shape: {kind: chedi, diameter: 19, height: 23, surface: gold}, phases: [[1400, now, whole]],
+   built: "date unknown", text: "The pagoda of Shin Pin Nan Kaing, on the southern foot of the hills. Its year here is a guess.", wiki: Sagaing}
+- {id: sagaing-hill-6, name: Pagoda on Sagaing Hill, at: [21.90504, 95.99499], turn: 110, rank: 4, evidence: standing, shape: {kind: chedi, diameter: 18, height: 21, surface: white}, phases: [[1780, now, whole]],
+   built: "date unknown", text: "One of the many pagodas on the hills. Its year here is a guess.", wiki: Sagaing}
+- {id: sagaing-hill-7, name: Pagoda on Sagaing Hill, at: [21.91718, 96.00052], turn: 110, rank: 4, evidence: standing, shape: {kind: chedi, diameter: 22, height: 25, surface: gold}, phases: [[1860, now, whole]],
+   built: "date unknown", text: "One of the pagodas on the slopes along the river. Its year here is a guess.", wiki: Sagaing}
+- {id: sagaing-hill-8, name: Pagoda on Sagaing Hill, at: [21.90074, 95.99336], turn: 110, rank: 4, evidence: standing, shape: {kind: chedi, diameter: 16, height: 18, surface: white}, phases: [[1500, now, whole]],
+   built: "date unknown", text: "One of the many pagodas on the hills. Its year here is a guess.", wiki: Sagaing}
+- {id: kaunghmudaw, name: Kaunghmudaw Pagoda, at: [21.93282, 95.93799], turn: 93, rank: 1, evidence: standing,
+   shape: {kind: kaunghmu, diameter: 87, height: 46}, phases: [[1648, 2010, whole], [2010, now, whole, {kind: kaunghmu, diameter: 87, height: 46, gold: true}]],
+   built: "1636 to 1648", text: "Thalun modelled this round dome, 46 metres high, on the Ruwanwelisaya in Ceylon, and 802 stone lanterns stand around it. The army's government had the white dome painted gold, against protests. The year of the paint is approximate.", wiki: Kaunghmudaw_Pagoda}
+- {id: kanaung-arsenal, name: Kanaung's arsenal, osm: w1191196905, turn: 93, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 6, wall: brick, roof: {kind: hipped}}, phases: [[1860, now, whole]],
+   built: "about 1860", text: "A brick store that the map names after Prince Kanaung, who founded an arms industry for his brother King Mindon. Its year is a guess.", wiki: Kanaung_Mintha}
+- {id: sitagu, name: Sitagu Academy, at: [21.90153, 95.98540], turn: 183, rank: 2, evidence: standing,
+   shape: {kind: stupa, diameter: 38, height: 38, base: [56, 7, 3]}, phases: [[1996, 2025, whole], [2025, now, ruin]],
+   built: "1990s", text: "A Buddhist university of our time, whose main building is a great dome after the stupas of India. The shape is a rough one. How much the earthquake of 2025 left of it is not known here.", wiki: Sagaing}
+- {id: sagaing-maha-mingala, name: Maha Mingala Pagoda, osm: w1236774050, turn: 140, rank: 4, evidence: standing,
+   shape: {kind: chedi, diameter: 30, height: 30, surface: gold}, phases: [[1900, now, whole]],
+   built: "date unknown", text: "A pagoda near the river's bank in Sagaing. Its year here is a guess.", wiki: Sagaing}
+
+# Ava
+- {id: ava-palace, name: Palace of Ava, at: [21.85585, 95.98020], turn: 93, rank: 1, evidence: excavated,
+   shape: {kind: pyatthat, width: 60, depth: 24, height: 34, tiers: 7, base: 2.4, wall: 6, roofs: 2, side: 13, colour: gold},
+   phases: [[1365, 1511, whole, {kind: pyatthat, width: 48, depth: 22, height: 27, tiers: 7, base: 2, wall: 5.5, roofs: 2, side: 12, colour: teak}], [1511, 1527, whole], [1555, 1754, whole],
+      [1765, 1783, whole], [1823, 1839, whole]],
+   built: "1365, a golden palace in 1511", text: "Ava was the seat of kings for most of the time from 1365 to 1842. The palace burned, fell and was built again many times. Its brick platform is still seen in the fields. What it looked like in each age is a guess.", wiki: Inwa}
+- {id: ava-queens-hall, name: Halls of Ava, at: [21.85575, 95.97915], turn: 93, rank: 4, evidence: inferred,
+   shape: {kind: pyatthat, width: 40, depth: 22, height: 14, tiers: 3, base: 2.4, wall: 5, roofs: 2, side: 8, colour: red}, phases: [[1365, 1527, whole], [1555, 1754, whole], [1765, 1783, whole],
+      [1823, 1839, whole]],
+   built: "1365, rebuilt many times", text: "The private halls behind the throne. That they were there is known, their shape is a guess.", wiki: Inwa}
+- {id: ava-watchtower, name: Nanmyin Tower, osm: w375696669, turn: 93, rank: 1, evidence: standing,
+   shape: {kind: tower, side: 9, height: 27}, phases: [[1823, 2025, whole]],
+   built: "about 1822", text: "The masonry watch tower, 27 metres high, was what stood of Bagyidaw's palace. The earthquake of 1839 left it leaning. That the earthquake of 2025 brought it down is likely, but not confirmed here.", wiki: Inwa}
+- {id: bagaya-ava, name: Bagaya Monastery, at: [21.84823, 95.96837], turn: 93, rank: 1, evidence: standing,
+   shape: {kind: pyatthat, width: 32, depth: 58, height: 26, tiers: 7, base: 2.8, wall: 5.5, roofs: 3, side: 12, ahead: 14, colour: teak}, phases: [[1593, 1821, whole], [1834, now, whole]],
+   built: "1593, rebuilt after 1821", text: "A monastery of dark teak on hundreds of posts, in the fields southwest of the palace. The first one burned in the fire of 15 April 1821. A copy in brick was built beside it in 1992.", wiki: Bagaya_Monastery}
+- {id: me-nu, name: Maha Aungmye Bonzan, at: [21.85832, 95.98440], turn: 93, rank: 1, evidence: standing,
+   shape: {kind: pyatthat, width: 32, depth: 56, height: 27, tiers: 7, base: 3.4, wall: 6, roofs: 2, side: 13, ahead: 12, colour: ochre, flat: true}, phases: [[1828, 1839, whole], [1839, 1873, ruin],
+      [1873, 2025, whole], [2025, now, ruin]],
+   built: "1822 to 1828", text: "Queen Me Nu gave this monastery to her teacher. It is of brick, but follows the wooden ones with their many roofs. The earthquake of 1839 damaged it, her daughter Hsinbyumashin repaired it in 1873, and the one of 2025 threw it down.", wiki: Maha_Aungmye_Bonzan_Monastery}
+- {id: htilainshin, name: Htilainshin Pagoda, at: [21.85870, 95.98300], turn: 93, rank: 4, evidence: standing,
+   shape: {kind: chedi, diameter: 18, height: 21, surface: gold}, phases: [[1370, now, whole]],
+   built: "date unknown", text: "A pagoda near the river gate of Ava. Its year here is a guess.", wiki: Inwa}
+- {id: le-htat-gyi, name: Le-htat-gyi, at: [21.84012, 95.97727], turn: 93, rank: 2, evidence: standing,
+   shape: {kind: block, width: 24, depth: 24, height: 17, style: brick}, phases: [[1660, 1839, whole, {kind: pyatthat, width: 24, depth: 24, height: 26, tiers: 3, base: 2, wall: 12, roofs: 2, side: 12, colour: white, flat: true}], [1839, now, whole]],
+   built: "17th century", text: "A four-storey temple or monastery of brick south of the city, cracked by earthquakes and now a tall ruin. Its year is approximate.", wiki: Inwa}
+- {id: lawkatharaphu, name: Lawkatharaphu, at: [21.84360, 95.98010], turn: 93, rank: 3, evidence: standing,
+   shape: {kind: chedi, diameter: 24, height: 28, surface: white}, phases: [[1390, now, whole]],
+   built: "14th or 15th century", text: "A white pagoda by the road south of the walls. Its year here is a guess.", wiki: Inwa}
+- {id: yadana-hsemee, name: Yadana Hsemee, at: [21.85433, 95.96917], turn: 93, rank: 2, evidence: standing,
+   shape: {kind: chedi, diameter: 13, height: 15, surface: brick}, phases: [[1770, 1839, whole], [1839, now, whole]],
+   built: "18th century", text: "Six small stupas, a brick monastery and three halls for images, among toddy palms west of the palace. The earthquake of 2025 damaged them.", wiki: Yadana_Hsemee_Pagoda_Complex}
+- {id: yadana-hsemee-hall, name: Hall of Yadana Hsemee, at: [21.85418, 95.96945], turn: 93, rank: 4, evidence: standing,
+   shape: {kind: pyatthat, width: 14, depth: 16, height: 9, tiers: 0, base: 1, wall: 4, roofs: 2, colour: ochre, flat: true}, phases: [[1770, 1839, whole], [1839, now, ruin]],
+   built: "18th century", text: "One of the halls for images of the Buddha, now without its roof. Images still sit among the broken columns.", wiki: Yadana_Hsemee_Pagoda_Complex}
+- {id: nogatataphu, name: Nogatataphu Pagoda, osm: w229653074, turn: 93, rank: 3, evidence: standing,
+   shape: {kind: chedi, diameter: 30, height: 32, surface: white}, phases: [[1420, now, whole]],
+   built: "date unknown", text: "A large white pagoda in the west of Ava, near the river. Its year here is a guess.", wiki: Inwa}
+- {id: daw-gyan, name: Daw Gyan, at: [21.85051, 95.97613], turn: 93, rank: 3, evidence: standing,
+   shape: {kind: hindu, width: 12, depth: 12, height: 14, top: 0.35}, phases: [[1780, 1839, whole], [1839, now, ruin]],
+   built: "18th or 19th century", text: "A group of small temples of carved brick and plaster just south of the inner moat. Their year here is a guess.", wiki: Inwa}
+- {id: thisa-taik, name: Thisa Taik Pagoda, osm: w708701102, turn: 93, rank: 4, evidence: standing,
+   shape: {kind: chedi, diameter: 24, height: 24, surface: white}, phases: [[1700, now, whole]],
+   built: "date unknown", text: "A pagoda just south of the palace wall. Its year here is a guess.", wiki: Inwa}
+- {id: ava-shwezigon, name: Shwezigon of Ava, at: [21.85230, 95.97367], turn: 93, rank: 3, evidence: standing,
+   shape: {kind: chedi, diameter: 24, height: 27, surface: gold}, phases: [[1410, now, whole]],
+   built: "date unknown", text: "It carries the name of the great pagoda of Pagan. Its year here is a guess.", wiki: Inwa}
+- {id: wingaba, name: Wingaba Monastery, at: [21.84947, 95.96079], turn: 93, rank: 4, evidence: excavated,
+   shape: {kind: pyatthat, width: 24, depth: 24, height: 15, tiers: 3, base: 2, wall: 5, roofs: 2, side: 9, colour: ochre, flat: true}, phases: [[1750, 1839, whole], [1839, now, ruin]],
+   built: "18th century", text: "The ruin of a brick monastery by the outer moat. Its year here is a guess.", wiki: Inwa}
+- {id: ava-fort, name: Fort of Ava, at: [21.86150, 95.98960], turn: 20, rank: 3, evidence: standing,
+   shape: {kind: block, width: 90, depth: 60, height: 6, style: brick}, phases: [[1874, 1886, whole], [1886, now, ruin]],
+   built: "1870s", text: "King Mindon had forts built where the two rivers meet, against steamers from the south. They were given up in November 1885 without a fight. Place and shape are approximate.", wiki: Third_Anglo-Burmese_War}
+
+# Amarapura
+- {id: amarapura-palace, name: Palace of Amarapura, at: [21.91830, 96.06790], turn: 93, rank: 1, evidence: excavated,
+   shape: {kind: pyatthat, width: 72, depth: 26, height: 38, tiers: 7, base: 2.4, wall: 6, roofs: 2, side: 14, colour: gold}, phases: [[1783, 1823, whole], [1842, 1857, whole]],
+   built: "1783, again 1842", text: "Bodawpaya moved the capital here in May 1783. In June 1857 elephants began to carry the halls to the new city at the foot of Mandalay Hill. A vault and the base of a tower are left.", wiki: Amarapura}
+- {id: amarapura-glass, name: Halls of Amarapura, at: [21.91840, 96.06660], turn: 93, rank: 4, evidence: inferred,
+   shape: {kind: pyatthat, width: 46, depth: 34, height: 20, tiers: 5, base: 2.4, wall: 6, roofs: 2, side: 11, colour: red}, phases: [[1783, 1823, whole], [1842, 1857, whole]],
+   built: "1783, again 1842", text: "The private halls of the king and his queens. Parts of them became the Glass Palace of Mandalay. Their shape here is a guess.", wiki: Shwenandaw_Monastery}
+- {id: amarapura-vault, name: Royal vault, osm: w1236757054, turn: 93, rank: 3, evidence: standing,
+   shape: {kind: block, width: 20, depth: 20, height: 7, style: brick}, phases: [[1790, now, whole]],
+   built: "about 1790", text: "The strong room of the palace, one of two brick buildings that are left of it.", wiki: Amarapura}
+- {id: amarapura-tower, name: Watch tower of Amarapura, at: [21.91660, 96.06830], turn: 93, rank: 4, evidence: excavated,
+   shape: {kind: tower, side: 12, height: 24}, phases: [[1783, 1839, whole], [1839, now, ruin]],
+   built: "about 1783", text: "The base of a tower south of the palace. Its height is a guess.", wiki: Amarapura}
+- {id: amarapura-pagoda-nw, name: Northwest corner pagoda, at: [21.92580, 96.06130], turn: 183, rank: 4, evidence: standing, shape: &corner {kind: chedi, diameter: 22, height: 30, surface: white}, phases: [[1783, now, whole]],
+   built: "1783", text: "A solid pagoda of brick, about 30 metres high, stood at each corner of the city wall.", wiki: Amarapura}
+- {id: amarapura-pagoda-ne, name: Northeast corner pagoda, osm: w1236757742, turn: 183, rank: 4, evidence: standing, shape: *corner, phases: [[1783, now, whole]],
+   built: "1783", text: "One of the four corner pagodas of the royal city.", wiki: Amarapura}
+- {id: amarapura-pagoda-se, name: Southeast corner pagoda, at: [21.91160, 96.07560], turn: 183, rank: 4, evidence: standing, shape: *corner, phases: [[1783, now, whole]],
+   built: "1783", text: "One of the four corner pagodas of the royal city.", wiki: Amarapura}
+- {id: amarapura-pagoda-sw, name: Southwest corner pagoda, at: [21.91131, 96.06170], turn: 183, rank: 4, evidence: standing, shape: *corner, phases: [[1783, now, whole]],
+   built: "1783", text: "One of the four corner pagodas of the royal city.", wiki: Amarapura}
+- {id: pahtodawgyi, name: Pahtodawgyi, osm: w249658938, turn: 183, rank: 1, evidence: standing,
+   shape: {kind: chedi, diameter: 72, height: 55, surface: white}, phases: [[1820, 1839, whole], [1839, 1872, whole, {kind: chedi, diameter: 72, height: 48, surface: white}], [1872, now, whole]],
+   built: "1819 to 1820", text: "Bagyidaw's white pagoda outside the city wall, with marble slabs of the Buddha's lives on its terraces. Its crown fell in the earthquake of 1839 and was replaced in 1872. Its height here is a guess, as published ones differ.", wiki: Pahtodawgyi}
+- {id: u-bein, name: U Bein Bridge, at: [21.89160, 96.05700], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: teak, width: 2.4, height: 5.5, path: [[21.89374, 96.05148], [21.89282, 96.05327], [21.89168, 96.05552], [21.89142, 96.05608], [21.89154, 96.05723], [21.89166, 96.05854], [21.89171, 96.05921],
+      [21.89173, 96.05981], [21.89174, 96.06103], [21.89167, 96.06216]]},
+   phases: [[1851, now, whole]],
+   built: "1849 to 1851", text: "A foot bridge of teak, 1.2 kilometres long, across Taungthaman Lake. The mayor U Bein used posts of an old palace. It has 1,086 of them, four pavilions, and a bend against wind and waves.", wiki: U_Bein_Bridge}
+- {id: kyauktawgyi-amarapura, name: Kyauktawgyi of Amarapura, osm: w105757513, turn: 183, rank: 2, evidence: standing,
+   shape: {kind: pyatthat, width: 56, depth: 52, height: 33, tiers: 5, base: 2, wall: 7, roofs: 3, side: 18, colour: white, flat: true}, phases: [[1847, now, whole]],
+   built: "1847", text: "Pagan Min built it on the model of the Ananda temple of Pagan. The frescoes in its porches show the buildings, dress and customs of the time.", wiki: Kyauktawgyi_Pagoda}
+- {id: bagaya-amarapura, name: Bagaya of Amarapura, at: [21.91907, 96.05900], turn: 93, rank: 3, evidence: standing,
+   shape: {kind: pyatthat, width: 26, depth: 44, height: 24, tiers: 5, base: 2.6, wall: 6, roofs: 2, side: 10, ahead: 10, colour: ochre}, phases: [[1785, 1866, whole, {kind: pyatthat, width: 26, depth: 44, height: 24, tiers: 5, base: 2.6, wall: 5.5, roofs: 3, side: 10, ahead: 10, colour: teak}], [1996, now, whole]],
+   built: "about 1785, rebuilt in the 1990s", text: "A monastery of the royal city by its western moat. A new building of brick stands in the place of the wooden one. The years are approximate.", wiki: Amarapura}
+- {id: mahagandhayon, name: Mahagandhayon, at: [21.89675, 96.04836], turn: 120, rank: 2, evidence: standing,
+   shape: {kind: block, width: 46, depth: 18, height: 10, style: plaster, roof: hip}, phases: [[1914, now, whole]],
+   built: "about 1908", text: "A monastic college with hundreds of monks, known for its strict discipline. It began as a retreat of forest monks about 1908.", wiki: Mahagandhayon_Monastery}
+- {id: nagayon-amarapura, name: Nagayon Pagoda, at: [21.90444, 96.05113], turn: 120, rank: 3, evidence: standing,
+   shape: {kind: pyatthat, width: 18, depth: 24, height: 17, tiers: 3, base: 1.5, wall: 6, roofs: 2, side: 9, colour: white, flat: true}, phases: [[1820, now, whole]],
+   built: "date unknown", text: "A white temple, over which the serpent Mucalinda raises its head. Its year here is a guess.", wiki: Amarapura}
+- {id: kuan-yin-amarapura, name: Kuan Yin Temple, at: [21.90210, 96.04560], turn: 140, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 26, depth: 18, height: 10, roof: gable, tiles: grey, terrace: [0.8, 1]}, phases: [[1773, 1810, whole], [1838, now, whole]],
+   built: "1773", text: "The temple of the Chinese merchants of Amarapura. It was founded in 1773 and rebuilt after a fire. Its place is approximate, and so is the year it was rebuilt.", wiki: Amarapura}
+- {id: amarapura-station, name: Amarapura Station, osm: w252511960, turn: 120, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 6, wall: brick, roof: {kind: hipped}}, phases: [[1889, now, whole]],
+   built: "1889", text: "A stop on the railway from Rangoon, which was built on the rubble of the city walls.", wiki: Amarapura}
+- {id: sin-kyo-shwe-gu, name: Sin Kyo Shwe Gu, at: [21.92452, 96.06280], turn: 183, rank: 4, evidence: standing,
+   shape: {kind: chedi, diameter: 24, height: 26, surface: white}, phases: [[1810, now, whole]],
+   built: "date unknown", text: "A pagoda north of the old wall of Amarapura. Its year here is a guess.", wiki: Amarapura}
+
+# Mingun
+- {id: pahtodawgyi-mingun, name: Mingun Pahtodawgyi, osm: w46690003, turn: 90, rank: 1, evidence: standing,
+   shape: {kind: pahto, side: 72, height: 50}, phases: [[1797, 1839, whole], [1839, now, ruin]],
+   built: "from 1790", text: "Bodawpaya wanted the largest pagoda of all, 150 metres high. Thousands of prisoners from Arakan built it. At 50 metres the work stopped. The earthquake of 23 March 1839 tore the cracks in its sides.", wiki: Mingun_Pahtodawgyi}
+- {id: mingun-start, name: Building site of the pagoda, at: [22.05088, 96.01758], turn: 90, rank: 3, evidence: inferred,
+   shape: {kind: pahto, side: 72, height: 22}, phases: [[1791, 1797, whole]],
+   built: "1790 to 1797", text: "The great pagoda while it grew. The king watched from an island in the river.", wiki: Mingun_Pahtodawgyi}
+- {id: chinthe-mingun, name: Lions of Mingun, at: [22.05097, 96.01901], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: chinthe, height: 29, gap: 47}, phases: [[1800, 1839, whole], [1839, now, ruin]],
+   built: "about 1800", text: "Two lions, the largest ever built in Burma, looked over the river. Only their haunches have stood since the earthquake of 1839. The height of 29 metres is approximate.", wiki: Mingun}
+- {id: mingun-bell, name: Mingun Bell, osm: w229672009, turn: 90, rank: 1, evidence: standing,
+   shape: {kind: kondo, width: 14, depth: 14, height: 11, roof: pyramid, cover: tiles, walls: wood, storeys: 2, base: 1}, phases: [[1810, 1839, whole], [1839, 1896, ruin], [1896, now, whole]],
+   built: "1808 to 1810", text: "The bell for the great pagoda weighs 90 tons, 55,555 viss, and was long the heaviest one in the world that rang. It is seen here as the pavilion it hangs in.", wiki: Mingun_Bell}
+- {id: hsinbyume, name: Hsinbyume Pagoda, osm: w229671286, turn: 90, rank: 1, evidence: standing,
+   shape: {kind: meru, diameter: 74, height: 38}, phases: [[1816, 1839, whole], [1839, 1874, ruin], [1874, 2025, whole], [2025, now, ruin]],
+   built: "1816", text: "Prince Bagyidaw built it for his first wife, who had died in childbirth. Seven terraces with walls like waves stand for the ranges around Mount Meru. Mindon restored it in 1874. The earthquake of 2025 largely destroyed it.", wiki: Hsinbyume_Pagoda}
+- {id: pondaw, name: Pondaw Pagoda, osm: w229672003, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: chedi, diameter: 7, height: 5, surface: white}, phases: [[1799, now, whole]],
+   built: "1799", text: "A model, five metres high, of what the great pagoda was to look like.", wiki: Pon_Daw_Pagoda}
+- {id: settawya, name: Settawya Pagoda, osm: w229672005, turn: 90, rank: 3, evidence: standing,
+   shape: {kind: pyatthat, width: 17, depth: 17, height: 17, tiers: 3, base: 1.5, wall: 6, roofs: 2, side: 9, colour: white, flat: true}, phases: [[1811, now, whole]],
+   built: "early 19th century", text: "A white temple by the river, with a footprint of the Buddha in marble.", wiki: Settawya_Pagoda}
+
+# Mandalay: the palace
+- {id: great-audience-hall, name: Great Audience Hall, at: [21.99284, 96.09732], turn: 93, rank: 1, evidence: standing,
+   shape: {kind: pyatthat, width: 77, depth: 17, height: 15, tiers: 0, base: 2, wall: 6, roofs: 2, colour: gold}, phases: [[1859, 1945, whole], [1995, now, whole]],
+   built: "1857 to 1859, rebuilt from 1989", text: "The king sat here before his court, facing east. The hall is 77 metres long. The palace burned in March 1945 under bombs and shells, and a copy of it was built from 1989 on.", wiki: Mandalay_Palace}
+- {id: lion-throne, name: Lion Throne Room, at: [21.99286, 96.09698], turn: 93, rank: 1, evidence: standing,
+   shape: {kind: pyatthat, width: 24, depth: 22, height: 47, tiers: 7, base: 2, wall: 8, roofs: 2, side: 15, colour: gold}, phases: [[1859, 1945, whole], [1995, now, whole]],
+   built: "1857 to 1859, rebuilt from 1989", text: "The spire of seven roofs over the Lion Throne marked the centre of the city, and to the court that of the world. Its height is a guess.", wiki: Mandalay_Palace}
+- {id: glass-palace, name: Glass Palace, at: [21.99288, 96.09617], turn: 93, rank: 1, evidence: standing,
+   shape: {kind: pyatthat, width: 30, depth: 32, height: 24, tiers: 5, base: 2, wall: 7, roofs: 2, side: 10, colour: gold}, phases: [[1859, 1945, whole], [1996, now, whole]],
+   built: "1857 to 1859, rebuilt from 1989", text: "Hmannan, the largest of the palace's halls and probably the living rooms of King Mindon. A part of it was moved out in 1878 and became the Shwenandaw Monastery.", wiki: Mandalay_Palace}
+- {id: queens-hall, name: Queen's Audience Hall, osm: w215311189, turn: 273, rank: 3, evidence: standing,
+   shape: {kind: pyatthat, width: 27, depth: 19, height: 28, tiers: 5, base: 2, wall: 7, roofs: 2, side: 10, colour: gold}, phases: [[1859, 1945, whole], [1996, now, whole]],
+   built: "1857 to 1859, rebuilt from 1989", text: "The Lily Throne stood in this hall at the west end of the platform, where the chief queen received the ladies of the court.", wiki: Mandalay_Palace}
+- {id: palace-north-halls, name: Queens' apartments, at: [21.99340, 96.09570], turn: 183, rank: 4, evidence: standing,
+   shape: {kind: pyatthat, width: 52, depth: 22, height: 13, tiers: 0, base: 2, wall: 5, roofs: 2, colour: red}, phases: [[1859, 1945, whole], [1996, now, whole]],
+   built: "1857 to 1859, rebuilt from 1989", text: "Rows of halls for the queens and their ladies stood on both sides of the king's.", wiki: Mandalay_Palace}
+- {id: palace-south-halls, name: Queens' apartments, at: [21.99242, 96.09565], turn: 3, rank: 4, evidence: standing,
+   shape: {kind: pyatthat, width: 52, depth: 22, height: 13, tiers: 0, base: 2, wall: 5, roofs: 2, colour: red}, phases: [[1859, 1945, whole], [1996, now, whole]],
+   built: "1857 to 1859, rebuilt from 1989", text: "The southern rows of the queens' halls.", wiki: Mandalay_Palace}
+- {id: palace-middle-hall, name: Hall of the Bee Throne, at: [21.99292, 96.09550], turn: 93, rank: 4, evidence: standing,
+   shape: {kind: pyatthat, width: 40, depth: 18, height: 17, tiers: 0, base: 2, wall: 6, roofs: 3, colour: gold}, phases: [[1859, 1945, whole], [1996, now, whole]],
+   built: "1857 to 1859, rebuilt from 1989", text: "One of the halls between the king's rooms and the queen's.", wiki: Mandalay_Palace}
+- {id: watch-tower, name: Palace Watch Tower, osm: w465668221, turn: 93, rank: 2, evidence: standing,
+   shape: {kind: spire, diameter: 13, height: 24, cap: cone, galleries: 2, stone: red}, phases: [[1859, now, whole]],
+   built: "1859", text: "Nanmyint-saung, 24 metres high under a roof of seven tiers. It is said that Queen Supayalat watched from here as the British marched in. It survived the fire of 1945.", wiki: Mandalay_Palace}
+- {id: palace-clock-tower, name: Clock Tower of the palace, osm: w465668217, turn: 93, rank: 4, evidence: standing,
+   shape: {kind: pyatthat, width: 11, depth: 10, height: 15, tiers: 3, base: 5, wall: 3, roofs: 1, side: 7, colour: ochre}, phases: [[1859, now, whole]],
+   built: "1859", text: "The hours were struck here on a drum and a gong.", wiki: Mandalay_Palace}
+- {id: relic-tower, name: Relic Tower, osm: w465668218, turn: 93, rank: 4, evidence: standing,
+   shape: {kind: pyatthat, width: 11, depth: 11, height: 14, tiers: 3, base: 5, wall: 3, roofs: 1, side: 7, colour: ochre}, phases: [[1859, now, whole]],
+   built: "1859", text: "A twin of the clock tower on the other side of the road from the east gate, meant for a relic of the Buddha.", wiki: Mandalay_Palace}
+- {id: tomb-mindon, name: Tomb of King Mindon, at: [21.99440, 96.09835], turn: 93, rank: 2, evidence: standing,
+   shape: {kind: pyatthat, width: 13, depth: 13, height: 18, tiers: 7, base: 1.5, wall: 5, roofs: 1, side: 10, colour: white}, phases: [[1878, now, whole]],
+   built: "1878", text: "Mindon, who founded Mandalay, died in 1878 and lies in the palace grounds. His son Thibaw had the tomb built, under a roof of seven tiers.", wiki: Mandalay_Palace}
+- {id: royal-mint, name: Royal Mint, at: [21.99560, 96.10030], turn: 93, rank: 4, evidence: standing,
+   shape: {kind: block, width: 32, depth: 14, height: 7, style: brick, roof: hip}, phases: [[1865, now, whole]],
+   built: "1865", text: "The first Burmese coins from a machine were struck here in 1865. Later it was the bakery of the British garrison. It survived the bombs of 1945. Its place is approximate.", wiki: Mandalay_Palace}
+- {id: walls-north, name: North wall of Mandalay, at: [22.00222, 96.09616], turn: 3, rank: 3, evidence: standing, shape: {kind: turrets, foot: 7.6, towers: [[22.00274, 96.08678, 7.5, 18.5],
+      [22.00265, 96.08844, 7.5, 18.5], [22.00256, 96.0901, 7.5, 18.5], [22.00246, 96.09176, 11, 23], [22.00237, 96.09342, 7.5, 18.5], [22.00228, 96.09508, 7.5, 18.5], [22.00219, 96.09674, 13, 26],
+      [22.00209, 96.0984, 7.5, 18.5], [22.002, 96.10006, 7.5, 18.5], [22.00191, 96.10172, 11, 23], [22.00182, 96.10338, 7.5, 18.5], [22.00172, 96.10504, 7.5, 18.5]]}, phases: [[1859, now, whole]],
+   built: "1857 to 1859", text: "The walls of the royal city are 2 kilometres long on each side and nearly 7 metres high. Three gates open in each, and 48 bastions carry pavilions with tiered roofs.", wiki: Mandalay_Palace}
+- {id: walls-east, name: East wall of Mandalay, at: [21.99288, 96.10614], turn: 93, rank: 2, evidence: standing, shape: {kind: turrets, foot: 7.6, towers: [[22.00163, 96.1067, 7.5, 18.5],
+      [22.00008, 96.1066, 7.5, 18.5], [21.99853, 96.1065, 7.5, 18.5], [21.99699, 96.1064, 11, 23], [21.99544, 96.10631, 7.5, 18.5], [21.99389, 96.10621, 7.5, 18.5], [21.99234, 96.10611, 13, 26],
+      [21.99079, 96.10601, 7.5, 18.5], [21.98924, 96.10591, 7.5, 18.5], [21.9877, 96.10581, 11, 23], [21.98615, 96.10572, 7.5, 18.5], [21.9846, 96.10562, 7.5, 18.5]]}, phases: [[1859, now, whole]],
+   built: "1857 to 1859", text: "The gate in the middle of the east wall is the main one, on the axis of the throne.", wiki: Mandalay_Palace}
+- {id: walls-south, name: South wall of Mandalay, at: [21.98356, 96.09614], turn: 183, rank: 3, evidence: standing, shape: {kind: turrets, foot: 7.6, towers: [[21.98305, 96.10552, 7.5, 18.5],
+      [21.98314, 96.10386, 7.5, 18.5], [21.98323, 96.1022, 7.5, 18.5], [21.98332, 96.10054, 11, 23], [21.98341, 96.09888, 7.5, 18.5], [21.9835, 96.09722, 7.5, 18.5], [21.9836, 96.09556, 13, 26],
+      [21.98369, 96.09389, 7.5, 18.5], [21.98378, 96.09223, 7.5, 18.5], [21.98387, 96.09057, 11, 23], [21.98396, 96.08891, 7.5, 18.5], [21.98405, 96.08725, 7.5, 18.5]]}, phases: [[1859, now, whole]],
+   built: "1857 to 1859", text: "The British called the walled city Fort Dufferin. In March 1945 the Japanese garrison held it against bombs and guns before it slipped out.", wiki: Mandalay_Palace}
+- {id: walls-west, name: West wall of Mandalay, at: [21.9929, 96.08615], turn: 273, rank: 3, evidence: standing, shape: {kind: turrets, foot: 7.6, towers: [[21.98414, 96.08559, 7.5, 18.5],
+      [21.98569, 96.08569, 7.5, 18.5], [21.98724, 96.08579, 7.5, 18.5], [21.98879, 96.08589, 11, 23], [21.99034, 96.08599, 7.5, 18.5], [21.99189, 96.08609, 7.5, 18.5], [21.99344, 96.08618, 13, 26],
+      [21.99499, 96.08628, 7.5, 18.5], [21.99654, 96.08638, 7.5, 18.5], [21.99809, 96.08648, 11, 23], [21.99964, 96.08658, 7.5, 18.5], [22.00119, 96.08668, 7.5, 18.5]]}, phases: [[1859, now, whole]],
+   built: "1857 to 1859", text: "The west gate faced the merchants' town and the river.", wiki: Mandalay_Palace}
+
+# Under Mandalay Hill
+- {id: kuthodaw, name: Kuthodaw Pagoda, osm: w1150541101, turn: 183, rank: 1, evidence: standing,
+   shape: {kind: chedi, diameter: 46, height: 57, surface: gold, redented: true}, phases: [[1862, now, whole]],
+   built: "1860 to 1862", text: "Mindon's gilded pagoda, 57 metres high, follows the Shwezigon of Pagan. Around it stands what is called the largest book in the world.", wiki: Kuthodaw_Pagoda}
+- {id: kuthodaw-stelae, name: World's largest book, at: [22.00466, 96.11300], turn: 183, rank: 2, evidence: standing,
+   shape: {kind: stelae, width: 236, depth: 226, height: 6, pitch: 7.6, hole: 80}, phases: [[1868, now, whole]],
+   built: "1860 to 1868", text: "729 marble slabs, each in a small white shrine, carry the whole canon of the Theravada, carved on both sides. They were opened to the public on 4 May 1868. The rows here are a little simpler than the real ones.", wiki: Tripitaka_tablets_at_Kuthodaw_Pagoda}
+- {id: sandamuni, name: Sandamuni Pagoda, osm: w146379147, turn: 183, rank: 2, evidence: standing,
+   shape: {kind: chedi, diameter: 46, height: 42, surface: gold}, phases: [[1874, now, whole]],
+   built: "1874", text: "It stands where Mindon lived while his palace was built, over the graves of his brother Kanaung and three princes, who were murdered in the rebellion of 1866.", wiki: Sandamuni_Pagoda}
+- {id: sandamuni-stelae, name: Slabs of Sandamuni, at: [22.00348, 96.10981], turn: 183, rank: 4, evidence: standing,
+   shape: {kind: stelae, width: 212, depth: 98, height: 5, pitch: 5, hole: 74}, phases: [[1913, now, whole]],
+   built: "1913", text: "More than a thousand white shrines hold slabs with commentaries on the canon. The hermit U Khanti had them put up. The number and the year are approximate.", wiki: Sandamuni_Pagoda}
+- {id: kyauktawgyi, name: Kyauktawgyi Temple, osm: w249658939, turn: 183, rank: 2, evidence: standing,
+   shape: {kind: pyatthat, width: 46, depth: 42, height: 29, tiers: 5, base: 1.6, wall: 8, roofs: 2, side: 16, colour: white, flat: true}, phases: [[1878, now, whole]],
+   built: "1853 to 1878", text: "It holds a Buddha cut from one block of pale green marble. More than 10,000 men took 13 days to bring the stone here. The image was consecrated in 1865.", wiki: "Kyauktawgyi_Buddha_Temple_(Mandalay)"}
+- {id: atumashi, name: Atumashi Monastery, osm: w249658933, turn: 93, rank: 2, evidence: standing,
+   shape: {kind: pyatthat, width: 62, depth: 84, height: 31, tiers: 0, base: 4, wall: 8, roofs: 5, colour: white, flat: true}, phases: [[1857, 1890, whole], [1890, 1996, ruin], [1996, now, whole]],
+   built: "1857, rebuilt in 1996", text: "The “incomparable” monastery had five terraces instead of a tiered spire. It burned in 1890 with its great image, whose diamond had vanished. The army's government rebuilt it with the labour of prisoners.", wiki: Atumashi_Monastery}
+- {id: shwenandaw, name: Shwenandaw Monastery, at: [22.00065, 96.11377], turn: 93, rank: 1, evidence: standing,
+   shape: {kind: pyatthat, width: 24, depth: 38, height: 21, tiers: 3, base: 2.6, wall: 6, roofs: 4, side: 9, colour: teak}, phases: [[1878, now, whole]],
+   built: "1878", text: "King Thibaw thought that his father's ghost haunted the rooms where he had died, and gave them to the monks. So this gilded hall of carved teak is the only great one of the palace that was not burned in 1945.", wiki: Shwenandaw_Monastery}
+- {id: thudhamma, name: Thudhamma Zayats, osm: w263916183, turn: 183, rank: 3, evidence: standing,
+   shape: {kind: hall, width: 400, depth: 14, height: 8, face: columns}, phases: [[1857, now, whole]],
+   built: "from 1857", text: "Long open halls for preaching, one of the seven works with which Mindon founded his city. The state examinations of monks were held here.", wiki: Mandalay}
+- {id: pitakataik, name: Royal Library, at: [22.00390, 96.10440], turn: 183, rank: 3, evidence: inferred,
+   shape: {kind: pyatthat, width: 24, depth: 24, height: 19, tiers: 3, base: 2, wall: 6, roofs: 2, side: 10, colour: white, flat: true}, phases: [[1864, 1885, whole], [1885, 1950, ruin]],
+   built: "1857 to 1864", text: "Pitakataik, the library of the holy texts on palm leaves. It was looted and burned after the British took the city in 1885. Its place is approximate.", wiki: "Pitakataik_(Mandalay)"}
+- {id: peshawar-relics, name: Hall of the Peshawar Relics, osm: w50535127, turn: 183, rank: 4, evidence: standing,
+   shape: {kind: pyatthat, width: 38, depth: 38, height: 19, tiers: 3, base: 1.5, wall: 6, roofs: 2, side: 12, colour: ochre}, phases: [[1950, now, whole]],
+   built: "after 1945", text: "Three fragments of bone, found near Peshawar and held to be the Buddha's, came to the hill in 1923 and to this building after the war.", wiki: Mandalay_Hill}
+
+# Mandalay Hill
+- {id: sutaungpyei, name: Sutaungpyei Pagoda, osm: w50535159, turn: 183, rank: 1, evidence: standing,
+   shape: {kind: pyatthat, width: 44, depth: 44, height: 27, tiers: 0, base: 3, wall: 6, roofs: 3, colour: white, flat: true},
+   phases: [[1860, 1910, whole, {kind: chedi, diameter: 14, height: 16, surface: white}], [1910, now, whole]],
+   built: "date unknown, enlarged about 1910", text: "The wish-fulfilling pagoda on the top of Mandalay Hill, 240 metres above the sea. Its age is not known. The years here are guesses.", wiki: Mandalay_Hill}
+- {id: sutaungpyei-spire, name: Spire of Mandalay Hill, at: [22.01492, 96.10748], turn: 183, rank: 4, evidence: standing,
+   shape: {kind: chedi, diameter: 16, height: 38, surface: gold}, phases: [[1910, now, whole]],
+   built: "about 1910", text: "The gilded stupa on the terraces of the hilltop. Its year here is a guess.", wiki: Mandalay_Hill}
+- {id: u-khanti, name: Hall of U Khanti, osm: w50535148, turn: 183, rank: 3, evidence: standing,
+   shape: {kind: pyatthat, width: 46, depth: 70, height: 16, tiers: 0, base: 3, wall: 6, roofs: 2, colour: ochre, flat: true}, phases: [[1912, now, whole]],
+   built: "about 1912", text: "The hermit U Khanti raised money for the stairs and halls all over the hill. The relics from Peshawar lay in this hall from 1923. Its year is approximate.", wiki: Mandalay_Hill}
+- {id: shweyattaw, name: Shweyattaw Buddha, osm: w50535140, turn: 200, rank: 2, evidence: standing,
+   shape: {kind: pyatthat, width: 22, depth: 24, height: 22, tiers: 5, base: 2, wall: 9, roofs: 1, side: 13, colour: gold}, phases: [[1860, now, whole]],
+   built: "about 1860", text: "A tall standing Buddha points at the city. Legend tells that he foretold here that a great city would stand at the foot of the hill in the 2,400th year of his faith, which was 1857.", wiki: Mandalay_Hill}
+- {id: chinthe-hill, name: Lions of Mandalay Hill, at: [22.00569, 96.10585], turn: 200, rank: 3, evidence: standing,
+   shape: {kind: chinthe, height: 9, gap: 21}, phases: [[1905, now, whole]],
+   built: "about 1905", text: "Two great chinthe guard the southern stair, the main way up. Four covered stairs climb the hill. The year is a guess.", wiki: Mandalay_Hill}
+- {id: hill-stair, name: Southern stair, at: [22.00790, 96.10610], turn: 190, rank: 4, evidence: standing,
+   shape: {kind: kondo, width: 7, depth: 60, height: 5, roof: gable, cover: tiles, walls: white, base: 0.6}, phases: [[1912, now, whole]],
+   built: "about 1912", text: "Roofs shade the stairs all the way up, with seats of masonry along them. Its year is a guess.", wiki: Mandalay_Hill}
+
+# The town of Mandalay
+- {id: mahamuni, name: Mahamuni Temple, osm: w202929653, turn: 93, rank: 1, evidence: standing,
+   shape: {kind: pyatthat, width: 44, depth: 44, height: 44, tiers: 5, base: 2, wall: 10, roofs: 3, side: 20, colour: gold, flat: true},
+   phases: [[1785, 1884, whole, {kind: pyatthat, width: 40, depth: 40, height: 40, tiers: 7, base: 2, wall: 8, roofs: 3, side: 18, colour: teak}], [1884, 1896, ruin], [1896, now, whole]],
+   built: "1785, rebuilt after 1884", text: "Bodawpaya's army carried off the holiest image of Arakan in 1784, and he built this temple for it. It burned in 1884. So much gold leaf has been put on the Buddha that it is said to be 15 centimetres thick. The earthquake of 2025 damaged the temple.", wiki: Mahamuni_Buddha_Temple}
+- {id: eindawya, name: Eindawya Pagoda, osm: w249658937, turn: 93, rank: 2, evidence: standing,
+   shape: {kind: chedi, diameter: 46, height: 35, surface: gold, redented: true}, phases: [[1847, now, whole]],
+   built: "1847", text: "Pagan Min built it on the site of the summer house he had as a prince, ten years before there was a city here. It is 35 metres high and gilded all over.", wiki: Eindawya_Pagoda}
+- {id: setkyathiha, name: Setkyathiha Pagoda, osm: w217519770, turn: 93, rank: 2, evidence: standing,
+   shape: {kind: chedi, diameter: 23, height: 28, surface: gold}, phases: [[1884, 1942, whole], [1951, now, whole]],
+   built: "1884", text: "Its great bronze Buddha was cast at Ava just before the war of 1824. It moved with the court to Amarapura and to Mandalay, each time as a war began. The year it was rebuilt after 1945 is a guess.", wiki: Setkyathiha_Pagoda}
+- {id: shwe-in-bin, name: Shwe In Bin Monastery, at: [21.96634, 96.06597], turn: 93, rank: 2, evidence: standing,
+   shape: {kind: pyatthat, width: 26, depth: 44, height: 23, tiers: 5, base: 2.6, wall: 5.5, roofs: 3, side: 10, ahead: 10, colour: teak}, phases: [[1895, now, whole]],
+   built: "1895", text: "A rich merchant of Chinese and Burmese family gave this monastery of teak, built by all the old rules.", wiki: Shweinbin_Monastery}
+- {id: thingaza, name: Thingaza Monastery, at: [21.97210, 96.06291], turn: 93, rank: 3, evidence: standing,
+   shape: {kind: pyatthat, width: 24, depth: 42, height: 19, tiers: 5, base: 2.4, wall: 5, roofs: 3, side: 9, ahead: 9, colour: teak}, phases: [[1861, now, whole]],
+   built: "1861", text: "King Mindon gave it to the abbot Thingaza. Its halls stand on 232 posts of teak.", wiki: Thingaza_Monastery}
+- {id: myadaung, name: Queen's Monastery, at: [21.96953, 96.07455], turn: 93, rank: 2, evidence: inferred,
+   shape: {kind: pyatthat, width: 28, depth: 50, height: 29, tiers: 7, base: 2.6, wall: 6, roofs: 3, side: 12, ahead: 12, colour: gold}, phases: [[1885, 1942, whole]],
+   built: "1885", text: "Myadaung, the gift of Queen Supayalat, was carved and gilded from top to bottom and only just finished when the kingdom ended. It was destroyed in the Second World War.", wiki: Myadaung_Monastery}
+- {id: salin, name: Salin Monastery, at: [22.00750, 96.09900], turn: 93, rank: 3, evidence: inferred,
+   shape: {kind: pyatthat, width: 26, depth: 44, height: 24, tiers: 5, base: 2.6, wall: 5.5, roofs: 3, side: 10, ahead: 10, colour: teak}, phases: [[1876, 1945, whole]],
+   built: "1870s", text: "The gift of the princess Salin Supaya, famous for its carvings, stood north of the walled city by the racecourse. The years and the exact place are approximate.", wiki: Salin_Monastery}
+- {id: taiktaw, name: Taiktaw Monastery, at: [21.99360, 96.11050], turn: 93, rank: 3, evidence: inferred,
+   shape: {kind: pyatthat, width: 28, depth: 46, height: 24, tiers: 5, base: 2.6, wall: 5.5, roofs: 3, side: 10, ahead: 10, colour: teak}, phases: [[1859, 1945, whole]],
+   built: "1859", text: "The head of all monks lived here, near the east gate. Its posts came from the palace of Amarapura. The exact place and the year it was lost are approximate.", wiki: Taiktaw_Monastery}
+- {id: yaw-mingyi, name: Yaw Mingyi Monastery, at: [22.00830, 96.10120], turn: 183, rank: 4, evidence: inferred,
+   shape: {kind: block, width: 40, depth: 22, height: 13, style: arches, roof: hip}, phases: [[1866, 1945, whole], [1945, now, ruin]],
+   built: "1866", text: "The minister Pho Hlaing had this brick monastery built like a hotel he had seen in Italy. Bombs burned out all but its walls. Its place is approximate.", wiki: Yaw_Mingyi_Monastery}
+- {id: sacred-heart, name: Sacred Heart Cathedral, osm: w332265130, turn: 93, rank: 2, evidence: standing,
+   shape: {kind: church, width: 17, depth: 34, height: 12, facade: true, tower: {x: 0, y: 16, side: 6, height: 27}}, phases: [[1890, 1942, whole], [1951, now, whole]],
+   built: "1873 to 1890", text: "The Catholic cathedral was consecrated on 8 December 1890. That it had to be rebuilt after 1945, and when, is a guess.", wiki: "Sacred_Heart_Cathedral,_Mandalay"}
+- {id: panthay-mosque, name: Panthay Mosque, at: [21.98010, 96.08330], turn: 273, rank: 3, evidence: standing,
+   shape: {kind: mosque, width: 18, depth: 22, height: 9, dome: 8, top: 17, colour: white, minarets: [{at: [8, -10], height: 19}, {at: [-8, -10], height: 19}]}, phases: [[1868, 1942, whole], [1950, now, whole]],
+   built: "1868", text: "The mosque of the Panthay, Muslims from Yunnan. Their sultan sent an envoy to have it built, and King Mindon gave them land to settle on. Its place is approximate, and that it was hit in 1942 is a guess.", wiki: Panthay}
+- {id: joon-mosque, name: Jumah Mosque, osm: w321916107, turn: 273, rank: 4, evidence: standing,
+   shape: {kind: mosque, width: 22, depth: 28, height: 11, dome: 9, top: 20, colour: white, minarets: [{at: [10, -13], height: 24}, {at: [-10, -13], height: 24}]}, phases: [[1900, now, whole]],
+   built: "date unknown", text: "One of some 40 mosques of the city. All were damaged in the earthquake of 2025, and ten fell. How this one fared is not known here.", wiki: 2025_Myanmar_earthquake}
+- {id: zegyo-clock, name: Clock Tower, osm: w46668203, turn: 93, rank: 2, evidence: standing,
+   shape: {kind: clock, side: 5, height: 21}, phases: [[1897, now, whole]],
+   built: "about 1897", text: "The clock tower by the great market was put up for the jubilee of Queen Victoria. Its year and height are approximate.", wiki: Zegyo_Market}
+- {id: zegyo, name: Zegyo Market, osm: w202676541, turn: 93, rank: 1, evidence: standing,
+   shape: {kind: block, width: 95, depth: 132, height: 13, style: concrete},
+   phases: [[1864, 1897, whole, {kind: hall, width: 95, depth: 132, height: 5, face: columns}], [1903, 1991, whole, {kind: hall, width: 95, depth: 132, height: 8, face: arches}], [1993, now, whole]],
+   built: "1860s, rebuilt in 1903 and the 1990s", text: "The great market of Upper Burma. The first one burned in 1897. An Italian, Count Calderari, designed the masonry halls of 1903, and a shopping centre in Chinese style took their place in the 1990s.", wiki: Zegyo_Market}
+- {id: general-hospital, name: General Hospital, at: [21.97745, 96.09171], turn: 3, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 130, depth: 60, height: 10, courts: 1, wing: 14, colour: brick, roof: tiles}, phases: [[1925, now, whole]],
+   built: "founded in 1887", text: "The British founded a hospital for Upper Burma in 1887. The year of the building shown is a guess. Today it has 1,500 beds.", wiki: Mandalay_General_Hospital}
+- {id: station-old, name: Mandalay Station, at: [21.97560, 96.08600], turn: 93, rank: 2, evidence: inferred,
+   shape: {kind: block, width: 90, depth: 18, height: 9, style: brick, roof: hip}, phases: [[1889, 1942, whole], [1948, 1995, whole]],
+   built: "1889", text: "The railway from Rangoon reached Mandalay in 1889. The shape of the old station is a guess.", wiki: Mandalay_Central_railway_station}
+- {id: station, name: Mandalay Central Station, at: [21.97688, 96.08600], turn: 93, rank: 2, evidence: standing,
+   shape: {kind: block, width: 100, depth: 60, height: 26, style: concrete}, phases: [[2000, now, whole]],
+   built: "about 2000", text: "Trains leave from under this block of seven storeys, which holds a hotel too. The year is approximate.", wiki: Mandalay_Central_railway_station}
+- {id: university, name: University of Mandalay, at: [21.95760, 96.09180], turn: 273, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 110, depth: 44, height: 11, courts: 1, wing: 12, colour: brick, roof: tiles}, phases: [[1925, now, whole]],
+   built: "1925", text: "Mandalay College opened in 1925 as a branch of the University of Rangoon. It has been a university of its own since 1958.", wiki: Mandalay_University}
+- {id: bahtoo, name: Bahtoo Stadium, osm: r9108224, turn: 3, rank: 3, evidence: standing,
+   shape: {kind: stadium, length: 152, width: 122, height: 9, field: [110, 74]}, phases: [[1955, now, whole]],
+   built: "1950s", text: "The stadium has 17,000 seats and the name of a colonel who turned his troops against the Japanese in Mandalay in March 1945. Its year is a guess.", wiki: Bahtoo_Stadium}
+- {id: thiri-stadium, name: Mandalar Thiri Stadium, at: [21.94349, 96.09880], turn: 3, rank: 3, evidence: standing,
+   shape: {kind: stadium, length: 230, width: 180, height: 18, field: [116, 80], roof: true}, phases: [[2013, now, whole]],
+   built: "2013", text: "Built for the Southeast Asian Games of 2013.", wiki: Mandalarthiri_Stadium}
+- {id: aung-san, name: Aung San statue, at: [21.98130, 96.09700], turn: 183, rank: 4, evidence: standing,
+   shape: {kind: statue, height: 9}, phases: [[1965, now, whole]],
+   built: "date unknown", text: "A statue of General Aung San, who led Burma towards independence and was murdered in 1947. Its place and its year are approximate.", wiki: Mandalay}
+- {id: city-hall, name: City Hall, at: [21.98131, 96.09819], turn: 183, rank: 4, evidence: standing,
+   shape: {kind: block, width: 60, depth: 26, height: 14, style: plaster, roof: hip}, phases: [[1958, now, whole]],
+   built: "date unknown", text: "The town hall south of the moat. Its year here is a guess.", wiki: Mandalay}
+- {id: diamond-plaza, name: Yadanabon Market, at: [21.97120, 96.08850], turn: 93, rank: 3, evidence: standing,
+   shape: {kind: block, width: 150, depth: 70, height: 26, style: glass}, phases: [[2003, 2008, whole, {kind: block, width: 150, depth: 70, height: 20, style: concrete}], [2012, now, whole]],
+   built: "2003, rebuilt after 2008", text: "A fire of 13 hours in February 2008 destroyed the market with its 1,558 shops. The two towers of Diamond Plaza and a new market took its place. The place and the year of rebuilding are approximate.", wiki: Yadanabon_Market}
+- {id: phaung-taw-oo, name: Phaung Taw Oo Pagoda, osm: w264564362, turn: 93, rank: 4, evidence: standing,
+   shape: {kind: chedi, diameter: 26, height: 24, surface: gold}, phases: [[1900, now, whole]],
+   built: "date unknown", text: "A pagoda west of the Mahamuni Temple. Its year here is a guess.", wiki: Mandalay}
+- {id: bodhigon, name: Bodhigon Pagoda, osm: w268007741, turn: 93, rank: 4, evidence: standing,
+   shape: {kind: chedi, diameter: 28, height: 27, surface: gold}, phases: [[1890, now, whole]],
+   built: "date unknown", text: "A pagoda in the east of the town. Its year here is a guess.", wiki: Mandalay}
+- {id: loka-sulamani, name: Loka Sulamani, at: [21.91257, 96.09638], turn: 183, rank: 4, evidence: standing,
+   shape: {kind: chedi, diameter: 40, height: 40, surface: gold}, phases: [[1995, now, whole]],
+   built: "date unknown", text: "A large walled pagoda in the new townships of the south. Its year here is a guess.", wiki: Mandalay}
+- {id: maha-withutayama, name: Maha Withutarama, at: [21.97348, 96.10398], turn: 183, rank: 4, evidence: standing,
+   shape: {kind: pyatthat, width: 30, depth: 44, height: 21, tiers: 3, base: 1.5, wall: 7, roofs: 2, side: 11, colour: ochre}, phases: [[1900, now, whole]],
+   built: "date unknown", text: "One of the large teaching monasteries of the town, where thousands of monks study. Its year here is a guess.", wiki: Mandalay}
+- {id: yankin, name: Yankin Hill Pagoda, at: [21.98820, 96.17000], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: chedi, diameter: 16, height: 20, surface: gold}, phases: [[1880, now, whole]],
+   built: "date unknown", text: "A pagoda on the hill of Yankin, east of the city. Place and year are approximate.", wiki: Mandalay}
+- {id: gawein-jetty, name: Gawein Jetty, at: [21.97121, 96.05598], turn: 273, rank: 4, evidence: standing,
+   shape: {kind: block, width: 50, depth: 12, height: 3, style: concrete}, phases: [[1960, now, whole]],
+   built: "date unknown", text: "Boats for Mingun, Bagan and Bhamo tie up along this bank. In 1885 the British steamers did too. The year of the jetty is a guess.", wiki: Mandalay}
+- {id: sky-villa, name: Sky Villa, at: [21.98190, 96.10750], turn: 183, rank: 2, evidence: inferred,
+   shape: {kind: block, width: 60, depth: 24, height: 42, style: flats}, phases: [[2022, 2025, whole], [2025, now, ruin]],
+   built: "about 2022", text: "A new block of flats twelve storeys high. It fell storey by storey in the earthquake of 28 March 2025, and 207 people died. Its place and its year are approximate.", wiki: 2025_Myanmar_earthquake}
+- {id: tv-tower, name: Mandalay telecom mast, at: [22.01619, 96.11246], turn: 183, rank: 4, evidence: standing,
+   shape: {kind: mast, diameter: 4, height: 50}, phases: [[1985, now, whole]],
+   built: "date unknown", text: "A mast on the eastern slope of Mandalay Hill. Its height and its year are guesses.", wiki: Mandalay_Hill}
+
+# Bridges
+- {id: ava-bridge, name: Ava Bridge, at: [21.87370, 95.99160], turn: 323.6, rank: 1, evidence: standing,
+   shape: {kind: bowstring, length: 1200, spans: 10, width: 10, deck: 17, height: 32},
+   phases: [[1934, 1942, whole], [1942, 1954, whole, {kind: bowstring, length: 1200, spans: 10, width: 10, deck: 17, height: 32, down: [5, 6]}], [1954, 2025, whole],
+            [2025, now, whole, {kind: bowstring, length: 1200, spans: 10, width: 10, deck: 17, height: 32, down: [3, 4, 5, 6, 7, 8]}]],
+   built: "1934", text: "For decades the only bridge over the Irrawaddy, with a railway and two roads. The British blew up its middle as they fell back in 1942, and it was rebuilt in 1954. Six of its ten spans fell in the earthquake of 28 March 2025.", wiki: "Ava_Bridge"}
+- {id: yadanabon-bridge, name: Yadanabon Bridge, at: [21.87650, 95.99680], turn: 297, rank: 2, evidence: standing,
+   shape: {kind: bowstring, length: 1711, spans: 11, width: 24, deck: 17, height: 42}, phases: [[2008, now, whole]],
+   built: "2008", text: "The new bridge just upstream of the old one was completed in 2008. Its arches here are a rough drawing.", wiki: Irrawaddy_Bridge}
