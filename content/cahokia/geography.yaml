@@ -1,0 +1,336 @@
+# Where Cahokia, St. Louis and the towns between them were built up and when, the waters that were filled or dug, the
+# fires, the ground that was cleared, squares, walls and the villages around. Places are latitude and longitude.
+# Everything here is drawn by hand from the descriptions in the articles that the stages name, from today's streets and
+# from the shapes in the ground, and is approximate. The old courses of the Mississippi and its lakes, and the edges of
+# every Native quarter, are estimates.
+
+# Parts of the city where houses take a look of their own (fabric.py, modern.py), in this order.
+zones:
+  # The first three streets of 1764 and the business streets behind them, to 18th Street.
+  downtown: &downtown [[38.6375, -90.1880], [38.6350, -90.1810], [38.6200, -90.1860], [38.6215, -90.2030], [38.6245, -90.2090], [38.6345, -90.2070]]
+  # Soulard, Lafayette Square and Benton Park, of red brick.
+  south: &south [[38.6215, -90.1880], [38.5930, -90.2010], [38.5880, -90.2210], [38.5950, -90.2300], [38.6200, -90.2250], [38.6225, -90.2050]]
+  # The north side: Old North, St. Louis Place, Hyde Park, JeffVanderLou.
+  north: &north [[38.6375, -90.1870], [38.6345, -90.2070], [38.6330, -90.2430], [38.6800, -90.2430], [38.6780, -90.2130], [38.6600, -90.1960]]
+  # Downtown East St. Louis and the streets around it.
+  eastside: &eastside [[38.6330, -90.1640], [38.6330, -90.1420], [38.6180, -90.1250], [38.6060, -90.1400], [38.6140, -90.1640]]
+
+# The quarters of the Native city and the villages before and after it, with the share of their lots that was built on in
+# each year. The three precincts and their sizes are known from digs; these outlines, and every house, are estimates.
+early:
+  # Hamlets of the Late Woodland time on the ridges by Cahokia Creek.
+  - {name: Hamlet by Cahokia Creek, lot: 700, levels: [[500, 0.2], [600, 0.35], [800, 0.4], [900, 0.5], [950, 0]],
+     area: [[38.66150, -90.06900], [38.66170, -90.06600], [38.65990, -90.06570], [38.65960, -90.06850]]}
+  - {name: Western hamlet, lot: 700, levels: [[500, 0.1], [650, 0.35], [900, 0.45], [950, 0]],
+     area: [[38.66080, -90.07700], [38.66090, -90.07400], [38.65900, -90.07380], [38.65890, -90.07680]]}
+  - {name: Eastern hamlet, lot: 700, levels: [[500, 0.1], [700, 0.3], [900, 0.45], [950, 0]],
+     area: [[38.66230, -90.05500], [38.66330, -90.05200], [38.66150, -90.05150], [38.66060, -90.05450]]}
+  - {name: Hamlet by Horseshoe Lake, lot: 800, levels: [[500, 0.2], [700, 0.35], [900, 0.4], [1040, 0.4], [1080, 0.1], [1200, 0]],
+     area: [[38.69450, -90.06500], [38.69500, -90.06150], [38.69250, -90.06100], [38.69200, -90.06450]]}
+  - {name: Hamlet by the river, lot: 800, levels: [[500, 0.2], [700, 0.3], [900, 0.4], [1000, 0]],
+     area: [[38.63050, -90.15600], [38.63100, -90.15250], [38.62850, -90.15200], [38.62800, -90.15550]]}
+  # The village of the late 900s, 35 to 70 hectares along the creek.
+  - {name: Village of the late 900s, lot: 420, levels: [[925, 0], [960, 0.35], [1000, 0.55], [1048, 0.6], [1052, 0]],
+     area: [[38.66170, -90.07650], [38.66130, -90.06380], [38.66250, -90.05300], [38.65950, -90.05200], [38.65850, -90.06300], [38.65880, -90.07600]]}
+  # The city after about 1050, on its new grid.
+  - {name: West of the plaza, lot: 400, slack: 5, levels: [[1049, 0], [1056, 0.45], [1100, 0.75], [1150, 0.65], [1200, 0.5], [1250, 0.28], [1300, 0.12], [1350, 0]],
+     area: [[38.66170, -90.08050], [38.66170, -90.06700], [38.65300, -90.06690], [38.65500, -90.07150], [38.65800, -90.07700]]}
+  - {name: The western edge, lot: 460, slack: 5, levels: [[1049, 0], [1060, 0.25], [1100, 0.5], [1150, 0.4], [1200, 0.25], [1250, 0.1], [1300, 0]],
+     area: [[38.66150, -90.09150], [38.66170, -90.08050], [38.65800, -90.07700], [38.65730, -90.08600]]}
+  - {name: North of the great mound, lot: 420, slack: 5, levels: [[1049, 0], [1056, 0.3], [1100, 0.5], [1200, 0.4], [1250, 0.2], [1300, 0]],
+     area: [[38.66250, -90.06680], [38.66300, -90.05900], [38.65800, -90.05850], [38.65790, -90.06600]]}
+  - {name: East of the plaza, lot: 400, slack: 5, levels: [[1049, 0], [1056, 0.4], [1100, 0.7], [1150, 0.6], [1200, 0.55], [1250, 0.3], [1300, 0.12], [1350, 0]],
+     area: [[38.66290, -90.05900], [38.66430, -90.04900], [38.65800, -90.04850], [38.65350, -90.05450], [38.65350, -90.05960], [38.65800, -90.05900]]}
+  - {name: South of the plaza, lot: 420, slack: 5, levels: [[1049, 0], [1060, 0.3], [1100, 0.55], [1150, 0.5], [1200, 0.35], [1250, 0.15], [1300, 0]],
+     area: [[38.65370, -90.06690], [38.65360, -90.05950], [38.64850, -90.05900], [38.64700, -90.06300], [38.64800, -90.06850]]}
+  # The precinct of East St. Louis, whose walled compound burned about 1160 to 1170.
+  - {name: East St. Louis precinct, lot: 420, slack: 5, levels: [[1045, 0], [1060, 0.35], [1100, 0.6], [1160, 0.55], [1172, 0.1], [1200, 0.05], [1250, 0]],
+     area: [[38.63400, -90.16000], [38.63450, -90.14300], [38.62350, -90.14200], [38.62200, -90.15700]]}
+  # Houses found where the new bridge was built, further north.
+  - {name: Northern quarter of East St. Louis, lot: 420, slack: 5, levels: [[1050, 0], [1070, 0.35], [1120, 0.5], [1170, 0.35], [1200, 0]],
+     area: [[38.64350, -90.16200], [38.64400, -90.14800], [38.63450, -90.14300], [38.63400, -90.16000]]}
+  # The precinct across the river, on the bluff of St. Louis.
+  - {name: St. Louis precinct, lot: 460, slack: 5, levels: [[1045, 0], [1060, 0.25], [1100, 0.45], [1170, 0.35], [1220, 0.15], [1280, 0]],
+     area: [[38.64600, -90.19000], [38.64550, -90.18480], [38.63250, -90.18380], [38.63250, -90.19000]]}
+  # A town of the Illinois near the French mission, whose houses were long and roofed with mats.
+  - {name: Village of the Cahokia and Tamaroa, lot: 620, levels: [[1640, 0], [1670, 0.3], [1700, 0.45], [1735, 0.3], [1752, 0.2], [1765, 0]],
+     area: [[38.57550, -90.18700], [38.57580, -90.18200], [38.57250, -90.18150], [38.57200, -90.18650]]}
+  - {name: Village below Monks Mound, lot: 620, levels: [[1700, 0], [1735, 0.3], [1750, 0.3], [1755, 0]],
+     area: [[38.65880, -90.06500], [38.65880, -90.06150], [38.65720, -90.06150], [38.65720, -90.06500]]}
+
+# Villages and farmsteads around the towns until the towns took them, as wide as twice `radius` metres. `kind` native has
+# houses of poles and thatch, french of upright logs, and the others of boards and brick.
+villages:
+  - {name: Mitchell mounds, kind: native, at: [38.75500, -90.08800], radius: 330, levels: [[1050, 0], [1120, 0.2], [1180, 0.45], [1230, 0.25], [1270, 0]]}
+  - {name: Farmsteads on the north ridge, kind: native, at: [38.68800, -90.05000], radius: 520, levels: [[950, 0], [1050, 0.08], [1150, 0.12], [1250, 0.06], [1330, 0]]}
+  - {name: Farmsteads south-west of the city, kind: native, at: [38.63700, -90.08800], radius: 600, levels: [[950, 0], [1050, 0.08], [1150, 0.12], [1250, 0.05], [1330, 0]]}
+  - {name: Farmsteads by the sloughs, kind: native, at: [38.61000, -90.10800], radius: 560, levels: [[900, 0], [1000, 0.06], [1100, 0.1], [1250, 0.05], [1330, 0]]}
+  - {name: Farmsteads by the bluff, kind: native, at: [38.63600, -90.04200], radius: 480, levels: [[900, 0], [1050, 0.1], [1150, 0.12], [1250, 0.06], [1330, 0]]}
+  - {name: Farmsteads on the road west, kind: native, at: [38.64800, -90.12000], radius: 460, levels: [[1040, 0], [1100, 0.14], [1160, 0.14], [1220, 0.03], [1300, 0]]}
+  - {name: Farmsteads by the lake, kind: native, at: [38.67800, -90.11800], radius: 420, levels: [[950, 0], [1080, 0.08], [1150, 0.1], [1250, 0.04], [1320, 0]]}
+  - {name: Farmsteads in the south, kind: native, at: [38.57900, -90.13000], radius: 480, levels: [[950, 0], [1080, 0.07], [1150, 0.1], [1250, 0.05], [1330, 0]]}
+  - {name: Upland village, kind: native, at: [38.66000, -89.98000], radius: 420, levels: [[950, 0], [1070, 0.12], [1130, 0.14], [1180, 0]]}
+  - {name: Upland farmsteads, kind: native, at: [38.59500, -90.00500], radius: 460, levels: [[950, 0], [1070, 0.1], [1130, 0.12], [1200, 0]]}
+  - {name: Cahokia, kind: french, at: [38.57050, -90.18950], radius: 520, levels: [[1698, 0], [1705, 0.12], [1740, 0.3], [1765, 0.25], [1800, 0.32], [1850, 0.25], [1900, 0.25], [1930, 0]]}
+  - {name: Illinoistown, at: [38.62350, -90.15900], radius: 300, levels: [[1797, 0], [1820, 0.15], [1845, 0.3], [1865, 0]]}
+  - {name: Brooklyn, at: [38.65850, -90.16600], radius: 380, levels: [[1829, 0], [1840, 0.15], [1875, 0.35], [1905, 0]]}
+  - {name: Venice, at: [38.67200, -90.17000], radius: 330, levels: [[1804, 0], [1841, 0.15], [1880, 0.35], [1905, 0]]}
+  - {name: Six Mile Prairie, at: [38.70500, -90.13800], radius: 560, levels: [[1801, 0], [1830, 0.06], [1890, 0.1], [1900, 0]]}
+  - {name: Collinsville, at: [38.67050, -89.98500], radius: 560, levels: [[1812, 0], [1840, 0.12], [1870, 0.3], [1905, 0]]}
+  - {name: Caseyville, at: [38.63700, -90.02700], radius: 380, levels: [[1845, 0], [1851, 0.15], [1880, 0.4], [1920, 0]]}
+  - {name: French Village, at: [38.58200, -90.04500], radius: 340, levels: [[1800, 0], [1830, 0.1], [1900, 0.2], [1940, 0]]}
+  - {name: Bremen, at: [38.66250, -90.19900], radius: 400, levels: [[1842, 0], [1850, 0.35], [1862, 0]]}
+  - {name: Lowell and Baden, at: [38.71300, -90.23000], radius: 380, levels: [[1850, 0], [1870, 0.15], [1900, 0.35], [1925, 0]]}
+
+# The ground with houses by each year. Houses stand along today's streets inside it from then on (fabric.py), and
+# today's houses inside it without a year of their own are older than those outside.
+growth:
+  - year: 1766
+    areas: [[[38.62850, -90.18700], [38.62820, -90.18250], [38.62100, -90.18500], [38.62130, -90.18950]]]
+  - year: 1780
+    areas: [[[38.63150, -90.18720], [38.63100, -90.18180], [38.61950, -90.18550], [38.62000, -90.19000]]]
+  - year: 1822
+    areas: [[[38.63450, -90.19250], [38.63350, -90.18150], [38.61750, -90.18650], [38.61850, -90.19550]]]
+  - year: 1841
+    areas: [[[38.64300, -90.19700], [38.64250, -90.18350], [38.61250, -90.18900], [38.61350, -90.20050], [38.63100, -90.20150]]]
+  - year: 1850
+    areas: [[[38.65300, -90.20150], [38.65300, -90.18600], [38.60500, -90.19250], [38.60400, -90.20900], [38.62000, -90.20900], [38.64200, -90.20900]]]
+  - year: 1862
+    areas: [[[38.66500, -90.20800], [38.66300, -90.19200], [38.59000, -90.20600], [38.59100, -90.21600], [38.62500, -90.22000], [38.65000, -90.21700]],
+            [[38.62900, -90.16400], [38.62850, -90.15500], [38.62150, -90.15500], [38.62050, -90.16400]]]
+  - year: 1876
+    areas: [[[38.67300, -90.21400], [38.67100, -90.19700], [38.58600, -90.21000], [38.58600, -90.22500], [38.62600, -90.23200], [38.66000, -90.22500]],
+            [[38.63050, -90.16600], [38.62800, -90.14700], [38.61500, -90.14900], [38.61550, -90.16500]]]
+  - year: 1892
+    areas: [[[38.67900, -90.21900], [38.67600, -90.20200], [38.57800, -90.21900], [38.57600, -90.24500], [38.67400, -90.24500]],
+            [[38.63050, -90.16600], [38.62900, -90.13500], [38.61100, -90.13400], [38.61000, -90.16200]]]
+  - year: 1906
+    areas: [[[38.68300, -90.22200], [38.67900, -90.20600], [38.57000, -90.22600], [38.56500, -90.24500], [38.68500, -90.24500]],
+            [[38.63200, -90.13500], [38.62700, -90.12000], [38.60700, -90.11700], [38.60500, -90.15800], [38.61000, -90.16200]],
+            # Brooklyn, Venice, Madison and Granite City.
+            [[38.66200, -90.17000], [38.66200, -90.16200], [38.65500, -90.16200], [38.65500, -90.17000]],
+            [[38.67700, -90.17400], [38.67800, -90.16400], [38.66800, -90.16400], [38.66800, -90.17200]],
+            [[38.68900, -90.16500], [38.69000, -90.15200], [38.67900, -90.15000], [38.67900, -90.16300]],
+            [[38.70900, -90.15600], [38.70900, -90.13700], [38.69800, -90.13900], [38.69800, -90.15600]],
+            [[38.67900, -89.99500], [38.67900, -89.97600], [38.66200, -89.97600], [38.66200, -89.99500]]]
+  - year: 1926
+    areas: [[[38.73500, -90.24500], [38.73000, -90.22000], [38.70500, -90.22800], [38.68500, -90.24500]],
+            [[38.62900, -90.13000], [38.62600, -90.10000], [38.59200, -90.09000], [38.59000, -90.13000], [38.59700, -90.15900], [38.60500, -90.15800]],
+            [[38.72500, -90.15000], [38.72500, -90.12000], [38.70200, -90.12500], [38.69800, -90.13900], [38.70900, -90.15600]],
+            # Fairmont City, grown around the smelter of 1912, and State Park Place beside the mounds.
+            [[38.65500, -90.10200], [38.65500, -90.08600], [38.64500, -90.08700], [38.64500, -90.10200]],
+            [[38.66150, -90.05050], [38.66150, -90.04100], [38.65100, -90.04100], [38.65100, -90.04900]],
+            [[38.64200, -90.03300], [38.64200, -90.02100], [38.63300, -90.02100], [38.63300, -90.03300]],
+            [[38.68800, -90.00000], [38.68800, -89.97000], [38.65800, -89.97000], [38.65800, -90.00000]]]
+  - year: 1950
+    areas: [[[38.76800, -90.24500], [38.76000, -90.21300], [38.73000, -90.22000], [38.73500, -90.24500]],
+            [[38.64000, -90.11000], [38.63500, -90.08000], [38.60000, -90.07500], [38.57500, -90.08000], [38.57500, -90.13500], [38.59000, -90.13000]],
+            [[38.74000, -90.14500], [38.74000, -90.10500], [38.70500, -90.10500], [38.70200, -90.12500]],
+            [[38.58000, -90.20500], [38.58000, -90.17500], [38.55500, -90.16500], [38.55500, -90.20500]],
+            [[38.60500, -90.07500], [38.60200, -90.05500], [38.57500, -90.05500], [38.57500, -90.08000]],
+            [[38.69500, -90.01000], [38.69500, -89.96000], [38.65000, -89.96000], [38.65000, -90.01000]]]
+
+# Great fires and storms: `rebuilt` is the share of the lots that were built on again, by `until`.
+fires:
+  # The fire of 17 May 1849, along the levee and west to Second Street and beyond.
+  - {name: The fire of 1849, year: 1849, until: 1854, rebuilt: 1.0,
+     area: [[38.62980, -90.18600], [38.62920, -90.18200], [38.62420, -90.18350], [38.62450, -90.18750]]}
+  # The tornado of 27 May 1896, from the south-west over Lafayette Square and Soulard to East St. Louis.
+  - {name: The tornado of 1896, year: 1896, until: 1903, rebuilt: 0.85,
+     area: [[38.61900, -90.22400], [38.62050, -90.20500], [38.62250, -90.18700], [38.61450, -90.18900], [38.61150, -90.20500], [38.61150, -90.22400]]}
+  - {name: The tornado of 1896 in East St. Louis, year: 1896, until: 1903, rebuilt: 0.9,
+     area: [[38.62900, -90.17200], [38.63000, -90.15500], [38.62300, -90.15500], [38.62200, -90.17200]]}
+  # Black neighbourhoods of East St. Louis that a white mob burned on 2 July 1917.
+  - {name: East St. Louis 1917, year: 1917, until: 1930, rebuilt: 0.55,
+     area: [[38.62250, -90.15900], [38.62250, -90.15150], [38.61550, -90.14800], [38.61500, -90.15700]]}
+
+# Quarters whose streets are gone, laid out again by rule between four corners (north-west, north-east, south-east,
+# south-west) in so many blocks across and down. The number of blocks and the lines of the streets are estimates.
+lost:
+  # The village of 1764 and the warehouses after it, forty blocks cleared from 1939 for the memorial.
+  - {name: The riverfront, from: 1764, to: 1940, across: 3, down: 12, zone: downtown,
+     corners: [[38.62930, -90.18680], [38.62900, -90.18270], [38.62050, -90.18520], [38.62090, -90.18970]]}
+  # Mill Creek Valley, a Black neighbourhood of 450 acres cleared from 1959.
+  - {name: Mill Creek Valley, from: 1862, to: 1960, across: 16, down: 5, zone: south,
+     corners: [[38.63350, -90.23200], [38.63050, -90.20950], [38.62550, -90.21000], [38.62750, -90.23250]]}
+  # The tenements of DeSoto-Carr, cleared for Pruitt-Igoe.
+  - {name: DeSoto-Carr, from: 1858, to: 1951, across: 8, down: 6, zone: north,
+     corners: [[38.64500, -90.21320], [38.64360, -90.20370], [38.63830, -90.20480], [38.63920, -90.21430]]}
+
+# Blocks of flats that are gone, in rows between four corners as in `lost`. `size` is the width, depth and height of one.
+estates:
+  - {name: Pruitt-Igoe, from: 1954, to: 1975, rows: 8, columns: 4, size: [52, 13, 32], turn: 17, style: slab,
+     corners: [[38.64470, -90.21270], [38.64340, -90.20420], [38.63870, -90.20530], [38.63970, -90.21380]]}
+
+# Waters of earlier ages. Each piece of `fills` was water until its year, from `from` if given. `dug` are waters of today
+# that came later. All of these are estimates.
+fills:
+  # Horseshoe Lake is an old bend of the Mississippi, and it was larger before the drains and levees.
+  - {name: The low ground around Horseshoe Lake, year: 1910, below: 123.4,
+     area: [[38.71200, -90.09000], [38.70800, -90.06500], [38.69500, -90.05200], [38.67800, -90.05200], [38.66900, -90.07500], [38.66900, -90.10500], [38.66000, -90.13500],
+            [38.66800, -90.14200], [38.69000, -90.12000], [38.70500, -90.11000]]}
+  # The slough that Cahokia Creek ran through, north of Monks Mound, and its way west and south to the Mississippi.
+  - {name: Cahokia Creek, year: 1920, width: 24, swing: 55,
+     line: [[38.76700, -90.10500], [38.75000, -90.10150], [38.74200, -90.08150], [38.73050, -90.07600], [38.72500, -90.06200], [38.72000, -90.04600], [38.70500, -90.03700],
+            [38.69000, -90.03850], [38.67600, -90.04300], [38.66750, -90.04900], [38.66420, -90.05600], [38.66330, -90.06300], [38.66250, -90.07200], [38.66330, -90.08300],
+            [38.66050, -90.09500], [38.65450, -90.10500], [38.64850, -90.11300], [38.64450, -90.12400], [38.64250, -90.13700], [38.63500, -90.14500], [38.62900, -90.15300],
+            [38.62750, -90.16500], [38.62100, -90.17000], [38.61000, -90.17150], [38.60000, -90.17800], [38.59000, -90.18800], [38.58200, -90.19700], [38.57500, -90.20800]]}
+  - {name: Canteen Creek, year: 1920, width: 12, swing: 40,
+     line: [[38.64100, -90.02700], [38.64800, -90.03600], [38.65600, -90.03900], [38.66600, -90.04700]]}
+  # Ponds where clay was dug for the mounds. The ground still shows them.
+  - {name: Borrow pits south of the plaza, from: 1060, year: 1400, below: 125.6,
+     area: [[38.65400, -90.06700], [38.65400, -90.06350], [38.64850, -90.06350], [38.64850, -90.06850], [38.65100, -90.06850]]}
+  - {name: Borrow pits in the west, from: 1060, year: 1400, below: 125.4,
+     area: [[38.65700, -90.07150], [38.65700, -90.06900], [38.65250, -90.06950], [38.65250, -90.07150]]}
+  - {name: Borrow pits in the east, from: 1100, year: 1400, below: 125.6,
+     area: [[38.65700, -90.05950], [38.65700, -90.05650], [38.65150, -90.05600], [38.65150, -90.05950]]}
+  # The mill pond west of the village, drained in 1851.
+  - {name: Chouteau's Pond, from: 1766, year: 1851,
+     area: [[38.61900, -90.19700], [38.62080, -90.19900], [38.62180, -90.20400], [38.62350, -90.21000], [38.62520, -90.21600], [38.62440, -90.21700], [38.62200, -90.21150],
+            [38.61980, -90.20600], [38.61830, -90.20000]]}
+  - {name: Mill Creek, from: 600, year: 1875, width: 9,
+     line: [[38.62600, -90.24500], [38.62500, -90.23000], [38.62420, -90.21800], [38.62150, -90.20500], [38.61850, -90.19700], [38.61700, -90.18900]]}
+  # The second channel of the Mississippi behind Bloody Island, from about 1798 until Lee's works closed it.
+  - {name: Channel behind Bloody Island, from: 1798, year: 1856, width: 190,
+     line: [[38.65150, -90.17900], [38.64300, -90.17400], [38.63300, -90.16900], [38.62300, -90.16850], [38.61400, -90.17600], [38.60900, -90.18300]]}
+  # The river was wider before the levees of the 19th and 20th centuries narrowed it.
+  - {name: The wide river at St. Louis, year: 1840,
+     area: [[38.66500, -90.18500], [38.66500, -90.17800], [38.64500, -90.17650], [38.62500, -90.17450], [38.60500, -90.18300], [38.59000, -90.20000], [38.59200, -90.20400],
+            [38.60700, -90.18900], [38.62500, -90.17900], [38.64500, -90.18000]]}
+  - {name: The Pittsburg lakes, year: 1905, below: 122.6,
+     area: [[38.60800, -90.12000], [38.60800, -90.07000], [38.57500, -90.07800], [38.56500, -90.10000], [38.57500, -90.11000], [38.59500, -90.09500]]}
+dug:
+  # The canal around the rapids of the Chain of Rocks, opened in 1953.
+  - {name: Chain of Rocks Canal, from: 1953, osm: [r4051889, r13586271]}
+# Today's waters that were there before anybody dug: the river, its old bends and sloughs. All others are pits of quarries
+# and of road builders, and count from `pits_from`, an estimate.
+natural: [r2647103, r12744345, w29224759, w29214399, w29214300, w29109867, w29109774, w237160827, w237597672, w237582063, w129282246, w237144712, r12744342]
+pits_from: 1962
+
+# Floods that covered the land for one season, as the ground below `level` metres in each area.
+floods:
+  - {name: The flood of about 1200, year: 1200, level: 124.6,
+     area: [[38.76700, -90.18000], [38.76700, -90.03000], [38.70000, -90.02500], [38.66300, -90.04300], [38.66300, -90.09000], [38.64000, -90.13000], [38.60000, -90.08000],
+            [38.57000, -90.08500], [38.53400, -90.15000], [38.53400, -90.24000], [38.57500, -90.21000], [38.62500, -90.17900], [38.68000, -90.18800], [38.72000, -90.21500]]}
+  - {name: The flood of 1844, year: 1844, level: 127.2,
+     area: [[38.76700, -90.18000], [38.76700, -90.01000], [38.70000, -90.01500], [38.65500, -90.02200], [38.62000, -90.04300], [38.58000, -90.07800], [38.55000, -90.11000],
+            [38.53400, -90.13000], [38.53400, -90.24000], [38.57500, -90.21000], [38.62500, -90.17900], [38.68000, -90.18800], [38.72000, -90.21500]]}
+
+# Squares and grounds without ordinary houses, in the years they were kept open.
+squares:
+  - {name: The Grand Plaza, from: 1050, to: 1275, area: [[38.65880, -90.06480], [38.65880, -90.06080], [38.65480, -90.06070], [38.65480, -90.06470]]}
+  - {name: The west plaza, from: 1050, to: 1175, area: [[38.65970, -90.06800], [38.65970, -90.06620], [38.65740, -90.06620], [38.65740, -90.06800]]}
+  - {name: The north plaza, from: 1050, to: 1200, area: [[38.66330, -90.06330], [38.66330, -90.06080], [38.66200, -90.06080], [38.66200, -90.06330]]}
+  - {name: The east plaza, from: 1200, to: 1300, area: [[38.66060, -90.05820], [38.66060, -90.05600], [38.65850, -90.05600], [38.65850, -90.05820]]}
+  - {name: The plaza of the woodhenges, from: 950, to: 1200, area: [[38.66060, -90.07620], [38.66060, -90.07400], [38.65920, -90.07400], [38.65920, -90.07620]]}
+  - {name: The plaza of East St. Louis, from: 1050, to: 1170, area: [[38.62980, -90.15300], [38.62980, -90.15080], [38.62800, -90.15080], [38.62800, -90.15300]]}
+  - {name: Place d'Armes, from: 1764, to: 1840, area: [[38.62480, -90.18510], [38.62480, -90.18400], [38.62400, -90.18420], [38.62400, -90.18530]]}
+  - {name: The levee of St. Louis, from: 1823, to: now, area: [[38.63400, -90.18190], [38.63400, -90.18130], [38.62000, -90.18450], [38.62000, -90.18520]]}
+  - {name: Kiener Plaza, from: 1962, to: now, area: [[38.62600, -90.19130], [38.62580, -90.19010], [38.62510, -90.19020], [38.62530, -90.19150]]}
+
+# Grass where nobody built houses, in the years it was kept open.
+open:
+  - {name: Lafayette Park, from: 1836, to: now, area: [[38.61780, -90.21830], [38.61740, -90.21380], [38.61440, -90.21420], [38.61480, -90.21870]]}
+  - {name: Arsenal, from: 1827, to: now, area: [[38.59400, -90.21180], [38.59400, -90.20600], [38.59000, -90.20800], [38.59000, -90.21150]]}
+  - {name: The memorial, from: 1940, to: now, area: [[38.62900, -90.18640], [38.62890, -90.18280], [38.62060, -90.18530], [38.62100, -90.18900]]}
+  - {name: Pruitt-Igoe, from: 1976, to: 2022, area: [[38.64500, -90.21320], [38.64360, -90.20370], [38.63830, -90.20480], [38.63920, -90.21430]]}
+  - {name: Cahokia Mounds, from: 1925, to: now, area: [[38.66250, -90.06650], [38.66250, -90.05900], [38.65830, -90.05900], [38.65830, -90.06650]]}
+
+bare: []
+gardens:
+  # Woods on the bluffs and by the river, thinned while the city lived from them (trees.py).
+  - {name: Orchards of the French village, spread: 260, from: 1720, to: 1860, area: [[38.57250, -90.19300], [38.57250, -90.18600], [38.56900, -90.18600], [38.56900, -90.19300]]}
+  - {name: Gardens behind the first streets of St. Louis, spread: 260, from: 1768, to: 1825, area: [[38.62900, -90.19300], [38.62900, -90.18900], [38.62000, -90.19150], [38.62000, -90.19500]]}
+forests: []
+
+# Walls. `points` are lines drawn by hand.
+walls:
+  # The palisade around the middle of Cahokia, some 3 km long with bastions, built about 1175 and rebuilt three times. Its
+  # eastern side is known from digs, and the rest is an estimate.
+  - &palisade {name: Palisade of Cahokia, from: 1175, to: 1275, width: 0.6, height: 4.5, surface: wood, towers: 28, tower: [4.5, 5, 0.8], around: [38.6575, -90.0628],
+     points: [[38.66290, -90.06500], [38.66280, -90.06000], [38.66130, -90.05890], [38.65850, -90.05880], [38.65550, -90.05890], [38.65360, -90.05960], [38.65310, -90.06300], [38.65340, -90.06620],
+              [38.65600, -90.06720], [38.65900, -90.06730], [38.66150, -90.06720], [38.66290, -90.06500]]}
+  # The walled compound of East St. Louis, which burned about 1160 to 1170.
+  - {name: Compound of East St. Louis, from: 1100, to: 1165, width: 0.5, height: 3.5, surface: wood, around: [38.6277, -90.1519],
+     points: [[38.62850, -90.15080], [38.62850, -90.14850], [38.62640, -90.14850], [38.62640, -90.15080], [38.62850, -90.15080]]}
+  # Ditches and a parapet around the village for the attack of May 1780, more than a mile long. The line is an estimate.
+  - {name: Entrenchments of St. Louis, from: 1780, to: 1795, width: 4, height: 1.8, surface: rampart, ditch: 4,
+     points: [[38.63130, -90.18330], [38.63050, -90.18850], [38.62600, -90.18980], [38.62250, -90.19080], [38.61920, -90.19050], [38.61880, -90.18680]]}
+  # The causeway from the plaza to Rattlesnake Mound, 18 metres wide and about 800 long.
+  - {name: Rattlesnake Causeway, from: 1000, to: now, width: 18, height: 0.8, surface: bank,
+     points: [[38.65200, -90.06295], [38.64500, -90.06340]]}
+aqueducts: []
+valley_bridges: []
+# Bridges that are gone, and those whose years the map lacks.
+bridges:
+  - {name: Poplar Street Bridge, at: [38.61801, -90.18273], bearing: 108, length: 665, width: 32, from: 1967, to: now, surface: concrete, clear: 27, span: 150}
+bridge_years: {}
+
+# Streets drawn by hand. Today's streets are the map's.
+streets:
+  # Ways of the Native city, along the edges of its plazas and out to the other precincts. Estimates.
+  - {name: The way along the creek, from: 900, to: 1350, width: 6, surface: earth,
+     points: [[38.65950, -90.09100], [38.65930, -90.08000], [38.65920, -90.06700], [38.65920, -90.06000], [38.65980, -90.05000]]}
+  - {name: The way west to the river, from: 1040, to: 1300, width: 5, surface: earth,
+     points: [[38.65950, -90.09100], [38.65300, -90.10000], [38.64500, -90.11500], [38.63700, -90.13200], [38.63000, -90.14500], [38.62700, -90.15600], [38.62600, -90.16600]]}
+  - {name: The way south, from: 1040, to: 1300, width: 4, surface: earth,
+     points: [[38.64400, -90.06350], [38.63700, -90.07000], [38.62400, -90.08300], [38.61000, -90.10300], [38.59000, -90.12000], [38.57500, -90.14000]]}
+  - {name: The way north to Mitchell, from: 1050, to: 1280, width: 4, surface: earth,
+     points: [[38.66300, -90.06200], [38.67000, -90.05500], [38.68800, -90.05200], [38.71000, -90.05600], [38.73000, -90.07000], [38.75500, -90.08800]]}
+  - {name: The way to the uplands, from: 1000, to: 1300, width: 4, surface: earth,
+     points: [[38.65980, -90.05000], [38.65700, -90.03800], [38.64900, -90.02800], [38.65300, -90.01000], [38.66000, -89.98000]]}
+  # The roads of the French and the first Americans.
+  - {name: The road from Cahokia to the ferry, from: 1700, to: 1910, width: 5, surface: earth,
+     points: [[38.57050, -90.18950], [38.58500, -90.18000], [38.60000, -90.17000], [38.61500, -90.16200], [38.62300, -90.16000]]}
+  - {name: The road to Kaskaskia, from: 1703, to: 1910, width: 5, surface: earth,
+     points: [[38.57050, -90.18950], [38.55500, -90.19000], [38.53500, -90.20500]]}
+  - {name: The road along the creek to the mounds, from: 1735, to: 1920, width: 4, surface: earth,
+     points: [[38.62300, -90.15900], [38.63100, -90.14300], [38.64000, -90.12500], [38.64800, -90.10500], [38.65700, -90.08500], [38.65920, -90.06500], [38.65800, -90.04500], [38.66300, -90.02000], [38.67000, -89.99000]]}
+  - {name: The road to Belleville, from: 1814, to: 1910, width: 5, surface: earth,
+     points: [[38.62300, -90.15900], [38.61600, -90.14000], [38.60700, -90.11000], [38.59800, -90.08000], [38.58200, -90.04500], [38.55500, -90.01500], [38.53500, -90.00000]]}
+  - {name: The King's highway to the north, from: 1770, to: 1870, width: 5, surface: earth,
+     points: [[38.63200, -90.18700], [38.65000, -90.19200], [38.66800, -90.20600], [38.69500, -90.22500], [38.73500, -90.24000]]}
+  - {name: The road to Carondelet, from: 1767, to: 1870, width: 5, surface: earth,
+     points: [[38.61900, -90.18900], [38.60500, -90.19900], [38.59000, -90.21300], [38.57500, -90.23000], [38.56300, -90.24500]]}
+opened: []
+
+# Names on the map of the city. `kind` is hill, quarter or water.
+quarters:
+  - {name: Mississippi River, at: [38.6400, -90.1785], kind: water, from: 600, to: now}
+  - {name: Mississippi River, at: [38.7200, -90.2020], kind: water, from: 600, to: now}
+  - {name: Mississippi River, at: [38.5750, -90.2150], kind: water, from: 600, to: now}
+  - {name: Horseshoe Lake, at: [38.6980, -90.0800], kind: water, from: 600, to: now}
+  - {name: Cahokia Creek, at: [38.6635, -90.0690], kind: water, from: 600, to: 1920}
+  - {name: Chouteau's Pond, at: [38.6222, -90.2075], kind: water, from: 1766, to: 1851}
+  - {name: Chain of Rocks Canal, at: [38.7250, -90.1720], kind: water, from: 1953, to: now}
+  - {name: American Bottom, at: [38.6250, -90.0950], kind: quarter, from: 1790, to: now}
+  - {name: Cahokia, at: [38.6590, -90.0660], kind: quarter, from: 1050, to: 1350}
+  - {name: The precinct of East St. Louis, at: [38.6285, -90.1510], kind: quarter, from: 1050, to: 1250}
+  - {name: The precinct of St. Louis, at: [38.6400, -90.1870], kind: quarter, from: 1050, to: 1280}
+  - {name: Mitchell, at: [38.7550, -90.0880], kind: quarter, from: 1100, to: 1270}
+  - {name: Cahokia Mounds, at: [38.6560, -90.0640], kind: quarter, from: 1809, to: now}
+  - {name: Cahokia, at: [38.5705, -90.1890], kind: quarter, from: 1699, to: now}
+  - {name: St. Louis, at: [38.6260, -90.1880], kind: quarter, from: 1764, to: 1939}
+  - {name: Downtown St. Louis, at: [38.6290, -90.1940], kind: quarter, from: 1939, to: now}
+  - {name: Laclede's Landing, at: [38.6310, -90.1838], kind: quarter, from: 1850, to: now}
+  - {name: Bloody Island, at: [38.6280, -90.1740], kind: quarter, from: 1800, to: 1880}
+  - {name: Soulard, at: [38.6060, -90.2070], kind: quarter, from: 1836, to: now}
+  - {name: Lafayette Square, at: [38.6165, -90.2160], kind: quarter, from: 1836, to: now}
+  - {name: Mill Creek Valley, at: [38.6295, -90.2200], kind: quarter, from: 1862, to: 1965}
+  - {name: Old North St. Louis, at: [38.6480, -90.1960], kind: quarter, from: 1844, to: now}
+  - {name: Hyde Park, at: [38.6640, -90.2060], kind: quarter, from: 1860, to: now}
+  - {name: The Ville, at: [38.6560, -90.2400], kind: quarter, from: 1880, to: now}
+  - {name: Midtown, at: [38.6370, -90.2330], kind: quarter, from: 1890, to: now}
+  - {name: Illinoistown, at: [38.6235, -90.1590], kind: quarter, from: 1797, to: 1861}
+  - {name: East St. Louis, at: [38.6200, -90.1500], kind: quarter, from: 1861, to: now}
+  - {name: National City, at: [38.6420, -90.1550], kind: quarter, from: 1873, to: 1997}
+  - {name: Brooklyn, at: [38.6585, -90.1660], kind: quarter, from: 1839, to: now}
+  - {name: Venice, at: [38.6720, -90.1700], kind: quarter, from: 1841, to: now}
+  - {name: Madison, at: [38.6830, -90.1550], kind: quarter, from: 1891, to: now}
+  - {name: Granite City, at: [38.7050, -90.1450], kind: quarter, from: 1896, to: now}
+  - {name: Fairmont City, at: [38.6500, -90.0950], kind: quarter, from: 1914, to: now}
+  - {name: State Park Place, at: [38.6570, -90.0450], kind: quarter, from: 1930, to: now}
+  - {name: Washington Park, at: [38.6300, -90.0930], kind: quarter, from: 1917, to: now}
+  - {name: Sauget, at: [38.5920, -90.1780], kind: quarter, from: 1926, to: now}
+  - {name: Collinsville, at: [38.6705, -89.9850], kind: quarter, from: 1812, to: now}
+  - {name: Caseyville, at: [38.6370, -90.0270], kind: quarter, from: 1849, to: now}

@@ -1,0 +1,705 @@
+# The landmarks of Pompeii, Herculaneum, Oplontis, Stabiae and the towns under Vesuvius (derivations/city/landmarks.py says what each
+# field means). Dates and sizes are from the articles named with each. The outlines of the houses are OpenStreetMap's, and their
+# courts and gardens are placed inside by rule. `floor` shows only the courts of a house, because the map has its walls.
+
+# The Forum and its buildings
+- {id: temple-of-jupiter, name: "Temple of Jupiter", at: [40.74995, 14.48451], turn: 163, rank: 1, evidence: excavated,
+   shape: {kind: temple, width: 17, depth: 37, podium: 3, column: 11, front: 6, standing: 5},
+   phases: [[150 BCE, 61, whole], [63, 79, ruin], [1817, now, ruin]], built: "about 150 BCE",
+   text: "The main temple of the town, for Jupiter and later also Juno and Minerva. Its high base holds the north end of the Forum. The earthquake of 62 brought it down, and in 79 it was still a ruin.", wiki: "Temple_of_Jupiter_(Pompeii)"}
+- {id: temple-of-apollo, name: "Temple of Apollo", at: [40.74931, 14.48432], turn: 163, rank: 1, evidence: excavated,
+   shape: {kind: temple, width: 14, depth: 25, podium: 2.5, column: 8, front: 6, around: true, standing: 3},
+   phases: [[120 BCE, 79, whole], [1817, now, ruin]], built: "6th century BCE, this building 2nd century BCE",
+   text: "The oldest great shrine of the town with the Doric one, from the 6th century BCE. A sundial was set up in its court under Augustus.", wiki: "it:Tempio_di_Apollo_(Pompei)"}
+- {id: court-of-apollo, name: "Court of the Temple of Apollo", at: [40.74921, 14.48442], turn: 163, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 34.7, depth: 51.6, height: 6, porch: 4.5},
+   phases: [[120 BCE, 79, whole], [1817, now, ruin]], built: "2nd century BCE",
+   text: "A walled court with 48 columns round the temple, beside the Forum.", wiki: "it:Tempio_di_Apollo_(Pompei)"}
+- {id: basilica, name: "Basilica", at: [40.74874, 14.48448], turn: 70, rank: 1, evidence: excavated,
+   shape: {kind: domus, width: 24, depth: 55, height: 11, colour: plaster, yards: [[0, 0, 9, 38]]},
+   phases: [[125 BCE, 79, whole], [1813, now, ruin]], built: "130 to 120 BCE",
+   text: "The hall for the court of law and for business, 55 metres long. Its brick columns were about 11 metres high. The seat of the judges stood at the far end.", wiki: "it:Basilica_(Pompei)"}
+- {id: macellum, name: "Macellum", at: [40.75009, 14.48511], turn: 250, rank: 1, evidence: excavated,
+   shape: {kind: domus, width: 35.2, depth: 45.3, height: 6, yards: [[0, 0, 21.8, 27.2]]},
+   phases: [[125 BCE, 79, whole], [1818, now, ruin]], built: "end of the 3rd century BCE, rebuilt 130 to 120 BCE",
+   text: "The food market, with a court, a round kiosk in its middle and shops around. Fish scales were found in its drain. It was dug out from 1818 to 1822.", wiki: "it:Macellum_(Pompei)"}
+- {id: lares, name: "Sanctuary of the Public Lares", at: [40.74977, 14.48505], turn: 250, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 18, depth: 21, height: 7, porch: 2},
+   phases: [[64, 79, whole], [1817, now, ruin]], built: "probably after 62",
+   text: "An open court with niches for statues on the Forum. Some think that it was built to win back the gods after the earthquake of 62.", wiki: "it:Santuario_dei_Lari_Pubblici"}
+- {id: temple-of-vespasian, name: "Temple of Vespasian", at: [40.7496, 14.4852], turn: 250, rank: 3, evidence: excavated,
+   shape: {kind: temple, width: 8, depth: 11, podium: 2, column: 6, front: 4, standing: 0},
+   phases: [[70, 79, whole], [1817, now, ruin]], built: "under Augustus or after 62",
+   text: "A small temple for the cult of the emperor, with a marble altar that shows the sacrifice of a bull. Its date is debated.", wiki: "it:Tempio_di_Vespasiano_(Pompei)"}
+- {id: eumachia, name: "Building of Eumachia", at: [40.74942, 14.48559], turn: 250, rank: 1, evidence: excavated,
+   shape: {kind: domus, width: 39.6, depth: 63.7, height: 8, yards: [[0, -4, 21.8, 36.9]]},
+   phases: [[10, 79, whole], [1814, now, ruin]], built: "between 7 BCE and about 22",
+   text: "The largest building on the Forum, paid for by the priestess Eumachia. What it was for is debated: a wool market, or a place for auctions. The fullers set up her statue in it.", wiki: "it:Edificio_di_Eumachia"}
+- {id: granai, name: "Granary of the Forum", at: [40.74964, 14.48417], turn: 70, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 26.7, depth: 23.7, height: 6},
+   phases: [[70, 79, whole], [1822, now, whole, {kind: block, width: 26.7, depth: 23.7, height: 4.5, style: arches}]], built: "after 62",
+   text: "A market hall that was perhaps not finished in 79. Today it is the store for finds from the digs, with jars, tables and casts of the dead.", wiki: "it:Foro_di_Pompei"}
+- {id: mensa-ponderaria, name: "Table of weights", at: [40.74946, 14.48427], turn: 70, rank: 4, evidence: excavated,
+   shape: {kind: block, width: 6, depth: 4, height: 3, style: arches},
+   phases: [[20 BCE, 79, whole], [1816, now, whole]], built: "2nd century BCE, changed under Augustus",
+   text: "A stone table with hollows, against which buyers could check the measures of the market.", wiki: "it:Foro_di_Pompei"}
+- {id: forum-arch-1, name: "Arch beside the Temple of Jupiter", at: [40.75013, 14.48456], turn: 163, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 7, depth: 3.5, height: 7.5, openings: 1},
+   phases: [[30, 79, whole], [1823, now, whole]], built: "1st century",
+   text: "One of the arches of brick at the north end of the Forum. It has lost its marble.", wiki: "it:Foro_di_Pompei"}
+- {id: forum-arch-2, name: "Arch north-east of the Forum", at: [40.74979, 14.48445], turn: 163, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 7, depth: 3.5, height: 7.5, openings: 1},
+   phases: [[30, 79, whole], [1823, now, whole]], built: "1st century",
+   text: "An arch of the first emperors’ time where the street from the north enters the Forum. It has lost its marble.", wiki: "it:Foro_di_Pompei"}
+- {id: forum-arch-3, name: "Arch of the Via di Mercurio", at: [40.75075, 14.48419], turn: 163, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 7, depth: 3.5, height: 7.5, openings: 1},
+   phases: [[30, 79, whole], [1823, now, whole]], built: "1st century",
+   text: "An arch over the street from the Forum to the north. Carts could not pass into the Forum.", wiki: "it:Foro_di_Pompei"}
+- {id: temple-fortuna, name: "Temple of Fortuna Augusta", at: [40.75071, 14.48441], turn: 250, rank: 2, evidence: excavated,
+   shape: {kind: temple, width: 9, depth: 22, podium: 2.5, column: 7, front: 4, standing: 0},
+   phases: [[3 BCE, 79, whole], [1823, now, ruin]], built: "13 to 2 BCE",
+   text: "Marcus Tullius, who had held the town’s highest offices, built this temple on his own land and with his own money.", wiki: "it:Tempio_della_Fortuna_Augusta"}
+- {id: temple-venus, name: "Temple of Venus", at: [40.7483, 14.48352], turn: 340, rank: 2, evidence: excavated,
+   shape: {kind: temple, width: 15, depth: 29, podium: 2.5, column: 9, front: 6, standing: 0},
+   phases: [[70 BCE, 61, whole], [63, 79, ruin], [1869, now, ruin]], built: "after 80 BCE",
+   text: "Venus was the goddess of Sulla’s colony. Her temple stood on a terrace over the coast. The earthquake of 62 damaged it badly, and a small chapel served while it was repaired.", wiki: "it:Tempio_di_Venere_(Pompei)"}
+- {id: antiquarium, name: "Antiquarium", at: [40.74814, 14.48331], turn: 160, rank: 3, evidence: standing,
+   shape: {kind: block, width: 17, depth: 46, height: 8, style: plaster},
+   phases: [[1861, 1943, whole], [1948, now, whole]], built: "1861, rebuilt 1948",
+   text: "The museum of the digs. Bombs destroyed the first one in the Second World War. After long years closed it opens again with finds from the town.", wiki: "it:Antiquarium_di_Pompei"}
+
+# Baths
+- {id: forum-baths, name: "Forum Baths", at: [40.75034, 14.48412], turn: 331, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 20, depth: 28.5, height: 7, gardens: [[4, -5.7, 10, 13]]},
+   phases: [[80 BCE, 79, whole], [1824, now, whole]], built: "about 80 BCE",
+   text: "Built in the first years of the colony, with separate parts for men and women. They were the only ones that worked in full after the earthquake of 62. Their vaults still stand.", wiki: "it:Terme_del_Foro_(Pompei)"}
+- {id: stabian-baths, name: "Stabian Baths", at: [40.75002, 14.48755], turn: 160, rank: 1, evidence: excavated,
+   shape: {kind: domus, width: 56.3, depth: 45.6, height: 6.5, yards: [[-6, -2, 32, 30]]},
+   phases: [[140 BCE, 79, whole], [1857, now, whole]], built: "2nd century BCE",
+   text: "The oldest baths of the town, with a court for exercise, a pool, and hot rooms for men and women. They stand on the main crossing.", wiki: "Stabian_Baths"}
+- {id: central-baths, name: "Central Baths", at: [40.75155, 14.48678], turn: 149, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 66.9, depth: 53.3, height: 7, yards: [[-14, -3, 38, 46]]},
+   phases: [[64, 79, ruin], [1878, now, ruin]], built: "after 62",
+   text: "A whole block was cleared for new and larger baths after the earthquake of 62. They were not finished in 79.", wiki: "it:Regio_IX_degli_scavi_archeologici_di_Pompei"}
+- {id: suburban-baths, name: "Suburban Baths", at: [40.74859, 14.48278], turn: 250, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 26, depth: 34, height: 8, yards: [[0, 9, 16, 9]]},
+   phases: [[15, 79, whole], [1988, now, ruin]], built: "early 1st century",
+   text: "Baths on a terrace outside the Marina Gate, with windows to the sea and a heated pool. They were found in 1958 and dug out from 1985 to 1988.", wiki: "it:Terme_Suburbane_(Pompei)"}
+- {id: republican-baths, name: "Republican Baths", at: [40.7491, 14.48732], turn: 59, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 28.3, depth: 22.7, height: 5},
+   phases: [[90 BCE, 30 BCE, whole], [1950, now, ruin]], built: "before the emperors (guess)",
+   text: "Small baths by the theatres, from before the time of the emperors. Their years here are a guess.", wiki: "it:Regio_VIII_degli_scavi_archeologici_di_Pompei"}
+
+# The theatres, the Triangular Forum and the temples by them
+- {id: large-theatre, name: "Large Theatre", at: [40.74885, 14.48837], turn: 146, rank: 1, evidence: excavated,
+   shape: {kind: cavea, diameter: 58, height: 13, orchestra: 18, angle: 180, stage: [40, 7, 8]},
+   phases: [[150 BCE, 79, whole], [1791, now, ruin]], built: "2nd century BCE",
+   text: "Seats for about 5,000 people in the slope of the hill, made in the Greek way and renewed under Augustus by the brothers Holconii.", wiki: "it:Teatro_Grande_(Pompei)"}
+- {id: small-theatre, name: "Small Theatre", at: [40.74885, 14.489], turn: 146, rank: 2, evidence: excavated,
+   shape: {kind: cavea, diameter: 28, height: 9, orchestra: 8, angle: 180, stage: [26, 5, 6], roof: true},
+   phases: [[78 BCE, 79, whole], [1795, now, ruin, {kind: cavea, diameter: 28, height: 8, orchestra: 8, angle: 180, stage: [26, 5, 3]}]], built: "80 to 75 BCE",
+   text: "A roofed theatre for music and poetry with about 1,300 seats, built in the first years of the colony.", wiki: "it:Teatro_Piccolo_(Pompei)"}
+- {id: quadriporticus, name: "Quadriporticus", at: [40.74835, 14.48887], turn: 326, rank: 2, evidence: excavated,
+   shape: {kind: court, width: 42, depth: 53, height: 6, porch: 6, ground: grass},
+   phases: [[80 BCE, 79, whole], [1794, now, whole]], built: "about 80 BCE",
+   text: "A square of columns behind the stage, for the audience between the plays. After 62 gladiators lived here. Their arms were found in the rooms around it.", wiki: "Quadriporticus"}
+- {id: triangular-forum, name: "Triangular Forum", at: [40.7485, 14.488], turn: 326, rank: 2, evidence: excavated,
+   shape: {kind: court, width: 44, depth: 88, height: 5, porch: 4, ground: grass, open: true},
+   phases: [[150 BCE, 79, whole], [1773, now, ruin]], built: "2nd century BCE",
+   text: "A terrace at the edge of the hill with a row of 95 columns, laid out round the old Doric temple.", wiki: "it:Foro_Triangolare"}
+- {id: doric-temple, name: "Doric Temple", at: [40.74828, 14.48799], turn: 146, rank: 1, evidence: excavated,
+   shape: {kind: greek, width: 20, depth: 29, step: 1.2, column: 4.6, front: 7, side: 11, stone: poros, painted: true, gap: [0, 1]},
+   phases: [[540 BCE, 90 BCE, whole], [90 BCE, 79, ruin], [1782, now, ruin]], built: "6th century BCE",
+   text: "The first stone temple of the town, for Hercules or Minerva, in the way of the Greeks. It was long given up in 79. Only its floor and some capitals are left.", wiki: "it:Tempio_Dorico_(Pompei)"}
+- {id: temple-of-isis, name: "Temple of Isis", at: [40.74914, 14.48822], turn: 58, rank: 1, evidence: excavated,
+   shape: {kind: temple, width: 8, depth: 12, podium: 1.8, column: 4.5, front: 4, standing: 4},
+   phases: [[100 BCE, 61, whole], [65, 79, whole], [1766, now, ruin]], built: "end of the 2nd century BCE, rebuilt after 62",
+   text: "The goddess of Egypt had her temple here. After the earthquake Numerius Popidius Celsinus paid for a new one. He was six years old, and his father, a freed slave, gained him a seat on the town council by it.", wiki: "Temple_of_Isis_(Pompeii)"}
+- {id: court-of-isis, name: "Court of the Temple of Isis", at: [40.74914, 14.48822], turn: 58, rank: 4, evidence: excavated,
+   shape: {kind: court, width: 21, depth: 28, height: 4.5, porch: 3.5},
+   phases: [[100 BCE, 61, whole], [65, 79, whole], [1766, now, ruin]], built: "2nd century BCE, rebuilt after 62",
+   text: "The court with its altar, a small house for the water of the Nile and rooms for the priests. Its find in 1764 made all Europe talk of Egypt.", wiki: "Temple_of_Isis_(Pompeii)"}
+- {id: samnite-palaestra, name: "Samnite Palaestra", at: [40.74903, 14.48795], turn: 58, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 14, depth: 26, height: 5, porch: 3},
+   phases: [[140 BCE, 79, whole], [1797, now, ruin]], built: "2nd century BCE",
+   text: "A small court where the young men of the Samnite town trained.", wiki: "it:Palestra_Sannitica"}
+- {id: temple-asclepius, name: "Temple of Asclepius", at: [40.74926, 14.48862], turn: 58, rank: 4, evidence: excavated,
+   shape: {kind: temple, width: 6, depth: 10, podium: 1.8, column: 4, front: 4, standing: 0},
+   phases: [[130 BCE, 79, whole], [1766, now, ruin]], built: "2nd century BCE",
+   text: "The smallest temple of the town, with a large altar of tuff in front of it. Whose it was is debated.", wiki: "it:Tempio_di_Asclepio"}
+
+# The east: games
+- {id: amphitheatre, name: "Amphitheatre", at: [40.75127, 14.49518], turn: 148, rank: 1, evidence: standing,
+   shape: {kind: amphitheatre, length: 135, width: 104, height: 13, arena: [67, 35], storeys: 1},
+   phases: [[70 BCE, 79, whole], [1815, now, whole]], built: "80 to 70 BCE",
+   text: "One of the first amphitheatres of stone, a gift of two officials of the colony, with room for perhaps 20,000. In 59 a fight between people of Pompeii and Nuceria ended in deaths, and the Senate closed it for ten years.", wiki: "Amphitheatre_of_Pompeii"}
+- {id: large-palaestra, name: "Large Palaestra", at: [40.75074, 14.49389], turn: 329, rank: 1, evidence: excavated,
+   shape: {kind: court, width: 141, depth: 107, height: 5.5, porch: 7, ground: grass},
+   phases: [[10 BCE, 79, whole], [1939, now, whole]], built: "end of the 1st century BCE",
+   text: "A field for sport and drill, 141 by 107 metres, with porches on three sides and a pool in the middle. Plane trees grew round it, and their roots left hollows.", wiki: "Large_Palaestra"}
+
+# Gates and towers of the wall
+- {id: porta-marina, name: "Marina Gate", at: [40.74865, 14.48307], turn: 250, rank: 1, evidence: standing,
+   shape: {kind: arch, width: 9, depth: 20, height: 8, openings: 1},
+   phases: [[290 BCE, 79, whole], [1863, now, whole]], built: "2nd to 1st century BCE",
+   text: "The gate to the sea, steep and vaulted, with one passage for people and one for animals.", wiki: "it:Porta_Marina"}
+- {id: porta-ercolano, name: "Herculaneum Gate", at: [40.75185, 14.48117], turn: 304, rank: 2, evidence: standing,
+   shape: {kind: arch, width: 14, depth: 16, height: 8, openings: 3},
+   phases: [[80 BCE, 79, whole], [1763, now, whole]], built: "after 80 BCE",
+   text: "The gate to the coast road, with three arches. The middle one was for carts. It was the last to be rebuilt, after Sulla’s siege.", wiki: "it:Regio_VI_degli_scavi_archeologici_di_Pompei"}
+- {id: porta-vesuvio, name: "Vesuvius Gate", at: [40.75338, 14.48406], turn: 332, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 9, depth: 14, height: 7, openings: 1},
+   phases: [[290 BCE, 79, whole], [1903, now, whole]], built: "3rd to 2nd century BCE",
+   text: "The highest gate, on the road to the farms of the mountain. The earthquake of 62 damaged it badly.", wiki: "it:Regio_VI_degli_scavi_archeologici_di_Pompei"}
+- {id: porta-nola, name: "Nola Gate", at: [40.75371, 14.49077], turn: 59, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 8, depth: 16, height: 8, openings: 1},
+   phases: [[290 BCE, 79, whole], [1812, now, whole]], built: "3rd century BCE",
+   text: "The gate to the road to Nola, with the head of a goddess on the key of its arch.", wiki: "Pompeii"}
+- {id: porta-sarno, name: "Sarno Gate", at: [40.75286, 14.49445], turn: 59, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 9, depth: 14, height: 7, openings: 1},
+   phases: [[290 BCE, 79, whole], [1814, now, whole]], built: "3rd to 2nd century BCE",
+   text: "The east gate at the end of the Via dell’Abbondanza.", wiki: "Pompeii"}
+- {id: porta-nocera, name: "Nocera Gate", at: [40.74942, 14.4935], turn: 149, rank: 3, evidence: standing,
+   shape: {kind: arch, width: 8, depth: 14, height: 8, openings: 1},
+   phases: [[290 BCE, 79, whole], [1952, now, whole]], built: "3rd to 2nd century BCE",
+   text: "The gate to Nuceria. Its road was lowered later, so that the walls look higher than they were.", wiki: "Pompeii"}
+- {id: porta-stabia, name: "Stabia Gate", at: [40.74825, 14.49001], turn: 153, rank: 2, evidence: standing,
+   shape: {kind: arch, width: 8, depth: 16, height: 8, openings: 1},
+   phases: [[290 BCE, 79, whole], [1851, now, whole]], built: "4th to 3rd century BCE",
+   text: "The oldest gate, at the lowest point of the town, on the road to the harbour and to Stabiae.", wiki: "Pompeii"}
+- {id: tower-i, name: "Tower I", at: [40.74815, 14.48751], turn: 340, rank: 4, evidence: excavated,
+   shape: {kind: tower, side: 12, height: 12},
+   phases: [[100 BCE, 79, whole], [1954, now, whole, {kind: block, width: 8, depth: 8, height: 5, style: brick}]], built: "before 89 BCE",
+   text: "One of the twelve towers that the town built into its wall before the war against Rome.", wiki: "it:Torre_di_Mercurio"}
+- {id: tower-ii, name: "Tower II", at: [40.74893, 14.49243], turn: 340, rank: 4, evidence: excavated,
+   shape: {kind: tower, side: 9, height: 12},
+   phases: [[100 BCE, 79, whole], [1954, now, whole, {kind: block, width: 8, depth: 8, height: 5, style: brick}]], built: "before 89 BCE",
+   text: "One of the twelve towers that the town built into its wall before the war against Rome.", wiki: "it:Torre_di_Mercurio"}
+- {id: tower-iii, name: "Tower III", at: [40.74995, 14.49439], turn: 340, rank: 4, evidence: excavated,
+   shape: {kind: tower, side: 9, height: 12},
+   phases: [[100 BCE, 79, whole], [1954, now, whole, {kind: block, width: 8, depth: 8, height: 5, style: brick}]], built: "before 89 BCE",
+   text: "One of the twelve towers that the town built into its wall before the war against Rome.", wiki: "it:Torre_di_Mercurio"}
+- {id: tower-iv, name: "Tower IV", at: [40.75046, 14.49525], turn: 340, rank: 4, evidence: excavated,
+   shape: {kind: tower, side: 9, height: 12},
+   phases: [[100 BCE, 79, whole], [1814, now, whole, {kind: block, width: 8, depth: 8, height: 5, style: brick}]], built: "before 89 BCE",
+   text: "One of the twelve towers that the town built into its wall before the war against Rome.", wiki: "it:Torre_di_Mercurio"}
+- {id: tower-v, name: "Tower V", at: [40.75099, 14.49609], turn: 340, rank: 4, evidence: excavated,
+   shape: {kind: tower, side: 9, height: 12},
+   phases: [[100 BCE, 79, whole], [1814, now, whole, {kind: block, width: 8, depth: 8, height: 5, style: brick}]], built: "before 89 BCE",
+   text: "One of the twelve towers that the town built into its wall before the war against Rome.", wiki: "it:Torre_di_Mercurio"}
+- {id: tower-vi, name: "Tower VI", at: [40.75195, 14.49538], turn: 340, rank: 4, evidence: excavated,
+   shape: {kind: tower, side: 9, height: 12},
+   phases: [[100 BCE, 79, whole], [1814, now, whole, {kind: block, width: 8, depth: 8, height: 5, style: brick}]], built: "before 89 BCE",
+   text: "One of the twelve towers that the town built into its wall before the war against Rome.", wiki: "it:Torre_di_Mercurio"}
+- {id: tower-vii, name: "Tower VII", at: [40.75345, 14.49289], turn: 340, rank: 4, evidence: excavated,
+   shape: {kind: tower, side: 9, height: 12},
+   phases: [[100 BCE, 79, whole], [1903, now, whole, {kind: block, width: 8, depth: 8, height: 5, style: brick}]], built: "before 89 BCE",
+   text: "One of the twelve towers that the town built into its wall before the war against Rome.", wiki: "it:Torre_di_Mercurio"}
+- {id: tower-viii, name: "Tower VIII", at: [40.75407, 14.4889], turn: 340, rank: 4, evidence: excavated,
+   shape: {kind: tower, side: 9, height: 12},
+   phases: [[100 BCE, 79, whole], [1903, now, whole, {kind: block, width: 8, depth: 8, height: 5, style: brick}]], built: "before 89 BCE",
+   text: "One of the twelve towers that the town built into its wall before the war against Rome.", wiki: "it:Torre_di_Mercurio"}
+- {id: tower-ix, name: "Tower IX", at: [40.7542, 14.48667], turn: 340, rank: 4, evidence: excavated,
+   shape: {kind: tower, side: 9, height: 12},
+   phases: [[100 BCE, 79, whole], [1903, now, whole, {kind: block, width: 8, depth: 8, height: 5, style: brick}]], built: "before 89 BCE",
+   text: "One of the twelve towers that the town built into its wall before the war against Rome.", wiki: "it:Torre_di_Mercurio"}
+- {id: tower-x, name: "Tower X", at: [40.75315, 14.48364], turn: 340, rank: 4, evidence: excavated,
+   shape: {kind: tower, side: 9, height: 12},
+   phases: [[100 BCE, 79, whole], [1812, now, whole, {kind: block, width: 8, depth: 8, height: 5, style: brick}]], built: "before 89 BCE",
+   text: "One of the twelve towers that the town built into its wall before the war against Rome.", wiki: "it:Torre_di_Mercurio"}
+- {id: tower-xi, name: "Tower of Mercury", at: [40.75275, 14.48286], turn: 340, rank: 2, evidence: excavated,
+   shape: {kind: tower, side: 9, height: 14},
+   phases: [[100 BCE, 79, whole], [1812, now, whole]], built: "before 89 BCE",
+   text: "A tower of three floors at the end of the Via di Mercurio, from which the whole town can be seen. It was one of twelve that were built before the war against Rome.", wiki: "it:Torre_di_Mercurio"}
+- {id: tower-xii, name: "Tower XII", at: [40.75236, 14.48211], turn: 340, rank: 4, evidence: excavated,
+   shape: {kind: tower, side: 9, height: 12},
+   phases: [[100 BCE, 79, whole], [1812, now, whole, {kind: block, width: 8, depth: 8, height: 5, style: brick}]], built: "before 89 BCE",
+   text: "One of the twelve towers that the town built into its wall before the war against Rome.", wiki: "it:Torre_di_Mercurio"}
+- {id: castellum-aquae, name: "Castellum Aquae", at: [40.75322, 14.48416], turn: 153, rank: 2, evidence: excavated,
+   shape: {kind: block, width: 15, depth: 12, height: 6, style: brick},
+   phases: [[20 BCE, 79, whole], [1902, now, whole]], built: "under Augustus",
+   text: "The house at the highest point of the town where the water of the aqueduct was shared out into three pipes, probably for the fountains, the baths and the houses of those who paid.", wiki: "it:Regio_VI_degli_scavi_archeologici_di_Pompei"}
+
+# Houses in the north-west, Regio VI
+- {id: house-of-the-faun, name: "House of the Faun", at: [40.75137, 14.48454], turn: 152, rank: 1, evidence: excavated,
+   shape: {kind: domus, width: 33.9, depth: 85.1, height: 7, colour: tuff, atria: [[-7.5, 25.4, 6.4, 10.4], [8.1, 25.4, 4.8, 8.3]], gardens: [[0, 4.3, 25.9, 23.9], [0, -24.1, 25.9, 23.9]]},
+   phases: [[180 BCE, 79, whole], [1832, now, floor]], built: "about 180 BCE",
+   text: "The largest house of the town, with two atria and two gardens, nearly 3,000 square metres. The mosaic of Alexander fighting the king of Persia lay in it, and the small bronze faun that gives its name.", wiki: "House_of_the_Faun"}
+- {id: house-of-the-vettii, name: "House of the Vettii", at: [40.7521, 14.48457], turn: 240, rank: 1, evidence: excavated,
+   shape: {kind: domus, width: 34.4, depth: 30.7, height: 6, atria: [[0, 7.2, 8, 7.7]], gardens: [[0, -6, 26.4, 10.7]]},
+   phases: [[90 BCE, 79, whole], [1895, now, ruin]], built: "2nd to 1st century BCE, painted after 62",
+   text: "The house of Aulus Vettius Conviva and Aulus Vettius Restitutus, freed slaves who grew rich. Its rooms hold some of the best paintings of the last years. It was dug out in 1894 and 1895.", wiki: "House_of_the_Vettii"}
+- {id: house-of-the-tragic-poet, name: "House of the Tragic Poet", at: [40.75074, 14.48382], turn: 151, rank: 1, evidence: excavated,
+   shape: {kind: domus, width: 15, depth: 24.9, height: 6, atria: [[0, 6, 4.5, 5.9]], gardens: [[0, -4.7, 7, 7.5]], upper: [0, 10.5, 12, 3.5, 2.8]},
+   phases: [[130 BCE, 79, whole], [1825, now, ruin]], built: "2nd century BCE",
+   text: "A small house with fine pictures from the stories of Troy. The mosaic of a dog on a chain at its door says CAVE CANEM, beware of the dog.", wiki: "House_of_the_Tragic_Poet"}
+- {id: house-of-the-surgeon, name: "House of the Surgeon", at: [40.7516, 14.4819], turn: 250, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 17, depth: 34, height: 6, colour: tuff, atria: [[0, 8.9, 5.1, 6.6]], gardens: [[0, -5.7, 9, 14.6]]},
+   phases: [[200 BCE, 79, whole], [1771, now, floor]], built: "about 200 BCE",
+   text: "One of the oldest houses to be seen, with a front of great blocks. Instruments for operations were found in it. Digs under its floor showed that it is younger than was long thought.", wiki: "House_of_the_Surgeon"}
+- {id: house-of-sallust, name: "House of Sallust", at: [40.75119, 14.48261], turn: 250, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 24.2, depth: 24.5, height: 6, atria: [[0, 5.7, 7.3, 6.1]], gardens: [[0, -4.8, 16.2, 6.9]], upper: [0, 10.3, 19.4, 3.5, 2.8]},
+   phases: [[280 BCE, 79, whole], [1809, now, ruin]], built: "4th to 3rd century BCE, enlarged in the 2nd",
+   text: "An old house of the Samnite town that was an inn at the end, with a bakery and a bar on the street. A bomb hit it in the Second World War, and it was restored in 1970.", wiki: "House_of_Sallust"}
+- {id: house-of-pansa, name: "House of Pansa", at: [40.75083, 14.48338], turn: 151, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 29.3, depth: 69.6, height: 6, atria: [[0, 19.9, 8, 10.4]], gardens: [[0, 2, 21.3, 17.2], [0, -19.7, 21.3, 17.2]]},
+   phases: [[130 BCE, 79, whole], [1814, now, floor]], built: "2nd century BCE",
+   text: "A house that fills a whole block, with a garden behind. In its last years Cnaeus Alleius Nigidius Maius let out flats and shops in it.", wiki: "it:Regio_VI_degli_scavi_archeologici_di_Pompei"}
+- {id: house-of-meleager, name: "House of Meleager", at: [40.75238, 14.48342], turn: 250, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 36.7, depth: 30.7, height: 6, atria: [[0, 7.2, 8, 7.7]], gardens: [[0, -6, 28.7, 10.7]]},
+   phases: [[120 BCE, 79, whole], [1830, now, floor]], built: "2nd century BCE",
+   text: "Named after a picture of the hunter Meleager by the door. Its garden court had a pool with stairs of water.", wiki: "it:Regio_VI_degli_scavi_archeologici_di_Pompei"}
+- {id: house-of-the-dioscuri, name: "House of the Dioscuri", at: [40.75178, 14.48382], turn: 250, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 36, depth: 44, height: 6, atria: [[-7.9, 10.6, 6.4, 10.4], [8.6, 10.6, 4.8, 8.3]], gardens: [[0, -8.3, 28, 19.4]]},
+   phases: [[120 BCE, 79, whole], [1829, now, ruin]], built: "three houses, joined under Augustus",
+   text: "Three houses made into one, with an atrium of twelve columns. Castor and Pollux were painted by the door.", wiki: "it:Casa_dei_Dioscuri"}
+- {id: house-of-apollo, name: "House of Apollo", at: [40.7524, 14.48286], turn: 70, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 28.8, depth: 25.7, height: 6, atria: [[0, 6, 8, 6.4]], gardens: [[0, -5, 20.8, 7.7]]},
+   phases: [[60 BCE, 79, whole], [1838, now, floor]], built: "1st century BCE",
+   text: "A house against the town wall with a garden room of mosaics. A statue of Apollo gave it its name.", wiki: "it:Regio_VI_degli_scavi_archeologici_di_Pompei"}
+- {id: house-of-the-labyrinth, name: "House of the Labyrinth", at: [40.75205, 14.48411], turn: 151, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 31.1, depth: 61.1, height: 6, colour: tuff, atria: [[-6.8, 16.8, 6.4, 10.4], [7.5, 16.8, 4.8, 8.3]], gardens: [[0, -9.5, 23.1, 34.1]]},
+   phases: [[120 BCE, 79, whole], [1834, now, floor]], built: "Samnite, changed about 70 to 60 BCE",
+   text: "A large house with two atria, its own baths and a bakery. Its mosaic shows Theseus and the Minotaur in the labyrinth.", wiki: "it:Casa_del_Labirinto"}
+- {id: house-of-the-large-fountain, name: "House of the Large Fountain", at: [40.75112, 14.48366], turn: 70, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 19.8, depth: 26.9, height: 6, atria: [[0, 6.3, 5.9, 6.7]], gardens: [[0, -5.2, 11.8, 8.4]]},
+   phases: [[100 BCE, 79, whole], [1827, now, floor]], built: "2nd century BCE",
+   text: "Its garden has a fountain in a niche, covered with bits of coloured glass, shells and marble masks.", wiki: "House_of_the_Small_Fountain"}
+- {id: house-of-the-anchor, name: "House of the Anchor", at: [40.75119, 14.48417], turn: 70, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 25.8, depth: 26.2, height: 6, atria: [[0, 6.2, 7.7, 6.5]], gardens: [[0, -5.1, 17.8, 8]]},
+   phases: [[80 BCE, 79, whole], [1830, now, floor]], built: "2nd to 1st century BCE",
+   text: "An anchor in the mosaic by its door gives the name. Its garden lies a floor lower, with niches round it.", wiki: "it:Regio_VI_degli_scavi_archeologici_di_Pompei"}
+- {id: house-of-the-gilded-cupids, name: "House of the Gilded Cupids", at: [40.75185, 14.48494], turn: 240, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 24, depth: 36, height: 6, atria: [[0, 8.5, 7.2, 9]], gardens: [[0, -7, 16, 14]]},
+   phases: [[90 BCE, 79, whole], [1904, now, floor]], built: "3rd to 2nd century BCE, two houses in one",
+   text: "Its garden with marble reliefs and masks looked like a small theatre. Cupids on gold leaf under glass decorated a bedroom.", wiki: "it:Casa_degli_Amorini_Dorati"}
+- {id: house-of-leda, name: "House of Leda and the Swan", at: [40.75298, 14.48471], turn: 70, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 9.2, depth: 11.4, height: 6, atria: [[0, 0.8, 3, 2.9]]},
+   phases: [[60 BCE, 79, whole], [2019, now, ruin]], built: "1st century BCE",
+   text: "A picture of Leda with the swan came to light in a bedroom in 2018, at the edge of the part not dug out.", wiki: "Leda_and_the_Swan"}
+
+# Houses in the middle, Regio VII, VIII and IX
+- {id: lupanar, name: "Lupanar", at: [40.75029, 14.48679], turn: 250, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 9, depth: 14, height: 4, upper: [0, 0, 10, 14, 2.8]},
+   phases: [[50 BCE, 79, whole], [1862, now, whole]], built: "1st century BCE",
+   text: "The brothel of the town, two floors of small rooms with beds of stone. Names and messages are scratched into the walls. Most of the women who worked here were slaves.", wiki: "Lupanar_(Pompeii)"}
+- {id: house-of-the-coloured-capitals, name: "House of the Coloured Capitals", at: [40.75077, 14.48534], turn: 328, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 25.3, depth: 57, height: 6, atria: [[0, 15.6, 7.6, 9.9]], gardens: [[0, 0.6, 17.3, 12.1], [0, -16, 17.3, 12.1]]},
+   phases: [[130 BCE, 79, whole], [1834, now, ruin]], built: "2nd century BCE",
+   text: "A house through a whole block, with two gardens between columns.", wiki: "it:Regio_VII_degli_scavi_archeologici_di_Pompei"}
+- {id: house-of-the-figured-capitals, name: "House of the Figured Capitals", at: [40.75077, 14.485], turn: 328, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 20.2, depth: 42.2, height: 6, atria: [[0, 11.3, 6.1, 7.9]], gardens: [[0, -6.9, 12.2, 20.4]]},
+   phases: [[130 BCE, 79, whole], [1833, now, ruin]], built: "2nd century BCE",
+   text: "Its door had capitals with a man and a woman, a satyr and a maenad.", wiki: "it:Regio_VII_degli_scavi_archeologici_di_Pompei"}
+- {id: house-of-the-black-wall, name: "House of the Black Wall", at: [40.75074, 14.48482], turn: 328, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 13.7, depth: 32.2, height: 6, atria: [[0, 8.9, 4.1, 5.3]], gardens: [[0, -4.9, 7.7, 14.3]]},
+   phases: [[100 BCE, 79, whole], [1833, now, ruin]], built: "2nd century BCE",
+   text: "A dining room with black walls gives the name. Bombs destroyed part of it in 1943.", wiki: "it:Regio_VII_degli_scavi_archeologici_di_Pompei"}
+- {id: house-of-popidius-priscus, name: "House and bakery of Popidius Priscus", at: [40.75072, 14.48594], turn: 240, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 39.7, depth: 26.4, height: 6, atria: [[0, 6.2, 8, 6.6]], gardens: [[0, -5.1, 31.7, 8.1]]},
+   phases: [[100 BCE, 79, whole], [1862, now, floor]], built: "2nd century BCE",
+   text: "A house with a large bakery beside it, where four mills of lava still stand. Donkeys or slaves turned them.", wiki: "it:Regio_VII_degli_scavi_archeologici_di_Pompei"}
+- {id: house-of-joseph-ii, name: "House of Joseph II", at: [40.74841, 14.48748], turn: 343, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 21.5, depth: 33.7, height: 6, atria: [[0, 7.9, 6.5, 8.4]], gardens: [[0, -6.6, 13.5, 12.6]]},
+   phases: [[120 BCE, 79, whole], [1885, now, ruin]], built: "2nd century BCE",
+   text: "A house on three levels down the slope. It has more than a thousand square metres and was dug in stages from 1750 to 1928.", wiki: "it:Regio_VIII_degli_scavi_archeologici_di_Pompei"}
+- {id: house-of-the-geometric-mosaics, name: "House of the Geometric Mosaics", at: [40.74837, 14.4852], turn: 343, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 43.3, depth: 42, height: 6, atria: [[-9.5, 9.9, 6.4, 10.4], [10.4, 9.9, 4.8, 8.3]], gardens: [[0, -8.1, 35.3, 17.7]]},
+   phases: [[150 BCE, 79, whole], [1826, now, floor]], built: "3rd to 2nd century BCE",
+   text: "Two old houses joined into one of over sixty rooms, on terraces over the wall.", wiki: "it:Regio_VIII_degli_scavi_archeologici_di_Pompei"}
+- {id: house-of-marcus-lucretius, name: "House of Marcus Lucretius", at: [40.751, 14.4869], turn: 240, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 18, depth: 34, height: 6, atria: [[0, 8.7, 5.4, 7]], gardens: [[0, -5.9, 10, 14.2]]},
+   phases: [[100 BCE, 79, whole], [1847, now, ruin]], built: "2nd century BCE",
+   text: "The house of a priest of Mars, with a small garden full of marble animals. It was dug out in 1846 and 1847.", wiki: "it:Casa_di_Marco_Lucrezio"}
+- {id: house-of-the-centenary, name: "House of the Centenary", at: [40.75205, 14.48798], turn: 149, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 44.3, depth: 72.1, height: 6, atria: [[-9.7, 20.8, 6.4, 10.4], [10.6, 20.8, 4.8, 8.3]], gardens: [[0, -10.2, 36.3, 43.6]]},
+   phases: [[150 BCE, 79, whole], [1880, now, ruin]], built: "mid-2nd century BCE",
+   text: "Found in 1879, 1,800 years after the eruption. It has two atria, baths and a fountain room. A picture shows a green mountain with vines and Bacchus, perhaps Vesuvius before 79.", wiki: "House_of_the_Centenary"}
+- {id: house-of-obellius-firmus, name: "House of Obellius Firmus", at: [40.75258, 14.48916], turn: 149, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 34.2, depth: 66.7, height: 6, atria: [[-7.5, 18.8, 6.4, 10.4], [8.2, 18.8, 4.8, 8.3]], gardens: [[0, -9.9, 26.2, 39]]},
+   phases: [[120 BCE, 79, whole], [1905, now, ruin]], built: "Samnite, 3rd to 2nd century BCE",
+   text: "A large old house of an official, with two doors, two atria and an upper floor.", wiki: "it:Regio_IX_degli_scavi_archeologici_di_Pompei"}
+- {id: house-of-julius-polybius, name: "House of Julius Polybius", at: [40.75057, 14.48894], turn: 149, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 20, depth: 34, height: 6, atria: [[0, 8.3, 6, 7.8]], gardens: [[0, -6.3, 12, 13.4]], upper: [0, 14.4, 16, 4.8, 2.8]},
+   phases: [[180 BCE, 79, whole], [1978, now, ruin]], built: "3rd to 2nd century BCE",
+   text: "An old house on the main street with painted election notices. Casts of its cupboards and doors were made.", wiki: "it:Regio_IX_degli_scavi_archeologici_di_Pompei"}
+- {id: house-of-the-chaste-lovers, name: "House of the Chaste Lovers", at: [40.75091, 14.48962], turn: 149, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 22, depth: 36, height: 6, atria: [[0, 8.7, 6.6, 8.6]], gardens: [[0, -6.8, 14, 14.4]], upper: [0, 15.3, 17.6, 5, 2.8]},
+   phases: [[80 BCE, 79, whole], [1987, now, ruin]], built: "2nd to 1st century BCE",
+   text: "A bakery with mills, an oven and a room for dinners. Painters were at work in the next house when the eruption came.", wiki: "it:Regio_IX_degli_scavi_archeologici_di_Pompei"}
+
+# Houses in the north, Regio V
+- {id: house-of-the-silver-wedding, name: "House of the Silver Wedding", at: [40.75249, 14.48649], turn: 240, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 35.3, depth: 51.1, height: 8, atria: [[0, 13.2, 8, 10.4]], gardens: [[0, -8.8, 27.3, 25.5]]},
+   phases: [[280 BCE, 79, whole], [1893, now, ruin]], built: "2nd century BCE",
+   text: "A house with a high atrium on four columns, its own baths and two gardens. It was dug out in 1893, the year of the silver wedding of King Umberto and Queen Margherita.", wiki: "House_of_the_Silver_Wedding"}
+- {id: house-of-caecilius-iucundus, name: "House of Caecilius Iucundus", at: [40.75208, 14.48603], turn: 240, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 20.9, depth: 30.6, height: 6, atria: [[0, 7.2, 6.3, 7.7]], gardens: [[0, -6, 12.9, 10.7]]},
+   phases: [[180 BCE, 79, whole], [1875, now, ruin]], built: "3rd to 2nd century BCE",
+   text: "The house of a banker, whose 154 wax tablets with receipts were found in 1875. Two reliefs in it showed the earthquake of 62.", wiki: "it:Casa_di_Lucio_Cecilio_Giocondo"}
+- {id: house-of-the-greek-epigrams, name: "House of the Greek Epigrams", at: [40.75227, 14.4858], turn: 240, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 22.3, depth: 28.1, height: 6, atria: [[0, 6.6, 6.7, 7]], gardens: [[0, -5.5, 14.3, 9.1]]},
+   phases: [[140 BCE, 79, whole], [1876, now, floor]], built: "2nd century BCE",
+   text: "Greek verses beside the pictures in one of its rooms give the name.", wiki: "House_of_the_Greek_Epigrams"}
+- {id: house-of-the-bull, name: "House of the Bull", at: [40.75191, 14.48628], turn: 151, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 27.1, depth: 26.2, height: 6, atria: [[0, 6.2, 8, 6.5]], gardens: [[0, -5.1, 19.1, 8]]},
+   phases: [[140 BCE, 79, whole], [1875, now, floor]], built: "2nd century BCE",
+   text: "A bronze bull stood in its atrium. The garden had a fountain with niches.", wiki: "it:Regio_V_degli_scavi_archeologici_di_Pompei"}
+- {id: house-of-marcus-lucretius-fronto, name: "House of Marcus Lucretius Fronto", at: [40.75264, 14.48803], turn: 149, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 18, depth: 28, height: 6, atria: [[0, 6.6, 5.4, 7]], gardens: [[0, -5.5, 10, 9.1]]},
+   phases: [[140 BCE, 79, whole], [1900, now, ruin]], built: "2nd century BCE",
+   text: "A small house with very fine paintings of the time of Claudius and Nero. The digs of 1900 found it under fallen roofs.", wiki: "it:Casa_di_Marco_Lucrezio_Frontone"}
+- {id: thermopolium-regio-v, name: "Thermopolium of Regio V", at: [40.75272, 14.4871], turn: 149, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 9, depth: 9, height: 4},
+   phases: [[30, 79, whole], [2020, now, ruin]], built: "1st century",
+   text: "A bar with a painted counter and jars sunk in it, where hot food was sold. It was fully dug out in 2020.", wiki: "Thermopolium"}
+
+# Houses in the south-east, Regio I, II and III
+- {id: house-of-menander, name: "House of Menander", at: [40.74975, 14.48997], turn: 329, rank: 1, evidence: excavated,
+   shape: {kind: domus, width: 31.2, depth: 44.9, height: 6.5, atria: [[0, 11, 8, 10.4]], gardens: [[0, -8.3, 23.2, 20.2]]},
+   phases: [[250 BCE, 79, whole], [1930, now, ruin]], built: "atrium of about 250 BCE",
+   text: "A rich house of nearly 1,800 square metres, dug out from 1926 to 1932. A treasure of 118 silver vessels, wrapped in cloth, was found by its private baths. A picture of the poet Menander gives the name.", wiki: "House_of_Menander"}
+- {id: house-of-the-citharist, name: "House of the Citharist", at: [40.74989, 14.48874], turn: 240, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 46.7, depth: 46.6, height: 6, atria: [[-10.3, 11.6, 6.4, 10.4], [11.2, 11.6, 4.8, 8.3]], gardens: [[0, -1.3, 38.7, 7.3], [0, -13.1, 38.7, 7.3]]},
+   phases: [[100 BCE, 79, whole], [1861, now, ruin]], built: "1st century BCE, made from older houses",
+   text: "One of the largest houses, with two atria and three gardens. It belonged to the Popidii. A bronze Apollo with a lyre stood in it.", wiki: "it:Regio_I_degli_scavi_archeologici_di_Pompei"}
+- {id: house-of-paquius-proculus, name: "House of Paquius Proculus", at: [40.75037, 14.48975], turn: 329, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 18.4, depth: 37.3, height: 6, atria: [[0, 9.8, 5.5, 7.2]], gardens: [[0, -6.2, 10.4, 16.9]], upper: [0, 15.8, 14.7, 5.2, 2.8]},
+   phases: [[120 BCE, 79, whole], [1912, now, ruin]], built: "2nd century BCE",
+   text: "The mosaic of its atrium shows animals in a hundred fields. Election notices cover its front.", wiki: "it:Regio_I_degli_scavi_archeologici_di_Pompei"}
+- {id: house-of-the-cryptoporticus, name: "House of the Cryptoporticus", at: [40.7503, 14.48921], turn: 329, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 20, depth: 40, height: 6, atria: [[0, 10.5, 6, 7.8]], gardens: [[0, -6.7, 12, 18.6]]},
+   phases: [[120 BCE, 79, whole], [1914, now, ruin]], built: "2nd century BCE",
+   text: "It is named after its vaulted passage half under the ground, painted with scenes of the war of Troy. Later the passage held wine jars.", wiki: "it:Regio_I_degli_scavi_archeologici_di_Pompei"}
+- {id: fullery-of-stephanus, name: "Fullery of Stephanus", at: [40.7507, 14.49003], turn: 329, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 9.6, depth: 19.2, height: 6, atria: [[0, 4.1, 3, 3.9]], upper: [0, 7.6, 7.7, 3.5, 2.8]},
+   phases: [[80 BCE, 79, whole], [1913, now, ruin]], built: "a house, changed into a laundry after 62",
+   text: "Cloth was washed and pressed here in basins on the ground floor and the roof. It was dug out from 1912 to 1914.", wiki: "it:Fullonica_di_Stephanus"}
+- {id: house-of-ceres, name: "House of Ceres", at: [40.75044, 14.49076], turn: 240, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 40.6, depth: 12.3, height: 6, atria: [[0, 1.1, 8, 3.1]]},
+   phases: [[150 BCE, 79, whole], [1952, now, ruin]], built: "2nd century BCE",
+   text: "A house whose wooden shutters and beds could be cast in plaster.", wiki: "it:Regio_I_degli_scavi_archeologici_di_Pompei"}
+- {id: house-of-the-ephebe, name: "House of the Ephebe", at: [40.75046, 14.49001], turn: 329, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 22, depth: 34, height: 6, atria: [[0, 8, 6.6, 8.5]], gardens: [[0, -6.6, 14, 12.7]]},
+   phases: [[100 BCE, 79, whole], [1925, now, ruin]], built: "2nd to 1st century BCE",
+   text: "Named after a bronze youth who held lamps at dinners, found wrapped in linen in 1925.", wiki: "it:Casa_dell'Efebo"}
+- {id: house-of-the-orchard, name: "House of the Orchard", at: [40.75106, 14.49104], turn: 329, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 14, depth: 34, height: 6, atria: [[0, 9.5, 4.2, 5.5]], gardens: [[0, -5.1, 8, 15.8]]},
+   phases: [[100 BCE, 79, whole], [1951, now, ruin]], built: "2nd to 1st century BCE",
+   text: "Two bedrooms are painted as gardens with fruit trees, one of the first lemon trees shown in Europe among them.", wiki: "it:Regio_I_degli_scavi_archeologici_di_Pompei"}
+- {id: house-of-the-ship-europa, name: "House of the Ship Europa", at: [40.75037, 14.49094], turn: 240, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 26, depth: 38, height: 6, atria: [[0, 8.9, 7.8, 9.5]], gardens: [[0, -7.4, 18, 15.2]]},
+   phases: [[150 BCE, 79, whole], [1957, now, ruin]], built: "2nd century BCE",
+   text: "A ship with the name Europa is scratched into a wall. Beans, onions and vines grew in its large garden.", wiki: "it:Regio_I_degli_scavi_archeologici_di_Pompei"}
+- {id: house-of-octavius-quartio, name: "House of Octavius Quartio", at: [40.75175, 14.49244], turn: 329, rank: 1, evidence: excavated,
+   shape: {kind: domus, width: 26.8, depth: 21.2, height: 6, atria: [[0, 4.4, 8, 5.3]]},
+   phases: [[200 BCE, 79, whole], [1918, now, floor]], built: "3rd to 2nd century BCE, two houses in one",
+   text: "Two long channels with fountains, bridges and statues cross its great garden. It is also called the House of Loreius Tiburtinus.", wiki: "House_of_Loreius_Tiburtinus"}
+- {id: house-of-venus-in-the-shell, name: "House of Venus in the Shell", at: [40.75184, 14.49283], turn: 329, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 17.4, depth: 22, height: 6, atria: [[0, 4.8, 5.2, 5.5]]},
+   phases: [[80 BCE, 79, whole], [1952, now, ruin]], built: "1st century BCE",
+   text: "Its garden wall shows Venus at sea in a shell. A bomb of 1943 hit the house before it was dug out.", wiki: "it:Regio_II_degli_scavi_archeologici_di_Pompei"}
+- {id: praedia-of-julia-felix, name: "Praedia of Julia Felix", at: [40.75203, 14.49349], turn: 329, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 49, depth: 47.1, height: 6, atria: [[0, 11.8, 8, 10.4]], gardens: [[0, -1.2, 41, 7.6], [0, -13.3, 41, 7.6]]},
+   phases: [[30 BCE, 79, whole], [1952, now, ruin]], built: "end of the 1st century BCE",
+   text: "Julia Felix let out baths, shops and flats in her great house, as a notice on its front said. It was the first house to be dug, in 1755, was filled in again, and was laid open from 1912 on.", wiki: "House_of_Julia_Felix"}
+- {id: house-of-the-garden-of-hercules, name: "House of the Garden of Hercules", at: [40.75023, 14.49307], turn: 240, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 10.6, depth: 23.7, height: 6, atria: [[0, 6.3, 3.2, 4.1]]},
+   phases: [[250 BCE, 79, whole], [1954, now, ruin]], built: "3rd century BCE",
+   text: "Flowers for perfume grew in its large garden. Five older houses had been taken down for it.", wiki: "it:Regio_II_degli_scavi_archeologici_di_Pompei"}
+- {id: house-of-the-moralist, name: "House of the Moralist", at: [40.75188, 14.49186], turn: 149, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 22, depth: 29.1, height: 6, atria: [[0, 6.8, 6.6, 7.3]], gardens: [[0, -5.7, 14, 9.8]], upper: [0, 12.3, 17.6, 4.1, 2.8]},
+   phases: [[60 BCE, 79, whole], [1917, now, ruin]], built: "two houses in one",
+   text: "Verses on the walls of the dining room ask guests to behave: keep your feet clean, do not quarrel, or go home.", wiki: "it:Casa_del_Moralista"}
+- {id: house-of-trebius-valens, name: "House of Trebius Valens", at: [40.75148, 14.49099], turn: 149, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 16.1, depth: 29.5, height: 6, atria: [[0, 7.5, 4.8, 6.3]], gardens: [[0, -5.2, 8.1, 11.1]]},
+   phases: [[100 BCE, 79, whole], [1915, now, ruin]], built: "2nd century BCE",
+   text: "Its front was covered with election notices and programmes of games. Bombs destroyed it in 1943.", wiki: "it:Regio_III_degli_scavi_archeologici_di_Pompei"}
+- {id: schola-armaturarum, name: "Schola Armaturarum", at: [40.75165, 14.49161], turn: 149, rank: 2, evidence: excavated,
+   shape: {kind: hall, width: 10, depth: 11, height: 9},
+   phases: [[68, 79, whole], [1915, 1943, whole], [1947, 2010, whole], [2019, now, whole, {kind: block, width: 10, depth: 11, height: 5, style: plaster}]], built: "after 62",
+   text: "A hall with painted arms and trophies, perhaps the seat of a military club. It was bombed in 1943 and rebuilt with concrete. On 6 November 2010 it fell down, which led to the Great Pompeii Project.", wiki: "it:Regio_III_degli_scavi_archeologici_di_Pompei"}
+- {id: garden-of-the-fugitives, name: "Garden of the Fugitives", at: [40.74953, 14.49264], turn: 329, rank: 2, evidence: excavated,
+   shape: {kind: court, width: 26.8, depth: 52.4, height: 3, porch: 1, ground: grass, open: true},
+   phases: [[20 BCE, 79, whole], [1961, now, whole]], built: "a vineyard and orchard",
+   text: "Thirteen people, grown-ups and children, died here on the way to the Nocera Gate. Their casts, made in 1961, are shown in the garden.", wiki: "Garden_of_the_Fugitives"}
+
+# Tombs and villas outside the gates
+- {id: villa-of-the-mysteries, name: "Villa of the Mysteries", at: [40.7537, 14.47748], turn: 250, rank: 1, evidence: excavated,
+   shape: {kind: domus, width: 47.3, depth: 46.3, height: 6, atria: [[0, 8, 7, 8]], yards: [[0, -14, 15, 12]]},
+   phases: [[150 BCE, 79, whole], [1930, now, whole]], built: "2nd century BCE",
+   text: "A great country house on the slope to the sea, with a wine press. The red room with life-size figures, perhaps the rites of Dionysus, gives its name. It was dug out in 1909 and 1910 and from 1929 on.", wiki: "Villa_of_the_Mysteries"}
+- {id: villa-of-diomedes, name: "Villa of Diomedes", at: [40.75243, 14.47859], turn: 304, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 34, depth: 74, height: 6, atria: [[0, 24, 10, 10]], gardens: [[0, -14, 26, 30]]},
+   phases: [[120 BCE, 79, whole], [1774, now, ruin]], built: "2nd century BCE",
+   text: "One of the first buildings to be dug out, from 1771 to 1774. Eighteen women and children had sought shelter in its cellar passage.", wiki: "Villa_of_Diomedes"}
+- {id: villa-of-cicero, name: "Villa of Cicero", at: [40.75185, 14.48028], turn: 304, rank: 4, evidence: excavated,
+   shape: {kind: domus, width: 30, depth: 40, height: 6, atria: [[0, 10, 7, 8]], gardens: [[0, -9, 18, 12]]},
+   phases: [[100 BCE, 79, whole]], built: "2nd to 1st century BCE",
+   text: "It was dug in 1763 for its pictures and two mosaics of actors by Dioscurides of Samos, and filled in again. The name is a guess of that time.", wiki: "it:Scavi_archeologici_di_Pompei"}
+- {id: tombs-herculaneum-gate, name: "Tombs on the Herculaneum road", at: [40.75214, 14.48019], turn: 214, rank: 2, evidence: excavated,
+   shape: {kind: monument, width: 7, depth: 7, height: 7},
+   phases: [[50 BCE, 79, whole], [1814, now, whole]], built: "1st century BCE to 1st century CE",
+   text: "Tombs lined the road outside the gate, as law and custom kept the dead out of the town. Among them are benches where those who passed could rest.", wiki: "Pompeii"}
+- {id: tomb-of-naevoleia, name: "Tomb of Naevoleia Tyche", at: [40.75226, 14.47966], turn: 214, rank: 4, evidence: excavated,
+   shape: {kind: monument, width: 5, depth: 5, height: 6},
+   phases: [[60, 79, whole], [1813, now, whole]], built: "1st century",
+   text: "A freed woman built this altar of marble for herself, her husband and their freed slaves. She had probably grown rich in trade by sea.", wiki: "Naevoleia_Tyche"}
+- {id: tomb-of-eumachia, name: "Tomb of Eumachia", at: [40.74906, 14.49319], turn: 329, rank: 3, evidence: excavated,
+   shape: {kind: monument, width: 14, depth: 12, height: 6},
+   phases: [[20, 79, whole], [1954, now, whole]], built: "early 1st century",
+   text: "A large tomb outside the Nocera Gate for the priestess who gave the great building on the Forum.", wiki: "Eumachia"}
+
+# Farms and villas round Pompeii
+- {id: villa-regina, name: "Villa Regina at Boscoreale", at: [40.76148, 14.47135], turn: 149, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 22, depth: 22, height: 5, yards: [[0, 0, 11, 11]]},
+   phases: [[60 BCE, 79, whole], [1980, now, whole]], built: "1st century BCE",
+   text: "A small farm for wine with 18 great jars sunk in its court. It was found in 1977 in a pit eight metres deep among new flats. The vines round it are planted in the ancient holes.", wiki: "Villa_Regina"}
+- {id: villa-pisanella, name: "Villa of the Pisanella", at: [40.76900, 14.47900], turn: 149, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 25, depth: 40, height: 5.5, yards: [[0, 4, 14, 16]]},
+   phases: [[50 BCE, 79, whole]], built: "1st century BCE",
+   text: "A farm for wine and oil with its own baths. In 1895 more than a hundred pieces of silver and gold coins were found in its wine-pressing room, and most are now in the Louvre. Its place is approximate.", wiki: "Boscoreale_Treasure"}
+- {id: villa-fannius-synistor, name: "Villa of Fannius Synistor", at: [40.76800, 14.47300], turn: 149, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 32, depth: 42, height: 6, gardens: [[0, 3, 16, 18]]},
+   phases: [[40 BCE, 79, whole]], built: "about 40 to 30 BCE",
+   text: "Its great painted rooms were cut out and sold after the dig of 1900. A whole bedroom is in the Metropolitan Museum in New York. The villa was buried again. Its place is approximate.", wiki: "Villa_Boscoreale"}
+- {id: villa-civita-giuliana, name: "Villa of Civita Giuliana", at: [40.75660, 14.47900], turn: 149, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 34, depth: 44, height: 6, gardens: [[0, -4, 18, 18]]},
+   phases: [[50 BCE, 79, whole]], built: "1st century BCE",
+   text: "A country house north of the town. A stable was found here in 2018, two of the dead in 2020, and a four-wheeled ceremonial wagon in January 2021.", wiki: "Pompeii"}
+- {id: villa-poppaea, name: "Villa Poppaea at Oplontis", at: [40.75721, 14.45305], turn: 180, rank: 1, evidence: excavated,
+   shape: {kind: domus, width: 130.2, depth: 82.8, height: 7, atria: [[-32.5, 9.9, 8, 9]], gardens: [[-28.6, -20.7, 24, 16], [26, 0, 24, 49.7]]},
+   phases: [[55 BCE, 79, whole], [1968, now, whole]], built: "about 50 BCE",
+   text: "A palace by the sea with a pool of 60 metres, perhaps of Nero’s wife Poppaea Sabina. No one lived in it in 79, and it was under repair. The digs began in 1964.", wiki: "Villa_Poppaea"}
+- {id: villa-b-oplontis, name: "Villa B at Oplontis", at: [40.75605, 14.45653], turn: 180, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 63.7, depth: 78.6, height: 7, yards: [[0, 0, 25.5, 31.4]]},
+   phases: [[100 BCE, 79, whole], [1974, now, ruin]], built: "end of the 2nd century BCE",
+   text: "A store for wine and other goods with a court of columns on two floors. The remains of 54 people were found in a room facing the sea, where they had probably waited to get away.", wiki: "Oplontis"}
+- {id: villa-san-marco, name: "Villa San Marco at Stabiae", at: [40.70284, 14.49889], turn: 300, rank: 1, evidence: excavated,
+   shape: {kind: domus, width: 70, depth: 120, height: 6, atria: [[-12, 42, 9, 10]], gardens: [[0, -14, 34, 60]]},
+   phases: [[10 BCE, 79, whole], [1952, now, ruin]], built: "under Augustus",
+   text: "A large villa with a long pool in its garden court. It lies on the edge of the Varano hill, over what was the shore. The earthquake of 1980 brought down part of its columns.", wiki: "Stabiae"}
+- {id: villa-arianna, name: "Villa Arianna at Stabiae", at: [40.6996, 14.49242], turn: 330, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 110, depth: 60, height: 6, atria: [[-30, 14, 8, 9]], gardens: [[20, -4, 40, 26]]},
+   phases: [[60 BCE, 79, whole], [1952, now, ruin]], built: "2nd to 1st century BCE",
+   text: "The oldest of the villas on the ridge of Stabiae. A tunnel led from it down to the shore. The picture of Flora came from here.", wiki: "it:Villa_Arianna"}
+- {id: villa-sora, name: "Villa Sora", at: [40.77838, 14.37434], turn: 220, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 60, depth: 70, height: 7, gardens: [[0, -8, 26, 30]]},
+   phases: [[50 BCE, 79, whole], [1992, now, ruin]], built: "1st century BCE",
+   text: "A Roman villa on the coast between Herculaneum and Oplontis.", wiki: "Torre_del_Greco"}
+
+# Herculaneum
+- {id: h-house-of-the-deer, name: "House of the Deer", at: [40.80553, 14.34696], turn: 58, rank: 1, evidence: excavated,
+   shape: {kind: domus, width: 22.8, depth: 50.1, height: 7, atria: [[0, 13.6, 6.8, 8.9]], gardens: [[0, -8, 14.8, 26.2]], upper: [0, 21.3, 18.2, 7, 2.8]},
+   phases: [[45, 79, whole], [1931, now, ruin]], built: "1st century",
+   text: "A house of about 1,190 square metres on a terrace over the beach. Two marble groups of deer attacked by dogs stood in its garden.", wiki: "it:Casa_dei_Cervi"}
+- {id: h-house-mosaic-atrium, name: "House of the Mosaic Atrium", at: [40.80568, 14.34674], turn: 58, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 23.3, depth: 47.7, height: 7, atria: [[0, 12.6, 7, 9.1]], gardens: [[0, -7.9, 15.3, 23.9]], upper: [0, 20.3, 18.6, 6.7, 2.8]},
+   phases: [[40, 79, whole], [1931, now, ruin]], built: "1st century",
+   text: "Built out over the old town wall for the view. The floor of its atrium is bent into waves by the weight of what covered it.", wiki: "it:Scavi_archeologici_di_Ercolano"}
+- {id: h-wooden-partition, name: "House of the Wooden Partition", at: [40.80621, 14.34704], turn: 58, rank: 1, evidence: excavated,
+   shape: {kind: domus, width: 35.5, depth: 15.4, height: 7, atria: [[0, 2.3, 8, 3.9]], upper: [0, 5.8, 28.4, 3.5, 2.8]},
+   phases: [[80 BCE, 79, whole], [1931, now, ruin]], built: "1st century BCE",
+   text: "A folding screen of burnt wood still closes the room behind its atrium. The heat turned the wood of Herculaneum into charcoal and so kept it.", wiki: "it:Casa_del_Tramezzo_di_Legno"}
+- {id: h-trellis-house, name: "Trellis House", at: [40.8061, 14.34697], turn: 58, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 23.7, depth: 8.1, height: 7, atria: [[0, -0.5, 7.1, 2]], upper: [0, 2.1, 19, 3.5, 2.8]},
+   phases: [[20, 79, whole], [1931, now, ruin]], built: "1st century",
+   text: "A cheap house for several families, of wooden frames filled with rubble, with a balcony over the street.", wiki: "it:Scavi_archeologici_di_Ercolano"}
+- {id: h-samnite-house, name: "Samnite House", at: [40.80604, 14.34748], turn: 58, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 17.4, depth: 11.4, height: 7, colour: tuff, atria: [[0, 0.8, 5.2, 2.9]], upper: [0, 3.8, 13.9, 3.5, 2.8]},
+   phases: [[150 BCE, 79, whole], [1931, now, ruin]], built: "2nd century BCE",
+   text: "One of the oldest houses of the town, with a gallery of columns above its atrium.", wiki: "it:Scavi_archeologici_di_Ercolano"}
+- {id: h-neptune, name: "House of Neptune and Amphitrite", at: [40.80619, 14.34783], turn: 58, rank: 1, evidence: excavated,
+   shape: {kind: domus, width: 18.8, depth: 9.6, height: 7, atria: [[0, 0.1, 5.6, 2.4]], upper: [0, 2.8, 15, 3.5, 2.8]},
+   phases: [[30, 79, whole], [1931, now, ruin]], built: "1st century",
+   text: "A wall of glass mosaic shows the god of the sea and his wife. The shop beside it kept its wooden shelves and jars.", wiki: "it:Scavi_archeologici_di_Ercolano"}
+- {id: h-bicentenary, name: "House of the Bicentenary", at: [40.80622, 14.34813], turn: 238, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 16.5, depth: 34.2, height: 7, atria: [[0, 9.1, 5, 6.4]], gardens: [[0, -5.6, 8.5, 15]], upper: [0, 14.5, 13.2, 4.8, 2.8]},
+   phases: [[1, 79, whole], [1938, now, ruin]], built: "under Augustus",
+   text: "Laid open in 1938, two hundred years after the first tunnels.", wiki: "it:Scavi_archeologici_di_Ercolano"}
+- {id: h-telephus, name: "House of the Relief of Telephus", at: [40.80525, 14.34722], turn: 58, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 31.2, depth: 43.4, height: 7, atria: [[0, 10.4, 8, 10.4]], gardens: [[0, -8.2, 23.2, 18.9]], upper: [0, 18.5, 25, 6.1, 2.8]},
+   phases: [[10, 79, whole], [1931, now, ruin]], built: "1st century BCE to 1st century CE",
+   text: "A great house on three levels down to the shore, probably of Marcus Nonius Balbus, the town’s patron.", wiki: "it:Scavi_archeologici_di_Ercolano"}
+- {id: h-black-hall, name: "House of the Black Hall", at: [40.80649, 14.34788], turn: 148, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 35.2, depth: 18.4, height: 7, atria: [[0, 3.4, 8, 4.6]], upper: [0, 7.2, 28.2, 3.5, 2.8]},
+   phases: [[20, 79, whole], [1938, now, ruin]], built: "1st century",
+   text: "Its dining room has black walls with thin painted columns.", wiki: "it:Scavi_archeologici_di_Ercolano"}
+- {id: h-palaestra, name: "Palaestra of Herculaneum", at: [40.80590, 14.34860], turn: 238, rank: 2, evidence: excavated,
+   shape: {kind: court, width: 70, depth: 105, height: 8, porch: 7, ground: grass},
+   phases: [[1, 79, whole]], built: "between 27 BCE and 14 CE",
+   text: "A field for sport of about 105 by 70 metres with a pool in the shape of a cross. A bronze snake with five heads stood in it. Only a part is dug out.", wiki: "it:Palestra_(Ercolano)"}
+- {id: h-forum-baths, name: "Baths of the Forum at Herculaneum", at: [40.80639, 14.34742], turn: 58, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 39.1, depth: 31.3, height: 7, yards: [[0, 0, 13.7, 12.5]]},
+   phases: [[1, 79, whole], [1931, now, ruin]], built: "1st century",
+   text: "The baths in the middle of the town, with a part for men and one for women. The floor of the women’s changing room shows a Triton.", wiki: "it:Scavi_archeologici_di_Ercolano"}
+- {id: h-suburban-baths, name: "Suburban Baths of Herculaneum", at: [40.80513, 14.34688], turn: 238, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 28.6, depth: 22.7, height: 7},
+   phases: [[15, 79, whole], [1940, now, whole]], built: "early 1st century",
+   text: "Baths by the beach, a gift of Marcus Nonius Balbus, still with their vaults and wooden doors.", wiki: "it:Terme_Suburbane_(Ercolano)"}
+- {id: h-augustales, name: "College of the Augustales", at: [40.80673, 14.34783], turn: 58, rank: 3, evidence: excavated,
+   shape: {kind: hall, width: 13.7, depth: 21.7, height: 9},
+   phases: [[10 BCE, 79, whole], [1961, now, ruin]], built: "between 27 and 14 BCE",
+   text: "The seat of the priests of the emperor’s cult, a square hall with pictures of Hercules.", wiki: "it:Scavi_archeologici_di_Ercolano"}
+- {id: h-boat-houses, name: "Beach of Herculaneum", at: [40.80500, 14.34650], turn: 217, rank: 1, evidence: excavated,
+   shape: {kind: block, width: 90, depth: 12, height: 5, style: arches},
+   phases: [[20 BCE, 79, whole], [1982, now, whole]], built: "1st century BCE",
+   text: "Twelve vaults for boats under the terraces. From 1980 on the bones of about three hundred people were found here and on the beach, where they had waited for a way out by sea.", wiki: "it:Scavi_archeologici_di_Ercolano"}
+- {id: h-theatre, name: "Theatre of Herculaneum", at: [40.80823, 14.34776], turn: 225, rank: 2, evidence: excavated,
+   shape: {kind: cavea, diameter: 54, height: 16, orchestra: 17, angle: 180, stage: [40, 7, 9], arches: true},
+   phases: [[20 BCE, 79, whole]], built: "under Augustus",
+   text: "A farmer who dug a well in 1709 struck its marble. It still lies more than twenty metres down, and only tunnels lead round it.", wiki: "it:Scavi_archeologici_di_Ercolano"}
+- {id: villa-of-the-papyri, name: "Villa of the Papyri", at: [40.80724, 14.34501], turn: 135, rank: 1, evidence: excavated,
+   shape: {kind: domus, width: 60, depth: 230, height: 7, atria: [[0, 96, 9, 10]], yards: [[0, 66, 18, 18]], gardens: [[0, -34, 30, 94]]},
+   phases: [[50 BCE, 79, whole], [1996, now, ruin, {kind: domus, width: 34, depth: 40, height: 6, atria: [[0, 8, 9, 10]]}]], built: "mid-1st century BCE",
+   text: "A very long villa on the shore, known from the tunnels of Karl Weber. It held bronzes and the only library left from antiquity, of about 1,800 burnt scrolls, which are now being read with X-rays.", wiki: "Villa_of_the_Papyri"}
+
+# After 79: churches, castles and towers
+- {id: pugliano, name: "Santa Maria a Pugliano", osm: w330535041, turn: 250, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 20, depth: 48, height: 16, towers: 28, single: true, colour: plaster},
+   phases: [[1076, 1560, early, {kind: church, width: 12, depth: 24, height: 8}], [1560, now, whole]], built: "known since 1076",
+   text: "The oldest sanctuary under Vesuvius. Pilgrims came to its Madonna from all the villages of the mountain.", wiki: "it:Basilica_di_Santa_Maria_a_Pugliano"}
+- {id: castello-mediceo, name: "Medici castle of Ottaviano", osm: w315289550, turn: 225, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 60, depth: 52, height: 16, courts: 1, wing: 12, storey: 5.5, colour: plaster, roof: tiles},
+   phases: [[1050, 1567, early, {kind: fort, wall: 9, towers: [[40.8453, 14.4686, 9, 14], [40.8453, 14.4692, 9, 14], [40.8448, 14.4692, 9, 14], [40.8448, 14.4686, 9, 14]]}], [1567, now, whole]], built: "11th century, a palace since 1567",
+   text: "The castle over the town became a palace of the Medici princes of Ottaviano.", wiki: "it:Ottaviano_(Italia)"}
+- {id: castello-lettere, name: "Castle of Lettere", osm: w734625412, turn: 300, rank: 2, evidence: standing,
+   shape: {kind: fort, wall: 10, towers: [[40.711, 14.54635, 9, 14], [40.71095, 14.5469, 9, 14], [40.71045, 14.54692, 9, 14], [40.7105, 14.5464, 12, 24]]},
+   phases: [[980, 1550, whole], [1550, now, whole, {kind: fort, wall: 5, towers: [[40.711, 14.54635, 9, 8], [40.71095, 14.5469, 9, 7], [40.71045, 14.54692, 9, 8], [40.7105, 14.5464, 12, 18]]}]], built: "10th century",
+   text: "A castle of the duchy of Amalfi over the plain of the Sarno. Riccardo Filangieri, who got it in 1263, built its great tower.", wiki: "it:Castello_di_Lettere"}
+- {id: castello-doria, name: "Castello Doria in Angri", osm: w147455183, turn: 60, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 52, depth: 28, height: 14, courts: 1, wing: 9, storey: 5, colour: plaster, roof: tiles},
+   phases: [[1290, now, whole]], built: "known since 1290",
+   text: "A fortress that the Doria princes made into their palace. Since 1908 it is the town hall.", wiki: "it:Castello_Doria_(Angri)"}
+- {id: castello-alagno, name: "Castello d’Alagno in Somma", osm: w401773699, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: fort, wall: 12, towers: [[40.8664, 14.4369, 10, 15], [40.8664, 14.43728, 10, 15], [40.86602, 14.43728, 10, 15], [40.86602, 14.4369, 10, 15]]},
+   phases: [[1456, now, whole]], built: "15th century",
+   text: "The castle of Lucrezia d’Alagno, whom King Alfonso of Aragon loved.", wiki: "it:Somma_Vesuviana"}
+- {id: castle-castellammare, name: "Castle of Castellammare", at: [40.68750, 14.46350], turn: 20, rank: 2, evidence: standing,
+   shape: {kind: fort, wall: 10, towers: [[40.68775, 14.46325, 10, 17], [40.68775, 14.46385, 10, 17], [40.6873, 14.4638, 10, 17], [40.68728, 14.46325, 10, 17]]},
+   phases: [[1086, now, whole]], built: "before 1086",
+   text: "The duchy of Sorrento built it on the hill over the sea. It gave the town its name, castrum ad mare, which is first written in 1086.", wiki: "it:Castellammare_di_Stabia"}
+- {id: rovigliano-tower, name: "Rock of Rovigliano", at: [40.72956, 14.4634], turn: 60, rank: 2, evidence: standing,
+   shape: {kind: block, width: 40, depth: 30, height: 9, style: plaster},
+   phases: [[600, 1564, early, {kind: church, width: 8, depth: 14, height: 7}], [1564, now, whole, {kind: tower, side: 16, height: 12}]], built: "a convent, then a tower of the 16th century",
+   text: "An islet at the mouth of the Sarno. A temple of Hercules, a convent and a tower against pirates stood on it by turns.", wiki: "it:Isolotto_di_Rovigliano"}
+- {id: castellammare-cathedral, name: "Cathedral of Castellammare", osm: w734893219, turn: 320, rank: 2, evidence: standing,
+   shape: {kind: domed, width: 34, depth: 58, height: 20, cross: true, porticos: 1, dome: {diameter: 14, top: 40, surface: lead}, colour: ochre},
+   phases: [[1587, now, whole]], built: "from 1587, consecrated in 1893",
+   text: "The first stone was laid on 22 November 1587, and it was consecrated three hundred years later.", wiki: "it:Duomo_di_Castellammare_di_Stabia"}
+- {id: madonna-dellarco, name: "Madonna dell’Arco", at: [40.87170, 14.38600], turn: 225, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 24, depth: 52, height: 18, dome: {diameter: 14, top: 38}, colour: plaster},
+   phases: [[1593, now, whole]], built: "from 1593",
+   text: "A sanctuary round a picture on a wall that bled, it is told, when an angry player struck it in 1450. Thousands run to it barefoot on Easter Monday.", wiki: "it:Santuario_della_Madonna_dell'Arco"}
+- {id: santa-croce, name: "Santa Croce in Torre del Greco", osm: w315026102, turn: 135, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 32, depth: 56, height: 20, dome: {diameter: 13, top: 38}, colour: plaster},
+   phases: [[1517, 1794, early, {kind: baroque, width: 22, depth: 44, height: 15, colour: plaster}], [1827, now, whole]], built: "early 16th century, rebuilt after 1794",
+   text: "The lava of 1794 covered the old church. The new one stands on top of it.", wiki: "it:Basilica_di_Santa_Croce_(Torre_del_Greco)"}
+- {id: santa-croce-tower, name: "Bell tower of Santa Croce", at: [40.78738, 14.36835], turn: 135, rank: 3, evidence: standing,
+   shape: {kind: campanile, side: 9, height: 24, top: 28, spire: flat},
+   phases: [[1740, 1794, whole, {kind: campanile, side: 9, height: 34, top: 38, spire: flat}], [1794, now, whole]], built: "1596 to about 1740",
+   text: "The bell tower stood in the lava of 1794 up to about ten metres, and stands there still.", wiki: "it:Basilica_di_Santa_Croce_(Torre_del_Greco)"}
+- {id: san-ciro, name: "San Ciro in Portici", osm: w436159431, turn: 225, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 30, depth: 34, height: 19, dome: {diameter: 11, top: 34}, towers: 28, single: true, colour: plaster},
+   phases: [[1642, now, whole]], built: "1642",
+   text: "The eruption of 1631 destroyed the old church of Portici. The people built this one in ten years, and it opened on 9 May 1642.", wiki: "it:Basilica_di_Santa_Maria_della_Natività_e_San_Ciro"}
+- {id: ave-gratia-plena, name: "Ave Gratia Plena in Torre Annunziata", osm: w396377910, turn: 200, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 22, depth: 40, height: 17, dome: {diameter: 10, top: 30}, colour: plaster},
+   phases: [[1319, 1600, early, {kind: church, width: 10, depth: 20, height: 8}], [1600, now, whole]], built: "a chapel of 1319, later rebuilt",
+   text: "The chapel of the Annunciation, founded with the town in 1319, gave Torre Annunziata its name.", wiki: "it:Torre_Annunziata"}
+- {id: san-michele-ottaviano, name: "San Michele in Ottaviano", osm: w108179538, turn: 45, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 26, depth: 48, height: 18, dome: {diameter: 11, top: 32}, colour: plaster},
+   phases: [[1500, 1906, whole], [1912, now, whole]], built: "old, rebuilt after 1906",
+   text: "The main church of the town. In 1906 stones and ash broke most roofs of Ottaviano.", wiki: "it:Ottaviano_(Italia)"}
+- {id: santa-maria-vergini, name: "Santa Maria delle Vergini in Scafati", osm: w136103588, turn: 60, rank: 3, evidence: standing,
+   shape: {kind: baroque, width: 28, depth: 42, height: 17, dome: {diameter: 10, top: 30}, colour: plaster},
+   phases: [[1600, now, whole]], built: "unknown (drawn from 1600)",
+   text: "The most important church of Scafati, near the bridge over the Sarno. By legend the oxen that carried its statue of the Virgin stopped on the bridge and would not go on.", wiki: "it:Scafati"}
+
+# The Bourbon coast
+- {id: portici-palace, name: "Royal Palace of Portici", at: [40.8108, 14.34229], turn: 45, rank: 1, evidence: standing,
+   shape: {kind: palace, width: 120, depth: 90, height: 20, courts: 1, wing: 14, storey: 5.5, colour: plaster, roof: flat},
+   phases: [[1742, now, whole]], built: "from 1738",
+   text: "Charles of Bourbon and Maria Amalia built it across the road to the Calabrias, which runs through its court. The first finds of Herculaneum were kept in it. Today it is a faculty of agriculture.", wiki: "Palace_of_Portici"}
+- {id: quisisana, name: "Palace of Quisisana", osm: w734894716, turn: 340, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 78, depth: 44, height: 16, courts: 1, wing: 11, storey: 5.2, colour: plaster, roof: tiles},
+   phases: [[1280, 1770, early, {kind: palace, width: 40, depth: 34, height: 11, courts: 1, wing: 9, storey: 5, colour: plaster, roof: tiles}], [1770, 1965, whole], [1965, 2009, ruin], [2009, now, whole]], built: "before 1280",
+   text: "The kings of Naples came to its cool woods in summer, and Boccaccio told of it. Long a ruin, it was restored by 2009 and holds the museum of Stabiae.", wiki: "it:Reggia_di_Quisisana"}
+- {id: villa-campolieto, name: "Villa Campolieto", osm: w346808186, turn: 45, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 52, depth: 42, height: 18, courts: 1, wing: 14, storey: 5.5, colour: plaster, roof: flat},
+   phases: [[1775, now, whole]], built: "1755 to 1775",
+   text: "A villa of the Golden Mile, with a round porch open to the sea. Luigi Vanvitelli changed its plan, and his son finished it.", wiki: "it:Villa_Campolieto"}
+- {id: villa-favorita, name: "Villa Favorita", osm: w348580602, turn: 45, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 85, depth: 46, height: 18, courts: 1, wing: 12, storey: 5.5, colour: plaster, roof: flat},
+   phases: [[1768, now, whole]], built: "1762 to 1768",
+   text: "Ferdinando Fuga built it. In 1792 it became a house of King Ferdinand.", wiki: "it:Villa_Favorita_(Ercolano)"}
+- {id: villa-elboeuf, name: "Villa d’Elboeuf", osm: w734276369, turn: 225, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 32, depth: 42, height: 20, courts: 1, wing: 10, storey: 5.5, colour: plaster, roof: flat},
+   phases: [[1711, now, whole]], built: "1711",
+   text: "The Duke of Elbeuf built it by the small harbour of Portici to a design by Ferdinando Sanfelice, and tunnelled for statues at Herculaneum nearby.", wiki: "it:Villa_d'Elboeuf"}
+- {id: villa-ginestre, name: "Villa delle Ginestre", osm: w542292860, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: portico, width: 22, depth: 20, height: 8, columns: 4, porch: [22, 4], storey: 5, colour: rose, roof: tiles},
+   phases: [[1700, now, whole]], built: "18th century",
+   text: "The poet Giacomo Leopardi lived here in 1836 and wrote of the broom that flowers on the lava.", wiki: "it:Villa_delle_Ginestre"}
+- {id: shipyard, name: "Shipyard of Castellammare", at: [40.69229, 14.46776], turn: 320, rank: 2, evidence: standing,
+   shape: {kind: shed, width: 110, depth: 60, height: 16, spans: 3},
+   phases: [[1783, 1945, whole, {kind: shed, width: 80, depth: 50, height: 12, spans: 3}], [1945, now, whole]], built: "1783",
+   text: "King Ferdinand’s yard built the fleet of Naples and in 1931 the sailing ship Amerigo Vespucci. It still builds ships.", wiki: "it:Cantiere_navale_di_Castellammare_di_Stabia"}
+- {id: polverificio, name: "Royal powder works of Scafati", at: [40.74433, 14.51489], turn: 60, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 110, depth: 80, height: 9, courts: 1, wing: 10, storey: 5, colour: plaster, roof: tiles},
+   phases: [[1851, now, whole]], built: "1851",
+   text: "The army’s powder was made here after two explosions at Torre Annunziata. From 1895 the works studied tobacco.", wiki: "it:Real_Polverificio_Borbonico"}
+- {id: camaldoli-torre, name: "Hermitage of the Camaldoli della Torre", at: [40.78259, 14.41388], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: church, width: 14, depth: 30, height: 11},
+   phases: [[1602, now, whole]], built: "17th century (guess)",
+   text: "A former hermitage of Camaldolese monks on an old side cone of the volcano. The hill bears their name.", wiki: "it:Torre_del_Greco"}
+
+# The mountain and modern times
+- {id: observatory, name: "Vesuvius Observatory", osm: w734210221, turn: 225, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 44, depth: 24, height: 14, courts: 1, wing: 8, storey: 5, colour: brick, roof: flat},
+   phases: [[1845, now, whole]], built: "1841 to 1845",
+   text: "The oldest observatory of a volcano, on a ridge that the lava passed on both sides. Its first head was Macedonio Melloni.", wiki: "Vesuvius_Observatory"}
+- {id: funicular-foot, name: "Foot station of the funicular", at: [40.81710, 14.42000], turn: 60, rank: 2, evidence: inferred,
+   shape: {kind: block, width: 12, depth: 20, height: 7, style: plaster},
+   phases: [[1880, 1906, whole], [1909, 1944, whole]], built: "1880",
+   text: "From here a railway pulled visitors up the cone. The song Funiculì, funiculà was made for its opening in 1880. The eruption of 1906 destroyed it, and that of 1944 its successor. Its place is approximate.", wiki: "it:Funicolare_vesuviana"}
+- {id: stazione-cook, name: "Eremo station", osm: w235507904, turn: 225, rank: 4, evidence: standing,
+   shape: {kind: portico, width: 24, depth: 16, height: 11, columns: 4, porch: [12, 3], storey: 5, colour: white, roof: flat},
+   phases: [[1903, now, whole]], built: "about 1903",
+   text: "From 1903 Thomas Cook’s company ran an electric railway from Pugliano up the mountain, and built the hotel Eremo below the observatory for its guests.", wiki: "it:Ferrovia_Pugliano-Vesuvio"}
+- {id: sanctuary-pompei, name: "Sanctuary of Our Lady of the Rosary", osm: w28778029, turn: 160, rank: 1, evidence: standing,
+   shape: {kind: domed, width: 46, depth: 74, height: 24, cross: true, porticos: 1, dome: {diameter: 16, top: 57, surface: lead, columns: true}, colour: grey},
+   phases: [[1887, 1939, whole, {kind: domed, width: 20, depth: 48, height: 20, cross: true, porticos: 1, dome: {diameter: 12, top: 44, surface: lead}, colour: grey}], [1939, now, whole]], built: "1876 to 1891, enlarged 1934 to 1938",
+   text: "Bartolo Longo began it for the poor farmers of the valley with gifts of a penny a month. The new town of Pompei grew round it, with homes for orphans and children of prisoners.", wiki: "it:Santuario_della_Beata_Vergine_del_Rosario_di_Pompei"}
+- {id: sanctuary-tower, name: "Bell tower of the sanctuary", osm: w309263509, turn: 160, rank: 1, evidence: standing,
+   shape: {kind: campanile, side: 14, height: 64, top: 80, spire: pyramid, stone: true},
+   phases: [[1925, now, whole]], built: "finished in 1925",
+   text: "A bell tower of eighty metres, with a bronze cross of seven metres on top.", wiki: "it:Santuario_della_Beata_Vergine_del_Rosario_di_Pompei"}
+- {id: palazzo-de-fusco, name: "Palazzo De Fusco", osm: w749483782, turn: 345, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 37, depth: 34, height: 15, courts: 1, wing: 10, storey: 5, colour: plaster, roof: flat},
+   phases: [[1890, now, whole]], built: "end of the 19th century",
+   text: "The town hall of Pompei, named after Countess Marianna De Fusco, who built the sanctuary with Bartolo Longo and married him in 1885.", wiki: "Bartolo_Longo"}
+- {id: station-torre-annunziata, name: "Station of Torre Annunziata Centrale", osm: w29472106, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: block, width: 100, depth: 16, height: 9, style: plaster, roof: hip},
+   phases: [[1844, now, whole]], built: "1840s",
+   text: "The state railway from Naples to Salerno passes here, with a branch to Castellammare since 1842.", wiki: "it:Ferrovia_Napoli-Salerno"}
+- {id: station-castellammare, name: "Station of Castellammare", osm: w734892489, turn: 300, rank: 4, evidence: standing,
+   shape: {kind: block, width: 36, depth: 26, height: 9, style: plaster, roof: hip},
+   phases: [[1842, now, whole]], built: "1842",
+   text: "One of the first railways of Italy reached the town on 2 August 1842.", wiki: "it:Ferrovia_Torre_Annunziata-Castellammare_di_Stabia-Gragnano"}
+- {id: faito-cable, name: "Cable car to Monte Faito", osm: w162125258, turn: 150, rank: 3, evidence: standing,
+   shape: {kind: block, width: 28, depth: 16, height: 8, style: concrete},
+   phases: [[1952, now, whole]], built: "1952",
+   text: "It climbs over 1,000 metres in eight minutes. Four people died here in an accident on 15 August 1960, and four in one on 17 April 2025.", wiki: "it:Funivia_del_Faito"}
+- {id: stadio-menti, name: "Stadio Romeo Menti", at: [40.70632, 14.49429], turn: 10, rank: 3, evidence: standing,
+   shape: {kind: stadium, length: 150, width: 118, height: 10, field: [105, 68]},
+   phases: [[1984, now, whole]], built: "1984",
+   text: "The ground of Juve Stabia.", wiki: "it:Stadio_Romeo_Menti_(Castellammare_di_Stabia)"}
+- {id: maximall, name: "Maximall Pompeii", at: [40.74800, 14.47050], turn: 160, rank: 3, evidence: standing,
+   shape: {kind: block, width: 240, depth: 120, height: 14, style: glass},
+   phases: [[2024, now, whole]], built: "2024",
+   text: "A large shopping centre by the motorway on the ground of Torre Annunziata.", wiki: "it:Torre_Annunziata"}
+- {id: antiquarium-boscoreale, name: "Antiquarium of Boscoreale", at: [40.76180, 14.47060], turn: 149, rank: 4, evidence: standing,
+   shape: {kind: block, width: 24, depth: 18, height: 6, style: concrete},
+   phases: [[1991, now, whole]], built: "1991",
+   text: "A museum of the plants, animals and farms round Vesuvius before 79.", wiki: "it:Antiquarium_di_Boscoreale"}
