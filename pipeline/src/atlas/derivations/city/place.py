@@ -417,6 +417,11 @@ POMPEII = City("pompeii", 40.7650, 14.4800, first=-899, low=-30.0, step=0.025)
 # The bottom land beside the Mississippi lies about 125 m up, and the bluffs rise to some 190 m.
 CAHOKIA = City("cahokia", 38.6500, -90.0900, first=600, low=90.0, base=125.0)
 
+# Between the ancient town and New Corinth, so that ancient Corinth, Acrocorinth, the harbour of Lechaion and most of today's town lie on the
+# finer ground in the middle, and the Isthmus with its canal, Isthmia, Kenchreai, Loutraki and Cleonae on the rest. Its story begins with
+# the first farmers. Acrocorinth rises to 575 m and the hills of Gerania to almost 1,070 m inside the square.
+CORINTH = City("corinth", 37.9130, 22.8980, first=-6499)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
