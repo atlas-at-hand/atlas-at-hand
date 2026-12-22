@@ -638,6 +638,14 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The census of Campania shares its table of counts (`dati-cpa_2011.zip`) with Lazio's and has its own shapes (`R15_11_WGS84.zip`). `istat_2011.read` takes the region's number, and Naples reads the sections of every commune that its square touches.
 - The same extract maps the ruins of Pompeii closely: about 4,400 `barrier=wall` lines (47 km) are the walls of the rooms, nearly all without a height, and about 280 areas with `historic=archaeological_site` and no `building` tag are houses and shops with their old address in the name. The nine regions and the whole town are such areas too. The Vettii, Menander, the Tragic Poet, the theatres and the amphitheatre are relations. The reader keeps no points, and every closed way comes twice, as a line and as an area. The houses of Herculaneum are `building=house`, so leave them out of today's houses. The Circumvesuviana is `railway=narrow_gauge`.
 
+### openstreetmap-isole-2026 and istat-census-2011-sicilia
+
+- Sicily and Sardinia from Geofabrik, as they were on 1 January 2026 (`isole-260101.osm.pbf`). The file lies under `/europe/italy/isole/`, not beside `isole-latest`. In the square of Syracuse it has about 89,000 building outlines, but only 16 with `start_date`, 1,900 with `building:levels` and 15 with `height`.
+- Its coastline closes the sea at the bridge to Ortygia, so the canal beside the island is water only in part (`derivations/syracuse/harbours.py` adds the rest by hand).
+- The walls of Dionysius are `barrier=city_wall` on the edges of the plateau, 4 lines without a gap of note. The railways that were taken up are there as `railway=abandoned` or `razed`, many of them without a name.
+- The census of Sicily shares its table of counts (`dati-cpa_2011.zip`) with Lazio's and has its own shapes (`R19_11_WGS84.zip`).
+- Syracuse needs the tiles `w41010` and `e41005` of TINITALY.
+
 ### istat-census-2011-toscana
 
 - The census of Tuscany shares its table of counts with Lazio's and has its own shapes (`R09_11_WGS84.zip`, region 9). Florence reads the sections of every commune that its square touches. The ground needs the TINITALY tiles `w48065` and `w48565`.

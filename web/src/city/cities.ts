@@ -187,6 +187,11 @@ export const CITIES = [
     home: { lat: 40.7497, lon: 14.4868, height: 1_700, tilt: 62, heading: 335 },
   },
   {
+    // From over the Great Harbour, across Ortygia to the Small Harbour and the city on the mainland, up to the plateau of Epipolae.
+    id: 'syracuse', lat: 37.079, lon: 15.266, reach: 13_000,
+    home: { lat: 37.0635, lon: 15.2915, height: 2_300, tilt: 60, heading: 345 },
+  },
+  {
     // From over the south of Heijō-kyō, up the Suzaku avenue to the palace, with Kōfuku-ji and Tōdai-ji on the right.
     id: 'nara', lat: 34.68, lon: 135.812, reach: 13_000,
     home: { lat: 34.662, lon: 135.803, height: 4_600, tilt: 58, heading: 10 },

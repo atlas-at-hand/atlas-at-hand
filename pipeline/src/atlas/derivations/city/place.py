@@ -474,6 +474,12 @@ BAGAN = City("bagan", 21.1650, 94.8700, first=650, base=60.0)
 # story begins with the first village on Kuyunjik about 6000 BCE. The river runs about 215 m up, and the hills around rise to some 400 m.
 NINEVEH = City("nineveh", 36.3550, 43.1500, first=-5999, low=100.0, base=230.0)
 
+# On the mainland between the theatre and the Grotticelle, so that Ortygia with the Castello Maniace, the theatre, Achradina and the Olympieion
+# lie on the finer ground in the middle, and the castle of Euryalus and the walls of Dionysius on Epipolae, Plemmyrion, Thapsos 9 km to the
+# north, Priolo with its refineries and Cassibile 13 km to the south on the rest. The plateau of Epipolae rises to about 150 m and the
+# Climiti hills in the north-west to some 400 m. Its story begins with the villages of the first farmers.
+SYRACUSE = City("syracuse", 37.0790, 15.2660, first=-5499)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

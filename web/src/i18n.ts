@@ -272,6 +272,7 @@ const en = {
   'cityEnterText.mandalay': 'See the royal cities of Burma rise and fall by the Irrawaddy, from Sagaing and Ava to Amarapura and Mandalay, up close.',
   'cityEnterText.pompeii': 'See Pompeii grow under Vesuvius, be buried in 79 and come out of the ground again, with Herculaneum, Oplontis, Stabiae and the towns of today, up close.',
   'cityEnterText.bagan': 'See thousands of temples and pagodas rise on the plain of Bagan by the Irrawaddy around a city of wood that is gone, up close.',
+  'cityEnterText.syracuse': 'See Syracuse grow from a landing on Ortygia into the greatest city of the Greek West, hold out against Athens, fall to Rome and rise again after the earthquake of 1693, up close.',
   'cityEnterText.babylon': 'See Babylon by the Euphrates up close, from a small town to the city of the Ishtar Gate and the temple tower, and its ruins beside Hillah.',
   'cityEnterText.samarra': 'See the caliphs\' city of Samarra spread along the Tigris and fall empty, with its spiral minaret, palaces and racecourses, and the town around the golden dome, up close.',
   'cityEnterText.nineveh': 'See Nineveh by the Tigris up close, from a village to the capital of Assyria with its palaces and gates, and Mosul grow on the other bank.',
