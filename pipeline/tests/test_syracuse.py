@@ -25,7 +25,7 @@ def test_the_canal_is_land_between_the_greek_causeway_and_the_spanish():
     # Two harbours, west and east, with an isthmus of 200 m between them and today's canal in its middle.
     sea = shapely.union_all([shapely.box(-1000, -500, -100, 500), shapely.box(100, -500, 1000, 500)])
     geography = {"fills": [{"name": "Isthmus", "year": "540 BCE", "area": box(-150, -200, 300, 400)}, {"name": "Quay", "year": 1880, "area": box(100, -500, 200, 1000)}],
-                 "canal": {"year": 1552, "area": box(-120, -30, 240, 60), "island": box(-20, -10, 40, 20)}}
+                 "canal": {"year": 1552, "area": box(-120, -30, 240, 60), "island": box(-20, -15, 40, 30)}}
     shore, middle = harbours(sea, geography), shapely.Point(-60, 0)
     assert shore.years == [-539, 1552, 1880]
     # Water before the causeway, land until the canal was dug, and water since.

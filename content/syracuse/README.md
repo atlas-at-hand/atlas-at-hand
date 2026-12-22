@@ -2,7 +2,7 @@
 
 Syracuse in Sicily: `uv run atlas derive syracuse`, after fetching `openstreetmap-isole-2026`, `tinitaly-1.1`, `istat-census-2011-sicilia`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`.
 
-The middle of the square lies on the plateau north-west of the theatre, so that Ortygia lies on the finer ground, and Euryalus, Plemmyrion, the Olympieion, the spring of the Ciane, Thapsos, Priolo and Cassibile are inside it. Megara Hyblaea lies just outside.
+The middle of the square lies on the plateau about a kilometre west of the theatre, so that Ortygia lies on the finer ground, and Euryalus, Plemmyrion, the Olympieion, the spring of the Ciane, Thapsos, Priolo and Cassibile are inside it. Megara Hyblaea lies just outside.
 
 `content/syracuse/geography.yaml` has, besides what every city has:
 

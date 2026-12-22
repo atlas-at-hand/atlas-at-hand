@@ -627,6 +627,8 @@ describe('shapes', () => {
     // The capsules of the wheel and the masts of the tent stand out.
     expect(highest({ kind: 'wheel', diameter: 50, height: 60 })).toBeLessThan(66);
     expect(highest({ kind: 'tent', diameter: 300, height: 30, masts: 12 })).toBeCloseTo(57.6, 0);
+    // The cone of ribs of Syracuse ends at its height.
+    expect(Math.abs(highest({ kind: 'tent', diameter: 72, height: 94, cone: true }) - 94)).toBeLessThan(2);
     expect(highest({ kind: 'playhouse', diameter: 30, height: 11 })).toBeLessThan(18);
   });
 

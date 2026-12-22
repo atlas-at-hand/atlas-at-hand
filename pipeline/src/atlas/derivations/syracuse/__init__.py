@@ -121,6 +121,7 @@ def _syracuse(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     heights = ground.levelled(heights, floors)
     marks, taken, _ = landmarks.landmarks(entries, features, heights)
     squares = [(place.area(s["area"]), place.year(s["from"]), place.year(s["to"])) for s in geography["squares"]]
+    paved = [square for square, s in zip(squares, geography["squares"], strict=True) if not s.get("grass")]
     ground.write_heights(folder / "ground.webp", heights.all)
     ground.write_heights(folder / "inner.webp", heights.inner)
     lines = landmarks.lines(geography, features, heights, water)
@@ -151,7 +152,7 @@ def _syracuse(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     before = landmarks.replaced(made, standing)
     houses = [*standing, *before]
     port = [(place.area(f["area"]).difference(water), place.year(f["year"]), place.NOW) for f in geography["fills"] if f.get("paved")]
-    ground.write_cover(folder / "cover.webp", houses, [*squares, *port, *quay_land], later=LATER, old_years=OLD_YEARS, gaps=GAPS)
+    ground.write_cover(folder / "cover.webp", houses, [*paved, *port, *quay_land], later=LATER, old_years=OLD_YEARS, gaps=GAPS)
 
     last = [b for b in standing if b.end == place.NOW]
     middles, starts = np.array([b.shape.centroid.coords[0] for b in last]), np.array([b.start for b in last])

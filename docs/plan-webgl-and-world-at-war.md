@@ -1179,6 +1179,18 @@ Pompeii and the towns under Vesuvius, from the huts of Longola around 900 BCE to
 - **Speed** on this MacBook while the map turns over the town, in a large sharp window, with other work running beside it: 21 frames a second in 78 (44 ms and 1.3 million triangles) and 23 today (39 ms, 2.2 million). It has not been measured on a real phone.
 - **Size:** 11 MB on disk for all dates. Deriving takes 80 to 145 seconds.
 
+## The city of Syracuse (2026-12-22)
+
+Syracuse in Sicily, from the farmers of Stentinello around 5500 BCE to today in 32 stages: Thapsos, the settlers from Corinth, the temple of Apollo, Gelon and Hieron, the Athenian siege, the walls of Dionysius and Euryalus, Plato, Timoleon, Hieron II and Archimedes, Marcellus, the Roman town, Saint Paul, Constans II, the sack of 878, Maniakes, the castle of Frederick II, the queens of Sicily, the Spanish fortress and its canal, the earthquake of 1693, the Baroque city, cholera, the town that broke out of its walls, the Greek plays, the landing of 1943, the flats, the refineries, the sanctuary and the World Heritage city.
+
+- **What is known:** 131 landmarks, on their outlines in OpenStreetMap where it has them, and the walls of Dionysius on the edges of the plateau. Today's houses take their years from the census of 2011. The ground is TINITALY.
+- **What is estimated:** every house before today, the straight streets of Achradina, Tyche and Neapolis, the walls by the harbours, the siege works of 415 to 413 BCE, the castle of Dionysius, the Spanish bastions, the older shores of the harbours, and the figures for population before 1861, for most of which no source gave a number.
+- **Ortygia** keeps its lots of today at all times. A share of them stands empty in the lean centuries, and the sack and the earthquake end most houses.
+- **Known flaws:** the ground is today's at all times, though the sea stood lower in antiquity. The quarries are bare ground without houses, not pits. Megara Hyblaea lies just outside the square.
+- **Shared shape:** the kind `tent` can be a `cone` of concrete ribs, for the sanctuary of the Madonna of Tears.
+- **Speed** on this MacBook while the map turns over the town, in a large sharp window, with other work running beside it: 40 frames a second in 241 BCE (24 ms and 1.8 million triangles) and 38 today (24 ms, 1.3 million). It has not been measured on a real phone.
+- **Size:** 6 MB on disk for all dates. Deriving takes 90 to 180 seconds.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

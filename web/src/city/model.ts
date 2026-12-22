@@ -145,7 +145,8 @@ export type Shape =
   | { kind: 'shed'; width: number; depth: number; height: number; spans: number; face?: 'brick' | 'stone' }
   /** `chimneys` are in metres to the right of its middle and in front of it, and `top` is theirs. */
   | { kind: 'power'; width: number; depth: number; height: number; top: number; chimneys: [number, number][] }
-  | { kind: 'tent'; diameter: number; height: number; masts?: number }
+  /** A round hall under a dome of metal, a cloth hung from `masts`, or a `cone` of concrete ribs from the ground to the top. */
+  | { kind: 'tent'; diameter: number; height: number; masts?: number; cone?: boolean }
   | { kind: 'skylon'; height: number }
   | { kind: 'mast'; diameter: number; height: number }
   | { kind: 'ship'; width: number; depth: number; height: number; masts?: number; war?: boolean }
