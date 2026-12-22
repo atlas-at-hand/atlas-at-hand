@@ -141,7 +141,7 @@
    text: "A monastery of the Church of the East on the mound of the old arsenal. The patriarch Hnanisho was buried here about 700. When his grave was opened in 1349, crowds came to see his body. Its plan is a guess.", wiki: Al-Nabi_Yunus_Mosque, also: [Nineveh]}
 - {id: khosrow-fort, name: "Fort of Khosrow II", at: [36.34700, 43.13250], turn: 35, rank: 2, evidence: inferred,
    shape: {kind: fort, wall: 7, towers: [[36.34694, 43.13183, 11, 10], [36.34753, 43.13234, 11, 10], [36.34706, 43.13317, 11, 10], [36.34647, 43.13266, 11, 10]]},
-   phases: [[592, 700, whole], [700, 760, ruin]],
+   phases: [[592, 700, whole], [700, 760, ruin, {kind: fort, wall: 3, towers: [[36.34694, 43.13183, 11, 4], [36.34753, 43.13234, 11, 5.5], [36.34706, 43.13317, 11, 3.5], [36.34647, 43.13266, 11, 4.5]]}]],
    built: "about 592",
    text: "Under Khosrow II (591 to 628) the Persians built a fort on the western bank, which had been empty. The settlement around it may have been called the Fort of the Hebrews. After the Arab conquest it became Mosul. Its place and plan are estimates.", wiki: Nineveh}
 - {id: mar-elia, name: "Monastery of Saint Elijah", at: [36.29250, 43.13111], turn: 180, rank: 2, evidence: standing,
@@ -173,7 +173,7 @@
    text: "One of the schools that Nizam al-Mulk founded from Persia to Iraq. Badr al-Din Lu'lu' made it a shrine. The Islamic State destroyed it in 2014, and it has been rebuilt.", wiki: Nizamiyya_of_Mosul}
 - {id: bash-tapia, name: "Bash Tapia", osm: w502098357, turn: 104, rank: 1, evidence: standing,
    shape: {kind: fort, wall: 10, square: false, towers: [[36.35525, 43.12215, 14, 22], [36.35548, 43.12200, 9, 13], [36.35545, 43.12172, 10, 12], [36.35518, 43.12182, 9, 12]]},
-   phases: [[745, 797, early], [1081, 1261, whole], [1261, 1625, ruin], [1625, 1915, whole], [1915, now, ruin, {kind: fort, wall: 5, towers: [[36.35525, 43.12215, 14, 17], [36.35548, 43.12200, 9, 7], [36.35545, 43.12172, 10, 5], [36.35518, 43.12182, 9, 5]]}]],
+   phases: [[745, 797, early], [1081, 1261, whole], [1261, 1625, ruin, {kind: fort, wall: 4, towers: [[36.35525, 43.12215, 14, 11], [36.35548, 43.12200, 9, 5], [36.35545, 43.12172, 10, 6], [36.35518, 43.12182, 9, 4.5]]}], [1625, 1915, whole], [1915, now, ruin, {kind: fort, wall: 5, towers: [[36.35525, 43.12215, 14, 17], [36.35548, 43.12200, 9, 7], [36.35545, 43.12172, 10, 5], [36.35518, 43.12182, 9, 5]]}]],
    built: "about 745; rebuilt in 1081 and in 1625",
    text: "The castle at the highest point of the old town above the Tigris, with a Turkish name that means chief bastion. From here Husayn Pasha al-Jalili led the defence against Nader Shah in 1743. It is the last large piece of the city's walls, and part of it fell in 2015.", wiki: "ar:قلعة_الموصل", also: [Bash_Tapia_Castle]}
 - {id: qara-saray, name: "Qara Saray", at: [36.35280, 43.12570], turn: 45, rank: 2, evidence: standing,
@@ -245,7 +245,7 @@
    shape: {kind: gate, width: 14, depth: 9, height: 11, tower: 8}, phases: [[1626, 1915, whole]],
    built: "17th century", text: "Bab al-Jadid, one of the seven gates of the Ottoman city. The quarter there still has its name. Its place and look are estimates from Niebuhr's plan.", wiki: "ar:سور_الموصل"}
 - {id: gate-baydh, name: "Bab al-Baydh", at: [36.33650, 43.12030], turn: 225, rank: 3, evidence: inferred,
-   shape: {kind: gate, width: 14, depth: 9, height: 11, tower: 8}, phases: [[1626, 1915, whole], [1915, 1935, ruin]],
+   shape: {kind: gate, width: 14, depth: 9, height: 11, tower: 8}, phases: [[1626, 1915, whole], [1915, 1935, ruin, {kind: cairene, width: 14, depth: 9, height: 8, colour: stone}]],
    built: "17th century", text: "The south-western gate. Its last remains were pulled down in the 1930s. Its look is an estimate.", wiki: "ar:سور_الموصل"}
 
 # The churches
@@ -274,12 +274,12 @@
    text: "The Chaldean church of the Immaculate in the north of the town. The year drawn is that of the siege by Nader Shah, after which churches of the city were repaired. The years of this one's history are estimates.", wiki: "Siege_of_Mosul_(1743)", also: [History_of_Mosul]}
 - {id: clock-church, name: "Our Lady of the Hour", osm: w467274433, turn: 247, rank: 1, evidence: standing,
    shape: {kind: church, width: 26, depth: 48, height: 13, roof: lead, facade: true, dome: {diameter: 9, top: 22, along: 14}, tower: {x: 20, y: 12, side: 6, height: 27}},
-   phases: [[1873, 1880, early, {kind: church, width: 26, depth: 48, height: 13, roof: lead, facade: true, dome: {diameter: 9, top: 22, along: 14}}], [1880, 2016, whole], [2016, 2020, ruin], [2023, now, whole]],
+   phases: [[1873, 1880, early, {kind: church, width: 26, depth: 48, height: 13, roof: lead, facade: true, dome: {diameter: 9, top: 22, along: 14}}], [1880, now, whole]],
    built: "1870s, for the Dominicans; clock tower of 1880",
-   text: "The Latin church, called the Clock Church after the clock and bell that Empress Eugénie of France gave. A bomb damaged it in 2006 and the Islamic State in 2016. UNESCO had it restored.", wiki: Our_Lady_of_the_Hour_Church}
+   text: "The Latin church, called the Clock Church after the clock and bell that Empress Eugénie of France gave. A bomb damaged it in 2006. The Islamic State looted it and used it as a weapons store and a place of torture. In 2016 it was reported destroyed, but the tower still stood. With UNESCO it was restored by 2023. The damage is not drawn.", wiki: Our_Lady_of_the_Hour_Church}
 - {id: tahera-syriac, name: "Al-Tahera, Syriac Catholic cathedral", osm: w503107027, turn: 270, rank: 2, evidence: standing,
    shape: {kind: church, width: 26, depth: 44, height: 13, roof: lead, dome: {diameter: 8, top: 20, along: 10}, tower: {x: 18, y: 14, side: 5, height: 22}},
-   phases: [[1862, 2015, whole], [2015, 2021, ruin], [2025, now, whole]],
+   phases: [[1862, 2015, whole], [2015, 2021, ruin, {kind: cairene, width: 26, depth: 44, height: 13, colour: stone}], [2025, now, whole]],
    built: "1859 to 1862; rebuilt from 2019 to 2025",
    text: "A church with a row of marble arches beside an older one of the same name. It was wrecked during the occupation and the battle. UNESCO rebuilt it with money of the United Arab Emirates, and it opened again in 2025.", wiki: "Al-Tahera_Church,_Mosul"}
 - {id: perpetual-help, name: "Our Lady of Perpetual Help", at: [36.33390, 43.13650], turn: 270, rank: 3, evidence: inferred,
@@ -333,7 +333,7 @@
    shape: {kind: palace, width: 44, depth: 40, height: 9, courts: 1, wing: 9, storey: 4.5, colour: plaster, roof: flat}, phases: [[1703, now, whole]],
    built: "about 1703", text: "The customs house: a caravanserai where goods were entered and taxed. The three aghas gave its rent to their mosque. It is one of the few old buildings of Mosul that came through the war almost whole.", wiki: Khan_al-Gumruk}
 - {id: souq, name: "Market of Bab al-Saray", at: [36.34298, 43.13546], turn: 35, rank: 2, evidence: standing,
-   shape: {kind: bazaar, width: 8, height: 6, path: [[36.34303, 43.13504], [36.34268, 43.13566], [36.34280, 43.13577], [36.34316, 43.13515], [36.34328, 43.13526], [36.34293, 43.13588]]}, phases: [[1705, 2017, whole], [2017, 2019, ruin], [2019, now, whole]],
+   shape: {kind: bazaar, width: 8, height: 6, path: [[36.34303, 43.13504], [36.34268, 43.13566], [36.34280, 43.13577], [36.34316, 43.13515], [36.34328, 43.13526], [36.34293, 43.13588]]}, phases: [[1705, 2017, whole], [2017, 2019, ruin, {kind: cairene, width: 70, depth: 46, height: 6, colour: stone}], [2019, now, whole]],
    built: "18th century", text: "The lanes of the smiths, joiners and cloth sellers by the river. Much was lost in 2017. The traders rebuilt their stalls, and by 2022 nearly all shops were open. The lanes are drawn as one covered lane that turns back and forth, and its first year is an estimate.", wiki: Souq_Bab_al-Saray}
 - {id: basha, name: "Mosque of the Pasha", at: [36.34355, 43.13640], turn: 12, rank: 2, evidence: standing,
    shape: {kind: cairene, width: 38, depth: 34, height: 8, court: [20, 12], colour: stone, domes: [{at: [0, -9], diameter: 11, top: 18, style: plain}], minarets: [{at: [16, 13], height: 26, style: iraqi}]},

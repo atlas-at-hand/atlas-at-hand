@@ -1,6 +1,6 @@
 # Nineveh and Mosul
 
-The Assyrian capital and the city that took its place across the river: `uv run atlas derive nineveh`, after fetching `openstreetmap-iraq-2026`, `overture-nineveh-2026`, `copernicus-dem-glo-30`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`.
+The Assyrian capital and the city that took its place across the river: `uv run atlas derive nineveh`, after fetching `openstreetmap-iraq-2026`, `overture-nineveh-2026`, `copernicus-dem-glo-30`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`. It takes about a minute and a half.
 
 The middle of the square lies at the southern foot of the mound of Kuyunjik, so the walls of Nineveh, the old town of Mosul, today's city on both banks and the plain up to 13 kilometres away are inside it. Dur-Sharrukin (Khorsabad), Kalhu (Nimrud) and the aqueduct of Jerwan lie outside.
 
@@ -8,7 +8,7 @@ The walls of Nineveh follow their mounds on the Copernicus surface model and in 
 
 `geography.yaml` has the `river`: the old bed of the Tigris beside the western wall with a width at each point (`old`), the year from which it runs in today's bed (`until`), the `streams` of the Khosr, and the canals and moats that are gone. `derivations/nineveh/river.py` makes the water of each age from them. When the Tigris moved is not known, so 300 CE is an estimate.
 
-`fabric.py` lays out the houses. Those that ended in 612 BCE, with the Mongols, or in the war of 2016 and 2017 become heaps (`FIRES`). `modern.py` takes today's houses from Overture Maps as Baghdad does, but on the mounds (`site`) only those that OpenStreetMap has too, because the programs took walls for houses. In the old town a share of them (`destroyed`) is built again after 2017. `__init__.py` takes the bridges over the Tigris away from 2016 to 2018 (`broken`). `trees.py` plants the banks and the gardens.
+`fabric.py` lays out the houses. Those that ended in 612 BCE, with the Mongols, or in the war of 2016 and 2017 become heaps (`FIRES`). `modern.py` takes today's houses from Overture Maps as Baghdad does, but on the mounds (`site`) only those that OpenStreetMap has too, because the programs took walls for houses. Where Overture joins a whole block of the old town into one building, it is drawn as low joined houses (`JOINED`). In the old town a share of them (`destroyed`) is built again after 2017. `__init__.py` takes the bridges over the Tigris away from 2016 to 2018 (`broken`). `trees.py` plants the banks and the gardens.
 
 The shapes made for this city are in `web/src/city/nineveh.ts`: Assyrian palaces, temples and gates on a foot of dressed stone with winged bulls (`assyrian`, with Babylon's rooms), the leaning minaret (`hadba`), and tombs under a tall roof of eight or twelve sides (`mawsili`).
 
