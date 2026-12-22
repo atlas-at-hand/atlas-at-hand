@@ -400,6 +400,10 @@ export const CITIES = [
     id: 'persepolis', lat: 29.94, lon: 52.8645, reach: 13_000,
     home: { lat: 29.935, lon: 52.8902, height: 900, tilt: 60, heading: 70 },
   },
+  {
+    id: 'thebes', lat: 25.718, lon: 32.629, reach: 13_000,
+    home: { lat: 25.7186, lon: 32.6572, height: 1100, tilt: 60, heading: 118 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

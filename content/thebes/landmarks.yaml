@@ -1,0 +1,1086 @@
+# The landmarks of Thebes in Egypt, with the recipe each one is drawn from (web/src/city/landmarks.ts and thebes.ts know the shapes). The keys are
+# explained at the top of content/rome/landmarks.yaml. Written with the outlines of the ruins that OpenStreetMap's mappers drew, moved along each
+# temple's axis by the measures of the Digital Karnak project and other articles. New here:
+# - The pylon (bekhen): two sloping towers with a gate, `left` and `right` the share of its height that each kept, as one comes to it.
+# - Halls and courts of papyrus columns (papyrus), chapels and gateways (naos), a temple on terraces (djeser), giants (colossi), avenues of
+#   sphinxes (sphinxes), doors of tombs in a hillside (hypogeum) and vaulted storerooms (vaults).
+# Dates before 664 BCE follow the reigns of the Digital Karnak project, in which Ramesses II becomes king in 1279 BCE; other scholars set them some
+# years to some decades differently. Where only the reign is known, the year is a guess inside it, and often a few years after its start.
+# When a temple fell into ruin is mostly not known: those of Karnak and Luxor are whole until about 400 to 500, and the shares of walls and
+# columns that stand are read from descriptions and are estimates. So are heights for which no article gave a number, such as those of walls and roofs.
+# Of the more than 1,000 tombs only the best known have an entry of their own. `turn` of a tomb is the way its hillside slopes.
+
+# Karnak: the temple of Amun-Re from the oldest part to the river
+- {id: intef-chapel, name: "First temple of Amun", at: [25.71794, 32.65922], turn: 297, rank: 2, evidence: inferred,
+   shape: {kind: naos, width: 12, depth: 14, height: 5, columns: 2, stone: mudbrick},
+   phases: [[-2110, -1965, whole]],
+   built: "about 2100 BCE, under Intef II",
+   text: "A small house of mud brick for the god Amun, of which only an eight-sided column with the name of Intef II is known. How it looked is an estimate.", wiki: "https://de.wikipedia.org/wiki/Karnak-Tempel"}
+- {id: mk-temple, name: "Temple of Senusret I", at: [25.71794, 32.65922], turn: 297, rank: 1, evidence: excavated,
+   shape: {kind: naos, width: 38, depth: 38, height: 6, columns: 10, stone: limestone},
+   phases: [[-1965, 400, whole], [400, 1000, ruin], [1000, now, floor, {kind: naos, width: 38, depth: 38, height: 6, walls: 0.12, stone: limestone}]],
+   built: "about 1965 to 1950 BCE, for Senusret I",
+   text: "The oldest stone temple of Karnak, 38 metres square, of white limestone. The kings after Senusret built around it for two thousand years. Later its limestone was taken away, and the place where it stood is an empty court.", wiki: "https://digitalkarnak.ucsc.edu/middle-kingdom-court/"}
+- {id: white-chapel, name: "White Chapel of Senusret I", at: [25.71843, 32.65824], turn: 297, rank: 2, evidence: inferred,
+   shape: {kind: naos, width: 6.8, depth: 6.5, height: 4.5, columns: 4, plinth: 1.2, stone: limestone},
+   phases: [[-1955, -1375, whole]],
+   built: "about 1955 BCE, for the jubilee of Senusret I",
+   text: "A kiosk on sixteen pillars with some of the finest reliefs of Egypt. Amenhotep III broke it up and threw its blocks into his pylon, where they were found again in 1927. Where it stood is not known.", wiki: "https://digitalkarnak.ucsc.edu/white-chapel/"}
+- {id: white-chapel-now, name: "White Chapel, rebuilt", at: [25.72035, 32.65719], turn: 297, rank: 2, evidence: standing,
+   shape: {kind: naos, width: 6.8, depth: 6.5, height: 4.5, columns: 4, plinth: 1.2, stone: limestone},
+   phases: [[1938, now, whole]],
+   built: "about 1955 BCE, put together again in the 1930s, the year an estimate",
+   text: "The blocks found inside the third pylon were joined again. Around the chapel runs a list of the districts of Egypt with their sizes.", wiki: "White_Chapel"}
+- {id: pylon-4, name: "Fourth pylon", at: [25.71827, 32.65839], turn: 297, rank: 2, evidence: excavated,
+   shape: {kind: bekhen, width: 62.6, depth: 10.5, height: 23.5, gate: [5.6, 17], masts: 2},
+   phases: [[-1501, 300, whole], [300, now, ruin, {kind: bekhen, width: 62.6, depth: 10.5, height: 23.5, gate: [5.6, 0], left: 0.2, right: 0.3}]],
+   built: "about 1500 BCE, for Thutmose I",
+   text: "The front of the temple for about a hundred years, until kings after Thutmose built in front of it.", wiki: "https://digitalkarnak.ucsc.edu/4th-pylon-and-enclosure/"}
+- {id: pylon-5, name: "Fifth pylon", at: [25.71816, 32.65859], turn: 297, rank: 3, evidence: excavated,
+   shape: {kind: bekhen, width: 36.4, depth: 7.7, height: 19, gate: [4, 13]},
+   phases: [[-1499, 300, whole], [300, now, ruin, {kind: bekhen, width: 36.4, depth: 7.7, height: 19, gate: [4, 0], left: 0.25, right: 0.35}]],
+   built: "about 1500 BCE, for Thutmose I",
+   text: "The inner gate of Thutmose I. The hall between it and the fourth pylon had a roof on columns of cedar and later of stone.", wiki: "https://digitalkarnak.ucsc.edu/5th-pylon-and-court/"}
+- {id: wadjet-hall, name: "Wadjet hall", at: [25.71822, 32.65849], turn: 297, rank: 4, evidence: excavated,
+   shape: {kind: papyrus, width: 75, depth: 14, height: 15, columns: [14, 2]},
+   phases: [[-1497, 300, whole], [300, now, ruin, {kind: papyrus, width: 75, depth: 14, height: 15, columns: [14, 2], standing: 0.3, walls: 0.1}]],
+   built: "about 1500 BCE, for Thutmose I",
+   text: "A long narrow hall used for the crowning of kings. Hatshepsut took off part of its roof to raise two obelisks in it.", wiki: "https://digitalkarnak.ucsc.edu/wadjet-hall/"}
+- {id: pylon-6, name: "Sixth pylon", at: [25.7181, 32.65871], turn: 297, rank: 4, evidence: excavated,
+   shape: {kind: bekhen, width: 15.7, depth: 4.2, height: 12.5, gate: [3, 8]},
+   phases: [[-1450, 300, whole], [300, now, ruin, {kind: bekhen, width: 15.7, depth: 4.2, height: 12.5, gate: [3, 0], left: 0.3, right: 0.3}]],
+   built: "about 1450 BCE, for Thutmose III",
+   text: "The smallest pylon. Its walls list the peoples and towns that Thutmose III had beaten.", wiki: "https://digitalkarnak.ucsc.edu/6th-pylon-and-court/"}
+- {id: obelisk-thutmose-1, name: "Obelisk of Thutmose I", at: [25.71838, 32.65833], turn: 297, rank: 2, evidence: standing,
+   shape: {kind: obelisk, height: 19.6},
+   phases: [[-1500, now, whole]],
+   built: "about 1500 BCE",
+   text: "The one that still stands of a pair before the fourth pylon. Its height here is an estimate.", wiki: "https://digitalkarnak.ucsc.edu/thutmose-i/"}
+- {id: obelisk-thutmose-1b, name: "Second obelisk of Thutmose I", at: [25.71825, 32.65826], turn: 297, rank: 4, evidence: excavated,
+   shape: {kind: obelisk, height: 19.6},
+   phases: [[-1500, 1600, whole]],
+   built: "about 1500 BCE",
+   text: "Its twin fell long ago. The year it fell here is an estimate.", wiki: "https://digitalkarnak.ucsc.edu/thutmose-i/"}
+- {id: obelisk-hatshepsut, name: "Obelisk of Hatshepsut", at: [25.71831, 32.65854], turn: 297, rank: 1, evidence: standing,
+   shape: {kind: obelisk, height: 30},
+   phases: [[-1464, now, whole]],
+   built: "about 1464 BCE, in the 16th year of Hatshepsut",
+   text: "The tallest obelisk that still stands in Egypt, 30 metres of one piece of granite. The points of the pair were covered with electrum, a mix of gold and silver.", wiki: "https://digitalkarnak.ucsc.edu/obelisks-of-wadjet-hall/"}
+- {id: obelisk-hatshepsut-south, name: "Fallen obelisk of Hatshepsut", at: [25.71813, 32.65844], turn: 297, rank: 3, evidence: excavated,
+   shape: {kind: obelisk, height: 30},
+   phases: [[-1464, 1200, whole]],
+   built: "about 1464 BCE",
+   text: "The southern one of the pair. Its top lies beside the sacred lake. When it fell is not known, and the year here is an estimate.", wiki: "https://digitalkarnak.ucsc.edu/obelisks-of-wadjet-hall/"}
+- {id: red-chapel, name: "Red Chapel of Hatshepsut", at: [25.7181, 32.65889], turn: 297, rank: 2, evidence: excavated,
+   shape: {kind: naos, width: 6.5, depth: 15, height: 7.2, plinth: 1, stone: quartzite},
+   phases: [[-1462, -1440, whole]],
+   built: "about 1462 BCE, for Hatshepsut",
+   text: "The house of the god's sacred boat, of red quartzite, in the middle of the temple. Thutmose III finished it, and later took it down.", wiki: "https://digitalkarnak.ucsc.edu/red-chapel/"}
+- {id: red-chapel-now, name: "Red Chapel, rebuilt", at: [25.72044, 32.65766], turn: 207, rank: 2, evidence: standing,
+   shape: {kind: naos, width: 6.5, depth: 15, height: 7.2, plinth: 1, stone: quartzite},
+   phases: [[1997, now, whole]],
+   built: "about 1462 BCE, put together again in 1997",
+   text: "More than 300 blocks were found in later buildings. Its pictures show the festivals, and how Hatshepsut's obelisks were raised.", wiki: "Red_Chapel"}
+- {id: bark-shrine, name: "Shrine of the sacred boat", at: [25.7181, 32.65889], turn: 297, rank: 3, evidence: standing,
+   shape: {kind: naos, width: 6.3, depth: 17.8, height: 6.9, stone: granite},
+   phases: [[-1440, 400, whole], [400, now, ruin, {kind: naos, width: 6.3, depth: 17.8, height: 6.9, walls: 0.9, stone: granite}]],
+   built: "about 1440 BCE for Thutmose III, again about 320 BCE for Philip Arrhidaeus",
+   text: "In this house of red granite the boat of Amun rested on its stone. The one that stands was made in the name of Philip, the half-brother of Alexander the Great.", wiki: "https://digitalkarnak.ucsc.edu/central-bark-shrine/"}
+- {id: festival-court, name: "Festival court of Thutmose II", at: [25.71837, 32.65818], turn: 297, rank: 3, evidence: excavated,
+   shape: {kind: papyrus, width: 73, depth: 36, height: 8, columns: [14, 7], court: 1, square: true, stone: limestone},
+   phases: [[-1481, -1385, whole]],
+   built: "about 1480 BCE, for Thutmose II",
+   text: "A court of limestone before the fourth pylon. Amenhotep III tore it down for his own pylon. Pieces of its pillars were found and are set up in the Open Air Museum.", wiki: "https://digitalkarnak.ucsc.edu/pylon-and-festival-court-of-thutmose-ii/"}
+- {id: pylon-thutmose-2, name: "Pylon of Thutmose II", at: [25.71846, 32.65797], turn: 297, rank: 3, evidence: excavated,
+   shape: {kind: bekhen, width: 55, depth: 10, height: 20, gate: [5, 13], masts: 2, stone: limestone},
+   phases: [[-1481, -1385, whole]],
+   built: "about 1480 BCE, for Thutmose II",
+   text: "It was the front of the temple for ninety years. Its height is an estimate.", wiki: "https://digitalkarnak.ucsc.edu/pylon-and-festival-court-of-thutmose-ii/"}
+- {id: obelisks-west, name: "Western obelisks", at: [25.71853, 32.65809], turn: 297, rank: 4, evidence: excavated,
+   shape: {kind: obelisk, height: 27.5},
+   phases: [[-1477, -1385, whole]],
+   built: "about 1478 BCE, ordered by Thutmose II and raised by Hatshepsut",
+   text: "One of a pair is drawn. Amenhotep III took them away when he built the third pylon over their bases.", wiki: "https://digitalkarnak.ucsc.edu/obelisks-of-festival-hall-west-pair/"}
+- {id: obelisks-middle, name: "Middle obelisks of Thutmose III", at: [25.71826, 32.65816], turn: 297, rank: 4, evidence: excavated,
+   shape: {kind: obelisk, height: 30},
+   phases: [[-1450, 300, whole]],
+   built: "about 1450 BCE",
+   text: "Only the bases of this pair are known. One is drawn, and the year it went is an estimate.", wiki: "https://digitalkarnak.ucsc.edu/obelisks-of-festival-hall-center-pair/"}
+- {id: akhmenu, name: "Akhmenu, the festival hall of Thutmose III", at: [25.71772, 32.65967], turn: 297, rank: 1, evidence: standing,
+   shape: {kind: papyrus, width: 77.5, depth: 40, height: 9, columns: [12, 6], nave: [4, 11]},
+   phases: [[-1455, 500, whole], [500, 1880, ruin, {kind: papyrus, width: 77.5, depth: 40, height: 9, columns: [12, 6], standing: 0.7, walls: 0.3}], [1880, now, ruin, {kind: papyrus, width: 77.5, depth: 40, height: 9, columns: [12, 6], standing: 0.8, walls: 0.55}]],
+   built: "about 1455 BCE, for Thutmose III",
+   text: "A hall for the king's jubilees. Its columns look like the poles of a tent, thicker at the top. One room shows plants and animals that he saw in Syria, and another named 61 kings before him. Between 500 and 1880 its state here is a guess.", wiki: "https://digitalkarnak.ucsc.edu/akhmenu/"}
+- {id: contra-temple, name: "Temple of the hearing ear", at: [25.71764, 32.65996], turn: 117, rank: 4, evidence: excavated,
+   shape: {kind: naos, width: 15.5, depth: 8.2, height: 6, columns: 4},
+   phases: [[-1440, 400, whole], [400, now, ruin]],
+   built: "about 1440 BCE, for Thutmose III",
+   text: "A small temple at the back of the great one, for people who were not allowed inside and wanted to be heard by Amun.", wiki: "https://digitalkarnak.ucsc.edu/contra-temple/"}
+- {id: obelisk-unique, name: "The single obelisk", at: [25.71747, 32.66022], turn: 117, rank: 1, evidence: excavated,
+   shape: {kind: obelisk, height: 33.1},
+   phases: [[-1400, 330, whole]],
+   built: "about 1400 BCE, for Thutmose III, raised by Thutmose IV",
+   text: "The largest obelisk that ever stood, more than 32 metres high, behind the temple towards the sunrise. The emperor Constantine had it taken away about 330. Since 357 it has been in Rome, today before the Lateran.", wiki: "https://digitalkarnak.ucsc.edu/obelisk-unique/"}
+- {id: ramesses-east, name: "Eastern temple of Ramesses II", at: [25.71745, 32.66027], turn: 117, rank: 3, evidence: excavated,
+   shape: {kind: papyrus, width: 25.5, depth: 32, height: 8, columns: [4, 5], open: [front]},
+   phases: [[-1240, 400, whole], [400, now, ruin, {kind: papyrus, width: 25.5, depth: 32, height: 8, columns: [4, 5], standing: 0.35, walls: 0.3}]],
+   built: "about 1240 BCE, for Ramesses II",
+   text: "It stood around the single obelisk and opened to the rising sun.", wiki: "https://digitalkarnak.ucsc.edu/ramesses-ii-eastern-temple/"}
+- {id: taharqo-east, name: "Eastern columns of Taharqo", at: [25.71733, 32.66052], turn: 117, rank: 4, evidence: excavated,
+   shape: {kind: papyrus, width: 17, depth: 20, height: 9, columns: [4, 5], open: [front, back, left, right]},
+   phases: [[-680, 400, whole], [400, now, ruin, {kind: papyrus, width: 17, depth: 20, height: 9, columns: [4, 5], open: [front, back, left, right], standing: 0.1, walls: 0}]],
+   built: "about 680 BCE, for Taharqo",
+   text: "Taharqo set porches of columns before all four sides of Karnak. This one looked east.", wiki: "https://digitalkarnak.ucsc.edu/taharqo/"}
+- {id: east-gate, name: "Eastern gate of Nectanebo I", at: [25.71717, 32.66086], turn: 117, rank: 3, evidence: standing,
+   shape: {kind: naos, width: 16, depth: 12, height: 20, gate: [5.6, 14]},
+   phases: [[-370, 1000, whole], [1000, now, ruin, {kind: naos, width: 16, depth: 12, height: 20, gate: [5.6, 14], walls: 0.95}]],
+   built: "about 370 BCE, for Nectanebo I",
+   text: "The gate in the great brick wall towards the east.", wiki: "https://digitalkarnak.ucsc.edu/gates/"}
+- {id: pylon-3, name: "Third pylon", at: [25.71844, 32.65822], turn: 297, rank: 2, evidence: excavated,
+   shape: {kind: bekhen, width: 92, depth: 11, height: 28, gate: [6.5, 19], masts: 4},
+   phases: [[-1384, 300, whole], [300, now, ruin, {kind: bekhen, width: 92, depth: 11, height: 28, gate: [6.5, 0], left: 0.35, right: 0.3}]],
+   built: "about 1385 BCE, for Amenhotep III",
+   text: "The king filled it with the stones of older buildings. Among them the White Chapel, the Red Chapel and the court of Thutmose II were found again.", wiki: "https://digitalkarnak.ucsc.edu/3rd-pylon/"}
+- {id: hypostyle-hall, name: "Great Hypostyle Hall", at: [25.71857, 32.65792], turn: 297, rank: 1, evidence: standing,
+   shape: {kind: papyrus, width: 103, depth: 52, height: 16, columns: [16, 9], nave: [2, 24]},
+   phases: [[-1291, 400, whole], [400, 1840, ruin, {kind: papyrus, width: 103, depth: 52, height: 16, columns: [16, 9], nave: [2, 24], standing: 0.96, walls: 0.4}], [1840, now, ruin, {kind: papyrus, width: 103, depth: 52, height: 16, columns: [16, 9], nave: [2, 24], standing: 0.99, walls: 0.75}]],
+   built: "about 1290 to 1270 BCE, for Seti I and Ramesses II",
+   text: "A forest of 134 columns of sandstone. The twelve in the middle are 21 metres high, and light fell through windows of stone bars above the others. The outer walls show Seti's wars and the battle of Kadesh. In 1899 eleven columns fell and were set up again.", wiki: "Great_Hypostyle_Hall"}
+- {id: pylon-2, name: "Second pylon", at: [25.71875, 32.65767], turn: 297, rank: 2, evidence: standing,
+   shape: {kind: bekhen, width: 98, depth: 14.6, height: 29.5, gate: [7, 20], masts: 4},
+   phases: [[-1305, 500, whole], [500, now, ruin, {kind: bekhen, width: 98, depth: 14.6, height: 29.5, gate: [7, 18], left: 0.6, right: 0.5}]],
+   built: "about 1305 BCE, for Horemheb",
+   text: "Horemheb filled it with thousands of small blocks from the temples that Akhenaten had built for the Aten.", wiki: "https://digitalkarnak.ucsc.edu/2nd-pylon/"}
+- {id: shoshenq-court, name: "Court of Shoshenq I", at: [25.71888, 32.65722], turn: 297, rank: 2, evidence: standing,
+   shape: {kind: papyrus, width: 101, depth: 82, height: 14, columns: [19, 9], court: 1, sides: [left, right], open: [back, front]},
+   phases: [[-925, 500, whole], [500, 1880, ruin, {kind: papyrus, width: 101, depth: 82, height: 14, columns: [19, 9], court: 1, sides: [left, right], open: [back, front], standing: 0.8, walls: 0.4}], [1880, now, ruin, {kind: papyrus, width: 101, depth: 82, height: 14, columns: [19, 9], court: 1, sides: [left, right], open: [back, front], standing: 0.95, walls: 0.7}]],
+   built: "about 925 BCE, for Shoshenq I",
+   text: "The largest court of Karnak, a hundred metres wide. By its southern gate Shoshenq, the Shishak of the Bible, listed the towns he took in Palestine.", wiki: "https://digitalkarnak.ucsc.edu/shoshenq-i-court/"}
+- {id: taharqo-kiosk, name: "Kiosk of Taharqo", at: [25.7189, 32.6572], turn: 297, rank: 2, evidence: standing,
+   shape: {kind: papyrus, width: 20.5, depth: 29, height: 21, columns: [2, 5], nave: [2, 21], open: [front, back, left, right], roof: false},
+   phases: [[-685, 500, whole], [500, now, ruin, {kind: papyrus, width: 20.5, depth: 29, height: 21, columns: [2, 5], nave: [2, 21], open: [front, back, left, right], roof: false, standing: 0.12, walls: 0}]],
+   built: "about 685 BCE, for Taharqo",
+   text: "Ten columns like open papyrus flowers, 21 metres high, over the god's way. One still stands.", wiki: "https://digitalkarnak.ucsc.edu/taharqo-kiosk/"}
+- {id: seti2-shrine, name: "Shrine of Seti II", at: [25.71925, 32.65707], turn: 207, rank: 4, evidence: standing,
+   shape: {kind: naos, width: 21, depth: 16.5, height: 7.1},
+   phases: [[-1198, 500, whole], [500, now, ruin, {kind: naos, width: 21, depth: 16.5, height: 7.1, walls: 0.9}]],
+   built: "about 1198 BCE, for Seti II",
+   text: "Three rooms for the boats of Amun, Mut and Khonsu, who rested here on their way.", wiki: "https://digitalkarnak.ucsc.edu/sety-ii-shrine/"}
+- {id: ramesses3-karnak, name: "Temple of Ramesses III at Karnak", at: [25.71833, 32.65701], turn: 27, rank: 2, evidence: standing,
+   shape: {kind: papyrus, width: 27.5, depth: 60.5, height: 12, columns: [6, 11], court: 1, square: true, osirides: true},
+   phases: [[-1178, 500, whole], [500, 1890, ruin, {kind: papyrus, width: 27.5, depth: 60.5, height: 12, columns: [6, 11], court: 1, square: true, osirides: true, standing: 0.9, walls: 0.4}], [1890, now, ruin, {kind: papyrus, width: 27.5, depth: 60.5, height: 12, columns: [6, 11], court: 1, square: true, osirides: true, standing: 0.95, walls: 0.8}]],
+   built: "about 1178 BCE, for Ramesses III",
+   text: "A whole small temple across the way to the great one, with the king's statues along its court.", wiki: "https://digitalkarnak.ucsc.edu/ramesses-iii-temple/"}
+- {id: ramesses3-pylon, name: "Pylon of Ramesses III", at: [25.71859, 32.65716], turn: 27, rank: 4, evidence: standing,
+   shape: {kind: bekhen, width: 27.5, depth: 5, height: 14, gate: [3.4, 8]},
+   phases: [[-1178, 500, whole], [500, now, ruin, {kind: bekhen, width: 27.5, depth: 5, height: 14, gate: [3.4, 8], left: 0.8, right: 0.75}]],
+   built: "about 1178 BCE",
+   text: "The front of the small temple. Two statues of the king stand before it.", wiki: "https://digitalkarnak.ucsc.edu/ramesses-iii-temple/"}
+- {id: pylon-1, name: "First pylon", at: [25.71911, 32.6568], turn: 297, rank: 1, evidence: standing,
+   shape: {kind: bekhen, width: 113, depth: 14.5, height: 40, gate: [7.4, 27.5], left: 0.54, right: 0.79},
+   phases: [[-365, 500, ruin], [500, now, ruin]],
+   built: "about 365 BCE, probably for Nectanebo I",
+   text: "The youngest and largest pylon, 113 metres wide, was never finished. The southern tower reached 32 metres of about 40. Behind it part of the ramp of mud brick still lies on which the stones were pulled up.", wiki: "https://digitalkarnak.ucsc.edu/1st-pylon/"}
+- {id: quay, name: "Landing place of Karnak", at: [25.7194, 32.65607], turn: 297, rank: 3, evidence: excavated,
+   shape: {kind: mastabas, width: 15, depth: 29, rows: 1, columns: 1, height: 2.2},
+   phases: [[-1290, 600, whole], [600, 1975, grass], [1975, now, ruin]],
+   built: "about 1290 BCE, the year an estimate",
+   text: "Here the god's boat left for the river and the west bank. On its front the priests marked how high the flood had come.", wiki: "https://digitalkarnak.ucsc.edu/quays-ramps-and-revetments/"}
+- {id: hakoris, name: "Chapel of Hakoris", at: [25.71883, 32.65604], turn: 27, rank: 4, evidence: standing,
+   shape: {kind: naos, width: 10.2, depth: 18, height: 5.6, columns: 4},
+   phases: [[-392, 500, whole], [500, now, ruin, {kind: naos, width: 10.2, depth: 18, height: 5.6, columns: 4, walls: 0.7}]],
+   built: "about 390 BCE, for Psammuthis and Hakoris",
+   text: "A stop for the god's boat near the river.", wiki: "https://digitalkarnak.ucsc.edu/chapel-of-hakoris/"}
+- {id: ram-way, name: "Way of the rams", at: [25.71919, 32.65672], turn: 297, rank: 2, evidence: standing,
+   shape: {kind: sphinxes, path: [[25.71959, 32.65585], [25.71879, 32.65759]], gap: 13, spacing: 4.4, ram: true},
+   phases: [[-1065, -925, whole]],
+   built: "about 1065 BCE, set up by Pinedjem",
+   text: "The high priest Pinedjem lined the way from the river with a hundred sphinxes with heads of rams, the animal of Amun. They came from older temples.", wiki: "https://digitalkarnak.ucsc.edu/western-processional-way/"}
+- {id: ram-way-now, name: "Rams before the first pylon", at: [25.71928, 32.65643], turn: 297, rank: 1, evidence: standing,
+   shape: {kind: sphinxes, path: [[25.71941, 32.65614], [25.71915, 32.65672]], gap: 13, spacing: 4.4, ram: true},
+   phases: [[-925, 600, whole], [600, 1870, ruin, {kind: sphinxes, path: [[25.71941, 32.65614], [25.71915, 32.65672]], gap: 13, spacing: 4.4, ram: true, left: 0.3, paved: false}], [1870, now, ruin, {kind: sphinxes, path: [[25.71941, 32.65614], [25.71915, 32.65672]], gap: 13, spacing: 4.4, ram: true, left: 0.95}]],
+   built: "placed here from about 925 BCE on",
+   text: "Forty rams lie before the first pylon today. Each holds a small figure of the king between its paws. The rest stand along the walls of the court.", wiki: "https://digitalkarnak.ucsc.edu/western-processional-way/"}
+
+# Karnak: the way to the south
+- {id: pylon-7, name: "Seventh pylon", at: [25.7175, 32.65773], turn: 206, rank: 3, evidence: standing,
+   shape: {kind: bekhen, width: 63.2, depth: 10.6, height: 26, gate: [5, 16], masts: 2},
+   phases: [[-1455, 400, whole], [400, now, ruin, {kind: bekhen, width: 63.2, depth: 10.6, height: 26, gate: [5, 12], left: 0.45, right: 0.4}]],
+   built: "about 1455 BCE, for Thutmose III",
+   text: "In the court behind it Georges Legrain found from 1903 on some 17,000 bronze figures and nearly 800 statues of stone, which the priests had buried.", wiki: "https://digitalkarnak.ucsc.edu/7th-pylon/"}
+- {id: obelisk-7w, name: "Obelisk that went to Constantinople", at: [25.71747, 32.65758], turn: 206, rank: 2, evidence: excavated,
+   shape: {kind: obelisk, height: 29},
+   phases: [[-1447, 340, whole]],
+   built: "about 1447 BCE, for Thutmose III",
+   text: "It was taken away in the 4th century. The upper 20 metres stand in Istanbul since 390, on the race course of Constantinople.", wiki: "https://digitalkarnak.ucsc.edu/obelisks-of-seventh-pylon/"}
+- {id: obelisk-7e, name: "Eastern obelisk of the seventh pylon", at: [25.71737, 32.65779], turn: 206, rank: 4, evidence: excavated,
+   shape: {kind: obelisk, height: 29},
+   phases: [[-1447, 500, whole]],
+   built: "about 1447 BCE, for Thutmose III",
+   text: "Only its base and its tip are left. When it fell is not known.", wiki: "https://digitalkarnak.ucsc.edu/obelisks-of-seventh-pylon/"}
+- {id: pylon-8, name: "Eighth pylon", at: [25.71711, 32.65752], turn: 205, rank: 3, evidence: standing,
+   shape: {kind: bekhen, width: 47.7, depth: 9.3, height: 21, gate: [4.6, 13], masts: 2},
+   phases: [[-1470, 400, whole], [400, now, ruin, {kind: bekhen, width: 47.7, depth: 9.3, height: 21, gate: [4.6, 13], left: 0.9, right: 0.8}]],
+   built: "about 1470 BCE, for Hatshepsut",
+   text: "The oldest pylon of the southern way. Hatshepsut's name was cut out and replaced by those of other kings.", wiki: "https://digitalkarnak.ucsc.edu/8th-pylon/"}
+- {id: pylon-9, name: "Ninth pylon", at: [25.71639, 32.65724], turn: 202, rank: 3, evidence: standing,
+   shape: {kind: bekhen, width: 65.6, depth: 11.9, height: 26.1, gate: [5.5, 17], masts: 2},
+   phases: [[-1310, 400, whole], [400, 1964, ruin, {kind: bekhen, width: 65.6, depth: 11.9, height: 26.1, gate: [5.5, 0], left: 0.4, right: 0.5}], [1964, now, ruin, {kind: bekhen, width: 65.6, depth: 11.9, height: 26.1, gate: [5.5, 12], left: 0.5, right: 0.85}]],
+   built: "about 1310 BCE, for Horemheb",
+   text: "It was filled with blocks from the temples of the Aten. Its western tower was taken down for them and built up again in the 20th century.", wiki: "https://digitalkarnak.ucsc.edu/9th-pylon/"}
+- {id: pylon-10, name: "Tenth pylon", at: [25.71556, 32.65689], turn: 204, rank: 2, evidence: standing,
+   shape: {kind: bekhen, width: 66.6, depth: 12, height: 21, gate: [5.6, 15], masts: 2},
+   phases: [[-1360, -1310, ruin, {kind: bekhen, width: 66.6, depth: 12, height: 21, gate: [5.6, 0], left: 0.3, right: 0.3}], [-1310, 400, whole], [400, now, ruin, {kind: bekhen, width: 66.6, depth: 12, height: 21, gate: [5.6, 15], left: 0.35, right: 0.4}]],
+   built: "begun about 1360 BCE for Amenhotep III, finished about 1310 for Horemheb",
+   text: "The southern gate, from which the way led to the temple of Mut.", wiki: "https://digitalkarnak.ucsc.edu/10th-pylon/"}
+- {id: amenhotep2-hall, name: "Hall of Amenhotep II", at: [25.71583, 32.65749], turn: 288, rank: 4, evidence: standing,
+   shape: {kind: papyrus, width: 37, depth: 20, height: 7, columns: [10, 4], open: [front]},
+   phases: [[-1410, 400, whole], [400, now, ruin, {kind: papyrus, width: 37, depth: 20, height: 7, columns: [10, 4], open: [front], standing: 0.6, walls: 0.5}]],
+   built: "about 1410 BCE, for Amenhotep II",
+   text: "A hall of pillars for the king's jubilee, beside the southern way.", wiki: "https://digitalkarnak.ucsc.edu/edifice-of-amenhotep-ii/"}
+- {id: ram-way-mut, name: "Way to the temple of Mut", at: [25.71412, 32.65635], turn: 204, rank: 2, evidence: standing,
+   shape: {kind: sphinxes, path: [[25.71547, 32.65686], [25.71278, 32.65584]], gap: 20, spacing: 5, ram: true},
+   phases: [[-1332, 500, whole], [500, 1900, ruin, {kind: sphinxes, path: [[25.71547, 32.65686], [25.71278, 32.65584]], gap: 20, spacing: 5, ram: true, left: 0.2, paved: false}], [1900, now, ruin, {kind: sphinxes, path: [[25.71547, 32.65686], [25.71278, 32.65584]], gap: 20, spacing: 5, ram: true, left: 0.55}]],
+   built: "about 1332 BCE, under Tutankhamun",
+   text: "Many of these sphinxes seem to have been made for Akhenaten and Nefertiti. Tutankhamun had their heads replaced by those of rams.", wiki: "https://digitalkarnak.ucsc.edu/other-processional-ways/"}
+- {id: ram-way-khonsu, name: "Way of the rams of Khonsu", at: [25.7149, 32.6547], turn: 211, rank: 3, evidence: standing,
+   shape: {kind: sphinxes, path: [[25.71602, 32.6554], [25.71379, 32.654]], gap: 14, spacing: 4.6, ram: true},
+   phases: [[-1070, 500, whole], [500, 1880, ruin, {kind: sphinxes, path: [[25.71602, 32.6554], [25.71379, 32.654]], gap: 14, spacing: 4.6, ram: true, left: 0.35, paved: false}], [1880, now, ruin, {kind: sphinxes, path: [[25.71602, 32.6554], [25.71379, 32.654]], gap: 14, spacing: 4.6, ram: true, left: 0.6}]],
+   built: "about 1070 BCE, with rams made for Amenhotep III",
+   text: "Rams of Amenhotep III lie along the way to the temple of Khonsu. The road from Luxor meets it.", wiki: "https://digitalkarnak.ucsc.edu/khonsu-temple/"}
+- {id: khonsu, name: "Temple of Khonsu", at: [25.71677, 32.65586], turn: 210, rank: 1, evidence: standing,
+   shape: {kind: papyrus, width: 27, depth: 70, height: 11, columns: [6, 13], court: 2, sides: [left, right, back], open: [front]},
+   phases: [[-1170, 500, whole], [500, now, ruin, {kind: papyrus, width: 27, depth: 70, height: 11, columns: [6, 13], court: 2, sides: [left, right, back], open: [front], standing: 0.97, walls: 0.92}]],
+   built: "from about 1170 BCE, for Ramesses III, finished under the high priests",
+   text: "The house of the moon god Khonsu, son of Amun and Mut, and one of the best kept temples of its time. In its court the high priest Herihor is shown as if he were king.", wiki: "Temple_of_Khonsu"}
+- {id: khonsu-pylon, name: "Pylon of Khonsu", at: [25.71647, 32.65567], turn: 210, rank: 3, evidence: standing,
+   shape: {kind: bekhen, width: 34.5, depth: 7, height: 18, gate: [4.4, 11], masts: 2},
+   phases: [[-1065, 500, whole], [500, now, ruin, {kind: bekhen, width: 34.5, depth: 7, height: 18, gate: [4.4, 11], left: 0.99, right: 0.99}]],
+   built: "about 1065 BCE, under Pinedjem I",
+   text: "It is nearly whole, with the slots for four masts with flags.", wiki: "https://digitalkarnak.ucsc.edu/khonsu-temple/"}
+- {id: bab-el-amara, name: "Bab el-Amara", at: [25.71612, 32.65547], turn: 208, rank: 2, evidence: standing,
+   shape: {kind: naos, width: 13, depth: 10, height: 21, gate: [5.6, 14]},
+   phases: [[-240, 600, whole], [600, now, ruin, {kind: naos, width: 13, depth: 10, height: 21, gate: [5.6, 14], walls: 1}]],
+   built: "about 240 BCE, for Ptolemy III",
+   text: "The gate before the temple of Khonsu, 21 metres high, with the winged sun over its opening. The brick wall that joined it is gone.", wiki: "https://digitalkarnak.ucsc.edu/bab-el-amara-gate/"}
+- {id: opet, name: "Temple of Opet", at: [25.7167, 32.65533], turn: 299, rank: 3, evidence: standing,
+   shape: {kind: naos, width: 22, depth: 40, height: 9, columns: 4, plinth: 3},
+   phases: [[-235, 500, whole], [500, now, ruin, {kind: naos, width: 22, depth: 40, height: 9, columns: 4, plinth: 3, walls: 0.9}]],
+   built: "about 235 BCE, the year an estimate; for Nectanebo I and Ptolemy III",
+   text: "A temple for the goddess Opet on a high base. One of its crypts was a \"tomb of Osiris\". Older temples stood here, and how much each king built is not clear.", wiki: "https://digitalkarnak.ucsc.edu/opet-temple/"}
+
+# Karnak: around the great temple
+- {id: ptah, name: "Temple of Ptah", at: [25.71961, 32.65968], turn: 304, rank: 2, evidence: standing,
+   shape: {kind: naos, width: 16, depth: 26, height: 7, columns: 4},
+   phases: [[-1450, 500, whole], [500, now, ruin, {kind: naos, width: 16, depth: 26, height: 7, columns: 4, walls: 0.9}]],
+   built: "about 1450 BCE, for Thutmose III, on an older temple",
+   text: "A small temple behind a row of six gates. In its dark room to the right a statue of the lion goddess Sekhmet still stands.", wiki: "Temple_of_Ptah_(Karnak)"}
+- {id: taharqo-lake, name: "Building of Taharqo by the lake", at: [25.71761, 32.65851], turn: 117, rank: 4, evidence: excavated,
+   shape: {kind: naos, width: 25, depth: 29, height: 8},
+   phases: [[-680, 400, whole], [400, now, ruin, {kind: naos, width: 25, depth: 29, height: 8, walls: 0.2}]],
+   built: "about 680 BCE, for Taharqo",
+   text: "Rooms under and above the ground for the night journey of the sun, beside the sacred lake.", wiki: "https://digitalkarnak.ucsc.edu/taharqo-edifice/"}
+- {id: psammuthis, name: "Storehouse of Psammuthis", at: [25.716, 32.65862], turn: 27, rank: 4, evidence: excavated,
+   shape: {kind: vaults, width: 45.5, depth: 55.5, height: 9, count: 7},
+   phases: [[-392, 300, whole], [300, now, ruin]],
+   built: "393 BCE, for Psammuthis",
+   text: "A store of mud brick south of the lake for the food of the offerings. Its king ruled for a year.", wiki: "https://digitalkarnak.ucsc.edu/psammuthis-magazine/"}
+- {id: osiris-catacombs, name: "Burials of Osiris", at: [25.71875, 32.6609], turn: 297, rank: 4, evidence: excavated,
+   shape: {kind: vaults, width: 25, depth: 14.5, height: 4, count: 4},
+   phases: [[-215, 100, whole], [100, 1950, grass], [1950, now, ruin]],
+   built: "about 215 BCE, for Ptolemy IV",
+   text: "Every year priests made a small figure of the god Osiris from clay and grain and buried the old one here in a vault. The place on the map is rough.", wiki: "https://digitalkarnak.ucsc.edu/osiris-catacombs/"}
+- {id: osiris-heqadjet, name: "Chapel of Osiris Heqa-djet", at: [25.71785, 32.66113], turn: 210, rank: 4, evidence: standing,
+   shape: {kind: naos, width: 9, depth: 10, height: 5},
+   phases: [[-750, 500, whole], [500, now, ruin, {kind: naos, width: 9, depth: 10, height: 5, walls: 0.8}]],
+   built: "about the 8th century BCE, an estimate",
+   text: "A small chapel for the god Osiris, in the north-east of the precinct.", wiki: "https://digitalkarnak.ucsc.edu/osiris-heqa-djet/"}
+- {id: shabaqo-treasury, name: "Treasury of Shabaqo", at: [25.71885, 32.66019], turn: 297, rank: 4, evidence: excavated,
+   shape: {kind: papyrus, width: 17, depth: 51, height: 6, columns: [4, 10]},
+   phases: [[-710, 300, whole], [300, now, ruin, {kind: papyrus, width: 17, depth: 51, height: 6, columns: [4, 10], standing: 0.3, walls: 0.15}]],
+   built: "about 710 BCE, the year an estimate; for Shabaqo",
+   text: "Known as the \"house of gold\" of Shabaqo, a king from Kush.", wiki: "https://digitalkarnak.ucsc.edu/shabaqo-house-of-gold/"}
+- {id: thutmose1-treasury, name: "Treasury of Thutmose I", at: [25.71925, 32.66136], turn: 27, rank: 4, evidence: excavated,
+   shape: {kind: papyrus, width: 58, depth: 76, height: 5, columns: [12, 14], court: 2, stone: limestone},
+   phases: [[-1499, -1100, whole], [-1100, 1970, grass], [1970, now, floor, {kind: papyrus, width: 58, depth: 76, height: 5, columns: [12, 14], court: 2, standing: 0.05, walls: 0.15, stone: limestone}]],
+   built: "about 1500 BCE, for Thutmose I",
+   text: "Stores, workshops and a stop for the god's boat, north-east of the temple. When it was given up is an estimate.", wiki: "https://digitalkarnak.ucsc.edu/thutmose-i/"}
+- {id: gempaaten, name: "Gem-pa-Aten, temple of the sun disc", at: [25.7169, 32.6633], turn: 297, rank: 1, evidence: excavated,
+   shape: {kind: papyrus, width: 130, depth: 216, height: 7.5, columns: [22, 38], court: 1, square: true, osirides: true},
+   phases: [[-1349, -1318, whole], [-1318, -1290, ruin, {kind: papyrus, width: 130, depth: 216, height: 7.5, columns: [22, 38], court: 1, square: true, standing: 0.05, walls: 0.15}]],
+   built: "about 1349 BCE, for Akhenaten, then still called Amenhotep IV",
+   text: "A court open to the sun, with statues of the king and Nefertiti along its walls. It is drawn 130 by 216 metres, as the excavators estimate. Horemheb took it down stone by stone and used some of it to fill his pylons. The east of it was never dug.", wiki: "https://digitalkarnak.ucsc.edu/aten-temples/"}
+- {id: open-air-gate, name: "Court pillars of Thutmose IV", at: [25.72078, 32.65775], turn: 117, rank: 4, evidence: standing,
+   shape: {kind: papyrus, width: 24, depth: 30, height: 6, columns: [5, 6], court: 1, square: true},
+   phases: [[1995, now, ruin, {kind: papyrus, width: 24, depth: 30, height: 6, columns: [5, 6], court: 1, square: true, standing: 0.8, walls: 0.6}]],
+   built: "about 1395 BCE, set up here in the 1990s, the year an estimate",
+   text: "The pillars stood before the fourth pylon and were found inside the third. The Open Air Museum shows them put together again.", wiki: "https://digitalkarnak.ucsc.edu/thutmose-iv-peristyle-hall/"}
+- {id: imperial-chapel, name: "Chapel of the emperors", at: [25.71905, 32.65654], turn: 117, rank: 4, evidence: standing,
+   shape: {kind: naos, width: 9, depth: 12, height: 6, columns: 4},
+   phases: [[15, 400, whole], [400, now, ruin, {kind: naos, width: 9, depth: 12, height: 6, columns: 4, walls: 0.25}]],
+   built: "1st century",
+   text: "A small Roman temple before the first pylon, for the worship of the emperors.", wiki: "Precinct_of_Amun-Re"}
+- {id: light-show, name: "Seats of the sound and light show", at: [25.7163, 32.65968], turn: 212, rank: 4, evidence: standing,
+   shape: {kind: block, width: 103, depth: 20, height: 6, style: concrete},
+   phases: [[1972, now, whole]],
+   built: "1972, the year an estimate",
+   text: "From these seats visitors look over the sacred lake to the lit temple in the evening.", wiki: "Karnak"}
+
+# Karnak: Montu and Mut
+- {id: montu, name: "Temple of Montu", at: [25.71995, 32.66052], turn: 30, rank: 2, evidence: excavated,
+   shape: {kind: papyrus, width: 30, depth: 52, height: 10, columns: [6, 10], court: 2, sides: [left, right, back]},
+   phases: [[-1375, 400, whole], [400, now, ruin, {kind: papyrus, width: 30, depth: 52, height: 10, columns: [6, 10], court: 2, sides: [left, right, back], standing: 0.08, walls: 0.12}]],
+   built: "about 1375 BCE, for Amenhotep III",
+   text: "Montu, a falcon and god of war, was the old lord of Thebes before Amun. Little more than the feet of the walls are left.", wiki: "Precinct_of_Montu"}
+- {id: bab-el-abd, name: "Bab el-Abd", at: [25.72082, 32.66108], turn: 30, rank: 3, evidence: standing,
+   shape: {kind: naos, width: 12, depth: 8, height: 18, gate: [5, 12]},
+   phases: [[-235, 600, whole], [600, now, ruin, {kind: naos, width: 12, depth: 8, height: 18, gate: [5, 12], walls: 1}]],
+   built: "about 235 BCE, for Ptolemy III and Ptolemy IV",
+   text: "The northern gate of Karnak, from which a road led towards Montu's other temple at Medamud.", wiki: "Precinct_of_Montu"}
+- {id: mut, name: "Temple of Mut", at: [25.71205, 32.65563], turn: 22, rank: 1, evidence: excavated,
+   shape: {kind: papyrus, width: 42, depth: 95, height: 11, columns: [8, 17], court: 1},
+   phases: [[-1470, 400, whole], [400, now, ruin, {kind: papyrus, width: 42, depth: 95, height: 11, columns: [8, 17], court: 1, standing: 0.12, walls: 0.12}]],
+   built: "about 1470 BCE, for Hatshepsut and Thutmose III, enlarged often",
+   text: "The house of Mut, the wife of Amun. Amenhotep III set up hundreds of statues of the lion goddess Sekhmet here, and many still sit in the grass.", wiki: "Precinct_of_Mut"}
+- {id: mut-gate, name: "Gate of Mut", at: [25.71262, 32.65598], turn: 22, rank: 3, evidence: standing,
+   shape: {kind: naos, width: 16, depth: 8, height: 14, gate: [5, 9]},
+   phases: [[-270, 500, whole], [500, now, ruin, {kind: naos, width: 16, depth: 8, height: 14, gate: [5, 9], walls: 0.5}]],
+   built: "3rd century BCE",
+   text: "The gate in the brick wall towards Karnak.", wiki: "Precinct_of_Mut"}
+- {id: mut-temple-a, name: "Temple A at Mut", at: [25.71222, 32.6566], turn: 292, rank: 4, evidence: excavated,
+   shape: {kind: papyrus, width: 22, depth: 58, height: 9, columns: [4, 10], court: 1},
+   phases: [[-1250, 300, whole], [300, now, ruin, {kind: papyrus, width: 22, depth: 58, height: 9, columns: [4, 10], court: 1, standing: 0.05, walls: 0.15}]],
+   built: "about 1250 BCE, in this form for Ramesses II",
+   text: "A temple \"of millions of years\" for Ramesses II. Under Taharqo it became the house where the birth of the god Khonsu was celebrated.", wiki: "Precinct_of_Mut"}
+- {id: mut-temple-c, name: "Temple of Ramesses III at Mut", at: [25.71158, 32.65417], turn: 20, rank: 4, evidence: excavated,
+   shape: {kind: papyrus, width: 24, depth: 56, height: 9, columns: [5, 11], court: 1, square: true},
+   phases: [[-1175, -690, whole], [-690, now, ruin, {kind: papyrus, width: 24, depth: 56, height: 9, columns: [5, 11], court: 1, square: true, standing: 0.05, walls: 0.3}]],
+   built: "about 1175 BCE, for Ramesses III",
+   text: "Two giants of the king without heads still stand at its door. Taharqo's builders took stones from it.", wiki: "Precinct_of_Mut"}
+- {id: kamutef, name: "Temple of Amun-Kamutef", at: [25.71275, 32.65688], turn: 293, rank: 4, evidence: excavated,
+   shape: {kind: naos, width: 38, depth: 48, height: 7, columns: 6},
+   phases: [[-1465, 300, whole], [300, now, ruin, {kind: naos, width: 38, depth: 48, height: 7, walls: 0.1}]],
+   built: "about 1465 BCE, for Hatshepsut and Thutmose III",
+   text: "A temple by the way to Mut, for Amun as his own father.", wiki: "https://de.wikivoyage.org/wiki/Karnak"}
+
+# The avenue of sphinxes, in four parts, and the temple of Luxor
+- {id: sphinx-avenue-1, name: "Avenue of sphinxes, by Luxor temple", at: [25.70248, 32.64213], turn: 224, rank: 1, evidence: standing,
+   shape: {kind: sphinxes, path: [[25.70092, 32.64043], [25.70405, 32.64384]], gap: 12, spacing: 5.4},
+   phases: [[-370, 400, whole], [400, 900, ruin, {kind: sphinxes, path: [[25.70092, 32.64043], [25.70405, 32.64384]], gap: 12, spacing: 5.4, left: 0.5, paved: false}], [1950, now, ruin, {kind: sphinxes, path: [[25.70092, 32.64043], [25.70405, 32.64384]], gap: 12, spacing: 5.4, left: 0.85}]],
+   built: "about 370 BCE, for Nectanebo I",
+   text: "Hundreds of sphinxes with the head of the king lined the way from Luxor to Karnak, 2.7 kilometres with its turns. The first were found in 1949.", wiki: "Avenue_of_Sphinxes"}
+- {id: sphinx-avenue-2, name: "Avenue of sphinxes, southern half", at: [25.70562, 32.64555], turn: 224, rank: 2, evidence: standing,
+   shape: {kind: sphinxes, path: [[25.70405, 32.64384], [25.70719, 32.64726]], gap: 12, spacing: 5.4},
+   phases: [[-370, 400, whole], [400, 900, ruin, {kind: sphinxes, path: [[25.70405, 32.64384], [25.70719, 32.64726]], gap: 12, spacing: 5.4, left: 0.5, paved: false}], [2010, now, ruin, {kind: sphinxes, path: [[25.70405, 32.64384], [25.70719, 32.64726]], gap: 12, spacing: 5.4, left: 0.35}]],
+   built: "about 370 BCE, for Nectanebo I",
+   text: "The way ran through fields and gardens. Later the town grew over it, and its houses were pulled down from 2005 on to dig it out.", wiki: "Avenue_of_Sphinxes"}
+- {id: sphinx-avenue-3, name: "Avenue of sphinxes, northern half", at: [25.70876, 32.64897], turn: 224, rank: 2, evidence: standing,
+   shape: {kind: sphinxes, path: [[25.70719, 32.64726], [25.71032, 32.65067]], gap: 12, spacing: 5.4},
+   phases: [[-370, 400, whole], [400, 900, ruin, {kind: sphinxes, path: [[25.70719, 32.64726], [25.71032, 32.65067]], gap: 12, spacing: 5.4, left: 0.5, paved: false}], [2010, now, ruin, {kind: sphinxes, path: [[25.70719, 32.64726], [25.71032, 32.65067]], gap: 12, spacing: 5.4, left: 0.3}]],
+   built: "about 370 BCE, for Nectanebo I",
+   text: "Hatshepsut had set six stops for the god's boat along an older way to Luxor. A church and a mosque stood over this part until our time.", wiki: "Avenue_of_Sphinxes"}
+- {id: sphinx-avenue-4, name: "Avenue of sphinxes, by Karnak", at: [25.71189, 32.65238], turn: 224, rank: 1, evidence: standing,
+   shape: {kind: sphinxes, path: [[25.71032, 32.65067], [25.71345, 32.65409]], gap: 12, spacing: 5.4},
+   phases: [[-370, 400, whole], [400, 900, ruin, {kind: sphinxes, path: [[25.71032, 32.65067], [25.71345, 32.65409]], gap: 12, spacing: 5.4, left: 0.5, paved: false}], [2010, now, ruin, {kind: sphinxes, path: [[25.71032, 32.65067], [25.71345, 32.65409]], gap: 12, spacing: 5.4, left: 0.4}]],
+   built: "about 370 BCE, for Nectanebo I",
+   text: "Near Karnak the avenue meets the ways of the rams from the temples of Khonsu and Mut. It was opened on 25 November 2021.", wiki: "Avenue_of_Sphinxes"}
+- {id: luxor-old, name: "Old chapel of Luxor", at: [25.70011, 32.63949], turn: 40, rank: 3, evidence: inferred,
+   shape: {kind: naos, width: 14, depth: 20, height: 5, columns: 2},
+   phases: [[-1470, -1270, whole]],
+   built: "about 1470 BCE, for Hatshepsut",
+   text: "A stop for the boats of Amun, Mut and Khonsu at the end of the way from Karnak. Ramesses II built it into the corner of his court. An older temple here is known only from single stones.", wiki: "https://de.wikivoyage.org/wiki/Luxor-Tempel"}
+- {id: luxor-rooms, name: "Sanctuary of Luxor temple", at: [25.69869, 32.63834], turn: 36, rank: 2, evidence: standing,
+   shape: {kind: naos, width: 34, depth: 62, height: 10},
+   phases: [[-1385, 500, whole], [500, 1885, ruin, {kind: naos, width: 34, depth: 62, height: 10, walls: 0.35}], [1885, now, ruin, {kind: naos, width: 34, depth: 62, height: 10, walls: 0.88}]],
+   built: "about 1385 BCE, for Amenhotep III",
+   text: "The oldest standing part. Pictures in one room show how Amun came to the king's mother and begot him. Alexander the Great had the room for the god's boat rebuilt, and is shown in it as a king of Egypt.", wiki: "https://de.wikivoyage.org/wiki/Luxor-Tempel"}
+- {id: luxor-hypostyle, name: "Hall of columns of Luxor temple", at: [25.699, 32.63856], turn: 36, rank: 3, evidence: standing,
+   shape: {kind: papyrus, width: 40, depth: 18, height: 11, columns: [8, 4], open: [front]},
+   phases: [[-1380, 500, whole], [500, 1885, ruin, {kind: papyrus, width: 40, depth: 18, height: 11, columns: [8, 4], open: [front], standing: 0.98, walls: 0.3}], [1885, now, ruin, {kind: papyrus, width: 40, depth: 18, height: 11, columns: [8, 4], open: [front], standing: 0.98, walls: 0.75}]],
+   built: "about 1380 BCE, for Amenhotep III",
+   text: "Thirty-two columns like bundles of papyrus. The room behind it became the Roman army's shrine of the emperors.", wiki: "https://de.wikivoyage.org/wiki/Luxor-Tempel"}
+- {id: luxor-sun-court, name: "Sun court of Amenhotep III", at: [25.6992, 32.63873], turn: 36, rank: 1, evidence: standing,
+   shape: {kind: papyrus, width: 52, depth: 46, height: 11, columns: [12, 10], court: 2, sides: [left, right, front]},
+   phases: [[-1378, 500, whole], [500, 1885, ruin, {kind: papyrus, width: 52, depth: 46, height: 11, columns: [12, 10], court: 2, sides: [left, right, front], standing: 0.95, walls: 0.1}], [1885, now, ruin, {kind: papyrus, width: 52, depth: 46, height: 11, columns: [12, 10], court: 2, sides: [left, right, front], standing: 0.97, walls: 0.2}]],
+   built: "about 1380 BCE, for Amenhotep III",
+   text: "A court with double rows of columns on three sides, thought by many to be the finest in Egypt. In 1989 a pit with 26 statues of gods and kings was found three metres under its floor.", wiki: "https://de.wikivoyage.org/wiki/Luxor-Tempel"}
+- {id: luxor-colonnade, name: "Great colonnade of Luxor temple", at: [25.69968, 32.63908], turn: 40, rank: 1, evidence: standing,
+   shape: {kind: papyrus, width: 20, depth: 52, height: 19, columns: [2, 7], nave: [2, 21]},
+   phases: [[-1330, 500, whole], [500, now, ruin, {kind: papyrus, width: 20, depth: 52, height: 19, columns: [2, 7], nave: [2, 21], standing: 1, walls: 0.3}]],
+   built: "begun about 1355 BCE for Amenhotep III, finished under Tutankhamun",
+   text: "Two rows of seven columns, each 16 metres high. The pictures along its walls show the Opet festival, when the gods came from Karnak by boat.", wiki: "https://de.wikivoyage.org/wiki/Luxor-Tempel"}
+- {id: luxor-court, name: "Court of Ramesses II", at: [25.70005, 32.63944], turn: 41, rank: 2, evidence: standing,
+   shape: {kind: papyrus, width: 57, depth: 51, height: 10, columns: [14, 12], court: 2},
+   phases: [[-1265, 500, whole], [500, 1885, ruin, {kind: papyrus, width: 57, depth: 51, height: 10, columns: [14, 12], court: 2, standing: 0.6, walls: 0.1}], [1885, now, ruin, {kind: papyrus, width: 57, depth: 51, height: 10, columns: [14, 12], court: 2, standing: 0.9, walls: 0.5}]],
+   built: "about 1265 BCE, for Ramesses II",
+   text: "A court with 74 columns and statues of the king between them. Its corner by the pylon carries a mosque, high above the old floor.", wiki: "https://de.wikivoyage.org/wiki/Luxor-Tempel"}
+- {id: luxor-pylon, name: "Pylon of Ramesses II", at: [25.70033, 32.63968], turn: 41, rank: 1, evidence: standing,
+   shape: {kind: bekhen, width: 65, depth: 8, height: 24, gate: [4.6, 15], masts: 2},
+   phases: [[-1262, 600, whole], [600, now, ruin, {kind: bekhen, width: 65, depth: 8, height: 24, gate: [4.6, 11], left: 0.95, right: 0.9}]],
+   built: "about 1262 BCE, for Ramesses II",
+   text: "Its reliefs tell of the battle of Kadesh against the Hittites. The way in was dug free down to its floor only about 1960.", wiki: "https://de.wikivoyage.org/wiki/Luxor-Tempel"}
+- {id: luxor-obelisk, name: "Obelisk of Luxor", at: [25.70036, 32.63988], turn: 41, rank: 1, evidence: standing,
+   shape: {kind: obelisk, height: 25},
+   phases: [[-1258, now, whole]],
+   built: "about 1258 BCE, for Ramesses II",
+   text: "The eastern one of a pair, 25 metres high. France owned it too, and gave it back in 1981 without ever having moved it.", wiki: "Luxor_Obelisks"}
+- {id: luxor-obelisk-west, name: "Obelisk that went to Paris", at: [25.70052, 32.63969], turn: 41, rank: 1, evidence: standing,
+   shape: {kind: obelisk, height: 23},
+   phases: [[-1258, 1831, whole]],
+   built: "about 1258 BCE, for Ramesses II",
+   text: "French sailors lowered it in 1831. It reached Paris in 1833 and was raised on the Place de la Concorde in 1836.", wiki: "Luxor_Obelisks"}
+- {id: luxor-giants, name: "Giants of Ramesses II", at: [25.70039, 32.63974], turn: 41, rank: 2, evidence: standing,
+   shape: {kind: colossi, count: 2, spacing: 15, height: 14, stone: granite},
+   phases: [[-1260, 600, whole], [600, now, ruin, {kind: colossi, count: 2, spacing: 15, height: 14, left: 1, stone: granite}]],
+   built: "about 1260 BCE",
+   text: "Two seated kings, 14 metres high. Four standing ones completed the row, and the last pieces of them were put together again by 2019.", wiki: "https://de.wikivoyage.org/wiki/Luxor-Tempel"}
+- {id: serapis, name: "Shrine of Serapis", at: [25.7008, 32.63998], turn: 311, rank: 4, evidence: standing,
+   shape: {kind: naos, width: 8, depth: 12, height: 6, columns: 4, stone: mudbrick},
+   phases: [[126, 500, whole], [500, 1950, grass], [1950, now, ruin, {kind: naos, width: 8, depth: 12, height: 6, columns: 4, walls: 0.5, stone: mudbrick}]],
+   built: "126, on the birthday of the emperor Hadrian",
+   text: "A small Roman temple of burnt brick for Serapis, with a statue of Isis that still stands in it.", wiki: "https://de.wikivoyage.org/wiki/Luxor-Tempel"}
+- {id: roman-camp, name: "Roman camp", at: [25.69935, 32.6389], turn: 38, rank: 1, evidence: excavated, base: low,
+   shape: {kind: fort, wall: 8, town: true, towers: [[25.69929, 32.63758, 13, 11], [25.699, 32.63733, 16, 11], [25.69875, 32.63768, 13, 11], [25.69844, 32.63811, 13, 11], [25.69814, 32.63855, 13, 11], [25.69789, 32.6389, 16, 11], [25.69819, 32.63916, 13, 11], [25.69849, 32.63942, 13, 11], [25.6988, 32.63969, 13, 11], [25.6991, 32.63995, 13, 11], [25.69941, 32.64022, 13, 11], [25.6997, 32.64047, 16, 11], [25.69995, 32.64012, 13, 11], [25.70056, 32.63925, 13, 11], [25.70081, 32.6389, 16, 11], [25.70051, 32.63864, 13, 11], [25.70021, 32.63838, 13, 11], [25.6999, 32.63811, 13, 11], [25.6996, 32.63785, 13, 11]]},
+   phases: [[301, 620, whole], [620, 1000, ruin]],
+   built: "about 301, the year an estimate; under Diocletian",
+   text: "The walls of the camp went around the whole temple, with round towers and with gates to streets of columns. Feet of the walls and gates can be seen east and west of the temple. The line of the walls here is an estimate.", wiki: "https://de.wikivoyage.org/wiki/Luxor-Tempel"}
+- {id: camp-gate, name: "Eastern gate of the camp", at: [25.69889, 32.63969], turn: 128, rank: 4, evidence: standing,
+   shape: {kind: naos, width: 14, depth: 6, height: 8, gate: [4.4, 6]},
+   phases: [[301, 700, whole], [700, 1890, grass], [1890, now, ruin, {kind: naos, width: 14, depth: 6, height: 8, gate: [4.4, 6], walls: 0.5}]],
+   built: "about 301, the year an estimate",
+   text: "Pillars of the gate through which one came into the camp from the east.", wiki: "https://de.wikivoyage.org/wiki/Luxor-Tempel"}
+- {id: church-pylon, name: "Church before the pylon", at: [25.70081, 32.64], turn: 128, rank: 3, evidence: excavated,
+   shape: {kind: church, width: 18, depth: 36, height: 10},
+   phases: [[600, 1000, whole], [1000, 1950, grass]],
+   built: "7th century",
+   text: "One of four churches in and around the temple. Its place just north-east of the pylon is rough, and when it was left is not known.", wiki: "https://de.wikivoyage.org/wiki/Luxor-Tempel"}
+- {id: abu-haggag, name: "Mosque of Abu Haggag", osm: w334212702, turn: 132, rank: 1, evidence: standing,
+   shape: {kind: cairene, width: 34, depth: 25, height: 10, colour: plaster, court: [12, 8], minarets: [{at: [12, 9], height: 17, style: fatimid}]},
+   phases: [[1246, now, whole]],
+   built: "after 1244, enlarged in the 19th century",
+   text: "The grave of the Sufi saint Yusuf Abu al-Haggag, who died in 1244 and is the patron of Luxor. The mosque stands on the rubble in the temple, so its old door now opens high above the floor. Each year boats are carried through the town at his feast, which reminds many of the Opet festival.", wiki: "Abu_Haggag_Mosque"}
+
+# The west bank: tombs of the first Theban kings
+- {id: tarif-mastabas, name: "Mastabas of El-Tarif", at: [25.7384, 32.6352], turn: 130, rank: 3, evidence: excavated,
+   shape: {kind: mastabas, width: 20, depth: 12, rows: 2, columns: 2, height: 4},
+   phases: [[-2599, -2200, whole], [-2200, -1500, ruin]],
+   built: "4th and 5th dynasty, about 2600 to 2350 BCE",
+   text: "Tombs of local rulers, shaped like benches of brick, are the oldest on the west bank. Their number and places here are estimates.", wiki: "El-Tarif"}
+- {id: saff-intef-1, name: "Tomb of Intef I (Saff el-Dawaba)", at: [25.73802, 32.63143], turn: 131, rank: 2, evidence: excavated,
+   shape: {kind: hypogeum, width: 2, height: 2.6, count: 20, spacing: 3.6, court: 18},
+   phases: [[-2120, -1200, whole], [-1200, 1900, ruin], [1970, now, ruin]],
+   built: "about 2121 BCE, the year an estimate",
+   text: "A court up to 300 metres long, cut into the gravel, ends at a row of pillars with the king's tomb behind it. \"Saff\" is Arabic for row. Houses of the village stand in it today.", wiki: "El-Tarif"}
+- {id: saff-intef-2, name: "Tomb of Intef II (Saff el-Kisasiya)", at: [25.7396, 32.6332], turn: 131, rank: 3, evidence: excavated,
+   shape: {kind: hypogeum, width: 2, height: 2.6, count: 20, spacing: 3.6, court: 18},
+   phases: [[-2065, -1200, whole], [-1200, 1900, ruin], [1970, now, ruin]],
+   built: "about 2066 BCE, the year an estimate",
+   text: "The second of the three great courts. Its place here is read from descriptions and can be wrong by a hundred metres. People use its rooms as cellars now.", wiki: "El-Tarif"}
+- {id: saff-intef-3, name: "Tomb of Intef III (Saff el-Baqar)", at: [25.7411, 32.635], turn: 131, rank: 3, evidence: excavated,
+   shape: {kind: hypogeum, width: 2, height: 2.6, count: 20, spacing: 3.6, court: 18},
+   phases: [[-2060, -1200, whole], [-1200, 1900, ruin], [1970, now, ruin]],
+   built: "about 2061 BCE, the year an estimate",
+   text: "The youngest of the three. Around these courts some 250 officials had tombs of their own. Its place here is approximate.", wiki: "El-Tarif"}
+- {id: thoth-hill, name: "Temple on Thoth Hill", at: [25.76593, 32.6088], turn: 96, rank: 3, evidence: excavated,
+   shape: {kind: naos, width: 16, depth: 22, height: 6, stone: mudbrick},
+   phases: [[-2005, -1600, whole], [-1600, now, ruin, {kind: naos, width: 16, depth: 22, height: 6, walls: 0.35, stone: mudbrick}]],
+   built: "11th dynasty, about 2000 BCE, over an older one",
+   text: "A temple of mud brick for the god Horus on a hilltop far above the plain. Below it lie the remains of a stone building that may be the oldest temple of Thebes.", wiki: "https://de.wikivoyage.org/wiki/Theben-West"}
+- {id: pyramids-17, name: "Small pyramids of the 17th dynasty", at: [25.7359, 32.6222], turn: 136, rank: 2, evidence: excavated,
+   shape: {kind: cased, side: 10, height: 13},
+   phases: [[-1580, -1100, whole]],
+   built: "17th dynasty, about 1580 to 1550 BCE",
+   text: "Kings of the time of the Hyksos were buried on this hill under steep little pyramids of mud brick. One is drawn for all of them, and its place and size are estimates.", wiki: "Dra'_Abu_el-Naga'"}
+- {id: dra-abu-el-naga, name: "Tombs of Dra Abu el-Naga", at: [25.73646, 32.6234], turn: 136, rank: 3, evidence: standing,
+   shape: {kind: hypogeum, width: 1.6, height: 2.4, count: 9, spacing: 14, court: 8},
+   phases: [[-1550, now, whole]],
+   built: "17th dynasty and New Kingdom",
+   text: "Hundreds of tombs climb this hill. One belongs to Djehuty, treasurer of Hatshepsut. The row drawn here stands for them all.", wiki: "TT11"}
+
+# Deir el-Bahari: the bay below the cliffs
+- {id: mentuhotep, name: "Temple of Mentuhotep II", at: [25.73726, 32.60662], turn: 117, rank: 1, evidence: excavated,
+   shape: {kind: djeser, width: 66, terraces: [[70, 5]], top: 66, ramp: 8, tomb: [22, 11], stone: limestone},
+   phases: [[-2035, -1190, whole], [-1190, 1903, ruin, {kind: djeser, width: 66, terraces: [[70, 5]], top: 66, ramp: 8, tomb: [22, 11], stone: limestone, standing: 0.05}], [1903, now, ruin, {kind: djeser, width: 66, terraces: [[70, 5]], top: 66, ramp: 8, tomb: [22, 11], stone: limestone, standing: 0.25}]],
+   built: "about 2035 to 2010 BCE, for Mentuhotep II",
+   text: "Akh-sut Nebhepetre, the tomb and temple of the king who united Egypt again. Rows of pillars stood on a terrace around a solid block of stone, of which the top is not known. Hatshepsut's builders learned from it.", wiki: "Mentuhotep_II"}
+- {id: hatshepsut-temple, name: "Temple of Hatshepsut", at: [25.73786, 32.60746], turn: 115, rank: 1, evidence: standing,
+   shape: {kind: djeser, width: 110, terraces: [[130, 5], [80, 5]], top: 60, ramp: 10, stone: limestone},
+   phases: [[-1472, -1100, whole], [-1100, 600, ruin, {kind: djeser, width: 110, terraces: [[130, 5], [80, 5]], top: 60, ramp: 10, stone: limestone, standing: 0.75}], [600, 1894, ruin, {kind: djeser, width: 110, terraces: [[130, 5], [80, 5]], top: 60, ramp: 10, stone: limestone, standing: 0.4}], [1894, 1961, ruin, {kind: djeser, width: 110, terraces: [[130, 5], [80, 5]], top: 60, ramp: 10, stone: limestone, standing: 0.7}], [1961, now, ruin, {kind: djeser, width: 110, terraces: [[130, 5], [80, 5]], top: 60, ramp: 10, stone: limestone, standing: 0.96}]],
+   built: "7th to 20th year of Hatshepsut, about 1472 to 1459 BCE",
+   text: "Djeser-djeseru, \"the holy of holies\": three terraces with porches, joined by ramps, for the cult of Hatshepsut and Amun. Pictures show the birth of the queen from Amun and a voyage to the land of Punt. Edouard Naville dug it out from 1893 on, and Polish builders have restored it since 1961.", wiki: "Mortuary_Temple_of_Hatshepsut"}
+- {id: djeser-akhet, name: "Temple of Thutmose III at Deir el-Bahari", at: [25.73796, 32.60593], turn: 116, rank: 3, evidence: excavated,
+   shape: {kind: papyrus, width: 40, depth: 45, height: 10, columns: [8, 8]},
+   phases: [[-1434, -1075, whole], [-1075, -700, ruin], [1962, now, ruin, {kind: papyrus, width: 40, depth: 45, height: 10, columns: [8, 8], standing: 0.1, walls: 0.12}]],
+   built: "last ten years of Thutmose III, about 1435 to 1425 BCE",
+   text: "Squeezed in on a high shelf between the two other temples. A fall of rock seems to have destroyed it about the end of the 20th dynasty. It was so well covered that it was found only in 1962.", wiki: "Mortuary_Temple_of_Thutmose_III"}
+- {id: valley-temple-hatshepsut, name: "Valley temple of Hatshepsut", at: [25.73365, 32.618], turn: 115, rank: 3, evidence: excavated,
+   shape: {kind: papyrus, width: 36, depth: 40, height: 7, columns: [8, 8], court: 1, square: true, stone: limestone},
+   phases: [[-1465, -1100, whole]],
+   built: "about 1465 BCE",
+   text: "Here the way up to the temple began, a causeway a kilometre long and 37 metres wide. Boats brought Amun to it at the Festival of the Valley. Its plan and exact place here are estimates.", wiki: "Mortuary_Temple_of_Hatshepsut"}
+- {id: hatshepsut-way, name: "Causeway of Hatshepsut", at: [25.73554, 32.61291], turn: 115, rank: 3, evidence: excavated,
+   shape: {kind: sphinxes, path: [[25.73386, 32.6172], [25.73722, 32.60862]], gap: 26, spacing: 10},
+   phases: [[-1465, -1100, whole]],
+   built: "about 1465 BCE",
+   text: "Painted sphinxes with the face of the queen lined the way. Thutmose III had her statues broken and thrown into pits.", wiki: "Mortuary_Temple_of_Hatshepsut"}
+- {id: royal-cache, name: "Hiding place of the kings", at: [25.7368, 32.60504], turn: 141, rank: 2, evidence: standing,
+   shape: {kind: hypogeum, width: 1.6, height: 2, court: 5},
+   phases: [[-968, now, whole]],
+   built: "used from about 970 BCE",
+   text: "Priests hid more than fifty mummies in this shaft, among them Ramesses II, Seti I and Thutmose III, after robbers had opened their tombs. A family of Gurna found it about 1871 and sold from it until the officials learned of it in 1881.", wiki: "Royal_Cache"}
+- {id: phoibammon, name: "Monastery of Saint Phoibammon", at: [25.73836, 32.60654], turn: 115, rank: 2, evidence: excavated,
+   shape: {kind: palace, width: 44, depth: 40, height: 8, courts: 1, wing: 9, storey: 3.5, colour: plaster, roof: flat},
+   phases: [[590, 800, whole], [800, 1894, ruin]],
+   built: "end of the 6th century",
+   text: "Monks built it of mud brick on the upper terrace of Hatshepsut's temple. It gave the place its Arabic name, the northern monastery. The excavators took its ruins away.", wiki: "Deir_el-Bahari"}
+
+# Temples of the kings along the edge of the fields, from the north
+- {id: seti-temple, name: "Temple of Seti I", at: [25.73262, 32.62836], turn: 126, rank: 1, evidence: standing,
+   shape: {kind: naos, width: 48, depth: 46, height: 10, columns: 10},
+   phases: [[-1283, 500, whole], [500, now, ruin, {kind: naos, width: 48, depth: 46, height: 10, columns: 10, walls: 0.9}]],
+   built: "about 1285 to 1275 BCE, for Seti I, finished by Ramesses II",
+   text: "The first stop of Amun's boat when it had crossed the river. A porch of columns, a hall and the chapels still stand. The two pylons and courts before them were largely of mud brick and are gone.", wiki: "Mortuary_Temple_of_Seti_I"}
+- {id: seti-court, name: "Pylon and court of Seti I", at: [25.73229, 32.62886], turn: 126, rank: 3, evidence: excavated,
+   shape: {kind: bekhen, width: 60, depth: 9, height: 17, gate: [4.6, 11], masts: 1, stone: mudbrick},
+   phases: [[-1283, -300, whole], [-300, 600, ruin], [1970, now, ruin, {kind: bekhen, width: 60, depth: 9, height: 17, gate: [4.6, 0], left: 0.15, right: 0.12, stone: mudbrick}]],
+   built: "about 1280 BCE",
+   text: "The inner of two pylons of mud brick. Beside the court was a small palace for the king.", wiki: "Mortuary_Temple_of_Seti_I"}
+- {id: thutmose3-temple, name: "Henket-ankh, temple of Thutmose III", at: [25.73017, 32.61304], turn: 129, rank: 3, evidence: excavated,
+   shape: {kind: papyrus, width: 66, depth: 84, height: 9, columns: [13, 14], court: 2, sides: [back, left, right], stone: sandstone},
+   phases: [[-1460, -1000, whole], [-1000, -600, ruin, {kind: papyrus, width: 66, depth: 84, height: 9, columns: [13, 14], court: 2, sides: [back, left, right], stone: sandstone, standing: 0.05, walls: 0.15}], [1900, now, ruin, {kind: papyrus, width: 66, depth: 84, height: 9, columns: [13, 14], court: 2, sides: [back, left, right], stone: sandstone, standing: 0.05, walls: 0.15}]],
+   built: "about 1460 BCE, for Thutmose III",
+   text: "The temple for the cult of the dead king, partly cut from the rock. Workers on strike under Ramesses III sat down here.", wiki: "Mortuary_Temple_of_Thutmose_III"}
+- {id: amenhotep2-temple, name: "Temple of Amenhotep II", at: [25.72862, 32.6114], turn: 137, rank: 4, evidence: excavated,
+   shape: {kind: papyrus, width: 56, depth: 80, height: 9, columns: [11, 13], court: 2, sides: [back, left, right], stone: sandstone},
+   phases: [[-1415, -900, whole], [-900, -500, ruin, {kind: papyrus, width: 56, depth: 80, height: 9, columns: [11, 13], court: 2, sides: [back, left, right], stone: sandstone, standing: 0.05, walls: 0.15}], [1900, now, ruin, {kind: papyrus, width: 56, depth: 80, height: 9, columns: [11, 13], court: 2, sides: [back, left, right], stone: sandstone, standing: 0.05, walls: 0.15}]],
+   built: "about 1415 BCE, for Amenhotep II",
+   text: "Only the lines of its walls are known, beside the later Ramesseum. Its columns here are an estimate.", wiki: "Theban_Necropolis"}
+- {id: ramesseum-pylon, name: "Pylon of the Ramesseum", at: [25.72768, 32.6114], turn: 130, rank: 2, evidence: standing,
+   shape: {kind: bekhen, width: 67, depth: 9, height: 22, gate: [5, 13], masts: 2},
+   phases: [[-1265, 400, whole], [400, now, ruin, {kind: bekhen, width: 67, depth: 9, height: 22, gate: [5, 10], left: 0.6, right: 0.7}]],
+   built: "about 1265 BCE, for Ramesses II",
+   text: "Its outer face has fallen. On the inside it shows the war with the Hittites.", wiki: "Ramesseum"}
+- {id: ramesseum-court, name: "First court of the Ramesseum", at: [25.72791, 32.6111], turn: 130, rank: 4, evidence: excavated,
+   shape: {kind: papyrus, width: 54, depth: 42, height: 9, columns: [10, 8], court: 2, sides: [left, right], open: [front]},
+   phases: [[-1262, 400, whole], [400, now, ruin, {kind: papyrus, width: 54, depth: 42, height: 9, columns: [10, 8], court: 2, sides: [left, right], open: [front], standing: 0.03, walls: 0.1}]],
+   built: "about 1262 BCE",
+   text: "A palace opened on the southern side of this court.", wiki: "Ramesseum"}
+- {id: ramesses-colossus, name: "Colossus of Ramesses II", at: [25.72808, 32.61108], turn: 130, rank: 1, evidence: standing,
+   shape: {kind: colossi, count: 1, spacing: 10, height: 18, stone: granite},
+   phases: [[-1255, -27, whole], [-27, now, ruin, {kind: colossi, count: 1, spacing: 10, height: 18, left: 0.35, stone: granite}]],
+   built: "about 1255 BCE",
+   text: "A seated king cut from one piece of granite of about 1,000 tonnes. It lies broken on the ground. A poem by Shelley about it, \"Ozymandias\", tells of a king whose works are gone. When it fell is not certain; the year here is that of an earthquake.", wiki: "Ramesseum"}
+- {id: ramesseum-second-court, name: "Second court of the Ramesseum", at: [25.72818, 32.6107], turn: 130, rank: 2, evidence: standing,
+   shape: {kind: papyrus, width: 54, depth: 42, height: 10, columns: [10, 8], court: 1, square: true, osirides: true},
+   phases: [[-1262, 400, whole], [400, now, ruin, {kind: papyrus, width: 54, depth: 42, height: 10, columns: [10, 8], court: 1, square: true, osirides: true, standing: 0.25, walls: 0.15}]],
+   built: "about 1262 BCE",
+   text: "Pillars with the king as Osiris stood on two sides. From here Belzoni took the head of a statue in 1816, the \"Younger Memnon\" of the British Museum.", wiki: "Ramesseum"}
+- {id: ramesseum-hall, name: "Hall of columns of the Ramesseum", at: [25.72841, 32.6104], turn: 130, rank: 1, evidence: standing,
+   shape: {kind: papyrus, width: 41, depth: 31, height: 9, columns: [8, 6], nave: [2, 12.5]},
+   phases: [[-1260, 400, whole], [400, now, ruin, {kind: papyrus, width: 41, depth: 31, height: 9, columns: [8, 6], nave: [2, 12.5], standing: 0.8, walls: 0.3}]],
+   built: "about 1260 BCE",
+   text: "Of 48 columns 39 still stand, and part of the roof with them. The next room has a ceiling with the stars of the year.", wiki: "Ramesseum"}
+- {id: ramesseum-rooms, name: "Inner rooms of the Ramesseum", at: [25.72862, 32.6101], turn: 130, rank: 4, evidence: excavated,
+   shape: {kind: naos, width: 44, depth: 38, height: 8},
+   phases: [[-1260, 400, whole], [400, now, ruin, {kind: naos, width: 44, depth: 38, height: 8, walls: 0.2}]],
+   built: "about 1260 BCE",
+   text: "The place of the god's boat and the shrines. A church stood in the ruins in Christian times.", wiki: "Ramesseum"}
+- {id: ramesseum-stores-1, name: "Storerooms of the Ramesseum, block 1", at: [25.7285, 32.60966], turn: 225, rank: 2, evidence: standing,
+   shape: {kind: vaults, width: 72, depth: 39, height: 6.5, count: 14},
+   phases: [[-1258, 100, whole], [100, now, ruin]],
+   built: "about 1258 BCE",
+   text: "Long rooms under vaults of mud brick surround the temple on three sides. Many of these vaults have held for 3,200 years.", wiki: "Ramesseum"}
+- {id: ramesseum-stores-2, name: "Storerooms of the Ramesseum, block 2", at: [25.7282, 32.60944], turn: 225, rank: 4, evidence: standing,
+   shape: {kind: vaults, width: 71, depth: 30, height: 6.5, count: 14},
+   phases: [[-1258, 100, whole], [100, now, ruin]],
+   built: "about 1258 BCE",
+   text: "The stores held grain, wine and oil, the wages of the people who worked for the temple. Workers of Deir el-Medina who were not paid in time marched to such stores.", wiki: "Ramesseum"}
+- {id: ramesseum-stores-3, name: "Storerooms of the Ramesseum, block 3", at: [25.72798, 32.60921], turn: 225, rank: 4, evidence: standing,
+   shape: {kind: vaults, width: 70, depth: 34, height: 6.5, count: 14},
+   phases: [[-1258, 100, whole], [100, now, ruin]],
+   built: "about 1258 BCE",
+   text: "Rooms side by side, each about four metres wide.", wiki: "Ramesseum"}
+- {id: ramesseum-stores-4, name: "Storerooms of the Ramesseum, block 4", at: [25.72745, 32.60983], turn: 225, rank: 4, evidence: standing,
+   shape: {kind: vaults, width: 91, depth: 40, height: 6.5, count: 18},
+   phases: [[-1258, 100, whole], [100, now, ruin]],
+   built: "about 1258 BCE",
+   text: "South of the temple are more stores, with a hall of columns. A scribes' school is thought to have been here.", wiki: "Ramesseum"}
+- {id: thutmose4-temple, name: "Temple of Thutmose IV", at: [25.72699, 32.60864], turn: 130, rank: 4, evidence: excavated,
+   shape: {kind: papyrus, width: 84, depth: 140, height: 9, columns: [16, 23], court: 2, sides: [back, left, right], stone: sandstone},
+   phases: [[-1395, -900, whole], [-900, -500, ruin, {kind: papyrus, width: 84, depth: 140, height: 9, columns: [16, 23], court: 2, sides: [back, left, right], stone: sandstone, standing: 0.05, walls: 0.15}], [1900, now, ruin, {kind: papyrus, width: 84, depth: 140, height: 9, columns: [16, 23], court: 2, sides: [back, left, right], stone: sandstone, standing: 0.05, walls: 0.15}]],
+   built: "about 1395 BCE, for Thutmose IV",
+   text: "It had three pylons of mud brick and a court with columns. The plan here is a simple estimate from the outline of the ruin.", wiki: "Thutmose_IV"}
+- {id: tausret-temple, name: "Temple of Tausret", at: [25.72619, 32.60733], turn: 122, rank: 4, evidence: excavated,
+   shape: {kind: papyrus, width: 56, depth: 74, height: 9, columns: [11, 12], court: 2, sides: [back, left, right], stone: sandstone},
+   phases: [[-1187, -1000, whole], [-1000, -600, ruin, {kind: papyrus, width: 56, depth: 74, height: 9, columns: [11, 12], court: 2, sides: [back, left, right], stone: sandstone, standing: 0.05, walls: 0.15}], [1900, now, ruin, {kind: papyrus, width: 56, depth: 74, height: 9, columns: [11, 12], court: 2, sides: [back, left, right], stone: sandstone, standing: 0.05, walls: 0.15}]],
+   built: "about 1188 BCE, for the woman king Tausret",
+   text: "Long thought to be hardly begun. Digs by the University of Arizona found that it was built and in use, with foundation stones of her eighth year.", wiki: "Twosret"}
+- {id: merenptah-temple, name: "Temple of Merneptah", at: [25.72498, 32.60658], turn: 124, rank: 2, evidence: excavated,
+   shape: {kind: papyrus, width: 60, depth: 112, height: 9, columns: [12, 18], court: 2, sides: [back, left, right], stone: sandstone},
+   phases: [[-1208, -900, whole], [-900, -400, ruin, {kind: papyrus, width: 60, depth: 112, height: 9, columns: [12, 18], court: 2, sides: [back, left, right], stone: sandstone, standing: 0.05, walls: 0.15}], [1900, now, ruin, {kind: papyrus, width: 60, depth: 112, height: 9, columns: [12, 18], court: 2, sides: [back, left, right], stone: sandstone, standing: 0.05, walls: 0.15}]],
+   built: "about 1210 BCE, for Merneptah",
+   text: "It was built in about five years from the stones of the ruined temple of Amenhotep III. In it Flinders Petrie found in 1896 the stone with the oldest mention of Israel.", wiki: "Mortuary_Temple_of_Merneptah"}
+- {id: memnon, name: "Colossi of Memnon", at: [25.7205, 32.61044], turn: 118, rank: 1, evidence: standing,
+   shape: {kind: colossi, count: 2, spacing: 15, height: 18},
+   phases: [[-1360, -27, whole], [-27, 200, ruin, {kind: colossi, count: 2, spacing: 15, height: 18, left: 0.72}], [200, now, ruin, {kind: colossi, count: 2, spacing: 15, height: 18, left: 1}]],
+   built: "about 1360 BCE, for Amenhotep III",
+   text: "Two seated kings, 18 metres high, that guarded the gate of his temple. After an earthquake in 27 BCE the northern one made a sound at dawn, and visitors took it for the hero Memnon. It fell silent when it was mended, by tradition under Septimius Severus.", wiki: "Colossi_of_Memnon"}
+- {id: amenhotep3-pylon-1, name: "First pylon of Amenhotep III", at: [25.72058, 32.61028], turn: 118, rank: 3, evidence: excavated,
+   shape: {kind: bekhen, width: 90, depth: 10, height: 22, gate: [6, 14], masts: 2, stone: mudbrick},
+   phases: [[-1360, -1205, whole], [-1205, -600, ruin, {kind: bekhen, width: 90, depth: 10, height: 22, gate: [6, 0], masts: 2, stone: mudbrick, left: 0.35, right: 0.3}]],
+   built: "about 1360 BCE",
+   text: "The gate behind the colossi, of mud brick. The yearly flood reached it, and hardly a trace is left. Its size is an estimate.", wiki: "Mortuary_Temple_of_Amenhotep_III"}
+- {id: amenhotep3-pylon-2, name: "Second pylon of Amenhotep III", at: [25.72097, 32.60945], turn: 118, rank: 4, evidence: excavated,
+   shape: {kind: bekhen, width: 90, depth: 10, height: 22, gate: [6, 14], masts: 2, stone: mudbrick},
+   phases: [[-1360, -1205, whole], [-1205, -600, ruin, {kind: bekhen, width: 90, depth: 10, height: 22, gate: [6, 0], masts: 2, stone: mudbrick, left: 0.35, right: 0.3}]],
+   built: "about 1360 BCE",
+   text: "Two more giants sat before it. They fell in an earthquake about 1200 BCE and have been raised again in our time.", wiki: "Mortuary_Temple_of_Amenhotep_III"}
+- {id: amenhotep3-pylon-3, name: "Third pylon of Amenhotep III", at: [25.72137, 32.60863], turn: 118, rank: 4, evidence: excavated,
+   shape: {kind: bekhen, width: 90, depth: 10, height: 22, gate: [6, 14], masts: 2, stone: mudbrick},
+   phases: [[-1360, -1205, whole], [-1205, -600, ruin, {kind: bekhen, width: 90, depth: 10, height: 22, gate: [6, 0], masts: 2, stone: mudbrick, left: 0.35, right: 0.3}]],
+   built: "about 1360 BCE",
+   text: "Behind it a way lined with statues led to the court of the sun. Its place here is an estimate.", wiki: "Mortuary_Temple_of_Amenhotep_III"}
+- {id: second-colossi, name: "Colossi of the second pylon", at: [25.72092, 32.60956], turn: 118, rank: 2, evidence: standing,
+   shape: {kind: colossi, count: 2, spacing: 15, height: 13},
+   phases: [[-1360, -1205, whole], [-1205, -1000, ruin, {kind: colossi, count: 2, spacing: 15, height: 13, left: 0.3}], [2012, now, ruin, {kind: colossi, count: 2, spacing: 15, height: 13, left: 0.9}]],
+   built: "about 1360 BCE, raised again from about 2012, the year an estimate",
+   text: "They lay in the fields for 3,200 years. Archaeologists under Hourig Sourouzian, who have worked in the temple since 1998, put the pieces together again.", wiki: "https://de.wikivoyage.org/wiki/Totentempel_Amenophis’_III."}
+- {id: sun-court, name: "Sun court of Amenhotep III's temple", at: [25.72217, 32.60712], turn: 118, rank: 1, evidence: excavated,
+   shape: {kind: papyrus, width: 86, depth: 86, height: 14, columns: [16, 16], court: 3},
+   phases: [[-1360, -1205, whole], [-1205, -500, ruin, {kind: papyrus, width: 86, depth: 86, height: 14, columns: [16, 16], court: 3, standing: 0.1, walls: 0.1}], [1998, now, ruin, {kind: papyrus, width: 86, depth: 86, height: 14, columns: [16, 16], court: 3, standing: 0.06, walls: 0}]],
+   built: "about 1360 BCE, for Amenhotep III",
+   text: "The heart of the largest temple of its kind in Egypt, which covered 35 hectares. Statues of the king and hundreds of the lion goddess Sekhmet stood among the columns. After an earthquake about 1200 BCE other kings took its stones.", wiki: "Mortuary_Temple_of_Amenhotep_III"}
+- {id: amenhotep3-hall, name: "Inner halls of Amenhotep III's temple", at: [25.72252, 32.60638], turn: 118, rank: 4, evidence: inferred,
+   shape: {kind: papyrus, width: 70, depth: 80, height: 12, columns: [12, 12]},
+   phases: [[-1360, -1205, whole], [-1205, -600, ruin, {kind: papyrus, width: 70, depth: 80, height: 12, columns: [12, 12], standing: 0.05, walls: 0.1}]],
+   built: "about 1360 BCE",
+   text: "What lay behind the court of the sun is hardly known. The size drawn here is an estimate.", wiki: "Mortuary_Temple_of_Amenhotep_III"}
+- {id: amenhotep-hapu, name: "Temple of Amenhotep, son of Hapu", at: [25.72232, 32.60337], turn: 117, rank: 3, evidence: excavated,
+   shape: {kind: papyrus, width: 45, depth: 105, height: 9, columns: [9, 17], court: 2, sides: [back, left, right], stone: sandstone},
+   phases: [[-1355, -1000, whole], [-1000, -600, ruin, {kind: papyrus, width: 45, depth: 105, height: 9, columns: [9, 17], court: 2, sides: [back, left, right], stone: sandstone, standing: 0.05, walls: 0.15}], [1900, now, ruin, {kind: papyrus, width: 45, depth: 105, height: 9, columns: [9, 17], court: 2, sides: [back, left, right], stone: sandstone, standing: 0.05, walls: 0.15}]],
+   built: "about 1355 BCE",
+   text: "Amenhotep III let his chief builder have a temple of his own among those of the kings, an honour nobody else had. Later ages worshipped him as a healer.", wiki: "Amenhotep,_son_of_Hapu"}
+- {id: ay-horemheb, name: "Temple of Ay and Horemheb", at: [25.72114, 32.60166], turn: 134, rank: 3, evidence: excavated,
+   shape: {kind: papyrus, width: 60, depth: 110, height: 10, columns: [12, 16], court: 2},
+   phases: [[-1322, -1000, whole], [-1000, -500, ruin, {kind: papyrus, width: 60, depth: 110, height: 10, columns: [12, 16], court: 2, standing: 0.1, walls: 0.15}], [1931, now, ruin, {kind: papyrus, width: 60, depth: 110, height: 10, columns: [12, 16], court: 2, standing: 0, walls: 0.08}]],
+   built: "about 1325 BCE for Ay, enlarged for Horemheb",
+   text: "Ay, who followed Tutankhamun, began it, and Horemheb put his own name in place of his. Three courts with pylons lay before it. It was dug in 1931 and 1932.", wiki: "Mortuary_Temple_of_Ay_and_Horemheb"}
+
+# Medinet Habu
+- {id: habu-pylon, name: "First pylon of Medinet Habu", at: [25.71936, 32.60125], turn: 137, rank: 1, evidence: standing,
+   shape: {kind: bekhen, width: 65, depth: 10, height: 24, gate: [5, 14], masts: 2},
+   phases: [[-1175, 600, whole], [600, now, ruin, {kind: bekhen, width: 65, depth: 10, height: 24, gate: [5, 14], left: 0.93, right: 0.99}]],
+   built: "about 1175 BCE, for Ramesses III",
+   text: "On its front the king strikes down his enemies before Amun. The temple behind it is about 150 metres long and one of the best kept of Egypt.", wiki: "Medinet_Habu_(temple)"}
+- {id: habu-court-1, name: "First court of Medinet Habu", at: [25.71951, 32.60109], turn: 137, rank: 2, evidence: standing,
+   shape: {kind: papyrus, width: 46, depth: 35, height: 11, columns: [8, 7], court: 1, sides: [left, right], osirides: true, square: true, open: [front, back]},
+   phases: [[-1175, 600, whole], [600, now, ruin, {kind: papyrus, width: 46, depth: 35, height: 11, columns: [8, 7], court: 1, sides: [left, right], osirides: true, square: true, open: [front, back], standing: 0.95, walls: 0.9}]],
+   built: "about 1175 BCE",
+   text: "On one side stand pillars with statues of the king, on the other columns before the window of a palace, where he showed himself.", wiki: "Medinet_Habu_(temple)"}
+- {id: habu-pylon-2, name: "Second pylon of Medinet Habu", at: [25.71965, 32.60095], turn: 137, rank: 3, evidence: standing,
+   shape: {kind: bekhen, width: 52, depth: 6, height: 16, gate: [4.4, 9]},
+   phases: [[-1175, 600, whole], [600, now, ruin, {kind: bekhen, width: 52, depth: 6, height: 16, gate: [4.4, 9], left: 0.99, right: 0.99}]],
+   built: "about 1175 BCE",
+   text: "Its long text tells how Ramesses III beat the Sea Peoples in his eighth year.", wiki: "Medinet_Habu_(temple)"}
+- {id: habu-court-2, name: "Second court of Medinet Habu", at: [25.7198, 32.60079], turn: 137, rank: 2, evidence: standing,
+   shape: {kind: papyrus, width: 46, depth: 38, height: 11, columns: [8, 7], court: 1, osirides: true, square: true},
+   phases: [[-1175, 600, whole], [600, now, ruin, {kind: papyrus, width: 46, depth: 38, height: 11, columns: [8, 7], court: 1, osirides: true, square: true, standing: 0.85, walls: 0.95}]],
+   built: "about 1175 BCE; a church from about the 6th to the 9th century",
+   text: "Colours are still bright under its roofs. In Christian times the Holy Church of Jeme stood in this court. It was cleared out in the 19th century.", wiki: "Medinet_Habu_(temple)"}
+- {id: habu-rooms, name: "Inner halls of Medinet Habu", at: [25.72012, 32.60046], turn: 137, rank: 3, evidence: standing,
+   shape: {kind: naos, width: 50, depth: 60, height: 10},
+   phases: [[-1175, 600, whole], [600, now, ruin, {kind: naos, width: 50, depth: 60, height: 10, walls: 0.3}]],
+   built: "about 1175 BCE",
+   text: "Halls of columns, a treasury and chapels for many gods. The columns were cut off low down.", wiki: "Medinet_Habu_(temple)"}
+- {id: jeme-church, name: "Holy Church of Jeme", at: [25.7198, 32.60079], turn: 137, rank: 2, evidence: excavated,
+   shape: {kind: church, width: 24, depth: 34, height: 12},
+   phases: [[560, 850, whole], [850, 1889, ruin]],
+   built: "about the 6th century, the year an estimate",
+   text: "The main church of the town of Jeme, a basilica in the second court of the temple of Ramesses III.", wiki: "Medinet_Habu"}
+- {id: habu-palace, name: "Palace of Ramesses III", at: [25.71924, 32.60077], turn: 47, rank: 3, evidence: excavated,
+   shape: {kind: babylonian, width: 36, depth: 30, height: 6, courts: 1},
+   phases: [[-1172, -900, whole], [1930, now, floor]],
+   built: "about 1172 BCE",
+   text: "A small palace of mud brick for visits to the temple festivals, joined to the first court by a window. Its low walls were built up again after the digs of the University of Chicago.", wiki: "Medinet_Habu_(temple)"}
+- {id: high-gate, name: "High gate of Medinet Habu", at: [25.71882, 32.60208], turn: 137, rank: 1, evidence: standing,
+   shape: {kind: bekhen, width: 24, depth: 14, height: 22, gate: [6, 10]},
+   phases: [[-1172, 600, whole], [600, now, ruin, {kind: bekhen, width: 24, depth: 14, height: 22, gate: [6, 10], left: 0.92, right: 0.86}]],
+   built: "about 1172 BCE, for Ramesses III",
+   text: "A gate with rooms in its two towers, the way in from the river. The wall beside it was 18 metres high and 10 thick.", wiki: "Medinet_Habu_(temple)"}
+- {id: habu-west-gate, name: "Western high gate", at: [25.72075, 32.59972], turn: 317, rank: 4, evidence: excavated,
+   shape: {kind: bekhen, width: 24, depth: 14, height: 22, gate: [6, 10]},
+   phases: [[-1172, -1080, whole], [-1080, 600, ruin, {kind: bekhen, width: 24, depth: 14, height: 22, gate: [6, 0], left: 0.2, right: 0.2}]],
+   built: "about 1172 BCE",
+   text: "The gate at the back of the precinct was destroyed. Beside it are the remains of the house of Butehamon, a scribe of the necropolis about 1070 BCE.", wiki: "Medinet_Habu_(temple)"}
+- {id: habu-small, name: "Small temple of Medinet Habu", at: [25.71911, 32.60192], turn: 133, rank: 3, evidence: standing,
+   shape: {kind: naos, width: 14, depth: 30, height: 6.5, columns: 6},
+   phases: [[-1460, 700, whole], [700, now, ruin, {kind: naos, width: 14, depth: 30, height: 6.5, columns: 6, walls: 0.9}]],
+   built: "about 1460 BCE, for Hatshepsut and Thutmose III, enlarged until Roman times",
+   text: "Older than the great temple beside it. Here, the Egyptians said, eight gods of the time before creation lay buried, and Amun visited them.", wiki: "Medinet_Habu_(temple)"}
+- {id: gods-wives, name: "Chapels of the God's Wives of Amun", at: [25.71884, 32.60151], turn: 47, rank: 3, evidence: standing,
+   shape: {kind: naos, width: 30, depth: 16, height: 7},
+   phases: [[-700, 600, whole], [600, now, ruin, {kind: naos, width: 30, depth: 16, height: 7, walls: 0.88}]],
+   built: "8th to 6th century BCE",
+   text: "Tomb chapels of priestesses of royal blood who held power in Thebes for the king.", wiki: "God's_Wife_of_Amun"}
+
+# Malkata and the temples south of Medinet Habu
+- {id: malkata-palace, name: "Palace of Amenhotep III", at: [25.71506, 32.59174], turn: 0, rank: 1, evidence: excavated,
+   shape: {kind: babylonian, width: 57, depth: 135, height: 6.5, courts: 3},
+   phases: [[-1378, -1336, whole], [-1336, -1250, ruin], [1911, now, floor]],
+   built: "from about 1380 BCE, lived in from about 1361",
+   text: "The House of Joy, of mud brick with painted walls and ceilings, in a town of palaces and villas that covered 30 hectares. The king held his three jubilees here. Low walls and the feet of columns are left.", wiki: "Malkata"}
+- {id: malkata-north, name: "North palace of Malkata", at: [25.7172, 32.5933], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 60, depth: 70, height: 6, courts: 2},
+   phases: [[-1370, -1336, whole]],
+   built: "about 1370 BCE",
+   text: "One of several more palaces, perhaps for the queen or a daughter. Its place and plan here are estimates.", wiki: "Malkata"}
+- {id: malkata-middle, name: "House of the king's family", at: [25.7141, 32.59262], turn: 0, rank: 4, evidence: inferred,
+   shape: {kind: babylonian, width: 48, depth: 56, height: 6, courts: 1},
+   phases: [[-1370, -1336, whole]],
+   built: "about 1370 BCE",
+   text: "Houses for Queen Tiye, the king's children and high officials stood around the main palace. This one stands for them. Its place is an estimate.", wiki: "Malkata"}
+- {id: malkata-amun, name: "Temple of Amun at Malkata", at: [25.71821, 32.59457], turn: 134, rank: 3, evidence: excavated,
+   shape: {kind: papyrus, width: 70, depth: 110, height: 7, columns: [10, 14], court: 1, stone: mudbrick},
+   phases: [[-1362, -1336, whole], [-1336, -1200, ruin]],
+   built: "about 1362 BCE",
+   text: "Built with a festival hall for the king's jubilees. Its rooms are drawn in outline.", wiki: "Malkata"}
+- {id: kom-el-samak, name: "Jubilee kiosk of Kom el-Samak", at: [25.6977, 32.57895], turn: 30, rank: 3, evidence: excavated,
+   shape: {kind: naos, width: 12, depth: 16, height: 5, columns: 4, plinth: 3, stone: mudbrick},
+   phases: [[-1361, -1300, whole], [-1300, 1500, ruin, {kind: naos, width: 12, depth: 16, height: 5, columns: 4, plinth: 3, stone: mudbrick, walls: 0.2}]],
+   built: "about 1360 BCE",
+   text: "A kiosk on a platform with a ramp and a stair, for the jubilee of Amenhotep III. Archaeologists of Waseda University in Tokyo dug it out in the 1970s. The Arabic name means hill of fish.", wiki: "https://de.wikivoyage.org/wiki/Malqaṭa"}
+- {id: qasr-el-aguz, name: "Qasr el-Aguz", at: [25.71697, 32.60058], turn: 137, rank: 4, evidence: standing,
+   shape: {kind: naos, width: 13, depth: 26, height: 6, columns: 4},
+   phases: [[-140, 500, whole], [500, now, ruin, {kind: naos, width: 13, depth: 26, height: 6, columns: 4, walls: 0.9}]],
+   built: "2nd century BCE, for Ptolemy VIII",
+   text: "A small temple for Thoth, the god of writing.", wiki: "https://de.wikivoyage.org/wiki/Theben-West"}
+- {id: deir-el-shelwit, name: "Temple of Isis at Deir el-Shelwit", at: [25.69511, 32.57867], turn: 115, rank: 3, evidence: standing,
+   shape: {kind: naos, width: 13, depth: 16, height: 7},
+   phases: [[60, 500, whole], [500, now, ruin, {kind: naos, width: 13, depth: 16, height: 7, walls: 0.95}]],
+   built: "1st and 2nd century",
+   text: "The only temple of the region from Greek and Roman times that belonged to Isis and not to the gods of Karnak. Its gate stands 60 metres before it.", wiki: "Deir_el-Shelwit"}
+- {id: shelwit-gate, name: "Gate of Deir el-Shelwit", at: [25.69488, 32.57921], turn: 115, rank: 4, evidence: standing,
+   shape: {kind: naos, width: 8, depth: 5, height: 9, gate: [3, 6]},
+   phases: [[50, 500, whole], [500, now, ruin, {kind: naos, width: 8, depth: 5, height: 9, gate: [3, 6], walls: 0.8}]],
+   built: "1st century",
+   text: "Roman emperors are shown on it as kings of Egypt.", wiki: "Deir_el-Shelwit"}
+- {id: st-theodore, name: "Monastery of Saint Theodore", at: [25.71688, 32.58926], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 46, depth: 50, height: 7, courts: 1, wing: 10, storey: 3.5, colour: plaster, roof: flat},
+   phases: [[1700, now, whole]],
+   built: "its age is not known here; drawn from 1700 on",
+   text: "A convent of Coptic nuns at the edge of the desert, with four altars side by side in its church. The Egyptologist Labib Habachi is buried opposite.", wiki: "https://de.wikivoyage.org/wiki/Theben-West"}
+- {id: aten-city, name: "The Dazzling Aten", at: [25.72279, 32.60178], turn: 58, rank: 1, evidence: excavated,
+   shape: {kind: hittite, fallen: true, width: 108, depth: 54, height: 4.5, rows: 4, socle: 0.4},
+   phases: [[-1365, -1320, whole], [-1320, -1250, ruin], [2020, now, floor]],
+   built: "reign of Amenhotep III",
+   text: "A quarter of workshops, bakeries and houses with walls three metres high, found in 2020. Jar seals name the place. It was lived in until the time of Ay, and people came back to it until the 7th century. Only the part that has been dug is drawn.", wiki: "Aten_(city)"}
+
+# Deir el-Medina and the Valley of the Queens
+- {id: hathor-medina, name: "Temple of Hathor at Deir el-Medina", at: [25.72897, 32.60212], turn: 190, rank: 2, evidence: standing,
+   shape: {kind: naos, width: 11, depth: 20, height: 6.5, columns: 2},
+   phases: [[-215, 500, whole], [500, now, ruin, {kind: naos, width: 11, depth: 20, height: 6.5, columns: 2, walls: 0.97}]],
+   built: "from about 215 BCE, for Ptolemy IV and later kings",
+   text: "A small Ptolemaic temple in a high wall of mud brick, for Hathor and Maat. Monks later lived in it, which gave the place its name, the monastery of the town.", wiki: "https://de.wikivoyage.org/wiki/Deir_el-Medina"}
+- {id: medina-tombs, name: "Tombs of the builders", at: [25.72822, 32.60045], turn: 125, rank: 2, evidence: standing,
+   shape: {kind: hypogeum, width: 1.4, height: 2.2, count: 11, spacing: 9, court: 7},
+   phases: [[-1450, now, whole]],
+   built: "about 1450 to 1100 BCE",
+   text: "The men who painted the tombs of the kings dug their own above their village, once with small pyramids of brick on top. That of Kha and Merit was found untouched in 1906.", wiki: "TT8"}
+- {id: ptah-meretseger, name: "Shrines of Ptah and Meretseger", at: [25.72746, 32.59831], turn: 160, rank: 4, evidence: standing,
+   shape: {kind: hypogeum, width: 2.4, height: 3, count: 4, spacing: 8, court: 6},
+   phases: [[-1270, now, whole]],
+   built: "19th and 20th dynasty",
+   text: "On their way to the Valley of the Queens the workers prayed here to Ptah and to the snake goddess Meretseger, the lady of the peak above.", wiki: "https://de.wikivoyage.org/wiki/Theben-West"}
+- {id: valley-queens, name: "Valley of the Queens", at: [25.72778, 32.59318], turn: 100, rank: 1, evidence: standing,
+   shape: {kind: hypogeum, width: 1.8, height: 2.4, count: 8, spacing: 16, court: 8},
+   phases: [[-1290, now, whole]],
+   built: "from the 18th dynasty, mostly 19th and 20th",
+   text: "Wives and children of the kings of the Ramesside age lie here, in 91 tombs in the main valley. The Egyptians called it the place of beauty.", wiki: "Valley_of_the_Queens"}
+- {id: nefertari, name: "Tomb of Nefertari", at: [25.72794, 32.59274], turn: 134, rank: 1, evidence: standing,
+   shape: {kind: hypogeum, width: 2.2, height: 2.8, court: 12},
+   phases: [[-1255, now, whole]],
+   built: "about 1255 BCE",
+   text: "The tomb of the great wife of Ramesses II, with some of the finest paintings of Egypt. Ernesto Schiaparelli found it in 1904, already robbed.", wiki: "Tomb_of_Nefertari"}
+
+# The Valley of the Kings
+- {id: kv20, name: "Tomb of Thutmose I and Hatshepsut (KV20)", at: [25.73909, 32.6036], turn: 324, rank: 2, evidence: standing,
+   shape: {kind: hypogeum, width: 1.8, height: 2.2, court: 7},
+   phases: [[-1500, now, whole]],
+   built: "about 1500 BCE, enlarged for Hatshepsut",
+   text: "Probably the first royal tomb of the valley. It winds 210 metres down into the rock. Hatshepsut had it made deeper, to lie beside her father.", wiki: "KV20"}
+- {id: kv34, name: "Tomb of Thutmose III (KV34)", at: [25.73799, 32.60072], turn: 306, rank: 2, evidence: standing,
+   shape: {kind: hypogeum, width: 1.8, height: 2.2, court: 5},
+   phases: [[-1440, now, whole]],
+   built: "about 1440 BCE",
+   text: "High up in a cleft at the end of the valley. Its burial room is oval, and drawn figures like those on a papyrus cover its walls. Victor Loret found it in 1898.", wiki: "KV34"}
+- {id: kv35, name: "Tomb of Amenhotep II (KV35)", at: [25.74014, 32.60019], turn: 109, rank: 2, evidence: standing,
+   shape: {kind: hypogeum, width: 2.6, height: 3.2, court: 11},
+   phases: [[-1415, now, whole]],
+   built: "about 1415 BCE",
+   text: "In 1898 Loret found the king still in his coffin, and with him the mummies of other kings, hidden here by priests.", wiki: "KV35"}
+- {id: kv43, name: "Tomb of Thutmose IV (KV43)", at: [25.73873, 32.60321], turn: 330, rank: 3, evidence: standing,
+   shape: {kind: hypogeum, width: 2.6, height: 3.2, court: 11},
+   phases: [[-1395, now, whole]],
+   built: "about 1395 BCE",
+   text: "Howard Carter found it in 1903. The king was not in it: priests had moved him to the tomb of Amenhotep II.", wiki: "KV43"}
+- {id: wv22, name: "Tomb of Amenhotep III (WV22)", at: [25.74333, 32.59736], turn: 312, rank: 2, evidence: standing,
+   shape: {kind: hypogeum, width: 2.6, height: 3.2, court: 11},
+   phases: [[-1355, now, whole]],
+   built: "about 1355 BCE",
+   text: "It lies apart in the western valley. Two engineers of Napoleon's army noted it in August 1799.", wiki: "WV22"}
+- {id: wv23, name: "Tomb of Ay (WV23)", at: [25.74151, 32.59208], turn: 34, rank: 3, evidence: standing,
+   shape: {kind: hypogeum, width: 2.6, height: 3.2, court: 11},
+   phases: [[-1323, now, whole]],
+   built: "about 1323 BCE",
+   text: "Far up the western valley. Belzoni found it in 1816.", wiki: "WV23"}
+- {id: kv55, name: "Tomb KV55", at: [25.74046, 32.60174], turn: 105, rank: 3, evidence: standing,
+   shape: {kind: hypogeum, width: 2, height: 3.2, court: 11},
+   phases: [[-1334, now, whole]],
+   built: "about 1334 BCE",
+   text: "A small, plain tomb found in 1907, with things from the burials of Akhenaten's family and a mummy that may be his.", wiki: "KV55"}
+- {id: kv62, name: "Tomb of Tutankhamun (KV62)", at: [25.74036, 32.60148], turn: 51, rank: 1, evidence: standing,
+   shape: {kind: hypogeum, width: 1.8, height: 2.2, court: 7},
+   phases: [[-1326, now, whole]],
+   built: "about 1327 BCE, found on 4 November 1922",
+   text: "The smallest royal tomb, perhaps meant for someone else. Rubble from a later tomb hid its door. Howard Carter needed ten years to clear its more than 5,000 objects. The king's mummy still lies in it.", wiki: "KV62"}
+- {id: kv57, name: "Tomb of Horemheb (KV57)", at: [25.74004, 32.60089], turn: 94, rank: 3, evidence: standing,
+   shape: {kind: hypogeum, width: 2.6, height: 3.2, court: 11},
+   phases: [[-1300, now, whole]],
+   built: "about 1300 BCE",
+   text: "The first tomb here with painted reliefs and with a straight axis. Edward Ayrton found it in 1908. Part of its walls were never finished.", wiki: "KV57"}
+- {id: kv17, name: "Tomb of Seti I (KV17)", at: [25.73993, 32.60197], turn: 351, rank: 1, evidence: standing,
+   shape: {kind: hypogeum, width: 2.6, height: 3.2, court: 11},
+   phases: [[-1283, now, whole]],
+   built: "about 1285 BCE",
+   text: "Painted reliefs cover all its rooms. Giovanni Belzoni found it in October 1817. The king's coffin of alabaster is in London, in the museum of Sir John Soane.", wiki: "KV17"}
+- {id: kv7, name: "Tomb of Ramesses II (KV7)", at: [25.74073, 32.60164], turn: 123, rank: 2, evidence: standing,
+   shape: {kind: hypogeum, width: 2.6, height: 3.2, court: 11},
+   phases: [[-1255, now, whole]],
+   built: "about 1255 BCE",
+   text: "One of the largest tombs of the valley. Floods have filled it with mud and broken its walls again and again.", wiki: "KV7"}
+- {id: kv5, name: "Tomb of the sons of Ramesses II (KV5)", at: [25.7407, 32.60203], turn: 270, rank: 2, evidence: standing,
+   shape: {kind: hypogeum, width: 2.6, height: 3.2, court: 11},
+   phases: [[-1250, now, whole]],
+   built: "about 1250 BCE",
+   text: "In 1995 Kent Weeks found that this forgotten tomb is the largest of the valley, with some 150 corridors and rooms for the sons of Ramesses II.", wiki: "KV5"}
+- {id: kv8, name: "Tomb of Merneptah (KV8)", at: [25.7408, 32.60107], turn: 130, rank: 3, evidence: standing,
+   shape: {kind: hypogeum, width: 2.6, height: 3.2, court: 11},
+   phases: [[-1206, now, whole]],
+   built: "about 1207 BCE",
+   text: "It runs 160 metres straight down into the hill, to a great stone coffin.", wiki: "KV8"}
+- {id: kv15, name: "Tomb of Seti II (KV15)", at: [25.7388, 32.59981], turn: 66, rank: 4, evidence: standing,
+   shape: {kind: hypogeum, width: 2.6, height: 3.2, court: 11},
+   phases: [[-1195, now, whole]],
+   built: "about 1195 BCE",
+   text: "Carter's team cleaned the treasures of Tutankhamun in it.", wiki: "KV15"}
+- {id: kv14, name: "Tomb of Tausret and Setnakht (KV14)", at: [25.73915, 32.5998], turn: 82, rank: 3, evidence: standing,
+   shape: {kind: hypogeum, width: 2.6, height: 3.2, court: 11},
+   phases: [[-1187, now, whole]],
+   built: "about 1190 BCE",
+   text: "Made for Queen Tausret, who ruled as king, and taken over by Setnakht after her.", wiki: "KV14"}
+- {id: kv47, name: "Tomb of Siptah (KV47)", at: [25.73921, 32.60004], turn: 76, rank: 4, evidence: standing,
+   shape: {kind: hypogeum, width: 2.6, height: 3.2, court: 11},
+   phases: [[-1189, now, whole]],
+   built: "about 1190 BCE",
+   text: "Edward Ayrton found it on 18 December 1905.", wiki: "KV47"}
+- {id: kv11, name: "Tomb of Ramesses III (KV11)", at: [25.74002, 32.60114], turn: 26, rank: 2, evidence: standing,
+   shape: {kind: hypogeum, width: 2.6, height: 3.2, court: 11},
+   phases: [[-1160, now, whole]],
+   built: "about 1160 BCE",
+   text: "Known for its picture of two blind harpers. The corridor had to turn aside when the masons broke into an older tomb.", wiki: "KV11"}
+- {id: kv2, name: "Tomb of Ramesses IV (KV2)", at: [25.74151, 32.6022], turn: 101, rank: 3, evidence: standing,
+   shape: {kind: hypogeum, width: 2.6, height: 3.2, court: 11},
+   phases: [[-1149, now, whole]],
+   built: "about 1150 BCE",
+   text: "Open since antiquity, with many inscriptions that visitors left on its walls. A plan of the tomb on papyrus has been kept and is in Turin.", wiki: "KV2"}
+- {id: kv9, name: "Tomb of Ramesses V and VI (KV9)", at: [25.74032, 32.60133], turn: 51, rank: 2, evidence: standing,
+   shape: {kind: hypogeum, width: 2.6, height: 3.2, court: 11},
+   phases: [[-1137, now, whole]],
+   built: "about 1140 BCE",
+   text: "Stars and constellations cover the ceilings. The huts of its workers covered the door of Tutankhamun's tomb.", wiki: "KV9"}
+- {id: kv1, name: "Tomb of Ramesses VII (KV1)", at: [25.74244, 32.60196], turn: 132, rank: 4, evidence: standing,
+   shape: {kind: hypogeum, width: 2.6, height: 3.2, court: 11},
+   phases: [[-1130, now, whole]],
+   built: "about 1130 BCE",
+   text: "A short tomb near the mouth of the valley.", wiki: "KV1"}
+- {id: kv6, name: "Tomb of Ramesses IX (KV6)", at: [25.74054, 32.60185], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: hypogeum, width: 2.6, height: 3.2, court: 11},
+   phases: [[-1110, now, whole]],
+   built: "about 1110 BCE",
+   text: "It runs 105 metres into the hillside. Under this king officials looked into the robbing of tombs.", wiki: "KV6"}
+- {id: kv-huts, name: "Visitor centre of the Valley of the Kings", at: [25.74546, 32.60483], turn: 130, rank: 4, evidence: standing,
+   shape: {kind: block, width: 40, depth: 24, height: 5, style: concrete},
+   phases: [[2007, now, whole]],
+   built: "about 2007, the year an estimate",
+   text: "Here visitors change to small electric trains. The valley has 65 known tombs.", wiki: "Valley_of_the_Kings"}
+
+# Tombs of officials
+- {id: meketre, name: "Tomb of Meketre", at: [25.73545, 32.60405], turn: 198, rank: 3, evidence: standing,
+   shape: {kind: hypogeum, width: 1.8, height: 2.6, court: 20},
+   phases: [[-1990, now, whole]],
+   built: "about 1990 BCE",
+   text: "In 1920 Herbert Winlock found a hidden room in it with wooden models of life on an estate, such as boats, a kitchen and gardens.", wiki: "TT280"}
+- {id: senenmut, name: "Tomb of Senenmut", at: [25.73333, 32.60806], turn: 72, rank: 3, evidence: standing,
+   shape: {kind: hypogeum, width: 1.8, height: 2.6, court: 14},
+   phases: [[-1470, now, whole]],
+   built: "about 1470 BCE",
+   text: "The steward of Hatshepsut, who oversaw the building of her temple, rose from a plain family. He had a second, secret tomb begun below that temple.", wiki: "Senenmut"}
+- {id: rekhmire, name: "Tomb of Rekhmire", at: [25.73136, 32.60746], turn: 139, rank: 2, evidence: standing,
+   shape: {kind: hypogeum, width: 1.8, height: 2.6, court: 14},
+   phases: [[-1430, now, whole]],
+   built: "about 1430 BCE",
+   text: "Vizier under Thutmose III. The walls show what his office had to do, workshops, and people from Crete, Nubia and Syria with their tribute.", wiki: "TT100"}
+- {id: sennefer, name: "Tomb of Sennefer", at: [25.73144, 32.60676], turn: 140, rank: 3, evidence: standing,
+   shape: {kind: hypogeum, width: 1.8, height: 2.6, court: 14},
+   phases: [[-1410, now, whole]],
+   built: "about 1410 BCE",
+   text: "The mayor of the southern city under Amenhotep II.", wiki: "TT96"}
+- {id: nakht, name: "Tomb of Nakht", at: [25.73183, 32.60996], turn: 107, rank: 3, evidence: standing,
+   shape: {kind: hypogeum, width: 1.8, height: 2.6, court: 14},
+   phases: [[-1395, now, whole]],
+   built: "about 1395 BCE",
+   text: "A small tomb of a scribe and astronomer of Amun, with a well-known picture of three women who make music.", wiki: "TT52"}
+- {id: menna, name: "Tomb of Menna", at: [25.73216, 32.60896], turn: 121, rank: 3, evidence: standing,
+   shape: {kind: hypogeum, width: 1.8, height: 2.6, court: 14},
+   phases: [[-1390, now, whole]],
+   built: "about 1390 BCE",
+   text: "Pictures of the harvest, with scribes who measure and count, and of a hunt in the marshes.", wiki: "TT69"}
+- {id: kheruef, name: "Tomb of Kheruef", at: [25.7342, 32.61163], turn: 120, rank: 3, evidence: standing,
+   shape: {kind: hypogeum, width: 2.4, height: 2.6, court: 26},
+   phases: [[-1355, now, whole]],
+   built: "about 1355 BCE",
+   text: "The steward of Queen Tiye had the largest private tomb of his dynasty. It was never finished.", wiki: "TT192"}
+- {id: ramose, name: "Tomb of Ramose", at: [25.73073, 32.60895], turn: 147, rank: 2, evidence: standing,
+   shape: {kind: hypogeum, width: 2.4, height: 2.6, court: 24},
+   phases: [[-1350, now, whole]],
+   built: "about 1350 BCE",
+   text: "The vizier Ramose served under Amenhotep III and Akhenaten. His hall of 32 columns shows both the old art and the new.", wiki: "TT55"}
+- {id: huy, name: "Tomb of Huy", at: [25.72559, 32.60327], turn: 150, rank: 4, evidence: standing,
+   shape: {kind: hypogeum, width: 1.8, height: 2.6, court: 14},
+   phases: [[-1330, now, whole]],
+   built: "about 1330 BCE",
+   text: "Tutankhamun's viceroy of Nubia. The pictures show how he brought him gold and princes from the south.", wiki: "https://de.wikivoyage.org/wiki/Theben-West"}
+- {id: montuemhat, name: "Tomb of Montuemhat", at: [25.7348, 32.6119], turn: 98, rank: 2, evidence: standing,
+   shape: {kind: bekhen, width: 33, depth: 8, height: 11, gate: [4, 7], stone: mudbrick},
+   phases: [[-665, 300, whole], [300, now, ruin, {kind: bekhen, width: 33, depth: 8, height: 11, gate: [4, 7], stone: mudbrick, left: 0.75, right: 0.7}]],
+   built: "about 665 BCE",
+   text: "The mayor who kept Thebes going through the Assyrian conquest. Gates of mud brick lead to a sunken court and a maze of rooms, the largest tomb of its time in the Asasif.", wiki: "Montuemhat"}
+- {id: sheshonq-tomb, name: "Tomb of Sheshonq", at: [25.73284, 32.61612], turn: 100, rank: 3, evidence: standing,
+   shape: {kind: bekhen, width: 24, depth: 6, height: 9, gate: [3, 5.5], stone: mudbrick},
+   phases: [[-590, 300, whole], [300, now, ruin, {kind: bekhen, width: 24, depth: 6, height: 9, gate: [3, 5.5], stone: mudbrick, left: 0.8, right: 0.7}]],
+   built: "about 590 BCE",
+   text: "High walls of mud brick surround the tomb of a steward of the God's Wife of Amun at the eastern end of the Asasif.", wiki: "https://de.wikivoyage.org/wiki/Theben-West"}
+- {id: pabasa, name: "Tomb of Pabasa", at: [25.73529, 32.61148], turn: 130, rank: 4, evidence: standing,
+   shape: {kind: bekhen, width: 20, depth: 5.5, height: 8.5, gate: [3, 5], stone: mudbrick},
+   phases: [[-615, 300, whole], [300, now, ruin, {kind: bekhen, width: 20, depth: 5.5, height: 8.5, gate: [3, 5], stone: mudbrick, left: 0.8, right: 0.75}]],
+   built: "about 615 BCE",
+   text: "The steward of Nitocris, daughter of Psamtik I. A picture in it shows people who keep bees.", wiki: "https://de.wikivoyage.org/wiki/Asasif"}
+- {id: ankh-hor, name: "Tomb of Ankh-hor", at: [25.734, 32.61214], turn: 110, rank: 4, evidence: standing,
+   shape: {kind: bekhen, width: 18, depth: 5.5, height: 8.5, gate: [3, 5], stone: mudbrick},
+   phases: [[-590, 300, whole], [300, now, ruin, {kind: bekhen, width: 18, depth: 5.5, height: 8.5, gate: [3, 5], stone: mudbrick, left: 0.7, right: 0.75}]],
+   built: "about 590 BCE",
+   text: "Also a steward of Nitocris. The tomb was used again for burials until the time of the Ptolemies.", wiki: "TT414"}
+- {id: epiphanius, name: "Monastery of Epiphanius", at: [25.73417, 32.60833], turn: 60, rank: 3, evidence: excavated,
+   shape: {kind: palace, width: 26, depth: 22, height: 7, courts: 1, wing: 6, storey: 3.5, colour: plaster, roof: flat},
+   phases: [[590, 750, whole], [750, 1912, ruin]],
+   built: "end of the 6th century",
+   text: "Hermits lived in and around old tombs on this hill, after a man named Epiphanius. The Metropolitan Museum dug here from 1912 to 1914. The building here is an estimate.", wiki: "Monastery_of_Epiphanius"}
+
+# Temples of Montu north and south of the city
+- {id: medamud-old, name: "First temple of Medamud", at: [25.73431, 32.70989], turn: 296, rank: 3, evidence: excavated,
+   shape: {kind: naos, width: 20, depth: 20, height: 5, stone: mudbrick},
+   phases: [[-2300, -1860, whole]],
+   built: "Old Kingdom",
+   text: "An old sanctuary with a tower and two mounds that held chapels. It is drawn as a simple house of brick.", wiki: "Temple_of_Montu_(Medamud)"}
+- {id: medamud, name: "Temple of Montu at Medamud", at: [25.73431, 32.70989], turn: 296, rank: 2, evidence: standing,
+   shape: {kind: papyrus, width: 21, depth: 60, height: 10, columns: [5, 11], court: 1, sides: [front, left, right]},
+   phases: [[-1860, 500, whole], [500, now, ruin, {kind: papyrus, width: 21, depth: 60, height: 10, columns: [5, 11], court: 1, sides: [front, left, right], standing: 0.12, walls: 0.15}]],
+   built: "about 1860 BCE for Senusret III, rebuilt until Roman times",
+   text: "Ptolemy VIII and the Romans built the last form of this one. A few columns of its porch stand.", wiki: "Temple_of_Montu_(Medamud)"}
+
+# Luxor since the 19th century
+- {id: winter-palace, name: "Winter Palace", osm: w149868230, turn: 308, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, storey: 4.2, roof: flat},
+   phases: [[1907, now, whole]],
+   built: "opened on 19 January 1907",
+   text: "The great hotel of the winter season. Carter posted news of the tomb of Tutankhamun on its board. It is closed for renewal since 2026.", wiki: "Winter_Palace_Hotel"}
+- {id: pavillon, name: "Pavillon Winter", osm: w149903599, turn: 150, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, storey: 3.2, roof: flat},
+   phases: [[1996, now, whole]],
+   built: "1996",
+   text: "A newer wing in the garden of the Winter Palace.", wiki: "Winter_Palace_Hotel"}
+- {id: new-winter-palace, name: "New Winter Palace", at: [25.69566, 32.63664], turn: 308, rank: 4, evidence: standing,
+   shape: {kind: block, width: 95, depth: 18, height: 28, style: flats},
+   phases: [[1963, 2008, whole]],
+   built: "1963, pulled down in 2008",
+   text: "A tall wing beside the old hotel. Its size and place are estimates.", wiki: "Winter_Palace_Hotel"}
+- {id: station, name: "Luxor railway station", osm: w149654865, turn: 300, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, storey: 4.5, roof: flat},
+   phases: [[1898, now, whole]],
+   built: "the railway came in 1898; the building is younger",
+   text: "Trains from Cairo to Aswan stop here. When this building was put up is not known here.", wiki: "https://de.wikivoyage.org/wiki/Luxor"}
+- {id: luxor-museum, name: "Luxor Museum", at: [25.7075, 32.64472], turn: 302, rank: 2, evidence: standing,
+   shape: {kind: block, width: 62, depth: 30, height: 9, style: concrete},
+   phases: [[1975, now, whole]],
+   built: "1975, enlarged in 2004",
+   text: "A small choice of fine pieces: the statues from the pit in Luxor temple, a wall of Akhenaten's temple, and two royal mummies.", wiki: "Luxor_Museum"}
+- {id: mummification-museum, name: "Mummification Museum", at: [25.70222, 32.63972], turn: 308, rank: 4, evidence: standing,
+   shape: {kind: block, width: 46, depth: 16, height: 5, style: concrete},
+   phases: [[1997, now, whole]],
+   built: "1997",
+   text: "A small museum on the bank about how the Egyptians kept the bodies of people and animals.", wiki: "Mummification_Museum"}
+- {id: michael-church, name: "Church of the Archangel Michael", osm: w476726261, turn: 220, rank: 3, evidence: standing,
+   shape: {kind: church, width: 30, depth: 60, height: 18, towers: 36},
+   phases: [[2015, now, whole]],
+   built: "new; the year is an estimate",
+   text: "The new cathedral of the Copts north of the station.", wiki: "https://de.wikivoyage.org/wiki/Luxor"}
+- {id: st-george, name: "Catholic church of the Holy Family", at: [25.70218, 32.64266], turn: 305, rank: 4, evidence: standing,
+   shape: {kind: church, width: 16, depth: 34, height: 13},
+   phases: [[1900, now, whole]],
+   built: "about 1900, the year an estimate",
+   text: "Luxor has been the seat of a Coptic Catholic bishop since 1895.", wiki: "https://de.wikivoyage.org/wiki/Luxor"}
+- {id: ahmed-negm, name: "Ahmed Negm Mosque", osm: w149755681, turn: 132, rank: 3, evidence: standing,
+   shape: {kind: cairene, width: 32, depth: 24, height: 10, colour: plaster, court: [8, 8], minarets: [{at: [11, 8], height: 38, style: mamluk}]},
+   phases: [[1960, now, whole]],
+   built: "20th century; the year is an estimate",
+   text: "A mosque east of the avenue of sphinxes, close to the temple.", wiki: "https://de.wikivoyage.org/wiki/Luxor"}
+- {id: carter-house, name: "House of Howard Carter", at: [25.73889, 32.62817], turn: 130, rank: 2, evidence: standing,
+   shape: {kind: qubba, width: 18, depth: 18, height: 5, drum: [5, 6.4], dome: {diameter: 5, top: 9}},
+   phases: [[1910, now, whole]],
+   built: "early 20th century, the year an estimate",
+   text: "Carter lived here while he searched for and cleared the tomb of Tutankhamun, and in later winters. It is a museum. A copy of the tomb has stood beside it since 2014.", wiki: "https://de.wikivoyage.org/wiki/Theben-West"}
+- {id: tut-replica, name: "Copy of Tutankhamun's tomb", at: [25.73866, 32.62772], turn: 130, rank: 4, evidence: standing,
+   shape: {kind: hypogeum, width: 2.4, height: 2.8, court: 10},
+   phases: [[2014, now, whole]],
+   built: "opened on 1 May 2014",
+   text: "An exact copy under the ground, so that fewer people need to breathe in the real tomb.", wiki: "https://de.wikivoyage.org/wiki/Theben-West"}
+- {id: stoppelaere, name: "Stoppelaere House", at: [25.74201, 32.62724], turn: 130, rank: 4, evidence: standing,
+   shape: {kind: qubba, width: 20, depth: 16, height: 5, drum: [5.5, 6.5], dome: {diameter: 5.5, top: 9.5}},
+   phases: [[1950, now, whole]],
+   built: "about 1950, the year an estimate",
+   text: "A house with domes and vaults of mud brick on a hill above the road to the valley.", wiki: "https://de.wikivoyage.org/wiki/Theben-West"}
+- {id: fathy-mosque, name: "Mosque of New Gurna", osm: w476627649, turn: 118, rank: 2, evidence: standing,
+   shape: {kind: cairene, width: 26, depth: 26, height: 6, colour: plaster, court: [12, 12], minarets: [{at: [10, 10], height: 15, style: fatimid}]},
+   phases: [[1948, now, whole]],
+   built: "late 1940s, for Hassan Fathy",
+   text: "Mud brick, a dome and a stair to a simple minaret. It stands in the village that Fathy planned for the people of Gurna.", wiki: "New_Qurna"}
+- {id: fathy-theatre, name: "Theatre of New Gurna", osm: w483457061, turn: 22, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 5, wall: plaster, roof: flat},
+   phases: [[1949, now, whole]],
+   built: "late 1940s, for Hassan Fathy",
+   text: "A small open theatre in the middle of the village.", wiki: "New_Qurna"}
+- {id: fathy-khan, name: "Khan of New Gurna", osm: w483457066, turn: 3, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 5, wall: plaster, roof: flat},
+   phases: [[1949, now, whole]],
+   built: "late 1940s, for Hassan Fathy",
+   text: "Workshops under vaults of mud brick, where the villagers should learn crafts to live on instead of the tombs.", wiki: "New_Qurna"}
+- {id: airport, name: "Luxor International Airport", osm: w149911031, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: concrete, roof: flat},
+   phases: [[2005, now, whole]],
+   built: "this terminal about 2005, the year an estimate",
+   text: "Planes bring many of the visitors, some straight from Europe.", wiki: "Luxor"}
+- {id: karnak-visitors, name: "Visitor centre of Karnak", osm: w118155668, turn: 118, rank: 4, evidence: standing,
+   shape: {kind: outline, height: 6, wall: concrete, roof: flat},
+   phases: [[2008, now, whole]],
+   built: "about 2008, the year an estimate",
+   text: "It stands at the edge of the square that was cleared between the temple and the river.", wiki: "https://de.wikivoyage.org/wiki/Karnak"}

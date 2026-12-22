@@ -1089,6 +1089,15 @@ The terrace of the Persian kings and its plain, from the potters of Tol-e Bakun 
 - **Speed** on an M1 MacBook with 8 GB while the map turns over the terrace, in a large sharp window and with other work running: 36 frames a second today (27 ms and 2.4 million triangles) and 33 in 441 BCE (28 ms, 2.5 million). It has not been measured on a real phone.
 - **Size:** 6 MB on disk for all dates. Deriving takes 50 seconds.
 
+## The city of Thebes in Egypt (2026-12-22)
+
+Thebes, the Waset of the Egyptians and today's Luxor, from the islands in the river about 2600 BCE to the avenue of sphinxes opened again in 2021, in 32 stages: the Old Kingdom town, the kings named Intef, Mentuhotep II, Senusret I, the war with the Hyksos, Thutmose I, Hatshepsut, Thutmose III, Amenhotep III, the temples for the sun disc, Tutankhamun, Seti I, Ramesses II, Ramesses III and the first strike, the high priests who hid the kings, Taharqo, the Assyrians, Nectanebo, the Ptolemies, the city in ruins, the singing statue, the Roman camp, Jeme, Abu Haggag, Napoleon's scholars, the obelisk for Paris, the digging out of the temples, Tutankhamun's tomb, New Gurna and the attack of 1997.
+
+- **What is known:** 209 landmarks, because each temple is drawn in parts with years of their own. Karnak alone has 70. The ruins and the tombs' doors stand where OpenStreetMap has them, and the parts of Karnak follow the measures and reigns of the Digital Karnak project. Eight new shapes draw pylons, halls of papyrus columns, chapels, temples on terraces, giants, avenues of sphinxes, doors of tombs and vaulted stores.
+- **What is estimated:** the whole living town, all its streets, the villages, the old beds and arms of the Nile and the years they silted up, the years in which most temples fell to ruin, how many columns stood in each century, and most heights of walls.
+- **The river:** three beds near Karnak before today's, after an article of 2025 on cores drilled there. The temple begins on a rise that falls dry about 2520 BCE.
+- **Known flaws:** the summer flood is not drawn, nor that the plain has risen by several metres since the temples were built. Of more than a thousand tombs 40 are drawn, by their doors only.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

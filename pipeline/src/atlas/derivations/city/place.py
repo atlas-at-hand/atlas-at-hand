@@ -373,6 +373,11 @@ MANDALAY = City("mandalay", 21.9550, 96.0550, first=1167, base=70.0)
 # 53 degrees is needed.
 PERSEPOLIS = City("persepolis", 29.9400, 52.8645, first=-4999, low=1400.0, base=1610.0)
 
+# In the fields of the west bank beside the river, so that Karnak, Luxor temple, the temples along the edge of the western desert and the Valley of
+# the Kings all lie on the finer ground in the middle, and Armant's side of the plain, Tod's and the airport on the rest. This is the Thebes of
+# Egypt, not the one in Greece. The plain lies about 75 m up, and the cliffs of the desert rise to some 450 m.
+THEBES = City("thebes", 25.7180, 32.6290, first=-2599, base=75.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
