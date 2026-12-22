@@ -1,0 +1,373 @@
+# The river, the canals, walls, racecourses, quarters, streets and villages of Samarra through time. Places are latitude and
+# longitude. The places and sizes of the palaces, cantonments, racecourses, gardens and canals of the caliphs' city follow the
+# site catalogue of A. Northedge and D. Kennet, Archaeological Atlas of Samarra (2015), and what OpenStreetMap has of the walls
+# that show from the air. None of the book's plans is copied: avenues, quarters and the curves of the racecourses are drawn
+# here by hand from the places, lengths and directions that its text gives, and can be wrong by 50 to 200 metres, those of
+# the canals and the edges of the quarters by more. How full each quarter was in each year is an estimate, and so are the
+# river's old bed under the lake, the palms and the villages. Today's houses come from Overture Maps
+# (pipeline/src/atlas/derivations/samarra/modern.py).
+
+# The low land between the bluffs, which the river and the canal of the west bank water.
+valley: [[34.38091, 43.78862], [34.36922, 43.79297], [34.35213, 43.79515], [34.34404, 43.80168], [34.32695, 43.81256], [34.31616, 43.81909], [34.30447, 43.82235], [34.29727, 43.82780], [34.28918, 43.83541], [34.28019, 43.84031], [34.27119, 43.84738], [34.25681, 43.84793], [34.24691, 43.85500], [34.23927, 43.86153], [34.23567, 43.86643], [34.23252, 43.86915], [34.22623, 43.86947], [34.22173, 43.86795], [34.21544, 43.86730], [34.21004, 43.86653], [34.20375, 43.86566], [34.19565, 43.86458], [34.18756, 43.86545], [34.17407, 43.86860], [34.16507, 43.87241], [34.15608, 43.87513], [34.14709, 43.88329], [34.14709, 43.81909], [34.16957, 43.80930], [34.18936, 43.80386], [34.20554, 43.79950], [34.22533, 43.79842], [34.23972, 43.80494], [34.25321, 43.80440], [34.26580, 43.80059], [34.27929, 43.79406], [34.29368, 43.78753], [34.31256, 43.77556], [34.32965, 43.76468], [34.35393, 43.75706], [34.38091, 43.75380]]
+
+river:
+  # The barrage of 1956 holds back a lake among reeds, and canals run from it to Lake Tharthar and the fields. The map draws
+  # the river of before in a bed by hand inside this area; outside it today's bed stands for every date.
+  lake:
+    from: 1955
+    area: [[34.21679, 43.83922], [34.21679, 43.84575], [34.21094, 43.85609], [34.21094, 43.87023], [34.16957, 43.87023], [34.16687, 43.86806], [34.14619, 43.86806], [34.14619, 43.84738], [34.17407, 43.84412], [34.19295, 43.83922]]
+    bed:
+      - [34.21903, 43.84325, 230]
+      - [34.21589, 43.84629, 240]
+      - [34.21049, 43.84978, 260]
+      - [34.20464, 43.85217, 260]
+      - [34.19970, 43.85467, 240]
+      - [34.19520, 43.85750, 230]
+      - [34.19026, 43.85935, 220]
+      - [34.18531, 43.86044, 210]
+      - [34.18081, 43.86240, 200]
+      - [34.17632, 43.86479, 200]
+      - [34.17290, 43.86751, 200]
+      - [34.16975, 43.87045, 210]
+      - [34.16597, 43.87198, 210]
+    # The western arm, from where it enters the lake to the main bed.
+    arm:
+      - [34.21364, 43.83628, 130]
+      - [34.21226, 43.83921, 140]
+      - [34.21022, 43.84270, 140]
+      - [34.20734, 43.84717, 140]
+      - [34.20357, 43.85217, 140]
+  # Canals that are gone. The map cannot show water narrower than about 20 metres. The great canal, today called Nahr
+  # al-Rasasi, was cut under Khosrow I and led water from above al-Dur to the Nahrawan; its line is OpenStreetMap's. When it dried up is not known.
+  canals:
+    - {name: "Great Qatul", from: 545, to: 1100, width: 42, points: [[34.40784, 43.77447], [34.40751, 43.77544], [34.39137, 43.79405], [34.34183, 43.85004], [34.34025, 43.85117], [34.33845, 43.85135], [34.33129, 43.85386], [34.32351, 43.85611], [34.31163, 43.87049], [34.30595, 43.87473], [34.30254, 43.87658], [34.28918, 43.88089], [34.28550, 43.88262], [34.28550, 43.88262], [34.28428, 43.88353], [34.27923, 43.89222], [34.26762, 43.91091], [34.25729, 43.92280], [34.24183, 43.93377], [34.23871, 43.93789], [34.22246, 43.97702]]}
+    - {name: "Nahr Murayr, the overflow of the Qatul", from: 545, to: 1000, width: 24, points: [[34.28550, 43.88262], [34.28471, 43.88066], [34.28301, 43.87242], [34.28318, 43.86954], [34.28432, 43.85394], [34.28590, 43.85159], [34.28578, 43.84937], [34.28502, 43.84786], [34.28281, 43.84556], [34.28045, 43.83871], [34.27816, 43.83215]]}
+    - {name: "Ishaqi canal", from: 836, to: 1250, width: 24, points: [[34.38181, 43.75815], [34.35393, 43.75924], [34.33001, 43.76523], [34.29368, 43.78753], [34.26607, 43.80005], [34.24062, 43.80549], [34.22749, 43.79776], [34.21184, 43.79515], [34.18999, 43.80494], [34.16957, 43.81147], [34.14709, 43.82127]]}
+
+# The quarters, each with the share of its lots built on in each year, between which the share changes evenly. The first year
+# with houses is that of the founding. The names are those that al-Ya'qubi's description gives, as far as the ruins agree.
+towns:
+  # The fort on the west bank with Assyrian pottery, perhaps the Surmarrate that Sennacherib founded again in 690 BCE.
+  - {name: "Al-Huwaysh", style: sasanian, exact: true, area: [[34.19502, 43.82014], [34.19502, 43.82667], [34.19295, 43.82667], [34.19295, 43.82014]],
+     levels: [[-692, 0], [-685, 0.5], [-640, 0.75], [-613, 0.6], [-600, 0.1], [-500, 0]]}
+  # The old walled town on the bank, today Shaykh Wali, where the general Ashinas camped beside.
+  - {name: "Karkh Fayruz", style: sasanian, area: [[34.30384, 43.82453], [34.30384, 43.83160], [34.30087, 43.83672], [34.29638, 43.83922], [34.29170, 43.83955], [34.29089, 43.83705], [34.29206, 43.83324], [34.29727, 43.82888], [34.30132, 43.82616]],
+     levels: [[400, 0], [531, 0.35], [600, 0.5], [700, 0.4], [834, 0.4], [842, 0.75], [870, 0.8], [900, 0.6], [1100, 0.45], [1258, 0.25], [1350, 0.05], [1400, 0]]}
+  # An older village on the bank by the later mosque of Abu Dulaf.
+  - {name: "Al-Mahuza", style: sasanian, area: [[34.35123, 43.78862], [34.35168, 43.79352], [34.35663, 43.79602], [34.36203, 43.79646], [34.36697, 43.79461], [34.36832, 43.79025], [34.36562, 43.78699], [34.35843, 43.78699]],
+     levels: [[450, 0], [560, 0.4], [700, 0.35], [858, 0.35], [861, 0.45], [865, 0.3], [1000, 0.15], [1200, 0.1], [1260, 0]]}
+  # South of the palace: allotments of generals, the houses that Herzfeld and the Iraqis dug, and the first markets.
+  - {name: "The middle of the city", style: abbasid, area: [[34.22416, 43.87045], [34.22299, 43.88155], [34.21589, 43.88199], [34.21004, 43.87840], [34.20689, 43.87622], [34.20060, 43.87546], [34.20195, 43.87132], [34.20330, 43.86643], [34.20959, 43.86708], [34.21544, 43.86773], [34.22173, 43.86838]],
+     levels: [[834, 0], [836, 0.3], [838, 0.62], [842, 0.8], [861, 0.95], [870, 0.85], [884, 0.6], [892, 0.42], [905, 0.12], [940, 0.06], [1000, 0]]}
+  # The strip that the city took from the hunting park under al-Mutawakkil.
+  - {name: "Between the avenue and al-Hayr", style: abbasid, area: [[34.22353, 43.88199], [34.22371, 43.88351], [34.21499, 43.88395], [34.20959, 43.88286], [34.21004, 43.88003], [34.21544, 43.88220]],
+     levels: [[847, 0], [850, 0.35], [853, 0.7], [861, 0.92], [870, 0.82], [884, 0.55], [892, 0.4], [905, 0.1], [940, 0.05], [1000, 0]]}
+  # The markets, the first mosque and the quarters of Khurasanis, Maghariba and others, between the river and the avenue.
+  - {name: "Along the great avenue", style: abbasid, area: [[34.20195, 43.86588], [34.20015, 43.87568], [34.19565, 43.87731], [34.18666, 43.88166], [34.17856, 43.88710], [34.17092, 43.89222], [34.16822, 43.88656], [34.17182, 43.88057], [34.17452, 43.87404], [34.17542, 43.86969], [34.18486, 43.86643], [34.19475, 43.86512]],
+     levels: [[834, 0], [836, 0.28], [838, 0.6], [842, 0.85], [861, 0.97], [870, 0.9], [884, 0.7], [892, 0.5], [905, 0.2], [925, 0.12], [1000, 0.04], [1100, 0]]}
+  # South-east of the Great Mosque, laid out with it.
+  - {name: "New quarters in al-Hayr", style: abbasid, area: [[34.19970, 43.87676], [34.20123, 43.88112], [34.20060, 43.88547], [34.19745, 43.89037], [34.18936, 43.89472], [34.17946, 43.89689], [34.16957, 43.89635], [34.17065, 43.89287], [34.17856, 43.88765], [34.18666, 43.88220], [34.19565, 43.87807]],
+     levels: [[847, 0], [850, 0.35], [853, 0.7], [861, 0.92], [870, 0.82], [884, 0.55], [892, 0.4], [905, 0.1], [940, 0.05], [1000, 0]]}
+  # The camp of al-Afshin and his men from Ushrusana, later Wasif's.
+  - {name: "Al-Matira", style: abbasid, area: [[34.17272, 43.87187], [34.17119, 43.88003], [34.16750, 43.88634], [34.17002, 43.89287], [34.16328, 43.89744], [34.15698, 43.89526], [34.15653, 43.88982], [34.16058, 43.88220], [34.16328, 43.87568], [34.16687, 43.87328]],
+     levels: [[834, 0], [836, 0.25], [839, 0.75], [861, 0.85], [892, 0.5], [905, 0.2], [1000, 0.12], [1230, 0.05], [1260, 0]]}
+  # North of the palace.
+  - {name: "Camp of Khaqan Urtuj", style: abbasid, area: [[34.24916, 43.85772], [34.24826, 43.87023], [34.24619, 43.88286], [34.23594, 43.88188], [34.23630, 43.87219], [34.23630, 43.86893], [34.23972, 43.86262], [34.24377, 43.85957]],
+     levels: [[834, 0], [836, 0.3], [838, 0.62], [842, 0.8], [861, 0.95], [870, 0.85], [884, 0.6], [892, 0.42], [905, 0.12], [940, 0.06], [1000, 0]]}
+  # Early gardens and houses between the palace and al-Karkh.
+  - {name: "Al-Waziriyya", style: abbasid, area: [[34.27254, 43.84891], [34.27299, 43.85663], [34.26670, 43.86175], [34.25860, 43.86349], [34.24961, 43.86109], [34.24871, 43.85565], [34.25231, 43.85228], [34.25770, 43.84869]],
+     levels: [[834, 0], [836, 0.3], [839, 0.65], [847, 0.75], [861, 0.55], [892, 0.25], [910, 0.05], [1000, 0]]}
+  # The camp of Ashinas and his Turks, kept away from the markets.
+  - {name: "Al-Karkh", style: abbasid, area: [[34.31454, 43.84096], [34.30447, 43.84031], [34.29727, 43.84085], [34.28846, 43.84325], [34.28828, 43.85369], [34.29368, 43.85435], [34.29997, 43.85228], [34.30942, 43.85359], [34.31032, 43.84684], [34.31346, 43.84629]],
+     levels: [[834, 0], [836, 0.3], [838, 0.62], [842, 0.8], [861, 0.95], [870, 0.85], [884, 0.6], [892, 0.42], [905, 0.12], [940, 0.06], [1000, 0]]}
+  # Between al-Karkh and the new city, much of it from after 861.
+  - {name: "Al-Dur, north of al-Karkh", style: abbasid, area: [[34.32201, 43.81419], [34.33010, 43.82780], [34.33370, 43.83487], [34.32425, 43.83759], [34.31571, 43.84031], [34.31436, 43.83378], [34.31256, 43.82943], [34.30537, 43.82399], [34.30672, 43.82072], [34.31706, 43.81691]],
+     levels: [[834, 0], [836, 0.15], [840, 0.35], [859, 0.45], [862, 0.7], [870, 0.7], [884, 0.45], [892, 0.3], [905, 0.08], [1000, 0]]}
+  # The new city of al-Mutawakkil. Its people went back when he was dead, and some houses were never finished. On the map they stand empty until the 870s, which is a guess.
+  - {name: "Al-Mutawakkiliyya", style: abbasid, slack: 3, area: [[34.37147, 43.79678], [34.36787, 43.81583], [34.36293, 43.82127], [34.35483, 43.82671], [34.34629, 43.83596], [34.34044, 43.83432], [34.33280, 43.82834], [34.32695, 43.81311], [34.34314, 43.80222], [34.35168, 43.79787], [34.36562, 43.79896]],
+     levels: [[857, 0], [858, 0.3], [860, 0.7], [861, 0.8], [873, 0.75], [882, 0.1], [892, 0.04], [950, 0]]}
+  # The small town of pilgrims that was left. Its wall of the 19th century stood until the 1930s.
+  - {name: "Samarra around the shrine", style: town, area: [[34.19862, 43.87658], [34.19965, 43.87629], [34.20056, 43.87554], [34.20123, 43.87457], [34.20159, 43.87346], [34.20159, 43.87221], [34.20123, 43.87098], [34.20056, 43.87004], [34.19965, 43.86954], [34.19862, 43.86940], [34.19759, 43.86954], [34.19668, 43.87004], [34.19601, 43.87098], [34.19565, 43.87221], [34.19565, 43.87346], [34.19601, 43.87457], [34.19668, 43.87554], [34.19759, 43.87629]],
+     levels: [[930, 0], [944, 0.2], [1000, 0.45], [1100, 0.55], [1209, 0.6], [1258, 0.35], [1330, 0.2], [1500, 0.18], [1700, 0.2], [1800, 0.35], [1834, 0.5], [1875, 0.75], [1892, 0.95], [1920, 0.97], [1960, 1], [1990, 0.85], [2006, 0.6], [2014, 0]]}
+
+# Villages, round and only roughly known. Today's houses take over from them.
+villages:
+  - {name: "Early village by the later mosque of S11", at: [34.35716, 43.84941], radius: 80, levels: [[-2950, 0], [-2850, 0.7], [-2300, 0.7], [-2100, 0]]}
+  - {name: "Early village by the river", at: [34.37591, 43.77784], radius: 85, levels: [[-2950, 0], [-2850, 0.8], [-2200, 0.8], [-2050, 0]]}
+  - {name: "Tell Nazuz", at: [34.15888, 43.87390], radius: 60, levels: [[-2350, 0], [-2250, 0.8], [-1850, 0.7], [-1750, 0]]}
+  - {name: "Tell Jaman", at: [34.35384, 43.74725], radius: 70, levels: [[-920, 0], [-850, 0.7], [-650, 0.7], [-600, 0]]}
+  - {name: "Village by the graves of al-Latwa", at: [34.21740, 43.86680], radius: 75, levels: [[-5600, 0], [-5499, 0.8], [-5000, 0.8], [-4800, 0]]}
+  - {name: "Farmers of the painted pottery", at: [34.26130, 43.82235], radius: 75, levels: [[-5600, 0], [-5500, 0.8], [-5000, 0.8], [-4800, 0]]}
+  - {name: "Old village of al-Matira", at: [34.16704, 43.87357], radius: 130, levels: [[560, 0], [650, 0.5], [834, 0.5], [1000, 0.6], [1200, 0.5], [1290, 0]]}
+  - {name: "Sumere", at: [34.19790, 43.86751], radius: 150, levels: [[250, 0], [320, 0.6], [363, 0.7], [600, 0.5], [700, 0.4], [834, 0.35], [836, 0]]}
+  - {name: "Al-Ajamma", at: [34.30627, 43.87132], radius: 190, levels: [[834, 0], [840, 0.5], [880, 0.5], [900, 0]]}
+  - {name: "Village by the Church of the Peacocks", at: [34.31032, 43.82399], radius: 110, levels: [[560, 0], [650, 0.5], [850, 0.6], [900, 0.3], [950, 0]]}
+  - {name: "Al-Huwaysh of our time", at: [34.19295, 43.81909], radius: 330, levels: [[1750, 0], [1850, 0.25], [1920, 0.5], [1960, 0.9], [2000, 1]]}
+  - {name: "Al-Qala", at: [34.18396, 43.85663], radius: 200, levels: [[1890, 0], [1918, 0.3], [1950, 0.6], [1980, 1]]}
+  - {name: "Huwaysilat", at: [34.29997, 43.78155], radius: 200, levels: [[1800, 0], [1900, 0.3], [1960, 0.8], [1990, 1]]}
+  - {name: "Makeshifa road", at: [34.34944, 43.77012], radius: 170, levels: [[1850, 0], [1930, 0.4], [1970, 0.9], [1995, 1]]}
+  - {name: "Banat al-Hasan", at: [34.26454, 43.81909], radius: 160, levels: [[1850, 0], [1930, 0.4], [1970, 0.9], [1995, 1]]}
+
+# Today's town in years for which its edge is roughly known. The wall was round, about 680 metres across.
+later:
+  - year: 1900
+    areas:
+      - [[34.19862, 43.87657], [34.19989, 43.87625], [34.20094, 43.87534], [34.20159, 43.87400], [34.20172, 43.87246], [34.20132, 43.87099], [34.20045, 43.86984], [34.19927, 43.86921], [34.19797, 43.86921], [34.19679, 43.86984], [34.19592, 43.87099], [34.19552, 43.87246], [34.19565, 43.87400], [34.19630, 43.87534], [34.19735, 43.87625]]
+  - year: 1955
+    areas:
+      - [[34.20195, 43.86643], [34.20330, 43.87132], [34.20240, 43.87731], [34.19880, 43.88003], [34.19295, 43.87894], [34.19071, 43.87513], [34.19160, 43.86969], [34.19565, 43.86610]]
+crowded: []
+
+# The ruins that are kept free, where programs took banks and walls for houses. Only what OpenStreetMap has too stays.
+site:
+  - [[34.22443, 43.86969], [34.23657, 43.87078], [34.24826, 43.87241], [34.24601, 43.88264], [34.23522, 43.88068], [34.21634, 43.88242], [34.20932, 43.87894], [34.21274, 43.87568], [34.21319, 43.87295], [34.21499, 43.86969]]
+  - [[34.20572, 43.87742], [34.20887, 43.87927], [34.20779, 43.88286], [34.20375, 43.88112]]
+  - [[34.36562, 43.78590], [34.37237, 43.79733], [34.36832, 43.81800], [34.35573, 43.82780], [34.34674, 43.83650], [34.34044, 43.83487], [34.33235, 43.82780], [34.32605, 43.81256], [34.34224, 43.80059], [34.35213, 43.78862]]
+  - [[34.30402, 43.82453], [34.30447, 43.83977], [34.31364, 43.83650], [34.31391, 43.84140], [34.30987, 43.85391], [34.29997, 43.85228], [34.29368, 43.85391], [34.28828, 43.85282], [34.29008, 43.84031], [34.29727, 43.82780]]
+  - [[34.24610, 43.89200], [34.24601, 43.89831], [34.24071, 43.89831], [34.24071, 43.89200]]
+  - [[34.24260, 43.80494], [34.24260, 43.80984], [34.23927, 43.80984], [34.23927, 43.80494]]
+
+# Racecourses between low banks of earth, each with its middle line. They were used from one year until another, and their
+# banks show until the last year. The lengths and widths are those measured on the ground and on air photographs; which one is
+# older is not known for sure, and the years are estimates inside the reign of al-Mutawakkil.
+tracks:
+  - {name: "first racecourse", from: 850, left: 870, to: 1965, width: 80, points: [[34.24215, 43.89576], [34.23723, 43.89650], [34.23099, 43.89760], [34.22389, 43.89922], [34.21681, 43.90117], [34.21061, 43.90281], [34.20527, 43.90387], [34.20222, 43.90414], [34.20146, 43.90399], [34.20075, 43.90340], [34.20015, 43.90242], [34.19971, 43.90116], [34.19949, 43.89973], [34.19951, 43.89828], [34.19975, 43.89694], [34.20020, 43.89586], [34.20082, 43.89512], [34.20154, 43.89482], [34.20459, 43.89444], [34.21000, 43.89436], [34.21634, 43.89467], [34.22359, 43.89510], [34.23082, 43.89521], [34.23712, 43.89498], [34.24207, 43.89468]]}
+  - {name: "second racecourse", from: 854, left: 870, to: now, width: 80, points: [[34.22936, 43.88016], [34.22998, 43.88497], [34.23072, 43.89045], [34.23139, 43.89538], [34.23233, 43.89727], [34.23335, 43.89927], [34.23373, 43.90473], [34.23414, 43.91237], [34.23424, 43.92457], [34.23387, 43.92610], [34.23288, 43.92745], [34.23138, 43.92849], [34.22951, 43.92912], [34.22744, 43.92928], [34.22540, 43.92895], [34.22356, 43.92816], [34.22212, 43.92699], [34.22122, 43.92556], [34.22094, 43.92401], [34.22174, 43.91185], [34.22259, 43.90426], [34.22328, 43.89885], [34.22442, 43.89693], [34.22546, 43.89513], [34.22641, 43.89027], [34.22747, 43.88487], [34.22837, 43.88012]]}
+  - {name: "cloverleaf racecourse", from: 852, left: 870, to: 1975, width: 76, points: [[34.21863, 43.89018], [34.21859, 43.89074], [34.21867, 43.89129], [34.21886, 43.89181], [34.21915, 43.89224], [34.21953, 43.89257], [34.21997, 43.89276], [34.22043, 43.89282], [34.22089, 43.89272], [34.22131, 43.89249], [34.22167, 43.89213], [34.22194, 43.89168], [34.22210, 43.89115], [34.22215, 43.89059], [34.22207, 43.89003], [34.22188, 43.88952], [34.22158, 43.88909], [34.22120, 43.88876], [34.22077, 43.88857], [34.21730, 43.88760], [34.21686, 43.88740], [34.21649, 43.88707], [34.21619, 43.88664], [34.21600, 43.88613], [34.21592, 43.88557], [34.21596, 43.88501], [34.21613, 43.88448], [34.21640, 43.88403], [34.21676, 43.88367], [34.21718, 43.88344], [34.21764, 43.88334], [34.21810, 43.88340], [34.21854, 43.88359], [34.21891, 43.88392], [34.21921, 43.88435], [34.21940, 43.88487], [34.21948, 43.88542], [34.21943, 43.88598], [34.21863, 43.89018], [34.21847, 43.89071], [34.21820, 43.89116], [34.21784, 43.89152], [34.21742, 43.89176], [34.21696, 43.89185], [34.21650, 43.89179], [34.21606, 43.89160], [34.21568, 43.89127], [34.21539, 43.89084], [34.21520, 43.89033], [34.21512, 43.88977], [34.21516, 43.88921], [34.21533, 43.88868], [34.21560, 43.88823], [34.21595, 43.88787], [34.21638, 43.88763], [34.21684, 43.88754], [34.21730, 43.88760], [34.22077, 43.88857], [34.22123, 43.88862], [34.22169, 43.88853], [34.22211, 43.88829], [34.22247, 43.88794], [34.22274, 43.88748], [34.22290, 43.88695], [34.22295, 43.88639], [34.22287, 43.88584], [34.22268, 43.88532], [34.22238, 43.88489], [34.22201, 43.88456], [34.22157, 43.88437], [34.22111, 43.88431], [34.22065, 43.88441], [34.22023, 43.88464], [34.21987, 43.88500], [34.21960, 43.88545], [34.21943, 43.88598]]}
+  - {name: "straight racecourse", from: 838, left: 852, to: 1960, width: 104, closed: false, points: [[34.28846, 43.84825], [34.30933, 43.84521], [34.32246, 43.83868], [34.34404, 43.82834], [34.35447, 43.82508], [34.37057, 43.81256]]}
+
+# Grounds without houses, in the years they were kept open. They are paved, or bare earth, unless `paved` is false.
+squares:
+  - {name: "Grounds of the caliph's palace", from: 835, to: 892, paved: false, area: [[34.22475, 43.86771], [34.23779, 43.87195], [34.23698, 43.87864], [34.22852, 43.87869], [34.22384, 43.87704]]}
+  - {name: "Racing ground and hunting park al-Hayr", from: 836, to: 892, paved: false, area: [[34.24871, 43.88492], [34.24871, 43.93008], [34.23342, 43.93335], [34.21993, 43.92791], [34.19565, 43.90614], [34.19565, 43.89853], [34.20285, 43.89526], [34.20464, 43.89374], [34.22443, 43.89374], [34.22488, 43.88438]]}
+  - {name: "Esplanade east of the camps", from: 836, to: 892, area: [[34.24601, 43.88329], [34.24691, 43.88525], [34.22533, 43.88438], [34.22443, 43.88220]]}
+
+# Gardens. Al-Mu'tasim laid out orchards and gardens on the west bank. Their edges are those of walls that show from the air, or estimates.
+gardens:
+  - {name: "Garden in front of the caliph's palace", spread: 150, from: 836, to: 892, area: [[34.22943, 43.86981], [34.23102, 43.87021], [34.23165, 43.86581], [34.23033, 43.86548]]}
+  - {name: "Walled garden on the west bank", spread: 330, from: 840, to: 892, area: [[34.25763, 43.81228], [34.25763, 43.82164], [34.25007, 43.82164], [34.25007, 43.81228]]}
+  - {name: "Long garden on the west bank", spread: 330, from: 840, to: 892, area: [[34.22591, 43.80913], [34.22591, 43.81370], [34.21889, 43.81370], [34.21889, 43.80913]]}
+  - {name: "Garden of the Haruni", spread: 170, from: 846, to: 870, area: [[34.23243, 43.83628], [34.23243, 43.83781], [34.23010, 43.83781], [34.23010, 43.83628]]}
+  - {name: "Garden of Tell al-Wazir", spread: 190, from: 838, to: 870, area: [[34.26625, 43.84891], [34.26625, 43.85239], [34.26778, 43.85239], [34.26778, 43.84891]]}
+  - {name: "Garden of the mansion on the bluff", spread: 190, from: 838, to: 880, area: [[34.18320, 43.86539], [34.18320, 43.86659], [34.18023, 43.86659], [34.18023, 43.86539]]}
+
+# Walls: of towns, of the great mosque's outer court, and of the caliphs' hunting parks.
+walls:
+  - {name: "Wall of al-Huwaysh", from: -690, to: -600, width: 6, height: 8, surface: earth, towers: 30, tower: [2.5, 5, 1.5], around: [34.19398, 43.82340], points: [[34.19517, 43.81992], [34.19517, 43.82688], [34.19279, 43.82688], [34.19279, 43.81992], [34.19517, 43.81992]]}
+  - {name: "Bank of the fort of al-Huwaysh", from: -600, to: 1975, width: 12, height: 1.8, surface: dust, points: [[34.19517, 43.81992], [34.19517, 43.82688], [34.19279, 43.82688], [34.19279, 43.81992], [34.19517, 43.81992]]}
+  - {name: "Wall of Karkh Fayruz", from: 540, to: 1258, width: 3, height: 6, surface: earth, towers: 30, tower: [2.5, 5, 1.5], around: [34.29772, 43.83215], points: [[34.30384, 43.82453], [34.30384, 43.83160], [34.30087, 43.83672], [34.29638, 43.83922], [34.29170, 43.83955], [34.29089, 43.83705], [34.29206, 43.83324], [34.29727, 43.82888], [34.30132, 43.82616], [34.30384, 43.82453]]}
+  - {name: "Remains of the wall of Karkh Fayruz", from: 1258, to: now, width: 4, height: 2.6, surface: dust, points: [[34.30384, 43.82453], [34.30384, 43.83160], [34.30087, 43.83672], [34.29638, 43.83922], [34.29170, 43.83955], [34.29089, 43.83705], [34.29206, 43.83324], [34.29727, 43.82888], [34.30132, 43.82616], [34.30384, 43.82453]]}
+  - {name: "Wall of al-Mahuza", from: 560, to: 859, width: 2.5, height: 5, surface: earth, towers: 30, tower: [2.5, 5, 1.5], around: [34.36023, 43.79189], points: [[34.35123, 43.78862], [34.35168, 43.79352], [34.35663, 43.79602], [34.36203, 43.79646], [34.36697, 43.79461], [34.36832, 43.79025], [34.36562, 43.78699], [34.35843, 43.78699], [34.35123, 43.78862]]}
+  - {name: "Remains of the wall of al-Mahuza", from: 859, to: now, width: 4, height: 1.2, surface: dust, points: [[34.35123, 43.78862], [34.35168, 43.79352], [34.35663, 43.79602], [34.36203, 43.79646], [34.36697, 43.79461], [34.36832, 43.79025], [34.36562, 43.78699], [34.35843, 43.78699], [34.35123, 43.78862]]}
+  - {name: "Outer wall of the Great Mosque", from: 852, to: 1000, width: 2, height: 5, surface: earth, towers: 25, tower: [2.5, 5, 1.5], around: [34.20578, 43.87976], points: [[34.20467, 43.87718], [34.20363, 43.88105], [34.20742, 43.88254], [34.20846, 43.87867], [34.20467, 43.87718]]}
+  - {name: "Bank of the mosque's outer wall", from: 1000, to: now, width: 5, height: 1, surface: dust, points: [[34.20467, 43.87718], [34.20363, 43.88105], [34.20742, 43.88254], [34.20846, 43.87867], [34.20467, 43.87718]]}
+  - {name: "Outer wall of the mosque of Abu Dulaf", from: 860, to: 900, width: 2, height: 5, surface: earth, towers: 25, tower: [2.5, 5, 1.5], around: [34.36091, 43.80163], points: [[34.35994, 43.79951], [34.35940, 43.80321], [34.36257, 43.80389], [34.36311, 43.80018], [34.35994, 43.79951]]}
+  - {name: "Bank of the outer wall of Abu Dulaf", from: 900, to: now, width: 5, height: 1.2, surface: dust, points: [[34.35994, 43.79951], [34.35940, 43.80321], [34.36257, 43.80389], [34.36311, 43.80018], [34.35994, 43.79951]]}
+  - {name: "First wall of the hunting park al-Hayr", from: 836, to: 848, width: 2, height: 4, surface: earth, points: [[34.25051, 43.88438], [34.24062, 43.88438], [34.22533, 43.88351], [34.21499, 43.88384], [34.20869, 43.88286], [34.20240, 43.87731], [34.19565, 43.87840], [34.18666, 43.88329], [34.17856, 43.88873], [34.17002, 43.89472], [34.15968, 43.89961]]}
+  - {name: "Wall of al-Hayr moved east", from: 849, to: 892, width: 2, height: 4, surface: earth, points: [[34.20869, 43.88286], [34.20150, 43.88656], [34.19790, 43.89178], [34.18936, 43.89635], [34.17946, 43.89853], [34.16957, 43.89853], [34.15968, 43.90234]]}
+  - {name: "Wall of the great hunting park of the Persian kings", from: 545, to: 861, width: 2, height: 4, surface: earth, points: [[34.37025, 43.82008], [34.37282, 43.82399], [34.38091, 43.83868]]}
+  - {name: "Bank of the great hunting park", from: 861, to: now, width: 6, height: 1.1, surface: dust, points: [[34.37025, 43.82008], [34.37282, 43.82399], [34.38091, 43.83868]]}
+  - {name: "Unfinished enclosure", from: 841, to: 850, width: 2, height: 2.4, surface: earth, points: [[34.23811, 43.89999], [34.24938, 43.92564], [34.23629, 43.93406], [34.22502, 43.90841], [34.23811, 43.89999]]}
+  - {name: "Bank of the unfinished enclosure", from: 850, to: now, width: 6, height: 0.9, surface: dust, points: [[34.23811, 43.89999], [34.24938, 43.92564], [34.23629, 43.93406], [34.22502, 43.90841], [34.23811, 43.89999]]}
+  - {name: "Wall of the walled garden", from: 840, to: 892, width: 2, height: 4, surface: earth, points: [[34.25776, 43.81212], [34.25776, 43.82180], [34.24994, 43.82180], [34.24994, 43.81212], [34.25776, 43.81212]]}
+  - {name: "Bank of the walled garden", from: 892, to: 1955, width: 5, height: 1, surface: dust, points: [[34.25776, 43.81212], [34.25776, 43.82180], [34.24994, 43.82180], [34.24994, 43.81212], [34.25776, 43.81212]]}
+  - {name: "Wall of the long garden", from: 840, to: 892, width: 2, height: 4, surface: earth, points: [[34.22604, 43.80899], [34.22604, 43.81384], [34.21876, 43.81384], [34.21876, 43.80899], [34.22604, 43.80899]]}
+  - {name: "Bank of the long garden", from: 892, to: 1955, width: 5, height: 1, surface: dust, points: [[34.22604, 43.80899], [34.22604, 43.81384], [34.21876, 43.81384], [34.21876, 43.80899], [34.22604, 43.80899]]}
+  - {name: "Medieval town wall of Samarra", from: 944, to: 1258, width: 2.5, height: 6, surface: earth, towers: 40, tower: [2.5, 5, 1.5], around: [34.19862, 43.87285], points: [[34.19862, 43.87644], [34.19912, 43.87639], [34.19960, 43.87624], [34.20005, 43.87600], [34.20047, 43.87568], [34.20084, 43.87528], [34.20114, 43.87481], [34.20138, 43.87429], [34.20154, 43.87373], [34.20162, 43.87314], [34.20162, 43.87255], [34.20154, 43.87196], [34.20138, 43.87140], [34.20114, 43.87088], [34.20084, 43.87041], [34.20047, 43.87001], [34.20005, 43.86969], [34.19960, 43.86945], [34.19912, 43.86930], [34.19862, 43.86926], [34.19812, 43.86930], [34.19764, 43.86945], [34.19719, 43.86969], [34.19677, 43.87001], [34.19640, 43.87041], [34.19610, 43.87088], [34.19586, 43.87140], [34.19570, 43.87196], [34.19562, 43.87255], [34.19562, 43.87314], [34.19570, 43.87373], [34.19586, 43.87429], [34.19610, 43.87481], [34.19640, 43.87528], [34.19677, 43.87568], [34.19719, 43.87600], [34.19764, 43.87624], [34.19812, 43.87639], [34.19862, 43.87644]]}
+  - {name: "Town wall of Samarra", from: 1785, to: 1936, width: 2.5, height: 7, surface: yellowbrick, towers: 30, tower: [2.5, 5, 1.5], merlons: 3, around: [34.19862, 43.87285], points: [[34.19862, 43.87655], [34.19988, 43.87623], [34.20093, 43.87532], [34.20157, 43.87399], [34.20171, 43.87246], [34.20131, 43.87100], [34.20044, 43.86985], [34.19926, 43.86923], [34.19797, 43.86923], [34.19680, 43.86985], [34.19593, 43.87100], [34.19553, 43.87246], [34.19567, 43.87399], [34.19631, 43.87532], [34.19736, 43.87623], [34.19862, 43.87655]]}
+
+# Bridges that are gone. The caliph had a bridge of boats to the gardens of the west bank; its place is an estimate.
+bridges:
+  - {name: "Caliph's bridge of boats", from: 837, to: 870, at: [34.22353, 43.83868], bearing: 50, length: 280, width: 8, surface: wood, clear: 1.4}
+  - {name: "Bridge of boats of the town", from: 1878, to: 1955, at: [34.19565, 43.85718], bearing: 62, length: 270, width: 6, surface: wood, clear: 1.4}
+bridge_years:
+  جسر سامراء: 1956
+  سدة سامراء: 1956
+  جسر سامراء الجديد: 1985
+aqueducts: []
+
+# Avenues and streets that are gone. Houses keep off them. The avenues follow the rows of palaces and houses whose gates open on
+# them; the streets between them are laid out by rule, square to the avenue, and are estimates.
+streets:
+  - {name: "Avenue of al-Sarja, the great avenue of al-Mu'tasim", from: 835, to: 905, width: 40, surface: earth, points: [[34.22416, 43.87380], [34.21993, 43.87350], [34.21795, 43.87350], [34.21454, 43.87339], [34.21004, 43.87285], [34.20464, 43.87132], [34.20015, 43.87078], [34.19520, 43.87132], [34.19160, 43.87372], [34.18531, 43.87840], [34.18099, 43.88144], [34.17452, 43.88547], [34.16957, 43.88906], [34.16418, 43.89287], [34.15069, 43.90179]]}
+  - {name: "Avenue of the river, Shari al-Khalij", from: 836, to: 905, width: 30, surface: earth, points: [[34.20554, 43.86838], [34.20015, 43.86806], [34.19430, 43.86871], [34.18981, 43.87110], [34.18306, 43.87622], [34.17722, 43.88057], [34.17065, 43.88536], [34.16328, 43.89091]]}
+  - {name: "Avenue of al-Hayr", from: 848, to: 900, width: 35, surface: earth, points: [[34.24601, 43.88286], [34.23567, 43.88188], [34.22353, 43.88286], [34.21544, 43.88318], [34.21049, 43.88318], [34.20752, 43.88373], [34.20330, 43.88210], [34.20015, 43.88155], [34.19655, 43.88286], [34.19026, 43.88601], [34.18396, 43.88928], [34.17856, 43.89200], [34.17272, 43.89439]]}
+  - {name: "Avenue to al-Karkh", from: 836, to: 900, width: 35, surface: earth, points: [[34.23657, 43.87067], [34.24601, 43.86643], [34.25591, 43.86153], [34.26670, 43.85609], [34.27929, 43.85010], [34.28271, 43.84891]]}
+  - {name: "Avenue of al-Karkh", from: 836, to: 900, width: 35, surface: earth, points: [[34.28711, 43.84749], [34.29098, 43.84412], [34.29638, 43.84270], [34.30627, 43.84151], [34.31526, 43.84053], [34.32605, 43.83650], [34.33595, 43.82856]]}
+  - {name: "Grand avenue of al-Mutawakkiliyya", from: 859, to: 870, width: 95, surface: earth, points: [[34.33595, 43.82856], [34.33819, 43.82649], [34.34206, 43.82366], [34.34431, 43.82203], [34.34575, 43.82116], [34.34791, 43.81963], [34.34962, 43.81866], [34.35393, 43.81528], [34.35843, 43.81115], [34.36293, 43.80930], [34.36607, 43.80810], [34.36877, 43.80603], [34.37192, 43.80331]]}
+  - {name: "Avenue to al-Mahuza", from: 859, to: 866, width: 40, surface: earth, points: [[34.34854, 43.81920], [34.35033, 43.80821], [34.35303, 43.80114], [34.35618, 43.79624]]}
+  - {name: "Avenue to the Great Mosque 1", from: 849, to: 900, width: 42, surface: earth, points: [[34.20732, 43.87822], [34.20912, 43.87259]]}
+  - {name: "Avenue to the Great Mosque 2", from: 849, to: 900, width: 42, surface: earth, points: [[34.20647, 43.87789], [34.20824, 43.87234]]}
+  - {name: "Avenue to the Great Mosque 3", from: 849, to: 900, width: 42, surface: earth, points: [[34.20561, 43.87755], [34.20735, 43.87209]]}
+  - {name: "Street of the great avenue 1", from: 836, to: 900, width: 11, surface: earth, points: [[34.21912, 43.87818], [34.21912, 43.86991]]}
+  - {name: "Street of the great avenue 2", from: 836, to: 900, width: 11, surface: earth, points: [[34.21769, 43.87817], [34.21784, 43.86990]]}
+  - {name: "Street of the great avenue 3", from: 836, to: 900, width: 11, surface: earth, points: [[34.21632, 43.87813], [34.21650, 43.86986]]}
+  - {name: "Street of the great avenue 4", from: 836, to: 900, width: 11, surface: earth, points: [[34.21498, 43.87808], [34.21516, 43.86982]]}
+  - {name: "Street of the great avenue 5", from: 836, to: 900, width: 11, surface: earth, points: [[34.21335, 43.87795], [34.21403, 43.86972]]}
+  - {name: "Street of the great avenue 6", from: 836, to: 900, width: 11, surface: earth, points: [[34.21201, 43.87779], [34.21269, 43.86956]]}
+  - {name: "Street of the great avenue 7", from: 836, to: 900, width: 11, surface: earth, points: [[34.21066, 43.87762], [34.21134, 43.86939]]}
+  - {name: "Street of the great avenue 8", from: 836, to: 900, width: 11, surface: earth, points: [[34.20883, 43.87731], [34.21039, 43.86926]]}
+  - {name: "Street of the great avenue 9", from: 836, to: 900, width: 11, surface: earth, points: [[34.20756, 43.87675], [34.20907, 43.86889]]}
+  - {name: "Street of the great avenue 10", from: 836, to: 900, width: 11, surface: earth, points: [[34.20628, 43.87621], [34.20776, 43.86851]]}
+  - {name: "Street of the great avenue 11", from: 836, to: 900, width: 11, surface: earth, points: [[34.20492, 43.87605], [34.20645, 43.86814]]}
+  - {name: "Street of the great avenue 12", from: 836, to: 900, width: 11, surface: earth, points: [[34.20400, 43.87593], [34.20481, 43.86773]]}
+  - {name: "Street of the great avenue 13", from: 836, to: 900, width: 11, surface: earth, points: [[34.20273, 43.87578], [34.20341, 43.86756]]}
+  - {name: "Street of the great avenue 14", from: 836, to: 900, width: 11, surface: earth, points: [[34.20139, 43.87562], [34.20169, 43.87193]]}
+  - {name: "Street of the great avenue 15", from: 836, to: 900, width: 11, surface: earth, points: [[34.20004, 43.87547], [34.20072, 43.86724]]}
+  - {name: "Street of the great avenue 16", from: 836, to: 900, width: 11, surface: earth, points: [[34.19943, 43.87556], [34.19882, 43.86732]]}
+  - {name: "Street of the great avenue 17", from: 836, to: 900, width: 11, surface: earth, points: [[34.19809, 43.87570], [34.19747, 43.86747]]}
+  - {name: "Street of the great avenue 18", from: 836, to: 900, width: 11, surface: earth, points: [[34.19675, 43.87585], [34.19613, 43.86761]]}
+  - {name: "Street of the great avenue 19", from: 836, to: 900, width: 11, surface: earth, points: [[34.19662, 43.87570], [34.19389, 43.86812]]}
+  - {name: "Street of the great avenue 20", from: 836, to: 900, width: 11, surface: earth, points: [[34.19575, 43.87630], [34.19246, 43.86905]]}
+  - {name: "Street of the great avenue 21", from: 836, to: 900, width: 11, surface: earth, points: [[34.19457, 43.87708], [34.19128, 43.86984]]}
+  - {name: "Street of the great avenue 22", from: 836, to: 900, width: 11, surface: earth, points: [[34.19350, 43.87780], [34.19002, 43.87068]]}
+  - {name: "Street of the great avenue 23", from: 836, to: 900, width: 11, surface: earth, points: [[34.19240, 43.87861], [34.18883, 43.87157]]}
+  - {name: "Street of the great avenue 24", from: 836, to: 900, width: 11, surface: earth, points: [[34.19125, 43.87947], [34.18768, 43.87242]]}
+  - {name: "Street of the great avenue 25", from: 836, to: 900, width: 11, surface: earth, points: [[34.19000, 43.88011], [34.18653, 43.87328]]}
+  - {name: "Street of the great avenue 26", from: 836, to: 900, width: 11, surface: earth, points: [[34.18873, 43.88073], [34.18538, 43.87413]]}
+  - {name: "Street of the great avenue 27", from: 836, to: 900, width: 11, surface: earth, points: [[34.18746, 43.88134], [34.18423, 43.87499]]}
+  - {name: "Street of the great avenue 28", from: 836, to: 900, width: 11, surface: earth, points: [[34.18616, 43.88207], [34.18313, 43.87578]]}
+  - {name: "Street of the great avenue 29", from: 836, to: 900, width: 11, surface: earth, points: [[34.18498, 43.88286], [34.18196, 43.87660]]}
+  - {name: "Street of the great avenue 30", from: 836, to: 900, width: 11, surface: earth, points: [[34.18380, 43.88366], [34.18080, 43.87742]]}
+  - {name: "Street of the great avenue 31", from: 836, to: 900, width: 11, surface: earth, points: [[34.18259, 43.88447], [34.17966, 43.87823]]}
+  - {name: "Street of the great avenue 32", from: 836, to: 900, width: 11, surface: earth, points: [[34.18130, 43.88533], [34.17857, 43.87891]]}
+  - {name: "Street of the great avenue 33", from: 836, to: 900, width: 11, surface: earth, points: [[34.18012, 43.88613], [34.17737, 43.87966]]}
+  - {name: "Street of the great avenue 34", from: 836, to: 900, width: 11, surface: earth, points: [[34.17894, 43.88692], [34.17617, 43.88040]]}
+  - {name: "Street of the great avenue 35", from: 836, to: 900, width: 11, surface: earth, points: [[34.17776, 43.88771], [34.17497, 43.88115]]}
+  - {name: "Street of the great avenue 36", from: 836, to: 900, width: 11, surface: earth, points: [[34.17658, 43.88850], [34.17377, 43.88189]]}
+  - {name: "Street of the great avenue 37", from: 836, to: 900, width: 11, surface: earth, points: [[34.17558, 43.88917], [34.17243, 43.88280]]}
+  - {name: "Street of the great avenue 38", from: 836, to: 900, width: 11, surface: earth, points: [[34.17440, 43.88996], [34.17127, 43.88364]]}
+  - {name: "Street of the great avenue 39", from: 836, to: 900, width: 11, surface: earth, points: [[34.17322, 43.89075], [34.17011, 43.88448]]}
+  - {name: "Street of the great avenue 40", from: 836, to: 900, width: 11, surface: earth, points: [[34.17204, 43.89154], [34.16896, 43.88532]]}
+  - {name: "Street of the great avenue 41", from: 836, to: 900, width: 11, surface: earth, points: [[34.16967, 43.89318], [34.16666, 43.88696]]}
+  - {name: "Street of the great avenue 42", from: 836, to: 900, width: 11, surface: earth, points: [[34.16849, 43.89398], [34.16550, 43.88778]]}
+  - {name: "Street of the great avenue 43", from: 836, to: 900, width: 11, surface: earth, points: [[34.16731, 43.89478], [34.16433, 43.88860]]}
+  - {name: "Street of the great avenue 44", from: 836, to: 900, width: 11, surface: earth, points: [[34.16613, 43.89558], [34.16317, 43.88942]]}
+  - {name: "Street of al-Hayr 1", from: 849, to: 900, width: 11, surface: earth, points: [[34.20034, 43.88597], [34.19865, 43.87914]]}
+  - {name: "Street of al-Hayr 2", from: 849, to: 900, width: 11, surface: earth, points: [[34.19918, 43.88735], [34.19727, 43.87964]]}
+  - {name: "Street of al-Hayr 3", from: 849, to: 900, width: 11, surface: earth, points: [[34.19800, 43.88778], [34.19579, 43.88018]]}
+  - {name: "Street of al-Hayr 4", from: 849, to: 900, width: 11, surface: earth, points: [[34.19689, 43.88834], [34.19434, 43.88090]]}
+  - {name: "Street of al-Hayr 5", from: 849, to: 900, width: 11, surface: earth, points: [[34.19556, 43.88901], [34.19301, 43.88157]]}
+  - {name: "Street of al-Hayr 6", from: 849, to: 900, width: 11, surface: earth, points: [[34.19423, 43.88968], [34.19168, 43.88224]]}
+  - {name: "Street of al-Hayr 7", from: 849, to: 900, width: 11, surface: earth, points: [[34.19290, 43.89034], [34.19035, 43.88290]]}
+  - {name: "Street of al-Hayr 8", from: 849, to: 900, width: 11, surface: earth, points: [[34.19162, 43.89099], [34.18900, 43.88359]]}
+  - {name: "Street of al-Hayr 9", from: 849, to: 900, width: 11, surface: earth, points: [[34.19030, 43.89167], [34.18768, 43.88427]]}
+  - {name: "Street of al-Hayr 10", from: 849, to: 900, width: 11, surface: earth, points: [[34.18897, 43.89236], [34.18635, 43.88496]]}
+  - {name: "Street of al-Hayr 11", from: 849, to: 900, width: 11, surface: earth, points: [[34.18765, 43.89305], [34.18503, 43.88564]]}
+  - {name: "Street of al-Hayr 12", from: 849, to: 900, width: 11, surface: earth, points: [[34.18633, 43.89373], [34.18371, 43.88633]]}
+  - {name: "Street of al-Hayr 13", from: 849, to: 900, width: 11, surface: earth, points: [[34.18496, 43.89443], [34.18240, 43.88700]]}
+  - {name: "Street of al-Hayr 14", from: 849, to: 900, width: 11, surface: earth, points: [[34.18364, 43.89510], [34.18108, 43.88767]]}
+  - {name: "Street of al-Hayr 15", from: 849, to: 900, width: 11, surface: earth, points: [[34.18231, 43.89577], [34.17975, 43.88834]]}
+  - {name: "Street of al-Hayr 16", from: 849, to: 900, width: 11, surface: earth, points: [[34.18098, 43.89644], [34.17842, 43.88901]]}
+  - {name: "Street of al-Hayr 17", from: 849, to: 900, width: 11, surface: earth, points: [[34.17929, 43.89695], [34.17723, 43.88956]]}
+  - {name: "Street of al-Hayr 18", from: 849, to: 900, width: 11, surface: earth, points: [[34.17775, 43.89687], [34.17586, 43.89012]]}
+  - {name: "Street of al-Hayr 19", from: 849, to: 900, width: 11, surface: earth, points: [[34.17621, 43.89678], [34.17450, 43.89068]]}
+  - {name: "Street of al-Hayr 20", from: 849, to: 900, width: 11, surface: earth, points: [[34.17467, 43.89670], [34.17314, 43.89123]]}
+  - {name: "Street of al-Karkh 1", from: 836, to: 900, width: 11, surface: earth, points: [[34.29149, 43.84236], [34.29284, 43.84987]]}
+  - {name: "Street of al-Karkh 2", from: 836, to: 900, width: 11, surface: earth, points: [[34.29281, 43.84200], [34.29416, 43.84952]]}
+  - {name: "Street of al-Karkh 3", from: 836, to: 900, width: 11, surface: earth, points: [[34.29413, 43.84164], [34.29547, 43.84918]]}
+  - {name: "Street of al-Karkh 4", from: 836, to: 900, width: 11, surface: earth, points: [[34.29544, 43.84128], [34.29679, 43.84883]]}
+  - {name: "Street of al-Karkh 5", from: 836, to: 900, width: 11, surface: earth, points: [[34.29691, 43.84089], [34.29756, 43.84868]]}
+  - {name: "Street of al-Karkh 6", from: 836, to: 900, width: 11, surface: earth, points: [[34.29825, 43.84071], [34.29890, 43.84852]]}
+  - {name: "Street of al-Karkh 7", from: 836, to: 900, width: 11, surface: earth, points: [[34.29960, 43.84061], [34.30024, 43.84836]]}
+  - {name: "Street of al-Karkh 8", from: 836, to: 900, width: 11, surface: earth, points: [[34.30095, 43.84051], [34.30158, 43.84820]]}
+  - {name: "Street of al-Karkh 9", from: 836, to: 900, width: 11, surface: earth, points: [[34.30230, 43.84041], [34.30293, 43.84804]]}
+  - {name: "Street of al-Karkh 10", from: 836, to: 900, width: 11, surface: earth, points: [[34.30364, 43.84031], [34.30427, 43.84787]]}
+  - {name: "Street of al-Karkh 11", from: 836, to: 900, width: 11, surface: earth, points: [[34.30500, 43.84028], [34.30561, 43.84771]]}
+  - {name: "Street of al-Karkh 12", from: 836, to: 900, width: 11, surface: earth, points: [[34.30637, 43.84037], [34.30691, 43.84755]]}
+  - {name: "Street of al-Karkh 13", from: 836, to: 900, width: 11, surface: earth, points: [[34.30773, 43.84046], [34.30825, 43.84741]]}
+  - {name: "Street of al-Karkh 14", from: 836, to: 900, width: 11, surface: earth, points: [[34.30909, 43.84054], [34.30959, 43.84726]]}
+  - {name: "Street of al-Karkh 15", from: 836, to: 900, width: 11, surface: earth, points: [[34.31045, 43.84063], [34.31091, 43.84680]]}
+  - {name: "Street of al-Karkh 16", from: 836, to: 900, width: 11, surface: earth, points: [[34.31181, 43.84072], [34.31225, 43.84657]]}
+  - {name: "Street of al-Karkh 17", from: 836, to: 900, width: 11, surface: earth, points: [[34.31317, 43.84081], [34.31357, 43.84606]]}
+  - {name: "Street of al-Waziriyya 1", from: 836, to: 890, width: 11, surface: earth, points: [[34.25571, 43.85774], [34.25762, 43.86329]]}
+  - {name: "Street of al-Waziriyya 2", from: 836, to: 890, width: 11, surface: earth, points: [[34.25729, 43.85694], [34.25950, 43.86336]]}
+  - {name: "Street of al-Waziriyya 3", from: 836, to: 890, width: 11, surface: earth, points: [[34.25887, 43.85615], [34.26122, 43.86299]]}
+  - {name: "Street of al-Waziriyya 4", from: 836, to: 890, width: 11, surface: earth, points: [[34.26044, 43.85535], [34.26295, 43.86262]]}
+  - {name: "Street of al-Waziriyya 5", from: 836, to: 890, width: 11, surface: earth, points: [[34.26202, 43.85456], [34.26461, 43.86209]]}
+  - {name: "Street of al-Waziriyya 6", from: 836, to: 890, width: 11, surface: earth, points: [[34.26360, 43.85376], [34.26619, 43.86129]]}
+  - {name: "Street of al-Waziriyya 7", from: 836, to: 890, width: 11, surface: earth, points: [[34.26517, 43.85297], [34.26777, 43.86050]]}
+  - {name: "Street of al-Waziriyya 8", from: 836, to: 890, width: 11, surface: earth, points: [[34.26682, 43.85217], [34.26927, 43.85973]]}
+  - {name: "Street of al-Waziriyya 9", from: 836, to: 890, width: 11, surface: earth, points: [[34.26841, 43.85142], [34.27073, 43.85855]]}
+  - {name: "Street of al-Waziriyya 10", from: 836, to: 890, width: 11, surface: earth, points: [[34.27000, 43.85066], [34.27218, 43.85737]]}
+  - {name: "Street of al-Waziriyya 11", from: 836, to: 890, width: 11, surface: earth, points: [[34.27159, 43.84990], [34.27289, 43.85391]]}
+  - {name: "Street of al-Dur 1", from: 838, to: 895, width: 11, surface: earth, points: [[34.31386, 43.83080], [34.31625, 43.84020]]}
+  - {name: "Street of al-Dur 2", from: 838, to: 895, width: 11, surface: earth, points: [[34.31549, 43.83019], [34.31791, 43.83968]]}
+  - {name: "Street of al-Dur 3", from: 838, to: 895, width: 11, surface: earth, points: [[34.31712, 43.82958], [34.31956, 43.83915]]}
+  - {name: "Street of al-Dur 4", from: 838, to: 895, width: 11, surface: earth, points: [[34.31875, 43.82898], [34.32121, 43.83863]]}
+  - {name: "Street of al-Dur 5", from: 838, to: 895, width: 11, surface: earth, points: [[34.32039, 43.82837], [34.32287, 43.83810]]}
+  - {name: "Street of al-Dur 6", from: 838, to: 895, width: 11, surface: earth, points: [[34.32202, 43.82776], [34.32452, 43.83758]]}
+  - {name: "Street of al-Dur 7", from: 838, to: 895, width: 11, surface: earth, points: [[34.32263, 43.82762], [34.32626, 43.83708]]}
+  - {name: "Street of al-Dur 8", from: 838, to: 895, width: 11, surface: earth, points: [[34.32299, 43.82721], [34.32811, 43.83655]]}
+  - {name: "Street of al-Dur 9", from: 838, to: 895, width: 11, surface: earth, points: [[34.32441, 43.82607], [34.32978, 43.83586]]}
+  - {name: "Street of al-Dur 10", from: 838, to: 895, width: 11, surface: earth, points: [[34.32584, 43.82492], [34.33121, 43.83471]]}
+  - {name: "Street of al-Dur 11", from: 838, to: 895, width: 11, surface: earth, points: [[34.32726, 43.82378], [34.33263, 43.83357]]}
+  - {name: "Street of al-Dur 12", from: 838, to: 895, width: 11, surface: earth, points: [[34.33012, 43.82152], [34.33474, 43.82994]]}
+  - {name: "Street of al-Mutawakkiliyya 1", from: 859, to: 868, width: 12, surface: earth, points: [[34.33221, 43.82078], [34.34005, 43.83326]]}
+  - {name: "Street of al-Mutawakkiliyya 2", from: 859, to: 868, width: 12, surface: earth, points: [[34.33343, 43.81966], [34.34127, 43.83214]]}
+  - {name: "Street of al-Mutawakkiliyya 3", from: 859, to: 868, width: 12, surface: earth, points: [[34.33536, 43.81813], [34.34206, 43.83154]]}
+  - {name: "Street of al-Mutawakkiliyya 4", from: 859, to: 868, width: 12, surface: earth, points: [[34.33667, 43.81718], [34.34337, 43.83059]]}
+  - {name: "Street of al-Mutawakkiliyya 5", from: 859, to: 868, width: 12, surface: earth, points: [[34.33798, 43.81622], [34.34468, 43.82963]]}
+  - {name: "Street of al-Mutawakkiliyya 6", from: 859, to: 868, width: 12, surface: earth, points: [[34.33931, 43.81525], [34.34597, 43.82869]]}
+  - {name: "Street of al-Mutawakkiliyya 7", from: 859, to: 868, width: 12, surface: earth, points: [[34.34099, 43.81406], [34.34702, 43.82793]]}
+  - {name: "Street of al-Mutawakkiliyya 8", from: 859, to: 868, width: 12, surface: earth, points: [[34.34224, 43.81331], [34.34847, 43.82705]]}
+  - {name: "Street of al-Mutawakkiliyya 9", from: 859, to: 868, width: 12, surface: earth, points: [[34.34339, 43.81249], [34.34992, 43.82603]]}
+  - {name: "Street of al-Mutawakkiliyya 10", from: 859, to: 868, width: 12, surface: earth, points: [[34.34530, 43.81126], [34.35084, 43.82542]]}
+  - {name: "Street of al-Mutawakkiliyya 11", from: 859, to: 868, width: 12, surface: earth, points: [[34.34586, 43.81097], [34.35281, 43.82419]]}
+  - {name: "Street of al-Mutawakkiliyya 12", from: 859, to: 868, width: 12, surface: earth, points: [[34.34710, 43.81000], [34.35413, 43.82316]]}
+  - {name: "Street of al-Mutawakkiliyya 13", from: 859, to: 868, width: 12, surface: earth, points: [[34.34839, 43.80899], [34.35541, 43.82216]]}
+  - {name: "Street of al-Mutawakkiliyya 14", from: 859, to: 868, width: 12, surface: earth, points: [[34.34967, 43.80799], [34.35670, 43.82115]]}
+  - {name: "Street of al-Mutawakkiliyya 15", from: 859, to: 868, width: 12, surface: earth, points: [[34.35044, 43.80728], [34.35828, 43.81976]]}
+  - {name: "Street of al-Mutawakkiliyya 16", from: 859, to: 868, width: 12, surface: earth, points: [[34.35166, 43.80617], [34.35949, 43.81864]]}
+  - {name: "Street of al-Mutawakkiliyya 17", from: 859, to: 868, width: 12, surface: earth, points: [[34.35288, 43.80505], [34.36071, 43.81752]]}
+  - {name: "Street of al-Mutawakkiliyya 18", from: 859, to: 868, width: 12, surface: earth, points: [[34.35575, 43.80285], [34.36072, 43.81732]]}
+  - {name: "Street of al-Mutawakkiliyya 19", from: 859, to: 868, width: 12, surface: earth, points: [[34.35765, 43.80204], [34.36182, 43.81688]]}
+  - {name: "Street of al-Mutawakkiliyya 20", from: 859, to: 868, width: 12, surface: earth, points: [[34.35910, 43.80145], [34.36327, 43.81628]]}
+  - {name: "Street of al-Mutawakkiliyya 21", from: 859, to: 868, width: 12, surface: earth, points: [[34.36063, 43.80082], [34.36466, 43.81571]]}
+  - {name: "Street of al-Mutawakkiliyya 22", from: 859, to: 868, width: 12, surface: earth, points: [[34.36217, 43.80023], [34.36605, 43.81518]]}
+  - {name: "Street of al-Mutawakkiliyya 23", from: 859, to: 868, width: 12, surface: earth, points: [[34.36355, 43.79971], [34.36757, 43.81460]]}
+  - {name: "Street of al-Mutawakkiliyya 24", from: 859, to: 868, width: 12, surface: earth, points: [[34.36321, 43.79973], [34.36891, 43.81062]]}
+  - {name: "Street of al-Mutawakkiliyya 25", from: 859, to: 868, width: 12, surface: earth, points: [[34.36454, 43.79881], [34.36939, 43.80808]]}
+  - {name: "Street of al-Mutawakkiliyya 26", from: 859, to: 868, width: 12, surface: earth, points: [[34.36590, 43.79879], [34.36987, 43.80552]]}
+  - {name: "Street of al-Mutawakkiliyya 27", from: 859, to: 868, width: 12, surface: earth, points: [[34.36744, 43.79821], [34.37033, 43.80310]]}
+  - {name: "Street around the shrine", from: 944, to: 1955, width: 6, surface: earth, points: [[34.19862, 43.87366], [34.19896, 43.87355], [34.19920, 43.87325], [34.19929, 43.87285], [34.19920, 43.87244], [34.19896, 43.87214], [34.19862, 43.87203], [34.19828, 43.87214], [34.19804, 43.87244], [34.19794, 43.87285], [34.19804, 43.87325], [34.19828, 43.87355], [34.19862, 43.87366]]}
+  - {name: "Lane to the gate of the Malwiya", from: 950, to: 1955, width: 5, surface: earth, points: [[34.19921, 43.87323], [34.20136, 43.87461]]}
+  - {name: "Lane to the gate of Baghdad", from: 950, to: 1955, width: 5, surface: earth, points: [[34.19823, 43.87351], [34.19684, 43.87592]]}
+  - {name: "Lane to the gate of the river", from: 950, to: 1955, width: 5, surface: earth, points: [[34.19874, 43.87204], [34.19916, 43.86915]]}
+  - {name: "Lane to the gate of the Qatul", from: 950, to: 1955, width: 5, surface: earth, points: [[34.19868, 43.87366], [34.19889, 43.87659]]}
+  - {name: "Road from Baghdad to Mosul", from: -690, to: 834, width: 8, surface: earth, points: [[34.14709, 43.90070], [34.17407, 43.88438], [34.19295, 43.87132], [34.20105, 43.86969], [34.22353, 43.87350], [34.24152, 43.86915], [34.27119, 43.85282], [34.29008, 43.84194], [34.30717, 43.83541], [34.33145, 43.82018], [34.35393, 43.80168], [34.38001, 43.79080]]}
+  - {name: "Road over the ruins to Tikrit", from: 905, to: 1955, width: 7, surface: earth, points: [[34.20150, 43.87513], [34.20554, 43.87633], [34.20932, 43.87840], [34.21813, 43.88286], [34.23522, 43.88112], [34.24691, 43.88329], [34.27614, 43.85663], [34.28244, 43.85032], [34.29008, 43.84434], [34.31787, 43.83977], [34.33505, 43.82888], [34.37462, 43.80059]]}
+  - {name: "Road to Baghdad", from: 905, to: 1955, width: 7, surface: earth, points: [[34.19673, 43.87589], [34.18396, 43.88329], [34.16328, 43.89744], [34.14709, 43.90941]]}
+
+quarters:
+  - {name: "Tigris", at: [34.27569, 43.82943], kind: water, from: -5499, to: now}
+  - {name: "Tigris", at: [34.19205, 43.85859], kind: water, from: -5499, to: now}
+  - {name: "Great Qatul canal", at: [34.27119, 43.90070], kind: water, from: 545, to: 1100}
+  - {name: "Ishaqi canal", at: [34.29368, 43.78753], kind: water, from: 836, to: 1250}
+  - {name: "Lake of the barrage", at: [34.20375, 43.84793], kind: water, from: 1956, to: now}
+  - {name: "Tharthar canal", at: [34.17856, 43.84629], kind: water, from: 1956, to: now}
+  - {name: "Sumere", at: [34.19790, 43.86751], kind: quarter, from: 250, to: 834}
+  - {name: "Al-Huwaysh, perhaps Sur-marrati", at: [34.19398, 43.82340], kind: quarter, from: -690, to: -600}
+  - {name: "Karkh Fayruz", at: [34.29772, 43.83215], kind: quarter, from: 531, to: 1300}
+  - {name: "Al-Mahuza", at: [34.36023, 43.79189], kind: quarter, from: 560, to: 1200}
+  - {name: "Great avenue of al-Mu'tasim", at: [34.19044, 43.87459], kind: quarter, from: 836, to: 900}
+  - {name: "Markets", at: [34.20195, 43.86969], kind: quarter, from: 836, to: 900}
+  - {name: "Al-Hayr, the hunting park", at: [34.22533, 43.91594], kind: quarter, from: 836, to: 892}
+  - {name: "Al-Karkh, camp of Ashinas", at: [34.30177, 43.84738], kind: quarter, from: 836, to: 900}
+  - {name: "Al-Matira", at: [34.16418, 43.88329], kind: quarter, from: 836, to: 1250}
+  - {name: "Al-Waziriyya", at: [34.26130, 43.85554], kind: quarter, from: 836, to: 892}
+  - {name: "Camp of Khaqan Urtuj", at: [34.24242, 43.87132], kind: quarter, from: 836, to: 892}
+  - {name: "Al-Mutawakkiliyya", at: [34.34584, 43.81691], kind: quarter, from: 859, to: 868}
+  - {name: "Al-Dur", at: [34.32066, 43.82888], kind: quarter, from: 840, to: 900}
+  - {name: "Camps of the Maghariba", at: [34.18486, 43.87132], kind: quarter, from: 836, to: 892}
+  - {name: "First racecourse", at: [34.20644, 43.89961], kind: quarter, from: 850, to: 870}
+  - {name: "Second racecourse", at: [34.22893, 43.91158], kind: quarter, from: 854, to: 870}
+  - {name: "Cloverleaf racecourse", at: [34.21679, 43.88808], kind: quarter, from: 852, to: 870}
+  - {name: "Straight racecourse", at: [34.32246, 43.83868], kind: quarter, from: 838, to: 852}
+  - {name: "Unfinished enclosure", at: [34.24062, 43.92355], kind: quarter, from: 841, to: now}
+  - {name: "Samarra", at: [34.20015, 43.87285], kind: quarter, from: 944, to: 1955}
+  - {name: "Old town", at: [34.19700, 43.87132], kind: quarter, from: 1955, to: now}
+  - {name: "Al-Qala", at: [34.18396, 43.85663], kind: quarter, from: 1920, to: now}
+  - {name: "Al-Huwaysh", at: [34.19295, 43.81909], kind: quarter, from: 1800, to: now}
+  - {name: "Eastern quarters", at: [34.19565, 43.90506], kind: quarter, from: 1985, to: now}
+  - {name: "Industrial quarter", at: [34.21229, 43.89309], kind: quarter, from: 1975, to: now}

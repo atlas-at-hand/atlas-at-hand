@@ -84,7 +84,9 @@ from atlas.importers import (
     osm_ukraine,
     osm_denmark,
     osm_sud,
+    osm_isole,
     istat_2011_campania,
+    istat_2011_sicilia,
     istat_2011_toscana,
     osm_tunisia,
     osm_nepal,
@@ -113,6 +115,7 @@ from atlas.importers import (
     dhmv,
     onroerend_erfgoed,
     osm_afghanistan,
+    osm_turkmenistan,
     osm_jordan,
     osm_guatemala,
     osm_myanmar,
@@ -141,6 +144,10 @@ from atlas.importers import (
     usgs_3dep_new_orleans,
     osm_missouri_illinois,
     usgs_3dep_cahokia,
+    osm_florida,
+    usgs_3dep_miami,
+    miami_dade_buildings,
+    noaa_shorelines_miami,
 )
 
 DOWNLOADS = {
@@ -224,7 +231,9 @@ DOWNLOADS = {
     osm_ukraine.SOURCE_ID: osm_ukraine.DOWNLOADS,
     osm_denmark.SOURCE_ID: osm_denmark.DOWNLOADS,
     osm_sud.SOURCE_ID: osm_sud.DOWNLOADS,
+    osm_isole.SOURCE_ID: osm_isole.DOWNLOADS,
     istat_2011_campania.SOURCE_ID: istat_2011_campania.DOWNLOADS,
+    istat_2011_sicilia.SOURCE_ID: istat_2011_sicilia.DOWNLOADS,
     istat_2011_toscana.SOURCE_ID: istat_2011_toscana.DOWNLOADS,
     osm_tunisia.SOURCE_ID: osm_tunisia.DOWNLOADS,
     osm_nepal.SOURCE_ID: osm_nepal.DOWNLOADS,
@@ -252,6 +261,7 @@ DOWNLOADS = {
     dhmv.SOURCE_ID: dhmv.DOWNLOADS,
     onroerend_erfgoed.SOURCE_ID: onroerend_erfgoed.DOWNLOADS,
     osm_afghanistan.SOURCE_ID: osm_afghanistan.DOWNLOADS,
+    osm_turkmenistan.SOURCE_ID: osm_turkmenistan.DOWNLOADS,
     osm_jordan.SOURCE_ID: osm_jordan.DOWNLOADS,
     osm_guatemala.SOURCE_ID: osm_guatemala.DOWNLOADS,
     osm_myanmar.SOURCE_ID: osm_myanmar.DOWNLOADS,
@@ -279,6 +289,10 @@ DOWNLOADS = {
     usgs_3dep_new_orleans.SOURCE_ID: usgs_3dep_new_orleans.DOWNLOADS,
     osm_missouri_illinois.SOURCE_ID: osm_missouri_illinois.DOWNLOADS,
     usgs_3dep_cahokia.SOURCE_ID: usgs_3dep_cahokia.DOWNLOADS,
+    osm_florida.SOURCE_ID: osm_florida.DOWNLOADS,
+    usgs_3dep_miami.SOURCE_ID: usgs_3dep_miami.DOWNLOADS,
+    miami_dade_buildings.SOURCE_ID: miami_dade_buildings.DOWNLOADS,
+    noaa_shorelines_miami.SOURCE_ID: noaa_shorelines_miami.DOWNLOADS,
 }
 
 # Sources this repository holds itself. Each function builds their files and returns the folder.
@@ -292,4 +306,4 @@ IN_REPOSITORY = {
 WORKERS = {bag3d.SOURCE_ID: 8, apur_buildings.SOURCE_ID: 2, ign_mdt.SOURCE_ID: 4, ign_mdt_cordoba.SOURCE_ID: 4,
            gugik_nmt.SOURCE_ID: 24, ign_mdt_toledo.SOURCE_ID: 4, ign_mdt_granada.SOURCE_ID: 4,
            gugik_nmt_warsaw.SOURCE_ID: 24, nyc_buildings.SOURCE_ID: 4,
-           dc_historic_buildings.SOURCE_ID: 4}
+           dc_historic_buildings.SOURCE_ID: 4, miami_dade_buildings.SOURCE_ID: 4, noaa_shorelines_miami.SOURCE_ID: 2}

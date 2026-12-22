@@ -219,6 +219,24 @@ const STYLES: Style[] = [
   style(MATERIAL.plain, 0, 0, some('#ece5d2', '#e6ddc6', '#efe9da', '#e0d5bb', '#e9e1cd', '#a9493a', '#c98f78', '#dccfb2'), { flats: some('#d9cfb8', '#cfc4ab', '#e0d7c3', '#c8bca2') }),
   // roofless (the walls of Pompeii since they were dug out: rubble of lava, tuff and brick between rooms open to the sky)
   style(MATERIAL.blocks, 0, 0, some('#bfab92', '#b5a189', '#c8b59c', '#ab9883', '#c2a68c', '#cfbfa8', '#bb9580'), { flats: some('#cdbfa9', '#c2b49f', '#d6c9b4') }),
+  // quincha (the rooms of Chan Chan and of the Moche: cane and clay on a foot of cobbles, without windows, under flat roofs of
+  // mats and mud)
+  style(MATERIAL.plain, 0, 0, some('#bfa27a', '#b39670', '#c9ae88', '#a98d68', '#c2a884', '#d2bc98'), { flats: some('#c4aa80', '#b89d74', '#cdb58e', '#ab9169', '#bfa67f') }),
+  // pagan (the lesser monuments of Bagan as they stand: warm red brick that lost its stucco, with a trace of it here and there), pagan_white
+  // (the same under their stucco and whitewash)
+  style(MATERIAL.plain, 0, 0, some('#ae6c4e', '#a4654a', '#b87657', '#9b5f47', '#b47254', '#c08a6b', '#a96a4c', '#c9a78c'), {
+    tiled: 100, roof: MATERIAL.plain, roofs: some('#a96a4d', '#b27354', '#9e6148', '#ba7d5e', '#a4664a'), flats: some('#a8714f', '#b07a58', '#9d6a4c'),
+  }),
+  style(MATERIAL.plain, 0, 0, some('#ece6d8', '#e5dece', '#f0ebdf', '#ddd4c1', '#e9e1d0'), {
+    tiled: 100, roof: MATERIAL.plain, roofs: some('#ebe5d7', '#e2dac9', '#efe9dc', '#dcd2be'), flats: some('#e2dac8', '#d8cfbb'),
+  }),
+  // minoan (the town houses of Knossos: plaster in pale and warm colours between beams of timber, two or three floors under flat
+  // roofs, as on the plaques of the Town Mosaic)
+  style(MATERIAL.timber, 2.8, 3, some('#e2d2ae', '#d9c49a', '#e8dcc0', '#d2b888', '#dcb898', '#cfb48c', '#e4d6b8'),
+    { flats: some('#bfa983', '#b39d78', '#c8b48f', '#ab9570') }),
+  // senese (the houses of Siena: bare brick in red and brown, others plastered in ochre, straw and burnt earth, under faded tiles)
+  style(MATERIAL.windows, 3.1, 3.5, some('#a97355', '#b17d5d', '#9d6a4f', '#b98a68', '#c49a74', '#a56f58', '#d3b184', '#c99f72', '#b88064', '#dcc49c'),
+    { tiled: 97, roofs: some('#a8735a', '#9c6a54', '#b08064', '#94634f', '#ab7a62', '#a07058') }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, of a tree, and of a house drawn as a block. */

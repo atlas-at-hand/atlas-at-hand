@@ -12,20 +12,20 @@ type Of<K extends Shape['kind']> = Extract<Shape, { kind: K }>;
 
 const plain = (r: number, g: number, b: number): Surface => ({ material: MATERIAL.plain, colour: [r, g, b] });
 /** Red paint over stucco, the cream stucco of floors and stairs, and blue for the masks on the oldest temples. */
-const RED = plain(166, 68, 50);
-const CREAM = plain(226, 212, 184);
+export const RED = plain(166, 68, 50);
+export const CREAM = plain(226, 212, 184);
 const BLUE = plain(84, 118, 128);
 /** Limestone without its stucco, grey with lichen, and the paler stone of floors and steps. */
 const LIMESTONE: Surface = { material: MATERIAL.blocks, colour: [150, 144, 128] };
 const WORN = plain(172, 165, 146);
 /** A mound of rubble under trees and moss. */
-const MOUND: Surface = { material: MATERIAL.foliage, colour: [74, 88, 50] };
+export const MOUND: Surface = { material: MATERIAL.foliage, colour: [74, 88, 50] };
 const DARK = S.dark;
 const THATCH: Surface = { material: MATERIAL.thatch, colour: [150, 126, 84] };
 const seats = (surface: Surface): Surface => ({ material: MATERIAL.seats, colour: surface.colour, a: 0, b: 0 });
 
-interface Skin { face: Surface; floor: Surface; steps: Surface; trim: Surface }
-const SKINS: Record<'red' | 'white' | 'stone', Skin> = {
+export interface Skin { face: Surface; floor: Surface; steps: Surface; trim: Surface }
+export const SKINS: Record<'red' | 'white' | 'stone', Skin> = {
   red: { face: RED, floor: CREAM, steps: seats(CREAM), trim: CREAM },
   white: { face: CREAM, floor: CREAM, steps: seats(CREAM), trim: RED },
   stone: { face: LIMESTONE, floor: WORN, steps: seats(WORN), trim: LIMESTONE },
@@ -35,7 +35,7 @@ const SKINS: Record<'red' | 'white' | 'stone', Skin> = {
 const RUN = 0.8;
 
 /** A stair to each given side, 0 the front, from `from` metres out at the foot up to `reach` at `high`, with walls at its sides. */
-function stairs(out: Solids, side: 0 | 1 | 2 | 3, wide: number, from: number, reach: number, low: number, high: number, skin: Skin): void {
+export function stairs(out: Solids, side: 0 | 1 | 2 | 3, wide: number, from: number, reach: number, low: number, high: number, skin: Skin): void {
   // From a place across and out to the plan, turned to its side.
   const at = (across: number, away: number, z: number): [number, number, number] =>
     side === 0 ? [across, away, z] : side === 1 ? [away, -across, z] : side === 2 ? [-across, -away, z] : [-away, across, z];
@@ -67,7 +67,7 @@ function tiersOf(out: Solids, x: number, y: number, [width, depth]: readonly [nu
 }
 
 /** What the forest makes of a pyramid: a steep mound, lower than it was, with rubble round its foot. */
-function mound(out: Solids, x: number, y: number, width: number, depth: number, high: number, top: number): void {
+export function mound(out: Solids, x: number, y: number, width: number, depth: number, high: number, top: number): void {
   frustum(out, x, y, [width * 1.06, depth * 1.06], -2, [width * 0.8, depth * 0.8], high * 0.4, MOUND, null);
   frustum(out, x, y, [width * 0.8, depth * 0.8], high * 0.4, [width * top * 0.8, depth * top * 0.8], high * 0.92, MOUND);
 }

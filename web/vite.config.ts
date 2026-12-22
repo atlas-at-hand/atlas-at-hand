@@ -74,5 +74,7 @@ export default defineConfig({
   server: { fs: { allow: ['.', '../world-at-war/site'] } },
   test: {
     include: ['src/**/*.test.ts'],
+    // Cutting borders into triangles and building every ruin pass the usual 5 seconds on a busy computer.
+    testTimeout: 60_000,
   },
 });

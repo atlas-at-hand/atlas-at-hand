@@ -1,0 +1,232 @@
+# The ground of Miami through time, written by hand. Places are [latitude, longitude], areas lists of them. The shores of
+# 1928, 1935, 1945 and 1973 are measured (surveys.yaml); every other outline here is an estimate drawn from articles,
+# from the surveys and from today's streets, and can be wrong by a block or more.
+
+# Parts of the city whose houses look different: the business district, where the old houses are shops and offices;
+# Overtown, the quarter that Black Miamians were confined to; and Miami Beach.
+zones:
+  core: [[25.7845, -80.1935], [25.7845, -80.1880], [25.7715, -80.1880], [25.7700, -80.1925], [25.7735, -80.1985], [25.7775, -80.1985], [25.7780, -80.1950]]
+  overtown: [[25.7895, -80.2065], [25.7895, -80.1955], [25.7785, -80.1955], [25.7785, -80.2045]]
+  beach: [[25.8960, -80.1420], [25.8960, -80.1170], [25.7600, -80.1250], [25.7610, -80.1350], [25.7700, -80.1420], [25.7900, -80.1465], [25.8140, -80.1420], [25.8500, -80.1480]]
+
+# The ground built on by each year, every one holding those before it. Beyond the last, the oldest of today's buildings
+# in each street block, by the county's roll, say when the city reached it (derivations/los_angeles/fabric.py).
+growth:
+  - year: 1897
+    areas:
+      # The first streets between the station, the hotel and the river, and the quarter that the land deeds left to Black workers.
+      - [[25.7785, -80.1950], [25.7785, -80.1890], [25.7712, -80.1890], [25.7712, -80.1950]]
+      - [[25.7850, -80.2005], [25.7850, -80.1955], [25.7785, -80.1955], [25.7785, -80.2005]]
+      # Coconut Grove and Lemon City, settlements older than the city.
+      - [[25.7285, -80.2440], [25.7300, -80.2395], [25.7265, -80.2380], [25.7240, -80.2430]]
+      - [[25.8280, -80.1915], [25.8280, -80.1855], [25.8235, -80.1850], [25.8235, -80.1915]]
+  - year: 1906
+    areas:
+      - [[25.7870, -80.2030], [25.7870, -80.1885], [25.7710, -80.1888], [25.7705, -80.1960], [25.7745, -80.2030]]
+      - [[25.7700, -80.1990], [25.7700, -80.1915], [25.7640, -80.1920], [25.7650, -80.1990]]
+      - [[25.7300, -80.2500], [25.7320, -80.2380], [25.7265, -80.2370], [25.7225, -80.2430], [25.7225, -80.2500]]
+      - [[25.8310, -80.1940], [25.8310, -80.1850], [25.8210, -80.1850], [25.8210, -80.1940]]
+  - year: 1914
+    areas:
+      - [[25.7960, -80.2075], [25.7960, -80.1885], [25.7710, -80.1888], [25.7705, -80.1960], [25.7750, -80.2150], [25.7810, -80.2150]]
+      - [[25.7740, -80.2110], [25.7700, -80.1990], [25.7700, -80.1905], [25.7600, -80.1920], [25.7630, -80.2110]]
+      - [[25.7320, -80.2540], [25.7340, -80.2370], [25.7265, -80.2360], [25.7205, -80.2430], [25.7205, -80.2540]]
+      - [[25.8330, -80.1960], [25.8330, -80.1850], [25.8190, -80.1860], [25.8190, -80.1960]]
+      # The south end of Miami Beach, the Lummus brothers' Ocean Beach.
+      - [[25.7770, -80.1345], [25.7770, -80.1310], [25.7680, -80.1325], [25.7680, -80.1360]]
+  - year: 1920
+    areas:
+      - [[25.8100, -80.2075], [25.8100, -80.1885], [25.7710, -80.1888], [25.7705, -80.1960], [25.7750, -80.2150], [25.7960, -80.2150]]
+      - [[25.7780, -80.2240], [25.7700, -80.1990], [25.7700, -80.1905], [25.7530, -80.1990], [25.7560, -80.2240]]
+      - [[25.7340, -80.2540], [25.7380, -80.2330], [25.7280, -80.2340], [25.7190, -80.2430], [25.7190, -80.2540]]
+      - [[25.8350, -80.2000], [25.8350, -80.1850], [25.8100, -80.1880], [25.8100, -80.2000]]
+      - [[25.7850, -80.1380], [25.7850, -80.1300], [25.7680, -80.1325], [25.7680, -80.1370]]
+
+# The share of the lots in that ground that were built on by each year: the first town was tents, huts and pine woods.
+filled_lots: [[1895, 0.0], [1897, 0.3], [1900, 0.4], [1906, 0.6], [1914, 0.8], [1926, 1.0]]
+
+# Ground where houses never stood although the city reached it: the railway yards north of downtown and at the port's piers.
+open:
+  - [[25.7900, -80.1955], [25.7900, -80.1935], [25.7790, -80.1937], [25.7790, -80.1953]]
+  # Pan American's field at Dinner Key.
+  - [[25.7312, -80.2342], [25.7312, -80.2300], [25.7235, -80.2340], [25.7262, -80.2398]]
+
+# Ground cleared of its houses, which end between the two years. Motorways clear their own ground (derivations/miami/roads.py).
+cleared:
+  - {name: Royal Palm Hotel's grounds, from: 1895, to: 1896, area: [[25.7722, -80.1905], [25.7722, -80.1870], [25.7702, -80.1870], [25.7702, -80.1905]]}
+  - {name: Overtown's renewal, from: 1964, to: 1975, area: [[25.7870, -80.2030], [25.7870, -80.1960], [25.7790, -80.1960], [25.7790, -80.2030]]}
+  - {name: Government Center, from: 1970, to: 1980, area: [[25.7768, -80.1985], [25.7768, -80.1950], [25.7745, -80.1950], [25.7745, -80.1985]]}
+
+# How the bay's shores are put together until each year: the surveys an age starts from, the first that covers a place
+# coming first (surveys.yaml), today's map elsewhere, with the fills, cuts and channels below that came after it undone.
+shores:
+  - {until: 1838, surveys: [1928, 1935]}
+  - {until: 1904, surveys: [1928, 1935]}
+  - {until: 1911, surveys: [1928, 1935]}
+  - {until: 1917, surveys: [1928, 1935]}
+  - {until: 1921, surveys: [1928, 1935]}
+  - {until: 1924, surveys: [1928, 1935]}
+  - {until: 1931, surveys: [1928, 1935]}
+  - {until: 1941, surveys: [1935]}
+  - {until: 1958, surveys: [1945, 1935]}
+  - {until: 1964, surveys: [1973, 1945]}
+  - {until: 1980, surveys: [1973]}
+
+# Land made in the bay, water until its year: `islands` are whole islands with a point in each, `area` ground drawn here.
+filled:
+  - {name: Brickell Key, from: 1896, islands: [[25.7687, -80.1868], [25.7675, -80.1855]]}
+  - {name: spoil islands of the channel to the city, from: 1905, islands: [[25.7797, -80.1786], [25.7828, -80.1834], [25.7781, -80.1754], [25.7811, -80.1858], [25.7764, -80.1733]]}
+  - {name: Flagler Memorial Island, from: 1920, islands: [[25.7854, -80.1527]]}
+  - {name: Star Island, from: 1922, islands: [[25.7778, -80.1507]]}
+  - {name: Palm Island and Hibiscus Island, from: 1922, islands: [[25.7801, -80.1623], [25.7834, -80.1606]]}
+  - {name: Venetian Islands, from: 1923, islands: [[25.7912, -80.1589], [25.7914, -80.1550], [25.7910, -80.1628], [25.7906, -80.1748], [25.7907, -80.1683]]}
+  - {name: Sunset Islands, from: 1925, islands: [[25.8021, -80.1446], [25.8051, -80.1441], [25.7997, -80.1444], [25.7977, -80.1437]]}
+  - {name: La Gorce Island and Allison Island, from: 1924, islands: [[25.8482, -80.1294], [25.8468, -80.1239]]}
+  - {name: Normandy Isles, from: 1925, islands: [[25.8533, -80.1345], [25.8587, -80.1273], [25.8607, -80.1338], [25.8573, -80.1438], [25.8600, -80.1410], [25.8589, -80.1303]]}
+  - {name: Biscayne Point, from: 1925, islands: [[25.8650, -80.1344], [25.8633, -80.1343], [25.8640, -80.1426]]}
+  - {name: Belle Meade Island, from: 1925, islands: [[25.8449, -80.1759]]}
+  # The new shore of downtown: Bayfront Park of 1924, the piers of the old port north of it, and Biscayne Boulevard on their edge.
+  - {name: Bayfront Park, from: 1925, area: [[25.7790, -80.1884], [25.7790, -80.1800], [25.7707, -80.1800], [25.7707, -80.1884]]}
+  - {name: the old port, from: 1915, area: [[25.7895, -80.1855], [25.7895, -80.1800], [25.7790, -80.1800], [25.7790, -80.1884]]}
+  - {name: Dodge Island, from: 1965, islands: [[25.7746, -80.1714]]}
+  - {name: the jetties of Government Cut, from: 1905, area: [[25.7690, -80.1330], [25.7690, -80.1060], [25.7530, -80.1060], [25.7560, -80.1330]]}
+  - {name: Grove Isle, from: 1920, islands: [[25.7355, -80.2187]]}
+  - {name: spoil along the 79th Street Causeway, from: 1926, area: [[25.8720, -80.1650], [25.8720, -80.1470], [25.8440, -80.1470], [25.8440, -80.1730], [25.8540, -80.1730], [25.8540, -80.1650]]}
+
+# Cuts and canals, land until their year. The years of the canals north of the Little River and west of Coral Gables are guesses.
+cuts:
+  - {name: Little River Canal and Biscayne Canal, from: 1920, area: [[25.9050, -80.3500], [25.9050, -80.1650], [25.8760, -80.1650], [25.8720, -80.1900], [25.8560, -80.1960], [25.8440, -80.1960], [25.8440, -80.2300], [25.8550, -80.3500]]}
+  - {name: Snapper Creek Canal and the canals west of Coral Gables, from: 1932, area: [[25.7500, -80.3500], [25.7500, -80.2900], [25.6980, -80.2900], [25.6980, -80.2950], [25.6400, -80.2950], [25.6400, -80.3500]]}
+  # Hurricanes in 1835 and 1838 broke through the spit here and made Norris Cut, and Virginia Key an island.
+  - {name: Norris Cut, from: 1839, area: [[25.7597, -80.1500], [25.7597, -80.1385], [25.7500, -80.1400], [25.7470, -80.1480], [25.7520, -80.1510]]}
+  - {name: Government Cut, from: 1905, area: [[25.7685, -80.1420], [25.7655, -80.1335], [25.7610, -80.1335], [25.7622, -80.1410]]}
+  - {name: Miami Canal, from: 1912, area: [[25.7990, -80.2440], [25.7960, -80.2395], [25.8060, -80.2300], [25.9100, -80.3200], [25.9100, -80.3400], [25.8300, -80.3400], [25.8000, -80.2900]]}
+  - {name: Collins Canal, from: 1912, area: [[25.7990, -80.1310], [25.7965, -80.1300], [25.7895, -80.1425], [25.7905, -80.1450], [25.7930, -80.1445]]}
+  - {name: canals south-west of the river, from: 1918, area: [[25.7960, -80.2440], [25.7920, -80.2440], [25.7800, -80.2600], [25.7500, -80.2600], [25.7500, -80.3400], [25.8000, -80.3400]]}
+  - {name: Coral Gables Waterway, from: 1925, area: [[25.7520, -80.2900], [25.7520, -80.2560], [25.7200, -80.2520], [25.7100, -80.2480], [25.7000, -80.2480], [25.6980, -80.2900]]}
+  - {name: canals of Cocoplum and Gables Estates, from: 1950, area: [[25.7100, -80.2480], [25.7000, -80.2440], [25.6850, -80.2560], [25.6700, -80.2700], [25.6700, -80.3000], [25.7000, -80.2900]]}
+  - {name: Pine Tree Drive's canals and Indian Creek's basins, from: 1923, area: [[25.8160, -80.1360], [25.8160, -80.1290], [25.8010, -80.1330], [25.8010, -80.1390]]}
+
+# Streams that ran before the dredging. The Miami River had two forks from the edge of the Everglades, the north one over
+# rapids near today's 27th Avenue, which went when the Miami Canal was cut through to the river in March 1912.
+channels:
+  - {name: North Fork, from: 1000 BCE, to: 1912, width: 22, points: [[25.7920, -80.2400], [25.7945, -80.2430], [25.7965, -80.2475], [25.7985, -80.2520], [25.8010, -80.2570]]}
+  - {name: South Fork, from: 1000 BCE, to: 1918, width: 18, points: [[25.7920, -80.2400], [25.7905, -80.2450], [25.7895, -80.2500], [25.7890, -80.2560], [25.7880, -80.2620]]}
+  - {name: Little River, from: 1000 BCE, to: 1912, width: 20, points: [[25.8480, -80.1850], [25.8490, -80.1920], [25.8530, -80.1980], [25.8580, -80.2030], [25.8620, -80.2100]]}
+  # Early Spanish accounts tell of an inlet through the long spit, one called Boca Ratones; its place here is a guess.
+  - {name: Boca Ratones, from: 1000 BCE, to: 1838, width: 60, points: [[25.8800, -80.1290], [25.8800, -80.1180]]}
+
+# Lakes by the year they were dug, by area; those named nowhere are quarries and lakes of suburbs from after the war.
+dug:
+  - {name: golf courses and gardens of the boom, from: 1925, area: [[25.8800, -80.1500], [25.8800, -80.1180], [25.7600, -80.1250], [25.7700, -80.1450]]}
+  - {name: lakes by the airport, from: 1955, area: [[25.7920, -80.3400], [25.7920, -80.2580], [25.7700, -80.2580], [25.7700, -80.3400]]}
+quarried: 1958
+
+# The village of the Tequesta on both banks at the river's mouth, and smaller camps on the bay's shore. Their places are
+# known from digs and Spanish letters, their sizes are guesses.
+villages:
+  - name: Tequesta on the north bank
+    at: [25.7712, -80.1893]
+    radius: 130
+    levels: [[-500, 0.35], [-499, 0.4], [300, 0.7], [1200, 0.8], [1567, 0.8], [1650, 0.5], [1711, 0.25], [1743, 0.15], [1763, 0.0]]
+  - name: Tequesta on the south bank
+    at: [25.7690, -80.1902]
+    radius: 85
+    levels: [[-500, 0.35], [-499, 0.4], [300, 0.6], [1200, 0.4], [1567, 0.3], [1700, 0.1], [1750, 0.0]]
+  - name: Camp at the Little River
+    at: [25.8495, -80.1890]
+    radius: 60
+    levels: [[-499, 0.2], [1500, 0.5], [1650, 0.3], [1730, 0.0]]
+  - name: Camp on Key Biscayne
+    at: [25.6700, -80.1580]
+    radius: 60
+    levels: [[-499, 0.2], [1500, 0.4], [1650, 0.2], [1730, 0.0]]
+
+# Houses outside the town before the railway: plantations, homesteads and stores, whose places are rough.
+farms:
+  - {name: The mission's people of 1743, at: [25.7716, -80.1888], from: 1743, to: 1744, count: 6, spread: 60}
+  - {name: Settlers from the Bahamas on the south bank, at: [25.7680, -80.1935], from: 1805, to: 1838, count: 5, spread: 150}
+  - {name: Fort Dallas's camp, at: [25.7716, -80.1912], from: 1836, to: 1842, count: 16, spread: 75, tents: true}
+  - {name: Village of Miami, at: [25.7682, -80.1930], from: 1844, to: 1860, count: 9, spread: 160}
+  - {name: Brickell's store and houses, at: [25.7688, -80.1898], from: 1871, to: 1910, count: 5, spread: 60}
+  - {name: The slaves' houses of the plantation, at: [25.7713, -80.1912], from: 1831, to: 1836, count: 8, spread: 70}
+  - {name: Coconut Grove, at: [25.7265, -80.2405], from: 1880, to: 1905, count: 24, spread: 420}
+  - {name: Lemon City, at: [25.8255, -80.1880], from: 1880, to: 1905, count: 20, spread: 380}
+  - {name: Homesteads by the Little River, at: [25.8470, -80.1920], from: 1885, to: 1912, count: 10, spread: 700}
+  - {name: Homesteads of Allapattah, at: [25.8080, -80.2230], from: 1885, to: 1915, count: 9, spread: 900}
+  - {name: Homesteads west of Coconut Grove, at: [25.7480, -80.2650], from: 1899, to: 1922, count: 9, spread: 1100}
+  - {name: Workers' camp of the railway, at: [25.7760, -80.1925], from: 1895, to: 1897, count: 30, spread: 200, tents: true}
+  - {name: Seminole camp at Musa Isle, at: [25.7940, -80.2390], from: 1907, to: 1964, count: 10, spread: 60, huts: true}
+
+# Paved squares with their years.
+squares:
+  - {name: Flagler Monument's circle, from: 1920, to: now, area: [[25.7855, -80.1529], [25.7855, -80.1525], [25.7852, -80.1525], [25.7852, -80.1529]]}
+
+# Roads before the streets. The military road of the 1830s and the coast road of 1892 followed the dry ridge; their
+# courses are rough.
+streets:
+  - {name: Capron Trail, from: 1838, to: 1897, width: 4, surface: earth,
+     points: [[25.7725, -80.1935], [25.7800, -80.1935], [25.8000, -80.1940], [25.8250, -80.1920], [25.8480, -80.1900], [25.8700, -80.1880], [25.8900, -80.1850]]}
+  - {name: Road to Coconut Grove, from: 1880, to: 1912, width: 4, surface: earth,
+     points: [[25.7690, -80.1930], [25.7600, -80.1960], [25.7500, -80.2080], [25.7400, -80.2240], [25.7290, -80.2390], [25.7200, -80.2480]]}
+  - {name: Path along the south bank, from: 1805, to: 1897, width: 3, surface: earth,
+     points: [[25.7688, -80.1890], [25.7690, -80.1930], [25.7705, -80.1985], [25.7745, -80.2060]]}
+
+  # The sand of the ocean beaches, drawn as a wide strip of bare ground along the shore of the surveys. Today's
+  # beach is wider than that of the survey of 1973, and 1980 is only the year between the two at which the map changes.
+  - {name: The beach, from: 1000 BCE, to: 1980, width: 38, surface: earth, points: [[25.769, -80.1332], [25.7715, -80.13214], [25.774, -80.13167], [25.7765, -80.13107], [25.779, -80.13038], [25.7815, -80.12969], [25.784, -80.12952], [25.7865, -80.12915], [25.789, -80.1289], [25.7915, -80.12856], [25.794, -80.12801], [25.7965, -80.12736], [25.799, -80.1265], [25.8015, -80.12563], [25.804, -80.12464], [25.8065, -80.12362], [25.809, -80.12315], [25.8115, -80.12285], [25.814, -80.12225], [25.8165, -80.1219], [25.819, -80.12153], [25.8215, -80.12125], [25.824, -80.12109], [25.8265, -80.12078], [25.829, -80.1206], [25.8315, -80.1204], [25.834, -80.12022], [25.8365, -80.12023], [25.839, -80.12024], [25.8415, -80.12032], [25.844, -80.12006], [25.8465, -80.11968], [25.849, -80.11971], [25.8515, -80.11956], [25.854, -80.11973], [25.8565, -80.11975], [25.859, -80.11988], [25.8615, -80.12007], [25.864, -80.12002], [25.8665, -80.11996], [25.869, -80.12011], [25.8715, -80.12023], [25.874, -80.12062], [25.8765, -80.12098], [25.879, -80.12114], [25.8815, -80.12145], [25.884, -80.12159], [25.8865, -80.12184], [25.889, -80.12204], [25.8915, -80.12215]]}
+  - {name: The beach made wider, from: 1981, to: now, width: 56, surface: earth, points: [[25.769, -80.13052], [25.7715, -80.13026], [25.774, -80.12987], [25.7765, -80.12913], [25.779, -80.12857], [25.7815, -80.12819], [25.784, -80.12778], [25.7865, -80.12743], [25.789, -80.12708], [25.7915, -80.12655], [25.794, -80.12597], [25.7965, -80.12553], [25.799, -80.12516], [25.8015, -80.12452], [25.804, -80.12374], [25.8065, -80.12183], [25.809, -80.12154], [25.8115, -80.12134], [25.814, -80.12104], [25.8165, -80.12081], [25.819, -80.12036], [25.8215, -80.12032], [25.824, -80.12007], [25.8265, -80.11983], [25.829, -80.11959], [25.8315, -80.1195], [25.834, -80.11951], [25.8365, -80.11915], [25.839, -80.11894], [25.8415, -80.11894], [25.844, -80.1191], [25.8465, -80.11896], [25.849, -80.11901], [25.8515, -80.11905], [25.854, -80.119], [25.8565, -80.11905], [25.859, -80.11914], [25.8615, -80.11917], [25.864, -80.11915], [25.8665, -80.11925], [25.869, -80.11928], [25.8715, -80.11953], [25.874, -80.11977], [25.8765, -80.12001], [25.879, -80.12018], [25.8815, -80.12043], [25.884, -80.12078], [25.8865, -80.12099], [25.889, -80.12122], [25.8915, -80.12137]]}
+  - {name: The beach of Key Biscayne, from: 1000 BCE, to: 1980, width: 34, surface: earth, points: [[25.669, -80.15527], [25.6715, -80.15408], [25.674, -80.15381], [25.6765, -80.15456], [25.679, -80.15515], [25.6815, -80.15558], [25.684, -80.15606], [25.6865, -80.15639], [25.689, -80.1567], [25.6915, -80.1567], [25.694, -80.15667], [25.6965, -80.15645], [25.699, -80.15603], [25.7015, -80.15541], [25.704, -80.15453], [25.7065, -80.15345], [25.709, -80.15238]]}
+  - {name: The beach of Key Biscayne today, from: 1981, to: now, width: 38, surface: earth, points: [[25.669, -80.15431], [25.6715, -80.15299], [25.674, -80.1535], [25.6765, -80.15417], [25.679, -80.15463], [25.6815, -80.15519], [25.684, -80.1556], [25.6865, -80.15639], [25.689, -80.1567], [25.6915, -80.1567], [25.694, -80.15667], [25.6965, -80.15645], [25.699, -80.15566], [25.7015, -80.15458], [25.704, -80.15308], [25.7065, -80.15236], [25.709, -80.15191]]}
+
+walls: []
+aqueducts: []
+# Bridges that are gone, and those whose street the map draws without their year. Collins's wooden bridge of 1913 stood
+# where the Venetian Causeway does.
+bridges:
+  - {name: Collins Bridge, from: 1913, to: 1925, at: [25.7908, -80.1665], bearing: 90, length: 4000, width: 6, surface: wood, span: 12}
+bridge_years: {}
+
+# Hammocks, woods of broad-leaved trees, on the ridge by the bay and in the Everglades; the pine woods, mangroves and marsh
+# are laid out by the height of the ground (derivations/miami/trees.py).
+hammocks:
+  - {name: Brickell Hammock, until: 1916, area: [[25.7690, -80.1930], [25.7690, -80.1890], [25.7600, -80.1910], [25.7480, -80.2060], [25.7380, -80.2230], [25.7400, -80.2270], [25.7510, -80.2130], [25.7600, -80.2000]]}
+  - {name: Vizcaya's hammock, until: now, area: [[25.7480, -80.2125], [25.7478, -80.2100], [25.7430, -80.2110], [25.7405, -80.2150], [25.7420, -80.2165]]}
+  - {name: Little River Hammock, until: 1920, area: [[25.8560, -80.1980], [25.8560, -80.1880], [25.8470, -80.1860], [25.8460, -80.1960]]}
+
+# Names on the map, with the years they show.
+quarters:
+  - {name: Miami River, at: [25.7790, -80.2080], kind: water, from: 1821, to: now}
+  - {name: Biscayne Bay, at: [25.7560, -80.1700], kind: water, from: 1567, to: now}
+  - {name: Government Cut, at: [25.7640, -80.1360], kind: water, from: 1905, to: now}
+  - {name: Indian Creek, at: [25.8180, -80.1235], kind: water, from: 1913, to: now}
+  - {name: Miami Canal, at: [25.8200, -80.2650], kind: water, from: 1912, to: now}
+  - {name: Tequesta, at: [25.7716, -80.1893], kind: quarter, from: 500 BCE, to: 1750}
+  - {name: Everglades, at: [25.8050, -80.2900], kind: quarter, from: 1821, to: 1920}
+  - {name: Village of Miami, at: [25.7682, -80.1932], kind: quarter, from: 1844, to: 1860}
+  - {name: Downtown, at: [25.7755, -80.1915], kind: quarter, from: 1896, to: now}
+  - {name: Colored Town, at: [25.7830, -80.1990], kind: quarter, from: 1896, to: 1940}
+  - {name: Overtown, at: [25.7850, -80.2010], kind: quarter, from: 1940, to: now}
+  - {name: Coconut Grove, at: [25.7280, -80.2430], kind: quarter, from: 1873, to: now}
+  - {name: Lemon City, at: [25.8255, -80.1890], kind: quarter, from: 1889, to: 1925}
+  - {name: Little Haiti, at: [25.8255, -80.1935], kind: quarter, from: 1982, to: now}
+  - {name: Riverside, at: [25.7690, -80.2090], kind: quarter, from: 1905, to: 1962}
+  - {name: Little Havana, at: [25.7680, -80.2180], kind: quarter, from: 1962, to: now}
+  - {name: Brickell, at: [25.7620, -80.1930], kind: quarter, from: 1911, to: now}
+  - {name: Liberty City, at: [25.8320, -80.2200], kind: quarter, from: 1937, to: now}
+  - {name: Wynwood, at: [25.8020, -80.1995], kind: quarter, from: 1917, to: now}
+  - {name: Allapattah, at: [25.8080, -80.2240], kind: quarter, from: 1889, to: now}
+  - {name: Coral Gables, at: [25.7450, -80.2690], kind: quarter, from: 1921, to: now}
+  - {name: Hialeah, at: [25.8400, -80.2830], kind: quarter, from: 1921, to: now}
+  - {name: Miami Springs, at: [25.8220, -80.2850], kind: quarter, from: 1926, to: now}
+  - {name: Miami Beach, at: [25.8050, -80.1300], kind: quarter, from: 1915, to: now}
+  - {name: South Beach, at: [25.7800, -80.1340], kind: quarter, from: 1930, to: now}
+  - {name: Surfside, at: [25.8785, -80.1250], kind: quarter, from: 1935, to: now}
+  - {name: Star Island, at: [25.7778, -80.1507], kind: quarter, from: 1922, to: now}
+  - {name: Venetian Islands, at: [25.7912, -80.1610], kind: quarter, from: 1923, to: now}
+  - {name: Fisher Island, at: [25.7610, -80.1430], kind: quarter, from: 1919, to: now}
+  - {name: Watson Island, at: [25.7850, -80.1770], kind: quarter, from: 1931, to: now}
+  - {name: Dodge Island, at: [25.7746, -80.1700], kind: quarter, from: 1965, to: now}
+  - {name: Virginia Key, at: [25.7440, -80.1560], kind: quarter, from: 1839, to: now}
+  - {name: Key Biscayne, at: [25.6900, -80.1650], kind: quarter, from: 1770, to: now}
+  - {name: Brickell Key, at: [25.7682, -80.1860], kind: quarter, from: 1978, to: now}
