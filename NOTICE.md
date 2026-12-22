@@ -784,6 +784,23 @@ CC BY 4.0), changed, and the heights of the ground from the same Copernicus
 WorldDEM-30 as at Constantinople, with the same terms. The texts, landmarks,
 canals and outlines in `content/ur/` are the atlas's own.
 
+The walls and the clay pits of Great Zimbabwe (`great_zimbabwe/` in a release)
+are traced from figure 6 of I. Pikirayi, F. Sulas, B. Nxumalo, M. E. Sagiya, D.
+Stott, S. M. Kristiansen, S. Chirikure and T. Musindo, "Climate-smart harvesting
+and storing of water: The legacy of dhaka pits at Great Zimbabwe", Anthropocene
+40 (2022) 100357, https://doi.org/10.1016/j.ancene.2022.100357, CC BY 4.0,
+changed. The ground that people lived on in each period follows figure 2 of S.
+Chirikure and others, "What was the population of Great Zimbabwe (CE1000 -
+1800)?", PLoS ONE 12 (2017) e0178335,
+https://doi.org/10.1371/journal.pone.0178335, CC BY 4.0, changed. Measurements
+come from R. N. Hall, "Great Zimbabwe" (1905), in the public domain. Today's
+houses, roads and waters are derived from OpenStreetMap and from the
+buildings of the Overture Maps Foundation, which joins data of OpenStreetMap,
+Google Open Buildings and Microsoft. Overture offers them under the Open
+Database License, and so are these. The heights of the ground come from the same
+Copernicus WorldDEM-30 as at Constantinople, with the same terms, changed. The
+texts, landmarks and outlines in `content/great_zimbabwe/` are the atlas's own.
+
 The houses, streets, canals and trees of Herat (`herat/` in a release) are
 derived from OpenStreetMap, under the Open Database License, and so are these.
 The heights of the ground come from the same Copernicus WorldDEM-30 as at

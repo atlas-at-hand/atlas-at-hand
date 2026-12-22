@@ -1200,6 +1200,17 @@ The city of the moon god on the plain of southern Iraq, from the reed huts of ab
 - **Speed** on an M1 MacBook with 8 GB while the map turns over the mound, in a large sharp window, measured while other cities were being built: 24 frames a second in 2031 BCE (39 ms and 1.1 million triangles), 24 today (40 ms, 0.5 million) and 27 over Nasiriyah (35 ms, 1.1 million). The computer was slow then: Babylon ran at 18 in the same run, against the 33 given above. It should be measured again when nothing else runs, and it has not been measured on a real phone.
 - **Size:** 4.3 MB on disk for all dates. Deriving takes 1 to 2 minutes.
 
+## The city of Great Zimbabwe (2026-12-22)
+
+The city of dry stone near Masvingo, from farmers on a granite hill in 300 to today in 32 stages: the village of 900, the first walls on the hill, the capital after Mapungubwe, glass beads and celadon, the Great Enclosure and its tower, the birds of soapstone, the argument about how many people lived here, the water in the clay pits, Khami and Mutapa, the Rozvi, the villages of Mugabe and Nemanwa, Mauch, the theft of the birds, Hall's digging, Randall-MacIver and Caton-Thompson, the lake of 1960, Rhodesia's censors, the country that took the name, World Heritage and the last bird's return in 2026.
+
+- **What is known:** the walls, 15 groups traced from a published laser survey, with the heights that Hall measured in 1902 for the outer wall of the Great Enclosure. They agree with the walls in OpenStreetMap to a few metres. The settled ground of five periods and the clay pits come from two papers of 2017 and 2022. 105 landmarks. Today's houses are Overture's outlines, today's roads and the lake OpenStreetMap's.
+- **What is estimated:** nearly every house from before our time. The round houses are laid out by rule on the settled ground, so many that some 6,000 to 8,000 people had room in 1400, between the low count of the study of 2017 and its limit of 10,000. So are the years of the walls inside their century, the height of the perimeter walls, the homesteads, the footpaths, the open woods, the rivers under the lake, and the years of today's roads and houses.
+- **Known flaws:** the figure with the settled ground is drawn on a distorted base, so its areas can be wrong by 50 metres. The ground under the lake is as level as the lake. The clay houses that mark the named enclosures stand where there is room, not where a floor was found. The villages of 1902 lie where Hall's miles put them.
+- **Shared code:** four new shapes of landmark in `web/src/city/zimbabwe.ts`; no other city changes.
+- **Speed** on an M1 MacBook with 8 GB while the map turns over the ruins, in a large sharp window and while other cities were being built: 23 frames a second today (41 ms and 3.5 million triangles) and in 1400 (42 ms, 3.9 million). In the same conditions Havana had 39. Leaving out one kind of drawing at a time shows that two thirds of the time goes to the ground, which fills the whole picture here, and hardly any to the houses, walls and trees. It has not been measured on a real phone.
+- **Size:** 6.2 MB on disk for all dates. Deriving takes about 75 seconds.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

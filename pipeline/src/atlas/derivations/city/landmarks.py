@@ -81,7 +81,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "peten", "vaulted", "twins", "estelas", "platform",
          "domus",
          "earthwork", "henge", "thatched", "post", "catenary", "deckarch", "steamboat", "bottle",
-         "ziggurat", "shaftgrave", "reedhall", "reedboat", "shelter"}
+         "ziggurat", "shaftgrave", "reedhall", "reedboat", "shelter",
+         "daga", "stonecone", "monoliths", "boulders"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -182,8 +183,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         a, r = np.radians(turn), shape["curve"]
         return shapely.union_all([place.rectangle(x, y, shape["width"], shape["depth"], turn),
                                   place.rectangle(x + np.sin(a) * (shape["depth"] / 2 + r * 0.25), y + np.cos(a) * (shape["depth"] / 2 + r * 0.25), 2 * r, r * 0.5, turn)])
-    if kind in ("tholos", "rotunda", "playhouse", "tent", "mast", "minar", "petals", "spindle", "dovecote", "menar", "torreon", "windmill", "observatory", "kalon", "manar", "khuhi", "dhamek", "lat",
-                "henge", "post", "bottle"):
+    if kind in ("tholos", "rotunda", "playhouse", "tent", "mast", "minar", "petals", "spindle", "dovecote", "menar", "torreon", "windmill", "observatory", "kalon", "manar", "khuhi", "dhamek", "lat", "henge", "post", "bottle", "daga", "stonecone"):
         return shapely.Point(x, y).buffer(shape["diameter"] / 2 + shape.get("aisle", 0))
     if kind == "drum":
         return place.rectangle(x, y, shape["base"], shape["base"], turn) if shape.get("base") else shapely.Point(x, y).buffer(shape["diameter"] / 2 + 4)
@@ -324,6 +324,8 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return shapely.union_all([place.rectangle(x + np.cos(a) * s * away, y - np.sin(a) * s * away, shape["foot"], shape["foot"], turn) for s in (-1, 1)])
     if kind == "urns":
         return place.rectangle(x, y, shape["count"] * shape["spacing"], 8, turn)
+    if kind == "monoliths":
+        return place.rectangle(x, y, shape["count"] * shape["spacing"], 1, turn)
     if kind in ("babylonian", "ziggurat") and shape.get("stair"):
         # The stair stands out of the front of a temple tower.
         a, reach = np.radians(turn), shape["stair"][1]

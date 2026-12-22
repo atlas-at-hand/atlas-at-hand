@@ -423,6 +423,11 @@ CAHOKIA = City("cahokia", 38.6500, -90.0900, first=600, low=90.0, base=125.0)
 # with the village of the Ubaid time. The finer ground in the middle holds none of the mound, whose cells are 20 m wide.
 UR = City("ur", 30.9800, 46.1400, first=-4499)
 
+# Two and a half kilometres north of the Great Enclosure, so that the hill, the valley and the Great Enclosure lie on the finer ground in the
+# middle, and Lake Mutirikwe with its dam in the north-east, the road to Masvingo in the north-west and the hills around on the rest.
+# The valley lies about 1,050 m up and the hills reach some 1,500 m.
+GREAT_ZIMBABWE = City("great_zimbabwe", -20.2500, 30.9300, first=300, low=700.0, base=1050.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

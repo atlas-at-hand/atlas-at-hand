@@ -450,6 +450,11 @@ export const CITIES = [
     id: 'ur', lat: 30.98, lon: 46.14, reach: 13_000,
     home: { lat: 30.9617, lon: 46.1045, height: 1_500, tilt: 58, heading: -25 },
   },
+  {
+    // From over the valley in the south, with the Great Enclosure in front, the hill behind it and the lake beyond on the right.
+    id: 'great_zimbabwe', lat: -20.25, lon: 30.93, reach: 13_000,
+    home: { lat: -20.2715, lon: 30.9343, height: 900, tilt: 60, heading: -8 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

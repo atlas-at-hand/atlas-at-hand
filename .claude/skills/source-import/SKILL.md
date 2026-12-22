@@ -514,6 +514,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Around Angkor (`overture-angkor-2026`) 84,548 outlines come from Google, 77,241 from OpenStreetMap and 55,566 from Microsoft. Many far out are kitchens, granaries and sheds beside the houses, so `derivations/angkor/modern.py` leaves out the smallest.
 - Around Tunis (`overture-tunis-2026`) 257,748 outlines come from Microsoft, 88,822 from Google and 63,689 from OpenStreetMap. In the medina they are blobs over whole blocks, so there only those with a name or a use are kept.
+- Around Great Zimbabwe (`overture-great-zimbabwe-2026`) 24,984 outlines come from Google, 12,066 from Microsoft and only 545 from OpenStreetMap, none with a year. The programs took boulders and walls of the ruins for houses, so `derivations/great_zimbabwe/modern.py` keeps only named or tagged ones inside `ruins`.
 - Around Timbuktu (`overture-timbuktu-2026`) 13,308 outlines come from Microsoft and 11,629 from OpenStreetMap. OpenStreetMap alone lacks many houses in the old town and most in the villages on the river.
 
 - Around Hangzhou (`overture-hangzhou-2026`) 188,491 outlines come from Shi and others (2023) and 37,447 from OpenStreetMap.

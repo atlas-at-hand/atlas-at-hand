@@ -17,6 +17,7 @@ import { colonnades, nabtemple, rockcut } from './petra';
 import { chaukhandi, dhamek, ghat, lat, mahal, nagara, trussed } from './varanasi';
 import { bottle, catenary, deckarch, earthwork, henge, post, steamboat, thatched } from './cahokia';
 import { reedboat, reedhall, shaftgrave, shelter, ziggurat } from './ur';
+import { boulders, daga, monoliths, stonecone } from './zimbabwe';
 import { battistero, comune, fiore, giotto, ottagono, PIETRAFORTE, shopbridge, toscana } from './florence';
 import { khmer } from './angkor';
 import { balloons, compound, talud } from './teotihuacan';
@@ -364,6 +365,10 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'reedhall': return reedhall(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'reedboat': return reedboat(out, shape);
     case 'shelter': return shelter(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'daga': return daga(out, shape, look);
+    case 'stonecone': return stonecone(out, shape);
+    case 'monoliths': return monoliths(out, shape);
+    case 'boulders': return boulders(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

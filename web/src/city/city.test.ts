@@ -495,6 +495,17 @@ describe('shapes', () => {
     expect(highest({ kind: 'bottle', diameter: 7.6, height: 52, legs: 30 })).toBeGreaterThan(48);
   });
 
+  it('raises round houses, standing stones and a solid tower to their full height, and leaves the floor of a lost house', () => {
+    const house: Shape = { kind: 'daga', diameter: 7, height: 5.5, veranda: true };
+    expect(highest(house)).toBeCloseTo(5.5, 1);
+    expect(highest({ kind: 'stonecone', diameter: 5.5, height: 9.1, crown: 2.2 })).toBeCloseTo(9.1, 1);
+    expect(highest({ kind: 'monoliths', count: 6, spacing: 1.6, height: 1.7, birds: true })).toBeCloseTo(1.7, 1);
+    expect(highest({ kind: 'boulders', width: 30, depth: 16, height: 8 })).toBeCloseTo(8, 1);
+    const out = new Solids();
+    addLandmark(out, { at: [0, 0, 1100], turn: 0, shape: house, phases: [{ from: 0, to: 1, look: 'floor' }] });
+    expect(out.heights(0)[1] - 1100).toBeLessThan(0.5);
+  });
+
   it('leaves the porch of a megaron open, and lifts a ramp to its back', () => {
     const hall: Shape = { kind: 'megaron', width: 14, depth: 30, height: 8, porch: 9 };
     expect(highest(hall)).toBeCloseTo(8, 1);

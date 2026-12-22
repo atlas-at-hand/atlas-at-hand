@@ -808,6 +808,11 @@ export type Shape =
   | { kind: 'reedhall'; width: number; depth: number; height: number }
   | { kind: 'reedboat'; width: number; depth: number; height: number; planks?: boolean }
   | { kind: 'shelter'; width: number; depth: number; height: number }
+  /** Great Zimbabwe (zimbabwe.ts). A round house of clay under thatch, a solid tower of dry stone that narrows to `crown` metres, stones that stand in a row, with soapstone `birds` or without, and a heap of granite boulders. */
+  | { kind: 'daga'; diameter: number; height: number; veranda?: boolean }
+  | { kind: 'stonecone'; diameter: number; height: number; crown: number }
+  | { kind: 'monoliths'; count: number; spacing: number; height: number; birds?: boolean }
+  | { kind: 'boulders'; width: number; depth: number; height: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';
