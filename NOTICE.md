@@ -647,6 +647,16 @@ many of today's houses from GHS-BUILT-S and GHS-BUILT-H R2023A (European
 Commission, Joint Research Centre, CC BY 4.0), all changed. The texts, landmarks
 and outlines in `content/persepolis/` are the atlas's own.
 
+The houses, streets, waters, fields and trees of Shiraz (`shiraz/` in a release)
+are derived from OpenStreetMap, under the Open Database License, and so are
+these. Where OpenStreetMap has few houses, the atlas lays them out by rule
+between its streets, with their number, heights and years from GHS-BUILT-S and
+GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed. The heights of the ground come from the same Copernicus WorldDEM-30 as
+at Constantinople, with the same terms. The round of the city's walls was
+compared with the plan of Pascal Coste (1840), in the public domain. The texts,
+landmarks and outlines in `content/shiraz/` are the atlas's own.
+
 The houses, streets, waters, fields and trees of Huế (`hue/` in a release) are
 derived from OpenStreetMap and from the buildings of the Overture Maps
 Foundation, which joins data of OpenStreetMap, Google Open Buildings and
@@ -714,11 +724,17 @@ outlines in `content/ephesus/` are the atlas's own.
 
 The houses, streets, waters, fields and trees of Havana (`havana/` in a release)
 are derived from OpenStreetMap, under the Open Database License, and so are
-these. The heights and years of many of today's houses come from GHS-BUILT-H and
-GHS-BUILT-S R2023A (European Commission, Joint Research Centre, CC BY 4.0),
-changed, and the heights of the ground from the same Copernicus WorldDEM-30 as at
-Constantinople, with the same terms. The texts, landmarks and outlines in
-`content/havana/` are the atlas's own.
+these. Many of today's houses, above all in Regla, Guanabacoa, San Miguel del
+Padrón and the south, follow outlines of Microsoft's GlobalMLBuildingFootprints
+(release 2026-11-12, https://github.com/microsoft/GlobalMLBuildingFootprints),
+changed. Microsoft shares them under the Community Data License Agreement –
+Permissive – Version 2.0. Its text is in `LICENSES/CDLA-Permissive-2.0.txt` and
+at https://cdla.dev/permissive-2-0/, and must stay available to whoever gets
+these outlines. The heights and years of many of today's houses come from
+GHS-BUILT-H and GHS-BUILT-S R2023A (European Commission, Joint Research Centre,
+CC BY 4.0), changed, and the heights of the ground from the same Copernicus
+WorldDEM-30 as at Constantinople, with the same terms. The texts, landmarks and
+outlines in `content/havana/` are the atlas's own.
 
 The houses, streets, cliffs and trees of Petra (`petra/` in a release) are
 derived from OpenStreetMap and from the buildings of the Overture Maps
@@ -846,6 +862,19 @@ heights of houses built after 1975 from GHS-BUILT-S and GHS-BUILT-H R2023A
 landmarks and outlines in `content/palmyra/` are the atlas's own, under CC BY-SA
 4.0.
 
+The houses, streets, water and trees of Antioch (`antioch/` in a release) are
+derived from OpenStreetMap and from the buildings of Overture Maps
+(OpenStreetMap and Microsoft ML Buildings), both under the Open Database License,
+and so are these. The walls, the island, the lost arm of the river and the places
+of most ancient buildings follow the plan "Antioch on the Orontes" by
+UndercoverClassicist, and the medieval gates and the wall by the river the plan
+"Antiochia 1098" by محک, both on Wikimedia Commons under CC BY-SA 4.0, changed.
+The heights of the ground come from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms, changed, and the years and heights of houses
+built after 1975 from GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission,
+Joint Research Centre, CC BY 4.0), changed. The texts, landmarks and outlines in
+`content/antioch/` are the atlas's own, under CC BY-SA 4.0.
+
 The houses, streets, waters, walls and trees of Thebes and Luxor (`thebes/` in a
 release) are derived from OpenStreetMap and from the buildings of the Overture
 Maps Foundation, which joins data of OpenStreetMap, Microsoft and Google. Both
@@ -874,6 +903,16 @@ Commission, Joint Research Centre, CC BY 4.0), changed, and the heights of the
 ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
 terms. The texts, landmarks and outlines in `content/uxmal/` are the atlas's
 own.
+
+The streets, rivers, parks and railway of Monte Albán and Oaxaca (`monte_alban/`
+in a release) are derived from OpenStreetMap, and the houses of today from
+Overture Maps (with data from OpenStreetMap, Google Open Buildings, CC BY 4.0,
+and Microsoft ML Buildings), and are offered under the Open Database License as
+well. The years and heights of today's houses come from GHS-BUILT-S and
+GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed, and the heights of the ground from the same Copernicus WorldDEM-30 as
+at Constantinople, with the same terms. The texts, landmarks and outlines in
+`content/monte_alban/` are the atlas's own.
 
 The houses, streets, waters, walls and trees of Samarra (`samarra/` in a
 release) are derived from OpenStreetMap and from the buildings of the Overture
@@ -945,6 +984,14 @@ the ages of many of today's houses from Istat's census of 2011 (CC BY 4.0), and
 the heights of houses built after 1935 from GHS-BUILT-H R2023A (European
 Commission, Joint Research Centre, CC BY 4.0), all changed. The texts, landmarks
 and outlines in `content/florence/` are the atlas's own.
+
+The houses, streets, walls and trees of Siena (`siena/` in a release) are
+derived from OpenStreetMap, under the Open Database License, and so are these.
+The heights of the ground come from TINITALY 1.1 (INGV, CC BY 4.0), the ages of
+many of today's houses from Istat's census of 2011 (CC BY 4.0), and the heights
+of houses built after 1935 from GHS-BUILT-H R2023A (European Commission, Joint
+Research Centre, CC BY 4.0), all changed. The texts, landmarks and outlines in
+`content/siena/` are the atlas's own.
 
 The houses, streets, shores and trees of Tunis and Carthage (`tunis/` in a
 release) are derived from OpenStreetMap and from the buildings of the Overture
@@ -1275,6 +1322,43 @@ years of many of today's houses come from GHS-BUILT-S and GHS-BUILT-H R2023A
 heights of the ground from the same Copernicus WorldDEM-30 as at Constantinople,
 with the same terms, changed. The texts, landmarks, canals and outlines in
 `content/uruk/` are the atlas's own, under CC BY-SA 4.0.
+
+The houses, streets, waters, walls and trees of Memphis and its cemeteries
+(`memphis/` in a release) are derived from OpenStreetMap and from the buildings
+of the Overture Maps Foundation, which joins data of OpenStreetMap, Microsoft
+and Google. Both are under the Open Database License, and so are these. The line
+of the western arm of the Nile follows in broad lines Eman Ghoneim and others,
+"The Egyptian pyramid chain was built along the now abandoned Ahramat Nile
+Branch", Communications Earth & Environment 5 (2024), CC BY 4.0. The heights and
+years of many of today's houses come from GHS-BUILT-H and GHS-BUILT-S R2023A
+(European Commission, Joint Research Centre, CC BY 4.0), changed, and the heights
+of the ground from the same Copernicus WorldDEM-30 as at Constantinople, with the
+same terms. The texts, landmarks and outlines in `content/memphis/` are the
+atlas's own, under CC BY-SA 4.0.
+
+The houses, streets, waters, walls and trees of Susa (`susa/` in a release) are
+derived from OpenStreetMap, under the Open Database License, and so are these.
+The outlines of the mounds, the temples of the Acropolis, the digs and the edge
+of the terrace of Darius follow plans by Zunkir on Wikimedia Commons (CC BY-SA
+4.0), changed, and the eastern mound was compared with a map by Udimu (CC BY
+3.0). The heights of the ground come from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms, changed, and the years and heights of houses
+built after 1975 from GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission,
+Joint Research Centre, CC BY 4.0), changed. The texts, landmarks and outlines in
+`content/susa/` are the atlas's own, under CC BY-SA 4.0.
+
+The houses, streets and trees of Hebron (`hebron/` in a release) are derived from
+OpenStreetMap and from the buildings of the Overture Maps Foundation (release
+2026-12-16.0), which joins those of OpenStreetMap and Microsoft. Overture offers
+them under the Open Database License, and so are these. The quarters, pools and
+cemeteries of the old town follow the map of Hebron of the Survey of Palestine of
+the 1940s and Conrad Schick's plan of 1898, both in the public domain, and the
+United Nations' map of the centre of 2011 (OCHA, public domain), all on Wikimedia
+Commons. The years of many of today's houses and their heights come from
+GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC
+BY 4.0), changed, and the heights of the ground from the same Copernicus
+WorldDEM-30 as at Constantinople, with the same terms. The texts, landmarks and
+outlines in `content/hebron/` are the atlas's own, under CC BY-SA 4.0.
 
 The houses, temples, streets, waters and trees of Sukhothai (`sukhothai/` in a
 release) are derived from OpenStreetMap and from the buildings of the Overture
