@@ -504,6 +504,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Around Hangzhou (`overture-hangzhou-2026`) 188,491 outlines come from Shi and others (2023) and 37,447 from OpenStreetMap.
 - Around Lima (`overture-lima-2026`) 666,000 outlines come from Google, 228,844 from Microsoft and 108,399 from OpenStreetMap.
+- Around Chan Chan and Trujillo (`overture-chan-chan-2026`) 228,726 outlines come from Google, 72,446 from Microsoft and 8,344 from OpenStreetMap. Some of them are walls and mounds of the ruins, so `derivations/chan_chan/modern.py` keeps only OpenStreetMap's inside `ruins` of `content/chan_chan/geography.yaml`.
 
 ### inegi-mdt-5m-mexico-city
 
@@ -523,6 +524,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - The whole country from Geofabrik, as it was on 1 January 2026, 0.24 GB. The Huatanay is a `waterway=river` line named Huatanay, with `tunnel` where it runs under the city. The Saphy and the Tullumayo are covered and have no lines in the old city. Around Cusco the Inca terraces are mostly areas of `historic=archaeological_site`, which `content/cusco/geography.yaml` names by their numbers. The foot of the outer wall of Sacsayhuamán is way 431479258.
 - Around Lima the Rímac is a `water=river` area. Most huacas are `historic=archaeological_site` areas that cover the whole site, not the mound, so `content/lima/landmarks.yaml` gives some of them a place of their own. The canals of the valley (Surco, Huatica) are only partly mapped, as `waterway=canal` or `ditch` lines.
+- Around Trujillo the palaces of Chan Chan are areas without a building tag, some of them only `barrier=city_wall`, and the Moche is a `waterway=river` line with banks (`water=river` areas) only in part, whose bed `derivations/chan_chan/water.py` widens. The Río Seco at Huanchaco has such areas too, but is dry. Many streets of the hillside quarters are mapped, but few of the houses.
 
 ### openstreetmap-ecuador-2026
 

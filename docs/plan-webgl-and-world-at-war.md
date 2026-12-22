@@ -1111,6 +1111,18 @@ The city by the deep bay on Cuba's north coast, from Taíno villages in 1000 to 
 - **Speed** on an M1 MacBook with 8 GB while the map turns over the old city, in a large sharp window and while other cities were being built: 46 frames a second today (20 ms and 1.6 million triangles) and 42 in 1850 (23 ms, 1.7 million). It has not been measured on a real phone.
 - **Size:** 8.6 MB on disk for all dates. Deriving takes about 150 seconds.
 
+## The city of Chan Chan (2026-12-22)
+
+The capital of Chimor by the sea in the north of Peru, with the Moche temples before it and the Spanish city of Trujillo beside it, from the fishing village of Gramalote in 1500 BCE to today in 32 stages: Cerro Arena, the first canals, the Huaca del Sol and the painted Huaca de la Luna, the legend of Tacaynamo, the palaces one after another, the flood of 1100, the craftspeople's quarters, the children of Las Llamas, the Inca siege, Trujillo in 1535, the river turned against the Huaca del Sol, the earthquake of 1619, the oval wall, independence, sugar and Salaverry, the rising of 1932, the towns in the desert, World Heritage in danger, the El Niño of 2017 and today.
+
+- **What is known:** 117 landmarks. The ten palaces have the outlines and the walls that OpenStreetMap gives them, and the churches, big houses and huacas stand where it has them.
+- **What is debated:** the order and years of the palaces. The atlas draws the older reckoning, from Chayhuac about 900 on. A study of 2025 finds no town before about 1100. The texts say so.
+- **What is estimated:** the rooms inside the palaces, laid out by rule after the plan they share; how far the quarters of cane reached and how full they were; every house from before our time; the old course of the Moche; the lanes between the palaces, the canals, the roads before today's and the railways; and the bastions of the oval wall, which are drawn evenly spaced.
+- **Known flaws:** the fields of the valley are as wide in every age, though the canals reached farthest under Chimor. Gates, barracks, bullring and station have approximate places.
+- **Shared code:** `outlines` in `lima/modern.py` takes the name of the Overture source; Lima stays as it was. `ciudadela`, `huaca` and `caballitos` are new kinds of landmark.
+- **Speed** SPEED
+- **Size:** 8.5 MB on disk for all dates. Deriving takes about 100 seconds.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).
