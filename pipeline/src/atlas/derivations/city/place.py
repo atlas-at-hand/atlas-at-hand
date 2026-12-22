@@ -402,6 +402,11 @@ TEOTIHUACAN = City("teotihuacan", 19.6880, -98.8480, first=-599, low=2100.0, bas
 # Rajghat, the university in the south and the fort of Ramnagar across the Ganges on the rest. The plain lies about 80 m up.
 VARANASI = City("varanasi", 25.3150, 83.0100, first=-999, base=80.0)
 
+# Between the Great Plaza and the Lost World, so that the whole centre with its causeways, reservoirs and twin-pyramid groups lies on the finer
+# ground in the middle, and the earthworks in the north, the great swamps in the east and west and the farms of today in the south on the
+# rest. Its story begins with the first farmers about 1000 BCE. The ridges lie 200 to 260 m up, with the swamps some 50 m below them.
+TIKAL = City("tikal", 17.2220, -89.6230, first=-999, low=100.0, base=240.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

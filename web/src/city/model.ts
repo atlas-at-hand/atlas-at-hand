@@ -747,6 +747,26 @@ export type Shape =
   | { kind: 'lat'; height: number; diameter: number; lions?: true }
   /** A bridge of flat steel trusses in a row on stone piers, with trains between them and a road on top. Its front looks along it. */
   | { kind: 'trussed'; length: number; spans: number; width: number; deck: number; height: number }
+  /**
+   * Tikal (tikal.ts). A temple on a steep pyramid `height` high in `tiers`, whose top is the share `top` of its foot: a stair
+   * `stair` wide up its front, a shrine `shrine` high with one door, and a roof comb `comb` high over that. A `radial` one has a
+   * stair on every side. `tablero` gives its tiers upright panels as at Teotihuacan, and `masks` great faces beside its stairs.
+   */
+  | {
+      kind: 'peten'; width: number; depth: number; height: number; tiers?: number; top?: number; shrine?: number; comb?: number; stair?: number;
+      radial?: boolean; tablero?: boolean; masks?: boolean; colour?: 'red' | 'white' | 'stone';
+    }
+  /** A long house of vaulted rooms in `storeys` on a platform `base` high, or four of them around a `court`. */
+  | {
+      kind: 'vaulted'; width: number; depth: number; height: number; doors?: number; storeys?: number; base?: number; court?: boolean;
+      comb?: number; thatch?: boolean; colour?: 'red' | 'white' | 'stone';
+    }
+  /** A twin-pyramid group: two pyramids `side` wide in the west and the east of a platform, plain stelae, a walled yard and a long house. */
+  | { kind: 'twins'; width: number; depth: number; side: number; height: number; stelae?: number }
+  /** Rows of stelae, each with a round altar before it unless `altars` is false. */
+  | { kind: 'estelas'; width: number; depth: number; count: number; spacing: number; height: number; rows?: number; gap?: number; altars?: boolean }
+  /** A low platform with a stair on its front. */
+  | { kind: 'platform'; width: number; depth: number; height: number; colour?: 'red' | 'white' | 'stone' }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';

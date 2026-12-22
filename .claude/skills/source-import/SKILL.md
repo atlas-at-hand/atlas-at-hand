@@ -383,6 +383,11 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The reservoirs and quarry ponds are `natural=water` without a `water` tag, and the Almendares and the Jaimanitas `water=river`, so `derivations/havana/water.py` tells what was dry land by the tag. The hills' many ponds are all from the 20th century.
 - Streets carry two names, today's and the old one in brackets, such as `Avenida Salvador Allende (Carlos III)`. The names of the old town's streets repeat elsewhere in the province, so `calzadas` in `content/havana/geography.yaml` keeps them within an outline.
 
+### openstreetmap-guatemala-2026
+
+- Guatemala from Geofabrik, as it was on 1 January 2026. Around Tikal it maps the ruins as `building=yes`, many with the structure numbers of the excavators as names and with their outlines turned as the buildings are. Forest is one area over the whole park, and the many streams are dry gullies for most of the year, so the city leaves out `waterway`.
+- Overture has only 615 houses around Tikal (`overture-tikal-2026`), 379 of them OpenStreetMap's, which include the ruins.
+
 ### openstreetmap-syria-2026
 
 - Syria from Geofabrik, as it was on 1 January 2026. Inside the walls of Damascus and in Midan it has few houses, so the houses come from Overture. Of the walls only the citadel's and a stretch from Bab Kisan to Bab Sharqi are lines; the district of the old city (`r13442508`) follows the rest, but runs up to 100 m outside them in the south-east. The Barada and most canals of the Ghouta are `waterway` lines, many of them unnamed `river`s, and stretches under streets are `tunnel=culvert` or `tunnel=yes`.

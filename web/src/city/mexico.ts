@@ -14,6 +14,8 @@ const tinted = (base: Surface, colour: Colour): Surface => ({ ...base, colour })
 const STUCCO: Surface = { material: MATERIAL.plain, colour: [232, 224, 206] };
 const OCHRE_RED: Surface = { material: MATERIAL.plain, colour: [168, 84, 62] };
 const BASALT: Surface = { material: MATERIAL.blocks, colour: [128, 118, 106] };
+/** A ruin under the forest. */
+const GROWN: Surface = { material: MATERIAL.foliage, colour: [74, 88, 50] };
 const STEPS: Surface = { material: MATERIAL.seats, colour: [214, 204, 186], a: 0, b: 0 };
 const THATCH: Surface = { material: MATERIAL.thatch, colour: [168, 140, 92] };
 /** The huacas of the coast of Peru (content/lima): adobe and mud plaster, and the bare, worn adobe of their ruins. */
@@ -148,6 +150,11 @@ function courts(out: Solids, y: number, w: number, d: number, z: number, top: bo
 
 /** A court for the ball game: a long alley between two sloping banks, closed at its ends, in the shape of an I. */
 export function ballcourt(out: Solids, { length, width, height }: Of<'ballcourt'>, look: Look): void {
+  if (look === 'grass') {
+    // Two long mounds under the forest.
+    for (const side of [-1, 1]) frustum(out, side * width * 0.32, 0, [width * 0.36, length * 0.62], -1, [width * 0.16, length * 0.5], height * 0.8, GROWN);
+    return;
+  }
   const stone = look === 'ruin' ? BASALT : STUCCO;
   const alley = width * 0.28;
   const bank = (width - alley) / 2;

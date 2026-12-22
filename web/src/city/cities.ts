@@ -166,6 +166,11 @@ export const CITIES = [
     home: { lat: 19.6885, lon: -98.8465, height: 2_300, tilt: 60, heading: 15 },
   },
   {
+    // From over the south-east of the ruins, with the Great Plaza between Temples I and II in the middle and Temple IV behind.
+    id: 'tikal', lat: 17.222, lon: -89.623, reach: 13_000,
+    home: { lat: 17.2215, lon: -89.6245, height: 1_500, tilt: 60, heading: -60 },
+  },
+  {
     // From over the south of Heijō-kyō, up the Suzaku avenue to the palace, with Kōfuku-ji and Tōdai-ji on the right.
     id: 'nara', lat: 34.68, lon: 135.812, reach: 13_000,
     home: { lat: 34.662, lon: 135.803, height: 4_600, tilt: 58, heading: 10 },

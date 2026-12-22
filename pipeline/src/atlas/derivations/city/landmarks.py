@@ -77,7 +77,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "rockcut", "nabtemple", "colonnades",
          "harappan", "khuhi", "thul",
          "talud", "compound", "balloons",
-         "ghat", "mahal", "nagara", "dhamek", "chaukhandi", "lat", "trussed"}
+         "ghat", "mahal", "nagara", "dhamek", "chaukhandi", "lat", "trussed",
+         "peten", "vaulted", "twins", "estelas", "platform"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -93,7 +94,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "megaron",
          "nabtemple", "colonnades",
          "harappan", "thul",
-         "talud", "compound"}
+         "talud", "compound",
+         "peten", "vaulted", "twins", "estelas", "platform"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -116,11 +118,14 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "megaron": 2,
           "nabtemple": 5, "colonnades": 2,
           "harappan": 1, "thul": 3,
-          "talud": 3, "compound": 2}
+          "talud": 3, "compound": 2,
+          "peten": 5, "vaulted": 4, "twins": 4, "estelas": 1, "platform": 1}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # How far the foot of the stair of a platform of Teotihuacan stands out before it (web/src/city/teotihuacan.ts).
 TALUD_STAIR = 4.2
+# The same for the pyramids of Tikal, whose top may be another share of their foot (web/src/city/tikal.ts).
+PETEN_TOP, PETEN_RUN = 0.46, 0.8
 # Banks of seats on a slope, with a level floor in front.
 SEATED = {"cavea", "stade"}
 # How far the ground is made level before a front cut into a cliff, in metres, if it has no terrace, and how far into the cliff.
@@ -218,6 +223,12 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
     if kind == "balloons":
         # They fly over the houses.
         return shapely.Point(x, y).buffer(2)
+    if kind == "peten":
+        # The stair stands out of the front, or of every side.
+        out = max(1.5, shape["height"] * PETEN_RUN - shape["depth"] / 2 * (1 - shape.get("top", PETEN_TOP)))
+        if shape.get("radial"):
+            return place.rectangle(x, y, shape["width"] + out * 2, shape["depth"] + out * 2, turn)
+        return place.rectangle(*_ahead(x, y, turn, out / 2), shape["width"], shape["depth"] + out, turn)
     if kind == "ballcourt":
         return place.rectangle(x, y, shape["width"], shape["length"], turn)
     if kind == "baroque" and shape.get("atrium"):
@@ -471,6 +482,10 @@ def top(shape: dict) -> float:
         highs.append(shape["height"] + shape.get("shrine", 0))
     if shape["kind"] == "balloons":
         highs.append(max(z + 1.25 * wide for _, _, z, wide in shape["at"]))
+    if shape["kind"] == "peten":
+        highs.append(shape["height"] + shape.get("shrine", 0) + shape.get("comb", 0))
+    if shape["kind"] == "vaulted":
+        highs.append(shape.get("base", 1) + shape["height"] + shape.get("comb", 0))
     if shape["kind"] == "baroque":
         highs.append(shape.get("towers", 0))
     if shape["kind"] in ("stadium", "tent"):
