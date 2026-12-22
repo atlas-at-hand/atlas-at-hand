@@ -48,6 +48,7 @@ from atlas.importers import (
     osm_austria,
     osm_brandenburg,
     osm_beijing,
+    osm_cuba,
     osm_czechia,
     osm_egypt,
     osm_idf,
@@ -91,6 +92,7 @@ from atlas.importers import (
     osm_pakistan,
     osm_scotland,
     osm_zhejiang,
+    osm_zimbabwe,
     osm_mazowieckie,
     gugik_nmt_warsaw,
     osm_lithuania,
@@ -111,6 +113,8 @@ from atlas.importers import (
     dhmv,
     onroerend_erfgoed,
     osm_afghanistan,
+    osm_jordan,
+    osm_guatemala,
     osm_myanmar,
     osm_andalucia,
     catastro_cordoba,
@@ -135,6 +139,8 @@ from atlas.importers import (
     usgs_3dep_los_angeles,
     osm_louisiana,
     usgs_3dep_new_orleans,
+    osm_missouri_illinois,
+    usgs_3dep_cahokia,
 )
 
 DOWNLOADS = {
@@ -183,6 +189,7 @@ DOWNLOADS = {
     osm_austria.SOURCE_ID: osm_austria.DOWNLOADS,
     osm_brandenburg.SOURCE_ID: osm_brandenburg.DOWNLOADS,
     osm_beijing.SOURCE_ID: osm_beijing.DOWNLOADS,
+    osm_cuba.SOURCE_ID: osm_cuba.DOWNLOADS,
     osm_czechia.SOURCE_ID: osm_czechia.DOWNLOADS,
     osm_egypt.SOURCE_ID: osm_egypt.DOWNLOADS,
     osm_idf.SOURCE_ID: osm_idf.DOWNLOADS,
@@ -226,6 +233,7 @@ DOWNLOADS = {
     osm_scotland.SOURCE_ID: osm_scotland.DOWNLOADS,
     osm_india_central.SOURCE_ID: osm_india_central.DOWNLOADS,
     osm_zhejiang.SOURCE_ID: osm_zhejiang.DOWNLOADS,
+    osm_zimbabwe.SOURCE_ID: osm_zimbabwe.DOWNLOADS,
     osm_mazowieckie.SOURCE_ID: osm_mazowieckie.DOWNLOADS,
     gugik_nmt_warsaw.SOURCE_ID: gugik_nmt_warsaw.DOWNLOADS,
     osm_lithuania.SOURCE_ID: osm_lithuania.DOWNLOADS,
@@ -244,6 +252,8 @@ DOWNLOADS = {
     dhmv.SOURCE_ID: dhmv.DOWNLOADS,
     onroerend_erfgoed.SOURCE_ID: onroerend_erfgoed.DOWNLOADS,
     osm_afghanistan.SOURCE_ID: osm_afghanistan.DOWNLOADS,
+    osm_jordan.SOURCE_ID: osm_jordan.DOWNLOADS,
+    osm_guatemala.SOURCE_ID: osm_guatemala.DOWNLOADS,
     osm_myanmar.SOURCE_ID: osm_myanmar.DOWNLOADS,
     osm_andalucia.SOURCE_ID: osm_andalucia.DOWNLOADS,
     catastro_cordoba.SOURCE_ID: catastro_cordoba.DOWNLOADS,
@@ -267,6 +277,8 @@ DOWNLOADS = {
     usgs_3dep_los_angeles.SOURCE_ID: usgs_3dep_los_angeles.DOWNLOADS,
     osm_louisiana.SOURCE_ID: osm_louisiana.DOWNLOADS,
     usgs_3dep_new_orleans.SOURCE_ID: usgs_3dep_new_orleans.DOWNLOADS,
+    osm_missouri_illinois.SOURCE_ID: osm_missouri_illinois.DOWNLOADS,
+    usgs_3dep_cahokia.SOURCE_ID: usgs_3dep_cahokia.DOWNLOADS,
 }
 
 # Sources this repository holds itself. Each function builds their files and returns the folder.

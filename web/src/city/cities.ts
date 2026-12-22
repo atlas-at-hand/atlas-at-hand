@@ -156,6 +156,26 @@ export const CITIES = [
     home: { lat: 32.5405, lon: 44.4218, height: 1_900, tilt: 58, heading: 165 },
   },
   {
+    // From over the south-west, with the citadel mound and its stupa in front and the lower town behind.
+    id: 'mohenjo_daro', lat: 27.329, lon: 68.138, reach: 13_000,
+    home: { lat: 27.3255, lon: 68.1345, height: 900, tilt: 57, heading: 50 },
+  },
+  {
+    // From over the south of the avenue, up it to the Pyramid of the Moon before Cerro Gordo, with the Ciudadela and the Pyramid of the Sun on the right.
+    id: 'teotihuacan', lat: 19.688, lon: -98.848, reach: 13_000,
+    home: { lat: 19.6885, lon: -98.8465, height: 2_300, tilt: 60, heading: 15 },
+  },
+  {
+    // From over the south-east of the ruins, with the Great Plaza between Temples I and II in the middle and Temple IV behind.
+    id: 'tikal', lat: 17.222, lon: -89.623, reach: 13_000,
+    home: { lat: 17.2215, lon: -89.6245, height: 1_500, tilt: 60, heading: -60 },
+  },
+  {
+    // From the south-west over the old coast, across the forum and the theatres to the amphitheatre, with Vesuvius behind on the left.
+    id: 'pompeii', lat: 40.765, lon: 14.48, reach: 13_000,
+    home: { lat: 40.7497, lon: 14.4868, height: 1_700, tilt: 62, heading: 335 },
+  },
+  {
     // From over the south of Heijō-kyō, up the Suzaku avenue to the palace, with Kōfuku-ji and Tōdai-ji on the right.
     id: 'nara', lat: 34.68, lon: 135.812, reach: 13_000,
     home: { lat: 34.662, lon: 135.803, height: 4_600, tilt: 58, heading: 10 },
@@ -292,6 +312,11 @@ export const CITIES = [
     home: { lat: 27.168, lon: 78.012, height: 3_600, tilt: 58, heading: 40 },
   },
   {
+    // From over the sand across the Ganges, with Dashashwamedh in the middle and the ghats running away on both sides.
+    id: 'varanasi', lat: 25.315, lon: 83.01, reach: 13_000,
+    home: { lat: 25.3095, lon: 83.0135, height: 1_500, tilt: 62, heading: -62 },
+  },
+  {
     // From over the Liffey by Temple Bar, west-south-west up the river to the castle, Christ Church and the Liberties.
     id: 'dublin', lat: 53.3455, lon: -6.262, reach: 13_000,
     home: { lat: 53.3445, lon: -6.2640, height: 3_200, tilt: 56, heading: 250 },
@@ -336,6 +361,11 @@ export const CITIES = [
     // From the north-west over the Lower City and the Great Temple, up to Büyükkale and the Upper City with Yerkapı on its crest.
     id: 'hattusa', lat: 40.017, lon: 34.618, reach: 13_000,
     home: { lat: 40.0255, lon: 34.6085, height: 2_600, tilt: 58, heading: 145 },
+  },
+  {
+    // From over the lower city in the south, up to the citadel, with the plain that was a bay behind it and the straits beyond.
+    id: 'troy', lat: 39.9575, lon: 26.2389, reach: 13_000,
+    home: { lat: 39.9566, lon: 26.2391, height: 900, tilt: 60, heading: -20 },
   },
   {
     // From the south along the Imperial Way, with Xiangguo Si in front, the Dragon Pavilion behind and the Iron Pagoda to the right.
@@ -393,12 +423,42 @@ export const CITIES = [
     home: { lat: 39.7750, lon: 64.4135, height: 1_900, tilt: 61, heading: 25 },
   },
   {
+    // From over the basin in the west, with the colonnaded street and the temples in front and the Royal Tombs in the cliff behind them.
+    id: 'petra', lat: 30.329, lon: 35.443, reach: 13_000,
+    home: { lat: 30.3295, lon: 35.4440, height: 1_700, tilt: 62, heading: 95 },
+  },
+  {
     id: 'herat', lat: 34.335, lon: 62.2, reach: 13_000,
     home: { lat: 34.3465, lon: 62.1885, height: 1_900, tilt: 61, heading: 345 },
   },
   {
     id: 'persepolis', lat: 29.94, lon: 52.8645, reach: 13_000,
     home: { lat: 29.935, lon: 52.8902, height: 900, tilt: 60, heading: 70 },
+  },
+  {
+    // From over the harbour's mouth to the south-west, with the old city in front, La Cabaña on the left and the Capitolio behind.
+    id: 'havana', lat: 23.128, lon: -82.365, reach: 13_000,
+    home: { lat: 23.1395, lon: -82.3530, height: 2_100, tilt: 60, heading: 225 },
+  },
+  // Between Monks Mound and St. Louis, so that both lie on its ground (atlas/derivations/city/place.py). It opens over the plaza and the great mound.
+  {
+    id: 'cahokia', lat: 38.65, lon: -90.09, reach: 13_000,
+    home: { lat: 38.6578, lon: -90.0636, height: 1_900, tilt: 60, heading: 12 },
+  },
+  {
+    // From the south over the dug houses, up to the ziggurat, with the plain and the bed of the old river behind it.
+    id: 'ur', lat: 30.98, lon: 46.14, reach: 13_000,
+    home: { lat: 30.9617, lon: 46.1045, height: 1_500, tilt: 58, heading: -25 },
+  },
+  {
+    // From over the valley in the south, with the Great Enclosure in front, the hill behind it and the lake beyond on the right.
+    id: 'great_zimbabwe', lat: -20.25, lon: 30.93, reach: 13_000,
+    home: { lat: -20.2715, lon: 30.9343, height: 900, tilt: 60, heading: -8 },
+  },
+  {
+    // From over the Temple of Bel, up the great street to the tetrapylon, with the valley of the tombs and the castle behind.
+    id: 'palmyra', lat: 34.551, lon: 38.268, reach: 13_000,
+    home: { lat: 34.5503, lon: 38.2695, height: 1_500, tilt: 60, heading: 300 },
   },
   {
     id: 'thebes', lat: 25.718, lon: 32.629, reach: 13_000,

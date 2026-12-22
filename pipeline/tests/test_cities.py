@@ -94,13 +94,20 @@ def test_the_stages_and_the_population_run_forwards(each):
     assert all(s["sources"] and s["text"] for s in place.content("stages"))
 
 
+def by_hand() -> list[dict]:
+    """The landmarks whose place is in the file. Those of Varanasi's bank get it from the river (test_varanasi.py)."""
+    return [e for e in place.content("landmarks") if "ghat" not in e and "above" not in e]
+
+
 def test_every_landmark_has_what_the_page_needs(each):
     entries = place.content("landmarks")
     assert len({e["id"] for e in entries}) == len(entries)
     for e in entries:
         assert e["rank"] in (1, 2, 3, 4) and e["evidence"] in ("standing", "excavated", "inferred"), e["id"]
-        assert "at" in e or "osm" in e, e["id"]
         assert e["text"] and e["wiki"] and e["built"], e["id"]
+    entries = by_hand()
+    for e in entries:
+        assert "at" in e or "osm" in e, e["id"]
         # Without it the page draws nothing of the church and says nothing.
         for shape in [e["shape"], *(p[3] for p in e["phases"] if len(p) > 3)]:
             assert shape["kind"] != "church" or "dome" not in shape or "along" in shape["dome"], e["id"]
@@ -112,7 +119,7 @@ def test_every_landmark_has_what_the_page_needs(each):
 
 def test_the_parts_of_a_landmark_lie_near_it(each):
     # Towers, spires, domes, porches and paths are [latitude, longitude]. Written in metres they stand thousands of km away.
-    for e in place.content("landmarks"):
+    for e in by_hand():
         for shape in [e["shape"], *(p[3] for p in e["phases"] if len(p) > 3)]:
             if shape["kind"] == "bastions" and "trace" not in shape:
                 continue
