@@ -649,6 +649,14 @@ changed, and the heights of the ground from the same Copernicus WorldDEM-30 as a
 Constantinople, with the same terms. The texts, landmarks and outlines in
 `content/hue/` are the atlas's own.
 
+The houses, streets, waters, fields and trees of Mandalay (`mandalay/` in a
+release) are derived from OpenStreetMap, and are offered under the Open Database
+License as well. The heights and years of many of today's houses come from
+GHS-BUILT-H and GHS-BUILT-S R2023A (European Commission, Joint Research Centre,
+CC BY 4.0), changed, and the heights of the ground from the same Copernicus
+WorldDEM-30 as at Constantinople, with the same terms. The texts, landmarks and
+outlines in `content/mandalay/` are the atlas's own.
+
 The houses, streets, waters, walls and trees of Babylon and Hillah (`babylon/`
 in a release) are derived from OpenStreetMap and from the buildings of the
 Overture Maps Foundation, which joins data of OpenStreetMap and Microsoft. Both

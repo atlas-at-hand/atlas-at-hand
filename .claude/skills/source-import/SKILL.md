@@ -373,6 +373,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### openstreetmap-vietnam-2026
 
 - Vietnam from Geofabrik, as it was on 1 January 2026. Its download link redirects to a file with the date in its name, so the importer names that file. Around Hanoi it has fewer than one house in five, and around Huế one in fifty, so the houses come from Overture. The lakes of the emperors' tombs at Huế are tagged `water=basin`, which `city.land` leaves out, so `derivations/hue/water.py` makes basins with a name lakes.
+- Myanmar from Geofabrik, as it was on 1 January 2026. Around Mandalay it has 519,714 outlines of houses, more than Overture, so Mandalay takes them from it alone.
 - The Red River and the Đuống are areas tagged `water=river`, with sandbanks and fields inside the dikes as holes or as land beside them. The dikes are not mapped as such: streets run on them, so `geography.yaml` traces them through points along those streets. Few features carry `start_date`.
 
 ### openstreetmap-syria-2026

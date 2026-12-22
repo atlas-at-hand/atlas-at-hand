@@ -15,13 +15,13 @@ HIGHEST, STEEP = 9.0, 0.04
 CELL = 52.0
 
 
-def plain(heights: ground.Ground, water: BaseGeometry) -> BaseGeometry:
+def plain(heights: ground.Ground, water: BaseGeometry, highest: float = HIGHEST) -> BaseGeometry:
     """The low and level ground outside the water, as squares joined together."""
     count = int(2 * place.HALF / CELL)
     x, y = ground.centres(place.HALF, count)
     level = ndimage.gaussian_filter(heights.at(x.ravel(), y.ravel()).reshape(x.shape), 1.0)
     across, along = np.gradient(level, CELL)
-    low = (level < HIGHEST) & (np.hypot(across, along) < STEEP) & ~shapely.contains_xy(water, x.ravel(), y.ravel()).reshape(x.shape)
+    low = (level < highest) & (np.hypot(across, along) < STEEP) & ~shapely.contains_xy(water, x.ravel(), y.ravel()).reshape(x.shape)
     low = ndimage.binary_opening(low, iterations=1)
     half = CELL / 2 + 0.5
     return shapely.union_all(shapely.box(x[low] - half, y[low] - half, x[low] + half, y[low] + half))

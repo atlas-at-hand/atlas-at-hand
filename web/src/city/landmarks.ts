@@ -9,6 +9,7 @@ import { ark, chorminor, darvoza, kalon, samanid, toqi } from './bukhara';
 import { arg, manar } from './herat';
 import { babylonian } from './babylon';
 import { bowstring, urns } from './hue';
+import { chinthe, kaunghmu, meru, pahto, pyatthat, stelae, teak, turrets } from './mandalay';
 import { battistero, comune, fiore, giotto, ottagono, PIETRAFORTE, shopbridge, toscana } from './florence';
 import { khmer } from './angkor';
 import { niche, tianshu } from './luoyang';
@@ -75,7 +76,7 @@ const WALLS: Record<string, Surface> = {
 const TRODDEN: Surface = { material: MATERIAL.plain, colour: [176, 158, 128] };
 
 /** Kinds whose towers, path or trace are in metres east and north of the place (placed() in landmarks.py), whatever its turn. */
-const UNTURNED = new Set<Shape['kind']>(['fort', 'bazaar', 'bastions', 'ark', 'arg', 'manar']);
+const UNTURNED = new Set<Shape['kind']>(['fort', 'bazaar', 'bastions', 'ark', 'arg', 'manar', 'turrets', 'teak']);
 
 /** Add everything a landmark was, each phase with its years. */
 export function addLandmark(out: Solids, landmark: Pick<Landmark, 'at' | 'turn' | 'shape' | 'phases' | 'outline'>): void {
@@ -298,6 +299,14 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'manar': return manar(out, shape, look);
     case 'bowstring': return bowstring(out, shape);
     case 'urns': return urns(out, shape);
+    case 'pyatthat': return pyatthat(out, shape, look);
+    case 'turrets': return turrets(out, shape);
+    case 'stelae': return stelae(out, shape);
+    case 'teak': return teak(out, shape);
+    case 'kaunghmu': return kaunghmu(out, shape);
+    case 'meru': return meru(out, shape, look);
+    case 'pahto': return pahto(out, shape, look);
+    case 'chinthe': return chinthe(out, shape, look);
     case 'babylonian': return babylonian(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'outline': return outline(out, shape, look, landmark);
   }

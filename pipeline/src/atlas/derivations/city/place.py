@@ -363,6 +363,11 @@ HUE = City("hue", 16.4640, 107.5870, first=-299)
 # finer ground in the middle, and the outer wall, Hillah to the south and the plain toward Kish on the rest.
 BABYLON = City("babylon", 32.5400, 44.4240, first=-2299)
 
+# In the fields between Mandalay and Amarapura, so that all four royal cities lie on its ground: Mandalay under its hill in the north-east,
+# Amarapura by its lake, Ava in the south-west and Sagaing across the river, with Mingun 11 km up the river and Kaunghmudaw in the west.
+# The plain lies about 70 m up, and the hills of Sagaing and Mandalay rise to some 250 m.
+MANDALAY = City("mandalay", 21.9550, 96.0550, first=1167, base=70.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

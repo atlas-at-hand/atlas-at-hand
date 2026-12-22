@@ -1056,6 +1056,17 @@ The last capital of the emperors of Vietnam, from villages by the Perfume River 
 - **Speed** on an M1 MacBook with 8 GB while the map turns over the palace, in a large sharp window: 27 frames a second today (34 ms and 5.6 million triangles) and 25 in 1880 (38 ms, 5.8 million). It has not been measured on a real phone.
 - **Size:** 11 MB on disk for all dates. Deriving takes 160 seconds.
 
+## The city of Mandalay (2026-12-22)
+
+The royal cities of Burma around Mandalay, from the pagoda Shwekyimyint of 1167 to the earthquake of 2025 in 34 stages: the kingdom of Sagaing, Ava on its island, the Forty Years' War, Htupayon, the golden palace, the Shan, Bayinnaung, Thalun and Kaunghmudaw, the fire of 1754, Amarapura, the Mahamuni image, Mingun, the earthquake of 1839, U Bein's bridge, Mindon's Mandalay, the marble slabs of Kuthodaw, the last king, Fort Dufferin, the Ava Bridge, the war, and the city of today.
+
+- **What is known:** 128 landmarks, those that stand on their outlines in OpenStreetMap where it has them. The walls and moats of Mandalay follow the map, and so do the moats that are left of Ava and Amarapura. Eight new shapes draw halls and gates under tiered spires, the marble slabs, U Bein's bridge, the great pagodas and the lions. Today's 169,848 houses are OpenStreetMap's outlines, joined where they stand close together.
+- **What is estimated:** every ordinary house from before our time, the walls of Ava and Amarapura between their moats, the shapes of all palaces but Mandalay's, how full each town was, and the years of about 40 pagodas and other buildings, which their texts call guesses.
+- **Capitals that moved:** a town can have `slack` (`derivations/city/quarters.py`), the years within which a lot follows the town's levels, so that a royal city fills or empties at once.
+- **Known flaws:** the Irrawaddy has today's course in every age, though it moves. Which ordinary houses fell in 2025 is not drawn.
+- **Speed** on an M1 MacBook with 8 GB while the map turns over the walled city, in a large sharp window: 27 frames a second today (36 ms and 3.1 million triangles) and 25 in 1880 (39 ms, 3.4 million). It has not been measured on a real phone.
+- **Size:** 11 MB on disk for all dates. Deriving takes 140 seconds.
+
 ## The city of Babylon (2026-12-22)
 
 From a small town of the kings of Akkad in 2300 BCE to today in 32 stages: the governors of Ur, the first kings, Hammurabi, the Hittite sack, the Kassites, Tukulti-Ninurta, Marduk's return, the raids, the double kings of Assyria, Sennacherib's destruction, Esarhaddon, the war of the brothers, Nabopolassar, Nebuchadnezzar II, the Ishtar Gate and the tower, Cyrus, the revolts against Xerxes, Alexander, Seleucia, the Greek theatre, the last tablet, Trajan, the village Babel, Hillah in 1101, the brick diggers, Koldewey, Hillah in 1917, Saddam Hussein's rebuilding, Camp Alpha and the World Heritage of 2019.

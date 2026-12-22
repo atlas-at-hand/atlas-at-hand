@@ -6,7 +6,7 @@ import { limitCamera, type View } from '../gl/view';
 import { CITIES, cityUnder } from './cities';
 import { eyeOver, patches, sees, toGlobe, toPlane } from './eye';
 import { GROUNDS } from './grounds';
-import { type CityIndex, cityNameIn, nameIn, phaseAt, populationAt, type Shape, stageAt } from './model';
+import { type CityIndex, cityNameIn, type Look, nameIn, phaseAt, populationAt, type Shape, stageAt } from './model';
 import { addLandmark } from './landmarks';
 import { pushed } from './petersburg';
 import { wings } from './roofs';
@@ -274,7 +274,7 @@ describe('shapes', () => {
     expect(steps).toEqual([[80, 40, 47], [64, 47, 54], [48, 54, 61], [32, 61, 68], [16, 68, 80]]);
   });
 
-  const highest = (shape: CityIndex['landmarks'][number]['shape'], look: CityIndex['landmarks'][number]['phases'][number]['look'] = 'whole') => {
+  const highest = (shape: CityIndex['landmarks'][number]['shape'], look: Look = 'whole') => {
     const out = new Solids();
     addLandmark(out, { at: [0, 0, 30], turn: 0, shape, phases: [{ from: 0, to: 1, look }] });
     const view = new DataView(out.done());
@@ -334,6 +334,24 @@ describe('shapes', () => {
     // The trace runs east and north of its place whatever the turn.
     expect(whole.north).toBeLessThan(50);
     expect(top(arg, 'ruin').high).toBeLessThan(whole.high);
+  });
+
+  it('puts the spire of Mandalay over its hall, and leaves a floor or walls where it burned', () => {
+    const hall: Shape = { kind: 'pyatthat', width: 40, depth: 30, height: 44, tiers: 7, base: 2, wall: 6, roofs: 3, side: 12, colour: 'teak' };
+    expect(highest(hall)).toBeCloseTo(44, 0);
+    expect(highest(hall, 'floor')).toBeLessThan(3);
+    expect(highest({ ...hall, colour: 'white', flat: true }, 'ruin')).toBeLessThan(12);
+  });
+
+  it('draws the slabs, the great pagodas, the lions and the teak bridge at their heights', () => {
+    expect(highest({ kind: 'stelae', width: 100, depth: 100, height: 4, pitch: 6, hole: 40 })).toBeCloseTo(4, 1);
+    expect(highest({ kind: 'kaunghmu', diameter: 87, height: 46 })).toBeCloseTo(46, 0);
+    expect(highest({ kind: 'meru', diameter: 60, height: 30 })).toBeCloseTo(30, 0);
+    expect(highest({ kind: 'pahto', side: 72, height: 50 })).toBeCloseTo(50, 0);
+    expect(highest({ kind: 'turrets', towers: [[0, 0, 8, 20], [100, 0, 10, 28]], foot: 7 })).toBeCloseTo(28, 0);
+    // The roofs of its pavilions are the highest part of the bridge.
+    expect(highest({ kind: 'teak', path: [[0, 0], [600, 0], [900, 100]], width: 2.4, height: 5.5 })).toBeCloseTo(9.5, 0);
+    expect(highest({ kind: 'chinthe', height: 29, gap: 60 }, 'ruin')).toBeLessThan(20);
   });
 
   it('raises the arches of Trường Tiền over its road, and lays a fallen span in the river', () => {
