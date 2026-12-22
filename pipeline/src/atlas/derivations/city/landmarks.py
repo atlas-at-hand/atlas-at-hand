@@ -90,7 +90,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "aedicula", "necropolis", "crossdomes",
          "mansard", "casa", "basamento", "torre", "conduit", "corbel",
          "malwiya", "samarran", "amma", "sulaybiyya", "viewmound",
-         "gu", "zedi"}
+         "gu", "zedi",
+         "assyrian", "hadba", "mawsili"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -117,7 +118,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "aedicula", "crossdomes",
          "mansard", "casa", "basamento",
          "samarran",
-         "gu", "zedi"}
+         "gu", "zedi",
+         "assyrian", "hadba", "mawsili"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -152,7 +154,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "aedicula": 2, "crossdomes": 4,
           "mansard": 4, "casa": 3, "basamento": 3, "conduit": 1, "corbel": 1,
           "malwiya": 4, "samarran": 4, "amma": 3, "sulaybiyya": 8,
-          "gu": 3, "zedi": 3}
+          "gu": 3, "zedi": 3,
+          "assyrian": 3, "hadba": 2, "mawsili": 2}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # How far the foot of the stair of a platform of Teotihuacan stands out before it (web/src/city/teotihuacan.ts).

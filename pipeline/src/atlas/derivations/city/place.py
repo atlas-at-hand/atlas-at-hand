@@ -469,6 +469,11 @@ SAMARRA = City("samarra", 34.2640, 43.8550, first=-5499, base=65.0)
 # the river's sandbanks on the rest. The river lies 50 m up, the plain 70 to 110 m and the hills up to 410 m.
 BAGAN = City("bagan", 21.1650, 94.8700, first=650, base=60.0)
 
+# Between Kuyunjik and the old city of Mosul, on the flats of the Tigris, so that the whole wall of Nineveh and most of the old city lie on the
+# finer ground in the middle, and Tell Arpachiyah 6 km to the east, the university, the airport and all of today's Mosul on the rest. Its
+# story begins with the first village on Kuyunjik about 6000 BCE. The river runs about 215 m up, and the hills around rise to some 400 m.
+NINEVEH = City("nineveh", 36.3550, 43.1500, first=-5999, low=100.0, base=230.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

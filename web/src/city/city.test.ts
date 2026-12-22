@@ -559,6 +559,20 @@ describe('shapes', () => {
     expect(highest({ kind: 'babylonian', width: 120, depth: 84, height: 24, terraces: 5 })).toBeGreaterThan(26);
   });
 
+  it('sets the gates of Nineveh on dressed stone with bulls, leans the minaret of Mosul and roofs its tombs', () => {
+    const gate: Shape = { kind: 'assyrian', width: 40, depth: 28, height: 16, gate: true, foot: 5, bulls: 4.5 };
+    expect(highest(gate)).toBeGreaterThan(16);
+    expect(highest(gate)).toBeLessThan(20);
+    expect(highest(gate, 'floor')).toBeLessThan(3.1);
+    const hadba: Shape = { kind: 'hadba', width: 8.8, depth: 8.8, base: 15, diameter: 6.4, height: 45, lean: 2.6 };
+    expect(highest(hadba)).toBeCloseTo(45, 0);
+    expect(highest(hadba, 'ruin')).toBeLessThan(16);
+    const tomb: Shape = { kind: 'mawsili', width: 14, depth: 14, wall: 9.5, height: 21, sides: 8, tiles: true };
+    expect(highest(tomb)).toBeGreaterThan(20.5);
+    expect(highest(tomb)).toBeLessThan(23);
+    expect(highest(tomb, 'ruin')).toBeLessThan(9.5);
+  });
+
   it('builds the halls of Persepolis with their columns, the terrace down to the plain, and the tombs in the cliff', () => {
     const hall: Shape = { kind: 'apadana', width: 68, depth: 68, height: 22, wall: 4, columns: [6, 6], column: 20, plinth: 2.6, towers: 3, porches: [{ side: 'front', rows: 2, count: 6, deep: 19, wide: 60 }], standing: 14 };
     const span = (shape: Shape, look: 'whole' | 'ruin' | 'early' | 'floor' = 'whole', turn = 0) => {

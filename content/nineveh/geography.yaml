@@ -1,0 +1,342 @@
+# The river, walls, quarters, streets and villages of Nineveh and Mosul through time. Places are latitude and longitude.
+# The walls of Nineveh are read from their mounds on the Copernicus model of the surface and from OpenStreetMap, so they
+# lie within some 20 metres. The gates' places come from a plan by Fredarch on Wikimedia Commons (CC BY-SA 3.0), set on
+# the ground by those walls, and can be wrong by 50 metres. The wall of Mosul follows the ring of streets that replaced
+# it, compared with Carsten Niebuhr's plan of 1766 (public domain). The old bed of the Tigris, the quarters' edges, how full
+# each was in each century, the older walls and all streets of Nineveh are estimates. Today's houses come from Overture
+# Maps (pipeline/src/atlas/derivations/nineveh/modern.py).
+
+# The plain on both sides of the Tigris and east of the city, where grain grew.
+valley: [[36.41500, 43.00600], [36.42500, 43.10000], [36.42000, 43.12000], [36.40000, 43.14000], [36.47000, 43.17000], [36.47000, 43.29400], [36.24000, 43.29400], [36.24000, 43.19500], [36.28000, 43.17000], [36.30000, 43.14500], [36.33000, 43.13500], [36.34500, 43.13000], [36.36500, 43.10500], [36.38000, 43.08000], [36.39200, 43.04000], [36.39000, 43.00600]]
+
+river:
+  # The Tigris of the Assyrians ran along the western wall. Today it runs up to 1.5 kilometres farther west. The old bed is
+  # drawn from the low ground beside the wall and from old plans that mark it, each point with the river's width. When the
+  # river moved is not known: the year here is an estimate, some time before Khosrow II built his fort on the other bank.
+  old:
+    until: 300
+    leaves: [36.38900, 43.12000]
+    joins: [36.32350, 43.16600]
+    points: [[36.39150, 43.11560, 190], [36.38800, 43.11850, 170], [36.38200, 43.12250, 160], [36.37500, 43.12850, 160], [36.36850, 43.13500, 165], [36.36300, 43.13950, 165], [36.35800, 43.14400, 165], [36.35300, 43.14850, 160], [36.34850, 43.15250, 160], [36.34400, 43.15750, 160], [36.33900, 43.16250, 165], [36.33400, 43.16600, 170], [36.32900, 43.16820, 180], [36.32350, 43.16920, 190], [36.32050, 43.17080, 200]]
+  # The Khosr, from OpenStreetMap, drawn wide enough to be seen. Below the city it ran into the old river, and later
+  # followed the empty bed down to the new one.
+  streams:
+    - {name: Khosr, from: first, to: now, width: 23, osm: [w202644180, w307177199, w291268554, w990440303, w990440302, w291268553], until: [36.35450, 43.15060]}
+    - {name: Lower Khosr, from: 300, to: now, width: 23, points: [[36.35491, 43.15154], [36.35394, 43.14910], [36.35268, 43.14502], [36.35297, 43.14300], [36.35342, 43.14016], [36.35206, 43.13878], [36.35035, 43.13897], [36.34813, 43.14033], [36.34532, 43.14142], [36.34313, 43.14120]]}
+    - {name: Mouth of the Khosr, from: first, to: 300, width: 23, points: [[36.35491, 43.15154], [36.35430, 43.15010], [36.35350, 43.14850]]}
+  # Water that is gone. The Assyrian kings led the Khosr and springs of the hills to the city. The line of the one canal
+  # drawn here is an estimate for all of them, and so is that of the moat, except where its hollow still shows in the east.
+  canals:
+    - {name: Canal of Sennacherib, from: -701, to: -560, width: 22, points: [[36.42000, 43.18576], [36.41300, 43.18000], [36.40500, 43.18150], [36.39700, 43.17650], [36.39000, 43.17250], [36.38400, 43.16500], [36.38050, 43.15600], [36.37700, 43.14800], [36.37350, 43.14200], [36.37000, 43.13400]]}
+    - {name: Moat of the northern wall, from: -695, to: -450, width: 40, points: [[36.36772, 43.14097], [36.37213, 43.14765], [36.37370, 43.15072], [36.37582, 43.15466], [36.37842, 43.15991]]}
+    - {name: Moat of the eastern wall, north, from: -695, to: -450, width: 40, points: [[36.37831, 43.16096], [36.37494, 43.16484], [36.37241, 43.16727], [36.36990, 43.16956], [36.36801, 43.17081], [36.36574, 43.17203], [36.36304, 43.17328]]}
+    - {name: Moat of the eastern wall, south, from: -695, to: -450, width: 40, points: [[36.36165, 43.17368], [36.36069, 43.17416], [36.35741, 43.17488], [36.34999, 43.17614], [36.34675, 43.17692], [36.33666, 43.17905]]}
+    - {name: Moat of the southern wall, from: -695, to: -450, width: 40, points: [[36.33588, 43.17824], [36.33581, 43.17445], [36.33624, 43.16879]]}
+  # Lakes and basins of our time that have a place in the story are none, so all others came after this year.
+  dug: []
+  ponds_from: 1975
+
+# The quarters, each with the share of its lots built on in each year, between which the share changes evenly. Nearly all
+# digging in Nineveh was done in the palaces and temples, so all shares are estimates. For Mosul the last year is when the
+# houses of today take over (`later` below). The war of 2016 and 2017 left most of the old town by the river in ruins.
+towns:
+  # The first village, later the middle of the mound.
+  - {name: First village, style: tell, exact: true, area: [[36.36044, 43.15260], [36.36030, 43.15324], [36.35992, 43.15371], [36.35940, 43.15388], [36.35888, 43.15371], [36.35850, 43.15324], [36.35836, 43.15260], [36.35850, 43.15196], [36.35888, 43.15149], [36.35940, 43.15132], [36.35992, 43.15149], [36.36030, 43.15196]],
+     levels: [[-6012, 0], [-6001, 0.8], [-5000, 0.85], [-4500, 0.6], [-4000, 0.65], [-3300, 0.65], [-2900, 0.6], [-2500, 0.55], [-2200, 0.6], [-1800, 0.5], [-1400, 0.4], [-1100, 0.35], [-880, 0.3], [-705, 0.25], [-690, 0.06], [-612, 0.05], [-600, 0.03], [-300, 0.06], [-150, 0.25], [100, 0.45], [300, 0.3], [600, 0.12], [900, 0.03], [1500, 0.03], [1650, 0.12], [1835, 0.16], [1838, 0.02], [1850, 0.08], [1900, 0.03], [1930, 0]]}
+  # The mound of Kuyunjik, which grew from the houses of thousands of years.
+  - {name: Kuyunjik, style: tell, area: [[36.35830, 43.14905], [36.36066, 43.14995], [36.36206, 43.15165], [36.36310, 43.15404], [36.36239, 43.15455], [36.35933, 43.15470], [36.35760, 43.15425], [36.35590, 43.15120]],
+     levels: [[-5000, 0], [-4500, 0.4], [-4000, 0.65], [-3300, 0.65], [-2900, 0.6], [-2500, 0.55], [-2200, 0.6], [-1800, 0.5], [-1400, 0.4], [-1100, 0.35], [-880, 0.3], [-705, 0.25], [-690, 0.06], [-612, 0.05], [-600, 0.03], [-300, 0.06], [-150, 0.25], [100, 0.45], [300, 0.3], [600, 0.12], [900, 0.03], [1500, 0.03], [1650, 0.12], [1835, 0.16], [1838, 0.02], [1850, 0.08], [1900, 0.03], [1930, 0]]}
+  # The lower town of the older city, north of the mound.
+  - {name: Old lower town, style: assyrian, area: [[36.36180, 43.14610], [36.36560, 43.14330], [36.37050, 43.14900], [36.37000, 43.15600], [36.36500, 43.15750], [36.36330, 43.15420], [36.36100, 43.15010]],
+     levels: [[-4400, 0], [-4000, 0.25], [-3300, 0.35], [-2900, 0.15], [-2500, 0.18], [-2250, 0.3], [-1800, 0.35], [-1400, 0.28], [-1250, 0.4], [-1050, 0.33], [-880, 0.5], [-705, 0.55], [-690, 0.7], [-640, 0.75], [-614, 0.7], [-611, 0.1], [-500, 0.03], [-300, 0.04], [-100, 0.2], [150, 0.26], [350, 0.1], [600, 0.04], [700, 0]]}
+  # The quarters that Sennacherib's wall took in. The north-west was full of workshops.
+  - {name: North-western town, style: assyrian, area: [[36.36720, 43.14150], [36.37158, 43.14814], [36.37313, 43.15118], [36.37525, 43.15511], [36.37000, 43.15600], [36.37050, 43.14900], [36.36560, 43.14330]],
+     levels: [[-704, 0], [-690, 0.42], [-650, 0.62], [-614, 0.58], [-611, 0.07], [-500, 0]]}
+  - {name: North-eastern town, style: assyrian, area: [[36.37525, 43.15511], [36.37785, 43.16035], [36.37450, 43.16420], [36.37200, 43.16660], [36.36954, 43.16885], [36.36549, 43.17125], [36.36320, 43.17220], [36.36120, 43.17000], [36.36030, 43.16250], [36.35950, 43.16100], [36.36150, 43.15850], [36.37000, 43.15600]],
+     levels: [[-704, 0], [-690, 0.26], [-650, 0.384], [-614, 0.36], [-611, 0.043], [-500, 0]]}
+  - {name: Town south of the Khosr, style: assyrian, area: [[36.35420, 43.15280], [36.35780, 43.15650], [36.35900, 43.16150], [36.35970, 43.16500], [36.35200, 43.16680], [36.35020, 43.16250], [36.34920, 43.15900], [36.34940, 43.15770]],
+     levels: [[-704, 0], [-690, 0.42], [-650, 0.62], [-614, 0.58], [-611, 0.07], [-500, 0]]}
+  - {name: Eastern town, style: assyrian, area: [[36.35970, 43.16500], [36.36010, 43.17000], [36.36080, 43.17300], [36.35731, 43.17380], [36.34988, 43.17510], [36.34400, 43.17640], [36.34400, 43.16900], [36.35200, 43.16680]],
+     levels: [[-704, 0], [-690, 0.302], [-650, 0.446], [-614, 0.418], [-611, 0.05], [-500, 0]]}
+  - {name: Southern town, style: assyrian, area: [[36.34400, 43.16900], [36.34400, 43.17640], [36.33655, 43.17822], [36.33649, 43.17448], [36.33691, 43.16887], [36.33942, 43.16770], [36.34400, 43.16350]],
+     levels: [[-704, 0], [-690, 0.26], [-650, 0.384], [-614, 0.36], [-611, 0.043], [-500, 0]]}
+  # The other mound, around the arsenal, later the monastery and the mosque of Jonah.
+  - {name: Nebi Yunus, style: village, area: [[36.34870, 43.15850], [36.34970, 43.16250], [36.34900, 43.16380], [36.34680, 43.16190], [36.34600, 43.16110], [36.34720, 43.15950]],
+     levels: [[-900, 0], [-800, 0.25], [-705, 0.3], [-690, 0.04], [-612, 0.02], [-600, 0], [-150, 0], [50, 0.2], [300, 0.2], [560, 0.15], [700, 0.3], [1000, 0.35], [1200, 0.45], [1365, 0.45], [1760, 0.5], [1900, 0.65], [1930, 0.75], [1990, 0.7], [2005, 0]]}
+  - {name: Foot of Nebi Yunus, style: assyrian, area: [[36.34940, 43.15770], [36.35020, 43.16250], [36.35200, 43.16680], [36.34400, 43.16900], [36.34400, 43.16350], [36.34572, 43.16130], [36.34640, 43.16000]],
+     levels: [[-704, 0], [-690, 0.357], [-650, 0.527], [-614, 0.493], [-611, 0.06], [-500, 0]]}
+  # Mosul on the western bank: by the river around the first mosque, around the Great Mosque of 1172, in the west, and
+  # in the north, which lay empty on Niebuhr's plan.
+  - {name: Mosul by the river, style: mosuli, slack: 1, area: [[36.34050, 43.13960], [36.34420, 43.13730], [36.34600, 43.13520], [36.34780, 43.13270], [36.34990, 43.12960], [36.34880, 43.12780], [36.34500, 43.12900], [36.34230, 43.12960], [36.34080, 43.13090], [36.34020, 43.13530]],
+     levels: [[575, 0], [592, 0.1], [638, 0.1], [645, 0.4], [750, 0.65], [900, 0.65], [1095, 0.72], [1170, 0.85], [1255, 0.9], [1262, 0.35], [1300, 0.45], [1390, 0.5], [1400, 0.36], [1530, 0.45], [1700, 0.72], [1743, 0.78], [1850, 0.78], [1918, 0.85], [1950, 0.9], [2016, 0.88], [2017, 0.1], [2026, 0]]}
+  - {name: Mosul around the Great Mosque, style: mosuli, slack: 1, area: [[36.34880, 43.12780], [36.34700, 43.12200], [36.34180, 43.12080], [36.33850, 43.12150], [36.33620, 43.12500], [36.33480, 43.12950], [36.33620, 43.13150], [36.33900, 43.13320], [36.34020, 43.13530], [36.34080, 43.13090], [36.34230, 43.12960], [36.34500, 43.12900]],
+     levels: [[640, 0], [650, 0.12], [750, 0.35], [900, 0.45], [1080, 0.48], [1133, 0.6], [1172, 0.78], [1255, 0.85], [1262, 0.3], [1300, 0.38], [1400, 0.32], [1530, 0.4], [1700, 0.66], [1743, 0.72], [1850, 0.75], [1918, 0.82], [1950, 0.88], [2016, 0.86], [2017, 0.25], [2026, 0]]}
+  - {name: Western Mosul, style: mosuli, area: [[36.34700, 43.12200], [36.34850, 43.11760], [36.34400, 43.11640], [36.34000, 43.11830], [36.33720, 43.11990], [36.33600, 43.12180], [36.33620, 43.12500], [36.33850, 43.12150], [36.34180, 43.12080]],
+     levels: [[1000, 0], [1080, 0.15], [1133, 0.3], [1180, 0.55], [1255, 0.65], [1262, 0.15], [1400, 0.12], [1530, 0.18], [1700, 0.42], [1743, 0.5], [1850, 0.55], [1918, 0.68], [1950, 0.8], [1975, 0.7], [2005, 0]]}
+  - {name: Northern Mosul, style: mosuli, area: [[36.34880, 43.12780], [36.34990, 43.12960], [36.35250, 43.12650], [36.35520, 43.12250], [36.35300, 43.11900], [36.34850, 43.11760], [36.34700, 43.12200]],
+     levels: [[1100, 0], [1140, 0.2], [1200, 0.42], [1255, 0.48], [1262, 0.06], [1400, 0.03], [1700, 0.05], [1850, 0.07], [1918, 0.14], [1940, 0.35], [1960, 0.45], [1975, 0.3], [1995, 0]]}
+  # Suburbs outside the walls of the Zengids.
+  - {name: Lower suburb, style: mosuli, area: [[36.34050, 43.13960], [36.34000, 43.13530], [36.33880, 43.13380], [36.33450, 43.13140], [36.33100, 43.13350], [36.33250, 43.13900], [36.33700, 43.14200]],
+     levels: [[950, 0], [1100, 0.3], [1180, 0.5], [1255, 0.55], [1262, 0.05], [1400, 0], [1900, 0], [1925, 0.25], [1950, 0.6], [1980, 0.4], [2000, 0]]}
+  - {name: Upper suburb, style: mosuli, area: [[36.35560, 43.12180], [36.35750, 43.11850], [36.35500, 43.11350], [36.35250, 43.11500], [36.35300, 43.11850]],
+     levels: [[1050, 0], [1150, 0.25], [1255, 0.35], [1262, 0.03], [1350, 0]]}
+
+# Where excavators cleared houses, so that the feet of their walls lie open.
+excavated:
+  - {name: Houses of the lower town, from: 1988, to: now, area: [[36.36420, 43.14780], [36.36460, 43.14920], [36.36330, 43.14970], [36.36300, 43.14830]]}
+
+# Villages around, round and only roughly known. Today's houses take over from them.
+villages:
+  - {name: Arpachiyah, at: [36.37139, 43.19778], radius: 95, levels: [[-6012, 0], [-5999, 0.6], [-5600, 0.8], [-4600, 0.6], [-4300, 0]]}
+  - {name: Village of Qadisha, at: [36.38800, 43.19500], radius: 150, levels: [[-1400, 0], [-1200, 0.4], [-650, 0.8], [-611, 0.3], [-300, 0.2], [100, 0.5], [650, 0.4], [1260, 0.2], [1400, 0]]}
+  - {name: Village by the upper Khosr, at: [36.41550, 43.18350], radius: 170, levels: [[-3400, 0], [-3000, 0.4], [-1800, 0.4], [-1200, 0.5], [-650, 0.8], [-611, 0.3], [0, 0.4], [600, 0.5], [1260, 0.3], [1500, 0]]}
+  - {name: Village on the road to Arbela, at: [36.34500, 43.23000], radius: 180, levels: [[-1500, 0], [-1100, 0.4], [-650, 0.8], [-611, 0.3], [0, 0.4], [600, 0.5], [1260, 0.3], [1600, 0.3], [1900, 0.5], [1975, 0.6], [1995, 0]]}
+  - {name: Village on the western bank, at: [36.34200, 43.13000], radius: 110, levels: [[-900, 0], [-800, 0.4], [-640, 0.7], [-611, 0.3], [-400, 0.2], [100, 0.3], [300, 0.1], [400, 0]]}
+  - {name: Sayyid Lar, at: [36.41970, 43.16400], radius: 230, levels: [[1500, 0], [1700, 0.3], [1900, 0.5], [1970, 0.6], [1990, 0]]}
+  - {name: Bawiza, at: [36.43350, 43.15830], radius: 250, levels: [[1500, 0], [1700, 0.3], [1900, 0.5], [1970, 0.6], [1990, 0]]}
+  - {name: Abbasiya, at: [36.43110, 43.19330], radius: 220, levels: [[1600, 0], [1800, 0.3], [1900, 0.5], [1970, 0.6], [1990, 0]]}
+  - {name: Abu Sayf, at: [36.27490, 43.15860], radius: 240, levels: [[1500, 0], [1700, 0.3], [1900, 0.5], [1970, 0.6], [1990, 0]]}
+  - {name: Shirikhan, at: [36.40750, 43.07260], radius: 230, levels: [[-900, 0], [-690, 0.6], [-611, 0.3], [0, 0.3], [650, 0.4], [1260, 0.3], [1700, 0.3], [1900, 0.5], [1970, 0.6], [1990, 0]]}
+  - {name: Yarimja, at: [36.31300, 43.20000], radius: 200, levels: [[-1000, 0], [-690, 0.6], [-611, 0.3], [100, 0.4], [650, 0.4], [1260, 0.3], [1700, 0.3], [1900, 0.5], [1970, 0.6], [1990, 0]]}
+  - {name: Orta Kharab, at: [36.42310, 43.23200], radius: 230, levels: [[1500, 0], [1700, 0.3], [1900, 0.5], [1970, 0.6], [1990, 0]]}
+  - {name: Gogjali, at: [36.35600, 43.25500], radius: 240, levels: [[1500, 0], [1700, 0.3], [1900, 0.5], [1970, 0.6], [1990, 0]]}
+  - {name: Shahrazad, at: [36.31260, 43.23640], radius: 200, levels: [[1600, 0], [1800, 0.3], [1900, 0.5], [1970, 0.6], [1990, 0]]}
+  - {name: Shamsiyat, at: [36.25660, 43.19380], radius: 230, levels: [[1500, 0], [1700, 0.3], [1900, 0.5], [1970, 0.6], [1990, 0]]}
+  - {name: Hawi al-Kanisa, at: [36.38200, 43.09800], radius: 180, levels: [[560, 0], [600, 0.4], [900, 0.5], [1260, 0.3], [1600, 0.3], [1900, 0.5], [1970, 0.6], [1990, 0]]}
+
+# How Mosul grew: the years by which these areas were built. The first is the old town with the mound of Nebi Yunus. Satellites
+# give the years since 1975.
+later:
+  - year: 1918
+    areas:
+      - [[36.35540, 43.12220], [36.35300, 43.11860], [36.34900, 43.11720], [36.34400, 43.11600], [36.34000, 43.11800], [36.33720, 43.11950], [36.33580, 43.12130], [36.33570, 43.12520], [36.33450, 43.12780], [36.33370, 43.12980], [36.33420, 43.13100], [36.33600, 43.13220], [36.33880, 43.13340], [36.34010, 43.13520], [36.34070, 43.13750], [36.34050, 43.13980], [36.34400, 43.13750], [36.34550, 43.13620], [36.34750, 43.13350], [36.35000, 43.12980], [36.35300, 43.12600]]
+      - [[36.34870, 43.15850], [36.34970, 43.16250], [36.34900, 43.16380], [36.34680, 43.16190], [36.34600, 43.16110], [36.34720, 43.15950]]
+  - year: 1938
+    areas:
+      - [[36.34050, 43.13980], [36.33880, 43.13380], [36.33420, 43.13100], [36.33200, 43.13400], [36.33300, 43.14100], [36.33800, 43.14250]]
+      - [[36.33400, 43.12000], [36.33200, 43.12500], [36.32950, 43.12350], [36.33150, 43.11850]]
+  - year: 1958
+    areas:
+      - [[36.33450, 43.12780], [36.33420, 43.13100], [36.33200, 43.13400], [36.32800, 43.13500], [36.32700, 43.13000], [36.33100, 43.12700]]
+      - [[36.35300, 43.11860], [36.34900, 43.11720], [36.34400, 43.11600], [36.34500, 43.11250], [36.35300, 43.11300], [36.35700, 43.11700]]
+      - [[36.34900, 43.14000], [36.35200, 43.14700], [36.34800, 43.15300], [36.34200, 43.15000], [36.34300, 43.14300]]
+  - year: 1970
+    areas:
+      - [[36.33300, 43.14100], [36.33200, 43.13400], [36.32000, 43.13600], [36.32000, 43.14300]]
+      - [[36.36000, 43.13500], [36.36800, 43.14100], [36.35600, 43.15000], [36.35200, 43.14700], [36.35500, 43.14000]]
+      - [[36.34200, 43.15000], [36.34800, 43.15300], [36.34500, 43.16000], [36.33500, 43.16600], [36.33200, 43.15900], [36.33700, 43.15300]]
+      - [[36.35100, 43.16500], [36.35800, 43.16700], [36.35700, 43.17300], [36.35000, 43.17450]]
+
+# Quarters of small plots built up by their owners.
+crowded:
+  - [[36.34900, 43.11700], [36.35300, 43.08000], [36.33800, 43.07500], [36.33400, 43.11000]]
+  - [[36.33000, 43.12200], [36.32800, 43.09000], [36.31300, 43.09500], [36.31500, 43.12500]]
+  - [[36.36400, 43.20500], [36.36400, 43.27000], [36.34500, 43.27000], [36.34500, 43.20500]]
+
+# The old town by the river where the war of 2017 left most houses in ruins. `share` of the houses that stand there today were
+# built again after it. How many of them is an estimate from the pictures and reports.
+destroyed:
+  - {name: The old town by the river, share: 0.75, area: [[36.34050, 43.13960], [36.34420, 43.13730], [36.34600, 43.13520], [36.34780, 43.13270], [36.34990, 43.12960], [36.34880, 43.12780], [36.34500, 43.12900], [36.34230, 43.12960], [36.34080, 43.13090], [36.34020, 43.13530]]}
+  - {name: Around the Great Mosque, share: 0.3, area: [[36.34880, 43.12780], [36.34700, 43.12200], [36.34180, 43.12080], [36.33850, 43.12150], [36.33620, 43.12500], [36.33480, 43.12950], [36.33620, 43.13150], [36.33900, 43.13320], [36.34020, 43.13530], [36.34080, 43.13090], [36.34230, 43.12960], [36.34500, 43.12900]]}
+  - {name: Hospital quarter, share: 0.45, area: [[36.35990, 43.10700], [36.36100, 43.11400], [36.35540, 43.12250], [36.35300, 43.11860], [36.35500, 43.10700]]}
+
+# The mounds and walls of Nineveh, on which programs took ruins and walls for houses. Only houses that OpenStreetMap has too are kept there.
+site:
+  - [[36.35830, 43.14905], [36.36066, 43.14995], [36.36206, 43.15165], [36.36310, 43.15404], [36.36239, 43.15455], [36.35933, 43.15470], [36.35760, 43.15425], [36.35590, 43.15120]]
+  - [[36.36700, 43.14150], [36.37158, 43.14830], [36.37313, 43.15130], [36.37525, 43.15525], [36.37770, 43.16035], [36.37470, 43.16380], [36.36800, 43.15900], [36.36500, 43.15800], [36.36350, 43.15430], [36.36100, 43.14950], [36.35950, 43.14850]]
+  - [[36.33691, 43.16887], [36.33942, 43.16739], [36.34400, 43.17050], [36.34400, 43.17700], [36.33600, 43.17880], [36.33600, 43.16880]]
+
+# Grounds without ordinary houses, in the years they were kept open. They are paved, or bare earth, unless `paved` is false.
+squares:
+  - {name: Court of the arsenal, from: -690, to: -611, area: [[36.34880, 43.15860], [36.34960, 43.16220], [36.34690, 43.16190], [36.34620, 43.16090]]}
+  - {name: Ground before the South-West Palace, from: -700, to: -611, area: [[36.35780, 43.15280], [36.35880, 43.15180], [36.35850, 43.15090], [36.35780, 43.15080]]}
+  - {name: The Maydan, from: 1135, to: 1935, area: [[36.34560, 43.13470], [36.34610, 43.13530], [36.34520, 43.13640], [36.34470, 43.13580]]}
+  - {name: Square of the Great Mosque, from: 1172, to: now, area: [[36.34350, 43.12620], [36.34350, 43.12740], [36.34250, 43.12740], [36.34250, 43.12620]]}
+  - {name: The ruins of Nineveh, paved: false, from: 1965, to: now, area: [[36.36400, 43.14300], [36.37000, 43.14900], [36.37300, 43.15600], [36.36800, 43.15700], [36.36450, 43.15600], [36.36100, 43.14800]]}
+
+# Gardens, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  - {name: Garden below the palace of the Middle Assyrian kings, spread: 160, from: -1115, to: -750, area: [[36.35570, 43.15240], [36.35680, 43.15440], [36.35760, 43.15500], [36.35720, 43.15400], [36.35610, 43.15190]]}
+  - {name: Garden of Sennacherib, spread: 90, from: -694, to: -611, area: [[36.35570, 43.15240], [36.35680, 43.15440], [36.35760, 43.15500], [36.35720, 43.15400], [36.35610, 43.15190]]}
+  - {name: Orchards north of the city, spread: 330, from: -695, to: -600, area: [[36.37400, 43.14200], [36.37700, 43.14800], [36.38050, 43.15600], [36.37900, 43.15900], [36.37650, 43.15300], [36.37250, 43.14600]]}
+  - {name: Orchards along the canal, spread: 420, from: -695, to: -560, area: [[36.38400, 43.16500], [36.39000, 43.17250], [36.38600, 43.17500], [36.38000, 43.16700]]}
+  - {name: Orchards on the lower Khosr, spread: 260, from: 900, to: 1960, area: [[36.35450, 43.14950], [36.35500, 43.15100], [36.35300, 43.15000], [36.35150, 43.14400], [36.34900, 43.14250], [36.34750, 43.14280], [36.35000, 43.14050], [36.35400, 43.14200]]}
+  - {name: Gardens above the town, spread: 260, from: 900, to: 1950, area: [[36.35850, 43.12000], [36.36250, 43.11300], [36.36050, 43.11200], [36.35700, 43.11750]]}
+  - {name: Orchards south of the town, spread: 300, from: 1700, to: 1935, area: [[36.33300, 43.13800], [36.33700, 43.14250], [36.33000, 43.14800], [36.32600, 43.14300]]}
+  - {name: Forest of Mosul, spread: 210, from: 1954, to: now, area: [[36.38450, 43.12250], [36.38200, 43.12650], [36.37200, 43.12250], [36.36200, 43.12550], [36.35950, 43.12500], [36.36700, 43.11700], [36.37600, 43.11450], [36.38300, 43.11850]]}
+  - {name: Garden of the martyrs, spread: 240, from: 1960, to: now, area: [[36.33700, 43.13700], [36.33720, 43.13950], [36.33560, 43.13960], [36.33550, 43.13720]]}
+
+# Sennacherib's wall: an outer one of dressed stone 6 metres high with towers 18 metres apart, and behind it one of mud brick, 15
+# metres thick and about 10 metres higher. The ground of today has the mounds that fell from them, some 5 to 10 metres high, so
+# they are drawn lower than they were.
+walls:
+  - {name: "Wall of Nineveh, north", from: -697, to: -611, width: 15, height: 10, surface: earth, towers: 36, tower: [4, 12, 3], merlons: 3, around: [36.35700, 43.16000], points: [[36.36720, 43.14150], [36.36829, 43.14315]]}
+  - {name: "Wall of Nineveh, north", from: -697, to: -611, width: 15, height: 10, surface: earth, towers: 36, tower: [4, 12, 3], merlons: 3, around: [36.35700, 43.16000], points: [[36.36835, 43.14324], [36.37152, 43.14805]]}
+  - {name: "Wall of Nineveh, north", from: -697, to: -611, width: 15, height: 10, surface: earth, towers: 36, tower: [4, 12, 3], merlons: 3, around: [36.35700, 43.16000], points: [[36.37158, 43.14814], [36.37313, 43.15118], [36.37503, 43.15469]]}
+  - {name: "Wall of Nineveh, north", from: -697, to: -611, width: 15, height: 10, surface: earth, towers: 36, tower: [4, 12, 3], merlons: 3, around: [36.35700, 43.16000], points: [[36.37508, 43.15479], [36.37525, 43.15511], [36.37785, 43.16035]]}
+  - {name: "Outer wall of Nineveh, north", from: -697, to: -611, width: 5, height: 4.5, surface: quartzite, towers: 18, tower: [2, 6, 1.5], merlons: 2, around: [36.35700, 43.16000], points: [[36.36732, 43.14138], [36.36838, 43.14299]]}
+  - {name: "Outer wall of Nineveh, north", from: -697, to: -611, width: 5, height: 4.5, surface: quartzite, towers: 18, tower: [2, 6, 1.5], merlons: 2, around: [36.35700, 43.16000], points: [[36.36848, 43.14314], [36.37162, 43.14790]]}
+  - {name: "Outer wall of Nineveh, north", from: -697, to: -611, width: 5, height: 4.5, surface: quartzite, towers: 18, tower: [2, 6, 1.5], merlons: 2, around: [36.35700, 43.16000], points: [[36.37172, 43.14806], [36.37326, 43.15108], [36.37513, 43.15455]]}
+  - {name: "Outer wall of Nineveh, north", from: -697, to: -611, width: 5, height: 4.5, surface: quartzite, towers: 18, tower: [2, 6, 1.5], merlons: 2, around: [36.35700, 43.16000], points: [[36.37522, 43.15472], [36.37538, 43.15501], [36.37798, 43.16025]]}
+  - {name: "Fallen wall of Nineveh, north", from: -611, to: 300, width: 26, height: 3, surface: mound, points: [[36.36720, 43.14150], [36.37158, 43.14814], [36.37313, 43.15118], [36.37525, 43.15511], [36.37785, 43.16035]]}
+  - {name: "Wall of Nineveh, east", from: -697, to: -611, width: 15, height: 10, surface: earth, towers: 36, tower: [4, 12, 3], merlons: 3, around: [36.35700, 43.16000], points: [[36.37785, 43.16035], [36.37605, 43.16241]]}
+  - {name: "Wall of Nineveh, east", from: -697, to: -611, width: 15, height: 10, surface: earth, towers: 36, tower: [4, 12, 3], merlons: 3, around: [36.35700, 43.16000], points: [[36.37599, 43.16249], [36.37450, 43.16420], [36.37200, 43.16660], [36.37064, 43.16785]]}
+  - {name: "Wall of Nineveh, east", from: -697, to: -611, width: 15, height: 10, surface: earth, towers: 36, tower: [4, 12, 3], merlons: 3, around: [36.35700, 43.16000], points: [[36.37056, 43.16791], [36.36954, 43.16885], [36.36772, 43.17005], [36.36549, 43.17125], [36.36504, 43.17146]]}
+  - {name: "Wall of Nineveh, east", from: -697, to: -611, width: 15, height: 10, surface: earth, towers: 36, tower: [4, 12, 3], merlons: 3, around: [36.35700, 43.16000], points: [[36.36496, 43.17150], [36.36280, 43.17250]]}
+  - {name: "Outer wall of Nineveh, east", from: -697, to: -611, width: 5, height: 4.5, surface: quartzite, towers: 18, tower: [2, 6, 1.5], merlons: 2, around: [36.35700, 43.16000], points: [[36.37795, 43.16049], [36.37618, 43.16252]]}
+  - {name: "Outer wall of Nineveh, east", from: -697, to: -611, width: 5, height: 4.5, surface: quartzite, towers: 18, tower: [2, 6, 1.5], merlons: 2, around: [36.35700, 43.16000], points: [[36.37607, 43.16266], [36.37460, 43.16435], [36.37209, 43.16675], [36.37076, 43.16797]]}
+  - {name: "Outer wall of Nineveh, east", from: -697, to: -611, width: 5, height: 4.5, surface: quartzite, towers: 18, tower: [2, 6, 1.5], merlons: 2, around: [36.35700, 43.16000], points: [[36.37062, 43.16809], [36.36962, 43.16901], [36.36779, 43.17022], [36.36555, 43.17143], [36.36514, 43.17162]]}
+  - {name: "Outer wall of Nineveh, east", from: -697, to: -611, width: 5, height: 4.5, surface: quartzite, towers: 18, tower: [2, 6, 1.5], merlons: 2, around: [36.35700, 43.16000], points: [[36.36499, 43.17169], [36.36285, 43.17268]]}
+  - {name: "Fallen wall of Nineveh, east", from: -611, to: 300, width: 26, height: 3, surface: mound, points: [[36.37785, 43.16035], [36.37450, 43.16420], [36.37200, 43.16660], [36.36954, 43.16885], [36.36772, 43.17005], [36.36549, 43.17125], [36.36280, 43.17250]]}
+  - {name: "Wall of Nineveh, east, south of the Khosr", from: -697, to: -611, width: 15, height: 10, surface: earth, towers: 36, tower: [4, 12, 3], merlons: 3, around: [36.35700, 43.16000], points: [[36.36140, 43.17290], [36.36062, 43.17329]]}
+  - {name: "Wall of Nineveh, east, south of the Khosr", from: -697, to: -611, width: 15, height: 10, surface: earth, towers: 36, tower: [4, 12, 3], merlons: 3, around: [36.35700, 43.16000], points: [[36.36054, 43.17333], [36.36050, 43.17335], [36.35731, 43.17405], [36.35038, 43.17522]]}
+  - {name: "Wall of Nineveh, east, south of the Khosr", from: -697, to: -611, width: 15, height: 10, surface: earth, towers: 36, tower: [4, 12, 3], merlons: 3, around: [36.35700, 43.16000], points: [[36.35030, 43.17524], [36.34988, 43.17531], [36.34663, 43.17610], [36.34320, 43.17682]]}
+  - {name: "Wall of Nineveh, east, south of the Khosr", from: -697, to: -611, width: 15, height: 10, surface: earth, towers: 36, tower: [4, 12, 3], merlons: 3, around: [36.35700, 43.16000], points: [[36.34312, 43.17684], [36.33655, 43.17822]]}
+  - {name: "Outer wall of Nineveh, east, south of the Khosr", from: -697, to: -611, width: 5, height: 4.5, surface: quartzite, towers: 18, tower: [2, 6, 1.5], merlons: 2, around: [36.35700, 43.16000], points: [[36.36146, 43.17308], [36.36070, 43.17346]]}
+  - {name: "Outer wall of Nineveh, east, south of the Khosr", from: -697, to: -611, width: 5, height: 4.5, surface: quartzite, towers: 18, tower: [2, 6, 1.5], merlons: 2, around: [36.35700, 43.16000], points: [[36.36055, 43.17353], [36.36054, 43.17353], [36.35733, 43.17424], [36.35044, 43.17541]]}
+  - {name: "Outer wall of Nineveh, east, south of the Khosr", from: -697, to: -611, width: 5, height: 4.5, surface: quartzite, towers: 18, tower: [2, 6, 1.5], merlons: 2, around: [36.35700, 43.16000], points: [[36.35028, 43.17543], [36.34991, 43.17550], [36.34666, 43.17629], [36.34327, 43.17700]]}
+  - {name: "Outer wall of Nineveh, east, south of the Khosr", from: -697, to: -611, width: 5, height: 4.5, surface: quartzite, towers: 18, tower: [2, 6, 1.5], merlons: 2, around: [36.35700, 43.16000], points: [[36.34311, 43.17703], [36.33658, 43.17841]]}
+  - {name: "Fallen wall of Nineveh, east, south of the Khosr", from: -611, to: 300, width: 26, height: 3, surface: mound, points: [[36.36140, 43.17290], [36.36050, 43.17335], [36.35731, 43.17405], [36.34988, 43.17531], [36.34663, 43.17610], [36.33655, 43.17822]]}
+  - {name: "Wall of Nineveh, south", from: -697, to: -611, width: 15, height: 10, surface: earth, towers: 36, tower: [4, 12, 3], merlons: 3, around: [36.35700, 43.16000], points: [[36.33655, 43.17822], [36.33652, 43.17633]]}
+  - {name: "Wall of Nineveh, south", from: -697, to: -611, width: 15, height: 10, surface: earth, towers: 36, tower: [4, 12, 3], merlons: 3, around: [36.35700, 43.16000], points: [[36.33652, 43.17621], [36.33649, 43.17448], [36.33691, 43.16887]]}
+  - {name: "Outer wall of Nineveh, south", from: -697, to: -611, width: 5, height: 4.5, surface: quartzite, towers: 18, tower: [2, 6, 1.5], merlons: 2, around: [36.35700, 43.16000], points: [[36.33640, 43.17822], [36.33637, 43.17637]]}
+  - {name: "Outer wall of Nineveh, south", from: -697, to: -611, width: 5, height: 4.5, surface: quartzite, towers: 18, tower: [2, 6, 1.5], merlons: 2, around: [36.35700, 43.16000], points: [[36.33636, 43.17617], [36.33634, 43.17447], [36.33676, 43.16885]]}
+  - {name: "Fallen wall of Nineveh, south", from: -611, to: 300, width: 26, height: 3, surface: mound, points: [[36.33655, 43.17822], [36.33649, 43.17448], [36.33691, 43.16887]]}
+  - {name: "Wall of Nineveh, west, south of the Khosr", from: -697, to: -611, width: 15, height: 10, surface: earth, towers: 36, tower: [4, 12, 3], merlons: 3, around: [36.35700, 43.16000], points: [[36.33691, 43.16887], [36.33942, 43.16739], [36.33999, 43.16686]]}
+  - {name: "Wall of Nineveh, west, south of the Khosr", from: -697, to: -611, width: 15, height: 10, surface: earth, towers: 36, tower: [4, 12, 3], merlons: 3, around: [36.35700, 43.16000], points: [[36.34006, 43.16679], [36.34400, 43.16316], [36.34572, 43.16109], [36.34640, 43.15963], [36.34820, 43.15829], [36.34879, 43.15779]]}
+  - {name: "Wall of Nineveh, west, south of the Khosr", from: -697, to: -611, width: 15, height: 10, surface: earth, towers: 36, tower: [4, 12, 3], merlons: 3, around: [36.35700, 43.16000], points: [[36.34887, 43.15773], [36.34909, 43.15754], [36.35096, 43.15560]]}
+  - {name: "Wall of Nineveh, west, south of the Khosr", from: -697, to: -611, width: 15, height: 10, surface: earth, towers: 36, tower: [4, 12, 3], merlons: 3, around: [36.35700, 43.16000], points: [[36.35103, 43.15553], [36.35401, 43.15243]]}
+  - {name: "Wall of Nineveh, west, south of the Khosr", from: -697, to: -611, width: 15, height: 10, surface: earth, towers: 36, tower: [4, 12, 3], merlons: 3, around: [36.35700, 43.16000], points: [[36.35407, 43.15235], [36.35470, 43.15172]]}
+  - {name: "Outer wall of Nineveh, west, south of the Khosr", from: -697, to: -611, width: 5, height: 4.5, surface: quartzite, towers: 18, tower: [2, 6, 1.5], merlons: 2, around: [36.35700, 43.16000], points: [[36.33684, 43.16870], [36.33934, 43.16723], [36.33987, 43.16674]]}
+  - {name: "Outer wall of Nineveh, west, south of the Khosr", from: -697, to: -611, width: 5, height: 4.5, surface: quartzite, towers: 18, tower: [2, 6, 1.5], merlons: 2, around: [36.35700, 43.16000], points: [[36.34000, 43.16662], [36.34390, 43.16302], [36.34560, 43.16097], [36.34629, 43.15949], [36.34812, 43.15813], [36.34868, 43.15766]]}
+  - {name: "Outer wall of Nineveh, west, south of the Khosr", from: -697, to: -611, width: 5, height: 4.5, surface: quartzite, towers: 18, tower: [2, 6, 1.5], merlons: 2, around: [36.35700, 43.16000], points: [[36.34881, 43.15755], [36.34900, 43.15739], [36.35083, 43.15548]]}
+  - {name: "Outer wall of Nineveh, west, south of the Khosr", from: -697, to: -611, width: 5, height: 4.5, surface: quartzite, towers: 18, tower: [2, 6, 1.5], merlons: 2, around: [36.35700, 43.16000], points: [[36.35096, 43.15535], [36.35388, 43.15231]]}
+  - {name: "Outer wall of Nineveh, west, south of the Khosr", from: -697, to: -611, width: 5, height: 4.5, surface: quartzite, towers: 18, tower: [2, 6, 1.5], merlons: 2, around: [36.35700, 43.16000], points: [[36.35401, 43.15218], [36.35460, 43.15157]]}
+  - {name: "Fallen wall of Nineveh, west, south of the Khosr", from: -611, to: 300, width: 26, height: 3, surface: mound, points: [[36.33691, 43.16887], [36.33942, 43.16739], [36.34400, 43.16316], [36.34572, 43.16109], [36.34640, 43.15963], [36.34820, 43.15829], [36.34909, 43.15754], [36.35404, 43.15239], [36.35470, 43.15172]]}
+  - {name: "Wall of Nineveh, west", from: -697, to: -611, width: 15, height: 10, surface: earth, towers: 36, tower: [4, 12, 3], merlons: 3, around: [36.35700, 43.16000], points: [[36.35595, 43.15047], [36.35781, 43.14890], [36.35901, 43.14783], [36.36157, 43.14571]]}
+  - {name: "Wall of Nineveh, west", from: -697, to: -611, width: 15, height: 10, surface: earth, towers: 36, tower: [4, 12, 3], merlons: 3, around: [36.35700, 43.16000], points: [[36.36164, 43.14564], [36.36548, 43.14245], [36.36720, 43.14150]]}
+  - {name: "Outer wall of Nineveh, west", from: -697, to: -611, width: 5, height: 4.5, surface: quartzite, towers: 18, tower: [2, 6, 1.5], merlons: 2, around: [36.35700, 43.16000], points: [[36.35586, 43.15031], [36.35772, 43.14874], [36.35892, 43.14767], [36.36145, 43.14557]]}
+  - {name: "Outer wall of Nineveh, west", from: -697, to: -611, width: 5, height: 4.5, surface: quartzite, towers: 18, tower: [2, 6, 1.5], merlons: 2, around: [36.35700, 43.16000], points: [[36.36158, 43.14546], [36.36541, 43.14228], [36.36714, 43.14133]]}
+  - {name: "Fallen wall of Nineveh, west", from: -611, to: 300, width: 26, height: 3, surface: mound, points: [[36.35595, 43.15047], [36.35781, 43.14890], [36.35901, 43.14783], [36.36548, 43.14245], [36.36720, 43.14150]]}
+  # An older wall around the mound and the first lower town. One stretch of the third millennium was dug; the line is an estimate.
+  - {name: "Old wall of Nineveh", from: -2300, to: -1500, width: 6, height: 6, surface: earth, towers: 40, tower: [2, 7, 2], merlons: 4, around: [36.36300, 43.15100], points: [[36.35600, 43.15080], [36.35850, 43.14830], [36.36180, 43.14600], [36.36560, 43.14320], [36.37060, 43.14900], [36.37010, 43.15620], [36.36480, 43.15790], [36.36250, 43.15520], [36.35850, 43.15530], [36.35700, 43.15450], [36.35600, 43.15080]]}
+  - {name: "Old wall of Nineveh, built again", from: -1270, to: -703, width: 8, height: 8, surface: earth, towers: 36, tower: [3, 8, 2], merlons: 4, around: [36.36300, 43.15100], points: [[36.35600, 43.15080], [36.35850, 43.14830], [36.36180, 43.14600], [36.36560, 43.14320], [36.37060, 43.14900], [36.37010, 43.15620], [36.36480, 43.15790], [36.36250, 43.15520], [36.35850, 43.15530], [36.35700, 43.15450], [36.35600, 43.15080]]}
+  # Stretches built again in our time.
+  - {name: "Rebuilt wall at the Nergal Gate", from: 1967, to: now, width: 6, height: 6, surface: quartzite, towers: 18, tower: [2, 6, 1], merlons: 2, around: [36.35700, 43.16000], points: [[36.37020, 43.14600], [36.37158, 43.14814], [36.37290, 43.15070]]}
+  - {name: "Rebuilt wall at the Adad Gate", from: 1968, to: 2016, width: 6, height: 6, surface: quartzite, towers: 18, tower: [2, 6, 1], merlons: 2, around: [36.35700, 43.16000], points: [[36.37430, 43.15330], [36.37525, 43.15511], [36.37590, 43.15640]]}
+  - {name: "Rebuilt wall at the Mashki Gate", from: 1968, to: 2016, width: 6, height: 6, surface: quartzite, towers: 18, tower: [2, 6, 1], merlons: 2, around: [36.35700, 43.16000], points: [[36.36000, 43.14700], [36.36330, 43.14425]]}
+  - {name: "Rebuilt wall at the Mashki Gate, again", from: 2023, to: now, width: 6, height: 6, surface: quartzite, towers: 18, tower: [2, 6, 1], merlons: 2, around: [36.35700, 43.16000], points: [[36.36080, 43.14635], [36.36240, 43.14500]]}
+  - {name: "Rebuilt wall at the Shamash Gate", from: 1967, to: now, width: 6, height: 6, surface: quartzite, towers: 18, tower: [2, 6, 1], merlons: 2, around: [36.35700, 43.16000], points: [[36.35250, 43.17487], [36.34988, 43.17531], [36.34850, 43.17565]]}
+  - {name: "Rebuilt wall in the north-west", from: 2024, to: now, width: 6, height: 6, surface: quartzite, towers: 18, tower: [2, 6, 1], merlons: 2, around: [36.35700, 43.16000], points: [[36.36720, 43.14150], [36.36970, 43.14530]]}
+  # Mosul. The wall of the governor Sa'id and the caliph Marwan, on an estimated line, torn down by Harun al-Rashid.
+  - {name: "Wall of the Umayyads", from: 702, to: 797, width: 4, height: 7, surface: travertine, towers: 45, tower: [3, 7, 2], merlons: 3, around: [36.34400, 43.13300], points: [[36.34060, 43.13940], [36.33950, 43.13480], [36.34030, 43.12980], [36.34260, 43.12720], [36.34700, 43.12650], [36.35030, 43.12910]]}
+  - {name: "Wall of Sharaf al-Dawla", from: 1081, to: 1133, width: 4, height: 8, surface: travertine, towers: 42, tower: [3, 7, 2], merlons: 3, around: [36.34400, 43.12600], points: [[36.35030, 43.12910], [36.34870, 43.12420], [36.34600, 43.12050], [36.34100, 43.12080], [36.33850, 43.12250], [36.33650, 43.12600], [36.33560, 43.12950], [36.33700, 43.13220], [36.33950, 43.13400], [36.34060, 43.13940]]}
+  # Zengi's larger wall is taken to have run where Niebuhr saw the wall of the Ottomans.
+  - {name: "Wall of the Zengids", from: 1133, to: 1261, width: 5, height: 10, surface: travertine, towers: 45, tower: [4, 9, 3], merlons: 3, around: [36.34400, 43.12600], points: [[36.35560, 43.12215], [36.35300, 43.11860], [36.34900, 43.11720], [36.34400, 43.11600], [36.34000, 43.11800], [36.33720, 43.11950], [36.33580, 43.12130], [36.33570, 43.12520], [36.33450, 43.12780], [36.33370, 43.12980], [36.33420, 43.13100], [36.33600, 43.13220], [36.33880, 43.13340], [36.34010, 43.13520], [36.34070, 43.13750], [36.34050, 43.13990]]}
+  - {name: "Wall of the Zengids by the river", from: 1133, to: 1261, width: 4, height: 8, surface: travertine, towers: 60, tower: [3, 8, 2], merlons: 3, around: [36.34400, 43.12600], points: [[36.34050, 43.13990], [36.34400, 43.13760], [36.34550, 43.13635], [36.34750, 43.13365], [36.35000, 43.13000], [36.35300, 43.12620], [36.35560, 43.12215]]}
+  - {name: "Torn wall", from: 1261, to: 1626, width: 7, height: 2.6, surface: mound, points: [[36.35560, 43.12215], [36.35300, 43.11860], [36.34900, 43.11720], [36.34400, 43.11600], [36.34000, 43.11800], [36.33720, 43.11950], [36.33580, 43.12130], [36.33570, 43.12520], [36.33450, 43.12780], [36.33370, 43.12980], [36.33420, 43.13100], [36.33600, 43.13220], [36.33880, 43.13340], [36.34010, 43.13520], [36.34070, 43.13750], [36.34050, 43.13990]]}
+  - {name: "Wall of the Ottomans", from: 1626, to: 1816, width: 4, height: 8, surface: travertine, towers: 110, tower: [6, 12, 2], merlons: 3, around: [36.34400, 43.12600], points: [[36.35560, 43.12215], [36.35300, 43.11860], [36.34900, 43.11720], [36.34400, 43.11600], [36.34000, 43.11800], [36.33720, 43.11950], [36.33580, 43.12130], [36.33570, 43.12520], [36.33450, 43.12780], [36.33370, 43.12980], [36.33420, 43.13100], [36.33600, 43.13220], [36.33880, 43.13340], [36.34010, 43.13520], [36.34070, 43.13750], [36.34050, 43.13990]]}
+  - {name: "Wall of the Ottomans by the river", from: 1626, to: 1816, width: 3, height: 6, surface: travertine, towers: 160, tower: [3, 8, 2], merlons: 3, around: [36.34400, 43.12600], points: [[36.34050, 43.13990], [36.34400, 43.13760], [36.34550, 43.13635], [36.34750, 43.13365], [36.35000, 43.13000], [36.35300, 43.12620], [36.35560, 43.12215]]}
+  - {name: "Decayed wall of the Ottomans", from: 1816, to: 1915, width: 4, height: 4.5, surface: travertine, points: [[36.35560, 43.12215], [36.35300, 43.11860], [36.34900, 43.11720], [36.34400, 43.11600], [36.34000, 43.11800], [36.33720, 43.11950], [36.33580, 43.12130], [36.33570, 43.12520], [36.33450, 43.12780], [36.33370, 43.12980], [36.33420, 43.13100], [36.33600, 43.13220], [36.33880, 43.13340], [36.34010, 43.13520], [36.34070, 43.13750], [36.34050, 43.13990]]}
+  - {name: "Decayed wall by the river", from: 1816, to: 1900, width: 3, height: 3.5, surface: travertine, points: [[36.34050, 43.13990], [36.34400, 43.13760], [36.34550, 43.13635], [36.34750, 43.13365], [36.35000, 43.13000], [36.35300, 43.12620], [36.35560, 43.12215]]}
+  - {name: "Last of the wall, north", from: 1915, to: now, width: 4, height: 4, surface: travertine, points: [[36.35540, 43.12190], [36.35470, 43.12090]]}
+  - {name: "Last of the wall, Bab al-Baydh", from: 1915, to: 1935, width: 4, height: 4, surface: travertine, points: [[36.33720, 43.11950], [36.33580, 43.12130], [36.33575, 43.12330]]}
+
+# Bridges that are gone. How the Assyrians crossed the moat and the Khosr is told in their texts; places and sizes are estimates.
+bridges:
+  - {name: Bridge of the Royal Road over the Khosr, from: -699, to: -500, at: [36.35967, 43.16147], bearing: 150, length: 50, width: 26, surface: travertine, clear: 4, span: 10}
+  - {name: Bridge below the citadel, from: -699, to: -500, at: [36.35555, 43.15360], bearing: 120, length: 50, width: 18, surface: travertine, clear: 4, span: 10}
+  - {name: Bridge of the road to Dur-Sharrukin, from: -690, to: 1930, at: [36.38254, 43.17027], bearing: 44, length: 44, width: 7, surface: travertine, clear: 3, span: 9}
+  - {name: Bridge over the canal by the Sin Gate, from: -690, to: -450, at: [36.37274, 43.14022], bearing: 155, length: 40, width: 7, surface: travertine, clear: 2.6, span: 9}
+  - {name: Bridge over the canal by the Nergal Gate, from: -690, to: -450, at: [36.37509, 43.14476], bearing: 143, length: 40, width: 8, surface: travertine, clear: 2.6, span: 9}
+  - {name: Bridge at the mouth of the Khosr, from: 750, to: 1934, at: [36.34755, 43.14058], bearing: 65, length: 38, width: 7, surface: travertine, clear: 2.6, span: 9}
+  - {name: Bridge at the Sin Gate, from: -694, to: -450, at: [36.36882, 43.14263], bearing: 138, length: 62, width: 8, surface: travertine, clear: 2.6, span: 10}
+  - {name: Bridge at the Nergal Gate, from: -694, to: -450, at: [36.37208, 43.14757], bearing: 141, length: 62, width: 8, surface: travertine, clear: 2.6, span: 10}
+  - {name: Bridge at the Adad Gate, from: -694, to: -450, at: [36.37561, 43.15427], bearing: 146, length: 62, width: 8, surface: travertine, clear: 2.6, span: 10}
+  - {name: Bridge at the Halahhu Gate, from: -694, to: -450, at: [36.37648, 43.16306], bearing: 47, length: 62, width: 8, surface: travertine, clear: 2.6, span: 10}
+  - {name: Bridge at the Shibaniba Gate, from: -694, to: -450, at: [36.37100, 43.16856], bearing: 54, length: 62, width: 8, surface: travertine, clear: 2.6, span: 10}
+  - {name: Bridge at the Mushlalu Gate, from: -694, to: -450, at: [36.36527, 43.17227], bearing: 67, length: 62, width: 8, surface: travertine, clear: 2.6, span: 10}
+  - {name: Bridge at the Kar-Mulissu Gate, from: -694, to: -450, at: [36.36078, 43.17412], bearing: 73, length: 62, width: 8, surface: travertine, clear: 2.6, span: 10}
+  - {name: Bridge at the Shamash Gate, from: -694, to: -450, at: [36.35043, 43.17606], bearing: 82, length: 62, width: 8, surface: travertine, clear: 2.6, span: 10}
+  - {name: Bridge at the Halzi Gate, from: -694, to: -450, at: [36.34328, 43.17765], bearing: 80, length: 62, width: 8, surface: travertine, clear: 2.6, span: 10}
+  - {name: Bridge at the Assur Gate, from: -694, to: -450, at: [36.33584, 43.17628], bearing: 179, length: 62, width: 8, surface: travertine, clear: 2.6, span: 10}
+  - {name: Bridge of boats, from: 750, to: 1100, at: [36.34610, 43.13780], bearing: 59, length: 300, width: 6, surface: wood, clear: 1.4, span: 9}
+  - {name: Bridge of boats of the Zengids, from: 1100, to: 1261, at: [36.34610, 43.13780], bearing: 59, length: 300, width: 6, surface: wood, clear: 1.4, span: 9}
+  - {name: Bridge of boats of the Ottomans, from: 1535, to: 1934, at: [36.34610, 43.13780], bearing: 59, length: 300, width: 6, surface: wood, clear: 1.4, span: 9}
+# Today's bridges by the name that OpenStreetMap gives them. The second one's year is told, that of the iron bridge is
+# known only as the time of the British mandate, and the others are estimates.
+bridge_years:
+  الجسر الحديدي القديم: 1934
+  الجسر الحجري: 1934
+  جسر الحرية: 1958
+  الجسر الثالث: 1980
+  الجسر الرابع: 1985
+  الجسر الخامس: 1997
+  جسر السويس: 1960
+  جسر المثنى: 1980
+  مجسر سنحاريب: 2013
+  شارع 19: 1980
+  جسر السكر: 1980
+# All five bridges over the Tigris were broken in the war. When each was mended is an estimate.
+broken: {names: [الجسر الحديدي القديم, جسر الحرية, الجسر الثالث, الجسر الرابع, الجسر الخامس], from: 2016, to: 2018}
+aqueducts: []
+
+# Streets that are gone. Houses keep off them. The Royal Road is known from Sennacherib's texts and marker stones, between the
+# Nergal Gate and the citadel; every other line inside the walls is an estimate that joins gates and mounds.
+streets:
+  - {name: "Royal Road", from: -699, to: -560, width: 28, surface: stone, points: [[36.37155, 43.14810], [36.36900, 43.14950], [36.36580, 43.15150], [36.36420, 43.15390], [36.36430, 43.15620], [36.36330, 43.15860], [36.36130, 43.16030], [36.35920, 43.16180], [36.35560, 43.16300], [36.35150, 43.16400], [36.34990, 43.16400]]}
+  - {name: "Street of the Adad Gate", from: -1200, to: -560, width: 10, surface: earth, points: [[36.37505, 43.15474], [36.37100, 43.15420], [36.36750, 43.15300], [36.36580, 43.15150]]}
+  - {name: "Street of the Mashki Gate", from: -1200, to: 300, width: 10, surface: earth, points: [[36.36160, 43.14567], [36.36350, 43.14850], [36.36520, 43.15100], [36.36580, 43.15150]]}
+  - {name: "Street to the Halahhu Gate", from: -698, to: -560, width: 14, surface: earth, points: [[36.36580, 43.15150], [36.36900, 43.15480], [36.37200, 43.15800], [36.37602, 43.16245]]}
+  - {name: "Street to the Shibaniba Gate", from: -698, to: -560, width: 12, surface: earth, points: [[36.36460, 43.15800], [36.36700, 43.16150], [36.37060, 43.16788]]}
+  - {name: "Street of the Shamash Gate", from: -698, to: -560, width: 18, surface: stone, points: [[36.35560, 43.15350], [36.35350, 43.15800], [36.35220, 43.16300], [36.35120, 43.16900], [36.35034, 43.17523]]}
+  - {name: "Street of the Kar-Mulissu Gate", from: -698, to: -560, width: 10, surface: earth, points: [[36.35920, 43.16180], [36.35900, 43.16600], [36.36058, 43.17332]]}
+  - {name: "Street of the Halzi Gate", from: -698, to: -560, width: 12, surface: earth, points: [[36.34870, 43.16400], [36.34700, 43.16800], [36.34500, 43.17200], [36.34316, 43.17683]]}
+  - {name: "Street of the Assur Gate", from: -698, to: -560, width: 12, surface: earth, points: [[36.34700, 43.16800], [36.34300, 43.17050], [36.34000, 43.17200], [36.33652, 43.17627]]}
+  - {name: "Street of the Handuri Gate", from: -698, to: -560, width: 10, surface: earth, points: [[36.34003, 43.16683], [36.34150, 43.16900], [36.34300, 43.17050]]}
+  - {name: "Street along the western wall", from: -698, to: -560, width: 8, surface: earth, points: [[36.35404, 43.15260], [36.35110, 43.15580], [36.34930, 43.15800]]}
+  - {name: "Street of the new northern town", from: -698, to: -560, width: 8, surface: earth, points: [[36.36950, 43.14450], [36.37100, 43.14950], [36.37280, 43.15400]]}
+  - {name: "Street of the north-eastern town", from: -698, to: -560, width: 8, surface: earth, points: [[36.37300, 43.16150], [36.36900, 43.16250], [36.36550, 43.16500], [36.36250, 43.16800]]}
+  - {name: "Street of the south-eastern town", from: -698, to: -560, width: 8, surface: earth, points: [[36.35850, 43.17000], [36.35120, 43.16900], [36.34500, 43.17200], [36.33900, 43.17500]]}
+  # The roads to the cities around, on estimated lines.
+  - {name: "Road to Arbela", from: -1800, to: 1930, width: 7, surface: earth, points: [[36.35034, 43.17523], [36.35048, 43.17647], [36.34980, 43.18400], [36.34700, 43.21000], [36.34300, 43.24000], [36.33800, 43.29200]]}
+  - {name: "Road to Dur-Sharrukin", from: -1200, to: 1930, width: 7, surface: earth, points: [[36.37602, 43.16245], [36.37671, 43.16336], [36.38400, 43.17200], [36.40000, 43.18600], [36.42500, 43.20200], [36.46800, 43.21200]]}
+  - {name: "Road to Kalhu", from: -1200, to: 1930, width: 7, surface: earth, points: [[36.34316, 43.17683], [36.34334, 43.17806], [36.33500, 43.18600], [36.31200, 43.19400], [36.28500, 43.21000], [36.24200, 43.23500]]}
+  - {name: "Road up the river", from: -1200, to: 1930, width: 7, surface: earth, points: [[36.36832, 43.14319], [36.36907, 43.14235], [36.38000, 43.13600], [36.39800, 43.12600], [36.42500, 43.11000], [36.46800, 43.09000]]}
+  - {name: "Road from the Nergal Gate", from: -698, to: 300, width: 8, surface: earth, points: [[36.37155, 43.14810], [36.37233, 43.14731], [36.37700, 43.14300], [36.38600, 43.13250]]}
+  - {name: "Road from the ford to the west", from: -1200, to: 300, width: 6, surface: earth, points: [[36.35400, 43.14000], [36.35200, 43.12500], [36.35000, 43.09500], [36.34200, 43.05000], [36.33800, 43.00800]]}
+  - {name: "Road from Mosul to Sinjar", from: 640, to: 1930, width: 7, surface: earth, points: [[36.34430, 43.11580], [36.34600, 43.09500], [36.34200, 43.05000], [36.33800, 43.00800]]}
+  - {name: "Road from Mosul to Baghdad", from: 640, to: 1930, width: 7, surface: earth, points: [[36.33370, 43.13000], [36.32000, 43.13400], [36.29500, 43.13800], [36.26500, 43.14500], [36.24000, 43.15000]]}
+  - {name: "Road from Mosul up the river", from: 640, to: 1930, width: 7, surface: earth, points: [[36.35300, 43.11860], [36.36000, 43.10500], [36.36500, 43.08500], [36.37800, 43.05500], [36.38800, 43.00800]]}
+  - {name: "Road from the bridge to Nebi Yunus", from: 750, to: 1930, width: 7, surface: earth, points: [[36.34750, 43.14050], [36.34900, 43.14600], [36.34950, 43.15400], [36.34940, 43.16000], [36.35034, 43.17523]]}
+  - {name: "Road from the bridge to Kuyunjik", from: 1535, to: 1930, width: 5, surface: earth, points: [[36.34750, 43.14050], [36.35150, 43.14500], [36.35330, 43.14950]]}
+  # The two main streets of Mosul inside the walls, older than the cuts of the 20th century. Their lines are estimates.
+  - {name: "Street of the bridge", from: 645, to: 1935, width: 6, surface: earth, points: [[36.34520, 43.13630], [36.34400, 43.13380], [36.34220, 43.12980], [36.34080, 43.12500], [36.34150, 43.12000], [36.34420, 43.11640]]}
+  - {name: "Street to the Great Mosque", from: 1172, to: 1935, width: 5, surface: earth, points: [[36.34220, 43.12980], [36.34300, 43.12750], [36.34550, 43.12450], [36.34900, 43.12100], [36.35200, 43.11900]]}
+  - {name: "Street to the new gate", from: 1133, to: 1935, width: 5, surface: earth, points: [[36.34220, 43.12980], [36.33900, 43.12850], [36.33570, 43.12630]]}
+
+# Names on the map.
+quarters:
+  - {name: Tigris, at: [36.36200, 43.14050], kind: water, from: -6000, to: 300}
+  - {name: Tigris, at: [36.35200, 43.12900], kind: water, from: 300, to: now}
+  - {name: Khosr, at: [36.35960, 43.16600], kind: water, from: -6000, to: now}
+  - {name: Kuyunjik, at: [36.35880, 43.15380], kind: hill, from: -611, to: now}
+  - {name: Citadel, at: [36.35880, 43.15380], kind: hill, from: -1800, to: -611}
+  - {name: Nebi Yunus, at: [36.34890, 43.16250], kind: hill, from: 1365, to: now}
+  - {name: Lower town, at: [36.36600, 43.14950], kind: quarter, from: -1250, to: -611}
+  - {name: Workshops, at: [36.36950, 43.14700], kind: quarter, from: -690, to: -611}
+  - {name: Ruins of Nineveh, at: [36.36650, 43.16000], kind: hill, from: -611, to: now}
+  - {name: Mosul, at: [36.34400, 43.12900], kind: quarter, from: 641, to: 1920}
+  - {name: Old city, at: [36.34130, 43.12950], kind: quarter, from: 1920, to: now}
+  - {name: The Maydan, at: [36.34600, 43.13350], kind: quarter, from: 1135, to: now}
+  - {name: Bab al-Tob, at: [36.34180, 43.13800], kind: quarter, from: 1700, to: now}
+  - {name: Bab Sinjar, at: [36.34480, 43.11680], kind: quarter, from: 1230, to: now}
+  - {name: Bab al-Jadid, at: [36.33600, 43.12620], kind: quarter, from: 1700, to: now}
+  - {name: Dawasa, at: [36.33450, 43.13700], kind: quarter, from: 1925, to: now}
+  - {name: Hayy al-Zuhur, at: [36.36950, 43.17900], kind: quarter, from: 1965, to: now}
+  - {name: Hayy al-Muhandisin, at: [36.36527, 43.13794], kind: quarter, from: 1965, to: now}
+  - {name: Nergal quarter, at: [36.37223, 43.14638], kind: quarter, from: 1975, to: now}
+  - {name: Forest of Mosul, at: [36.37000, 43.12000], kind: quarter, from: 1960, to: now}
+  - {name: University, at: [36.37900, 43.14700], kind: quarter, from: 1967, to: now}
+  - {name: Airport, at: [36.30737, 43.14852], kind: quarter, from: 1925, to: now}
+  - {name: Tell Arpachiyah, at: [36.37139, 43.19778], kind: hill, from: -6000, to: now}

@@ -980,6 +980,18 @@ export type Shape =
       kind: 'zedi'; base: number; height: number; terraces?: number; form?: 'bell' | 'bulb' | 'dome' | 'gourd'; sides?: 4 | 5; corners?: boolean; foot?: number; round?: number;
       surface?: 'brick' | 'white' | 'worn' | 'gold'; foundation?: 'brick' | 'white' | 'worn' | 'gold';
     }
+  /**
+   * Nineveh and Mosul (nineveh.ts). A palace, temple or gate of the Assyrians: Babylon's rooms around `courts`, or a `gate` of two towers,
+   * on a `foot` of dressed stone so many metres high, with winged bulls `bulls` metres high at the door.
+   */
+  | {
+      kind: 'assyrian'; width: number; depth: number; height: number; courts?: [x: number, y: number, width: number, depth: number][]; door?: number;
+      gate?: boolean; foot?: number; bulls?: number; plain?: boolean; roofless?: boolean;
+    }
+  /** The leaning minaret of Mosul: a square foot up to `base`, and a round shaft `diameter` across with bands of patterned brick up to `height`, which leans `lean` metres to the left of its front. */
+  | { kind: 'hadba'; width: number; depth: number; base: number; diameter: number; height: number; lean?: number }
+  /** A tomb: a cube of brick up to `wall` under a tall roof of `sides` sides up to `height`, with a band of blue `tiles`. */
+  | { kind: 'mawsili'; width: number; depth: number; wall: number; height: number; sides?: number; tiles?: boolean }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';
