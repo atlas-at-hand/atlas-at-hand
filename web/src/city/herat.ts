@@ -3,9 +3,10 @@
 // landmarks.ts calls them. The mosques, schools and cisterns are iwan shapes of isfahan.ts. Sizes are those of the recipe in
 // content/herat/landmarks.yaml.
 
+import { LIMESTONE, STONE_ROOF } from './aleppo';
 import { type Colour, MATERIAL, patterned, type Surface } from './materials';
 import type { Look, Shape } from './model';
-import { circle, dice, type Solids } from './solids';
+import { circle, dice, rectangle, type Solids } from './solids';
 
 type Of<K extends Shape['kind']> = Extract<Shape, { kind: K }>;
 
@@ -20,9 +21,10 @@ const LOZENGES: Surface = { material: MATERIAL.carved, colour: [146, 152, 142], 
 
 /**
  * The citadel: walls along `trace` around high ground, from `drop` metres below it to `height` above it, and round `towers` of fired
- * brick with merlons that stand out of them. As a ruin the walls and the towers are lower and broken.
+ * brick with merlons that stand out of them. As a ruin the walls and the towers are lower and broken. In `stone` the towers are square.
  */
-export function arg(out: Solids, { trace, towers, drop, height }: Of<'arg'>, look: Look): void {
+export function arg(out: Solids, { trace, towers, drop, height, stone }: Of<'arg'>, look: Look): void {
+  const [wall, face, top_] = stone ? [LIMESTONE, LIMESTONE, STONE_ROOF] : [EARTH, BRICK, ROOF];
   const ruin = look === 'ruin';
   const random = dice(trace.length * 17 + 5);
   let along = 0;
@@ -37,15 +39,15 @@ export function arg(out: Solids, { trace, towers, drop, height }: Of<'arg'>, loo
       const [t0, t1] = [k / steps, (k + 1) / steps];
       const top = ruin ? height * (random() * 0.9 - 0.3) : height;
       const [p, q, ip, iq] = [at(t0, 0), at(t1, 0), at(t0, -2.2), at(t1, -2.2)];
-      out.wall(p, q, -drop, top, patterned(EARTH, MATERIAL.blocks, 1, 1), along + length * t0);
-      out.quad([...p, top], [...q, top], [...iq, top], [...ip, top], ROOF);
-      out.wall(iq, ip, -2, top, EARTH);
-      if (ruin) out.wall(ip, p, -2, top, EARTH).wall(q, iq, -2, top, EARTH);
+      out.wall(p, q, -drop, top, patterned(wall, MATERIAL.blocks, 1, 1), along + length * t0);
+      out.quad([...p, top], [...q, top], [...iq, top], [...ip, top], top_);
+      out.wall(iq, ip, -2, top, wall);
+      if (ruin) out.wall(ip, p, -2, top, wall).wall(q, iq, -2, top, wall);
       else {
         const teeth = Math.max(1, Math.round(length / steps / 2.6));
         for (let n = 0; n < teeth; n++) {
           const [x, y] = at(t0 + ((t1 - t0) * (n + 0.5)) / teeth, -0.4);
-          out.box(x, y, 1, 1, top, top + 1.2, EARTH);
+          out.box(x, y, 1, 1, top, top + 1.2, wall);
         }
       }
     }
@@ -54,11 +56,16 @@ export function arg(out: Solids, { trace, towers, drop, height }: Of<'arg'>, loo
   for (const [x, y, diameter, tall] of towers) {
     const r = diameter / 2;
     const top = ruin ? tall * (0.1 + random() * 0.4) : tall;
-    out.round(x, y, -drop, top, r * 1.1, r * 0.94, BRICK, 18).disc(x, y, top, r * 0.94, ROOF, 18);
+    if (stone) {
+      out.box(x, y, diameter, diameter, -drop, top, face, top_);
+      if (!ruin) for (const [px, py] of rectangle(x, y, diameter - 1, diameter - 1).flatMap(([ax, ay], i, ring) => [0, 1 / 3, 2 / 3].map((t) => [ax + (ring[(i + 1) % 4]![0] - ax) * t, ay + (ring[(i + 1) % 4]![1] - ay) * t] as const))) out.box(px, py, 1, 1, top, top + 1.3, face);
+      continue;
+    }
+    out.round(x, y, -drop, top, r * 1.1, r * 0.94, face, 18).disc(x, y, top, r * 0.94, top_, 18);
     if (ruin) continue;
     // A band of patterned brick below the merlons.
-    out.round(x, y, top - 2.6, top - 1, r * 0.98, r * 0.98, patterned(BRICK, MATERIAL.carved, 0.9, 1.1), 18);
-    for (const [px, py] of circle(x, y, r * 0.84, Math.max(8, Math.round(r * 2)))) out.box(px, py, 0.9, 0.9, top, top + 1.2, BRICK);
+    out.round(x, y, top - 2.6, top - 1, r * 0.98, r * 0.98, patterned(face, MATERIAL.carved, 0.9, 1.1), 18);
+    for (const [px, py] of circle(x, y, r * 0.84, Math.max(8, Math.round(r * 2)))) out.box(px, py, 0.9, 0.9, top, top + 1.2, face);
   }
 }
 

@@ -230,6 +230,10 @@ const STYLES: Style[] = [
   style(MATERIAL.plain, 0, 0, some('#ece6d8', '#e5dece', '#f0ebdf', '#ddd4c1', '#e9e1d0'), {
     tiled: 100, roof: MATERIAL.plain, roofs: some('#ebe5d7', '#e2dac9', '#efe9dc', '#dcd2be'), flats: some('#e2dac8', '#d8cfbb'),
   }),
+  // minoan (the town houses of Knossos: plaster in pale and warm colours between beams of timber, two or three floors under flat
+  // roofs, as on the plaques of the Town Mosaic)
+  style(MATERIAL.timber, 2.8, 3, some('#e2d2ae', '#d9c49a', '#e8dcc0', '#d2b888', '#dcb898', '#cfb48c', '#e4d6b8'),
+    { flats: some('#bfa983', '#b39d78', '#c8b48f', '#ab9570') }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, of a tree, and of a house drawn as a block. */

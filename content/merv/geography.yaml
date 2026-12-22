@@ -1,0 +1,276 @@
+# The canals, the walls, the towns and the villages of Merv through time. Places are latitude and longitude. The ramparts of Erk Kala, Gyaur
+# Kala, Sultan Kala with its suburbs and Shahriyar Ark follow the lines in OpenStreetMap, and Abdullah Khan Kala the outline of its moat.
+# The gates of Gyaur Kala, the old canals, the town of Shaim Kala, the shares of built land and the villages before ours are estimates and
+# can be wrong by a hundred metres or more. Today's houses come from Overture Maps.
+
+# The land that the Murghab and its canals water. The sands of the Karakum begin in the north-east.
+valley: [[37.54300, 62.03255], [37.54300, 62.32745], [37.65091, 62.32766], [37.67794, 62.28227], [37.70494, 62.25389], [37.74542, 62.23687], [37.77691, 62.21413], [37.77682, 62.03209]]
+# Where the orchards stand thickest: around Sultan Kala.
+middle: [37.65730, 62.16069]
+
+river:
+  # The key keeps the name of the code it uses (damascus/river.py). The Murghab crosses the south-west of the square. It has moved
+  # its bed over the centuries, and here it keeps today's at all dates.
+  barada: {names: [Murgap, Murghab, Murgab], width: 45}
+  widths: {river: 38, canal: 13, drain: 11, stream: 10, ditch: 9}
+  # Today's canals and drains belong to the works of the Tsar's estate, finished in 1895, and of the Soviet time. The Karakum Canal reached the
+  # Murghab in 1958. The ponds are younger, a guess.
+  modern_from: 1895
+  karakum: {from: 1959, ids: [w226396800, w226425589, w1158537717], width: 60}
+  ponds_from: 1960
+  # The four canals of the medieval geographers, which parted at a round pool one league south of the town. Majan ran through Sultan Kala, where a ridge of
+  # silt marks it, and Hurmuzfarra west of it, along another ridge. Razik entered Gyaur Kala, and As'adi ran on the east. Their
+  # courses outside the ridges, the place of the pool and all years are estimates. The Mongols broke the dam in 1221.
+  canals:
+    - {name: Canal from the dam, from: -540, to: 1221, width: 22, points: &dam [[37.54308, 62.15051], [37.56557, 62.16071], [37.58805, 62.17092], [37.60064, 62.17432]]}
+    - {name: Majan, from: -250, to: 1221, width: 12, points: &majan [[37.60064, 62.17432], [37.61503, 62.17319], [37.62852, 62.17262], [37.64021, 62.17205], [37.65033, 62.16830], [37.65586, 62.16603], [37.66000, 62.16512], [37.66450, 62.16441], [37.67421, 62.16273], [37.68266, 62.16239], [37.69597, 62.16068], [37.71845, 62.15840], [37.74094, 62.15612], [37.77691, 62.15383]]}
+    - {name: Hurmuzfarra, from: -100, to: 1221, width: 11, points: [[37.60064, 62.17432], [37.62133, 62.16524], [37.63841, 62.16013], [37.64696, 62.15444], [37.65370, 62.15024], [37.65820, 62.14956], [37.66269, 62.14910], [37.66809, 62.14751], [37.67528, 62.14250], [37.69147, 62.13795], [37.72294, 62.13225], [37.75891, 62.12767]]}
+    - {name: Razik, from: -540, to: 1221, width: 11, points: [[37.60064, 62.17432], [37.61863, 62.17716], [37.63662, 62.17852], [37.64831, 62.17966], [37.65281, 62.17989], [37.65685, 62.17955], [37.66000, 62.17938], [37.66243, 62.17915], [37.66719, 62.17841], [37.67169, 62.17705], [37.67574, 62.17659], [37.68878, 62.17807], [37.71396, 62.18227], [37.74094, 62.18569], [37.76342, 62.18683]]}
+    - {name: Razik in Gyaur Kala, from: -280, to: 1000, width: 6, points: [[37.66216, 62.17915], [37.66214, 62.18068], [37.66247, 62.18454], [37.66423, 62.18795], [37.66504, 62.19113]]}
+    - {name: "As'adi", from: -200, to: 1221, width: 11, points: [[37.60064, 62.17432], [37.61324, 62.18795], [37.63122, 62.19930], [37.64921, 62.20340], [37.66180, 62.20397], [37.67349, 62.20386], [37.69147, 62.20841], [37.71395, 62.21411], [37.74093, 62.21980]]}
+    # After the Mongols: the dam and the canals that Shah Rukh had made anew in 1409, until the emir of Bukhara broke the dam in the 1780s.
+    # Their courses follow the old ones and today's mapped moat, as estimates.
+    - {name: Canal of Shah Rukh, from: 1409, to: 1788, width: 20, points: [[37.54308, 62.15051], [37.56557, 62.16071], [37.58805, 62.16979], [37.60604, 62.16865], [37.62133, 62.16467], [37.62798, 62.16490], [37.63320, 62.16603], [37.63752, 62.16694], [37.64741, 62.16864]]}
+    # The small canals of the Tekes, of which only the line is a guess after the old ones.
+    - {name: Canal of the Tekes, from: 1857, to: 1895, width: 13, points: *dam}
+    - {name: Canal of the Tekes in the north, from: 1857, to: 1895, width: 10, points: [[37.60064, 62.17432], [37.61503, 62.18681], [37.63302, 62.20612], [37.65550, 62.20953], [37.68248, 62.21068], [37.71395, 62.21297]]}
+
+walls:
+  # Erk Kala, the first town: an earthen rampart about 60 metres thick at its foot. As a ruin it still stands some 25 metres high.
+  - {name: Rampart of Erk Kala, from: -540, to: 950, width: 58, height: 15, surface: loess, joined: true, ditch: 14,
+     parts: &erk [[[37.67162, 62.19113], [37.67120, 62.19000], [37.67068, 62.18969], [37.66925, 62.18945], [37.66861, 62.18966], [37.66793, 62.19029], [37.66765, 62.19115], [37.66760, 62.19218]], [[37.66767, 62.19257], [37.66844, 62.19403], [37.66913, 62.19453], [37.67061, 62.19470], [37.67137, 62.19433], [37.67191, 62.19369], [37.67231, 62.19283], [37.67238, 62.19232], [37.67223, 62.19174], [37.67162, 62.19113]]]}
+  - {name: Walls of Erk Kala, from: -540, to: 950, width: 8, height: 25, surface: earth, joined: true, towers: 40, tower: [9, 9, 2], merlons: 3, around: [37.66991, 62.19209], parts: *erk}
+  - {name: Rampart of Erk Kala, from: 950, to: now, width: 72, height: 24, surface: loess, joined: true, parts: *erk}
+  # Gyaur Kala, the square city that Antiochus I laid out about 280 BCE, with some hundred towers. The wall was made higher and thicker several
+  # times. The Sasanian phase is drawn from 240 on.
+  - {name: First walls of Gyaur Kala, from: -280, to: 240, width: 9, height: 11, surface: earth, joined: true, towers: 70, tower: [10, 12, 2], merlons: 3, ditch: 16, around: [37.66270, 62.19079],
+     parts: &gyaur [[[37.66255, 62.17972], [37.66310, 62.17968], [37.66670, 62.17906], [37.66710, 62.17945], [37.66863, 62.17940], [37.67178, 62.18373], [37.67150, 62.18682]], [[37.67148, 62.18718], [37.67123, 62.18960]], [[37.67135, 62.19477], [37.67106, 62.20201], [37.66257, 62.20135]], [[37.66228, 62.20132], [37.65352, 62.20061], [37.65385, 62.19119]], [[37.65386, 62.19083], [37.65423, 62.18186], [37.65477, 62.18120], [37.65526, 62.18097], [37.66178, 62.17977], [37.66228, 62.17974]]]}
+  - {name: Bank of the walls of Gyaur Kala, from: 240, to: 950, width: 34, height: 8, surface: loess, joined: true, ditch: 16, parts: *gyaur}
+  - {name: Walls of Gyaur Kala, from: 240, to: 950, width: 10, height: 18, surface: earth, joined: true, towers: 70, tower: [12, 12, 2], merlons: 3, around: [37.66270, 62.19079], parts: *gyaur}
+  - {name: Rampart of Gyaur Kala, from: 950, to: now, width: 48, height: 13, surface: loess, joined: true, parts: *gyaur}
+  # Sultan Kala: first a hollow wall of 8 to 9 metres with galleries inside, from about 1080, then made solid and thicker in the middle of the 12th century.
+  - {name: Walls of Malik Shah, from: 1080, to: 1150, width: 4, height: 8.5, surface: earth, joined: true, towers: 26, tower: [6, 7, 1], merlons: 3, ditch: 10, around: [37.66450, 62.16637],
+     parts: &sultan [[[37.66267, 62.15521], [37.66649, 62.15462], [37.66714, 62.15409], [37.66948, 62.15355], [37.67035, 62.15460], [37.67160, 62.15409], [37.67300, 62.15455], [37.67314, 62.15514], [37.67377, 62.15584], [37.67451, 62.15743], [37.67481, 62.15903], [37.67417, 62.15928], [37.67431, 62.16021], [37.67410, 62.16091], [37.67418, 62.16260]], [[37.67421, 62.16340], [37.67427, 62.16462], [37.67415, 62.16510], [37.67365, 62.16575], [37.67355, 62.16650], [37.67377, 62.16748], [37.67377, 62.16802]], [[37.67202, 62.17436], [37.66708, 62.17686], [37.66612, 62.17678], [37.66259, 62.17805]], [[37.66230, 62.17815], [37.66085, 62.17864], [37.65954, 62.17855], [37.65828, 62.17796], [37.65849, 62.17514], [37.65793, 62.17440], [37.65731, 62.17412], [37.65725, 62.17359], [37.65647, 62.17262], [37.65659, 62.17171], [37.65585, 62.16754], [37.65586, 62.16666]], [[37.65587, 62.16591], [37.65588, 62.16539], [37.65546, 62.16392], [37.65616, 62.16320], [37.65599, 62.16139], [37.65623, 62.16110], [37.65576, 62.15805], [37.65800, 62.15754], [37.66010, 62.15611], [37.66238, 62.15523]]]}
+  - {name: Walls of Sultan Kala, from: 1150, to: 1221, width: 7, height: 9.5, surface: earth, joined: true, towers: 26, tower: [6, 8, 1.5], merlons: 3, ditch: 12, around: [37.66450, 62.16637], parts: *sultan}
+  - {name: Bank of the walls of Sultan Kala, from: 1221, to: now, width: 17, height: 3, surface: loess, joined: true, parts: *sultan}
+  - {name: Ruined walls of Sultan Kala, from: 1221, to: now, width: 3.4, height: 5, surface: earth, joined: true, towers: 26, tower: [5, 6, 0.6], around: [37.66450, 62.16637], parts: *sultan}
+  # The walls round the northern and the southern suburb, from the 12th century.
+  - {name: Walls of the suburbs, from: 1130, to: 1221, width: 5, height: 8, surface: earth, joined: true, towers: 30, tower: [6, 7, 1], merlons: 3, ditch: 10, around: [37.66450, 62.16637],
+     parts: &suburbs [[[37.66714, 62.15409], [37.67234, 62.15264], [37.67303, 62.15277], [37.67591, 62.15530], [37.67838, 62.15597], [37.67938, 62.15666], [37.68268, 62.16210], [37.68268, 62.16232]], [[37.68267, 62.16311], [37.68267, 62.16333], [37.68232, 62.16518], [37.68174, 62.16692], [37.68032, 62.16784], [37.67852, 62.16976], [37.67622, 62.17103], [37.67463, 62.17177]], [[37.65828, 62.17796], [37.65554, 62.17733], [37.65184, 62.17510], [37.65067, 62.17133], [37.65039, 62.16889]], [[37.65025, 62.16810], [37.64971, 62.16598], [37.64956, 62.16455], [37.64918, 62.16116], [37.65098, 62.16004], [37.65117, 62.15902], [37.65301, 62.15772], [37.65426, 62.15833], [37.65509, 62.15822], [37.65576, 62.15805]]]}
+  - {name: Bank of the suburb walls, from: 1221, to: now, width: 14, height: 2.6, surface: loess, joined: true, parts: *suburbs}
+  # Shahriyar Ark, the citadel in the north-east corner of Sultan Kala, with a wall of its own.
+  - {name: Walls of Shahriyar Ark, from: 1085, to: 1500, width: 4, height: 9, surface: earth, joined: true, towers: 28, tower: [6, 7, 1], merlons: 3, around: [37.67241, 62.17125],
+     parts: &ark [[[37.67027, 62.17216], [37.67022, 62.17179], [37.67030, 62.17046], [37.67094, 62.16946], [37.67193, 62.16877], [37.67312, 62.16833], [37.67337, 62.16804], [37.67475, 62.16801], [37.67463, 62.17177], [37.67376, 62.17221], [37.67214, 62.17403], [37.67202, 62.17436], [37.67061, 62.17505], [37.67037, 62.17399], [37.67047, 62.17309], [37.67033, 62.17250]]]}
+  - {name: Bank of the walls of Shahriyar Ark, from: 1500, to: now, width: 13, height: 2.6, surface: loess, joined: true, parts: *ark}
+  - {name: Ruined walls of Shahriyar Ark, from: 1500, to: now, width: 3, height: 5, surface: earth, joined: true, towers: 28, tower: [5, 6, 0.6], around: [37.67241, 62.17125], parts: *ark}
+  # Abdullah Khan Kala, the walled town of Shah Rukh, with 44 towers and a moat.
+  - {name: Walls of Abdullah Khan Kala, from: 1409, to: 1789, width: 5, height: 9, surface: earth, joined: true, towers: 62, tower: [9, 10, 1.5], merlons: 3, ditch: 26, around: [37.63086, 62.16422],
+     parts: &abdullah [[[37.63221, 62.16769], [37.62955, 62.16952], [37.62647, 62.16287], [37.62914, 62.16096]], [[37.62942, 62.16075], [37.63199, 62.15891], [37.63521, 62.16561], [37.63250, 62.16749]]]}
+  - {name: Bank of the walls of Abdullah Khan Kala, from: 1789, to: now, width: 13, height: 2.4, surface: loess, joined: true, ditch: 18, parts: *abdullah}
+  - {name: Ruined walls of Abdullah Khan Kala, from: 1789, to: now, width: 3.4, height: 5.5, surface: earth, joined: true, towers: 62, tower: [7, 8, 0.8], around: [37.63086, 62.16422], parts: *abdullah}
+  # The town of Bairam Ali Khan, who ruled from 1781 or 1782, against the south-west side of Abdullah Khan Kala. The line follows pieces in OpenStreetMap, and its north-western side is an estimate.
+  - {name: Walls of Bairam Ali Khan Kala, from: 1782, to: 1789, width: 4, height: 8, surface: earth, joined: true, towers: 60, tower: [8, 8, 1], merlons: 3, ditch: 14, around: [37.62789, 62.15877],
+     parts: &bairam [[[37.63199, 62.15891], [37.62967, 62.15460], [37.62688, 62.15661]], [[37.62658, 62.15682], [37.62381, 62.15881], [37.62647, 62.16287]]]}
+  - {name: Ruined walls of Bairam Ali Khan Kala, from: 1789, to: 1960, width: 3, height: 4, surface: earth, joined: true, towers: 60, tower: [6, 6, 0.6], around: [37.62789, 62.15877], parts: *bairam}
+
+aqueducts: []
+bridges: []
+bridge_years: {}
+
+# Alexander, Antiochus, the Arabs, Abu Muslim's city, the Seljuk walls, the Oghuz, the Mongols and Shah Rukh: houses changed with each.
+turns: [-328, -280, 651, 748, 1080, 1153, 1221, 1409, 1789]
+# The bazaar streets: along the Majan and from the west gate to the east gate of Sultan Kala, from gate to gate in Gyaur Kala, and through Abdullah Khan Kala.
+# Houses stand closest along them.
+spines:
+  - [[37.65038, 62.16887], [37.65586, 62.16660], [37.66000, 62.16566], [37.66450, 62.16498], [37.67421, 62.16330], [37.68266, 62.16295]]
+  - [[37.66252, 62.15522], [37.66297, 62.16228], [37.66270, 62.16978], [37.66245, 62.17809]]
+  - [[37.66241, 62.17972], [37.66256, 62.19091], [37.66243, 62.20132]]
+  - [[37.67149, 62.18700], [37.66256, 62.19091], [37.65386, 62.19101]]
+  - [[37.63235, 62.16759], [37.62928, 62.16085]]
+# The reservoirs of the quarters of Sultan Kala. Some were 50 to 100 metres across. These smaller ones are placed by rule, and their years are estimates.
+pools: {every: 270, dug: [820, 1150], filled: [1221, 1225]}
+
+# Towns and quarters with the share of their lots that were built on in each year. Between two years the share runs
+# straight. A place belongs to the first quarter that holds it. `style` is how their houses looked (samarkand/fabric.py).
+# All shares are estimates.
+towns:
+  - {name: Erk Kala, style: sogdian, walled: true, ruins: [860, 1200], levels: [[-560, 0.3], [-520, 0.6], [-329, 0.6], [-284, 0.3], [-260, 0.6], [300, 0.65], [650, 0.6], [750, 0.35], [860, 0.1], [950, 0]],
+     area: [[37.67197, 62.19192], [37.67208, 62.19235], [37.67203, 62.19269], [37.67167, 62.19344], [37.67120, 62.19400], [37.67057, 62.19431], [37.66923, 62.19415], [37.66866, 62.19374], [37.66791, 62.19245], [37.66796, 62.19123], [37.66819, 62.19052], [37.66874, 62.19000], [37.66928, 62.18983], [37.67060, 62.19005], [37.67100, 62.19031]]}
+  # Gyaur Kala: houses stood closest on the mounds along the streets that cross at its middle. Before 280 BCE a few stood here outside the walls of Erk Kala.
+  - {name: Gyaur Kala, style: sogdian, walled: true, ruins: [900, 1250], levels: [[-560, 0.03], [-284, 0.06], [-260, 0.3], [-100, 0.45], [100, 0.62], [300, 0.72], [500, 0.7], [651, 0.62], [750, 0.45], [820, 0.24], [900, 0.1], [1000, 0.02], [1050, 0]],
+     area: [[37.66719, 62.17996], [37.66719, 62.20119], [37.65946, 62.20057], [37.65946, 62.18071], [37.66659, 62.17960], [37.66697, 62.17997]]}
+  - {name: Gyaur Kala by the walls, style: sogdian, walled: true, levels: [[-560, 0.01], [-284, 0.02], [-260, 0.1], [100, 0.28], [500, 0.32], [650, 0.27], [750, 0.14], [850, 0.04], [950, 0]],
+     area: [[37.66697, 62.17997], [37.66846, 62.17992], [37.67136, 62.18390], [37.67086, 62.18922], [37.66928, 62.18893], [37.66837, 62.18923], [37.66757, 62.19009], [37.66726, 62.19106], [37.66720, 62.19254], [37.66725, 62.19283], [37.66815, 62.19437], [37.66893, 62.19497], [37.67057, 62.19521], [37.67093, 62.19509], [37.67068, 62.20147], [37.65394, 62.20012], [37.65463, 62.18209], [37.65499, 62.18164], [37.65536, 62.18146], [37.66182, 62.18028], [37.66314, 62.18019], [37.66659, 62.17960]]}
+  # The town of the 7th century outside the east gate of Gyaur Kala, today called Shaim Kala. Its place and outline here are guesses.
+  - {name: Shaim Kala, style: sogdian, walled: true, ruins: [800, 1200], levels: [[666, 0], [676, 0.4], [750, 0.35], [820, 0.15], [900, 0.03], [950, 0]],
+     area: &shaim [[37.65496, 62.20567], [37.65469, 62.21351], [37.66251, 62.21397], [37.66270, 62.20602]]}
+  # Marw al-Shahijan, today Sultan Kala, on both sides of the Majan canal. The dips are the troubles of the 10th century and the Oghuz of 1153.
+  - {name: Shahriyar Ark, style: old, walled: true, lot: 520, ruins: [1221, 1600], levels: [[760, 0], [800, 0.12], [1070, 0.2], [1090, 0.4], [1150, 0.55], [1154, 0.35], [1220, 0.5], [1221, 0.03], [1300, 0.06], [1400, 0.12], [1480, 0.06], [1500, 0]],
+     area: [[37.67460, 62.16820], [37.67449, 62.17164], [37.67368, 62.17204], [37.67202, 62.17393], [37.67191, 62.17422], [37.67070, 62.17481], [37.67052, 62.17398], [37.67062, 62.17308], [37.67037, 62.17177], [37.67044, 62.17053], [37.67103, 62.16960], [37.67199, 62.16895], [37.67319, 62.16849], [37.67343, 62.16822]]}
+  - {name: Old city, style: old, walled: true, ruins: [1221, 1560], levels: [[738, 0], [748, 0.14], [780, 0.38], [820, 0.6], [900, 0.74], [975, 0.5], [1037, 0.56], [1080, 0.72], [1150, 0.96], [1153, 0.92], [1154, 0.5], [1180, 0.75], [1220, 0.92], [1221, 0.03], [1230, 0.01], [1300, 0.03], [1400, 0.04], [1480, 0.02], [1500, 0]],
+     area: [[37.67436, 62.15752], [37.67462, 62.15888], [37.67398, 62.15914], [37.67414, 62.16019], [37.67394, 62.16088], [37.67411, 62.16459], [37.67401, 62.16499], [37.67350, 62.16565], [37.67338, 62.16651], [37.67361, 62.16783], [37.67331, 62.16784], [37.67304, 62.16815], [37.67187, 62.16859], [37.67131, 62.16897], [37.66063, 62.17074], [37.65674, 62.17163], [37.65601, 62.16752], [37.65604, 62.16536], [37.65565, 62.16398], [37.65633, 62.16329], [37.65616, 62.16147], [37.65641, 62.16117], [37.65632, 62.16062], [37.65948, 62.15993]]}
+  - {name: Edges of Sultan Kala, style: old, walled: true, levels: [[780, 0], [820, 0.12], [900, 0.24], [975, 0.12], [1080, 0.3], [1150, 0.58], [1153, 0.55], [1154, 0.25], [1220, 0.5], [1221, 0.01], [1230, 0]],
+     area: [[37.67031, 62.15482], [37.67160, 62.15431], [37.67287, 62.15472], [37.67300, 62.15525], [37.67364, 62.15597], [37.67436, 62.15752], [37.67462, 62.15888], [37.67398, 62.15914], [37.67414, 62.16019], [37.67394, 62.16088], [37.67411, 62.16459], [37.67401, 62.16499], [37.67350, 62.16565], [37.67338, 62.16651], [37.67361, 62.16783], [37.67331, 62.16784], [37.67304, 62.16815], [37.67187, 62.16859], [37.67083, 62.16930], [37.67014, 62.17038], [37.67006, 62.17180], [37.67031, 62.17310], [37.67020, 62.17400], [37.67042, 62.17495], [37.66705, 62.17665], [37.66610, 62.17658], [37.66083, 62.17843], [37.65957, 62.17835], [37.65845, 62.17781], [37.65866, 62.17507], [37.65802, 62.17422], [37.65746, 62.17397], [37.65740, 62.17349], [37.65664, 62.17255], [37.65675, 62.17170], [37.65601, 62.16752], [37.65604, 62.16536], [37.65565, 62.16398], [37.65633, 62.16329], [37.65616, 62.16147], [37.65641, 62.16117], [37.65595, 62.15821], [37.65805, 62.15774], [37.66016, 62.15630], [37.66243, 62.15543], [37.66655, 62.15482], [37.66720, 62.15428], [37.66943, 62.15377]]}
+  - {name: Northern suburb, style: old, walled: true, levels: [[780, 0], [820, 0.12], [900, 0.25], [975, 0.12], [1080, 0.3], [1150, 0.6], [1153, 0.55], [1154, 0.25], [1220, 0.52], [1221, 0.01], [1230, 0]],
+     area: [[37.67298, 62.15294], [37.67585, 62.15547], [37.67833, 62.15614], [37.67928, 62.15680], [37.68254, 62.16216], [37.68253, 62.16331], [37.68218, 62.16512], [37.68163, 62.16679], [37.68024, 62.16769], [37.67844, 62.16960], [37.67585, 62.17106], [37.67478, 62.17151], [37.67490, 62.16782], [37.67399, 62.16784], [37.67370, 62.16649], [37.67378, 62.16584], [37.67428, 62.16520], [37.67442, 62.16464], [37.67425, 62.16094], [37.67446, 62.16023], [37.67434, 62.15940], [37.67498, 62.15914], [37.67464, 62.15737], [37.67388, 62.15572], [37.67327, 62.15504], [37.67311, 62.15440], [37.67160, 62.15391], [37.67039, 62.15438], [37.66970, 62.15356], [37.67235, 62.15282]]}
+  - {name: Southern suburb, style: old, walled: true, levels: [[780, 0], [820, 0.12], [900, 0.25], [975, 0.12], [1080, 0.3], [1150, 0.6], [1153, 0.55], [1154, 0.25], [1220, 0.52], [1221, 0.02], [1300, 0.04], [1340, 0.02], [1400, 0]],
+     area: [[37.65558, 62.17716], [37.65195, 62.17498], [37.65081, 62.17128], [37.65049, 62.16845], [37.64985, 62.16594], [37.64934, 62.16126], [37.65110, 62.16017], [37.65130, 62.15914], [37.65302, 62.15793], [37.65424, 62.15852], [37.65565, 62.15826], [37.65607, 62.16104], [37.65584, 62.16132], [37.65601, 62.16312], [37.65529, 62.16385], [37.65574, 62.16542], [37.65571, 62.16756], [37.65644, 62.17172], [37.65632, 62.17268], [37.65711, 62.17368], [37.65718, 62.17425], [37.65785, 62.17456], [37.65834, 62.17521], [37.65815, 62.17774]]}
+  # The potters and the caravanserais outside the west gate, along the Hurmuzfarra canal.
+  - {name: Western suburb, style: old, levels: [[790, 0], [830, 0.2], [900, 0.25], [975, 0.12], [1080, 0.18], [1150, 0.3], [1154, 0.12], [1220, 0.22], [1221, 0]],
+     area: [[37.66054, 62.14978], [37.66054, 62.15467], [37.66683, 62.15364], [37.67169, 62.15228], [37.66899, 62.14785], [37.66269, 62.14944]]}
+  # The town of Shah Rukh, and the smaller town of the Qajar prince beside it.
+  - {name: Abdullah Khan Kala, style: old, walled: true, ruins: [1789, 1950], levels: [[1406, 0], [1410, 0.3], [1418, 0.5], [1450, 0.62], [1505, 0.65], [1511, 0.45], [1600, 0.55], [1715, 0.45], [1750, 0.35], [1785, 0.4], [1789, 0.02], [1823, 0.06], [1857, 0.05], [1884, 0.03], [1890, 0]],
+     area: [[37.63192, 62.15925], [37.63493, 62.16552], [37.62962, 62.16918], [37.62674, 62.16296]]}
+  - {name: Bairam Ali Khan Kala, style: old, walled: true, ruins: [1789, 1930], levels: [[1777, 0], [1783, 0.45], [1785, 0.55], [1789, 0.02], [1830, 0.03], [1884, 0.02], [1890, 0]],
+     area: [[37.63176, 62.15884], [37.62651, 62.16261], [37.62406, 62.15887], [37.62962, 62.15487]]}
+  # The Russian railway town, Bayramaly.
+  - {name: Bayramaly, style: russian, levels: [[1885, 0], [1888, 0.12], [1900, 0.35], [1917, 0.5], [1960, 0.5]],
+     area: &russian [[37.62169, 62.15389], [37.62295, 62.16070], [37.62241, 62.16751], [37.61818, 62.16978], [37.61278, 62.16694], [37.61233, 62.15843], [37.61458, 62.15332]]}
+
+# Villages of the oasis, where today's houses stand close together, with the share of their lots built on in each year. The map
+# names few, so most are called after the way they lie from the ruins. Their ages, sizes and all shares are guesses. The oasis lost
+# its people in 1221 and again in the 1780s.
+villages:
+  - {name: "South-east 1, 5 km from the ruins", at: [37.62852, 62.20157], radius: 300, levels: &oasis [[-560, 0.05], [-280, 0.12], [100, 0.2], [650, 0.22], [900, 0.32], [1150, 0.42], [1154, 0.25], [1220, 0.35], [1221, 0.02], [1300, 0.03], [1408, 0.04], [1450, 0.2], [1510, 0.15], [1600, 0.18], [1780, 0.15], [1789, 0.01], [1825, 0.04], [1857, 0.08], [1884, 0.16], [1917, 0.28], [1950, 0.36], [1965, 0.4]]}
+  - {name: "West 1, 3 km from the ruins", at: [37.67348, 62.13796], radius: 320, levels: *oasis}
+  - {name: "Merw", at: [37.66089, 62.13342], radius: 320, levels: *oasis}
+  - {name: "South-west 1, 15 km from the ruins", at: [37.56371, 62.06087], radius: 260, levels: *oasis}
+  - {name: "Mekan", at: [37.61410, 62.08577], radius: 320, levels: *oasis}
+  - {name: "North-west 1, 8 km from the ruins", at: [37.69504, 62.09249], radius: 280, levels: *oasis}
+  - {name: "North-west 2, 10 km from the ruins", at: [37.69682, 62.06748], radius: 240, levels: *oasis}
+  - {name: "South-east 2, 8 km from the ruins", at: [37.62850, 62.25608], radius: 320, levels: *oasis}
+  - {name: "South-east 3, 13 km from the ruins", at: [37.60148, 62.29919], radius: 240, levels: *oasis}
+  - {name: "South-west 2, 8 km from the ruins", at: [37.61231, 62.10621], radius: 320, levels: *oasis}
+  - {name: "South-east 4, 5 km from the ruins", at: [37.63212, 62.21747], radius: 300, levels: *oasis}
+  - {name: "South 1, 8 km from the ruins", at: [37.59255, 62.15163], radius: 240, levels: *oasis}
+  - {name: "South 2, 11 km from the ruins", at: [37.57096, 62.20837], radius: 280, levels: *oasis}
+  - {name: "Gatakar", at: [37.63024, 62.04033], radius: 240, levels: *oasis}
+  - {name: "South 3, 6 km from the ruins", at: [37.60874, 62.18568], radius: 260, levels: *oasis}
+  - {name: "South-west 3, 16 km from the ruins", at: [37.55291, 62.05182], radius: 300, levels: *oasis}
+  - {name: "South 4, 9 km from the ruins", at: [37.57996, 62.17660], radius: 300, levels: *oasis}
+  - {name: "South 5, 7 km from the ruins", at: [37.59795, 62.16751], radius: 320, levels: *oasis}
+  - {name: "North-west 3, 13 km from the ruins", at: [37.72557, 62.04470], radius: 320, levels: *oasis}
+  - {name: "North-east 1, 6 km from the ruins", at: [37.68787, 62.23341], radius: 280, levels: *oasis}
+  - {name: "Çöňür", at: [37.58349, 62.04949], radius: 240, levels: *oasis}
+  - {name: "South-east 5, 13 km from the ruins", at: [37.57633, 62.26510], radius: 260, levels: *oasis}
+  - {name: "South-east 6, 15 km from the ruins", at: [37.55295, 62.27188], radius: 240, levels: *oasis}
+  - {name: "Ýalkym", at: [37.59612, 62.26740], radius: 260, levels: *oasis}
+  - {name: "Garaýörme", at: [37.65368, 62.10389], radius: 240, levels: *oasis}
+  - {name: "South 6, 9 km from the ruins", at: [37.59074, 62.13574], radius: 320, levels: *oasis}
+  - {name: "South 7, 13 km from the ruins", at: [37.54938, 62.14484], radius: 260, levels: *oasis}
+  - {name: "South 8, 10 km from the ruins", at: [37.57097, 62.19021], radius: 320, levels: *oasis}
+  - {name: "South-west 4, 9 km from the ruins", at: [37.59793, 62.11530], radius: 260, levels: *oasis}
+  - {name: "East 1, 8 km from the ruins", at: [37.65728, 62.25838], radius: 320, levels: *oasis}
+  - {name: "South-west 5, 14 km from the ruins", at: [37.59427, 62.04266], radius: 260, levels: *oasis}
+  - {name: "East 2, 12 km from the ruins", at: [37.67162, 62.30839], radius: 240, levels: *oasis}
+  - {name: "West 2, 4 km from the ruins", at: [37.66988, 62.12206], radius: 320, levels: *oasis}
+  - {name: "South-west 6, 5 km from the ruins", at: [37.63391, 62.13344], radius: 320, levels: *oasis}
+  - {name: "North-east 2, 6 km from the ruins", at: [37.71126, 62.20615], radius: 280, levels: *oasis}
+  - {name: "South-east 7, 8 km from the ruins", at: [37.60873, 62.22881], radius: 240, levels: *oasis}
+  - {name: "North-west 4, 10 km from the ruins", at: [37.70942, 62.07655], radius: 280, levels: *oasis}
+
+# The ground with houses by each year, for today's buildings. Elsewhere the growth of the population says when they came. The outlines are drawn by hand and are approximate.
+later:
+  - year: 1917
+    areas:
+      - *russian
+  - year: 1955
+    areas:
+      - [[37.62088, 62.14934], [37.62447, 62.15843], [37.62448, 62.17205], [37.61773, 62.17716], [37.60874, 62.16978], [37.60919, 62.15389], [37.61413, 62.14821]]
+
+# The ruins, where outlines without a use on the map are old walls and not houses.
+site:
+  - [[37.65166, 62.17563], [37.65024, 62.17147], [37.64991, 62.16862], [37.64927, 62.16610], [37.64873, 62.16113], [37.64894, 62.16068], [37.65044, 62.15969], [37.65091, 62.15856], [37.65287, 62.15719], [37.65444, 62.15773], [37.65772, 62.15703], [37.65993, 62.15559], [37.66225, 62.15469], [37.66622, 62.15408], [37.66706, 62.15353], [37.67242, 62.15208], [37.67325, 62.15228], [37.67610, 62.15475], [37.67852, 62.15543], [37.67963, 62.15619], [37.68310, 62.16190], [37.68312, 62.16340], [37.68276, 62.16529], [37.68202, 62.16736], [37.68057, 62.16832], [37.67874, 62.17026], [37.67409, 62.17265], [37.67227, 62.17483], [37.66821, 62.17690], [37.66784, 62.17742], [37.66797, 62.17847], [37.66893, 62.17898], [37.67222, 62.18363], [37.67170, 62.18963], [37.67263, 62.19145], [37.67284, 62.19236], [37.67272, 62.19308], [37.67182, 62.19481], [37.67151, 62.20201], [37.67121, 62.20255], [37.65319, 62.20098], [37.65379, 62.18173], [37.65463, 62.18066], [37.65682, 62.18002], [37.65722, 62.17911], [37.65678, 62.17823], [37.65538, 62.17786]]
+  - [[37.63218, 62.15876], [37.63540, 62.16546], [37.63543, 62.16568], [37.63532, 62.16586], [37.62966, 62.16977], [37.62949, 62.16979], [37.62936, 62.16966], [37.62628, 62.16301], [37.62625, 62.16280], [37.62636, 62.16262], [37.63188, 62.15866], [37.63205, 62.15864]]
+
+# Grounds without ordinary houses, in the years they were kept open. They are paved, or bare earth, unless `paved` is false.
+squares:
+  # The Maydan of Abu Muslim beside his mosque. Its place by the Majan canal follows the geographers, its outline is an estimate.
+  - {name: Maydan of Abu Muslim, from: 748, to: 1221, area: [[37.66454, 62.16659], [37.66463, 62.16818], [37.66576, 62.16807], [37.66566, 62.16648]]}
+  # Friday mosque and tomb of Sanjar, and the open ground around them since the city was left.
+  - {name: Ground around the tomb of Sanjar, from: 1221, to: now, paved: false, area: [[37.66337, 62.16273], [37.66342, 62.16466], [37.66481, 62.16461], [37.66477, 62.16279]]}
+  - {name: Ground before the palace, from: 1085, to: 1221, area: [[37.67106, 62.17091], [37.67111, 62.17216], [37.67160, 62.17216], [37.67160, 62.17091]]}
+  - {name: Market of Abdullah Khan Kala, from: 1409, to: 1789, area: [[37.63059, 62.16388], [37.63091, 62.16456], [37.63050, 62.16484], [37.63019, 62.16416]]}
+  # The graveyards of today by the tombs of the Askhabs and Yusuf Hamadani.
+  - {name: Graveyard of the Askhabs, from: 1230, to: now, paved: false, area: [[37.65613, 62.16773], [37.65622, 62.17477], [37.65370, 62.17477], [37.65137, 62.17318], [37.65101, 62.16807], [37.65370, 62.16750]]}
+  - {name: Graveyard of Yusuf Hamadani, from: 1230, to: now, paved: false, area: [[37.68113, 62.16466], [37.67817, 62.16977], [37.67934, 62.17659], [37.68608, 62.17716], [37.68698, 62.16523]]}
+
+# Gardens, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  # The gardens of the rich around the köshks in the west, and those of the Ark. Their outlines are estimates.
+  - {name: Gardens of the Kyz Kala, spread: 210, from: 820, to: 1190, area: [[37.65190, 62.15024], [37.65208, 62.15581], [37.65766, 62.15501], [37.65766, 62.15046]]}
+  - {name: Garden of the Ark, spread: 190, from: 1090, to: 1215, area: [[37.67259, 62.16909], [37.67255, 62.17012], [37.67439, 62.17011], [37.67448, 62.16852]]}
+  - {name: Gardens in the north-west, spread: 230, from: 820, to: 1210, area: [[37.67708, 62.13796], [37.67528, 62.14932], [37.68068, 62.15386], [37.68877, 62.14932], [37.68697, 62.13795]]}
+  # The park of the Tsar's estate and the parks of today.
+  - {name: Park of the Tsar's estate, spread: 170, from: 1888, to: now, area: [[37.61521, 62.15911], [37.61512, 62.16297], [37.61845, 62.16308], [37.61845, 62.16161], [37.61737, 62.16115], [37.61728, 62.15911]]}
+  - {name: Town park, spread: 200, from: 1930, to: now, area: [[37.62070, 62.16240], [37.62079, 62.16422], [37.62209, 62.16427], [37.62200, 62.16246]]}
+  - {name: Park by the culture house, spread: 190, from: 1960, to: now, area: [[37.61323, 62.16706], [37.61377, 62.16819], [37.61171, 62.16944], [37.61117, 62.16819]]}
+
+# The main streets of the towns and the roads out of their gates. In Sultan Kala they follow the streets seen from the air: one from gate to gate,
+# one along the Majan canal, and side streets about every 250 metres. Those of Gyaur Kala and all roads outside are estimates. They
+# keep their course until a town was left, and the roads until asphalt replaced them.
+streets:
+  - {name: Street from west to east in Gyaur Kala, from: -280, to: 1050, width: 8, surface: earth, points: [[37.66241, 62.17972], [37.66229, 62.18454], [37.66236, 62.19091], [37.66247, 62.19704], [37.66243, 62.20132]]}
+  - {name: Street from north to south in Gyaur Kala, from: -280, to: 1050, width: 8, surface: earth, points: [[37.67149, 62.18700], [37.66719, 62.18863], [37.66360, 62.19057], [37.66236, 62.19062], [37.65775, 62.19085], [37.65386, 62.19101]]}
+  - {name: Street to Erk Kala, from: -280, to: 950, width: 7, surface: earth, points: [[37.66236, 62.19062], [37.66504, 62.19182], [37.66763, 62.19237], [37.66899, 62.19238]]}
+  - {name: Street in Erk Kala, from: -540, to: 950, width: 6, surface: earth, points: [[37.66763, 62.19237], [37.66899, 62.19238], [37.67061, 62.19216], [37.67160, 62.19182]]}
+  - {name: Way to Erk Kala, from: -540, to: -280, width: 6, surface: earth, points: [[37.66763, 62.19237], [37.66270, 62.19136], [37.65730, 62.18795], [37.64921, 62.18341], [37.63752, 62.17886], [37.60154, 62.16978], [37.56557, 62.15504], [37.54308, 62.14597]]}
+  - {name: Northern lane of Gyaur Kala, from: -260, to: 900, width: 5, surface: earth, points: [[37.66558, 62.18023], [37.66576, 62.18454], [37.66585, 62.18909], [37.66504, 62.19182], [37.66557, 62.19704], [37.66566, 62.20090]]}
+  - {name: Southern lane of Gyaur Kala, from: -260, to: 900, width: 5, surface: earth, points: [[37.65856, 62.18102], [37.65829, 62.18568], [37.65775, 62.19085], [37.65784, 62.19590], [37.65775, 62.20045]]}
+  - {name: Street of Shaim Kala, from: 671, to: 900, width: 7, surface: earth, points: [[37.66243, 62.20132], [37.66108, 62.20374], [37.65892, 62.20601], [37.65865, 62.20999], [37.65847, 62.21374]]}
+  # Sultan Kala
+  - {name: Street from the west gate, from: 748, to: 1500, width: 10, surface: earth, points: [[37.66252, 62.15522], [37.66288, 62.15842], [37.66304, 62.16228], [37.66297, 62.16503]]}
+  - {name: Street to the east gate, from: 748, to: 1221, width: 9, surface: earth, points: [[37.66297, 62.16503], [37.66270, 62.16978], [37.66256, 62.17432], [37.66245, 62.17809], [37.66241, 62.17972]]}
+  - {name: Street along the Majan, from: 748, to: 1221, width: 9, surface: earth, points: [[37.65038, 62.16881], [37.65586, 62.16655], [37.66000, 62.16566], [37.66297, 62.16503], [37.66450, 62.16498], [37.67421, 62.16330], [37.68266, 62.16295]]}
+  - {name: Street west of the Majan, from: 780, to: 1221, width: 5, surface: earth, points: [[37.65640, 62.16217], [37.66000, 62.16194], [37.66539, 62.16137], [37.66989, 62.16046], [37.67403, 62.16023]]}
+  - {name: Street east of the Majan, from: 780, to: 1221, width: 5, surface: earth, points: [[37.65658, 62.17023], [37.66000, 62.16944], [37.66378, 62.16881], [37.66809, 62.16853], [37.67079, 62.16796], [37.67349, 62.16727]]}
+  - {name: Side street 1, from: 780, to: 1221, width: 5, surface: earth, points: [[37.65793, 62.15796], [37.65784, 62.16217], [37.65793, 62.16608], [37.65807, 62.17000], [37.65820, 62.17455]]}
+  - {name: Side street 2, from: 780, to: 1221, width: 5, surface: earth, points: [[37.66018, 62.15637], [37.66018, 62.16194], [37.66022, 62.16566], [37.66027, 62.16944], [37.66036, 62.17830]]}
+  - {name: Side street 3, from: 780, to: 1221, width: 5, surface: earth, points: [[37.66521, 62.15501], [37.66539, 62.16137], [37.66512, 62.16245], [37.66517, 62.16487]]}
+  - {name: Side street 4, from: 780, to: 1221, width: 5, surface: earth, points: [[37.66764, 62.15432], [37.66764, 62.16091], [37.66764, 62.16444], [37.66764, 62.16858], [37.66773, 62.17636]]}
+  - {name: Side street 5, from: 780, to: 1221, width: 5, surface: earth, points: [[37.66989, 62.15489], [37.66989, 62.16046], [37.66989, 62.16407], [37.66971, 62.16818], [37.66989, 62.17000]]}
+  - {name: Side street 6, from: 780, to: 1221, width: 5, surface: earth, points: [[37.67214, 62.15614], [37.67214, 62.16029], [37.67214, 62.16366], [37.67205, 62.16762]]}
+  - {name: Street to the Ark, from: 800, to: 1500, width: 7, surface: earth, points: [[37.66585, 62.16864], [37.66737, 62.17068], [37.66944, 62.17216], [37.67030, 62.17233], [37.67106, 62.17205], [37.67160, 62.17159]]}
+  - {name: Street of the northern suburb, from: 800, to: 1221, width: 5, surface: earth, points: [[37.67619, 62.15603], [37.67709, 62.15841], [37.67825, 62.16296], [37.67817, 62.16693], [37.67664, 62.17034]]}
+  - {name: Second street of the northern suburb, from: 800, to: 1221, width: 5, surface: earth, points: [[37.67547, 62.15887], [37.67843, 62.15955], [37.68113, 62.16046]]}
+  - {name: Street of the southern suburb, from: 800, to: 1221, width: 5, surface: earth, points: [[37.65298, 62.15853], [37.65289, 62.16296], [37.65316, 62.16773], [37.65370, 62.17159], [37.65496, 62.17659]]}
+  - {name: Second street of the southern suburb, from: 800, to: 1221, width: 5, surface: earth, points: [[37.65568, 62.16182], [37.65280, 62.16160], [37.64966, 62.16205]]}
+  # Abdullah Khan Kala and Bairam Ali Khan Kala
+  - {name: Main street of Abdullah Khan Kala, from: 1409, to: 1890, width: 8, surface: earth, points: [[37.63235, 62.16759], [37.63082, 62.16433], [37.62928, 62.16085], [37.62672, 62.15672]]}
+  - {name: Cross street of Abdullah Khan Kala, from: 1409, to: 1890, width: 6, surface: earth, points: [[37.63338, 62.16234], [37.63082, 62.16433], [37.62825, 62.16598]]}
+  - {name: Second street of Abdullah Khan Kala, from: 1409, to: 1789, width: 5, surface: earth, points: [[37.63455, 62.16592], [37.63311, 62.16297], [37.63167, 62.15979]]}
+  - {name: Third street of Abdullah Khan Kala, from: 1409, to: 1789, width: 5, surface: earth, points: [[37.63023, 62.16876], [37.62870, 62.16598], [37.62744, 62.16297]]}
+  - {name: Cross street of Bairam Ali Khan Kala, from: 1782, to: 1789, width: 6, surface: earth, points: [[37.63050, 62.15729], [37.62798, 62.15877], [37.62555, 62.16047]]}
+  # Roads outside
+  - {name: Road to Amul and Bukhara, from: -280, to: 1895, width: 8, surface: earth, points: [[37.66243, 62.20132], [37.66386, 62.20374], [37.67348, 62.21636], [37.69236, 62.24364], [37.71842, 62.27664], [37.75434, 62.32673]]}
+  - {name: Road to Sarakhs and Nishapur, from: -280, to: 748, width: 8, surface: earth, points: [[37.66241, 62.17972], [37.66090, 62.17205], [37.65730, 62.15955], [37.64650, 62.14025], [37.61950, 62.10052], [37.58347, 62.03361]]}
+  - {name: Road to Sarakhs and Nishapur, from: 748, to: 1895, width: 8, surface: earth, points: [[37.66252, 62.15522], [37.66241, 62.15251], [37.66117, 62.14910], [37.65730, 62.14479], [37.64380, 62.12889], [37.61860, 62.09485], [37.58347, 62.03361]]}
+  - {name: Road up the Murghab to Marw al-Rud, from: -280, to: 1895, width: 8, surface: earth, points: [[37.65386, 62.19101], [37.64831, 62.19079], [37.63302, 62.18568], [37.60154, 62.17886], [37.57007, 62.17206], [37.54399, 62.16979]]}
+  - {name: Road to Khwarezm, from: 748, to: 1895, width: 7, surface: earth, points: [[37.68266, 62.16295], [37.69148, 62.16409], [37.71846, 62.16863], [37.74544, 62.17204], [37.77601, 62.17659]]}
+  - {name: Road from Sultan Kala to the south, from: 748, to: 1895, width: 7, surface: earth, points: [[37.65038, 62.16881], [37.64471, 62.17091], [37.63572, 62.17364], [37.61953, 62.17659], [37.60154, 62.17886]]}
+  - {name: Road from Abdullah Khan Kala to the old city, from: 1409, to: 1895, width: 6, surface: earth, points: [[37.63235, 62.16759], [37.63662, 62.17035], [37.64471, 62.17091]]}
+  - {name: Road from Abdullah Khan Kala to the west, from: 1409, to: 1895, width: 6, surface: earth, points: [[37.62672, 62.15672], [37.62312, 62.14594], [37.61952, 62.12323], [37.61860, 62.09485]]}
+
+# Names on the map.
+quarters:
+  - {name: Erk Kala, at: [37.66991, 62.19209], kind: quarter, from: -540, to: now}
+  - {name: Gyaur Kala, at: [37.66090, 62.19647], kind: quarter, from: 900, to: now}
+  - {name: Antiochia in Margiana, at: [37.66090, 62.19647], kind: quarter, from: -280, to: 240}
+  - {name: Marw, at: [37.66090, 62.19647], kind: quarter, from: 240, to: 748}
+  - {name: Shaim Kala, at: [37.65865, 62.20999], kind: quarter, from: 671, to: 950}
+  - {name: Marw al-Shahijan, at: [37.66629, 62.16069], kind: quarter, from: 748, to: 1221}
+  - {name: Sultan Kala, at: [37.66629, 62.16069], kind: quarter, from: 1221, to: now}
+  - {name: Shahriyar Ark, at: [37.67304, 62.17091], kind: quarter, from: 1085, to: now}
+  - {name: Northern suburb, at: [37.67843, 62.16125], kind: quarter, from: 820, to: 1221}
+  - {name: Southern suburb, at: [37.65190, 62.16296], kind: quarter, from: 820, to: 1221}
+  - {name: Abdullah Khan Kala, at: [37.63176, 62.16422], kind: quarter, from: 1409, to: now}
+  - {name: Bairam Ali Khan Kala, at: [37.62744, 62.15877], kind: quarter, from: 1782, to: 1900}
+  - {name: Bayramaly, at: [37.61503, 62.16297], kind: quarter, from: 1887, to: now}
+  - {name: Mekan, at: [37.61006, 62.09431], kind: quarter, from: 1960, to: now}
+  - {name: Merw, at: [37.66103, 62.13396], kind: quarter, from: 1950, to: now}
+  - {name: Garaýörme, at: [37.65344, 62.10671], kind: quarter, from: 1950, to: now}
+  - {name: Ýalkym, at: [37.59696, 62.26312], kind: quarter, from: 1950, to: now}
+  - {name: Majan canal, at: [37.66899, 62.16409], kind: water, from: 700, to: 1221}
+  - {name: Hurmuzfarra canal, at: [37.67528, 62.14250], kind: water, from: 700, to: 1221}
+  - {name: Razik canal, at: [37.63482, 62.17830], kind: water, from: 700, to: 1221}
+  - {name: "As'adi canal", at: [37.65100, 62.20385], kind: water, from: 700, to: 1221}

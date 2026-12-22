@@ -61,9 +61,9 @@ class War:
         yield start, end, None
 
 
-def ruins(ended: list[tuple[Building, Event]], later: list[Building], seed: int = 1944) -> list[Building]:
+def ruins(ended: list[tuple[Building, Event]], later: list[Building], seed: int = 1944, since: int = 1945) -> list[Building]:
     """Burned-out shells and heaps of rubble of the houses that the war ended, until the rubble was cleared or a later
-    house took their ground."""
+    house, built in the year `since` or after it, took their ground."""
     rng = np.random.default_rng(seed)
     out = []
     for b, event in ended:
@@ -88,12 +88,12 @@ def ruins(ended: list[tuple[Building, Event]], later: list[Building], seed: int 
         for piece in place.polygons(walls.difference(cuts)):
             if piece.area > 3 and rng.random() < 0.8:
                 out.append(Building(piece, "ruin", top * rng.uniform(0.3, 0.85), b.end, cleared, seed=b.seed, paved=False))
-    return _until_built(out, later)
+    return _until_built(out, later, since)
 
 
-def _until_built(ruined: list[Building], later: list[Building]) -> list[Building]:
+def _until_built(ruined: list[Building], later: list[Building], since: int) -> list[Building]:
     """A ruin ends when a house built after the war needs its ground."""
-    after = [b for b in later if b.start >= 1945]
+    after = [b for b in later if b.start >= since]
     if not after or not ruined:
         return ruined
     tree = shapely.STRtree([b.shape for b in after])
