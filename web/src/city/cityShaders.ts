@@ -361,7 +361,8 @@ void main() {
     float furrow = inStrips ? (1.0 - smoothstep(0.3, 0.9, abs(fract(along * 10.0 + 0.5) - 0.5) * 24.0)) * fine : 0.0;
     crops *= 1.0 - 0.18 * furrow;
     crops = mix(crops, grass * 1.05, (1.0 - smoothstep(1.5, 4.0, min(edge.x, edge.y))) * middle * 0.7);
-    field = mix(field, crops, ownFields);
+    // Fields of wet rice keep their beds.
+    field = mix(field, crops, ownFields * (1.0 - paddies));
     tilledHere = mix(tilledHere, farmedHere, ownFields);
     // Woods keep off the fields and the meadows and pasture around them, and cover the rest as far as wildness says,
     // in today's woods first.

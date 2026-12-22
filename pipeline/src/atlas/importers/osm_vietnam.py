@@ -1,4 +1,4 @@
-"""Today's Hanoi, with the rest of Vietnam, from OpenStreetMap (osm.py reads it)."""
+"""Today's Hanoi and Huế, with the rest of Vietnam, from OpenStreetMap (osm.py reads it)."""
 
 from atlas.fetch import Download
 

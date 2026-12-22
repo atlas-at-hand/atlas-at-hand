@@ -61,7 +61,7 @@ def _ranks(seed: int) -> Callable[[Quarter, list[shapely.Polygon], np.random.Gen
     return ranks
 
 
-def towns(geography: dict, features: list[Feature], closed: BaseGeometry, seed: int = 1010) -> list[Building]:
+def towns(geography: dict, features: list[Feature], closed: BaseGeometry, seed: int = 1010, turns: tuple[int, ...] = TURNS, tube_turns: tuple[int, ...] = TUBE_TURNS) -> list[Building]:
     rng = np.random.default_rng(seed)
     entries = [_drawn(entry) for entry in geography["towns"]]
     styles = {entry["name"]: entry["style"] for entry in entries}
@@ -77,9 +77,9 @@ def towns(geography: dict, features: list[Feature], closed: BaseGeometry, seed: 
             return house(style, shape, start, end, rng)
 
         if style == "tube":
-            out += _tubes(quarter, lanes(features, quarter.area), closed, rng, seed + i)
+            out += _tubes(quarter, lanes(features, quarter.area), closed, rng, seed + i, tube_turns)
         else:
-            out += laid_out([quarter], closed, geography["gardens"], build, turns=TURNS, rng=rng, lot=quarter.lot, block=max(2600.0, quarter.lot * 3),
+            out += laid_out([quarter], closed, geography["gardens"], build, turns=turns, rng=rng, lot=quarter.lot, block=max(2600.0, quarter.lot * 3),
                             lasts=LASTS, ranks=_ranks(seed + i))
     return burned(out, geography["fires"], np.random.default_rng(seed + 1))
 
@@ -120,7 +120,8 @@ def lanes(features: list[Feature], area: BaseGeometry) -> list[shapely.LineStrin
     return [part for line in lines if area.intersects(line) for part in shapely.get_parts(line.intersection(area.buffer(30))) if part.length > 15]
 
 
-def _tubes(quarter: Quarter, streets: list[shapely.LineString], closed: BaseGeometry, rng: np.random.Generator, seed: int) -> list[Building]:
+def _tubes(quarter: Quarter, streets: list[shapely.LineString], closed: BaseGeometry, rng: np.random.Generator, seed: int,
+           turns: tuple[int, ...] = TUBE_TURNS) -> list[Building]:
     """Tube houses on the fronts of the blocks between the streets, a narrow lot for each, as many built on in each year as
     the quarter's share says."""
     ground = shapely.union_all([s.buffer(3.0, cap_style="flat", quad_segs=2) for s in streets])
@@ -157,7 +158,7 @@ def _tubes(quarter: Quarter, streets: list[shapely.LineString], closed: BaseGeom
             last = min(end, int(quarter.years[-1]))
             while last - start >= 12:
                 until = last if last - start < LASTS[1] else start + int(rng.integers(*LASTS))
-                for turn in TUBE_TURNS:
+                for turn in turns:
                     if start < turn - 30 < until:
                         until = turn + int(rng.integers(-25, 40))
                 until = end if until >= last else until
@@ -203,6 +204,12 @@ def house(style: str, shape: shapely.Polygon, start: int, end: int, rng: np.rand
     if style == "stalls":
         # The stalls of a market under thatch, close together on beaten earth.
         return roofed(Building(inner(shape, 0.6, long=1.4), "kayabuki", rng.uniform(2.6, 3.2), start, end, seed=seed), 0.7)
+    if style == "villa":
+        # Houses of the French years under tiles, in gardens.
+        return roofed(Building(inner(shape, 0.24, long=1.3), "villa", rng.choice([5.0, 7.8, 10.2]), start, end, seed=seed, paved=False), 0.6)
+    if style == "garden" and throw < (0.12 if start < 1802 else 0.4 if start < 1900 else 0.7):
+        # A garden house of Huế: a low timber hall under tiles.
+        return roofed(Building(inner(shape, 0.24, long=1.8), "courtyard" if start < 1930 else "plastered", rng.uniform(3.4, 4.4), start, end, seed=seed, paved=False), 0.6)
     # Houses of wood under thatch, in their gardens.
     return roofed(Building(inner(shape, 0.28, long=1.8), "kayabuki", rng.uniform(3, 4), start, end, seed=seed, paved=False), 0.8)
 
@@ -270,19 +277,20 @@ def settled(old: list[Building], today: list[Building], rng: np.random.Generator
     return old
 
 
-def streets(geography: dict, features: list[Feature], houses: list[Building]) -> list[dict]:
+def streets(geography: dict, features: list[Feature], houses: list[Building], styles: tuple[str, ...] = ("tube",)) -> list[dict]:
     """The streets of the merchants' towns, each piece for the years in which houses stood beside it, until today's
-    streets take over."""
+    streets take over. In towns of the other `styles` only the longer streets with a name are old."""
     pieces = []
     for entry in geography["towns"]:
-        if entry["style"] != "tube":
+        if entry["style"] not in styles:
             continue
-        for line in lanes(features, place.area(entry["area"])):
+        for line in lanes(features if entry["style"] == "tube" else _named(features), place.area(entry["area"])):
             cuts = np.linspace(0, line.length, max(2, round(line.length / PIECE) + 1))
             pieces += [substring(line, a, b) for a, b in itertools.pairwise(cuts)]
     if not pieces:
         return []
-    early = [b for b in houses if b.start < STREETS_UNTIL and b.kind in ("courtyard", "plastered")]
+    kinds = ("courtyard", "plastered") if styles == ("tube",) else ("courtyard", "plastered", "kayabuki", "jiin", "siheyuan", "villa", "rammed")
+    early = [b for b in houses if b.start < STREETS_UNTIL and b.kind in kinds]
     first = min(b.start for b in early)
     years = np.arange(first, STREETS_UNTIL)
     starts = np.clip(np.array([b.start for b in early]) - first, 0, len(years))
@@ -302,6 +310,11 @@ def streets(geography: dict, features: list[Feature], houses: list[Building]) ->
         for piece in shapely.get_parts(shapely.line_merge(shapely.union_all(lines))):
             out.append({"from": start, "to": end, "width": 5, "surface": "earth", "points": np.round(np.array(piece.coords), 1).tolist()})
     return out
+
+
+def _named(features: list[Feature]) -> list[Feature]:
+    """Streets with a name of their own, not the numbered lanes off them."""
+    return [f for f in features if f.tags.get("name") and not f.tags["name"].lower().startswith(("kiệt", "ngõ", "hẻm", "kiet"))]
 
 
 def reached(today: list[Building]) -> Callable[[np.ndarray, np.ndarray], np.ndarray]:
