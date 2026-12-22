@@ -767,6 +767,22 @@ export type Shape =
   | { kind: 'estelas'; width: number; depth: number; count: number; spacing: number; height: number; rows?: number; gap?: number; altars?: boolean }
   /** A low platform with a stair on its front. */
   | { kind: 'platform'; width: number; depth: number; height: number; colour?: 'red' | 'white' | 'stone' }
+  /**
+   * Bagan (bagan.ts). A hollow temple: a body `body` high with porches in front or on all four sides, which reach out `porch` metres
+   * (those beside and behind shorter where not `even`), terraces, a second body where it has two `storeys`, and a tower.
+   */
+  | {
+      kind: 'gu'; width: number; depth: number; height: number; body?: number; storeys?: 1 | 2; porches?: 1 | 4; porch?: number; even?: boolean; terraces?: number;
+      tower?: 'sikhara' | 'stupa' | 'none'; surface?: 'brick' | 'white' | 'worn' | 'stone' | 'ochre'; gilded?: boolean;
+    }
+  /**
+   * A solid pagoda: `terraces` with four or five `sides` that take up `foot` of its height, and a bell, a bulb, a dome or a gourd under a
+   * ringed point, whose foot is `round` times as wide as the lowest terrace. `foundation` is the skin of the terraces where it differs.
+   */
+  | {
+      kind: 'zedi'; base: number; height: number; terraces?: number; form?: 'bell' | 'bulb' | 'dome' | 'gourd'; sides?: 4 | 5; corners?: boolean; foot?: number; round?: number;
+      surface?: 'brick' | 'white' | 'worn' | 'gold'; foundation?: 'brick' | 'white' | 'worn' | 'gold';
+    }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';

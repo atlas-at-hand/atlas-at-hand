@@ -403,6 +403,20 @@ describe('shapes', () => {
     expect(highest({ kind: 'estelas', width: 3, depth: 4, count: 1, spacing: 3, height: 3 })).toBeLessThan(4);
   });
 
+  it('gives the temples and pagodas of Bagan their heights, and breaks the points of ruins', () => {
+    const temple: Shape = { kind: 'gu', width: 50, depth: 50, height: 61.3, storeys: 2, porches: 4, porch: 12, even: false, surface: 'white' };
+    expect(highest(temple)).toBeCloseTo(61.3, 0);
+    expect(highest(temple, 'ruin')).toBeLessThan(55);
+    expect(highest({ ...temple, tower: 'stupa', gilded: true })).toBeCloseTo(61.3, 0);
+    // Without a tower only the walls are left of its height.
+    expect(highest({ kind: 'gu', width: 20, depth: 16, height: 8, body: 6, terraces: 1, tower: 'none' })).toBeLessThan(8.1);
+    const pagoda: Shape = { kind: 'zedi', base: 54, height: 38, sides: 5, surface: 'gold' };
+    expect(highest(pagoda)).toBeCloseTo(38, 0);
+    expect(highest(pagoda, 'ruin')).toBeLessThan(32);
+    for (const form of ['bell', 'bulb', 'dome', 'gourd'] as const) expect(highest({ kind: 'zedi', base: 9, height: 14, terraces: 1, form, round: 0.85 })).toBeCloseTo(14, 0);
+    expect(highest(pagoda, 'floor')).toBeLessThan(21);
+  });
+
   it('turns every stair of a temple of Tikal to the outside', () => {
     const out = new Solids();
     addLandmark(out, { at: [0, 0, 0], turn: 0, shape: { kind: 'peten', width: 60, depth: 60, height: 18, radial: true, top: 0.4, stair: 14 }, phases: [{ from: 0, to: 1, look: 'whole' }] });

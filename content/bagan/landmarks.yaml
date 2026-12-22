@@ -1,0 +1,518 @@
+# The landmarks of Bagan, with the recipe each one is drawn from (web/src/city/landmarks.ts knows the shapes, and bagan.ts the temples and pagodas).
+# at: its middle. turn: the compass direction its front faces. osm: a building of OpenStreetMap, whose ground no other building takes.
+# phases: [from, until, look, and a shape of its own if it changed]. `now` is today, `whole` and `ruin` are looks.
+# rank: 1 shows its name first. evidence: standing, excavated (its plan is known from remains) or inferred (place or plan is debated).
+# Widths and depths are those of the outline on the map. Heights are published where the text gives them, and guesses otherwise.
+# Temples and pagodas stood under white stucco. When it fell off a monument, and brick showed, is a guess for each: some year between 1400 and 1700.
+
+# Before Anawrahta, and what tradition puts there
+- {id: bupaya, name: Bupaya, osm: w243007899, at: [21.176268, 94.857875], turn: 300, rank: 1, evidence: standing,
+   shape: {kind: zedi, base: 9, height: 14, form: gourd, terraces: 2, foot: 0.28, surface: gold},
+   phases: [[1000, 1900, whole, {kind: zedi, base: 9, height: 14, form: gourd, terraces: 2, foot: 0.28, surface: white}], [1900, 1975, whole, {kind: zedi, base: 9, height: 14, form: gourd, terraces: 2, foot: 0.28, surface: worn}], [1975, 1976, ruin], [1978, now, whole]],
+   built: "by tradition the 3rd century, rebuilt 1976 to 1978", text: "A small pagoda in the shape of a gourd above the bend of the river. The chronicles give it to Pyusawhti, a king of the 2nd and 3rd centuries. No scholar here vouches for that, so it is drawn from about 1000 on, which is a guess. In the earthquake of 1975 it broke to pieces and fell into the river. The new one is gilded.", wiki: "Bupaya_Pagoda", also: ["Pyusawhti"]}
+- {id: nathlaung, name: Nathlaung Kyaung, osm: w238140944, at: [21.168510, 94.861773], turn: 70, rank: 1, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 2.2, terraces: 4, tower: sikhara, height: 15, width: 12.3, depth: 9.7, surface: brick},
+   phases: [[1000, 1450, whole, {kind: gu, porches: 1, porch: 2.2, terraces: 4, tower: sikhara, height: 15, width: 12.3, depth: 9.7, surface: white}], [1450, 1975, whole], [1975, 1977, ruin], [1977, now, whole]],
+   built: "10th or 11th century", text: "The only Hindu temple left in Bagan, dedicated to Vishnu. It probably served merchants and Brahmins from India who worked for the kings.", wiki: "Nathlaung_Kyaung_Temple"}
+- {id: ngakywenadaung, name: Ngakywenadaung, osm: w238140986, at: [21.168748, 94.861300], turn: 76, rank: 3, evidence: standing,
+   shape: {kind: zedi, base: 8.6, height: 13, form: bulb, terraces: 1, foot: 0.12, round: 0.8, corners: false, surface: brick},
+   phases: [[1000, now, whole]],
+   built: "10th or 11th century, a guess", text: "A bulb of brick, a form older than the bells of the great pagodas. Its year here is an estimate.", wiki: "Bagan"}
+- {id: pahtothamya, name: Pahtothamya, osm: w238140925, at: [21.168403, 94.860127], turn: 75, rank: 1, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 12, tower: stupa, terraces: 3, height: 22, width: 19.8, depth: 26.5, surface: worn},
+   phases: [[1060, 1500, whole, {kind: gu, porches: 1, porch: 12, tower: stupa, terraces: 3, height: 22, width: 19.8, depth: 26.5, surface: white}], [1500, 1975, whole], [1975, 1977, ruin], [1977, now, whole]],
+   built: "10th century by tradition, 11th century to others", text: "A dark temple of the early kind, with few and small windows. Tradition puts it before Anawrahta. It was repaired after the earthquake of 1975.", wiki: "Bagan", also: ["https://www.renown-travel.com/burma/bagan/pahtothamya-temple.html"]}
+- {id: pebinkyaung, name: Pebinkyaung, osm: w308188151, at: [21.175256, 94.858141], turn: 60, rank: 3, evidence: standing,
+   shape: {kind: zedi, base: 7.3, height: 11, form: bell, terraces: 1, foot: 0.15, round: 0.86, corners: false, surface: worn},
+   phases: [[1150, 1550, whole, {kind: zedi, base: 7.3, height: 11, form: bell, terraces: 1, foot: 0.15, round: 0.86, corners: false, surface: white}], [1550, now, whole]],
+   built: "12th century, a guess", text: "A small round pagoda near the Bupaya. Its year here is an estimate.", wiki: "Bagan"}
+
+# The city and its kings
+- {id: tharabha-gate, name: Tharabha Gate, at: [21.172176, 94.864512], turn: 76, rank: 1, evidence: standing,
+   shape: {kind: gate, width: 18, depth: 9, height: 9, tower: 5},
+   phases: [[1020, 1350, whole], [1350, now, ruin]],
+   built: "about 1020", text: "The only gate of the walls that is left. Its two shrines hold the brother and sister Min Mahagiri and Hnamadawgyi, spirits who guard the city.", wiki: "Tharabha_Gate"}
+- {id: palace, name: Palace of the Kings, at: [21.171457, 94.861783], turn: 76, rank: 1, evidence: inferred,
+   shape: {kind: pyatthat, width: 54, depth: 34, height: 30, tiers: 7, base: 2, wall: 6, roofs: 2, side: 13, colour: gold},
+   phases: [[1102, 1300, whole]],
+   built: "1101 to 1102, gone with the kings", text: "The palace of Kyansittha, of teak on posts set in the ground. Digs found round pits of brick that held them. It stands here on the place of the dig, and its shape is a guess.", wiki: "Shwegugyi_Temple", also: ["de:Abeyadana"]}
+- {id: palace-early, name: Hall of the First Kings, at: [21.170036, 94.859488], turn: 76, rank: 2, evidence: inferred,
+   shape: {kind: pyatthat, width: 36, depth: 20, height: 20, tiers: 5, base: 1.5, wall: 5, roofs: 1, side: 9, colour: teak},
+   phases: [[1000, 1101, whole]],
+   built: "a guess", text: "The kings before Kyansittha had halls of wood too. Where they stood is not known, so this one is a guess in place and shape.", wiki: "Early_Pagan_Kingdom"}
+- {id: golden-palace, name: Golden Palace, osm: w243007924, at: [21.173472, 94.863047], turn: 76, rank: 2, evidence: standing,
+   shape: {kind: pyatthat, width: 62, depth: 36, height: 34, tiers: 7, base: 3, wall: 7, roofs: 2, side: 14, colour: gold},
+   phases: [[2003, now, whole]],
+   built: "2003", text: "A palace of our time, called Anawrahta’s and built by the state across from old foundations. How the king’s palace looked is not known, so the whole form is conjecture.", wiki: "Bagan", also: ["https://factsanddetails.com/southeast-asia/Myanmar/sub5_5j/entry-3541.html"]}
+- {id: pitakataik, name: Pitakataik, osm: w546083095, at: [21.171213, 94.863536], turn: 92, rank: 1, evidence: standing,
+   shape: {kind: pyatthat, width: 15.5, depth: 15.5, height: 18, tiers: 5, base: 1, wall: 6, roofs: 1, side: 8, colour: white},
+   phases: [[1058, now, whole]],
+   built: "1058, new roofs in 1738", text: "The library, built by tradition for the thirty elephant-loads of scriptures that Anawrahta took from Thaton. It is 51 feet square. The Konbaung kings gave it its roofs.", wiki: "Pitakataik_(Bagan)"}
+- {id: mahabodhi, name: Mahabodhi Temple, osm: w546299254, at: [21.173159, 94.860469], turn: 85, rank: 1, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 3.5, terraces: 2, tower: sikhara, height: 43, body: 9, width: 16.9, depth: 14.1, surface: white},
+   phases: [[1218, 1975, whole], [1975, 1979, ruin], [1979, now, whole]],
+   built: "between 1211 and 1235", text: "A copy of the temple at Bodh Gaya in India, where the Buddha found enlightenment. More than 450 images sit in the niches of its tower.", wiki: "Mahabodhi_Temple,_Bagan"}
+- {id: gawdawpalin, name: Gawdawpalin, at: [21.169964, 94.856587], turn: 93, rank: 1, evidence: standing,
+   shape: {kind: gu, width: 43.3, depth: 43.3, height: 55, porches: 4, even: false, porch: 15, storeys: 2, terraces: 3, surface: white},
+   phases: [[1227, 1600, whole], [1600, 1975, whole, {kind: gu, width: 43.3, depth: 43.3, height: 55, porches: 4, even: false, porch: 15, storeys: 2, terraces: 3, surface: worn}], [1975, 1980, ruin], [1980, now, whole]],
+   built: "1203 to 1227", text: "Begun by Sithu II and finished on 26 March 1227 under Htilominlo. At 55 metres it is the second tallest temple of Bagan. The earthquake of 1975 broke its upper part.", wiki: "Gadawpalin_Temple"}
+- {id: a-twin-si-gon, name: A Twin Si Gon, osm: w238140927, at: [21.172205, 94.857738], turn: 84, rank: 3, evidence: standing,
+   shape: {kind: zedi, base: 30, height: 25, terraces: 3, surface: brick},
+   phases: [[1150, 1600, whole, {kind: zedi, base: 30, height: 25, terraces: 3, surface: white}], [1600, now, whole]],
+   built: "12th century, a guess", text: "A pagoda on terraces near the river, inside the walls. Its year here is an estimate.", wiki: "Bagan"}
+- {id: thatbyinnyu, name: Thatbyinnyu, osm: w101989079, at: [21.168747, 94.862996], turn: 84, rank: 1, evidence: standing,
+   shape: {kind: gu, porches: 4, even: false, porch: 12, storeys: 2, terraces: 3, height: 61.3, width: 50, depth: 50, surface: white},
+   phases: [[1150, 1600, whole], [1600, 1975, whole, {kind: gu, porches: 4, even: false, porch: 12, storeys: 2, terraces: 3, height: 61.3, width: 50, depth: 50, surface: worn}], [1975, 1979, ruin], [1979, 2016, whole], [2016, 2019, ruin], [2019, now, whole]],
+   built: "1144 to 1151", text: "The Omniscient, King Sithu’s temple and the tallest of Bagan at 61 metres, or 66 with its gilded umbrella. The earthquakes of 1975 and 2016 damaged it badly. Chinese experts have been helping with its repair, which is to last until about 2028.", wiki: "Thatbyinnyu_Temple"}
+- {id: shwegugyi, name: Shwegugyi, osm: w238140883, at: [21.170757, 94.862437], turn: 353, rank: 1, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 11, terraces: 3, height: 27, width: 21.3, depth: 24.1, surface: white},
+   phases: [[1131, 1551, whole], [1551, now, whole]],
+   built: "17 May to 17 December 1131", text: "The Great Golden Cave, which King Sithu had built in seven months beside the palace. It stands on a platform three metres high, and its inscriptions tell when work began and ended.", wiki: "Shwegugyi_Temple"}
+- {id: tabatkya, name: Tabatkya Stupa, osm: w238140910, at: [21.170777, 94.864172], turn: 89, rank: 3, evidence: standing,
+   shape: {kind: zedi, height: 17, terraces: 2, form: dome, base: 22.1, surface: brick},
+   phases: [[1150, 1550, whole, {kind: zedi, height: 17, terraces: 2, form: dome, base: 22.1, surface: white}], [1550, now, whole]],
+   built: "12th century, a guess", text: "A pagoda by the south-east corner of the walls. Its year here is an estimate.", wiki: "Bagan"}
+- {id: thandawgya, name: Thandawgya, osm: w546083092, at: [21.170271, 94.863415], turn: 93, rank: 2, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 0.5, terraces: 0, tower: none, height: 8, body: 8, width: 7.7, depth: 7.3, surface: white},
+   phases: [[1284, 1500, whole], [1500, now, ruin]],
+   built: "1284", text: "A huge seated Buddha of stone blocks. Its plaster and its shrine have fallen away.", wiki: "Bagan", also: ["https://factsanddetails.com/southeast-asia/Myanmar/sub5_5j/entry-3541.html"]}
+- {id: mimalaung-kyaung, name: Mimalaung Kyaung, osm: w238140882, at: [21.168478, 94.858333], turn: 73, rank: 3, evidence: standing,
+   shape: {kind: gu, porches: 1, terraces: 3, height: 13, porch: 2.0, width: 9.7, depth: 5.4, surface: worn},
+   phases: [[1174, 1700, whole, {kind: gu, porches: 1, terraces: 3, height: 13, porch: 2.0, width: 9.7, depth: 5.4, surface: white}], [1700, now, whole]],
+   built: "1174 by tradition", text: "A small temple on a high platform, whose name says that fire did not burn it. Its year here is an estimate.", wiki: "Bagan"}
+- {id: low-ka-oushang, name: Lawka Oushaung by the Museum, osm: w238140931, at: [21.169190, 94.856999], turn: 70, rank: 4, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 6.1, width: 12.4, depth: 14.3, height: 13.0, surface: brick},
+   phases: [[1200, 1500, whole, {kind: gu, porches: 1, porch: 6.1, width: 12.4, depth: 14.3, height: 13.0, surface: white}], [1500, now, whole]],
+   built: "around 1200, a guess", text: "A temple of brick by the west side of the city. Its year here is an estimate.", wiki: "Bagan"}
+- {id: mingyeingon, name: Minyeingon, osm: w238140906, at: [21.166638, 94.858762], turn: 78, rank: 2, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 11, height: 28, width: 25.5, depth: 27.3, surface: brick},
+   phases: [[1190, 1550, whole, {kind: gu, porches: 1, porch: 11, height: 28, width: 25.5, depth: 27.3, surface: white}], [1550, 1975, whole], [1975, 1990, ruin], [1990, now, whole]],
+   built: "late 12th century, a guess", text: "One of the larger temples inside the walls, near the south side. Its year here is an estimate.", wiki: "List_of_Pagodas_in_Bagan"}
+- {id: gubizatgyi, name: Gubizatgyi, osm: w386917385, at: [21.175052, 94.860686], turn: 77, rank: 3, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 10, tower: stupa, height: 15, width: 15.5, depth: 18.8, surface: brick},
+   phases: [[1100, 1500, whole, {kind: gu, porches: 1, porch: 10, tower: stupa, height: 15, width: 15.5, depth: 18.8, surface: white}], [1500, now, whole]],
+   built: "about 1100, a guess", text: "A temple with a long hall before it, in the north of the walled city. Its year here is an estimate.", wiki: "Bagan"}
+- {id: saw-hla-wan, name: Saw Hla Wan, osm: w238140963, at: [21.175041, 94.862316], turn: 341, rank: 4, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 6.4, width: 11.9, depth: 14.8, height: 12.5, surface: brick},
+   phases: [[1200, 1500, whole, {kind: gu, porches: 1, porch: 6.4, width: 11.9, depth: 14.8, height: 12.5, surface: white}], [1500, now, whole]],
+   built: "around 1200, a guess", text: "A temple of brick inside the north wall. Its year here is an estimate.", wiki: "Bagan"}
+- {id: mo-kyo-pyi, name: Mo Kyo Pyi, osm: w238140994, at: [21.174777, 94.861954], turn: 339, rank: 4, evidence: standing,
+   shape: {kind: zedi, base: 9.8, height: 9.3, surface: brick},
+   phases: [[1180, 1500, whole, {kind: zedi, base: 9.8, height: 9.3, surface: white}], [1500, now, whole]],
+   built: "around 1180, a guess", text: "A small pagoda inside the walls. Its year here is an estimate.", wiki: "Bagan"}
+- {id: zaung-tan-gyi, name: Zaung Tan Gyi, osm: w238140902, at: [21.175069, 94.863999], turn: 349, rank: 4, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 7.1, width: 13.7, depth: 16.6, height: 14.4, surface: brick},
+   phases: [[1210, 1500, whole, {kind: gu, porches: 1, porch: 7.1, width: 13.7, depth: 16.6, height: 14.4, surface: white}], [1500, now, whole]],
+   built: "around 1210, a guess", text: "A temple just outside the walls in the north-east. Its year here is an estimate.", wiki: "Bagan"}
+- {id: tawagu, name: Tawagu, osm: w238140911, at: [21.165658, 94.859624], turn: 78, rank: 4, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 3.0, width: 14.5, depth: 13.8, height: 14.5, surface: brick},
+   phases: [[1200, 1500, whole, {kind: gu, porches: 1, porch: 3.0, width: 14.5, depth: 13.8, height: 14.5, surface: white}], [1500, now, whole]],
+   built: "around 1200, a guess", text: "A temple of brick south of the walls. Its year here is an estimate.", wiki: "Bagan"}
+
+# Around the Ananda
+- {id: ananda, name: Ananda Temple, osm: w243007907, at: [21.170839, 94.867697], turn: 257, rank: 1, evidence: standing,
+   shape: {kind: gu, width: 53, depth: 53, porches: 4, porch: 17, terraces: 5, height: 51, gilded: true, surface: white},
+   phases: [[1105, 1975, whole, {kind: gu, width: 53, depth: 53, porches: 4, porch: 17, terraces: 5, height: 51, surface: white}], [1975, 1979, ruin], [1979, 1990, whole, {kind: gu, width: 53, depth: 53, porches: 4, porch: 17, terraces: 5, height: 51, surface: white}], [1990, now, whole]],
+   built: "finished in 1105", text: "Kyansittha’s temple and the best loved of Bagan: a cross with four equal arms, 53 metres square without them and 51 high. Four Buddhas stand inside, one to each quarter of the sky. Its spires were gilded in 1990 for its nine hundredth year.", wiki: "Ananda_Temple", also: ["de:Ananda-Tempel"]}
+- {id: ananda-ok-kyaung, name: Ananda Ok Kyaung, osm: w546287434, at: [21.171813, 94.867156], turn: 76, rank: 1, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 2.5, terraces: 2, tower: none, height: 8, body: 6, width: 12.6, depth: 10.3, surface: ochre},
+   phases: [[1775, now, whole]],
+   built: "1137 of the Burmese era, which is 1775 or 1776", text: "A small monastery of brick, given by three brothers. Its walls are painted with life in the 18th century.", wiki: "Bagan", also: ["https://factsanddetails.com/southeast-asia/Myanmar/sub5_5j/entry-3541.html"]}
+- {id: field-museum, name: Old Museum, at: [21.172329, 94.867107], turn: 165, rank: 3, evidence: inferred,
+   shape: {kind: pyatthat, width: 18, depth: 9, height: 8, tiers: 1, base: 0.8, wall: 4, roofs: 1, side: 5, colour: red},
+   phases: [[1904, 1998, whole]],
+   built: "1904", text: "The first museum, an oblong house of one floor, 60 by 30 feet. It held the inscriptions and images that the archaeologists gathered. Its place north of the Ananda is right to within some metres.", wiki: "Bagan_Archaeological_Museum", also: ["https://factsanddetails.com/southeast-asia/Myanmar/sub5_5j/entry-3541.html"]}
+- {id: museum, name: Archaeological Museum, at: [21.167967, 94.856306], turn: 82, rank: 1, evidence: standing,
+   shape: {kind: pyatthat, width: 88, depth: 62, height: 30, tiers: 5, base: 2, wall: 12, roofs: 2, side: 20, colour: ochre, flat: true},
+   phases: [[1998, now, whole]],
+   built: "opened on 17 April 1998", text: "The museum of the state, among the temples by the river. It keeps the stone of the Myazedi inscription. Critics find it too large for its place.", wiki: "Bagan_Archaeological_Museum", also: ["https://en.wikivoyage.org/wiki/Bagan"]}
+- {id: shwesandaw, name: Shwesandaw, osm: w237941173, at: [21.163725, 94.866076], turn: 70, rank: 1, evidence: standing,
+   shape: {kind: zedi, height: 50, terraces: 5, foot: 0.5, round: 0.36, base: 54, surface: white},
+   phases: [[1057, 1700, whole], [1700, 1975, whole, {kind: zedi, height: 50, terraces: 5, foot: 0.5, round: 0.36, base: 54, surface: worn}], [1975, 1977, ruin], [1977, now, whole]],
+   built: "1057", text: "Anawrahta built it after he took Thaton, for hairs of the Buddha. Five steep terraces carry a round pagoda. It is about 50 to 55 metres high. For years people climbed it to see the sun set.", wiki: "Shwesandaw_Pagoda_(Bagan)"}
+- {id: shinbinthalyaung, name: Shinbinthalyaung, osm: w268364917, at: [21.163358, 94.865595], turn: 70, rank: 2, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 0.5, terraces: 0, tower: none, height: 6, body: 6, width: 28.2, depth: 10.0, surface: brick},
+   phases: [[1080, 1500, whole, {kind: gu, porches: 1, porch: 0.5, terraces: 0, tower: none, height: 6, body: 6, width: 28.2, depth: 10.0, surface: white}], [1500, now, whole]],
+   built: "11th century", text: "A long low hall of brick with a reclining Buddha inside, beside the Shwesandaw.", wiki: "Shwesandaw_Pagoda_(Bagan)", also: ["https://factsanddetails.com/southeast-asia/Myanmar/sub5_5j/entry-3541.html"]}
+- {id: lokahteikpan, name: Lokahteikpan, osm: w238140946, at: [21.165155, 94.865414], turn: 350, rank: 1, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 2.5, height: 11, width: 8.8, depth: 6.8, surface: worn},
+   phases: [[1125, 1500, whole, {kind: gu, porches: 1, porch: 2.5, height: 11, width: 8.8, depth: 6.8, surface: white}], [1500, now, whole]],
+   built: "about 1125", text: "A small temple with some of the oldest writing in Burmese, on paintings of the Buddha’s lives.", wiki: "Lokahteikpan_Temple"}
+- {id: lawka-oushaung, name: Lawka Oushaung, osm: w237941155, at: [21.162238, 94.863101], turn: 76, rank: 2, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 8.4, width: 16.7, depth: 19.5, height: 17.5, surface: brick},
+   phases: [[1200, 1500, whole, {kind: gu, porches: 1, porch: 8.4, width: 16.7, depth: 19.5, height: 17.5, surface: white}], [1500, 2016, whole], [2016, 2020, ruin], [2020, now, whole]],
+   built: "around 1200, a guess", text: "A temple with terraces, from which visitors watched the sun rise. Its year here is an estimate.", wiki: "Bagan", also: ["https://en.wikivoyage.org/wiki/Bagan"]}
+- {id: maha-zedi, name: Mahazedi, osm: w237941132, at: [21.164496, 94.862288], turn: 81, rank: 3, evidence: standing,
+   shape: {kind: zedi, height: 22, terraces: 3, base: 28.4, surface: brick},
+   phases: [[1200, 1500, whole, {kind: zedi, height: 22, terraces: 3, base: 28.4, surface: white}], [1500, now, whole]],
+   built: "around 1200, a guess", text: "A pagoda of brick with square terraces, number 1473 on the list of monuments. Its year here is an estimate.", wiki: "Bagan", also: ["https://en.wikivoyage.org/wiki/Bagan"]}
+- {id: pathada, name: Pathada Temple, osm: w237941143, at: [21.165284, 94.862712], turn: 76, rank: 4, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 3.2, width: 20.6, depth: 14.9, height: 15.6, surface: brick},
+   phases: [[1210, 1500, whole, {kind: gu, porches: 1, porch: 3.2, width: 20.6, depth: 14.9, height: 15.6, surface: white}], [1500, now, whole]],
+   built: "around 1210, a guess", text: "A temple of brick with a Buddha under the open sky. Its year here is an estimate.", wiki: "Bagan", also: ["https://en.wikivoyage.org/wiki/Bagan"]}
+- {id: pe-nan-thar, name: Pe Nan Tha, osm: w237941179, at: [21.164036, 94.861514], turn: 92, rank: 4, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 3.4, width: 28.3, depth: 15.6, height: 16.4, surface: brick},
+   phases: [[1210, 1500, whole, {kind: gu, porches: 1, porch: 3.4, width: 28.3, depth: 15.6, height: 16.4, surface: white}], [1500, now, whole]],
+   built: "around 1210, a guess", text: "A temple of brick between the walls and the Mingalazedi. Its year here is an estimate.", wiki: "Bagan"}
+- {id: mingalazedi, name: Mingalazedi, osm: w237941158, at: [21.161258, 94.857757], turn: 84, rank: 1, evidence: standing,
+   shape: {kind: zedi, base: 68, height: 40, terraces: 3, foot: 0.42, round: 0.42, surface: brick},
+   phases: [[1277, 1550, whole, {kind: zedi, base: 68, height: 40, terraces: 3, foot: 0.42, round: 0.42, surface: white}], [1550, 1975, whole], [1975, 1977, ruin], [1977, now, whole]],
+   built: "1274 to 1277, or 1284", text: "King Narathihapate’s pagoda and the last of the great ones, a few years before his kingdom fell. Glazed tiles around its terraces tell the stories of the Buddha’s former lives.", wiki: "Mingalazedi_Pagoda", also: ["https://factsanddetails.com/southeast-asia/Myanmar/sub5_5j/entry-3541.html"]}
+- {id: eg-ga-te, name: Eg Ga Te, osm: w243007921, at: [21.158793, 94.853802], turn: 85, rank: 4, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 6.3, width: 23.2, depth: 23.1, height: 24.3, surface: brick},
+   phases: [[1180, 1500, whole, {kind: gu, porches: 1, porch: 6.3, width: 23.2, depth: 23.1, height: 24.3, surface: white}], [1500, now, whole]],
+   built: "around 1180, a guess", text: "A temple by the river south of the walls. Its year here is an estimate.", wiki: "Bagan"}
+
+# The great temples of the plain
+- {id: dhammayangyi, name: Dhammayangyi, osm: w237941123, at: [21.162060, 94.872867], turn: 94, rank: 1, evidence: standing,
+   shape: {kind: gu, width: 54, depth: 54, porches: 4, porch: 13, terraces: 6, height: 41, tower: sikhara, body: 17, surface: brick},
+   phases: [[1170, now, ruin]],
+   built: "1167 to 1170, never finished", text: "The widest temple of Bagan. Narathu, who had killed his father and his brother, had it built, by tradition to atone for it, and was killed himself before it was done. Its bricks are fitted closer than any others. The inner passage was walled up, and nobody knows why.", wiki: "Dhammayangyi_Temple"}
+- {id: sulamani, name: Sulamani, osm: w237941180, at: [21.164925, 94.881285], turn: 84, rank: 1, evidence: standing,
+   shape: {kind: gu, width: 46, depth: 46, porches: 4, even: false, porch: 12, storeys: 2, terraces: 3, height: 46, surface: brick},
+   phases: [[1183, 1600, whole, {kind: gu, width: 46, depth: 46, porches: 4, even: false, porch: 12, storeys: 2, terraces: 3, height: 46, surface: white}], [1600, 1975, whole, {kind: gu, width: 46, depth: 46, porches: 4, even: false, porch: 12, storeys: 2, terraces: 3, height: 46, surface: worn}], [1975, 1994, ruin], [1994, 2016, whole], [2016, 2020, ruin], [2020, now, whole]],
+   built: "1183", text: "Narapatisithu’s temple, the Crowning Jewel, in two storeys like the Thatbyinnyu. It was rebuilt in 1994 after the earthquake of 1975. In 2016 its new top fell again.", wiki: "Sulamani_Temple", also: ["2016_Chauk_earthquake"]}
+- {id: thabeik-hmauk, name: Thabeik Hmauk, osm: w237941136, at: [21.165882, 94.883441], turn: 84, rank: 2, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 11, storeys: 2, height: 24, width: 18.4, depth: 23.4, surface: brick},
+   phases: [[1220, 1550, whole, {kind: gu, porches: 1, porch: 11, storeys: 2, height: 24, width: 18.4, depth: 23.4, surface: white}], [1550, 1975, whole], [1975, 1998, ruin], [1998, now, whole]],
+   built: "early 13th century, a guess", text: "A smaller likeness of its neighbour, the Sulamani. Its year here is an estimate.", wiki: "Sulamani_Temple"}
+- {id: myauk-guni, name: Myauk Guni, osm: w237941228, at: [21.159453, 94.871133], turn: 89, rank: 2, evidence: standing,
+   shape: {kind: gu, width: 34, depth: 40, porch: 16, porches: 1, storeys: 2, height: 36, surface: brick},
+   phases: [[1200, 1550, whole, {kind: gu, width: 34, depth: 40, porch: 16, porches: 1, storeys: 2, height: 36, surface: white}], [1550, 1975, whole], [1975, 1990, ruin], [1990, 2016, whole], [2016, 2021, ruin], [2021, now, whole]],
+   built: "around 1200, a guess", text: "The northern Guni temple, once a place to sit in peace over the fields. The earthquake of 2016 damaged it heavily. Its year here is an estimate.", wiki: "Bagan", also: ["https://en.wikivoyage.org/wiki/Bagan"]}
+- {id: taung-guni, name: Taung Guni, osm: w237941230, at: [21.158712, 94.871176], turn: 89, rank: 2, evidence: standing,
+   shape: {kind: gu, width: 33, depth: 36, porch: 14, porches: 1, storeys: 2, height: 33, surface: brick},
+   phases: [[1210, 1550, whole, {kind: gu, width: 33, depth: 36, porch: 14, porches: 1, storeys: 2, height: 33, surface: white}], [1550, 1975, whole], [1975, 1992, ruin], [1992, now, whole]],
+   built: "around 1210, a guess", text: "The southern of the two Guni temples. Its year here is an estimate.", wiki: "Bagan", also: ["https://en.wikivoyage.org/wiki/Bagan"]}
+- {id: inn-hpaya, name: Inn Hpaya, osm: w237988942, at: [21.165587, 94.872175], turn: 75, rank: 4, evidence: standing,
+   shape: {kind: zedi, height: 20, terraces: 2, base: 30.9, surface: brick},
+   phases: [[1190, 1500, whole, {kind: zedi, height: 20, terraces: 2, base: 30.9, surface: white}], [1500, now, whole]],
+   built: "around 1190, a guess", text: "A pagoda of brick between the Ananda and the Sulamani. Its year here is an estimate.", wiki: "Bagan"}
+- {id: ywa-haung-gyi, name: Ywa Haung Gyi, osm: w243007927, at: [21.172386, 94.874119], turn: 85, rank: 2, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 11, height: 26, width: 23.8, depth: 24.5, surface: brick},
+   phases: [[1190, 1550, whole, {kind: gu, porches: 1, porch: 11, height: 26, width: 23.8, depth: 24.5, surface: white}], [1550, 1975, whole], [1975, 1995, ruin], [1995, now, whole]],
+   built: "late 12th century, a guess", text: "A temple on a terrace east of the Ananda. Its name means the great old village. Its year here is an estimate.", wiki: "Bagan"}
+- {id: pagan-myaw, name: Pagan Myaw, osm: w237988931, at: [21.172063, 94.876209], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: gu, porches: 1, height: 22, porch: 9.7, width: 20.1, depth: 22.7, surface: brick},
+   phases: [[1200, 1500, whole, {kind: gu, porches: 1, height: 22, porch: 9.7, width: 20.1, depth: 22.7, surface: white}], [1500, now, whole]],
+   built: "around 1200, a guess", text: "A temple of brick on the road to Nyaung-U. Its year here is an estimate.", wiki: "Bagan"}
+- {id: buledi, name: Buledi, osm: w237988923, at: [21.173852, 94.881886], turn: 92, rank: 2, evidence: standing,
+   shape: {kind: zedi, height: 27, terraces: 4, foot: 0.5, round: 0.4, base: 28.6, surface: brick},
+   phases: [[1180, 1500, whole, {kind: zedi, height: 27, terraces: 4, foot: 0.5, round: 0.4, base: 28.6, surface: white}], [1500, 2016, whole], [2016, 2019, ruin], [2019, now, whole]],
+   built: "around 1180, a guess", text: "A steep pagoda that people climbed to see the plain, until climbing was forbidden. Its year here is an estimate.", wiki: "Bagan", also: ["https://en.wikivoyage.org/wiki/Bagan"]}
+- {id: alodawpyi, name: Alodawpyi, osm: w268364907, at: [21.176859, 94.882570], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 8, tower: stupa, height: 22, gilded: true, width: 17.2, depth: 16.9, surface: white},
+   phases: [[1110, 1994, whole, {kind: gu, porches: 1, porch: 8, tower: stupa, height: 22, width: 17.2, depth: 16.9, surface: white}], [1994, now, whole]],
+   built: "early 12th century", text: "The temple that grants wishes. General Khin Nyunt paid for its repair from 1994 on.", wiki: "Alodawpyi_Pagoda", also: ["https://factsanddetails.com/southeast-asia/Myanmar/sub5_5j/entry-3542.html"]}
+- {id: htilominlo, name: Htilominlo, osm: w238379743, at: [21.178574, 94.879302], turn: 66, rank: 1, evidence: standing,
+   shape: {kind: gu, width: 37, depth: 39, porch: 10, porches: 4, even: false, storeys: 2, terraces: 3, height: 46, surface: brick},
+   phases: [[1218, 1600, whole, {kind: gu, width: 37, depth: 39, porch: 10, porches: 4, even: false, storeys: 2, terraces: 3, height: 46, surface: white}], [1600, 1975, whole], [1975, 1980, ruin], [1980, now, whole]],
+   built: "about 1211 to 1218", text: "King Htilominlo had it built where, by tradition, a white umbrella had leaned towards him and so named him heir. It is 46 metres high and of red brick, with fine work in plaster. The earthquake of 1975 damaged it.", wiki: "Htilominlo_Temple", also: ["https://factsanddetails.com/southeast-asia/Myanmar/sub5_5j/entry-3542.html"]}
+- {id: eim-ya-kyaung, name: Eim Ya Kyaung, osm: w418270266, at: [21.178745, 94.874797], turn: 116, rank: 4, evidence: standing,
+   shape: {kind: gu, porches: 4, porch: 3.3, width: 11.6, depth: 11.6, height: 12.2, surface: brick},
+   phases: [[1220, 1500, whole, {kind: gu, porches: 4, porch: 3.3, width: 11.6, depth: 11.6, height: 12.2, surface: white}], [1500, now, whole]],
+   built: "around 1220, a guess", text: "A temple with four porches near the old road. Its year here is an estimate.", wiki: "Bagan"}
+- {id: upali-thein, name: Upali Thein, at: [21.179614, 94.876365], turn: 66, rank: 1, evidence: standing,
+   shape: {kind: pyatthat, width: 8, depth: 14, height: 9, tiers: 2, base: 0.8, wall: 3.6, roofs: 1, side: 4, colour: ochre},
+   phases: [[1250, now, whole]],
+   built: "11th or 13th century, changed about 1790", text: "A hall where monks are ordained, with a roof in the form of the wooden halls that are gone. Its paintings were begun on 4 March 1794.", wiki: "Upali_Ordination_Hall", also: ["https://en.wikivoyage.org/wiki/Bagan"]}
+- {id: shwe-leik-too, name: Shwe Leik Too, osm: w238379599, at: [21.180911, 94.882354], turn: 77, rank: 3, evidence: standing,
+   shape: {kind: gu, porches: 1, height: 20, porch: 5.9, width: 17.3, depth: 17.3, surface: brick},
+   phases: [[1200, 1500, whole, {kind: gu, porches: 1, height: 20, porch: 5.9, width: 17.3, depth: 17.3, surface: white}], [1500, now, whole]],
+   built: "around 1200, a guess", text: "A temple with a high terrace near the Htilominlo. Its year here is an estimate.", wiki: "Bagan"}
+- {id: tha-gyar-hit, name: Tha Gya Hit, osm: w546083129, at: [21.184071, 94.881856], turn: 89, rank: 4, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 2.2, width: 13.1, depth: 9.7, height: 10.2, surface: brick},
+   phases: [[1210, 1500, whole, {kind: gu, porches: 1, porch: 2.2, width: 13.1, depth: 9.7, height: 10.2, surface: white}], [1500, now, whole]],
+   built: "around 1210, a guess", text: "A temple of brick near Wetkyi-in. Its year here is an estimate.", wiki: "Bagan"}
+- {id: thagya-pone, name: Thagya Pone, osm: w546083132, at: [21.185560, 94.882121], turn: 89, rank: 4, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 6.6, width: 11.7, depth: 15.4, height: 12.3, surface: brick},
+   phases: [[1200, 1500, whole, {kind: gu, porches: 1, porch: 6.6, width: 11.7, depth: 15.4, height: 12.3, surface: white}], [1500, now, whole]],
+   built: "around 1200, a guess", text: "A temple of brick near Wetkyi-in. Its year here is an estimate.", wiki: "Bagan"}
+- {id: u-yen-gin, name: U Yin Gin, osm: w505567982, at: [21.182224, 94.877966], turn: 65, rank: 4, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 6.1, width: 14.3, depth: 14.3, height: 15.0, surface: brick},
+   phases: [[1230, 1500, whole, {kind: gu, porches: 1, porch: 6.1, width: 14.3, depth: 14.3, height: 15.0, surface: white}], [1500, now, whole]],
+   built: "around 1230, a guess", text: "A temple of brick north of the Htilominlo. Its year here is an estimate.", wiki: "Bagan"}
+- {id: shwe-kun-cha, name: Shwe Kun Cha, osm: w546083101, at: [21.181221, 94.863312], turn: 130, rank: 4, evidence: standing,
+   shape: {kind: zedi, terraces: 1, foot: 0.14, round: 0.85, corners: false, height: 15, base: 13.5, surface: worn},
+   phases: [[1140, 1500, whole, {kind: zedi, terraces: 1, foot: 0.14, round: 0.85, corners: false, height: 15, base: 13.5, surface: white}], [1500, now, whole]],
+   built: "around 1140, a guess", text: "A round pagoda by the river at Taungbi. Its year here is an estimate.", wiki: "Bagan"}
+- {id: nat-htaunk-kyaung, name: Nat Htaunk Kyaung, at: [21.181781, 94.865178], turn: 170, rank: 2, evidence: standing,
+   shape: {kind: pyatthat, width: 26, depth: 15, height: 15, tiers: 3, base: 2.4, wall: 4.2, roofs: 2, side: 7, colour: teak},
+   phases: [[1880, now, whole]],
+   built: "19th century, a guess", text: "A monastery of teak by the river, one of few that still show how the wooden city was built. Its year here is an estimate.", wiki: "Bagan", also: ["https://en.wikivoyage.org/wiki/Bagan"]}
+
+# Nyaung-U and Wetkyi-in
+- {id: shwezigon, name: Shwezigon, osm: w268276067, at: [21.195319, 94.893887], turn: 68, rank: 1, evidence: standing,
+   shape: {kind: zedi, height: 49, terraces: 5, foot: 0.42, round: 0.42, base: 58, surface: gold},
+   phases: [[1102, 1975, whole], [1975, 1977, ruin], [1977, now, whole]],
+   built: "1059 to 1102", text: "The golden pagoda that Anawrahta began and Kyansittha finished, and the model for most that came after it. It holds, by belief, a bone and a tooth of the Buddha. In its yard live the 37 spirits that people prayed to before. More than 30,000 plates of copper cover it.", wiki: "Shwezigon_Pagoda"}
+- {id: shwezigon-lions, name: Guardians of the Shwezigon, at: [21.195081, 94.894510], turn: 112, rank: 4, evidence: standing,
+   shape: {kind: chinthe, height: 7, gap: 11},
+   phases: [[1300, now, whole]],
+   built: "date unknown", text: "Lions guard the way in, as at most great pagodas. Its year here is an estimate.", wiki: "Shwezigon_Pagoda"}
+- {id: kyansittha-umin, name: Kyansittha Umin, at: [21.191654, 94.893062], turn: 112, rank: 2, evidence: standing,
+   shape: {kind: gu, width: 26, depth: 22, porches: 1, porch: 3, terraces: 0, tower: none, height: 5, body: 5, surface: worn},
+   phases: [[1290, 1600, whole, {kind: gu, width: 26, depth: 22, porches: 1, porch: 3, terraces: 0, tower: none, height: 5, body: 5, surface: white}], [1600, now, whole]],
+   built: "late 13th century, though named after Kyansittha", text: "A low house of dark corridors where monks lived and thought. Its paintings show Mongol soldiers with bows.", wiki: "Bagan", also: ["https://factsanddetails.com/southeast-asia/Myanmar/sub5_5j/entry-3542.html"]}
+- {id: gubyaukgyi-wetkyi-in, name: Gubyaukgyi of Wetkyi-in, at: [21.185674, 94.893958], turn: 90, rank: 1, evidence: standing,
+   shape: {kind: gu, width: 16, depth: 15, porches: 1, porch: 8, terraces: 3, height: 22, surface: brick},
+   phases: [[1230, 1550, whole, {kind: gu, width: 16, depth: 15, porches: 1, porch: 8, terraces: 3, height: 22, surface: white}], [1550, now, whole]],
+   built: "13th century, or early 12th to others", text: "A temple with a spire like the one at Bodh Gaya. In 1899 the German Th. H. Thomann had paintings chiselled from its walls. He was expelled, and sold what he had shipped to the museum in Hamburg in 1906.", wiki: "Bagan", also: ["https://factsanddetails.com/southeast-asia/Myanmar/sub5_5j/entry-3542.html", "https://smb.museum-digital.de/people/46898"]}
+- {id: gubyauknge-wetkyi-in, name: Gubyauknge of Wetkyi-in, osm: w268364909, at: [21.184918, 94.890965], turn: 66, rank: 3, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 16, height: 17, width: 16.8, depth: 21.0, surface: brick},
+   phases: [[1150, 1550, whole, {kind: gu, porches: 1, porch: 16, height: 17, width: 16.8, depth: 21.0, surface: white}], [1550, now, whole]],
+   built: "12th century, a guess", text: "The smaller sibling, west of the Gubyaukgyi. Its year here is an estimate.", wiki: "Bagan", also: ["https://en.wikivoyage.org/wiki/Bagan"]}
+- {id: shin-bo-me, name: Shin Bo Me, osm: w268364911, at: [21.183115, 94.890506], turn: 74, rank: 3, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 2, terraces: 1, tower: none, height: 7, body: 6, width: 13.9, depth: 12.8, surface: brick},
+   phases: [[1220, 1500, whole, {kind: gu, porches: 1, porch: 2, terraces: 1, tower: none, height: 7, body: 6, width: 13.9, depth: 12.8, surface: white}], [1500, now, whole]],
+   built: "around 1220, a guess", text: "A square monastery of brick on the road to Nyaung-U. Its year here is an estimate.", wiki: "Bagan", also: ["https://en.wikivoyage.org/wiki/Bagan"]}
+- {id: sapada, name: Sapada Pagoda, osm: w546998596, at: [21.194652, 94.906747], turn: 117, rank: 2, evidence: standing,
+   shape: {kind: zedi, height: 15, terraces: 1, foot: 0.18, round: 0.86, form: dome, corners: false, base: 11.5, surface: white},
+   phases: [[1190, now, whole]],
+   built: "late 12th century", text: "A monk from Sapada came home from Sri Lanka and built it after a pagoda he had seen there.", wiki: "Bagan", also: ["https://factsanddetails.com/southeast-asia/Myanmar/sub5_5j/entry-3542.html"]}
+- {id: thahtaygu, name: Thahtaygu, osm: w268276065, at: [21.197211, 94.896456], turn: 78, rank: 4, evidence: standing,
+   shape: {kind: gu, porches: 4, porch: 3.9, width: 13.9, depth: 20.2, height: 14.6, surface: brick},
+   phases: [[1200, 1500, whole, {kind: gu, porches: 4, porch: 3.9, width: 13.9, depth: 20.2, height: 14.6, surface: white}], [1500, now, whole]],
+   built: "around 1200, a guess", text: "A temple of brick near the Shwezigon. Its year here is an estimate.", wiki: "Bagan"}
+- {id: u-yan-we, name: U Yan We, osm: w268276070, at: [21.196643, 94.895456], turn: 89, rank: 4, evidence: standing,
+   shape: {kind: zedi, base: 16.2, height: 15.4, surface: brick},
+   phases: [[1200, 1500, whole, {kind: zedi, base: 16.2, height: 15.4, surface: white}], [1500, now, whole]],
+   built: "around 1200, a guess", text: "A pagoda near the Shwezigon. Its year here is an estimate.", wiki: "Bagan"}
+- {id: hngetpyittaung, name: Hngetpyittaung Monastery, at: [21.191929, 94.912353], turn: 90, rank: 3, evidence: inferred,
+   shape: {kind: pyatthat, width: 17, depth: 26, height: 14, tiers: 3, base: 2, wall: 4.5, roofs: 1, side: 7, colour: teak},
+   phases: [[1056, 1300, whole], [1850, now, whole]],
+   built: "by tradition the 11th century", text: "By tradition Anawrahta built this monastery for the monk Shin Arahan, who brought him the teaching of the Theravada. Its shape here is a guess.", wiki: "Bagan", also: ["https://factsanddetails.com/southeast-asia/Myanmar/sub5_5j/entry-3542.html", "Shin_Arahan"]}
+- {id: thamiwhet-umin, name: Thamiwhet Umin, at: [21.192639, 94.916501], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: gu, width: 16, depth: 8, porches: 1, porch: 2, terraces: 0, tower: none, height: 5, body: 5, surface: brick},
+   phases: [[1240, 1500, whole, {kind: gu, width: 16, depth: 8, porches: 1, porch: 2, terraces: 0, tower: none, height: 5, body: 5, surface: white}], [1500, now, whole]],
+   built: "13th century", text: "Corridors dug into a bank of sandstone, where monks lived in the hot season.", wiki: "Bagan", also: ["https://factsanddetails.com/southeast-asia/Myanmar/sub5_5j/entry-3542.html"]}
+- {id: kyaukgu-umin, name: Kyaukgu Umin, at: [21.204629, 94.935547], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: gu, width: 20, depth: 18, porches: 1, porch: 5, terraces: 2, tower: stupa, height: 17, surface: stone},
+   phases: [[1188, now, whole]],
+   built: "12th or 13th century", text: "A temple of stone below and brick above, built against a bank of sandstone in a dry valley. Passages 150 metres long lead into the rock behind it.", wiki: "Bagan", also: ["https://factsanddetails.com/southeast-asia/Myanmar/sub5_5j/entry-3542.html"]}
+
+# Myinkaba and the south
+- {id: gubyaukgyi-myinkaba, name: Gubyaukgyi of Myinkaba, osm: w238140884, at: [21.157258, 94.860739], turn: 75, rank: 1, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 11, terraces: 3, height: 26, width: 20.8, depth: 21.8, surface: worn},
+   phases: [[1113, 1600, whole, {kind: gu, porches: 1, porch: 11, terraces: 3, height: 26, width: 20.8, depth: 21.8, surface: white}], [1600, now, whole]],
+   built: "1113", text: "Prince Rajakumar built it shortly after the death of his father Kyansittha. Its paintings are the oldest of Bagan that are left.", wiki: "Gubyaukgyi_Temple_(Myinkaba)", also: ["Myazedi_inscription"]}
+- {id: myazedi, name: Myazedi, osm: w238140985, at: [21.157227, 94.861321], turn: 81, rank: 1, evidence: standing,
+   shape: {kind: zedi, height: 27, terraces: 3, base: 28.3, surface: gold},
+   phases: [[1113, 1900, whole, {kind: zedi, height: 27, terraces: 3, base: 28.3, surface: white}], [1900, now, whole]],
+   built: "1113", text: "The pagoda beside which a pillar was found with one text in four languages: Pyu, Mon, Burmese and Pali. It is the key to the lost language of the Pyu, and it gives the first firm dates of the kings.", wiki: "Myazedi_inscription"}
+- {id: gubyauknge-myinkaba, name: Gubyauknge of Myinkaba, osm: w546584814, at: [21.158768, 94.861052], turn: 83, rank: 3, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 10, height: 15, width: 14.4, depth: 17.3, surface: brick},
+   phases: [[1180, 1550, whole, {kind: gu, porches: 1, porch: 10, height: 15, width: 14.4, depth: 17.3, surface: white}], [1550, now, whole]],
+   built: "late 12th century, a guess", text: "A small temple north of the village. Its year here is an estimate.", wiki: "Bagan"}
+- {id: manuha, name: Manuha Temple, osm: w259150385, at: [21.153317, 94.859201], turn: 90, rank: 1, evidence: standing,
+   shape: {kind: gu, width: 38, depth: 27, porches: 1, porch: 6, storeys: 2, terraces: 1, tower: stupa, height: 22, surface: white},
+   phases: [[1067, 1975, whole], [1975, 1978, ruin], [1978, now, whole]],
+   built: "1067", text: "Manuha, the captive king of Thaton, had it built by his own inscription. Three seated Buddhas and a lying one fill their rooms to the walls. People see in that how the king felt.", wiki: "Manuha_Temple", also: ["https://factsanddetails.com/southeast-asia/Myanmar/sub5_5j/entry-3542.html"]}
+- {id: nanpaya, name: Nanpaya, osm: w259150384, at: [21.152508, 94.858798], turn: 81, rank: 1, evidence: standing,
+   shape: {kind: gu, width: 16, depth: 17, porches: 1, porch: 9, terraces: 3, height: 18, surface: stone},
+   phases: [[1080, now, whole]],
+   built: "11th or 12th century", text: "A temple faced with sandstone, with carvings of the god Brahma on its pillars. By tradition it was the house of the captive Manuha. Others put it in the 12th century.", wiki: "Nanpaya_Temple", also: ["https://factsanddetails.com/southeast-asia/Myanmar/sub5_5j/entry-3542.html"]}
+- {id: shwe-zedi, name: Shwe Zedi, osm: w238379696, at: [21.155081, 94.863954], turn: 76, rank: 4, evidence: standing,
+   shape: {kind: zedi, terraces: 3, base: 21.1, height: 20.0, surface: brick},
+   phases: [[1180, 1500, whole, {kind: zedi, terraces: 3, base: 21.1, height: 20.0, surface: white}], [1500, now, whole]],
+   built: "around 1180, a guess", text: "A pagoda east of Myinkaba. Its year here is an estimate.", wiki: "Bagan"}
+- {id: abeyadana, name: Abeyadana, osm: w243007923, at: [21.149029, 94.857652], turn: 4, rank: 1, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 13, terraces: 2, tower: stupa, height: 21, width: 18.3, depth: 19.6, surface: worn},
+   phases: [[1102, 1600, whole, {kind: gu, porches: 1, porch: 13, terraces: 2, tower: stupa, height: 21, width: 18.3, depth: 19.6, surface: white}], [1600, now, whole]],
+   built: "about 1090 to 1103", text: "Named after Kyansittha’s queen, who by tradition waited for him here. Its paintings show Hindu gods and Buddhas of the Mahayana, a school that the king’s own monks did not follow.", wiki: "Abeyadana_Temple", also: ["de:Abeyadana", "https://factsanddetails.com/southeast-asia/Myanmar/sub5_5j/entry-3542.html"]}
+- {id: nagayon, name: Nagayon, osm: w237941152, at: [21.147763, 94.859237], turn: 356, rank: 1, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 15, terraces: 3, height: 27, width: 24.4, depth: 26.5, surface: white},
+   phases: [[1095, now, whole]],
+   built: "end of the 11th century", text: "The Buddha inside stands under the hood of a great snake. By tradition Kyansittha slept here under its guard when he fled from King Sawlu.", wiki: "Bagan", also: ["https://factsanddetails.com/southeast-asia/Myanmar/sub5_5j/entry-3542.html", "de:Abeyadana"]}
+- {id: lay-myet-hna-myinkaba, name: "Temple of Four Faces, Myinkaba", osm: w238379764, at: [21.148256, 94.860345], turn: 89, rank: 4, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 6.2, width: 12.2, depth: 14.4, height: 12.8, surface: brick},
+   phases: [[1200, 1500, whole, {kind: gu, porches: 1, porch: 6.2, width: 12.2, depth: 14.4, height: 12.8, surface: white}], [1500, now, whole]],
+   built: "around 1200, a guess", text: "A temple with four images back to back, by the Nagayon. Its year here is an estimate.", wiki: "Bagan"}
+- {id: somingyi-pagoda, name: Somingyi Pagoda, osm: w237941148, at: [21.146995, 94.857323], turn: 96, rank: 2, evidence: standing,
+   shape: {kind: zedi, height: 26, terraces: 3, base: 28.7, surface: brick},
+   phases: [[1220, 1500, whole, {kind: zedi, height: 26, terraces: 3, base: 28.7, surface: white}], [1500, now, whole]],
+   built: "early 13th century, a guess", text: "A pagoda of brick, in form like the Mingalazedi. Its year here is an estimate.", wiki: "Bagan", also: ["https://factsanddetails.com/southeast-asia/Myanmar/sub5_5j/entry-3541.html"]}
+- {id: somingyi-monastery, name: Somingyi Monastery, osm: w243007903, at: [21.146265, 94.857423], turn: 90, rank: 1, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 4, terraces: 1, tower: none, height: 8, body: 6, width: 24.9, depth: 25.0, surface: white},
+   phases: [[1204, 1450, whole], [1450, now, ruin]],
+   built: "about 1200", text: "A monastery of brick: cells around a hall in the middle, and a flat roof of wood that is gone. Most monasteries were of wood altogether and left nothing.", wiki: "Bagan", also: ["https://factsanddetails.com/southeast-asia/Myanmar/sub5_5j/entry-3542.html", "https://en.wikivoyage.org/wiki/Bagan"]}
+- {id: seinnyet-ama, name: Seinnyet Ama, osm: w237941166, at: [21.141609, 94.858786], turn: 83, rank: 1, evidence: standing,
+   shape: {kind: gu, porches: 4, porch: 2.8, terraces: 4, height: 24, width: 16.8, depth: 15.4, surface: worn},
+   phases: [[1150, 1600, whole, {kind: gu, porches: 4, porch: 2.8, terraces: 4, height: 24, width: 16.8, depth: 15.4, surface: white}], [1600, now, whole]],
+   built: "11th to 13th century", text: "The elder sister of two, a temple with four doors and a curved spire. By tradition a queen of that name and her sister built them.", wiki: "Bagan", also: ["https://www.renown-travel.com/burma/bagan/seinnyet-temples.html", "https://factsanddetails.com/southeast-asia/Myanmar/sub5_5j/entry-3542.html"]}
+- {id: seinnyet-nyima, name: Seinnyet Nyima, osm: w237941159, at: [21.141651, 94.859176], turn: 83, rank: 1, evidence: standing,
+   shape: {kind: zedi, height: 26, terraces: 3, base: 25.1, surface: worn},
+   phases: [[1150, 1600, whole, {kind: zedi, height: 26, terraces: 3, base: 25.1, surface: white}], [1600, now, whole]],
+   built: "11th to 13th century", text: "The younger sister, a pagoda with lions at the corners of its terraces.", wiki: "Bagan", also: ["https://www.renown-travel.com/burma/bagan/seinnyet-temples.html", "https://factsanddetails.com/southeast-asia/Myanmar/sub5_5j/entry-3542.html"]}
+- {id: petleik-west, name: West Petleik, osm: w394156738, at: [21.129416, 94.852764], turn: 83, rank: 2, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 7, terraces: 1, tower: stupa, height: 17, width: 22.5, depth: 17.4, surface: brick},
+   phases: [[1060, 1600, whole, {kind: gu, porches: 1, porch: 7, terraces: 1, tower: stupa, height: 17, width: 22.5, depth: 17.4, surface: white}], [1600, 1905, whole], [1905, now, whole]],
+   built: "11th century", text: "One of a pair from the reign of Anawrahta, with a bell-shaped dome. This one is the better preserved.", wiki: "Bagan", also: ["https://factsanddetails.com/southeast-asia/Myanmar/sub5_5j/entry-3542.html"]}
+- {id: petleik-east, name: East Petleik, osm: w394156891, at: [21.129512, 94.853163], turn: 78, rank: 2, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 9, terraces: 1, tower: stupa, height: 17, width: 26.8, depth: 20.9, surface: brick},
+   phases: [[1060, 1600, whole, {kind: gu, porches: 1, porch: 9, terraces: 1, tower: stupa, height: 17, width: 26.8, depth: 20.9, surface: white}], [1600, 1905, whole], [1905, now, whole]],
+   built: "11th century", text: "The other of the pair, more of a ruin.", wiki: "Bagan", also: ["https://factsanddetails.com/southeast-asia/Myanmar/sub5_5j/entry-3542.html"]}
+- {id: lawkananda, name: Lawkananda, osm: w617447620, at: [21.127104, 94.850401], turn: 135, rank: 1, evidence: standing,
+   shape: {kind: zedi, base: 26, height: 28, terraces: 3, form: bulb, surface: gold},
+   phases: [[1059, 1800, whole, {kind: zedi, base: 26, height: 28, terraces: 3, form: bulb, surface: white}], [1800, now, whole]],
+   built: "1059", text: "Anawrahta’s pagoda on the high bank, the Joy of the World, for a copy of the Buddha’s tooth. Ships from the sea landed below it. A new jewelled umbrella was raised in 2003.", wiki: "Lawkananda_Pagoda", also: ["https://factsanddetails.com/southeast-asia/Myanmar/sub5_5j/entry-3542.html"]}
+- {id: sitanagyi, name: Sitanagyi, osm: w199119033, at: [21.117285, 94.858939], turn: 92, rank: 2, evidence: standing,
+   shape: {kind: zedi, height: 34, terraces: 4, foot: 0.45, base: 47, surface: brick},
+   phases: [[1230, 1550, whole, {kind: zedi, height: 34, terraces: 4, foot: 0.45, base: 47, surface: white}], [1550, now, whole]],
+   built: "13th century, a guess", text: "A large pagoda of brick on the way to Thiripyitsaya, with elephants around its foot. Its year here is an estimate.", wiki: "Bagan"}
+- {id: kyaung-gyi-ama, name: Kyaung Gyi Ama, osm: w237941171, at: [21.121359, 94.862200], turn: 81, rank: 4, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 4.6, width: 13.9, depth: 13.9, height: 14.6, surface: brick},
+   phases: [[1210, 1500, whole, {kind: gu, porches: 1, porch: 4.6, width: 13.9, depth: 13.9, height: 14.6, surface: white}], [1500, now, whole]],
+   built: "around 1210, a guess", text: "A temple of brick south of New Bagan. Its year here is an estimate.", wiki: "Bagan"}
+- {id: kyaung-gyi-nyima, name: Kyaung Gyi Nyima, osm: w237941165, at: [21.121330, 94.861988], turn: 83, rank: 4, evidence: standing,
+   shape: {kind: zedi, base: 17.9, height: 17.0, surface: brick},
+   phases: [[1210, 1500, whole, {kind: zedi, base: 17.9, height: 17.0, surface: white}], [1500, now, whole]],
+   built: "around 1210, a guess", text: "A pagoda beside the temple named as its elder sister. Its year here is an estimate.", wiki: "Bagan"}
+- {id: kyauk-sa-ga-gyi, name: Kyauk Sa Ga Gyi, osm: w268364923, at: [21.128638, 94.853827], turn: 7, rank: 4, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 5.5, width: 16.6, depth: 16.7, height: 17.4, surface: brick},
+   phases: [[1220, 1500, whole, {kind: gu, porches: 1, porch: 5.5, width: 16.6, depth: 16.7, height: 17.4, surface: white}], [1500, now, whole]],
+   built: "around 1220, a guess", text: "A temple near the river at New Bagan. Its year here is an estimate.", wiki: "Bagan"}
+- {id: pawdawmu, name: Pawdawmu, osm: w414810370, at: [21.122473, 94.853864], turn: 102, rank: 4, evidence: standing,
+   shape: {kind: zedi, base: 11.5, height: 10.9, surface: white},
+   phases: [[1100, now, whole]],
+   built: "date unknown", text: "A pagoda on the river’s high bank. Its year here is an estimate.", wiki: "Bagan"}
+- {id: podawmu-thiripyitsaya, name: Podawmu of Thiripyitsaya, osm: w421072695, at: [21.106677, 94.850874], turn: 89, rank: 4, evidence: standing,
+   shape: {kind: zedi, base: 10.1, height: 9.6, surface: white},
+   phases: [[1150, now, whole]],
+   built: "date unknown", text: "A pagoda by the village of Thiripyitsaya, which the chronicles name as a seat of kings before Bagan. Its year here is an estimate.", wiki: "Thiri_Pyissaya"}
+
+# Pwasaw and Minnanthu
+- {id: dhammayazika, name: Dhammayazika, osm: w199124575, at: [21.144980, 94.883456], turn: 130, rank: 1, evidence: standing,
+   shape: {kind: zedi, base: 54, height: 38, terraces: 3, sides: 5, foundation: brick, foot: 0.42, round: 0.42, surface: gold},
+   phases: [[1196, 1600, whole, {kind: zedi, base: 54, height: 38, terraces: 3, sides: 5, foot: 0.42, round: 0.42, surface: white}], [1600, 1975, whole, {kind: zedi, base: 54, height: 38, terraces: 3, sides: 5, foot: 0.42, round: 0.42, surface: worn}], [1975, 1980, ruin], [1997, now, whole]],
+   built: "1196", text: "Narapatisithu’s pagoda with five sides instead of four: one shrine for each Buddha of this age, and a fifth for Maitreya, who is still to come. It is the oldest building known with five equal sides.", wiki: "Dhammayazika_Pagoda", also: ["https://factsanddetails.com/southeast-asia/Myanmar/sub5_5j/entry-3542.html"]}
+- {id: thitsarwadi, name: Thitsawadi, osm: w238379741, at: [21.144648, 94.889543], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 9, storeys: 2, height: 24, width: 20.6, depth: 22.0, surface: brick},
+   phases: [[1334, 1600, whole, {kind: gu, porches: 1, porch: 9, storeys: 2, height: 24, width: 20.6, depth: 22.0, surface: white}], [1600, now, whole]],
+   built: "14th century, a guess", text: "A temple of brick near Pwasaw. Its year here is an estimate.", wiki: "Bagan"}
+- {id: min-ma-ye, name: Min Ma Ye, osm: w238379775, at: [21.144203, 94.890318], turn: 86, rank: 4, evidence: standing,
+   shape: {kind: zedi, base: 7.9, height: 7.5, surface: brick},
+   phases: [[1230, 1500, whole, {kind: zedi, base: 7.9, height: 7.5, surface: white}], [1500, now, whole]],
+   built: "around 1230, a guess", text: "A small pagoda near Pwasaw. Its year here is an estimate.", wiki: "Bagan"}
+- {id: ku-tha, name: Kutha, osm: w238379632, at: [21.148472, 94.883291], turn: 80, rank: 4, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 6.6, width: 15.8, depth: 15.9, height: 16.6, surface: brick},
+   phases: [[1230, 1500, whole, {kind: gu, porches: 1, porch: 6.6, width: 15.8, depth: 15.9, height: 16.6, surface: white}], [1500, now, whole]],
+   built: "around 1230, a guess", text: "A temple of brick by the road to the Dhammayazika. Its year here is an estimate.", wiki: "Bagan"}
+- {id: temple-801, name: Temple 801, osm: w238379701, at: [21.150843, 94.891185], turn: 107, rank: 3, evidence: standing,
+   shape: {kind: gu, porches: 1, height: 21, porch: 9.4, width: 20.9, depth: 22.1, surface: brick},
+   phases: [[1250, 1500, whole, {kind: gu, porches: 1, height: 21, porch: 9.4, width: 20.9, depth: 22.1, surface: white}], [1500, now, whole]],
+   built: "mid-13th century, a guess", text: "One of the many that have a number and no name that is sure. The survey counts more than 3,100 monuments and mounds. Its year here is an estimate.", wiki: "Bagan", also: ["https://digital.lib.washington.edu/researchworks/bitstreams/6e0cd27c-07f8-4a04-9a0e-eda163712921/download"]}
+- {id: zeyaput, name: Zeyaput, osm: w268304229, at: [21.142557, 94.900769], turn: 84, rank: 4, evidence: standing,
+   shape: {kind: zedi, height: 24, base: 26.2, surface: brick},
+   phases: [[1240, 1500, whole, {kind: zedi, height: 24, base: 26.2, surface: white}], [1500, now, whole]],
+   built: "around 1240, a guess", text: "A pagoda south of Pwasaw. Its year here is an estimate.", wiki: "Bagan"}
+- {id: zan-thi, name: Zan Thi, osm: w258417143, at: [21.155026, 94.900805], turn: 89, rank: 4, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 2.9, width: 14.8, depth: 13.0, height: 13.7, surface: brick},
+   phases: [[1250, 1500, whole, {kind: gu, porches: 1, porch: 2.9, width: 14.8, depth: 13.0, height: 13.7, surface: white}], [1500, now, whole]],
+   built: "around 1250, a guess", text: "A temple of brick south of Minnanthu. Its year here is an estimate.", wiki: "Bagan"}
+- {id: pyathadar, name: Pyathatgyi, osm: w237941181, at: [21.158302, 94.889202], turn: 95, rank: 1, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 9, terraces: 2, height: 29, storeys: 2, tower: none, body: 14, width: 42.3, depth: 49.0, surface: brick},
+   phases: [[1240, 1550, whole, {kind: gu, porches: 1, porch: 9, terraces: 2, height: 29, storeys: 2, tower: none, body: 14, width: 42.3, depth: 49.0, surface: white}], [1550, 1998, whole], [1998, now, whole]],
+   built: "first half of the 13th century", text: "A broad temple of wide halls with a great terrace on top, by tradition the work of King Kyaswa. It was restored in 1998.", wiki: "Bagan", also: ["https://www.renown-travel.com/burma/bagan/pyathadar-temple.html", "https://en.wikivoyage.org/wiki/Bagan"]}
+- {id: tayokpye, name: Tayokpye, osm: w243007904, at: [21.162712, 94.900845], turn: 92, rank: 1, evidence: standing,
+   shape: {kind: gu, porches: 4, porch: 5, even: false, storeys: 2, terraces: 2, height: 26, width: 19.0, depth: 22.8, surface: brick},
+   phases: [[1260, 1550, whole, {kind: gu, porches: 4, porch: 5, even: false, storeys: 2, terraces: 2, height: 26, width: 19.0, depth: 22.8, surface: white}], [1550, 1975, whole], [1975, 1996, ruin], [1996, now, whole]],
+   built: "second half of the 13th century", text: "The temple of King Narathihapate, called “he who fled from the Chinese”. His kingdom fell in 1287.", wiki: "Narathihapate"}
+- {id: lemyethna, name: Lemyethna of Minnanthu, osm: w268304225, at: [21.160262, 94.901800], turn: 94, rank: 1, evidence: standing,
+   shape: {kind: gu, porches: 4, porch: 5, even: false, terraces: 3, tower: stupa, height: 26, width: 17.5, depth: 24.4, surface: white},
+   phases: [[1223, now, whole]],
+   built: "1222 or 1223", text: "The temple with four faces, given by Ananda Thuriya, a minister of King Htilominlo. It is still used and still white. The coats of whitewash have hurt its paintings.", wiki: "Lemyethna_Temple"}
+- {id: payathonzu, name: Payathonzu, osm: w268304217, at: [21.161989, 94.903378], turn: 1, rank: 1, evidence: standing,
+   shape: {kind: gu, width: 28, depth: 11, porches: 1, porch: 4, terraces: 1, tower: none, height: 7, body: 7, surface: brick},
+   phases: [[1287, now, whole]],
+   built: "late 13th century, never finished", text: "Three small temples joined by narrow passages. The work stopped halfway, perhaps when the Mongols came. The three spires were finished only after the earthquake of 2016.", wiki: "Payathonzu_Temple", also: ["https://en.wikivoyage.org/wiki/Bagan"]}
+- {id: payathonzu-spire-1, name: Spire of the Payathonzu, at: [21.161993, 94.903280], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: gu, width: 7.5, depth: 7.5, porches: 1, porch: 1, terraces: 1, tower: sikhara, height: 15, body: 7, surface: white},
+   phases: [[2017, now, whole]],
+   built: "after 2016", text: "One of the three spires, lighter in colour than the old brick.", wiki: "Payathonzu_Temple"}
+- {id: payathonzu-spire-2, name: Spire of the Payathonzu, at: [21.161993, 94.903376], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: gu, width: 7.5, depth: 7.5, porches: 1, porch: 1, terraces: 1, tower: sikhara, height: 15, body: 7, surface: white},
+   phases: [[2017, now, whole]],
+   built: "after 2016", text: "One of the three spires, lighter in colour than the old brick.", wiki: "Payathonzu_Temple"}
+- {id: payathonzu-spire-3, name: Spire of the Payathonzu, at: [21.161993, 94.903473], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: gu, width: 7.5, depth: 7.5, porches: 1, porch: 1, terraces: 1, tower: sikhara, height: 15, body: 7, surface: white},
+   phases: [[2017, now, whole]],
+   built: "after 2016", text: "One of the three spires, lighter in colour than the old brick.", wiki: "Payathonzu_Temple"}
+- {id: thambula, name: Thambula, osm: w259150232, at: [21.162948, 94.904089], turn: 93, rank: 2, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 6, height: 21, width: 19.2, depth: 19.5, surface: brick},
+   phases: [[1255, 1550, whole, {kind: gu, porches: 1, porch: 6, height: 21, width: 19.2, depth: 19.5, surface: white}], [1550, 1975, whole], [1975, 1990, ruin], [1990, now, whole]],
+   built: "about 1255", text: "By tradition the gift of Queen Thambula, the wife of King Uzana. Paintings are left on its walls.", wiki: "Bagan", also: ["https://en.wikivoyage.org/wiki/Bagan", "Uzana_of_Pagan"]}
+- {id: nandamannya, name: Nandamannya, osm: w268304237, at: [21.165660, 94.905242], turn: 54, rank: 1, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 2, terraces: 1, tower: stupa, height: 10, width: 9.4, depth: 7.4, surface: white},
+   phases: [[1248, now, whole]],
+   built: "mid-13th century", text: "A single small room with some of the finest paintings of Bagan, from the time of King Kyaswa.", wiki: "Bagan", also: ["https://factsanddetails.com/southeast-asia/Myanmar/sub5_5j/entry-3542.html"]}
+- {id: iza-gawna, name: Shin Izza Gawna, osm: w268304213, at: [21.170252, 94.905827], turn: 89, rank: 2, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 7, height: 17, width: 15.5, depth: 17.2, surface: brick},
+   phases: [[1237, 1550, whole, {kind: gu, porches: 1, porch: 7, height: 17, width: 15.5, depth: 17.2, surface: white}], [1550, now, whole]],
+   built: "1237", text: "Built by the minister Maha Tharman and named after a powerful monk, who by legend made everyone in Bagan rich.", wiki: "Bagan", also: ["https://factsanddetails.com/southeast-asia/Myanmar/sub5_5j/entry-3542.html"]}
+- {id: thaddhamman-yanthi, name: Thaddhamma Yanthi, osm: w259150212, at: [21.166059, 94.906386], turn: 76, rank: 4, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 2.6, width: 12.1, depth: 11.8, height: 12.4, surface: brick},
+   phases: [[1250, 1500, whole, {kind: gu, porches: 1, porch: 2.6, width: 12.1, depth: 11.8, height: 12.4, surface: white}], [1500, now, whole]],
+   built: "around 1250, a guess", text: "A temple of brick north of Minnanthu, number 585 on the list. Its year here is an estimate.", wiki: "Bagan"}
+- {id: viewing-tower, name: Bagan Viewing Tower, at: [21.171697, 94.902491], turn: 90, rank: 1, evidence: standing,
+   shape: {kind: tower, side: 14, height: 61, steps: 4},
+   phases: [[2005, now, whole]],
+   built: "about 2005", text: "A tower 61 metres high with a lift and a restaurant, as tall as the tallest temple. Critics said that it spoils the plain.", wiki: "Bagan", also: ["https://en.wikivoyage.org/wiki/Bagan"]}
+- {id: watch-hotel, name: Hotel by the Viewing Tower, at: [21.170842, 94.903176], turn: 90, rank: 4, evidence: inferred,
+   shape: {kind: pyatthat, width: 60, depth: 24, height: 14, tiers: 2, base: 1.5, wall: 7, roofs: 1, side: 12, colour: ochre, flat: true},
+   phases: [[2005, now, whole]],
+   built: "about 2005", text: "The resort that belongs to the tower. Its shape is a guess.", wiki: "Bagan", also: ["https://en.wikivoyage.org/wiki/Bagan"]}
+
+# The hills, the water and what our time built
+- {id: tuyin-taung, name: Tuyin Taung Pagoda, osm: w420579752, at: [21.123402, 94.946378], turn: 310, rank: 1, evidence: standing,
+   shape: {kind: zedi, base: 20, height: 22, terraces: 3, surface: gold},
+   phases: [[1059, 1900, whole, {kind: zedi, base: 20, height: 22, terraces: 3, surface: white}], [1900, now, whole]],
+   built: "1059", text: "One of the pagodas that Anawrahta built for copies of the Buddha’s tooth. It stands at the north end of the Tuyin hills, and is number 2217 on the list of monuments.", wiki: "Bagan", also: ["https://factsanddetails.com/southeast-asia/Myanmar/sub5_5j/entry-3542.html"]}
+- {id: tantkyi-taung, name: Tantkyi Taung Pagoda, at: [21.155366, 94.787648], turn: 90, rank: 1, evidence: standing,
+   shape: {kind: zedi, base: 18.3, height: 27.4, terraces: 3, foot: 0.3, surface: gold},
+   phases: [[1059, 1900, whole, {kind: zedi, base: 18.3, height: 27.4, terraces: 3, foot: 0.3, surface: white}], [1900, now, whole]],
+   built: "1035 or 1059", text: "Anawrahta’s pagoda on the hill across the river, 90 feet high. By legend his white elephant knelt here with the tooth of the Buddha.", wiki: "Tantkyitaung_Pagoda", also: ["https://factsanddetails.com/southeast-asia/Myanmar/sub5_5j/entry-3542.html"]}
+- {id: pauk-kan-myaw, name: Pagoda of Tantkyi, osm: w432058674, at: [21.153439, 94.796637], turn: 93, rank: 3, evidence: standing,
+   shape: {kind: zedi, base: 36, height: 36, terraces: 3, surface: gold},
+   phases: [[1990, now, whole]],
+   built: "late 20th century, a guess", text: "A gilded pagoda at the foot of the hills across the river. Its year here is an estimate.", wiki: "Bagan"}
+- {id: thetso-pagoda, name: Pagoda on the Thetso Ridge, at: [21.118756, 94.950500], turn: 290, rank: 3, evidence: standing,
+   shape: {kind: zedi, base: 9, height: 13, surface: brick},
+   phases: [[1230, 1500, whole, {kind: zedi, base: 9, height: 13, surface: white}], [1500, now, whole]],
+   built: "13th century", text: "A small pagoda above the Mya Kan, the reservoir that gave the plain water. It is number 2223 on the list of monuments.", wiki: "Bagan", also: ["https://meral.edu.mm/record/740/files/Nat%20Yekan%20Paper%20SPAFA.pdf"]}
+- {id: temple-843, name: Temple 843, osm: w237941160, at: [21.154672, 94.880736], turn: 89, rank: 3, evidence: standing,
+   shape: {kind: gu, porches: 1, porch: 6, height: 20, width: 18.7, depth: 21.3, surface: brick},
+   phases: [[1210, 1500, whole, {kind: gu, porches: 1, porch: 6, height: 20, width: 18.7, depth: 21.3, surface: white}], [1500, now, whole]],
+   built: "around 1210, a guess", text: "A temple with four Buddhas, one to each side, and stairs to its roof. Its year here is an estimate.", wiki: "Bagan"}
+- {id: railway-station, name: Bagan Station, at: [21.154492, 94.935428], turn: 250, rank: 4, evidence: inferred,
+   shape: {kind: pyatthat, width: 46, depth: 14, height: 12, tiers: 3, base: 1, wall: 5, roofs: 1, side: 7, colour: ochre, flat: true},
+   phases: [[1996, now, whole]],
+   built: "date unknown", text: "The night train to Yangon leaves from here, far out on the plain. Year and shape are guesses.", wiki: "Bagan", also: ["https://en.wikivoyage.org/wiki/Bagan"]}
+- {id: nat-yekan, name: Nat Yekan, at: [21.118378, 94.950143], turn: 310, rank: 2, evidence: inferred,
+   shape: {kind: basin, width: 20, depth: 20, height: 1, dry: false},
+   phases: [[1082, now, whole]],
+   built: "11th century", text: "A tank cut in the rock of the Tuyin hills. Stone for the Shwezigon was cut here first. Then it was finished as a reservoir, given in 1082.", wiki: "Bagan", also: ["https://meral.edu.mm/record/740/files/Nat%20Yekan%20Paper%20SPAFA.pdf"]}
+- {id: thiripyitsaya-hotel, name: Thiripyitsaya Hotel, at: [21.155916, 94.853703], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: pyatthat, width: 52, depth: 16, height: 9, tiers: 1, base: 1, wall: 5, roofs: 1, side: 9, colour: ochre, flat: true},
+   phases: [[1972, now, whole]],
+   built: "1972", text: "The first hotel of Bagan, on the bank of the river south of the walls. Its shape is a guess.", wiki: "Bagan", also: ["https://digital.lib.washington.edu/researchworks/bitstreams/6e0cd27c-07f8-4a04-9a0e-eda163712921/download"]}
+- {id: lacquer-museum, name: Lacquerware College, at: [21.137930, 94.864601], turn: 180, rank: 4, evidence: inferred,
+   shape: {kind: pyatthat, width: 40, depth: 14, height: 9, tiers: 1, base: 0.8, wall: 5, roofs: 1, side: 8, colour: ochre, flat: true},
+   phases: [[1995, now, whole]],
+   built: "date unknown", text: "Lacquer is the craft of Bagan: bowls of bamboo and horsehair under many coats of sap. Place and year are guesses.", wiki: "Lacquerware", also: ["https://digital.lib.washington.edu/researchworks/bitstreams/6e0cd27c-07f8-4a04-9a0e-eda163712921/download"]}
+- {id: airport, name: Nyaung-U Airport, osm: w198857531, turn: 271, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 11, wall: plaster, roof: tiles},
+   phases: [[1999, now, whole]],
+   built: "date unknown", text: "The way in for most visitors from abroad. The earthquake of 2025 damaged it. The year of this building is a guess.", wiki: "Nyaung_U_Airport", also: ["2025_Myanmar_earthquake"]}
+- {id: golf-club, name: Golf Club, at: [21.174134, 94.903225], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: pyatthat, width: 40, depth: 18, height: 9, tiers: 1, base: 0.8, wall: 5, roofs: 1, side: 8, colour: ochre, flat: true},
+   phases: [[1998, now, whole]],
+   built: "late 1990s", text: "Part of the golf course among the temples, which critics of the government named beside the paved road and the tower. Year and shape are guesses.", wiki: "Bagan"}
+- {id: nyaung-u-market, name: Market of Nyaung-U, at: [21.198811, 94.905208], turn: 180, rank: 2, evidence: inferred,
+   shape: {kind: pyatthat, width: 70, depth: 34, height: 8, tiers: 1, base: 0.4, wall: 4.5, roofs: 1, side: 8, colour: ochre, flat: true},
+   phases: [[1930, now, whole]],
+   built: "date unknown", text: "The town’s market, where the farmers of the plain sell what they grow. Place, year and shape are guesses.", wiki: "Nyaung-U"}
+- {id: balloons, name: Balloons over the Plain, at: [21.156906, 94.872893], turn: 270, rank: 2, evidence: inferred,
+   shape: {kind: balloons, at: [[-700, 300, 190, 17], [-420, -150, 230, 17], [-160, 420, 150, 17], [60, -60, 260, 17], [330, 300, 180, 17], [620, -240, 210, 17], [880, 180, 140, 17]]},
+   phases: [[1999, now, whole]],
+   built: "since about 1999", text: "From October to April balloons rise at dawn and drift over the temples. The year they began is a guess.", wiki: "Bagan", also: ["https://en.wikivoyage.org/wiki/Bagan"]}

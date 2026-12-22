@@ -407,6 +407,11 @@ VARANASI = City("varanasi", 25.3150, 83.0100, first=-999, base=80.0)
 # rest. Its story begins with the first farmers about 1000 BCE. The ridges lie 200 to 260 m up, with the swamps some 50 m below them.
 TIKAL = City("tikal", 17.2220, -89.6230, first=-999, low=100.0, base=240.0)
 
+# South-east of the walls of Old Bagan, so that the walled city, Myinkaba, New Bagan, Pwasaw and Minnanthu lie on the finer ground or just
+# beside it, and Nyaung-U, the Shwezigon and the caves of the Kyaukgu in the north-east, the hills of Tuyin and Tantkyi, Thiripyitsaya and
+# the river's sandbanks on the rest. The river lies 50 m up, the plain 70 to 110 m and the hills up to 410 m.
+BAGAN = City("bagan", 21.1650, 94.8700, first=650, base=60.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

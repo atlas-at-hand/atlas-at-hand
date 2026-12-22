@@ -217,6 +217,14 @@ const STYLES: Style[] = [
   // teotihuacano (the apartment compounds of Teotihuacan: blind walls of adobe and volcanic stone under lime plaster, most of them
   // white and some painted red, under flat roofs of plaster)
   style(MATERIAL.plain, 0, 0, some('#ece5d2', '#e6ddc6', '#efe9da', '#e0d5bb', '#e9e1cd', '#a9493a', '#c98f78', '#dccfb2'), { flats: some('#d9cfb8', '#cfc4ab', '#e0d7c3', '#c8bca2') }),
+  // pagan (the lesser monuments of Bagan as they stand: warm red brick that lost its stucco, with a trace of it here and there), pagan_white
+  // (the same under their stucco and whitewash)
+  style(MATERIAL.plain, 0, 0, some('#ae6c4e', '#a4654a', '#b87657', '#9b5f47', '#b47254', '#c08a6b', '#a96a4c', '#c9a78c'), {
+    tiled: 100, roof: MATERIAL.plain, roofs: some('#a96a4d', '#b27354', '#9e6148', '#ba7d5e', '#a4664a'), flats: some('#a8714f', '#b07a58', '#9d6a4c'),
+  }),
+  style(MATERIAL.plain, 0, 0, some('#ece6d8', '#e5dece', '#f0ebdf', '#ddd4c1', '#e9e1d0'), {
+    tiled: 100, roof: MATERIAL.plain, roofs: some('#ebe5d7', '#e2dac9', '#efe9dc', '#dcd2be'), flats: some('#e2dac8', '#d8cfbb'),
+  }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, of a tree, and of a house drawn as a block. */
