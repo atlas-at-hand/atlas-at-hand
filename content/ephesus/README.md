@@ -22,6 +22,8 @@ The shapes made for Ephesus are in `web/src/city/ephesus.ts`: `aedicula` (a fron
 - The course and width of the harbour canal west of the marsh, the Byzantine harbour at Çanakgöl and the wall of Lysimachus on the northern hill are estimates. The Archaic wall, the wall of the Bronze Age on Ayasuluk and its hall are guesses, and so is the name Apasa for this place.
 - Most heights are estimates. So are the forms of the harbour gates, the round and square monuments on the hills, the tank by the State Agora, the Temple of Serapis, the Olympieion and the first church of Saint John.
 - The places of the bath of Saadet Hatun, the tomb beside İsa Bey's mosque, the small mosque that stands for many and the temple of Pygela are right to between 20 and some hundred metres.
+- What is left of the dug buildings is drawn as low broken walls or a bare platform of a guessed height. Many shapes have no ruined look of their own, so their last phase names another shape (`hall`, `court` or `platform`).
+- The houses between the theatre and the harbour are a guess: that ground is hardly known.
 - When each building fell is known for few. Where the page used says nothing, it counts as a ruin from about 262 or 614.
 - The years of the churches, the mosque and the school of Şirince, of the clock tower, the war memorial and the city museum are estimates.
 - How full each town was in each century is a guess, and only for Roman times are there scholars' figures for the people, which lie between 33,600 and 225,000.
