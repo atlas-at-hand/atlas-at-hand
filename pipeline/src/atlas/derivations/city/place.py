@@ -360,6 +360,11 @@ HERAT = City("herat", 34.3350, 62.2000, first=-499, low=800.0, base=920.0)
 # finer ground in the middle.
 HUE = City("hue", 16.4640, 107.5870, first=-299)
 
+# West of the terrace of the palaces, which still lies on the finer ground in the middle, so that Marvdasht in the south-west, the
+# cliff of Naqsh-e Rostam and Istakhr in the north and Tol-e Bakun in the south lie on its ground, and no tile of heights east of
+# 53 degrees is needed.
+PERSEPOLIS = City("persepolis", 29.9400, 52.8645, first=-4999, low=1400.0, base=1610.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
