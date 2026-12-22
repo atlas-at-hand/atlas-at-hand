@@ -1,6 +1,6 @@
 # Ur
 
-The city of Ur (Tell el-Muqayyar) with Tell al-Ubaid, Tallil and Nasiriyah: `uv run atlas derive ur`, after fetching `openstreetmap-iraq-2026`, `overture-ur-2026`, `copernicus-dem-glo-30`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`. It takes SECONDS seconds.
+The city of Ur (Tell el-Muqayyar) with Tell al-Ubaid, Tallil and Nasiriyah: `uv run atlas derive ur`, after fetching `openstreetmap-iraq-2026`, `overture-ur-2026`, `copernicus-dem-glo-30`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`. It takes 1 to 2 minutes.
 
 The middle of the square lies between the ziggurat and Nasiriyah, so that the whole mound, Tell al-Ubaid in the west and most of Nasiriyah in the north-east are inside it. Eridu, 20 kilometres to the south-west, is not. The mound lies 3.5 kilometres from the middle, just outside the part with the finest ground. A middle further west would need the Copernicus tile N30_00_E045, which is not among the atlas's sources.
 
