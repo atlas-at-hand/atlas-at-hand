@@ -365,6 +365,10 @@ HUE = City("hue", 16.4640, 107.5870, first=-299)
 # The plain lies about 70 m up, and the hills of Sagaing and Mandalay rise to some 250 m.
 MANDALAY = City("mandalay", 21.9550, 96.0550, first=1167, base=70.0)
 
+# Half a kilometre east of the citadel mound, in the lower town, so that all the mounds lie on the finer ground in the middle. The airport,
+# Dokri and the Indus lie within 6 km, and Larkana 26 km to the north is too far. The plain lies about 47 m up.
+MOHENJO_DARO = City("mohenjo_daro", 27.3290, 68.1380, first=-2799, base=47.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

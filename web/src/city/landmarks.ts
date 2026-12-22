@@ -48,6 +48,7 @@ import { barn, kata, klockstapel, longhouse } from './umea';
 import { degah, shikhara, stupa } from './kathmandu';
 import { sahel } from './timbuktu';
 import { hittite } from './hattusa';
+import { harappan, khuhi, thul } from './mohenjo';
 import { octagon, portico, sheds, shrine } from './portico';
 import { ragged } from './ruins';
 import { cavea, stade } from './seats';
@@ -306,6 +307,9 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'meru': return meru(out, shape, look);
     case 'pahto': return pahto(out, shape, look);
     case 'chinthe': return chinthe(out, shape, look);
+    case 'harappan': return harappan(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'khuhi': return khuhi(out, shape);
+    case 'thul': return thul(out, shape, look);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

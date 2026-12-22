@@ -657,6 +657,16 @@ CC BY 4.0), changed, and the heights of the ground from the same Copernicus
 WorldDEM-30 as at Constantinople, with the same terms. The texts, landmarks and
 outlines in `content/mandalay/` are the atlas's own.
 
+The houses, streets, waters, fields and trees of Mohenjo-daro (`mohenjo_daro/`
+in a release) are derived from OpenStreetMap and from the buildings of the
+Overture Maps Foundation, which joins data of OpenStreetMap, Google Open
+Buildings and Microsoft. Overture offers them under the Open Database License,
+and so are these. The years of many of today's houses come from GHS-BUILT-S
+R2023A (European Commission, Joint Research Centre, CC BY 4.0), changed, and the
+heights of the ground from the same Copernicus WorldDEM-30 as at Constantinople,
+with the same terms. The texts, landmarks and outlines in
+`content/mohenjo_daro/` are the atlas's own.
+
 The houses, streets, canals and trees of Herat (`herat/` in a release) are
 derived from OpenStreetMap, under the Open Database License, and so are these.
 The heights of the ground come from the same Copernicus WorldDEM-30 as at

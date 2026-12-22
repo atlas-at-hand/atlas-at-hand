@@ -635,6 +635,19 @@ export type Shape =
   | { kind: 'meru'; diameter: number; height: number }
   | { kind: 'pahto'; side: number; height: number }
   | { kind: 'chinthe'; height: number; gap: number }
+  /**
+   * Mohenjo-daro (mohenjo.ts). A building of baked brick on a platform `plinth` high: rooms around a `court`, with an `upper`
+   * floor over that share of its depth at the back; a tank `pool` (width, depth, how deep) in the court; or rows of `piers`
+   * under one roof (across, along); or solid `blocks` of brick in rows (across, along) under a store of timber.
+   */
+  | {
+      kind: 'harappan'; width: number; depth: number; height: number; plinth?: number; court?: [width: number, depth: number]; upper?: number;
+      pool?: [width: number, depth: number, deep: number]; piers?: [across: number, along: number]; blocks?: [across: number, along: number]; /** The way between two towers. */ gate?: number;
+    }
+  /** A well of brick whose shaft stands above the ground that was dug away around it. */
+  | { kind: 'khuhi'; diameter: number; height: number }
+  /** A Buddhist stupa: a plinth `width` by `depth` and `plinth` high, and a dome `diameter` across with a parasol up to `height`. */
+  | { kind: 'thul'; width: number; depth: number; plinth: number; diameter: number; height: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte';
