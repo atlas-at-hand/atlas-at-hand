@@ -792,6 +792,14 @@ part their order in time, from GHS-BUILT-H and GHS-BUILT-S R2023A (European
 Commission, Joint Research Centre, CC BY 4.0), all changed. The texts, landmarks
 and outlines in `content/herat/` are the atlas's own.
 
+The houses, streets, river and trees of Aleppo (`aleppo/` in a release) are
+derived from OpenStreetMap, under the Open Database License, and so are these.
+The heights of the ground come from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms, and the heights of today's houses, and in
+part their order in time, from GHS-BUILT-H and GHS-BUILT-S R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), all changed. The texts, landmarks
+and outlines in `content/aleppo/` are the atlas's own.
+
 The houses, streets, canals and trees of Bruges (`bruges/` in a release) are
 derived from OpenStreetMap, under the Open Database License, and so are these.
 The heights of the ground and the roofs come from the Digitaal Hoogtemodel

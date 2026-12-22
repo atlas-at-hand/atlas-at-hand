@@ -391,6 +391,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### openstreetmap-syria-2026
 
 - Syria from Geofabrik, as it was on 1 January 2026. Inside the walls of Damascus and in Midan it has few houses, so the houses come from Overture. Of the walls only the citadel's and a stretch from Bab Kisan to Bab Sharqi are lines; the district of the old city (`r13442508`) follows the rest, but runs up to 100 m outside them in the south-east. The Barada and most canals of the Ghouta are `waterway` lines, many of them unnamed `river`s, and stretches under streets are `tunnel=culvert` or `tunnel=yes`.
+- In Aleppo it has about 247,000 building outlines, nearly all of the city, so no other source is needed there. Hardly any has a year or a height, and 218 are `building=ruins`, which `today.outlines` leaves out. The citadel's walls are `w172282698` and the foot of its slope `w311591335`. The Quwayq is a `waterway` line under several names (`نهر قويق`, `Kouwaik River`, `Nahr Quwayq`), a few pieces of it `drain`s or in `tunnel`s; unnamed canals in the south and east belong to irrigation of the late 20th century.
 
 ### openstreetmap-jordan-2026
 

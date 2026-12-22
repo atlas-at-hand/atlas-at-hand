@@ -11,7 +11,7 @@ river:
   # The Quwayq. OpenStreetMap maps it as a line. The key keeps the name of the code it uses (damascus/river.py). Its bed is drawn on today's
   # line at all dates, although it was made straight in places.
   barada: {names: [نهر قويق, Kouwaik River, Nahr Quwayq], width: 11}
-  widths: {river: 8, canal: 6, stream: 4, ditch: 4}
+  widths: {river: 8, canal: 6, stream: 4, ditch: 4, drain: 4}
   # The city built over the river in its middle in the 20th century; the year is a guess.
   covered: 1955
   # Today's reservoirs and ponds came after this year, a guess.
@@ -21,6 +21,10 @@ river:
     # al-Hadid. It is held to be Roman and was restored in 1218. Its first and last year and its course are estimates: the course follows the
     # slope of today's ground with an even fall, and is drawn a little wide so that it can be seen.
     - {name: Aqueduct of Hailan, from: 100, to: 1900, width: 4, points: [[36.28838, 37.20485], [36.28695, 37.20351], [36.28443, 37.20351], [36.28407, 37.20306], [36.28299, 37.20306], [36.28083, 37.20128], [36.27831, 37.20128], [36.27688, 37.19771], [36.27652, 37.19547], [36.27508, 37.19369], [36.27436, 37.19369], [36.27364, 37.1928], [36.27328, 37.18967], [36.27256, 37.18878], [36.27076, 37.18342], [36.26897, 37.18119], [36.26753, 37.1803], [36.26537, 37.1803], [36.26465, 37.18119], [36.26465, 37.18253], [36.26393, 37.18342], [36.26321, 37.18342], [36.26069, 37.1803], [36.25961, 37.1803], [36.25853, 37.18164], [36.25853, 37.18387], [36.25709, 37.18565], [36.25422, 37.18565], [36.25278, 37.18431], [36.25206, 37.18431], [36.25134, 37.18342], [36.24882, 37.18342], [36.24846, 37.18297], [36.24414, 37.18297], [36.2427, 37.1852], [36.24163, 37.1852], [36.23911, 37.18252], [36.23911, 37.18119], [36.23767, 37.1794], [36.23695, 37.17762], [36.23695, 37.17672], [36.23587, 37.17539], [36.23551, 37.1736], [36.23479, 37.17271], [36.23371, 37.17271], [36.23227, 37.17093], [36.23048, 37.17093], [36.22976, 37.17003], [36.22904, 37.17003], [36.22796, 37.17137], [36.22796, 37.17316], [36.22832, 37.17405], [36.2276, 37.17494], [36.2258, 37.17494], [36.22508, 37.17538], [36.22328, 37.17761], [36.22292, 37.17895], [36.22184, 37.18029], [36.2204, 37.18029], [36.21788, 37.18341], [36.2168, 37.18341], [36.21572, 37.1843], [36.21393, 37.1843], [36.21321, 37.18341], [36.21285, 37.18118], [36.21321, 37.18029], [36.21501, 37.1785], [36.21501, 37.17449], [36.21573, 37.1736], [36.21717, 37.1736], [36.21824, 37.17226], [36.21968, 37.16869], [36.2186, 37.16736], [36.21753, 37.16736], [36.21573, 37.16557], [36.21429, 37.16557], [36.21321, 37.16691], [36.21249, 37.16691], [36.21033, 37.16468], [36.20961, 37.16468], [36.20853, 37.16602], [36.20673, 37.16602], [36.20565, 37.16691], [36.20422, 37.16736]]}
+
+# The areas of OpenStreetMap that give the shape of the citadel's hill: its walls and the foot of its slope. The moat around it is as wide as the
+# paths beside it show, in metres. Al-Zahir Ghazi cased the slope with stone, from the year `cased` on.
+hill: {top: w172282698, foot: w311591335, moat: 24, cased: 1195}
 
 walls:
   # Hellenistic Beroea, a town on a square plan between the river and the citadel. Its west side and most of its north side lie under the
@@ -186,9 +190,9 @@ destroyed:
   - {name: Bani Zayd and Ashrafiyeh, years: [2012, 2016], share: 0.16, cleared: [2018, 2036], area: [[36.24000, 37.13200], [36.24000, 37.14700], [36.22600, 37.14700], [36.22600, 37.13200]]}
   - {name: Eastern districts, years: [2012, 2016], share: 0.085, cleared: [2018, 2042], area: [[36.24500, 37.16800], [36.24500, 37.21800], [36.16500, 37.21500], [36.16500, 37.15000], [36.18300, 37.15300], [36.19400, 37.17500], [36.21200, 37.17500]]}
 
-# Grounds without ordinary houses, in the years they were kept open. They are paved, or bare earth, unless `paved` is false.
+# Grounds without ordinary houses, in the years they were kept open. They are paved, or bare earth. The slope and the moat of the
+# citadel come from `hill`.
 squares:
-  - {name: The slope and the moat of the citadel, paved: false, from: -2499, to: now, area: [[36.20083, 37.16204], [36.20081, 37.16410], [36.20076, 37.16434], [36.20051, 37.16481], [36.20015, 37.16519], [36.19967, 37.16544], [36.19911, 37.16554], [36.19872, 37.16540], [36.19848, 37.16517], [36.19792, 37.16352], [36.19795, 37.16166], [36.19833, 37.16090], [36.19860, 37.16063], [36.19887, 37.16046], [36.19942, 37.16038], [36.20005, 37.16070], [36.20029, 37.16089], [36.20070, 37.16157]]}
   - {name: Square before the citadel, from: 1213, to: now, area: [[36.19795, 37.16150], [36.19795, 37.16290], [36.19745, 37.16290], [36.19745, 37.16110]]}
   # The racecourse of Nur al-Din is said to have been green. Its place is not known, so it is left out here.
   - {name: Al-Hatab Square, from: 1450, to: now, area: [[36.20730, 37.15672], [36.20738, 37.15722], [36.20702, 37.15725], [36.20698, 37.15680]]}

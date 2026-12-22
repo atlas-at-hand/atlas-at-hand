@@ -4,8 +4,9 @@
 
 import { MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
 import type { Look, Shape } from './model';
-import { dice, type Flat, rectangle, type Solids } from './solids';
+import { dice, rectangle, type Solids } from './solids';
 
+type Flat = readonly [number, number];
 type Of<K extends Shape['kind']> = Extract<Shape, { kind: K }>;
 
 /** The pale limestone of the city, lighter where it is cut smooth, and the dark of an open doorway. */

@@ -2,8 +2,10 @@
 // palaces with a porch of tall wooden columns, brick minarets of the Seljuks, the covered bazaar and the towers of the
 // pigeons in the fields. landmarks.ts calls them. Sizes are those of the recipe in content/isfahan/landmarks.yaml.
 
+import { LIMESTONE, STONE_ROOF } from './aleppo';
 import { type Colour, MATERIAL, patterned, type Surface, SURFACES as S } from './materials';
 import type { Glaze, Look, Shape } from './model';
+import { ragged } from './ruins';
 import { circle, dice, rectangle, type Solids } from './solids';
 
 type Of<K extends Shape['kind']> = Extract<Shape, { kind: K }>;
@@ -18,6 +20,7 @@ const glazed = (glaze: Glaze): Surface => (glaze === 'brick' ? { ...BRICK, colou
 const TILES: Surface = { material: MATERIAL.plain, colour: [62, 104, 146] };
 const ROOF: Surface = { material: MATERIAL.terrace, colour: [196, 176, 140] };
 const COURT: Surface = { ...S.paving, colour: [206, 196, 176] };
+const DEBRIS: Surface = { material: MATERIAL.sand, colour: [176, 164, 142] };
 const WOOD: Surface = { material: MATERIAL.plain, colour: [120, 88, 60] };
 
 /** A tall arched portal that stands out of a wall and over it, the pishtaq. Its arch looks to +y, or to -y where `back`. */
