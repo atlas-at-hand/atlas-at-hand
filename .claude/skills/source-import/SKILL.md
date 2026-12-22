@@ -377,6 +377,12 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Myanmar from Geofabrik, as it was on 1 January 2026. Around Mandalay it has 519,714 outlines of houses, more than Overture, so Mandalay takes them from it alone.
 - The Red River and the Đuống are areas tagged `water=river`, with sandbanks and fields inside the dikes as holes or as land beside them. The dikes are not mapped as such: streets run on them, so `geography.yaml` traces them through points along those streets. Few features carry `start_date`.
 
+### openstreetmap-cuba-2026
+
+- Cuba from Geofabrik, as it was on 1 January 2026. Its download link redirects to a file with the date in its name, so the importer names that file. Around Havana it has nearly every house of the old city, Vedado, Miramar and Marianao, but hardly any on some 5,000 hectares that satellites see as built on: Regla, Guanabacoa, San Miguel del Padrón and the south. `havana/modern.py` lays those out by rule. About one in 4,000 has a `start_date`.
+- The reservoirs and quarry ponds are `natural=water` without a `water` tag, and the Almendares and the Jaimanitas `water=river`, so `derivations/havana/water.py` tells what was dry land by the tag. The hills' many ponds are all from the 20th century.
+- Streets carry two names, today's and the old one in brackets, such as `Avenida Salvador Allende (Carlos III)`. The names of the old town's streets repeat elsewhere in the province, so `calzadas` in `content/havana/geography.yaml` keeps them within an outline.
+
 ### openstreetmap-syria-2026
 
 - Syria from Geofabrik, as it was on 1 January 2026. Inside the walls of Damascus and in Midan it has few houses, so the houses come from Overture. Of the walls only the citadel's and a stretch from Bab Kisan to Bab Sharqi are lines; the district of the old city (`r13442508`) follows the rest, but runs up to 100 m outside them in the south-east. The Barada and most canals of the Ghouta are `waterway` lines, many of them unnamed `river`s, and stretches under streets are `tunnel=culvert` or `tunnel=yes`.

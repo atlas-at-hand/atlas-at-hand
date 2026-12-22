@@ -379,6 +379,12 @@ PERSEPOLIS = City("persepolis", 29.9400, 52.8645, first=-4999, low=1400.0, base=
 # village of Kumtepe.
 TROY = City("troy", 39.9575, 26.2389, first=-4799)
 
+# Between the Capitolio and the hill of the Príncipe, so that the walled town with its squares, the castles at the mouth of the
+# harbour, Vedado, the Plaza de la Revolución and Regla lie on the finer ground in the middle, and Guanabacoa, Cojímar, the
+# Almendares, Miramar and the villages of the sugar country to the south on the rest. The land lies 0 to 60 m up and the hills in
+# the south-east rise to about 100 m. Its story begins with the villages of the Taíno and those before them.
+HAVANA = City("havana", 23.1280, -82.3650, first=1000)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

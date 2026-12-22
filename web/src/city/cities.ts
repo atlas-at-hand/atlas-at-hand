@@ -405,6 +405,11 @@ export const CITIES = [
     id: 'persepolis', lat: 29.94, lon: 52.8645, reach: 13_000,
     home: { lat: 29.935, lon: 52.8902, height: 900, tilt: 60, heading: 70 },
   },
+  {
+    // From over the harbour's mouth to the south-west, with the old city in front, La Cabaña on the left and the Capitolio behind.
+    id: 'havana', lat: 23.128, lon: -82.365, reach: 13_000,
+    home: { lat: 23.1395, lon: -82.3530, height: 2_100, tilt: 60, heading: 225 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */
