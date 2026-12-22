@@ -1233,6 +1233,18 @@ Thebes, the Waset of the Egyptians and today's Luxor, from the islands in the ri
 - **Size:** 190,000 houses through time, of which 64,000 are today's, in 181 tiles. The folder takes 7.3 MB, and the derivation one to three minutes. Karnak in 1250 BCE and Luxor today turn at 28 and 29 frames a second, where Babylon has 26 on the same busy MacBook.
 - **Known flaws:** the summer flood is not drawn, nor that the plain has risen by several metres since the temples were built. Of more than a thousand tombs 40 are drawn, by their doors only, and one small pyramid stands for those of the 17th dynasty.
 
+## The city of Chan Chan (2026-12-22)
+
+The capital of Chimor by the sea in the north of Peru, with the Moche temples before it and the Spanish city of Trujillo beside it, from the fishing village of Gramalote in 1500 BCE to today in 32 stages: Cerro Arena, the first canals, the Huaca del Sol and the painted Huaca de la Luna, the legend of Tacaynamo, the palaces one after another, the flood of 1100, the craftspeople's quarters, the children of Las Llamas, the Inca siege, Trujillo in 1535, the river turned against the Huaca del Sol, the earthquake of 1619, the oval wall, independence, sugar and Salaverry, the rising of 1932, the towns in the desert, World Heritage in danger, the El Niño of 2017 and today.
+
+- **What is known:** 117 landmarks. The ten palaces have the outlines and the walls that OpenStreetMap gives them, and the churches, big houses and huacas stand where it has them.
+- **What is debated:** the order and years of the palaces. The atlas draws the older reckoning, from Chayhuac about 900 on. A study of 2025 finds no town before about 1100. The texts say so.
+- **What is estimated:** the rooms inside the palaces, laid out by rule after the plan they share; how far the quarters of cane reached and how full they were; every house from before our time; the old course of the Moche; the lanes between the palaces, the canals, the roads before today's and the railways; the bastions of the oval wall, which are drawn evenly spaced; and when the streets got asphalt, about 1930.
+- **Known flaws:** the fields of the valley are as wide in every age, though the canals reached farthest under Chimor. Gates, barracks, bullring and station have approximate places. Salaverry lies near the edge of the city's ground, which fades into the map there.
+- **Shared code:** `outlines` in `lima/modern.py` takes the name of the Overture source; Lima stays as it was. `ciudadela`, `huaca` and `caballitos` are new kinds of landmark, and `quincha` (cane and clay under flat roofs) is a new house style.
+- **Speed** on an M1 MacBook with 8 GB while the map turns over the city, in a large sharp window and while other cities were being built: 33 frames a second over Trujillo today (29 ms and 2.2 million triangles), and 26 to 27 over the palaces in 1460 (36 ms, 1.4 million). Havana, measured in the same minute, gave 40 to 43 (22 to 24 ms, 1.6 to 1.7 million), so the palaces of 1460 are slow for their number of triangles. Why is not known. It has not been measured on a real phone.
+- **Size:** 8.3 MB on disk for all dates. Deriving takes 100 to 140 seconds.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

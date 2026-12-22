@@ -219,6 +219,9 @@ const STYLES: Style[] = [
   style(MATERIAL.plain, 0, 0, some('#ece5d2', '#e6ddc6', '#efe9da', '#e0d5bb', '#e9e1cd', '#a9493a', '#c98f78', '#dccfb2'), { flats: some('#d9cfb8', '#cfc4ab', '#e0d7c3', '#c8bca2') }),
   // roofless (the walls of Pompeii since they were dug out: rubble of lava, tuff and brick between rooms open to the sky)
   style(MATERIAL.blocks, 0, 0, some('#bfab92', '#b5a189', '#c8b59c', '#ab9883', '#c2a68c', '#cfbfa8', '#bb9580'), { flats: some('#cdbfa9', '#c2b49f', '#d6c9b4') }),
+  // quincha (the rooms of Chan Chan and of the Moche: cane and clay on a foot of cobbles, without windows, under flat roofs of
+  // mats and mud)
+  style(MATERIAL.plain, 0, 0, some('#bfa27a', '#b39670', '#c9ae88', '#a98d68', '#c2a884', '#d2bc98'), { flats: some('#c4aa80', '#b89d74', '#cdb58e', '#ab9169', '#bfa67f') }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, of a tree, and of a house drawn as a block. */

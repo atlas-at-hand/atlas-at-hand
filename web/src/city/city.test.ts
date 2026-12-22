@@ -664,6 +664,36 @@ describe('shapes', () => {
     expect(ridge(way).count).toBeGreaterThan(ridge({ ...way, left: 0.3 }, 'ruin').count);
   });
 
+  it('builds a palace of Chan Chan, takes its roofs off where it was dug and wears its walls down as a ruin', () => {
+    const palace: Shape = { kind: 'ciudadela', width: 210, depth: 460, height: 9, platform: [50, -20, 50, 60, 7], well: [-40, -150, 50, 30], covers: true };
+    const made = (look: Look, shape = palace) => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 30], turn: 17, shape, phases: [{ from: 0, to: 1, look }] });
+      return { count: out.count, high: out.heights(0)[1] - 30 };
+    };
+    expect(made('whole').high).toBeCloseTo(9, 1);
+    // Without its burial platform while the king lived.
+    expect(made('early').count).toBeLessThan(made('whole').count);
+    expect(made('floor').high).toBeLessThan(9);
+    expect(made('ruin').high).toBeLessThan(9);
+    expect(made('ruin', { ...palace, rest: 0.2 }).high).toBeLessThan(made('ruin', { ...palace, rest: 0.8 }).high);
+    // The outer walls reach the outline that the pipeline keeps free of houses, and no farther than the width of their foot.
+    const out = new Solids();
+    addLandmark(out, { at: [0, 0, 0], turn: 0, shape: palace, phases: [{ from: 0, to: 1, look: 'whole' }] });
+    expect(out.bounds(0).map(Math.abs)).toEqual([expect.closeTo(107.25, 1), expect.closeTo(232.25, 1), expect.closeTo(107.25, 1), expect.closeTo(232.25, 1)]);
+  });
+
+  it('stacks the platforms of a huaca, and keeps most of their height in a ruin', () => {
+    const sun: Shape = { kind: 'huaca', width: 340, depth: 160, height: 45, parts: [[0, 0, 340, 160, 18, 4], [30, 0, 100, 100, 40, 5]], ramps: [[-100, 80, 8, 60, 0, 18]], paint: 'moche' };
+    // The walls and the hall on the topmost platform stand above it.
+    expect(highest(sun)).toBeGreaterThan(40);
+    expect(highest(sun)).toBeLessThan(44);
+    expect(highest(sun, 'ruin')).toBeCloseTo(40 * 0.92, 0);
+    expect(highest({ ...sun, roof: [30, 0, 40, 40, 46] }, 'ruin')).toBeCloseTo(46, 0);
+    expect(highest({ kind: 'huaca', width: 60, depth: 40, height: 8 })).toBeLessThan(12);
+    expect(highest({ kind: 'caballitos', width: 20, depth: 4, height: 4, count: 9 })).toBeLessThan(4.3);
+  });
+
   it('stands the towers of a turned castle east and north of its place, where the pipeline put them, with square ones along the walls', () => {
     const fort: Shape = { kind: 'fort', wall: 8, towers: [[100, 0, 10, 20], [100, 40, 10, 20], [140, 40, 10, 20]] };
     const corners = (shape: Shape, turn: number) => {

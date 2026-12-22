@@ -436,6 +436,12 @@ GREAT_ZIMBABWE = City("great_zimbabwe", -20.2500, 30.9300, first=300, low=700.0,
 # Egypt, not the one in Greece. The plain lies about 75 m up, and the cliffs of the desert rise to some 450 m.
 THEBES = City("thebes", 25.7180, 32.6290, first=-2599, base=75.0)
 
+# South-east of the walled palaces of Chan Chan, so that they, the Huaca Esmeralda and the oval of old Trujillo lie on the finer ground in
+# the middle, and Huanchaco, La Esperanza, the Huacas del Sol y de la Luna and, near the edge, the port of Salaverry on the rest. The plain
+# rises from the sea to about 60 m, and Cerro Blanco, Cerro Cabras and Cerro Campana stand out of it. The story begins with the
+# fishers of Huanchaco.
+CHAN_CHAN = City("chan_chan", -8.1220, -79.0600, first=-1499)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

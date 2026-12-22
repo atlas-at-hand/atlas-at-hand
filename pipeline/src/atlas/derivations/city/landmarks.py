@@ -84,7 +84,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "ziggurat", "shaftgrave", "reedhall", "reedboat", "shelter",
          "daga", "stonecone", "monoliths", "boulders",
          "palmyrene",
-         "bekhen", "papyrus", "naos", "djeser", "colossi", "sphinxes", "hypogeum", "vaults"}
+         "bekhen", "papyrus", "naos", "djeser", "colossi", "sphinxes", "hypogeum", "vaults",
+         "ciudadela", "huaca", "caballitos"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -105,7 +106,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "domus",
          "earthwork",
          "ziggurat",
-         "papyrus", "naos", "djeser", "vaults"}
+         "papyrus", "naos", "djeser", "vaults",
+         "ciudadela", "huaca"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -134,7 +136,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "earthwork": 4, "henge": 3, "thatched": 2,
           "ziggurat": 2, "shaftgrave": 1, "reedhall": 1,
           "palmyrene": 3,
-          "bekhen": 5, "papyrus": 2, "naos": 2, "djeser": 6}
+          "bekhen": 5, "papyrus": 2, "naos": 2, "djeser": 6,
+          "ciudadela": 6, "huaca": 6}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # How far the foot of the stair of a platform of Teotihuacan stands out before it (web/src/city/teotihuacan.ts).

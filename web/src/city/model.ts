@@ -856,6 +856,22 @@ export type Shape =
   | { kind: 'hypogeum'; width: number; height: number; count?: number; spacing?: number; court?: number; stone?: EgyptianStone }
   /** Storerooms side by side under vaults of mud brick. */
   | { kind: 'vaults'; width: number; depth: number; height: number; count: number }
+  /**
+   * Chan Chan (chimu.ts). A walled palace with its gate to the front, its courts, audiencias and storerooms, the burial `platform` (x, y, width, depth and
+   * height, from its middle) and a walk-in `well`. `rest` is the share of its walls that a ruin keeps, and `covers` are the sheds over the reliefs of one dug out (`floor`).
+   */
+  | {
+      kind: 'ciudadela'; width: number; depth: number; height: number; platform?: [x: number, y: number, width: number, depth: number, height: number];
+      well?: [x: number, y: number, width: number, depth: number]; rest?: number; covers?: boolean;
+    }
+  /** A platform of adobe, or several `parts` (x, y, width, depth, top, steps), with `walls` around courts, `ramps` (x, y of the top, width, run to the front, from, to), a painted front, and a `roof` of today over a ruin. */
+  | {
+      kind: 'huaca'; width: number; depth: number; height: number; parts?: [x: number, y: number, width: number, depth: number, top: number, steps?: number][];
+      walls?: [x: number, y: number, width: number, depth: number, height: number][]; ramps?: [x: number, y: number, width: number, run: number, low: number, high: number][];
+      paint?: 'moche' | 'chimu'; roof?: [x: number, y: number, width: number, depth: number, top: number];
+    }
+  /** Boats of reeds stood up to dry in a row `width` long. */
+  | { kind: 'caballitos'; width: number; depth: number; height: number; count: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';

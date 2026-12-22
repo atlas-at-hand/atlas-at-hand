@@ -464,6 +464,11 @@ export const CITIES = [
     id: 'thebes', lat: 25.718, lon: 32.629, reach: 13_000,
     home: { lat: 25.7186, lon: 32.6572, height: 1100, tilt: 60, heading: 118 },
   },
+  {
+    // From the north-east over the old bed of the plain, across the walled palaces of Chan Chan to the sea.
+    id: 'chan_chan', lat: -8.122, lon: -79.06, reach: 13_000,
+    home: { lat: -8.0990, lon: -79.0670, height: 2_000, tilt: 58, heading: 215 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */
