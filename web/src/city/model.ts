@@ -856,6 +856,19 @@ export type Shape =
   | { kind: 'hypogeum'; width: number; height: number; count?: number; spacing?: number; court?: number; stone?: EgyptianStone }
   /** Storerooms side by side under vaults of mud brick. */
   | { kind: 'vaults'; width: number; depth: number; height: number; count: number }
+  /**
+   * Merv (merv.ts). A mud brick house of the rich: walls of half columns, `ribs` of them along its width and along its depth, on a sloping
+   * foot `base` high, around a `court` if it has one. `height` counts from the ground.
+   */
+  | { kind: 'koshk'; width: number; depth: number; height: number; base: number; ribs: [wide: number, deep: number]; court?: [width: number, depth: number] }
+  /** The tomb of Sultan Sanjar: a cube with walls up to `wall`, a gallery around its top, and a `dome` that wide up to `height`, with its outer shell of blue tiles if `glaze`. */
+  | { kind: 'sanjar'; side: number; wall: number; height: number; dome: number; glaze?: boolean }
+  /** An ice house: a cone of mud brick in `rings`, each further in than the one below. As a ruin its top has fallen in. */
+  | { kind: 'icehouse'; diameter: number; height: number; rings?: number }
+  /** `count` tall tiled portals side by side with nothing behind them. */
+  | { kind: 'portals'; width: number; depth: number; height: number; count: number }
+  /** A camp of `count` round felt tents inside `radius`. */
+  | { kind: 'yurts'; radius: number; count: number; height: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';

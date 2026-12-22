@@ -824,6 +824,16 @@ ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
 terms. The texts, landmarks and outlines in `content/thebes/` are the atlas's
 own.
 
+The houses, streets, canals, walls and trees of Merv and Bayramaly (`merv/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap and Microsoft. Both are under
+the Open Database License, and so are these. The heights and years of many of
+today's houses come from GHS-BUILT-H and GHS-BUILT-S R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed, and the heights of the
+ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
+terms, changed. The texts, landmarks and outlines in `content/merv/` are the
+atlas's own.
+
 The houses, streets, canals and trees of Herat (`herat/` in a release) are
 derived from OpenStreetMap, under the Open Database License, and so are these.
 The heights of the ground come from the same Copernicus WorldDEM-30 as at

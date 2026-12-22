@@ -338,6 +338,18 @@ describe('shapes', () => {
     expect(Math.max(...all.map((i) => Math.abs(at(i, 1))))).toBeLessThan(50);
   });
 
+  it('builds the manors, the tomb of Sanjar, the ice houses and the tents of Merv as high as their recipes say', () => {
+    const koshk: Shape = { kind: 'koshk', width: 36, depth: 46, height: 16, base: 2, ribs: [18, 22] };
+    expect(highest(koshk)).toBeGreaterThan(15.9);
+    expect(highest(koshk)).toBeLessThan(18);
+    expect(highest(koshk, 'ruin')).toBeLessThan(16);
+    const tomb = { kind: 'sanjar', side: 27, wall: 14, height: 38, dome: 18 } as const;
+    expect(highest(tomb)).toBeCloseTo(38, 0);
+    expect(highest({ kind: 'icehouse', diameter: 20, height: 11 })).toBeCloseTo(11, 0);
+    expect(highest({ kind: 'portals', width: 22, depth: 5, height: 12, count: 2 })).toBeCloseTo(12, 0);
+    expect(highest({ kind: 'yurts', radius: 100, count: 9, height: 3 })).toBeCloseTo(3, 0);
+  });
+
   it('builds the citadel of Herat down to the street and its minarets as high as they stood, whole or as stumps', () => {
     expect(highest({ kind: 'manar', diameter: 9.5, narrow: 6, height: 70 })).toBeCloseTo(70, 1);
     const stump: Shape = { kind: 'manar', diameter: 8.5, narrow: 7.7, height: 12 };

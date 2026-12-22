@@ -7,6 +7,7 @@ import { campanile } from './venice';
 import { halletoren, kerk, kraan, raadhuis, staakmolen, stadspoort } from './bruges';
 import { ark, chorminor, darvoza, kalon, samanid, toqi } from './bukhara';
 import { arg, manar } from './herat';
+import { icehouse, koshk, portals, sanjar, yurts } from './merv';
 import { babylonian } from './babylon';
 import { bekhen, colossi, djeser, hypogeum, naos, papyrus, sphinxes, vaults } from './thebes';
 import { apadana, crag, cruciform, kaba, relief, takht, tentcity } from './persepolis';
@@ -380,6 +381,11 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'sphinxes': return sphinxes(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'hypogeum': return hypogeum(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'vaults': return vaults(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'koshk': return koshk(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'sanjar': return sanjar(out, shape, look);
+    case 'icehouse': return icehouse(out, shape, look);
+    case 'portals': return portals(out, shape, look);
+    case 'yurts': return yurts(out, shape, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'outline': return outline(out, shape, look, landmark);
   }
 }
