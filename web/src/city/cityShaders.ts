@@ -164,6 +164,8 @@ uniform vec4 yardsAround;
 uniform float green;
 // 1 where only the land that the river waters is green, and desert lies around it.
 uniform float dry;
+// How far that land has gone back to bare ground, except where fields and woods are today.
+uniform float withered;
 // 1 where fields climb slopes.
 uniform float slopes;
 // How much sand lies at the banks of the water.
@@ -382,7 +384,7 @@ void main() {
     sand *= 0.92 + 0.10 * tufts + 0.06 * blades;
     vec3 rock = mix(vec3(0.72, 0.64, 0.50), vec3(0.60, 0.52, 0.40), smoothstep(0.35, 0.65, noise(vec2(at.z / 4.0, length(at.xy) / 300.0))));
     sand = mix(sand, rock, smoothstep(0.985, 0.93, normal.z));
-    soil = mix(sand, soil, max(valley, wooded * modern));
+    soil = mix(sand, soil, max(valley * (1.0 - withered * (1.0 - fieldsNow)), wooded * modern));
   }
   // The low ground by the river was marsh until it was drained.
   float low = marsh * (1.0 - dry) * (1.0 - smoothstep(wetland.x, wetland.y, at.z)) * (1.0 - smoothstep(wetland.z, wetland.w, length(at.xy)));

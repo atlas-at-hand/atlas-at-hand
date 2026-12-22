@@ -17,8 +17,10 @@ export default {
       asphalt: smooth(1935, 1980, year),
       quays: smooth(1965, 1990, year) * 0.6,
       fresh: smooth(1945, 1990, year),
-      // Dusty ground between the houses while the city lay half empty, and over its ruins.
-      thin: between([[-4500, 0.5], [-3000, 0.3], [-2050, 0.1], [-2000, 0.4], [-1850, 0.1], [-1720, 0.8], [-1350, 0.4], [-900, 0.6], [-560, 0.3], [-300, 0.7], [0, 0.95], [1870, 0.9], [1960, 0.4], [2000, 0.25]], year),
+      // Weeds between the huts of the first village and in the fallen houses. The ground dries out as the river and the canals
+      // leave, and today only the land by the Euphrates and its canals is green again.
+      thin: between([[-4500, 0.5], [-3000, 0.2], [-2050, 0.03], [-2000, 0.2], [-1850, 0.03], [-1720, 0.35], [-1350, 0.1], [-900, 0.2], [-560, 0.05], [-300, 0.2], [1870, 0.15], [1960, 0.05]], year),
+      withered: between([[-4000, 0], [-3000, 0.1], [-2050, 0.05], [-1750, 0.1], [-1600, 0.5], [-1350, 0.3], [-1000, 0.5], [-560, 0.3], [-350, 0.5], [-200, 0.85], [100, 0.92]], year),
     };
   },
   paved: [0, 0, -2, -1],

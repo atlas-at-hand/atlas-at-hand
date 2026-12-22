@@ -34,6 +34,10 @@ LATER = 1700
 OLD_YEARS = (-4520, 25)
 # The model of heights has the ziggurat as a hill, which its landmark draws. This many metres around it are taken as part of that hill.
 AROUND_TOWER = 14.0
+# How far from the Euphrates and from the canals that run today the land is under crops, in metres. An estimate: the rest is dry.
+FIELDS_BY_RIVER, FIELDS_BY_CANAL = 1900.0, 260.0
+# The larger streets of old Nasiriyah are lanes of earth from the first year until they get asphalt in the second.
+LANES = (1875, 1935)
 TOWER = "w1060285722"
 
 METHOD = (
@@ -65,6 +69,11 @@ ATTRIBUTION = (
     "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the "
     "European Union and ESA, all rights reserved; GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, JRC, CC BY 4.0)"
 )
+
+
+def _straight(points: list) -> bool:
+    line = shapely.LineString(points)
+    return line.length > 40 and np.hypot(*np.subtract(points[-1], points[0])) > 0.95 * line.length
 
 
 def ur(record: SourceRecord, _files, data_dir: Path, release: str) -> list[VectorSet]:
@@ -108,10 +117,15 @@ def _ur(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     before = landmarks.cleared([*towns, *villages, *fabric.farms(valley, near, waters)], [*taken, *squares, *strips])
     houses = [*standing, *landmarks.replaced(before, standing)]
     ground.write_cover(folder / "cover.webp", houses, paved, later=LATER, old_years=OLD_YEARS)
-    ground.write_land(folder / "land.webp", [whole], [s for s, _ in green], cairo_modern.fields(valley, whole, standing), valley=[valley])
+    canals = [place.plane(f.shape) for f in features if f.tags.get("waterway") in ("canal", "ditch") and f.shape.geom_type == "LineString"]
+    watered_today = shapely.union_all([euphrates.buffer(FIELDS_BY_RIVER), *(c.buffer(FIELDS_BY_CANAL) for c in canals)])
+    crops = shapely.intersection(valley, watered_today).difference(place.area(geography["site"]).buffer(150))
+    ground.write_land(folder / "land.webp", [whole], [s for s, _ in green], cairo_modern.fields(crops, whole, standing), valley=[valley])
 
     middles, starts = np.array([b.shape.centroid.coords[0] for b in standing]), np.array([b.start for b in standing])
-    roads = today.ways(features, shapely.prepared.prep(old), cKDTree(middles), starts, rail_from=1920, old_from=1880, motorways_from=1985, water=whole.buffer(-3), tolerance=1.5)
+    roads = today.ways(features, shapely.prepared.prep(old), cKDTree(middles), starts, rail_from=1920, old_from=LANES[1], motorways_from=1985, water=whole.buffer(-3), tolerance=1.5)
+    # Roundabouts and ramps came with the cars.
+    lanes = [{**r, "from": LANES[0], "to": LANES[1], "surface": "earth", "width": 5.0} for r in roads if r["from"] == LANES[1] and _straight(r["points"]) and old.contains(shapely.LineString(r["points"]))]
     # A street ends at the river of its own age, and crosses the small canals.
     gone = [s for s in geography["streets"] if place.year(s["to"]) <= place.year(geography["river"]["old"]["until"])]
     streets = [*city.streets(gone, old_bed), *city.streets([s for s in geography["streets"] if s not in gone], whole)]
@@ -120,7 +134,7 @@ def _ur(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
 
     parts = {
         "sea": False, "old_years": OLD_YEARS, "shores": earlier, "tiles": tiles, "landmarks": marks, "lines": lines,
-        "ways": [*streets, *roads], "quarters": [city.quarter(q, heights) for q in geography["quarters"]],
+        "ways": [*streets, *lanes, *roads], "quarters": [city.quarter(q, heights) for q in geography["quarters"]],
     }
     records = [record, *(get_source(name) for name in INPUTS)]
     product = city.publish(root, records, parts, title="Ur", method=METHOD, uncertainty=UNCERTAINTY, attribution=ATTRIBUTION)

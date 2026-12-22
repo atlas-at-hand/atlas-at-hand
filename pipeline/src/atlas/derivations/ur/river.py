@@ -22,11 +22,20 @@ LOW = 15
 
 
 def _canal(entry: dict) -> BaseGeometry:
-    return rough(course([[*p, entry["width"]] for p in entry["points"]]), min(3.0, entry["width"] / 8), 160)
+    return rough(course(_bends([[*p, entry["width"]] for p in entry["points"]])), min(3.0, entry["width"] / 8), 160)
+
+
+def _bends(points: list[list[float]]) -> list[list[float]]:
+    """Points and widths with their corners cut three times, so that the line bends as water does."""
+    line = np.array(points, float)
+    for _ in range(3):
+        cut = np.stack([0.75 * line[:-1] + 0.25 * line[1:], 0.25 * line[:-1] + 0.75 * line[1:]], axis=1).reshape(-1, 3)
+        line = np.vstack([line[:1], cut[1:-1], line[-1:]])
+    return line.tolist()
 
 
 def _lake(entry: dict) -> BaseGeometry:
-    shape = rough(place.area(entry["area"]).buffer(60).buffer(-60), 45, 420)
+    shape = rough(place.area(entry["area"]).buffer(150).buffer(-350).buffer(200), 60, 420)
     return shape.difference(place.area(entry["but"])) if "but" in entry else shape
 
 
@@ -39,7 +48,7 @@ def waters(geography: dict, river: BaseGeometry, whole: BaseGeometry) -> Waters:
     """Today's water, and the water until each year in which the river moved, or a canal, a harbour, a lake or a pond came or went."""
     entry = geography["river"]
     window = shapely.box(-place.HALF, -place.HALF, place.HALF, place.HALF)
-    bed, moved = rough(course(entry["old"]["points"]), 5.0, 260), place.year(entry["old"]["until"])
+    bed, moved = rough(course(_bends(entry["old"]["points"])), 6.0, 260), place.year(entry["old"]["until"])
     lines = [(shape(e), place.year(e["from"]), place.year(e["to"])) for shape, key in ((_canal, "canals"), (_lake, "lakes")) for e in entry[key]]
     lines += [(place.area(h["area"]), place.year(start), place.year(end)) for h in entry["harbours"] for start, end in h["years"]]
     made = dug(geography, whole)
