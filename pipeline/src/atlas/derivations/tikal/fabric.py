@@ -20,6 +20,7 @@ from shapely.prepared import prep
 from atlas.derivations.city import ground, place
 from atlas.derivations.city.buildings import Building, roofed
 from atlas.derivations.tikal import relief
+from atlas.derivations.tikal.trees import MIDDLE
 
 # A house of wood lasted some generations; after about this many years another one stands on its platform.
 LASTS = (90, 220)
@@ -44,14 +45,18 @@ def spans(years: np.ndarray, shares: np.ndarray, rank: float, rng: np.random.Gen
             for a, b in zip(edges[::2], edges[1::2], strict=True)]
 
 
-def courts(rings: list[dict], land: np.ndarray, heights: ground.Ground, closed: BaseGeometry, rng: np.random.Generator) -> list[tuple[float, float, dict]]:
-    """The middles of the courts, each with its ring."""
+def courts(rings: list[dict], land: np.ndarray, heights: ground.Ground, closed: BaseGeometry, rng: np.random.Generator,
+           middle: tuple[float, float] = MIDDLE) -> list[tuple[float, float, dict]]:
+    """The middles of the courts, each with its ring. The rings lie around `middle`."""
     shut, taken, out, inner = prep(closed), set(), [], 0.0
     for ring in rings:
         reach = min(ring["until"], place.HALF * 0.985)
+        # The square in which places are drawn stays on the ground, so a ring as wide as the ground takes all of it.
+        spare = place.HALF * 0.985 - reach
+        at = np.clip(np.subtract(middle, MIDDLE), -spare, spare)
         count = rng.poisson(ring["groups"] * (2 * reach) ** 2 / 1e6 * 1.25)
-        x, y = rng.uniform(-reach, reach, (2, count))
-        away = np.hypot(x + 60, y)
+        x, y = rng.uniform(-reach, reach, (2, count)) + at[:, None]
+        away = np.hypot(x - middle[0], y - middle[1])
         ahead, beside = heights.at(x + 15, y) - heights.at(x - 15, y), heights.at(x, y + 15) - heights.at(x, y - 15)
         good = (away >= inner) & (away < ring["until"]) & (relief.sample(land, x, y) > DRY) & (np.hypot(ahead, beside) / 30 < STEEP)
         for a, b in zip(x[good].tolist(), y[good].tolist(), strict=True):
@@ -64,11 +69,12 @@ def courts(rings: list[dict], land: np.ndarray, heights: ground.Ground, closed: 
     return out
 
 
-def houses(geography: dict, land: np.ndarray, heights: ground.Ground, closed: BaseGeometry, seed: int = 562) -> tuple[list[Building], list[tuple[float, float, int, int]]]:
+def houses(geography: dict, land: np.ndarray, heights: ground.Ground, closed: BaseGeometry, seed: int = 562,
+           middle: tuple[float, float] = MIDDLE) -> tuple[list[Building], list[tuple[float, float, int, int]]]:
     """The houses with their years, and the middle of each court with its first year and its last."""
     rng = np.random.default_rng(seed)
     out, lived = [], []
-    for x, y, ring in courts(geography["settled"], land, heights, closed, rng):
+    for x, y, ring in courts(geography["settled"], land, heights, closed, rng, middle):
         years, shares = np.array([place.year(a) for a, _ in ring["levels"]]), np.array([s for _, s in ring["levels"]], float)
         times = spans(years, shares, rng.random(), rng)
         if not times:

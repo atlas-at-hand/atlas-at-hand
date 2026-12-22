@@ -865,6 +865,16 @@ Centre, CC BY 4.0), changed, and the heights of the ground from the same
 Copernicus WorldDEM-30 as at Constantinople, with the same terms. The texts,
 landmarks and outlines in `content/chichen_itza/` are the atlas's own.
 
+The ruins' places, paths and the streets of Santa Elena at Uxmal (`uxmal/` in a
+release) are derived from OpenStreetMap, and its houses of today from Overture
+Maps (with data from OpenStreetMap, Google Open Buildings, CC BY 4.0, and
+Microsoft ML Buildings), and are offered under the Open Database License as
+well. The years of today's houses come from GHS-BUILT-S R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed, and the heights of the
+ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
+terms. The texts, landmarks and outlines in `content/uxmal/` are the atlas's
+own.
+
 The houses, streets, waters, walls and trees of Samarra (`samarra/` in a
 release) are derived from OpenStreetMap and from the buildings of the Overture
 Maps Foundation, which joins data of OpenStreetMap and Microsoft. Both are under
@@ -878,6 +888,30 @@ GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY 4.0),
 changed. The texts, landmarks and outlines in `content/samarra/` are the atlas's
 own, under CC BY-SA 4.0.
 
+The houses, streets, waters and trees of Corinth (`corinth/` in a release) are
+derived from OpenStreetMap and from the buildings of the Overture Maps
+Foundation, which joins data of OpenStreetMap and Microsoft, under the Open
+Database License, and so are these. The heights of the ground come from the same
+Copernicus WorldDEM-30 as at Constantinople, with the same terms, and the years of
+many of today's houses from GHS-BUILT-S R2023A (European Commission, Joint
+Research Centre, CC BY 4.0), changed. In `content/corinth/`, the city walls,
+Acrocorinth, the harbour basin, the direction and spacing of the Roman streets,
+Hadrian's aqueduct and the places and plans of many buildings are adapted from
+the geographic data of Corinth Excavations, American School of Classical Studies
+at Athens, by James Herbst (CC BY-SA 4.0), and the streets of the Ottoman village
+from its copy of the plan of 1829 by Peytier and others. The rest of that folder
+is the atlas's own. All of it is under CC BY-SA 4.0.
+
+The houses, streets, canals, walls and trees of Merv and Bayramaly (`merv/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap and Microsoft. Both are under
+the Open Database License, and so are these. The heights and years of many of
+today's houses come from GHS-BUILT-H and GHS-BUILT-S R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed, and the heights of the
+ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
+terms, changed. The texts, landmarks and outlines in `content/merv/` are the
+atlas's own.
+
 The houses, streets, canals and trees of Herat (`herat/` in a release) are
 derived from OpenStreetMap, under the Open Database License, and so are these.
 The heights of the ground come from the same Copernicus WorldDEM-30 as at
@@ -885,6 +919,14 @@ Constantinople, with the same terms, and the heights of today's houses, and in
 part their order in time, from GHS-BUILT-H and GHS-BUILT-S R2023A (European
 Commission, Joint Research Centre, CC BY 4.0), all changed. The texts, landmarks
 and outlines in `content/herat/` are the atlas's own.
+
+The houses, streets, river and trees of Aleppo (`aleppo/` in a release) are
+derived from OpenStreetMap, under the Open Database License, and so are these.
+The heights of the ground come from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms, and the heights of today's houses, and in
+part their order in time, from GHS-BUILT-H and GHS-BUILT-S R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), all changed. The texts, landmarks
+and outlines in `content/aleppo/` are the atlas's own.
 
 The houses, streets, canals and trees of Bruges (`bruges/` in a release) are
 derived from OpenStreetMap, under the Open Database License, and so are these.
@@ -1140,6 +1182,20 @@ GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint Research Centre,
 CC BY 4.0), changed. The texts, landmarks and outlines in `content/new_orleans/`
 are the atlas's own.
 
+The houses, streets, waters and trees of Miami (`miami/` in a release) are
+derived from OpenStreetMap, under the Open Database License, and from
+Miami-Dade County's map of building outlines and its property appraiser's roll,
+public records of the county that it publishes as open data without a licence and
+without warranty. The older shores of Biscayne Bay come from the surveys of the
+U.S. Coast and Geodetic Survey and of NOAA's National Geodetic Survey, changed, and
+the heights of the ground from the 3D Elevation Program of the U.S. Geological
+Survey. Both are in the public domain. The years and heights of houses without a
+year come from GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint
+Research Centre, CC BY 4.0), changed. The houses, streets, waters and trees are
+under the Open Database License. The texts, landmarks and outlines in
+`content/miami/` are the atlas's own, but for the shores in `surveys.yaml`, which
+are in the public domain.
+
 The houses, streets, waters and trees of Uppsala (`uppsala/` in a release) are
 derived from OpenStreetMap, © OpenStreetMap contributors, under the Open Database
 License, and so are these. The heights and years of many of today's houses come
@@ -1186,3 +1242,44 @@ many of today's houses from Istat's census of 2011 (CC BY 4.0), and the years an
 heights of houses built after 1975 from GHS-BUILT-S and GHS-BUILT-H R2023A
 (European Commission, Joint Research Centre, CC BY 4.0), all changed. The texts,
 landmarks and outlines in `content/syracuse/` are the atlas's own.
+
+The houses, streets, streams, walls and trees of Mycenae and the plain of Argos
+(`mycenae/` in a release) are derived from OpenStreetMap and from the buildings
+of the Overture Maps Foundation, which joins data of OpenStreetMap and
+Microsoft. Overture offers them under the Open Database License, and so are
+these. The walls of Mycenae follow the plans "Mycenae fortifications 1st
+enceinte.svg", "2nd" and "3rd" by Martin Leveneur, and its tombs "Late Bronze
+Age Tombs at Mycenae.svg" by UndercoverClassicist, both under CC BY-SA 4.0, and
+the walls of Tiryns "BurchtTiryns2.JPG" by Napoleon Vier, under CC BY-SA 3.0, all
+on Wikimedia Commons and changed. The years of many of today's houses come from
+GHS-BUILT-S R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed, and the heights of the ground from the same Copernicus WorldDEM-30 as
+at Constantinople, with the same terms. The texts, landmarks, shores and
+outlines in `content/mycenae/` are the atlas's own, under CC BY-SA 4.0.
+
+The houses, streets, walls, waters and trees of Knossos and Heraklion
+(`knossos/` in a release) are derived from OpenStreetMap and from the buildings
+of the Overture Maps Foundation (release 2026-12-16.0), which joins those of
+OpenStreetMap and Microsoft. Overture offers them under the Open Database
+License, and so are these. The rooms of the palace are set out from the plan
+that OpenStreetMap's mappers drew over the excavation, and the bastions,
+curtains, churches and arsenals of Candia are its outlines; no published plan of
+the palace was traced. The years of many of today's houses and their heights
+come from GHS-BUILT-S R2023A (European Commission, Joint Research Centre, CC BY
+4.0), changed, and the heights of the ground from the same Copernicus
+WorldDEM-30 as at Constantinople, with the same terms. The texts, landmarks,
+shores and outlines in `content/knossos/` are the atlas's own.
+
+The houses, streets, waters, fields and trees of Uruk (`uruk/` in a release) are
+derived from OpenStreetMap and from the buildings of the Overture Maps
+Foundation, which joins data of OpenStreetMap and Microsoft. Overture offers
+them under the Open Database License, and so are these. The early buildings of
+Eanna and of the district of Anu follow the plans "Eanna5", "Eanna4b",
+"Eanna4a", "Eanna3", "Eanna neosumerian" and "Anu district" by Lamassu Design
+Gurdjieff, and the temples and courts of the last thousand years the plan "Uruk
+seleucide.svg" by Zunkir, all on Wikimedia Commons (CC BY-SA 3.0), changed. The
+years of many of today's houses come from GHS-BUILT-S and GHS-BUILT-H R2023A
+(European Commission, Joint Research Centre, CC BY 4.0), changed, and the
+heights of the ground from the same Copernicus WorldDEM-30 as at Constantinople,
+with the same terms, changed. The texts, landmarks, canals and outlines in
+`content/uruk/` are the atlas's own, under CC BY-SA 4.0.

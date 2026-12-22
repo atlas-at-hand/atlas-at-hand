@@ -1,0 +1,452 @@
+# The landmarks of Corinth, with the recipe each one is drawn from (web/src/city/model.ts knows the shapes).
+# The keys are explained at the top of content/rome/landmarks.yaml. Places, plans and directions of the excavated buildings come
+# from the GIS of Corinth Excavations (American School of Classical Studies at Athens, James Herbst, CC BY-SA 4.0), rounded.
+# Dates come from the article that `wiki` names, from the excavators' history page or from the phases of their GIS. What was
+# above the ground is a plain reconstruction. The years in which ruins come to light again are rounded.
+
+# Temple Hill and the Greek city
+- {id: early-temple, name: Early temple on Temple Hill, at: [37.90606, 22.87925], turn: 69, rank: 2, evidence: inferred,
+   shape: {kind: greek, width: 14, depth: 40, step: 0.5, column: 5, front: 4, side: 9, stone: poros, around: false},
+   phases: [[660 BCE, 580 BCE, whole]], built: "7th century BCE",
+   text: "The first temple on the hill, of the 7th century BCE. It was destroyed about 580 BCE. Little is known of its plan, so its shape here is a guess.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/about-the-excavations-1/history-timeline"}
+- {id: temple-apollo, name: Temple of Apollo, at: [37.90606, 22.87925], turn: 69, rank: 1, evidence: standing,
+   shape: {kind: greek, width: 21.5, depth: 53.8, step: 1.6, column: 7.2, front: 6, side: 15, stone: poros, painted: true, gap: [0.3, 0.7]},
+   phases: [[540 BCE, 146 BCE, whole], [146 BCE, 30 BCE, ruin], [30 BCE, 480, whole], [480, 1700, ruin]], built: "about 560 to 540 BCE",
+   text: "One of the oldest stone temples of Greece, with 6 by 15 columns, each cut from a single block. The Roman colonists turned it around, so that it was entered from the west, and took the columns out of its hall.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/about-the-excavations-1/history-timeline", also: ["el:Ναός_του_Απόλλωνα_(Κόρινθος)"]}
+- {id: seven-columns, name: Seven columns of the Temple of Apollo, at: [37.90606, 22.87925], turn: 159, rank: 1, evidence: standing,
+   shape: {kind: greek, width: 53.8, depth: 21.5, step: 1.2, column: 7.2, front: 15, side: 6, stone: poros, standing: 7},
+   phases: [[1700, now, ruin]], built: "about 560 to 540 BCE",
+   text: "Seven of the 38 columns still stand. They have been the mark of Corinth ever since and were one of the few old things above the ground before the excavations.", wiki: "el:Ναός_του_Απόλλωνα_(Κόρινθος)", also: [Ancient_Corinth]}
+- {id: archaic-ramp, name: Stair to Temple Hill, at: [37.90591, 22.87987], turn: 153, rank: 3, evidence: excavated,
+   shape: {kind: steps, width: 9, depth: 15, height: 4}, phases: [[550 BCE, 146 BCE, whole]], built: "6th century BCE",
+   text: "A broad ramp with steps that led from the road by the Sacred Spring up to the temple.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/about-the-excavations-1/history-timeline"}
+- {id: sacred-spring, name: Sacred Spring, at: [37.90556, 22.88000], turn: 349, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 34, depth: 16, height: 1.8, porch: 0, open: true, stone: true}, phases: [[550 BCE, 146 BCE, whole], [1900, now, ruin]], built: "7th to 3rd century BCE",
+   text: "A spring in the valley with a wall decorated like the frieze of a temple, and beside it a small temple with a round end. Which god was worshipped here is not certain.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/about-the-excavations-1/history-timeline"}
+- {id: apsidal-temple, name: Little round-ended temple, at: [37.90567, 22.87980], turn: 81, rank: 3, evidence: excavated,
+   shape: {kind: hall, width: 5.5, depth: 9, height: 5, apse: true}, phases: [[500 BCE, 146 BCE, whole]], built: "6th to 5th century BCE",
+   text: "A small temple with a round end above the Sacred Spring.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/about-the-excavations-1/history-timeline"}
+- {id: peirene, name: Fountain of Peirene, at: [37.90578, 22.88064], turn: 340, rank: 1, evidence: standing,
+   shape: {kind: court, width: 30, depth: 30, height: 8, porch: 5, ground: water, stone: true},
+   phases: [[600 BCE, 60 BCE, whole, {kind: stoa, width: 20, depth: 5, height: 4, ionic: true, stone: poros}], [20 BCE, 700, whole], [700, 1000, ruin], [1899, now, ruin]], built: "from the 7th century BCE on, rebuilt under Augustus",
+   text: "The great spring of the lower city. Water from long tunnels under the terrace gathers in basins behind a front of stone, and the Romans built a court with a pool before it. In the myth Pegasus drinks here when Bellerophon catches him.", wiki: "fi:Peirenen_lähde", also: ["Pirene_(fountain)", "https://www.theoi.com/Text/Pausanias2A.html"]}
+- {id: cyclopean-fountain, name: Cyclopean Fountain, at: [37.90591, 22.88067], turn: 245, rank: 3, evidence: excavated,
+   shape: {kind: block, width: 9, depth: 4, height: 3, style: plaster}, phases: [[600 BCE, 146 BCE, whole]], built: "7th century BCE",
+   text: "A fountain of the 7th century BCE in the valley where the road to Lechaion ran.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/about-the-excavations-1/history-timeline"}
+- {id: temple-a, name: Temple A, at: [37.90603, 22.88049], turn: 84, rank: 3, evidence: excavated,
+   shape: {kind: greek, width: 6.4, depth: 15.3, step: 0.4, column: 3.6, front: 4, side: 7, stone: poros, around: false}, phases: [[430 BCE, 250 BCE, whole], [250 BCE, 146 BCE, whole, {kind: shrine, side: 5, foot: 1, height: 4.5, square: true}]], built: "5th century BCE",
+   text: "A small temple that was built north of Peirene in the 5th century BCE. A shrine took its place later.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/about-the-excavations-1/history-timeline", also: ["https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"]}
+- {id: north-building, name: North Building, at: [37.90613, 22.88003], turn: 83, rank: 3, evidence: excavated,
+   shape: {kind: stoa, width: 52, depth: 16, height: 6, stone: poros}, phases: [[450 BCE, 146 BCE, whole]], built: "5th century BCE, rebuilt in the late 4th",
+   text: "A long hall with shops along the road to Lechaion.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+- {id: painted-building, name: Painted Building, at: [37.90649, 22.87933], turn: 348, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 21.6, depth: 12.7, height: 5}, phases: [[425 BCE, 146 BCE, whole]], built: "5th century BCE",
+   text: "A building north of the temple. What it was for is not known.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+- {id: north-stoa, name: North Stoa, at: [37.90640, 22.87893], turn: 349, rank: 3, evidence: excavated,
+   shape: {kind: stoa, width: 95, depth: 10, height: 6.5, stone: poros}, phases: [[325 BCE, 146 BCE, whole]], built: "late 4th century BCE",
+   text: "A long open hall below the temple, of the late 4th century BCE.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+- {id: northwest-stoa, name: Northwest Stoa, at: [37.90568, 22.87937], turn: 163, rank: 3, evidence: excavated,
+   shape: {kind: stoa, width: 95, depth: 9.4, height: 9, storeys: 2, ionic: true, stone: poros}, phases: [[250 BCE, 146 BCE, whole, {kind: stoa, width: 50, depth: 9.4, height: 6, stone: poros}], [1, 500, whole], [1900, now, ruin]], built: "3rd century BCE, longer under the Romans",
+   text: "A stoa at the foot of Temple Hill that faced the open valley, and later the forum.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+- {id: south-stoa, name: South Stoa, at: [37.90478, 22.88037], turn: 340, rank: 1, evidence: excavated,
+   shape: {kind: stoa, width: 164, depth: 25, height: 11, storeys: 2, stone: poros}, phases: [[320 BCE, 146 BCE, whole], [146 BCE, 40 BCE, ruin], [40 BCE, 520, whole], [520, 900, ruin], [1900, now, ruin]], built: "late 4th or early 3rd century BCE",
+   text: "When it was new it was the largest public building of Greece: 164 metres long, with 71 Doric columns in front and 33 shops behind. The Romans kept it and put offices into its back rooms.", wiki: "fi:Etelästoa_(Korintti)", also: ["https://www.ascsa.edu.gr/excavations/ancient-corinth/about-the-excavations-1/history-timeline"]}
+- {id: centaur-bath, name: Centaur Bath, at: [37.90458, 22.87897], turn: 101, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 24, depth: 15, height: 4.5, yards: [[0, 0, 8, 6]]}, phases: [[410 BCE, 320 BCE, whole]], built: "late 5th century BCE",
+   text: "A public bath, built where the merchant's house had stood before. It is named after a centaur in the pebbles of its floor.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/about-the-excavations-1/history-timeline", also: ["https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"]}
+- {id: punic-amphora, name: House of the fish merchant, at: [37.90461, 22.87924], turn: 96, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 17, depth: 16.5, height: 4.5, yards: [[0, 0, 7, 6]]}, phases: [[460 BCE, 410 BCE, whole]], built: "5th century BCE",
+   text: "The house of a merchant who dealt in imported fish fillets. The excavators named it after the Punic jars that they found.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/about-the-excavations-1/history-timeline"}
+- {id: quadriga-base, name: Base of a four-horse chariot, at: [37.90531, 22.88002], turn: 79, rank: 3, evidence: excavated,
+   shape: {kind: block, width: 4, depth: 5, height: 1.6, style: marble}, phases: [[400 BCE, 146 BCE, whole]], built: "4th century BCE",
+   text: "A base for a monument by the race course. The group on it is lost.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+- {id: heroon-crossroads, name: Heroon of the Crossroads, at: [37.90525, 22.88038], turn: 94, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 5, depth: 5.4, height: 1.2, porch: 0, stone: true}, phases: [[550 BCE, 146 BCE, whole]], built: "6th century BCE",
+   text: "A small walled shrine over graves of the first Corinthians, where two roads met.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/about-the-excavations-1/history-timeline"}
+- {id: greek-theatre, name: Theatre, at: [37.90700, 22.87703], turn: 0, rank: 1, evidence: excavated,
+   shape: {kind: cavea, diameter: 124, height: 20, orchestra: 27, angle: 200, stage: [60, 14, 17]},
+   phases: [[420 BCE, 300 BCE, early, {kind: cavea, diameter: 107, height: 17, orchestra: 25, angle: 200, stage: [39, 9, 6]}], [300 BCE, 146 BCE, whole, {kind: cavea, diameter: 107, height: 17, orchestra: 25, angle: 200, stage: [39, 9, 6]}], [146 BCE, 15 BCE, grass, {kind: cavea, diameter: 107, height: 17, orchestra: 25, angle: 200}], [15 BCE, 396, whole], [396, 900, ruin], [900, 1900, grass, {kind: cavea, diameter: 124, height: 12, orchestra: 27, angle: 200}], [1903, now, ruin]], built: "late 5th century BCE, rebuilt in the Hellenistic age and under the Romans",
+   text: "Seats on the slope below the upper city, the first ones of wood. The Romans gave it a stage front three floors high. About 211 to 217 the ten lowest rows were cut away to make an arena for gladiators.", wiki: "fi:Korintin_teatteri"}
+- {id: glauke, name: Fountain of Glauke, at: [37.90558, 22.87812], turn: 11, rank: 2, evidence: standing,
+   shape: {kind: block, width: 14, depth: 15, height: 7.5, style: plaster}, phases: [[240 BCE, 1000, whole], [1000, now, ruin, {kind: rock, width: 14, depth: 15, height: 7.5}]], built: "date debated",
+   text: "Great tanks cut into a cube of rock, perhaps in the 6th century BCE, perhaps some 300 years later. In the myth Medea sends a poisoned robe to Glauke, the bride of Jason, who jumps into the fountain to escape the burning.", wiki: "fi:Glauken_lähde"}
+- {id: asklepieion, name: Asklepieion, at: [37.91063, 22.87758], turn: 91, rank: 2, evidence: excavated,
+   shape: {kind: court, width: 41, depth: 47, height: 6, porch: 6}, phases: [[300 BCE, 146 BCE, whole], [35 BCE, 395, whole], [1930, now, ruin]], built: "late 4th century BCE",
+   text: "The sanctuary of Asklepios, the god of healing, on the edge of the lower terrace. The sick slept here and left clay models of the parts of the body that were healed.", wiki: "fi:Asklepieion_(Korintti)"}
+- {id: asklepios-temple, name: Temple of Asklepios, at: [37.91063, 22.87758], turn: 91, rank: 3, evidence: excavated,
+   shape: {kind: greek, width: 8.3, depth: 15, step: 0.6, column: 4.6, front: 4, side: 7, stone: poros, around: false}, phases: [[300 BCE, 146 BCE, whole], [35 BCE, 395, whole]], built: "late 4th century BCE",
+   text: "The small temple in the court of the healing god.", wiki: "fi:Asklepieion_(Korintti)"}
+- {id: lerna, name: Lerna, at: [37.91066, 22.87695], turn: 180, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 34, depth: 34, height: 5, porch: 5}, phases: [[300 BCE, 146 BCE, whole], [35 BCE, 400, whole], [1930, now, ruin]], built: "late 4th century BCE",
+   text: "A lower court with a spring, a fountain and rooms where the sick could bathe, eat and rest, beside the sanctuary of Asklepios. Christians buried their dead here in the 5th and 6th centuries.", wiki: "fi:Asklepieion_(Korintti)"}
+- {id: demeter-kore, name: Sanctuary of Demeter and Kore, at: [37.89945, 22.87690], turn: 325, rank: 2, evidence: excavated,
+   shape: {kind: court, width: 60, depth: 36, height: 3, porch: 3, stone: true}, phases: [[600 BCE, 146 BCE, whole], [50, 390, whole], [1965, now, ruin]], built: "from the 7th century BCE on",
+   text: "Terraces on the slope of Acrocorinth, with a small temple and rooms where the worshippers dined together.", wiki: Sanctuary_of_Demeter_and_Kore_on_Acrocorinth, also: ["https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"]}
+- {id: demeter-temples, name: Three temples of Demeter, at: [37.89905, 22.87722], turn: 325, rank: 3, evidence: excavated,
+   shape: {kind: greek, width: 7, depth: 11, step: 0.6, column: 4, front: 4, side: 5, order: ionic, around: false}, phases: [[80, 390, whole]], built: "1st century",
+   text: "Under the Romans three small Ionic temples stood on the upper terrace. One of them is drawn.", wiki: Sanctuary_of_Demeter_and_Kore_on_Acrocorinth}
+- {id: potters-quarter, name: Potters' Quarter, at: [37.90343, 22.86380], turn: 81, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 30, depth: 14, height: 4, yards: [[0, 0, 14, 6]]}, phases: [[650 BCE, 340 BCE, whole]], built: "7th century BCE",
+   text: "Workshops along the western edge of the city. From here Corinth's painted pots with rows of animals went to the whole Mediterranean, until Athens took the market in the 6th century BCE.", wiki: Pottery_of_ancient_Greece}
+- {id: tile-works, name: Tile works, at: [37.91370, 22.88633], turn: 140, rank: 3, evidence: excavated,
+   shape: {kind: sheds, width: 26, depth: 12, height: 4, count: 3}, phases: [[560 BCE, 300 BCE, whole]], built: "6th century BCE",
+   text: "Kilns where roof tiles were fired. Pliny tells that Butades, a potter who worked in Corinth about 600 BCE, was the first to put clay faces on the edges of roofs.", wiki: Butades, also: ["https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"]}
+- {id: kokkinovrysi, name: Shrine at Kokkinovrysi, at: [37.90834, 22.86468], turn: 240, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 14, depth: 12, height: 1.4, porch: 0, stone: true}, phases: [[600 BCE, 146 BCE, whole]], built: "7th century BCE",
+   text: "A small shrine by a spring outside the wall.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+- {id: tholos-tomb, name: Mycenaean tomb, at: [37.91054, 22.86845], turn: 171, rank: 3, evidence: excavated,
+   shape: {kind: rock, width: 9, depth: 11, height: 2.6}, phases: [[1600 BCE, 700 BCE, whole]], built: "about 1600 BCE",
+   text: "A round tomb of the early Mycenaean age under a mound, found at the edge of the plain.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+
+# The Roman colony
+- {id: temple-e, name: Temple E, at: [37.90490, 22.87798], turn: 78, rank: 1, evidence: excavated,
+   shape: {kind: temple, width: 23, depth: 44, podium: 3, column: 10, front: 6, around: true, standing: 3}, phases: [[40, 500, whole], [500, 1000, ruin], [1901, now, ruin]], built: "1st century",
+   text: "The largest Roman temple of the city, with 6 by 11 columns, on a high base west of the forum. Some scholars give it to Jupiter, others to Octavia, the sister of Augustus.", wiki: "fi:Octavian_temppeli", also: ["https://www.ascsa.edu.gr/excavations/ancient-corinth/about-the-excavations-1/history-timeline"]}
+- {id: temple-e-court, name: Court of Temple E, at: [37.90492, 22.87804], turn: 79, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 92, depth: 124, height: 7, porch: 8}, phases: [[75, 450, whole]], built: "1st century",
+   text: "Long open halls north and south of the temple.", wiki: "fi:Octavian_temppeli", also: ["https://www.ascsa.edu.gr/excavations/ancient-corinth/about-the-excavations-1/history-timeline"]}
+- {id: temple-c, name: Temple C, at: [37.90554, 22.87852], turn: 167, rank: 2, evidence: excavated,
+   shape: {kind: temple, width: 11, depth: 19, podium: 2, column: 6.5, front: 4}, phases: [[60, 450, whole], [1901, now, ruin]], built: "1st century",
+   text: "A temple in a walled court beside the Fountain of Glauke.", wiki: "fi:Glauken_lähde", also: ["https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"]}
+- {id: temple-f, name: Temple F, at: [37.90495, 22.87926], turn: 75, rank: 2, evidence: excavated,
+   shape: {kind: temple, width: 7.5, depth: 14, podium: 2, column: 6, front: 4}, phases: [[30, 450, whole], [1901, now, ruin]], built: "1st century",
+   text: "A small Roman temple of Venus on a high base, at the western end of the forum.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/about-the-excavations-1/history-timeline"}
+- {id: temple-g, name: Temple G, at: [37.90505, 22.87921], turn: 75, rank: 3, evidence: excavated,
+   shape: {kind: temple, width: 7, depth: 16, podium: 2, column: 6, front: 4}, phases: [[40, 450, whole], [1901, now, ruin]], built: "1st century",
+   text: "The neighbour of Temple F, given to Apollo of Klaros.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/about-the-excavations-1/history-timeline"}
+- {id: temple-h, name: Temple H, at: [37.90516, 22.87919], turn: 75, rank: 3, evidence: excavated,
+   shape: {kind: temple, width: 7, depth: 16, podium: 2, column: 6, front: 4}, phases: [[185, 450, whole], [1901, now, ruin]], built: "2nd century",
+   text: "One of two later temples in the row at the west end of the forum.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/about-the-excavations-1/history-timeline", also: ["https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"]}
+- {id: temple-j, name: Temple J, at: [37.90524, 22.87917], turn: 76, rank: 3, evidence: excavated,
+   shape: {kind: temple, width: 7, depth: 16, podium: 2, column: 6, front: 4}, phases: [[190, 450, whole], [1901, now, ruin]], built: "2nd century",
+   text: "It took the place of the Fountain of Poseidon.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/about-the-excavations-1/history-timeline", also: ["https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"]}
+- {id: fountain-poseidon, name: Fountain of Poseidon, at: [37.90525, 22.87922], turn: 77, rank: 3, evidence: excavated,
+   shape: {kind: basin, width: 11, depth: 11, height: 1.4}, phases: [[20, 180, whole]], built: "1st century",
+   text: "A fountain with a statue of the sea god and dolphins.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/about-the-excavations-1/history-timeline"}
+- {id: babbius, name: Babbius Monument, at: [37.90531, 22.87914], turn: 76, rank: 2, evidence: excavated,
+   shape: {kind: tholos, diameter: 5, height: 9, columns: 8}, phases: [[25, 500, whole], [1901, now, ruin, {kind: block, width: 5, depth: 5, height: 2, style: marble}]], built: "1st century",
+   text: "A round monument in the Corinthian order, given by Gnaeus Cornelius Babbius.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/about-the-excavations-1/history-timeline"}
+- {id: temple-d, name: Temple D, at: [37.90541, 22.87897], turn: 77, rank: 3, evidence: excavated,
+   shape: {kind: temple, width: 7.2, depth: 15, podium: 1.5, column: 6, front: 4}, phases: [[60, 450, whole], [1901, now, ruin]], built: "1st century",
+   text: "A small temple in the row at the west end of the forum.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+- {id: temple-k, name: Temple K, at: [37.90528, 22.87899], turn: 77, rank: 3, evidence: excavated,
+   shape: {kind: temple, width: 7, depth: 11.7, podium: 1.5, column: 5.5, front: 4}, phases: [[50, 400, whole]], built: "1st century",
+   text: "The smallest temple of the row, behind the others.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+- {id: bema, name: Bema, at: [37.90514, 22.88030], turn: 340, rank: 1, evidence: excavated,
+   shape: {kind: platform, width: 16, depth: 9, height: 2.6, colour: white}, phases: [[45, 420, whole], [420, 900, whole, {kind: platform, width: 15, depth: 7, height: 1.6, colour: stone}], [1937, now, whole, {kind: platform, width: 15, depth: 7.4, height: 2, colour: stone}]], built: "1st century",
+   text: "The speaker's platform of the forum. Here, it is believed, the governor Gallio heard the charge against Paul about 51 and refused to judge it.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/about-the-excavations-1/history-timeline", also: [Ancient_Corinth]}
+- {id: central-shops, name: Central Shops, at: [37.90510, 22.88017], turn: 340, rank: 3, evidence: excavated,
+   shape: {kind: stoa, width: 60, depth: 8, height: 5, stone: poros}, phases: [[60, 390, whole], [1937, now, ruin]], built: "1st century",
+   text: "Rows of shops on both sides of the Bema. In late antiquity they were turned into a very broad stair.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/about-the-excavations-1/history-timeline"}
+- {id: west-shops, name: West Shops, at: [37.90504, 22.87882], turn: 83, rank: 3, evidence: excavated,
+   shape: {kind: stoa, width: 93, depth: 14, height: 7, ionic: true}, phases: [[90, 500, whole], [1901, now, ruin]], built: "1st century",
+   text: "Shops behind a colonnade above the western end of the forum.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/about-the-excavations-1/history-timeline", also: ["https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"]}
+- {id: northwest-shops, name: Northwest Shops, at: [37.90558, 22.87948], turn: 163, rank: 2, evidence: standing,
+   shape: {kind: block, width: 71, depth: 10, height: 6, style: arches}, phases: [[100, 500, whole], [500, 1100, ruin, {kind: hall, width: 71, depth: 9, height: 6}], [1900, now, ruin, {kind: hall, width: 60, depth: 9, height: 7}]], built: "about 100",
+   text: "Shops under vaults on the north side of the forum. The vault in the middle still stands.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+- {id: julian-basilica, name: Julian Basilica, at: [37.90558, 22.88114], turn: 347, rank: 2, evidence: excavated,
+   shape: {kind: hall, width: 24, depth: 40, height: 15, face: columns}, phases: [[25, 390, whole], [1914, now, ruin]], built: "first half of the 1st century",
+   text: "The hall for courts and business at the east end of the forum. Statues of Augustus and his grandsons Gaius and Lucius stood inside.", wiki: "fi:Juliusten_basilika", also: ["https://www.ascsa.edu.gr/excavations/ancient-corinth/about-the-excavations-1/history-timeline"]}
+- {id: south-basilica, name: South Basilica, at: [37.90466, 22.88079], turn: 71, rank: 3, evidence: excavated,
+   shape: {kind: hall, width: 24, depth: 40, height: 15, face: columns}, phases: [[50, 390, whole], [1930, now, ruin]], built: "1st century",
+   text: "The twin of the Julian Basilica, behind the South Stoa.", wiki: "fi:Juliusten_basilika", also: ["https://www.ascsa.edu.gr/excavations/ancient-corinth/about-the-excavations-1/history-timeline"]}
+- {id: southeast-building, name: Southeast Building, at: [37.90530, 22.88123], turn: 250, rank: 3, evidence: excavated,
+   shape: {kind: portico, width: 32, depth: 24, height: 8, columns: 10, porch: [30, 4]}, phases: [[10, 390, whole], [1930, now, ruin, {kind: hall, width: 32, depth: 24, height: 5}]], built: "1st century",
+   text: "A public building of the colony at the corner of the forum. What it was for is not certain.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+- {id: propylaia, name: Propylaia, at: [37.90572, 22.88031], turn: 175, rank: 1, evidence: excavated,
+   shape: {kind: arch, width: 22, depth: 8, height: 14, openings: 3}, phases: [[10, 420, whole], [420, 900, ruin, {kind: hall, width: 24, depth: 9, height: 7}], [1900, now, ruin, {kind: hall, width: 24, depth: 9, height: 4}]], built: "1st century",
+   text: "The great arch at the top of the stair from the Lechaion road to the forum. Pausanias saw two gilded chariots of the sun on it.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/about-the-excavations-1/history-timeline", also: ["https://www.theoi.com/Text/Pausanias2A.html"]}
+- {id: captives, name: Captives Facade, at: [37.90567, 22.88001], turn: 163, rank: 2, evidence: excavated,
+   shape: {kind: portico, width: 30, depth: 5, height: 12, columns: 6, porch: [28, 2.5], roof: flat, colour: marble}, phases: [[170, 400, whole]], built: "2nd century",
+   text: "A front of two floors on the forum, named after its figures of captives.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+- {id: lechaion-basilica-forum, name: Lechaion Road Basilica, at: [37.90612, 22.88001], turn: 173, rank: 2, evidence: excavated,
+   shape: {kind: hall, width: 21, depth: 64, height: 14, face: columns}, phases: [[10 BCE, 400, whole], [1900, now, floor]], built: "under Augustus",
+   text: "A long hall between the Lechaion road and the cliff of Temple Hill. Shops stood under it along the street.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/about-the-excavations-1/history-timeline"}
+- {id: peribolos-apollo, name: Peribolos of Apollo, at: [37.90607, 22.88063], turn: 265, rank: 2, evidence: excavated,
+   shape: {kind: court, width: 38, depth: 38, height: 7, porch: 6, ground: marble}, phases: [[75, 520, whole], [1900, now, ruin]], built: "1st century",
+   text: "An open court with columns all around on the Lechaion road, with a painting of Odysseus and the suitors that Pausanias mentions.", wiki: "https://www.theoi.com/Text/Pausanias2A.html", also: ["https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"]}
+- {id: baths-eurykles, name: Baths on the Lechaion road, at: [37.90640, 22.88057], turn: 265, rank: 3, evidence: excavated,
+   shape: {kind: baths, width: 35, depth: 33, height: 9}, phases: [[100, 550, whole], [1900, now, ruin]], built: "1st to 2nd century",
+   text: "Baths that are often taken for those which the Spartan Eurykles gave to the city. The public latrine beside them still has its seats.", wiki: "https://www.theoi.com/Text/Pausanias2A.html", also: ["https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"]}
+- {id: north-market, name: North Market, at: [37.90655, 22.87919], turn: 160, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 62, depth: 44, height: 6, porch: 6}, phases: [[60, 400, whole], [1925, now, ruin]], built: "1st century",
+   text: "A square market with shops behind columns, north of the temple.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+- {id: roman-market, name: Market on the Lechaion road, at: [37.90664, 22.87994], turn: 85, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 38, depth: 33, height: 5, porch: 5}, phases: [[1, 200, whole]], built: "under Augustus",
+   text: "An early market of the colony beside the road.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+- {id: odeion, name: Odeion, at: [37.90622, 22.87733], turn: 356, rank: 1, evidence: excavated,
+   shape: {kind: cavea, diameter: 63, height: 15, orchestra: 14, angle: 200, stage: [50, 9, 14], roof: true}, phases: [[80, 225, whole], [225, 390, whole, {kind: cavea, diameter: 63, height: 13, orchestra: 18, angle: 200, stage: [50, 9, 10]}], [390, 900, ruin], [900, 1907, grass, {kind: cavea, diameter: 63, height: 8, orchestra: 14, angle: 200}], [1907, now, ruin]], built: "1st century, richer in the 2nd",
+   text: "A roofed theatre for music, cut partly into the rock. Herodes Atticus, the rich Athenian, had it covered with marble. After a fire it became an arena.", wiki: "fi:Odeion_(Korintti)", also: [Herodes_Atticus]}
+- {id: hadrian-baths, name: Baths north of the theatre, at: [37.90782, 22.87701], turn: 21, rank: 3, evidence: excavated,
+   shape: {kind: baths, width: 46, depth: 24, height: 10}, phases: [[125, 500, whole]], built: "2nd century",
+   text: "Large baths that are sometimes linked to the emperor Hadrian, who gave the city its aqueduct.", wiki: "https://www.theoi.com/Text/Pausanias2A.html", also: ["https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"]}
+- {id: great-bath, name: Great Bath, at: [37.90805, 22.88060], turn: 265, rank: 2, evidence: standing,
+   shape: {kind: baths, width: 50, depth: 80, height: 15}, phases: [[200, 550, whole], [550, now, ruin]], built: "about 200",
+   text: "Large baths on the Lechaion road. Part of the walls still stands.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+- {id: gymnasium, name: Gymnasium, at: [37.90975, 22.87680], turn: 177, rank: 2, evidence: excavated,
+   shape: {kind: court, width: 150, depth: 75, height: 7, porch: 9, ground: grass}, phases: [[80, 400, whole], [1965, now, ruin]], built: "1st century",
+   text: "A training ground with long halls at the northern edge of the terrace. Pausanias places it by the temples of Zeus and Asklepios.", wiki: "https://www.theoi.com/Text/Pausanias2A.html", also: ["https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"]}
+- {id: circus, name: Circus, at: [37.90931, 22.87544], turn: 87, rank: 2, evidence: inferred,
+   shape: {kind: circus, length: 390, width: 58, height: 5, obelisks: 1}, phases: [[1, 80, whole]], built: "about 1 BCE or later",
+   text: "Remains near the gymnasium belong to a course for chariot races. How it looked and how long it was used is uncertain.", wiki: "fi:Asklepieion_(Korintti)", also: ["https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"]}
+- {id: fountain-lamps, name: Fountain of the Lamps, at: [37.91013, 22.87569], turn: 335, rank: 3, evidence: excavated,
+   shape: {kind: basin, width: 30, depth: 22, height: 2.5}, phases: [[1, 550, whole], [1968, now, ruin, {kind: basin, width: 30, depth: 22, height: 1.5, dry: true}]], built: "Greek fountain, Roman bath",
+   text: "A bath fed by a spring under the edge of the terrace, named after the great number of clay lamps that were found in it.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+- {id: amphitheatre, name: Amphitheatre, at: [37.90964, 22.89221], turn: 174, rank: 1, evidence: standing,
+   shape: {kind: amphitheatre, length: 97, width: 75, height: 6, arena: [79, 52], storeys: 1}, phases: [[200, 400, whole], [400, now, grass]], built: "date debated, about the 3rd century",
+   text: "An arena cut into the rock east of the city. Roman theatres of Greece were often used for such games, and an amphitheatre is rare here.", wiki: List_of_Roman_amphitheatres}
+- {id: panayia-domus, name: Panayia Domus, at: [37.90370, 22.88201], turn: 358, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 45, depth: 30, height: 6, yards: [[-10, 2, 12, 12], [11, 0, 10, 10]]}, phases: [[270, 370, whole], [1999, now, ruin]], built: "3rd century",
+   text: "A large Roman house southeast of the forum, in the field where the American School has dug in recent years.", wiki: Ancient_Corinth, also: ["https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"]}
+- {id: anaploga-villa, name: Villa at Anaploga, at: [37.90266, 22.87237], turn: 355, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 28, depth: 18, height: 5, yards: [[0, 0, 10, 7]]}, phases: [[75, 280, whole]], built: "1st century",
+   text: "A house in the west of the city with a mosaic floor in its dining room.", wiki: "Corinth_(modern_city)", also: ["https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"]}
+- {id: shear-villa, name: Roman villa at Kokkinovrysi, at: [37.90856, 22.86477], turn: 7, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 26, depth: 24, height: 5, yards: [[0, 0, 9, 9]]}, phases: [[130, 350, whole], [1925, now, ruin]], built: "2nd century (estimate)",
+   text: "A villa west of the city. A mosaic with the head of Dionysos from a Roman villa of the 2nd century is in the museum.", wiki: Archaeological_Museum_of_Ancient_Corinth, also: ["https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"]}
+- {id: good-seasons, name: House of the Good Seasons, at: [37.90868, 22.87777], turn: 24, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 26, depth: 24, height: 5, yards: [[0, 0, 9, 9]]}, phases: [[330, 480, whole]], built: "4th century",
+   text: "A late Roman house near the gymnasium.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+- {id: great-house, name: House south of the forum, at: [37.90254, 22.88085], turn: 1, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 35, depth: 28, height: 7, yards: [[0, 0, 14, 12]]}, phases: [[75, 500, whole]], built: "1st century (estimate)",
+   text: "A large building on the slope south of the forum. Who lived here is not known.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+- {id: southwest-building, name: Shops southwest of the forum, at: [37.90448, 22.87935], turn: 71, rank: 3, evidence: excavated,
+   shape: {kind: stoa, width: 25, depth: 12, height: 5, stone: poros}, phases: [[10, 200, whole]], built: "1st century",
+   text: "Shops along the street that left the forum to the south.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+- {id: circular-monument, name: Circular Monument, at: [37.90536, 22.88098], turn: 159, rank: 3, evidence: excavated,
+   shape: {kind: drum, diameter: 9.5, height: 2.5, top: statue}, phases: [[1, 400, whole], [1937, now, ruin, {kind: block, width: 7, depth: 7, height: 1.6, style: marble}]], built: "Greek, renewed under the Romans",
+   text: "A round base at the eastern end of the Central Shops, older than the Roman city.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+- {id: augustales, name: Monument of the Augustales, at: [37.90542, 22.88056], turn: 340, rank: 3, evidence: excavated,
+   shape: {kind: statue, height: 5}, phases: [[20, 500, whole]], built: "1st century (estimate)",
+   text: "A statue base set up by the Augustales, who served the cult of the emperor. What stood on it is not certain.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+
+# Acrocorinth
+- {id: aphrodite, name: Temple of Aphrodite, at: [37.89180, 22.87552], turn: 90, rank: 1, evidence: excavated,
+   shape: {kind: greek, width: 10, depth: 16, step: 0.6, column: 5, front: 4, side: 7, stone: poros, around: false},
+   phases: [[480 BCE, 146 BCE, whole], [20 BCE, 420, whole]], built: "5th century BCE, rebuilt by the Romans",
+   text: "A small temple on the highest peak, 575 metres above the sea. Strabo writes that it once owned more than a thousand temple prostitutes. Many scholars doubt the story, and in his own time he saw only a small temple.", wiki: Temple_of_Aphrodite_at_Acrocorinth}
+- {id: summit-church, name: Church on the summit, at: [37.89180, 22.87552], turn: 270, rank: 3, evidence: excavated,
+   shape: {kind: church, width: 9, depth: 15, height: 8}, phases: [[500, 1100, whole]], built: "5th century",
+   text: "A church built from the stones of the temple of Aphrodite.", wiki: Temple_of_Aphrodite_at_Acrocorinth}
+- {id: summit-mosque, name: Mosque on the summit, at: [37.89180, 22.87552], turn: 340, rank: 3, evidence: excavated,
+   shape: {kind: mosque, width: 9, depth: 9, height: 6, dome: 7, top: 10}, phases: [[1470, 1687, whole], [1687, now, ruin, {kind: hall, width: 9, depth: 12, height: 2.4}]], built: "after 1458",
+   text: "After the church and a watch tower a small mosque stood on the peak. Low walls of all of them are left.", wiki: Temple_of_Aphrodite_at_Acrocorinth}
+- {id: upper-peirene, name: Upper Peirene, at: [37.88935, 22.87585], turn: 325, rank: 2, evidence: standing,
+   shape: {kind: hall, width: 6, depth: 6, height: 3.6}, phases: [[300 BCE, now, whole]], built: "from the 6th century BCE on",
+   text: "A spring high on the mountain. Steps lead down to it under a small gable of stone. It made the fortress hard to starve out.", wiki: "Pirene_(fountain)", also: [Ancient_Corinth]}
+- {id: gate-1, name: First gate of Acrocorinth, at: [37.89075, 22.86853], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: gate, width: 9, depth: 8, height: 7, tower: 8}, phases: [[1480, now, whole]], built: "Ottoman",
+   text: "The lowest of the three gates, over a dry moat with a bridge.", wiki: Acrocorinth, also: ["de:Akrokorinth"]}
+- {id: gate-2, name: Second gate of Acrocorinth, at: [37.89035, 22.86915], turn: 270, rank: 3, evidence: standing,
+   shape: {kind: gate, width: 9, depth: 9, height: 9, tower: 10}, phases: [[1300, now, whole]], built: "Frankish, rebuilt by the Venetians",
+   text: "The middle gate, in a wall of the princes of Achaea.", wiki: Acrocorinth, also: ["de:Akrokorinth"]}
+- {id: gate-3, name: Third gate of Acrocorinth, at: [37.89060, 22.86970], turn: 270, rank: 2, evidence: standing,
+   shape: {kind: gate, width: 10, depth: 9, height: 10, tower: 13}, phases: [[330 BCE, 146 BCE, whole], [960, now, whole]], built: "Greek tower, Byzantine gate",
+   text: "The innermost gate between two towers. Parts of the walls here go back to the 4th century BCE.", wiki: "de:Akrokorinth", also: [Acrocorinth]}
+- {id: frankish-keep, name: Frankish tower on Acrocorinth, at: [37.88935, 22.87282], turn: 30, rank: 2, evidence: standing,
+   shape: {kind: keep, width: 13, depth: 13, height: 12, turret: 3}, phases: [[1260, 1500, whole], [1500, now, ruin]], built: "13th century",
+   text: "The keep of the princes of Achaea on the lower, south-western peak.", wiki: "de:Akrokorinth"}
+- {id: ahmed-mosque, name: Mosque of Ahmed III, at: [37.89139, 22.87222], turn: 330, rank: 2, evidence: standing,
+   shape: {kind: mosque, width: 9.5, depth: 8.5, height: 6, dome: 7.6, top: 10.5, minarets: [{at: [-6, 3], height: 11}]}, phases: [[1500, 1687, whole], [1715, now, whole]], built: "1715, on the walls of an older mosque",
+   text: "A small mosque under a dome, built when the Ottomans took the fortress back from Venice in 1715. Timbers in its walls and minaret are from 1489 and 1508. The Venetians kept gunpowder and ship's biscuit in the older mosque.", wiki: Ahmed_III_Mosque, also: ["fr:Mosquée_Ahmed_III"]}
+- {id: agios-dimitrios-acro, name: Church of Saint Demetrios, osm: w296312289, turn: 270, rank: 3, evidence: standing,
+   shape: {kind: hall, width: 6, depth: 9, height: 5, apse: true}, phases: [[1690, now, whole]], built: "Venetian or later (estimate)",
+   text: "A small church inside the fortress.", wiki: "de:Akrokorinth"}
+- {id: acro-cistern, name: Byzantine cistern, at: [37.89000, 22.87265], turn: 350, rank: 3, evidence: standing,
+   shape: {kind: hall, width: 30, depth: 7, height: 2.5}, phases: [[1050, now, whole]], built: "Byzantine",
+   text: "A tank for rain water in the fortress.", wiki: "de:Akrokorinth"}
+- {id: penteskouphi, name: Castle of Penteskouphi, at: [37.88365, 22.85715], turn: 60, rank: 2, evidence: standing,
+   shape: {kind: keep, width: 17, depth: 35, height: 8, turret: 5}, phases: [[1206, 1700, whole], [1700, 1821, ruin], [1821, 1830, whole], [1830, now, ruin]], built: "about 1205 to 1210",
+   text: "A small castle on the rock opposite Acrocorinth, from which the Franks besieged Leo Sgouros. It is very likely the one that they called Mont Escouvé. The Venetians repaired it.", wiki: "de:Penteskouphi"}
+
+# The harbours, the Isthmus and the country
+- {id: lechaion-basilica, name: Basilica of Lechaion, at: [37.93411, 22.88418], turn: 263, rank: 1, evidence: excavated,
+   shape: {kind: church, width: 34, depth: 179, height: 20, brick: true, transept: 47, atrium: 60}, phases: [[525, 660, whole], [660, 1200, ruin, {kind: hall, width: 34, depth: 118, height: 9}], [1956, now, ruin, {kind: hall, width: 34, depth: 118, height: 3}]], built: "about 450 to 530",
+   text: "One of the largest churches of its age, 179 metres long with its forecourt, beside the harbour. It was given to Leonidas and his companions. A coin found here shows that it was still in use in the middle of the 7th century.", wiki: "de:Lechaion-Basilika", also: [Lechaeum]}
+- {id: lechaion-fountain, name: Roman fountain house, at: [37.93017, 22.89713], turn: 343, rank: 3, evidence: excavated,
+   shape: {kind: portico, width: 46, depth: 14, height: 7, columns: 10, porch: [40, 5]}, phases: [[60, 400, whole]], built: "Roman",
+   text: "A large fountain on the slope above the harbour of Lechaion.", wiki: Lechaeum}
+- {id: lechaion-stoa, name: Storehouses of Lechaion, at: [37.93275, 22.88960], turn: 350, rank: 3, evidence: inferred,
+   shape: {kind: sheds, width: 90, depth: 28, height: 6, count: 6}, phases: [[550 BCE, 146 BCE, whole], [20, 480, whole]], built: "estimate",
+   text: "Storehouses and ship sheds stood around the basins of the harbour. Where exactly is a guess.", wiki: Lechaeum}
+- {id: lechaion-ship, name: Merchant ship, at: [37.93215, 22.88800], turn: 80, rank: 3, evidence: inferred,
+   shape: {kind: ship, width: 7, depth: 24, height: 4, masts: 1}, phases: [[500 BCE, 146 BCE, whole], [1, 500, whole]], built: "shows how the harbour was used",
+   text: "A trading ship in the inner harbour.", wiki: Lechaeum}
+- {id: kenchreai-isis, name: Sanctuary of Isis, at: [37.88225, 22.99290], turn: 60, rank: 1, evidence: excavated,
+   shape: {kind: court, width: 30, depth: 22, height: 6, porch: 5, ground: marble}, phases: [[90, 375, whole], [1965, now, ruin]], built: "1st to 4th century",
+   text: "Rooms at the root of the southern mole, perhaps the temple of Isis in which Apuleius ends his novel. Over a hundred pictures in coloured glass lay here in their crates when an earthquake drowned the place in the 4th century.", wiki: Kechries}
+- {id: kenchreai-basilica, name: Church of Kenchreai, at: [37.88215, 22.99262], turn: 240, rank: 3, evidence: excavated,
+   shape: {kind: church, width: 14, depth: 26, height: 9, brick: true}, phases: [[450, 620, whole], [1965, now, ruin, {kind: hall, width: 14, depth: 26, height: 2}]], built: "5th century (estimate)",
+   text: "An early Christian church by the southern mole. Part of it now lies under water.", wiki: Kechries}
+- {id: kenchreai-aphrodite, name: Building at the northern mole, at: [37.88385, 22.99560], turn: 200, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 32, depth: 24, height: 6, yards: [[0, 0, 14, 10]]}, phases: [[60, 550, whole]], built: "1st century (estimate)",
+   text: "A rich house or a sanctuary of Aphrodite at the other end of the harbour.", wiki: Kechries}
+- {id: kenchreai-stores, name: Storehouses of Kenchreai, at: [37.88300, 22.99215], turn: 85, rank: 3, evidence: inferred,
+   shape: {kind: sheds, width: 60, depth: 14, height: 5, count: 5}, phases: [[20, 520, whole]], built: "1st century (estimate)",
+   text: "Rows of rooms on the water's edge, probably for goods from the East.", wiki: Kechries}
+- {id: kenchreai-ship, name: Ship from the East, at: [37.88265, 22.99470], turn: 120, rank: 3, evidence: inferred,
+   shape: {kind: ship, width: 7, depth: 25, height: 4, masts: 1}, phases: [[1, 520, whole]], built: "shows how the harbour was used",
+   text: "A trading ship in the harbour of Kenchreai.", wiki: Kechries}
+- {id: isthmia-archaic, name: Early temple of Poseidon, at: [37.91573, 22.99301], turn: 87, rank: 2, evidence: excavated,
+   shape: {kind: greek, width: 14, depth: 40, step: 0.4, column: 5, front: 7, side: 19, stone: poros}, phases: [[660 BCE, 475 BCE, whole]], built: "7th century BCE",
+   text: "One of the first Greek temples with walls of stone, perhaps with wooden columns around it. It burned down between 480 and 470 BCE.", wiki: Temple_of_Isthmia}
+- {id: isthmia-temple, name: Temple of Poseidon at Isthmia, at: [37.91573, 22.99301], turn: 87, rank: 1, evidence: excavated,
+   shape: {kind: greek, width: 23, depth: 53.5, step: 1.2, column: 7.4, front: 6, side: 13, stone: poros, painted: true}, phases: [[450 BCE, 390 BCE, whole], [390 BCE, 370 BCE, ruin], [370 BCE, 400, whole], [1952, now, ruin, {kind: hall, width: 23, depth: 53.5, height: 1.6}]], built: "about 465 to 440 BCE",
+   text: "The temple of the sea god, at the heart of the Isthmian Games. It burned in 390 BCE, while the Spartan king Agesilaus camped here, and was repaired. In 196 BCE Flamininus had the freedom of the Greeks proclaimed at the games.", wiki: "Isthmia_(sanctuary)", also: [Temple_of_Isthmia, Titus_Quinctius_Flamininus]}
+- {id: palaimonion, name: Palaimonion, at: [37.91533, 22.99331], turn: 90, rank: 2, evidence: excavated,
+   shape: {kind: tholos, diameter: 10, height: 9, columns: 11}, phases: [[130, 400, whole], [1955, now, ruin, {kind: block, width: 9, depth: 9, height: 1.6, style: plaster}]], built: "2nd century",
+   text: "A round temple over the supposed grave of the boy Palaimon or Melikertes, in whose honour the games were held in the myth.", wiki: Melicertes}
+- {id: isthmia-theatre, name: Theatre of Isthmia, at: [37.91660, 22.99430], turn: 20, rank: 2, evidence: excavated,
+   shape: {kind: cavea, diameter: 62, height: 10, orchestra: 20, angle: 190, stage: [30, 7, 7]}, phases: [[400 BCE, 146 BCE, whole], [60, 400, whole], [1959, now, ruin]], built: "about 400 BCE",
+   text: "The contests in music were held here. Nero sang in it in 67.", wiki: Isthmia_(sanctuary)}
+- {id: isthmia-baths, name: Baths of Isthmia, at: [37.91721, 22.99363], turn: 9, rank: 3, evidence: excavated,
+   shape: {kind: baths, width: 42, depth: 40, height: 11}, phases: [[160, 410, whole], [1972, now, ruin]], built: "2nd century",
+   text: "Roman baths with heated halls. The largest mosaic in one colour of the eastern Mediterranean covers the floor of the great hall.", wiki: "Isthmia_(sanctuary)"}
+- {id: isthmia-stadium, name: Stadium of the Isthmian Games, at: [37.91390, 22.99290], turn: 40, rank: 2, evidence: inferred,
+   shape: {kind: stade, length: 200, width: 60, height: 7, track: [27, 181]}, phases: [[330 BCE, 146 BCE, early], [50, 400, early], [400, now, grass]], built: "4th century BCE",
+   text: "The later stadium lay in a hollow south-east of the temple and is still buried. The first one ran right beside the temple. Its line here is an estimate.", wiki: Isthmian_Games}
+- {id: isthmia-fortress, name: Byzantine fortress, at: [37.91744, 22.99588], turn: 0, rank: 2, evidence: standing,
+   shape: {kind: fort, wall: 7, towers: [[37.91830, 22.99480, 8, 9], [37.91838, 22.99560, 8, 9], [37.91832, 22.99650, 8, 9], [37.91790, 22.99700, 8, 9], [37.91735, 22.99712, 8, 9], [37.91665, 22.99690, 8, 9], [37.91660, 22.99600, 8, 9], [37.91672, 22.99500, 8, 9], [37.91745, 22.99470, 8, 9]], square: true}, phases: [[420, 1460, whole], [1460, now, whole, {kind: fort, wall: 2, towers: [[37.91830, 22.99480, 8, 3], [37.91838, 22.99560, 8, 2.5], [37.91832, 22.99650, 8, 3], [37.91790, 22.99700, 8, 2.5], [37.91735, 22.99712, 8, 4], [37.91665, 22.99690, 8, 3], [37.91660, 22.99600, 8, 2.5], [37.91672, 22.99500, 8, 3], [37.91745, 22.99470, 8, 3]], square: true}]], built: "408 to 450",
+   text: "The largest fort of the Hexamilion, with an area of 2.7 hectares and 19 towers, of which half are drawn. Its northern gate was the formal entrance to the Peloponnese.", wiki: Hexamilion_wall}
+- {id: diolkos-quay, name: Quay of the Diolkos, at: [37.94975, 22.96130], turn: 300, rank: 1, evidence: excavated,
+   shape: {kind: platform, width: 30, depth: 10, height: 0.8, colour: stone}, phases: [[600 BCE, 60, whole], [1956, now, whole, {kind: platform, width: 18, depth: 6, height: 0.6, colour: stone}]], built: "about 600 BCE",
+   text: "The western end of the paved track on which ships and goods were hauled across the Isthmus. It is 3.4 to 6 metres wide, with two grooves about 1.6 metres apart. Waves from the canal have washed much of it away.", wiki: Diolkos}
+- {id: solomos-quarry, name: Quarries of Examilia, at: [37.89802, 22.94058], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: basin, width: 180, depth: 90, height: 2, dry: true}, phases: [[650 BCE, 600, whole]], built: "from the 7th century BCE on",
+   text: "Pits from which the soft, pale limestone of Corinth was cut. It was traded widely across the Aegean.", wiki: Ancient_Corinth}
+- {id: perachora, name: Heraion of Perachora, at: [38.02815, 22.85230], turn: 85, rank: 2, evidence: excavated,
+   shape: {kind: greek, width: 10, depth: 31, step: 0.6, column: 5.6, front: 6, side: 12, stone: poros, around: false}, phases: [[520 BCE, 146 BCE, whole], [1930, now, ruin, {kind: hall, width: 10, depth: 31, height: 1.5}]], built: "6th century BCE",
+   text: "A sanctuary of Hera on the cape across the gulf, in the land of Corinth. The first temple was from about 800 BCE.", wiki: Heraion_of_Perachora}
+- {id: kleonai-temple, name: Temple of Herakles at Kleonai, at: [37.81758, 22.77143], turn: 100, rank: 2, evidence: excavated,
+   shape: {kind: greek, width: 10, depth: 16, step: 0.6, column: 5.6, front: 4, side: 6, stone: poros, around: false}, phases: [[250 BCE, 390, whole], [390, now, ruin, {kind: hall, width: 10, depth: 16, height: 2}]], built: "Hellenistic",
+   text: "Remains of a temple in the town of Kleonai, very likely the one of Herakles that Diodorus mentions.", wiki: "de:Kleonai", also: ["Cleonae_(Argolis)"]}
+- {id: tenea-mausoleum, name: Roman tomb at Tenea, osm: w1128017767, turn: 4, rank: 3, evidence: excavated,
+   shape: {kind: block, width: 12, depth: 12, height: 6, style: brick}, phases: [[100, 500, whole], [2018, now, ruin, {kind: hall, width: 12, depth: 12, height: 3}]], built: "Roman",
+   text: "A tomb by the road of Tenea, a town that was said to have been founded by captives from Troy. Proof of where it lay was found only in 2018.", wiki: Tenea}
+
+# Late antiquity, Byzantium and the Franks
+- {id: kraneion-basilica, name: Kraneion Basilica, at: [37.90456, 22.89480], turn: 276, rank: 2, evidence: excavated,
+   shape: {kind: church, width: 24, depth: 62, height: 13, brick: true}, phases: [[510, 700, whole], [700, now, ruin, {kind: hall, width: 24, depth: 62, height: 3}]], built: "6th century",
+   text: "A church of the 6th century in the suburb outside the eastern gate, where Pausanias saw a grove of cypresses.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/about-the-excavations-1/history-timeline", also: ["https://www.theoi.com/Text/Pausanias2A.html"]}
+- {id: kodratos-basilica, name: Basilica of Saint Kodratos, at: [37.91243, 22.88319], turn: 269, rank: 3, evidence: excavated,
+   shape: {kind: church, width: 24, depth: 44, height: 12, brick: true}, phases: [[510, 700, whole], [1961, now, ruin, {kind: hall, width: 24, depth: 44, height: 2}]], built: "6th century",
+   text: "A church north of the city, named after the martyr Kodratos.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/about-the-excavations-1/history-timeline", also: [Ancient_Corinth, "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"]}
+- {id: skoutela-basilica, name: Skoutela Basilica, at: [37.91672, 22.86774], turn: 262, rank: 3, evidence: excavated,
+   shape: {kind: church, width: 24, depth: 60, height: 12, brick: true}, phases: [[520, 700, whole], [2000, now, ruin, {kind: hall, width: 24, depth: 60, height: 2}]], built: "6th century",
+   text: "One of the churches that rose in the fields around the shrunken city.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/about-the-excavations-1/history-timeline"}
+- {id: bema-church, name: Church on the Bema, at: [37.90516, 22.88026], turn: 250, rank: 2, evidence: excavated,
+   shape: {kind: crossed, width: 9, depth: 16, height: 7, dome: 4, top: 12}, phases: [[950, 1450, whole]], built: "10th century (estimate)",
+   text: "In the Middle Ages a church stood on the platform where Paul is said to have faced the governor.", wiki: "de:Korinth_(antike_Stadt)", also: [Ancient_Corinth]}
+- {id: saint-john, name: Monastery of Saint John, at: [37.90522, 22.87934], turn: 247, rank: 2, evidence: excavated,
+   shape: {kind: court, width: 46, depth: 48, height: 5, porch: 5}, phases: [[1050, 1400, whole]], built: "11th century (estimate)",
+   text: "A monastery over the western end of the old forum.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+- {id: saint-john-church, name: Church of Saint John, at: [37.90532, 22.87925], turn: 247, rank: 2, evidence: excavated,
+   shape: {kind: crossed, width: 9, depth: 15, height: 7, dome: 4, top: 11}, phases: [[1050, 1930, whole]], built: "11th century (estimate)",
+   text: "The plan of 1829 shows it among the fields west of the village.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+- {id: peirene-church, name: Chapel at Peirene, at: [37.90570, 22.88057], turn: 246, rank: 3, evidence: excavated,
+   shape: {kind: hall, width: 5, depth: 8, height: 4.5, apse: true}, phases: [[1000, 1500, whole]], built: "Byzantine",
+   text: "A small church in the court of the old fountain, where people were also buried.", wiki: "fi:Peirenen_lähde"}
+- {id: byzantine-church-north, name: Byzantine church, at: [37.90696, 22.87873], turn: 262, rank: 3, evidence: excavated,
+   shape: {kind: crossed, width: 7.3, depth: 12.6, height: 6, dome: 3.4, top: 9.5}, phases: [[1050, 1600, whole], [1600, 1900, ruin, {kind: hall, width: 7.3, depth: 12.6, height: 4}]], built: "Byzantine",
+   text: "A small church below Temple Hill.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+- {id: silk-works, name: Workshops of the Byzantine town, at: [37.90530, 22.88075], turn: 340, rank: 2, evidence: inferred,
+   shape: {kind: domus, width: 34, depth: 16, height: 5, yards: [[-8, 0, 8, 7], [8, 0, 8, 7]]}, phases: [[1050, 1147, whole], [1150, 1210, whole]], built: "11th century",
+   text: "In the 11th and 12th centuries Corinth was known for its silk. In 1147 the Normans carried its silk weavers off to Palermo. The place of the looms is not known, and these rooms stand for them.", wiki: Ancient_Corinth, also: ["de:Korinth_(antike_Stadt)"]}
+- {id: frankish-unit-1, name: Frankish quarter, at: [37.90453, 22.87853], turn: 88, rank: 2, evidence: excavated,
+   shape: {kind: domus, width: 28, depth: 35, height: 6, yards: [[0, 0, 13, 16]]}, phases: [[1260, 1330, whole], [1330, 1400, ruin], [1990, now, ruin]], built: "13th century",
+   text: "Buildings around courts beside the ruins of Temple E, from the time when the princes of Achaea held Corinth.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece", also: [Principality_of_Achaea]}
+- {id: frankish-unit-2, name: Frankish church and court, at: [37.90485, 22.87860], turn: 261, rank: 3, evidence: excavated,
+   shape: {kind: hall, width: 9, depth: 20, height: 7, apse: true}, phases: [[1260, 1330, whole], [1330, 1400, ruin], [1990, now, ruin]], built: "13th century",
+   text: "The church of the Frankish quarter.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece", also: [Principality_of_Achaea]}
+- {id: frankish-unit-5, name: Frankish house, at: [37.90435, 22.87850], turn: 16, rank: 3, evidence: excavated,
+   shape: {kind: domus, width: 32, depth: 14, height: 6, yards: [[4, 0, 10, 6]]}, phases: [[1270, 1330, whole], [1330, 1400, ruin]], built: "13th century",
+   text: "A house on the south side of the Frankish quarter.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece", also: [Principality_of_Achaea]}
+
+# The Ottoman town, the village and New Corinth
+- {id: bey-palace, name: Palace of Kiamil Bey, at: [37.91150, 22.88045], turn: 0, rank: 1, evidence: excavated,
+   shape: {kind: palace, width: 60, depth: 42, height: 9, courts: 1, wing: 11, storey: 4, colour: plaster, roof: tiles}, phases: [[1740, 1821, whole], [1821, 1860, ruin]], built: "18th century (estimate)",
+   text: "The seat of the beys of Corinth, on the edge of the terrace. It burned in April 1821, during the first siege of Acrocorinth. The plan of 1829 marks its ruins.", wiki: "el:Πολιορκία_του_Ακροκορίνθου", also: ["https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"]}
+- {id: bey-tower, name: Tower of the bey, at: [37.91138, 22.88112], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: tower, side: 7, height: 13, stone: true}, phases: [[1740, 1821, whole], [1821, 1900, whole, {kind: tower, side: 7, height: 7, stone: true}]], built: "18th century (estimate)",
+   text: "The plan of 1829 shows it standing in the ruins of the palace.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+- {id: bey-bath, name: Bath of Kiamil Bey, at: [37.91141, 22.88060], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: cairene, width: 5.4, depth: 13, height: 4.5, domes: [{at: [0, 1], diameter: 4, top: 7}]}, phases: [[1740, now, whole]], built: "18th century (estimate)",
+   text: "A small bath of the palace that still stands.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+- {id: bey-stair, name: Stair of the bey's garden, at: [37.91082, 22.87994], turn: 317, rank: 3, evidence: standing,
+   shape: {kind: steps, width: 10, depth: 24, height: 8}, phases: [[1700, now, whole]], built: "Venetian or Ottoman",
+   text: "A stair down the cliff to the springs called the Baths of Aphrodite.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+- {id: square-mosque, name: Mosque on the square, at: [37.90696, 22.88096], turn: 340, rank: 2, evidence: inferred,
+   shape: {kind: mosque, width: 13, depth: 13, height: 8, dome: 10, top: 14, minarets: [{at: [-8, 4], height: 24}]}, phases: [[1600, 1821, whole]], built: "17th century (estimate)",
+   text: "The main mosque by the bazaar. The plan of 1829 shows a large building here that served as church and prison.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+- {id: north-mosque, name: Ruined mosque in the north, at: [37.91015, 22.88145], turn: 330, rank: 3, evidence: inferred,
+   shape: {kind: mosque, width: 11, depth: 11, height: 7, dome: 8.5, top: 12, minarets: [{at: [-7, 3], height: 20}]}, phases: [[1650, 1821, whole], [1821, 1860, ruin, {kind: hall, width: 11, depth: 11, height: 7}]], built: "17th century (estimate)",
+   text: "Marked as a ruined mosque on the plan of 1829.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+- {id: south-mosque, name: Mosque of Hadji Mustafa, at: [37.90136, 22.87858], turn: 330, rank: 3, evidence: inferred,
+   shape: {kind: mosque, width: 11, depth: 11, height: 7, dome: 8.5, top: 12, minarets: [{at: [-7, 3], height: 20}]}, phases: [[1650, 1821, whole], [1821, 1860, ruin, {kind: hall, width: 11, depth: 11, height: 7}]], built: "17th century (estimate)",
+   text: "The mosque of the southern quarter, a ruin by 1829.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+- {id: hadji-mustafa, name: Fountain of Hadji Mustafa, at: [37.90056, 22.87762], turn: 11, rank: 3, evidence: standing,
+   shape: {kind: hall, width: 16, depth: 5, height: 4, face: arches}, phases: [[1650, now, whole]], built: "Ottoman (estimate)",
+   text: "A fountain at the foot of Acrocorinth, in the quarter of the same name.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+- {id: agia-paraskevi, name: Agia Paraskevi, at: [37.90561, 22.87336], turn: 280, rank: 3, evidence: standing,
+   shape: {kind: hall, width: 8, depth: 14, height: 5.5, apse: true}, phases: [[1700, now, whole]], built: "18th century (estimate)",
+   text: "A chapel in the western quarter, already on the plan of 1829.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+- {id: agios-athanasios, name: Agios Athanasios, at: [37.90662, 22.87870], turn: 253, rank: 3, evidence: standing,
+   shape: {kind: hall, width: 7.2, depth: 13, height: 5, apse: true}, phases: [[1700, 1950, whole]], built: "18th century (estimate)",
+   text: "A chapel beside the ruins of the Greek market halls.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+- {id: venetian-aqueduct, name: Venetian aqueduct bridge, osm: w1115921023, turn: 345, rank: 3, evidence: standing,
+   shape: {kind: hall, width: 52, depth: 2.4, height: 6, face: arches}, phases: [[1690, now, whole]], built: "1687 to 1715 (estimate)",
+   text: "Arches across the bed of a stream west of the city, from the short years of Venetian rule.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece"}
+- {id: capodistrian-school, name: School of Kapodistrias, at: [37.90625, 22.87949], turn: 71, rank: 3, evidence: excavated,
+   shape: {kind: hall, width: 24, depth: 10, height: 6}, phases: [[1831, 1900, whole]], built: "about 1830",
+   text: "A village school from the time of Ioannis Kapodistrias, the first governor of Greece, built on Temple Hill.", wiki: "https://www.ascsa.edu.gr/excavations/ancient-corinth/digital-corinth/maps-gis-data-and-archaeological-data-for-corinth-and-greece", also: [Ioannis_Kapodistrias]}
+- {id: dormition, name: Church of the Dormition, osm: w234738579, turn: 273, rank: 2, evidence: standing,
+   shape: {kind: crossed, width: 13, depth: 21, height: 9, dome: 6, top: 15}, phases: [[1935, now, whole]], built: "after the earthquake of 1928 (estimate)",
+   text: "The parish church on the square of Ancient Corinth.", wiki: Ancient_Corinth}
+- {id: corinth-museum, name: Archaeological Museum, osm: r1982381, turn: 346, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 6, wall: plaster, roof: tiles}, phases: [[1932, now, whole]], built: "1932",
+   text: "The finds of the American excavations. Thieves robbed it in 1990. 274 of the pieces were traced to the USA and came back about ten years later.", wiki: Archaeological_Museum_of_Ancient_Corinth}
+- {id: xenia, name: Xenia pavilion, osm: w1376355495, turn: 177, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 5, wall: plaster, roof: flat}, phases: [[1961, now, whole]], built: "about 1960 (estimate)",
+   text: "A small house of the state's tourist hotels beside the ancient theatre.", wiki: Ancient_Corinth}
+- {id: saint-paul, name: Cathedral of Saint Paul, osm: w258949877, turn: 220, rank: 1, evidence: standing,
+   shape: {kind: crossed, width: 30, depth: 46, height: 17, dome: 13, top: 30}, phases: [[1936, now, whole]], built: "after the earthquake of 1928 (estimate)",
+   text: "The cathedral of New Corinth, named after the apostle who wrote two letters to the church of the old city.", wiki: "Corinth_(modern_city)"}
+- {id: old-cathedral, name: First church of New Corinth, at: [37.93832, 22.92813], turn: 220, rank: 3, evidence: inferred,
+   shape: {kind: church, width: 16, depth: 28, height: 11}, phases: [[1870, 1928, whole], [1928, 1935, ruin, {kind: hall, width: 16, depth: 28, height: 8}]], built: "19th century (estimate)",
+   text: "The new town surely had a church before the earthquake of 1928. Its place and shape here are guesses.", wiki: "Corinth_(modern_city)"}
+- {id: saint-nicholas, name: Church of Saint Nicholas, osm: w366096508, turn: 220, rank: 3, evidence: standing,
+   shape: {kind: crossed, width: 16, depth: 36, height: 11, dome: 7, top: 19}, phases: [[1950, now, whole]], built: "20th century (estimate)",
+   text: "A church in the east of New Corinth.", wiki: "Corinth_(modern_city)"}
+- {id: courthouse, name: Courthouse, osm: w365551288, turn: 310, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, roof: tiles}, phases: [[1935, now, whole]], built: "20th century (estimate)",
+   text: "The court of the region of Corinthia, near the harbour.", wiki: "Corinth_(modern_city)"}
+- {id: city-hall, name: City hall, osm: w216992769, turn: 310, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 11, wall: plaster, roof: flat}, phases: [[1960, now, whole]], built: "20th century (estimate)",
+   text: "The town hall of New Corinth.", wiki: "Corinth_(municipality)"}
+- {id: folklore-museum, name: Folklore Museum, osm: w366139503, turn: 300, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: plaster, roof: tiles}, phases: [[1980, now, whole]], built: "20th century (estimate)",
+   text: "Costumes and tools of the Corinthia, near the harbour.", wiki: Historical_and_Folklore_Museum_of_Corinth}
+- {id: old-station, name: Old railway station, osm: w365561294, turn: 325, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 8, wall: plaster, roof: tiles}, phases: [[1930, now, whole]], built: "on the line of 1885",
+   text: "The narrow railway from Piraeus to Patras, opened between 1884 and 1887, stopped here. Fast trains use the new station outside the town since 2005.", wiki: Piraeus–Patras_railway, also: ["Corinth_railway_station_(old)"]}
+- {id: new-station, name: Corinth station, osm: w309450216, turn: 350, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 7, wall: glass, roof: flat}, phases: [[2005, now, whole]], built: "2005",
+   text: "The station of the suburban trains from Athens, outside the town.", wiki: Corinth_railway_station}
+- {id: isthmus-station, name: Isthmus station, osm: w1073961250, turn: 30, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 6, wall: plaster, roof: tiles}, phases: [[1890, now, whole]], built: "19th century (estimate)",
+   text: "A stop of the old railway beside its bridge over the canal. No train calls any more.", wiki: "Piraeus,_Athens_and_Peloponnese_Railways"}
+- {id: loutraki-station, name: Old station of Loutraki, osm: w1073920923, turn: 357, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 5, wall: plaster, roof: tiles}, phases: [[1953, now, whole]], built: "20th century (estimate)",
+   text: "The end of a branch line for the guests of the spa.", wiki: Loutraki}
+- {id: loutraki-spa, name: Baths of Loutraki, osm: w233481291, turn: 206, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 8, wall: plaster, roof: tiles}, phases: [[1935, now, whole]], built: "after the earthquake of 1928",
+   text: "A bath house over warm springs that the Romans already knew. The town grew around them from 1847 on.", wiki: Loutraki}
+- {id: isthmia-museum, name: Museum of Isthmia, osm: w733387853, turn: 344, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 5, wall: plaster, roof: flat}, phases: [[1978, now, whole]], built: "1970s",
+   text: "Finds from Isthmia and Kenchreai, among them the glass pictures from the drowned harbour.", wiki: Isthmia_(sanctuary)}
+- {id: diogenes-statue, name: Diogenes and Alexander, osm: w366795674, turn: 300, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 5}, phases: [[1990, now, whole]], built: "recent (estimate)",
+   text: "Asked for a wish by Alexander, Diogenes only wanted him to step out of his sun. The two are said to have met at Corinth.", wiki: Diogenes_and_Alexander}
+- {id: melagavi-light, name: Melagavi lighthouse, osm: w367051938, turn: 240, rank: 3, evidence: standing,
+   shape: {kind: spire, diameter: 4, height: 16, cap: dome, stone: white}, phases: [[1897, now, whole]], built: "19th century (estimate)",
+   text: "The light on the cape above the Heraion of Perachora.", wiki: Heraion_of_Perachora}

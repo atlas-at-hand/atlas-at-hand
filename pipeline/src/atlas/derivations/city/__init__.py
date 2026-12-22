@@ -6,6 +6,7 @@ Each city is a package of its own beside this one, with its hand-written files i
 - index.json: landmarks with the recipes they are drawn from, walls, bridges, aqueducts, streets, names, the stages of
   the city's story, its population, and where the other files are (web/src/city/model.ts)
 - ground.webp and inner.webp: heights (ground.py)
+- ground-before.webp: the heights before people changed the land itself, for a city that has them (corinth/water.py)
 - cover.webp: from when until when the ground was built on
 - land.webp: the water, and today's parks and fields
 - fields.webp: the fields of each age, for a city that has them (fields.py)
@@ -111,7 +112,8 @@ def publish(root: Path, records: list[SourceRecord], parts: dict, *, title: str,
     index = {
         "id": city.id, "name": title, "lat": city.lat, "lon": city.lon, "half": place.HALF, "inner": place.INNER, "first_year": city.first,
         "ground": f"{city.id}/ground.webp", "inner_ground": f"{city.id}/inner.webp", "cover": f"{city.id}/cover.webp", "land": f"{city.id}/land.webp",
-        "step": city.step, "low": city.low, **({"base": city.base} if city.base else {}), **({"datum": city.datum} if city.datum else {}), "tile": TILE,
+        "step": city.step, "low": city.low, **({"base": city.base} if city.base else {}), **({"datum": city.datum} if city.datum else {}),
+        **({"inner_at": list(city.fine)} if city.fine != (0.0, 0.0) else {}), "tile": TILE,
         **parts, "tiles": [{**t, "path": f"{city.id}/tiles/{t['path']}"} for t in parts["tiles"]],
         "stages": [{**s, "year": place.year(s["year"])} for s in place.content("stages")],
         "population": [{**p, "year": place.year(p["year"])} for p in place.content("population")],

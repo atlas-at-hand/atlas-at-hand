@@ -36,6 +36,8 @@ class City:
     # Metres between two codes of the heights (ground.py). 16 bits of 2 cm span 1,310 m; a coarser step lets a city
     # among high mountains keep its peaks.
     step: float = 0.02
+    # The middle of the finer ground, in metres east and north of the city's, where the place that needs it lies off the middle.
+    fine: tuple[float, float] = (0.0, 0.0)
 
     @property
     def content(self) -> Path:
@@ -425,6 +427,9 @@ CAHOKIA = City("cahokia", 38.6500, -90.0900, first=600, low=90.0, base=125.0)
 # to the south-west, does not fit. The plain lies 3 to 8 m above the sea and the mound of Ur rises to about 20 m. The story begins
 # with the village of the Ubaid time. The finer ground in the middle holds none of the mound, whose cells are 20 m wide.
 UR = City("ur", 30.9800, 46.1400, first=-4499)
+# The citadel, on its hill between the covered markets and the plain of the Quwayq. The river's gardens, the villages around the city, and the
+# springs of Hailan in the north, whose water an aqueduct brought to it, all lie on its ground. The city lies about 390 m up.
+ALEPPO = City("aleppo", 36.1990, 37.1600, first=-2499, low=200.0, base=390.0)
 
 # Two and a half kilometres north of the Great Enclosure, so that the hill, the valley and the Great Enclosure lie on the finer ground in the
 # middle, and Lake Mutirikwe with its dam in the north-east, the road to Masvingo in the north-west and the hills around on the rest.
@@ -480,6 +485,41 @@ NINEVEH = City("nineveh", 36.3550, 43.1500, first=-5999, low=100.0, base=230.0)
 # Climiti hills in the north-west to some 400 m. Its story begins with the villages of the first farmers.
 SYRACUSE = City("syracuse", 37.0790, 15.2660, first=-5499)
 
+# Between the ancient town and New Corinth, so that ancient Corinth, Acrocorinth, the harbour of Lechaion and most of today's town lie on the
+# finer ground in the middle, and the Isthmus with its canal, Isthmia, Kenchreai, Loutraki and Cleonae on the rest. Its story begins with
+# the first farmers. Acrocorinth rises to 575 m and the hills of Gerania to almost 1,070 m inside the square.
+CORINTH = City("corinth", 37.9130, 22.8980, first=-6499)
+
+# In the plain of Argos, so that Mycenae in the north and Nafplio with Palamidi 19 km south of it both lie on the ground, with Argos,
+# Tiryns, Midea and Lerna. The finer ground lies in the north, under Mycenae and the Heraion of Argos.
+MYCENAE = City("mycenae", 37.6500, 22.7600, first=-5999, fine=(300.0, 7200.0))
+
+# Between the palace on the hill of Kephala and Candia's walls, so that the palace and its town lie on the finer ground in the middle, and
+# Heraklion with its harbour, Poros-Katsambas and Amnisos on the coast, Mount Juktas (811 m), Archanes and Anemospilia on the rest. It all
+# lies east of 25.0 E, where the stored tile of heights begins. The story begins with the farmers of about 7000 BCE.
+KNOSSOS = City("knossos", 35.3100, 25.1550, first=-6999)
+
+# At the mouth of the Miami River, so that the whole bay with Miami Beach and Key Biscayne to Cape Florida, Coral Gables, Hialeah's
+# race track and the airport lie on its ground, and downtown, Overtown, Brickell and the islands of the causeways on the finer
+# ground in the middle. Its story begins with the village of the Tequesta. No ground is higher than about 7 m.
+MIAMI = City("miami", 25.7750, -80.1950, first=-499)
+
+# Between Sultan Kala and Gyaur Kala, so that both, Erk Kala and most of Abdullah Khan Kala lie on the finer ground in the middle, and Bayramaly, the
+# canals, the villages and the edge of the sands on the rest. The Bronze Age town of Gonur, further north, is beyond it. The plain lies about
+# 230 m up. The story begins with Cyrus.
+MERV = City("merv", 37.6600, 62.1800, first=-539, low=100.0, base=230.0)
+
+# Between the two temple quarters, so that Eanna, the Anu district, the whole city wall and today's village of al-Warka lie on the finer ground
+# in the middle, and the plain on every side, with the small tells, the old beds of the Euphrates and al-Khidhr on today's river in the south, on
+# the rest. The plain lies about 5 to 10 m above the sea and the mounds of Uruk rise to some 25 m. The story begins with the villages of the
+# Ubaid time.
+URUK = City("uruk", 31.3150, 45.6380, first=-4999)
+
+# South-east of the ruins, so that all of Uxmal with its wall lies on the finer ground in the middle, and the causeway of 18 km by Nohpat to
+# Kabah and its arch, and Santa Elena beyond the hills, on the rest. Muna, 14 km to the north, lies beyond it. The plain at the foot of the
+# Puuc hills lies some 40 m up and the hills reach about 180 m. Its story begins with the first villages.
+UXMAL = City("uxmal", 20.3450, -89.7530, first=-499, base=50.0)
+
 # By the Piazza del Campo, so that the whole walled city on its three ridges lies on the finer ground, and Monteriggioni 12 km to the
 # north-west, the field of Montaperti in the east, the charterhouse of Pontignano, Belcaro and the clay hills of the Crete on the rest.
 # The city lies about 320 m up, the Arbia in the south-east at 160 and the Montagnola in the west above 600.
@@ -489,7 +529,7 @@ SIENA = City("siena", 43.3180, 11.3310, first=-899, base=300.0)
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
 
-# Half the side of the ground, and of the finer ground in the middle, in metres.
+# Half the side of the ground, and of the finer ground in the middle, or around the city's `fine`, in metres.
 HALF, INNER = 13_000.0, 3_200.0
 # A year that never comes, for what still stands. It fits the 16 bits the map stores.
 NOW = 9_999

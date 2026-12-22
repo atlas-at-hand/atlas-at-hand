@@ -16,12 +16,12 @@ type Flat = readonly [number, number];
 const DARK = S.dark;
 const THATCH: Surface = { material: MATERIAL.thatch, colour: [156, 132, 90] };
 /** The upper walls of a Puuc house: small cut stones set as lattice and frets, painted or bare. */
-const MOSAIC: Surface = { material: MATERIAL.carved, colour: [176, 92, 70], a: 1.2, b: 0 };
-const BARE_MOSAIC: Surface = { material: MATERIAL.carved, colour: [158, 151, 133], a: 1.2, b: 0 };
+export const MOSAIC: Surface = { material: MATERIAL.carved, colour: [176, 92, 70], a: 1.2, b: 0 };
+export const BARE_MOSAIC: Surface = { material: MATERIAL.carved, colour: [158, 151, 133], a: 1.2, b: 0 };
 const BONE: Surface = { material: MATERIAL.plain, colour: [222, 214, 196] };
 
-const lived = (look: Look) => look === 'whole' || look === 'early';
-const skinOf = (look: Look, colour: 'red' | 'white' | 'stone' = 'white'): Skin => SKINS[lived(look) ? colour : 'stone'];
+export const lived = (look: Look) => look === 'whole' || look === 'early';
+export const skinOf = (look: Look, colour: 'red' | 'white' | 'stone' = 'white'): Skin => SKINS[lived(look) ? colour : 'stone'];
 /** A stair of the northern pyramids climbs at 45 degrees. landmarks.py has the same. */
 const RUN = 1;
 
@@ -334,7 +334,7 @@ export function caracol(out: Solids, { width, depth, base, upper, diameter, heig
 }
 
 /** A face of the rain god Chaac in stone mosaic, with its long curled nose, on a wall that looks along `side` (0 is the front). */
-function mask(out: Solids, x: number, y: number, side: 0 | 1 | 2 | 3, low: number, size: number, face: Surface, eyes: Surface): void {
+export function mask(out: Solids, x: number, y: number, side: 0 | 1 | 2 | 3, low: number, size: number, face: Surface, eyes: Surface): void {
   const [dx, dy] = ([[0, 1], [1, 0], [0, -1], [-1, 0]] as const)[side];
   const flat = side % 2;
   const part = (across: number, away: number, wide: number, deep: number, from: number, to: number, surface: Surface) => {

@@ -15,6 +15,8 @@ houses of the country.
 
 from __future__ import annotations
 
+from collections.abc import Callable
+
 import numpy as np
 import shapely
 from shapely.geometry.base import BaseGeometry
@@ -96,9 +98,10 @@ def block_years(found: list[shapely.Polygon], middles: np.ndarray, known: np.nda
 
 
 def lined(found: list[shapely.Polygon], reached: np.ndarray, today: list[Building], zones: dict, cleared: list[tuple[BaseGeometry, int, int]],
-          open_: BaseGeometry, seed: int = 1781) -> list[Building]:
+          open_: BaseGeometry, seed: int = 1781, looks: Callable[..., Building] | None = None, filled: np.ndarray | None = None) -> list[Building]:
     """Houses along the edges of the blocks the city reached, before today's buildings or where none stand. `zones` are
-    prepared."""
+    prepared. Another city gives its own `looks`, called as `house`, and its own share of lots `filled` by each year."""
+    looks, filled = looks or house, FILLED if filled is None else filled
     core = zones["core"]
     parks = prep(open_)
     shapes = np.array([b.shape for b in today])
@@ -127,7 +130,7 @@ def lined(found: list[shapely.Polygon], reached: np.ndarray, today: list[Buildin
                     first = year + (int(own.integers(0, 6)) if dense else int(own.integers(0, 14)))
                     # Early on most lots were gardens, vineyards and corrals, built on as the town filled.
                     lots.append(shape)
-                    firsts.append(max(first, int(np.interp(own.random(), FILLED[:, 1], FILLED[:, 0]))))
+                    firsts.append(max(first, int(np.interp(own.random(), filled[:, 1], filled[:, 0]))))
                     kinds.append(dense)
         if not lots:
             return []
@@ -162,19 +165,19 @@ def lined(found: list[shapely.Polygon], reached: np.ndarray, today: list[Buildin
                 end = int(beside[i])
             else:
                 end = int(own.integers(*EMPTIED[0 if dense else 1]))
-            out += _lot(shape, first, min(end, int(ends[i])), dense, zones, own)
+            out += _lot(shape, first, min(end, int(ends[i])), dense, zones, own, looks)
         return out
 
     return [b for part_ in spread(laid, 96) for b in part_]
 
 
-def _lot(shape: shapely.Polygon, start: int, end: int, dense: bool, zones: dict, rng: np.random.Generator) -> list[Building]:
+def _lot(shape: shapely.Polygon, start: int, end: int, dense: bool, zones: dict, rng: np.random.Generator, looks: Callable[..., Building]) -> list[Building]:
     """One house after another on a lot until `end`."""
     out = []
     lasts = LASTS[0 if dense else 1]
     while end - start >= 4:
         until = end if end - start < lasts[1] else start + int(rng.integers(*lasts))
-        out.append(house(shape, start, until, dense, zones, rng))
+        out.append(looks(shape, start, until, dense, zones, rng))
         start = until
     return out
 
