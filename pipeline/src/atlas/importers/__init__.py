@@ -148,6 +148,7 @@ from atlas.importers import (
     osm_florida,
     usgs_3dep_miami,
     miami_dade_buildings,
+    microsoft_buildings,
     noaa_shorelines_miami,
 )
 
@@ -250,6 +251,7 @@ DOWNLOADS = {
     osm_lithuania.SOURCE_ID: osm_lithuania.DOWNLOADS,
     osm_henan.SOURCE_ID: osm_henan.DOWNLOADS,
     **overture.DOWNLOADS,
+    **microsoft_buildings.DOWNLOADS,
     plateau.SOURCE_ID: plateau.DOWNLOADS,
     plateau_kyoto.SOURCE_ID: plateau_kyoto.DOWNLOADS,
     sahara_edge.SOURCE_ID: sahara_edge.DOWNLOADS,

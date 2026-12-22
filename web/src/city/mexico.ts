@@ -27,9 +27,11 @@ const WORN_FLOOR: Surface = { material: MATERIAL.plain, colour: [192, 172, 140] 
 /** The red volcanic stone of the colonial city, its grey chiluca, plaster and ochre. */
 export const TEZONTLE: Surface = { material: MATERIAL.blocks, colour: [134, 72, 58] };
 const CHILUCA: Surface = { material: MATERIAL.blocks, colour: [196, 188, 172] };
-const FACES: Record<'tezontle' | 'stone' | 'plaster' | 'ochre' | 'andesite', Surface> = {
+const FACES: Record<'tezontle' | 'stone' | 'plaster' | 'ochre' | 'andesite' | 'cantera', Surface> = {
   tezontle: TEZONTLE, stone: CHILUCA, plaster: tinted(S.plaster, [226, 212, 186]), ochre: { material: MATERIAL.plain, colour: [214, 168, 104] },
   andesite: { material: MATERIAL.blocks, colour: [138, 124, 110] },
+  // The green stone of Oaxaca.
+  cantera: { material: MATERIAL.blocks, colour: [172, 178, 148] },
 };
 /** The churches of Cusco are of andesite all over, their domes too, and their lanterns whitewashed. */
 const ANDES_DOME: Surface = { material: MATERIAL.blocks, colour: [150, 136, 120] };

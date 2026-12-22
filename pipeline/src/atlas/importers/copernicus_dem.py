@@ -42,7 +42,7 @@ TILES = ("N40_00_E028", "N40_00_E029", "N41_00_E028", "N41_00_E029",  # Istanbul
          "N35_00_E129",  # Gyeongju
          "N14_00_E100",  # Ayutthaya
          "N13_00_E103",  # Angkor
-         "N31_00_E035",  # Jerusalem
+         "N31_00_E035",  # Jerusalem and Hebron
          "N31_00_E029",  # Alexandria
          "N45_00_E012",  # Venice
          "N37_00_W005",  # Córdoba

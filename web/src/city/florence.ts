@@ -15,6 +15,8 @@ const PANELS: Surface = { ...S.marble, colour: [206, 206, 190] };
 const GREEN: Surface = { ...S.marble, colour: [116, 134, 114] };
 /** Bare brick and stone, where the marble never came. */
 const ROUGH: Surface = { ...S.brick, colour: [168, 136, 100] };
+/** The red-brown brick of Siena, for the churches and palaces there (siena.ts). */
+export const MATTONE: Surface = { ...S.brick, colour: [172, 112, 82] };
 const RED: Surface = { ...S.tiles, colour: [174, 92, 66] };
 const DARK = S.dark;
 
@@ -187,31 +189,32 @@ function merlons(out: Solids, x: number, y: number, width: number, depth: number
  * one and merlons around its top, and a `tower` at metres right and ahead of its middle, `side` wide, up to its gallery at
  * `height` and to the point of its belfry at `top`. `plain` leaves the merlons out.
  */
-export function comune(out: Solids, { width, depth, height, tower, gallery = false, plain = false, court }: Of<'comune'>): void {
-  const wall = patterned(PIETRAFORTE, MATERIAL.windows, 5, height * 0.29);
+export function comune(out: Solids, { width, depth, height, tower, gallery = false, plain = false, court, brick = false }: Of<'comune'>): void {
+  const skin = brick ? MATTONE : PIETRAFORTE;
+  const wall = patterned(skin, MATERIAL.windows, 5, height * 0.29);
   const crown = gallery ? height * 0.84 : height;
   out.box(0, 0, width, depth, -3, crown, wall, gallery ? null : S.tiles);
   if (gallery) {
-    out.box(0, 0, width + 2.4, depth + 2.4, crown - 1.6, crown, patterned(PIETRAFORTE, MATERIAL.arcade, 1.6, 1.6), PIETRAFORTE);
-    out.box(0, 0, width + 2.4, depth + 2.4, crown, height, patterned(PIETRAFORTE, MATERIAL.windows, 4, height - crown), S.tiles);
+    out.box(0, 0, width + 2.4, depth + 2.4, crown - 1.6, crown, patterned(skin, MATERIAL.arcade, 1.6, 1.6), skin);
+    out.box(0, 0, width + 2.4, depth + 2.4, crown, height, patterned(skin, MATERIAL.windows, 4, height - crown), S.tiles);
   }
   const over = gallery ? 2.4 : 0;
-  if (!plain) merlons(out, 0, 0, width + over, depth + over, height, PIETRAFORTE, 1.7);
+  if (!plain) merlons(out, 0, 0, width + over, depth + over, height, skin, 1.7);
   if (court) out.box(court[0], court[1], court[2], court[3], height, height + 0.15, DARK);
   if (!tower) return;
   const { at: [x, y], side, height: high, top } = tower;
-  const stone = patterned(PIETRAFORTE, MATERIAL.blocks, 0, 0);
+  const stone = patterned(skin, MATERIAL.blocks, 0, 0);
   const point = top ?? high;
   out.box(x, y, side, side, gallery || !plain ? 0 : -3, high - (top ? 4.5 : 0), stone, S.paving);
-  if (!top) return merlons(out, x, y, side, side, high, PIETRAFORTE, 1.2);
+  if (!top) return merlons(out, x, y, side, side, high, skin, 1.2);
   // The gallery around the tower, the open belfry on four round pillars, and its pyramid.
-  out.box(x, y, side + 2.6, side + 2.6, high - 5.6, high - 4.5, patterned(PIETRAFORTE, MATERIAL.arcade, 1.3, 1.1), PIETRAFORTE);
+  out.box(x, y, side + 2.6, side + 2.6, high - 5.6, high - 4.5, patterned(skin, MATERIAL.arcade, 1.3, 1.1), skin);
   out.box(x, y, side + 2.6, side + 2.6, high - 4.5, high, stone, S.paving);
-  merlons(out, x, y, side + 2.6, side + 2.6, high, PIETRAFORTE, 1.3, true);
+  merlons(out, x, y, side + 2.6, side + 2.6, high, skin, 1.3, true);
   const belfry = (point - high) * 0.62;
   for (const [px, py] of rectangle(x, y, side * 0.62, side * 0.62)) out.round(px, py, high, high + belfry, side * 0.1, side * 0.1, stone, 8);
-  out.box(x, y, side * 0.9, side * 0.9, high + belfry, high + belfry + 1.8, PIETRAFORTE);
-  merlons(out, x, y, side * 0.9, side * 0.9, high + belfry + 1.8, PIETRAFORTE, 0.9, true);
+  out.box(x, y, side * 0.9, side * 0.9, high + belfry, high + belfry + 1.8, skin);
+  merlons(out, x, y, side * 0.9, side * 0.9, high + belfry + 1.8, skin, 0.9, true);
   const [low, ring] = [high + belfry + 1.8, rectangle(x, y, side * 0.66, side * 0.66)];
   ring.forEach((from, i) => out.triangle([...from, low], [...ring[(i + 1) % 4]!, low], [x, y, point], S.lead));
 }
@@ -315,9 +318,10 @@ function cupola(out: Solids, x: number, y: number, low: number, across: number, 
  * wide, and a front of patterned marble, of plaster or stone, or left rough as most were. `tower` stands at metres right
  * and ahead of its middle, with a pyramid on it, and `dome` over the nave at a share of its depth from the middle.
  */
-export function toscana(out: Solids, { width, depth, height, transept, front = 'rough', tower, dome, open }: Of<'toscana'>): void {
+export function toscana(out: Solids, { width, depth, height, transept, front = 'rough', tower, dome, open, brick = false }: Of<'toscana'>): void {
+  const [bare, stone] = brick ? [MATTONE, MATTONE] : [ROUGH, PIETRAFORTE];
   const nave = open ? width : width * 0.46;
-  const wall = patterned(ROUGH, MATERIAL.windows, 7, height * 0.5);
+  const wall = patterned(bare, MATERIAL.windows, 7, height * 0.5);
   const top = height * 0.86;
   if (!open) {
     out.box(0, 0, width, depth, -3, height * 0.46, wall, null);
@@ -329,15 +333,15 @@ export function toscana(out: Solids, { width, depth, height, transept, front = '
       for (const y of [-depth / 2, depth / 2]) {
         const [p, q] = (y > 0) === (side > 0) ? [far, near] : [near, far];
         const rise = (x: number) => (x === near ? height * 0.6 : height * 0.46);
-        out.quad([p, y, height * 0.46], [q, y, height * 0.46], [q, y, rise(q)], [p, y, rise(p)], ROUGH);
+        out.quad([p, y, height * 0.46], [q, y, height * 0.46], [q, y, rise(q)], [p, y, rise(p)], bare);
       }
     }
   }
-  out.box(0, 0, nave, depth, open ? -3 : height * 0.44, top, wall, null).gable(0, 0, nave, depth, top, height - top, S.tiles, ROUGH, 0.5);
+  out.box(0, 0, nave, depth, open ? -3 : height * 0.44, top, wall, null).gable(0, 0, nave, depth, top, height - top, S.tiles, bare, 0.5);
   if (transept) {
     const deep = nave * 0.95;
     const y = -depth / 2 + deep * 0.75;
-    out.box(0, y, transept, deep, -3, top, wall, null).gableAcross(0, y, transept, deep, top, height - top, S.tiles, ROUGH, 0.5);
+    out.box(0, y, transept, deep, -3, top, wall, null).gableAcross(0, y, transept, deep, top, height - top, S.tiles, bare, 0.5);
     out.box(0, y - deep * 0.8, transept * 0.9, deep * 0.6, -3, height * 0.55, wall, S.tiles);
   }
   const y = depth / 2 + 0.6;
@@ -374,9 +378,10 @@ export function toscana(out: Solids, { width, depth, height, transept, front = '
   if (dome) cupola(out, 0, dome.along * depth, height * 0.5, dome.diameter, dome.drum, dome.top, S.plaster);
   if (tower) {
     const { x, y: ahead, side, height: high, top: point = high * 1.18 } = tower;
-    out.box(x, ahead, side, side, -3, high * 0.72, patterned(PIETRAFORTE, MATERIAL.blocks, 0, 0), null);
-    out.box(x, ahead, side, side, high * 0.72, high, patterned(PIETRAFORTE, MATERIAL.openArcade, side / 2, high * 0.12), null);
+    out.box(x, ahead, side, side, -3, high * 0.72, patterned(stone, MATERIAL.blocks, 0, 0), null);
+    out.box(x, ahead, side, side, high * 0.72, high, patterned(stone, MATERIAL.openArcade, side / 2, high * 0.12), null);
     out.box(x, ahead, side * 1.08, side * 1.08, high - 0.5, high, S.travertine);
+    if (point <= high) return merlons(out, x, ahead, side * 1.08, side * 1.08, high, stone, 1.1);
     const ring = rectangle(x, ahead, side, side);
     ring.forEach((from, i) => out.triangle([...from, high], [...ring[(i + 1) % 4]!, high], [x, ahead, point], S.tiles));
   }

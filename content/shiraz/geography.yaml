@@ -1,0 +1,197 @@
+# The rivers, the walls, the quarters and the villages of Shiraz through time. Places are latitude and longitude. The city wall follows the streets that
+# ring the old city today, through the crossings that still have the names of Karim Khan's six gates. An article gives it a length of a little
+# more than a farsang, and here it is 6.8 km long. Pascal Coste's plan of 1840 shows the same irregular round of walls and towers. The first walls,
+# the suburbs, the shares of built land and the villages are estimates and can be wrong by a hundred metres or more.
+
+# The plain that the river, the springs and the qanats water, between the ridges.
+valley: [[29.69900, 52.45400], [29.69900, 52.47400], [29.68500, 52.48300], [29.67000, 52.49300], [29.65600, 52.50000], [29.64100, 52.50900], [29.63700, 52.52000], [29.63750, 52.53300], [29.63400, 52.54500], [29.63250, 52.55800], [29.62600, 52.56700], [29.61700, 52.57700], [29.60800, 52.58800], [29.59500, 52.60100], [29.58400, 52.61400], [29.58200, 52.63000], [29.58500, 52.66000], [29.58400, 52.67450], [29.50000, 52.67450], [29.50000, 52.47200], [29.52000, 52.46900], [29.54200, 52.47400], [29.53800, 52.49500], [29.53000, 52.52000], [29.52700, 52.55000], [29.53500, 52.55900], [29.54600, 52.55400], [29.55700, 52.53500], [29.57000, 52.51000], [29.57600, 52.48700], [29.58700, 52.46700], [29.60200, 52.45300], [29.62000, 52.44800], [29.64000, 52.45600], [29.66000, 52.45700]]
+# Where the orchards and vineyards stand thickest: between the city and Qasr al-Dasht.
+middle: [29.63300, 52.51500]
+
+river:
+  # The Khoshk, the Dry River, runs only after rain and in the wet months. It is drawn with a narrow stream of this many metres at all dates. The key keeps the
+  # name of the code it uses (damascus/river.py). The river Chenar Rahdar in the south-west and Nahr-e Azam are drawn on today's lines too. Today's
+  # straight bed below the city is used at all dates, which is wrong for the past. The ravines in the hills are left out.
+  barada: {names: [Khoshk River], width: 13}
+  widths: {river: 7, canal: 4, stream: 4, ditch: 3}
+  covered: 1950
+  # Today's ponds came after this year, a guess.
+  ponds_from: 1965
+  canals:
+    # The stream of Rokn al-Dawla, from a qanat in the north down the gorge to the meadow of Mosalla. Its course and the year it was covered are estimates.
+    - {name: Ab-e Rokni, from: 950, to: 1950, width: 3, points: [[29.67900, 52.55250], [29.66600, 52.56100], [29.65400, 52.56750], [29.64400, 52.56500], [29.63900, 52.56330], [29.63420, 52.56170], [29.63080, 52.55980], [29.62700, 52.55990], [29.62380, 52.55800]]}
+
+walls:
+  # The walled place on the hill of Qasr-e Abu Nasr, along the edge of the site in OpenStreetMap, and what is left of it.
+  - {name: Walls of Qasr-e Abu Nasr, from: -150, to: 750, width: 4, height: 8, surface: earth, towers: 60, tower: [9, 9, 2], around: [29.58452, 52.62480], parts: &abunasr [[[29.58339, 52.62291], [29.58449, 52.62406], [29.58594, 52.62475], [29.58598, 52.62565], [29.58515, 52.62668], [29.58465, 52.62644], [29.58399, 52.62584], [29.58316, 52.62455], [29.58304, 52.62364], [29.58339, 52.62291]]]}
+  - {name: Ruined walls of Qasr-e Abu Nasr, from: 750, to: now, width: 3, height: 1.2, surface: earth, around: [29.58452, 52.62480], parts: *abunasr}
+  # The first wall, of some time after 1000, restored about 1105 and by later rulers. It had twelve gates in the city's best days. Its line, taken as that of
+  # the later wall, its height and its towers are estimates.
+  - {name: First city wall, from: 1010, to: 1744, width: 5, height: 8, surface: earth, towers: 60, tower: [8, 8, 2], around: [29.61000, 52.54400],
+     parts: &gaps [[[29.61942, 52.55037], [29.61830, 52.55130], [29.61640, 52.55225], [29.61380, 52.55290], [29.61250, 52.55345], [29.61129, 52.55415]], [[29.61110, 52.55422], [29.60920, 52.55470], [29.60650, 52.55480], [29.60380, 52.55400], [29.60150, 52.55350], [29.60046, 52.55209]], [[29.60038, 52.55189], [29.59980, 52.54900], [29.60000, 52.54560], [29.60048, 52.54291]], [[29.60056, 52.54271], [29.60200, 52.54070], [29.60450, 52.53790], [29.60700, 52.53530], [29.60899, 52.53328]], [[29.60916, 52.53323], [29.61080, 52.53380], [29.61380, 52.53580], [29.61617, 52.53764]], [[29.61632, 52.53779], [29.61800, 52.54000], [29.61960, 52.54280], [29.62040, 52.54560], [29.62020, 52.54830], [29.61954, 52.55019]]]}
+  # Karim Khan's wall with its moat. Agha Mohammad Khan pulled it down about 1792.
+  - {name: Walls of Karim Khan, from: 1767, to: 1792, width: 6, height: 11, surface: brick, towers: 42, tower: [9, 9, 2], merlons: 3, ditch: 12, around: [29.61000, 52.54400], parts: *gaps}
+  # The lower wall of earth that travellers of the 19th century describe and Coste draws. The years of its building and its end are estimates.
+  - {name: Wall of the Qajars, from: 1800, to: 1925, width: 3.5, height: 6, surface: earth, towers: 55, tower: [7, 7, 1], around: [29.61000, 52.54400], parts: *gaps}
+
+aqueducts: []
+bridges:
+  # The bridge beside the shrine, built under the Buyids and renewed in 1771. Its size is that of the bridge on today's map.
+  - {name: Bridge of Ali ibn Hamza, from: 970, to: now, at: [29.62146, 52.55185], bearing: 32, length: 62, width: 11, surface: brick, span: 9, clear: 4}
+bridge_years: {}
+
+# The Arabs, the Seljuks, Timur, the Safavids, the Afghans, Nader Shah and the earthquake of 1853: houses changed with each.
+turns: [641, 1062, 1195, 1393, 1504, 1724, 1744, 1853]
+# The bazaars, from the Friday Mosque to the Isfahan gate, and the lane of the Black Stone to the Kazerun gate. Houses stand closest along them.
+spines:
+  - [[29.60806, 52.54491], [29.61116, 52.54588], [29.61342, 52.54570], [29.61545, 52.54724], [29.61753, 52.54879], [29.61950, 52.55030]]
+  - [[29.60906, 52.53320], [29.61000, 52.53560], [29.61176, 52.53770], [29.61230, 52.54160], [29.61200, 52.54580]]
+# The cisterns and pools of the quarters, laid out by rule. Their places and years are estimates.
+pools: {every: 270, dug: [1000, 1650], filled: [1930, 1975]}
+
+# Towns and quarters with the share of their lots that were built on in each year. Between two years the share runs
+# straight. A place belongs to the first quarter that holds it. `style` is how their houses looked (samarkand/fabric.py).
+# All shares are estimates.
+towns:
+  - {name: Qasr-e Abu Nasr, style: sogdian, walled: true, lot: 260, ruins: [800, 1950], levels: [[-510, 0.18], [-330, 0.2], [-150, 0.4], [300, 0.55], [560, 0.75], [641, 0.7], [700, 0.35], [760, 0.05], [800, 0]],
+     area: [[29.58352, 52.62312], [29.58449, 52.62422], [29.58582, 52.62486], [29.58584, 52.62558], [29.58510, 52.62648], [29.58407, 52.62572], [29.58328, 52.62447], [29.58318, 52.62366]]}
+  # The city inside its wall. It grew from a small town by the Friday Mosque. The falls are the hard years after 1100, the famine and epidemic after 1287,
+  # Timur, the Afghans, Nader Shah, the 1820s and the earthquake of 1853.
+  - {name: Old city, style: old, walled: true, slack: 1, levels: [[691, 0], [693, 0.06], [835, 0.14], [894, 0.28], [950, 0.5], [1000, 0.72], [1062, 0.66], [1150, 0.5], [1195, 0.44], [1258, 0.7], [1286, 0.72], [1300, 0.55], [1350, 0.75], [1393, 0.7], [1504, 0.78], [1610, 0.92], [1667, 0.92], [1670, 0.8], [1722, 0.86], [1725, 0.55], [1742, 0.62], [1745, 0.36], [1766, 0.6], [1779, 0.78], [1800, 0.66], [1821, 0.6], [1831, 0.4], [1852, 0.58], [1854, 0.24], [1870, 0.62], [1890, 0.8], [1920, 0.88]],
+     area: &city [[29.61950, 52.55030], [29.61830, 52.55130], [29.61640, 52.55225], [29.61380, 52.55290], [29.61250, 52.55345], [29.61120, 52.55420], [29.60920, 52.55470], [29.60650, 52.55480], [29.60380, 52.55400], [29.60150, 52.55350], [29.60040, 52.55200], [29.59980, 52.54900], [29.60000, 52.54560], [29.60050, 52.54280], [29.60200, 52.54070], [29.60450, 52.53790], [29.60700, 52.53530], [29.60906, 52.53320], [29.61080, 52.53380], [29.61380, 52.53580], [29.61625, 52.53770], [29.61800, 52.54000], [29.61960, 52.54280], [29.62040, 52.54560], [29.62020, 52.54830]]}
+  # The town that Adud al-Dawla built for his soldiers in the south. It was soon left. Its place, outline and end are estimates.
+  - {name: Kard Fana Khusraw, style: old, slack: 1, levels: [[971, 0], [973, 0.42], [985, 0.6], [1005, 0.35], [1050, 0.06], [1080, 0]],
+     area: &camp [[29.59250, 52.53950], [29.59280, 52.54950], [29.58700, 52.55050], [29.58350, 52.54650], [29.58500, 52.53900]]}
+  # The few houses outside the gates, most of them before the siege of 1723.
+  - {name: Suburbs, style: old, levels: [[930, 0], [980, 0.1], [1060, 0.05], [1258, 0.07], [1400, 0.05], [1600, 0.2], [1722, 0.2], [1725, 0.03], [1775, 0.06], [1792, 0.02], [1890, 0.03], [1935, 0.05]],
+     area: [[29.62600, 52.54400], [29.62350, 52.55800], [29.61400, 52.56150], [29.60200, 52.56050], [29.59500, 52.55400], [29.59400, 52.54000], [29.60300, 52.53200], [29.61200, 52.52600], [29.62100, 52.53100]]}
+
+# Villages of the plain, at the places of today's quarters and villages of the same names, with the share of their lots built on in each year.
+# Their sizes and all shares are guesses. The city has reached many of them since 1960.
+villages:
+  - {name: "Qasr al-Dasht", at: [29.648, 52.49534], radius: 420, levels: &old [[-509, 0.03], [0, 0.06], [700, 0.12], [1000, 0.28], [1200, 0.25], [1300, 0.2], [1600, 0.35], [1724, 0.28], [1745, 0.15], [1775, 0.3], [1831, 0.18], [1883, 0.3], [1930, 0.38], [1960, 0.45]]}
+  - {name: "Abiverdi", at: [29.63866, 52.51586], radius: 260, levels: *old}
+  - {name: "Mahmudiyeh", at: [29.67209, 52.49173], radius: 240, levels: *old}
+  - {name: "Ma'ali Abad", at: [29.68129, 52.47148], radius: 260, levels: *old}
+  - {name: "Dinakan", at: [29.69804, 52.47457], radius: 240, levels: *old}
+  - {name: "Koshan", at: [29.663, 52.476], radius: 240, levels: *old}
+  - {name: "Podnak", at: [29.57693, 52.60142], radius: 260, levels: *old}
+  - {name: "Deh Pialeh", at: [29.56883, 52.55928], radius: 250, levels: *old}
+  - {name: "Kushk-e Meydan", at: [29.56711, 52.54722], radius: 230, levels: *old}
+  - {name: "Mianrud", at: [29.56554, 52.49169], radius: 240, levels: *old}
+  - {name: "Adelabad", at: [29.57976, 52.51079], radius: 240, levels: *old}
+  - {name: "Darki", at: [29.60223, 52.50795], radius: 240, levels: *old}
+  - {name: "Saadi", at: [29.62204, 52.57773], radius: 280, levels: &saadi [[1250, 0.03], [1292, 0.1], [1400, 0.25], [1640, 0.2], [1775, 0.3], [1831, 0.2], [1900, 0.35], [1960, 0.45]]}
+  - {name: "Fazlabad", at: [29.57883, 52.577], radius: 220, levels: *old}
+  - {name: "Sharifabad", at: [29.57221, 52.60958], radius: 220, levels: *old}
+  - {name: "Hosseinabad", at: [29.58492, 52.61814], radius: 230, levels: *old}
+  - {name: "Dast-e Khezr", at: [29.58122, 52.63687], radius: 230, levels: *old}
+  - {name: "Torkan", at: [29.56208, 52.62806], radius: 220, levels: *old}
+  - {name: "Kushkak", at: [29.56266, 52.65894], radius: 220, levels: *old}
+  - {name: "Shorghan", at: [29.56282, 52.65096], radius: 200, levels: *old}
+  - {name: "Mah-e Firuzan", at: [29.56997, 52.66115], radius: 230, levels: *old}
+  - {name: "Eqbalabad", at: [29.56064, 52.671], radius: 220, levels: *old}
+  - {name: "Gerdkhun", at: [29.54285, 52.65912], radius: 220, levels: *old}
+  - {name: "Vazirabad", at: [29.5367, 52.62258], radius: 220, levels: *old}
+  - {name: "Sahlabad", at: [29.55756, 52.61559], radius: 220, levels: *old}
+  - {name: "Dudman", at: [29.52455, 52.58864], radius: 230, levels: *old}
+  - {name: "Soltanabad", at: [29.53209, 52.54466], radius: 250, levels: *old}
+  - {name: "Jaresqan", at: [29.50965, 52.54528], radius: 220, levels: *old}
+  - {name: "Koruni", at: [29.53361, 52.5039], radius: 240, levels: *old}
+  - {name: "Khatunak", at: [29.53088, 52.51719], radius: 220, levels: *old}
+  - {name: "Mahmudabad", at: [29.52776, 52.48462], radius: 220, levels: *old}
+  - {name: "Jamalabad", at: [29.51027, 52.4899], radius: 220, levels: *old}
+  - {name: "Kafri", at: [29.504, 52.4853], radius: 220, levels: *old}
+  - {name: "Shapurjan", at: [29.53403, 52.469], radius: 220, levels: *old}
+  - {name: "Bajgah", at: [29.71917, 52.58965], radius: 230, levels: *old}
+  - {name: "Gachi", at: [29.503, 52.56152], radius: 210, levels: *old}
+
+# The ground with houses by each year, for today's buildings. The first is the old city inside its wall. The new town west and north of it
+# grew along Zand Street from the 1930s. The outlines are drawn by hand and are approximate. Outside them satellites say when the ground was built on.
+later:
+  - year: 1920
+    areas:
+      - *city
+  - year: 1938
+    areas:
+      - [[29.61650, 52.53700], [29.61600, 52.53000], [29.61950, 52.52700], [29.62350, 52.52900], [29.62450, 52.54000], [29.62300, 52.54900], [29.62050, 52.54900], [29.62040, 52.54560], [29.61960, 52.54280]]
+  - year: 1956
+    areas:
+      - [[29.63100, 52.51500], [29.63350, 52.52600], [29.63100, 52.54300], [29.62900, 52.55700], [29.62100, 52.55900], [29.60400, 52.55950], [29.59700, 52.55300], [29.59700, 52.54000], [29.60600, 52.53000], [29.61500, 52.52000], [29.62200, 52.51500]]
+  - year: 1966
+    areas:
+      - [[29.64000, 52.50700], [29.63600, 52.55700], [29.62300, 52.57800], [29.60700, 52.56800], [29.59000, 52.55900], [29.58800, 52.53500], [29.60000, 52.51500], [29.61600, 52.49800], [29.63000, 52.49600]]
+
+# Grounds without ordinary houses, in the years they were kept open. They are paved, or bare earth, unless `paved` is false.
+squares:
+  # The great square before the citadel, where Karim Khan's guns stood. Its outline is an estimate.
+  - {name: Square before the citadel, from: 1766, to: now, area: [[29.61835, 52.54470], [29.61880, 52.54560], [29.61815, 52.54655], [29.61760, 52.54645], [29.61700, 52.54560], [29.61745, 52.54575]]}
+  # The court between the two shrines.
+  - {name: Court of Shah Cheragh, from: 1344, to: now, area: [[29.60952, 52.54363], [29.60925, 52.54425], [29.60868, 52.54390], [29.60895, 52.54330]]}
+  # The ground of the Báb's house, paved as a square some years after its destruction.
+  - {name: Square on the site of the Báb's house, from: 1981, to: now, area: [[29.61240, 52.54070], [29.61240, 52.54096], [29.61210, 52.54096], [29.61210, 52.54070]]}
+  # The old graveyard of Mosalla around Hafez's tomb.
+  - {name: Graveyard of Mosalla, paved: false, from: 1390, to: 1930, area: [[29.62750, 52.55780], [29.62680, 52.55930], [29.62480, 52.55800], [29.62560, 52.55650]]}
+
+# Gardens, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  # Gardens on both sides of the avenue from the gorge to the bridge, as travellers of the 17th century saw them. Their outlines are estimates.
+  - {name: Gardens west of the avenue, spread: 190, from: 1610, to: 1935, area: [[29.63420, 52.55980], [29.62300, 52.55150], [29.62420, 52.54900], [29.63500, 52.55600]]}
+  - {name: Gardens east of the avenue, spread: 190, from: 1610, to: 1935, area: [[29.63330, 52.56120], [29.62250, 52.55400], [29.62120, 52.55680], [29.62480, 52.56060], [29.63180, 52.56400]]}
+  - {name: Jahan-Nama, spread: 170, from: 1340, to: now, area: [[29.62849, 52.55694], [29.62743, 52.55889], [29.62922, 52.56014], [29.63026, 52.55821]]}
+  - {name: Delgosha, spread: 170, from: 1350, to: now, area: [[29.61878, 52.57288], [29.61780, 52.57403], [29.61890, 52.57525], [29.61988, 52.57686], [29.62098, 52.57573]]}
+  - {name: Eram, spread: 180, from: 1800, to: now, area: [[29.63598, 52.52308], [29.63397, 52.52566], [29.63413, 52.52584], [29.63356, 52.52655], [29.63513, 52.52840], [29.63784, 52.52511], [29.63762, 52.52448]]}
+  - {name: Afif-Abad, spread: 190, from: 1600, to: now, area: [[29.62296, 52.49600], [29.61982, 52.49810], [29.62131, 52.50101], [29.62293, 52.49990], [29.62362, 52.49966], [29.62449, 52.49883]]}
+  - {name: Nazar, spread: 150, from: 1766, to: 1935, area: [[29.61700, 52.54320], [29.61560, 52.54420], [29.61500, 52.54520], [29.61620, 52.54640], [29.61690, 52.54560], [29.61640, 52.54480]]}
+  - {name: Nazar, spread: 150, from: 1935, to: now, area: [[29.61592, 52.54414], [29.61571, 52.54451], [29.61556, 52.54440], [29.61520, 52.54503], [29.61581, 52.54562], [29.61645, 52.54454]]}
+  - {name: Orange trees of Hafez, spread: 160, from: 1773, to: now, area: [[29.62560, 52.55780], [29.62490, 52.55900], [29.62400, 52.55840], [29.62470, 52.55720]]}
+  - {name: Garden of Saadi, spread: 200, from: 1772, to: now, area: [[29.62252, 52.58129], [29.62114, 52.58211], [29.62199, 52.58410], [29.62344, 52.58323]]}
+  - {name: Haft Tanan, spread: 130, from: 1750, to: now, area: [[29.62850, 52.56175], [29.62830, 52.56210], [29.62905, 52.56290], [29.62930, 52.56255]]}
+  - {name: Naranjestan, spread: 70, from: 1880, to: now, area: [[29.60762, 52.55217], [29.60741, 52.55260], [29.60808, 52.55302], [29.60828, 52.55262]]}
+  - {name: Ilkhani, spread: 110, from: 1840, to: now, area: [[29.61406, 52.53793], [29.61363, 52.53852], [29.61411, 52.53896], [29.61454, 52.53837]]}
+  - {name: Garden of the Throne, spread: 170, from: 1090, to: 1930, area: [[29.63640, 52.54400], [29.63640, 52.54640], [29.63430, 52.54640], [29.63430, 52.54400]]}
+  - {name: Nemazee, spread: 230, from: 1953, to: now, area: [[29.63260, 52.51480], [29.63260, 52.51800], [29.62960, 52.51900], [29.62900, 52.51600]]}
+
+# The main lanes of the city and the roads out of its gates. Those inside follow today's old lanes. The roads outside follow today's main roads
+# or are estimates. They keep their course until asphalt replaces them.
+streets:
+  - {name: Lane of the bazaars, from: 894, to: now, width: 6, surface: earth, points: [[29.60906, 52.54470], [29.61044, 52.54553], [29.61140, 52.54601], [29.61298, 52.54562], [29.61342, 52.54570]]}
+  - {name: Lane to the Isfahan gate, from: 894, to: 1777, width: 7, surface: earth, points: [[29.61342, 52.54570], [29.61545, 52.54724], [29.61753, 52.54879], [29.61950, 52.55030]]}
+  - {name: End of the bazaar at the Isfahan gate, from: 1777, to: now, width: 8, surface: earth, points: [[29.61760, 52.54885], [29.61950, 52.55030]]}
+  - {name: Lane of the Black Stone, from: 894, to: now, width: 5, surface: earth, points: [[29.60906, 52.53320], [29.60960, 52.53500], [29.61040, 52.53650], [29.61176, 52.53770], [29.61280, 52.53860], [29.61450, 52.53840], [29.61625, 52.53770]]}
+  - {name: Lane to the Saadi gate, from: 950, to: 1935, width: 5, surface: earth, points: [[29.61140, 52.54601], [29.61150, 52.54850], [29.61090, 52.55100], [29.61120, 52.55420]]}
+  - {name: Lane to the Qassab-khaneh gate, from: 894, to: 1935, width: 5, surface: earth, points: [[29.60700, 52.54600], [29.60530, 52.54800], [29.60300, 52.55000], [29.60040, 52.55200]]}
+  - {name: Lane to the Shah Da'i gate, from: 950, to: 1935, width: 5, surface: earth, points: [[29.60700, 52.54420], [29.60500, 52.54380], [29.60250, 52.54350], [29.60050, 52.54280]]}
+  - {name: Avenue to the gorge, from: 1610, to: 1935, width: 16, surface: earth, trees: [-10, 10], points: [[29.62185, 52.55215], [29.62450, 52.55400], [29.62850, 52.55680], [29.63250, 52.55960], [29.63520, 52.56170]]}
+  - {name: Road to Istakhr and Isfahan, from: 693, to: 1610, width: 8, surface: earth, points: [[29.61950, 52.55030], [29.62185, 52.55215], [29.62450, 52.55400], [29.62850, 52.55680], [29.63250, 52.55960], [29.63520, 52.56170]]}
+  - {name: Road to the bridge, from: 1610, to: 1935, width: 8, surface: earth, points: [[29.61950, 52.55030], [29.62110, 52.55160]]}
+  - {name: Road through the gorge, from: -509, to: 1950, width: 7, surface: earth, points: [[29.63520, 52.56170], [29.63900, 52.56400], [29.64400, 52.56650], [29.65000, 52.56950], [29.65700, 52.56850], [29.66700, 52.56200], [29.67500, 52.55850], [29.68600, 52.55700], [29.70000, 52.55700], [29.71200, 52.56900], [29.72000, 52.57600], [29.73100, 52.59300]]}
+  - {name: Road to Saadi, from: 1258, to: 1950, width: 6, surface: earth, points: [[29.61120, 52.55420], [29.61400, 52.55900], [29.61700, 52.56500], [29.61900, 52.57200], [29.62130, 52.57900], [29.62220, 52.58220]]}
+  - {name: Road to the lake and Fasa, from: 693, to: 1950, width: 7, surface: earth, points: [[29.60040, 52.55200], [29.58900, 52.56500], [29.57700, 52.57700], [29.56000, 52.59200], [29.54000, 52.60700], [29.52000, 52.62300], [29.50000, 52.63200]]}
+  - {name: Road to the fort in the east, from: -509, to: 1950, width: 6, surface: earth, points: [[29.61120, 52.55420], [29.60700, 52.56600], [29.60000, 52.58000], [29.59200, 52.59700], [29.58500, 52.60800], [29.58050, 52.62000], [29.58050, 52.63500], [29.58300, 52.65400], [29.58300, 52.67300]]}
+  - {name: Road to Firuzabad, from: 693, to: 1950, width: 7, surface: earth, points: [[29.60050, 52.54280], [29.59000, 52.54300], [29.57500, 52.54600], [29.56000, 52.55200], [29.54600, 52.55500], [29.53000, 52.56200], [29.51000, 52.57300], [29.50000, 52.58000]]}
+  - {name: Road to Kazerun, from: 693, to: 1950, width: 7, surface: earth, points: [[29.60906, 52.53320], [29.61000, 52.51800], [29.61200, 52.50000], [29.61500, 52.48000], [29.61750, 52.45500], [29.61780, 52.42900], [29.62300, 52.41200]]}
+  - {name: Road to Qasr al-Dasht, from: 1000, to: 1935, width: 6, surface: earth, points: [[29.61625, 52.53770], [29.62000, 52.53000], [29.62700, 52.51900], [29.63500, 52.50900], [29.64700, 52.49700], [29.66000, 52.48800], [29.67800, 52.47600], [29.69500, 52.46800]]}
+
+# Names on the map.
+quarters:
+  - {name: Khoshk River, at: [29.62640, 52.53500], kind: water, from: -509, to: now}
+  - {name: Ab-e Rokni, at: [29.63080, 52.55980], kind: water, from: 950, to: 1950}
+  - {name: Chenar Rahdar River, at: [29.57400, 52.49600], kind: water, from: -509, to: now}
+  - {name: Tirazzish, at: [29.58452, 52.62480], kind: quarter, from: -509, to: -330}
+  - {name: Kard Fana Khusraw, at: [29.58850, 52.54500], kind: quarter, from: 974, to: 1050}
+  - {name: Mosalla, at: [29.62640, 52.55720], kind: quarter, from: 1300, to: 1930}
+  - {name: Tang-e Allahu Akbar, at: [29.63900, 52.56400], kind: quarter, from: 950, to: now}
+  - {name: Sang-e Siah, at: [29.61000, 52.53600], kind: quarter, from: 1000, to: now}
+  - {name: Sar-e Dozak, at: [29.60641, 52.54200], kind: quarter, from: 1000, to: now}
+  - {name: Lab-e Ab, at: [29.60359, 52.54500], kind: quarter, from: 1000, to: now}
+  - {name: Gowd-e Araban, at: [29.60900, 52.54990], kind: quarter, from: 1000, to: now}
+  - {name: Eshaq Beyg, at: [29.61220, 52.54960], kind: quarter, from: 1500, to: now}
+  - {name: Bala Kaft, at: [29.60600, 52.55350], kind: quarter, from: 1500, to: now}
+  - {name: Meydan-e Shah, at: [29.61430, 52.54030], kind: quarter, from: 1500, to: 1950}
+  - {name: Jewish quarter, at: [29.61030, 52.55150], kind: quarter, from: 1170, to: 1960}
+  - {name: Zand Street, at: [29.62060, 52.53500], kind: quarter, from: 1935, to: now}
+  - {name: Qasr al-Dasht, at: [29.64800, 52.49534], kind: quarter, from: -509, to: now}
+  - {name: Saadi, at: [29.62100, 52.57900], kind: quarter, from: 1292, to: now}
+  - {name: Ma'ali Abad, at: [29.68129, 52.47148], kind: quarter, from: 1000, to: now}
+  - {name: Adelabad, at: [29.58100, 52.51300], kind: quarter, from: 1000, to: now}
