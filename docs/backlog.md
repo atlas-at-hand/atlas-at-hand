@@ -21,6 +21,8 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
    - The biggest: Columbus in 1492, Magellan and Elcano around the world, Vasco da Gama to India, Zheng He, Cook, Marco Polo, Lewis and Clark, Amundsen and Scott.
    - Lesser known: Hanno along Africa, Pytheas to the north, Zhang Qian to the west, Faxian and Xuanzang to India, the Norse to Vinland, Ibn Battuta, the Polynesian voyages, Bering, Barth in the Sahara, Nain Singh in Tibet.
 
+- [ ] **Overgrown ruins drawn whole.** 18 landmarks with the look `grass` look like the whole building, such as `thermae-maiores` in Budapest, `caliphal-baths` in Córdoba, `quay` in Thebes and `nam-giao` in Hue. `Remains` in `web/src/city/ruins.ts` could leave a low mound. *Suggested place.*
+
 ## Priority 3: open to everyone
 
 - [ ] **A draft mark** on content that nobody has checked, with a link to correct it.

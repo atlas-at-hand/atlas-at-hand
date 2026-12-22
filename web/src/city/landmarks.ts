@@ -70,7 +70,7 @@ import { hittite } from './hattusa';
 import { basamento, casa, conduit, corbel, mansard, torre } from './palenque';
 import { harappan, khuhi, thul } from './mohenjo';
 import { octagon, portico, sheds, shrine } from './portico';
-import { ragged } from './ruins';
+import { breaks, ragged, Remains } from './ruins';
 import { cavea, stade } from './seats';
 import { liberty, setback } from './newyork';
 import { circle, dice, oval, rectangle, Solids } from './solids';
@@ -107,7 +107,8 @@ export function addLandmark(out: Solids, landmark: Pick<Landmark, 'at' | 'turn' 
     const shape = phase.shape ?? landmark.shape;
     const { at: [x, y, z], turn } = landmark;
     out.at({ x, y, z, turn: UNTURNED.has(shape.kind) ? 0 : turn });
-    draw(out, shape, phase, landmark);
+    if (breaks(landmark, phase)) draw(new Remains(out, phase.look === 'floor'), shape, { ...phase, look: 'whole' }, landmark);
+    else draw(out, shape, phase, landmark);
   }
 }
 
