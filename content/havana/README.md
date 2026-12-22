@@ -1,6 +1,14 @@
 # Havana
 
-The city of Havana: `uv run atlas derive havana` (about 2 and a half minutes), after fetching `openstreetmap-cuba-2026`, `copernicus-dem-glo-30`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`. OpenStreetMap has nearly every house of the old city, Vedado, Miramar and Marianao, but few in Regla, Guanabacoa, San Miguel del Padrón and the south. `modern.py` lays out houses by rule there, as dense as satellites saw each hectare. Overture Maps may have real outlines there, but its download for Havana stalled, so nobody has looked. Microsoft's own files cover the area but are under CDLA Permissive 2.0, a licence that the atlas has not accepted.
+The city of Havana: `uv run atlas derive havana` (about 3 and a half minutes), after fetching `openstreetmap-cuba-2026`, `microsoft-buildings-havana-2026`, `copernicus-dem-glo-30`, `ghs-built-s-r2023a` and `ghs-built-h-r2023a`.
+
+Today's houses have three sources, and `modern.py` takes them in this order:
+
+1. OpenStreetMap has nearly every house of the old city, Vedado, Miramar and Marianao, but few in Regla, Guanabacoa, San Miguel del Padrón and the south.
+2. Microsoft's outlines, which programs drew from pictures of 2014 to 2024, stand where OpenStreetMap has none (`traced`). Those that share more than an eighth of the smaller one's ground with a mapped house are the same house and are left out, as are those under 30 square metres and those on streets, water, parks and squares. The parts in `zones` are mapped in full and take none. Large ones among many others are rows of houses and are cut into lots.
+3. Houses by rule stand where satellites see built ground and neither source has a house in the hectare or the eight around it (`laid_out`): 285 of them. Where the two have a few houses, the rest of what satellites count as built lies on wharves, at the refinery and in yards of factories, so it is taken for paving.
+
+Microsoft shares its outlines under CDLA Permissive 2.0, whose text must go along with them (`NOTICE.md`).
 
 The middle of the square lies west of the Capitolio, so that the Morro, Vedado, Miramar, the art schools, Regla, Guanabacoa, Cojímar, Alamar and Santa María del Rosario are all inside it.
 

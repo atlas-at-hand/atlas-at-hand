@@ -23,7 +23,7 @@ const top = (out: Solids) => Math.max(...corners(out).map(({ z }) => z));
 
 /** The pipeline writes paths, traces and the towers of castles in metres. The recipes have them as latitudes and longitudes. */
 function placed(shape: Shape): Shape {
-  if (!['ark', 'arg', 'fort', 'sphinxes'].includes(shape.kind)) return shape;
+  if (!['ark', 'arg', 'bazaar', 'fort', 'sphinxes'].includes(shape.kind)) return shape;
   return JSON.parse(JSON.stringify(shape), (key, value) => {
     if (!['path', 'trace', 'towers'].includes(key)) return value;
     const [[lat0, lon0]] = value;
@@ -53,12 +53,35 @@ describe('ruins', () => {
         }
       }
     }
-    // These two tombs were pulled down to the ground in 2012.
-    expect(empty).toEqual(['timbuktu attouaty', 'timbuktu el-micky']);
-    // Mounds, tombs cut into the rock, fountains and gates of the Inca, a core of rubble, platforms of bare stone, a low bridge, steps for foundations, and the vaulted tanks of Carthage.
+    // Earth covered the two courts of Knossos, and the two tombs of Timbuktu were pulled down to the ground in 2012.
+    expect(empty.sort()).toEqual(['knossos palace-court', 'knossos west-court', 'timbuktu attouaty', 'timbuktu el-micky']);
+    // Mounds, tombs cut into the rock, fountains and gates of the Inca, a core of rubble, platforms of bare stone, a low bridge, steps for foundations, the vaulted tanks of Carthage, and the open courts, burial grounds and steps of Knossos.
     expect([...whole].sort()).toEqual([
-      'hypogeum', 'jerusalem ecce-homo', 'kaifeng zhou-bridge', 'minar', 'palmyrene', 'platform', 'rock', 'sheds', 'steps', 'wasi',
+      'hypogeum', 'jerusalem ecce-homo', 'kaifeng zhou-bridge', 'minar', 'minoan', 'palmyrene', 'platform', 'rock', 'sheds', 'steps', 'theatral', 'wasi',
     ]);
+  }, 60_000);
+
+  it('and every other look of every city’s landmarks can be drawn', () => {
+    // One recipe that fails, such as a colour that its shape does not have, leaves its whole city undrawn.
+    const content = new URL('../../../content/', import.meta.url);
+    const failed: string[] = [];
+    for (const city of readdirSync(content)) {
+      const file = new URL(`${city}/landmarks.yaml`, content);
+      if (!existsSync(file)) continue;
+      for (const { id, turn, shape: usual, phases } of parse(readFileSync(file, 'utf8'), { merge: true }) as Recipe[]) {
+        for (const [, , look, own] of phases) {
+          const shape = placed(own ?? usual);
+          // The pipeline makes the trace of such a fort, and the fields of Yayoi.
+          if (shape.kind === 'bastions' || shape.kind === 'tanbo') continue;
+          try {
+            built(shape, look, { turn, own: own !== undefined });
+          } catch (error) {
+            failed.push(`${city} ${id}, ${look}: ${String(error)}`);
+          }
+        }
+      }
+    }
+    expect(failed).toEqual([]);
   }, 60_000);
 
   it('are walls without a roof, broken at different heights, and floors are foundations', () => {

@@ -45,19 +45,19 @@ HAMLETS = (((-4400, -3900, -3500, -3000), 40, (2, 6)), ((-3100, -2700, -2300, -2
            ((1500, 1750, 1900, 1950), 60, (2, 7)), ((1850, 1920, 1965, 1995), 120, (3, 8)))
 
 
-def towns(geography: dict, waters: Waters, closed: BaseGeometry, seed: int = 2112) -> list[Building]:
-    """Every quarter of every age, and the heaps and the feet of walls they left."""
+def towns(geography: dict, waters: Waters, closed: BaseGeometry, seed: int = 2112, *, turns: tuple = TURNS, sacks: tuple = SACKS, sizes: dict = LOTS) -> list[Building]:
+    """Every quarter of every age, and the heaps and the feet of walls they left. Uruk has its own turns, sacks and sizes of lots."""
     entries = geography["towns"]
-    found = [Quarter(q.name, rough(place.area(e["area"]), 6, 90), q.years, q.shares, LOTS[e["style"]], q.slack)
+    found = [Quarter(q.name, rough(place.area(e["area"]), 6, 90), q.years, q.shares, sizes[e["style"]], q.slack)
              for q, e in zip(quarters(entries), entries, strict=True)]
-    SHARED.update(found=found, closed=closed, styles={e["name"]: e["style"] for e in entries}, gardens=geography["gardens"], here=place.here())
+    SHARED.update(found=found, closed=closed, styles={e["name"]: e["style"] for e in entries}, gardens=geography["gardens"], here=place.here(), turns=turns)
     try:
         with ProcessPoolExecutor(min(len(found), worker_count()), mp_context=multiprocessing.get_context("fork")) as pool:
             done = list(pool.map(_quarter, range(len(found)), [seed + i for i in range(len(found))]))
     finally:
         SHARED.clear()
     houses = on_land([house for part in done for house in part], waters)
-    return [*houses, *heaps(houses), *feet(houses, geography["excavated"])]
+    return [*houses, *heaps(houses, sacks), *feet(houses, geography["excavated"])]
 
 
 def _quarter(i: int, seed: int) -> list[Building]:
@@ -66,7 +66,7 @@ def _quarter(i: int, seed: int) -> list[Building]:
         style = SHARED["styles"][quarter.name]
         build = lambda q, shape, start, end, rng: house(style, shape, start, end, rng)  # noqa: E731
         narrow = style in ("city", "early")
-        return laid_out([quarter], SHARED["closed"], SHARED["gardens"], build, turns=TURNS, rng=np.random.default_rng(seed), lot=quarter.lot,
+        return laid_out([quarter], SHARED["closed"], SHARED["gardens"], build, turns=SHARED["turns"], rng=np.random.default_rng(seed), lot=quarter.lot,
                         block=1500 if narrow else 2600 if style == "late" else 3600 if style == "nasiriyah" else 1300,
                         gap=3 if narrow else 6 if style in ("late", "nasiriyah") else 7)
 
@@ -93,7 +93,7 @@ def _lot(b: Building) -> tuple[int, int]:
     return round(middle.x), round(middle.y)
 
 
-def heaps(houses: list[Building]) -> list[Building]:
+def heaps(houses: list[Building], sacks: tuple = SACKS) -> list[Building]:
     """What was left of the houses when the city was sacked, emptied and left, until a new house took the lot."""
     later: dict[tuple[int, int], list[int]] = {}
     for b in houses:
@@ -103,7 +103,7 @@ def heaps(houses: list[Building]) -> list[Building]:
         if b.kind == "hut":
             continue
         rng = np.random.default_rng(b.seed)
-        sack = next(((share, lay) for (first, last), share, lay in SACKS if first <= b.end <= last), None)
+        sack = next(((share, lay) for (first, last), share, lay in sacks if first <= b.end <= last), None)
         if sack is None or rng.random() > sack[0]:
             continue
         end = min([b.end + int(rng.integers(*sack[1])), *(s for s in later[_lot(b)] if s >= b.end)])
@@ -140,6 +140,6 @@ def villages(geography: dict, waters: Waters, closed: BaseGeometry, seed: int = 
     return on_land(out, waters)
 
 
-def farms(valley: BaseGeometry, near: BaseGeometry, waters: Waters, seed: int = 12) -> list[Building]:
+def farms(valley: BaseGeometry, near: BaseGeometry, waters: Waters, seed: int = 12, ages: tuple = HAMLETS) -> list[Building]:
     """Small groups of mud houses among the fields."""
-    return on_land(hamlets(valley, near, Dry(Waters(shapely.Polygon(), [])), seed, HAMLETS), waters)
+    return on_land(hamlets(valley, near, Dry(Waters(shapely.Polygon(), [])), seed, ages), waters)
