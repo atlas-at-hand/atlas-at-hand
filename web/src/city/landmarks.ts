@@ -8,6 +8,7 @@ import { halletoren, kerk, kraan, raadhuis, staakmolen, stadspoort } from './bru
 import { ark, chorminor, darvoza, kalon, samanid, toqi } from './bukhara';
 import { arg, manar } from './herat';
 import { babylonian } from './babylon';
+import { palmyrene } from './palmyra';
 import { bowstring, urns } from './hue';
 import { chinthe, kaunghmu, meru, pahto, pyatthat, stelae, teak, turrets } from './mandalay';
 import { battistero, comune, fiore, giotto, ottagono, PIETRAFORTE, shopbridge, toscana } from './florence';
@@ -308,6 +309,7 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'pahto': return pahto(out, shape, look);
     case 'chinthe': return chinthe(out, shape, look);
     case 'babylonian': return babylonian(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'palmyrene': return palmyrene(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

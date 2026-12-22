@@ -378,6 +378,26 @@ describe('shapes', () => {
     expect(highest({ kind: 'babylonian', width: 120, depth: 84, height: 24, terraces: 5 })).toBeGreaterThan(26);
   });
 
+  it('builds the temples, tombs and streets of Palmyra, and leaves rubble where they were blown up', () => {
+    const bel: Shape = { kind: 'palmyrene', form: 'bel', width: 55, depth: 30, height: 18 };
+    expect(highest(bel)).toBeGreaterThan(18);
+    // Only the frame of its door stands.
+    expect(highest(bel, 'floor')).toBeLessThan(16);
+    const tower: Shape = { kind: 'palmyrene', form: 'tower', width: 12, depth: 12, height: 22 };
+    expect(highest(tower)).toBeCloseTo(22, 0);
+    expect(highest(tower, 'ruin')).toBeLessThan(21);
+    expect(highest(tower, 'floor')).toBeLessThan(6);
+    const street: Shape = { kind: 'palmyrene', form: 'street', width: 26, depth: 100, height: 9.5, street: 11.7, walk: 7, slope: 4, standing: 0 };
+    // Its back lies two metres above its middle.
+    expect(highest(street)).toBeCloseTo(2 + 9.5 * 1.13, 0);
+    expect(highest(street, 'ruin')).toBeLessThan(6);
+    const four: Shape = { kind: 'palmyrene', form: 'tetrapylon', width: 18, depth: 18, height: 15, standing: 0.25 };
+    expect(highest(four)).toBeCloseTo(15, 0);
+    const arch: Shape = { kind: 'palmyrene', form: 'arch', width: 28, depth: 7, height: 20 };
+    expect(highest(arch)).toBeCloseTo(20, 0);
+    expect(highest(arch, 'floor')).toBeLessThan(11);
+  });
+
   it('stands the towers of a turned castle east and north of its place, where the pipeline put them, with square ones along the walls', () => {
     const fort: Shape = { kind: 'fort', wall: 8, towers: [[100, 0, 10, 20], [100, 40, 10, 20], [140, 40, 10, 20]] };
     const corners = (shape: Shape, turn: number) => {

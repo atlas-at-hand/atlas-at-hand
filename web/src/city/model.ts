@@ -645,6 +645,20 @@ export type Shape =
       tiers?: [side: number, top: number][]; stair?: [width: number, out: number, top: number];
       gate?: boolean; glazed?: 'lions' | 'beasts'; /** Steps of a garden. */ terraces?: number; /** Rebuilt without roofs. */ roofless?: boolean; /** Without battlements, towers and blue brick. */ plain?: boolean;
     }
+  /**
+   * Palmyra (palmyra.ts). `height` is that of the columns, or of the whole building for `bel`, a tower, the tetrapylon and the arch. `standing` is the
+   * share of its columns that stand in a ruin. `level` makes the ground under it flat.
+   */
+  | {
+      kind: 'palmyrene'; form: 'bel' | 'temple' | 'street' | 'court' | 'tower' | 'hypogeum' | 'tetrapylon' | 'arch' | 'theatre' | 'market' | 'row';
+      width: number; depth: number; height: number; standing?: number; level?: boolean;
+      /** Columns of a porch, and whether they go around the building. */ columns?: number; around?: boolean; /** Metres from the ground to its floor. */ base?: number;
+      /** A street: the way between its columns, how much the ground rises from its front to its back, and the metres between columns. */ street?: number; slope?: number; spacing?: number;
+      /** How deep the halls along a street or around a court are, and how many rows of columns they have. */ walk?: number; rows?: number;
+      /** A court: the width of the porch before its front, its doors, its basin, and the height of its wall. */ gate?: number; doors?: number; pool?: [width: number, depth: number]; wall?: number;
+      /** Of field stone, or a wall without pilasters. */ plain?: boolean; granite?: boolean; /** Degrees between the two fronts of the arch. */ bend?: number;
+      stage?: [width: number, depth: number, height: number];
+    }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte';

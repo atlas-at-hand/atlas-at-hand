@@ -396,6 +396,11 @@ export const CITIES = [
     id: 'herat', lat: 34.335, lon: 62.2, reach: 13_000,
     home: { lat: 34.3465, lon: 62.1885, height: 1_900, tilt: 61, heading: 345 },
   },
+  {
+    // From over the Temple of Bel, up the great street to the tetrapylon, with the valley of the tombs and the castle behind.
+    id: 'palmyra', lat: 34.551, lon: 38.268, reach: 13_000,
+    home: { lat: 34.5503, lon: 38.2695, height: 1_500, tilt: 60, heading: 300 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

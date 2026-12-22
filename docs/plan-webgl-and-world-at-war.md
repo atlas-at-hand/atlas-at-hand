@@ -1078,6 +1078,17 @@ From a small town of the kings of Akkad in 2300 BCE to today in 32 stages: the g
 - **Speed** on this MacBook while the map turns over the palaces, in a large sharp window: 33 frames a second in 561 BCE (29 ms and 4.2 million triangles) and 31 today (30 ms, 3.2 million), and 38 over Hillah. It has not been measured on a real phone.
 - **Size:** 7.8 MB on disk for all dates. Deriving takes 82 seconds.
 
+## The city of Palmyra (2026-12-22)
+
+From the first town by the spring Efqa in 2500 BCE to today in 32 stages: Tadmor in the letters of Mari, the Arameans, the town south of the stream bed, the first tower tombs, Mark Antony's raid, the Temple of Bel of 32, the caravans, Hadrian's visit, the tariff of 137, the Great Colonnade, the arch, Odaenathus, Zenobia, Aurelian and the sack of 273, Diocletian's camp and wall, Justinian, the caliphs, the market in the colonnade, the walls torn down in 745, the fort of 1132, the castle, Fakhr al-Din, Wood and Dawkins, the village in the temple, the new town of 1932, the prison, the destruction of 2015 and 2017, and the end of the war.
+
+- **What is known:** 105 landmarks, most of them on their outlines in OpenStreetMap. The late Roman wall, the outer wall, the village around the temple, the first new town, the groves and the gardens follow a French map of 1939 in the public domain, set on the ground by places that OpenStreetMap has too, to about 10 metres. One new shape (`palmyrene`) draws the temples, streets with columns, courts, tower tombs, the arch, the tetrapylon and the theatre, whole, as ruins and as rubble. Today's houses are Overture's outlines.
+- **What is estimated:** every ordinary house from before our time, side streets, caravan roads, how full each quarter was, the size of the oasis in each age, which outline is the tomb of Elahbel, Atenatan or Kitot, the places of the three tombs under the ground, and the years in which the columns fell.
+- **Debated, and said so in the texts:** Solomon's Tadmor, how much was destroyed in 273, how many people lived here under Zenobia, and who built the castle.
+- **Known flaws:** the ruins have about as many columns as stand, not the very ones. The tombs under the ground show only their stairs. How much of the new town was destroyed in the war is not drawn house by house.
+- **Speed** SPEED
+- **Size:** 2.5 MB on disk. Deriving takes 20 to 30 seconds.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).
