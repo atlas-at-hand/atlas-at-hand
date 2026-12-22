@@ -1246,6 +1246,11 @@ export type Shape =
   | { kind: 'castalia'; width: number; depth: number; height: number; form: 'court' | 'rock' | 'pool' }
   /** The mouth of a cave in a face of rock. */
   | { kind: 'grotto'; width: number; depth: number; height: number }
+  /**
+   * Tyre (tyre.ts): a Phoenician temple in its court, with `pillars` of gold and emerald, a siege tower on wheels, works for purple dye, a
+   * stone coffin on a high foot, a spring held in by eight walls, a burial ground of urns, and a hall with seats on four sides.
+   */
+  | { kind: 'tyrian'; form: 'temple' | 'engine' | 'dyeworks' | 'tomb' | 'cistern' | 'urnfield' | 'arena'; width: number; depth: number; height: number; pillars?: boolean }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';

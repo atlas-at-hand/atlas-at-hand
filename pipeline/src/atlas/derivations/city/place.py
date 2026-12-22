@@ -572,6 +572,12 @@ COLOGNE = City("cologne", 50.9370, 6.9570, first=-5299, base=50.0)
 # 4 cm. The story begins with the people of the late Stone Age who used that cave.
 DELPHI = City("delphi", 38.4600, 22.4700, first=-3999, base=500.0, step=0.04, fine=(2500.0, 2400.0))
 
+# On the shore between the old island and Burj el-Shemali, so that the island, Alexander's mole, al-Bass with its tombs and hippodrome, Tell
+# el-Mashuq and the camps of Rashidieh, El Buss and Burj el-Shemali lie on the finer ground in the middle, and the mouth of the Litani in the
+# north, Ras al-Ain with its springs, Hiram's Tomb, Qana in the south-east and the cape of al-Bayada in the south on the rest. All the west is
+# sea. The hills rise to some 400 m. Its story begins with the first town on the island, about 2750 BCE by the word of its priests.
+TYRE = City("tyre", 33.2600, 35.2150, first=-2749)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

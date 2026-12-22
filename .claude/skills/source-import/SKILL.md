@@ -412,6 +412,10 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Around Palmyra it has the ruins, tombs and streets in detail but only about 490 buildings, so the houses come from Overture. The Temple of Bel is called `Temple of Baal`, the late Roman wall is several lines named `Justinian wall` with every tower drawn, and the outlines of the tower tombs carry `historic=memorial` and no names. The grounds of the hotel by the Temple of Baalshamin are named `Zenobia Cham Palace`.
 - In Aleppo it has about 247,000 building outlines, nearly all of the city, so no other source is needed there. Hardly any has a year or a height, and 218 are `building=ruins`, which `today.outlines` leaves out. The citadel's walls are `w172282698` and the foot of its slope `w311591335`. The Quwayq is a `waterway` line under several names (`نهر قويق`, `Kouwaik River`, `Nahr Quwayq`), a few pieces of it `drain`s or in `tunnel`s; unnamed canals in the south and east belong to irrigation of the late 20th century.
 
+### openstreetmap-lebanon-2026
+
+- Lebanon from Geofabrik, as it was on 1 January 2026. Around Tyre it has about 72,800 building outlines, the camps and the villages too, so no other source is needed there. Hardly any has a year or a height, and the mosques and churches of the old town have no names. The seats of the hippodrome and the ruins of the City Site are `building=ruins`. The outline of the hippodrome is `w313860160`, the old tower by the harbour `w98495076` and Hiram's Tomb `w1336854075`. Older pictures were traced, so buildings that the wars of 2024 and 2026 destroyed may still be in it.
+
 ### openstreetmap-jordan-2026
 
 - Jordan from Geofabrik, as it was on 1 January 2026. Of the ruins of Petra it has outlines of the temples, churches, markets and dug houses, and points for about 40 tombs. A tomb's point often lies on the cliff above its front, 15 to 30 metres behind the foot of the rock. `natural=cliff` lines run along the Siq, the Royal Tombs, al-Habis and Umm el-Biyara, and `derivations/petra/relief.py` sharpens the ground along them. In Wadi Musa it has few houses, so they come from Overture.
