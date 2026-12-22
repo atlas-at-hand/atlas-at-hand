@@ -156,6 +156,12 @@ export const CITIES = [
     home: { lat: 32.5405, lon: 44.4218, height: 1_900, tilt: 58, heading: 165 },
   },
   {
+    // From the north over the Malwiya and the Great Mosque to the golden dome in the town and the barrage on the Tigris. The middle lies between them and
+    // al-Mutawakkil's northern city, which is why the square ends before al-Ja'fari in the north and Balkuwara in the south.
+    id: 'samarra', lat: 34.264, lon: 43.855, reach: 13_000,
+    home: { lat: 34.2035, lon: 43.877, height: 2_000, tilt: 60, heading: 200 },
+  },
+  {
     // From over the south-west, with the citadel mound and its stupa in front and the lower town behind.
     id: 'mohenjo_daro', lat: 27.329, lon: 68.138, reach: 13_000,
     home: { lat: 27.3255, lon: 68.1345, height: 900, tilt: 57, heading: 50 },

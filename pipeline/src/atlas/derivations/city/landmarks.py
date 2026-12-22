@@ -88,7 +88,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "ciudadela", "huaca", "caballitos",
          "kukulkan", "guerreros", "hypostyle", "pelota", "dais", "caracol", "puuc",
          "aedicula", "necropolis", "crossdomes",
-         "mansard", "casa", "basamento", "torre", "conduit", "corbel"}
+         "mansard", "casa", "basamento", "torre", "conduit", "corbel",
+         "malwiya", "samarran", "amma", "sulaybiyya", "viewmound"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -113,7 +114,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "ciudadela", "huaca",
          "kukulkan", "guerreros", "hypostyle", "pelota", "dais", "caracol", "puuc",
          "aedicula", "crossdomes",
-         "mansard", "casa", "basamento"}
+         "mansard", "casa", "basamento",
+         "samarran"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -146,7 +148,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "ciudadela": 6, "huaca": 6,
           "kukulkan": 4, "guerreros": 3, "hypostyle": 2, "pelota": 1, "dais": 1, "caracol": 3, "puuc": 2,
           "aedicula": 2, "crossdomes": 4,
-          "mansard": 4, "casa": 3, "basamento": 3, "conduit": 1, "corbel": 1}
+          "mansard": 4, "casa": 3, "basamento": 3, "conduit": 1, "corbel": 1,
+          "malwiya": 4, "samarran": 4, "amma": 3, "sulaybiyya": 8}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # How far the foot of the stair of a platform of Teotihuacan stands out before it (web/src/city/teotihuacan.ts).
@@ -402,6 +405,12 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         a, (wide, deep, _) = np.radians(turn), shape.get("stage") or (46, 10, 9)
         ring = shapely.Point(x, y).buffer(shape["width"] / 2).difference(place.rectangle(*_ahead(x, y, turn, shape["width"]), 2.2 * shape["width"], 2 * shape["width"], turn))
         return shapely.union_all([ring, place.rectangle(x + np.sin(a) * (deep / 2 + 8), y + np.cos(a) * (deep / 2 + 8), wide, deep + 20, turn)])
+    if kind == "malwiya":
+        return place.rectangle(x, y, shape["base"], shape["base"], turn)
+    if kind == "sulaybiyya":
+        return shapely.Point(x, y).buffer(shape["diameter"] / 2)
+    if kind == "viewmound":
+        return shapely.Point(x, y).buffer(shape["diameter"] / 2 + shape.get("moat", 0))
     if kind == "gate":
         return place.rectangle(x, y, shape["width"] + 2 * shape["tower"], shape["tower"] * 1.1, turn)
     if kind == "mosque" and shape.get("court"):
@@ -551,7 +560,7 @@ def top(shape: dict) -> float:
         highs += [p["top"] for p in shape.get("spires", [])] + [d["top"] for d in shape.get("domes", [])]
     if shape["kind"] == "domed":
         highs += [shape["dome"]["top"], (shape.get("corners") or {}).get("top", 0), (shape.get("tower") or {}).get("top", 0)]
-    if "top" in shape and shape["kind"] not in ("drum", "talud", "mansard"):
+    if "top" in shape and shape["kind"] not in ("drum", "talud", "mansard", "viewmound"):
         highs.append(shape["top"])
     elif isinstance(dome, dict):
         highs.append(dome["top"])
@@ -559,6 +568,10 @@ def top(shape: dict) -> float:
         highs.append(dome if shape["kind"] == "basilica" else shape["height"] + dome)
     if isinstance(shape.get("tower"), dict):
         highs.append(shape["tower"].get("height", shape["tower"].get("top", 0)))
+    if shape["kind"] == "samarran":
+        return float(max([*highs, *(b[4] for b in shape.get("blocks", [])), *(d[3] for d in shape.get("domes", []))]))
+    if shape["kind"] == "viewmound" and shape.get("pavilion"):
+        highs.append(shape["height"] + 7)
     if isinstance(shape.get("domes"), list):
         highs += [d["top"] for d in shape["domes"]]
     highs += [m["height"] for m in shape.get("minarets", [])] if shape["kind"] in ("cairene", "bab", "iwan") else []

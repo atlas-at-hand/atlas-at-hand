@@ -856,6 +856,19 @@ Centre, CC BY 4.0), changed, and the heights of the ground from the same
 Copernicus WorldDEM-30 as at Constantinople, with the same terms. The texts,
 landmarks and outlines in `content/chichen_itza/` are the atlas's own.
 
+The houses, streets, waters, walls and trees of Samarra (`samarra/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap and Microsoft. Both are under
+the Open Database License, and so are these. Places, sizes and dates of the ruins
+follow A. Northedge and D. Kennet, *Archaeological Atlas of Samarra* (British
+Institute for the Study of Iraq, 2015), which is cited for these facts; none of
+its plans, maps or texts is copied. The heights of the ground come from the same
+Copernicus WorldDEM-30 as at Constantinople, with the same terms, changed, and
+the years and heights of houses built after 1975 from GHS-BUILT-S and
+GHS-BUILT-H R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed. The texts, landmarks and outlines in `content/samarra/` are the atlas's
+own, under CC BY-SA 4.0.
+
 The houses, streets, canals and trees of Herat (`herat/` in a release) are
 derived from OpenStreetMap, under the Open Database License, and so are these.
 The heights of the ground come from the same Copernicus WorldDEM-30 as at

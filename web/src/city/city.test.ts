@@ -667,6 +667,23 @@ describe('shapes', () => {
     expect(highest({ kind: 'chaukhandi', side: 60, height: 20, tiers: 3 })).toBeCloseTo(20, 1);
   });
 
+  it('builds the spiral minaret of Samarra to its height, and leaves walls, heaps and low banks of the palaces', () => {
+    expect(highest({ kind: 'malwiya', base: 33, podium: 3, diameter: 26, height: 52, turns: 5, ramp: [25, 9] })).toBeCloseTo(52, 1);
+    const mosque: Shape = { kind: 'samarran', width: 156, depth: 239, height: 10.5, wall: 2.7, towers: 15, doors: 3, brick: true, aisles: [110, 162, 12] };
+    expect(highest(mosque)).toBeGreaterThan(10);
+    expect(highest(mosque)).toBeLessThan(12.5);
+    expect(highest(mosque, 'floor')).toBeCloseTo(highest(mosque), 0);
+    const palace: Shape = { kind: 'samarran', width: 120, depth: 200, height: 7, blocks: [[0, 0, 60, 60, 11]], courts: [[0, 60, 50, 40]], domes: [[0, 0, 16, 20]] };
+    // The knob of the dome rises a little higher.
+    expect(highest(palace)).toBeGreaterThan(19.9);
+    expect(highest(palace)).toBeLessThan(22.5);
+    expect(highest(palace, 'ruin')).toBeLessThan(12);
+    expect(highest(palace, 'grass')).toBeLessThan(2);
+    expect(highest({ kind: 'amma', width: 56, depth: 21, height: 12.5 })).toBeLessThan(14);
+    expect(highest({ kind: 'sulaybiyya', diameter: 19, height: 7, dome: { diameter: 7.4, top: 13 } })).toBeGreaterThan(12.5);
+    expect(highest({ kind: 'viewmound', diameter: 130, height: 21.6, top: 32, moat: 30, pavilion: 20 })).toBeCloseTo(28.6, 0);
+  });
+
   it('raises the temple tower of Ur in stages, wears it down to its stump, and puts new brick around that', () => {
     const tower: Shape = { kind: 'ziggurat', width: 62.5, depth: 43, height: 25, tiers: [[62.5, 43, 11], [36, 26, 17], [12, 8, 25]], stair: [7, 28, 11], temple: 'white', stump: 17 };
     const high = (shape: Shape, look: Look) => {

@@ -652,6 +652,29 @@ export type Shape =
       gate?: boolean; glazed?: 'lions' | 'beasts'; /** Steps of a garden. */ terraces?: number; /** Rebuilt without roofs. */ roofless?: boolean; /** Without battlements, towers and blue brick. */ plain?: boolean;
     }
   /**
+   * Samarra (samarra.ts). A tower that a ramp climbs in rounds (malwiya), on a square foot, with a `ramp` of this length and width up to it.
+   * `broken` has lost a part of its top.
+   */
+  | { kind: 'malwiya'; base: number; podium: number; diameter: number; height: number; turns: number; ramp?: [length: number, width: number]; broken?: boolean }
+  /**
+   * A palace, a mansion or a mosque inside walls `height` high with half-round towers so many metres apart. Places inside it are metres to the right
+   * and ahead of its middle: `blocks` of rooms, `courts` with rooms around them, `domes` with their diameter and top, and a round `pool`. `aisles`
+   * makes it a mosque around a court of this width and depth, so far ahead of the middle. With `piers` rows of arches stand on without their roof.
+   * `wings` are rows of small courts of this width and depth along both sides.
+   */
+  | {
+      kind: 'samarran'; width: number; depth: number; height: number; wall?: number; towers?: number; brick?: boolean; doors?: number;
+      blocks?: [x: number, y: number, width: number, depth: number, height: number][]; courts?: [x: number, y: number, width: number, depth: number][];
+      domes?: [x: number, y: number, diameter: number, top: number][]; pool?: [x: number, y: number, diameter: number]; dry?: boolean;
+      aisles?: [width: number, depth: number, ahead: number]; piers?: number; wings?: [width: number, depth: number];
+    }
+  /** The Public Gate of the caliphs: three deep arched halls, open to the front. */
+  | { kind: 'amma'; width: number; depth: number; height: number; plastered?: boolean }
+  /** A tomb with eight sides and a walk around its room. */
+  | { kind: 'sulaybiyya'; diameter: number; height: number; dome?: { diameter: number; top: number } }
+  /** A round mound with a flat `top`, a ditch `moat` wide around it, and a square `pavilion`. */
+  | { kind: 'viewmound'; diameter: number; height: number; top: number; moat?: number; pavilion?: number }
+  /**
    * Persepolis (persepolis.ts). A columned hall under a flat roof, `width` by `depth` over walls `wall` thick, `height` above its `plinth`, with
    * `columns` in rows across and along, `column` high. `porches` with `rows` of `count` columns stand on its sides, `deep` out of the wall and `wide`
    * along it, between corner towers `towers` metres higher than the roof, and closed `rooms` on others. `stairs` climb the plinth on these sides and

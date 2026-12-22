@@ -458,6 +458,12 @@ EPHESUS = City("ephesus", 37.9340, 27.3380, first=-6699)
 # on the rest. The plain lies about 40 m up, the plazas some 145 m, and the ridges behind them rise beyond 700 m.
 PALENQUE = City("palenque", 17.4890, -92.0350, first=-225, base=180.0)
 
+# North of the caliphs' palace, so that the Great Mosque with its spiral minaret, the shrine and today's town 6 to 7 km to the south and the
+# mosque of Abu Dulaf 11 km to the north both lie on its ground, with the palace of al-'Ashiq across the Tigris and the racecourses in the
+# east. The palace city of al-Ja'fari in the north and Balkuwara and the octagon of al-Qadisiyya in the south lie beyond it, since the ruins
+# are 40 km long. The river runs about 60 m up and the plain lies 65 to 80 m up.
+SAMARRA = City("samarra", 34.2640, 43.8550, first=-5499, base=65.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
