@@ -100,7 +100,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "tripartite", "conecourt", "anu", "karaindash", "gareus",
          "adivino", "range", "portal", "chultun",
          "assunta", "nuovo", "pubblico", "mangia", "conca", "portone", "fonte",
-         "antiochene"}
+         "antiochene",
+         "steppyramid", "bentpyramid", "heap", "suntemple", "niched", "lying", "qasr", "sedcourt"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -134,7 +135,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "koshk", "sanjar",
          "tripartite", "conecourt", "anu", "karaindash", "gareus",
          "adivino", "range", "portal", "chultun",
-         "assunta", "nuovo", "fonte"}
+         "assunta", "nuovo", "fonte",
+         "steppyramid", "bentpyramid", "heap", "suntemple", "niched", "lying", "qasr", "sedcourt"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -176,7 +178,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "koshk": 4, "sanjar": 10, "icehouse": 4, "portals": 6,
           "tripartite": 4, "conecourt": 3, "anu": 6, "karaindash": 3, "gareus": 4,
           "adivino": 5, "range": 3, "portal": 2, "chultun": 1,
-          "antiochene": 3}
+          "antiochene": 3,
+          "steppyramid": 6, "bentpyramid": 12, "heap": 6, "suntemple": 4, "niched": 5, "lying": 3, "qasr": 5, "sedcourt": 1}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # How far the foot of the stair of a platform of Teotihuacan stands out before it (web/src/city/teotihuacan.ts).
@@ -283,7 +286,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
     if kind in ("circus", "colonnade"):
         return place.rectangle(x, y, shape["width"], shape["length"], turn)
     if kind in ("pyramid", "tower", "lattice", "clock", "pinnacled", "cased", "kremlin", "belfry", "gojunoto", "campanario",
-                "campanile", "giotto", "chaukhandi", "storeyed", "mangia"):
+                "campanile", "giotto", "chaukhandi", "storeyed", "mangia", "bentpyramid", "heap"):
         # A gate of two towers stands across the way.
         return place.rectangle(x, y, shape["side"] + shape.get("pair", 0), shape["side"], turn)
     if kind == "horns":
@@ -433,6 +436,8 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
             return shapely.union_all([place.rectangle(x, y, shape["width"] + 2 * out, shape["depth"] * 0.5, turn), place.rectangle(x, y, shape["width"] * 0.5, shape["depth"] + 2 * out, turn),
                                       place.rectangle(x, y, shape["width"], shape["depth"], turn)])
         return shapely.union_all([place.rectangle(x, y, shape["width"], shape["depth"], turn), place.rectangle(*_ahead(x, y, turn, (shape["depth"] + out) / 2), shape["width"] * 0.5, out, turn)])
+    if kind == "lying":
+        return place.rectangle(x, y, shape["length"] * 0.4, shape["length"], turn)
     if kind == "zedi":
         return place.rectangle(x, y, shape["base"], shape["base"], turn)
     if kind == "koshk":
@@ -626,6 +631,12 @@ def top(shape: dict) -> float:
         highs.append(shape.get("plinth", 0) + shape["height"] + shape.get("towers", 0) + 2)
     if shape["kind"] == "papyrus" and shape.get("nave"):
         highs.append(shape["nave"][1])
+    if shape["kind"] == "qasr":
+        highs.append(shape["base"] + shape["height"])
+    if shape["kind"] == "heap" and shape.get("core"):
+        highs.append(shape["core"][1])
+    if shape["kind"] == "lying":
+        highs.append(shape["length"] * 0.2)
     if shape["kind"] == "naos":
         highs.append(shape["height"] + shape.get("plinth", 0))
     if shape["kind"] == "bekhen" and shape.get("masts"):

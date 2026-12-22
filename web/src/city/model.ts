@@ -1116,6 +1116,19 @@ export type Shape =
    * rock, the front of a cave church, a fountain wall, and a house that fell in an earthquake, of concrete floors or of `stone`.
    */
   | { kind: 'antiochene'; form: 'octagon' | 'cross' | 'dam' | 'bust' | 'cave' | 'nymphaeum' | 'fallen'; width: number; depth: number; height: number; nave?: number; stone?: boolean }
+  /**
+   * Memphis (memphis.ts). A pyramid in `steps`, of which only `done` were finished. A pyramid that turns less steep at `bend` of its height, where it is `neck` of
+   * its side across. What is left of a pyramid that fell apart, perhaps with a steep `core` (side and height). A temple of the sun with an obelisk on a `base`
+   * that many metres across. A tomb of mud brick with niches like a palace. A colossus on its back. A palace on a platform `base` high. Two rows of dummy chapels.
+   */
+  | { kind: 'steppyramid'; width: number; depth: number; height: number; steps: number; done?: number }
+  | { kind: 'bentpyramid'; side: number; height: number; bend: number; neck: number }
+  | { kind: 'heap'; side: number; height: number; stone?: 'limestone' | 'mudbrick' | 'dark'; core?: [side: number, height: number] }
+  | { kind: 'suntemple'; width: number; depth: number; height: number; base: number }
+  | { kind: 'niched'; width: number; depth: number; height: number; niches?: number }
+  | { kind: 'lying'; length: number; stone?: 'limestone' | 'granite' }
+  | { kind: 'qasr'; width: number; depth: number; base: number; height: number }
+  | { kind: 'sedcourt'; width: number; depth: number; height: number; count: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';

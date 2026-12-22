@@ -42,6 +42,9 @@ describe('places', () => {
     expect(cityUnder({ lat: 41.03, lon: 29, height: 5_000 })?.id).toBe('constantinople');
     expect(cityUnder({ lat: 51.48, lon: 0, height: 5_000 })?.id).toBe('london');
     expect(cityUnder({ lat: 45.4, lon: 9.2, height: 5_000 })).toBeNull();
+    // Abusir is in reach of Cairo too, but nearer to Memphis, and the pyramids of Giza are Cairo's.
+    expect(cityUnder({ lat: 29.8975, lon: 31.2034, height: 5_000 })?.id).toBe('memphis');
+    expect(cityUnder({ lat: 29.9792, lon: 31.1342, height: 5_000 })?.id).toBe('cairo');
   });
 
   it('each have a ground of their own, and no ground is left without a city', () => {
@@ -712,6 +715,24 @@ describe('shapes', () => {
     const out = new Solids();
     addLandmark(out, { at: [0, 0, 1100], turn: 0, shape: house, phases: [{ from: 0, to: 1, look: 'floor' }] });
     expect(out.heights(0)[1] - 1100).toBeLessThan(0.5);
+  });
+
+  it('builds the shapes of Memphis: six steps for Djoser, a bend for Sneferu, and heaps for the pyramids without their stone', () => {
+    const step: Shape = { kind: 'steppyramid', width: 109, depth: 121, height: 62.5, steps: 6 };
+    expect(highest(step)).toBeCloseTo(62.5, 0);
+    // While it is built, only the lower steps stand.
+    expect(highest({ ...step, done: 2 })).toBeLessThan(30);
+    const bent: Shape = { kind: 'bentpyramid', side: 189, height: 105, bend: 0.45, neck: 0.65 };
+    expect(highest(bent)).toBeCloseTo(105, 0);
+    expect(highest({ kind: 'heap', side: 78, height: 12 })).toBeLessThan(16);
+    const sun: Shape = { kind: 'suntemple', width: 80, depth: 110, height: 56, base: 20 };
+    expect(highest(sun)).toBeCloseTo(56, 0);
+    expect(highest(sun, 'ruin')).toBeLessThan(20);
+    const niched: Shape = { kind: 'niched', width: 57, depth: 26, height: 8 };
+    expect(highest(niched)).toBeGreaterThan(7);
+    expect(highest(niched, 'ruin')).toBeLessThan(6);
+    // The colossus lies on its back.
+    expect(highest({ kind: 'lying', length: 10 })).toBeLessThan(4);
   });
 
   it('buries a tomb of Mycenae under its mound, and opens the vault of a fallen one', () => {

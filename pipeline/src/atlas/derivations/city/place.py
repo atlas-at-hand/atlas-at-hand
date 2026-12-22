@@ -531,6 +531,11 @@ SIENA = City("siena", 43.3180, 11.3310, first=-899, base=300.0)
 # before it. The plain lies about 85 m up, Silpius rises to some 500 m and the Amanus to 1,650 m.
 ANTIOCH = City("antioch", 36.2000, 36.1580, first=-306, low=0.0, base=90.0, step=0.026)
 
+# In the fields south-west of Mit Rahina, so that the pyramids of Zawyet el-Aryan, Abu Gorab and Abusir in the north, Saqqara, Dahshur and Mazghuna
+# in the south, and Helwan across the Nile all lie on the ground. The finer ground lies north of the middle, under the ruins of Memphis, North
+# Saqqara and Abusir. Giza lies just north of it, on Cairo's ground. The fields lie some 20 m up, the desert plateau 40 to 60 m.
+MEMPHIS = City("memphis", 29.8350, 31.2250, first=-3099, base=20.0, fine=(680.0, 3890.0))
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

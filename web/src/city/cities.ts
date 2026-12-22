@@ -555,6 +555,11 @@ export const CITIES = [
     id: 'antioch', lat: 36.2, lon: 36.158, reach: 13_000,
     home: { lat: 36.2060, lon: 36.1690, height: 2_600, tilt: 58, heading: 100 },
   },
+  // Between Mit Rahina and Saqqara, so that both lie on the finer ground with Abusir and Dahshur beyond it. It opens over the Step Pyramid.
+  {
+    id: 'memphis', lat: 29.835, lon: 31.225, reach: 13_000,
+    home: { lat: 29.8700, lon: 31.2170, height: 1_500, tilt: 60, heading: 325 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */
@@ -576,7 +581,8 @@ const metresTo = (city: City, { lat, lon }: Place) => Math.hypot((((lon - city.l
 /** The city that a camera looks at from close by. */
 export function cityUnder({ height, ...place }: Place & { height: number }): City | null {
   if (height > CLOSE) return null;
-  return CITIES.find((city) => metresTo(city, place) < city.reach * 1.2) ?? null;
+  // The nearest one, since the squares of two cities can overlap, as those of Cairo and Memphis do.
+  return [...CITIES].filter((city) => metresTo(city, place) < city.reach * 1.2).sort((a, b) => metresTo(a, place) - metresTo(b, place))[0] ?? null;
 }
 
 /** The nearest of some cities, which the map gets ready first. */
