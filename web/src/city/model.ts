@@ -620,6 +620,21 @@ export type Shape =
   /** Huế (hue.ts). A bridge of steel arches in a row, with the numbers of the spans that lie in the river, and bronze urns in a row. */
   | { kind: 'bowstring'; length: number; spans: number; width: number; deck: number; height: number; down?: number[] }
   | { kind: 'urns'; count: number; spacing: number; height: number }
+  /** A Burmese hall `wall` high on a platform `base` high, under `roofs` roofs or white `flat` terraces, with a spire of `tiers` on a square of `side`, `ahead` of its middle. */
+  | {
+      kind: 'pyatthat'; width: number; depth: number; height: number; tiers: number; base?: number; wall?: number; roofs?: number; side?: number; ahead?: number;
+      colour?: 'teak' | 'red' | 'gold' | 'white' | 'ochre'; flat?: boolean;
+    }
+  /** Pavilions along a city wall `foot` high: each its place, its side and its top. */
+  | { kind: 'turrets'; towers: [x: number, y: number, side: number, top: number][]; foot: number }
+  /** Rows of small white stupas around an open court. */
+  | { kind: 'stelae'; width: number; depth: number; height: number; pitch: number; hole: number }
+  /** A foot bridge of teak posts along a path. */
+  | { kind: 'teak'; path: [x: number, y: number][]; width: number; height: number }
+  | { kind: 'kaunghmu'; diameter: number; height: number; gold?: boolean }
+  | { kind: 'meru'; diameter: number; height: number }
+  | { kind: 'pahto'; side: number; height: number }
+  | { kind: 'chinthe'; height: number; gap: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte';
