@@ -74,9 +74,11 @@ def cut(clearing: dict, x: np.ndarray, y: np.ndarray, rank: np.ndarray, middle: 
     return out
 
 
-def forest(geography: dict, land: np.ndarray, buildings: list, taken: list[tuple], water, fields: list, seed: int = 869, middle: tuple[float, float] = MIDDLE) -> np.ndarray:
+def forest(geography: dict, land: np.ndarray, buildings: list, taken: list[tuple], water, fields: list, seed: int = 869,
+           ridges: tuple = RIDGE, swamps: tuple = SWAMP, middle: tuple[float, float] = MIDDLE) -> np.ndarray:
     """Stands of trees for buildings.write. `buildings` holds every house, `taken` areas with the years in which no tree
-    grew there, `water` the ponds of today and before, and `fields` the open land of today. The forest is cut around `middle` first."""
+    grew there, `water` the ponds of today and before, and `fields` the open land of today. The trees are as high as
+    `ridges` says where `land` is dry, and as `swamps` says elsewhere. The forest is cut around `middle` first."""
     rng = np.random.default_rng(seed)
     rank = _patches(rng)
     first = place.here().first - 11
@@ -103,7 +105,7 @@ def forest(geography: dict, land: np.ndarray, buildings: list, taken: list[tuple
         felled = np.minimum(cut(geography["clearing"], x, y, place_rank, middle), _at(begun, x, y) - 5)
         back = np.maximum(rng.triangular(*geography["clearing"]["back"], len(x)), _at(left, x, y) + rng.uniform(*AFTER, len(x)))
         back = np.maximum(back, felled + 40)
-        tall = np.where(ridge > 0.5, rng.uniform(*RIDGE, len(x)), rng.uniform(*SWAMP, len(x))) * np.where((ridge > 0.3) & (ridge <= 0.5), 1.6, 1)
+        tall = np.where(ridge > 0.5, rng.uniform(*ridges, len(x)), rng.uniform(*swamps, len(x))) * np.where((ridge > 0.3) & (ridge <= 0.5), 1.6, 1)
         ends = _at(opened, x, y)
         # Which of its trees a stand has: none in the water, on a house or on a plaza.
         tx, ty = x[:, None] + ORDER[None, :, 0] * side / STAND, y[:, None] + ORDER[None, :, 1] * side / STAND

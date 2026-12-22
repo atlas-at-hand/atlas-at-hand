@@ -362,6 +362,9 @@ HUE = City("hue", 16.4640, 107.5870, first=-299)
 # Between the Ishtar Gate and Esagila, so that the whole inner city, the palaces and the summer palace at Babil lie on the
 # finer ground in the middle, and the outer wall, Hillah to the south and the plain toward Kish on the rest.
 BABYLON = City("babylon", 32.5400, 44.4240, first=-2299)
+# On the great street by the theatre of Palmyra, so that the ruins, the spring, the valley of the tombs, the castle and the new
+# town lie on the finer ground in the middle, and the oasis, the salt flat and the airfield on the rest. About 400 m above the sea.
+PALMYRA = City("palmyra", 34.5510, 38.2680, first=-2499, low=340.0, base=400.0)
 
 # In the fields between Mandalay and Amarapura, so that all four royal cities lie on its ground: Mandalay under its hill in the north-east,
 # Amarapura by its lake, Ava in the south-west and Sagaing across the river, with Mingun 11 km up the river and Kaunghmudaw in the west.
@@ -416,6 +419,39 @@ POMPEII = City("pompeii", 40.7650, 14.4800, first=-899, low=-30.0, step=0.025)
 # mounds of East St. Louis and St. Louis, downtown with its Arch, the French village of Cahokia, Mitchell and Collinsville on the rest.
 # The bottom land beside the Mississippi lies about 125 m up, and the bluffs rise to some 190 m.
 CAHOKIA = City("cahokia", 38.6500, -90.0900, first=600, low=90.0, base=125.0)
+
+# In the plain between the ziggurat and Nasiriyah, so that Ur with its harbours lies in the west, Tell al-Ubaid and the bed of the
+# old Euphrates beyond it, the air base of Tallil in the south-west and Nasiriyah on today's river in the north-east. Eridu, 20 km
+# to the south-west, does not fit. The plain lies 3 to 8 m above the sea and the mound of Ur rises to about 20 m. The story begins
+# with the village of the Ubaid time. The finer ground in the middle holds none of the mound, whose cells are 20 m wide.
+UR = City("ur", 30.9800, 46.1400, first=-4499)
+
+# Two and a half kilometres north of the Great Enclosure, so that the hill, the valley and the Great Enclosure lie on the finer ground in the
+# middle, and Lake Mutirikwe with its dam in the north-east, the road to Masvingo in the north-west and the hills around on the rest.
+# The valley lies about 1,050 m up and the hills reach some 1,500 m.
+GREAT_ZIMBABWE = City("great_zimbabwe", -20.2500, 30.9300, first=300, low=700.0, base=1050.0)
+
+# In the fields of the west bank beside the river, so that Karnak, Luxor temple, the temples along the edge of the western desert and the Valley of
+# the Kings all lie on the finer ground in the middle, and Armant's side of the plain, Tod's and the airport on the rest. This is the Thebes of
+# Egypt, not the one in Greece. The plain lies about 75 m up, and the cliffs of the desert rise to some 450 m.
+THEBES = City("thebes", 25.7180, 32.6290, first=-2599, base=75.0)
+
+# South-east of the walled palaces of Chan Chan, so that they, the Huaca Esmeralda and the oval of old Trujillo lie on the finer ground in
+# the middle, and Huanchaco, La Esperanza, the Huacas del Sol y de la Luna and, near the edge, the port of Salaverry on the rest. The plain
+# rises from the sea to about 60 m, and Cerro Blanco, Cerro Cabras and Cerro Campana stand out of it. The story begins with the
+# fishers of Huanchaco.
+CHAN_CHAN = City("chan_chan", -8.1220, -79.0600, first=-1499)
+
+# Between El Castillo and Old Chichen, so that every group of the ruins with its sacbes and cenotes lies on the finer ground in the middle, with
+# Pisté beside it and the cave of Balankanche and the villages of the plain on the rest. Its story begins with the first farmers of the plain.
+# The land lies some 25 m up.
+CHICHEN_ITZA = City("chichen_itza", 20.6800, -88.5690, first=-499)
+
+# A kilometre south of the great theatre, so that the Greek and Roman city, the harbour, the Artemision and the hill of Ayasuluk with Selçuk
+# lie on the finer ground in the middle, and the delta of the Cayster and the beach of Pamucak in the west, Kuşadası in the south-west,
+# Şirince in the east, the aqueduct bridges and the mausoleum of Belevi in the north-east on the rest. The plain lies 0 to 10 m above the
+# sea and the hills around it rise to some 600 m. The story begins with the village of Çukuriçi Höyük.
+EPHESUS = City("ephesus", 37.9340, 27.3380, first=-6699)
 
 # East of the ruins, so that the whole Maya town on its shelf at the foot of the mountains lies on the finer ground in the middle, and
 # Santo Domingo de Palenque, the airport and the station of the Tren Maya, the plain towards the Usumacinta and the first ranges of the Sierra

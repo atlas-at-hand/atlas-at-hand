@@ -1,0 +1,547 @@
+# The landmarks of Palmyra and Tadmur, with the recipe each one is drawn from (web/src/city/landmarks.ts and palmyra.ts know
+# the shapes). The keys are explained at the top of content/rome/landmarks.yaml. Places are those of OpenStreetMap, or were
+# read from the French map of 1939 that the README names and can then be wrong by 10 to 40 metres; the texts say where a place
+# is only an estimate. Sizes are the articles' where they give them, and else those of the outlines. Heights of what fell
+# are estimates, and so are the years in which columns fell: most is thought to have come down by the earthquake of 1089.
+# New here: the forms of `palmyrene`: `bel`, a temple `around` which columns stand or with a porch, a `street` between columns
+# with halls `walk` deep on a ground that rises by `slope`, a `court`, a `tower` tomb, the stair of a `hypogeum`, a `tetrapylon`,
+# an `arch` that hides a bend, a `theatre` with its `stage`, a `market`, and a `row` of columns. `standing` is the share of the
+# columns that stand in the ruin, and the look `floor` is what is left when a building was blown up or only its foot was dug out.
+
+# The Temple of Bel
+- {id: bel-court, name: "Court of the Temple of Bel", at: [34.54735, 38.27382], turn: 275, rank: 2, evidence: standing,
+   shape: {kind: palmyrene, form: court, width: 205, depth: 205, height: 11, rows: 2, walk: 14, gate: 35, base: 2.2, doors: 3, spacing: 5, wall: 13, level: true},
+   phases: [[80, 1132, whole], [1132, 1932, ruin, {kind: palmyrene, form: court, width: 205, depth: 205, height: 11, rows: 2, walk: 14, gate: 35, base: 2.2, doors: 3, spacing: 5, wall: 13, level: true, standing: 0.12}], [1932, now, ruin, {kind: palmyrene, form: court, width: 205, depth: 205, height: 11, rows: 2, walk: 14, gate: 35, base: 2.2, doors: 3, spacing: 5, wall: 13, level: true, standing: 0.16}]],
+   built: "about 80 to 150, its gate finished in 175",
+   text: "A wall of about 205 metres on each side closes off the court of the god. Inside it, halls with two rows of columns run along three sides and a taller one along the west, where a wide stair leads up to the gate. Three men with Greek names are known to have worked on the temple.", wiki: Temple_of_Bel}
+- {id: bel, name: "Temple of Bel", at: [34.54731, 38.27407], turn: 272, rank: 1, evidence: standing,
+   shape: {kind: palmyrene, form: bel, width: 55, depth: 30, height: 18, standing: 0.22},
+   phases: [[32, 1132, whole], [1132, 1932, castle], [1932, 2015, ruin], [2015, now, floor]],
+   built: "dedicated on 6 April 32",
+   text: "The house of Bel, Aglibol the moon and Yarhibol the sun. Greek columns stand around it, but the door is in the long side, the roof was a terrace, and the statues stood in two high niches at its ends. It was a church, and from the 12th century to the 1920s a mosque. Islamic State blew it up on 30 August 2015. The frame of its door still stands.", wiki: Temple_of_Bel}
+- {id: old-bel, name: "Older temple of Bel", at: [34.54731, 38.27407], turn: 272, rank: 3, evidence: inferred,
+   shape: {kind: palmyrene, form: temple, width: 22, depth: 34, height: 9, columns: 4, base: 1.4},
+   phases: [[-120, 20, whole]],
+   built: "probably 2nd century BCE",
+   text: "Under the court lie pieces of an earlier temple of Hellenistic times. Its plan is not known, so this one is a guess.", wiki: Temple_of_Bel}
+- {id: bronze-house, name: "Mud brick building of the Bronze Age", at: [34.54790, 38.27352], turn: 275, rank: 3, evidence: inferred,
+   shape: {kind: babylonian, width: 24, depth: 18, height: 5, courts: [[0, 0, 9, 7]], plain: true},
+   phases: [[-2499, -1900, whole], [-1900, -1600, grass]],
+   built: "about 2500 BCE",
+   text: "A sounding in the hill under the Temple of Bel met a building of mud brick from about 2500 BCE. How large it was and what it was for is not known.", wiki: Palmyra}
+- {id: bel-altar, name: "Altar of Bel", at: [34.54773, 38.27336], turn: 275, rank: 3, evidence: excavated,
+   shape: {kind: steps, width: 14, depth: 14, height: 3},
+   phases: [[60, 390, whole]],
+   built: "1st century",
+   text: "Animals for the god were led up a ramp in the corner of the court and killed at this altar.", wiki: Temple_of_Bel}
+- {id: bel-basin, name: "Basin of Bel", at: [34.54706, 38.27329], turn: 275, rank: 3, evidence: excavated,
+   shape: {kind: basin, width: 12, depth: 28, height: 1},
+   phases: [[60, 400, whole]],
+   built: "1st century",
+   text: "The priests washed themselves and their vessels here before the offerings.", wiki: Temple_of_Bel}
+- {id: bel-hall, name: "Banquet hall of Bel", at: [34.54792, 38.27365], turn: 185, rank: 3, evidence: excavated,
+   shape: {kind: hall, width: 30, depth: 14, height: 7},
+   phases: [[80, 400, whole], [1932, now, floor]],
+   built: "1st century",
+   text: "Here the priests of Bel ate together in honour of the god.", wiki: Palmyra}
+- {id: bel-fort, name: "Fort gate of the Temple of Bel", at: [34.54743, 38.27266], turn: 275, rank: 3, evidence: standing,
+   shape: {kind: fort, wall: 15, square: true, light: true, towers: [[34.54732, 38.27267, 11, 17], [34.54753, 38.27269, 11, 17], [34.54753, 38.27265, 11, 17], [34.54733, 38.27263, 11, 17]]},
+   phases: [[1132, now, whole]],
+   built: "1132",
+   text: "The rulers of Damascus closed the great gate with a high wall of reused stones when they made the temple a fort. Only a small door led in to the village.", wiki: Temple_of_Bel}
+# The great street, from the Temple of Bel to the west
+- {id: east-street-1, name: "Great Colonnade, eastern part", at: [34.54915, 38.27137], turn: 332, rank: 2, evidence: standing,
+   shape: {kind: palmyrene, form: street, width: 36.1, depth: 141.8, height: 9.5, street: 22.7, walk: 6.7, slope: 0.7, spacing: 3.4, standing: 0.5},
+   phases: [[190, 745, whole], [745, 1089, ruin, {kind: palmyrene, form: street, width: 36.1, depth: 141.8, height: 9.5, street: 22.7, walk: 6.7, slope: 0.7, spacing: 3.4, standing: 0.5}], [1089, 1930, ruin, {kind: palmyrene, form: street, width: 36.1, depth: 141.8, height: 9.5, street: 22.7, walk: 6.7, slope: 0.7, spacing: 3.4, standing: 0.15}], [1930, now, ruin, {kind: palmyrene, form: street, width: 36.1, depth: 141.8, height: 9.5, street: 22.7, walk: 6.7, slope: 0.7, spacing: 3.4, standing: 0.1}]],
+   built: "about 175 to 220",
+   text: "The widest part of the great street, almost 23 metres between its columns, leads from the arch to the gate of Bel. A fountain house stood beside it. Little of it is left.", wiki: Great_Colonnade_at_Palmyra}
+- {id: east-street-2, name: "Great Colonnade, eastern part", at: [34.54802, 38.27209], turn: 332, rank: 4, evidence: standing,
+   shape: {kind: palmyrene, form: street, width: 36.1, depth: 141.8, height: 9.5, street: 22.7, walk: 6.7, slope: 2.2, spacing: 3.4, standing: 0.5},
+   phases: [[194, 745, whole], [745, 1089, ruin, {kind: palmyrene, form: street, width: 36.1, depth: 141.8, height: 9.5, street: 22.7, walk: 6.7, slope: 2.2, spacing: 3.4, standing: 0.5}], [1089, 1930, ruin, {kind: palmyrene, form: street, width: 36.1, depth: 141.8, height: 9.5, street: 22.7, walk: 6.7, slope: 2.2, spacing: 3.4, standing: 0.15}], [1930, now, ruin, {kind: palmyrene, form: street, width: 36.1, depth: 141.8, height: 9.5, street: 22.7, walk: 6.7, slope: 2.2, spacing: 3.4, standing: 0.1}]],
+   built: "about 175 to 220",
+   text: "The last stretch before the gate of the Temple of Bel. Its columns were made of three long pieces, which was faster than piling up short drums.", wiki: Great_Colonnade_at_Palmyra}
+- {id: middle-street-1, name: "Great Colonnade, middle part", at: [34.55023, 38.27010], turn: 125, rank: 1, evidence: standing,
+   shape: {kind: palmyrene, form: street, width: 27, depth: 146.2, height: 9.5, street: 12.5, walk: 7.2, slope: 1.4, spacing: 3.4, standing: 0.8},
+   phases: [[222, 745, whole], [745, 1089, ruin, {kind: palmyrene, form: street, width: 27, depth: 146.2, height: 9.5, street: 12.5, walk: 7.2, slope: 1.4, spacing: 3.4, standing: 0.8}], [1089, 1930, ruin, {kind: palmyrene, form: street, width: 27, depth: 146.2, height: 9.5, street: 12.5, walk: 7.2, slope: 1.4, spacing: 3.4, standing: 0.6}], [1930, now, ruin, {kind: palmyrene, form: street, width: 27, depth: 146.2, height: 9.5, street: 12.5, walk: 7.2, slope: 1.4, spacing: 3.4, standing: 0.5}]],
+   built: "early 3rd century",
+   text: "The last part to be built joins the other two. The theatre, the baths and the Temple of Nabu lie along it. Columns before the theatre carried statues of Odaenathus and Zenobia.", wiki: Great_Colonnade_at_Palmyra}
+- {id: middle-street-2, name: "Great Colonnade, middle part", at: [34.55098, 38.26879], turn: 125, rank: 4, evidence: standing,
+   shape: {kind: palmyrene, form: street, width: 27, depth: 146.2, height: 9.5, street: 12.5, walk: 7.2, slope: 1.9, spacing: 3.4, standing: 0.8},
+   phases: [[226, 745, whole], [745, 1089, ruin, {kind: palmyrene, form: street, width: 27, depth: 146.2, height: 9.5, street: 12.5, walk: 7.2, slope: 1.9, spacing: 3.4, standing: 0.8}], [1089, 1930, ruin, {kind: palmyrene, form: street, width: 27, depth: 146.2, height: 9.5, street: 12.5, walk: 7.2, slope: 1.9, spacing: 3.4, standing: 0.6}], [1930, now, ruin, {kind: palmyrene, form: street, width: 27, depth: 146.2, height: 9.5, street: 12.5, walk: 7.2, slope: 1.9, spacing: 3.4, standing: 0.5}]],
+   built: "early 3rd century",
+   text: "This part narrows from 14 metres by the tetrapylon to 10 metres by the arch. Inscriptions from between 257 and 267 name Odaenathus and Zenobia.", wiki: Great_Colonnade_at_Palmyra}
+- {id: west-street-1, name: "Great Colonnade, western part", at: [34.55197, 38.26728], turn: 135, rank: 2, evidence: standing,
+   shape: {kind: palmyrene, form: street, width: 25.7, depth: 143.2, height: 9.5, street: 11.7, walk: 7, slope: 2.0, spacing: 3.4, standing: 0.7},
+   phases: [[160, 745, whole], [745, 1089, ruin, {kind: palmyrene, form: street, width: 25.7, depth: 143.2, height: 9.5, street: 11.7, walk: 7, slope: 2.0, spacing: 3.4, standing: 0.7}], [1089, 1930, ruin, {kind: palmyrene, form: street, width: 25.7, depth: 143.2, height: 9.5, street: 11.7, walk: 7, slope: 2.0, spacing: 3.4, standing: 0.4}], [1930, now, ruin, {kind: palmyrene, form: street, width: 25.7, depth: 143.2, height: 9.5, street: 11.7, walk: 7, slope: 2.0, spacing: 3.4, standing: 0.3}]],
+   built: "begun before 158",
+   text: "The oldest part of the great street runs straight for 500 metres to the west gate. The way between the columns was never paved, perhaps for the feet of the camels. Its columns are piled from short drums.", wiki: Great_Colonnade_at_Palmyra}
+- {id: west-street-2, name: "Great Colonnade, western part", at: [34.55289, 38.26618], turn: 135, rank: 4, evidence: standing,
+   shape: {kind: palmyrene, form: street, width: 25.7, depth: 143.2, height: 9.5, street: 11.7, walk: 7, slope: 2.0, spacing: 3.4, standing: 0.7},
+   phases: [[172, 745, whole], [745, 1089, ruin, {kind: palmyrene, form: street, width: 25.7, depth: 143.2, height: 9.5, street: 11.7, walk: 7, slope: 2.0, spacing: 3.4, standing: 0.7}], [1089, 1930, ruin, {kind: palmyrene, form: street, width: 25.7, depth: 143.2, height: 9.5, street: 11.7, walk: 7, slope: 2.0, spacing: 3.4, standing: 0.4}], [1930, now, ruin, {kind: palmyrene, form: street, width: 25.7, depth: 143.2, height: 9.5, street: 11.7, walk: 7, slope: 2.0, spacing: 3.4, standing: 0.3}]],
+   built: "begun before 158",
+   text: "The columns of this part consist of six to eight short drums. Brackets on them held bronze statues, with inscriptions for the people they showed.", wiki: Great_Colonnade_at_Palmyra}
+- {id: west-street-3, name: "Great Colonnade, western part", at: [34.55381, 38.26508], turn: 135, rank: 4, evidence: standing,
+   shape: {kind: palmyrene, form: street, width: 25.7, depth: 143.2, height: 9.5, street: 11.7, walk: 7, slope: 1.2, spacing: 3.4, standing: 0.7},
+   phases: [[148, 745, whole], [745, 1089, ruin, {kind: palmyrene, form: street, width: 25.7, depth: 143.2, height: 9.5, street: 11.7, walk: 7, slope: 1.2, spacing: 3.4, standing: 0.7}], [1089, 1930, ruin, {kind: palmyrene, form: street, width: 25.7, depth: 143.2, height: 9.5, street: 11.7, walk: 7, slope: 1.2, spacing: 3.4, standing: 0.4}], [1930, now, ruin, {kind: palmyrene, form: street, width: 25.7, depth: 143.2, height: 9.5, street: 11.7, walk: 7, slope: 1.2, spacing: 3.4, standing: 0.3}]],
+   built: "begun before 158",
+   text: "North of this stretch lie the houses of the northern quarter, the Temple of Baalshamin and the later churches.", wiki: Great_Colonnade_at_Palmyra}
+- {id: west-street-4, name: "Great Colonnade, western part", at: [34.55472, 38.26398], turn: 135, rank: 4, evidence: standing,
+   shape: {kind: palmyrene, form: street, width: 25.7, depth: 143.2, height: 9.5, street: 11.7, walk: 7, slope: 0.9, spacing: 3.4, standing: 0.7},
+   phases: [[138, 745, whole], [745, 1089, ruin, {kind: palmyrene, form: street, width: 25.7, depth: 143.2, height: 9.5, street: 11.7, walk: 7, slope: 0.9, spacing: 3.4, standing: 0.7}], [1089, 1930, ruin, {kind: palmyrene, form: street, width: 25.7, depth: 143.2, height: 9.5, street: 11.7, walk: 7, slope: 0.9, spacing: 3.4, standing: 0.4}], [1930, now, ruin, {kind: palmyrene, form: street, width: 25.7, depth: 143.2, height: 9.5, street: 11.7, walk: 7, slope: 0.9, spacing: 3.4, standing: 0.3}]],
+   built: "begun before 158",
+   text: "The last stretch before the west gate, near the end of the Transverse Colonnade.", wiki: Great_Colonnade_at_Palmyra}
+- {id: cross-street-1, name: "Transverse Colonnade", at: [34.55472, 38.26310], turn: 37, rank: 2, evidence: standing,
+   shape: {kind: palmyrene, form: street, width: 34, depth: 68.8, height: 9.5, street: 21, walk: 6.5, slope: -0.6, spacing: 3.4, standing: 0.6},
+   phases: [[150, 745, whole], [745, 1089, ruin, {kind: palmyrene, form: street, width: 34, depth: 68.8, height: 9.5, street: 21, walk: 6.5, slope: -0.6, spacing: 3.4, standing: 0.6}], [1089, 1930, ruin, {kind: palmyrene, form: street, width: 34, depth: 68.8, height: 9.5, street: 21, walk: 6.5, slope: -0.6, spacing: 3.4, standing: 0.3}], [1930, now, ruin, {kind: palmyrene, form: street, width: 34, depth: 68.8, height: 9.5, street: 21, walk: 6.5, slope: -0.6, spacing: 3.4, standing: 0.22}]],
+   built: "2nd century",
+   text: "A second street with columns runs from the end of the great one down to the Damascus Gate. It is a little older than the camp of Diocletian beside it.", wiki: Great_Colonnade_at_Palmyra}
+- {id: cross-street-2, name: "Transverse Colonnade", at: [34.55422, 38.26265], turn: 37, rank: 4, evidence: standing,
+   shape: {kind: palmyrene, form: street, width: 34, depth: 68.8, height: 9.5, street: 21, walk: 6.5, slope: -0.8, spacing: 3.4, standing: 0.6},
+   phases: [[153, 745, whole], [745, 1089, ruin, {kind: palmyrene, form: street, width: 34, depth: 68.8, height: 9.5, street: 21, walk: 6.5, slope: -0.8, spacing: 3.4, standing: 0.6}], [1089, 1930, ruin, {kind: palmyrene, form: street, width: 34, depth: 68.8, height: 9.5, street: 21, walk: 6.5, slope: -0.8, spacing: 3.4, standing: 0.3}], [1930, now, ruin, {kind: palmyrene, form: street, width: 34, depth: 68.8, height: 9.5, street: 21, walk: 6.5, slope: -0.8, spacing: 3.4, standing: 0.22}]],
+   built: "2nd century",
+   text: "The middle of the Transverse Colonnade, before the gate of the camp of Diocletian.", wiki: Great_Colonnade_at_Palmyra}
+- {id: cross-street-3, name: "Transverse Colonnade", at: [34.55373, 38.26220], turn: 37, rank: 4, evidence: standing,
+   shape: {kind: palmyrene, form: street, width: 34, depth: 68.8, height: 9.5, street: 21, walk: 6.5, slope: -1.2, spacing: 3.4, standing: 0.6},
+   phases: [[146, 745, whole], [745, 1089, ruin, {kind: palmyrene, form: street, width: 34, depth: 68.8, height: 9.5, street: 21, walk: 6.5, slope: -1.2, spacing: 3.4, standing: 0.6}], [1089, 1930, ruin, {kind: palmyrene, form: street, width: 34, depth: 68.8, height: 9.5, street: 21, walk: 6.5, slope: -1.2, spacing: 3.4, standing: 0.3}], [1930, now, ruin, {kind: palmyrene, form: street, width: 34, depth: 68.8, height: 9.5, street: 21, walk: 6.5, slope: -1.2, spacing: 3.4, standing: 0.22}]],
+   built: "2nd century",
+   text: "The lower end of the Transverse Colonnade by the Damascus Gate, where the road to Emesa left the city.", wiki: Great_Colonnade_at_Palmyra}
+# Gates, arch and squares of the street
+- {id: arch, name: "Monumental Arch", at: [34.54984, 38.27090], turn: 305, rank: 1, evidence: standing,
+   shape: {kind: palmyrene, form: arch, width: 28, depth: 7, height: 20, bend: 30},
+   phases: [[205, 1089, whole], [1089, 2015, ruin], [2015, now, floor]],
+   built: "under Septimius Severus, 193 to 211",
+   text: "Its two fronts stand 30 degrees apart, so that the arch looks square to both parts of the bending street. It was mended in the 1930s. Islamic State blew it up in 2015. Russia and Syria agreed in 2021 to restore it, but only studies were made.", wiki: Monumental_Arch_of_Palmyra}
+- {id: tetrapylon, name: "Great Tetrapylon", at: [34.55152, 38.26802], turn: 41, rank: 1, evidence: standing,
+   shape: {kind: palmyrene, form: tetrapylon, width: 18, depth: 18, height: 15, granite: true},
+   phases: [[295, 1089, whole], [1089, 1963, ruin, {kind: palmyrene, form: tetrapylon, width: 18, depth: 18, height: 15, granite: true, standing: 0.01}], [1963, 2017, ruin, {kind: palmyrene, form: tetrapylon, width: 18, depth: 18, height: 15, standing: 1}], [2017, now, ruin, {kind: palmyrene, form: tetrapylon, width: 18, depth: 18, height: 15, standing: 0.25}]],
+   built: "end of the 3rd century",
+   text: "Four groups of four columns stand on an oval square where the great street bends for the second time. The columns were of pink granite from Egypt. Only one was left when the monument was put up again in concrete in 1963. Islamic State destroyed most of it between late December 2016 and January 2017.", wiki: Tetrapylon}
+- {id: nymphaeum, name: "Fountain house", at: [34.54888, 38.27189], turn: 242, rank: 3, evidence: excavated,
+   shape: {kind: palmyrene, form: row, width: 22, depth: 9, height: 8.5, columns: 6, wall: 9},
+   phases: [[220, 500, whole]],
+   built: "3rd century",
+   text: "A public fountain with columns, added to the eastern part of the street.", wiki: Great_Colonnade_at_Palmyra}
+- {id: west-gate, name: "West Gate", at: [34.55523, 38.26337], turn: 315, rank: 3, evidence: excavated,
+   shape: {kind: arch, width: 18, depth: 4, height: 11, openings: 3},
+   phases: [[190, 745, whole]],
+   built: "late 2nd century",
+   text: "The great street ended at this gate, in front of the tomb of a rich family.", wiki: Great_Colonnade_at_Palmyra}
+- {id: damascus-gate, name: "Damascus Gate", at: [34.55342, 38.26191], turn: 217, rank: 2, evidence: excavated,
+   shape: {kind: arch, width: 20, depth: 5, height: 12, openings: 3},
+   phases: [[150, 745, whole]],
+   built: "2nd century",
+   text: "The gate at the lower end of the Transverse Colonnade, on an oval square. The road to Emesa and Damascus began here.", wiki: Palmyra}
+# Temples
+- {id: baalshamin-old, name: "First sanctuary of Baalshamin", at: [34.55325, 38.26997], turn: 128, rank: 3, evidence: excavated,
+   shape: {kind: court, width: 34, depth: 30, height: 5, porch: 4, stone: true},
+   phases: [[-120, 131, whole]],
+   built: "late 2nd century BCE, larger from 17",
+   text: "The lord of heaven was the god of the clan Bene Maazin, who settled north of the stream bed. Courts with columns grew around his altar from 17 CE on.", wiki: Temple_of_Baalshamin}
+- {id: baalshamin, name: "Temple of Baalshamin", at: [34.55325, 38.26997], turn: 128, rank: 1, evidence: standing,
+   shape: {kind: palmyrene, form: temple, width: 11, depth: 18, height: 9, columns: 4, base: 0.8},
+   phases: [[131, 745, whole], [745, 2015, ruin, {kind: palmyrene, form: temple, width: 11, depth: 18, height: 9, columns: 4, base: 0.8, standing: 1}], [2015, now, floor]],
+   built: "131",
+   text: "Male Agrippa gave this small temple after he had paid for Hadrian's visit. It was a church from the fifth century on and one of the best kept buildings of the city. Swiss archaeologists dug here from 1954 to 1956. Islamic State blew it up on 23 August 2015.", wiki: Temple_of_Baalshamin}
+- {id: baal-north, name: "North court of Baalshamin", at: [34.55356, 38.27018], turn: 131, rank: 3, evidence: excavated,
+   shape: {kind: palmyrene, form: court, width: 39, depth: 43, height: 6.5, walk: 4, spacing: 3.2, doors: 1},
+   phases: [[67, 430, whole], [430, 1954, floor], [1954, now, ruin, {kind: palmyrene, form: court, width: 39, depth: 43, height: 6.5, walk: 4, spacing: 3.2, doors: 1, standing: 0.45}]],
+   built: "about 67",
+   text: "The great court of the sanctuary, with halls of columns on its four sides. Some of the columns were set up again in 1966.", wiki: "fr:Temple_de_Baalshamin"}
+- {id: baal-south, name: "South court of Baalshamin", at: [34.55301, 38.26978], turn: 131, rank: 3, evidence: excavated,
+   shape: {kind: palmyrene, form: court, width: 21, depth: 21, height: 6, walk: 4, spacing: 3.2, doors: 1},
+   phases: [[149, 430, whole], [430, 1954, floor], [1954, now, ruin, {kind: palmyrene, form: court, width: 21, depth: 21, height: 6, walk: 4, spacing: 3.2, doors: 1, standing: 0.25}]],
+   built: "2nd century",
+   text: "A second court with columns on the side of the city.", wiki: Temple_of_Baalshamin}
+- {id: nabu-court, name: "Court of Nabu", at: [34.54960, 38.27033], turn: 205, rank: 3, evidence: excavated,
+   shape: {kind: palmyrene, form: court, width: 45, depth: 86, height: 6.5, walk: 6, spacing: 3.6, gate: 18, doors: 1, level: true},
+   phases: [[90, 400, whole], [400, 1963, floor], [1963, now, ruin, {kind: palmyrene, form: court, width: 45, depth: 86, height: 6.5, walk: 6, spacing: 3.6, gate: 18, doors: 1, level: true, standing: 0.12}]],
+   built: "late 1st century",
+   text: "The court narrows towards the gate in the south, which looked to the old town. One corner was cut off later to make room for the great street.", wiki: "de:Palmyra"}
+- {id: nabu, name: "Temple of Nabu", at: [34.54967, 38.27037], turn: 205, rank: 2, evidence: excavated,
+   shape: {kind: palmyrene, form: temple, width: 13, depth: 24, height: 8, columns: 6, around: true, base: 2.2},
+   phases: [[110, 400, whole], [400, 1963, floor], [1963, now, ruin, {kind: palmyrene, form: temple, width: 13, depth: 24, height: 8, columns: 6, around: true, base: 2.2, standing: 0.03}]],
+   built: "end of the 1st to 2nd century",
+   text: "Nabu, the Babylonian god of writing and wisdom, was seen as Apollo here. Thirty-two columns stood around his house on a podium. An inscription found here names Elahbel, who built the tower tomb. Only the podium and the feet of the columns are left.", wiki: "de:Palmyra"}
+- {id: allat-old, name: "First chapel of Al-lat", at: [34.55495, 38.26160], turn: 119, rank: 3, evidence: excavated,
+   shape: {kind: block, width: 6, depth: 8, height: 4, style: plaster},
+   phases: [[-50, 148, whole]],
+   built: "1st century BCE",
+   text: "The oldest house of the Arab goddess Al-lat was a small chapel at the edge of the town. The great lion of limestone stood by its wall.", wiki: Lion_of_Al-lāt}
+- {id: allat-court, name: "Court of Al-lat", at: [34.55492, 38.26166], turn: 119, rank: 3, evidence: excavated,
+   shape: {kind: palmyrene, form: court, width: 31, depth: 47, height: 5.5, walk: 5, spacing: 3.2, doors: 1},
+   phases: [[64, 385, whole], [385, 1975, floor], [1975, now, ruin, {kind: palmyrene, form: court, width: 31, depth: 47, height: 5.5, walk: 5, spacing: 3.2, doors: 1, standing: 0.12}]],
+   built: "1st to 2nd century",
+   text: "The long court of the goddess lay inside the later camp. An inscription on the lion's paw blesses whoever sheds no blood in the sanctuary.", wiki: Lion_of_Al-lāt}
+- {id: allat, name: "Temple of Al-lat", at: [34.55495, 38.26160], turn: 119, rank: 2, evidence: excavated,
+   shape: {kind: palmyrene, form: temple, width: 10, depth: 18, height: 8, columns: 4, base: 1},
+   phases: [[148, 385, whole], [385, 1975, floor], [1975, now, ruin, {kind: palmyrene, form: temple, width: 10, depth: 18, height: 8, columns: 4, base: 1, standing: 0.5}]],
+   built: "2nd century",
+   text: "A new temple with columns before its door, in the place of the old one. It was destroyed about 385 on the order of the prefect Maternus Cynegius. The altar, some columns and the frame of the door are left.", wiki: "it:Palmira"}
+- {id: lion, name: "Lion of Al-lat", at: [34.55476, 38.26182], turn: 119, rank: 3, evidence: excavated,
+   shape: {kind: statue, height: 3.5},
+   phases: [[20, 148, whole]],
+   built: "early 1st century CE",
+   text: "The lion of the goddess, 3.5 metres high and 15 tonnes heavy, holds a gazelle between its paws. When the temple was built anew, its pieces went into the foundation, where Polish archaeologists found them in 1977.", wiki: Lion_of_Al-lāt}
+- {id: hammon, name: "Temple of Baal-hamon", at: [34.54745, 38.25754], turn: 70, rank: 3, evidence: excavated,
+   shape: {kind: palmyrene, form: temple, width: 9, depth: 13, height: 7, columns: 2, base: 0.6},
+   phases: [[89, 400, whole]],
+   built: "89",
+   text: "A small temple with two columns before its door and a tower beside it stood on the hill Muntar over the spring. A mosaic shows it with stepped battlements.", wiki: Palmyra}
+# The theatre, the markets and the baths
+- {id: theatre, name: "Roman theatre", at: [34.55058, 38.26873], turn: 35, rank: 1, evidence: standing,
+   shape: {kind: palmyrene, form: theatre, width: 56, depth: 56, height: 7, stage: [45.5, 10.5, 9.5], level: true},
+   phases: [[200, 500, whole], [500, 1952, grass], [1952, 2017, ruin], [2017, now, ruin, {kind: palmyrene, form: theatre, width: 56, depth: 56, height: 7, stage: [45.5, 10.5, 9.5], level: true, standing: 0.9}]],
+   built: "2nd or early 3rd century",
+   text: "Eleven wedges of twelve rows of seats around a floor of 23.5 metres. The seats that were planned above them were never built. Sand covered it until the 1950s. In 2015 Islamic State killed prisoners on its stage, and in January 2017 it blew up the middle of the stage wall.", wiki: Roman_Theatre_at_Palmyra}
+- {id: agora, name: "Agora", at: [34.55055, 38.26717], turn: 225, rank: 1, evidence: excavated,
+   shape: {kind: palmyrene, form: court, width: 71, depth: 84, height: 8, walk: 7, spacing: 3.6, doors: 3, level: true},
+   phases: [[80, 500, whole], [500, 1939, floor], [1939, now, ruin, {kind: palmyrene, form: court, width: 71, depth: 84, height: 8, walk: 7, spacing: 3.6, doors: 3, level: true, standing: 0.25}]],
+   built: "second half of the 1st century",
+   text: "The market of the caravan city had eleven doors. About 200 statues stood on brackets: senators on the east side, officials on the north, soldiers on the west and leaders of caravans on the south.", wiki: Palmyra}
+- {id: tariff-court, name: "Tariff Court", at: [34.55021, 38.26763], turn: 226, rank: 2, evidence: excavated,
+   shape: {kind: palmyrene, form: court, width: 39, depth: 88, height: 9, walk: 0, doors: 3, level: true},
+   phases: [[80, 500, whole], [500, 1939, floor], [1939, now, ruin, {kind: palmyrene, form: court, width: 39, depth: 88, height: 9, walk: 0, doors: 3, level: true}]],
+   built: "second half of the 1st century",
+   text: "In front of this large walled court stood the stone with the tax law of 137. The city wall was later built across its main gate.", wiki: Palmyra}
+- {id: triclinium, name: "Banquet hall of the agora", at: [34.55061, 38.26662], turn: 45, rank: 3, evidence: excavated,
+   shape: {kind: hall, width: 12, depth: 15, height: 7},
+   phases: [[90, 500, whole], [1939, now, floor]],
+   built: "2nd half of the 1st century",
+   text: "A room of 12 by 15 metres for up to 40 guests, with a band of Greek keys halfway up its wall.", wiki: Palmyra}
+- {id: senate, name: "Senate building", at: [34.55052, 38.26815], turn: 47, rank: 3, evidence: excavated,
+   shape: {kind: hall, width: 16, depth: 26, height: 7},
+   phases: [[100, 500, whole], [1950, now, floor]],
+   built: "2nd century",
+   text: "A small house with a porch and an inner court behind the theatre, taken for the seat of the city's council.", wiki: Palmyra}
+- {id: baths, name: "Baths of Diocletian", at: [34.55073, 38.27012], turn: 212, rank: 2, evidence: excavated,
+   shape: {kind: palmyrene, form: court, width: 85, depth: 51, height: 8, walk: 5, spacing: 3.5, pool: [24, 14], doors: 1, level: true},
+   phases: [[195, 700, whole], [700, 1959, floor], [1959, now, ruin, {kind: palmyrene, form: court, width: 85, depth: 51, height: 8, walk: 5, spacing: 3.5, pool: [24, 14], doors: 1, level: true, standing: 0.08}]],
+   built: "late 2nd century, renewed about 300",
+   text: "Baths of 51 by 85 metres with a pool between columns and an eight-sided room to undress in. The governor Sossianus Hierocles claimed to have built them, but he only had them renewed.", wiki: Palmyra}
+- {id: baths-porch, name: "Porch of the baths", at: [34.55030, 38.27006], turn: 215, rank: 3, evidence: standing,
+   shape: {kind: palmyrene, form: row, width: 17, depth: 5, height: 12.5, columns: 4, granite: true},
+   phases: [[200, 1089, whole], [1089, now, ruin]],
+   built: "about 200",
+   text: "Four columns of Egyptian granite, each 12.5 metres high and 20 tonnes heavy, mark the way into the baths from the street.", wiki: Palmyra}
+- {id: street-annex, name: "Building by the great street", at: [34.55103, 38.26811], turn: 304, rank: 4, evidence: excavated,
+   shape: {kind: hall, width: 30, depth: 40, height: 7},
+   phases: [[215, 500, whole], [1950, now, floor]],
+   built: "3rd century, an estimate",
+   text: "A building beside the great street that is often called the Caesareum, a place to honour the emperors.", wiki: Great_Colonnade_at_Palmyra}
+# The camp of Diocletian
+- {id: camp, name: "Camp of Diocletian", at: [34.55482, 38.26147], turn: 122, rank: 1, evidence: excavated,
+   shape: {kind: palmyrene, form: court, width: 130, depth: 210, height: 5, walk: 0, plain: true, doors: 1, wall: 5},
+   phases: [[300, 745, whole], [745, 1960, floor], [1960, now, ruin, {kind: palmyrene, form: court, width: 130, depth: 210, height: 5, walk: 0, plain: true, doors: 1, wall: 5}]],
+   built: "293 to 305",
+   text: "The seat of the First Illyrian Legion, laid out by the governor Sossianus Hierocles over an older quarter. It covered four hectares. A Polish team has dug here since 1959.", wiki: Camp_of_Diocletian}
+- {id: principia, name: "Temple of the Standards", at: [34.55507, 38.26055], turn: 121, rank: 2, evidence: excavated,
+   shape: {kind: palmyrene, form: temple, width: 30, depth: 22, height: 10, columns: 4, base: 3.4},
+   phases: [[300, 745, whole], [745, now, ruin, {kind: palmyrene, form: temple, width: 30, depth: 22, height: 10, columns: 4, base: 3.4, standing: 0.25}]],
+   built: "293 to 305",
+   text: "At the head of the camp a wide stair leads to the hall where the legion kept its standards. The inscription over its door names Diocletian and his fellow emperors.", wiki: Camp_of_Diocletian}
+- {id: camp-way-1, name: "Main street of the camp", at: [34.55453, 38.26205], turn: 121, rank: 3, evidence: excavated,
+   shape: {kind: palmyrene, form: street, width: 20, depth: 60, height: 9.5, street: 9, walk: 4.5, slope: 0, standing: 0.35},
+   phases: [[300, 745, whole], [745, now, ruin, {kind: palmyrene, form: street, width: 20, depth: 60, height: 9.5, street: 9, walk: 4.5, slope: 0, standing: 0.2}]],
+   built: "about 300",
+   text: "Columns line the main street of the camp. Stones of older buildings went into it, one with an inscription that calls Odaenathus king of kings.", wiki: Camp_of_Diocletian}
+- {id: camp-way-2, name: "Forum of the camp", at: [34.55493, 38.26085], turn: 121, rank: 3, evidence: excavated,
+   shape: {kind: palmyrene, form: street, width: 20, depth: 60, height: 9.5, street: 9, walk: 4.5, slope: 0, standing: 0.35},
+   phases: [[300, 745, whole], [745, now, ruin, {kind: palmyrene, form: street, width: 20, depth: 60, height: 9.5, street: 9, walk: 4.5, slope: 0, standing: 0.2}]],
+   built: "about 300",
+   text: "A square with columns before the stair to the hall of the standards.", wiki: Camp_of_Diocletian}
+# Churches and houses
+- {id: basilica-1, name: "Church north of the street", at: [34.55381, 38.26593], turn: 307, rank: 3, evidence: excavated,
+   shape: {kind: church, width: 20, depth: 34, height: 11},
+   phases: [[470, 745, whole], [1990, now, floor, {kind: hall, width: 20, depth: 34, height: 11}]],
+   built: "5th to 6th century",
+   text: "One of several churches between the great street and the northern wall, with a court beside it. The year is an estimate.", wiki: Palmyra}
+- {id: basilica-2, name: "Church by the northern wall", at: [34.55374, 38.26676], turn: 307, rank: 3, evidence: excavated,
+   shape: {kind: church, width: 18, depth: 30, height: 11},
+   phases: [[540, 745, whole], [1990, now, floor, {kind: hall, width: 18, depth: 30, height: 11}]],
+   built: "6th century",
+   text: "One of the churches of the time of Justinian, who had the churches of Palmyra repaired.", wiki: Palmyra}
+- {id: basilica-3, name: "Church in the northern quarter", at: [34.55409, 38.26720], turn: 307, rank: 3, evidence: excavated,
+   shape: {kind: church, width: 16, depth: 26, height: 11},
+   phases: [[550, 745, whole], [1990, now, floor, {kind: hall, width: 16, depth: 26, height: 11}]],
+   built: "6th century",
+   text: "A smaller church among the old houses with courts.", wiki: Palmyra}
+- {id: basilica-4, name: "Basilica IV", at: [34.55478, 38.26811], turn: 310, rank: 3, evidence: excavated,
+   shape: {kind: church, width: 27.5, depth: 47.5, height: 15},
+   phases: [[535, 745, whole], [1990, now, floor, {kind: hall, width: 27.5, depth: 47.5, height: 15}]],
+   built: "6th century",
+   text: "The largest church of Palmyra, 27.5 by 47.5 metres, with columns about seven metres high. It is dated to the age of Justinian.", wiki: Palmyra}
+- {id: achilles-house, name: "House of Achilles", at: [34.54688, 38.27589], turn: 294, rank: 3, evidence: excavated,
+   shape: {kind: palmyrene, form: court, width: 34, depth: 40, height: 5.5, walk: 4.5, spacing: 3, doors: 1, plain: true, wall: 7},
+   phases: [[160, 273, whole], [1940, now, floor]],
+   built: "2nd to 3rd century",
+   text: "A rich house behind the Temple of Bel, with seventeen rooms around its courts. It is named after the mosaic with Achilles that was found in it.", wiki: "fr:Palmyre"}
+- {id: cassiopeia-house, name: "House of Cassiopeia", at: [34.54723, 38.27608], turn: 294, rank: 3, evidence: excavated,
+   shape: {kind: palmyrene, form: court, width: 34, depth: 42, height: 5.5, walk: 4.5, spacing: 3, doors: 1, plain: true, wall: 7},
+   phases: [[160, 273, whole], [1940, now, floor]],
+   built: "2nd to 3rd century",
+   text: "The neighbour of the House of Achilles. Its mosaic shows Cassiopeia. Artists from Antioch probably laid the floors of both houses.", wiki: "fr:Palmyre"}
+- {id: north-house-1, name: "House with columns by the great street", at: [34.55235, 38.26790], turn: 310, rank: 3, evidence: excavated,
+   shape: {kind: palmyrene, form: court, width: 36, depth: 46, height: 5.5, walk: 4.5, spacing: 3, doors: 1, plain: true, wall: 7},
+   phases: [[160, 273, whole], [1940, now, floor]],
+   built: "2nd to 3rd century",
+   text: "One of the large houses of the northern quarter, with rooms around a court with columns.", wiki: "fr:Palmyre"}
+- {id: north-house-2, name: "House with columns in the northern quarter", at: [34.55273, 38.26829], turn: 310, rank: 3, evidence: excavated,
+   shape: {kind: palmyrene, form: court, width: 30, depth: 38, height: 5.5, walk: 4.5, spacing: 3, doors: 1, plain: true, wall: 7},
+   phases: [[160, 273, whole], [1940, now, floor]],
+   built: "2nd to 3rd century",
+   text: "Rich families lived in houses like this one, partly of stone and partly of mud brick.", wiki: "fr:Palmyre"}
+# The spring and the hill of tombs
+- {id: efqa, name: "Efqa spring", at: [34.54805, 38.25852], turn: 60, rank: 1, evidence: standing,
+   shape: {kind: basin, width: 9, depth: 22, height: 0.6},
+   phases: [[-2499, now, whole]],
+   built: "a spring with a channel of about 400 metres cut into the hill",
+   text: "Warm water with a smell of sulphur, about 33 degrees, runs out of the hill Muntar. The god Yarhibol chose a keeper of the spring every year. It ran dry in 1994 after drought and too much pumping, and flows again since 2019 or 2022, as the accounts differ.", wiki: Efqa_Spring}
+- {id: efqa-altars, name: "Altars of Yarhibol at the spring", at: [34.54790, 38.25863], turn: 330, rank: 3, evidence: excavated,
+   shape: {kind: steps, width: 5, depth: 5, height: 1.8},
+   phases: [[50, 390, whole]],
+   built: "1st to 3rd century",
+   text: "Small chapels cut in the rock and altars for incense stood by the water of the god Yarhibol.", wiki: Efqa_Spring}
+# The valley of the tombs and the other cemeteries
+- {id: elahbel, name: "Tower of Elahbel", at: [34.55271, 38.25239], turn: 180, rank: 1, evidence: standing,
+   shape: {kind: palmyrene, form: tower, width: 12, depth: 12, height: 22},
+   phases: [[103, 2015, whole], [2015, now, floor]],
+   built: "103",
+   text: "Marcus Ulpius Elahbel and his three brothers built this tomb of four storeys, with painted ceilings and rows of niches for the dead. Pieces of very early Chinese silk were found here. Islamic State blew it up in August 2015.", wiki: Tower_of_Elahbel}
+- {id: iamblichus, name: "Tower of Iamblichus", at: [34.55228, 38.25743], turn: 15, rank: 2, evidence: standing,
+   shape: {kind: palmyrene, form: tower, width: 10, depth: 10, height: 17.7},
+   phases: [[83, 2015, whole], [2015, now, floor]],
+   built: "81 or 83",
+   text: "The best kept of the early towers, about 58 feet high. Islamic State destroyed it in August 2015.", wiki: Valley_of_the_Tombs}
+- {id: atenatan, name: "Tower of Atenatan", at: [34.55293, 38.25053], turn: 170, rank: 2, evidence: standing,
+   shape: {kind: palmyrene, form: tower, width: 8, depth: 8, height: 12, plain: true},
+   phases: [[-9, 1089, whole], [1089, 2015, ruin], [2015, now, floor]],
+   built: "9 BCE",
+   text: "The oldest tomb with a date, 9 BCE, built of rough stones and narrower at the top.", wiki: Valley_of_the_Tombs}
+- {id: kitot, name: "Tower of Kitot", at: [34.55201, 38.25803], turn: 31, rank: 2, evidence: standing,
+   shape: {kind: palmyrene, form: tower, width: 9, depth: 9, height: 13},
+   phases: [[40, 2015, whole], [2015, now, floor]],
+   built: "40 or 44",
+   text: "A family tomb with the owner and his household shown over the door. It was destroyed in 2015.", wiki: Valley_of_the_Tombs}
+- {id: three-brothers, name: "Tomb of the Three Brothers", at: [34.54524, 38.25512], turn: 60, rank: 3, evidence: excavated,
+   shape: {kind: palmyrene, form: hypogeum, width: 4, depth: 9, height: 1},
+   phases: [[160, 300, whole], [1930, now, whole]],
+   built: "about 160",
+   text: "A stair leads down to a tomb under the ground with painted walls: the dead in round frames held by winged women, Ganymede and Achilles. Places in it were sold to other families.", wiki: "de:Palmyra"}
+- {id: yarhai, name: "Tomb of Yarhai", at: [34.55235, 38.25097], turn: 170, rank: 3, evidence: excavated,
+   shape: {kind: palmyrene, form: hypogeum, width: 4, depth: 9, height: 1},
+   phases: [[108, 300, whole], [1930, 1935, whole]],
+   built: "108",
+   text: "The rock-cut tomb of a family, with a banquet of the dead at its end. It was dug out in the 1930s, moved to Damascus in 1935 and built up again in the National Museum of Damascus.", wiki: Hypogeum_of_Yarhai}
+- {id: borfa, name: "Tomb of Burfa and Burli", at: [34.54452, 38.25566], turn: 60, rank: 3, evidence: excavated,
+   shape: {kind: palmyrene, form: hypogeum, width: 4, depth: 9, height: 1},
+   phases: [[128, 300, whole], [1930, 1950, whole]],
+   built: "128",
+   text: "A tomb under the ground with the founders of the family and their kin in stone. It stands in the National Museum of Damascus today. The year it was moved and its old place on the map are estimates. The dated tombs of this kind are from 81 to 232.", wiki: "de:Palmyra"}
+- {id: house-tomb, name: "Funerary temple", at: [34.55541, 38.26316], turn: 135, rank: 1, evidence: standing,
+   shape: {kind: palmyrene, form: temple, width: 16, depth: 20, height: 9, columns: 6, base: 1.6},
+   phases: [[230, 1089, whole], [1089, now, ruin, {kind: palmyrene, form: temple, width: 16, depth: 20, height: 9, columns: 6, base: 1.6, standing: 1}]],
+   built: "3rd century",
+   text: "The great street ends at this tomb, number 86, with a porch of six columns and carved vines. It is the only tomb inside the city wall. Who lay in its crypt is not known. Some think of the royal family.", wiki: Palmyra}
+- {id: tower-a, name: "Tower tomb on Umm al-Bilqis", at: [34.55243, 38.25599], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: palmyrene, form: tower, width: 7, depth: 7, height: 9, plain: true},
+   phases: [[-124, 1089, whole], [1089, 2015, ruin], [2015, now, floor]],
+   built: "late 2nd century BCE to 128",
+   text: "One of the towers in a row on the slope of the hill Umm al-Bilqis, up to four storeys high.", wiki: Valley_of_the_Tombs}
+- {id: tower-b, name: "Tower tomb on Umm al-Bilqis", at: [34.55229, 38.25674], turn: 9, rank: 4, evidence: standing,
+   shape: {kind: palmyrene, form: tower, width: 9, depth: 9, height: 14},
+   phases: [[-20, 1089, whole], [1089, 2015, ruin], [2015, now, floor]],
+   built: "late 2nd century BCE to 128",
+   text: "The youngest tower with a date is of 128. After that rich families built tombs like temples.", wiki: Valley_of_the_Tombs}
+- {id: tower-c, name: "Tower tomb on Umm al-Bilqis", at: [34.55216, 38.25766], turn: 27, rank: 4, evidence: standing,
+   shape: {kind: palmyrene, form: tower, width: 10, depth: 10, height: 13},
+   phases: [[30, 1089, whole], [1089, now, ruin]],
+   built: "late 2nd century BCE to 128",
+   text: "Each tower belonged to a family. Poorer people could rent places in it.", wiki: Valley_of_the_Tombs}
+- {id: tower-d, name: "Tower tomb on Umm al-Bilqis", at: [34.55174, 38.25840], turn: 60, rank: 4, evidence: standing,
+   shape: {kind: palmyrene, form: tower, width: 8.5, depth: 8.5, height: 10},
+   phases: [[20, 1089, whole], [1089, now, ruin]],
+   built: "late 2nd century BCE to 128",
+   text: "A small tower of the row, narrower at the top.", wiki: Valley_of_the_Tombs}
+- {id: tower-e, name: "Tower tomb on Umm al-Bilqis", at: [34.55186, 38.25822], turn: 47, rank: 4, evidence: standing,
+   shape: {kind: palmyrene, form: tower, width: 8, depth: 8, height: 11, plain: true},
+   phases: [[50, 1089, whole], [1089, now, ruin]],
+   built: "late 2nd century BCE to 128",
+   text: "The dead were pushed into niches in rows above each other, which were closed with their portraits in stone.", wiki: Valley_of_the_Tombs}
+- {id: tower-f, name: "Tower tomb on Umm al-Bilqis", at: [34.55155, 38.25862], turn: 82, rank: 4, evidence: standing,
+   shape: {kind: palmyrene, form: tower, width: 6, depth: 6, height: 7, plain: true},
+   phases: [[-128, 1089, whole], [1089, now, ruin]],
+   built: "late 2nd century BCE to 128",
+   text: "A small tower on the slope. Only its lower part stands.", wiki: Valley_of_the_Tombs}
+- {id: tower-g, name: "Tower tomb on Umm al-Bilqis", at: [34.55134, 38.25855], turn: 72, rank: 4, evidence: standing,
+   shape: {kind: palmyrene, form: tower, width: 7, depth: 7, height: 8},
+   phases: [[10, 1089, whole], [1089, now, ruin]],
+   built: "late 2nd century BCE to 128",
+   text: "The last tower of the row, nearest to the city.", wiki: Valley_of_the_Tombs}
+- {id: tower-v, name: "Tower tomb in the valley", at: [34.55334, 38.25602], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: palmyrene, form: tower, width: 9, depth: 9, height: 12},
+   phases: [[60, 1089, whole], [1089, now, ruin]],
+   built: "late 2nd century BCE to 128",
+   text: "A tower by the road through the valley. The French map of 1939 marks it.", wiki: Valley_of_the_Tombs}
+- {id: tower-w, name: "Tower tomb in the valley", at: [34.55329, 38.24922], turn: 174, rank: 4, evidence: standing,
+   shape: {kind: palmyrene, form: tower, width: 9, depth: 9, height: 13},
+   phases: [[90, 1089, whole], [1089, 2015, ruin], [2015, now, floor]],
+   built: "late 2nd century BCE to 128",
+   text: "One of the tombs in the west of the valley. More than fifty monuments stood in it.", wiki: Valley_of_the_Tombs}
+- {id: tower-x, name: "Tower tomb in the valley", at: [34.55341, 38.25435], turn: 170, rank: 4, evidence: standing,
+   shape: {kind: palmyrene, form: tower, width: 8, depth: 8, height: 9, plain: true},
+   phases: [[-40, 1089, whole], [1089, now, ruin]],
+   built: "late 2nd century BCE to 128",
+   text: "Remains of a tower in the west of the valley.", wiki: Valley_of_the_Tombs}
+# After the ancient city
+- {id: souq-1, name: "Umayyad market", at: [34.55179, 38.26749], turn: 135, rank: 2, evidence: excavated,
+   shape: {kind: palmyrene, form: market, width: 9, depth: 56, height: 3.6},
+   phases: [[705, 850, whole], [1985, now, floor]],
+   built: "early 8th century",
+   text: "Small shops of reused stone stood in two rows in the middle of the great street, which had been open to camels and carts for five centuries.", wiki: Palmyra}
+- {id: souq-2, name: "Umayyad market", at: [34.55222, 38.26698], turn: 135, rank: 4, evidence: excavated,
+   shape: {kind: palmyrene, form: market, width: 9, depth: 56, height: 3.6},
+   phases: [[705, 850, whole], [1985, now, floor]],
+   built: "early 8th century",
+   text: "More of the shops of the Umayyad market, in the middle of the old street.", wiki: Palmyra}
+- {id: souq-3, name: "Umayyad market", at: [34.55264, 38.26648], turn: 135, rank: 4, evidence: excavated,
+   shape: {kind: palmyrene, form: market, width: 9, depth: 56, height: 3.6},
+   phases: [[705, 850, whole], [1985, now, floor]],
+   built: "early 8th century",
+   text: "More of the shops of the Umayyad market, in the middle of the old street.", wiki: Palmyra}
+- {id: castle, name: "Castle of Fakhr al-Din (Qalat Ibn Maan)", osm: w1197965480, turn: 94, rank: 1, evidence: standing,
+   shape: {kind: fort, wall: 12, square: true, light: true, towers: [[34.56243, 38.25698, 10, 16], [34.56250, 38.25719, 8, 15], [34.56262, 38.25737, 10, 17], [34.56277, 38.25738, 9, 15], [34.56293, 38.25726, 9, 16], [34.56306, 38.25705, 10, 18], [34.56291, 38.25698, 8, 15], [34.56271, 38.25701, 8, 15], [34.56257, 38.25697, 8, 15]]},
+   phases: [[1230, 2015, whole], [2015, now, whole]],
+   built: "about 1230, or later in the 13th century",
+   text: "A castle on a steep hill about 120 metres over the ruins, behind a ditch with a drawbridge. Some hold that Shirkuh II of Homs built it, others the Mamluks. It bears the name of the emir of Lebanon who repaired it after 1630. In 2016 Islamic State blew up the stair to its gate.", wiki: Palmyra_Castle}
+- {id: castle-halls, name: "Rooms of the castle", at: [34.56271, 38.25714], turn: 352, rank: 4, evidence: inferred,
+   shape: {kind: block, width: 20, depth: 44, height: 13, style: plaster},
+   phases: [[1230, now, whole]],
+   built: "about 1230, or later in the 13th century",
+   text: "What fills the castle inside its towers. It is drawn here as one block, which is an estimate.", wiki: Palmyra_Castle}
+# The new town and the last hundred years
+- {id: prison, name: "Tadmur Prison", at: [34.55884, 38.28535], turn: 206, rank: 1, evidence: excavated,
+   shape: {kind: palmyrene, form: court, width: 236, depth: 236, height: 4, walk: 0, plain: true, doors: 1, wall: 4.5, level: true},
+   phases: [[1925, 2015, whole], [2015, now, floor]],
+   built: "French barracks of the 1920s or 1930s, prison from 1963 at the latest",
+   text: "French barracks that became the most feared prison of Syria under Hafez al-Assad. On 27 June 1980 soldiers killed 500 to 1,100 prisoners here. It was closed in 2001, opened again in June 2011, and blown up by Islamic State on 30 May 2015.", wiki: Tadmor_Prison}
+- {id: prison-block, name: "Cell blocks of the prison", at: [34.55867, 38.28495], turn: 206, rank: 3, evidence: excavated,
+   shape: {kind: block, width: 67, depth: 72, height: 6, style: plaster},
+   phases: [[1925, 2015, whole]],
+   built: "French barracks of the 1920s or 1930s",
+   text: "The main block of the prison, with cells around its courts. Islamic State blew it up on 30 May 2015.", wiki: Tadmor_Prison}
+- {id: museum, name: "Palmyra Museum", at: [34.55527, 38.27482], turn: 197, rank: 1, evidence: standing,
+   shape: {kind: block, width: 66, depth: 20, height: 9, style: plaster},
+   phases: [[1961, now, whole]],
+   built: "1960s, an estimate",
+   text: "The museum stands between the ruins and the town. Before Islamic State came in 2015, more than 400 statues and hundreds of other things were taken from it to Damascus. Many that stayed were broken or stolen.", wiki: Palmyra}
+- {id: zenobia-hotel, name: "Hôtel Zénobie", at: [34.55407, 38.27080], turn: 205, rank: 2, evidence: standing,
+   shape: {kind: block, width: 44, depth: 16, height: 6, style: plaster},
+   phases: [[1930, now, whole]],
+   built: "on the French map of 1939, which gives this name",
+   text: "A small hotel among the ruins, near the Temple of Baalshamin. The French map of 1939 shows it with this name.", wiki: "https://commons.wikimedia.org/wiki/File:Palmyre_-_btv1b530577789.jpg"}
+- {id: serail, name: "Serail", at: [34.54937, 38.27246], turn: 175, rank: 3, evidence: inferred,
+   shape: {kind: court, width: 42, depth: 42, height: 6, porch: 4, stone: true},
+   phases: [[1905, 1970, whole]],
+   built: "on the French map of 1939",
+   text: "The house of the government stood around a court just north of the Temple of Bel. When it was built and pulled down is an estimate.", wiki: "https://commons.wikimedia.org/wiki/File:Palmyre_-_btv1b530577789.jpg"}
+- {id: laperrine, name: "Post Laperrine", at: [34.55133, 38.27252], turn: 200, rank: 3, evidence: inferred,
+   shape: {kind: court, width: 56, depth: 48, height: 5, porch: 3, stone: true},
+   phases: [[1922, 1955, whole]],
+   built: "on the French map of 1939",
+   text: "A post of the French army between the village and the new town. Its size and its years are estimates.", wiki: "https://commons.wikimedia.org/wiki/File:Palmyre_-_btv1b530577789.jpg"}
+- {id: fort-weygand, name: "Fort Weygand", at: [34.55505, 38.29217], turn: 200, rank: 3, evidence: inferred,
+   shape: {kind: court, width: 120, depth: 110, height: 6, porch: 4, stone: true},
+   phases: [[1930, 1960, whole], [1960, 1980, ruin]],
+   built: "about 1930, an estimate",
+   text: "French fort north-east of the ruins. In June and July 1941 British troops and the Arab Legion fought here with the garrison of Vichy France. The map of 1939 has a military post at this place.", wiki: Battle_of_Palmyra_(1941)}
+- {id: new-mosque, name: "Mosque of the new town", at: [34.55529, 38.27732], turn: 287, rank: 2, evidence: standing,
+   shape: {kind: cairene, width: 24, depth: 34, height: 7, colour: stone, minarets: [{at: [9, 14], height: 24}]},
+   phases: [[1932, now, whole]],
+   built: "about 1932",
+   text: "The French map of 1939 shows a mosque in the middle of the new town. The village had prayed in the Temple of Bel before.", wiki: "https://commons.wikimedia.org/wiki/File:Palmyre_-_btv1b530577789.jpg"}
+- {id: mosque-saha, name: "Mosque of the Square (al-Saha)", at: [34.55722, 38.27766], turn: 287, rank: 3, evidence: standing,
+   shape: {kind: cairene, width: 20, depth: 34, height: 8, colour: stone, minarets: [{at: [7, 14], height: 27}]},
+   phases: [[1955, now, whole]],
+   built: "20th century, an estimate",
+   text: "A mosque in the middle of the town, by its main square.", wiki: Palmyra_(modern_city)}
+- {id: mosque-east, name: "Mosque in the eastern town", at: [34.55564, 38.28188], turn: 287, rank: 3, evidence: standing,
+   shape: {kind: cairene, width: 26, depth: 30, height: 8, colour: stone, minarets: [{at: [10, 12], height: 27}]},
+   phases: [[1985, now, whole]],
+   built: "late 20th century, an estimate",
+   text: "One of the mosques of the quarters built after 1970. Most people of Tadmur are Sunni Muslims.", wiki: Palmyra_(modern_city)}
+- {id: mosque-north, name: "Mosque in the northern town", at: [34.56578, 38.28122], turn: 264, rank: 3, evidence: standing,
+   shape: {kind: cairene, width: 28, depth: 32, height: 8, colour: stone, minarets: [{at: [11, 13], height: 27}]},
+   phases: [[1992, now, whole]],
+   built: "late 20th century, an estimate",
+   text: "A mosque of the newer streets in the north of the town.", wiki: Palmyra_(modern_city)}
+- {id: mosque-hill, name: "Mosque in the north-western town", at: [34.56515, 38.26918], turn: 264, rank: 3, evidence: standing,
+   shape: {kind: cairene, width: 28, depth: 31, height: 8, colour: stone, minarets: [{at: [11, 12], height: 27}]},
+   phases: [[1998, now, whole]],
+   built: "late 20th century, an estimate",
+   text: "A mosque of the quarter at the foot of the hills.", wiki: Palmyra_(modern_city)}
+- {id: mosque-ruined, name: "Ruined mosque", at: [34.56179, 38.27570], turn: 287, rank: 3, evidence: standing,
+   shape: {kind: cairene, width: 30, depth: 36, height: 9, colour: stone, minarets: [{at: [12, 15], height: 31}]},
+   phases: [[1975, 2015, whole], [2015, now, ruin]],
+   built: "20th century, an estimate",
+   text: "OpenStreetMap shows this mosque as a ruin. When it was built and when it fell are estimates; much of the town was damaged between 2015 and 2017.", wiki: Palmyra_(modern_city)}
+- {id: hospital, name: "Tadmur National Hospital", at: [34.56747, 38.27330], turn: 96, rank: 2, evidence: standing,
+   shape: {kind: block, width: 44, depth: 24, height: 14, style: concrete},
+   phases: [[1985, now, whole]],
+   built: "late 20th century, an estimate",
+   text: "The hospital of the town and the desert around it, on its grounds in the north.", wiki: Palmyra_(modern_city)}
+- {id: town-hall, name: "Town hall", at: [34.55625, 38.27514], turn: 194, rank: 3, evidence: standing,
+   shape: {kind: block, width: 36, depth: 9, height: 10, style: plaster},
+   phases: [[1975, now, whole]],
+   built: "20th century, an estimate",
+   text: "The seat of the town by the square Saahat al-Ra'is, where the main road, Quwatli Street, begins.", wiki: Palmyra_(modern_city)}
+- {id: oasis-hotel, name: "Hotel on the road from Homs", at: [34.54719, 38.25993], turn: 201, rank: 2, evidence: standing,
+   shape: {kind: block, width: 120, depth: 34, height: 12, style: concrete},
+   phases: [[1985, now, whole]],
+   built: "late 20th century, an estimate",
+   text: "A large hotel by the spring, from the years when the town lived on visitors to the ruins. It is damaged now. Troops fought for a hotel on this side of the town in March 2016.", wiki: Palmyra_offensive_(March_2016)}
+- {id: visitor-centre, name: "Visitor centre", at: [34.54938, 38.27249], turn: 87, rank: 4, evidence: standing,
+   shape: {kind: block, width: 46, depth: 14, height: 5, style: plaster},
+   phases: [[2009, now, whole]],
+   built: "about 2009, an estimate",
+   text: "A house for visitors beside the ruins.", wiki: Palmyra_(modern_city)}
+- {id: runway, name: "Runway of the airfield", at: [34.55736, 38.31684], turn: 84, rank: 2, evidence: standing, base: low,
+   shape: {kind: steps, width: 45, depth: 2880, height: 0.3},
+   phases: [[1955, now, whole]],
+   built: "an airfield since the French time, as Camp Mermoz",
+   text: "The runway is 2,880 metres long. The airfield belongs to the army and changed hands with the town four times from 2015 to 2017 and once more in December 2024.", wiki: Palmyra_Airport}
+- {id: nizar-tomb, name: "Tomb of Nizar Abu Bahaaeddine", at: [34.54596, 38.27925], turn: 0, rank: 3, evidence: inferred,
+   shape: {kind: cairene, width: 8, depth: 8, height: 5, colour: white, domes: [{at: [0, 0], diameter: 6, top: 9, style: plain}]},
+   phases: [[1580, 2015, whole], [2015, now, floor, {kind: palmyrene, form: tower, width: 8, depth: 8, height: 5}]],
+   built: "16th century",
+   text: "The tomb of a Sufi scholar who lived here in the 16th century, in the oasis about 500 metres from the ruins. Islamic State blew it up in June 2015. The place on the map is an estimate.", wiki: Palmyra_(modern_city)}
+- {id: bin-ali-tomb, name: "Tomb of Mohammed bin Ali", at: [34.60028, 38.24670], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: cairene, width: 11, depth: 11, height: 6, colour: white, domes: [{at: [0, 0], diameter: 7, top: 11, style: plain}]},
+   phases: [[1500, 2015, whole], [2015, now, floor, {kind: palmyrene, form: tower, width: 11, depth: 11, height: 6}]],
+   built: "age not known",
+   text: "A tomb on a hill about five kilometres north of the ruins that Shia Muslims revered. Islamic State blew it up in 2015. Its age, its look and its place on the map are estimates.", wiki: Palmyra_(modern_city)}
+- {id: lion-museum, name: "Lion of Al-lat before the museum", at: [34.55506, 38.27472], turn: 197, rank: 3, evidence: standing,
+   shape: {kind: statue, height: 3.5},
+   phases: [[1978, 2015, whole]],
+   built: "early 1st century CE, put together about 1978",
+   text: "The lion of the goddess Al-lat, found in pieces in 1977, stood before the museum. On 27 June 2015 Islamic State broke it. It was put together again and stands in Damascus now.", wiki: Lion_of_Al-lāt}
+# The northern cemetery
+- {id: north-tomb-1, name: "House tomb in the northern cemetery", at: [34.55880, 38.26624], turn: 189, rank: 3, evidence: standing,
+   shape: {kind: palmyrene, form: temple, width: 10.5, depth: 11, height: 7, columns: 2, base: 1},
+   phases: [[200, 1089, whole], [1089, now, ruin, {kind: palmyrene, form: temple, width: 10.5, depth: 11, height: 7, columns: 2, base: 1, standing: 1}]],
+   built: "2nd to 3rd century, an estimate",
+   text: "The best kept tomb north of the city, a house of stone for the dead of one family.", wiki: "de:Palmyra"}
+- {id: north-tomb-2, name: "House tomb in the northern cemetery (west)", at: [34.55891, 38.26518], turn: 185, rank: 4, evidence: standing,
+   shape: {kind: palmyrene, form: temple, width: 11, depth: 11, height: 7, columns: 2, base: 1},
+   phases: [[200, 1089, whole], [1089, now, ruin]],
+   built: "2nd to 3rd century, an estimate",
+   text: "From the 2nd century on, families built tombs like small temples instead of towers. The dated ones are from 143 to 253.", wiki: "de:Palmyra"}
+- {id: north-tomb-3, name: "House tomb in the northern cemetery (north)", at: [34.55960, 38.26629], turn: 213, rank: 4, evidence: standing,
+   shape: {kind: palmyrene, form: temple, width: 13, depth: 13.5, height: 7, columns: 2, base: 1},
+   phases: [[200, 1089, whole], [1089, now, ruin]],
+   built: "2nd to 3rd century, an estimate",
+   text: "Remains of a tomb like a house, with a room for the dead of one family.", wiki: "de:Palmyra"}
+- {id: north-tomb-4, name: "House tomb in the northern cemetery (east)", at: [34.55872, 38.26780], turn: 188, rank: 4, evidence: standing,
+   shape: {kind: palmyrene, form: temple, width: 13.7, depth: 16.8, height: 7, columns: 2, base: 1},
+   phases: [[200, 1089, whole], [1089, now, ruin]],
+   built: "2nd to 3rd century, an estimate",
+   text: "The largest of these tombs in the north. Only its lower walls are left.", wiki: "de:Palmyra"}
