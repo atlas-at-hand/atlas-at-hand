@@ -767,6 +767,16 @@ export type Shape =
   | { kind: 'estelas'; width: number; depth: number; count: number; spacing: number; height: number; rows?: number; gap?: number; altars?: boolean }
   /** A low platform with a stair on its front. */
   | { kind: 'platform'; width: number; depth: number; height: number; colour?: 'red' | 'white' | 'stone' }
+  /**
+   * Pompeii (pompeii.ts). A Roman house or public building, `width` along its front, under tiled roofs around open courts given as x,
+   * y, width and depth in metres from its middle: `atria` with a pool, `gardens` and paved `yards` between columns. `upper` is a
+   * higher part: x, y, width, depth and its height over the roof's edge. As a ruin it has walls without roofs.
+   */
+  | {
+      kind: 'domus'; width: number; depth: number; height: number; colour?: 'plaster' | 'red' | 'tuff';
+      atria?: [x: number, y: number, width: number, depth: number][]; gardens?: [x: number, y: number, width: number, depth: number][];
+      yards?: [x: number, y: number, width: number, depth: number][]; upper?: [x: number, y: number, width: number, depth: number, rise: number];
+    }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';

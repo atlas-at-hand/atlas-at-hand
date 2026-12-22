@@ -9,6 +9,7 @@ import { ark, chorminor, darvoza, kalon, samanid, toqi } from './bukhara';
 import { arg, manar } from './herat';
 import { babylonian } from './babylon';
 import { apadana, crag, cruciform, kaba, relief, takht, tentcity } from './persepolis';
+import { domus } from './pompeii';
 import { bowstring, urns } from './hue';
 import { chinthe, kaunghmu, meru, pahto, pyatthat, stelae, teak, turrets } from './mandalay';
 import { horse, megaron, ramp, trench } from './troy';
@@ -347,6 +348,7 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'twins': return twins(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'estelas': return estelas(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'platform': return platform(out, shape, look);
+    case 'domus': return domus(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

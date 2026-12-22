@@ -714,6 +714,25 @@ describe('shapes', () => {
     expect(top(quwwat, 'ruin')).toBeLessThan(17);
   });
 
+  it('opens the atria and gardens of a Roman house to the sky, and leaves only its columns where the map has its walls', () => {
+    const solids = (shape: Parameters<typeof addLandmark>[1]['shape'], look: Look = 'whole') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 20], turn: 30, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      const zs = Array.from({ length: out.count }, (_, i) => view.getFloat32(i * SOLID_STRIDE + 8, true));
+      expect(zs.every(Number.isFinite)).toBe(true);
+      return { top: Math.max(...zs) - 20, count: out.count };
+    };
+    const house: Parameters<typeof solids>[0] = { kind: 'domus', width: 20, depth: 40, height: 6, atria: [[0, 10, 7, 8]], gardens: [[0, -9, 12, 14]] };
+    const whole = solids(house);
+    expect(whole.top).toBeGreaterThan(6);
+    expect(whole.top).toBeLessThan(12);
+    const ruin = solids(house, 'ruin'), floor = solids(house, 'floor');
+    expect(ruin.top).toBeLessThan(5);
+    expect(floor.count).toBeGreaterThan(0);
+    expect(floor.count).toBeLessThan(ruin.count);
+  });
+
   it('builds the compounds, towers and carved rocks of Cusco as high as their recipes say', () => {
     const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
       const out = new Solids();

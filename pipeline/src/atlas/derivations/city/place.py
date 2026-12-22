@@ -407,6 +407,11 @@ VARANASI = City("varanasi", 25.3150, 83.0100, first=-999, base=80.0)
 # rest. Its story begins with the first farmers about 1000 BCE. The ridges lie 200 to 260 m up, with the swamps some 50 m below them.
 TIKAL = City("tikal", 17.2220, -89.6230, first=-999, low=100.0, base=240.0)
 
+# 1.6 km north of the ancient town, so that Pompeii, the villas around it, Oplontis and Boscoreale lie on the finer ground in the
+# middle, and Herculaneum 11 km to the west, Vesuvius with its crater, Stabiae and Castellammare in the south and the mouth of the Sarno
+# on the rest. Vesuvius rises to 1,281 m.
+POMPEII = City("pompeii", 40.7650, 14.4800, first=-899, low=-30.0, step=0.025)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

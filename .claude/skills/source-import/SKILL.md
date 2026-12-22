@@ -619,6 +619,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Southern Italy from Geofabrik, as it was on 1 January 2026 (`sud-260101.osm.pbf`, 395 MB). In the square of Naples it has about 340,000 building outlines, but only about 250 with `start_date`, 7,000 with `building:levels` and 6,200 with `height`. The coast is `natural=coastline`, and the long breakwaters of the port are land.
 - The census of Campania shares its table of counts (`dati-cpa_2011.zip`) with Lazio's and has its own shapes (`R15_11_WGS84.zip`). `istat_2011.read` takes the region's number, and Naples reads the sections of every commune that its square touches.
+- The same extract maps the ruins of Pompeii closely: about 4,400 `barrier=wall` lines (47 km) are the walls of the rooms, nearly all without a height, and about 280 areas with `historic=archaeological_site` and no `building` tag are houses and shops with their old address in the name. The nine regions and the whole town are such areas too. The Vettii, Menander, the Tragic Poet, the theatres and the amphitheatre are relations. The reader keeps no points, and every closed way comes twice, as a line and as an area. The houses of Herculaneum are `building=house`, so leave them out of today's houses. The Circumvesuviana is `railway=narrow_gauge`.
 
 ### istat-census-2011-toscana
 
