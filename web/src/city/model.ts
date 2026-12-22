@@ -333,7 +333,7 @@ export type Shape =
    * A covered lane of the bazaar under a row of small domes, along `path` in metres east and north of its place. `landmarks.yaml`
    * gives the path as latitudes and longitudes.
    */
-  | { kind: 'bazaar'; width: number; height: number; path: [x: number, y: number][] }
+  | { kind: 'bazaar'; width: number; height: number; path: [x: number, y: number][]; /** Of stone instead of mud brick. As a ruin its vaults have fallen in. */ stone?: boolean }
   /** The Umayyad Mosque: walls, a `court` in front, and a prayer hall `hall` metres deep at the back under a dome. */
   | {
       kind: 'umayyad'; width: number; depth: number; height: number; court: [width: number, depth: number]; hall: number;
@@ -621,7 +621,11 @@ export type Shape =
    * `towers` of x, y, diameter and height over that ground. Both are in metres east and north of its place; `landmarks.yaml` gives them as
    * latitudes and longitudes.
    */
-  | { kind: 'arg'; trace: [x: number, y: number][]; towers: [x: number, y: number, diameter: number, height: number][]; drop: number; height: number }
+  | {
+      kind: 'arg'; trace: [x: number, y: number][]; towers: [x: number, y: number, diameter: number, height: number][]; drop: number; height: number;
+      /** Of cut limestone with square towers, as at Aleppo, instead of mud brick with round ones. */
+      stone?: boolean;
+    }
   /** A tiled minaret of the Timurids that stands alone, `narrow` across at its top, which leans `lean` metres to the west. As a ruin it is a stump. */
   | { kind: 'manar'; diameter: number; narrow: number; height: number; balconies?: 1 | 2; lean?: number }
   /** Huế (hue.ts). A bridge of steel arches in a row, with the numbers of the spans that lie in the river, and bronze urns in a row. */
@@ -994,6 +998,65 @@ export type Shape =
   /** A tomb: a cube of brick up to `wall` under a tall roof of `sides` sides up to `height`, with a band of blue `tiles`. */
   | { kind: 'mawsili'; width: number; depth: number; wall: number; height: number; sides?: number; tiles?: boolean }
   /**
+   * Mycenae (mycenae.ts). A beehive tomb: a chamber `diameter` across and `height` high under a mound, a passage (`dromos`, width and
+   * length) and a `door` (width and height), with green half columns where it has `columns`. The Lion Gate: `width` of its opening and
+   * `depth` of the court before it. A circle of graves inside a wall, of upright `slabs` or of field stones. The hall of a palace
+   * behind its `court`. A vaulted passage through a wall, with doors to `bays` along it. The round building of Tiryns.
+   */
+  | { kind: 'beehive'; diameter: number; height: number; dromos: [width: number, length: number]; door: [width: number, height: number]; columns?: boolean }
+  | { kind: 'liongate'; width: number; depth: number; height: number }
+  | { kind: 'shaftgraves'; diameter: number; height: number; stelae: number; slabs?: boolean }
+  | { kind: 'palatial'; width: number; depth: number; height: number; court: [width: number, depth: number] }
+  | { kind: 'postern'; width: number; depth: number; height: number; bays?: number }
+  | { kind: 'rundbau'; diameter: number; height: number }
+  /**
+   * A palace, a villa or a town house of Minoan Crete (knossos.ts) on a ground `width` by `depth`. `blocks` are its parts from its
+   * middle, each with a height of its own, `restored` those built up in concrete by Arthur Evans, on posts where the last number is 1. `court` is a
+   * paved court, `wells` are light wells, and a row of `columns` runs along the depth where `along` says so.
+   */
+  | {
+      kind: 'minoan'; width: number; depth: number; height: number;
+      blocks?: [x: number, y: number, width: number, depth: number, height: number][];
+      restored?: [x: number, y: number, width: number, depth: number, height: number, posts?: number][];
+      court?: [x: number, y: number, width: number, depth: number]; wells?: [x: number, y: number, width: number, depth: number][];
+      columns?: { at: [x: number, y: number]; length: number; count: number; height: number; along?: boolean; low?: number }[];
+      horns?: boolean; relief?: boolean;
+    }
+  /** A round pit walled with rubble in the west court of a Minoan palace. */
+  | { kind: 'kouloura'; diameter: number; height: number }
+  /** A paved place with rows of shallow steps on two sides. */
+  | { kind: 'theatral'; width: number; depth: number; height: number }
+  /** A great pair of horns of limestone, the sign of a Minoan shrine. */
+  | { kind: 'horns'; width: number; height: number }
+  /** The Morosini fountain of Candia: a basin of eight lobes, four lions and a bowl on their backs, once with a statue. */
+  | { kind: 'lobed'; diameter: number; height: number; statue?: boolean }
+  /** A tree in a walled place, as Minoan rings show it. */
+  /** Miami (miami.ts). An Art Deco hotel with rounded corners, a shade over each row of windows and a fin or tower in the middle of its front up to `top`. */
+  | {
+      kind: 'deco'; width: number; depth: number; height: number; storeys: number; top?: number; round?: number; porch?: number;
+      colour?: 'white' | 'cream' | 'pink' | 'green' | 'blue' | 'yellow'; trim?: 'white' | 'pink' | 'green' | 'blue' | 'yellow' | 'dark';
+    }
+  /**
+   * Aleppo (aleppo.ts). The entrance of the citadel: an outer tower at the street, a `bridge` on arches (length, width, and how high its far
+   * end is) and the gate `block` behind it (width, depth, and its top over the street), with nine `domes` on its hall.
+   */
+  | { kind: 'citadelgate'; width: number; depth: number; height: number; bridge: [length: number, width: number, rise: number]; block: [width: number, depth: number, top: number]; domes?: boolean }
+  /** A square minaret in five storeys. `built` is the share of it that stands while it goes up. As a ruin it is a heap of blocks. */
+  | { kind: 'storeyed'; side: number; height: number; built?: number }
+  /**
+   * Merv (merv.ts). A mud brick house of the rich: walls of half columns, `ribs` of them along its width and along its depth, on a sloping
+   * foot `base` high, around a `court` if it has one. `height` counts from the ground.
+   */
+  | { kind: 'koshk'; width: number; depth: number; height: number; base: number; ribs: [wide: number, deep: number]; court?: [width: number, depth: number] }
+  /** The tomb of Sultan Sanjar: a cube with walls up to `wall`, a gallery around its top, and a `dome` that wide up to `height`, with its outer shell of blue tiles if `glaze`. */
+  | { kind: 'sanjar'; side: number; wall: number; height: number; dome: number; glaze?: boolean }
+  /** An ice house: a cone of mud brick in `rings`, each further in than the one below. As a ruin its top has fallen in. */
+  | { kind: 'icehouse'; diameter: number; height: number; rings?: number }
+  /** `count` tall tiled portals side by side with nothing behind them. */
+  | { kind: 'portals'; width: number; depth: number; height: number; count: number }
+  /** A camp of `count` round felt tents inside `radius`. */
+  | { kind: 'yurts'; radius: number; count: number; height: number }
+  /**
    * Uruk (uruk.ts). A temple or hall with a long hall between rows of rooms, on a `podium` so many metres high. `cross` gives the hall a wider
    * head, `skin` is what covers its walls, and `altar` a table for offerings before its front.
    */
@@ -1018,7 +1081,8 @@ export type Shape =
       arcades?: number;
       minarets?: Minaret[];
       domes?: (Dome & { at: [number, number] })[];
-      towers?: { at: [number, number]; side: number; height: number }[];
+      /** Bell towers, or with `flat` plain square blocks in the outline's own wall under a flat roof, as in a skyscraper. */
+      towers?: { at: [number, number]; side: number; height: number; flat?: boolean }[];
     };
 
 /** The names of roof colours (ROOF_COLOURS in roofs.ts). */
@@ -1090,6 +1154,8 @@ export interface Line {
   towerSide?: 1 | -1;
   /** Metres between the merlons along the outer edge of a wall's top. */
   merlons?: number;
+  /** Whether its sides meet at each bend and its ends are closed. Without it a thick wall has a gap at the outer side of every bend. */
+  joined?: boolean;
   /** x, y, and the heights of its foot and its top above the sea. */
   points: [number, number, number, number][];
 }
@@ -1153,9 +1219,13 @@ export interface CityIndex {
   /** Half the side of the ground, and of the finer ground in the middle, in metres. */
   half: number;
   inner: number;
+  /** The middle of the finer ground, where it is not the city's own: metres east and north. */
+  inner_at?: [x: number, y: number];
   first_year: number;
   ground: string;
   inner_ground: string;
+  /** The heights of the whole ground before a year in which people changed the land itself, such as by cutting a canal through it. */
+  ground_before?: { until: number; path: string };
   cover: string;
   land: string;
   /** The same pictures with half the cells each way, for phones. Releases before 2026-12-18 have none. */

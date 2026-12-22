@@ -404,6 +404,11 @@ export const CITIES = [
     home: { lat: 38.8890, lon: -77.0390, height: 4_200, tilt: 59, heading: 85 },
   },
   {
+    // From over the bay, the towers of downtown and Brickell on both sides of the river's mouth, with the port on the right.
+    id: 'miami', lat: 25.775, lon: -80.195, reach: 13_000,
+    home: { lat: 25.7705, lon: -80.1870, height: 3_200, tilt: 58, heading: -62 },
+  },
+  {
     id: 'los_angeles', lat: 34.05, lon: -118.24, reach: 13_000,
     home: { lat: 34.0520, lon: -118.2440, height: 3_000, tilt: 56, heading: 330 },
   },
@@ -451,6 +456,11 @@ export const CITIES = [
   {
     id: 'herat', lat: 34.335, lon: 62.2, reach: 13_000,
     home: { lat: 34.3465, lon: 62.1885, height: 1_900, tilt: 61, heading: 345 },
+  },
+  {
+    // From over the south-west of the walled town, with the citadel on its hill in the middle and the markets in front of it.
+    id: 'aleppo', lat: 36.199, lon: 37.16, reach: 13_000,
+    home: { lat: 36.1978, lon: 37.1602, height: 1_500, tilt: 61, heading: 40 },
   },
   {
     id: 'persepolis', lat: 29.94, lon: 52.8645, reach: 13_000,
@@ -504,6 +514,26 @@ export const CITIES = [
     // From over the old bed of the Tigris in the south-west, with the palace on its mound in front and the walls behind it.
     id: 'nineveh', lat: 36.355, lon: 43.15, reach: 13_000,
     home: { lat: 36.3575, lon: 43.1525, height: 2_300, tilt: 60, heading: 45 },
+  },
+  // Between the ancient town and New Corinth, so that Acrocorinth and both seas lie on its ground. It opens over the forum, the temple and the rock.
+  {
+    id: 'corinth', lat: 37.913, lon: 22.898, reach: 13_000,
+    home: { lat: 37.9035, lon: 22.8785, height: 2_300, tilt: 62, heading: 200 },
+  },
+  // In the plain between Mycenae and Nafplio, so that both lie on its ground with Argos and Tiryns. It opens over the citadel of Mycenae.
+  {
+    id: 'mycenae', lat: 37.65, lon: 22.76, reach: 13_000,
+    home: { lat: 37.7307, lon: 22.7566, height: 900, tilt: 60, heading: 70 },
+  },
+  {
+    // From over the south of the palace, up the central court, with the town on the hill and Heraklion and the sea behind.
+    id: 'knossos', lat: 35.3100, lon: 25.1550, reach: 13_000,
+    home: { lat: 35.2965, lon: 25.1634, height: 700, tilt: 58, heading: 10 },
+  },
+  {
+    // Merv, in Turkmenistan. The view looks north over Sultan Kala, the city of the Seljuks, with the older walls of Gyaur Kala and Erk Kala beyond it on the right.
+    id: 'merv', lat: 37.66, lon: 62.18, reach: 13_000,
+    home: { lat: 37.6628, lon: 62.1722, height: 3600, tilt: 55, heading: 20 },
   },
   {
     // From over the southern quarters, with Eanna and its ziggurat in the middle, the White Temple on its left and the wall all around.
