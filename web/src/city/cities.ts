@@ -187,6 +187,11 @@ export const CITIES = [
     home: { lat: 40.7497, lon: 14.4868, height: 1_700, tilt: 62, heading: 335 },
   },
   {
+    // From over the valley below the old market, across the Campo to the cathedral on its hill.
+    id: 'siena', lat: 43.318, lon: 11.331, reach: 13_000,
+    home: { lat: 43.3182, lon: 11.3305, height: 1_500, tilt: 60, heading: 330 },
+  },
+  {
     // From over the Great Harbour, across Ortygia to the Small Harbour and the city on the mainland, up to the plateau of Epipolae.
     id: 'syracuse', lat: 37.079, lon: 15.266, reach: 13_000,
     home: { lat: 37.0635, lon: 15.2915, height: 2_300, tilt: 60, heading: 345 },
@@ -458,6 +463,11 @@ export const CITIES = [
     home: { lat: 34.3465, lon: 62.1885, height: 1_900, tilt: 61, heading: 345 },
   },
   {
+    // From over the south-west of the walled town, with the citadel on its hill in the middle and the markets in front of it.
+    id: 'aleppo', lat: 36.199, lon: 37.16, reach: 13_000,
+    home: { lat: 36.1978, lon: 37.1602, height: 1_500, tilt: 61, heading: 40 },
+  },
+  {
     id: 'persepolis', lat: 29.94, lon: 52.8645, reach: 13_000,
     home: { lat: 29.935, lon: 52.8902, height: 900, tilt: 60, heading: 70 },
   },
@@ -524,6 +534,26 @@ export const CITIES = [
     // From over the south of the palace, up the central court, with the town on the hill and Heraklion and the sea behind.
     id: 'knossos', lat: 35.3100, lon: 25.1550, reach: 13_000,
     home: { lat: 35.2965, lon: 25.1634, height: 700, tilt: 58, heading: 10 },
+  },
+  {
+    // Merv, in Turkmenistan. The view looks north over Sultan Kala, the city of the Seljuks, with the older walls of Gyaur Kala and Erk Kala beyond it on the right.
+    id: 'merv', lat: 37.66, lon: 62.18, reach: 13_000,
+    home: { lat: 37.6628, lon: 62.1722, height: 3600, tilt: 55, heading: 20 },
+  },
+  {
+    // From over the southern quarters, with Eanna and its ziggurat in the middle, the White Temple on its left and the wall all around.
+    id: 'uruk', lat: 31.315, lon: 45.638, reach: 13_000,
+    home: { lat: 31.3236, lon: 45.6385, height: 2_300, tilt: 60, heading: -30 },
+  },
+  {
+    // From over the Governor's Palace, with the Nunnery in the middle and the Pyramid of the Magician to its right.
+    id: 'uxmal', lat: 20.345, lon: -89.753, reach: 13_000,
+    home: { lat: 20.3602, lon: -89.7705, height: 850, tilt: 60, heading: 15 },
+  },
+  {
+    // From over the Orontes, across the old town and the great street, to the walls on Mount Silpius.
+    id: 'antioch', lat: 36.2, lon: 36.158, reach: 13_000,
+    home: { lat: 36.2060, lon: 36.1690, height: 2_600, tilt: 58, heading: 100 },
   },
 ] as const satisfies readonly CityPlace[];
 

@@ -173,6 +173,9 @@ def looks(row: today.Outline, year: int, usual: float, zone: str | None, rng: np
     height = float(np.clip(round((usual or 5) * rng.uniform(0.85, 1.5) / storey), 1, 12)) * storey + 0.6
     if area < 80:
         height = min(height, 8)
+    elif area < 200 and zone is None:
+        # In the suburbs such a house has one or two floors. The mean of its hectare counts the blocks of flats near it too.
+        height = min(height, 2 * storey + 0.6)
     if use in CHURCHES:
         return "church", min(7 + area**0.5 * 0.35, 18), 0.5
     if use in HALLS or (area > 2600 and use in ("yes", "university", "school", "hospital", "industrial", "warehouse")):

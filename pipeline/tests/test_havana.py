@@ -79,6 +79,13 @@ def test_houses_of_the_old_city_are_older_than_1960_and_low_before_1915():
         assert house.start < 1960 and (house.start >= 1915 or house.height <= 18)
 
 
+def test_a_small_house_of_the_suburbs_is_low_beside_blocks_of_flats():
+    house, block = (Outline(name, {"building": "yes"}, shape, shape.centroid) for name, shape in (("small", shapely.box(0, 0, 10, 12)), ("large", shapely.box(0, 0, 20, 30))))
+    rng = np.random.default_rng(5)
+    assert max(modern.looks(house, 1950, 14.0, None, rng)[1] for _ in range(100)) < 8
+    assert max(modern.looks(block, 1950, 14.0, None, rng)[1] for _ in range(100)) > 13
+
+
 def test_nothing_stands_on_new_land_before_it_was_land():
     row = Outline("w9.0", {"building": "yes"}, shapely.box(0, 0, 15, 25), shapely.Point(7, 12))
     assert modern._building(row, 1975, 8.0, float("nan"), 1912, "old").start > 1912

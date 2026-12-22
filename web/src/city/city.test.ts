@@ -7,7 +7,7 @@ import { CITIES, cityUnder } from './cities';
 import { eyeOver, patches, sees, toGlobe, toPlane } from './eye';
 import { GROUNDS } from './grounds';
 import { type CityIndex, cityNameIn, type Look, nameIn, phaseAt, populationAt, type Shape, stageAt } from './model';
-import { addLandmark } from './landmarks';
+import { addLandmark, addLine } from './landmarks';
 import { pushed } from './petersburg';
 import { wings } from './roofs';
 import { MATERIAL } from './materials';
@@ -338,6 +338,31 @@ describe('shapes', () => {
     expect(Math.max(...all.map((i) => Math.abs(at(i, 1))))).toBeLessThan(50);
   });
 
+  it('lets the sides of a joined bank meet at its bends, and leaves other banks as they were', () => {
+    const line = { kind: 'wall', name: 'Rampart', from: 0, to: 1, width: 60, height: 20, surface: 'loess', points: [[0, 0, -1.5, 20], [0, 200, -1.5, 20], [200, 200, -1.5, 20]] } as const;
+    const outer = (joined?: boolean) => {
+      const out = new Solids();
+      addLine(out, { ...line, points: line.points.map((p) => [...p] as [number, number, number, number]), ...(joined ? { joined } : {}) });
+      const view = new DataView(out.done());
+      return Array.from({ length: out.count }, (_, i) => [0, 1].map((k) => view.getFloat32(i * SOLID_STRIDE + 4 * k, true)));
+    };
+    const corner = ([x, y]: number[]) => Math.hypot(x! + 30, y! - 230) < 0.1;
+    expect(outer(true).some(corner)).toBe(true);
+    expect(outer().some(corner)).toBe(false);
+  });
+
+  it('builds the manors, the tomb of Sanjar, the ice houses and the tents of Merv as high as their recipes say', () => {
+    const koshk: Shape = { kind: 'koshk', width: 36, depth: 46, height: 16, base: 2, ribs: [18, 22] };
+    expect(highest(koshk)).toBeGreaterThan(15.9);
+    expect(highest(koshk)).toBeLessThan(18);
+    expect(highest(koshk, 'ruin')).toBeLessThan(16);
+    const tomb = { kind: 'sanjar', side: 27, wall: 14, height: 38, dome: 18 } as const;
+    expect(highest(tomb)).toBeCloseTo(38, 0);
+    expect(highest({ kind: 'icehouse', diameter: 20, height: 11 })).toBeCloseTo(11, 0);
+    expect(highest({ kind: 'portals', width: 22, depth: 5, height: 12, count: 2 })).toBeCloseTo(12, 0);
+    expect(highest({ kind: 'yurts', radius: 100, count: 9, height: 3 })).toBeCloseTo(3, 0);
+  });
+
   it('builds the citadel of Herat down to the street and its minarets as high as they stood, whole or as stumps', () => {
     expect(highest({ kind: 'manar', diameter: 9.5, narrow: 6, height: 70 })).toBeCloseTo(70, 1);
     const stump: Shape = { kind: 'manar', diameter: 8.5, narrow: 7.7, height: 12 };
@@ -356,6 +381,29 @@ describe('shapes', () => {
     // The trace runs east and north of its place whatever the turn.
     expect(whole.north).toBeLessThan(50);
     expect(top(arg, 'ruin').high).toBeLessThan(whole.high);
+  });
+
+  it("builds Aleppo's citadel gate from the moat to the hall over it, its storeyed minaret, and its markets, whole or fallen", () => {
+    const heights = (shape: Shape, look: 'whole' | 'early' | 'ruin') => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 30], turn: 180, shape, phases: [{ from: 0, to: 1, look }] });
+      const view = new DataView(out.done());
+      const rows = Array.from({ length: out.count }, (_, i) => [0, 1, 2].map((k) => view.getFloat32(i * SOLID_STRIDE + 4 * k, true)));
+      return { high: Math.max(...rows.map((r) => r[2]!)) - 30, low: Math.min(...rows.map((r) => r[2]!)) - 30, far: Math.max(...rows.map((r) => r[1]!)) };
+    };
+    const gate: Shape = { kind: 'citadelgate', width: 17, depth: 13, height: 20, bridge: [62, 7, 24], block: [32, 24, 57] };
+    const whole = heights(gate, 'whole');
+    expect(whole.high).toBeCloseTo(58.5, 1);
+    // The bridge stands in the moat, and its front looks south, so the gate block lies to the north of the tower.
+    expect(whole.low).toBeLessThan(-10);
+    expect(whole.far).toBeGreaterThan(85);
+    expect(heights(gate, 'ruin').high).toBeLessThan(45);
+    const minaret: Shape = { kind: 'storeyed', side: 5, height: 45 };
+    expect(heights(minaret, 'whole').high).toBeCloseTo(46.4, 1);
+    expect(heights({ ...minaret, built: 0.5 }, 'early').high).toBeLessThan(27);
+    expect(heights(minaret, 'ruin').high).toBeLessThan(6);
+    const lane: Shape = { kind: 'bazaar', stone: true, width: 8, height: 8, path: [[-40, 0], [0, 0], [40, 5]] };
+    expect(heights(lane, 'ruin').high).toBeLessThan(heights(lane, 'whole').high - 2);
   });
 
   it('puts the spire of Mandalay over its hall, and leaves a floor or walls where it burned', () => {
@@ -510,6 +558,21 @@ describe('shapes', () => {
     expect(highest(pagoda, 'ruin')).toBeLessThan(32);
     for (const form of ['bell', 'bulb', 'dome', 'gourd'] as const) expect(highest({ kind: 'zedi', base: 9, height: 14, terraces: 1, form, round: 0.85 })).toBeCloseTo(14, 0);
     expect(highest(pagoda, 'floor')).toBeLessThan(21);
+  });
+
+  it('builds Uxmal as high as it was, and lets its roofs and towers of masks fall', () => {
+    const magician: Shape = { kind: 'adivino', width: 69, depth: 49, height: 28, temple: 6 };
+    expect(highest(magician)).toBeCloseTo(34, 0);
+    // The temple on its top still stood when it was a mound under trees.
+    expect(highest(magician, 'grass')).toBeLessThan(highest(magician));
+    const nunnery: Shape = { kind: 'range', width: 81, depth: 9, height: 7.6, doors: 11, base: 6, terrace: [92, 22], stair: 29, frieze: 'lattice', masks: true, stacks: [7, 5] };
+    expect(highest(nunnery)).toBeCloseTo(18.6, 0);
+    expect(highest(nunnery, 'grass')).toBeLessThan(highest(nunnery, 'ruin'));
+    const plain: Shape = { kind: 'range', width: 30, depth: 8, height: 5 };
+    expect(highest(plain)).toBeCloseTo(6, 0);
+    expect(highest(plain, 'ruin')).toBeLessThan(highest(plain) + 0.1);
+    expect(highest({ kind: 'portal', width: 9, depth: 4, height: 6, span: 4.3, base: 2 })).toBeCloseTo(8, 0);
+    expect(highest({ kind: 'chultun', diameter: 7 })).toBeLessThan(1);
   });
 
   it.each<Shape>([
@@ -766,6 +829,26 @@ describe('shapes', () => {
     expect(high({ kind: 'shelter', width: 26, depth: 38, height: 9 }, 'ruin')).toBeLessThan(10.5);
   });
 
+  it('builds the halls, courts and terrace of Uruk, and leaves the mound of the White Temple with its walls', () => {
+    const hall: Shape = { kind: 'tripartite', width: 30, depth: 78, height: 13, podium: 2, skin: 'stone' };
+    expect(highest(hall)).toBeCloseTo(15, 1);
+    expect(highest(hall, 'floor')).toBeLessThan(5);
+    expect(highest(hall, 'grass')).toBeLessThan(2);
+    // A sunken court has benches on a bank, and no walls.
+    expect(highest({ kind: 'conecourt', width: 53, depth: 54, height: 2, benches: 1.2 })).toBeCloseTo(1.2, 1);
+    expect(highest({ kind: 'conecourt', width: 18, depth: 12, height: 6, pillars: [2, 3, 1.8], roofed: true, square: true })).toBeCloseTo(6.7, 1);
+    const terrace: Shape = { kind: 'anu', width: 66, depth: 60, height: 13, top: [46, 42], temple: [22.3, 17.5, 7] };
+    expect(highest(terrace)).toBeCloseTo(20.5, 1);
+    expect(highest(terrace, 'ruin')).toBeCloseTo(12, 0);
+    // The walls of the temple still stand up to 3 metres.
+    expect(highest(terrace, 'floor')).toBeGreaterThan(13);
+    expect(highest(terrace, 'floor')).toBeLessThan(15);
+    expect(highest({ kind: 'karaindash', width: 14, depth: 18, height: 8 })).toBeCloseTo(9, 1);
+    expect(highest({ kind: 'gareus', width: 10.7, depth: 13.7, height: 11 })).toBeCloseTo(11, 1);
+    // Its ruin still stands more than 8 metres high.
+    expect(highest({ kind: 'gareus', width: 10.7, depth: 13.7, height: 11 }, 'floor')).toBeCloseTo(8.4, 0);
+  });
+
   it('builds the temples, tombs and streets of Palmyra, and leaves rubble where they were blown up', () => {
     const bel: Shape = { kind: 'palmyrene', form: 'bel', width: 55, depth: 30, height: 18 };
     expect(highest(bel)).toBeGreaterThan(18);
@@ -896,6 +979,23 @@ describe('shapes', () => {
     expect(highest({ ...fountain, statue: true })).toBeGreaterThan(6);
   });
 
+  it('builds the churches and the gate of Antioch, and what an earthquake leaves of a house', () => {
+    const church: Shape = { kind: 'antiochene', form: 'octagon', width: 56, depth: 78, height: 44 };
+    expect(highest(church)).toBeCloseTo(44, 0);
+    expect(highest(church, 'ruin')).toBeLessThan(12);
+    const cross: Shape = { kind: 'antiochene', form: 'cross', width: 78, depth: 78, height: 20, nave: 11 };
+    expect(highest(cross)).toBeCloseTo(20, 0);
+    expect(highest(cross, 'floor')).toBeLessThan(1);
+    const dam: Shape = { kind: 'antiochene', form: 'dam', width: 26, depth: 3.5, height: 18 };
+    expect(highest(dam)).toBeGreaterThan(18);
+    expect(highest(dam, 'ruin')).toBeLessThanOrEqual(18);
+    const cave: Shape = { kind: 'antiochene', form: 'cave', width: 16, depth: 16, height: 12 };
+    expect(highest(cave)).toBeGreaterThan(12);
+    const flats: Shape = { kind: 'antiochene', form: 'fallen', width: 134, depth: 20, height: 9 };
+    expect(highest(flats, 'ruin')).toBeLessThan(14);
+    expect(highest(flats, 'ruin')).toBeGreaterThan(4);
+  });
+
   it('stands the towers of a turned castle east and north of its place, where the pipeline put them, with square ones along the walls', () => {
     const fort: Shape = { kind: 'fort', wall: 8, towers: [[100, 0, 10, 20], [100, 40, 10, 20], [140, 40, 10, 20]] };
     const corners = (shape: Shape, turn: number) => {
@@ -974,6 +1074,22 @@ describe('shapes', () => {
     // The cone of ribs of Syracuse ends at its height.
     expect(Math.abs(highest({ kind: 'tent', diameter: 72, height: 94, cone: true }) - 94)).toBeLessThan(2);
     expect(highest({ kind: 'playhouse', diameter: 30, height: 11 })).toBeLessThan(18);
+  });
+
+  it('builds Siena’s cathedral, town hall, tower, gates and fountains as their recipes say', () => {
+    const duomo = { kind: 'assunta', width: 56, depth: 92, height: 29, body: 28, along: -0.09, across: 20, drum: 36, top: 52 } as const;
+    for (const [shape, top] of [
+      [duomo, 52], [{ ...duomo, tower: { at: [-15, 7], side: 7, height: 66, top: 77 } }, 77], [{ kind: 'nuovo', width: 45, depth: 58, height: 40, aisle: 10, bays: 5, closed: true }, 40],
+      [{ kind: 'mangia', side: 7, height: 70, top: 88 }, 88], [{ kind: 'mangia', side: 7, height: 36, top: 36, bare: true }, 36],
+    ] as const) expect(Math.abs(highest(shape as Parameters<typeof highest>[0]) - top), shape.kind).toBeLessThan(3);
+    // Merlons and a small belfry stand above the walls.
+    const merloned: Extract<Parameters<typeof highest>[0], { height: number }>[] = [
+      { kind: 'pubblico', width: 59, depth: 38, height: 31, centre: 20, wings: 24 }, { kind: 'portone', width: 22, depth: 11, height: 24, way: 5, fore: [20, 13] }, { kind: 'fonte', width: 24, depth: 11, height: 10, arches: 3, merlons: true },
+    ];
+    for (const shape of merloned) expect([shape.kind, highest(shape) >= shape.height && highest(shape) < shape.height * 1.3]).toEqual([shape.kind, true]);
+    // The floor of the Campo lies where its rays say, just above the ground.
+    const ray = (x: number): [number, number, number][] => [[0, 0, 0], [x, 50, 6]];
+    expect(highest({ kind: 'conca', rays: [ray(-40), ray(0), ray(40)] })).toBeCloseTo(6, 0);
   });
 
   it('builds the pyramids, the Sphinx and the mosques of Cairo as high as they are', () => {

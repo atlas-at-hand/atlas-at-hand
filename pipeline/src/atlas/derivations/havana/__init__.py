@@ -40,7 +40,7 @@ METHOD = (
     "are OpenStreetMap's outlines. Where it has none, above all in Regla, Guanabacoa, San Miguel del Padrón and the south, they are outlines that "
     "Microsoft's programs drew from pictures taken from above between 2014 and 2024, with rows of joined houses cut into lots. Where satellites see built ground and neither has a house near, "
     "houses are laid out by rule between today's streets, as dense as satellites saw each hectare. All take their height from the mean of their hectare, as satellites measured it in 2018, where the map has no "
-    "number of floors. Their years are estimates: by a rule for each part of the city that was full "
+    "number of floors. Small houses of the suburbs get one or two floors, because that mean counts blocks of flats too. Their years are estimates: by a rule for each part of the city that was full "
     "before 1960, from hand-drawn outlines of the growing city elsewhere, and from the growth of the built-up ground since 1975. Earlier houses are "
     "laid out by rule between today's streets, as many in each age as a quarter is thought to have had: huts of palm leaves in the villages of the "
     "Taíno and in the first Spanish town, and houses around patios after them. The old shore, the walls, the first roads and the first railway are "

@@ -1376,6 +1376,80 @@ Miami from the Tequesta's village at the river's mouth in 500 BCE to today in 32
 - **Speed** on an M1 MacBook with 8 GB while the map turns over downtown: 41 frames a second today in a large sharp window (23 ms and 3.0 million triangles), 37 in 1930 (26 ms, 3.4 million) and 60 in a window of a phone's size. It has not been measured on a real phone.
 - **Size:** 14 MB on disk for all dates. Deriving takes 3 to 4 minutes, and took 8 while other cities were built on the same computer.
 
+## The city of Aleppo (2026-12-22)
+
+One of the oldest cities that people still live in, around the hill of its citadel, from the temple of the storm god in 2500 BCE to today in 32 stages: Yamhad, the Hittites, Taita, Beroea and its grid of streets, Rome, Julian's white bull, Khosrow, the Arab conquest, the Great Mosque, Sayf al-Dawla, the sack of 962, the Crusaders before the walls, the earthquake of 1138, Nur al-Din, al-Zahir Ghazi's citadel, the Mongols, the plague, Timur, Jdeideh, the Ottomans, khans and consuls, the earthquake of 1822, the riot of 1850, the railway, the refugees of 1915, the wide streets of 1954, 1980, the battle of 2012 to 2016, the earthquake of 2023 and the repairs since 2024.
+
+- **What is known:** 134 landmarks, many of them on their outlines in OpenStreetMap, the places of the nine gates, the shape of the citadel's hill, and nearly all of today's houses. Two new shapes draw the entrance of the citadel with its bridge over the moat and the minaret of the Great Mosque, whole, fallen and half rebuilt. The citadel's walls and the covered markets are Herat's and Isfahan's shapes in limestone.
+- **What is estimated:** every house from before our time, the whole town of the Bronze Age, the east side of Beroea, the walls between the gates, the course of the aqueduct from Hailan, the place and plan of the palace of Halbas, how full each quarter was in each century, and the first years of most small mosques, baths and houses.
+- **The war of 2012 to 2016:** about 14,800 houses fall, by chance, in areas drawn by hand along the front line and in the east, with the shares that descriptions give (`destroyed` in the geography). No open data set says which houses fell. Those that OpenStreetMap maps as ruins fall for certain. Ruins stand until a year of their own, many beyond today. The texts name who is said to have done what, and give ranges for the dead with their sources.
+- **The years of today's houses** follow the population (`GROWTH` in `derivations/aleppo/modern.py`), as at Herat, because satellites take pale stone for bare earth.
+- **Known flaws:** the hill has its smooth medieval slope and its height of today in every age. The Quwayq runs in today's bed. Only the bridge on the road to Antioch is drawn, and other old roads run through the water. In Jdeideh and the rest of the old city OpenStreetMap draws some whole blocks as one building; they take the place of laid-out houses between 1925 and 1965.
+- **Speed** on this MacBook while the map turns over the city, in a large sharp window, with other cities being built beside it: 21 frames a second in 1700 (44 ms and 5.3 million triangles) and 22 in 2010 (44 ms, 7.1 million). It has not been measured on a real phone.
+- **Size:** 13 MB on disk for all dates. Deriving takes about 2.5 minutes.
+
+## The city of Merv (2026-12-22)
+
+Merv in Turkmenistan, a row of cities side by side, each begun next to the one before, from the Persian fortress of 540 BCE to Bayramaly today, in 32 stages: Frada's revolt, Alexandria, Antiochia, the prisoners of Carrhae, the Sasanians, a bishop and a stupa, the last king of kings, the Arab garrison, Abu Muslim, al-Ma'mun, the manors with pleated walls, the Seljuks, the walls of Malik Shah, Sanjar, the Oghuz, his tomb, Yaqut's libraries, the Mongols, the great ruin, Shah Rukh's town, the battle of 1510, Bairam Ali Khan, the emptying of 1789, the Tekes, the Tsar's estate, the excavations, the Karakum Canal and World Heritage.
+
+- **What is known:** 125 landmarks. The ramparts of Erk Kala, Gyaur Kala, Sultan Kala with its suburbs and citadel, and Abdullah Khan Kala follow their lines in OpenStreetMap, and their thickness and towers the published reports. The canals Majan and Hurmuzfarra follow ridges of silt in the model of heights. Five new shapes draw the manors, the tomb of Sanjar, the ice houses, the portals of the Askhabs and camps of felt tents.
+- **What is estimated:** nearly every ordinary house, how full each city was in each century, the gates and streets of Gyaur Kala, Shaim Kala, the canals Razik and As'adi, the villages, and the places of all colleges, libraries and palaces that only books know.
+- **The ground:** the model of heights has the ramparts as hills at all dates, so the derivation takes them out and draws them as lines, first as walls and then as banks of earth. The mounds of old houses inside stay at all dates.
+- **The oasis** dies twice: most trees go after the dam was broken in 1221 and again after 1788, the canals of the time end, and today's canals come from 1895 on.
+- **Debated, and said so in the texts:** whether Merv was ever the largest city of the world, the numbers of the dead of 1221, the fate of the Roman prisoners, the use of the Kepter Khana and whether Haroba was a church.
+- **Speed** on this MacBook while the map turns over Sultan Kala, in a large sharp window (1600 by 1000 at 2x) with other work running: 19 frames a second in 1150 (53 ms and 10.6 million triangles) and 17 over Bayramaly in 2022 (57 ms, 9.3 million). Babylon ran at 18 in the same run, with 4.6 million. In a window of a phone's size it is 31 in 1150. It has not been measured on a real phone.
+- **Size:** 9 MB in 246 tiles, with 133,000 houses through time, of which 46,000 are today's, and 473,000 trees. Deriving takes 2 to 3 minutes.
+- **Known flaws:** the thin canals are drawn wider than they are, or they would break up into dots. The walls of the ruins are as even as banks, without the gaps and slopes that rain has cut. From 1221 the ground of Abdullah Khan Kala is already bare in the shape of the town that was built in 1409.
+
+## The city of Uruk (2026-12-22)
+
+The first great city, from two villages by the marsh about 5000 BCE to World Heritage in the desert in 32 stages: the Ubaid shrines, the cones of stone, the Limestone Temple, the halls of Eanna, the first tablets, the White Temple, the Uruk Vase and the Mask, the wall, Gilgamesh, the treaty with Lagash, Lugalzagesi and Sargon, Utu-hengal, Ur-Nammu's ziggurat, the fall of Ur, Sin-kashid's palace, the empty city, Karaindash's temple, Merodach-baladan, Ishtar's estate, the end of its archives, the Bit Resh and the Irigal, the fire, the last tablet, Gareus, the end of the city, Loftus, the German digs, the war of 2003 and 2016.
+
+- **What is known:** 114 landmarks. The city wall, the ziggurat and the Stone Building stand where OpenStreetMap has them. The early buildings of Eanna and the district of Anu, and the temples and courts of the last thousand years, follow plans on Wikimedia Commons that the wall sets on the ground, to 10 metres in the middle case. Five new shapes draw the halls between rows of rooms, the courts and pillars with cones of clay, the terrace of the White Temple, Karaindash's temple and that of Gareus.
+- **What is estimated:** every ordinary house, since no quarter of the great time has been dug, all streets, the canals' lines and years, the marshes, the villages, the year the Euphrates left (drawn at 900 BCE), the places of the gates and of the temples known only from texts, and nearly all heights.
+- **Debated, and said so in the texts:** the dates of Eanna's levels, on which the articles differ by a century or two, whether its halls were temples, how Uruk's culture reached Syria, how many people lived here (25,000 to 80,000), whether Gilgamesh lived, and who began the Rammed-Earth Building.
+- **Known flaws:** the mounds are in the ground at all dates, so the first villages stand on hills that their own ruins made. The city wall shows as a low bank before it was built. What lay sunk in the ground, such as the Great Court, stands between banks. Only the north of al-Khidhr fits in the square.
+- **Shared code:** `ur/fabric.py` takes its turns, sacks and sizes of lots as arguments, with Ur's as the defaults, so that both cities use it. The excavators' trench of Troy (`troy.ts`) can have banks without grass.
+- **Speed** on an M1 MacBook, with other work running: 38 frames a second in 2800 BCE, 36 in 200 BCE and 29 today. Ur had 30 in 2030 BCE in the same run.
+- **Size:** 110,541 houses and 24,657 trees in 253 tiles, 5.5 MB. The derivation takes 2 minutes.
+
+## The city of Uxmal (2026-12-22)
+
+The Maya city of the Puuc hills, a land without rivers, from the first villages to the museum of 2026 in 32 stages: Xcoch and its cave, the oldest temple, the cisterns and ponds for the rain, the five steps of the Pyramid of the Magician, Lord Chac, the ball court, the Nunnery and the Governor's Palace, the droughts and the end about 950, the huts in the courts, the Xiu and the league that scholars doubt, the cattle ranch, Stephens and Catherwood, the Caste War, Empress Carlota, Blom's copy for Chicago, the Queen and the rain, and the finds south of the House of the Doves.
+
+- **What is known:** 122 landmarks at Uxmal, Nohpat, Xcoch, Kabah and Santa Elena. Those in the middle of Uxmal and Kabah have the places and turns of OpenStreetMap and published sizes. Four new shapes draw the oval pyramid, the long houses with mosaic friezes, the gates and the cisterns.
+- **What is debated:** what the Governor's Palace looks at, whether Uxmal and Chichen Itza were allies, how much the droughts had to do with the end, and when the Xiu came. Some think that Chichen Itza took Uxmal in the end. The texts tell the views side by side.
+- **What is estimated:** every house of the people before 1975, how many people there were, the places of Nohpat, Xcoch and Cehtzuc (read from mounds in the terrain), the ponds, the cisterns, the wall, the line of the white way between its ends, the paths, and most single years.
+- **The ground:** `derivations/uxmal/relief.py` takes the forest off, keeps the hills and takes the pyramids off where the great ruins are.
+- **Known flaws:** the ground does not change with time, so the terraces are there before the city. Santa Elena and Kabah lie near the edge of the fine ground. Most small buildings are missing, because the surveys are not open.
+- **Speed** on an M1 MacBook with 8 GB while the map turns over the ruins, in a large sharp window and with other work running: 24 frames a second in 920 (39 ms and 8.9 million triangles, most of them trees), 23 in 1500 (41 ms, 8.9 million) and 26 today (37 ms, 8.7 million), and 46 in a window of a phone's size. It has not been measured on a real phone.
+- **Size:** 5.9 MB on disk for all dates. Deriving takes a minute and a half.
+
+## The city of Siena (2026-12-22)
+
+Siena in Tuscany, from the bronze axes of the 10th century BCE to today in 32 stages: the Etruscan house, the two hills, Saena Iulia, the patron of 394, the Lombards, Sigeric on the road to Rome, the consuls, the market field, Fontebranda, Montaperti, the bankers, the Nine, Lorenzetti's town, the great nave, the Black Death, the nave given up, Catherine, Bernardino, the Monte Pio, Petrucci, the Spanish citadel, the siege, the fortress of the Medici, Galileo and the Palio, the seventeen wards, the earthquake and the massacre in the ghetto, the railway, the 1930s, the war, the Campo without cars and today.
+
+- **What is known:** 153 landmarks, nearly all on their outlines in OpenStreetMap, and the last walls with their gates. Today's houses take their years from the census of 2011. The ground is TINITALY.
+- **What is estimated:** every house before today, the towers of the families, the quarters that emptied after the plague, the older rings of the walls, the shape of the Spanish citadel, of the old cathedral and of the castle of Montaperti, the year of the ponds in the hills (1955), and the population before 1861.
+- **What is debated:** how many died in 1348 (the articles used say about half, and nobody counted), where the wall of the colony ran (none is drawn), and whether the tower of the town hall was begun in 1325 or 1338. The texts say so.
+- **The empty valleys:** between 1300 and 1348 houses stand in six quarters inside the last walls that are gardens today, so that the reader sees the town shrink after the plague.
+- **Known flaws:** the ground is today's at all times. San Francesco is missing from 1330 to 1475, while it was built. The hospital of Le Scotte, the two large cemeteries and the convent of the Abbadia Nuova are drawn as plain shapes.
+- **Shared code:** the kinds `toscana` and `comune` of Florence can be of `brick`, and `tinitaly.py` has the tiles of Siena.
+- **Speed** on this MacBook while the map turns over the town, in a large sharp window, with other work running beside it: 30 frames a second in 1340 (31 ms and 3.8 million triangles) and 28 today (33 ms, 4.2 million). It has not been measured on a real phone.
+- **Size:** 9 MB on disk for all dates. Deriving takes about a minute.
+
+## The city of Antioch (2026-12-22)
+
+From Antigonia in 307 BCE to the years after the earthquakes of 2023 in 33 stages: Seleucus's city, the island with its palace, Epiphaneia, Pompey and Caesar, the street of columns, the first Christians, the earthquake of 115, Shapur's raids, Diocletian's palace, the Great Church, Julian and Daphne, the riot of the statues, Theodosius's wall, the fire and the earthquakes of 525 to 528, Khosrow, Justinian's smaller walls, the caliphs, Byzantium again, the crusaders, 1170, Baybars, the small town in the great walls, the Ottomans, Ibrahim Pasha, 1872, the digs, Hatay joining Turkey, the straight river, and the earthquakes of 2023.
+
+- **What is known:** 106 landmarks. The wall on Mount Silpius, the citadel, the Iron Gate, remains of the hippodrome, the cave church and the mosques stand on their outlines in OpenStreetMap, and the great street runs under Kurtuluş Avenue. The island, the lost eastern arm of the river, the walls in the plain and most public buildings follow two plans on Wikimedia Commons (CC BY-SA 4.0), set on the ground by places that both show. One new shape (`antiochene`) draws the Great Church, the church like a cross, the Iron Gate, the Charonion, the front of the cave church, a fountain wall and fallen buildings.
+- **What is estimated:** every ordinary house from before our time, the side streets, how full each quarter was, the width of the river, when its arm silted up, the shore of the lake, the places of Antigonia, the palace, the Great Church, the church of Cassian and most temples and baths.
+- **2023:** today's outlines show the city before the earthquakes, and no open list says which houses fell. The map takes away a share of the houses in each quarter by chance, after published figures (70 percent of the homes, 80 percent of the old town), and says so.
+- **Debated, and said so in the texts:** the years of Shapur's raids, 637 or 638, the numbers of dead of 115, 526 and 1268, how many people lived here in antiquity, and the vote of 1939.
+- **Known flaws:** the river keeps to today's line at all dates. The ground is today's, although the ancient city lies up to ten metres deeper. What has been built since 2024 is hardly on the map.
+- **Speed** on this MacBook while the map turns over the old city, in a large sharp window and with other work running: 24 frames a second in 350 (38 ms and 2.7 million triangles) and 26 in 2022 (35 ms, 2.9 million). It has not been measured on a real phone.
+- **Size:** 8.7 MB on disk for all dates. Deriving takes 2 to 3 minutes.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).
