@@ -112,6 +112,8 @@ from atlas.importers import (
     dhmv,
     onroerend_erfgoed,
     osm_afghanistan,
+    osm_jordan,
+    osm_guatemala,
     osm_myanmar,
     osm_andalucia,
     catastro_cordoba,
@@ -136,6 +138,8 @@ from atlas.importers import (
     usgs_3dep_los_angeles,
     osm_louisiana,
     usgs_3dep_new_orleans,
+    osm_missouri_illinois,
+    usgs_3dep_cahokia,
 )
 
 DOWNLOADS = {
@@ -246,6 +250,8 @@ DOWNLOADS = {
     dhmv.SOURCE_ID: dhmv.DOWNLOADS,
     onroerend_erfgoed.SOURCE_ID: onroerend_erfgoed.DOWNLOADS,
     osm_afghanistan.SOURCE_ID: osm_afghanistan.DOWNLOADS,
+    osm_jordan.SOURCE_ID: osm_jordan.DOWNLOADS,
+    osm_guatemala.SOURCE_ID: osm_guatemala.DOWNLOADS,
     osm_myanmar.SOURCE_ID: osm_myanmar.DOWNLOADS,
     osm_andalucia.SOURCE_ID: osm_andalucia.DOWNLOADS,
     catastro_cordoba.SOURCE_ID: catastro_cordoba.DOWNLOADS,
@@ -269,6 +275,8 @@ DOWNLOADS = {
     usgs_3dep_los_angeles.SOURCE_ID: usgs_3dep_los_angeles.DOWNLOADS,
     osm_louisiana.SOURCE_ID: osm_louisiana.DOWNLOADS,
     usgs_3dep_new_orleans.SOURCE_ID: usgs_3dep_new_orleans.DOWNLOADS,
+    osm_missouri_illinois.SOURCE_ID: osm_missouri_illinois.DOWNLOADS,
+    usgs_3dep_cahokia.SOURCE_ID: usgs_3dep_cahokia.DOWNLOADS,
 }
 
 # Sources this repository holds itself. Each function builds their files and returns the folder.

@@ -40,6 +40,11 @@ export interface Ground {
   fields?: number;
   /** 1 where the country beyond the river's valley is desert. */
   dry?: number;
+  /**
+   * The colour of the desert's bare rock where the city's own differs, pale and dark in its layers, and where it lies: from how
+   * far west to how far east of the ground's middle in metres, and over how many metres it ends. Only with `dry`.
+   */
+  rock?: { pale: readonly [number, number, number]; dark: readonly [number, number, number]; belt: readonly [west: number, east: number, soft: number] };
   /** 1 where fields climb slopes, as in the Andes, and not only the flat land. */
   slopes?: number;
   /** The colour of roofs from far away, in old times and today, as shares of red, green and blue. */

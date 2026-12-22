@@ -385,6 +385,38 @@ TROY = City("troy", 39.9575, 26.2389, first=-4799)
 # the south-east rise to about 100 m. Its story begins with the villages of the Taíno and those before them.
 HAVANA = City("havana", 23.1280, -82.3650, first=1000)
 
+# The theatre of Petra, between the Treasury and the street of columns, so that Beidha and Little Petra in the north, Wadi Musa and Basta's
+# plateau in the east and Jabal Harun in the south-west lie on its ground. The basin lies about 900 m up, between the Arabah near the sea's level
+# and hills of 1,700 m, which takes a coarser step.
+PETRA = City("petra", 30.3290, 35.4430, first=-6999, low=100.0, base=900.0, step=0.026)
+
+# Half a kilometre east of the citadel mound, in the lower town, so that all the mounds lie on the finer ground in the middle. The airport,
+# Dokri and the Indus lie within 6 km, and Larkana 26 km to the north is too far. The plain lies about 47 m up.
+MOHENJO_DARO = City("mohenjo_daro", 27.3290, 68.1380, first=-2799, base=47.0)
+
+# Between the Ciudadela and San Juan Teotihuacán, so that the whole ancient city lies on the finer ground, and Cerro Gordo in the north, Otumba in
+# the east, the convent of Acolman and the old shore of Lake Texcoco in the south-west on the rest. The valley lies about 2,280 m up.
+TEOTIHUACAN = City("teotihuacan", 19.6880, -98.8480, first=-599, low=2100.0, base=2280.0)
+
+# West of the old city, so that the ghats lie on the finer ground in the middle, and Sarnath 7 km to the north, the mound of
+# Rajghat, the university in the south and the fort of Ramnagar across the Ganges on the rest. The plain lies about 80 m up.
+VARANASI = City("varanasi", 25.3150, 83.0100, first=-999, base=80.0)
+
+# Between the Great Plaza and the Lost World, so that the whole centre with its causeways, reservoirs and twin-pyramid groups lies on the finer
+# ground in the middle, and the earthworks in the north, the great swamps in the east and west and the farms of today in the south on the
+# rest. Its story begins with the first farmers about 1000 BCE. The ridges lie 200 to 260 m up, with the swamps some 50 m below them.
+TIKAL = City("tikal", 17.2220, -89.6230, first=-999, low=100.0, base=240.0)
+
+# 1.6 km north of the ancient town, so that Pompeii, the villas around it, Oplontis and Boscoreale lie on the finer ground in the
+# middle, and Herculaneum 11 km to the west, Vesuvius with its crater, Stabiae and Castellammare in the south and the mouth of the Sarno
+# on the rest. Vesuvius rises to 1,281 m.
+POMPEII = City("pompeii", 40.7650, 14.4800, first=-899, low=-30.0, step=0.025)
+
+# Between Monks Mound and St. Louis, so that Monks Mound, the Grand Plaza and Mound 72 lie on the finer ground in the middle, and the
+# mounds of East St. Louis and St. Louis, downtown with its Arch, the French village of Cahokia, Mitchell and Collinsville on the rest.
+# The bottom land beside the Mississippi lies about 125 m up, and the bluffs rise to some 190 m.
+CAHOKIA = City("cahokia", 38.6500, -90.0900, first=600, low=90.0, base=125.0)
+
 # In the plain between the ziggurat and Nasiriyah, so that Ur with its harbours lies in the west, Tell al-Ubaid and the bed of the
 # old Euphrates beyond it, the air base of Tallil in the south-west and Nasiriyah on today's river in the north-east. Eridu, 20 km
 # to the south-west, does not fit. The plain lies 3 to 8 m above the sea and the mound of Ur rises to about 20 m. The story begins
