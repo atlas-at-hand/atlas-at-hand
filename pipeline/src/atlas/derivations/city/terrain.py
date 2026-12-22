@@ -6,6 +6,7 @@ houses. Streets and yards between them lie lower, so the ground is taken from th
 
 from __future__ import annotations
 
+import re
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -27,18 +28,30 @@ WIDE = 150
 LOW_SHARE = 18
 # Land lies at least this far above the sea.
 SHORE = 1.0
+# The south-west corner in the name of a tile of one degree, as in Copernicus_DSM_COG_10_N39_00_E064_00_DEM.tif.
+DEGREE = re.compile(r"_([NS])(\d\d)_00_([EW])(\d{3})_00_")
 
 
 def rasters(data_dir: Path, source_id: str) -> Iterator[ground.Raster]:
     """One raster of the tiles around the city, as it can lie where four of them meet."""
     lon, lat = place.to_globe([-HALF, HALF], [-HALF, HALF])
     window = shapely.box(lon[0], lat[0], lon[1], lat[1]).buffer(city.MARGIN)
-    tiles = [rasterio.open(raw_path(data_dir, file.sha256)) for file in city.lock(source_id).files]
+    tiles = [rasterio.open(raw_path(data_dir, file.sha256)) for file in city.lock(source_id).files if _near(file.name, window)]
     tiles = [tile for tile in tiles if shapely.box(*tile.bounds).intersects(window)]
     data, transform = merge(tiles)
     for tile in tiles:
         tile.close()
     yield ground.Raster(data[0].astype(float), transform, copernicus_dem.CRS, 30)
+
+
+def _near(name: str, window: shapely.Polygon) -> bool:
+    """Whether a tile can touch the window, by the degree in its name, so that a computer needs the tiles of its own cities
+    only. A name without a degree may be anywhere."""
+    found = DEGREE.search(name)
+    if not found:
+        return True
+    south, west = int(found[2]) * (-1 if found[1] == "S" else 1), int(found[4]) * (-1 if found[3] == "W" else 1)
+    return shapely.box(west, south, west + 1, south + 1).buffer(0.01).intersects(window)
 
 
 def bare(surface: ground.Ground, sea: shapely.Geometry) -> ground.Ground:

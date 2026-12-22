@@ -1023,6 +1023,17 @@ The city on the Reie with its ports, from a Roman settlement in 200 CE to today 
 - **Speed** on an M1 MacBook with 8 GB while the map turns over the old town, in a large sharp window: 36 frames a second today (26 ms and 3.3 million triangles) and 34 in 1450 (28 ms, 4.0 million). It has not been measured on a real phone.
 - **Size:** 14 MB on disk for all dates. Deriving takes 130 seconds.
 
+## The city of Bukhara (2026-12-22)
+
+The city by the Ark in the oasis of the Zarafshan, from a village in 500 BCE to today in 32 stages: Alexander, the town of Kushan times, the Turks and the Hephthalites, the Arabs and the first mosque, the wall of 850, the Samanids, the fire of 937, Ibn Sina, the Kalan minaret, Genghis Khan, the Polos, Ulugh Beg, the Uzbek khans, Jenkinson, the trading domes, Lab-i Hauz, the empty quarters of 1728, Chor Minor, Stoddart and Conolly, the railway, the 364 mosques of 1910, the fire of 1920, Shukhov's tower, the end of the walls, the Soviet city and today.
+
+- **What is known:** 152 landmarks, those that stand on their outlines in OpenStreetMap, and the five lost gates of the last wall at published coordinates. Six new shapes draw the walls of the Ark, the gates, the Samanid tomb, the Kalan minaret, Chor Minor and the trading domes. OpenStreetMap has about a third of today's houses, with the streets and canals.
+- **What is estimated:** the other houses of today, laid out by rule between the streets as dense and high as satellites saw each hectare, and every house from before our time. The inner city, the outer wall of 850, the wall of the Timurids and the outline of the quarters that burned in 1920 are drawn by hand from descriptions. The pools are placed by rule, about as many as a report of 1925 counts. Buildings that are gone, such as those on the Registan, stand near their true place.
+- **Known flaws:** the mound of the Ark has today's height in every age. The outlines of the growing city between 1920 and 1975 are drawn by hand, and it may look too large in 1970. The Shahrud is narrower than the water masks can show in many places.
+- **Shared code:** the towns, pools, bazaars and orchards of `samarkand/` now take their settings from the city's geography, and Samarkand's stay as they were. `terrain.rasters` opens only the tiles near the city, so that a computer needs no others.
+- **Speed** on an M1 MacBook with 8 GB while the map turns over the old city, in a large sharp window: 28 frames a second today (35 ms and 8.1 million triangles) and 27 in 1600 (35 ms, 7.0 million). It has not been measured on a real phone.
+- **Size:** 12 MB on disk for all dates. Deriving takes 130 seconds.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

@@ -346,6 +346,11 @@ FLORENCE = City("florence", 43.7700, 11.2540, base=50.0)
 # sea and the sand in the south rises to 30 m.
 BRUGES = City("bruges", 51.2600, 3.2300, first=200)
 
+# Among the suburbs 1.5 km east of the walled city, so that the shrine of Bahauddin Naqshband 9 km to the east, the necropolis of Chor-Bakr
+# 9 km to the west, the emir's summer palace in the north and the railway town of Kagan 11 km to the south-east all lie on its
+# ground, and the Ark, the bazaars and the walls on the finer ground in the middle. The oasis lies about 220 m up.
+BUKHARA = City("bukhara", 39.7700, 64.4340, first=-499, low=100.0, base=220.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

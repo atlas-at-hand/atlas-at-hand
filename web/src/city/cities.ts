@@ -372,6 +372,11 @@ export const CITIES = [
     id: 'bruges', lat: 51.26, lon: 3.23, reach: 13_000,
     home: { lat: 51.2085, lon: 3.2262, height: 2_100, tilt: 60, heading: 12 },
   },
+  {
+    // From the south-west over the old city, with the Ark on the left and the Kalan minaret in front.
+    id: 'bukhara', lat: 39.77, lon: 64.434, reach: 13_000,
+    home: { lat: 39.7750, lon: 64.4135, height: 1_900, tilt: 61, heading: 25 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

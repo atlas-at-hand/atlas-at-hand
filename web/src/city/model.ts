@@ -313,6 +313,8 @@ export type Shape =
       minarets?: { at: [x: number, y: number]; height: number; glaze?: Glaze; low?: number }[]; portal?: [width: number, height: number];
       /** Small domes over the roof of the halls, this many metres apart. */
       vaults?: number; colour?: 'brick' | 'tiled' | 'plaster' | 'mud';
+      /** Its portal and the great arches of its court are of plain brick, without tiles. */
+      bare?: boolean;
     }
   /** A palace hall behind a porch of wooden columns, `porch` deep with so many columns across, on a gatehouse `base` high; or a garden pavilion of eight sides. */
   | { kind: 'talar'; width: number; depth: number; height: number; porch?: [depth: number, columns: number]; base?: number; plan?: 'square' | 'octagon'; colour?: 'plaster' | 'brick'; lantern?: number }
@@ -592,6 +594,21 @@ export type Shape =
   | { kind: 'kraan'; width: number; depth: number; height: number }
   /** A post mill, the ridge of its house at `height`, with sails that long from tip to tip. */
   | { kind: 'staakmolen'; width: number; depth: number; height: number; sails?: number }
+  /**
+   * Bukhara (bukhara.ts). The walls of the Ark along `trace`, in metres east and north of its place: they hold ground that lies `drop` metres
+   * above the city and stand `height` over it. `landmarks.yaml` gives the trace as latitudes and longitudes.
+   */
+  | { kind: 'ark'; trace: [x: number, y: number][]; drop: number; height: number }
+  /** A gate of mud brick, or of fired `brick`, between two round towers, with a lodge on top (`gallery`) and a `ramp` before it where given. */
+  | { kind: 'darvoza'; width: number; depth: number; height: number; tower: number; brick?: boolean; gallery?: boolean; ramp?: number }
+  /** The tomb of the Samanids: a cube of patterned brick, its walls `wall` high, under a dome that reaches `height`. */
+  | { kind: 'samanid'; width: number; depth: number; wall: number; height: number }
+  /** A minaret in bands of patterned brick, from `diameter` at its foot to `narrow` below its lantern. */
+  | { kind: 'kalon'; diameter: number; narrow: number; height: number }
+  /** Chor Minor: a hall with walls `wall` high between four towers with blue domes. */
+  | { kind: 'chorminor'; width: number; depth: number; wall: number; height: number }
+  /** A dome over a crossing of the bazaar, `dome` across and up to `top`, with small domes over the shops around it. */
+  | { kind: 'toqi'; width: number; depth: number; height: number; dome: number; top: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte';

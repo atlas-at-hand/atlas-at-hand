@@ -53,7 +53,7 @@ def plant(green: list, geography: dict, valley: BaseGeometry, waters, buildings:
     boulevards(trees, geography)
     # Orchards and the trees along canals end where the first house of any time comes, in the town as in the villages.
     along(trees, canals, valley, buildings)
-    orchards(trees, valley, buildings)
+    orchards(trees, valley, buildings, place.spot(geography["middle"]) if "middle" in geography else MIDDLE)
     for lot in lost:
         # Fruit trees, mulberries and poplars on the lots of the town that were gardens.
         for x, y in scatter(lot.shape.buffer(4), int(rng.integers(1, 3)), rng):
@@ -110,8 +110,8 @@ def along(trees: Planting, canals: list[BaseGeometry], valley: BaseGeometry, hou
             at += float(rng.uniform(CANAL * 0.8, CANAL * 1.3))
 
 
-def orchards(trees: Planting, valley: BaseGeometry, houses: list[Building]) -> None:
-    """Plots of fruit trees in rows, some with a line of poplars along one side, each until houses reach it."""
+def orchards(trees: Planting, valley: BaseGeometry, houses: list[Building], middle: tuple[float, float] = MIDDLE) -> None:
+    """Plots of fruit trees in rows, some with a line of poplars along one side, each until houses reach it. They thin out from `middle`."""
     rng = trees.rng
     middles = np.array([b.shape.centroid.coords[0] for b in houses])
     starts = np.array([b.start for b in houses])
@@ -124,10 +124,10 @@ def orchards(trees: Planting, valley: BaseGeometry, houses: list[Building]) -> N
     for i in np.arange(-span, span, across):
         for j in np.arange(-span, span, deep_):
             # The plots follow the canals that run west down the oasis, a little turned, each a little out of line.
-            x, y = MIDDLE[0] + c * i - s * j + rng.normal(0, 12), MIDDLE[1] + s * i + c * j + rng.normal(0, 12)
+            x, y = middle[0] + c * i - s * j + rng.normal(0, 12), middle[1] + s * i + c * j + rng.normal(0, 12)
             if max(abs(x), abs(y)) > place.HALF * 0.97 or not shapely.contains_xy(valley, x, y):
                 continue
-            away = float(np.hypot(x - MIDDLE[0], y - MIDDLE[1]))
+            away = float(np.hypot(x - middle[0], y - middle[1]))
             _, share, gap, grow = next(ring for ring in RINGS if away < ring[0])
             # Orchards and vineyards lie together in tracts, with fields of wheat, barley and later cotton between them.
             if rng.random() > share * 2 * _tracts(x, y):

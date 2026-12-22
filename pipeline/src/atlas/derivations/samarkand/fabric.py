@@ -61,23 +61,25 @@ def towns(geography: dict, features: list, dry: Dry, closed: BaseGeometry, seed:
     """Every town and quarter of the geography, and the lots that were gardens instead. `closed` is ground without houses in every age."""
     entries = geography["towns"]
     styles = {entry["name"]: entry["style"] for entry in entries}
+    walled = WALLED | {entry["name"] for entry in entries if entry.get("walled")}
     found = quarters(entries, lot=LOT)
     for quarter in found:
         # Inside walls the edge is the wall's. Outside them the quarters fray into the orchards.
-        quarter.area = rough(quarter.area, 10 if quarter.name in WALLED else 60, 160 if quarter.name in WALLED else 320)
+        quarter.area = rough(quarter.area, 10 if quarter.name in walled else 60, 160 if quarter.name in walled else 320)
     old = shapely.union_all([q.area for q in found if styles[q.name] == "old"])
     # Today's roundabouts and the paths around today's flower beds are new, and no lane of the old city ran in a ring.
     alleys = lanes([f for f in features if not _ring(f)], old, half=LANE)
     near = alleys.buffer(NEAR, quad_segs=2)
     shapely.prepare(near)
-    spines = shapely.union_all([shapely.LineString([place.spot(p) for p in spine]) for spine in SPINES])
+    spines = _spines(geography)
     closed = shapely.union_all([closed, alleys, lanes(features, shapely.union_all([q.area for q in found if styles[q.name] == "russian"]), half=6)])
 
     def build(quarter: Quarter, shape: shapely.Polygon, start: int, end: int, rng: np.random.Generator) -> Building:
         return house(styles[quarter.name], shape, start, end, rng)
 
     # Each quarter is laid out by a worker of its own, with a seed of its own, the largest first.
-    SHARED.update(found=found, closed=closed, gardens=geography["gardens"], build=build, here=place.here(), styles=styles, near=near, spines=spines)
+    SHARED.update(found=found, closed=closed, gardens=geography["gardens"], build=build, here=place.here(), styles=styles, near=near, spines=spines,
+                  turns=tuple(geography.get("turns", TURNS)))
     order = sorted(range(len(found)), key=lambda i: -found[i].area.area)
     try:
         with ProcessPoolExecutor(min(len(found), worker_count()), mp_context=multiprocessing.get_context("fork")) as pool:
@@ -87,6 +89,11 @@ def towns(geography: dict, features: list, dry: Dry, closed: BaseGeometry, seed:
     houses = on_land([house for i in range(len(found)) for house in done[i]], dry)
     garden = Gardens(geography).of(houses)
     return [h for h, g in zip(houses, garden, strict=True) if not g], [h for h, g in zip(houses, garden, strict=True) if g]
+
+
+def _spines(geography: dict) -> BaseGeometry:
+    """The bazaar streets: a city that uses this module has its own as `spines` in its geography."""
+    return shapely.union_all([shapely.LineString([place.spot(p) for p in spine]) for spine in geography.get("spines", SPINES)])
 
 
 def _ring(feature) -> bool:
@@ -100,9 +107,9 @@ def _quarter(i: int, seed: int) -> list[Building]:
     quarter = SHARED["found"][i]
     with place.visit(SHARED["here"]):
         if SHARED["styles"][quarter.name] in QUARTERS:
-            return laid_out([quarter], SHARED["closed"], SHARED["gardens"], SHARED["build"], turns=TURNS,
+            return laid_out([quarter], SHARED["closed"], SHARED["gardens"], SHARED["build"], turns=SHARED["turns"],
                             rng=np.random.default_rng(seed), lot=380, block=BLOCK, gap=ALLEY, ranks=ranks)
-        return laid_out([SHARED["found"][i]], SHARED["closed"], SHARED["gardens"], SHARED["build"], turns=TURNS,
+        return laid_out([SHARED["found"][i]], SHARED["closed"], SHARED["gardens"], SHARED["build"], turns=SHARED["turns"],
                         rng=np.random.default_rng(seed), lot=380, block=2400)
 
 
@@ -144,7 +151,7 @@ class Gardens:
     """
 
     def __init__(self, geography: dict, seed: int = 1404):
-        self.spines = shapely.union_all([shapely.LineString([place.spot(p) for p in spine]) for spine in SPINES])
+        self.spines = _spines(geography)
         self.old = shapely.union_all([place.area(t["area"]) for t in geography["towns"] if t["style"] in ("old", "sogdian")])
         shapely.prepare([self.spines, self.old])
         self.grid = np.random.default_rng(seed).random((int(2 * place.HALF / PATCH) + 2,) * 2)
@@ -293,7 +300,7 @@ def ruins(geography: dict, houses: list[Building], dry: Dry, seed: int = 1720) -
     for town in geography["towns"]:
         if "ruins" not in town:
             continue
-        first, last = town["ruins"]
+        first, last = (place.year(y) for y in town["ruins"])
         area = place.area(town["area"]).buffer(-12)
         standing = [h.shape for h in houses if h.start < last and h.end > first and area.intersects(h.shape)]
         near = shapely.STRtree(standing) if standing else None
@@ -313,19 +320,23 @@ def ruins(geography: dict, houses: list[Building], dry: Dry, seed: int = 1720) -
 
 
 def pools(geography: dict, free: BaseGeometry, seed: int = 1404) -> tuple[list[tuple], list[tuple]]:
-    """The pools of the old city's quarters, as (x, y, side, first, last), and the elms and mulberries around them, as trees."""
+    """The pools of the old city's quarters, as (x, y, side, first, last), and the elms and mulberries around them, as trees.
+
+    Another city can say in its geography how far apart its `pools` lay (`every`) and between which years they were `dug` and `filled`."""
+    own = geography.get("pools", {})
+    every, dug, filled = own.get("every", POOLS), own.get("dug", DUG), own.get("filled", FILLED)
     rng = np.random.default_rng(seed)
     old = place.area(next(t["area"] for t in geography["towns"] if t["name"] == "Old city")).buffer(-40)
     shapely.prepare(free)
     x0, y0, x1, y1 = old.bounds
     found, trees = [], []
-    for gx in np.arange(x0, x1, POOLS):
-        for gy in np.arange(y0, y1, POOLS):
-            x, y = gx + rng.uniform(0, POOLS), gy + rng.uniform(0, POOLS)
+    for gx in np.arange(x0, x1, every):
+        for gy in np.arange(y0, y1, every):
+            x, y = gx + rng.uniform(0, every), gy + rng.uniform(0, every)
             side = rng.uniform(16, 24)
             if not old.contains(shapely.Point(x, y)) or not free.contains(shapely.Point(x, y).buffer(side / 2 + 8)):
                 continue
-            first, last = int(rng.integers(*DUG)), int(rng.integers(*FILLED))
+            first, last = int(rng.integers(*dug)), int(rng.integers(*filled))
             found.append((x, y, side, first, last))
             for a in np.linspace(0, 2 * np.pi, int(rng.integers(5, 10)), endpoint=False) + rng.uniform(0, 1):
                 reach = side / 2 + rng.uniform(3, 5)

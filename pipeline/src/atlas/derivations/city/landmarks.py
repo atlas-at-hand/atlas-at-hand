@@ -66,7 +66,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "cantilever",
          "kata", "longhouse", "barn", "klockstapel",
          "fiore", "battistero", "comune", "shopbridge", "giotto", "ottagono", "toscana",
-         "halletoren", "stadspoort", "raadhuis", "kerk", "kraan", "staakmolen"}
+         "halletoren", "stadspoort", "raadhuis", "kerk", "kraan", "staakmolen",
+         "ark", "darvoza", "samanid", "kalon", "chorminor", "toqi"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -112,12 +113,16 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return outline
     if kind == "bastions":
         return ramparts(shape, x, y)
+    if kind == "ark":
+        # The ring behind the walls' edge, on the high ground they hold, so that the landmark's place takes its height from there.
+        trace = shapely.Polygon([(x + a, y + b) for a, b in shape["trace"]])
+        return trace.buffer(-5).difference(trace.buffer(-9))
     if kind == "domed" and shape.get("curve"):
         # The curved colonnade stands in front, as wide as its radius twice.
         a, r = np.radians(turn), shape["curve"]
         return shapely.union_all([place.rectangle(x, y, shape["width"], shape["depth"], turn),
                                   place.rectangle(x + np.sin(a) * (shape["depth"] / 2 + r * 0.25), y + np.cos(a) * (shape["depth"] / 2 + r * 0.25), 2 * r, r * 0.5, turn)])
-    if kind in ("tholos", "rotunda", "playhouse", "tent", "mast", "minar", "petals", "spindle", "dovecote", "menar", "torreon", "windmill", "observatory"):
+    if kind in ("tholos", "rotunda", "playhouse", "tent", "mast", "minar", "petals", "spindle", "dovecote", "menar", "torreon", "windmill", "observatory", "kalon"):
         return shapely.Point(x, y).buffer(shape["diameter"] / 2 + shape.get("aisle", 0))
     if kind == "drum":
         return place.rectangle(x, y, shape["base"], shape["base"], turn) if shape.get("base") else shapely.Point(x, y).buffer(shape["diameter"] / 2 + 4)
@@ -428,6 +433,8 @@ def reach(shape: dict) -> float:
         points = shape["path"]
     elif kind == "facade":
         points = [p["at"] for key in ("spires", "domes") for p in shape.get(key, [])] + ([shape["portico"]["at"]] if "portico" in shape else [])
+    elif kind == "ark":
+        points = shape["trace"]
     elif kind == "bastions":
         points = [*shape["trace"], *(f["at"] for f in shape["faces"])]
     else:
@@ -438,6 +445,9 @@ def reach(shape: dict) -> float:
 def _placed(shape: dict, x: float, y: float, outline: BaseGeometry | None) -> dict:
     if shape["kind"] == "bastions":
         return _bastioned(shape, x, y, outline)
+    if shape["kind"] == "ark":
+        trace = shapely.geometry.polygon.orient(place.area(shape["trace"]))
+        return {**shape, "trace": [[round(px - x, 1), round(py - y, 1)] for px, py in list(trace.exterior.coords)[:-1]]}
     if shape["kind"] == "bazaar":
         return {**shape, "path": [[round(px - x, 1), round(py - y, 1)] for px, py in (place.spot(p) for p in shape["path"])]}
     if shape["kind"] == "facade":

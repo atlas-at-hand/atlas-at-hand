@@ -297,6 +297,25 @@ describe('shapes', () => {
     expect(highest({ kind: 'staakmolen', width: 5, depth: 6, height: 14 })).toBeGreaterThan(13);
   });
 
+  it('builds the monuments of Bukhara as high as their recipes say, and the walls of the Ark down to the city below', () => {
+    expect(highest({ kind: 'kalon', diameter: 9, narrow: 6, height: 45.6 })).toBeCloseTo(45.6, 1);
+    expect(highest({ kind: 'samanid', width: 10.8, depth: 10.8, wall: 8.2, height: 11.5 })).toBeCloseTo(11.5, 1);
+    expect(highest({ kind: 'chorminor', width: 13, depth: 11, wall: 9, height: 17 })).toBeCloseTo(17, 1);
+    const dome = { kind: 'toqi', width: 48, depth: 44, height: 7, dome: 15, top: 19 } as const;
+    expect(highest(dome)).toBeGreaterThan(18.9);
+    expect(highest(dome)).toBeLessThan(21);
+    const wall: Shape = { kind: 'ark', drop: 19, height: 2.5, trace: [[-60, -40], [60, -40], [60, 40], [-60, 40]] };
+    expect(highest(wall)).toBeCloseTo(3.8, 1);
+    const out = new Solids();
+    // The trace runs east and north of its place whatever the turn.
+    addLandmark(out, { at: [0, 0, 30], turn: 90, shape: wall, phases: [{ from: 0, to: 1, look: 'whole' }] });
+    const view = new DataView(out.done());
+    const at = (i: number, k: number) => view.getFloat32(i * SOLID_STRIDE + 4 * k, true);
+    const all = Array.from({ length: out.count }, (_, i) => i);
+    expect(Math.min(...all.map((i) => at(i, 2)))).toBeCloseTo(11, 1);
+    expect(Math.max(...all.map((i) => Math.abs(at(i, 1))))).toBeLessThan(50);
+  });
+
   it('stands the towers of a turned castle east and north of its place, where the pipeline put them, with square ones along the walls', () => {
     const fort: Shape = { kind: 'fort', wall: 8, towers: [[100, 0, 10, 20], [100, 40, 10, 20], [140, 40, 10, 20]] };
     const corners = (shape: Shape, turn: number) => {
@@ -897,7 +916,7 @@ describe('pitched roofs over outlines', () => {
       expect(Math.max(short.u1 - short.u0, short.v1 - short.v0)).toBeCloseTo(48, 0);
       expect(long.alongU).not.toBe(short.alongU);
       // The short wing reaches on to the long one's ridge and ends inside its roof; its far end and both of the long one's are free.
-      expect([...short.reach].sort()).toEqual([0, 6]);
+      expect([...short.reach].map((x) => Math.round(x * 1e6) / 1e6).sort()).toEqual([0, 6]);
       expect(short.inside.filter(Boolean)).toHaveLength(1);
       expect(long.inside).toEqual([false, false]);
       expect((((angle * 180) / Math.PI - turn) % 90 + 90) % 90).toBeCloseTo(0, 3);

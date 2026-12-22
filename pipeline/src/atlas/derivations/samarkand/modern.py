@@ -44,7 +44,8 @@ def outlines(data_dir: Path, features: list[Feature], taken: set[str], old: Base
     return [r for r in rows if not (r.shape.area > BLOCK and set(r.tags) <= {"building"} and old.contains(r.middle))]
 
 
-def buildings(rows: list[today.Outline], data_dir: Path, geography: dict, seed: int = 1925) -> list[Building]:
+def buildings(rows: list[today.Outline], data_dir: Path, geography: dict, seed: int = 1925, *, rebuilt: tuple[int, int, int] = REBUILT, kept: float = KEPT) -> list[Building]:
+    """`rebuilt` and `kept` say when the old city's houses of today were built, as REBUILT and KEPT do for Samarkand."""
     x, y = np.array([[r.middle.x, r.middle.y] for r in rows]).T
     seen = built.years(built.shares(data_dir, x, y), np.array([dice(r.name).random() for r in rows]))
     mean = built.heights(data_dir, x, y)
@@ -57,7 +58,7 @@ def buildings(rows: list[today.Outline], data_dir: Path, geography: dict, seed: 
         if known := started(row.tags, own):
             year = known
         elif in_old:
-            year = int(own.triangular(*REBUILT)) if own.random() > KEPT else int(own.integers(1800, 1880))
+            year = int(own.triangular(*rebuilt)) if own.random() > kept else int(own.integers(1800, 1880))
         else:
             year = later.year(row.middle) or drawn
             # Many houses of the first years of a quarter made way for larger ones.

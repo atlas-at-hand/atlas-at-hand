@@ -1,0 +1,225 @@
+# The canals, the walls, the quarters and the villages of Bukhara through time. Places are latitude and longitude. The Ark
+# is OpenStreetMap's line of its walls (w904471943). The gates of the 16th-century wall stand where the Russian Wikipedia's
+# table of gates puts them, and the wall between them follows the stretches that OpenStreetMap maps and, elsewhere, a line
+# drawn by hand. The inner city, the outer wall of the 9th century, the shares of built land, the gardens and the villages
+# are estimates and can be wrong by a hundred metres or more. Today's houses come from OpenStreetMap, and where it has none
+# they are laid out by rule (pipeline/src/atlas/derivations/bukhara/modern.py).
+
+# The oasis that the canals of the Zarafshan water: all the ground of the map. The desert begins beyond its edge.
+valley: [[39.6400, 64.2700], [39.6400, 64.6000], [39.9000, 64.6000], [39.9000, 64.2700]]
+# Where the orchards stand thickest: the middle of the old city.
+middle: [39.7740, 64.4150]
+
+river:
+  # The Shahrud, the city's canal, 10 to 14 metres wide in the city about 1900. The key keeps the name of the code it uses
+  # (damascus/river.py). Every other canal and ditch that OpenStreetMap maps as a line is water at all dates, in these widths
+  # in metres. The oasis is watered since antiquity, but not each of today's canals is old, and the drains came with
+  # the irrigation of the 20th century.
+  barada: {names: [Shoxrud kanali, Шахруд], width: 12}
+  widths: {canal: 8, stream: 5, ditch: 4, drain: 4}
+  covered: 1950
+  # Today's ponds, fish ponds and reservoirs came after this year, a guess.
+  ponds_from: 1965
+  canals:
+    # The Shahrud where today's map no longer has it. Its course through the west of the city follows the descriptions of
+    # Rempel and Nekrasova: past the Gaukushan and the new bazaar to the Talipach gate. How it came from the Zarafshan and
+    # where it ran beyond the city are guesses.
+    - {name: Shahrud above the city, from: -500, to: 1960, width: 12, points: [[39.8367, 64.5191], [39.8250, 64.5110], [39.8080, 64.5030], [39.7990, 64.4900], [39.7930, 64.4740], [39.7850, 64.4590], [39.7770, 64.4433]]}
+    - {name: Shahrud in the west of the city, from: -500, to: 1930, width: 12, points: [[39.77240, 64.41660], [39.77262, 64.41480], [39.77335, 64.41200], [39.77430, 64.40960], [39.77530, 64.40790], [39.77570, 64.40680]]}
+    - {name: Shahrud below the city, from: -500, to: 1960, width: 12, points: [[39.77670, 64.39930], [39.77780, 64.39800], [39.77880, 64.39660], [39.78050, 64.38900], [39.78350, 64.37900], [39.78700, 64.36500], [39.79300, 64.34500], [39.79900, 64.32500], [39.80800, 64.29000]]}
+
+walls:
+  # The inner city, the shahristan, a square of about 35 hectares with seven gates, south-east of the Ark. It grew
+  # in Kushan times beside the Ark. The line, the height and the year of its walls here are estimates.
+  - {name: Rampart of the inner city, from: 300, to: 1220, width: 22, height: 4, surface: loess,
+     points: &shahristan [[39.7798, 64.4138], [39.7800, 64.4172], [39.7796, 64.4204], [39.7770, 64.4208], [39.7747, 64.4204], [39.7744, 64.4170], [39.7748, 64.4132], [39.7772, 64.4133], [39.7798, 64.4138]]}
+  - {name: Walls of the inner city, from: 300, to: 1220, width: 6, height: 11, surface: earth, towers: 40, tower: [8, 8, 2], around: [39.7772, 64.4170], points: *shahristan}
+  # The wall around the city and its suburbs, of the middle of the 9th century, with eleven gates and more than 700
+  # hectares inside. Its line is a guess that holds that area. The Mongols destroyed it in 1220.
+  - {name: Bank of the outer wall, from: 850, to: 1220, width: 20, height: 3.5, surface: bank,
+     points: &outer [[39.7850, 64.4030], [39.7858, 64.4110], [39.7858, 64.4180], [39.7845, 64.4255], [39.7805, 64.4322], [39.7750, 64.4352], [39.7695, 64.4332], [39.7655, 64.4272], [39.7638, 64.4190], [39.7636, 64.4110], [39.7640, 64.4030], [39.7660, 64.3950], [39.7705, 64.3900], [39.7760, 64.3895], [39.7810, 64.3940], [39.7850, 64.4030]]}
+  - {name: Outer wall, from: 850, to: 1220, width: 6, height: 10, surface: earth, towers: 70, tower: [8, 8, 1], around: [39.7750, 64.4120], points: *outer}
+  - {name: Remains of the outer wall, from: 1220, to: 1560, width: 18, height: 2.5, surface: bank, points: *outer}
+  # The wall that Clavijo saw in 1404, of earth, with a deep ditch full of water, and the new wall of Abdulaziz Khan of
+  # 1540 to 1549. Their line is a guess: that of the later wall without the lands of the Juybar sheikhs.
+  - {name: Earth wall of the Timurids, from: 1300, to: 1540, width: 9, height: 7, surface: earth, towers: 80, tower: [7, 7, 1], around: [39.7745, 64.4150], ditch: 14,
+     points: &middle [[39.7788, 64.3985], [39.7790, 64.4020], [39.7800, 64.4053], [39.7812, 64.4085], [39.7823, 64.4117], [39.7828, 64.4160], [39.7831, 64.4210], [39.7815, 64.4252], [39.7785, 64.4285], [39.7747, 64.4308], [39.7733, 64.4319], [39.7710, 64.4290], [39.7695, 64.4245], [39.7680, 64.4196], [39.7676, 64.4147], [39.7668, 64.4100], [39.7658, 64.4060], [39.7668, 64.4040], [39.7700, 64.4020], [39.7745, 64.3995], [39.7788, 64.3985]]}
+  - {name: Walls of Abdulaziz Khan, from: 1540, to: 1565, width: 7, height: 10, surface: earth, towers: 85, tower: [9, 9, 2], merlons: 3, around: [39.7745, 64.4150], points: *middle}
+  # The wall with the lands of the Juybar sheikhs, of the second half of the 16th century: 116 half-round towers and
+  # eleven gates, of rammed earth and mud brick. Soviet troops broke through it in 1920, and most of it was pulled down in
+  # the 1930s, with the Samarkand gate in 1939.
+  - {name: City walls, from: 1565, to: 1939, width: 6, height: 11, surface: earth, towers: 82, tower: [9, 9, 1], merlons: 3, around: [39.7745, 64.4120],
+     points: &walls [[39.7788, 64.3975], [39.7790, 64.3978], [39.7785, 64.3993], [39.7790, 64.4020], [39.7800, 64.4053], [39.7812, 64.4085], [39.7823, 64.4117], [39.7828, 64.4160], [39.7831, 64.4210], [39.7815, 64.4252], [39.7785, 64.4285], [39.7747, 64.4308], [39.7733, 64.4319], [39.7710, 64.4290], [39.7695, 64.4245], [39.7680, 64.4196], [39.7676, 64.4147], [39.7668, 64.4100], [39.7658, 64.4060], [39.7643, 64.4047], [39.7624, 64.4028], [39.7604, 64.4017], [39.76054, 64.3996], [39.76077, 64.3976], [39.76247, 64.3973], [39.7642, 64.3975], [39.7665, 64.3950], [39.7700, 64.3925], [39.7728, 64.3917], [39.7755, 64.3928], [39.7780, 64.3947], [39.77835, 64.3970], [39.7788, 64.3975]]}
+  # What still stands, from OpenStreetMap: the long stretch in the south-west and two pieces by the Talipach gate.
+  - {name: City walls, from: 1939, to: now, width: 6, height: 9, surface: earth, towers: 60, tower: [8, 8, 1], around: [39.7745, 64.4120],
+     parts: [[[39.76536, 64.40529], [39.76429, 64.40467], [39.76238, 64.40280], [39.76038, 64.40169], [39.76054, 64.39957]], [[39.76077, 64.39757], [39.76083, 64.39703], [39.76247, 64.39726]],
+             [[39.77875, 64.39745], [39.77853, 64.39734], [39.77835, 64.39700], [39.77833, 64.39559]], [[39.77843, 64.39924], [39.77899, 64.39766], [39.77885, 64.39749]]]}
+
+aqueducts: []
+# Bridges over the Shahrud. The one beside the dome of the money-changers is recorded; its years are those of the dome. The
+# others stand where streets cross the canal and are estimates.
+bridges:
+  - {name: Bridge of the money-changers, from: 1535, to: now, at: [39.77268, 64.41868], bearing: 350, length: 20, width: 7, surface: brick, span: 6, clear: 3.2}
+  - {name: Bridge by the Karshi gate, from: 1565, to: now, at: [39.77425, 64.43000], bearing: 60, length: 20, width: 7, surface: brick, span: 6, clear: 3.2}
+  - {name: Bridge by the pool, from: 1620, to: now, at: [39.77305, 64.42200], bearing: 350, length: 20, width: 6, surface: brick, span: 6, clear: 3.2}
+  - {name: Bridge by the new bazaar, from: 1565, to: 1930, at: [39.77400, 64.41035], bearing: 40, length: 20, width: 6, surface: brick, span: 6, clear: 3.2}
+bridge_years: {}
+
+# Alexander, the Arabs, the Mongols, their last sack, the Shaybanids, the empty years of the 1720s and the Russians: houses
+# changed with each.
+turns: [-329, 709, 1220, 1316, 1540, 1728, 1868]
+# The main bazaar street of the inner city, from the Registan to its east gate and south from the dome of the jewellers to the
+# canal. Houses stand closest along it.
+spines:
+  - [[39.7768, 64.4092], [39.7764, 64.4120], [39.7764, 64.4166], [39.7772, 64.4215]]
+  - [[39.7800, 64.4172], [39.7764, 64.4166], [39.7739, 64.4173], [39.7725, 64.4187], [39.7730, 64.4250]]
+# The pools of the quarters (hauz). A report of 1925 counts 96 for public use and 114 in all. Their places here are laid
+# out by rule. They were drained between 1925 and the 1930s against the Guinea worm.
+pools: {every: 175, dug: [1540, 1660], filled: [1925, 1938]}
+
+# Towns and quarters with the share of their lots that were built on in each year. Between two years the share runs
+# straight. A place belongs to the first quarter that holds it. `style` is how their houses looked (samarkand/fabric.py).
+# All shares before 1920 are estimates.
+towns:
+  # The Ark on its mound: courts of the palace, the offices and the households. Bombs and a fire of four days destroyed most
+  # of it in 1920, and today its larger part lies bare.
+  - {name: Ark, style: palace, walled: true, lot: 420, ruins: [1920, now], levels: [[-509, 0.4], [-300, 0.55], [600, 0.65], [950, 0.6], [1220, 0.02], [1260, 0.1], [1405, 0.4], [1540, 0.6], [1700, 0.7], [1919, 0.72], [1920, 0.2], [1928, 0.05], [1935, 0]],
+     area: &ark [[39.77715, 64.40990], [39.77703, 64.41000], [39.77702, 64.41115], [39.77728, 64.41168], [39.77745, 64.41180], [39.77755, 64.41208], [39.77806, 64.41222], [39.77842, 64.41234], [39.77851, 64.41222], [39.77866, 64.41036], [39.77870, 64.40990], [39.77850, 64.40978], [39.77765, 64.40975]]}
+  # The 27 quarters of craftsmen between the Registan and the minaret, which burned in September 1920: 582 houses and 9
+  # mosques, by a count of that year. Their outline is an estimate. Later houses stand on a part of it.
+  - {name: Quarters burned in 1920, style: old, walled: true, ruins: [1920, 1936], levels: [[-509, 0.05], [700, 0.2], [850, 0.4], [950, 0.75], [1212, 0.7], [1220, 0.03], [1260, 0.2], [1273, 0.05], [1333, 0.15], [1404, 0.4], [1500, 0.5], [1560, 0.7], [1650, 0.88], [1720, 0.75], [1728, 0.45], [1760, 0.5], [1800, 0.8], [1868, 0.9], [1919, 0.92], [1920, 0.05], [1922, 0]],
+     area: [[39.7766, 64.4080], [39.7766, 64.4100], [39.7767, 64.4128], [39.7748, 64.4130], [39.7737, 64.4122], [39.7741, 64.4098], [39.7752, 64.4080]]}
+  # The inner city. Its middle lay by today's dome of the jewellers.
+  - {name: Inner city, style: old, walled: true, levels: [[-509, 0.06], [-100, 0.12], [100, 0.3], [300, 0.45], [500, 0.65], [709, 0.6], [950, 0.88], [1212, 0.82], [1220, 0.04], [1260, 0.3], [1273, 0.08], [1316, 0.12], [1370, 0.4], [1420, 0.5], [1500, 0.6], [1600, 0.92], [1720, 0.8], [1728, 0.5], [1760, 0.55], [1800, 0.85], [1900, 0.93], [1975, 0.93]],
+     area: *shahristan}
+  # The lands of the Juybar sheikhs in the south-west, which the wall took in under Abdullah Khan, with many gardens.
+  - {name: Juybar, style: old, walled: true, levels: [[700, 0], [850, 0.12], [950, 0.32], [1212, 0.28], [1220, 0.02], [1400, 0.05], [1550, 0.15], [1600, 0.5], [1720, 0.4], [1728, 0.2], [1760, 0.25], [1800, 0.4], [1900, 0.55], [1975, 0.65]],
+     area: [[39.7788, 64.3975], [39.7788, 64.3985], [39.7745, 64.3995], [39.7700, 64.4020], [39.7668, 64.4040], [39.7658, 64.4060], [39.7643, 64.4047], [39.7624, 64.4028], [39.7604, 64.4017], [39.76054, 64.3996], [39.76077, 64.3976], [39.76247, 64.3973], [39.7642, 64.3975], [39.7665, 64.3950], [39.7700, 64.3925], [39.7728, 64.3917], [39.7755, 64.3928], [39.7780, 64.3947]]}
+  # The rest of the city inside the 16th-century wall.
+  - {name: Old city, style: old, levels: [[-509, 0.02], [300, 0.05], [700, 0.15], [850, 0.38], [950, 0.68], [1212, 0.62], [1220, 0.03], [1260, 0.15], [1273, 0.04], [1316, 0.06], [1333, 0.12], [1404, 0.35], [1500, 0.42], [1560, 0.62], [1650, 0.84], [1720, 0.7], [1728, 0.38], [1760, 0.42], [1800, 0.7], [1868, 0.85], [1920, 0.9], [1975, 0.9]],
+     area: *walls}
+  # The suburbs of the Samanids and Karakhanids outside the later wall, and the few houses outside the gates after them.
+  - {name: Suburbs, style: old, levels: [[700, 0], [850, 0.18], [950, 0.42], [1212, 0.38], [1220, 0.02], [1240, 0], [1560, 0.02], [1700, 0.05], [1728, 0.02], [1800, 0.05], [1900, 0.1], [1960, 0.2]],
+     area: *outer}
+  # New Bukhara, today Kagan: the railway town of 1888, with its station, banks and the Russian agency.
+  - {name: Kagan, style: russian, levels: [[1887, 0], [1889, 0.35], [1895, 0.6], [1910, 0.75], [1940, 0.8]],
+     area: [[39.7270, 64.5400], [39.7270, 64.5560], [39.7225, 64.5600], [39.7150, 64.5560], [39.7150, 64.5420], [39.7210, 64.5385]]}
+
+# Villages of the oasis, at OpenStreetMap's places, with the share of their lots built on in each year. Their sizes and all
+# shares are guesses. The city reached many of them in the 20th century.
+villages:
+  - {name: Sumitan, at: [39.7718, 64.3345], radius: 300, levels: [[900, 0.05], [1220, 0.03], [1560, 0.2], [1720, 0.1], [1800, 0.2], [1900, 0.3], [1960, 0.45]]}
+  - {name: Kasri Orifon, at: [39.7990, 64.5340], radius: 330, levels: [[-300, 0.1], [700, 0.2], [1220, 0.06], [1389, 0.12], [1545, 0.25], [1720, 0.12], [1800, 0.25], [1900, 0.35], [1960, 0.45]]}
+  - {name: Fathabad, at: [39.7675, 64.4425], radius: 260, levels: [[900, 0.08], [1220, 0.03], [1261, 0.2], [1333, 0.3], [1400, 0.35], [1600, 0.3], [1728, 0.12], [1800, 0.2], [1900, 0.25], [1950, 0.35]]}
+  - {name: Gala Osiyo, at: [39.8600, 64.4450], radius: 380, levels: &old [[-509, 0.04], [0, 0.12], [700, 0.25], [1000, 0.3], [1220, 0.05], [1300, 0.12], [1400, 0.22], [1560, 0.32], [1720, 0.22], [1730, 0.06], [1800, 0.22], [1900, 0.34], [1960, 0.45]]}
+  - {name: Shekhon, at: [39.8262, 64.3462], radius: 300, levels: *old}
+  - {name: Kuchki Safed, at: [39.7998, 64.3167], radius: 240, levels: *old}
+  - {name: Dehcha, at: [39.7920, 64.3672], radius: 220, levels: *old}
+  - {name: Madaniyat, at: [39.8088, 64.3403], radius: 260, levels: *old}
+  - {name: Jizmandi, at: [39.7552, 64.3648], radius: 260, levels: *old}
+  - {name: Qoshrabot, at: [39.7778, 64.3495], radius: 240, levels: *old}
+  - {name: Chiltanop, at: [39.7548, 64.3738], radius: 180, levels: *old}
+  - {name: Tutikunda, at: [39.7150, 64.4815], radius: 230, levels: *old}
+  - {name: Rabotak, at: [39.8330, 64.4382], radius: 230, levels: *old}
+  - {name: Safkarda, at: [39.8298, 64.3753], radius: 220, levels: *old}
+  - {name: Tor-Tor, at: [39.7908, 64.3885], radius: 260, levels: *old}
+  - {name: Khonabod, at: [39.7815, 64.3795], radius: 200, levels: [[1709, 0], [1720, 0.15], [1730, 0.04], [1800, 0.15], [1900, 0.28], [1960, 0.4]]}
+  - {name: Shekhoncha, at: [39.8115, 64.4080], radius: 240, levels: *old}
+  - {name: Qumrabot, at: [39.6742, 64.3752], radius: 230, levels: *old}
+  - {name: Novmetan, at: [39.6911, 64.3723], radius: 260, levels: *old}
+  - {name: Arabkhona, at: [39.7820, 64.2940], radius: 240, levels: [[720, 0.05], [1000, 0.2], [1220, 0.04], [1400, 0.15], [1720, 0.1], [1800, 0.18], [1900, 0.3], [1960, 0.4]]}
+  - {name: Turkon, at: [39.7390, 64.3252], radius: 270, levels: *old}
+  - {name: Losha, at: [39.7100, 64.4328], radius: 220, levels: *old}
+  - {name: Kobdun, at: [39.8476, 64.5075], radius: 260, levels: *old}
+  - {name: Bogi Bolo, at: [39.8170, 64.5050], radius: 220, levels: *old}
+  - {name: Quriq, at: [39.8321, 64.3994], radius: 230, levels: *old}
+  - {name: Rabotipoyon, at: [39.7663, 64.3761], radius: 210, levels: *old}
+  - {name: Shalghamkhuron, at: [39.7722, 64.3768], radius: 190, levels: *old}
+  - {name: Khitoyon, at: [39.8390, 64.4634], radius: 240, levels: *old}
+  - {name: Khoja Mushkin, at: [39.7288, 64.4437], radius: 230, levels: *old}
+  - {name: Kumrabat, at: [39.7910, 64.4723], radius: 250, levels: *old}
+  - {name: Chortoq, at: [39.7518, 64.3815], radius: 210, levels: *old}
+  - {name: Uzbakon, at: [39.7812, 64.3565], radius: 230, levels: *old}
+  - {name: Dehmirzayon, at: [39.7396, 64.5042], radius: 240, levels: *old}
+  - {name: Losho, at: [39.6720, 64.4700], radius: 230, levels: *old}
+
+# The ground with houses by each year, for today's buildings. The first is the city inside its wall and Kagan. Outside them
+# satellites say when the ground was built on. The outlines of 1945 and 1965 are drawn by hand from the way the city grew, to
+# the south and the east, and are approximate.
+later:
+  - year: 1920
+    areas:
+      - *walls
+      - [[39.7270, 64.5400], [39.7270, 64.5560], [39.7225, 64.5600], [39.7150, 64.5560], [39.7150, 64.5420], [39.7210, 64.5385]]
+  - year: 1945
+    areas:
+      - [[39.7830, 64.4200], [39.7815, 64.4300], [39.7770, 64.4360], [39.7700, 64.4380], [39.7650, 64.4340], [39.7625, 64.4230], [39.7630, 64.4130], [39.7680, 64.4140], [39.7700, 64.4250], [39.7740, 64.4320]]
+      - [[39.7310, 64.5330], [39.7310, 64.5620], [39.7230, 64.5680], [39.7110, 64.5620], [39.7110, 64.5380], [39.7210, 64.5310]]
+  - year: 1965
+    areas:
+      - [[39.7900, 64.4080], [39.7880, 64.4300], [39.7800, 64.4450], [39.7680, 64.4500], [39.7570, 64.4460], [39.7530, 64.4330], [39.7540, 64.4150], [39.7600, 64.4030], [39.7620, 64.3900], [39.7720, 64.3860], [39.7830, 64.3900]]
+      - [[39.7350, 64.5250], [39.7350, 64.5720], [39.7200, 64.5800], [39.7060, 64.5700], [39.7060, 64.5300], [39.7200, 64.5200]]
+
+# Grounds without ordinary houses, in the years they were kept open. They are paved, or bare earth, unless `paved` is false.
+squares:
+  # The Registan, the sandy place in front of the Ark, with offices, markets and schools around it. A garden since 1924.
+  - {name: Registan, from: 709, to: 1924, area: &registan [[39.77905, 64.40835], [39.77905, 64.40955], [39.77690, 64.40965], [39.77670, 64.40850]]}
+  - {name: Registan garden, paved: false, from: 1924, to: now, area: *registan}
+  # The Ark since its houses burned.
+  - {name: Ark, from: 1920, to: now, area: *ark}
+  # The square between the Friday mosque and the madrasa of Mir-i Arab.
+  - {name: Po-i Kalan, from: 1536, to: now, area: [[39.77622, 64.41495], [39.77612, 64.41535], [39.77565, 64.41528], [39.77562, 64.41488]]}
+  # The place around the pool of Nadir Divan-Beghi.
+  - {name: Lab-i Hauz, from: 1620, to: now, area: [[39.77372, 64.41995], [39.77366, 64.42115], [39.77288, 64.42115], [39.77290, 64.41995]]}
+  # The airfield of Bukhara and the runways of Kagan's old military field.
+  - {name: Airfield, paved: false, from: 1960, to: now, area: [[39.7895, 64.4770], [39.7895, 64.4880], [39.7615, 64.4880], [39.7615, 64.4770]]}
+
+# Gardens, with trees in them. `spread` is the square metres for each tree.
+gardens:
+  # Juy-i Muliyan by the Registan, the ground that Ismail Samani bought and filled with palaces and gardens for his house.
+  - {name: Juy-i Muliyan, spread: 170, from: 893, to: 1220, area: [[39.7843, 64.4025], [39.7845, 64.4085], [39.7802, 64.4085], [39.7800, 64.4030]]}
+  # Shamsabad outside the south gate, laid out by Shams al-Mulk in the 1070s.
+  - {name: Shamsabad, spread: 170, from: 1072, to: 1140, area: [[39.7625, 64.4060], [39.7625, 64.4150], [39.7580, 64.4150], [39.7580, 64.4060]]}
+  # Khanabad outside the Talipach gate, the garden of Ubaydullah Khan II of 1709.
+  - {name: Khanabad, spread: 170, from: 1709, to: 1740, area: [[39.7835, 64.3870], [39.7835, 64.3945], [39.7795, 64.3945], [39.7795, 64.3870]]}
+  # The gardens of the emirs' summer palaces.
+  - {name: Garden of Sitorai Mohi Khosa, spread: 190, from: 1860, to: now, area: [[39.8142, 64.4398], [39.8142, 64.4432], [39.8116, 64.4432], [39.8116, 64.4398]]}
+  - {name: Garden of Shirbudun, spread: 170, from: 1870, to: 1965, area: [[39.7560, 64.4480], [39.7560, 64.4555], [39.7510, 64.4555], [39.7510, 64.4480]]}
+  # The garden on the Registan, planted in 1924 with elms, ashes and acacias.
+  - {name: Registan garden, spread: 130, from: 1924, to: now, area: [[39.7785, 64.4082], [39.7785, 64.4090], [39.7768, 64.4091], [39.7768, 64.4082]]}
+  # The walled garden before the mosque of Chor-Bakr.
+  - {name: Garden of Chor-Bakr, spread: 170, from: 1570, to: now, area: [[39.7746, 64.3345], [39.7746, 64.3375], [39.7738, 64.3375], [39.7738, 64.3345]]}
+
+# The main streets of the city and the caravan roads out of its gates. Their courses are estimates from the gates, the
+# trading domes and today's streets. The roads keep their course until asphalt replaces them.
+streets:
+  - {name: Street of the bazaars, from: 100, to: now, width: 7, surface: earth, points: [[39.77680, 64.40920], [39.77650, 64.41100], [39.77648, 64.41300], [39.77650, 64.41500], [39.77640, 64.41660], [39.77700, 64.41950], [39.77760, 64.42250], [39.77850, 64.42650]]}
+  - {name: Street of the trading domes, from: 500, to: now, width: 7, surface: earth, points: [[39.77640, 64.41660], [39.77540, 64.41688], [39.77395, 64.41727], [39.77320, 64.41800], [39.77248, 64.41868], [39.77080, 64.41800], [39.76900, 64.41620], [39.76760, 64.41470]]}
+  - {name: Street to the Samarkand gate, from: 500, to: now, width: 6, surface: earth, points: [[39.77640, 64.41660], [39.77900, 64.41730], [39.78100, 64.41880], [39.78310, 64.42100]]}
+  - {name: Street to the Karshi gate, from: 850, to: now, width: 6, surface: earth, points: [[39.77248, 64.41868], [39.77255, 64.42050], [39.77275, 64.42350], [39.77250, 64.42750], [39.77330, 64.43190]]}
+  - {name: Street to the Karakul gate, from: 850, to: now, width: 6, surface: earth, points: [[39.77248, 64.41868], [39.77200, 64.41650], [39.77180, 64.41250], [39.77080, 64.40750], [39.76800, 64.40180], [39.76420, 64.39752]]}
+  - {name: Street to the Talipach gate, from: 850, to: now, width: 6, surface: earth, points: [[39.77820, 64.40880], [39.77850, 64.40600], [39.77860, 64.40200], [39.77840, 64.39950], [39.77880, 64.39750]]}
+  - {name: Road to Samarkand, from: -499, to: 1950, width: 8, surface: earth, points: [[39.78310, 64.42100], [39.79500, 64.42800], [39.81300, 64.43450], [39.84000, 64.44200], [39.88500, 64.45000]]}
+  - {name: Road to Karshi, from: -499, to: 1950, width: 8, surface: earth, points: [[39.77330, 64.43190], [39.77000, 64.44300], [39.75300, 64.48200], [39.72600, 64.54000], [39.70500, 64.58500]]}
+  - {name: Road to Karakul and Merv, from: -499, to: 1950, width: 8, surface: earth, points: [[39.76420, 64.39752], [39.75000, 64.38600], [39.72000, 64.36000], [39.69000, 64.33600], [39.66000, 64.30800]]}
+  - {name: Road to Varakhsha and Khorezm, from: -499, to: 1950, width: 7, surface: earth, points: [[39.77880, 64.39750], [39.78550, 64.38200], [39.80500, 64.34800], [39.83000, 64.30000]]}
+  - {name: Road to the shrine of Naqshband, from: -300, to: 1950, width: 7, surface: earth, points: [[39.77470, 64.43080], [39.77800, 64.45500], [39.78700, 64.49500], [39.80050, 64.53300], [39.81000, 64.58000]]}
+  - {name: Road to Chor-Bakr, from: 850, to: 1950, width: 6, surface: earth, points: [[39.77280, 64.39170], [39.77300, 64.37000], [39.77350, 64.35000], [39.77400, 64.33750]]}
+  - {name: Road to the south, from: 850, to: 1950, width: 7, surface: earth, points: [[39.76760, 64.41470], [39.76100, 64.41300], [39.74000, 64.41000], [39.70000, 64.40200], [39.66000, 64.39500]]}
+
+# Names on the map.
+quarters:
+  - {name: Shahrud, at: [39.7745, 64.4298], kind: water, from: -499, to: now}
+  - {name: Shahristan, at: [39.7785, 64.4172], kind: quarter, from: 100, to: 1220}
+  - {name: Registan, at: [39.7780, 64.4085], kind: quarter, from: 709, to: now}
+  - {name: Po-i Kalan, at: [39.7759, 64.4151], kind: quarter, from: 1536, to: now}
+  - {name: Juybar, at: [39.7680, 64.3990], kind: quarter, from: 850, to: now}
+  - {name: Juy-i Muliyan, at: [39.7823, 64.4055], kind: quarter, from: 893, to: 1220}
+  - {name: Old city, at: [39.7745, 64.4235], kind: quarter, from: 1920, to: now}
+  - {name: Jewish quarter, at: [39.7704, 64.4175], kind: quarter, from: 1620, to: now}
+  - {name: Fathabad, at: [39.7675, 64.4425], kind: quarter, from: 1220, to: now}
+  - {name: Sumitan, at: [39.7718, 64.3330], kind: quarter, from: 900, to: now}
+  - {name: Kasri Orifon, at: [39.7990, 64.5340], kind: quarter, from: -300, to: now}
+  - {name: Kagan, at: [39.7215, 64.5490], kind: quarter, from: 1888, to: now}
+  - {name: Gala Osiyo, at: [39.8600, 64.4450], kind: quarter, from: 700, to: now}
+  - {name: New town, at: [39.7560, 64.4270], kind: quarter, from: 1960, to: now}
