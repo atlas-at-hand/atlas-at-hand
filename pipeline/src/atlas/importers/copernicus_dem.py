@@ -114,7 +114,8 @@ TILES = ("N40_00_E028", "N40_00_E029", "N41_00_E028", "N41_00_E029",  # Istanbul
          "N37_00_E062",  # Merv
          "N31_00_E045",  # Uruk
          "N32_00_E048",  # Susa
-         "N20_00_W090")  # Uxmal
+         "N20_00_W090",  # Uxmal
+         "N44_00_E008", "N44_00_E009")  # Genoa
 _NAMES = [f"Copernicus_DSM_COG_10_{t}_00_DEM" for t in TILES]
 DOWNLOADS = [Download(f"{n}.tif", f"https://copernicus-dem-30m.s3.amazonaws.com/{n}/{n}.tif", None) for n in _NAMES]
 CRS = "EPSG:4326"
