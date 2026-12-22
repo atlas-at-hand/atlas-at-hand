@@ -1096,7 +1096,9 @@ Thebes, the Waset of the Egyptians and today's Luxor, from the islands in the ri
 - **What is known:** 209 landmarks, because each temple is drawn in parts with years of their own. Karnak alone has 70. The ruins and the tombs' doors stand where OpenStreetMap has them, and the parts of Karnak follow the measures and reigns of the Digital Karnak project. Eight new shapes draw pylons, halls of papyrus columns, chapels, temples on terraces, giants, avenues of sphinxes, doors of tombs and vaulted stores.
 - **What is estimated:** the whole living town, all its streets, the villages, the old beds and arms of the Nile and the years they silted up, the years in which most temples fell to ruin, how many columns stood in each century, and most heights of walls.
 - **The river:** three beds near Karnak before today's, after an article of 2025 on cores drilled there. The temple begins on a rise that falls dry about 2520 BCE.
-- **Known flaws:** the summer flood is not drawn, nor that the plain has risen by several metres since the temples were built. Of more than a thousand tombs 40 are drawn, by their doors only.
+- **The ground:** the river's plain is all land below 80 metres that hangs together, with the mounds of its towns. The cliff at Deir el-Bahari is moved back a little, because the model of the ground, with 30 metres to a cell, would let it run into the temples. The long courts of the kings named Intef are marked by banks along their edges, since the ground is the same in every age and cannot be cut for one.
+- **Size:** 190,000 houses through time, of which 64,000 are today's, in 181 tiles. The folder takes 7.3 MB, and the derivation one to three minutes.
+- **Known flaws:** the summer flood is not drawn, nor that the plain has risen by several metres since the temples were built. Of more than a thousand tombs 40 are drawn, by their doors only, and one small pyramid stands for those of the 17th dynasty.
 
 ## Not decided here
 

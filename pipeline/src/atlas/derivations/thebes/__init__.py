@@ -29,6 +29,8 @@ INPUTS = (osm_egypt.SOURCE_ID, modern.SOURCE_ID, copernicus_dem.SOURCE_ID, ghsl_
 # Houses from before this year pave the ground from the first year to the last of their neighbourhood. What came later grew
 # into today's Luxor and its villages.
 LATER = 1700
+# The square on the rise where the first temple stood.
+RISE = "Precinct of Amun"
 # The codes of the older cover start before the first town and have steps of 17 years, so that they reach LATER.
 OLD_YEARS = (-2610, 17)
 # The names of the city: each is shown until its year, and today's after the last.
@@ -100,7 +102,11 @@ def _thebes(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
 
     *_, floors = landmarks.landmarks(entries, features, heights)
     bay = shapely.Point(place.spot(geography["bay"]["at"])).buffer(geography["bay"]["radius"])
-    heights = ground.levelled(ground.levelled(heights, [f for f in floors if bay.intersects(f[0])], margin=geography["bay"]["slope"]), floors)
+    within = [f for f in floors if bay.intersects(f[0])]
+    foot = shapely.convex_hull(shapely.union_all([shape for shape, _ in within]))
+    heights = ground.levelled(heights, [(foot, min(z for _, z in within))], margin=geography["bay"]["slope"])
+    *_, floors = landmarks.landmarks(entries, features, heights)
+    heights = ground.levelled(heights, floors)
     marks, taken, _ = landmarks.landmarks(entries, features, heights)
     squares = [(place.area(s["area"]), place.year(s["from"]), place.year(s["to"])) for s in geography["squares"]]
     paved = [square for square, s in zip(squares, geography["squares"], strict=True) if s.get("paved", True)]
@@ -120,9 +126,11 @@ def _thebes(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     before = landmarks.cleared([*towns, *villages, *fabric.farms(valley, near, waters)], [*taken, *squares, *strips])
     houses = [*standing, *landmarks.replaced(before, standing)]
     ground.write_cover(folder / "cover.webp", houses, paved, later=LATER, old_years=OLD_YEARS)
-    # Ground that is still kept open is bare earth, neither field nor meadow.
-    tilled = valley.difference(shapely.union_all([shape for shape, _, last in squares if last == place.NOW]))
-    ground.write_land(folder / "land.webp", [water], [s for s, _ in green], cairo_modern.fields(tilled, water, standing), valley=[tilled])
+    # The precincts that are still kept open are no fields. That of Amun is bare earth, and was a rise above the flood before it.
+    kept = [shape for shape, first, last in squares if first < LATER and last == place.NOW]
+    rise = place.area(next(s["area"] for s in geography["squares"] if s["name"] == RISE))
+    tilled = cairo_modern.fields(valley.difference(shapely.union_all(kept)), water, standing)
+    ground.write_land(folder / "land.webp", [water], [s for s, _ in green], tilled, valley=[valley.difference(rise)])
 
     middles, starts = np.array([b.shape.centroid.coords[0] for b in standing]), np.array([b.start for b in standing])
     roads = today.ways(features, shapely.prepared.prep(old), cKDTree(middles), starts, rail_from=1898, old_from=1880, motorways_from=1985, water=water.buffer(-3), tolerance=1.5)

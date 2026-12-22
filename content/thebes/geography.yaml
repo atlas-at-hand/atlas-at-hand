@@ -6,7 +6,7 @@
 # Land below this many metres above the sea is the plain that the summer flood covered until the dams at Aswan. The desert begins above it.
 plain: 80
 # The cliff behind the temples of Deir el-Bahari. The model of the ground is too coarse to put their terraces at its foot, so it slopes back over this many metres.
-bay: {at: [25.7377, 32.6066], radius: 160, slope: 90}
+bay: {at: [25.7377, 32.6066], radius: 160, slope: 160}
 river:
   # The Nile near Karnak in three ages: until when, and the middle of its bed with the width there. South and north of these points it runs in today's
   # bed. First it covers the place of Karnak. Then a rise of ground falls dry between two arms, about 2520 BCE. The western arm, the larger one, moves away
@@ -143,6 +143,13 @@ gardens:
   - {name: "Palms of the western levee", spread: 450, from: 700, to: now, area: [[25.718, 32.627], [25.716, 32.632], [25.701, 32.625], [25.703, 32.621]]}
 # The walls around the temples are of mud brick. Those of Nectanebo I and of Ramesses III still stand in large parts. Until 500 they are drawn whole.
 walls:
+  # The courts of the kings named Intef at El-Tarif were cut a few metres into the gravel. The ground here cannot be cut, so banks show their edges. How deep they were is an estimate.
+  - {name: "Edge of the court of Intef I", from: -2120, to: 1900, width: 9, height: 2.6, surface: loess, points: [[25.73829, 32.63171], [25.73653, 32.63396]]}
+  - {name: "Edge of the court of Intef I", from: -2120, to: 1900, width: 9, height: 2.6, surface: loess, points: [[25.73773, 32.63118], [25.73597, 32.63342]]}
+  - {name: "Edge of the court of Intef II", from: -2065, to: 1900, width: 9, height: 2.6, surface: loess, points: [[25.73987, 32.63348], [25.7384, 32.63535]]}
+  - {name: "Edge of the court of Intef II", from: -2065, to: 1900, width: 9, height: 2.6, surface: loess, points: [[25.73931, 32.63295], [25.73785, 32.63481]]}
+  - {name: "Edge of the court of Intef III", from: -2060, to: 1900, width: 9, height: 2.6, surface: loess, points: [[25.74137, 32.63528], [25.7402, 32.63678]]}
+  - {name: "Edge of the court of Intef III", from: -2060, to: 1900, width: 9, height: 2.6, surface: loess, points: [[25.74081, 32.63475], [25.73964, 32.63624]]}
   # A wall 267 metres long on each side is thought to have stood around the temple of the Middle Kingdom.
   - {name: "Wall of the Middle Kingdom", from: -1950, to: -1460, width: 5, height: 8, surface: earth, points: [[25.71853, 32.65806], [25.71955, 32.65864], [25.71846, 32.66101], [25.71633, 32.6598], [25.71742, 32.65743], [25.71844, 32.65801]]}
   - {name: "Wall of Thutmose III, part 1", from: -1448, to: -370, width: 6, height: 11, towers: 17, tower: [2, 6, 1], surface: earth, around: [25.71738, 32.65928], points: [[25.71718, 32.66058], [25.71566, 32.65972], [25.71669, 32.65747], [25.71718, 32.65774]]}
