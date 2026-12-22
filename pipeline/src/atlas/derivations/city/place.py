@@ -562,6 +562,10 @@ MONTE_ALBAN = City("monte_alban", 17.0450, -96.7400, first=-1399, low=1400.0, ba
 # 80 m up. The story begins with the Khmer shrines.
 SUKHOTHAI = City("sukhothai", 17.0150, 99.7550, first=1100, base=60.0, fine=(-5800.0, 300.0))
 
+# On the Rhine beside the old Roman harbour, so that the whole medieval city inside its wall of 1180, the Neustadt, Deutz and the forts of the
+# inner ring lie on the finer ground in the middle, and Mülheim, the outer forts, Leverkusen's works and the palaces of Brühl on the rest. The low terrace lies some 45 to 55 m up. The story begins with the first farmers of Lindenthal.
+COLOGNE = City("cologne", 50.9370, 6.9570, first=-5299, base=50.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

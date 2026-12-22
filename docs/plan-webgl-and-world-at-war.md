@@ -1520,6 +1520,18 @@ The first great kingdom of the Thais, from a plain at the edge of the Khmer worl
 - **Speed** on an M1 MacBook with 8 GB while the map turns over the old city, in a large sharp window and with other work running: 29 frames a second in 1400 (33 ms and 2.4 million triangles), 27 in 1801 and 27 today (35 ms, 2.3 million), and 49 in a window of a phone's size. It has not been measured on a real phone.
 - **Size:** 5.5 MB on disk for all dates. Deriving takes about 4 minutes.
 
+## The city of Cologne (2026-12-22)
+
+The city on the Rhine from the first farmers of about 5300 BCE to today in 32 stages: the town of the Ubii, the Roman colony with its wall, palace, aqueduct and the harbour behind an island, Constantine's bridge and the fort of Divitia, the Franks, the bishops and their churches, the pogroms of 1096 and 1349, the walls of 1106 and 1180, the cathedral that waited three centuries with a crane on its tower, the Hanse, the French, the Prussian fortress, the Ring and the New Town, the raids of 1942 to 1945, the rebuilding, the fall of the archive in 2009.
+
+- **What is known:** 150 landmarks, with places from OpenStreetMap or the German Wikipedia. The line of the Roman wall comes from the finds that OpenStreetMap has, and that of the medieval wall from its remains and the streets beside it. Six new shapes draw the cathedral in its stages, the Romanesque churches with their trefoil choirs and crossing towers, the gate castles, the tower of the town hall, the Severin Bridge and the crane houses.
+- **What is debated:** when the Ubii were settled here, how long the village of Lindenthal lasted, when the harbour silted up, and when Constantine's bridge fell.
+- **What is estimated:** every house before 1945, the grid of streets between the few that are known, the Rhine's banks and arms, the ramparts of 1106, of the New Town and of Deutz, the earthworks before the medieval wall, the areas and shares of the raids, and the years of most houses of today.
+- **Known flaws:** the houses of the Middle Ages stand with gaps between them, where the real ones stood closer. Most Roman blocks have the same loose rows of houses, without the great houses that were dug up. The bombs are drawn at four dates, although 262 raids hit the city, and streets that were lost in the rebuilding are only partly put back. The low ground beside the unregulated Rhine is drawn as marsh by its height alone.
+- **Shared code:** six kinds of landmark at the end of the lists in `model.ts`, `landmarks.ts` and `derivations/city/landmarks.py`. Ruins of `forum` and `kerk` are now drawn broken; no other city has one. `ruins` in `derivations/warsaw/war.py` takes `gaps`, so that the narrow houses of Cologne keep walls; without it, it does what it did.
+- **Speed** on an M1 MacBook while the map turns over the Old Town, in a large sharp window and with other work running: 28 frames a second in 1700 (34 ms and 8.2 million triangles). The ruins of 1945 and today have not been measured, nor has a real phone.
+- **Size:** 348,116 houses and pieces of ruins, 292,646 trees and 80,634 stands in 256 tiles, 18 MB. The derivation takes 5 minutes.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

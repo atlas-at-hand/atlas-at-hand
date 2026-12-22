@@ -77,6 +77,7 @@ import { assyrian, hadba, mawsili } from './nineveh';
 import { adivino, chultun, portal, range } from './uxmal';
 import { ahuehuete, arcaded, arrowhead, sunkcourt, velaria, zapotec } from './zapotec';
 import { kilns, lankan, mondop, phra, phum, prangs, pratu, wihan } from './sukhothai';
+import { dom, kranhaus, ratsturm, romanik, schraegseil, torburg } from './cologne';
 import { hittite } from './hattusa';
 import { basamento, casa, conduit, corbel, mansard, torre } from './palenque';
 import { harappan, khuhi, thul } from './mohenjo';
@@ -498,6 +499,12 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'kilns': return kilns(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'pratu': return pratu(out, shape, look);
     case 'phra': return phra(out, shape, look);
+    case 'dom': return dom(out, shape);
+    case 'romanik': return romanik(out, shape);
+    case 'torburg': return torburg(out, shape);
+    case 'ratsturm': return ratsturm(out, shape);
+    case 'schraegseil': return schraegseil(out, shape);
+    case 'kranhaus': return kranhaus(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

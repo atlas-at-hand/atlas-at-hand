@@ -105,7 +105,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "gonbad", "hafezieh", "khoda", "emarat", "taq", "saadieh",
          "haram",
          "zapotec", "arrowhead", "sunkcourt", "arcaded", "velaria", "ahuehuete",
-         "phum", "lankan", "wihan", "mondop", "prangs", "kilns", "pratu", "phra"}
+         "phum", "lankan", "wihan", "mondop", "prangs", "kilns", "pratu", "phra",
+         "dom", "romanik", "torburg", "ratsturm", "schraegseil", "kranhaus"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -144,7 +145,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "gonbad", "hafezieh", "khoda", "emarat", "saadieh",
          "haram",
          "zapotec", "arrowhead", "sunkcourt", "arcaded",
-         "phum", "lankan", "wihan", "mondop", "prangs", "kilns", "pratu", "phra"}
+         "phum", "lankan", "wihan", "mondop", "prangs", "kilns", "pratu", "phra",
+         "dom", "romanik", "torburg", "kranhaus"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -191,7 +193,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "gonbad": 4, "hafezieh": 3, "khoda": 2, "emarat": 4, "saadieh": 4,
           "haram": 2,
           "zapotec": 2, "arrowhead": 3, "sunkcourt": 3, "arcaded": 4, "velaria": 6,
-          "phum": 2, "lankan": 2, "wihan": 2, "mondop": 2, "prangs": 3, "kilns": 2, "pratu": 1, "phra": 2}
+          "phum": 2, "lankan": 2, "wihan": 2, "mondop": 2, "prangs": 3, "kilns": 2, "pratu": 1, "phra": 2,
+          "dom": 6, "romanik": 3, "torburg": 3}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # How far the foot of the stair of a platform of Teotihuacan stands out before it (web/src/city/teotihuacan.ts).
@@ -298,7 +301,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
     if kind in ("circus", "colonnade"):
         return place.rectangle(x, y, shape["width"], shape["length"], turn)
     if kind in ("pyramid", "tower", "lattice", "clock", "pinnacled", "cased", "kremlin", "belfry", "gojunoto", "campanario",
-                "campanile", "giotto", "chaukhandi", "storeyed", "mangia", "bentpyramid", "heap"):
+                "campanile", "giotto", "chaukhandi", "storeyed", "mangia", "bentpyramid", "heap", "ratsturm"):
         # A gate of two towers stands across the way.
         return place.rectangle(x, y, shape["side"] + shape.get("pair", 0), shape["side"], turn)
     if kind == "horns":
@@ -450,7 +453,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         ring = shapely.Polygon([(x + t[0], y + t[1]) for t in shape["towers"]])
         # One with a `town` in it takes no more than its walls.
         return shapely.union_all([ring.exterior.buffer(4) if shape.get("town") else ring, *(shapely.Point(x + t[0], y + t[1]).buffer(t[2] / 2) for t in shape["towers"])])
-    if kind in ("hanging", "bascule", "barrier", "wheel", "noria", "cantilever", "shopbridge", "bowstring", "trussed", "deckarch"):
+    if kind in ("hanging", "bascule", "barrier", "wheel", "noria", "cantilever", "shopbridge", "bowstring", "trussed", "deckarch", "schraegseil"):
         # The towers stand in the water or beside it, and the road runs high over the houses.
         return shapely.Point(x, y).buffer(2)
     if kind == "kerk" and shape.get("tower"):
@@ -716,6 +719,12 @@ def top(shape: dict) -> float:
         highs += [shape["height"] + m["height"] for m in shape.get("minarets", [])]
     if shape["kind"] == "emarat":
         highs.append(shape["height"] + shape.get("crest", 0))
+    if shape["kind"] == "dom":
+        highs.append(shape["tower"] if shape.get("built", "whole") == "whole" else 74)
+    if shape["kind"] == "romanik":
+        highs += [shape[part][2] for part in ("crossing", "pair", "west", "decagon") if shape.get(part)]
+    if shape["kind"] == "schraegseil":
+        highs.append(shape["high"])
     if shape["kind"] == "samarran":
         return float(max([*highs, *(b[4] for b in shape.get("blocks", [])), *(d[3] for d in shape.get("domes", []))]))
     if shape["kind"] == "viewmound" and shape.get("pavilion"):

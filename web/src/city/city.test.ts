@@ -593,6 +593,26 @@ describe('shapes', () => {
     expect(highest({ kind: 'chultun', diameter: 7 })).toBeLessThan(1);
   });
 
+  it('builds Cologne Cathedral as far as it had come, and its churches, gates and houses to their heights', () => {
+    const cathedral = { kind: 'dom', width: 86, depth: 145, height: 61, tower: 157 } as const;
+    expect(highest(cathedral)).toBeCloseTo(157, 0);
+    const [choir, crane, nave] = (['choir', 'crane', 'nave'] as const).map((built) => highest({ ...cathedral, built }));
+    // The bell turret of the choir, the beak of the crane on the south tower, and the tower over the crossing.
+    expect([choir, crane, nave].map((z) => Math.round(z ?? 0))).toEqual([76, 82, 109]);
+    const martin = { kind: 'romanik', width: 24, depth: 56, height: 30, choir: 'trefoil', crossing: [15, 52, 75], corners: true } as const;
+    expect(highest({ ...martin, crossing: [...martin.crossing] })).toBeCloseTo(75, 0);
+    expect(highest({ kind: 'romanik', width: 24, depth: 56, height: 30 })).toBeCloseTo(30, 0);
+    expect(highest({ kind: 'romanik', width: 20, depth: 84, height: 24, decagon: [28, 34, 48] })).toBeCloseTo(48, 0);
+    for (const form of ['twin', 'keep', 'watch'] as const) {
+      const gate = { kind: 'torburg', width: 26, depth: 16, height: 24, form } as const;
+      expect(highest(gate)).toBeCloseTo(25.6, 0);
+      expect(highest(gate, 'ruin')).toBeLessThan(highest(gate));
+    }
+    expect(highest({ kind: 'ratsturm', side: 14, height: 46, top: 61 })).toBeCloseTo(61, 0);
+    expect(highest({ kind: 'schraegseil', length: 691, width: 30, deck: 14, high: 77, at: 150 })).toBeCloseTo(77, 0);
+    expect(highest({ kind: 'kranhaus', width: 34, depth: 70, height: 62, arm: 22 })).toBeCloseTo(62, 0);
+  });
+
   it.each<Shape>([
     { kind: 'peten', width: 60, depth: 60, height: 18, radial: true, top: 0.4, stair: 14 },
     { kind: 'kukulkan', width: 55.3, height: 24 },

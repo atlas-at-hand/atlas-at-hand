@@ -359,6 +359,7 @@ const en = {
   'cityEnterText.susa': 'See the first town of Susa with its high terrace, the temples of Elam, the palace of Darius, the city of silk and sugar and the tomb of Daniel, up close.',
   'cityEnterText.hebron': 'See Hebron, al-Khalil, grow from a walled hill of the Bronze Age to the town around the tombs of Abraham and Sarah, holy to Jews, Christians and Muslims, up close.',
   'cityEnterText.monte_alban': 'See the Zapotecs cut a mountain top level for their city, leave it to the grass, and Oaxaca grow in the valley below, earthquake after earthquake, up close.',
+  'cityEnterText.cologne': 'See Cologne grow from the altar of the Ubii into a Roman colony, a city of churches behind its great wall, the ruins of 1945 and today, with its cathedral in every stage of 632 years, up close.',
   cityUpClose: 'the whole city, up close',
   cityBefore: 'The atlas shows the city from {date} on. Before that only the land is drawn.',
   cityStages: 'All stages',

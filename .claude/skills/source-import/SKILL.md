@@ -603,6 +603,10 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Geofabrik's extract of Brandenburg, which holds Berlin too, as it was on 1 January 2026. The extract of Berlin alone would leave the corners of the city's square empty, as they lie in Brandenburg. Reading the 26 km around Werderscher Markt takes a few minutes the first time.
 
+### openstreetmap-koeln-2026
+
+- Geofabrik's extract of the Regierungsbezirk Köln as it was on 1 January 2026. It holds the whole of the city's square. Only 1,273 of 1.12 million buildings carry a year. The finds of the Roman wall are mapped one by one as `historic=citywalls`, many of them in cellars, and most bridges over the Rhine have no name on their ways, so `bridge_years` in `content/cologne/geography.yaml` lists them by number.
+
 ### berlin-geoportal-2026
 
 - Layers of the State of Berlin's map services (gdi.berlin.de), each under dl-de/zero-2-0 in its catalogue. The WFS answers GeoJSON in latitude and longitude; `bbox` in EPSG:4326 must be given as latitude first, with the CRS named after it.
