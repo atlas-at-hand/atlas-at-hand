@@ -51,14 +51,15 @@ ARTICLE = re.compile(r"https://en\.wikipedia\.org/wiki/([^#?\s]+)")
 def _ask(titles: list[str]) -> dict:
     url = "https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode(
         {"action": "query", "format": "json", "redirects": 1, "titles": "|".join(titles)})
-    for wait in (20, 40, 80, 0):
+    for wait in (20, 40, 80, 120, 0):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "atlas-pipeline"})) as answer:
                 return json.load(answer)["query"]
         except urllib.error.HTTPError as error:
             if error.code != 429 or not wait:
                 raise
-            time.sleep(wait)
+            asked = error.headers.get("Retry-After", "")
+            time.sleep(max(wait, min(int(asked), 300) if asked.isdigit() else 0))
     raise AssertionError
 
 
