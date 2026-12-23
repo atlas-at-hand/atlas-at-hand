@@ -13,7 +13,7 @@ Source rules: `docs/spec.md` sections 5 (Release pipeline) and 6 (Licences). A r
 2. **Check and write the manifest:** `uv run atlas release <name> --previous <live release>`. `check` in `pipeline/src/atlas/release.py` holds the gates. Done when it prints the file count. It refuses uncommitted code.
 3. **Publish:** with the variables of `~/.config/atlascloudflare` set, run `uv run --group publish atlas publish <name>`. It uploads to the R2 bucket `atlas-at-hand` under `releases/<name>/`, checks each file against the manifest, sends the manifest last, and refuses a release that is already there. Files that a published release holds already are not sent again: the new release's `shared.json` says where they lie.
 4. **Look** at it before the switch: `VITE_RELEASE=<name> VITE_DATA_URL=<data address>/releases pnpm dev` in `web/`. Check the globe, the flat map, the text view, both poles, a date between snapshots, cities and a war.
-5. **Switch:** a pull request that changes `release` in `web/published.json`. Once CI passes on `main`, the Deploy workflow sends the site to Cloudflare Pages. Release files are cached for a year, so they need no purge.
+5. **Switch:** a pull request that changes `release` in `web/published.json`. Once CI passes on `main`, the Deploy workflow sends the site to Cloudflare Pages. Release files are cached for a year, so they need no purge. Then open atlasathand.com in a fresh browser: on 2026-12-23 Cloudflare stored a wrong answer for the new script just after the switch, and the page stayed blank. `web/public/404.html` and the header of `/app/*` in `web/published.ts` prevent that, and the last step of the workflow checks it.
 
 ## Gates not yet checked by code
 

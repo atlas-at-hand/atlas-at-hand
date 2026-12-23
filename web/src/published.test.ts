@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { BEACON, headers, inlineScriptHashes } from '../published';
 
 describe('the headers of a published build', () => {
-  const html = '<head><script>document.documentElement.dataset.theme = "dark";</script><script type="module" src="/assets/a.js"></script></head>';
+  const html = '<head><script>document.documentElement.dataset.theme = "dark";</script><script type="module" src="/app/a.js"></script></head>';
   const text = headers('https://data.example.org', html);
 
   it('lets the inline script run by its hash, and no other', () => {
@@ -27,7 +27,7 @@ describe('the headers of a published build', () => {
   });
 
   it('keeps the app’s files for a year, since their names change with them', () => {
-    expect(text).toMatch(/\/assets\/\*\n {2}Cache-Control: public, max-age=31536000, immutable/);
+    expect(text).toMatch(/\/app\/\*\n {2}Cache-Control: public, max-age=31536000, immutable\n {2}Cloudflare-CDN-Cache-Control: no-store/);
   });
 
   it('gives World at War its own policy, in place of the atlas’s', () => {

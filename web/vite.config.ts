@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import type { Connect, Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
-import { published } from './published.ts';
+import { CODE_DIR, published } from './published.ts';
 import { parseRange } from './src/data/httpRange.ts';
 
 const CONTENT_TYPES: Record<string, string> = {
@@ -70,6 +70,7 @@ function atlasData(): Plugin {
 
 export default defineConfig({
   plugins: [react(), atlasData(), published()],
+  build: { assetsDir: CODE_DIR },
   // The date's dial is World at War's own.
   server: { fs: { allow: ['.', '../world-at-war/site'] } },
   test: {
