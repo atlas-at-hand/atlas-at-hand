@@ -37,8 +37,19 @@ export interface Route {
   sources: string[];
   /** The first and the last year of any part of it. */
   years: [first: number, last: number];
+  /** When some part of it was in use, in order. */
+  periods: [first: number, last: number][];
   /** East may run past 180 degrees. */
   box: Box;
+}
+
+export const inUse = ({ periods }: Pick<Route, 'periods'>, year: number): boolean => periods.some(([first, last]) => first <= year && year <= last);
+
+/** A year that shows a route: the middle of its longest time in use, up to the map's last year. */
+export function yearOfUse({ periods }: Pick<Route, 'periods'>, lastYear: number): number {
+  const spans = periods.map(([first, last]) => [first, Math.min(last, lastYear)] as const);
+  const [first, last] = spans.reduce((longest, span) => (span[1] - span[0] > longest[1] - longest[0] ? span : longest));
+  return Math.round((first + last) / 2);
 }
 
 /** In the order of the pipeline's CERTAINTIES. */

@@ -132,6 +132,7 @@ const en = {
   roadReplaced: 'Shown from {start} to about {end}, when a modern road probably took its place. That year is a rough estimate.',
   roadGivenUp: 'Shown from {start} to about {end}, when it had probably gone out of use. That year is a rough estimate.',
   roadDates: 'In the source from {start} to {end}.',
+  roadNameless: 'A road without a name in its source',
   roadUndated: 'an unknown date',
   heldSince: 'Latest change here, {date}: {note}',
   explore: 'Cities, trade routes, wars, countries and commanders',

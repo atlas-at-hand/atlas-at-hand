@@ -11,10 +11,11 @@ const FLOAT = 4;
 const SEGMENT_FLOATS = 2 * VERTEX_FLOATS + 8;
 const RAD = Math.PI / 180;
 
-/** Draw once, and on a flat map again a turn away, for the part of the world past 180 degrees. */
-export function turns(gl: WebGL2RenderingContext, view: View, program: Program, draw: () => void): void {
+/** Draw once, and on a flat map again a turn away, for the part of the world past 180 degrees. Lines that run past 180
+ *  degrees themselves, as over the Pacific, need a turn on `both` sides. */
+export function turns(gl: WebGL2RenderingContext, view: View, program: Program, draw: () => void, both = false): void {
   const { lon } = view.camera;
-  const turns = view.projection === 'flat' && lon !== 0 ? [0, Math.sign(lon)] : [0];
+  const turns = view.projection !== 'flat' ? [0] : both ? [-1, 0, 1] : lon !== 0 ? [0, Math.sign(lon)] : [0];
   for (const turn of turns) {
     gl.uniform1f(program.at('turn'), turn * 2 * Math.PI);
     draw();

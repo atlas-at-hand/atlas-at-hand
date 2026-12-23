@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { legsAround, LOOKS, type NearLeg, type NearRoad, PIECE, pieces, roadsAround, touches, unpack } from './roads';
+import { inUse, legsAround, LOOKS, type NearLeg, type NearRoad, PIECE, pieces, roadsAround, touches, unpack, yearOfUse } from './roads';
 
 const ROAD: NearRoad = [0, -311, 480, [125_000, 419_000, 5_000, -4_000], 'Roma-Capua', 'Via Appia', -311, null, 'A book', 1];
 const TRACK: NearRoad = [5, 100, 200, [125_000, 418_000, 5_000, -4_000], 'A-B', null, null, null, null, 0];
@@ -47,5 +47,12 @@ describe('roads', () => {
     expect(legsAround([lane], 100, { lon: -175, lat: 10.1 }, 1600, 25)).toMatchObject([{ route: 4, name: 'Eastward', way: 'sea', certainty: 'conjectured' }]);
     expect(legsAround([lane], 100, { lon: -175, lat: 10.1 }, 1900, 25)).toEqual([]);
     expect(legsAround([lane], 100, { lon: -175, lat: 11 }, 1600, 25)).toEqual([]);
+  });
+
+  it('finds a year when a route with a gap was in use', () => {
+    const route = { periods: [[-2500, -1150], [-275, 9999]] as [number, number][] };
+    expect([-1150, -500, -275].map((year) => inUse(route, year))).toEqual([true, false, true]);
+    expect(yearOfUse(route, 2026)).toBe(876);
+    expect(yearOfUse({ periods: [[1000, 1500], [1600, 1650]] }, 2026)).toBe(1250);
   });
 });

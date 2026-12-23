@@ -40,7 +40,7 @@ import {
   variantOf,
   VIEW_MODES,
 } from './state/mapState';
-import type { Route } from './roads/roads';
+import { inUse, type Route, yearOfUse } from './roads/roads';
 import { type FoundPlace, placesOf } from './search/places';
 import { type FoundLandmark, type FoundState, type StateTime, yearFor } from './search/search';
 import { openedWithoutPlace, store, useMapState } from './state/store';
@@ -123,7 +123,7 @@ export function App() {
   const worldSets = useMemo(() => activeVectors(catalogue, LAYERS), [catalogue]);
   const timeline = useTimeline(state.release, anyDate === null ? vectors : worldSets, [state.year, state.compareYear, anyDate], failed);
   const index = timeline?.index ?? null;
-  const peoples = usePeoples(state.release, vectors, timeline, dark, failed);
+  const peoples = usePeoples(state.release, vectors, timeline, [state.year, state.compareYear], dark, failed);
   const polities = usePolities(timeline, dark);
   const names = useNames(state.release, vectors, timeline, failed);
   // The coastline layer draws the coast of the date itself, and in the landscape the sea shows it.
@@ -220,8 +220,7 @@ export function App() {
   /** Show a whole trade route, at the date on the map if any part of it was in use. */
   const showRoute = (found: Route) => {
     setRouteId(found.id);
-    const [first, last] = found.years;
-    if (state.year < first || state.year > last) store.setYear(Math.min(MAX_YEAR, Math.round((first + Math.min(last, MAX_YEAR)) / 2)));
+    if (!inUse(found, state.year)) store.setYear(yearOfUse(found, MAX_YEAR));
     const [west, south, east, north] = found.box;
     const [lon, lat] = [(west + east) / 2, (south + north) / 2];
     const across = Math.cos((lat * Math.PI) / 180);

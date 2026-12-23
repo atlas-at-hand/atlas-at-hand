@@ -218,7 +218,7 @@ function RoadLines({ road: { name, main, certainty, road, start, end, works, fir
   const dates = { start: date(first), end: date(last) };
   return (
     <>
-      <p className="value">{name}</p>
+      <p className="value">{name || t('roadNameless')}</p>
       <p className="meta">
         {t(main ? 'roadMain' : 'roadSecondary')}, {t(`road.${certainty}`)}. {road && `${road}. `}
         {start !== null || end !== null ? `${t('roadDates', { start: date(start), end: date(end) })} ` : ''}

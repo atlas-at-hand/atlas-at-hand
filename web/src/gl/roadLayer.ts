@@ -166,7 +166,7 @@ export class RoadLayer {
     gl.uniform2f(at('pattern'), DASHES[0] * ratio, DASHES[1] * ratio);
     for (const { array, count } of held) {
       gl.bindVertexArray(array);
-      turns(gl, view, this.road, () => gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, count));
+      turns(gl, view, this.road, () => gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, count), scene.routes);
     }
     gl.blendEquation(gl.FUNC_ADD);
 

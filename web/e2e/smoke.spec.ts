@@ -334,7 +334,7 @@ test('trade routes can be chosen at any date and clicked', async ({ page }) => {
     'routes/index.json': { first_year: 1000, last_year: 1500, far: 'routes/far.json', parts: { far: 100, near: 100 }, boxes: [{ box: [-180, -90, 180, 90], path: 'routes/near.json' }], routes: 'routes/routes.json' },
     'routes/far.json': [[[2, 1000, 1500, line, 0]]],
     'routes/near.json': [[2, 1000, 1500, line, 0, 'Eastward', 'sea']],
-    'routes/routes.json': [{ id: 'made-up', name: 'Made-up lane', goods: ['salt', 'fish'], note: 'Ships carry salt.', sources: ['A book'], years: [1000, 1500], box: [0, 10, 20, 10] }],
+    'routes/routes.json': [{ id: 'made-up', name: 'Made-up lane', goods: ['salt', 'fish'], note: 'Ships carry salt.', sources: ['A book'], years: [1000, 1500], periods: [[1000, 1500]], box: [0, 10, 20, 10] }],
   };
   for (const [path, body] of Object.entries(files)) await page.route(`**/data/dev/${path}`, (route) => route.fulfill({ json: body }));
   const canvas = page.getByTestId('gl-view').locator('canvas');

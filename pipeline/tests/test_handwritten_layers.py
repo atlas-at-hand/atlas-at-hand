@@ -84,7 +84,8 @@ def test_routes_over_180_degrees_come_out_in_one_piece(tmp_path, monkeypatch):
     (content / "a.yaml").write_text(yaml.safe_dump(ROUTES))
     monkeypatch.setattr(trade_routes, "CONTENT", content)
     monkeypatch.setattr(way, "water", lambda: None)
-    monkeypatch.setattr(trade_routes, "rivers", lambda: None)
+    for name in ("rivers", "_ground", "_riverbeds"):
+        monkeypatch.setattr(trade_routes, name, lambda: None)
 
     def straight(leg, places):
         (a, b), (c, d) = trade_routes.stops(leg, places)
@@ -97,6 +98,7 @@ def test_routes_over_180_degrees_come_out_in_one_piece(tmp_path, monkeypatch):
     # The track east of 180 degrees is counted from the other side, and still the box is small.
     assert route["box"] == [170.5, 10.5, 191.5, 10.5]
     assert route["years"] == [-199, NOW]
+    assert route["periods"] == [[-199, 300], [500, NOW]]
     assert (sea.first_year, sea.last_year, land.last_year) == (-199, None, 300)
     index = json.loads((root / sea.index).read_text())
     [far] = json.loads((root / index["far"]).read_text())

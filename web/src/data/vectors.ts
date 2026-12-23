@@ -1,7 +1,7 @@
 // States, borders and inland water at a date: the release's vector sets, their
 // border timeline, and what the map and the inspector show from them.
 
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { RegionScene } from '../gl/regionLayer';
 import type { NameScene } from '../names/nameLayer';
 import { type NameFile, Names } from '../names/names';
@@ -14,6 +14,7 @@ import { darkPattern } from '../wars/looks';
 import { groundOf, type Step, type War } from '../wars/wars';
 import { type Catalogue, dataUrl, type VectorSet } from './catalogue';
 import { json, useFile } from './files';
+import { covers } from './roads';
 
 /** What the map shows: a year as it stood at its end, or a step of a war as it stood after a border change. */
 export interface Moment {
@@ -62,23 +63,34 @@ export function useTimeline(
   return loaded?.path === path ? loaded.timeline : null;
 }
 
-/** The release's peoples, loaded when that layer is on and a date needs them. */
+/** The release's peoples, loaded when that layer is on and a date needs them. Without the early ones if only those fail. */
 export function usePeoples(
   release: string,
   sets: readonly VectorSet[],
   timeline: Timeline | null,
+  years: readonly (number | null)[],
   dark: boolean,
   onError: (error: unknown) => void,
 ): Peoples | null {
   const on = sets.filter((set) => set.layer === 'peoples');
   const early = on.find((set) => set.id === EARLY_PEOPLES);
   const file = useFile<People[]>(timeline && on.length > 0 ? dataUrl(release, timeline.index.peoples) : null, onError);
-  const before = useFile<People[]>(early ? dataUrl(release, early.index) : null, onError);
+  // Once a date has asked for the early peoples they stay, so that moving on does not load them again.
+  const path = early ? dataUrl(release, early.index) : null;
+  const [asked, setAsked] = useState<string | null>(null);
+  const [lost, setLost] = useState<string | null>(null);
+  if (early && asked !== path && years.some((year) => year !== null && covers(early, year))) setAsked(path);
+  const wanted = path !== null && asked === path;
+  const before = useFile<People[]>(wanted ? path : null, useCallback((error: unknown) => {
+    setLost(path);
+    onError(error);
+  }, [path, onError]));
+  const waiting = wanted && !before && lost !== path;
   return useMemo(() => {
-    if (!file || (early && !before)) return null;
+    if (!file || waiting) return null;
     const all = [...(before ?? []), ...file];
     return new Peoples(dark ? all.map(darkPeople) : all);
-  }, [file, early, before, dark]);
+  }, [file, waiting, before, dark]);
 }
 
 /** The release's names, loaded when that layer is on. */

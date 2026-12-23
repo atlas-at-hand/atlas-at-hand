@@ -5,7 +5,7 @@ import { useMemo } from 'react';
 import { formatSpan, formatYear } from '../chronology';
 import { countryName, eraLabels, locale, type MessageKey, t } from '../i18n';
 import type { CommanderEntry } from '../regions/timeline';
-import type { Route } from '../roads/roads';
+import { inUse, type Route } from '../roads/roads';
 import type { Story } from '../state/mapState';
 import { type WarEntry, warsIn } from '../wars/wars';
 import { Picker, type PickerGroup, type PickerOption } from './Picker';
@@ -96,7 +96,7 @@ export function Explore(props: ExploreProps) {
     const option = (found: Route): PickerOption =>
       ({ key: found.id, text: found.name, detail: `${routeYears(...found.years)}. ${goodsOf(found)}` });
     const by = [...(routes ?? [])].sort((a, b) => a.name.localeCompare(b.name, locale));
-    const used = by.filter(({ years: [first, last] }) => first <= year && year <= last);
+    const used = by.filter((found) => inUse(found, year));
     return [
       { label: t('exploreInYear', { year: formatYear(year, locale, eraLabels) }), options: used.map(option) },
       { label: t('exploreOtherRoutes'), options: by.filter((found) => !used.includes(found)).map(option) },

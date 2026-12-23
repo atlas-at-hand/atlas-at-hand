@@ -2,7 +2,8 @@
 
 Writes to <release>/trade-routes/:
 
-- routes.json: what the panel says of each route: its id, name, goods, note, sources and years, and a box around it.
+- routes.json: what the panel says of each route: its id, name, goods, note and sources, its first and last
+  year, the times when a part of it was in use, and a box around it.
 - land/ and sea/, each with index.json, far.json and near.json in the format of atlas.derivations.roman_roads, with one box
   for the whole world. A near line is [look, first year, last year, line, route, leg, way]: the number of its route in
   routes.json, the name of its leg or null, and its way. A leg has a line for each time that it was in use.
@@ -19,6 +20,7 @@ import json
 import multiprocessing
 import shutil
 import sys
+from collections.abc import Iterable
 from concurrent.futures import ProcessPoolExecutor
 from functools import cache
 from pathlib import Path
@@ -141,13 +143,25 @@ def stops(leg: Leg, places: dict[str, Place]) -> list[Point]:
 
 
 @cache
-def rivers() -> shapely.STRtree | None:
+def rivers() -> shapely.STRtree:
     """The rivers of the map, from any release."""
     for path in sorted((data_dir() / "web").glob("*/world-at-war/regions.json"), reverse=True):
         lines = river_lines(json.loads(path.read_text()))
         if lines:
             return shapely.STRtree(lines)
-    return None
+    raise FileNotFoundError("no release has the rivers that the routes follow: run `uv run atlas derive world-at-war` first")
+
+
+@cache
+def _ground() -> str:
+    """Which terrain the ways were found on."""
+    return hashlib.sha256(way.heights().tobytes()).hexdigest()[:12]
+
+
+@cache
+def _riverbeds() -> str:
+    """Which rivers they followed."""
+    return hashlib.sha256(b"".join(shapely.to_wkb(line) for line in rivers().geometries)).hexdigest()[:12]
 
 
 def river_lines(regions: dict) -> list[shapely.LineString]:
@@ -172,7 +186,7 @@ def course(leg: Leg, places: dict[str, Place]) -> way.Line:
     if leg.way == "canal":
         # The rivers of the map have no canals, so one runs from stop to stop.
         return way.smooth(points, 0.0)
-    key = hashlib.sha256(json.dumps([CODE, leg.way, points, [isinstance(stop, str) for stop in leg.stops]]).encode()).hexdigest()[:20]
+    key = hashlib.sha256(json.dumps([CODE, _ground(), _riverbeds() if leg.way == "river" else None, leg.way, points, [isinstance(stop, str) for stop in leg.stops]]).encode()).hexdigest()[:20]
     kept = data_dir() / "derived" / SOURCE_ID / f"{key}.json"
     if kept.exists():
         return [(x, y) for x, y in json.loads(kept.read_text())]
@@ -205,6 +219,17 @@ def bounds(lines: list[way.Line]) -> tuple[float, float, float, float]:
     return (*np.min(moved, axis=0)[:2], *np.max(moved, axis=0)[2:])
 
 
+def merged(periods: Iterable[tuple[int, int]]) -> list[list[int]]:
+    """The times when at least one of some periods runs, in order."""
+    out: list[list[int]] = []
+    for first, last in sorted(periods):
+        if out and first <= out[-1][1] + 1:
+            out[-1][1] = max(out[-1][1], last)
+        else:
+            out.append([first, last])
+    return out
+
+
 def routes(record: SourceRecord, _files, data: Path, release: str) -> list[VectorSet]:
     entries, faults = everything()
     if faults:
@@ -213,7 +238,8 @@ def routes(record: SourceRecord, _files, data: Path, release: str) -> list[Vecto
     folder = root / SOURCE_ID
     shutil.rmtree(folder, ignore_errors=True)
     legs = [(number, leg, places) for number, (route, places) in enumerate(entries) for leg in route.legs]
-    way.water(), rivers()
+    # Before the workers start, so that they share them.
+    way.water(), rivers(), _ground(), _riverbeds()
     with ProcessPoolExecutor(min(3, common.worker_count()), mp_context=multiprocessing.get_context("fork")) as pool:
         lines = list(pool.map(_course, [(leg, places) for _, leg, places in legs], chunksize=1))
     told = []
@@ -223,6 +249,7 @@ def routes(record: SourceRecord, _files, data: Path, release: str) -> list[Vecto
         told.append({
             "id": route.id, "name": route.name, "goods": route.goods, "note": route.note, "sources": [s.title for s in route.sources],
             "years": [min(p[0] for leg, _ in mine for p in leg.periods), max(p[1] for leg, _ in mine for p in leg.periods)],
+            "periods": merged([p for leg, _ in mine for p in leg.periods]),
             "box": [round(float(v), 2) for v in box],
         })
     write_json(folder / "routes.json", told)
