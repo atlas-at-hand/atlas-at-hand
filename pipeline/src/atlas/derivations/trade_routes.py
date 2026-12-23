@@ -208,7 +208,7 @@ def routes(record: SourceRecord, _files, data: Path, release: str) -> list[Vecto
     folder = root / SOURCE_ID
     shutil.rmtree(folder, ignore_errors=True)
     legs = [(number, leg, places) for number, (route, places) in enumerate(entries) for leg in route.legs]
-    way.heights(), rivers()
+    way.water(), rivers()
     with ProcessPoolExecutor(min(3, common.worker_count()), mp_context=multiprocessing.get_context("fork")) as pool:
         lines = list(pool.map(_course, [(leg, places) for _, leg, places in legs], chunksize=1))
     told = []
@@ -254,11 +254,11 @@ STEPS = {"routes": routes}
 
 def misplaced(route: Route, places: dict[str, Place]) -> list[str]:
     """Stops on the wrong side of the coast, by more than a port does."""
-    grid, out = way.heights(), []
+    wet, out = way.water(), []
     for leg in route.legs:
         for stop, (lon, lat) in zip(leg.stops, stops(leg, places)):
             r, c, reach = int((90 - lat) * way.PARTS), int((lon + 180) * way.PARTS), 12
-            near = grid[max(0, r - reach):r + reach + 1, max(0, c - reach):c + reach + 1] < 0
+            near = wet[max(0, r - reach):r + reach + 1, max(0, c - reach):c + reach + 1]
             if leg.way == "sea" and not near.any():
                 out.append(f"{route.id}: {stop} is a stop at sea, but no sea lies within 40 km")
             if leg.way != "sea" and near.all():

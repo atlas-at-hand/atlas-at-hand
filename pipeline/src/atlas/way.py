@@ -39,6 +39,28 @@ def heights() -> np.ndarray:
         return np.nan_to_num(raster.read(1)).round().astype("int16")
 
 
+# A place in each sea that the grid does not join to the ocean, or may not: Marmara, the Black Sea, Azov and the Baltic.
+SEAS = ((-30.0, 30.0), (28.0, 40.7), (34.0, 43.0), (36.5, 46.0), (19.5, 57.0))
+# The Caspian lies this many metres below the ocean, and the dry land around it below 0 too.
+CASPIAN, CASPIAN_SHORE = (50.5, 41.0), -27
+
+
+@cache
+def water() -> np.ndarray:
+    """The sea and the Caspian in the same grid. Land below the sea, as at Astrakhan, Jericho and Turpan, is land."""
+    grid = heights()
+
+    def joined(low: np.ndarray, places: tuple[tuple[float, float], ...]) -> np.ndarray:
+        parts, _ = ndimage.label(low, structure=np.ones((3, 3)))
+        found = {int(parts[int((90 - lat) * PARTS), int((lon + 180) * PARTS)]) for lon, lat in places} - {0}
+        # The grid ends at 180 degrees, but the sea does not.
+        ends = parts[:, [0, -1]]
+        ends = ends[(ends > 0).all(axis=1) & np.isin(ends, list(found)).any(axis=1)]
+        return np.isin(parts, list(found | set(ends.ravel().tolist())))
+
+    return joined(grid < 0, SEAS) | joined(grid < CASPIAN_SHORE, (CASPIAN,))
+
+
 def between(a: tuple[float, float], b: tuple[float, float], kind: Kind, rivers: shapely.STRtree | None = None) -> Line:
     """The way from `a` to `b`, both ends included. Longitudes run on past 180 degrees."""
     bx = a[0] + (b[0] - a[0] + 540) % 360 - 180
@@ -80,9 +102,10 @@ def _window(west: float, east: float, south: float, north: float, step: int, kin
     rows = rows[: len(rows) // step * step]
     columns = np.arange(int(np.floor((west + 180) * PARTS)), int(np.ceil((east + 180) * PARTS)))
     columns = columns[: len(columns) // step * step]
-    part = grid[np.ix_(rows, columns % grid.shape[1])].astype("float32")
-    blocks = part.reshape(len(rows) // step, step, len(columns) // step, step)
-    height, sea = blocks.mean(axis=(1, 3)), (blocks < 0).mean(axis=(1, 3))
+    cells = np.ix_(rows, columns % grid.shape[1])
+    blocks = (len(rows) // step, step, len(columns) // step, step)
+    height = grid[cells].astype("float32").reshape(blocks).mean(axis=(1, 3))
+    sea = water()[cells].reshape(blocks).mean(axis=(1, 3))
     lat = 90 - (rows.reshape(-1, step).mean(axis=1) + 0.5) / PARTS
     lon = (columns.reshape(-1, step).mean(axis=1) + 0.5) / PARTS - 180
     if kind == "sea":

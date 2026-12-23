@@ -138,10 +138,10 @@ def _surface(age: float) -> np.ndarray | None:
 def _land_today() -> np.ndarray | None:
     """Which of the same cells hold land today, by the finer GEBCO. The reconstruction knows no island as small as Cuba."""
     try:
-        height = way.heights()
+        dry = ~way.water()
     except rasterio.errors.RasterioIOError:
         return None
-    return (height.reshape(1080, height.shape[0] // 1080, 2160, height.shape[1] // 2160) > 0).any(axis=(1, 3))
+    return dry.reshape(1080, dry.shape[0] // 1080, 2160, dry.shape[1] // 2160).any(axis=(1, 3))
 
 
 def ground(rings: list[list[Point]], year: int) -> tuple[float, float] | None:

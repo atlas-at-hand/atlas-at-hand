@@ -83,7 +83,7 @@ def test_routes_over_180_degrees_come_out_in_one_piece(tmp_path, monkeypatch):
     content.mkdir()
     (content / "a.yaml").write_text(yaml.safe_dump(ROUTES))
     monkeypatch.setattr(trade_routes, "CONTENT", content)
-    monkeypatch.setattr(way, "heights", lambda: None)
+    monkeypatch.setattr(way, "water", lambda: None)
     monkeypatch.setattr(trade_routes, "rivers", lambda: None)
 
     def straight(leg, places):
@@ -114,9 +114,28 @@ def test_a_way_goes_around_what_it_cannot_cross(monkeypatch):
     row = lambda lat: int((90 - lat) * way.PARTS)
     grid[row(20):row(2), col(4.5):col(5.5)] = 500
     monkeypatch.setattr(way, "heights", lambda: grid)
+    monkeypatch.setattr(way, "water", way.water.__wrapped__)
     line = way.between((2, 8), (8, 8), "sea")
     assert np.allclose(line[0], (2, 8), atol=0.2) and np.allclose(line[-1], (8, 8), atol=0.2)
     assert min(lat for lon, lat in line if 4 < lon < 6) < 2.2
+
+
+def test_land_below_the_sea_is_land(monkeypatch):
+    grid = np.full((180 * way.PARTS, 360 * way.PARTS), 100, np.int16)
+
+    def fill(west, south, east, north, height):
+        grid[int((90 - north) * way.PARTS):int((90 - south) * way.PARTS), int((west + 180) * way.PARTS):int((east + 180) * way.PARTS)] = height
+
+    fill(-180, -10, -20, 40, -3000)
+    fill(170, 0, 180, 10, -3000)
+    fill(45, 38, 54, 50, -20)
+    fill(49, 39, 52, 44, -500)
+    fill(35, 31, 36, 32, -300)
+    monkeypatch.setattr(way, "heights", lambda: grid)
+    water = way.water.__wrapped__()
+    at = lambda lon, lat: bool(water[int((90 - lat) * way.PARTS), int((lon + 180) * way.PARTS)])
+    # The ocean on both sides of 180 degrees, the Caspian, its dry lowland, and Jericho.
+    assert [at(-30, 0), at(175, 5), at(50, 41), at(47, 48), at(35.5, 31.5)] == [True, True, True, False, False]
 
 
 REGION = Region(name="Here", countries=(276,), given_up=(500, 900), replaced=(1750, 1900), note="", sources=())
