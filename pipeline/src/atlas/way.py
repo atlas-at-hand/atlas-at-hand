@@ -25,7 +25,7 @@ PARTS = 30
 MOST = 900_000
 KM = 111.19
 # How much more a kilometre costs over the wrong kind of ground, close to a coast at sea, and beside a river.
-WRONG, COAST, ASHORE = 60.0, 1.6, 25.0
+WRONG, COAST, ASHORE = 60.0, 1.6, 5.0
 # Kilometres on the wrong ground that call for a search with more room, and the most room it gets, in degrees.
 ASTRAY, WIDEST = 60.0, 60.0
 # The steps to the cells around one: to its neighbours, and as a knight moves.
@@ -92,7 +92,7 @@ def _within(a: tuple[float, float], b: tuple[float, float], margin: float, kind:
     cells = _cheapest(cost, lat, step, start, end)
     points = [(float(lon[c]), float(lat[r])) for r, c in cells]
     wrong = sum(not ground[c] for c in cells) * step / PARTS * KM
-    points = _pulled(cells, points, ground) if kind == "sea" else _smooth(points, step / PARTS)
+    points = _pulled(cells, points, ground) if kind == "sea" else smooth(points, step / PARTS)
     return [a, *points[1:-1], b], wrong
 
 
@@ -197,7 +197,7 @@ def _clear(a: tuple[int, int], b: tuple[int, int], good: np.ndarray) -> bool:
     return bool(good[np.linspace(a[0], b[0], count).round().astype(int), np.linspace(a[1], b[1], count).round().astype(int)].all())
 
 
-def _smooth(points: Line, size: float) -> Line:
+def smooth(points: Line, size: float) -> Line:
     """Without the corners of the grid."""
     if len(points) < 3:
         return points

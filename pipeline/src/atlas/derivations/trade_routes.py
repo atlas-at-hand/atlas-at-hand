@@ -59,7 +59,7 @@ class Place(Strict):
 
 class Leg(Strict):
     name: Text | None = None
-    way: Literal["road", "track", "river", "sea"]
+    way: Literal["road", "track", "river", "canal", "sea"]
     periods: Annotated[list[tuple[Year, Year]], Field(min_length=1)]
     certainty: Literal["certain", "conjectured", "hypothetical"]
     stops: Annotated[list[Id | Point], Field(min_length=2)]
@@ -169,6 +169,9 @@ CODE = hashlib.sha256(Path(way.__file__).read_bytes()).hexdigest()[:12]
 def course(leg: Leg, places: dict[str, Place]) -> way.Line:
     """The whole way of a leg, kept between runs."""
     points = stops(leg, places)
+    if leg.way == "canal":
+        # The rivers of the map have no canals, so one runs from stop to stop.
+        return way.smooth(points, 0.0)
     key = hashlib.sha256(json.dumps([CODE, leg.way, points]).encode()).hexdigest()[:20]
     kept = data_dir() / "derived" / SOURCE_ID / f"{key}.json"
     if kept.exists():
@@ -222,7 +225,7 @@ def routes(record: SourceRecord, _files, data: Path, release: str) -> list[Vecto
         })
     write_json(folder / "routes.json", told)
     products = []
-    for name, label, colour, ways in (("land", "Route over land or along a river", LAND_COLOUR, ("road", "track", "river")), ("sea", "Sea route", SEA_COLOUR, ("sea",))):
+    for name, label, colour, ways in (("land", "Route over land or along a river", LAND_COLOUR, ("road", "track", "river", "canal")), ("sea", "Sea route", SEA_COLOUR, ("sea",))):
         rows = [(2 * CERTAINTIES.index(leg.certainty.capitalize()) + (0 if leg.way in ("road", "sea") else 1), first, last, line, number, leg.name, leg.way)
                 for (number, leg, _), line in zip(legs, lines) if leg.way in ways for first, last in leg.periods]
         if not rows:

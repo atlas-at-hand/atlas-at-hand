@@ -116,6 +116,7 @@ const en = {
   'way.road': 'Built road',
   'way.track': 'Track',
   'way.river': 'By river',
+  'way.canal': 'By canal',
   'way.sea': 'By sea',
   'way.certain': 'way known',
   'way.conjectured': 'stops known, way between them estimated',

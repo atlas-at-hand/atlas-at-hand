@@ -26,7 +26,7 @@ export type NearRoad = readonly [
 
 /** A stretch of a trade route, by the route's number in the file of routes. */
 export type NearLeg = readonly [...Drawn, route: number, name: string | null, way: LegWay];
-export type LegWay = 'road' | 'track' | 'river' | 'sea';
+export type LegWay = 'road' | 'track' | 'river' | 'canal' | 'sea';
 
 /** A trade route as routes.json tells of it. */
 export interface Route {
