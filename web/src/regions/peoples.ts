@@ -22,8 +22,13 @@ export interface People {
   colour: string;
   ink: string;
   ranges: Range[];
-  moves: { period: Period; path: Point[] }[];
+  moves: { period: Period; path: Point[]; known_from?: KnownFrom[]; note?: string }[];
+  /** Only for the early peoples (derivations/early_peoples.py), whom no writing of their own names. */
+  known_from?: KnownFrom[];
 }
+
+/** What tells of a people or a migration. */
+export type KnownFrom = 'archaeology' | 'genetics' | 'language' | 'writing';
 
 /** A people's extent at a date. */
 export interface Mark {
@@ -34,6 +39,8 @@ export interface Mark {
 export interface Move {
   people: People;
   path: Point[];
+  /** From finds, old DNA or languages, and not from writing. */
+  inferred: boolean;
 }
 
 /** The peoples of a date. */
@@ -45,6 +52,9 @@ export interface Living {
   /** The names of those under way, in alphabetical order. */
   moving: string[];
 }
+
+/** Whether a people is one of the early peoples, which have a file and a source of their own. */
+export const isEarly = ({ known_from }: People): boolean => known_from !== undefined;
 
 export class Peoples {
   /** Dates on which something changes, and what each stretch of time between them shows. */
@@ -71,7 +81,7 @@ export class Peoples {
       return range ? [{ people, range }] : [];
     });
     const moves = this.list.flatMap((people) =>
-      people.moves.filter(({ period }) => inPeriod(date, period)).map(({ path }) => ({ people, path })),
+      people.moves.filter(({ period }) => inPeriod(date, period)).map(({ path, known_from }) => ({ people, path, inferred: known_from !== undefined && !known_from.includes('writing') })),
     );
     return {
       marks: marks.sort((a, b) => b.range.size - a.range.size),

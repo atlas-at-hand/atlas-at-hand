@@ -47,7 +47,12 @@ def astronomical(year: int | None) -> int | None:
 
 def packed(line: tuple[tuple[float, float], ...], level: Level) -> list[int]:
     simple = shapely.simplify(shapely.linestrings(line), level.tolerance, preserve_topology=False)
-    points = np.rint(shapely.get_coordinates(simple) * level.parts).astype(int)
+    return whole(shapely.get_coordinates(simple), level.parts)
+
+
+def whole(line: np.ndarray, parts: int) -> list[int]:
+    """A line in whole parts of a degree: its first point, and then the step to each next one."""
+    points = np.rint(line * parts).astype(int)
     steps = np.diff(points, axis=0)
     # Points that round to the same place are one.
     steps = steps[steps.any(axis=1)]

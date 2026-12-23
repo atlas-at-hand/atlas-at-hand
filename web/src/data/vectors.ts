@@ -25,9 +25,15 @@ export interface Moment {
   step?: { war: War; step: Step };
 }
 
-/** The vector sets of the layers that are on. They share one index, which the sets of cities and roads do not. */
+/** Layers whose sets have files of their own kind, read elsewhere. */
+const APART: readonly string[] = ['cities', 'roads', 'routes'];
+
+/** The peoples before written history, in a file of their own beside World at War's. */
+export const EARLY_PEOPLES = 'early-peoples';
+
+/** The vector sets of the layers that are on. They share one index, but for that of the early peoples. */
 export function activeVectors(catalogue: Catalogue | null, layers: readonly LayerId[]): VectorSet[] {
-  return (catalogue?.vectors ?? []).filter((set) => set.layer !== 'cities' && set.layer !== 'roads' && layers.includes(set.layer));
+  return (catalogue?.vectors ?? []).filter((set) => !APART.includes(set.layer) && layers.includes(set.layer));
 }
 
 /** The release's timeline, loaded when a date needs it. The sets of a release share one. */
@@ -37,8 +43,10 @@ export function useTimeline(
   years: readonly (number | null)[],
   onError: (error: unknown) => void,
 ): Timeline | null {
-  const needed = sets.find((set) => years.some((year) => year !== null && year >= set.first_year));
-  const path = needed ? dataUrl(release, needed.index) : null;
+  // The early peoples are drawn on the same areas, so they need it too.
+  const needed = sets.some((set) => years.some((year) => year !== null && year >= set.first_year));
+  const shared = needed && sets.find((set) => set.id !== EARLY_PEOPLES);
+  const path = shared ? dataUrl(release, shared.index) : null;
   const [loaded, setLoaded] = useState<{ path: string; timeline: Timeline } | null>(null);
   useEffect(() => {
     if (!path) return;
@@ -62,9 +70,15 @@ export function usePeoples(
   dark: boolean,
   onError: (error: unknown) => void,
 ): Peoples | null {
-  const wanted = timeline && sets.some((set) => set.layer === 'peoples');
-  const file = useFile<People[]>(wanted ? dataUrl(release, timeline.index.peoples) : null, onError);
-  return useMemo(() => file && new Peoples(dark ? file.map(darkPeople) : file), [file, dark]);
+  const on = sets.filter((set) => set.layer === 'peoples');
+  const early = on.find((set) => set.id === EARLY_PEOPLES);
+  const file = useFile<People[]>(timeline && on.length > 0 ? dataUrl(release, timeline.index.peoples) : null, onError);
+  const before = useFile<People[]>(early ? dataUrl(release, early.index) : null, onError);
+  return useMemo(() => {
+    if (!file || (early && !before)) return null;
+    const all = [...(before ?? []), ...file];
+    return new Peoples(dark ? all.map(darkPeople) : all);
+  }, [file, early, before, dark]);
 }
 
 /** The release's names, loaded when that layer is on. */
@@ -79,8 +93,9 @@ export function useNames(
   return useMemo(() => file && new Names(file), [file]);
 }
 
-/** The names for what the map shows of states and peoples. */
-export function useNameScene(timeline: Timeline | null, names: Names | null, scene: RegionScene | null, moment: Moment | null): NameScene | null {
+/** The names for what the map shows of states and peoples. Those of regions and seas, whose shapes were others in the ice age,
+ *  show from the year `from`. */
+export function useNameScene(timeline: Timeline | null, names: Names | null, from: number, scene: RegionScene | null, moment: Moment | null): NameScene | null {
   return useMemo(() => {
     if (!timeline || !names || !scene || !moment) return null;
     const { date } = moment;
@@ -89,11 +104,11 @@ export function useNameScene(timeline: Timeline | null, names: Names | null, sce
       owners: scene.states?.owners ?? null,
       focus: moment.focus ?? null,
       peoples: scene.peoples?.marks ?? null,
-      labels: names.labelsAt(date),
+      labels: date >= from ? names.labelsAt(date) : [],
       capitals: names.capitalsAt(date),
       onDark: scene.natural || scene.dark,
     };
-  }, [timeline, names, scene, moment]);
+  }, [timeline, names, from, scene, moment]);
 }
 
 /** The release's polities, in the colours of the theme. */
@@ -123,7 +138,8 @@ export function useRegionScene(
   onError: (error: unknown) => void,
 ): { scene: RegionScene | null; moment: Moment | null; loading: boolean } {
   const states = sets.find((set) => set.layer === 'states');
-  const water = sets.find((set) => set.layer === 'inland_water');
+  // Today's rivers and lakes are not those of the ice age.
+  const water = sets.find((set) => set.layer === 'inland_water' && moment !== null && moment.date >= set.first_year);
   const peopled = sets.some((set) => set.layer === 'peoples');
   const mapped = sets.some((set) => moment !== null && (set.layer !== 'wars' || moment.step) && moment.date >= set.first_year);
   const [owners, setOwners] = useState<{ timeline: Timeline; moment: Moment; list: Int16Array | null } | null>(null);

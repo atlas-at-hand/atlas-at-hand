@@ -475,7 +475,7 @@ export function dashSegments(treatyLines: RegionScene['treatyLines']): number[] 
     lines.flatMap((line) => segments(cutStraight(line), inks.flatMap((ink) => rgb(ink)))));
 }
 
-/** Migrations, along the shortest way over the globe. */
+/** Migrations, along the shortest way over the globe. In place of a second ink comes whether they are inferred. */
 export function moveSegments(moves: readonly Move[]): number[] {
-  return moves.flatMap(({ people, path }) => segments(overGlobe(path), [...rgb(people.ink), ...rgb(people.ink)]));
+  return moves.flatMap(({ people, path, inferred }) => segments(overGlobe(path), [...rgb(people.ink), inferred ? 1 : 0, 0, 0]));
 }

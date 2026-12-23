@@ -32,7 +32,7 @@ from pydantic import Field, ValidationError, model_validator
 from atlas import way
 from atlas.catalogue import LegendEntry, Uncertainty, VectorSet, build_catalogue, write_vectors
 from atlas.derivations import common
-from atlas.derivations.road_files import FAR, NEAR, Level, packed, write_json
+from atlas.derivations.road_files import FAR, NEAR, Level, whole, write_json
 from atlas.handwritten import Id, Point, Source, Strict, Text, Year, missing_articles
 from atlas.importers.itinere import CERTAINTIES
 from atlas.paths import REPO, data_dir
@@ -40,7 +40,7 @@ from atlas.sources import SourceRecord, publication_blockers
 
 SOURCE_ID = "trade-routes"
 CONTENT = REPO / "content" / "routes"
-LAND_COLOUR, SEA_COLOUR = "#7a4a12", "#1d5f86"
+LAND_COLOUR, SEA_COLOUR = "#ffc94d", "#8fe3ff"
 
 METHOD = (
     "Written by hand for this atlas from encyclopedia articles and the works they cite, which each route names. The stops are "
@@ -188,7 +188,16 @@ def _course(item: tuple[Leg, dict[str, Place]]) -> way.Line:
 def _line(points: way.Line, level: Level) -> list[int]:
     """The line as whole numbers, in pieces of a degree at most, so that a long one follows the globe."""
     simple = shapely.simplify(shapely.linestrings(points), level.tolerance)
-    return packed(tuple(map(tuple, shapely.get_coordinates(shapely.segmentize(simple, 1)))), Level(0, level.parts))
+    return whole(shapely.get_coordinates(shapely.segmentize(simple, 1)), level.parts)
+
+
+def bounds(lines: list[way.Line]) -> tuple[float, float, float, float]:
+    """West, south, east and north of a route. Lines over the Pacific may be counted from either side, so all take the
+    turn of the globe that brings them nearest to the first."""
+    boxes = [shapely.bounds(shapely.linestrings(line)) for line in lines]
+    middle = (boxes[0][0] + boxes[0][2]) / 2
+    moved = [box - np.array([1, 0, 1, 0]) * 360 * round(((box[0] + box[2]) / 2 - middle) / 360) for box in boxes]
+    return (*np.min(moved, axis=0)[:2], *np.max(moved, axis=0)[2:])
 
 
 def routes(record: SourceRecord, _files, data: Path, release: str) -> list[VectorSet]:
@@ -205,7 +214,7 @@ def routes(record: SourceRecord, _files, data: Path, release: str) -> list[Vecto
     told = []
     for number, (route, _) in enumerate(entries):
         mine = [(leg, line) for (n, leg, _), line in zip(legs, lines) if n == number]
-        box = shapely.bounds(shapely.multilinestrings([shapely.linestrings(line) for _, line in mine]))
+        box = bounds([line for _, line in mine])
         told.append({
             "id": route.id, "name": route.name, "goods": route.goods, "note": route.note, "sources": [s.title for s in route.sources],
             "years": [min(p[0] for leg, _ in mine for p in leg.periods), max(p[1] for leg, _ in mine for p in leg.periods)],
@@ -214,12 +223,12 @@ def routes(record: SourceRecord, _files, data: Path, release: str) -> list[Vecto
     write_json(folder / "routes.json", told)
     products = []
     for name, label, colour, ways in (("land", "Route over land or along a river", LAND_COLOUR, ("road", "track", "river")), ("sea", "Sea route", SEA_COLOUR, ("sea",))):
-        rows = [(2 * CERTAINTIES.index(leg.certainty) + (0 if leg.way in ("road", "sea") else 1), first, last, line, number, leg.name, leg.way)
+        rows = [(2 * CERTAINTIES.index(leg.certainty.capitalize()) + (0 if leg.way in ("road", "sea") else 1), first, last, line, number, leg.name, leg.way)
                 for (number, leg, _), line in zip(legs, lines) if leg.way in ways for first, last in leg.periods]
         if not rows:
             continue
         rows.sort(key=lambda row: -row[0])
-        write_json(folder / name / "far.json", [[[look, a, b, _line(line, FAR)] for look, a, b, line, *_ in rows]])
+        write_json(folder / name / "far.json", [[[look, a, b, _line(line, FAR), number] for look, a, b, line, number, *_ in rows]])
         write_json(folder / name / "near.json", [[look, a, b, _line(line, NEAR), *rest] for look, a, b, line, *rest in rows])
         first_year, last_year = min(row[1] for row in rows), max(row[2] for row in rows)
         write_json(folder / name / "index.json", {

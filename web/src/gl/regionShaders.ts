@@ -308,6 +308,8 @@ uniform float pixelRatio;
 uniform vec3 edgeInk;
 in float perRadian;
 in vec3 one;
+// Above a half in its first number for a migration that nobody wrote down, whose chevrons are hollow.
+in vec3 two;
 in float along;
 in float across;
 out vec4 colour;
@@ -322,7 +324,9 @@ void main() {
   // An edge, so that dark inks show on deep sea and light ones on sand.
   float edge = 0.6 * clamp(0.5 - (away - 0.9) * pixelRatio, 0.0, 1.0);
   if (edge == 0.0) discard;
-  colour = vec4(one, 1.0) * share + vec4(edgeInk, 1.0) * edge * (1.0 - share);
+  bool hollow = two.x > 0.5;
+  if (hollow) edge *= 1.4;
+  colour = vec4(hollow ? edgeInk : one, 1.0) * share + vec4(hollow ? one : edgeInk, 1.0) * edge * (1.0 - share);
 }`;
 
 /** Ground a war's step marks, drawn into one channel each. */

@@ -321,3 +321,32 @@ test('roads show in their years, and a click says which', async ({ page }) => {
   await expect(page.getByTestId('layer-status-roads')).toContainText('Not mapped after 480 CE');
   expect(errors).toEqual([]);
 });
+
+test('trade routes can be chosen at any date and clicked', async ({ page }) => {
+  const errors = watchForErrors(page);
+  const set = {
+    id: 'trade-routes-sea', layer: 'routes', title: 'Sea routes', source_id: 'trade-routes', evidence_class: 'derived_estimate', method: '', uncertainty: { state: 'unknown' },
+    attribution: 'Nobody', citation: '', publishable: true, first_year: 1000, last_year: 1500, legend: [{ label: 'Sea route', colour: '#8fe3ff' }], index: 'routes/index.json',
+  };
+  const line = [0, 1000, 2000, 0];
+  const files: Record<string, unknown> = {
+    'catalogue.json': { ...JSON.parse(CATALOGUE), vectors: [set] },
+    'routes/index.json': { first_year: 1000, last_year: 1500, far: 'routes/far.json', parts: { far: 100, near: 100 }, boxes: [{ box: [-180, -90, 180, 90], path: 'routes/near.json' }], routes: 'routes/routes.json' },
+    'routes/far.json': [[[2, 1000, 1500, line, 0]]],
+    'routes/near.json': [[2, 1000, 1500, line, 0, 'Eastward', 'sea']],
+    'routes/routes.json': [{ id: 'made-up', name: 'Made-up lane', goods: ['salt', 'fish'], note: 'Ships carry salt.', sources: ['A book'], years: [1000, 1500], box: [0, 10, 20, 10] }],
+  };
+  for (const [path, body] of Object.entries(files)) await page.route(`**/data/dev/${path}`, (route) => route.fulfill({ json: body }));
+  const canvas = page.getByTestId('gl-view').locator('canvas');
+  await page.goto('/?t=1800&lat=10&lon=10&h=800000&layers=routes');
+  await page.getByTestId('route-picker').getByRole('combobox').fill('salt');
+  await page.keyboard.press('Enter');
+  await expect(page.getByTestId('route-panel')).toContainText('Ships carry salt.');
+  await expect(page).toHaveURL(/t=1250/);
+  await page.goto('/?t=1200&lat=10&lon=10&h=800000&layers=routes');
+  await expect(canvas).toHaveAttribute('data-idle', 'true');
+  await canvas.click();
+  await expect(page.getByTestId('reading-routes')).toContainText('Made-up lane');
+  await expect(page.getByTestId('reading-routes')).toContainText('Eastward. By sea, stops known, way between them estimated. 1000–1500 CE. Salt, fish.');
+  expect(errors).toEqual([]);
+});

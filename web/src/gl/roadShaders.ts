@@ -1,4 +1,5 @@
 import { PROJECT, SEGMENT } from './regionShaders';
+import { LOOKS } from '../roads/roads';
 import { HEADER } from './shaders';
 
 /** One piece of a road per instance, if it shows in the year. */
@@ -13,6 +14,8 @@ uniform float year;
 // Of main and of secondary roads: their width in pixels and how strongly they show.
 uniform vec2 widths;
 uniform vec2 strengths;
+// The trade route that matters, counted from 1, or -1 where none matters more than the others.
+uniform float focus;
 // The width of the edge around a road, in pixels.
 uniform float edge;
 out vec4 ends;
@@ -22,12 +25,14 @@ out float strength;
 out float dashed;
 void main() {
   gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
-  bool secondary = mod(facts.x, 2.0) > 0.5;
-  strength = secondary ? strengths.y : strengths.x;
+  float route = floor(facts.x / ${LOOKS}.0);
+  float look = facts.x - route * ${LOOKS}.0;
+  bool secondary = mod(look, 2.0) > 0.5;
+  strength = (secondary ? strengths.y : strengths.x) * (focus < 0.0 || route == focus ? 1.0 : 0.3);
   if (year < facts.y || year > facts.z || strength <= 0.0) return;
   // Certain roads are wider than conjectured ones, and hypothetical ones are dashed.
-  width = (secondary ? widths.y : widths.x) * (facts.x < 1.5 ? 1.35 : 1.0);
-  dashed = facts.x > 3.5 ? 1.0 : 0.0;
+  width = (secondary ? widths.y : widths.x) * (look < 1.5 ? 1.35 : 1.0);
+  dashed = look > 3.5 ? 1.0 : 0.0;
   vec2 from, to, parts;
   if (!segment(aLonLat, bLonLat, from, to, parts)) return;
   ends = vec4(from, to);

@@ -6,10 +6,10 @@ import { formatCoordinates } from '../coordinates';
 import type { ActiveLayer, VectorSet } from '../data/catalogue';
 import { formatResolution, notMapped, shownDate, sourceDate } from '../data/describe';
 import { covers } from '../data/roads';
-import { type Moment, useHolders } from '../data/vectors';
+import { EARLY_PEOPLES, type Moment, useHolders } from '../data/vectors';
 import type { Names } from '../names/names';
 import { eraLabels, locale, t } from '../i18n';
-import { type Peoples } from '../regions/peoples';
+import { isEarly, type People, type Peoples } from '../regions/peoples';
 import { peopleIn } from './CityPanel';
 import { polityName, type Timeline, yearOf } from '../regions/timeline';
 import type { MapState } from '../state/mapState';
@@ -50,14 +50,14 @@ export function TextView({ state, moment, active, compare, vectors, timeline, pe
       {state.layers.length === 0 && <p>{t('noLayers')}</p>}
       {state.layers.map((layer) => {
         const entry = active.find((a) => a.layer === layer);
-        const set = vectors.find((v) => v.layer === layer);
+        const sets = vectors.filter((v) => v.layer === layer);
         return (
           <section key={layer}>
             <h3>{t(`layer.${layer}`)}</h3>
             {entry ? (
               <LayerDetails entry={entry} compared={compare?.find((c) => c.layer === layer)} />
-            ) : set ? (
-              <VectorDetails set={set} moment={moment} timeline={timeline} peoples={peoples} names={names} />
+            ) : sets.length > 0 ? (
+              sets.map((set) => <VectorDetails key={set.id} set={set} moment={moment} timeline={timeline} peoples={peoples} names={names} />)
             ) : layer === 'cities' && city ? (
               <CityDetails set={city} index={cityIndex} year={state.year} />
             ) : layer === 'cities' && cities.length > 0 ? (
@@ -97,11 +97,13 @@ function CityDetails({ set, index, year }: { set: VectorSet; index: CityIndex | 
 function VectorDetails({ set, moment, timeline, peoples, names }: { set: VectorSet; moment: Moment } & Pick<Props, 'timeline' | 'peoples' | 'names'>) {
   const holders = useHolders(set.layer === 'states' ? timeline : null, moment);
   const here = set.layer === 'peoples' ? peoples?.at(moment.date) : undefined;
+  const ours = <Of extends { people: People }>(all: Of[] | undefined) => (all ?? []).filter(({ people }) => isEarly(people) === (set.id === EARLY_PEOPLES));
+  const namesOf = (all: { people: People }[]) => [...new Set(all.map(({ people }) => people.name))].sort((a, b) => a.localeCompare(b));
   const lists = [
     ['holdersTitle', holders],
-    ['peoplesTitle', (here?.marks ?? []).map(({ people }) => people.name).sort((a, b) => a.localeCompare(b))],
+    ['peoplesTitle', namesOf(ours(here?.marks))],
     ['capitalsTitle', set.layer === 'names' && timeline && names ? capitals(timeline, names, moment.date) : []],
-    ['migrationsTitle', here?.moving ?? []],
+    ['migrationsTitle', namesOf(ours(here?.moves))],
   ] as const;
   if (!covers(set, yearOf(moment.date))) return <p>{notMapped(set, moment.date)}</p>;
   return (

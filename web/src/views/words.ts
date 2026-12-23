@@ -2,6 +2,7 @@
 
 import { formatSpan, formatWritten } from '../chronology';
 import { eraLabels, locale, t } from '../i18n';
+import type { Route } from '../roads/roads';
 import type { WarEntry } from '../wars/wars';
 
 const circa = (date: string) => t('warCirca', { date });
@@ -17,3 +18,12 @@ export const warYears = ({ start, end, circa: about }: Pick<WarEntry, 'start' | 
 
 export const stepCount = (count: number) =>
   count === 0 ? t('warNoSteps') : count === 1 ? t('warOneStep') : t('warSteps', { count });
+
+/** The years of a trade route, up to today if it is still in use. */
+export const routeYears = (first: number, last: number) => formatSpan(first, last >= new Date().getFullYear() ? null : last, { locale, eraLabels, today: t('warOngoing'), circa: String });
+
+/** What went along a trade route, such as "Silk, horses." */
+export function goodsOf({ goods }: Pick<Route, 'goods'>): string {
+  const list = goods.join(', ');
+  return list && `${list[0]!.toLocaleUpperCase(locale)}${list.slice(1)}.`;
+}

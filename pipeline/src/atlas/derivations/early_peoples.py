@@ -21,6 +21,7 @@ import rasterio.features
 import yaml
 from pydantic import Field, ValidationError, field_validator, model_validator
 
+from atlas import way
 from atlas.catalogue import Uncertainty, VectorSet, build_catalogue, write_vectors
 from atlas.chronology import format_year
 from atlas.colour import oklch_to_hex
@@ -42,7 +43,7 @@ METHOD = (
     "Written by hand for this atlas from encyclopedia articles and archaeological literature, which each group names. "
     "The outlines are rough estimates of where finds of a culture lie, or where people of an ancestry or of related languages "
     "probably lived, and are drawn as soft marks without an edge, blurred over about 60 km. Migrations are inferred from finds, "
-    "old DNA or languages, never from written records, and their arrows show a likely direction and not a known way. "
+    "old DNA or languages, and only in a few cases from writing. Their arrows show a likely direction and not a known way. "
     "A place without a mark is not shown to have been empty."
 )
 UNCERTAINTY = "Outlines may be wrong by hundreds of kilometres and dates by centuries. Notes name the larger debates."
@@ -133,6 +134,16 @@ def _surface(age: float) -> np.ndarray | None:
     return None
 
 
+@cache
+def _land_today() -> np.ndarray | None:
+    """Which of the same cells hold land today, by the finer GEBCO. The reconstruction knows no island as small as Cuba."""
+    try:
+        height = way.heights()
+    except rasterio.errors.RasterioIOError:
+        return None
+    return (height.reshape(1080, height.shape[0] // 1080, 2160, height.shape[1] // 2160) > 0).any(axis=(1, 3))
+
+
 def ground(rings: list[list[Point]], year: int) -> tuple[float, float] | None:
     """The shares of an area that lay under ice and under the sea in a year. None without the reconstruction's files."""
     age = min(26.0, max(0.0, (1950 - year) / 1000))
@@ -151,7 +162,10 @@ def ground(rings: list[list[Point]], year: int) -> tuple[float, float] | None:
     if not total:
         return 0.0, 0.0
     ice = np.isin(surface, (SurfaceClass.GROUNDED_ICE, SurfaceClass.FLOATING_ICE))
-    return float((weight * ice).sum() / total), float((weight * (surface == SurfaceClass.OCEAN)).sum() / total)
+    sea = surface == SurfaceClass.OCEAN
+    if (land := _land_today()) is not None:
+        sea &= ~land
+    return float((weight * ice).sum() / total), float((weight * sea).sum() / total)
 
 
 def unwrapped(ring: list[Point]) -> list[Point]:

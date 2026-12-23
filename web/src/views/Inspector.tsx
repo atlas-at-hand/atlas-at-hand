@@ -5,14 +5,15 @@ import { describeAnomaly, describeReading, formatSeaLevel, observationAge, shown
 import { NEARBY_KM, nearby, sourcesOf, type Observation } from '../data/observations';
 import { type Reading, useReadings } from '../data/inspect';
 import { type Holding, type Moment, peoplesHere, useHoldings } from '../data/vectors';
-import { ROADS_KM, useRoadsHere } from '../data/roads';
+import { ROADS_KM, ROUTES_KM, useLegsHere, useRoadsHere } from '../data/roads';
 import { capitalsAround, type Names } from '../names/names';
-import type { Road, RoadIndex } from '../roads/roads';
+import type { Leg, Road, RoadIndex, Route } from '../roads/roads';
 import { formatYear } from '../chronology';
 import { eraLabels, locale, t } from '../i18n';
 import type { People, Peoples } from '../regions/peoples';
 import { endOf, type Polity, polityName, type Timeline, yearOf } from '../regions/timeline';
 import { store } from '../state/store';
+import { goodsOf, routeYears } from './words';
 
 interface Props {
   release: string;
@@ -36,7 +37,11 @@ interface Props {
   /** When names are on the map. */
   names: Names | null;
   /** When roads are on the map. */
-  roads: RoadIndex | null;
+  roads: RoadIndex[];
+  /** When trade routes are on the map, and what is told of each. */
+  routeIndexes: RoadIndex[];
+  routes: Route[] | null;
+  onRoute: (route: Route) => void;
   polities: Polity[];
 }
 
@@ -80,6 +85,7 @@ export function Inspector(props: Props) {
   const seats = names && point ? both.map((m) => ({ date: m.date, here: capitalsAround(names.capitalsAt(m.date), point) })) : [];
 
   const roadsHere = useRoadsHere(release, props.roads, point, year, quietly)?.slice(0, MAX_ROADS) ?? [];
+  const legsHere = useLegsHere(release, props.routeIndexes, point, year, quietly)?.slice(0, MAX_ROADS) ?? [];
 
   if (!point) return <p className="hint">{t('inspectHint')}</p>;
   const readable = rows.filter(({ entry }) => entry.snapshot.values);
@@ -93,7 +99,7 @@ export function Inspector(props: Props) {
       </header>
       {/* Two decimals, about 1 km: the finest grid shown is 2 arc-minutes (3.7 km). */}
       <p>{formatCoordinates(point, 2)}</p>
-      {readable.length === 0 && !(timeline && held.length > 0) && living.length === 0 && roadsHere.length === 0 && <p>{t('inspectNothing')}</p>}
+      {readable.length === 0 && !(timeline && held.length > 0) && living.length === 0 && roadsHere.length === 0 && legsHere.length === 0 && <p>{t('inspectNothing')}</p>}
       {readable.length > 0 && !readings && <p>{t('inspectLoading')}</p>}
       {readings &&
         readable.filter(({ entry }) => entry.layer !== 'sea_ice' || iced(readings.get(entry))).map(({ entry, others, compared }) => (
@@ -141,6 +147,12 @@ export function Inspector(props: Props) {
           {living.map((entry) => <PeopleLines key={entry.year} {...entry} />)}
         </div>
       )}
+      {props.routes && legsHere.length > 0 && (
+        <div className="reading" data-testid="reading-routes">
+          <h3>{t('routesNearby', { km: ROUTES_KM })}</h3>
+          {legsHere.map((leg) => <LegLines key={leg.route} leg={leg} route={props.routes![leg.route]!} onRoute={props.onRoute} />)}
+        </div>
+      )}
       {roadsHere.length > 0 && (
         <div className="reading" data-testid="reading-roads">
           <h3>{t('roadsNearby', { km: ROADS_KM })}</h3>
@@ -183,11 +195,20 @@ function PeopleLines({ year, here }: { year: number; here: People[] }) {
       <p className="value">
         {formatYear(year, locale, eraLabels)}: {here.length > 0 ? here.map((p) => p.name).join(', ') : t('peopleNone')}
       </p>
-      {here.map(({ name, note, sources }) => (
+      {here.map(({ name, note, sources, known_from }) => (
         <p key={name} className="meta">
-          {note} {sources.length > 0 && t('peopleSources', { sources: sources.join('; ') })}
+          {note} {known_from && t('peopleKnownFrom', { list: known_from.map((from) => t(`knownFrom.${from}`)).join(', ') })} {sources.length > 0 && t('peopleSources', { sources: sources.join('; ') })}
         </p>
       ))}
+    </>
+  );
+}
+
+function LegLines({ leg: { name, way, certainty, first, last }, route, onRoute }: { leg: Leg; route: Route; onRoute: (route: Route) => void }) {
+  return (
+    <>
+      <p className="value"><button type="button" className="link" onClick={() => onRoute(route)}>{route.name}</button></p>
+      <p className="meta">{name && `${name}. `}{t(`way.${way}`)}, {t(`way.${certainty}`)}. {routeYears(first, last)}. {goodsOf(route)}</p>
     </>
   );
 }

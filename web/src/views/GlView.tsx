@@ -52,7 +52,7 @@ interface Props {
   layers: GridLayer[];
   /** States, borders and inland water. */
   regions: RegionScene | null;
-  roads: RoadScene | null;
+  roads: readonly RoadScene[];
   names: NameScene | null;
   /** A city to show close up. */
   city: CityScene | null;

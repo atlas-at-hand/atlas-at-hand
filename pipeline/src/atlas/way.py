@@ -7,7 +7,6 @@ wrong kind costs much but is not closed, since the grid is too coarse for the na
 from __future__ import annotations
 
 from functools import cache
-from pathlib import Path
 from typing import Literal
 
 import numpy as np
@@ -27,6 +26,8 @@ MOST = 900_000
 KM = 111.19
 # How much more a kilometre costs over the wrong kind of ground, close to a coast at sea, and beside a river.
 WRONG, COAST, ASHORE = 60.0, 1.6, 25.0
+# Kilometres on the wrong ground that call for a search with more room, and the most room it gets, in degrees.
+ASTRAY, WIDEST = 60.0, 60.0
 # The steps to the cells around one: to its neighbours, and as a knight moves.
 STEPS = [(0, 1), (1, 0), (1, 1), (1, -1), (1, 2), (2, 1), (1, -2), (2, -1)]
 
@@ -45,7 +46,19 @@ def between(a: tuple[float, float], b: tuple[float, float], kind: Kind, rivers: 
     if span < 0.12:
         return [a, (bx, b[1])]
     margin = min(25.0, max(1.5, span * (0.5 if kind == "sea" else 0.3)))
-    west, east = min(a[0], bx) - margin, max(a[0], bx) + margin
+    line, wrong = _within(a, (bx, b[1]), margin, kind, rivers)
+    # A way straight through what it should go around may only have had too little room.
+    while wrong > ASTRAY and margin < WIDEST:
+        margin = min(WIDEST, 2 * margin)
+        wider, less = _within(a, (bx, b[1]), margin, kind, rivers)
+        if less < wrong:
+            line, wrong = wider, less
+    return line
+
+
+def _within(a: tuple[float, float], b: tuple[float, float], margin: float, kind: Kind, rivers: shapely.STRtree | None) -> tuple[Line, float]:
+    """The way that stays within some degrees of both ends, and its kilometres on the wrong ground."""
+    west, east = min(a[0], b[0]) - margin, max(a[0], b[0]) + margin
     south, north = max(-78.0, min(a[1], b[1]) - margin), min(84.0, max(a[1], b[1]) + margin)
     step = max(1, int(np.ceil(np.sqrt((east - west) * (north - south) * PARTS**2 / MOST))))
     ground, cost, lon, lat = _window(west, east, south, north, step, kind, rivers)
@@ -53,11 +66,12 @@ def between(a: tuple[float, float], b: tuple[float, float], kind: Kind, rivers: 
     def cell(x: float, y: float) -> tuple[int, int]:
         return int(np.abs(lat - y).argmin()), int(np.abs(lon - x).argmin())
 
-    start, end = _snapped(cell(*a), ground), _snapped(cell(bx, b[1]), ground)
+    start, end = _snapped(cell(*a), ground), _snapped(cell(*b), ground)
     cells = _cheapest(cost, lat, step, start, end)
     points = [(float(lon[c]), float(lat[r])) for r, c in cells]
+    wrong = sum(not ground[c] for c in cells) * step / PARTS * KM
     points = _pulled(cells, points, ground) if kind == "sea" else _smooth(points, step / PARTS)
-    return [a, *points[1:-1], (bx, b[1])]
+    return [a, *points[1:-1], b], wrong
 
 
 def _window(west: float, east: float, south: float, north: float, step: int, kind: Kind, rivers: shapely.STRtree | None):

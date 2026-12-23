@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { type NearRoad, PIECE, pieces, roadsAround, touches, unpack } from './roads';
+import { legsAround, LOOKS, type NearLeg, type NearRoad, PIECE, pieces, roadsAround, touches, unpack } from './roads';
 
 const ROAD: NearRoad = [0, -311, 480, [125_000, 419_000, 5_000, -4_000], 'Roma-Capua', 'Via Appia', -311, null, 'A book', 1];
 const TRACK: NearRoad = [5, 100, 200, [125_000, 418_000, 5_000, -4_000], 'A-B', null, null, null, null, 0];
@@ -33,5 +33,19 @@ describe('roads', () => {
     expect(touches([...box], { lon: 9.9, lat: 60 }, 5)).toBe(false);
     expect(touches([...box], { lon: 9.9, lat: 60 }, 6)).toBe(true);
     expect(touches([...box], { lon: 11, lat: 60.5 }, 0)).toBe(true);
+  });
+
+  it('gives the pieces of a trade route its number beside their look', () => {
+    const made = pieces([[3, 0, 1, [0, 0, 1, 1], 0], [2, 0, 1, [0, 0, 1, 1], 6]], 100);
+    expect([made[6], made[PIECE + 6]]).toEqual([3 + LOOKS, 2 + 7 * LOOKS]);
+    // The name of a road is no number of a route.
+    expect(pieces([ROAD], 10_000)[6]).toBe(0);
+  });
+
+  it('finds the trade routes of a year near a place, also past 180 degrees', () => {
+    const lane: NearLeg = [2, 1565, 1815, [17_000, 1_000, 3_000, 0], 4, 'Eastward', 'sea'];
+    expect(legsAround([lane], 100, { lon: -175, lat: 10.1 }, 1600, 25)).toMatchObject([{ route: 4, name: 'Eastward', way: 'sea', certainty: 'conjectured' }]);
+    expect(legsAround([lane], 100, { lon: -175, lat: 10.1 }, 1900, 25)).toEqual([]);
+    expect(legsAround([lane], 100, { lon: -175, lat: 11 }, 1600, 25)).toEqual([]);
   });
 });
