@@ -31,7 +31,7 @@ export interface RoomQuestion {
 }
 
 /** Parts smaller than this get no name, in square pixels. */
-const SMALLEST = { states: 1400, peoples: 1800 };
+const SMALLEST = { states: 1400, peoples: 900 };
 
 export function roomsOf(topology: Topology, { owners, hints, peoples, view }: RoomQuestion): { states: Room[]; peoples: Room[] } {
   const toScreen = ringProjector(view);
