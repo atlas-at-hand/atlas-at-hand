@@ -92,6 +92,13 @@ def test_pastures_come_in_the_20th_century_and_leave_the_park():
     assert min(start for s, start, _ in cleared if s.contains(shapely.Point(x, y))) < 1700
 
 
+def test_a_house_of_today_does_not_depend_on_those_made_before_it():
+    x, y = place.spot(place.content("geography")["later"][0]["areas"][0][0])
+    rows = [Outline(f"h{i}", {"building": "yes"}, shapely.box(x + i, y, x + i + 9, y + 9), shapely.Point(x + i + 4, y + 4)) for i in range(-60, 60)]
+    one, other = modern.dated(place.content("geography")), modern.dated(place.content("geography"))
+    assert [one(row, 1980, 5.0).start for row in rows] == [other(row, 1980, 5.0).start for row in rows[::-1]][::-1]
+
+
 def test_most_houses_of_today_have_roofs_of_iron():
     rng = np.random.default_rng(1)
     row = Outline("a", {"building": "yes"}, shapely.box(0, 0, 10, 9), shapely.Point(5, 4))
