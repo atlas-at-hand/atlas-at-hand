@@ -6,6 +6,9 @@ import { cpSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 
+/** The folder of the scripts and styles in the built site. */
+export const CODE_DIR = 'app';
+
 /** Cloudflare Web Analytics, which counts visits without cookies. It reports to cloudflareinsights.com. */
 export const BEACON = 'https://static.cloudflareinsights.com/beacon.min.js';
 
@@ -70,9 +73,11 @@ export function headers(dataOrigin: string, html: string, worldAtWarHtml?: strin
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 
-# Their names change with their contents, so a file never changes under its name.
-/assets/*
+# Their names change with their contents, so a file never changes under its name. Browsers keep them, but Cloudflare's
+# cache does not: just after a deployment it could store the answer of a server that did not have the new file yet.
+/${CODE_DIR}/*
   Cache-Control: public, max-age=31536000, immutable
+  Cloudflare-CDN-Cache-Control: no-store
 ${worldAtWar}`;
 }
 
