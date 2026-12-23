@@ -113,6 +113,15 @@ def test_a_house_in_an_old_town_is_mostly_younger_than_the_town(geography):
     assert years.max() < place.NOW
 
 
+def test_a_house_of_today_does_not_depend_on_those_made_before_it(geography):
+    # Several processes make the houses. These stand on ground that the towns reached later.
+    old, *_, last = [shapely.union_all([place.area(points) for points in step["areas"]]) for step in geography["later"]]
+    middle = last.difference(old.buffer(50)).representative_point()
+    rows = [today.Outline(f"h{i}", {"building": "yes"}, middle.buffer(6), middle) for i in range(100)]
+    one, other = dated(geography), dated(geography)
+    assert [one(row, 1975, 5.0).start for row in rows] == [other(row, 1975, 5.0).start for row in rows[::-1]][::-1]
+
+
 def test_the_platforms_and_compounds_have_a_floor_and_a_height():
     platform = {"kind": "talud", "width": 65, "depth": 60, "height": 19, "tiers": 6, "top": [20, 18], "tablero": True, "shrine": 7}
     assert landmarks.top(platform) == 26

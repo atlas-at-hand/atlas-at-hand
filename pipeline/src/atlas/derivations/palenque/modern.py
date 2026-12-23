@@ -41,7 +41,7 @@ def dated(geography: dict) -> Callable[[today.Outline, int, float], Building]:
 
     def made(row: today.Outline, seen: int, mean: float) -> Building:
         own = dice(row.name)
-        year = started(row.tags, own) or max(later.year(row.middle) or seen, FIRST)
+        year = started(row.tags, own) or max(later.year(row.middle, own) or seen, FIRST)
         # Most houses of the small town of wood and palm leaves made way for others.
         if year < 1985 and own.random() < 0.6:
             year = int(own.integers(1985, 2018))

@@ -37,7 +37,7 @@ def dated(geography: dict) -> Callable[[today.Outline, int, float], Building]:
         elif old.contains(row.middle):
             year = int(own.integers(*OLD)) if own.random() < KEPT and 60 < row.shape.area < 500 else int(own.triangular(*REBUILT))
         else:
-            year = later.year(row.middle) or max(seen, 1960)
+            year = later.year(row.middle, own) or max(seen, 1960)
             # Most houses of before 1970 were of adobe, and made way for others.
             if year < 1970 and own.random() < 0.7:
                 year = max(seen, int(own.integers(1972, 2015)))

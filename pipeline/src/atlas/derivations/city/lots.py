@@ -33,11 +33,13 @@ class Growth:
         self.steps = [(year, prep(shape)) for year, shape in outlines(entries)]
         self.rng, self.before = rng, before
 
-    def year(self, at: shapely.Point) -> int | None:
+    def year(self, at: shapely.Point, rng: np.random.Generator | None = None) -> int | None:
+        """Houses made in several processes each bring their own `rng`: a shared one would give each house a year that depends
+        on which process happened to make it."""
         last = self.steps[0][0] - self.before
         for year, shape in self.steps:
             if shape.contains(at):
-                return int(self.rng.integers(last, year))
+                return int((rng or self.rng).integers(last, year))
             last = year
         return None
 
