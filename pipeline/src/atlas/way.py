@@ -209,3 +209,27 @@ def smooth(points: Line, size: float) -> Line:
         cut = np.stack([a * 0.75 + b * 0.25, a * 0.25 + b * 0.75], axis=1).reshape(-1, 2)
         line = np.vstack([line[:1], cut[1:-1], line[-1:]])
     return [(float(x), float(y)) for x, y in line]
+
+
+def rounded(points: Line, ports: list[tuple[float, float]]) -> Line:
+    """A way at sea without sharp corners on the open water. It still touches its ports, and rounds no cape over land."""
+    wet = water()
+
+    def open_water(a: np.ndarray, b: np.ndarray) -> bool:
+        line = np.linspace(a, b, 2 + int(np.abs(b - a).max() * PARTS))
+        rows = np.clip(((90 - line[:, 1]) * PARTS).astype(int), 0, wet.shape[0] - 1)
+        return bool(wet[rows, ((line[:, 0] + 180) * PARTS).astype(int) % wet.shape[1]].all())
+
+    def port(at: np.ndarray) -> bool:
+        return any(np.hypot((at[0] - x + 180) % 360 - 180, at[1] - y) < 0.5 for x, y in ports)
+
+    line = [np.array(point, float) for point in points]
+    for turn in range(3):
+        out = line[:1]
+        for before, at, after in zip(line, line[1:], line[2:]):
+            # At most this many degrees from the corner, so that a lane across an ocean keeps its course.
+            most = 6 / 2**turn
+            ends = [at + (other - at) * min(0.3, most / max(np.hypot(*(other - at)), 1e-9)) for other in (before, after)]
+            out += ends if not port(at) and open_water(*ends) else [at]
+        line = [*out, line[-1]]
+    return [(float(x), float(y)) for x, y in line]

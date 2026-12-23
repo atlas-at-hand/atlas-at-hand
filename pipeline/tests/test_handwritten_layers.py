@@ -120,6 +120,20 @@ def test_a_way_goes_around_what_it_cannot_cross(monkeypatch):
     assert min(lat for lon, lat in line if 4 < lon < 6) < 2.2
 
 
+def test_lanes_turn_gently_on_open_water_and_still_touch_their_ports(monkeypatch):
+    wet = np.ones((180 * way.PARTS, 360 * way.PARTS), bool)
+    monkeypatch.setattr(way, "water", lambda: wet)
+    corner = [(0.0, 0.0), (20.0, 0.0), (20.0, 20.0)]
+    line = way.rounded(corner, [])
+    assert (line[0], line[-1]) == ((0.0, 0.0), (20.0, 20.0)) and (20.0, 0.0) not in line
+    turns = np.degrees(np.diff(np.unwrap(np.arctan2(*np.diff(np.array(line), axis=0).T[::-1]))))
+    assert np.abs(turns).max() < 40
+    assert way.rounded(corner, [(20.0, 0.0)]) == corner
+    # A cape in the corner.
+    wet[:, :] = False
+    assert way.rounded(corner, []) == corner
+
+
 def test_land_below_the_sea_is_land(monkeypatch):
     grid = np.full((180 * way.PARTS, 360 * way.PARTS), 100, np.int16)
 

@@ -172,13 +172,15 @@ def course(leg: Leg, places: dict[str, Place]) -> way.Line:
     if leg.way == "canal":
         # The rivers of the map have no canals, so one runs from stop to stop.
         return way.smooth(points, 0.0)
-    key = hashlib.sha256(json.dumps([CODE, leg.way, points]).encode()).hexdigest()[:20]
+    key = hashlib.sha256(json.dumps([CODE, leg.way, points, [isinstance(stop, str) for stop in leg.stops]]).encode()).hexdigest()[:20]
     kept = data_dir() / "derived" / SOURCE_ID / f"{key}.json"
     if kept.exists():
         return [(x, y) for x, y in json.loads(kept.read_text())]
     line: way.Line = [points[0]]
     for stop in points[1:]:
         line += way.between(line[-1], stop, KINDS[leg.way], rivers() if leg.way == "river" else None)[1:]
+    if leg.way == "sea":
+        line = way.rounded(line, [places[stop].at for stop in leg.stops if isinstance(stop, str)])
     kept.parent.mkdir(parents=True, exist_ok=True)
     kept.write_text(json.dumps([[round(x, 4), round(y, 4)] for x, y in line]))
     return line
@@ -269,13 +271,29 @@ def misplaced(route: Route, places: dict[str, Place]) -> list[str]:
     return out
 
 
+def roundabout(route: Route, places: dict[str, Place]) -> list[str]:
+    """Legs whose way is far longer than their stops ask for, as where the map lacks a river."""
+    out = []
+    for leg in route.legs:
+        asked, found = _length(stops(leg, places)), _length(course(leg, places))
+        if found > 2.2 * asked and found - asked > 150:
+            out.append(f"{route.id}: the way of {leg.name or 'a leg'} by {leg.way} is {found:.0f} km for {asked:.0f} km between its stops. Look at it")
+    return out
+
+
+def _length(line: way.Line) -> float:
+    lon, lat = np.radians(np.array(line)).T
+    away = np.sin(np.diff(lat) / 2) ** 2 + np.cos(lat[:-1]) * np.cos(lat[1:]) * np.sin(np.diff(lon) / 2) ** 2
+    return float(2 * 6371 * np.arcsin(np.sqrt(np.minimum(1, away))).sum())
+
+
 def main(arguments: list[str]) -> int:
     if arguments[:1] != ["check"]:
         print(__doc__)
         return 2
     names = [a for a in arguments[1:] if not a.startswith("--")]
     entries, faults = everything([CONTENT / Path(name).name for name in names] or None)
-    faults += [line for route, places in entries for line in misplaced(route, places)]
+    faults += [line for route, places in entries for line in misplaced(route, places) + roundabout(route, places)]
     if "--links" in arguments:
         faults += [f"Wikipedia has no article {title!r}" for title in missing_articles(s for r, _ in entries for s in r.sources)]
     print("\n".join([*faults, f"{len(entries)} routes with {sum(len(r.legs) for r, _ in entries)} legs, {len(faults)} faults"]))
