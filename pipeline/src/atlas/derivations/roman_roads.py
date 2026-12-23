@@ -21,22 +21,18 @@ estimates that it went out of use. The step `use` compares it with later roads f
 from __future__ import annotations
 
 import json
-import shutil
-from collections import defaultdict
 from collections.abc import Iterable
-from dataclasses import dataclass
-from math import floor
 from pathlib import Path
 
 import numpy as np
 import shapely
 
 from atlas.catalogue import LegendEntry, Uncertainty, VectorSet, build_catalogue, write_vectors
-from atlas.chronology import Era, from_era
 from atlas.fetch import SourceLock, raw_path
 from atlas.derivations import road_use
+from atlas.derivations.road_files import FAR, NEAR, Road, astronomical, packed, write_roads  # noqa: F401
 from atlas.importers import itinere
-from atlas.importers.itinere import CERTAINTIES, Segment
+from atlas.importers.itinere import Segment
 from atlas.sources import SourceRecord, publication_blockers
 
 ATTRIBUTION = (
@@ -51,17 +47,6 @@ ROME = ("roman-empire", "western-roman-empire", "byzantium")
 LAST_YEAR = 480
 # When the empire was largest on World at War's map. It stands in for a road whose ground that map never gives to Rome.
 HEIGHT_OF_EMPIRE = 116
-
-# The size of a box in degrees.
-BOX = 5
-# How far a line may leave the source's, and the parts of a degree it is written in.
-@dataclass(frozen=True)
-class Level:
-    tolerance: float
-    parts: int
-
-
-FAR, NEAR = Level(0.015, 1_000), Level(0.0007, 10_000)
 
 METHOD = (
     "The main and secondary roads of Itiner-e, found by its authors in archaeological and historical sources and drawn "
@@ -80,24 +65,6 @@ UNCERTAINTY = (
     "but less exactly. Hypothetical roads are known of but not placed, or only thought to have been there. "
     "The year a road went out of use may be wrong by centuries."
 )
-
-
-@dataclass(frozen=True)
-class Road:
-    segment: Segment
-    first: int
-    last: int
-    # Whether it shows until a modern road took its place.
-    replaced: bool = False
-
-    @property
-    def look(self) -> int:
-        return 2 * CERTAINTIES.index(self.segment.certainty) + itinere.ROADS.index(self.segment.type)
-
-
-def astronomical(year: int | None) -> int | None:
-    """A year as the source writes it, where -312 is 312 BCE."""
-    return None if year is None else from_era(abs(year), Era.BCE if year < 0 else Era.CE)
 
 
 class Ground:
@@ -168,15 +135,6 @@ def middle(line: tuple[tuple[float, float], ...]) -> tuple[float, float]:
     return point.x, point.y
 
 
-def packed(line: tuple[tuple[float, float], ...], level: Level) -> list[int]:
-    simple = shapely.simplify(shapely.linestrings(line), level.tolerance, preserve_topology=False)
-    points = np.rint(shapely.get_coordinates(simple) * level.parts).astype(int)
-    steps = np.diff(points, axis=0)
-    # Points that round to the same place are one.
-    steps = steps[steps.any(axis=1)]
-    return [*points[0].tolist(), *steps.ravel().tolist()]
-
-
 def _segments(lock: SourceLock, data_dir: Path) -> list[Segment]:
     return list(itinere.read_segments(raw_path(data_dir, lock.get(itinere.FILE).sha256)))
 
@@ -211,33 +169,7 @@ def roads(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str) 
 
 
 def write(record: SourceRecord, kept: list[Road], places: dict[int, np.ndarray], release_root: Path) -> VectorSet:
-    folder = release_root / record.id
-    shutil.rmtree(folder, ignore_errors=True)
-    boxes: dict[tuple[int, int], list[Road]] = defaultdict(list)
-    for road in kept:
-        lon, lat = places[road.segment.id]
-        boxes[floor(lon / BOX) * BOX, floor(lat / BOX) * BOX].append(road)
-    entries, far = [], []
-    for (west, south), inside in sorted(boxes.items()):
-        # The map draws later roads over earlier ones: the surest last, and main roads over secondary ones.
-        inside.sort(key=lambda road: (-road.look, road.segment.id))
-        lines = shapely.multilinestrings([shapely.linestrings(road.segment.line) for road in inside])
-        low_x, low_y, high_x, high_y = shapely.bounds(lines)
-        name = f"{west}_{south}"
-        entries.append({
-            "box": [floor(low_x * 100) / 100, floor(low_y * 100) / 100, -floor(-high_x * 100) / 100, -floor(-high_y * 100) / 100],
-            "path": f"{record.id}/near/{name}.json",
-        })
-        far.append([[road.look, road.first, road.last, packed(road.segment.line, FAR)] for road in inside])
-        _write(folder / "near" / f"{name}.json", [
-            [road.look, road.first, road.last, packed(road.segment.line, NEAR), road.segment.name, road.segment.itinerary,
-             astronomical(road.segment.start), astronomical(road.segment.end), road.segment.bibliography, int(road.replaced)] for road in inside])
-    first_year, last_year = min(road.first for road in kept), max(road.last for road in kept)
-    _write(folder / "far.json", far)
-    _write(folder / "index.json", {
-        "first_year": first_year, "last_year": last_year, "far": f"{record.id}/far.json",
-        "parts": {"far": FAR.parts, "near": NEAR.parts}, "boxes": entries,
-    })
+    first_year, last_year = write_roads(record.id, kept, places, release_root)
     product = VectorSet(
         id=f"{record.id}-roads", layer="roads", title="Itiner-e", source_id=record.id,
         # The courses are published. Most of the years are the atlas's.
@@ -250,11 +182,6 @@ def write(record: SourceRecord, kept: list[Road], places: dict[int, np.ndarray],
     write_vectors(release_root, product)
     build_catalogue(release_root)
     return product
-
-
-def _write(path: Path, value: object) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":")))
 
 
 STEPS = {"use": use, "roads": roads}

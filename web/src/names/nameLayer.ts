@@ -7,7 +7,7 @@ import type { CityName } from '../city/names';
 import type { GlobeMap } from '../gl/map';
 import { basis, EARTH_RADIUS_M, focal, metresPerPixel, pixelRatio, type Place, projector, unproject, type View } from '../gl/view';
 import type { Mark } from '../regions/peoples';
-import { unwrap } from '../regions/peoples';
+import { isEarly, unwrap } from '../regions/peoples';
 import type { Regions } from '../regions/regions';
 import { type Polity, polityName } from '../regions/timeline';
 import type { Rooms } from '../regions/worker';
@@ -65,6 +65,9 @@ const REACH = 12;
 
 /** In a city, one name for this many square pixels at most. */
 const CITY_ROOM = 24_000;
+
+/** How many times wider than its room the name of an early people may be. */
+const OVER = 2.5;
 
 const NOTHING: Rooms = { states: [], peoples: [] };
 
@@ -246,8 +249,10 @@ export class NameLayer {
     }
     for (const room of [...rooms.peoples].sort((a, b) => b.area - a.area)) {
       const { people } = scene.peoples![room.of]!;
-      const image = this.image([people.name], peopleLook(room.area, people.ink));
-      add(people.name, room.at, image, roomy(room, image));
+      // The marks of early peoples have no edge that is known, so their names may run out over them.
+      const early = isEarly(people);
+      const image = this.image(early ? linesOf(people.name) : [people.name], peopleLook(room.area, people.ink));
+      add(people.name, room.at, image, roomy(room, image) * (early ? OVER : 1));
     }
     for (const label of scene.labels) {
       // A region with the name of its state needs it only once.

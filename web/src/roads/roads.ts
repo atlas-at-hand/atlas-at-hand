@@ -1,4 +1,5 @@
-// The roads of a release, from the files that pipeline/src/atlas/derivations/roman_roads.py describes.
+// The roads of a release, from the files that pipeline/src/atlas/derivations/roman_roads.py describes,
+// and the trade routes of trade_routes.py beside it, whose files are alike.
 
 export interface RoadIndex {
   first_year: number;
@@ -9,15 +10,47 @@ export interface RoadIndex {
   parts: { far: number; near: number };
   /** West, south, east and north of the roads in it, and the file with them close up. */
   boxes: { box: Box; path: string }[];
+  /** The file that tells of the trade routes, where these are any. */
+  routes?: string;
 }
 export type Box = [west: number, south: number, east: number, north: number];
 
 /** Its look, the first and the last year it shows, and its packed line. */
-export type FarRoad = readonly [look: number, first: number, last: number, line: readonly number[]];
+type Drawn = readonly [look: number, first: number, last: number, line: readonly number[]];
+/** With the number of its trade route, if it belongs to one. */
+export type FarRoad = readonly [...Drawn, route?: unknown, ...unknown[]];
 export type NearRoad = readonly [
-  ...FarRoad, name: string, road: string | null, start: number | null, end: number | null, works: string | null,
+  ...Drawn, name: string, road: string | null, start: number | null, end: number | null, works: string | null,
   replaced: 0 | 1,
 ];
+
+/** A stretch of a trade route, by the route's number in the file of routes. */
+export type NearLeg = readonly [...Drawn, route: number, name: string | null, way: LegWay];
+export type LegWay = 'road' | 'track' | 'railway' | 'river' | 'canal' | 'sea';
+
+/** A trade route as routes.json tells of it. */
+export interface Route {
+  id: string;
+  name: string;
+  goods: string[];
+  note: string;
+  sources: string[];
+  /** The first and the last year of any part of it. */
+  years: [first: number, last: number];
+  /** When some part of it was in use, in order. */
+  periods: [first: number, last: number][];
+  /** East may run past 180 degrees. */
+  box: Box;
+}
+
+export const inUse = ({ periods }: Pick<Route, 'periods'>, year: number): boolean => periods.some(([first, last]) => first <= year && year <= last);
+
+/** A year that shows a route: the middle of its longest time in use, up to the map's last year. */
+export function yearOfUse({ periods }: Pick<Route, 'periods'>, lastYear: number): number {
+  const spans = periods.map(([first, last]) => [first, Math.min(last, lastYear)] as const);
+  const [first, last] = spans.reduce((longest, span) => (span[1] - span[0] > longest[1] - longest[0] ? span : longest));
+  return Math.round((first + last) / 2);
+}
 
 /** In the order of the pipeline's CERTAINTIES. */
 export const CERTAINTIES = ['certain', 'conjectured', 'hypothetical'] as const;
@@ -42,13 +75,16 @@ export function unpack(line: readonly number[], parts: number): Point[] {
 /** Numbers per piece of a road on the GPU: both ends, how far along the road they lie, its look and its years. */
 export const PIECE = 9;
 const RAD = Math.PI / 180;
+/** The look of a stretch on the GPU holds the number of its trade route too, counted from 1, in steps of this many. */
+export const LOOKS = 8;
 
 /** The pieces of some roads for the GPU, with angles in radians. */
 export function pieces(roads: readonly FarRoad[], parts: number): Float32Array {
   const count = roads.reduce((sum, [, , , line]) => sum + line.length / 2 - 1, 0);
   const out = new Float32Array(count * PIECE);
   let at = 0;
-  for (const [look, first, last, line] of roads) {
+  for (const [bare, first, last, line, route] of roads) {
+    const look = bare + (typeof route === 'number' ? LOOKS * (route + 1) : 0);
     const points = unpack(line, parts);
     let distance = 0;
     for (let i = 1; i < points.length; i++) {
@@ -91,21 +127,51 @@ export interface Road {
   km: number;
 }
 
-/** The roads that show in a year within some kilometres of a place, the nearest first. */
-export function roadsAround(roads: readonly NearRoad[], parts: number, { lat, lon }: { lat: number; lon: number }, year: number, km: number): Road[] {
+/** How many kilometres a line passes from a place. */
+function away(line: readonly number[], parts: number, { lat, lon }: { lat: number; lon: number }): number {
   const across = Math.cos(lat * RAD);
-  const found: Road[] = [];
-  for (const [look, first, last, line, name, road, start, end, works, replaced] of roads) {
-    if (year < first || year > last) continue;
-    const points = unpack(line, parts).map(([x, y]): Point => [(x - lon) * across * KM, (y - lat) * KM]);
-    let nearest = Infinity;
+  let nearest = Infinity;
+  // A line over the Pacific runs on past 180 degrees.
+  for (const turn of [-360, 0, 360]) {
+    const points = unpack(line, parts).map(([x, y]): Point => [(x + turn - lon) * across * KM, (y - lat) * KM]);
     for (let i = 1; i < points.length; i++) {
       const [[a, b], [c, d]] = [points[i - 1]!, points[i]!];
       const [dx, dy] = [c - a, d - b];
       const part = Math.min(1, Math.max(0, -(a * dx + b * dy) / (dx * dx + dy * dy || 1)));
       nearest = Math.min(nearest, Math.hypot(a + part * dx, b + part * dy));
     }
+  }
+  return nearest;
+}
+
+/** The roads that show in a year within some kilometres of a place, the nearest first. */
+export function roadsAround(roads: readonly NearRoad[], parts: number, place: { lat: number; lon: number }, year: number, km: number): Road[] {
+  const found: Road[] = [];
+  for (const [look, first, last, line, name, road, start, end, works, replaced] of roads) {
+    if (year < first || year > last) continue;
+    const nearest = away(line, parts, place);
     if (nearest <= km) found.push({ name, main: isMain(look), certainty: certaintyOf(look), road, start, end, works, first, last, replaced: replaced === 1, km: nearest });
   }
   return found.sort((a, b) => a.km - b.km);
+}
+
+/** A stretch of a trade route as the inspector tells of it. */
+export interface Leg {
+  /** The number of its route in the file of routes. */
+  route: number;
+  name: string | null;
+  way: LegWay;
+  certainty: Certainty;
+  first: number;
+  last: number;
+  km: number;
+}
+
+/** The stretches of trade routes that show in a year within some kilometres of a place. */
+export function legsAround(legs: readonly NearLeg[], parts: number, place: { lat: number; lon: number }, year: number, km: number): Leg[] {
+  return legs.flatMap(([look, first, last, line, route, name, way]) => {
+    if (year < first || year > last) return [];
+    const nearest = away(line, parts, place);
+    return nearest <= km ? [{ route, name, way, certainty: certaintyOf(look), first, last, km: nearest }] : [];
+  });
 }

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { dashSegments, moveSegments } from '../gl/regionLayer';
 import { EARTH_RADIUS_M } from '../gl/view';
 import { buildMesh, detailFor, LEVELS, type Mesh, shapeNumbers, VERTEX_FLOATS } from './mesh';
-import { overGlobe, type People, Peoples, peoplesAround, unwrap } from './peoples';
+import { type KnownFrom, overGlobe, type People, Peoples, peoplesAround, unwrap } from './peoples';
 import { tables, waterTier } from './tables';
 import { type ChangeFile, inPeriod, polityName, type RegionIndex, shows, Timeline } from './timeline';
 import { atomAt, COAST, decode, type RegionFile, unit, weights } from './topology';
@@ -293,7 +293,7 @@ describe('peoples', () => {
     expect(Math.max(...overGlobe([[-60, 50], [0, 50]]).map(([, lat]) => lat))).toBeGreaterThan(53);
     expect(unwrap([[-175, 0], [178, 1], [-179, 2]])).toEqual([[-175, 0], [-182, 1], [-179, 2]]);
 
-    const numbers = moveSegments([{ people: PEOPLES[0]!, path: [[170, 0], [-170, 0]] }]);
+    const numbers = moveSegments([{ people: PEOPLES[0]!, path: [[170, 0], [-170, 0]], inferred: false }]);
     const size = 2 * VERTEX_FLOATS + 8;
     for (let i = 0; i < numbers.length; i += size) {
       const [from, to] = [numbers[i]! / RAD, numbers[i + VERTEX_FLOATS]! / RAD];
@@ -301,6 +301,17 @@ describe('peoples', () => {
       expect(from).toBeLessThanOrEqual(180.001);
       expect(to - from).toBeCloseTo(1, 3);
     }
+  });
+
+  it('tells migrations that are inferred from those that somebody wrote down', () => {
+    const moved = (known_from?: KnownFrom[]) => {
+      const [people] = PEOPLES;
+      const { moves } = new Peoples([{ ...people!, moves: [{ period: [0, 10], path: [[0, 0], [5, 0]], known_from }] }]).at(5);
+      return [moves[0]!.inferred, moveSegments(moves)[2 * VERTEX_FLOATS + 5]];
+    };
+    expect(moved()).toEqual([false, 0]);
+    expect(moved(['archaeology', 'writing'])).toEqual([false, 0]);
+    expect(moved(['genetics'])).toEqual([true, 1]);
   });
 
   it('has the migrations with their ink', () => {

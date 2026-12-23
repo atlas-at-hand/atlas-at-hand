@@ -17,13 +17,13 @@ import { type CityIndex, type Landmark, phaseAt, type Stage } from './city/model
 import { cityNames } from './city/names';
 import { notMapped, shownDate, sourceDate } from './data/describe';
 import { useObservations } from './data/observations';
-import { activeVectors, type Moment, useNames, useNameScene, usePeoples, usePolities, useRegionScene, useTimeline } from './data/vectors';
+import { activeVectors, EARLY_PEOPLES, type Moment, useNames, useNameScene, usePeoples, usePolities, useRegionScene, useTimeline } from './data/vectors';
 import { useFile, useFiles } from './data/files';
-import { covers, roadsOf, useRoads, useRoadScene } from './data/roads';
+import { covers, roadsOf, useRoads, useRoadScenes, useRoutes } from './data/roads';
 import { loadStep, showsPage, useMoment, useStory } from './data/wars';
 import { fitBox, focal, limitCamera, type View } from './gl/view';
 import { type NameFile, zoomOf } from './names/names';
-import { type Peoples } from './regions/peoples';
+import { isEarly, type Peoples } from './regions/peoples';
 import { endOf, shows, type Timeline, yearOf } from './regions/timeline';
 import { eraLabels, type MessageKey, locale, t } from './i18n';
 import {
@@ -40,6 +40,7 @@ import {
   variantOf,
   VIEW_MODES,
 } from './state/mapState';
+import { inUse, type Route, yearOfUse } from './roads/roads';
 import { type FoundPlace, placesOf } from './search/places';
 import { type FoundLandmark, type FoundState, type StateTime, yearFor } from './search/search';
 import { openedWithoutPlace, store, useMapState } from './state/store';
@@ -53,6 +54,7 @@ import { TextView } from './views/TextView';
 import { About } from './views/About';
 import { type CityChoice, Explore } from './views/Explore';
 import { ThemeButton } from './views/ThemeButton';
+import { RoutePanel } from './views/RoutePanel';
 import { StoryPanel } from './views/WarPanel';
 import type { StepLine } from './wars/stories';
 import type { WarEntry } from './wars/wars';
@@ -121,7 +123,7 @@ export function App() {
   const worldSets = useMemo(() => activeVectors(catalogue, LAYERS), [catalogue]);
   const timeline = useTimeline(state.release, anyDate === null ? vectors : worldSets, [state.year, state.compareYear, anyDate], failed);
   const index = timeline?.index ?? null;
-  const peoples = usePeoples(state.release, vectors, timeline, dark, failed);
+  const peoples = usePeoples(state.release, vectors, timeline, [state.year, state.compareYear], dark, failed);
   const polities = usePolities(timeline, dark);
   const names = useNames(state.release, vectors, timeline, failed);
   // The coastline layer draws the coast of the date itself, and in the landscape the sea shows it.
@@ -161,13 +163,20 @@ export function App() {
   const compareMoment = useMemo(() => (state.compareYear === null ? null : { date: endOf(state.compareYear) }), [state.compareYear]);
   const regions = useRegionScene(state.release, vectors, timeline, peoples, moment, coasts, natural, dark, failed);
   const compareRegions = useRegionScene(state.release, vectors, timeline, peoples, compareMoment, coasts, natural, dark, failed);
-  const mapNames = useNameScene(timeline, names, regions.scene, regions.moment);
-  const compareNames = useNameScene(timeline, names, compareRegions.scene, compareRegions.moment);
-  const roadSet = useMemo(() => roadsOf(catalogue, state.layers), [catalogue, state.layers]);
-  const roadIndex = useRoads(state.release, roadSet, [state.year, state.compareYear], failed);
-  const roads = useRoadScene(state.release, roadSet, roadIndex, state.year);
-  const compareRoads = useRoadScene(state.release, roadSet, roadIndex, state.compareYear);
-  const listed = useMemo(() => (roadSet ? [...vectors, roadSet] : vectors), [vectors, roadSet]);
+  const namesFrom = catalogue?.vectors?.find((set) => set.layer === 'names')?.first_year ?? 0;
+  const mapNames = useNameScene(timeline, names, namesFrom, regions.scene, regions.moment);
+  const compareNames = useNameScene(timeline, names, namesFrom, compareRegions.scene, compareRegions.moment);
+  const roadSets = useMemo(() => roadsOf(catalogue, state.layers), [catalogue, state.layers]);
+  const roadIndexes = useRoads(state.release, roadSets, [state.year, state.compareYear], failed);
+  const routes = useRoutes(state.release, roadSets, roadIndexes, failed);
+  const [routeId, setRouteId] = useState<string | null>(null);
+  const routeNumber = routes?.findIndex(({ id }) => id === routeId) ?? -1;
+  const route = routes?.[routeNumber] ?? null;
+  const routeFocus = route && routeNumber;
+  const roads = useRoadScenes(state.release, roadSets, roadIndexes, state.year, routeFocus);
+  const compareRoads = useRoadScenes(state.release, roadSets, roadIndexes, state.compareYear, routeFocus);
+  const indexesOf = (layer: LayerId) => roadIndexes.filter((index, i) => index !== null && roadSets[i]!.layer === layer).map((index) => index!);
+  const listed = useMemo(() => [...vectors, ...roadSets], [vectors, roadSets]);
   const [marker, setMarker] = useState<number | null>(null);
   useEffect(() => setMarker(null), [step]);
 
@@ -207,6 +216,15 @@ export function App() {
     store.setInspect(null);
     for (const layer of ['states', 'names'] as const) if (!state.layers.includes(layer)) store.toggleLayer(layer);
     flyTo(found.place);
+  };
+  /** Show a whole trade route, at the date on the map if any part of it was in use. */
+  const showRoute = (found: Route) => {
+    setRouteId(found.id);
+    if (!inUse(found, state.year)) store.setYear(yearOfUse(found, MAX_YEAR));
+    const [west, south, east, north] = found.box;
+    const [lon, lat] = [(west + east) / 2, (south + north) / 2];
+    const across = Math.cos((lat * Math.PI) / 180);
+    flyTo([((lon + 540) % 360) - 180, lat, (east - west) * 111 * across, (north - south) * 111]);
   };
   /** Fly to a place in a city, seen from the side. */
   const enter = (to: Camera) => {
@@ -253,6 +271,9 @@ export function App() {
     flyTo(place);
   }, [step, story, onPage, index, flyTo]);
 
+  const peopleYears = vectors.filter((set) => set.layer === 'peoples').map((set) => set.first_year);
+  const peoplesFrom = peopleYears.length > 0 ? Math.min(...peopleYears) : null;
+
   const panel = useRef<HTMLElement>(null);
   const opened = story && `${story.kind} ${story.id} ${story.step === null}`;
   // A story stands at the top of the panel, above the list it was opened from.
@@ -264,7 +285,7 @@ export function App() {
     const shown = [...(under ? [under] : []), ...(second ? compareActive! : active)].map((a) => a.product);
     const mapped = [...shown, ...listed.filter((v) => covers(v, year)), ...(citySet ? [citySet] : [])];
     const { scene, loading } = second ? compareRegions : regions;
-    const roadsLoading = roadSet !== null && covers(roadSet, year) && roadIndex === null;
+    const roadsLoading = roadSets.some((set, i) => covers(set, year) && roadIndexes[i] === null);
     const credits = new Set(mapped.flatMap((a) => a.attribution.split('; ')));
     return (
       <GlView
@@ -358,10 +379,15 @@ export function App() {
           regions={index?.country_regions}
           commanders={warSet ? (index?.commanders ?? null) : null}
           hasWars={warSet !== undefined}
+          routes={routes}
+          route={route?.id ?? null}
+          onRoute={(id) => showRoute(routes!.find((found) => found.id === id)!)}
+          onLeaveRoute={() => setRouteId(null)}
           story={story}
           onOpen={openStory}
           onClose={() => store.setStory(null)}
         />
+        {route && <RoutePanel route={route} onClose={() => setRouteId(null)} />}
         {inCity && under && (
           <CityPanel
             index={inCity} year={state.year} last={MAX_YEAR} landmark={inCity.landmarks.find(({ id }) => id === landmark) ?? null}
@@ -398,9 +424,12 @@ export function App() {
           timeline={state.layers.includes('states') ? timeline : null}
           peoples={peoples}
           names={names}
-          roads={roadIndex}
+          roads={indexesOf('roads')}
+          routeIndexes={indexesOf('routes')}
+          routes={routes}
+          onRoute={showRoute}
           polities={timeline?.index.polities ?? []}
-          peoplesFrom={vectors.find((set) => set.layer === 'peoples')?.first_year ?? null}
+          peoplesFrom={peoplesFrom}
         />
         <details className="layers">
           <summary>{t('layers')}</summary>
@@ -427,6 +456,10 @@ export function App() {
   );
 }
 
+/** The peoples of one of the two sources whose migrations are under way. */
+const movingNames = (peoples: Peoples | null, date: number, early: boolean): string[] =>
+  [...new Set(peoples?.at(date).moves.filter(({ people }) => isEarly(people) === early).map(({ people }) => people.name))].sort((a, b) => a.localeCompare(b));
+
 /** What a vector layer shows for the date, or where its source starts. */
 function VectorStatus({ set, moment: { date, change: last }, timeline, peoples }: {
   set: VectorSet;
@@ -437,7 +470,8 @@ function VectorStatus({ set, moment: { date, change: last }, timeline, peoples }
   const mapped = covers(set, yearOf(date));
   const change = mapped && set.layer === 'states' ? (last ?? timeline?.changeAt(date) ?? -1) : -1;
   const treaties = set.layer === 'states' && timeline?.index.treaty_lines.some((line) => shows(date, line.periods));
-  const moving = set.layer === 'peoples' && mapped ? (peoples?.at(date).moving ?? []) : [];
+  const early = set.id === EARLY_PEOPLES;
+  const moving = set.layer === 'peoples' && mapped ? movingNames(peoples, date, early) : [];
   return (
     <div className="layer-status" data-testid={`layer-status-${set.layer}`}>
       {!mapped && <p>{notMapped(set, date)}</p>}
@@ -452,10 +486,11 @@ function VectorStatus({ set, moment: { date, change: last }, timeline, peoples }
               </>
             )}
           </p>
-          {set.layer === 'peoples' && <p>{t('peoplesLegend')}</p>}
+          {set.layer === 'peoples' && <p>{t(early ? 'earlyPeoplesLegend' : 'peoplesLegend')}</p>}
           {set.layer === 'names' && <p>{t('namesLegend')}</p>}
           {set.layer === 'roads' && <p>{t('roadsLegend')}</p>}
-          {moving.length > 0 && <p>{t('movesLegend', { names: moving.join(', ') })}</p>}
+          {set.layer === 'routes' && <p>{t('routesLegend')}</p>}
+          {moving.length > 0 && <p>{t(early ? 'earlyMovesLegend' : 'movesLegend', { names: moving.join(', ') })}</p>}
           <ul className="legend">
             {set.legend.map(({ label, colour }) => (
               <li key={label}>

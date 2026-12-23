@@ -118,6 +118,18 @@ were deposited under a non-commercial licence, assumes 1950 as present for ages
 not from radiocarbon, and adds the sea level that each reconstruction gives at
 each record, with the difference. No terms are added to the licence.
 
+The roads of northern Europe (`viabundus-2.1/` in a release) are adapted from
+Holterman, B., Dengg, M. C., Andersen, K. H. et al. (2026), "Viabundus map of
+premodern European transport and mobility", version 2.1,
+doi:10.5281/zenodo.25012263, https://www.viabundus.eu, licensed CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). The atlas simplifies the lines,
+leaves out waterways and ferries, and estimates when roads without dates were in
+use, with today's roads of GRIP4 as below. No line of GRIP4 is in a release.
+
+The trade routes (`trade-routes/`) and the peoples before 3000 BCE
+(`early-peoples/`) are the project's own, CC BY-SA 4.0, and name their sources
+one by one. The ways of the routes are found on GEBCO_2026 and Natural Earth.
+
 The Roman roads (`itiner-e-2026/` in a release) are adapted from Brughmans, T.,
 de Soto, P., Pažout, A. and Bjerregaard Vahlstrup, P. (2024), "Itiner-e: the
 digital atlas of ancient roads", https://itiner-e.org, licensed CC BY 4.0
@@ -131,7 +143,7 @@ infrastructure", Environmental Research Letters 13, 064006,
 doi:10.5281/zenodo.6420961, CC BY 4.0), which contain data from OpenStreetMap
 (© OpenStreetMap contributors, ODbL,
 https://www.openstreetmap.org/copyright), and with those of Viabundus 2.1
-(CC BY 4.0, https://www.viabundus.eu). No line of either is in a release. No
+(CC BY 4.0, https://www.viabundus.eu). No line of GRIP4 is in a release. No
 terms are added to the licence.
 
 The sea-level records of Hibbert et al. (`hibbert-2018/` and

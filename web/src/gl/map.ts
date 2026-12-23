@@ -119,7 +119,7 @@ export class GlobeMap {
   private shown: GridLayer[] = [];
   private dots: Dot[] = [];
   private scene: RegionScene | null = null;
-  private roads: RoadScene | null = null;
+  private roads: readonly RoadScene[] = [];
   private city: CityScene | null = null;
   private camera: Camera = { lon: 0, lat: 30, height: 20_000_000 };
   private projection: Projection = 'globe';
@@ -226,8 +226,8 @@ export class GlobeMap {
     if (this.gpu) void this.showRegions(this.gpu);
   }
 
-  /** Show the roads of a year, or none. */
-  setRoads(roads: RoadScene | null): void {
+  /** Show the roads and trade routes of a year, the first at the bottom. */
+  setRoads(roads: readonly RoadScene[]): void {
     this.roads = roads;
     if (this.gpu) void this.showRoads(this.gpu);
   }
@@ -383,7 +383,7 @@ export class GlobeMap {
 
   private async showRoads(gpu: Gpu): Promise<void> {
     if (!gpu.roads) {
-      if (!this.roads) return;
+      if (this.roads.length === 0) return;
       const fail = (error: unknown) => {
         if (this.gpu === gpu && !this.destroyed) this.events.onError(error);
       };

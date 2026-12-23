@@ -1,0 +1,1178 @@
+# The routes and long roads of Europe over land and rivers. README.md says how these files work.
+# The network of Roman roads and the roads of northern Europe from 1350 to 1650 come from data sets instead.
+
+places:
+  # Italy and the Alps
+  rome: {name: Rome, at: [12.50, 41.90]}
+  siena: {name: Siena, at: [11.33, 43.32]}
+  lucca: {name: Lucca, at: [10.50, 43.84]}
+  genoa: {name: Genoa, at: [8.93, 44.41]}
+  piacenza: {name: Piacenza, at: [9.70, 45.05]}
+  pavia: {name: Pavia, at: [9.16, 45.19]}
+  milan: {name: Milan, at: [9.19, 45.46]}
+  turin: {name: Turin, at: [7.69, 45.07]}
+  verona: {name: Verona, at: [10.99, 45.44]}
+  venice: {name: Venice, at: [12.27, 45.48]}
+  aquileia: {name: Aquileia, at: [13.37, 45.77]}
+  como: {name: Como, at: [9.08, 45.81]}
+  chur: {name: Chur, at: [9.53, 46.85]}
+  chiavenna: {name: Chiavenna, at: [9.40, 46.32]}
+  martigny: {name: Martigny, at: [7.07, 46.10]}
+  great-st-bernard: {name: Great St Bernard Pass, at: [7.17, 45.87]}
+  mont-cenis: {name: Mont Cenis, at: [6.90, 45.26]}
+  brenner: {name: Brenner Pass, at: [11.51, 47.00]}
+  innsbruck: {name: Innsbruck, at: [11.39, 47.27]}
+  trento: {name: Trento, at: [11.12, 46.07]}
+  # France and the Low Countries
+  paris: {name: Paris, at: [2.35, 48.86]}
+  provins: {name: Provins, at: [3.30, 48.56]}
+  troyes: {name: Troyes, at: [4.07, 48.30]}
+  bar-sur-aube: {name: Bar-sur-Aube, at: [4.71, 48.23]}
+  chalons: {name: Châlons, at: [4.36, 48.96]}
+  reims: {name: Reims, at: [4.03, 49.26]}
+  arras: {name: Arras, at: [2.78, 50.29]}
+  bruges: {name: Bruges, at: [3.22, 51.21]}
+  brussels: {name: Brussels, at: [4.35, 50.85]}
+  dijon: {name: Dijon, at: [5.04, 47.32]}
+  chalon: {name: Chalon-sur-Saône, at: [4.85, 46.78]}
+  lyon: {name: Lyon, at: [4.84, 45.76]}
+  arles: {name: Arles, at: [4.63, 43.68]}
+  massalia: {name: Massalia (Marseille), at: [5.37, 43.30]}
+  toulouse: {name: Toulouse, at: [1.44, 43.60]}
+  bordeaux: {name: Bordeaux, at: [-0.57, 44.84]}
+  ostabat: {name: Ostabat, at: [-1.05, 43.25]}
+  # Britain
+  london: {name: London, at: [-0.10, 51.51]}
+  canterbury: {name: Canterbury, at: [1.08, 51.28]}
+  # Germany and its neighbours
+  basel: {name: Basel, at: [7.59, 47.56]}
+  strasbourg: {name: Strasbourg, at: [7.77, 48.58]}
+  mainz: {name: Mainz, at: [8.28, 50.00]}
+  cologne: {name: Cologne, at: [6.97, 50.94]}
+  frankfurt: {name: Frankfurt, at: [8.68, 50.11]}
+  leipzig: {name: Leipzig, at: [12.37, 51.34]}
+  nuremberg: {name: Nuremberg, at: [11.08, 49.45]}
+  augsburg: {name: Augsburg, at: [10.90, 48.37]}
+  regensburg: {name: Regensburg, at: [12.10, 49.02]}
+  passau: {name: Passau, at: [13.45, 48.57]}
+  hamburg: {name: Hamburg, at: [9.99, 53.55]}
+  luneburg: {name: Lüneburg, at: [10.41, 53.25]}
+  lubeck: {name: Lübeck, at: [10.69, 53.87]}
+  prague: {name: Prague, at: [14.42, 50.09]}
+  vienna: {name: Vienna, at: [16.37, 48.21]}
+  hallstatt: {name: Hallstatt, at: [13.65, 47.56]}
+  # Poland, Ukraine and the Balkans
+  wroclaw: {name: Wrocław, at: [17.03, 51.11]}
+  krakow: {name: Kraków, at: [19.94, 50.06]}
+  lviv: {name: Lviv, at: [24.03, 49.84]}
+  kyiv: {name: Kyiv, at: [30.53, 50.45]}
+  buda: {name: Buda, at: [19.04, 47.50]}
+  belgrade: {name: Belgrade, at: [20.46, 44.82]}
+  nis: {name: Niš, at: [21.90, 43.32]}
+  sofia: {name: Sofia, at: [23.32, 42.70]}
+  plovdiv: {name: Plovdiv, at: [24.75, 42.15]}
+  edirne: {name: Edirne, at: [26.56, 41.68]}
+  constantinople: {name: Constantinople (Istanbul), at: [28.97, 41.01]}
+  durres: {name: Dyrrachium (Durrës), at: [19.46, 41.32]}
+  thessaloniki: {name: Thessaloniki, at: [22.94, 40.64]}
+  dubrovnik: {name: Ragusa (Dubrovnik), at: [18.12, 42.65]}
+  perekop: {name: Perekop, at: [33.69, 46.16]}
+  caffa: {name: Caffa, at: [35.39, 45.03]}
+  # Russia
+  moscow: {name: Moscow, at: [37.62, 55.75]}
+  tver: {name: Tver, at: [35.90, 56.86]}
+  vyshny-volochyok: {name: Vyshny Volochyok, at: [34.56, 57.58]}
+  novgorod: {name: Novgorod, at: [31.28, 58.52]}
+  staraya-ladoga: {name: Staraya Ladoga, at: [32.30, 60.00]}
+  st-petersburg: {name: Saint Petersburg, at: [30.32, 59.94]}
+  yaroslavl: {name: Yaroslavl, at: [39.90, 57.63]}
+  rybinsk: {name: Rybinsk, at: [38.85, 58.05]}
+  vologda: {name: Vologda, at: [39.89, 59.22]}
+  smolensk: {name: Smolensk, at: [32.05, 54.79]}
+  # Spain
+  santiago: {name: Santiago de Compostela, at: [-8.54, 42.88]}
+  burgos: {name: Burgos, at: [-3.70, 42.34]}
+  astorga: {name: Astorga, at: [-6.05, 42.46]}
+
+routes:
+  # Before the Romans
+  - id: amber-road
+    name: Amber Road
+    goods: [amber, glass, brass, furs, honey]
+    note: >-
+      Amber from the shores of the Baltic and the North Sea reaches the Mediterranean from about the 16th century BCE, and
+      beads of it lie in the tomb of Tutankhamun. In Roman times the main way runs from the Baltic through Wrocław to the
+      Danube at Carnuntum, and on to Aquileia. Furs, honey and wax go south with the amber, and glass, brass and other metals
+      come north. The years, the way north of Wrocław and the whole older way from Jutland to the Po are estimates.
+    sources: [{title: "Amber Road (Wikipedia)", url: "https://en.wikipedia.org/wiki/Amber_Road"}, {title: "Kłodzko (Wikipedia)", url: "https://en.wikipedia.org/wiki/K%C5%82odzko"}]
+    legs:
+      - name: Baltic to the Danube
+        way: track
+        periods: [[1000 BCE, 400]]
+        certainty: conjectured
+        stops: [[20.35, 54.95], [19.45, 54.12], [18.60, 53.01], [17.74, 52.79], [18.09, 51.76], [17.28, 51.53], wroclaw, [16.65, 50.44], [16.61, 49.20], [16.86, 48.11]]
+      - name: Danube to Aquileia
+        way: road
+        periods: [[1000 BCE, 400]]
+        certainty: conjectured
+        stops: [[16.86, 48.11], [16.59, 47.68], [16.62, 47.23], [15.87, 46.42], [15.27, 46.23], [14.51, 46.05], [14.10, 45.86], aquileia]
+      - name: Jutland to the Po
+        way: track
+        periods: [[1600 BCE, 500 BCE]]
+        certainty: hypothetical
+        stops: [[8.60, 55.50], [9.44, 54.78], hamburg, [11.63, 52.13], [11.97, 51.48], [11.33, 50.98], nuremberg, augsburg, innsbruck, brenner, [11.35, 46.50], trento, verona, [11.66, 45.05]]
+
+  - id: bronze-age-tin
+    name: Tin routes of ancient Europe
+    goods: [tin, bronze, wine, gold]
+    note: >-
+      Bronze needs tin, and tin is rare. Cornwall and Devon are an important source for Europe, and the Ore Mountains
+      between Bohemia and Saxony may be another. Some tin ingots of the 13th and 12th centuries BCE, found in what is
+      now Israel, match the tin of Cornwall and Devon. Greeks in Massalia, now Marseille, later get tin from Brittany
+      and Cornwall over land. The rich grave at Vix lies where the Seine meets a land route to the south. That
+      Phoenicians sail to Cornwall is a legend without finds. The lines are likely ways, not known ones, and the years
+      are estimates.
+    sources: [{title: "Tin sources and trade during antiquity (Wikipedia)", url: "https://en.wikipedia.org/wiki/Tin_sources_and_trade_during_antiquity"}, {title: "Vix Grave (Wikipedia)", url: "https://en.wikipedia.org/wiki/Vix_Grave"}, {title: "Massalia (Wikipedia)", url: "https://en.wikipedia.org/wiki/Massalia"}]
+    legs:
+      - name: Cornwall to the Seine
+        way: sea
+        periods: [[1300 BCE, 50 BCE]]
+        certainty: hypothetical
+        stops: [[-5.45, 50.10], [-4.13, 50.33], [-1.60, 49.85], [0.10, 49.45]]
+      - name: Up the Seine
+        way: river
+        periods: [[1300 BCE, 50 BCE]]
+        certainty: hypothetical
+        stops: [[0.20, 49.45], [1.08, 49.43], [2.35, 48.85], [2.95, 48.39], [4.07, 48.31], [4.55, 47.90]]
+      - name: Over to the Saône
+        way: track
+        periods: [[1300 BCE, 50 BCE]]
+        certainty: hypothetical
+        stops: [[4.55, 47.90], dijon, chalon]
+      - name: Down the Rhône
+        way: river
+        periods: [[1300 BCE, 50 BCE]]
+        certainty: hypothetical
+        stops: [chalon, [4.83, 46.30], lyon, [4.80, 44.90], [4.80, 43.95], arles]
+      - name: Arles to Massalia
+        way: track
+        periods: [[600 BCE, 50 BCE]]
+        certainty: conjectured
+        stops: [arles, [5.10, 43.52], massalia]
+      - name: Ore Mountains to the Danube
+        way: track
+        periods: [[2000 BCE, 800 BCE]]
+        certainty: hypothetical
+        stops: [[13.40, 50.65], prague, [14.47, 48.98], [14.29, 48.31]]
+
+  - id: hallstatt-salt
+    name: Salt of Hallstatt
+    goods: [salt, bronze, iron, amber, wine]
+    note: >-
+      Miners at Hallstatt dig salt in an organised way from about 1500 BCE. The mines are busiest in the Iron Age, and
+      the many graves beside them hold rich goods. Sources differ on the end. Some say that most work stops around 500
+      BCE, and others that a landslide buries the valley around 350 BCE and mining goes on at another spot. Much of it
+      moves to Hallein, near Salzburg. The course of the ways, by the Traun to the Danube, to Bavaria and over the
+      Tauern, is an estimate, and so are the years.
+    sources: [{title: "Hallstatt (Wikipedia)", url: "https://en.wikipedia.org/wiki/Hallstatt"}, {title: "Hallstatt culture (Wikipedia)", url: "https://en.wikipedia.org/wiki/Hallstatt_culture"}, {title: "7000 years of salt history, Salzwelten Hallstatt", url: "https://www.salzwelten.at/en/blog/hallstatt-archaeology"}]
+    legs:
+      - name: To the Danube
+        way: track
+        periods: [[1500 BCE, 350 BCE]]
+        certainty: hypothetical
+        stops: [hallstatt, [13.62, 47.71], [13.80, 47.92], [14.03, 48.16], [14.29, 48.31]]
+      - name: To the Inn and Bavaria
+        way: track
+        periods: [[800 BCE, 350 BCE]]
+        certainty: hypothetical
+        stops: [hallstatt, [13.62, 47.71], [13.10, 47.72], [12.13, 47.86], [11.53, 48.72]]
+      - name: Over the Tauern to Italy
+        way: track
+        periods: [[800 BCE, 350 BCE]]
+        certainty: hypothetical
+        stops: [hallstatt, [13.79, 47.55], [13.80, 47.13], [13.85, 46.61], [13.57, 46.50], [13.23, 46.06], [11.66, 45.23]]
+
+  # Rivers of the Vikings
+  - id: volga-trade-route
+    name: Volga trade route
+    goods: [furs, enslaved people, honey, silver coins, glass, silk]
+    note: >-
+      From the end of the 8th century Scandinavians, whom the sources call Rus, go by boat from the Baltic to the Volga. They
+      sell furs, honey and enslaved people to the Volga Bulgars, the Khazars and the Muslim lands by the Caspian Sea, and
+      some get as far as Baghdad. They bring back silver coins, which are found in hoards all along the way. Boats are
+      dragged over land between the rivers. More than one way is likely, and the one by the Msta is shown. The route loses
+      its importance in the 11th century, when less silver comes from the caliphate.
+    sources: [{title: "Volga trade route (Wikipedia)", url: "https://en.wikipedia.org/wiki/Volga_trade_route"}, {title: "Staraya Ladoga (Wikipedia)", url: "https://en.wikipedia.org/wiki/Staraya_Ladoga"}, {title: "Volga Bulgaria (Wikipedia)", url: "https://en.wikipedia.org/wiki/Volga_Bulgaria"}]
+    legs:
+      - name: Baltic to Novgorod
+        way: river
+        periods: [[780, 1050]]
+        certainty: conjectured
+        stops: [[29.80, 59.97], st-petersburg, [31.05, 59.95], [32.30, 60.12], staraya-ladoga, [31.90, 59.10], novgorod]
+      - name: Novgorod to the Volga
+        way: river
+        periods: [[780, 1050]]
+        certainty: conjectured
+        stops: [novgorod, [31.55, 58.42], [32.60, 58.60], [33.39, 58.81], [33.91, 58.39], [34.30, 57.95], vyshny-volochyok, [34.96, 57.04], tver]
+      - name: Down the Volga
+        way: river
+        periods: [[780, 1050]]
+        certainty: certain
+        stops: [tver, [37.35, 56.80], [38.33, 57.53], rybinsk, yaroslavl, [41.00, 57.75], [43.95, 56.33], [47.25, 56.15], [48.95, 55.75], [49.00, 55.00], [48.40, 54.32], [49.60, 53.40], [48.40, 53.10], [46.05, 51.53], [45.40, 50.10], [44.55, 48.70], [46.40, 47.90], [47.85, 46.50]]
+
+  - id: volga-river
+    name: The Volga as a waterway of Russia
+    goods: [fish, salt, grain, silk, oil, timber]
+    note: >-
+      Peoples of the steppe, the Golden Horde and its heirs hold the lower Volga until Russia conquers Kazan and Astrakhan in
+      the 16th century. English merchants try this way to Persia between 1562 and 1579. A great fair meets every July on the
+      bank near Nizhny Novgorod. From about 1600 gangs of hauliers, the burlaks, pull boats upstream, until steamers replace
+      them in the 19th century. Dams and canals now make it a deep waterway to five seas. The years before 1556 are
+      estimates.
+    sources: [{title: "Volga (Wikipedia)", url: "https://en.wikipedia.org/wiki/Volga"}, {title: "Muscovy Company (Wikipedia)", url: "https://en.wikipedia.org/wiki/Muscovy_Company"}, {title: "Nizhny Novgorod Fair (Wikipedia)", url: "https://en.wikipedia.org/wiki/Nizhny_Novgorod_Fair"}, {title: "Burlak (Wikipedia)", url: "https://en.wikipedia.org/wiki/Burlak"}]
+    legs:
+      - way: river
+        periods: [[1240, 1395], [1556, now]]
+        certainty: certain
+        stops: [tver, [37.35, 56.80], [38.33, 57.53], rybinsk, yaroslavl, [41.00, 57.75], [43.95, 56.33], [47.25, 56.15], [48.95, 55.75], [49.00, 55.00], [48.40, 54.32], [49.60, 53.40], [48.40, 53.10], [46.05, 51.53], [45.40, 50.10], [44.55, 48.70], [46.40, 47.90], [47.85, 46.50]]
+
+  - id: varangians-to-the-greeks
+    name: Route from the Varangians to the Greeks
+    goods: [furs, enslaved people, wax, honey, silk, wine]
+    note: >-
+      The river way from the Baltic to Constantinople, by the Volkhov, the Lovat and the Dnieper. Between the rivers the
+      goods probably go over land to other boats. South of Kyiv crews carry their boats round the rapids, where
+      Pechenegs lie in wait. The emperor Constantine VII describes the journey in the 10th century. Boats gather in Kyiv
+      and leave in June. Captives from eastern Europe are sold in Constantinople. The route matters most from the 10th
+      century to the first third of the 11th, and fades after that. The end year is an estimate.
+    sources: [{title: "Route from the Varangians to the Greeks (Wikipedia)", url: "https://en.wikipedia.org/wiki/Route_from_the_Varangians_to_the_Greeks"}, {title: "Gnezdovo (Wikipedia)", url: "https://en.wikipedia.org/wiki/Gnezdovo"}, {title: "Staraya Ladoga (Wikipedia)", url: "https://en.wikipedia.org/wiki/Staraya_Ladoga"}, {title: "Volga trade route (Wikipedia)", url: "https://en.wikipedia.org/wiki/Volga_trade_route"}]
+    legs:
+      - name: Baltic to Novgorod
+        way: river
+        periods: [[780, 1200]]
+        certainty: certain
+        stops: [[29.80, 59.97], st-petersburg, [31.05, 59.95], [32.30, 60.12], staraya-ladoga, [31.90, 59.10], novgorod]
+      - name: Up the Lovat
+        way: river
+        periods: [[800, 1200]]
+        certainty: conjectured
+        stops: [novgorod, [31.45, 58.10], [31.40, 57.70], [31.18, 57.15], [30.80, 56.75], [30.53, 56.34]]
+      - name: Portages to the Dnieper
+        way: track
+        periods: [[800, 1200]]
+        certainty: conjectured
+        stops: [[30.53, 56.34], [30.75, 55.75], [31.20, 55.45], [31.50, 55.00], [31.87, 54.78]]
+      - name: Down the Dnieper
+        way: river
+        periods: [[800, 1200]]
+        certainty: certain
+        stops: [[31.87, 54.78], [30.42, 54.51], [30.35, 53.90], [30.05, 53.08], [30.66, 51.70], [30.55, 50.90], kyiv, [31.47, 49.75], [32.05, 49.45], [33.42, 49.06], [35.05, 48.47], [35.10, 47.83], [33.40, 46.80], [32.60, 46.62]]
+      - name: Along the coast to Constantinople
+        way: sea
+        periods: [[860, 1200]]
+        certainty: conjectured
+        stops: [[32.20, 46.55], [31.40, 46.55], [30.60, 45.80], [29.85, 45.10], [28.80, 44.15], [28.10, 43.10], [28.10, 42.40], [29.10, 41.35], constantinople]
+      - name: By the Daugava
+        way: river
+        periods: [[800, 1200]]
+        certainty: conjectured
+        stops: [[24.05, 57.00], [25.10, 56.60], [26.53, 55.87], [28.77, 55.49], [30.20, 55.19], [31.20, 55.45]]
+
+  # Salt
+  - id: via-salaria-later
+    name: Via Salaria after Rome
+    goods: [salt, wool, sheep, grain]
+    note: >-
+      The old salt road from Rome over the Apennines to the Adriatic, by Rieti and Ascoli. The Sabines use it before the
+      Romans, who improve it. Salt from the Adriatic still goes along it to Rome until the 16th century. The state road
+      SS4 follows it today. The other goods are estimates. This route shows the time after the Western Roman Empire.
+    sources: [{title: "Via Salaria (Wikipedia)", url: "https://en.wikipedia.org/wiki/Via_Salaria"}, {title: "Salt road (Wikipedia)", url: "https://en.wikipedia.org/wiki/Salt_road"}, {title: "Gabriele Vecchioni, Lungo la Via Salaria, Cronache Picene, 2019", url: "https://www.cronachepicene.it/2019/01/19/lungo-la-via-salaria-fino-al-centro-esatto-ditalia/91953/"}]
+    legs:
+      - way: road
+        periods: [[476, now]]
+        certainty: certain
+        stops: [rome, [12.72, 42.21], [12.86, 42.40], [13.08, 42.42], [13.24, 42.65], [13.58, 42.85], [13.89, 42.90]]
+
+  - id: old-salt-route
+    name: Old Salt Route
+    goods: [salt, herring]
+    note: >-
+      Carts bring salt from the wells of Lüneburg to Lübeck, and ships take it on to the herring fisheries of Scania and
+      the whole Baltic. A document of 956 already names the saltworks. The trade makes both towns rich, and it peaks
+      between the 12th and the 16th century. From 1398 boats on the Stecknitz Canal, the first in Europe to cross a
+      watershed, carry most of the salt. Furs, herring and timber come back. The Elbe–Lübeck Canal replaces it at the
+      end of the 19th century. The end year of the carts is an estimate.
+    sources: [{title: "Old Salt Route (Wikipedia)", url: "https://en.wikipedia.org/wiki/Old_Salt_Route"}, {title: "Stecknitz Canal (Wikipedia)", url: "https://en.wikipedia.org/wiki/Stecknitz_Canal"}]
+    legs:
+      - name: By cart
+        way: road
+        periods: [[956, 1700]]
+        certainty: conjectured
+        stops: [luneburg, [10.55, 53.38], [10.69, 53.63], [10.77, 53.70], lubeck]
+      - name: Stecknitz Canal
+        way: canal
+        periods: [[1398, 1896]]
+        certainty: certain
+        stops: [luneburg, [10.47, 53.32], [10.55, 53.37], [10.60, 53.48], [10.67, 53.62], [10.60, 53.73], [10.68, 53.85]]
+
+  - id: golden-trail
+    name: Golden Trail
+    goods: [salt, grain, cloth]
+    note: >-
+      Pack horses carry salt from Passau over the Bohemian Forest to Prachatice, a town that begins with this trade. In 1323 the
+      king of Bohemia confirms its right to the road and its customs. Trade shrinks in the second half of the 17th century and
+      never recovers. The first and last years are estimates, and so is the way on to Prague.
+    sources: [{title: "Prachatice (Wikipedia)", url: "https://en.wikipedia.org/wiki/Prachatice"}]
+    legs:
+      - way: track
+        periods: [[1010, 1706]]
+        certainty: conjectured
+        stops: [passau, [13.60, 48.73], [13.85, 48.89], [14.00, 49.01], [14.15, 49.31], prague]
+
+  - id: chumak-road
+    name: Salt roads of the Chumaks
+    goods: [salt, dried fish, grain]
+    note: >-
+      Chumaks are traders who drive wagons, each with a pair of oxen. The trade begins in the 13th century with salt
+      from the foot of the Carpathians. When Polish lords take over the salt works there in the 16th century, the
+      traders turn to the salt lakes by Perekop and the coasts of the Black Sea and the Sea of Azov. From the 17th to
+      the middle of the 19th century they carry half of the salt in Ukraine, and much fish and grain. Railways then end
+      the trade. The tracks spread wide over the steppe, so the line only shows the direction. The years are estimates.
+    sources: [{title: "Chumak (Wikipedia)", url: "https://en.wikipedia.org/wiki/Chumak"}, {title: "Chumaks, Internet Encyclopedia of Ukraine", url: "https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CC%5CH%5CChumaks.htm"}]
+    legs:
+      - name: Kyiv to Perekop
+        way: track
+        periods: [[1600, 1880]]
+        certainty: conjectured
+        stops: [kyiv, [31.47, 49.75], [32.06, 49.44], [33.42, 49.06], [33.40, 47.90], [33.35, 46.78], perekop]
+      - name: Poltava to the Sea of Azov
+        way: track
+        periods: [[1600, 1880]]
+        certainty: hypothetical
+        stops: [[34.55, 49.59], [35.05, 48.50], [35.20, 47.85], [35.37, 46.85], [34.80, 46.17]]
+      - name: Salt of Galicia
+        way: track
+        periods: [[1250, 1600]]
+        certainty: hypothetical
+        stops: [[23.51, 49.35], lviv, [25.60, 49.55], [28.47, 49.23], kyiv]
+
+  # Trade roads of the Middle Ages
+  - id: via-regia
+    name: Via Regia
+    goods: [cloth, furs, woad, wax, cattle, books]
+    note: >-
+      The king's road through the middle of Germany, from the Rhine at Mainz by Frankfurt, Erfurt and Leipzig to Wrocław and
+      Kraków. Its beginnings go back to the 8th and 9th centuries, and a document names it in 1252. It carries much trade
+      between the regions, and pilgrims to Santiago use it as well. Armies meet beside it, as at Leipzig in 1813. After 1815 its
+      traffic declines, when Saxony loses land and the tolls for Leipzig end. The goods, the way on from Kraków to Lviv and Kyiv
+      and its years are estimates.
+    sources: [{title: "Via Regia (Wikipedia)", url: "https://en.wikipedia.org/wiki/Via_Regia"}, {title: "Lviv (Wikipedia)", url: "https://en.wikipedia.org/wiki/Lviv"}]
+    legs:
+      - name: Mainz to Leipzig
+        way: road
+        periods: [[800, 1840]]
+        certainty: conjectured
+        stops: [mainz, frankfurt, [9.19, 50.20], [9.68, 50.55], [10.02, 50.83], [10.32, 50.98], [11.03, 50.98], [11.81, 51.15], leipzig]
+      - name: Leipzig to Kraków
+        way: road
+        periods: [[1000, 1840]]
+        certainty: conjectured
+        stops: [leipzig, [13.53, 51.29], [14.10, 51.27], [14.42, 51.18], [14.99, 51.15], [16.16, 51.21], wroclaw, [17.93, 50.67], krakow]
+      - name: Kraków to Lviv and Kyiv
+        way: road
+        periods: [[1250, 1850]]
+        certainty: conjectured
+        stops: [krakow, [20.99, 50.01], [22.00, 50.04], [22.77, 49.78], lviv, [25.33, 50.75], [28.66, 50.25], kyiv]
+      - name: Frankfurt to Cologne
+        way: road
+        periods: [[1000, 1840]]
+        certainty: conjectured
+        stops: [frankfurt, [8.50, 50.55], [7.70, 50.70], cologne]
+
+  - id: via-imperii
+    name: Via Imperii and the Brenner road
+    goods: [spices, cotton, silver, copper, wine, cloth]
+    note: >-
+      The empire's road from Venice and Verona over the Brenner Pass to Augsburg, Nuremberg, Leipzig and the Baltic.
+      Merchants have to stop in its towns and offer their goods there. The Brenner is the lowest of the great passes in the
+      eastern Alps, and mules and carts cross it in the 12th century. A carriage road follows in 1777 and a railway in 1867.
+      Today the pass has a motorway with a great many lorries. The years are estimates.
+    sources: [{title: "Via Imperii (Wikipedia)", url: "https://en.wikipedia.org/wiki/Via_Imperii"}, {title: "Brenner Pass (Wikipedia)", url: "https://en.wikipedia.org/wiki/Brenner_Pass"}]
+    legs:
+      - name: Venice to Augsburg
+        way: road
+        periods: [[1000, now]]
+        certainty: conjectured
+        stops: [venice, [11.88, 45.41], verona, trento, [11.35, 46.50], brenner, innsbruck, [11.26, 47.44], [11.09, 47.49], [10.90, 47.81], augsburg]
+      - name: Augsburg to Leipzig
+        way: road
+        periods: [[1000, 1850]]
+        certainty: conjectured
+        stops: [augsburg, [10.78, 48.72], nuremberg, [11.58, 49.95], [11.92, 50.32], [12.13, 50.49], [12.49, 50.72], leipzig]
+      - name: Leipzig to Stettin
+        way: road
+        periods: [[1160, 1850]]
+        certainty: conjectured
+        stops: [leipzig, [12.65, 51.87], [13.41, 52.52], [13.81, 52.83], [14.55, 53.43]]
+
+  - id: alpine-passes
+    name: Trade roads over the Alps
+    goods: [silk, spices, wool, cloth, cheese, cattle, wine]
+    note: >-
+      Mule trains tie Italy to the north over a handful of passes. The Great St Bernard is in use since the Bronze Age,
+      and monks keep a hospice there from 1049. The Gotthard opens around 1220, when a bridge spans the Schöllenen
+      Gorge, and the Swiss Confederacy grows up beside it. The Septimer serves the bishops of Chur, and a hospice there
+      is named in 831. In 1473 three villages may rebuild the old Roman path through the Viamala gorge, on the way to
+      the Splügen. Napoleon builds roads over the Simplon and the Mont Cenis, and Austria one over the Splügen by 1823.
+      Railway tunnels take over from 1871. The first years are partly estimates.
+    sources: [{title: "Great St Bernard Pass (Wikipedia)", url: "https://en.wikipedia.org/wiki/Great_St_Bernard_Pass"}, {title: "Gotthard Pass (Wikipedia)", url: "https://en.wikipedia.org/wiki/Gotthard_Pass"}, {title: "Septimer Pass (Wikipedia)", url: "https://en.wikipedia.org/wiki/Septimer_Pass"}, {title: "Splügen Pass (Wikipedia)", url: "https://en.wikipedia.org/wiki/Spl%C3%BCgen_Pass"}, {title: "Simplon Pass (Wikipedia)", url: "https://en.wikipedia.org/wiki/Simplon_Pass"}, {title: "Mont Cenis (Wikipedia)", url: "https://en.wikipedia.org/wiki/Mont_Cenis"}, {title: "Viamala (Wikipedia)", url: "https://en.wikipedia.org/wiki/Viamala"}]
+    legs:
+      - name: Great St Bernard
+        way: road
+        periods: [[400 BCE, now]]
+        certainty: certain
+        stops: [[6.63, 46.52], [7.00, 46.22], martigny, [7.18, 45.98], great-st-bernard, [7.32, 45.74], [7.87, 45.47], [8.42, 45.32], pavia]
+      - name: Gotthard
+        way: road
+        periods: [[1220, now]]
+        certainty: certain
+        stops: [basel, [8.05, 47.39], [8.31, 47.05], [8.44, 46.98], [8.62, 46.88], [8.59, 46.64], [8.57, 46.56], [8.61, 46.53], [8.97, 46.36], [9.02, 46.19], [8.95, 46.00], como, milan]
+      - name: Septimer
+        way: track
+        periods: [[831, 1820]]
+        certainty: certain
+        stops: [[9.68, 47.55], [9.50, 47.17], chur, [9.58, 46.66], [9.65, 46.47], [9.64, 46.42], [9.67, 46.39], chiavenna, como, milan]
+      - name: Splügen
+        way: road
+        periods: [[1473, now]]
+        certainty: certain
+        stops: [chur, [9.44, 46.70], [9.42, 46.58], [9.32, 46.55], [9.33, 46.51], [9.35, 46.41], chiavenna]
+      - name: Simplon
+        way: road
+        periods: [[1250, now]]
+        certainty: certain
+        stops: [martigny, [7.36, 46.23], [7.99, 46.32], [8.03, 46.25], [8.12, 46.19], [8.29, 46.11], [8.55, 45.90], milan]
+      - name: Mont Cenis
+        way: road
+        periods: [[750, now]]
+        certainty: certain
+        stops: [lyon, [5.45, 45.57], [5.92, 45.57], [6.35, 45.28], [6.67, 45.20], [6.87, 45.29], mont-cenis, [7.05, 45.14], turin]
+
+  - id: champagne-fairs
+    name: Roads to the Champagne fairs
+    goods: [wool cloth, silk, spices, dyes, leather, furs]
+    note: >-
+      In the 12th and 13th centuries merchants from Flanders and Italy meet half-way, at six yearly fairs in four towns of
+      Champagne: Troyes, Provins, Lagny and Bar-sur-Aube. Cloth goes south, and silk and spices go north. Mule trains from
+      Genoa need more than a month, over the Mont Cenis. The counts protect the merchants, and from 1209 the king of France
+      gives them safe conduct. The fairs decline after 1285, as wars cut the roads and ships from Italy sail straight to
+      Flanders. The first and last years are estimates.
+    sources: [{title: "Champagne fairs (Wikipedia)", url: "https://en.wikipedia.org/wiki/Champagne_fairs"}, {title: "Mont Cenis (Wikipedia)", url: "https://en.wikipedia.org/wiki/Mont_Cenis"}]
+    legs:
+      - name: Flanders to Troyes
+        way: road
+        periods: [[1150, 1320]]
+        certainty: conjectured
+        stops: [bruges, [3.06, 50.63], arras, [3.29, 49.85], [3.62, 49.56], reims, chalons, troyes, bar-sur-aube]
+      - name: Paris to Troyes
+        way: road
+        periods: [[1150, 1320]]
+        certainty: conjectured
+        stops: [paris, [2.71, 48.87], provins, troyes]
+      - name: Italy to Troyes
+        way: road
+        periods: [[1150, 1320]]
+        certainty: conjectured
+        stops: [genoa, [8.61, 44.90], [8.20, 44.90], turin, [7.05, 45.14], mont-cenis, [6.87, 45.29], [6.67, 45.20], [6.35, 45.28], [5.92, 45.57], [5.45, 45.57], lyon, [4.83, 46.30], chalon, dijon, [4.57, 47.86], troyes]
+      - name: Cologne to Troyes
+        way: road
+        periods: [[1150, 1320]]
+        certainty: hypothetical
+        stops: [cologne, [6.08, 50.78], [5.57, 50.64], [4.87, 50.46], [4.95, 49.70], reims]
+
+  - id: hellweg
+    name: Hellweg
+    goods: [salt, cloth, grain, iron]
+    note: >-
+      The main road from the lower Rhine to the east, by Duisburg, Dortmund, Soest and Paderborn. Charlemagne uses it in
+      his wars against the Saxons. The kings of the 10th and 11th centuries travel it in most years between Saxony and
+      Aachen. The law keeps it open as wide as a lance is long. Salt from springs beside it, as at Werl and Soest, and
+      iron goods from the hills to the south go along it. Its name probably means the bright, cleared way, though some
+      read it as salt road. Its towns become the industrial cities of the Ruhr. The part east of Paderborn and the last
+      year are estimates.
+    sources: [{title: "Hellweg (Wikipedia)", url: "https://en.wikipedia.org/wiki/Hellweg"}, {title: "Der Westfälische Hellweg, On Historic Routes", url: "http://on-historic-routes.com/featured-routes/der-westfalische-hellweg/"}]
+    legs:
+      - way: road
+        periods: [[780, 1840]]
+        certainty: conjectured
+        stops: [[6.08, 50.78], [6.69, 51.20], [6.76, 51.43], [7.01, 51.46], [7.47, 51.51], [8.11, 51.57], [8.75, 51.72], [9.38, 51.78], [10.43, 51.91], [11.05, 51.90], [11.63, 52.13]]
+
+  - id: haervejen
+    name: Hærvejen, the Ox Road
+    goods: [cattle, hides, amber, honey, furs, glass, metal]
+    note: >-
+      The old way down the spine of Jutland, along the watershed where there are few rivers to cross. Parts of it go
+      back to 4000 BCE. It loses traffic in the Viking Age, when ships carry more. Later up to 50,000 cattle a year walk
+      along it to the south, until the age of industry. Amber, hides, honey and furs go the same way, and metal, glass
+      and weapons go north. The years are rounded estimates.
+    sources: [{title: "Hærvejen (Wikipedia)", url: "https://en.wikipedia.org/wiki/H%C3%A6rvejen"}]
+    legs:
+      - way: track
+        periods: [[2000 BCE, 1870]]
+        certainty: conjectured
+        stops: [[9.40, 56.45], [9.42, 55.76], [9.14, 55.48], [9.33, 55.05], [9.38, 54.79], [9.50, 54.50], [9.66, 54.30], [9.75, 53.95], hamburg]
+
+  - id: hungarian-oxen
+    name: Ox roads from Hungary
+    goods: [cattle, hides, wine]
+    note: >-
+      From the Middle Ages to the 18th century herders called hajduk drive grey cattle from the plains of Hungary to the
+      west. Most go to Vienna, and others to Augsburg, Nuremberg, Strasbourg and Venice. In the 15th and 16th centuries this
+      is tens of thousands of animals a year. The Ottoman wars disturb the trade badly. The stops are towns on the way, and
+      the line between them is estimated.
+    sources: [{title: "Hungarian Grey (Wikipedia)", url: "https://en.wikipedia.org/wiki/Hungarian_Grey"}]
+    legs:
+      - name: To Vienna and Nuremberg
+        way: track
+        periods: [[1350, 1750]]
+        certainty: conjectured
+        stops: [[21.63, 47.53], [20.20, 47.18], buda, [17.64, 47.69], vienna, [15.62, 48.20], [14.29, 48.31], passau, regensburg, nuremberg, augsburg]
+      - name: To Venice
+        way: track
+        periods: [[1350, 1750]]
+        certainty: conjectured
+        stops: [buda, [18.41, 47.19], [16.84, 46.84], [15.87, 46.42], [14.51, 46.05], [13.62, 45.94], venice]
+
+  # Pilgrims
+  - id: via-francigena
+    name: Via Francigena
+    goods: [wool cloth, relics, books, spices]
+    note: >-
+      The road of pilgrims and merchants from Canterbury to Rome, by Reims, the Great St Bernard Pass and Siena. A text
+      of 725 already names a Frankish route. Archbishop Sigeric writes down his 80 stages from Rome to the Channel about
+      990. It was never one road but several ways that changed over the centuries. Since 1994 it has been a Cultural
+      Route of the Council of Europe, and people walk it again. The goods are estimates, and so is the year 1600, when
+      the old road ends here.
+    sources: [{title: "Via Francigena (Wikipedia)", url: "https://en.wikipedia.org/wiki/Via_Francigena"}]
+    legs:
+      - name: London to Dover
+        way: road
+        periods: [[725, 1600]]
+        certainty: certain
+        stops: [london, [0.50, 51.39], canterbury, [1.31, 51.13]]
+      - name: Channel crossing
+        way: sea
+        periods: [[725, 1600]]
+        certainty: conjectured
+        stops: [[1.33, 51.12], [1.80, 50.97]]
+      - name: Calais to Lausanne
+        way: road
+        periods: [[725, 1600], [1994, now]]
+        certainty: conjectured
+        stops: [[1.85, 50.95], [1.87, 50.87], [2.26, 50.64], [2.55, 50.48], arras, [3.62, 49.56], reims, chalons, bar-sur-aube, [5.33, 47.86], [5.52, 47.61], [6.02, 47.24], [6.35, 46.90], [6.63, 46.52]]
+      - name: Lausanne to Pavia
+        way: road
+        periods: [[725, 1600], [1994, now]]
+        certainty: certain
+        stops: [[6.63, 46.52], [7.00, 46.22], martigny, [7.18, 45.98], great-st-bernard, [7.32, 45.74], [7.87, 45.47], [8.42, 45.32], pavia]
+      - name: Pavia to Rome
+        way: road
+        periods: [[725, 1600], [1994, now]]
+        certainty: conjectured
+        stops: [pavia, piacenza, [10.06, 44.87], [9.93, 44.47], [9.88, 44.38], [9.96, 44.11], lucca, [10.88, 43.69], [11.04, 43.47], siena, [11.61, 43.06], [11.99, 42.64], [12.10, 42.42], [12.22, 42.25], rome]
+
+  - id: camino-de-santiago
+    name: Camino de Santiago
+    goods: [cloth, wine, relics, books]
+    note: >-
+      The ways to the shrine of Saint James in Santiago, where pilgrims are recorded from the 9th century. The oldest
+      way comes from Oviedo. In 950 or 951 the bishop of Le Puy leads a large party there from France. By the early 12th
+      century the pilgrimage is well organised, and a guidebook of about 1140 names four roads through France that meet
+      at Puente la Reina. Hospitals along the way take in the poor and the sick. The Black Death, the Reformation and
+      unrest in the 16th century bring decline. It becomes popular again late in the 20th century, and hundreds of
+      thousands now go each year. The goods and most first years are estimates.
+    sources: [{title: "Camino de Santiago (Wikipedia)", url: "https://en.wikipedia.org/wiki/Camino_de_Santiago"}, {title: "French Way (Wikipedia)", url: "https://en.wikipedia.org/wiki/French_Way"}, {title: "Via Podiensis (Wikipedia)", url: "https://en.wikipedia.org/wiki/Via_Podiensis"}]
+    legs:
+      - name: French Way
+        way: road
+        periods: [[950, now]]
+        certainty: certain
+        stops: [ostabat, [-1.24, 43.16], [-1.32, 43.01], [-1.64, 42.82], [-2.03, 42.67], [-2.45, 42.47], [-2.95, 42.44], burgos, [-4.53, 42.34], [-5.57, 42.60], astorga, [-6.60, 42.55], [-7.04, 42.71], [-7.41, 42.78], [-8.02, 42.92], santiago]
+      - name: Original Way from Oviedo
+        way: road
+        periods: [[830, now]]
+        certainty: conjectured
+        stops: [[-5.84, 43.36], [-6.41, 43.34], [-6.88, 43.22], [-7.07, 43.12], [-7.56, 43.01], [-8.02, 42.92], santiago]
+      - name: Aragonese way over the Somport
+        way: road
+        periods: [[1050, now]]
+        certainty: certain
+        stops: [[-0.61, 43.19], [-0.53, 42.80], [-0.55, 42.57], [-1.28, 42.57], [-1.81, 42.67]]
+      - name: From Paris and Tours
+        way: road
+        periods: [[1050, now]]
+        certainty: conjectured
+        stops: [paris, [1.91, 47.90], [0.69, 47.39], [0.34, 46.58], [-0.63, 45.75], bordeaux, [-1.05, 43.71], ostabat]
+      - name: From Vézelay
+        way: road
+        periods: [[1050, now]]
+        certainty: conjectured
+        stops: [[3.75, 47.47], [2.40, 47.08], [1.26, 45.83], [0.72, 45.18], [-0.50, 43.89], ostabat]
+      - name: From Le Puy
+        way: road
+        periods: [[950, now]]
+        certainty: conjectured
+        stops: [[3.88, 45.04], [2.85, 44.52], [2.40, 44.60], [1.44, 44.45], [1.09, 44.10], [0.62, 43.96], [-0.26, 43.65], ostabat]
+      - name: From Arles
+        way: road
+        periods: [[1050, now]]
+        certainty: conjectured
+        stops: [arles, [3.88, 43.61], [3.55, 43.73], [3.32, 43.73], [2.86, 43.69], [2.24, 43.60], [1.82, 43.66], toulouse, [0.59, 43.65], [-0.37, 43.30], [-0.61, 43.19]]
+
+  - id: pilgrims-way
+    name: Pilgrims' Way
+    goods: [wool, tin]
+    note: >-
+      A track along the foot of the North Downs from Winchester to Canterbury. Finds show that people use it between 600
+      and 450 BCE, and it is probably older. After the murder of Thomas Becket pilgrims visit his shrine in Canterbury,
+      until it is destroyed in 1538. How many of them really take this track is debated. Map makers of the 19th century
+      make its name common, though a few older papers use it too. The goods are estimates.
+    sources: [{title: "Pilgrims' Way (Wikipedia)", url: "https://en.wikipedia.org/wiki/Pilgrims'_Way"}]
+    legs:
+      - way: track
+        periods: [[600 BCE, 1538]]
+        certainty: conjectured
+        stops: [[-1.31, 51.06], [-0.97, 51.15], [-0.80, 51.21], [-0.57, 51.23], [-0.32, 51.25], [0.08, 51.28], [0.45, 51.33], [0.72, 51.24], [0.94, 51.19], canterbury]
+
+  - id: st-olavs-way
+    name: Old Kings' Road to Nidaros
+    goods: [furs, iron, dried fish, cloth]
+    note: >-
+      The road from Oslo through the valley of Gudbrandsdalen and over the Dovrefjell mountains to Trondheim, once called
+      Nidaros. Until the Reformation many pilgrims walk to the tomb of Saint Olav, and mountain stations give them food and
+      shelter. In 1733 the king of Denmark and Norway crosses the mountains in a carriage with four horses. People walk it as
+      pilgrims again today. The first year and the stops between the towns are estimates.
+    sources: [{title: "Pilgrim's Route (Wikipedia)", url: "https://en.wikipedia.org/wiki/Pilgrim's_Route"}]
+    legs:
+      - way: road
+        periods: [[1020, now]]
+        certainty: conjectured
+        stops: [[10.75, 59.91], [11.17, 60.30], [11.07, 60.79], [10.47, 61.12], [9.57, 61.77], [9.12, 62.07], [9.54, 62.29], [9.69, 62.59], [10.30, 63.05], [10.40, 63.43]]
+
+  # Rivers of western and central Europe
+  - id: rhine-river
+    name: The Rhine as a waterway
+    goods: [wine, timber, grain, stone, coal, oil]
+    note: >-
+      The Rhine is part of the northern border of the Roman Empire and has carried goods far inland since then. More than
+      forty castles in the gorge below Mainz show how much the trade was worth. A commission of the states along the river,
+      founded in 1815, keeps it open to ships. In the 19th century engineers straighten the upper river. Today some 6,900
+      cargo vessels work on it. The first year is an estimate.
+    sources: [{title: "Rhine (Wikipedia)", url: "https://en.wikipedia.org/wiki/Rhine"}, {title: "Central Commission for Navigation on the Rhine (Wikipedia)", url: "https://en.wikipedia.org/wiki/Central_Commission_for_Navigation_on_the_Rhine"}]
+    legs:
+      - way: river
+        periods: [[100 BCE, now]]
+        certainty: certain
+        stops: [basel, strasbourg, [8.44, 49.32], [8.46, 49.50], mainz, [7.60, 50.36], cologne, [6.73, 51.43], [6.10, 51.85], [5.42, 51.96], [4.48, 51.91], [4.10, 51.98]]
+
+  - id: danube-river
+    name: The Danube as a waterway
+    goods: [grain, salt, wine, timber, iron, oil]
+    note: >-
+      The Danube links southern Germany with the Black Sea. It is long the border of the Roman Empire, and later runs
+      through the lands of Habsburgs and Ottomans. At the Iron Gates it passes a narrow gorge. The Paris conference of
+      1856 sets up the first international rules for free shipping on it. River ships go up to Kelheim. A small canal
+      joins it with the Main and the Rhine from 1846, and a large one since 1992. The goods and the first year are
+      estimates.
+    sources: [{title: "Danube (Wikipedia)", url: "https://en.wikipedia.org/wiki/Danube"}, {title: "Rhine–Main–Danube Canal (Wikipedia)", url: "https://en.wikipedia.org/wiki/Rhine%E2%80%93Main%E2%80%93Danube_Canal"}]
+    legs:
+      - way: river
+        periods: [[100 BCE, now]]
+        certainty: certain
+        stops: [[9.99, 48.40], [11.43, 48.76], [12.10, 49.02], passau, [14.29, 48.31], [16.40, 48.24], [17.10, 48.14], [18.75, 47.79], [19.04, 47.50], [18.95, 46.20], [19.86, 45.25], belgrade, [21.40, 44.75], [22.52, 44.62], [22.88, 43.99], [24.88, 43.70], [25.95, 43.85], [27.27, 44.12], [28.03, 44.35], [27.96, 45.27], [28.80, 45.20], [29.65, 45.15]]
+      - name: Rhine–Main–Danube Canal
+        way: river
+        periods: [[1992, now]]
+        certainty: certain
+        stops: [mainz, [8.68, 50.10], [9.15, 49.97], [9.93, 49.79], [10.23, 50.04], [10.87, 49.91]]
+      - name: Bamberg to Kelheim
+        way: canal
+        periods: [[1992, now]]
+        certainty: certain
+        stops: [[10.87, 49.91], [11.05, 49.72], [11.00, 49.58], [11.03, 49.42], [11.15, 49.20], [11.45, 49.03], [11.68, 48.96], [11.87, 48.91]]
+
+  - id: rhone-river
+    name: The Rhône and Saône as a waterway
+    goods: [wine, oil, salt, grain, silk]
+    note: >-
+      The main way from the Mediterranean into the middle of France since the Greeks and Romans. Greek goods and ideas reach
+      the Celtic peoples along it. The current is strong, and a barge takes three weeks down to the sea. Teams of 50 to 80
+      horses pull trains of boats back up, and at Arles the goods change to other ships. Steamers come in the 19th century.
+      The first year is that of Massalia, the Greek city near its mouth.
+    sources: [{title: "Rhône (Wikipedia)", url: "https://en.wikipedia.org/wiki/Rh%C3%B4ne"}, {title: "Saône (Wikipedia)", url: "https://en.wikipedia.org/wiki/Sa%C3%B4ne"}, {title: "Massalia (Wikipedia)", url: "https://en.wikipedia.org/wiki/Massalia"}]
+    legs:
+      - way: river
+        periods: [[600 BCE, now]]
+        certainty: certain
+        stops: [[4.75, 43.40], arles, [4.80, 43.95], [4.80, 44.90], lyon, [4.83, 46.30], chalon]
+
+  - id: elbe-river
+    name: The Elbe as a waterway
+    goods: [grain, salt, timber, stone, glass, coal]
+    note: >-
+      The Elbe joins Bohemia and Saxony with Hamburg and the North Sea, and ships have always used it as far as Prague,
+      by its branch the Vltava. Much of the trade of the Hanseatic League goes along it. The Treaty of Versailles puts
+      it under an international commission. From 1945 to 1990 the border between the two German states runs along part
+      of it, and West German boats to Hamburg have to pass through East Germany. The goods and the first year are
+      estimates.
+    sources: [{title: "Elbe (Wikipedia)", url: "https://en.wikipedia.org/wiki/Elbe"}]
+    legs:
+      - way: river
+        periods: [[1000, now]]
+        certainty: certain
+        stops: [[14.47, 50.35], [14.03, 50.66], [13.74, 51.06], [12.65, 51.86], [11.65, 52.13], [11.75, 53.00], [10.55, 53.37], hamburg, [9.55, 53.62], [9.30, 53.86]]
+
+  - id: vistula-river
+    name: The Vistula as a waterway
+    goods: [grain, timber, salt, potash, wax]
+    note: >-
+      Salt, timber and grain already go down the Vistula between the 10th and 13th centuries. In the 16th century the grain
+      of Polish estates floats to Gdańsk on barges and rafts, which are often sold there as timber. Gdańsk becomes the
+      richest city of Poland, and most of its exports are grain. The trade peaks in 1618 and is twenty times that of 1491.
+      The end year is an estimate.
+    sources: [{title: "Vistula (Wikipedia)", url: "https://en.wikipedia.org/wiki/Vistula"}]
+    legs:
+      - way: river
+        periods: [[1000, 1800]]
+        certainty: certain
+        stops: [krakow, [21.00, 50.25], [21.75, 50.68], [21.95, 51.42], [21.03, 52.25], [19.70, 52.54], [18.60, 53.01], [18.75, 53.49], [18.80, 54.09], [18.66, 54.36]]
+
+  # The Balkans
+  - id: constantinople-road
+    name: Constantinople road through the Balkans
+    goods: [silk, wool cloth, wax, cattle, enslaved people]
+    note: >-
+      The diagonal road of the Balkans, built by the Romans as the Via Militaris. Serbs call it the imperial road. Under the
+      Ottomans it is the middle arm of their roads and the way of their conquests. Captives of the wars and raids in Hungary are
+      marched away to the markets of Istanbul. From 1889 through trains from Paris run beside it. The goods are estimates. This
+      route shows the time after the Western Roman Empire.
+    sources: [{title: "Via Militaris (Wikipedia)", url: "https://en.wikipedia.org/wiki/Via_Militaris"}, {title: "Louis Werner, Via Egnatia to Rome and Byzantium, AramcoWorld, 2015", url: "https://www.aramcoworld.com/Articles/July-2015/Via-Egnatia-to-Rome-and-Byzantium"}, {title: "Slavery in Hungary (Wikipedia)", url: "https://en.wikipedia.org/wiki/Slavery_in_Hungary"}, {title: "Orient Express (Wikipedia)", url: "https://en.wikipedia.org/wiki/Orient_Express"}]
+    legs:
+      - name: Istanbul to Belgrade
+        way: road
+        periods: [[476, now]]
+        certainty: certain
+        stops: [constantinople, [27.80, 41.16], [27.35, 41.40], edirne, [25.57, 41.94], plovdiv, [23.92, 42.36], sofia, [22.70, 43.02], nis, [21.41, 43.86], [20.93, 44.66], belgrade]
+      - name: Belgrade to Vienna
+        way: road
+        periods: [[1000, 1850]]
+        certainty: conjectured
+        stops: [belgrade, [19.86, 45.25], [18.69, 45.56], [18.68, 45.99], [18.93, 46.97], buda, [18.32, 47.73], [17.64, 47.69], vienna]
+
+  - id: via-egnatia-later
+    name: Via Egnatia after Rome
+    goods: [silk, grain, wine, wool, salt]
+    note: >-
+      The Roman road from the Adriatic to Constantinople decays in the 5th century and is repaired in the 6th. Almost
+      all trade over land between Byzantium and the west goes along it, and crusaders march on it. The Ottomans call it
+      the left arm of their roads and add inns, post stations and new towns, such as Yenice, now Giannitsa. A motorway
+      now runs beside part of it. The goods and the end year are estimates. This route shows the time after the Western
+      Roman Empire.
+    sources: [{title: "Via Egnatia (Wikipedia)", url: "https://en.wikipedia.org/wiki/Via_Egnatia"}, {title: "Louis Werner, Via Egnatia to Rome and Byzantium, AramcoWorld, 2015", url: "https://www.aramcoworld.com/Articles/July-2015/Via-Egnatia-to-Rome-and-Byzantium"}]
+    legs:
+      - way: road
+        periods: [[476, 1900]]
+        certainty: certain
+        stops: [durres, [20.08, 41.11], [20.68, 41.18], [20.80, 41.12], [21.33, 41.03], [22.05, 40.80], [22.52, 40.76], thessaloniki, [23.25, 40.65], [23.45, 40.64], [23.62, 40.66], [23.73, 40.68], [23.80, 40.76], [23.86, 40.82], [24.02, 41.00], [24.29, 41.01], [24.40, 40.94], [25.40, 41.12], [25.88, 40.85], [26.38, 40.92], [27.51, 40.98], [27.95, 41.00], constantinople]
+
+  - id: ottoman-roads
+    name: Ottoman roads of the Balkans
+    goods: [silver, salt, hides, wax, cloth, enslaved people]
+    note: >-
+      The Ottomans speak of three arms of their roads in the Balkans. The right arm runs north towards the Black Sea steppe.
+      From Ragusa, now Dubrovnik, caravans carry salt into Bosnia, and in the 15th century this is the busiest caravan road of
+      the Bosnian kingdom. Silver, wax and hides come back, and so do enslaved people, who are sold over the sea. From 1458
+      Ragusa pays tribute to the sultan and trades freely in his lands. The course of these roads is taken from the towns on
+      them, and most years are estimates.
+    sources: [{title: "Republic of Ragusa (Wikipedia)", url: "https://en.wikipedia.org/wiki/Republic_of_Ragusa"}, {title: "Dubrovnik (Wikipedia)", url: "https://en.wikipedia.org/wiki/Dubrovnik"}, {title: "Via Militaris (Wikipedia)", url: "https://en.wikipedia.org/wiki/Via_Militaris"}, {title: "Louis Werner, Via Egnatia to Rome and Byzantium, AramcoWorld, 2015", url: "https://www.aramcoworld.com/Articles/July-2015/Via-Egnatia-to-Rome-and-Byzantium"}]
+    legs:
+      - name: Right arm to the Danube and the Crimea
+        way: road
+        periods: [[1420, 1878]]
+        certainty: conjectured
+        stops: [constantinople, [28.05, 41.30], [27.22, 41.73], [27.25, 42.70], [27.40, 43.22], [27.83, 43.57], [28.72, 44.90], [28.46, 45.27], [28.85, 45.35], [30.35, 46.18], [30.75, 46.48], [31.95, 46.80], [32.62, 46.64], perekop]
+      - name: Ragusa to Niš
+        way: track
+        periods: [[1350, 1808]]
+        certainty: conjectured
+        stops: [dubrovnik, [18.32, 42.71], [18.78, 43.50], [19.35, 43.35], [20.51, 43.14], [21.33, 43.58], nis]
+      - name: Ragusa to Bosnia
+        way: track
+        periods: [[1180, 1878]]
+        certainty: conjectured
+        stops: [dubrovnik, [17.93, 43.08], [17.81, 43.34], [17.96, 43.65], [18.41, 43.86], [18.18, 43.99]]
+      - name: Thessaloniki to Niš
+        way: road
+        periods: [[1390, now]]
+        certainty: conjectured
+        stops: [thessaloniki, [22.50, 41.15], [21.80, 41.72], [21.43, 42.00], [21.70, 42.38], [21.95, 43.00], nis]
+
+  # The steppe north of the Black Sea
+  - id: caffa-inland
+    name: Roads from Caffa to Moldavia and Poland
+    goods: [spices, silk, furs, fish, wax, enslaved people]
+    note: >-
+      The Genoese buy the port of Caffa in the Crimea in the 13th century. It is an end of the Silk Road and one of the
+      largest slave markets of the Black Sea, first under Genoa and from 1475 under the Ottomans. Suceava, the seat of the
+      princes of Moldavia, lies where trade roads cross, and Kamianets and Lviv are the main places of trade in the region.
+      The way over the steppe, the goods and the years are estimates.
+    sources: [{title: "Feodosia (Wikipedia)", url: "https://en.wikipedia.org/wiki/Feodosia"}, {title: "Lviv (Wikipedia)", url: "https://en.wikipedia.org/wiki/Lviv"}, {title: "Suceava (Wikipedia)", url: "https://en.wikipedia.org/wiki/Suceava"}, {title: "Kamianets-Podilskyi (Wikipedia)", url: "https://en.wikipedia.org/wiki/Kamianets-Podilskyi"}]
+    legs:
+      - name: Caffa to Lviv over the steppe
+        way: track
+        periods: [[1270, 1500]]
+        certainty: hypothetical
+        stops: [caffa, [34.60, 45.35], perekop, [32.62, 46.64], [31.33, 47.57], [30.20, 48.75], [28.47, 49.23], [26.58, 48.68], [25.60, 49.55], lviv]
+      - name: Black Sea to Lviv through Moldavia
+        way: road
+        periods: [[1380, 1700]]
+        certainty: conjectured
+        stops: [[30.35, 46.18], [28.83, 47.02], [27.59, 47.16], [26.26, 47.65], [25.94, 48.29], [24.71, 48.92], lviv]
+
+  - id: crimea-moscow
+    name: Steppe trails from the Crimea to Moscow
+    goods: [horses, silk, furs, enslaved people]
+    note: >-
+      The Muravsky Trail follows the high ground between the Dnieper and the Don from Perekop to Tula, so that riders cross
+      few rivers. It is a trade route, and above all the way of Crimean Tatars and Nogays on slave raids into Russia, 43 of
+      them between 1500 and 1550. Many captives are sold in Caffa. The Izium Trail branches off to the east, and the Black
+      Trail leads to Kyiv and Poland. Lines of Russian forts close the trails, the Izium Trail in the middle of the 17th
+      century. Cossacks later ride the same way against the Crimea.
+    sources: [{title: "Muravsky Trail (Wikipedia)", url: "https://en.wikipedia.org/wiki/Muravsky_Trail"}, {title: "Izium Trail (Wikipedia)", url: "https://en.wikipedia.org/wiki/Izium_Trail"}, {title: "Black Trail (Wikipedia)", url: "https://en.wikipedia.org/wiki/Black_Trail"}, {title: "Feodosia (Wikipedia)", url: "https://en.wikipedia.org/wiki/Feodosia"}]
+    legs:
+      - name: Muravsky Trail
+        way: track
+        periods: [[1480, 1700]]
+        certainty: conjectured
+        stops: [caffa, [34.60, 45.35], perekop, [35.60, 47.30], [36.10, 48.60], [35.90, 49.60], [36.20, 50.50], [36.80, 51.50], [37.40, 52.70], [37.62, 54.19], moscow]
+      - name: Izium Trail
+        way: track
+        periods: [[1500, 1660]]
+        certainty: conjectured
+        stops: [[36.10, 48.60], [37.27, 49.20], [37.65, 49.90], [37.80, 50.80], [37.40, 51.50]]
+      - name: Black Trail
+        way: track
+        periods: [[1480, 1700]]
+        certainty: conjectured
+        stops: [perekop, [32.62, 46.64], [32.20, 47.80], [32.00, 48.80], [31.25, 49.42], [29.30, 49.45], [27.60, 49.60], [25.78, 49.67], lviv]
+
+  # Spain
+  - id: via-de-la-plata
+    name: Vía de la Plata
+    goods: [wool, sheep]
+    note: >-
+      The long way through the west of Spain, from Seville by Mérida and Salamanca to Astorga. The Romans build it, and
+      its name probably comes from an Arabic word for paving. Silver never was its trade. Armies of the medieval
+      kingdoms march on it, Christians from the south walk it to Santiago, and from the 13th century flocks of sheep use
+      parts of it. The motorway A-66 follows it today. This route shows the time after the Western Roman Empire.
+    sources: [{title: "Vía de la Plata (Wikipedia)", url: "https://en.wikipedia.org/wiki/V%C3%ADa_de_la_Plata"}, {title: "La Vía de la Plata, una calzada y mil caminos, Revista de Arte", url: "https://revistadearte.com/exposiciones/la-via-de-la-plata-una-calzada-y-mil-caminos/"}, {title: "Vía de la Plata, Junta de Castilla y León", url: "https://www.jcyl.es/jcyl/patrimoniocultural/GuiaLugaresArqueologicos/interactivos/index.html"}]
+    legs:
+      - way: road
+        periods: [[476, now]]
+        certainty: certain
+        stops: [[-5.99, 37.39], [-6.28, 38.17], [-6.34, 38.92], [-6.37, 39.47], [-6.09, 40.03], [-5.85, 40.32], [-5.66, 40.97], [-5.75, 41.50], [-5.68, 42.00], astorga]
+      - name: To the Bay of Biscay
+        way: road
+        periods: [[900, now]]
+        certainty: conjectured
+        stops: [[-5.68, 42.00], [-5.57, 42.60], [-5.77, 42.98], [-5.84, 43.36], [-5.66, 43.54]]
+
+  - id: spanish-wool
+    name: Wool roads of Castile
+    goods: [wool, sheep, cloth, iron]
+    note: >-
+      The Mesta, the league of Castile's sheep owners, moves its flocks each year between summer pastures in the north and
+      winter pastures in the south, more than 2.5 million sheep around 1500. Broad sheep ways, the cañadas, are protected by
+      law and still are. The king grants the Mesta its rights in 1273, and it is dissolved in 1836. The main wool markets are
+      Burgos, Medina del Campo and Segovia. The line of the sheep way and the road to the ports of the north are estimates.
+    sources: [{title: "Mesta (Wikipedia)", url: "https://en.wikipedia.org/wiki/Mesta"}, {title: "Drovers' road (Wikipedia)", url: "https://en.wikipedia.org/wiki/Drovers'_road"}]
+    legs:
+      - name: Sheep way of León
+        way: track
+        periods: [[1273, 1836]]
+        certainty: conjectured
+        stops: [[-5.05, 42.95], [-4.75, 42.30], [-4.72, 41.65], [-4.12, 40.95], [-4.70, 40.45], [-5.20, 39.95], [-5.88, 39.46], [-6.34, 38.92]]
+      - name: Segovia to Burgos and the coast
+        way: road
+        periods: [[1350, 1800]]
+        certainty: conjectured
+        stops: [[-4.12, 40.95], [-3.69, 41.67], burgos, [-3.68, 42.93], [-3.41, 43.41]]
+
+  # Post and coaches
+  - id: taxis-post
+    name: Imperial post road from Brussels to Italy
+    goods: [letters, money, news]
+    note: >-
+      Maximilian of Austria has the Taxis family set up a post line in 1490 from Mechelen in the Low Countries to Innsbruck.
+      Riders change at stations about 38 kilometres apart. From 1500 its centre is Brussels, and the line runs by Namur,
+      Bastogne, Lieser, Wöllstein, Rheinhausen and Augsburg to Innsbruck and Trento. The family runs the post of the Empire
+      until 1806. The part from Trento to Rome is an estimate.
+    sources: [{title: "Kaiserliche Reichspost (Wikipedia)", url: "https://en.wikipedia.org/wiki/Kaiserliche_Reichspost"}, {title: "Thurn-und-Taxis Post (Wikipedia)", url: "https://en.wikipedia.org/wiki/Thurn-und-Taxis_Post"}]
+    legs:
+      - name: Brussels to Innsbruck
+        way: road
+        periods: [[1490, 1806]]
+        certainty: certain
+        stops: [brussels, [4.87, 50.46], [5.72, 50.00], [7.02, 49.92], [7.96, 49.84], [8.46, 49.27], [9.21, 48.80], [9.99, 48.40], augsburg, [10.90, 47.81], [11.09, 47.49], [11.26, 47.44], innsbruck]
+      - name: Innsbruck to Trento and Verona
+        way: road
+        periods: [[1490, 1806]]
+        certainty: conjectured
+        stops: [innsbruck, brenner, [11.35, 46.50], trento, verona]
+      - name: Verona to Rome
+        way: road
+        periods: [[1490, 1806]]
+        certainty: conjectured
+        stops: [verona, [10.79, 45.16], [11.34, 44.49], [11.25, 43.77], siena, [11.61, 43.06], [11.99, 42.64], [12.10, 42.42], rome]
+
+  - id: great-north-road
+    name: Great North Road and drove roads of Britain
+    goods: [cattle, post, cloth, grain]
+    note: >-
+      The highway from London to York and Edinburgh. The first known stage coach to York runs in 1658 and takes four days, and
+      mail coaches from 1786 are faster. Inns with fresh horses line the road, until the railway ends the coaches in the 1840s.
+      Drovers walk cattle from Wales to London in the early 14th century, and Scottish drovers get a licence in 1359. They
+      mostly use wide tracks of their own. The courses of the drove roads and the first years are estimates. The A1 follows the
+      main road today.
+    sources: [{title: "Great North Road (Great Britain) (Wikipedia)", url: "https://en.wikipedia.org/wiki/Great_North_Road_(Great_Britain)"}, {title: "Drovers' road (Wikipedia)", url: "https://en.wikipedia.org/wiki/Drovers'_road"}]
+    legs:
+      - name: Great North Road
+        way: road
+        periods: [[1200, now]]
+        certainty: certain
+        stops: [london, [-0.20, 51.65], [-0.26, 52.09], [-0.26, 52.37], [-0.48, 52.65], [-0.64, 52.91], [-0.81, 53.08], [-0.94, 53.32], [-1.13, 53.52], [-1.08, 53.96], [-1.43, 54.34], [-1.55, 54.52], [-1.58, 54.78], [-1.61, 54.97], [-1.70, 55.41], [-2.00, 55.77], [-2.52, 56.00], [-3.19, 55.95]]
+      - name: Drove road from Scotland
+        way: track
+        periods: [[1359, 1880]]
+        certainty: conjectured
+        stops: [[-4.22, 57.48], [-4.05, 57.05], [-3.84, 56.37], [-3.79, 56.00], [-3.19, 55.65], [-2.79, 55.42], [-2.94, 54.89], [-2.75, 54.66], [-2.10, 54.08], [-1.55, 53.80], [-1.13, 53.52]]
+      - name: Drove road from Wales
+        way: track
+        periods: [[1250, 1870]]
+        certainty: conjectured
+        stops: [[-4.08, 52.41], [-3.38, 51.95], [-2.72, 52.06], [-2.22, 51.86], [-1.26, 51.75], [-0.75, 51.63], london]
+
+  - id: kings-road-nordic
+    name: King's Road of the North
+    goods: [letters, furs, iron, fish]
+    note: >-
+      The mail road across the kingdoms of the north, from Bergen by Oslo and Stockholm, over the islands of Åland to Turku,
+      and along the coast of Finland to Vyborg. It goes back to the 14th century. The part to Saint Petersburg is younger, as
+      the city is founded in 1703. The way between the main towns is partly estimated.
+    sources: [{title: "King's Road (Finland) (Wikipedia)", url: "https://en.wikipedia.org/wiki/King's_Road_(Finland)"}]
+    legs:
+      - name: Bergen to Stockholm
+        way: road
+        periods: [[1350, now]]
+        certainty: conjectured
+        stops: [[5.40, 60.38], [6.42, 60.63], [7.12, 60.86], [7.85, 61.06], [9.10, 60.98], [10.25, 60.17], [10.75, 59.91], [11.95, 59.85], [13.50, 59.38], [15.21, 59.27], [16.55, 59.61], [18.07, 59.33]]
+      - name: Stockholm to the Åland Sea
+        way: road
+        periods: [[1350, now]]
+        certainty: conjectured
+        stops: [[18.07, 59.33], [18.70, 59.76], [18.82, 60.10]]
+      - name: Over the Åland islands
+        way: sea
+        periods: [[1350, now]]
+        certainty: conjectured
+        stops: [[18.86, 60.10], [19.53, 60.22], [20.25, 60.05], [20.92, 60.20], [21.60, 60.30], [22.22, 60.43]]
+      - name: Turku to Vyborg
+        way: road
+        periods: [[1350, now]]
+        certainty: conjectured
+        stops: [[22.27, 60.45], [23.13, 60.38], [24.03, 60.25], [24.95, 60.24], [25.66, 60.39], [26.95, 60.50], [27.70, 60.55], [28.73, 60.71]]
+      - name: Vyborg to Saint Petersburg
+        way: road
+        periods: [[1703, now]]
+        certainty: conjectured
+        stops: [[28.73, 60.71], st-petersburg]
+
+  # Russia
+  - id: arkhangelsk-route
+    name: Route from Moscow to Arkhangelsk
+    goods: [furs, hemp, timber, wax, wool cloth, silver]
+    note: >-
+      In 1553 the Englishman Richard Chancellor reaches the White Sea and travels on to Moscow. English ships come every year
+      after that, and Dutch ones from the 1560s. In 1584 Ivan IV orders the port that becomes Arkhangelsk. Goods go by land
+      between Moscow and Vologda, and by the Sukhona and the Northern Dvina from there. It is Russia's chief seaport until
+      Saint Petersburg takes its place after 1703. The end year of the river trade is an estimate.
+    sources: [{title: "Vologda (Wikipedia)", url: "https://en.wikipedia.org/wiki/Vologda"}, {title: "Muscovy Company (Wikipedia)", url: "https://en.wikipedia.org/wiki/Muscovy_Company"}, {title: "Northern Dvina (Wikipedia)", url: "https://en.wikipedia.org/wiki/Northern_Dvina"}, {title: "Arkhangelsk (Wikipedia)", url: "https://en.wikipedia.org/wiki/Arkhangelsk"}]
+    legs:
+      - name: Moscow to Vologda
+        way: road
+        periods: [[1553, now]]
+        certainty: certain
+        stops: [moscow, [38.13, 56.31], [38.86, 56.74], [39.42, 57.19], yaroslavl, vologda]
+      - name: Down the Sukhona and the Dvina
+        way: river
+        periods: [[1553, 1900]]
+        certainty: certain
+        stops: [vologda, [40.27, 59.34], [41.19, 59.40], [41.91, 59.56], [42.76, 59.97], [44.50, 60.35], [46.30, 60.76], [46.62, 61.25], [44.60, 62.40], [42.80, 63.00], [41.70, 64.15], [40.50, 64.55]]
+
+  - id: russian-canals
+    name: Waterways from the Volga to Saint Petersburg
+    goods: [grain, iron, timber, flax, oil]
+    note: >-
+      Peter the Great orders a canal at the portage of Vyshny Volochyok in 1703. It opens in 1706 and is the first to
+      join the Volga with the Baltic. It is badly built and decays, until Mikhail Serdyukov takes over in 1719 and
+      builds it anew. Traffic is heaviest between 1814 and 1849. The Mariinsk system of 1810 takes a northern way by the
+      White Lake and Lake Onega and becomes the most popular. The Volga–Baltic Waterway of 1964 follows much of it for
+      ships of up to 5,000 tons. The end year of the first line is an estimate.
+    sources: [{title: "Vyshny Volochyok Waterway (Wikipedia)", url: "https://en.wikipedia.org/wiki/Vyshny_Volochyok_Waterway"}, {title: "Volga–Baltic Waterway (Wikipedia)", url: "https://en.wikipedia.org/wiki/Volga%E2%80%93Baltic_Waterway"}]
+    legs:
+      - name: Vyshny Volochyok Waterway
+        way: river
+        periods: [[1706, 1900]]
+        certainty: certain
+        stops: [tver, [34.96, 57.04], vyshny-volochyok, [34.30, 57.95], [33.91, 58.39], [33.39, 58.81], [32.60, 58.60], [31.55, 58.42], novgorod, [31.90, 59.10], staraya-ladoga, [32.30, 60.12], [31.05, 59.95], st-petersburg]
+      - name: Mariinsk system and Volga–Baltic Waterway
+        way: canal
+        periods: [[1810, now]]
+        certainty: certain
+        stops: [rybinsk, [38.45, 58.45], [38.05, 58.80], [37.90, 59.10], [38.45, 59.22], [38.55, 59.55], [38.20, 59.88], [37.75, 60.12], [37.10, 60.35], [37.08, 60.70], [36.45, 61.00], [36.00, 61.08], [35.48, 61.01], [34.90, 60.83], [34.20, 60.88], [33.55, 60.73], [32.90, 60.55]]
+      - name: Lake Ladoga and Neva
+        way: canal
+        periods: [[1810, now]]
+        certainty: certain
+        stops: [[32.90, 60.55], [32.50, 60.35], [31.90, 60.10], [31.40, 59.98], [31.05, 59.95], [30.75, 59.78], [30.45, 59.85], st-petersburg]
+
+  - id: russian-post-roads
+    name: Post roads of Moscow
+    goods: [post, grain, cloth, tea]
+    note: >-
+      The way from Moscow by Tver to Novgorod, with stations for the state's couriers, is older than Saint Petersburg. Peter
+      the Great orders the road to his new capital, which is built between 1712 and 1746. The road west by Smolensk is the
+      shortest way to Europe, and Napoleon's army flees along it in 1812. A new highway takes its place in 1940. The way west
+      of Smolensk and most first years are estimates.
+    sources: [{title: "M10 highway (Russia) (Wikipedia)", url: "https://en.wikipedia.org/wiki/M10_highway_(Russia)"}, {title: "Old Smolensk Road (Wikipedia)", url: "https://en.wikipedia.org/wiki/Old_Smolensk_Road"}]
+    legs:
+      - name: Moscow to Saint Petersburg
+        way: road
+        periods: [[1712, now]]
+        certainty: certain
+        stops: [moscow, [36.72, 56.33], tver, [34.96, 57.04], vyshny-volochyok, [33.25, 57.98], [32.52, 58.25], novgorod, [31.68, 59.12], [30.88, 59.54], st-petersburg]
+      - name: Old way to Novgorod
+        way: road
+        periods: [[1150, 1712]]
+        certainty: conjectured
+        stops: [moscow, [36.72, 56.33], tver, [34.96, 57.04], vyshny-volochyok, [33.25, 57.98], [32.52, 58.25], novgorod]
+      - name: Old Smolensk Road
+        way: road
+        periods: [[1400, now]]
+        certainty: conjectured
+        stops: [moscow, [36.03, 55.51], [34.30, 55.21], [33.30, 54.92], smolensk]
+      - name: Smolensk to Warsaw
+        way: road
+        periods: [[1500, now]]
+        certainty: conjectured
+        stops: [smolensk, [30.42, 54.51], [28.50, 54.23], [27.56, 53.90], [25.32, 53.13], [23.70, 52.10], [22.27, 52.17], [21.03, 52.25]]
+
+  # Canals of the west
+  - id: french-canals
+    name: Canals of France
+    goods: [grain, wine, coal, wood, salt]
+    note: >-
+      The Briare Canal joins the Loire and the Seine in 1642 and brings grain to Paris. The Canal du Midi, dug by some
+      12,000 workers from 1666 to 1681 under Pierre-Paul Riquet, joins Toulouse with the Mediterranean and carries wheat
+      and wine. From 1857 a canal beside the Garonne leads on towards Bordeaux. The Burgundy Canal links the Yonne, and
+      so Paris, with the Saône from 1832. Railways take much of the traffic from 1857, and freight on the Canal du Midi
+      ends in the 1980s. The canals now mostly serve travellers.
+    sources: [{title: "Canal du Midi (Wikipedia)", url: "https://en.wikipedia.org/wiki/Canal_du_Midi"}, {title: "Briare Canal (Wikipedia)", url: "https://en.wikipedia.org/wiki/Briare_Canal"}, {title: "Canal de Bourgogne (Wikipedia)", url: "https://en.wikipedia.org/wiki/Canal_de_Bourgogne"}]
+    legs:
+      - name: Canal du Midi
+        way: canal
+        periods: [[1681, now]]
+        certainty: certain
+        stops: [toulouse, [1.72, 43.42], [1.96, 43.31], [2.35, 43.22], [2.72, 43.25], [3.00, 43.27], [3.21, 43.34], [3.48, 43.31], [3.65, 43.39]]
+      - name: Garonne
+        way: river
+        periods: [[1681, 1857]]
+        certainty: certain
+        stops: [toulouse, [1.10, 44.05], [0.62, 44.20], [-0.02, 44.58], bordeaux]
+      - name: Garonne Lateral Canal
+        way: canal
+        periods: [[1857, now]]
+        certainty: certain
+        stops: [toulouse, [1.30, 43.83], [1.23, 43.96], [1.09, 44.10], [0.89, 44.11], [0.62, 44.21], [0.30, 44.27], [0.15, 44.45], [-0.15, 44.56]]
+      - name: Lower Garonne
+        way: river
+        periods: [[1857, now]]
+        certainty: certain
+        stops: [[-0.15, 44.56], bordeaux]
+      - name: Yonne and Seine to Paris
+        way: river
+        periods: [[1832, now]]
+        certainty: certain
+        stops: [[3.42, 47.96], [3.28, 48.20], [2.95, 48.39], [2.66, 48.53], [2.45, 48.73], paris]
+      - name: Briare Canal and the Loing to Paris
+        way: canal
+        periods: [[1642, now]]
+        certainty: certain
+        stops: [[2.74, 47.64], [2.80, 47.80], [2.88, 47.94], [2.73, 48.00], [2.70, 48.27], [2.80, 48.38], [2.66, 48.53], [2.45, 48.73], paris]
+      - name: Burgundy Canal
+        way: canal
+        periods: [[1832, now]]
+        certainty: certain
+        stops: [[3.42, 47.96], [3.73, 47.95], [3.97, 47.85], [4.20, 47.68], [4.33, 47.52], [4.55, 47.28], [4.75, 47.23], dijon, [5.26, 47.10]]
+
+  - id: british-canals
+    name: Canals of the Industrial Revolution
+    goods: [coal, pottery, iron, cotton, grain]
+    note: >-
+      Coal, pottery and other heavy goods need cheap transport. The potter Josiah Wedgwood promotes the Trent and Mersey
+      Canal, which is complete in 1777. The Oxford Canal reaches the Thames in 1790, and the Grand Junction gives a
+      straighter line to London in 1805. The Leeds and Liverpool crosses the Pennines and is complete in 1816. Railways later
+      take over most of the goods, and today the canals mostly carry holiday boats.
+    sources: [{title: "Trent and Mersey Canal (Wikipedia)", url: "https://en.wikipedia.org/wiki/Trent_and_Mersey_Canal"}, {title: "Oxford Canal (Wikipedia)", url: "https://en.wikipedia.org/wiki/Oxford_Canal"}, {title: "Grand Junction Canal (Wikipedia)", url: "https://en.wikipedia.org/wiki/Grand_Junction_Canal"}, {title: "Leeds and Liverpool Canal (Wikipedia)", url: "https://en.wikipedia.org/wiki/Leeds_and_Liverpool_Canal"}]
+    legs:
+      - name: Trent and Mersey Canal
+        way: canal
+        periods: [[1777, now]]
+        certainty: certain
+        stops: [[-2.73, 53.33], [-2.52, 53.26], [-2.44, 53.19], [-2.36, 53.09], [-2.20, 53.04], [-2.15, 52.90], [-2.01, 52.78], [-1.80, 52.73], [-1.63, 52.80], [-1.33, 52.87]]
+      - name: Coventry and Oxford canals
+        way: canal
+        periods: [[1790, now]]
+        certainty: certain
+        stops: [[-1.80, 52.73], [-1.69, 52.63], [-1.47, 52.52], [-1.47, 52.46], [-1.25, 52.39], [-1.20, 52.29], [-1.34, 52.24], [-1.33, 52.06], [-1.30, 51.90], [-1.27, 51.75]]
+      - name: Grand Junction Canal
+        way: canal
+        periods: [[1805, now]]
+        certainty: certain
+        stops: [[-1.20, 52.29], [-1.00, 52.22], [-0.85, 52.07], [-0.71, 51.96], [-0.67, 51.80], [-0.47, 51.74], [-0.42, 51.65], [-0.48, 51.55], [-0.31, 51.48], [-0.18, 51.52]]
+      - name: Leeds and Liverpool Canal
+        way: canal
+        periods: [[1816, now]]
+        certainty: certain
+        stops: [[-1.55, 53.79], [-1.84, 53.85], [-2.02, 53.96], [-2.17, 53.91], [-2.24, 53.79], [-2.48, 53.74], [-2.63, 53.55], [-2.82, 53.60], [-2.95, 53.52], [-2.99, 53.41]]
+
+  # Railways
+  - id: orient-express
+    name: Railway from Paris to Istanbul
+    goods: [post, travellers, silk, luxury goods]
+    note: >-
+      This is a railway and not a road. The Orient Express starts in 1883 from Paris to Vienna and Romania, with a ferry and a ship for the last part.
+      From 1889 trains run all the way to Istanbul by Budapest, Belgrade and Sofia, along the old Constantinople road. After the First World War a second line runs through the
+      Simplon Tunnel, Milan and Venice. The last through train from Paris to Istanbul leaves in 1977, but the tracks are still in use.
+    sources: [{title: "Orient Express (Wikipedia)", url: "https://en.wikipedia.org/wiki/Orient_Express"}]
+    legs:
+      - name: Paris to Istanbul
+        way: railway
+        periods: [[1889, now]]
+        certainty: certain
+        stops: [paris, chalons, [6.18, 48.69], strasbourg, [8.40, 49.01], [9.18, 48.78], [9.99, 48.40], augsburg, [11.56, 48.14], [13.05, 47.81], [14.29, 48.31], vienna, [17.64, 47.69], buda, [19.67, 46.10], [19.86, 45.25], belgrade, [21.41, 43.86], nis, sofia, [23.92, 42.36], plovdiv, edirne, [27.80, 41.16], constantinople]
+      - name: Simplon line
+        way: railway
+        periods: [[1919, now]]
+        certainty: certain
+        stops: [paris, dijon, [6.35, 46.72], [6.63, 46.52], martigny, [7.99, 46.32], [8.12, 46.19], [8.29, 46.11], [8.55, 45.90], milan, verona, venice, [13.77, 45.65], [14.51, 46.05], [15.98, 45.81], [18.02, 45.16], belgrade]

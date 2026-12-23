@@ -16,6 +16,16 @@ export interface RoadScene {
   url: (path: string) => string;
   year: number;
   colour: string;
+  /** Trade routes, which are few and show in full from any distance. */
+  routes: boolean;
+  /** The number of the route that matters. The others are paler. */
+  focus: number | null;
+}
+
+/** What the GPU has of an index: the lines for the map from afar, and those close up, one for each box. */
+interface Held {
+  far: (Pieces | null)[];
+  near: (Pieces | 'loading' | 'failed' | null)[];
 }
 
 interface Pieces {
@@ -25,21 +35,23 @@ interface Pieces {
 }
 
 const FLOAT = 4;
+/** Indexes kept on the GPU: as many as a release has. */
+const KEPT = 4;
 /** Where the simple lines of the far file would leave the roads by more than about a pixel, the near ones take over. */
 const NEAR_FROM = 1_200;
 /** Metres per pixel where secondary roads begin to show, and where they show in full. */
 const SECONDARY: [number, number] = [3_200, 1_500];
 /** The light edge that sets a road apart from dark woods and from the colours of states. */
 const EDGE_COLOUR = '#f6ead2';
+/** Trade routes are light lines on a dark edge, so that they stand out from the roads. */
+const ROUTE_EDGE = '#2a1b0a';
 const EDGE = 0.7;
 /** In CSS pixels, for hypothetical roads. */
 const DASHES = [5, 4] as const;
 
 export class RoadLayer {
-  private scene: RoadScene | null = null;
-  private index: RoadIndex | null = null;
-  private far: (Pieces | null)[] = [];
-  private near: (Pieces | 'loading' | 'failed' | null)[] = [];
+  private scenes: readonly RoadScene[] = [];
+  private readonly held = new Map<RoadIndex, Held>();
   private loading = 0;
   private target: { width: number; height: number; texture: WebGLTexture; framebuffer: WebGLFramebuffer } | null = null;
 
@@ -62,17 +74,24 @@ export class RoadLayer {
     return this.loading > 0;
   }
 
-  show(scene: RoadScene | null): void {
-    this.scene = scene;
-    if (!scene || scene.index === this.index) return;
-    for (const held of [...this.far, ...this.near]) if (held !== null && typeof held === 'object') this.drop(held);
-    const { index } = scene;
-    this.index = index;
-    this.far = [];
-    this.near = index.boxes.map(() => null);
-    void this.load<FarRoad[][]>(scene.url(index.far), index, (boxes) => {
-      this.far = boxes.map((roads) => this.upload(roads, index.parts.far));
-    });
+  /** The first scene lies at the bottom. */
+  show(scenes: readonly RoadScene[]): void {
+    this.scenes = scenes;
+    for (const { index, url } of scenes) {
+      if (this.held.has(index)) continue;
+      const held: Held = { far: [], near: index.boxes.map(() => null) };
+      this.held.set(index, held);
+      void this.load<FarRoad[][]>(url(index.far), index, (boxes) => {
+        held.far = boxes.map((roads) => this.upload(roads, index.parts.far));
+      });
+    }
+    // Lines out of their years stay for when the date comes back, but not those of another release.
+    for (const [index, { far, near }] of this.held) {
+      if (this.held.size <= KEPT) break;
+      if (scenes.some((scene) => scene.index === index)) continue;
+      for (const pieces of [...far, ...near]) if (pieces !== null && typeof pieces === 'object') this.drop(pieces);
+      this.held.delete(index);
+    }
   }
 
   private async load<T>(url: string, index: RoadIndex, use: (value: T) => void, lost?: () => void): Promise<void> {
@@ -80,7 +99,7 @@ export class RoadLayer {
     try {
       const value = await json<T>(url);
       // Another release, or a lost context, has made this one useless.
-      if (this.index === index && !this.device.gl.isContextLost()) use(value);
+      if (this.held.has(index) && !this.device.gl.isContextLost()) use(value);
     } catch (error) {
       lost?.();
       this.failed(error);
@@ -94,26 +113,30 @@ export class RoadLayer {
   private wanted(view: View, scene: RoadScene): Pieces[] {
     const { camera, viewport } = view;
     const perPixel = metresPerPixel(view);
-    if (perPixel > NEAR_FROM) return this.far.filter((held) => held !== null);
+    const held = this.held.get(scene.index)!;
+    if (perPixel > NEAR_FROM) return held.far.filter((pieces) => pieces !== null);
     // A leaning camera sees further than one that looks straight down.
     const reach = (Math.hypot(viewport.width, viewport.height) / 2) * perPixel / 1_000 * (camera.tilt ? 4 : 1.2);
     return scene.index.boxes.flatMap(({ box, path }, i) => {
       if (!touches(box, camera, reach)) return [];
-      if (this.near[i] === null) {
-        this.near[i] = 'loading';
+      if (held.near[i] === null) {
+        held.near[i] = 'loading';
         void this.load<FarRoad[]>(scene.url(path), scene.index, (roads) => {
-          this.near[i] = this.upload(roads, scene.index.parts.near);
-        }, () => (this.near[i] = 'failed'));
+          held.near[i] = this.upload(roads, scene.index.parts.near);
+        }, () => (held.near[i] = 'failed'));
       }
-      const near = this.near[i];
-      return (typeof near === 'object' ? near : this.far[i]) ?? [];
+      const near = held.near[i];
+      return (typeof near === 'object' ? near : held.far[i]) ?? [];
     });
   }
 
   /** `place` starts a program for the view, and `quiet` is how strongly lines show: less close to a city. */
   draw(view: View, ratio: number, place: (program: Program) => void, quiet: number): void {
-    const { scene } = this;
-    if (!scene || scene.year < scene.index.first_year || scene.year > scene.index.last_year) return;
+    for (const scene of this.scenes) this.drawScene(scene, view, ratio, place, quiet);
+  }
+
+  private drawScene(scene: RoadScene, view: View, ratio: number, place: (program: Program) => void, quiet: number): void {
+    if (scene.year < scene.index.first_year || scene.year > scene.index.last_year) return;
     const held = this.wanted(view, scene);
     if (held.length === 0) return;
     const { gl } = this.device;
@@ -131,8 +154,11 @@ export class RoadLayer {
     // Roads widen as the map comes closer, from a hair's breadth on the whole globe.
     const widen = Math.min(2.2, Math.max(0.6, (3_000 / perPixel) ** 0.35));
     const secondary = Math.min(1, Math.max(0, (SECONDARY[0] - perPixel) / (SECONDARY[0] - SECONDARY[1])));
-    gl.uniform2f(at('widths'), 1.1 * widen * ratio, 0.65 * widen * ratio);
-    gl.uniform2f(at('strengths'), 1, 0.85 * secondary);
+    // Trade routes are wide enough to follow on the whole globe, and their tracks and rivers show there too.
+    const wide = scene.routes ? 1.1 * Math.max(1, widen) : widen;
+    gl.uniform2f(at('widths'), (scene.routes ? 1.25 : 1.1) * wide * ratio, (scene.routes ? 1 : 0.65) * wide * ratio);
+    gl.uniform2f(at('strengths'), 1, scene.routes ? 1 : 0.85 * secondary);
+    gl.uniform1f(at('focus'), scene.focus === null ? -1 : scene.focus + 1);
     gl.uniform1f(at('edge'), EDGE * Math.min(1, widen) * ratio);
     // Dashes grow in whole steps of two, so they stay put on the ground while the map zooms.
     const perRadian = (focal(view.viewport) * EARTH_RADIUS_M) / view.camera.height;
@@ -140,7 +166,7 @@ export class RoadLayer {
     gl.uniform2f(at('pattern'), DASHES[0] * ratio, DASHES[1] * ratio);
     for (const { array, count } of held) {
       gl.bindVertexArray(array);
-      turns(gl, view, this.road, () => gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, count));
+      turns(gl, view, this.road, () => gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, count), scene.routes);
     }
     gl.blendEquation(gl.FUNC_ADD);
 
@@ -149,7 +175,7 @@ export class RoadLayer {
     gl.useProgram(this.overlay.program);
     this.device.bind('drawn', target.texture);
     gl.uniform4f(this.overlay.at('ink'), ...rgb(scene.colour), 0.95 * quiet);
-    gl.uniform4f(this.overlay.at('edgeInk'), ...rgb(EDGE_COLOUR), 0.55 * quiet);
+    gl.uniform4f(this.overlay.at('edgeInk'), ...rgb(scene.routes ? ROUTE_EDGE : EDGE_COLOUR), (scene.routes ? 0.75 : 0.55) * quiet);
     this.device.fill();
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
   }

@@ -5,10 +5,11 @@ import { useMemo } from 'react';
 import { formatSpan, formatYear } from '../chronology';
 import { countryName, eraLabels, locale, type MessageKey, t } from '../i18n';
 import type { CommanderEntry } from '../regions/timeline';
+import { inUse, type Route } from '../roads/roads';
 import type { Story } from '../state/mapState';
 import { type WarEntry, warsIn } from '../wars/wars';
 import { Picker, type PickerGroup, type PickerOption } from './Picker';
-import { stepCount, warYears } from './words';
+import { goodsOf, routeYears, stepCount, warYears } from './words';
 
 export interface CityChoice {
   id: string;
@@ -32,6 +33,12 @@ interface ExploreProps {
   commanders: readonly CommanderEntry[] | null;
   /** Whether the release has wars, and so countries and commanders to follow. */
   hasWars: boolean;
+  /** Null until the layer of trade routes is on and has loaded. */
+  routes: readonly Route[] | null;
+  /** The id of the one that is shown before the others. */
+  route: string | null;
+  onRoute: (id: string) => void;
+  onLeaveRoute: () => void;
   story: Story | null;
   onOpen: (story: Story) => void;
   onClose: () => void;
@@ -41,7 +48,7 @@ const count = (n: number) => n.toLocaleString(locale);
 const REGIONS = ['europe', 'westernAsia', 'centralAsia', 'southernAsia', 'easternAsia', 'southeastAsia', 'northernAfrica', 'subSaharanAfrica', 'northernAmerica', 'latinAmerica', 'oceania'];
 
 export function Explore(props: ExploreProps) {
-  const { cities, city, onCity, onLeaveCity, wars, onWantWars, year, countries, regions, commanders, hasWars, story, onOpen, onClose } = props;
+  const { cities, city, onCity, onLeaveCity, wars, onWantWars, year, countries, regions, commanders, hasWars, routes, route, onRoute, onLeaveRoute, story, onOpen, onClose } = props;
   const chosen = (kind: Story['kind']) => (story?.kind === kind ? story.id : null);
 
   const cityGroups = useMemo((): PickerGroup[] => [{ options: cities.map(({ id, name, about }) => ({ key: id, text: name, detail: about })) }], [cities]);
@@ -85,6 +92,17 @@ export function Explore(props: ExploreProps) {
     })),
   }]), [commanders]);
 
+  const routeGroups = useMemo((): PickerGroup[] => {
+    const option = (found: Route): PickerOption =>
+      ({ key: found.id, text: found.name, detail: `${routeYears(...found.years)}. ${goodsOf(found)}` });
+    const by = [...(routes ?? [])].sort((a, b) => a.name.localeCompare(b.name, locale));
+    const used = by.filter((found) => inUse(found, year));
+    return [
+      { label: t('exploreInYear', { year: formatYear(year, locale, eraLabels) }), options: used.map(option) },
+      { label: t('exploreOtherRoutes'), options: by.filter((found) => !used.includes(found)).map(option) },
+    ];
+  }, [routes, year]);
+
   const leave = () => onClose();
   return (
     <section className="explore" aria-label={t('explore')}>
@@ -97,6 +115,17 @@ export function Explore(props: ExploreProps) {
           onPick={({ key }) => onCity(key)}
           onClear={onLeaveCity}
           testId="city-picker"
+        />
+      )}
+      {routes && routes.length > 0 && (
+        <Picker
+          label={t('exploreRoute')}
+          placeholder={t('exploreAllRoutes', { count: count(routes.length) })}
+          groups={routeGroups}
+          value={route}
+          onPick={({ key }) => onRoute(key)}
+          onClear={onLeaveRoute}
+          testId="route-picker"
         />
       )}
       <Picker
