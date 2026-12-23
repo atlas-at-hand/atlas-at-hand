@@ -1,0 +1,91 @@
+"""The files of a network of roads for the map. `atlas.derivations.roman_roads` describes them."""
+
+from __future__ import annotations
+
+import json
+import shutil
+from collections import defaultdict
+from dataclasses import dataclass
+from math import floor
+from pathlib import Path
+
+import numpy as np
+import shapely
+
+from atlas.chronology import Era, from_era
+from atlas.importers import itinere
+from atlas.importers.itinere import CERTAINTIES, Segment
+
+# The size of a box in degrees.
+BOX = 5
+# How far a line may leave the source's, and the parts of a degree it is written in.
+@dataclass(frozen=True)
+class Level:
+    tolerance: float
+    parts: int
+
+
+FAR, NEAR = Level(0.015, 1_000), Level(0.0007, 10_000)
+
+@dataclass(frozen=True)
+class Road:
+    segment: Segment
+    first: int
+    last: int
+    # Whether it shows until a modern road took its place.
+    replaced: bool = False
+
+    @property
+    def look(self) -> int:
+        return 2 * CERTAINTIES.index(self.segment.certainty) + itinere.ROADS.index(self.segment.type)
+
+
+def astronomical(year: int | None) -> int | None:
+    """A year as a source writes it, where -312 is 312 BCE."""
+    return None if year is None else from_era(abs(year), Era.BCE if year < 0 else Era.CE)
+
+
+def packed(line: tuple[tuple[float, float], ...], level: Level) -> list[int]:
+    simple = shapely.simplify(shapely.linestrings(line), level.tolerance, preserve_topology=False)
+    points = np.rint(shapely.get_coordinates(simple) * level.parts).astype(int)
+    steps = np.diff(points, axis=0)
+    # Points that round to the same place are one.
+    steps = steps[steps.any(axis=1)]
+    return [*points[0].tolist(), *steps.ravel().tolist()]
+
+
+def write_roads(id: str, kept: list[Road], places: dict[int, np.ndarray], release_root: Path) -> tuple[int, int]:
+    """The files of some roads in the folder `id` of a release. Gives the first and the last year that any of them shows."""
+    folder = release_root / id
+    shutil.rmtree(folder, ignore_errors=True)
+    boxes: dict[tuple[int, int], list[Road]] = defaultdict(list)
+    for road in kept:
+        lon, lat = places[road.segment.id]
+        boxes[floor(lon / BOX) * BOX, floor(lat / BOX) * BOX].append(road)
+    entries, far = [], []
+    for (west, south), inside in sorted(boxes.items()):
+        # The map draws later roads over earlier ones: the surest last, and main roads over secondary ones.
+        inside.sort(key=lambda road: (-road.look, road.segment.id))
+        lines = shapely.multilinestrings([shapely.linestrings(road.segment.line) for road in inside])
+        low_x, low_y, high_x, high_y = shapely.bounds(lines)
+        name = f"{west}_{south}"
+        entries.append({
+            "box": [floor(low_x * 100) / 100, floor(low_y * 100) / 100, -floor(-high_x * 100) / 100, -floor(-high_y * 100) / 100],
+            "path": f"{id}/near/{name}.json",
+        })
+        far.append([[road.look, road.first, road.last, packed(road.segment.line, FAR)] for road in inside])
+        write_json(folder / "near" / f"{name}.json", [
+            [road.look, road.first, road.last, packed(road.segment.line, NEAR), road.segment.name, road.segment.itinerary,
+             astronomical(road.segment.start), astronomical(road.segment.end), road.segment.bibliography, int(road.replaced)] for road in inside])
+    first_year, last_year = min(road.first for road in kept), max(road.last for road in kept)
+    write_json(folder / "far.json", far)
+    write_json(folder / "index.json", {
+        "first_year": first_year, "last_year": last_year, "far": f"{id}/far.json",
+        "parts": {"far": FAR.parts, "near": NEAR.parts}, "boxes": entries,
+    })
+    return first_year, last_year
+
+
+def write_json(path: Path, value: object) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":")))

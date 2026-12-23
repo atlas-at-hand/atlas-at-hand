@@ -31,8 +31,8 @@ from pydantic import Field, ValidationError, model_validator
 
 from atlas import way
 from atlas.catalogue import LegendEntry, Uncertainty, VectorSet, build_catalogue, write_vectors
-from atlas.derivations import common, roman_roads
-from atlas.derivations.roman_roads import FAR, NEAR, packed
+from atlas.derivations import common
+from atlas.derivations.road_files import FAR, NEAR, Level, packed, write_json
 from atlas.handwritten import Id, Point, Source, Strict, Text, Year, missing_articles
 from atlas.importers.itinere import CERTAINTIES
 from atlas.paths import REPO, data_dir
@@ -185,8 +185,10 @@ def _course(item: tuple[Leg, dict[str, Place]]) -> way.Line:
     return course(*item)
 
 
-def _line(points: way.Line, level: roman_roads.Level) -> list[int]:
-    return packed(tuple(points), level)
+def _line(points: way.Line, level: Level) -> list[int]:
+    """The line as whole numbers, in pieces of a degree at most, so that a long one follows the globe."""
+    simple = shapely.simplify(shapely.linestrings(points), level.tolerance)
+    return packed(tuple(map(tuple, shapely.get_coordinates(shapely.segmentize(simple, 1)))), Level(0, level.parts))
 
 
 def routes(record: SourceRecord, _files, data: Path, release: str) -> list[VectorSet]:
@@ -209,7 +211,7 @@ def routes(record: SourceRecord, _files, data: Path, release: str) -> list[Vecto
             "years": [min(p[0] for leg, _ in mine for p in leg.periods), max(p[1] for leg, _ in mine for p in leg.periods)],
             "box": [round(float(v), 2) for v in box],
         })
-    roman_roads._write(folder / "routes.json", told)
+    write_json(folder / "routes.json", told)
     products = []
     for name, label, colour, ways in (("land", "Route over land or along a river", LAND_COLOUR, ("road", "track", "river")), ("sea", "Sea route", SEA_COLOUR, ("sea",))):
         rows = [(2 * CERTAINTIES.index(leg.certainty) + (0 if leg.way in ("road", "sea") else 1), first, last, line, number, leg.name, leg.way)
@@ -217,10 +219,10 @@ def routes(record: SourceRecord, _files, data: Path, release: str) -> list[Vecto
         if not rows:
             continue
         rows.sort(key=lambda row: -row[0])
-        roman_roads._write(folder / name / "far.json", [[[look, a, b, _line(line, FAR)] for look, a, b, line, *_ in rows]])
-        roman_roads._write(folder / name / "near.json", [[look, a, b, _line(line, NEAR), *rest] for look, a, b, line, *rest in rows])
+        write_json(folder / name / "far.json", [[[look, a, b, _line(line, FAR)] for look, a, b, line, *_ in rows]])
+        write_json(folder / name / "near.json", [[look, a, b, _line(line, NEAR), *rest] for look, a, b, line, *rest in rows])
         first_year, last_year = min(row[1] for row in rows), max(row[2] for row in rows)
-        roman_roads._write(folder / name / "index.json", {
+        write_json(folder / name / "index.json", {
             "first_year": first_year, "last_year": last_year, "far": f"{SOURCE_ID}/{name}/far.json", "parts": {"far": FAR.parts, "near": NEAR.parts},
             "boxes": [{"box": [-180, -90, 180, 90], "path": f"{SOURCE_ID}/{name}/near.json"}], "routes": f"{SOURCE_ID}/routes.json",
         })

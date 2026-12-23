@@ -1,4 +1,5 @@
-# When Roman roads went out of use, region by region, for the roads whose source gives no end.
+# When old roads went out of use, region by region, for the roads whose source gives no end: the Roman ones, and those of
+# Viabundus in northern Europe, which take only `replaced`.
 #
 # given_up: from when to when roads that nothing follows today were given up. The less of a road lies under a road of
 #   today, the earlier in this span it goes.
@@ -7,7 +8,7 @@
 # These years are estimates for a whole region. Correct them, and give the work that says so under `sources`. An empty
 # list means that nobody has looked for one yet.
 # note: says which of the years are guesses.
-# countries: numbers of ISO 3166. Every country with Roman roads belongs to one region.
+# countries: numbers of ISO 3166. Every country with such roads belongs to one region.
 
 regions:
   - name: Britain
@@ -94,3 +95,17 @@ regions:
     note: Wheels gave way to camels. The exact years are guesses, the second span from when France took Algiers in 1830.
     sources:
       - Bulliet (2023), Camel Caravans as a Mode of Production in Postclassical Afro-Eurasia, Historia Crítica 89, doi:10.7440/histcrit89.2023.09
+
+  - name: Scandinavia and Finland
+    countries: [208, 752, 246, 578]
+    given_up: [1000, 1700]
+    replaced: [1764, 1900]
+    note: Denmark began to build engineered roads in the 1760s. The other years are guesses. The first span is for older roads than the atlas has here.
+    sources: []
+
+  - name: Poland and the eastern Baltic
+    countries: [616, 440, 428, 233, 112]
+    given_up: [1000, 1700]
+    replaced: [1790, 1930]
+    note: Both spans are guesses.
+    sources: []

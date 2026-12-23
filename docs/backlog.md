@@ -6,7 +6,7 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 
 ## Priority 1: now
 
-- [ ] **Slim the old releases** to free about 6.5 GB (`atlas thin`, in the skill `release`). With the owner's yes to the numbers.
+- [ ] **Trade routes and roads,** then **human groups and migrations from 20,000 BCE** (2 and 5 below), at the owner's word on 2026-12-23. Being built.
 
 ## Priority 2: the content
 
