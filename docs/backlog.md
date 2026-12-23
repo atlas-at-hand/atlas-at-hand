@@ -6,15 +6,15 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 
 ## Priority 1: now
 
-- [ ] **Trade routes and roads,** then **human groups and migrations from 20,000 BCE** (2 and 5 below), at the owner's word on 2026-12-23. Being built.
+Nothing is being worked on. The owner chooses what comes next.
 
 ## Priority 2: the content
 
 1. [ ] **The 500 most iconic cities,** each with its history. 120 exist. First step: a list of 500 for the owner to approve.
-2. [ ] **All trade routes and roads in history.** The Roman roads, Viabundus (northern Europe) and the great trade routes are there. Missing: the local roads of the rest of the world, roads and railways of modern times (GRIP4 has today's), and sources for the years in `content/roads/end_of_use.yaml`, many of which are guesses. *Suggested next:* a route in the link, so that it can be shared.
+2. [ ] **All trade routes and roads in history.** The Roman roads, Viabundus (northern Europe) and the great trade routes are there. Missing: the local roads of the rest of the world, roads and railways of modern times (GRIP4 has today's), sources for the years in `content/roads/end_of_use.yaml`, many of which are guesses, and sources for the goods of many routes. Look at the note on Gulf oil at each release, since it speaks of the Strait of Hormuz as it is in December 2026. *Suggested next:* a route in the link, so that it can be shared.
 3. [ ] **Every battle, siege and sea battle as its own sequence,** like Lützen and Waterloo. World at War lists 5,617, and 15 have a site of their own. First step: one way of writing happenings and one player for battles, events and voyages ("Everything is written once" in the plan), then those 15.
 4. [ ] **Events,** a new category played out like a battle: the Ides of March, the Peasants' Revolt, the flight of the French king and queen, Jack the Ripper, Pompeii and more. The Ides of March in 3D Rome comes first, since the city is there.
-5. [ ] **Human groups and migrations from 20,000 BCE.** A first draft is there, with inferred migrations drawn unlike written ones. Missing: a check by people who know each region, more groups where the map is bare, and finding a group through the search. *Suggested place.*
+5. [ ] **Human groups and migrations from 20,000 BCE.** A first draft is there, 356 groups and 101 migrations compared with their sources, with inferred migrations drawn unlike written ones. Missing: sources better than an encyclopedia for many of them, a check by people who know each region, more groups where the map is bare, and finding a group through the search. *Suggested place.*
 6. [ ] **Rivers and other physical geography as they changed over the millennia.** Today rivers begin in 3000 BCE, nearly all on their modern courses. The map should show older courses, deltas that grew, lakes that came and went, such as those dammed by ice, and rivers on land that the sea has since covered. Coasts, ice, the green Sahara, dams and some shrunken lakes change already. *Suggested place.*
 
 7. [ ] **Explorations through world history,** the biggest first, and then the lesser known. Each shows the route as it went on, its ships and people, where it stopped and what it met. *Suggested place, and suggested order:*
