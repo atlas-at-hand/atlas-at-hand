@@ -1011,6 +1011,15 @@ of houses built after 1935 from GHS-BUILT-H R2023A (European Commission, Joint
 Research Centre, CC BY 4.0), all changed. The texts, landmarks and outlines in
 `content/siena/` are the atlas's own.
 
+The houses, streets, shores, walls and trees of Genoa (`genoa/` in a release)
+are derived from OpenStreetMap, under the Open Database License, and so are
+these. The heights of the ground come from TINITALY 1.1 (INGV, CC BY 4.0), the
+ages of many of today's houses from Istat's census of 2011 (CC BY 4.0), and the
+heights and some years of houses built after 1935 from GHS-BUILT-H and
+GHS-BUILT-S R2023A (European Commission, Joint Research Centre, CC BY 4.0), all
+changed. The texts, landmarks and
+outlines in `content/genoa/` are the atlas's own.
+
 The houses, streets, shores and trees of Tunis and Carthage (`tunis/` in a
 release) are derived from OpenStreetMap and from the buildings of the Overture
 Maps Foundation, which joins data of OpenStreetMap, Microsoft and Google. Both

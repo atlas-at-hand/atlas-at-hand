@@ -59,6 +59,9 @@ const LIMEWASH = some('#f1ede3', '#ebe5d8', '#f3efe6', '#e6c46e', '#e2bb62', '#e
 const style = (wall: Material, a: number, b: number, walls: Colour[], more: Partial<Style> = {}): Style =>
   ({ wall, a, b, walls, roof: MATERIAL.tiles, roofs: TILES, flats: TERRACES, tiled: 0, ...more });
 
+/** Slabs of the grey slate of Lavagna. */
+const SLATES = some('#7d8083', '#73777b', '#888a8b', '#6b7075', '#8f8f8c');
+
 /** In the order of KINDS in buildings.py. */
 const STYLES: Style[] = [
   // hut, house, insula, brick, domus
@@ -242,6 +245,12 @@ const STYLES: Style[] = [
   style(MATERIAL.windows, 3.6, 3.4, some('#a8684c', '#b07556', '#9c5e45', '#b98566', '#a56f54', '#c39a78'), { tiled: 100, roofs: some('#9f6048', '#94573f', '#aa6c52', '#8b5340') }),
   style(MATERIAL.windows, 3, 3.7, some('#e0bf74', '#d9b56a', '#e6cc8f', '#dcc79c', '#d2ab6c', '#cfc2a4', '#e3d2a8', '#c9a878', '#d8cdb6'),
     { tiled: 100, roofs: some('#a5644a', '#9a5b43', '#af7056', '#8f5540', '#a87058') }),
+  // genoese, genoese_stone (the tall plastered houses of Genoa in ochre, pink, red and straw with green shutters, and the older ones of
+  // grey stone and brick, all under slabs of grey slate)
+  style(MATERIAL.windows, 3.1, 3.7, some('#d9a566', '#d8957a', '#c9785c', '#e3c48c', '#dcae78', '#cf8a68', '#e6d3a8', '#d6b98a', '#e0a98c', '#bf7a5e', '#ddc9a0'),
+    { tiled: 90, roofs: SLATES, flats: some('#b9aa98', '#a89c8e', '#c2b4a2', '#ad8f7c') }),
+  style(MATERIAL.windows, 3.3, 3.4, some('#a39c8e', '#b0a693', '#968f82', '#b89a7c', '#a88468', '#bdb29c', '#9c8a76'),
+    { tiled: 94, roofs: SLATES, flats: some('#a79d8f', '#9a9186') }),
 ];
 
 /** Bytes of a wall, of a corner of a roof, of a tree, and of a house drawn as a block. */

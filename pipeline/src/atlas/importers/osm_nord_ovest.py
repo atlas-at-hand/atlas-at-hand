@@ -1,4 +1,4 @@
-"""Today's Milan from OpenStreetMap (osm.py reads it)."""
+"""Today's Milan and Genoa from OpenStreetMap (osm.py reads it)."""
 
 from atlas.fetch import Download
 

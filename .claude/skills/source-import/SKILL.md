@@ -697,6 +697,11 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The census of Lombardy shares its table of counts with Lazio's and has its own shapes (`R03_11_WGS84.zip`, region 3). Milan reads the sections of every commune that its square touches. The ground needs the TINITALY tile `w50050`.
 - The topographic database of the Comune di Milano (dati.comune.milano.it, CC BY 4.0) has 214,233 volumes of buildings with their height above the ground, only inside the commune. A building is several volumes, such as its wings and its stairs. A few heights are 2 metres or less, which are errors or steps, so Milan leaves them out. The shapes are in EPSG:7791 (UTM 32), and the heights are in a table of their own that joins on the volume's number (`importers/milan_dbt.py`).
 
+### istat-census-2011-liguria
+
+- The census of Liguria shares its table of counts with Lazio's and has its own shapes (region 7). Genoa's ground needs the TINITALY tiles `w49045` and `w49050`.
+- The region's own terrain of 5 metres is tagged as open data in its INSPIRE records, but they name no licence, so Genoa does not use it.
+
 ### openstreetmap-nepal-2026
 
 - The whole country from Geofabrik, as it was on 1 January 2026, 0.41 GB. Kathmandu Living Labs, the Humanitarian OpenStreetMap Team and many others drew nearly every house of the valley: 428,620 buildings in the 26 km square, so `derivations/kathmandu/modern.py` leaves out small unnamed outlines farther than 5, 7 and 9.5 km from the middle to keep the folder at 20 MB. Of the 901,438 buildings in the box that is read, 37,202 have `building:levels`, 10,109 a `start_date` and 559 a `height`, so heights come from GHSL for most.

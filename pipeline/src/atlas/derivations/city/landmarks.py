@@ -109,7 +109,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "dom", "romanik", "torburg", "ratsturm", "schraegseil", "kranhaus",
          "treasury", "peripteros", "votive", "exvoto", "stadion", "castalia", "grotto",
          "tyrian",
-         "duomo", "castello", "galleria", "velasca", "sansiro", "bosco", "lorenzo", "lombarda", "broletto", "pirellone", "caselli", "colonne"}
+         "duomo", "castello", "galleria", "velasca", "sansiro", "bosco", "lorenzo", "lombarda", "broletto", "pirellone", "caselli", "colonne",
+         "lanterna", "sanlorenzo", "ligure", "soprana", "bigo", "bolla", "matitone", "morandi", "scafo", "flyover", "gantries", "ferraris"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -152,7 +153,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "dom", "romanik", "torburg", "kranhaus",
          "treasury", "peripteros", "stadion",
          "tyrian",
-         "castello", "galleria", "sansiro", "lorenzo"}
+         "castello", "galleria", "sansiro", "lorenzo",
+         "sanlorenzo", "ligure", "ferraris"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -310,7 +312,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
     if kind in ("circus", "colonnade"):
         return place.rectangle(x, y, shape["width"], shape["length"], turn)
     if kind in ("pyramid", "tower", "lattice", "clock", "pinnacled", "cased", "kremlin", "belfry", "gojunoto", "campanario",
-                "campanile", "giotto", "chaukhandi", "storeyed", "mangia", "bentpyramid", "heap", "ratsturm"):
+                "campanile", "giotto", "chaukhandi", "storeyed", "mangia", "bentpyramid", "heap", "ratsturm", "lanterna"):
         # A gate of two towers stands across the way.
         return place.rectangle(x, y, shape["side"] + shape.get("pair", 0), shape["side"], turn)
     if kind == "horns":
@@ -475,7 +477,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         ring = shapely.Polygon([(x + t[0], y + t[1]) for t in shape["towers"]])
         # One with a `town` in it takes no more than its walls.
         return shapely.union_all([ring.exterior.buffer(4) if shape.get("town") else ring, *(shapely.Point(x + t[0], y + t[1]).buffer(t[2] / 2) for t in shape["towers"])])
-    if kind in ("hanging", "bascule", "barrier", "wheel", "noria", "cantilever", "shopbridge", "bowstring", "trussed", "deckarch", "schraegseil"):
+    if kind in ("hanging", "bascule", "barrier", "wheel", "noria", "cantilever", "shopbridge", "bowstring", "trussed", "deckarch", "schraegseil", "morandi", "scafo"):
         # The towers stand in the water or beside it, and the road runs high over the houses.
         return shapely.Point(x, y).buffer(2)
     if kind == "kerk" and shape.get("tower"):
@@ -493,6 +495,15 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
     if kind == "turrets":
         # They stand on a wall, which takes the land.
         return shapely.Point(x, y).buffer(2)
+    if kind == "flyover":
+        # The road runs on posts over streets and quays, and takes a narrow strip from the houses.
+        return shapely.LineString([(x + px, y + py) for px, py in shape["path"]]).buffer(shape["width"] / 2, cap_style="flat")
+    if kind == "bigo":
+        return shapely.Point(x, y).buffer(shape["reach"] * 0.3)
+    if kind in ("bolla", "matitone"):
+        return shapely.Point(x, y).buffer(shape["diameter"] / 2 + 2)
+    if kind == "gantries":
+        return place.rectangle(*_ahead(x, y, turn, -shape["height"] * 0.21), (shape["count"] - 1) * shape["spacing"] + shape["height"] * 0.4, shape["height"] * 0.42, turn)
     if kind == "teak":
         return shapely.LineString([(x + px, y + py) for px, py in shape["path"]]).buffer(shape["width"], cap_style="flat")
     if kind in ("kaunghmu", "meru"):
@@ -765,7 +776,8 @@ def top(shape: dict) -> float:
     highs += [shape[key].get("height", shape[key].get("top", 0)) for key in ("minaret", "pyramid") if isinstance(shape.get(key), dict)]
     # Minarets and towers given by their height only, as in Delhi.
     highs += [shape[key] for key in ("minarets", "towers", "corners") if isinstance(shape.get(key), (int, float))]
-    if isinstance(shape.get("towers"), list):
+    # The towers of Morandi's viaduct are places along it.
+    if isinstance(shape.get("towers"), list) and shape["kind"] != "morandi":
         highs += [t if shape["kind"] == "cathedral" else t[3] if shape["kind"] in ("fort", "khmer", "arg", "turrets") else t["height"] for t in shape["towers"]]
     if shape["kind"] == "cathedral":
         highs += [shape.get("spire", 0), shape.get("crossing", 0)]
@@ -882,7 +894,7 @@ def placed(shape: dict, x: float, y: float, outline: BaseGeometry | None = None,
         if any(abs(p["at"][0] - city.lat) < 0.5 and abs(p["at"][1] - city.lon) < 0.5 for key in ("towers", "domes", "minarets") for p in shape.get(key, []) if "at" in p):
             raise ValueError(f"{of}: write the parts of an outline in metres east and north of its place, not as [latitude, longitude]")
     out = _placed(shape, x, y, outline)
-    if (far := reach(out)) > near:
+    if (far := reach(out)) > (near * 5 if shape["kind"] == "flyover" else near):
         raise ValueError(f"{of}: a part of its {shape['kind']} lies {far:,.0f} m from its place; write each as [latitude, longitude]")
     return out
 
@@ -892,7 +904,7 @@ def reach(shape: dict) -> float:
     kind = shape["kind"]
     if kind in ("fort", "turrets"):
         points = [t[:2] for t in shape["towers"]]
-    elif kind in ("bazaar", "teak"):
+    elif kind in ("bazaar", "teak", "flyover"):
         points = shape["path"]
     elif kind == "facade":
         points = [p["at"] for key in ("spires", "domes") for p in shape.get(key, [])] + ([shape["portico"]["at"]] if "portico" in shape else [])
@@ -925,7 +937,7 @@ def _placed(shape: dict, x: float, y: float, outline: BaseGeometry | None) -> di
         sx, sy = place.spot(stair["at"]) if stair else (x, y)
         return {**shape, "trace": ring(shape["trace"]), "steps": [{**s, "trace": ring(s["trace"])} for s in shape.get("steps", [])],
                 **({"stair": {**stair, "at": [round(float(sx - x), 1), round(float(sy - y), 1)]}} if stair else {})}
-    if shape["kind"] in ("bazaar", "teak", "crag", "sphinxes"):
+    if shape["kind"] in ("bazaar", "teak", "crag", "sphinxes", "flyover"):
         return {**shape, "path": [[round(px - x, 1), round(py - y, 1)] for px, py in (place.spot(p) for p in shape["path"])]}
     if shape["kind"] == "facade":
         def moved(part: dict) -> dict:

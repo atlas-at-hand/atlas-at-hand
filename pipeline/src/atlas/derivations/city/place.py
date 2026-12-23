@@ -583,6 +583,11 @@ TYRE = City("tyre", 33.2600, 35.2150, first=-2749)
 # the fair at Rho in the west on the rest. The plain falls from about 170 m in the north to 95 m in the south.
 MILAN = City("milan", 45.4700, 9.1850, first=-589, low=60.0, base=120.0)
 
+# On the hill of Castelletto above the old port, so that the harbour, the old town and the New Walls lie on the finer ground, and Sestri
+# Ponente with the airport and the port of Pra' in the west, the valley of the Polcevera to Pontedecimo, the forts on the ridges up to 670 m,
+# Staglieno in the valley of the Bisagno, Quarto and Nervi in the east on the rest. Half of the square is the sea.
+GENOA = City("genoa", 44.4180, 8.9230, first=-799)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
