@@ -19,7 +19,7 @@ routes:
       - {title: "Silk Road (Wikipedia)", url: "https://en.wikipedia.org/wiki/Silk_Road"}
     legs:
       - name: Hexi Corridor      # optional
-        way: road                # road: built or kept by a state. track: caravans, herders, porters. river. canal. sea
+        way: road                # road: built or kept by a state. track: caravans, herders, porters. railway. river. canal. sea
         periods: [[130 BCE, 23], [73, 150], [640, 760]]   # when it was in use. "now" for today
         certainty: conjectured   # certain: the way itself is known. conjectured: the stops are known. hypothetical: only that there was trade
         stops: [chang-an, [103.8, 36.06], dunhuang]       # ids of places, or points the way passes

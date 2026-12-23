@@ -1,0 +1,947 @@
+# Trade routes and long roads over land in Africa and Arabia. The sea lanes of their coasts are in seas.yaml.
+places:
+  # Arabia and the Levant
+  sumhuram: {name: Sumhuram (Khor Rori), at: [54.43, 17.04]}
+  qana: {name: Qana (Bir Ali), at: [48.33, 14.02]}
+  shabwa: {name: Shabwa, at: [47.02, 15.37]}
+  marib: {name: Marib, at: [45.34, 15.43]}
+  najran: {name: Najran, at: [44.16, 17.5]}
+  medina: {name: Medina, at: [39.61, 24.47]}
+  mecca: {name: Mecca, at: [39.83, 21.42]}
+  hegra: {name: Hegra, at: [37.96, 26.8]}
+  tabuk: {name: Tabuk, at: [36.57, 28.39]}
+  petra: {name: Petra, at: [35.46, 30.32]}
+  gaza: {name: Gaza, at: [34.45, 31.51]}
+  damascus: {name: Damascus, at: [36.3, 33.51]}
+  gerrha: {name: Gerrha (perhaps Hofuf), at: [49.6, 25.38]}
+  sanaa: {name: Sanaa, at: [44.2, 15.35]}
+  # Egypt and the Nile
+  cairo: {name: Cairo, at: [31.26, 30.04]}
+  memphis: {name: Memphis, at: [31.26, 29.85]}
+  asyut: {name: Asyut, at: [31.18, 27.18]}
+  coptos: {name: Coptos (Qift), at: [32.82, 25.99]}
+  aswan: {name: Aswan, at: [32.89, 24.08]}
+  berenike: {name: Berenike, at: [35.47, 23.91]}
+  myos-hormos: {name: Myos Hormos (Quseir al-Qadim), at: [34.23, 26.15]}
+  kharga: {name: Kharga, at: [30.55, 25.44]}
+  dakhla: {name: Dakhla (Balat), at: [29.27, 25.56]}
+  siwa: {name: Siwa, at: [25.52, 29.2]}
+  dongola: {name: Old Dongola, at: [30.74, 18.22]}
+  abu-hamed: {name: Abu Hamed, at: [33.32, 19.53]}
+  berber: {name: Berber, at: [33.98, 18.03]}
+  shendi: {name: Shendi, at: [33.43, 16.7]}
+  sennar: {name: Sennar, at: [33.6, 13.55]}
+  khartoum: {name: Khartoum, at: [32.5, 15.62]}
+  # Ethiopia and the Horn
+  adulis: {name: Adulis, at: [39.66, 15.26]}
+  massawa: {name: Massawa, at: [39.44, 15.61]}
+  aksum: {name: Aksum, at: [38.72, 14.13]}
+  gondar: {name: Gondar, at: [37.47, 12.61]}
+  harar: {name: Harar, at: [42.13, 9.31]}
+  mokha: {name: Mokha, at: [43.25, 13.32]}
+  # Sahara and West Africa
+  tripoli: {name: Tripoli, at: [13.19, 32.88]}
+  ghadames: {name: Ghadames, at: [9.5, 30.13]}
+  ghat: {name: Ghat, at: [10.18, 24.96]}
+  garama: {name: Garama (Germa), at: [13.06, 26.55]}
+  murzuk: {name: Murzuk, at: [13.92, 25.91]}
+  awjila: {name: Awjila, at: [21.29, 29.11]}
+  bilma: {name: Bilma, at: [12.92, 18.69]}
+  agadez: {name: Agadez, at: [7.99, 16.97]}
+  kano: {name: Kano, at: [8.52, 12.0]}
+  gao: {name: Gao, at: [-0.04, 16.27]}
+  tadmekka: {name: Tadmekka (Essouk), at: [1.13, 18.78]}
+  timbuktu: {name: Timbuktu, at: [-3.0, 16.77]}
+  djenne: {name: Djenné, at: [-4.55, 13.91]}
+  walata: {name: Oualata, at: [-7.03, 17.3]}
+  koumbi: {name: Koumbi Saleh, at: [-7.97, 15.77]}
+  aoudaghost: {name: Aoudaghost, at: [-10.41, 17.42]}
+  sijilmasa: {name: Sijilmasa, at: [-4.28, 31.28]}
+  taghaza: {name: Taghaza, at: [-4.99, 23.6]}
+  taoudenni: {name: Taoudenni, at: [-3.98, 22.67]}
+  araouane: {name: Araouane, at: [-3.53, 18.9]}
+  kumasi: {name: Kumasi, at: [-1.62, 6.69]}
+  begho: {name: Begho, at: [-2.47, 7.85]}
+  salaga: {name: Salaga, at: [-0.52, 8.55]}
+  cape-coast: {name: Elmina and Cape Coast, at: [-1.3, 5.12]}
+  # Central, East and southern Africa
+  luanda: {name: Luanda, at: [13.24, -8.82]}
+  mbanza-kongo: {name: Mbanza Kongo, at: [14.24, -6.27]}
+  malebo: {name: Malebo Pool, at: [15.35, -4.3]}
+  kasanje: {name: Kasanje, at: [17.75, -9.6]}
+  musumba: {name: Musumba, at: [22.7, -8.5]}
+  kazembe: {name: Kazembe, at: [28.75, -9.8]}
+  tete: {name: Tete, at: [33.59, -16.16]}
+  tabora: {name: Tabora, at: [32.8, -5.03]}
+  ujiji: {name: Ujiji, at: [29.68, -4.92]}
+  sofala: {name: Sofala, at: [34.72, -20.13]}
+  mombasa: {name: Mombasa, at: [39.65, -4.05]}
+  cape-town: {name: Cape Town, at: [18.44, -33.92]}
+  colesberg: {name: Colesberg, at: [25.1, -30.72]}
+  grahamstown: {name: Grahamstown, at: [26.53, -33.31]}
+  bulawayo: {name: Bulawayo, at: [28.58, -20.15]}
+
+routes:
+  # ---------------------------------------------------------------- Arabia
+  - id: incense-road
+    name: Incense Road
+    goods: [frankincense, myrrh, spices, gold, cloth, camels]
+    note: >-
+      Camel caravans carry frankincense and myrrh from the south of Arabia to the Mediterranean, where temples burn them for the gods. The road runs from well to well past Shabwa, Marib, Najran and Medina to Petra and Gaza, and the kingdoms
+      along it live from its tolls. The trade by land is at its height from about the 3rd century BCE to the 2nd century CE. Then ships on the Red Sea take over more and more. The first years are an estimate: Assyrian
+      kings already want a share of the trade at Gaza in the 8th century BCE.
+    sources:
+      - {title: "Incense trade route (Wikipedia)", url: "https://en.wikipedia.org/wiki/Incense_trade_route"}
+      - {title: "Frankincense (Wikipedia)", url: "https://en.wikipedia.org/wiki/Frankincense"}
+      - {title: "Petra (Wikipedia)", url: "https://en.wikipedia.org/wiki/Petra"}
+      - {title: "Hegra (Mada'in Salih) (Wikipedia)", url: "https://en.wikipedia.org/wiki/Hegra_(Mada%27in_Salih)"}
+      - {title: "Gerrha (Wikipedia)", url: "https://en.wikipedia.org/wiki/Gerrha"}
+    legs:
+      - name: From Dhofar to Shabwa
+        way: track
+        periods: [[300 BCE, 400]]
+        certainty: conjectured
+        stops: [sumhuram, [54.0, 17.65], [51.6, 17.3], [49.0, 16.05], [48.6, 15.93], shabwa]
+      - name: From the harbour of Qana
+        way: track
+        periods: [[100 BCE, 500]]
+        certainty: conjectured
+        stops: [qana, shabwa]
+      - name: Shabwa to Najran
+        way: track
+        periods: [[750 BCE, 500]]
+        certainty: conjectured
+        stops: [shabwa, [45.82, 15.02], marib, [44.8, 16.02], najran]
+      - name: Najran to Medina
+        way: track
+        periods: [[750 BCE, 300]]
+        certainty: conjectured
+        stops: [najran, [43.55, 18.6], [42.6, 20.0], [40.9, 21.7], medina]
+      - name: Medina to Petra and Gaza
+        way: track
+        periods: [[750 BCE, 250]]
+        certainty: conjectured
+        stops: [medina, [37.93, 26.62], hegra, tabuk, petra, [34.77, 30.79], gaza]
+      - name: Petra to Damascus
+        way: track
+        periods: [[300 BCE, 250]]
+        certainty: conjectured
+        stops: [petra, [35.93, 31.95], [36.48, 32.52], damascus]
+      - name: Across the desert to Gerrha
+        way: track
+        periods: [[300 BCE, 250]]
+        certainty: conjectured
+        stops: [najran, [45.17, 19.78], [46.7, 22.2], [47.3, 24.1], gerrha]
+      - name: Gerrha to Petra
+        way: track
+        periods: [[300 BCE, 100]]
+        certainty: hypothetical
+        stops: [gerrha, [45.0, 26.7], [41.7, 27.5], [39.87, 29.81], petra]
+
+  - id: zubaydah-trail
+    name: Zubaydah Trail
+    goods: [pilgrims, cloth, grain, books, spices]
+    note: >-
+      The road for pilgrims and merchants from Kufa in Iraq to Mecca crosses some 1,400 kilometres of desert. The Abbasid caliphs give it wells, cisterns, milestones and rest houses about a day apart, and
+      it is named after Zubaydah, the wife of Harun al-Rashid, who pays for many of them. Attacks on the caravans and the fall of Baghdad in 1258 bring it down. Some pilgrims from Iraq go on using parts of it later, which the
+      dashes show.
+    sources:
+      - {title: "Zubaydah Trail (Wikipedia)", url: "https://en.wikipedia.org/wiki/Zubaydah_Trail"}
+      - {title: "History of the Hajj (Wikipedia)", url: "https://en.wikipedia.org/wiki/History_of_the_Hajj"}
+    legs:
+      - name: Kufa to Mecca
+        way: road
+        periods: [[650, 1258]]
+        certainty: conjectured
+        stops: [[44.4, 32.03], [43.75, 30.6], [43.55, 29.4], [42.52, 27.12], [41.3, 24.65], [40.45, 21.95], mecca]
+      - name: Later caravans
+        way: track
+        periods: [[1300, 1900]]
+        certainty: hypothetical
+        stops: [[44.4, 32.03], [43.75, 30.6], [43.55, 29.4], [42.52, 27.12], [41.3, 24.65], [40.45, 21.95], mecca]
+
+  - id: pilgrim-roads-to-mecca
+    name: Pilgrim roads to Mecca
+    goods: [pilgrims, coffee, cloth, spices, grain]
+    note: >-
+      Each year great caravans of Muslims set out for Mecca from Cairo, Damascus and Yemen, with thousands of camels, guards and merchants. Rulers build forts and wells on the way and compete to protect the holy cities.
+      Pilgrims trade as they go, so the roads carry goods and news as well. While Crusaders hold the land round Aqaba, people from Egypt go up the Nile and over the Red Sea instead. The last official caravan
+      by land from Cairo goes in 1883, and the railway from Damascus reaches Medina in 1908. The first years follow the spread of Islam.
+    sources:
+      - {title: "History of the Hajj (Wikipedia)", url: "https://en.wikipedia.org/wiki/History_of_the_Hajj"}
+      - {title: "Hajj (Wikipedia)", url: "https://en.wikipedia.org/wiki/Hajj"}
+      - {title: "Hejaz railway (Wikipedia)", url: "https://en.wikipedia.org/wiki/Hejaz_railway"}
+      - {title: "Pilgrim Road (National Geographic, Out of Eden Walk, 2013)", url: "https://outofedenwalk.nationalgeographic.org/2013-10-pilgrim-road/"}
+    legs:
+      - name: From Damascus to Medina
+        way: road
+        periods: [[650, 1918]]
+        certainty: conjectured
+        stops: [damascus, [36.02, 32.71], [36.05, 31.24], [35.73, 30.2], tabuk, hegra, medina]
+      - name: From Medina to Mecca
+        way: road
+        periods: [[630, now]]
+        certainty: conjectured
+        stops: [medina, [38.79, 23.78], [39.05, 22.8], mecca]
+      - name: From Cairo
+        way: road
+        periods: [[650, 1115], [1267, 1883]]
+        certainty: conjectured
+        stops: [cairo, [32.42, 30.05], [33.75, 29.9], [34.98, 29.55], [35.5, 27.68], [36.47, 26.23], [38.06, 24.1], [38.79, 23.78]]
+      - name: From Yemen over the highlands
+        way: track
+        periods: [[630, 1950]]
+        certainty: conjectured
+        stops: [sanaa, [43.76, 16.94], [42.6, 20.0], [40.42, 21.27], mecca]
+      - name: From Yemen along the coast
+        way: track
+        periods: [[630, 1950]]
+        certainty: conjectured
+        stops: [sanaa, [43.32, 14.2], [42.58, 16.9], [41.1, 19.13], mecca]
+
+  - id: mocha-coffee
+    name: Coffee of Mokha
+    goods: [coffee]
+    note: >-
+      Coffee comes from Ethiopia, but people first roast and brew it in Yemen, where Sufis drink it in the 15th century to stay awake in prayer. For some two hundred years nearly all the coffee of the world grows on the terraces
+      of Yemen. It goes to the coast by camel and mule, and by ship from Mokha to Jeddah and Suez, and from there to Cairo and Istanbul. European companies buy at Mokha too, until they
+      plant coffee in Java and America in the 18th century. The years are rounded.
+    sources:
+      - {title: "History of coffee (Wikipedia)", url: "https://en.wikipedia.org/wiki/History_of_coffee"}
+      - {title: "Mokha (Wikipedia)", url: "https://en.wikipedia.org/wiki/Mokha"}
+    legs:
+      - name: Down from the mountains
+        way: track
+        periods: [[1500, 1850]]
+        certainty: conjectured
+        stops: [sanaa, [43.32, 14.52], mokha]
+      - name: Mokha to Suez
+        way: sea
+        periods: [[1500, 1850]]
+        certainty: conjectured
+        stops: [mokha, [42.0, 14.8], [39.15, 21.48], [34.3, 26.8], [32.55, 29.9]]
+      - name: Suez to Cairo
+        way: track
+        periods: [[1500, 1850]]
+        certainty: conjectured
+        stops: [[32.55, 29.97], cairo]
+
+  # ---------------------------------------------------------------- Egypt and the Nile
+  - id: nile-waterway
+    name: Nile
+    goods: [grain, stone, gold, ivory, ebony, papyrus, enslaved people]
+    note: >-
+      The Nile is Egypt's great road. The stream carries boats north, and the wind, which blows from the north most of the year, carries them south under sail. Rapids block the river above Aswan, so
+      boats are dragged past them or goods go by donkey. In the south lie Nubia and Kush, with gold, ivory and ebony, and people are taken north as captives. Steamers reach the upper river
+      in the 19th century, and with them slave raiders. The start of the lines above Aswan is an estimate.
+    sources:
+      - {title: "Nile (Wikipedia)", url: "https://en.wikipedia.org/wiki/Nile"}
+      - {title: "Elephantine (Wikipedia)", url: "https://en.wikipedia.org/wiki/Elephantine"}
+      - {title: "Cataracts of the Nile (Wikipedia)", url: "https://en.wikipedia.org/wiki/Cataracts_of_the_Nile"}
+    legs:
+      - name: The Delta to Aswan
+        way: river
+        periods: [[4000 BCE, now]]
+        certainty: certain
+        stops: [[31.82, 31.45], [31.25, 30.6], cairo, [31.1, 29.1], [30.76, 28.1], asyut, [31.78, 26.45], coptos, [32.63, 25.7], [32.87, 24.98], aswan]
+      - name: Aswan to Dongola
+        way: river
+        periods: [[2500 BCE, now]]
+        certainty: conjectured
+        stops: [aswan, [32.0, 22.75], [31.3, 21.9], [30.35, 20.7], [30.42, 19.6], dongola]
+      - name: Dongola to Khartoum
+        way: river
+        periods: [[1500 BCE, now]]
+        certainty: conjectured
+        stops: [dongola, [31.8, 18.5], abu-hamed, berber, [33.72, 16.94], shendi, khartoum]
+      - name: The White Nile
+        way: river
+        periods: [[1841, now]]
+        certainty: conjectured
+        stops: [khartoum, [32.5, 13.9], [32.7, 11.8], [31.65, 9.53], [30.45, 9.45], [31.0, 7.4], [31.6, 4.85]]
+      - name: Desert road from Korosko to Abu Hamed
+        way: track
+        periods: [[1500 BCE, 1900]]
+        certainty: conjectured
+        stops: [[32.4, 22.65], [32.8, 21.0], abu-hamed]
+
+  - id: egypt-eastern-desert
+    name: Egypt's roads to the Red Sea
+    goods: [incense, pepper, gold, ivory, elephants, cotton cloth, stone]
+    note: >-
+      At Coptos the Nile comes closest to the Red Sea, and here desert roads start for the harbours. Expeditions to Punt take the road through Wadi Hammamat, past quarries and gold mines. The Ptolemies build
+      Berenike to land elephants for war, and under Rome the pepper of India crosses the desert on camels, guarded by small forts with wells. Emperor Hadrian adds a road along the coast. In the Middle
+      Ages pilgrims and spices go between Qus and Aydhab. The breaks between the periods are estimates.
+    sources:
+      - {title: "Wadi Hammamat (Wikipedia)", url: "https://en.wikipedia.org/wiki/Wadi_Hammamat"}
+      - {title: "Qift (Wikipedia)", url: "https://en.wikipedia.org/wiki/Qift"}
+      - {title: "Berenice Troglodytica (Wikipedia)", url: "https://en.wikipedia.org/wiki/Berenice_Troglodytica"}
+      - {title: "Via Hadriana (Wikipedia)", url: "https://en.wikipedia.org/wiki/Via_Hadriana"}
+      - {title: "ʿAydhab (Wikipedia)", url: "https://en.wikipedia.org/wiki/%CA%BFAydhab"}
+    legs:
+      - name: Wadi Hammamat to Quseir
+        way: road
+        periods: [[2500 BCE, 2150 BCE], [2050 BCE, 1150 BCE], [270 BCE, 300], [1180, 1500]]
+        certainty: conjectured
+        stops: [coptos, [33.12, 25.88], [33.57, 25.98], myos-hormos]
+      - name: To Mersa Gawasis
+        way: track
+        periods: [[1980 BCE, 1750 BCE], [1480 BCE, 1150 BCE]]
+        certainty: conjectured
+        stops: [coptos, [32.75, 26.2], [33.55, 26.6], [34.02, 26.55]]
+      - name: Coptos to Berenike
+        way: road
+        periods: [[270 BCE, 550]]
+        certainty: conjectured
+        stops: [coptos, [33.12, 25.88], [33.75, 25.05], [34.65, 24.3], berenike]
+      - name: Edfu to Berenike
+        way: road
+        periods: [[275 BCE, 30 BCE]]
+        certainty: conjectured
+        stops: [[32.87, 24.98], [33.75, 25.05]]
+      - name: Via Hadriana
+        way: road
+        periods: [[137, 400]]
+        certainty: conjectured
+        stops: [[30.88, 27.81], [32.4, 28.0], [33.65, 27.35], myos-hormos, [34.9, 25.07], berenike]
+      - name: Qus to Aydhab
+        way: track
+        periods: [[1050, 1426]]
+        certainty: conjectured
+        stops: [[32.76, 25.92], [33.75, 25.05], [34.7, 23.6], [36.45, 22.32]]
+
+  - id: egypt-western-oases
+    name: Roads of the Western Desert oases
+    goods: [dates, wine, salt, alum, water jars]
+    note: >-
+      Tracks tie the green oases of Egypt's Western Desert to the Nile and to each other. Long before camels, in the late Old Kingdom around 2200 BCE, donkey caravans go from Dakhla far into the Libyan Desert, past depots
+      of large water jars at Abu Ballas. What they fetched beyond is not known. Later the oases send wine and dates, and people ask the oracle at Siwa for advice, Alexander among them. The years of the
+      tracks between the oases are estimates.
+    sources:
+      - {title: "Abu Ballas (Wikipedia)", url: "https://en.wikipedia.org/wiki/Abu_Ballas"}
+      - {title: "Dakhla Oasis (Wikipedia)", url: "https://en.wikipedia.org/wiki/Dakhla_Oasis"}
+      - {title: "The Girga Road from the Old Kingdom through the Middle Kingdom (Yale Egyptology)", url: "https://egyptology.yale.edu/node/57"}
+    legs:
+      - name: Abu Ballas Trail
+        way: track
+        periods: [[2250 BCE, 2050 BCE], [1500 BCE, 1100 BCE]]
+        certainty: conjectured
+        stops: [dakhla, [27.65, 24.44], [26.0, 23.9]]
+      - name: From the Nile to Kharga and Dakhla
+        way: track
+        periods: [[2600 BCE, now]]
+        certainty: conjectured
+        stops: [[31.88, 26.32], kharga, dakhla]
+      - name: Dakhla to Farafra and Bahariya
+        way: track
+        periods: [[1500 BCE, now]]
+        certainty: conjectured
+        stops: [dakhla, [27.97, 27.06], [28.87, 28.35], memphis]
+      - name: Bahariya to Siwa
+        way: track
+        periods: [[600 BCE, now]]
+        certainty: conjectured
+        stops: [[28.87, 28.35], siwa]
+      - name: Siwa to the coast
+        way: track
+        periods: [[600 BCE, now]]
+        certainty: conjectured
+        stops: [siwa, [27.24, 31.33]]
+
+  - id: darb-al-arbain
+    name: Forty Days' Road
+    goods: [enslaved people, camels, ivory, ostrich feathers, gum arabic, cloth, metal goods]
+    note: >-
+      The Darb al-Arba'in, or Forty Days' Road, joins Darfur with the Nile at Asyut by way of a chain of oases and wells. It carries camels, ivory and above all people: in the 18th century between 3,000 and 12,000
+      enslaved men, women and children a year are driven north along it, and many die of thirst. The trade is stopped in the 1890s. Long-running caravans use the road from the 2nd century BCE to the 4th century CE already, and Ibn Hawqal
+      writes about it in the 10th century. The break between is an estimate.
+    sources:
+      - {title: "Darb El Arba'īn (Wikipedia)", url: "https://en.wikipedia.org/wiki/Darb_El_Arba%27%C4%ABn"}
+      - {title: "Kobbei (Wikipedia)", url: "https://en.wikipedia.org/wiki/Kobbei"}
+    legs:
+      - way: track
+        periods: [[200 BCE, 400], [900, 1895]]
+        certainty: conjectured
+        stops: [asyut, kharga, [30.3, 24.1], [29.31, 21.37], [26.7, 18.2], [25.1, 15.3], [24.9, 13.9]]
+
+  - id: sudan-caravans
+    name: Caravans of Sennar and Shendi
+    goods: [enslaved people, gum arabic, ivory, gold, horses, cloth, beads]
+    note: >-
+      Shendi and Sennar are the great markets of the middle Nile. Caravans from Darfur, Kordofan, Ethiopia and Egypt meet there, and others go over the desert to Suakin on the Red Sea, for Jeddah and India. Many
+      of the people sold at Shendi are captives from the south. Egypt conquers the land in 1821, and the railway of the 1890s and 1900s takes over from the caravans.
+      The first years are estimates.
+    sources:
+      - {title: "Shendi (Wikipedia)", url: "https://en.wikipedia.org/wiki/Shendi"}
+      - {title: "Sennar (Wikipedia)", url: "https://en.wikipedia.org/wiki/Sennar"}
+      - {title: "Suakin (Wikipedia)", url: "https://en.wikipedia.org/wiki/Suakin"}
+    legs:
+      - name: Berber to Suakin
+        way: track
+        periods: [[1000, 1906]]
+        certainty: conjectured
+        stops: [berber, [35.9, 18.6], [37.32, 19.1]]
+      - name: Sennar to Berber
+        way: track
+        periods: [[1504, 1900]]
+        certainty: conjectured
+        stops: [sennar, khartoum, shendi, berber]
+      - name: Darfur to Sennar
+        way: track
+        periods: [[1600, 1900]]
+        certainty: conjectured
+        stops: [[24.9, 13.9], [25.35, 13.63], [30.22, 13.18], sennar]
+
+  # ---------------------------------------------------------------- Ethiopia
+  - id: aksum-road
+    name: Road from Adulis to Aksum
+    goods: [ivory, gold, incense, tortoiseshell, wine, cloth, glass]
+    note: >-
+      Adulis on the Red Sea is the harbour of the kingdom of Aksum. A Greek handbook of the first century says that it lies three days from the inland town of Coloe, where ivory is sold, and Aksum five days further.
+      Ivory, gold and incense go down to the ships for Egypt and India, and wine, glass and cloth come up. The trade fades in the 7th century.
+    sources:
+      - {title: "Adulis (Wikipedia)", url: "https://en.wikipedia.org/wiki/Adulis"}
+      - {title: "Kingdom of Aksum (Wikipedia)", url: "https://en.wikipedia.org/wiki/Kingdom_of_Aksum"}
+    legs:
+      - way: track
+        periods: [[50 BCE, 700]]
+        certainty: conjectured
+        stops: [adulis, [39.42, 14.87], aksum]
+
+  - id: afar-salt
+    name: Salt of the Afar
+    goods: [salt, grain, honey, cloth]
+    note: >-
+      In the Danakil Depression, one of the hottest places on Earth, people cut slabs of salt from the dry ground below sea level. Caravans of camels, mules and donkeys carry it up to the Ethiopian highlands. Digs along the way
+      show that they do so in the time of Aksum already. Salt bars serve as money in Ethiopia into the 20th century. Since a road was built, trucks have taken over
+      nearly all of the trade.
+    sources:
+      - {title: "Woldekiros, The Route Most Traveled: The Afar Salt Trail, North Ethiopia (Chungara, 2019)", url: "https://www.chungara.cl/Vols/2019/51-1/008-H_WOLDEKIROS.pdf"}
+      - {title: "Danakil Depression (Wikipedia)", url: "https://en.wikipedia.org/wiki/Danakil_Depression"}
+    legs:
+      - way: track
+        periods: [[1, now]]
+        certainty: conjectured
+        stops: [[39.47, 13.5], [39.6, 13.69], [40.02, 13.86], [40.28, 14.1]]
+
+  - id: ethiopian-caravans
+    name: Caravans of the Ethiopian highlands
+    goods: [enslaved people, coffee, ivory, gold, civet musk, salt, cloth]
+    note: >-
+      Muslim merchants lead caravans from the rich south-west of Ethiopia over the highlands to the sea. From Kaffa and the lands around it come coffee, ivory, musk and gold, and also many people captured in raids and sold in Arabia
+      and Sudan. Gondar, the capital from 1636, is the meeting place of the roads. In the east the walled town of Harar links the highlands with the harbour of Zeila. The railway from Djibouti, begun in 1897,
+      ends the caravans to the coast. The first years are estimates.
+    sources:
+      - {title: "Gondar (Wikipedia)", url: "https://en.wikipedia.org/wiki/Gondar"}
+      - {title: "Kingdom of Kaffa (Wikipedia)", url: "https://en.wikipedia.org/wiki/Kingdom_of_Kaffa"}
+      - {title: "Harar (Wikipedia)", url: "https://en.wikipedia.org/wiki/Harar"}
+      - {title: "Zeila (Wikipedia)", url: "https://en.wikipedia.org/wiki/Zeila"}
+      - {title: "Red Sea slave trade (Wikipedia)", url: "https://en.wikipedia.org/wiki/Red_Sea_slave_trade"}
+    legs:
+      - name: Massawa to Gondar
+        way: track
+        periods: [[1557, 1900]]
+        certainty: conjectured
+        stops: [massawa, [38.9, 14.17], aksum, gondar]
+      - name: Gondar to Kaffa
+        way: track
+        periods: [[1600, 1910]]
+        certainty: conjectured
+        stops: [gondar, [37.75, 11.85], [37.72, 10.34], [36.55, 9.1], [36.83, 7.67], [36.23, 7.27]]
+      - name: Gondar to Sennar
+        way: track
+        periods: [[1600, 1890]]
+        certainty: conjectured
+        stops: [gondar, [36.2, 12.96], sennar]
+      - name: Zeila to Harar and Shewa
+        way: track
+        periods: [[1000, 1917]]
+        certainty: conjectured
+        stops: [[43.47, 11.35], harar, [40.17, 9.0], [39.73, 9.59]]
+
+  # ---------------------------------------------------------------- Sahara and West Africa
+  - id: garamantian-roads
+    name: Roads of the Garamantes
+    goods: [enslaved people, salt, carnelian, wheat, wine, olive oil, ivory]
+    note: >-
+      The Garamantes farm the oases of the Fezzan with water from long tunnels, which enslaved people dig and clean. Horse and later camel caravans take them north to the Roman harbours and east by a chain of oases to Egypt. Herodotus
+      describes such a chain in the 5th century BCE. How much came across the desert from the south in their time is debated, so the way to Lake Chad has dashes.
+      Their towns fade by the 7th century.
+    sources:
+      - {title: "Garamantes (Wikipedia)", url: "https://en.wikipedia.org/wiki/Garamantes"}
+      - {title: "Trans-Saharan trade (Wikipedia)", url: "https://en.wikipedia.org/wiki/Trans-Saharan_trade"}
+    legs:
+      - name: Garama to Tripoli and Leptis
+        way: track
+        periods: [[500 BCE, 650]]
+        certainty: conjectured
+        stops: [garama, [14.43, 27.04], [13.8, 29.2], [13.99, 31.5], [14.29, 32.63]]
+      - name: Garama to Egypt
+        way: track
+        periods: [[500 BCE, 650]]
+        certainty: conjectured
+        stops: [garama, [14.43, 27.04], [17.55, 28.5], awjila, siwa, [28.87, 28.35], memphis]
+      - name: Garama to Lake Chad
+        way: track
+        periods: [[1, 650]]
+        certainty: hypothetical
+        stops: [garama, [14.1, 22.65], [12.95, 20.2], bilma, [13.6, 14.3]]
+
+  - id: western-sahara-gold-roads
+    name: Gold and salt roads of the western Sahara
+    goods: [gold, salt, enslaved people, copper, cloth, books, horses]
+    note: >-
+      From the 8th century Berber merchants cross the western Sahara by camel in about two months. They bring salt, copper and cloth south, and gold, ivory and enslaved people north. Sijilmasa is the gate
+      in the north. In the south it is first Aoudaghost, for the kingdom of Ghana, then Oualata and later Timbuktu. Ibn Battuta goes this way in 1352, by the salt mines of Taghaza, where even the houses are built of salt. Morocco
+      crushes the Songhai Empire in 1591, and ships on the coast draw off much of the gold. The start and end of the legs are rounded.
+    sources:
+      - {title: "Trans-Saharan trade (Wikipedia)", url: "https://en.wikipedia.org/wiki/Trans-Saharan_trade"}
+      - {title: "Sijilmasa (Wikipedia)", url: "https://en.wikipedia.org/wiki/Sijilmasa"}
+      - {title: "Taghaza (Wikipedia)", url: "https://en.wikipedia.org/wiki/Taghaza"}
+      - {title: "Aoudaghost (Wikipedia)", url: "https://en.wikipedia.org/wiki/Aoudaghost"}
+      - {title: "Oualata (Wikipedia)", url: "https://en.wikipedia.org/wiki/Oualata"}
+      - {title: "Timbuktu (Wikipedia)", url: "https://en.wikipedia.org/wiki/Timbuktu"}
+    legs:
+      - name: Fez to Sijilmasa
+        way: track
+        periods: [[760, 1900]]
+        certainty: conjectured
+        stops: [[-4.98, 34.06], [-4.73, 32.68], sijilmasa]
+      - name: Sijilmasa to Aoudaghost and Ghana
+        way: track
+        periods: [[760, 1230]]
+        certainty: conjectured
+        stops: [sijilmasa, [-5.8, 30.3], [-8.0, 28.4], [-8.5, 25.0], [-11.62, 20.93], [-12.2, 18.45], aoudaghost, koumbi]
+      - name: Sijilmasa to Taghaza
+        way: track
+        periods: [[1000, 1590]]
+        certainty: conjectured
+        stops: [sijilmasa, [-4.6, 29.6], [-5.0, 26.5], taghaza]
+      - name: Taghaza to Oualata
+        way: track
+        periods: [[1100, 1450]]
+        certainty: conjectured
+        stops: [taghaza, [-5.7, 20.5], walata]
+      - name: Taghaza to Timbuktu
+        way: track
+        periods: [[1300, 1590]]
+        certainty: conjectured
+        stops: [taghaza, araouane, timbuktu]
+      - name: Oualata to the Niger
+        way: track
+        periods: [[1100, 1500]]
+        certainty: conjectured
+        stops: [walata, koumbi, [-6.0, 13.7], djenne]
+      - name: Down the Niger from Djenné to Gao
+        way: river
+        periods: [[800, now]]
+        certainty: conjectured
+        stops: [djenne, [-4.2, 14.5], [-3.95, 15.95], [-3.02, 16.65], [-1.5, 16.95], [-0.35, 16.95], gao]
+      - name: Later way by Tindouf and Taoudenni
+        way: track
+        periods: [[1590, 1934]]
+        certainty: conjectured
+        stops: [[-7.99, 31.63], [-8.15, 27.67], [-5.5, 25.0], taoudenni]
+
+  - id: salt-caravans
+    name: Salt caravans of Taoudenni and Bilma
+    goods: [salt, dates, millet, cloth]
+    note: >-
+      Salt is rare south of the Sahara and plentiful in its dry lakes. Tuareg and Arab caravans, the azalai, bring slabs from Taoudenni to Timbuktu. Others cross the
+      Ténéré from Agadez to Bilma with millet and return with salt and dates, about three weeks there and back. A caravan can count thousands of camels. Taoudenni takes over when Taghaza is given up at the end of the 16th century. Trucks now
+      carry much of the salt, but some caravans still go. The first years for Bilma are an estimate.
+    sources:
+      - {title: "Azalai (Wikipedia)", url: "https://en.wikipedia.org/wiki/Azalai"}
+      - {title: "Taoudenni (Wikipedia)", url: "https://en.wikipedia.org/wiki/Taoudenni"}
+      - {title: "Bilma (Wikipedia)", url: "https://en.wikipedia.org/wiki/Bilma"}
+      - {title: "Agadez (Wikipedia)", url: "https://en.wikipedia.org/wiki/Agadez"}
+    legs:
+      - name: Taoudenni to Timbuktu
+        way: track
+        periods: [[1590, now]]
+        certainty: conjectured
+        stops: [taoudenni, araouane, timbuktu]
+      - name: Bilma to Agadez
+        way: track
+        periods: [[1400, now]]
+        certainty: conjectured
+        stops: [bilma, [11.57, 18.1], [9.25, 17.75], agadez]
+      - name: Agadez to Kano
+        way: track
+        periods: [[1450, 1960]]
+        certainty: conjectured
+        stops: [agadez, [8.99, 13.8], kano]
+
+  - id: ghadames-road
+    name: Ghadames Road
+    goods: [enslaved people, gold, cloth, leather, ostrich feathers, kola nuts, paper]
+    note: >-
+      The merchants of Ghadames keep agents in towns on both sides of the desert. One road leads by Ghat to Gao on the Niger, and another over the Aïr mountains to Kano, whose dyed cloth and leather are
+      known all over the Sahara. Large numbers of enslaved people walk north on these roads, and nobody knows how many die on the way. Ostrich feathers for European hats are among the last great cargoes.
+      Railways to the Atlantic coast and the colonial borders end the trade around 1911.
+    sources:
+      - {title: "Trans-Saharan trade (Wikipedia)", url: "https://en.wikipedia.org/wiki/Trans-Saharan_trade"}
+      - {title: "Ghadames (Wikipedia)", url: "https://en.wikipedia.org/wiki/Ghadames"}
+      - {title: "Ghat, Libya (Wikipedia)", url: "https://en.wikipedia.org/wiki/Ghat,_Libya"}
+      - {title: "Kano (city) (Wikipedia)", url: "https://en.wikipedia.org/wiki/Kano_(city)"}
+      - {title: "Trans-Saharan slave trade (Wikipedia)", url: "https://en.wikipedia.org/wiki/Trans-Saharan_slave_trade"}
+    legs:
+      - name: Tripoli to Ghadames and Ghat
+        way: track
+        periods: [[750, 1911]]
+        certainty: conjectured
+        stops: [tripoli, [10.98, 31.93], ghadames, [9.6, 27.5], ghat]
+      - name: Ghat to Gao
+        way: track
+        periods: [[850, 1600]]
+        certainty: conjectured
+        stops: [ghat, [5.5, 22.8], tadmekka, gao]
+      - name: Ghat to Agadez and Kano
+        way: track
+        periods: [[1350, 1911]]
+        certainty: conjectured
+        stops: [ghat, [7.5, 21.0], [8.45, 18.6], agadez, [8.99, 13.8], kano]
+
+  - id: central-sahara-tuat
+    name: Roads by Ouargla and the Tuat
+    goods: [gold, enslaved people, salt, dates, cloth]
+    note: >-
+      Between the western and the eastern crossings, caravans go south from Algeria by the oases of Ouargla, the Tuat and In Salah. Ibadi merchants use the road to Tadmekka and Gao from the 8th or 9th century. Ibn
+      Battuta comes home by the Tuat in 1353. From the 15th century In Salah and Timbuktu are joined over the bare plain of the Tanezrouft. The French conquest around 1900 cuts the old trade
+      off. The years are rounded.
+    sources:
+      - {title: "Trans-Saharan trade (Wikipedia)", url: "https://en.wikipedia.org/wiki/Trans-Saharan_trade"}
+      - {title: "Tuat (Wikipedia)", url: "https://en.wikipedia.org/wiki/Tuat"}
+      - {title: "Ouargla (Wikipedia)", url: "https://en.wikipedia.org/wiki/Ouargla"}
+      - {title: "Gao (Wikipedia)", url: "https://en.wikipedia.org/wiki/Gao"}
+    legs:
+      - name: Ouargla to Tadmekka and Gao
+        way: track
+        periods: [[800, 1450]]
+        certainty: conjectured
+        stops: [[5.33, 31.95], [2.87, 30.57], [2.47, 27.2], [1.0, 21.2], tadmekka, gao]
+      - name: Sijilmasa to the Tuat and In Salah
+        way: track
+        periods: [[1200, 1900]]
+        certainty: conjectured
+        stops: [sijilmasa, [-2.0, 30.13], [-0.27, 27.76], [2.47, 27.2]]
+      - name: In Salah to Timbuktu
+        way: track
+        periods: [[1400, 1900]]
+        certainty: conjectured
+        stops: [[2.47, 27.2], [0.9, 23.0], [-1.5, 19.6], timbuktu]
+
+  - id: bornu-fezzan-road
+    name: Road from Bornu to the Fezzan
+    goods: [enslaved people, salt, horses, cloth, ivory, ostrich feathers]
+    note: >-
+      The shortest way across the Sahara runs from Lake Chad by the oases of Kawar and the Fezzan to Tripoli. The kings of Kanem and Bornu grow strong on it. They send mainly captives north, and get horses, cloth and guns, with which they
+      take more captives. Travellers of the 19th century describe skeletons round the wells. The trade lasts until the Ottomans lose Tripoli in 1911, long after it was forbidden.
+    sources:
+      - {title: "Kanem–Bornu Empire (Wikipedia)", url: "https://en.wikipedia.org/wiki/Kanem%E2%80%93Bornu_Empire"}
+      - {title: "Kaouar (Wikipedia)", url: "https://en.wikipedia.org/wiki/Kaouar"}
+      - {title: "Murzuk (Wikipedia)", url: "https://en.wikipedia.org/wiki/Murzuk"}
+      - {title: "Trans-Saharan slave trade (Wikipedia)", url: "https://en.wikipedia.org/wiki/Trans-Saharan_slave_trade"}
+    legs:
+      - name: Tripoli to the Fezzan
+        way: track
+        periods: [[700, 1911]]
+        certainty: conjectured
+        stops: [tripoli, [13.99, 31.5], [13.8, 29.2], [14.43, 27.04], murzuk]
+      - name: The Fezzan to Kawar and Lake Chad
+        way: track
+        periods: [[700, 1911]]
+        certainty: conjectured
+        stops: [murzuk, [14.8, 24.9], [14.1, 22.65], [12.95, 20.2], bilma, [13.0, 16.3], [13.57, 12.93]]
+
+  - id: wadai-road
+    name: Road from Benghazi to Wadai
+    goods: [enslaved people, ivory, ostrich feathers, guns, cloth, tea]
+    note: >-
+      The youngest and one of the hardest of the great Sahara crossings is found around 1810, when a merchant from Jalu reaches the sultan of Wadai through Kufra. The Senussi, a religious order, later keep peace and wells along
+      it. It outlives the other roads, since no European power controls it until the 20th century, and it carries enslaved people and guns to the end. France takes Wadai in 1912, and Italy
+      takes Kufra in 1931.
+    sources:
+      - {title: "Wadai Sultanate (Wikipedia)", url: "https://en.wikipedia.org/wiki/Wadai_Sultanate"}
+      - {title: "Kufra (Wikipedia)", url: "https://en.wikipedia.org/wiki/Kufra"}
+      - {title: "Abéché (Wikipedia)", url: "https://en.wikipedia.org/wiki/Ab%C3%A9ch%C3%A9"}
+    legs:
+      - way: track
+        periods: [[1810, 1931]]
+        certainty: conjectured
+        stops: [[20.07, 32.12], [20.22, 30.76], awjila, [23.3, 24.2], [21.85, 21.65], [20.5, 19.05], [21.6, 16.9], [20.83, 13.83]]
+
+  - id: akan-gold-and-kola
+    name: Gold and kola of the Akan
+    goods: [gold, kola nuts, enslaved people, salt, cloth, brass, guns]
+    note: >-
+      The forests of today's Ghana hold gold, and also kola nuts, which people chew all over West Africa. Muslim Wangara merchants carry both north from Begho to Djenné and Timbuktu. When Portuguese ships
+      come in 1471, a second market opens on the coast. In the 18th century Asante takes control and builds a set of great roads out of Kumasi. Caravans of Hausa merchants with thousands of donkeys fetch kola at Salaga, which is
+      also the largest slave market of the region. The first years are estimates.
+    sources:
+      - {title: "Begho (Wikipedia)", url: "https://en.wikipedia.org/wiki/Begho"}
+      - {title: "Bono State (Wikipedia)", url: "https://en.wikipedia.org/wiki/Bono_State"}
+      - {title: "Kola nut (Wikipedia)", url: "https://en.wikipedia.org/wiki/Kola_nut"}
+      - {title: "Asante Empire (Wikipedia)", url: "https://en.wikipedia.org/wiki/Asante_Empire"}
+      - {title: "Salaga (Wikipedia)", url: "https://en.wikipedia.org/wiki/Salaga"}
+      - {title: "Kong Empire (Wikipedia)", url: "https://en.wikipedia.org/wiki/Kong_Empire"}
+    legs:
+      - name: Begho to Djenné
+        way: track
+        periods: [[1300, 1895]]
+        certainty: conjectured
+        stops: [begho, [-2.8, 8.05], [-4.61, 9.15], [-4.3, 11.18], djenne]
+      - name: From the coast to Kumasi and Begho
+        way: track
+        periods: [[1480, 1900]]
+        certainty: conjectured
+        stops: [cape-coast, [-1.3, 5.92], kumasi, [-1.95, 7.4], begho]
+      - name: Kumasi to Salaga
+        way: road
+        periods: [[1720, 1900]]
+        certainty: conjectured
+        stops: [kumasi, [-1.0, 7.75], salaga]
+      - name: Salaga to Kano
+        way: track
+        periods: [[1720, 1914]]
+        certainty: conjectured
+        stops: [salaga, [-0.01, 9.44], [0.47, 10.36], [3.2, 11.13], [5.25, 13.06], kano]
+
+  # ---------------------------------------------------------------- Central, East and southern Africa
+  - id: kongo-roads
+    name: Roads of the Kongo kingdom
+    goods: [copper, raffia cloth, shell money, ivory, salt, enslaved people]
+    note: >-
+      Mbanza Kongo, high on its hill, lies where the roads meet between the coast, the copper hills north of the river and the great market at Malebo Pool. Copper, ivory and fine cloth of raffia go to and fro, and shells
+      from Luanda serve as money. After the Portuguese come in 1483, more and more captives walk down to the harbours of Mpinda, Loango and Luanda. Above the Pool, Bobangi boatmen rule the river trade until
+      steamers come in the 1880s. The first years are estimates.
+    sources:
+      - {title: "Kingdom of Kongo (Wikipedia)", url: "https://en.wikipedia.org/wiki/Kingdom_of_Kongo"}
+      - {title: "Kingdom of Loango (Wikipedia)", url: "https://en.wikipedia.org/wiki/Kingdom_of_Loango"}
+      - {title: "Bangi language (Wikipedia)", url: "https://en.wikipedia.org/wiki/Bangi_language"}
+      - {title: "Congo River (Wikipedia)", url: "https://en.wikipedia.org/wiki/Congo_River"}
+    legs:
+      - name: From the coast to Malebo Pool
+        way: track
+        periods: [[1390, 1898]]
+        certainty: conjectured
+        stops: [[12.4, -6.13], mbanza-kongo, malebo]
+      - name: Mbanza Kongo to Luanda
+        way: track
+        periods: [[1500, 1860]]
+        certainty: conjectured
+        stops: [mbanza-kongo, [13.7, -7.6], luanda]
+      - name: Loango to the copper hills and the Pool
+        way: track
+        periods: [[1500, 1890]]
+        certainty: conjectured
+        stops: [[11.85, -4.65], [13.2, -4.2], [14.36, -4.28], malebo]
+      - name: Up the Congo River
+        way: river
+        periods: [[1700, now]]
+        certainty: conjectured
+        stops: [malebo, [16.2, -2.15], [17.5, -0.8], [18.25, 0.05], [19.8, 1.85], [21.5, 2.15], [23.8, 1.2], [25.17, 0.5]]
+
+  - id: lunda-crossing
+    name: From Angola to the Zambezi
+    goods: [enslaved people, ivory, copper, salt, cloth, guns, beeswax]
+    note: >-
+      In the 18th century the Lunda kingdoms link the trade of both coasts. Captives and ivory go west by Kasanje to Luanda, and Kazembe, an eastern Lunda kingdom, sends ivory and copper to Tete on the
+      Zambezi. Two traders from Angola, Pedro João Baptista and Amaro José, set out in 1802 and cross the whole continent by way of Kazembe. Further south the Ovimbundu lead large
+      caravans from Benguela far inland, at first mostly for captives and later for wax, ivory and rubber. The years are rounded.
+    sources:
+      - {title: "Lunda Empire (Wikipedia)", url: "https://en.wikipedia.org/wiki/Lunda_Empire"}
+      - {title: "Kazembe (Wikipedia)", url: "https://en.wikipedia.org/wiki/Kazembe"}
+      - {title: "Kasanje Kingdom (Wikipedia)", url: "https://en.wikipedia.org/wiki/Kasanje_Kingdom"}
+      - {title: "Ovimbundu (Wikipedia)", url: "https://en.wikipedia.org/wiki/Ovimbundu"}
+    legs:
+      - name: Luanda to Kasanje
+        way: track
+        periods: [[1630, 1890]]
+        certainty: conjectured
+        stops: [luanda, [15.35, -9.27], [16.34, -9.55], kasanje]
+      - name: Kasanje to the Lunda capital
+        way: track
+        periods: [[1680, 1890]]
+        certainty: conjectured
+        stops: [kasanje, [20.4, -9.2], musumba]
+      - name: The Lunda capital to Kazembe
+        way: track
+        periods: [[1740, 1880]]
+        certainty: conjectured
+        stops: [musumba, [25.5, -10.6], [27.0, -10.9], kazembe]
+      - name: Kazembe to Tete
+        way: track
+        periods: [[1760, 1880]]
+        certainty: conjectured
+        stops: [kazembe, [31.0, -12.0], [32.3, -14.0], tete]
+      - name: Benguela to Bié and the upper Zambezi
+        way: track
+        periods: [[1750, 1910]]
+        certainty: conjectured
+        stops: [[13.42, -12.57], [15.73, -12.77], [16.95, -12.38], [19.9, -11.8], [22.6, -12.6], [23.12, -15.25]]
+      - name: Bié to Katanga
+        way: track
+        periods: [[1850, 1910]]
+        certainty: conjectured
+        stops: [[22.6, -12.6], [25.5, -10.6]]
+
+  - id: zimbabwe-gold
+    name: Gold of the Zimbabwe plateau
+    goods: [gold, ivory, copper, glass beads, cloth, porcelain]
+    note: >-
+      Gold and ivory from the high plains between the Zambezi and the Limpopo go down to the Indian Ocean, and glass beads, cloth and Chinese dishes come back. Mapungubwe on the Limpopo is the first rich centre, then
+      Great Zimbabwe, with the harbour of Sofala. From about 1450 trade moves north to the Zambezi, where the Mutapa kings rule, and Muslim and then Portuguese merchants hold markets at Sena and Tete. Which paths the
+      porters took inland is not known.
+    sources:
+      - {title: "Great Zimbabwe (Wikipedia)", url: "https://en.wikipedia.org/wiki/Great_Zimbabwe"}
+      - {title: "Kingdom of Mapungubwe (Wikipedia)", url: "https://en.wikipedia.org/wiki/Kingdom_of_Mapungubwe"}
+      - {title: "Sofala (Wikipedia)", url: "https://en.wikipedia.org/wiki/Sofala"}
+      - {title: "Chibuene (Wikipedia)", url: "https://en.wikipedia.org/wiki/Chibuene"}
+      - {title: "Mutapa Empire (Wikipedia)", url: "https://en.wikipedia.org/wiki/Mutapa_Empire"}
+      - {title: "Ing'ombe Ilede (Wikipedia)", url: "https://en.wikipedia.org/wiki/Ingombe_Ilede"}
+    legs:
+      - name: Chibuene to Mapungubwe
+        way: track
+        periods: [[900, 1300]]
+        certainty: conjectured
+        stops: [[35.32, -22.05], [31.6, -22.3], [29.38, -22.2]]
+      - name: Sofala to Great Zimbabwe
+        way: track
+        periods: [[1100, 1500]]
+        certainty: conjectured
+        stops: [sofala, [32.88, -18.94], [30.93, -20.27]]
+      - name: Great Zimbabwe to Khami
+        way: track
+        periods: [[1300, 1650]]
+        certainty: hypothetical
+        stops: [[30.93, -20.27], [28.42, -20.16]]
+      - name: Up the Zambezi to Sena and Tete
+        way: river
+        periods: [[1450, 1900]]
+        certainty: conjectured
+        stops: [[36.27, -18.8], [35.03, -17.45], tete]
+      - name: Tete to the Mutapa court
+        way: track
+        periods: [[1450, 1760]]
+        certainty: conjectured
+        stops: [tete, [31.6, -16.65]]
+      - name: Up the Zambezi to Ing'ombe Ilede
+        way: track
+        periods: [[1400, 1600]]
+        certainty: hypothetical
+        stops: [tete, [30.42, -15.62], [28.82, -16.18]]
+
+  - id: ivory-roads-to-the-lakes
+    name: Ivory roads to the great lakes
+    goods: [ivory, enslaved people, copper, cloth, beads, brass wire, guns]
+    note: >-
+      Nyamwezi porters open the way from the interior of Tanzania to the coast around 1800 with ivory and copper. Soon Swahili and Omani merchants from Zanzibar lead caravans inland to Tabora, Ujiji and across the lakes. Each porter carries some
+      thirty kilos on the shoulders, for months. Many captives walk down in the same caravans, tied together, and are sold at Bagamoyo, Kilwa and Zanzibar. In the 1870s Tippu Tip rules a wide land west of Lake Tanganyika. Railways replace the porters
+      between 1901 and 1914.
+    sources:
+      - {title: "Nyamwezi people (Wikipedia)", url: "https://en.wikipedia.org/wiki/Nyamwezi_people"}
+      - {title: "Bagamoyo (Wikipedia)", url: "https://en.wikipedia.org/wiki/Bagamoyo"}
+      - {title: "Tabora (Wikipedia)", url: "https://en.wikipedia.org/wiki/Tabora"}
+      - {title: "Tippu Tip (Wikipedia)", url: "https://en.wikipedia.org/wiki/Tippu_Tip"}
+      - {title: "Yao people (East Africa) (Wikipedia)", url: "https://en.wikipedia.org/wiki/Yao_people_(East_Africa)"}
+      - {title: "Kamba people (Wikipedia)", url: "https://en.wikipedia.org/wiki/Kamba_people"}
+      - {title: "Nkhotakota (Wikipedia)", url: "https://en.wikipedia.org/wiki/Nkhotakota"}
+    legs:
+      - name: Bagamoyo to Tabora and Ujiji
+        way: track
+        periods: [[1800, 1914]]
+        certainty: conjectured
+        stops: [[38.9, -6.44], [37.0, -6.83], [36.48, -6.35], [34.8, -6.0], tabora, ujiji]
+      - name: Across Lake Tanganyika to Nyangwe
+        way: track
+        periods: [[1840, 1895]]
+        certainty: conjectured
+        stops: [[29.2, -5.93], [27.0, -4.9], [26.2, -4.22]]
+      - name: Tabora to Buganda
+        way: track
+        periods: [[1840, 1900]]
+        certainty: conjectured
+        stops: [tabora, [31.5, -2.2], [31.4, -1.2], [32.55, 0.3]]
+      - name: Kilwa to Lake Malawi
+        way: track
+        periods: [[1700, 1895]]
+        certainty: conjectured
+        stops: [[39.4, -8.93], [37.3, -10.6], [35.0, -12.1]]
+      - name: Mombasa to Mount Kenya and Lake Victoria
+        way: track
+        periods: [[1780, 1901]]
+        certainty: conjectured
+        stops: [mombasa, [38.55, -3.4], [37.68, -2.3], [37.3, -1.5], [36.4, -0.72], [34.5, 0.33]]
+
+  - id: cape-wagon-roads
+    name: Wagon roads of the Cape
+    goods: [wool, ivory, cattle, guns, diamonds, supplies]
+    note: >-
+      Settlers at the Cape drive ox wagons over the mountains and ever deeper into the land of the Khoekhoe and Xhosa. From 1836 some thousands leave British rule on the Great Trek, taking with them the servants they once enslaved, and seize land from the
+      peoples further north. A road past the mission of Kuruman leads hunters, traders and missionaries towards the Zambezi. Diamonds draw a stream of wagons to Kimberley from 1869, until the railway arrives there in 1885 and at Bulawayo in 1897.
+      The first years are estimates.
+    sources:
+      - {title: "Great Trek (Wikipedia)", url: "https://en.wikipedia.org/wiki/Great_Trek"}
+      - {title: "Cape Colony (Wikipedia)", url: "https://en.wikipedia.org/wiki/Cape_Colony"}
+      - {title: "Kimberley, South Africa (Wikipedia)", url: "https://en.wikipedia.org/wiki/Kimberley,_South_Africa"}
+      - {title: "Cape Government Railways (Wikipedia)", url: "https://en.wikipedia.org/wiki/Cape_Government_Railways"}
+    legs:
+      - name: Cape Town to Grahamstown
+        way: road
+        periods: [[1745, 1900]]
+        certainty: conjectured
+        stops: [cape-town, [19.45, -34.23], [20.44, -34.02], [22.45, -33.97], [25.4, -33.75], grahamstown]
+      - name: Cape Town to Kimberley
+        way: road
+        periods: [[1780, 1885]]
+        certainty: conjectured
+        stops: [cape-town, [19.45, -33.64], [22.58, -32.35], colesberg, [24.77, -28.74]]
+      - name: The road to the north by Kuruman
+        way: track
+        periods: [[1820, 1897]]
+        certainty: conjectured
+        stops: [colesberg, [23.77, -29.05], [23.43, -27.47], [25.3, -24.98], [26.5, -23.03], [27.5, -21.17], bulawayo]
+      - name: The Great Trek
+        way: track
+        periods: [[1836, 1880]]
+        certainty: conjectured
+        stops: [grahamstown, [26.0, -31.2], [26.83, -29.2], [27.23, -28.0], [28.1, -25.8]]
+      - name: Over the Drakensberg to Natal
+        way: track
+        periods: [[1837, 1880]]
+        certainty: conjectured
+        stops: [[27.23, -28.0], [29.05, -28.5], [30.38, -29.6], [31.0, -29.85]]
+
+  # ---------------------------------------------------------------- railways and highways
+  - id: uganda-railway
+    name: Uganda Railway
+    goods: [cotton, coffee, tea, machines, passengers]
+    note: >-
+      This is a railway. Britain builds it from Mombasa in 1896 and reaches Lake Victoria at Kisumu in 1901. Tens of thousands of workers come from India for it, and several thousand of them die. It
+      replaces the caravans of porters, brings settlers, and makes a small water stop into the city of Nairobi. The old line gives way to a new one with wider track, opened between Mombasa and Nairobi
+      in 2017.
+    sources:
+      - {title: "Uganda Railway (Wikipedia)", url: "https://en.wikipedia.org/wiki/Uganda_Railway"}
+      - {title: "Mombasa–Nairobi Standard Gauge Railway (Wikipedia)", url: "https://en.wikipedia.org/wiki/Mombasa%E2%80%93Nairobi_Standard_Gauge_Railway"}
+    legs:
+      - way: railway
+        periods: [[1901, now]]
+        certainty: conjectured
+        stops: [mombasa, [38.55, -3.4], [38.17, -2.7], [36.82, -1.29], [36.07, -0.3], [34.76, -0.1]]
+
+  - id: cairo-cape-town-highway
+    name: Cairo to Cape Town Highway
+    goods: [fuel, food, machines, passengers]
+    note: >-
+      A road the length of Africa is an old dream of the British Empire. Today it is Trans-African Highway 4 in a plan of the United Nations and the African states, pieced together from national roads. The
+      last long stretch without tarmac, in the north of Kenya, is finished only in the 2010s. Wars and borders still close parts of it from time to time. The start of the line is an estimate for when
+      the whole way could be driven.
+    sources:
+      - {title: "Cairo–Cape Town Highway (Wikipedia)", url: "https://en.wikipedia.org/wiki/Cairo%E2%80%93Cape_Town_Highway"}
+      - {title: "Trans-African Highway network (Wikipedia)", url: "https://en.wikipedia.org/wiki/Trans-African_Highway_network"}
+    legs:
+      - way: road
+        periods: [[1980, now]]
+        certainty: conjectured
+        stops: [cairo, asyut, aswan, [31.35, 21.8], [30.48, 19.17], khartoum, [35.4, 14.03], gondar, [38.75, 9.02], [38.48, 7.05], [39.05, 3.52], [37.99, 2.33], [36.82, -1.29], [36.7, -3.37], [35.75, -6.17], [33.45, -8.9], [31.45, -10.2], [28.3, -15.4], [25.86, -17.85], bulawayo, [29.45, -23.9], [28.1, -25.8], [26.2, -29.1], colesberg, [22.58, -32.35], [19.45, -33.64], cape-town]

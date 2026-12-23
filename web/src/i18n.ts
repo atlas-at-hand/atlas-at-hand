@@ -115,6 +115,7 @@ const en = {
   routeEstimate: 'The course between the stops is an estimate of the atlas, and many years are rounded.',
   'way.road': 'Built road',
   'way.track': 'Track',
+  'way.railway': 'Railway',
   'way.river': 'By river',
   'way.canal': 'By canal',
   'way.sea': 'By sea',

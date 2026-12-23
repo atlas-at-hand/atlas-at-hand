@@ -1,0 +1,2164 @@
+# Sea routes of the whole world. Straits have points of their own, since the grid of the way finder is coarse on long
+# crossings, and points far out at sea stand where ships went another way than the shortest, for the wind or a current.
+places:
+  # straits and capes
+  gibraltar: {name: Strait of Gibraltar, at: [-5.6, 35.95]}
+  messina: {name: Strait of Messina, at: [15.62, 38.2]}
+  dardanelles: {name: Dardanelles, at: [26.15, 40.0]}
+  gallipoli: {name: Gallipoli, at: [26.72, 40.4]}
+  bosporus-north: {name: Mouth of the Bosporus, at: [29.17, 41.27]}
+  bab-el-mandeb: {name: Bab el-Mandeb, at: [43.3, 12.55]}
+  strait-of-hormuz: {name: Strait of Hormuz, at: [56.6, 26.5]}
+  singapore: {name: Singapore, at: [103.85, 1.2]}
+  sunda: {name: Sunda Strait, at: [105.6, -6.0]}
+  dover: {name: Strait of Dover, at: [1.45, 51.03]}
+  skagen: {name: Skagen, at: [10.75, 57.9]}
+  sound: {name: The Sound at Helsingør, at: [12.64, 56.05]}
+  sound-south: {name: The Sound at Falsterbo, at: [12.7, 55.33]}
+  good-hope: {name: Cape of Good Hope, at: [18.3, -34.7]}
+  cape-horn: {name: Cape Horn, at: [-67.3, -56.4]}
+  finisterre: {name: Cape Finisterre, at: [-9.6, 43.1]}
+  ushant: {name: Ushant, at: [-5.4, 48.5]}
+  dondra: {name: Southern tip of Sri Lanka, at: [80.6, 5.8]}
+  # Mediterranean and Black Sea
+  tyre: {name: Tyre, at: [35.19, 33.27]}
+  byblos: {name: Byblos, at: [35.64, 34.12]}
+  ugarit: {name: Ugarit, at: [35.75, 35.6]}
+  enkomi: {name: Enkomi, at: [33.93, 35.15]}
+  gelidonya: {name: Cape Gelidonya, at: [30.42, 36.17]}
+  rhodes: {name: Rhodes, at: [28.24, 36.46]}
+  kommos: {name: Kommos, at: [24.75, 35.01]}
+  candia: {name: Candia (Heraklion), at: [25.14, 35.37]}
+  damietta: {name: Eastern mouth of the Nile, at: [31.85, 31.55]}
+  alexandria: {name: Alexandria, at: [29.88, 31.22]}
+  piraeus: {name: Piraeus, at: [23.63, 37.93]}
+  milos: {name: Milos, at: [24.45, 36.72]}
+  modon: {name: Modon (Methoni), at: [21.68, 36.8]}
+  corfu: {name: Corfu, at: [19.95, 39.62]}
+  constantinople: {name: Constantinople, at: [28.98, 41.0]}
+  caffa: {name: Caffa (Feodosia), at: [35.4, 45.03]}
+  syracuse: {name: Syracuse, at: [15.31, 37.06]}
+  carthage: {name: Carthage, at: [10.34, 36.85]}
+  ostia: {name: Ostia, at: [12.27, 41.74]}
+  puteoli: {name: Puteoli, at: [14.11, 40.82]}
+  marseille: {name: Marseille, at: [5.36, 43.29]}
+  genoa: {name: Genoa, at: [8.92, 44.4]}
+  venice: {name: Venice, at: [12.4, 45.42]}
+  palma: {name: Palma, at: [2.63, 39.55]}
+  cadiz: {name: Cádiz, at: [-6.3, 36.53]}
+  # Red Sea, Gulf and Indian Ocean
+  aden: {name: Aden, at: [45.02, 12.77]}
+  jeddah: {name: Jeddah, at: [39.15, 21.48]}
+  berenike: {name: Berenike, at: [35.48, 23.91]}
+  basra: {name: Mouth of the Shatt al-Arab, at: [48.6, 29.9]}
+  bahrain: {name: Bahrain, at: [50.52, 26.24]}
+  siraf: {name: Siraf, at: [52.34, 27.66]}
+  hormuz: {name: Hormuz, at: [56.46, 27.09]}
+  muscat: {name: Muscat, at: [58.6, 23.63]}
+  bombay: {name: Bombay, at: [72.83, 18.92]}
+  cambay: {name: Cambay (Khambhat), at: [72.58, 22.25]}
+  goa: {name: Goa, at: [73.8, 15.49]}
+  calicut: {name: Calicut (Kozhikode), at: [75.77, 11.25]}
+  cochin: {name: Cochin, at: [76.24, 9.96]}
+  quilon: {name: Quilon (Kollam), at: [76.57, 8.88]}
+  galle: {name: Galle, at: [80.21, 6.02]}
+  colombo: {name: Colombo, at: [79.84, 6.94]}
+  calcutta: {name: Mouth of the Hooghly below Calcutta, at: [88.1, 21.6]}
+  mombasa: {name: Mombasa, at: [39.68, -4.07]}
+  zanzibar: {name: Zanzibar, at: [39.18, -6.16]}
+  kilwa: {name: Kilwa, at: [39.52, -8.96]}
+  sofala: {name: Sofala, at: [34.75, -20.15]}
+  mozambique: {name: Mozambique Island, at: [40.75, -15.03]}
+  mauritius: {name: Mauritius, at: [57.5, -20.15]}
+  # South-East and East Asia
+  aceh: {name: Northern tip of Sumatra, at: [95.3, 5.85]}
+  kedah: {name: Kedah, at: [100.3, 5.72]}
+  malacca: {name: Malacca, at: [102.24, 2.18]}
+  palembang: {name: Mouth of the Musi below Palembang, at: [104.95, -2.3]}
+  batavia: {name: Batavia (Jakarta), at: [106.83, -6.08]}
+  makassar: {name: Makassar, at: [119.4, -5.13]}
+  ternate: {name: Ternate, at: [127.36, 0.78]}
+  ambon: {name: Ambon, at: [128.15, -3.72]}
+  banda: {name: Banda Islands, at: [129.9, -4.52]}
+  champa: {name: Port of Champa (Quy Nhơn), at: [109.25, 13.75]}
+  guangzhou: {name: Mouth of the Pearl River below Guangzhou, at: [113.7, 22.55]}
+  macau: {name: Macau, at: [113.56, 22.18]}
+  hong-kong: {name: Hong Kong, at: [114.17, 22.27]}
+  quanzhou: {name: Quanzhou, at: [118.75, 24.8]}
+  ningbo: {name: Ningbo, at: [121.85, 29.97]}
+  shanghai: {name: Mouth of the Yangtze at Shanghai, at: [122.0, 31.2]}
+  hakata: {name: Hakata, at: [130.38, 33.63]}
+  nagasaki: {name: Nagasaki, at: [129.82, 32.72]}
+  naha: {name: Naha, at: [127.66, 26.21]}
+  manila: {name: Manila, at: [120.95, 14.58]}
+  # western Europe
+  lisbon: {name: Lisbon, at: [-9.2, 38.68]}
+  nantes: {name: Mouth of the Loire below Nantes, at: [-2.25, 47.2]}
+  liverpool: {name: Liverpool, at: [-3.05, 53.42]}
+  southampton: {name: Southampton, at: [-1.35, 50.83]}
+  london: {name: London, at: [0.45, 51.47]}
+  bruges: {name: The Zwin below Bruges, at: [3.35, 51.37]}
+  rotterdam: {name: Rotterdam, at: [4.05, 51.98]}
+  texel: {name: Texel, at: [4.72, 53.0]}
+  hamburg: {name: Mouth of the Elbe below Hamburg, at: [8.8, 53.9]}
+  hedeby: {name: Hedeby, at: [9.6, 54.5]}
+  lubeck: {name: Lübeck, at: [10.88, 53.97]}
+  danzig: {name: Danzig, at: [18.68, 54.42]}
+  visby: {name: Visby, at: [18.28, 57.64]}
+  neva: {name: Mouth of the Neva, at: [30.1, 59.94]}
+  bergen: {name: Bergen, at: [5.3, 60.4]}
+  shetland: {name: Shetland, at: [-1.2, 60.1]}
+  iceland: {name: South-west Iceland, at: [-22.3, 64.1]}
+  # Atlantic islands and Africa
+  azores: {name: Azores, at: [-27.2, 38.62]}
+  canaries: {name: Canary Islands, at: [-15.4, 28.15]}
+  cape-verde: {name: Cape Verde Islands, at: [-23.5, 14.9]}
+  saint-helena: {name: Saint Helena, at: [-5.73, -15.92]}
+  goree: {name: Gorée, at: [-17.42, 14.66]}
+  bunce: {name: Bunce Island, at: [-13.15, 8.5]}
+  elmina: {name: Elmina and Cape Coast, at: [-1.3, 5.07]}
+  ouidah: {name: Ouidah, at: [2.09, 6.31]}
+  bonny: {name: Bonny, at: [7.15, 4.38]}
+  luanda: {name: Luanda, at: [13.22, -8.79]}
+  # Americas and Pacific
+  halifax: {name: Halifax, at: [-63.5, 44.55]}
+  st-johns: {name: St. John's, at: [-52.65, 47.56]}
+  grand-banks: {name: Grand Banks, at: [-51.0, 45.5]}
+  new-york: {name: New York, at: [-74.0, 40.55]}
+  charleston: {name: Charleston, at: [-79.85, 32.73]}
+  florida-strait: {name: Straits of Florida, at: [-79.75, 25.8]}
+  havana: {name: Havana, at: [-82.36, 23.16]}
+  veracruz: {name: Veracruz, at: [-96.12, 19.2]}
+  cartagena: {name: Cartagena, at: [-75.56, 10.4]}
+  portobelo: {name: Portobelo, at: [-79.66, 9.56]}
+  kingston: {name: Kingston, at: [-76.8, 17.93]}
+  cap-francais: {name: Cap-Français (Cap-Haïtien), at: [-72.19, 19.78]}
+  barbados: {name: Barbados, at: [-59.63, 13.09]}
+  dominica: {name: Dominica, at: [-61.2, 15.7]}
+  recife: {name: Recife, at: [-34.85, -8.05]}
+  salvador: {name: Salvador, at: [-38.53, -13.0]}
+  rio: {name: Rio de Janeiro, at: [-43.15, -22.95]}
+  buenos-aires: {name: Buenos Aires, at: [-58.35, -34.58]}
+  valparaiso: {name: Valparaíso, at: [-71.63, -33.02]}
+  callao: {name: Callao, at: [-77.16, -12.05]}
+  panama: {name: Panama City, at: [-79.52, 8.92]}
+  colon: {name: Colón, at: [-79.92, 9.4]}
+  acapulco: {name: Acapulco, at: [-99.9, 16.83]}
+  san-francisco: {name: San Francisco, at: [-122.55, 37.8]}
+  los-angeles: {name: Los Angeles, at: [-118.25, 33.7]}
+  honolulu: {name: Honolulu, at: [-157.87, 21.28]}
+  yokohama: {name: Yokohama, at: [139.7, 35.4]}
+  melbourne: {name: Melbourne, at: [144.7, -38.35]}
+  port-said: {name: Port Said, at: [32.32, 31.28]}
+  suez: {name: Suez, at: [32.55, 29.92]}
+  # Smaller ports. A lane touches a named place, but is rounded past a mere point.
+  sa-huynh: {name: Sa Huỳnh, at: [109.1, 14.65]}
+  umm-an-nar: {name: Umm an-Nar, at: [54.5, 24.6]}
+  sohar: {name: Sohar, at: [56.75, 24.35]}
+  indus-mouth: {name: Mouth of the Indus, at: [67.2, 24.3]}
+  marsa-matruh: {name: Marsa Matruh, at: [27.2, 31.45]}
+  thera: {name: Thera (Santorini), at: [25.43, 36.3]}
+  djerba: {name: Djerba, at: [11.1, 33.9]}
+  lixus: {name: Lixus, at: [-6.15, 35.25]}
+  histria: {name: Histria, at: [28.75, 44.5]}
+  trebizond: {name: Trebizond, at: [39.7, 41.03]}
+  alalia: {name: Alalia (Aleria), at: [9.55, 42.1]}
+  hepu: {name: Hepu, at: [109.1, 21.4]}
+  red-river: {name: Mouth of the Red River, at: [106.9, 20.5]}
+  martaban: {name: Gulf of Martaban, at: [97.5, 16.3]}
+  arakan: {name: Coast of Arakan, at: [92.2, 20.6]}
+  mylapore: {name: Mylapore (Chennai), at: [80.35, 13.1]}
+  nagapattinam: {name: Nagapattinam, at: [79.9, 10.75]}
+  quseir: {name: Quseir, at: [34.3, 26.05]}
+  gresik: {name: Gresik and Surabaya, at: [112.7, -6.85]}
+  chishan: {name: Chishan in Shandong, at: [122.5, 36.85]}
+  chao-phraya: {name: Mouth of the Chao Phraya below Ayutthaya, at: [100.6, 13.3]}
+  fremantle: {name: Fremantle, at: [115.6, -32.05]}
+  ras-tanura: {name: Ras Tanura, at: [50.2, 26.9]}
+  santos: {name: Santos, at: [-46.3, -24.1]}
+  tripoli: {name: Tripoli, at: [13.2, 33.0]}
+  malindi: {name: Malindi, at: [40.4, -3.2]}
+  hoi-an: {name: Hội An, at: [108.45, 15.9]}
+  malaga: {name: Málaga, at: [-4.4, 36.65]}
+  dikson: {name: Dikson, at: [80.3, 73.6]}
+
+routes:
+  # ---------------------------------------------------------------- Stone Age
+  - id: kozushima-obsidian
+    name: Obsidian of Kōzushima
+    goods: [obsidian]
+    note: >-
+      People fetch obsidian, a volcanic glass for sharp tools, from the small island of Kōzushima and bring it over open water to
+      Honshu. The first crossings are about 38,000 years old, long before this atlas begins, and count among the oldest known
+      return voyages anywhere. The sea lies much lower in the ice age, but the island is never joined to the land. What the boats
+      were like is not known. The end of the crossings, in the Bronze Age of Japan, is an estimate.
+    sources:
+      - {title: "Palaeolithic seafaring in East Asia: testing the bamboo raft hypothesis (Antiquity, 2019)", url: "https://www.cambridge.org/core/product/0A30DF8514DF32E0E9273AA3364B8055/core-reader"}
+      - {title: "Kōzu-shima (Wikipedia)", url: "https://en.wikipedia.org/wiki/K%C5%8Dzu-shima"}
+    legs:
+      - way: sea
+        periods: [[20000 BCE, 300 BCE]]
+        certainty: conjectured
+        stops: [[139.13, 34.22], [138.98, 34.65]]
+
+  - id: new-britain-obsidian
+    name: Obsidian of New Britain
+    goods: [obsidian, pottery, shells, stone axes]
+    note: >-
+      Obsidian from New Britain reaches a cave in the south of New Ireland about 20,000 years ago, some 350 kilometres from its source.
+      It is the oldest known movement of the stone in the region, and it crosses the sea. From about 1350 BCE the people who
+      make Lapita pottery carry the same glass far out into the Pacific, as far as Fiji, together with pots, axes and shells. How
+      often anyone sailed the whole way is not known: many pieces probably went from hand to hand.
+    sources:
+      - {title: "Leavesley and Read, Late-Pleistocene and Holocene Obsidian Transfer in the Bismarck Archipelago (Pacific Studies, 2011)", url: "https://digitalcollections.byuh.edu/pacific-studies-journal/vol34/iss1/2"}
+      - {title: "Lapita culture (Wikipedia)", url: "https://en.wikipedia.org/wiki/Lapita_culture"}
+    legs:
+      - name: New Britain to New Ireland
+        way: sea
+        periods: [[18000 BCE, 500 BCE]]
+        certainty: conjectured
+        stops: [[150.1, -5.25], [152.0, -4.05], [152.75, -4.55]]
+      - name: Lapita voyages to the Solomons, Vanuatu and New Caledonia
+        way: sea
+        periods: [[1350 BCE, 750 BCE]]
+        certainty: conjectured
+        stops: [[152.0, -4.05], [154.6, -5.3], [158.0, -7.6], [161.9, -10.0], [166.0, -10.6], [168.2, -17.8], [164.9, -20.95]]
+      - name: To Fiji
+        way: sea
+        periods: [[1000 BCE, 750 BCE]]
+        certainty: hypothetical
+        stops: [[168.2, -17.8], [177.25, -18.1]]
+
+  - id: mediterranean-obsidian
+    name: Obsidian of the Mediterranean islands
+    goods: [obsidian]
+    note: >-
+      Hunters fetch obsidian by sea from the island of Milos before farming begins, and leave it in Franchthi Cave on the Greek mainland from about 13,000 BCE.
+      The first farmers keep up the voyages, to Crete and the coasts of the Aegean. In the west, Lipari and Monte Arci in
+      Sardinia send the same volcanic glass to Italy, Corsica and the south of France. Metal takes its place in the Bronze Age.
+      The other years are estimates.
+    sources:
+      - {title: "Franchthi Cave (Wikipedia)", url: "https://en.wikipedia.org/wiki/Franchthi_Cave"}
+      - {title: "Milos (Wikipedia)", url: "https://en.wikipedia.org/wiki/Milos"}
+      - {title: "Obsidian (Wikipedia)", url: "https://en.wikipedia.org/wiki/Obsidian"}
+      - {title: "Monte Arci (Wikipedia)", url: "https://en.wikipedia.org/wiki/Monte_Arci"}
+      - {title: "Lipari (Wikipedia)", url: "https://en.wikipedia.org/wiki/Lipari"}
+    legs:
+      - name: Milos to the mainland
+        way: sea
+        periods: [[13000 BCE, 1200 BCE]]
+        certainty: conjectured
+        stops: [milos, [23.75, 37.4], [23.13, 37.42]]
+      - name: Milos to Crete
+        way: sea
+        periods: [[7000 BCE, 1200 BCE]]
+        certainty: conjectured
+        stops: [milos, candia]
+      - name: Lipari to southern Italy
+        way: sea
+        periods: [[5500 BCE, 1500 BCE]]
+        certainty: conjectured
+        stops: [[14.96, 38.47], [15.85, 38.65], [16.1, 38.9]]
+      - name: Sardinia to Corsica and Liguria
+        way: sea
+        periods: [[5500 BCE, 2500 BCE]]
+        certainty: conjectured
+        stops: [[8.5, 39.87], [8.7, 41.9], [8.4, 44.25]]
+      - name: Sardinia to southern France
+        way: sea
+        periods: [[5500 BCE, 2500 BCE]]
+        certainty: hypothetical
+        stops: [[8.5, 39.87], [8.0, 41.2], marseille]
+
+  # ---------------------------------------------------------------- Bronze Age
+  - id: taiwan-jade
+    name: Jade of Taiwan
+    goods: [jade]
+    note: >-
+      Green jade from Fengtian in eastern Taiwan travels by boat to the Philippines, Borneo and the coasts of Vietnam and Thailand.
+      The oldest pieces outside Taiwan lie on Luzon. From about 500 BCE workshops in several places cut the raw stone into the
+      same earrings, called lingling-o. The study that traced the jade follows it over some 3,000 years. The stops are finds, and the ways between
+      them are estimates.
+    sources:
+      - {title: "Hung and others, Ancient jades map 3,000 years of prehistoric exchange in Southeast Asia (PNAS, 2007)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2148369"}
+      - {title: "Lingling-o (Wikipedia)", url: "https://en.wikipedia.org/wiki/Lingling-o"}
+    legs:
+      - name: Taiwan to Luzon
+        way: sea
+        periods: [[2000 BCE, 500]]
+        certainty: conjectured
+        stops: [[121.65, 23.95], [121.55, 22.05], [121.95, 20.4], [121.7, 18.35]]
+      - name: Along the Philippines to Palawan
+        way: sea
+        periods: [[1500 BCE, 500]]
+        certainty: conjectured
+        stops: [[121.7, 18.35], [120.6, 18.5], [120.2, 14.0], [117.95, 9.3]]
+      - name: To Vietnam and Thailand
+        way: sea
+        periods: [[500 BCE, 500]]
+        certainty: conjectured
+        stops: [[117.95, 9.3], sa-huynh, [105.0, 8.4], [99.25, 10.45]]
+      - name: To Borneo
+        way: sea
+        periods: [[500 BCE, 500]]
+        certainty: hypothetical
+        stops: [[117.95, 9.3], [113.75, 3.9]]
+
+  - id: egypt-and-byblos
+    name: Egypt and Byblos
+    goods: [cedar wood, wine, oil, papyrus, gold]
+    note: >-
+      Egypt has little timber, so it fetches cedar from Lebanon by sea. Wood from Byblos lies in tombs of the First Dynasty, and
+      an old Egyptian word for a seagoing ship is "Byblos ship". Egypt pays with gold, linen and later with papyrus, from which the
+      Greek word for book, and so the Bible, takes its name. The trade falters when the state is weak, and the gap in
+      the years is an estimate.
+    sources:
+      - {title: "Byblos (Wikipedia)", url: "https://en.wikipedia.org/wiki/Byblos"}
+    legs:
+      - way: sea
+        periods: [[3000 BCE, 2180 BCE], [2000 BCE, 1070 BCE], [950 BCE, 330 BCE]]
+        certainty: conjectured
+        stops: [byblos, tyre, [34.5, 31.67], damietta]
+
+  - id: ur-dilmun-magan-meluhha
+    name: Ur, Dilmun, Magan and Meluhha
+    goods: [copper, carnelian, timber, ivory, lapis lazuli, wool cloth, barley]
+    note: >-
+      Ships link the cities of Sumer with Dilmun around Bahrain, Magan in Oman and Meluhha, which most scholars see as the Indus cities.
+      King Sargon of Akkad speaks of ships from all three. Copper comes from Magan, and wood, carnelian and ivory from the Indus. The trade
+      with the Indus ends as its cities decline after about 1900 BCE. The coast lies closer to Ur then than it does today, and the way along the river stands for
+      waters that have since moved.
+    sources:
+      - {title: "Meluhha (Wikipedia)", url: "https://en.wikipedia.org/wiki/Meluhha"}
+      - {title: "Dilmun (Wikipedia)", url: "https://en.wikipedia.org/wiki/Dilmun"}
+      - {title: "Magan (civilization) (Wikipedia)", url: "https://en.wikipedia.org/wiki/Magan_(civilization)"}
+      - {title: "Indo-Mesopotamia relations (Wikipedia)", url: "https://en.wikipedia.org/wiki/Indo-Mesopotamia_relations"}
+    legs:
+      - name: From Ur to the Gulf
+        way: river
+        periods: [[2600 BCE, 1700 BCE]]
+        certainty: hypothetical
+        stops: [[46.1, 30.96], [47.43, 31.0], [47.85, 30.52], basra]
+      - name: Dilmun
+        way: sea
+        periods: [[2600 BCE, 1700 BCE]]
+        certainty: conjectured
+        stops: [basra, [48.33, 29.42], bahrain]
+      - name: Magan
+        way: sea
+        periods: [[2500 BCE, 1800 BCE]]
+        certainty: conjectured
+        stops: [bahrain, umm-an-nar, strait-of-hormuz, sohar, [59.85, 22.45]]
+      - name: Meluhha
+        way: sea
+        periods: [[2450 BCE, 1900 BCE]]
+        certainty: conjectured
+        stops: [strait-of-hormuz, [61.9, 25.1], indus-mouth, [68.9, 22.3], [70.9, 20.65], [72.3, 21.9]]
+
+  - id: punt-by-sea
+    name: Voyages to Punt
+    goods: [incense, gold, ebony, ivory, wild animals, enslaved people]
+    note: >-
+      Egypt sends ships down the Red Sea to Punt for incense, gold, ebony and living animals, and some voyages bring back people.
+      King Sahure orders the first voyage we know of. The harbour is Mersa Gawasis, where ship timbers, ropes and inscriptions survive.
+      Queen Hatshepsut has her five ships carved on her temple. Where Punt lay is debated: most place it on
+      the coast of today's Sudan and Eritrea or further round the Horn, so the last part of the way is a guess. The voyages were
+      state expeditions, not a regular lane.
+    sources:
+      - {title: "Land of Punt (Wikipedia)", url: "https://en.wikipedia.org/wiki/Land_of_Punt"}
+      - {title: "Mersa Gawasis (Wikipedia)", url: "https://en.wikipedia.org/wiki/Mersa_Gawasis"}
+    legs:
+      - name: Down the Red Sea
+        way: sea
+        periods: [[2480 BCE, 2200 BCE], [1980 BCE, 1750 BCE], [1480 BCE, 1150 BCE]]
+        certainty: conjectured
+        stops: [[34.05, 26.55], [35.6, 23.9], [37.4, 19.4], [39.7, 15.35]]
+      - name: Perhaps on to the Horn of Africa
+        way: sea
+        periods: [[1480 BCE, 1150 BCE]]
+        certainty: hypothetical
+        stops: [[39.7, 15.35], bab-el-mandeb, [45.0, 10.5]]
+
+  - id: bronze-age-mediterranean
+    name: Copper ships of the Bronze Age
+    goods: [copper, tin, glass, ivory, resin, oil, wine, pottery]
+    note: >-
+      Ships carry copper from Cyprus, with tin, glass, ivory and fine pottery, around the eastern Mediterranean. One of them sinks at Uluburun,
+      off the south coast of Turkey, in the late 14th century BCE, with goods from many lands on board. Its last port is not known. Copper ingots
+      shaped like an ox hide turn up from Egypt to Sardinia. Many think that ships went round against the clock, with the winds and the current,
+      but no source of the time says so. The trade shrinks when the palaces fall around 1200 BCE.
+    sources:
+      - {title: "Uluburun shipwreck (Wikipedia)", url: "https://en.wikipedia.org/wiki/Uluburun_shipwreck"}
+      - {title: "Oxhide ingot (Wikipedia)", url: "https://en.wikipedia.org/wiki/Oxhide_ingot"}
+    legs:
+      - name: From the Levant past Cyprus and Uluburun to the Aegean
+        way: sea
+        periods: [[1650 BCE, 1180 BCE]]
+        certainty: conjectured
+        stops: [damietta, tyre, ugarit, enkomi, [33.0, 34.55], gelidonya, [29.68, 36.1], rhodes, kommos]
+      - name: From Crete to Egypt
+        way: sea
+        periods: [[1950 BCE, 1180 BCE]]
+        certainty: conjectured
+        stops: [kommos, marsa-matruh, [30.4, 31.6], damietta]
+      - name: The Aegean
+        way: sea
+        periods: [[1950 BCE, 1180 BCE]]
+        certainty: conjectured
+        stops: [candia, thera, milos, [23.0, 37.45]]
+      - name: To Sicily and Sardinia
+        way: sea
+        periods: [[1450 BCE, 1000 BCE]]
+        certainty: conjectured
+        stops: [kommos, [21.6, 36.6], [15.3, 37.0], [13.6, 37.2], [9.0, 38.9]]
+
+  - id: atlantic-bronze
+    name: Atlantic coast of the Bronze Age
+    goods: [tin, copper, bronze, gold]
+    note: >-
+      People along the Atlantic, from Iberia to the British Isles, use much the same bronze tools and weapons and feast in the same way.
+      Tin from Cornwall and Brittany moves along these coasts. Later a Greek writer tells of Ictis, an island in Britain where
+      traders buy tin to carry through Gaul. Most goods probably passed from one coast to the next, not on one long voyage. No ship's way is recorded.
+    sources:
+      - {title: "Atlantic Bronze Age (Wikipedia)", url: "https://en.wikipedia.org/wiki/Atlantic_Bronze_Age"}
+      - {title: "Ictis (Wikipedia)", url: "https://en.wikipedia.org/wiki/Ictis"}
+      - {title: "Tin sources and trade during antiquity (Wikipedia)", url: "https://en.wikipedia.org/wiki/Tin_sources_and_trade_during_antiquity"}
+    legs:
+      - name: Cornwall to Brittany
+        way: sea
+        periods: [[2000 BCE, 50 BCE]]
+        certainty: hypothetical
+        stops: [[-5.45, 50.1], ushant, [-3.0, 47.5]]
+      - name: Brittany to Iberia
+        way: sea
+        periods: [[1300 BCE, 700 BCE]]
+        certainty: hypothetical
+        stops: [[-3.0, 47.5], finisterre, lisbon, [-6.95, 37.15]]
+      - name: Cornwall to Ireland
+        way: sea
+        periods: [[2000 BCE, 700 BCE]]
+        certainty: hypothetical
+        stops: [[-5.45, 50.1], [-6.4, 52.2], [-6.1, 53.35]]
+
+  # ---------------------------------------------------------------- Phoenicians, Greeks, Romans
+  - id: phoenician-lanes
+    name: Phoenician sea lanes
+    goods: [purple cloth, silver, tin, cedar wood, glass, ivory, wine]
+    note: >-
+      Sailors from Tyre and the other Phoenician cities trade along the whole Mediterranean and settle at good harbours. Their greatest prize is the silver
+      of southern Spain, shipped from Gadir, today's Cádiz. Legend sets the founding of Gadir around 1100 BCE, but finds there begin later, so
+      the line starts in the 9th century. Carthage takes over the western lanes and holds them until Rome destroys it in 146 BCE.
+    sources:
+      - {title: "Phoenicia (Wikipedia)", url: "https://en.wikipedia.org/wiki/Phoenicia"}
+      - {title: "Cádiz (Wikipedia)", url: "https://en.wikipedia.org/wiki/C%C3%A1diz"}
+    legs:
+      - name: West along the islands
+        way: sea
+        periods: [[850 BCE, 330 BCE]]
+        certainty: conjectured
+        stops: [tyre, [33.63, 34.88], [32.35, 34.7], rhodes, kommos, [14.55, 35.85], [12.45, 37.87], carthage]
+      - name: Sardinia, Ibiza and Gadir
+        way: sea
+        periods: [[800 BCE, 206 BCE]]
+        certainty: conjectured
+        stops: [carthage, [9.02, 38.97], [1.43, 38.88], [-0.9, 37.55], [-4.1, 36.7], gibraltar, cadiz]
+      - name: Home along Africa
+        way: sea
+        periods: [[800 BCE, 146 BCE]]
+        certainty: conjectured
+        stops: [cadiz, gibraltar, [-2.9, 35.35], [1.8, 36.65], carthage, djerba, [14.3, 32.68]]
+      - name: From Libya to Egypt and Tyre
+        way: sea
+        periods: [[800 BCE, 330 BCE]]
+        certainty: hypothetical
+        stops: [[14.3, 32.68], [20.0, 32.9], alexandria, damietta, tyre]
+      - name: The Atlantic coast of Morocco
+        way: sea
+        periods: [[700 BCE, 146 BCE]]
+        certainty: conjectured
+        stops: [cadiz, lixus, [-9.8, 31.5]]
+
+  - id: greek-lanes
+    name: Greek sea lanes
+    goods: [grain, olive oil, wine, pottery, fish, timber, enslaved people]
+    note: >-
+      Greek cities found hundreds of colonies around the Mediterranean and the Black Sea from the 8th century BCE, and ships keep them in touch. Oil,
+      wine and painted pottery go out. Grain, fish, timber and enslaved people come back. Athens lives in good part on grain from
+      the Black Sea and guards the straits for its sake. Naukratis is the Greek port in Egypt, and Marseille the gate to Gaul.
+    sources:
+      - {title: "Greek colonisation (Wikipedia)", url: "https://en.wikipedia.org/wiki/Greek_colonisation"}
+      - {title: "Pontic Olbia (Wikipedia)", url: "https://en.wikipedia.org/wiki/Pontic_Olbia"}
+      - {title: "Bosporan Kingdom (Wikipedia)", url: "https://en.wikipedia.org/wiki/Bosporan_Kingdom"}
+      - {title: "Naucratis (Wikipedia)", url: "https://en.wikipedia.org/wiki/Naucratis"}
+    legs:
+      - name: To the straits
+        way: sea
+        periods: [[650 BCE, 330]]
+        certainty: conjectured
+        stops: [piraeus, [24.1, 37.7], [24.75, 38.0], dardanelles, gallipoli, constantinople, bosporus-north]
+      - name: Western Black Sea to Olbia
+        way: sea
+        periods: [[630 BCE, 240]]
+        certainty: conjectured
+        stops: [bosporus-north, histria, [31.4, 46.5]]
+      - name: Crimea and the Sea of Azov
+        way: sea
+        periods: [[600 BCE, 370]]
+        certainty: conjectured
+        stops: [bosporus-north, [33.4, 44.6], caffa, [36.5, 45.25], [39.2, 47.1]]
+      - name: Sinope, Trebizond and Colchis
+        way: sea
+        periods: [[630 BCE, 250]]
+        certainty: conjectured
+        stops: [bosporus-north, [31.4, 41.35], [35.15, 42.05], trebizond, [41.6, 42.15]]
+      - name: To Sicily and southern Italy
+        way: sea
+        periods: [[730 BCE, 200 BCE]]
+        certainty: conjectured
+        stops: [piraeus, [23.1, 36.4], modon, corfu, [17.2, 40.4], syracuse, messina, [14.05, 40.85]]
+      - name: To Marseille and Spain
+        way: sea
+        periods: [[600 BCE, 50 BCE]]
+        certainty: conjectured
+        stops: [[14.05, 40.85], alalia, marseille, [3.12, 42.14]]
+      - name: To Naukratis
+        way: sea
+        periods: [[620 BCE, 330 BCE]]
+        certainty: conjectured
+        stops: [piraeus, [27.3, 37.5], rhodes, [30.1, 31.35]]
+      - name: To Cyrene
+        way: sea
+        periods: [[630 BCE, 300 BCE]]
+        certainty: conjectured
+        stops: [piraeus, thera, [23.5, 35.2], [21.97, 32.9]]
+
+  - id: roman-grain-ships
+    name: Grain ships to Rome and Constantinople
+    goods: [wheat, papyrus, glass, linen]
+    note: >-
+      Rome feeds up to a million people with grain from overseas, much of it handed out free. It comes from Sicily, Sardinia and Africa, and after 30 BCE also
+      from Egypt. The state charters large private ships. With the wind behind them they reach Alexandria in as little as two weeks, but loaded, against the wind,
+      they go the long way by Cyprus, Myra and Crete. From 330 Egypt's grain goes to Constantinople instead, until the Persians
+      take Egypt in 618. The Vandals cut off Africa in 439.
+    sources:
+      - {title: "Cura annonae (Wikipedia)", url: "https://en.wikipedia.org/wiki/Cura_annonae"}
+    legs:
+      - name: Loaded, from Alexandria to Rome
+        way: sea
+        periods: [[30 BCE, 330]]
+        certainty: conjectured
+        stops: [alexandria, [32.2, 34.6], [29.98, 36.2], [27.35, 36.6], [26.4, 35.0], [24.75, 34.8], [14.6, 35.85], syracuse, messina, puteoli, ostia]
+      - name: Back, with the wind
+        way: sea
+        periods: [[30 BCE, 330]]
+        certainty: conjectured
+        stops: [ostia, puteoli, messina, [23.3, 34.9], alexandria]
+      - name: From Carthage
+        way: sea
+        periods: [[146 BCE, 439]]
+        certainty: conjectured
+        stops: [carthage, [9.75, 39.1], ostia]
+      - name: From Sicily
+        way: sea
+        periods: [[210 BCE, 500]]
+        certainty: conjectured
+        stops: [syracuse, messina, ostia]
+      - name: From Alexandria to Constantinople
+        way: sea
+        periods: [[330, 618]]
+        certainty: conjectured
+        stops: [alexandria, [32.2, 34.6], [29.98, 36.2], rhodes, [26.0, 38.4], [26.0, 39.85], dardanelles, gallipoli, constantinople]
+
+  - id: roman-western-lanes
+    name: Oil and wine of the Roman West
+    goods: [olive oil, wine, fish sauce, metals, pottery, enslaved people]
+    note: >-
+      Ships carry olive oil and fish sauce from southern Spain to Rome, and wine from Italy to Gaul. In Rome the broken oil jars, most of them from the valley
+      of the Guadalquivir, make a hill of their own, Monte Testaccio. Other ships supply the army in Britain across the Channel and up the Atlantic coast.
+      The oil trade is at its height in the first three centuries CE. The years of the other legs are estimates.
+    sources:
+      - {title: "Monte Testaccio (Wikipedia)", url: "https://en.wikipedia.org/wiki/Monte_Testaccio"}
+    legs:
+      - name: From Spain to Rome
+        way: sea
+        periods: [[100 BCE, 450]]
+        certainty: conjectured
+        stops: [cadiz, gibraltar, [-0.9, 37.55], [2.9, 39.15], [9.2, 41.3], ostia]
+      - name: From Italy to Narbonne
+        way: sea
+        periods: [[150 BCE, 450]]
+        certainty: conjectured
+        stops: [ostia, [9.55, 42.9], marseille, [3.15, 43.1]]
+      - name: Along the Atlantic to Britain
+        way: sea
+        periods: [[40, 300]]
+        certainty: conjectured
+        stops: [cadiz, finisterre, ushant, [1.6, 50.75], [1.45, 51.3]]
+
+  - id: rome-and-india
+    name: Rome and India
+    goods: [pepper, spices, cotton cloth, pearls, ivory, incense, gold coins, wine, glass]
+    note: >-
+      Ships leave Egypt's ports on the Red Sea in summer and cross the open sea to India with the monsoon, then come home with the winter winds. Greek sailors learn
+      the way in the late second century BCE. Under Augustus up to 120 ships a year leave Myos Hormos. A handbook of the
+      first century, the Periplus of the Erythraean Sea, names the harbours and goods as far as Muziris in Kerala and Rhapta in East Africa.
+      The trade falls in the third century, recovers, and ends around the time Berenike is left in the sixth. Rhapta and
+      Muziris have not been found for certain.
+    sources:
+      - {title: "Indo-Roman trade relations (Wikipedia)", url: "https://en.wikipedia.org/wiki/Indo-Roman_trade_relations"}
+      - {title: "Periplus of the Erythraean Sea (Wikipedia)", url: "https://en.wikipedia.org/wiki/Periplus_of_the_Erythraean_Sea"}
+      - {title: "Berenice Troglodytica (Wikipedia)", url: "https://en.wikipedia.org/wiki/Berenice_Troglodytica"}
+      - {title: "Myos Hormos (Wikipedia)", url: "https://en.wikipedia.org/wiki/Myos_Hormos"}
+    legs:
+      - name: Myos Hormos
+        way: sea
+        periods: [[250 BCE, 250]]
+        certainty: conjectured
+        stops: [[34.25, 26.15], berenike]
+      - name: Down the Red Sea
+        way: sea
+        periods: [[270 BCE, 550]]
+        certainty: conjectured
+        stops: [berenike, [38.0, 19.0], [41.0, 15.6], bab-el-mandeb, aden, [48.35, 13.95]]
+      - name: Over the ocean to Muziris
+        way: sea
+        periods: [[100 BCE, 550]]
+        certainty: conjectured
+        stops: [[48.35, 13.95], [52.3, 14.8], [64.0, 13.5], [76.15, 10.17]]
+      - name: To the Indus and Barygaza
+        way: sea
+        periods: [[110 BCE, 550]]
+        certainty: conjectured
+        stops: [[52.3, 14.8], [59.6, 20.0], indus-mouth, [68.8, 22.3], [72.55, 21.6]]
+      - name: Along the coast of India
+        way: sea
+        periods: [[50 BCE, 550]]
+        certainty: conjectured
+        stops: [[72.55, 21.6], bombay, [76.15, 10.17], [77.5, 7.95], [79.85, 11.88]]
+      - name: The coast of East Africa
+        way: sea
+        periods: [[1, 400]]
+        certainty: conjectured
+        stops: [aden, [51.35, 11.9], [51.3, 10.35], [45.4, 1.95], [40.95, -2.3], [39.6, -7.9]]
+
+  # ---------------------------------------------------------------- Asia's seas
+  - id: maritime-silk-road
+    name: Maritime Silk Road
+    goods: [silk, porcelain, spices, incense, glass, cotton cloth, tin]
+    note: >-
+      A chain of sea routes joins China with South-East Asia, India and the lands beyond. Austronesian sailors run much of it in the first
+      thousand years, and Chinese junks sail far only from about the 10th century. At first goods go through Óc Eo in Funan and are
+      carried over the narrow neck of the Malay Peninsula. From the 7th century ships go round by the Strait of Malacca, where Srivijaya takes
+      its share. Guangzhou is the great port of Tang China, and Quanzhou that of the Song and Yuan. Few merchants travel the whole way.
+    sources:
+      - {title: "Maritime Silk Road (Wikipedia)", url: "https://en.wikipedia.org/wiki/Maritime_Silk_Road"}
+      - {title: "Óc Eo (Wikipedia)", url: "https://en.wikipedia.org/wiki/%C3%93c_Eo"}
+      - {title: "Khao Sam Kaeo (Wikipedia)", url: "https://en.wikipedia.org/wiki/Khao_Sam_Kaeo"}
+      - {title: "Srivijaya (Wikipedia)", url: "https://en.wikipedia.org/wiki/Srivijaya"}
+      - {title: "Quanzhou (Wikipedia)", url: "https://en.wikipedia.org/wiki/Quanzhou"}
+    legs:
+      - name: From southern China to Funan
+        way: sea
+        periods: [[150 BCE, 600]]
+        certainty: conjectured
+        stops: [guangzhou, [110.2, 20.2], hepu, red-river, champa, [104.8, 8.3], [104.9, 10.1]]
+      - name: From Funan to the Malay Peninsula
+        way: sea
+        periods: [[150 BCE, 600]]
+        certainty: conjectured
+        stops: [[104.9, 10.1], [99.25, 10.45]]
+      - name: Over the neck of the peninsula
+        way: track
+        periods: [[300 BCE, 600]]
+        certainty: conjectured
+        stops: [[99.18, 10.52], [98.65, 9.95]]
+      - name: Over the Bay of Bengal
+        way: sea
+        periods: [[300 BCE, 600]]
+        certainty: conjectured
+        stops: [[98.55, 9.9], [92.8, 10.2], [79.85, 11.88]]
+      - name: Along the Bay of Bengal
+        way: sea
+        periods: [[300 BCE, 600]]
+        certainty: conjectured
+        stops: [[98.55, 9.9], martaban, [94.2, 16.0], arakan, [88.0, 21.75], [85.8, 19.75], [81.2, 16.1], [79.85, 11.88]]
+      - name: From China to Srivijaya
+        way: sea
+        periods: [[600, 1500]]
+        certainty: conjectured
+        stops: [guangzhou, [111.0, 18.4], champa, [107.0, 8.5], [104.9, 0.4], palembang]
+      - name: Through the Strait of Malacca to India
+        way: sea
+        periods: [[600, 1500]]
+        certainty: conjectured
+        stops: [palembang, [104.6, 0.9], singapore, malacca, kedah, aceh, [92.8, 6.5], [81.9, 6.4], nagapattinam]
+      - name: From Quanzhou
+        way: sea
+        periods: [[1000, 1400]]
+        certainty: conjectured
+        stops: [quanzhou, [114.5, 21.6], champa]
+
+  - id: siraf-to-canton
+    name: From the Gulf to Canton
+    goods: [silk, porcelain, incense, pearls, dates, camphor]
+    note: >-
+      Persian and Arab ships sail all the way from the Gulf to China and back, a voyage of about a year and a half. Goods from Basra are loaded at
+      Siraf, and the ships call at Muscat and Quilon. The wreck of such a ship, lost off Belitung around 830, held tens of thousands
+      of Chinese bowls. Rebels kill many foreign merchants in Guangzhou in 879, and after that most ships meet halfway, in the Strait of Malacca.
+      An earthquake ruins much of Siraf in 977.
+    sources:
+      - {title: "Bandar Siraf (Wikipedia)", url: "https://en.wikipedia.org/wiki/Bandar_Siraf"}
+      - {title: "Belitung shipwreck (Wikipedia)", url: "https://en.wikipedia.org/wiki/Belitung_shipwreck"}
+      - {title: "Kollam (Wikipedia)", url: "https://en.wikipedia.org/wiki/Kollam"}
+      - {title: "Guangzhou massacre (Wikipedia)", url: "https://en.wikipedia.org/wiki/Guangzhou_massacre"}
+    legs:
+      - name: Basra to Siraf and Muscat
+        way: sea
+        periods: [[600, 1050]]
+        certainty: conjectured
+        stops: [basra, siraf, strait-of-hormuz, muscat]
+      - name: Muscat to Quilon and the Strait of Malacca
+        way: sea
+        periods: [[700, 1050]]
+        certainty: conjectured
+        stops: [muscat, [59.9, 22.5], quilon, dondra, [93.8, 7.3], kedah]
+      - name: On to China
+        way: sea
+        periods: [[700, 880]]
+        certainty: conjectured
+        stops: [kedah, malacca, singapore, [104.2, 2.8], champa, [111.0, 18.4], guangzhou]
+
+  - id: indian-ocean-monsoon
+    name: Monsoon routes of the Indian Ocean
+    goods: [pepper, cotton cloth, horses, spices, pearls, incense, porcelain, dates]
+    note: >-
+      Merchants of many peoples and faiths cross the Indian Ocean with the monsoon, which blows one way in summer and the other in winter. The great markets are Hormuz, Aden,
+      Cambay, Calicut and, from about 1400, Malacca. Pepper and cloth go west, and horses and silver come east. The fleets of Portugal take or attack most
+      of these ports from 1500 and tax the trade, but Asian ships go on sailing. Dhows still cross with the monsoon in the 20th century. The years of the legs
+      are estimates from the rise and fall of the ports.
+    sources:
+      - {title: "Kozhikode (Wikipedia)", url: "https://en.wikipedia.org/wiki/Kozhikode"}
+      - {title: "Khambhat (Wikipedia)", url: "https://en.wikipedia.org/wiki/Khambhat"}
+      - {title: "Kingdom of Hormuz (Wikipedia)", url: "https://en.wikipedia.org/wiki/Kingdom_of_Hormuz"}
+      - {title: "Malacca Sultanate (Wikipedia)", url: "https://en.wikipedia.org/wiki/Malacca_Sultanate"}
+      - {title: "Aden (Wikipedia)", url: "https://en.wikipedia.org/wiki/Aden"}
+      - {title: "Dhow (Wikipedia)", url: "https://en.wikipedia.org/wiki/Dhow"}
+    legs:
+      - name: The head of the Gulf to Hormuz
+        way: sea
+        periods: [[1050, 1950]]
+        certainty: conjectured
+        stops: [basra, [51.5, 27.4], hormuz]
+      - name: Hormuz to Cambay
+        way: sea
+        periods: [[1050, 1750]]
+        certainty: conjectured
+        stops: [hormuz, strait-of-hormuz, muscat, [67.0, 22.6], [70.95, 20.6], cambay]
+      - name: Along the west coast of India
+        way: sea
+        periods: [[600, 1900]]
+        certainty: conjectured
+        stops: [cambay, bombay, goa, calicut, cochin, quilon]
+      - name: Aden to Calicut
+        way: sea
+        periods: [[900, 1600]]
+        certainty: conjectured
+        stops: [aden, [52.5, 14.8], calicut]
+      - name: Aden to Cambay
+        way: sea
+        periods: [[900, 1700]]
+        certainty: conjectured
+        stops: [aden, [52.5, 14.8], [69.5, 20.7], cambay]
+      - name: The Red Sea
+        way: sea
+        periods: [[700, 1880]]
+        certainty: conjectured
+        stops: [aden, bab-el-mandeb, [42.0, 14.8], jeddah, quseir, suez]
+      - name: Aydhab to Jeddah
+        way: sea
+        periods: [[960, 1426]]
+        certainty: conjectured
+        stops: [[36.49, 22.33], jeddah]
+      - name: India to Malacca
+        way: sea
+        periods: [[1050, 1900]]
+        certainty: conjectured
+        stops: [quilon, dondra, [93.8, 7.3], aceh, malacca]
+      - name: Coromandel and Bengal to Malacca
+        way: sea
+        periods: [[1050, 1900]]
+        certainty: conjectured
+        stops: [calcutta, mylapore, nagapattinam, [93.0, 7.2], aceh]
+
+  - id: swahili-coast
+    name: Swahili coast
+    goods: [gold, ivory, timber, cloth, beads, porcelain, enslaved people]
+    note: >-
+      Swahili towns from Mogadishu to Sofala trade the gold, ivory and mangrove wood of Africa for Indian cloth, beads and Chinese porcelain. They also sell enslaved people.
+      Ships come south with the winter monsoon and leave with the summer one. Kilwa controls the gold of Sofala at its height, from the 13th to the 15th century, until
+      the Portuguese sack it in 1505. Dhows sail between the coast, Arabia and India until the middle of the 20th century.
+    sources:
+      - {title: "Swahili coast (Wikipedia)", url: "https://en.wikipedia.org/wiki/Swahili_coast"}
+      - {title: "Kilwa Kisiwani (Wikipedia)", url: "https://en.wikipedia.org/wiki/Kilwa_Kisiwani"}
+      - {title: "Sofala (Wikipedia)", url: "https://en.wikipedia.org/wiki/Sofala"}
+      - {title: "Dhow (Wikipedia)", url: "https://en.wikipedia.org/wiki/Dhow"}
+    legs:
+      - name: From Arabia to Mombasa and Zanzibar
+        way: sea
+        periods: [[750, 1960]]
+        certainty: conjectured
+        stops: [aden, [51.5, 12.0], [45.4, 1.98], [40.95, -2.28], mombasa, zanzibar]
+      - name: From Oman and the Gulf
+        way: sea
+        periods: [[750, 1960]]
+        certainty: conjectured
+        stops: [muscat, [59.9, 22.4], [55.0, 13.6], [51.6, 10.6], [45.4, 1.98]]
+      - name: Zanzibar to Kilwa
+        way: sea
+        periods: [[800, 1960]]
+        certainty: conjectured
+        stops: [zanzibar, kilwa]
+      - name: Kilwa to Sofala
+        way: sea
+        periods: [[950, 1550]]
+        certainty: conjectured
+        stops: [kilwa, mozambique, [36.95, -17.95], sofala]
+      - name: Kilwa to the Comoros and Madagascar
+        way: sea
+        periods: [[900, 1900]]
+        certainty: conjectured
+        stops: [kilwa, [43.2, -11.65], [47.6, -13.6]]
+      - name: India to East Africa
+        way: sea
+        periods: [[1000, 1960]]
+        certainty: conjectured
+        stops: [cambay, [69.0, 19.5], [45.4, 1.98]]
+
+  - id: cloves-and-nutmeg
+    name: Way of cloves and nutmeg
+    goods: [cloves, nutmeg, mace, sandalwood, bird of paradise feathers, rice, cloth]
+    note: >-
+      Until modern times cloves grow only on a few small islands off Halmahera, and nutmeg only on the Banda Islands. Island sailors bring them to Java and the
+      Strait of Malacca, and others carry them on to China, India and Europe. Sandalwood comes the same way from Timor. The start of the line is an estimate: spices of these islands are known in China and
+      India in the last centuries BCE. The Dutch take over in the 17th century. On Banda they kill, enslave or drive out most of the people in 1621 to hold the
+      nutmeg alone.
+    sources:
+      - {title: "Spice trade (Wikipedia)", url: "https://en.wikipedia.org/wiki/Spice_trade"}
+      - {title: "Banda Islands (Wikipedia)", url: "https://en.wikipedia.org/wiki/Banda_Islands"}
+      - {title: "Dutch conquest of the Banda Islands (Wikipedia)", url: "https://en.wikipedia.org/wiki/Dutch_conquest_of_the_Banda_Islands"}
+    legs:
+      - name: From the clove islands to Banda
+        way: sea
+        periods: [[200 BCE, 1870]]
+        certainty: conjectured
+        stops: [ternate, [127.2, -1.0], ambon, banda]
+      - name: From Banda to Makassar and Java
+        way: sea
+        periods: [[200 BCE, 1870]]
+        certainty: conjectured
+        stops: [banda, [123.0, -5.9], [120.4, -5.85], makassar, gresik, [110.6, -6.5]]
+      - name: From Java to the Strait of Malacca
+        way: sea
+        periods: [[200 BCE, 1900]]
+        certainty: conjectured
+        stops: [[110.6, -6.5], batavia, palembang, [104.6, 0.9], singapore, malacca]
+      - name: Sandalwood from Timor
+        way: sea
+        periods: [[1000, 1850]]
+        certainty: conjectured
+        stops: [[124.3, -9.2], [118.7, -8.2], gresik]
+      - name: Northern way to the Philippines and China
+        way: sea
+        periods: [[900, 1600]]
+        certainty: hypothetical
+        stops: [ternate, [124.8, 1.6], [122.0, 6.7], manila, quanzhou]
+
+  - id: madagascar-way
+    name: From Indonesia to Madagascar
+    goods: [iron, spices, cloth, enslaved people]
+    note: >-
+      The first people known to settle Madagascar come from Borneo, more than 7,000 kilometres away, and speak an Austronesian language. Ships from Indonesia keep in touch with
+      the island for centuries and trade on the African coast. Whether they crossed the open ocean or followed the coasts is debated, so
+      the line only shows that there was a link. The dates are estimates.
+    sources:
+      - {title: "Maritime Silk Road (Wikipedia)", url: "https://en.wikipedia.org/wiki/Maritime_Silk_Road"}
+      - {title: "Malagasy people (Wikipedia)", url: "https://en.wikipedia.org/wiki/Malagasy_people"}
+    legs:
+      - way: sea
+        periods: [[600, 1500]]
+        certainty: hypothetical
+        stops: [palembang, sunda, [73.0, -8.0], [50.4, -14.9]]
+
+  - id: ming-treasure-voyages
+    name: Voyages of Zheng He
+    goods: [silk, porcelain, gold, spices, horses, wild animals]
+    note: >-
+      The Ming emperor sends admiral Zheng He with great fleets into the Indian Ocean, seven times between 1405 and 1433. They carry tens of thousands of men, give and take
+      gifts, trade and make rulers send envoys to China. The first voyages end at Calicut, and later ones reach Hormuz, Aden and East Africa. Then the court ends them
+      for good. Private Chinese trade by sea is banned in these years, though it never stops.
+    sources:
+      - {title: "Ming treasure voyages (Wikipedia)", url: "https://en.wikipedia.org/wiki/Ming_treasure_voyages"}
+    legs:
+      - name: China to Malacca by Java
+        way: sea
+        periods: [[1405, 1433]]
+        certainty: conjectured
+        stops: [shanghai, [119.75, 25.95], [114.5, 21.6], champa, [108.9, 1.5], gresik, palembang, [104.6, 0.9], singapore, malacca]
+      - name: Malacca to Calicut
+        way: sea
+        periods: [[1405, 1433]]
+        certainty: conjectured
+        stops: [malacca, [97.2, 5.35], aceh, dondra, colombo, calicut]
+      - name: To Hormuz
+        way: sea
+        periods: [[1413, 1433]]
+        certainty: conjectured
+        stops: [calicut, [60.0, 22.6], strait-of-hormuz, hormuz]
+      - name: To Aden and East Africa
+        way: sea
+        periods: [[1413, 1433]]
+        certainty: conjectured
+        stops: [hormuz, strait-of-hormuz, [60.0, 22.4], [52.5, 15.0], aden, [51.5, 12.0], [45.4, 1.98], [40.15, -3.25]]
+
+  - id: east-china-sea
+    name: Between China, Korea and Japan
+    goods: [silk, books, porcelain, copper coins, sulphur, gold, swords, medicine]
+    note: >-
+      Embassies, monks and merchants cross between China, Korea and Japan. From 630 Japan sends missions of up to 600 people to the Tang court,
+      first along the coast of Korea and later straight over the open sea, where many ships are lost. In the 9th century the Korean Chang Pogo guards and runs much of the
+      trade from the island of Wando. Under the Song and Yuan, merchant ships sail between Ningbo and Hakata nearly every year. The years of trade
+      after the missions are estimates.
+    sources:
+      - {title: "Japanese missions to Imperial China (Wikipedia)", url: "https://en.wikipedia.org/wiki/Japanese_missions_to_Imperial_China"}
+      - {title: "Chang Pogo (Wikipedia)", url: "https://en.wikipedia.org/wiki/Chang_Pogo"}
+      - {title: "Ningbo (Wikipedia)", url: "https://en.wikipedia.org/wiki/Ningbo"}
+    legs:
+      - name: By the coast of Korea
+        way: sea
+        periods: [[200, 850]]
+        certainty: conjectured
+        stops: [hakata, [129.3, 34.2], [129.0, 35.0], [126.75, 34.3], [125.7, 34.5], [126.0, 37.3], [125.0, 38.6], [121.3, 38.75], [120.75, 37.85]]
+      - name: From Wando to Shandong and the Yangtze
+        way: sea
+        periods: [[750, 1100]]
+        certainty: conjectured
+        stops: [[126.75, 34.3], chishan, [120.6, 34.6], shanghai]
+      - name: Over the open sea to Ningbo
+        way: sea
+        periods: [[700, 1550]]
+        certainty: conjectured
+        stops: [hakata, [128.8, 32.75], [122.6, 29.95], ningbo]
+
+  - id: ryukyu-trade
+    name: Trade of the Ryukyu Kingdom
+    goods: [porcelain, silk, sappanwood, pepper, swords, sulphur, horses]
+    note: >-
+      The small kingdom of the Ryukyu Islands lives by carrying goods between others. Its king sends tribute to China, and may in return buy there what private
+      Chinese merchants may not take abroad. Its ships bring this to Japan and Korea and as far as Siam and Malacca. The voyages to the south end around 1570,
+      when others carry the trade. The link with Fuzhou lasts until Japan takes the islands in the 1870s. The start is that of the first tribute,
+      before the kingdom was united in 1429.
+    sources:
+      - {title: "Ryukyu Kingdom (Wikipedia)", url: "https://en.wikipedia.org/wiki/Ryukyu_Kingdom"}
+    legs:
+      - name: To Fuzhou
+        way: sea
+        periods: [[1372, 1875]]
+        certainty: conjectured
+        stops: [naha, [119.75, 26.0]]
+      - name: To Japan
+        way: sea
+        periods: [[1372, 1879]]
+        certainty: conjectured
+        stops: [naha, [129.4, 28.4], [130.0, 31.2], hakata]
+      - name: To Siam and Malacca
+        way: sea
+        periods: [[1400, 1570]]
+        certainty: conjectured
+        stops: [naha, [120.3, 21.6], champa, [104.8, 8.2], chao-phraya, [103.6, 5.0], [104.3, 1.4], singapore, malacca]
+
+  # ---------------------------------------------------------------- medieval Europe
+  - id: north-sea-emporia
+    name: Trading places of the North Sea and Baltic
+    goods: [furs, amber, glass, wine, pottery, silver, enslaved people]
+    note: >-
+      From the 7th century trade in the north gathers at open landing places such as Dorestad near the mouth of the Rhine, Ribe, Hedeby and Birka. Frisian sailors carry
+      Rhenish wine, glass and millstones, and Scandinavians bring furs, amber and enslaved people. Silver from the caliphate
+      comes back by way of the rivers of Russia. Dorestad fades in the 9th century, Birka in the 10th, and Hedeby is destroyed in 1066.
+      The years are rounded.
+    sources:
+      - {title: "Dorestad (Wikipedia)", url: "https://en.wikipedia.org/wiki/Dorestad"}
+      - {title: "Hedeby (Wikipedia)", url: "https://en.wikipedia.org/wiki/Hedeby"}
+      - {title: "Birka (Wikipedia)", url: "https://en.wikipedia.org/wiki/Birka"}
+    legs:
+      - name: Dorestad to England
+        way: sea
+        periods: [[600, 860]]
+        certainty: conjectured
+        stops: [rotterdam, dover, london]
+      - name: Dorestad to Ribe and Norway
+        way: sea
+        periods: [[700, 950]]
+        certainty: conjectured
+        stops: [rotterdam, texel, [8.4, 55.4], [8.0, 57.2], [10.1, 58.95]]
+      - name: Round Jutland to Hedeby
+        way: sea
+        periods: [[750, 1066]]
+        certainty: conjectured
+        stops: [[10.1, 58.95], skagen, [11.0, 56.4], [10.9, 55.35], [10.6, 54.75], hedeby]
+      - name: Hedeby to Birka
+        way: sea
+        periods: [[750, 1050]]
+        certainty: conjectured
+        stops: [hedeby, [11.4, 54.45], [12.5, 54.75], [14.4, 55.25], [16.7, 56.0], [17.5, 58.75], [17.65, 59.2]]
+      - name: Birka to the Gulf of Finland
+        way: sea
+        periods: [[750, 1050]]
+        certainty: conjectured
+        stops: [[17.65, 59.2], [19.0, 59.6], [21.5, 59.7], [25.0, 59.8], neva]
+
+  - id: viking-north-atlantic
+    name: Norse routes over the North Atlantic
+    goods: [walrus ivory, wool cloth, dried fish, timber, grain, enslaved people]
+    note: >-
+      Norse sailors follow the islands west: Shetland and the Faroes, Iceland from about 870 and Greenland from 986. Iceland sells wool and later dried fish, and Greenland walrus
+      ivory from hunts far to the north. In return come timber, iron and grain. Around the year 1000 some reach Newfoundland but do not stay. The last
+      news from the Greenland settlements is of a wedding in 1408. Dublin and the Irish Sea hold a large market for enslaved people.
+    sources:
+      - {title: "Viking expansion (Wikipedia)", url: "https://en.wikipedia.org/wiki/Viking_expansion"}
+      - {title: "Norse settlements in Greenland (Wikipedia)", url: "https://en.wikipedia.org/wiki/Norse_settlements_in_Greenland"}
+      - {title: "Knarr (Wikipedia)", url: "https://en.wikipedia.org/wiki/Knarr"}
+      - {title: "Icelandic Commonwealth (Wikipedia)", url: "https://en.wikipedia.org/wiki/Icelandic_Commonwealth"}
+    legs:
+      - name: Norway to Iceland
+        way: sea
+        periods: [[870, 1500]]
+        certainty: conjectured
+        stops: [bergen, shetland, [-6.75, 62.0], [-18.5, 63.3], iceland]
+      - name: Iceland to Greenland
+        way: sea
+        periods: [[986, 1410]]
+        certainty: conjectured
+        stops: [iceland, [-37.0, 64.8], [-42.0, 60.6], [-43.8, 59.6], [-46.2, 60.65]]
+      - name: Norway straight to Greenland
+        way: sea
+        periods: [[1000, 1380]]
+        certainty: conjectured
+        stops: [bergen, [-6.0, 61.0], [-42.0, 59.4], [-46.2, 60.65]]
+      - name: North to the walrus grounds
+        way: sea
+        periods: [[1000, 1400]]
+        certainty: conjectured
+        stops: [[-46.2, 60.65], [-52.2, 64.1], [-53.6, 69.1]]
+      - name: To Vinland
+        way: sea
+        periods: [[1000, 1030]]
+        certainty: conjectured
+        stops: [[-53.6, 67.2], [-61.5, 66.4], [-61.0, 58.0], [-55.4, 52.6], [-55.55, 51.65]]
+      - name: The Irish Sea
+        way: sea
+        periods: [[800, 1170]]
+        certainty: conjectured
+        stops: [bergen, shetland, [-3.4, 59.1], [-6.6, 58.4], [-6.6, 56.4], [-5.2, 54.4], [-6.0, 53.35]]
+
+  - id: hanse-lanes
+    name: Sea lanes of the Hanse
+    goods: [salt, herring, dried cod, grain, furs, wax, cloth, timber, beer]
+    note: >-
+      Merchants from Lübeck and other German towns join in a league and sail the Baltic and the North Sea in broad ships called cogs. Furs and wax come from Novgorod, dried cod from Bergen, herring
+      from the Scania market, grain and timber from Danzig, cloth from Bruges and wool from London. In these four, Novgorod, Bergen, Bruges and London, the merchants keep houses
+      of their own. Moscow closes the one at Novgorod in 1494. Dutch and English ships take over the trade in the 16th century, and the last meeting of the league
+      is in 1669. The office at Bergen lasts until 1754.
+    sources:
+      - {title: "Hanseatic League (Wikipedia)", url: "https://en.wikipedia.org/wiki/Hanseatic_League"}
+      - {title: "Kontor (Wikipedia)", url: "https://en.wikipedia.org/wiki/Kontor"}
+      - {title: "Peterhof (Novgorod) (Wikipedia)", url: "https://en.wikipedia.org/wiki/Peterhof_(Novgorod)"}
+      - {title: "Bryggen (Wikipedia)", url: "https://en.wikipedia.org/wiki/Bryggen"}
+      - {title: "Scania market (Wikipedia)", url: "https://en.wikipedia.org/wiki/Scania_market"}
+      - {title: "Cog (ship) (Wikipedia)", url: "https://en.wikipedia.org/wiki/Cog_(ship)"}
+    legs:
+      - name: Lübeck to Visby and Reval
+        way: sea
+        periods: [[1160, 1600]]
+        certainty: conjectured
+        stops: [lubeck, [12.3, 54.6], [15.2, 55.5], visby, [22.0, 59.2], [24.75, 59.48]]
+      - name: On to the Neva
+        way: sea
+        periods: [[1190, 1494], [1514, 1560]]
+        certainty: conjectured
+        stops: [[24.75, 59.48], [27.0, 59.9], neva]
+      - name: Up the rivers to Novgorod
+        way: river
+        periods: [[1190, 1494], [1514, 1560]]
+        certainty: certain
+        stops: [neva, [31.0, 59.95], [32.32, 60.0], [32.3, 59.98], [31.95, 59.3], [31.28, 58.53]]
+      - name: To Riga
+        way: sea
+        periods: [[1200, 1650]]
+        certainty: conjectured
+        stops: [visby, [21.8, 57.85], [24.0, 57.07]]
+      - name: Lübeck to Danzig
+        way: sea
+        periods: [[1250, 1650]]
+        certainty: conjectured
+        stops: [lubeck, [12.3, 54.6], danzig]
+      - name: The herring market of Scania
+        way: sea
+        periods: [[1200, 1525]]
+        certainty: conjectured
+        stops: [lubeck, sound-south]
+      - name: Lübeck to Bergen
+        way: sea
+        periods: [[1190, 1754]]
+        certainty: conjectured
+        stops: [lubeck, [12.0, 54.55], sound-south, sound, skagen, [6.5, 57.9], bergen]
+      - name: Dried cod from the north
+        way: sea
+        periods: [[1100, 1754]]
+        certainty: conjectured
+        stops: [[14.5, 68.15], [9.4, 64.0], [4.9, 61.9], bergen]
+      - name: From the Baltic to Bruges and Amsterdam
+        way: sea
+        periods: [[1250, 1800]]
+        certainty: conjectured
+        stops: [danzig, [15.2, 55.5], sound-south, sound, skagen, [7.6, 57.2], texel, bruges]
+      - name: Hamburg to Bruges
+        way: sea
+        periods: [[1230, 1550]]
+        certainty: conjectured
+        stops: [hamburg, texel, bruges]
+      - name: Bruges to London
+        way: sea
+        periods: [[1200, 1598]]
+        certainty: conjectured
+        stops: [bruges, [1.6, 51.45], london]
+      - name: Salt from the Bay of Biscay
+        way: sea
+        periods: [[1350, 1650]]
+        certainty: conjectured
+        stops: [bruges, dover, ushant, [-2.1, 47.0], finisterre, lisbon]
+
+  - id: cairo-geniza-lanes
+    name: Merchants of the Cairo Geniza
+    goods: [flax, silk, spices, olive oil, hides, copper, books]
+    note: >-
+      Letters found in the storeroom of a synagogue in old Cairo show how Jewish merchants of the 10th to 12th century, with Muslim partners, ship goods across the Mediterranean and
+      on to India. Egyptian flax goes to Tunisia and Sicily, and silk, oil and metals come back from the west. Ships sail in convoy from spring to autumn. The stops are ports that such letters often name.
+      Wars at sea break up the network in the 12th century. The years are estimates.
+    sources:
+      - {title: "Cairo Geniza (Wikipedia)", url: "https://en.wikipedia.org/wiki/Cairo_Geniza"}
+    legs:
+      - name: Alexandria to Tunisia
+        way: sea
+        periods: [[950, 1150]]
+        certainty: conjectured
+        stops: [alexandria, [22.0, 33.1], tripoli, [11.1, 35.5]]
+      - name: Tunisia and Sicily to Spain
+        way: sea
+        periods: [[950, 1150]]
+        certainty: conjectured
+        stops: [[11.1, 35.5], [12.4, 37.8], [13.37, 38.15], [9.0, 38.6], [-2.46, 36.8]]
+      - name: Alexandria to Syria
+        way: sea
+        periods: [[950, 1150]]
+        certainty: conjectured
+        stops: [alexandria, damietta, tyre, [35.8, 34.45]]
+
+  - id: venetian-galleys
+    name: Venetian galley lines
+    goods: [pepper, spices, silk, cotton, sugar, wool, silver, glass, enslaved people]
+    note: >-
+      From 1315 to 1533 the Republic of Venice sends out convoys of merchant galleys each year on fixed lines. The state orders the convoys and leases them to
+      merchants. The richest goes to Alexandria for pepper and spices. Others go to Beirut, Constantinople, the Black Sea and all the way to Bruges and Southampton.
+      Venetian ships have sailed east since the 9th century, and trade with Alexandria on after the last convoys. The ends of the single lines are
+      rounded.
+    sources:
+      - {title: "Muda (convoy) (Wikipedia)", url: "https://en.wikipedia.org/wiki/Muda_(convoy)"}
+      - {title: "Republic of Venice (Wikipedia)", url: "https://en.wikipedia.org/wiki/Republic_of_Venice"}
+    legs:
+      - name: Venice to Modon
+        way: sea
+        periods: [[1000, 1650]]
+        certainty: conjectured
+        stops: [venice, [15.0, 44.0], [18.0, 42.55], corfu, modon]
+      - name: Alexandria
+        way: sea
+        periods: [[1000, 1600]]
+        certainty: conjectured
+        stops: [modon, [23.3, 35.95], candia, [26.4, 35.4], alexandria]
+      - name: Cyprus and Beirut
+        way: sea
+        periods: [[1100, 1600]]
+        certainty: conjectured
+        stops: [candia, [26.4, 35.4], [32.3, 34.6], [34.0, 35.1], [35.5, 33.92]]
+      - name: Constantinople
+        way: sea
+        periods: [[1000, 1453]]
+        certainty: conjectured
+        stops: [modon, [23.1, 36.35], [24.6, 37.85], dardanelles, gallipoli, constantinople]
+      - name: Trebizond
+        way: sea
+        periods: [[1319, 1453]]
+        certainty: conjectured
+        stops: [constantinople, bosporus-north, [35.1, 42.15], trebizond]
+      - name: Tana on the Sea of Azov
+        way: sea
+        periods: [[1322, 1475]]
+        certainty: conjectured
+        stops: [constantinople, bosporus-north, [33.4, 44.3], [36.5, 45.0], [39.2, 47.1]]
+      - name: Flanders and England
+        way: sea
+        periods: [[1315, 1533]]
+        certainty: conjectured
+        stops: [corfu, syracuse, messina, palma, gibraltar, cadiz, lisbon, finisterre, ushant, southampton, dover, bruges]
+
+  - id: genoese-lanes
+    name: Genoese sea lanes
+    goods: [alum, grain, silk, furs, wax, wool, enslaved people]
+    note: >-
+      Genoa rivals Venice from the western side of Italy. After its treaty with Byzantium in 1261 it holds the suburb of Pera across from Constantinople and the port of Caffa in the Crimea, where the caravan
+      roads of the Mongol lands end. In 1277 a Genoese galley opens the direct way through the Strait of Gibraltar to Flanders. Caffa is also a great slave market. The
+      Black Death reaches Europe by these ships in 1347. The Ottomans take Caffa in 1475.
+    sources:
+      - {title: "Republic of Genoa (Wikipedia)", url: "https://en.wikipedia.org/wiki/Republic_of_Genoa"}
+      - {title: "Feodosia (Wikipedia)", url: "https://en.wikipedia.org/wiki/Feodosia"}
+      - {title: "Black Death (Wikipedia)", url: "https://en.wikipedia.org/wiki/Black_Death"}
+    legs:
+      - name: Genoa to Chios and Pera
+        way: sea
+        periods: [[1155, 1566]]
+        certainty: conjectured
+        stops: [genoa, [10.0, 42.9], puteoli, messina, modon, [23.1, 36.35], [26.17, 38.37], dardanelles, gallipoli, constantinople]
+      - name: Caffa
+        way: sea
+        periods: [[1266, 1475]]
+        certainty: conjectured
+        stops: [constantinople, bosporus-north, [33.4, 44.3], caffa]
+      - name: Flanders and England
+        way: sea
+        periods: [[1277, 1530]]
+        certainty: conjectured
+        stops: [genoa, palma, malaga, gibraltar, cadiz, lisbon, finisterre, ushant, southampton, dover, bruges]
+
+  - id: black-sea-slave-trade
+    name: Black Sea slave trade
+    goods: [enslaved people]
+    note: >-
+      For more than two thousand years people are captured north and east of the Black Sea and sold overseas. In the late Middle Ages Genoese and Venetian ships take many from
+      Caffa and Tana to Italy and Spain, and most of all to Egypt, where boys are trained as Mamluk soldiers. After 1475 the Crimean Khanate raids Poland,
+      Ukraine and Russia and sells its captives to Ottoman buyers. The trade in people from the Caucasus goes on into the 19th century.
+    sources:
+      - {title: "Black Sea slave trade (Wikipedia)", url: "https://en.wikipedia.org/wiki/Black_Sea_slave_trade"}
+    legs:
+      - name: Caffa to Constantinople
+        way: sea
+        periods: [[1266, 1783]]
+        certainty: conjectured
+        stops: [caffa, [33.4, 44.3], bosporus-north, constantinople]
+      - name: Constantinople to Egypt
+        way: sea
+        periods: [[1261, 1800]]
+        certainty: conjectured
+        stops: [constantinople, gallipoli, dardanelles, [26.0, 38.4], rhodes, alexandria]
+      - name: From the Caucasus
+        way: sea
+        periods: [[1475, 1870]]
+        certainty: conjectured
+        stops: [[37.4, 44.9], [39.0, 43.95], trebizond, [35.15, 42.05], bosporus-north]
+
+  # ---------------------------------------------------------------- age of sail
+  - id: portuguese-guinea
+    name: Portuguese trade with Guinea
+    goods: [gold, enslaved people, pepper, ivory, brass, cloth]
+    note: >-
+      Portuguese ships work their way down the coast of West Africa in the 15th century, first for gold and soon for people to enslave. In 1482 they build the fort of Elmina to
+      trade with the Akan for gold. To come home they swing far out into the Atlantic, to the Azores, since wind and current run south along the
+      coast. This turn, the volta do mar, later opens the ways to India and America. The Dutch take Elmina in 1637.
+    sources:
+      - {title: "Elmina (Wikipedia)", url: "https://en.wikipedia.org/wiki/Elmina"}
+      - {title: "Volta do mar (Wikipedia)", url: "https://en.wikipedia.org/wiki/Volta_do_mar"}
+    legs:
+      - name: Out, along the coast
+        way: sea
+        periods: [[1445, 1637]]
+        certainty: conjectured
+        stops: [lisbon, canaries, [-17.4, 20.6], goree, [-13.6, 8.3], [-7.6, 4.1], elmina]
+      - name: Home, out in the Atlantic
+        way: sea
+        periods: [[1445, 1637]]
+        certainty: conjectured
+        stops: [elmina, [-5.0, 0.5], [-20.0, 3.0], [-29.0, 15.0], [-34.0, 30.0], azores, lisbon]
+
+  - id: carreira-da-india
+    name: Portuguese run to India
+    goods: [pepper, cinnamon, cloves, cotton cloth, silver, copper]
+    note: >-
+      Vasco da Gama reaches Calicut in 1498, and from then on a fleet leaves Lisbon nearly every spring for Goa or Cochin. Off Africa the ships swing far out
+      towards Brazil to find good winds round the Cape. If they pass it by mid-July they sail inside Madagascar and up the African coast, else outside.
+      The way out takes about six months. They come home with the winter monsoon and stop at Saint Helena or the Azores. Dutch and English ships break the monopoly after 1600. The last years are an estimate.
+    sources:
+      - {title: "Portuguese India Armadas (Wikipedia)", url: "https://en.wikipedia.org/wiki/Portuguese_India_Armadas"}
+      - {title: "Cape Route (Wikipedia)", url: "https://en.wikipedia.org/wiki/Cape_Route"}
+    legs:
+      - name: Out to the Cape
+        way: sea
+        periods: [[1498, 1800]]
+        certainty: conjectured
+        stops: [lisbon, canaries, cape-verde, [-24.0, 3.0], [-31.0, -10.0], [-32.0, -20.0], [-20.0, -33.0], good-hope]
+      - name: Inner way by Mozambique
+        way: sea
+        periods: [[1498, 1800]]
+        certainty: conjectured
+        stops: [good-hope, [27.5, -34.6], mozambique, malindi, goa, cochin]
+      - name: Outer way east of Madagascar
+        way: sea
+        periods: [[1505, 1800]]
+        certainty: conjectured
+        stops: [good-hope, [40.0, -34.5], [54.0, -28.0], [62.0, -15.0], cochin]
+      - name: Home from India to the Cape
+        way: sea
+        periods: [[1499, 1800]]
+        certainty: conjectured
+        stops: [goa, cochin, [60.0, -10.0], [52.0, -26.5], [30.0, -34.0], good-hope]
+      - name: Home from the Cape
+        way: sea
+        periods: [[1499, 1800]]
+        certainty: conjectured
+        stops: [good-hope, saint-helena, [-20.0, 0.0], [-33.0, 18.0], [-37.0, 32.0], azores, lisbon]
+
+  - id: goa-macau-nagasaki
+    name: Great ship from Goa to Macau and Nagasaki
+    goods: [silk, silver, gold, porcelain, guns, pepper, enslaved people]
+    note: >-
+      China bans direct trade with Japan, so Portuguese ships carry Chinese silk to Japan and come back with silver. They reach Japan in 1543, settle at
+      Macau in 1557 and use Nagasaki from 1571. The captain's great black ship sails about once a year. Missionaries travel with it, and some traders sell
+      enslaved Japanese and Koreans abroad. Japan shuts the Portuguese out in 1639. The Dutch take Malacca in 1641.
+    sources:
+      - {title: "Nanban trade (Wikipedia)", url: "https://en.wikipedia.org/wiki/Nanban_trade"}
+      - {title: "Dejima (Wikipedia)", url: "https://en.wikipedia.org/wiki/Dejima"}
+    legs:
+      - name: Goa to Macau
+        way: sea
+        periods: [[1513, 1641]]
+        certainty: conjectured
+        stops: [goa, dondra, aceh, malacca, singapore, [104.5, 1.6], [109.8, 12.0], macau]
+      - name: Macau to Japan
+        way: sea
+        periods: [[1543, 1639]]
+        certainty: conjectured
+        stops: [macau, [119.4, 23.6], [122.3, 26.3], nagasaki]
+
+  - id: spanish-treasure-fleet
+    name: Spanish treasure fleets
+    goods: [silver, gold, cochineal, sugar, tobacco, mercury, wine, cloth]
+    note: >-
+      From 1566 to 1790 Spain sends its ships to America in armed convoys. They follow the trade wind past the Canaries to the Caribbean, where one fleet goes to Veracruz and one to
+      Cartagena and Portobelo. Silver from Potosí comes up the Pacific coast to Panama and over the isthmus by mule. The fleets meet at Havana and sail home through the Straits of Florida
+      with the Gulf Stream and the west winds. Much of the silver is dug by people forced to work. The great fair at Portobelo ends in 1739, after which ships
+      from Peru go round Cape Horn.
+    sources:
+      - {title: "Spanish treasure fleet (Wikipedia)", url: "https://en.wikipedia.org/wiki/Spanish_treasure_fleet"}
+      - {title: "Portobelo, Colón (Wikipedia)", url: "https://en.wikipedia.org/wiki/Portobelo,_Col%C3%B3n"}
+      - {title: "Potosí (Wikipedia)", url: "https://en.wikipedia.org/wiki/Potos%C3%AD"}
+    legs:
+      - name: Out with the trade wind
+        way: sea
+        periods: [[1566, 1790]]
+        certainty: conjectured
+        stops: [cadiz, canaries, [-30.0, 20.5], [-50.0, 16.0], dominica]
+      - name: To Cartagena and Portobelo
+        way: sea
+        periods: [[1566, 1739]]
+        certainty: conjectured
+        stops: [dominica, [-71.7, 12.9], cartagena, portobelo]
+      - name: To Veracruz
+        way: sea
+        periods: [[1566, 1790]]
+        certainty: conjectured
+        stops: [dominica, [-66.5, 17.6], [-77.5, 19.2], [-85.3, 21.9], veracruz]
+      - name: Portobelo to Havana
+        way: sea
+        periods: [[1566, 1739]]
+        certainty: conjectured
+        stops: [portobelo, cartagena, [-79.5, 16.0], [-85.3, 21.9], havana]
+      - name: Veracruz to Havana
+        way: sea
+        periods: [[1566, 1790]]
+        certainty: conjectured
+        stops: [veracruz, [-90.0, 25.0], havana]
+      - name: Home with the west wind
+        way: sea
+        periods: [[1566, 1790]]
+        certainty: conjectured
+        stops: [havana, florida-strait, [-78.5, 30.0], [-65.0, 34.0], [-45.0, 38.5], azores, [-9.6, 36.8], cadiz]
+      - name: Silver from Peru to Panama
+        way: sea
+        periods: [[1540, 1739]]
+        certainty: conjectured
+        stops: [callao, [-81.4, -4.6], panama]
+
+  - id: manila-galleon
+    name: Manila galleons
+    goods: [silver, silk, porcelain, spices, cotton cloth, enslaved people]
+    note: >-
+      One or two great ships a year link Asia with America from 1565 to 1815. They sail from Acapulco with silver and reach Manila in about three months with the trade wind. The way back
+      goes far to the north to find west winds, takes four months or more, and many on board die. They bring Chinese silk and
+      porcelain, which junks have carried to Manila, and also enslaved people from many parts of Asia. The route ends with Mexico's
+      war of independence.
+    sources:
+      - {title: "Manila galleon (Wikipedia)", url: "https://en.wikipedia.org/wiki/Manila_galleon"}
+    legs:
+      - name: Acapulco to Manila
+        way: sea
+        periods: [[1565, 1815]]
+        certainty: conjectured
+        stops: [acapulco, [-115.0, 12.5], [-150.0, 12.0], [180.0, 12.5], [144.6, 13.3], [124.9, 12.75], [122.3, 13.2], [120.9, 13.7], manila]
+      - name: Manila to Acapulco by the north
+        way: sea
+        periods: [[1565, 1815]]
+        certainty: conjectured
+        stops: [manila, [120.9, 13.7], [122.3, 13.2], [124.9, 12.75], [131.0, 20.0], [145.0, 34.0], [180.0, 38.5], [-150.0, 39.0], [-126.0, 39.5], [-121.5, 34.8], [-115.8, 28.5], [-110.3, 22.6], [-105.8, 20.2], acapulco]
+      - name: Junks from Fujian to Manila
+        way: sea
+        periods: [[1571, 1830]]
+        certainty: conjectured
+        stops: [[118.15, 24.35], [120.2, 18.6], manila]
+
+  - id: dutch-east-india
+    name: Dutch route to Batavia
+    goods: [spices, tea, porcelain, cotton cloth, silver, coffee]
+    note: >-
+      Hendrik Brouwer finds a faster way to Java in 1611: from the Cape due east with the strong west winds of the Roaring Forties, then north. The Dutch East India Company, the VOC,
+      soon orders all its ships to take it. Some turn north too late and meet Australia, or are wrecked there. The Cape becomes a stop for fresh food in 1652. From Batavia the company runs the trade in
+      spices by force and also deals in enslaved people. It is dissolved in 1799.
+    sources:
+      - {title: "Brouwer Route (Wikipedia)", url: "https://en.wikipedia.org/wiki/Brouwer_Route"}
+      - {title: "Dutch East India Company (Wikipedia)", url: "https://en.wikipedia.org/wiki/Dutch_East_India_Company"}
+    legs:
+      - name: Texel to the Cape
+        way: sea
+        periods: [[1602, 1799]]
+        certainty: conjectured
+        stops: [texel, dover, ushant, [-14.0, 40.0], cape-verde, [-23.0, 2.0], [-32.0, -14.0], [-22.0, -31.5], [18.35, -33.88]]
+      - name: Brouwer's route
+        way: sea
+        periods: [[1611, 1799]]
+        certainty: conjectured
+        stops: [[18.35, -33.88], good-hope, [30.0, -39.5], [77.5, -39.5], [98.0, -33.0], [105.0, -15.0], sunda, batavia]
+      - name: Batavia back to the Cape
+        way: sea
+        periods: [[1602, 1799]]
+        certainty: conjectured
+        stops: [batavia, sunda, [70.0, -20.0], [48.0, -28.5], [30.0, -34.0], good-hope, [18.35, -33.88]]
+      - name: The Cape to Texel
+        way: sea
+        periods: [[1602, 1799]]
+        certainty: conjectured
+        stops: [[18.35, -33.88], saint-helena, [-20.0, 0.0], [-34.0, 20.0], [-36.0, 35.0], [-20.0, 47.0], ushant, dover, texel]
+      - name: Batavia to the spice islands
+        way: sea
+        periods: [[1619, 1870]]
+        certainty: conjectured
+        stops: [batavia, [112.7, -6.7], makassar, [120.4, -5.85], [123.0, -5.9], ambon, banda]
+      - name: Batavia to Ceylon, Malabar and Surat
+        way: sea
+        periods: [[1620, 1796]]
+        certainty: conjectured
+        stops: [batavia, sunda, galle, cochin, [72.6, 21.1]]
+
+  - id: nagasaki-trade
+    name: Nagasaki and the red seal ships
+    goods: [silver, copper, silk, sugar, deer hides, books, medicine]
+    note: >-
+      From about 1600 to 1635 more than 350 Japanese ships with a red seal from the shogun sail to Vietnam, Siam and the Philippines. Then Japanese are forbidden to leave. For more than two hundred years
+      foreign trade runs mainly through Nagasaki, where Chinese junks come every year and the Dutch live on the small island of Dejima, from 1641
+      until the 1850s. Silver and later copper go out, and silk, sugar and books come in. Korea, Ryukyu and the Ainu trade by other doors.
+    sources:
+      - {title: "Red Seal ships (Wikipedia)", url: "https://en.wikipedia.org/wiki/Red_Seal_ships"}
+      - {title: "Dejima (Wikipedia)", url: "https://en.wikipedia.org/wiki/Dejima"}
+    legs:
+      - name: Red seal ships to Vietnam and Siam
+        way: sea
+        periods: [[1600, 1635]]
+        certainty: conjectured
+        stops: [nagasaki, [122.3, 26.3], [119.3, 23.7], hoi-an, [109.6, 12.0], [104.8, 8.2], chao-phraya]
+      - name: Red seal ships to Luzon
+        way: sea
+        periods: [[1600, 1635]]
+        certainty: conjectured
+        stops: [[122.3, 26.3], [120.6, 22.0], manila]
+      - name: Chinese junks
+        way: sea
+        periods: [[1635, 1860]]
+        certainty: conjectured
+        stops: [shanghai, ningbo, [122.6, 29.95], nagasaki]
+      - name: Dutch ships from Batavia
+        way: sea
+        periods: [[1609, 1858]]
+        certainty: conjectured
+        stops: [batavia, [106.8, -3.5], [107.6, 4.0], [111.5, 14.0], [119.3, 23.7], [122.3, 26.3], nagasaki]
+
+  - id: atlantic-slave-trade
+    name: Atlantic slave trade
+    goods: [enslaved people, cloth, guns, iron bars, rum, tobacco]
+    note: >-
+      Between the early 16th century and 1867 about 12.75 million African men, women and children are forced onto ships for the Americas, and around 10.5 million arrive alive. The others die on the crossing,
+      the Middle Passage, chained below deck, and many more die before they reach the coast. European ships buy them with cloth, guns and other goods and sell them to work on
+      sugar, tobacco and cotton plantations and in mines. Almost half are taken to Brazil and most others to the Caribbean. Not every ship sails a triangle: many go straight between
+      Brazil and Africa. The legs show some main coasts and ports, not all.
+    sources:
+      - {title: "Atlantic slave trade (Wikipedia)", url: "https://en.wikipedia.org/wiki/Atlantic_slave_trade"}
+      - {title: "Triangular trade (Wikipedia)", url: "https://en.wikipedia.org/wiki/Triangular_trade"}
+      - {title: "Slave Coast of West Africa (Wikipedia)", url: "https://en.wikipedia.org/wiki/Slave_Coast_of_West_Africa"}
+      - {title: "Bunce Island (Wikipedia)", url: "https://en.wikipedia.org/wiki/Bunce_Island"}
+      - {title: "Valongo Wharf (Wikipedia)", url: "https://en.wikipedia.org/wiki/Valongo_Wharf"}
+    legs:
+      - name: Goods from Liverpool to West Africa
+        way: sea
+        periods: [[1640, 1807]]
+        certainty: conjectured
+        stops: [liverpool, [-5.6, 52.0], [-12.0, 45.0], canaries, goree, bunce, [-7.6, 4.1], elmina, ouidah, bonny]
+      - name: Goods from Nantes and Lisbon
+        way: sea
+        periods: [[1510, 1830]]
+        certainty: conjectured
+        stops: [nantes, finisterre, lisbon, canaries, goree]
+      - name: Senegambia to the Caribbean
+        way: sea
+        periods: [[1520, 1820]]
+        certainty: conjectured
+        stops: [goree, barbados, kingston]
+      - name: Sierra Leone to Carolina
+        way: sea
+        periods: [[1670, 1808]]
+        certainty: conjectured
+        stops: [bunce, [-35.0, 15.0], [-60.0, 24.0], charleston]
+      - name: Gold Coast to Barbados and Jamaica
+        way: sea
+        periods: [[1640, 1807]]
+        certainty: conjectured
+        stops: [elmina, [-5.0, 0.0], [-28.0, 3.0], barbados, [-66.0, 16.5], kingston]
+      - name: Slave Coast to Saint-Domingue
+        way: sea
+        periods: [[1670, 1793]]
+        certainty: conjectured
+        stops: [ouidah, [-4.0, -0.5], [-28.0, 4.0], [-60.7, 16.8], [-66.0, 19.2], cap-francais]
+      - name: Slave Coast to Bahia
+        way: sea
+        periods: [[1580, 1851]]
+        certainty: conjectured
+        stops: [ouidah, [1.0, -4.0], [-20.0, -11.0], salvador]
+      - name: Bight of Biafra to the Caribbean
+        way: sea
+        periods: [[1660, 1840]]
+        certainty: conjectured
+        stops: [bonny, [3.0, -1.0], [-28.0, 2.0], barbados]
+      - name: To Cuba
+        way: sea
+        periods: [[1790, 1867]]
+        certainty: conjectured
+        stops: [ouidah, [-4.0, -0.5], [-28.0, 4.0], [-60.7, 16.8], [-66.0, 19.2], [-75.0, 21.6], havana]
+      - name: Luanda to Recife and Bahia
+        way: sea
+        periods: [[1560, 1851]]
+        certainty: conjectured
+        stops: [luanda, [-10.0, -10.0], recife, salvador]
+      - name: Luanda to Rio de Janeiro
+        way: sea
+        periods: [[1580, 1851]]
+        certainty: conjectured
+        stops: [luanda, [-10.0, -17.0], [-35.0, -23.0], rio]
+      - name: Luanda to Cartagena
+        way: sea
+        periods: [[1580, 1640]]
+        certainty: conjectured
+        stops: [luanda, [-28.0, -2.0], [-58.0, 12.3], cartagena]
+      - name: Rio de Janeiro to Buenos Aires
+        way: sea
+        periods: [[1580, 1812]]
+        certainty: conjectured
+        stops: [rio, [-48.0, -28.5], [-54.9, -35.1], buenos-aires]
+      - name: Mozambique to Rio de Janeiro
+        way: sea
+        periods: [[1790, 1850]]
+        certainty: conjectured
+        stops: [mozambique, [33.5, -29.5], good-hope, [-15.0, -27.0], rio]
+
+  - id: sugar-and-tobacco-ships
+    name: Sugar and tobacco ships
+    goods: [sugar, tobacco, rum, molasses, cotton, coffee, dyewood]
+    note: >-
+      What enslaved people grow in Brazil, the Caribbean and the south of North America goes to Europe in ever greater amounts. Brazil leads in sugar until the
+      17th century, then Barbados, Jamaica and above all Saint-Domingue, until the enslaved there rise and free themselves from 1791. Ships go north with the Gulf Stream before they turn
+      east. New England buys molasses for rum with fish and timber. The years are rounded.
+    sources:
+      - {title: "History of sugar (Wikipedia)", url: "https://en.wikipedia.org/wiki/History_of_sugar"}
+      - {title: "Triangular trade (Wikipedia)", url: "https://en.wikipedia.org/wiki/Triangular_trade"}
+    legs:
+      - name: Brazil to Lisbon
+        way: sea
+        periods: [[1540, 1880]]
+        certainty: conjectured
+        stops: [salvador, recife, [-33.0, 5.0], [-38.0, 25.0], azores, lisbon]
+      - name: Jamaica to Liverpool and London
+        way: sea
+        periods: [[1660, 1880]]
+        certainty: conjectured
+        stops: [kingston, [-79.0, 19.0], [-85.3, 21.9], florida-strait, [-77.0, 32.5], [-60.0, 39.5], [-30.0, 48.0], [-7.0, 50.9], liverpool]
+      - name: Saint-Domingue to Nantes
+        way: sea
+        periods: [[1660, 1791]]
+        certainty: conjectured
+        stops: [cap-francais, [-71.0, 23.5], [-55.0, 38.0], [-30.0, 45.5], nantes]
+      - name: Chesapeake tobacco to London
+        way: sea
+        periods: [[1617, 1860]]
+        certainty: conjectured
+        stops: [[-76.1, 36.95], [-50.0, 42.0], [-20.0, 48.7], ushant, dover, london]
+      - name: Molasses from Barbados to New England
+        way: sea
+        periods: [[1640, 1830]]
+        certainty: conjectured
+        stops: [barbados, [-64.0, 19.5], [-68.0, 32.0], [-70.9, 42.35]]
+
+  - id: indian-ocean-slave-trade
+    name: Indian Ocean and Red Sea slave trade
+    goods: [enslaved people, ivory, cloves]
+    note: >-
+      For more than a thousand years people from East Africa and Ethiopia are taken across the sea to be sold in Arabia, Persia, India and the islands of the ocean. In the 9th century many work in the marshes around
+      Basra, where they rise in the great Zanj revolt. The trade is largest in the 19th century, when Zanzibar and its clove plantations are its centre. Mozambique supplies the French sugar islands. A treaty forced on Zanzibar
+      in 1873 ends the export there, but dhows smuggle people over the Red Sea until slavery is outlawed in Saudi Arabia and Yemen in the 1960s. The numbers are
+      uncertain and debated.
+    sources:
+      - {title: "Indian Ocean slave trade (Wikipedia)", url: "https://en.wikipedia.org/wiki/Indian_Ocean_slave_trade"}
+      - {title: "Slavery in Zanzibar (Wikipedia)", url: "https://en.wikipedia.org/wiki/Slavery_in_Zanzibar"}
+      - {title: "Red Sea slave trade (Wikipedia)", url: "https://en.wikipedia.org/wiki/Red_Sea_slave_trade"}
+      - {title: "Zanj Rebellion (Wikipedia)", url: "https://en.wikipedia.org/wiki/Zanj_Rebellion"}
+    legs:
+      - name: East Africa to the Gulf
+        way: sea
+        periods: [[700, 1900]]
+        certainty: conjectured
+        stops: [kilwa, zanzibar, [45.4, 1.98], [51.6, 10.6], [55.0, 13.6], [59.9, 22.4], muscat, strait-of-hormuz, bahrain, basra]
+      - name: Ethiopia to Arabia over the Red Sea
+        way: sea
+        periods: [[600, 1960]]
+        certainty: conjectured
+        stops: [[39.5, 15.62], [41.0, 17.0], jeddah]
+      - name: From Suakin to Jeddah
+        way: sea
+        periods: [[1100, 1960]]
+        certainty: conjectured
+        stops: [[37.4, 19.12], jeddah]
+      - name: From Zeila and Tadjoura to Yemen
+        way: sea
+        periods: [[900, 1940]]
+        certainty: conjectured
+        stops: [[43.45, 11.37], [43.0, 11.8], bab-el-mandeb, [43.2, 13.3]]
+      - name: Ethiopia to India
+        way: sea
+        periods: [[1200, 1700]]
+        certainty: conjectured
+        stops: [[43.45, 11.37], aden, [52.5, 14.8], cambay]
+      - name: Mozambique to Mauritius and Réunion
+        way: sea
+        periods: [[1720, 1850]]
+        certainty: conjectured
+        stops: [mozambique, [49.2, -11.6], [51.5, -14.5], mauritius]
+
+  - id: newfoundland-cod
+    name: Cod of Newfoundland
+    goods: [dried cod, salt, fish oil]
+    note: >-
+      From about 1500 ships from Portugal, the Basque country, Normandy, Brittany and the English West Country cross each spring to fish for cod off Newfoundland. They dry or
+      salt the fish and sell it in southern Europe. The worst of it goes to the Caribbean to feed enslaved people. The Grand Banks seem endless until big trawlers empty
+      them in the 20th century. Canada closes the fishery in 1992.
+    sources:
+      - {title: "Cod fisheries (Wikipedia)", url: "https://en.wikipedia.org/wiki/Cod_fisheries"}
+      - {title: "Grand Banks of Newfoundland (Wikipedia)", url: "https://en.wikipedia.org/wiki/Grand_Banks_of_Newfoundland"}
+    legs:
+      - name: From the English West Country
+        way: sea
+        periods: [[1500, 1900]]
+        certainty: conjectured
+        stops: [[-4.15, 50.33], st-johns]
+      - name: From Brittany and Normandy
+        way: sea
+        periods: [[1504, 1970]]
+        certainty: conjectured
+        stops: [[-2.05, 48.68], ushant, grand-banks]
+      - name: From Portugal
+        way: sea
+        periods: [[1501, 1990]]
+        certainty: conjectured
+        stops: [lisbon, azores, grand-banks, st-johns]
+      - name: Dried fish to Spain
+        way: sea
+        periods: [[1550, 1950]]
+        certainty: conjectured
+        stops: [st-johns, [-3.1, 43.4]]
+      - name: Salt fish to the Caribbean
+        way: sea
+        periods: [[1640, 1950]]
+        certainty: conjectured
+        stops: [st-johns, halifax, [-65.0, 32.5], barbados]
+
+  - id: whaling-grounds
+    name: Whaling voyages
+    goods: [whale oil, whalebone]
+    note: >-
+      Whale oil burns in Europe's and America's lamps, and whalebone stiffens clothes. Basque crews hunt off Labrador from about 1530. From 1611 Dutch and English ships go to
+      Spitsbergen, until the whales there are nearly gone. In the 19th century ships from Nantucket and New Bedford sail for years at a time, round Cape Horn to the Pacific and into the
+      Arctic. Their fleet is largest in 1846, and the last New Bedford whaler sails in 1927. Many kinds of whale have still not recovered.
+    sources:
+      - {title: "Whaling (Wikipedia)", url: "https://en.wikipedia.org/wiki/Whaling"}
+      - {title: "Whaling in the United States (Wikipedia)", url: "https://en.wikipedia.org/wiki/Whaling_in_the_United_States"}
+      - {title: "Red Bay, Newfoundland and Labrador (Wikipedia)", url: "https://en.wikipedia.org/wiki/Red_Bay,_Newfoundland_and_Labrador"}
+    legs:
+      - name: Basque whalers to Labrador
+        way: sea
+        periods: [[1530, 1626]]
+        certainty: conjectured
+        stops: [[-1.98, 43.38], [-10.0, 45.0], [-54.9, 52.2], [-56.42, 51.7]]
+      - name: To Spitsbergen
+        way: sea
+        periods: [[1611, 1800]]
+        certainty: conjectured
+        stops: [texel, [2.5, 61.5], [9.0, 78.0], [10.9, 79.75]]
+      - name: New Bedford to the Pacific
+        way: sea
+        periods: [[1791, 1920]]
+        certainty: conjectured
+        stops: [[-70.9, 41.5], azores, cape-verde, [-34.0, -10.0], [-50.0, -40.0], [-64.0, -55.5], cape-horn, [-78.0, -45.0], [-83.0, -5.0], [-120.0, 0.0], honolulu]
+      - name: Hawaii to the grounds off Japan
+        way: sea
+        periods: [[1820, 1880]]
+        certainty: conjectured
+        stops: [honolulu, [180.0, 30.0], [150.0, 34.0]]
+      - name: Hawaii to the Arctic
+        way: sea
+        periods: [[1848, 1921]]
+        certainty: conjectured
+        stops: [honolulu, [-168.0, 53.0], [-168.9, 65.7], [-157.0, 71.4]]
+
+  - id: hudson-bay-ships
+    name: Ships of the Hudson's Bay Company
+    goods: [beaver furs, blankets, guns, kettles, beads]
+    note: >-
+      From 1670 the Hudson's Bay Company of London buys furs, above all beaver for felt hats, at posts on the shore of Hudson Bay. A few ships cross each summer, while the strait is free of ice, and call
+      at Orkney for water and men. Cree and other hunters bring the furs down the rivers in canoes and take home kettles, blankets, guns and beads. After about 1870 most furs go south by steamer and rail. York
+      Factory closes in 1957. When the last supply ships from Britain came is an estimate.
+    sources:
+      - {title: "Hudson's Bay Company (Wikipedia)", url: "https://en.wikipedia.org/wiki/Hudson%27s_Bay_Company"}
+      - {title: "York Factory (Wikipedia)", url: "https://en.wikipedia.org/wiki/York_Factory"}
+    legs:
+      - name: London to York Factory
+        way: sea
+        periods: [[1670, 1931]]
+        certainty: conjectured
+        stops: [london, [2.2, 53.0], [-1.5, 57.6], [-3.35, 58.93], [-44.0, 58.3], [-64.5, 61.0], [-72.0, 62.5], [-79.0, 62.8], [-92.2, 57.1]]
+      - name: To Moose Factory
+        way: sea
+        periods: [[1673, 1931]]
+        certainty: conjectured
+        stops: [[-79.0, 62.8], [-81.0, 55.3], [-80.4, 51.4]]
+
+  - id: sea-otter-trade
+    name: Sea otter furs to Canton
+    goods: [sea otter furs, sandalwood, tea, silk, porcelain, iron]
+    note: >-
+      Ships from Britain and then mostly from Boston buy sea otter furs from the peoples of the Northwest Coast and sell them in Canton, where they fetch very high prices. They rest in Hawaii and load sandalwood there, and take
+      Chinese goods home. The trade starts after Captain Cook's last voyage, peaks around 1800 and is over by the 1840s, as the otters are almost
+      wiped out. It brings wealth to some coast chiefs, and also new diseases and guns.
+    sources:
+      - {title: "Maritime fur trade (Wikipedia)", url: "https://en.wikipedia.org/wiki/Maritime_fur_trade"}
+    legs:
+      - name: Boston round Cape Horn to the Northwest Coast
+        way: sea
+        periods: [[1788, 1841]]
+        certainty: conjectured
+        stops: [[-70.9, 42.35], [-40.0, 32.0], [-28.0, 5.0], [-34.0, -10.0], [-50.0, -40.0], [-64.0, -55.5], cape-horn, [-80.0, -45.0], [-100.0, -10.0], [-130.0, 25.0], [-126.7, 49.55]]
+      - name: To Hawaii and Canton
+        way: sea
+        periods: [[1785, 1841]]
+        certainty: conjectured
+        stops: [[-126.7, 49.55], honolulu, [180.0, 19.5], [145.0, 19.8], [121.0, 21.0], macau, guangzhou]
+
+  - id: tea-ships
+    name: Tea ships from China
+    goods: [tea, silk, porcelain, silver]
+    note: >-
+      Tea from China becomes Britain's daily drink in the 18th century. Heavy ships of the East India Company bring it from Canton until 1834. Then others may join, and from the 1840s fast clippers race home with each new
+      crop from Fuzhou and Shanghai. In the great race of 1866 the first ships dock in London within a few hours of each other, after 99 days. Steamers through the Suez Canal end their day after 1869. The outward ships carry silver, cotton and, by
+      way of India, opium.
+    sources:
+      - {title: "Clipper (Wikipedia)", url: "https://en.wikipedia.org/wiki/Clipper"}
+      - {title: "Great Tea Race of 1866 (Wikipedia)", url: "https://en.wikipedia.org/wiki/Great_Tea_Race_of_1866"}
+      - {title: "Guangzhou (Wikipedia)", url: "https://en.wikipedia.org/wiki/Guangzhou"}
+    legs:
+      - name: Canton to the Sunda Strait
+        way: sea
+        periods: [[1700, 1875]]
+        certainty: conjectured
+        stops: [guangzhou, [111.5, 14.0], [107.6, 4.0], [106.8, -3.5], sunda]
+      - name: Fuzhou and Shanghai
+        way: sea
+        periods: [[1843, 1875]]
+        certainty: conjectured
+        stops: [shanghai, [119.75, 26.0], [117.5, 22.5], [111.5, 14.0]]
+      - name: The Sunda Strait to London
+        way: sea
+        periods: [[1700, 1875]]
+        certainty: conjectured
+        stops: [sunda, [70.0, -20.0], [48.0, -28.5], [30.0, -34.0], good-hope, saint-helena, [-20.0, 0.0], [-34.0, 20.0], [-33.0, 38.0], [-15.0, 48.0], ushant, dover, london]
+
+  - id: opium-trade
+    name: Opium to China
+    goods: [opium, silver, tea]
+    note: >-
+      Britain buys more tea than it can sell goods to China, and makes up the gap with opium from India. The East India Company controls the crop in Bengal from 1773, and private ships smuggle the drug to hulks
+      at Lintin Island near Canton. When China destroys the opium in 1839, Britain goes to war, twice, and China must open its ports and in 1858 allow the drug. Millions become addicted. The export from India to China
+      ends in 1917.
+    sources:
+      - {title: "History of opium in China (Wikipedia)", url: "https://en.wikipedia.org/wiki/History_of_opium_in_China"}
+      - {title: "Nei Lingding Island (Wikipedia)", url: "https://en.wikipedia.org/wiki/Nei_Lingding_Island"}
+      - {title: "Opium (Wikipedia)", url: "https://en.wikipedia.org/wiki/Opium"}
+    legs:
+      - name: Calcutta to the Strait of Malacca
+        way: sea
+        periods: [[1773, 1917]]
+        certainty: conjectured
+        stops: [calcutta, [95.5, 7.0], malacca, singapore]
+      - name: Bombay to the Strait of Malacca
+        way: sea
+        periods: [[1800, 1917]]
+        certainty: conjectured
+        stops: [bombay, dondra, aceh, malacca]
+      - name: On to Lintin and Hong Kong
+        way: sea
+        periods: [[1773, 1917]]
+        certainty: conjectured
+        stops: [singapore, [104.6, 1.6], [111.0, 13.0], [113.8, 22.0], [113.8, 22.4]]
+      - name: Up the coast to Shanghai
+        way: sea
+        periods: [[1832, 1917]]
+        certainty: conjectured
+        stops: [[113.8, 22.0], [118.3, 24.2], [120.0, 26.0], shanghai]
+
+  - id: clipper-route
+    name: Clipper route round the world
+    goods: [wool, grain, gold, tea, passengers]
+    note: >-
+      Sailing ships from Europe to Australia and New Zealand go round the Cape of Good Hope with the strong west winds of the southern ocean, and home the same way on, round Cape Horn. They
+      carry emigrants and gold seekers out, and wool and grain home. It is the fastest way under sail, and a hard one, with ice and huge waves.
+      Steamers and the canals take over, but the last grain ships sail it as late as 1949. Ships from New York also race round Cape Horn to California after gold is found there in 1848.
+    sources:
+      - {title: "Clipper route (Wikipedia)", url: "https://en.wikipedia.org/wiki/Clipper_route"}
+      - {title: "Clipper (Wikipedia)", url: "https://en.wikipedia.org/wiki/Clipper"}
+    legs:
+      - name: Out by the Cape of Good Hope
+        way: sea
+        periods: [[1788, 1949]]
+        certainty: conjectured
+        stops: [london, dover, ushant, [-20.0, 33.0], [-27.0, 12.0], [-24.0, 2.0], [-31.0, -12.0], [-25.0, -31.0], [15.0, -42.0], [77.0, -46.0], [130.0, -45.0], melbourne]
+      - name: Home by Cape Horn
+        way: sea
+        periods: [[1845, 1949]]
+        certainty: conjectured
+        stops: [melbourne, [146.6, -43.9], [168.0, -49.0], [180.0, -52.0], [-120.0, -56.0], cape-horn, [-45.0, -40.0], [-28.0, -15.0], [-28.0, 2.0], [-38.0, 25.0], [-32.0, 40.0], [-12.0, 48.9], ushant, dover, london]
+      - name: New York to San Francisco
+        way: sea
+        periods: [[1848, 1900]]
+        certainty: conjectured
+        stops: [new-york, [-45.0, 32.0], [-30.0, 5.0], [-34.5, -10.0], [-50.0, -40.0], [-64.0, -55.5], cape-horn, [-81.0, -48.0], [-100.0, -15.0], [-125.0, 15.0], [-133.0, 32.0], san-francisco]
+
+  - id: guano-and-nitrate
+    name: Guano and saltpetre round Cape Horn
+    goods: [guano, sodium nitrate, coal]
+    note: >-
+      Seabird droppings from the dry Chincha Islands of Peru, dug from 1840, make tired European fields fertile again. Indebted workers from China dig them in terrible conditions, and by 1874 the islands are bare. Then
+      saltpetre from the Atacama Desert takes over, for fertiliser and explosives. Peru, Bolivia and Chile fight a war partly over it. German sailing ships still bring it round Cape Horn when steam rules elsewhere.
+      Factories learn to make nitrate from air around 1913, and the trade dwindles between the world wars.
+    sources:
+      - {title: "Guano (Wikipedia)", url: "https://en.wikipedia.org/wiki/Guano"}
+      - {title: "Chincha Islands (Wikipedia)", url: "https://en.wikipedia.org/wiki/Chincha_Islands"}
+      - {title: "Sodium nitrate (Wikipedia)", url: "https://en.wikipedia.org/wiki/Sodium_nitrate"}
+      - {title: "Humberstone and Santa Laura Saltpeter Works (Wikipedia)", url: "https://en.wikipedia.org/wiki/Humberstone_and_Santa_Laura_Saltpeter_Works"}
+      - {title: "Flying P-Liner (Wikipedia)", url: "https://en.wikipedia.org/wiki/Flying_P-Liner"}
+    legs:
+      - name: Guano from the Chincha Islands
+        way: sea
+        periods: [[1840, 1880]]
+        certainty: conjectured
+        stops: [[-76.4, -13.64], [-82.0, -22.0], [-85.0, -38.0], [-78.0, -54.0], cape-horn]
+      - name: Saltpetre from Iquique
+        way: sea
+        periods: [[1830, 1939]]
+        certainty: conjectured
+        stops: [[-70.2, -20.2], [-76.0, -24.0], [-84.0, -38.0], [-78.0, -54.0], cape-horn]
+      - name: Cape Horn to Europe
+        way: sea
+        periods: [[1830, 1939]]
+        certainty: conjectured
+        stops: [cape-horn, [-45.0, -40.0], [-28.0, -15.0], [-28.0, 2.0], [-38.0, 25.0], [-32.0, 40.0], [-12.0, 48.9], ushant, dover, hamburg]
+
+  # ---------------------------------------------------------------- steam and motor
+  - id: suez-route
+    name: Suez route to Asia and Australia
+    goods: [cotton, tea, jute, rubber, tin, machines, mail, passengers]
+    note: >-
+      The Suez Canal opens in November 1869 and cuts thousands of kilometres off the way from Europe to India. Steamers can use it well and sailing ships cannot, so steam
+      wins the trade with Asia. Coal ports such as Aden, Colombo and Singapore grow along the way. Many labourers were forced to dig in the first years, and many died. Egypt takes over the canal
+      in 1956. War closes it from 1967 to 1975, when ships must go round Africa.
+    sources:
+      - {title: "Suez Canal (Wikipedia)", url: "https://en.wikipedia.org/wiki/Suez_Canal"}
+    legs:
+      - name: London to Port Said
+        way: sea
+        periods: [[1869, 1967], [1975, now]]
+        certainty: certain
+        stops: [london, dover, ushant, finisterre, gibraltar, [11.2, 37.4], [14.5, 35.7], port-said]
+      - name: Suez Canal
+        way: canal
+        periods: [[1869, 1967], [1975, now]]
+        certainty: certain
+        stops: [port-said, [32.32, 30.95], [32.31, 30.6], [32.35, 30.4], [32.57, 30.1], suez]
+      - name: The Red Sea to Bombay
+        way: sea
+        periods: [[1869, 1967], [1975, now]]
+        certainty: certain
+        stops: [suez, [34.2, 27.4], [40.8, 16.5], bab-el-mandeb, aden, bombay]
+      - name: To Colombo, Singapore and Hong Kong
+        way: sea
+        periods: [[1869, 1967], [1975, now]]
+        certainty: certain
+        stops: [aden, [51.8, 12.4], colombo, dondra, aceh, malacca, singapore, [104.6, 1.6], [111.0, 13.0], hong-kong, shanghai]
+      - name: To Australia
+        way: sea
+        periods: [[1870, 1967], [1975, now]]
+        certainty: certain
+        stops: [colombo, fremantle, [114.8, -34.7], melbourne]
+
+  - id: panama-route
+    name: Panama route
+    goods: [grain, oil, coal, cars, bananas, containers]
+    note: >-
+      Ships pass from the Atlantic to the Pacific through the Panama Canal from 15 August 1914 and no longer have to round Cape Horn. Tens of thousands of workers, most of them from the Caribbean, dig it. More than
+      25,000 have died by the end, most of them in the earlier French attempt. Before the canal, mule tracks and from 1855 a railway cross the isthmus. New and wider locks open
+      in 2016. In dry years the canal lets fewer ships through, since its locks use fresh water from a lake.
+    sources:
+      - {title: "Panama Canal (Wikipedia)", url: "https://en.wikipedia.org/wiki/Panama_Canal"}
+      - {title: "Panama Canal Railway (Wikipedia)", url: "https://en.wikipedia.org/wiki/Panama_Canal_Railway"}
+    legs:
+      - name: New York to Colón
+        way: sea
+        periods: [[1914, now]]
+        certainty: certain
+        stops: [new-york, [-74.2, 23.5], [-74.1, 20.1], colon]
+      - name: Panama Canal
+        way: canal
+        periods: [[1914, now]]
+        certainty: certain
+        stops: [colon, [-79.92, 9.27], [-79.8, 9.17], [-79.65, 9.07], [-79.57, 8.96], panama]
+      - name: To California
+        way: sea
+        periods: [[1914, now]]
+        certainty: certain
+        stops: [panama, [-80.2, 7.1], [-95.0, 13.5], [-110.2, 22.6], los-angeles, san-francisco]
+      - name: To Peru and Chile
+        way: sea
+        periods: [[1914, now]]
+        certainty: certain
+        stops: [panama, [-81.5, -4.6], callao, valparaiso]
+      - name: To Japan
+        way: sea
+        periods: [[1914, now]]
+        certainty: certain
+        stops: [panama, [-80.2, 7.1], [-110.2, 22.0], [-150.0, 42.0], [180.0, 44.5], yokohama]
+
+  - id: emigrant-ships
+    name: Emigrant ships
+    goods: [passengers, mail]
+    note: >-
+      From 1500 to the middle of the 20th century 60 to 65 million people leave Europe, most of them after 1840. They flee hunger, poverty and persecution or hope for land. Sailing packets run to a timetable from Liverpool to New York from 1818, and steamers cut the
+      crossing from six weeks to one. About 12 million enter the United States through Ellis Island between 1892 and 1954. Millions more, many from Italy and Spain, go to Argentina and Brazil. The United
+      States limits immigration in the 1920s, and airliners replace the ships in the 1950s and 1960s.
+    sources:
+      - {title: "European emigration (Wikipedia)", url: "https://en.wikipedia.org/wiki/European_emigration"}
+      - {title: "Ellis Island (Wikipedia)", url: "https://en.wikipedia.org/wiki/Ellis_Island"}
+      - {title: "Black Ball Line (trans-Atlantic packet) (Wikipedia)", url: "https://en.wikipedia.org/wiki/Black_Ball_Line_(trans-Atlantic_packet)"}
+      - {title: "Ocean liner (Wikipedia)", url: "https://en.wikipedia.org/wiki/Ocean_liner"}
+      - {title: "Immigration to Argentina (Wikipedia)", url: "https://en.wikipedia.org/wiki/Immigration_to_Argentina"}
+    legs:
+      - name: Liverpool and Cork to New York
+        way: sea
+        periods: [[1818, 1969]]
+        certainty: conjectured
+        stops: [liverpool, [-6.0, 52.0], [-8.25, 51.75], [-50.0, 42.5], new-york]
+      - name: Bremen and Hamburg to New York
+        way: sea
+        periods: [[1832, 1969]]
+        certainty: conjectured
+        stops: [hamburg, dover, southampton, [-6.0, 49.2], [-50.0, 41.8], new-york]
+      - name: Norway to New York
+        way: sea
+        periods: [[1825, 1969]]
+        certainty: conjectured
+        stops: [bergen, [-3.0, 59.3], [-50.0, 43.5], new-york]
+      - name: Naples and Genoa to New York
+        way: sea
+        periods: [[1870, 1969]]
+        certainty: conjectured
+        stops: [puteoli, genoa, gibraltar, [-50.0, 40.5], new-york]
+      - name: Genoa to Santos and Buenos Aires
+        way: sea
+        periods: [[1857, 1965]]
+        certainty: conjectured
+        stops: [gibraltar, canaries, [-17.9, 14.8], [-34.3, -7.5], [-38.0, -17.5], rio, santos, [-54.9, -35.1], buenos-aires]
+      - name: Liverpool to Quebec
+        way: sea
+        periods: [[1820, 1965]]
+        certainty: conjectured
+        stops: [liverpool, [-5.5, 55.45], [-50.0, 52.5], [-55.5, 52.0], [-64.0, 49.7], [-69.5, 48.0]]
+
+  - id: indenture-ships
+    name: Ships of indentured workers
+    goods: [indentured workers]
+    note: >-
+      After slavery is abolished, planters look for new cheap labour. More than 1.6 million people from India are shipped to Mauritius, the Caribbean, Natal, Fiji and elsewhere. They sign on for years, often deceived or without knowing where they go,
+      and many are treated harshly. Some go home afterwards, but most stay. Hundreds of thousands of Chinese go to Cuba, Peru and California, some freely and some by force. The Indian system begins in
+      1834 and ends around 1920.
+    sources:
+      - {title: "Indian indenture system (Wikipedia)", url: "https://en.wikipedia.org/wiki/Indian_indenture_system"}
+      - {title: "Coolie (Wikipedia)", url: "https://en.wikipedia.org/wiki/Coolie"}
+    legs:
+      - name: Calcutta to Mauritius
+        way: sea
+        periods: [[1834, 1910]]
+        certainty: conjectured
+        stops: [calcutta, [82.5, 5.0], mauritius]
+      - name: On to Natal
+        way: sea
+        periods: [[1860, 1911]]
+        certainty: conjectured
+        stops: [mauritius, [47.0, -26.8], [31.1, -29.87]]
+      - name: To Trinidad and Guiana
+        way: sea
+        periods: [[1838, 1917]]
+        certainty: conjectured
+        stops: [mauritius, [47.0, -27.5], [30.0, -34.0], good-hope, saint-helena, [-33.0, -3.0], [-57.8, 7.2], [-61.6, 10.65]]
+      - name: Calcutta to Fiji
+        way: sea
+        periods: [[1879, 1916]]
+        certainty: conjectured
+        stops: [calcutta, [95.5, 6.8], malacca, singapore, [106.8, -3.5], [112.0, -5.5], [122.0, -7.6], [131.0, -9.9], [142.2, -10.6], [145.0, -9.8], [152.0, -12.5], [178.4, -18.25]]
+      - name: Hong Kong to San Francisco
+        way: sea
+        periods: [[1848, 1882]]
+        certainty: conjectured
+        stops: [hong-kong, [121.5, 21.3], yokohama, [180.0, 43.0], san-francisco]
+      - name: Macau to Peru
+        way: sea
+        periods: [[1849, 1874]]
+        certainty: conjectured
+        stops: [macau, [121.0, 21.0], [150.0, 33.0], [180.0, 36.0], [-130.0, 25.0], [-105.0, -5.0], callao]
+
+  - id: gulf-oil
+    name: Oil from the Persian Gulf
+    goods: [oil, natural gas]
+    note: >-
+      Tankers carry oil from the Persian Gulf to Europe, Asia and America, more and more of it after the Second World War. When the Suez Canal is shut from 1967 to 1975, ever larger tankers
+      are built to go round Africa, and the largest still do. Today most of the oil goes east, to China, India, Japan and Korea. All of it must pass the narrow Strait of Hormuz. Burning it
+      is one of the main causes of the warming of the climate.
+    sources:
+      - {title: "Oil tanker (Wikipedia)", url: "https://en.wikipedia.org/wiki/Oil_tanker"}
+      - {title: "Strait of Hormuz (Wikipedia)", url: "https://en.wikipedia.org/wiki/Strait_of_Hormuz"}
+    legs:
+      - name: The Gulf to the open sea
+        way: sea
+        periods: [[1934, now]]
+        certainty: certain
+        stops: [[50.3, 29.1], ras-tanura, strait-of-hormuz, [60.2, 23.0]]
+      - name: To the Red Sea and Suez
+        way: sea
+        periods: [[1934, 1967], [1975, now]]
+        certainty: certain
+        stops: [[60.2, 23.0], [52.5, 14.8], aden, bab-el-mandeb, [40.8, 16.5], [34.2, 27.4], suez]
+      - name: Round Africa
+        way: sea
+        periods: [[1956, 1957], [1967, now]]
+        certainty: certain
+        stops: [[60.2, 23.0], [53.0, 5.0], [42.5, -13.0], [36.0, -25.0], good-hope, [-18.5, 14.8], finisterre, ushant, dover, rotterdam]
+      - name: To East Asia
+        way: sea
+        periods: [[1950, now]]
+        certainty: certain
+        stops: [[60.2, 23.0], dondra, aceh, malacca, singapore, [104.6, 1.6], [111.0, 13.0], [121.0, 21.3], [130.0, 30.0], yokohama]
+
+  - id: container-lanes
+    name: Container lanes
+    goods: [containers, electronics, clothes, machines, furniture, food]
+    note: >-
+      The first ship with modern containers leaves Newark in 1956. The standard steel boxes make loading so cheap and quick that goods can be made on the far side of the world, and most trade in finished goods now goes this way. The busiest lanes run
+      from the ports of China to Europe by Suez, and over the Pacific to California. The years when each lane began are rounded. From the end of 2023 many ships
+      go round Africa again because of attacks in the Red Sea.
+    sources:
+      - {title: "Containerization (Wikipedia)", url: "https://en.wikipedia.org/wiki/Containerization"}
+      - {title: "Container ship (Wikipedia)", url: "https://en.wikipedia.org/wiki/Container_ship"}
+      - {title: "Strait of Malacca (Wikipedia)", url: "https://en.wikipedia.org/wiki/Strait_of_Malacca"}
+      - {title: "Red Sea crisis (Wikipedia)", url: "https://en.wikipedia.org/wiki/Red_Sea_crisis"}
+    legs:
+      - name: East Asia to Singapore
+        way: sea
+        periods: [[1972, now]]
+        certainty: certain
+        stops: [shanghai, [119.9, 24.6], hong-kong, [111.0, 13.0], [104.6, 1.6], singapore]
+      - name: Singapore to Suez
+        way: sea
+        periods: [[1975, now]]
+        certainty: certain
+        stops: [singapore, malacca, aceh, dondra, [51.8, 12.4], bab-el-mandeb, [40.8, 16.5], [34.2, 27.4], suez]
+      - name: Suez Canal
+        way: canal
+        periods: [[1975, now]]
+        certainty: certain
+        stops: [suez, [32.57, 30.1], [32.35, 30.4], [32.31, 30.6], [32.32, 30.95], port-said]
+      - name: Port Said to Rotterdam
+        way: sea
+        periods: [[1975, now]]
+        certainty: certain
+        stops: [port-said, [14.5, 35.7], [11.2, 37.4], gibraltar, finisterre, ushant, dover, rotterdam, hamburg]
+      - name: Round Africa
+        way: sea
+        periods: [[1972, 1975], [2023, now]]
+        certainty: certain
+        stops: [singapore, malacca, aceh, [60.0, -21.5], [36.0, -34.5], good-hope, [-18.5, 14.8], finisterre]
+      - name: Over the Pacific
+        way: sea
+        periods: [[1967, now]]
+        certainty: certain
+        stops: [shanghai, [130.2, 30.2], yokohama, [180.0, 46.0], [-150.0, 45.0], los-angeles]
+      - name: Over the Atlantic
+        way: sea
+        periods: [[1966, now]]
+        certainty: certain
+        stops: [rotterdam, dover, [-6.0, 49.2], [-50.0, 42.0], new-york]
+      - name: Europe to South America
+        way: sea
+        periods: [[1980, now]]
+        certainty: certain
+        stops: [finisterre, [-18.5, 14.8], [-34.3, -7.5], [-38.0, -17.5], santos, [-54.9, -35.1], buenos-aires]
+
+  - id: northern-sea-route
+    name: Northern Sea Route
+    goods: [natural gas, oil, ore, timber, supplies]
+    note: >-
+      The Northern Sea Route follows the Arctic coast of Russia from the Barents Sea to the Bering Strait. It is the shortest way by sea between northern Europe and East Asia, but ice closes most of it for much of the
+      year. The Soviet Union opens it to regular ships with icebreakers in the 1930s, partly to supply the camps and mines of the north, where prisoners work. Traffic falls after 1991 and has grown
+      again since about 2010, as the ice shrinks.
+    sources:
+      - {title: "Northern Sea Route (Wikipedia)", url: "https://en.wikipedia.org/wiki/Northern_Sea_Route"}
+    legs:
+      - way: sea
+        periods: [[1935, now]]
+        certainty: certain
+        stops: [[33.5, 69.4], [45.0, 71.0], [58.2, 70.5], dikson, [104.3, 77.95], [128.0, 74.5], [143.0, 73.2], [161.5, 70.2], [178.0, 69.9], [-169.0, 66.2]]
