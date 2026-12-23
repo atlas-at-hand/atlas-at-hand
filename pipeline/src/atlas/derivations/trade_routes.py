@@ -195,8 +195,10 @@ def course(leg: Leg, places: dict[str, Place]) -> way.Line:
         line += way.between(line[-1], stop, KINDS[leg.way], rivers() if leg.way == "river" else None)[1:]
     if leg.way == "sea":
         line = way.rounded(line, [places[stop].at for stop in leg.stops if isinstance(stop, str)])
+    # Rounded here too, so that a first run gives the same files as a later one.
+    line = [(round(x, 4), round(y, 4)) for x, y in line]
     kept.parent.mkdir(parents=True, exist_ok=True)
-    kept.write_text(json.dumps([[round(x, 4), round(y, 4)] for x, y in line]))
+    kept.write_text(json.dumps(line))
     return line
 
 
