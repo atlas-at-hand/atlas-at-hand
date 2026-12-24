@@ -340,8 +340,10 @@ bridge_years:
   Waterloo Bridge: 1945
   Chelsea Bridge: 1937
   London Bridge: 1972
-# Years of buildings of today that the sources give wrongly: London Stock Exchange, the hotel at Hyde Park and the banks at Canary Wharf.
+# Years of buildings of today that the sources give wrongly: London Stock Exchange, the hotel at Hyde Park, the banks at Canary Wharf
+# and Whitechapel station, whose entrance of today opened in 2021.
 building_years:
+  w289193423: 2021
   r11199935: 2004
   w130376173: 1889
   w140144145: 2004
@@ -405,6 +407,18 @@ opened:
   - {street: Albert Embankment, year: 1869, width: 20}
   - {street: Chelsea Embankment, year: 1874, width: 20}
   - {street: Southampton Row, year: 1905, width: 24}
+# Streets around Whitechapel that are gone. Their neighbours are known, their exact lines are estimated to some 15 metres, and so
+# are years without a source here. Winthrop Street: wiki.casebook.org/winthrop_street.html (pulled down in 1972). Dorset Street:
+# en.wikipedia.org/wiki/Dorset_Street_(Spitalfields) (laid out in 1674, 400 feet long, its north side pulled down for the market of 1928).
+# Flower and Dean Street: british-history.ac.uk/node/42087 (building in 1657), pulled down in parts from 1881 to about 1982.
+gone:
+  - {name: Winthrop Street, from: 1810, to: 1972, width: 6, points: [[51.52031, -0.05855], [51.51975, -0.06050], [51.51962, -0.06120], [51.51950, -0.06190]]}
+  - {name: Dorset Street, from: 1674, to: 1928, width: 7, points: [[51.51862, -0.07631], [51.51877, -0.07447]]}
+  - {name: Flower and Dean Street, from: 1657, to: 1982, width: 6, points: [[51.51796, -0.07400], [51.51812, -0.07124]]}
+  - {name: Thrawl Street, from: 1657, to: 1982, width: 6, points: [[51.51749, -0.07365], [51.51766, -0.07090]]}
+  - {name: George Street, from: 1660, to: 1982, width: 6, points: [[51.51804, -0.07260], [51.51703, -0.07245]]}
+# Streets of today around there that came with the estates after the war, besides all that are called Close or Drive.
+young: [Granary Road, Lomas Street, Castlemain Street, Wodeham Gardens, Fakruddin Street, Spring Walk, Flower and Dean Walk, Thrawl Street, Bratley Street, Frostic Walk, Hopetown Street, Monthope Road, Resolution Plaza, Pomell Way]
 # Names on the map of the city. `kind` is hill, quarter or water.
 quarters:
   - {name: Thames, at: [51.5090, -0.1120], kind: water, from: 1000 BCE, to: now}

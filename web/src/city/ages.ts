@@ -102,3 +102,13 @@ export function between(years: readonly (readonly [year: number, value: number])
   const [[a, from], [b, to]] = [years[next - 1]!, years[next]!];
   return from + ((to - from) * (year - a)) / (b - a);
 }
+
+/**
+ * How today's larger roads looked in a year, for the shader of streets. Until asphalt they were like the streets around them.
+ * Where the ground of a city stays bare to this day, its roads are of asphalt by 1970 all the same. Lines on roads began in
+ * Britain in 1918 and in the United States a year or so before, and spread from the 1920s on.
+ */
+export function roadAges(stone: number, asphalt: number, year: number): { stoned: number; asphalted: number; lined: number } {
+  const asphalted = Math.max(asphalt, smooth(1930, 1970, year));
+  return { stoned: stone, asphalted, lined: asphalted * smooth(1925, 1950, year) };
+}

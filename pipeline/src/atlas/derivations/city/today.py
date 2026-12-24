@@ -9,6 +9,7 @@ from dataclasses import dataclass
 import numpy as np
 import shapely
 from scipy.spatial import cKDTree
+from shapely.geometry.base import BaseGeometry
 
 from atlas.derivations.city import place
 from atlas.derivations.city.buildings import clean
@@ -78,11 +79,16 @@ def outlines(features: list[Feature], taken: set[str]) -> list[Outline]:
 ROADS = {"motorway": (12, "asphalt"), "trunk": (13, "asphalt"), "primary": (13, "asphalt"), "secondary": (11, "asphalt"), "tertiary": (8.5, "asphalt")}
 
 
-def ways(features: list[Feature], old_town, built: cKDTree, starts: np.ndarray, *, rail_from: int, old_from: int, motorways_from: int, water=None, tolerance: float = 0.8, earliest: int = 1880) -> list[dict]:
+def ways(features: list[Feature], old_town, built: cKDTree, starts: np.ndarray, *, rail_from: int, old_from: int, motorways_from: int, water=None, tolerance: float = 0.8, earliest: int = 1880, whole: bool = False) -> list[dict]:
     """Today's larger roads and railways. A road takes its year from the houses along it, not before `earliest`, and those through the old town have one for all.
 
-    Nothing of a road is drawn on `water`, where a bridge carries it.
+    Nothing of a road is drawn on `water`, where a bridge carries it. With `whole`, a road of one name has one year from end
+    to end, so that it does not stop between two crossings, and short pieces of railway between two tunnels are left out.
     """
+    if whole:
+        features = _without_openings(features)
+    named: dict[tuple[str, str], list[tuple[int, float]]] = {}
+    found: list[tuple[tuple[str, str], int, float, str, BaseGeometry]] = []
     groups: dict[tuple, list] = {}
     for feature in features:
         kind = feature.tags.get("highway")
@@ -107,7 +113,13 @@ def ways(features: list[Feature], old_town, built: cKDTree, starts: np.ndarray, 
             if old_town.contains(middle):
                 year = old_from
             width, surface = (5.0, "rail") if rail else ROADS[kind]
-            groups.setdefault((year, width, surface), []).append(piece)
+            name = (feature.tags.get("name", ""), "rail" if rail else "road")
+            found.append((name, year, width, surface, piece))
+            named.setdefault(name, []).append((year, piece.length))
+    # Half of a road's length has houses from before its year.
+    years = {name: _middle(pieces) for name, pieces in named.items() if name[0]} if whole else {}
+    for name, year, width, surface, piece in found:
+        groups.setdefault((years.get(name, year), width, surface), []).append(piece)
     out = []
     for (year, width, surface), pieces in sorted(groups.items()):
         merged = shapely.line_merge(shapely.union_all(pieces))
@@ -115,3 +127,26 @@ def ways(features: list[Feature], old_town, built: cKDTree, starts: np.ndarray, 
             points = np.array(piece.simplify(tolerance).coords)
             out.append({"from": year, "to": place.NOW, "width": width, "surface": surface, "points": np.round(points, 1).tolist()})
     return out
+
+
+def _middle(pieces: list[tuple[int, float]]) -> int:
+    pieces = sorted(pieces)
+    lengths = np.cumsum([length for _, length in pieces])
+    return pieces[int(np.searchsorted(lengths, lengths[-1] / 2))][0]
+
+
+# A railway in the open for less than this many metres is a gap between two tunnels.
+OPENING = 250
+
+
+def _without_openings(features: list[Feature]) -> list[Feature]:
+    """The features without railways that come into the open only for a moment, which look like a road that nobody finished."""
+    rails = [i for i, f in enumerate(features) if f.tags.get("railway") == "rail" and "service" not in f.tags and not f.tags.get("tunnel") and f.shape.geom_type == "LineString"]
+    if not rails:
+        return features
+    lines = [place.plane(features[i].shape) for i in rails]
+    joined = place.polygons(shapely.union_all([line.buffer(4, quad_segs=1) for line in lines]))
+    small = [p for p in joined if max(np.ptp(np.array(p.exterior.coords), axis=0)) < OPENING]
+    hit = shapely.STRtree(small).query(lines, predicate="intersects")[0] if small else []
+    out = {rails[i] for i in hit}
+    return [f for i, f in enumerate(features) if i not in out]

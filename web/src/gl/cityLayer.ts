@@ -4,7 +4,7 @@
 
 import type { City } from '../city/cities';
 import { LIGHT, PHONE } from './phone';
-import { WETLAND, YARDS_AROUND } from '../city/ages';
+import { roadAges, WETLAND, YARDS_AROUND } from '../city/ages';
 import { GROUNDS } from '../city/grounds';
 import { CityClient } from '../city/client';
 import {
@@ -988,6 +988,7 @@ export class CityLayer {
     gl.drawElementsInstanced(gl.TRIANGLES, this.patch.corners, gl.UNSIGNED_SHORT, 0, squares.length);
     if (seen.eye.height > Math.min(waysBelow, HOUSES_BELOW)) return;
     this.use(way, seen, haze);
+    for (const [name, value] of Object.entries(roadAges(stone, asphalt, this.year))) gl.uniform1f(way.at(name), value);
     gl.depthMask(false);
     for (const { array, start, count } of ways) {
       gl.bindVertexArray(array);

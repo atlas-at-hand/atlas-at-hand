@@ -196,11 +196,11 @@ def _house(shape: shapely.Polygon, start: int, end: int, rng: np.random.Generato
     return roofed(building, 0.9) if not shape.interiors and rng.random() < 0.6 else mansard(building, 2.2, 3.4)
 
 
-def until(old: list[Building], new: list[Building], opened: list[tuple[int, BaseGeometry]], seed: int = 1853) -> list[Building]:
+def until(old: list[Building], new: list[Building], opened: list[tuple[int, BaseGeometry]], seed: int = 1853, young: tuple[int, int] = (1846, 1976)) -> list[Building]:
     """End each old house when a later one takes a good part of its ground, or else when its ground became a street.
 
     `opened` are streets with the year they were cut. Where none is known, the house ends with the first new ones
-    beside it, as those went up along a new street.
+    beside it that are of the years `young`, as those went up along a new street.
     """
     rng = np.random.default_rng(seed)
     shapes, starts = np.array([b.shape for b in new]), np.array([b.start for b in new])
@@ -214,11 +214,11 @@ def until(old: list[Building], new: list[Building], opened: list[tuple[int, Base
     cut = shapely.STRtree([shape for _, shape in opened])
     for i, j in cut.query(shapely.centroid(mine), predicate="within").T.tolist():
         ends[i] = min(ends[i], opened[j][0] - int(rng.integers(0, 3)))
-    young = (starts > 1846) & (starts < 1976)
-    near = cKDTree(shapely.get_coordinates(shapely.centroid(shapes[young])))
+    beside_ = (starts > young[0]) & (starts < young[1])
+    near = cKDTree(shapely.get_coordinates(shapely.centroid(shapes[beside_])))
     left = np.flatnonzero(ends == place.NOW)
     _, beside = near.query(shapely.get_coordinates(shapely.centroid(mine[left])), k=4)
-    ends[left] = np.sort(starts[young][beside], axis=1)[:, 1]
+    ends[left] = np.sort(starts[beside_][beside], axis=1)[:, 1]
     out = []
     for building, end in zip(old, ends.tolist(), strict=True):
         building.end = min(building.end, end)

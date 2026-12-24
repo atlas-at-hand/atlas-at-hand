@@ -26,7 +26,7 @@ from atlas.derivations.city import (
 )
 from atlas.derivations.city.buildings import write
 from atlas.derivations.city.lots import Growth
-from atlas.derivations.london import fabric, modern, trees, waters
+from atlas.derivations.london import fabric, modern, streets, trees, waters
 from atlas.derivations.paris.fabric import new_streets, on_bridges, until, villages
 from atlas.fetch import raw_path
 from atlas.importers import (
@@ -55,7 +55,7 @@ METHOD = (
 UNCERTAINTY = (
     "Nine in ten of today's years come from the first old map that shows a house, so they are spread over the time before it and can be wrong by 20 years, "
     "and by more for houses from before 1890. A house that is gone is evidence of a built-up place, not of that house: its size, look and years are estimates. "
-    "Streets that are gone are missing, and those of postwar estates are drawn too early. How full Londinium and Lundenwic were is a guess, and so are the banks of the river "
+    "Where slum clearance, bombs and estates took the old streets away, all but a few of those shown are estimates laid out by rule, and so are the years of the small streets. How full Londinium and Lundenwic were is a guess, and so are the banks of the river "
     "before the 18th century to about 50 metres. The ground is today's, and parts of the old city lay several metres lower."
 )
 ATTRIBUTION = (
@@ -99,6 +99,14 @@ def _along_names(entries: list[dict], features: list[Feature]) -> list[dict]:
     return out
 
 
+def _kept(features: list[Feature], standing: list, taken: list, squares: list, parks) -> list:
+    """What a street by rule goes around: houses from before 1890 that still stand, landmarks, squares, parks and railways."""
+    rail = [place.plane(f.shape).buffer(4) for f in features if f.tags.get("landuse") == "railway" and f.shape.geom_type.endswith("Polygon")]
+    old = [b.shape.buffer(streets.CLEAR, quad_segs=1) for b in standing if b.start < 1890]
+    marks = [shape.buffer(6) for shape, start, end in [*taken, *squares] if start < 1900 < end]
+    return [*rail, *old, *marks, *place.polygons(parks)]
+
+
 def _london(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     folder = root / record.id
     features = city.osm(data_dir, osm_london.SOURCE_ID, osm_london.FILE)
@@ -128,8 +136,12 @@ def _london(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     cut = new_streets(geography["opened"], features)
     # Parks of today were mostly open land before, but for the small ones that took the place of houses.
     open_ = shapely.union_all([s for s, _ in green if s.area > 12_000])
-    old = fabric.lined(features, geography, shapely.union_all([water.before(1480), river.buffer(4)]), open_)
-    old = until(old, standing, [(year, line.buffer(width / 2 + 1)) for year, width, line in cut])
+    oldest = shapely.union_all([water.before(1480), river.buffer(4)])
+    along = streets.standing(features, geography, fabric.until_1560(geography))
+    land, ruled = fabric.blocks(along, geography, oldest, _kept(features, standing, taken, squares, open_))
+    old = fabric.lined(land, geography, open_)
+    # Where nothing stands today, the houses went with the bombs and the slums rather than with their Victorian neighbours.
+    old = until(old, standing, [(year, line.buffer(width / 2 + 1)) for year, width, line in cut], young=(1935, 1976))
     old = fabric.bombed(old, standing, geography)
     # What stood where the river still was came after it, and docks ended houses.
     late = waters.dry_since(water, np.array([b.shape.centroid.coords[0] for b in old]))
@@ -151,16 +163,17 @@ def _london(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
 
     middles = np.array([b.shape.centroid.coords[0] for b in standing])
     starts = np.array([b.start for b in standing])
-    roads = today.ways(features, shapely.prepared.prep(shapely.Polygon()), cKDTree(middles), starts, rail_from=1848, old_from=1900, motorways_from=1968, water=river.buffer(-3), tolerance=2.4)
+    roads = today.ways(features, shapely.prepared.prep(shapely.Polygon()), cKDTree(middles), starts, rail_from=1848, old_from=1900, motorways_from=1968, water=river.buffer(-3), tolerance=2.4, whole=True)
     new = [{"from": year, "to": place.NOW, "width": width * 0.55, "surface": "stone", "points": np.round(np.array(piece.coords), 1).tolist()}
            for year, width, line in cut for piece in shapely.get_parts(line) if piece.length > 20]
+    small = streets.drawn(along, ruled, standing, geography, Growth(geography["growth"], np.random.default_rng(1888), before=40), shapely.union_all([oldest, *inland]))
     avenues = [(shapely.LineString(r["points"]), max(r["from"], 1890) + 8) for r in roads if r["width"] in (13, 11) and np.hypot(*r["points"][0]) < 6500]
     planted = trees.plant(green, avenues, geography, shapely.union_all([first, *inland]), houses + city.taken_land(taken))
     tiles = write(folder / "tiles", houses, planted, heights)
 
     parts = {
         "names": NAMES, "sea": False, "tide": waters.TIDE, "shores": earlier,
-        "tiles": tiles, "landmarks": marks, "lines": lines, "ways": [*city.streets(geography["streets"], water.before(900)), *new, *roads],
+        "tiles": tiles, "landmarks": marks, "lines": lines, "ways": [*small, *city.streets(geography["streets"], water.before(900)), *new, *roads],
         "quarters": [city.quarter(q, heights) for q in geography["quarters"]],
     }
     records = [record, *(get_source(name) for name in INPUTS)]
