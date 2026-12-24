@@ -152,6 +152,8 @@ class Unit(Strict):
     # One of the people of the same file.
     commander: Id | None = None
     track: Annotated[list[UnitPoint], Field(min_length=1)]
+    # As with a person.
+    later: Text | None = None
 
 
 class PersonPoint(Strict):
@@ -171,8 +173,15 @@ class PersonPoint(Strict):
 class Happened(Strict):
     t: Time
     kind: Literal["wounded", "killed", "captured", "command", "arrives", "leaves", "action"]
-    text: Text
+    # What happens at this very time. Somebody may leave the map without a word.
+    text: Text | None = None
     at: Point | None = None
+
+    @model_validator(mode="after")
+    def _told(self) -> "Happened":
+        if self.text is None and self.kind != "leaves":
+            raise ValueError("only who leaves needs no text")
+        return self
 
 
 class Person(Strict):
@@ -184,6 +193,8 @@ class Person(Strict):
     commander: str | None = None
     track: Annotated[list[PersonPoint], Field(min_length=1)]
     events: list[Happened] = []
+    # What became of them after the story, or that nobody knows. Their card tells it once they have left it.
+    later: Text | None = None
 
 
 class Moment(Strict):
@@ -290,7 +301,29 @@ def strangers(one: Happening) -> list[str]:
         steps = _steps(files[0].read_text()) if files else 0
         if one.step is not None and one.step > steps:
             faults.append(f"{one.id}: World at War has no step {one.step} of {one.war}")
+    faults += ahead_of_time(one)
     faults += [f"{one.id}: World at War has no commander {id}" for id in commanders(one) if not (COMMANDERS / f"{id}.yaml").exists()]
+    return faults
+
+
+MONTHS = "January February March April May June July August September October November December".split()
+DATED = re.compile(rf"(?<![/\d])(\d{{1,2}}) ({'|'.join(MONTHS)})\b(?: (\d{{3,4}})\b)?")
+FATE = re.compile(r"\b(later|lived|became|died|that (?:afternoon|evening|night)|(?:the )?next (?:day|morning)|in the morning|not followed|no source|tells? (?:no )?more|leaves the map)\b", re.I)
+
+
+def ahead_of_time(one: Happening) -> list[str]:
+    """Texts of a track that tell of a day still to come, or of what became of somebody, though the reader takes them for what happens then."""
+    texts = [(who, point.t, point.note) for who in [*one.units, *one.people] for point in who.track if point.note]
+    texts += [(who, event.t, event.text) for who in one.people for event in who.events if event.text]
+    faults = []
+    for who, time, text in texts:
+        now = date_of(time // DAY)
+        # A date in brackets is that of a source.
+        for day, month, year in DATED.findall(re.sub(r"\([^)]*\)", "", text)):
+            if (int(year or now[0]), MONTHS.index(month) + 1, int(day)) > now:
+                faults.append(f"{one.id}: {who.id} is told of {day} {month} before it comes: give it its own time, or put it in `later`")
+    faults += [f"{one.id}: {who.id} leaves with what came later ({event.text!r}): put it in `later`"
+               for who in one.people for event in who.events if event.kind == "leaves" and event.text and FATE.search(event.text)]
     return faults
 
 
@@ -346,11 +379,11 @@ def written(one: Happening) -> dict:
         **entry(one), "day": day, "from": one.start - since, "until": one.end - since, "clock": one.clock, "view": _view(one.view),
         "sides": [{"id": s.id, "name": s.name, "ink": s.ink} for s in one.sides],
         "units": [{
-            **_some(id=u.id, side=u.side, name=u.name, short=u.short, type=u.type, echelon=u.echelon, strength=u.strength, commander=u.commander),
+            **_some(id=u.id, side=u.side, name=u.name, short=u.short, type=u.type, echelon=u.echelon, strength=u.strength, commander=u.commander, later=u.later),
             "looks": TYPES[u.type][0], "size": TYPES[u.type][1:], **({} if u.named else {"named": False}), "track": [unit_point(p, state) for p, state in zip(u.track, _states(u.track))],
         } for u in one.units],
         "people": [{
-            **_some(id=p.id, side=p.side, name=p.name, role=p.role, commander=p.commander),
+            **_some(id=p.id, side=p.side, name=p.name, role=p.role, commander=p.commander, later=p.later),
             "track": [_some(m=q.t - since, at=q.at, **{"with": q.with_}, note=q.note) for q in p.track],
             "events": [_some(m=e.t - since, kind=e.kind, text=e.text, at=e.at) for e in p.events],
         } for p in one.people],

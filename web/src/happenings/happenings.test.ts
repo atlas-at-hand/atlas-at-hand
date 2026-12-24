@@ -1,5 +1,5 @@
 import { expect, it, vi } from 'vitest';
-import { goesFar, type Happening, latestNotes, type Person, personAt, type Unit, unitAt, wayOf } from './happenings';
+import { goesFar, type Happening, laterOf, latestNotes, type Person, personAt, type Unit, unitAt, wayOf } from './happenings';
 import { courseOf, minuteAt, Player, secondAt } from './player';
 import { dateOf, formatDay, formatTime } from './time';
 
@@ -53,8 +53,15 @@ it('takes people along with their unit, and off the map when they leave', () => 
   expect(personAt(person, 70, units)).toBeNull();
 });
 
-it('tells what the tracks said lately, the latest first', () => {
-  expect(latestNotes(happening, 25, 0).map(({ who, text }) => `${who}: ${text}`)).toEqual(['Ann: Hurt.', 'Guard: Halt.']);
+it('tells what the tracks said lately, in its order', () => {
+  expect(latestNotes(happening, 25, 0).map(({ who, text }) => `${who}: ${text}`)).toEqual(['Guard: Halt.', 'Ann: Hurt.']);
+  const silent: Person = { ...person, events: [{ m: 22, kind: 'leaves' }] };
+  expect(latestNotes({ units: [], people: [silent] }, 25, 0)).toEqual([]);
+});
+
+it('keeps what became of a person until the story has told the last of them', () => {
+  const ann: Person = { ...person, later: 'She lives to be old.' };
+  expect([laterOf(ann, 69), laterOf(ann, 70), laterOf(person, 70)]).toEqual([null, 'She lives to be old.', null]);
 });
 
 it('gives every stretch between two moments time, however long it lasts', () => {

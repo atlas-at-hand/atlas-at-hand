@@ -2,7 +2,7 @@
 // that plays it lies over the map (PlayerBar).
 
 import { useEffect, useMemo, useSyncExternalStore } from 'react';
-import { type Happening, type HappeningEntry, KINDS, latestNotes } from '../happenings/happenings';
+import { type Happening, type HappeningEntry, KINDS, laterOf, latestNotes } from '../happenings/happenings';
 import type { Player } from '../happenings/player';
 import { dayAt, formatDay, formatHour, formatTime } from '../happenings/time';
 import { t } from '../i18n';
@@ -56,8 +56,14 @@ export function HappeningPanel({ happening, player, relief, actor, onActor, onMo
   const { moments } = happening;
   const moment = moments[at]!;
   const said = useSyncExternalStore(player.subscribe, () => latestNotes(happening, player.minute, moment.m - 1).length);
-  const notes = useMemo(() => latestNotes(happening, player.minute, moment.m - 1).slice(0, 4), [happening, player, moment, said]);
+  const notes = useMemo(() => latestNotes(happening, player.minute, moment.m - 1).slice(-4), [happening, player, moment, said]);
   const last = moments.length - 1;
+  // An hour is enough on the day that the moment above names. Any other day is named too.
+  const when = (m: number) => {
+    const day = dayAt(happening.day, m);
+    if (!happening.clock) return formatDay(day);
+    return formatDay(day) === formatDay(dayAt(happening.day, moment.m)) ? formatHour(m) : t('happeningTime', { date: formatDay(day, false), hour: formatHour(m) });
+  };
 
   useEffect(() => {
     const turn = (event: KeyboardEvent) => {
@@ -75,7 +81,9 @@ export function HappeningPanel({ happening, player, relief, actor, onActor, onMo
 
   const person = happening.people.find(({ id }) => id === actor);
   const unit = happening.units.find(({ id }) => id === actor);
-  const side = happening.sides.find(({ id }) => id === (person ?? unit)?.side);
+  const chosen = person ?? unit;
+  const later = useSyncExternalStore(player.subscribe, () => (chosen ? laterOf(chosen, player.minute) : null));
+  const side = happening.sides.find(({ id }) => id === chosen?.side);
   const groups = useMemo((): PickerGroup[] => {
     const days = new Map<string, PickerOption[]>();
     moments.forEach(({ m, title }, i) => {
@@ -97,15 +105,16 @@ export function HappeningPanel({ happening, player, relief, actor, onActor, onMo
         <button type="button" disabled={at === last} onClick={() => onMoment(at + 1)}>{t('stepNext')}</button>
       </nav>
       <Picker label={t('momentJump')} placeholder={t('momentJump')} quiet testId="moment-picker" groups={groups} value={String(at)} onPick={({ key }) => onMoment(Number(key))} />
-      {(person ?? unit) && (
+      {chosen && (
         <section className="landmark" data-testid="actor" style={inkStyle(side?.ink ?? 'slate')}>
           <header>
-            <h3>{(person ?? unit)!.name}</h3>
+            <h3>{chosen.name}</h3>
             <button type="button" aria-label={t('actorClose')} onClick={() => onActor(null)}>×</button>
           </header>
           <p className="meta">{side?.name}</p>
           {person?.role && <p>{person.role}.</p>}
           {unit?.strength !== undefined && <p>{t('actorStrength', { count: unit.strength.toLocaleString() })}</p>}
+          {later !== null && <p><strong>{t('actorLater')}</strong> {later}</p>}
           <p className="hint">{t('actorFollow')}</p>
           {person?.commander && (
             <p><button type="button" className="link" onClick={() => onOpen({ kind: 'commander', id: person.commander!, step: null })}>{t('actorWars', { name: person.name })}</button></p>
@@ -127,7 +136,7 @@ export function HappeningPanel({ happening, player, relief, actor, onActor, onMo
         <>
           <h4>{t('happeningNow')}</h4>
           <ul className="notes">
-            {notes.map(({ m, who, text }) => <li key={`${m} ${who} ${text}`}><strong>{who}</strong>{happening.clock && ` (${formatHour(m)})`}: {text}</li>)}
+            {notes.map(({ m, who, text }) => <li key={`${m} ${who} ${text}`}><strong>{who}</strong>{` (${when(m)})`}: {text}</li>)}
           </ul>
         </>
       )}

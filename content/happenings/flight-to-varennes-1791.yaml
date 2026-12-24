@@ -33,7 +33,7 @@ units:
     track:
       - {t: 1791-06-20T22:40, at: [2.33250, 48.86190], frontage_m: 5, depth_m: 8, note: "Axel von Fersen sits on the box, dressed as a coachman."}
       - {t: 1791-06-20T22:50, at: [2.33250, 48.86190], frontage_m: 5, depth_m: 8, state: moving}
-      - {t: 1791-06-20T22:55, at: [2.32345, 48.86303], frontage_m: 5, depth_m: 8, state: moving, note: "He drives round by the river, to look like any cab."}
+      - {t: 1791-06-20T22:55, at: [2.32345, 48.86303], frontage_m: 5, depth_m: 8, state: moving, note: "Fersen drives round by the river, to look like any cab."}
       - {t: 1791-06-20T22:58, at: [2.32018, 48.86405], frontage_m: 5, depth_m: 8, state: moving}
       - {t: 1791-06-20T23:00, at: [2.32110, 48.86550], frontage_m: 5, depth_m: 8, state: moving}
       - {t: 1791-06-20T23:04, at: [2.32400, 48.86880], frontage_m: 5, depth_m: 8, state: moving}
@@ -198,7 +198,7 @@ units:
     name: Villagers and national guards
     type: crowd
     track:
-      - {t: 1791-06-21T23:28, at: [5.03380, 49.22710], frontage_m: 8, depth_m: 8, note: "First a handful of men with guns. Then the alarm bell calls the town and the villages."}
+      - {t: 1791-06-21T23:28, at: [5.03380, 49.22710], frontage_m: 8, depth_m: 8, note: "A handful of men with guns. The alarm bell begins to call the town and the villages."}
       - {t: 1791-06-22T01:30, at: [5.03380, 49.22710], frontage_m: 60, depth_m: 60}
       - {t: 1791-06-22T07:30, at: [5.03380, 49.22710], frontage_m: 90, depth_m: 120, state: moving, strength: 6000, note: "About 6,000 men walk with the coach. New ones join at every village as others go home."}
       - {t: 1791-06-22T08:10, at: [5.04330, 49.19720], frontage_m: 30, depth_m: 900, state: moving}
@@ -348,12 +348,13 @@ people:
     name: Mme Brunier and Mme de Neuville
     role: Two waiting women, in a light carriage of their own
     side: court
+    later: "The sources used here do not tell where they are taken."
     track:
       - {t: 1791-06-21T04:00, at: [2.68842, 48.94450]}
       - {t: 1791-06-21T04:42, with: berline}
       - {t: 1791-06-25T18:40, with: berline}
     events:
-      - {t: 1791-06-25T18:40, kind: leaves, text: "The sources used here do not tell where they are taken."}
+      - {t: 1791-06-25T18:40, kind: leaves}
   - id: guards
     name: Valory, Moustier and Malden
     role: Three former bodyguards, dressed as servants in yellow coats
@@ -367,6 +368,7 @@ people:
     name: Axel von Fersen
     role: Swedish officer and friend of the queen, who planned the escape
     side: court
+    later: "He gets out of France."
     track:
       - {t: 1791-06-20T22:40, with: hired-coach}
       - {t: 1791-06-21T02:10, with: hired-coach}
@@ -374,11 +376,12 @@ people:
       - {t: 1791-06-21T03:08, with: berline}
       - {t: 1791-06-21T03:12, at: [2.48291, 48.90310]}
     events:
-      - {t: 1791-06-21T03:20, kind: leaves, text: "He leaves the others at Bondy and gets out of France by another road."}
+      - {t: 1791-06-21T03:20, kind: leaves, text: "He leaves the others at Bondy and rides off by another road."}
   - id: lafayette
     name: Lafayette
     role: Commander of the National Guard, who answers for the king
     side: nation
+    later: "In the morning the Parisians blame him."
     track:
       - {t: 1791-06-20T23:14, at: [2.33267, 48.86525]}
       - {t: 1791-06-20T23:18, at: [2.33420, 48.86395], note: "His carriage passes the waiting coach."}
@@ -389,7 +392,7 @@ people:
       - {t: 1791-06-21T00:26, at: [2.33420, 48.86395]}
       - {t: 1791-06-21T00:30, at: [2.33267, 48.86525]}
     events:
-      - {t: 1791-06-21T00:32, kind: leaves, text: "He drives home. In the morning the Parisians blame him."}
+      - {t: 1791-06-21T00:32, kind: leaves, text: "He drives home."}
   - id: choiseul
     name: Duke of Choiseul
     role: Commander of the first escort
@@ -398,21 +401,23 @@ people:
       - {t: 1791-06-21T14:00, with: hussars}
       - {t: 1791-06-22T07:30, with: hussars}
     events:
-      - {t: 1791-06-22T07:36, kind: captured, text: "Seized as the king’s coach leaves, and imprisoned in Verdun."}
+      - {t: 1791-06-22T07:36, kind: captured, text: "Seized as the king’s coach leaves."}
       - {t: 1791-06-22T07:55, kind: leaves, text: "Taken to prison in Verdun."}
   - id: bouille
     name: Marquis de Bouillé
     role: General of the troops near the frontier
     side: court
+    later: "He crosses it that night and never comes back."
     track:
       - {t: 1791-06-22T04:30, with: royal-german}
       - {t: 1791-06-22T14:00, with: royal-german}
     events:
-      - {t: 1791-06-22T14:00, kind: leaves, text: "He crosses the frontier that night and never comes back."}
+      - {t: 1791-06-22T14:00, kind: leaves, text: "He rides for the frontier."}
   - id: drouet
     name: Jean-Baptiste Drouet
     role: Postmaster of Sainte-Menehould, 28 years old
     side: nation
+    later: "He becomes a deputy and votes for the king’s death."
     track:
       - {t: 1791-06-21T19:50, at: [4.89960, 49.09240]}
       - {t: 1791-06-21T21:00, at: [4.89960, 49.09240], note: "He sets out on horseback with his friend Guillaume."}
@@ -423,7 +428,7 @@ people:
       - {t: 1791-06-21T23:04, at: [5.03345, 49.22715], note: "At the inn of the Golden Arm he wakes the town."}
       - {t: 1791-06-22T07:30, at: [5.03345, 49.22715]}
     events:
-      - {t: 1791-06-22T07:30, kind: leaves, text: "He later becomes a deputy and votes for the king’s death."}
+      - {t: 1791-06-22T07:30, kind: leaves}
   - id: sauce
     name: Jean-Baptiste Sauce
     role: Grocer and candle maker, and the town’s chief officer that night
@@ -448,7 +453,7 @@ people:
       - {t: 1791-06-22T00:05, at: [5.03357, 49.22731]}
       - {t: 1791-06-22T01:00, at: [5.03357, 49.22731]}
     events:
-      - {t: 1791-06-22T01:00, kind: leaves, text: "The sources used here do not tell more of him."}
+      - {t: 1791-06-22T01:00, kind: leaves}
   - id: dampierre
     name: Count of Dampierre
     role: A nobleman of the district
