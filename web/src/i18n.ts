@@ -220,6 +220,7 @@ const en = {
   happeningDoubt: 'Not certain:',
   happeningNow: 'What happens next',
   happeningPeople: 'People',
+  happeningOthers: 'Others in this story ({count})',
   happeningSides: 'Sides',
   happeningWar: 'See its place in the war',
   happeningAbout: 'How we know, and sources',

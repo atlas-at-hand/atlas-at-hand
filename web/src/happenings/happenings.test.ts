@@ -1,5 +1,5 @@
 import { expect, it, vi } from 'vitest';
-import { goesFar, type Happening, laterOf, latestNotes, type Person, personAt, type Unit, unitAt, wayOf } from './happenings';
+import { around, busy, goesFar, type Happening, laterOf, latestNotes, type Person, personAt, turnsOf, type Unit, unitAt, wayOf } from './happenings';
 import { courseOf, minuteAt, Player, secondAt } from './player';
 import { dateOf, formatDay, formatTime } from './time';
 
@@ -66,11 +66,52 @@ it('keeps what became of a person until the story has told the last of them', ()
 
 it('gives every stretch between two moments time, however long it lasts', () => {
   const course = courseOf(happening);
-  expect(course.minutes).toEqual([0, 60, 4000, 5000]);
-  const long = course.seconds.slice(1).map((second, i) => second - course.seconds[i]!);
+  const ends = [0, 60, 4000, 5000].map((minute) => secondAt(course, minute));
+  const long = ends.slice(1).map((second, i) => second - ends[i]!);
   expect(Math.min(...long)).toBeGreaterThan(11.99);
   expect(Math.max(...long)).toBeLessThan(26.01);
   for (const minute of [0, 30, 60, 2000, 5000]) expect(minuteAt(course, secondAt(course, minute))).toBeCloseTo(minute);
+});
+
+it('hurries through the hours in which nobody moves', () => {
+  // The guard goes from minute 10 to 20, and the other fifty of the hour are still.
+  expect(busy(happening)).toEqual([[10, 20]]);
+  const course = courseOf(happening);
+  const [start, end, hour] = [10, 20, 60].map((minute) => secondAt(course, minute));
+  expect((end! - start!) / hour!).toBeCloseTo(0.8);
+  // Whoever has left the map does not move, and a fight counts though nobody goes anywhere.
+  const gone: Person = { ...person, track: [{ m: 0, at: [10, 50] }, { m: 50, at: [10.02, 50] }], events: [{ m: 0, kind: 'leaves' }] };
+  const fight: Unit = { ...unit, track: [{ m: 30, at: [10, 50], state: 'engaged' }, { m: 40, at: [10, 50] }] };
+  expect(busy({ units: [fight], people: [gone] })).toEqual([[30, 40]]);
+});
+
+it('gives an event time to read its notes', () => {
+  const told = { ...happening, people: [{ ...person, events: Array.from({ length: 10 }, (_, i) => ({ m: 30 + i, kind: 'action' as const, text: 'So.' })) }] };
+  expect(secondAt(courseOf(told), 60)).toBeCloseTo(22);
+  expect(secondAt(courseOf({ ...told, kind: 'battle' }), 60)).toBeCloseTo(12);
+});
+
+it('knows who is on the map during a moment', () => {
+  const visitor: Person = { ...person, track: [{ m: 10, at: [10, 50] }, { m: 20, at: [10, 50] }, { m: 60, at: [10, 50] }], events: [{ m: 20, kind: 'leaves' }] };
+  expect(around(visitor, units, 0, 10)).toBe(false);
+  expect(around(visitor, units, 0, 15)).toBe(true);
+  expect(around(visitor, units, 25, 60)).toBe(false);
+  expect(around(visitor, units, 25, 61)).toBe(true);
+});
+
+it('follows the corners of a way at an even pace', () => {
+  // North for a hundredth of a degree and then east: at this latitude twice as far north as east.
+  const track = [{ m: 0, at: [10, 60] as [number, number], way: [[10, 60.01]] as [number, number][] }, { m: 30, at: [10.01, 60.01] as [number, number] }];
+  const walker: Person = { ...person, track, events: [] };
+  expect(turnsOf(track).map(Math.round)).toEqual([0, 20, 30]);
+  expect(personAt(walker, 10, units)!.at[0]).toBe(10);
+  expect(personAt(walker, 10, units)!.at[1]).toBeCloseTo(60.005, 4);
+  expect(personAt(walker, 25, units)!.at[0]).toBeCloseTo(10.005, 4);
+  expect(personAt(walker, 25, units)!.at[1]).toBeCloseTo(60.01);
+  expect(personAt(walker, 30, units)!.at).toEqual([10.01, 60.01]);
+  const crowd = { ...unit, track };
+  expect(unitAt(crowd, 10)!.facing).toBeCloseTo(0);
+  expect(unitAt(crowd, 25)!.facing).toBeCloseTo(90, 1);
 });
 
 it('plays to the end, and begins anew from there', () => {
