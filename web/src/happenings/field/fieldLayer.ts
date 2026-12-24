@@ -21,10 +21,10 @@ export class FieldLayer {
   private readonly stops: (() => void)[];
   private view: View | null = null;
   /** How the picture was drawn, and what was there then. */
-  private drawn: { affine: Affine; there: string; width: number; height: number } | null = null;
+  private drawn: { affine: Affine; there: string; width: number; height: number; quick: boolean } | null = null;
   private timer = 0;
 
-  constructor(private readonly canvas: HTMLCanvasElement, map: GlobeMap, private readonly player: Player, private readonly field: Field, private readonly relief: ImageBitmap | null) {
+  constructor(private readonly canvas: HTMLCanvasElement, private readonly map: GlobeMap, private readonly player: Player, private readonly field: Field, private readonly relief: ImageBitmap | null) {
     this.context = canvas.getContext('2d')!;
     this.stops = [
       map.follow((view) => {
@@ -86,8 +86,8 @@ export class FieldLayer {
     const old = this.drawn;
     const zoomed = old ? Math.hypot(affine[0], affine[1]) / Math.hypot(old.affine[0], old.affine[1]) : 0;
     if (!old || old.there !== there || old.width !== width || old.height !== height || zoomed < 0.4 || zoomed > 2.5) this.draw(affine, there, width, height);
-    else if (Math.abs(zoomed - 1) > 1e-4 || !this.covers(affine, width, height)) {
-      if (Math.abs(zoomed - 1) <= 1e-4) this.draw(affine, there, width, height);
+    else if (old.quick || Math.abs(zoomed - 1) > 1e-4 || !this.covers(affine, width, height)) {
+      if (Math.abs(zoomed - 1) <= 1e-4 && !this.covers(affine, width, height)) this.draw(affine, there, width, height);
       else this.timer = window.setTimeout(() => {
         this.drawn = null;
         this.show();
@@ -120,10 +120,12 @@ export class FieldLayer {
     const own: Affine = [affine[0], affine[1], affine[2], affine[3], affine[4] + MARGIN, affine[5] + MARGIN];
     const pen = new Pen(context, own, w, h);
     const { minute } = this.player;
-    drawField(pen, this.field, this.relief, minute);
+    // On the way down the map passes through many scales, and single trees and houses can wait.
+    const quick = this.map.flying;
+    drawField(pen, this.field, this.relief, minute, quick);
     this.fadeEdges(pen);
     drawLabels(pen, labelsOf(this.field, minute));
-    this.drawn = { affine: own, there, width, height };
+    this.drawn = { affine: own, there, width, height, quick };
   }
 
   /** Take the field's edges away bit by bit, and all that reaches beyond them. */

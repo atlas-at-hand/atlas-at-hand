@@ -18,7 +18,7 @@ const LARGE = new Set(['town', 'hill', 'river', 'beach', 'depth', 'shoal', 'cape
 
 export const isThere = ({ from, until }: Feature, minute: number) => (from === undefined || from <= minute) && (until === undefined || minute < until);
 
-export function drawField(pen: Pen, field: Field, relief: ImageBitmap | null, minute: number): void {
+export function drawField(pen: Pen, field: Field, relief: ImageBitmap | null, minute: number, quick = false): void {
   const { context, scale } = pen;
   const features = field.features.filter((feature) => isThere(feature, minute));
   // On a map of many kilometres roads are thin.
@@ -61,8 +61,8 @@ export function drawField(pen: Pen, field: Field, relief: ImageBitmap | null, mi
     if (!main && scale < 0.06) continue;
     pen.stroke(rings.filter((ring) => pen.sees([ring], 1)), C.contour, main ? 1.1 : 0.6);
   }
-  for (const { kind, rings } of field.areas) if (kind === 'woods' && pen.sees(rings, 4)) trees(pen, rings);
-  for (const one of features) if (one.kind === 'woods' && one.rings && pen.sees(one.rings, 4)) trees(pen, one.rings);
+  for (const { kind, rings } of field.areas) if (kind === 'woods' && pen.sees(rings, 4)) trees(pen, rings, quick);
+  for (const one of features) if (one.kind === 'woods' && one.rings && pen.sees(one.rings, 4)) trees(pen, one.rings, quick);
 
   areas('town', C.village, C.roofEdge, 1.2);
   areas('village', C.village, C.roofEdge, 0.8);
@@ -100,7 +100,7 @@ export function drawField(pen: Pen, field: Field, relief: ImageBitmap | null, mi
     pen.stroke(one.lines, C.road, width * 0.5, { dash: [width * 2.5, width * 2.5] });
   });
 
-  if (scale > 0.35) drawHouses(pen, features, { yard: C.yard, roof: C.roof, edge: C.roofEdge });
+  if (scale > 0.35 && !quick) drawHouses(pen, features, { yard: C.yard, roof: C.roof, edge: C.roofEdge });
   else areas('block', C.roof, C.roofEdge, 0.6);
   areas('building', C.roof, C.roofEdge, 0.8);
   areas('castle', C.stone, C.stoneEdge, 1.2);

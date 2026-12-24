@@ -132,6 +132,15 @@ export const bearing = (from: LonLat, to: LonLat): number => {
 };
 
 const between = ([lon, lat]: LonLat, [east, north]: LonLat, part: number): LonLat => [wrap(lon + wrap(east - lon) * part), lat + (north - lat) * part];
+/** The way of a track as points close enough to each other to bend with the globe, each with its minute. */
+export function wayOf(track: readonly { m: number; at: LonLat }[]): { m: number; at: LonLat }[] {
+  return track.flatMap((point, i) => {
+    const next = track[i + 1];
+    if (!next) return [point];
+    const steps = Math.max(1, Math.ceil(Math.hypot(wrap(next.at[0] - point.at[0]), next.at[1] - point.at[1]) / 2));
+    return Array.from({ length: steps }, (_, k) => ({ m: point.m + ((next.m - point.m) * k) / steps, at: between(point.at, next.at, k / steps) }));
+  });
+}
 const same = (a: LonLat, b: LonLat) => a[0] === b[0] && a[1] === b[1];
 
 /** The last point of a track at or before a minute, or -1 before the first. */

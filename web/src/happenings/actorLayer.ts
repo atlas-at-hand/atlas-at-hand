@@ -4,7 +4,7 @@
 import type { GlobeMap } from '../gl/map';
 import { metresPerPixel, pixelRatio, type Place, projector, type View } from '../gl/view';
 import { INKS } from '../wars/looks';
-import { type Person, personAt, pointAt, type Standing, type Unit, unitAt } from './happenings';
+import { type Person, personAt, pointAt, type Standing, type Unit, unitAt, wayOf } from './happenings';
 import type { Player } from './player';
 
 type Spot = { x: number; y: number };
@@ -45,6 +45,7 @@ export class ActorLayer {
   private readonly context: CanvasRenderingContext2D;
   private readonly stops: (() => void)[];
   private readonly units: ReadonlyMap<string, Unit>;
+  private readonly ways = new Map<string, ReturnType<typeof wayOf>>();
   private view: View | null = null;
   private people: PlacedPerson[] = [];
   private blocks: PlacedUnit[] = [];
@@ -148,7 +149,8 @@ export class ActorLayer {
       const spot = standing && spotOf(standing.at);
       if (standing && spot && inside(spot)) this.blocks.push(this.placed(unit, standing, spot, at, metresPerPixel(view)));
     }
-    for (const block of this.blocks) this.trail(block, spotOf);
+    if (happening.kind === 'voyage') this.voyage(spotOf, metresPerPixel(view));
+    else for (const block of this.blocks) this.trail(block, spotOf);
     // Those further back first.
     for (const block of [...this.blocks].sort((a, b) => a.spot.y - b.spot.y)) this.unit(block, metresPerPixel(view));
     this.placePeople(spotOf, inside, { width, height });
@@ -174,6 +176,37 @@ export class ActorLayer {
     const [across, along] = LEAST[unit.looks];
     const half: [number, number] = [Math.max(across * perPixel, standing.width) / 2, Math.max(along * perPixel, standing.depth) / 2];
     return { unit, standing, spot, right: towards(standing.facing + 90), ahead: towards(standing.facing), half, ink: this.ink(standing.side) };
+  }
+
+  /** The whole way of each ship: a line behind it, and dots ahead. */
+  private voyage(spotOf: (at: readonly [number, number]) => Spot | null, perPixel: number): void {
+    const { context } = this;
+    const { happening, minute } = this.player;
+    for (const unit of happening.units) {
+      if (!this.ways.has(unit.id)) this.ways.set(unit.id, wayOf(unit.track));
+      const way = this.ways.get(unit.id)!;
+      const now = unitAt(unit, minute);
+      const here = now ? [spotOf(now.at)] : [];
+      const passed = way.filter(({ m }) => m <= minute).map(({ at }) => spotOf(at));
+      const ahead = way.filter(({ m }) => m > minute).map(({ at }) => spotOf(at));
+      context.strokeStyle = this.ink(now?.side ?? unit.side);
+      for (const [spots, alpha, wide, dash] of [[[...here, ...ahead], 0.55, 1.4, [1, 5]], [[...passed, ...here], 0.85, 2.4, []]] as const) {
+        context.globalAlpha = alpha;
+        context.lineWidth = wide;
+        context.setLineDash([...dash]);
+        context.beginPath();
+        // The line begins again behind the globe's edge, and on the other side of the flat map.
+        let last: Spot | null = null;
+        for (const spot of spots) {
+          if (spot && last && Math.abs(spot.x - last.x) * perPixel < 1e7) context.lineTo(spot.x, spot.y);
+          else if (spot) context.moveTo(spot.x, spot.y);
+          last = spot;
+        }
+        context.stroke();
+      }
+    }
+    context.setLineDash([]);
+    context.globalAlpha = 1;
   }
 
   /** The way a unit came lately, fading behind it. */

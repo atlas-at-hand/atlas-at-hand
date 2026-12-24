@@ -228,15 +228,48 @@ function rollAt(i: number, j: number, k: number): number {
   return ((hash ^ (hash >>> 16)) >>> 0) / 4_294_967_296;
 }
 
-/** A wood as crowns, lit from the north-west. */
-export function trees(pen: Pen, rings: readonly Line[]): void {
+/** From this many pixels between two trees each is drawn, which without a graphics card takes long. Seen from further off, a wood is a pattern. */
+const SINGLE = 6;
+const CANOPY = 192;
+let canopy: HTMLCanvasElement | null = null;
+
+type Crown = [x: number, y: number, radius: number, green: string];
+
+/** A pattern of crowns that meets itself at its edges. */
+function canopyTile(): HTMLCanvasElement {
+  if (canopy) return canopy;
+  canopy = document.createElement('canvas');
+  canopy.width = canopy.height = CANOPY;
+  const context = canopy.getContext('2d')!;
+  context.fillStyle = COVERS.woods[1];
+  context.fillRect(0, 0, CANOPY, CANOPY);
+  const crowns: Crown[] = [];
+  const step = 4;
+  const many = CANOPY / step;
+  for (let j = -1; j <= many; j++) {
+    for (let i = -1; i <= many; i++) {
+      const [u, v] = [(i + many) % many, (j + many) % many];
+      crowns.push([(i + rollAt(u, v, 1) * 0.8) * step, (j + rollAt(u, v, 2) * 0.8) * step, step * 0.62 * (0.9 + rollAt(u, v, 3) * 0.35), GREENS[Math.floor(rollAt(u, v, 4) * GREENS.length)]!]);
+    }
+  }
+  paint(context, crowns, step * 0.62);
+  return canopy;
+}
+
+/** A wood as crowns, lit from the north-west, or while the map flies as a pattern. */
+export function trees(pen: Pen, rings: readonly Line[], quick: boolean): void {
   const { context } = pen;
-  const step = Math.max(APART, 3.6 / pen.scale);
+  if (quick || APART * pen.scale < SINGLE) {
+    const pattern = context.createPattern(canopyTile(), 'repeat')!;
+    pattern.setTransform(new DOMMatrix([1, 0, 0, 1, pen.affine[4] % CANOPY, pen.affine[5] % CANOPY]));
+    return pen.fill(rings, pattern);
+  }
+  const step = APART;
   const box = boxOf(rings);
   const corners = [pen.under(0, 0), pen.under(pen.width, pen.height)];
   const [west, east] = [Math.max(box[0], Math.min(corners[0]![0], corners[1]![0]) - step), Math.min(box[2], Math.max(corners[0]![0], corners[1]![0]) + step)];
   const [south, north] = [Math.max(box[1], Math.min(corners[0]![1], corners[1]![1]) - step), Math.min(box[3], Math.max(corners[0]![1], corners[1]![1]) + step)];
-  const crowns: [x: number, y: number, radius: number, green: string][] = [];
+  const crowns: Crown[] = [];
   const size = step * pen.scale * 0.62;
   for (let j = Math.ceil(north / step); j >= Math.floor(south / step); j--) {
     for (let i = Math.floor(west / step); i <= Math.ceil(east / step); i++) {
@@ -244,6 +277,10 @@ export function trees(pen: Pen, rings: readonly Line[]): void {
       if (within(rings, x, y)) crowns.push([...pen.at(x, y), size * (0.9 + rollAt(i, j, 3) * 0.35), GREENS[Math.floor(rollAt(i, j, 4) * GREENS.length)]!]);
     }
   }
+  paint(context, crowns, size);
+}
+
+function paint(context: CanvasRenderingContext2D, crowns: readonly Crown[], size: number): void {
   const round = (x: number, y: number, radius: number) => {
     context.moveTo(x + radius, y);
     context.arc(x, y, radius, 0, Math.PI * 2);

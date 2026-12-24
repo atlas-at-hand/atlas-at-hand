@@ -1,5 +1,5 @@
 import { expect, it, vi } from 'vitest';
-import { type Happening, latestNotes, type Person, personAt, type Unit, unitAt } from './happenings';
+import { type Happening, latestNotes, type Person, personAt, type Unit, unitAt, wayOf } from './happenings';
 import { courseOf, minuteAt, Player, secondAt } from './player';
 import { dateOf, formatDay, formatTime } from './time';
 
@@ -82,4 +82,9 @@ it('writes days as the calendar of their time had them', () => {
   expect(formatDay({ year: 1066, month: 10, day: 14 })).toBe('14 October 1066');
   expect(formatTime(happening, 700)).toBe('15 March 44 BCE, 11:40');
   expect(formatTime({ ...happening, clock: false }, 1500)).toBe('16 March 44 BCE');
+});
+
+it('draws a voyage in short steps, also over the date line', () => {
+  const way = wayOf([{ m: 0, at: [178, 0] }, { m: 100, at: [-178, 0] }]);
+  expect(way.map(({ m, at }) => [m, at[0]])).toEqual([[0, 178], [50, -180], [100, -178]]);
 });
