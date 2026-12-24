@@ -1,0 +1,104 @@
+import { expect, it, vi } from 'vitest';
+import { goesFar, type Happening, latestNotes, type Person, personAt, type Unit, unitAt, wayOf } from './happenings';
+import { courseOf, minuteAt, Player, secondAt } from './player';
+import { dateOf, formatDay, formatTime } from './time';
+
+const unit: Unit = {
+  id: 'guard', side: 'one', name: 'Guard', type: 'infantry', looks: 'land', size: [100, 40],
+  track: [{ m: 10, at: [10, 50] }, { m: 20, at: [10.01, 50], width: 200, note: 'Halt.' }, { m: 30, at: [10.01, 50], side: 'two', facing: 10 }, { m: 40, at: [10.01, 50], state: 'gone' }],
+};
+const units = new Map([[unit.id, unit]]);
+const person: Person = {
+  id: 'ann', side: 'one', name: 'Ann',
+  track: [{ m: 0, at: [10, 50] }, { m: 10, with: 'guard' }, { m: 25, with: 'guard' }, { m: 60, at: [10.02, 50] }],
+  events: [{ m: 22, kind: 'wounded', text: 'Hurt.' }, { m: 70, kind: 'leaves', text: 'Goes.' }],
+};
+const view = { at: [10, 50] as [number, number], size: [2, 1] as [number, number] };
+const happening = {
+  id: 'x', name: 'X', kind: 'event', summary: '', years: [-43, -43], at: [10, 50], checked: false, day: 1705426, from: 0, until: 5000, clock: true, view,
+  sides: [], units: [unit], people: [person], places: [], notes: [], sources: [],
+  moments: [0, 60, 4000].map((m) => ({ m, title: '', view, body: [''] })),
+} satisfies Happening;
+
+it('moves a unit between the points of its track', () => {
+  expect(unitAt(unit, 5)).toBeNull();
+  const halfway = unitAt(unit, 15)!;
+  expect(halfway.at[0]).toBeCloseTo(10.005);
+  expect(halfway).toMatchObject({ width: 150, moving: true, side: 'one' });
+  expect(halfway.facing).toBeCloseTo(90, 1);
+  expect(unitAt(unit, 35)).toMatchObject({ facing: 10, side: 'two', note: 'Halt.', moving: false });
+  expect(unitAt(unit, 40)).toBeNull();
+});
+
+it('crosses the date line the short way', () => {
+  const ship = { ...unit, track: [{ m: 0, at: [179, 0] as [number, number] }, { m: 10, at: [-179, 0] as [number, number] }] };
+  expect(Math.abs(unitAt(ship, 5)!.at[0])).toBeCloseTo(180);
+});
+
+it('leaves the dead where they fell or on their ship, and for a week', () => {
+  const killed: Person = { ...person, track: [{ m: 10, with: 'guard' }], events: [{ m: 15, kind: 'killed', text: 'Falls.' }] };
+  const aboard = new Map([[unit.id, { ...unit, looks: 'ship' as const }]]);
+  expect(personAt(killed, 19, units)!.at[0]).toBeCloseTo(10.005);
+  expect(personAt(killed, 19, aboard)!.at[0]).toBeCloseTo(10.009);
+  expect(personAt(killed, 15 + 6 * 1440, units)).toMatchObject({ with: null, fate: { kind: 'killed' } });
+  expect(personAt(killed, 16 + 7 * 1440, units)).toBeNull();
+});
+
+it('takes people along with their unit, and off the map when they leave', () => {
+  expect(personAt(person, 0, units)).toMatchObject({ at: [10, 50], fate: null });
+  expect(personAt(person, 15, units)).toMatchObject({ with: 'guard' });
+  expect(personAt(person, 15, units)!.at[0]).toBeCloseTo(10.005);
+  expect(personAt(person, 23, units)!.fate!.kind).toBe('wounded');
+  expect(personAt(person, 65, units)!.at).toEqual([10.02, 50]);
+  expect(personAt(person, 70, units)).toBeNull();
+});
+
+it('tells what the tracks said lately, the latest first', () => {
+  expect(latestNotes(happening, 25, 0).map(({ who, text }) => `${who}: ${text}`)).toEqual(['Ann: Hurt.', 'Guard: Halt.']);
+});
+
+it('gives every stretch between two moments time, however long it lasts', () => {
+  const course = courseOf(happening);
+  expect(course.minutes).toEqual([0, 60, 4000, 5000]);
+  const long = course.seconds.slice(1).map((second, i) => second - course.seconds[i]!);
+  expect(Math.min(...long)).toBeGreaterThan(11.99);
+  expect(Math.max(...long)).toBeLessThan(26.01);
+  for (const minute of [0, 30, 60, 2000, 5000]) expect(minuteAt(course, secondAt(course, minute))).toBeCloseTo(minute);
+});
+
+it('plays to the end, and begins anew from there', () => {
+  let frame: FrameRequestCallback = () => {};
+  vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => ((frame = callback), 1));
+  vi.stubGlobal('cancelAnimationFrame', () => {});
+  const player = new Player(happening, 1);
+  expect([player.minute, player.moment]).toEqual([60, 1]);
+  const now = performance.now();
+  player.play();
+  frame(now + 100);
+  expect(player.minute).toBeGreaterThan(60);
+  player.seek(player.length - 0.01);
+  frame(now + 300);
+  expect([player.playing, player.minute, player.moment]).toEqual([false, 5000, 2]);
+  player.play();
+  expect([player.playing, player.moment]).toEqual([true, 0]);
+  player.pause();
+  vi.unstubAllGlobals();
+});
+
+it('writes days as the calendar of their time had them', () => {
+  expect([2110701, 2299160, 2299161, 1705426, 2451545].map((day) => Object.values(dateOf(day)))).toEqual([[1066, 10, 14], [1582, 10, 4], [1582, 10, 15], [-43, 3, 15], [2000, 1, 1]]);
+  expect(formatDay({ year: -43, month: 3, day: 15 })).toBe('15 March 44 BCE');
+  expect(formatDay({ year: 1066, month: 10, day: 14 })).toBe('14 October 1066');
+  expect(formatTime(happening, 700)).toBe('15 March 44 BCE, 11:40');
+  expect(formatTime({ ...happening, clock: false }, 1500)).toBe('16 March 44 BCE');
+});
+
+it('draws a voyage in short steps, also over the date line', () => {
+  const way = wayOf([{ m: 0, at: [178, 0] }, { m: 100, at: [-178, 0] }]);
+  expect(way.map(({ m, at }) => [m, at[0]])).toEqual([[0, 178], [50, -180], [100, -178]]);
+});
+
+it('tells a journey from a walk through a town', () => {
+  expect(goesFar([{ at: [2.33, 48.86] }, { at: [5.03, 49.23] }, { at: [2.33, 48.86] }])).toBe(true);
+  expect(goesFar([{ at: [-0.09, 51.5] }, { at: [-0.12, 51.52] }])).toBe(false);
+});

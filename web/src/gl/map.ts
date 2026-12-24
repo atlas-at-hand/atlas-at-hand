@@ -2,6 +2,7 @@
 // browser drops the graphics context. React stays outside; views/GlView.tsx wraps this.
 
 import { CITIES } from '../city/cities';
+import { toPlane } from '../city/eye';
 import type { Camera } from '../state/mapState';
 import { CityLayer, presence } from './cityLayer';
 import { holdCity, LIGHT, PHONE } from './phone';
@@ -172,6 +173,14 @@ export class GlobeMap {
     return lift ? { ...view, lift } : view;
   }
 
+  /** Metres above the sea of the ground at a place in the city on show, or 0 elsewhere. */
+  groundAt({ lat, lon }: { lat: number; lon: number }): number {
+    const city = this.gpu?.city;
+    if (!city?.index) return 0;
+    const [x, y] = toPlane(city.city, lat, lon);
+    return Math.max(Math.abs(x), Math.abs(y)) > city.index.half ? 0 : city.heightAt(x, y);
+  }
+
   setCamera(camera: Camera): void {
     this.flight = null;
     this.place(camera);
@@ -182,9 +191,9 @@ export class GlobeMap {
     this.redraw();
   }
 
-  /** Move the camera there smoothly, or at once for a reader who wants less motion. Touching the map stops it. */
-  fly(to: Camera): void {
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /** Move the camera there smoothly, or at once if asked to or for a reader who wants less motion. Touching the map stops it. */
+  fly(to: Camera, atOnce = false): void {
+    const still = atOnce || matchMedia('(prefers-reduced-motion: reduce)').matches;
     // Down to a city there is far to go, and the eye wants to see where.
     const deep = Math.min(to.height, this.camera.height) < MIN_VIEW_HEIGHT ? Math.abs(Math.log(to.height / this.camera.height)) * 260 : 0;
     this.flight = { from: this.camera, to: limitCamera(to), start: still ? -Infinity : performance.now(), takes: FLIGHT + Math.min(2_000, deep) };

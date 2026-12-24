@@ -10,6 +10,7 @@ from atlas.importers import (
     bag3d,
     alpage,
     apur_buildings,
+    battlefields,
     berlin_gdi,
     beyer,
     biome6000,
@@ -164,6 +165,7 @@ DOWNLOADS = {
     bag3d.SOURCE_ID: bag3d.DOWNLOADS,
     alpage.SOURCE_ID: alpage.DOWNLOADS,
     apur_buildings.SOURCE_ID: apur_buildings.DOWNLOADS,
+    battlefields.SOURCE_ID: battlefields.DOWNLOADS,
     berlin_gdi.SOURCE_ID: berlin_gdi.DOWNLOADS,
     beyer.SOURCE_ID: beyer.DOWNLOADS,
     biome6000.SOURCE_ID: biome6000.DOWNLOADS,
@@ -313,9 +315,10 @@ DOWNLOADS = {
 # Sources this repository holds itself. Each function builds their files and returns the folder.
 IN_REPOSITORY = {
     world_at_war.SOURCE_ID: world_at_war.build,
-    # Hand-written files in content/peoples and content/routes.
+    # Hand-written files in content/peoples, content/routes and content/happenings.
     "early-peoples": lambda: CONTENT_DIR / "peoples",
     "trade-routes": lambda: CONTENT_DIR / "routes",
+    "happenings": lambda: CONTENT_DIR / "happenings",
     # Each city's hand-written files are in content/<city>.
     **{city.id: (lambda city=city: city.content) for city in place.CITIES},
 }

@@ -193,19 +193,36 @@ function freedom(height: number): number {
   return Math.min(1, Math.max(0, part));
 }
 
+/** Ground that the atlas has drawn close up, for as long as a story takes place on it: a battlefield. */
+export interface OpenGround extends Place {
+  /** Metres from its middle to its corners. */
+  reach: number;
+}
+let openGround: OpenGround | null = null;
+/** Let the camera close to a battlefield, or to none again. */
+export function setOpenGround(ground: OpenGround | null): void {
+  openGround = ground;
+}
+/** The closest to a battlefield, which is drawn from its map and has little to show closer by. */
+const MIN_FIELD_HEIGHT = 300;
+
+const awayFrom = (place: Place, { lat, lon }: Place) =>
+  Math.hypot(wrapLongitude(lon - place.lon) * Math.cos(place.lat * RAD), lat - place.lat) * RAD * EARTH_RADIUS_M;
+/** Close to the ground within its reach, and higher the further out. */
+const floorBy = (place: Place & { reach: number }, lowest: number, at: Place) => lowest * (MIN_VIEW_HEIGHT / lowest) ** Math.max(0, awayFrom(place, at) / place.reach - 1);
+/** Whether a place lies on the battlefield on show, which is a map and is looked at from straight above. */
+export const onOpenGround = (at: Place) => openGround !== null && awayFrom(openGround, at) < openGround.reach * 2;
+
 /** The lowest that the camera goes over a place: close to the ground in a city, and higher the further out it is. */
-export function floorAt({ lat, lon }: Place): number {
-  return Math.min(MIN_VIEW_HEIGHT, ...CITIES.map((city) => {
-    const away = Math.hypot(wrapLongitude(lon - city.lon) * Math.cos(city.lat * RAD), lat - city.lat) * RAD * EARTH_RADIUS_M;
-    return MIN_CITY_HEIGHT * (MIN_VIEW_HEIGHT / MIN_CITY_HEIGHT) ** Math.max(0, away / city.reach - 1);
-  }));
+export function floorAt(at: Place): number {
+  return Math.min(MIN_VIEW_HEIGHT, ...CITIES.map((city) => floorBy(city, MIN_CITY_HEIGHT, at)), openGround ? floorBy(openGround, MIN_FIELD_HEIGHT, at) : Infinity);
 }
 
 /** Keep the camera over the Earth and within the heights the renderer can draw. */
 export function limitCamera({ lon, lat, height, tilt = 0, heading = 0 }: Camera): Camera {
   const place = { lon: wrapLongitude(lon), lat: Math.min(90, Math.max(-90, lat)) };
   const high = Math.min(MAX_VIEW_HEIGHT, Math.max(floorAt(place), height));
-  const free = freedom(high);
+  const free = onOpenGround(place) ? 0 : freedom(high);
   // From far away north is up again, as the rest of the atlas expects.
   const [leaning, turned] = [Math.min(MAX_TILT * free, Math.max(0, tilt)), free === 1 ? wrapLongitude(heading) : wrapLongitude(heading) * free];
   return { ...place, height: high, ...(leaning > 0 && { tilt: leaning }), ...(turned !== 0 && { heading: turned }) };

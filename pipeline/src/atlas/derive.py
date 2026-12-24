@@ -8,8 +8,10 @@ The per-reconstruction steps live in atlas.derivations.
 from importlib import import_module
 
 from atlas.derivations import (
+    battlefields,
     early_peoples,
     gapslip,
+    happenings,
     hibbert,
     ice7g,
     landscape,
@@ -21,6 +23,7 @@ from atlas.derivations import (
 )
 from atlas.derivations import viabundus as viabundus_roads
 from atlas.derivations.city import place
+from atlas.importers import battlefields as battlefields_importer
 from atlas.importers import beyer, ice7g_na, sea_ice_index
 from atlas.importers import gapslip as gapslip_importer
 from atlas.importers import hibbert2018
@@ -38,6 +41,8 @@ DERIVATIONS = {
     viabundus.SOURCE_ID: viabundus_roads.STEPS,
     trade_routes.SOURCE_ID: trade_routes.STEPS,
     early_peoples.SOURCE_ID: early_peoples.STEPS,
+    happenings.SOURCE_ID: happenings.STEPS,
+    battlefields_importer.SOURCE_ID: battlefields.STEPS,
     sea_ice_index.SOURCE_ID: sea_ice.STEPS,
     beyer.SOURCE_ID: landscape.STEPS,
     world_at_war_importer.SOURCE_ID: world_at_war.STEPS,

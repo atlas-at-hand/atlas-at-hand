@@ -1,0 +1,78 @@
+# Battles, events and voyages
+
+What happened, moment by moment: who took part, where each was, and what the sources say. The atlas plays each file on the map, and in 3D where the place is one of its cities. `pipeline/src/atlas/derivations/happenings.py` reads and checks the files. A field that is not explained here has its rule there.
+
+**Everything is written once.** One happening is one file, named after its `id`. It names the war and step, the city and the commanders it belongs to, and their panels then list it. So never write a battle again for a second war or a commander's story.
+
+```yaml
+id: ides-of-march
+name: The Ides of March
+kind: event                      # battle, siege, sea-battle, event, voyage
+summary: >-                      # what a reader sees first, 1 to 3 sentences
+  ...
+city: rome                       # optional: a city of the atlas
+war: caesars-civil-war           # optional: a war of World at War, with the number of its step, from 1
+step: 3
+clock: true                      # false for a voyage, which tells days and no hours
+start: -44-03-14T20:00           # -44 is 44 BCE. Dates before 15 October 1582 are Julian
+end: -44-03-20T16:00
+view: {center: [12.481, 41.8936], height: 1900, tilt: 48, heading: 20}   # or {center: [...], size_km: [6, 4]}
+sides:
+  - {id: plot, name: The conspirators, ink: blue}
+units:                           # groups that move together
+  - id: senators
+    side: others
+    name: Senators
+    type: crowd                  # crowd: people on foot, as figures. TYPES in happenings.py has the rest
+    commander: brutus            # optional: the id of a person of this file
+    strength: 300
+    track:                       # where it was. Between two points it moves in a straight line, and its state holds until the next one
+      - {t: -44-03-15T08:00, at: [12.4762, 41.8953], frontage_m: 40, depth_m: 25}
+      - {t: -44-03-15T11:46, at: [12.4762, 41.8953], state: routed, note: "They run out without a word."}
+      - {t: -44-03-15T12:10, at: [12.4772, 41.8943], state: gone}
+people:
+  - id: caesar
+    name: Julius Caesar
+    role: Dictator for life
+    side: caesar
+    commander: julius-caesar     # optional: an id of World at War's commanders
+    track:
+      - {t: -44-03-15T10:35, at: [12.48695, 41.89145]}
+      - {t: -44-03-15T11:30, with: senators}      # goes where the unit goes
+    events:                      # killed, wounded and captured mark the person. leaves takes them off the map
+      - {t: -44-03-15T11:46, kind: killed, text: "Killed with 23 wounds."}
+moments:                         # what the reader steps through, 6 to 15
+  - t: -44-03-15T11:40
+    title: The murder
+    view: {center: [12.4764, 41.8954], height: 300, tilt: 55, heading: -80}   # without one, that of the moment before
+    body: ["One or two short paragraphs."]
+    city_year: -44               # optional: the year in which the 3D city stands, as 78 before Pompeii is buried. It holds until a later moment has another
+    facts: [["Wounds", "23"]]
+    doubt: "What no source tells, or where they disagree."
+notes: ["How we know what we know, and what is estimated."]
+sources:
+  - {title: "Suetonius, The Lives of the Twelve Caesars", url: "https://www.gutenberg.org/ebooks/6400"}
+```
+
+## Rules
+
+- **Never invent a source, a person or a saying.** Name only works that were read. A rough draft is fine: `checked` stays false until every claim has been traced to its source, and the panel says so.
+- **Estimate, and say so.** Where no source gives the hour or the way, take a likely one and name it in `doubt` or in the notes.
+- **Short and plain.** Two to six sentences a moment, in the present tense, for a reader who knows nothing of it. No side is the hero.
+- **People, not only leaders.** Show what happened to those who had no say. Do not describe violence for its own sake.
+- **Take people off the map** (`state: gone`, `kind: leaves`) once nothing more is known of them. The dead stay where they fell, or on board their ship, and leave the map by themselves after a week.
+- **Give two points to whoever waits:** one when they come and one when they go. With one alone they creep towards the next place all the while.
+- **A voyage, or an event that goes farther than 50 km, shows its whole way:** a line behind the ship or coach and dots ahead. So give a point at each cape, strait and bend.
+- **Look at every moment** in the app. A crowd must stand in the square, and not on the roof beside it. `facing` turns it.
+
+## The ground of a battle
+
+The 15 battles that World at War tells on sites of their own were taken over from there, and are changed here from now on. Their ground (fields, woods, roads, houses, relief) still comes from those sites: `uv run atlas derive battlefields-2026`, after fetching it. The map draws it under the battle with the same `id` (`web/src/happenings/field/`), and the camera may then come close. Any other battle is played on the landscape, from 60 km up, or in the 3D city it names.
+
+## Check
+
+In `pipeline/`:
+
+    uv run python -m atlas.derivations.happenings check [file.yaml] [--links]
+
+It lists faults, and names two happenings that may be one. `--links` also asks Wikipedia whether each cited article exists. Then `uv run atlas derive happenings` writes them for the map.

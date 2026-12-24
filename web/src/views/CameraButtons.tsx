@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { cityUnder } from '../city/cities';
 import type { GlobeMap } from '../gl/map';
+import { onOpenGround } from '../gl/view';
 import { t } from '../i18n';
 
 const TILT = 58;
@@ -12,7 +13,7 @@ export function CameraButtons({ map }: { map: GlobeMap }) {
   const [near, setNear] = useState(false);
   const [leaning, setLeaning] = useState(false);
   useEffect(() => map.follow(({ camera, projection }) => {
-    setNear(projection === 'globe' && cityUnder(camera) !== null && camera.height < 15_000);
+    setNear(projection === 'globe' && cityUnder(camera) !== null && camera.height < 15_000 && !onOpenGround(camera));
     setLeaning((camera.tilt ?? 0) > 5);
     if (needle.current) needle.current.style.transform = `rotate(${-(camera.heading ?? 0)}deg)`;
   }), [map]);

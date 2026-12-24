@@ -1,0 +1,1120 @@
+# The Battle of Balaclava, 25 October 1854 (13 October in the Julian calendar
+# Russia then used), told minute by minute for World at War. README.md
+# ("battle.yaml") tells what each key means.
+id: balaclava-1854
+name: Battle of Balaclava
+kind: battle
+summary: >-
+  A Russian force attacks the harbour that feeds the British army before Sevastopol. The day is remembered for the “thin red line” and for the Charge of the Light Brigade, sent up the wrong valley.
+checked: true
+war: crimean-war
+step: 4
+start: 1854-10-25T05:00
+end: 1854-10-25T17:00
+view:
+  center: [33.625, 44.528]
+  size_km: [10, 7.6]
+sides:
+  - id: russians
+    name: Russian army (Liprandi)
+    ink: green
+    polities: [russia]
+  - id: ottomans
+    name: Ottoman troops
+    ink: teal
+    polities: [ottoman]
+  - id: allies
+    name: British and French
+    ink: navy
+    polities: [united-kingdom, france]
+units:
+  # ---- Russians: Liprandi's Chorgun detachment ----
+  - id: ru-gribbe
+    side: russians
+    name: "Dnieper Regiment, 1st-3rd battalions (Gribbe's column)"
+    short: Dnieper
+    type: infantry
+    echelon: regiment
+    track:
+      - { t: 1854-10-25T05:00, at: [33.6830, 44.5250], facing: 270, state: moving, frontage_m: 150, depth_m: 120 }
+      - { t: 1854-10-25T06:00, at: [33.6560, 44.5180], facing: 290, state: moving, frontage_m: 150, depth_m: 120, note: "A sotnia of Don Cossacks and a squadron of lancers drive in the Turkish picket at the chapel of St John the Faster; the foot take Kamara" }
+      - { t: 1854-10-25T06:20, at: [33.6530, 44.5185], facing: 290, state: formed, frontage_m: 200, depth_m: 80, note: "In and round Kamara, covering the Russian left; one battalion stays in the village all day" }
+  - id: ru-gribbe-guns
+    side: russians
+    name: "Gribbe's guns (ten, on the ridge above Kamara)"
+    short: Guns
+    type: artillery
+    echelon: battalion
+    track:
+      - { t: 1854-10-25T05:00, at: [33.6855, 44.5262], facing: 270, state: moving, frontage_m: 80, depth_m: 40 }
+      - { t: 1854-10-25T06:10, at: [33.6485, 44.5205], facing: 290, state: moving, frontage_m: 120, depth_m: 25 }
+      - { t: 1854-10-25T06:20, at: [33.6485, 44.5205], facing: 290, state: engaged, frontage_m: 120, depth_m: 25, note: "Fire on Canrobert's Hill from the higher ridge next to it, which the redoubt could not answer with three guns" }
+      - { t: 1854-10-25T07:30, at: [33.6485, 44.5205], facing: 290, state: formed, frontage_m: 120, depth_m: 25 }
+  - id: ru-azov
+    side: russians
+    name: "Azov Infantry Regiment (Semyakin's column)"
+    short: Azov
+    type: infantry
+    echelon: regiment
+    commander: semyakin
+    track:
+      - { t: 1854-10-25T05:00, at: [33.6760, 44.5430], facing: 230, state: moving, frontage_m: 120, depth_m: 150 }
+      - { t: 1854-10-25T06:30, at: [33.6430, 44.5275], facing: 235, state: formed, frontage_m: 220, depth_m: 90, note: "On the slopes north-east of Canrobert's Hill, waiting while the guns fire" }
+      - { t: 1854-10-25T06:55, at: [33.6430, 44.5275], facing: 235, state: moving, frontage_m: 220, depth_m: 90 }
+      - { t: 1854-10-25T07:00, at: [33.6410, 44.5262], facing: 240, state: moving, frontage_m: 220, depth_m: 90, note: "Three battalions in two lines of company columns, riflemen in front; the 1st Azov and the 4th Dnieper battalions follow in columns of attack" }
+      - { t: 1854-10-25T07:15, at: [33.6362, 44.5238], facing: 240, state: engaged, frontage_m: 200, depth_m: 80, note: "Storms the hill from about 100 paces" }
+      - { t: 1854-10-25T07:30, at: [33.6350, 44.5232], facing: 240, state: engaged, frontage_m: 150, depth_m: 80, note: "Takes the redoubt with its standard and its guns, which the English artilleryman has spiked; about 170 of its 500-600 Turks are killed" }
+      - { t: 1854-10-25T07:45, at: [33.6345, 44.5235], facing: 270, state: formed, frontage_m: 200, depth_m: 80, note: "Holds Canrobert's Hill for the rest of the day. The Azov regiment lost 2 officers and 149 men killed in the assault (English Wikipedia)" }
+  - id: ru-centre-guns
+    side: russians
+    name: "Guns of Semyakin's and Levutsky's columns (about twenty)"
+    short: Guns
+    type: artillery
+    echelon: battalion
+    commander: semyakin
+    track:
+      - { t: 1854-10-25T05:00, at: [33.6748, 44.5422], facing: 230, state: moving, frontage_m: 80, depth_m: 60 }
+      - { t: 1854-10-25T06:15, at: [33.6460, 44.5300], facing: 240, state: moving, frontage_m: 160, depth_m: 25 }
+      - { t: 1854-10-25T06:30, at: [33.6460, 44.5300], facing: 240, state: engaged, frontage_m: 160, depth_m: 25, note: "Fire on Canrobert's Hill and No. 2; Maude's horse guns answer from the Causeway Heights" }
+      - { t: 1854-10-25T07:40, at: [33.6460, 44.5300], facing: 250, state: formed, frontage_m: 160, depth_m: 25 }
+      - { t: 1854-10-25T08:05, at: [33.6460, 44.5300], facing: 250, state: moving, frontage_m: 160, depth_m: 25 }
+      - { t: 1854-10-25T08:30, at: [33.6300, 44.5310], facing: 270, state: formed, frontage_m: 160, depth_m: 25, note: "Brought up along the line of the captured redoubts" }
+      - { t: 1854-10-25T11:12, at: [33.6300, 44.5310], facing: 270, state: engaged, frontage_m: 160, depth_m: 25, note: "Fire on the Light Brigade's flank from the Causeway Heights" }
+      - { t: 1854-10-25T11:45, at: [33.6300, 44.5310], facing: 270, state: formed, frontage_m: 160, depth_m: 25 }
+      - { t: 1854-10-25T12:00, at: [33.6300, 44.5310], facing: 270, state: engaged, frontage_m: 160, depth_m: 25, note: "Exchange of fire with the allied guns as Cathcart's division comes up to No. 4" }
+      - { t: 1854-10-25T13:15, at: [33.6300, 44.5310], facing: 270, state: formed, frontage_m: 160, depth_m: 25, note: "The cannonade dies away (Russell: a quarter past one; Liprandi: four o'clock)" }
+  - id: ru-dnieper-4
+    side: russians
+    name: "4th battalion of the Dnieper Regiment"
+    short: 4th Dnieper
+    type: infantry
+    echelon: battalion
+    commander: semyakin
+    track:
+      - { t: 1854-10-25T05:00, at: [33.6774, 44.5439], facing: 230, state: moving, frontage_m: 50, depth_m: 60 }
+      - { t: 1854-10-25T06:30, at: [33.6445, 44.5285], facing: 235, state: formed, frontage_m: 50, depth_m: 60 }
+      - { t: 1854-10-25T07:00, at: [33.6445, 44.5285], facing: 235, state: moving, frontage_m: 50, depth_m: 60, note: "Follows the Azov regiment up the hill in column of attack" }
+      - { t: 1854-10-25T07:30, at: [33.6380, 44.5255], facing: 240, state: moving, frontage_m: 50, depth_m: 60 }
+      - { t: 1854-10-25T07:50, at: [33.6285, 44.5290], facing: 270, state: formed, frontage_m: 60, depth_m: 50, note: "Occupies No. 2, abandoned by its Turks" }
+      - { t: 1854-10-25T08:00, at: [33.6285, 44.5290], facing: 270, state: moving, frontage_m: 60, depth_m: 50, note: "Relieved by the Ukraine regiment" }
+      - { t: 1854-10-25T08:10, at: [33.6275, 44.5318], facing: 290, state: formed, frontage_m: 60, depth_m: 50 }
+      - { t: 1854-10-25T12:00, at: [33.6275, 44.5318], facing: 290, state: formed, frontage_m: 60, depth_m: 50, note: "Near No. 3 at the end of the day (Liprandi)" }
+  - id: ru-ukraine
+    side: russians
+    name: "Ukraine Jäger Regiment (Levutsky's column)"
+    short: Ukraine
+    type: infantry
+    echelon: regiment
+    track:
+      - { t: 1854-10-25T05:00, at: [33.6740, 44.5470], facing: 240, state: moving, frontage_m: 100, depth_m: 140 }
+      - { t: 1854-10-25T07:00, at: [33.6420, 44.5340], facing: 240, state: formed, frontage_m: 160, depth_m: 80, note: "At the foot of the Causeway Heights, Semyakin's reserve" }
+      - { t: 1854-10-25T07:30, at: [33.6420, 44.5340], facing: 240, state: moving, frontage_m: 160, depth_m: 80 }
+      - { t: 1854-10-25T07:40, at: [33.6330, 44.5320], facing: 250, state: moving, frontage_m: 160, depth_m: 80 }
+      - { t: 1854-10-25T08:00, at: [33.6262, 44.5322], facing: 270, state: formed, frontage_m: 160, depth_m: 70, note: "Takes over Nos. 2 and 3, a battalion in each, for the rest of the day (Liprandi)" }
+  - id: ru-odessa
+    side: russians
+    name: "Odessa Jäger Regiment (Skyuderi's column)"
+    short: Odessa
+    type: infantry
+    echelon: regiment
+    track:
+      - { t: 1854-10-25T05:00, at: [33.6515, 44.5625], facing: 215, state: moving, frontage_m: 60, depth_m: 200, note: "Over the Chernaya by the Traktir bridge, along the road" }
+      - { t: 1854-10-25T07:00, at: [33.6404, 44.5485], facing: 220, state: moving, frontage_m: 60, depth_m: 200 }
+      - { t: 1854-10-25T07:30, at: [33.6345, 44.5400], facing: 220, state: moving, frontage_m: 200, depth_m: 80 }
+      - { t: 1854-10-25T08:00, at: [33.6230, 44.5355], facing: 250, state: moving, frontage_m: 200, depth_m: 80, note: "Advances on No. 4; its Turks do not wait for the attack" }
+      - { t: 1854-10-25T08:15, at: [33.6195, 44.5345], facing: 260, state: formed, frontage_m: 180, depth_m: 80, note: "Liprandi has No. 4 razed as too far forward, its guns spiked and thrown down the slope" }
+      - { t: 1854-10-25T08:25, at: [33.6195, 44.5345], facing: 260, state: moving, frontage_m: 180, depth_m: 80 }
+      - { t: 1854-10-25T08:45, at: [33.6270, 44.5360], facing: 330, state: formed, frontage_m: 220, depth_m: 70, note: "Among the bushes on the Causeway Heights near No. 3, the right of Liprandi's infantry" }
+      - { t: 1854-10-25T11:15, at: [33.6270, 44.5360], facing: 330, state: engaged, frontage_m: 220, depth_m: 70, note: "Riflemen on the slopes fire into the Light Brigade's flank" }
+      - { t: 1854-10-25T11:22, at: [33.6295, 44.5288], facing: 20, state: engaged, frontage_m: 200, depth_m: 120, note: "Leaves the Arabtabia, falls back behind No. 2 and forms hollow squares, expecting the British cavalry; fires on the lancers too (Kozhukhov)" }
+      - { t: 1854-10-25T11:45, at: [33.6295, 44.5288], facing: 20, state: formed, frontage_m: 200, depth_m: 120 }
+      - { t: 1854-10-25T12:10, at: [33.6295, 44.5288], facing: 345, state: moving, frontage_m: 200, depth_m: 120 }
+      - { t: 1854-10-25T12:12, at: [33.6295, 44.5288], facing: 345, state: moving, frontage_m: 60, depth_m: 200 }
+      - { t: 1854-10-25T12:28, at: [33.6278, 44.5355], facing: 345, state: moving, frontage_m: 60, depth_m: 200 }
+      - { t: 1854-10-25T12:30, at: [33.6270, 44.5360], facing: 330, state: formed, frontage_m: 220, depth_m: 70, note: "Marched back to the ground by the Arabtabia" }
+  - id: ru-battery7
+    side: russians
+    name: "Light Battery No. 7, eight guns (Skyuderi's column)"
+    short: Battery 7
+    type: artillery
+    echelon: battalion
+    track:
+      - { t: 1854-10-25T05:00, at: [33.6528, 44.5639], facing: 215, state: moving, frontage_m: 40, depth_m: 120 }
+      - { t: 1854-10-25T07:00, at: [33.6425, 44.5491], facing: 220, state: moving, frontage_m: 40, depth_m: 120 }
+      - { t: 1854-10-25T07:30, at: [33.6353, 44.5407], facing: 220, state: moving, frontage_m: 60, depth_m: 40 }
+      - { t: 1854-10-25T08:45, at: [33.6262, 44.5348], facing: 330, state: formed, frontage_m: 100, depth_m: 25, note: "On the Causeway Heights by No. 3, facing the North Valley" }
+      - { t: 1854-10-25T11:12, at: [33.6262, 44.5348], facing: 0, state: engaged, frontage_m: 100, depth_m: 25, note: "Fires across the valley into the Light Brigade's right flank as it passes, and again on its return" }
+      - { t: 1854-10-25T11:45, at: [33.6262, 44.5348], facing: 330, state: formed, frontage_m: 100, depth_m: 25 }
+  - id: ru-kiev
+    side: russians
+    name: "Kiev Hussars (Duke of Leuchtenberg's), eight squadrons"
+    short: Kiev Hussars
+    type: cavalry
+    echelon: regiment
+    commander: ryzhov
+    track:
+      - { t: 1854-10-25T05:00, at: [33.6469, 44.5579], facing: 215, state: moving, frontage_m: 60, depth_m: 250 }
+      - { t: 1854-10-25T07:00, at: [33.6432, 44.5450], facing: 220, state: formed, frontage_m: 300, depth_m: 40, note: "Behind the infantry in the North Valley" }
+      - { t: 1854-10-25T08:15, at: [33.6432, 44.5450], facing: 220, state: moving, frontage_m: 300, depth_m: 40 }
+      - { t: 1854-10-25T08:30, at: [33.6353, 44.5385], facing: 240, state: moving, frontage_m: 300, depth_m: 40 }
+      - { t: 1854-10-25T08:50, at: [33.6230, 44.5338], facing: 225, state: moving, frontage_m: 250, depth_m: 60, note: "Over the Causeway Heights between Nos. 3 and 4 at a quick trot, about a mile to cover" }
+      - { t: 1854-10-25T09:15, at: [33.6120, 44.5318], facing: 225, state: formed, frontage_m: 400, depth_m: 50, note: "Halts on the slope above the cavalry camp on seeing Scarlett's squadrons" }
+      - { t: 1854-10-25T09:20, at: [33.6105, 44.5312], facing: 200, state: engaged, frontage_m: 400, depth_m: 60, note: "Struck by the Heavy Brigade; the hussars 'slashed away at a standstill for about seven minutes' (Ryzhov)" }
+      - { t: 1854-10-25T09:30, at: [33.6130, 44.5330], facing: 40, state: routed, frontage_m: 300, depth_m: 80, note: "Breaks and goes back over the ridge" }
+      - { t: 1854-10-25T09:55, at: [33.6530, 44.5399], facing: 270, state: formed, frontage_m: 300, depth_m: 40, note: "Re-formed in two lines across the east end of the North Valley, behind the Don battery" }
+      - { t: 1854-10-25T11:18, at: [33.6530, 44.5399], facing: 270, state: engaged, frontage_m: 300, depth_m: 40, note: "The Light Brigade comes through the guns; the Ural Cossacks in front are overthrown and sweep the hussars back" }
+      - { t: 1854-10-25T11:21, at: [33.6585, 44.5430], facing: 60, state: routed, frontage_m: 250, depth_m: 100, note: "Crowds back to the aqueduct and its one bridge and the mouth of the Chorgun ravine" }
+      - { t: 1854-10-25T11:25, at: [33.6615, 44.5440], facing: 60, state: routed, frontage_m: 250, depth_m: 100 }
+      - { t: 1854-10-25T11:35, at: [33.6572, 44.5427], facing: 265, state: formed, frontage_m: 250, depth_m: 50, note: "Rallies as the British turn back. Its losses for the day: 18 officers and 122 men (Ryzhov)" }
+      - { t: 1854-10-25T12:30, at: [33.6572, 44.5427], facing: 265, state: formed, frontage_m: 250, depth_m: 40, note: "On the right flank of the infantry for the rest of the day" }
+  - id: ru-ingermanland
+    side: russians
+    name: "Ingermanland Hussars (Duke of Saxe-Weimar's), six squadrons"
+    short: Ingermanland Hussars
+    type: cavalry
+    echelon: regiment
+    commander: ryzhov
+    track:
+      - { t: 1854-10-25T05:00, at: [33.6486, 44.5597], facing: 215, state: moving, frontage_m: 60, depth_m: 200 }
+      - { t: 1854-10-25T07:00, at: [33.6440, 44.5457], facing: 220, state: formed, frontage_m: 250, depth_m: 40 }
+      - { t: 1854-10-25T08:15, at: [33.6440, 44.5457], facing: 220, state: moving, frontage_m: 250, depth_m: 40 }
+      - { t: 1854-10-25T08:30, at: [33.6364, 44.5389], facing: 240, state: moving, frontage_m: 250, depth_m: 40 }
+      - { t: 1854-10-25T08:52, at: [33.6240, 44.5340], facing: 225, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1854-10-25T09:16, at: [33.6140, 44.5325], facing: 225, state: formed, frontage_m: 300, depth_m: 50 }
+      - { t: 1854-10-25T09:21, at: [33.6125, 44.5320], facing: 200, state: engaged, frontage_m: 300, depth_m: 60 }
+      - { t: 1854-10-25T09:30, at: [33.6150, 44.5338], facing: 40, state: routed, frontage_m: 250, depth_m: 80 }
+      - { t: 1854-10-25T09:42, at: [33.6330, 44.5403], facing: 70, state: moving, frontage_m: 250, depth_m: 60 }
+      - { t: 1854-10-25T09:55, at: [33.6530, 44.5429], facing: 270, state: formed, frontage_m: 250, depth_m: 40, note: "Two divisions on the flanks of the Don battery, the rest behind (Kubitovich)" }
+      - { t: 1854-10-25T11:18, at: [33.6530, 44.5429], facing: 270, state: engaged, frontage_m: 250, depth_m: 40 }
+      - { t: 1854-10-25T11:21, at: [33.6590, 44.5470], facing: 60, state: routed, frontage_m: 220, depth_m: 100 }
+      - { t: 1854-10-25T11:35, at: [33.6568, 44.5454], facing: 265, state: formed, frontage_m: 220, depth_m: 50, note: "Rallies. Its losses for the day: 12 officers and 105 men (Ryzhov)" }
+      - { t: 1854-10-25T12:30, at: [33.6568, 44.5454], facing: 265, state: formed, frontage_m: 220, depth_m: 50 }
+  - id: ru-thin
+    side: russians
+    name: "Horsemen sent against the 93rd (about 400)"
+    short: Detached horse
+    type: cavalry
+    echelon: regiment
+    commander: ryzhov
+    track:
+      - { t: 1854-10-25T05:00, at: [33.6433, 44.5543], facing: 215, state: moving, frontage_m: 50, depth_m: 120 }
+      - { t: 1854-10-25T07:00, at: [33.6424, 44.5444], facing: 220, state: formed, frontage_m: 150, depth_m: 40 }
+      - { t: 1854-10-25T08:15, at: [33.6424, 44.5444], facing: 220, state: moving, frontage_m: 150, depth_m: 40 }
+      - { t: 1854-10-25T08:30, at: [33.6343, 44.5380], facing: 240, state: moving, frontage_m: 150, depth_m: 40 }
+      - { t: 1854-10-25T08:50, at: [33.6210, 44.5330], facing: 220, state: moving, frontage_m: 150, depth_m: 40 }
+      - { t: 1854-10-25T09:05, at: [33.6060, 44.5285], facing: 210, state: moving, frontage_m: 200, depth_m: 30, note: "Breaks off towards Kadikoi" }
+      - { t: 1854-10-25T09:09, at: [33.6020, 44.5258], facing: 200, state: engaged, frontage_m: 200, depth_m: 30, note: "Met by volleys at long range (Russell: six hundred yards, then within a hundred and fifty); wheels to its left to turn the 93rd's right, and is stopped by the grenadier company's fire" }
+      - { t: 1854-10-25T09:12, at: [33.6060, 44.5255], facing: 60, state: routed, frontage_m: 200, depth_m: 40, note: "Retreats in disorder under the fire of the guns" }
+      - { t: 1854-10-25T09:35, at: [33.6230, 44.5335], facing: 40, state: moving, frontage_m: 150, depth_m: 40 }
+      - { t: 1854-10-25T09:55, at: [33.6495, 44.5393], facing: 270, state: formed, frontage_m: 150, depth_m: 40, note: "Who these were is disputed: 400 Ingermanland hussars (English Wikipedia), the 1st Ural Cossacks (Russian Wikipedia), Cossacks (Kubitovich); four squadrons (Kinglake), about 400 men (Campbell)" }
+      - { t: 1854-10-25T11:19, at: [33.6495, 44.5393], facing: 270, state: engaged, frontage_m: 150, depth_m: 40, note: "In the way of the 8th Hussars passing to the right of the battery" }
+      - { t: 1854-10-25T11:21, at: [33.6540, 44.5400], facing: 60, state: routed, frontage_m: 150, depth_m: 80 }
+      - { t: 1854-10-25T11:35, at: [33.6556, 44.5419], facing: 265, state: formed, frontage_m: 150, depth_m: 40 }
+  - id: ru-urals
+    side: russians
+    name: "1st Ural Cossack Regiment and Don Cossacks"
+    short: Cossacks
+    type: cavalry
+    echelon: regiment
+    commander: ryzhov
+    track:
+      - { t: 1854-10-25T05:00, at: [33.6501, 44.5611], facing: 215, state: moving, frontage_m: 50, depth_m: 150 }
+      - { t: 1854-10-25T07:00, at: [33.6447, 44.5464], facing: 220, state: formed, frontage_m: 200, depth_m: 40 }
+      - { t: 1854-10-25T08:15, at: [33.6447, 44.5464], facing: 220, state: moving, frontage_m: 200, depth_m: 40 }
+      - { t: 1854-10-25T08:30, at: [33.6374, 44.5393], facing: 240, state: moving, frontage_m: 200, depth_m: 40 }
+      - { t: 1854-10-25T08:55, at: [33.6250, 44.5345], facing: 220, state: moving, frontage_m: 200, depth_m: 40 }
+      - { t: 1854-10-25T09:18, at: [33.6155, 44.5325], facing: 220, state: formed, frontage_m: 200, depth_m: 40 }
+      - { t: 1854-10-25T09:22, at: [33.6155, 44.5325], facing: 220, state: engaged, frontage_m: 200, depth_m: 40 }
+      - { t: 1854-10-25T09:30, at: [33.6170, 44.5345], facing: 40, state: routed, frontage_m: 200, depth_m: 60 }
+      - { t: 1854-10-25T09:55, at: [33.6499, 44.5414], facing: 270, state: formed, frontage_m: 250, depth_m: 30, note: "In front of the hussars, near the battery (Kubitovich)" }
+      - { t: 1854-10-25T11:17, at: [33.6499, 44.5414], facing: 270, state: engaged, frontage_m: 250, depth_m: 30 }
+      - { t: 1854-10-25T11:19, at: [33.6545, 44.5432], facing: 60, state: routed, frontage_m: 220, depth_m: 80, note: "Overthrown, and carries the hussars back with it" }
+      - { t: 1854-10-25T11:22, at: [33.6585, 44.5455], facing: 60, state: routed, frontage_m: 220, depth_m: 80 }
+      - { t: 1854-10-25T11:35, at: [33.6554, 44.5437], facing: 265, state: formed, frontage_m: 220, depth_m: 40 }
+  - id: ru-don-battery
+    side: russians
+    name: "Don Cossack Battery No. 3 (Obolensky), eight guns"
+    short: Don battery
+    type: artillery
+    echelon: battalion
+    commander: obolensky
+    track:
+      - { t: 1854-10-25T05:00, at: [33.6443, 44.5553], facing: 215, state: moving, frontage_m: 40, depth_m: 120 }
+      - { t: 1854-10-25T07:00, at: [33.6450, 44.5430], facing: 240, state: formed, frontage_m: 100, depth_m: 30 }
+      - { t: 1854-10-25T09:40, at: [33.6450, 44.5430], facing: 240, state: moving, frontage_m: 100, depth_m: 30 }
+      - { t: 1854-10-25T09:55, at: [33.6480, 44.5414], facing: 270, state: formed, frontage_m: 110, depth_m: 30, note: "Across the east end of the North Valley, about a mile and a quarter from the Light Brigade" }
+      - { t: 1854-10-25T11:11, at: [33.6480, 44.5414], facing: 270, state: engaged, frontage_m: 110, depth_m: 30, note: "Round shot, then canister as the brigade comes within range; much of the last round goes over their heads" }
+      - { t: 1854-10-25T11:17, at: [33.6480, 44.5414], facing: 270, state: routed, frontage_m: 110, depth_m: 30, note: "Overrun: the gunners are cut down at their pieces and the British try to drag guns away. The battery lost 33 killed and wounded (English Wikipedia). Kinglake, from oral testimony, says twelve guns stood here" }
+      - { t: 1854-10-25T11:35, at: [33.6480, 44.5414], facing: 270, state: formed, frontage_m: 110, depth_m: 30 }
+  - id: ru-lancers
+    side: russians
+    name: "Combined Lancer Regiment (Eropkin), three squadrons"
+    short: Lancers
+    type: cavalry
+    echelon: regiment
+    track:
+      - { t: 1854-10-25T05:00, at: [33.6452, 44.5563], facing: 215, state: moving, frontage_m: 40, depth_m: 100 }
+      - { t: 1854-10-25T07:00, at: [33.6461, 44.5433], facing: 220, state: formed, frontage_m: 120, depth_m: 30, note: "On the right of the hussars in the North Valley" }
+      - { t: 1854-10-25T08:30, at: [33.6461, 44.5433], facing: 220, state: moving, frontage_m: 120, depth_m: 30 }
+      - { t: 1854-10-25T09:00, at: [33.6315, 44.5355], facing: 0, state: formed, frontage_m: 120, depth_m: 30, note: "Hidden in a fold on the north side of the Causeway Heights between Nos. 2 and 3" }
+      - { t: 1854-10-25T11:23, at: [33.6315, 44.5355], facing: 0, state: moving, frontage_m: 150, depth_m: 30 }
+      - { t: 1854-10-25T11:26, at: [33.6375, 44.5392], facing: 20, state: engaged, frontage_m: 160, depth_m: 25, note: "Comes down into the valley across the British line of retreat; Shewell's 8th Hussars ride straight through them, and they strike the flanks of the groups coming back" }
+      - { t: 1854-10-25T11:31, at: [33.6250, 44.5385], facing: 270, state: moving, frontage_m: 160, depth_m: 30, note: "Pursues almost to No. 4 (Kubitovich), until the rally is sounded" }
+      - { t: 1854-10-25T11:40, at: [33.6310, 44.5360], facing: 0, state: formed, frontage_m: 120, depth_m: 30, note: "Liprandi called the attack a brilliant success; Kozhukhov says it failed under the Odessa squares' fire. The number of squadrons is three (Liprandi, Kubitovich), four (Ryzhov) or six (Kozhukhov, Kinglake)" }
+  - id: ru-vladimir
+    side: russians
+    name: "Vladimir Infantry Regiment (Zhabokritsky)"
+    short: Vladimir
+    type: infantry
+    echelon: regiment
+    track:
+      - { t: 1854-10-25T08:00, at: [33.6250, 44.5640], facing: 170, state: moving, frontage_m: 100, depth_m: 150, note: "Up from near Inkerman along the Chernaya" }
+      - { t: 1854-10-25T09:45, at: [33.6250, 44.5510], facing: 180, state: formed, frontage_m: 250, depth_m: 70, note: "On the Fedioukine Heights, closing up on the cavalry's right (Kubitovich)" }
+      - { t: 1854-10-25T11:17, at: [33.6250, 44.5510], facing: 180, state: moving, frontage_m: 250, depth_m: 70 }
+      - { t: 1854-10-25T11:21, at: [33.6265, 44.5480], facing: 200, state: engaged, frontage_m: 150, depth_m: 60, note: "Two battalions advance with the bayonet against the Chasseurs d'Afrique, who fall back (Kubitovich)" }
+      - { t: 1854-10-25T11:35, at: [33.6250, 44.5510], facing: 180, state: formed, frontage_m: 250, depth_m: 70 }
+  - id: ru-suzdal
+    side: russians
+    name: "Suzdal Infantry Regiment (Zhabokritsky)"
+    short: Suzdal
+    type: infantry
+    echelon: regiment
+    track:
+      - { t: 1854-10-25T08:00, at: [33.6300, 44.5660], facing: 170, state: moving, frontage_m: 100, depth_m: 150 }
+      - { t: 1854-10-25T09:45, at: [33.6345, 44.5520], facing: 190, state: formed, frontage_m: 250, depth_m: 70 }
+  - id: ru-fed-guns
+    side: russians
+    name: "Guns on the Fedioukine Heights (two half-batteries)"
+    short: Guns
+    type: artillery
+    echelon: battalion
+    track:
+      - { t: 1854-10-25T08:00, at: [33.6280, 44.5650], facing: 170, state: moving, frontage_m: 40, depth_m: 100 }
+      - { t: 1854-10-25T09:45, at: [33.6300, 44.5465], facing: 170, state: formed, frontage_m: 160, depth_m: 25, note: "Eight guns on the south-west slopes over the North Valley, covered by two battalions and two sotnias (Kinglake)" }
+      - { t: 1854-10-25T11:10, at: [33.6300, 44.5465], facing: 160, state: engaged, frontage_m: 160, depth_m: 25, note: "Fire into the Light Brigade's left flank; a shell from here kills Nolan (English Wikipedia)" }
+      - { t: 1854-10-25T11:20, at: [33.6300, 44.5465], facing: 220, state: routed, frontage_m: 160, depth_m: 25, note: "The Chasseurs d'Afrique ride in among the gunners; the guns limber up and are taken back" }
+      - { t: 1854-10-25T11:28, at: [33.6305, 44.5505], facing: 180, state: formed, frontage_m: 120, depth_m: 25, note: "Silent while the Light Brigade comes back" }
+  # ---- Ottoman troops in the redoubts ----
+  - id: tr-r1
+    side: ottomans
+    name: "Ottoman battalion in Redoubt No. 1"
+    short: Turks
+    type: infantry
+    echelon: battalion
+    strength: 550
+    track:
+      - { t: 1854-10-25T05:00, at: [33.6348, 44.5229], facing: 60, state: formed, frontage_m: 50, depth_m: 30 }
+      - { t: 1854-10-25T06:20, at: [33.6348, 44.5229], facing: 60, state: engaged, frontage_m: 50, depth_m: 30, note: "Under fire from guns on the Kamara ridge and the slopes to the north-east; holds on for about an hour with no help from the allies" }
+      - { t: 1854-10-25T07:30, at: [33.6340, 44.5226], facing: 240, state: routed, frontage_m: 60, depth_m: 40, note: "Storming party in the work; about 170 of the 500-600 men are killed (Kinglake), others taken" }
+      - { t: 1854-10-25T07:50, at: [33.6180, 44.5215], facing: 250, state: routed, frontage_m: 80, depth_m: 50, strength: 380 }
+      - { t: 1854-10-25T08:20, at: [33.6010, 44.5222], facing: 20, state: formed, frontage_m: 70, depth_m: 20, strength: 380, note: "Rallied by Captain Tatham and others on the right of the 93rd" }
+      - { t: 1854-10-25T09:08, at: [33.6012, 44.5222], facing: 20, state: routed, frontage_m: 70, depth_m: 30, note: "Most fire a volley and break as the Russian horse comes on, running for Balaclava and crying 'Ship! ship!' (Kinglake; Russell); some stand their ground" }
+      - { t: 1854-10-25T09:25, at: [33.5975, 44.5115], facing: 200, state: routed, frontage_m: 80, depth_m: 60 }
+      - { t: 1854-10-25T10:00, at: [33.5968, 44.5110], facing: 20, state: formed, frontage_m: 70, depth_m: 30 }
+  - id: tr-r2
+    side: ottomans
+    name: "Ottoman half-battalion in Redoubt No. 2"
+    short: Turks
+    type: infantry
+    echelon: battalion
+    strength: 300
+    track:
+      - { t: 1854-10-25T05:00, at: [33.6280, 44.5290], facing: 60, state: formed, frontage_m: 35, depth_m: 25 }
+      - { t: 1854-10-25T06:30, at: [33.6280, 44.5290], facing: 60, state: engaged, frontage_m: 35, depth_m: 25 }
+      - { t: 1854-10-25T07:35, at: [33.6270, 44.5285], facing: 240, state: routed, frontage_m: 40, depth_m: 30, note: "Abandons the redoubt once Canrobert's Hill falls; the British NCO spikes its guns" }
+      - { t: 1854-10-25T08:00, at: [33.6110, 44.5245], facing: 240, state: routed, frontage_m: 50, depth_m: 40 }
+      - { t: 1854-10-25T08:20, at: [33.6022, 44.5218], facing: 20, state: formed, frontage_m: 50, depth_m: 20, note: "Forms on the right of the 93rd (Campbell)" }
+      - { t: 1854-10-25T09:08, at: [33.6022, 44.5218], facing: 20, state: routed, frontage_m: 50, depth_m: 30 }
+      - { t: 1854-10-25T09:25, at: [33.5985, 44.5110], facing: 200, state: routed, frontage_m: 60, depth_m: 50 }
+      - { t: 1854-10-25T10:00, at: [33.5980, 44.5102], facing: 20, state: formed, frontage_m: 50, depth_m: 25 }
+  - id: tr-r3
+    side: ottomans
+    name: "Ottoman half-battalion in Redoubt No. 3"
+    short: Turks
+    type: infantry
+    echelon: battalion
+    strength: 300
+    track:
+      - { t: 1854-10-25T05:00, at: [33.6250, 44.5326], facing: 60, state: formed, frontage_m: 35, depth_m: 25 }
+      - { t: 1854-10-25T07:40, at: [33.6240, 44.5320], facing: 230, state: routed, frontage_m: 40, depth_m: 30, note: "Abandons the redoubt" }
+      - { t: 1854-10-25T08:05, at: [33.6080, 44.5260], facing: 230, state: routed, frontage_m: 50, depth_m: 40 }
+      - { t: 1854-10-25T08:25, at: [33.5962, 44.5238], facing: 20, state: formed, frontage_m: 50, depth_m: 20, note: "Forms on the left of the 93rd (Campbell)" }
+      - { t: 1854-10-25T09:08, at: [33.5962, 44.5238], facing: 20, state: routed, frontage_m: 50, depth_m: 30 }
+      - { t: 1854-10-25T09:25, at: [33.5955, 44.5120], facing: 200, state: routed, frontage_m: 60, depth_m: 50 }
+      - { t: 1854-10-25T10:00, at: [33.5952, 44.5112], facing: 20, state: formed, frontage_m: 50, depth_m: 25 }
+  - id: tr-r4
+    side: ottomans
+    name: "Ottoman half-battalion in Redoubt No. 4"
+    short: Turks
+    type: infantry
+    echelon: battalion
+    strength: 300
+    track:
+      - { t: 1854-10-25T05:00, at: [33.6185, 44.5338], facing: 60, state: formed, frontage_m: 35, depth_m: 25 }
+      - { t: 1854-10-25T08:05, at: [33.6175, 44.5332], facing: 230, state: routed, frontage_m: 40, depth_m: 30, note: "Leaves before the Odessa regiment reaches it" }
+      - { t: 1854-10-25T08:30, at: [33.5970, 44.5205], facing: 200, state: routed, frontage_m: 50, depth_m: 40 }
+      - { t: 1854-10-25T09:00, at: [33.5945, 44.5175], facing: 20, state: formed, frontage_m: 50, depth_m: 25, note: "Rallied at Kadikoi" }
+      - { t: 1854-10-25T12:00, at: [33.5945, 44.5175], facing: 20, state: moving, frontage_m: 50, depth_m: 25 }
+      - { t: 1854-10-25T12:30, at: [33.6050, 44.5280], facing: 50, state: moving, frontage_m: 40, depth_m: 30 }
+      - { t: 1854-10-25T13:00, at: [33.6185, 44.5338], facing: 60, state: formed, frontage_m: 35, depth_m: 25, note: "Back in No. 4 at Cathcart's order, the only redoubt the allies hold at nightfall" }
+  # ---- Campbell's force at Kadikoi ----
+  - id: al-93rd
+    side: allies
+    name: "93rd Highlanders (Ainslie)"
+    short: 93rd
+    type: infantry
+    echelon: battalion
+    commander: campbell
+    strength: 400
+    track:
+      - { t: 1854-10-25T05:00, at: [33.5975, 44.5195], facing: 30, state: formed, frontage_m: 100, depth_m: 30 }
+      - { t: 1854-10-25T07:15, at: [33.5975, 44.5195], facing: 30, state: moving, frontage_m: 100, depth_m: 30 }
+      - { t: 1854-10-25T07:30, at: [33.5984, 44.5219], facing: 20, state: formed, frontage_m: 170, depth_m: 8, strength: 550, note: "Lying down behind the hillock, out of sight of the Russian guns; Gordon's two companies bring it to about 550" }
+      - { t: 1854-10-25T09:05, at: [33.5990, 44.5229], facing: 20, state: formed, frontage_m: 190, depth_m: 4, strength: 550, note: "Campbell brings it back onto the crest and forms line two deep: 'that thin red streak topped with a line of steel' (Russell)" }
+      - { t: 1854-10-25T09:08, at: [33.5990, 44.5229], facing: 20, state: engaged, frontage_m: 190, depth_m: 4, strength: 550, note: "Volleys at long range; the grenadier company under Captain Ross wheels to face north-east and stops the turn round its right" }
+      - { t: 1854-10-25T09:13, at: [33.5990, 44.5229], facing: 20, state: formed, frontage_m: 190, depth_m: 4, strength: 550 }
+  - id: al-invalids
+    side: allies
+    name: "Invalids and detachments (Daveney), with a few Guardsmen"
+    short: Invalids
+    type: infantry
+    echelon: company
+    commander: campbell
+    strength: 140
+    track:
+      - { t: 1854-10-25T05:00, at: [33.5945, 44.5160], facing: 30, state: formed, frontage_m: 40, depth_m: 20 }
+      - { t: 1854-10-25T07:10, at: [33.5945, 44.5160], facing: 30, state: moving, frontage_m: 40, depth_m: 20 }
+      - { t: 1854-10-25T07:30, at: [33.5972, 44.5233], facing: 20, state: formed, frontage_m: 50, depth_m: 4, note: "About 100 invalids under Daveney on the left of the 93rd, with 30-40 Guardsmen" }
+      - { t: 1854-10-25T09:08, at: [33.5972, 44.5233], facing: 20, state: engaged, frontage_m: 50, depth_m: 4 }
+      - { t: 1854-10-25T09:13, at: [33.5972, 44.5233], facing: 20, state: formed, frontage_m: 50, depth_m: 4 }
+  - id: al-barker
+    side: allies
+    name: "W Battery, Royal Artillery (Barker)"
+    short: Barker
+    type: artillery
+    echelon: company
+    commander: campbell
+    track:
+      - { t: 1854-10-25T05:00, at: [33.5965, 44.5200], facing: 40, state: formed, frontage_m: 50, depth_m: 25 }
+      - { t: 1854-10-25T06:15, at: [33.5965, 44.5200], facing: 40, state: moving, frontage_m: 50, depth_m: 25 }
+      - { t: 1854-10-25T06:40, at: [33.6130, 44.5268], facing: 60, state: engaged, frontage_m: 60, depth_m: 25, note: "Brought forward on Maude's left (English Wikipedia)" }
+      - { t: 1854-10-25T07:40, at: [33.6100, 44.5255], facing: 230, state: moving, frontage_m: 40, depth_m: 50 }
+      - { t: 1854-10-25T08:15, at: [33.6002, 44.5214], facing: 30, state: formed, frontage_m: 60, depth_m: 20, note: "In battery near the hillock, with two heavy guns under Lieutenant Wolfe" }
+      - { t: 1854-10-25T09:07, at: [33.6002, 44.5214], facing: 30, state: engaged, frontage_m: 60, depth_m: 20, note: "Fires on the horsemen coming at the 93rd, then on Ryzhov's mass as the Heavy Brigade strikes it" }
+      - { t: 1854-10-25T09:35, at: [33.6002, 44.5214], facing: 30, state: formed, frontage_m: 60, depth_m: 20 }
+  - id: al-marines
+    side: allies
+    name: "Royal Marines and Marine Artillery on the heights (Hurdle)"
+    short: Marines
+    type: infantry
+    echelon: brigade
+    strength: 1200
+    track:
+      - { t: 1854-10-25T05:00, at: [33.6160, 44.5085], facing: 0, state: formed, frontage_m: 500, depth_m: 20, note: "The inner line on the heights round Balaclava, with guns in battery served by the Marine Artillery" }
+      - { t: 1854-10-25T09:05, at: [33.6160, 44.5085], facing: 330, state: engaged, frontage_m: 500, depth_m: 20, note: "'Our batteries on the hills ... made most excellent practice on the enemy's cavalry' (Campbell)" }
+      - { t: 1854-10-25T09:40, at: [33.6160, 44.5085], facing: 0, state: formed, frontage_m: 500, depth_m: 20 }
+  # ---- Lucan's Cavalry Division ----
+  - id: al-maude
+    side: allies
+    name: "I Troop, Royal Horse Artillery (Maude)"
+    short: I Troop RHA
+    type: artillery
+    echelon: company
+    track:
+      - { t: 1854-10-25T05:00, at: [33.6025, 44.5268], facing: 45, state: formed, frontage_m: 50, depth_m: 30 }
+      - { t: 1854-10-25T05:40, at: [33.6025, 44.5268], facing: 45, state: moving, frontage_m: 50, depth_m: 30 }
+      - { t: 1854-10-25T06:00, at: [33.6262, 44.5305], facing: 70, state: moving, frontage_m: 60, depth_m: 25 }
+      - { t: 1854-10-25T06:20, at: [33.6262, 44.5305], facing: 70, state: engaged, frontage_m: 60, depth_m: 25, note: "Four 6-pounders and two 12-pounder howitzers between Nos. 2 and 3, answering the Russian guns" }
+      - { t: 1854-10-25T07:20, at: [33.6230, 44.5295], facing: 250, state: moving, frontage_m: 40, depth_m: 50, note: "Withdrawn with its ammunition spent; Maude badly wounded by a shell that burst inside his horse, and Captain Shakespear takes over" }
+      - { t: 1854-10-25T07:45, at: [33.6130, 44.5300], facing: 300, state: moving, frontage_m: 40, depth_m: 50 }
+      - { t: 1854-10-25T08:20, at: [33.6040, 44.5392], facing: 90, state: formed, frontage_m: 50, depth_m: 25 }
+      - { t: 1854-10-25T09:30, at: [33.6040, 44.5392], facing: 110, state: engaged, frontage_m: 50, depth_m: 25, note: "A few shots at Ryzhov's horsemen going back over the ridge (Kinglake)" }
+      - { t: 1854-10-25T09:40, at: [33.6040, 44.5392], facing: 90, state: formed, frontage_m: 50, depth_m: 25 }
+  - id: al-greys
+    side: allies
+    name: "2nd Dragoons, Scots Greys (Griffith), two squadrons"
+    short: "Greys"
+    type: cavalry
+    echelon: regiment
+    commander: scarlett
+    track:
+      - { t: 1854-10-25T05:00, at: [33.5995, 44.5268], facing: 45, state: formed, frontage_m: 80, depth_m: 30 }
+      - { t: 1854-10-25T05:42, at: [33.5995, 44.5268], facing: 45, state: moving, frontage_m: 80, depth_m: 30 }
+      - { t: 1854-10-25T06:00, at: [33.6205, 44.5262], facing: 50, state: formed, frontage_m: 90, depth_m: 20, note: "With Lucan in the South Valley behind the redoubts" }
+      - { t: 1854-10-25T08:05, at: [33.6205, 44.5262], facing: 280, state: moving, frontage_m: 40, depth_m: 80 }
+      - { t: 1854-10-25T08:25, at: [33.6025, 44.5378], facing: 90, state: formed, frontage_m: 90, depth_m: 20, note: "Raglan's first order: the cavalry to the ground on the left of the line of redoubts, at the west end" }
+      - { t: 1854-10-25T08:40, at: [33.6025, 44.5378], facing: 160, state: moving, frontage_m: 30, depth_m: 100, note: "Raglan's second order: eight squadrons of Heavy Dragoons towards Balaclava to support the Turks" }
+      - { t: 1854-10-25T08:55, at: [33.5985, 44.5348], facing: 150, state: moving, frontage_m: 30, depth_m: 100 }
+      - { t: 1854-10-25T09:05, at: [33.5995, 44.5290], facing: 100, state: moving, frontage_m: 30, depth_m: 100 }
+      - { t: 1854-10-25T09:14, at: [33.6045, 44.5286], facing: 115, state: moving, frontage_m: 30, depth_m: 100, note: "Marching in two columns nearly parallel with the ridge, 700-800 yards below its summit, skirting the old Light Brigade camp and the vineyard fence (Kinglake)" }
+      - { t: 1854-10-25T09:17, at: [33.6078, 44.5296], facing: 25, state: formed, frontage_m: 90, depth_m: 8, note: "Scarlett wheels his squadrons left into line, uphill, under the Russian mass 400 yards off: in front the Greys and the 2nd squadron of the Inniskillings, behind them the 1st squadron of the Inniskillings and the 5th Dragoon Guards" }
+      - { t: 1854-10-25T09:20, at: [33.6088, 44.5305], facing: 25, state: engaged, frontage_m: 90, depth_m: 8, note: "'The three hundred' charge from a standstill into a body of horse several times their number; Scarlett, at their head, is first in" }
+      - { t: 1854-10-25T09:30, at: [33.6103, 44.5321], facing: 30, state: moving, frontage_m: 90, depth_m: 10 }
+      - { t: 1854-10-25T09:40, at: [33.6078, 44.5296], facing: 30, state: formed, frontage_m: 90, depth_m: 8, note: "The fight lasted about ten minutes; the brigade lost 10 killed and 98 wounded (English Wikipedia)" }
+      - { t: 1854-10-25T10:10, at: [33.6078, 44.5296], facing: 30, state: moving, frontage_m: 40, depth_m: 80 }
+      - { t: 1854-10-25T10:25, at: [33.6178, 44.5398], facing: 90, state: formed, frontage_m: 90, depth_m: 8, note: "Drawn up behind the Light Brigade in the North Valley, to support it" }
+      - { t: 1854-10-25T11:10, at: [33.6178, 44.5398], facing: 90, state: moving, frontage_m: 90, depth_m: 8, note: "Lucan leads the Greys and Royals down the valley behind the Light Brigade" }
+      - { t: 1854-10-25T11:16, at: [33.6285, 44.5398], facing: 90, state: engaged, frontage_m: 90, depth_m: 8, note: "Under the cross-fire; Lucan is hit in the leg and halts them: 'They have sacrificed the Light Brigade; they shall not have the Heavy, if I can help it' (as quoted by English Wikipedia)" }
+      - { t: 1854-10-25T11:19, at: [33.6270, 44.5398], facing: 270, state: moving, frontage_m: 90, depth_m: 10 }
+      - { t: 1854-10-25T11:26, at: [33.6195, 44.5398], facing: 90, state: formed, frontage_m: 90, depth_m: 8, note: "Halted where they can cover the Light Brigade's return" }
+  - id: al-inniskilling
+    side: allies
+    name: "6th Inniskilling Dragoons (White), two squadrons"
+    short: "Inniskillings"
+    type: cavalry
+    echelon: regiment
+    commander: scarlett
+    track:
+      - { t: 1854-10-25T05:00, at: [33.6005, 44.5262], facing: 45, state: formed, frontage_m: 80, depth_m: 30 }
+      - { t: 1854-10-25T05:42, at: [33.6005, 44.5262], facing: 45, state: moving, frontage_m: 80, depth_m: 30 }
+      - { t: 1854-10-25T06:00, at: [33.6220, 44.5257], facing: 50, state: formed, frontage_m: 90, depth_m: 20 }
+      - { t: 1854-10-25T08:05, at: [33.6220, 44.5257], facing: 280, state: moving, frontage_m: 40, depth_m: 80 }
+      - { t: 1854-10-25T08:25, at: [33.6032, 44.5372], facing: 90, state: formed, frontage_m: 90, depth_m: 20 }
+      - { t: 1854-10-25T08:40, at: [33.6024, 44.5370], facing: 160, state: moving, frontage_m: 30, depth_m: 100 }
+      - { t: 1854-10-25T08:55, at: [33.5981, 44.5346], facing: 150, state: moving, frontage_m: 30, depth_m: 100 }
+      - { t: 1854-10-25T09:05, at: [33.6000, 44.5284], facing: 100, state: moving, frontage_m: 30, depth_m: 100 }
+      - { t: 1854-10-25T09:14, at: [33.6055, 44.5281], facing: 115, state: moving, frontage_m: 30, depth_m: 100 }
+      - { t: 1854-10-25T09:17, at: [33.6090, 44.5292], facing: 25, state: formed, frontage_m: 90, depth_m: 8 }
+      - { t: 1854-10-25T09:20, at: [33.6100, 44.5301], facing: 25, state: engaged, frontage_m: 90, depth_m: 8 }
+      - { t: 1854-10-25T09:30, at: [33.6115, 44.5317], facing: 30, state: moving, frontage_m: 90, depth_m: 10 }
+      - { t: 1854-10-25T09:40, at: [33.6090, 44.5292], facing: 30, state: formed, frontage_m: 90, depth_m: 8 }
+      - { t: 1854-10-25T10:10, at: [33.6090, 44.5292], facing: 30, state: moving, frontage_m: 40, depth_m: 80 }
+      - { t: 1854-10-25T10:25, at: [33.6150, 44.5397], facing: 90, state: formed, frontage_m: 90, depth_m: 8 }
+  - id: al-5dg
+    side: allies
+    name: "5th Dragoon Guards (Burton), two squadrons"
+    short: "5th DG"
+    type: cavalry
+    echelon: regiment
+    commander: scarlett
+    track:
+      - { t: 1854-10-25T05:00, at: [33.5990, 44.5258], facing: 45, state: formed, frontage_m: 80, depth_m: 30 }
+      - { t: 1854-10-25T05:42, at: [33.5990, 44.5258], facing: 45, state: moving, frontage_m: 80, depth_m: 30 }
+      - { t: 1854-10-25T06:00, at: [33.6200, 44.5250], facing: 50, state: formed, frontage_m: 90, depth_m: 20 }
+      - { t: 1854-10-25T08:05, at: [33.6200, 44.5250], facing: 280, state: moving, frontage_m: 40, depth_m: 80 }
+      - { t: 1854-10-25T08:25, at: [33.6020, 44.5366], facing: 90, state: formed, frontage_m: 90, depth_m: 20 }
+      - { t: 1854-10-25T08:40, at: [33.6020, 44.5366], facing: 160, state: moving, frontage_m: 30, depth_m: 100 }
+      - { t: 1854-10-25T08:55, at: [33.5980, 44.5340], facing: 150, state: moving, frontage_m: 30, depth_m: 100 }
+      - { t: 1854-10-25T09:05, at: [33.5990, 44.5280], facing: 100, state: moving, frontage_m: 30, depth_m: 100 }
+      - { t: 1854-10-25T09:14, at: [33.6040, 44.5277], facing: 115, state: moving, frontage_m: 30, depth_m: 100 }
+      - { t: 1854-10-25T09:17, at: [33.6075, 44.5285], facing: 25, state: formed, frontage_m: 90, depth_m: 8 }
+      - { t: 1854-10-25T09:20, at: [33.6085, 44.5296], facing: 25, state: engaged, frontage_m: 90, depth_m: 8 }
+      - { t: 1854-10-25T09:30, at: [33.6100, 44.5312], facing: 30, state: moving, frontage_m: 90, depth_m: 10 }
+      - { t: 1854-10-25T09:40, at: [33.6075, 44.5285], facing: 30, state: formed, frontage_m: 90, depth_m: 8 }
+      - { t: 1854-10-25T10:10, at: [33.6075, 44.5285], facing: 30, state: moving, frontage_m: 40, depth_m: 80 }
+      - { t: 1854-10-25T10:25, at: [33.6150, 44.5387], facing: 90, state: formed, frontage_m: 90, depth_m: 8 }
+  - id: al-4dg
+    side: allies
+    name: "4th Dragoon Guards (Hodge)"
+    short: "4th DG"
+    type: cavalry
+    echelon: regiment
+    commander: scarlett
+    track:
+      - { t: 1854-10-25T05:00, at: [33.6010, 44.5255], facing: 45, state: formed, frontage_m: 80, depth_m: 30 }
+      - { t: 1854-10-25T05:42, at: [33.6010, 44.5255], facing: 45, state: moving, frontage_m: 80, depth_m: 30 }
+      - { t: 1854-10-25T06:00, at: [33.6235, 44.5252], facing: 50, state: formed, frontage_m: 90, depth_m: 20 }
+      - { t: 1854-10-25T08:05, at: [33.6235, 44.5252], facing: 280, state: moving, frontage_m: 40, depth_m: 80 }
+      - { t: 1854-10-25T08:40, at: [33.6015, 44.5386], facing: 160, state: moving, frontage_m: 30, depth_m: 100, note: "Not yet on its new ground when it sees the Russians and follows Scarlett, 'left in front' (Kinglake)" }
+      - { t: 1854-10-25T09:00, at: [33.5995, 44.5330], facing: 140, state: moving, frontage_m: 30, depth_m: 100 }
+      - { t: 1854-10-25T09:19, at: [33.6060, 44.5310], facing: 80, state: moving, frontage_m: 80, depth_m: 10 }
+      - { t: 1854-10-25T09:22, at: [33.6088, 44.5318], facing: 80, state: engaged, frontage_m: 80, depth_m: 10, note: "Strikes the flank of the Russian mass" }
+      - { t: 1854-10-25T09:30, at: [33.6105, 44.5328], facing: 40, state: moving, frontage_m: 80, depth_m: 10 }
+      - { t: 1854-10-25T09:40, at: [33.6070, 44.5305], facing: 30, state: formed, frontage_m: 80, depth_m: 8 }
+      - { t: 1854-10-25T10:10, at: [33.6070, 44.5305], facing: 30, state: moving, frontage_m: 40, depth_m: 80 }
+      - { t: 1854-10-25T10:25, at: [33.6125, 44.5392], facing: 90, state: formed, frontage_m: 80, depth_m: 8 }
+  - id: al-royals
+    side: allies
+    name: "1st Royal Dragoons (Yorke)"
+    short: "Royals"
+    type: cavalry
+    echelon: regiment
+    commander: scarlett
+    track:
+      - { t: 1854-10-25T05:00, at: [33.6015, 44.5270], facing: 45, state: formed, frontage_m: 80, depth_m: 30 }
+      - { t: 1854-10-25T05:42, at: [33.6015, 44.5270], facing: 45, state: moving, frontage_m: 80, depth_m: 30 }
+      - { t: 1854-10-25T06:00, at: [33.6215, 44.5246], facing: 50, state: formed, frontage_m: 90, depth_m: 20 }
+      - { t: 1854-10-25T08:05, at: [33.6215, 44.5246], facing: 280, state: moving, frontage_m: 40, depth_m: 80 }
+      - { t: 1854-10-25T08:25, at: [33.6010, 44.5375], facing: 90, state: formed, frontage_m: 80, depth_m: 20 }
+      - { t: 1854-10-25T08:45, at: [33.6010, 44.5375], facing: 150, state: moving, frontage_m: 30, depth_m: 100 }
+      - { t: 1854-10-25T09:05, at: [33.5995, 44.5325], facing: 130, state: moving, frontage_m: 30, depth_m: 100 }
+      - { t: 1854-10-25T09:20, at: [33.6100, 44.5288], facing: 20, state: moving, frontage_m: 80, depth_m: 10 }
+      - { t: 1854-10-25T09:23, at: [33.6118, 44.5303], facing: 20, state: engaged, frontage_m: 80, depth_m: 10, note: "Comes into the fight on its own initiative (English Wikipedia)" }
+      - { t: 1854-10-25T09:30, at: [33.6130, 44.5318], facing: 30, state: moving, frontage_m: 80, depth_m: 10 }
+      - { t: 1854-10-25T09:40, at: [33.6100, 44.5295], facing: 30, state: formed, frontage_m: 80, depth_m: 8 }
+      - { t: 1854-10-25T10:10, at: [33.6100, 44.5295], facing: 30, state: moving, frontage_m: 40, depth_m: 80 }
+      - { t: 1854-10-25T10:25, at: [33.6178, 44.5388], facing: 90, state: formed, frontage_m: 80, depth_m: 8 }
+      - { t: 1854-10-25T11:10, at: [33.6178, 44.5388], facing: 90, state: moving, frontage_m: 80, depth_m: 8 }
+      - { t: 1854-10-25T11:16, at: [33.6285, 44.5388], facing: 90, state: engaged, frontage_m: 80, depth_m: 8 }
+      - { t: 1854-10-25T11:19, at: [33.6270, 44.5388], facing: 270, state: moving, frontage_m: 80, depth_m: 10 }
+      - { t: 1854-10-25T11:26, at: [33.6195, 44.5388], facing: 90, state: formed, frontage_m: 80, depth_m: 8 }
+  - id: al-17l
+    side: allies
+    name: "17th Lancers (Morris)"
+    short: "17th Lancers"
+    type: cavalry
+    echelon: regiment
+    commander: morris
+    strength: 143
+    track:
+      - { t: 1854-10-25T05:00, at: [33.6025, 44.5287], facing: 45, state: formed, frontage_m: 70, depth_m: 20, strength: 143 }
+      - { t: 1854-10-25T05:50, at: [33.6025, 44.5287], facing: 45, state: moving, frontage_m: 70, depth_m: 20 }
+      - { t: 1854-10-25T06:00, at: [33.6140, 44.5278], facing: 50, state: formed, frontage_m: 70, depth_m: 10 }
+      - { t: 1854-10-25T08:05, at: [33.6140, 44.5278], facing: 290, state: moving, frontage_m: 30, depth_m: 60 }
+      - { t: 1854-10-25T08:25, at: [33.6085, 44.5412], facing: 90, state: formed, frontage_m: 70, depth_m: 6, note: "Raglan's first order takes the cavalry to the west end; the Light Brigade stands at the head of the North Valley, about 500 yards from the Heavy Brigade's fight, and does not move to help it" }
+      - { t: 1854-10-25T10:10, at: [33.6085, 44.5412], facing: 90, state: moving, frontage_m: 70, depth_m: 6, note: "After Raglan's third order Lucan moves the brigade down to the head of the North Valley, and waits for the infantry" }
+      - { t: 1854-10-25T10:25, at: [33.6225, 44.5414], facing: 90, state: formed, frontage_m: 70, depth_m: 6, note: "The order of the brigade: 13th Light Dragoons and 17th Lancers in the first line, the 11th Hussars in support, the 4th Light Dragoons and 8th Hussars in the third line; each regiment in line two deep (Kinglake)" }
+      - { t: 1854-10-25T11:10, at: [33.6225, 44.5414], facing: 90, state: moving, frontage_m: 70, depth_m: 6, note: "Cardigan leads the brigade off at a trot, straight down the valley towards the battery a mile and a quarter away (Kinglake)" }
+      - { t: 1854-10-25T11:12, at: [33.6262, 44.5414], facing: 90, state: moving, frontage_m: 70, depth_m: 6 }
+      - { t: 1854-10-25T11:14, at: [33.6320, 44.5414], facing: 90, state: moving, frontage_m: 70, depth_m: 6, note: "Round shot and shell from both flanks; the pace quickens in spite of Cardigan" }
+      - { t: 1854-10-25T11:15, at: [33.6351, 44.5414], facing: 90, state: moving, frontage_m: 70, depth_m: 6 }
+      - { t: 1854-10-25T11:16, at: [33.6410, 44.5414], facing: 90, state: moving, frontage_m: 70, depth_m: 8, note: "The last 250 yards at the gallop into the guns' canister" }
+      - { t: 1854-10-25T11:17, at: [33.6468, 44.5414], facing: 90, state: engaged, frontage_m: 70, depth_m: 10, note: "Into the battery: about half of the first line reaches the guns (English Wikipedia)" }
+      - { t: 1854-10-25T11:21, at: [33.6495, 44.5414], facing: 90, state: engaged, frontage_m: 55, depth_m: 15 }
+      - { t: 1854-10-25T11:23, at: [33.6485, 44.5414], facing: 270, state: routed, frontage_m: 50, depth_m: 20, note: "No support close enough; the survivors turn back in small groups" }
+      - { t: 1854-10-25T11:26, at: [33.6410, 44.5414], facing: 270, state: routed, frontage_m: 50, depth_m: 20 }
+      - { t: 1854-10-25T11:30, at: [33.6330, 44.5414], facing: 270, state: routed, frontage_m: 45, depth_m: 20, note: "Back through the fire from the Causeway Heights; the Fedioukine guns are silent now" }
+      - { t: 1854-10-25T11:36, at: [33.6235, 44.5414], facing: 90, state: formed, frontage_m: 30, depth_m: 6, strength: 35, note: "About 35 of the 143 who went in came back (Russell's count)" }
+  - id: al-13ld
+    side: allies
+    name: "13th Light Dragoons (Oldham)"
+    short: "13th LD"
+    type: cavalry
+    echelon: regiment
+    strength: 130
+    track:
+      - { t: 1854-10-25T05:00, at: [33.6035, 44.5287], facing: 45, state: formed, frontage_m: 65, depth_m: 20, strength: 130 }
+      - { t: 1854-10-25T05:50, at: [33.6035, 44.5287], facing: 45, state: moving, frontage_m: 65, depth_m: 20 }
+      - { t: 1854-10-25T06:00, at: [33.6150, 44.5278], facing: 50, state: formed, frontage_m: 65, depth_m: 10 }
+      - { t: 1854-10-25T08:05, at: [33.6150, 44.5278], facing: 290, state: moving, frontage_m: 30, depth_m: 60 }
+      - { t: 1854-10-25T08:25, at: [33.6085, 44.5403], facing: 90, state: formed, frontage_m: 65, depth_m: 6 }
+      - { t: 1854-10-25T10:10, at: [33.6085, 44.5403], facing: 90, state: moving, frontage_m: 65, depth_m: 6 }
+      - { t: 1854-10-25T10:25, at: [33.6225, 44.5403], facing: 90, state: formed, frontage_m: 65, depth_m: 6 }
+      - { t: 1854-10-25T11:10, at: [33.6225, 44.5403], facing: 90, state: moving, frontage_m: 65, depth_m: 6 }
+      - { t: 1854-10-25T11:12, at: [33.6262, 44.5403], facing: 90, state: moving, frontage_m: 65, depth_m: 6 }
+      - { t: 1854-10-25T11:14, at: [33.6320, 44.5403], facing: 90, state: moving, frontage_m: 65, depth_m: 6 }
+      - { t: 1854-10-25T11:15, at: [33.6351, 44.5403], facing: 90, state: moving, frontage_m: 65, depth_m: 6 }
+      - { t: 1854-10-25T11:16, at: [33.6410, 44.5403], facing: 90, state: moving, frontage_m: 65, depth_m: 8 }
+      - { t: 1854-10-25T11:17, at: [33.6468, 44.5403], facing: 90, state: engaged, frontage_m: 65, depth_m: 10 }
+      - { t: 1854-10-25T11:21, at: [33.6495, 44.5403], facing: 90, state: engaged, frontage_m: 50, depth_m: 15 }
+      - { t: 1854-10-25T11:23, at: [33.6485, 44.5403], facing: 270, state: routed, frontage_m: 45, depth_m: 20 }
+      - { t: 1854-10-25T11:26, at: [33.6410, 44.5403], facing: 270, state: routed, frontage_m: 45, depth_m: 20 }
+      - { t: 1854-10-25T11:30, at: [33.6330, 44.5403], facing: 270, state: routed, frontage_m: 40, depth_m: 20 }
+      - { t: 1854-10-25T11:36, at: [33.6235, 44.5403], facing: 90, state: formed, frontage_m: 25, depth_m: 6, strength: 61, note: "About 61 of the 130 who went in came back (Russell's count)" }
+  - id: al-11h
+    side: allies
+    name: "11th Hussars (Douglas)"
+    short: "11th Hussars"
+    type: cavalry
+    echelon: regiment
+    strength: 110
+    track:
+      - { t: 1854-10-25T05:00, at: [33.6045, 44.5287], facing: 45, state: formed, frontage_m: 55, depth_m: 20, strength: 110 }
+      - { t: 1854-10-25T05:50, at: [33.6045, 44.5287], facing: 45, state: moving, frontage_m: 55, depth_m: 20 }
+      - { t: 1854-10-25T06:00, at: [33.6160, 44.5278], facing: 50, state: formed, frontage_m: 55, depth_m: 10 }
+      - { t: 1854-10-25T08:05, at: [33.6160, 44.5278], facing: 290, state: moving, frontage_m: 30, depth_m: 60 }
+      - { t: 1854-10-25T08:25, at: [33.6085, 44.5421], facing: 90, state: formed, frontage_m: 55, depth_m: 6 }
+      - { t: 1854-10-25T10:10, at: [33.6085, 44.5421], facing: 90, state: moving, frontage_m: 55, depth_m: 6 }
+      - { t: 1854-10-25T10:25, at: [33.6207, 44.5424], facing: 90, state: formed, frontage_m: 55, depth_m: 6 }
+      - { t: 1854-10-25T11:10, at: [33.6207, 44.5424], facing: 90, state: moving, frontage_m: 55, depth_m: 6, note: "Dropped back at Lucan's order from the left of the first line to support the 17th" }
+      - { t: 1854-10-25T11:13, at: [33.6265, 44.5424], facing: 90, state: moving, frontage_m: 55, depth_m: 6 }
+      - { t: 1854-10-25T11:16, at: [33.6359, 44.5425], facing: 90, state: moving, frontage_m: 55, depth_m: 6 }
+      - { t: 1854-10-25T11:18, at: [33.6470, 44.5430], facing: 80, state: engaged, frontage_m: 55, depth_m: 8, note: "Past the north end of the battery" }
+      - { t: 1854-10-25T11:21, at: [33.6555, 44.5455], facing: 60, state: engaged, frontage_m: 45, depth_m: 12, note: "Pursues the broken Russian horse to the mouth of the gorge by the aqueduct (Kinglake)" }
+      - { t: 1854-10-25T11:24, at: [33.6528, 44.5444], facing: 250, state: moving, frontage_m: 40, depth_m: 12, note: "Turns back with the 4th Light Dragoons, about 100 sabres under Paget and Douglas" }
+      - { t: 1854-10-25T11:27, at: [33.6440, 44.5420], facing: 260, state: routed, frontage_m: 35, depth_m: 15 }
+      - { t: 1854-10-25T11:29, at: [33.6380, 44.5412], facing: 260, state: engaged, frontage_m: 35, depth_m: 15, note: "Cuts its way past the lancers across its path" }
+      - { t: 1854-10-25T11:33, at: [33.6300, 44.5415], facing: 270, state: routed, frontage_m: 30, depth_m: 15 }
+      - { t: 1854-10-25T11:40, at: [33.6210, 44.5420], facing: 90, state: formed, frontage_m: 25, depth_m: 6, strength: 25, note: "About 25 of 110 came back (Russell's count)" }
+  - id: al-4ld
+    side: allies
+    name: "4th Light Dragoons (Paget)"
+    short: "4th LD"
+    type: cavalry
+    echelon: regiment
+    commander: paget
+    strength: 118
+    track:
+      - { t: 1854-10-25T05:00, at: [33.6055, 44.5287], facing: 45, state: formed, frontage_m: 60, depth_m: 20, strength: 118, note: "Mounted before dawn by Lord George Paget, Cardigan being still on his yacht" }
+      - { t: 1854-10-25T05:50, at: [33.6055, 44.5287], facing: 45, state: moving, frontage_m: 60, depth_m: 20 }
+      - { t: 1854-10-25T06:00, at: [33.6170, 44.5278], facing: 50, state: formed, frontage_m: 60, depth_m: 10 }
+      - { t: 1854-10-25T08:05, at: [33.6170, 44.5278], facing: 290, state: moving, frontage_m: 30, depth_m: 60 }
+      - { t: 1854-10-25T08:25, at: [33.6062, 44.5412], facing: 90, state: formed, frontage_m: 60, depth_m: 6 }
+      - { t: 1854-10-25T10:10, at: [33.6062, 44.5412], facing: 90, state: moving, frontage_m: 60, depth_m: 6 }
+      - { t: 1854-10-25T10:25, at: [33.6195, 44.5413], facing: 90, state: formed, frontage_m: 60, depth_m: 6 }
+      - { t: 1854-10-25T11:10, at: [33.6195, 44.5413], facing: 90, state: moving, frontage_m: 60, depth_m: 6 }
+      - { t: 1854-10-25T11:13, at: [33.6245, 44.5413], facing: 90, state: moving, frontage_m: 60, depth_m: 6 }
+      - { t: 1854-10-25T11:16, at: [33.6339, 44.5413], facing: 90, state: moving, frontage_m: 60, depth_m: 6 }
+      - { t: 1854-10-25T11:19, at: [33.6478, 44.5418], facing: 90, state: engaged, frontage_m: 60, depth_m: 10, note: "Into the battery, where it fights the gunners and drivers at their pieces" }
+      - { t: 1854-10-25T11:22, at: [33.6550, 44.5450], facing: 70, state: engaged, frontage_m: 50, depth_m: 12, note: "On beyond the guns with the 11th" }
+      - { t: 1854-10-25T11:25, at: [33.6525, 44.5435], facing: 250, state: moving, frontage_m: 45, depth_m: 12 }
+      - { t: 1854-10-25T11:28, at: [33.6445, 44.5412], facing: 260, state: routed, frontage_m: 40, depth_m: 15 }
+      - { t: 1854-10-25T11:30, at: [33.6395, 44.5410], facing: 260, state: engaged, frontage_m: 40, depth_m: 15, note: "Paget calls on his men and they cut through the Russian horse formed across the line of retreat" }
+      - { t: 1854-10-25T11:34, at: [33.6290, 44.5410], facing: 270, state: routed, frontage_m: 35, depth_m: 15 }
+      - { t: 1854-10-25T11:42, at: [33.6205, 44.5410], facing: 90, state: formed, frontage_m: 25, depth_m: 6, strength: 39, note: "About 39 of 118 came back (Russell's count). It had gone in at less than half strength, a troop detached" }
+  - id: al-8h
+    side: allies
+    name: "8th Hussars (Shewell)"
+    short: "8th Hussars"
+    type: cavalry
+    echelon: regiment
+    strength: 104
+    track:
+      - { t: 1854-10-25T05:00, at: [33.6065, 44.5287], facing: 45, state: formed, frontage_m: 52, depth_m: 20, strength: 104 }
+      - { t: 1854-10-25T05:50, at: [33.6065, 44.5287], facing: 45, state: moving, frontage_m: 52, depth_m: 20 }
+      - { t: 1854-10-25T06:00, at: [33.6180, 44.5278], facing: 50, state: formed, frontage_m: 52, depth_m: 10 }
+      - { t: 1854-10-25T08:05, at: [33.6180, 44.5278], facing: 290, state: moving, frontage_m: 30, depth_m: 60 }
+      - { t: 1854-10-25T08:25, at: [33.6062, 44.5401], facing: 90, state: formed, frontage_m: 52, depth_m: 6 }
+      - { t: 1854-10-25T10:10, at: [33.6062, 44.5401], facing: 90, state: moving, frontage_m: 52, depth_m: 6 }
+      - { t: 1854-10-25T10:25, at: [33.6195, 44.5401], facing: 90, state: formed, frontage_m: 52, depth_m: 6 }
+      - { t: 1854-10-25T11:10, at: [33.6195, 44.5401], facing: 90, state: moving, frontage_m: 52, depth_m: 6, note: "Less a troop escorting Raglan" }
+      - { t: 1854-10-25T11:13, at: [33.6245, 44.5401], facing: 90, state: moving, frontage_m: 52, depth_m: 6 }
+      - { t: 1854-10-25T11:16, at: [33.6339, 44.5401], facing: 90, state: moving, frontage_m: 52, depth_m: 6 }
+      - { t: 1854-10-25T11:19, at: [33.6490, 44.5398], facing: 90, state: moving, frontage_m: 42, depth_m: 8, note: "Passes to the right of the battery, halved by the fire but in good order" }
+      - { t: 1854-10-25T11:22, at: [33.6525, 44.5398], facing: 90, state: formed, frontage_m: 37, depth_m: 8 }
+      - { t: 1854-10-25T11:24, at: [33.6520, 44.5398], facing: 270, state: moving, frontage_m: 37, depth_m: 8, note: "Sees lancers forming behind it across the valley and turns" }
+      - { t: 1854-10-25T11:27, at: [33.6385, 44.5398], facing: 270, state: engaged, frontage_m: 37, depth_m: 10, note: "Colonel Shewell, the senior officer there, rides his men straight at the lancers, who give way" }
+      - { t: 1854-10-25T11:30, at: [33.6320, 44.5400], facing: 270, state: routed, frontage_m: 32, depth_m: 15 }
+      - { t: 1854-10-25T11:38, at: [33.6215, 44.5400], facing: 90, state: formed, frontage_m: 25, depth_m: 6, strength: 38, note: "About 38 of 104 came back (Russell's count)" }
+  - id: al-chasseurs
+    side: allies
+    name: "4th Chasseurs d'Afrique (d'Allonville), four squadrons"
+    short: "Chasseurs d'Afrique"
+    type: cavalry
+    echelon: regiment
+    commander: dallonville
+    track:
+      - { t: 1854-10-25T08:30, at: [33.5790, 44.5445], facing: 90, state: moving, frontage_m: 40, depth_m: 100, note: "Down from the plateau with Canrobert's two cavalry regiments" }
+      - { t: 1854-10-25T10:55, at: [33.5880, 44.5440], facing: 90, state: moving, frontage_m: 40, depth_m: 100, note: "Comes down to the plain at 10:55 (Russell)" }
+      - { t: 1854-10-25T11:05, at: [33.6050, 44.5442], facing: 90, state: formed, frontage_m: 160, depth_m: 10, note: "On the left of the Light Brigade at the foot of the Sapouné" }
+      - { t: 1854-10-25T11:12, at: [33.6060, 44.5442], facing: 80, state: moving, frontage_m: 160, depth_m: 10 }
+      - { t: 1854-10-25T11:18, at: [33.6245, 44.5455], facing: 70, state: moving, frontage_m: 160, depth_m: 10, note: "In open order up the scrubby slopes against the guns on the Fedioukine Heights" }
+      - { t: 1854-10-25T11:20, at: [33.6290, 44.5462], facing: 60, state: engaged, frontage_m: 140, depth_m: 15, note: "Abdelal's two squadrons ride in among the gunners, Champeron's two in support; the guns are taken back" }
+      - { t: 1854-10-25T11:24, at: [33.6270, 44.5458], facing: 250, state: moving, frontage_m: 140, depth_m: 15, note: "Recalled by General Morris as Russian infantry come forward" }
+      - { t: 1854-10-25T11:32, at: [33.6075, 44.5442], facing: 90, state: formed, frontage_m: 140, depth_m: 10, note: "Losses: 10 killed, 2 of them officers, and 28 wounded (Kinglake); Russell says 50 of 200" }
+  - id: al-vinoy
+    side: allies
+    name: "Vinoy's brigade (French 1st Division)"
+    short: "Vinoy"
+    type: infantry
+    echelon: brigade
+    track:
+      - { t: 1854-10-25T08:30, at: [33.5790, 44.5370], facing: 120, state: moving, frontage_m: 80, depth_m: 300 }
+      - { t: 1854-10-25T09:45, at: [33.5880, 44.5320], facing: 90, state: formed, frontage_m: 400, depth_m: 60, note: "Brought down to the foot of the heights by Bosquet and Canrobert" }
+      - { t: 1854-10-25T09:55, at: [33.5880, 44.5320], facing: 180, state: moving, frontage_m: 80, depth_m: 300 }
+      - { t: 1854-10-25T10:12, at: [33.5868, 44.5270], facing: 185, state: moving, frontage_m: 80, depth_m: 300 }
+      - { t: 1854-10-25T10:20, at: [33.5850, 44.5240], facing: 120, state: moving, frontage_m: 80, depth_m: 300 }
+      - { t: 1854-10-25T10:30, at: [33.5925, 44.5215], facing: 60, state: formed, frontage_m: 400, depth_m: 60, note: "Pushed forward for a time to near the gorge of Kadikoi (Kinglake)" }
+      - { t: 1854-10-25T12:10, at: [33.5925, 44.5215], facing: 60, state: moving, frontage_m: 400, depth_m: 60 }
+      - { t: 1854-10-25T12:15, at: [33.5925, 44.5215], facing: 300, state: moving, frontage_m: 80, depth_m: 300 }
+      - { t: 1854-10-25T12:22, at: [33.5850, 44.5240], facing: 340, state: moving, frontage_m: 80, depth_m: 300 }
+      - { t: 1854-10-25T12:30, at: [33.5880, 44.5320], facing: 90, state: formed, frontage_m: 400, depth_m: 60 }
+  - id: al-espinasse
+    side: allies
+    name: "Espinasse's brigade (French 1st Division)"
+    short: "Espinasse"
+    type: infantry
+    echelon: brigade
+    track:
+      - { t: 1854-10-25T08:45, at: [33.5800, 44.5420], facing: 100, state: moving, frontage_m: 80, depth_m: 300 }
+      - { t: 1854-10-25T10:00, at: [33.5915, 44.5410], facing: 90, state: formed, frontage_m: 400, depth_m: 60, note: "At the foot of the Sapouné, covering the head of the North Valley" }
+  - id: al-guards
+    side: allies
+    name: "Guards Brigade (1st Division)"
+    short: "Guards"
+    type: infantry
+    echelon: brigade
+    track:
+      - { t: 1854-10-25T08:20, at: [33.5650, 44.5300], facing: 100, state: moving, frontage_m: 60, depth_m: 300, note: "Ordered down from the plateau by the Col once the redoubts have fallen" }
+      - { t: 1854-10-25T10:00, at: [33.5820, 44.5245], facing: 90, state: moving, frontage_m: 60, depth_m: 300, note: "Seen moving towards the plain at ten (Russell)" }
+      - { t: 1854-10-25T10:20, at: [33.5918, 44.5258], facing: 40, state: formed, frontage_m: 300, depth_m: 40 }
+      - { t: 1854-10-25T16:00, at: [33.5918, 44.5258], facing: 40, state: moving, frontage_m: 300, depth_m: 40 }
+      - { t: 1854-10-25T16:40, at: [33.5680, 44.5285], facing: 260, state: moving, frontage_m: 60, depth_m: 300, note: "Back to its camp on the plateau at the close of the day (Raglan)" }
+  - id: al-highland
+    side: allies
+    name: "Highland Brigade, 42nd and 79th (1st Division)"
+    short: "Highlanders"
+    type: infantry
+    echelon: brigade
+    track:
+      - { t: 1854-10-25T08:25, at: [33.5645, 44.5292], facing: 100, state: moving, frontage_m: 60, depth_m: 250 }
+      - { t: 1854-10-25T10:05, at: [33.5815, 44.5230], facing: 90, state: moving, frontage_m: 60, depth_m: 250 }
+      - { t: 1854-10-25T10:25, at: [33.5948, 44.5246], facing: 30, state: formed, frontage_m: 250, depth_m: 40, note: "Stays in the valley with the 93rd after the battle" }
+  - id: al-4div
+    side: allies
+    name: "4th Division (Cathcart)"
+    short: "4th Division"
+    type: infantry
+    echelon: division
+    commander: cathcart
+    track:
+      - { t: 1854-10-25T09:00, at: [33.5650, 44.5310], facing: 100, state: moving, frontage_m: 60, depth_m: 400, note: "Sets out late: Cathcart first refuses to move his tired men ('Quite impossible, sir')" }
+      - { t: 1854-10-25T10:40, at: [33.5975, 44.5322], facing: 80, state: formed, frontage_m: 400, depth_m: 60, note: "In position in front of Balaclava at 10:40 (Russell)" }
+      - { t: 1854-10-25T10:50, at: [33.5975, 44.5322], facing: 80, state: moving, frontage_m: 400, depth_m: 60, note: "Ordered by Airey to retake the redoubts" }
+      - { t: 1854-10-25T11:05, at: [33.6060, 44.5345], facing: 80, state: moving, frontage_m: 400, depth_m: 60, note: "Leaves troops in No. 6 and No. 5" }
+      - { t: 1854-10-25T11:30, at: [33.6162, 44.5333], facing: 80, state: formed, frontage_m: 450, depth_m: 50, note: "Halts by No. 4 in two lines and sends riflemen towards the Arabtabia; Cathcart will go no further, as the works would have to be given up after dark" }
+      - { t: 1854-10-25T11:40, at: [33.6162, 44.5333], facing: 80, state: engaged, frontage_m: 450, depth_m: 50, note: "Skirmishing and gunfire with the Russians on the Causeway Heights" }
+      - { t: 1854-10-25T13:15, at: [33.6162, 44.5333], facing: 80, state: formed, frontage_m: 450, depth_m: 50 }
+      - { t: 1854-10-25T16:20, at: [33.6162, 44.5333], facing: 260, state: moving, frontage_m: 80, depth_m: 400 }
+      - { t: 1854-10-25T17:00, at: [33.5800, 44.5280], facing: 260, state: moving, frontage_m: 80, depth_m: 400, note: "Returns to its camp on the plateau (Raglan)" }
+people:
+  - id: raglan
+    name: Lord Raglan
+    role: Commander of the British army; watches from the edge of the Sapouné Heights, about 200 m above the plain
+    side: allies
+    track:
+      - { t: 1854-10-25T07:45, at: [33.5830, 44.5465] }
+    events:
+      - { t: 1854-10-25T07:45, kind: arrives, text: "Rides up to the edge of the heights above the Col, where Canrobert joins him. From here he sees the whole plain, as the commanders below cannot." }
+      - { t: 1854-10-25T08:00, kind: command, text: "First order: 'Cavalry to take ground to left of second line of redoubts occupied by Turks.' He orders the 1st and 4th Divisions down from the plateau, two hours' march away." }
+      - { t: 1854-10-25T08:30, kind: command, text: "Second order: 'Eight squadrons of Heavy Dragoons to be detached towards Balaclava to support the Turks who are wavering.'" }
+      - { t: 1854-10-25T10:00, kind: command, text: "Third order: 'Cavalry to advance and take advantage of any opportunity to recover the heights. They will be supported by the infantry which have been ordered advance on two fronts.'" }
+      - { t: 1854-10-25T10:45, kind: command, text: "Fourth order, written by Airey, as the Russians seem about to carry off the captured guns from the redoubts: 'Lord Raglan wishes the cavalry to advance rapidly to the front, follow the enemy, and try to prevent the enemy carrying away the guns. Troop of horse-artillery may accompany. French cavalry is on your left. Immediate.' He gives it to Nolan." }
+  - id: nolan
+    name: Captain Louis Nolan
+    role: Aide-de-camp to General Airey, Raglan's quartermaster-general; a cavalry enthusiast who despised Lucan's caution
+    side: allies
+    track:
+      - { t: 1854-10-25T07:45, at: [33.5836, 44.5462] }
+      - { t: 1854-10-25T10:45, at: [33.5836, 44.5462] }
+      - { t: 1854-10-25T10:55, at: [33.6195, 44.5395] }
+      - { t: 1854-10-25T11:03, at: [33.6205, 44.5412] }
+      - { t: 1854-10-25T11:05, with: al-17l }
+      - { t: 1854-10-25T11:10, with: al-17l }
+      - { t: 1854-10-25T11:11, at: [33.6248, 44.5408] }
+    events:
+      - { t: 1854-10-25T10:45, kind: action, text: "Carries the fourth order down the steep face of the heights at a gallop. As he leaves, Raglan calls after him: 'Tell Lord Lucan the cavalry is to attack immediately' (English Wikipedia)." }
+      - { t: 1854-10-25T10:55, kind: action, text: "Lucan asks what guns are meant: from the valley floor he can see none being carried off. Nolan answers, 'There, my lord, is your enemy; there are your guns,' with a sweep of the arm towards the far end of the valley, or so Lucan remembered it." }
+      - { t: 1854-10-25T11:05, kind: action, text: "Gets leave to ride with the 17th Lancers, beside his friend Morris." }
+      - { t: 1854-10-25T11:11, kind: killed, at: [33.6248, 44.5408], text: "Within the first few hundred yards he gallops out across Cardigan's front, shouting and waving his sword, perhaps to turn the brigade towards the Causeway Heights. A shell fragment hits him full in the chest; his horse carries him back through the 13th Light Dragoons." }
+  - id: lucan
+    name: Lord Lucan
+    role: Lieutenant-general, commands the Cavalry Division
+    side: allies
+    track:
+      - { t: 1854-10-25T05:00, at: [33.6035, 44.5272] }
+      - { t: 1854-10-25T05:30, at: [33.6343, 44.5225] }
+      - { t: 1854-10-25T06:00, with: al-greys }
+      - { t: 1854-10-25T06:50, at: [33.5995, 44.5222] }
+      - { t: 1854-10-25T07:15, with: al-greys }
+      - { t: 1854-10-25T10:25, at: [33.6195, 44.5395] }
+      - { t: 1854-10-25T11:00, at: [33.6230, 44.5409] }
+      - { t: 1854-10-25T11:06, at: [33.6195, 44.5395] }
+      - { t: 1854-10-25T11:10, with: al-greys }
+    events:
+      - { t: 1854-10-25T05:30, kind: action, text: "At first light, riding out with his staff and Lord George Paget, he sees two flags flying on Canrobert's Hill, the signal that the enemy is coming; the fort fires one of its guns." }
+      - { t: 1854-10-25T06:50, kind: action, text: "Confers with Campbell at Kadikoi; moves the Heavy Brigade forward and back to keep up the Turks' spirits." }
+      - { t: 1854-10-25T10:55, kind: command, text: "Receives the fourth order from Nolan. The order speaks of guns being carried away; from where he is, the only guns in sight are the Russian battery at the end of the North Valley." }
+      - { t: 1854-10-25T11:00, kind: command, text: "Rides alone to Cardigan and tells him to advance down the valley. Cardigan points out the battery in front and the batteries and riflemen on both flanks; Lucan answers that Lord Raglan will have it and they have no choice but to obey (English Wikipedia)." }
+      - { t: 1854-10-25T11:16, kind: wounded, at: [33.6285, 44.5398], text: "Leading the Heavy Brigade behind the Light, he is hit in the leg by a musket ball and his horse is struck twice; his aide-de-camp Charteris falls dead beside him. He halts the Heavies." }
+  - id: cardigan
+    name: Lord Cardigan
+    role: Major-general, commands the Light Brigade; Lucan's brother-in-law, and on bad terms with him
+    side: allies
+    track:
+      - { t: 1854-10-25T07:15, at: [33.5975, 44.4995] }
+      - { t: 1854-10-25T07:45, with: al-13ld }
+      - { t: 1854-10-25T10:25, at: [33.6233, 44.5409] }
+      - { t: 1854-10-25T11:10, at: [33.6233, 44.5409] }
+      - { t: 1854-10-25T11:12, at: [33.6272, 44.5409] }
+      - { t: 1854-10-25T11:15, at: [33.6365, 44.5409] }
+      - { t: 1854-10-25T11:17, at: [33.6478, 44.5409] }
+      - { t: 1854-10-25T11:19, at: [33.6510, 44.5409] }
+      - { t: 1854-10-25T11:21, at: [33.6505, 44.5406] }
+      - { t: 1854-10-25T11:30, at: [33.6262, 44.5408] }
+      - { t: 1854-10-25T11:36, at: [33.6240, 44.5406] }
+      - { t: 1854-10-25T11:40, with: al-13ld }
+    events:
+      - { t: 1854-10-25T07:45, kind: arrives, text: "Comes up from his yacht in Balaclava harbour, where he sleeps." }
+      - { t: 1854-10-25T11:10, kind: command, text: "Leads the brigade off, alone, two horses' lengths ahead of his staff and five ahead of the centre of his first line, holding the pace down to a trot (Kinglake)." }
+      - { t: 1854-10-25T11:17, kind: action, text: "Rides into the battery through the smoke of its last discharge, among the first in." }
+      - { t: 1854-10-25T11:21, kind: action, text: "Beyond the guns, finding himself alone and nearly surrounded by Cossacks, and with a lance thrust through his clothes (Russell), he turns and rides back up the valley, among the first to return. He reckoned the whole affair at twenty minutes: eight to go, four fighting, eight back (Kinglake)." }
+      - { t: 1854-10-25T16:00, kind: leaves, text: "Goes back to his yacht and dines on board (English Wikipedia)." }
+  - id: scarlett
+    name: Brigadier-General James Scarlett
+    role: Commands the Heavy Brigade; 55 years old and with no experience of war, guided by two officers who had it
+    side: allies
+    track:
+      - { t: 1854-10-25T05:00, with: al-greys }
+    events:
+      - { t: 1854-10-25T09:17, kind: command, text: "Seeing the Russian mass on the slope above him, he wheels his squadrons into line and, without waiting to dress them, sounds the charge." }
+      - { t: 1854-10-25T09:20, kind: action, text: "Rides at the head of the 'three hundred', with his aide-de-camp Elliot, into the Russian mass, and fights his way through it." }
+  - id: campbell
+    name: Sir Colin Campbell
+    role: Major-general, commands the defence of Balaclava and the 93rd Highlanders' brigade
+    side: allies
+    track:
+      - { t: 1854-10-25T05:00, with: al-93rd }
+    events:
+      - { t: 1854-10-25T09:05, kind: command, text: "Riding down the line: 'Remember there is no retreat from here, men! You must die where you stand!' (Kinglake)" }
+      - { t: 1854-10-25T09:09, kind: action, text: "When some of the Highlanders start forward to charge: 'Ninety-third! damn all that eagerness!' (Kinglake)" }
+  - id: morris
+    name: Captain William Morris
+    role: Commands the 17th Lancers; one of the few cavalry officers present who had seen war (in India)
+    side: allies
+    track:
+      - { t: 1854-10-25T05:00, with: al-17l }
+      - { t: 1854-10-25T11:20, at: [33.6495, 44.5414] }
+      - { t: 1854-10-25T11:27, at: [33.6460, 44.5412] }
+      - { t: 1854-10-25T11:45, at: [33.6250, 44.5407] }
+    events:
+      - { t: 1854-10-25T09:30, kind: action, text: "As the Russian horse goes back past the Light Brigade after the Heavy Brigade's charge, he begs Cardigan to attack: 'My God, my God, what a chance we are losing!' (English Wikipedia)." }
+      - { t: 1854-10-25T11:20, kind: captured, at: [33.6495, 44.5414], text: "Beyond the guns he runs a Russian officer through, is surrounded, cut about the head by sabre and lance, and taken prisoner." }
+      - { t: 1854-10-25T11:27, kind: action, text: "Escapes, catches a loose horse, loses it, and struggles on foot up the valley." }
+      - { t: 1854-10-25T11:45, kind: wounded, at: [33.6250, 44.5407], text: "Worn out, he lies down beside the body of his friend Nolan and loses consciousness. He wakes in a British hospital tent, three deep head wounds, a split arm and broken ribs, and lives (Kinglake)." }
+  - id: paget
+    name: Lord George Paget
+    role: Commands the 4th Light Dragoons and the Light Brigade's third line
+    side: allies
+    track:
+      - { t: 1854-10-25T05:00, with: al-4ld }
+      - { t: 1854-10-25T05:30, at: [33.6346, 44.5226] }
+      - { t: 1854-10-25T05:50, with: al-4ld }
+    events:
+      - { t: 1854-10-25T05:30, kind: action, text: "With Lucan at Canrobert's Hill when the signal is seen; gallops back to the camp and mounts the Light Brigade himself, Cardigan being still on his yacht (Kinglake)." }
+      - { t: 1854-10-25T11:22, kind: action, text: "With Douglas of the 11th and about 100 sabres he goes on beyond the guns after the Russian horse." }
+      - { t: 1854-10-25T11:30, kind: action, text: "Finding Russian cavalry formed across the way back, he calls on his men to stand by him, and they cut their way through." }
+  - id: dallonville
+    name: General d'Allonville
+    role: Commands the French cavalry brigade, the 1st and 4th Chasseurs d'Afrique
+    side: allies
+    track:
+      - { t: 1854-10-25T08:30, with: al-chasseurs }
+    events:
+      - { t: 1854-10-25T11:18, kind: action, text: "Sends the 4th Chasseurs d'Afrique up the Fedioukine slopes against the guns firing into the Light Brigade's left flank: two squadrons under Major Abdelal in front, two under Colonel Champeron in support." }
+  - id: bosquet
+    name: General Pierre Bosquet
+    role: Commands the French corps of observation on the heights
+    side: allies
+    track:
+      - { t: 1854-10-25T08:15, at: [33.5850, 44.5455] }
+    events:
+      - { t: 1854-10-25T08:15, kind: arrives, text: "Rides to the edge of the heights soon after eight (Russell) and sends Vinoy's and Espinasse's brigades and d'Allonville's cavalry down to the plain." }
+      - { t: 1854-10-25T11:15, kind: action, text: "Watching the Light Brigade go down the valley: 'C'est magnifique, mais ce n'est pas la guerre' (it is magnificent, but it is not war), said to the MP Layard beside him (Kinglake)." }
+  - id: cathcart
+    name: Sir George Cathcart
+    role: Lieutenant-general, commands the 4th Division
+    side: allies
+    track:
+      - { t: 1854-10-25T09:00, with: al-4div }
+    events:
+      - { t: 1854-10-25T09:00, kind: action, text: "First answers Raglan's order to march with 'Quite impossible, sir, for the 4th Division to move', his men having just come off a night in the trenches; he goes in the end, late (Kinglake)." }
+      - { t: 1854-10-25T11:30, kind: command, text: "Halts by No. 4 and will not go on to the Arabtabia: the works would only have to be given up after dark." }
+  - id: liprandi
+    name: General Pavel Liprandi
+    role: Lieutenant-general, commands the Russian Chorgun detachment (drawn with the Azov regiment, whose attack opened the battle; where he stood is not recorded)
+    side: russians
+    track:
+      - { t: 1854-10-25T05:00, with: ru-azov }
+    events:
+      - { t: 1854-10-25T05:00, kind: command, text: "Sets out from Chorgun at five in the morning by two defiles, to take the redoubts and threaten the British base at Balaclava." }
+      - { t: 1854-10-25T08:15, kind: command, text: "Has No. 4 razed as too far forward, its guns spiked and thrown down the slope; holds Nos. 1-3 with the captured guns." }
+      - { t: 1854-10-25T12:30, kind: command, text: "Brings the Odessa regiment back to the Arabtabia and holds the line of the three redoubts, eight battalions strong, for the night." }
+  - id: ryzhov
+    name: General Ivan Ryzhov
+    role: Lieutenant-general, commands the Russian cavalry
+    side: russians
+    track:
+      - { t: 1854-10-25T05:00, with: ru-kiev }
+    events:
+      - { t: 1854-10-25T08:50, kind: command, text: "Takes his cavalry over the Causeway Heights between Nos. 3 and 4 towards the British cavalry camp, 'about a mile to cover' at a quick trot." }
+      - { t: 1854-10-25T09:55, kind: action, text: "Re-forms his cavalry in two lines across the whole width of the North Valley, behind the Don battery." }
+  - id: semyakin
+    name: Major-General Konstantin Semyakin
+    role: Commands the Russian centre column that storms Canrobert's Hill
+    side: russians
+    track:
+      - { t: 1854-10-25T05:00, with: ru-azov }
+    events:
+      - { t: 1854-10-25T07:00, kind: command, text: "Leads the Azov regiment up Canrobert's Hill, three battalions in two lines of company columns behind a screen of riflemen." }
+  - id: obolensky
+    name: Colonel Prince Obolensky
+    role: Commands the Don Cossack Battery No. 3 at the end of the North Valley
+    side: russians
+    track:
+      - { t: 1854-10-25T05:00, with: ru-don-battery }
+    events:
+      - { t: 1854-10-25T11:17, kind: action, text: "His battery fires its last round of canister at close range; the Light Brigade's first line rides in among the guns and cuts down the gunners." }
+moments:
+  - t: 1854-10-25T05:00
+    title: Liprandi marches from Chorgun
+    body:
+      - In the dark, at five in the morning, the Russian Chorgun detachment sets out from its camp by the Chernaya in two columns, for half an hour in complete silence. Its aim is the line of small redoubts the Turks hold on the Causeway Heights, and beyond them Kadikoi and Balaclava, the harbour on which the whole British army besieging Sevastopol depends.
+      - Russia still used the Julian calendar, so Russian accounts date the battle 13 October. Times here are local, as the eyewitnesses gave them; they disagree by half an hour or more, and some say so in the moments that follow.
+    facts:
+      - ["Russians", "17 battalions, 20 squadrons, 10 sotnias of Cossacks and 64 guns under Liprandi (Bogdanovich, Kinglake): up to 16,000 men (Russian Wikipedia) or 20,500 (Todleben); with Zhabokritsky's detachment, about 25 battalions and 78 guns"]
+      - ["Allies in the plain", "Six redoubts, four of them armed with 7 to 11 iron 12-pounders (7 by Raglan, 9 by Kinglake, 11 by Todleben), held by Ottoman troops; about 550 men of the 93rd Highlanders, 100 invalids and a battery at Kadikoi; 1,200 Marines on the heights; Lucan's cavalry, some 1,500 sabres"]
+  - t: 1854-10-25T06:00
+    title: The flags on Canrobert's Hill
+    view: { center: [33.636, 44.5265], size_km: [4.2, 2.8] }
+    body:
+      - At first light Lord Lucan and his staff, riding out as every morning, see two flags flying on Canrobert's Hill, the signal that the enemy is advancing; the fort fires a gun. Lord George Paget gallops back and mounts the Light Brigade. Gribbe's column drives the Turkish picket from Kamara and puts its guns on the ridge above, higher than the redoubt.
+      - The first guns fire at about six (English Wikipedia); Lucan put the first shots of his horse artillery at half past six, and Campbell the Russian advance at about seven.
+  - t: 1854-10-25T07:00
+    title: The storm of Canrobert's Hill
+    view: { center: [33.634, 44.526], size_km: [3.2, 2.1] }
+    body:
+      - For about an hour the Russian guns pound Canrobert's Hill and No. 2. Maude's troop of horse artillery and Barker's battery answer from the Causeway Heights until they run short of ammunition; Maude is badly wounded. The Turks in the redoubt hold on with no help from the allies. Then Semyakin leads the Azov regiment up the hill in two lines of company columns behind a screen of riflemen.
+      - Raglan's headquarters hears of the attack at about seven, and he rides to the edge of the Sapouné Heights.
+  - t: 1854-10-25T07:30
+    title: The redoubts fall
+    view: { center: [33.625, 44.527], size_km: [4.2, 2.8] }
+    body:
+      - At half past seven the Azov regiment plants its flags on Canrobert's Hill. Of the 500 to 600 Turks in it, about 170 are killed; the one British artilleryman in it spikes the guns. The garrisons of Nos. 2, 3 and 4 leave their works, their guns spiked, and stream back across the South Valley to Kadikoi. By eight the Russians hold Nos. 1 to 3; No. 4, too far forward, they raze.
+      - The Turks were blamed for running. Russell wrote that they 'bolted', though he later admitted their treatment had been unfair; Kinglake notes that they had held the main work for an hour against overwhelming odds. Which Ottoman units they were is not recorded in the sources used here.
+    facts:
+      - ["Guns lost", "7 iron 12-pounders carried off (Kinglake), of 7 to 11 in the works"]
+  - t: 1854-10-25T08:00
+    title: Raglan's first order
+    view: { center: [33.614, 44.532], size_km: [5.0, 3.3] }
+    body:
+      - From the heights 200 m above the plain Raglan can see the whole field; Lucan, on the valley floor, cannot. Raglan's first order moves the cavalry back to the west end, out of harm's way. He orders the 1st and 4th Divisions down from the plateau, two hours away; Cathcart at first refuses to move his tired men. Bosquet sends two French brigades and the Chasseurs d'Afrique down to the foot of the heights.
+  - t: 1854-10-25T08:30
+    title: Eight squadrons to Balaclava
+    view: { center: [33.608, 44.531], size_km: [3.0, 2.0] }
+    body:
+      - Seeing Russian cavalry gathering beyond the redoubts and the Turks wavering at Kadikoi, Raglan sends a second order. Scarlett leads eight squadrons of the Heavy Brigade back across the west end of the Causeway Heights and towards Balaclava along the South Valley.
+  - t: 1854-10-25T08:50
+    title: Ryzhov's cavalry crosses the Causeway Heights
+    view: { center: [33.612, 44.53], size_km: [3.0, 2.0] }
+    body:
+      - The Russian hussars and Cossacks come over the ridge between No. 3 and No. 4 at a quick trot, towards the British cavalry camp. A smaller body breaks off south towards Kadikoi and the 93rd.
+    facts:
+      - ["Russian cavalry", "2,000 to 3,000 (English Wikipedia); 3,400 at the start (Kinglake), 2,500 (Todleben); 16 squadrons of hussars and 9 sotnias of Cossacks, with horse batteries"]
+  - t: 1854-10-25T09:08
+    title: The thin red line
+    view: { center: [33.6025, 44.525], size_km: [1.6, 1.05] }
+    body:
+      - Campbell has the 93rd lying behind its hillock. As the Russian horse comes on he brings it up onto the crest and forms it in line two deep, with the invalids on its left and Turks on both flanks. 'Remember there is no retreat from here, men! You must die where you stand!' The Turks fire a volley and most of them break for the harbour. The Highlanders fire at long range; the horsemen wheel to their left to turn the line, the grenadier company wheels to meet them, and they draw off under the fire of the guns.
+      - Russell, watching from the heights, saw only 'that thin red streak topped with a line of steel'; it became 'the thin red line'. Who the horsemen were is disputed (Ingermanland hussars, Ural Cossacks or other Cossacks), and so are the ranges of the volleys (800 and 500 yards, or 600 and 150). It was over in about five minutes.
+    facts:
+      - ["93rd Highlanders", "about 550, with 100 invalids and some Guardsmen"]
+      - ["Russian horse", "four squadrons (Kinglake), about 400 men (Campbell)"]
+  - t: 1854-10-25T09:17
+    title: The charge of the Heavy Brigade
+    view: { center: [33.6095, 44.5305], size_km: [1.6, 1.05] }
+    body:
+      - "Marching across the South Valley, Scarlett sees the Russian mass halted on the slope above him, some 400 yards off. He wheels his squadrons into line and, without waiting to dress them, charges uphill: the Greys and the Inniskillings first, the 5th Dragoon Guards behind, then the 4th Dragoon Guards into the Russian flank and the Royals on their own initiative. For about ten minutes the two forces hack at each other almost at a standstill; then the Russians break and go back over the ridge."
+      - "The Light Brigade, 500 yards away, does not move: Cardigan held that he had been ordered to stay where he was."
+    facts:
+      - ["Heavy Brigade", "500-600, the first three squadrons fewer than 300 (Kinglake); about 800 (National Army Museum)"]
+      - ["Losses", "British 10 killed, 98 wounded (English Wikipedia); Russian 40-50 killed and over 200 wounded"]
+  - t: 1854-10-25T09:45
+    title: The pause
+    view: { center: [33.63, 44.541], size_km: [5.2, 3.4] }
+    body:
+      - The Russian cavalry re-forms in two lines across the east end of the North Valley, behind the eight guns of the 3rd Don Cossack Battery. Liprandi's infantry and guns hold the captured redoubts on the Causeway Heights; Zhabokritsky's detachment comes up on the Fedioukine Heights with guns on its slopes. The North Valley is now closed on three sides. For more than an hour there is little fighting.
+  - t: 1854-10-25T10:00
+    title: The third order
+    view: { center: [33.615, 44.537], size_km: [3.6, 2.4] }
+    body:
+      - Raglan wants the cavalry to retake the Causeway Heights. His third order says the infantry 'have been ordered advance on two fronts'. Lucan reads it as an order to advance once the infantry comes up, moves the Light Brigade to the head of the North Valley with the Heavies behind it, and waits. The 1st Division is seen coming down at ten; the 4th takes up its position at 10:40.
+  - t: 1854-10-25T10:45
+    title: The fourth order
+    view: { center: [33.602, 44.542], size_km: [4.2, 2.8] }
+    body:
+      - Through his glass Raglan sees Russian artillery horses brought up to the redoubts, as if to carry off the captured British guns. Airey writes the fourth order on a scrap of paper, and Captain Nolan, the best horseman on the staff, gallops down the face of the heights with it.
+  - t: 1854-10-25T10:55
+    title: '"There are your guns"'
+    view: { center: [33.621, 44.5405], size_km: [2.2, 1.45] }
+    body:
+      - "Lucan, on the valley floor, cannot see the redoubt guns, and asks what guns are meant. Nolan, by Lucan's account, flung out his arm: 'There, my lord, is your enemy; there are your guns.' Lucan rides to Cardigan and orders him down the valley. Cardigan points out the battery in front and the guns and riflemen on both flanks; Lucan answers that Raglan will have it. The Chasseurs d'Afrique come down to the plain on the brigade's left."
+  - t: 1854-10-25T11:10
+    title: The charge of the Light Brigade
+    view: { center: [33.634, 44.542], size_km: [3.6, 2.4] }
+    body:
+      - Cardigan leads the brigade off at a trot, straight down the North Valley towards the Russian battery a mile and a quarter away. Within a few hundred yards Nolan gallops out across his front, shouting and pointing, perhaps to turn the brigade towards the Causeway Heights, and is killed by a shell fragment, the first man to die.
+      - Russell gives 11:10 for the start; other versions give 11:00.
+    facts:
+      - ["Light Brigade", "673 horsemen (Kinglake); 697 (English Wikipedia); 607 in Russell's count by regiment"]
+      - ["Distance to the guns", "about a mile and a quarter (Kinglake), about 2 km on this map; 'three-quarters of a mile' (Cardigan); a mile and a half (Russell)"]
+  - t: 1854-10-25T11:14
+    title: Fire from three sides
+    view: { center: [33.636, 44.542], size_km: [3.6, 2.4] }
+    body:
+      - The guns on the Fedioukine Heights, the guns and riflemen on the Causeway Heights and the battery in front all open on the brigade. Men and horses go down; the lines close in and keep their dressing; in the first line the pace quickens in spite of Cardigan. For the last 250 yards they gallop into the battery's canister.
+  - t: 1854-10-25T11:17
+    title: Into the guns
+    view: { center: [33.647, 44.5425], size_km: [1.8, 1.2] }
+    body:
+      - About half of the first line reaches the battery and rides in among the guns, cutting down the gunners. The 11th Hussars pass its north end, the 4th Light Dragoons fight the gunners at their pieces, and the 8th Hussars pass to the right. The Ural Cossacks in front of the Russian cavalry are overthrown and sweep the hussars back in panic to the aqueduct and its bridge.
+  - t: 1854-10-25T11:20
+    title: The Chasseurs d'Afrique
+    view: { center: [33.633, 44.544], size_km: [2.6, 1.7] }
+    body:
+      - On the left, the 4th Chasseurs d'Afrique charge up the scrubby Fedioukine slopes in open order and ride in among the gunners firing into the valley. The guns are taken back, and two Vladimir battalions coming on with the bayonet make the French withdraw; but those guns are silent while the Light Brigade comes back.
+    facts:
+      - ["French losses", "10 killed, 2 of them officers, and 28 wounded (Kinglake); 50 of 200 (Russell)"]
+  - t: 1854-10-25T11:25
+    title: The way back
+    view: { center: [33.638, 44.5415], size_km: [3.0, 2.0] }
+    body:
+      - With no support near, the survivors turn back up the valley in small groups. Russian lancers come down from the Causeway Heights across their path; Shewell's 8th Hussars ride straight through them, and Paget and the 4th cut their way past. The guns and riflemen on the Causeway Heights fire into them again. By 11:35, wrote Russell, not a British soldier was left in front of the guns but the dead and dying.
+  - t: 1854-10-25T11:40
+    title: What was left
+    view: { center: [33.63, 44.5415], size_km: [3.6, 2.4] }
+    body:
+      - The brigade musters on the ground it started from. Cardigan reckoned the whole action at twenty minutes. Raglan is furious with Lucan, Lucan with Raglan and Nolan, and the quarrel will run for years. Bosquet, watching, has said 'C'est magnifique, mais ce n'est pas la guerre.' Tennyson's poem, published that December, made the charge the most famous episode of the war.
+    facts:
+      - ["Mounted after the charge", "195 of 673 (Kinglake)"]
+      - ["Men lost", "113 killed and 134 wounded (Kinglake); 110 killed, 129 wounded and 32 wounded and taken prisoner, of 697 (English Wikipedia); 118 killed, 127 wounded and about 60 taken (Paget)"]
+      - ["Horses", "475 killed (Kinglake and the National Army Museum); 375 (English Wikipedia); 335 (Calthorpe)"]
+  - t: 1854-10-25T11:45
+    title: Cathcart stops at No. 4
+    view: { center: [33.618, 44.534], size_km: [3.0, 2.0] }
+    body:
+      - "Cathcart's 4th Division has retaken No. 6 and No. 5 and halts by No. 4, sending riflemen towards the Arabtabia, but goes no further; the works would only have to be given up at night. Raglan decides not to attack the Russians on the Causeway Heights. The gunfire dies away: by a quarter past one (Russell), or four o'clock (Liprandi)."
+  - t: 1854-10-25T16:00
+    title: Nightfall
+    body:
+      - The Guards and the 4th Division go back up to the plateau; the Highland Brigade stays in the valley with the 93rd. The Russians keep Canrobert's Hill, No. 2 and No. 3 and seven captured guns, and the Woronzoff road, the best road onto the plateau, is lost to the allies for the winter; but Balaclava is held. Turks man No. 4 again, and the allies give up the outer line soon after.
+    facts:
+      - ["Allied losses", "598 (allied estimate) to 850 (English Wikipedia)"]
+      - ["Russian losses", "550 (Liprandi's report) to 627 (Kinglake, from Todleben)"]
+notes:
+  - Unit positions and tracks are reconstructions from the cited accounts, chiefly Kinglake's fifth volume, Russell's letter, the London Gazette despatches and the Russian reports of Liprandi, Ryzhov, Kubitovich and Kozhukhov. Where these give a time, it is used; between them units move at an even pace. Frontages of Russian columns and of the French and British infantry are estimates.
+  - The redoubts are placed on the knolls of the Causeway Heights from OpenStreetMap, Wikimapia and the elevation data. Their numbering follows Kinglake, with Canrobert's Hill as No. 1 and the Arabtabia as No. 3. Raglan did not count Canrobert's Hill, so his No. 1 is No. 2 here; Wikimapia gives the name Arab-Tabia to the hill of No. 5.
+  - The Heavy Brigade's route is reconstructed. Kinglake says only that it marched nearly parallel with the ridge, 700-800 yards below its summit, skirting the Light Brigade's camp and a vineyard, and that the Russians were about 400 yards off when it charged. Where the cavalry camp and the vineyard were is estimated.
+  - The roads follow Fay's plan (published 1867) and Bogdanovich's (1876), which agree on their routes; where today's roads lie on the same line (the Yalta road along the Causeway Heights, the road from Balaclava through Kadykovka to the Col, Krestovskogo Street up to the Causeway Heights) they are drawn on them, and elsewhere along the lie of the land near the line the plans draw. Neither plan is exact to better than a few hundred metres (research/roads/ has the fit, and the scripts that drew the roads). The aqueduct's course and the extent of the villages and gardens are estimates from the same maps and today's; the Chernaya is drawn on its modern course.
+  - Strengths of the Light Brigade's regiments are Russell's counts of men in and men back; Kinglake's totals (673 in, 195 mounted after) differ from them. The Russian strengths are given in squadrons and battalions, as the sources disagree too widely on men.
+  - Where the people stood is taken from the accounts where it is told; otherwise they are drawn with the unit they led. Liprandi's own position is not recorded.
+  - The ground in 1854 is estimated from the elevation data with modern quarries, a reservoir and works filled in. Today vineyards, roads and villages cover most of the battlefield.
+sources:
+  - title: "A. W. Kinglake, The Invasion of the Crimea, vol. V: The Battle of Balaclava (Blackwood)"
+    url: https://archive.org/details/invasionofcrimea05king
+  - title: "W. H. Russell, The War (1855), his letter of 25 October 1854"
+    url: https://archive.org/details/warrussell01russ
+  - title: "London Gazette Extraordinary, 12 November 1854 (despatches of Raglan, Lucan and Campbell)"
+    url: https://www.thegazette.co.uk/London/issue/21624/page/3455
+  - title: "Liprandi's report to Menshikov, 26 October 1854 (translated by Mark Conrad)"
+    url: https://marksrussianmilitaryhistory.info/Liprandi.htm
+  - title: "I. I. Ryzhov, On the battle of Balaclava (Russkii Vestnik, 1870; translated by Mark Conrad)"
+    url: https://marksrussianmilitaryhistory.info/Ryzhov.htm
+  - title: "Koribut-Kubitovich, a lieutenant of Eropkin's lancers (Voennyi Sbornik, 1859; translated by Mark Conrad)"
+    url: https://www.marksrussianmilitaryhistory.info/Kubitovich.htm
+  - title: "Kozhukhov, an officer of the 12th Artillery Brigade (Russkii Arkhiv, 1869; translated by Mark Conrad)"
+    url: https://marksrussianmilitaryhistory.info/Kozhukhov.htm
+  - title: "C. A. Fay, Plan de la Chersonèse (Dumaine, Paris, 1867)"
+    url: https://commons.wikimedia.org/wiki/File:Map_of_port_of_Balaklava_and_route_to_Sevastopol_1855.png
+  - title: "M. I. Bogdanovich, plan of the battle of Balaklava (1876)"
+    url: https://commons.wikimedia.org/wiki/File:Battle_of_Balaklava_(Bogdanovich_1876).jpg
+  - title: "Military Encyclopaedia (Sytin, 1911-15), 'Balaklava'"
+    url: https://ru.wikisource.org/wiki/ВЭ/ДО/Балаклава
+  - title: Battle of Balaclava - English Wikipedia
+    url: https://en.wikipedia.org/wiki/Battle_of_Balaclava
+  - title: Charge of the Light Brigade - English Wikipedia
+    url: https://en.wikipedia.org/wiki/Charge_of_the_Light_Brigade
+  - title: Thin Red Line (Battle of Balaclava) - English Wikipedia
+    url: https://en.wikipedia.org/wiki/Thin_Red_Line_(Battle_of_Balaclava)
+  - title: Балаклавское сражение - Russian Wikipedia
+    url: https://ru.wikipedia.org/wiki/Балаклавское_сражение
+  - title: Battle of Balaklava - National Army Museum
+    url: https://www.nam.ac.uk/explore/battle-balaklava
+  - title: "J. W. Wightman / Morley, The Cavalry Charge at Balaklava (Project Gutenberg)"
+    url: https://www.gutenberg.org/ebooks/45309
+  - title: Lives of the Light Brigade (E. J. Boys)
+    url: https://chargeofthelightbrigade.com/
+  - title: "Elevation: Copernicus GLO-30 (© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA)"
+    url: https://spacedata.copernicus.eu/collections/copernicus-digital-elevation-model
+  - title: OpenStreetMap contributors (river, coast and landmarks), ODbL
+    url: https://www.openstreetmap.org/copyright

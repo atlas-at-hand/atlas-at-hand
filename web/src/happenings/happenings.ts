@@ -1,0 +1,271 @@
+// Battles, events and voyages, as atlas/derivations/happenings.py writes them: who took part, where each was at every
+// minute, and the moments that tell the story. Minutes count from midnight at the start of the first day.
+
+import type { Ink } from '../wars/looks';
+
+export type HappeningKind = 'battle' | 'siege' | 'sea-battle' | 'event' | 'voyage';
+export const KINDS: readonly HappeningKind[] = ['event', 'battle', 'siege', 'sea-battle', 'voyage'];
+
+/** What the lists and the search tell of a happening. */
+export interface HappeningEntry {
+  id: string;
+  name: string;
+  kind: HappeningKind;
+  summary: string;
+  /** Astronomical years. */
+  years: [first: number, last: number];
+  at: [lon: number, lat: number];
+  moments: number;
+  /** Whether somebody has compared it with its sources. */
+  checked: boolean;
+  /** The city of the atlas it took place in. */
+  city?: string;
+  /** The step of a war that it tells in full, counted from 0. */
+  war?: string;
+  step?: number;
+  commanders?: string[];
+}
+
+type LonLat = [lon: number, lat: number];
+
+/** What the map shows: a box in kilometres from straight above, or a camera that leans. */
+export type HappeningView = { at: LonLat } & ({ size: [width: number, height: number] } | { height: number; tilt: number; heading: number });
+
+export type UnitState = 'formed' | 'moving' | 'engaged' | 'routed' | 'disabled' | 'destroyed' | 'captured' | 'gone';
+
+export interface UnitPoint {
+  m: number;
+  at: LonLat;
+  /** Degrees from north. Without it a unit faces the way it goes. */
+  facing?: number;
+  /** Metres across its front, and from front to back. */
+  width?: number;
+  depth?: number;
+  /** Formed if not given. */
+  state?: UnitState;
+  strength?: number;
+  note?: string;
+  /** The side it goes over to. */
+  side?: string;
+}
+
+export interface Unit {
+  id: string;
+  side: string;
+  name: string;
+  short?: string;
+  /** False for a unit that gets no name on the map. */
+  named?: false;
+  type: string;
+  looks: 'land' | 'crowd' | 'ship' | 'air';
+  size: [width: number, depth: number];
+  echelon?: string;
+  strength?: number;
+  track: UnitPoint[];
+}
+
+export interface PersonPoint {
+  m: number;
+  at?: LonLat;
+  /** The unit the person moves with. */
+  with?: string;
+  note?: string;
+}
+
+export interface PersonEvent {
+  m: number;
+  kind: 'wounded' | 'killed' | 'captured' | 'command' | 'arrives' | 'leaves' | 'action';
+  text: string;
+  at?: LonLat;
+}
+
+export interface Person {
+  id: string;
+  side: string;
+  name: string;
+  role?: string;
+  commander?: string;
+  track: PersonPoint[];
+  events: PersonEvent[];
+}
+
+export interface Moment {
+  m: number;
+  title: string;
+  view: HappeningView;
+  /** The year in which the 3D city stands, if not the story's own. */
+  cityYear?: number;
+  body: string[];
+  facts?: [label: string, value: string][];
+  /** What no source tells, or where they disagree. */
+  doubt?: string;
+}
+
+export interface Happening extends HappeningEntryWithoutCount {
+  /** The Julian day number of the first day. */
+  day: number;
+  from: number;
+  until: number;
+  /** Whether the hours count. A voyage tells days. */
+  clock: boolean;
+  view: HappeningView;
+  sides: { id: string; name: string; ink: Ink }[];
+  units: Unit[];
+  people: Person[];
+  places: { name: string; at: LonLat; text?: string }[];
+  moments: Moment[];
+  notes: string[];
+  sources: { title: string; url?: string }[];
+}
+type HappeningEntryWithoutCount = Omit<HappeningEntry, 'moments'>;
+
+const RAD = Math.PI / 180;
+const METRES = 111_195;
+const wrap = (degrees: number) => ((((degrees + 180) % 360) + 360) % 360) - 180;
+
+/** Metres east and north from one place to another, for the short ways between two points of a track. */
+export function away([lon, lat]: LonLat, [east, north]: LonLat): [x: number, y: number] {
+  return [wrap(east - lon) * Math.cos(((lat + north) / 2) * RAD) * METRES, (north - lat) * METRES];
+}
+
+export const bearing = (from: LonLat, to: LonLat): number => {
+  const [x, y] = away(from, to);
+  return (Math.atan2(x, y) / RAD + 360) % 360;
+};
+
+const between = ([lon, lat]: LonLat, [east, north]: LonLat, part: number): LonLat => [wrap(lon + wrap(east - lon) * part), lat + (north - lat) * part];
+/** Whether a track leads out of a town and its surroundings. */
+export const goesFar = (track: readonly { at: LonLat }[]): boolean => track.some(({ at }) => Math.hypot(...away(track[0]!.at, at)) > 50_000);
+
+/** The way of a track as points close enough to each other to bend with the globe, each with its minute. */
+export function wayOf(track: readonly { m: number; at: LonLat }[]): { m: number; at: LonLat }[] {
+  return track.flatMap((point, i) => {
+    const next = track[i + 1];
+    if (!next) return [point];
+    const steps = Math.max(1, Math.ceil(Math.hypot(wrap(next.at[0] - point.at[0]), next.at[1] - point.at[1]) / 2));
+    return Array.from({ length: steps }, (_, k) => ({ m: point.m + ((next.m - point.m) * k) / steps, at: between(point.at, next.at, k / steps) }));
+  });
+}
+const same = (a: LonLat, b: LonLat) => a[0] === b[0] && a[1] === b[1];
+
+/** The last point of a track at or before a minute, or -1 before the first. */
+export function pointAt(track: readonly { m: number }[], minute: number): number {
+  let [low, high] = [0, track.length];
+  while (low < high) {
+    const middle = (low + high) >> 1;
+    if (track[middle]!.m <= minute) low = middle + 1;
+    else high = middle;
+  }
+  return low - 1;
+}
+
+export interface Standing {
+  at: LonLat;
+  facing: number;
+  width: number;
+  depth: number;
+  state: UnitState;
+  moving: boolean;
+  side: string;
+  /** What the track last said of it. */
+  note?: string;
+}
+
+/** The way a unit faces at a point of its track: as given, or the way it goes, or the way it came. */
+function facingAt(track: readonly UnitPoint[], i: number): number {
+  const point = track[i]!;
+  if (point.facing !== undefined) return point.facing;
+  const next = track.slice(i + 1).find(({ at }) => !same(at, point.at));
+  if (next) return bearing(point.at, next.at);
+  for (const last of track.slice(0, i).reverse()) {
+    if (!same(last.at, point.at)) return bearing(last.at, point.at);
+    // It has stood here since, turned as it was told.
+    if (last.facing !== undefined) return last.facing;
+  }
+  return 0;
+}
+
+/** Where a unit stands at a minute, or null before it comes and once it is gone. */
+export function unitAt({ track, size, side }: Pick<Unit, 'track' | 'size' | 'side'>, minute: number): Standing | null {
+  const i = pointAt(track, minute);
+  if (i < 0) return null;
+  const [point, next] = [track[i]!, track[i + 1]];
+  const state = point.state ?? 'formed';
+  if (state === 'gone') return null;
+  const part = next ? (minute - point.m) / (next.m - point.m) : 0;
+  const mix = (a: number | undefined, b: number | undefined, or: number) => (a ?? or) + ((b ?? a ?? or) - (a ?? or)) * part;
+  // Under way a unit faces where it goes, also where its track turns only at the next point.
+  const going = next !== undefined && !same(point.at, next.at);
+  const [from, to] = [facingAt(track, i), next ? facingAt(track, i + 1) : 0];
+  const last = <Key extends 'note' | 'side'>(key: Key) => {
+    for (let k = i; k >= 0; k--) if (track[k]![key] !== undefined) return track[k]![key];
+    return undefined;
+  };
+  return {
+    at: next ? between(point.at, next.at, part) : point.at,
+    facing: next ? (from + wrap(to - from) * (going && point.facing === undefined ? smooth(0.8, 1, part) : part) + 360) % 360 : from,
+    width: mix(point.width, next?.width, size[0]),
+    depth: mix(point.depth, next?.depth, size[1]),
+    state,
+    moving: going,
+    side: last('side') ?? side,
+    note: last('note'),
+  };
+}
+
+function smooth(from: number, to: number, value: number): number {
+  const part = Math.min(1, Math.max(0, (value - from) / (to - from)));
+  return part * part * (3 - 2 * part);
+}
+
+export interface PersonStanding {
+  at: LonLat;
+  /** The unit the person is with. */
+  with: string | null;
+  moving: boolean;
+  /** What has happened to the person so far, such as a wound. */
+  fate: PersonEvent | null;
+  note?: string;
+}
+
+/** For how long the dead stay on the map, in minutes: a week. */
+const REMAINS = 7 * 1440;
+
+/**
+ * Where a person is at a minute. With a unit the person goes where it goes, and between two places in a straight line.
+ * Whoever is killed stays where they fell, or on board their ship.
+ */
+export function personAt(person: Person, minute: number, units: ReadonlyMap<string, Unit>): PersonStanding | null {
+  const i = pointAt(person.track, minute);
+  if (i < 0) return null;
+  const [point, next] = [person.track[i]!, person.track[i + 1]];
+  // Whoever has left comes back with the next point of the track.
+  if (person.events.some(({ m, kind }) => kind === 'leaves' && m <= minute && m >= point.m)) return null;
+  const place = (of: PersonPoint, when: number): LonLat | null => of.at ?? unitAt(units.get(of.with!)!, when)?.at ?? null;
+  const killed = person.events.find(({ m, kind }) => m <= minute && kind === 'killed');
+  if (killed && minute > killed.m + REMAINS) return null;
+  const fell = killed && point.with !== undefined && point.m <= killed.m && units.get(point.with)!.looks !== 'ship';
+  const here = place(point, fell ? killed.m : minute);
+  const fates = person.events.filter(({ m, kind }) => m <= minute && ['wounded', 'killed', 'captured'].includes(kind));
+  const fate = fates.at(-1) ?? null;
+  if (!here) return null;
+  const rest = { fate, note: point.note };
+  if (!next || (point.with !== undefined && point.with === next.with)) return { at: here, with: fell ? null : (point.with ?? null), moving: false, ...rest };
+  const there = place(next, minute) ?? place(next, next.m) ?? here;
+  // From or to a unit people go late, at a walk, and stay with it until then.
+  const [x, y] = away(here, there);
+  const walk = point.with !== undefined || next.with !== undefined ? Math.min(next.m - point.m, Math.max(2, Math.hypot(x, y) / WALK)) : next.m - point.m;
+  const part = Math.min(1, Math.max(0, (minute - (next.m - walk)) / walk));
+  return { at: between(here, there, part), with: part === 0 ? (point.with ?? null) : null, moving: part > 0 && !same(here, there), ...rest };
+}
+/** Metres a minute. */
+const WALK = 80;
+
+/** What the tracks say happened in the minutes up to one, the latest first. */
+export function latestNotes({ units, people }: Pick<Happening, 'units' | 'people'>, minute: number, since: number): { m: number; who: string; text: string }[] {
+  const said = (name: string, m: number, text: string | undefined) => (text !== undefined && m <= minute && m > since ? [{ m, who: name, text }] : []);
+  return [
+    ...units.flatMap(({ name, track }) => track.flatMap(({ m, note }) => said(name, m, note))),
+    ...people.flatMap(({ name, track, events }) => [...track.flatMap(({ m, note }) => said(name, m, note)), ...events.flatMap(({ m, text }) => said(name, m, text))]),
+  ].sort((a, b) => b.m - a.m);
+}

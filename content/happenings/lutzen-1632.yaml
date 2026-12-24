@@ -1,0 +1,1122 @@
+# Battle of Lützen, 16 November 1632 (Gregorian; 6 November in the Julian
+# calendar then used in Sweden and Protestant Germany). Sources are listed at
+# the end; unit positions are approximate reconstructions (see notes).
+id: lutzen-1632
+name: Battle of Lützen
+kind: battle
+summary: >-
+  The Swedish army attacks Wallenstein in the mist on the plain by Lützen, near Leipzig. King Gustavus Adolphus is killed, and his army fights on until dark.
+checked: true
+war: thirty-years-war
+step: 10
+start: 1632-11-16T07:00
+end: 1632-11-16T18:00
+view:
+  center: [12.15000, 51.26200]
+  size_km: [7, 5]
+sides:
+  - id: swedes
+    name: Swedish army and allied German Protestants (Gustavus Adolphus)
+    ink: blue
+    polities: [sweden]
+  - id: imperials
+    name: Imperial and Catholic League army (Wallenstein)
+    ink: red
+    polities: [hre]
+units:
+  - id: sw-finns
+    side: swedes
+    name: "Finnish cavalry (Stålhandske)"
+    short: "Finns"
+    type: cavalry
+    echelon: regiment
+    strength: 500
+    commander: stalhandske
+    track:
+      - { t: 1632-11-16T07:00, at: [12.12533, 51.24471], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T08:25, at: [12.15632, 51.24388], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T09:21, at: [12.17000, 51.25350], facing: 340, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T10:30, at: [12.17047, 51.26878], facing: 320, state: formed, frontage_m: 160, depth_m: 20 }
+      - { t: 1632-11-16T10:35, at: [12.17047, 51.26878], facing: 320, state: moving, frontage_m: 160, depth_m: 20 }
+      - { t: 1632-11-16T10:45, at: [12.16900, 51.27450], facing: 300, state: engaged, frontage_m: 160, depth_m: 20, note: "Charges the Croat screen near the Leipzig bridge" }
+      - { t: 1632-11-16T11:30, at: [12.17350, 51.27950], facing: 20, state: moving, frontage_m: 160, depth_m: 20, note: "Pursues the Croats a good way, then returns to the battle" }
+      - { t: 1632-11-16T12:30, at: [12.16750, 51.27750], facing: 250, state: engaged, frontage_m: 160, depth_m: 20 }
+      - { t: 1632-11-16T13:15, at: [12.16900, 51.26650], facing: 200, state: routed, frontage_m: 160, depth_m: 20 }
+      - { t: 1632-11-16T14:00, at: [12.16900, 51.26650], facing: 200, state: formed, frontage_m: 160, depth_m: 20 }
+      - { t: 1632-11-16T15:00, at: [12.16900, 51.26650], facing: 200, state: moving, frontage_m: 160, depth_m: 20 }
+      - { t: 1632-11-16T15:30, at: [12.16500, 51.27250], facing: 300, state: engaged, frontage_m: 160, depth_m: 20 }
+      - { t: 1632-11-16T18:00, at: [12.17145, 51.26813], facing: 320, state: formed, frontage_m: 160, depth_m: 20 }
+  - id: sw-right-cav
+    side: swedes
+    name: "Right-wing cavalry: Östgöta, Uppland, Södermanland, Västgöta"
+    short: "Right wing"
+    type: cavalry
+    echelon: brigade
+    strength: 950
+    commander: gustavus
+    track:
+      - { t: 1632-11-16T07:00, at: [12.12271, 51.24399], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T08:24, at: [12.15350, 51.24420], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T09:24, at: [12.17000, 51.25350], facing: 340, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T10:30, at: [12.16743, 51.26701], facing: 320, state: formed, frontage_m: 300, depth_m: 16 }
+      - { t: 1632-11-16T10:35, at: [12.16743, 51.26701], facing: 320, state: moving, frontage_m: 300, depth_m: 16 }
+      - { t: 1632-11-16T10:50, at: [12.16750, 51.27250], facing: 300, state: moving, frontage_m: 300, depth_m: 16, note: "Crosses the Via Regia and wheels left" }
+      - { t: 1632-11-16T11:15, at: [12.16450, 51.27520], facing: 250, state: formed, frontage_m: 300, depth_m: 16 }
+      - { t: 1632-11-16T11:30, at: [12.16450, 51.27520], facing: 250, state: moving, frontage_m: 300, depth_m: 16 }
+      - { t: 1632-11-16T11:45, at: [12.16120, 51.27450], facing: 250, state: engaged, frontage_m: 300, depth_m: 16 }
+      - { t: 1632-11-16T12:30, at: [12.16220, 51.27500], facing: 250, state: engaged, frontage_m: 300, depth_m: 16, note: "Pappenheim strikes the flank" }
+      - { t: 1632-11-16T13:00, at: [12.16550, 51.26600], facing: 200, state: routed, frontage_m: 300, depth_m: 16, strength: 650 }
+      - { t: 1632-11-16T15:30, at: [12.16280, 51.27220], facing: 290, state: engaged, frontage_m: 300, depth_m: 16 }
+      - { t: 1632-11-16T18:00, at: [12.16841, 51.26635], facing: 320, state: formed, frontage_m: 300, depth_m: 16 }
+  - id: sw-right-musk
+    side: swedes
+    name: "Right-wing musketeers and regimental guns (Eberstein)"
+    short: "Musketeers"
+    type: musketeers
+    echelon: company
+    strength: 507
+    track:
+      - { t: 1632-11-16T07:00, at: [12.12008, 51.24326], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T08:22, at: [12.15068, 51.24452], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T09:27, at: [12.17000, 51.25350], facing: 340, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T10:30, at: [12.16704, 51.26727], facing: 320, state: formed, frontage_m: 120, depth_m: 15 }
+      - { t: 1632-11-16T10:40, at: [12.16704, 51.26727], facing: 320, state: moving, frontage_m: 120, depth_m: 15 }
+      - { t: 1632-11-16T11:00, at: [12.16650, 51.27280], facing: 280, state: moving, frontage_m: 120, depth_m: 15 }
+      - { t: 1632-11-16T11:45, at: [12.16220, 51.27370], facing: 250, state: engaged, frontage_m: 120, depth_m: 15 }
+      - { t: 1632-11-16T13:00, at: [12.16600, 51.26680], facing: 200, state: routed, frontage_m: 120, depth_m: 15 }
+      - { t: 1632-11-16T15:30, at: [12.16360, 51.27160], facing: 290, state: engaged, frontage_m: 120, depth_m: 15 }
+      - { t: 1632-11-16T18:00, at: [12.16802, 51.26661], facing: 320, state: formed, frontage_m: 120, depth_m: 15 }
+  - id: sw-smaland
+    side: swedes
+    name: "Småland cavalry (Stenbock)"
+    short: "Småland"
+    type: cavalry
+    echelon: regiment
+    strength: 400
+    track:
+      - { t: 1632-11-16T07:00, at: [12.11746, 51.24254], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T08:21, at: [12.14785, 51.24484], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T09:30, at: [12.17000, 51.25350], facing: 340, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T10:30, at: [12.16481, 51.26547], facing: 320, state: formed, frontage_m: 80, depth_m: 16 }
+      - { t: 1632-11-16T10:45, at: [12.16481, 51.26547], facing: 320, state: moving, frontage_m: 80, depth_m: 16 }
+      - { t: 1632-11-16T11:00, at: [12.16400, 51.26900], facing: 300, state: moving, frontage_m: 80, depth_m: 16 }
+      - { t: 1632-11-16T11:45, at: [12.16245, 51.27019], facing: 290, state: engaged, frontage_m: 80, depth_m: 16, note: "Stenbock shot in the foot" }
+      - { t: 1632-11-16T12:35, at: [12.16245, 51.27019], facing: 290, state: engaged, frontage_m: 80, depth_m: 16 }
+      - { t: 1632-11-16T12:45, at: [12.15950, 51.26970], facing: 270, state: engaged, frontage_m: 80, depth_m: 16, note: "The King leads them into the smoke" }
+      - { t: 1632-11-16T13:00, at: [12.16120, 51.26500], facing: 180, state: routed, frontage_m: 80, depth_m: 16, strength: 250 }
+      - { t: 1632-11-16T13:25, at: [12.16700, 51.26150], facing: 180, state: routed, frontage_m: 80, depth_m: 16 }
+      - { t: 1632-11-16T14:00, at: [12.16700, 51.26150], facing: 320, state: formed, frontage_m: 80, depth_m: 16 }
+      - { t: 1632-11-16T17:00, at: [12.16700, 51.26150], facing: 320, state: moving, frontage_m: 80, depth_m: 16 }
+      - { t: 1632-11-16T18:00, at: [12.16700, 51.26150], facing: 320, state: formed, frontage_m: 80, depth_m: 16 }
+  - id: sw-swedish
+    side: swedes
+    name: "Swedish (New Blue) Brigade (Kyle)"
+    short: "Swedish"
+    type: infantry
+    echelon: brigade
+    strength: 1575
+    track:
+      - { t: 1632-11-16T07:00, at: [12.11485, 51.24180], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T08:20, at: [12.14503, 51.24516], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T09:33, at: [12.17000, 51.25350], facing: 340, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T10:30, at: [12.16313, 51.26449], facing: 320, state: formed, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T10:45, at: [12.16313, 51.26449], facing: 320, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T11:00, at: [12.16180, 51.26880], facing: 300, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T11:30, at: [12.16120, 51.27120], facing: 285, state: engaged, frontage_m: 200, depth_m: 60, note: "Fire fight with Götz and Piccolomini" }
+      - { t: 1632-11-16T12:15, at: [12.16120, 51.27000], facing: 285, state: engaged, frontage_m: 200, depth_m: 60, note: "Piccolomini charges its right squadron" }
+      - { t: 1632-11-16T12:50, at: [12.16100, 51.26600], facing: 160, state: moving, frontage_m: 200, depth_m: 60, strength: 1200 }
+      - { t: 1632-11-16T13:15, at: [12.16750, 51.26311], facing: 320, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T13:30, at: [12.16750, 51.26311], facing: 320, state: formed, frontage_m: 200, depth_m: 60, strength: 1020 }
+      - { t: 1632-11-16T18:00, at: [12.16750, 51.26311], facing: 320, state: formed, frontage_m: 200, depth_m: 60 }
+  - id: sw-yellow
+    side: swedes
+    name: "Yellow Brigade: Lifeguard and Yellow Regiment (Brahe)"
+    short: "Yellow"
+    type: infantry
+    echelon: brigade
+    strength: 1017
+    commander: brahe
+    track:
+      - { t: 1632-11-16T07:00, at: [12.11228, 51.24100], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T08:18, at: [12.14221, 51.24548], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T09:36, at: [12.17000, 51.25350], facing: 340, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T10:30, at: [12.16040, 51.26290], facing: 320, state: formed, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T10:45, at: [12.16040, 51.26290], facing: 320, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T11:00, at: [12.15775, 51.26626], facing: 330, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T11:30, at: [12.15713, 51.26799], facing: 330, state: engaged, frontage_m: 200, depth_m: 60, note: "Takes and spikes the small battery" }
+      - { t: 1632-11-16T12:00, at: [12.15525, 51.26873], facing: 320, state: engaged, frontage_m: 200, depth_m: 60, note: "Drives back Comargo’s regiment" }
+      - { t: 1632-11-16T12:40, at: [12.15333, 51.26897], facing: 320, state: engaged, frontage_m: 200, depth_m: 60, note: "Caught between Baden’s foot and cuirassiers" }
+      - { t: 1632-11-16T12:50, at: [12.15333, 51.26897], facing: 320, state: engaged, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T13:00, at: [12.15749, 51.26710], facing: 150, state: routed, frontage_m: 200, depth_m: 60, strength: 324 }
+      - { t: 1632-11-16T13:30, at: [12.16243, 51.26138], facing: 320, state: formed, frontage_m: 200, depth_m: 60, strength: 324 }
+      - { t: 1632-11-16T18:00, at: [12.16243, 51.26138], facing: 320, state: formed, frontage_m: 200, depth_m: 60 }
+  - id: sw-guns
+    side: swedes
+    name: "Heavy guns (three 24-pounders at first)"
+    short: "Guns"
+    type: artillery
+    echelon: company
+    track:
+      - { t: 1632-11-16T07:00, at: [12.11900, 51.24020], facing: 60, state: moving, frontage_m: 60, depth_m: 25 }
+      - { t: 1632-11-16T08:12, at: [12.14785, 51.24334], facing: 60, state: moving, frontage_m: 60, depth_m: 25 }
+      - { t: 1632-11-16T09:17, at: [12.17000, 51.25350], facing: 340, state: moving, frontage_m: 60, depth_m: 25, note: "Over the Floßgraben by a 3 m bridge: each 24-pounder weighs about 3.5 t and needs 20 to 25 horses" }
+      - { t: 1632-11-16T10:00, at: [12.15865, 51.26237], facing: 320, state: engaged, frontage_m: 60, depth_m: 25, note: "Only three 24-pounders are up, firing back at under 1,000 m; the other pieces are still being brought over the Floßgraben" }
+      - { t: 1632-11-16T12:00, at: [12.15486, 51.26188], facing: 320, state: moving, frontage_m: 60, depth_m: 25, note: "Brought forward between the Green and Old Blue Brigades" }
+      - { t: 1632-11-16T12:15, at: [12.15486, 51.26188], facing: 320, state: engaged, frontage_m: 60, depth_m: 25 }
+      - { t: 1632-11-16T18:00, at: [12.15486, 51.26188], facing: 320, state: formed, frontage_m: 60, depth_m: 25 }
+  - id: sw-oldblue
+    side: swedes
+    name: "Old Blue Brigade (Winckel)"
+    short: "Old Blue"
+    type: infantry
+    echelon: brigade
+    strength: 1110
+    track:
+      - { t: 1632-11-16T07:00, at: [12.10714, 51.23940], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T08:23, at: [12.13998, 51.24658], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T09:39, at: [12.17000, 51.25350], facing: 340, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T10:30, at: [12.15767, 51.26131], facing: 320, state: formed, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T11:00, at: [12.15767, 51.26131], facing: 320, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T11:15, at: [12.15348, 51.26254], facing: 320, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T11:45, at: [12.14989, 51.26364], facing: 320, state: engaged, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T12:15, at: [12.14920, 51.26410], facing: 320, state: engaged, frontage_m: 200, depth_m: 60, note: "Stopped by the Colloredo/Chiesa squadron" }
+      - { t: 1632-11-16T13:00, at: [12.14920, 51.26410], facing: 140, state: routed, frontage_m: 200, depth_m: 60, strength: 600 }
+      - { t: 1632-11-16T13:12, at: [12.15300, 51.26000], facing: 140, state: routed, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T13:20, at: [12.15600, 51.25800], facing: 140, state: routed, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T13:30, at: [12.15970, 51.25979], facing: 320, state: routed, frontage_m: 200, depth_m: 60, strength: 331 }
+      - { t: 1632-11-16T14:30, at: [12.15970, 51.25979], facing: 320, state: formed, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T18:00, at: [12.15970, 51.25979], facing: 320, state: formed, frontage_m: 200, depth_m: 60 }
+  - id: sw-green
+    side: swedes
+    name: "Green Brigade with Leslie’s Scots (Wildenstein)"
+    short: "Green"
+    type: infantry
+    echelon: brigade
+    strength: 2036
+    track:
+      - { t: 1632-11-16T07:00, at: [12.10457, 51.23860], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T08:24, at: [12.13781, 51.24775], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T09:42, at: [12.17000, 51.25350], facing: 340, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T10:30, at: [12.15495, 51.25971], facing: 320, state: formed, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T11:00, at: [12.15495, 51.25971], facing: 320, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T11:15, at: [12.15033, 51.26070], facing: 320, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T11:50, at: [12.14664, 51.26174], facing: 320, state: engaged, frontage_m: 200, depth_m: 60, note: "Assaults the windmill battery; some shelter by the miller’s house" }
+      - { t: 1632-11-16T12:55, at: [12.14664, 51.26174], facing: 320, state: engaged, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T13:15, at: [12.15698, 51.25819], facing: 320, state: routed, frontage_m: 200, depth_m: 60, strength: 1400 }
+      - { t: 1632-11-16T14:00, at: [12.15698, 51.25819], facing: 320, state: formed, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T15:30, at: [12.15698, 51.25819], facing: 320, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T16:00, at: [12.14547, 51.26265], facing: 320, state: engaged, frontage_m: 200, depth_m: 60, note: "Takes the windmill battery and turns its guns" }
+      - { t: 1632-11-16T16:45, at: [12.14725, 51.26185], facing: 320, state: engaged, frontage_m: 200, depth_m: 60, note: "Driven off the battery again" }
+      - { t: 1632-11-16T17:00, at: [12.14725, 51.26185], facing: 320, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T17:35, at: [12.15501, 51.25954], facing: 320, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T18:00, at: [12.15698, 51.25819], facing: 320, state: formed, frontage_m: 200, depth_m: 60 }
+  - id: sw-left-musk
+    side: swedes
+    name: "Left-wing musketeers and regimental guns (Gersdorf)"
+    short: "Musketeers"
+    type: musketeers
+    echelon: company
+    strength: 423
+    track:
+      - { t: 1632-11-16T07:00, at: [12.10050, 51.23860], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T08:24, at: [12.13356, 51.24944], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T09:48, at: [12.17000, 51.25350], facing: 340, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T10:30, at: [12.14855, 51.25597], facing: 320, state: formed, frontage_m: 100, depth_m: 15 }
+      - { t: 1632-11-16T11:15, at: [12.14855, 51.25597], facing: 320, state: moving, frontage_m: 100, depth_m: 15 }
+      - { t: 1632-11-16T11:45, at: [12.14680, 51.25950], facing: 300, state: engaged, frontage_m: 100, depth_m: 15, note: "Against the musketeers in the Lützen gardens" }
+      - { t: 1632-11-16T13:15, at: [12.14776, 51.25650], facing: 320, state: formed, frontage_m: 100, depth_m: 15 }
+      - { t: 1632-11-16T14:45, at: [12.14776, 51.25650], facing: 320, state: moving, frontage_m: 100, depth_m: 15 }
+      - { t: 1632-11-16T15:15, at: [12.14660, 51.25970], facing: 300, state: engaged, frontage_m: 100, depth_m: 15, note: "Renewed attack on the gardens" }
+      - { t: 1632-11-16T16:30, at: [12.14550, 51.26050], facing: 300, state: engaged, frontage_m: 100, depth_m: 15 }
+      - { t: 1632-11-16T18:00, at: [12.14806, 51.25630], facing: 320, state: formed, frontage_m: 100, depth_m: 15 }
+  - id: sw-left-cav
+    side: swedes
+    name: "Left-wing cavalry (Bernhard of Saxe-Weimar)"
+    short: "Left wing"
+    type: cavalry
+    echelon: brigade
+    strength: 1550
+    commander: bernhard
+    track:
+      - { t: 1632-11-16T07:00, at: [12.10200, 51.23780], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T08:26, at: [12.13563, 51.24892], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T09:46, at: [12.17000, 51.25350], facing: 340, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T10:30, at: [12.15138, 51.25763], facing: 320, state: formed, frontage_m: 420, depth_m: 16 }
+      - { t: 1632-11-16T11:15, at: [12.15138, 51.25763], facing: 320, state: moving, frontage_m: 420, depth_m: 16 }
+      - { t: 1632-11-16T11:45, at: [12.14600, 51.26000], facing: 320, state: moving, frontage_m: 420, depth_m: 16 }
+      - { t: 1632-11-16T12:15, at: [12.14400, 51.26320], facing: 320, state: engaged, frontage_m: 420, depth_m: 16, note: "Through the gap by the windmills" }
+      - { t: 1632-11-16T12:45, at: [12.14400, 51.26320], facing: 320, state: engaged, frontage_m: 420, depth_m: 16 }
+      - { t: 1632-11-16T13:00, at: [12.15138, 51.25763], facing: 320, state: routed, frontage_m: 420, depth_m: 16 }
+      - { t: 1632-11-16T14:00, at: [12.15138, 51.25763], facing: 320, state: formed, frontage_m: 420, depth_m: 16 }
+      - { t: 1632-11-16T15:00, at: [12.15138, 51.25763], facing: 320, state: moving, frontage_m: 420, depth_m: 16 }
+      - { t: 1632-11-16T15:30, at: [12.14420, 51.26280], facing: 320, state: engaged, frontage_m: 420, depth_m: 16 }
+      - { t: 1632-11-16T17:00, at: [12.14893, 51.25927], facing: 320, state: moving, frontage_m: 420, depth_m: 16 }
+      - { t: 1632-11-16T17:30, at: [12.15138, 51.25763], facing: 320, state: moving, frontage_m: 420, depth_m: 16 }
+      - { t: 1632-11-16T18:00, at: [12.15138, 51.25763], facing: 320, state: formed, frontage_m: 420, depth_m: 16 }
+  - id: sw-right-cav2
+    side: swedes
+    name: "Second-line right-wing cavalry (Uslar, Hessians, Beckermann)"
+    short: "Right 2nd"
+    type: cavalry
+    echelon: brigade
+    strength: 690
+    track:
+      - { t: 1632-11-16T07:00, at: [12.11746, 51.24104], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T08:32, at: [12.14785, 51.24334], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T09:54, at: [12.17000, 51.25350], facing: 340, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T10:45, at: [12.16984, 51.26473], facing: 320, state: formed, frontage_m: 260, depth_m: 16 }
+      - { t: 1632-11-16T12:10, at: [12.16984, 51.26473], facing: 320, state: moving, frontage_m: 260, depth_m: 16 }
+      - { t: 1632-11-16T12:30, at: [12.16600, 51.27000], facing: 300, state: moving, frontage_m: 260, depth_m: 16 }
+      - { t: 1632-11-16T12:50, at: [12.16400, 51.27350], facing: 280, state: engaged, frontage_m: 260, depth_m: 16 }
+      - { t: 1632-11-16T13:15, at: [12.16800, 51.26500], facing: 200, state: routed, frontage_m: 260, depth_m: 16 }
+      - { t: 1632-11-16T14:00, at: [12.16984, 51.26473], facing: 320, state: formed, frontage_m: 260, depth_m: 16 }
+      - { t: 1632-11-16T15:00, at: [12.16984, 51.26473], facing: 320, state: moving, frontage_m: 260, depth_m: 16 }
+      - { t: 1632-11-16T15:30, at: [12.16500, 51.27050], facing: 300, state: engaged, frontage_m: 260, depth_m: 16 }
+      - { t: 1632-11-16T18:00, at: [12.16984, 51.26473], facing: 320, state: formed, frontage_m: 260, depth_m: 16 }
+  - id: sw-bulach
+    side: swedes
+    name: "Bulach’s squadrons (Bulach, Goldstein, Duke Wilhelm)"
+    short: "Bulach"
+    type: cavalry
+    echelon: brigade
+    strength: 390
+    track:
+      - { t: 1632-11-16T07:00, at: [12.12008, 51.24176], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T08:33, at: [12.15068, 51.24302], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T09:51, at: [12.17000, 51.25350], facing: 340, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T10:45, at: [12.17278, 51.26645], facing: 320, state: formed, frontage_m: 160, depth_m: 16 }
+      - { t: 1632-11-16T12:15, at: [12.17278, 51.26645], facing: 320, state: moving, frontage_m: 160, depth_m: 16 }
+      - { t: 1632-11-16T12:30, at: [12.17750, 51.26500], facing: 60, state: moving, frontage_m: 160, depth_m: 16, note: "Over the Floßgraben against the Croats" }
+      - { t: 1632-11-16T13:00, at: [12.17950, 51.26900], facing: 30, state: engaged, frontage_m: 160, depth_m: 16 }
+      - { t: 1632-11-16T14:30, at: [12.17750, 51.25600], facing: 120, state: engaged, frontage_m: 160, depth_m: 16, note: "Covers the baggage at Meuchen" }
+      - { t: 1632-11-16T15:30, at: [12.17650, 51.25350], facing: 30, state: formed, frontage_m: 160, depth_m: 16 }
+      - { t: 1632-11-16T18:00, at: [12.17650, 51.25350], facing: 0, state: formed, frontage_m: 160, depth_m: 16 }
+  - id: sw-white
+    side: swedes
+    name: "White Brigade (Knyphausen)"
+    short: "White"
+    type: infantry
+    echelon: brigade
+    strength: 1120
+    commander: knyphausen
+    track:
+      - { t: 1632-11-16T07:00, at: [12.11485, 51.24030], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T08:30, at: [12.14503, 51.24366], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T09:57, at: [12.17000, 51.25350], facing: 340, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T10:45, at: [12.16743, 51.26332], facing: 320, state: formed, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T12:30, at: [12.16743, 51.26332], facing: 320, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T12:45, at: [12.16547, 51.26463], facing: 320, state: formed, frontage_m: 200, depth_m: 60, note: "Holds the line while the first line rallies behind it" }
+      - { t: 1632-11-16T14:30, at: [12.16547, 51.26463], facing: 320, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T15:00, at: [12.16168, 51.26744], facing: 320, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T15:30, at: [12.16050, 51.27060], facing: 300, state: engaged, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T17:00, at: [12.16120, 51.26900], facing: 300, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T18:00, at: [12.16547, 51.26463], facing: 320, state: formed, frontage_m: 200, depth_m: 60 }
+  - id: sw-ohm
+    side: swedes
+    name: "Cavalry reserve (Öhm)"
+    short: "Öhm"
+    type: cavalry
+    echelon: regiment
+    strength: 300
+    track:
+      - { t: 1632-11-16T07:00, at: [12.11228, 51.23950], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T08:29, at: [12.14221, 51.24398], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T10:00, at: [12.17000, 51.25350], facing: 340, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T10:45, at: [12.16753, 51.26154], facing: 320, state: formed, frontage_m: 70, depth_m: 16 }
+      - { t: 1632-11-16T12:45, at: [12.16753, 51.26154], facing: 320, state: moving, frontage_m: 70, depth_m: 16 }
+      - { t: 1632-11-16T13:00, at: [12.16508, 51.26318], facing: 320, state: moving, frontage_m: 70, depth_m: 16 }
+      - { t: 1632-11-16T18:00, at: [12.16508, 51.26318], facing: 320, state: formed, frontage_m: 70, depth_m: 16 }
+  - id: sw-dukewilhelm
+    side: swedes
+    name: "Duke Wilhelm’s Brigade (Bose)"
+    short: "Duke Wilhelm"
+    type: infantry
+    echelon: brigade
+    strength: 1726
+    track:
+      - { t: 1632-11-16T07:00, at: [12.10971, 51.23870], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T08:30, at: [12.13998, 51.24508], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T10:03, at: [12.17000, 51.25350], facing: 340, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T10:45, at: [12.16470, 51.26173], facing: 320, state: formed, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T12:30, at: [12.16470, 51.26173], facing: 320, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T12:45, at: [12.16274, 51.26304], facing: 320, state: formed, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T14:30, at: [12.16274, 51.26304], facing: 320, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T15:00, at: [12.15937, 51.26623], facing: 320, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T15:30, at: [12.15687, 51.26870], facing: 320, state: engaged, frontage_m: 200, depth_m: 60, note: "Retakes the small battery and turns its guns" }
+      - { t: 1632-11-16T17:00, at: [12.15785, 51.26804], facing: 320, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T18:00, at: [12.16274, 51.26304], facing: 320, state: formed, frontage_m: 200, depth_m: 60 }
+  - id: sw-thurn
+    side: swedes
+    name: "Thurn’s Brigade"
+    short: "Thurn"
+    type: infantry
+    echelon: brigade
+    strength: 1252
+    track:
+      - { t: 1632-11-16T07:00, at: [12.10714, 51.23790], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T08:32, at: [12.13781, 51.24625], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T10:06, at: [12.17000, 51.25350], facing: 340, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T10:45, at: [12.16197, 51.26013], facing: 320, state: formed, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T11:15, at: [12.16197, 51.26013], facing: 320, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T11:30, at: [12.15712, 51.26405], facing: 320, state: formed, frontage_m: 200, depth_m: 60, note: "Closes the gap in the centre" }
+      - { t: 1632-11-16T13:00, at: [12.15712, 51.26405], facing: 320, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T13:15, at: [12.16033, 51.26163], facing: 320, state: formed, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T14:45, at: [12.16033, 51.26163], facing: 320, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T15:15, at: [12.15516, 51.26352], facing: 320, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T16:00, at: [12.15180, 51.26525], facing: 320, state: engaged, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T18:00, at: [12.16033, 51.26163], facing: 320, state: formed, frontage_m: 200, depth_m: 60 }
+  - id: sw-mitzlaff
+    side: swedes
+    name: "Mitzlaff’s Brigade"
+    short: "Mitzlaff"
+    type: infantry
+    echelon: brigade
+    strength: 1834
+    track:
+      - { t: 1632-11-16T07:00, at: [12.10457, 51.23710], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T08:34, at: [12.13563, 51.24742], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T10:09, at: [12.17000, 51.25350], facing: 340, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T10:45, at: [12.15924, 51.25854], facing: 320, state: formed, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T11:15, at: [12.15924, 51.25854], facing: 320, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T11:30, at: [12.15355, 51.26283], facing: 320, state: formed, frontage_m: 200, depth_m: 60, note: "Closes the gap in the centre" }
+      - { t: 1632-11-16T12:45, at: [12.15355, 51.26283], facing: 320, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T13:15, at: [12.15739, 51.25991], facing: 320, state: formed, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T14:45, at: [12.15739, 51.25991], facing: 320, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T15:15, at: [12.15161, 51.26120], facing: 320, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T16:00, at: [12.14887, 51.26353], facing: 320, state: engaged, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T17:00, at: [12.14751, 51.26458], facing: 320, state: engaged, frontage_m: 200, depth_m: 60, note: "Last fire fight with the retreating Imperial foot" }
+      - { t: 1632-11-16T17:30, at: [12.15161, 51.26120], facing: 320, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1632-11-16T18:00, at: [12.15739, 51.25991], facing: 320, state: formed, frontage_m: 200, depth_m: 60 }
+  - id: sw-left-cav2
+    side: swedes
+    name: "Second-line left-wing cavalry (Ernst of Saxe-Weimar)"
+    short: "Left 2nd"
+    type: cavalry
+    echelon: brigade
+    strength: 1430
+    track:
+      - { t: 1632-11-16T07:00, at: [12.10200, 51.23630], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T08:35, at: [12.13356, 51.24794], facing: 60, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T10:12, at: [12.17000, 51.25350], facing: 340, state: moving, frontage_m: 30, depth_m: 50 }
+      - { t: 1632-11-16T10:45, at: [12.15431, 51.25566], facing: 320, state: formed, frontage_m: 400, depth_m: 16 }
+      - { t: 1632-11-16T12:00, at: [12.15431, 51.25566], facing: 320, state: moving, frontage_m: 400, depth_m: 16 }
+      - { t: 1632-11-16T12:15, at: [12.15012, 51.25874], facing: 320, state: moving, frontage_m: 400, depth_m: 16 }
+      - { t: 1632-11-16T13:00, at: [12.14914, 51.25939], facing: 320, state: engaged, frontage_m: 400, depth_m: 16 }
+      - { t: 1632-11-16T13:40, at: [12.14914, 51.25939], facing: 320, state: engaged, frontage_m: 400, depth_m: 16 }
+      - { t: 1632-11-16T14:00, at: [12.15431, 51.25566], facing: 320, state: formed, frontage_m: 400, depth_m: 16 }
+      - { t: 1632-11-16T15:00, at: [12.15431, 51.25566], facing: 320, state: moving, frontage_m: 400, depth_m: 16 }
+      - { t: 1632-11-16T15:30, at: [12.14789, 51.26050], facing: 320, state: engaged, frontage_m: 400, depth_m: 16 }
+      - { t: 1632-11-16T17:00, at: [12.15061, 51.25841], facing: 320, state: moving, frontage_m: 400, depth_m: 16 }
+      - { t: 1632-11-16T18:00, at: [12.15431, 51.25566], facing: 320, state: formed, frontage_m: 400, depth_m: 16 }
+  - id: sw-baggage
+    side: swedes
+    name: "Baggage and ammunition wagons"
+    short: "Baggage"
+    type: baggage
+    track:
+      - { t: 1632-11-16T07:00, at: [12.10600, 51.23550], facing: 60, state: moving, frontage_m: 40, depth_m: 100}
+      - { t: 1632-11-16T09:30, at: [12.15700, 51.24380], facing: 60, state: moving, frontage_m: 40, depth_m: 100}
+      - { t: 1632-11-16T10:15, at: [12.17480, 51.25000], facing: 0, state: formed, frontage_m: 150, depth_m: 80 }
+      - { t: 1632-11-16T14:30, at: [12.17480, 51.25000], facing: 0, state: engaged, frontage_m: 150, depth_m: 80, note: "Croats attack the wagons" }
+      - { t: 1632-11-16T15:30, at: [12.17480, 51.25000], facing: 0, state: formed, frontage_m: 150, depth_m: 80 }
+      - { t: 1632-11-16T18:00, at: [12.17480, 51.25000], facing: 0, state: formed, frontage_m: 150, depth_m: 80 }
+  - id: imp-mill-battery
+    side: imperials
+    name: "Windmill battery (Breuner)"
+    short: "Windmill battery"
+    type: artillery
+    echelon: company
+    track:
+      - { t: 1632-11-16T07:00, at: [12.14546, 51.26252], facing: 150, state: formed, frontage_m: 150, depth_m: 30 }
+      - { t: 1632-11-16T09:15, at: [12.14546, 51.26252], facing: 150, state: engaged, frontage_m: 150, depth_m: 30, note: "9 to 17 guns, by different sources" }
+      - { t: 1632-11-16T16:00, at: [12.14546, 51.26252], facing: 150, state: routed, frontage_m: 150, depth_m: 30, note: "Taken by the Green Brigade; its guns turned on the Imperials" }
+      - { t: 1632-11-16T16:45, at: [12.14546, 51.26252], facing: 150, state: engaged, frontage_m: 150, depth_m: 30, note: "Retaken by Imperial foot" }
+      - { t: 1632-11-16T17:30, at: [12.14546, 51.26252], facing: 150, state: formed, frontage_m: 150, depth_m: 30, note: "Left on the field that night: no horses to draw the guns" }
+      - { t: 1632-11-16T18:00, at: [12.14546, 51.26252], facing: 150, state: formed, frontage_m: 150, depth_m: 30 }
+  - id: imp-small-battery
+    side: imperials
+    name: "Small battery (four 24- and two 12-pounders)"
+    short: "Small battery"
+    type: artillery
+    echelon: company
+    track:
+      - { t: 1632-11-16T07:00, at: [12.15650, 51.26930], facing: 160, state: formed, frontage_m: 80, depth_m: 30 }
+      - { t: 1632-11-16T09:45, at: [12.15650, 51.26930], facing: 160, state: engaged, frontage_m: 80, depth_m: 30 }
+      - { t: 1632-11-16T11:30, at: [12.15650, 51.26930], facing: 160, state: routed, frontage_m: 80, depth_m: 30, note: "Crews flee; the Yellow Brigade spikes the guns" }
+      - { t: 1632-11-16T12:45, at: [12.15650, 51.26930], facing: 160, state: formed, frontage_m: 80, depth_m: 30, note: "Back in Imperial hands" }
+      - { t: 1632-11-16T15:20, at: [12.15650, 51.26930], facing: 160, state: engaged, frontage_m: 80, depth_m: 30 }
+      - { t: 1632-11-16T15:30, at: [12.15650, 51.26930], facing: 160, state: routed, frontage_m: 80, depth_m: 30, note: "Taken again and turned on the Imperial left" }
+      - { t: 1632-11-16T18:00, at: [12.15650, 51.26930], facing: 160, state: routed, frontage_m: 80, depth_m: 30 }
+  - id: imp-sq1
+    side: imperials
+    name: "Foot squadron: Waldstein and Alt-Sachsen"
+    short: "Waldstein"
+    type: infantry
+    echelon: battalion
+    strength: 1000
+    track:
+      - { t: 1632-11-16T07:00, at: [12.14646, 51.26299], facing: 135, state: formed, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T11:50, at: [12.14646, 51.26299], facing: 135, state: engaged, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T13:00, at: [12.14688, 51.26249], facing: 135, state: engaged, frontage_m: 153, depth_m: 40, note: "Counter-attack to the road" }
+      - { t: 1632-11-16T14:00, at: [12.14646, 51.26299], facing: 135, state: formed, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T15:50, at: [12.14646, 51.26299], facing: 135, state: engaged, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T16:00, at: [12.14607, 51.26325], facing: 135, state: engaged, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T16:45, at: [12.14608, 51.26264], facing: 135, state: engaged, frontage_m: 153, depth_m: 40, note: "Retakes the windmill battery" }
+      - { t: 1632-11-16T18:00, at: [12.14481, 51.26362], facing: 135, state: formed, frontage_m: 153, depth_m: 40, strength: 600 }
+  - id: imp-sq2
+    side: imperials
+    name: "Foot squadron: Colloredo and Chiesa"
+    short: "Colloredo"
+    type: infantry
+    echelon: battalion
+    strength: 1000
+    track:
+      - { t: 1632-11-16T07:00, at: [12.14878, 51.26434], facing: 135, state: formed, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T11:40, at: [12.14878, 51.26434], facing: 135, state: engaged, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T12:00, at: [12.14878, 51.26434], facing: 135, state: engaged, frontage_m: 153, depth_m: 40, note: "Stops the Old Blue Brigade" }
+      - { t: 1632-11-16T12:45, at: [12.14989, 51.26364], facing: 135, state: engaged, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T13:30, at: [12.14878, 51.26434], facing: 135, state: formed, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T15:50, at: [12.14832, 51.26407], facing: 135, state: engaged, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T16:00, at: [12.14829, 51.26405], facing: 135, state: engaged, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T18:00, at: [12.14591, 51.26499], facing: 135, state: formed, frontage_m: 153, depth_m: 40, strength: 650 }
+  - id: imp-sq3
+    side: imperials
+    name: "Foot squadron: Friedrich Breuner and Grana"
+    short: "Grana"
+    type: infantry
+    echelon: battalion
+    strength: 1000
+    track:
+      - { t: 1632-11-16T07:00, at: [12.15109, 51.26569], facing: 135, state: formed, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T11:30, at: [12.15109, 51.26569], facing: 135, state: engaged, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T13:00, at: [12.15168, 51.26529], facing: 135, state: engaged, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T13:15, at: [12.15109, 51.26569], facing: 135, state: engaged, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T14:00, at: [12.15109, 51.26569], facing: 135, state: formed, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T15:30, at: [12.15109, 51.26569], facing: 135, state: engaged, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T17:00, at: [12.14761, 51.26648], facing: 135, state: moving, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T18:00, at: [12.14662, 51.26689], facing: 135, state: formed, frontage_m: 153, depth_m: 40, strength: 650 }
+  - id: imp-sq4
+    side: imperials
+    name: "Foot squadron: Breuner (General of Artillery’s regiment)"
+    short: "GFZM Breuner"
+    type: infantry
+    echelon: battalion
+    strength: 1000
+    track:
+      - { t: 1632-11-16T07:00, at: [12.15341, 51.26704], facing: 135, state: formed, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T11:45, at: [12.15341, 51.26704], facing: 135, state: engaged, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T12:45, at: [12.15390, 51.26672], facing: 135, state: engaged, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T14:00, at: [12.15341, 51.26704], facing: 135, state: formed, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T15:30, at: [12.15341, 51.26704], facing: 135, state: engaged, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T17:00, at: [12.14963, 51.26803], facing: 135, state: moving, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T18:00, at: [12.14854, 51.26850], facing: 135, state: formed, frontage_m: 153, depth_m: 40, strength: 650 }
+  - id: imp-sq5
+    side: imperials
+    name: "Foot squadron: Comargo"
+    short: "Comargo"
+    type: infantry
+    echelon: battalion
+    strength: 1000
+    track:
+      - { t: 1632-11-16T07:00, at: [12.15571, 51.26839], facing: 135, state: formed, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T11:20, at: [12.15571, 51.26839], facing: 135, state: engaged, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T11:30, at: [12.15571, 51.26839], facing: 135, state: engaged, frontage_m: 153, depth_m: 40, note: "Comargo mortally wounded" }
+      - { t: 1632-11-16T11:50, at: [12.15126, 51.27009], facing: 135, state: routed, frontage_m: 153, depth_m: 40, note: "Münchhausen takes it behind the second line to re-form" }
+      - { t: 1632-11-16T12:20, at: [12.15186, 51.26995], facing: 135, state: formed, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T12:35, at: [12.15186, 51.26995], facing: 135, state: moving, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T12:45, at: [12.15106, 51.26818], facing: 135, state: engaged, frontage_m: 153, depth_m: 40, note: "With Baden against the Yellow Brigade" }
+      - { t: 1632-11-16T13:15, at: [12.15106, 51.26818], facing: 135, state: engaged, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T14:00, at: [12.15542, 51.26822], facing: 135, state: formed, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T15:20, at: [12.15542, 51.26822], facing: 135, state: engaged, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T15:30, at: [12.15542, 51.26822], facing: 135, state: engaged, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T17:00, at: [12.15300, 51.27100], facing: 135, state: moving, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T18:00, at: [12.15200, 51.27200], facing: 135, state: formed, frontage_m: 153, depth_m: 40, strength: 500 }
+  - id: imp-baden
+    side: imperials
+    name: "Foot squadron: Baden (second line)"
+    short: "Baden"
+    type: infantry
+    echelon: battalion
+    strength: 1000
+    track:
+      - { t: 1632-11-16T07:00, at: [12.15235, 51.26950], facing: 135, state: formed, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T12:30, at: [12.15274, 51.26923], facing: 135, state: engaged, frontage_m: 153, depth_m: 40, note: "Heaviest losses of any Imperial unit" }
+      - { t: 1632-11-16T13:15, at: [12.15235, 51.26950], facing: 135, state: formed, frontage_m: 153, depth_m: 40, strength: 500 }
+      - { t: 1632-11-16T15:30, at: [12.15235, 51.26950], facing: 135, state: engaged, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T18:00, at: [12.15000, 51.27100], facing: 135, state: formed, frontage_m: 153, depth_m: 40 }
+  - id: imp-jungbreuner
+    side: imperials
+    name: "Foot squadron: Jung-Breuner (second line)"
+    short: "Jung-Breuner"
+    type: infantry
+    echelon: battalion
+    strength: 1000
+    track:
+      - { t: 1632-11-16T07:00, at: [12.14763, 51.26674], facing: 135, state: formed, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T12:50, at: [12.14763, 51.26674], facing: 135, state: moving, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T13:00, at: [12.14754, 51.26521], facing: 135, state: moving, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T15:30, at: [12.14754, 51.26521], facing: 135, state: moving, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T16:00, at: [12.14543, 51.26373], facing: 135, state: engaged, frontage_m: 153, depth_m: 40, note: "Gathered at the windmills" }
+      - { t: 1632-11-16T16:45, at: [12.14489, 51.26314], facing: 135, state: engaged, frontage_m: 153, depth_m: 40 }
+      - { t: 1632-11-16T18:00, at: [12.14405, 51.26440], facing: 135, state: formed, frontage_m: 153, depth_m: 40, strength: 650 }
+  - id: imp-reserve-musk
+    side: imperials
+    name: "Musketeer reserve (five companies)"
+    short: "Reserve"
+    type: musketeers
+    echelon: company
+    strength: 500
+    track:
+      - { t: 1632-11-16T07:00, at: [12.14866, 51.26894], facing: 135, state: formed, frontage_m: 100, depth_m: 30 }
+      - { t: 1632-11-16T15:30, at: [12.14866, 51.26894], facing: 135, state: moving, frontage_m: 100, depth_m: 30 }
+      - { t: 1632-11-16T15:45, at: [12.14551, 51.26526], facing: 135, state: moving, frontage_m: 100, depth_m: 30 }
+      - { t: 1632-11-16T16:30, at: [12.14565, 51.26411], facing: 135, state: engaged, frontage_m: 100, depth_m: 30 }
+      - { t: 1632-11-16T18:00, at: [12.14620, 51.26580], facing: 135, state: formed, frontage_m: 100, depth_m: 30 }
+  - id: imp-ditch-right
+    side: imperials
+    name: "Musketeers in the road ditch (right centre): ranks sent forward from the foot squadrons, not a unit of their own"
+    short: "Ditch"
+    type: musketeers
+    echelon: company
+    track:
+      - { t: 1632-11-16T07:00, at: [12.14935, 51.26400], facing: 135, state: formed, frontage_m: 300, depth_m: 10 }
+      - { t: 1632-11-16T10:00, at: [12.14935, 51.26400], facing: 135, state: engaged, frontage_m: 300, depth_m: 10, note: "Skirmishing fire from the road ditch" }
+      - { t: 1632-11-16T11:40, at: [12.14935, 51.26400], facing: 135, state: engaged, frontage_m: 300, depth_m: 10 }
+      - { t: 1632-11-16T11:50, at: [12.14878, 51.26434], facing: 135, state: routed, frontage_m: 150, depth_m: 10 }
+      - { t: 1632-11-16T13:05, at: [12.14878, 51.26434], facing: 135, state: routed, frontage_m: 150, depth_m: 10 }
+      - { t: 1632-11-16T13:15, at: [12.14935, 51.26400], facing: 135, state: engaged, frontage_m: 300, depth_m: 10 }
+      - { t: 1632-11-16T15:50, at: [12.14935, 51.26400], facing: 135, state: engaged, frontage_m: 300, depth_m: 10 }
+      - { t: 1632-11-16T16:00, at: [12.14829, 51.26405], facing: 135, state: routed, frontage_m: 150, depth_m: 10 }
+      - { t: 1632-11-16T18:00, at: [12.14591, 51.26499], facing: 135, state: formed, frontage_m: 150, depth_m: 10 }
+  - id: imp-ditch-left
+    side: imperials
+    name: "Musketeers in the road ditch (left centre): ranks sent forward from the foot squadrons, not a unit of their own"
+    short: "Ditch"
+    type: musketeers
+    echelon: company
+    track:
+      - { t: 1632-11-16T07:00, at: [12.15481, 51.26719], facing: 135, state: formed, frontage_m: 300, depth_m: 10 }
+      - { t: 1632-11-16T10:30, at: [12.15481, 51.26719], facing: 135, state: engaged, frontage_m: 300, depth_m: 10 }
+      - { t: 1632-11-16T11:05, at: [12.15481, 51.26719], facing: 135, state: engaged, frontage_m: 300, depth_m: 10 }
+      - { t: 1632-11-16T11:15, at: [12.15341, 51.26704], facing: 135, state: routed, frontage_m: 150, depth_m: 10 }
+      - { t: 1632-11-16T13:05, at: [12.15341, 51.26704], facing: 135, state: routed, frontage_m: 150, depth_m: 10 }
+      - { t: 1632-11-16T13:15, at: [12.15481, 51.26719], facing: 135, state: engaged, frontage_m: 300, depth_m: 10 }
+      - { t: 1632-11-16T15:20, at: [12.15481, 51.26719], facing: 135, state: engaged, frontage_m: 300, depth_m: 10 }
+      - { t: 1632-11-16T15:30, at: [12.15341, 51.26704], facing: 135, state: routed, frontage_m: 150, depth_m: 10 }
+      - { t: 1632-11-16T17:00, at: [12.14963, 51.26803], facing: 135, state: routed, frontage_m: 150, depth_m: 10 }
+      - { t: 1632-11-16T18:00, at: [12.14854, 51.26850], facing: 135, state: formed, frontage_m: 150, depth_m: 10 }
+  - id: imp-gardens
+    side: imperials
+    name: "Musketeers in the Lützen gardens"
+    short: "Gardens"
+    type: musketeers
+    echelon: company
+    strength: 400
+    track:
+      - { t: 1632-11-16T07:00, at: [12.14350, 51.25850], facing: 200, state: engaged, frontage_m: 120, depth_m: 20, note: "Fire on the Swedish vanguard from the town walls" }
+      - { t: 1632-11-16T10:30, at: [12.14430, 51.26070], facing: 150, state: formed, frontage_m: 120, depth_m: 20, note: "Lützen set on fire; the musketeers move into the walled gardens" }
+      - { t: 1632-11-16T11:45, at: [12.14430, 51.26070], facing: 150, state: engaged, frontage_m: 120, depth_m: 20 }
+      - { t: 1632-11-16T16:15, at: [12.14430, 51.26070], facing: 150, state: engaged, frontage_m: 120, depth_m: 20 }
+      - { t: 1632-11-16T16:30, at: [12.14300, 51.26320], facing: 150, state: routed, frontage_m: 120, depth_m: 20, note: "The gardens are cleared in the afternoon (time uncertain)" }
+      - { t: 1632-11-16T18:00, at: [12.14250, 51.26500], facing: 150, state: formed, frontage_m: 120, depth_m: 20 }
+  - id: imp-croats-right
+    side: imperials
+    name: "Croats on the right wing"
+    short: "Croats"
+    type: cavalry
+    echelon: regiment
+    strength: 100
+    track:
+      - { t: 1632-11-16T07:00, at: [12.14620, 51.26110], facing: 150, state: formed, frontage_m: 40, depth_m: 15 }
+      - { t: 1632-11-16T11:40, at: [12.14620, 51.26110], facing: 150, state: engaged, frontage_m: 40, depth_m: 15 }
+      - { t: 1632-11-16T11:50, at: [12.14050, 51.26680], facing: 320, state: routed, frontage_m: 40, depth_m: 15, note: "Thrown back into Hagen’s regiment, which breaks" }
+      - { t: 1632-11-16T12:30, at: [12.13800, 51.27200], facing: 320, state: routed, frontage_m: 40, depth_m: 15 }
+  - id: imp-holk-cuir
+    side: imperials
+    name: "Holk’s cuirassiers (Uhlefeld)"
+    short: "Holk"
+    type: cavalry
+    echelon: regiment
+    strength: 250
+    track:
+      - { t: 1632-11-16T07:00, at: [12.14320, 51.26410], facing: 150, state: formed, frontage_m: 60, depth_m: 15 }
+      - { t: 1632-11-16T12:10, at: [12.14350, 51.26380], facing: 150, state: engaged, frontage_m: 60, depth_m: 15 }
+      - { t: 1632-11-16T12:15, at: [12.14350, 51.26380], facing: 150, state: engaged, frontage_m: 60, depth_m: 15, note: "Stands firm" }
+      - { t: 1632-11-16T13:00, at: [12.14410, 51.26140], facing: 140, state: engaged, frontage_m: 60, depth_m: 15, note: "Wallenstein’s counter-attack" }
+      - { t: 1632-11-16T14:00, at: [12.14320, 51.26410], facing: 150, state: formed, frontage_m: 60, depth_m: 15 }
+      - { t: 1632-11-16T15:30, at: [12.14350, 51.26370], facing: 150, state: engaged, frontage_m: 60, depth_m: 15 }
+      - { t: 1632-11-16T18:00, at: [12.14200, 51.26650], facing: 150, state: formed, frontage_m: 60, depth_m: 15, strength: 170 }
+  - id: imp-trcka-cuir
+    side: imperials
+    name: "Trcka’s and Desfours’ cuirassiers"
+    short: "Trcka"
+    type: cavalry
+    echelon: regiment
+    strength: 550
+    track:
+      - { t: 1632-11-16T07:00, at: [12.14180, 51.26520], facing: 150, state: formed, frontage_m: 110, depth_m: 15 }
+      - { t: 1632-11-16T12:15, at: [12.14250, 51.26450], facing: 150, state: engaged, frontage_m: 110, depth_m: 15, note: "Stands firm" }
+      - { t: 1632-11-16T13:00, at: [12.14420, 51.26220], facing: 140, state: engaged, frontage_m: 110, depth_m: 15 }
+      - { t: 1632-11-16T14:00, at: [12.14180, 51.26520], facing: 150, state: formed, frontage_m: 110, depth_m: 15 }
+      - { t: 1632-11-16T15:30, at: [12.14240, 51.26460], facing: 150, state: engaged, frontage_m: 110, depth_m: 15 }
+      - { t: 1632-11-16T18:00, at: [12.14050, 51.26720], facing: 150, state: formed, frontage_m: 110, depth_m: 15 }
+  - id: imp-hagen
+    side: imperials
+    name: "Hagen’s harquebusiers"
+    short: "Hagen"
+    type: cavalry
+    echelon: regiment
+    strength: 800
+    track:
+      - { t: 1632-11-16T07:00, at: [12.14020, 51.26630], facing: 150, state: formed, frontage_m: 160, depth_m: 15 }
+      - { t: 1632-11-16T11:45, at: [12.14020, 51.26630], facing: 150, state: routed, frontage_m: 160, depth_m: 15 }
+      - { t: 1632-11-16T11:50, at: [12.13950, 51.26900], facing: 330, state: routed, frontage_m: 160, depth_m: 15 }
+      - { t: 1632-11-16T12:15, at: [12.14800, 51.27300], facing: 60, state: moving, frontage_m: 160, depth_m: 15, note: "Rides to the left wing against orders" }
+      - { t: 1632-11-16T12:45, at: [12.15600, 51.27520], facing: 120, state: formed, frontage_m: 160, depth_m: 15 }
+      - { t: 1632-11-16T13:00, at: [12.15600, 51.27520], facing: 120, state: moving, frontage_m: 160, depth_m: 15 }
+      - { t: 1632-11-16T13:15, at: [12.14800, 51.27300], facing: 250, state: moving, frontage_m: 160, depth_m: 15, note: "Back to the right wing, and stays out of the fight" }
+      - { t: 1632-11-16T13:45, at: [12.14200, 51.27000], facing: 150, state: formed, frontage_m: 160, depth_m: 15 }
+      - { t: 1632-11-16T18:00, at: [12.14200, 51.27000], facing: 150, state: formed, frontage_m: 160, depth_m: 15 }
+  - id: imp-westrumb
+    side: imperials
+    name: "Westrumb’s harquebusiers (right-wing reserve)"
+    short: "Westrumb"
+    type: cavalry
+    echelon: regiment
+    strength: 100
+    track:
+      - { t: 1632-11-16T07:00, at: [12.14400, 51.26680], facing: 150, state: formed, frontage_m: 30, depth_m: 15 }
+      - { t: 1632-11-16T10:30, at: [12.14400, 51.26680], facing: 150, state: moving, frontage_m: 30, depth_m: 15 }
+      - { t: 1632-11-16T10:50, at: [12.15200, 51.27300], facing: 60, state: moving, frontage_m: 30, depth_m: 15, note: "Sent to Holk on the left" }
+      - { t: 1632-11-16T11:15, at: [12.15720, 51.27520], facing: 110, state: formed, frontage_m: 30, depth_m: 15 }
+      - { t: 1632-11-16T12:40, at: [12.15720, 51.27520], facing: 110, state: moving, frontage_m: 30, depth_m: 15 }
+      - { t: 1632-11-16T13:00, at: [12.15000, 51.27000], facing: 250, state: moving, frontage_m: 30, depth_m: 15, note: "Back to the right wing" }
+      - { t: 1632-11-16T13:30, at: [12.14424, 51.26208], facing: 140, state: engaged, frontage_m: 30, depth_m: 15 }
+      - { t: 1632-11-16T16:30, at: [12.14424, 51.26208], facing: 140, state: engaged, frontage_m: 30, depth_m: 15 }
+      - { t: 1632-11-16T18:00, at: [12.14400, 51.26680], facing: 150, state: formed, frontage_m: 30, depth_m: 15 }
+  - id: imp-drost
+    side: imperials
+    name: "Drost’s harquebusiers"
+    short: "Drost"
+    type: cavalry
+    echelon: regiment
+    strength: 250
+    track:
+      - { t: 1632-11-16T07:00, at: [12.14180, 51.26740], facing: 150, state: formed, frontage_m: 60, depth_m: 15, note: "On the right wing beside Hagen (Trauttmansdorff’s list); its part in the fighting is not recorded" }
+      - { t: 1632-11-16T18:00, at: [12.14180, 51.26740], facing: 150, state: formed, frontage_m: 60, depth_m: 15 }
+  - id: imp-westfalen
+    side: imperials
+    name: "Westfalen’s harquebusiers (reserve)"
+    short: "Westfalen"
+    type: cavalry
+    echelon: regiment
+    strength: 150
+    track:
+      - { t: 1632-11-16T07:00, at: [12.14900, 51.26980], facing: 135, state: formed, frontage_m: 40, depth_m: 15, note: "In the second-line reserve (Trauttmansdorff’s list); its part in the fighting is not recorded" }
+      - { t: 1632-11-16T18:00, at: [12.14900, 51.26980], facing: 135, state: formed, frontage_m: 40, depth_m: 15 }
+  - id: imp-tontinelli
+    side: imperials
+    name: "Tontinelli’s harquebusiers (reserve)"
+    short: "Tontinelli"
+    type: cavalry
+    echelon: regiment
+    strength: 250
+    track:
+      - { t: 1632-11-16T07:00, at: [12.15050, 51.27050], facing: 135, state: formed, frontage_m: 60, depth_m: 15, note: "Arrived from Pappenheim’s corps in the morning" }
+      - { t: 1632-11-16T12:40, at: [12.15050, 51.27050], facing: 135, state: moving, frontage_m: 60, depth_m: 15 }
+      - { t: 1632-11-16T13:00, at: [12.14700, 51.26600], facing: 135, state: engaged, frontage_m: 60, depth_m: 15 }
+      - { t: 1632-11-16T14:00, at: [12.15050, 51.27050], facing: 135, state: formed, frontage_m: 60, depth_m: 15 }
+      - { t: 1632-11-16T17:00, at: [12.15050, 51.27050], facing: 135, state: moving, frontage_m: 60, depth_m: 15 }
+      - { t: 1632-11-16T18:00, at: [12.14900, 51.27200], facing: 135, state: formed, frontage_m: 60, depth_m: 15 }
+  - id: imp-bredau
+    side: imperials
+    name: "Bredau’s cuirassiers (reserve)"
+    short: "Bredau"
+    type: cavalry
+    echelon: regiment
+    strength: 300
+    track:
+      - { t: 1632-11-16T07:00, at: [12.15450, 51.27120], facing: 135, state: formed, frontage_m: 70, depth_m: 15, note: "Arrived from Pappenheim’s corps in the morning" }
+      - { t: 1632-11-16T11:50, at: [12.15450, 51.27000], facing: 135, state: engaged, frontage_m: 70, depth_m: 15, note: "Covers Comargo’s retreat" }
+      - { t: 1632-11-16T12:15, at: [12.15900, 51.27350], facing: 100, state: moving, frontage_m: 70, depth_m: 15 }
+      - { t: 1632-11-16T12:30, at: [12.16100, 51.27280], facing: 100, state: engaged, frontage_m: 70, depth_m: 15 }
+      - { t: 1632-11-16T13:30, at: [12.15900, 51.27250], facing: 100, state: formed, frontage_m: 70, depth_m: 15 }
+      - { t: 1632-11-16T17:00, at: [12.15900, 51.27250], facing: 100, state: moving, frontage_m: 70, depth_m: 15 }
+      - { t: 1632-11-16T18:00, at: [12.15600, 51.27650], facing: 120, state: formed, frontage_m: 70, depth_m: 15 }
+  - id: imp-gotz
+    side: imperials
+    name: "Götz’s cuirassiers (Falkenberg)"
+    short: "Götz"
+    type: cavalry
+    echelon: regiment
+    strength: 400
+    track:
+      - { t: 1632-11-16T07:00, at: [12.15850, 51.27120], facing: 105, state: formed, frontage_m: 80, depth_m: 15 }
+      - { t: 1632-11-16T11:30, at: [12.15850, 51.27120], facing: 105, state: engaged, frontage_m: 80, depth_m: 15 }
+      - { t: 1632-11-16T12:15, at: [12.16020, 51.27020], facing: 110, state: engaged, frontage_m: 80, depth_m: 15 }
+      - { t: 1632-11-16T12:50, at: [12.15850, 51.26900], facing: 120, state: engaged, frontage_m: 80, depth_m: 15, note: "In the melee where the King was killed (one tradition)" }
+      - { t: 1632-11-16T13:30, at: [12.15850, 51.27120], facing: 105, state: formed, frontage_m: 80, depth_m: 15 }
+      - { t: 1632-11-16T15:20, at: [12.15914, 51.27083], facing: 105, state: engaged, frontage_m: 80, depth_m: 15 }
+      - { t: 1632-11-16T15:30, at: [12.15920, 51.27080], facing: 105, state: engaged, frontage_m: 80, depth_m: 15 }
+      - { t: 1632-11-16T16:30, at: [12.15650, 51.27400], facing: 105, state: moving, frontage_m: 80, depth_m: 15, note: "Out of range of the turned battery" }
+      - { t: 1632-11-16T18:00, at: [12.15500, 51.27550], facing: 105, state: formed, frontage_m: 80, depth_m: 15 }
+  - id: imp-piccolomini
+    side: imperials
+    name: "Piccolomini’s harquebusiers"
+    short: "Piccolomini"
+    type: cavalry
+    echelon: regiment
+    strength: 500
+    commander: piccolomini
+    track:
+      - { t: 1632-11-16T07:00, at: [12.15820, 51.27270], facing: 105, state: formed, frontage_m: 100, depth_m: 15 }
+      - { t: 1632-11-16T11:30, at: [12.15820, 51.27270], facing: 105, state: engaged, frontage_m: 100, depth_m: 15 }
+      - { t: 1632-11-16T12:15, at: [12.16100, 51.27120], facing: 110, state: engaged, frontage_m: 100, depth_m: 15, note: "Charges the Swedish Brigade’s right squadron" }
+      - { t: 1632-11-16T12:45, at: [12.15940, 51.27040], facing: 110, state: engaged, frontage_m: 100, depth_m: 15, strength: 300 }
+      - { t: 1632-11-16T13:15, at: [12.15050, 51.26800], facing: 250, state: moving, frontage_m: 100, depth_m: 15, note: "To the right wing (Schürger); the German article has him go the other way, from the Lützen side to the east" }
+      - { t: 1632-11-16T13:45, at: [12.14400, 51.26500], facing: 150, state: engaged, frontage_m: 100, depth_m: 15 }
+      - { t: 1632-11-16T16:30, at: [12.14400, 51.26480], facing: 150, state: engaged, frontage_m: 100, depth_m: 15 }
+      - { t: 1632-11-16T18:00, at: [12.14520, 51.26720], facing: 150, state: formed, frontage_m: 100, depth_m: 15 }
+  - id: imp-left-harq
+    side: imperials
+    name: "Leutersheim’s and Loyers’s harquebusiers"
+    short: "Leutersheim, Loyers"
+    type: cavalry
+    echelon: brigade
+    strength: 400
+    track:
+      - { t: 1632-11-16T07:00, at: [12.15850, 51.27450], facing: 100, state: formed, frontage_m: 180, depth_m: 15 }
+      - { t: 1632-11-16T11:45, at: [12.15920, 51.27450], facing: 100, state: engaged, frontage_m: 180, depth_m: 15 }
+      - { t: 1632-11-16T12:00, at: [12.15650, 51.27750], facing: 300, state: routed, frontage_m: 180, depth_m: 15 }
+      - { t: 1632-11-16T12:30, at: [12.16050, 51.27520], facing: 100, state: engaged, frontage_m: 180, depth_m: 15, note: "Rallied as Pappenheim arrives" }
+      - { t: 1632-11-16T13:15, at: [12.15850, 51.27450], facing: 100, state: formed, frontage_m: 180, depth_m: 15 }
+      - { t: 1632-11-16T15:30, at: [12.15950, 51.27400], facing: 100, state: engaged, frontage_m: 180, depth_m: 15 }
+      - { t: 1632-11-16T16:30, at: [12.15650, 51.27650], facing: 100, state: moving, frontage_m: 180, depth_m: 15 }
+      - { t: 1632-11-16T18:00, at: [12.15500, 51.27750], facing: 100, state: formed, frontage_m: 180, depth_m: 15 }
+  - id: imp-lohe
+    side: imperials
+    name: "Lohe’s cuirassiers"
+    short: "Lohe"
+    type: cavalry
+    echelon: regiment
+    strength: 150
+    track:
+      - { t: 1632-11-16T07:00, at: [12.15880, 51.27600], facing: 100, state: formed, frontage_m: 40, depth_m: 15 }
+      - { t: 1632-11-16T11:45, at: [12.15920, 51.27600], facing: 100, state: engaged, frontage_m: 40, depth_m: 15 }
+      - { t: 1632-11-16T12:30, at: [12.15750, 51.27950], facing: 330, state: routed, frontage_m: 40, depth_m: 15 }
+      - { t: 1632-11-16T13:15, at: [12.15700, 51.27800], facing: 100, state: formed, frontage_m: 40, depth_m: 15 }
+      - { t: 1632-11-16T18:00, at: [12.15550, 51.27850], facing: 100, state: formed, frontage_m: 40, depth_m: 15 }
+  - id: imp-goschutz
+    side: imperials
+    name: "Goschütz’s harquebusiers (left-wing reserve)"
+    short: "Goschütz"
+    type: cavalry
+    echelon: regiment
+    strength: 250
+    track:
+      - { t: 1632-11-16T07:00, at: [12.15600, 51.27450], facing: 100, state: formed, frontage_m: 60, depth_m: 15 }
+      - { t: 1632-11-16T11:00, at: [12.15600, 51.27450], facing: 100, state: moving, frontage_m: 60, depth_m: 15 }
+      - { t: 1632-11-16T11:15, at: [12.15980, 51.27720], facing: 100, state: moving, frontage_m: 60, depth_m: 15, note: "Extends Holk’s line" }
+      - { t: 1632-11-16T11:45, at: [12.16000, 51.27720], facing: 100, state: engaged, frontage_m: 60, depth_m: 15 }
+      - { t: 1632-11-16T13:15, at: [12.15850, 51.27750], facing: 100, state: formed, frontage_m: 60, depth_m: 15 }
+      - { t: 1632-11-16T17:00, at: [12.15850, 51.27750], facing: 100, state: moving, frontage_m: 60, depth_m: 15 }
+      - { t: 1632-11-16T18:00, at: [12.15600, 51.27900], facing: 100, state: formed, frontage_m: 60, depth_m: 15 }
+  - id: imp-croats-left
+    side: imperials
+    name: "Croats on the left wing (Isolani)"
+    short: "Croats"
+    type: cavalry
+    echelon: brigade
+    strength: 800
+    commander: isolani
+    track:
+      - { t: 1632-11-16T07:00, at: [12.16550, 51.27120], facing: 110, state: formed, frontage_m: 300, depth_m: 15 }
+      - { t: 1632-11-16T07:45, at: [12.16550, 51.27120], facing: 110, state: moving, frontage_m: 300, depth_m: 15 }
+      - { t: 1632-11-16T08:15, at: [12.17000, 51.25600], facing: 180, state: engaged, frontage_m: 300, depth_m: 15, note: "Skirmish at the Floßgraben bridges" }
+      - { t: 1632-11-16T10:15, at: [12.16550, 51.27120], facing: 110, state: formed, frontage_m: 300, depth_m: 15 }
+      - { t: 1632-11-16T10:40, at: [12.16550, 51.27120], facing: 110, state: engaged, frontage_m: 300, depth_m: 15 }
+      - { t: 1632-11-16T10:45, at: [12.16850, 51.27400], facing: 120, state: engaged, frontage_m: 300, depth_m: 15, note: "Attacked by Stålhandske’s Finns" }
+      - { t: 1632-11-16T11:00, at: [12.17350, 51.28000], facing: 30, state: routed, frontage_m: 300, depth_m: 15, note: "Over the Leipzig bridge" }
+      - { t: 1632-11-16T11:50, at: [12.16600, 51.28200], facing: 140, state: formed, frontage_m: 300, depth_m: 15, note: "Rallied; joins Pappenheim’s arrival" }
+      - { t: 1632-11-16T12:15, at: [12.16600, 51.28200], facing: 140, state: engaged, frontage_m: 300, depth_m: 15 }
+      - { t: 1632-11-16T12:30, at: [12.17200, 51.27550], facing: 140, state: engaged, frontage_m: 300, depth_m: 15 }
+      - { t: 1632-11-16T13:30, at: [12.18100, 51.26500], facing: 180, state: moving, frontage_m: 300, depth_m: 15, note: "Round behind the Swedish right, over the Floßgraben" }
+      - { t: 1632-11-16T14:30, at: [12.17600, 51.25100], facing: 250, state: engaged, frontage_m: 300, depth_m: 15, note: "Attack the Swedish baggage at Meuchen" }
+      - { t: 1632-11-16T15:15, at: [12.18800, 51.25800], facing: 60, state: routed, frontage_m: 300, depth_m: 15 }
+  - id: imp-baggage
+    side: imperials
+    name: "Imperial baggage train"
+    short: "Baggage"
+    type: baggage
+    track:
+      - { t: 1632-11-16T07:00, at: [12.15600, 51.27950], facing: 135, state: formed, frontage_m: 200, depth_m: 80 }
+      - { t: 1632-11-16T10:30, at: [12.15600, 51.27950], facing: 135, state: moving, frontage_m: 200, depth_m: 80 }
+      - { t: 1632-11-16T11:15, at: [12.14300, 51.27250], facing: 135, state: moving, frontage_m: 200, depth_m: 80, note: "Moved behind the right wing for fear of the Swedish right" }
+      - { t: 1632-11-16T13:30, at: [12.14300, 51.27250], facing: 135, state: routed, frontage_m: 200, depth_m: 80, note: "Looted by Bönninghausen’s men; camp followers ride off on the draught horses" }
+      - { t: 1632-11-16T18:00, at: [12.14300, 51.27250], facing: 135, state: routed, frontage_m: 200, depth_m: 80 }
+  - id: pap-cav
+    side: imperials
+    name: "Pappenheim’s cavalry: lifeguards, Sparr, Bönninghausen, Lamboy"
+    short: "Pappenheim"
+    type: cavalry
+    echelon: brigade
+    strength: 1400
+    commander: pappenheim
+    track:
+      - { t: 1632-11-16T11:45, at: [12.15200, 51.28450], facing: 140, state: moving, frontage_m: 280, depth_m: 15, note: "From Halle" }
+      - { t: 1632-11-16T12:05, at: [12.15850, 51.27950], facing: 140, state: moving, frontage_m: 280, depth_m: 15 }
+      - { t: 1632-11-16T12:20, at: [12.16250, 51.27650], facing: 150, state: engaged, frontage_m: 280, depth_m: 15, note: "Strikes the flank of the Swedish right wing" }
+      - { t: 1632-11-16T12:45, at: [12.15900, 51.27950], facing: 330, state: routed, frontage_m: 280, depth_m: 15, strength: 900, note: "Pappenheim falls; Bönninghausen rides off, Sparr refuses to fight" }
+      - { t: 1632-11-16T13:30, at: [12.15000, 51.28600], facing: 330, state: routed, frontage_m: 280, depth_m: 15, strength: 600 }
+  - id: pap-light
+    side: imperials
+    name: "Pappenheim’s Croats and Poles"
+    short: "Croats"
+    type: cavalry
+    echelon: brigade
+    strength: 1000
+    track:
+      - { t: 1632-11-16T11:50, at: [12.16000, 51.28450], facing: 130, state: moving, frontage_m: 300, depth_m: 15 }
+      - { t: 1632-11-16T12:20, at: [12.16675, 51.27962], facing: 130, state: engaged, frontage_m: 300, depth_m: 15 }
+      - { t: 1632-11-16T12:30, at: [12.16900, 51.27800], facing: 160, state: engaged, frontage_m: 300, depth_m: 15, note: "Outflank the Swedish right" }
+      - { t: 1632-11-16T13:00, at: [12.18300, 51.27000], facing: 180, state: moving, frontage_m: 300, depth_m: 15 }
+      - { t: 1632-11-16T13:30, at: [12.18050, 51.26750], facing: 200, state: engaged, frontage_m: 300, depth_m: 15, note: "Clash with Bulach’s squadrons beyond the Floßgraben" }
+      - { t: 1632-11-16T14:30, at: [12.17950, 51.25600], facing: 220, state: engaged, frontage_m: 300, depth_m: 15 }
+      - { t: 1632-11-16T15:30, at: [12.19000, 51.26400], facing: 40, state: routed, frontage_m: 300, depth_m: 15 }
+  - id: pap-foot
+    side: imperials
+    name: "Pappenheim’s infantry (Reinach): six regiments"
+    short: "Reinach"
+    type: infantry
+    echelon: brigade
+    strength: 2900
+    track:
+      - { t: 1632-11-16T17:30, at: [12.14400, 51.28500], facing: 150, state: moving, frontage_m: 400, depth_m: 40, note: "Marching from Halle since the morning" }
+      - { t: 1632-11-16T18:00, at: [12.14650, 51.27750], facing: 150, state: formed, frontage_m: 400, depth_m: 40, note: "Arrives after or close to nightfall" }
+people:
+  - id: gustavus
+    name: Gustavus Adolphus
+    role: King of Sweden; commands the army and leads its right wing
+    side: swedes
+    track:
+      - { t: 1632-11-16T07:00, with: sw-right-cav }
+      - { t: 1632-11-16T12:30, with: sw-smaland }
+      - { t: 1632-11-16T12:45, at: [12.15900, 51.26950] }
+      - { t: 1632-11-16T12:55, at: [12.15658, 51.26790] }
+    events:
+      - { t: 1632-11-16T12:45, kind: wounded, at: [12.15900, 51.26950], text: "Leading the Småland cavalry to help his infantry, he is shot in the left arm and can no longer control his horse. He wore no armour that day because of an old wound." }
+      - { t: 1632-11-16T12:55, kind: killed, at: [12.15658, 51.26790], text: "Separated from his men in the smoke, he is shot again and stabbed by Imperial horsemen, and his body is stripped. Tradition and the Schwedenstein put the spot here; the times given run from about 12:00 to after 13:00, and Schürger argues that no one saw where he fell. His body was found that evening under other dead." }
+  - id: bernhard
+    name: Bernhard of Saxe-Weimar
+    role: Lieutenant-general; commands the Swedish left wing, then leads the army
+    side: swedes
+    track:
+      - { t: 1632-11-16T07:00, with: sw-left-cav }
+      - { t: 1632-11-16T15:45, with: sw-green }
+      - { t: 1632-11-16T17:00, with: sw-left-cav }
+    events:
+      - { t: 1632-11-16T13:30, kind: command, at: [12.15100, 51.25760], text: "Takes command of the army after the King's death and resolves to fight on. Most accounts say so; Schürger notes that eyewitnesses and early letters have him share command with Knyphausen." }
+  - id: knyphausen
+    name: Dodo zu Innhausen und Knyphausen
+    role: Major-general; commands the second line
+    side: swedes
+    track:
+      - { t: 1632-11-16T07:00, with: sw-white }
+    events:
+      - { t: 1632-11-16T13:30, kind: command, at: [12.16547, 51.26463], text: "With his own and Duke Wilhelm's brigades and Öhm's horse still fresh, he holds the line while the broken first line rallies behind it. Schürger thinks he then led the right wing's afternoon attack." }
+  - id: stalhandske
+    name: Torsten Stålhandske
+    role: Colonel of the Finnish cavalry on the far right
+    side: swedes
+    track:
+      - { t: 1632-11-16T07:00, with: sw-finns }
+    events:
+      - { t: 1632-11-16T14:00, kind: command, at: [12.16900, 51.26650], text: "Given command of the Swedish cavalry by Bernhard, by the Swedish Wikipedia account." }
+  - id: brahe
+    name: Nils Brahe
+    role: Major-general; leads the Yellow Brigade (the King's guard) himself, and in name the first-line centre
+    side: swedes
+    track:
+      - { t: 1632-11-16T07:00, with: sw-yellow }
+    events:
+      - { t: 1632-11-16T10:30, kind: command, text: "In the first line with the Yellow Brigade, the King's guard in yellow and grey, which he leads himself. In name he commands the whole first-line centre, but the King and Bernhard take over the brigades next to their wings." }
+      - { t: 1632-11-16T11:00, kind: action, text: "Leads the brigade across the Via Regia under fire from the Imperial musketeers in the road ditches." }
+      - { t: 1632-11-16T11:30, kind: action, text: "Takes the small Imperial battery of four 24- and two 12-pounders, whose gunners mostly run, and spikes its guns." }
+      - { t: 1632-11-16T12:00, kind: action, text: "Turns on Comargo's regiment, veterans of up to thirteen years' service, and drives it back after a bitter fight." }
+      - { t: 1632-11-16T12:40, kind: action, text: "Pushes on towards Baden's regiment in the Imperial second line. The Swedish Brigade on his right has fallen back, and in the smoke of the guns and of burning Lützen he does not see how alone his brigade now is. Cuirassiers strike its open flank while its pikemen are locked with the foot." }
+      - { t: 1632-11-16T12:50, kind: wounded, at: [12.15333, 51.26896], text: "Shot in the knee as his brigade is cut to pieces between Baden's foot and the cuirassiers." }
+      - { t: 1632-11-16T13:30, kind: leaves, text: "Carried from the field. Only 324 of his 1,017 men come back relatively unhurt, fighting their way to their own lines; he is drawn with them until they are back, as how and when he was taken off is not recorded. He died at Naumburg fifteen days later." }
+  - id: wallenstein
+    name: Albrecht von Wallenstein
+    role: Generalissimo; commands the Imperial army and its right wing
+    side: imperials
+    track:
+      - { t: 1632-11-16T07:00, at: [12.14800, 51.26600] }
+      - { t: 1632-11-16T11:00, at: [12.14450, 51.26500] }
+      - { t: 1632-11-16T12:55, with: imp-holk-cuir }
+      - { t: 1632-11-16T14:00, at: [12.14500, 51.26500] }
+      - { t: 1632-11-16T16:30, at: [12.14560, 51.26420] }
+      - { t: 1632-11-16T18:00, at: [12.14650, 51.26800] }
+  - id: holk
+    name: Heinrich Holk
+    role: Field marshal-lieutenant; commands the Imperial left wing
+    side: imperials
+    track:
+      - { t: 1632-11-16T07:00, at: [12.15650, 51.27250] }
+      - { t: 1632-11-16T12:45, at: [12.15700, 51.27150] }
+      - { t: 1632-11-16T18:00, at: [12.15400, 51.27600] }
+  - id: piccolomini
+    name: Ottavio Piccolomini
+    role: Colonel of a harquebusier regiment on the inner left wing
+    side: imperials
+    track:
+      - { t: 1632-11-16T07:00, with: imp-piccolomini }
+    events:
+      - { t: 1632-11-16T14:30, kind: wounded, at: [12.14400, 51.26495], text: "Hit by a musket ball and two sword blows, by his nephew Silvio's letter, which gives no time; the German article puts it in the afternoon charges. He fights on." }
+  - id: pappenheim
+    name: Gottfried Heinrich zu Pappenheim
+    role: Field marshal; brings his cavalry from Halle
+    side: imperials
+    track:
+      - { t: 1632-11-16T11:45, with: pap-cav }
+      - { t: 1632-11-16T12:30, at: [12.16150, 51.27650] }
+      - { t: 1632-11-16T13:15, at: [12.15200, 51.28400] }
+    events:
+      - { t: 1632-11-16T11:55, kind: arrives, at: [12.15664, 51.28078], text: "Arrives behind the Imperial left with the cavalry he has led through the night from Halle, about 2,300 to 3,000 horse by different counts." }
+      - { t: 1632-11-16T12:30, kind: wounded, at: [12.16150, 51.27650], text: "Mortally wounded in his first charge, by a falconet ball by the contemporary report (Schürger, from a bullet find, thinks a heavy wall gun or grapeshot more likely); his trumpeter carries him off. Accounts differ on when he died: in the coach taking him from the field (English Wikipedia) or the next morning, 17 November (German Wikipedia)." }
+      - { t: 1632-11-16T13:15, kind: leaves, at: [12.15200, 51.28400], text: Carried from the field. }
+  - id: isolani
+    name: Johann Ludwig Hektor von Isolani
+    role: General of the Croats
+    side: imperials
+    track:
+      - { t: 1632-11-16T07:00, with: imp-croats-left }
+moments:
+  - t: 1632-11-16T07:00
+    title: Dawn on the plain of Lützen
+    body:
+      - At first light (before dawn, by some accounts) Gustavus Adolphus breaks camp near the Rippach to attack Wallenstein, whose army is partly dispersed towards winter quarters. Pappenheim and part of the Imperial army are at Halle to the north-west, ordered back during the night. In the dark the Imperials have formed along the Via Regia north-east of Lützen, with musketeers in the road ditches. Later accounts say they deepened the ditches into trenches; the excavated north ditch shows no sign of it.
+      - It is 16 November by the Gregorian calendar used by the Imperials, and 6 November by the Julian calendar of Sweden and Protestant Germany. Times here are modern local time, following Schürger; contemporary clock times differ, sometimes by hours.
+    facts:
+      - ["Swedish army", "about 19,000: 18,738 (Wilson, via English Wikipedia) or 19,272 (Schürger); 20 heavy and 40 regimental guns"]
+      - ["Imperial army", "13,000 to 15,000 at first (Schürger; 13,900 by the German article); 19,175 with all of Pappenheim’s corps (Wilson, via English Wikipedia)"]
+  - t: 1632-11-16T08:00
+    title: Fired on from Lützen
+    body:
+      - The Swedish vanguard, coming up the Via Regia, is fired on from the town walls and the castle. North of the town the mill race has boggy banks and no bridges, so Gustavus turns his army south, round Lützen, through ground screened by Croats.
+    view: { center: [12.13500, 51.24900], size_km: [3, 2] }
+  - t: 1632-11-16T09:00
+    title: Over the Floßgraben
+    body:
+      - To reach the field the Swedes must cross the Floßgraben, a narrow rafting canal with steep banks and only a few 3 m wide bridges, held for a while by Isolani’s Croats. Makeshift bridges are built from rafting timber, and units cross one by one, re-forming under fire. Most of the heavy guns are held up here.
+      - Many accounts blame the delay on the famous Lützen fog. The eyewitnesses disagree on when there was fog at all; Schürger argues for morning haze thickened by gunsmoke and the smoke of the burning town, and for the canal crossing as the real cause of delay.
+    view: { center: [12.16500, 51.25200], size_km: [3, 2.2] }
+  - t: 1632-11-16T09:30
+    title: The windmill battery opens fire
+    body:
+      - As the Swedish lines form between the town and the canal, the Imperial heavy guns by the windmills open fire, later joined by the small battery on the Imperial left centre. Only three Swedish 24-pounders are up to reply. The fire does little damage at this range, but the Swedish deployment takes until about 10:30.
+  - t: 1632-11-16T10:30
+    title: The armies face each other; Lützen burns
+    body:
+      - The Swedish army stands in two lines of about equal strength, foot in the centre and horse on the wings, with companies of musketeers among the cavalry. In the first line, from left to right, stand the Green, Old Blue, Yellow and Swedish Brigades; Gustavus leads the right wing, Bernhard of Saxe-Weimar the left, and Knyphausen the second line. Accounts order the brigades differently; this follows Brzezinski as given by Schürger.
+      - Wallenstein has five foot squadrons of about 1,000 men in his first line, 70 m behind the road, with two more and a small reserve behind. His cavalry wings are angled back on each side. As the Swedes complete their deployment, Wallenstein has Lützen set on fire, and its musketeers move into the walled gardens between the town and the mills.
+    view: { center: [12.15700, 51.26350], size_km: [4.2, 3] }
+  - t: 1632-11-16T10:45
+    title: The Finns scatter the Croats
+    body:
+      - Gustavus opens the battle on his right. Stålhandske’s Finnish horse charge Isolani’s Croat screen and drive it back. One regiment makes a stand north of the road; another is perhaps cornered and forced back over the Floßgraben at the Leipzig bridge. The Croats rally later in the Imperial rear.
+    view: { center: [12.16800, 51.27400], size_km: [2, 1.4] }
+  - t: 1632-11-16T11:15
+    title: The Swedish right wheels against the Imperial left
+    body:
+      - Gustavus crosses the road with his Swedish cavalry and wheels left in a wide outflanking move, while the Swedish Brigade pins Götz’s cuirassiers and Piccolomini’s harquebusiers with musket fire. Holk, commanding the Imperial left, calls up reserves, and the Imperial baggage is moved away behind the right.
+      - The Yellow Brigade of the King’s guard crosses the road ditches and takes the small Imperial battery, then breaks Comargo’s regiment. By about noon the battle seems to be going the Swedes’ way.
+    view: { center: [12.16000, 51.27100], size_km: [2.4, 1.7] }
+  - t: 1632-11-16T11:45
+    title: Bernhard against the windmills
+    body:
+      - On the left Bernhard faces the guns at the windmills and the musketeers in the Lützen gardens. His horse scatter the Croats in the narrow gap, who flee into Hagen’s harquebusiers and carry them off. The Green Brigade, with Leslie’s Scots, storms the battery, while the Old Blue Brigade on its right is stopped by the Colloredo–Chiesa squadron. Gersdorf’s musketeers make little headway against the gardens.
+    view: { center: [12.14800, 51.26250], size_km: [1.8, 1.3] }
+  - t: 1632-11-16T12:00
+    title: Pappenheim arrives
+    body:
+      - Pappenheim reaches the field from Halle with his cavalry, about 2,300 horse by the English Wikipedia article and about 3,000 by the German one, and rallies the Croats. He charges at once against the Swedish right, where the King seemed to be pressing hardest, while his light horse ride round the Swedish flank. Piccolomini counter-attacks the Swedish Brigade.
+      - The Swedish Wikipedia article, following older accounts, puts Pappenheim’s arrival at 15:00, after the King’s death. Schürger, from the Imperial eyewitnesses (Holk gives twelve o’clock), puts it around noon.
+    view: { center: [12.16200, 51.27500], size_km: [2.4, 1.7] }
+  - t: 1632-11-16T12:30
+    title: Pappenheim falls
+    body:
+      - Early in his charge Pappenheim is mortally wounded and carried off. Several of his regiments and their colonels give way. Bönninghausen’s harquebusiers ride off and loot their own baggage. Sparr’s cuirassiers refuse to fight, and leave the field later in the day. Even so, the Swedish right-wing cavalry has been badly hurt and is falling back.
+    view: { center: [12.16200, 51.27500], size_km: [2.4, 1.7] }
+  - t: 1632-11-16T12:55
+    title: The death of Gustavus Adolphus
+    body:
+      - Seeing his infantry in trouble, Gustavus rides with the Småland cavalry into the smoke towards the Imperial left centre. He is shot in the arm, loses control of his horse, and is then shot again and stabbed by Imperial horsemen. His body is stripped, and his buff coat later goes to Vienna as a trophy.
+      - The sources disagree on the time (from noon to after 13:00), on who fired the shots, and on the place. The Schwedenstein marks the spot named by tradition; Schürger notes that no one saw him fall and puts it somewhere on the Imperial left wing or left centre.
+    view: { center: [12.15800, 51.26850], size_km: [1.4, 1] }
+  - t: 1632-11-16T13:00
+    title: The Swedish centre is broken
+    body:
+      - The Imperial foot and cuirassiers counter-attack across the road. The Yellow Brigade is caught in front and flank and loses 693 of its 1,017 men; Nils Brahe is shot in the knee. On the left, Wallenstein’s counter-attack breaks the Old Blue Brigade, of whom 331 of 918 come back unhurt, and drives the Green Brigade back from the windmills.
+      - In 2011 archaeologists found a mass grave of 47 soldiers near the Via Regia on the north-eastern edge of Lützen. It lies where the Blue Brigade is thought to have been overrun, and most of the dead had been hit by gunfire.
+    view: { center: [12.15100, 51.26550], size_km: [2.4, 1.7] }
+  - t: 1632-11-16T13:30
+    title: Both armies near collapse
+    body:
+      - With the King missing, much of the Swedish army is in flight in the smoke, and officers are searching for their men. Knyphausen holds the line with the fresh second line, behind which the broken units rally. The Imperial army is also badly shaken, with regiments fled, colonels dead and the baggage looted, and it does not pursue. The fighting dies down for an hour or more.
+      - Bernhard takes over the army and decides to fight on. Accounts differ on whether he and Knyphausen argued over continuing, or simply shared the command.
+    view: { center: [12.15700, 51.26200], size_km: [4.2, 3] }
+  - t: 1632-11-16T15:30
+    title: The second Swedish attack
+    body:
+      - The Swedes attack again across the road. On the right, Knyphausen’s brigades retake the small battery and turn its guns on the Imperial left, which falls back out of range. Piccolomini leads repeated charges in this phase. The German Wikipedia article puts him on the eastern wing all afternoon; Schürger has his regiment at the windmills.
+      - On the left, Bernhard renews the attack on the gardens and the windmill battery. Meanwhile the Croats, having ridden round the Swedish right, fall on the Swedish baggage near Meuchen; how that attack ended is not recorded.
+    view: { center: [12.15500, 51.26500], size_km: [3.4, 2.4] }
+  - t: 1632-11-16T16:00
+    title: The windmills taken and retaken
+    body:
+      - The Green Brigade storms the windmill battery and turns its guns on the Imperials. Wallenstein gathers his last foot and cuirassiers at the mills and retakes it; near the mills his nephew Berthold von Waldstein and the artillery general Breuner are both mortally wounded (when Waldstein was hit is not certain). One Swedish brigade pursues the retreating Imperial foot into a last fire fight. Accounts of these hours are thin and contradictory.
+    view: { center: [12.14800, 51.26350], size_km: [1.6, 1.15] }
+  - t: 1632-11-16T17:00
+    title: Nightfall
+    body:
+      - The fighting ends as darkness falls, at 17:00 or later depending on the account. Both armies draw apart, and the Swedes fall back to where they formed in the morning. After dark Pappenheim’s infantry, about 2,900 to 3,000 men, reach the field. Wallenstein holds a council and, with his horses run off, his officers dead and fearing Saxon reinforcements, begins an orderly retreat towards Leipzig between 20:00 and 21:00. He leaves his heavy guns and many wounded behind.
+      - The Swedes held the field and Wallenstein soon withdrew from Saxony, so most historians call it a Swedish victory, though a costly one. The Imperial side celebrated the King’s death as a victory, and Schürger argues that neither army really won. That night the Swedes recovered the King’s body from a heap of dead.
+    facts:
+      - ["Swedish losses", "about 6,000 killed and wounded (English Wikipedia); about 7,875 out of action, of whom some 3,000 to 3,500 dead (Schürger)"]
+      - ["Imperial losses", "about 5,160 killed, wounded or captured (English Wikipedia); about 3,000 by the Imperial eyewitnesses Diodati and Holk; all the heavy guns, about 21, lost"]
+      - ["Dead on the field", "about 10,000 on both sides by the German Wikipedia article, a figure Schürger thinks too high"]
+    view: { center: [12.15000, 51.26600], size_km: [5, 3.6] }
+notes:
+  - Unit positions and tracks are approximate reconstructions from the cited descriptions, chiefly Schürger's 2015 study, which combines the eyewitness accounts with the bullet finds of the 2006-2011 battlefield survey. Units are placed relative to the anchors those sources name, namely the Via Regia, the town, the windmills, the Schwedenstein and the Floßgraben. Where Schürger gives distances they are used (the Imperial first line 70 m behind the road and 1,035 m long, five squadrons of about 1,000 men with frontages of about 153 m, and a Swedish front under 2,600 m between Lützen and the Floßgraben). Everything else, including most timings within each hour, is an estimate.
+  - Frontages of Swedish brigades (200 m) and of cavalry blocks are estimates; strengths are from Schürger's tables (Langmann's muster of 14 November and the Trauttmansdorff list), which he calls speculative for the Imperial cavalry.
+  - The courses of the Floßgraben, its branch and the mill race are the modern ones from OpenStreetMap. The town outline is the modern old town. The windmills, the stretch of road east of the Schwedenstein, Hill 126 and the Skölziger Holz are placed from written descriptions, not surveyed positions.
+  - Archaeology found no 'double trench' along the Via Regia, and little fighting at the road on the Imperial left. The road ditches are drawn because musketeers used them on the Imperial centre and right.
+  - Sources disagree widely on clock times, on strengths, on the order of the Swedish brigades, on whether Holk kept the Imperial left all day or went to the right when Pappenheim arrived, on where Piccolomini fought in the afternoon, and on how Gustavus died. The moments say where.
+  - The Swedish order of battle shown here follows Brzezinski (Lützen 1632, Osprey 2001) as summarised and corrected by Schürger. The Osprey book itself was not consulted.
+  - "How the ground was estimated. Today's elevation data (Copernicus GLO-30, 30 m) is a surface model: it reads roof tops and tree tops, and today's ground also holds motorways, railway embankments, landfills and lignite-mine spoil. So the 1632 ground is an estimate. Everything modern was cut out (built-up land, woods and scrub, pits and heaps, a 30-90 m strip along every motorway, railway, main road and tree-lined stream, and tree groups found as blobs more than 5.5 m above the surrounding ground), and the holes were filled from the ground around them while the whole was smoothed with a 350 m Gaussian. What is left is the broad landform: a plain falling gently from about 127 m south of the battlefield to about 117 m at the Floßgraben in the north-east, with a shallow valley along the Mühlgraben west of Lützen. Schürger measured 115.1-126.3 m across the battlefield, with slopes under 1%; the estimate gives 115.2-126.2 m there, and 121 m at the castle as published."
+  - "What was added back. Three small landforms the smoothing removes are put back from the sources: the windmill hill (a metre or less, Schürger), the spur Schürger calls Hill 126 (a metre, from a lighter smoothing of the same data), and the Via Regia as a hollow way about 0.7 m deep and 24 m wide from the north ditch to the modern drain (the south ditch is gone), measured in Schürger's trial trenches. The Floßgraben, its arm to Lützen and the Mühlgraben are added as cuts 3 m wide; their depth (1.2-1.5 m) is a guess. The 1.5 m causeway the road crosses the Floßgraben on today dates from the late 18th century and is left out; Schürger found no sign of an older dike."
+  - "What the soldiers walked on. Open, unfenced ploughland on loess: harvested stubble, fresh ploughing, young winter grain and fallow in long strips, with no hedges. Which strip was which is not known, so the map shows one kind for the plain. Known exceptions: the gardens round Lützen with their mud walls, the marshy banks of the Mühlgraben west of the town, the Floßgraben with its steep banks and trees (crossed only at a few 3 m wide bridges), the small wood or orchard at the deserted village of Großgöttern, and the Skölziger Holz east of the canal. The village gardens and the meadow strips along the canals are reasoned guesses."
+  - The town. Lützen had about 300 houses inside a wall roughly 270 by 480 m, with gates north (Leipzig Gate), south (towards Weißenfels) and east. The wall is drawn along the town's edge on the 1710 field boundary map Schürger redrew (the map itself shows no walls), fitted to the ring streets that replaced it; the streets and blocks inside follow today's plan, which keeps the medieval layout. The castle stood outside the wall to the south-west, in a moat fed by the Mühlgraben (filled in 1825). The town burned during the battle. The villages are drawn as their old cores only; their outlines are guesses from today's farmsteads.
+  - "Open doubts. Hill 126: placed from Schürger's two distances, 1,200 m from the Imperial first line and from the small battery; his map puts its top a little further east, and today's surface model is too noisy by a metre (trees) to pick it out, so its top is known only to a few hundred metres. The Skölziger Holz: his text puts it 300 m east of the canal and 1,200 m south-east of the Imperial line, his map further east; drawn 300 m from the canal, it lies about 1.5 km from the nearest Imperial unit here. The windmills: the 1710 map puts them about 30 m north-west of the Via Regia, some 100 m east of where the battle file draws them now. The road east of the Schwedenstein: the 1710 map has it run east along the 120 m line and then north to the Leipzig bridge, not straight north-east. Merian names two gates besides the Leipzig Gate, Lützkenthor and Knoblochs Thor, but which is which is not known, and his S. Wolfgang (a chapel outside the town) was not placed."
+sources:
+  - title: "André Schürger, The Battle of Lützen: an examination of 17th century military material culture (PhD thesis, University of Glasgow, 2015)"
+    url: https://theses.gla.ac.uk/6508/
+  - title: Battle of Lützen (1632) - English Wikipedia
+    url: https://en.wikipedia.org/wiki/Battle_of_L%C3%BCtzen_(1632)
+  - title: Schlacht bei Lützen - German Wikipedia
+    url: https://de.wikipedia.org/wiki/Schlacht_bei_L%C3%BCtzen
+  - title: Slaget vid Lützen - Swedish Wikipedia
+    url: https://sv.wikipedia.org/wiki/Slaget_vid_L%C3%BCtzen
+  - title: Gustav-Adolf-Denkmal (Lützen) - German Wikipedia
+    url: https://de.wikipedia.org/wiki/Gustav-Adolf-Denkmal_(L%C3%BCtzen)
+  - title: Gottfried Heinrich Graf zu Pappenheim - English Wikipedia
+    url: https://en.wikipedia.org/wiki/Gottfried_Heinrich_Graf_zu_Pappenheim
+  - title: Dodo zu Innhausen und Knyphausen - English Wikipedia
+    url: https://en.wikipedia.org/wiki/Dodo_zu_Innhausen_und_Knyphausen
+  - title: Nils Brahe den äldre - Swedish Wikipedia
+    url: https://sv.wikipedia.org/wiki/Nils_Brahe_den_%C3%A4ldre
+  - title: "Nicklisch, Ramsthaler, Meller, Friederich, Alt: The face of war - trauma analysis of a mass grave from the Battle of Lützen (1632), PLOS ONE 2017"
+    url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0178252
+  - title: OpenStreetMap (town, castle, B87, Floßgraben, villages, Schwedenstein)
+    url: https://www.openstreetmap.org/

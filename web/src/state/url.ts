@@ -20,7 +20,7 @@ import {
 
 const RELEASE = /^[a-z0-9][a-z0-9._-]*$/;
 /** The id of a war or a commander becomes part of a path, and a country's is its ISO code. */
-const STORY = { war: /^[a-z0-9][a-z0-9-]*$/, commander: /^[a-z0-9][a-z0-9-]*$/, country: /^[a-z]{2}$/ };
+const STORY = { war: /^[a-z0-9][a-z0-9-]*$/, commander: /^[a-z0-9][a-z0-9-]*$/, country: /^[a-z]{2}$/, happening: /^[a-z0-9][a-z0-9-]*$/ };
 
 export function encodeState(state: MapState): string {
   const { lat, lon, height, tilt, heading } = state.camera;
@@ -66,8 +66,8 @@ function decodeStory(params: URLSearchParams): Story | null {
   const id = kind && params.get(kind)!;
   if (!id || !STORY[kind].test(id)) return null;
   const step = params.get('step') ?? '';
-  // A war has no page of its own, so it starts at its first step.
-  return { kind, id, step: /^[1-9]\d{0,3}$/.test(step) ? Number(step) - 1 : kind === 'war' ? 0 : null };
+  // A war and a happening have no page of their own, so they start at their first step.
+  return { kind, id, step: /^[1-9]\d{0,3}$/.test(step) ? Number(step) - 1 : kind === 'war' || kind === 'happening' ? 0 : null };
 }
 
 /** Whether a link names a story but no place, so that the map has to find the place. */

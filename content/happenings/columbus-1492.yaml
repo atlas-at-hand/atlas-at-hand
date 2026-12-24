@@ -1,0 +1,764 @@
+id: columbus-1492
+name: Columbus’s first voyage
+kind: voyage
+summary: >-
+  Three Spanish ships cross the Atlantic to look for Asia and reach the islands of the Taíno instead. Christopher Columbus stays for three
+  months, loses his largest ship, takes people away by force and brings the news to Europe. For the people of the islands it is the start
+  of a catastrophe.
+clock: false
+start: 1492-08-02T12:00
+end: 1493-03-15T21:00
+view: {center: [-42, 29], size_km: [7000, 3600]}
+sides:
+  - {id: castile, name: Columbus and his crews, ink: red}
+  - {id: pinzon, name: The Pinta, ink: orange}
+  - {id: islanders, name: The people of the islands, ink: green}
+  - {id: portugal, name: The king of Portugal, ink: purple}
+
+places:
+  - {name: Palos, at: [-6.89440, 37.22830], text: "The harbour on the Tinto where the ships and many of the men come from."}
+  - {name: Guanahani, at: [-74.49750, 24.03500], text: "Drawn on San Salvador, once called Watlings Island. Which island it was is disputed."}
+  - {name: Saomete, at: [-74.20000, 22.75000], text: "Crooked Island. Columbus names it Isabela."}
+  - {name: Río de Mares, at: [-76.13670, 21.10720], text: "A harbour of Cuba, probably near Gibara. The place is an estimate."}
+  - {name: Bohío, at: [-72.60000, 19.45000], text: "Columbus understands that this is the name of the great island. Bohío is also the word for a house. He names the island La Española."}
+  - {name: La Navidad, at: [-72.01580, 19.69060], text: "The fort of 39 men beside Guacanagarí’s town. Its exact place has not been found for certain."}
+  - {name: Vale do Paraíso, at: [-8.88500, 39.11500], text: "Here King João II of Portugal receives Columbus."}
+
+units:
+  - id: santa-maria
+    side: castile
+    name: Santa María
+    type: ship
+    track:
+      - {t: 1492-08-02T12:00, at: [-6.905, 37.236], note: "In the harbour of Palos."}
+      - {t: 1492-08-03T06:30, at: [-6.905, 37.236], state: moving}
+      - {t: 1492-08-03T06:50, at: [-6.924, 37.220], state: moving}
+      - {t: 1492-08-03T07:20, at: [-6.922, 37.185], state: moving}
+      - {t: 1492-08-03T08:00, at: [-6.900, 37.100], state: moving, note: "Over the bar of Saltés at 8 o’clock."}
+      - {t: 1492-08-03T19:00, at: [-6.950, 36.450], state: moving}
+      - {t: 1492-08-04T19:00, at: [-8.300, 34.700], state: moving}
+      - {t: 1492-08-05T19:00, at: [-10.300, 32.700], state: moving}
+      - {t: 1492-08-06T12:00, at: [-11.400, 31.600], state: moving}
+      - {t: 1492-08-07T19:00, at: [-12.900, 30.000], state: moving}
+      - {t: 1492-08-08T19:00, at: [-14.000, 29.500], state: moving}
+      - {t: 1492-08-09T18:00, at: [-15.300, 28.220], state: moving}
+      - {t: 1492-08-10T13:10, at: [-15.760, 28.171], state: moving}
+      - {t: 1492-08-12T07:22, at: [-16.754, 27.974], state: moving}
+      - {t: 1492-08-12T22:00, at: [-17.085, 28.082]}
+      - {t: 1492-08-23T08:00, at: [-17.085, 28.082], state: moving}
+      - {t: 1492-08-23T22:12, at: [-16.607, 27.973], state: moving}
+      - {t: 1492-08-25T03:13, at: [-15.630, 28.192], state: moving}
+      - {t: 1492-08-25T10:19, at: [-15.383, 28.187], state: moving}
+      - {t: 1492-08-25T12:00, at: [-15.360, 28.140], note: "Columbus is back to help with the repair. The days are an estimate."}
+      - {t: 1492-09-01T08:00, at: [-15.360, 28.140], state: moving}
+      - {t: 1492-09-01T09:42, at: [-15.416, 28.203], state: moving}
+      - {t: 1492-09-01T16:25, at: [-15.772, 28.171], state: moving}
+      - {t: 1492-09-02T11:27, at: [-16.760, 27.973], state: moving}
+      - {t: 1492-09-02T18:00, at: [-17.085, 28.082]}
+      - {t: 1492-09-06T09:00, at: [-17.085, 28.082], state: moving, note: "They leave Gomera, and then lie without wind."}
+      - {t: 1492-09-07T06:00, at: [-16.930, 28.180], state: moving}
+      - {t: 1492-09-08T21:00, at: [-16.950, 28.150], state: moving, note: "The wind comes from the north-east."}
+      - {t: 1492-09-09T03:36, at: [-17.236, 27.996], state: moving}
+      - {t: 1492-09-09T06:00, at: [-17.350, 27.960], state: moving}
+      - {t: 1492-09-10T06:00, at: [-21.200, 27.900], state: moving}
+      - {t: 1492-09-11T06:00, at: [-24.000, 27.800], state: moving}
+      - {t: 1492-09-13T19:00, at: [-28.700, 27.600], state: moving, note: "The compass no longer points to the North Star."}
+      - {t: 1492-09-15T06:00, at: [-30.600, 27.500], state: moving}
+      - {t: 1492-09-17T06:00, at: [-34.100, 27.400], state: moving, note: "Much weed, “like herbs from rivers”."}
+      - {t: 1492-09-19T06:00, at: [-39.600, 27.200], state: moving}
+      - {t: 1492-09-22T06:00, at: [-42.000, 27.100], state: moving}
+      - {t: 1492-09-24T06:00, at: [-44.250, 28.200], state: moving}
+      - {t: 1492-09-25T18:00, at: [-45.200, 28.150], state: moving, note: "Pinzón calls out that he sees land. It is a cloud."}
+      - {t: 1492-09-27T06:00, at: [-47.400, 27.350], state: moving}
+      - {t: 1492-10-01T06:00, at: [-51.400, 27.200], state: moving}
+      - {t: 1492-10-03T06:00, at: [-54.800, 27.050], state: moving}
+      - {t: 1492-10-05T06:00, at: [-60.600, 26.850], state: moving}
+      - {t: 1492-10-07T06:00, at: [-65.700, 26.650], state: moving, note: "They turn south-west by west, after the birds."}
+      - {t: 1492-10-08T06:00, at: [-67.100, 26.500], state: moving}
+      - {t: 1492-10-10T06:00, at: [-69.100, 25.700], state: moving}
+      - {t: 1492-10-11T06:00, at: [-71.900, 24.600], state: moving}
+      - {t: 1492-10-11T19:00, at: [-73.200, 24.100], state: moving}
+      - {t: 1492-10-12T02:00, at: [-74.300, 24.030], state: moving}
+      - {t: 1492-10-12T06:00, at: [-74.330, 23.930], state: moving}
+      - {t: 1492-10-12T08:56, at: [-74.581, 23.948], state: moving}
+      - {t: 1492-10-12T10:00, at: [-74.570, 24.030], note: "At anchor. On which side of the island is not known."}
+      - {t: 1492-10-14T14:00, at: [-74.570, 24.030], state: moving}
+      - {t: 1492-10-15T06:00, at: [-74.660, 23.840], state: moving}
+      - {t: 1492-10-15T12:00, at: [-74.740, 23.710], state: moving}
+      - {t: 1492-10-15T14:30, at: [-74.870, 23.755], state: moving}
+      - {t: 1492-10-15T18:00, at: [-74.985, 23.680], note: "Rum Cay. Columbus names it Santa María de la Concepción."}
+      - {t: 1492-10-16T12:00, at: [-74.985, 23.680], state: moving}
+      - {t: 1492-10-17T06:00, at: [-75.150, 23.560], note: "Long Island. Columbus names it Fernandina."}
+      - {t: 1492-10-17T12:00, at: [-75.150, 23.560], state: moving}
+      - {t: 1492-10-17T15:00, at: [-75.270, 23.720]}
+      - {t: 1492-10-17T17:00, at: [-75.270, 23.720], state: moving}
+      - {t: 1492-10-18T13:47, at: [-74.820, 22.974], state: moving}
+      - {t: 1492-10-18T17:02, at: [-74.824, 22.841], state: moving}
+      - {t: 1492-10-18T18:00, at: [-74.860, 22.820]}
+      - {t: 1492-10-19T06:00, at: [-74.860, 22.820], state: moving}
+      - {t: 1492-10-19T08:30, at: [-74.720, 22.750], state: moving, note: "The three ships spread out to look for the next island."}
+      - {t: 1492-10-19T11:30, at: [-74.380, 22.880], state: moving, note: "Crooked Island. Its people call it Saomete, and Columbus Isabela."}
+      - {t: 1492-10-19T18:00, at: [-74.430, 22.560]}
+      - {t: 1492-10-20T08:00, at: [-74.430, 22.560], state: moving}
+      - {t: 1492-10-21T10:00, at: [-74.380, 22.880]}
+      - {t: 1492-10-24T00:01, at: [-74.380, 22.880], state: moving}
+      - {t: 1492-10-25T15:00, at: [-75.420, 22.350], state: moving}
+      - {t: 1492-10-26T12:00, at: [-75.720, 22.120], note: "South of the Ragged Islands."}
+      - {t: 1492-10-27T06:00, at: [-75.720, 22.120], state: moving}
+      - {t: 1492-10-27T19:00, at: [-75.950, 21.450], state: moving, note: "Cuba in sight before dark."}
+      - {t: 1492-10-28T10:00, at: [-76.012, 21.115], note: "The bay of Bariay, which Columbus names San Salvador."}
+      - {t: 1492-10-29T08:00, at: [-76.012, 21.115], state: moving}
+      - {t: 1492-10-29T18:00, at: [-76.118, 21.127], note: "The Río de Mares. It is drawn at Gibara, which is an estimate."}
+      - {t: 1492-10-30T07:00, at: [-76.118, 21.127], state: moving}
+      - {t: 1492-10-30T09:25, at: [-76.136, 21.196], state: moving}
+      - {t: 1492-10-31T06:00, at: [-76.720, 21.450], state: moving}
+      - {t: 1492-11-01T04:23, at: [-76.114, 21.172], state: moving}
+      - {t: 1492-11-01T06:00, at: [-76.118, 21.127]}
+      - {t: 1492-11-12T06:00, at: [-76.118, 21.127], state: moving}
+      - {t: 1492-11-12T16:16, at: [-75.623, 21.157], state: moving}
+      - {t: 1492-11-12T18:00, at: [-75.550, 21.120], state: moving}
+      - {t: 1492-11-13T18:00, at: [-75.050, 20.950], state: moving}
+      - {t: 1492-11-14T10:00, at: [-75.330, 20.760], note: "Among the islands of a bay, probably Tánamo."}
+      - {t: 1492-11-19T06:00, at: [-75.330, 20.760], state: moving}
+      - {t: 1492-11-20T10:00, at: [-74.720, 21.620], state: moving}
+      - {t: 1492-11-20T17:00, at: [-74.550, 21.720], state: moving, note: "Isabela is near, but Columbus turns back, so that the people from Guanahani do not get away."}
+      - {t: 1492-11-21T18:00, at: [-74.450, 21.250], state: moving}
+      - {t: 1492-11-22T18:00, at: [-74.550, 20.950], state: moving}
+      - {t: 1492-11-23T18:00, at: [-74.620, 20.800], state: moving}
+      - {t: 1492-11-24T10:00, at: [-74.920, 20.725], note: "Back on the coast of Cuba, near Moa."}
+      - {t: 1492-11-26T06:00, at: [-74.920, 20.725], state: moving}
+      - {t: 1492-11-26T20:38, at: [-74.676, 20.584], state: moving}
+      - {t: 1492-11-27T12:00, at: [-74.475, 20.375], note: "Baracoa. Columbus names it Puerto Santo."}
+      - {t: 1492-12-04T08:00, at: [-74.475, 20.375], state: moving}
+      - {t: 1492-12-05T06:00, at: [-74.100, 20.330], state: moving}
+      - {t: 1492-12-05T18:00, at: [-73.550, 19.920], state: moving}
+      - {t: 1492-12-06T18:00, at: [-73.440, 19.835], note: "Môle-Saint-Nicolas, the first harbour on Bohío."}
+      - {t: 1492-12-07T04:00, at: [-73.440, 19.835], state: moving}
+      - {t: 1492-12-07T10:44, at: [-73.128, 19.962], state: moving}
+      - {t: 1492-12-07T14:00, at: [-72.965, 19.940], note: "The Bay of Moustiques. Columbus names it Puerto de la Concepción."}
+      - {t: 1492-12-14T06:00, at: [-72.965, 19.940], state: moving}
+      - {t: 1492-12-15T12:00, at: [-72.830, 19.965]}
+      - {t: 1492-12-16T00:30, at: [-72.830, 19.965], state: moving}
+      - {t: 1492-12-16T10:00, at: [-72.600, 19.920], note: "Off a large village. Its young king comes to the beach."}
+      - {t: 1492-12-19T00:01, at: [-72.600, 19.920], state: moving}
+      - {t: 1492-12-20T17:00, at: [-72.330, 19.785], note: "The Bay of Acul."}
+      - {t: 1492-12-24T05:00, at: [-72.330, 19.785], state: moving}
+      - {t: 1492-12-24T18:51, at: [-72.164, 19.802], state: moving}
+      - {t: 1492-12-24T23:00, at: [-72.120, 19.780], state: moving}
+      - {t: 1492-12-25T00:15, at: [-72.095, 19.748], state: disabled, note: "Aground on a sandbank at midnight. Her seams open and she fills."}
+      - {t: 1492-12-26T18:00, at: [-72.095, 19.748], state: destroyed, note: "Her wood goes into the fort."}
+      - {t: 1493-01-04T06:00, at: [-72.095, 19.748], state: gone}
+  - id: pinta
+    side: pinzon
+    name: Pinta
+    type: ship
+    track:
+      - {t: 1492-08-02T12:00, at: [-6.898, 37.243]}
+      - {t: 1492-08-03T06:30, at: [-6.898, 37.243], state: moving}
+      - {t: 1492-08-03T06:50, at: [-6.924, 37.219], state: moving}
+      - {t: 1492-08-03T07:20, at: [-6.921, 37.180], state: moving}
+      - {t: 1492-08-03T08:00, at: [-6.915, 37.108], state: moving}
+      - {t: 1492-08-03T19:00, at: [-7.000, 36.478], state: moving}
+      - {t: 1492-08-04T19:00, at: [-8.420, 34.766], state: moving}
+      - {t: 1492-08-05T19:00, at: [-10.420, 32.766], state: moving}
+      - {t: 1492-08-06T12:00, at: [-11.520, 31.666], state: moving, note: "Her rudder comes loose. Her owners do not want to make the voyage, and are suspected."}
+      - {t: 1492-08-07T19:00, at: [-13.020, 30.066], state: moving}
+      - {t: 1492-08-08T19:00, at: [-14.080, 29.544], state: moving}
+      - {t: 1492-08-09T18:00, at: [-15.385, 28.135], note: "Left at Gran Canaria to be repaired."}
+      - {t: 1492-09-01T08:00, at: [-15.385, 28.135], state: moving}
+      - {t: 1492-09-01T09:25, at: [-15.400, 28.202], state: moving}
+      - {t: 1492-09-02T02:06, at: [-16.301, 28.120], state: moving}
+      - {t: 1492-09-02T07:50, at: [-16.580, 28.000], state: moving}
+      - {t: 1492-09-02T12:42, at: [-16.842, 27.973], state: moving}
+      - {t: 1492-09-02T18:00, at: [-17.097, 28.089]}
+      - {t: 1492-09-06T09:00, at: [-17.097, 28.089], state: moving}
+      - {t: 1492-09-07T06:00, at: [-16.950, 28.191], state: moving}
+      - {t: 1492-09-08T21:00, at: [-16.970, 28.161], state: moving}
+      - {t: 1492-09-09T03:04, at: [-17.228, 27.995], state: moving}
+      - {t: 1492-09-09T06:00, at: [-17.380, 27.977], state: moving}
+      - {t: 1492-09-10T06:00, at: [-21.400, 28.010], state: moving}
+      - {t: 1492-09-11T06:00, at: [-24.300, 27.965], state: moving}
+      - {t: 1492-09-13T19:00, at: [-29.000, 27.765], state: moving}
+      - {t: 1492-09-15T06:00, at: [-30.900, 27.665], state: moving}
+      - {t: 1492-09-17T06:00, at: [-34.400, 27.565], state: moving}
+      - {t: 1492-09-19T06:00, at: [-39.900, 27.365], state: moving}
+      - {t: 1492-09-22T06:00, at: [-42.300, 27.265], state: moving}
+      - {t: 1492-09-24T06:00, at: [-44.550, 28.365], state: moving}
+      - {t: 1492-09-25T18:00, at: [-45.500, 28.315], state: moving}
+      - {t: 1492-09-27T06:00, at: [-47.700, 27.515], state: moving}
+      - {t: 1492-10-01T06:00, at: [-51.700, 27.365], state: moving}
+      - {t: 1492-10-03T06:00, at: [-55.100, 27.215], state: moving}
+      - {t: 1492-10-05T06:00, at: [-60.900, 27.015], state: moving}
+      - {t: 1492-10-07T06:00, at: [-66.000, 26.815], state: moving}
+      - {t: 1492-10-08T06:00, at: [-67.400, 26.665], state: moving}
+      - {t: 1492-10-10T06:00, at: [-69.250, 25.782], state: moving}
+      - {t: 1492-10-11T06:00, at: [-72.050, 24.683], state: moving}
+      - {t: 1492-10-11T19:00, at: [-73.250, 24.128], state: moving}
+      - {t: 1492-10-12T02:00, at: [-74.325, 24.044], state: moving, note: "Land, at two in the morning. The Pinta is ahead."}
+      - {t: 1492-10-12T06:00, at: [-74.350, 23.941], state: moving}
+      - {t: 1492-10-12T08:45, at: [-74.579, 23.943], state: moving}
+      - {t: 1492-10-12T10:00, at: [-74.584, 24.038]}
+      - {t: 1492-10-14T14:00, at: [-74.584, 24.038], state: moving}
+      - {t: 1492-10-15T06:00, at: [-74.680, 23.851], state: moving}
+      - {t: 1492-10-15T12:00, at: [-74.752, 23.717], state: moving}
+      - {t: 1492-10-15T14:30, at: [-74.882, 23.762], state: moving}
+      - {t: 1492-10-15T18:00, at: [-74.999, 23.688]}
+      - {t: 1492-10-16T12:00, at: [-74.999, 23.688], state: moving}
+      - {t: 1492-10-17T06:00, at: [-75.164, 23.568]}
+      - {t: 1492-10-17T12:00, at: [-75.164, 23.568], state: moving}
+      - {t: 1492-10-17T15:00, at: [-75.282, 23.727]}
+      - {t: 1492-10-17T17:00, at: [-75.282, 23.727], state: moving}
+      - {t: 1492-10-18T13:37, at: [-74.821, 22.978], state: moving}
+      - {t: 1492-10-18T16:54, at: [-74.825, 22.841], state: moving}
+      - {t: 1492-10-18T18:00, at: [-74.872, 22.827]}
+      - {t: 1492-10-19T06:00, at: [-74.872, 22.827], state: moving}
+      - {t: 1492-10-19T08:30, at: [-74.680, 22.800], state: moving}
+      - {t: 1492-10-19T11:30, at: [-74.392, 22.887], state: moving}
+      - {t: 1492-10-19T18:00, at: [-74.442, 22.567]}
+      - {t: 1492-10-20T08:00, at: [-74.442, 22.567], state: moving}
+      - {t: 1492-10-21T10:00, at: [-74.392, 22.887]}
+      - {t: 1492-10-24T00:01, at: [-74.392, 22.887], state: moving}
+      - {t: 1492-10-25T15:00, at: [-75.440, 22.361], state: moving}
+      - {t: 1492-10-26T12:00, at: [-75.734, 22.128]}
+      - {t: 1492-10-27T06:00, at: [-75.734, 22.128], state: moving}
+      - {t: 1492-10-27T19:00, at: [-75.970, 21.461], state: moving}
+      - {t: 1492-10-28T10:00, at: [-76.030, 21.130]}
+      - {t: 1492-10-29T08:00, at: [-76.030, 21.130], state: moving}
+      - {t: 1492-10-29T18:00, at: [-76.125, 21.140]}
+      - {t: 1492-10-30T07:00, at: [-76.125, 21.140], state: moving}
+      - {t: 1492-10-30T09:01, at: [-76.140, 21.198], state: moving}
+      - {t: 1492-10-31T06:00, at: [-76.740, 21.461], state: moving}
+      - {t: 1492-11-01T04:45, at: [-76.116, 21.174], state: moving}
+      - {t: 1492-11-01T05:51, at: [-76.122, 21.143], state: moving}
+      - {t: 1492-11-01T06:00, at: [-76.125, 21.140]}
+      - {t: 1492-11-12T06:00, at: [-76.125, 21.140], state: moving}
+      - {t: 1492-11-12T17:24, at: [-75.594, 21.143], state: moving}
+      - {t: 1492-11-12T18:00, at: [-75.570, 21.131], state: moving}
+      - {t: 1492-11-13T18:00, at: [-75.070, 20.961], state: moving}
+      - {t: 1492-11-14T10:00, at: [-75.342, 20.767]}
+      - {t: 1492-11-19T06:00, at: [-75.342, 20.767], state: moving}
+      - {t: 1492-11-20T10:00, at: [-74.750, 21.637], state: moving}
+      - {t: 1492-11-20T17:00, at: [-74.580, 21.736], state: moving}
+      - {t: 1492-11-21T18:00, at: [-74.480, 21.267], state: moving, note: "In the evening she steers east on her own."}
+      - {t: 1492-11-22T18:00, at: [-74.050, 21.020], state: moving, note: "In the evening she is still in sight, 16 miles away."}
+      - {t: 1492-11-23T06:00, at: [-73.750, 20.750], state: gone, note: "Out of sight. Where she goes in the next four weeks is not known."}
+      - {t: 1492-12-19T06:00, at: [-71.350, 20.050], state: moving}
+      - {t: 1492-12-20T12:00, at: [-70.965, 19.945], note: "In a river that is now thought to be Luperón Bay, trading for gold. The day she came is an estimate."}
+      - {t: 1493-01-05T12:00, at: [-70.965, 19.945], state: moving}
+      - {t: 1493-01-06T13:30, at: [-71.360, 20.000], state: moving, note: "She comes from the east with the wind behind her."}
+      - {t: 1493-01-06T19:20, at: [-71.700, 19.945]}
+      - {t: 1493-01-09T00:01, at: [-71.700, 19.945], state: moving}
+      - {t: 1493-01-09T17:00, at: [-71.055, 19.980]}
+      - {t: 1493-01-10T06:00, at: [-71.055, 19.980], state: moving}
+      - {t: 1493-01-10T17:00, at: [-70.980, 19.955]}
+      - {t: 1493-01-11T00:30, at: [-70.980, 19.955], state: moving}
+      - {t: 1493-01-11T07:16, at: [-70.761, 19.896], state: moving}
+      - {t: 1493-01-11T09:00, at: [-70.710, 19.870], state: moving}
+      - {t: 1493-01-11T17:31, at: [-70.330, 19.750], state: moving}
+      - {t: 1493-01-11T18:00, at: [-70.310, 19.740], state: moving}
+      - {t: 1493-01-12T07:00, at: [-69.810, 19.710], state: moving}
+      - {t: 1493-01-12T14:34, at: [-69.146, 19.324], state: moving}
+      - {t: 1493-01-12T15:20, at: [-69.155, 19.251], state: moving}
+      - {t: 1493-01-12T16:34, at: [-69.241, 19.162], state: moving}
+      - {t: 1493-01-12T17:00, at: [-69.280, 19.180]}
+      - {t: 1493-01-16T03:00, at: [-69.280, 19.180], state: moving}
+      - {t: 1493-01-16T03:42, at: [-69.220, 19.167], state: moving}
+      - {t: 1493-01-16T18:00, at: [-67.984, 19.382], state: moving}
+      - {t: 1493-01-18T06:00, at: [-65.980, 19.990], state: moving}
+      - {t: 1493-01-20T06:00, at: [-63.380, 22.240], state: moving}
+      - {t: 1493-01-22T06:00, at: [-61.980, 24.840], state: moving}
+      - {t: 1493-01-24T06:00, at: [-60.380, 27.140], state: moving}
+      - {t: 1493-01-27T06:00, at: [-57.580, 28.340], state: moving}
+      - {t: 1493-01-30T06:00, at: [-55.380, 30.040], state: moving}
+      - {t: 1493-02-01T06:00, at: [-53.680, 30.640], state: moving}
+      - {t: 1493-02-03T06:00, at: [-50.380, 32.240], state: moving}
+      - {t: 1493-02-05T06:00, at: [-45.480, 34.590], state: moving}
+      - {t: 1493-02-07T06:00, at: [-39.680, 35.140], state: moving}
+      - {t: 1493-02-09T06:00, at: [-35.980, 34.840], state: moving}
+      - {t: 1493-02-11T06:00, at: [-32.480, 35.140], state: moving}
+      - {t: 1493-02-13T06:00, at: [-28.280, 35.540], state: moving}
+      - {t: 1493-02-13T20:00, at: [-27.152, 35.996], state: moving, note: "She runs before the storm. Her lantern is seen all night, and then no more."}
+      - {t: 1493-02-14T06:00, at: [-26.400, 36.150], state: gone, note: "Out of sight. Her way from here is an estimate."}
+      - {t: 1493-02-27T06:00, at: [-10.800, 42.000], state: moving}
+      - {t: 1493-03-01T12:00, at: [-8.900, 42.115], note: "Bayona in Galicia."}
+      - {t: 1493-03-08T08:00, at: [-8.900, 42.115], state: moving}
+      - {t: 1493-03-08T09:07, at: [-8.936, 42.077], state: moving}
+      - {t: 1493-03-11T18:11, at: [-9.525, 38.775], state: moving}
+      - {t: 1493-03-13T14:20, at: [-9.009, 37.006], state: moving}
+      - {t: 1493-03-14T18:00, at: [-7.600, 36.850], state: moving}
+      - {t: 1493-03-15T17:30, at: [-6.918, 37.160], state: moving}
+      - {t: 1493-03-15T18:00, at: [-6.922, 37.187], state: moving}
+      - {t: 1493-03-15T18:30, at: [-6.924, 37.219], state: moving}
+      - {t: 1493-03-15T19:00, at: [-6.898, 37.243], note: "Home in the evening, some hours after the Niña."}
+  - id: nina
+    side: castile
+    name: Niña
+    type: ship
+    track:
+      - {t: 1492-08-02T12:00, at: [-6.918, 37.231]}
+      - {t: 1492-08-03T06:30, at: [-6.918, 37.231], state: moving}
+      - {t: 1492-08-03T06:50, at: [-6.925, 37.221], state: moving}
+      - {t: 1492-08-03T07:20, at: [-6.923, 37.190], state: moving}
+      - {t: 1492-08-03T08:00, at: [-6.904, 37.085], state: moving}
+      - {t: 1492-08-03T19:00, at: [-6.963, 36.400], state: moving}
+      - {t: 1492-08-04T19:00, at: [-8.330, 34.580], state: moving}
+      - {t: 1492-08-05T19:00, at: [-10.330, 32.580], state: moving}
+      - {t: 1492-08-06T12:00, at: [-11.430, 31.480], state: moving}
+      - {t: 1492-08-07T19:00, at: [-12.930, 29.880], state: moving}
+      - {t: 1492-08-08T19:00, at: [-14.020, 29.420], state: moving}
+      - {t: 1492-08-09T18:00, at: [-15.305, 28.200], state: moving}
+      - {t: 1492-08-11T09:28, at: [-16.258, 28.142], state: moving}
+      - {t: 1492-08-12T00:49, at: [-16.590, 27.996], state: moving}
+      - {t: 1492-08-12T06:38, at: [-16.730, 27.984], state: moving}
+      - {t: 1492-08-12T22:00, at: [-17.088, 28.070]}
+      - {t: 1492-08-23T08:00, at: [-17.088, 28.070], state: moving}
+      - {t: 1492-08-23T22:27, at: [-16.596, 27.971], state: moving}
+      - {t: 1492-08-25T03:25, at: [-15.616, 28.195], state: moving}
+      - {t: 1492-08-25T09:33, at: [-15.402, 28.190], state: moving}
+      - {t: 1492-08-25T12:00, at: [-15.370, 28.120], note: "She is given square sails here."}
+      - {t: 1492-09-01T08:00, at: [-15.370, 28.120], state: moving}
+      - {t: 1492-09-01T09:36, at: [-15.402, 28.190], state: moving}
+      - {t: 1492-09-01T16:22, at: [-15.764, 28.174], state: moving}
+      - {t: 1492-09-02T11:42, at: [-16.771, 27.971], state: moving}
+      - {t: 1492-09-02T18:00, at: [-17.088, 28.070]}
+      - {t: 1492-09-06T09:00, at: [-17.088, 28.070], state: moving}
+      - {t: 1492-09-07T06:00, at: [-16.935, 28.160], state: moving}
+      - {t: 1492-09-08T21:00, at: [-16.955, 28.130], state: moving}
+      - {t: 1492-09-09T06:00, at: [-17.358, 27.930], state: moving}
+      - {t: 1492-09-10T06:00, at: [-21.250, 27.700], state: moving}
+      - {t: 1492-09-11T06:00, at: [-24.075, 27.500], state: moving}
+      - {t: 1492-09-13T19:00, at: [-28.775, 27.300], state: moving}
+      - {t: 1492-09-15T06:00, at: [-30.675, 27.200], state: moving}
+      - {t: 1492-09-17T06:00, at: [-34.175, 27.100], state: moving}
+      - {t: 1492-09-19T06:00, at: [-39.675, 26.900], state: moving}
+      - {t: 1492-09-22T06:00, at: [-42.075, 26.800], state: moving}
+      - {t: 1492-09-24T06:00, at: [-44.325, 27.900], state: moving}
+      - {t: 1492-09-25T18:00, at: [-45.275, 27.850], state: moving}
+      - {t: 1492-09-27T06:00, at: [-47.475, 27.050], state: moving}
+      - {t: 1492-10-01T06:00, at: [-51.475, 26.900], state: moving}
+      - {t: 1492-10-03T06:00, at: [-54.875, 26.750], state: moving}
+      - {t: 1492-10-05T06:00, at: [-60.675, 26.550], state: moving}
+      - {t: 1492-10-07T06:00, at: [-65.775, 26.350], state: moving}
+      - {t: 1492-10-08T06:00, at: [-67.175, 26.200], state: moving}
+      - {t: 1492-10-10T06:00, at: [-69.137, 25.550], state: moving}
+      - {t: 1492-10-11T06:00, at: [-71.938, 24.450], state: moving}
+      - {t: 1492-10-11T19:00, at: [-73.213, 24.050], state: moving}
+      - {t: 1492-10-12T02:00, at: [-74.306, 24.005], state: moving}
+      - {t: 1492-10-12T06:00, at: [-74.335, 23.910], state: moving}
+      - {t: 1492-10-12T09:04, at: [-74.580, 23.948], state: moving}
+      - {t: 1492-10-12T10:00, at: [-74.573, 24.016]}
+      - {t: 1492-10-14T14:00, at: [-74.573, 24.016], state: moving}
+      - {t: 1492-10-15T06:00, at: [-74.665, 23.820], state: moving}
+      - {t: 1492-10-15T12:00, at: [-74.743, 23.698], state: moving}
+      - {t: 1492-10-15T14:07, at: [-74.852, 23.745], state: moving}
+      - {t: 1492-10-15T14:30, at: [-74.873, 23.743], state: moving}
+      - {t: 1492-10-15T17:46, at: [-74.985, 23.674], state: moving}
+      - {t: 1492-10-15T18:00, at: [-74.989, 23.666]}
+      - {t: 1492-10-16T12:00, at: [-74.989, 23.666], state: moving}
+      - {t: 1492-10-17T06:00, at: [-75.154, 23.546]}
+      - {t: 1492-10-17T12:00, at: [-75.154, 23.546], state: moving}
+      - {t: 1492-10-17T15:00, at: [-75.273, 23.708]}
+      - {t: 1492-10-17T17:00, at: [-75.273, 23.708], state: moving}
+      - {t: 1492-10-18T13:36, at: [-74.819, 22.973], state: moving}
+      - {t: 1492-10-18T16:55, at: [-74.827, 22.837], state: moving}
+      - {t: 1492-10-18T18:00, at: [-74.863, 22.808]}
+      - {t: 1492-10-19T06:00, at: [-74.863, 22.808], state: moving}
+      - {t: 1492-10-19T08:30, at: [-74.770, 22.690], state: moving}
+      - {t: 1492-10-19T11:30, at: [-74.383, 22.868], state: moving}
+      - {t: 1492-10-19T18:00, at: [-74.433, 22.548]}
+      - {t: 1492-10-20T08:00, at: [-74.433, 22.548], state: moving}
+      - {t: 1492-10-21T10:00, at: [-74.383, 22.868]}
+      - {t: 1492-10-24T00:01, at: [-74.383, 22.868], state: moving}
+      - {t: 1492-10-25T15:00, at: [-75.425, 22.330], state: moving}
+      - {t: 1492-10-26T12:00, at: [-75.724, 22.106]}
+      - {t: 1492-10-27T06:00, at: [-75.724, 22.106], state: moving}
+      - {t: 1492-10-27T19:00, at: [-75.955, 21.430], state: moving}
+      - {t: 1492-10-28T10:00, at: [-76.000, 21.128]}
+      - {t: 1492-10-29T08:00, at: [-76.000, 21.128], state: moving}
+      - {t: 1492-10-29T18:00, at: [-76.105, 21.135]}
+      - {t: 1492-10-30T07:00, at: [-76.105, 21.135], state: moving}
+      - {t: 1492-10-30T10:03, at: [-76.159, 21.207], state: moving}
+      - {t: 1492-10-31T06:00, at: [-76.725, 21.430], state: moving}
+      - {t: 1492-11-01T03:34, at: [-76.137, 21.195], state: moving}
+      - {t: 1492-11-01T06:00, at: [-76.105, 21.135]}
+      - {t: 1492-11-12T06:00, at: [-76.105, 21.135], state: moving}
+      - {t: 1492-11-12T15:36, at: [-75.654, 21.149], state: moving}
+      - {t: 1492-11-12T18:00, at: [-75.555, 21.100], state: moving}
+      - {t: 1492-11-13T18:00, at: [-75.055, 20.930], state: moving}
+      - {t: 1492-11-14T10:00, at: [-75.333, 20.748]}
+      - {t: 1492-11-19T06:00, at: [-75.333, 20.748], state: moving}
+      - {t: 1492-11-20T10:00, at: [-74.727, 21.590], state: moving}
+      - {t: 1492-11-20T17:00, at: [-74.557, 21.690], state: moving}
+      - {t: 1492-11-21T18:00, at: [-74.457, 21.220], state: moving}
+      - {t: 1492-11-22T18:00, at: [-74.555, 20.930], state: moving}
+      - {t: 1492-11-23T18:00, at: [-74.625, 20.780], state: moving}
+      - {t: 1492-11-24T10:00, at: [-74.923, 20.713]}
+      - {t: 1492-11-26T06:00, at: [-74.923, 20.713], state: moving}
+      - {t: 1492-11-26T20:05, at: [-74.688, 20.596], state: moving}
+      - {t: 1492-11-27T12:00, at: [-74.490, 20.385]}
+      - {t: 1492-12-04T08:00, at: [-74.490, 20.385], state: moving}
+      - {t: 1492-12-05T06:00, at: [-74.104, 20.315], state: moving}
+      - {t: 1492-12-05T18:00, at: [-73.555, 19.900], state: moving}
+      - {t: 1492-12-06T18:00, at: [-73.455, 19.822]}
+      - {t: 1492-12-07T04:00, at: [-73.455, 19.822], state: moving}
+      - {t: 1492-12-07T10:46, at: [-73.143, 19.957], state: moving}
+      - {t: 1492-12-07T14:00, at: [-72.980, 19.950]}
+      - {t: 1492-12-14T06:00, at: [-72.980, 19.950], state: moving}
+      - {t: 1492-12-15T12:00, at: [-72.845, 19.975]}
+      - {t: 1492-12-16T00:30, at: [-72.845, 19.975], state: moving}
+      - {t: 1492-12-16T10:00, at: [-72.615, 19.930]}
+      - {t: 1492-12-19T00:01, at: [-72.615, 19.930], state: moving}
+      - {t: 1492-12-20T17:00, at: [-72.345, 19.800]}
+      - {t: 1492-12-24T05:00, at: [-72.345, 19.800], state: moving}
+      - {t: 1492-12-24T23:00, at: [-72.090, 19.790], state: moving}
+      - {t: 1492-12-25T01:00, at: [-72.075, 19.768], note: "Half a league from the wreck. She takes the men on board."}
+      - {t: 1492-12-25T15:00, at: [-72.075, 19.768], state: moving}
+      - {t: 1492-12-26T12:00, at: [-72.030, 19.740], note: "At anchor off Guacanagarí’s town."}
+      - {t: 1493-01-04T06:00, at: [-72.030, 19.740], state: moving, note: "She sails for Spain, with Columbus on board."}
+      - {t: 1493-01-05T14:00, at: [-71.690, 19.930]}
+      - {t: 1493-01-06T09:00, at: [-71.690, 19.930], state: moving}
+      - {t: 1493-01-06T14:00, at: [-71.420, 19.980], state: moving, note: "The Pinta comes in sight."}
+      - {t: 1493-01-06T19:00, at: [-71.690, 19.930]}
+      - {t: 1493-01-09T00:01, at: [-71.690, 19.930], state: moving}
+      - {t: 1493-01-09T17:00, at: [-71.040, 19.965]}
+      - {t: 1493-01-10T06:00, at: [-71.040, 19.965], state: moving}
+      - {t: 1493-01-10T17:00, at: [-70.965, 19.945]}
+      - {t: 1493-01-11T00:30, at: [-70.965, 19.945], state: moving}
+      - {t: 1493-01-11T05:28, at: [-70.802, 19.908], state: moving}
+      - {t: 1493-01-11T09:00, at: [-70.700, 19.850], state: moving}
+      - {t: 1493-01-11T15:30, at: [-70.401, 19.777], state: moving}
+      - {t: 1493-01-11T18:00, at: [-70.300, 19.720], state: moving}
+      - {t: 1493-01-12T07:00, at: [-69.800, 19.680], state: moving}
+      - {t: 1493-01-12T14:21, at: [-69.175, 19.341], state: moving}
+      - {t: 1493-01-12T15:08, at: [-69.137, 19.277], state: moving}
+      - {t: 1493-01-12T16:44, at: [-69.236, 19.163], state: moving}
+      - {t: 1493-01-12T17:00, at: [-69.260, 19.170], note: "Samaná Bay."}
+      - {t: 1493-01-16T03:00, at: [-69.260, 19.170], state: moving, note: "Three hours before dawn they sail."}
+      - {t: 1493-01-16T18:00, at: [-68.000, 19.350], state: moving}
+      - {t: 1493-01-18T06:00, at: [-66.100, 19.750], state: moving}
+      - {t: 1493-01-20T06:00, at: [-63.500, 22.000], state: moving}
+      - {t: 1493-01-22T06:00, at: [-62.100, 24.600], state: moving}
+      - {t: 1493-01-24T06:00, at: [-60.500, 26.900], state: moving}
+      - {t: 1493-01-27T06:00, at: [-57.700, 28.100], state: moving}
+      - {t: 1493-01-30T06:00, at: [-55.500, 29.800], state: moving}
+      - {t: 1493-02-01T06:00, at: [-53.800, 30.400], state: moving}
+      - {t: 1493-02-03T06:00, at: [-50.500, 32.000], state: moving}
+      - {t: 1493-02-05T06:00, at: [-45.600, 34.350], state: moving}
+      - {t: 1493-02-07T06:00, at: [-39.800, 34.900], state: moving}
+      - {t: 1493-02-09T06:00, at: [-36.100, 34.600], state: moving}
+      - {t: 1493-02-11T06:00, at: [-32.600, 34.900], state: moving}
+      - {t: 1493-02-13T06:00, at: [-28.400, 35.300], state: moving}
+      - {t: 1493-02-13T20:00, at: [-27.200, 35.900], state: moving}
+      - {t: 1493-02-15T07:00, at: [-25.450, 36.720], state: moving, note: "Land in sight."}
+      - {t: 1493-02-16T18:00, at: [-25.300, 36.800], state: moving}
+      - {t: 1493-02-17T19:00, at: [-25.230, 36.950], state: moving}
+      - {t: 1493-02-18T05:15, at: [-25.188, 37.033], state: moving}
+      - {t: 1493-02-18T09:00, at: [-25.150, 37.045], note: "Santa Maria in the Azores."}
+      - {t: 1493-02-20T08:00, at: [-25.150, 37.045], state: moving}
+      - {t: 1493-02-21T07:00, at: [-25.300, 37.400], state: moving}
+      - {t: 1493-02-21T18:00, at: [-25.150, 37.045]}
+      - {t: 1493-02-24T06:00, at: [-25.150, 37.045], state: moving}
+      - {t: 1493-02-25T06:00, at: [-23.200, 36.950], state: moving}
+      - {t: 1493-02-26T06:00, at: [-21.300, 36.900], state: moving}
+      - {t: 1493-02-27T06:00, at: [-19.400, 37.000], state: moving}
+      - {t: 1493-02-28T18:00, at: [-17.700, 37.000], state: moving}
+      - {t: 1493-03-01T18:00, at: [-15.600, 37.500], state: moving}
+      - {t: 1493-03-02T18:00, at: [-13.000, 38.200], state: moving}
+      - {t: 1493-03-03T18:00, at: [-11.000, 38.550], state: moving, note: "A squall splits all her sails."}
+      - {t: 1493-03-04T06:00, at: [-9.620, 38.720], state: moving}
+      - {t: 1493-03-04T08:20, at: [-9.297, 38.659], state: moving}
+      - {t: 1493-03-04T08:54, at: [-9.223, 38.685], state: moving}
+      - {t: 1493-03-04T09:00, at: [-9.210, 38.685], note: "Restelo, in the river below Lisbon."}
+      - {t: 1493-03-13T08:00, at: [-9.210, 38.685], state: moving}
+      - {t: 1493-03-13T08:26, at: [-9.257, 38.677], state: moving}
+      - {t: 1493-03-13T09:22, at: [-9.274, 38.600], state: moving}
+      - {t: 1493-03-14T05:00, at: [-9.100, 36.950], state: moving}
+      - {t: 1493-03-14T18:00, at: [-7.900, 36.850], state: moving}
+      - {t: 1493-03-15T06:00, at: [-6.950, 37.050], state: moving}
+      - {t: 1493-03-15T11:00, at: [-6.915, 37.130], state: moving}
+      - {t: 1493-03-15T11:25, at: [-6.922, 37.185], state: moving}
+      - {t: 1493-03-15T11:42, at: [-6.924, 37.220], state: moving}
+      - {t: 1493-03-15T12:00, at: [-6.905, 37.236], note: "Palos, at noon."}
+  - id: guanahani-people
+    side: islanders
+    name: People of Guanahani
+    type: crowd
+    track:
+      - {t: 1492-10-12T08:00, at: [-74.52000, 24.03500], frontage_m: 300, depth_m: 100, note: "They bring cotton, parrots, food and water."}
+      - {t: 1492-10-14T15:00, at: [-74.52000, 24.03500], frontage_m: 300, depth_m: 100, state: gone}
+  - id: marien-people
+    side: islanders
+    name: Guacanagarí’s people
+    type: crowd
+    track:
+      - {t: 1492-12-22T12:00, at: [-72.02200, 19.68000], frontage_m: 400, depth_m: 200}
+      - {t: 1492-12-25T03:00, at: [-72.02200, 19.68000], frontage_m: 400, depth_m: 200, note: "They unload the wreck with their canoes."}
+      - {t: 1493-01-04T08:00, at: [-72.02200, 19.68000], frontage_m: 400, depth_m: 200, state: gone}
+  - id: garrison
+    side: castile
+    name: The men of La Navidad
+    short: La Navidad
+    type: crowd
+    strength: 39
+    track:
+      - {t: 1492-12-26T15:00, at: [-72.01000, 19.69300], frontage_m: 60, depth_m: 60, note: "They build a fort with the wood of the ship."}
+      - {t: 1493-03-15T21:00, at: [-72.01000, 19.69300], frontage_m: 60, depth_m: 60, note: "All of them are dead when Columbus comes back in November 1493."}
+  - id: ciguayos
+    side: islanders
+    name: Ciguayos
+    type: crowd
+    strength: 55
+    track:
+      - {t: 1493-01-13T08:00, at: [-69.26000, 19.21500], frontage_m: 60, depth_m: 30, note: "They wear their hair long, with parrot feathers, and carry large bows."}
+      - {t: 1493-01-13T10:30, at: [-69.26000, 19.21500], frontage_m: 60, depth_m: 30, state: engaged}
+      - {t: 1493-01-13T11:00, at: [-69.26000, 19.21500], frontage_m: 60, depth_m: 30, state: routed}
+      - {t: 1493-01-13T12:00, at: [-69.26500, 19.23000], frontage_m: 150, depth_m: 100}
+      - {t: 1493-01-16T03:00, at: [-69.26500, 19.23000], frontage_m: 150, depth_m: 100, state: gone}
+
+people:
+  - id: columbus
+    name: Christopher Columbus
+    role: Admiral, from Genoa, in the service of Castile
+    side: castile
+    track:
+      - {t: 1492-08-02T12:00, with: santa-maria}
+      - {t: 1492-12-25T01:00, with: santa-maria}
+      - {t: 1492-12-25T02:00, with: nina}
+      - {t: 1493-03-08T10:00, with: nina}
+      - {t: 1493-03-09T17:00, at: [-8.88500, 39.11500], note: "At the court of King João II. The king claims the new lands for himself, but he lets Columbus go."}
+      - {t: 1493-03-11T14:00, at: [-8.88500, 39.11500]}
+      - {t: 1493-03-12T20:00, with: nina}
+      - {t: 1493-03-15T21:00, with: nina}
+  - id: martin-pinzon
+    name: Martín Alonso Pinzón
+    role: Shipowner of Palos, captain of the Pinta
+    side: pinzon
+    track:
+      - {t: 1492-08-02T12:00, with: pinta}
+      - {t: 1493-03-15T21:00, with: pinta}
+  - id: vicente-pinzon
+    name: Vicente Yáñez Pinzón
+    role: His brother, captain of the Niña
+    side: castile
+    track:
+      - {t: 1492-08-02T12:00, with: nina}
+      - {t: 1493-03-15T21:00, with: nina}
+  - id: triana
+    name: Rodrigo de Triana
+    role: Sailor on the Pinta
+    side: pinzon
+    track:
+      - {t: 1492-08-02T12:00, with: pinta}
+      - {t: 1492-10-14T14:00, with: pinta}
+    events:
+      - {t: 1492-10-12T02:00, kind: action, text: "He sees land at two in the morning."}
+      - {t: 1492-10-14T14:00, kind: leaves, text: "The journal does not name him again."}
+  - id: diego-colon
+    name: The Lucayan later called Diego Colón
+    role: Taken from Guanahani, perhaps 13 to 15 years old
+    side: islanders
+    track:
+      - {t: 1492-10-12T08:00, at: [-74.51500, 24.04500], note: "His own name is not known."}
+      - {t: 1492-10-14T06:00, at: [-74.51500, 24.04500]}
+      - {t: 1492-10-14T13:00, with: santa-maria}
+      - {t: 1492-12-25T01:00, with: santa-maria}
+      - {t: 1492-12-25T02:00, with: nina}
+      - {t: 1493-03-15T21:00, with: nina}
+    events:
+      - {t: 1492-10-14T13:00, kind: captured, text: "Seized with six others."}
+  - id: jerez
+    name: Rodrigo de Jerez
+    role: Sent inland to look for the Great Khan
+    side: castile
+    track:
+      - {t: 1492-11-02T08:00, at: [-76.14000, 21.09000]}
+      - {t: 1492-11-03T17:00, at: [-76.24000, 20.76000], note: "A village of 50 houses, about 12 leagues inland. The place is an estimate."}
+      - {t: 1492-11-04T12:00, at: [-76.24000, 20.76000]}
+      - {t: 1492-11-05T21:00, at: [-76.14000, 21.09000]}
+    events:
+      - {t: 1492-11-05T22:00, kind: leaves, text: "Back on board."}
+  - id: torres
+    name: Luis de Torres
+    role: Interpreter, born a Jew, who knows Hebrew and some Arabic
+    side: castile
+    track:
+      - {t: 1492-11-02T08:00, at: [-76.13800, 21.09000]}
+      - {t: 1492-11-03T17:00, at: [-76.23800, 20.76000]}
+      - {t: 1492-11-04T12:00, at: [-76.23800, 20.76000]}
+      - {t: 1492-11-05T21:00, at: [-76.13800, 21.09000]}
+      - {t: 1492-12-26T15:00, with: garrison, note: "He is one of those who stay."}
+      - {t: 1493-03-15T21:00, with: garrison}
+    events:
+      - {t: 1492-11-05T22:00, kind: leaves, text: "Back on board."}
+  - id: father
+    name: A father of three
+    role: A man of Cuba, about 45 years old. His name is not written down
+    side: islanders
+    track:
+      - {t: 1492-11-11T12:00, at: [-76.15500, 21.09000]}
+      - {t: 1492-11-11T21:00, at: [-76.15500, 21.09000], note: "He comes in a canoe and begs to go with his family."}
+      - {t: 1492-11-12T00:01, with: santa-maria}
+      - {t: 1492-11-19T06:00, with: santa-maria}
+    events:
+      - {t: 1492-11-19T06:00, kind: leaves, text: "The journal does not tell what became of him and his family."}
+  - id: guacanagari
+    name: Guacanagarí
+    role: Cacique, the ruler of Marién in the north-west of the island
+    side: islanders
+    track:
+      - {t: 1492-12-22T12:00, at: [-72.02500, 19.67800], note: "He sends Columbus a belt with a mask that has ears, tongue and nose of gold."}
+      - {t: 1493-01-04T08:00, at: [-72.02500, 19.67800]}
+    events:
+      - {t: 1493-01-04T08:00, kind: leaves, text: "He stays in his town, with the Spaniards beside it."}
+  - id: arana
+    name: Diego de Arana
+    role: Constable of the fleet, one of three commanders of La Navidad
+    side: castile
+    track:
+      - {t: 1492-08-02T12:00, with: santa-maria}
+      - {t: 1492-12-25T01:00, with: santa-maria}
+      - {t: 1492-12-26T15:00, with: garrison}
+      - {t: 1493-03-15T21:00, with: garrison}
+  - id: joao
+    name: João II
+    role: King of Portugal
+    side: portugal
+    track:
+      - {t: 1493-03-08T10:00, at: [-8.88300, 39.11700]}
+      - {t: 1493-03-11T14:00, at: [-8.88300, 39.11700]}
+    events:
+      - {t: 1493-03-11T14:00, kind: leaves, text: "He lets Columbus go home."}
+
+moments:
+  - t: 1492-08-03T08:00
+    title: Three small ships leave Palos
+    view: {center: [-7.15, 36.95], size_km: [130, 90]}
+    body:
+      - "At eight in the morning three ships sail over the bar of Saltés into the Atlantic. Christopher Columbus, from Genoa, commands them for the queen and king of Castile and Aragon. He wants to reach Asia by sailing west."
+      - "Palos has been ordered to provide two of the ships, and few men want to sail with a stranger. They come when Martín Alonso Pinzón joins, a well-known seaman of the town. He commands the Pinta and his brother Vicente the Niña."
+    facts: [["Ships", "3"], ["Deck of the Santa María", "about 19 metres"]]
+    doubt: "No drawing or exact measure of any of the three ships exists."
+  - t: 1492-09-06T09:00
+    title: Four weeks in the Canary Islands
+    view: {center: [-16.3, 28.2], size_km: [330, 220]}
+    body:
+      - "On the way the rudder of the Pinta comes loose. Her owners do not want to make this voyage, and they are suspected. She is repaired at Gran Canaria, and the Niña gets square sails for the ocean."
+      - "The crews see fire coming from the high mountain of Tenerife. On 6 September they leave Gomera. A caravel has brought the news that three Portuguese ships are waiting to catch Columbus, but for two days there is no wind."
+    doubt: "The journal says little of these weeks. The days on which the ships go to and fro between the islands are estimates."
+  - t: 1492-10-10T18:00
+    title: Almost five weeks without land
+    view: {center: [-44, 27], size_km: [6400, 3300]}
+    body:
+      - "The sea is often full of green weed, and the compass no longer points to the North Star. Columbus tells the crews a shorter distance than he has counted, so that they do not lose heart. Twice somebody calls out that he sees land, and there is none."
+      - "On this day the journal says: “Here the people could endure no longer.” Columbus answers that he will go on until he finds the Indies. Three days ago he has turned towards the south-west, after the birds."
+    facts: [["Counted on 1 October", "707 leagues"], ["Told to the crew", "584 leagues"]]
+    doubt: "Two modern historians think that the two distances are only two kinds of league, and no trick. In a later lawsuit a witness says that the crew wanted to rise against Columbus and that Pinzón kept them going."
+  - t: 1492-10-12T02:00
+    title: A sailor sees land
+    view: {center: [-74.2, 24.05], size_km: [150, 100]}
+    body:
+      - "During the day the crews have fished a worked stick out of the sea, and a branch with berries. At two in the morning Rodrigo de Triana, a sailor on the Pinta, sees land by moonlight. The ships wait for the day."
+      - "The queen and king have promised 10,000 maravedis to the first who sees land. Columbus says that he saw a light at ten in the evening, “like a wax candle rising and falling”. The reward goes to him and not to the sailor."
+    facts: [["Days since Gomera", "36"]]
+  - t: 1492-10-12T12:00
+    title: Guanahani
+    view: {center: [-74.55, 24.0], size_km: [120, 80]}
+    body:
+      - "The island is called Guanahani, and people live on it. They are Lucayans, related to the Taíno of the larger islands. They swim and paddle out to the ships in canoes, each cut from one tree, and bring cotton, parrots, food and water."
+      - "Columbus raises a flag, takes the island for his queen and king, and names it San Salvador. He believes that he is near Asia and calls the people Indians. On the same day he writes: “They should be good servants and intelligent.”"
+    facts: [["People in the largest canoes", "40 to 45"]]
+    doubt: "Which island was Guanahani is disputed. The atlas draws the one that is called San Salvador since 1925. Samana Cay, the Plana Cays, Grand Turk and others have been proposed too."
+  - t: 1492-10-14T13:00
+    title: Seven people are taken
+    body:
+      - "The ships’ boats row along the coast, and people on the beach call to them and bring food. Columbus has seven people seized, to show them in Spain and have them learn the language."
+      - "“With fifty men they can all be subjugated”, he writes. One of the seven is perhaps 13 to 15 years old: the Spaniards will call him Diego Colón and use him as an interpreter. At the next island two of the prisoners escape, one by swimming away at night."
+    facts: [["People taken", "7"], ["Escaped within two days", "2"]]
+    doubt: "On which ship each of them was held is not told, except for one who jumps from the Niña into a canoe."
+  - t: 1492-11-05T20:00
+    title: Cuba, and no Great Khan
+    view: {center: [-75.4, 22.4], size_km: [500, 420]}
+    body:
+      - "Columbus sails from island to island and asks for gold, and many people flee from him. On 28 October he comes to Cuba, takes it for the mainland of Asia and thinks that China is near."
+      - "He sends two men inland to look for a king, with two islanders to help them. One of them, Luis de Torres, knows Hebrew and some Arabic. They find a village of 50 houses where they are received with honour, and on the way back they see people smoking tobacco."
+    facts: [["People in the village", "about 1,000"]]
+    doubt: "The harbour that Columbus names Río de Mares is drawn at Gibara. Older editors of the journal looked for it elsewhere."
+  - t: 1492-11-12T05:00
+    title: Women and children are taken
+    view: {center: [-75.9, 21.2], size_km: [150, 100]}
+    body:
+      - "Six young men come to the ship in a canoe, and Columbus has five of them held. Then his men seize seven women and three children in a house. He writes that the men will behave better in Spain with women of their own land."
+      - "At night a man of about 45, the husband of one of the women and father of the three children, comes in a canoe. He begs to go with them, and is let on board. Years later the priest Bartolomé de las Casas, whose copy of the journal we read, condemns what was done here."
+    facts: [["Young men", "5"], ["Women", "7"], ["Children", "3"]]
+    doubt: "The journal does not tell what became of this family."
+  - t: 1492-11-21T18:00
+    title: The Pinta goes her own way
+    view: {center: [-74.7, 21.4], size_km: [330, 230]}
+    body:
+      - "The ships look for an island called Babeque, where there is said to be gold. The people from Guanahani hope to be let go once it is found. When the ships come near their home, Columbus turns round, so that they cannot escape."
+      - "That evening Martín Alonso Pinzón steers east in the Pinta and does not come back. The journal says that he does it out of greed for gold. The next evening his ship is still in sight, and then no more."
+    doubt: "Some historians think that the ships lost each other by a missed signal. Where the Pinta sailed in the next four weeks is not known."
+  - t: 1492-12-16T14:00
+    title: The great island in the east
+    view: {center: [-72.95, 20.0], size_km: [260, 170]}
+    body:
+      - "The Taíno live here in large villages among their fields. Columbus names the island La Española: today it is Haiti and the Dominican Republic. At first the people flee. Then the sailors catch a young woman, Columbus gives her clothes and beads and sends her home, and many come."
+      - "On this day a king of about 21 receives the strangers on the beach and then visits the ship. Columbus writes to his queen and king that the islands “are as much yours as Castille”, and the people “good to be ordered about, to work and sow”."
+    facts: [["Houses in one village", "1,000"], ["People in it", "more than 3,000"]]
+  - t: 1492-12-25T00:15
+    title: The Santa María runs aground
+    view: {center: [-72.1, 19.8], size_km: [110, 75]}
+    body:
+      - "It is midnight, the sea is calm, and everybody sleeps but a boy at the tiller. The current carries the ship onto a sandbank, so softly that it is hardly felt. The boy hears the sea and cries out, but the water rises, the planks open, and the ship is lost."
+      - "Guacanagarí, the cacique or ruler of this land, weeps when he hears of it. He sends all his people with large canoes. They carry everything ashore and guard it, and not even a needle is missing."
+    doubt: "The exact place of the wreck is not known. It lay some kilometres east of today’s Cap-Haïtien."
+  - t: 1493-01-02T12:00
+    title: Thirty-nine men stay
+    body:
+      - "Columbus has a fort built from the wood of the wreck. He calls it La Navidad, Christmas, and leaves 39 men in it. They have bread for a year, wine, guns and seed, and they are to look for the gold."
+      - "Before he goes, he has a cannon fired right through the wreck in front of Guacanagarí. The ruler is to see the men as friends, and also to fear them."
+    facts: [["Men left behind", "39"]]
+    doubt: "A list of 1507 with the names of the dead has 44, and other counts are lower than 39."
+  - t: 1493-01-13T10:30
+    title: Arrows in the bay of Samaná
+    view: {center: [-70.4, 19.7], size_km: [330, 220]}
+    body:
+      - "A week ago the Niña has met the Pinta again. Pinzón says that he was parted against his will. He has traded for gold and taken four men and two girls by force, whom Columbus has sent home."
+      - "In this bay live the Ciguayos, and when seven Spaniards go ashore to buy their large bows, it comes to a fight. Two islanders are wounded. Three days later the two ships sail for Spain, with four more young men on board."
+    facts: [["Spaniards ashore", "7"], ["Ciguayos", "about 55"]]
+    doubt: "Only the Spanish side of the fight is known."
+  - t: 1493-02-14T06:00
+    title: Storm near the Azores
+    view: {center: [-26.0, 36.7], size_km: [500, 330]}
+    body:
+      - "At night the lantern of the Pinta is seen farther and farther away, and then no more. On the Niña the men draw beans from a cap: whoever gets the bean with a cross must go on a pilgrimage. Columbus draws it."
+      - "He is afraid that nobody will learn what he has found, so he writes it on parchment and has it thrown into the sea in a barrel. There are islanders on board too, and how they fare in the storm is not written down."
+  - t: 1493-03-15T12:00
+    title: Home, and what follows
+    view: {center: [-8.6, 38.2], size_km: [620, 440]}
+    body:
+      - "The Niña comes home by way of Lisbon, where crowds look at the people from the islands. The Pinta arrives the same evening, and Pinzón dies soon after. About ten islanders are shown to the queen and king in Barcelona and baptised, and nearly all of them fall ill."
+      - "In November 1493 Columbus is back with 17 ships, and finds La Navidad burnt and all its men dead. For the Taíno follow forced labour, a tax in gold, hunger and new diseases, and the Lucayans are carried off as slaves. Descendants of the Taíno live in the Caribbean today."
+    facts: [["Taíno who die within 30 years", "80 to 90 in 100"], ["Lucayans found in the Bahamas in 1520", "11"]]
+    doubt: "How many people lived on the islands before 1492 is disputed. For Hispaniola the estimates go from 10,000 to a million."
+
+notes:
+  - "The main source is Columbus’s journal. The original is lost. What we have is the summary of Bartolomé de las Casas, with long passages in Columbus’s own words, read here in Markham’s translation of 1893. It tells one side only: nobody wrote down what the islanders said and thought, and the Spaniards understood little of their speech."
+  - "The positions on the ocean are worked out from the courses and leagues of the journal, with a league of 5 kilometres, and fitted to the known ends. They may be wrong by a hundred kilometres or more. The ships sailed close together and are drawn beside each other, so that each can be seen."
+  - "Near the coasts the names of the places follow Markham’s notes and Wikipedia. The harbours of Bariay, Gibara, Tánamo, Moa and Baracoa in Cuba are the likely ones and not certain."
+  - "The way of the Pinta is an estimate between 22 November and 6 January, and again from the storm to Bayona and Palos."
+  - "Several people of this story have no name in any source: the family from the Río de Mares, the woman of Bohío and nearly all who were taken to Spain."
+sources:
+  - {title: "The Journal of Christopher Columbus (during his first voyage, 1492–93), translated by Clements R. Markham, 1893", url: "https://archive.org/details/journalofchristo00colurich"}
+  - {title: "Wikipedia: Voyages of Christopher Columbus", url: "https://en.wikipedia.org/wiki/Voyages_of_Christopher_Columbus"}
+  - {title: "Wikipedia: Guanahani", url: "https://en.wikipedia.org/wiki/Guanahani"}
+  - {title: "Wikipedia: Lucayan people", url: "https://en.wikipedia.org/wiki/Lucayan_people"}
+  - {title: "Wikipedia: Taíno", url: "https://en.wikipedia.org/wiki/Ta%C3%ADno"}
+  - {title: "Wikipedia: Diego Columbus (Lucayan)", url: "https://en.wikipedia.org/wiki/Diego_Columbus_(Lucayan)"}
+  - {title: "Wikipedia: Santa María (ship)", url: "https://en.wikipedia.org/wiki/Santa_Mar%C3%ADa_(ship)"}
+  - {title: "Wikipedia: Pinta (ship)", url: "https://en.wikipedia.org/wiki/Pinta_(ship)"}
+  - {title: "Wikipedia: Niña (ship)", url: "https://en.wikipedia.org/wiki/Ni%C3%B1a_(ship)"}
+  - {title: "Wikipedia: Martín Alonso Pinzón", url: "https://en.wikipedia.org/wiki/Mart%C3%ADn_Alonso_Pinz%C3%B3n"}
+  - {title: "Wikipedia: La Navidad", url: "https://en.wikipedia.org/wiki/La_Navidad"}
+  - {title: "Wikipedia: Guacanagaríx", url: "https://en.wikipedia.org/wiki/Guacanagar%C3%ADx"}
+  - {title: "Wikipedia (Spanish): Bahía de Bariay", url: "https://es.wikipedia.org/wiki/Bah%C3%ADa_de_Bariay"}

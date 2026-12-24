@@ -1,0 +1,337 @@
+id: pompeii-79
+name: The eruption of Vesuvius
+kind: event
+city: pompeii
+summary: >-
+  In 79 CE Vesuvius erupts for two days. Pompeii, Herculaneum, Stabiae and the farms around them are buried, and
+  those who stay or cannot leave die. A seventeen-year-old across the bay later writes down what he saw.
+start: 0079-08-24T09:00
+end: 0079-08-26T18:00
+view: {center: [14.4880, 40.7500], height: 2200, tilt: 58, heading: 325}
+sides:
+  - {id: towns, name: People of the towns, ink: orange}
+  - {id: misenum, name: Pliny’s household and the fleet, ink: blue}
+
+places:
+  - {name: Vesuvius, at: [14.42611, 40.82139], text: "The map shows the mountain as it is today. Before the eruption it had another shape, which is not known for sure."}
+  - {name: Misenum, at: [14.08420, 40.78670], text: "The harbour of Rome’s most important fleet, some 29 kilometres from the volcano."}
+  - {name: Herculaneum, at: [14.34820, 40.80600], text: "A seaside town of about 5,000 people."}
+  - {name: Stabiae, at: [14.49889, 40.70306], text: "Villas on a ridge above the sea, about 4.5 kilometres from Pompeii."}
+  - {name: Boat sheds, at: [14.34650, 40.80500], text: "Twelve vaults of stone that open on the beach."}
+  - {name: Garden of the Fugitives, at: [14.49264, 40.74953], text: "A vineyard and vegetable garden just inside the Nocera Gate. Thirteen people died here."}
+  - {name: House of the Painters at Work, at: [14.48950, 40.75125], text: "A house that was being painted. Two men died here under falling walls."}
+
+units:
+  - id: galleys
+    side: misenum
+    name: Pliny’s galleys
+    type: galley
+    commander: pliny-elder
+    track:
+      - {t: 0079-08-24T09:00, at: [14.09050, 40.78800], facing: 110}
+      - {t: 0079-08-24T15:00, at: [14.09050, 40.78800], state: moving, note: "The fleet puts to sea for the coast below the mountain."}
+      - {t: 0079-08-24T15:15, at: [14.11000, 40.78300], state: moving}
+      - {t: 0079-08-24T16:05, at: [14.18500, 40.77500], state: moving}
+      - {t: 0079-08-24T17:20, at: [14.30000, 40.78500], state: moving}
+      - {t: 0079-08-24T17:45, at: [14.33000, 40.79500], note: "The water is suddenly shallow, and fallen rock blocks the shore."}
+      - {t: 0079-08-24T18:05, at: [14.33000, 40.79500], state: moving, note: "They steer for Stabiae with the wind behind them."}
+      - {t: 0079-08-24T18:25, at: [14.34500, 40.77500], state: moving}
+      - {t: 0079-08-24T19:05, at: [14.40000, 40.74500], state: moving}
+      - {t: 0079-08-24T19:45, at: [14.45500, 40.71500], state: moving}
+      - {t: 0079-08-24T20:05, at: [14.48350, 40.70220], note: "The wind that brought them in keeps every ship from leaving."}
+      - {t: 0079-08-25T09:00, at: [14.48350, 40.70220], state: gone, note: "No source tells what became of the ships."}
+  - id: forum
+    side: towns
+    name: People in the Forum
+    type: crowd
+    track:
+      - {t: 0079-08-24T09:00, at: [14.48490, 40.74945], facing: 343, frontage_m: 26, depth_m: 90}
+      - {t: 0079-08-24T13:20, at: [14.48490, 40.74945], facing: 343, frontage_m: 26, depth_m: 90, state: routed}
+      - {t: 0079-08-24T13:40, at: [14.48500, 40.74935], facing: 343, frontage_m: 40, depth_m: 110, state: gone}
+  - id: stabian-road
+    side: towns
+    name: People leaving by the Stabian Gate
+    type: crowd
+    track:
+      - {t: 0079-08-24T13:45, at: [14.48524, 40.74910], frontage_m: 6, depth_m: 60, state: moving, note: "They leave under falling stones. How many go this way is not known."}
+      - {t: 0079-08-24T13:55, at: [14.48755, 40.74969], frontage_m: 6, depth_m: 60, state: moving}
+      - {t: 0079-08-24T13:58, at: [14.48810, 40.74996], frontage_m: 6, depth_m: 60, state: moving}
+      - {t: 0079-08-24T14:10, at: [14.49002, 40.74826], frontage_m: 6, depth_m: 60, state: moving}
+      - {t: 0079-08-24T14:50, at: [14.49450, 40.73500], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 0079-08-24T15:50, at: [14.49750, 40.71500], frontage_m: 8, depth_m: 120, state: gone}
+  - id: nocera-road
+    side: towns
+    name: People leaving by the Nocera Gate
+    type: crowd
+    track:
+      - {t: 0079-08-24T14:15, at: [14.48932, 40.75051], frontage_m: 6, depth_m: 50, state: moving}
+      - {t: 0079-08-24T14:22, at: [14.49049, 40.74957], frontage_m: 6, depth_m: 50, state: moving}
+      - {t: 0079-08-24T14:25, at: [14.49088, 40.74943], frontage_m: 6, depth_m: 50, state: moving}
+      - {t: 0079-08-24T14:32, at: [14.49286, 40.75023], frontage_m: 6, depth_m: 50, state: moving}
+      - {t: 0079-08-24T14:38, at: [14.49354, 40.74940], frontage_m: 6, depth_m: 50, state: moving}
+      - {t: 0079-08-24T15:10, at: [14.50500, 40.74800], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 0079-08-24T16:10, at: [14.53000, 40.74800], frontage_m: 8, depth_m: 120, state: gone}
+  - id: painters
+    side: towns
+    name: Two men in a house
+    type: crowd
+    strength: 2
+    track:
+      - {t: 0079-08-24T14:00, at: [14.48950, 40.75125], frontage_m: 4, depth_m: 4, note: "Two men, both about 55 or older, take shelter in a small room."}
+      - {t: 0079-08-25T07:20, at: [14.48950, 40.75125], frontage_m: 4, depth_m: 4, state: gone, note: "An earthquake brings the walls down on them."}
+  - id: fugitives
+    side: towns
+    name: Thirteen people on the way out
+    short: The thirteen
+    type: crowd
+    strength: 13
+    track:
+      - {t: 0079-08-25T07:25, at: [14.49088, 40.74943], frontage_m: 5, depth_m: 14, state: moving, note: "They walk on top of the pumice. Where they had sheltered is not known."}
+      - {t: 0079-08-25T07:45, at: [14.49264, 40.74953], frontage_m: 16, depth_m: 16, state: moving}
+      - {t: 0079-08-25T08:05, at: [14.49272, 40.74950], frontage_m: 18, depth_m: 18, state: gone, note: "The hot cloud reaches them in the garden. All thirteen die."}
+  - id: herculaneum-road
+    side: towns
+    name: People leaving Herculaneum
+    type: crowd
+    track:
+      - {t: 0079-08-24T14:30, at: [14.34780, 40.80680], frontage_m: 6, depth_m: 60, state: moving, note: "Most of the town leaves. Which way they went is not recorded."}
+      - {t: 0079-08-24T15:10, at: [14.33800, 40.81600], frontage_m: 8, depth_m: 120, state: moving}
+      - {t: 0079-08-24T16:40, at: [14.31000, 40.83000], frontage_m: 8, depth_m: 120, state: gone}
+  - id: beach
+    side: towns
+    name: People on the beach of Herculaneum
+    short: On the beach
+    type: crowd
+    strength: 340
+    track:
+      - {t: 0079-08-24T19:00, at: [14.34750, 40.80590], frontage_m: 12, depth_m: 60, state: moving, note: "Those who are still in the town go down to the boat sheds."}
+      - {t: 0079-08-24T20:00, at: [14.34638, 40.80488], facing: 217, frontage_m: 70, depth_m: 8}
+      - {t: 0079-08-25T01:05, at: [14.34638, 40.80488], facing: 217, frontage_m: 70, depth_m: 8, state: gone, note: "The first cloud of ash and gas kills them at once."}
+  - id: misenum-crowd
+    side: misenum
+    name: People of Misenum
+    type: crowd
+    track:
+      - {t: 0079-08-25T06:45, at: [14.08390, 40.78660], frontage_m: 30, depth_m: 200, state: moving, note: "A frightened crowd follows Pliny and his mother out of the town."}
+      - {t: 0079-08-25T07:05, at: [14.07950, 40.78620], frontage_m: 60, depth_m: 200}
+      - {t: 0079-08-25T09:00, at: [14.07950, 40.78620], frontage_m: 30, depth_m: 300, state: moving}
+      - {t: 0079-08-25T09:30, at: [14.07200, 40.78800], frontage_m: 60, depth_m: 300, note: "In the dark, people call for their children, their parents and their husbands."}
+      - {t: 0079-08-25T16:00, at: [14.07200, 40.78800], frontage_m: 60, depth_m: 300, state: moving}
+      - {t: 0079-08-25T17:00, at: [14.08390, 40.78660], frontage_m: 60, depth_m: 200, state: gone, note: "Light comes back, and people go home."}
+
+people:
+  - id: pliny-elder
+    name: Pliny the Elder
+    role: Commander of the fleet, writer on nature, 55 years old
+    side: misenum
+    track:
+      - {t: 0079-08-24T09:00, at: [14.08420, 40.78670]}
+      - {t: 0079-08-24T14:40, at: [14.08420, 40.78670]}
+      - {t: 0079-08-24T15:00, with: galleys}
+      - {t: 0079-08-24T20:05, with: galleys}
+      - {t: 0079-08-24T20:30, at: [14.49242, 40.69960], note: "He embraces Pomponianus, takes a bath and sits down to supper."}
+      - {t: 0079-08-25T06:50, at: [14.49242, 40.69960], note: "They go out with pillows tied on their heads against the falling stones."}
+      - {t: 0079-08-25T07:20, at: [14.48640, 40.70120], note: "He lies down on a sail and asks twice for cold water."}
+      - {t: 0079-08-26T12:00, at: [14.48640, 40.70120]}
+    events:
+      - {t: 0079-08-25T08:30, kind: killed, text: "He gets up on the arms of two slaves and falls down dead."}
+  - id: pliny-younger
+    name: Pliny the Younger
+    role: His nephew, 17 years old, whose letters tell the story
+    side: misenum
+    track:
+      - {t: 0079-08-24T09:00, at: [14.08450, 40.78690]}
+      - {t: 0079-08-25T06:45, at: [14.08450, 40.78690]}
+      - {t: 0079-08-25T07:05, at: [14.07930, 40.78640]}
+      - {t: 0079-08-25T08:50, at: [14.07930, 40.78640], note: "He takes his mother’s hand and makes her walk with him."}
+      - {t: 0079-08-25T09:20, at: [14.07300, 40.78790], note: "They sit down beside the road so as not to be trampled."}
+      - {t: 0079-08-25T16:00, at: [14.07300, 40.78790]}
+      - {t: 0079-08-25T17:00, at: [14.08450, 40.78690]}
+  - id: plinys-mother
+    name: Pliny’s mother
+    role: Sister of Pliny the Elder. She sees the cloud first
+    side: misenum
+    track:
+      - {t: 0079-08-24T09:00, at: [14.08430, 40.78700]}
+      - {t: 0079-08-25T06:45, at: [14.08430, 40.78700]}
+      - {t: 0079-08-25T07:05, at: [14.07910, 40.78650], note: "She begs her son to leave her behind."}
+      - {t: 0079-08-25T08:50, at: [14.07910, 40.78650]}
+      - {t: 0079-08-25T09:20, at: [14.07280, 40.78800]}
+      - {t: 0079-08-25T16:00, at: [14.07280, 40.78800]}
+      - {t: 0079-08-25T17:00, at: [14.08430, 40.78700]}
+  - id: spanish-friend
+    name: A friend from Spain
+    role: A guest of Pliny the Elder, not named in the letter
+    side: misenum
+    track:
+      - {t: 0079-08-25T06:00, at: [14.08440, 40.78680]}
+      - {t: 0079-08-25T06:45, at: [14.08440, 40.78680]}
+      - {t: 0079-08-25T07:05, at: [14.07920, 40.78630]}
+    events:
+      - {t: 0079-08-25T08:45, kind: leaves, text: "He urges them to flee, and runs on alone."}
+  - id: rectina
+    name: Rectina
+    role: The wife of Bassus, in a villa at the foot of the mountain
+    side: towns
+    track:
+      - {t: 0079-08-24T09:00, at: [14.36300, 40.79300], note: "Her only way out is by sea. Where her villa stood is not known."}
+    events:
+      - {t: 0079-08-24T18:10, kind: leaves, text: "No source tells whether she got away."}
+  - id: pomponianus
+    name: Pomponianus
+    role: A friend of Pliny the Elder in Stabiae
+    side: towns
+    track:
+      - {t: 0079-08-24T09:00, at: [14.49255, 40.69970], note: "His baggage is already on board. He waits for the wind to turn."}
+      - {t: 0079-08-25T06:50, at: [14.49255, 40.69970]}
+      - {t: 0079-08-25T07:20, at: [14.48660, 40.70130]}
+      - {t: 0079-08-25T08:25, at: [14.48660, 40.70130]}
+    events:
+      - {t: 0079-08-25T08:40, kind: leaves, text: "He flees with the others when the smell of sulphur comes."}
+  - id: ring-lady
+    name: The woman with the rings
+    role: Her name is not known. She is called after the rings on her fingers
+    side: towns
+    track:
+      - {t: 0079-08-24T19:00, at: [14.34745, 40.80580]}
+      - {t: 0079-08-24T20:00, at: [14.34664, 40.80472]}
+    events:
+      - {t: 0079-08-25T01:05, kind: killed, text: "Dies on the beach. She was found in 1982."}
+  - id: officer
+    name: A military officer
+    role: Found beside a boat, with a dagger and a fine belt
+    side: towns
+    track:
+      - {t: 0079-08-24T20:00, at: [14.34630, 40.80495], note: "Perhaps he had come to bring people away by sea."}
+    events:
+      - {t: 0079-08-25T01:05, kind: killed, text: "Dies on the beach beside a boat."}
+
+moments:
+  - t: 0079-08-24T10:00
+    title: A morning in Pompeii
+    city_year: 78
+    view: {center: [14.4852, 40.7497], height: 700, tilt: 58, heading: 330}
+    body:
+      - "Pompeii has 10,000 people or more. Its land gives wine, oil and grain, and its workshops make woollen cloth. Seventeen years ago an earthquake wrecked much of the town, and some houses are still being repaired."
+      - "The earth has been trembling again for days. Few worry, because small earthquakes are common here."
+    facts: [["People", "10,000 to 20,000, by different estimates"], ["Last great earthquake", "5 February 62"]]
+    doubt: "The day is disputed. The best copies of Pliny’s letter give 24 August, and this story follows them. Autumn fruit, sealed wine jars, warm clothes and a note in charcoal dated 17 October point to the autumn, perhaps 24 October. The order and the hours of the events stay the same."
+  - t: 0079-08-24T13:00
+    title: A cloud like a pine tree
+    view: {center: [14.2800, 40.7700], size_km: [95, 65]}
+    body:
+      - "About one in the afternoon Vesuvius bursts open. Across the bay in Misenum, the sister of the admiral Pliny points out a strange cloud to him. It rises like a trunk and spreads into branches at the top, like the pine trees of Italy."
+      - "The map cannot show the cloud. It may stand 30 kilometres high, and the wind carries it south-east, over Pompeii."
+    facts: [["Height of the cloud", "15 to 33 kilometres, by different estimates"], ["Hour", "about the seventh of the day, one o’clock"], ["Told by", "Pliny the Younger, letter 6.16"]]
+  - t: 0079-08-24T13:45
+    title: Stones fall on Pompeii
+    view: {center: [14.4885, 40.7492], height: 900, tilt: 57, heading: 320}
+    body:
+      - "White pumice rains on the town, light stones full of holes. Heavier rocks fall among them. In every hour the layer in the streets grows by about 15 centimetres."
+      - "People must choose at once. Many take what they can carry and leave through the gates to the south and east. Others wait indoors for it to stop."
+    facts: [["Pumice", "about 15 centimetres an hour, for some 18 hours"], ["Told by", "the layers of ash in the ground"]]
+    doubt: "No written account of Pompeii in these two days has survived. Which gates people used, and how many, is not known."
+  - t: 0079-08-24T14:50
+    title: The admiral sends out his ships
+    view: {center: [14.2800, 40.7700], size_km: [95, 65]}
+    body:
+      - "Pliny, who writes about nature, wants to see this from close by. He orders a light ship. Then a letter comes from Rectina, who lives at the foot of the mountain and can only escape by sea."
+      - "Pliny changes his plan. He has the large galleys put to sea, to save her and as many others as he can. His nephew, also called Pliny, stays at home with his studies."
+    facts: [["Told by", "Pliny the Younger, the nephew"]]
+    doubt: "How a letter could cross the bay so soon is a puzzle. Some researchers think that smaller explosions had begun that morning."
+  - t: 0079-08-24T16:30
+    title: The roofs give way
+    view: {center: [14.4893, 40.7509], height: 600, tilt: 57, heading: 330}
+    body:
+      - "By now about half a metre of pumice lies on the roofs of Pompeii. Many roofs break under the weight, and people who took shelter under them die."
+      - "Two older men stay in a small room of a house where painters had been at work. The stones come in through the window and heap up on the floor."
+    facts: [["Dead found in the pumice", "394, of whom 345 were inside houses"], ["Told by", "the excavations"]]
+    doubt: "Some roofs held until the next morning. Earthquakes may have brought those down."
+  - t: 0079-08-24T17:50
+    title: “Fortune favours the brave”
+    view: {center: [14.2800, 40.7700], size_km: [95, 65]}
+    body:
+      - "Close to the coast hot ash falls on the ships, then pumice and black, burnt rock. The sea is suddenly shallow, and what has come down from the mountain blocks the shore."
+      - "The helmsman advises Pliny to turn back. Pliny hesitates, and then says that fortune favours the brave. He has him steer for Stabiae, where his friend Pomponianus is. They do not reach Rectina."
+    facts: [["Told by", "Pliny the Younger, who heard it from others"]]
+    doubt: "The letter does not say where on the coast this was, or what became of Rectina."
+  - t: 0079-08-24T21:00
+    title: Supper in Stabiae
+    view: {center: [14.4900, 40.7005], height: 900, tilt: 60, heading: 335}
+    body:
+      - "Pomponianus has his baggage on board, but the wind that brought Pliny in keeps every ship on the shore. Pliny takes a bath and sits down to supper, cheerful, or pretending to be."
+      - "Broad flames light up the mountain in the dark. Pliny tells the others that they are only empty villages burning. Then he goes to bed, and people outside his door hear him snore."
+    facts: [["From the volcano", "about 16 kilometres"], ["Told by", "Pliny the Younger"]]
+    doubt: "Which villa this was is not known. The map puts it on the ridge where the great villas of Stabiae were found."
+  - t: 0079-08-25T00:50
+    title: The boat sheds of Herculaneum
+    view: {center: [14.3470, 40.8054], height: 420, tilt: 58, heading: 35}
+    body:
+      - "Herculaneum has had only a few centimetres of ash, and most of its people have left. More than 300 are still here. Women and children sit close together in the boat sheds, and most of the men are outside on the beach. Perhaps they are waiting for ships."
+      - "About one in the morning the tall cloud falls in on itself. Hot ash and gas run down the mountain at some 160 kilometres an hour, and everyone on the beach dies at once."
+    facts: [["Found here since 1980", "about 340 people"], ["Heat", "perhaps 500 °C"], ["Told by", "the excavations"]]
+    doubt: "Until 1980 it was thought that nearly everyone in Herculaneum had got away."
+  - t: 0079-08-25T06:15
+    title: The sea draws back
+    view: {center: [14.2800, 40.7700], size_km: [95, 65]}
+    body:
+      - "In Misenum the ground has shaken all night. It is morning, but the light is faint and the houses sway. Young Pliny and his mother leave the town, and a frightened crowd follows them."
+      - "Their wagons roll to and fro on level ground. The sea seems to be sucked back, and sea animals lie on the dry sand. Behind it stands a black cloud, torn by flashes."
+    facts: [["Hour", "the first of the day"], ["Told by", "Pliny the Younger, letter 6.20"]]
+  - t: 0079-08-25T07:10
+    title: The stones stop
+    view: {center: [14.4911, 40.7502], height: 520, tilt: 57, heading: 330}
+    body:
+      - "Around seven the pumice stops falling on Pompeii. It lies almost three metres deep. Strong earthquakes shake what still stands, and in the house of the painters the walls fall on the two men. One of them holds a hand over his head."
+      - "People who have lived through the night walk on top of the stones towards the gates. Among them are thirteen grown-ups and children near the Nocera Gate."
+    facts: [["Told by", "the excavations"], ["The two men", "both about 55 or older"]]
+  - t: 0079-08-25T07:50
+    title: The garden by the gate
+    view: {center: [14.4927, 40.7496], height: 380, tilt: 56, heading: 330}
+    body:
+      - "About eight o’clock a cloud of hot ash sweeps through the whole town and kills those who are left. The thirteen have come as far as a garden just inside the wall. A child of about one year is with them, and two small boys."
+      - "The ash closes round them and hardens. In 1961 the hollows that their bodies had left were filled with plaster. They are still in the garden."
+    facts: [["Dead found in Pompeii", "about 1,150"], ["Heat", "up to about 300 °C"]]
+    doubt: "The families and trades that were once told of the thirteen, a merchant, a farmer, a servant, are now thought to be mostly made up. Nobody knows who they were."
+  - t: 0079-08-25T08:15
+    title: Death on the shore of Stabiae
+    view: {center: [14.4885, 40.7010], height: 700, tilt: 59, heading: 340}
+    body:
+      - "In the night the house rocked, and stones began to close Pliny’s door. Now he and the others go down to the shore with torches, and with pillows tied on their heads. Elsewhere it is day, but here it is darker than any night."
+      - "The sea is still too rough. Pliny lies down on a sail and asks for cold water. Then come flames and a smell of sulphur, the others run, and Pliny gets up on the arms of two slaves and falls down dead."
+    facts: [["Told by", "Pliny the Younger"], ["Age", "in his 56th year"]]
+    doubt: "His nephew thought that the fumes had choked him. Because the others lived, a stroke or a heart attack is now thought more likely. The hour is an estimate."
+  - t: 0079-08-25T09:20
+    title: The dark at Misenum
+    view: {center: [14.2800, 40.7700], size_km: [95, 65]}
+    body:
+      - "The black cloud comes down over the sea. Pliny’s mother tells her son to leave her and save himself, but he takes her hand and makes her come. Then it is dark as in a closed room with the lamp put out."
+      - "Women, children and men cry out for each other. Many believe that there are no gods any more, and that the last night of the world has come. When the light returns, ash covers everything like snow."
+    facts: [["Told by", "Pliny the Younger, letter 6.20"]]
+    doubt: "The letter does not say how long the darkness lasted."
+  - t: 0079-08-26T09:00
+    title: Under the ash
+    city_year: 79
+    view: {center: [14.4865, 40.7505], height: 2400, tilt: 58, heading: 330}
+    body:
+      - "When it is light again in Stabiae, Pliny the Elder’s body is found, more like a man asleep than dead. The emperor Titus sends two former consuls and money to help those who fled."
+      - "The towns are not rebuilt. People come back to dig in the ruins for what they had left behind, and some settle on top of them. How many died nobody knows, and only a handful of them are known by name."
+    facts: [["Found so far", "about 1,150 people in Pompeii and 340 at Herculaneum"], ["Ash over Herculaneum", "about 20 metres"], ["Told by", "Pliny the Younger, and the excavations"]]
+    doubt: "Pliny counts the third day from the last daylight his uncle saw, which may mean the 26th or the 27th."
+
+notes:
+  - "Pliny the Younger wrote his two letters to the historian Tacitus some 25 years later. They are the only account by an eyewitness, and he saw it from Misenum. He never mentions Pompeii."
+  - "What happened in Pompeii and Herculaneum is read from the layers of ash and from where the dead were found. Different studies give somewhat different hours. This story uses those of a study of 2024 for Pompeii."
+  - "The hours at one in the afternoon and at sunrise are Pliny’s. The speed of the ships, the other hours in Misenum and Stabiae, and all the ways that people took are estimates."
+  - "The ground, and the shape of Vesuvius, are those of today. The shoreline is an estimate of that of 79. The cloud, the darkness and the falling stones are only told of."
+sources:
+  - {title: "Pliny the Younger, Letters 6.16 and 6.20, there numbered LXV and LXVI (Melmoth’s translation, revised by Bosanquet, Project Gutenberg)", url: "https://www.gutenberg.org/ebooks/2811"}
+  - {title: "Pliny the Younger, Letters, book 6, in Latin (The Latin Library)", url: "https://www.thelatinlibrary.com/pliny.ep6.html"}
+  - {title: "A novel view of the destruction of Pompeii during the 79 CE eruption of Vesuvius (Frontiers in Earth Science, 2024)", url: "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2024.1386960/full"}
+  - {title: "Eruption of Mount Vesuvius in 79 AD (Wikipedia)", url: "https://en.wikipedia.org/wiki/Eruption_of_Mount_Vesuvius_in_79_AD"}
+  - {title: "Eruzione del Vesuvio del 79 (Italian Wikipedia)", url: "https://it.wikipedia.org/wiki/Eruzione_del_Vesuvio_del_79"}
+  - {title: "Pompeii (Wikipedia)", url: "https://en.wikipedia.org/wiki/Pompeii"}
+  - {title: "Herculaneum (Wikipedia)", url: "https://en.wikipedia.org/wiki/Herculaneum"}
+  - {title: "Garden of the Fugitives (Wikipedia)", url: "https://en.wikipedia.org/wiki/Garden_of_the_Fugitives"}
+  - {title: "Stabiae (Wikipedia)", url: "https://en.wikipedia.org/wiki/Stabiae"}
+  - {title: "Pliny the Elder (Wikipedia)", url: "https://en.wikipedia.org/wiki/Pliny_the_Elder"}
