@@ -16,6 +16,9 @@ export const warYears = ({ start, end, circa: about }: Pick<WarEntry, 'start' | 
     circa, approximate: [about?.includes('s') ?? false, about?.includes('e') ?? false],
   });
 
+/** The years of a battle, an event or a voyage. */
+export const happeningYears = ([first, last]: readonly [number, number]) => formatSpan(first, last, { locale, eraLabels, today: '', circa: String });
+
 export const stepCount = (count: number) =>
   count === 0 ? t('warNoSteps') : count === 1 ? t('warOneStep') : t('warSteps', { count });
 

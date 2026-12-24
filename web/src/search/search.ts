@@ -1,6 +1,7 @@
 // Finding countries, states of all times, commanders, places, wars and steps of wars by name.
 
 import type { CityIndex, Landmark } from '../city/model';
+import type { HappeningEntry } from '../happenings/happenings';
 import type { CommanderEntry } from '../regions/timeline';
 import type { Story } from '../state/mapState';
 import type { StepLine } from '../wars/stories';
@@ -66,7 +67,7 @@ export interface FoundLandmark {
 }
 
 export interface Entry {
-  group: 'commanders' | 'countries' | 'states' | 'landmarks' | 'places' | 'wars' | 'steps';
+  group: 'happenings' | 'commanders' | 'countries' | 'states' | 'landmarks' | 'places' | 'wars' | 'steps';
   name: string;
   /** What choosing it opens: a story, a state, or a place on the map. */
   to: Story | FoundState | FoundPlace | FoundLandmark;
@@ -75,6 +76,7 @@ export interface Entry {
   /** A step's date, as the source writes it. */
   written?: string;
   commander?: CommanderEntry;
+  happening?: HappeningEntry;
   /** What the search reads. */
   folded: string;
 }
@@ -87,11 +89,15 @@ export interface Index {
   wars: readonly WarEntry[];
   steps: readonly StepLine[][];
   cities: readonly CityIndex[];
+  happenings: readonly HappeningEntry[];
 }
 
 /** Everything that can be found, in the order it is listed. */
-export function entriesOf({ countries, commanders, states, places, wars, steps, cities }: Index, countryName: (code: string) => string): Entry[] {
+export function entriesOf({ countries, commanders, states, places, wars, steps, cities, happenings }: Index, countryName: (code: string) => string): Entry[] {
   return [
+    ...happenings.map((happening): Entry => ({
+      group: 'happenings', name: happening.name, happening, folded: fold(happening.name), to: { kind: 'happening', id: happening.id, step: 0 },
+    })),
     ...commanders.map((commander): Entry => ({
       group: 'commanders', name: commander.name, commander, folded: fold(commander.name), to: { kind: 'commander', id: commander.id, step: null },
     })),

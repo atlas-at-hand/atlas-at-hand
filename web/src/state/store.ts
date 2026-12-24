@@ -68,8 +68,9 @@ export function createMapStore(initial: MapState): MapStore {
     setInspect: (point) => update({ ...state, inspect: point && normalizePoint(point) }),
     setCompareYear: (year) => update({ ...state, compareYear: year === null ? null : clampYear(year) }),
     setStory(story, year = state.year) {
-      // Stories are told with the layer of wars.
-      const layers = LAYERS.filter((layer) => state.layers.includes(layer) || (story !== null && layer === 'wars'));
+      // Stories are told with the layer of wars, and a happening with its own, in a city where there is one.
+      const needed: readonly LayerId[] = story === null ? [] : story.kind === 'happening' ? ['happenings', 'cities'] : ['wars'];
+      const layers = LAYERS.filter((layer) => state.layers.includes(layer) || needed.includes(layer));
       update({ ...state, layers, story, year: clampYear(year) });
     },
     restore: update,

@@ -1,0 +1,84 @@
+"""Battles, events and voyages: their dates, their checks, and the files the map reads."""
+
+import json
+
+import pytest
+import yaml
+
+from atlas.derivations import happenings
+from atlas.paths import SOURCES_DIR
+from atlas.sources import load_source
+
+EVENT = {
+    "id": "a-meeting", "name": "A meeting", "kind": "event", "summary": "Two people meet.", "city": "rome",
+    "start": "-44-03-14T20:00", "end": "-44-03-15T12:00", "view": {"center": [12.48, 41.89], "size_km": [2, 1]},
+    "sides": [{"id": "one", "name": "One", "ink": "red"}],
+    "units": [{"id": "guests", "side": "one", "name": "Guests", "type": "crowd", "track": [{"t": "-44-03-15T10:00", "at": [12.48, 41.89]}]}],
+    "people": [{"id": "host", "name": "Host", "side": "one", "track": [{"t": "-44-03-14T20:00", "at": [12.48, 41.89]}, {"t": "-44-03-15T10:00", "with": "guests"}]}],
+    "moments": [
+        {"t": "-44-03-14T21:00", "title": "Evening", "view": {"center": [12.48, 41.89], "height": 500, "tilt": 50}, "body": ["They wait."]},
+        {"t": "-44-03-15T10:30", "title": "Morning", "view": {"center": [12.48, 41.89], "size_km": [2, 1]}, "body": ["They meet."]},
+    ],
+    "sources": [],
+}
+
+
+def made(tmp_path, monkeypatch, **changes):
+    monkeypatch.setattr(happenings, "CONTENT", tmp_path)
+    (tmp_path / "a-meeting.yaml").write_text(yaml.safe_dump({**EVENT, **changes}))
+    return happenings.everything()
+
+
+def test_days_follow_the_calendar_of_their_time():
+    # Battle of Hastings, the last Julian day and the first Gregorian one, and the Ides of March.
+    for date, number in (((1066, 10, 14), 2110701), ((1582, 10, 4), 2299160), ((1582, 10, 15), 2299161), ((-43, 3, 15), 1705426), ((2000, 1, 1), 2451545)):
+        assert happenings.day_number(*date) == number
+        assert happenings.date_of(number) == date
+    for wrong in ("0000-01-01", "2023-02-29", "15 March 44 BCE"):
+        with pytest.raises(ValueError):
+            happenings._minute(wrong)
+
+
+@pytest.mark.parametrize("changes, fault", [
+    ({"city": "atlantis"}, "no city atlantis"),
+    ({"war": "caesars-civil-war", "step": 999}, "no step 999"),
+    ({"war": "caesars-civil-war"}, "come together"),
+    ({"sides": [{"id": "two", "name": "Two"}]}, "no side one"),
+    ({"units": []}, "no unit guests"),
+    ({"moments": EVENT["moments"][::-1]}, "order of time"),
+    ({"end": "-44-03-15T10:00"}, "outside the start and the end"),
+    ({"view": {"center": [12.48, 41.89]}}, "either size_km or height"),
+    ({"people": [{**EVENT["people"][0], "commander": "nobody"}]}, "no commander nobody"),
+    ({"id": "another"}, "named after it"),
+])
+def test_faults_are_named(tmp_path, monkeypatch, changes, fault):
+    _, faults = made(tmp_path, monkeypatch, **changes)
+    assert len(faults) == 1 and fault in faults[0]
+
+
+def test_a_happening_comes_out_as_the_map_reads_it(tmp_path, monkeypatch):
+    assert made(tmp_path, monkeypatch)[1] == []
+    data = tmp_path / "data"
+    stale = data / "web" / "r" / "happenings" / "old.json"
+    stale.parent.mkdir(parents=True)
+    stale.write_text("{}")
+    [product] = happenings.happenings(load_source(SOURCES_DIR / "happenings.yaml"), None, data, "r")
+    assert (product.layer, product.first_year, product.last_year, product.publishable) == ("happenings", -43, -43, True)
+    folder = data / "web" / "r" / "happenings"
+    assert sorted(p.name for p in folder.iterdir()) == ["a-meeting.json", "index.json"]
+    [entry] = json.loads((folder / "index.json").read_text())
+    assert entry["years"] == [-43, -43] and entry["city"] == "rome" and entry["moments"] == 2 and entry["checked"] is False
+    one = json.loads((folder / "a-meeting.json").read_text())
+    assert (one["day"], one["from"], one["until"]) == (1705425, 20 * 60, 36 * 60)
+    assert one["moments"][0]["view"] == {"at": [12.48, 41.89], "height": 500, "tilt": 50, "heading": 0}
+    assert one["people"][0]["track"][1] == {"m": 34 * 60, "with": "guests"}
+    assert one["units"][0]["looks"] == "crowd"
+
+
+def test_one_happening_written_twice_is_named(tmp_path, monkeypatch):
+    [one] = made(tmp_path, monkeypatch)[0]
+    assert "are they one?" in happenings.likely_doubles([one, one.model_copy(update={"id": "again"})])[0]
+
+
+def test_the_files_have_no_faults():
+    assert happenings.everything()[1] == []

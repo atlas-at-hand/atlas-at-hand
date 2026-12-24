@@ -27,7 +27,7 @@ export interface Moment {
 }
 
 /** Layers whose sets have files of their own kind, read elsewhere. */
-const APART: readonly string[] = ['cities', 'roads', 'routes'];
+const APART: readonly string[] = ['cities', 'roads', 'routes', 'happenings'];
 
 /** The peoples before written history, in a file of their own beside World at War's. */
 export const EARLY_PEOPLES = 'early-peoples';

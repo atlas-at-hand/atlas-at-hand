@@ -20,7 +20,10 @@ import { useObservations } from './data/observations';
 import { activeVectors, EARLY_PEOPLES, type Moment, useNames, useNameScene, usePeoples, usePolities, useRegionScene, useTimeline } from './data/vectors';
 import { useFile, useFiles } from './data/files';
 import { covers, roadsOf, useRoads, useRoadScenes, useRoutes } from './data/roads';
-import { loadStep, showsPage, useMoment, useStory } from './data/wars';
+import { cameraFor, loadHappening, useHappenings } from './data/happenings';
+import { isOfWars, loadStep, showsPage, useMoment, useStory } from './data/wars';
+import { Player } from './happenings/player';
+import { dayAt } from './happenings/time';
 import { fitBox, focal, limitCamera, type View } from './gl/view';
 import { type NameFile, zoomOf } from './names/names';
 import { isEarly, type Peoples } from './regions/peoples';
@@ -54,6 +57,7 @@ import { TextView } from './views/TextView';
 import { About } from './views/About';
 import { type CityChoice, Explore } from './views/Explore';
 import { ThemeButton } from './views/ThemeButton';
+import { HappeningPanel } from './views/HappeningPanel';
 import { RoutePanel } from './views/RoutePanel';
 import { StoryPanel } from './views/WarPanel';
 import type { StepLine } from './wars/stories';
@@ -145,16 +149,26 @@ export function App() {
   const naming = state.layers.includes('names') ? inCity : null;
   const named = useMemo(() => naming && cityNames(naming, state.year, landmark), [naming, state.year, landmark]);
   const comparedNames = useMemo(() => (naming && state.compareYear !== null ? cityNames(naming, state.compareYear, landmark) : null), [naming, state.compareYear, landmark]);
-  const story = state.layers.includes('wars') && warSet ? state.story : null;
+  const story = state.layers.includes('wars') && warSet && state.story && isOfWars(state.story) ? state.story : null;
+  const happeningSet = catalogue?.vectors?.find((set) => set.layer === 'happenings' && state.layers.includes('happenings'));
+  const played = happeningSet && state.story?.kind === 'happening' ? state.story : null;
+  const { entries: happenings, happening } = useHappenings(state.release, happeningSet, played?.id ?? null, failed);
+  // Its first moment is the one of the link. From then on the clock leads, and the link follows.
+  const player = useMemo(() => happening && new Player(happening, store.get().story?.step ?? 0), [happening]);
+  useEffect(() => () => player?.pause(), [player]);
+  const [actor, setActor] = useState<string | null>(null);
+  const following = useRef(actor);
+  following.current = actor;
+  useEffect(() => setActor(null), [player]);
   const wars = useFile<WarEntry[]>(index && (searching || state.layers.includes('wars')) ? dataUrl(state.release, index.wars) : null, failed);
   const steps = useFile<StepLine[][]>(index && searching ? dataUrl(state.release, index.steps) : null, failed);
   const nameFile = useFile<NameFile>(index && searching ? dataUrl(state.release, index.names) : null, failed);
   const stateTimes = useFile<StateTime[]>(index && searching ? dataUrl(state.release, index.states) : null, failed);
   const found = useMemo(
     () => (index && wars && steps && nameFile && stateTimes
-      ? { countries: index.countries, commanders: index.commanders, states: stateTimes, places: placesOf(nameFile), wars, steps, cities: loadedCities } : null),
+      ? { happenings: happenings ?? [], countries: index.countries, commanders: index.commanders, states: stateTimes, places: placesOf(nameFile), wars, steps, cities: loadedCities } : null),
     // The cities' files stay the same once they have loaded.
-    [index, wars, steps, nameFile, stateTimes, loadedCities.map(({ id }) => id).join()],
+    [index, wars, steps, nameFile, stateTimes, happenings, loadedCities.map(({ id }) => id).join()],
   );
   const told = useStory(state.release, index, story, failed);
   const { war, step } = told;
@@ -248,9 +262,54 @@ export function App() {
     enter({ lat: found.lat, lon: found.lon, height: Math.max(380, found.top * 7), tilt: 60, heading: ((found.turn + 180 + 25 + 540) % 360) - 180 });
   };
   const showFoundLandmark = ({ city, landmark: found }: FoundLandmark) => (found ? showLandmark(city, found) : showWhole(CITIES.find(({ id }) => id === city)!));
+  /** Fly to a moment of the happening on show. */
+  const lookAt = useCallback((moment: number) => {
+    const shown = player?.happening.moments[moment]?.view;
+    if (!shown) return;
+    if (store.get().mode === 'text') return;
+    const to = (view: Pick<View, 'viewport' | 'projection'>, covered = 0) => cameraFor(shown, view, covered);
+    if (!link.fly(to)) store.setCamera(to({ viewport: { width: 800, height: 600 }, projection: 'globe' }));
+  }, [player, link]);
+  const goToMoment = useCallback((moment: number) => {
+    player?.goTo(moment);
+    lookAt(moment);
+  }, [player, lookAt]);
+  useEffect(() => {
+    if (!player) return;
+    let last = player.moment;
+    const follow = () => {
+      const { story: now, year } = store.get();
+      if (now?.kind !== 'happening' || now.id !== player.happening.id) return;
+      const [moment, today] = [player.moment, dayAt(player.happening.day, player.minute).year];
+      if (now.step !== moment || year !== today) store.setStory({ ...now, step: moment }, today);
+      // Playing, the map goes along from moment to moment, unless the reader follows somebody.
+      if (moment !== last && player.playing && following.current === null) lookAt(moment);
+      last = moment;
+    };
+    follow();
+    return player.subscribe(follow);
+  }, [player, lookAt]);
   const opening = useRef(0);
   const openStory = useCallback(async (next: Story) => {
-    if (!index) return;
+    if (next.kind === 'happening') {
+      const turn = ++opening.current;
+      if (!happeningSet) return;
+      try {
+        const { day, moments } = await loadHappening(state.release, happeningSet, next.id);
+        if (turn !== opening.current) return;
+        const { m, view: shown } = moments[Math.min(next.step ?? 0, moments.length - 1)]!;
+        if (store.get().mode === 'text') store.setMode('globe');
+        store.setInspect(null);
+        setChosen(null);
+        store.setStory(next, dayAt(day, m).year);
+        const to = (view: Pick<View, 'viewport' | 'projection'>, covered = 0) => cameraFor(shown, view, covered);
+        if (!link.fly(to)) store.setCamera(to({ viewport: { width: 800, height: 600 }, projection: 'globe' }));
+      } catch (error) {
+        failed(error);
+      }
+      return;
+    }
+    if (!index || !isOfWars(next)) return;
     // Of two stories opened quickly, the last one shows.
     const turn = ++opening.current;
     try {
@@ -262,8 +321,13 @@ export function App() {
     } catch (error) {
       failed(error);
     }
-  }, [index, state.release, flyTo, failed]);
+  }, [index, state.release, happeningSet, link, flyTo, failed]);
   const placeless = useRef(openedWithoutPlace);
+  useEffect(() => {
+    if (!placeless.current || !player) return;
+    placeless.current = false;
+    lookAt(player.moment);
+  }, [player, lookAt]);
   useEffect(() => {
     const place = step?.view ?? (story?.kind === 'country' && onPage ? index?.countries[story.id] : null);
     if (!placeless.current || !place) return;
@@ -275,7 +339,7 @@ export function App() {
   const peoplesFrom = peopleYears.length > 0 ? Math.min(...peopleYears) : null;
 
   const panel = useRef<HTMLElement>(null);
-  const opened = story && `${story.kind} ${story.id} ${story.step === null}`;
+  const opened = state.story && `${state.story.kind} ${state.story.id} ${state.story.step === null}`;
   // A story stands at the top of the panel, above the list it was opened from.
   useEffect(() => void (opened && panel.current?.scrollTo(0, 0)), [opened]);
   const formatted = (year: number) => formatYear(year, locale, eraLabels);
@@ -283,7 +347,7 @@ export function App() {
     const year = second ? state.compareYear! : state.year;
     const under = second ? compareGround : ground;
     const shown = [...(under ? [under] : []), ...(second ? compareActive! : active)].map((a) => a.product);
-    const mapped = [...shown, ...listed.filter((v) => covers(v, year)), ...(citySet ? [citySet] : [])];
+    const mapped = [...shown, ...listed.filter((v) => covers(v, year)), ...(citySet ? [citySet] : []), ...(happening && happeningSet ? [happeningSet] : [])];
     const { scene, loading } = second ? compareRegions : regions;
     const roadsLoading = roadSets.some((set, i) => covers(set, year) && roadIndexes[i] === null);
     const credits = new Set(mapped.flatMap((a) => a.attribution.split('; ')));
@@ -298,7 +362,7 @@ export function App() {
         names={second ? compareNames : mapNames}
         cityNames={second ? comparedNames : named}
         city={nearestSet ? { id: nearestSet.id, url: dataUrl(state.release, nearestSet.index), year, landmark } : null}
-        waiting={status === 'loading' || ((loading || roadsLoading || (story !== null && !onPage && war === null)) && vectorError === null)}
+        waiting={status === 'loading' || ((loading || roadsLoading || (story !== null && !onPage && war === null) || (played !== null && happening === null)) && vectorError === null)}
         link={link}
         onCameraChange={store.setCamera}
         marker={state.inspect}
@@ -308,6 +372,7 @@ export function App() {
         }}
         credits={[...credits]}
         story={!second && war && step ? { war, step, marker, onMarker: setMarker } : null}
+        acted={!second && player ? { player, actor, onActor: setActor, onMoment: goToMoment } : null}
         label={label}
         notes={!second}
         testId={second ? 'gl-view-compare' : 'gl-view'}
@@ -348,10 +413,22 @@ export function App() {
             story={story}
             told={told}
             commanders={index?.commanders ?? []}
+            happenings={happenings ?? []}
             polities={polities}
             owners={regions.scene?.states?.owners ?? null}
             marker={marker}
             onMarker={setMarker}
+            onOpen={openStory}
+            onClose={() => store.setStory(null)}
+          />
+        )}
+        {player && (
+          <HappeningPanel
+            happening={player.happening}
+            player={player}
+            actor={actor}
+            onActor={setActor}
+            onMoment={goToMoment}
             onOpen={openStory}
             onClose={() => store.setStory(null)}
           />
@@ -383,7 +460,8 @@ export function App() {
           route={route?.id ?? null}
           onRoute={(id) => showRoute(routes!.find((found) => found.id === id)!)}
           onLeaveRoute={() => setRouteId(null)}
-          story={story}
+          happenings={happenings}
+          story={state.story}
           onOpen={openStory}
           onClose={() => store.setStory(null)}
         />
@@ -391,6 +469,7 @@ export function App() {
         {inCity && under && (
           <CityPanel
             index={inCity} year={state.year} last={MAX_YEAR} landmark={inCity.landmarks.find(({ id }) => id === landmark) ?? null}
+            happenings={(happenings ?? []).filter((entry) => entry.city === inCity.id && entry.id !== played?.id)} onOpen={openStory}
             onYear={store.setYear} onStage={showStage} onWhole={() => showWhole(under)} onLandmark={(found) => showLandmark(under.id, found)}
           />
         )}
@@ -490,6 +569,7 @@ function VectorStatus({ set, moment: { date, change: last }, timeline, peoples }
           {set.layer === 'names' && <p>{t('namesLegend')}</p>}
           {set.layer === 'roads' && <p>{t('roadsLegend')}</p>}
           {set.layer === 'routes' && <p>{t('routesLegend')}</p>}
+          {set.layer === 'happenings' && <p>{t('happeningsLegend')}</p>}
           {moving.length > 0 && <p>{t(early ? 'earlyMovesLegend' : 'movesLegend', { names: moving.join(', ') })}</p>}
           <ul className="legend">
             {set.legend.map(({ label, colour }) => (

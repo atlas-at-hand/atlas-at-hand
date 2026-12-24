@@ -4,12 +4,14 @@ import { type CSSProperties, type ReactNode, useEffect, useMemo } from 'react';
 import { formatSpan } from '../chronology';
 import { showsPage, type Told } from '../data/wars';
 import { countryName, eraLabels, locale, t } from '../i18n';
+import type { HappeningEntry } from '../happenings/happenings';
 import type { CommanderEntry, Polity } from '../regions/timeline';
 import type { Story } from '../state/mapState';
 import { useTheme } from '../state/theme';
 import { darkPattern, inkStyle, journeyPaths, MARKERS, type Pattern } from '../wars/looks';
 import type { Chapter } from '../wars/stories';
 import { inkOf, type LegendLine, legendOf, type LegendWords, type Step, type StepLink, type War, type WarEntry } from '../wars/wars';
+import { HappeningLinks } from './HappeningPanel';
 import { Picker, type PickerGroup, type PickerOption } from './Picker';
 import { stepCount, warYears, written } from './words';
 
@@ -21,6 +23,8 @@ interface StoryProps {
   story: Story;
   told: Told;
   commanders: readonly CommanderEntry[];
+  /** The battles, events and voyages of the release. */
+  happenings: readonly HappeningEntry[];
   polities: readonly Polity[];
   /** Who holds each area on the map. */
   owners: Int16Array | null;
@@ -130,7 +134,7 @@ export function StoryPanel(props: StoryProps) {
 }
 
 /** The page of a country or a commander, with the way into their story. */
-function LensPage({ story, told: { lens }, commanders, onOpen, name }: StoryProps & { name: string }) {
+function LensPage({ story, told: { lens }, commanders, happenings, onOpen, name }: StoryProps & { name: string }) {
   const commander = story.kind === 'commander' ? commanders.find(({ id }) => id === story.id) : undefined;
   const open = (chapter: Chapter) =>
     // A war told only in short, or with no step about this country, opens as itself.
@@ -148,6 +152,9 @@ function LensPage({ story, told: { lens }, commanders, onOpen, name }: StoryProp
             <button type="button" className="follow" onClick={() => onOpen({ ...story, step: 0 })}>
               {t('follow', { steps: stepCount(lens.stops.length) })}
             </button>
+          )}
+          {commander && happenings.some((entry) => entry.commanders?.includes(story.id)) && (
+            <HappeningLinks entries={happenings.filter((entry) => entry.commanders?.includes(story.id))} onOpen={onOpen} />
           )}
           <div className="wars">
             <Picker
@@ -172,7 +179,8 @@ function LensPage({ story, told: { lens }, commanders, onOpen, name }: StoryProp
   );
 }
 
-function StepText({ war, step, polities, owners, marker, onMarker, onOpen }: StoryProps & { war: War; step: Step }) {
+function StepText({ war, step, happenings, polities, owners, marker, onMarker, onOpen }: StoryProps & { war: War; step: Step }) {
+  const told = happenings.filter((entry) => entry.war === war.id && entry.step === war.steps.indexOf(step));
   const legend = useMemo(() => legendOf(war, step, polities, owners, WORDS), [war, step, polities, owners]);
   return (
     <>
@@ -182,7 +190,8 @@ function StepText({ war, step, polities, owners, marker, onMarker, onOpen }: Sto
       </div>
       {step.body.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
       {step.link && <p><Link link={step.link} onOpen={onOpen} /></p>}
-      {step.battle && <p><WebLink url={step.battle.url}>{t('warBattle', { name: step.battle.name })}</WebLink></p>}
+      {told.length > 0 && <HappeningLinks entries={told} onOpen={onOpen} />}
+      {step.battle && told.length === 0 && <p><WebLink url={step.battle.url}>{t('warBattle', { name: step.battle.name })}</WebLink></p>}
       {step.facts.length > 0 && (
         <dl>
           {step.facts.map(([label, value], i) => <div key={i}><dt>{label}</dt><dd>{value}</dd></div>)}

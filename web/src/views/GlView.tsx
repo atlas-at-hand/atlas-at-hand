@@ -10,6 +10,10 @@ import { NameLayer, type NameScene } from '../names/nameLayer';
 import { t } from '../i18n';
 import type { Step, War } from '../wars/wars';
 import { CameraButtons } from './CameraButtons';
+import { ActorLayer } from '../happenings/actorLayer';
+import type { Player } from '../happenings/player';
+import { useTheme } from '../state/theme';
+import { PlayerBar } from './PlayerBar';
 import { StepOverlay } from './StepOverlay';
 import type { Camera } from '../state/mapState';
 
@@ -69,6 +73,8 @@ interface Props {
   credits: string[];
   /** The step of a war to show, and the number of the marker whose text is open. */
   story?: { war: War; step: Step; marker: number | null; onMarker: (marker: number | null) => void } | null;
+  /** The happening to play, and who of it is chosen. */
+  acted?: { player: Player; actor: string | null; onActor: (id: string | null) => void; onMoment: (moment: number) => void } | null;
   /** Shown in a corner, such as the date in a compare view. */
   label?: string;
   /** Whether this map tells the reader about the page itself. Of two maps, one does. */
@@ -81,10 +87,13 @@ const MARKER_COLOUR = '#ff5a36';
 const SETTLE = 150;
 
 export function GlView(props: Props) {
-  const { release, mode, camera, layers, regions, roads, names, city, cityNames, waiting, link, marker, credits, story, label, notes, testId } = props;
+  const { release, mode, camera, layers, regions, roads, names, city, cityNames, waiting, link, marker, credits, story, acted, label, notes, testId } = props;
   const container = useRef<HTMLDivElement>(null);
   const labels = useRef<HTMLCanvasElement>(null);
   const nameLayer = useRef<NameLayer | null>(null);
+  const actors = useRef<HTMLCanvasElement>(null);
+  const actorLayer = useRef<ActorLayer | null>(null);
+  const dark = useTheme() === 'dark';
   const [map, setMap] = useState<GlobeMap | null>(null);
   const [error, setError] = useState<string | null>(null);
   // Read the latest values inside map callbacks without recreating the map.
@@ -113,6 +122,8 @@ export function GlView(props: Props) {
           if (!created.flying) settle = window.setTimeout(() => latest.current.onCameraChange(created.view.camera), SETTLE);
         },
         onPick: (place, landmark) => {
+          const actor = actorLayer.current?.hit(place) ?? null;
+          if (actor !== null) return latest.current.acted?.onActor(actor);
           const found = nameLayer.current?.landmarkAt(place) ?? landmark;
           latest.current.onPick(found ? place : (nameLayer.current?.snap(place) ?? place), found);
         },
@@ -155,6 +166,17 @@ export function GlView(props: Props) {
   }, [map]);
   useEffect(() => nameLayer.current?.show(names), [map, names]);
   useEffect(() => nameLayer.current?.showCity(cityNames), [map, cityNames]);
+  const player = acted?.player ?? null;
+  const actor = acted?.actor ?? null;
+  useEffect(() => {
+    if (!map || !player) return;
+    const layer = (actorLayer.current = new ActorLayer(actors.current!, map, player, dark, latest.current.acted?.actor ?? null));
+    return () => {
+      layer.destroy();
+      actorLayer.current = null;
+    };
+  }, [map, player, dark]);
+  useEffect(() => actorLayer.current?.choose(actor), [actor, player]);
   useEffect(() => {
     map?.setDots(marker ? [{ ...marker, colour: MARKER_COLOUR, size: 13, edge: '#ffffff' }] : []);
   }, [map, marker]);
@@ -164,6 +186,7 @@ export function GlView(props: Props) {
       <div ref={container} className="gl-view" data-testid={testId ?? 'gl-view'} />
       {/* The inspector and the text view tell the same names. */}
       <canvas ref={labels} className="names" aria-hidden="true" />
+      <canvas ref={actors} className="actors" aria-hidden="true" />
       {map && story && (
         // A new step starts its arrows from the beginning.
         <StepOverlay
@@ -176,6 +199,7 @@ export function GlView(props: Props) {
         />
       )}
       {map && city && <CameraButtons map={map} />}
+      {acted && <PlayerBar player={acted.player} onMoment={acted.onMoment} />}
       {label && <div className="view-label">{label}</div>}
       {error && (
         <p className="map-error" role="alert">

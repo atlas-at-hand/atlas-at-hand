@@ -29,7 +29,11 @@ export interface Lens {
   commander: Commander | null;
 }
 
-function lensOf({ kind, id }: Pick<Story, 'kind' | 'id'>, wars: WarEntry[], lines: StepLine[][], commander: Commander | null): Lens {
+type WarStory = Story & { kind: Exclude<Story['kind'], 'happening'> };
+/** Whether a story runs through the steps of wars. */
+export const isOfWars = (story: Story): story is WarStory => story.kind !== 'happening';
+
+function lensOf({ kind, id }: Pick<WarStory, 'kind' | 'id'>, wars: WarEntry[], lines: StepLine[][], commander: Commander | null): Lens {
   const trips = commander?.trips ?? [];
   const stops = kind === 'country' ? countryStops(wars, lines, id) : commanderStops(wars, lines, id, trips);
   const belongs = (war: WarEntry) => (kind === 'country' ? war.countries : (war.commanders ?? [])).includes(id);
@@ -45,7 +49,7 @@ function lensOf({ kind, id }: Pick<Story, 'kind' | 'id'>, wars: WarEntry[], line
 const stopAt = ({ stops }: Lens, step: number) => stops[Math.min(step, stops.length - 1)];
 
 /** Load what a story needs to show its step. Null for a page, and for a war told only in short. */
-export async function loadStep(release: string, index: RegionIndex, story: Story): Promise<Step | null> {
+export async function loadStep(release: string, index: RegionIndex, story: WarStory): Promise<Step | null> {
   const load = <T>(path: string) => loadFile<T>(dataUrl(release, path));
   if (story.kind === 'war') return (await load<War>(warPath(index, story.id))).steps[story.step ?? 0] ?? null;
   const [wars, lines, commander] = await Promise.all([
@@ -74,7 +78,7 @@ export interface Told {
   total: number;
 }
 
-export function useStory(release: string, index: RegionIndex | null, story: Story | null, onError: (error: unknown) => void): Told {
+export function useStory(release: string, index: RegionIndex | null, story: WarStory | null, onError: (error: unknown) => void): Told {
   const file = (path: string | null) => (index && path !== null ? dataUrl(release, path) : null);
   const many = story !== null && story.kind !== 'war';
   const wars = useFile<WarEntry[]>(file(many && index ? index.wars : null), onError);

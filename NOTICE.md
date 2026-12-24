@@ -129,6 +129,8 @@ use, with today's roads of GRIP4 as below. No line of GRIP4 is in a release.
 The trade routes (`trade-routes/`) and the peoples before 3000 BCE
 (`early-peoples/`) are the project's own, CC BY-SA 4.0, and name their sources
 one by one. The ways of the routes are found on GEBCO_2026 and Natural Earth.
+The battles, events and voyages (`happenings/`) are the project's own too, CC
+BY-SA 4.0, and each names its sources.
 
 The Roman roads (`itiner-e-2026/` in a release) are adapted from Brughmans, T.,
 de Soto, P., Pažout, A. and Bjerregaard Vahlstrup, P. (2024), "Itiner-e: the

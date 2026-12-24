@@ -10,6 +10,7 @@ from importlib import import_module
 from atlas.derivations import (
     early_peoples,
     gapslip,
+    happenings,
     hibbert,
     ice7g,
     landscape,
@@ -38,6 +39,7 @@ DERIVATIONS = {
     viabundus.SOURCE_ID: viabundus_roads.STEPS,
     trade_routes.SOURCE_ID: trade_routes.STEPS,
     early_peoples.SOURCE_ID: early_peoples.STEPS,
+    happenings.SOURCE_ID: happenings.STEPS,
     sea_ice_index.SOURCE_ID: sea_ice.STEPS,
     beyer.SOURCE_ID: landscape.STEPS,
     world_at_war_importer.SOURCE_ID: world_at_war.STEPS,

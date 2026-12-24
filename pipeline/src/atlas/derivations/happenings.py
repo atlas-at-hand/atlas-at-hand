@@ -1,0 +1,376 @@
+"""Battles, events and voyages as timed stories, from content/happenings, as files for the map.
+
+Each file is one happening, in one format for all kinds, whose README says how to write one. Writes to
+<release>/happenings/ `index.json`, a list of all of them with what the lists and the search need, and `<id>.json`, one
+happening with every track and moment. Times are minutes from midnight at the start of its first day, and `day` is the
+Julian day number of that day, from which web/src/happenings/time.ts writes the dates.
+
+`python -m atlas.derivations.happenings check [file] [--links]` reads the files and lists what is wrong with them.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import re
+import sys
+from pathlib import Path
+from typing import Annotated, Literal
+
+import yaml
+from pydantic import BeforeValidator, Field, ValidationError, model_validator
+
+from atlas.catalogue import Uncertainty, VectorSet, build_catalogue, write_vectors
+from atlas.derivations.city import place
+from atlas.handwritten import Id, Point, Source, Strict, Text, missing_articles
+from atlas.paths import REPO, data_dir
+from atlas.sources import SourceRecord, publication_blockers
+
+SOURCE_ID = "happenings"
+CONTENT = REPO / "content" / "happenings"
+WARS = REPO / "world-at-war" / "content" / "wars"
+COMMANDERS = REPO / "world-at-war" / "content" / "commanders"
+
+METHOD = (
+    "Written by hand from the works that each story names. Positions between the moments that sources tell of are drawn in on "
+    "straight lines, and hours that no source gives are estimated. Where accounts disagree, the text says so."
+)
+UNCERTAINTY = "Times and places between the known moments are a sketch. Each story's notes say how well it is known."
+ATTRIBUTION = "Battles, events and voyages by Atlas at hand (CC BY-SA 4.0)"
+
+DAY = 1440
+# 15 October 1582, the first day of the Gregorian calendar. Earlier dates are Julian, as historians write them.
+GREGORIAN = 2299161
+WRITTEN = re.compile(r"(-?)(\d{1,4})-(\d{2})-(\d{2})(?:T([01]\d|2[0-3]):([0-5]\d))?")
+
+
+def day_number(year: int, month: int, day: int) -> int:
+    """The Julian day number of a date, with the year before 1 CE counted as 0."""
+    a = (14 - month) // 12
+    y, m = year + 4800 - a, month + 12 * a - 3
+    days = day + (153 * m + 2) // 5 + 365 * y + y // 4
+    gregorian = days - y // 100 + y // 400 - 32045
+    return gregorian if gregorian >= GREGORIAN else days - 32083
+
+
+def date_of(number: int) -> tuple[int, int, int]:
+    """The year, month and day of a Julian day number."""
+    b = (4 * (number + 32044) + 3) // 146097 if number >= GREGORIAN else 0
+    c = number + 32044 - 146097 * b // 4 if number >= GREGORIAN else number + 32082
+    d = (4 * c + 3) // 1461
+    e = c - 1461 * d // 4
+    m = (5 * e + 2) // 153
+    return 100 * b + d - 4800 + m // 10, m + 3 - 12 * (m // 10), e - (153 * m + 2) // 5 + 1
+
+
+def _minute(value: object) -> int:
+    """A written time as minutes since the Julian day 0: "1066-10-14T09:00", "-44-03-15T11:00" for 44 BCE, or a day alone."""
+    # YAML reads a plain day as a date.
+    match = WRITTEN.fullmatch(value.isoformat() if hasattr(value, "isoformat") else str(value))
+    if not match or int(match[2]) == 0:
+        raise ValueError(f"write a time as '1066-10-14T09:00', or '-44-03-15T11:00' for 44 BCE, not {value}")
+    year, month, day = (1 - int(match[2]) if match[1] else int(match[2])), int(match[3]), int(match[4])
+    number = day_number(year, month, day)
+    if date_of(number) != (year, month, day):
+        raise ValueError(f"there was no such day as {value}")
+    return number * DAY + int(match[5] or 0) * 60 + int(match[6] or 0)
+
+
+Time = Annotated[int, BeforeValidator(_minute)]
+Kind = Literal["battle", "siege", "sea-battle", "event", "voyage"]
+Ink = Literal["blue", "red", "purple", "orange", "green", "teal", "brown", "magenta", "gold", "slate", "navy", "olive", "none"]
+# How each type is drawn, and how wide and deep it is in metres where its track does not say. web/src/happenings/actorLayer.ts draws them.
+TYPES: dict[str, tuple[str, float, float]] = {
+    "infantry": ("land", 150, 40), "airborne": ("land", 150, 60), "pike": ("land", 100, 50), "musketeers": ("land", 100, 30),
+    "cavalry": ("land", 150, 40), "dragoons": ("land", 100, 30), "artillery": ("land", 80, 30), "baggage": ("land", 100, 60),
+    "engineers": ("land", 60, 30), "armour": ("land", 300, 200), "headquarters": ("land", 40, 40), "crowd": ("crowd", 40, 40),
+    "ship": ("ship", 15, 55), "carrier": ("ship", 30, 250), "submarine": ("ship", 8, 95), "galley": ("ship", 6, 40),
+    "landing-craft": ("ship", 9, 50), "aircraft": ("air", 30, 30),
+}
+State = Literal["formed", "moving", "engaged", "routed", "disabled", "destroyed", "captured", "gone"]
+Metres = Annotated[float, Field(gt=0, le=200_000)]
+
+
+class View(Strict):
+    """What the map shows: a box in kilometres from straight above, or in a city a camera that leans."""
+
+    center: Point
+    size_km: tuple[Annotated[float, Field(gt=0)], Annotated[float, Field(gt=0)]] | None = None
+    height: Annotated[float, Field(ge=120, le=50_000_000)] | None = None
+    tilt: Annotated[float, Field(ge=0, le=80)] = 0
+    heading: Annotated[float, Field(ge=-360, le=360)] = 0
+
+    @model_validator(mode="after")
+    def _one(self) -> "View":
+        if (self.size_km is None) == (self.height is None):
+            raise ValueError("a view has either size_km or height")
+        return self
+
+
+class Side(Strict):
+    id: Id
+    name: Text
+    ink: Ink = "slate"
+    # States of World at War. Read by World at War's own overlay.
+    polities: list[str] = []
+
+
+class UnitPoint(Strict):
+    t: Time
+    at: Point
+    facing: float | None = None
+    frontage_m: Metres | None = None
+    depth_m: Metres | None = None
+    state: State = "formed"
+    strength: int | None = None
+    note: Text | None = None
+    side: Id | None = None
+
+
+class Unit(Strict):
+    id: Id
+    side: Id
+    name: Text
+    short: Text | None = None
+    named: bool = True
+    type: str
+    echelon: str | None = None
+    strength: int | None = None
+    commander: str | None = None
+    track: Annotated[list[UnitPoint], Field(min_length=1)]
+
+
+class PersonPoint(Strict):
+    t: Time
+    at: Point | None = None
+    # The unit that the person moves with from then on.
+    with_: Id | None = Field(None, alias="with")
+    note: Text | None = None
+
+    @model_validator(mode="after")
+    def _one(self) -> "PersonPoint":
+        if (self.at is None) == (self.with_ is None):
+            raise ValueError("a person is either `at` a place or `with` a unit")
+        return self
+
+
+class Happened(Strict):
+    t: Time
+    kind: Literal["wounded", "killed", "captured", "command", "arrives", "leaves", "action"]
+    text: Text
+    at: Point | None = None
+
+
+class Person(Strict):
+    id: Id
+    name: Text
+    role: Text | None = None
+    side: Id
+    # An id of World at War's commanders, whose story then lists this one.
+    commander: str | None = None
+    track: Annotated[list[PersonPoint], Field(min_length=1)]
+    events: list[Happened] = []
+
+
+class Moment(Strict):
+    t: Time
+    title: Text
+    view: View
+    body: Annotated[list[Text], Field(min_length=1)]
+    facts: list[tuple[Text, Text]] = []
+    # What no source tells, or where they disagree.
+    doubt: Text | None = None
+
+
+class Place(Strict):
+    """A place that the story names and the map does not."""
+
+    name: Text
+    at: Point
+    text: Text | None = None
+
+
+class Happening(Strict):
+    id: Id
+    name: Text
+    kind: Kind
+    summary: Annotated[Text, Field(max_length=600)]
+    # Whether somebody has compared every claim with its source.
+    checked: bool = False
+    war: str | None = None
+    step: Annotated[int, Field(ge=1)] | None = None
+    # A city of the atlas, whose panel then lists it.
+    city: str | None = None
+    # Whether the hours count. A voyage tells days.
+    clock: bool = True
+    start: Time
+    end: Time
+    view: View
+    sides: Annotated[list[Side], Field(min_length=1)]
+    units: list[Unit] = []
+    people: list[Person] = []
+    places: list[Place] = []
+    moments: Annotated[list[Moment], Field(min_length=2)]
+    notes: list[Text] = []
+    sources: list[Source]
+
+    @model_validator(mode="after")
+    def _together(self) -> "Happening":
+        wrong = []
+        if self.start >= self.end:
+            wrong.append("it must begin before it ends")
+        sides, units = [s.id for s in self.sides], [u.id for u in self.units]
+        ids = [*units, *(p.id for p in self.people)]
+        wrong += [f"{id} is used twice" for id in {i for i in [*ids] if ids.count(i) > 1} | {i for i in sides if sides.count(i) > 1}]
+        for who in [*self.units, *self.people]:
+            times = [p.t for p in who.track]
+            wrong += [f"{who.id}: no side {who.side}"] if who.side not in sides else []
+            wrong += [f"{who.id}: its track is not in the order of time"] if any(a >= b for a, b in zip(times, times[1:])) else []
+        for unit in self.units:
+            wrong += [f"{unit.id}: no type {unit.type}"] if unit.type not in TYPES else []
+            wrong += [f"{unit.id}: no side {p.side}" for p in unit.track if p.side is not None and p.side not in sides]
+        wrong += [f"{person.id}: no unit {p.with_}" for person in self.people for p in person.track if p.with_ is not None and p.with_ not in units]
+        times = [m.t for m in self.moments]
+        if any(a >= b for a, b in zip(times, times[1:])):
+            wrong.append("the moments are not in the order of time")
+        if times[0] < self.start or times[-1] > self.end:
+            wrong.append("a moment lies outside the start and the end")
+        if wrong:
+            raise ValueError("; ".join(sorted(wrong)))
+        return self
+
+
+def read(path: Path) -> tuple[Happening | None, list[str]]:
+    """The happening of a file, or what is wrong with it."""
+    try:
+        found = Happening.model_validate(yaml.safe_load(path.read_text()))
+    except ValidationError as error:
+        return None, [f"{path.name}: {'.'.join(map(str, e['loc']))}: {e['msg']}" for e in error.errors()]
+    return found, [] if found.id == path.stem else [f"{path.name}: its id is {found.id}, and the file must be named after it"]
+
+
+def everything(paths: list[Path] | None = None) -> tuple[list[Happening], list[str]]:
+    found, faults = [], []
+    for path in paths or sorted(CONTENT.glob("*.yaml")):
+        one, wrong = read(path)
+        found += [one] if one else []
+        faults += wrong
+    faults += [fault for one in found for fault in strangers(one)]
+    return sorted(found, key=lambda h: (h.start, h.id)), faults
+
+
+def strangers(one: Happening) -> list[str]:
+    """The ids that the atlas does not know."""
+    faults = []
+    if one.city is not None and one.city not in {city.id for city in place.CITIES}:
+        faults.append(f"{one.id}: the atlas has no city {one.city}")
+    if (one.war is None) != (one.step is None):
+        faults.append(f"{one.id}: a war and its step come together")
+    if one.war is not None:
+        # A war's file begins with its year, as in bce0049-caesars-civil-war.yaml.
+        files = [path for path in WARS.glob(f"*-{one.war}.yaml") if re.fullmatch(r"(bce)?\d{4}-" + re.escape(one.war), path.stem)]
+        steps = len(yaml.safe_load(files[0].read_text()).get("steps") or []) if files else 0
+        if one.step is not None and one.step > steps:
+            faults.append(f"{one.id}: World at War has no step {one.step} of {one.war}")
+    faults += [f"{one.id}: World at War has no commander {id}" for id in commanders(one) if not (COMMANDERS / f"{id}.yaml").exists()]
+    return faults
+
+
+def commanders(one: Happening) -> list[str]:
+    return list(dict.fromkeys(who.commander for who in [*one.people, *one.units] if who.commander))
+
+
+def likely_doubles(found: list[Happening]) -> list[str]:
+    """Happenings of one kind close to each other in place and time, which may be one written twice."""
+    out = []
+    for i, a in enumerate(found):
+        for b in found[i + 1:]:
+            if b.start - a.end > 3 * DAY:
+                break
+            (lon, lat), (east, north) = a.view.center, b.view.center
+            if a.kind == b.kind and math.hypot((lon - east) * math.cos(math.radians(lat)), lat - north) < 0.3:
+                out.append(f"{a.id} and {b.id} lie close in place and time: are they one?")
+    return out
+
+
+def _view(view: View) -> dict:
+    return {"at": view.center, **({"size": view.size_km} if view.size_km else {"height": view.height, "tilt": view.tilt, "heading": view.heading})}
+
+
+def _some(**fields: object) -> dict:
+    return {key: value for key, value in fields.items() if value not in (None, [], ())}
+
+
+def written(one: Happening) -> dict:
+    """A happening as the map reads it."""
+    day = one.start // DAY
+    since = day * DAY
+    unit_point = lambda p: _some(m=p.t - since, at=p.at, facing=p.facing, width=p.frontage_m, depth=p.depth_m,
+                                 state=None if p.state == "formed" else p.state, strength=p.strength, note=p.note, side=p.side)
+    return {
+        **entry(one), "day": day, "from": one.start - since, "until": one.end - since, "clock": one.clock, "view": _view(one.view),
+        "sides": [{"id": s.id, "name": s.name, "ink": s.ink} for s in one.sides],
+        "units": [{
+            **_some(id=u.id, side=u.side, name=u.name, short=u.short, type=u.type, echelon=u.echelon, strength=u.strength),
+            "looks": TYPES[u.type][0], "size": TYPES[u.type][1:], **({} if u.named else {"named": False}), "track": [unit_point(p) for p in u.track],
+        } for u in one.units],
+        "people": [{
+            **_some(id=p.id, side=p.side, name=p.name, role=p.role, commander=p.commander),
+            "track": [_some(m=q.t - since, at=q.at, **{"with": q.with_}, note=q.note) for q in p.track],
+            "events": [_some(m=e.t - since, kind=e.kind, text=e.text, at=e.at) for e in p.events],
+        } for p in one.people],
+        "places": [_some(name=p.name, at=p.at, text=p.text) for p in one.places],
+        "moments": [_some(m=m.t - since, title=m.title, view=_view(m.view), body=m.body, facts=m.facts, doubt=m.doubt) for m in one.moments],
+        "notes": one.notes, "sources": [_some(title=s.title, url=s.url) for s in one.sources],
+    }
+
+
+def entry(one: Happening) -> dict:
+    """What the lists and the search tell of it."""
+    (first, *_), (last, *_) = date_of(one.start // DAY), date_of(one.end // DAY)
+    return {"id": one.id, "name": one.name, "kind": one.kind, "summary": one.summary, "years": [first, last], "at": one.view.center,
+            "moments": len(one.moments), "checked": one.checked,
+            **_some(city=one.city, war=one.war, step=one.step and one.step - 1, commanders=commanders(one))}
+
+
+def happenings(record: SourceRecord, _files, data: Path, release: str) -> list[VectorSet]:
+    found, faults = everything()
+    if faults:
+        raise ValueError("content/happenings has faults:\n" + "\n".join(faults))
+    root = data / "web" / release
+    folder = root / SOURCE_ID
+    folder.mkdir(parents=True, exist_ok=True)
+    kept = {f"{one.id}.json": written(one) for one in found} | {"index.json": [entry(one) for one in found]}
+    for old in set(p.name for p in folder.glob("*.json")) - set(kept):
+        (folder / old).unlink()
+    for name, content in kept.items():
+        (folder / name).write_text(json.dumps(content, ensure_ascii=False, separators=(",", ":")))
+    product = VectorSet(
+        id=SOURCE_ID, layer="happenings", title="Battles, events and voyages", source_id=record.id, evidence_class="derived_estimate", method=METHOD,
+        uncertainty=Uncertainty(state="qualitative", text=UNCERTAINTY), attribution=ATTRIBUTION, citation=str(record.citation),
+        publishable=not publication_blockers(record), first_year=min(date_of(one.start // DAY)[0] for one in found),
+        last_year=max(date_of(one.end // DAY)[0] for one in found), legend=(), index=f"{SOURCE_ID}/index.json",
+    )
+    write_vectors(root, product)
+    build_catalogue(root)
+    print("\n".join([*likely_doubles(found), f"{len(found)} happenings, {sum(len(one.moments) for one in found)} moments"]))
+    return [product]
+
+
+STEPS = {"happenings": happenings}
+
+
+def main(arguments: list[str]) -> int:
+    if arguments[:1] != ["check"]:
+        print(__doc__)
+        return 2
+    names = [a for a in arguments[1:] if not a.startswith("--")]
+    found, faults = everything([CONTENT / f"{Path(name).stem}.yaml" for name in names] or None)
+    if "--links" in arguments:
+        faults += [f"Wikipedia has no article {title!r}" for title in missing_articles(s for one in found for s in one.sources)]
+    print("\n".join([*faults, *likely_doubles(found), f"{len(found)} happenings, {len(faults)} faults"]))
+    return 1 if faults else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

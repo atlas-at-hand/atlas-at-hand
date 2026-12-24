@@ -2,6 +2,7 @@
 // browser drops the graphics context. React stays outside; views/GlView.tsx wraps this.
 
 import { CITIES } from '../city/cities';
+import { toPlane } from '../city/eye';
 import type { Camera } from '../state/mapState';
 import { CityLayer, presence } from './cityLayer';
 import { holdCity, LIGHT, PHONE } from './phone';
@@ -170,6 +171,14 @@ export class GlobeMap {
     };
     const lift = this.gpu?.city?.lift(view);
     return lift ? { ...view, lift } : view;
+  }
+
+  /** Metres above the sea of the ground at a place in the city on show, or 0 elsewhere. */
+  groundAt({ lat, lon }: { lat: number; lon: number }): number {
+    const city = this.gpu?.city;
+    if (!city?.index) return 0;
+    const [x, y] = toPlane(city.city, lat, lon);
+    return Math.max(Math.abs(x), Math.abs(y)) > city.index.half ? 0 : city.heightAt(x, y);
   }
 
   setCamera(camera: Camera): void {

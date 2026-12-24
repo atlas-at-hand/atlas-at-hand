@@ -3,6 +3,9 @@
 import { formatYear } from '../chronology';
 import { type CityIndex, cityNameIn, type Landmark, nameIn, phaseAt, populationAt, type Stage, stageAt } from '../city/model';
 import { eraLabels, locale, t } from '../i18n';
+import type { HappeningEntry } from '../happenings/happenings';
+import type { Story } from '../state/mapState';
+import { HappeningLinks } from './HappeningPanel';
 import { Picker, type PickerOption } from './Picker';
 import { exact, PopulationChart, range, rounded } from './PopulationChart';
 
@@ -38,6 +41,9 @@ interface Props {
   /** The last year the map shows. */
   last: number;
   landmark: Landmark | null;
+  /** The battles and events that took place here. */
+  happenings: readonly HappeningEntry[];
+  onOpen: (story: Story) => void;
   onYear: (year: number) => void;
   /** Go to a stage's year and place. */
   onStage: (stage: Stage) => void;
@@ -45,7 +51,7 @@ interface Props {
   onLandmark: (landmark: Landmark | null) => void;
 }
 
-export function CityPanel({ index, year, last, landmark, onYear, onStage, onWhole, onLandmark }: Props) {
+export function CityPanel({ index, year, last, landmark, happenings, onOpen, onYear, onStage, onWhole, onLandmark }: Props) {
   const { stages, population } = index;
   const at = stageAt(stages, year);
   const stage = stages[at];
@@ -72,6 +78,12 @@ export function CityPanel({ index, year, last, landmark, onYear, onStage, onWhol
           </ul>
         </>
       ) : <p>{t('cityBefore', { date: dated(index.first_year) })}</p>}
+      {happenings.length > 0 && (
+        <>
+          <h4>{t('cityHappenings')}</h4>
+          <HappeningLinks entries={happenings} onOpen={onOpen} />
+        </>
+      )}
       <h4>{t('cityPeople')}</h4>
       {people && <p>{people}</p>}
       <PopulationChart city={index.name} list={population} year={year} last={last} onYear={onYear} />

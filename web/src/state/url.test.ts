@@ -53,6 +53,8 @@ describe('share link', () => {
     expect(decodeState('war=scanian-war').story).toEqual({ kind: 'war', id: 'scanian-war', step: 0 });
     expect(decodeState('war=scanian-war&step=0').story).toEqual({ kind: 'war', id: 'scanian-war', step: 0 });
     expect(decodeState('war=../x&step=2').story).toBeNull();
+    expect(decodeState('happening=ides-of-march').story).toEqual({ kind: 'happening', id: 'ides-of-march', step: 0 });
+    expect(decodeState('happening=ides-of-march&step=7').story).toEqual({ kind: 'happening', id: 'ides-of-march', step: 6 });
   });
 
   it('opens the page of a country or a commander without a step', () => {

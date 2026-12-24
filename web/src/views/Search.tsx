@@ -8,6 +8,7 @@ import { entriesOf, type Entry, find, type FoundLandmark, type FoundState, type 
 import type { FoundPlace } from '../search/places';
 import { type Polity, yearOf } from '../regions/timeline';
 import type { Story } from '../state/mapState';
+import { happeningDetail } from './HappeningPanel';
 import { warYears, written } from './words';
 
 interface Props {
@@ -35,10 +36,11 @@ function aboutPlace({ kind, period: [from, until], polities: states, role }: Fou
   return `${what}, ${formatSpan(yearOf(from), yearOf(until), { locale, eraLabels, today: '', circa: String })}`;
 }
 
-function about({ group, to, war, written: date, commander }: Entry, polities: readonly Polity[]): string | null {
+function about({ group, to, war, written: date, commander, happening }: Entry, polities: readonly Polity[]): string | null {
   switch (group) {
     case 'places': return aboutPlace(to as FoundPlace, polities);
     case 'countries': return null;
+    case 'happenings': return happeningDetail(happening!);
     case 'landmarks': {
       const { cityName, landmark } = to as FoundLandmark;
       return landmark ? `${cityName}, ${landmark.built}` : t('cityUpClose');

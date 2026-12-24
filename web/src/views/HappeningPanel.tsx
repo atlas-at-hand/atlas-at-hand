@@ -1,0 +1,164 @@
+// The panel of a battle, an event or a voyage: its moments one by one, who took part, and what it rests on. The clock
+// that plays it lies over the map (PlayerBar).
+
+import { useEffect, useMemo, useSyncExternalStore } from 'react';
+import { type Happening, type HappeningEntry, KINDS, latestNotes } from '../happenings/happenings';
+import type { Player } from '../happenings/player';
+import { dayAt, formatDay, formatHour, formatTime } from '../happenings/time';
+import { t } from '../i18n';
+import type { Story } from '../state/mapState';
+import { inkStyle } from '../wars/looks';
+import { Picker, type PickerGroup, type PickerOption } from './Picker';
+import { happeningYears } from './words';
+
+/** The years, the kind and, in a list, what it is about. */
+export const happeningDetail = (entry: Pick<HappeningEntry, 'kind' | 'years'>) => `${t(`happeningKind.${entry.kind}`)}, ${happeningYears(entry.years)}`;
+
+/** All happenings as a list to choose from, by their kind. */
+export const happeningGroups = (entries: readonly HappeningEntry[]): PickerGroup[] =>
+  KINDS.map((kind): PickerGroup => ({
+    label: t(`happeningKinds.${kind}`),
+    options: entries.filter((entry) => entry.kind === kind).map((entry): PickerOption => ({ key: entry.id, text: entry.name, detail: happeningYears(entry.years) })),
+  })).filter(({ options }) => options.length > 0);
+
+/** Ways into happenings, such as those of a city. */
+export function HappeningLinks({ entries, onOpen }: { entries: readonly HappeningEntry[]; onOpen: (story: Story) => void }) {
+  return (
+    <ul className="chips happenings">
+      {entries.map((entry) => (
+        <li key={entry.id}>
+          <button type="button" onClick={() => onOpen({ kind: 'happening', id: entry.id, step: 0 })}>
+            <span aria-hidden="true">▶ </span>{entry.name} <span className="meta">{happeningDetail(entry)}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+interface Props {
+  happening: Happening;
+  player: Player;
+  /** The person or the unit that is chosen on the map. */
+  actor: string | null;
+  onActor: (id: string | null) => void;
+  /** Go to a moment and to its place on the map. */
+  onMoment: (moment: number) => void;
+  onOpen: (story: Story) => void;
+  onClose: () => void;
+}
+
+export function HappeningPanel({ happening, player, actor, onActor, onMoment, onOpen, onClose }: Props) {
+  const at = useSyncExternalStore(player.subscribe, () => player.moment);
+  // The notes change when the clock passes one, so that their number tells when to write them again.
+  const { moments } = happening;
+  const moment = moments[at]!;
+  const said = useSyncExternalStore(player.subscribe, () => latestNotes(happening, player.minute, moment.m - 1).length);
+  const notes = useMemo(() => latestNotes(happening, player.minute, moment.m - 1).slice(0, 4), [happening, player, moment, said]);
+  const last = moments.length - 1;
+
+  useEffect(() => {
+    const turn = (event: KeyboardEvent) => {
+      // Fields and the map use these keys themselves.
+      const inside = event.target instanceof Element && event.target.closest('input, select, textarea, canvas');
+      if (inside || event.ctrlKey || event.metaKey || event.altKey) return;
+      const next = event.key === 'ArrowRight' ? at + 1 : event.key === 'ArrowLeft' ? at - 1 : -1;
+      if (next < 0 || next > last) return;
+      event.preventDefault();
+      onMoment(next);
+    };
+    window.addEventListener('keydown', turn);
+    return () => window.removeEventListener('keydown', turn);
+  }, [at, last, onMoment]);
+
+  const person = happening.people.find(({ id }) => id === actor);
+  const unit = happening.units.find(({ id }) => id === actor);
+  const side = happening.sides.find(({ id }) => id === (person ?? unit)?.side);
+  const groups = useMemo((): PickerGroup[] => {
+    const days = new Map<string, PickerOption[]>();
+    moments.forEach(({ m, title }, i) => {
+      const day = formatDay(dayAt(happening.day, m));
+      if (!days.has(day)) days.set(day, []);
+      days.get(day)!.push({ key: String(i), text: `${i + 1}. ${title}`, detail: formatTime(happening, m) });
+    });
+    return days.size > 6 ? [{ options: [...days.values()].flat() }] : [...days].map(([label, options]) => ({ label, options }));
+  }, [happening, moments]);
+  return (
+    <section className="war happening" data-testid="happening">
+      <button type="button" className="back" onClick={onClose}>‹ {t('happeningBack')}</button>
+      <h2>{happening.name}</h2>
+      <p className="meta">{happeningDetail(happening)}</p>
+      {at === 0 && <p>{happening.summary}</p>}
+      <nav className="steps">
+        <button type="button" disabled={at === 0} onClick={() => onMoment(at - 1)}>{t('stepPrevious')}</button>
+        <span>{t('momentPosition', { number: at + 1, total: moments.length })}</span>
+        <button type="button" disabled={at === last} onClick={() => onMoment(at + 1)}>{t('stepNext')}</button>
+      </nav>
+      <Picker label={t('momentJump')} placeholder={t('momentJump')} quiet testId="moment-picker" groups={groups} value={String(at)} onPick={({ key }) => onMoment(Number(key))} />
+      {(person ?? unit) && (
+        <section className="landmark" data-testid="actor" style={inkStyle(side?.ink ?? 'slate')}>
+          <header>
+            <h3>{(person ?? unit)!.name}</h3>
+            <button type="button" aria-label={t('actorClose')} onClick={() => onActor(null)}>×</button>
+          </header>
+          <p className="meta">{side?.name}</p>
+          {person?.role && <p>{person.role}.</p>}
+          {unit?.strength !== undefined && <p>{t('actorStrength', { count: unit.strength.toLocaleString() })}</p>}
+          <p className="hint">{t('actorFollow')}</p>
+          {person?.commander && (
+            <p><button type="button" className="link" onClick={() => onOpen({ kind: 'commander', id: person.commander!, step: null })}>{t('actorWars', { name: person.name })}</button></p>
+          )}
+        </section>
+      )}
+      <div aria-live="polite">
+        <h3>{moment.title}</h3>
+        <p className="meta">{formatTime(happening, moment.m)}</p>
+      </div>
+      {moment.body.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
+      {moment.doubt && <p className="doubt"><strong>{t('happeningDoubt')}</strong> {moment.doubt}</p>}
+      {moment.facts && (
+        <dl>
+          {moment.facts.map(([label, value], i) => <div key={i}><dt>{label}</dt><dd>{value}</dd></div>)}
+        </dl>
+      )}
+      {notes.length > 0 && (
+        <>
+          <h4>{t('happeningNow')}</h4>
+          <ul className="notes">
+            {notes.map(({ m, who, text }) => <li key={`${m} ${who} ${text}`}><strong>{who}</strong>{happening.clock && ` (${formatHour(m)})`}: {text}</li>)}
+          </ul>
+        </>
+      )}
+      {happening.people.length > 0 && (
+        <>
+          <h4>{t('happeningPeople')}</h4>
+          <ul className="chips people">
+            {happening.people.map(({ id, name, side: of }) => (
+              <li key={id}>
+                <button type="button" aria-pressed={id === actor} style={inkStyle(happening.sides.find((one) => one.id === of)!.ink)} onClick={() => onActor(id === actor ? null : id)}>
+                  <span className="dot" aria-hidden="true" />{name}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <h4>{t('happeningSides')}</h4>
+      <ul className="war-legend">
+        {happening.sides.map(({ id, name, ink }) => <li key={id}><span className="dot" style={inkStyle(ink)} />{name}</li>)}
+      </ul>
+      {happening.war !== undefined && (
+        <p><button type="button" className="link" onClick={() => onOpen({ kind: 'war', id: happening.war!, step: happening.step! })}>{t('happeningWar')}</button></p>
+      )}
+      <details>
+        <summary>{t('happeningAbout')}</summary>
+        {happening.notes.map((note, i) => <p key={i}>{note}</p>)}
+        {!happening.checked && <p>{t('happeningDraft')}</p>}
+        <h4>{t('warSources')}</h4>
+        <ul>
+          {happening.sources.map(({ title, url }, i) => <li key={i}>{url ? <a href={url} target="_blank" rel="noreferrer">{title}</a> : title}</li>)}
+        </ul>
+      </details>
+    </section>
+  );
+}

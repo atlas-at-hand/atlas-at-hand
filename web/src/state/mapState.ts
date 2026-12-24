@@ -14,6 +14,7 @@ export const LAYERS = [
   'roads',
   'routes',
   'wars',
+  'happenings',
   'names',
   'cities',
 ] as const;
@@ -53,9 +54,12 @@ export interface Camera {
   heading?: number;
 }
 
-export const STORY_KINDS = ['war', 'country', 'commander'] as const;
+export const STORY_KINDS = ['war', 'country', 'commander', 'happening'] as const;
 
-/** What the reader follows: one war, or the steps of many that a country or a commander was in. */
+/**
+ * What the reader follows: one war, the steps of many that a country or a commander was in, or a happening, which is a
+ * battle, an event or a voyage told moment by moment.
+ */
 export interface Story {
   kind: (typeof STORY_KINDS)[number];
   id: string;
@@ -93,7 +97,7 @@ const MAX_HEIGHT = 50_000_000;
 export const DEFAULT_STATE: MapState = {
   camera: { lon: 0, lat: 30, height: 20_000_000 },
   year: MIN_YEAR,
-  layers: ['biome', 'sea_ice', 'ice', 'inland_water', 'states', 'peoples', 'roads', 'routes', 'wars', 'names', 'cities'],
+  layers: ['biome', 'sea_ice', 'ice', 'inland_water', 'states', 'peoples', 'roads', 'routes', 'wars', 'happenings', 'names', 'cities'],
   mode: 'globe',
   // A published build names its release; links can still ask for another with r=.
   release: import.meta.env.VITE_RELEASE ?? 'dev',

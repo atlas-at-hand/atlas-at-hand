@@ -6,8 +6,10 @@ import { formatSpan, formatYear } from '../chronology';
 import { countryName, eraLabels, locale, type MessageKey, t } from '../i18n';
 import type { CommanderEntry } from '../regions/timeline';
 import { inUse, type Route } from '../roads/roads';
+import type { HappeningEntry } from '../happenings/happenings';
 import type { Story } from '../state/mapState';
 import { type WarEntry, warsIn } from '../wars/wars';
+import { happeningGroups } from './HappeningPanel';
 import { Picker, type PickerGroup, type PickerOption } from './Picker';
 import { goodsOf, routeYears, stepCount, warYears } from './words';
 
@@ -39,6 +41,8 @@ interface ExploreProps {
   route: string | null;
   onRoute: (id: string) => void;
   onLeaveRoute: () => void;
+  /** Null until the layer of happenings is on and has loaded. */
+  happenings: readonly HappeningEntry[] | null;
   story: Story | null;
   onOpen: (story: Story) => void;
   onClose: () => void;
@@ -48,7 +52,7 @@ const count = (n: number) => n.toLocaleString(locale);
 const REGIONS = ['europe', 'westernAsia', 'centralAsia', 'southernAsia', 'easternAsia', 'southeastAsia', 'northernAfrica', 'subSaharanAfrica', 'northernAmerica', 'latinAmerica', 'oceania'];
 
 export function Explore(props: ExploreProps) {
-  const { cities, city, onCity, onLeaveCity, wars, onWantWars, year, countries, regions, commanders, hasWars, routes, route, onRoute, onLeaveRoute, story, onOpen, onClose } = props;
+  const { cities, city, onCity, onLeaveCity, wars, onWantWars, year, countries, regions, commanders, hasWars, routes, route, onRoute, onLeaveRoute, happenings, story, onOpen, onClose } = props;
   const chosen = (kind: Story['kind']) => (story?.kind === kind ? story.id : null);
 
   const cityGroups = useMemo((): PickerGroup[] => [{ options: cities.map(({ id, name, about }) => ({ key: id, text: name, detail: about })) }], [cities]);
@@ -103,6 +107,8 @@ export function Explore(props: ExploreProps) {
     ];
   }, [routes, year]);
 
+  const told = useMemo(() => happeningGroups(happenings ?? []), [happenings]);
+
   const leave = () => onClose();
   return (
     <section className="explore" aria-label={t('explore')}>
@@ -115,6 +121,17 @@ export function Explore(props: ExploreProps) {
           onPick={({ key }) => onCity(key)}
           onClear={onLeaveCity}
           testId="city-picker"
+        />
+      )}
+      {happenings && happenings.length > 0 && (
+        <Picker
+          label={t('exploreHappening')}
+          placeholder={t('exploreAllHappenings', { count: count(happenings.length) })}
+          groups={told}
+          value={chosen('happening')}
+          onPick={({ key }) => onOpen({ kind: 'happening', id: key, step: 0 })}
+          onClear={leave}
+          testId="happening-picker"
         />
       )}
       {routes && routes.length > 0 && (
