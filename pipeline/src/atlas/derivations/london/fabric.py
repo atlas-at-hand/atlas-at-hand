@@ -2,7 +2,8 @@
 
 Most streets of the old city and of its Georgian and Victorian quarters still run where they did, so the houses before
 today's stand along them here. That is an assumption, and the houses' sizes and years are estimates. Streets that were
-cut later are left out until their year. Before the 10th century, and in the villages, city/quarters.py lays out lots.
+cut later are left out until their year, and streets.py adds those that are gone. Before the 10th century, and in the
+villages, city/quarters.py lays out lots.
 """
 
 from __future__ import annotations
@@ -18,11 +19,8 @@ from atlas.derivations.city import place
 from atlas.derivations.city.buildings import Building, clean, roofed
 from atlas.derivations.city.lots import Growth, box_around, courtyard, halves
 from atlas.derivations.city.quarters import Quarter, laid_out, quarters, streets
-from atlas.importers.osm import Feature
+from atlas.derivations.london.streets import OPEN, RULE, Street, by_rule, gone
 
-# Half the width of the streets that houses line, in metres. In the City they were narrower.
-STREETS = {"trunk": 9, "primary": 8.5, "secondary": 7.5, "tertiary": 6.5, "unclassified": 5.5, "residential": 5.5, "living_street": 4, "pedestrian": 4.5}
-NARROW = 0.72
 # Metres along the street and behind it: of a house where the town is oldest, beside it, and of a piece of terrace farther out.
 OLD, NEAR, FAR = (6.6, 12.5), (8.0, 11.5), (28.0, 9.5)
 # Blocks are between these sizes in square metres. Larger ones are fields, railways and parks, and only their edges get houses.
@@ -59,22 +57,30 @@ def part(shape: shapely.Polygon, rng: np.random.Generator) -> shapely.Polygon:
     return shapely.geometry.polygon.orient(max(pieces, key=lambda p: p.area)) if pieces else shape
 
 
-def blocks(features: list[Feature], geography: dict, closed: BaseGeometry) -> list[shapely.Polygon]:
-    """The land between today's streets, without those that were cut later, inside the town of 1897."""
-    later = {entry["street"] for entry in geography["opened"]}
+def blocks(streets_: list[Street], geography: dict, closed: BaseGeometry, kept: list[BaseGeometry]) -> tuple[list[shapely.Polygon], list[shapely.LineString]]:
+    """The land between the streets of the town of 1897, and the streets by rule through what today's map leaves too large.
+
+    `kept` is what those streets go around: old houses that still stand, parks, railways and landmarks.
+    """
     grown = shapely.union_all([place.area(a) for entry in geography["growth"] for a in entry["areas"]])
-    old = prep(shapely.union_all([place.area(a) for entry in geography["growth"] if place.year(entry["year"]) <= 1560 for a in entry["areas"]]))
-    strips = []
-    for f in features:
-        half = STREETS.get(f.tags.get("highway", ""))
-        if half is None or f.shape.geom_type != "LineString" or f.tags.get("name") in later or f.tags.get("tunnel"):
-            continue
-        line = place.plane(f.shape)
-        if line.length > 6:
-            strips.append(line.buffer(half * (NARROW if old.contains(line.centroid) else 1), quad_segs=2))
-    strips += [line.buffer(5, quad_segs=2) for line in lost(geography)]
+    strips = [s.line.buffer(s.half, quad_segs=2) for s in streets_]
+    ruled = list(lost(geography))
+    strips += [line.buffer(5, quad_segs=2) for line in ruled]
+    strips += [line.buffer(entry["width"] / 2 + 1, quad_segs=2) for entry, line in gone(geography)]
     ground = shapely.union_all([streets(geography, until=1900), closed, *strips])
-    return [p for p in place.polygons(grown.difference(ground)) if p.area > SMALLEST]
+    tree, out = shapely.STRtree(kept), []
+    for block in place.polygons(grown.difference(ground)):
+        if block.area <= SMALLEST:
+            continue
+        cuts = by_rule(block, shapely.union_all([kept[i] for i in tree.query(block, predicate="intersects")])) if block.area > OPEN else []
+        ruled += cuts
+        parts = place.polygons(block.difference(shapely.union_all([c.buffer(RULE, quad_segs=2) for c in cuts]))) if cuts else [block]
+        out += [p for p in parts if p.area > SMALLEST]
+    return out, ruled
+
+
+def until_1560(geography: dict) -> BaseGeometry:
+    return shapely.union_all([place.area(a) for entry in geography["growth"] if place.year(entry["year"]) <= 1560 for a in entry["areas"]])
 
 
 def lost(geography: dict) -> Iterator[shapely.LineString]:
@@ -122,8 +128,8 @@ def rows(block: shapely.Polygon, wide: float, deep: float, rng: np.random.Genera
                 yield shape
 
 
-def lined(features: list[Feature], geography: dict, closed: BaseGeometry, green: BaseGeometry, seed: int = 1066) -> list[Building]:
-    """The houses of the town from the 10th century on, until something later needs their ground."""
+def lined(land: list[shapely.Polygon], geography: dict, green: BaseGeometry, seed: int = 1066) -> list[Building]:
+    """The houses of the town from the 10th century on, along the edges of its blocks, until something later needs their ground."""
     rng = np.random.default_rng(seed)
     growth = Growth(geography["growth"], rng, before=40)
     last = place.year(geography["growth"][-1]["year"])
@@ -131,7 +137,7 @@ def lined(features: list[Feature], geography: dict, closed: BaseGeometry, green:
     burned, fire = prep(place.area(geography["burned"]["area"])), place.year(geography["burned"]["from"])
     parks = prep(green.difference(shapely.union_all([place.area(a) for a in geography["lost"]["areas"]])))
     out: list[Building] = []
-    for block in blocks(features, geography, closed):
+    for block in land:
         middle = block.representative_point()
         first = growth.year(middle) or last
         away = float(np.hypot(middle.x, middle.y))
@@ -148,9 +154,9 @@ def lined(features: list[Feature], geography: dict, closed: BaseGeometry, green:
             # A terrace went up in one go, and the old town house by house.
             reached = growth.year(at) or last
             start = max(reached, TURNS[1] - 2) if reached < 1680 else min(max(reached, first + own), last)
-            for opened, gone, garden in gardens:
-                if opened < start + 60 and gone > start and garden.contains(at):
-                    start = gone + int(rng.integers(0, 30))
+            for opened, ended, garden in gardens:
+                if opened < start + 60 and ended > start and garden.contains(at):
+                    start = ended + int(rng.integers(0, 30))
             out += _lot(shape, start, fire if burned.contains(at) else None, away, rng)
     return out
 

@@ -32,7 +32,7 @@ Nothing is being worked on. The owner chooses what comes next.
 - [ ] **A draft mark** on content that nobody has checked, with a link to correct it.
 - [ ] **Corrections with a source:** a form from the map, previews for pull requests from outside, a guide to running the site, and reviewers for regions.
 - [ ] **Editing directly in the app.** Every change needs a source, and its reason and source are kept with it.
-- [ ] **No patches missing in the roads and streets of cities.** Go through the cities that exist and estimate what is missing, and show each street for as long as it was used. The rule holds for new cities already.
+- [ ] **No patches missing in the roads and streets of cities.** Go through the cities that exist and estimate what is missing, and show each street for as long as it was used. The rule holds for new cities already. London is done: `derivations/london/streets.py` fills blocks that lost their streets, and `whole=True` in `today.ways` keeps a road whole from end to end and leaves out short openings between two tunnels. The other cities still have roads whose parts begin in different years. *Suggested next:* turn `whole` on for all of them, which needs each to be derived again.
 - [ ] **A call for contributors,** once the above works.
 - [ ] **More free storage** before paying: Zenodo and GitHub Releases for source files and old releases, and an application to Cloudflare's Project Alexandria.
 
