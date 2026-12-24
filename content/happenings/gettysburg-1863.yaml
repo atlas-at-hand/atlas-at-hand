@@ -1,0 +1,1758 @@
+id: gettysburg-1863
+name: Battle of Gettysburg
+kind: battle
+summary: >-
+  Three days in July around a county town in Pennsylvania, where ten roads meet. The Union army holds the hills, and Lee's second invasion of the North ends.
+checked: true
+war: american-civil-war
+step: 9
+start: "1863-07-01T05:00"
+end: "1863-07-03T20:00"
+view: { center: [-77.2355, 39.8165], size_km: [10, 8.4] }
+sides:
+  - { id: us, name: "Army of the Potomac (the Union)", ink: blue, polities: [united-states] }
+  - { id: cs, name: "Army of Northern Virginia (the Confederacy)", ink: slate, polities: [confederate-states] }
+units:
+  - id: us-gamble
+    side: us
+    name: "Gamble's cavalry brigade (dismounted)"
+    short: "Gamble"
+    type: cavalry
+    echelon: brigade
+    strength: 1600
+    track:
+      - { t: "1863-07-01T05:00", at: [-77.2525, 39.833], facing: 270, frontage_m: 1100, depth_m: 20, state: formed, note: "Buford's First Brigade, dismounted on McPherson's Ridge with pickets out west towards Marsh Creek (A2). Buford had 'one man per yard' (forces.md)." }
+      - { t: "1863-07-01T07:30", at: [-77.2525, 39.833], facing: 270, frontage_m: 1100, depth_m: 20, state: engaged, note: "Gamble's picket reports the enemy coming from Cashtown: 'About 8 o'clock' (OR 27.1, p. 934); the first shots about 7:30 in modern accounts (A2)." }
+      - { t: "1863-07-01T10:20", at: [-77.2525, 39.833], facing: 270, frontage_m: 1100, depth_m: 20, state: engaged }
+      - { t: "1863-07-01T10:40", at: [-77.247, 39.827], facing: 250, frontage_m: 600, depth_m: 20, state: formed, note: "Relieved by the I Corps, to the south flank by the Fairfield road (A3; place a sketch)." }
+      - { t: "1863-07-01T15:45", at: [-77.247, 39.827], facing: 250, frontage_m: 600, depth_m: 20, state: moving }
+      - { t: "1863-07-01T15:50", at: [-77.2455, 39.8235], facing: 250, frontage_m: 600, depth_m: 20, state: engaged, note: "Behind 'a low stone fence' south of the Seminary, helping hold Pender's attack for a time (OR 27.1, p. 927)." }
+      - { t: "1863-07-01T16:30", at: [-77.238, 39.817], facing: 270, frontage_m: 800, depth_m: 30, state: formed, note: "West and south of Cemetery Hill for the night (place inferred)." }
+      - { t: "1863-07-02T11:25", at: [-77.238, 39.817], facing: 270, frontage_m: 800, depth_m: 30, state: moving }
+      - { t: "1863-07-02T11:30", at: [-77.238, 39.817], facing: 180, frontage_m: 800, depth_m: 30, state: moving, note: "Most of Buford's division leaves for Westminster, uncovering the left (people.md)." }
+      - { t: "1863-07-02T11:36", at: [-77.238, 39.817], facing: 180, frontage_m: 60, depth_m: 300, state: moving }
+      - { t: "1863-07-02T12:00", at: [-77.233, 39.793], facing: 180, frontage_m: 60, depth_m: 300, state: gone }
+  - id: us-devin
+    side: us
+    name: "Devin's cavalry brigade (dismounted)"
+    short: "Devin"
+    type: cavalry
+    echelon: brigade
+    strength: 1150
+    track:
+      - { t: "1863-07-01T05:00", at: [-77.25, 39.8425], facing: 300, frontage_m: 1000, depth_m: 20, state: formed, note: "Buford's Second Brigade, north of the pike towards the Mummasburg road (forces.md)." }
+      - { t: "1863-07-01T10:00", at: [-77.25, 39.8425], facing: 300, frontage_m: 1000, depth_m: 20, state: engaged }
+      - { t: "1863-07-01T11:00", at: [-77.233, 39.847], facing: 0, frontage_m: 900, depth_m: 20, state: formed, note: "Moved to the north of the town, watching the roads from Carlisle and Harrisburg (place a sketch)." }
+      - { t: "1863-07-01T12:55", at: [-77.233, 39.847], facing: 0, frontage_m: 900, depth_m: 20, state: moving }
+      - { t: "1863-07-01T13:00", at: [-77.229, 39.85], facing: 20, frontage_m: 900, depth_m: 20, state: engaged }
+      - { t: "1863-07-01T13:06", at: [-77.229, 39.85], facing: 20, frontage_m: 60, depth_m: 250, state: engaged }
+      - { t: "1863-07-01T13:25", at: [-77.2215, 39.847], facing: 160, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-01T13:54", at: [-77.2225, 39.84], facing: 186, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-01T14:00", at: [-77.2225, 39.84], facing: 45, frontage_m: 700, depth_m: 30, state: formed, note: "Gives the ground to the XI Corps and covers its right towards Rock Creek (sketch)." }
+      - { t: "1863-07-01T15:30", at: [-77.2225, 39.84], facing: 45, frontage_m: 700, depth_m: 30, state: moving, note: "Falls back as Early's division comes down the Harrisburg road (sketch)." }
+      - { t: "1863-07-01T16:15", at: [-77.24, 39.809], facing: 270, frontage_m: 600, depth_m: 30, state: formed, note: "Back round the town to the left of Cemetery Hill, beside Gamble for the night (sketch)." }
+      - { t: "1863-07-02T11:25", at: [-77.24, 39.809], facing: 270, frontage_m: 600, depth_m: 30, state: moving }
+      - { t: "1863-07-02T11:30", at: [-77.24, 39.809], facing: 180, frontage_m: 600, depth_m: 30, state: moving }
+      - { t: "1863-07-02T11:36", at: [-77.24, 39.809], facing: 180, frontage_m: 60, depth_m: 300, state: moving }
+      - { t: "1863-07-02T12:00", at: [-77.233, 39.793], facing: 180, frontage_m: 60, depth_m: 300, state: gone }
+  - id: us-iron
+    side: us
+    name: "Iron Brigade (less the 6th Wisconsin)"
+    short: "Iron Brigade"
+    type: infantry
+    echelon: brigade
+    strength: 1545
+    track:
+      - { t: "1863-07-01T09:40", at: [-77.242, 39.824], facing: 330, frontage_m: 60, depth_m: 250, state: moving, note: "Meredith's 2nd, 7th Wisconsin, 19th Indiana and 24th Michigan, turned off the Emmitsburg road across the fields (OR 27.1, pp. 265–266)." }
+      - { t: "1863-07-01T10:05", at: [-77.247, 39.833], facing: 280, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-01T10:15", at: [-77.2505, 39.8343], facing: 270, frontage_m: 460, depth_m: 10, state: engaged, note: "Into Herbst's woods against Archer, before the line is formed (A4, A5)." }
+      - { t: "1863-07-01T10:35", at: [-77.2555, 39.834], facing: 270, frontage_m: 460, depth_m: 10, state: engaged, note: "Archer's brigade driven back over Willoughby Run; Archer himself taken by Private Patrick Maloney of the 2nd Wisconsin (OR 27.1, p. 245)." }
+      - { t: "1863-07-01T11:15", at: [-77.2535, 39.834], facing: 270, frontage_m: 460, depth_m: 10, state: formed, note: "Holding Herbst's woods along the run through the midday lull (A7)." }
+      - { t: "1863-07-01T14:30", at: [-77.2535, 39.834], facing: 270, frontage_m: 460, depth_m: 10, state: engaged, note: "Pettigrew's North Carolinians come over the run; the fight of the afternoon (A9)." }
+      - { t: "1863-07-01T15:30", at: [-77.2505, 39.8338], facing: 270, frontage_m: 400, depth_m: 10, state: engaged, note: "Driven back to the east edge of the woods; the 24th Michigan loses about four men in five (forces.md)." }
+      - { t: "1863-07-01T15:50", at: [-77.2455, 39.831], facing: 270, frontage_m: 350, depth_m: 10, state: engaged, note: "A last stand at the Seminary: 'at 3.45 o'clock I ordered the command to retire' (Wadsworth, OR 27.1, p. 266)." }
+      - { t: "1863-07-01T15:56", at: [-77.2455, 39.831], facing: 270, frontage_m: 80, depth_m: 200, state: engaged }
+      - { t: "1863-07-01T16:20", at: [-77.233, 39.829], facing: 135, frontage_m: 80, depth_m: 200, state: routed, note: "Back through the town, losing many prisoners (A11)." }
+      - { t: "1863-07-01T16:44", at: [-77.2217, 39.8219], facing: 129, frontage_m: 80, depth_m: 200, state: routed }
+      - { t: "1863-07-01T16:50", at: [-77.2217, 39.8219], facing: 45, frontage_m: 300, depth_m: 10, state: formed, note: "Sent to Culp's Hill, which Wadsworth's men hold first (A12)." }
+  - id: us-railcut
+    side: us
+    name: "6th Wisconsin, 95th and 84th New York"
+    short: "Railroad cut"
+    type: infantry
+    echelon: brigade
+    strength: 900
+    track:
+      - { t: "1863-07-01T10:00", at: [-77.2465, 39.8352], facing: 270, frontage_m: 60, depth_m: 125, state: moving, note: "Doubleday's reserve: the 6th Wisconsin, with the 95th New York and the 14th Brooklyn (84th New York) (A6)." }
+      - { t: "1863-07-01T10:44", at: [-77.2475, 39.836], facing: 316, frontage_m: 60, depth_m: 125, state: moving }
+      - { t: "1863-07-01T10:50", at: [-77.2475, 39.836], facing: 0, frontage_m: 270, depth_m: 10, state: moving, note: "Sent north of the pike against Davis, who has turned Cutler's flank (A6)." }
+      - { t: "1863-07-01T11:00", at: [-77.248, 39.8372], facing: 0, frontage_m: 270, depth_m: 10, state: engaged, note: "Davis's men 'took refuge in a railroad cut … from which they opened a murderous fire upon us' (Dawes, OR 27.1, p. 276). The 6th Wisconsin takes the cut, the colours and many of the 2nd Mississippi." }
+      - { t: "1863-07-01T11:30", at: [-77.2485, 39.8385], facing: 300, frontage_m: 270, depth_m: 10, state: formed }
+      - { t: "1863-07-01T14:30", at: [-77.2485, 39.8385], facing: 300, frontage_m: 270, depth_m: 10, state: engaged }
+      - { t: "1863-07-01T15:50", at: [-77.2455, 39.834], facing: 300, frontage_m: 270, depth_m: 10, state: engaged }
+      - { t: "1863-07-01T15:56", at: [-77.2455, 39.834], facing: 300, frontage_m: 60, depth_m: 150, state: engaged }
+      - { t: "1863-07-01T16:20", at: [-77.234, 39.8312], facing: 135, frontage_m: 60, depth_m: 150, state: routed }
+      - { t: "1863-07-01T16:44", at: [-77.22, 39.8225], facing: 129, frontage_m: 60, depth_m: 150, state: routed }
+      - { t: "1863-07-01T16:50", at: [-77.22, 39.8225], facing: 45, frontage_m: 250, depth_m: 10, state: formed, note: "To Culp's Hill with the rest of Wadsworth's division." }
+  - id: us-cutler
+    side: us
+    name: "Cutler's brigade"
+    short: "Cutler"
+    type: infantry
+    echelon: brigade
+    strength: 1580
+    track:
+      - { t: "1863-07-01T09:50", at: [-77.2455, 39.8325], facing: 300, frontage_m: 60, depth_m: 250, state: moving, note: "The first infantry on the field, with Hall's battery: 'about 10 a. m.' (Wadsworth, OR 27.1, pp. 265–266)." }
+      - { t: "1863-07-01T10:04", at: [-77.252, 39.8395], facing: 324, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-01T10:10", at: [-77.252, 39.8395], facing: 270, frontage_m: 470, depth_m: 10, state: engaged, note: "North of the pike on McPherson's Ridge; Davis turns its right. The 147th New York, cut off, loses 207 of 380 in half an hour (OR 27.1, p. 282)." }
+      - { t: "1863-07-01T10:45", at: [-77.245, 39.84], facing: 290, frontage_m: 400, depth_m: 20, state: routed, note: "Back to Sheads' woods on Seminary Ridge (A6)." }
+      - { t: "1863-07-01T11:30", at: [-77.245, 39.84], facing: 290, frontage_m: 400, depth_m: 20, state: formed }
+      - { t: "1863-07-01T14:10", at: [-77.245, 39.84], facing: 290, frontage_m: 400, depth_m: 20, state: moving }
+      - { t: "1863-07-01T14:15", at: [-77.245, 39.841], facing: 300, frontage_m: 400, depth_m: 20, state: engaged, note: "Rodes's brigades come on from Oak Hill (A8)." }
+      - { t: "1863-07-01T15:50", at: [-77.244, 39.838], facing: 300, frontage_m: 400, depth_m: 20, state: engaged }
+      - { t: "1863-07-01T15:56", at: [-77.244, 39.838], facing: 300, frontage_m: 60, depth_m: 150, state: engaged }
+      - { t: "1863-07-01T16:15", at: [-77.233, 39.83], facing: 135, frontage_m: 60, depth_m: 150, state: routed }
+      - { t: "1863-07-01T16:44", at: [-77.219, 39.823], facing: 123, frontage_m: 60, depth_m: 150, state: routed }
+      - { t: "1863-07-01T16:50", at: [-77.219, 39.823], facing: 45, frontage_m: 400, depth_m: 10, state: formed, note: "To Culp's Hill." }
+  - id: us-robinson
+    side: us
+    name: "Robinson's division"
+    short: "Robinson"
+    type: infantry
+    echelon: division
+    strength: 3000
+    track:
+      - { t: "1863-07-01T12:30", at: [-77.243, 39.826], facing: 330, frontage_m: 60, depth_m: 500, state: moving, note: "Robinson's division 'reached the field at one o'clock' (Bachelder 1873)." }
+      - { t: "1863-07-01T13:00", at: [-77.244, 39.831], facing: 330, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1863-07-01T13:24", at: [-77.2411, 39.8457], facing: 9, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1863-07-01T13:30", at: [-77.2411, 39.8457], facing: 300, frontage_m: 700, depth_m: 10, state: formed, note: "On Oak Ridge behind a stone wall, facing the attack from Oak Hill (A8)." }
+      - { t: "1863-07-01T14:15", at: [-77.2411, 39.8457], facing: 300, frontage_m: 700, depth_m: 10, state: engaged, note: "Iverson's brigade walks into its fire: 'His dead lay in a distinctly marked line of battle' (Rodes, OR 27.2, p. 553)." }
+      - { t: "1863-07-01T15:30", at: [-77.2415, 39.842], facing: 320, frontage_m: 700, depth_m: 10, state: engaged, note: "Pressed from the north and west as Rodes and Heth come on together." }
+      - { t: "1863-07-01T15:36", at: [-77.2415, 39.842], facing: 320, frontage_m: 80, depth_m: 250, state: engaged }
+      - { t: "1863-07-01T16:00", at: [-77.2365, 39.832], facing: 140, frontage_m: 80, depth_m: 250, state: routed, note: "Back through the town (A11)." }
+      - { t: "1863-07-01T16:34", at: [-77.2318, 39.816], facing: 167, frontage_m: 80, depth_m: 250, state: routed }
+      - { t: "1863-07-01T16:40", at: [-77.2318, 39.816], facing: 270, frontage_m: 350, depth_m: 20, state: formed, note: "Rallied on Cemetery Hill, on its west slope where it runs into Cemetery Ridge (place a sketch)." }
+      - { t: "1863-07-02T09:00", at: [-77.2318, 39.816], facing: 270, frontage_m: 350, depth_m: 20, state: formed }
+      - { t: "1863-07-03T10:55", at: [-77.2318, 39.816], facing: 270, frontage_m: 350, depth_m: 20, state: moving }
+      - { t: "1863-07-03T11:00", at: [-77.233, 39.8165], facing: 270, frontage_m: 400, depth_m: 20, state: formed, note: "In support behind Ziegler's Grove (sketch)." }
+  - id: us-rowley
+    side: us
+    name: "Doubleday's division (Biddle, Stone)"
+    short: "Rowley"
+    type: infantry
+    echelon: division
+    strength: 2675
+    track:
+      - { t: "1863-07-01T11:30", at: [-77.244, 39.828], facing: 300, frontage_m: 60, depth_m: 500, state: moving, note: "Doubleday's own division under Rowley 'arrived on the field at twelve o'clock' (Bachelder 1873)." }
+      - { t: "1863-07-01T11:54", at: [-77.25, 39.831], facing: 303, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1863-07-01T12:00", at: [-77.25, 39.831], facing: 270, frontage_m: 800, depth_m: 10, state: formed, note: "On McPherson's Ridge south of the woods and at the McPherson farm (Stone's Pennsylvanians; one block drawn for the two brigades)." }
+      - { t: "1863-07-01T14:30", at: [-77.25, 39.831], facing: 270, frontage_m: 800, depth_m: 10, state: engaged, note: "Heth's division renews the attack (A9). Doubleday's report puts it 'About 4 p. m.': 'the enemy … advanced in large numbers … overlapping our left for a third of a mile' (OR 27.1, p. 250)." }
+      - { t: "1863-07-01T15:25", at: [-77.25, 39.831], facing: 270, frontage_m: 800, depth_m: 10, state: engaged }
+      - { t: "1863-07-01T15:45", at: [-77.2455, 39.8295], facing: 270, frontage_m: 600, depth_m: 10, state: engaged, note: "Back to the barricade at the Seminary (A9)." }
+      - { t: "1863-07-01T15:51", at: [-77.2455, 39.8295], facing: 270, frontage_m: 80, depth_m: 250, state: engaged }
+      - { t: "1863-07-01T16:15", at: [-77.234, 39.829], facing: 120, frontage_m: 80, depth_m: 250, state: routed }
+      - { t: "1863-07-01T16:39", at: [-77.2318, 39.8195], facing: 170, frontage_m: 80, depth_m: 250, state: routed }
+      - { t: "1863-07-01T16:45", at: [-77.2318, 39.8195], facing: 270, frontage_m: 300, depth_m: 20, state: formed, note: "On the west slope of Cemetery Hill, behind the guns (sketch)." }
+  - id: us-stannard
+    side: us
+    name: "Stannard's Vermont brigade"
+    short: "Stannard"
+    type: infantry
+    echelon: brigade
+    strength: 1950
+    track:
+      - { t: "1863-07-02T07:00", at: [-77.231, 39.808], facing: 270, frontage_m: 560, depth_m: 10, state: formed, note: "Nine-months men from Vermont, joined the I Corps on the evening of 1 July (forces.md); in reserve behind Cemetery Ridge." }
+      - { t: "1863-07-03T11:50", at: [-77.231, 39.808], facing: 270, frontage_m: 560, depth_m: 10, state: moving }
+      - { t: "1863-07-03T12:00", at: [-77.238, 39.8075], facing: 260, frontage_m: 560, depth_m: 10, state: formed, note: "Forward of the ridge south of the copse of trees (sketch)." }
+      - { t: "1863-07-03T15:25", at: [-77.238, 39.8075], facing: 260, frontage_m: 560, depth_m: 10, state: engaged }
+      - { t: "1863-07-03T15:35", at: [-77.2385, 39.8095], facing: 320, frontage_m: 350, depth_m: 10, state: engaged, note: "Two regiments wheel right and take Pickett's right flank (Stannard, OR 27.1, p. 349; Hunt, p. 239)." }
+      - { t: "1863-07-03T16:15", at: [-77.238, 39.8075], facing: 270, frontage_m: 560, depth_m: 10, state: formed }
+  - id: us-barlow
+    side: us
+    name: "Barlow's division"
+    short: "Barlow"
+    type: infantry
+    echelon: division
+    strength: 2476
+    track:
+      - { t: "1863-07-01T12:40", at: [-77.23, 39.825], facing: 0, frontage_m: 60, depth_m: 500, state: moving, note: "'At 1 p.m., two divisions of this corps … hurried through the town' (Jacobs 1864)." }
+      - { t: "1863-07-01T13:05", at: [-77.231, 39.832], facing: 0, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1863-07-01T13:39", at: [-77.2264, 39.8452], facing: 15, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1863-07-01T13:45", at: [-77.2264, 39.8452], facing: 30, frontage_m: 700, depth_m: 10, state: formed, note: "Barlow pushes forward onto the knoll beyond Rock Creek's branch, ahead of the rest of the corps (A10)." }
+      - { t: "1863-07-01T15:00", at: [-77.2264, 39.8452], facing: 30, frontage_m: 700, depth_m: 10, state: engaged, note: "Gordon's Georgians come down the Harrisburg road: Barlow's division is routed and Barlow 'severely wounded' and taken (Early, OR 27.2, pp. 468–469)." }
+      - { t: "1863-07-01T15:30", at: [-77.2285, 39.84], facing: 20, frontage_m: 500, depth_m: 30, state: routed }
+      - { t: "1863-07-01T15:36", at: [-77.2285, 39.84], facing: 20, frontage_m: 80, depth_m: 200, state: routed }
+      - { t: "1863-07-01T16:00", at: [-77.23, 39.832], facing: 180, frontage_m: 80, depth_m: 200, state: routed }
+      - { t: "1863-07-01T16:24", at: [-77.2262, 39.8228], facing: 162, frontage_m: 80, depth_m: 200, state: routed }
+      - { t: "1863-07-01T16:30", at: [-77.2262, 39.8228], facing: 45, frontage_m: 300, depth_m: 20, state: formed, note: "Under Ames, on East Cemetery Hill behind a stone wall (Tilberg and Pfanz 5G, topography.md 7)." }
+      - { t: "1863-07-02T19:45", at: [-77.2262, 39.8228], facing: 45, frontage_m: 300, depth_m: 20, state: engaged, note: "Hays's Louisianans and Avery's North Carolinians come up East Cemetery Hill to the guns (B12)." }
+      - { t: "1863-07-02T21:30", at: [-77.2262, 39.8228], facing: 45, frontage_m: 300, depth_m: 20, state: formed, note: "'At 9.30 p. m. the old position was resumed' (Howard, OR 27.1, p. 706)." }
+  - id: us-schurz
+    side: us
+    name: "Schurz's division"
+    short: "Schurz"
+    type: infantry
+    echelon: division
+    strength: 3111
+    track:
+      - { t: "1863-07-01T12:40", at: [-77.231, 39.825], facing: 0, frontage_m: 60, depth_m: 500, state: moving, note: "Under Schimmelfennig while Schurz commands the corps." }
+      - { t: "1863-07-01T13:10", at: [-77.2325, 39.834], facing: 0, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1863-07-01T13:39", at: [-77.2335, 39.843], facing: 355, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1863-07-01T13:45", at: [-77.2335, 39.843], facing: 345, frontage_m: 900, depth_m: 10, state: formed, note: "On the open plain north of the town, its left towards Oak Hill in the air (A10)." }
+      - { t: "1863-07-01T14:45", at: [-77.2335, 39.843], facing: 345, frontage_m: 900, depth_m: 10, state: engaged, note: "'About this time (2.45 p. m.) the enemy showed himself in force in front of the Eleventh Corps' (Howard, OR 27.1, p. 703): Doles from the north-west." }
+      - { t: "1863-07-01T15:45", at: [-77.232, 39.837], facing: 0, frontage_m: 700, depth_m: 20, state: routed }
+      - { t: "1863-07-01T15:51", at: [-77.232, 39.837], facing: 0, frontage_m: 80, depth_m: 200, state: routed }
+      - { t: "1863-07-01T16:15", at: [-77.2305, 39.829], facing: 180, frontage_m: 80, depth_m: 200, state: routed }
+      - { t: "1863-07-01T16:34", at: [-77.2302, 39.8238], facing: 177, frontage_m: 80, depth_m: 200, state: routed }
+      - { t: "1863-07-01T16:40", at: [-77.2302, 39.8238], facing: 15, frontage_m: 350, depth_m: 20, state: formed, note: "Cemetery Hill, facing the town." }
+  - id: us-steinwehr
+    side: us
+    name: "Von Steinwehr's division (Coster, Smith)"
+    short: "Steinwehr"
+    type: infantry
+    echelon: division
+    strength: 2860
+    track:
+      - { t: "1863-07-01T12:00", at: [-77.229, 39.818], facing: 0, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1863-07-01T12:24", at: [-77.234, 39.8215], facing: 312, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1863-07-01T12:30", at: [-77.234, 39.8215], facing: 300, frontage_m: 450, depth_m: 20, state: formed, note: "Kept on Cemetery Hill by Howard as the reserve and rallying point (OR 27.1, p. 702). (Coster's brigade, sent to the brickyard at the end, is not drawn apart.)" }
+      - { t: "1863-07-02T19:45", at: [-77.234, 39.8215], facing: 300, frontage_m: 450, depth_m: 20, state: engaged }
+      - { t: "1863-07-02T21:00", at: [-77.234, 39.8215], facing: 300, frontage_m: 450, depth_m: 20, state: formed }
+  - id: us-art-cemhill
+    side: us
+    name: "Guns on Cemetery Hill (about 40)"
+    short: "Cemetery Hill guns"
+    type: artillery
+    echelon: brigade
+    strength: 1200
+    track:
+      - { t: "1863-07-01T12:30", at: [-77.229, 39.8212], facing: 0, frontage_m: 300, depth_m: 46, state: formed, note: "Wiedrich's battery 'placed on the hill in front of the cemetery entrance' (Hunt, OR 27.1, p. 230); more come up as the corps fall back." }
+      - { t: "1863-07-01T16:25", at: [-77.229, 39.8212], facing: 0, frontage_m: 300, depth_m: 46, state: moving }
+      - { t: "1863-07-01T16:30", at: [-77.2288, 39.8215], facing: 20, frontage_m: 600, depth_m: 46, state: formed, note: "Osborn and Wainwright, about forty guns (forces.md)." }
+      - { t: "1863-07-02T15:55", at: [-77.2288, 39.8215], facing: 20, frontage_m: 600, depth_m: 46, state: moving }
+      - { t: "1863-07-02T16:00", at: [-77.2288, 39.8215], facing: 40, frontage_m: 600, depth_m: 46, state: engaged, note: "Duel with Latimer's guns on Benner's Hill (B11)." }
+      - { t: "1863-07-02T17:15", at: [-77.2288, 39.8215], facing: 40, frontage_m: 600, depth_m: 46, state: formed }
+      - { t: "1863-07-02T19:45", at: [-77.2288, 39.8215], facing: 40, frontage_m: 600, depth_m: 46, state: engaged, note: "'a rebel brigade charged from the town upon the hill and upon Captain Wiedrich's battery' (Osborn, OR 27.1, p. 749)." }
+      - { t: "1863-07-02T21:00", at: [-77.2288, 39.8215], facing: 40, frontage_m: 600, depth_m: 46, state: formed }
+      - { t: "1863-07-03T12:55", at: [-77.2288, 39.8215], facing: 40, frontage_m: 600, depth_m: 46, state: moving }
+      - { t: "1863-07-03T13:00", at: [-77.2292, 39.8212], facing: 250, frontage_m: 300, depth_m: 46, state: engaged, note: "The cannonade, firing into the flank of the Confederate guns on Seminary Ridge." }
+      - { t: "1863-07-03T14:30", at: [-77.2292, 39.8212], facing: 250, frontage_m: 300, depth_m: 46, state: formed, note: "'At 2.30 p. m. we ceased our artillery fire' (Howard, OR 27.1, p. 706)." }
+      - { t: "1863-07-03T15:10", at: [-77.2292, 39.8212], facing: 250, frontage_m: 300, depth_m: 46, state: engaged, note: "Into the flank of Pettigrew's and Trimble's lines." }
+      - { t: "1863-07-03T16:00", at: [-77.2292, 39.8212], facing: 250, frontage_m: 300, depth_m: 46, state: formed }
+  - id: us-greene
+    side: us
+    name: "Greene's brigade"
+    short: "Greene"
+    type: infantry
+    echelon: brigade
+    strength: 1425
+    track:
+      - { t: "1863-07-01T19:30", at: [-77.224, 39.816], facing: 0, frontage_m: 60, depth_m: 250, state: moving, note: "Geary's division of the XII Corps, from Two Taverns (OR 27.1, p. 825)." }
+      - { t: "1863-07-01T19:50", at: [-77.224, 39.816], facing: 0, frontage_m: 60, depth_m: 250, state: formed, note: "Halted for the night (place a sketch)." }
+      - { t: "1863-07-02T05:50", at: [-77.224, 39.816], facing: 0, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-02T06:00", at: [-77.22, 39.8199], facing: 80, frontage_m: 600, depth_m: 10, state: formed, note: "Greene's New Yorkers dig in on Culp's Hill: 'By 12 o'clock we had a good cover for the men' (OR 27.1, p. 856)." }
+      - { t: "1863-07-02T18:45", at: [-77.22, 39.8199], facing: 80, frontage_m: 600, depth_m: 10, state: moving }
+      - { t: "1863-07-02T18:50", at: [-77.2198, 39.819], facing: 80, frontage_m: 800, depth_m: 8, state: formed, note: "Alone on the hill: the rest of the XII Corps is ordered away to the left 'at 6.30 p. m.'; Greene stretches his line into the empty works (OR 27.1, p. 856)." }
+      - { t: "1863-07-02T19:00", at: [-77.2198, 39.819], facing: 80, frontage_m: 800, depth_m: 8, state: engaged, note: "'attacked on the whole of our front by a large force a few minutes before 7 p. m. … four distinct charges between 7 and 9.30 p. m.' (Greene, OR 27.1, p. 856)." }
+      - { t: "1863-07-02T22:00", at: [-77.22, 39.8199], facing: 80, frontage_m: 600, depth_m: 10, state: formed, note: "Geary: the enemy 'discontinued their attack at about 10 p. m.' (OR 27.1, p. 827)." }
+      - { t: "1863-07-03T04:00", at: [-77.22, 39.8199], facing: 80, frontage_m: 600, depth_m: 10, state: engaged, note: "The Union guns open on Culp's Hill at dawn (C1)." }
+      - { t: "1863-07-03T10:30", at: [-77.22, 39.8199], facing: 80, frontage_m: 600, depth_m: 10, state: engaged, note: "'continued until 10.30 a. m.' (Greene, OR 27.1, p. 857)." }
+      - { t: "1863-07-03T11:00", at: [-77.22, 39.8199], facing: 80, frontage_m: 600, depth_m: 10, state: formed }
+  - id: us-geary
+    side: us
+    name: "Geary's division (Candy, Kane)"
+    short: "Geary"
+    type: infantry
+    echelon: division
+    strength: 2500
+    track:
+      - { t: "1863-07-01T19:30", at: [-77.225, 39.8125], facing: 0, frontage_m: 60, depth_m: 375, state: moving }
+      - { t: "1863-07-01T19:50", at: [-77.225, 39.8125], facing: 0, frontage_m: 60, depth_m: 375, state: formed, note: "Halted for the night (place a sketch)." }
+      - { t: "1863-07-02T05:45", at: [-77.225, 39.8125], facing: 0, frontage_m: 60, depth_m: 375, state: moving }
+      - { t: "1863-07-02T05:54", at: [-77.2185, 39.818], facing: 42, frontage_m: 60, depth_m: 375, state: moving }
+      - { t: "1863-07-02T06:00", at: [-77.2185, 39.818], facing: 100, frontage_m: 700, depth_m: 50, state: formed, note: "On Culp's Hill south of Greene (B1)." }
+      - { t: "1863-07-02T18:35", at: [-77.2185, 39.818], facing: 100, frontage_m: 700, depth_m: 50, state: moving }
+      - { t: "1863-07-02T18:40", at: [-77.218, 39.815], facing: 190, frontage_m: 60, depth_m: 375, state: moving, note: "Ordered to the left with the rest of the XII Corps at 6.30 (Greene, OR 27.1, p. 856); where it went is a sketch." }
+      - { t: "1863-07-02T19:30", at: [-77.212, 39.802], facing: 190, frontage_m: 60, depth_m: 375, state: moving }
+      - { t: "1863-07-02T22:30", at: [-77.215, 39.808], facing: 0, frontage_m: 60, depth_m: 375, state: moving, note: "Back in the dark." }
+      - { t: "1863-07-02T23:00", at: [-77.2185, 39.815], facing: 340, frontage_m: 60, depth_m: 375, state: moving }
+      - { t: "1863-07-02T23:14", at: [-77.2212, 39.8192], facing: 334, frontage_m: 60, depth_m: 375, state: moving }
+      - { t: "1863-07-02T23:20", at: [-77.2212, 39.8192], facing: 80, frontage_m: 400, depth_m: 50, state: formed, note: "Back behind Greene's line, its own works on the lower hill taken (place a sketch)." }
+      - { t: "1863-07-03T03:30", at: [-77.2212, 39.8192], facing: 80, frontage_m: 400, depth_m: 50, state: engaged, note: "'at 3.30 a. m. (early dawn) a simultaneous attack was made by artillery and the infantry' (Geary, OR 27.1, p. 828)." }
+      - { t: "1863-07-03T10:30", at: [-77.2212, 39.8192], facing: 80, frontage_m: 400, depth_m: 50, state: engaged }
+      - { t: "1863-07-03T11:00", at: [-77.2212, 39.8192], facing: 80, frontage_m: 400, depth_m: 50, state: formed, note: "'by 11 o'clock the line was reestablished' (Bachelder 1873)." }
+  - id: us-williams
+    side: us
+    name: "Williams's division (under Ruger)"
+    short: "Williams"
+    type: infantry
+    echelon: division
+    strength: 5260
+    track:
+      - { t: "1863-07-01T19:00", at: [-77.208, 39.815], facing: 270, frontage_m: 60, depth_m: 500, state: moving, note: "The XII Corps comes up the Baltimore pike; the division towards Wolf's Hill (A14; place a sketch)." }
+      - { t: "1863-07-01T19:20", at: [-77.208, 39.815], facing: 270, frontage_m: 60, depth_m: 500, state: formed }
+      - { t: "1863-07-02T05:45", at: [-77.208, 39.815], facing: 270, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1863-07-02T05:54", at: [-77.217, 39.8155], facing: 274, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1863-07-02T06:00", at: [-77.217, 39.8155], facing: 110, frontage_m: 1000, depth_m: 30, state: formed, note: "The lower hill and the woods by Spangler's Spring (B1)." }
+      - { t: "1863-07-02T18:25", at: [-77.217, 39.8155], facing: 110, frontage_m: 1000, depth_m: 30, state: moving }
+      - { t: "1863-07-02T18:30", at: [-77.2165, 39.813], facing: 240, frontage_m: 60, depth_m: 500, state: moving, note: "Ordered to the left 'at 6.30 p. m.' (Greene, OR 27.1, p. 856), leaving its works empty." }
+      - { t: "1863-07-02T19:24", at: [-77.2325, 39.7985], facing: 220, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1863-07-02T19:30", at: [-77.2325, 39.7985], facing: 270, frontage_m: 800, depth_m: 30, state: formed, note: "Behind the broken left, near the George Weikert farm (sketch)." }
+      - { t: "1863-07-02T21:35", at: [-77.2325, 39.7985], facing: 270, frontage_m: 800, depth_m: 30, state: moving }
+      - { t: "1863-07-02T21:41", at: [-77.2325, 39.7985], facing: 270, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1863-07-02T22:00", at: [-77.224, 39.81], facing: 60, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1863-07-02T23:53", at: [-77.2195, 39.812], facing: 60, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1863-07-02T23:59", at: [-77.2195, 39.812], facing: 50, frontage_m: 800, depth_m: 30, state: formed, note: "Back on the pike, it finds its works on the lower hill taken: 'I did not learn this state of affairs until nearly 12 o'clock at night' (Williams, OR 27.1, p. 775)." }
+      - { t: "1863-07-03T03:55", at: [-77.2195, 39.812], facing: 50, frontage_m: 800, depth_m: 30, state: moving }
+      - { t: "1863-07-03T04:00", at: [-77.2185, 39.813], facing: 50, frontage_m: 800, depth_m: 30, state: engaged, note: "The guns open at dawn; the fight for the lower hill (C1)." }
+      - { t: "1863-07-03T10:00", at: [-77.2178, 39.814], facing: 60, frontage_m: 600, depth_m: 30, state: engaged, note: "The 2nd Massachusetts and 27th Indiana charge across Spangler's meadow (C1)." }
+      - { t: "1863-07-03T11:00", at: [-77.217, 39.8155], facing: 110, frontage_m: 800, depth_m: 30, state: formed, note: "Slocum: 'regaining possession of our entire line of intrenchments' (OR 27.1, p. 761)." }
+  - id: us-hays
+    side: us
+    name: "Hays's division (Smyth)"
+    short: "Hays"
+    type: infantry
+    echelon: division
+    strength: 1198
+    track:
+      - { t: "1863-07-02T06:00", at: [-77.232, 39.8083], facing: 0, frontage_m: 60, depth_m: 375, state: moving, note: "The II Corps up the Taneytown road 'about 7 a. m.' (Hancock, OR 27.1, p. 369)." }
+      - { t: "1863-07-02T06:54", at: [-77.2352, 39.8148], facing: 339, frontage_m: 60, depth_m: 375, state: moving }
+      - { t: "1863-07-02T07:00", at: [-77.2352, 39.8148], facing: 270, frontage_m: 240, depth_m: 10, state: formed, note: "At Ziegler's Grove and the Bryan farm, behind a stone wall (topography.md 7)." }
+      - { t: "1863-07-03T05:00", at: [-77.2352, 39.8148], facing: 270, frontage_m: 240, depth_m: 10, state: formed, note: "Smyth's brigade at the wall by the Bryan barn; Hays held about 260 yards of it (forces.md)." }
+      - { t: "1863-07-03T15:30", at: [-77.2352, 39.8148], facing: 270, frontage_m: 240, depth_m: 10, state: engaged, note: "Pettigrew's and Trimble's lines reach the Emmitsburg road in front: the wall holds." }
+      - { t: "1863-07-03T16:00", at: [-77.2355, 39.8148], facing: 270, frontage_m: 240, depth_m: 10, state: formed }
+  - id: us-carroll
+    side: us
+    name: "Carroll's brigade"
+    short: "Carroll"
+    type: infantry
+    echelon: brigade
+    strength: 940
+    track:
+      - { t: "1863-07-02T06:00", at: [-77.2305, 39.8053], facing: 0, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-02T06:54", at: [-77.2335, 39.8152], facing: 347, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-02T07:00", at: [-77.2335, 39.8152], facing: 270, frontage_m: 250, depth_m: 20, state: formed, note: "Hays's second line at Ziegler's Grove (place a sketch)." }
+      - { t: "1863-07-02T20:00", at: [-77.2335, 39.8152], facing: 270, frontage_m: 250, depth_m: 20, state: formed }
+      - { t: "1863-07-02T20:05", at: [-77.2335, 39.8152], facing: 270, frontage_m: 250, depth_m: 20, state: moving }
+      - { t: "1863-07-02T20:20", at: [-77.2278, 39.8215], facing: 45, frontage_m: 200, depth_m: 20, state: engaged, note: "Crosses to East Cemetery Hill: 'it being perfectly dark … I had to find the enemy's line entirely by their fire' (Carroll, OR 27.1, p. 457)." }
+      - { t: "1863-07-02T21:30", at: [-77.2278, 39.8215], facing: 45, frontage_m: 200, depth_m: 20, state: formed, note: "Stays on East Cemetery Hill." }
+  - id: us-willard
+    side: us
+    name: "Willard's brigade"
+    short: "Willard"
+    type: infantry
+    echelon: brigade
+    strength: 1510
+    track:
+      - { t: "1863-07-02T06:00", at: [-77.2305, 39.8029], facing: 0, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-02T06:54", at: [-77.232, 39.8122], facing: 353, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-02T07:00", at: [-77.232, 39.8122], facing: 270, frontage_m: 450, depth_m: 20, state: formed, note: "Hays's third brigade, New Yorkers, in reserve (place a sketch)." }
+      - { t: "1863-07-02T18:30", at: [-77.232, 39.8122], facing: 270, frontage_m: 450, depth_m: 20, state: moving }
+      - { t: "1863-07-02T18:45", at: [-77.236, 39.805], facing: 240, frontage_m: 450, depth_m: 20, state: moving, note: "Led by Hancock against Barksdale as he comes towards the ridge (B9)." }
+      - { t: "1863-07-02T19:00", at: [-77.239, 39.8045], facing: 240, frontage_m: 450, depth_m: 20, state: engaged, note: "Barksdale is stopped near Plum Run and falls mortally wounded; Willard is killed (B9)." }
+      - { t: "1863-07-02T19:30", at: [-77.232, 39.806], facing: 270, frontage_m: 450, depth_m: 20, state: formed }
+      - { t: "1863-07-03T07:40", at: [-77.232, 39.806], facing: 270, frontage_m: 450, depth_m: 20, state: moving }
+      - { t: "1863-07-03T08:00", at: [-77.234, 39.816], facing: 270, frontage_m: 450, depth_m: 20, state: formed, note: "Back to Ziegler's Grove behind Hays (sketch)." }
+  - id: us-webb
+    side: us
+    name: "Philadelphia Brigade"
+    short: "Webb"
+    type: infantry
+    echelon: brigade
+    strength: 1250
+    track:
+      - { t: "1863-07-02T06:00", at: [-77.2305, 39.8005], facing: 0, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-02T06:54", at: [-77.2361, 39.813], facing: 341, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-02T07:00", at: [-77.2361, 39.813], facing: 270, frontage_m: 380, depth_m: 60, state: formed, note: "At the Angle, where the stone wall turns: the 69th Pennsylvania at the wall, the 72nd behind (forces.md)." }
+      - { t: "1863-07-02T19:00", at: [-77.2361, 39.813], facing: 270, frontage_m: 380, depth_m: 60, state: engaged, note: "Wright's Georgians come up to the crest near the copse of trees (B10); 'The enemy made the assault of the 2d at about 6.30 p. m.' (Webb, OR 27.1, p. 427)." }
+      - { t: "1863-07-02T19:40", at: [-77.2361, 39.813], facing: 270, frontage_m: 380, depth_m: 60, state: formed }
+      - { t: "1863-07-03T15:20", at: [-77.2361, 39.813], facing: 270, frontage_m: 380, depth_m: 60, state: engaged, note: "'At 3 o'clock the enemy's line of battle left the woods in our front; moved in perfect order across the Emmitsburg road' (Webb, OR 27.1, p. 428)." }
+      - { t: "1863-07-03T15:35", at: [-77.236, 39.8137], facing: 270, frontage_m: 300, depth_m: 60, state: engaged, note: "Armistead crosses the wall with about a hundred men (C5)." }
+      - { t: "1863-07-03T16:00", at: [-77.2361, 39.813], facing: 270, frontage_m: 380, depth_m: 60, state: formed }
+  - id: us-gibbon
+    side: us
+    name: "Gibbon's division (Harrow, Hall)"
+    short: "Gibbon"
+    type: infantry
+    echelon: division
+    strength: 2068
+    track:
+      - { t: "1863-07-02T06:00", at: [-77.2305, 39.7975], facing: 0, frontage_m: 60, depth_m: 375, state: moving }
+      - { t: "1863-07-02T06:54", at: [-77.2362, 39.808], facing: 337, frontage_m: 60, depth_m: 375, state: moving }
+      - { t: "1863-07-02T07:00", at: [-77.2362, 39.808], facing: 270, frontage_m: 560, depth_m: 20, state: formed, note: "South of the copse of trees (forces.md)." }
+      - { t: "1863-07-02T19:00", at: [-77.2362, 39.808], facing: 270, frontage_m: 560, depth_m: 20, state: engaged }
+      - { t: "1863-07-02T19:40", at: [-77.2362, 39.808], facing: 270, frontage_m: 560, depth_m: 20, state: formed }
+      - { t: "1863-07-03T15:25", at: [-77.2362, 39.808], facing: 270, frontage_m: 560, depth_m: 20, state: engaged, note: "Pickett's right comes on against it; Hall's brigade then closes in to the right on the men over the wall (Hall, OR 27.1, p. 440)." }
+      - { t: "1863-07-03T15:40", at: [-77.236, 39.8091], facing: 280, frontage_m: 400, depth_m: 20, state: engaged, note: "'the contest raged with almost unparalleled ferocity for nearly an hour, when the enemy was routed' (Harrow, OR 27.1, p. 420)." }
+      - { t: "1863-07-03T16:10", at: [-77.2362, 39.808], facing: 270, frontage_m: 560, depth_m: 20, state: formed }
+  - id: us-1mn
+    side: us
+    name: "1st Minnesota"
+    short: "1st Minn."
+    type: infantry
+    echelon: regiment
+    strength: 262
+    track:
+      - { t: "1863-07-02T06:00", at: [-77.2305, 39.79525], facing: 0, frontage_m: 60, depth_m: 75, state: moving }
+      - { t: "1863-07-02T06:54", at: [-77.2365, 39.8052], facing: 335, frontage_m: 60, depth_m: 75, state: moving }
+      - { t: "1863-07-02T07:00", at: [-77.2365, 39.8052], facing: 270, frontage_m: 70, depth_m: 4, state: formed, note: "Eight companies, 262 men (forces.md), south of Gibbon's line (place a sketch)." }
+      - { t: "1863-07-02T18:55", at: [-77.2365, 39.8052], facing: 270, frontage_m: 70, depth_m: 4, state: moving }
+      - { t: "1863-07-02T19:00", at: [-77.2365, 39.8052], facing: 240, frontage_m: 70, depth_m: 4, state: moving, note: "Hancock sends 'the only troops at hand' at Wilcox's brigade to buy minutes (B10; time from the order of the brigades, a sketch)." }
+      - { t: "1863-07-02T19:05", at: [-77.2388, 39.8062], facing: 240, frontage_m: 70, depth_m: 4, state: engaged, note: "At Plum Run they stop the Alabamians long enough for the reserves to come." }
+      - { t: "1863-07-02T19:13", at: [-77.2388, 39.8062], facing: 240, frontage_m: 70, depth_m: 4, state: engaged }
+      - { t: "1863-07-02T19:18", at: [-77.2388, 39.8062], facing: 60, frontage_m: 70, depth_m: 4, state: routed }
+      - { t: "1863-07-02T19:20", at: [-77.2368, 39.8054], facing: 60, frontage_m: 50, depth_m: 6, state: routed, strength: 47, note: "Of the 262 who charged, 215 are hit within minutes (chronology.md F)." }
+      - { t: "1863-07-02T19:35", at: [-77.235, 39.8051], facing: 60, frontage_m: 50, depth_m: 6, state: routed }
+      - { t: "1863-07-02T19:40", at: [-77.235, 39.8051], facing: 270, frontage_m: 30, depth_m: 4, state: formed }
+      - { t: "1863-07-03T07:50", at: [-77.235, 39.8051], facing: 270, frontage_m: 30, depth_m: 4, state: moving }
+      - { t: "1863-07-03T08:00", at: [-77.2362, 39.8109], facing: 270, frontage_m: 30, depth_m: 4, state: formed, note: "Rejoined by its detached companies C and F, whose strength is not given (forces.md), on the ridge by the copse (sketch)." }
+      - { t: "1863-07-03T15:20", at: [-77.2362, 39.8109], facing: 270, frontage_m: 30, depth_m: 4, state: engaged }
+      - { t: "1863-07-03T15:35", at: [-77.236, 39.8112], facing: 290, frontage_m: 30, depth_m: 4, state: engaged, note: "Into the fight at the copse; Private Marshall Sherman takes the 28th Virginia's colours (chronology.md F)." }
+      - { t: "1863-07-03T16:10", at: [-77.2362, 39.8109], facing: 270, frontage_m: 30, depth_m: 4, state: formed }
+  - id: us-caldwell
+    side: us
+    name: "Caldwell's division"
+    short: "Caldwell"
+    type: infantry
+    echelon: division
+    strength: 3212
+    track:
+      - { t: "1863-07-02T06:00", at: [-77.2305, 39.7925], facing: 0, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1863-07-02T06:45", at: [-77.231, 39.803], facing: 0, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1863-07-02T06:54", at: [-77.236, 39.803], facing: 270, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1863-07-02T07:00", at: [-77.236, 39.803], facing: 270, frontage_m: 300, depth_m: 150, state: formed, note: "The left of the II Corps on Cemetery Ridge (B1), drawn massed (place a sketch)." }
+      - { t: "1863-07-02T17:15", at: [-77.236, 39.803], facing: 270, frontage_m: 300, depth_m: 150, state: moving }
+      - { t: "1863-07-02T17:20", at: [-77.2358, 39.803], facing: 220, frontage_m: 60, depth_m: 500, state: moving, note: "'between 4 and 5 o'clock, I received orders to report with my command to General Sykes' (Caldwell, OR 27.1, p. 379)." }
+      - { t: "1863-07-02T17:44", at: [-77.2428, 39.798], facing: 227, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1863-07-02T17:50", at: [-77.2428, 39.798], facing: 230, frontage_m: 800, depth_m: 10, state: engaged, note: "Cross, the Irish Brigade, Zook and Brooke sweep the Wheatfield and Stony Hill (B8)." }
+      - { t: "1863-07-02T18:29", at: [-77.2428, 39.798], facing: 230, frontage_m: 800, depth_m: 10, state: engaged }
+      - { t: "1863-07-02T18:34", at: [-77.2428, 39.798], facing: 60, frontage_m: 800, depth_m: 10, state: routed }
+      - { t: "1863-07-02T18:40", at: [-77.237, 39.7995], facing: 60, frontage_m: 600, depth_m: 30, state: routed, note: "Taken in flank from the Peach Orchard side as the salient falls (B8)." }
+      - { t: "1863-07-02T19:25", at: [-77.234, 39.8017], facing: 60, frontage_m: 600, depth_m: 30, state: routed }
+      - { t: "1863-07-02T19:30", at: [-77.234, 39.8017], facing: 270, frontage_m: 600, depth_m: 10, state: formed, note: "Back on the ridge behind the guns (place a sketch)." }
+  - id: us-humphreys
+    side: us
+    name: "Humphreys's division"
+    short: "Humphreys"
+    type: infantry
+    echelon: division
+    strength: 4935
+    track:
+      - { t: "1863-07-02T01:00", at: [-77.239, 39.802], facing: 30, frontage_m: 60, depth_m: 500, state: moving, note: "Up the Emmitsburg road in the night (A14)." }
+      - { t: "1863-07-02T01:34", at: [-77.236, 39.7995], facing: 137, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1863-07-02T01:40", at: [-77.236, 39.7995], facing: 270, frontage_m: 400, depth_m: 150, state: formed, note: "On Cemetery Ridge, the right of the III Corps (B1), drawn massed (place a sketch)." }
+      - { t: "1863-07-02T15:25", at: [-77.236, 39.7995], facing: 270, frontage_m: 400, depth_m: 150, state: moving }
+      - { t: "1863-07-02T15:30", at: [-77.236, 39.7995], facing: 260, frontage_m: 400, depth_m: 150, state: moving, note: "'About 4 p. m., in compliance with General Sickles' orders, I moved my division forward' (Humphreys, OR 27.1, p. 532)." }
+      - { t: "1863-07-02T16:00", at: [-77.2432, 39.808], facing: 290, frontage_m: 1000, depth_m: 60, state: formed, note: "Along the Emmitsburg road from the Klingel house north towards the Rogers house: half a mile ahead of the line Meade wanted (B3)." }
+      - { t: "1863-07-02T18:30", at: [-77.2432, 39.808], facing: 290, frontage_m: 1000, depth_m: 60, state: engaged, note: "Barksdale's turn north from the Peach Orchard takes it in flank, and Anderson's brigades strike its front (B9, B10)." }
+      - { t: "1863-07-02T18:51", at: [-77.2432, 39.808], facing: 290, frontage_m: 1000, depth_m: 60, state: engaged }
+      - { t: "1863-07-02T18:56", at: [-77.2432, 39.808], facing: 80, frontage_m: 1000, depth_m: 60, state: routed }
+      - { t: "1863-07-02T19:00", at: [-77.239, 39.8065], facing: 80, frontage_m: 800, depth_m: 50, state: routed, note: "Back to the ridge, fighting." }
+      - { t: "1863-07-02T19:25", at: [-77.2335, 39.8075], facing: 80, frontage_m: 800, depth_m: 50, state: routed }
+      - { t: "1863-07-02T19:30", at: [-77.2335, 39.8075], facing: 270, frontage_m: 600, depth_m: 60, state: formed, note: "'It was now near dusk, and the contest for the day was closed' (Humphreys, OR 27.1, p. 533)." }
+      - { t: "1863-07-03T08:00", at: [-77.2335, 39.8075], facing: 270, frontage_m: 600, depth_m: 60, state: formed, note: "In reserve behind the ridge (sketch)." }
+  - id: us-graham
+    side: us
+    name: "Graham's brigade"
+    short: "Graham"
+    type: infantry
+    echelon: brigade
+    strength: 1516
+    track:
+      - { t: "1863-07-01T19:00", at: [-77.2385, 39.8], facing: 0, frontage_m: 60, depth_m: 250, state: moving, note: "Birney's division 'at 5.30 p. m.' (OR 27.1, p. 482); camps on the south of the ridge." }
+      - { t: "1863-07-01T19:34", at: [-77.236, 39.7951], facing: 159, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-01T19:40", at: [-77.236, 39.7951], facing: 270, frontage_m: 480, depth_m: 10, state: formed }
+      - { t: "1863-07-02T14:55", at: [-77.236, 39.7951], facing: 270, frontage_m: 480, depth_m: 10, state: moving }
+      - { t: "1863-07-02T15:00", at: [-77.236, 39.7951], facing: 250, frontage_m: 480, depth_m: 10, state: moving, note: "Sickles moves his corps forward to the Peach Orchard (B3)." }
+      - { t: "1863-07-02T15:30", at: [-77.249, 39.802], facing: 250, frontage_m: 480, depth_m: 10, state: formed, note: "In Sherfy's peach orchard, the salient of the new line, facing west and south." }
+      - { t: "1863-07-02T16:00", at: [-77.249, 39.802], facing: 250, frontage_m: 480, depth_m: 10, state: engaged, note: "Under the fire of Longstreet's guns from the start (B5)." }
+      - { t: "1863-07-02T18:04", at: [-77.249, 39.802], facing: 250, frontage_m: 480, depth_m: 10, state: engaged }
+      - { t: "1863-07-02T18:09", at: [-77.249, 39.802], facing: 60, frontage_m: 480, depth_m: 10, state: routed }
+      - { t: "1863-07-02T18:15", at: [-77.243, 39.8015], facing: 60, frontage_m: 400, depth_m: 30, state: routed, note: "Barksdale breaks the salient; the brigade 'held the peach orchard until nearly dusk' (Birney, OR 27.1, p. 483). Graham is wounded and taken." }
+      - { t: "1863-07-02T18:45", at: [-77.237, 39.8025], facing: 70, frontage_m: 300, depth_m: 40, state: routed }
+      - { t: "1863-07-02T19:25", at: [-77.2305, 39.8015], facing: 70, frontage_m: 300, depth_m: 40, state: routed }
+      - { t: "1863-07-02T19:30", at: [-77.2305, 39.8015], facing: 270, frontage_m: 300, depth_m: 40, state: formed, note: "Rallied behind the ridge (place a sketch)." }
+  - id: us-ward
+    side: us
+    name: "Ward's brigade"
+    short: "Ward"
+    type: infantry
+    echelon: brigade
+    strength: 2190
+    track:
+      - { t: "1863-07-01T19:00", at: [-77.2392, 39.795], facing: 0, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-01T19:34", at: [-77.236, 39.7895], facing: 156, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-01T19:40", at: [-77.236, 39.7895], facing: 270, frontage_m: 700, depth_m: 10, state: formed }
+      - { t: "1863-07-02T14:55", at: [-77.236, 39.7895], facing: 270, frontage_m: 700, depth_m: 10, state: moving }
+      - { t: "1863-07-02T15:00", at: [-77.236, 39.7895], facing: 250, frontage_m: 700, depth_m: 10, state: moving }
+      - { t: "1863-07-02T15:30", at: [-77.242, 39.7925], facing: 240, frontage_m: 700, depth_m: 10, state: formed, note: "On Houck's Ridge above Devil's Den, with Smith's battery (B6)." }
+      - { t: "1863-07-02T16:40", at: [-77.242, 39.7925], facing: 240, frontage_m: 700, depth_m: 10, state: engaged, note: "Robertson's Texans, Law's and then Benning's Georgians come on (B6): 'For an hour and upward … one of the hottest contests' (Robertson, OR 27.2, p. 404)." }
+      - { t: "1863-07-02T17:49", at: [-77.242, 39.7925], facing: 240, frontage_m: 700, depth_m: 10, state: engaged }
+      - { t: "1863-07-02T17:54", at: [-77.242, 39.7925], facing: 60, frontage_m: 700, depth_m: 10, state: routed }
+      - { t: "1863-07-02T18:00", at: [-77.238, 39.796], facing: 60, frontage_m: 500, depth_m: 30, state: routed, note: "Devil's Den falls about 18:00 (B6)." }
+      - { t: "1863-07-02T18:25", at: [-77.2305, 39.7974], facing: 60, frontage_m: 500, depth_m: 30, state: routed }
+      - { t: "1863-07-02T18:30", at: [-77.2305, 39.7974], facing: 270, frontage_m: 500, depth_m: 30, state: formed, note: "Rallied behind the ridge (place a sketch)." }
+  - id: us-detrobriand
+    side: us
+    name: "De Trobriand's brigade"
+    short: "De Trobriand"
+    type: infantry
+    echelon: brigade
+    strength: 1390
+    track:
+      - { t: "1863-07-01T19:00", at: [-77.2365, 39.7965], facing: 0, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-01T19:34", at: [-77.233, 39.793], facing: 142, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-01T19:40", at: [-77.233, 39.793], facing: 270, frontage_m: 440, depth_m: 10, state: formed }
+      - { t: "1863-07-02T14:55", at: [-77.233, 39.793], facing: 270, frontage_m: 440, depth_m: 10, state: moving }
+      - { t: "1863-07-02T15:00", at: [-77.233, 39.793], facing: 240, frontage_m: 440, depth_m: 10, state: moving }
+      - { t: "1863-07-02T15:30", at: [-77.2426, 39.7952], facing: 230, frontage_m: 440, depth_m: 10, state: formed, note: "At the south edge of the Wheatfield, between Stony Hill and Houck's Ridge (B8)." }
+      - { t: "1863-07-02T17:00", at: [-77.2426, 39.7952], facing: 230, frontage_m: 440, depth_m: 10, state: engaged, note: "Kershaw's and Anderson's attacks come through the Rose woods (B8)." }
+      - { t: "1863-07-02T17:49", at: [-77.2426, 39.7952], facing: 230, frontage_m: 440, depth_m: 10, state: engaged }
+      - { t: "1863-07-02T17:54", at: [-77.2426, 39.7952], facing: 60, frontage_m: 440, depth_m: 10, state: routed }
+      - { t: "1863-07-02T18:00", at: [-77.2385, 39.799], facing: 60, frontage_m: 350, depth_m: 30, state: routed }
+      - { t: "1863-07-02T18:25", at: [-77.229, 39.7985], facing: 60, frontage_m: 350, depth_m: 30, state: routed }
+      - { t: "1863-07-02T18:30", at: [-77.229, 39.7985], facing: 270, frontage_m: 350, depth_m: 30, state: formed, note: "Rallied behind the ridge (place a sketch)." }
+  - id: us-vincent
+    side: us
+    name: "Vincent's brigade (less the 20th Maine)"
+    short: "Vincent"
+    type: infantry
+    echelon: brigade
+    strength: 949
+    commander: vincent
+    track:
+      - { t: "1863-07-02T07:00", at: [-77.2215, 39.805], facing: 220, frontage_m: 60, depth_m: 175, state: formed, note: "The V Corps in reserve by the Baltimore pike, 'at 5 a. m.' (Slocum, OR 27.1, p. 759; place a sketch)." }
+      - { t: "1863-07-02T16:00", at: [-77.2215, 39.805], facing: 220, frontage_m: 60, depth_m: 175, state: moving, note: "'Somewhere near 4 p. m. a sharp cannonade … was the signal for a sudden and rapid movement of our whole division' (Chamberlain, OR 27.1, p. 622)." }
+      - { t: "1863-07-02T16:24", at: [-77.2378, 39.7912], facing: 222, frontage_m: 60, depth_m: 175, state: moving }
+      - { t: "1863-07-02T16:30", at: [-77.2378, 39.7912], facing: 230, frontage_m: 290, depth_m: 10, state: formed, note: "Vincent takes the brigade onto Little Round Top's south spur 'without waiting for permission', minutes before the Alabamians and Texans (B7)." }
+      - { t: "1863-07-02T16:45", at: [-77.2378, 39.7912], facing: 230, frontage_m: 290, depth_m: 10, state: engaged, note: "The enemy 'tried for an hour in vain to break the lines of the Forty-fourth New York and Eighty-third Pennsylvania' (Rice, OR 27.1, p. 617)." }
+      - { t: "1863-07-02T18:40", at: [-77.2378, 39.7912], facing: 230, frontage_m: 290, depth_m: 10, state: formed, note: "Under Rice after Vincent falls." }
+  - id: us-20me
+    side: us
+    name: "20th Maine"
+    short: "20th Maine"
+    type: infantry
+    echelon: regiment
+    strength: 386
+    commander: chamberlain
+    track:
+      - { t: "1863-07-02T07:00", at: [-77.2205, 39.8059], facing: 220, frontage_m: 40, depth_m: 60, state: formed, note: "'We went into the fight with 386, all told' (Chamberlain, OR 27.1, p. 626)." }
+      - { t: "1863-07-02T16:00", at: [-77.2205, 39.8059], facing: 220, frontage_m: 40, depth_m: 60, state: moving }
+      - { t: "1863-07-02T16:29", at: [-77.2366, 39.79], facing: 218, frontage_m: 40, depth_m: 60, state: moving }
+      - { t: "1863-07-02T16:35", at: [-77.2366, 39.79], facing: 190, frontage_m: 100, depth_m: 4, state: formed, note: "The left end of the brigade and of the whole army, on the spur below the summit, facing Big Round Top (B7)." }
+      - { t: "1863-07-02T17:00", at: [-77.2366, 39.79], facing: 190, frontage_m: 100, depth_m: 4, state: engaged, note: "Oates's 15th Alabama, come 'over the top of the mountain' (OR 27.2, p. 392): 'for an hour the fighting was severe' (Chamberlain, OR 27.1, p. 624). The line is stretched and bent back." }
+      - { t: "1863-07-02T18:15", at: [-77.2382, 39.7886], facing: 220, frontage_m: 120, depth_m: 4, state: engaged, note: "Out of ammunition, the bayonet charge: the line swings down like a door on its right (B7; time a sketch, about 18:00–18:30)." }
+      - { t: "1863-07-02T18:35", at: [-77.2366, 39.79], facing: 190, frontage_m: 100, depth_m: 4, state: formed }
+      - { t: "1863-07-02T20:40", at: [-77.2366, 39.79], facing: 190, frontage_m: 100, depth_m: 4, state: moving }
+      - { t: "1863-07-02T20:45", at: [-77.238, 39.7878], facing: 200, frontage_m: 60, depth_m: 20, state: moving, note: "'It was now 9 p. m.': the regiment climbs Big Round Top in the dark (OR 27.1, p. 625)." }
+      - { t: "1863-07-02T21:15", at: [-77.239, 39.7866], facing: 200, frontage_m: 100, depth_m: 6, state: formed }
+  - id: us-barnes
+    side: us
+    name: "Barnes's division (Tilton, Sweitzer)"
+    short: "Barnes"
+    type: infantry
+    echelon: division
+    strength: 2075
+    track:
+      - { t: "1863-07-02T07:00", at: [-77.2188, 39.8075], facing: 220, frontage_m: 60, depth_m: 375, state: formed }
+      - { t: "1863-07-02T16:00", at: [-77.2188, 39.8075], facing: 220, frontage_m: 60, depth_m: 375, state: moving }
+      - { t: "1863-07-02T16:40", at: [-77.236, 39.799], facing: 260, frontage_m: 60, depth_m: 375, state: moving, note: "Down the Wheatfield road south of the II Corps (route a sketch)." }
+      - { t: "1863-07-02T16:54", at: [-77.2461, 39.7982], facing: 264, frontage_m: 60, depth_m: 375, state: moving }
+      - { t: "1863-07-02T17:00", at: [-77.2461, 39.7982], facing: 230, frontage_m: 450, depth_m: 60, state: formed, note: "Onto Stony Hill, beside the Wheatfield (B8)." }
+      - { t: "1863-07-02T17:15", at: [-77.2461, 39.7982], facing: 230, frontage_m: 450, depth_m: 60, state: engaged, note: "Kershaw's South Carolinians come up through the Rose farm." }
+      - { t: "1863-07-02T17:34", at: [-77.2461, 39.7982], facing: 230, frontage_m: 450, depth_m: 60, state: engaged }
+      - { t: "1863-07-02T17:39", at: [-77.2461, 39.7982], facing: 60, frontage_m: 450, depth_m: 60, state: routed }
+      - { t: "1863-07-02T17:45", at: [-77.2405, 39.801], facing: 60, frontage_m: 250, depth_m: 30, state: routed, note: "Barnes withdraws it from Stony Hill, uncovering the troops beside it (chronology.md F)." }
+      - { t: "1863-07-02T18:25", at: [-77.2275, 39.8085], facing: 60, frontage_m: 250, depth_m: 30, state: routed }
+      - { t: "1863-07-02T18:30", at: [-77.2275, 39.8085], facing: 270, frontage_m: 450, depth_m: 30, state: formed, note: "Rallied behind the ridge (place a sketch)." }
+  - id: us-ayres
+    side: us
+    name: "Ayres's division (regulars, with Weed)"
+    short: "Ayres"
+    type: infantry
+    echelon: division
+    strength: 4025
+    track:
+      - { t: "1863-07-02T07:00", at: [-77.2148, 39.8111], facing: 220, frontage_m: 60, depth_m: 500, state: formed }
+      - { t: "1863-07-02T16:00", at: [-77.2148, 39.8111], facing: 220, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1863-07-02T16:54", at: [-77.2358, 39.794], facing: 223, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1863-07-02T17:00", at: [-77.2358, 39.794], facing: 260, frontage_m: 1000, depth_m: 60, state: formed, note: "On the north shoulder of Little Round Top; Weed's brigade to the summit, where Weed and Hazlett are killed (B7)." }
+      - { t: "1863-07-02T18:05", at: [-77.2358, 39.794], facing: 260, frontage_m: 1000, depth_m: 60, state: moving }
+      - { t: "1863-07-02T18:15", at: [-77.2395, 39.7965], facing: 240, frontage_m: 1000, depth_m: 60, state: moving }
+      - { t: "1863-07-02T18:30", at: [-77.2422, 39.7966], facing: 240, frontage_m: 800, depth_m: 60, state: engaged, note: "The regulars into the Wheatfield; 'This combat lasted till dusk' (Sykes, OR 27.1, p. 593)." }
+      - { t: "1863-07-02T18:50", at: [-77.2422, 39.7966], facing: 240, frontage_m: 800, depth_m: 60, state: engaged }
+      - { t: "1863-07-02T18:55", at: [-77.2422, 39.7966], facing: 60, frontage_m: 800, depth_m: 60, state: routed }
+      - { t: "1863-07-02T19:00", at: [-77.237, 39.795], facing: 60, frontage_m: 700, depth_m: 60, state: routed, note: "Driven back across Plum Run, with heavy loss." }
+      - { t: "1863-07-02T19:25", at: [-77.2355, 39.7945], facing: 60, frontage_m: 700, depth_m: 60, state: routed }
+      - { t: "1863-07-02T19:30", at: [-77.2355, 39.7945], facing: 260, frontage_m: 700, depth_m: 60, state: formed }
+  - id: us-crawford
+    side: us
+    name: "Pennsylvania Reserves (Crawford)"
+    short: "Crawford"
+    type: infantry
+    echelon: division
+    strength: 2850
+    track:
+      - { t: "1863-07-02T12:00", at: [-77.2114, 39.8142], facing: 220, frontage_m: 60, depth_m: 375, state: formed, note: "Up with the V Corps (time and place a sketch)." }
+      - { t: "1863-07-02T16:30", at: [-77.2114, 39.8142], facing: 220, frontage_m: 60, depth_m: 375, state: moving }
+      - { t: "1863-07-02T17:24", at: [-77.2325, 39.7935], facing: 218, frontage_m: 60, depth_m: 375, state: moving }
+      - { t: "1863-07-02T17:30", at: [-77.2325, 39.7935], facing: 250, frontage_m: 600, depth_m: 60, state: formed, note: "On the north slope of Little Round Top, behind Ayres." }
+      - { t: "1863-07-02T19:05", at: [-77.2325, 39.7935], facing: 250, frontage_m: 600, depth_m: 60, state: moving }
+      - { t: "1863-07-02T19:15", at: [-77.2395, 39.796], facing: 250, frontage_m: 800, depth_m: 60, state: engaged, note: "Counterattack down across Plum Run at dusk, 'gaining considerable ground' (Sykes, OR 27.1, p. 593)." }
+      - { t: "1863-07-02T19:45", at: [-77.2405, 39.797], facing: 250, frontage_m: 800, depth_m: 60, state: formed, note: "At the stone wall along the Wheatfield's east edge." }
+      - { t: "1863-07-03T16:55", at: [-77.2405, 39.797], facing: 250, frontage_m: 800, depth_m: 60, state: moving }
+      - { t: "1863-07-03T17:00", at: [-77.2438, 39.7978], facing: 250, frontage_m: 800, depth_m: 60, state: engaged, note: "Clears the Wheatfield front: 'This took place about 5 p. m., and with it ended the battle of Gettysburg' (Jacobs 1864)." }
+      - { t: "1863-07-03T17:40", at: [-77.242, 39.7975], facing: 250, frontage_m: 800, depth_m: 60, state: formed }
+  - id: us-vi
+    side: us
+    name: "VI Corps"
+    short: "VI Corps"
+    type: infantry
+    echelon: corps
+    strength: 13601
+    track:
+      - { t: "1863-07-02T14:00", at: [-77.205, 39.8], facing: 300, frontage_m: 60, depth_m: 1000, state: moving, note: "'At 2 p. m. the Sixth Corps arrived, after a march of 32 miles' (Meade, OR 27.1, p. 116)." }
+      - { t: "1863-07-02T15:24", at: [-77.2185, 39.799], facing: 265, frontage_m: 60, depth_m: 1000, state: moving }
+      - { t: "1863-07-02T15:30", at: [-77.2185, 39.799], facing: 300, frontage_m: 700, depth_m: 120, state: formed, note: "In reserve by the Baltimore pike." }
+      - { t: "1863-07-02T17:15", at: [-77.2185, 39.799], facing: 300, frontage_m: 700, depth_m: 120, state: moving }
+      - { t: "1863-07-02T17:30", at: [-77.228, 39.795], facing: 270, frontage_m: 700, depth_m: 120, state: formed, note: "Brigades sent to the left behind Little Round Top as the fight there grows; drawn as one block (sketch)." }
+  - id: us-art-hazard
+    side: us
+    name: "II Corps guns (Hazard), less Cushing"
+    short: "Hazard"
+    type: artillery
+    echelon: brigade
+    strength: 500
+    track:
+      - { t: "1863-07-03T08:00", at: [-77.2353, 39.8105], facing: 270, frontage_m: 450, depth_m: 46, state: formed, note: "'The morning of July 3 was quiet until about 8 o'clock' (Hazard, OR 27.1, p. 480)." }
+      - { t: "1863-07-03T13:00", at: [-77.2353, 39.8105], facing: 270, frontage_m: 450, depth_m: 46, state: engaged, note: "Hancock has his own batteries answer the cannonade, against Hunt's wish to save ammunition (C3)." }
+      - { t: "1863-07-03T14:45", at: [-77.2353, 39.8105], facing: 270, frontage_m: 450, depth_m: 46, state: formed, note: "'By 2.45 o'clock [the enemy] had silenced the Rhode Island battery and all the guns but one of Cushing's battery' (Webb, OR 27.1, p. 428)." }
+      - { t: "1863-07-03T15:15", at: [-77.2353, 39.8105], facing: 270, frontage_m: 450, depth_m: 46, state: engaged, note: "Fresh batteries and canister as the lines come over the Emmitsburg road." }
+      - { t: "1863-07-03T16:00", at: [-77.2353, 39.8105], facing: 270, frontage_m: 450, depth_m: 46, state: formed }
+  - id: us-cushing
+    side: us
+    name: "Battery A, 4th US Artillery"
+    short: "Cushing"
+    type: artillery
+    echelon: company
+    strength: 110
+    commander: cushing
+    track:
+      - { t: "1863-07-03T08:00", at: [-77.2355, 39.8133], facing: 270, frontage_m: 75, depth_m: 46, state: formed, note: "Six guns behind the Angle (forces.md)." }
+      - { t: "1863-07-03T13:00", at: [-77.2355, 39.8133], facing: 270, frontage_m: 75, depth_m: 46, state: engaged }
+      - { t: "1863-07-03T14:45", at: [-77.2355, 39.8133], facing: 270, frontage_m: 40, depth_m: 30, state: formed, note: "All but one or two guns silenced (Webb, OR 27.1, p. 428)." }
+      - { t: "1863-07-03T15:10", at: [-77.2355, 39.8133], facing: 270, frontage_m: 40, depth_m: 30, state: moving }
+      - { t: "1863-07-03T15:15", at: [-77.2361, 39.8133], facing: 270, frontage_m: 30, depth_m: 20, state: engaged, note: "The last guns run down to the wall, firing canister (C5)." }
+      - { t: "1863-07-03T15:25", at: [-77.2361, 39.8133], facing: 270, frontage_m: 30, depth_m: 20, state: destroyed, note: "Cushing is killed at his guns (C5)." }
+  - id: us-art-mcgilvery
+    side: us
+    name: "McGilvery's line of guns (41)"
+    short: "McGilvery"
+    type: artillery
+    echelon: brigade
+    strength: 400
+    track:
+      - { t: "1863-07-02T18:30", at: [-77.2368, 39.802], facing: 250, frontage_m: 400, depth_m: 46, state: engaged, note: "The guns along Plum Run that held the gap after the Peach Orchard fell, until 'about 8 o'clock' (McGilvery, OR 27.1, p. 883)." }
+      - { t: "1863-07-02T20:00", at: [-77.2365, 39.8017], facing: 270, frontage_m: 700, depth_m: 46, state: formed }
+      - { t: "1863-07-03T13:00", at: [-77.2365, 39.8017], facing: 270, frontage_m: 700, depth_m: 46, state: formed, note: "Hunt's order: hold fire, save it for the infantry (C3)." }
+      - { t: "1863-07-03T15:00", at: [-77.2365, 39.8017], facing: 270, frontage_m: 700, depth_m: 46, state: moving }
+      - { t: "1863-07-03T15:05", at: [-77.2365, 39.8017], facing: 290, frontage_m: 700, depth_m: 46, state: engaged, note: "'At about 3 p. m. a line of battle of about 3,000 or 4,000 men appeared' (McGilvery, OR 27.1, p. 883): the guns take Pickett's right in flank." }
+      - { t: "1863-07-03T16:00", at: [-77.2365, 39.8017], facing: 270, frontage_m: 700, depth_m: 46, state: formed }
+  - id: us-cav-south
+    side: us
+    name: "Kilpatrick's cavalry (Farnsworth, Merritt)"
+    short: "Kilpatrick"
+    type: cavalry
+    echelon: division
+    strength: 3245
+    track:
+      - { t: "1863-07-03T12:30", at: [-77.242, 39.78], facing: 300, frontage_m: 60, depth_m: 500, state: moving, note: "Merritt 'about 12 m.' (OR 27.1, p. 943); Farnsworth at about 1 p.m. (C7)." }
+      - { t: "1863-07-03T13:24", at: [-77.249, 39.781], facing: 280, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1863-07-03T13:30", at: [-77.249, 39.781], facing: 330, frontage_m: 1500, depth_m: 30, state: formed, note: "South of Big Round Top and Bushman's Hill, against the right of Hood's division." }
+      - { t: "1863-07-03T15:00", at: [-77.249, 39.781], facing: 330, frontage_m: 1500, depth_m: 30, state: engaged }
+      - { t: "1863-07-03T17:15", at: [-77.247, 39.786], facing: 340, frontage_m: 400, depth_m: 60, state: engaged, note: "After Pickett's repulse, Kilpatrick orders Farnsworth to charge the infantry by the Bushman and Slyder farms; Farnsworth is killed (OR 27.1, p. 1005; hour a sketch)." }
+      - { t: "1863-07-03T17:33", at: [-77.247, 39.786], facing: 340, frontage_m: 400, depth_m: 60, state: engaged }
+      - { t: "1863-07-03T17:38", at: [-77.247, 39.786], facing: 160, frontage_m: 400, depth_m: 60, state: routed }
+      - { t: "1863-07-03T17:45", at: [-77.244, 39.781], facing: 160, frontage_m: 1000, depth_m: 40, state: routed }
+      - { t: "1863-07-03T18:10", at: [-77.244, 39.78], facing: 160, frontage_m: 1000, depth_m: 40, state: routed }
+      - { t: "1863-07-03T18:15", at: [-77.244, 39.78], facing: 330, frontage_m: 1000, depth_m: 40, state: formed, note: "Merritt's fight 'was finally brought to a close by a heavy rain' (OR 27.1, p. 943)." }
+  - id: cs-archer
+    side: cs
+    name: "Archer's brigade"
+    short: "Archer"
+    type: infantry
+    echelon: brigade
+    strength: 1200
+    track:
+      - { t: "1863-07-01T07:30", at: [-77.27, 39.841], facing: 100, frontage_m: 60, depth_m: 250, state: moving, note: "Heth's division on the Chambersburg pike from Cashtown, 'at 5 a. m.' (Heth, OR 27.2, p. 637)." }
+      - { t: "1863-07-01T08:24", at: [-77.264, 39.837], facing: 131, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-01T08:30", at: [-77.264, 39.837], facing: 90, frontage_m: 380, depth_m: 10, state: formed, note: "Deployed south of the pike on Herr Ridge, pushing the cavalry back (A2)." }
+      - { t: "1863-07-01T09:50", at: [-77.264, 39.837], facing: 90, frontage_m: 380, depth_m: 10, state: moving }
+      - { t: "1863-07-01T10:00", at: [-77.258, 39.8345], facing: 90, frontage_m: 380, depth_m: 10, state: moving }
+      - { t: "1863-07-01T10:15", at: [-77.256, 39.8342], facing: 90, frontage_m: 380, depth_m: 10, state: engaged, note: "Over Willoughby Run into Herbst's woods, where the Iron Brigade comes on 'before the line was formed' (A4)." }
+      - { t: "1863-07-01T10:31", at: [-77.256, 39.8342], facing: 90, frontage_m: 380, depth_m: 10, state: engaged }
+      - { t: "1863-07-01T10:36", at: [-77.256, 39.8342], facing: 270, frontage_m: 380, depth_m: 10, state: routed }
+      - { t: "1863-07-01T10:40", at: [-77.2605, 39.834], facing: 270, frontage_m: 300, depth_m: 20, state: routed, note: "Driven back over the run; Archer and several hundred taken (OR 27.1, p. 266)." }
+      - { t: "1863-07-01T11:10", at: [-77.2625, 39.8286], facing: 270, frontage_m: 300, depth_m: 20, state: routed }
+      - { t: "1863-07-01T11:15", at: [-77.2625, 39.8286], facing: 90, frontage_m: 300, depth_m: 10, state: formed }
+      - { t: "1863-07-01T14:20", at: [-77.2625, 39.8286], facing: 90, frontage_m: 300, depth_m: 10, state: moving }
+      - { t: "1863-07-01T14:30", at: [-77.257, 39.831], facing: 90, frontage_m: 300, depth_m: 10, state: engaged, note: "In the afternoon attack under Fry, south of Pettigrew (A9; place a sketch)." }
+      - { t: "1863-07-01T16:00", at: [-77.252, 39.83], facing: 90, frontage_m: 300, depth_m: 10, state: formed }
+      - { t: "1863-07-03T11:35", at: [-77.252, 39.83], facing: 90, frontage_m: 300, depth_m: 10, state: moving }
+      - { t: "1863-07-03T12:00", at: [-77.2515, 39.8152], facing: 90, frontage_m: 135, depth_m: 10, state: formed, strength: 500, note: "Under Fry, the right of Pettigrew's line, next to Pickett's left (C2)." }
+      - { t: "1863-07-03T15:00", at: [-77.2515, 39.8152], facing: 85, frontage_m: 135, depth_m: 10, state: moving, note: "The lines step off about 3 p.m. (C4; Alexander puts it earlier, E8)." }
+      - { t: "1863-07-03T15:20", at: [-77.24, 39.814], facing: 85, frontage_m: 135, depth_m: 10, state: moving }
+      - { t: "1863-07-03T15:32", at: [-77.2366, 39.814], facing: 90, frontage_m: 200, depth_m: 10, state: engaged, note: "At the wall just north of the Angle." }
+      - { t: "1863-07-03T15:40", at: [-77.2366, 39.814], facing: 90, frontage_m: 200, depth_m: 10, state: engaged }
+      - { t: "1863-07-03T15:45", at: [-77.2366, 39.814], facing: 270, frontage_m: 200, depth_m: 10, state: routed }
+      - { t: "1863-07-03T15:50", at: [-77.242, 39.814], facing: 270, frontage_m: 200, depth_m: 30, state: routed }
+      - { t: "1863-07-03T16:15", at: [-77.2515, 39.8152], facing: 270, frontage_m: 200, depth_m: 30, state: routed }
+      - { t: "1863-07-03T16:20", at: [-77.2515, 39.8152], facing: 90, frontage_m: 100, depth_m: 20, state: formed }
+  - id: cs-davis
+    side: cs
+    name: "Davis's brigade"
+    short: "Davis"
+    type: infantry
+    echelon: brigade
+    strength: 2305
+    track:
+      - { t: "1863-07-01T07:30", at: [-77.272, 39.842], facing: 100, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-01T08:24", at: [-77.263, 39.843], facing: 82, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-01T08:30", at: [-77.263, 39.843], facing: 90, frontage_m: 670, depth_m: 10, state: formed, note: "North of the pike (A2)." }
+      - { t: "1863-07-01T10:00", at: [-77.263, 39.843], facing: 90, frontage_m: 670, depth_m: 10, state: moving }
+      - { t: "1863-07-01T10:15", at: [-77.2545, 39.8405], facing: 90, frontage_m: 670, depth_m: 10, state: engaged, note: "'About 10.30 o'clock a line of battle was formed' (Davis, OR 27.2, p. 649); it turns Cutler's right." }
+      - { t: "1863-07-01T10:50", at: [-77.2485, 39.8382], facing: 120, frontage_m: 400, depth_m: 20, state: engaged, note: "Into the railroad cut, which becomes a trap (A6)." }
+      - { t: "1863-07-01T10:57", at: [-77.2485, 39.8382], facing: 120, frontage_m: 400, depth_m: 20, state: engaged }
+      - { t: "1863-07-01T11:02", at: [-77.2485, 39.8382], facing: 280, frontage_m: 400, depth_m: 20, state: routed }
+      - { t: "1863-07-01T11:10", at: [-77.256, 39.841], facing: 280, frontage_m: 400, depth_m: 30, state: routed, note: "Many of the 2nd Mississippi taken in the cut with their colours." }
+      - { t: "1863-07-01T11:40", at: [-77.2625, 39.845], facing: 280, frontage_m: 400, depth_m: 30, state: routed }
+      - { t: "1863-07-01T11:45", at: [-77.2625, 39.845], facing: 90, frontage_m: 500, depth_m: 10, state: formed }
+      - { t: "1863-07-01T14:45", at: [-77.2625, 39.845], facing: 90, frontage_m: 500, depth_m: 10, state: moving }
+      - { t: "1863-07-01T15:00", at: [-77.2545, 39.8405], facing: 90, frontage_m: 500, depth_m: 10, state: engaged, note: "'About 3 p. m. a division of Lieutenant-General Ewell's corps came up on our left … and the brigade was again moved forward' (Davis, OR 27.2, p. 649)." }
+      - { t: "1863-07-01T16:00", at: [-77.248, 39.839], facing: 100, frontage_m: 500, depth_m: 10, state: formed }
+      - { t: "1863-07-03T11:30", at: [-77.248, 39.839], facing: 100, frontage_m: 500, depth_m: 10, state: moving }
+      - { t: "1863-07-03T12:00", at: [-77.2515, 39.8203], facing: 90, frontage_m: 325, depth_m: 10, state: formed, strength: 1200, note: "In Pettigrew's line (C2)." }
+      - { t: "1863-07-03T15:00", at: [-77.2515, 39.8203], facing: 95, frontage_m: 325, depth_m: 10, state: moving }
+      - { t: "1863-07-03T15:25", at: [-77.2395, 39.816], facing: 95, frontage_m: 325, depth_m: 10, state: moving, note: "Over the Emmitsburg road fences under canister." }
+      - { t: "1863-07-03T15:38", at: [-77.2368, 39.8155], facing: 95, frontage_m: 350, depth_m: 10, state: engaged, note: "Against Hays's wall by the Bryan barn." }
+      - { t: "1863-07-03T15:45", at: [-77.2368, 39.8155], facing: 95, frontage_m: 350, depth_m: 10, state: engaged }
+      - { t: "1863-07-03T15:50", at: [-77.2368, 39.8155], facing: 270, frontage_m: 350, depth_m: 10, state: routed }
+      - { t: "1863-07-03T15:55", at: [-77.242, 39.816], facing: 270, frontage_m: 300, depth_m: 30, state: routed }
+      - { t: "1863-07-03T16:20", at: [-77.2515, 39.8203], facing: 270, frontage_m: 300, depth_m: 30, state: routed }
+      - { t: "1863-07-03T16:25", at: [-77.2515, 39.8203], facing: 90, frontage_m: 250, depth_m: 20, state: formed }
+  - id: cs-pettigrew
+    side: cs
+    name: "Pettigrew's brigade"
+    short: "Pettigrew"
+    type: infantry
+    echelon: brigade
+    strength: 2584
+    commander: pettigrew
+    track:
+      - { t: "1863-07-01T13:00", at: [-77.27, 39.835], facing: 90, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-01T13:39", at: [-77.262, 39.8335], facing: 104, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-01T13:45", at: [-77.262, 39.8335], facing: 90, frontage_m: 740, depth_m: 10, state: formed }
+      - { t: "1863-07-01T14:20", at: [-77.262, 39.8335], facing: 90, frontage_m: 740, depth_m: 10, state: moving }
+      - { t: "1863-07-01T14:30", at: [-77.256, 39.8338], facing: 90, frontage_m: 740, depth_m: 10, state: engaged, note: "Over Willoughby Run against the Iron Brigade in Herbst's woods (A9); the 26th North Carolina, 839 strong, has about 212 left by evening (forces.md 4.4)." }
+      - { t: "1863-07-01T15:30", at: [-77.2518, 39.8335], facing: 90, frontage_m: 600, depth_m: 10, state: engaged }
+      - { t: "1863-07-01T16:00", at: [-77.251, 39.833], facing: 90, frontage_m: 500, depth_m: 10, state: formed, note: "Spent: Heth is wounded and Pettigrew takes the division (people.md)." }
+      - { t: "1863-07-03T11:35", at: [-77.251, 39.833], facing: 90, frontage_m: 500, depth_m: 10, state: moving }
+      - { t: "1863-07-03T12:00", at: [-77.2515, 39.8173], facing: 90, frontage_m: 300, depth_m: 10, state: formed, strength: 1100, note: "Under Marshall; Pettigrew commands the whole division (C2)." }
+      - { t: "1863-07-03T15:00", at: [-77.2515, 39.8173], facing: 90, frontage_m: 300, depth_m: 10, state: moving }
+      - { t: "1863-07-03T15:22", at: [-77.2398, 39.815], facing: 90, frontage_m: 300, depth_m: 10, state: moving }
+      - { t: "1863-07-03T15:35", at: [-77.2368, 39.8148], facing: 90, frontage_m: 350, depth_m: 10, state: engaged, note: "At the wall: Marshall is killed (forces.md)." }
+      - { t: "1863-07-03T15:42", at: [-77.2368, 39.8148], facing: 90, frontage_m: 350, depth_m: 10, state: engaged }
+      - { t: "1863-07-03T15:47", at: [-77.2368, 39.8148], facing: 270, frontage_m: 350, depth_m: 10, state: routed }
+      - { t: "1863-07-03T15:52", at: [-77.242, 39.815], facing: 270, frontage_m: 300, depth_m: 30, state: routed }
+      - { t: "1863-07-03T16:17", at: [-77.2515, 39.8173], facing: 270, frontage_m: 300, depth_m: 30, state: routed }
+      - { t: "1863-07-03T16:22", at: [-77.2515, 39.8173], facing: 90, frontage_m: 200, depth_m: 20, state: formed }
+  - id: cs-brockenbrough
+    side: cs
+    name: "Brockenbrough's brigade"
+    short: "Brockenbrough"
+    type: infantry
+    echelon: brigade
+    strength: 1840
+    track:
+      - { t: "1863-07-01T13:00", at: [-77.27, 39.84], facing: 90, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-01T13:39", at: [-77.262, 39.8395], facing: 95, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-01T13:45", at: [-77.262, 39.8395], facing: 90, frontage_m: 540, depth_m: 10, state: formed }
+      - { t: "1863-07-01T14:15", at: [-77.262, 39.8395], facing: 90, frontage_m: 540, depth_m: 10, state: moving }
+      - { t: "1863-07-01T14:30", at: [-77.254, 39.8375], facing: 90, frontage_m: 540, depth_m: 10, state: engaged, note: "Against Stone's Pennsylvanians at the McPherson farm (A9)." }
+      - { t: "1863-07-01T15:45", at: [-77.2505, 39.8372], facing: 90, frontage_m: 540, depth_m: 10, state: formed }
+      - { t: "1863-07-03T11:35", at: [-77.2505, 39.8372], facing: 90, frontage_m: 540, depth_m: 10, state: moving }
+      - { t: "1863-07-03T12:00", at: [-77.2515, 39.8232], facing: 90, frontage_m: 270, depth_m: 10, state: formed, strength: 1000, note: "The left end of the whole line (C2)." }
+      - { t: "1863-07-03T14:55", at: [-77.2515, 39.8232], facing: 90, frontage_m: 270, depth_m: 10, state: moving }
+      - { t: "1863-07-03T15:00", at: [-77.2515, 39.8232], facing: 100, frontage_m: 270, depth_m: 10, state: moving }
+      - { t: "1863-07-03T15:20", at: [-77.243, 39.8185], facing: 100, frontage_m: 270, depth_m: 10, state: moving }
+      - { t: "1863-07-03T15:28", at: [-77.242, 39.8185], facing: 100, frontage_m: 270, depth_m: 10, state: engaged, note: "Its open left flank is struck by the 8th Ohio and the guns on Cemetery Hill, and it breaks first (chronology.md F)." }
+      - { t: "1863-07-03T15:32", at: [-77.242, 39.8185], facing: 100, frontage_m: 270, depth_m: 10, state: engaged }
+      - { t: "1863-07-03T15:37", at: [-77.242, 39.8185], facing: 280, frontage_m: 270, depth_m: 10, state: routed }
+      - { t: "1863-07-03T15:40", at: [-77.2445, 39.8195], facing: 280, frontage_m: 300, depth_m: 30, state: routed }
+      - { t: "1863-07-03T16:05", at: [-77.2515, 39.8232], facing: 280, frontage_m: 300, depth_m: 30, state: routed }
+      - { t: "1863-07-03T16:10", at: [-77.2515, 39.8232], facing: 90, frontage_m: 200, depth_m: 20, state: formed }
+  - id: cs-pender-l
+    side: cs
+    name: "Lane's and Scales's brigades"
+    short: "Lane, Scales"
+    type: infantry
+    echelon: division
+    strength: 3140
+    track:
+      - { t: "1863-07-01T13:00", at: [-77.27, 39.832], facing: 90, frontage_m: 60, depth_m: 500, state: moving, note: "Pender's division behind Heth's (A1)." }
+      - { t: "1863-07-01T13:54", at: [-77.266, 39.8262], facing: 152, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1863-07-01T14:00", at: [-77.266, 39.8262], facing: 90, frontage_m: 1000, depth_m: 10, state: formed, note: "On Herr Ridge; drawn as one block for the two brigades, which fought on either side of Perrin's." }
+      - { t: "1863-07-01T15:30", at: [-77.266, 39.8262], facing: 90, frontage_m: 1000, depth_m: 10, state: moving }
+      - { t: "1863-07-01T15:50", at: [-77.252, 39.829], facing: 90, frontage_m: 900, depth_m: 10, state: moving, note: "'stepped through the exhausted lines of Heth's men at about 4:00 p.m.' (A9)." }
+      - { t: "1863-07-01T16:10", at: [-77.2468, 39.8285], facing: 90, frontage_m: 900, depth_m: 10, state: engaged, note: "Scales's brigade is shot to pieces before the Seminary; Lane works round the left of the Union line by the Fairfield road (A9)." }
+      - { t: "1863-07-01T16:40", at: [-77.245, 39.8285], facing: 90, frontage_m: 900, depth_m: 10, state: formed }
+      - { t: "1863-07-02T06:40", at: [-77.245, 39.8285], facing: 90, frontage_m: 900, depth_m: 10, state: moving }
+      - { t: "1863-07-02T07:00", at: [-77.247, 39.819], facing: 90, frontage_m: 1000, depth_m: 10, state: formed, note: "On Seminary Ridge (sketch)." }
+      - { t: "1863-07-03T11:50", at: [-77.247, 39.819], facing: 90, frontage_m: 1000, depth_m: 10, state: moving }
+      - { t: "1863-07-03T12:00", at: [-77.2545, 39.8185], facing: 90, frontage_m: 800, depth_m: 10, state: formed, note: "Under Trimble, in a second line behind Pettigrew (C2, C4)." }
+      - { t: "1863-07-03T15:05", at: [-77.2545, 39.8185], facing: 90, frontage_m: 800, depth_m: 10, state: moving }
+      - { t: "1863-07-03T15:30", at: [-77.24, 39.8163], facing: 90, frontage_m: 800, depth_m: 10, state: moving }
+      - { t: "1863-07-03T15:42", at: [-77.2375, 39.816], facing: 90, frontage_m: 600, depth_m: 10, state: engaged, note: "Up to the Emmitsburg road and beyond, as Pettigrew's line breaks." }
+      - { t: "1863-07-03T15:48", at: [-77.2375, 39.816], facing: 90, frontage_m: 600, depth_m: 10, state: engaged }
+      - { t: "1863-07-03T15:53", at: [-77.2375, 39.816], facing: 270, frontage_m: 600, depth_m: 10, state: routed }
+      - { t: "1863-07-03T15:58", at: [-77.2425, 39.8165], facing: 270, frontage_m: 500, depth_m: 30, state: routed }
+      - { t: "1863-07-03T16:25", at: [-77.2545, 39.8185], facing: 270, frontage_m: 500, depth_m: 30, state: routed }
+      - { t: "1863-07-03T16:30", at: [-77.2545, 39.8185], facing: 90, frontage_m: 500, depth_m: 20, state: formed }
+  - id: cs-pender-r
+    side: cs
+    name: "Perrin's and Thomas's brigades"
+    short: "Perrin, Thomas"
+    type: infantry
+    echelon: division
+    strength: 3205
+    track:
+      - { t: "1863-07-01T13:00", at: [-77.27, 39.837], facing: 90, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1863-07-01T13:54", at: [-77.266, 39.836], facing: 108, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1863-07-01T14:00", at: [-77.266, 39.836], facing: 90, frontage_m: 1000, depth_m: 10, state: formed }
+      - { t: "1863-07-01T15:30", at: [-77.266, 39.836], facing: 90, frontage_m: 1000, depth_m: 10, state: moving }
+      - { t: "1863-07-01T15:50", at: [-77.2515, 39.8318], facing: 90, frontage_m: 1000, depth_m: 10, state: moving, note: "'I remained in this position probably until after 4 o'clock, when I was ordered by General Pender to advance' (Perrin, OR 27.2, p. 661)." }
+      - { t: "1863-07-01T16:10", at: [-77.2462, 39.8318], facing: 90, frontage_m: 1000, depth_m: 10, state: engaged, note: "Perrin's South Carolinians break the line at the Seminary (A9)." }
+      - { t: "1863-07-01T16:30", at: [-77.243, 39.8315], facing: 90, frontage_m: 1000, depth_m: 10, state: moving, note: "On into the west end of the town." }
+      - { t: "1863-07-01T17:00", at: [-77.243, 39.8285], facing: 90, frontage_m: 800, depth_m: 10, state: formed }
+      - { t: "1863-07-02T06:45", at: [-77.243, 39.8285], facing: 90, frontage_m: 800, depth_m: 10, state: moving }
+      - { t: "1863-07-02T07:00", at: [-77.241, 39.8215], facing: 100, frontage_m: 900, depth_m: 10, state: formed, note: "Along Long Lane and the ridge west of the town (sketch)." }
+  - id: cs-iverson
+    side: cs
+    name: "Iverson's brigade"
+    short: "Iverson"
+    type: infantry
+    echelon: brigade
+    strength: 1385
+    track:
+      - { t: "1863-07-01T13:00", at: [-77.248, 39.854], facing: 160, frontage_m: 60, depth_m: 250, state: moving, note: "Rodes along the wooded ridge to 'a prominent hill' (Oak Hill) (OR 27.2, p. 552)." }
+      - { t: "1863-07-01T13:39", at: [-77.2457, 39.847], facing: 166, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-01T13:45", at: [-77.2457, 39.847], facing: 150, frontage_m: 420, depth_m: 10, state: formed }
+      - { t: "1863-07-01T14:10", at: [-77.2457, 39.847], facing: 150, frontage_m: 420, depth_m: 10, state: moving }
+      - { t: "1863-07-01T14:15", at: [-77.245, 39.845], facing: 120, frontage_m: 420, depth_m: 10, state: moving, note: "Across the open field towards Oak Ridge (A8)." }
+      - { t: "1863-07-01T14:25", at: [-77.2445, 39.8442], facing: 120, frontage_m: 420, depth_m: 10, state: engaged, note: "Into the fire of Robinson's men behind the wall: 'His dead lay in a distinctly marked line of battle' (Rodes, OR 27.2, p. 553)." }
+      - { t: "1863-07-01T14:40", at: [-77.2445, 39.8442], facing: 120, frontage_m: 380, depth_m: 10, state: destroyed, note: "Of about 1,385, some 900 are lost in the battle, most of them here (forces.md)." }
+  - id: cs-rodes
+    side: cs
+    name: "Rodes's division (O'Neal, Daniel, Ramseur; from the night of 2 July Ramseur only)"
+    short: "Rodes"
+    type: infantry
+    echelon: division
+    strength: 4873
+    track:
+      - { t: "1863-07-01T13:00", at: [-77.244, 39.854], facing: 180, frontage_m: 60, depth_m: 750, state: moving }
+      - { t: "1863-07-01T13:39", at: [-77.243, 39.8488], facing: 172, frontage_m: 60, depth_m: 750, state: moving }
+      - { t: "1863-07-01T13:45", at: [-77.243, 39.8488], facing: 160, frontage_m: 1200, depth_m: 100, state: formed, note: "On and below Oak Hill; Carter's guns open on the flank of the I Corps (A8)." }
+      - { t: "1863-07-01T14:25", at: [-77.243, 39.8488], facing: 160, frontage_m: 1200, depth_m: 100, state: moving }
+      - { t: "1863-07-01T14:30", at: [-77.244, 39.846], facing: 180, frontage_m: 1000, depth_m: 100, state: engaged, note: "O'Neal's attack goes in 'in confusion' and is repulsed; Daniel attacks along the railroad cut; Ramseur breaks through (Rodes, OR 27.2, pp. 553–554)." }
+      - { t: "1863-07-01T15:45", at: [-77.242, 39.842], facing: 180, frontage_m: 1000, depth_m: 100, state: engaged }
+      - { t: "1863-07-01T16:15", at: [-77.238, 39.836], facing: 160, frontage_m: 1000, depth_m: 100, state: moving }
+      - { t: "1863-07-01T16:45", at: [-77.2355, 39.83], facing: 180, frontage_m: 900, depth_m: 100, state: formed, note: "Into the town, taking prisoners (A11)." }
+      - { t: "1863-07-02T06:55", at: [-77.2355, 39.83], facing: 180, frontage_m: 900, depth_m: 100, state: moving }
+      - { t: "1863-07-02T07:00", at: [-77.2365, 39.827], facing: 180, frontage_m: 900, depth_m: 30, state: formed, note: "In the town and along Middle Street, facing Cemetery Hill (sketch)." }
+      - { t: "1863-07-02T20:55", at: [-77.2365, 39.827], facing: 180, frontage_m: 900, depth_m: 30, state: moving }
+      - { t: "1863-07-02T21:00", at: [-77.2345, 39.825], facing: 160, frontage_m: 700, depth_m: 30, state: moving, note: "To attack from the town on Early's right 'just at dark', but too late (Rodes, OR 27.2, p. 555)." }
+      - { t: "1863-07-02T21:30", at: [-77.2365, 39.827], facing: 180, frontage_m: 900, depth_m: 30, state: formed }
+      - { t: "1863-07-02T23:25", at: [-77.2365, 39.827], facing: 180, frontage_m: 900, depth_m: 30, state: moving }
+      - { t: "1863-07-02T23:30", at: [-77.2365, 39.827], facing: 180, frontage_m: 400, depth_m: 30, state: formed, strength: 1025, note: "Daniel's and O'Neal's brigades go in the night to Culp's Hill, under Johnson (B13); Ramseur stays in the town." }
+  - id: cs-doles
+    side: cs
+    name: "Doles's brigade"
+    short: "Doles"
+    type: infantry
+    echelon: brigade
+    strength: 1325
+    track:
+      - { t: "1863-07-01T13:00", at: [-77.24, 39.854], facing: 180, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-01T13:39", at: [-77.235, 39.848], facing: 147, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-01T13:45", at: [-77.235, 39.848], facing: 170, frontage_m: 400, depth_m: 10, state: formed, note: "On the plain east of Oak Hill, facing the XI Corps (A8)." }
+      - { t: "1863-07-01T14:40", at: [-77.235, 39.848], facing: 170, frontage_m: 400, depth_m: 10, state: moving }
+      - { t: "1863-07-01T14:45", at: [-77.2355, 39.8455], facing: 165, frontage_m: 400, depth_m: 10, state: engaged }
+      - { t: "1863-07-01T15:45", at: [-77.2335, 39.8395], facing: 170, frontage_m: 400, depth_m: 10, state: engaged }
+      - { t: "1863-07-01T16:30", at: [-77.232, 39.834], facing: 180, frontage_m: 300, depth_m: 20, state: formed }
+  - id: cs-gordon
+    side: cs
+    name: "Gordon's brigade"
+    short: "Gordon"
+    type: infantry
+    echelon: brigade
+    strength: 1813
+    commander: gordon
+    track:
+      - { t: "1863-07-01T14:40", at: [-77.219, 39.8535], facing: 210, frontage_m: 60, depth_m: 250, state: moving, note: "Early on the Harrisburg road: 'on arriving in sight of that place … I discovered that General Rodes' division was engaged' (Early, OR 27.2, p. 468)." }
+      - { t: "1863-07-01T14:54", at: [-77.224, 39.849], facing: 221, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-01T15:00", at: [-77.224, 39.849], facing: 210, frontage_m: 560, depth_m: 10, state: engaged, note: "'About 3 p. m. I was ordered to move my brigade forward' (Gordon, OR 27.2, p. 492)." }
+      - { t: "1863-07-01T15:30", at: [-77.2262, 39.8462], facing: 210, frontage_m: 560, depth_m: 10, state: engaged, note: "Barlow's Knoll taken; Barlow, wounded, among the prisoners (A10)." }
+      - { t: "1863-07-01T16:00", at: [-77.2275, 39.842], facing: 200, frontage_m: 560, depth_m: 10, state: formed }
+      - { t: "1863-07-01T17:50", at: [-77.2275, 39.842], facing: 200, frontage_m: 560, depth_m: 10, state: moving }
+      - { t: "1863-07-01T18:00", at: [-77.222, 39.838], facing: 90, frontage_m: 400, depth_m: 10, state: formed, note: "Sent out to the York pike against a reported Union force (A13; place a sketch)." }
+      - { t: "1863-07-02T19:10", at: [-77.222, 39.838], facing: 90, frontage_m: 400, depth_m: 10, state: moving }
+      - { t: "1863-07-02T19:30", at: [-77.227, 39.829], facing: 160, frontage_m: 400, depth_m: 10, state: formed, note: "In support of the attack on East Cemetery Hill, not sent in (people.md: inferred)." }
+  - id: cs-hays-avery
+    side: cs
+    name: "Hays's and Avery's brigades"
+    short: "Hays, Avery"
+    type: infantry
+    echelon: division
+    strength: 2539
+    track:
+      - { t: "1863-07-01T15:00", at: [-77.216, 39.852], facing: 210, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1863-07-01T15:24", at: [-77.2225, 39.844], facing: 212, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1863-07-01T15:30", at: [-77.2225, 39.844], facing: 220, frontage_m: 800, depth_m: 10, state: formed, note: "East of Rock Creek, coming down on the second line of the XI Corps (A10)." }
+      - { t: "1863-07-01T15:40", at: [-77.2225, 39.844], facing: 220, frontage_m: 800, depth_m: 10, state: moving }
+      - { t: "1863-07-01T15:50", at: [-77.225, 39.84], facing: 220, frontage_m: 800, depth_m: 10, state: engaged, note: "Krzyzanowski's and Coster's brigades driven back into the town (OR 27.2, p. 469)." }
+      - { t: "1863-07-01T16:20", at: [-77.2268, 39.833], facing: 200, frontage_m: 800, depth_m: 10, state: moving, note: "'A very large number of prisoners were captured in the town' (Early, OR 27.2, p. 469)." }
+      - { t: "1863-07-01T17:00", at: [-77.2262, 39.8268], facing: 180, frontage_m: 800, depth_m: 10, state: formed, note: "At the south-east edge of the town, facing Cemetery Hill; Ewell does not order the attack (A13)." }
+      - { t: "1863-07-02T19:40", at: [-77.2262, 39.8268], facing: 180, frontage_m: 800, depth_m: 10, state: moving, note: "'A little before 8 p. m.' (Hays, OR 27.2, p. 480)." }
+      - { t: "1863-07-02T19:55", at: [-77.2273, 39.8232], facing: 200, frontage_m: 600, depth_m: 10, state: engaged, note: "Up East Cemetery Hill to the guns of Wiedrich and Ricketts (B12)." }
+      - { t: "1863-07-02T20:40", at: [-77.2265, 39.8265], facing: 200, frontage_m: 500, depth_m: 30, state: routed, note: "Driven off when Carroll's brigade comes up in the dark (B12)." }
+      - { t: "1863-07-02T21:15", at: [-77.2262, 39.8272], facing: 180, frontage_m: 600, depth_m: 10, state: formed }
+  - id: cs-johnson
+    side: cs
+    name: "Johnson's division"
+    short: "Johnson"
+    type: infantry
+    echelon: division
+    strength: 4745
+    track:
+      - { t: "1863-07-01T21:00", at: [-77.208, 39.834], facing: 230, frontage_m: 60, depth_m: 750, state: moving, note: "'Late on the night of July 1, I moved … to the northeast of the town' (Johnson, OR 27.2, p. 504)." }
+      - { t: "1863-07-01T22:54", at: [-77.2108, 39.8285], facing: 201, frontage_m: 60, depth_m: 750, state: moving }
+      - { t: "1863-07-01T23:00", at: [-77.2108, 39.8285], facing: 230, frontage_m: 1300, depth_m: 100, state: formed }
+      - { t: "1863-07-02T18:45", at: [-77.2108, 39.8285], facing: 230, frontage_m: 1300, depth_m: 100, state: moving }
+      - { t: "1863-07-02T19:00", at: [-77.2155, 39.8215], facing: 240, frontage_m: 1300, depth_m: 100, state: moving, note: "Over Rock Creek 'about dusk' (Ewell, OR 27.2, p. 447)." }
+      - { t: "1863-07-02T19:15", at: [-77.2185, 39.8195], facing: 250, frontage_m: 1300, depth_m: 100, state: engaged, note: "Against Greene's works on the upper hill; four charges between 7 and 9.30 (B11)." }
+      - { t: "1863-07-02T21:00", at: [-77.2178, 39.8165], facing: 250, frontage_m: 1300, depth_m: 100, state: engaged, note: "Steuart takes the empty works on the lower hill near Spangler's Spring and holds them 'till ordered out at noon next day' (Ewell, OR 27.2, p. 447)." }
+      - { t: "1863-07-02T22:00", at: [-77.2178, 39.817], facing: 250, frontage_m: 1300, depth_m: 100, state: formed }
+      - { t: "1863-07-03T03:25", at: [-77.2178, 39.817], facing: 250, frontage_m: 1300, depth_m: 100, state: moving }
+      - { t: "1863-07-03T03:30", at: [-77.2178, 39.817], facing: 250, frontage_m: 1300, depth_m: 150, state: engaged, strength: 8593, note: "Reinforced in the night by Daniel's, O'Neal's and Smith's brigades (B13); attacked at dawn by the guns and the returning XII Corps (C1)." }
+      - { t: "1863-07-03T08:00", at: [-77.2182, 39.8178], facing: 250, frontage_m: 1300, depth_m: 150, state: engaged, note: "'About 8 a. m. the enemy redoubled their efforts' (Geary, OR 27.1, p. 829): Steuart's charge across Pardee Field fails." }
+      - { t: "1863-07-03T10:36", at: [-77.2182, 39.8178], facing: 250, frontage_m: 1300, depth_m: 150, state: engaged }
+      - { t: "1863-07-03T10:41", at: [-77.2182, 39.8178], facing: 60, frontage_m: 1300, depth_m: 150, state: routed }
+      - { t: "1863-07-03T10:45", at: [-77.215, 39.82], facing: 60, frontage_m: 1000, depth_m: 150, state: routed, note: "Driven out of the works: about 11 a.m. by the Union reports, about 1 p.m. by Ewell and Lee (E6)." }
+      - { t: "1863-07-03T12:25", at: [-77.212, 39.8235], facing: 60, frontage_m: 1000, depth_m: 150, state: routed }
+      - { t: "1863-07-03T12:30", at: [-77.212, 39.8235], facing: 240, frontage_m: 1000, depth_m: 100, state: formed, note: "Back over Rock Creek." }
+  - id: cs-art-ewell
+    side: cs
+    name: "Latimer's guns on Benner's Hill"
+    short: "Latimer"
+    type: artillery
+    echelon: battalion
+    strength: 350
+    track:
+      - { t: "1863-07-02T15:30", at: [-77.216, 39.829], facing: 220, frontage_m: 60, depth_m: 200, state: moving }
+      - { t: "1863-07-02T15:54", at: [-77.2142, 39.826], facing: 155, frontage_m: 60, depth_m: 200, state: moving }
+      - { t: "1863-07-02T16:00", at: [-77.2142, 39.826], facing: 225, frontage_m: 300, depth_m: 46, state: engaged, note: "'at which hour I ordered Major Latimer to open fire' (Johnson, OR 27.2, p. 504); Ewell has it about 5 p.m. (p. 446)." }
+      - { t: "1863-07-02T17:15", at: [-77.2142, 39.826], facing: 225, frontage_m: 200, depth_m: 46, state: routed, note: "After 'an hour's firing' the battalion is beaten down and withdrawn; Latimer is mortally wounded (Ewell, OR 27.2, p. 446)." }
+      - { t: "1863-07-02T17:21", at: [-77.2142, 39.826], facing: 225, frontage_m: 60, depth_m: 200, state: routed }
+      - { t: "1863-07-02T17:45", at: [-77.211, 39.832], facing: 45, frontage_m: 60, depth_m: 200, state: gone }
+  - id: cs-law
+    side: cs
+    name: "Law's brigade (less the 15th Alabama)"
+    short: "Law"
+    type: infantry
+    echelon: brigade
+    strength: 1430
+    track:
+      - { t: "1863-07-02T14:30", at: [-77.278, 39.813], facing: 150, frontage_m: 60, depth_m: 250, state: moving, note: "The long march round from Black Horse Tavern by a concealed road (B4). Law's brigade 'joined about noon on the 2d' (Longstreet, OR 27.2, p. 358)." }
+      - { t: "1863-07-02T15:24", at: [-77.2545, 39.7884], facing: 144, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-02T15:30", at: [-77.2545, 39.7884], facing: 80, frontage_m: 430, depth_m: 10, state: formed, note: "On Warfield Ridge, the right of the army: 'By half-past three, p. m., Hood's division was in position' (Bachelder 1873)." }
+      - { t: "1863-07-02T16:30", at: [-77.2545, 39.7884], facing: 75, frontage_m: 430, depth_m: 10, state: moving, note: "Hood attacks; Law takes the division when Hood is hit (B5)." }
+      - { t: "1863-07-02T16:55", at: [-77.2405, 39.7895], facing: 60, frontage_m: 430, depth_m: 10, state: moving, note: "Over Plum Run below Devil's Den." }
+      - { t: "1863-07-02T17:05", at: [-77.239, 39.791], facing: 60, frontage_m: 430, depth_m: 10, state: engaged, note: "Up the west slope of Little Round Top against Vincent's brigade (B7)." }
+      - { t: "1863-07-02T18:22", at: [-77.239, 39.791], facing: 60, frontage_m: 430, depth_m: 10, state: engaged }
+      - { t: "1863-07-02T18:27", at: [-77.239, 39.791], facing: 240, frontage_m: 430, depth_m: 10, state: routed }
+      - { t: "1863-07-02T18:30", at: [-77.2405, 39.7895], facing: 240, frontage_m: 350, depth_m: 30, state: routed }
+      - { t: "1863-07-02T18:55", at: [-77.243, 39.79], facing: 240, frontage_m: 350, depth_m: 30, state: routed }
+      - { t: "1863-07-02T19:00", at: [-77.243, 39.79], facing: 60, frontage_m: 350, depth_m: 10, state: formed, note: "Holding Devil's Den and the foot of the hills for the night." }
+      - { t: "1863-07-03T16:20", at: [-77.243, 39.79], facing: 60, frontage_m: 350, depth_m: 10, state: moving }
+      - { t: "1863-07-03T16:30", at: [-77.248, 39.7855], facing: 180, frontage_m: 350, depth_m: 10, state: formed, note: "Facing south against the Union cavalry (C7; place a sketch)." }
+      - { t: "1863-07-03T17:15", at: [-77.248, 39.7855], facing: 180, frontage_m: 350, depth_m: 10, state: engaged, note: "Farnsworth's charge is shot down (C7)." }
+      - { t: "1863-07-03T17:45", at: [-77.248, 39.7855], facing: 180, frontage_m: 350, depth_m: 10, state: formed }
+  - id: cs-15al
+    side: cs
+    name: "15th Alabama"
+    short: "15th Ala."
+    type: infantry
+    echelon: regiment
+    strength: 500
+    track:
+      - { t: "1863-07-02T14:30", at: [-77.27693, 39.81156], facing: 150, frontage_m: 40, depth_m: 80, state: moving }
+      - { t: "1863-07-02T15:24", at: [-77.254, 39.7853], facing: 146, frontage_m: 40, depth_m: 80, state: moving }
+      - { t: "1863-07-02T15:30", at: [-77.254, 39.7853], facing: 80, frontage_m: 130, depth_m: 4, state: formed, note: "Oates's regiment, about 500 strong (forces.md: an estimate), on the right of the whole line." }
+      - { t: "1863-07-02T16:30", at: [-77.254, 39.7853], facing: 80, frontage_m: 130, depth_m: 4, state: moving }
+      - { t: "1863-07-02T16:55", at: [-77.24, 39.7862], facing: 70, frontage_m: 130, depth_m: 4, state: moving, note: "'over the top of the mountain' (Oates, OR 27.2, p. 392): over Big Round Top." }
+      - { t: "1863-07-02T17:10", at: [-77.2378, 39.7888], facing: 20, frontage_m: 130, depth_m: 4, state: engaged, note: "Against the 20th Maine at the end of the Union line: charge after charge for an hour (B7)." }
+      - { t: "1863-07-02T18:11", at: [-77.2378, 39.7888], facing: 20, frontage_m: 130, depth_m: 4, state: engaged }
+      - { t: "1863-07-02T18:16", at: [-77.2378, 39.7888], facing: 200, frontage_m: 130, depth_m: 4, state: routed }
+      - { t: "1863-07-02T18:20", at: [-77.24, 39.7858], facing: 200, frontage_m: 100, depth_m: 20, state: routed, note: "Broken by the 20th Maine's bayonet charge, fleeing back round Big Round Top (B7)." }
+      - { t: "1863-07-02T18:55", at: [-77.246, 39.788], facing: 200, frontage_m: 100, depth_m: 20, state: routed }
+      - { t: "1863-07-02T19:00", at: [-77.246, 39.788], facing: 60, frontage_m: 100, depth_m: 10, state: formed }
+  - id: cs-robertson
+    side: cs
+    name: "Texas Brigade (Robertson)"
+    short: "Robertson"
+    type: infantry
+    echelon: brigade
+    strength: 1735
+    track:
+      - { t: "1863-07-02T14:30", at: [-77.27874, 39.81509], facing: 150, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-02T15:24", at: [-77.2558, 39.7929], facing: 141, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-02T15:30", at: [-77.2558, 39.7929], facing: 75, frontage_m: 510, depth_m: 10, state: formed, note: "On Warfield Ridge left of Law." }
+      - { t: "1863-07-02T16:30", at: [-77.2558, 39.7929], facing: 75, frontage_m: 510, depth_m: 10, state: moving, note: "'Fix bayonets, my brave Texans!' (Hood, in modern accounts, B5). Hood is hit by a shell minutes later." }
+      - { t: "1863-07-02T16:50", at: [-77.244, 39.7925], facing: 70, frontage_m: 510, depth_m: 10, state: engaged, note: "Against Ward's men on Houck's Ridge (B6)." }
+      - { t: "1863-07-02T18:00", at: [-77.2428, 39.7925], facing: 60, frontage_m: 510, depth_m: 10, state: formed, note: "Devil's Den taken." }
+  - id: cs-anderson-benning
+    side: cs
+    name: "G. T. Anderson's and Benning's brigades"
+    short: "Anderson, Benning"
+    type: infantry
+    echelon: division
+    strength: 3295
+    track:
+      - { t: "1863-07-02T14:30", at: [-77.2825, 39.8195], facing: 150, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1863-07-02T15:24", at: [-77.2585, 39.7922], facing: 146, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1863-07-02T15:30", at: [-77.2585, 39.7922], facing: 75, frontage_m: 1000, depth_m: 10, state: formed, note: "Hood's second line." }
+      - { t: "1863-07-02T16:50", at: [-77.2585, 39.7922], facing: 70, frontage_m: 1000, depth_m: 10, state: moving }
+      - { t: "1863-07-02T17:20", at: [-77.2445, 39.7938], facing: 60, frontage_m: 900, depth_m: 10, state: engaged, note: "Benning on Devil's Den, Anderson into the Rose woods against the Wheatfield (B6, B8)." }
+      - { t: "1863-07-02T18:00", at: [-77.2432, 39.793], facing: 60, frontage_m: 900, depth_m: 10, state: engaged }
+      - { t: "1863-07-02T18:30", at: [-77.2435, 39.7932], facing: 60, frontage_m: 700, depth_m: 10, state: formed }
+  - id: cs-kershaw-semmes
+    side: cs
+    name: "Kershaw's and Semmes's brigades"
+    short: "Kershaw"
+    type: infantry
+    echelon: division
+    strength: 3515
+    track:
+      - { t: "1863-07-02T14:30", at: [-77.27, 39.808], facing: 120, frontage_m: 60, depth_m: 500, state: moving, note: "'About 3 p. m. the head of my column came into the open field in front of a stone wall, and in view of the enemy' (Kershaw, OR 27.2, p. 367)." }
+      - { t: "1863-07-02T15:24", at: [-77.2552, 39.7995], facing: 127, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1863-07-02T15:30", at: [-77.2552, 39.7995], facing: 95, frontage_m: 650, depth_m: 60, state: formed, note: "Behind the stone wall on the ridge west of the Emmitsburg road, opposite the Rose farm." }
+      - { t: "1863-07-02T17:30", at: [-77.2552, 39.7995], facing: 100, frontage_m: 650, depth_m: 60, state: moving, note: "'By 5:30 p.m., when the first of Kershaw's regiments neared the Rose farmhouse' (modern, B8)." }
+      - { t: "1863-07-02T17:45", at: [-77.2485, 39.7978], facing: 100, frontage_m: 650, depth_m: 60, state: engaged, note: "'a large wheat-field was seen. In rear of the wheat-field … was the enemy's main line of battle, posted behind a stone wall' (Kershaw, OR 27.2, p. 368)." }
+      - { t: "1863-07-02T18:15", at: [-77.246, 39.7985], facing: 70, frontage_m: 650, depth_m: 60, state: engaged, note: "Stony Hill." }
+      - { t: "1863-07-02T19:00", at: [-77.2428, 39.796], facing: 70, frontage_m: 650, depth_m: 60, state: engaged, note: "Through the Wheatfield as the Union lines break; on 'past Houck's Ridge into the Valley of Death at about 7:30 p.m.' (B8)." }
+      - { t: "1863-07-02T19:45", at: [-77.248, 39.7945], facing: 70, frontage_m: 650, depth_m: 60, state: formed }
+  - id: cs-barksdale
+    side: cs
+    name: "Barksdale's brigade"
+    short: "Barksdale"
+    type: infantry
+    echelon: brigade
+    strength: 1620
+    commander: barksdale
+    track:
+      - { t: "1863-07-02T14:30", at: [-77.27, 39.812], facing: 120, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-02T15:24", at: [-77.2555, 39.803], facing: 129, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-02T15:30", at: [-77.2555, 39.803], facing: 95, frontage_m: 480, depth_m: 10, state: formed, note: "In Pitzer's woods opposite the Peach Orchard." }
+      - { t: "1863-07-02T18:00", at: [-77.2555, 39.803], facing: 95, frontage_m: 480, depth_m: 10, state: moving, note: "The Mississippians step off: about 6 p.m. (B9; some accounts 5:30, people.md)." }
+      - { t: "1863-07-02T18:12", at: [-77.249, 39.8022], facing: 80, frontage_m: 480, depth_m: 10, state: engaged, note: "Into the Peach Orchard, breaking the salient (B9)." }
+      - { t: "1863-07-02T18:40", at: [-77.2425, 39.804], facing: 60, frontage_m: 480, depth_m: 10, state: engaged, note: "Turning north-east past the Trostle farm towards Plum Run, rolling up Humphreys' flank." }
+      - { t: "1863-07-02T19:00", at: [-77.2392, 39.8045], facing: 70, frontage_m: 400, depth_m: 10, state: engaged, note: "Met by Willard near Plum Run; Barksdale falls mortally wounded (B9)." }
+      - { t: "1863-07-02T19:09", at: [-77.2392, 39.8045], facing: 70, frontage_m: 400, depth_m: 10, state: engaged }
+      - { t: "1863-07-02T19:14", at: [-77.2392, 39.8045], facing: 250, frontage_m: 400, depth_m: 10, state: routed }
+      - { t: "1863-07-02T19:20", at: [-77.2455, 39.8035], facing: 250, frontage_m: 350, depth_m: 30, state: routed }
+      - { t: "1863-07-02T19:40", at: [-77.2505, 39.8], facing: 250, frontage_m: 350, depth_m: 30, state: routed }
+      - { t: "1863-07-02T19:45", at: [-77.2505, 39.8], facing: 70, frontage_m: 350, depth_m: 10, state: formed }
+  - id: cs-wofford
+    side: cs
+    name: "Wofford's brigade"
+    short: "Wofford"
+    type: infantry
+    echelon: brigade
+    strength: 1400
+    track:
+      - { t: "1863-07-02T14:30", at: [-77.2735, 39.8105], facing: 120, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-02T15:24", at: [-77.2575, 39.8035], facing: 120, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-02T15:30", at: [-77.2575, 39.8035], facing: 95, frontage_m: 440, depth_m: 10, state: formed }
+      - { t: "1863-07-02T18:30", at: [-77.2575, 39.8035], facing: 95, frontage_m: 440, depth_m: 10, state: moving, note: "Down the Wheatfield road behind Barksdale (B9)." }
+      - { t: "1863-07-02T18:45", at: [-77.248, 39.8], facing: 100, frontage_m: 440, depth_m: 10, state: moving }
+      - { t: "1863-07-02T19:10", at: [-77.241, 39.8005], facing: 100, frontage_m: 440, depth_m: 10, state: engaged, note: "Past the Wheatfield to the foot of Little Round Top." }
+      - { t: "1863-07-02T19:29", at: [-77.241, 39.8005], facing: 100, frontage_m: 440, depth_m: 10, state: engaged }
+      - { t: "1863-07-02T19:34", at: [-77.241, 39.8005], facing: 280, frontage_m: 440, depth_m: 10, state: routed }
+      - { t: "1863-07-02T19:40", at: [-77.2475, 39.8022], facing: 280, frontage_m: 400, depth_m: 30, state: routed, note: "Crawford's counterattack drives it back (B8)." }
+      - { t: "1863-07-02T19:55", at: [-77.2475, 39.8022], facing: 280, frontage_m: 400, depth_m: 30, state: routed }
+      - { t: "1863-07-02T20:00", at: [-77.2475, 39.8022], facing: 100, frontage_m: 400, depth_m: 10, state: formed }
+  - id: cs-wilcox-lang
+    side: cs
+    name: "Wilcox's and Lang's brigades"
+    short: "Wilcox, Lang"
+    type: infantry
+    echelon: division
+    strength: 2465
+    track:
+      - { t: "1863-07-02T12:00", at: [-77.252, 39.8065], facing: 90, frontage_m: 770, depth_m: 10, state: formed, note: "Anderson's division on Seminary Ridge (B10)." }
+      - { t: "1863-07-02T18:20", at: [-77.252, 39.8065], facing: 90, frontage_m: 770, depth_m: 10, state: moving, note: "The cannonade 'continued until 6.20 p. m., when McLaws' troops advanced to the attack' (Wilcox, OR 27.2, p. 618)." }
+      - { t: "1863-07-02T18:40", at: [-77.2445, 39.8068], facing: 90, frontage_m: 770, depth_m: 10, state: engaged, note: "Over the Emmitsburg road against Humphreys." }
+      - { t: "1863-07-02T19:00", at: [-77.2395, 39.8095], facing: 90, frontage_m: 600, depth_m: 10, state: engaged, note: "To Plum Run, where the 1st Minnesota comes on (B10)." }
+      - { t: "1863-07-02T19:17", at: [-77.2395, 39.8095], facing: 90, frontage_m: 600, depth_m: 10, state: engaged }
+      - { t: "1863-07-02T19:22", at: [-77.2395, 39.8095], facing: 270, frontage_m: 600, depth_m: 10, state: routed }
+      - { t: "1863-07-02T19:30", at: [-77.247, 39.8065], facing: 270, frontage_m: 600, depth_m: 30, state: routed }
+      - { t: "1863-07-02T19:55", at: [-77.251, 39.8065], facing: 270, frontage_m: 600, depth_m: 30, state: routed }
+      - { t: "1863-07-02T20:00", at: [-77.251, 39.8065], facing: 90, frontage_m: 600, depth_m: 10, state: formed }
+      - { t: "1863-07-03T15:20", at: [-77.251, 39.8065], facing: 90, frontage_m: 600, depth_m: 10, state: moving, note: "Late, to cover Pickett's right (C5)." }
+      - { t: "1863-07-03T15:45", at: [-77.241, 39.8055], facing: 90, frontage_m: 600, depth_m: 10, state: engaged, note: "Into McGilvery's guns and Stannard's Vermonters, and driven back (Wilcox, OR 27.2, p. 619)." }
+      - { t: "1863-07-03T15:54", at: [-77.241, 39.8055], facing: 90, frontage_m: 600, depth_m: 10, state: engaged }
+      - { t: "1863-07-03T15:59", at: [-77.241, 39.8055], facing: 270, frontage_m: 600, depth_m: 10, state: routed }
+      - { t: "1863-07-03T16:05", at: [-77.247, 39.806], facing: 270, frontage_m: 500, depth_m: 30, state: routed }
+      - { t: "1863-07-03T16:25", at: [-77.251, 39.8065], facing: 270, frontage_m: 500, depth_m: 30, state: routed }
+      - { t: "1863-07-03T16:30", at: [-77.251, 39.8065], facing: 90, frontage_m: 500, depth_m: 10, state: formed }
+  - id: cs-wright
+    side: cs
+    name: "Wright's brigade"
+    short: "Wright"
+    type: infantry
+    echelon: brigade
+    strength: 1415
+    track:
+      - { t: "1863-07-02T12:00", at: [-77.2505, 39.811], facing: 90, frontage_m: 430, depth_m: 10, state: formed }
+      - { t: "1863-07-02T18:30", at: [-77.2505, 39.811], facing: 90, frontage_m: 430, depth_m: 10, state: moving }
+      - { t: "1863-07-02T18:50", at: [-77.2405, 39.8108], facing: 90, frontage_m: 430, depth_m: 10, state: engaged, note: "Past the Codori farm." }
+      - { t: "1863-07-02T19:05", at: [-77.237, 39.8115], facing: 90, frontage_m: 430, depth_m: 10, state: engaged, note: "Up to the crest of Cemetery Ridge near the copse of trees, but unsupported (B10)." }
+      - { t: "1863-07-02T19:18", at: [-77.237, 39.8115], facing: 90, frontage_m: 430, depth_m: 10, state: engaged }
+      - { t: "1863-07-02T19:23", at: [-77.237, 39.8115], facing: 270, frontage_m: 430, depth_m: 10, state: routed }
+      - { t: "1863-07-02T19:30", at: [-77.2445, 39.811], facing: 270, frontage_m: 350, depth_m: 30, state: routed }
+      - { t: "1863-07-02T19:55", at: [-77.25, 39.811], facing: 270, frontage_m: 350, depth_m: 30, state: routed }
+      - { t: "1863-07-02T20:00", at: [-77.25, 39.811], facing: 90, frontage_m: 350, depth_m: 10, state: formed }
+  - id: cs-kemper
+    side: cs
+    name: "Kemper's brigade"
+    short: "Kemper"
+    type: infantry
+    echelon: brigade
+    strength: 1635
+    commander: kemper
+    track:
+      - { t: "1863-07-02T17:00", at: [-77.2647, 39.8122], facing: 120, frontage_m: 60, depth_m: 250, state: moving, note: "Pickett's division 'arrived near the battle-field during the afternoon of the 2d' (Lee, OR 27.2, p. 320)." }
+      - { t: "1863-07-02T17:54", at: [-77.2587, 39.8082], facing: 131, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-02T18:00", at: [-77.2587, 39.8082], facing: 90, frontage_m: 500, depth_m: 10, state: formed }
+      - { t: "1863-07-03T08:50", at: [-77.2587, 39.8082], facing: 90, frontage_m: 500, depth_m: 10, state: moving }
+      - { t: "1863-07-03T09:00", at: [-77.2527, 39.8082], facing: 90, frontage_m: 500, depth_m: 10, state: formed, note: "Pickett's right front, by the Spangler farm, 'scarcely 300 yards behind' the guns (Alexander, Memoirs, 423; C2)." }
+      - { t: "1863-07-03T15:00", at: [-77.2527, 39.8082], facing: 90, frontage_m: 500, depth_m: 10, state: moving, note: "The lines step off about 3 p.m. (C4); they oblique left to close on Pettigrew." }
+      - { t: "1863-07-03T15:15", at: [-77.2407, 39.8098], facing: 60, frontage_m: 500, depth_m: 10, state: moving, note: "Over the Emmitsburg road fences by the Codori farm, under canister and McGilvery's guns from the right (C4)." }
+      - { t: "1863-07-03T15:27", at: [-77.2372, 39.811], facing: 80, frontage_m: 500, depth_m: 10, state: engaged, note: "South of the copse against Harrow and Hall, with Stannard's Vermonters coming in on the flank (C4, C5). Kemper falls badly wounded." }
+      - { t: "1863-07-03T15:39", at: [-77.2372, 39.811], facing: 80, frontage_m: 500, depth_m: 10, state: engaged }
+      - { t: "1863-07-03T15:44", at: [-77.2372, 39.811], facing: 255, frontage_m: 500, depth_m: 10, state: routed }
+      - { t: "1863-07-03T15:48", at: [-77.2412, 39.8098], facing: 255, frontage_m: 250, depth_m: 30, state: routed }
+      - { t: "1863-07-03T16:15", at: [-77.2527, 39.8082], facing: 255, frontage_m: 250, depth_m: 30, state: routed }
+      - { t: "1863-07-03T16:20", at: [-77.2527, 39.8082], facing: 90, frontage_m: 200, depth_m: 20, state: formed, note: "Back on Seminary Ridge: all three brigadiers and fifteen regimental commanders lost (people.md)." }
+  - id: cs-garnett
+    side: cs
+    name: "Garnett's brigade"
+    short: "Garnett"
+    type: infantry
+    echelon: brigade
+    strength: 1460
+    commander: garnett
+    track:
+      - { t: "1863-07-02T17:00", at: [-77.2645, 39.8165], facing: 120, frontage_m: 60, depth_m: 250, state: moving, note: "Pickett's division 'arrived near the battle-field during the afternoon of the 2d' (Lee, OR 27.2, p. 320)." }
+      - { t: "1863-07-02T17:54", at: [-77.2585, 39.8125], facing: 131, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-02T18:00", at: [-77.2585, 39.8125], facing: 90, frontage_m: 450, depth_m: 10, state: formed }
+      - { t: "1863-07-03T08:50", at: [-77.2585, 39.8125], facing: 90, frontage_m: 450, depth_m: 10, state: moving }
+      - { t: "1863-07-03T09:00", at: [-77.2525, 39.8125], facing: 90, frontage_m: 450, depth_m: 10, state: formed, note: "Pickett's left front, behind the Spangler woods (C2)." }
+      - { t: "1863-07-03T15:00", at: [-77.2525, 39.8125], facing: 90, frontage_m: 450, depth_m: 10, state: moving, note: "The lines step off about 3 p.m. (C4); they oblique left to close on Pettigrew." }
+      - { t: "1863-07-03T15:15", at: [-77.2403, 39.8115], facing: 60, frontage_m: 450, depth_m: 10, state: moving, note: "Over the Emmitsburg road fences by the Codori farm, under canister and McGilvery's guns from the right (C4)." }
+      - { t: "1863-07-03T15:27", at: [-77.2368, 39.8127], facing: 80, frontage_m: 450, depth_m: 10, state: engaged, note: "At the stone wall south of the Angle; Garnett is killed near the wall, his body never found (C5)." }
+      - { t: "1863-07-03T15:39", at: [-77.2368, 39.8127], facing: 80, frontage_m: 450, depth_m: 10, state: engaged }
+      - { t: "1863-07-03T15:44", at: [-77.2368, 39.8127], facing: 255, frontage_m: 450, depth_m: 10, state: routed }
+      - { t: "1863-07-03T15:48", at: [-77.2408, 39.8115], facing: 255, frontage_m: 225, depth_m: 30, state: routed }
+      - { t: "1863-07-03T16:15", at: [-77.2525, 39.8125], facing: 255, frontage_m: 225, depth_m: 30, state: routed }
+      - { t: "1863-07-03T16:20", at: [-77.2525, 39.8125], facing: 90, frontage_m: 180, depth_m: 20, state: formed, note: "Back on Seminary Ridge: all three brigadiers and fifteen regimental commanders lost (people.md)." }
+  - id: cs-armistead
+    side: cs
+    name: "Armistead's brigade"
+    short: "Armistead"
+    type: infantry
+    echelon: brigade
+    strength: 1950
+    commander: armistead
+    track:
+      - { t: "1863-07-02T17:00", at: [-77.2657, 39.8158], facing: 120, frontage_m: 60, depth_m: 250, state: moving, note: "Pickett's division 'arrived near the battle-field during the afternoon of the 2d' (Lee, OR 27.2, p. 320)." }
+      - { t: "1863-07-02T17:54", at: [-77.2597, 39.8118], facing: 131, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "1863-07-02T18:00", at: [-77.2597, 39.8118], facing: 90, frontage_m: 590, depth_m: 10, state: formed }
+      - { t: "1863-07-03T08:50", at: [-77.2597, 39.8118], facing: 90, frontage_m: 590, depth_m: 10, state: moving }
+      - { t: "1863-07-03T09:00", at: [-77.2537, 39.8118], facing: 90, frontage_m: 590, depth_m: 10, state: formed, note: "Pickett's second line, about 100 m behind Garnett (forces.md)." }
+      - { t: "1863-07-03T15:00", at: [-77.2537, 39.8118], facing: 90, frontage_m: 590, depth_m: 10, state: moving, note: "The lines step off about 3 p.m. (C4); they oblique left to close on Pettigrew." }
+      - { t: "1863-07-03T15:15", at: [-77.2395, 39.812], facing: 60, frontage_m: 590, depth_m: 10, state: moving, note: "Over the Emmitsburg road fences by the Codori farm, under canister and McGilvery's guns from the right (C4)." }
+      - { t: "1863-07-03T15:27", at: [-77.236, 39.8132], facing: 80, frontage_m: 590, depth_m: 10, state: engaged, note: "Over the wall at the Angle with about a hundred men, among Cushing's guns; Armistead falls mortally wounded (C5)." }
+      - { t: "1863-07-03T15:39", at: [-77.236, 39.8132], facing: 80, frontage_m: 590, depth_m: 10, state: engaged }
+      - { t: "1863-07-03T15:44", at: [-77.236, 39.8132], facing: 255, frontage_m: 590, depth_m: 10, state: routed }
+      - { t: "1863-07-03T15:48", at: [-77.2395, 39.8129], facing: 255, frontage_m: 295, depth_m: 30, state: routed }
+      - { t: "1863-07-03T16:15", at: [-77.2537, 39.8118], facing: 255, frontage_m: 295, depth_m: 30, state: routed }
+      - { t: "1863-07-03T16:20", at: [-77.2537, 39.8118], facing: 90, frontage_m: 236, depth_m: 20, state: formed, note: "Back on Seminary Ridge: all three brigadiers and fifteen regimental commanders lost (people.md)." }
+  - id: cs-art-alexander
+    side: cs
+    name: "Longstreet's guns (Alexander), 75"
+    short: "Alexander"
+    type: artillery
+    echelon: brigade
+    strength: 1700
+    track:
+      - { t: "1863-07-03T09:00", at: [-77.249, 39.8075], facing: 90, frontage_m: 1200, depth_m: 46, state: formed, note: "'in an irregular line about 1300 yards long, beginning in the Peach Orchard and ending near the northeast corner of the Spangler wood' (Alexander, Memoirs, 418)." }
+      - { t: "1863-07-03T13:00", at: [-77.249, 39.8075], facing: 90, frontage_m: 1200, depth_m: 46, state: engaged, note: "'At exactly 1 o'clock by my watch the two signal-guns were heard in quick succession. In another minute every gun was at work' (Alexander, B&L 3, p. 363)." }
+      - { t: "1863-07-03T15:00", at: [-77.249, 39.8075], facing: 90, frontage_m: 1200, depth_m: 46, state: formed, note: "Low on ammunition (C4)." }
+      - { t: "1863-07-03T16:30", at: [-77.249, 39.8075], facing: 90, frontage_m: 1200, depth_m: 46, state: formed }
+  - id: cs-art-hill
+    side: cs
+    name: "Hill's and Ewell's guns on Seminary Ridge"
+    short: "Hill guns"
+    type: artillery
+    echelon: brigade
+    strength: 1000
+    track:
+      - { t: "1863-07-03T09:00", at: [-77.2482, 39.8205], facing: 90, frontage_m: 1700, depth_m: 46, state: formed, note: "About 60 of Hill's guns and 20 of Ewell's on Seminary Ridge and Oak Hill (forces.md)." }
+      - { t: "1863-07-03T13:00", at: [-77.2482, 39.8205], facing: 90, frontage_m: 1700, depth_m: 46, state: engaged, note: "'At 1 o'clock our artillery opened, and for two hours rained an incessant storm of missiles' (Hill, OR 27.2, p. 608)." }
+      - { t: "1863-07-03T15:00", at: [-77.2482, 39.8205], facing: 90, frontage_m: 1700, depth_m: 46, state: formed, note: "'The artillery ceased firing at 3 o'clock' (Davis, OR 27.2, p. 651)." }
+people:
+  - id: meade
+    name: George G. Meade
+    role: "Commander of the Army of the Potomac since 28 June. He came to the field after midnight on 1 July."
+    side: us
+    track:
+      - { t: "1863-07-02T01:00", at: [-77.2315, 39.8148] }
+      - { t: "1863-07-02T14:50", at: [-77.2315, 39.8148] }
+      - { t: "1863-07-02T15:15", at: [-77.2470, 39.8030] }
+      - { t: "1863-07-02T15:50", at: [-77.2470, 39.8030] }
+      - { t: "1863-07-02T16:20", at: [-77.2340, 39.8020] }
+      - { t: "1863-07-02T19:30", at: [-77.2340, 39.8040] }
+      - { t: "1863-07-02T20:30", at: [-77.2315, 39.8148] }
+      - { t: "1863-07-03T13:25", at: [-77.2315, 39.8148] }
+      - { t: "1863-07-03T13:45", at: [-77.2205, 39.8065] }
+      - { t: "1863-07-03T15:30", at: [-77.2205, 39.8065] }
+      - { t: "1863-07-03T15:55", at: [-77.2345, 39.8128] }
+      - { t: "1863-07-03T17:30", at: [-77.2315, 39.8148] }
+    events:
+      - { t: "1863-07-02T01:00", kind: arrives, text: "Meade reaches the field after midnight and makes his headquarters at the Leister house (OR 27.1, p. 115)." }
+      - { t: "1863-07-02T15:15", kind: action, text: "He rides to Sickles at the Peach Orchard: 'I was explaining to him that he was too far in advance … when the enemy opened on him' (OR 27.1, p. 116)." }
+      - { t: "1863-07-02T21:00", kind: action, text: "In the Leister house his corps commanders agree to stay and wait one more day." }
+      - { t: "1863-07-03T13:30", kind: action, text: "The cannonade falls round the Leister house; he and his staff move to Powers Hill." }
+      - { t: "1863-07-03T15:55", kind: action, text: "He comes up to the crest as the attack is beaten off (where he stood then is argued: Cemetery Ridge in Haskell's account, Little Round Top in others)." }
+  - id: hancock
+    name: Winfield S. Hancock
+    role: "II Corps. On 1 July Meade sent him ahead to take command of the field."
+    side: us
+    track:
+      - { t: "1863-07-01T16:30", at: [-77.2298, 39.8212] }
+      - { t: "1863-07-01T20:00", at: [-77.2298, 39.8212] }
+      - { t: "1863-07-02T07:00", at: [-77.2335, 39.8115] }
+      - { t: "1863-07-02T18:40", at: [-77.2335, 39.8100] }
+      - { t: "1863-07-02T18:45", with: us-willard }
+      - { t: "1863-07-02T19:00", at: [-77.2370, 39.8075] }
+      - { t: "1863-07-02T19:40", at: [-77.2340, 39.8100] }
+      - { t: "1863-07-03T13:10", at: [-77.2345, 39.8120] }
+      - { t: "1863-07-03T14:30", at: [-77.2348, 39.8085] }
+      - { t: "1863-07-03T15:30", at: [-77.2366, 39.8092] }
+      - { t: "1863-07-03T16:30", at: [-77.2366, 39.8092] }
+    events:
+      - { t: "1863-07-01T16:30", kind: arrives, text: "He comes to Cemetery Hill as the I and XI Corps stream back through the town, and judges it the place to fight: 'I select this as the battle-field' (in modern accounts). His own dispatch puts him there about 4.25 (OR 27.1, p. 366); his report says 3 p.m." }
+      - { t: "1863-07-02T18:45", kind: action, text: "He leads Willard's brigade against Barksdale, then sends the 1st Minnesota at Wilcox's Alabamians: 'Advance, Colonel, and take those colors!' (in modern accounts)." }
+      - { t: "1863-07-03T13:10", kind: action, text: "He rides the length of his line in the cannonade, and orders his own guns to answer it." }
+      - { t: "1863-07-03T15:30", kind: wounded, at: [-77.2366, 39.8092], text: "Hit near Stannard's Vermonters by a bullet through the pommel of his saddle, which drives wood and a bent nail into his thigh. He will not be carried off until the attack is beaten." }
+  - id: reynolds
+    name: John F. Reynolds
+    role: "I Corps, commanding the left wing of the army (the I, III and XI Corps and Buford's cavalry)."
+    side: us
+    track:
+      - { t: "1863-07-01T09:45", at: [-77.2440, 39.8320] }
+      - { t: "1863-07-01T10:05", with: us-iron }
+      - { t: "1863-07-01T10:15", at: [-77.2502, 39.8343] }
+    events:
+      - { t: "1863-07-01T09:45", kind: arrives, text: "He rides ahead of the I Corps and meets Buford by the Seminary (where they met is the usual telling)." }
+      - { t: "1863-07-01T10:15", kind: killed, at: [-77.2502, 39.8343], text: "Shot from his horse at the east edge of Herbst's woods while urging the Iron Brigade in: 'Forward men! Forward for God's sake'. Wadsworth's report has about 10.15; other accounts 10.40-10.50, and some put him on the west crest." }
+  - id: buford
+    name: John Buford
+    role: "1st Cavalry Division. He held the ground west of the town until the infantry came."
+    side: us
+    track:
+      - { t: "1863-07-01T05:00", at: [-77.2442, 39.8317] }
+      - { t: "1863-07-01T07:45", at: [-77.2515, 39.8345] }
+      - { t: "1863-07-01T09:30", at: [-77.2442, 39.8317] }
+      - { t: "1863-07-01T11:00", at: [-77.2465, 39.8275] }
+      - { t: "1863-07-01T16:40", at: [-77.2375, 39.8178] }
+      - { t: "1863-07-02T11:30", at: [-77.2375, 39.8178] }
+    events:
+      - { t: "1863-07-01T09:30", kind: action, text: "He watches from the Seminary cupola for the infantry (the usual telling; not in the texts of 1863)." }
+      - { t: "1863-07-02T11:30", kind: leaves, text: "Most of his division leaves for Westminster to refit, uncovering the army's left." }
+  - id: howard
+    name: Oliver O. Howard
+    role: "XI Corps; in command of the field on 1 July after Reynolds fell."
+    side: us
+    track:
+      - { t: "1863-07-01T11:30", at: [-77.2318, 39.8308] }
+      - { t: "1863-07-01T12:15", at: [-77.2293, 39.8210] }
+      - { t: "1863-07-03T20:00", at: [-77.2293, 39.8210] }
+    events:
+      - { t: "1863-07-01T11:30", kind: command, text: "From a high building in the town he studies the ground, and about 11.30 hears that Reynolds is dead: 'I assumed command of the left wing' (OR 27.1, p. 702). He keeps von Steinwehr's division on Cemetery Hill as a rallying point and sets up his headquarters there. (In his later recollection the roof was the Fahnestock store's.)" }
+  - id: sickles
+    name: Daniel E. Sickles
+    role: "III Corps. On 2 July he moved it forward from the line Meade had given him to the Peach Orchard."
+    side: us
+    track:
+      - { t: "1863-07-01T19:00", at: [-77.2360, 39.8020] }
+      - { t: "1863-07-02T15:00", at: [-77.2360, 39.8020] }
+      - { t: "1863-07-02T15:30", at: [-77.2423, 39.8019] }
+      - { t: "1863-07-02T18:20", at: [-77.2423, 39.8019] }
+    events:
+      - { t: "1863-07-02T18:20", kind: wounded, at: [-77.2423, 39.8019], text: "A cannonball shatters his right leg near the Trostle farm; he is carried off smoking a cigar, and the leg is taken off that evening. Birney: 'At 6 o'clock I found Major-General Sickles seriously wounded' (OR 27.1, p. 483)." }
+      - { t: "1863-07-02T18:40", kind: leaves, text: "Carried to the III Corps hospital on the Taneytown road." }
+  - id: warren
+    name: Gouverneur K. Warren
+    role: "Meade's chief engineer."
+    side: us
+    track:
+      - { t: "1863-07-01T17:30", at: [-77.2300, 39.8212] }
+      - { t: "1863-07-02T07:00", at: [-77.2318, 39.8150] }
+      - { t: "1863-07-02T15:50", at: [-77.2318, 39.8150] }
+      - { t: "1863-07-02T16:15", at: [-77.2367, 39.7923] }
+      - { t: "1863-07-02T19:30", at: [-77.2367, 39.7923] }
+      - { t: "1863-07-02T20:15", at: [-77.2318, 39.8150] }
+    events:
+      - { t: "1863-07-02T16:15", kind: action, at: [-77.2367, 39.7923], text: "On Little Round Top he finds only a signal station, sees Hood's lines beyond, and sends for troops: Vincent's brigade, then Weed's brigade and Hazlett's battery come up. He left no report." }
+  - id: vincent
+    name: Strong Vincent
+    role: "3rd Brigade, 1st Division, V Corps."
+    side: us
+    track:
+      - { t: "1863-07-02T07:00", with: us-vincent }
+      - { t: "1863-07-02T18:00", at: [-77.2376, 39.7915] }
+    events:
+      - { t: "1863-07-02T16:25", kind: action, text: "Met by Warren's staff officer, he takes his brigade to the hill without waiting for orders and puts it on the south spur." }
+      - { t: "1863-07-02T18:00", kind: wounded, at: [-77.2376, 39.7915], text: "Mortally wounded rallying the 16th Michigan against a Texan charge. He dies on 7 July." }
+      - { t: "1863-07-02T18:10", kind: leaves, text: "Carried off the hill." }
+  - id: chamberlain
+    name: Joshua L. Chamberlain
+    role: "Colonel of the 20th Maine, at the left end of the Union army on 2 July."
+    side: us
+    track:
+      - { t: "1863-07-02T07:00", with: us-20me }
+    events:
+      - { t: "1863-07-02T18:15", kind: action, text: "Out of ammunition, he orders the bayonet charge: the line swings down the slope like a door and takes many of the 15th Alabama. Medal of Honor thirty years later." }
+  - id: hunt
+    name: Henry J. Hunt
+    role: "Chief of artillery of the Army of the Potomac."
+    side: us
+    track:
+      - { t: "1863-07-02T07:00", at: [-77.2318, 39.8150] }
+      - { t: "1863-07-02T15:30", at: [-77.2470, 39.8035] }
+      - { t: "1863-07-02T18:30", at: [-77.2368, 39.8025] }
+      - { t: "1863-07-02T20:30", at: [-77.2318, 39.8150] }
+      - { t: "1863-07-03T05:00", at: [-77.2215, 39.8188] }
+      - { t: "1863-07-03T10:30", at: [-77.2348, 39.8112] }
+      - { t: "1863-07-03T12:45", at: [-77.2367, 39.7925] }
+      - { t: "1863-07-03T13:45", at: [-77.2275, 39.8030] }
+      - { t: "1863-07-03T14:30", at: [-77.2362, 39.8032] }
+      - { t: "1863-07-03T15:30", at: [-77.2350, 39.8120] }
+    events:
+      - { t: "1863-07-03T10:30", kind: action, text: "'Between 10 and 11 a. m., everything looking favorable at Culp's Hill, I crossed over to Cemetery Ridge' (Hunt, B&L 3)." }
+      - { t: "1863-07-03T14:30", kind: action, text: "'finding our ammunition running low … I directed that the fire should be gradually stopped' (OR 27.1, p. 239), to save it for the infantry." }
+  - id: cushing
+    name: Alonzo H. Cushing
+    role: "Lieutenant, Battery A, 4th US Artillery, by the Angle. He was 22."
+    side: us
+    track:
+      - { t: "1863-07-03T08:00", with: us-cushing }
+      - { t: "1863-07-03T15:25", at: [-77.2361, 39.8133] }
+    events:
+      - { t: "1863-07-03T15:00", kind: wounded, text: "Wounded in the shoulder and abdomen, he keeps command and runs his last guns down to the wall." }
+      - { t: "1863-07-03T15:25", kind: killed, at: [-77.2361, 39.8133], text: "Shot through the mouth at his guns as Pickett's men reach the wall. Medal of Honor, 2014." }
+  - id: burns
+    name: John L. Burns
+    role: "A townsman of 69 who took his musket and went out to fight."
+    side: us
+    track:
+      - { t: "1863-07-01T11:30", at: [-77.2345, 39.8306] }
+      - { t: "1863-07-01T12:00", at: [-77.2500, 39.8335] }
+      - { t: "1863-07-01T15:30", at: [-77.2504, 39.8335] }
+    events:
+      - { t: "1863-07-01T12:00", kind: arrives, text: "Sent into Herbst's woods by the 150th Pennsylvania's colonel, he fights with the 7th Wisconsin and then the 24th Michigan through the afternoon." }
+      - { t: "1863-07-01T15:30", kind: wounded, at: [-77.2504, 39.8335], text: "Wounded several times (the number differs by account) as the Iron Brigade is driven back. He lives, and meets Lincoln in November." }
+      - { t: "1863-07-01T15:40", kind: leaves, text: "Left on the field; later home on Chambersburg Street." }
+  - id: wade
+    name: Jennie Wade
+    role: "Mary Virginia Wade, 20, at her sister's house on Baltimore Street, between the lines."
+    side: us
+    track:
+      - { t: "1863-07-01T05:00", at: [-77.23078, 39.82332] }
+    events:
+      - { t: "1863-07-03T08:00", kind: killed, at: [-77.23078, 39.82332], text: "A bullet comes through two doors as she kneads dough in the kitchen, killing her at once: the only townsperson killed directly in the battle. More than 150 bullets hit the house." }
+  - id: lee
+    name: Robert E. Lee
+    role: "Commander of the Army of Northern Virginia."
+    side: cs
+    track:
+      - { t: "1863-07-01T14:30", at: [-77.2660, 39.8385] }
+      - { t: "1863-07-01T16:45", at: [-77.2453, 39.8353] }
+      - { t: "1863-07-02T09:00", at: [-77.2453, 39.8353] }
+      - { t: "1863-07-02T09:40", at: [-77.2330, 39.8395] }
+      - { t: "1863-07-02T11:00", at: [-77.2453, 39.8353] }
+      - { t: "1863-07-02T15:30", at: [-77.2478, 39.8185] }
+      - { t: "1863-07-02T21:00", at: [-77.2453, 39.8353] }
+      - { t: "1863-07-03T05:00", at: [-77.2560, 39.8120] }
+      - { t: "1863-07-03T11:30", at: [-77.2488, 39.8180] }
+      - { t: "1863-07-03T15:50", at: [-77.2485, 39.8090] }
+      - { t: "1863-07-03T18:00", at: [-77.2453, 39.8353] }
+    events:
+      - { t: "1863-07-01T14:30", kind: arrives, text: "He comes from Cashtown as Rodes's men are attacking, and lets Hill go on (in modern accounts)." }
+      - { t: "1863-07-01T17:00", kind: action, text: "He sends Ewell word to take Cemetery Hill 'if he found it practicable', but to avoid a general battle until the army is up (OR 27.2, p. 318)." }
+      - { t: "1863-07-03T05:00", kind: action, text: "Around sunrise he joins Longstreet and insists on the attack." }
+      - { t: "1863-07-03T15:50", kind: action, text: "He rides out among the men coming back, and speaks to Kemper on his stretcher." }
+  - id: longstreet
+    name: James Longstreet
+    role: "First Corps."
+    side: cs
+    track:
+      - { t: "1863-07-01T16:30", at: [-77.2450, 39.8345] }
+      - { t: "1863-07-02T11:00", at: [-77.2690, 39.8150] }
+      - { t: "1863-07-02T15:30", at: [-77.2575, 39.7990] }
+      - { t: "1863-07-02T18:30", with: cs-wofford }
+      - { t: "1863-07-02T19:50", at: [-77.2560, 39.8005] }
+      - { t: "1863-07-03T05:00", at: [-77.2560, 39.8120] }
+      - { t: "1863-07-03T12:00", at: [-77.2485, 39.8105] }
+      - { t: "1863-07-03T14:45", at: [-77.2492, 39.8128] }
+      - { t: "1863-07-03T17:00", at: [-77.2492, 39.8128] }
+    events:
+      - { t: "1863-07-01T16:30", kind: arrives, text: "He comes up hours ahead of his troops and meets Lee on Seminary Ridge." }
+      - { t: "1863-07-02T15:30", kind: action, text: "After the long march and countermarch to keep out of sight, his divisions reach their places: 'McLaws' division got into position opposite the enemy's left about 4 p. m.' (OR 27.2, p. 358)." }
+      - { t: "1863-07-03T14:35", kind: action, text: "Pickett reads him Alexander's first note and asks, 'General, shall I advance?' Longstreet stands silent; then he rides out to Alexander on the left of the guns (Alexander, Memoirs, pp. 423-424). The map's times for the notes follow the Union reports, in which the fire stops about 2.30 (E8)." }
+  - id: ewell
+    name: Richard S. Ewell
+    role: "Second Corps."
+    side: cs
+    track:
+      - { t: "1863-07-01T13:30", at: [-77.2440, 39.8515] }
+      - { t: "1863-07-01T17:00", at: [-77.2311, 39.8312] }
+      - { t: "1863-07-02T08:00", at: [-77.2300, 39.8365] }
+      - { t: "1863-07-03T20:00", at: [-77.2300, 39.8365] }
+    events:
+      - { t: "1863-07-01T17:00", kind: action, text: "In the town, he decides not to attack Cemetery Hill: his men are tired and scattered, Johnson not yet up, and the hill strong (OR 27.2, p. 445)." }
+  - id: aphill
+    name: Ambrose P. Hill
+    role: "Third Corps. Ill on 1 July."
+    side: cs
+    track:
+      - { t: "1863-07-01T13:30", at: [-77.2665, 39.8370] }
+      - { t: "1863-07-02T08:00", at: [-77.2475, 39.8240] }
+      - { t: "1863-07-03T20:00", at: [-77.2475, 39.8240] }
+  - id: heth
+    name: Henry Heth
+    role: "Division, Third Corps: the first Confederate infantry on the field."
+    side: cs
+    track:
+      - { t: "1863-07-01T07:30", at: [-77.2730, 39.8405] }
+      - { t: "1863-07-01T09:30", at: [-77.2660, 39.8380] }
+      - { t: "1863-07-01T14:30", at: [-77.2610, 39.8350] }
+      - { t: "1863-07-01T15:00", at: [-77.2585, 39.8345] }
+    events:
+      - { t: "1863-07-01T07:30", kind: action, text: "His division marched from Cashtown 'at 5 a. m.' (OR 27.2, p. 637)." }
+      - { t: "1863-07-01T15:00", kind: wounded, at: [-77.2585, 39.8345], text: "A bullet strikes his head; paper stuffed into his new hat saves him. He is out of the battle, and Pettigrew takes the division." }
+      - { t: "1863-07-01T15:10", kind: leaves, text: "Carried to the rear, unconscious." }
+  - id: early
+    name: Jubal A. Early
+    role: "Division, Second Corps."
+    side: cs
+    track:
+      - { t: "1863-07-01T14:40", at: [-77.2200, 39.8530] }
+      - { t: "1863-07-01T16:00", at: [-77.2260, 39.8400] }
+      - { t: "1863-07-01T17:00", at: [-77.2290, 39.8300] }
+      - { t: "1863-07-03T20:00", at: [-77.2290, 39.8300] }
+  - id: gordon
+    name: John B. Gordon
+    role: "Georgia brigade, Early's division."
+    side: cs
+    track:
+      - { t: "1863-07-01T14:40", with: cs-gordon }
+    events:
+      - { t: "1863-07-01T15:30", kind: action, text: "His Georgians drive the XI Corps off Barlow's Knoll. By Gordon's later account he stopped to help the wounded Barlow." }
+  - id: hood
+    name: John Bell Hood
+    role: "Division, First Corps."
+    side: cs
+    track:
+      - { t: "1863-07-02T14:30", with: cs-robertson }
+      - { t: "1863-07-02T16:40", at: [-77.2499, 39.7922] }
+    events:
+      - { t: "1863-07-02T16:30", kind: action, text: "He had asked Longstreet to let him go round Round Top instead, and been refused. 'Fix bayonets, my brave Texans!' (in modern accounts)." }
+      - { t: "1863-07-02T16:40", kind: wounded, at: [-77.2499, 39.7922], text: "A shell bursting overhead wrecks his left arm minutes into the attack (on Slyder's lane in one account, by the Bushman house in others). Law takes the division." }
+      - { t: "1863-07-02T16:50", kind: leaves, text: "Carried off the field." }
+  - id: barksdale
+    name: William Barksdale
+    role: "Mississippi brigade, McLaws's division."
+    side: cs
+    track:
+      - { t: "1863-07-02T14:30", with: cs-barksdale }
+      - { t: "1863-07-02T19:00", at: [-77.2395, 39.8045] }
+    events:
+      - { t: "1863-07-02T18:00", kind: action, text: "Mounted, at the front, he leads his brigade towards the Peach Orchard." }
+      - { t: "1863-07-02T19:00", kind: wounded, at: [-77.2395, 39.8045], text: "Hit in the knee, the foot and the chest near Plum Run as Willard's New Yorkers come on, and left for dead: 'mortally wounded … while bravely leading his brigade' (Longstreet, OR 27.2, p. 362)." }
+      - { t: "1863-07-02T21:00", kind: captured, text: "Found by Union soldiers; he dies the next morning in a Union field hospital." }
+  - id: pickett
+    name: George E. Pickett
+    role: "Division, First Corps; it came up on the afternoon of 2 July and gave its name to the attack of 3 July."
+    side: cs
+    track:
+      - { t: "1863-07-02T17:00", with: cs-garnett }
+      - { t: "1863-07-03T09:00", at: [-77.2502, 39.8100] }
+      - { t: "1863-07-03T14:35", at: [-77.2485, 39.8105] }
+      - { t: "1863-07-03T15:10", at: [-77.2492, 39.8030] }
+      - { t: "1863-07-03T16:20", at: [-77.2485, 39.8085] }
+    events:
+      - { t: "1863-07-03T15:10", kind: action, text: "Division commanders led from behind: he watches the attack from a barn, by Georg's study the Wentz barn by the Peach Orchard, from which the whole advance could be seen; the Codori barn of other accounts rests on no evidence." }
+  - id: garnett
+    name: Richard B. Garnett
+    role: "Virginia brigade, Pickett's front line, left."
+    side: cs
+    track:
+      - { t: "1863-07-02T17:00", with: cs-garnett }
+      - { t: "1863-07-03T15:25", at: [-77.2372, 39.8125] }
+    events:
+      - { t: "1863-07-03T15:00", kind: action, text: "Lame from a kick, he rides into the attack, a mark for every rifle (the usual telling)." }
+      - { t: "1863-07-03T15:25", kind: killed, at: [-77.2372, 39.8125], text: "Killed near the stone wall; his body was never found." }
+  - id: kemper
+    name: James L. Kemper
+    role: "Virginia brigade, Pickett's front line, right."
+    side: cs
+    track:
+      - { t: "1863-07-02T17:00", with: cs-kemper }
+      - { t: "1863-07-03T15:30", at: [-77.2385, 39.8110] }
+      - { t: "1863-07-03T15:55", at: [-77.2482, 39.8088] }
+    events:
+      - { t: "1863-07-03T15:30", kind: wounded, at: [-77.2385, 39.8110], text: "Shot in the abdomen and thigh, taken, then carried back by Sergeant Leigh Blanton and his men to Seminary Ridge, where Lee speaks to him." }
+  - id: armistead
+    name: Lewis A. Armistead
+    role: "Virginia brigade, Pickett's second line."
+    side: cs
+    track:
+      - { t: "1863-07-02T17:00", with: cs-armistead }
+      - { t: "1863-07-03T15:35", at: [-77.2357, 39.8133] }
+    events:
+      - { t: "1863-07-03T15:00", kind: action, text: "He leads from the front, his hat on the point of his sword." }
+      - { t: "1863-07-03T15:35", kind: wounded, at: [-77.2357, 39.8133], text: "Over the wall at the Angle with about a hundred men, he falls among Cushing's guns." }
+      - { t: "1863-07-03T15:45", kind: captured, text: "Taken; he dies on 5 July in a Union hospital. Meade's dispatch names 'Brigadier-General Armistead' among the prisoners (OR 27.1, p. 74)." }
+  - id: pettigrew
+    name: J. Johnston Pettigrew
+    role: "North Carolina brigade on 1 July; Heth's division on 3 July, after Heth was wounded."
+    side: cs
+    track:
+      - { t: "1863-07-01T13:00", with: cs-pettigrew }
+      - { t: "1863-07-03T09:00", at: [-77.2530, 39.8190] }
+      - { t: "1863-07-03T15:00", at: [-77.2530, 39.8190] }
+      - { t: "1863-07-03T15:25", at: [-77.2412, 39.8155] }
+      - { t: "1863-07-03T15:45", at: [-77.2412, 39.8155] }
+      - { t: "1863-07-03T16:20", at: [-77.2530, 39.8190] }
+    events:
+      - { t: "1863-07-01T15:00", kind: command, text: "Heth is hit, and Pettigrew takes the division." }
+      - { t: "1863-07-03T15:40", kind: wounded, at: [-77.2412, 39.8155], text: "Wounded in the hand (the usual account). He is mortally wounded at Falling Waters on the retreat, ten days later." }
+  - id: trimble
+    name: Isaac R. Trimble
+    role: "In Pender's place on 3 July, with Lane's and Scales's brigades."
+    side: cs
+    track:
+      - { t: "1863-07-03T12:00", with: cs-pender-l }
+      - { t: "1863-07-03T15:45", at: [-77.2392, 39.8162] }
+    events:
+      - { t: "1863-07-03T15:45", kind: wounded, at: [-77.2392, 39.8162], text: "Hit in the leg near the Emmitsburg road; it is taken off (the usual account)." }
+      - { t: "1863-07-03T16:00", kind: captured, text: "Left behind and taken: a prisoner until 1865." }
+  - id: alexander
+    name: E. Porter Alexander
+    role: "Colonel of artillery, directing the First Corps guns on 3 July."
+    side: cs
+    track:
+      - { t: "1863-07-03T09:00", at: [-77.2490, 39.8125] }
+      - { t: "1863-07-03T17:00", at: [-77.2490, 39.8125] }
+    events:
+      - { t: "1863-07-03T13:00", kind: action, text: "'At exactly 1 o'clock by my watch the two signal-guns were heard in quick succession. In another minute every gun was at work' (B&L 3, p. 363)." }
+      - { t: "1863-07-03T14:25", kind: action, text: "To Pickett: 'If you are coming at all you must come at once, or I cannot give you proper support' (B&L 3, p. 364). His account puts this note 25 minutes after the signal guns, the next 40; the map follows the Union reports, in which the fire stops about 2.30 (E8)." }
+      - { t: "1863-07-03T14:40", kind: action, text: "The guns at the copse, where the attack was to go (he had been told it was the cemetery), limber up and are not replaced; he takes it that the enemy 'was feeling the punishment' and writes again: 'For God's sake come quick. The 18 guns have gone' (Memoirs, p. 423). Hunt had ordered the Union fire stopped to save ammunition (OR 27.1, p. 239)." }
+moments:
+  - t: "1863-07-01T05:00"
+    title: Two armies converge
+    body:
+      - "In June Lee took the Army of Northern Virginia north through the Shenandoah valley into Pennsylvania, his second attempt to invade the North (in modern accounts). On 28 June Lincoln replaced Hooker with George Meade. On 30 June Pettigrew's brigade saw Union cavalry at Gettysburg and turned back; John Buford's division rode into the town and spread out west and north of it."
+      - "Ten roads meet in Gettysburg, a county town of about 2,400. At 5 this morning Heth's division marches from Cashtown, eight miles west, down the Chambersburg Pike (OR 27.2, p. 637). Buford's dismounted troopers wait on McPherson's Ridge with pickets out beyond Willoughby Run."
+    view: { center: [-77.2470, 39.8360], size_km: [5, 4.2] }
+  - t: "1863-07-01T07:30"
+    title: The first shots
+    body:
+      - "About 7.30 the pickets of the 8th Illinois see Heth's column coming down the pike and open fire, about three miles west of the town (the first shot is credited to Lieutenant Marcellus Jones). Heth deploys Archer's brigade south of the pike and Davis's north of it on Herr Ridge; Calef's horse artillery answers about 8 (OR 27.1, pp. 1030-1031)."
+      - "Buford's men, about 2,750 of them, hold with carbines along the fences, falling back ridge by ridge, while he sends to Reynolds for the infantry."
+  - t: "1863-07-01T10:05"
+    title: The infantry comes up
+    body:
+      - "About 10 the head of the I Corps turns off the Emmitsburg Road and comes across the fields at the double. Cutler's brigade goes in north of the pike; the Iron Brigade, of Wisconsin, Indiana and Michigan, goes straight into Herbst's woods against Archer's Tennesseans and Alabamians coming up from Willoughby Run."
+      - "Reynolds, at the edge of the woods urging them on, is shot from his horse and killed about 10.15 (Wadsworth, OR 27.1, p. 266). Doubleday takes command."
+    view: { center: [-77.2520, 39.8360], size_km: [2.6, 2.2] }
+  - t: "1863-07-01T10:45"
+    title: Archer taken; the railroad cut
+    body:
+      - "The Iron Brigade drives Archer's men back over the run and takes hundreds of them, Archer himself among them (OR 27.1, p. 245)."
+      - "North of the pike Davis's Mississippians turn Cutler's right and send it back. Doubleday's reserve, the 6th Wisconsin with two New York regiments, charges them; they take cover in the Railroad cut and find it a trap: 'a railroad cut … from which they opened a murderous fire upon us' (Dawes, OR 27.1, p. 276). Hundreds surrender, with the colours of the 2nd Mississippi."
+  - t: "1863-07-01T11:30"
+    title: The lull
+    body:
+      - "For two hours the fight dies down. Howard of the XI Corps, on a roof in the town, learns that Reynolds is dead and takes command of the field. He keeps von Steinwehr's division on Cemetery Hill as a rallying point and sends the rest of his corps through the town to the plain north of it."
+      - "Robinson's and Rowley's divisions of the I Corps come up and lengthen the line on McPherson's Ridge and Oak Ridge. Both armies are hurrying more men towards the town."
+  - t: "1863-07-01T13:45"
+    title: Rodes from Oak Hill
+    body:
+      - "Rodes's division of Ewell's corps comes down from the north onto Oak Hill, above the right flank of the I Corps, and its guns open. Its attack goes wrong: O'Neal's brigade goes in piecemeal, and Iverson's North Carolinians march across an open field into Robinson's men behind a stone wall on Oak Ridge. 'His dead lay in a distinctly marked line of battle' (Rodes, OR 27.2, p. 553)."
+      - "The XI Corps has formed on the open plain north of the town, Barlow pushing his division forward onto a knoll by Rock Creek. About 2.30 Lee reaches the field from Cashtown and lets the attack go on."
+    view: { center: [-77.2380, 39.8440], size_km: [3.6, 3] }
+  - t: "1863-07-01T15:00"
+    title: Barlow's Knoll
+    body:
+      - "Early's division comes down the Harrisburg road onto the right of the XI Corps. Gordon's Georgians, with Doles's from the west, break Barlow's division on its knoll; Barlow is badly wounded and taken (Early, OR 27.2, pp. 468-469). The whole corps gives way towards the town."
+      - "West of the town Heth and then Pender renew the attack. Pettigrew's North Carolinians cross Willoughby Run against the Iron Brigade in Herbst's woods, and both lose heavily: the 26th North Carolina, 839 strong, has about 212 men left by evening, the 24th Michigan about four in five. Heth is wounded."
+    view: { center: [-77.2400, 39.8400], size_km: [4.4, 3.7] }
+  - t: "1863-07-01T16:00"
+    title: Through the town
+    body:
+      - "Pender's brigades break the last line at the Seminary; Wadsworth had ordered his men back at 3.45 (OR 27.1, p. 266). The I and XI Corps stream through the streets of Gettysburg to Cemetery Hill, many taken in the town: 'A very large number of prisoners were captured' (Early, OR 27.2, p. 469)."
+      - "Townspeople hide in their cellars. John Burns, a townsman of 69 who had gone out to fight beside the Iron Brigade, lies wounded west of the town."
+  - t: "1863-07-01T16:30"
+    title: Cemetery Hill
+    body:
+      - "On Cemetery Hill von Steinwehr's division and the guns stand where Howard had put them, and the broken corps rally behind them. Hancock arrives with Meade's orders to command, and he and Howard put the line together on Cemetery Hill and Culp's Hill."
+      - "Lee sends Ewell word to take the hill 'if he found it practicable'. Ewell does not: his men are tired and scattered, Johnson's division not yet up, and the hill strong (OR 27.2, pp. 318, 445). Through the evening and night the XII and III Corps come up behind the hills."
+    view: { center: [-77.2300, 39.8250], size_km: [3, 2.5] }
+  - t: "1863-07-02T07:00"
+    title: The fish-hook
+    body:
+      - "Meade reached the field after midnight. By morning his army stands in a line shaped like a fish-hook: from Culp's Hill round Cemetery Hill and south along Cemetery Ridge towards the Round Tops, with the shorter roads behind it. Greene's brigade digs in on Culp's Hill: 'By 12 o'clock we had a good cover for the men' (OR 27.1, p. 856)."
+      - "Lee decides to attack the Union left with Longstreet's two divisions, up the Emmitsburg Road, while Ewell makes a demonstration against the right, to be turned into a real attack if he sees a chance (OR 27.2, pp. 318, 446)."
+    view: { center: [-77.2330, 39.8080], size_km: [7, 5.9] }
+  - t: "1863-07-02T15:30"
+    title: Sickles moves forward
+    body:
+      - "Longstreet's divisions have marched round by a hidden road and back again to keep out of sight, and only now reach their places (OR 27.2, p. 358). Meanwhile Sickles, unhappy with the low ground he was given, has moved his III Corps half a mile forward to the higher ground of the Peach Orchard and the Emmitsburg Road, a salient open on two sides."
+      - "Meade rides out to him, and is 'explaining to him that he was too far in advance … when the enemy opened on him' (OR 27.1, p. 116)."
+    view: { center: [-77.2420, 39.7990], size_km: [3.6, 3] }
+  - t: "1863-07-02T16:30"
+    title: Hood attacks; Little Round Top
+    body:
+      - "About 4 Longstreet's guns open, and Hood's division goes in on the far right (OR 27.2, p. 319). Hood falls wounded in the first minutes; Law takes the division. Robertson's Texans and Benning's Georgians go against Ward's brigade on Houck's Ridge and Devil's Den."
+      - "On Little Round Top Warren, Meade's engineer, finds only a signal station and sends for troops. Vincent brings his brigade onto the hill's south spur minutes ahead of Law's Alabamians and Texans."
+    view: { center: [-77.2430, 39.7920], size_km: [2.8, 2.4] }
+  - t: "1863-07-02T17:00"
+    title: The 20th Maine
+    body:
+      - "At the left end of the line Colonel Chamberlain's 20th Maine, 386 men, faces Oates's 15th Alabama, which has come 'over the top of the mountain' (OR 27.2, p. 392). 'For an hour the fighting was severe' (OR 27.1, p. 624). Chamberlain stretches and bends back his line; then, out of ammunition, orders the bayonet charge that breaks the Alabamians."
+      - "Further along the hill the 44th New York, 83rd Pennsylvania and 16th Michigan hold against charge after charge. Vincent is mortally wounded; Weed and Hazlett are killed on the crest."
+    view: { center: [-77.2380, 39.7900], size_km: [1.2, 1] }
+  - t: "1863-07-02T17:45"
+    title: The Wheatfield
+    body:
+      - "Kershaw's South Carolinians come past the Rose farm: 'a large wheat-field was seen. In rear of the wheat-field … was the enemy's main line of battle, posted behind a stone wall' (OR 27.2, p. 368). Barnes's division is pulled back off Stony Hill. Caldwell's division of the II Corps sweeps through the Wheatfield, then Ayres's regulars, and each is taken in flank and driven out."
+      - "Devil's Den falls about 6. The Wheatfield changes hands again and again until evening; the low ground east of it became known as the Valley of Death."
+    view: { center: [-77.2430, 39.7970], size_km: [1.8, 1.5] }
+  - t: "1863-07-02T18:15"
+    title: Barksdale breaks the Peach Orchard
+    body:
+      - "Barksdale's Mississippians come out of the woods at the run and break the salient at the Peach Orchard; Wofford follows down the Wheatfield Road. Sickles's leg is shattered by a cannonball near the Trostle farm. Barksdale wheels north-east and takes Humphreys's division in flank as Anderson's brigades strike its front."
+      - "McGilvery puts together a line of guns along Plum Run to fill the gap until infantry can come; Bigelow's battery fights in the Trostle farmyard to buy time."
+    view: { center: [-77.2440, 39.8030], size_km: [2.4, 2] }
+  - t: "1863-07-02T19:00"
+    title: The 1st Minnesota
+    body:
+      - "Hancock leads Willard's brigade against Barksdale, who is shot down near Plum Run. Seeing Wilcox's Alabamians coming on towards an empty stretch of the ridge, he orders the only troops at hand, the 262 men of the 1st Minnesota, to charge them. They stop the Alabamians for the minutes the reserves need; about 47 come back unhurt."
+      - "Wright's Georgians reach the crest of Cemetery Ridge near the copse of trees but, unsupported, are driven off. Crawford's Pennsylvania Reserves counterattack from Little Round Top across Plum Run at dusk."
+    view: { center: [-77.2380, 39.8070], size_km: [2.2, 1.9] }
+  - t: "1863-07-02T19:30"
+    title: Culp's Hill and East Cemetery Hill
+    body:
+      - "Meade has stripped Culp's Hill to save his left, leaving Greene's New Yorkers alone in the works. Johnson attacks them about dusk: 'four distinct charges between 7 and 9.30 p. m.' (Greene, OR 27.1, p. 856). Steuart takes the empty works on the lower hill near Spangler's Spring."
+      - "A little before 8 Hays's Louisianans and Avery's North Carolinians climb East Cemetery Hill in the dusk and reach the guns. Carroll's brigade comes over from Cemetery Ridge, 'it being perfectly dark, and with no guide' (OR 27.1, p. 457), and drives them off. 'At 9.30 p. m. the old position was resumed' (Howard, OR 27.1, p. 706)."
+    view: { center: [-77.2240, 39.8200], size_km: [2.2, 1.9] }
+  - t: "1863-07-02T22:00"
+    title: Night
+    body:
+      - "The field falls quiet. In the Leister house Meade's corps commanders vote to stay and wait. Lee decides to attack again: Longstreet, with Pickett's three fresh brigades, against the left, and Ewell against Culp's Hill at the same time (OR 27.2, p. 320). Ewell sends Johnson three more brigades in the night."
+      - "The XII Corps comes back in the dark to find its works on the lower hill taken: 'I did not learn this state of affairs until nearly 12 o'clock at night' (Williams, OR 27.1, p. 775)."
+  - t: "1863-07-03T04:00"
+    title: Culp's Hill at dawn
+    body:
+      - "The Union guns open on Culp's Hill at first light, and the XII Corps goes in to take back its works. Johnson attacks too, and for seven hours the woods are full of smoke. Steuart's charge across Pardee Field fails; late in the morning the 2nd Massachusetts and 27th Indiana charge across Spangler's meadow and are cut down."
+      - "'The engagement continued until 10.30 a. m., and resulted in our regaining possession of our entire line of intrenchments' (Slocum, OR 27.1, p. 761). About 8 in the town Jennie Wade is killed in her sister's kitchen by a stray bullet."
+    view: { center: [-77.2190, 39.8180], size_km: [1.8, 1.5] }
+  - t: "1863-07-03T11:00"
+    title: The lull
+    body:
+      - "'From 11 a. m. until 1 p. m. there was an ominous stillness' (Hancock, OR 27.1, p. 371). The attack on the left has not been made, and Lee turns it on the Union centre. Pickett's three Virginia brigades form behind Seminary Ridge with Pettigrew's four on their left and Trimble's two behind them: between 10,500 and 12,500 men. Alexander masses about 75 guns from the Peach Orchard north along the ridge."
+      - "Their aim is a clump of trees on Cemetery Ridge, a mile off across open fields, where Gibbon's division waits behind a low stone wall."
+    view: { center: [-77.2420, 39.8130], size_km: [3, 2.5] }
+  - t: "1863-07-03T13:00"
+    title: The cannonade
+    body:
+      - "'At exactly 1 o'clock by my watch the two signal-guns were heard in quick succession. In another minute every gun was at work' (Alexander, B&L 3, p. 363). The Confederate guns, about 150 by Meade's count, fire for nearly two hours; much of it goes over the ridge onto the rear and the Leister house."
+      - "Hunt orders his guns to answer slowly and save ammunition; Hancock orders his own to fire. 'About 2.30 p. m., finding our ammunition running low … I directed that the fire should be gradually stopped' (Hunt, OR 27.1, p. 239). Alexander, seeing the guns at the copse limber up, writes to Pickett: 'For God's sake come quick.'"
+  - t: "1863-07-03T15:00"
+    title: Pickett's Charge
+    body:
+      - "'At 3 o'clock the enemy's line of battle left the woods in our front; moved in perfect order across the Emmitsburg road' (Webb, OR 27.1, p. 428). The lines, a mile wide, cross three-quarters of a mile of open fields. The guns on Cemetery Hill and Little Round Top and McGilvery's line take them in both flanks; at the Emmitsburg Road the fences hold them under canister."
+      - "Pickett's brigades oblique left to close on Pettigrew; Brockenbrough's Virginians on the far left break first, struck in the flank by the 8th Ohio."
+    view: { center: [-77.2410, 39.8130], size_km: [2.6, 2.2] }
+  - t: "1863-07-03T15:25"
+    title: The Angle
+    body:
+      - "At the stone wall the Philadelphia Brigade holds the Angle. Cushing, wounded, has run his last guns down to the wall and is killed there. Garnett is killed; Kemper falls badly wounded. Armistead, his hat on his sword, crosses the wall with about a hundred men and is shot down among the guns."
+      - "Stannard's Vermonters swing out and fire into Pickett's right flank; Hall's and Harrow's men close in round the copse. Hancock is wounded near the Vermonters. 'The contest raged with almost unparalleled ferocity for nearly an hour, when the enemy was routed' (Harrow, OR 27.1, p. 420)."
+    view: { center: [-77.2370, 39.8125], size_km: [0.9, 0.75] }
+  - t: "1863-07-03T16:00"
+    title: The repulse
+    body:
+      - "The survivors stream back across the fields. Of Pickett's division more than half are lost, all three brigadiers and fifteen regimental commanders among them; in all the attack cost Lee over 5,000 men in an hour. Lee rides out among them; 'It's all my fault', he is said to have told them."
+      - "Wilcox and Lang, sent forward late to cover Pickett's right, are driven back. Meade does not counterattack."
+  - t: "1863-07-03T17:15"
+    title: Farnsworth's charge
+    body:
+      - "South of Big Round Top Kilpatrick orders Farnsworth's brigade to charge Law's infantry behind stone walls by the Slyder and Bushman farms; Farnsworth is killed (OR 27.1, p. 1005). East of the town, off this map, Gregg's and Custer's cavalry had stopped Stuart's horsemen in the afternoon."
+      - "About 6 a thunderstorm comes up: 'the thunder seemed tame, after the artillery firing of the afternoon'. The battle is over. In the night Lee orders the retreat; on 4 July, in heavy rain, his wagon train of wounded starts for the Potomac."
+    view: { center: [-77.2440, 39.7900], size_km: [3, 2.5] }
+  - t: "1863-07-03T19:00"
+    title: After
+    body:
+      - "Union losses were about 23,000, Confederate between 23,000 and 28,000. On 4 July Vicksburg surrendered to Grant."
+      - "On 19 November 1863, at the dedication of the soldiers' cemetery on Cemetery Hill, Lincoln gave a speech of 271 words, calling for a 'new birth of freedom'."
+    facts:
+      - [Union, "about 94,000; 23,049 killed, wounded and missing (OR 27.1, p. 187)"]
+      - [Confederate, "about 71,700; 23,231 lost by Busey and Martin, up to 28,000 by others"]
+notes:
+  - "The main sources are the reports in the Official Records (volume 27), written by the commanders from late July 1863 into the winter, with Battles and Leaders (1888), Alexander's memoirs, Bachelder's guide (1873) and Michael Jacobs, who watched from the town. Where they disagree the map takes the middle of independent reports and says so in the units' notes."
+  - "Time. Every watch kept its own time: the same event is put an hour or more apart in different reports (Hill has Hood attacking at 2, everyone else about 4; the cannonade of 3 July is put anywhere from noon to 2). The map keeps Gettysburg local mean time and the clock the research notes recommend. Sunrise was about 4.35 and sunset about 7.30."
+  - "Ground. Woods, orchards, fences, the town's streets and the railroad are drawn from the National Park Service's maps of the 1863 landscape (Tilberg and Pfanz 1958; Campbell 2004), not today's. Which field held which crop is known only for a few (the Wheatfield, the wheat on McPherson's Ridge and at the Bliss farm); the rest are drawn as mixed fields and pasture. The relief is today's ground, smoothed, with the railroad cuts added. Fences show when zoomed in close."
+  - "Units. Brigades and divisions are drawn with the strengths of Stone Sentinels' tables (from the Official Records), and frontages of about a third of a metre a man in two ranks. Several brigades that fought together are drawn as one block, and many positions between the moments the reports describe are sketches, marked so in their notes. Not drawn: the cavalry fight east of the town on 3 July (East Cavalry Field, off the map), Stuart's ride, and the many batteries apart from the main lines of guns."
+  - "Losses: Union 23,049 killed, wounded and missing (OR 27.1, p. 187); Confederate 20,451 in the Official Records, which the compilers called only 'approximative', 23,231 by Busey and Martin, up to 28,000 by others. The research notes in this site's source code give what each source says, marked attested or modern."
+sources:
+  - { title: "The War of the Rebellion: Official Records, series I, vol. 27, part 1: Union reports (1889)", url: "https://archive.org/details/warofrebellion271unit" }
+  - { title: "Official Records, series I, vol. 27, part 2: Confederate reports (1889)", url: "https://archive.org/details/warofrebellion272unit" }
+  - { title: "Battles and Leaders of the Civil War, vol. 3 (1888)", url: "https://archive.org/details/battlesleadersof03john" }
+  - { title: "E. P. Alexander, Military Memoirs of a Confederate (1907)" }
+  - { title: "M. Jacobs, Notes on the Rebel Invasion of Maryland and Pennsylvania and the Battle of Gettysburg (1864)", url: "https://archive.org/details/notesonrebelinva00jaco" }
+  - { title: "J. B. Bachelder, Gettysburg: What to See, and How to See It (1873)", url: "https://archive.org/details/gettysburgwhatto00bach" }
+  - { title: "K. R. Georg (Harrison), 'A Common Pride and Fame': the attack and repulse of Pickett's division (NPS, 1981-82)", url: "https://www.npshistory.com/publications/gett/common-pride-fame-1.pdf" }
+  - { title: "F. Tilberg and H. W. Pfanz, Gettysburg base map of 1863 (NPS, 1958)", url: "https://irma.nps.gov/DataStore/DownloadFile/472812" }
+  - { title: "E. A. Campbell, The 1863 landscape of Gettysburg (NPS, 2004)", url: "https://irma.nps.gov/DataStore/DownloadFile/472822" }
+  - { title: "Cultural landscape inventory, Pickett's Charge battlefield (NPS)", url: "https://www.npshistory.com/publications/gett/cli-picketts-charge-battlefield.pdf" }
+  - { title: "Gettysburg National Military Park GIS: the 1863 woods, orchards, fences, streets and roads (NPS)" }
+  - { title: "Stone Sentinels: strengths and casualties", url: "https://gettysburg.stonesentinels.com/battle-of-gettysburg-facts" }
+  - { title: "American Battlefield Trust, Gettysburg", url: "https://www.battlefields.org/learn/civil-war/battles/gettysburg" }
+  - { title: "Wikipedia, Battle of Gettysburg (and the first day, second day, Pickett's Charge and Little Round Top)", url: "https://en.wikipedia.org/wiki/Battle_of_Gettysburg" }
+  - { title: "C. Tracey, 'The thunder seemed tame': weather at the battle of Gettysburg (Emerging Civil War, 2023)", url: "https://emergingcivilwar.com/2023/02/22/the-thunder-seemed-tame-weather-at-the-battle-of-gettysburg/" }
+  - { title: "Elevation: Copernicus GLO-30 (ESA) and USGS 3DEP; today's roads, streams and modern works: OpenStreetMap contributors (ODbL)" }

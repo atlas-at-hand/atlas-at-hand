@@ -39,6 +39,8 @@ export function HappeningLinks({ entries, onOpen }: { entries: readonly Happenin
 interface Props {
   happening: Happening;
   player: Player;
+  /** What a battlefield's relief is made from. Null without one. */
+  relief: string | null;
   /** The person or the unit that is chosen on the map. */
   actor: string | null;
   onActor: (id: string | null) => void;
@@ -48,7 +50,7 @@ interface Props {
   onClose: () => void;
 }
 
-export function HappeningPanel({ happening, player, actor, onActor, onMoment, onOpen, onClose }: Props) {
+export function HappeningPanel({ happening, player, relief, actor, onActor, onMoment, onOpen, onClose }: Props) {
   const at = useSyncExternalStore(player.subscribe, () => player.moment);
   // The notes change when the clock passes one, so that their number tells when to write them again.
   const { moments } = happening;
@@ -153,6 +155,7 @@ export function HappeningPanel({ happening, player, actor, onActor, onMoment, on
       <details>
         <summary>{t('happeningAbout')}</summary>
         {happening.notes.map((note, i) => <p key={i}>{note}</p>)}
+        {relief !== null && <p>{t('happeningRelief', { source: relief })}</p>}
         {!happening.checked && <p>{t('happeningDraft')}</p>}
         <h4>{t('warSources')}</h4>
         <ul>

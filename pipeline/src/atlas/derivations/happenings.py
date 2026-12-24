@@ -10,6 +10,7 @@ Julian day number of that day, from which web/src/happenings/time.ts writes the 
 
 from __future__ import annotations
 
+import itertools
 import json
 import math
 import re
@@ -22,7 +23,8 @@ from pydantic import BeforeValidator, Field, ValidationError, model_validator
 
 from atlas.catalogue import Uncertainty, VectorSet, build_catalogue, write_vectors
 from atlas.derivations.city import place
-from atlas.handwritten import Id, Point, Source, Strict, Text, missing_articles
+from atlas.handwritten import Id, Source, Strict, Text, missing_articles
+from atlas.handwritten import Point as PointInRange
 from atlas.paths import REPO, data_dir
 from atlas.sources import SourceRecord, publication_blockers
 
@@ -39,6 +41,8 @@ UNCERTAINTY = "Times and places between the known moments are a sketch. Each sto
 ATTRIBUTION = "Battles, events and voyages by Atlas at hand (CC BY-SA 4.0)"
 
 DAY = 1440
+# The reader in C takes a second for the largest battle, and the one in Python half a minute.
+READER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 # 15 October 1582, the first day of the Gregorian calendar. Earlier dates are Julian, as historians write them.
 GREGORIAN = 2299161
 WRITTEN = re.compile(r"(-?)(\d{1,4})-(\d{2})-(\d{2})(?:T([01]\d|2[0-3]):([0-5]\d))?")
@@ -76,7 +80,15 @@ def _minute(value: object) -> int:
     return number * DAY + int(match[5] or 0) * 60 + int(match[6] or 0)
 
 
+def _wrapped(point: object) -> object:
+    """A point whose longitude ran on past 180 degrees, as that of a fleet that crosses the date line does."""
+    if isinstance(point, list | tuple) and len(point) == 2 and isinstance(point[0], int | float) and 180 < abs(point[0]) <= 360:
+        return [round(point[0] - math.copysign(360, point[0]), 6), point[1]]
+    return point
+
+
 Time = Annotated[int, BeforeValidator(_minute)]
+Point = Annotated[PointInRange, BeforeValidator(_wrapped)]
 Kind = Literal["battle", "siege", "sea-battle", "event", "voyage"]
 Ink = Literal["blue", "red", "purple", "orange", "green", "teal", "brown", "magenta", "gold", "slate", "navy", "olive", "none"]
 # How each type is drawn, and how wide and deep it is in metres where its track does not say. web/src/happenings/actorLayer.ts draws them.
@@ -121,7 +133,8 @@ class UnitPoint(Strict):
     facing: float | None = None
     frontage_m: Metres | None = None
     depth_m: Metres | None = None
-    state: State = "formed"
+    # It carries on until a later point changes it, but moving ends with its stretch.
+    state: State | None = None
     strength: int | None = None
     note: Text | None = None
     side: Id | None = None
@@ -136,7 +149,8 @@ class Unit(Strict):
     type: str
     echelon: str | None = None
     strength: int | None = None
-    commander: str | None = None
+    # One of the people of the same file.
+    commander: Id | None = None
     track: Annotated[list[UnitPoint], Field(min_length=1)]
 
 
@@ -175,7 +189,8 @@ class Person(Strict):
 class Moment(Strict):
     t: Time
     title: Text
-    view: View
+    # Without one the map stays where the moment before had it.
+    view: View | None = None
     body: Annotated[list[Text], Field(min_length=1)]
     facts: list[tuple[Text, Text]] = []
     # What no source tells, or where they disagree.
@@ -219,8 +234,8 @@ class Happening(Strict):
         wrong = []
         if self.start >= self.end:
             wrong.append("it must begin before it ends")
-        sides, units = [s.id for s in self.sides], [u.id for u in self.units]
-        ids = [*units, *(p.id for p in self.people)]
+        sides, units, people = [s.id for s in self.sides], [u.id for u in self.units], [p.id for p in self.people]
+        ids = [*units, *people]
         wrong += [f"{id} is used twice" for id in {i for i in [*ids] if ids.count(i) > 1} | {i for i in sides if sides.count(i) > 1}]
         for who in [*self.units, *self.people]:
             times = [p.t for p in who.track]
@@ -228,6 +243,7 @@ class Happening(Strict):
             wrong += [f"{who.id}: its track is not in the order of time"] if any(a >= b for a, b in zip(times, times[1:])) else []
         for unit in self.units:
             wrong += [f"{unit.id}: no type {unit.type}"] if unit.type not in TYPES else []
+            wrong += [f"{unit.id}: no person {unit.commander}"] if unit.commander not in (None, *people) else []
             wrong += [f"{unit.id}: no side {p.side}" for p in unit.track if p.side is not None and p.side not in sides]
         wrong += [f"{person.id}: no unit {p.with_}" for person in self.people for p in person.track if p.with_ is not None and p.with_ not in units]
         times = [m.t for m in self.moments]
@@ -243,7 +259,7 @@ class Happening(Strict):
 def read(path: Path) -> tuple[Happening | None, list[str]]:
     """The happening of a file, or what is wrong with it."""
     try:
-        found = Happening.model_validate(yaml.safe_load(path.read_text()))
+        found = Happening.model_validate(yaml.load(path.read_text(), READER))
     except ValidationError as error:
         return None, [f"{path.name}: {'.'.join(map(str, e['loc']))}: {e['msg']}" for e in error.errors()]
     return found, [] if found.id == path.stem else [f"{path.name}: its id is {found.id}, and the file must be named after it"]
@@ -269,15 +285,21 @@ def strangers(one: Happening) -> list[str]:
     if one.war is not None:
         # A war's file begins with its year, as in bce0049-caesars-civil-war.yaml.
         files = [path for path in WARS.glob(f"*-{one.war}.yaml") if re.fullmatch(r"(bce)?\d{4}-" + re.escape(one.war), path.stem)]
-        steps = len(yaml.safe_load(files[0].read_text()).get("steps") or []) if files else 0
+        steps = _steps(files[0].read_text()) if files else 0
         if one.step is not None and one.step > steps:
             faults.append(f"{one.id}: World at War has no step {one.step} of {one.war}")
     faults += [f"{one.id}: World at War has no commander {id}" for id in commanders(one) if not (COMMANDERS / f"{id}.yaml").exists()]
     return faults
 
 
+def _steps(war: str) -> int:
+    """The number of steps in a war's file. Its YAML has notes that Python's reader takes for something else, so the lines are counted."""
+    lines = war.partition("\nsteps:")[2].splitlines()[1:]
+    return sum(line.startswith("  - ") for line in itertools.takewhile(lambda line: not re.match(r"[a-z]", line), lines))
+
+
 def commanders(one: Happening) -> list[str]:
-    return list(dict.fromkeys(who.commander for who in [*one.people, *one.units] if who.commander))
+    return list(dict.fromkeys(person.commander for person in one.people if person.commander))
 
 
 def likely_doubles(found: list[Happening]) -> list[str]:
@@ -301,18 +323,28 @@ def _some(**fields: object) -> dict:
     return {key: value for key, value in fields.items() if value not in (None, [], ())}
 
 
+def _states(track: list[UnitPoint]) -> list[str]:
+    """The state at each point of a track. One that came back after it had gone is formed again."""
+    states = []
+    for point in track:
+        before = states[-1] if states else "formed"
+        states.append(point.state or ("formed" if before in ("moving", "gone") else before))
+    return states
+
+
 def written(one: Happening) -> dict:
     """A happening as the map reads it."""
     day = one.start // DAY
     since = day * DAY
-    unit_point = lambda p: _some(m=p.t - since, at=p.at, facing=p.facing, width=p.frontage_m, depth=p.depth_m,
-                                 state=None if p.state == "formed" else p.state, strength=p.strength, note=p.note, side=p.side)
+    unit_point = lambda p, state: _some(m=p.t - since, at=p.at, facing=p.facing, width=p.frontage_m, depth=p.depth_m,
+                                        state=None if state == "formed" else state, strength=p.strength, note=p.note, side=p.side)
+    views = list(itertools.accumulate((m.view for m in one.moments), lambda before, view: view or before, initial=one.view))[1:]
     return {
         **entry(one), "day": day, "from": one.start - since, "until": one.end - since, "clock": one.clock, "view": _view(one.view),
         "sides": [{"id": s.id, "name": s.name, "ink": s.ink} for s in one.sides],
         "units": [{
-            **_some(id=u.id, side=u.side, name=u.name, short=u.short, type=u.type, echelon=u.echelon, strength=u.strength),
-            "looks": TYPES[u.type][0], "size": TYPES[u.type][1:], **({} if u.named else {"named": False}), "track": [unit_point(p) for p in u.track],
+            **_some(id=u.id, side=u.side, name=u.name, short=u.short, type=u.type, echelon=u.echelon, strength=u.strength, commander=u.commander),
+            "looks": TYPES[u.type][0], "size": TYPES[u.type][1:], **({} if u.named else {"named": False}), "track": [unit_point(p, state) for p, state in zip(u.track, _states(u.track))],
         } for u in one.units],
         "people": [{
             **_some(id=p.id, side=p.side, name=p.name, role=p.role, commander=p.commander),
@@ -320,7 +352,7 @@ def written(one: Happening) -> dict:
             "events": [_some(m=e.t - since, kind=e.kind, text=e.text, at=e.at) for e in p.events],
         } for p in one.people],
         "places": [_some(name=p.name, at=p.at, text=p.text) for p in one.places],
-        "moments": [_some(m=m.t - since, title=m.title, view=_view(m.view), body=m.body, facts=m.facts, doubt=m.doubt) for m in one.moments],
+        "moments": [_some(m=m.t - since, title=m.title, view=_view(view), body=m.body, facts=m.facts, doubt=m.doubt) for m, view in zip(one.moments, views)],
         "notes": one.notes, "sources": [_some(title=s.title, url=s.url) for s in one.sources],
     }
 

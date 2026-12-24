@@ -25,11 +25,13 @@ test.beforeEach(async ({ page }) => {
     const path = new URL(route.request().url()).pathname.replace('/data/gl-case/', '');
     if (path === 'happenings/index.json') return route.fulfill({ json: [{ ...entry, moments: 2 }] });
     if (path === 'happenings/a-meeting.json') return route.fulfill({ json: story });
+    if (path === 'battlefields/index.json') return route.fulfill({ json: {} });
     if (!existsSync(file(path))) return route.fulfill({ status: 404 });
     if (path === 'catalogue.json') {
       const catalogue = JSON.parse(readFileSync(file(path), 'utf8'));
       const names = catalogue.vectors.find(({ layer }: { layer: string }) => layer === 'names');
       catalogue.vectors.push({ ...names, id: 'happenings', layer: 'happenings', title: 'Happenings', index: 'happenings/index.json', first_year: 100, last_year: 100 });
+      catalogue.vectors.unshift({ ...names, id: 'battlefields', layer: 'happenings', title: 'Battlefields', index: 'battlefields/index.json', first_year: 100, last_year: 100 });
       return route.fulfill({ json: catalogue });
     }
     const type = path.endsWith('.json') ? 'application/json' : path.endsWith('.webp') ? 'image/webp' : 'application/octet-stream';
@@ -69,10 +71,38 @@ test('a story opens from its city, plays, and closes again', async ({ page }) =>
   expect(problems).toEqual([]);
 });
 
+test('a battle has its ground, and the camera goes back up from it', async ({ page }) => {
+  test.slow();
+  const problems: string[] = [];
+  page.on('pageerror', (error) => problems.push(error.message));
+  const middle = [4.41, 50.68];
+  const ground = {
+    center: middle, box: [[-3000, -2000], [3000, 2000]], ground: 'stubble', interval: 5, contours: [], relief: 'made up',
+    areas: [{ kind: 'woods', rings: [[-900, -900, 900, -900, 900, 900, -900, 900]] }], features: [{ kind: 'road', name: 'The road', lines: [[-3000, 0, 3000, 0]] }],
+  };
+  const near = { at: middle, height: 2500, tilt: 0, heading: 0 };
+  const battle = { ...story, id: 'a-battle', kind: 'battle', city: undefined, at: middle, view: near, moments: story.moments.map((moment) => ({ ...moment, view: near })) };
+  await page.route('**/happenings/index.json', (route) => route.fulfill({ json: [{ ...entry, id: 'a-battle', kind: 'battle', city: undefined, at: middle, moments: 2 }] }));
+  await page.route('**/happenings/a-battle.json', (route) => route.fulfill({ json: battle }));
+  await page.route('**/battlefields/index.json', (route) => route.fulfill({ json: { 'a-battle': { center: ground.center, box: ground.box } } }));
+  await page.route('**/battlefields/a-battle.json', (route) => route.fulfill({ json: ground }));
+  await page.goto('/?r=gl-case&happening=a-battle&step=1');
+  await expect.poll(() => Number(new URL(page.url()).searchParams.get('h') ?? Infinity), { timeout: 20_000 }).toBeLessThan(3000);
+  // The middle of the map is a wood, and the canvas holds it.
+  const green = () => page.locator('canvas.ground').evaluate((canvas: HTMLCanvasElement) => {
+    const [r, g, b, a] = canvas.getContext('2d')!.getImageData(canvas.width / 2 + 60, canvas.height / 2 + 60, 1, 1).data;
+    return a! > 200 && g! > r! && g! > b!;
+  });
+  await expect.poll(green, { timeout: 20_000 }).toBe(true);
+  await page.getByTestId('happening').getByRole('button', { name: 'Back to the map' }).click();
+  await expect.poll(() => Number(new URL(page.url()).searchParams.get('h'))).toBeGreaterThanOrEqual(59_999);
+  expect(problems).toEqual([]);
+});
+
 test('a link opens a story at its moment', async ({ page }) => {
   test.slow();
   await page.goto('/?r=gl-case&happening=a-meeting&step=2');
   await expect(page.getByTestId('happening').getByRole('heading', { name: 'The meeting' })).toBeVisible();
   await expect(page.getByTestId('player').locator('.time')).toContainText('12:00');
-  await expect.poll(() => Number(new URL(page.url()).searchParams.get('h'))).toBeLessThan(1000);
+  await expect.poll(() => Number(new URL(page.url()).searchParams.get('h') ?? Infinity), { timeout: 20_000 }).toBeLessThan(1000);
 });

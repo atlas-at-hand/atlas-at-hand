@@ -437,7 +437,8 @@ export class ActorLayer {
   }
 }
 
-const initials = (name: string) => name.split(/\s+/).filter((word) => /^\p{Lu}/u.test(word)).map((word) => word[0]).filter((_, i, all) => i === 0 || i === all.length - 1).join('');
+/** The first and the last capital of a name, as those of d'Erlon and of Horatio, Viscount Nelson. */
+const initials = (name: string) => name.split(/\s+/).map((word) => word.match(/\p{Lu}/u)?.[0]).filter((letter) => letter !== undefined).filter((_, i, all) => i === 0 || i === all.length - 1).join('');
 
 /** Shapes in a box from -1 to 1, with the front at the top. */
 const HULLS = {

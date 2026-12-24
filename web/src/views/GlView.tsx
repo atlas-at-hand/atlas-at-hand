@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { dataUrl } from '../data/catalogue';
 import { type CityScene, GlobeMap, type GridLayer } from '../gl/map';
 import { CLOSED_IN_CITY } from '../gl/phone';
@@ -11,6 +11,8 @@ import { t } from '../i18n';
 import type { Step, War } from '../wars/wars';
 import { CameraButtons } from './CameraButtons';
 import { ActorLayer } from '../happenings/actorLayer';
+import type { Battlefield } from '../data/happenings';
+import { FieldLayer } from '../happenings/field/fieldLayer';
 import type { Player } from '../happenings/player';
 import { useTheme } from '../state/theme';
 import { PlayerBar } from './PlayerBar';
@@ -74,7 +76,7 @@ interface Props {
   /** The step of a war to show, and the number of the marker whose text is open. */
   story?: { war: War; step: Step; marker: number | null; onMarker: (marker: number | null) => void } | null;
   /** The happening to play, and who of it is chosen. */
-  acted?: { player: Player; actor: string | null; onActor: (id: string | null) => void; onMoment: (moment: number) => void } | null;
+  acted?: { player: Player; battlefield: Battlefield | null; actor: string | null; onActor: (id: string | null) => void; onMoment: (moment: number) => void } | null;
   /** Shown in a corner, such as the date in a compare view. */
   label?: string;
   /** Whether this map tells the reader about the page itself. Of two maps, one does. */
@@ -91,6 +93,7 @@ export function GlView(props: Props) {
   const container = useRef<HTMLDivElement>(null);
   const labels = useRef<HTMLCanvasElement>(null);
   const nameLayer = useRef<NameLayer | null>(null);
+  const ground = useRef<HTMLCanvasElement>(null);
   const actors = useRef<HTMLCanvasElement>(null);
   const actorLayer = useRef<ActorLayer | null>(null);
   const dark = useTheme() === 'dark';
@@ -99,6 +102,8 @@ export function GlView(props: Props) {
   // Read the latest values inside map callbacks without recreating the map.
   const latest = useRef(props);
   latest.current = props;
+  /** The camera that the map was last given. */
+  const given = useRef<Camera | null>(null);
 
   useEffect(() => {
     // A canvas keeps its graphics context for life, so each map gets a new one.
@@ -133,6 +138,9 @@ export function GlView(props: Props) {
       fail(cause);
       return () => canvas.remove();
     }
+    // Before the link knows the map, so that a flight that begins at once is not cut short by the camera it began at.
+    given.current = latest.current.camera;
+    created.setCamera(given.current);
     const unlink = link.add(created);
     maps.add(created);
     setMap(created);
@@ -146,7 +154,11 @@ export function GlView(props: Props) {
     };
   }, [release, link]);
 
-  useEffect(() => map?.setCamera(camera), [map, camera]);
+  useEffect(() => {
+    if (camera === given.current) return;
+    given.current = camera;
+    map?.setCamera(camera);
+  }, [map, camera]);
   useEffect(() => map?.setProjection(mode), [map, mode]);
   useEffect(() => {
     setError(null);
@@ -168,6 +180,12 @@ export function GlView(props: Props) {
   useEffect(() => nameLayer.current?.showCity(cityNames), [map, cityNames]);
   const player = acted?.player ?? null;
   const actor = acted?.actor ?? null;
+  const battlefield = acted?.battlefield ?? null;
+  useEffect(() => {
+    if (!map || !player || !battlefield) return;
+    const layer = new FieldLayer(ground.current!, map, player, battlefield.field, battlefield.relief);
+    return () => layer.destroy();
+  }, [map, player, battlefield]);
   useEffect(() => {
     if (!map || !player) return;
     const layer = (actorLayer.current = new ActorLayer(actors.current!, map, player, dark, latest.current.acted?.actor ?? null));
@@ -185,6 +203,7 @@ export function GlView(props: Props) {
     <div className="map-frame">
       <div ref={container} className="gl-view" data-testid={testId ?? 'gl-view'} />
       {/* The inspector and the text view tell the same names. */}
+      <canvas ref={ground} className="ground" aria-hidden="true" />
       <canvas ref={labels} className="names" aria-hidden="true" />
       <canvas ref={actors} className="actors" aria-hidden="true" />
       {map && story && (
@@ -207,7 +226,7 @@ export function GlView(props: Props) {
         </p>
       )}
       {notes && CLOSED_IN_CITY && <ClosedNote />}
-      {credits.length > 0 && <Credits credits={credits} />}
+      {credits.length > 0 && <Credits credits={credits} folds={acted != null} />}
     </div>
   );
 }
@@ -231,10 +250,18 @@ function ClosedNote() {
 }
 
 /** In the corner of the map. A phone has no room for them, so there a button opens them. */
-function Credits({ credits }: { credits: string[] }) {
+const NARROW = window.matchMedia('(max-width: 700px)');
+const onNarrow = (changed: () => void) => {
+  NARROW.addEventListener('change', changed);
+  return () => NARROW.removeEventListener('change', changed);
+};
+
+/** They are long, so on a phone and over a story a button in the corner opens them. */
+function Credits({ credits, folds }: { credits: string[]; folds: boolean }) {
+  const narrow = useSyncExternalStore(onNarrow, () => NARROW.matches);
   const [open, setOpen] = useState(false);
   return (
-    <div className={open ? 'credits open' : 'credits'}>
+    <div className={`credits${folds || narrow ? ' folds' : ''}${open ? ' open' : ''}`}>
       <button type="button" aria-expanded={open} aria-label={t('credits')} onClick={() => setOpen(!open)}>{open ? '×' : 'i'}</button>
       <p>{credits.join('; ')}</p>
     </div>

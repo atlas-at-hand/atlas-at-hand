@@ -20,11 +20,11 @@ import { useObservations } from './data/observations';
 import { activeVectors, EARLY_PEOPLES, type Moment, useNames, useNameScene, usePeoples, usePolities, useRegionScene, useTimeline } from './data/vectors';
 import { useFile, useFiles } from './data/files';
 import { covers, roadsOf, useRoads, useRoadScenes, useRoutes } from './data/roads';
-import { cameraFor, loadHappening, useHappenings } from './data/happenings';
+import { type Battlefield, cameraFor, loadField, loadHappening, openField, useHappenings } from './data/happenings';
 import { isOfWars, loadStep, showsPage, useMoment, useStory } from './data/wars';
 import { Player } from './happenings/player';
 import { dayAt } from './happenings/time';
-import { fitBox, focal, limitCamera, type View } from './gl/view';
+import { fitBox, focal, limitCamera, MIN_VIEW_HEIGHT, setOpenGround, type View } from './gl/view';
 import { type NameFile, zoomOf } from './names/names';
 import { isEarly, type Peoples } from './regions/peoples';
 import { endOf, shows, type Timeline, yearOf } from './regions/timeline';
@@ -108,7 +108,12 @@ export function App() {
   const compareGround = useGround(catalogue, state, state.compareYear);
   const layers = useMemo(() => gridLayers(state.release, active, ground), [state.release, active, ground]);
   const compareLayers = useMemo(() => gridLayers(state.release, compareActive ?? [], compareGround), [state.release, compareActive, compareGround]);
-  const [link] = useState(() => new CameraLink());
+  const [link] = useState(() => {
+    // A link into a battle may look at it from close by, before the atlas knows where its ground ends.
+    const { story, camera } = store.get();
+    if (story?.kind === 'happening' && !cityUnder(camera)) setOpenGround({ lon: camera.lon, lat: camera.lat, reach: 300_000 });
+    return new CameraLink();
+  });
   // The inspector lists those near its point, so they load when there is one.
   const observationSets = useMemo(
     () => (state.inspect && state.layers.includes('coastline') ? (catalogue?.observations ?? []).filter((o) => o.layer === 'coastline') : []),
@@ -136,7 +141,9 @@ export function App() {
   const citySets = useMemo(() => (state.layers.includes('cities') ? catalogue?.vectors?.filter((set) => set.layer === 'cities') ?? [] : []), [catalogue, state.layers]);
   const cityChoices = useMemo(() => CITIES.flatMap((city) => citySets.filter(({ id }) => id === city.id)
     .map(({ id, title }): CityChoice => ({ id, name: title, about: t(`cityEnterText.${city.id}`) }))), [citySets]);
-  const under = cityUnder(state.camera);
+  // The ground of the battle on show, which takes the place of a city there.
+  const [battlefield, setBattlefield] = useState<(Battlefield & { id: string }) | null>(null);
+  const under = battlefield ? null : cityUnder(state.camera);
   const citySet = citySets.find(({ id }) => id === under?.id);
   const nearest = nearestCity(state.camera, citySets.map(({ id }) => id));
   const nearestSet = citySets.find(({ id }) => id === nearest?.id);
@@ -150,13 +157,45 @@ export function App() {
   const named = useMemo(() => naming && cityNames(naming, state.year, landmark), [naming, state.year, landmark]);
   const comparedNames = useMemo(() => (naming && state.compareYear !== null ? cityNames(naming, state.compareYear, landmark) : null), [naming, state.compareYear, landmark]);
   const story = state.layers.includes('wars') && warSet && state.story && isOfWars(state.story) ? state.story : null;
-  const happeningSet = catalogue?.vectors?.find((set) => set.layer === 'happenings' && state.layers.includes('happenings'));
+  const happeningSet = catalogue?.vectors?.find((set) => set.id === 'happenings' && state.layers.includes('happenings'));
+  const fieldSet = catalogue?.vectors?.find((set) => set.id === 'battlefields');
   const played = happeningSet && state.story?.kind === 'happening' ? state.story : null;
   const { entries: happenings, happening } = useHappenings(state.release, happeningSet, played?.id ?? null, failed);
   // Its first moment is the one of the link. From then on the clock leads, and the link follows.
   const player = useMemo(() => happening && new Player(happening, store.get().story?.step ?? 0), [happening]);
   useEffect(() => () => player?.pause(), [player]);
   const [actor, setActor] = useState<string | null>(null);
+  // The happening whose ground, if it has one, lets the camera close.
+  const [readyFor, setReadyFor] = useState<string | null>(null);
+  const playedId = played?.id ?? null;
+  useEffect(() => {
+    if (playedId === null || !catalogue) return;
+    let current = true;
+    void (async () => {
+      const ground = await openField(state.release, fieldSet, playedId);
+      if (!current) return;
+      setReadyFor(playedId);
+      const loaded = ground && fieldSet ? await loadField(state.release, fieldSet, playedId) : null;
+      if (current) setBattlefield(loaded && { ...loaded, id: playedId });
+    })().catch((error) => current && failed(error));
+    return () => {
+      current = false;
+      setBattlefield(null);
+      setReadyFor(null);
+    };
+  }, [playedId, catalogue, fieldSet, state.release, failed]);
+  useEffect(() => {
+    if (!battlefield) return;
+    return () => {
+      const { story: next, camera } = store.get();
+      // The next story opens ground of its own.
+      if (next?.kind === 'happening') return;
+      if (cityUnder(camera)) return setOpenGround(null);
+      // Without the battlefield there is nothing to see so close by.
+      link.fly(() => ({ ...camera, height: Math.max(camera.height, MIN_VIEW_HEIGHT) }));
+      window.setTimeout(() => store.get().story?.kind !== 'happening' && setOpenGround(null), 3_000);
+    };
+  }, [battlefield, link]);
   const following = useRef(actor);
   following.current = actor;
   useEffect(() => setActor(null), [player]);
@@ -295,7 +334,7 @@ export function App() {
       const turn = ++opening.current;
       if (!happeningSet) return;
       try {
-        const { day, moments } = await loadHappening(state.release, happeningSet, next.id);
+        const [{ day, moments }] = await Promise.all([loadHappening(state.release, happeningSet, next.id), openField(state.release, fieldSet, next.id)]);
         if (turn !== opening.current) return;
         const { m, view: shown } = moments[Math.min(next.step ?? 0, moments.length - 1)]!;
         if (store.get().mode === 'text') store.setMode('globe');
@@ -321,13 +360,13 @@ export function App() {
     } catch (error) {
       failed(error);
     }
-  }, [index, state.release, happeningSet, link, flyTo, failed]);
+  }, [index, state.release, happeningSet, fieldSet, link, flyTo, failed]);
   const placeless = useRef(openedWithoutPlace);
   useEffect(() => {
-    if (!placeless.current || !player) return;
+    if (!placeless.current || !player || readyFor !== player.happening.id) return;
     placeless.current = false;
     lookAt(player.moment);
-  }, [player, lookAt]);
+  }, [player, readyFor, lookAt]);
   useEffect(() => {
     const place = step?.view ?? (story?.kind === 'country' && onPage ? index?.countries[story.id] : null);
     if (!placeless.current || !place) return;
@@ -347,7 +386,7 @@ export function App() {
     const year = second ? state.compareYear! : state.year;
     const under = second ? compareGround : ground;
     const shown = [...(under ? [under] : []), ...(second ? compareActive! : active)].map((a) => a.product);
-    const mapped = [...shown, ...listed.filter((v) => covers(v, year)), ...(citySet ? [citySet] : []), ...(happening && happeningSet ? [happeningSet] : [])];
+    const mapped = [...shown, ...listed.filter((v) => covers(v, year)), ...(citySet ? [citySet] : []), ...(happening && happeningSet ? [happeningSet] : []), ...(battlefield && fieldSet ? [fieldSet] : [])];
     const { scene, loading } = second ? compareRegions : regions;
     const roadsLoading = roadSets.some((set, i) => covers(set, year) && roadIndexes[i] === null);
     const credits = new Set(mapped.flatMap((a) => a.attribution.split('; ')));
@@ -359,7 +398,8 @@ export function App() {
         layers={second ? compareLayers : layers}
         regions={scene}
         roads={second ? compareRoads : roads}
-        names={second ? compareNames : mapNames}
+        // Close to a battlefield its own names count, and the state's would lie right over them.
+        names={battlefield && state.camera.height < MIN_VIEW_HEIGHT ? null : second ? compareNames : mapNames}
         cityNames={second ? comparedNames : named}
         city={nearestSet ? { id: nearestSet.id, url: dataUrl(state.release, nearestSet.index), year, landmark } : null}
         waiting={status === 'loading' || ((loading || roadsLoading || (story !== null && !onPage && war === null) || (played !== null && happening === null)) && vectorError === null)}
@@ -372,7 +412,7 @@ export function App() {
         }}
         credits={[...credits]}
         story={!second && war && step ? { war, step, marker, onMarker: setMarker } : null}
-        acted={!second && player ? { player, actor, onActor: setActor, onMoment: goToMoment } : null}
+        acted={!second && player ? { player, battlefield, actor, onActor: setActor, onMoment: goToMoment } : null}
         label={label}
         notes={!second}
         testId={second ? 'gl-view-compare' : 'gl-view'}
@@ -426,6 +466,7 @@ export function App() {
           <HappeningPanel
             happening={player.happening}
             player={player}
+            relief={battlefield?.field.relief ?? null}
             actor={actor}
             onActor={setActor}
             onMoment={goToMoment}

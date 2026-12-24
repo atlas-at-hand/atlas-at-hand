@@ -1,0 +1,629 @@
+id: cannae-216bce
+name: Battle of Cannae
+kind: battle
+summary: >-
+  Hannibal, with about half as many foot soldiers, surrounds the largest army Rome has ever put into the field and destroys it in one day.
+checked: true
+war: second-punic-war
+step: 5
+start: "-216-08-02T04:15"
+end: "-216-08-02T20:00"
+view: { center: [16.178, 41.312], size_km: [11, 8.5] }
+sides:
+  - { id: romans, name: Roman army and its allies, ink: red, polities: [roman-empire] }
+  - { id: carthaginians, name: Hannibal's army, ink: purple, polities: [carthage, cisalpine-gauls] }
+units:
+  - id: roman-horse
+    side: romans
+    name: "Roman cavalry"
+    short: "Roman horse"
+    type: cavalry
+    echelon: brigade
+    strength: 2400
+    commander: paullus
+    track:
+      - { t: "-216-08-02T04:15", at: [16.15955, 41.33226], facing: 120, frontage_m: 60, depth_m: 60, state: formed, note: "In the larger camp, on the left bank, with two thirds of the army (Polybius 3.110.8); the bank as Kromayer places it." }
+      - { t: "-216-08-02T04:50", at: [16.15955, 41.33226], facing: 120, frontage_m: 60, depth_m: 60, state: moving, note: "Out of the camp just after sunrise, Varro commanding this day (Polybius 3.113.1)." }
+      - { t: "-216-08-02T05:10", at: [16.17, 41.324], facing: 140, frontage_m: 40, depth_m: 120, state: moving, note: "Across the river to the bank of the smaller camp (Polybius 3.113.2); where they crossed is a guess." }
+      - { t: "-216-08-02T05:25", at: [16.179, 41.318], facing: 170, frontage_m: 40, depth_m: 120, state: moving }
+      - { t: "-216-08-02T05:45", at: [16.17815, 41.31263], facing: 197, frontage_m: 360, depth_m: 40, state: formed, note: "The Roman citizen horse, on the right by the river, Paullus commanding (Polybius 3.113.3, 3.114.5-6)." }
+      - { t: "-216-08-02T07:00", at: [16.17815, 41.31263], facing: 197, frontage_m: 360, depth_m: 40, state: formed }
+      - { t: "-216-08-02T07:30", at: [16.17815, 41.31263], facing: 197, frontage_m: 360, depth_m: 40, state: moving }
+      - { t: "-216-08-02T07:40", at: [16.17763, 41.31134], facing: 197, frontage_m: 360, depth_m: 40, state: engaged, note: "Against the Spanish and Celtic horse, between the river and the foot: no room to wheel, the riders dismount and fight man to man (Polybius 3.115.2-3; Livy 22.47.2-3)." }
+      - { t: "-216-08-02T08:20", at: [16.17682, 41.3118], facing: 197, frontage_m: 300, depth_m: 50, state: routed, note: "'Fierce but short' (Livy 22.47.3): the Roman horse is repulsed, most cut down; the rest are driven along the river (Polybius 3.115.4)." }
+      - { t: "-216-08-02T08:40", at: [16.17411, 41.31281], facing: 197, frontage_m: 200, depth_m: 60, state: destroyed, note: "Cut down along the river (Polybius 3.115.4)." }
+  - id: legions-right
+    side: romans
+    name: "Legions of the right (two)"
+    short: "Legions"
+    type: infantry
+    echelon: division
+    strength: 7000
+    track:
+      - { t: "-216-08-02T04:15", at: [16.16063, 41.33334], facing: 120, frontage_m: 60, depth_m: 60, state: formed, note: "In the larger camp, on the left bank, with two thirds of the army (Polybius 3.110.8); the bank as Kromayer places it." }
+      - { t: "-216-08-02T04:59", at: [16.16063, 41.33334], facing: 120, frontage_m: 60, depth_m: 60, state: moving, note: "Out of the camp just after sunrise, Varro commanding this day (Polybius 3.113.1)." }
+      - { t: "-216-08-02T05:19", at: [16.17, 41.324], facing: 140, frontage_m: 40, depth_m: 120, state: moving, note: "Across the river to the bank of the smaller camp (Polybius 3.113.2); where they crossed is a guess." }
+      - { t: "-216-08-02T05:34", at: [16.179, 41.318], facing: 170, frontage_m: 40, depth_m: 120, state: moving }
+      - { t: "-216-08-02T05:54", at: [16.18106, 41.31196], facing: 197, frontage_m: 150, depth_m: 140, state: formed, note: "The maniples closer together than usual, each 'many times deeper than broad' (Polybius 3.113.3); seven legions in the line, the eighth among the 10,000 left in the larger camp, as Kromayer and Goldsworthy think (forces.md)." }
+      - { t: "-216-08-02T07:00", at: [16.18106, 41.31196], facing: 197, frontage_m: 150, depth_m: 140, state: formed }
+      - { t: "-216-08-02T08:30", at: [16.18106, 41.31196], facing: 197, frontage_m: 150, depth_m: 140, state: moving, note: "The foot goes forward as the fight of the horse by the river ends (Livy 22.47.4)." }
+      - { t: "-216-08-02T09:00", at: [16.17759, 41.30339], facing: 197, frontage_m: 150, depth_m: 140, state: engaged, note: "Pressing on the Spaniards and Gauls." }
+      - { t: "-216-08-02T10:15", at: [16.17764, 41.30314], facing: 197, frontage_m: 141, depth_m: 140, state: engaged, note: "The Spaniards and Gauls give way under the weight of the legions; the line becomes level (Polybius 3.115.5; Livy 22.47.5-8)." }
+      - { t: "-216-08-02T11:30", at: [16.17763, 41.30258], facing: 197, frontage_m: 131, depth_m: 150, state: engaged, note: "Crowding in from the wings on the centre, the Romans follow the Gauls into the hollow of the crescent, the Africans now on both flanks (Polybius 3.115.6-8)." }
+      - { t: "-216-08-02T12:15", at: [16.17763, 41.30258], facing: 197, frontage_m: 131, depth_m: 150, state: engaged, note: "Attacked in front, on both flanks, and now in the rear by Hasdrubal's horse (Polybius 3.116.8)." }
+      - { t: "-216-08-02T14:00", at: [16.17858, 41.30199], facing: 197, frontage_m: 98, depth_m: 160, state: engaged, note: "Surrounded and pressed together; no longer in their ranks, they turn singly or in companies to face the enemy on every side (Polybius 3.115.12)." }
+      - { t: "-216-08-02T16:50", at: [16.17883, 41.30193], facing: 197, frontage_m: 90, depth_m: 160, state: destroyed, note: "Cut down where they stood (Polybius 3.116.9-11). Of the Romans, Livy has 7,000 escape to the smaller camp, 10,000 to the larger and 2,000 to Cannae (22.49.13); the dead 48,200 (Livy 22.49.15) or about 70,000 (Polybius 3.117.4)." }
+  - id: legions-right-centre
+    side: romans
+    name: "Legions (two)"
+    short: "Legions"
+    type: infantry
+    echelon: division
+    strength: 7000
+    track:
+      - { t: "-216-08-02T04:15", at: [16.1617, 41.33226], facing: 120, frontage_m: 60, depth_m: 60, state: formed, note: "In the larger camp, on the left bank, with two thirds of the army (Polybius 3.110.8); the bank as Kromayer places it." }
+      - { t: "-216-08-02T05:08", at: [16.1617, 41.33226], facing: 120, frontage_m: 60, depth_m: 60, state: moving, note: "Out of the camp just after sunrise, Varro commanding this day (Polybius 3.113.1)." }
+      - { t: "-216-08-02T05:28", at: [16.17, 41.324], facing: 140, frontage_m: 40, depth_m: 120, state: moving, note: "Across the river to the bank of the smaller camp (Polybius 3.113.2); where they crossed is a guess." }
+      - { t: "-216-08-02T05:43", at: [16.179, 41.318], facing: 170, frontage_m: 40, depth_m: 120, state: moving }
+      - { t: "-216-08-02T06:03", at: [16.18277, 41.31156], facing: 197, frontage_m: 150, depth_m: 140, state: formed, note: "The maniples closer together than usual, each 'many times deeper than broad' (Polybius 3.113.3); seven legions in the line, the eighth among the 10,000 left in the larger camp, as Kromayer and Goldsworthy think (forces.md)." }
+      - { t: "-216-08-02T07:00", at: [16.18277, 41.31156], facing: 197, frontage_m: 150, depth_m: 140, state: formed }
+      - { t: "-216-08-02T08:30", at: [16.18277, 41.31156], facing: 197, frontage_m: 150, depth_m: 140, state: moving, note: "The foot goes forward as the fight of the horse by the river ends (Livy 22.47.4)." }
+      - { t: "-216-08-02T09:00", at: [16.1793, 41.303], facing: 197, frontage_m: 150, depth_m: 140, state: engaged, note: "Pressing on the Spaniards and Gauls." }
+      - { t: "-216-08-02T10:15", at: [16.17925, 41.30277], facing: 197, frontage_m: 141, depth_m: 140, state: engaged, note: "The Spaniards and Gauls give way under the weight of the legions; the line becomes level (Polybius 3.115.5; Livy 22.47.5-8)." }
+      - { t: "-216-08-02T11:30", at: [16.17904, 41.30207], facing: 197, frontage_m: 131, depth_m: 150, state: engaged, note: "Crowding in from the wings on the centre, the Romans follow the Gauls into the hollow of the crescent, the Africans now on both flanks (Polybius 3.115.6-8)." }
+      - { t: "-216-08-02T12:15", at: [16.17904, 41.30207], facing: 197, frontage_m: 131, depth_m: 150, state: engaged, note: "Attacked in front, on both flanks, and now in the rear by Hasdrubal's horse (Polybius 3.116.8)." }
+      - { t: "-216-08-02T14:00", at: [16.17969, 41.30173], facing: 197, frontage_m: 98, depth_m: 160, state: engaged, note: "Surrounded and pressed together; no longer in their ranks, they turn singly or in companies to face the enemy on every side (Polybius 3.115.12)." }
+      - { t: "-216-08-02T16:50", at: [16.17986, 41.30169], facing: 197, frontage_m: 90, depth_m: 160, state: destroyed, note: "Cut down where they stood (Polybius 3.116.9-11). Of the Romans, Livy has 7,000 escape to the smaller camp, 10,000 to the larger and 2,000 to Cannae (22.49.13); the dead 48,200 (Livy 22.49.15) or about 70,000 (Polybius 3.117.4)." }
+  - id: legions-centre
+    side: romans
+    name: "Legions of the centre (three)"
+    short: "Legions"
+    type: infantry
+    echelon: division
+    strength: 10600
+    commander: servilius
+    track:
+      - { t: "-216-08-02T04:15", at: [16.16277, 41.33334], facing: 120, frontage_m: 60, depth_m: 60, state: formed, note: "In the larger camp, on the left bank, with two thirds of the army (Polybius 3.110.8); the bank as Kromayer places it." }
+      - { t: "-216-08-02T05:17", at: [16.16277, 41.33334], facing: 120, frontage_m: 60, depth_m: 60, state: moving, note: "Out of the camp just after sunrise, Varro commanding this day (Polybius 3.113.1)." }
+      - { t: "-216-08-02T05:37", at: [16.17, 41.324], facing: 140, frontage_m: 40, depth_m: 120, state: moving, note: "Across the river to the bank of the smaller camp (Polybius 3.113.2); where they crossed is a guess." }
+      - { t: "-216-08-02T05:52", at: [16.179, 41.318], facing: 170, frontage_m: 40, depth_m: 120, state: moving }
+      - { t: "-216-08-02T06:12", at: [16.1849, 41.31107], facing: 197, frontage_m: 225, depth_m: 140, state: formed, note: "The maniples closer together than usual, each 'many times deeper than broad' (Polybius 3.113.3); seven legions in the line, the eighth among the 10,000 left in the larger camp, as Kromayer and Goldsworthy think (forces.md)." }
+      - { t: "-216-08-02T07:00", at: [16.1849, 41.31107], facing: 197, frontage_m: 225, depth_m: 140, state: formed }
+      - { t: "-216-08-02T08:30", at: [16.1849, 41.31107], facing: 197, frontage_m: 225, depth_m: 140, state: moving, note: "The foot goes forward as the fight of the horse by the river ends (Livy 22.47.4)." }
+      - { t: "-216-08-02T09:00", at: [16.1817, 41.30315], facing: 197, frontage_m: 225, depth_m: 140, state: engaged, note: "The centre meets the bulge of the crescent first (Polybius 3.115.7)." }
+      - { t: "-216-08-02T10:15", at: [16.18125, 41.30231], facing: 197, frontage_m: 212, depth_m: 140, state: engaged, note: "The Spaniards and Gauls give way under the weight of the legions; the line becomes level (Polybius 3.115.5; Livy 22.47.5-8)." }
+      - { t: "-216-08-02T11:30", at: [16.18065, 41.30104], facing: 197, frontage_m: 196, depth_m: 150, state: engaged, note: "Crowding in from the wings on the centre, the Romans follow the Gauls into the hollow of the crescent, the Africans now on both flanks (Polybius 3.115.6-8)." }
+      - { t: "-216-08-02T12:15", at: [16.18065, 41.30104], facing: 197, frontage_m: 196, depth_m: 150, state: engaged, note: "Attacked in front, on both flanks, and now in the rear by Hasdrubal's horse (Polybius 3.116.8)." }
+      - { t: "-216-08-02T14:00", at: [16.18108, 41.30141], facing: 197, frontage_m: 146, depth_m: 160, state: engaged, note: "Surrounded and pressed together; no longer in their ranks, they turn singly or in companies to face the enemy on every side (Polybius 3.115.12)." }
+      - { t: "-216-08-02T16:50", at: [16.18114, 41.30139], facing: 197, frontage_m: 135, depth_m: 160, state: destroyed, note: "Cut down where they stood (Polybius 3.116.9-11). Of the Romans, Livy has 7,000 escape to the smaller camp, 10,000 to the larger and 2,000 to Cannae (22.49.13); the dead 48,200 (Livy 22.49.15) or about 70,000 (Polybius 3.117.4)." }
+  - id: allies-centre
+    side: romans
+    name: "Allied alae of the centre (three)"
+    short: "Allies"
+    type: infantry
+    echelon: division
+    strength: 10600
+    track:
+      - { t: "-216-08-02T04:15", at: [16.16385, 41.33226], facing: 120, frontage_m: 60, depth_m: 60, state: formed, note: "In the larger camp, on the left bank, with two thirds of the army (Polybius 3.110.8); the bank as Kromayer places it." }
+      - { t: "-216-08-02T05:26", at: [16.16385, 41.33226], facing: 120, frontage_m: 60, depth_m: 60, state: moving, note: "Out of the camp just after sunrise, Varro commanding this day (Polybius 3.113.1)." }
+      - { t: "-216-08-02T05:46", at: [16.17, 41.324], facing: 140, frontage_m: 40, depth_m: 120, state: moving, note: "Across the river to the bank of the smaller camp (Polybius 3.113.2); where they crossed is a guess." }
+      - { t: "-216-08-02T06:01", at: [16.179, 41.318], facing: 170, frontage_m: 40, depth_m: 120, state: moving }
+      - { t: "-216-08-02T06:21", at: [16.18746, 41.31048], facing: 197, frontage_m: 225, depth_m: 140, state: formed, note: "The Latin and Italian allies, armed as the legions, on the left of them (Livy 22.45.7)." }
+      - { t: "-216-08-02T07:00", at: [16.18746, 41.31048], facing: 197, frontage_m: 225, depth_m: 140, state: formed }
+      - { t: "-216-08-02T08:30", at: [16.18746, 41.31048], facing: 197, frontage_m: 225, depth_m: 140, state: moving, note: "The foot goes forward as the fight of the horse by the river ends (Livy 22.47.4)." }
+      - { t: "-216-08-02T09:00", at: [16.18427, 41.30255], facing: 197, frontage_m: 225, depth_m: 140, state: engaged, note: "The centre meets the bulge of the crescent first (Polybius 3.115.7)." }
+      - { t: "-216-08-02T10:15", at: [16.18367, 41.30175], facing: 197, frontage_m: 212, depth_m: 140, state: engaged, note: "The Spaniards and Gauls give way under the weight of the legions; the line becomes level (Polybius 3.115.5; Livy 22.47.5-8)." }
+      - { t: "-216-08-02T11:30", at: [16.18289, 41.30052], facing: 197, frontage_m: 196, depth_m: 150, state: engaged, note: "Crowding in from the wings on the centre, the Romans follow the Gauls into the hollow of the crescent, the Africans now on both flanks (Polybius 3.115.6-8)." }
+      - { t: "-216-08-02T12:15", at: [16.18289, 41.30052], facing: 197, frontage_m: 196, depth_m: 150, state: engaged, note: "Attacked in front, on both flanks, and now in the rear by Hasdrubal's horse (Polybius 3.116.8)." }
+      - { t: "-216-08-02T14:00", at: [16.18274, 41.30103], facing: 197, frontage_m: 146, depth_m: 160, state: engaged, note: "Surrounded and pressed together; no longer in their ranks, they turn singly or in companies to face the enemy on every side (Polybius 3.115.12)." }
+      - { t: "-216-08-02T16:50", at: [16.18268, 41.30104], facing: 197, frontage_m: 135, depth_m: 160, state: destroyed, note: "Cut down where they stood (Polybius 3.116.9-11). Of the Romans, Livy has 7,000 escape to the smaller camp, 10,000 to the larger and 2,000 to Cannae (22.49.13); the dead 48,200 (Livy 22.49.15) or about 70,000 (Polybius 3.117.4)." }
+  - id: allies-left-centre
+    side: romans
+    name: "Allied alae (two)"
+    short: "Allies"
+    type: infantry
+    echelon: division
+    strength: 7000
+    track:
+      - { t: "-216-08-02T04:15", at: [16.19057, 41.3177], facing: 200, frontage_m: 60, depth_m: 60, state: formed, note: "In the smaller camp, across the river, east of the ford (Polybius 3.110.10)." }
+      - { t: "-216-08-02T05:30", at: [16.19057, 41.3177], facing: 200, frontage_m: 60, depth_m: 60, state: moving, note: "Out of the camp just after sunrise, Varro commanding this day (Polybius 3.113.1)." }
+      - { t: "-216-08-02T06:05", at: [16.18961, 41.30998], facing: 197, frontage_m: 150, depth_m: 140, state: formed, note: "The Latin and Italian allies, armed as the legions, on the left of them (Livy 22.45.7)." }
+      - { t: "-216-08-02T07:00", at: [16.18961, 41.30998], facing: 197, frontage_m: 150, depth_m: 140, state: formed }
+      - { t: "-216-08-02T08:30", at: [16.18961, 41.30998], facing: 197, frontage_m: 150, depth_m: 140, state: moving, note: "The foot goes forward as the fight of the horse by the river ends (Livy 22.47.4)." }
+      - { t: "-216-08-02T09:00", at: [16.18614, 41.30142], facing: 197, frontage_m: 150, depth_m: 140, state: engaged, note: "Pressing on the Spaniards and Gauls." }
+      - { t: "-216-08-02T10:15", at: [16.18568, 41.30129], facing: 197, frontage_m: 141, depth_m: 140, state: engaged, note: "The Spaniards and Gauls give way under the weight of the legions; the line becomes level (Polybius 3.115.5; Livy 22.47.5-8)." }
+      - { t: "-216-08-02T11:30", at: [16.18499, 41.30069], facing: 197, frontage_m: 131, depth_m: 150, state: engaged, note: "Crowding in from the wings on the centre, the Romans follow the Gauls into the hollow of the crescent, the Africans now on both flanks (Polybius 3.115.6-8)." }
+      - { t: "-216-08-02T12:15", at: [16.18499, 41.30069], facing: 197, frontage_m: 131, depth_m: 150, state: engaged, note: "Attacked in front, on both flanks, and now in the rear by Hasdrubal's horse (Polybius 3.116.8)." }
+      - { t: "-216-08-02T14:00", at: [16.18413, 41.3007], facing: 197, frontage_m: 98, depth_m: 160, state: engaged, note: "Surrounded and pressed together; no longer in their ranks, they turn singly or in companies to face the enemy on every side (Polybius 3.115.12)." }
+      - { t: "-216-08-02T16:50", at: [16.18396, 41.30074], facing: 197, frontage_m: 90, depth_m: 160, state: destroyed, note: "Cut down where they stood (Polybius 3.116.9-11). Of the Romans, Livy has 7,000 escape to the smaller camp, 10,000 to the larger and 2,000 to Cannae (22.49.13); the dead 48,200 (Livy 22.49.15) or about 70,000 (Polybius 3.117.4)." }
+  - id: allies-left
+    side: romans
+    name: "Allied alae of the left (two)"
+    short: "Allies"
+    type: infantry
+    echelon: division
+    strength: 7000
+    track:
+      - { t: "-216-08-02T04:15", at: [16.192, 41.3177], facing: 200, frontage_m: 60, depth_m: 60, state: formed, note: "In the smaller camp, across the river, east of the ford (Polybius 3.110.10)." }
+      - { t: "-216-08-02T05:40", at: [16.192, 41.3177], facing: 200, frontage_m: 60, depth_m: 60, state: moving, note: "Out of the camp just after sunrise, Varro commanding this day (Polybius 3.113.1)." }
+      - { t: "-216-08-02T06:15", at: [16.19132, 41.30959], facing: 197, frontage_m: 150, depth_m: 140, state: formed, note: "The Latin and Italian allies, armed as the legions, on the left of them (Livy 22.45.7)." }
+      - { t: "-216-08-02T07:00", at: [16.19132, 41.30959], facing: 197, frontage_m: 150, depth_m: 140, state: formed }
+      - { t: "-216-08-02T08:30", at: [16.19132, 41.30959], facing: 197, frontage_m: 150, depth_m: 140, state: moving, note: "The foot goes forward as the fight of the horse by the river ends (Livy 22.47.4)." }
+      - { t: "-216-08-02T09:00", at: [16.18785, 41.30102], facing: 197, frontage_m: 150, depth_m: 140, state: engaged, note: "Pressing on the Spaniards and Gauls." }
+      - { t: "-216-08-02T10:15", at: [16.18728, 41.30092], facing: 197, frontage_m: 141, depth_m: 140, state: engaged, note: "The Spaniards and Gauls give way under the weight of the legions; the line becomes level (Polybius 3.115.5; Livy 22.47.5-8)." }
+      - { t: "-216-08-02T11:30", at: [16.18655, 41.30052], facing: 197, frontage_m: 131, depth_m: 150, state: engaged, note: "Crowding in from the wings on the centre, the Romans follow the Gauls into the hollow of the crescent, the Africans now on both flanks (Polybius 3.115.6-8)." }
+      - { t: "-216-08-02T12:15", at: [16.18655, 41.30052], facing: 197, frontage_m: 131, depth_m: 150, state: engaged, note: "Attacked in front, on both flanks, and now in the rear by Hasdrubal's horse (Polybius 3.116.8)." }
+      - { t: "-216-08-02T14:00", at: [16.18525, 41.30045], facing: 197, frontage_m: 98, depth_m: 160, state: engaged, note: "Surrounded and pressed together; no longer in their ranks, they turn singly or in companies to face the enemy on every side (Polybius 3.115.12)." }
+      - { t: "-216-08-02T16:50", at: [16.18499, 41.30051], facing: 197, frontage_m: 90, depth_m: 160, state: destroyed, note: "Cut down where they stood (Polybius 3.116.9-11). Of the Romans, Livy has 7,000 escape to the smaller camp, 10,000 to the larger and 2,000 to Cannae (22.49.13); the dead 48,200 (Livy 22.49.15) or about 70,000 (Polybius 3.117.4)." }
+  - id: allied-horse
+    side: romans
+    name: "Allied cavalry"
+    short: "Allied horse"
+    type: cavalry
+    echelon: brigade
+    strength: 3600
+    commander: varro
+    track:
+      - { t: "-216-08-02T04:15", at: [16.19343, 41.3177], facing: 200, frontage_m: 60, depth_m: 60, state: formed, note: "In the smaller camp, across the river, east of the ford (Polybius 3.110.10)." }
+      - { t: "-216-08-02T05:50", at: [16.19343, 41.3177], facing: 200, frontage_m: 60, depth_m: 60, state: moving, note: "Out of the camp just after sunrise, Varro commanding this day (Polybius 3.113.1)." }
+      - { t: "-216-08-02T06:25", at: [16.19525, 41.30868], facing: 197, frontage_m: 540, depth_m: 40, state: formed, note: "The allied horse on the left wing, Varro commanding (Polybius 3.113.4, 3.114.6)." }
+      - { t: "-216-08-02T07:00", at: [16.19525, 41.30868], facing: 197, frontage_m: 540, depth_m: 40, state: formed }
+      - { t: "-216-08-02T07:35", at: [16.19525, 41.30868], facing: 197, frontage_m: 540, depth_m: 40, state: moving }
+      - { t: "-216-08-02T07:45", at: [16.19455, 41.30696], facing: 197, frontage_m: 540, depth_m: 40, state: engaged, note: "The Numidians 'neither gained any great advantage nor suffered any serious loss', but kept this horse out of the fight (Polybius 3.116.5); 'slack at first' (Livy 22.48.1)." }
+      - { t: "-216-08-02T11:45", at: [16.19455, 41.30696], facing: 197, frontage_m: 540, depth_m: 40, state: engaged }
+      - { t: "-216-08-02T11:55", at: [16.19776, 41.3081], facing: 197, frontage_m: 400, depth_m: 80, state: routed, note: "Seeing Hasdrubal's horse coming from behind, the allied horse breaks and flees, the Numidians after it (Polybius 3.116.6-7)." }
+      - { t: "-216-08-02T12:30", at: [16.20016, 41.29249], facing: 197, frontage_m: 300, depth_m: 100, state: routed, note: "Off the field, which way is not told; Varro escapes with seventy horse to Venusia (Polybius 3.117.2), fifty in Livy (22.49.14)." }
+      - { t: "-216-08-02T12:40", at: [16.20214, 41.28968], facing: 197, frontage_m: 300, depth_m: 100, state: gone }
+  - id: velites-right
+    side: romans
+    name: "Velites (right)"
+    short: "Light foot"
+    type: infantry
+    echelon: brigade
+    strength: 8000
+    track:
+      - { t: "-216-08-02T04:15", at: [16.16349, 41.33514], facing: 140, frontage_m: 80, depth_m: 40, state: formed, note: "In the larger camp." }
+      - { t: "-216-08-02T04:55", at: [16.16349, 41.33514], facing: 140, frontage_m: 80, depth_m: 40, state: moving }
+      - { t: "-216-08-02T05:15", at: [16.17, 41.324], facing: 140, frontage_m: 40, depth_m: 80, state: moving }
+      - { t: "-216-08-02T05:30", at: [16.179, 41.318], facing: 170, frontage_m: 40, depth_m: 80, state: moving }
+      - { t: "-216-08-02T05:55", at: [16.18232, 41.30931], facing: 197, frontage_m: 525, depth_m: 20, state: formed, note: "The light-armed in front of the whole army 'at some distance' (Polybius 3.113.4)." }
+      - { t: "-216-08-02T07:00", at: [16.18232, 41.30931], facing: 197, frontage_m: 525, depth_m: 20, state: moving }
+      - { t: "-216-08-02T07:12", at: [16.18155, 41.30742], facing: 197, frontage_m: 525, depth_m: 20, state: engaged, note: "The battle opens with the light troops, 'neither side had the advantage' (Polybius 3.115.1; Livy 22.47.1); after the second hour (Appian 25). Paullus is hit by a sling stone (Livy 22.49.1)." }
+      - { t: "-216-08-02T07:40", at: [16.18155, 41.30742], facing: 197, frontage_m: 525, depth_m: 20, state: moving, note: "Back through the intervals of the maniples as the heavy foot comes up (Polybius 3.115.4)." }
+      - { t: "-216-08-02T08:00", at: [16.18371, 41.31275], facing: 197, frontage_m: 525, depth_m: 20, state: formed }
+      - { t: "-216-08-02T08:30", at: [16.18371, 41.31275], facing: 197, frontage_m: 525, depth_m: 20, state: moving }
+      - { t: "-216-08-02T09:00", at: [16.18054, 41.30492], facing: 197, frontage_m: 525, depth_m: 20, state: formed, note: "Behind the heavy foot (a guess: the sources do not follow them after the opening)." }
+      - { t: "-216-08-02T10:15", at: [16.18036, 41.30402], facing: 197, frontage_m: 490, depth_m: 20, state: formed }
+      - { t: "-216-08-02T11:30", at: [16.18019, 41.30312], facing: 197, frontage_m: 450, depth_m: 20, state: formed }
+      - { t: "-216-08-02T12:15", at: [16.18019, 41.30312], facing: 197, frontage_m: 450, depth_m: 20, state: engaged, note: "Caught by Hasdrubal's horse coming on the rear (Polybius 3.116.8)." }
+      - { t: "-216-08-02T14:00", at: [16.1812, 41.30251], facing: 197, frontage_m: 200, depth_m: 30, state: destroyed }
+  - id: velites-left
+    side: romans
+    name: "Allied light foot (left)"
+    short: "Light foot"
+    type: infantry
+    echelon: brigade
+    strength: 8000
+    track:
+      - { t: "-216-08-02T04:15", at: [16.192, 41.31626], facing: 140, frontage_m: 80, depth_m: 40, state: formed, note: "In the smaller camp." }
+      - { t: "-216-08-02T05:00", at: [16.192, 41.31626], facing: 140, frontage_m: 80, depth_m: 40, state: moving }
+      - { t: "-216-08-02T06:00", at: [16.1883, 41.30793], facing: 197, frontage_m: 525, depth_m: 20, state: formed, note: "The light-armed in front of the whole army 'at some distance' (Polybius 3.113.4)." }
+      - { t: "-216-08-02T07:00", at: [16.1883, 41.30793], facing: 197, frontage_m: 525, depth_m: 20, state: moving }
+      - { t: "-216-08-02T07:12", at: [16.18754, 41.30604], facing: 197, frontage_m: 525, depth_m: 20, state: engaged, note: "The battle opens with the light troops, 'neither side had the advantage' (Polybius 3.115.1; Livy 22.47.1); after the second hour (Appian 25). Paullus is hit by a sling stone (Livy 22.49.1)." }
+      - { t: "-216-08-02T07:40", at: [16.18754, 41.30604], facing: 197, frontage_m: 525, depth_m: 20, state: moving, note: "Back through the intervals of the maniples as the heavy foot comes up (Polybius 3.115.4)." }
+      - { t: "-216-08-02T08:00", at: [16.1897, 41.31137], facing: 197, frontage_m: 525, depth_m: 20, state: formed }
+      - { t: "-216-08-02T08:30", at: [16.1897, 41.31137], facing: 197, frontage_m: 525, depth_m: 20, state: moving }
+      - { t: "-216-08-02T09:00", at: [16.18653, 41.30354], facing: 197, frontage_m: 525, depth_m: 20, state: formed, note: "Behind the heavy foot (a guess: the sources do not follow them after the opening)." }
+      - { t: "-216-08-02T10:15", at: [16.18601, 41.30272], facing: 197, frontage_m: 490, depth_m: 20, state: formed }
+      - { t: "-216-08-02T11:30", at: [16.18549, 41.3019], facing: 197, frontage_m: 450, depth_m: 20, state: formed }
+      - { t: "-216-08-02T12:15", at: [16.18549, 41.3019], facing: 197, frontage_m: 450, depth_m: 20, state: engaged, note: "Caught by Hasdrubal's horse coming on the rear (Polybius 3.116.8)." }
+      - { t: "-216-08-02T14:00", at: [16.1842, 41.30182], facing: 197, frontage_m: 200, depth_m: 30, state: destroyed }
+  - id: camp-force
+    side: romans
+    name: "Force left in the larger camp"
+    short: "Camp force"
+    type: infantry
+    echelon: division
+    strength: 10000
+    track:
+      - { t: "-216-08-02T04:15", at: [16.15991, 41.33415], facing: 240, frontage_m: 120, depth_m: 80, state: formed, note: "Ten thousand foot left by Paullus in the larger camp, to attack Hannibal's camp during the battle (Polybius 3.117.8)." }
+      - { t: "-216-08-02T07:30", at: [16.15991, 41.33415], facing: 240, frontage_m: 120, depth_m: 80, state: moving }
+      - { t: "-216-08-02T08:15", at: [16.1358, 41.31742], facing: 230, frontage_m: 400, depth_m: 60, state: engaged, note: "They attack the camp; its guard 'at first held out' (Polybius 3.117.10)." }
+      - { t: "-216-08-02T17:50", at: [16.1358, 41.31742], facing: 230, frontage_m: 400, depth_m: 60, state: engaged, note: "Hard pressed, the guard is relieved by Hannibal, now victorious everywhere (Polybius 3.117.11)." }
+      - { t: "-216-08-02T18:00", at: [16.13854, 41.31985], facing: 50, frontage_m: 300, depth_m: 80, state: routed, note: "Routed and shut up in their camp: two thousand killed, the rest taken prisoner (Polybius 3.117.11). Polybius seems to put it that evening, as drawn; Livy the next day (22.52.4), which Goldsworthy thinks more likely." }
+      - { t: "-216-08-02T18:40", at: [16.15991, 41.33415], facing: 50, frontage_m: 120, depth_m: 80, state: routed }
+  - id: spanish-celtic-horse
+    side: carthaginians
+    name: "Spanish and Celtic horse"
+    short: "Spanish horse"
+    type: cavalry
+    echelon: brigade
+    strength: 6500
+    commander: hasdrubal
+    track:
+      - { t: "-216-08-02T04:15", at: [16.12686, 41.31337], facing: 120, frontage_m: 60, depth_m: 60, state: formed, note: "In Hannibal's camp on the left bank, the same bank as the larger Roman camp (Polybius 3.111.11; topography.md)." }
+      - { t: "-216-08-02T05:00", at: [16.12686, 41.31337], facing: 120, frontage_m: 60, depth_m: 60, state: moving, note: "Hannibal leads the army out and crosses the river in two places (Polybius 3.113.6); as each division came over he gave it its place (Livy 22.46.1)." }
+      - { t: "-216-08-02T05:15", at: [16.154, 41.3097], facing: 130, frontage_m: 40, depth_m: 150, state: moving }
+      - { t: "-216-08-02T05:55", at: [16.17199, 41.30341], facing: 17, frontage_m: 360, depth_m: 60, state: formed, note: "The Spanish and Celtic horse on the left by the river, facing the Roman horse, Hasdrubal commanding (Polybius 3.113.7, 3.114.7)." }
+      - { t: "-216-08-02T07:00", at: [16.17199, 41.30341], facing: 17, frontage_m: 360, depth_m: 60, state: formed }
+      - { t: "-216-08-02T07:30", at: [16.17199, 41.30341], facing: 17, frontage_m: 360, depth_m: 60, state: moving }
+      - { t: "-216-08-02T07:40", at: [16.17732, 41.31056], facing: 17, frontage_m: 360, depth_m: 60, state: engaged, note: "The fight of the horse by the river: once met, they dismount and fight man to man (Polybius 3.115.3)." }
+      - { t: "-216-08-02T08:20", at: [16.1767, 41.31089], facing: 17, frontage_m: 360, depth_m: 60, state: engaged }
+      - { t: "-216-08-02T08:40", at: [16.17451, 41.31224], facing: 17, frontage_m: 360, depth_m: 60, state: engaged, note: "Driving the last of the Roman horse along the river, cutting them down (Polybius 3.115.4)." }
+      - { t: "-216-08-02T09:10", at: [16.18004, 41.3136], facing: 17, frontage_m: 360, depth_m: 60, state: formed, note: "Rallied behind the Roman line (where they waited is a guess)." }
+      - { t: "-216-08-02T11:20", at: [16.18004, 41.3136], facing: 17, frontage_m: 360, depth_m: 60, state: moving, note: "Hasdrubal rides behind the Roman army to the other wing, to help the Numidians (Polybius 3.116.6)." }
+      - { t: "-216-08-02T11:50", at: [16.19578, 41.31091], facing: 17, frontage_m: 360, depth_m: 60, state: moving }
+      - { t: "-216-08-02T12:00", at: [16.18848, 41.30365], facing: 17, frontage_m: 360, depth_m: 60, state: moving, note: "Leaving the Numidians to chase the allied horse, he leads his squadrons on to the rear of the foot (Polybius 3.116.7)." }
+      - { t: "-216-08-02T12:15", at: [16.18231, 41.3032], facing: 17, frontage_m: 600, depth_m: 60, state: engaged, note: "Charging the legions in the rear, again and again at many points (Polybius 3.116.8)." }
+      - { t: "-216-08-02T14:00", at: [16.18251, 41.30277], facing: 17, frontage_m: 600, depth_m: 60, state: engaged }
+      - { t: "-216-08-02T16:50", at: [16.18251, 41.30277], facing: 17, frontage_m: 600, depth_m: 60, state: formed }
+  - id: libyans-left
+    side: carthaginians
+    name: "Libyan foot (left)"
+    short: "Libyans"
+    type: infantry
+    echelon: division
+    strength: 5000
+    track:
+      - { t: "-216-08-02T04:15", at: [16.1277, 41.31463], facing: 120, frontage_m: 60, depth_m: 60, state: formed, note: "In Hannibal's camp on the left bank, the same bank as the larger Roman camp (Polybius 3.111.11; topography.md)." }
+      - { t: "-216-08-02T05:08", at: [16.1277, 41.31463], facing: 120, frontage_m: 60, depth_m: 60, state: moving, note: "Hannibal leads the army out and crosses the river in two places (Polybius 3.113.6); as each division came over he gave it its place (Livy 22.46.1)." }
+      - { t: "-216-08-02T05:23", at: [16.14, 41.306], facing: 130, frontage_m: 40, depth_m: 150, state: moving }
+      - { t: "-216-08-02T06:03", at: [16.17523, 41.30248], facing: 17, frontage_m: 220, depth_m: 16, state: formed, note: "Half of the African heavy foot, armed with Roman arms taken in the earlier battles (Polybius 3.114.1), at the Trebia and Trasimene in Livy (22.46.4), on the inner side of the horse." }
+      - { t: "-216-08-02T07:00", at: [16.17523, 41.30248], facing: 17, frontage_m: 220, depth_m: 16, state: formed }
+      - { t: "-216-08-02T11:20", at: [16.17523, 41.30248], facing: 17, frontage_m: 220, depth_m: 16, state: formed, note: "The Romans, pressing on into the crescent, now have the Africans on both flanks (Polybius 3.115.8)." }
+      - { t: "-216-08-02T11:30", at: [16.17523, 41.30248], facing: 107, frontage_m: 220, depth_m: 16, state: moving, note: "Turning to their right and dressing by the left, they charge into the Roman flank (Polybius 3.115.9-10)." }
+      - { t: "-216-08-02T11:40", at: [16.17654, 41.30264], facing: 107, frontage_m: 220, depth_m: 30, state: engaged }
+      - { t: "-216-08-02T14:00", at: [16.17778, 41.30217], facing: 107, frontage_m: 220, depth_m: 30, state: engaged }
+      - { t: "-216-08-02T16:50", at: [16.17778, 41.30217], facing: 107, frontage_m: 220, depth_m: 30, state: formed }
+  - id: gauls-spaniards-left
+    side: carthaginians
+    name: "Gauls and Spaniards (left)"
+    short: "Gauls, Spaniards"
+    type: infantry
+    echelon: division
+    strength: 5500
+    track:
+      - { t: "-216-08-02T04:15", at: [16.12853, 41.31337], facing: 120, frontage_m: 60, depth_m: 60, state: formed, note: "In Hannibal's camp on the left bank, the same bank as the larger Roman camp (Polybius 3.111.11; topography.md)." }
+      - { t: "-216-08-02T05:16", at: [16.12853, 41.31337], facing: 120, frontage_m: 60, depth_m: 60, state: moving, note: "Hannibal leads the army out and crosses the river in two places (Polybius 3.113.6); as each division came over he gave it its place (Livy 22.46.1)." }
+      - { t: "-216-08-02T05:31", at: [16.14, 41.306], facing: 130, frontage_m: 40, depth_m: 150, state: moving }
+      - { t: "-216-08-02T06:11", at: [16.17817, 41.3025], facing: 17, frontage_m: 250, depth_m: 16, state: formed, note: "Gauls and Spaniards in alternate companies, 'the Gauls naked and the Spaniards in short tunics bordered with purple' (Polybius 3.114.4). The centre pushed forward into a crescent, the companies thinner towards its ends (Polybius 3.113.8-9)." }
+      - { t: "-216-08-02T07:00", at: [16.17817, 41.3025], facing: 17, frontage_m: 250, depth_m: 16, state: formed }
+      - { t: "-216-08-02T08:45", at: [16.17817, 41.3025], facing: 17, frontage_m: 250, depth_m: 16, state: formed }
+      - { t: "-216-08-02T08:55", at: [16.17817, 41.3025], facing: 17, frontage_m: 250, depth_m: 16, state: engaged, note: "In the fight with the Roman foot." }
+      - { t: "-216-08-02T10:15", at: [16.17808, 41.30229], facing: 17, frontage_m: 250, depth_m: 20, state: engaged, note: "Borne down by the weight of the legions, they give way, step by step: the crescent is level (Polybius 3.115.5; Livy 22.47.8)." }
+      - { t: "-216-08-02T10:45", at: [16.17797, 41.30201], facing: 17, frontage_m: 250, depth_m: 20, state: engaged }
+      - { t: "-216-08-02T11:30", at: [16.17792, 41.30157], facing: 17, frontage_m: 240, depth_m: 20, state: engaged, note: "Still giving ground, the line is now hollow, the Africans its horns (Livy 22.47.8)." }
+      - { t: "-216-08-02T14:00", at: [16.1785, 41.30087], facing: 17, frontage_m: 165, depth_m: 24, state: engaged, note: "Turning to face the Romans again as the ring closes." }
+      - { t: "-216-08-02T16:50", at: [16.1785, 41.30087], facing: 17, frontage_m: 165, depth_m: 24, state: formed, note: "Of Hannibal's men about 4,000 Celts, 1,500 Spaniards and Africans and 200 horse fell (Polybius 3.117.6); Livy has about 8,000 (22.52.6)." }
+  - id: gauls-spaniards-centre-left
+    side: carthaginians
+    name: "Gauls and Spaniards (centre left)"
+    short: "Gauls, Spaniards"
+    type: infantry
+    echelon: division
+    strength: 5500
+    track:
+      - { t: "-216-08-02T04:15", at: [16.12937, 41.31463], facing: 120, frontage_m: 60, depth_m: 60, state: formed, note: "In Hannibal's camp on the left bank, the same bank as the larger Roman camp (Polybius 3.111.11; topography.md)." }
+      - { t: "-216-08-02T05:24", at: [16.12937, 41.31463], facing: 120, frontage_m: 60, depth_m: 60, state: moving, note: "Hannibal leads the army out and crosses the river in two places (Polybius 3.113.6); as each division came over he gave it its place (Livy 22.46.1)." }
+      - { t: "-216-08-02T05:39", at: [16.14, 41.306], facing: 130, frontage_m: 40, depth_m: 150, state: moving }
+      - { t: "-216-08-02T06:19", at: [16.18128, 41.30249], facing: 17, frontage_m: 250, depth_m: 16, state: formed, note: "Gauls and Spaniards in alternate companies, 'the Gauls naked and the Spaniards in short tunics bordered with purple' (Polybius 3.114.4). The centre pushed forward into a crescent, the companies thinner towards its ends (Polybius 3.113.8-9)." }
+      - { t: "-216-08-02T07:00", at: [16.18128, 41.30249], facing: 17, frontage_m: 250, depth_m: 16, state: formed }
+      - { t: "-216-08-02T08:45", at: [16.18128, 41.30249], facing: 17, frontage_m: 250, depth_m: 16, state: formed }
+      - { t: "-216-08-02T08:55", at: [16.18128, 41.30249], facing: 17, frontage_m: 250, depth_m: 16, state: engaged, note: "The bulge of the crescent meets the Roman centre first (Polybius 3.115.7)." }
+      - { t: "-216-08-02T10:15", at: [16.18093, 41.30163], facing: 17, frontage_m: 250, depth_m: 20, state: engaged, note: "Borne down by the weight of the legions, they give way, step by step: the crescent is level (Polybius 3.115.5; Livy 22.47.8)." }
+      - { t: "-216-08-02T11:30", at: [16.18041, 41.30034], facing: 17, frontage_m: 250, depth_m: 20, state: engaged, note: "Still giving ground, the line is now hollow, the Africans its horns (Livy 22.47.8)." }
+      - { t: "-216-08-02T14:00", at: [16.18044, 41.30043], facing: 17, frontage_m: 165, depth_m: 24, state: engaged, note: "Turning to face the Romans again as the ring closes." }
+      - { t: "-216-08-02T16:50", at: [16.18044, 41.30043], facing: 17, frontage_m: 165, depth_m: 24, state: formed, note: "Of Hannibal's men about 4,000 Celts, 1,500 Spaniards and Africans and 200 horse fell (Polybius 3.117.6); Livy has about 8,000 (22.52.6)." }
+  - id: gauls-spaniards-centre-right
+    side: carthaginians
+    name: "Gauls and Spaniards (centre right)"
+    short: "Gauls, Spaniards"
+    type: infantry
+    echelon: division
+    strength: 5500
+    track:
+      - { t: "-216-08-02T04:15", at: [16.1302, 41.31337], facing: 120, frontage_m: 60, depth_m: 60, state: formed, note: "In Hannibal's camp on the left bank, the same bank as the larger Roman camp (Polybius 3.111.11; topography.md)." }
+      - { t: "-216-08-02T05:32", at: [16.1302, 41.31337], facing: 120, frontage_m: 60, depth_m: 60, state: moving, note: "Hannibal leads the army out and crosses the river in two places (Polybius 3.113.6); as each division came over he gave it its place (Livy 22.46.1)." }
+      - { t: "-216-08-02T05:47", at: [16.14, 41.306], facing: 130, frontage_m: 40, depth_m: 150, state: moving }
+      - { t: "-216-08-02T06:27", at: [16.18413, 41.30183], facing: 17, frontage_m: 250, depth_m: 16, state: formed, note: "Gauls and Spaniards in alternate companies, 'the Gauls naked and the Spaniards in short tunics bordered with purple' (Polybius 3.114.4). The centre pushed forward into a crescent, the companies thinner towards its ends (Polybius 3.113.8-9)." }
+      - { t: "-216-08-02T07:00", at: [16.18413, 41.30183], facing: 17, frontage_m: 250, depth_m: 16, state: formed }
+      - { t: "-216-08-02T08:45", at: [16.18413, 41.30183], facing: 17, frontage_m: 250, depth_m: 16, state: formed }
+      - { t: "-216-08-02T08:55", at: [16.18413, 41.30183], facing: 17, frontage_m: 250, depth_m: 16, state: engaged, note: "The bulge of the crescent meets the Roman centre first (Polybius 3.115.7)." }
+      - { t: "-216-08-02T10:15", at: [16.18378, 41.30097], facing: 17, frontage_m: 250, depth_m: 20, state: engaged, note: "Borne down by the weight of the legions, they give way, step by step: the crescent is level (Polybius 3.115.5; Livy 22.47.8)." }
+      - { t: "-216-08-02T11:30", at: [16.18326, 41.29968], facing: 17, frontage_m: 250, depth_m: 20, state: engaged, note: "Still giving ground, the line is now hollow, the Africans its horns (Livy 22.47.8)." }
+      - { t: "-216-08-02T14:00", at: [16.18238, 41.29998], facing: 17, frontage_m: 165, depth_m: 24, state: engaged, note: "Turning to face the Romans again as the ring closes." }
+      - { t: "-216-08-02T16:50", at: [16.18238, 41.29998], facing: 17, frontage_m: 165, depth_m: 24, state: formed, note: "Of Hannibal's men about 4,000 Celts, 1,500 Spaniards and Africans and 200 horse fell (Polybius 3.117.6); Livy has about 8,000 (22.52.6)." }
+  - id: gauls-spaniards-right
+    side: carthaginians
+    name: "Gauls and Spaniards (right)"
+    short: "Gauls, Spaniards"
+    type: infantry
+    echelon: division
+    strength: 5500
+    track:
+      - { t: "-216-08-02T04:15", at: [16.13103, 41.31463], facing: 120, frontage_m: 60, depth_m: 60, state: formed, note: "In Hannibal's camp on the left bank, the same bank as the larger Roman camp (Polybius 3.111.11; topography.md)." }
+      - { t: "-216-08-02T05:40", at: [16.13103, 41.31463], facing: 120, frontage_m: 60, depth_m: 60, state: moving, note: "Hannibal leads the army out and crosses the river in two places (Polybius 3.113.6); as each division came over he gave it its place (Livy 22.46.1)." }
+      - { t: "-216-08-02T05:55", at: [16.14, 41.306], facing: 130, frontage_m: 40, depth_m: 150, state: moving }
+      - { t: "-216-08-02T06:35", at: [16.18672, 41.30053], facing: 17, frontage_m: 250, depth_m: 16, state: formed, note: "Gauls and Spaniards in alternate companies, 'the Gauls naked and the Spaniards in short tunics bordered with purple' (Polybius 3.114.4). The centre pushed forward into a crescent, the companies thinner towards its ends (Polybius 3.113.8-9)." }
+      - { t: "-216-08-02T07:00", at: [16.18672, 41.30053], facing: 17, frontage_m: 250, depth_m: 16, state: formed }
+      - { t: "-216-08-02T08:45", at: [16.18672, 41.30053], facing: 17, frontage_m: 250, depth_m: 16, state: formed }
+      - { t: "-216-08-02T08:55", at: [16.18672, 41.30053], facing: 17, frontage_m: 250, depth_m: 16, state: engaged, note: "In the fight with the Roman foot." }
+      - { t: "-216-08-02T10:15", at: [16.18663, 41.30032], facing: 17, frontage_m: 250, depth_m: 20, state: engaged, note: "Borne down by the weight of the legions, they give way, step by step: the crescent is level (Polybius 3.115.5; Livy 22.47.8)." }
+      - { t: "-216-08-02T10:45", at: [16.18652, 41.30004], facing: 17, frontage_m: 250, depth_m: 20, state: engaged }
+      - { t: "-216-08-02T11:30", at: [16.18572, 41.29977], facing: 17, frontage_m: 240, depth_m: 20, state: engaged, note: "Still giving ground, the line is now hollow, the Africans its horns (Livy 22.47.8)." }
+      - { t: "-216-08-02T14:00", at: [16.18443, 41.29951], facing: 17, frontage_m: 165, depth_m: 24, state: engaged, note: "Turning to face the Romans again as the ring closes." }
+      - { t: "-216-08-02T16:50", at: [16.18443, 41.29951], facing: 17, frontage_m: 165, depth_m: 24, state: formed, note: "Of Hannibal's men about 4,000 Celts, 1,500 Spaniards and Africans and 200 horse fell (Polybius 3.117.6); Livy has about 8,000 (22.52.6)." }
+  - id: libyans-right
+    side: carthaginians
+    name: "Libyan foot (right)"
+    short: "Libyans"
+    type: infantry
+    echelon: division
+    strength: 5000
+    track:
+      - { t: "-216-08-02T04:15", at: [16.13187, 41.31337], facing: 120, frontage_m: 60, depth_m: 60, state: formed, note: "In Hannibal's camp on the left bank, the same bank as the larger Roman camp (Polybius 3.111.11; topography.md)." }
+      - { t: "-216-08-02T05:48", at: [16.13187, 41.31337], facing: 120, frontage_m: 60, depth_m: 60, state: moving, note: "Hannibal leads the army out and crosses the river in two places (Polybius 3.113.6); as each division came over he gave it its place (Livy 22.46.1)." }
+      - { t: "-216-08-02T06:03", at: [16.14, 41.306], facing: 130, frontage_m: 40, depth_m: 150, state: moving }
+      - { t: "-216-08-02T06:43", at: [16.18913, 41.29927], facing: 17, frontage_m: 220, depth_m: 16, state: formed, note: "The other half of the Africans, at the right end of the foot (Polybius 3.113.7), held back as the crescent goes forward (3.113.9)." }
+      - { t: "-216-08-02T07:00", at: [16.18913, 41.29927], facing: 17, frontage_m: 220, depth_m: 16, state: formed }
+      - { t: "-216-08-02T11:20", at: [16.18913, 41.29927], facing: 17, frontage_m: 220, depth_m: 16, state: formed, note: "The Romans, pressing on into the crescent, now have the Africans on both flanks (Polybius 3.115.8)." }
+      - { t: "-216-08-02T11:30", at: [16.18913, 41.29927], facing: 287, frontage_m: 220, depth_m: 16, state: moving, note: "Turning to their left, they charge into the Roman flank from the right (Polybius 3.115.9)." }
+      - { t: "-216-08-02T11:40", at: [16.18754, 41.30011], facing: 287, frontage_m: 220, depth_m: 30, state: engaged }
+      - { t: "-216-08-02T14:00", at: [16.18605, 41.30026], facing: 287, frontage_m: 220, depth_m: 30, state: engaged }
+      - { t: "-216-08-02T16:50", at: [16.18605, 41.30026], facing: 287, frontage_m: 220, depth_m: 30, state: formed }
+  - id: numidians
+    side: carthaginians
+    name: "Numidian horse"
+    short: "Numidians"
+    type: cavalry
+    echelon: brigade
+    strength: 3500
+    commander: hanno
+    track:
+      - { t: "-216-08-02T04:15", at: [16.1327, 41.31463], facing: 120, frontage_m: 60, depth_m: 60, state: formed, note: "In Hannibal's camp on the left bank, the same bank as the larger Roman camp (Polybius 3.111.11; topography.md)." }
+      - { t: "-216-08-02T05:56", at: [16.1327, 41.31463], facing: 120, frontage_m: 60, depth_m: 60, state: moving, note: "Hannibal leads the army out and crosses the river in two places (Polybius 3.113.6); as each division came over he gave it its place (Livy 22.46.1)." }
+      - { t: "-216-08-02T06:11", at: [16.154, 41.3097], facing: 130, frontage_m: 40, depth_m: 150, state: moving }
+      - { t: "-216-08-02T06:51", at: [16.19346, 41.29827], facing: 17, frontage_m: 540, depth_m: 50, state: formed, note: "The Numidian horse on the right wing, under Hanno (Polybius 3.114.7); Livy has Maharbal (22.46.7)." }
+      - { t: "-216-08-02T07:00", at: [16.19346, 41.29827], facing: 17, frontage_m: 540, depth_m: 50, state: formed }
+      - { t: "-216-08-02T07:35", at: [16.19346, 41.29827], facing: 17, frontage_m: 540, depth_m: 50, state: moving }
+      - { t: "-216-08-02T07:45", at: [16.19433, 41.30579], facing: 17, frontage_m: 540, depth_m: 50, state: engaged, note: "Riding in, throwing and riding off: 'their peculiar mode of fighting' (Polybius 3.116.5)." }
+      - { t: "-216-08-02T11:50", at: [16.19433, 41.30579], facing: 17, frontage_m: 540, depth_m: 50, state: engaged }
+      - { t: "-216-08-02T12:00", at: [16.1989, 41.30784], facing: 17, frontage_m: 400, depth_m: 80, state: moving, note: "After the fleeing allied horse (Polybius 3.116.7; Livy 22.48.5)." }
+      - { t: "-216-08-02T12:40", at: [16.20147, 41.29265], facing: 17, frontage_m: 400, depth_m: 80, state: moving }
+      - { t: "-216-08-02T12:50", at: [16.20345, 41.28984], facing: 17, frontage_m: 400, depth_m: 80, state: gone, note: "Off the field in pursuit; later they reduce the strongholds where fugitives had fled (Polybius 3.117.12)." }
+  - id: balearic-slingers
+    side: carthaginians
+    name: "Balearic slingers"
+    short: "Slingers"
+    type: infantry
+    echelon: brigade
+    strength: 2000
+    track:
+      - { t: "-216-08-02T04:15", at: [16.12948, 41.31112], facing: 120, frontage_m: 80, depth_m: 40, state: formed }
+      - { t: "-216-08-02T04:50", at: [16.12948, 41.31112], facing: 120, frontage_m: 80, depth_m: 40, state: moving, note: "Sent over the river first, to stand in front of the army (Polybius 3.113.6); at first light (Livy 22.46.1)." }
+      - { t: "-216-08-02T05:05", at: [16.14, 41.306], facing: 130, frontage_m: 40, depth_m: 120, state: moving }
+      - { t: "-216-08-02T06:00", at: [16.17913, 41.30487], facing: 17, frontage_m: 500, depth_m: 20, state: formed }
+      - { t: "-216-08-02T07:00", at: [16.17913, 41.30487], facing: 17, frontage_m: 500, depth_m: 20, state: moving }
+      - { t: "-216-08-02T07:12", at: [16.17996, 41.30694], facing: 17, frontage_m: 500, depth_m: 20, state: engaged, note: "Slingers from the Balearic islands; one of their stones wounds Paullus at the start (Livy 22.49.1)." }
+      - { t: "-216-08-02T07:40", at: [16.17996, 41.30694], facing: 17, frontage_m: 500, depth_m: 20, state: moving, note: "Back behind their line as the heavy foot meet (Polybius 3.115.4)." }
+      - { t: "-216-08-02T08:10", at: [16.17651, 41.29842], facing: 17, frontage_m: 167, depth_m: 50, state: formed, note: "Behind the line; the sources do not follow them after the opening (where they stood is a guess)." }
+  - id: spearmen
+    side: carthaginians
+    name: "Spearmen (lonchophoroi)"
+    short: "Spearmen"
+    type: infantry
+    echelon: brigade
+    strength: 6000
+    track:
+      - { t: "-216-08-02T04:15", at: [16.13092, 41.31112], facing: 120, frontage_m: 80, depth_m: 40, state: formed }
+      - { t: "-216-08-02T05:00", at: [16.13092, 41.31112], facing: 120, frontage_m: 80, depth_m: 40, state: moving, note: "Sent over the river first, to stand in front of the army (Polybius 3.113.6); at first light (Livy 22.46.1)." }
+      - { t: "-216-08-02T05:15", at: [16.14, 41.306], facing: 130, frontage_m: 40, depth_m: 120, state: moving }
+      - { t: "-216-08-02T06:00", at: [16.18767, 41.3029], facing: 17, frontage_m: 1000, depth_m: 20, state: formed }
+      - { t: "-216-08-02T07:00", at: [16.18767, 41.3029], facing: 17, frontage_m: 1000, depth_m: 20, state: moving }
+      - { t: "-216-08-02T07:12", at: [16.18851, 41.30496], facing: 17, frontage_m: 1000, depth_m: 20, state: engaged, note: "Light foot with spears." }
+      - { t: "-216-08-02T07:40", at: [16.18851, 41.30496], facing: 17, frontage_m: 1000, depth_m: 20, state: moving, note: "Back behind their line as the heavy foot meet (Polybius 3.115.4)." }
+      - { t: "-216-08-02T08:10", at: [16.18506, 41.29644], facing: 17, frontage_m: 333, depth_m: 50, state: formed, note: "Behind the line; the sources do not follow them after the opening (where they stood is a guess)." }
+  - id: camp-guard
+    side: carthaginians
+    name: "Guard on Hannibal's camp"
+    short: "Camp guard"
+    type: infantry
+    echelon: brigade
+    track:
+      - { t: "-216-08-02T04:15", at: [16.13378, 41.31625], facing: 40, frontage_m: 300, depth_m: 40, state: formed, note: "Left to hold the camp; Polybius does not say how many (3.117.9)." }
+      - { t: "-216-08-02T08:15", at: [16.13413, 41.31652], facing: 40, frontage_m: 300, depth_m: 40, state: engaged }
+      - { t: "-216-08-02T18:00", at: [16.13413, 41.31652], facing: 40, frontage_m: 300, depth_m: 40, state: formed }
+people:
+  - id: hannibal
+    name: Hannibal
+    role: "Commander of the Carthaginian army. He fought in the centre with his brother Mago, among the Spaniards and Gauls (Polybius 3.114.7, 3.116.4)."
+    side: carthaginians
+    commander: hannibal
+    track:
+      - { t: "-216-08-02T04:15", at: [16.1302, 41.3140] }
+      - { t: "-216-08-02T05:40", at: [16.1640, 41.3010] }
+      - { t: "-216-08-02T06:30", with: gauls-spaniards-centre-right }
+      - { t: "-216-08-02T16:50", with: gauls-spaniards-centre-right }
+      - { t: "-216-08-02T17:50", at: [16.1360, 41.3190] }
+      - { t: "-216-08-02T19:30", at: [16.1360, 41.3190] }
+    events:
+      - { t: "-216-08-02T05:40", kind: action, text: "With a few companions he rides to a gently sloping ridge to watch the Romans form. Gisco remarks on their numbers; Hannibal: 'in all this multitude there is no one who is called Gisco' (Plutarch, Fabius 15.2-3). Where the ridge was is a guess." }
+      - { t: "-216-08-02T17:50", kind: action, at: [16.1360, 41.3190], text: "Victorious everywhere, he comes to the aid of the guard on his camp and shuts the Romans up in theirs (Polybius 3.117.11)." }
+  - id: mago
+    name: Mago
+    role: "Hannibal's brother; with him in the centre (Polybius 3.114.7). Appian gives him the right wing (Hannibalic War 20)."
+    side: carthaginians
+    track:
+      - { t: "-216-08-02T04:15", with: gauls-spaniards-centre-left }
+  - id: hasdrubal
+    name: Hasdrubal
+    role: "Commander of the Spanish and Celtic horse on the left, by the river (Polybius 3.114.7)."
+    side: carthaginians
+    track:
+      - { t: "-216-08-02T04:15", with: spanish-celtic-horse }
+    events:
+      - { t: "-216-08-02T11:20", kind: action, text: "Having cut up nearly all the Roman horse by the river, he rides behind the Roman army to help the Numidians (Polybius 3.116.6)." }
+      - { t: "-216-08-02T12:15", kind: action, text: "He leaves the Numidians to chase the allied horse and charges the legions in the rear, again and again (Polybius 3.116.7-8)." }
+  - id: hanno
+    name: Hanno
+    role: "Commander of the Numidian horse on the right in Polybius (3.114.7). That he was the son of Bomilcar is a modern identification."
+    side: carthaginians
+    track:
+      - { t: "-216-08-02T04:15", with: numidians }
+    events:
+      - { t: "-216-08-02T12:40", kind: leaves, text: "Off the field after the fleeing allied horse (Polybius 3.116.7)." }
+  - id: maharbal
+    name: Maharbal
+    role: "Commander of the horse. Livy has him lead the right wing (22.46.7), where Polybius has Hanno; drawn there with him, and after the Numidians ride off in pursuit, with the horse behind the Roman army (a guess)."
+    side: carthaginians
+    track:
+      - { t: "-216-08-02T04:15", with: numidians }
+      - { t: "-216-08-02T12:30", with: numidians }
+      - { t: "-216-08-02T13:00", with: spanish-celtic-horse }
+      - { t: "-216-08-02T16:50", with: spanish-celtic-horse }
+      - { t: "-216-08-02T18:30", at: [16.1400, 41.3150] }
+    events:
+      - { t: "-216-08-02T18:30", kind: action, at: [16.1400, 41.3150], text: "'In five days you will be feasting as victor in the Capitol. Follow me; I will go in advance with the cavalry.' When Hannibal wants time to think: 'You know how to win victory, Hannibal, you do not know how to use it' (Livy 22.51.2-4). Where they were is not told." }
+  - id: varro
+    name: Gaius Terentius Varro
+    role: "Consul. The consuls commanded on alternate days, and the day was his; he led the allied horse on the left (Polybius 3.113.1, 3.114.6)."
+    side: romans
+    track:
+      - { t: "-216-08-02T04:15", with: allied-horse }
+      - { t: "-216-08-02T12:30", with: allied-horse }
+    events:
+      - { t: "-216-08-02T04:15", kind: command, text: "At break of day he puts out the signal for battle, a scarlet tunic above his tent (Plutarch, Fabius 15.1), without consulting his colleague (Livy 22.45.5)." }
+      - { t: "-216-08-02T12:30", kind: leaves, text: "Escapes with seventy horse to Venusia (Polybius 3.117.2); about fifty in Livy (22.49.14)." }
+  - id: paullus
+    name: Lucius Aemilius Paullus
+    role: "Consul. He commanded the Roman horse on the right by the river, then rode to the centre (Polybius 3.114.5-6, 3.116.1-3)."
+    side: romans
+    track:
+      - { t: "-216-08-02T04:15", with: roman-horse }
+      - { t: "-216-08-02T08:15", with: roman-horse }
+      - { t: "-216-08-02T08:40", with: legions-centre }
+    events:
+      - { t: "-216-08-02T07:15", kind: wounded, text: "Badly hurt by a sling stone at the very start (Livy 22.49.1); Polybius has him still unhurt after the fight of the horse (3.116.1)." }
+      - { t: "-216-08-02T08:40", kind: action, text: "He rides to the centre, throws himself into the fight and cheers his men on; Hannibal does the same there (Polybius 3.116.2-4)." }
+      - { t: "-216-08-02T12:45", kind: killed, text: "He falls in the thick of the fight after many dreadful wounds, while Hasdrubal's horse is charging the rear (Polybius 3.116.9). Livy has him sitting on a stone covered in blood, refusing the tribune Lentulus' horse and sending word to the Senate and to Fabius, then overwhelmed (22.49.6-12). The hour is a guess." }
+  - id: servilius
+    name: Gnaeus Servilius Geminus
+    role: "Consul of the year before; he commanded the centre (Livy 22.45.8), with Marcus Atilius in Polybius (3.114.6)."
+    side: romans
+    track:
+      - { t: "-216-08-02T04:15", with: legions-centre }
+    events:
+      - { t: "-216-08-02T13:30", kind: killed, text: "Killed (Polybius 3.116.11; Livy 22.49.16). The hour is a guess." }
+  - id: minucius
+    name: Marcus Minucius Rufus
+    role: "Master of the Horse the year before. Livy names him among the dead (22.49.16); where he stood is not known: drawn with the allies of the centre."
+    side: romans
+    track:
+      - { t: "-216-08-02T04:15", with: allies-centre }
+    events:
+      - { t: "-216-08-02T13:30", kind: killed, text: "Among the dead (Livy 22.49.16); Polybius does not name him. The hour is a guess." }
+  - id: scipio
+    name: Publius Cornelius Scipio
+    role: "Military tribune, the later Africanus. Where he fought is not known: drawn with the legions of the right. He survived (Livy 22.53.1-2)."
+    side: romans
+    track:
+      - { t: "-216-08-02T04:15", with: legions-right-centre }
+      - { t: "-216-08-02T16:20", with: legions-right-centre }
+      - { t: "-216-08-02T17:00", at: [16.1920, 41.3177] }
+    events:
+      - { t: "-216-08-02T17:00", kind: leaves, at: [16.1920, 41.3177], text: "Escaped, how is not told; drawn to the smaller camp. At Canusium he and Appius Claudius are given the command of the survivors, and he makes the young nobles who meant to leave Italy swear not to abandon the Republic (Livy 22.53)." }
+moments:
+  - t: "-216-08-02T04:15"
+    title: Before first light
+    body:
+      - "The year after the disaster at Lake Trasimene, Rome has put eight legions and as many allies into the field, about 80,000 foot and 6,000 horse, under the consuls Lucius Aemilius Paullus and Gaius Terentius Varro (Polybius 3.107.9, 3.113.5). Hannibal, with about 40,000 foot and 10,000 horse (Polybius 3.114.5), has taken the citadel of Cannae, the Romans' store of grain."
+      - "The consuls command on alternate days, and today is Varro's. At break of day he puts out the signal for battle, a scarlet tunic over his tent (Plutarch, Fabius 15.1). Two thirds of the army are in the larger camp by the Aufidus, a third in the smaller camp across the river; Hannibal's camp is on the same bank as the larger (Polybius 3.110.8-10, 3.111.11), the left bank as Kromayer places them."
+      - "Which bank the battle was fought on, and where along the river, has been argued for a century and a half. This map follows Kromayer and Daly: on the right bank, on the open plain east of the hill of Cannae, the Roman right on the river below the scarp. The notes give the other views."
+    view: { center: [16.165, 41.315], size_km: [9, 6.5] }
+  - t: "-216-08-02T04:50"
+    title: The Romans cross the river
+    body:
+      - "Just after sunrise Varro leads the army out of both camps. Those from the larger camp cross the river and form up, and those from the smaller camp take their places beside them in the same line, the whole army facing south (Polybius 3.113.1-2; Livy 22.45.6). Ten thousand foot stay in the larger camp, to attack Hannibal's camp during the battle (Polybius 3.117.8)."
+  - t: "-216-08-02T05:15"
+    title: Hannibal crosses in two places
+    body:
+      - "Hannibal sends his slingers and spearmen over the river first to stand in front, then leads the rest out of his camp and crosses in two places (Polybius 3.113.6); as each division comes over he gives it its place in the line (Livy 22.46.1). The fords drawn are guesses."
+      - "Plutarch has Hannibal ride with a few companions to a gently sloping ridge to watch the Romans form. Gisco, beside him, says their numbers are astonishing; Hannibal answers that something more astonishing has escaped him: 'in all this multitude there is no one who is called Gisco' (Fabius 15.2-3)."
+  - t: "-216-08-02T07:00"
+    title: The two lines
+    body:
+      - "The Romans: their cavalry on the right by the river under Paullus, the allied horse on the left under Varro, the foot between them with its maniples closer together than usual, each 'many times deeper than broad'. The centre is under Servilius, with Marcus Atilius in Polybius' account. The light troops stand in front (Polybius 3.113.3-4, 3.114.6; Livy 22.45.6-8)."
+      - "Hannibal puts his Spanish and Celtic horse on his left by the river, under Hasdrubal, and the Numidians on his right, under Hanno in Polybius, Maharbal in Livy. Half of the African foot stands next to each wing of horse. Between them the Spaniards and Gauls, in alternate companies, are pushed forward in the middle into a crescent, its companies thinner towards the ends (Polybius 3.113.7-9, 3.114.1-7)."
+      - "As the Romans face south and the Carthaginians north, the rising sun troubles neither (Polybius 3.114.8; Livy 22.46.8). How long the lines were is argued: this map draws about two kilometres a side, as Goldsworthy reckons; Kromayer drew nearly five."
+    view: { center: [16.188, 41.306], size_km: [5, 3.6] }
+  - t: "-216-08-02T07:12"
+    title: The light troops
+    body:
+      - "The battle opens between the light troops in front of the lines, and for a time neither side has the advantage (Polybius 3.115.1; Livy 22.47.1). Appian puts the start after the second hour of the day (Hannibalic War 25). Livy has Paullus badly hurt by a sling stone at the very start (22.49.1)."
+  - t: "-216-08-02T07:40"
+    title: The horse by the river
+    body:
+      - "The Spanish and Celtic horse meet the Roman horse between the river and the Roman foot. With no room to wheel, they dismount and fight man to man (Polybius 3.115.2-3); Livy calls the fight fierce but short (22.47.3). Most of the Romans are killed, and the rest are driven along the river and cut down (Polybius 3.115.4)."
+      - "On the other wing the Numidians neither gain nor lose much against the allied horse, but keep it out of the fight (Polybius 3.116.5)."
+    view: { center: [16.176, 41.309], size_km: [3, 2.2] }
+  - t: "-216-08-02T08:30"
+    title: The legions advance
+    body:
+      - "As the fight of the horse ends, the heavy foot go forward (Livy 22.47.4). The Roman centre meets the bulge of the crescent first; the Spaniards and Gauls keep their ranks for a time and fight bravely (Polybius 3.115.4-7)."
+  - t: "-216-08-02T10:15"
+    title: The crescent gives way
+    body:
+      - "Borne down by the weight of the legions, the Spaniards and Gauls give ground (Polybius 3.115.5), after long and repeated efforts, Livy says (22.47.5). Their line becomes level, then, as they go on giving ground, hollow (Livy 22.47.8). The Romans crowd in from the wings on the centre and follow them into the hollow (Polybius 3.115.6-8)."
+      - "No source gives the hours of the fight. Zonaras has neither side gaining the upper hand until noon (9.1); the times here are a sketch fitted between that and Appian's end, two hours before nightfall."
+  - t: "-216-08-02T11:30"
+    title: The Africans turn in
+    body:
+      - "The Romans have pressed so far into the hollow that the African foot now stands on both their flanks. The Africans on the right turn to their left, those on the left to their right, and charge into the Roman flanks (Polybius 3.115.8-10). The Romans can no longer keep their ranks and turn singly or in companies to meet them (Polybius 3.115.12)."
+      - "Hasdrubal, having cut up nearly all the Roman horse by the river, rides behind the Roman army to help the Numidians; seeing him coming, the allied horse breaks and flees (Polybius 3.116.6), Varro with it."
+      - "Livy here has five hundred Numidians come over as deserters with swords hidden under their mail and fall on the Roman rear (22.48.2-4), Appian Celtiberians (Hannibalic War 22-23); Livy also has a wind, the Volturnus, blowing dust into the Romans' faces (22.46.9). Polybius has neither, and the map draws neither."
+    view: { center: [16.188, 41.306], size_km: [5, 3.6] }
+  - t: "-216-08-02T12:15"
+    title: Surrounded
+    body:
+      - "Leaving the Numidians to chase the allied horse, Hasdrubal leads his squadrons against the rear of the legions, charging again and again at many points at once (Polybius 3.116.7-8). The Roman army is surrounded: the Spaniards and Gauls in front, the Africans on both flanks, the horse behind."
+      - "Paullus, in Polybius' account unhurt after the fight of the horse, has ridden to the centre to fight and cheer his men on; Hannibal, in the centre since the start, does the same (Polybius 3.116.1-4)."
+    view: { center: [16.186, 41.304], size_km: [3, 2.2] }
+  - t: "-216-08-02T14:00"
+    title: The killing
+    body:
+      - "Hemmed in on every side, the Romans are cut down where they stand (Polybius 3.116.9-11). So many fall that Hannibal does not even try to learn the number of the common soldiers (Zonaras 9.1). Polybius gives about 70,000 Roman dead (3.117.4), Livy 48,200 (22.49.15); some modern writers think far fewer (forces.md)."
+      - "Paullus falls in the thick of the fight after many wounds (Polybius 3.116.9). Livy tells how the tribune Gnaeus Lentulus found him sitting on a stone covered in blood and offered him his horse; he refused, sent word to the Senate and to Fabius, and was overwhelmed (22.49.6-12). Servilius is killed, and Minucius, Master of the Horse the year before, with both quaestors, 29 military tribunes and 80 senators or men eligible to be (Livy 22.49.16-17)."
+  - t: "-216-08-02T16:50"
+    title: The end of the fighting
+    body:
+      - "The fighting ends two hours before nightfall (Appian, Hannibalic War 25). Of Hannibal's army about 4,000 Celts, 1,500 Spaniards and Africans and 200 horse are dead (Polybius 3.117.6); Livy gives about 8,000 (22.52.6)."
+      - "Livy has 7,000 Romans escape to the smaller camp, 10,000 to the larger and 2,000 to the village of Cannae, where Carthalo's horse surrounds them at once (22.49.13-14)."
+  - t: "-216-08-02T17:50"
+    title: The camps
+    body:
+      - "The ten thousand from the larger camp have been attacking Hannibal's camp. Its guard held at first but was hard pressed; now Hannibal, victorious everywhere, comes to its aid, routs the Romans and shuts them up in their own camp. Two thousand are killed and the rest made prisoner (Polybius 3.117.8-11): that evening in Polybius, as drawn; Livy has it the next day (22.52), which Goldsworthy thinks more likely."
+    view: { center: [16.150, 41.322], size_km: [5, 3.6] }
+  - t: "-216-08-02T18:30"
+    title: Maharbal
+    body:
+      - "Hannibal's officers urge him to rest for the remainder of the day and the night. Maharbal, commander of the horse, will not: 'in five days you will be feasting as victor in the Capitol. Follow me; I will go in advance with the cavalry.' Hannibal wants time to think it over. 'You know how to win victory, Hannibal,' says Maharbal, 'you do not know how to use it' (Livy 22.51.1-4)."
+      - "Varro reaches Venusia with seventy horse (Polybius 3.117.2). In the night men from the camps break out through Hannibal's tired guards to Canusium (Livy 22.50; Appian, Hannibalic War 26). Among the survivors are the young tribunes Publius Scipio and Appius Claudius, who days later take command of them there (Livy 22.53)."
+notes:
+  - "The main source is Polybius (3.106-118), who wrote about seventy years later and knew Scipio Aemilianus, the grandson of Paullus. Livy (22.34-61) follows him in much but adds episodes of his own, and Appian, Plutarch and Zonaras later stories. Where they disagree, the map follows Polybius and says so."
+  - "The place. Polybius and Livy agree that the Romans faced south with their right on the river, but the river has moved and neither names the bank. Kromayer (1912) and Daly (2002) put the battle on the right bank east of the hill of Cannae; Connolly and Goldsworthy on the right bank further west; Delbrück, De Sanctis and others on the left bank. The map follows Kromayer and Daly, and draws today's river, which in the battle stretch lies within about 300 m of Kromayer's."
+  - "The date is 2 August by the Roman calendar of the day (Quadrigarius in Gellius 5.17.5; Macrobius 1.16.26). That calendar was out of step with the seasons; modern reckonings of the solar date range from about 1 July (Derow) to mid-August. The map keeps 2 August, the usual date, for the light: sunrise about 04:46, sunset about 19:19. No source gives a clock time; the times are a modern sketch round Polybius' 'just after sunrise', Appian's start after the second hour and end two hours before nightfall, and Zonaras' noon."
+  - "Numbers: 80,000 Roman foot and 6,000 horse, of whom 10,000 stayed in the larger camp; 40,000 Carthaginian foot and 10,000 horse (Polybius 3.113.5, 3.114.5, 3.117.8). Each Roman block of foot on the map stands for two or three legions or allied alae. Frontages follow Goldsworthy, about 2 km a side; Kromayer reckoned about 3 km (pp. 324-325); his map draws about 4.7 km."
+  - "Not drawn: the false deserters (Livy, Appian), Appian's ambush from the ravines, the wind and dust (Livy and later writers), and Appian's reserve of horse, none of them in Polybius. The research notes in this site's source code give what each source says, marked attested or modern."
+sources:
+  - { title: "Polybius, Histories 3.106-118 and 6.19-42, trans. W. R. Paton (Loeb, 1922), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/3*.html" }
+  - { title: "Livy, History of Rome 22.34-61, trans. Canon Roberts (1905), on Perseus", url: "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0145" }
+  - { title: "Appian, The Hannibalic War 17-27, trans. H. White (1899), on Perseus", url: "http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0230" }
+  - { title: "Plutarch, Fabius Maximus 14-16, trans. B. Perrin (1916), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Fabius_Maximus*.html" }
+  - { title: "Zonaras 9.1, in Cassius Dio, trans. E. Cary (1914), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/15*.html" }
+  - { title: "Frontinus, Stratagems book 2, trans. C. E. Bennett (1925), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/Strategemata/2*.html" }
+  - { title: "Gellius, Attic Nights 5.17, on the date", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Gellius/5*.html" }
+  - { title: "J. Kromayer and G. Veith, Antike Schlachtfelder III.1 (1912): Cannae, with Karte 8", url: "https://archive.org/details/antikeschlachtbd3abt1krom" }
+  - { title: "A. Goldsworthy, Cannae (2001)" }
+  - { title: "T. A. Dodge, Hannibal (1891)", url: "https://archive.org/details/hannibalahistor01dodggoog" }
+  - { title: "Wikipedia, Battle of Cannae", url: "https://en.wikipedia.org/wiki/Battle_of_Cannae" }
+  - { title: "Elevation: Copernicus GLO-30 (ESA); today's river, coast and modern works: OpenStreetMap contributors (ODbL)" }

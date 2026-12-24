@@ -1,0 +1,1836 @@
+id: waterloo-1815
+name: Battle of Waterloo
+kind: battle
+summary: >-
+  Napoleon attacks Wellington's army on its ridge south of Brussels, and has to beat it before the Prussians come. They come, and by night his empire is lost.
+checked: true
+war: napoleonic-wars
+step: 16
+start: 1815-06-18T06:00
+end: 1815-06-18T22:00
+view:
+  center: [4.4325, 50.6815]
+  size_km: [10.4, 8.6]
+sides:
+  - { id: french, name: French army, ink: navy, polities: [france] }
+  - { id: allies, name: "Wellington's army", ink: red, polities: [united-kingdom, netherlands] }
+  - { id: prussians, name: Prussian army, ink: slate, polities: [prussia] }
+units:
+  # ---- Wellington's army ----
+  - id: al-vivian
+    side: allies
+    name: "Vivian's hussar brigade (10th, 18th Hussars, 1st Hussars KGL)"
+    short: "Vivian"
+    type: cavalry
+    echelon: brigade
+    strength: 1463
+    track:
+      - { t: 1815-06-18T06:00, at: [4.43679, 50.68545], facing: 160, state: formed, frontage_m: 300, depth_m: 60, note: "In line behind the Ohain road on the far left, its right on the lane from Smohain to Verd Cocou, its left in the air (Siborne, 327)" }
+      - { t: 1815-06-18T14:20, at: [4.43679, 50.68545], facing: 160, state: formed, frontage_m: 300, depth_m: 60 }
+      - { t: 1815-06-18T14:31, at: [4.43679, 50.68545], facing: 160, state: moving, frontage_m: 300, depth_m: 60 }
+      - { t: 1815-06-18T14:35, at: [4.42970, 50.68419], facing: 170, state: formed, frontage_m: 220, depth_m: 80, note: "The 10th and 18th move to the right through the hollow way when Ponsonby's brigade is seen in trouble; they are not needed (Siborne, 424)" }
+      - { t: 1815-06-18T19:07, at: [4.42970, 50.68419], facing: 170, state: formed, frontage_m: 220, depth_m: 80 }
+      - { t: 1815-06-18T19:10, at: [4.42970, 50.68419], facing: 260, state: moving, frontage_m: 80, depth_m: 300, note: "Hearing the Prussians are coming along the road from Ohain, Vivian takes his brigade to the centre without orders, along the foot of the slope behind the left wing (Siborne, 508)" }
+      - { t: 1815-06-18T19:25, at: [4.41005, 50.68289], facing: 175, state: formed, frontage_m: 200, depth_m: 80, note: "Behind Kruse's Nassauers and the Brunswickers, the 10th and 18th in front: the Nassauers falling back are stopped against the horses of the 10th (Siborne, 514-516)" }
+      - { t: 1815-06-18T19:55, at: [4.41005, 50.68289], facing: 175, state: moving, frontage_m: 200, depth_m: 80 }
+      - { t: 1815-06-18T20:00, at: [4.40206, 50.68113], facing: 260, state: moving, frontage_m: 80, depth_m: 300, note: "Ordered to cross the ridge by the right of Maitland's Guards and attack the reserves near La Belle Alliance (Siborne, 546)" }
+      - { t: 1815-06-18T20:10, at: [4.40461, 50.67591], facing: 160, state: engaged, frontage_m: 300, depth_m: 80, note: "The 10th and the 2nd Light Dragoons KGL scatter the cavalry beside the Guard's squares; the 18th rides down the guns and cavalry by the squares' right (Siborne, 549-559)" }
+      - { t: 1815-06-18T20:22, at: [4.40461, 50.67591], facing: 160, state: moving, frontage_m: 300, depth_m: 80 }
+      - { t: 1815-06-18T20:30, at: [4.41370, 50.66677], facing: 175, state: engaged, frontage_m: 250, depth_m: 100, note: "Past La Belle Alliance, caught in the crowd of fugitives between La Belle Alliance and Rossomme; in the dark the 18th exchanges cuts with Prussian cavalry (Siborne, 573, 580)" }
+      - { t: 1815-06-18T21:04, at: [4.41370, 50.66677], facing: 175, state: moving, frontage_m: 250, depth_m: 100 }
+      - { t: 1815-06-18T21:30, at: [4.39993, 50.64039], facing: 170, state: formed, frontage_m: 250, depth_m: 100, note: "Bivouacs on the French side of the Bois du Callois, close to the hamlet of Hilaincourt, further ahead than Vandeleur (Siborne, 582)" }
+  - id: al-vandeleur
+    side: allies
+    name: "Vandeleur's light dragoon brigade (11th, 12th, 16th Light Dragoons)"
+    short: "Vandeleur"
+    type: cavalry
+    echelon: brigade
+    strength: 1305
+    track:
+      - { t: 1815-06-18T06:00, at: [4.43109, 50.68404], facing: 170, state: formed, frontage_m: 220, depth_m: 120, note: "In columns of squadrons on Vivian's right, its own right on a narrow hedged lane (Siborne, 329)" }
+      - { t: 1815-06-18T14:10, at: [4.43109, 50.68404], facing: 200, state: moving, frontage_m: 220, depth_m: 120, note: "Goes back first to cross a hollow way, then comes up through Best's Hanoverians on the crest (Siborne, 422)" }
+      - { t: 1815-06-18T14:25, at: [4.42474, 50.67816], facing: 190, state: engaged, frontage_m: 300, depth_m: 80, note: "The 12th, under Frederick Ponsonby, breaks the last intact column of Marcognet's and rolls up the lancers chasing the Union Brigade; the 16th, with Vandeleur, charges them in front (Siborne, 422-423)" }
+      - { t: 1815-06-18T14:36, at: [4.42474, 50.67816], facing: 190, state: moving, frontage_m: 300, depth_m: 80 }
+      - { t: 1815-06-18T14:40, at: [4.42530, 50.68301], facing: 170, state: formed, frontage_m: 190, depth_m: 120, note: "Re-forms on the inner slope, more to the right than before (Siborne, 427)" }
+      - { t: 1815-06-18T19:12, at: [4.42530, 50.68301], facing: 170, state: formed, frontage_m: 190, depth_m: 120 }
+      - { t: 1815-06-18T19:15, at: [4.42530, 50.68301], facing: 260, state: moving, frontage_m: 50, depth_m: 300, note: "Ordered by Uxbridge to follow Vivian to the centre (Siborne, 509)" }
+      - { t: 1815-06-18T19:40, at: [4.39815, 50.68234], facing: 165, state: formed, frontage_m: 220, depth_m: 120, note: "Behind Maitland's Guards; closes its intervals to stop d'Aubremé's wavering squares from going back (Siborne, 526-527)" }
+      - { t: 1815-06-18T20:02, at: [4.39815, 50.68234], facing: 165, state: moving, frontage_m: 220, depth_m: 120 }
+      - { t: 1815-06-18T20:05, at: [4.39780, 50.67861], facing: 170, state: moving, frontage_m: 80, depth_m: 300, note: "Sent over the ridge in column of half squadrons along the east side of Hougoumont (Siborne, 566)" }
+      - { t: 1815-06-18T20:25, at: [4.40489, 50.66872], facing: 170, state: engaged, frontage_m: 250, depth_m: 120, note: "Charges a large column forming square in the valley; the 11th takes the last battery firing from the French left (Siborne, 566-567)" }
+      - { t: 1815-06-18T20:36, at: [4.40489, 50.66872], facing: 170, state: moving, frontage_m: 250, depth_m: 120 }
+      - { t: 1815-06-18T20:45, at: [4.40914, 50.65973], facing: 170, state: engaged, frontage_m: 250, depth_m: 120, note: "Furthest of the allies to the front; the Grenadiers à cheval of the Guard walk off past it in perfect order (Siborne, 575)" }
+      - { t: 1815-06-18T21:19, at: [4.40914, 50.65973], facing: 170, state: moving, frontage_m: 250, depth_m: 120 }
+      - { t: 1815-06-18T21:30, at: [4.39993, 50.64938], facing: 170, state: formed, frontage_m: 250, depth_m: 120, note: "Bivouacs near the Bois du Callois (Siborne, 582)" }
+  - id: al-orange-nassau
+    side: allies
+    name: "Orange-Nassau Regiment (2 battalions, Saxe-Weimar's brigade)"
+    short: "Orange-Nassau"
+    type: infantry
+    echelon: regiment
+    strength: 1591
+    track:
+      - { t: 1815-06-18T06:00, at: [4.43891, 50.67978], facing: 180, state: formed, frontage_m: 350, depth_m: 120, note: "Holds Smohain and La Haye, with a squadron of the 10th Hussars in Smohain (Siborne, 327-329)" }
+      - { t: 1815-06-18T13:45, at: [4.43891, 50.67978], facing: 180, state: engaged, frontage_m: 350, depth_m: 120, note: "A persistent skirmish with Durutte's right brigade round La Haye and Smohain (Siborne, 393)" }
+      - { t: 1815-06-18T17:30, at: [4.43891, 50.67978], facing: 180, state: engaged, frontage_m: 350, depth_m: 120, note: "Losthin's three Prussian battalions come out of the south-east of Smohain, unexpected by both sides (Siborne, 494)" }
+      - { t: 1815-06-18T19:27, at: [4.43891, 50.67978], facing: 180, state: engaged, frontage_m: 350, depth_m: 120 }
+      - { t: 1815-06-18T19:30, at: [4.43764, 50.68095], facing: 180, state: engaged, frontage_m: 270, depth_m: 120, note: "Durutte's skirmishers push into the valley; the Nassauers leave the houses of Papelotte but hold the farms of Papelotte and La Haye (Siborne, 537)" }
+      - { t: 1815-06-18T19:50, at: [4.43693, 50.68131], facing: 180, state: engaged, frontage_m: 270, depth_m: 120, note: "Zieten's 1st Brigade, coming down from Ohain, takes them for French and fires into them for some minutes (Siborne, 541)" }
+      - { t: 1815-06-18T20:08, at: [4.43693, 50.68131], facing: 180, state: moving, frontage_m: 270, depth_m: 120 }
+      - { t: 1815-06-18T20:15, at: [4.43495, 50.67591], facing: 180, state: engaged, frontage_m: 270, depth_m: 120, note: "Up the heights against Durutte with the Prussians (Siborne, 570)" }
+      - { t: 1815-06-18T20:53, at: [4.43495, 50.67591], facing: 180, state: moving, frontage_m: 270, depth_m: 120 }
+      - { t: 1815-06-18T21:00, at: [4.43281, 50.67232], facing: 180, state: formed, frontage_m: 270, depth_m: 120 }
+  - id: al-nassau2
+    side: allies
+    name: "2nd Nassau Regiment, 2nd and 3rd battalions (Saxe-Weimar's brigade)"
+    short: "2nd Nassau"
+    type: infantry
+    echelon: regiment
+    strength: 1700
+    track:
+      - { t: 1815-06-18T06:00, at: [4.43239, 50.68068], facing: 175, state: formed, frontage_m: 300, depth_m: 100, note: "Under the brow of the ridge, a little west of the lane up from Papelotte; its light company holds the farm (Siborne, 329)" }
+      - { t: 1815-06-18T13:50, at: [4.43353, 50.68023], facing: 175, state: engaged, frontage_m: 300, depth_m: 100, note: "Durutte's skirmishers take Papelotte from Captain Rettberg's light company; with four more companies he takes it back (Siborne, 393)" }
+      - { t: 1815-06-18T19:50, at: [4.43353, 50.68023], facing: 175, state: engaged, frontage_m: 240, depth_m: 100, note: "Fired on by Zieten's Prussians, who take them for French by their uniforms (Siborne, 541)" }
+      - { t: 1815-06-18T20:06, at: [4.43353, 50.68023], facing: 175, state: moving, frontage_m: 240, depth_m: 100 }
+      - { t: 1815-06-18T20:15, at: [4.43112, 50.67546], facing: 180, state: engaged, frontage_m: 240, depth_m: 100 }
+      - { t: 1815-06-18T20:54, at: [4.43112, 50.67546], facing: 180, state: moving, frontage_m: 240, depth_m: 100 }
+      - { t: 1815-06-18T21:00, at: [4.42899, 50.67232], facing: 180, state: formed, frontage_m: 240, depth_m: 100 }
+  - id: al-vincke
+    side: allies
+    name: "Vincke's 5th Hanoverian Brigade (Landwehr)"
+    short: "Vincke"
+    type: infantry
+    echelon: brigade
+    strength: 2508
+    track:
+      - { t: 1815-06-18T06:00, at: [4.43142, 50.68252], facing: 175, state: formed, frontage_m: 260, depth_m: 120, note: "In battalion columns on the reverse slope behind the junction of the Papelotte lane and the Ohain road: the left of the infantry (Siborne, 329)" }
+      - { t: 1815-06-18T15:00, at: [4.43142, 50.68252], facing: 175, state: formed, frontage_m: 260, depth_m: 120 }
+      - { t: 1815-06-18T18:25, at: [4.43142, 50.68252], facing: 175, state: moving, frontage_m: 260, depth_m: 120 }
+      - { t: 1815-06-18T18:45, at: [4.41482, 50.68545], facing: 175, state: formed, frontage_m: 250, depth_m: 120, note: "In reserve before Mont-Saint-Jean, on both sides of the high road (Siborne, 489, 593)" }
+      - { t: 1815-06-18T20:10, at: [4.41482, 50.68545], facing: 175, state: formed, frontage_m: 250, depth_m: 120 }
+      - { t: 1815-06-18T20:58, at: [4.41482, 50.68545], facing: 175, state: moving, frontage_m: 250, depth_m: 120 }
+      - { t: 1815-06-18T21:15, at: [4.41776, 50.66730], facing: 175, state: formed, frontage_m: 250, depth_m: 120, note: "Halts for the night on the ground the French held in the morning (Siborne, 581-582)" }
+  - id: al-best
+    side: allies
+    name: "Best's 4th Hanoverian Brigade (Landwehr)"
+    short: "Best"
+    type: infantry
+    echelon: brigade
+    strength: 2481
+    track:
+      - { t: 1815-06-18T06:00, at: [4.42791, 50.68143], facing: 175, state: formed, frontage_m: 210, depth_m: 60, note: "Its right on the knoll, the highest point of the left wing; Lüneburg, Verden and Osterode deployed, Münden in reserve (Siborne, 330)" }
+      - { t: 1815-06-18T12:15, at: [4.42791, 50.68143], facing: 175, state: formed, frontage_m: 140, depth_m: 100, note: "Forms battalion squares when French cavalry come up from Papelotte to see whether the knoll is entrenched (Siborne, 377)" }
+      - { t: 1815-06-18T13:30, at: [4.42791, 50.68143], facing: 175, state: engaged, frontage_m: 210, depth_m: 60 }
+      - { t: 1815-06-18T14:37, at: [4.42791, 50.68143], facing: 175, state: moving, frontage_m: 210, depth_m: 60 }
+      - { t: 1815-06-18T14:40, at: [4.42688, 50.68138], facing: 175, state: formed, frontage_m: 330, depth_m: 60, note: "Closes to the right with Pack's on Kempt's to fill the gap left by Bylandt (Siborne, 426)" }
+      - { t: 1815-06-18T20:10, at: [4.42688, 50.68138], facing: 175, state: formed, frontage_m: 330, depth_m: 60, note: "Stood almost the whole day on the far left of the front line (Siborne, 593)" }
+      - { t: 1815-06-18T20:43, at: [4.42688, 50.68138], facing: 175, state: moving, frontage_m: 330, depth_m: 60 }
+      - { t: 1815-06-18T20:50, at: [4.42616, 50.67322], facing: 175, state: moving, frontage_m: 330, depth_m: 60 }
+      - { t: 1815-06-18T21:15, at: [4.42616, 50.66917], facing: 175, state: formed, frontage_m: 330, depth_m: 60, note: "Halts for the night on the ground the French held in the morning (Siborne, 581-582)" }
+  - id: al-bylandt
+    side: allies
+    name: "Bylandt's 1st Netherlands Brigade"
+    short: "Bylandt"
+    type: infantry
+    echelon: brigade
+    strength: 3337
+    track:
+      - { t: 1815-06-18T06:00, at: [4.41992, 50.68023], facing: 175, state: formed, frontage_m: 600, depth_m: 30, note: "Deployed on the forward slope between the knoll and the high road, in a two-deep line; the 5th Militia and four guns of Bijleveld's battery behind the hedge (Siborne, 330-331, 396)" }
+      - { t: 1815-06-18T13:40, at: [4.41992, 50.68023], facing: 175, state: engaged, frontage_m: 600, depth_m: 30, note: "Under the fire of the grand battery, then of d'Erlon's columns (Siborne, 393)" }
+      - { t: 1815-06-18T13:55, at: [4.41992, 50.68023], facing: 175, state: routed, frontage_m: 600, depth_m: 30, note: "Fires with little effect and goes back all together; the officers cannot rally it at the hedge (Siborne, 395-396)" }
+      - { t: 1815-06-18T14:05, at: [4.41911, 50.68429], facing: 175, state: formed, frontage_m: 300, depth_m: 80, note: "Stops behind the ridge and stays there as a reserve for the rest of the day (Siborne, 396)" }
+      - { t: 1815-06-18T20:10, at: [4.41911, 50.68429], facing: 175, state: formed, frontage_m: 300, depth_m: 80 }
+  - id: al-pack
+    side: allies
+    name: "Pack's 9th British Brigade (1st Royal Scots, 42nd, 44th, 92nd)"
+    short: "Pack"
+    type: infantry
+    echelon: brigade
+    strength: 2310
+    track:
+      - { t: 1815-06-18T06:00, at: [4.42304, 50.68230], facing: 172, state: formed, frontage_m: 450, depth_m: 60, note: "In battalion columns on the reverse slope about 200 yards behind the Ohain road: from the left the 44th on the knoll, the 92nd, the 42nd and the Royals (Siborne, 331)" }
+      - { t: 1815-06-18T13:58, at: [4.42304, 50.68230], facing: 172, state: moving, frontage_m: 450, depth_m: 60 }
+      - { t: 1815-06-18T14:05, at: [4.42381, 50.68098], facing: 172, state: engaged, frontage_m: 350, depth_m: 40, note: "'92nd, you must charge! All in front of you have given way': the 92nd, about 230 men, goes at Marcognet's column of 2,000 just as the Union Brigade rides through (Siborne, 413)" }
+      - { t: 1815-06-18T14:12, at: [4.42381, 50.68098], facing: 172, state: engaged, frontage_m: 350, depth_m: 40 }
+      - { t: 1815-06-18T14:15, at: [4.42360, 50.67969], facing: 175, state: engaged, frontage_m: 450, depth_m: 40, note: "The Royals and 42nd cross the hedge and take prisoners; Highlanders hold the dragoons' stirrups (Siborne, 414)" }
+      - { t: 1815-06-18T14:35, at: [4.42360, 50.67969], facing: 175, state: moving, frontage_m: 450, depth_m: 40 }
+      - { t: 1815-06-18T14:40, at: [4.42061, 50.68180], facing: 172, state: formed, frontage_m: 420, depth_m: 60, note: "Closes to the right on Kempt's (Siborne, 426)" }
+      - { t: 1815-06-18T18:35, at: [4.42061, 50.68180], facing: 172, state: moving, frontage_m: 420, depth_m: 60 }
+      - { t: 1815-06-18T18:45, at: [4.41340, 50.68419], facing: 175, state: formed, frontage_m: 200, depth_m: 80, note: "In contiguous columns behind Lambert's brigade, its right on the high road (Siborne, 489)" }
+      - { t: 1815-06-18T20:10, at: [4.41340, 50.68419], facing: 175, state: formed, frontage_m: 200, depth_m: 80 }
+      - { t: 1815-06-18T20:50, at: [4.41340, 50.68419], facing: 175, state: moving, frontage_m: 200, depth_m: 80 }
+      - { t: 1815-06-18T21:15, at: [4.41364, 50.66730], facing: 175, state: formed, frontage_m: 250, depth_m: 80, note: "Halts for the night on the ground the French held in the morning (Siborne, 581-582)" }
+  - id: al-kempt
+    side: allies
+    name: "Kempt's 8th British Brigade (28th, 32nd, 79th)"
+    short: "Kempt"
+    type: infantry
+    echelon: brigade
+    strength: 2515
+    track:
+      - { t: 1815-06-18T06:00, at: [4.41536, 50.68119], facing: 175, state: formed, frontage_m: 410, depth_m: 60, note: "In battalion columns a little behind the hedge of the Ohain road, the 32nd's right on the high bank of the Brussels road; then the 79th and 28th (Siborne, 331)" }
+      - { t: 1815-06-18T13:55, at: [4.41571, 50.68101], facing: 175, state: formed, frontage_m: 380, depth_m: 30, note: "Deployed about fifty yards behind the hedge (Siborne, 398)" }
+      - { t: 1815-06-18T14:02, at: [4.41602, 50.67987], facing: 178, state: engaged, frontage_m: 380, depth_m: 30, note: "Picton brings it up to the hedge: one volley, then 'Charge! charge! Hurrah!' through both hedges of the road; Donzelot's column breaks and flees (Siborne, 400-402)" }
+      - { t: 1815-06-18T14:15, at: [4.41602, 50.68023], facing: 175, state: formed, frontage_m: 380, depth_m: 30, note: "Kempt halts and re-forms; he has no reserve (Siborne, 403)" }
+      - { t: 1815-06-18T18:30, at: [4.41547, 50.68091], facing: 175, state: engaged, frontage_m: 380, depth_m: 30, note: "Behind the embanked hedge of the Ohain road, firing on the French on the knoll above the sand pit (Siborne, 488, 511)" }
+      - { t: 1815-06-18T20:10, at: [4.41547, 50.68091], facing: 175, state: engaged, frontage_m: 380, depth_m: 30 }
+      - { t: 1815-06-18T20:56, at: [4.41547, 50.68091], facing: 175, state: moving, frontage_m: 380, depth_m: 30 }
+      - { t: 1815-06-18T21:15, at: [4.41549, 50.66865], facing: 175, state: formed, frontage_m: 420, depth_m: 40, note: "Halts for the night on the ground the French held in the morning (Siborne, 581-582)" }
+  - id: al-95th
+    side: allies
+    name: "1st Battalion 95th Rifles"
+    short: "1/95th"
+    type: infantry
+    echelon: battalion
+    strength: 549
+    track:
+      - { t: 1815-06-18T06:00, at: [4.41326, 50.67969], facing: 180, state: formed, frontage_m: 180, depth_m: 40, note: "Two companies in the sand pit, one on the knoll and hedge behind it, an abatis across the high road; the rest line the Ohain road from the crossroads (Siborne, 331-332)" }
+      - { t: 1815-06-18T13:45, at: [4.41326, 50.67969], facing: 180, state: engaged, frontage_m: 180, depth_m: 40, note: "Their fire turns Donzelot's left column away from the sand pit; the companies fall back to the hedge, then to their reserve (Siborne, 399-400)" }
+      - { t: 1815-06-18T14:00, at: [4.41354, 50.68060], facing: 180, state: engaged, frontage_m: 200, depth_m: 20 }
+      - { t: 1815-06-18T14:17, at: [4.41354, 50.68060], facing: 180, state: engaged, frontage_m: 200, depth_m: 20 }
+      - { t: 1815-06-18T14:20, at: [4.41343, 50.67911], facing: 180, state: engaged, frontage_m: 180, depth_m: 40, note: "Drive the French skirmishers back beyond the knoll by the sand pit; three companies hold the knoll again (Siborne, 404, 426)" }
+      - { t: 1815-06-18T18:25, at: [4.41343, 50.67911], facing: 180, state: engaged, frontage_m: 180, depth_m: 40, note: "Fired down on from La Haye Sainte and the bank of the road; they fall back to the Ohain road and shoot the gunners of two French guns pushed round the garden (Siborne, 479-481)" }
+      - { t: 1815-06-18T18:32, at: [4.41343, 50.67911], facing: 180, state: engaged, frontage_m: 180, depth_m: 40 }
+      - { t: 1815-06-18T18:35, at: [4.41368, 50.68044], facing: 180, state: engaged, frontage_m: 250, depth_m: 20, note: "With the 4th, along the front hedge of the Ohain road (Siborne, 511)" }
+      - { t: 1815-06-18T20:10, at: [4.41368, 50.68044], facing: 180, state: engaged, frontage_m: 250, depth_m: 20 }
+      - { t: 1815-06-18T20:37, at: [4.41368, 50.68044], facing: 180, state: moving, frontage_m: 250, depth_m: 20 }
+      - { t: 1815-06-18T21:15, at: [4.41294, 50.67019], facing: 175, state: formed, frontage_m: 250, depth_m: 40, note: "Halts for the night on the ground the French held in the morning (Siborne, 581-582)" }
+  - id: al-lambert
+    side: allies
+    name: "Lambert's 10th British Brigade (4th, 27th, 40th)"
+    short: "Lambert"
+    type: infantry
+    echelon: brigade
+    strength: 2389
+    track:
+      - { t: 1815-06-18T06:00, at: [4.40730, 50.70199], facing: 190, state: moving, frontage_m: 60, depth_m: 400, note: "On the road from Ghent by forced marches (Siborne, 349)" }
+      - { t: 1815-06-18T09:00, at: [4.41170, 50.68617], facing: 175, state: formed, frontage_m: 200, depth_m: 120, note: "In reserve near the farm of Mont-Saint-Jean (Siborne, 349)" }
+      - { t: 1815-06-18T14:05, at: [4.41170, 50.68617], facing: 175, state: moving, frontage_m: 200, depth_m: 120, note: "Set moving when Ponsonby's dragoons charge (Siborne, 427)" }
+      - { t: 1815-06-18T14:35, at: [4.41453, 50.68329], facing: 175, state: formed, frontage_m: 120, depth_m: 150, note: "In column left of the Brussels road, behind and in support of Picton's division (Siborne, 427)" }
+      - { t: 1815-06-18T18:31, at: [4.41453, 50.68329], facing: 175, state: engaged, frontage_m: 120, depth_m: 150 }
+      - { t: 1815-06-18T18:35, at: [4.41411, 50.68124], facing: 175, state: engaged, frontage_m: 350, depth_m: 40, note: "The 40th behind the embanked hedge; the 27th in square in the angle of the two roads, one face on the chaussée: it loses more than half its men in a few minutes (Siborne, 511-512)" }
+      - { t: 1815-06-18T20:12, at: [4.41411, 50.68124], facing: 175, state: engaged, frontage_m: 350, depth_m: 40 }
+      - { t: 1815-06-18T20:15, at: [4.41283, 50.67816], facing: 180, state: engaged, frontage_m: 300, depth_m: 60, note: "With the Royal Scots, crosses to the Brussels road and takes La Haye Sainte, abandoned to the wounded and the dying (Siborne, 569)" }
+      - { t: 1815-06-18T20:46, at: [4.41283, 50.67816], facing: 180, state: moving, frontage_m: 300, depth_m: 60 }
+      - { t: 1815-06-18T21:00, at: [4.41698, 50.67019], facing: 175, state: formed, frontage_m: 300, depth_m: 60 }
+  - id: al-ompteda
+    side: allies
+    name: "Ompteda's 2nd KGL Brigade (1st Light, 5th and 8th Line)"
+    short: "Ompteda"
+    type: infantry
+    echelon: brigade
+    strength: 1200
+    commander: ompteda
+    track:
+      - { t: 1815-06-18T06:00, at: [4.40996, 50.68046], facing: 165, state: formed, frontage_m: 220, depth_m: 80, note: "In columns a little behind the cross road, its left on the Brussels road; the 2nd Light Battalion holds La Haye Sainte (Siborne, 332)" }
+      - { t: 1815-06-18T16:50, at: [4.40996, 50.68046], facing: 165, state: formed, frontage_m: 220, depth_m: 80 }
+      - { t: 1815-06-18T16:57, at: [4.40996, 50.68046], facing: 165, state: engaged, frontage_m: 220, depth_m: 80 }
+      - { t: 1815-06-18T17:00, at: [4.41048, 50.67927], facing: 165, state: engaged, frontage_m: 300, depth_m: 40, note: "The Prince of Orange sends the 5th and 8th Line forward; cuirassiers catch the 8th in the flank and cut down its right wing; its colour is lost and Colonel Schröder mortally wounded (Siborne, 460)" }
+      - { t: 1815-06-18T17:12, at: [4.41048, 50.67927], facing: 165, state: moving, frontage_m: 300, depth_m: 40 }
+      - { t: 1815-06-18T17:15, at: [4.41014, 50.68077], facing: 165, state: formed, frontage_m: 250, depth_m: 80, note: "The remnant posted behind the hollow way (Siborne, 460)" }
+      - { t: 1815-06-18T18:32, at: [4.41014, 50.68077], facing: 165, state: engaged, frontage_m: 250, depth_m: 80 }
+      - { t: 1815-06-18T18:35, at: [4.41042, 50.67924], facing: 165, state: engaged, frontage_m: 250, depth_m: 30, note: "Ordered against his own judgment, Ompteda leads the 5th Line towards La Haye Sainte's garden; cuirassiers roll it up from the flank (Siborne, 481-482)" }
+      - { t: 1815-06-18T18:42, at: [4.41042, 50.67924], facing: 165, state: routed, frontage_m: 250, depth_m: 30 }
+      - { t: 1815-06-18T18:45, at: [4.41026, 50.68107], facing: 165, state: routed, frontage_m: 120, depth_m: 40, note: "About thirty men are collected in the hollow way; Ompteda is among the dead (Siborne, 482)" }
+      - { t: 1815-06-18T19:15, at: [4.41026, 50.68107], facing: 165, state: formed, frontage_m: 120, depth_m: 40, note: "Reduced to a handful (Siborne, 511)" }
+      - { t: 1815-06-18T20:08, at: [4.41026, 50.68107], facing: 165, state: moving, frontage_m: 120, depth_m: 40 }
+      - { t: 1815-06-18T20:15, at: [4.41056, 50.67591], facing: 170, state: moving, frontage_m: 150, depth_m: 40 }
+      - { t: 1815-06-18T21:15, at: [4.41056, 50.66917], facing: 170, state: formed, frontage_m: 150, depth_m: 40, note: "Halts for the night on the ground the French held in the morning (Siborne, 581-582)" }
+  - id: al-baring
+    side: allies
+    name: "2nd Light Battalion KGL (Baring), garrison of La Haye Sainte"
+    short: "Baring"
+    type: infantry
+    echelon: battalion
+    strength: 400
+    commander: baring
+    track:
+      - { t: 1815-06-18T06:00, at: [4.41170, 50.67771], facing: 180, state: formed, frontage_m: 120, depth_m: 160, note: "Under 400 men in six companies: three in the orchard, two in the buildings, one in the garden. They have no tools, and burned the barn door for firewood in the night (Siborne, 335-336)" }
+      - { t: 1815-06-18T13:45, at: [4.41170, 50.67771], facing: 180, state: engaged, frontage_m: 120, depth_m: 160, note: "Donzelot's left brigade attacks the orchard and the buildings; Baring falls back on the barn (Siborne, 404-405)" }
+      - { t: 1815-06-18T14:05, at: [4.41184, 50.67807], facing: 180, state: engaged, frontage_m: 80, depth_m: 80, note: "The Lüneburg battalion sent to help is cut up by cuirassiers in the orchard; the buildings hold (Siborne, 405-406)" }
+      - { t: 1815-06-18T15:45, at: [4.41184, 50.67807], facing: 180, state: engaged, frontage_m: 80, depth_m: 80, note: "The orchard given up; the struggle is at the barn's western opening, where seventeen French dead lie as a rampart (Siborne, 439-440)" }
+      - { t: 1815-06-18T17:15, at: [4.41184, 50.67807], facing: 180, state: engaged, frontage_m: 80, depth_m: 80, note: "The French set the barn on fire; it is put out with the Nassauers' camp kettles from the pond. Baring has asked three times for ammunition (Siborne, 459-460)" }
+      - { t: 1815-06-18T18:15, at: [4.41184, 50.67807], facing: 180, state: engaged, frontage_m: 80, depth_m: 80, note: "Three or four cartridges a man; the French climb onto the roofs and break into the barn (Siborne, 475-477)" }
+      - { t: 1815-06-18T18:22, at: [4.41198, 50.67942], facing: 0, state: routed, frontage_m: 60, depth_m: 40, note: "Baring orders them back through the house to the garden, then singly to the ridge; many are caught in the narrow passage (Siborne, 477)" }
+      - { t: 1815-06-18T18:30, at: [4.41113, 50.68077], facing: 165, state: formed, frontage_m: 60, depth_m: 40, note: "What is left joins two companies of the 1st Light Battalion in the hollow way right of the road (Siborne, 478)" }
+  - id: al-kielmansegge
+    side: allies
+    name: "Kielmansegge's 1st Hanoverian Brigade"
+    short: "Kielmansegge"
+    type: infantry
+    echelon: brigade
+    strength: 3316
+    track:
+      - { t: 1815-06-18T06:00, at: [4.40712, 50.68095], facing: 162, state: formed, frontage_m: 250, depth_m: 100, note: "Right of Ompteda's: Lüneburg, Verden and Bremen in front, York and Grubenhagen in second line (Siborne, 336)" }
+      - { t: 1815-06-18T14:00, at: [4.40712, 50.68095], facing: 162, state: formed, frontage_m: 250, depth_m: 100, note: "Sends the Lüneburg battalion to La Haye Sainte, where cuirassiers cut it up (Siborne, 405-406)" }
+      - { t: 1815-06-18T16:00, at: [4.40712, 50.68095], facing: 162, state: engaged, frontage_m: 130, depth_m: 120, note: "In two squares under the cavalry charges (Siborne, 511)" }
+      - { t: 1815-06-18T19:00, at: [4.40712, 50.68095], facing: 162, state: engaged, frontage_m: 90, depth_m: 100, note: "French guns fire grape into both squares from a hundred paces; one becomes a triangle, then a clump of men (Siborne, 512-513)" }
+      - { t: 1815-06-18T19:09, at: [4.40712, 50.68095], facing: 162, state: routed, frontage_m: 90, depth_m: 100 }
+      - { t: 1815-06-18T19:12, at: [4.40659, 50.68140], facing: 162, state: routed, frontage_m: 200, depth_m: 100, note: "Falls back about a hundred paces with Kruse's and Ompteda's (Siborne, 514)" }
+      - { t: 1815-06-18T19:20, at: [4.40653, 50.68064], facing: 162, state: engaged, frontage_m: 200, depth_m: 100, note: "Kielmansegge, now commanding Alten's division, leads it forward at the double, drums rolling (Siborne, 516)" }
+      - { t: 1815-06-18T20:09, at: [4.40653, 50.68064], facing: 162, state: moving, frontage_m: 200, depth_m: 100 }
+      - { t: 1815-06-18T20:15, at: [4.40826, 50.67501], facing: 165, state: moving, frontage_m: 200, depth_m: 60 }
+      - { t: 1815-06-18T21:15, at: [4.40783, 50.67077], facing: 165, state: formed, frontage_m: 200, depth_m: 60, note: "Halts for the night on the ground the French held in the morning (Siborne, 581-582)" }
+  - id: al-kruse
+    side: allies
+    name: "Kruse's Nassau contingent (1st Nassau Regiment, 3 battalions)"
+    short: "Kruse"
+    type: infantry
+    echelon: brigade
+    strength: 2880
+    commander: orange
+    track:
+      - { t: 1815-06-18T06:00, at: [4.40411, 50.68153], facing: 160, state: formed, frontage_m: 230, depth_m: 120, note: "In second and third lines behind the gap between Kielmansegge's and Halkett's (Siborne, 337)" }
+      - { t: 1815-06-18T17:15, at: [4.40411, 50.68153], facing: 160, state: formed, frontage_m: 230, depth_m: 120 }
+      - { t: 1815-06-18T18:42, at: [4.40411, 50.68153], facing: 160, state: engaged, frontage_m: 230, depth_m: 120 }
+      - { t: 1815-06-18T18:45, at: [4.40413, 50.68150], facing: 160, state: engaged, frontage_m: 250, depth_m: 120, note: "In three columns in the front line; begins to waver (Siborne, 511)" }
+      - { t: 1815-06-18T19:02, at: [4.40413, 50.68150], facing: 160, state: engaged, frontage_m: 250, depth_m: 120 }
+      - { t: 1815-06-18T19:05, at: [4.40489, 50.67987], facing: 160, state: engaged, frontage_m: 250, depth_m: 80, note: "The Prince of Orange leads two battalions in a charge; he is shot in the shoulder and it fails (Siborne, 514)" }
+      - { t: 1815-06-18T19:12, at: [4.40461, 50.68149], facing: 160, state: routed, frontage_m: 250, depth_m: 80, note: "Falls back en masse against the horses of the 10th Hussars; Vivian rallies them (Siborne, 514-516)" }
+      - { t: 1815-06-18T19:25, at: [4.40442, 50.68113], facing: 160, state: engaged, frontage_m: 240, depth_m: 80 }
+      - { t: 1815-06-18T20:10, at: [4.40442, 50.68113], facing: 160, state: moving, frontage_m: 240, depth_m: 80 }
+      - { t: 1815-06-18T20:15, at: [4.40489, 50.67501], facing: 165, state: moving, frontage_m: 250, depth_m: 80 }
+      - { t: 1815-06-18T21:15, at: [4.40422, 50.67077], facing: 165, state: formed, frontage_m: 250, depth_m: 80, note: "Halts for the night on the ground the French held in the morning (Siborne, 581-582)" }
+  - id: al-chalkett
+    side: allies
+    name: "C. Halkett's 5th British Brigade (30th, 33rd, 69th, 73rd)"
+    short: "C. Halkett"
+    type: infantry
+    echelon: brigade
+    strength: 2232
+    track:
+      - { t: 1815-06-18T06:00, at: [4.40353, 50.67921], facing: 155, state: formed, frontage_m: 190, depth_m: 120, note: "Further forward than the rest of Alten's division, its front turned to follow the crest; the 73rd and 30th in front, the 33rd and 69th in right rear (Siborne, 337)" }
+      - { t: 1815-06-18T16:00, at: [4.40353, 50.67921], facing: 155, state: engaged, frontage_m: 190, depth_m: 120, note: "In squares under the great cavalry charges (Siborne, 446)" }
+      - { t: 1815-06-18T18:50, at: [4.40353, 50.67921], facing: 155, state: engaged, frontage_m: 190, depth_m: 120, note: "The 30th and 73rd, as one corps in front of the cross road, take grape from two horse guns into the heart of their square (Siborne, 485)" }
+      - { t: 1815-06-18T19:35, at: [4.40320, 50.67915], facing: 155, state: engaged, frontage_m: 280, depth_m: 30, note: "A battalion of the Guard comes out of the first column against the 30th and 73rd, four deep; they fire and charge, and the French are already running. The 33rd and 69th fire into the column's flank beside Maitland (Siborne, 523-525)" }
+      - { t: 1815-06-18T20:06, at: [4.40320, 50.67915], facing: 155, state: moving, frontage_m: 280, depth_m: 30 }
+      - { t: 1815-06-18T20:15, at: [4.40489, 50.67412], facing: 165, state: moving, frontage_m: 250, depth_m: 60 }
+      - { t: 1815-06-18T21:15, at: [4.40455, 50.66998], facing: 165, state: formed, frontage_m: 250, depth_m: 60, note: "Halts for the night on the ground the French held in the morning (Siborne, 581-582)" }
+  - id: al-maitland
+    side: allies
+    name: "Maitland's 1st Guards Brigade (2nd and 3rd Battalions, 1st Foot Guards)"
+    short: "Maitland"
+    type: infantry
+    echelon: brigade
+    strength: 1979
+    track:
+      - { t: 1815-06-18T06:00, at: [4.40012, 50.67861], facing: 150, state: formed, frontage_m: 160, depth_m: 120, note: "In columns of companies on the crest, the 2nd Battalion in right rear under the crest (Siborne, 337-339)" }
+      - { t: 1815-06-18T16:00, at: [4.40012, 50.67861], facing: 150, state: engaged, frontage_m: 140, depth_m: 120, note: "In squares under the cavalry charges" }
+      - { t: 1815-06-18T19:00, at: [4.40012, 50.67879], facing: 150, state: formed, frontage_m: 200, depth_m: 30, note: "Lying down behind the crest, in a line four deep" }
+      - { t: 1815-06-18T19:40, at: [4.40006, 50.67864], facing: 150, state: engaged, frontage_m: 240, depth_m: 30, note: "'Up, Guards; make ready!' At fifty paces their volley brings down more than 300 of the Guard in under a minute; they charge, and the column breaks (Siborne, 522-524)" }
+      - { t: 1815-06-18T19:46, at: [4.40064, 50.67744], facing: 150, state: engaged, frontage_m: 260, depth_m: 30, note: "Seeing the second column on his right, Maitland halts them; the left wing mishears, and the 3rd Battalion goes back to the crest before re-forming (Siborne, 525-526)" }
+      - { t: 1815-06-18T19:52, at: [4.40064, 50.67744], facing: 150, state: engaged, frontage_m: 260, depth_m: 30 }
+      - { t: 1815-06-18T19:55, at: [4.40011, 50.67899], facing: 150, state: engaged, frontage_m: 260, depth_m: 30 }
+      - { t: 1815-06-18T20:10, at: [4.40011, 50.67899], facing: 150, state: formed, frontage_m: 260, depth_m: 30, note: "Wellington stands in front of them, hat raised, as the signal for the general advance (Siborne, 554)" }
+      - { t: 1815-06-18T20:42, at: [4.40011, 50.67899], facing: 150, state: moving, frontage_m: 260, depth_m: 30 }
+      - { t: 1815-06-18T20:50, at: [4.40347, 50.66962], facing: 165, state: moving, frontage_m: 260, depth_m: 40 }
+      - { t: 1815-06-18T21:15, at: [4.40363, 50.66827], facing: 165, state: formed, frontage_m: 220, depth_m: 40, note: "Halts for the night on the ground the French held in the morning (Siborne, 581-582)" }
+  - id: al-byng
+    side: allies
+    name: "Byng's 2nd Guards Brigade (2nd Coldstream, 2nd/3rd Foot Guards)"
+    short: "Byng"
+    type: infantry
+    echelon: brigade
+    strength: 2018
+    track:
+      - { t: 1815-06-18T06:00, at: [4.39648, 50.67769], facing: 145, state: formed, frontage_m: 180, depth_m: 120, note: "On the crest between Maitland's and the Nivelles road, overlooking Hougoumont, as its reserve (Siborne, 339)" }
+      - { t: 1815-06-18T12:40, at: [4.39648, 50.67769], facing: 145, state: moving, frontage_m: 110, depth_m: 120, note: "Four companies of the Coldstream under Woodford go down to Hougoumont (Siborne, 381)" }
+      - { t: 1815-06-18T13:56, at: [4.39648, 50.67769], facing: 145, state: moving, frontage_m: 110, depth_m: 120 }
+      - { t: 1815-06-18T14:00, at: [4.39780, 50.67591], facing: 150, state: moving, frontage_m: 100, depth_m: 120, note: "Byng sends Hepburn down with the rest of the 2nd/3rd Guards (Siborne, 433)" }
+      - { t: 1815-06-18T14:30, at: [4.39869, 50.67372], facing: 160, state: formed, frontage_m: 80, depth_m: 120, note: "Two companies with the colours in reserve; the rest of the brigade is in Hougoumont (Siborne, 446)" }
+      - { t: 1815-06-18T20:10, at: [4.39869, 50.67372], facing: 160, state: formed, frontage_m: 80, depth_m: 120 }
+  - id: al-houg-guards
+    side: allies
+    name: "Guards in Hougoumont (light companies, then the Coldstream and 3rd Guards)"
+    short: "Hougoumont"
+    type: infantry
+    echelon: battalion
+    strength: 1000
+    commander: macdonell
+    track:
+      - { t: 1815-06-18T06:00, at: [4.39525, 50.67070], facing: 180, state: formed, frontage_m: 200, depth_m: 120, note: "The light companies of the 2nd Brigade under Macdonell hold the buildings and gardens, those of the 1st under Saltoun the great orchard; the garden walls loopholed in the night (Siborne, 342-343)" }
+      - { t: 1815-06-18T11:30, at: [4.39525, 50.67070], facing: 180, state: engaged, frontage_m: 260, depth_m: 160, note: "Jérôme's skirmishers attack the wood (Siborne, 375)" }
+      - { t: 1815-06-18T12:30, at: [4.39525, 50.67070], facing: 180, state: engaged, frontage_m: 260, depth_m: 160, note: "The French force the north gate; Macdonell, Wyndham, Gooch, Hervey and Sergeant Graham shut it again (Siborne, 380-381)" }
+      - { t: 1815-06-18T12:45, at: [4.39610, 50.67088], facing: 175, state: engaged, frontage_m: 350, depth_m: 200, note: "Woodford's four Coldstream companies come in by the side door; Saltoun clears the great orchard (Siborne, 381-384)" }
+      - { t: 1815-06-18T14:30, at: [4.39667, 50.67115], facing: 175, state: engaged, frontage_m: 400, depth_m: 200, note: "Hepburn's 2nd/3rd Guards rush the great orchard from the hollow way behind it and hold its front hedge (Siborne, 433-435)" }
+      - { t: 1815-06-18T14:55, at: [4.39667, 50.67115], facing: 175, state: engaged, frontage_m: 400, depth_m: 200, note: "Howitzer shells set the barn, the farmer's house and the château alight; the wounded inside cannot be saved (Siborne, 437-438)" }
+      - { t: 1815-06-18T18:50, at: [4.39667, 50.67115], facing: 175, state: engaged, frontage_m: 400, depth_m: 200, note: "The last great assault through the wood and both fences; with du Plat's 2nd Line Battalion, Brunswickers and Nassauers they clear the orchard and enter the wood (Siborne, 485-487)" }
+      - { t: 1815-06-18T20:12, at: [4.39667, 50.67115], facing: 175, state: engaged, frontage_m: 400, depth_m: 200 }
+      - { t: 1815-06-18T20:15, at: [4.39639, 50.67007], facing: 175, state: engaged, frontage_m: 400, depth_m: 200, note: "The troops behind Hougoumont pour into its enclosures and clear the French out of the wood (Siborne, 569)" }
+      - { t: 1815-06-18T21:00, at: [4.39639, 50.67007], facing: 175, state: formed, frontage_m: 300, depth_m: 200 }
+  - id: al-houg-nassau
+    side: allies
+    name: "1st Battalion, 2nd Nassau Regiment, with Hanoverian riflemen, in Hougoumont wood"
+    short: "1/2nd Nassau"
+    type: infantry
+    echelon: battalion
+    strength: 900
+    track:
+      - { t: 1815-06-18T06:00, at: [4.39525, 50.66917], facing: 180, state: formed, frontage_m: 250, depth_m: 150, note: "In the wood south of the house, with a company of Hanoverian riflemen and 100 men of the Lüneburg battalion (Siborne, 339, 343)" }
+      - { t: 1815-06-18T11:30, at: [4.39525, 50.66917], facing: 180, state: engaged, frontage_m: 250, depth_m: 150, note: "Jérôme's skirmishers drive them out of the wood (Siborne, 376)" }
+      - { t: 1815-06-18T11:41, at: [4.39525, 50.66917], facing: 180, state: engaged, frontage_m: 250, depth_m: 150 }
+      - { t: 1815-06-18T11:45, at: [4.39639, 50.67124], facing: 180, state: engaged, frontage_m: 250, depth_m: 100, note: "Into the house and gardens" }
+      - { t: 1815-06-18T18:47, at: [4.39639, 50.67124], facing: 180, state: engaged, frontage_m: 250, depth_m: 100 }
+      - { t: 1815-06-18T18:50, at: [4.39780, 50.67007], facing: 175, state: engaged, frontage_m: 250, depth_m: 100, note: "With the Brunswick Advanced Guard Battalion, forces the entrance into the wood at the south-east corner of the garden wall (Siborne, 487)" }
+      - { t: 1815-06-18T20:57, at: [4.39780, 50.67007], facing: 175, state: moving, frontage_m: 250, depth_m: 100 }
+      - { t: 1815-06-18T21:00, at: [4.39639, 50.67007], facing: 175, state: formed, frontage_m: 250, depth_m: 100 }
+  - id: al-mitchell
+    side: allies
+    name: "Mitchell's 4th British Brigade (14th, 23rd Fusiliers, 51st)"
+    short: "Mitchell"
+    type: infantry
+    echelon: brigade
+    strength: 1916
+    track:
+      - { t: 1815-06-18T06:00, at: [4.39234, 50.67693], facing: 140, state: formed, frontage_m: 360, depth_m: 120, note: "The extreme right of the front: light companies along the Hougoumont avenue and the hollow way to Braine-l'Alleud, an abatis across the Nivelles road (Siborne, 345-346)" }
+      - { t: 1815-06-18T16:15, at: [4.39234, 50.67693], facing: 140, state: engaged, frontage_m: 360, depth_m: 120, note: "The 23rd goes into the front line between the Brunswick squares (Siborne, 446); the 51st shoots down cuirassiers caught at the abatis on the Nivelles road (Siborne, 457)" }
+      - { t: 1815-06-18T20:10, at: [4.39234, 50.67693], facing: 140, state: engaged, frontage_m: 360, depth_m: 120 }
+      - { t: 1815-06-18T20:15, at: [4.39213, 50.67412], facing: 160, state: engaged, frontage_m: 400, depth_m: 120, note: "The light troops right of Hougoumont cross the Nivelles road (Siborne, 569)" }
+      - { t: 1815-06-18T20:55, at: [4.39213, 50.67412], facing: 160, state: moving, frontage_m: 400, depth_m: 120 }
+      - { t: 1815-06-18T21:00, at: [4.39072, 50.67142], facing: 170, state: formed, frontage_m: 400, depth_m: 120 }
+  - id: al-adam
+    side: allies
+    name: "Adam's 3rd British Light Brigade (52nd, 71st, 2/95th)"
+    short: "Adam"
+    type: infantry
+    echelon: brigade
+    strength: 2723
+    track:
+      - { t: 1815-06-18T06:00, at: [4.39065, 50.68187], facing: 160, state: formed, frontage_m: 260, depth_m: 120, note: "Between Merbe-Braine and the Nivelles road (Siborne, 346)" }
+      - { t: 1815-06-18T11:36, at: [4.39065, 50.68187], facing: 160, state: moving, frontage_m: 260, depth_m: 120 }
+      - { t: 1815-06-18T11:40, at: [4.39043, 50.67987], facing: 160, state: formed, frontage_m: 300, depth_m: 120, note: "Moved forward onto the plateau beyond the road to Braine-l'Alleud when Hougoumont is attacked (Siborne, 347)" }
+      - { t: 1815-06-18T17:34, at: [4.39043, 50.67987], facing: 160, state: moving, frontage_m: 300, depth_m: 120 }
+      - { t: 1815-06-18T17:40, at: [4.39568, 50.67906], facing: 150, state: moving, frontage_m: 200, depth_m: 200, note: "Brought by Hill across the Nivelles road and up the slope behind the Brunswickers" }
+      - { t: 1815-06-18T17:55, at: [4.39784, 50.67615], facing: 150, state: engaged, frontage_m: 380, depth_m: 40, note: "'Drive those fellows away!': in a four-deep line it clears the French skirmishers from the crest and stands in a hollow towards Hougoumont's great orchard, in squares (Siborne, 470-472)" }
+      - { t: 1815-06-18T18:57, at: [4.39784, 50.67615], facing: 150, state: moving, frontage_m: 380, depth_m: 40 }
+      - { t: 1815-06-18T19:00, at: [4.39851, 50.67807], facing: 150, state: formed, frontage_m: 400, depth_m: 40, note: "Drawn back to the reverse slope out of the cannonade (Siborne, 487)" }
+      - { t: 1815-06-18T19:42, at: [4.39880, 50.67771], facing: 150, state: formed, frontage_m: 400, depth_m: 30, note: "In its four-deep line close up to the narrow road along the crest (Siborne, 530)" }
+      - { t: 1815-06-18T19:50, at: [4.39738, 50.67717], facing: 70, state: engaged, frontage_m: 450, depth_m: 30, note: "Colborne wheels the 52nd to the left, without orders, onto the flank of the second column of the Guard: one volley and 'Charge! charge!' (Siborne, 530-533)" }
+      - { t: 1815-06-18T20:05, at: [4.40560, 50.67277], facing: 120, state: engaged, frontage_m: 450, depth_m: 30, note: "Sweeps across the field, its left skirting La Haye Sainte's orchard, into the hollow below the three squares of the Guard (Siborne, 552)" }
+      - { t: 1815-06-18T20:12, at: [4.40985, 50.67142], facing: 160, state: engaged, frontage_m: 450, depth_m: 30, note: "'Go on, Colborne, go on!' The squares retreat by word of command (Siborne, 555-558)" }
+      - { t: 1815-06-18T20:20, at: [4.41522, 50.66752], facing: 175, state: engaged, frontage_m: 450, depth_m: 30, note: "Behind La Belle Alliance; the 71st turns a captured gun on the Guard: probably the last French gun fired that day (Siborne, 572-573)" }
+      - { t: 1815-06-18T20:49, at: [4.41522, 50.66752], facing: 175, state: moving, frontage_m: 450, depth_m: 30 }
+      - { t: 1815-06-18T21:00, at: [4.41567, 50.66063], facing: 175, state: formed, frontage_m: 400, depth_m: 40, note: "Bivouacs where it stopped (Siborne, 582)" }
+  - id: al-duplat
+    side: allies
+    name: "Du Plat's 1st KGL Brigade (1st-4th Line Battalions)"
+    short: "Du Plat"
+    type: infantry
+    echelon: brigade
+    strength: 1996
+    track:
+      - { t: 1815-06-18T06:00, at: [4.39373, 50.68292], facing: 150, state: formed, frontage_m: 200, depth_m: 150, note: "In open column near the foot of the slope towards the Nivelles road (Siborne, 347)" }
+      - { t: 1815-06-18T17:20, at: [4.39373, 50.68292], facing: 150, state: moving, frontage_m: 200, depth_m: 150, note: "Hill brings it across the Nivelles road into the front line (Siborne, 467)" }
+      - { t: 1815-06-18T17:40, at: [4.39667, 50.67456], facing: 150, state: engaged, frontage_m: 300, depth_m: 100, note: "In squares close to the hedge of Hougoumont's great orchard; cuirassiers charge them three times, skirmishers fire from the orchard, and du Plat is mortally wounded (Siborne, 468-469)" }
+      - { t: 1815-06-18T18:47, at: [4.39667, 50.67456], facing: 150, state: engaged, frontage_m: 300, depth_m: 100 }
+      - { t: 1815-06-18T18:50, at: [4.39607, 50.67308], facing: 160, state: engaged, frontage_m: 300, depth_m: 100, note: "The 2nd Line Battalion and the light companies help clear Hougoumont's orchard (Siborne, 487)" }
+      - { t: 1815-06-18T20:12, at: [4.39607, 50.67308], facing: 160, state: moving, frontage_m: 300, depth_m: 100 }
+      - { t: 1815-06-18T20:15, at: [4.39780, 50.67052], facing: 170, state: moving, frontage_m: 300, depth_m: 100 }
+      - { t: 1815-06-18T21:15, at: [4.39762, 50.66864], facing: 170, state: formed, frontage_m: 230, depth_m: 100, note: "Halts for the night on the ground the French held in the morning (Siborne, 581-582)" }
+  - id: al-hhalkett
+    side: allies
+    name: "H. Halkett's 3rd Hanoverian Brigade (Landwehr)"
+    short: "H. Halkett"
+    type: infantry
+    echelon: brigade
+    strength: 2453
+    commander: hhalkett
+    track:
+      - { t: 1815-06-18T06:00, at: [4.38902, 50.68329], facing: 160, state: formed, frontage_m: 260, depth_m: 120, note: "In close columns on the north side of the plateau near Merbe-Braine (Siborne, 347)" }
+      - { t: 1815-06-18T17:45, at: [4.38902, 50.68329], facing: 160, state: moving, frontage_m: 260, depth_m: 120 }
+      - { t: 1815-06-18T18:00, at: [4.39372, 50.67590], facing: 150, state: formed, frontage_m: 180, depth_m: 120, note: "With the Osnabrück and Salzgitter battalions, on the forward slope behind du Plat's (Siborne, 472-473)" }
+      - { t: 1815-06-18T19:53, at: [4.39372, 50.67590], facing: 150, state: engaged, frontage_m: 180, depth_m: 120 }
+      - { t: 1815-06-18T19:55, at: [4.39710, 50.67591], facing: 120, state: engaged, frontage_m: 120, depth_m: 100, note: "The Osnabrück battalion close behind the 71st, guarding Adam's right (Siborne, 535)" }
+      - { t: 1815-06-18T20:15, at: [4.40702, 50.66872], facing: 160, state: engaged, frontage_m: 150, depth_m: 80, note: "Follows Cambronne's chasseurs of the Old Guard; takes six guns, and Halkett takes Cambronne himself (Siborne, 563-564)" }
+      - { t: 1815-06-18T20:25, at: [4.40702, 50.66872], facing: 160, state: moving, frontage_m: 150, depth_m: 80 }
+      - { t: 1815-06-18T20:35, at: [4.41311, 50.66530], facing: 160, state: engaged, frontage_m: 150, depth_m: 80, note: "Up the Brussels road behind the chasseurs covering Napoleon's retreat (Siborne, 573)" }
+      - { t: 1815-06-18T20:55, at: [4.41311, 50.66530], facing: 160, state: moving, frontage_m: 150, depth_m: 80 }
+      - { t: 1815-06-18T21:00, at: [4.41411, 50.66242], facing: 175, state: formed, frontage_m: 150, depth_m: 80 }
+  - id: al-brunswick
+    side: allies
+    name: "Brunswick Corps, infantry (Olfermann)"
+    short: "Brunswick"
+    type: infantry
+    echelon: division
+    strength: 4539
+    track:
+      - { t: 1815-06-18T06:00, at: [4.39426, 50.68599], facing: 160, state: formed, frontage_m: 300, depth_m: 200, note: "Between the north of Merbe-Braine and the Nivelles road, its left on the road; young, raw troops whose Duke fell at Quatre Bras two days before (Siborne, 349, 446)" }
+      - { t: 1815-06-18T15:13, at: [4.39426, 50.68599], facing: 160, state: moving, frontage_m: 300, depth_m: 200 }
+      - { t: 1815-06-18T15:30, at: [4.39695, 50.67734], facing: 150, state: formed, frontage_m: 320, depth_m: 150, note: "On the ground Byng's Guards had held (Siborne, 446)" }
+      - { t: 1815-06-18T16:00, at: [4.39695, 50.67734], facing: 150, state: engaged, frontage_m: 320, depth_m: 150, note: "In squares among the French cavalry" }
+      - { t: 1815-06-18T18:53, at: [4.39695, 50.67734], facing: 150, state: moving, frontage_m: 320, depth_m: 150 }
+      - { t: 1815-06-18T19:05, at: [4.40560, 50.68041], facing: 160, state: engaged, frontage_m: 250, depth_m: 100, note: "Five battalions move left into the gap between Halkett's and Kruse's under heavy fire and are pushed back; Wellington rallies them, the 3rd Line first (Siborne, 510, 514-515)" }
+      - { t: 1815-06-18T19:25, at: [4.40617, 50.67910], facing: 160, state: engaged, frontage_m: 220, depth_m: 100 }
+      - { t: 1815-06-18T20:02, at: [4.40617, 50.67910], facing: 160, state: moving, frontage_m: 220, depth_m: 100 }
+      - { t: 1815-06-18T20:15, at: [4.40489, 50.67322], facing: 165, state: moving, frontage_m: 300, depth_m: 100 }
+      - { t: 1815-06-18T21:15, at: [4.40487, 50.66922], facing: 165, state: formed, frontage_m: 300, depth_m: 100, note: "Halts for the night on the ground the French held in the morning (Siborne, 581-582)" }
+  - id: al-detmers
+    side: allies
+    name: "Detmers's 1st Brigade, 3rd Netherlands Division"
+    short: "Detmers"
+    type: infantry
+    echelon: brigade
+    strength: 3088
+    track:
+      - { t: 1815-06-18T06:00, at: [4.37087, 50.68248], facing: 160, state: formed, frontage_m: 300, depth_m: 200, note: "Holds Braine-l'Alleud on the far right (Siborne, 350)" }
+      - { t: 1815-06-18T16:45, at: [4.37087, 50.68248], facing: 90, state: moving, frontage_m: 100, depth_m: 400, note: "Ordered to the centre along the low ground through Merbe-Braine, unseen by the French (Siborne, 458)" }
+      - { t: 1815-06-18T18:50, at: [4.39284, 50.68095], facing: 150, state: formed, frontage_m: 400, depth_m: 100, note: "Deployed along and behind the Nivelles road (Siborne, 487)" }
+      - { t: 1815-06-18T19:08, at: [4.39284, 50.68095], facing: 150, state: moving, frontage_m: 400, depth_m: 100 }
+      - { t: 1815-06-18T19:15, at: [4.39851, 50.68095], facing: 150, state: moving, frontage_m: 300, depth_m: 100, note: "Ordered towards the left of Maitland's Guards (Siborne, 510)" }
+      - { t: 1815-06-18T20:10, at: [4.39993, 50.67861], facing: 160, state: moving, frontage_m: 300, depth_m: 100, note: "Joins the front line at the general advance (Siborne, 591)" }
+      - { t: 1815-06-18T20:50, at: [4.40206, 50.67142], facing: 165, state: moving, frontage_m: 300, depth_m: 100 }
+      - { t: 1815-06-18T21:15, at: [4.40283, 50.66741], facing: 165, state: formed, frontage_m: 290, depth_m: 100, note: "Halts for the night on the ground the French held in the morning (Siborne, 581-582)" }
+  - id: al-daubreme
+    side: allies
+    name: "D'Aubremé's 2nd Brigade, 3rd Netherlands Division"
+    short: "d'Aubremé"
+    type: infantry
+    echelon: brigade
+    strength: 3405
+    track:
+      - { t: 1815-06-18T06:00, at: [4.35627, 50.67376], facing: 150, state: formed, frontage_m: 300, depth_m: 200, note: "On the height of Vieux Foriez, half a mile in front of Braine-l'Alleud (Siborne, 350)" }
+      - { t: 1815-06-18T16:45, at: [4.35627, 50.67376], facing: 70, state: moving, frontage_m: 100, depth_m: 400, note: "Ordered to the centre through Merbe-Braine (Siborne, 458)" }
+      - { t: 1815-06-18T18:50, at: [4.39072, 50.68221], facing: 150, state: formed, frontage_m: 400, depth_m: 100, note: "Behind the Nivelles road" }
+      - { t: 1815-06-18T19:06, at: [4.39072, 50.68221], facing: 150, state: moving, frontage_m: 400, depth_m: 100 }
+      - { t: 1815-06-18T19:15, at: [4.39768, 50.68058], facing: 150, state: formed, frontage_m: 300, depth_m: 150, note: "In three large squares behind Maitland's Guards; so unsteady that Vandeleur closes his squadrons behind them (Siborne, 510, 526-527)" }
+      - { t: 1815-06-18T19:58, at: [4.39768, 50.68058], facing: 150, state: formed, frontage_m: 300, depth_m: 150, note: "'That's right; tell them the French are retiring': they recover and go forward to the front line (Siborne, 537)" }
+      - { t: 1815-06-18T20:10, at: [4.39768, 50.68058], facing: 150, state: moving, frontage_m: 300, depth_m: 150 }
+      - { t: 1815-06-18T20:15, at: [4.39922, 50.67816], facing: 160, state: moving, frontage_m: 300, depth_m: 100 }
+      - { t: 1815-06-18T21:15, at: [4.40005, 50.66798], facing: 160, state: formed, frontage_m: 260, depth_m: 100, note: "Halts for the night on the ground the French held in the morning (Siborne, 581-582)" }
+  - id: al-somerset
+    side: allies
+    name: "Somerset's Household Brigade (1st, 2nd Life Guards, Blues, 1st Dragoon Guards)"
+    short: "Household"
+    type: cavalry
+    echelon: brigade
+    strength: 1349
+    track:
+      - { t: 1815-06-18T06:00, at: [4.40886, 50.68311], facing: 165, state: formed, frontage_m: 280, depth_m: 120, note: "Right of the Brussels road, behind Alten's division (Siborne, 348)" }
+      - { t: 1815-06-18T13:57, at: [4.40886, 50.68311], facing: 165, state: moving, frontage_m: 280, depth_m: 120 }
+      - { t: 1815-06-18T14:00, at: [4.40914, 50.68149], facing: 170, state: engaged, frontage_m: 400, depth_m: 40, note: "Uxbridge orders the heavy cavalry to charge and leads them himself (Siborne, 406-408)" }
+      - { t: 1815-06-18T14:05, at: [4.40985, 50.67816], facing: 170, state: engaged, frontage_m: 400, depth_m: 40, note: "Meets Milhaud's cuirassiers on the crest and drives them down past La Haye Sainte; some pile into the hollow way at the crossroads (Siborne, 408-411)" }
+      - { t: 1815-06-18T14:15, at: [4.41269, 50.67142], facing: 175, state: engaged, frontage_m: 400, depth_m: 40, note: "The 1st Life Guards fight in the sunken high road beyond the orchard, under fire from Bachelu's men on the banks; the King's Dragoon Guards ride up the French slope and lose their colonel (Siborne, 419-420)" }
+      - { t: 1815-06-18T14:22, at: [4.41269, 50.67142], facing: 175, state: moving, frontage_m: 400, depth_m: 40 }
+      - { t: 1815-06-18T14:35, at: [4.41085, 50.68509], facing: 170, state: formed, frontage_m: 250, depth_m: 100, note: "Re-forms near the orchard of Mont-Saint-Jean farm (Siborne, 426)" }
+      - { t: 1815-06-18T16:05, at: [4.41085, 50.68509], facing: 170, state: engaged, frontage_m: 250, depth_m: 100 }
+      - { t: 1815-06-18T16:10, at: [4.40779, 50.67936], facing: 165, state: engaged, frontage_m: 250, depth_m: 60, note: "Charges the French cavalry among the squares" }
+      - { t: 1815-06-18T17:57, at: [4.40779, 50.67936], facing: 165, state: moving, frontage_m: 250, depth_m: 60 }
+      - { t: 1815-06-18T18:00, at: [4.40905, 50.68207], facing: 165, state: formed, frontage_m: 250, depth_m: 40, note: "With the remnant of Ponsonby's, in single file to look stronger; Somerset will not pull back out of range (Siborne, 474)" }
+      - { t: 1815-06-18T20:10, at: [4.40905, 50.68207], facing: 165, state: formed, frontage_m: 150, depth_m: 40 }
+  - id: al-ponsonby
+    side: allies
+    name: "Ponsonby's Union Brigade (Royals, Scots Greys, Inniskillings)"
+    short: "Union"
+    type: cavalry
+    echelon: brigade
+    strength: 1119
+    commander: wponsonby
+    track:
+      - { t: 1815-06-18T06:00, at: [4.41652, 50.68365], facing: 172, state: formed, frontage_m: 300, depth_m: 120, note: "Left of the Brussels road behind Picton's division; the Greys later move to lower ground in left rear, out of the round shot (Siborne, 348, 411)" }
+      - { t: 1815-06-18T13:59, at: [4.41652, 50.68365], facing: 172, state: moving, frontage_m: 300, depth_m: 120 }
+      - { t: 1815-06-18T14:02, at: [4.41836, 50.68239], facing: 172, state: moving, frontage_m: 500, depth_m: 40, note: "Ponsonby rides up to the hedge; when he raises his cocked hat, Muter leads them off (Siborne, 411, 413)" }
+      - { t: 1815-06-18T14:08, at: [4.42119, 50.67987], facing: 175, state: engaged, frontage_m: 600, depth_m: 40, note: "Through Pack's infantry and the hedges onto d'Erlon's columns: the Greys take the eagle of the 45th, the Royals that of the 105th (Siborne, 413-418)" }
+      - { t: 1815-06-18T14:18, at: [4.42119, 50.67367], facing: 175, state: engaged, frontage_m: 600, depth_m: 40, note: "Out of hand, they ride into the grand battery and along it, sabring gunners (Siborne, 420-421)" }
+      - { t: 1815-06-18T14:25, at: [4.42190, 50.67636], facing: 10, state: routed, frontage_m: 500, depth_m: 60, note: "Caught on blown horses by Jacquinot's lancers and chasseurs; Ponsonby is killed in a ploughed field (Siborne, 421, 425)" }
+      - { t: 1815-06-18T14:35, at: [4.41619, 50.68490], facing: 172, state: formed, frontage_m: 200, depth_m: 80, note: "Rallies behind a coppice in the hollow below Mont-Saint-Jean farm (Siborne, 426)" }
+      - { t: 1815-06-18T17:55, at: [4.41619, 50.68490], facing: 172, state: moving, frontage_m: 200, depth_m: 80 }
+      - { t: 1815-06-18T18:00, at: [4.40996, 50.68157], facing: 165, state: formed, frontage_m: 120, depth_m: 40, note: "Together with Somerset's, not two squadrons (Siborne, 507)" }
+      - { t: 1815-06-18T20:10, at: [4.40996, 50.68157], facing: 165, state: formed, frontage_m: 120, depth_m: 40 }
+  - id: al-grant
+    side: allies
+    name: "Grant's 5th Cavalry Brigade (7th, 15th Hussars, 13th Light Dragoons)"
+    short: "Grant"
+    type: cavalry
+    echelon: brigade
+    strength: 1444
+    track:
+      - { t: 1815-06-18T06:00, at: [4.39742, 50.68276], facing: 150, state: formed, frontage_m: 180, depth_m: 120, note: "Near the Nivelles road, the right of the second line (Siborne, 347)" }
+      - { t: 1815-06-18T15:50, at: [4.39742, 50.68276], facing: 150, state: moving, frontage_m: 180, depth_m: 120 }
+      - { t: 1815-06-18T15:55, at: [4.39072, 50.67861], facing: 220, state: moving, frontage_m: 250, depth_m: 120, note: "Sent with the 13th and 15th against Piré's lancers on the French left (Siborne, 440)" }
+      - { t: 1815-06-18T16:40, at: [4.39583, 50.67564], facing: 160, state: engaged, frontage_m: 250, depth_m: 80, note: "Seeing the French on the ridge, Grant comes back on his own: the 13th drives dragoons to the corner of Hougoumont's great orchard, the 15th drives cuirassiers back (Siborne, 451, 455)" }
+      - { t: 1815-06-18T16:57, at: [4.39583, 50.67564], facing: 160, state: moving, frontage_m: 250, depth_m: 80 }
+      - { t: 1815-06-18T17:00, at: [4.39738, 50.67913], facing: 155, state: formed, frontage_m: 250, depth_m: 80, note: "Behind the squares, steadying the Brunswickers (Siborne, 456)" }
+      - { t: 1815-06-18T20:08, at: [4.39738, 50.67913], facing: 155, state: moving, frontage_m: 250, depth_m: 80 }
+      - { t: 1815-06-18T20:15, at: [4.40064, 50.67142], facing: 165, state: moving, frontage_m: 250, depth_m: 80 }
+      - { t: 1815-06-18T21:15, at: [4.40069, 50.66917], facing: 165, state: formed, frontage_m: 190, depth_m: 80, note: "Halts for the night on the ground the French held in the morning (Siborne, 581-582)" }
+  - id: al-dornberg
+    side: allies
+    name: "Dörnberg's 3rd Cavalry Brigade (23rd Light Dragoons, 1st and 2nd Light Dragoons KGL)"
+    short: "Dörnberg"
+    type: cavalry
+    echelon: brigade
+    strength: 1408
+    track:
+      - { t: 1815-06-18T06:00, at: [4.40056, 50.68286], facing: 155, state: formed, frontage_m: 200, depth_m: 120, note: "Left of Grant's (Siborne, 348)" }
+      - { t: 1815-06-18T16:07, at: [4.40056, 50.68286], facing: 155, state: engaged, frontage_m: 200, depth_m: 120 }
+      - { t: 1815-06-18T16:10, at: [4.40177, 50.68004], facing: 160, state: engaged, frontage_m: 280, depth_m: 60, note: "The 23rd takes French cavalry in flank as Trip leads the Dutch carabiniers at them; the 1st Light Dragoons KGL meet them line against line (Siborne, 447-450)" }
+      - { t: 1815-06-18T16:57, at: [4.40177, 50.68004], facing: 160, state: moving, frontage_m: 280, depth_m: 60 }
+      - { t: 1815-06-18T17:00, at: [4.40267, 50.68223], facing: 160, state: formed, frontage_m: 200, depth_m: 80 }
+      - { t: 1815-06-18T20:10, at: [4.40267, 50.68223], facing: 160, state: formed, frontage_m: 200, depth_m: 80 }
+  - id: al-trip
+    side: allies
+    name: "Trip's Netherlands Heavy Cavalry Brigade (carabiniers)"
+    short: "Trip"
+    type: cavalry
+    echelon: brigade
+    strength: 1241
+    track:
+      - { t: 1815-06-18T06:00, at: [4.40829, 50.68724], facing: 165, state: formed, frontage_m: 220, depth_m: 120, note: "With Collaert's division in the angle of the two high roads (Siborne, 349)" }
+      - { t: 1815-06-18T16:03, at: [4.40829, 50.68724], facing: 165, state: moving, frontage_m: 220, depth_m: 120 }
+      - { t: 1815-06-18T16:10, at: [4.40557, 50.67834], facing: 165, state: engaged, frontage_m: 250, depth_m: 60, note: "Trip leads the 1st Dutch Carabiniers against cuirassiers (Siborne, 447)" }
+      - { t: 1815-06-18T17:17, at: [4.40557, 50.67834], facing: 165, state: moving, frontage_m: 250, depth_m: 60 }
+      - { t: 1815-06-18T17:20, at: [4.40641, 50.68303], facing: 165, state: formed, frontage_m: 250, depth_m: 80, note: "Ordered to follow Uxbridge against a French column, twice they do not follow; they go back in disorder (Siborne, 462-463)" }
+      - { t: 1815-06-18T20:07, at: [4.40641, 50.68303], facing: 165, state: moving, frontage_m: 250, depth_m: 80 }
+      - { t: 1815-06-18T20:10, at: [4.40702, 50.68311], facing: 165, state: formed, frontage_m: 250, depth_m: 80 }
+  - id: al-3hkgl
+    side: allies
+    name: "3rd Hussars KGL (Arentsschildt)"
+    short: "3rd Hussars"
+    type: cavalry
+    echelon: regiment
+    strength: 622
+    track:
+      - { t: 1815-06-18T06:00, at: [4.40460, 50.68304], facing: 160, state: formed, frontage_m: 100, depth_m: 100, note: "Behind the right of Alten's division (Siborne, 348)" }
+      - { t: 1815-06-18T17:22, at: [4.40460, 50.68304], facing: 160, state: engaged, frontage_m: 100, depth_m: 100 }
+      - { t: 1815-06-18T17:25, at: [4.40551, 50.67993], facing: 165, state: engaged, frontage_m: 90, depth_m: 60, note: "Overthrows cuirassiers, then charges a line of six squadrons at Uxbridge's order and is cut off on all sides: 60-70 files left (Siborne, 463-464)" }
+      - { t: 1815-06-18T17:37, at: [4.40551, 50.67993], facing: 165, state: moving, frontage_m: 90, depth_m: 60 }
+      - { t: 1815-06-18T17:40, at: [4.40651, 50.68218], facing: 165, state: formed, frontage_m: 100, depth_m: 60, note: "Re-forms behind Kielmansegge's Hanoverians" }
+      - { t: 1815-06-18T18:37, at: [4.40651, 50.68218], facing: 165, state: engaged, frontage_m: 100, depth_m: 60 }
+      - { t: 1815-06-18T18:40, at: [4.40985, 50.67969], facing: 170, state: engaged, frontage_m: 100, depth_m: 60, note: "Rides to save the 5th Line KGL from the cuirassiers (Siborne, 482)" }
+      - { t: 1815-06-18T18:52, at: [4.40985, 50.67969], facing: 170, state: moving, frontage_m: 100, depth_m: 60 }
+      - { t: 1815-06-18T18:55, at: [4.40683, 50.68175], facing: 165, state: formed, frontage_m: 90, depth_m: 60 }
+  - id: al-cumberland
+    side: allies
+    name: "Cumberland Hussars (Hanoverian)"
+    short: "Cumberland"
+    type: cavalry
+    echelon: regiment
+    strength: 497
+    track:
+      - { t: 1815-06-18T06:00, at: [4.40061, 50.68423], facing: 155, state: formed, frontage_m: 130, depth_m: 100, note: "Behind Dörnberg's brigade (Siborne, 348)" }
+      - { t: 1815-06-18T17:24, at: [4.40061, 50.68423], facing: 155, state: moving, frontage_m: 130, depth_m: 100 }
+      - { t: 1815-06-18T17:30, at: [4.41056, 50.68581], facing: 170, state: formed, frontage_m: 150, depth_m: 100, note: "Brought forward from the Brussels road to fill a gap (Siborne, 464)" }
+      - { t: 1815-06-18T17:37, at: [4.41056, 50.68581], facing: 170, state: moving, frontage_m: 150, depth_m: 100 }
+      - { t: 1815-06-18T17:45, at: [4.40773, 50.69390], facing: 350, state: moving, frontage_m: 60, depth_m: 300, note: "Colonel Hake takes his regiment off the field and ignores two orders to come back; it goes all the way to Brussels, spreading alarm (Siborne, 464-465)" }
+      - { t: 1815-06-18T18:10, at: [4.40702, 50.70919], facing: 350, state: moving, frontage_m: 60, depth_m: 300 }
+  - id: al-rettberg
+    side: allies
+    name: "Rettberg's Hanoverian foot battery"
+    short: "Rettberg"
+    type: artillery
+    echelon: company
+    track:
+      - { t: 1815-06-18T06:00, at: [4.42689, 50.68073], facing: 175, state: formed, frontage_m: 60, depth_m: 25, note: "On the highest point of the left wing, in front of Best's right (Siborne, 330, 352)" }
+      - { t: 1815-06-18T13:00, at: [4.42689, 50.68073], facing: 175, state: engaged, frontage_m: 60, depth_m: 25, note: "A destructive fire on Marcognet's column as it passes close by (Siborne, 413)" }
+      - { t: 1815-06-18T19:40, at: [4.42689, 50.68073], facing: 175, state: formed, frontage_m: 60, depth_m: 25, note: "Out of ammunition; relieved by Prussian Horse Battery No. 7 (Siborne, 542)" }
+  - id: al-ross
+    side: allies
+    name: "Ross's horse battery (Royal Horse Artillery)"
+    short: "Ross"
+    type: artillery
+    echelon: company
+    track:
+      - { t: 1815-06-18T06:00, at: [4.41152, 50.68015], facing: 175, state: formed, frontage_m: 60, depth_m: 25, note: "Just behind La Haye Sainte near the crossroads, two guns in the road itself (Siborne, 352)" }
+      - { t: 1815-06-18T13:50, at: [4.41152, 50.68015], facing: 175, state: engaged, frontage_m: 60, depth_m: 25 }
+      - { t: 1815-06-18T18:45, at: [4.41152, 50.68015], facing: 175, state: engaged, frontage_m: 60, depth_m: 25, note: "The guns right of the road are silenced by this time (Siborne, 513)" }
+  - id: al-cleeves
+    side: allies
+    name: "Cleeves's KGL foot battery"
+    short: "Cleeves"
+    type: artillery
+    echelon: company
+    track:
+      - { t: 1815-06-18T06:00, at: [4.40777, 50.68009], facing: 165, state: formed, frontage_m: 30, depth_m: 25, note: "On the most commanding point of the ridge right of the Brussels road (Siborne, 436)" }
+      - { t: 1815-06-18T11:40, at: [4.40777, 50.68009], facing: 165, state: engaged, frontage_m: 30, depth_m: 25, note: "Among the first allied guns to fire (Siborne, 376)" }
+      - { t: 1815-06-18T14:45, at: [4.40777, 50.68009], facing: 165, state: engaged, frontage_m: 30, depth_m: 25, note: "Three rounds a gun with astonishing speed turn Bachelu's column away twice (Siborne, 436-437)" }
+      - { t: 1815-06-18T18:45, at: [4.40777, 50.68009], facing: 165, state: formed, frontage_m: 30, depth_m: 25, note: "Disabled" }
+  - id: al-bull
+    side: allies
+    name: "Bull's howitzer troop (Royal Horse Artillery)"
+    short: "Bull"
+    type: artillery
+    echelon: company
+    track:
+      - { t: 1815-06-18T06:00, at: [4.39922, 50.68401], facing: 150, state: formed, frontage_m: 40, depth_m: 25 }
+      - { t: 1815-06-18T11:35, at: [4.39922, 50.68401], facing: 150, state: moving, frontage_m: 40, depth_m: 25 }
+      - { t: 1815-06-18T11:45, at: [4.39694, 50.67692], facing: 160, state: engaged, frontage_m: 60, depth_m: 25, note: "On the ridge just behind Hougoumont's great orchard: Wellington orders it in person to shell the French out of the enclosures (Siborne, 376-377)" }
+      - { t: 1815-06-18T15:21, at: [4.39694, 50.67692], facing: 160, state: moving, frontage_m: 60, depth_m: 25 }
+      - { t: 1815-06-18T15:30, at: [4.39907, 50.68324], facing: 150, state: formed, frontage_m: 40, depth_m: 25, note: "Goes back to refit" }
+      - { t: 1815-06-18T16:51, at: [4.39907, 50.68324], facing: 150, state: moving, frontage_m: 40, depth_m: 25 }
+      - { t: 1815-06-18T17:00, at: [4.39734, 50.67643], facing: 160, state: engaged, frontage_m: 60, depth_m: 25, note: "Back in its old place with Ramsay's troop (Siborne, 461)" }
+  - id: al-mercer
+    side: allies
+    name: "Mercer's G Troop (Royal Horse Artillery)"
+    short: "Mercer"
+    type: artillery
+    echelon: company
+    track:
+      - { t: 1815-06-18T06:00, at: [4.39639, 50.68760], facing: 150, state: formed, frontage_m: 60, depth_m: 25, note: "In reserve" }
+      - { t: 1815-06-18T16:36, at: [4.39639, 50.68760], facing: 150, state: moving, frontage_m: 60, depth_m: 25 }
+      - { t: 1815-06-18T16:50, at: [4.40121, 50.67807], facing: 150, state: engaged, frontage_m: 70, depth_m: 25, note: "In front of the Brunswickers against a bank by the cross road: holds its fire until the horse grenadiers and cuirassiers are at twenty yards (Siborne, 461-462, 466-467)" }
+      - { t: 1815-06-18T20:10, at: [4.40121, 50.67807], facing: 150, state: formed, frontage_m: 70, depth_m: 25 }
+  - id: al-bolton
+    side: allies
+    name: "Bolton's foot battery (Napier after Bolton is killed)"
+    short: "Napier"
+    type: artillery
+    echelon: company
+    track:
+      - { t: 1815-06-18T06:00, at: [4.39295, 50.68164], facing: 150, state: formed, frontage_m: 60, depth_m: 25, note: "With Clinton's division (Siborne, 352)" }
+      - { t: 1815-06-18T12:00, at: [4.39295, 50.68164], facing: 150, state: engaged, frontage_m: 60, depth_m: 25, note: "Two guns under Napier fire up the valley at Jérôme's columns (Siborne, 378)" }
+      - { t: 1815-06-18T16:14, at: [4.39295, 50.68164], facing: 150, state: moving, frontage_m: 60, depth_m: 25 }
+      - { t: 1815-06-18T16:20, at: [4.39748, 50.67853], facing: 150, state: engaged, frontage_m: 60, depth_m: 25, note: "Brought forward right of the Nivelles road behind the ridge, firing between the squares (Siborne, 447)" }
+      - { t: 1815-06-18T19:17, at: [4.39748, 50.67853], facing: 150, state: moving, frontage_m: 60, depth_m: 25 }
+      - { t: 1815-06-18T19:20, at: [4.39983, 50.67771], facing: 150, state: formed, frontage_m: 60, depth_m: 25, note: "Right of Maitland's Guards. Bolton is killed; Napier commands (Siborne, 522)" }
+      - { t: 1815-06-18T19:38, at: [4.39983, 50.67771], facing: 150, state: engaged, frontage_m: 60, depth_m: 25, note: "Canister, grape and shrapnel into the bearskins at forty or fifty yards (Siborne, 522-523)" }
+      - { t: 1815-06-18T20:10, at: [4.39983, 50.67771], facing: 150, state: formed, frontage_m: 60, depth_m: 25 }
+  # ---- The French army ----
+  - id: fr-donzelot
+    side: french
+    name: "Donzelot's 2nd Division (I Corps)"
+    short: "Donzelot"
+    type: infantry
+    echelon: division
+    strength: 5315
+    commander: derlon
+    track:
+      - { t: 1815-06-18T06:00, at: [4.41668, 50.64574], facing: 0, state: moving, frontage_m: 100, depth_m: 500, note: "From the bivouacs south of La Belle Alliance; the men slept in the rain without food" }
+      - { t: 1815-06-18T10:30, at: [4.41668, 50.67015], facing: 350, state: formed, frontage_m: 450, depth_m: 60, note: "Its left on La Belle Alliance, in two lines sixty yards apart (Siborne, 356)" }
+      - { t: 1815-06-18T13:32, at: [4.41668, 50.67015], facing: 350, state: moving, frontage_m: 450, depth_m: 60 }
+      - { t: 1815-06-18T13:35, at: [4.41623, 50.67142], facing: 355, state: moving, frontage_m: 350, depth_m: 150, note: "One brigade against La Haye Sainte, the other up the slope east of the road (Siborne, 393)" }
+      - { t: 1815-06-18T13:50, at: [4.41453, 50.67726], facing: 355, state: engaged, frontage_m: 200, depth_m: 150, note: "Turned aside by the 95th in the sand pit and the abatis (Siborne, 399-400)" }
+      - { t: 1815-06-18T13:58, at: [4.41453, 50.67726], facing: 355, state: engaged, frontage_m: 200, depth_m: 150 }
+      - { t: 1815-06-18T14:02, at: [4.41510, 50.67951], facing: 355, state: engaged, frontage_m: 200, depth_m: 150, note: "Forty yards from the hedge Kempt's brigade fires and charges; the column breaks (Siborne, 401-402)" }
+      - { t: 1815-06-18T14:15, at: [4.41623, 50.67232], facing: 180, state: routed, frontage_m: 300, depth_m: 150 }
+      - { t: 1815-06-18T15:00, at: [4.41647, 50.67188], facing: 355, state: formed, frontage_m: 290, depth_m: 120 }
+      - { t: 1815-06-18T15:30, at: [4.41647, 50.67188], facing: 355, state: moving, frontage_m: 290, depth_m: 120 }
+      - { t: 1815-06-18T15:40, at: [4.41269, 50.67681], facing: 355, state: engaged, frontage_m: 250, depth_m: 150, note: "Two columns attack La Haye Sainte again; they seize the defenders' rifles through the loopholes (Siborne, 439)" }
+      - { t: 1815-06-18T17:15, at: [4.41226, 50.67699], facing: 355, state: engaged, frontage_m: 250, depth_m: 150, note: "Third attack: the barn set on fire (Siborne, 459)" }
+      - { t: 1815-06-18T18:17, at: [4.41226, 50.67699], facing: 355, state: engaged, frontage_m: 250, depth_m: 150 }
+      - { t: 1815-06-18T18:20, at: [4.41198, 50.67798], facing: 355, state: engaged, frontage_m: 200, depth_m: 150, note: "La Haye Sainte taken (Siborne, 477)" }
+      - { t: 1815-06-18T18:32, at: [4.41198, 50.67798], facing: 355, state: engaged, frontage_m: 200, depth_m: 150 }
+      - { t: 1815-06-18T18:35, at: [4.41156, 50.67904], facing: 355, state: engaged, frontage_m: 400, depth_m: 80, note: "From the farm, the garden and the bank, an attack in skirmishing order on the allied centre; two guns pushed up beside the garden (Siborne, 479-481, 511)" }
+      - { t: 1815-06-18T19:45, at: [4.41156, 50.67904], facing: 355, state: engaged, frontage_m: 400, depth_m: 80 }
+      - { t: 1815-06-18T20:01, at: [4.41156, 50.67904], facing: 355, state: routed, frontage_m: 400, depth_m: 80 }
+      - { t: 1815-06-18T20:10, at: [4.41269, 50.67412], facing: 180, state: routed, frontage_m: 400, depth_m: 120, note: "Falls back when the Guard is beaten (Siborne, 568)" }
+      - { t: 1815-06-18T21:00, at: [4.41889, 50.64441], facing: 160, state: routed, frontage_m: 300, depth_m: 120 }
+      - { t: 1815-06-18T21:40, at: [4.43035, 50.62590], facing: 160, state: routed, frontage_m: 300, depth_m: 120 }
+  - id: fr-allix
+    side: french
+    name: "Allix's (Quiot's) 1st Division (I Corps)"
+    short: "Quiot"
+    type: infantry
+    echelon: division
+    strength: 4182
+    commander: derlon
+    track:
+      - { t: 1815-06-18T06:00, at: [4.42174, 50.65142], facing: 0, state: moving, frontage_m: 100, depth_m: 500 }
+      - { t: 1815-06-18T10:30, at: [4.42174, 50.67130], facing: 352, state: formed, frontage_m: 450, depth_m: 60, note: "Right of Donzelot's, in two lines (Siborne, 356)" }
+      - { t: 1815-06-18T13:32, at: [4.42174, 50.67130], facing: 352, state: moving, frontage_m: 450, depth_m: 60 }
+      - { t: 1815-06-18T13:35, at: [4.42176, 50.67232], facing: 352, state: moving, frontage_m: 250, depth_m: 200, note: "In a deep column; the 54th and 55th behind in two columns (Siborne, 411)" }
+      - { t: 1815-06-18T14:02, at: [4.42049, 50.68068], facing: 352, state: engaged, frontage_m: 200, depth_m: 150, note: "The 105th crosses the hedges of the Ohain road unopposed (Siborne, 412, 416)" }
+      - { t: 1815-06-18T14:08, at: [4.42049, 50.67951], facing: 180, state: routed, frontage_m: 300, depth_m: 150, note: "The Royals take the 105th's eagle; the Inniskillings break the 54th and 55th (Siborne, 416-419)" }
+      - { t: 1815-06-18T14:20, at: [4.42119, 50.67187], facing: 180, state: routed, frontage_m: 300, depth_m: 150 }
+      - { t: 1815-06-18T15:00, at: [4.42095, 50.67141], facing: 352, state: formed, frontage_m: 290, depth_m: 120 }
+      - { t: 1815-06-18T18:25, at: [4.42095, 50.67141], facing: 352, state: moving, frontage_m: 290, depth_m: 120 }
+      - { t: 1815-06-18T18:40, at: [4.41665, 50.67908], facing: 355, state: engaged, frontage_m: 300, depth_m: 100, note: "Part of it with Donzelot's against the centre; part on the knoll above the sand pit (Siborne, 479, 568)" }
+      - { t: 1815-06-18T20:02, at: [4.41665, 50.67908], facing: 355, state: routed, frontage_m: 300, depth_m: 100 }
+      - { t: 1815-06-18T21:00, at: [4.42456, 50.64441], facing: 160, state: routed, frontage_m: 300, depth_m: 100 }
+      - { t: 1815-06-18T21:40, at: [4.43602, 50.62590], facing: 160, state: routed, frontage_m: 300, depth_m: 100 }
+  - id: fr-marcognet
+    side: french
+    name: "Marcognet's 3rd Division (I Corps)"
+    short: "Marcognet"
+    type: infantry
+    echelon: division
+    strength: 4084
+    commander: derlon
+    track:
+      - { t: 1815-06-18T06:00, at: [4.42686, 50.65703], facing: 0, state: moving, frontage_m: 100, depth_m: 500 }
+      - { t: 1815-06-18T10:30, at: [4.42685, 50.67245], facing: 350, state: formed, frontage_m: 450, depth_m: 60, note: "Right of Allix's, in two lines (Siborne, 357)" }
+      - { t: 1815-06-18T13:30, at: [4.42685, 50.67245], facing: 350, state: formed, frontage_m: 450, depth_m: 60 }
+      - { t: 1815-06-18T13:35, at: [4.42686, 50.67322], facing: 350, state: moving, frontage_m: 250, depth_m: 200 }
+      - { t: 1815-06-18T14:03, at: [4.42474, 50.68095], facing: 350, state: engaged, frontage_m: 200, depth_m: 160, note: "Its head crowns the ridge past Rettberg's battery and meets the 92nd (Siborne, 412-413)" }
+      - { t: 1815-06-18T14:08, at: [4.42474, 50.67987], facing: 180, state: routed, frontage_m: 300, depth_m: 160, note: "The Scots Greys take the 45th's eagle and ride down its supports; Vandeleur's 12th breaks the last column (Siborne, 415, 422)" }
+      - { t: 1815-06-18T14:25, at: [4.42545, 50.67277], facing: 180, state: routed, frontage_m: 300, depth_m: 160 }
+      - { t: 1815-06-18T15:00, at: [4.42625, 50.67201], facing: 350, state: formed, frontage_m: 350, depth_m: 120 }
+      - { t: 1815-06-18T19:33, at: [4.42625, 50.67201], facing: 350, state: moving, frontage_m: 350, depth_m: 120 }
+      - { t: 1815-06-18T19:40, at: [4.42332, 50.67591], facing: 350, state: engaged, frontage_m: 350, depth_m: 120, note: "Advancing across the valley with d'Erlon's general attack (Siborne, 568)" }
+      - { t: 1815-06-18T20:09, at: [4.42332, 50.67591], facing: 350, state: routed, frontage_m: 350, depth_m: 120 }
+      - { t: 1815-06-18T21:00, at: [4.42305, 50.64685], facing: 160, state: routed, frontage_m: 300, depth_m: 120 }
+      - { t: 1815-06-18T21:40, at: [4.43451, 50.62834], facing: 160, state: routed, frontage_m: 300, depth_m: 120 }
+  - id: fr-durutte
+    side: french
+    name: "Durutte's 4th Division (I Corps)"
+    short: "Durutte"
+    type: infantry
+    echelon: division
+    strength: 4034
+    commander: derlon
+    track:
+      - { t: 1815-06-18T06:00, at: [4.43211, 50.66308], facing: 0, state: moving, frontage_m: 100, depth_m: 500 }
+      - { t: 1815-06-18T10:30, at: [4.43211, 50.67394], facing: 345, state: formed, frontage_m: 450, depth_m: 60, note: "Nearest the end of the ridge, opposite Papelotte and La Haye (Siborne, 357)" }
+      - { t: 1815-06-18T13:35, at: [4.43211, 50.67394], facing: 345, state: engaged, frontage_m: 450, depth_m: 60 }
+      - { t: 1815-06-18T13:40, at: [4.43253, 50.67681], facing: 345, state: engaged, frontage_m: 300, depth_m: 120, note: "Its right brigade against Papelotte, La Haye and Smohain; its left in support of Marcognet's (Siborne, 393)" }
+      - { t: 1815-06-18T14:26, at: [4.43253, 50.67681], facing: 345, state: engaged, frontage_m: 300, depth_m: 120 }
+      - { t: 1815-06-18T14:30, at: [4.43211, 50.67456], facing: 345, state: engaged, frontage_m: 400, depth_m: 80, note: "Skirmishing all afternoon in the valley" }
+      - { t: 1815-06-18T17:40, at: [4.43324, 50.67501], facing: 60, state: engaged, frontage_m: 350, depth_m: 80, note: "Faces the Prussians coming out of Smohain at the angle of the French line (Siborne, 494)" }
+      - { t: 1815-06-18T19:24, at: [4.43324, 50.67501], facing: 60, state: moving, frontage_m: 350, depth_m: 80 }
+      - { t: 1815-06-18T19:30, at: [4.43395, 50.67816], facing: 0, state: engaged, frontage_m: 350, depth_m: 80, note: "Its skirmishers push the Nassauers out of the houses of Papelotte (Siborne, 537)" }
+      - { t: 1815-06-18T20:07, at: [4.43395, 50.67816], facing: 0, state: routed, frontage_m: 350, depth_m: 80 }
+      - { t: 1815-06-18T20:15, at: [4.43183, 50.67412], facing: 180, state: routed, frontage_m: 350, depth_m: 100, note: "With the Guard beaten behind it and the Prussians in front and on its right, it breaks (Siborne, 570)" }
+      - { t: 1815-06-18T21:00, at: [4.42720, 50.64929], facing: 160, state: routed, frontage_m: 300, depth_m: 100 }
+      - { t: 1815-06-18T21:40, at: [4.43866, 50.63078], facing: 160, state: routed, frontage_m: 300, depth_m: 100 }
+  - id: fr-jacquinot
+    side: french
+    name: "Jacquinot's 1st Cavalry Division (lancers and chasseurs)"
+    short: "Jacquinot"
+    type: cavalry
+    echelon: division
+    strength: 1738
+    track:
+      - { t: 1815-06-18T06:00, at: [4.43962, 50.66370], facing: 0, state: moving, frontage_m: 100, depth_m: 300 }
+      - { t: 1815-06-18T10:30, at: [4.43962, 50.67456], facing: 20, state: formed, frontage_m: 350, depth_m: 120, note: "In a valley right of the infantry, watching Smohain and Frichermont, patrolling towards Ohain (Siborne, 357-358)" }
+      - { t: 1815-06-18T14:12, at: [4.43962, 50.67456], facing: 20, state: moving, frontage_m: 350, depth_m: 120 }
+      - { t: 1815-06-18T14:18, at: [4.42899, 50.67546], facing: 300, state: moving, frontage_m: 300, depth_m: 80 }
+      - { t: 1815-06-18T14:25, at: [4.42332, 50.67591], facing: 330, state: engaged, frontage_m: 400, depth_m: 60, note: "The lancers catch the Union Brigade among the guns; the Greys suffer most (Siborne, 421)" }
+      - { t: 1815-06-18T14:31, at: [4.42332, 50.67591], facing: 330, state: moving, frontage_m: 400, depth_m: 60 }
+      - { t: 1815-06-18T14:35, at: [4.42890, 50.67353], facing: 160, state: formed, frontage_m: 300, depth_m: 80, note: "Driven back to the foot of the valley by Vandeleur's (Siborne, 423)" }
+      - { t: 1815-06-18T17:24, at: [4.42890, 50.67353], facing: 160, state: moving, frontage_m: 300, depth_m: 80 }
+      - { t: 1815-06-18T17:30, at: [4.43891, 50.67322], facing: 60, state: formed, frontage_m: 350, depth_m: 100, note: "Facing the Prussians" }
+      - { t: 1815-06-18T20:13, at: [4.43891, 50.67322], facing: 60, state: routed, frontage_m: 350, depth_m: 100 }
+      - { t: 1815-06-18T21:00, at: [4.42569, 50.65174], facing: 160, state: routed, frontage_m: 300, depth_m: 100 }
+      - { t: 1815-06-18T21:40, at: [4.43715, 50.63322], facing: 160, state: routed, frontage_m: 300, depth_m: 100 }
+  - id: fr-grandbattery
+    side: french
+    name: "The grand battery (74 guns of I, II and VI Corps)"
+    short: "Grand battery"
+    type: artillery
+    echelon: brigade
+    commander: derlon
+    track:
+      - { t: 1815-06-18T06:00, at: [4.41978, 50.66343], facing: 0, state: moving, frontage_m: 60, depth_m: 300 }
+      - { t: 1815-06-18T10:30, at: [4.41978, 50.67429], facing: 352, state: moving, frontage_m: 60, depth_m: 300 }
+      - { t: 1815-06-18T11:30, at: [4.41978, 50.67429], facing: 352, state: formed, frontage_m: 900, depth_m: 40, note: "Ten batteries on a ridge between the French right and Wellington's left, 600-800 yards from his line: the 12-pounders of three corps, their left close on the Brussels road (Siborne, 384)" }
+      - { t: 1815-06-18T11:50, at: [4.41978, 50.67429], facing: 352, state: engaged, frontage_m: 900, depth_m: 40, note: "The cannonade begins (Lord Hill's watch: 11:50; others say later, up to 13:30)" }
+      - { t: 1815-06-18T14:18, at: [4.41978, 50.67429], facing: 352, state: engaged, frontage_m: 900, depth_m: 40, note: "The Union Brigade rides along the guns, sabring the gunners and stabbing the horses (Siborne, 420-421)" }
+      - { t: 1815-06-18T14:30, at: [4.41978, 50.67429], facing: 352, state: engaged, frontage_m: 900, depth_m: 40 }
+      - { t: 1815-06-18T20:15, at: [4.41978, 50.67429], facing: 352, state: destroyed, frontage_m: 900, depth_m: 40, note: "Taken by the allied left and Zieten's battalions (Siborne, 570)" }
+  - id: fr-bachelu
+    side: french
+    name: "Bachelu's 5th Division (II Corps)"
+    short: "Bachelu"
+    type: infantry
+    echelon: division
+    strength: 4178
+    track:
+      - { t: 1815-06-18T06:00, at: [4.40844, 50.65849], facing: 0, state: moving, frontage_m: 100, depth_m: 500 }
+      - { t: 1815-06-18T10:30, at: [4.40844, 50.66935], facing: 345, state: formed, frontage_m: 450, depth_m: 60, note: "Its right on La Belle Alliance, along the slope down to the valley that passes Hougoumont (Siborne, 358)" }
+      - { t: 1815-06-18T13:42, at: [4.40844, 50.66935], facing: 345, state: moving, frontage_m: 450, depth_m: 60 }
+      - { t: 1815-06-18T13:50, at: [4.41127, 50.67322], facing: 345, state: formed, frontage_m: 250, depth_m: 150, note: "On the height between La Belle Alliance and La Haye Sainte, where the high road runs between banks (Siborne, 395)" }
+      - { t: 1815-06-18T14:15, at: [4.41155, 50.67277], facing: 345, state: engaged, frontage_m: 250, depth_m: 150, note: "Fires down from the banks on the 1st Life Guards in the sunken road (Siborne, 420)" }
+      - { t: 1815-06-18T14:32, at: [4.41155, 50.67277], facing: 345, state: moving, frontage_m: 250, depth_m: 150 }
+      - { t: 1815-06-18T14:40, at: [4.40489, 50.67322], facing: 300, state: engaged, frontage_m: 250, depth_m: 150, note: "Heads for Hougoumont; Cleeves's battery turns it back twice (Siborne, 435-437)" }
+      - { t: 1815-06-18T14:51, at: [4.40489, 50.67322], facing: 300, state: moving, frontage_m: 250, depth_m: 150 }
+      - { t: 1815-06-18T15:00, at: [4.40277, 50.66872], facing: 345, state: formed, frontage_m: 300, depth_m: 120, note: "Right of Foy's, a wide gap to the high road" }
+      - { t: 1815-06-18T17:06, at: [4.40277, 50.66872], facing: 345, state: moving, frontage_m: 300, depth_m: 120 }
+      - { t: 1815-06-18T17:20, at: [4.40489, 50.67591], facing: 340, state: engaged, frontage_m: 250, depth_m: 150, note: "Ney sends a heavy column of it at the centre of the allied right; Somerset's checks it (Siborne, 458, 462)" }
+      - { t: 1815-06-18T17:27, at: [4.40489, 50.67591], facing: 340, state: moving, frontage_m: 250, depth_m: 150 }
+      - { t: 1815-06-18T17:40, at: [4.40280, 50.66917], facing: 345, state: formed, frontage_m: 290, depth_m: 120 }
+      - { t: 1815-06-18T19:27, at: [4.40280, 50.66917], facing: 345, state: moving, frontage_m: 290, depth_m: 120 }
+      - { t: 1815-06-18T19:35, at: [4.40194, 50.67352], facing: 345, state: engaged, frontage_m: 300, depth_m: 120, note: "All of Reille's corps that can move goes forward with the Guard (Siborne, 520)" }
+      - { t: 1815-06-18T20:05, at: [4.40194, 50.67352], facing: 345, state: routed, frontage_m: 300, depth_m: 120 }
+      - { t: 1815-06-18T21:00, at: [4.41322, 50.64441], facing: 160, state: routed, frontage_m: 300, depth_m: 120 }
+      - { t: 1815-06-18T21:40, at: [4.42468, 50.62590], facing: 160, state: routed, frontage_m: 300, depth_m: 120 }
+  - id: fr-foy
+    side: french
+    name: "Foy's 9th Division (II Corps)"
+    short: "Foy"
+    type: infantry
+    echelon: division
+    strength: 4845
+    track:
+      - { t: 1815-06-18T06:00, at: [4.39922, 50.65561], facing: 0, state: moving, frontage_m: 100, depth_m: 500 }
+      - { t: 1815-06-18T10:30, at: [4.39922, 50.66647], facing: 345, state: formed, frontage_m: 450, depth_m: 60, note: "On the height facing the south side of Hougoumont (Siborne, 358)" }
+      - { t: 1815-06-18T11:56, at: [4.39922, 50.66647], facing: 345, state: engaged, frontage_m: 450, depth_m: 60 }
+      - { t: 1815-06-18T12:00, at: [4.39847, 50.66827], facing: 350, state: engaged, frontage_m: 300, depth_m: 150, note: "Part of it with Jérôme's against the wood (Siborne, 378)" }
+      - { t: 1815-06-18T18:57, at: [4.39847, 50.66827], facing: 350, state: engaged, frontage_m: 300, depth_m: 150 }
+      - { t: 1815-06-18T19:00, at: [4.39848, 50.66872], facing: 350, state: engaged, frontage_m: 290, depth_m: 150, note: "The last great assault on Hougoumont (Siborne, 485)" }
+      - { t: 1815-06-18T20:09, at: [4.39848, 50.66872], facing: 350, state: routed, frontage_m: 290, depth_m: 150 }
+      - { t: 1815-06-18T20:15, at: [4.40064, 50.66602], facing: 180, state: routed, frontage_m: 300, depth_m: 150, note: "Turned in its right flank as the Guard breaks (Siborne, 569)" }
+      - { t: 1815-06-18T21:00, at: [4.40717, 50.65418], facing: 160, state: routed, frontage_m: 300, depth_m: 150 }
+      - { t: 1815-06-18T21:40, at: [4.41863, 50.63567], facing: 160, state: routed, frontage_m: 300, depth_m: 150 }
+  - id: fr-jerome
+    side: french
+    name: "Jérôme's 6th Division (II Corps)"
+    short: "Jérôme"
+    type: infantry
+    echelon: division
+    strength: 7878
+    commander: jerome
+    track:
+      - { t: 1815-06-18T06:00, at: [4.38859, 50.65741], facing: 0, state: moving, frontage_m: 100, depth_m: 500 }
+      - { t: 1815-06-18T10:30, at: [4.38859, 50.66827], facing: 20, state: formed, frontage_m: 450, depth_m: 60, note: "Along the ridge west of Hougoumont (Siborne, 359)" }
+      - { t: 1815-06-18T11:26, at: [4.38859, 50.66827], facing: 20, state: engaged, frontage_m: 450, depth_m: 60 }
+      - { t: 1815-06-18T11:30, at: [4.39213, 50.66827], facing: 20, state: engaged, frontage_m: 300, depth_m: 150, note: "From its right a column throws out skirmishers against the south-west of the wood: the battle begins (Siborne, 375)" }
+      - { t: 1815-06-18T12:26, at: [4.39213, 50.66827], facing: 20, state: engaged, frontage_m: 300, depth_m: 150 }
+      - { t: 1815-06-18T12:30, at: [4.39284, 50.67052], facing: 60, state: engaged, frontage_m: 350, depth_m: 150, note: "Round the west of the house: a haystack set alight, the north gate forced and shut again (Siborne, 380-381)" }
+      - { t: 1815-06-18T14:26, at: [4.39284, 50.67052], facing: 60, state: engaged, frontage_m: 350, depth_m: 150 }
+      - { t: 1815-06-18T14:30, at: [4.39355, 50.66827], facing: 20, state: engaged, frontage_m: 300, depth_m: 150, note: "The battle round Hougoumont goes on all afternoon" }
+      - { t: 1815-06-18T19:00, at: [4.39355, 50.66872], facing: 20, state: engaged, frontage_m: 300, depth_m: 150 }
+      - { t: 1815-06-18T20:10, at: [4.39355, 50.66872], facing: 20, state: routed, frontage_m: 300, depth_m: 150 }
+      - { t: 1815-06-18T21:00, at: [4.40868, 50.65174], facing: 160, state: routed, frontage_m: 300, depth_m: 150 }
+      - { t: 1815-06-18T21:40, at: [4.42014, 50.63322], facing: 160, state: routed, frontage_m: 300, depth_m: 150 }
+  - id: fr-pire
+    side: french
+    name: "Piré's 2nd Cavalry Division (chasseurs and lancers)"
+    short: "Piré"
+    type: cavalry
+    echelon: division
+    strength: 1840
+    track:
+      - { t: 1815-06-18T06:00, at: [4.38434, 50.64974], facing: 0, state: moving, frontage_m: 100, depth_m: 300 }
+      - { t: 1815-06-18T10:30, at: [4.38434, 50.66512], facing: 20, state: formed, frontage_m: 350, depth_m: 120, note: "Across the Nivelles road under the crest, its picquets towards Braine-l'Alleud; its horse battery enfilades Bull's (Siborne, 359, 380)" }
+      - { t: 1815-06-18T15:47, at: [4.38434, 50.66512], facing: 20, state: moving, frontage_m: 350, depth_m: 120 }
+      - { t: 1815-06-18T15:50, at: [4.38363, 50.66872], facing: 30, state: formed, frontage_m: 350, depth_m: 120, note: "Its lancers alarm Wellington for his far right (Siborne, 440)" }
+      - { t: 1815-06-18T20:11, at: [4.38363, 50.66872], facing: 30, state: moving, frontage_m: 350, depth_m: 120 }
+      - { t: 1815-06-18T20:15, at: [4.38646, 50.66422], facing: 130, state: moving, frontage_m: 300, depth_m: 120, note: "Ordered to cover the retreat, it rides off along the heights west of the valley, unengaged all day (Siborne, 567, 570)" }
+      - { t: 1815-06-18T21:00, at: [4.40650, 50.65662], facing: 160, state: moving, frontage_m: 300, depth_m: 120 }
+      - { t: 1815-06-18T21:40, at: [4.41796, 50.63811], facing: 160, state: moving, frontage_m: 300, depth_m: 120 }
+  - id: fr-simmer
+    side: french
+    name: "Simmer's 19th Division (VI Corps)"
+    short: "Simmer"
+    type: infantry
+    echelon: division
+    strength: 4247
+    commander: lobau
+    track:
+      - { t: 1815-06-18T06:00, at: [4.41070, 50.65109], facing: 0, state: moving, frontage_m: 100, depth_m: 500 }
+      - { t: 1815-06-18T10:30, at: [4.41070, 50.66647], facing: 350, state: formed, frontage_m: 100, depth_m: 350, note: "In close column west of the Brussels road, behind the right of II Corps (Siborne, 360)" }
+      - { t: 1815-06-18T16:28, at: [4.41070, 50.66647], facing: 350, state: moving, frontage_m: 100, depth_m: 350 }
+      - { t: 1815-06-18T16:40, at: [4.42049, 50.66827], facing: 70, state: moving, frontage_m: 100, depth_m: 350, note: "Lobau is ordered to the right against Bülow (Siborne, 495)" }
+      - { t: 1815-06-18T17:10, at: [4.43706, 50.67092], facing: 75, state: engaged, frontage_m: 450, depth_m: 80, note: "Across the valley that runs from above Plancenoit to Smohain; its guns fire on Bülow's line (Siborne, 496)" }
+      - { t: 1815-06-18T17:52, at: [4.43706, 50.67092], facing: 75, state: moving, frontage_m: 450, depth_m: 80 }
+      - { t: 1815-06-18T18:00, at: [4.43041, 50.67007], facing: 75, state: engaged, frontage_m: 450, depth_m: 80, note: "Falls back towards the Brussels road by brigades in échelon (Siborne, 497)" }
+      - { t: 1815-06-18T20:11, at: [4.43041, 50.67007], facing: 75, state: engaged, frontage_m: 450, depth_m: 80 }
+      - { t: 1815-06-18T20:15, at: [4.42757, 50.66917], facing: 75, state: engaged, frontage_m: 450, depth_m: 80, note: "Attacked hard by the 13th and 15th Brigades as d'Erlon's fugitives stream past behind it (Siborne, 570)" }
+      - { t: 1815-06-18T20:25, at: [4.42190, 50.66422], facing: 220, state: routed, frontage_m: 300, depth_m: 200, note: "Rushes into the stream towards Rossomme and Maison du Roi; Lobau is taken" }
+      - { t: 1815-06-18T21:00, at: [4.42153, 50.64929], facing: 160, state: routed, frontage_m: 300, depth_m: 200 }
+      - { t: 1815-06-18T21:40, at: [4.43299, 50.63078], facing: 160, state: routed, frontage_m: 300, depth_m: 200 }
+  - id: fr-jeannin
+    side: french
+    name: "Jeannin's 20th Division (VI Corps)"
+    short: "Jeannin"
+    type: infantry
+    echelon: division
+    strength: 2500
+    commander: lobau
+    track:
+      - { t: 1815-06-18T06:00, at: [4.41070, 50.64252], facing: 0, state: moving, frontage_m: 100, depth_m: 400 }
+      - { t: 1815-06-18T10:30, at: [4.41070, 50.66242], facing: 350, state: formed, frontage_m: 100, depth_m: 300, note: "In close column, 200 yards behind Simmer's (Siborne, 360)" }
+      - { t: 1815-06-18T16:27, at: [4.41070, 50.66242], facing: 350, state: moving, frontage_m: 100, depth_m: 300 }
+      - { t: 1815-06-18T16:40, at: [4.42049, 50.66512], facing: 70, state: moving, frontage_m: 100, depth_m: 300 }
+      - { t: 1815-06-18T17:15, at: [4.43466, 50.66737], facing: 80, state: engaged, frontage_m: 400, depth_m: 80 }
+      - { t: 1815-06-18T17:52, at: [4.43466, 50.66737], facing: 80, state: moving, frontage_m: 400, depth_m: 80 }
+      - { t: 1815-06-18T18:00, at: [4.42828, 50.66647], facing: 80, state: engaged, frontage_m: 400, depth_m: 80 }
+      - { t: 1815-06-18T20:12, at: [4.42828, 50.66647], facing: 80, state: engaged, frontage_m: 400, depth_m: 80 }
+      - { t: 1815-06-18T20:15, at: [4.42616, 50.66602], facing: 80, state: engaged, frontage_m: 400, depth_m: 80 }
+      - { t: 1815-06-18T20:25, at: [4.42049, 50.66153], facing: 220, state: routed, frontage_m: 300, depth_m: 200 }
+      - { t: 1815-06-18T21:00, at: [4.41851, 50.65418], facing: 160, state: routed, frontage_m: 300, depth_m: 200 }
+      - { t: 1815-06-18T21:40, at: [4.42997, 50.63567], facing: 160, state: routed, frontage_m: 300, depth_m: 200 }
+  - id: fr-domon
+    side: french
+    name: "Domon's and Subervie's light cavalry"
+    short: "Domon"
+    type: cavalry
+    echelon: division
+    strength: 2418
+    track:
+      - { t: 1815-06-18T06:00, at: [4.41482, 50.63617], facing: 0, state: moving, frontage_m: 100, depth_m: 300 }
+      - { t: 1815-06-18T10:30, at: [4.41482, 50.66512], facing: 350, state: formed, frontage_m: 100, depth_m: 300, note: "In close column east of the Brussels road, opposite Lobau's (Siborne, 360-361)" }
+      - { t: 1815-06-18T13:04, at: [4.41482, 50.66512], facing: 350, state: moving, frontage_m: 100, depth_m: 300 }
+      - { t: 1815-06-18T13:10, at: [4.42474, 50.66782], facing: 70, state: moving, frontage_m: 100, depth_m: 300, note: "Sent towards the Bois de Paris to see what the mass at Chapelle-Saint-Lambert is (Siborne, 386-388)" }
+      - { t: 1815-06-18T13:45, at: [4.44033, 50.67007], facing: 80, state: formed, frontage_m: 500, depth_m: 100, note: "Drawn up facing east, at right angles to the army, its picquets no further than the open ground before the Bois de Paris (Siborne, 388, 390)" }
+      - { t: 1815-06-18T16:37, at: [4.44033, 50.67007], facing: 80, state: engaged, frontage_m: 500, depth_m: 100 }
+      - { t: 1815-06-18T16:40, at: [4.44458, 50.67232], facing: 80, state: engaged, frontage_m: 500, depth_m: 100, note: "A regiment of chasseurs charges the Prussians as they come out of the wood and is driven back (Siborne, 494)" }
+      - { t: 1815-06-18T17:25, at: [4.44458, 50.67232], facing: 80, state: moving, frontage_m: 500, depth_m: 100 }
+      - { t: 1815-06-18T17:30, at: [4.43935, 50.66877], facing: 80, state: formed, frontage_m: 500, depth_m: 100, note: "Supports Lobau" }
+      - { t: 1815-06-18T20:17, at: [4.43935, 50.66877], facing: 80, state: routed, frontage_m: 500, depth_m: 100 }
+      - { t: 1815-06-18T21:00, at: [4.42418, 50.65418], facing: 160, state: routed, frontage_m: 300, depth_m: 100 }
+      - { t: 1815-06-18T21:40, at: [4.43564, 50.63567], facing: 160, state: routed, frontage_m: 300, depth_m: 100 }
+  - id: fr-milhaud
+    side: french
+    name: "Milhaud's IV Cavalry Corps (cuirassiers)"
+    short: "Milhaud"
+    type: cavalry
+    echelon: corps
+    strength: 2982
+    commander: ney
+    track:
+      - { t: 1815-06-18T06:00, at: [4.42403, 50.64384], facing: 0, state: moving, frontage_m: 100, depth_m: 400 }
+      - { t: 1815-06-18T10:30, at: [4.42403, 50.66827], facing: 352, state: formed, frontage_m: 450, depth_m: 60, note: "On a parallel ridge 200 yards behind the central divisions of I Corps (Siborne, 361)" }
+      - { t: 1815-06-18T13:46, at: [4.42403, 50.66827], facing: 352, state: moving, frontage_m: 450, depth_m: 60 }
+      - { t: 1815-06-18T13:55, at: [4.41198, 50.67501], facing: 350, state: moving, frontage_m: 300, depth_m: 100, note: "Cuirassiers come up past La Haye Sainte beside d'Erlon's attack" }
+      - { t: 1815-06-18T14:05, at: [4.40985, 50.67906], facing: 350, state: engaged, frontage_m: 300, depth_m: 80, note: "Met on the crest by the Household Brigade and driven down; some fall into the hollow way at the crossroads (Siborne, 408-411)" }
+      - { t: 1815-06-18T14:20, at: [4.41623, 50.66872], facing: 180, state: routed, frontage_m: 300, depth_m: 100 }
+      - { t: 1815-06-18T15:30, at: [4.41623, 50.66872], facing: 352, state: formed, frontage_m: 400, depth_m: 100 }
+      - { t: 1815-06-18T15:47, at: [4.41623, 50.66872], facing: 352, state: moving, frontage_m: 400, depth_m: 100 }
+      - { t: 1815-06-18T15:55, at: [4.40773, 50.67546], facing: 340, state: moving, frontage_m: 350, depth_m: 200, note: "Forms in the hollow just west of La Haye Sainte (Siborne, 443)" }
+      - { t: 1815-06-18T16:05, at: [4.40347, 50.67906], facing: 340, state: engaged, frontage_m: 600, depth_m: 150, note: "Forty-three squadrons ride over the guns and among the squares; not one square is broken (Siborne, 443-447)" }
+      - { t: 1815-06-18T16:21, at: [4.40347, 50.67906], facing: 340, state: moving, frontage_m: 600, depth_m: 150 }
+      - { t: 1815-06-18T16:25, at: [4.40560, 50.67456], facing: 160, state: formed, frontage_m: 500, depth_m: 150 }
+      - { t: 1815-06-18T16:31, at: [4.40560, 50.67456], facing: 160, state: engaged, frontage_m: 500, depth_m: 150 }
+      - { t: 1815-06-18T16:35, at: [4.40347, 50.67906], facing: 340, state: engaged, frontage_m: 600, depth_m: 150, note: "The second charge" }
+      - { t: 1815-06-18T17:05, at: [4.40556, 50.67942], facing: 340, state: engaged, frontage_m: 500, depth_m: 150, note: "With Kellermann's and Guyot's, eighty squadrons between La Haye Sainte and Hougoumont: 'one moving glittering mass' (Siborne, 452-455)" }
+      - { t: 1815-06-18T17:39, at: [4.40556, 50.67942], facing: 340, state: moving, frontage_m: 500, depth_m: 150 }
+      - { t: 1815-06-18T17:45, at: [4.40631, 50.67322], facing: 160, state: formed, frontage_m: 300, depth_m: 150, note: "Exhausted" }
+      - { t: 1815-06-18T19:27, at: [4.40631, 50.67322], facing: 160, state: moving, frontage_m: 300, depth_m: 150 }
+      - { t: 1815-06-18T19:30, at: [4.41237, 50.67236], facing: 345, state: formed, frontage_m: 300, depth_m: 100, note: "The remains of the cavalry fill the gap between the corps behind the Guard (Siborne, 508)" }
+      - { t: 1815-06-18T20:09, at: [4.41237, 50.67236], facing: 345, state: routed, frontage_m: 300, depth_m: 100 }
+      - { t: 1815-06-18T21:00, at: [4.41737, 50.64685], facing: 160, state: routed, frontage_m: 300, depth_m: 100 }
+      - { t: 1815-06-18T21:40, at: [4.42884, 50.62834], facing: 160, state: routed, frontage_m: 300, depth_m: 100 }
+  - id: fr-kellermann
+    side: french
+    name: "Kellermann's III Cavalry Corps (dragoons, cuirassiers, carabiniers)"
+    short: "Kellermann"
+    type: cavalry
+    echelon: corps
+    strength: 3702
+    commander: ney
+    track:
+      - { t: 1815-06-18T06:00, at: [4.39993, 50.64902], facing: 0, state: moving, frontage_m: 100, depth_m: 400 }
+      - { t: 1815-06-18T10:30, at: [4.39993, 50.66440], facing: 345, state: formed, frontage_m: 450, depth_m: 60, note: "200 yards behind the centre of II Corps (Siborne, 361-362)" }
+      - { t: 1815-06-18T16:46, at: [4.39993, 50.66440], facing: 345, state: moving, frontage_m: 450, depth_m: 60 }
+      - { t: 1815-06-18T16:55, at: [4.40489, 50.67412], facing: 345, state: moving, frontage_m: 300, depth_m: 150, note: "Sent by Napoleon to join the charges (Siborne, 452)" }
+      - { t: 1815-06-18T17:05, at: [4.39904, 50.67791], facing: 340, state: engaged, frontage_m: 450, depth_m: 150, note: "Over the batteries again and among the squares; the carabiniers fall on the 71st (Siborne, 455, 471)" }
+      - { t: 1815-06-18T17:39, at: [4.39904, 50.67791], facing: 340, state: moving, frontage_m: 450, depth_m: 150 }
+      - { t: 1815-06-18T17:45, at: [4.40214, 50.67209], facing: 160, state: formed, frontage_m: 300, depth_m: 150 }
+      - { t: 1815-06-18T19:52, at: [4.40214, 50.67209], facing: 160, state: moving, frontage_m: 300, depth_m: 150 }
+      - { t: 1815-06-18T19:55, at: [4.40202, 50.66902], facing: 350, state: formed, frontage_m: 300, depth_m: 100, note: "The carabiniers on the height left of the Guard's squares (Siborne, 547)" }
+      - { t: 1815-06-18T20:07, at: [4.40202, 50.66902], facing: 350, state: routed, frontage_m: 300, depth_m: 100 }
+      - { t: 1815-06-18T20:10, at: [4.40631, 50.66872], facing: 180, state: routed, frontage_m: 300, depth_m: 150, note: "Scattered by Vivian's 10th Hussars and the 2nd Light Dragoons KGL (Siborne, 549-552)" }
+      - { t: 1815-06-18T21:00, at: [4.41019, 50.64929], facing: 160, state: routed, frontage_m: 300, depth_m: 150 }
+      - { t: 1815-06-18T21:40, at: [4.42165, 50.63078], facing: 160, state: routed, frontage_m: 300, depth_m: 150 }
+  - id: fr-youngguard
+    side: french
+    name: "Young Guard (Duhesme): 8 battalions of tirailleurs and voltigeurs"
+    short: "Young Guard"
+    type: infantry
+    echelon: division
+    strength: 4283
+    commander: duhesme
+    track:
+      - { t: 1815-06-18T06:00, at: [4.41761, 50.62520], facing: 0, state: moving, frontage_m: 100, depth_m: 400 }
+      - { t: 1815-06-18T10:30, at: [4.41761, 50.65867], facing: 355, state: formed, frontage_m: 300, depth_m: 120, note: "On the plateau right of the high road near Rossomme (Siborne, 362-363, 498)" }
+      - { t: 1815-06-18T17:48, at: [4.41761, 50.65867], facing: 355, state: moving, frontage_m: 300, depth_m: 120 }
+      - { t: 1815-06-18T17:55, at: [4.42332, 50.65928], facing: 70, state: moving, frontage_m: 100, depth_m: 300, note: "Sent with 24 guns of the Guard to Plancenoit, on Lobau's right (Siborne, 498-499)" }
+      - { t: 1815-06-18T18:15, at: [4.42858, 50.66064], facing: 70, state: engaged, frontage_m: 350, depth_m: 250, note: "Holds the village against Hiller's 16th Brigade; loses the churchyard, takes it back (Siborne, 499-501)" }
+      - { t: 1815-06-18T19:00, at: [4.42858, 50.66064], facing: 70, state: engaged, frontage_m: 350, depth_m: 250 }
+      - { t: 1815-06-18T20:00, at: [4.42858, 50.66064], facing: 70, state: engaged, frontage_m: 350, depth_m: 250, note: "The third Prussian attack, from three sides; Duhesme is mortally wounded" }
+      - { t: 1815-06-18T20:22, at: [4.42858, 50.66064], facing: 70, state: routed, frontage_m: 350, depth_m: 250 }
+      - { t: 1815-06-18T20:30, at: [4.42474, 50.65793], facing: 250, state: routed, frontage_m: 300, depth_m: 200, note: "Out of Plancenoit towards Maison du Roi (Siborne, 578)" }
+      - { t: 1815-06-18T21:00, at: [4.41784, 50.65662], facing: 160, state: routed, frontage_m: 300, depth_m: 200 }
+      - { t: 1815-06-18T21:40, at: [4.42930, 50.63811], facing: 160, state: routed, frontage_m: 300, depth_m: 200 }
+  - id: fr-oldguard-planc
+    side: french
+    name: "Old Guard battalions sent to Plancenoit (2nd Grenadiers, 2nd Chasseurs)"
+    short: "Old Guard"
+    type: infantry
+    echelon: regiment
+    strength: 2254
+    commander: pelet
+    track:
+      - { t: 1815-06-18T06:00, at: [4.41664, 50.61933], facing: 0, state: moving, frontage_m: 100, depth_m: 300 }
+      - { t: 1815-06-18T10:30, at: [4.41664, 50.65733], facing: 355, state: formed, frontage_m: 140, depth_m: 120, note: "In the third line, ahead of Rossomme (Siborne, 363)" }
+      - { t: 1815-06-18T18:33, at: [4.41664, 50.65733], facing: 355, state: moving, frontage_m: 140, depth_m: 120 }
+      - { t: 1815-06-18T18:40, at: [4.42190, 50.65928], facing: 70, state: moving, frontage_m: 100, depth_m: 200, note: "Morand with two battalions, then Pelet with the 1st/2nd Chasseurs, to Plancenoit (Siborne, 501-502)" }
+      - { t: 1815-06-18T18:55, at: [4.43041, 50.66108], facing: 70, state: engaged, frontage_m: 200, depth_m: 150, note: "With the bayonet they clear the village as the Prussians re-enter it and chase them back to their guns (Siborne, 501)" }
+      - { t: 1815-06-18T19:10, at: [4.43153, 50.66098], facing: 70, state: engaged, frontage_m: 200, depth_m: 150, note: "In the churchyard, behind its low wall and steep bank: 'a little fortress' (Siborne, 500, 576)" }
+      - { t: 1815-06-18T20:26, at: [4.43153, 50.66098], facing: 70, state: engaged, frontage_m: 200, depth_m: 150 }
+      - { t: 1815-06-18T20:30, at: [4.42757, 50.65928], facing: 250, state: engaged, frontage_m: 150, depth_m: 150, note: "The last out of the churchyard. Pelet, with about 250 chasseurs: 'À moi, Chasseurs! sauvons l'Aigle ou mourons autour d'elle!' (Siborne, 578-579)" }
+      - { t: 1815-06-18T20:42, at: [4.42757, 50.65928], facing: 250, state: moving, frontage_m: 150, depth_m: 150 }
+      - { t: 1815-06-18T21:00, at: [4.42351, 50.65662], facing: 160, state: moving, frontage_m: 150, depth_m: 150 }
+      - { t: 1815-06-18T21:40, at: [4.43498, 50.63811], facing: 160, state: moving, frontage_m: 150, depth_m: 150 }
+  - id: fr-midguard1
+    side: french
+    name: "First column of the Guard (3rd Grenadiers, 3rd Chasseurs: 4 battalions of the Middle Guard)"
+    short: "Guard"
+    type: infantry
+    echelon: regiment
+    strength: 2226
+    commander: ney
+    track:
+      - { t: 1815-06-18T06:00, at: [4.41378, 50.62538], facing: 0, state: moving, frontage_m: 100, depth_m: 300 }
+      - { t: 1815-06-18T10:30, at: [4.41375, 50.65885], facing: 355, state: formed, frontage_m: 190, depth_m: 120, note: "The Guard in six lines of four battalions astride the high road ahead of Rossomme (Siborne, 363)" }
+      - { t: 1815-06-18T16:47, at: [4.41375, 50.65885], facing: 355, state: moving, frontage_m: 190, depth_m: 120 }
+      - { t: 1815-06-18T17:00, at: [4.41378, 50.66604], facing: 355, state: formed, frontage_m: 200, depth_m: 120, note: "Takes Lobau's place in reserve behind La Belle Alliance (Siborne, 495)" }
+      - { t: 1815-06-18T19:07, at: [4.41378, 50.66604], facing: 355, state: moving, frontage_m: 200, depth_m: 120 }
+      - { t: 1815-06-18T19:20, at: [4.41340, 50.67277], facing: 340, state: moving, frontage_m: 150, depth_m: 150, note: "Drouot gathers the Guard in front of La Belle Alliance; Napoleon leads it to near La Haye Sainte and hands it to Ney (Siborne, 503, 519)" }
+      - { t: 1815-06-18T19:38, at: [4.40121, 50.67717], facing: 330, state: engaged, frontage_m: 150, depth_m: 150, note: "Up the tongue of ground towards Maitland's Guards under fire from all the batteries of the right; Ney on foot at its head, Friant wounded, Michel killed (Siborne, 521-522)" }
+      - { t: 1815-06-18T19:41, at: [4.40064, 50.67807], facing: 330, state: engaged, frontage_m: 150, depth_m: 150, note: "'Up, Guards; make ready!' (Siborne, 523)" }
+      - { t: 1815-06-18T19:45, at: [4.40347, 50.67456], facing: 160, state: routed, frontage_m: 250, depth_m: 150, note: "Breaks under the volleys and the charge (Siborne, 524)" }
+      - { t: 1815-06-18T20:00, at: [4.41241, 50.67070], facing: 0, state: formed, frontage_m: 250, depth_m: 120, note: "Rallied by Napoleon in three squares on the height across the high road (Siborne, 544, 552)" }
+      - { t: 1815-06-18T20:08, at: [4.41241, 50.67070], facing: 0, state: moving, frontage_m: 250, depth_m: 120 }
+      - { t: 1815-06-18T20:15, at: [4.41411, 50.66692], facing: 180, state: moving, frontage_m: 250, depth_m: 120, note: "Retreats by word of command as Adam's brigade comes on (Siborne, 558)" }
+      - { t: 1815-06-18T21:00, at: [4.41586, 50.64929], facing: 160, state: moving, frontage_m: 250, depth_m: 120 }
+      - { t: 1815-06-18T21:40, at: [4.42732, 50.63078], facing: 160, state: moving, frontage_m: 250, depth_m: 120 }
+  - id: fr-midguard2
+    side: french
+    name: "Second column of the Guard (4th Grenadiers, 4th Chasseurs: 3 battalions of the Middle Guard)"
+    short: "Guard"
+    type: infantry
+    echelon: regiment
+    strength: 1591
+    track:
+      - { t: 1815-06-18T06:00, at: [4.41087, 50.63408], facing: 0, state: moving, frontage_m: 100, depth_m: 300 }
+      - { t: 1815-06-18T10:30, at: [4.41090, 50.65851], facing: 355, state: formed, frontage_m: 190, depth_m: 120 }
+      - { t: 1815-06-18T16:47, at: [4.41090, 50.65851], facing: 355, state: moving, frontage_m: 190, depth_m: 120 }
+      - { t: 1815-06-18T17:00, at: [4.41084, 50.66592], facing: 355, state: formed, frontage_m: 200, depth_m: 120 }
+      - { t: 1815-06-18T19:07, at: [4.41084, 50.66592], facing: 355, state: moving, frontage_m: 200, depth_m: 120 }
+      - { t: 1815-06-18T19:25, at: [4.40064, 50.67232], facing: 350, state: moving, frontage_m: 150, depth_m: 150, note: "Formed in the hollow at the south-east corner of Hougoumont's enclosures (Siborne, 508)" }
+      - { t: 1815-06-18T19:45, at: [4.39851, 50.67591], facing: 20, state: engaged, frontage_m: 150, depth_m: 150, note: "Up beside the east hedge of Hougoumont, ten or twelve minutes behind the first column (Siborne, 527-528)" }
+      - { t: 1815-06-18T19:50, at: [4.39951, 50.67744], facing: 20, state: engaged, frontage_m: 150, depth_m: 150, note: "Nearly at the brow, its front covering Napier's battery, when the 52nd comes in on its left flank (Siborne, 532)" }
+      - { t: 1815-06-18T19:53, at: [4.40135, 50.67456], facing: 140, state: routed, frontage_m: 300, depth_m: 150, note: "Breaks into the wildest confusion (Siborne, 532)" }
+      - { t: 1815-06-18T20:20, at: [4.41198, 50.66692], facing: 180, state: routed, frontage_m: 300, depth_m: 200 }
+      - { t: 1815-06-18T21:00, at: [4.41435, 50.65174], facing: 160, state: routed, frontage_m: 300, depth_m: 200 }
+      - { t: 1815-06-18T21:40, at: [4.42581, 50.63322], facing: 160, state: routed, frontage_m: 300, depth_m: 200 }
+  - id: fr-cambronne
+    side: french
+    name: "1st Chasseurs of the Old Guard (Cambronne)"
+    short: "1st Chasseurs"
+    type: infantry
+    echelon: regiment
+    strength: 1307
+    commander: cambronne
+    track:
+      - { t: 1815-06-18T06:00, at: [4.41058, 50.62838], facing: 0, state: moving, frontage_m: 100, depth_m: 300 }
+      - { t: 1815-06-18T10:30, at: [4.41058, 50.65733], facing: 355, state: formed, frontage_m: 200, depth_m: 120 }
+      - { t: 1815-06-18T16:46, at: [4.41058, 50.65733], facing: 355, state: moving, frontage_m: 200, depth_m: 120 }
+      - { t: 1815-06-18T17:00, at: [4.41061, 50.66475], facing: 355, state: formed, frontage_m: 200, depth_m: 120 }
+      - { t: 1815-06-18T19:13, at: [4.41061, 50.66475], facing: 355, state: moving, frontage_m: 200, depth_m: 120 }
+      - { t: 1815-06-18T19:30, at: [4.40064, 50.67187], facing: 350, state: moving, frontage_m: 150, depth_m: 150, note: "In support, behind and to the left of the second column (Siborne, 508, 533)" }
+      - { t: 1815-06-18T19:53, at: [4.39951, 50.67501], facing: 20, state: engaged, frontage_m: 150, depth_m: 150, note: "Turns with the rest, but in order (Siborne, 533)" }
+      - { t: 1815-06-18T20:10, at: [4.40560, 50.66917], facing: 150, state: engaged, frontage_m: 120, depth_m: 120, note: "Followed by Halkett's Osnabrückers; Cambronne is taken (Siborne, 563)" }
+      - { t: 1815-06-18T20:20, at: [4.40560, 50.66917], facing: 150, state: moving, frontage_m: 120, depth_m: 120 }
+      - { t: 1815-06-18T20:35, at: [4.41482, 50.66332], facing: 180, state: moving, frontage_m: 120, depth_m: 120, note: "Covering Napoleon as he leaves along the Brussels road (Siborne, 573)" }
+      - { t: 1815-06-18T21:00, at: [4.42002, 50.65174], facing: 160, state: moving, frontage_m: 120, depth_m: 120 }
+      - { t: 1815-06-18T21:40, at: [4.43148, 50.63322], facing: 160, state: moving, frontage_m: 120, depth_m: 120 }
+  - id: fr-1gren
+    side: french
+    name: "1st Grenadiers of the Old Guard (2 battalions)"
+    short: "1st Grenadiers"
+    type: infantry
+    echelon: regiment
+    strength: 1280
+    track:
+      - { t: 1815-06-18T06:00, at: [4.41445, 50.61933], facing: 0, state: moving, frontage_m: 100, depth_m: 300 }
+      - { t: 1815-06-18T10:30, at: [4.41445, 50.65733], facing: 355, state: formed, frontage_m: 140, depth_m: 120 }
+      - { t: 1815-06-18T19:11, at: [4.41445, 50.65733], facing: 355, state: moving, frontage_m: 140, depth_m: 120 }
+      - { t: 1815-06-18T19:30, at: [4.41198, 50.66737], facing: 355, state: formed, frontage_m: 200, depth_m: 100, note: "In reserve on the height behind La Belle Alliance (Siborne, 503)" }
+      - { t: 1815-06-18T19:51, at: [4.41198, 50.66737], facing: 355, state: moving, frontage_m: 200, depth_m: 100 }
+      - { t: 1815-06-18T19:55, at: [4.40985, 50.66917], facing: 355, state: formed, frontage_m: 220, depth_m: 80, note: "In two squares left of La Belle Alliance, cavalry on their flanks (Siborne, 547)" }
+      - { t: 1815-06-18T20:15, at: [4.40985, 50.66872], facing: 355, state: engaged, frontage_m: 220, depth_m: 80, note: "The 10th Hussars charge the left square and Major Howard is killed; it falls back unbroken into the hollow way behind La Belle Alliance (Siborne, 559-561)" }
+      - { t: 1815-06-18T20:30, at: [4.41411, 50.66242], facing: 180, state: moving, frontage_m: 150, depth_m: 100 }
+      - { t: 1815-06-18T21:00, at: [4.41284, 50.65418], facing: 160, state: moving, frontage_m: 150, depth_m: 100 }
+      - { t: 1815-06-18T21:40, at: [4.42430, 50.63567], facing: 160, state: moving, frontage_m: 150, depth_m: 100 }
+  - id: fr-guardlightcav
+    side: french
+    name: "Light cavalry of the Guard (Red Lancers and Chasseurs à cheval)"
+    short: "Guard lancers"
+    type: cavalry
+    echelon: division
+    strength: 2557
+    track:
+      - { t: 1815-06-18T06:00, at: [4.42403, 50.63392], facing: 0, state: moving, frontage_m: 100, depth_m: 300 }
+      - { t: 1815-06-18T10:30, at: [4.42403, 50.66287], facing: 352, state: formed, frontage_m: 450, depth_m: 60, note: "Behind Milhaud's (Siborne, 363)" }
+      - { t: 1815-06-18T15:41, at: [4.42403, 50.66287], facing: 352, state: moving, frontage_m: 450, depth_m: 60 }
+      - { t: 1815-06-18T15:55, at: [4.40914, 50.67456], facing: 340, state: moving, frontage_m: 300, depth_m: 200 }
+      - { t: 1815-06-18T16:05, at: [4.40432, 50.67756], facing: 340, state: engaged, frontage_m: 500, depth_m: 150, note: "Follows Milhaud's cuirassiers in the great charges (Siborne, 443)" }
+      - { t: 1815-06-18T17:05, at: [4.40641, 50.67793], facing: 340, state: engaged, frontage_m: 500, depth_m: 150 }
+      - { t: 1815-06-18T17:39, at: [4.40641, 50.67793], facing: 340, state: moving, frontage_m: 500, depth_m: 150 }
+      - { t: 1815-06-18T17:45, at: [4.40717, 50.67173], facing: 160, state: formed, frontage_m: 300, depth_m: 150 }
+      - { t: 1815-06-18T20:09, at: [4.40717, 50.67173], facing: 160, state: routed, frontage_m: 300, depth_m: 150 }
+      - { t: 1815-06-18T21:00, at: [4.41170, 50.64685], facing: 160, state: routed, frontage_m: 300, depth_m: 150 }
+      - { t: 1815-06-18T21:40, at: [4.42316, 50.62834], facing: 160, state: routed, frontage_m: 300, depth_m: 150 }
+  - id: fr-guardheavycav
+    side: french
+    name: "Heavy cavalry of the Guard (Horse Grenadiers and Empress Dragoons)"
+    short: "Guard horse"
+    type: cavalry
+    echelon: division
+    strength: 1718
+    track:
+      - { t: 1815-06-18T06:00, at: [4.39993, 50.64252], facing: 0, state: moving, frontage_m: 100, depth_m: 300 }
+      - { t: 1815-06-18T10:30, at: [4.39993, 50.66242], facing: 345, state: formed, frontage_m: 450, depth_m: 60, note: "Behind Kellermann's (Siborne, 363)" }
+      - { t: 1815-06-18T16:44, at: [4.39993, 50.66242], facing: 345, state: moving, frontage_m: 450, depth_m: 60 }
+      - { t: 1815-06-18T16:55, at: [4.40553, 50.67259], facing: 345, state: moving, frontage_m: 300, depth_m: 150, note: "Sent forward by Ney (Siborne, 452)" }
+      - { t: 1815-06-18T17:05, at: [4.40029, 50.67651], facing: 340, state: engaged, frontage_m: 400, depth_m: 150, note: "Horse grenadiers come up to Mercer's guns and are broken by case shot at twenty yards (Siborne, 461-467)" }
+      - { t: 1815-06-18T17:39, at: [4.40029, 50.67651], facing: 340, state: moving, frontage_m: 400, depth_m: 150 }
+      - { t: 1815-06-18T17:45, at: [4.40295, 50.67076], facing: 160, state: formed, frontage_m: 300, depth_m: 150 }
+      - { t: 1815-06-18T20:06, at: [4.40295, 50.67076], facing: 160, state: moving, frontage_m: 300, depth_m: 150 }
+      - { t: 1815-06-18T20:10, at: [4.40702, 50.66827], facing: 180, state: moving, frontage_m: 250, depth_m: 100 }
+      - { t: 1815-06-18T20:45, at: [4.41340, 50.65883], facing: 180, state: moving, frontage_m: 100, depth_m: 300, note: "The horse grenadiers walk off the field in close column and perfect order (Siborne, 575)" }
+      - { t: 1815-06-18T21:00, at: [4.41217, 50.65662], facing: 160, state: moving, frontage_m: 100, depth_m: 200 }
+      - { t: 1815-06-18T21:40, at: [4.42363, 50.63811], facing: 160, state: moving, frontage_m: 100, depth_m: 200 }
+  # ---- The Prussians ----
+  - id: pr-15
+    side: prussians
+    name: "Losthin's 15th Brigade (IV Corps)"
+    short: "15th Bde"
+    type: infantry
+    echelon: brigade
+    strength: 7143
+    commander: bulow
+    track:
+      - { t: 1815-06-18T06:00, at: [4.53985, 50.70338], facing: 247, state: moving, frontage_m: 60, depth_m: 500, note: "From Wavre, along wet, narrow roads; a fire in Wavre held the corps up (English Wikipedia)" }
+      - { t: 1815-06-18T12:10, at: [4.53985, 50.70338], facing: 247, state: moving, frontage_m: 60, depth_m: 500 }
+      - { t: 1815-06-18T13:00, at: [4.50022, 50.69294], facing: 239, state: moving, frontage_m: 60, depth_m: 500, note: "On the heights of Chapelle-Saint-Lambert, seen from the French lines" }
+      - { t: 1815-06-18T14:30, at: [4.48342, 50.68657], facing: 239, state: moving, frontage_m: 60, depth_m: 500, note: "Across the swampy valley of the Lasne: guns sink axle-deep (Siborne, 491-492)" }
+      - { t: 1815-06-18T16:00, at: [4.46230, 50.67906], facing: 270, state: formed, frontage_m: 400, depth_m: 150, note: "Formed at the Bois de Paris right of the lane to Plancenoit (Siborne, 492)" }
+      - { t: 1815-06-18T16:26, at: [4.46230, 50.67906], facing: 270, state: moving, frontage_m: 400, depth_m: 150 }
+      - { t: 1815-06-18T16:30, at: [4.45876, 50.67816], facing: 270, state: moving, frontage_m: 400, depth_m: 150, note: "Comes out of the wood on the right (Siborne, 493)" }
+      - { t: 1815-06-18T17:30, at: [4.44600, 50.67681], facing: 265, state: engaged, frontage_m: 500, depth_m: 150, note: "Three battalions go on to Smohain and come out of its south-east enclosures on the French flank (Siborne, 494)" }
+      - { t: 1815-06-18T18:26, at: [4.44600, 50.67681], facing: 265, state: engaged, frontage_m: 500, depth_m: 150 }
+      - { t: 1815-06-18T18:30, at: [4.44458, 50.67456], facing: 265, state: engaged, frontage_m: 500, depth_m: 150, note: "Holding the open field on the right while the left fights for Plancenoit (Siborne, 502)" }
+      - { t: 1815-06-18T20:03, at: [4.44458, 50.67456], facing: 265, state: moving, frontage_m: 500, depth_m: 150 }
+      - { t: 1815-06-18T20:10, at: [4.44103, 50.67291], facing: 250, state: engaged, frontage_m: 500, depth_m: 150, note: "Advances on Lobau in chequered columns (Siborne, 540)" }
+      - { t: 1815-06-18T20:30, at: [4.42616, 50.66692], facing: 250, state: engaged, frontage_m: 500, depth_m: 150, note: "Lobau's line breaks" }
+      - { t: 1815-06-18T21:12, at: [4.42616, 50.66692], facing: 250, state: moving, frontage_m: 500, depth_m: 150 }
+      - { t: 1815-06-18T21:30, at: [4.41809, 50.65824], facing: 200, state: moving, frontage_m: 400, depth_m: 200 }
+  - id: pr-16
+    side: prussians
+    name: "Hiller's 16th Brigade (IV Corps)"
+    short: "16th Bde"
+    type: infantry
+    echelon: brigade
+    strength: 6423
+    commander: bulow
+    track:
+      - { t: 1815-06-18T06:00, at: [4.54599, 50.70614], facing: 245, state: moving, frontage_m: 60, depth_m: 500 }
+      - { t: 1815-06-18T12:31, at: [4.54599, 50.70614], facing: 245, state: moving, frontage_m: 60, depth_m: 500 }
+      - { t: 1815-06-18T13:30, at: [4.50094, 50.69216], facing: 239, state: moving, frontage_m: 60, depth_m: 500 }
+      - { t: 1815-06-18T15:00, at: [4.48414, 50.68579], facing: 239, state: moving, frontage_m: 60, depth_m: 500 }
+      - { t: 1815-06-18T15:55, at: [4.46936, 50.67698], facing: 245, state: moving, frontage_m: 60, depth_m: 500 }
+      - { t: 1815-06-18T16:10, at: [4.46159, 50.67482], facing: 270, state: formed, frontage_m: 400, depth_m: 150, note: "Formed left of the lane (Siborne, 492)" }
+      - { t: 1815-06-18T16:24, at: [4.46159, 50.67482], facing: 270, state: moving, frontage_m: 400, depth_m: 150 }
+      - { t: 1815-06-18T16:30, at: [4.45734, 50.67412], facing: 260, state: moving, frontage_m: 400, depth_m: 150, note: "Comes out of the wood on the left; detaches a flank guard as far as the Lasne (Siborne, 493)" }
+      - { t: 1815-06-18T17:30, at: [4.44742, 50.67052], facing: 250, state: engaged, frontage_m: 450, depth_m: 150 }
+      - { t: 1815-06-18T17:54, at: [4.44742, 50.67052], facing: 250, state: moving, frontage_m: 450, depth_m: 150 }
+      - { t: 1815-06-18T18:15, at: [4.43608, 50.66197], facing: 250, state: engaged, frontage_m: 350, depth_m: 200, note: "Three columns against Plancenoit: they take a howitzer, two guns and the churchyard (Siborne, 499-500)" }
+      - { t: 1815-06-18T18:39, at: [4.43608, 50.66197], facing: 250, state: routed, frontage_m: 350, depth_m: 200 }
+      - { t: 1815-06-18T18:45, at: [4.44033, 50.66377], facing: 70, state: routed, frontage_m: 350, depth_m: 200, note: "Driven out by the Young Guard's supports (Siborne, 500)" }
+      - { t: 1815-06-18T19:00, at: [4.43466, 50.66153], facing: 250, state: engaged, frontage_m: 350, depth_m: 200, note: "In again, and out again before Morand's Old Guard battalions (Siborne, 501)" }
+      - { t: 1815-06-18T19:10, at: [4.44242, 50.66250], facing: 250, state: formed, frontage_m: 350, depth_m: 200 }
+      - { t: 1815-06-18T19:47, at: [4.44242, 50.66250], facing: 250, state: moving, frontage_m: 350, depth_m: 200 }
+      - { t: 1815-06-18T20:00, at: [4.43845, 50.66124], facing: 250, state: engaged, frontage_m: 350, depth_m: 200, note: "In support of the third attack (Siborne, 540)" }
+      - { t: 1815-06-18T20:23, at: [4.43845, 50.66124], facing: 250, state: moving, frontage_m: 350, depth_m: 200 }
+      - { t: 1815-06-18T20:30, at: [4.42966, 50.65662], facing: 250, state: engaged, frontage_m: 350, depth_m: 200 }
+      - { t: 1815-06-18T21:16, at: [4.42966, 50.65662], facing: 250, state: moving, frontage_m: 350, depth_m: 200 }
+      - { t: 1815-06-18T21:30, at: [4.42141, 50.65188], facing: 200, state: moving, frontage_m: 300, depth_m: 200 }
+  - id: pr-13
+    side: prussians
+    name: "Hacke's 13th Brigade (IV Corps)"
+    short: "13th Bde"
+    type: infantry
+    echelon: brigade
+    strength: 6560
+    commander: bulow
+    track:
+      - { t: 1815-06-18T06:00, at: [4.55942, 50.71001], facing: 245, state: moving, frontage_m: 60, depth_m: 500 }
+      - { t: 1815-06-18T14:14, at: [4.55942, 50.71001], facing: 245, state: moving, frontage_m: 60, depth_m: 500 }
+      - { t: 1815-06-18T15:30, at: [4.50094, 50.69216], facing: 239, state: moving, frontage_m: 60, depth_m: 500 }
+      - { t: 1815-06-18T16:45, at: [4.48414, 50.68579], facing: 239, state: moving, frontage_m: 60, depth_m: 500 }
+      - { t: 1815-06-18T17:45, at: [4.45451, 50.67636], facing: 265, state: formed, frontage_m: 400, depth_m: 150, note: "Comes up on the left of the 15th; two battalions of Neumark Landwehr go to Smohain and Frichermont (Siborne, 496)" }
+      - { t: 1815-06-18T18:20, at: [4.45451, 50.67636], facing: 265, state: moving, frontage_m: 400, depth_m: 150 }
+      - { t: 1815-06-18T18:30, at: [4.44742, 50.67322], facing: 265, state: engaged, frontage_m: 400, depth_m: 150 }
+      - { t: 1815-06-18T19:57, at: [4.44742, 50.67322], facing: 265, state: moving, frontage_m: 400, depth_m: 150 }
+      - { t: 1815-06-18T20:10, at: [4.43959, 50.66721], facing: 260, state: engaged, frontage_m: 400, depth_m: 150, note: "With the 15th against Lobau (Siborne, 540)" }
+      - { t: 1815-06-18T20:30, at: [4.42896, 50.66232], facing: 240, state: engaged, frontage_m: 400, depth_m: 150 }
+      - { t: 1815-06-18T21:14, at: [4.42896, 50.66232], facing: 240, state: moving, frontage_m: 400, depth_m: 150 }
+      - { t: 1815-06-18T21:30, at: [4.42282, 50.65435], facing: 200, state: moving, frontage_m: 300, depth_m: 200 }
+  - id: pr-14
+    side: prussians
+    name: "Ryssel's 14th Brigade (IV Corps)"
+    short: "14th Bde"
+    type: infantry
+    echelon: brigade
+    strength: 7138
+    commander: bulow
+    track:
+      - { t: 1815-06-18T06:00, at: [4.56672, 50.71113], facing: 246, state: moving, frontage_m: 60, depth_m: 500 }
+      - { t: 1815-06-18T14:20, at: [4.56672, 50.71113], facing: 246, state: moving, frontage_m: 60, depth_m: 500 }
+      - { t: 1815-06-18T15:45, at: [4.50022, 50.69294], facing: 239, state: moving, frontage_m: 60, depth_m: 500 }
+      - { t: 1815-06-18T17:00, at: [4.48342, 50.68657], facing: 239, state: moving, frontage_m: 60, depth_m: 500 }
+      - { t: 1815-06-18T17:50, at: [4.45592, 50.67232], facing: 260, state: formed, frontage_m: 350, depth_m: 150, note: "Behind the 16th, in support (Siborne, 496)" }
+      - { t: 1815-06-18T18:19, at: [4.45592, 50.67232], facing: 260, state: moving, frontage_m: 350, depth_m: 150 }
+      - { t: 1815-06-18T18:40, at: [4.44242, 50.66612], facing: 250, state: engaged, frontage_m: 350, depth_m: 150, note: "Sends battalions of the 11th Regiment and Pomeranian Landwehr into Plancenoit (Siborne, 499-501)" }
+      - { t: 1815-06-18T19:48, at: [4.44242, 50.66612], facing: 250, state: moving, frontage_m: 350, depth_m: 150 }
+      - { t: 1815-06-18T20:00, at: [4.43363, 50.66169], facing: 250, state: engaged, frontage_m: 350, depth_m: 150, note: "In the third attack (Siborne, 540)" }
+      - { t: 1815-06-18T20:23, at: [4.43363, 50.66169], facing: 250, state: moving, frontage_m: 350, depth_m: 150 }
+      - { t: 1815-06-18T20:30, at: [4.43120, 50.66339], facing: 250, state: engaged, frontage_m: 350, depth_m: 150 }
+      - { t: 1815-06-18T21:20, at: [4.43120, 50.66339], facing: 250, state: moving, frontage_m: 350, depth_m: 150 }
+      - { t: 1815-06-18T21:30, at: [4.42422, 50.65682], facing: 200, state: moving, frontage_m: 300, depth_m: 200 }
+  - id: pr-cav4
+    side: prussians
+    name: "Reserve cavalry of IV Corps (Prince William of Prussia)"
+    short: "Pr. William"
+    type: cavalry
+    echelon: division
+    strength: 5586
+    track:
+      - { t: 1815-06-18T06:00, at: [4.55329, 50.70725], facing: 246, state: moving, frontage_m: 60, depth_m: 500 }
+      - { t: 1815-06-18T14:07, at: [4.55329, 50.70725], facing: 246, state: moving, frontage_m: 60, depth_m: 500 }
+      - { t: 1815-06-18T15:15, at: [4.50022, 50.69294], facing: 239, state: moving, frontage_m: 60, depth_m: 500 }
+      - { t: 1815-06-18T16:30, at: [4.48342, 50.68657], facing: 239, state: moving, frontage_m: 60, depth_m: 500 }
+      - { t: 1815-06-18T17:00, at: [4.46511, 50.67426], facing: 260, state: formed, frontage_m: 300, depth_m: 150, note: "Behind the Bois de Paris, then towards the left (Siborne, 492, 495)" }
+      - { t: 1815-06-18T18:46, at: [4.46511, 50.67426], facing: 260, state: moving, frontage_m: 300, depth_m: 150 }
+      - { t: 1815-06-18T19:00, at: [4.44526, 50.66703], facing: 260, state: engaged, frontage_m: 400, depth_m: 150, note: "Fills the gap between the wings under musketry; the brigadiers Schwerin and Watzdorf are killed (Siborne, 502)" }
+      - { t: 1815-06-18T20:24, at: [4.44526, 50.66703], facing: 260, state: moving, frontage_m: 400, depth_m: 150 }
+      - { t: 1815-06-18T20:35, at: [4.42399, 50.65527], facing: 240, state: moving, frontage_m: 300, depth_m: 150, note: "Through and round Plancenoit after the fugitives (Siborne, 579)" }
+      - { t: 1815-06-18T21:30, at: [4.41528, 50.65331], facing: 200, state: moving, frontage_m: 200, depth_m: 300, note: "On down the high road: the pursuit, led by Gneisenau, lasts through the night" }
+  - id: pr-5
+    side: prussians
+    name: "Tippelskirch's 5th Brigade (II Corps, Pirch)"
+    short: "5th Bde"
+    type: infantry
+    echelon: brigade
+    strength: 7153
+    track:
+      - { t: 1815-06-18T06:00, at: [4.57286, 50.71389], facing: 245, state: moving, frontage_m: 60, depth_m: 500 }
+      - { t: 1815-06-18T15:56, at: [4.57286, 50.71389], facing: 245, state: moving, frontage_m: 60, depth_m: 500 }
+      - { t: 1815-06-18T17:30, at: [4.50094, 50.69216], facing: 239, state: moving, frontage_m: 60, depth_m: 500 }
+      - { t: 1815-06-18T18:40, at: [4.48414, 50.68579], facing: 239, state: moving, frontage_m: 60, depth_m: 500 }
+      - { t: 1815-06-18T19:35, at: [4.45093, 50.66520], facing: 250, state: moving, frontage_m: 300, depth_m: 200, note: "Reaches the field behind Bülow; Pirch leads it towards Plancenoit (Siborne, 538)" }
+      - { t: 1815-06-18T19:48, at: [4.44597, 50.65843], facing: 235, state: moving, frontage_m: 330, depth_m: 200 }
+      - { t: 1815-06-18T20:00, at: [4.43604, 50.65870], facing: 250, state: engaged, frontage_m: 350, depth_m: 200, note: "The third attack: the 2nd Regiment on the church, Westphalian Landwehr on the left of the village, the 25th's fusiliers round the south (Siborne, 539-540)" }
+      - { t: 1815-06-18T20:11, at: [4.43604, 50.65870], facing: 250, state: engaged, frontage_m: 350, depth_m: 200 }
+      - { t: 1815-06-18T20:15, at: [4.43112, 50.66081], facing: 250, state: engaged, frontage_m: 350, depth_m: 200, note: "Fighting through lanes lit by a burning farm next to the churchyard (Siborne, 576)" }
+      - { t: 1815-06-18T20:25, at: [4.43112, 50.66081], facing: 250, state: engaged, frontage_m: 350, depth_m: 200 }
+      - { t: 1815-06-18T20:30, at: [4.42757, 50.65973], facing: 240, state: engaged, frontage_m: 350, depth_m: 200, note: "Plancenoit taken" }
+      - { t: 1815-06-18T21:08, at: [4.42757, 50.65973], facing: 240, state: moving, frontage_m: 350, depth_m: 200 }
+      - { t: 1815-06-18T21:30, at: [4.41669, 50.65577], facing: 200, state: moving, frontage_m: 300, depth_m: 200 }
+  - id: pr-1
+    side: prussians
+    name: "Steinmetz's 1st Brigade, advanced guard of I Corps (Zieten)"
+    short: "1st Bde"
+    type: infantry
+    echelon: brigade
+    strength: 2500
+    commander: zieten
+    track:
+      - { t: 1815-06-18T06:00, at: [4.53956, 50.72088], facing: 250, state: moving, frontage_m: 60, depth_m: 500 }
+      - { t: 1815-06-18T17:30, at: [4.47435, 50.69570], facing: 230, state: moving, frontage_m: 60, depth_m: 500, note: "By Ohain, the longer, better road (English Wikipedia)" }
+      - { t: 1815-06-18T19:15, at: [4.44458, 50.68356], facing: 230, state: moving, frontage_m: 100, depth_m: 400, note: "Above Smohain; Blücher orders it down into the valley by the shortest way (Siborne, 537)" }
+      - { t: 1815-06-18T19:50, at: [4.43679, 50.68041], facing: 250, state: engaged, frontage_m: 350, depth_m: 150, note: "At La Haye and Papelotte it takes the Nassauers for French and fires on them for some minutes (Siborne, 541)" }
+      - { t: 1815-06-18T20:04, at: [4.43679, 50.68041], facing: 250, state: moving, frontage_m: 350, depth_m: 150 }
+      - { t: 1815-06-18T20:15, at: [4.43253, 50.67501], facing: 200, state: engaged, frontage_m: 350, depth_m: 150, note: "Up the heights against Durutte with the Nassauers; takes the guns at the angle of the French line (Siborne, 570)" }
+      - { t: 1815-06-18T20:44, at: [4.43253, 50.67501], facing: 200, state: moving, frontage_m: 350, depth_m: 150 }
+      - { t: 1815-06-18T21:00, at: [4.43180, 50.67019], facing: 200, state: moving, frontage_m: 350, depth_m: 150 }
+  - id: pr-cav1
+    side: prussians
+    name: "Reserve cavalry of I Corps (Brandenburg Dragoons and Uhlans, 1st Silesian Hussars)"
+    short: "Zieten cav."
+    type: cavalry
+    echelon: brigade
+    strength: 1800
+    commander: zieten
+    track:
+      - { t: 1815-06-18T06:00, at: [4.54180, 50.72240], facing: 250, state: moving, frontage_m: 60, depth_m: 500 }
+      - { t: 1815-06-18T17:30, at: [4.47518, 50.69722], facing: 230, state: moving, frontage_m: 60, depth_m: 500 }
+      - { t: 1815-06-18T19:20, at: [4.44825, 50.68732], facing: 230, state: moving, frontage_m: 60, depth_m: 500 }
+      - { t: 1815-06-18T19:40, at: [4.43395, 50.68266], facing: 175, state: formed, frontage_m: 350, depth_m: 120, note: "In line behind the Ohain road on the immediate left of Best's Hanoverians (Siborne, 541-542)" }
+      - { t: 1815-06-18T20:04, at: [4.43395, 50.68266], facing: 175, state: moving, frontage_m: 350, depth_m: 120 }
+      - { t: 1815-06-18T20:15, at: [4.42616, 50.67232], facing: 180, state: engaged, frontage_m: 350, depth_m: 120, note: "Flanking Wellington's left in the advance (Siborne, 569)" }
+      - { t: 1815-06-18T20:28, at: [4.42616, 50.67232], facing: 180, state: moving, frontage_m: 350, depth_m: 120 }
+      - { t: 1815-06-18T20:40, at: [4.41907, 50.66063], facing: 190, state: engaged, frontage_m: 300, depth_m: 150, note: "Ahead of the allied infantry towards Rossomme, blocked by the fugitives; in the dark a Prussian regiment clashes with the 18th Hussars (Siborne, 573, 580)" }
+      - { t: 1815-06-18T21:05, at: [4.41700, 50.65200], facing: 195, state: engaged, frontage_m: 60, depth_m: 300, note: "On after the French down the high road: the pursuit, led by Gneisenau, lasts through the night (Siborne, 584)" }
+      - { t: 1815-06-18T21:15, at: [4.41450, 50.64450], facing: 195, state: gone, frontage_m: 60, depth_m: 300 }
+people:
+  - id: napoleon
+    name: "Napoleon"
+    role: "Emperor of the French, commanding the Army of the North"
+    side: french
+    commander: napoleon
+    track:
+      - { t: 1815-06-18T06:00, at: [4.42074, 50.64608] }
+      - { t: 1815-06-18T09:30, at: [4.42074, 50.64608] }
+      - { t: 1815-06-18T10:30, at: [4.41623, 50.66602] }
+      - { t: 1815-06-18T11:15, at: [4.41382, 50.66665] }
+      - { t: 1815-06-18T17:30, at: [4.41354, 50.66800] }
+      - { t: 1815-06-18T19:15, at: [4.41354, 50.66800] }
+      - { t: 1815-06-18T19:25, at: [4.41283, 50.67358] }
+      - { t: 1815-06-18T19:50, at: [4.41283, 50.67097] }
+      - { t: 1815-06-18T20:05, at: [4.41241, 50.67052] }
+      - { t: 1815-06-18T20:20, at: [4.41368, 50.66737] }
+      - { t: 1815-06-18T20:45, at: [4.41623, 50.65703] }
+      - { t: 1815-06-18T21:10, at: [4.41992, 50.64714] }
+    events:
+      - { t: 1815-06-18T08:00, kind: action, text: "Breakfasts off silver plate at Le Caillou, where he slept. To Soult, who would recall Grouchy: 'Just because you have all been beaten by Wellington, you think he's a good general. I tell you Wellington is a bad general, the English are bad troops, and this affair is nothing more than eating breakfast' (English Wikipedia)." }
+      - { t: 1815-06-18T10:00, kind: command, text: "Answers Grouchy, who is following the Prussians towards Wavre: he is to head for Wavre and draw near the main army (English Wikipedia)." }
+      - { t: 1815-06-18T11:00, kind: command, text: "His general order: Reille on the left and d'Erlon on the right are to take the village of Mont-Saint-Jean, keeping level with each other (English Wikipedia)." }
+      - { t: 1815-06-18T11:25, kind: command, at: [4.41382, 50.66665], text: "Takes his place on the height behind La Belle Alliance and orders Reille to open the battle against Hougoumont (Siborne, 375)." }
+      - { t: 1815-06-18T13:00, kind: action, text: "Sees an indistinct mass towards Chapelle-Saint-Lambert. A captured Prussian hussar says it is Bülow's corps. Soult writes to Grouchy, 'à une heure après midi', to come and attack it (Siborne, 385-388)." }
+      - { t: 1815-06-18T16:40, kind: command, text: "Sends Lobau's corps to face Bülow coming out of the Bois de Paris; the Guard moves up into its place (Siborne, 495)." }
+      - { t: 1815-06-18T17:30, kind: action, at: [4.41354, 50.66800], text: "Prussian round shot falls in front of and behind La Belle Alliance, where he stands (Siborne, 497-498)." }
+      - { t: 1815-06-18T18:05, kind: action, text: "Ney asks for fresh infantry to finish the centre. 'Où voulez-vous que j'en prenne? Voulez-vous que j'en fasse?' ('Where do you want me to get them from? Do you want me to make them?') (Siborne, 473-474)." }
+      - { t: 1815-06-18T19:25, kind: command, at: [4.41283, 50.67358], text: "Leads the Guard forward himself to the rise by La Haye Sainte and hands it to Ney; aides ride along the line spreading the false news that Grouchy has come (Siborne, 519)." }
+      - { t: 1815-06-18T20:05, kind: action, at: [4.41241, 50.67052], text: "Rallies the first column of the Guard in three squares on the height across the high road (Siborne, 544, 552)." }
+      - { t: 1815-06-18T20:20, kind: action, text: "Takes shelter in a square of the Guard's chasseurs, then leaves the field along the high road behind the Old Guard (Siborne, 569, 573)." }
+      - { t: 1815-06-18T21:10, kind: leaves, text: "Gone towards Genappe; he reaches Quatre Bras an hour after midnight (Siborne, 584)." }
+  - id: ney
+    name: "Marshal Ney"
+    role: "Commands the attacks in the field for Napoleon"
+    side: french
+    track:
+      - { t: 1815-06-18T06:00, at: [4.41765, 50.65163] }
+      - { t: 1815-06-18T10:30, at: [4.41411, 50.66917] }
+      - { t: 1815-06-18T13:40, at: [4.41623, 50.67232] }
+      - { t: 1815-06-18T14:30, at: [4.41411, 50.67007] }
+      - { t: 1815-06-18T16:00, with: fr-milhaud }
+      - { t: 1815-06-18T17:45, with: fr-milhaud }
+      - { t: 1815-06-18T18:05, at: [4.40985, 50.67412] }
+      - { t: 1815-06-18T18:20, with: fr-donzelot }
+      - { t: 1815-06-18T19:28, with: fr-midguard1 }
+      - { t: 1815-06-18T19:45, with: fr-midguard1 }
+      - { t: 1815-06-18T20:15, at: [4.41411, 50.66692] }
+      - { t: 1815-06-18T21:00, at: [4.41765, 50.65163] }
+    events:
+      - { t: 1815-06-18T16:00, kind: command, text: "Mistaking the stream of wounded and carts behind Wellington's centre for a retreat, he launches Milhaud's cuirassiers, and the Guard's light cavalry follows: forty-three squadrons (Siborne, 443; English Wikipedia)." }
+      - { t: 1815-06-18T17:00, kind: command, text: "Sends the heavy cavalry of the Guard in as well; Napoleon perhaps never meant it to go (Siborne, 452)." }
+      - { t: 1815-06-18T18:05, kind: action, text: "Sends Colonel Heymès to ask Napoleon for infantry and is refused; then rides to drive on the attack on La Haye Sainte (Siborne, 473-474)." }
+      - { t: 1815-06-18T19:38, kind: action, text: "His horse shot under him, he leads the Guard up the slope on foot, sword drawn (Siborne, 521)." }
+  - id: derlon
+    name: "d'Erlon"
+    role: "Commands I Corps"
+    side: french
+    track:
+      - { t: 1815-06-18T06:00, at: [4.42190, 50.65433] }
+      - { t: 1815-06-18T10:30, at: [4.42190, 50.66962] }
+      - { t: 1815-06-18T13:25, at: [4.42190, 50.66962] }
+      - { t: 1815-06-18T13:35, at: [4.42119, 50.67052] }
+      - { t: 1815-06-18T13:45, at: [4.42049, 50.67322] }
+      - { t: 1815-06-18T14:30, at: [4.42119, 50.67007] }
+      - { t: 1815-06-18T20:30, at: [4.42049, 50.65883] }
+    events:
+      - { t: 1815-06-18T13:35, kind: command, at: [4.42119, 50.67052], text: "His four divisions, over 16,000 men, go forward in great columns behind the fire of 74 guns (Siborne, 391-393)." }
+  - id: jerome
+    name: "Prince Jérôme"
+    role: "Napoleon's youngest brother; commands the 6th Division"
+    side: french
+    track:
+      - { t: 1815-06-18T06:00, with: fr-jerome }
+    events:
+      - { t: 1815-06-18T11:30, kind: command, text: "His skirmishers open the battle in Hougoumont's wood; his division is drawn into a fight for the house that lasts all day (Siborne, 375)." }
+  - id: lobau
+    name: "Lobau"
+    role: "Commands VI Corps"
+    side: french
+    track:
+      - { t: 1815-06-18T06:00, with: fr-simmer }
+      - { t: 1815-06-18T20:30, with: fr-simmer }
+    events:
+      - { t: 1815-06-18T17:10, kind: command, text: "Faces Bülow's corps with 15 battalions, 21 squadrons and 42 guns against 30, 27 and 64 (Siborne, 497)." }
+      - { t: 1815-06-18T20:30, kind: captured, text: "Taken in the rout (Siborne, 588)." }
+      - { t: 1815-06-18T20:31, kind: leaves, text: "A prisoner." }
+  - id: duhesme
+    name: "Duhesme"
+    role: "Commands the Young Guard"
+    side: french
+    track:
+      - { t: 1815-06-18T06:00, with: fr-youngguard }
+      - { t: 1815-06-18T20:12, with: fr-youngguard }
+      - { t: 1815-06-18T20:15, at: [4.42970, 50.66090] }
+      - { t: 1815-06-18T20:20, at: [4.42828, 50.66018] }
+    events:
+      - { t: 1815-06-18T20:15, kind: wounded, at: [4.42970, 50.66090], text: "Mortally wounded in Plancenoit (Siborne, 588 counts him among the killed)." }
+      - { t: 1815-06-18T20:25, kind: leaves, text: "Carried away towards Genappe." }
+  - id: cambronne
+    name: "Cambronne"
+    role: "Commands the 1st Chasseurs of the Old Guard"
+    side: french
+    track:
+      - { t: 1815-06-18T06:00, with: fr-cambronne }
+      - { t: 1815-06-18T20:10, with: fr-cambronne }
+      - { t: 1815-06-18T20:12, at: [4.40588, 50.66935] }
+      - { t: 1815-06-18T21:00, at: [4.40702, 50.67501] }
+    events:
+      - { t: 1815-06-18T20:12, kind: captured, at: [4.40588, 50.66935], text: "Hugh Halkett rides at him and he surrenders; when Halkett's horse falls he tries to slip away, and Halkett drags him back by his aiguillette (Siborne, 563-564). The words a journalist gave him a week later, 'La Garde meurt, elle ne se rend pas!', he always denied (English Wikipedia)." }
+  - id: pelet
+    name: "Pelet"
+    role: "Commands the 2nd Chasseurs of the Old Guard"
+    side: french
+    track:
+      - { t: 1815-06-18T06:00, with: fr-oldguard-planc }
+    events:
+      - { t: 1815-06-18T20:30, kind: action, at: [4.42686, 50.65928], text: "Last out of Plancenoit's churchyard with about 250 chasseurs, the eagle in black crape: 'À moi, Chasseurs! sauvons l'Aigle ou mourons autour d'elle!' They form square, beat off the Prussian cavalry and get away (Siborne, 578-579)." }
+  - id: wellington
+    name: "Wellington"
+    role: "Commands the allied army of British, Netherlands, Hanoverian, Brunswick and Nassau troops"
+    side: allies
+    commander: wellington
+    track:
+      - { t: 1815-06-18T09:00, at: [4.41113, 50.68149] }
+      - { t: 1815-06-18T10:45, at: [4.39710, 50.66917] }
+      - { t: 1815-06-18T11:00, at: [4.39284, 50.67412] }
+      - { t: 1815-06-18T11:20, at: [4.43608, 50.68077] }
+      - { t: 1815-06-18T11:35, at: [4.40078, 50.67942] }
+      - { t: 1815-06-18T11:45, at: [4.39695, 50.67744] }
+      - { t: 1815-06-18T12:30, at: [4.41170, 50.68059] }
+      - { t: 1815-06-18T17:50, at: [4.41170, 50.68059] }
+      - { t: 1815-06-18T17:55, at: [4.39752, 50.67699] }
+      - { t: 1815-06-18T18:30, at: [4.41170, 50.68059] }
+      - { t: 1815-06-18T19:02, at: [4.40560, 50.68041] }
+      - { t: 1815-06-18T19:10, at: [4.40560, 50.68041] }
+      - { t: 1815-06-18T19:32, at: [4.39951, 50.67834] }
+      - { t: 1815-06-18T20:05, at: [4.40021, 50.67852] }
+      - { t: 1815-06-18T20:12, at: [4.40957, 50.67160] }
+      - { t: 1815-06-18T20:40, at: [4.41567, 50.65433] }
+      - { t: 1815-06-18T21:00, at: [4.41382, 50.66836] }
+      - { t: 1815-06-18T21:30, at: [4.40914, 50.69390] }
+    events:
+      - { t: 1815-06-18T10:45, kind: action, at: [4.39710, 50.66917], text: "At Hougoumont he has the Guards' light companies in the wood relieved by Nassauers and Hanoverians, then rides to look at the French left and along his line as far as La Haye (Siborne, 374-375)." }
+      - { t: 1815-06-18T11:45, kind: command, at: [4.39695, 50.67744], text: "Brings up the first guns against Jérôme's columns, then orders Bull's howitzers in person to shell the French out of the fields before Hougoumont (Siborne, 375-377)." }
+      - { t: 1815-06-18T12:30, kind: action, at: [4.41170, 50.68059], text: "Near a large elm by the crossroads, his command post for much of the day (English Wikipedia)." }
+      - { t: 1815-06-18T17:55, kind: command, at: [4.39752, 50.67699], text: "'Drive those fellows away!' Adam's brigade clears the crest of skirmishers (Siborne, 471)." }
+      - { t: 1815-06-18T19:05, kind: action, at: [4.40560, 50.68041], text: "Rallies the Brunswickers himself when the centre gives way after La Haye Sainte (Siborne, 514-515)." }
+      - { t: 1815-06-18T19:40, kind: command, at: [4.39951, 50.67834], text: "'Up, Guards; make ready!' Maitland's Guards rise four deep at fifty paces from the Imperial Guard (Siborne, 523)." }
+      - { t: 1815-06-18T20:05, kind: command, at: [4.40021, 50.67852], text: "Raises his hat on the rise in front of Maitland's Guards: the signal for the general advance, as the setting sun breaks through (Siborne, 553-554)." }
+      - { t: 1815-06-18T20:12, kind: command, at: [4.40957, 50.67160], text: "With Adam's brigade below the squares of the Guard: 'They won't stand; better attack them.' To Colin Campbell, who asks him to move out of the fire: 'I will when I see those fellows off' (Siborne, 555-558)." }
+      - { t: 1815-06-18T21:00, kind: action, at: [4.41382, 50.66836], text: "Meets Blücher near La Belle Alliance (English Wikipedia; Siborne, 582)." }
+      - { t: 1815-06-18T21:30, kind: leaves, text: "Rides back to Waterloo, where he spends the night and writes his despatch (Siborne, 582)." }
+  - id: uxbridge
+    name: "Uxbridge"
+    role: "Commands Wellington's cavalry"
+    side: allies
+    track:
+      - { t: 1815-06-18T06:00, at: [4.41056, 50.68401] }
+      - { t: 1815-06-18T14:00, with: al-somerset }
+      - { t: 1815-06-18T14:35, at: [4.41141, 50.68059] }
+      - { t: 1815-06-18T17:20, with: al-trip }
+      - { t: 1815-06-18T17:25, with: al-3hkgl }
+      - { t: 1815-06-18T17:40, at: [4.40914, 50.68221] }
+      - { t: 1815-06-18T19:15, with: al-vivian }
+      - { t: 1815-06-18T20:00, at: [4.40631, 50.67771] }
+      - { t: 1815-06-18T20:12, at: [4.40943, 50.67124] }
+      - { t: 1815-06-18T20:30, at: [4.41198, 50.68221] }
+    events:
+      - { t: 1815-06-18T14:00, kind: command, text: "Orders Somerset's and Ponsonby's brigades to charge and leads them himself in front of the Household Brigade (Siborne, 406-408)." }
+      - { t: 1815-06-18T14:25, kind: action, text: "Sounds the halt and rally in vain; there are no supports (Siborne, 420)." }
+      - { t: 1815-06-18T17:20, kind: action, text: "Leads Trip's carabiniers out against a French column; Captain Seymour tells him not a man is following (Siborne, 463)." }
+      - { t: 1815-06-18T20:12, kind: wounded, at: [4.40943, 50.67124], text: "A grape shot from the battery on the height smashes his right leg. Carried along the high road to Waterloo, where it is cut off: 'Who would not lose a leg for such a victory?' (Siborne, 556-557)" }
+      - { t: 1815-06-18T20:30, kind: leaves, text: "Vandeleur takes command of the cavalry (Siborne, 567)." }
+  - id: picton
+    name: "Picton"
+    role: "Commands the 5th Division, on the left of the Brussels road"
+    side: allies
+    track:
+      - { t: 1815-06-18T06:00, with: al-kempt }
+      - { t: 1815-06-18T14:02, with: al-kempt }
+      - { t: 1815-06-18T14:03, at: [4.41538, 50.67996] }
+    events:
+      - { t: 1815-06-18T13:55, kind: action, text: "As Bylandt's men break: 'Never mind; they shall have a taste of it, at all events' (Siborne, 397)." }
+      - { t: 1815-06-18T14:02, kind: killed, at: [4.41538, 50.67996], text: "Shot through the right temple as he calls on Kempt's brigade to charge; killed at once (Siborne, 401-402)." }
+  - id: wponsonby
+    name: "William Ponsonby"
+    role: "Commands the Union Brigade"
+    side: allies
+    track:
+      - { t: 1815-06-18T06:00, with: al-ponsonby }
+      - { t: 1815-06-18T14:25, with: al-ponsonby }
+      - { t: 1815-06-18T14:28, at: [4.42261, 50.67573] }
+    events:
+      - { t: 1815-06-18T14:02, kind: command, text: "Raises his cocked hat at the hedge: the signal for the Union Brigade to charge (Siborne, 411-413)." }
+      - { t: 1815-06-18T14:28, kind: killed, at: [4.42261, 50.67573], text: "Riding back from the French guns, his tired horse stuck in the soft ground of a newly ploughed field, he is killed by lancers (Siborne, 425)." }
+  - id: orange
+    name: "Prince of Orange"
+    role: "Commands I Corps of Wellington's army; heir to the Netherlands throne, 22 years old"
+    side: allies
+    track:
+      - { t: 1815-06-18T06:00, at: [4.40631, 50.68122] }
+      - { t: 1815-06-18T17:00, at: [4.40844, 50.68041] }
+      - { t: 1815-06-18T18:35, at: [4.40943, 50.68023] }
+      - { t: 1815-06-18T19:00, at: [4.40489, 50.68005] }
+      - { t: 1815-06-18T19:05, at: [4.40489, 50.67969] }
+    events:
+      - { t: 1815-06-18T17:00, kind: command, text: "Sends the 5th and 8th Line KGL forward in line; cuirassiers cut up the 8th (Siborne, 460)." }
+      - { t: 1815-06-18T18:35, kind: command, text: "Repeats the order to Ompteda to advance against the cavalry hidden behind the skirmishers, and forbids him to argue (Siborne, 481-482)." }
+      - { t: 1815-06-18T19:05, kind: wounded, at: [4.40489, 50.67969], text: "Leading two Nassau battalions in a charge, he is hit by a bullet in the left shoulder; the charge fails (Siborne, 514)." }
+      - { t: 1815-06-18T19:10, kind: leaves, text: "Taken from the field." }
+  - id: baring
+    name: "Baring"
+    role: "Commands the 2nd Light Battalion KGL in La Haye Sainte"
+    side: allies
+    track:
+      - { t: 1815-06-18T06:00, with: al-baring }
+    events:
+      - { t: 1815-06-18T13:45, kind: action, text: "The first shot tears his bridle away near his hand; the second kills his second in command (Siborne, 405)." }
+      - { t: 1815-06-18T17:15, kind: action, text: "His men: 'So long as our officers fight, and we can stand, we will not stir from the spot' (Siborne, 459-460)." }
+      - { t: 1815-06-18T18:22, kind: action, text: "Out of ammunition, he takes the survivors out through the house and the garden (Siborne, 477). The battalion's rifle-ammunition cart had been overturned in a ditch in the rear (Siborne, 476)." }
+  - id: macdonell
+    name: "Macdonell"
+    role: "Commands the Guards in Hougoumont"
+    side: allies
+    track:
+      - { t: 1815-06-18T06:00, with: al-houg-guards }
+    events:
+      - { t: 1815-06-18T12:30, kind: action, at: [4.39539, 50.67106], text: "With Captain Wyndham, Ensigns Gooch and Hervey and Sergeant Graham, forces the north gate shut on the French who have broken in; those inside are killed (Siborne, 380-381)." }
+  - id: ompteda
+    name: "Ompteda"
+    role: "Commands the 2nd KGL Brigade"
+    side: allies
+    track:
+      - { t: 1815-06-18T06:00, with: al-ompteda }
+      - { t: 1815-06-18T18:35, with: al-ompteda }
+      - { t: 1815-06-18T18:40, at: [4.41042, 50.67897] }
+    events:
+      - { t: 1815-06-18T18:40, kind: killed, at: [4.41042, 50.67897], text: "Ordered forward against his own warning, he leads the 5th Line Battalion at La Haye Sainte's garden; cuirassiers roll it up and he is killed (Siborne, 481-482)." }
+  - id: colborne
+    name: "Colborne"
+    role: "Commands the 52nd Light Infantry in Adam's brigade"
+    side: allies
+    track:
+      - { t: 1815-06-18T06:00, with: al-adam }
+    events:
+      - { t: 1815-06-18T19:50, kind: command, at: [4.39738, 50.67717], text: "Without orders wheels the 52nd onto the flank of the Guard's second column: 'to make that column feel our fire' (Siborne, 530-532)." }
+  - id: hhalkett
+    name: "Hugh Halkett"
+    role: "Commands the 3rd Hanoverian Brigade"
+    side: allies
+    track:
+      - { t: 1815-06-18T06:00, with: al-hhalkett }
+    events:
+      - { t: 1815-06-18T20:12, kind: action, at: [4.40588, 50.66935], text: "Takes Cambronne prisoner (Siborne, 563-564)." }
+  - id: blucher
+    name: "Blücher"
+    role: "Commands the Prussian army, 72 years old"
+    side: prussians
+    track:
+      - { t: 1815-06-18T11:00, at: [4.50837, 50.69480] }
+      - { t: 1815-06-18T13:00, at: [4.50058, 50.69255] }
+      - { t: 1815-06-18T14:30, at: [4.48378, 50.68618] }
+      - { t: 1815-06-18T16:30, at: [4.45876, 50.67771] }
+      - { t: 1815-06-18T18:00, at: [4.44884, 50.67412] }
+      - { t: 1815-06-18T19:20, at: [4.44884, 50.67591] }
+      - { t: 1815-06-18T20:30, at: [4.43041, 50.66782] }
+      - { t: 1815-06-18T21:00, at: [4.41411, 50.66854] }
+      - { t: 1815-06-18T21:30, at: [4.41623, 50.65703] }
+    events:
+      - { t: 1815-06-18T14:30, kind: action, at: [4.48378, 50.68618], text: "In the swamp of the Lasne valley, to men who say they cannot go on: 'But we must get on. I have given my word to Wellington, and you will surely not make me break it' (Siborne, 492)." }
+      - { t: 1815-06-18T16:30, kind: command, at: [4.45876, 50.67771], text: "Seeing the cannonade and the attack on Wellington, he attacks with the two brigades he has rather than wait for the rest (Siborne, 492-493)." }
+      - { t: 1815-06-18T19:20, kind: command, text: "Sees Zieten's infantry on the height above Smohain and sends it down into the valley by the shortest way (Siborne, 537)." }
+      - { t: 1815-06-18T21:00, kind: action, at: [4.41411, 50.66854], text: "Meets Wellington near La Belle Alliance and names the battle after the inn (Siborne, 582)." }
+  - id: bulow
+    name: "Bülow"
+    role: "Commands the Prussian IV Corps"
+    side: prussians
+    track:
+      - { t: 1815-06-18T11:00, at: [4.50554, 50.69390] }
+      - { t: 1815-06-18T13:00, at: [4.50058, 50.69255] }
+      - { t: 1815-06-18T16:00, at: [4.46159, 50.67771] }
+      - { t: 1815-06-18T17:30, at: [4.45025, 50.67412] }
+      - { t: 1815-06-18T19:00, at: [4.44458, 50.66872] }
+      - { t: 1815-06-18T20:30, at: [4.43183, 50.66422] }
+      - { t: 1815-06-18T21:30, at: [4.42190, 50.65523] }
+    events:
+      - { t: 1815-06-18T16:30, kind: command, text: "Brings the 15th and 16th Brigades out of the Bois de Paris at right angles to the French flank (Siborne, 493)." }
+  - id: zieten
+    name: "Zieten"
+    role: "Commands the Prussian I Corps"
+    side: prussians
+    track:
+      - { t: 1815-06-18T17:30, at: [4.47435, 50.69570] }
+      - { t: 1815-06-18T19:15, with: pr-1 }
+    events:
+      - { t: 1815-06-18T19:15, kind: action, text: "Wellington's aide Fremantle asks him for troops to strengthen the centre; Zieten will not split his corps, but says the mass of the Prussian army is coming (Siborne, 509-510)." }
+moments:
+  - t: 1815-06-18T06:00
+    title: "A wet morning"
+    body:
+      - "It has rained all night, at times in torrents, with thunder. Since first light the two armies have been moving about their bivouacs; the picquets that spent the night almost within talking distance are drawn back, and everyone dries and cleans his musket (Siborne, 324-325)."
+      - "Wellington's army holds the ridge of Mont-Saint-Jean across the Brussels road, most of it out of sight on the reverse slope, with three posts in front: the château and farm of Hougoumont on the right, the farm of La Haye Sainte in the centre, and Papelotte, La Haye and Smohain on the left. Napoleon's army lies to the south round La Belle Alliance and Le Caillou, where he has spent the night."
+      - "The Prussians, beaten at Ligny two days before, are marching to join Wellington: Bülow's IV Corps set out first at daybreak, from its position near Dion-le-Mont through Wavre, then by Chapelle-Saint-Lambert and the valley of the Lasne (Siborne, 310-313)."
+    facts: [["Wellington", "about 68,000 men, 156 guns (Siborne)"], ["Napoleon", "about 69,000 men, 246 guns (Siborne)"], ["Prussians engaged", "about 48,000 by evening (English Wikipedia)"]]
+    view: { center: [4.40773, 50.67142], size_km: [7.5, 6] }
+  - t: 1815-06-18T08:00
+    title: "Breakfast at Le Caillou"
+    body:
+      - "Napoleon breakfasts at Le Caillou. He puts off the attack while the ground dries: it is too soft to move guns and cavalry, and many of his troops slept far to the south (English Wikipedia; Siborne, 364)."
+      - "Soult would bring back Grouchy's 33,000 men, sent after the Prussians. Napoleon: 'this affair is nothing more than eating breakfast.'"
+    view: { center: [4.41765, 50.65343], size_km: [3, 2.5] }
+  - t: 1815-06-18T10:30
+    title: "The French army in array"
+    body:
+      - "In thirteen columns, to drums, bugles and trumpets, the French army comes up and forms in three lines facing the allied ridge: infantry in front, d'Erlon's corps right of the Brussels road and Reille's left of it; cavalry in the second line; the Imperial Guard astride the road by Rossomme (Siborne, 355-364)."
+      - "Seen from the ridge, the front line seems to stretch beyond both of Wellington's flanks. The weather has cleared a little (Siborne, 364, 368)."
+    facts: [["Distance between the lines", "1,000-1,500 yards; 1,400 along the high road (Siborne)"]]
+    view: { center: [4.40914, 50.66872], size_km: [5, 4] }
+  - t: 1815-06-18T11:30
+    title: "Hougoumont"
+    body:
+      - "About half past eleven Reille is ordered to begin with an attack on Hougoumont. A column from Jérôme's division throws out skirmishers against Hougoumont wood; they drive out the Nassauers and Hanoverians (Siborne, 375-376)."
+      - "Wellington has the first guns brought up, and Bull's howitzers shell the French out of the fields in front of the great orchard. Beyond the wood the French meet the garden wall, loopholed and lined with Guards, thirty yards behind the hedge they had taken for the boundary. They do not try to climb it (Siborne, 376-379)."
+      - "Meant perhaps to draw Wellington's reserves, the fight for Hougoumont draws in more and more of Reille's corps instead, and lasts until nightfall."
+    facts: [["Time", "Wellington put the start at 10:00, Napoleon at noon; Lord Hill's two watches gave 11:50 for the first gun (English Wikipedia)"]]
+    view: { center: [4.39639, 50.67052], size_km: [1.8, 1.4] }
+  - t: 1815-06-18T12:30
+    title: "The north gate"
+    body:
+      - "French skirmishers work round the west of Hougoumont and set a haystack alight. They force the north gate, the one facing the allied line. Macdonell, Captain Wyndham, Ensigns Gooch and Hervey and Sergeant Graham of the Coldstream put their shoulders to it and shut it again; the French who got in are killed (Siborne, 380-381)."
+      - "Four companies of the Coldstream come down from the ridge and clear the outside of the farm, and Saltoun takes back the great orchard (Siborne, 381-384)."
+    view: { center: [4.39568, 50.67052], size_km: [1, 0.8] }
+  - t: 1815-06-18T13:00
+    title: "Something on the heights of Saint-Lambert"
+    body:
+      - "Along a ridge in front of d'Erlon's corps the French draw up a grand battery of 74 guns, 600 to 800 yards from Wellington's left (Siborne, 384)."
+      - "Napoleon sees an indistinct mass on the heights by Chapelle-Saint-Lambert, more than six kilometres off. A captured Prussian hussar says it is Bülow's corps. Domon's and Subervie's light cavalry are sent to face it, and Soult writes to Grouchy, at one o'clock, to come and attack it (Siborne, 385-388). The letter will reach Grouchy at Wavre after six (Siborne, 608)."
+    view: { center: [4.44884, 50.67681], size_km: [9.5, 6] }
+  - t: 1815-06-18T13:30
+    title: "D'Erlon's attack"
+    body:
+      - "About half past one d'Erlon's four divisions, more than 16,000 men in great columns, go down into the valley as the grand battery fires over their heads (Siborne, 391-393)."
+      - "On the left, one of Donzelot's brigades attacks La Haye Sainte's orchard. On the right, Durutte's skirmishers take Papelotte, and the Nassauers take it back. In the centre, Bylandt's Netherlanders, deployed on the forward slope, fire and then go back all together over the ridge (Siborne, 393-396)."
+    view: { center: [4.41907, 50.67591], size_km: [3, 2.4] }
+  - t: 1815-06-18T14:00
+    title: "Picton"
+    body:
+      - "Donzelot's column, turned aside by the 95th Rifles in the sand pit, comes up within forty yards of the hedge along the Ohain road. Picton brings Kempt's brigade up to the hedge, a volley, and 'Charge! charge! Hurrah!': he is shot dead through the temple at that moment, and the column breaks (Siborne, 399-402)."
+      - "Further east the heads of Allix's and Marcognet's divisions cross the road and the hedges. The 92nd, about 230 men, goes at a column of 2,000: 'Ninety-second, you must charge! All in front of you have given way' (Siborne, 412-413)."
+    view: { center: [4.41907, 50.67951], size_km: [1.8, 1.4] }
+  - t: 1815-06-18T14:05
+    title: "The heavy cavalry charge"
+    body:
+      - "Uxbridge sends in both heavy brigades. West of the road the Household Brigade meets Milhaud's cuirassiers on the crest and drives them down past La Haye Sainte. East of it the Union Brigade (Royals, Scots Greys and Inniskillings) rides over the Ohain road and through Pack's Highlanders, who cling to their stirrups, into d'Erlon's columns (Siborne, 406-416)."
+      - "The columns, unable to form square, break. Sergeant Ewart of the Greys takes the eagle of the 45th, Captain Clark and Corporal Stiles of the Royals that of the 105th. About 3,000 prisoners are taken (Siborne, 415-418, 427)."
+    facts: [["Eagles taken", "2"], ["Prisoners", "about 3,000 (Siborne)"]]
+    view: { center: [4.41765, 50.67681], size_km: [2.4, 1.8] }
+  - t: 1815-06-18T14:20
+    title: "Too far"
+    body:
+      - "Out of hand, the Greys and many of the Royals and Inniskillings gallop up the far slope into the grand battery and ride along it, sabring the gunners. On blown horses they are caught by Jacquinot's lancers and chasseurs; Ponsonby is killed in a ploughed field (Siborne, 420-425)."
+      - "Vandeleur's light dragoons come down and drive the lancers back to the foot of the valley. By half past two the attack is beaten; of the two heavy brigades, by evening not two squadrons are left (Siborne, 427, 507)."
+    view: { center: [4.42190, 50.67501], size_km: [2.4, 1.8] }
+  - t: 1815-06-18T14:55
+    title: "Hougoumont burning"
+    body:
+      - "Hepburn's 3rd Guards have retaken the great orchard. Shortly before three, shells from a battery of howitzers set the great barn, the farmer's house and then the château on fire. The wounded inside cannot be got out, and the fire stops at the feet of the wooden Christ above the chapel door (Siborne, 433-438)."
+      - "Bachelu's division, heading for Hougoumont across the open ground, is turned back twice by Cleeves's battery (Siborne, 435-437)."
+    view: { center: [4.39780, 50.67142], size_km: [1.6, 1.2] }
+  - t: 1815-06-18T15:30
+    title: "Half past three"
+    body:
+      - "Wellington's line stands where it stood in the morning, and both of its forward posts still hold. Napoleon decides on a great attack on its right and centre, with fresh attacks on both farms (Siborne, 438-439)."
+      - "Two of Donzelot's columns go at La Haye Sainte again. Baring gives up the orchard and holds the buildings; at the barn's western opening, whose door was burned for firewood in the night, seventeen French dead already lie as a rampart (Siborne, 439-440)."
+    view: { center: [4.41127, 50.67771], size_km: [1.2, 0.9] }
+  - t: 1815-06-18T16:00
+    title: "The cavalry"
+    body:
+      - "A little before four, after a furious cannonade, Ney sends in Milhaud's cuirassiers, with the Guard's red lancers and chasseurs behind: 43 squadrons, between La Haye Sainte and Hougoumont. He has taken the stream of wounded and carts behind the ridge for a retreat (Siborne, 441-443; English Wikipedia)."
+      - "The allied gunners fire to the last moment and run into the squares. The French ride over the guns and among the squares in the checkerboard behind the crest; no square breaks, and the allied cavalry drives them back over the ridge. Then it happens again (Siborne, 443-450)."
+    facts: [["Squadrons", "43, later 80 (Siborne)"]]
+    view: { center: [4.40347, 50.67816], size_km: [1.8, 1.4] }
+  - t: 1815-06-18T16:30
+    title: "Bülow"
+    body:
+      - "At half past four Bülow's 15th and 16th Brigades come out of the Bois de Paris, at right angles to the French flank. They had waited there, unseen, for the corps to struggle through the mud of the Lasne valley (Siborne, 490-493)."
+      - "Domon's chasseurs charge and are driven back. Napoleon sends Lobau's corps to face them, and moves the Guard up into its place behind La Belle Alliance (Siborne, 494-495)."
+    view: { center: [4.44600, 50.67322], size_km: [5, 4] }
+  - t: 1815-06-18T17:00
+    title: "Eighty squadrons"
+    body:
+      - "Kellermann's dragoons, cuirassiers and carabiniers and the heavy cavalry of the Guard join the charges: 'the whole space between La Haye Sainte and Hougomont appeared one moving glittering mass' (Siborne, 452-455)."
+      - "Mercer's battery holds its fire until horse grenadiers are twenty yards off. On the right, du Plat's Germans and Adam's light brigade are brought across into the front line. The Cumberland Hussars ride off the field to Brussels, and Trip's carabiniers will not follow Uxbridge (Siborne, 461-472)."
+    view: { center: [4.40135, 50.67771], size_km: [1.8, 1.4] }
+  - t: 1815-06-18T17:30
+    title: "Smohain and Plancenoit"
+    body:
+      - "Three of Losthin's battalions come out of Smohain on the flank of Durutte's division, to the surprise of both sides. Lobau has crossed to face Bülow, and is slowly pushed back towards the Brussels road (Siborne, 494-497)."
+      - "Bülow's left reaches out towards Plancenoit, in a hollow behind the French right, which nobody holds. Prussian round shot is now falling on the Brussels road round La Belle Alliance (Siborne, 497-498)."
+    view: { center: [4.43750, 50.66962], size_km: [4, 3] }
+  - t: 1815-06-18T18:00
+    title: "The Young Guard"
+    body:
+      - "About six, Napoleon sends the Young Guard with 24 guns to hold Plancenoit. Hiller's 16th Brigade attacks in three columns, takes the churchyard and is driven out again (Siborne, 498-500)."
+      - "At the same time Ney asks for infantry to finish Wellington's centre. 'Where do you want me to get them from? Do you want me to make them?' (Siborne, 473-474)."
+    view: { center: [4.43041, 50.66242], size_km: [2, 1.6] }
+  - t: 1815-06-18T18:20
+    title: "La Haye Sainte falls"
+    body:
+      - "In La Haye Sainte, Baring's riflemen have three or four cartridges each; their ammunition cart is in a ditch in the rear. The French climb onto the roofs and break into the barn. Baring takes the survivors out through the house and garden, and from there singly back to the ridge (Siborne, 475-478)."
+      - "From the farm, its garden and the bank of the road, the French skirmishers fire into the allied centre at close range and bring up guns. Ompteda, ordered forward with the 5th Line Battalion KGL, is caught by cuirassiers and killed (Siborne, 479-482)."
+    view: { center: [4.41198, 50.67906], size_km: [1.2, 0.9] }
+  - t: 1815-06-18T19:00
+    title: "The centre"
+    body:
+      - "The centre is in rags. French guns fire grape into Kielmansegge's squares from a hundred paces; one becomes a triangle, then a clump of men. The Prince of Orange is wounded leading a charge of the Nassauers, and Kruse's, Kielmansegge's and Ompteda's men fall back a hundred paces (Siborne, 511-514)."
+      - "Wellington rallies the Brunswickers himself; Vivian's hussars, come from the left as the Prussians approach, stop the Nassauers falling back. Kielmansegge leads the Germans forward again with drums rolling (Siborne, 514-516)."
+      - "In Plancenoit, two battalions of the Old Guard throw the Prussians out with the bayonet (Siborne, 501)."
+    view: { center: [4.40773, 50.67906], size_km: [1.6, 1.2] }
+  - t: 1815-06-18T19:30
+    title: "The Imperial Guard"
+    body:
+      - "Napoleon leads the Guard forward himself from La Belle Alliance to the rise above La Haye Sainte, then hands it to Ney; aides ride along the line crying that Grouchy has come. The first column of the Middle Guard climbs towards the right of Wellington's centre under the fire of every battery there, Ney on foot at its head (Siborne, 503-522)."
+      - "At fifty paces Wellington calls: 'Up, Guards; make ready!' Maitland's Guards rise from the corn four deep and fire; in less than a minute 300 of the Guard fall, and the column breaks (Siborne, 523-524)."
+    facts: [["Time", "about 19:30 (English Wikipedia); Siborne gives no hour"]]
+    view: { center: [4.40064, 50.67726], size_km: [1.4, 1.1] }
+  - t: 1815-06-18T19:45
+    title: "The 52nd"
+    body:
+      - "The second column comes up by Hougoumont's great orchard, ten or twelve minutes behind the first. Colborne, without orders, wheels the 52nd out of Adam's line onto its left flank and fires; Wellington sends the 2/95th in on his left. 'Charge! charge!' and the column breaks (Siborne, 527-533)."
+      - "Only Cambronne's two battalions of the Old Guard go back in order. The cry 'La Garde recule!' goes along the French line (English Wikipedia)."
+    view: { center: [4.39993, 50.67636], size_km: [1.4, 1.1] }
+  - t: 1815-06-18T19:55
+    title: "Zieten"
+    body:
+      - "Zieten's advanced guard has come by Ohain onto the allied left. Coming down to La Haye and Papelotte it takes the Nassauers, in their French-looking uniforms, for the enemy and fires on them for some minutes before the mistake is found (Siborne, 537-541)."
+      - "Zieten's cavalry draws up on Best's left, and a Prussian horse battery takes over from Rettberg's, which has fired all its ammunition (Siborne, 541-542)."
+    view: { center: [4.43608, 50.68131], size_km: [2.4, 1.8] }
+  - t: 1815-06-18T20:05
+    title: "The general advance"
+    body:
+      - "Wellington stands on the rise in front of Maitland's Guards and raises his hat high: the signal for the whole line to advance. Just then the setting sun breaks through the cloud that has hung over the field all day, and the smoke rises from the embers of Hougoumont (Siborne, 553-554)."
+      - "Vivian's hussars ride down the cavalry and guns by the last squares of the Guard; Adam's brigade sweeps on to the Brussels road. Uxbridge, beside Wellington, loses his leg to a grape shot (Siborne, 546-558)."
+    facts: [["Sunset", "about 20:15 local time"]]
+    view: { center: [4.40773, 50.67232], size_km: [3, 2.4] }
+  - t: 1815-06-18T20:15
+    title: "Cambronne"
+    body:
+      - "Hugh Halkett's Osnabrück Landwehr, following the chasseurs of the Old Guard, take six guns, and Halkett takes General Cambronne (Siborne, 563-564)."
+      - "D'Erlon's corps, turned on its left, and Durutte's, with the Prussians in front and on its flank, break. Lobau's corps, under Bülow's attack from the east, is swept away in the stream of fugitives running past behind it towards Rossomme (Siborne, 568-570)."
+    view: { center: [4.41765, 50.66872], size_km: [3, 2.4] }
+  - t: 1815-06-18T20:30
+    title: "Plancenoit taken"
+    body:
+      - "Pirch's 5th Brigade, Bülow's 14th and 16th attack Plancenoit from three sides through lanes lit by a burning farm by the churchyard. The French, knowing the main army is in rout, go. The chasseurs of the Old Guard leave the churchyard last, and Pelet takes their eagle away in a square (Siborne, 575-579)."
+      - "Wellington's leading brigades reach Rossomme; in the dusk allied and Prussian cavalry charge each other by mistake (Siborne, 580-581)."
+    view: { center: [4.42616, 50.66063], size_km: [2.4, 1.8] }
+  - t: 1815-06-18T21:00
+    title: "La Belle Alliance"
+    body:
+      - "Wellington halts his army on the ground the French held in the morning and leaves the pursuit to the Prussians, whose bands play 'God save the King' as they pass (Siborne, 581-582)."
+      - "Riding back towards Waterloo, he meets Blücher near La Belle Alliance; Blücher would call the battle after the inn (Siborne, 582; English Wikipedia). Gneisenau drives the pursuit on through the night."
+      - "Wellington's army lost about 17,000 men killed, wounded and missing, the Prussians about 7,000; the French about 25,000 killed and wounded, and 8,000 taken, most of them among the wounded (English Wikipedia). Napoleon abdicated four days later (English Wikipedia)."
+    facts: [["Wellington's losses", "about 17,000"], ["Prussian losses", "about 7,000"], ["French losses", "about 25,000, most of the 8,000 taken among them"], ["Source", "English Wikipedia"]]
+    view: { center: [4.41411, 50.66872], size_km: [3, 2.4] }
+notes:
+  - "Positions and times are reconstructed chiefly from Siborne's history (1844; one-volume edition of 1900), which was built on letters from hundreds of officers who fought; research/notes/ lists what he says, page by page. Where he gives no hour (the fall of La Haye Sainte, the Guard's attack, Zieten's arrival, the meeting of Wellington and Blücher), the times are those of the English Wikipedia article or are placed between the hours he does give. Between the points of a track units move at an even pace."
+  - "Siborne gives the order to Lobau to turn against the Prussians after half past four; other accounts have Lobau sent to the right before d'Erlon's attack (English Wikipedia). The make-up of the two attacking columns of the Guard differs between Siborne's own pages, and between him and later historians; the columns are drawn as he first gives them."
+  - "Strengths are those of the order of battle at the start of the campaign on 15 June (English Wikipedia), so units that fought at Quatre Bras or Ligny two days before (Picton's division, Bylandt's, the Brunswickers, the Prussians) were weaker than shown. Battery strengths are left out."
+  - "The French deployment is drawn from bivouacs south of La Belle Alliance to the lines Siborne describes by half past ten; he gives no hour for it. The Prussians' march from Wavre is drawn along the roads by Chapelle-Saint-Lambert, Lasne and the Bois de Paris (Siborne) and by Ohain (Zieten), at the times given for their arrival."
+  - "The roads, woods, villages and farms follow W. B. Craan's plan of the battlefield, surveyed for the government of the Netherlands and published in 1816, fitted to the ground through eleven places that survive (research/craan/: about 35 m root mean square; with each place left out in turn the fit still finds it within 40-155 m, but only within 340 m at Le Caillou, on the plan's southern edge). Where a road of today lies on the plan's line it is drawn on it (research/roads/). The farm buildings are drawn round those that stand today; the château of Hougoumont and its wood are gone, and the wood follows the plan, which draws it wider than Siborne's measure."
+  - "The ground is estimated from the elevation data with today's woods, quarries, railways and motorways left out, and with the Lion's Mound (1823-1826) taken away and part of the ridge it was dug from put back. The sunken stretches of the high road and the cross road follow Siborne and English Wikipedia; how deep they were is a guess."
+sources:
+  - title: "William Siborne, The Waterloo Campaign, 1815 (one-volume edition, 1900)"
+    url: https://archive.org/details/waterloocampaign00sibouoft
+  - title: "W. B. Craan, Plan du champ de bataille de Waterloo, dit de la Belle-Alliance (1816), Bibliothèque nationale de France"
+    url: https://gallica.bnf.fr/ark:/12148/btv1b531005475
+  - title: "English Wikipedia, 'Battle of Waterloo'"
+    url: https://en.wikipedia.org/wiki/Battle_of_Waterloo
+  - title: "English Wikipedia, 'Waterloo campaign order of battle'"
+    url: https://en.wikipedia.org/wiki/Waterloo_campaign_order_of_battle
+  - title: "English Wikipedia, 'Hougoumont', 'La Haye Sainte', 'Papelotte' and 'Lion's Mound'"
+    url: https://en.wikipedia.org/wiki/Hougoumont
+  - title: "OpenStreetMap contributors (roads, streams, buildings and woods of today; ODbL)"
+    url: https://www.openstreetmap.org/copyright
+  - title: "Copernicus GLO-30 digital elevation model (ESA)"
+    url: https://spacedata.copernicus.eu/collections/copernicus-digital-elevation-model

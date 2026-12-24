@@ -277,6 +277,39 @@ legend {
   display: none;
 }
 
+/* On a phone and over a story a button in the corner opens the credits, since they are long. */
+.credits.folds {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-end;
+  padding: 0;
+  border-top-left-radius: 8px;
+  pointer-events: auto;
+}
+
+.credits.folds button {
+  display: block;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: italic 600 1rem Georgia, 'Times New Roman', serif;
+  cursor: pointer;
+}
+
+.credits.folds p {
+  max-height: 30dvh;
+  padding: 6px 0 6px 8px;
+  overflow-y: auto;
+}
+
+.credits.folds:not(.open) p {
+  display: none;
+}
+
 .map-error {
   top: 12px;
   right: 12px;
@@ -424,39 +457,6 @@ legend {
   .app {
     grid-template-columns: 1fr;
     grid-template-rows: 60dvh 1fr;
-  }
-
-  /* The credits are long, so a button in the corner opens them. */
-  .credits {
-    display: flex;
-    flex-direction: row-reverse;
-    align-items: flex-end;
-    padding: 0;
-    border-top-left-radius: 8px;
-    pointer-events: auto;
-  }
-
-  .credits button {
-    display: block;
-    flex: none;
-    width: 32px;
-    height: 32px;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: italic 600 1rem Georgia, 'Times New Roman', serif;
-    cursor: pointer;
-  }
-
-  .credits p {
-    max-height: 30dvh;
-    padding: 6px 0 6px 8px;
-    overflow-y: auto;
-  }
-
-  .credits:not(.open) p {
-    display: none;
   }
 
   .panel {
@@ -932,6 +932,7 @@ html {
   cursor: pointer;
 }
 
+.ground,
 .names,
 .actors {
   position: absolute;

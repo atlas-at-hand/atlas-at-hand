@@ -132,6 +132,27 @@ one by one. The ways of the routes are found on GEBCO_2026 and Natural Earth.
 The battles, events and voyages (`happenings/`) are the project's own too, CC
 BY-SA 4.0, and each names its sources.
 
+The ground of 15 battles (`battlefields/`) is adapted from the battle sites of
+World at War by Mats Larsson, https://github.com/matsakelarsson/world-at-war, CC
+BY-SA 4.0. Its relief is derived from Copernicus GLO-30 (© DLR e.V. 2010-2014
+and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the
+European Union and ESA; all rights reserved) and from
+
+- RGE ALTI by IGN, Licence Ouverte 2.0 (Agincourt and Normandy);
+- the LIDAR Composite DTM 2022, © Environment Agency copyright and/or database
+  right 2022, all rights reserved, Open Government Licence v3.0 (Hastings);
+- the lidar terrain model DTM-1 of Maa- ja Ruumiamet, Estonia (Narva);
+- GEDTM30 v1.2 by Ho, Hengl et al. (2025), CC BY 4.0 (Narva and Poltava);
+- Höhendaten © BEV, CC BY 4.0 (Vienna);
+- 地理院タイル (標高タイル), 出典: 国土地理院ウェブサイト, processed (Sekigahara).
+
+Its roads, waters and woods are partly from © OpenStreetMap contributors, ODbL
+1.0 (https://opendatacommons.org/licenses/odbl/1-0/), with the ancient woodland
+inventory, © Natural England, OGL v3.0 (Hastings), Stadt Wien –
+data.wien.gv.at, CC BY 4.0 (Vienna), EMODnet Bathymetry Consortium (Trafalgar),
+ETOPO 2022 by NOAA (Midway) and maps of the US National Park Service
+(Gettysburg). The atlas changes them all.
+
 The Roman roads (`itiner-e-2026/` in a release) are adapted from Brughmans, T.,
 de Soto, P., Pažout, A. and Bjerregaard Vahlstrup, P. (2024), "Itiner-e: the
 digital atlas of ancient roads", https://itiner-e.org, licensed CC BY 4.0

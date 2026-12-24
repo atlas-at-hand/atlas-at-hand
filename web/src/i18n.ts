@@ -223,6 +223,7 @@ const en = {
   happeningSides: 'Sides',
   happeningWar: 'See its place in the war',
   happeningAbout: 'How we know, and sources',
+  happeningRelief: 'The ground is drawn from maps and studies of the time, and what grew on it is often an estimate. Its relief is made from: {source}.',
   happeningDraft: 'This is a draft. Nobody but its writer has compared it with its sources yet.',
   happeningsLegend: 'Stories that play on the map, minute by minute or day by day. Choose one in the list above or in the panel of its city.',
   momentPosition: 'Moment {number} of {total}',

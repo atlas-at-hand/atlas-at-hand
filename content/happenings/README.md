@@ -24,8 +24,9 @@ units:                           # groups that move together
     side: others
     name: Senators
     type: crowd                  # crowd: people on foot, as figures. TYPES in happenings.py has the rest
+    commander: brutus            # optional: the id of a person of this file
     strength: 300
-    track:                       # where it was. Between two points it moves in a straight line
+    track:                       # where it was. Between two points it moves in a straight line, and its state holds until the next one
       - {t: -44-03-15T08:00, at: [12.4762, 41.8953], frontage_m: 40, depth_m: 25}
       - {t: -44-03-15T11:46, at: [12.4762, 41.8953], state: routed, note: "They run out without a word."}
       - {t: -44-03-15T12:10, at: [12.4772, 41.8943], state: gone}
@@ -43,7 +44,7 @@ people:
 moments:                         # what the reader steps through, 6 to 15
   - t: -44-03-15T11:40
     title: The murder
-    view: {center: [12.4764, 41.8954], height: 300, tilt: 55, heading: -80}
+    view: {center: [12.4764, 41.8954], height: 300, tilt: 55, heading: -80}   # without one, that of the moment before
     body: ["One or two short paragraphs."]
     facts: [["Wounds", "23"]]
     doubt: "What no source tells, or where they disagree."
@@ -54,12 +55,16 @@ sources:
 
 ## Rules
 
-- **Never invent a source, a person or a saying.** Name only works that were read. A rough draft is fine: `checked` stays false until somebody has compared every claim with its source, and the panel says so.
+- **Never invent a source, a person or a saying.** Name only works that were read. A rough draft is fine: `checked` stays false until every claim has been traced to its source, and the panel says so.
 - **Estimate, and say so.** Where no source gives the hour or the way, take a likely one and name it in `doubt` or in the notes.
 - **Short and plain.** Two to six sentences a moment, in the present tense, for a reader who knows nothing of it. No side is the hero.
 - **People, not only leaders.** Show what happened to those who had no say. Do not describe violence for its own sake.
 - **Take people off the map** (`state: gone`, `kind: leaves`) once nothing more is known of them.
 - **Look at every moment** in the app. A crowd must stand in the square, and not on the roof beside it. `facing` turns it.
+
+## The ground of a battle
+
+The 15 battles that World at War tells on sites of their own were taken over from there, and are changed here from now on. Their ground (fields, woods, roads, houses, relief) still comes from those sites: `uv run atlas derive battlefields-2026`, after fetching it. The map draws it under the battle with the same `id` (`web/src/happenings/field/`), and the camera may then come close. Any other battle is played on the landscape, from 60 km up, or in the 3D city it names.
 
 ## Check
 

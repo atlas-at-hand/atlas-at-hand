@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { between, EARTH_RADIUS_M, fitBox, floorAt, limitCamera, MIN_CITY_HEIGHT, MIN_VIEW_HEIGHT, orbit, pan, project, type Projection, unproject, type View, zoom } from './view';
+import { between, EARTH_RADIUS_M, fitBox, floorAt, limitCamera, MIN_CITY_HEIGHT, MIN_VIEW_HEIGHT, orbit, pan, project, type Projection, setOpenGround, unproject, type View, zoom } from './view';
 
 const view = (projection: Projection, lat = 40, lon = 170, height = 9_000_000): View => ({
   camera: { lat, lon, height },
@@ -158,4 +158,17 @@ describe('leaning and turning over a city', () => {
     expect([far.tilt, far.heading]).toEqual([undefined, undefined]);
     expect(orbit(leaning(79, 170), 30, 20)).toMatchObject({ height: 2000, tilt: 80, heading: -170 });
   });
+});
+
+test('lets the camera close to a battlefield while it is on show, from straight above', () => {
+  const waterloo = { lat: 50.68, lon: 4.41 };
+  setOpenGround({ ...waterloo, reach: 5_000 });
+  const near = limitCamera({ ...waterloo, height: 1, tilt: 50, heading: 20 });
+  expect([near.height, near.tilt ?? 0, near.heading ?? 0]).toEqual([300, 0, 0]);
+  expect(limitCamera({ lat: 52, lon: 4.41, height: 1 }).height).toBe(MIN_VIEW_HEIGHT);
+  // Vienna is a city in 3D, and the ground of the battle of 1683.
+  setOpenGround({ lat: 48.23, lon: 16.33, reach: 9_000 });
+  expect(limitCamera({ lat: 48.21, lon: 16.36, height: 2_000, tilt: 50 }).tilt ?? 0).toBe(0);
+  setOpenGround(null);
+  expect(limitCamera({ ...waterloo, height: 1 }).height).toBe(MIN_VIEW_HEIGHT);
 });
