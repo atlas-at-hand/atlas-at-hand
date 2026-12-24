@@ -93,6 +93,8 @@ export interface Moment {
   m: number;
   title: string;
   view: HappeningView;
+  /** The year in which the 3D city stands, if not the story's own. */
+  cityYear?: number;
   body: string[];
   facts?: [label: string, value: string][];
   /** What no source tells, or where they disagree. */
@@ -132,6 +134,9 @@ export const bearing = (from: LonLat, to: LonLat): number => {
 };
 
 const between = ([lon, lat]: LonLat, [east, north]: LonLat, part: number): LonLat => [wrap(lon + wrap(east - lon) * part), lat + (north - lat) * part];
+/** Whether a track leads out of a town and its surroundings. */
+export const goesFar = (track: readonly { at: LonLat }[]): boolean => track.some(({ at }) => Math.hypot(...away(track[0]!.at, at)) > 50_000);
+
 /** The way of a track as points close enough to each other to bend with the globe, each with its minute. */
 export function wayOf(track: readonly { m: number; at: LonLat }[]): { m: number; at: LonLat }[] {
   return track.flatMap((point, i) => {
@@ -223,7 +228,13 @@ export interface PersonStanding {
   note?: string;
 }
 
-/** Where a person is at a minute. With a unit the person goes where it goes, and between two places in a straight line. */
+/** For how long the dead stay on the map, in minutes: a week. */
+const REMAINS = 7 * 1440;
+
+/**
+ * Where a person is at a minute. With a unit the person goes where it goes, and between two places in a straight line.
+ * Whoever is killed stays where they fell, or on board their ship.
+ */
 export function personAt(person: Person, minute: number, units: ReadonlyMap<string, Unit>): PersonStanding | null {
   const i = pointAt(person.track, minute);
   if (i < 0) return null;
@@ -231,12 +242,15 @@ export function personAt(person: Person, minute: number, units: ReadonlyMap<stri
   // Whoever has left comes back with the next point of the track.
   if (person.events.some(({ m, kind }) => kind === 'leaves' && m <= minute && m >= point.m)) return null;
   const place = (of: PersonPoint, when: number): LonLat | null => of.at ?? unitAt(units.get(of.with!)!, when)?.at ?? null;
-  const here = place(point, minute);
+  const killed = person.events.find(({ m, kind }) => m <= minute && kind === 'killed');
+  if (killed && minute > killed.m + REMAINS) return null;
+  const fell = killed && point.with !== undefined && point.m <= killed.m && units.get(point.with)!.looks !== 'ship';
+  const here = place(point, fell ? killed.m : minute);
   const fates = person.events.filter(({ m, kind }) => m <= minute && ['wounded', 'killed', 'captured'].includes(kind));
   const fate = fates.at(-1) ?? null;
   if (!here) return null;
   const rest = { fate, note: point.note };
-  if (!next || (point.with !== undefined && point.with === next.with)) return { at: here, with: point.with ?? null, moving: false, ...rest };
+  if (!next || (point.with !== undefined && point.with === next.with)) return { at: here, with: fell ? null : (point.with ?? null), moving: false, ...rest };
   const there = place(next, minute) ?? place(next, next.m) ?? here;
   // From or to a unit people go late, at a walk, and stay with it until then.
   const [x, y] = away(here, there);

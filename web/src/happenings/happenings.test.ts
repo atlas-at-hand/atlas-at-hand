@@ -1,5 +1,5 @@
 import { expect, it, vi } from 'vitest';
-import { type Happening, latestNotes, type Person, personAt, type Unit, unitAt, wayOf } from './happenings';
+import { goesFar, type Happening, latestNotes, type Person, personAt, type Unit, unitAt, wayOf } from './happenings';
 import { courseOf, minuteAt, Player, secondAt } from './player';
 import { dateOf, formatDay, formatTime } from './time';
 
@@ -33,6 +33,15 @@ it('moves a unit between the points of its track', () => {
 it('crosses the date line the short way', () => {
   const ship = { ...unit, track: [{ m: 0, at: [179, 0] as [number, number] }, { m: 10, at: [-179, 0] as [number, number] }] };
   expect(Math.abs(unitAt(ship, 5)!.at[0])).toBeCloseTo(180);
+});
+
+it('leaves the dead where they fell or on their ship, and for a week', () => {
+  const killed: Person = { ...person, track: [{ m: 10, with: 'guard' }], events: [{ m: 15, kind: 'killed', text: 'Falls.' }] };
+  const aboard = new Map([[unit.id, { ...unit, looks: 'ship' as const }]]);
+  expect(personAt(killed, 19, units)!.at[0]).toBeCloseTo(10.005);
+  expect(personAt(killed, 19, aboard)!.at[0]).toBeCloseTo(10.009);
+  expect(personAt(killed, 15 + 6 * 1440, units)).toMatchObject({ with: null, fate: { kind: 'killed' } });
+  expect(personAt(killed, 16 + 7 * 1440, units)).toBeNull();
 });
 
 it('takes people along with their unit, and off the map when they leave', () => {
@@ -87,4 +96,9 @@ it('writes days as the calendar of their time had them', () => {
 it('draws a voyage in short steps, also over the date line', () => {
   const way = wayOf([{ m: 0, at: [178, 0] }, { m: 100, at: [-178, 0] }]);
   expect(way.map(({ m, at }) => [m, at[0]])).toEqual([[0, 178], [50, -180], [100, -178]]);
+});
+
+it('tells a journey from a walk through a town', () => {
+  expect(goesFar([{ at: [2.33, 48.86] }, { at: [5.03, 49.23] }, { at: [2.33, 48.86] }])).toBe(true);
+  expect(goesFar([{ at: [-0.09, 51.5] }, { at: [-0.12, 51.52] }])).toBe(false);
 });

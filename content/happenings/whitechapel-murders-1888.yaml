@@ -1,0 +1,498 @@
+id: whitechapel-murders-1888
+name: The Whitechapel murders
+kind: event
+city: london
+summary: >-
+  Between August and November 1888 five women are killed within a mile of each other in the poorest part of London. Newspapers give the
+  unknown killer a name, Jack the Ripper, and he is never found. This is the story of Mary Ann Nichols, Annie Chapman, Elizabeth Stride,
+  Catherine Eddowes and Mary Jane Kelly, and of the streets where they lived.
+start: 1888-08-30T21:00
+end: 1888-11-19T16:00
+view: {center: [-0.0705, 51.5180], height: 1500, tilt: 45, heading: 0}
+sides:
+  - {id: women, name: The five women, ink: purple}
+  - {id: neighbours, name: Friends and neighbours, ink: teal}
+  - {id: authorities, name: Police and courts, ink: blue}
+  - {id: public, name: Crowds and committees, ink: slate}
+
+places:
+  - {name: Flower and Dean Street, at: [-0.07270, 51.51790], text: "A street of cheap lodging-houses. Three of the five women slept here. It has since been torn down."}
+  - {name: Dorset Street, at: [-0.07504, 51.51876], text: "Lodging-houses on both sides. Annie Chapman and Mary Jane Kelly lived here. The street is gone."}
+  - {name: Buck’s Row, at: [-0.06020, 51.52000], text: "Now Durward Street."}
+  - {name: 29 Hanbury Street, at: [-0.07310, 51.52045], text: "The house stood on the north side. A brewery was later built over it."}
+  - {name: Berner Street, at: [-0.06570, 51.51370], text: "Now Henriques Street. A school stands where the club and its yard were."}
+  - {name: Mitre Square, at: [-0.07787, 51.51384], text: "The only one of the five places inside the old City of London, which has its own police."}
+  - {name: Goulston Street, at: [-0.07504, 51.51653], text: "A stairway in a block of flats, where a piece of cloth and some chalk writing were found."}
+
+units:
+  - id: jury
+    side: authorities
+    name: The inquest
+    type: crowd
+    track:
+      - {t: 1888-09-01T10:00, at: [-0.06060, 51.51925], frontage_m: 14, depth_m: 12, note: "Coroner, jury, witnesses and reporters, in the Working Lads’ Institute on Whitechapel Road. Its exact place is estimated."}
+      - {t: 1888-09-26T17:00, at: [-0.06060, 51.51925], frontage_m: 14, depth_m: 12, state: gone}
+  - id: patrol
+    side: public
+    name: The committee’s patrol
+    type: crowd
+    strength: 12
+    track:
+      - {t: 1888-09-29T23:50, at: [-0.05626, 51.51993], frontage_m: 8, depth_m: 8, state: moving, note: "About a dozen unemployed men, with a whistle, a stick and rubber shoes. The way shown is an example."}
+      - {t: 1888-09-30T00:10, at: [-0.06250, 51.51830], frontage_m: 8, depth_m: 8, state: moving}
+      - {t: 1888-09-30T00:35, at: [-0.06924, 51.51640], frontage_m: 8, depth_m: 8, state: moving}
+      - {t: 1888-09-30T01:00, at: [-0.07180, 51.51900], frontage_m: 8, depth_m: 8, state: moving}
+      - {t: 1888-09-30T01:30, at: [-0.07446, 51.52019], frontage_m: 8, depth_m: 8, state: moving}
+      - {t: 1888-09-30T04:30, at: [-0.05626, 51.51993], frontage_m: 8, depth_m: 8, state: gone}
+  - id: club
+    side: neighbours
+    name: Members of the workers’ club
+    type: crowd
+    strength: 25
+    track:
+      - {t: 1888-09-29T21:00, at: [-0.06582, 51.51378], frontage_m: 10, depth_m: 10, note: "First a debate, then songs. Most speak Russian or Yiddish."}
+      - {t: 1888-09-30T01:03, at: [-0.06572, 51.51370], frontage_m: 12, depth_m: 8, note: "They come out with a candle. Two groups run for the police."}
+      - {t: 1888-09-30T05:00, at: [-0.06572, 51.51370], frontage_m: 12, depth_m: 8, state: gone}
+  - id: golden-lane
+    side: public
+    name: Mourners in Golden Lane
+    type: crowd
+    track:
+      - {t: 1888-10-08T12:45, at: [-0.09427, 51.52147], frontage_m: 14, depth_m: 120, note: "People fill the street, the windows and the roofs. The spot in the lane is estimated."}
+      - {t: 1888-10-08T13:35, at: [-0.09427, 51.52147], frontage_m: 14, depth_m: 120, state: moving, note: "Thousands follow the hearse, nearly into Whitechapel."}
+      - {t: 1888-10-08T13:55, at: [-0.09400, 51.52350], frontage_m: 14, depth_m: 120, state: gone}
+  - id: dorset-crowd
+    side: public
+    name: The crowd in Dorset Street
+    type: crowd
+    strength: 1000
+    track:
+      - {t: 1888-11-09T11:45, at: [-0.07440, 51.51885], frontage_m: 40, depth_m: 30, note: "More than a thousand people gather at the two ends of the street."}
+      - {t: 1888-11-09T18:00, at: [-0.07440, 51.51885], frontage_m: 40, depth_m: 30, state: gone}
+  - id: shoreditch-crowd
+    side: public
+    name: Mourners at Shoreditch Church
+    type: crowd
+    track:
+      - {t: 1888-11-19T11:30, at: [-0.07755, 51.52660], frontage_m: 60, depth_m: 40, note: "Several thousand people."}
+      - {t: 1888-11-19T14:00, at: [-0.07755, 51.52660], frontage_m: 60, depth_m: 40, state: gone}
+
+people:
+  - id: nichols
+    name: Mary Ann Nichols
+    role: Called Polly. A smith’s daughter and mother of five, 43 years old
+    side: women
+    track:
+      - {t: 1888-08-30T23:00, at: [-0.06726, 51.51717], note: "Seen walking in Whitechapel Road."}
+      - {t: 1888-08-30T23:20, at: [-0.06950, 51.51635]}
+      - {t: 1888-08-30T23:40, at: [-0.07180, 51.51870], note: "In a pub in Brick Lane."}
+      - {t: 1888-08-31T00:30, at: [-0.07180, 51.51870]}
+      - {t: 1888-08-31T01:20, at: [-0.07270, 51.51790], note: "In the kitchen of the lodging-house."}
+      - {t: 1888-08-31T02:10, at: [-0.07270, 51.51790], note: "Sent out, because she does not have fourpence."}
+      - {t: 1888-08-31T02:18, at: [-0.07140, 51.51770]}
+      - {t: 1888-08-31T02:30, at: [-0.07006, 51.51669], note: "She meets Emily Holland."}
+      - {t: 1888-08-31T02:37, at: [-0.07006, 51.51669]}
+      - {t: 1888-08-31T02:41, at: [-0.06950, 51.51625], note: "She goes east along Whitechapel Road. After this nobody is known to have seen her. The way shown is a guess."}
+      - {t: 1888-08-31T02:52, at: [-0.06726, 51.51717]}
+      - {t: 1888-08-31T03:08, at: [-0.06260, 51.51825]}
+      - {t: 1888-08-31T03:14, at: [-0.06300, 51.51920]}
+      - {t: 1888-08-31T03:22, at: [-0.06020, 51.52000]}
+    events:
+      - {t: 1888-08-31T03:30, kind: killed, text: "Killed here, some time between three and twenty to four."}
+      - {t: 1888-08-31T04:40, kind: leaves, text: "Taken to the mortuary. She is buried on 6 September. Her father, her husband and three of her children come."}
+  - id: chapman
+    name: Annie Chapman
+    role: A coachman’s widow and mother of three, 47 years old
+    side: women
+    track:
+      - {t: 1888-09-07T17:00, at: [-0.07540, 51.51880], note: "“I feel too ill to do anything,” she tells her friend Amelia Palmer."}
+      - {t: 1888-09-07T17:30, at: [-0.07570, 51.51876]}
+      - {t: 1888-09-08T01:50, at: [-0.07570, 51.51876], note: "She asks the deputy to keep her bed."}
+      - {t: 1888-09-08T01:53, at: [-0.07580, 51.51900]}
+      - {t: 1888-09-08T01:57, at: [-0.07450, 51.51915], note: "Last seen turning towards Spitalfields Church. Where she is in the next hours is not known."}
+      - {t: 1888-09-08T05:20, at: [-0.07450, 51.51915]}
+      - {t: 1888-09-08T05:25, at: [-0.07438, 51.52024]}
+      - {t: 1888-09-08T05:30, at: [-0.07305, 51.52032], note: "A passer-by sees her talking with a man."}
+      - {t: 1888-09-08T05:33, at: [-0.07310, 51.52055]}
+    events:
+      - {t: 1888-09-08T05:36, kind: killed, text: "Killed in the yard behind the house."}
+      - {t: 1888-09-08T07:00, kind: leaves, text: "Taken to the mortuary. Her family bury her quietly on 14 September, at their own cost."}
+  - id: stride
+    name: Elizabeth Stride
+    role: Called Long Liz. Born on a small farm in Sweden, 44 years old
+    side: women
+    track:
+      - {t: 1888-09-29T14:00, at: [-0.07255, 51.51795], note: "She cleans two rooms and earns sixpence."}
+      - {t: 1888-09-29T18:20, at: [-0.07255, 51.51795]}
+      - {t: 1888-09-29T18:30, at: [-0.07360, 51.51830], note: "In the Queen’s Head with Elizabeth Tanner."}
+      - {t: 1888-09-29T18:45, at: [-0.07255, 51.51795]}
+      - {t: 1888-09-29T19:30, at: [-0.07255, 51.51795], note: "She leaves the lodging-house. The way shown is a guess."}
+      - {t: 1888-09-29T19:45, at: [-0.07189, 51.51530]}
+      - {t: 1888-09-29T20:00, at: [-0.06908, 51.51502]}
+      - {t: 1888-09-29T23:00, at: [-0.06531, 51.51475]}
+      - {t: 1888-09-29T23:45, at: [-0.06545, 51.51320]}
+      - {t: 1888-09-30T00:35, at: [-0.06540, 51.51375], note: "Constable William Smith sees her with a man across the street from the club."}
+      - {t: 1888-09-30T00:45, at: [-0.06550, 51.51345], note: "A passer-by, James Brown, hears a woman say: “Not to-night, but some other night.”"}
+      - {t: 1888-09-30T00:52, at: [-0.06565, 51.51370]}
+    events:
+      - {t: 1888-09-30T00:56, kind: killed, text: "Killed inside the gateway, minutes before the cart comes in."}
+      - {t: 1888-09-30T04:30, kind: leaves, text: "Taken to the mortuary. The parish buries her on 6 October."}
+  - id: eddowes
+    name: Catherine Eddowes
+    role: Called Kate. A tinplate worker’s daughter and mother of three, 46 years old
+    side: women
+    track:
+      - {t: 1888-09-29T08:00, at: [-0.07285, 51.51785], note: "Tea with John Kelly in the lodging-house kitchen."}
+      - {t: 1888-09-29T12:30, at: [-0.07285, 51.51785]}
+      - {t: 1888-09-29T14:00, at: [-0.07703, 51.51435], note: "She parts from John Kelly in Houndsditch, to look for her daughter in Bermondsey."}
+      - {t: 1888-09-29T20:30, at: [-0.07560, 51.51395], note: "Found drunk on the pavement. Where she was in between is not known."}
+      - {t: 1888-09-29T20:35, at: [-0.07560, 51.51395]}
+      - {t: 1888-09-29T20:40, at: [-0.07703, 51.51435]}
+      - {t: 1888-09-29T20:45, at: [-0.07952, 51.51751], note: "In a police cell, to sleep it off."}
+      - {t: 1888-09-30T00:59, at: [-0.07952, 51.51751]}
+      - {t: 1888-09-30T01:06, at: [-0.08020, 51.51640]}
+      - {t: 1888-09-30T01:14, at: [-0.07893, 51.51547]}
+      - {t: 1888-09-30T01:30, at: [-0.07740, 51.51425]}
+      - {t: 1888-09-30T01:35, at: [-0.07750, 51.51408], note: "Three men leaving a club see a woman they take to be her, talking with a man."}
+      - {t: 1888-09-30T01:38, at: [-0.07798, 51.51372]}
+    events:
+      - {t: 1888-09-30T01:40, kind: killed, text: "Killed in the dark corner of the square."}
+      - {t: 1888-09-30T03:00, kind: leaves, text: "Taken to the mortuary in Golden Lane."}
+  - id: kelly
+    name: Mary Jane Kelly
+    role: An Irishwoman who grew up in Wales, about 25 years old
+    side: women
+    track:
+      - {t: 1888-11-08T14:00, at: [-0.07500, 51.51890]}
+      - {t: 1888-11-08T20:15, at: [-0.07500, 51.51890]}
+      - {t: 1888-11-08T21:00, at: [-0.07560, 51.51873], note: "Seen drinking in a pub in Dorset Street."}
+      - {t: 1888-11-08T23:35, at: [-0.07560, 51.51873]}
+      - {t: 1888-11-08T23:45, at: [-0.07500, 51.51890], note: "She wishes her neighbour good night and says that she is going to have a song."}
+    events:
+      - {t: 1888-11-09T03:50, kind: killed, text: "Killed in her room. The hour is not certain."}
+      - {t: 1888-11-09T16:00, kind: leaves, text: "Taken to the mortuary beside Shoreditch Church."}
+  - id: holland
+    name: Emily Holland
+    role: She shared a lodging with Polly Nichols
+    side: neighbours
+    track:
+      - {t: 1888-08-31T02:24, at: [-0.06950, 51.51630]}
+      - {t: 1888-08-31T02:30, at: [-0.07012, 51.51672]}
+      - {t: 1888-08-31T02:37, at: [-0.07012, 51.51672]}
+      - {t: 1888-08-31T02:45, at: [-0.07146, 51.51770]}
+      - {t: 1888-08-31T02:49, at: [-0.07341, 51.51753]}
+    events:
+      - {t: 1888-08-31T03:00, kind: leaves, text: "That afternoon she has to say whose body it is."}
+  - id: cross
+    name: Charles Cross
+    role: A carman on his way to work
+    side: neighbours
+    track:
+      - {t: 1888-08-31T03:37, at: [-0.05866, 51.52055]}
+      - {t: 1888-08-31T03:40, at: [-0.06015, 51.52008]}
+      - {t: 1888-08-31T03:43, at: [-0.06015, 51.52008]}
+      - {t: 1888-08-31T03:46, at: [-0.06300, 51.51920]}
+      - {t: 1888-08-31T03:47, at: [-0.06360, 51.51970], note: "He and Paul tell a constable."}
+    events:
+      - {t: 1888-08-31T03:52, kind: leaves, text: "He goes on to work."}
+  - id: paul
+    name: Robert Paul
+    role: A carman on his way to work
+    side: neighbours
+    track:
+      - {t: 1888-08-31T03:38, at: [-0.05866, 51.52055]}
+      - {t: 1888-08-31T03:41, at: [-0.06012, 51.52010]}
+      - {t: 1888-08-31T03:43, at: [-0.06012, 51.52010]}
+      - {t: 1888-08-31T03:46, at: [-0.06296, 51.51922]}
+      - {t: 1888-08-31T03:47, at: [-0.06356, 51.51972]}
+    events:
+      - {t: 1888-08-31T03:52, kind: leaves, text: "He goes on to work."}
+  - id: donovan
+    name: Timothy Donovan
+    role: Deputy keeper of the lodging-house
+    side: neighbours
+    track:
+      - {t: 1888-09-07T14:00, at: [-0.07574, 51.51879]}
+      - {t: 1888-09-08T02:30, at: [-0.07574, 51.51879]}
+    events:
+      - {t: 1888-09-08T02:30, kind: leaves, text: "He is a witness at the inquest."}
+  - id: davis
+    name: John Davis
+    role: A carman who lives in the attic with his wife and three sons
+    side: neighbours
+    track:
+      - {t: 1888-09-07T20:00, at: [-0.07312, 51.52042]}
+      - {t: 1888-09-08T06:00, at: [-0.07312, 51.52042], note: "He opens the back door."}
+      - {t: 1888-09-08T06:02, at: [-0.07300, 51.52030]}
+    events:
+      - {t: 1888-09-08T06:05, kind: leaves, text: "He runs to the police station in Commercial Street."}
+  - id: pizer
+    name: John Pizer
+    role: A Jewish bootmaker whom rumour accuses
+    side: neighbours
+    track:
+      - {t: 1888-09-06T23:00, at: [-0.06705, 51.51616], note: "He hides in his family’s house in Mulberry Street, afraid of the crowd."}
+      - {t: 1888-09-10T09:00, at: [-0.06705, 51.51616]}
+      - {t: 1888-09-10T09:20, at: [-0.07047, 51.51365], note: "Held in Leman Street."}
+      - {t: 1888-09-11T20:00, at: [-0.07047, 51.51365]}
+      - {t: 1888-09-11T20:20, at: [-0.06705, 51.51616]}
+    events:
+      - {t: 1888-09-10T09:00, kind: captured, text: "Arrested, without evidence."}
+      - {t: 1888-09-12T18:00, kind: leaves, text: "Cleared in public at the inquest."}
+  - id: lusk
+    name: George Lusk
+    role: Builder, chairman of the Whitechapel Vigilance Committee
+    side: public
+    track:
+      - {t: 1888-09-10T19:00, at: [-0.05336, 51.52039], note: "The committee meets in a pub in Mile End Road. Its place along the road is estimated."}
+      - {t: 1888-10-16T21:00, at: [-0.05336, 51.52039]}
+    events:
+      - {t: 1888-10-16T21:00, kind: leaves, text: "He is sent a box with half a kidney and a letter, probably a cruel joke."}
+  - id: baxter
+    name: Wynne Baxter
+    role: Coroner. He leads the inquests on Nichols, Chapman and Stride
+    side: authorities
+    track:
+      - {t: 1888-09-01T10:00, with: jury}
+      - {t: 1888-09-26T17:00, with: jury}
+    events:
+      - {t: 1888-09-26T17:00, kind: leaves, text: "The jury finds “wilful murder against some person or persons unknown”."}
+  - id: tanner
+    name: Elizabeth Tanner
+    role: Deputy keeper of 32 Flower and Dean Street
+    side: neighbours
+    track:
+      - {t: 1888-09-29T14:00, at: [-0.07250, 51.51798]}
+      - {t: 1888-09-29T18:20, at: [-0.07250, 51.51798]}
+      - {t: 1888-09-29T18:30, at: [-0.07356, 51.51832]}
+      - {t: 1888-09-29T18:45, at: [-0.07250, 51.51798]}
+      - {t: 1888-09-29T23:00, at: [-0.07250, 51.51798]}
+    events:
+      - {t: 1888-09-29T23:00, kind: leaves, text: "She is a witness at the inquest."}
+  - id: john-kelly
+    name: John Kelly
+    role: Market labourer, Catherine Eddowes’s partner for seven years
+    side: neighbours
+    track:
+      - {t: 1888-09-29T08:00, at: [-0.07290, 51.51788]}
+      - {t: 1888-09-29T12:30, at: [-0.07290, 51.51788]}
+      - {t: 1888-09-29T14:00, at: [-0.07700, 51.51438]}
+      - {t: 1888-09-29T19:30, at: [-0.07290, 51.51788], note: "He hears that she has been locked up, and expects her in the morning."}
+      - {t: 1888-09-30T12:00, at: [-0.07290, 51.51788]}
+    events:
+      - {t: 1888-09-30T12:00, kind: leaves, text: "He later recognises her as the woman killed in Mitre Square."}
+  - id: diemschutz
+    name: Louis Diemschutz
+    role: Steward of the workers’ club
+    side: neighbours
+    track:
+      - {t: 1888-09-30T00:56, at: [-0.06700, 51.51485], note: "On his way home from market with his pony and cart."}
+      - {t: 1888-09-30T00:58, at: [-0.06531, 51.51475]}
+      - {t: 1888-09-30T01:00, at: [-0.06565, 51.51372]}
+      - {t: 1888-09-30T01:02, at: [-0.06580, 51.51376], note: "He runs in to see that his wife is safe."}
+      - {t: 1888-09-30T01:04, with: club}
+      - {t: 1888-09-30T05:00, with: club}
+    events:
+      - {t: 1888-09-30T05:00, kind: leaves, text: "The police question him and all the members."}
+  - id: watkins
+    name: Edward Watkins
+    role: City policeman
+    side: authorities
+    track:
+      - {t: 1888-09-30T01:30, at: [-0.07787, 51.51384], note: "He walks through the square and sees nobody."}
+      - {t: 1888-09-30T01:34, at: [-0.07852, 51.51376]}
+      - {t: 1888-09-30T01:43, at: [-0.07820, 51.51362]}
+      - {t: 1888-09-30T01:44, at: [-0.07790, 51.51376]}
+      - {t: 1888-09-30T03:00, at: [-0.07790, 51.51376]}
+    events:
+      - {t: 1888-09-30T03:00, kind: leaves, text: "He is a witness at the inquest."}
+  - id: warren
+    name: Sir Charles Warren
+    role: Head of the Metropolitan Police
+    side: authorities
+    track:
+      - {t: 1888-09-30T05:00, at: [-0.07500, 51.51650]}
+      - {t: 1888-09-30T05:40, at: [-0.07500, 51.51650]}
+    events:
+      - {t: 1888-09-30T05:40, kind: leaves, text: "He resigns on 8 November, after a quarrel with the government."}
+  - id: gold
+    name: Eliza Gold
+    role: Catherine Eddowes’s sister
+    side: neighbours
+    track:
+      - {t: 1888-10-08T12:45, at: [-0.09420, 51.52150]}
+      - {t: 1888-10-08T13:35, with: golden-lane}
+      - {t: 1888-10-08T13:50, with: golden-lane}
+    events:
+      - {t: 1888-10-08T13:50, kind: leaves, text: "She rides on to the cemetery with three other sisters."}
+  - id: barnett
+    name: Joseph Barnett
+    role: Fish porter, who lived with Mary Jane Kelly until 30 October
+    side: neighbours
+    track:
+      - {t: 1888-11-08T19:25, at: [-0.07640, 51.51863]}
+      - {t: 1888-11-08T19:30, at: [-0.07503, 51.51893]}
+      - {t: 1888-11-08T19:45, at: [-0.07503, 51.51893]}
+      - {t: 1888-11-08T19:52, at: [-0.07640, 51.51863]}
+    events:
+      - {t: 1888-11-08T20:00, kind: leaves, text: "He goes back to his lodging. He will follow her coffin."}
+  - id: albrook
+    name: Lizzie Albrook
+    role: A young neighbour and friend
+    side: neighbours
+    track:
+      - {t: 1888-11-08T19:00, at: [-0.07497, 51.51893]}
+      - {t: 1888-11-08T20:00, at: [-0.07497, 51.51893]}
+    events:
+      - {t: 1888-11-08T20:10, kind: leaves, text: "She goes home."}
+  - id: bowyer
+    name: Thomas Bowyer
+    role: The landlord’s man, sent for the rent
+    side: neighbours
+    track:
+      - {t: 1888-11-09T10:43, at: [-0.07492, 51.51880]}
+      - {t: 1888-11-09T10:45, at: [-0.07500, 51.51890]}
+      - {t: 1888-11-09T10:50, at: [-0.07492, 51.51880]}
+    events:
+      - {t: 1888-11-09T10:55, kind: leaves, text: "He goes for the police in Commercial Street."}
+  - id: abberline
+    name: Frederick Abberline
+    role: Detective inspector from Scotland Yard
+    side: authorities
+    track:
+      - {t: 1888-11-09T11:30, at: [-0.07503, 51.51886]}
+      - {t: 1888-11-09T16:00, at: [-0.07503, 51.51886]}
+    events:
+      - {t: 1888-11-09T16:00, kind: leaves, text: "He works on the case into the next year. Nobody is ever charged."}
+
+moments:
+  - t: 1888-08-30T22:00
+    title: Fourpence for a bed
+    body:
+      - "Whitechapel and Spitalfields lie just east of the rich City of London. Some 80,000 people are crowded into the parish of Whitechapel. Many came from Ireland, and since 1882 many are Jews who have fled from violence in the Russian Empire."
+      - "Whoever has no home pays by the night for a bed in a common lodging-house: fourpence for a single bed in a shared room. Those who cannot pay must go out and walk the streets. Work for women is badly paid: cleaning, sewing, selling flowers. Some sell sex when there is nothing else."
+    facts: [["Common lodging-houses", "233"], ["People sleeping in them each night", "About 8,500"], ["A single bed", "4 pence"]]
+  - t: 1888-08-31T02:32
+    title: Polly Nichols
+    view: {center: [-0.0702, 51.5168], height: 500, tilt: 50, heading: 0}
+    body:
+      - "Mary Ann Nichols, called Polly, has five children and a broken marriage. She drinks, and has lived in and out of workhouses. In spring she had a place as a servant, and wrote to her father: “It’s a grand place inside, with trees and gardens back and front.” She left it after three months."
+      - "Tonight she has no money, and the lodging-house sends her out. She laughs and points to her new hat: she will soon have the money. At half past two her friend Emily Holland begs her to come home. She says no, and walks off along Whitechapel Road."
+    doubt: "Her husband said that she left him because of drink. Her father said that the husband had taken up with the nurse who came to help at a birth."
+  - t: 1888-08-31T03:42
+    title: Buck’s Row
+    view: {center: [-0.0606, 51.5200], height: 450, tilt: 50, heading: 60}
+    body:
+      - "Two carmen on their way to work, Charles Cross and Robert Paul, find a woman lying by a gate in the dark. They tell the first policeman they meet. She has been murdered. Men were working in a slaughterhouse near by, and people slept a few steps away, but nobody heard a cry."
+      - "Two other women, Emma Smith and Martha Tabram, have been killed in the district since April. The newspapers begin to connect the deaths."
+    doubt: "Emma Smith said that she was attacked by two or three men. Whether Martha Tabram’s killer was the same man is not known."
+  - t: 1888-09-08T01:51
+    title: Annie Chapman
+    view: {center: [-0.0752, 51.5190], height: 420, tilt: 50, heading: 20}
+    body:
+      - "Annie Chapman was married to a coachman at Windsor. One daughter died at twelve, and her son is disabled. She drank, and the marriage broke. Her husband sent her money every week until he died in 1886. Since then she has lived by crochet work and selling flowers, and sometimes from men."
+      - "She is ill. At ten to two in the night she cannot pay for her bed. “Never mind, Tim,” she tells the keeper, Timothy Donovan. “I shall soon be back. Don’t let the bed.”"
+    facts: [["Her usual bed", "Number 29"], ["Price", "8 pence, a double bed"]]
+  - t: 1888-09-08T06:01
+    title: A house with 17 people
+    view: {center: [-0.0731, 51.5203], height: 380, tilt: 50, heading: 0}
+    body:
+      - "About six John Davis, who lives in the attic of 29 Hanbury Street, goes down and finds Annie Chapman dead in the yard."
+      - "The house was built for silk weavers. Now 17 people live in it, a family to a room: carmen, two sisters from a cigar factory, a woman who sells meat for cats. The doors are never locked, because somebody is always coming or going. A neighbour had heard a voice and something fall against the fence. He was on his way to work and did not look."
+    doubt: "The police doctor thought that she died before half past four. Three witnesses saw or heard things that point to about half past five. The map follows them."
+  - t: 1888-09-10T21:00
+    title: Rumour looks for a stranger
+    view: {center: [-0.0630, 51.5172], height: 1300, tilt: 45, heading: 0}
+    body:
+      - "The newspapers write of a man called “Leather Apron”, and rumour says that he is a Jew. The bootmaker John Pizer is arrested without evidence. He was elsewhere on both nights, and is freed the next day. Crowds threaten Jews in the streets all the same."
+      - "On the day of his arrest local tradesmen found a Vigilance Committee, led by the builder George Lusk. They pay unemployed men to walk the streets at night, and ask in vain for a government reward."
+    doubt: "Nothing tied Pizer to the murders."
+  - t: 1888-09-17T15:00
+    title: “These poor people had souls”
+    view: {center: [-0.0607, 51.5194], height: 500, tilt: 50, heading: 20}
+    body:
+      - "When somebody dies by violence, a coroner and a jury of local men must ask how. Friends of the dead are heard in public. Emily Holland calls Polly Nichols a quiet woman who kept very much to herself."
+      - "The foreman of the jury asks for a reward: “These poor people had souls like anybody else.” The coroner, Wynne Baxter, says later that these lodging-houses show much in the civilisation of the century “of which we have small reason to be proud”. In a letter to a newspaper the writer Bernard Shaw mocks the press, which cares about the poor only now that women are being murdered."
+  - t: 1888-09-29T18:32
+    title: Two women in one street
+    view: {center: [-0.0730, 51.5180], height: 420, tilt: 50, heading: 0}
+    body:
+      - "Elizabeth Stride was born on a small farm near Gothenburg in Sweden, and came to London in 1866. She married a carpenter and kept a coffee shop with him. Now she cleans and sews. Today she has earned sixpence, and goes for a drink with the keeper of her lodging-house, Elizabeth Tanner."
+      - "Catherine Eddowes lodges in the same street with John Kelly. “She was a very jolly woman, always singing,” says the keeper of their house. They are back from picking hops in Kent, without money, and have pawned his boots."
+    doubt: "Stride told people that her husband and children had drowned in a famous shipwreck. It was not true. Why she said so is not known."
+  - t: 1888-09-30T01:01
+    title: Berner Street
+    view: {center: [-0.0656, 51.5138], height: 380, tilt: 50, heading: -20}
+    body:
+      - "The International Working Men’s Club, where many members are Jews from eastern Europe, has held a debate. Some have stayed on to sing. At one o’clock the steward, Louis Diemschutz, drives his pony into the yard. It shies at something in the dark."
+      - "It is Elizabeth Stride. She was killed only a short time before. The members run for the police, who then search them all."
+    doubt: "Several people saw her with a man that night, and their descriptions differ. Some writers think that she was killed by somebody else than the other women."
+  - t: 1888-09-30T01:45
+    title: The way home from the cell
+    view: {center: [-0.0784, 51.5150], height: 750, tilt: 45, heading: 0}
+    body:
+      - "In the evening Catherine Eddowes was found drunk on the pavement in Aldgate and taken to a police cell, where she was later heard singing to herself. At one she was let out. “All right. Good night, old cock,” she said."
+      - "At half past one the policeman Edward Watkins walks through Mitre Square and sees nobody. At sixteen minutes to two he finds her there, dead. Berner Street is twelve minutes’ walk away. John Kelly knew that she had been locked up, and expected her in the morning."
+  - t: 1888-09-30T05:20
+    title: Writing on a wall
+    view: {center: [-0.0750, 51.5164], height: 420, tilt: 50, heading: 0}
+    body:
+      - "A constable finds a piece of Catherine Eddowes’s apron in a doorway in Goulston Street. Above it somebody has written with chalk that the Jews will not be blamed for nothing. Most people who live round about are Jews, and the Sunday market is about to open."
+      - "The police fear an attack on them. Sir Charles Warren, the head of the Metropolitan Police, comes himself and has the words wiped off at half past five. The City police had wanted to photograph them first."
+    doubt: "Nobody knows who wrote it, or when. Scribbles against Jews were common there. The policemen who read it did not agree on the exact words."
+  - t: 1888-10-08T13:32
+    title: The name and the funeral
+    view: {center: [-0.0943, 51.5217], height: 550, tilt: 50, heading: 0}
+    body:
+      - "A news agency has received a letter signed “Jack the Ripper”. The police print it on handbills, and hundreds of false letters follow. Police officers later believed that a journalist wrote it. The name sticks, and is soon better known than those of the women."
+      - "Today thousands of people walk behind the hearse of Catherine Eddowes. Her four sisters and John Kelly are the mourners. Two days ago Elizabeth Stride was buried by the parish, and only a few came."
+    facts: [["Questioned by the police", "More than 2,000"], ["Held for a time", "80"], ["Reward from the City", "500 pounds"]]
+  - t: 1888-11-08T19:40
+    title: Mary Jane Kelly
+    view: {center: [-0.0750, 51.5188], height: 380, tilt: 50, heading: 10}
+    body:
+      - "Mary Jane Kelly rents a small room in Miller’s Court, off Dorset Street. She said that she was born in Limerick, grew up in Wales, and was married at 16 to a miner who died in an explosion. She owes more than six weeks’ rent."
+      - "Joseph Barnett has moved out, because she took in homeless women. He still visits her, and this evening he is sorry that he has no money to give. To her friend Lizzie Albrook she says: “Whatever you do, don’t you do wrong and turn out as I have.” Near midnight a neighbour hears her singing."
+    doubt: "Almost all that is known of her early life is what she told Barnett. Nobody has found papers that prove it."
+  - t: 1888-11-09T11:50
+    title: The day of the Lord Mayor
+    view: {center: [-0.0748, 51.5189], height: 450, tilt: 50, heading: 0}
+    body:
+      - "It is the day of the Lord Mayor’s show. At a quarter to eleven Thomas Bowyer comes for the rent, gets no answer, and looks in at the broken window. Mary Jane Kelly has been murdered in her room. Two women had heard a cry of “Murder!” in the night, and did nothing, because such cries were common there."
+      - "More than a thousand people press into each end of the street. The police wait until half past one before they force the door, because they expect bloodhounds that never come."
+    doubt: "One neighbour swore that she spoke with Kelly after eight that morning. The police thought that she had mistaken the day or the woman."
+  - t: 1888-11-19T12:35
+    title: What was left
+    view: {center: [-0.0772, 51.5264], height: 700, tilt: 48, heading: 0}
+    body:
+      - "Several thousand people stand at Shoreditch Church when Mary Jane Kelly’s coffin leaves for the Catholic cemetery in Leytonstone. No relative has been found. Joseph Barnett and six women who knew her ride behind it."
+      - "Nobody was ever tried. Who killed these five, and whether it was one man, is not known. The murders made richer people look at the East End, and Flower and Dean Street was torn down between 1891 and 1894. In 1996 plaques were set for Polly Nichols and Catherine Eddowes, whose graves had been left unmarked."
+    facts: [["Murders in the police file, 1888 to 1891", "11"], ["Anyone tried", "Nobody"]]
+
+notes:
+  - "The words of friends and witnesses come from the inquests, as the Daily Telegraph printed them in 1888. Reporters shortened what was said, and spellings of names differ. Mary Ann Nichols’s letter and Mary Jane Kelly’s words to Lizzie Albrook are quoted from Wikipedia."
+  - "Five women are told of here because a police surgeon linked their deaths in November 1888, and most writers have followed him. It is an opinion, not a proof."
+  - "The men who were seen with the women are not drawn, since nobody knows who they were. The wounds are left out on purpose."
+  - "Many of these streets were rebuilt or renamed. Buck’s Row, Hanbury Street, Berner Street and Mitre Square are placed by today’s streets, and Dorset Street, Miller’s Court and the lodging-houses by descriptions, to within about 50 metres. The women’s ways between the places where they were seen are estimated."
+sources:
+  - {title: "Inquest on Mary Ann Nichols, The Daily Telegraph, September 1888 (Casebook)", url: "https://www.casebook.org/official_documents/inquests/inquest_nichols.html"}
+  - {title: "Inquest on Annie Chapman, The Daily Telegraph, September 1888 (Casebook)", url: "https://www.casebook.org/official_documents/inquests/inquest_chapman.html"}
+  - {title: "Inquest on Elizabeth Stride, The Daily Telegraph, October 1888 (Casebook)", url: "https://www.casebook.org/official_documents/inquests/inquest_stride.html"}
+  - {title: "Inquest on Catherine Eddowes, The Daily Telegraph, October 1888 (Casebook)", url: "https://www.casebook.org/official_documents/inquests/inquest_eddowes.html"}
+  - {title: "Inquest on Mary Jane Kelly, The Daily Telegraph, November 1888 (Casebook)", url: "https://www.casebook.org/official_documents/inquests/inquest_kelly.html"}
+  - {title: "The Daily Telegraph, 5 October 1888: the Vigilance Committee, letters (Casebook)", url: "https://www.casebook.org/press_reports/daily_telegraph/dt881005.html"}
+  - {title: "The Daily Telegraph, 9 October 1888: the funeral (Casebook)", url: "https://www.casebook.org/press_reports/daily_telegraph/dt881009.html"}
+  - {title: "The Daily Telegraph, 10 November 1888 (Casebook)", url: "https://www.casebook.org/press_reports/daily_telegraph/dt881110.html"}
+  - {title: "Wikipedia, Whitechapel murders", url: "https://en.wikipedia.org/wiki/Whitechapel_murders"}
+  - {title: "Wikipedia, Jack the Ripper", url: "https://en.wikipedia.org/wiki/Jack_the_Ripper"}
+  - {title: "Wikipedia, Mary Ann Nichols", url: "https://en.wikipedia.org/wiki/Mary_Ann_Nichols"}
+  - {title: "Wikipedia, Annie Chapman", url: "https://en.wikipedia.org/wiki/Annie_Chapman"}
+  - {title: "Wikipedia, Elizabeth Stride", url: "https://en.wikipedia.org/wiki/Elizabeth_Stride"}
+  - {title: "Wikipedia, Catherine Eddowes", url: "https://en.wikipedia.org/wiki/Catherine_Eddowes"}
+  - {title: "Wikipedia, Mary Jane Kelly", url: "https://en.wikipedia.org/wiki/Mary_Jane_Kelly"}
+  - {title: "Wikipedia, John Pizer", url: "https://en.wikipedia.org/wiki/John_Pizer"}
+  - {title: "Wikipedia, Whitechapel Vigilance Committee", url: "https://en.wikipedia.org/wiki/Whitechapel_Vigilance_Committee"}
+  - {title: "Wikipedia, Goulston Street graffito", url: "https://en.wikipedia.org/wiki/Goulston_Street_graffito"}
+  - {title: "Wikipedia, Dear Boss letter", url: "https://en.wikipedia.org/wiki/Dear_Boss_letter"}
+  - {title: "Wikipedia, Dorset Street (Spitalfields)", url: "https://en.wikipedia.org/wiki/Dorset_Street_(Spitalfields)"}
+  - {title: "Wikipedia, Flower and Dean Street", url: "https://en.wikipedia.org/wiki/Flower_and_Dean_Street"}

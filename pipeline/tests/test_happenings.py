@@ -87,9 +87,10 @@ def test_the_files_have_no_faults():
 def test_a_unit_keeps_its_state_and_a_view_carries_on(tmp_path, monkeypatch):
     track = [{"t": "-44-03-15T10:00", "at": [179.999, 0], "state": "routed"}, {"t": "-44-03-15T10:20", "at": [180.001, 0]}, {"t": "-44-03-15T10:40", "at": [180.002, 0], "state": "formed"}]
     second = {key: value for key, value in EVENT["moments"][1].items() if key != "view"}
-    [one], faults = made(tmp_path, monkeypatch, units=[{**EVENT["units"][0], "track": track, "commander": "host"}], moments=[EVENT["moments"][0], second])
+    first = {**EVENT["moments"][0], "city_year": -50}
+    [one], faults = made(tmp_path, monkeypatch, units=[{**EVENT["units"][0], "track": track, "commander": "host"}], moments=[first, second])
     assert faults == []
     out = happenings.written(one)
     assert [point.get("state", "formed") for point in out["units"][0]["track"]] == ["routed", "routed", "formed"]
     assert out["units"][0]["track"][1]["at"][0] == pytest.approx(-179.999)
-    assert out["moments"][1]["view"] == out["moments"][0]["view"]
+    assert out["moments"][1]["view"] == out["moments"][0]["view"] and out["moments"][1]["cityYear"] == -50

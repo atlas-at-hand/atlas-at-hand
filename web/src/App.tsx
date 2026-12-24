@@ -153,9 +153,6 @@ export function App() {
   const cityIndexes = useFiles<CityIndex>(citySets.map((set) => (set === citySet || searching ? dataUrl(state.release, set.index) : null)), failed);
   const loadedCities = cityIndexes.filter((city) => city !== null);
   const inCity = loadedCities.find(({ id }) => id === citySet?.id) ?? null;
-  const naming = state.layers.includes('names') ? inCity : null;
-  const named = useMemo(() => naming && cityNames(naming, state.year, landmark), [naming, state.year, landmark]);
-  const comparedNames = useMemo(() => (naming && state.compareYear !== null ? cityNames(naming, state.compareYear, landmark) : null), [naming, state.compareYear, landmark]);
   const story = state.layers.includes('wars') && warSet && state.story && isOfWars(state.story) ? state.story : null;
   const happeningSet = catalogue?.vectors?.find((set) => set.id === 'happenings' && state.layers.includes('happenings'));
   const fieldSet = catalogue?.vectors?.find((set) => set.id === 'battlefields');
@@ -163,6 +160,11 @@ export function App() {
   const { entries: happenings, happening } = useHappenings(state.release, happeningSet, played?.id ?? null, failed);
   // Its first moment is the one of the link. From then on the clock leads, and the link follows.
   const player = useMemo(() => happening && new Player(happening, store.get().story?.step ?? 0), [happening]);
+  // A story of a city's end begins with the city as it stood.
+  const cityYear = (played && player?.happening.moments[played.step ?? 0]?.cityYear) ?? state.year;
+  const naming = state.layers.includes('names') ? inCity : null;
+  const named = useMemo(() => naming && cityNames(naming, cityYear, landmark), [naming, cityYear, landmark]);
+  const comparedNames = useMemo(() => (naming && state.compareYear !== null ? cityNames(naming, state.compareYear, landmark) : null), [naming, state.compareYear, landmark]);
   useEffect(() => () => player?.pause(), [player]);
   const [actor, setActor] = useState<string | null>(null);
   // The happening whose ground, if it has one, lets the camera close.
@@ -219,7 +221,9 @@ export function App() {
   const namesFrom = catalogue?.vectors?.find((set) => set.layer === 'names')?.first_year ?? 0;
   const mapNames = useNameScene(timeline, names, namesFrom, regions.scene, regions.moment);
   const compareNames = useNameScene(timeline, names, namesFrom, compareRegions.scene, compareRegions.moment);
-  const roadSets = useMemo(() => roadsOf(catalogue, state.layers), [catalogue, state.layers]);
+  // The lines of the trade routes would lie over that of a ship under way.
+  const sailing = happening?.kind === 'voyage';
+  const roadSets = useMemo(() => roadsOf(catalogue, sailing ? state.layers.filter((layer) => layer !== 'routes') : state.layers), [catalogue, state.layers, sailing]);
   const roadIndexes = useRoads(state.release, roadSets, [state.year, state.compareYear], failed);
   const routes = useRoutes(state.release, roadSets, roadIndexes, failed);
   const [routeId, setRouteId] = useState<string | null>(null);
@@ -246,10 +250,10 @@ export function App() {
   }, [story, index, wars]);
 
   /** Show a place, given by its middle and its size in kilometres. */
-  const flyTo = useCallback(([lon, lat, width, height]: readonly [number, number, number, number]) => {
+  const flyTo = useCallback(([lon, lat, width, height]: readonly [number, number, number, number], atOnce = false) => {
     const fit = (view: Pick<View, 'viewport' | 'projection'>, covered = 0) =>
       fitBox(view.viewport, view.projection, { lon, lat }, width, height, covered);
-    if (!link.fly(fit)) store.setCamera(fit({ viewport: { width: 800, height: 600 }, projection: 'globe' }));
+    if (!link.fly(fit, atOnce)) store.setCamera(fit({ viewport: { width: 800, height: 600 }, projection: 'globe' }));
   }, [link]);
   /** Show a place that the search found, at the date on the map. */
   const showPlace = ({ kind, at: [lon, lat], zoom }: FoundPlace) => {
@@ -302,12 +306,12 @@ export function App() {
   };
   const showFoundLandmark = ({ city, landmark: found }: FoundLandmark) => (found ? showLandmark(city, found) : showWhole(CITIES.find(({ id }) => id === city)!));
   /** Fly to a moment of the happening on show. */
-  const lookAt = useCallback((moment: number) => {
+  const lookAt = useCallback((moment: number, atOnce = false) => {
     const shown = player?.happening.moments[moment]?.view;
     if (!shown) return;
     if (store.get().mode === 'text') return;
     const to = (view: Pick<View, 'viewport' | 'projection'>, covered = 0) => cameraFor(shown, view, covered);
-    if (!link.fly(to)) store.setCamera(to({ viewport: { width: 800, height: 600 }, projection: 'globe' }));
+    if (!link.fly(to, atOnce)) store.setCamera(to({ viewport: { width: 800, height: 600 }, projection: 'globe' }));
   }, [player, link]);
   const goToMoment = useCallback((moment: number) => {
     player?.goTo(moment);
@@ -365,13 +369,13 @@ export function App() {
   useEffect(() => {
     if (!placeless.current || !player || readyFor !== player.happening.id) return;
     placeless.current = false;
-    lookAt(player.moment);
+    lookAt(player.moment, true);
   }, [player, readyFor, lookAt]);
   useEffect(() => {
     const place = step?.view ?? (story?.kind === 'country' && onPage ? index?.countries[story.id] : null);
     if (!placeless.current || !place) return;
     placeless.current = false;
-    flyTo(place);
+    flyTo(place, true);
   }, [step, story, onPage, index, flyTo]);
 
   const peopleYears = vectors.filter((set) => set.layer === 'peoples').map((set) => set.first_year);
@@ -401,7 +405,7 @@ export function App() {
         // Close to a battlefield its own names count, and the state's would lie right over them.
         names={battlefield && state.camera.height < MIN_VIEW_HEIGHT ? null : second ? compareNames : mapNames}
         cityNames={second ? comparedNames : named}
-        city={nearestSet ? { id: nearestSet.id, url: dataUrl(state.release, nearestSet.index), year, landmark } : null}
+        city={nearestSet ? { id: nearestSet.id, url: dataUrl(state.release, nearestSet.index), year: second ? year : cityYear, landmark } : null}
         waiting={status === 'loading' || ((loading || roadsLoading || (story !== null && !onPage && war === null) || (played !== null && happening === null)) && vectorError === null)}
         link={link}
         onCameraChange={store.setCamera}

@@ -36,13 +36,13 @@ export class CameraLink {
 
   /**
    * Move smoothly to the camera that `to` gives for the maps' view, whose lowest `covered`
-   * pixels lie under the credits. False without a map on the page.
+   * pixels lie under the credits. A page that opens goes there at once. False without a map on the page.
    */
-  fly(to: (view: View, covered: number) => Camera): boolean {
+  fly(to: (view: View, covered: number) => Camera, atOnce = false): boolean {
     // One map moves, and the other follows it.
     const [map] = this.maps;
     const credits = map?.canvas.closest('.map-frame')?.querySelector<HTMLElement>('.credits');
-    map?.fly(to(map.view, credits?.offsetHeight ?? 0));
+    map?.fly(to(map.view, credits?.offsetHeight ?? 0), atOnce);
     return map !== undefined;
   }
 }

@@ -46,6 +46,7 @@ moments:                         # what the reader steps through, 6 to 15
     title: The murder
     view: {center: [12.4764, 41.8954], height: 300, tilt: 55, heading: -80}   # without one, that of the moment before
     body: ["One or two short paragraphs."]
+    city_year: -44               # optional: the year in which the 3D city stands, as 78 before Pompeii is buried. It holds until a later moment has another
     facts: [["Wounds", "23"]]
     doubt: "What no source tells, or where they disagree."
 notes: ["How we know what we know, and what is estimated."]
@@ -59,7 +60,9 @@ sources:
 - **Estimate, and say so.** Where no source gives the hour or the way, take a likely one and name it in `doubt` or in the notes.
 - **Short and plain.** Two to six sentences a moment, in the present tense, for a reader who knows nothing of it. No side is the hero.
 - **People, not only leaders.** Show what happened to those who had no say. Do not describe violence for its own sake.
-- **Take people off the map** (`state: gone`, `kind: leaves`) once nothing more is known of them.
+- **Take people off the map** (`state: gone`, `kind: leaves`) once nothing more is known of them. The dead stay where they fell, or on board their ship, and leave the map by themselves after a week.
+- **Give two points to whoever waits:** one when they come and one when they go. With one alone they creep towards the next place all the while.
+- **A voyage, or an event that goes farther than 50 km, shows its whole way:** a line behind the ship or coach and dots ahead. So give a point at each cape, strait and bend.
 - **Look at every moment** in the app. A crowd must stand in the square, and not on the roof beside it. `facing` turns it.
 
 ## The ground of a battle

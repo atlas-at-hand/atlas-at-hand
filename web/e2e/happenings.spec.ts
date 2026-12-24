@@ -39,6 +39,8 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
+// Without a graphics card each frame of the landscape takes seconds on CI, and the address follows once the map rests.
+const SOFTWARE = { timeout: 60_000 };
 const step = (page: Page) => new URL(page.url()).searchParams.get('step');
 
 test('a story opens from its city, plays, and closes again', async ({ page }) => {
@@ -87,15 +89,15 @@ test('a battle has its ground, and the camera goes back up from it', async ({ pa
   await page.route('**/battlefields/index.json', (route) => route.fulfill({ json: { 'a-battle': { center: ground.center, box: ground.box } } }));
   await page.route('**/battlefields/a-battle.json', (route) => route.fulfill({ json: ground }));
   await page.goto('/?r=gl-case&happening=a-battle&step=1');
-  await expect.poll(() => Number(new URL(page.url()).searchParams.get('h') ?? Infinity), { timeout: 20_000 }).toBeLessThan(3000);
+  await expect.poll(() => Number(new URL(page.url()).searchParams.get('h') ?? Infinity), SOFTWARE).toBeLessThan(3000);
   // The middle of the map is a wood, and the canvas holds it.
   const green = () => page.locator('canvas.ground').evaluate((canvas: HTMLCanvasElement) => {
     const [r, g, b, a] = canvas.getContext('2d')!.getImageData(canvas.width / 2 + 60, canvas.height / 2 + 60, 1, 1).data;
     return a! > 200 && g! > r! && g! > b!;
   });
-  await expect.poll(green, { timeout: 20_000 }).toBe(true);
+  await expect.poll(green, SOFTWARE).toBe(true);
   await page.getByTestId('happening').getByRole('button', { name: 'Back to the map' }).click();
-  await expect.poll(() => Number(new URL(page.url()).searchParams.get('h'))).toBeGreaterThanOrEqual(59_999);
+  await expect.poll(() => Number(new URL(page.url()).searchParams.get('h')), SOFTWARE).toBeGreaterThanOrEqual(59_999);
   expect(problems).toEqual([]);
 });
 
@@ -104,5 +106,5 @@ test('a link opens a story at its moment', async ({ page }) => {
   await page.goto('/?r=gl-case&happening=a-meeting&step=2');
   await expect(page.getByTestId('happening').getByRole('heading', { name: 'The meeting' })).toBeVisible();
   await expect(page.getByTestId('player').locator('.time')).toContainText('12:00');
-  await expect.poll(() => Number(new URL(page.url()).searchParams.get('h') ?? Infinity), { timeout: 20_000 }).toBeLessThan(1000);
+  await expect.poll(() => Number(new URL(page.url()).searchParams.get('h') ?? Infinity), SOFTWARE).toBeLessThan(1000);
 });

@@ -191,6 +191,8 @@ class Moment(Strict):
     title: Text
     # Without one the map stays where the moment before had it.
     view: View | None = None
+    # The year in which the 3D city stands, where the story's own shows what it left behind. It holds until a later moment has another.
+    city_year: int | None = None
     body: Annotated[list[Text], Field(min_length=1)]
     facts: list[tuple[Text, Text]] = []
     # What no source tells, or where they disagree.
@@ -338,7 +340,8 @@ def written(one: Happening) -> dict:
     since = day * DAY
     unit_point = lambda p, state: _some(m=p.t - since, at=p.at, facing=p.facing, width=p.frontage_m, depth=p.depth_m,
                                         state=None if state == "formed" else state, strength=p.strength, note=p.note, side=p.side)
-    views = list(itertools.accumulate((m.view for m in one.moments), lambda before, view: view or before, initial=one.view))[1:]
+    carried = lambda values, first: list(itertools.accumulate([first, *values], lambda before, value: before if value is None else value))[1:]
+    views = carried((m.view for m in one.moments), one.view)
     return {
         **entry(one), "day": day, "from": one.start - since, "until": one.end - since, "clock": one.clock, "view": _view(one.view),
         "sides": [{"id": s.id, "name": s.name, "ink": s.ink} for s in one.sides],
@@ -352,7 +355,8 @@ def written(one: Happening) -> dict:
             "events": [_some(m=e.t - since, kind=e.kind, text=e.text, at=e.at) for e in p.events],
         } for p in one.people],
         "places": [_some(name=p.name, at=p.at, text=p.text) for p in one.places],
-        "moments": [_some(m=m.t - since, title=m.title, view=_view(view), body=m.body, facts=m.facts, doubt=m.doubt) for m, view in zip(one.moments, views)],
+        "moments": [_some(m=m.t - since, title=m.title, view=_view(view), cityYear=year, body=m.body, facts=m.facts, doubt=m.doubt)
+                    for m, view, year in zip(one.moments, views, carried((m.city_year for m in one.moments), None))],
         "notes": one.notes, "sources": [_some(title=s.title, url=s.url) for s in one.sources],
     }
 

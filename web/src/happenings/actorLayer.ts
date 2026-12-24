@@ -4,7 +4,7 @@
 import type { GlobeMap } from '../gl/map';
 import { metresPerPixel, pixelRatio, type Place, projector, type View } from '../gl/view';
 import { INKS } from '../wars/looks';
-import { type Person, personAt, pointAt, type Standing, type Unit, unitAt, wayOf } from './happenings';
+import { goesFar, type Person, personAt, pointAt, type Standing, type Unit, unitAt, wayOf } from './happenings';
 import type { Player } from './player';
 
 type Spot = { x: number; y: number };
@@ -149,8 +149,10 @@ export class ActorLayer {
       const spot = standing && spotOf(standing.at);
       if (standing && spot && inside(spot)) this.blocks.push(this.placed(unit, standing, spot, at, metresPerPixel(view)));
     }
-    if (happening.kind === 'voyage') this.voyage(spotOf, metresPerPixel(view));
-    else for (const block of this.blocks) this.trail(block, spotOf);
+    // A battle has too many units for their whole ways.
+    const far = new Set(happening.kind === 'voyage' ? happening.units : happening.kind === 'event' ? happening.units.filter(({ track }) => goesFar(track)) : []);
+    for (const block of this.blocks) if (!far.has(block.unit)) this.trail(block, spotOf);
+    this.voyage(far, spotOf, metresPerPixel(view));
     // Those further back first.
     for (const block of [...this.blocks].sort((a, b) => a.spot.y - b.spot.y)) this.unit(block, metresPerPixel(view));
     this.placePeople(spotOf, inside, { width, height });
@@ -178,19 +180,23 @@ export class ActorLayer {
     return { unit, standing, spot, right: towards(standing.facing + 90), ahead: towards(standing.facing), half, ink: this.ink(standing.side) };
   }
 
-  /** The whole way of each ship: a line behind it, and dots ahead. */
-  private voyage(spotOf: (at: readonly [number, number]) => Spot | null, perPixel: number): void {
+  /** The whole way of each ship or coach: a line behind it, and dots ahead. */
+  private voyage(units: Iterable<Unit>, spotOf: (at: readonly [number, number]) => Spot | null, perPixel: number): void {
     const { context } = this;
-    const { happening, minute } = this.player;
-    for (const unit of happening.units) {
+    const { minute } = this.player;
+    for (const unit of units) {
       if (!this.ways.has(unit.id)) this.ways.set(unit.id, wayOf(unit.track));
       const way = this.ways.get(unit.id)!;
       const now = unitAt(unit, minute);
       const here = now ? [spotOf(now.at)] : [];
       const passed = way.filter(({ m }) => m <= minute).map(({ at }) => spotOf(at));
       const ahead = way.filter(({ m }) => m > minute).map(({ at }) => spotOf(at));
-      context.strokeStyle = this.ink(now?.side ?? unit.side);
-      for (const [spots, alpha, wide, dash] of [[[...here, ...ahead], 0.55, 1.4, [1, 5]], [[...passed, ...here], 0.85, 2.4, []]] as const) {
+      const [ink, edge] = [this.ink(now?.side ?? unit.side), '#fff'];
+      // A light edge, since the deep sea is as dark as the inks.
+      for (const [spots, colour, alpha, wide, dash] of [
+        [[...here, ...ahead], edge, 0.6, 1.6, [1, 5]], [[...passed, ...here], edge, 0.75, 4.6, []], [[...passed, ...here], ink, 1, 2.4, []],
+      ] as const) {
+        context.strokeStyle = colour;
         context.globalAlpha = alpha;
         context.lineWidth = wide;
         context.setLineDash([...dash]);
