@@ -32,10 +32,12 @@ SOURCE_ID = "happenings"
 CONTENT = REPO / "content" / "happenings"
 WARS = REPO / "world-at-war" / "content" / "wars"
 COMMANDERS = REPO / "world-at-war" / "content" / "commanders"
+# In a story with `streets`, the ways between the points of its tracks. happening_ways.py finds them.
+WAYS = "ways"
 
 METHOD = (
-    "Written by hand from the works that each story names. Positions between the moments that sources tell of are drawn in on "
-    "straight lines, and hours that no source gives are estimated. Where accounts disagree, the text says so."
+    "Written by hand from the works that each story names. Between the places that sources tell of, people and units are drawn "
+    "on straight lines, or in some cities on the shortest way along the streets of their year. Hours that no source gives are estimated. Where accounts disagree, the text says so."
 )
 UNCERTAINTY = "Times and places between the known moments are a sketch. Each story's notes say how well it is known."
 ATTRIBUTION = "Battles, events and voyages by Atlas at hand (CC BY-SA 4.0)"
@@ -238,6 +240,9 @@ class Happening(Strict):
     units: list[Unit] = []
     people: list[Person] = []
     places: list[Place] = []
+    # Whether its people keep to the streets of its city, and the yards and alleys that the city lacks, as lines.
+    streets: bool = False
+    passages: list[Annotated[list[Point], Field(min_length=2)]] = []
     moments: Annotated[list[Moment], Field(min_length=2)]
     notes: list[Text] = []
     sources: list[Source]
@@ -264,9 +269,37 @@ class Happening(Strict):
             wrong.append("the moments are not in the order of time")
         if times[0] < self.start or times[-1] > self.end:
             wrong.append("a moment lies outside the start and the end")
+        if self.streets and self.city is None:
+            wrong.append("streets are those of a city")
         if wrong:
             raise ValueError("; ".join(sorted(wrong)))
         return self
+
+
+def ways_of(a: Point, b: Point) -> str:
+    """The name of the way between two points."""
+    return f"{a[0]},{a[1]}>{b[0]},{b[1]}"
+
+
+def stretches(one: Happening) -> list[tuple[Point, Point, list[tuple[str, int, str]]]]:
+    """Every stretch between two places of a track, once, with who goes it, in how many minutes and from when.
+
+    Not those of people who have left the map in the meantime.
+    """
+    found: dict[str, tuple[Point, Point, list]] = {}
+    for who in [*one.units, *one.people]:
+        left = [event.t for event in who.events if event.kind == "leaves"] if isinstance(who, Person) else []
+        for p, q in zip(who.track, who.track[1:]):
+            if p.at is not None and q.at is not None and p.at != q.at and not any(p.t <= t < q.t for t in left):
+                (_, month, day), minute = date_of(p.t // DAY), p.t % DAY
+                found.setdefault(ways_of(p.at, q.at), (p.at, q.at, []))[2].append((who.id, q.t - p.t, f"{month:02}-{day:02}T{minute // 60:02}:{minute % 60:02}"))
+    return list(found.values())
+
+
+def ways(one: Happening) -> dict[str, list[Point]]:
+    """The points between the two ends of each stretch, for a story whose people keep to the streets."""
+    path = CONTENT / WAYS / f"{one.id}.json"
+    return json.loads(path.read_text()) if one.streets and path.exists() else {}
 
 
 def read(path: Path) -> tuple[Happening | None, list[str]]:
@@ -302,6 +335,8 @@ def strangers(one: Happening) -> list[str]:
         if one.step is not None and one.step > steps:
             faults.append(f"{one.id}: World at War has no step {one.step} of {one.war}")
     faults += ahead_of_time(one)
+    known = ways(one) if one.streets else {}
+    faults += [f"{one.id}: {who} has no way for {ways_of(a, b)} yet: run atlas.derivations.happening_ways" for a, b, [(who, *_), *_] in stretches(one) if one.streets and ways_of(a, b) not in known]
     faults += [f"{one.id}: World at War has no commander {id}" for id in commanders(one) if not (COMMANDERS / f"{id}.yaml").exists()]
     return faults
 
@@ -371,7 +406,10 @@ def written(one: Happening) -> dict:
     """A happening as the map reads it."""
     day = one.start // DAY
     since = day * DAY
-    unit_point = lambda p, state: _some(m=p.t - since, at=p.at, facing=p.facing, width=p.frontage_m, depth=p.depth_m,
+    known = ways(one)
+    # The way that leads on from a point of a track to the next.
+    onward = lambda track: [known.get(ways_of(p.at, q.at)) if p.at and q and q.at else None for p, q in zip(track, [*track[1:], None])]
+    unit_point = lambda p, state, way: _some(m=p.t - since, at=p.at, way=way, facing=p.facing, width=p.frontage_m, depth=p.depth_m,
                                         state=None if state == "formed" else state, strength=p.strength, note=p.note, side=p.side)
     carried = lambda values, first: list(itertools.accumulate([first, *values], lambda before, value: before if value is None else value))[1:]
     views = carried((m.view for m in one.moments), one.view)
@@ -380,11 +418,11 @@ def written(one: Happening) -> dict:
         "sides": [{"id": s.id, "name": s.name, "ink": s.ink} for s in one.sides],
         "units": [{
             **_some(id=u.id, side=u.side, name=u.name, short=u.short, type=u.type, echelon=u.echelon, strength=u.strength, commander=u.commander, later=u.later),
-            "looks": TYPES[u.type][0], "size": TYPES[u.type][1:], **({} if u.named else {"named": False}), "track": [unit_point(p, state) for p, state in zip(u.track, _states(u.track))],
+            "looks": TYPES[u.type][0], "size": TYPES[u.type][1:], **({} if u.named else {"named": False}), "track": [unit_point(p, state, way) for p, state, way in zip(u.track, _states(u.track), onward(u.track))],
         } for u in one.units],
         "people": [{
             **_some(id=p.id, side=p.side, name=p.name, role=p.role, commander=p.commander, later=p.later),
-            "track": [_some(m=q.t - since, at=q.at, **{"with": q.with_}, note=q.note) for q in p.track],
+            "track": [_some(m=q.t - since, at=q.at, way=way, **{"with": q.with_}, note=q.note) for q, way in zip(p.track, onward(p.track))],
             "events": [_some(m=e.t - since, kind=e.kind, text=e.text, at=e.at) for e in p.events],
         } for p in one.people],
         "places": [_some(name=p.name, at=p.at, text=p.text) for p in one.places],

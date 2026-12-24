@@ -2,6 +2,7 @@ id: whitechapel-murders-1888
 name: The Whitechapel murders
 kind: event
 city: london
+streets: true
 summary: >-
   Between August and November 1888 five women are killed within a mile of each other in the poorest part of London. Newspapers give the
   unknown killer a name, Jack the Ripper, and he is never found. This is the story of Mary Ann Nichols, Annie Chapman, Elizabeth Stride,
@@ -19,18 +20,64 @@ places:
   - {name: Flower and Dean Street, at: [-0.07270, 51.51790], text: "A street of cheap lodging-houses. Three of the five women slept here. It has since been torn down."}
   - {name: Dorset Street, at: [-0.07504, 51.51876], text: "Lodging-houses on both sides. Annie Chapman and Mary Jane Kelly lived here. The street is gone."}
   - {name: Buck’s Row, at: [-0.06020, 51.52000], text: "Now Durward Street."}
+  - {name: Winthrop Street, at: [-0.05930, 51.51985], text: "A slaughterhouse stood here. The street is gone."}
+  - {name: Commercial Street police station, at: [-0.07615, 51.52200], text: "The building still stands."}
+  - {name: Leman Street police station, at: [-0.07047, 51.51365]}
+  - {name: Bishopsgate police station, at: [-0.07952, 51.51751], text: "One of the City’s own stations."}
   - {name: 29 Hanbury Street, at: [-0.07310, 51.52045], text: "The house stood on the north side. A brewery was later built over it."}
   - {name: Berner Street, at: [-0.06570, 51.51370], text: "Now Henriques Street. A school stands where the club and its yard were."}
   - {name: Mitre Square, at: [-0.07787, 51.51384], text: "The only one of the five places inside the old City of London, which has its own police."}
   - {name: Goulston Street, at: [-0.07504, 51.51653], text: "A stairway in a block of flats, where a piece of cloth and some chalk writing were found."}
 
+# Yards, courts and alleys that the 3D city lacks, and ends of streets that are gone.
+passages:
+  - [[-0.06500, 51.51970], [-0.06360, 51.51970]]                                                   # the east end of Hanbury Street
+  - [[-0.07565, 51.51869], [-0.07560, 51.51880], [-0.07568, 51.51904]]                             # the court from Dorset Street to Brushfield Street
+  - [[-0.07310, 51.52031], [-0.07310, 51.52056]]                                                   # the passage through 29 Hanbury Street
+  - [[-0.07322, 51.52031], [-0.07322, 51.52058]]                                                   # and through number 27
+  - [[-0.06549, 51.51370], [-0.06584, 51.51373]]                                                   # the yard beside the club
+  - [[-0.06541, 51.51300], [-0.06530, 51.51262]]                                                   # the south end of Berner Street
+  - [[-0.06420, 51.51358], [-0.06349, 51.51363], [-0.06360, 51.51474]]                             # Fairclough Street and Grove Street
+  - [[-0.07748, 51.51410], [-0.07779, 51.51386], [-0.07795, 51.51376], [-0.07815, 51.51362]]       # Church Passage and Mitre Square
+  - [[-0.07795, 51.51376], [-0.07794, 51.51396]]
+  - [[-0.07910, 51.51402], [-0.07869, 51.51418], [-0.07850, 51.51417], [-0.07822, 51.51444]]       # King Street and St James’s Place
+  - [[-0.07952, 51.51751], [-0.08020, 51.51770]]                                                   # out of Bishopsgate station
+  - [[-0.07489, 51.51873], [-0.07496, 51.51887], [-0.07507, 51.51906]]                             # Miller’s Court
+
 units:
+  - id: slaughtermen
+    side: neighbours
+    name: Tomkins, Mumford and Britten
+    short: Three slaughtermen
+    type: crowd
+    strength: 3
+    track:
+      - {t: 1888-08-30T21:00, at: [-0.05930, 51.51998], frontage_m: 5, depth_m: 3, note: "They work in the slaughterhouse in Winthrop Street. The gates are open."}
+      - {t: 1888-08-31T04:16, at: [-0.05930, 51.51998], frontage_m: 5, depth_m: 3, note: "Constable Thain comes for his cape, and tells them of the murder."}
+      - {t: 1888-08-31T04:19, at: [-0.06008, 51.52014], frontage_m: 5, depth_m: 3, note: "They stand in Buck’s Row until the body is taken away."}
+      - {t: 1888-08-31T04:42, at: [-0.06008, 51.52014], frontage_m: 5, depth_m: 3, state: gone}
   - id: jury
     side: authorities
     name: The inquest
     type: crowd
     track:
-      - {t: 1888-09-01T10:00, at: [-0.06060, 51.51925], frontage_m: 14, depth_m: 12, note: "Coroner, jury, witnesses and reporters, in the Working Lads’ Institute on Whitechapel Road. Its exact place is estimated."}
+      - {t: 1888-09-01T10:00, at: [-0.06060, 51.51925], frontage_m: 14, depth_m: 12, note: "Coroner, jury, witnesses and reporters, in the Working Lads’ Institute on Whitechapel Road. Its exact place and the hours of the sessions are estimated."}
+      - {t: 1888-09-01T17:00, at: [-0.06060, 51.51925], frontage_m: 14, depth_m: 12, state: gone}
+      - {t: 1888-09-03T10:00, at: [-0.06060, 51.51925], frontage_m: 14, depth_m: 12, state: formed}
+      - {t: 1888-09-03T17:00, at: [-0.06060, 51.51925], frontage_m: 14, depth_m: 12, state: gone}
+      - {t: 1888-09-10T10:00, at: [-0.06060, 51.51925], frontage_m: 14, depth_m: 12, state: formed}
+      - {t: 1888-09-10T17:00, at: [-0.06060, 51.51925], frontage_m: 14, depth_m: 12, state: gone}
+      - {t: 1888-09-12T10:00, at: [-0.06060, 51.51925], frontage_m: 14, depth_m: 12, state: formed}
+      - {t: 1888-09-12T17:00, at: [-0.06060, 51.51925], frontage_m: 14, depth_m: 12, state: gone}
+      - {t: 1888-09-13T10:00, at: [-0.06060, 51.51925], frontage_m: 14, depth_m: 12, state: formed}
+      - {t: 1888-09-13T17:00, at: [-0.06060, 51.51925], frontage_m: 14, depth_m: 12, state: gone}
+      - {t: 1888-09-17T10:00, at: [-0.06060, 51.51925], frontage_m: 14, depth_m: 12, state: formed}
+      - {t: 1888-09-17T17:00, at: [-0.06060, 51.51925], frontage_m: 14, depth_m: 12, state: gone}
+      - {t: 1888-09-19T10:00, at: [-0.06060, 51.51925], frontage_m: 14, depth_m: 12, state: formed}
+      - {t: 1888-09-19T17:00, at: [-0.06060, 51.51925], frontage_m: 14, depth_m: 12, state: gone}
+      - {t: 1888-09-22T10:00, at: [-0.06060, 51.51925], frontage_m: 14, depth_m: 12, state: formed}
+      - {t: 1888-09-22T17:00, at: [-0.06060, 51.51925], frontage_m: 14, depth_m: 12, state: gone}
+      - {t: 1888-09-26T10:00, at: [-0.06060, 51.51925], frontage_m: 14, depth_m: 12, state: formed}
       - {t: 1888-09-26T17:00, at: [-0.06060, 51.51925], frontage_m: 14, depth_m: 12, state: gone}
   - id: patrol
     side: public
@@ -38,12 +85,19 @@ units:
     type: crowd
     strength: 12
     track:
-      - {t: 1888-09-29T23:50, at: [-0.05626, 51.51993], frontage_m: 8, depth_m: 8, state: moving, note: "About a dozen unemployed men, with a whistle, a stick and rubber shoes. The way shown is an example."}
-      - {t: 1888-09-30T00:10, at: [-0.06250, 51.51830], frontage_m: 8, depth_m: 8, state: moving}
-      - {t: 1888-09-30T00:35, at: [-0.06924, 51.51640], frontage_m: 8, depth_m: 8, state: moving}
-      - {t: 1888-09-30T01:00, at: [-0.07180, 51.51900], frontage_m: 8, depth_m: 8, state: moving}
-      - {t: 1888-09-30T01:30, at: [-0.07446, 51.52019], frontage_m: 8, depth_m: 8, state: moving}
-      - {t: 1888-09-30T04:30, at: [-0.05626, 51.51993], frontage_m: 8, depth_m: 8, state: gone}
+      - {t: 1888-09-29T23:50, at: [-0.05626, 51.51993], frontage_m: 5, depth_m: 8, state: moving, note: "About a dozen unemployed men, with a whistle, a stick and rubber shoes. The way shown is an example."}
+      - {t: 1888-09-29T23:59, at: [-0.06300, 51.51860], frontage_m: 5, depth_m: 8, state: moving}
+      - {t: 1888-09-30T00:13, at: [-0.07190, 51.52030], frontage_m: 5, depth_m: 8, state: moving}
+      - {t: 1888-09-30T00:20, at: [-0.07560, 51.51869], frontage_m: 5, depth_m: 8, state: moving}
+      - {t: 1888-09-30T00:26, at: [-0.07220, 51.51806], frontage_m: 5, depth_m: 8, state: moving}
+      - {t: 1888-09-30T00:33, at: [-0.07010, 51.51660], frontage_m: 5, depth_m: 8, state: moving}
+      - {t: 1888-09-30T00:44, at: [-0.06300, 51.51860], frontage_m: 5, depth_m: 8, state: moving}
+      - {t: 1888-09-30T00:58, at: [-0.07190, 51.52030], frontage_m: 5, depth_m: 8, state: moving}
+      - {t: 1888-09-30T01:05, at: [-0.07560, 51.51869], frontage_m: 5, depth_m: 8, state: moving}
+      - {t: 1888-09-30T01:11, at: [-0.07220, 51.51806], frontage_m: 5, depth_m: 8, state: moving}
+      - {t: 1888-09-30T01:18, at: [-0.07010, 51.51660], frontage_m: 5, depth_m: 8, state: moving}
+      - {t: 1888-09-30T01:29, at: [-0.06300, 51.51860], frontage_m: 5, depth_m: 8, state: moving}
+      - {t: 1888-09-30T01:38, at: [-0.05626, 51.51993], frontage_m: 5, depth_m: 8, state: gone}
   - id: club
     side: neighbours
     name: Members of the workers’ club
@@ -53,6 +107,17 @@ units:
       - {t: 1888-09-29T21:00, at: [-0.06582, 51.51378], frontage_m: 10, depth_m: 10, note: "First a debate, then songs. Most speak Russian or Yiddish."}
       - {t: 1888-09-30T01:03, at: [-0.06572, 51.51370], frontage_m: 12, depth_m: 8, note: "They come out with a candle. Two groups run for the police."}
       - {t: 1888-09-30T05:00, at: [-0.06572, 51.51370], frontage_m: 12, depth_m: 8, state: gone}
+  - id: clubmen
+    side: neighbours
+    name: Joseph Lawende and two friends
+    short: Lawende and friends
+    type: crowd
+    strength: 3
+    track:
+      - {t: 1888-09-29T23:00, at: [-0.07735, 51.51425], frontage_m: 4, depth_m: 2, note: "They sit in the Imperial Club in Duke Street because it rains."}
+      - {t: 1888-09-30T01:34, at: [-0.07735, 51.51425], frontage_m: 4, depth_m: 2, note: "They leave the club."}
+      - {t: 1888-09-30T01:35, at: [-0.07738, 51.51410], frontage_m: 4, depth_m: 2, note: "They pass a man and a woman at the corner of Church Passage. She has her hand on his chest. Lawende later knows her by her clothes, and is the only one who can describe the man."}
+      - {t: 1888-09-30T01:39, at: [-0.07560, 51.51410], frontage_m: 4, depth_m: 2, state: gone}
   - id: golden-lane
     side: public
     name: Mourners in Golden Lane
@@ -60,7 +125,7 @@ units:
     track:
       - {t: 1888-10-08T12:45, at: [-0.09427, 51.52147], frontage_m: 14, depth_m: 120, note: "People fill the street, the windows and the roofs. The spot in the lane is estimated."}
       - {t: 1888-10-08T13:35, at: [-0.09427, 51.52147], frontage_m: 14, depth_m: 120, state: moving, note: "Thousands follow the hearse, nearly into Whitechapel."}
-      - {t: 1888-10-08T13:55, at: [-0.09400, 51.52350], frontage_m: 14, depth_m: 120, state: gone}
+      - {t: 1888-10-08T13:45, at: [-0.09400, 51.52350], frontage_m: 14, depth_m: 120, state: gone}
   - id: dorset-crowd
     side: public
     name: The crowd in Dorset Street
@@ -78,139 +143,191 @@ units:
       - {t: 1888-11-19T14:00, at: [-0.07755, 51.52660], frontage_m: 60, depth_m: 40, state: gone}
 
 people:
+  # The night of 31 August, in Buck’s Row.
   - id: nichols
     name: Mary Ann Nichols
     role: Called Polly. A smith’s daughter and mother of five, 43 years old
     side: women
     track:
       - {t: 1888-08-30T23:00, at: [-0.06726, 51.51717], note: "Seen walking in Whitechapel Road."}
-      - {t: 1888-08-30T23:20, at: [-0.06950, 51.51635]}
-      - {t: 1888-08-30T23:40, at: [-0.07180, 51.51870], note: "In a pub in Brick Lane."}
+      - {t: 1888-08-30T23:09, at: [-0.07180, 51.51870], note: "In a pub in Brick Lane."}
       - {t: 1888-08-31T00:30, at: [-0.07180, 51.51870]}
+      - {t: 1888-08-31T00:35, at: [-0.07270, 51.51790]}
       - {t: 1888-08-31T01:20, at: [-0.07270, 51.51790], note: "In the kitchen of the lodging-house."}
       - {t: 1888-08-31T02:10, at: [-0.07270, 51.51790], note: "Sent out, because she does not have fourpence."}
-      - {t: 1888-08-31T02:18, at: [-0.07140, 51.51770]}
+      - {t: 1888-08-31T02:20, at: [-0.07006, 51.51669]}
       - {t: 1888-08-31T02:30, at: [-0.07006, 51.51669], note: "She meets Emily Holland."}
-      - {t: 1888-08-31T02:37, at: [-0.07006, 51.51669]}
-      - {t: 1888-08-31T02:41, at: [-0.06950, 51.51625], note: "She walks east along Whitechapel Road, alone. Nobody is known to have seen her after this, so her way from here is a guess."}
-      - {t: 1888-08-31T02:52, at: [-0.06726, 51.51717]}
-      - {t: 1888-08-31T03:08, at: [-0.06260, 51.51825]}
-      - {t: 1888-08-31T03:14, at: [-0.06300, 51.51920]}
-      - {t: 1888-08-31T03:22, at: [-0.06020, 51.52000]}
+      - {t: 1888-08-31T02:37, at: [-0.07006, 51.51669], note: "She walks east along Whitechapel Road, alone. Nobody is known to have seen her after this, so her way from here is a guess."}
+      - {t: 1888-08-31T02:49, at: [-0.06300, 51.51840]}
+      - {t: 1888-08-31T03:17, at: [-0.06300, 51.51840]}
+      - {t: 1888-08-31T03:24, at: [-0.06020, 51.52000]}
     events:
-      - {t: 1888-08-31T03:30, kind: killed, text: "Killed here, some time between three and twenty to four."}
+      - {t: 1888-08-31T03:30, kind: killed, text: "Killed here, some time between a quarter past three and twenty to four."}
       - {t: 1888-08-31T04:40, kind: leaves, text: "Taken to the mortuary."}
       - {t: 1888-09-06T14:00, kind: action, text: "She is buried. Her father, her husband and three of her children come."}
+  - id: holland
+    name: Emily Holland
+    role: She shared a lodging with Polly Nichols
+    side: neighbours
+    track:
+      - {t: 1888-08-31T02:26, at: [-0.06830, 51.51700]}
+      - {t: 1888-08-31T02:30, at: [-0.07012, 51.51672]}
+      - {t: 1888-08-31T02:37, at: [-0.07012, 51.51672]}
+      - {t: 1888-08-31T02:42, at: [-0.07341, 51.51753]}
+    events:
+      - {t: 1888-08-31T02:43, kind: leaves, text: "She goes back to the lodging-house."}
+      - {t: 1888-08-31T15:00, kind: action, text: "At the mortuary she recognises the dead woman as Polly Nichols. The hour is an estimate."}
+  - id: neil
+    name: John Neil
+    role: Police constable 97J, whose round goes through Buck’s Row
+    side: authorities
+    later: "He is a witness at the inquest. “I was never far away from the spot,” he says."
+    track:
+      - {t: 1888-08-31T02:24, at: [-0.05800, 51.51945]}
+      - {t: 1888-08-31T02:36, at: [-0.06300, 51.51840]}
+      - {t: 1888-08-31T02:45, at: [-0.06030, 51.52007]}
+      - {t: 1888-08-31T02:54, at: [-0.05800, 51.51945]}
+      - {t: 1888-08-31T03:06, at: [-0.06300, 51.51840]}
+      - {t: 1888-08-31T03:15, at: [-0.06030, 51.52007], note: "He goes through Buck’s Row and sees nobody. The slaughtermen near by are at work."}
+      - {t: 1888-08-31T03:24, at: [-0.05800, 51.51945]}
+      - {t: 1888-08-31T03:36, at: [-0.06300, 51.51840]}
+      - {t: 1888-08-31T03:41, at: [-0.06125, 51.51895]}
+      - {t: 1888-08-31T03:45, at: [-0.06022, 51.52008], note: "“There was not a soul about.” By the light of his lamp he finds the woman, and sees that her throat is cut."}
+      - {t: 1888-08-31T04:42, at: [-0.06022, 51.52008], note: "He and two others take her to the mortuary on a handcart."}
+      - {t: 1888-08-31T04:52, at: [-0.06550, 51.51865]}
+    events:
+      - {t: 1888-08-31T05:30, kind: leaves}
+  - id: thain
+    name: John Thain
+    role: Police constable, whose round passes the end of Buck’s Row
+    side: authorities
+    later: "He is a witness at the inquest."
+    track:
+      - {t: 1888-08-31T02:26, at: [-0.06035, 51.52390]}
+      - {t: 1888-08-31T02:41, at: [-0.05800, 51.51945]}
+      - {t: 1888-08-31T02:45, at: [-0.05862, 51.52043]}
+      - {t: 1888-08-31T02:56, at: [-0.06035, 51.52390]}
+      - {t: 1888-08-31T03:11, at: [-0.05800, 51.51945]}
+      - {t: 1888-08-31T03:15, at: [-0.05862, 51.52043], note: "He passes the end of Buck’s Row, as he does every thirty minutes."}
+      - {t: 1888-08-31T03:26, at: [-0.06035, 51.52390]}
+      - {t: 1888-08-31T03:41, at: [-0.05800, 51.51945]}
+      - {t: 1888-08-31T03:45, at: [-0.05862, 51.52043], note: "He sees Neil’s lamp flash."}
+      - {t: 1888-08-31T03:47, at: [-0.06012, 51.52011], note: "Neil sends him for the doctor."}
+      - {t: 1888-08-31T03:48, at: [-0.06012, 51.52011]}
+      - {t: 1888-08-31T03:53, at: [-0.06250, 51.51832], note: "He wakes Dr Llewellyn, whose house is in Whitechapel Road."}
+      - {t: 1888-08-31T03:56, at: [-0.06250, 51.51832]}
+      - {t: 1888-08-31T04:01, at: [-0.06012, 51.52011]}
+      - {t: 1888-08-31T04:13, at: [-0.06012, 51.52011]}
+      - {t: 1888-08-31T04:16, at: [-0.05935, 51.52005], note: "He fetches his cape from the slaughterhouse. Another constable had left it there."}
+      - {t: 1888-08-31T04:19, at: [-0.06012, 51.52011]}
+      - {t: 1888-08-31T06:00, at: [-0.06012, 51.52011]}
+    events:
+      - {t: 1888-08-31T06:00, kind: leaves, text: "He has searched the wharf opposite and the railway lines, and found nothing."}
+  - id: cross
+    name: Charles Cross
+    role: A carman on his way to work
+    side: neighbours
+    track:
+      - {t: 1888-08-31T03:33, at: [-0.05990, 51.52210], note: "On his way to Pickford’s, where he has worked for more than twenty years."}
+      - {t: 1888-08-31T03:39, at: [-0.06017, 51.52010], note: "He sees something by a gate and takes it for a tarpaulin. It is a woman."}
+      - {t: 1888-08-31T03:42, at: [-0.06017, 51.52010]}
+      - {t: 1888-08-31T03:46, at: [-0.06358, 51.51966], note: "He and Paul tell Constable Mizen. “For my part I think she is dead.”"}
+      - {t: 1888-08-31T03:47, at: [-0.06358, 51.51966]}
+      - {t: 1888-08-31T03:55, at: [-0.07190, 51.52030]}
+      - {t: 1888-08-31T04:04, at: [-0.07900, 51.51900]}
+    events:
+      - {t: 1888-08-31T04:04, kind: leaves, text: "He is late for work."}
+  - id: paul
+    name: Robert Paul
+    role: A carman on his way to work
+    side: neighbours
+    track:
+      - {t: 1888-08-31T03:36, at: [-0.05920, 51.52115]}
+      - {t: 1888-08-31T03:40, at: [-0.06005, 51.52014], note: "Cross touches his shoulder: “Come and look over here.” Paul thinks that she may still be breathing."}
+      - {t: 1888-08-31T03:42, at: [-0.06005, 51.52014]}
+      - {t: 1888-08-31T03:46, at: [-0.06352, 51.51968]}
+      - {t: 1888-08-31T03:47, at: [-0.06352, 51.51968]}
+      - {t: 1888-08-31T03:55, at: [-0.07180, 51.52030]}
+    events:
+      - {t: 1888-08-31T03:56, kind: leaves, text: "He goes in to work, off Hanbury Street."}
+  - id: mizen
+    name: Jonas Mizen
+    role: Police constable in Hanbury Street
+    side: authorities
+    later: "He is a witness at the inquest."
+    track:
+      - {t: 1888-08-31T03:10, at: [-0.06360, 51.51972]}
+      - {t: 1888-08-31T03:22, at: [-0.06920, 51.52000]}
+      - {t: 1888-08-31T03:34, at: [-0.06900, 51.51760]}
+      - {t: 1888-08-31T03:45, at: [-0.06360, 51.51972], note: "At the corner of Baker’s Row two carmen speak to him. “All right,” he says."}
+      - {t: 1888-08-31T03:48, at: [-0.06360, 51.51972]}
+      - {t: 1888-08-31T03:52, at: [-0.06030, 51.52007], note: "Neil sends him for the ambulance, a handcart. Where he fetches it is not told."}
+      - {t: 1888-08-31T03:53, at: [-0.06030, 51.52007]}
+      - {t: 1888-08-31T04:02, at: [-0.06035, 51.52390]}
+      - {t: 1888-08-31T04:08, at: [-0.06035, 51.52390]}
+      - {t: 1888-08-31T04:20, at: [-0.06030, 51.52007], note: "He is back with the handcart."}
+      - {t: 1888-08-31T04:42, at: [-0.06030, 51.52007]}
+      - {t: 1888-08-31T04:52, at: [-0.06555, 51.51862]}
+    events:
+      - {t: 1888-08-31T05:00, kind: leaves}
+  - id: mulshaw
+    name: Alfred Mulshaw
+    role: Night watchman in Winthrop Street
+    side: neighbours
+    later: "He tells the inquest that he heard nothing, and that he sometimes dozes."
+    track:
+      - {t: 1888-08-30T21:00, at: [-0.06062, 51.51966], note: "He watches for thirteen hours, for three shillings. Where in the street he sits is estimated."}
+      - {t: 1888-08-31T05:55, at: [-0.06062, 51.51966]}
+    events:
+      - {t: 1888-08-31T05:55, kind: leaves}
+  - id: llewellyn
+    name: Dr Llewellyn
+    role: A surgeon in Whitechapel Road
+    side: authorities
+    later: "He is a witness at the inquest."
+    track:
+      - {t: 1888-08-31T03:53, at: [-0.06250, 51.51829]}
+      - {t: 1888-08-31T03:56, at: [-0.06250, 51.51829]}
+      - {t: 1888-08-31T04:01, at: [-0.06014, 51.52004], note: "Her hands are cold, but her body is warm. He believes that she has been dead for no more than half an hour."}
+      - {t: 1888-08-31T04:11, at: [-0.06014, 51.52004], note: "“Move her to the mortuary. She is dead.”"}
+      - {t: 1888-08-31T04:16, at: [-0.06250, 51.51829]}
+      - {t: 1888-08-31T05:10, at: [-0.06250, 51.51829], note: "He is sent for again. An inspector has found more wounds."}
+      - {t: 1888-08-31T05:15, at: [-0.06545, 51.51862]}
+    events:
+      - {t: 1888-08-31T06:00, kind: leaves}
+  - id: spratling
+    name: John Spratling
+    role: Police inspector
+    side: authorities
+    track:
+      - {t: 1888-08-31T04:36, at: [-0.06035, 51.52390], note: "He has heard the news in Hackney Road."}
+      - {t: 1888-08-31T04:44, at: [-0.06020, 51.52009], note: "Constable Thain shows him the place."}
+      - {t: 1888-08-31T04:48, at: [-0.06020, 51.52009]}
+      - {t: 1888-08-31T04:56, at: [-0.06548, 51.51866], note: "He writes down how the dead woman looks and what she wears."}
+    events:
+      - {t: 1888-08-31T06:00, kind: leaves, text: "He searches Buck’s Row and Brady Street for blood, and finds none."}
+
+  # The night of 8 September, in Hanbury Street.
   - id: chapman
     name: Annie Chapman
     role: A coachman’s widow and mother of three, 47 years old
     side: women
     track:
       - {t: 1888-09-07T17:00, at: [-0.07540, 51.51880], note: "“I feel too ill to do anything,” she tells her friend Amelia Palmer."}
-      - {t: 1888-09-07T17:30, at: [-0.07570, 51.51876]}
+      - {t: 1888-09-07T17:30, at: [-0.07540, 51.51880]}
+      - {t: 1888-09-07T17:31, at: [-0.07570, 51.51876]}
       - {t: 1888-09-08T01:50, at: [-0.07570, 51.51876], note: "She asks the deputy to keep her bed."}
-      - {t: 1888-09-08T01:53, at: [-0.07580, 51.51900]}
-      - {t: 1888-09-08T01:57, at: [-0.07450, 51.51915], note: "Last seen turning towards Spitalfields Church. Where she is in the next hours is not known."}
-      - {t: 1888-09-08T05:20, at: [-0.07450, 51.51915]}
-      - {t: 1888-09-08T05:25, at: [-0.07438, 51.52024]}
-      - {t: 1888-09-08T05:30, at: [-0.07305, 51.52032], note: "A passer-by sees her talking with a man."}
-      - {t: 1888-09-08T05:33, at: [-0.07310, 51.52055]}
+      - {t: 1888-09-08T01:51, at: [-0.07570, 51.51876]}
+      - {t: 1888-09-08T01:55, at: [-0.07450, 51.51910], note: "She has gone through a court to Brushfield Street, and turned towards Spitalfields Church."}
+      - {t: 1888-09-08T05:26, at: [-0.07438, 51.52024]}
+      - {t: 1888-09-08T05:28, at: [-0.07300, 51.52031]}
+      - {t: 1888-09-08T05:32, at: [-0.07300, 51.52031]}
+      - {t: 1888-09-08T05:33, at: [-0.07308, 51.52055]}
     events:
+      - {t: 1888-09-08T01:58, kind: leaves, text: "Nobody can say where she is in the next three and a half hours."}
       - {t: 1888-09-08T05:36, kind: killed, text: "Killed in the yard behind the house."}
       - {t: 1888-09-08T07:00, kind: leaves, text: "Taken to the mortuary."}
       - {t: 1888-09-14T09:00, kind: action, text: "Her family bury her quietly, at their own cost."}
-  - id: stride
-    name: Elizabeth Stride
-    role: Called Long Liz. Born on a small farm in Sweden, 44 years old
-    side: women
-    track:
-      - {t: 1888-09-29T14:00, at: [-0.07255, 51.51795], note: "She cleans two rooms and earns sixpence."}
-      - {t: 1888-09-29T18:20, at: [-0.07255, 51.51795]}
-      - {t: 1888-09-29T18:30, at: [-0.07360, 51.51830], note: "In the Queen’s Head with Elizabeth Tanner."}
-      - {t: 1888-09-29T18:45, at: [-0.07255, 51.51795]}
-      - {t: 1888-09-29T19:30, at: [-0.07255, 51.51795], note: "She leaves the lodging-house. The way shown is a guess."}
-      - {t: 1888-09-29T19:45, at: [-0.07189, 51.51530]}
-      - {t: 1888-09-29T20:00, at: [-0.06908, 51.51502]}
-      - {t: 1888-09-29T23:00, at: [-0.06531, 51.51475]}
-      - {t: 1888-09-29T23:45, at: [-0.06545, 51.51320]}
-      - {t: 1888-09-30T00:35, at: [-0.06540, 51.51375], note: "Constable William Smith sees her with a man across the street from the club."}
-      - {t: 1888-09-30T00:45, at: [-0.06550, 51.51345], note: "A passer-by, James Brown, hears a woman say: “Not to-night, but some other night.”"}
-      - {t: 1888-09-30T00:52, at: [-0.06565, 51.51370]}
-    events:
-      - {t: 1888-09-30T00:56, kind: killed, text: "Killed inside the gateway, shortly before one o’clock."}
-      - {t: 1888-09-30T04:30, kind: leaves, text: "Taken to the mortuary."}
-      - {t: 1888-10-06T12:00, kind: action, text: "The parish buries her. Only a few people come."}
-  - id: eddowes
-    name: Catherine Eddowes
-    role: Called Kate. A tinplate worker’s daughter and mother of three, 46 years old
-    side: women
-    track:
-      - {t: 1888-09-29T08:00, at: [-0.07285, 51.51785], note: "Tea with John Kelly in the lodging-house kitchen."}
-      - {t: 1888-09-29T12:30, at: [-0.07285, 51.51785]}
-      - {t: 1888-09-29T14:00, at: [-0.07703, 51.51435], note: "She parts from John Kelly in Houndsditch, to look for her daughter in Bermondsey."}
-      - {t: 1888-09-29T20:30, at: [-0.07560, 51.51395], note: "Found drunk on the pavement. Where she was in between is not known."}
-      - {t: 1888-09-29T20:35, at: [-0.07560, 51.51395]}
-      - {t: 1888-09-29T20:40, at: [-0.07703, 51.51435]}
-      - {t: 1888-09-29T20:45, at: [-0.07952, 51.51751], note: "In a police cell, to sleep it off."}
-      - {t: 1888-09-30T00:59, at: [-0.07952, 51.51751]}
-      - {t: 1888-09-30T01:06, at: [-0.08020, 51.51640]}
-      - {t: 1888-09-30T01:14, at: [-0.07893, 51.51547]}
-      - {t: 1888-09-30T01:30, at: [-0.07740, 51.51425]}
-      - {t: 1888-09-30T01:35, at: [-0.07750, 51.51408], note: "Three men leaving a club see a woman they take to be her, talking with a man."}
-      - {t: 1888-09-30T01:38, at: [-0.07798, 51.51372]}
-    events:
-      - {t: 1888-09-30T01:40, kind: killed, text: "Killed in the dark corner of the square."}
-      - {t: 1888-09-30T03:00, kind: leaves, text: "Taken to the mortuary in Golden Lane."}
-  - id: kelly
-    name: Mary Jane Kelly
-    role: An Irishwoman who grew up in Wales, about 25 years old
-    side: women
-    track:
-      - {t: 1888-11-08T14:00, at: [-0.07500, 51.51890]}
-      - {t: 1888-11-08T20:15, at: [-0.07500, 51.51890]}
-      - {t: 1888-11-08T21:00, at: [-0.07560, 51.51873], note: "Seen drinking in a pub in Dorset Street."}
-      - {t: 1888-11-08T23:35, at: [-0.07560, 51.51873]}
-      - {t: 1888-11-08T23:45, at: [-0.07500, 51.51890], note: "She wishes her neighbour good night and says that she is going to have a song."}
-    events:
-      - {t: 1888-11-09T03:50, kind: killed, text: "Killed in her room. The hour is not certain."}
-      - {t: 1888-11-09T16:00, kind: leaves, text: "Taken to the mortuary beside Shoreditch Church."}
-  - id: holland
-    name: Emily Holland
-    role: She shared a lodging with Polly Nichols
-    side: neighbours
-    track:
-      - {t: 1888-08-31T02:24, at: [-0.06950, 51.51630]}
-      - {t: 1888-08-31T02:30, at: [-0.07012, 51.51672]}
-      - {t: 1888-08-31T02:37, at: [-0.07012, 51.51672]}
-      - {t: 1888-08-31T02:45, at: [-0.07146, 51.51770]}
-      - {t: 1888-08-31T02:49, at: [-0.07341, 51.51753]}
-    events:
-      - {t: 1888-08-31T03:00, kind: leaves, text: "She goes back to the lodging-house."}
-      - {t: 1888-08-31T15:00, kind: action, text: "At the mortuary she recognises the dead woman as Polly Nichols. The hour is an estimate."}
-  - id: cross
-    name: Charles Cross
-    role: A carman on his way to work
-    side: neighbours
-    track:
-      - {t: 1888-08-31T03:37, at: [-0.05866, 51.52055]}
-      - {t: 1888-08-31T03:40, at: [-0.06015, 51.52008]}
-      - {t: 1888-08-31T03:43, at: [-0.06015, 51.52008]}
-      - {t: 1888-08-31T03:46, at: [-0.06300, 51.51920]}
-      - {t: 1888-08-31T03:47, at: [-0.06360, 51.51970], note: "He and Paul tell a constable."}
-    events:
-      - {t: 1888-08-31T03:52, kind: leaves, text: "He goes on to work."}
-  - id: paul
-    name: Robert Paul
-    role: A carman on his way to work
-    side: neighbours
-    track:
-      - {t: 1888-08-31T03:38, at: [-0.05866, 51.52055]}
-      - {t: 1888-08-31T03:41, at: [-0.06012, 51.52010]}
-      - {t: 1888-08-31T03:43, at: [-0.06012, 51.52010]}
-      - {t: 1888-08-31T03:46, at: [-0.06296, 51.51922]}
-      - {t: 1888-08-31T03:47, at: [-0.06356, 51.51972]}
-    events:
-      - {t: 1888-08-31T03:52, kind: leaves, text: "He goes on to work."}
   - id: donovan
     name: Timothy Donovan
     role: Deputy keeper of the lodging-house
@@ -221,16 +338,146 @@ people:
       - {t: 1888-09-08T02:30, at: [-0.07574, 51.51879]}
     events:
       - {t: 1888-09-08T02:30, kind: leaves}
+  - id: evans
+    name: John Evans
+    role: Night watchman of the lodging-house
+    side: neighbours
+    later: "He is a witness at the inquest."
+    track:
+      - {t: 1888-09-08T00:00, at: [-0.07566, 51.51880]}
+      - {t: 1888-09-08T01:51, at: [-0.07566, 51.51880], note: "He follows her to the door and watches which way she goes."}
+      - {t: 1888-09-08T01:52, at: [-0.07562, 51.51871]}
+      - {t: 1888-09-08T01:55, at: [-0.07562, 51.51871]}
+      - {t: 1888-09-08T01:56, at: [-0.07566, 51.51880]}
+    events:
+      - {t: 1888-09-08T02:30, kind: leaves}
+  - id: richardson
+    name: John Richardson
+    role: A market porter. His mother rents rooms in the house
+    side: neighbours
+    later: "At the inquest he has to fetch the knife. It is an old table knife."
+    track:
+      - {t: 1888-09-08T04:38, at: [-0.06980, 51.52075]}
+      - {t: 1888-09-08T04:46, at: [-0.07310, 51.52050], note: "He looks whether the cellar is locked, sits down on the back step and cuts a piece of leather from his boot. The yard is empty."}
+      - {t: 1888-09-08T04:48, at: [-0.07310, 51.52050]}
+      - {t: 1888-09-08T04:53, at: [-0.07470, 51.51985], note: "He goes on to the market."}
+      - {t: 1888-09-08T06:24, at: [-0.07470, 51.51985], note: "In the market he is told of the murder."}
+      - {t: 1888-09-08T06:28, at: [-0.07296, 51.52052]}
+    events:
+      - {t: 1888-09-08T04:58, kind: leaves}
+      - {t: 1888-09-08T07:00, kind: leaves}
+  - id: cadosch
+    name: Albert Cadosch
+    role: A carpenter who lives next door
+    side: neighbours
+    later: "He tells the police that same evening, after work."
+    track:
+      - {t: 1888-09-08T05:15, at: [-0.07322, 51.52040]}
+      - {t: 1888-09-08T05:20, at: [-0.07322, 51.52040]}
+      - {t: 1888-09-08T05:21, at: [-0.07322, 51.52058], note: "In his yard he hears a voice say “No”. He thinks that it comes from number 29."}
+      - {t: 1888-09-08T05:22, at: [-0.07322, 51.52040]}
+      - {t: 1888-09-08T05:25, at: [-0.07322, 51.52040]}
+      - {t: 1888-09-08T05:26, at: [-0.07322, 51.52056], note: "Something falls against the fence. He is thinking about his work, and does not look."}
+      - {t: 1888-09-08T05:28, at: [-0.07322, 51.52040]}
+      - {t: 1888-09-08T05:32, at: [-0.07435, 51.51915], note: "It is two minutes past half past five by the clock of Spitalfields Church."}
+      - {t: 1888-09-08T05:37, at: [-0.07640, 51.51820]}
+    events:
+      - {t: 1888-09-08T05:37, kind: leaves}
+  - id: long-elizabeth
+    name: Elizabeth Long
+    role: On her way to Spitalfields Market
+    side: neighbours
+    later: "At the mortuary she is sure that the woman was Annie Chapman."
+    track:
+      - {t: 1888-09-08T05:20, at: [-0.07010, 51.51680]}
+      - {t: 1888-09-08T05:29, at: [-0.07190, 51.52030], note: "The clock of the brewery strikes half past five."}
+      - {t: 1888-09-08T05:30, at: [-0.07285, 51.52031], note: "She passes a man and a woman who talk by number 29. “Will you?” he asks. “Yes,” says the woman."}
+      - {t: 1888-09-08T05:34, at: [-0.07470, 51.51985]}
+    events:
+      - {t: 1888-09-08T05:36, kind: leaves, text: "She is in the market. She has not looked back."}
   - id: davis
     name: John Davis
     role: A carman who lives in the attic with his wife and three sons
     side: neighbours
     track:
       - {t: 1888-09-07T20:00, at: [-0.07312, 51.52042]}
-      - {t: 1888-09-08T06:00, at: [-0.07312, 51.52042], note: "He opens the back door."}
-      - {t: 1888-09-08T06:02, at: [-0.07300, 51.52030]}
+      - {t: 1888-09-08T06:04, at: [-0.07312, 51.52042]}
+      - {t: 1888-09-08T06:05, at: [-0.07310, 51.52050], note: "He opens the back door."}
+      - {t: 1888-09-08T06:07, at: [-0.07325, 51.52031], note: "“Men, come here!” he calls in the street."}
+      - {t: 1888-09-08T06:09, at: [-0.07325, 51.52031]}
+      - {t: 1888-09-08T06:14, at: [-0.07605, 51.52185], note: "He tells the police in Commercial Street."}
+      - {t: 1888-09-08T06:30, at: [-0.07605, 51.52185]}
+      - {t: 1888-09-08T06:36, at: [-0.07340, 51.52031], note: "He comes back, but does not go in again."}
     events:
-      - {t: 1888-09-08T06:05, kind: leaves, text: "He runs to the police station in Commercial Street."}
+      - {t: 1888-09-08T06:45, kind: leaves, text: "He goes to work."}
+  - id: kent
+    name: James Kent
+    role: A packing-case maker, who waits for his workmates three doors away
+    side: neighbours
+    later: "He is a witness at the inquest."
+    track:
+      - {t: 1888-09-08T06:00, at: [-0.07400, 51.52029]}
+      - {t: 1888-09-08T06:02, at: [-0.07345, 51.52031]}
+      - {t: 1888-09-08T06:07, at: [-0.07345, 51.52031]}
+      - {t: 1888-09-08T06:08, at: [-0.07310, 51.52046], note: "He and James Green look from the top of the steps, and do not go down."}
+      - {t: 1888-09-08T06:09, at: [-0.07310, 51.52046]}
+      - {t: 1888-09-08T06:10, at: [-0.07345, 51.52031]}
+      - {t: 1888-09-08T06:15, at: [-0.07345, 51.52031], note: "He fetches a piece of canvas from the workshop to lay over her."}
+      - {t: 1888-09-08T06:16, at: [-0.07310, 51.52046]}
+    events:
+      - {t: 1888-09-08T06:35, kind: leaves}
+  - id: holland-henry
+    name: Henry Holland
+    role: A boxmaker who happens to pass
+    side: neighbours
+    later: "That afternoon he complains of the policeman in the market."
+    track:
+      - {t: 1888-09-08T06:04, at: [-0.07190, 51.52030]}
+      - {t: 1888-09-08T06:07, at: [-0.07315, 51.52031]}
+      - {t: 1888-09-08T06:08, at: [-0.07308, 51.52047]}
+      - {t: 1888-09-08T06:09, at: [-0.07308, 51.52047], note: "He goes to look for a policeman."}
+      - {t: 1888-09-08T06:12, at: [-0.07470, 51.51985], note: "The policeman in Spitalfields Market says that he may not leave his post."}
+      - {t: 1888-09-08T06:14, at: [-0.07470, 51.51985]}
+      - {t: 1888-09-08T06:18, at: [-0.07315, 51.52031]}
+    events:
+      - {t: 1888-09-08T06:30, kind: leaves}
+  - id: chandler
+    name: Joseph Chandler
+    role: Police inspector on duty in Commercial Street
+    side: authorities
+    later: "He is a witness at the inquest."
+    track:
+      - {t: 1888-09-08T06:02, at: [-0.07605, 51.52185]}
+      - {t: 1888-09-08T06:10, at: [-0.07420, 51.52028], note: "At the corner he sees men running. “Another woman has been murdered,” says one."}
+      - {t: 1888-09-08T06:12, at: [-0.07306, 51.52052], note: "He sends for the doctor, and has the passage cleared."}
+      - {t: 1888-09-08T07:30, at: [-0.07306, 51.52052]}
+    events:
+      - {t: 1888-09-08T07:30, kind: leaves, text: "He has searched the yard. A wet leather apron by the tap belongs to John Richardson."}
+  - id: phillips
+    name: Dr George Bagster Phillips
+    role: Police surgeon, who lives in Spital Square
+    side: authorities
+    later: "He is a witness at three of the five inquests."
+    track:
+      - {t: 1888-09-08T06:20, at: [-0.07835, 51.52040], note: "He is called."}
+      - {t: 1888-09-08T06:22, at: [-0.07835, 51.52040]}
+      - {t: 1888-09-08T06:30, at: [-0.07311, 51.52054], note: "He thinks that Annie Chapman has been dead for two hours or more."}
+      - {t: 1888-09-08T07:00, at: [-0.07311, 51.52054]}
+      - {t: 1888-09-08T07:08, at: [-0.07835, 51.52040]}
+      - {t: 1888-09-30T01:20, at: [-0.07047, 51.51365], note: "He is called to Leman Street, and sent on from there."}
+      - {t: 1888-09-30T01:21, at: [-0.07047, 51.51365]}
+      - {t: 1888-09-30T01:27, at: [-0.06570, 51.51366], note: "He finds a packet of sweets for the breath in Elizabeth Stride’s left hand."}
+      - {t: 1888-09-30T04:30, at: [-0.06570, 51.51366]}
+      - {t: 1888-11-09T11:02, at: [-0.07835, 51.52040]}
+      - {t: 1888-11-09T11:05, at: [-0.07835, 51.52040]}
+      - {t: 1888-11-09T11:15, at: [-0.07498, 51.51889], note: "He looks through the broken window. Nobody can be helped any more."}
+      - {t: 1888-11-09T16:00, at: [-0.07498, 51.51889]}
+    events:
+      - {t: 1888-09-08T07:10, kind: leaves}
+      - {t: 1888-09-30T04:30, kind: leaves}
+      - {t: 1888-11-09T16:00, kind: leaves}
+
+  # The weeks between.
   - id: pizer
     name: John Pizer
     role: A Jewish bootmaker whom rumour accuses
@@ -238,9 +485,9 @@ people:
     track:
       - {t: 1888-09-06T23:00, at: [-0.06705, 51.51616], note: "He hides in his family’s house in Mulberry Street, afraid of the crowd."}
       - {t: 1888-09-10T09:00, at: [-0.06705, 51.51616]}
-      - {t: 1888-09-10T09:20, at: [-0.07047, 51.51365], note: "Held in Leman Street."}
+      - {t: 1888-09-10T09:12, at: [-0.07047, 51.51365], note: "Held in Leman Street."}
       - {t: 1888-09-11T20:00, at: [-0.07047, 51.51365]}
-      - {t: 1888-09-11T20:20, at: [-0.06705, 51.51616]}
+      - {t: 1888-09-11T20:12, at: [-0.06705, 51.51616]}
     events:
       - {t: 1888-09-10T09:00, kind: captured, text: "Arrested, without evidence."}
       - {t: 1888-09-12T18:00, kind: leaves, text: "Cleared in public at the inquest."}
@@ -262,6 +509,37 @@ people:
       - {t: 1888-09-26T17:00, with: jury}
     events:
       - {t: 1888-09-26T17:00, kind: leaves, text: "The jury finds “wilful murder against some person or persons unknown”."}
+
+  # The night of 30 September, in Berner Street.
+  - id: stride
+    name: Elizabeth Stride
+    role: Called Long Liz. Born on a small farm in Sweden, 44 years old
+    side: women
+    track:
+      - {t: 1888-09-29T14:00, at: [-0.07255, 51.51795], note: "She cleans two rooms and earns sixpence."}
+      - {t: 1888-09-29T18:27, at: [-0.07255, 51.51795]}
+      - {t: 1888-09-29T18:30, at: [-0.07360, 51.51830], note: "In the Queen’s Head with Elizabeth Tanner."}
+      - {t: 1888-09-29T18:42, at: [-0.07360, 51.51830]}
+      - {t: 1888-09-29T18:45, at: [-0.07255, 51.51795]}
+      - {t: 1888-09-29T19:30, at: [-0.07255, 51.51795], note: "She leaves the lodging-house."}
+      - {t: 1888-09-29T19:36, at: [-0.07189, 51.51530]}
+      - {t: 1888-09-29T23:43, at: [-0.06547, 51.51345]}
+      - {t: 1888-09-29T23:44, at: [-0.06547, 51.51325], note: "She stands and talks with a man for about ten minutes. She laughs."}
+      - {t: 1888-09-29T23:55, at: [-0.06547, 51.51325]}
+      - {t: 1888-09-29T23:57, at: [-0.06530, 51.51262]}
+      - {t: 1888-09-30T00:31, at: [-0.06540, 51.51375], note: "She stands across the street from the club, with a flower on her jacket and a man beside her."}
+      - {t: 1888-09-30T00:41, at: [-0.06540, 51.51375]}
+      - {t: 1888-09-30T00:42, at: [-0.06556, 51.51350], note: "By the wall of the school a woman says: “Not to-night, but some other night.”"}
+      - {t: 1888-09-30T00:46, at: [-0.06556, 51.51350]}
+      - {t: 1888-09-30T00:47, at: [-0.06560, 51.51370]}
+      - {t: 1888-09-30T00:52, at: [-0.06560, 51.51370]}
+      - {t: 1888-09-30T00:53, at: [-0.06567, 51.51370]}
+    events:
+      - {t: 1888-09-29T19:36, kind: leaves, text: "Nobody can say where she is in the next four hours."}
+      - {t: 1888-09-29T23:57, kind: leaves, text: "The two walk down the street, towards Ellen Street."}
+      - {t: 1888-09-30T00:56, kind: killed, text: "Killed inside the gateway, shortly before one o’clock."}
+      - {t: 1888-09-30T04:30, kind: leaves, text: "Taken to the mortuary."}
+      - {t: 1888-10-06T12:00, kind: action, text: "The parish buries her. Only a few people come."}
   - id: tanner
     name: Elizabeth Tanner
     role: Deputy keeper of 32 Flower and Dean Street
@@ -269,12 +547,213 @@ people:
     later: "She is a witness at the inquest."
     track:
       - {t: 1888-09-29T14:00, at: [-0.07250, 51.51798]}
-      - {t: 1888-09-29T18:20, at: [-0.07250, 51.51798]}
+      - {t: 1888-09-29T18:27, at: [-0.07250, 51.51798]}
       - {t: 1888-09-29T18:30, at: [-0.07356, 51.51832]}
+      - {t: 1888-09-29T18:42, at: [-0.07356, 51.51832]}
       - {t: 1888-09-29T18:45, at: [-0.07250, 51.51798]}
       - {t: 1888-09-29T23:00, at: [-0.07250, 51.51798]}
     events:
       - {t: 1888-09-29T23:00, kind: leaves}
+  - id: marshall
+    name: William Marshall
+    role: A labourer who stands at his door in Berner Street
+    side: neighbours
+    later: "At the mortuary he knows the woman again, by her face and her dress."
+    track:
+      - {t: 1888-09-29T23:30, at: [-0.06558, 51.51312]}
+      - {t: 1888-09-29T23:46, at: [-0.06558, 51.51312], note: "Three doors away a man kisses a woman. “You would say anything but your prayers,” says the man."}
+      - {t: 1888-09-30T00:00, at: [-0.06558, 51.51312]}
+    events:
+      - {t: 1888-09-30T00:00, kind: leaves, text: "He goes in."}
+  - id: eagle
+    name: Morris Eagle
+    role: A travelling jeweller, who led the evening’s debate
+    side: neighbours
+    later: "He is a witness at the inquest."
+    track:
+      - {t: 1888-09-29T21:00, at: [-0.06584, 51.51372]}
+      - {t: 1888-09-29T23:40, at: [-0.06584, 51.51372], note: "He walks his young lady home."}
+      - {t: 1888-09-29T23:46, at: [-0.06200, 51.51475]}
+      - {t: 1888-09-30T00:34, at: [-0.06200, 51.51475]}
+      - {t: 1888-09-30T00:40, at: [-0.06566, 51.51370], note: "The front door is closed, so he goes in through the yard. He sees nothing there, but it is dark."}
+      - {t: 1888-09-30T00:41, at: [-0.06584, 51.51372], note: "Upstairs he sings with a friend, in Russian."}
+      - {t: 1888-09-30T01:01, at: [-0.06584, 51.51372]}
+      - {t: 1888-09-30T01:02, at: [-0.06566, 51.51370], note: "He strikes a match, sees the blood, and runs for the police."}
+      - {t: 1888-09-30T01:04, at: [-0.06385, 51.51472]}
+      - {t: 1888-09-30T01:06, at: [-0.06560, 51.51371]}
+      - {t: 1888-09-30T01:07, at: [-0.06560, 51.51371], note: "Constable Lamb sends him to the police station for the inspector."}
+      - {t: 1888-09-30T01:13, at: [-0.07047, 51.51365]}
+    events:
+      - {t: 1888-09-29T23:46, kind: leaves}
+      - {t: 1888-09-30T01:15, kind: leaves}
+  - id: smith
+    name: William Smith
+    role: Police constable 452H, whose round goes through Berner Street
+    side: authorities
+    later: "At the mortuary he knows Elizabeth Stride’s face at once."
+    track:
+      - {t: 1888-09-30T00:04, at: [-0.06560, 51.51470], note: "His round takes 25 to 30 minutes. The streets between are estimated."}
+      - {t: 1888-09-30T00:16, at: [-0.06800, 51.51360]}
+      - {t: 1888-09-30T00:29, at: [-0.06560, 51.51470]}
+      - {t: 1888-09-30T00:32, at: [-0.06550, 51.51385], note: "He sees Elizabeth Stride with a man, who holds a parcel in newspaper. Both seem sober."}
+      - {t: 1888-09-30T00:37, at: [-0.06425, 51.51357]}
+      - {t: 1888-09-30T00:43, at: [-0.06415, 51.51200]}
+      - {t: 1888-09-30T00:53, at: [-0.06425, 51.51472]}
+      - {t: 1888-09-30T01:00, at: [-0.06690, 51.51490]}
+      - {t: 1888-09-30T01:06, at: [-0.06560, 51.51470], note: "From the corner he sees a crowd at the gates of the club."}
+      - {t: 1888-09-30T01:08, at: [-0.06556, 51.51372]}
+      - {t: 1888-09-30T01:12, at: [-0.06556, 51.51372], note: "He goes for the ambulance."}
+      - {t: 1888-09-30T01:18, at: [-0.07047, 51.51365]}
+    events:
+      - {t: 1888-09-30T01:20, kind: leaves}
+  - id: brown-james
+    name: James Brown
+    role: A dock labourer in Fairclough Street, out to buy his supper
+    side: neighbours
+    later: "At the mortuary he is almost certain that Elizabeth Stride was the woman he saw."
+    track:
+      - {t: 1888-09-30T00:39, at: [-0.06470, 51.51368]}
+      - {t: 1888-09-30T00:40, at: [-0.06541, 51.51350]}
+      - {t: 1888-09-30T00:44, at: [-0.06541, 51.51350], note: "On his way home from the shop he passes a man and a woman by the school."}
+      - {t: 1888-09-30T00:45, at: [-0.06470, 51.51368]}
+      - {t: 1888-09-30T01:04, at: [-0.06470, 51.51368], note: "He hears shouts of “Murder!” and “Police!”, and opens his window."}
+    events:
+      - {t: 1888-09-30T01:10, kind: leaves}
+  - id: schwartz
+    name: Israel Schwartz
+    role: An immigrant who has just moved house
+    side: neighbours
+    later: "He tells the police that evening, through a friend who translates. He is not heard at the inquest."
+    track:
+      - {t: 1888-09-30T00:45, at: [-0.06560, 51.51470]}
+      - {t: 1888-09-30T00:47, at: [-0.06546, 51.51378], note: "He sees a man throw a woman to the ground at the gateway. He crosses the street, thinks that a second man follows him, and runs."}
+      - {t: 1888-09-30T00:49, at: [-0.06530, 51.51262]}
+      - {t: 1888-09-30T00:50, at: [-0.06600, 51.51255]}
+    events:
+      - {t: 1888-09-30T00:50, kind: leaves}
+  - id: mortimer
+    name: Fanny Mortimer
+    role: She lives two doors from the club
+    side: neighbours
+    track:
+      - {t: 1888-09-30T00:48, at: [-0.06566, 51.51402], note: "She stands at her door and listens to the singing. She sees nobody go into the yard. The minutes are estimated."}
+      - {t: 1888-09-30T00:57, at: [-0.06566, 51.51402]}
+    events:
+      - {t: 1888-09-30T00:57, kind: leaves}
+  - id: diemschutz
+    name: Louis Diemschutz
+    role: Steward of the workers’ club
+    side: neighbours
+    track:
+      - {t: 1888-09-30T00:56, at: [-0.06800, 51.51492], note: "On his way home from market with his pony and cart."}
+      - {t: 1888-09-30T01:00, at: [-0.06567, 51.51373], note: "The pony shies in the gateway. He strikes a match and sees a woman."}
+      - {t: 1888-09-30T01:01, at: [-0.06580, 51.51376], note: "He runs in to see that his wife is safe."}
+      - {t: 1888-09-30T01:02, at: [-0.06566, 51.51370]}
+      - {t: 1888-09-30T01:04, at: [-0.06349, 51.51363], note: "He runs along Fairclough Street, shouting “Police!”, and finds no constable."}
+      - {t: 1888-09-30T01:06, at: [-0.06566, 51.51370]}
+      - {t: 1888-09-30T01:07, with: club}
+      - {t: 1888-09-30T05:00, with: club}
+    events:
+      - {t: 1888-09-30T05:00, kind: leaves, text: "The police question him and all the members."}
+  - id: spooner
+    name: Edward Spooner
+    role: A horse-keeper, out with his young woman
+    side: neighbours
+    track:
+      - {t: 1888-09-30T00:38, at: [-0.06428, 51.51354], note: "They stand outside the Beehive, a pub at the corner of Christian Street."}
+      - {t: 1888-09-30T01:04, at: [-0.06428, 51.51354], note: "Two men run by, shouting. He stops them, and goes back with them."}
+      - {t: 1888-09-30T01:06, at: [-0.06563, 51.51368], note: "He lifts her chin. It is still warm."}
+      - {t: 1888-09-30T02:00, at: [-0.06563, 51.51368]}
+    events:
+      - {t: 1888-09-30T02:00, kind: leaves, text: "The police search him, as they do everybody in the yard, and let him go."}
+  - id: lamb
+    name: Henry Lamb
+    role: Police constable 252H, on duty in Commercial Road
+    side: authorities
+    later: "He is a witness at the inquest."
+    track:
+      - {t: 1888-09-30T00:52, at: [-0.06200, 51.51475]}
+      - {t: 1888-09-30T00:59, at: [-0.06480, 51.51478]}
+      - {t: 1888-09-30T01:02, at: [-0.06480, 51.51478]}
+      - {t: 1888-09-30T01:04, at: [-0.06390, 51.51474], note: "Two men run towards him: “Come on, there has been another murder.”"}
+      - {t: 1888-09-30T01:06, at: [-0.06564, 51.51372], note: "He feels her wrist and finds no pulse. He blows his whistle and has the gates shut."}
+      - {t: 1888-09-30T05:00, at: [-0.06564, 51.51372]}
+    events:
+      - {t: 1888-09-30T05:00, kind: leaves}
+  - id: constable-426
+    name: Constable 426H
+    role: A policeman whose name the reports leave out
+    side: authorities
+    track:
+      - {t: 1888-09-30T01:02, at: [-0.06300, 51.51474]}
+      - {t: 1888-09-30T01:04, at: [-0.06383, 51.51476]}
+      - {t: 1888-09-30T01:06, at: [-0.06558, 51.51374], note: "Lamb sends him for the nearest doctor."}
+      - {t: 1888-09-30T01:08, at: [-0.06478, 51.51466]}
+      - {t: 1888-09-30T01:10, at: [-0.06478, 51.51466]}
+      - {t: 1888-09-30T01:12, at: [-0.06558, 51.51374]}
+      - {t: 1888-09-30T05:00, at: [-0.06558, 51.51374]}
+    events:
+      - {t: 1888-09-30T05:00, kind: leaves}
+  - id: johnston
+    name: Edward Johnston
+    role: Dr Blackwell’s assistant
+    side: authorities
+    track:
+      - {t: 1888-09-30T01:08, at: [-0.06480, 51.51462]}
+      - {t: 1888-09-30T01:10, at: [-0.06480, 51.51462], note: "The doctor is in bed, so he goes ahead with the constable."}
+      - {t: 1888-09-30T01:12, at: [-0.06570, 51.51372]}
+      - {t: 1888-09-30T02:00, at: [-0.06570, 51.51372]}
+    events:
+      - {t: 1888-09-30T02:00, kind: leaves}
+  - id: blackwell
+    name: Dr Frederick Blackwell
+    role: A physician at 100 Commercial Road
+    side: authorities
+    later: "He is a witness at the inquest."
+    track:
+      - {t: 1888-09-30T01:08, at: [-0.06482, 51.51460]}
+      - {t: 1888-09-30T01:14, at: [-0.06482, 51.51460]}
+      - {t: 1888-09-30T01:16, at: [-0.06568, 51.51367], note: "He looks at his watch: sixteen minutes past one. Her neck and chest are still quite warm."}
+      - {t: 1888-09-30T02:30, at: [-0.06568, 51.51367]}
+    events:
+      - {t: 1888-09-30T02:30, kind: leaves}
+  - id: reid
+    name: Edmund Reid
+    role: Detective inspector
+    side: authorities
+    track:
+      - {t: 1888-09-30T01:25, at: [-0.07605, 51.52185], note: "A telegram reaches him in Commercial Street."}
+      - {t: 1888-09-30T01:27, at: [-0.07605, 51.52185]}
+      - {t: 1888-09-30T01:41, at: [-0.06562, 51.51374], note: "Twenty-eight people are shut in the yard and the club. Each is searched, and gives a name and address."}
+      - {t: 1888-09-30T05:00, at: [-0.06562, 51.51374]}
+    events:
+      - {t: 1888-09-30T05:00, kind: leaves}
+
+  # The same night, in the City.
+  - id: eddowes
+    name: Catherine Eddowes
+    role: Called Kate. A tinplate worker’s daughter and mother of three, 46 years old
+    side: women
+    track:
+      - {t: 1888-09-29T08:00, at: [-0.07285, 51.51785], note: "Tea with John Kelly in the lodging-house kitchen."}
+      - {t: 1888-09-29T13:48, at: [-0.07285, 51.51785]}
+      - {t: 1888-09-29T14:00, at: [-0.07703, 51.51435], note: "She parts from John Kelly in Houndsditch, to look for her daughter in Bermondsey."}
+      - {t: 1888-09-29T14:02, at: [-0.07703, 51.51435]}
+      - {t: 1888-09-29T20:28, at: [-0.07560, 51.51395], note: "Drunk on the pavement of Aldgate High Street, with a crowd around her."}
+      - {t: 1888-09-29T20:34, at: [-0.07560, 51.51395]}
+      - {t: 1888-09-29T20:45, at: [-0.07952, 51.51751], note: "Asked for her name, she says “Nothing”. She is put in a cell to sleep it off."}
+      - {t: 1888-09-30T01:00, at: [-0.07952, 51.51751], note: "Out of the door she turns left, away from her lodging. Her way from here to Duke Street is a guess."}
+      - {t: 1888-09-30T01:08, at: [-0.08110, 51.51602]}
+      - {t: 1888-09-30T01:15, at: [-0.07893, 51.51547]}
+      - {t: 1888-09-30T01:24, at: [-0.07703, 51.51435]}
+      - {t: 1888-09-30T01:29, at: [-0.07703, 51.51435]}
+      - {t: 1888-09-30T01:31, at: [-0.07752, 51.51408]}
+      - {t: 1888-09-30T01:36, at: [-0.07752, 51.51408]}
+      - {t: 1888-09-30T01:37, at: [-0.07798, 51.51372]}
+    events:
+      - {t: 1888-09-29T14:02, kind: leaves, text: "Nobody can say where she is in the next six hours."}
+      - {t: 1888-09-30T01:39, kind: killed, text: "Killed in the dark corner of the square."}
+      - {t: 1888-09-30T03:00, kind: leaves, text: "Taken to the mortuary in Golden Lane."}
   - id: john-kelly
     name: John Kelly
     role: Market labourer, Catherine Eddowes’s partner for seven years
@@ -282,39 +761,185 @@ people:
     later: "He recognises Catherine Eddowes as the woman killed in Mitre Square, and tells the inquest about her."
     track:
       - {t: 1888-09-29T08:00, at: [-0.07290, 51.51788]}
-      - {t: 1888-09-29T12:30, at: [-0.07290, 51.51788]}
+      - {t: 1888-09-29T13:48, at: [-0.07290, 51.51788]}
       - {t: 1888-09-29T14:00, at: [-0.07700, 51.51438]}
+      - {t: 1888-09-29T14:02, at: [-0.07700, 51.51438]}
       - {t: 1888-09-29T19:30, at: [-0.07290, 51.51788]}
       - {t: 1888-09-29T21:30, at: [-0.07290, 51.51788], note: "He hears that Catherine Eddowes has been locked up, and expects her in the morning. The hour is an estimate."}
       - {t: 1888-09-30T12:00, at: [-0.07290, 51.51788]}
     events:
+      - {t: 1888-09-29T14:03, kind: leaves}
       - {t: 1888-09-30T12:00, kind: leaves}
-  - id: diemschutz
-    name: Louis Diemschutz
-    role: Steward of the workers’ club
-    side: neighbours
-    track:
-      - {t: 1888-09-30T00:56, at: [-0.06700, 51.51485], note: "On his way home from market with his pony and cart."}
-      - {t: 1888-09-30T00:58, at: [-0.06531, 51.51475]}
-      - {t: 1888-09-30T01:00, at: [-0.06565, 51.51372]}
-      - {t: 1888-09-30T01:02, at: [-0.06580, 51.51376], note: "He runs in to see that his wife is safe."}
-      - {t: 1888-09-30T01:04, with: club}
-      - {t: 1888-09-30T05:00, with: club}
-    events:
-      - {t: 1888-09-30T05:00, kind: leaves, text: "The police question him and all the members."}
-  - id: watkins
-    name: Edward Watkins
+  - id: robinson
+    name: Lewis Robinson
     role: City policeman
+    side: authorities
+    track:
+      - {t: 1888-09-29T20:30, at: [-0.07556, 51.51398], note: "He asks the crowd who she is. Nobody answers."}
+      - {t: 1888-09-29T20:34, at: [-0.07556, 51.51398], note: "He and another constable hold her up and take her to the station."}
+      - {t: 1888-09-29T20:45, at: [-0.07949, 51.51754]}
+    events:
+      - {t: 1888-09-29T21:00, kind: leaves}
+  - id: hutt
+    name: George Hutt
+    role: Gaoler at Bishopsgate police station
     side: authorities
     later: "He is a witness at the inquest."
     track:
-      - {t: 1888-09-30T01:30, at: [-0.07787, 51.51384], note: "He walks through the square and sees nobody."}
-      - {t: 1888-09-30T01:34, at: [-0.07852, 51.51376]}
-      - {t: 1888-09-30T01:43, at: [-0.07820, 51.51362]}
-      - {t: 1888-09-30T01:44, at: [-0.07790, 51.51376]}
-      - {t: 1888-09-30T03:00, at: [-0.07790, 51.51376]}
+      - {t: 1888-09-29T21:45, at: [-0.07949, 51.51754], note: "Every half-hour he looks in at the cells."}
+      - {t: 1888-09-29T23:45, at: [-0.07949, 51.51754], note: "Catherine Eddowes is awake, and sings to herself."}
+      - {t: 1888-09-30T00:58, at: [-0.07949, 51.51754], note: "She asks him the time. “Too late for you to get any more drink.”"}
+      - {t: 1888-09-30T01:10, at: [-0.07949, 51.51754]}
+    events:
+      - {t: 1888-09-30T01:10, kind: leaves}
+  - id: watkins
+    name: Edward Watkins
+    role: City policeman 881, whose round goes through Mitre Square every quarter of an hour
+    side: authorities
+    later: "He is a witness at the inquest, and names every street of his round."
+    track:
+      - {t: 1888-09-30T01:01, at: [-0.07787, 51.51384]}
+      - {t: 1888-09-30T01:04, at: [-0.07910, 51.51402]}
+      - {t: 1888-09-30T01:06, at: [-0.07822, 51.51444]}
+      - {t: 1888-09-30T01:08, at: [-0.07920, 51.51470]}
+      - {t: 1888-09-30T01:10, at: [-0.07985, 51.51395]}
+      - {t: 1888-09-30T01:12, at: [-0.07940, 51.51332]}
+      - {t: 1888-09-30T01:14, at: [-0.07775, 51.51337]}
+      - {t: 1888-09-30T01:16, at: [-0.07787, 51.51384]}
+      - {t: 1888-09-30T01:18, at: [-0.07910, 51.51402]}
+      - {t: 1888-09-30T01:20, at: [-0.07822, 51.51444]}
+      - {t: 1888-09-30T01:22, at: [-0.07920, 51.51470]}
+      - {t: 1888-09-30T01:24, at: [-0.07985, 51.51395]}
+      - {t: 1888-09-30T01:26, at: [-0.07940, 51.51332]}
+      - {t: 1888-09-30T01:28, at: [-0.07775, 51.51337]}
+      - {t: 1888-09-30T01:30, at: [-0.07787, 51.51384], note: "He walks through the square with his lamp on, looks into the corners and sees nobody."}
+      - {t: 1888-09-30T01:32, at: [-0.07910, 51.51402]}
+      - {t: 1888-09-30T01:34, at: [-0.07822, 51.51444]}
+      - {t: 1888-09-30T01:36, at: [-0.07920, 51.51470]}
+      - {t: 1888-09-30T01:38, at: [-0.07985, 51.51395]}
+      - {t: 1888-09-30T01:40, at: [-0.07940, 51.51332]}
+      - {t: 1888-09-30T01:42, at: [-0.07775, 51.51337]}
+      - {t: 1888-09-30T01:44, at: [-0.07794, 51.51375], note: "In the corner of the square his lamp falls on a dead woman."}
+      - {t: 1888-09-30T01:45, at: [-0.07794, 51.51393], note: "“For God’s sake, mate, come to my assistance,” he says to the watchman."}
+      - {t: 1888-09-30T01:46, at: [-0.07794, 51.51375]}
+      - {t: 1888-09-30T03:00, at: [-0.07794, 51.51375]}
     events:
       - {t: 1888-09-30T03:00, kind: leaves}
+  - id: harvey
+    name: James Harvey
+    role: City policeman 964, on duty in Houndsditch and Aldgate
+    side: authorities
+    later: "He is a witness at the inquest."
+    track:
+      - {t: 1888-09-30T01:20, at: [-0.07520, 51.51490]}
+      - {t: 1888-09-30T01:28, at: [-0.07620, 51.51392], note: "He passes the clock of the post office in Aldgate."}
+      - {t: 1888-09-30T01:33, at: [-0.07430, 51.51452]}
+      - {t: 1888-09-30T01:40, at: [-0.07748, 51.51410]}
+      - {t: 1888-09-30T01:41, at: [-0.07772, 51.51391], note: "He walks down Church Passage to the edge of the dark square, hears nothing, and turns back. The minute is estimated."}
+      - {t: 1888-09-30T01:42, at: [-0.07748, 51.51410]}
+      - {t: 1888-09-30T01:46, at: [-0.07650, 51.51377], note: "He hears a whistle, and meets the watchman Morris with a lamp."}
+      - {t: 1888-09-30T01:48, at: [-0.07788, 51.51378]}
+      - {t: 1888-09-30T03:00, at: [-0.07788, 51.51378]}
+    events:
+      - {t: 1888-09-30T03:00, kind: leaves}
+  - id: morris
+    name: George Morris
+    role: Night watchman of a tea warehouse on the square
+    side: neighbours
+    later: "He is a witness at the inquest."
+    track:
+      - {t: 1888-09-30T01:00, at: [-0.07795, 51.51396], note: "He is cleaning the offices."}
+      - {t: 1888-09-30T01:44, at: [-0.07795, 51.51396], note: "He is sweeping the steps when Watkins pushes the door open."}
+      - {t: 1888-09-30T01:45, at: [-0.07796, 51.51377]}
+      - {t: 1888-09-30T01:47, at: [-0.07655, 51.51375], note: "He runs into Aldgate, blowing his whistle. The constable has none."}
+      - {t: 1888-09-30T01:50, at: [-0.07795, 51.51396]}
+    events:
+      - {t: 1888-09-30T03:00, kind: leaves}
+  - id: holland-constable
+    name: Constable Holland
+    role: City policeman
+    side: authorities
+    track:
+      - {t: 1888-09-30T01:42, at: [-0.07450, 51.51440]}
+      - {t: 1888-09-30T01:46, at: [-0.07640, 51.51380]}
+      - {t: 1888-09-30T01:48, at: [-0.07784, 51.51380]}
+      - {t: 1888-09-30T01:49, at: [-0.07784, 51.51380], note: "He runs for Dr Sequeira."}
+      - {t: 1888-09-30T01:51, at: [-0.07662, 51.51310]}
+      - {t: 1888-09-30T01:52, at: [-0.07662, 51.51310]}
+      - {t: 1888-09-30T01:55, at: [-0.07784, 51.51380]}
+    events:
+      - {t: 1888-09-30T03:00, kind: leaves}
+  - id: sequeira
+    name: Dr George Sequeira
+    role: The nearest doctor
+    side: authorities
+    later: "He tells the inquest that the killer had no great skill in anatomy."
+    track:
+      - {t: 1888-09-30T01:51, at: [-0.07655, 51.51310]}
+      - {t: 1888-09-30T01:52, at: [-0.07655, 51.51310]}
+      - {t: 1888-09-30T01:55, at: [-0.07798, 51.51377], note: "He is the first doctor to reach the square."}
+      - {t: 1888-09-30T03:00, at: [-0.07798, 51.51377]}
+    events:
+      - {t: 1888-09-30T03:00, kind: leaves}
+  - id: collard
+    name: Inspector Collard
+    role: Of the City Police
+    side: authorities
+    track:
+      - {t: 1888-09-30T01:55, at: [-0.07952, 51.51751], note: "The news reaches Bishopsgate station."}
+      - {t: 1888-09-30T01:56, at: [-0.07952, 51.51751]}
+      - {t: 1888-09-30T02:03, at: [-0.07790, 51.51384], note: "He has the streets around searched at once."}
+      - {t: 1888-09-30T03:00, at: [-0.07790, 51.51384]}
+    events:
+      - {t: 1888-09-30T03:00, kind: leaves}
+  - id: gordon-brown
+    name: Dr Frederick Gordon Brown
+    role: Surgeon of the City Police
+    side: authorities
+    track:
+      - {t: 1888-09-30T02:08, at: [-0.08400, 51.51740]}
+      - {t: 1888-09-30T02:19, at: [-0.07800, 51.51370], note: "She has been dead for less than forty minutes, he thinks."}
+      - {t: 1888-09-30T03:00, at: [-0.07800, 51.51370]}
+    events:
+      - {t: 1888-09-30T03:00, kind: leaves}
+  - id: halse
+    name: Daniel Halse
+    role: Detective of the City Police
+    side: authorities
+    later: "He is a witness at the inquest."
+    track:
+      - {t: 1888-09-30T01:58, at: [-0.07600, 51.51395], note: "He stands with two other detectives near Aldgate Church when he hears of the murder."}
+      - {t: 1888-09-30T02:00, at: [-0.07786, 51.51386]}
+      - {t: 1888-09-30T02:04, at: [-0.07786, 51.51386], note: "He goes to search the streets to the east."}
+      - {t: 1888-09-30T02:13, at: [-0.07690, 51.51665]}
+      - {t: 1888-09-30T02:16, at: [-0.07540, 51.51675], note: "In Wentworth Street he stops two men, who can explain themselves."}
+      - {t: 1888-09-30T02:20, at: [-0.07502, 51.51650], note: "He goes through Goulston Street, and notices nothing."}
+      - {t: 1888-09-30T02:32, at: [-0.07786, 51.51386]}
+      - {t: 1888-09-30T04:46, at: [-0.07047, 51.51365]}
+      - {t: 1888-09-30T04:55, at: [-0.07497, 51.51647], note: "He asks that the words may stay until Major Smith of the City Police has seen them."}
+      - {t: 1888-09-30T05:40, at: [-0.07497, 51.51647]}
+    events:
+      - {t: 1888-09-30T02:40, kind: leaves, text: "At the mortuary he sees that a piece of her apron is missing."}
+      - {t: 1888-09-30T05:40, kind: leaves}
+  - id: long-alfred
+    name: Alfred Long
+    role: Police constable 254A, for the first time on this round
+    side: authorities
+    later: "At the inquest his notebook has to be fetched. He has written the words otherwise than Halse did."
+    track:
+      - {t: 1888-09-30T02:14, at: [-0.07690, 51.51665]}
+      - {t: 1888-09-30T02:20, at: [-0.07506, 51.51655], note: "He passes the doorway. The piece of cloth is not there, he says."}
+      - {t: 1888-09-30T02:27, at: [-0.07370, 51.51480]}
+      - {t: 1888-09-30T02:37, at: [-0.07330, 51.51695]}
+      - {t: 1888-09-30T02:46, at: [-0.07690, 51.51665]}
+      - {t: 1888-09-30T02:55, at: [-0.07504, 51.51653], note: "He finds a piece of an apron with blood on it. Above it there is writing in chalk."}
+      - {t: 1888-09-30T03:05, at: [-0.07504, 51.51653], note: "He has searched the stairs, and takes the cloth to the police station."}
+      - {t: 1888-09-30T03:14, at: [-0.07047, 51.51365]}
+      - {t: 1888-09-30T04:50, at: [-0.07047, 51.51365]}
+      - {t: 1888-09-30T04:59, at: [-0.07504, 51.51653]}
+      - {t: 1888-09-30T05:30, at: [-0.07504, 51.51653], note: "The words are rubbed out while he stands by. It is nearly light."}
+    events:
+      - {t: 1888-09-30T05:40, kind: leaves}
   - id: warren
     name: Sir Charles Warren
     role: Head of the Metropolitan Police
@@ -332,21 +957,36 @@ people:
     track:
       - {t: 1888-10-08T12:45, at: [-0.09420, 51.52150]}
       - {t: 1888-10-08T13:35, with: golden-lane}
-      - {t: 1888-10-08T13:50, with: golden-lane}
+      - {t: 1888-10-08T13:44, with: golden-lane}
     events:
-      - {t: 1888-10-08T13:50, kind: leaves, text: "She rides on to the cemetery with three other sisters."}
+      - {t: 1888-10-08T13:44, kind: leaves, text: "She rides on to the cemetery with three other sisters."}
+
+  # The night of 9 November, in Dorset Street.
+  - id: kelly
+    name: Mary Jane Kelly
+    role: An Irishwoman who grew up in Wales, about 25 years old
+    side: women
+    track:
+      - {t: 1888-11-08T14:00, at: [-0.07500, 51.51890]}
+      - {t: 1888-11-08T20:58, at: [-0.07500, 51.51890]}
+      - {t: 1888-11-08T21:00, at: [-0.07560, 51.51873], note: "Seen drinking in a pub in Dorset Street."}
+      - {t: 1888-11-08T23:44, at: [-0.07560, 51.51873]}
+      - {t: 1888-11-08T23:46, at: [-0.07500, 51.51890], note: "She comes home with a man who carries a pot of beer. “Good night,” she says to Mary Ann Cox. “I am going to have a song.”"}
+    events:
+      - {t: 1888-11-09T03:50, kind: killed, text: "Killed in her room. The hour is not certain."}
+      - {t: 1888-11-09T16:00, kind: leaves, text: "Taken to the mortuary beside Shoreditch Church."}
   - id: barnett
     name: Joseph Barnett
     role: Fish porter, who lived with Mary Jane Kelly until 30 October
     side: neighbours
     later: "On 19 November he rides behind Mary Jane Kelly’s coffin."
     track:
-      - {t: 1888-11-08T19:25, at: [-0.07640, 51.51863]}
+      - {t: 1888-11-08T19:24, at: [-0.07930, 51.51730]}
       - {t: 1888-11-08T19:30, at: [-0.07503, 51.51893]}
       - {t: 1888-11-08T19:45, at: [-0.07503, 51.51893]}
-      - {t: 1888-11-08T19:52, at: [-0.07640, 51.51863]}
+      - {t: 1888-11-08T19:51, at: [-0.07930, 51.51730]}
     events:
-      - {t: 1888-11-08T20:00, kind: leaves, text: "He goes back to his own lodging."}
+      - {t: 1888-11-08T19:52, kind: leaves, text: "He goes back to his own lodging."}
   - id: albrook
     name: Lizzie Albrook
     role: A young neighbour and friend
@@ -356,26 +996,145 @@ people:
       - {t: 1888-11-08T20:00, at: [-0.07497, 51.51893]}
     events:
       - {t: 1888-11-08T20:10, kind: leaves, text: "She goes home."}
+  - id: cox
+    name: Mary Ann Cox
+    role: A widow at the far end of the court
+    side: neighbours
+    later: "She is a witness at the inquest."
+    track:
+      - {t: 1888-11-08T23:44, at: [-0.07575, 51.51870]}
+      - {t: 1888-11-08T23:47, at: [-0.07507, 51.51906], note: "Behind her door she hears Kelly sing “A violet I plucked from my mother’s grave”."}
+      - {t: 1888-11-09T00:00, at: [-0.07507, 51.51906], note: "She goes out again. She earns her living on the streets."}
+      - {t: 1888-11-09T00:04, at: [-0.07400, 51.51800]}
+      - {t: 1888-11-09T00:57, at: [-0.07400, 51.51800]}
+      - {t: 1888-11-09T01:01, at: [-0.07507, 51.51906], note: "She comes in to warm her hands, because it rains. Kelly is still singing."}
+      - {t: 1888-11-09T01:03, at: [-0.07507, 51.51906]}
+      - {t: 1888-11-09T01:07, at: [-0.07400, 51.51800]}
+      - {t: 1888-11-09T02:56, at: [-0.07400, 51.51800]}
+      - {t: 1888-11-09T03:00, at: [-0.07507, 51.51906], note: "She comes home. The light in Kelly’s room is out, and all is quiet. She lies awake until morning, and hears no cry."}
+      - {t: 1888-11-09T17:30, at: [-0.07507, 51.51906]}
+    events:
+      - {t: 1888-11-09T00:04, kind: leaves}
+      - {t: 1888-11-09T01:07, kind: leaves}
+      - {t: 1888-11-09T17:30, kind: leaves}
+  - id: prater
+    name: Elizabeth Prater
+    role: She lives in the room above Kelly’s
+    side: neighbours
+    later: "She is a witness at the inquest."
+    track:
+      - {t: 1888-11-09T00:58, at: [-0.07440, 51.51878]}
+      - {t: 1888-11-09T01:00, at: [-0.07488, 51.51872], note: "She stands at the corner of the court for twenty minutes. Nobody speaks to her."}
+      - {t: 1888-11-09T01:20, at: [-0.07488, 51.51872]}
+      - {t: 1888-11-09T01:21, at: [-0.07494, 51.51888], note: "She pushes two tables against her door and falls asleep."}
+      - {t: 1888-11-09T03:45, at: [-0.07494, 51.51888], note: "Her kitten wakes her. She hears a faint cry of “Oh, murder!”, which is nothing unusual here, and sleeps again."}
+      - {t: 1888-11-09T05:40, at: [-0.07494, 51.51888]}
+      - {t: 1888-11-09T05:45, at: [-0.07429, 51.51932], note: "She has a drink in the Ten Bells."}
+    events:
+      - {t: 1888-11-09T06:00, kind: leaves, text: "She goes back to bed and sleeps until eleven."}
+  - id: hutchinson
+    name: George Hutchinson
+    role: An unemployed labourer who knows Kelly
+    side: neighbours
+    later: "Three days later he tells the police that he met Kelly at two o’clock, and saw a well-dressed man go home with her. Nobody else saw this, and many writers doubt it."
+    track:
+      - {t: 1888-11-09T02:00, at: [-0.07330, 51.51740]}
+      - {t: 1888-11-09T02:10, at: [-0.07330, 51.51740]}
+      - {t: 1888-11-09T02:15, at: [-0.07492, 51.51866], note: "He stands across the street and watches the court."}
+      - {t: 1888-11-09T02:55, at: [-0.07492, 51.51866]}
+    events:
+      - {t: 1888-11-09T02:55, kind: leaves}
+  - id: lewis
+    name: Sarah Lewis
+    role: A laundress, on her way to friends in the court
+    side: neighbours
+    later: "She is a witness at the inquest."
+    track:
+      - {t: 1888-11-09T02:24, at: [-0.07460, 51.52105]}
+      - {t: 1888-11-09T02:30, at: [-0.07488, 51.51874], note: "The church clock says half past two. A stout man in a black hat stands opposite and looks up the court."}
+      - {t: 1888-11-09T02:31, at: [-0.07494, 51.51897]}
+      - {t: 1888-11-09T03:55, at: [-0.07494, 51.51897], note: "Sitting awake in a chair, she hears one loud scream of “Murder!”. She takes no notice."}
+      - {t: 1888-11-09T17:30, at: [-0.07494, 51.51897]}
+    events:
+      - {t: 1888-11-09T17:30, kind: leaves, text: "Only now do the police let people out of the court."}
+  - id: maxwell
+    name: Caroline Maxwell
+    role: Wife of a lodging-house keeper across the street
+    side: neighbours
+    later: "She swears to it at the inquest. The police think that she has the day or the woman wrong."
+    track:
+      - {t: 1888-11-09T08:00, at: [-0.07520, 51.51864]}
+      - {t: 1888-11-09T08:20, at: [-0.07520, 51.51864], note: "She says that she sees Kelly at the corner of the court, and speaks with her."}
+      - {t: 1888-11-09T08:50, at: [-0.07520, 51.51864]}
+    events:
+      - {t: 1888-11-09T08:50, kind: leaves}
   - id: bowyer
     name: Thomas Bowyer
     role: The landlord’s man, sent for the rent
     side: neighbours
+    later: "He is a witness at the inquest."
     track:
-      - {t: 1888-11-09T10:43, at: [-0.07492, 51.51880]}
-      - {t: 1888-11-09T10:45, at: [-0.07500, 51.51890]}
-      - {t: 1888-11-09T10:50, at: [-0.07492, 51.51880]}
+      - {t: 1888-11-09T10:43, at: [-0.07476, 51.51884]}
+      - {t: 1888-11-09T10:45, at: [-0.07476, 51.51884]}
+      - {t: 1888-11-09T10:46, at: [-0.07499, 51.51892], note: "He knocks twice. Then he puts his hand through a broken pane and lifts the curtain."}
+      - {t: 1888-11-09T10:48, at: [-0.07499, 51.51892]}
+      - {t: 1888-11-09T10:49, at: [-0.07476, 51.51884]}
+      - {t: 1888-11-09T10:51, at: [-0.07476, 51.51884]}
+      - {t: 1888-11-09T10:56, at: [-0.07605, 51.52185], note: "In Commercial Street he tells the police."}
+      - {t: 1888-11-09T10:58, at: [-0.07605, 51.52185]}
+      - {t: 1888-11-09T11:03, at: [-0.07490, 51.51878]}
     events:
-      - {t: 1888-11-09T10:55, kind: leaves, text: "He goes for the police in Commercial Street."}
+      - {t: 1888-11-09T11:20, kind: leaves}
+  - id: mccarthy
+    name: John McCarthy
+    role: Grocer and landlord of the court
+    side: neighbours
+    later: "He is a witness at the inquest."
+    track:
+      - {t: 1888-11-09T10:40, at: [-0.07473, 51.51886], note: "Kelly owes him 29 shillings. He sends his man to ask for it."}
+      - {t: 1888-11-09T10:50, at: [-0.07473, 51.51886]}
+      - {t: 1888-11-09T10:51, at: [-0.07500, 51.51893], note: "He looks through the window himself. For a moment he cannot say anything."}
+      - {t: 1888-11-09T10:53, at: [-0.07500, 51.51893]}
+      - {t: 1888-11-09T10:58, at: [-0.07607, 51.52187]}
+      - {t: 1888-11-09T10:59, at: [-0.07607, 51.52187]}
+      - {t: 1888-11-09T11:04, at: [-0.07494, 51.51884]}
+      - {t: 1888-11-09T13:30, at: [-0.07494, 51.51884], note: "He breaks the door open, on the order of the police."}
+      - {t: 1888-11-09T16:00, at: [-0.07494, 51.51884]}
+    events:
+      - {t: 1888-11-09T16:00, kind: leaves}
+  - id: beck
+    name: Walter Beck
+    role: Inspector at Commercial Street police station
+    side: authorities
+    track:
+      - {t: 1888-11-09T10:30, at: [-0.07603, 51.52188]}
+      - {t: 1888-11-09T10:59, at: [-0.07603, 51.52188]}
+      - {t: 1888-11-09T11:04, at: [-0.07502, 51.51886], note: "He sends for the doctor, and lets nobody leave the court."}
+      - {t: 1888-11-09T16:00, at: [-0.07502, 51.51886]}
+    events:
+      - {t: 1888-11-09T16:00, kind: leaves}
   - id: abberline
     name: Frederick Abberline
     role: Detective inspector from Scotland Yard
     side: authorities
     later: "He works on the case into the next year. Nobody is ever tried."
     track:
-      - {t: 1888-11-09T11:30, at: [-0.07503, 51.51886]}
+      - {t: 1888-11-09T11:20, at: [-0.07605, 51.52185]}
+      - {t: 1888-11-09T11:25, at: [-0.07605, 51.52185]}
+      - {t: 1888-11-09T11:30, at: [-0.07503, 51.51886], note: "He waits with the others for the bloodhounds."}
       - {t: 1888-11-09T16:00, at: [-0.07503, 51.51886]}
     events:
       - {t: 1888-11-09T16:00, kind: leaves, text: "He leaves Miller’s Court."}
+  - id: arnold
+    name: Thomas Arnold
+    role: Superintendent of the police in Whitechapel
+    side: authorities
+    track:
+      - {t: 1888-11-09T13:20, at: [-0.07605, 51.52185]}
+      - {t: 1888-11-09T13:28, at: [-0.07506, 51.51884], note: "The dogs will not come, he says. The door is to be forced."}
+      - {t: 1888-11-09T16:00, at: [-0.07506, 51.51884]}
+    events:
+      - {t: 1888-11-09T16:00, kind: leaves}
 
 moments:
   - t: 1888-08-30T22:00
@@ -387,32 +1146,65 @@ moments:
     facts: [["Common lodging-houses", "233"], ["People sleeping in them each night", "About 8,500"], ["A single bed", "4 pence"]]
   - t: 1888-08-31T02:32
     title: Polly Nichols
-    view: {center: [-0.0662, 51.5184], height: 800, tilt: 48, heading: 0}
+    view: {center: [-0.0680, 51.5176], height: 720, tilt: 48, heading: 0}
     body:
       - "It is half past two in the night. The lodging-house has sent Polly Nichols out, because she has no money. She laughed and pointed to her new hat: she would soon have it. On the corner of Whitechapel Road she meets her friend Emily Holland, who begs her to come home. Polly says no, and walks off along the road."
       - "She is 43 and has five children and a broken marriage. She drinks, and has lived in and out of workhouses. In spring she had a place as a servant, and wrote to her father: “It’s a grand place inside, with trees and gardens back and front.” She left it after three months."
     doubt: "Her husband said that she left him because of drink. Her father said that the husband had taken up with the nurse who came to help at a birth."
-  - t: 1888-08-31T03:42
-    title: Buck’s Row
-    view: {center: [-0.0606, 51.5200], height: 450, tilt: 50, heading: 60}
+  - t: 1888-08-31T03:12
+    title: The constables’ rounds
+    view: {center: [-0.0607, 51.5196], height: 620, tilt: 50, heading: 0}
     body:
-      - "An hour later two carmen on their way to work, Charles Cross and Robert Paul, find a woman lying by a gate in a dark street. They tell the first policeman they meet. The woman is Polly Nichols, and she has been murdered. Men were working in a slaughterhouse near by, and people slept a few steps away, but nobody heard a cry."
+      - "Forty minutes later. Each of these streets has a policeman who walks the same round all night. At a quarter past three John Neil goes through Buck’s Row and sees nobody. John Thain passes the end of it in Brady Street, as he does every thirty minutes. Jonas Mizen is on his round near Hanbury Street."
+      - "In Winthrop Street, just behind the row, three men are at work in a slaughterhouse with its gates open. Near them sits a night watchman, Alfred Mulshaw. He gets three shillings for thirteen hours, and will admit that he sometimes dozes."
+    doubt: "The places and hours are those that each man gave at the inquest. The streets in between are the likeliest way, not one that they told of."
+  - t: 1888-08-31T03:37
+    title: Two men on their way to work
+    view: {center: [-0.0610, 51.5200], height: 520, tilt: 50, heading: 40}
+    body:
+      - "At about twenty to four the carman Charles Cross comes down Buck’s Row on his way to work. By a gate he sees something like a tarpaulin. It is a woman. Another carman, Robert Paul, comes up behind him. “Come and look over here,” says Cross."
+      - "They feel her hands, which are cold. It is too dark to see that her throat is cut. Paul thinks that she may still be breathing. Both are late for work, so they walk on to look for a policeman."
+    doubt: "Nobody met a stranger in these minutes. The killer must have been gone for a very short time, or was still near."
+  - t: 1888-08-31T03:44
+    title: Neil’s lamp
+    view: {center: [-0.0612, 51.5196], height: 560, tilt: 50, heading: 20}
+    body:
+      - "At a quarter to four John Neil comes round again, half an hour after his last visit. By the light of his lamp he sees what the two carmen could not. It is Polly Nichols, and she has been murdered. He signals with his lamp to John Thain, who passes in Brady Street, and sends him for the doctor."
+      - "A few streets away the carmen have found Jonas Mizen. He goes to Buck’s Row, and Neil sends him for a handcart. Men were at work near by, and Emma Green slept in the cottage beside the gate, but nobody heard a cry."
+    doubt: "Mizen said that a carman told him that a policeman wanted him. Cross denied it, because he had seen no policeman. How Neil and the two men missed each other is not known either."
+  - t: 1888-08-31T04:00
+    title: The doctor
+    view: {center: [-0.0612, 51.5195], height: 560, tilt: 50, heading: 20}
+    body:
+      - "At about four Thain comes back with Dr Llewellyn, who lives in Whitechapel Road. He finds that Polly Nichols has been dead for no more than half an hour. The slaughtermen come to look, and so do a dozen others. Then Neil and Mizen take her to the mortuary on the handcart."
       - "She is not the first. Two other women, Emma Smith and Martha Tabram, have been killed in the district since April. Now the newspapers begin to connect the deaths."
     doubt: "Emma Smith said that she was attacked by two or three men. Whether Martha Tabram’s killer was the same man is not known."
-  - t: 1888-09-08T01:51
+  - t: 1888-09-08T01:49
     title: Annie Chapman
     view: {center: [-0.0752, 51.5190], height: 420, tilt: 50, heading: 20}
     body:
-      - "A week later another woman is sent out into the night for want of a bed. Annie Chapman is ill, and at ten to two she cannot pay at her lodging-house in Dorset Street. “Never mind, Tim,” she tells the keeper, Timothy Donovan. “I shall soon be back. Don’t let the bed.”"
+      - "A week later another woman is sent out into the night for want of a bed. Annie Chapman is ill, and at ten to two she cannot pay at her lodging-house in Dorset Street. “Never mind, Tim,” she tells the keeper, Timothy Donovan. “I shall soon be back. Don’t let the bed.” The watchman, John Evans, sees her go through a court and turn towards Spitalfields Church."
       - "She was married to a coachman at Windsor. One daughter died at twelve, and her son is disabled. She drank, and the marriage broke. Her husband sent her money every week until he died in 1886. Since then she has lived by crochet work and selling flowers, and sometimes from men."
     facts: [["Her usual bed", "Number 29"], ["Price", "8 pence, a double bed"]]
-  - t: 1888-09-08T06:01
-    title: A house with 17 people
-    view: {center: [-0.0731, 51.5203], height: 380, tilt: 50, heading: 0}
+  - t: 1888-09-08T04:43
+    title: The step in the yard
+    view: {center: [-0.0731, 51.5203], height: 420, tilt: 50, heading: 0}
     body:
-      - "Four hours later John Davis, who lives in the attic of 29 Hanbury Street, goes down to the yard behind the house. Annie Chapman lies there dead, a few minutes’ walk from the bed she could not pay for."
-      - "The house was built for silk weavers. Now 17 people live in it, a family to a room: carmen, two sisters from a cigar factory, a woman who sells meat for cats. The doors are never locked, because somebody is always coming or going. So anybody can get into the yard. A neighbour had heard a voice and something fall against the fence. He was on his way to work and did not look."
-    doubt: "The police doctor thought that she died before half past four. Three witnesses saw or heard things that point to about half past five. The map follows them."
+      - "Three hours later, just before dawn. Behind 29 Hanbury Street lies a yard with a fence on both sides. The doors of the house are never locked, so anybody can get in. John Richardson, whose mother rents rooms here, looks in on his way to the market, as thieves have been in the cellar."
+      - "He sits down on the back step and cuts a piece of leather from his boot. It is getting light, and he can see the whole yard. It is empty."
+  - t: 1888-09-08T05:18
+    title: A voice and a fall
+    view: {center: [-0.0733, 51.5201], height: 420, tilt: 50, heading: 0}
+    body:
+      - "Half an hour later Albert Cadosch, a carpenter, steps out into the yard next door. He hears a voice say “No”. A few minutes later something falls against the fence. He is thinking about his work, and does not look over."
+      - "In the street Elizabeth Long is on her way to the market. She passes a man and a woman who talk beside number 29. “Will you?” asks the man. “Yes,” says the woman. Long sees her face, and will know her again at the mortuary: Annie Chapman."
+    doubt: "Long heard the clock strike half past five, but by then Cadosch had already heard the fall. One of the two must be wrong by some minutes. The police doctor thought that she died an hour or more earlier, but then Richardson would have seen her."
+  - t: 1888-09-08T06:03
+    title: A house with 17 people
+    view: {center: [-0.0738, 51.5206], height: 560, tilt: 50, heading: 0}
+    body:
+      - "At six John Davis, who lives in the attic, goes down to the yard. Annie Chapman lies there dead, a few minutes’ walk from the bed she could not pay for. He calls in James Kent and James Green, who wait outside a workshop, and Henry Holland, who happens to pass. Then all of them run for the police."
+      - "In Spitalfields Market a policeman tells Holland that he may not leave his post. But Inspector Joseph Chandler sees the running men in Commercial Street, and comes. The house was built for silk weavers. Now 17 people live in it, a family to a room: carmen, two sisters from a cigar factory, a woman who sells meat for cats."
   - t: 1888-09-10T21:00
     title: Rumour looks for a stranger
     view: {center: [-0.0630, 51.5172], height: 1300, tilt: 45, heading: 0}
@@ -434,24 +1226,56 @@ moments:
       - "Elizabeth Stride was born on a small farm near Gothenburg in Sweden, and came to London in 1866. She married a carpenter and kept a coffee shop with him. Now she cleans and sews. Today she has earned sixpence, and goes for a drink with the keeper of her lodging-house, Elizabeth Tanner."
       - "Catherine Eddowes lodges in another house with John Kelly. “She was a very jolly woman, always singing,” says its keeper. They are back from picking hops in Kent, without money, and have pawned his boots. This afternoon she went to look for her daughter, and she has not come back."
     doubt: "Stride told people that her husband and children had drowned in a famous shipwreck. It was not true. Why she said so is not known."
-  - t: 1888-09-30T01:01
-    title: Berner Street
-    view: {center: [-0.0656, 51.5138], height: 380, tilt: 50, heading: -20}
+  - t: 1888-09-29T23:42
+    title: A couple in Berner Street
+    view: {center: [-0.0654, 51.5136], height: 420, tilt: 50, heading: -20}
     body:
-      - "Elizabeth Stride went out again at about half past seven. At one in the night Louis Diemschutz, the steward of a workers’ club in Berner Street, drives his pony into the yard. It shies at something in the dark. It is Elizabeth Stride, and she was killed only a short time before."
-      - "The club is the International Working Men’s Club, where many members are Jews from eastern Europe. They have held a debate, and some have stayed on to sing. Now they run for the police, who then search them all."
-    doubt: "Several people saw her with a man that night, and their descriptions differ. Some writers think that she was killed by somebody else than the other women."
-  - t: 1888-09-30T01:05
+      - "Elizabeth Stride went out again at half past seven. Four hours later William Marshall stands at his door in Berner Street. Across the way a man and a woman talk, and he kisses her. “You would say anything but your prayers,” says the man, and she laughs. Marshall will know her again: it is Elizabeth Stride."
+      - "Up the street, at number 40, is the International Working Men’s Club. Many of its members are Jews from eastern Europe. They have held a debate, led by Morris Eagle, who now walks his young lady home. Some stay on to sing."
+  - t: 1888-09-30T00:31
+    title: Five people pass
+    view: {center: [-0.0653, 51.5138], height: 420, tilt: 50, heading: -20}
+    body:
+      - "Half past twelve. Constable William Smith comes by on his round and sees Elizabeth Stride across from the club, with a man who holds a parcel. Ten minutes later Morris Eagle comes back through the dark yard, and notices nothing."
+      - "Then James Brown, who has bought his supper, passes a couple by the school. And Israel Schwartz, on his way home, sees a man throw a woman to the ground in the gateway. He is afraid, and runs. Fanny Mortimer stands at her door a little later, listens to the singing, and sees nobody."
+    doubt: "Brown and Schwartz both spoke of a quarter to one, and can hardly both be right. Those who saw a man described him differently, so he may not have been the same one. The men are not drawn, because nobody knows who they were."
+  - t: 1888-09-30T00:59
+    title: The pony shies
+    view: {center: [-0.0650, 51.5141], height: 480, tilt: 50, heading: 0}
+    body:
+      - "At one o’clock Louis Diemschutz, the steward of the club, drives his pony into the yard. It shies at something in the dark. It is Elizabeth Stride, and she was killed only a short time before."
+      - "Diemschutz runs along Fairclough Street and finds no policeman, but Edward Spooner comes back with him. Eagle runs up to Commercial Road and meets Constable Henry Lamb. Lamb shuts the gates and sends for a doctor, Frederick Blackwell, who looks at his watch when he comes: sixteen minutes past one. Everybody in the yard is searched."
+    doubt: "Some writers think that she was killed by somebody else than the other women."
+  - t: 1888-09-30T01:15
     title: The way home from the cell
-    view: {center: [-0.0784, 51.5150], height: 750, tilt: 45, heading: 0}
+    view: {center: [-0.0785, 51.5152], height: 800, tilt: 45, heading: 0}
     body:
-      - "At one o’clock, just as the cart turns into the yard in Berner Street, Catherine Eddowes is let out of a police cell in the City. In the evening she was found drunk on the pavement in Aldgate, and later she was heard singing to herself in the cell. “All right. Good night, old cock,” she says, and walks off."
-      - "At half past one the policeman Edward Watkins walks through Mitre Square and sees nobody. At sixteen minutes to two he comes back and finds her there, dead. Berner Street is twelve minutes’ walk away. John Kelly knew that she had been locked up, and expected her in the morning."
+      - "At one o’clock, just as the pony turned into the yard, Catherine Eddowes was let out of a police cell in the City. In the evening the constable Lewis Robinson had found her drunk on the pavement in Aldgate. “All right. Good night, old cock,” she said to the gaoler, George Hutt. Now she is somewhere in these streets, not far from Berner Street."
+      - "Edward Watkins is on his round here. It takes him fourteen minutes, always through the same streets, and always through the dark Mitre Square. James Harvey has the round beside his."
+  - t: 1888-09-30T01:33
+    title: A corner of Duke Street
+    view: {center: [-0.0777, 51.5139], height: 400, tilt: 50, heading: 0}
+    body:
+      - "Three minutes ago Watkins walked through Mitre Square, and it was empty. Now Joseph Lawende and two friends leave their club in Duke Street. At the corner of a passage to the square a man and a woman stand and talk. She has her hand on his chest. By her clothes, Lawende will say that it was Catherine Eddowes."
+      - "A few minutes later James Harvey walks down the same passage as far as the edge of the square. He sees nobody and hears nothing. Then he turns back, as his round demands."
+  - t: 1888-09-30T01:43
+    title: Fourteen minutes
+    view: {center: [-0.0774, 51.5140], height: 480, tilt: 50, heading: 0}
+    body:
+      - "At sixteen minutes to two Watkins comes round again, and finds Catherine Eddowes dead in the corner of the square. He calls the watchman of a warehouse, George Morris, who was sweeping his steps a few metres away and heard nothing. Morris runs into Aldgate and blows his whistle."
+      - "Harvey comes back, with a constable named Holland, who fetches the nearest doctor, George Sequeira. Inspector Collard comes from Bishopsgate and has the streets searched. In her lodging-house John Kelly knows only that she was locked up, and expects her in the morning."
+  - t: 1888-09-30T02:12
+    title: Past a doorway in Goulston Street
+    view: {center: [-0.0756, 51.5160], height: 620, tilt: 48, heading: 0}
+    body:
+      - "The killer has got away between the policemen. Detectives of the City search the streets to the east. At twenty past two one of them, Daniel Halse, goes through Goulston Street. Constable Alfred Long passes there at the same time. Neither sees anything."
+      - "When Long comes by again at five to three, a piece of cloth with blood on it lies in a doorway. It fits the apron that Catherine Eddowes is wearing. So the killer went this way, back towards the lodging-houses."
+    doubt: "Long was sure that the cloth was not there at twenty past two. If he is right, the killer was still in the streets more than half an hour after the murder."
   - t: 1888-09-30T05:20
     title: Writing on a wall
     view: {center: [-0.0750, 51.5164], height: 420, tilt: 50, heading: 0}
     body:
-      - "The killer has left a trace. In a doorway in Goulston Street a constable finds a piece of cloth. It fits the apron that Catherine Eddowes is wearing. Above it somebody has written with chalk that the Jews will not be blamed for nothing. Most people who live round about are Jews, and the Sunday market is about to open."
+      - "Three hours later, in the same doorway. Above the place where the cloth lay, somebody has written with chalk that the Jews will not be blamed for nothing. Most people who live round about are Jews, and the Sunday market is about to open."
       - "The police fear that they will be attacked. Sir Charles Warren, the head of the Metropolitan Police, comes himself and has the words wiped off at half past five. The City police had wanted to photograph them first."
     doubt: "Nobody knows who wrote it, or when. Scribbles against Jews were common there. The policemen who read it did not agree on the exact words."
   - t: 1888-10-08T13:32
@@ -466,15 +1290,35 @@ moments:
     view: {center: [-0.0750, 51.5188], height: 380, tilt: 50, heading: 10}
     body:
       - "A month goes by without a murder. In Miller’s Court, off Dorset Street, Mary Jane Kelly rents a small room. She is about 25. She has said that she was born in Limerick, grew up in Wales, and was married at 16 to a miner who died in an explosion. She owes more than six weeks’ rent."
-      - "Joseph Barnett lived here with her, but has moved out because she took in homeless women. He still visits her, and this evening he is sorry that he has no money to give. To her friend Lizzie Albrook she says: “Whatever you do, don’t you do wrong and turn out as I have.” Near midnight a neighbour hears her singing."
+      - "Joseph Barnett lived here with her, but has moved out because she took in homeless women. He still visits her, and this evening he is sorry that he has no money to give. To her friend Lizzie Albrook she says: “Whatever you do, don’t you do wrong and turn out as I have.”"
     doubt: "Almost all that is known of her early life is what she told Barnett. Nobody has found papers that prove it."
+  - t: 1888-11-08T23:43
+    title: Singing in Miller’s Court
+    view: {center: [-0.0749, 51.5188], height: 360, tilt: 50, heading: 10}
+    body:
+      - "Four hours later Mary Ann Cox, a widow who lives at the end of the court, comes home behind Mary Jane Kelly and a man with a pot of beer. “Good night, I am going to have a song,” says Kelly. Through the wall Cox hears an Irish song about a mother’s grave."
+      - "Cox goes out again at midnight. When she comes in at one to warm her hands, Kelly is still singing. Elizabeth Prater, who lives upstairs, stands at the corner of the court until twenty past one, and then goes to bed."
+    doubt: "Prater said that she heard no singing at all."
+  - t: 1888-11-09T02:22
+    title: A cry in the night
+    view: {center: [-0.0748, 51.5190], height: 420, tilt: 50, heading: 10}
+    body:
+      - "Half past two. Sarah Lewis comes to sleep at a friend’s in the court. A stout man stands across the street and looks up at it. He may be George Hutchinson, who later says that he waited there. At three Mary Ann Cox comes home, and the light in Kelly’s room is out."
+      - "Shortly before four both Prater and Lewis hear a cry of “Murder!”. Neither gets up. Such cries are common here. Cox, who lies awake, hears nothing."
+    doubt: "Hutchinson said that he saw Kelly go home at two with a well-dressed man. He came forward only after the inquest, and nobody else saw them."
+  - t: 1888-11-09T10:42
+    title: The rent
+    view: {center: [-0.0752, 51.5194], height: 560, tilt: 48, heading: 0}
+    body:
+      - "Morning, on the day of the Lord Mayor’s show. Kelly’s landlord, John McCarthy, keeps a shop at the corner of the court. He sends his man Thomas Bowyer for the rent. Bowyer knocks, gets no answer, and looks in at the broken window. Mary Jane Kelly has been murdered in her room."
+      - "The two men go to the police station in Commercial Street. Inspector Walter Beck comes back with them and lets nobody leave the court. Dr Phillips comes at a quarter past eleven, for the third time in nine weeks, and Inspector Frederick Abberline a little later."
+    doubt: "Caroline Maxwell, a neighbour, swore that she spoke with Kelly after eight that morning. The police thought that she had mistaken the day or the woman."
   - t: 1888-11-09T11:50
     title: The day of the Lord Mayor
     view: {center: [-0.0748, 51.5189], height: 450, tilt: 50, heading: 0}
     body:
-      - "The next day is that of the Lord Mayor’s show. At a quarter to eleven Thomas Bowyer comes for the rent, gets no answer, and looks in at the broken window. Mary Jane Kelly has been murdered in her room. Two women had heard a cry of “Murder!” in the night, and did nothing, because such cries were common there."
-      - "More than a thousand people press into each end of the street. The police wait until half past one before they force the door, because they expect bloodhounds that never come."
-    doubt: "One neighbour swore that she spoke with Kelly after eight that morning. The police thought that she had mistaken the day or the woman."
+      - "By noon more than a thousand people press into each end of Dorset Street. On the same day the City celebrates its new Lord Mayor with a procession."
+      - "The police wait until half past one before they force the door, because they expect bloodhounds that never come. Inside, Abberline finds the ashes of a great fire in the grate, and one small candle."
   - t: 1888-11-19T12:35
     title: What was left
     view: {center: [-0.0772, 51.5264], height: 700, tilt: 48, heading: 0}
@@ -487,7 +1331,8 @@ notes:
   - "The words of friends and witnesses come from the inquests, as the Daily Telegraph printed them in 1888. Reporters shortened what was said, and spellings of names differ. Mary Ann Nichols’s letter and Mary Jane Kelly’s words to Lizzie Albrook are quoted from Wikipedia."
   - "Five women are told of here because a police surgeon linked their deaths in November 1888, and most writers have followed him. It is an opinion, not a proof."
   - "The men who were seen with the women are not drawn, since nobody knows who they were. The wounds are left out on purpose."
-  - "Many of these streets were rebuilt or renamed. Buck’s Row, Hanbury Street, Berner Street and Mitre Square are placed by today’s streets, and Dorset Street, Miller’s Court and the lodging-houses by descriptions, to within about 50 metres. The women’s ways between the places where they were seen are estimated."
+  - "Many of these streets were rebuilt or renamed. Buck’s Row, Hanbury Street, Berner Street and Mitre Square are placed by today’s streets, and Dorset Street, Miller’s Court and the lodging-houses by descriptions, to within about 50 metres."
+  - "Constables and witnesses stand where they said that they were, at the hours that they gave. Many of them guessed the time, so some hours are shifted by a few minutes to fit together. Between two known places everybody takes the shortest way along the streets of 1888. Which streets they took is known only for a few, such as Edward Watkins. Many of the small streets are themselves estimates."
 sources:
   - {title: "Inquest on Mary Ann Nichols, The Daily Telegraph, September 1888 (Casebook)", url: "https://www.casebook.org/official_documents/inquests/inquest_nichols.html"}
   - {title: "Inquest on Annie Chapman, The Daily Telegraph, September 1888 (Casebook)", url: "https://www.casebook.org/official_documents/inquests/inquest_chapman.html"}
@@ -504,6 +1349,7 @@ sources:
   - {title: "Wikipedia, Elizabeth Stride", url: "https://en.wikipedia.org/wiki/Elizabeth_Stride"}
   - {title: "Wikipedia, Catherine Eddowes", url: "https://en.wikipedia.org/wiki/Catherine_Eddowes"}
   - {title: "Wikipedia, Mary Jane Kelly", url: "https://en.wikipedia.org/wiki/Mary_Jane_Kelly"}
+  - {title: "Wikipedia, Israel Schwartz", url: "https://en.wikipedia.org/wiki/Israel_Schwartz"}
   - {title: "Wikipedia, John Pizer", url: "https://en.wikipedia.org/wiki/John_Pizer"}
   - {title: "Wikipedia, Whitechapel Vigilance Committee", url: "https://en.wikipedia.org/wiki/Whitechapel_Vigilance_Committee"}
   - {title: "Wikipedia, Goulston Street graffito", url: "https://en.wikipedia.org/wiki/Goulston_Street_graffito"}

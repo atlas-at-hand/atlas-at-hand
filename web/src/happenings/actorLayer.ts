@@ -4,7 +4,7 @@
 import type { GlobeMap } from '../gl/map';
 import { metresPerPixel, pixelRatio, type Place, projector, type View } from '../gl/view';
 import { INKS } from '../wars/looks';
-import { goesFar, type Person, personAt, pointAt, type Standing, type Unit, unitAt, wayOf } from './happenings';
+import { goesFar, type Person, personAt, type Standing, turnsOf, type Unit, unitAt, wayOf } from './happenings';
 import type { Player } from './player';
 
 type Spot = { x: number; y: number };
@@ -39,6 +39,8 @@ const PIN = 11;
 const PINS: readonly (readonly [number, number])[] = [30, 54, 78, 102].flatMap((up) => [0, 25, -25, 50, -50, 75, -75].map((side) => [side, up] as const));
 /** How long a unit's trail goes back: this part of the stretch between two moments. */
 const TRAIL = 0.45;
+/** How many minutes the trail of somebody on foot goes back at most. */
+const STEPS = 12;
 const TURN = Math.PI * (3 - Math.sqrt(5));
 
 export class ActorLayer {
@@ -156,6 +158,7 @@ export class ActorLayer {
     // Those further back first.
     for (const block of [...this.blocks].sort((a, b) => a.spot.y - b.spot.y)) this.unit(block, metresPerPixel(view));
     this.placePeople(spotOf, inside, { width, height });
+    this.steps(spotOf);
     // All pins lie over all figures, and whoever the story names first on top.
     for (const one of this.people) this.stand(one, metresPerPixel(view));
     for (const one of [...this.people].reverse()) this.pin(one);
@@ -215,31 +218,53 @@ export class ActorLayer {
     context.globalAlpha = 1;
   }
 
-  /** The way a unit came lately, fading behind it. */
-  private trail({ unit, ink }: PlacedUnit, spotOf: (at: readonly [number, number]) => Spot | null): void {
+  /** The minute at which the trails begin. */
+  private get since(): number {
     const { minute, happening, moment } = this.player;
     const stretch = (happening.moments[moment + 1]?.m ?? happening.until) - happening.moments[moment]!.m;
-    const from = minute - Math.max(stretch * TRAIL, 1);
-    const first = Math.max(0, pointAt(unit.track, from));
-    const places = [from, ...unit.track.slice(first + 1).map(({ m }) => m).filter((m) => m > from && m < minute), minute]
-      .flatMap((m) => {
-        const standing = unitAt(unit, Math.max(m, unit.track[0]!.m));
-        return standing ? [standing.at] : [];
-      });
-    const spots = places.map(spotOf);
-    this.context.strokeStyle = ink;
-    for (let i = 1; i < spots.length; i++) {
-      const [a, b] = [spots[i - 1], spots[i]];
-      if (!a || !b || Math.hypot(a.x - b.x, a.y - b.y) < 1) continue;
-      const part = i / (spots.length - 1);
-      this.context.globalAlpha = 0.1 + 0.4 * part;
-      this.context.lineWidth = 1 + 2.5 * part;
-      this.context.beginPath();
-      this.context.moveTo(a.x, a.y);
-      this.context.lineTo(b.x, b.y);
-      this.context.stroke();
+    return minute - Math.max(stretch * TRAIL, 1);
+  }
+
+  /** The way a unit came lately, fading behind it. */
+  private trail({ unit, ink }: PlacedUnit, spotOf: (at: readonly [number, number]) => Spot | null): void {
+    this.fading(unit.track, Math.max(this.since, unit.track[0]!.m), (minute) => unitAt(unit, minute)?.at, ink, 3.5, null, spotOf);
+  }
+
+  /** The way that people came lately where they keep to streets, so that the reader sees which. */
+  private steps(spotOf: (at: readonly [number, number]) => Spot | null): void {
+    for (const { person, ink, dead } of this.people) {
+      if (dead || !person.track.some(({ way }) => way)) continue;
+      const since = Math.max(this.since, this.player.minute - STEPS, person.track[0]!.m);
+      this.fading(person.track, since, (minute) => personAt(person, minute, this.units)?.at, ink, 3, this.dark ? '#0f151c' : '#fdfdfb', spotOf);
     }
-    this.context.globalAlpha = 1;
+  }
+
+  private fading(
+    track: Parameters<typeof turnsOf>[0], from: number, placeAt: (minute: number) => readonly [number, number] | undefined, ink: string, wide: number, edge: string | null,
+    spotOf: (at: readonly [number, number]) => Spot | null,
+  ): void {
+    const { minute } = this.player;
+    const { context } = this;
+    const spots = [from, ...turnsOf(track).filter((m) => m > from && m < minute), minute].map((m) => {
+      const place = placeAt(m);
+      return place ? spotOf(place) : null;
+    });
+    // Between houses a line needs a light edge to be seen.
+    for (const [colour, more, strong] of [...(edge === null ? [] : [[edge, 2.4, 0.75] as const]), [ink, 0, edge === null ? 0.5 : 1] as const]) {
+      context.strokeStyle = colour;
+      for (let i = 1; i < spots.length; i++) {
+        const [a, b] = [spots[i - 1], spots[i]];
+        if (!a || !b || Math.hypot(a.x - b.x, a.y - b.y) < 1) continue;
+        const part = i / (spots.length - 1);
+        context.globalAlpha = strong * (0.2 + 0.8 * part);
+        context.lineWidth = 1 + (wide - 1) * part + more;
+        context.beginPath();
+        context.moveTo(a.x, a.y);
+        context.lineTo(b.x, b.y);
+        context.stroke();
+      }
+    }
+    context.globalAlpha = 1;
   }
 
   private unit(block: PlacedUnit, perPixel: number): void {

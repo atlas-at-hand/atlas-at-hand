@@ -14,6 +14,9 @@ city: rome                       # optional: a city of the atlas
 war: caesars-civil-war           # optional: a war of World at War, with the number of its step, from 1
 step: 3
 clock: true                      # false for a voyage, which tells days and no hours
+streets: true                    # optional, in a city: its people keep to the streets of their year, see below
+passages:                        # with it: yards and alleys that the 3D city lacks, as lines
+  - [[12.4760, 41.8950], [12.4762, 41.8953]]
 start: -44-03-14T20:00           # -44 is 44 BCE. Dates before 15 October 1582 are Julian
 end: -44-03-20T16:00
 view: {center: [12.481, 41.8936], height: 1900, tilt: 48, heading: 20}   # or {center: [...], size_km: [6, 4]}
@@ -26,7 +29,7 @@ units:                           # groups that move together
     type: crowd                  # crowd: people on foot, as figures. TYPES in happenings.py has the rest
     commander: brutus            # optional: the id of a person of this file
     strength: 300
-    track:                       # where it was. Between two points it moves in a straight line, and its state holds until the next one
+    track:                       # where it was. Between two points it moves in a straight line, or along the streets, and its state holds until the next one
       - {t: -44-03-15T08:00, at: [12.4762, 41.8953], frontage_m: 40, depth_m: 25}
       - {t: -44-03-15T11:46, at: [12.4762, 41.8953], state: routed, note: "They run out without a word."}
       - {t: -44-03-15T12:10, at: [12.4772, 41.8943], state: gone}
@@ -42,7 +45,7 @@ people:
     later: "..."                 # optional, for a unit too: what became of them after the story. Their card tells it
     events:                      # killed, wounded and captured mark the person. leaves takes them off the map, with or without a text
       - {t: -44-03-15T11:46, kind: killed, text: "Killed with 23 wounds."}
-moments:                         # what the reader steps through, 6 to 15
+moments:                         # what the reader steps through, 6 to 15, or more for a story of several nights
   - t: -44-03-15T11:40
     title: The murder
     view: {center: [12.4764, 41.8954], height: 300, tilt: 55, heading: -80}   # without one, that of the moment before
@@ -68,6 +71,18 @@ sources:
 - **A voyage, or an event that goes farther than 50 km, shows its whole way:** a line behind the ship or coach and dots ahead. So give a point at each cape, strait and bend.
 - **The view shows the people of its moment** until the next one begins, also where they walk to. Begin a moment when its action starts, not when it is over.
 - **Look at every moment** in the app. A crowd must stand in the square, and not on the roof beside it. `facing` turns it.
+
+## People in the streets
+
+Without `streets: true` everybody moves in a straight line, through houses too. With it they take the shortest way along the streets that the 3D city shows in that year. After changing a track, a passage or the city's streets, run in `pipeline/`
+
+    uv run python -m atlas.derivations.happening_ways [id]
+
+which needs the city derived, writes the ways to `ways/<id>.json`, to be committed with the story, and names who would have to run or creep. The check says if a way is missing. `happening_ways.py` holds the rules.
+
+- **Give a point at each corner that a source names**, as for a constable's round. The rest is the shortest way, and the notes say so.
+- **Somebody whom nobody saw for hours is off the map:** `kind: leaves`, and a point of the track when they are seen again. They do not walk in between.
+- **Look at who meets whom.** Two people whose ways cross must have seen each other, or the text says why not.
 
 ## The ground of a battle
 

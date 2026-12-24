@@ -1,34 +1,57 @@
 // The clock of a happening. Battles go by in hours and voyages in years, with little to see for long stretches, so the
 // clock runs at an even pace from moment to moment rather than over the minutes: each stretch gets time to read its
-// text, and a long one a little more.
+// text, and a long one a little more. Within a stretch it hurries through the hours in which nobody moves.
 
-import { type Happening, pointAt } from './happenings';
+import { busy, type Happening, latestNotes, pointAt } from './happenings';
 
 /** Seconds that a stretch between two moments takes at the ordinary speed. */
 const [SHORTEST, LONGEST] = [12, 26];
+/** Seconds to read a note of the tracks. A stretch of an event in which much is told takes longer; a battle has too many notes to read them all. */
+const NOTE = 2;
+/** The most of a stretch's time that goes to the hours in which nobody moves. */
+const IDLE = 0.2;
 export const SPEEDS = [1, 2, 4] as const;
 
-/** The minutes at which the stretches begin and end, and the seconds of play at each. */
+/** The minutes at which the clock changes its pace, those of the moments among them, and the seconds of play at each. */
 export interface Course {
   minutes: number[];
   seconds: number[];
 }
 
-export function courseOf({ moments, until }: Pick<Happening, 'moments' | 'until'>): Course {
-  const minutes = moments.map(({ m }) => m);
-  if (until > minutes.at(-1)!) minutes.push(until);
-  const even = (minutes.at(-1)! - minutes[0]!) / (minutes.length - 1);
-  const seconds = [0];
-  for (let i = 1; i < minutes.length; i++) {
-    const long = (minutes[i]! - minutes[i - 1]!) / even;
-    seconds.push(seconds[i - 1]! + Math.min(LONGEST, SHORTEST * Math.max(1, Math.sqrt(long))));
+export function courseOf({ moments, until, kind, ...actors }: Pick<Happening, 'moments' | 'until' | 'kind' | 'units' | 'people'>): Course {
+  const ends = moments.map(({ m }) => m);
+  if (until > ends.at(-1)!) ends.push(until);
+  const even = (ends.at(-1)! - ends[0]!) / (ends.length - 1);
+  const action = busy(actors);
+  const [minutes, seconds] = [[ends[0]!], [0]];
+  for (let i = 1; i < ends.length; i++) {
+    const [from, to] = [ends[i - 1]!, ends[i]!];
+    const time = Math.min(LONGEST, Math.max(SHORTEST, SHORTEST * Math.sqrt((to - from) / even), kind === 'event' ? latestNotes(actors, to, from).length * NOTE : 0));
+    const parts = action.map(([start, end]) => [Math.max(from, start), Math.min(to, end)] as const).filter(([start, end]) => end > start);
+    const moving = parts.reduce((sum, [start, end]) => sum + end - start, 0);
+    const still = to - from - moving;
+    const idle = moving === 0 ? 1 : Math.min(IDLE, still / (to - from));
+    let [minute, second] = [from, seconds.at(-1)!];
+    const go = (end: number, pace: number) => {
+      if (end <= minute) return;
+      second += (end - minute) * pace;
+      minute = end;
+      minutes.push(minute);
+      seconds.push(second);
+    };
+    for (const [start, end] of parts) {
+      go(start, (time * idle) / still);
+      go(end, (time * (1 - idle)) / moving);
+    }
+    go(to, (time * idle) / still);
   }
   return { minutes, seconds };
 }
 
 /** The value on one side of a course for a value on the other. */
 function along(from: readonly number[], to: readonly number[], value: number): number {
-  const i = Math.min(from.length - 2, Math.max(0, pointAt(from.map((m) => ({ m })), value)));
+  let i = 0;
+  while (i < from.length - 2 && from[i + 1]! <= value) i++;
   const part = Math.min(1, Math.max(0, (value - from[i]!) / (from[i + 1]! - from[i]!)));
   return to[i]! + (to[i + 1]! - to[i]!) * part;
 }

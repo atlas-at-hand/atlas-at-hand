@@ -36,6 +36,8 @@ export type UnitState = 'formed' | 'moving' | 'engaged' | 'routed' | 'disabled' 
 export interface UnitPoint {
   m: number;
   at: LonLat;
+  /** The corners of the way on to the next point, where it is not a straight line. */
+  way?: LonLat[];
   /** Degrees from north. Without it a unit faces the way it goes. */
   facing?: number;
   /** Metres across its front, and from front to back. */
@@ -69,6 +71,8 @@ export interface Unit {
 export interface PersonPoint {
   m: number;
   at?: LonLat;
+  /** As with a unit. */
+  way?: LonLat[];
   /** The unit the person moves with. */
   with?: string;
   note?: string;
@@ -139,6 +143,31 @@ export const bearing = (from: LonLat, to: LonLat): number => {
 };
 
 const between = ([lon, lat]: LonLat, [east, north]: LonLat, part: number): LonLat => [wrap(lon + wrap(east - lon) * part), lat + (north - lat) * part];
+
+/** The place at a part of a way from its beginning, and the direction in which the way goes there. */
+function along(from: LonLat, way: readonly LonLat[] | undefined, to: LonLat, part: number): { at: LonLat; facing: number | null } {
+  if (!way?.length) return { at: between(from, to, part), facing: null };
+  const corners = [from, ...way, to];
+  const lengths = corners.slice(1).map((corner, i) => Math.hypot(...away(corners[i]!, corner)));
+  let left = lengths.reduce((sum, length) => sum + length, 0) * part;
+  let i = 0;
+  while (i < lengths.length - 1 && left >= lengths[i]!) left -= lengths[i++]!;
+  return { at: between(corners[i]!, corners[i + 1]!, lengths[i] ? Math.min(1, left / lengths[i]!) : 0), facing: bearing(corners[i]!, corners[i + 1]!) };
+}
+
+/** The minutes at which a track turns: at its points, and at the corners of the ways between them. */
+export function turnsOf(track: readonly { m: number; at?: LonLat; way?: LonLat[] }[]): number[] {
+  return track.flatMap(({ m, at, way }, i) => {
+    const next = track[i + 1];
+    if (!at || !way?.length || !next?.at) return [m];
+    const corners = [at, ...way, next.at];
+    const lengths = corners.slice(1).map((corner, k) => Math.hypot(...away(corners[k]!, corner)));
+    const whole = lengths.reduce((sum, length) => sum + length, 0) || 1;
+    let gone = 0;
+    return [m, ...lengths.slice(0, -1).map((length) => m + ((next.m - m) * (gone += length)) / whole)];
+  });
+}
+
 /** Whether a track leads out of a town and its surroundings. */
 export const goesFar = (track: readonly { at: LonLat }[]): boolean => track.some(({ at }) => Math.hypot(...away(track[0]!.at, at)) > 50_000);
 
@@ -202,13 +231,14 @@ export function unitAt({ track, size, side }: Pick<Unit, 'track' | 'size' | 'sid
   // Under way a unit faces where it goes, also where its track turns only at the next point.
   const going = next !== undefined && !same(point.at, next.at);
   const [from, to] = [facingAt(track, i), next ? facingAt(track, i + 1) : 0];
+  const on = next && along(point.at, point.way, next.at, part);
   const last = <Key extends 'note' | 'side'>(key: Key) => {
     for (let k = i; k >= 0; k--) if (track[k]![key] !== undefined) return track[k]![key];
     return undefined;
   };
   return {
-    at: next ? between(point.at, next.at, part) : point.at,
-    facing: next ? (from + wrap(to - from) * (going && point.facing === undefined ? smooth(0.8, 1, part) : part) + 360) % 360 : from,
+    at: on ? on.at : point.at,
+    facing: on && on.facing !== null && point.facing === undefined ? on.facing : next ? (from + wrap(to - from) * (going && point.facing === undefined ? smooth(0.8, 1, part) : part) + 360) % 360 : from,
     width: mix(point.width, next?.width, size[0]),
     depth: mix(point.depth, next?.depth, size[1]),
     state,
@@ -237,7 +267,7 @@ export interface PersonStanding {
 const REMAINS = 7 * 1440;
 
 /**
- * Where a person is at a minute. With a unit the person goes where it goes, and between two places in a straight line.
+ * Where a person is at a minute. With a unit the person goes where it goes, and between two places along the way of the track.
  * Whoever is killed stays where they fell, or on board their ship.
  */
 export function personAt(person: Person, minute: number, units: ReadonlyMap<string, Unit>): PersonStanding | null {
@@ -261,10 +291,38 @@ export function personAt(person: Person, minute: number, units: ReadonlyMap<stri
   const [x, y] = away(here, there);
   const walk = point.with !== undefined || next.with !== undefined ? Math.min(next.m - point.m, Math.max(2, Math.hypot(x, y) / WALK)) : next.m - point.m;
   const part = Math.min(1, Math.max(0, (minute - (next.m - walk)) / walk));
-  return { at: between(here, there, part), with: part === 0 ? (point.with ?? null) : null, moving: part > 0 && !same(here, there), ...rest };
+  return { at: along(here, point.way, there, part).at, with: part === 0 ? (point.with ?? null) : null, moving: part > 0 && !same(here, there), ...rest };
 }
 /** Metres a minute. */
 const WALK = 80;
+
+/** The stretches of time in which something can be seen to happen: somebody goes from one place to another, or a fight is on. */
+export function busy({ units, people }: Pick<Happening, 'units' | 'people'>): [from: number, until: number][] {
+  const found = [
+    ...units.flatMap(({ track }) => track.flatMap((point, i): [number, number][] => {
+      const next = track[i + 1];
+      return next && point.state !== 'gone' && (!same(point.at, next.at) || point.state === 'engaged' || point.state === 'routed') ? [[point.m, next.m]] : [];
+    })),
+    ...people.flatMap(({ track, events }) => track.flatMap((point, i): [number, number][] => {
+      const next = track[i + 1];
+      if (!next?.at || !point.at || same(point.at, next.at)) return [];
+      return [[point.m, events.find(({ m, kind }) => kind === 'leaves' && m >= point.m && m < next.m)?.m ?? next.m]];
+    })),
+  ].sort(([a], [b]) => a - b);
+  const joined: [number, number][] = [];
+  for (const [from, until] of found) {
+    const last = joined.at(-1);
+    if (last && from <= last[1]) last[1] = Math.max(last[1], until);
+    else if (until > from) joined.push([from, until]);
+  }
+  return joined;
+}
+
+/** Whether a person is on the map at some time between two minutes. */
+export function around(person: Person, units: ReadonlyMap<string, Unit>, from: number, until: number): boolean {
+  const turns = [...person.track, ...(person.track.flatMap((point) => (point.with === undefined ? [] : units.get(point.with)!.track)))].map(({ m }) => m);
+  return [from, ...turns.filter((m) => m > from && m < until)].some((minute) => personAt(person, minute, units) !== null);
+}
 
 /** What the tracks say happened in the minutes up to one, in the order in which it happened. */
 export function latestNotes({ units, people }: Pick<Happening, 'units' | 'people'>, minute: number, since: number): { m: number; who: string; text: string }[] {

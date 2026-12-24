@@ -2,7 +2,7 @@
 // that plays it lies over the map (PlayerBar).
 
 import { useEffect, useMemo, useSyncExternalStore } from 'react';
-import { type Happening, type HappeningEntry, KINDS, laterOf, latestNotes } from '../happenings/happenings';
+import { around, type Happening, type HappeningEntry, KINDS, laterOf, latestNotes } from '../happenings/happenings';
 import type { Player } from '../happenings/player';
 import { dayAt, formatDay, formatHour, formatTime } from '../happenings/time';
 import { t } from '../i18n';
@@ -83,6 +83,23 @@ export function HappeningPanel({ happening, player, relief, actor, onActor, onMo
   const unit = happening.units.find(({ id }) => id === actor);
   const chosen = person ?? unit;
   const later = useSyncExternalStore(player.subscribe, () => (chosen ? laterOf(chosen, player.minute) : null));
+  // A long story has dozens of people. Those of this moment come first, and the others are folded away.
+  const [here, others] = useMemo(() => {
+    const units = new Map(happening.units.map((one) => [one.id, one]));
+    const now = new Set(happening.people.filter((one) => around(one, units, moment.m, moments[at + 1]?.m ?? happening.until)));
+    return [[...now], happening.people.filter((one) => !now.has(one))];
+  }, [happening, moments, moment, at]);
+  const chips = (people: Happening['people']) => (
+    <ul className="chips people">
+      {people.map(({ id, name, side: of }) => (
+        <li key={id}>
+          <button type="button" aria-pressed={id === actor} style={inkStyle(happening.sides.find((one) => one.id === of)!.ink)} onClick={() => onActor(id === actor ? null : id)}>
+            <span className="dot" aria-hidden="true" />{name}
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
   const side = happening.sides.find(({ id }) => id === chosen?.side);
   const groups = useMemo((): PickerGroup[] => {
     const days = new Map<string, PickerOption[]>();
@@ -140,19 +157,17 @@ export function HappeningPanel({ happening, player, relief, actor, onActor, onMo
           </ul>
         </>
       )}
-      {happening.people.length > 0 && (
+      {here.length > 0 && (
         <>
           <h4>{t('happeningPeople')}</h4>
-          <ul className="chips people">
-            {happening.people.map(({ id, name, side: of }) => (
-              <li key={id}>
-                <button type="button" aria-pressed={id === actor} style={inkStyle(happening.sides.find((one) => one.id === of)!.ink)} onClick={() => onActor(id === actor ? null : id)}>
-                  <span className="dot" aria-hidden="true" />{name}
-                </button>
-              </li>
-            ))}
-          </ul>
+          {chips(here)}
         </>
+      )}
+      {others.length > 0 && (
+        <details>
+          <summary>{t('happeningOthers', { count: others.length })}</summary>
+          {chips(others)}
+        </details>
       )}
       <h4>{t('happeningSides')}</h4>
       <ul className="war-legend">
