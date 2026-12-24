@@ -39,7 +39,8 @@ people:
     track:
       - {t: -44-03-15T10:35, at: [12.48695, 41.89145]}
       - {t: -44-03-15T11:30, with: senators}      # goes where the unit goes
-    events:                      # killed, wounded and captured mark the person. leaves takes them off the map
+    later: "..."                 # optional, for a unit too: what became of them after the story. Their card tells it
+    events:                      # killed, wounded and captured mark the person. leaves takes them off the map, with or without a text
       - {t: -44-03-15T11:46, kind: killed, text: "Killed with 23 wounds."}
 moments:                         # what the reader steps through, 6 to 15
   - t: -44-03-15T11:40
@@ -60,9 +61,12 @@ sources:
 - **Estimate, and say so.** Where no source gives the hour or the way, take a likely one and name it in `doubt` or in the notes.
 - **Short and plain.** Two to six sentences a moment, in the present tense, for a reader who knows nothing of it. No side is the hero.
 - **People, not only leaders.** Show what happened to those who had no say. Do not describe violence for its own sake.
+- **A note says what happens at its own time.** The panel lists the notes with their hours and days as the clock runs, so nobody may be told at three in the night what they do that afternoon. Give what comes later its own time, also after the person has left the map (`kind: action`), or put it in `later`. The check finds the plain cases. Say who "he" and "they" are, since each note stands alone.
+- **One thread.** Each moment begins where the last one ended: how much time has gone by, and who this is. Tell what happens first, and then the person's past.
 - **Take people off the map** (`state: gone`, `kind: leaves`) once nothing more is known of them. The dead stay where they fell, or on board their ship, and leave the map by themselves after a week.
 - **Give two points to whoever waits:** one when they come and one when they go. With one alone they creep towards the next place all the while.
 - **A voyage, or an event that goes farther than 50 km, shows its whole way:** a line behind the ship or coach and dots ahead. So give a point at each cape, strait and bend.
+- **The view shows the people of its moment** until the next one begins, also where they walk to. Begin a moment when its action starts, not when it is over.
 - **Look at every moment** in the app. A crowd must stand in the square, and not on the roof beside it. `facing` turns it.
 
 ## The ground of a battle

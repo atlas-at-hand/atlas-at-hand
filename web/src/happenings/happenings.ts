@@ -62,6 +62,8 @@ export interface Unit {
   echelon?: string;
   strength?: number;
   track: UnitPoint[];
+  /** What became of it after the story. */
+  later?: string;
 }
 
 export interface PersonPoint {
@@ -75,7 +77,8 @@ export interface PersonPoint {
 export interface PersonEvent {
   m: number;
   kind: 'wounded' | 'killed' | 'captured' | 'command' | 'arrives' | 'leaves' | 'action';
-  text: string;
+  /** Somebody may leave without a word. */
+  text?: string;
   at?: LonLat;
 }
 
@@ -87,6 +90,8 @@ export interface Person {
   commander?: string;
   track: PersonPoint[];
   events: PersonEvent[];
+  /** What became of them after the story. */
+  later?: string;
 }
 
 export interface Moment {
@@ -261,11 +266,17 @@ export function personAt(person: Person, minute: number, units: ReadonlyMap<stri
 /** Metres a minute. */
 const WALK = 80;
 
-/** What the tracks say happened in the minutes up to one, the latest first. */
+/** What the tracks say happened in the minutes up to one, in the order in which it happened. */
 export function latestNotes({ units, people }: Pick<Happening, 'units' | 'people'>, minute: number, since: number): { m: number; who: string; text: string }[] {
   const said = (name: string, m: number, text: string | undefined) => (text !== undefined && m <= minute && m > since ? [{ m, who: name, text }] : []);
   return [
     ...units.flatMap(({ name, track }) => track.flatMap(({ m, note }) => said(name, m, note))),
     ...people.flatMap(({ name, track, events }) => [...track.flatMap(({ m, note }) => said(name, m, note)), ...events.flatMap(({ m, text }) => said(name, m, text))]),
-  ].sort((a, b) => b.m - a.m);
+  ].sort((a, b) => a.m - b.m);
+}
+
+/** What became of a person or a unit, once the story has told the last of them. */
+export function laterOf({ track, later, ...rest }: Person | Unit, minute: number): string | null {
+  const last = Math.max(track.at(-1)!.m, ...('events' in rest ? rest.events.map(({ m }) => m) : []));
+  return later !== undefined && minute >= last ? later : null;
 }

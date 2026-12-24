@@ -27,9 +27,10 @@ export function dateOf(number: number): Day {
 export const dayAt = (first: number, minute: number): Day => dateOf(first + Math.floor(minute / DAY));
 
 /** Such as "15 March 44 BCE". */
-export function formatDay({ year, month, day }: Day): string {
+export function formatDay({ year, month, day }: Day, withYear = true): string {
   // The year 2000 has every day a month can have.
   const named = new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : locale, { month: 'long', day: 'numeric', timeZone: 'UTC' }).format(Date.UTC(2000, month - 1, day));
+  if (!withYear) return named;
   return `${named} ${year >= 1000 ? year : formatYear(year, locale, eraLabels)}`;
 }
 

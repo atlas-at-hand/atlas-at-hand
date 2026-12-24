@@ -56,6 +56,22 @@ def test_faults_are_named(tmp_path, monkeypatch, changes, fault):
     assert len(faults) == 1 and fault in faults[0]
 
 
+@pytest.mark.parametrize("event, right", [
+    ({"kind": "leaves", "text": "That afternoon she has to say whose body it is."}, False),
+    ({"kind": "leaves", "text": "She goes home."}, True),
+    ({"kind": "leaves"}, True),
+    ({"kind": "killed"}, False),
+    ({"kind": "wounded", "text": "Hit in the leg. He dies on 9 April."}, False),
+    ({"kind": "wounded", "text": "Hit in the leg (from a letter of 9 April). Brought in on the night of 14/15 March."}, True),
+])
+def test_nobody_is_told_of_what_is_still_to_come(tmp_path, monkeypatch, event, right):
+    host = {**EVENT["people"][0], "later": "He lives to be old.", "events": [{"t": "-44-03-15T11:00", **event}]}
+    found, faults = made(tmp_path, monkeypatch, people=[host])
+    assert (faults == []) is right
+    if right:
+        assert happenings.written(found[0])["people"][0]["later"] == "He lives to be old."
+
+
 def test_a_happening_comes_out_as_the_map_reads_it(tmp_path, monkeypatch):
     assert made(tmp_path, monkeypatch)[1] == []
     data = tmp_path / "data"
