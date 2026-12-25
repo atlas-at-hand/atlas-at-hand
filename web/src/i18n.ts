@@ -138,7 +138,7 @@ const en = {
   'modernRoad.secondary': 'Secondary road',
   'modernRoad.known': 'There today, and by {start} at the latest according to OpenHistoricalMap.',
   'modernRoad.replaced': 'There today. Built in about {start}, when it probably took the place of an older road. That year is a rough estimate.',
-  'modernRoad.guessed': 'There today. There has been a built road here since about {start}. That year is a rough estimate, and there may have been an older track.',
+  'modernRoad.guessed': 'There today. A built road has run here since about {start}. That year is a rough estimate, and there may have been an older track.',
   roadNameless: 'A road without a name in its source',
   roadUndated: 'an unknown date',
   heldSince: 'Latest change here, {date}: {note}',
