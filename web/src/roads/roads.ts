@@ -15,7 +15,7 @@ export interface RoadIndex {
   /** The file that tells of the trade routes, where these are any. */
   routes?: string;
 }
-export type Box = [west: number, south: number, east: number, north: number];
+export type Box = readonly [west: number, south: number, east: number, north: number];
 
 /** The last year of a road that is still there. */
 export const STILL = 9999;

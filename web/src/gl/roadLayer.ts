@@ -8,7 +8,7 @@ import { rgb } from './ramp';
 import { ROAD_FRAGMENT, ROAD_OVERLAY_FRAGMENT, ROAD_VERTEX } from './roadShaders';
 import { FULL_VERTEX } from './shaders';
 import { turns } from './strips';
-import { EARTH_RADIUS_M, focal, metresPerPixel, type View } from './view';
+import { EARTH_RADIUS_M, focal, metresPerPixel, sightKm, type View } from './view';
 
 export interface RoadScene {
   /** The release's index of roads. */
@@ -125,12 +125,11 @@ export class RoadLayer {
 
   /** The pieces to draw. Close up, boxes in view load, and their simple lines stand in until they have. */
   private wanted(view: View, scene: RoadScene): Pieces[] {
-    const { camera, viewport } = view;
+    const { camera } = view;
     const perPixel = metresPerPixel(view);
     const held = this.held.get(scene.index)!;
     if (perPixel > (scene.index.dense ? DENSE_NEAR_FROM : NEAR_FROM)) return held.far.filter((pieces) => pieces !== null);
-    // A leaning camera sees further than one that looks straight down.
-    const reach = (Math.hypot(viewport.width, viewport.height) / 2) * perPixel / 1_000 * (camera.tilt ? 4 : 1.2);
+    const reach = sightKm(view);
     return scene.index.boxes.flatMap(({ box, path }, i) => {
       if (!touches(box, camera, reach)) return [];
       if (held.near[i] === null) {

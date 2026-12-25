@@ -9,6 +9,7 @@ import { holdCity, LIGHT, PHONE } from './phone';
 import { compile, Device, type Heights, loadImage, type Program } from './device';
 import { RegionLayer, type RegionScene } from './regionLayer';
 import { RoadLayer, type RoadScene } from './roadLayer';
+import { touches } from '../roads/roads';
 import { type ColourStop, linearPixels, reliefPixels, rgb } from './ramp';
 import {
   BASE_FRAGMENT, COAST_FRAGMENT, EXTENT_FRAGMENT, FULL_VERTEX, MASK_FRAGMENT, POINT_FRAGMENT, POINT_VERTEX,
@@ -17,7 +18,7 @@ import {
 import { ease } from './fade';
 import { HEIGHTS, levelFor, PICTURE, Terrain, type TerrainIndex, TileStore } from './terrain';
 import {
-  basis, between, EARTH_RADIUS_M, floorAt, focal, limitCamera, look, metresPerPixel, MIN_VIEW_HEIGHT, orbit, pan, pixelRatio, type Place, type Projection, unproject, type View, zoom,
+  basis, between, EARTH_RADIUS_M, floorAt, focal, limitCamera, look, metresPerPixel, MIN_VIEW_HEIGHT, orbit, pan, pixelRatio, type Place, type Projection, sightKm, unproject, type View, zoom,
 } from './view';
 
 /** A layer at one date. URLs are complete. */
@@ -97,6 +98,8 @@ export interface ShoreScene {
 /** Images of shores to keep, and the height in metres above which a region is too small to see them. */
 const SHORES = PHONE ? 4 : 12;
 const SHORES_BELOW = 12_000_000;
+/** Below this height in metres, shores load only once their region comes into view. From higher up most of a side of the Earth shows. */
+const SHORES_SOUGHT_BELOW = 2_000_000;
 
 const gridsOf = (layer: GridLayer) => (layer.kind === 'landscape' ? [layer.grid, layer.change, layer.wild, layer.present] : [layer.grid]);
 const terrainsOf = (layer: GridLayer) => ('terrain' in layer ? [layer.terrain, ...(layer.kind === 'landscape' ? [layer.picture] : [])] : []);
@@ -266,7 +269,9 @@ export class GlobeMap {
   /** Loads the images of the wanted shores once the camera is close enough, and shows them when both are there. */
   private approachShores(gpu: Gpu): void {
     const wanted = this.shores;
-    if (!wanted || wanted === this.shownShores || this.view.camera.height > SHORES_BELOW) return;
+    const { camera } = this.view;
+    if (!wanted || wanted === this.shownShores || camera.height > SHORES_BELOW) return;
+    if (camera.height < SHORES_SOUGHT_BELOW && !touches(wanted.box, camera, sightKm(this.view))) return;
     const missing = [...new Set([wanted.before, wanted.after])].filter((url) => !gpu.shores.has(url));
     if (missing.length === 0) {
       this.shownShores = wanted;
@@ -279,27 +284,33 @@ export class GlobeMap {
       }
       return;
     }
-    if (this.shoresLoading === wanted) return;
-    this.shoresLoading = wanted;
+    for (const url of missing) {
+      if (!this.shoresLoading.has(url)) void this.loadShore(gpu, url);
+    }
+  }
+
+  private async loadShore(gpu: Gpu, url: string): Promise<void> {
+    this.shoresLoading.add(url);
     this.loading++;
-    Promise.all(missing.map(async (url) => {
+    try {
       const image = await loadImage(url);
       const heights = await gpu.device.heights(image, false);
       image.close();
       gpu.shores.set(url, heights);
-    })).catch((error) => {
+    } catch (error) {
       if (this.gpu !== gpu || this.destroyed) return;
       // The terrain's own shores stay, and another date tries again.
-      if (this.shores === wanted) this.shores = null;
+      if (this.shores && [this.shores.before, this.shores.after].includes(url)) this.shores = null;
       this.events.onError(error);
-    }).finally(() => {
+    } finally {
       this.loading--;
-      if (this.shoresLoading === wanted) this.shoresLoading = null;
+      this.shoresLoading.delete(url);
       this.redraw();
-    });
+    }
   }
 
-  private shoresLoading: ShoreScene | null = null;
+  /** The images of shores on their way. */
+  private readonly shoresLoading = new Set<string>();
 
   /** Show a city close up, or none. */
   setCity(city: CityScene | null): void {
