@@ -226,6 +226,8 @@ class Person(Strict):
     side: Id
     # An id of World at War's commanders, whose story then lists this one.
     commander: str | None = None
+    # On horseback or in a carriage of their own, so that they may go faster than a runner (happening_ways.py).
+    mounted: Literal[True] | None = None
     track: Annotated[list[PersonPoint], Field(min_length=1)]
     events: list[Happened] = []
     # What became of them after the story, or that nobody knows. Their card tells it once they have left it.
@@ -317,18 +319,28 @@ def ways_of(a: Point, b: Point) -> str:
 
 
 def stretches(one: Happening) -> list[tuple[Point, Point, list[tuple[str, int, str]]]]:
-    """Every stretch between two places of a track, once, with who goes it, in how many minutes and from when.
+    """Every stretch between two places of a track, once, with who goes it on land, in how many minutes and from when.
 
-    Not those of people who have left the map in the meantime.
+    Not those of people who have left the map in the meantime, nor those beyond the ground of the story's city.
     """
     found: dict[str, tuple[Point, Point, list]] = {}
+    city = next((city for city in place.CITIES if city.id == one.city), None)
     for who in [*one.units, *one.people]:
+        if isinstance(who, Unit) and TYPES[who.type][0] != "land" and TYPES[who.type][0] != "crowd":
+            continue
         left = [event.t for event in who.events if event.kind == "leaves"] if isinstance(who, Person) else []
         for p, q in zip(who.track, who.track[1:]):
-            if p.at is not None and q.at is not None and p.at != q.at and not any(p.t <= t < q.t for t in left):
+            away = isinstance(who, Unit) and p.state == "gone"
+            if p.at is not None and q.at is not None and p.at != q.at and not away and (city is None or within(city, p.at, q.at)) and not any(p.t <= t < q.t for t in left):
                 (_, month, day), minute = date_of(p.t // DAY), p.t % DAY
                 found.setdefault(ways_of(p.at, q.at), (p.at, q.at, []))[2].append((who.id, q.t - p.t, f"{month:02}-{day:02}T{minute // 60:02}:{minute % 60:02}"))
     return list(found.values())
+
+
+def within(city: place.City, *spots: Point) -> bool:
+    """Whether places lie on the ground of a 3D city."""
+    with place.visit(city):
+        return all(max(map(abs, place.spot([lat, lon]))) < place.HALF for lon, lat in spots)
 
 
 def ways(one: Happening) -> dict[str, list[Point]]:

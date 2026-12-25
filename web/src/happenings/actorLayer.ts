@@ -43,8 +43,11 @@ const PINS: readonly (readonly [number, number])[] = [30, 54, 78, 102].flatMap((
 const TRAIL = 0.45;
 /** How many minutes the trail of somebody on foot goes back at most. */
 const STEPS = 12;
+/** Below so many metres to a pixel, a story in the streets of a city shows only the ways just walked. */
+const NEAR = 10;
 /** Pixels of line and of gap where a route is only a guess. */
 const DASHES = [7, 6];
+const SOLID: number[] = [];
 const TURN = Math.PI * (3 - Math.sqrt(5));
 
 export class ActorLayer {
@@ -156,7 +159,9 @@ export class ActorLayer {
       if (standing && spot && inside(spot)) this.blocks.push(this.placed(unit, standing, spot, at, metresPerPixel(view)));
     }
     // A battle has too many units for their whole ways.
-    const far = new Set(happening.kind === 'voyage' ? happening.units : happening.kind === 'event' ? happening.units.filter(({ track }) => goesFar(track)) : []);
+    // Close up between houses, a way through the whole country would hide the one just walked.
+    const near = happening.streets === true && metresPerPixel(view) < NEAR;
+    const far = new Set(near ? [] : happening.kind === 'voyage' ? happening.units : happening.kind === 'event' ? happening.units.filter(({ track }) => goesFar(track)) : []);
     for (const block of this.blocks) if (!far.has(block.unit)) this.trail(block, spotOf);
     this.voyage(far, spotOf, metresPerPixel(view));
     // Those further back first.
@@ -196,13 +201,24 @@ export class ActorLayer {
       const way = this.ways.get(unit.id)!;
       const now = unitAt(unit, minute);
       const here = now ? [spotOf(now.at)] : [];
-      const passed = way.filter(({ m }) => m <= minute).map(({ at }) => spotOf(at));
+      const gone = way.filter(({ m }) => m <= minute);
       const ahead = way.filter(({ m }) => m > minute).map(({ at }) => spotOf(at));
+      // Stretches that somebody told of, and dashed ones that nobody did.
+      const passed: { spots: (Spot | null)[]; dash: number[] }[] = [];
+      gone.forEach(({ at, sure }) => {
+        const dash = this.player.happening.streets === true && !sure ? DASHES : SOLID;
+        const spot = spotOf(at);
+        const last = passed.at(-1);
+        last?.spots.push(spot);
+        if (last?.dash !== dash) passed.push({ spots: [spot], dash });
+      });
+      passed.at(-1)?.spots.push(...here);
       const [ink, edge] = [this.ink(now?.side ?? unit.side), '#fff'];
       // A light edge, since the deep sea is as dark as the inks.
       for (const [spots, colour, alpha, wide, dash] of [
-        [[...here, ...ahead], edge, 0.6, 1.6, [1, 5]], [[...passed, ...here], edge, 0.75, 4.6, []], [[...passed, ...here], ink, 1, 2.4, []],
-      ] as const) {
+        [[...here, ...ahead], edge, 0.6, 1.6, [1, 5]] as const,
+        ...passed.map(({ spots, dash }) => [spots, edge, 0.75, 4.6, dash] as const), ...passed.map(({ spots, dash }) => [spots, ink, 1, 2.4, dash] as const),
+      ]) {
         context.strokeStyle = colour;
         context.globalAlpha = alpha;
         context.lineWidth = wide;
@@ -231,7 +247,7 @@ export class ActorLayer {
 
   /** The way a unit came lately, fading behind it. */
   private trail({ unit, ink }: PlacedUnit, spotOf: (at: readonly [number, number]) => Spot | null): void {
-    this.fading(unit.track, Math.max(this.since, unit.track[0]!.m), (minute) => unitAt(unit, minute)?.at, ink, 3.5, null, spotOf);
+    this.fading(unit.track, Math.max(this.since, unit.track[0]!.m), (minute) => unitAt(unit, minute)?.at, ink, 3.5, unit.track.some(({ way }) => way) ? (this.dark ? '#0f151c' : '#fdfdfb') : null, spotOf);
   }
 
   /** The way that people came lately where they keep to streets, so that the reader sees which. */

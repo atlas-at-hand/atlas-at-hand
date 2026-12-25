@@ -162,6 +162,11 @@ it('draws a voyage in short steps, also over the date line', () => {
   expect(way.map(({ m, at }) => [m, at[0]])).toEqual([[0, 178], [50, -180], [100, -178]]);
 });
 
+it('draws a journey round the corners of its ways, and knows who told of them', () => {
+  const way = wayOf([{ m: 0, at: [0, 0], way: [[0, 0.01]], sure: true }, { m: 20, at: [0.01, 0.01] }, { m: 30, at: [0.02, 0.01] }]);
+  expect(way.map(({ m, at, sure }) => [Math.round(m), at.map((part) => Number(part.toFixed(6))), sure])).toEqual([[0, [0, 0], true], [10, [0, 0.01], true], [20, [0.01, 0.01], undefined], [30, [0.02, 0.01], undefined]]);
+});
+
 it('tells a journey from a walk through a town', () => {
   expect(goesFar([{ at: [2.33, 48.86] }, { at: [5.03, 49.23] }, { at: [2.33, 48.86] }])).toBe(true);
   expect(goesFar([{ at: [-0.09, 51.5] }, { at: [-0.12, 51.52] }])).toBe(false);

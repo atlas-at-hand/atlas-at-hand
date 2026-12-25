@@ -60,7 +60,7 @@ sources:
 
 ## Rules
 
-- **Never invent a source, a person or a saying.** Name only works that were read. A rough draft is fine: `checked` stays false until every claim has been traced to its source, and the panel says so.
+- **Never invent a source, a person or a saying.** Name only works that were read. A rough draft is fine: `checked` stays false until every claim has been traced to its source or is named as an estimate, and the panel says so.
 - **Estimate, and say so.** Where no source gives the hour or the way, take a likely one and name it in `doubt` or in the notes.
 - **Short and plain.** Two to six sentences a moment, in the present tense, for a reader who knows nothing of it. No side is the hero.
 - **People, not only leaders.** Show what happened to those who had no say. Do not describe violence for its own sake.
@@ -75,12 +75,15 @@ sources:
 
 ## People in the streets
 
-Without `streets: true` everybody moves in a straight line, through houses too. With it they take the shortest way along the streets that the 3D city shows in that year. After changing a track, a passage or the city's streets, run in `pipeline/`
+Without `streets: true` everybody moves in a straight line, through houses too. With it they take the shortest way along the streets that the 3D city shows in that year. Of most old cities it shows houses and few streets. There they walk between the houses, through gates and over bridges. Ships, and stretches beyond the city's ground, keep to straight lines. After changing a track, a passage or the city's streets, run in `pipeline/`
 
     uv run python -m atlas.derivations.happening_ways [id]
 
 which needs the city derived, writes the ways to `ways/<id>.json`, to be committed with the story, and names who would have to run or creep. The check says if a way is missing. `happening_ways.py` holds the rules.
 
+- **Put nobody who stands outdoors into a house,** or they walk through its wall. `happening_ways.py` cannot know the doors.
+- **Where a river or a wall has a crossing that the city lacks,** as the bridges over the Fleet in London, give it as a line in `passages`.
+- **`mounted: true`** on a person who rides or drives lets them go faster than a runner. Units of riders and coaches do so by their type.
 - **Give a point at each corner that a source names**, as for a constable's round. The rest is the shortest way.
 - **Somebody whom nobody saw for hours is off the map:** `kind: leaves`, and a point of the track when they are seen again. They do not walk in between.
 - **Look at who meets whom.** Two people whose ways cross must have seen each other, or the text says why not.

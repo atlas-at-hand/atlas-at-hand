@@ -3,12 +3,15 @@
 import json
 import math
 
+import numpy as np
 import pytest
 import shapely
 from test_happenings import EVENT, made
 
 from atlas.derivations import happening_ways, happenings
-from atlas.derivations.happening_ways import Streets
+from atlas.derivations.city import buildings, place
+from atlas.derivations.city.standing import Standing
+from atlas.derivations.happening_ways import Ground, Streets
 
 line = lambda *points: shapely.LineString(points)
 # A street east, one north from its end, and one back west, whose ends stop at the edge of the next.
@@ -55,6 +58,60 @@ def test_a_street_without_a_way_out_is_not_used():
     assert all(abs(y - 50) > 5 for _, y in way)
 
 
+class Town(Standing):
+    """A block of 100 metres, a wall with one gate north of it, and a stream with one bridge north of that."""
+
+    def __init__(self, wet=False):
+        super().__init__(folder=None, year=1300)
+        self.stream = wet
+
+    def houses(self, box):
+        return [shapely.box(0, 0, 100, 100)]
+
+    def landmarks(self):
+        return [("Gate", shapely.box(195, 145, 205, 155), True)]
+
+    def lines(self, *kinds):
+        return {"wall": [(line((-500, 150), (700, 150)), 4)], "bridge": [(line((-60, 190), (-60, 230)), 6)]}[kinds[0]]
+
+    def streets(self):
+        return []
+
+    def wet(self, x, y):
+        return (abs(y - 210) < 12) & self.stream
+
+
+def test_where_few_streets_are_known_people_walk_between_the_houses():
+    a, b = (-20, 50), (120, 50)
+    way = Ground(Town()).way(a, b)
+    walked = line(a, *way, b)
+    assert not walked.crosses(shapely.box(1, 1, 99, 99))
+    # Round the block, and straight where nothing is in the way: along its south or its north side and no detour.
+    assert 205 < walked.length < 218 and len(way) <= 4
+    assert Ground(Town(), [line((-20, 50), (120, 50))]).way(a, b) == []
+
+
+def test_they_pass_a_town_wall_by_its_gate_and_a_stream_by_its_bridge():
+    a, b = (120, 120), (120, 180)
+    assert line(a, *Ground(Town()).way(a, b), b).intersects(shapely.box(191, 144, 209, 156))
+    over = line((0, 170), *Ground(Town(wet=True)).way((0, 170), (0, 250)), (0, 250))
+    assert over.intersects(shapely.box(-64, 205, -56, 215)) and over.length < 180
+    town = Ground(Town(wet=True))
+    assert town.wades(over) == 0 and 20 <= town.wades(line((0, 170), (0, 250))) <= 28
+
+
+def test_only_what_stands_in_the_year_of_the_story_is_in_the_way(tmp_path):
+    with place.visit(place.CITIES[0]):
+        house = lambda start, end, at: buildings.Building(shapely.box(at, 0, at + 10, 10), "house", 6.0, start, end)
+        flat = type("Flat", (), {"at": staticmethod(lambda x, y: np.zeros(np.shape(x)))})
+        tiles = buildings.write(tmp_path / "town" / "tiles", [house(1000, 1300, 0), house(1200, 9999, 50), house(1400, 9999, 90)], np.empty((0, 6)), flat)
+        for tile in tiles:
+            tile["path"] = f"town/tiles/{tile['path']}"
+        (tmp_path / "town" / "index.json").write_text(json.dumps({"tiles": tiles, "ways": [], "lines": [], "landmarks": []}))
+        near = lambda year: sorted(round(h.bounds[0]) for h in Standing(tmp_path / "town", year).houses(shapely.box(-5, -5, 200, 200)))
+        assert (near(1250), near(1300), near(1500)) == ([0, 50], [50], [50, 90])
+
+
 def test_a_story_in_the_streets_needs_the_way_of_each_stretch(tmp_path, monkeypatch):
     a, b, c = [12.48, 41.89], [12.481, 41.89], [12.485, 41.89]
     host = {**EVENT["people"][0], "track": [{"t": "-44-03-14T20:00", "at": a}, {"t": "-44-03-14T20:05", "at": b}, {"t": "-44-03-15T08:00", "at": c}],
@@ -96,4 +153,4 @@ def test_nobody_in_the_streets_of_a_story_is_faster_than_a_runner():
             points = [a, *known[happenings.ways_of(a, b)], b]
             long = sum(metres(p, q) for p, q in zip(points, points[1:]))
             for who, minutes, when in told:
-                assert long / minutes < 1.2 * happening_ways.RUN, (one.id, who, when)
+                assert long / minutes < 1.2 * happening_ways.fastest(one, who), (one.id, who, when)

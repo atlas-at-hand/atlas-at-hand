@@ -89,7 +89,7 @@ def _within(a: tuple[float, float], b: tuple[float, float], margin: float, kind:
         return int(np.abs(lat - y).argmin()), int(np.abs(lon - x).argmin())
 
     start, end = _snapped(cell(*a), ground), _snapped(cell(*b), ground)
-    cells = _cheapest(cost, lat, step, start, end)
+    cells = cheapest(cost, lat, step, start, end)
     points = [(float(lon[c]), float(lat[r])) for r, c in cells]
     wrong = sum(not ground[c] for c in cells) * step / PARTS * KM
     points = _pulled(cells, points, ground) if kind == "sea" else smooth(points, step / PARTS)
@@ -150,7 +150,7 @@ def _snapped(at: tuple[int, int], good: np.ndarray, reach: int = 12) -> tuple[in
     return int(found[0]) + top, int(found[1]) + left
 
 
-def _cheapest(cost: np.ndarray, lat: np.ndarray, step: int, start: tuple[int, int], end: tuple[int, int]) -> list[tuple[int, int]]:
+def cheapest(cost: np.ndarray, lat: np.ndarray, step: int, start: tuple[int, int], end: tuple[int, int]) -> list[tuple[int, int]]:
     height, width = cost.shape
     number = np.arange(height * width).reshape(height, width)
     size = step / PARTS * KM
