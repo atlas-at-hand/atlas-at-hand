@@ -265,7 +265,7 @@ function RoadLines({ road: { name, main, certainty, road, start, end, works, fir
       <p className="meta">
         {t(main ? 'roadMain' : 'roadSecondary')}, {t(`road.${certainty}`)}. {road && `${road}. `}
         {start !== null || end !== null ? `${t('roadDates', { start: date(start), end: date(end) })} ` : ''}
-        {end === null && (replaced ? t('roadReplaced', { start: dates.start, year: about(replaced) }) : t(last >= STILL ? 'roadStill' : 'roadGivenUp', dates))}
+        {end === null && (replaced === last ? t('roadEnded', dates) : replaced ? t('roadReplaced', { start: dates.start, year: about(replaced) }) : t(last >= STILL ? 'roadStill' : 'roadGivenUp', dates))}
         {works && ` ${t('source')}: ${works}`}
       </p>
     </>

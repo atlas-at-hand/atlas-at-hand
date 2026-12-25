@@ -131,6 +131,7 @@ const en = {
   'road.conjectured': 'course conjectured',
   'road.hypothetical': 'hypothetical',
   roadReplaced: 'Shown from about {start}, and people still go this way. A modern road took about the same line around {year}. These years are rough estimates.',
+  roadEnded: 'Shown from about {start} to about {end}, when a modern road probably took its place. These years are rough estimates.',
   roadStill: 'Shown from about {start}, and people still go this way.',
   oldWay: 'Old way, estimated',
   oldWayEstimate: 'No source has the old roads here. People probably went about this way from around {start} until a road was built around {end}. The course is that of the later road, and the years are guesses.',

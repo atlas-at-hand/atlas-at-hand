@@ -299,7 +299,12 @@ test('roads show in their years, and a click says which', async ({ page }) => {
     },
     'roads/index.json': { first_year: -311, last_year: 480, far: 'roads/far.json', parts: { far: 100, near: 100 }, boxes: [{ box: [0, 10, 20, 10], path: 'roads/near/0_10.json' }] },
     'roads/far.json': [[[0, -311, 480, [0, 1000, 2000, 0]]]],
-    'roads/near/0_10.json': [[0, -311, 480, [0, 1000, 2000, 0], 'Here-There', 'Via Media', -311, null, 'A book', 1]],
+    // One that people still use, one as releases up to 2026-12-25.5 have it, and a way that is only estimated.
+    'roads/near/0_10.json': [
+      [0, -311, 9999, [0, 1000, 2000, 0], 'Here-There', 'Via Media', -311, null, 'A book', 1750],
+      [0, -311, 480, [0, 1000, 2000, 0], 'Here-Beyond', null, null, null, null, 1],
+      [4, 50, 480, [0, 1000, 2000, 0], 'way'],
+    ],
   };
   for (const [path, body] of Object.entries(files)) await page.route(`**/data/dev/${path}`, (route) => route.fulfill({ json: body }));
   const canvas = page.getByTestId('gl-view').locator('canvas');
@@ -313,7 +318,9 @@ test('roads show in their years, and a click says which', async ({ page }) => {
   expect(then === before).toBe(false);
   await canvas.click();
   await expect(page.getByTestId('reading-roads')).toContainText('Here-There');
-  await expect(page.getByTestId('reading-roads')).toContainText('Main road, course certain. Via Media. In the source from 312 BCE to an unknown date. Shown from 312 BCE to about 480 CE, when a modern road probably took its place.');
+  await expect(page.getByTestId('reading-roads')).toContainText('Main road, course certain. Via Media. In the source from 312 BCE to an unknown date. Shown from about 312 BCE, and people still go this way. A modern road took about the same line around 1750 CE.');
+  await expect(page.getByTestId('reading-roads')).toContainText('to about 480 CE, when a modern road probably took its place.');
+  await expect(page.getByTestId('reading-roads')).toContainText('People probably went about this way from around 50 CE until a road was built around 480 CE.');
   await openLayers(page);
   await expect(page.getByTestId('layer-status-roads')).toContainText('Main roads are wider than secondary ones');
   await picture(500);

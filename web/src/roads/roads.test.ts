@@ -36,6 +36,11 @@ describe('roads', () => {
     expect(roadsAround([ROAD], 10_000, { lon: 12.75, lat: 41.7 }, 1, 20)[0]!.modern).toBeNull();
   });
 
+  it('reads the end of a replaced road in older releases', () => {
+    const old = [...ROAD.slice(0, 9), 1] as unknown as NearRoad;
+    expect(roadsAround([old], 10_000, { lon: 12.75, lat: 41.7 }, 1, 20)[0]).toMatchObject({ last: 480, replaced: 480 });
+  });
+
   it('says that nobody wrote down an estimated way', () => {
     const way: OldWay = [4, 900, 1850, [125_000, 419_000, 5_000, -4_000], 'way'];
     const [found] = roadsAround([way], 10_000, { lon: 12.75, lat: 41.7 }, 1200, 20);

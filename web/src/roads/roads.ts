@@ -20,6 +20,9 @@ export type Box = [west: number, south: number, east: number, north: number];
 /** The last year of a road that is still there. */
 export const STILL = 9999;
 
+/** In releases up to 2026-12-25.5, a road that was replaced ended then, and has this in place of the year. Links can still open them. */
+const ENDED = 1;
+
 /** Its look, the first and the last year it shows, and its packed line. */
 type Drawn = readonly [look: number, first: number, last: number, line: readonly number[]];
 /** With the number of its trade route, if it belongs to one. */
@@ -183,7 +186,7 @@ export function roadsAround(roads: readonly (NearRoad | ModernRoad | OldWay)[], 
       continue;
     }
     const [, , , , name, road, start, end, works, replaced] = row;
-    found.push({ ...shared, name, road, start, end, works, replaced: replaced || null, guessed: false, modern: null });
+    found.push({ ...shared, name, road, start, end, works, replaced: (replaced === ENDED ? last : replaced) || null, guessed: false, modern: null });
   }
   return found.sort((a, b) => a.km - b.km);
 }
