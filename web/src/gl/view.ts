@@ -61,6 +61,13 @@ export function focal({ width, height }: Viewport): number {
   return Math.min(width, height) * FOCAL;
 }
 
+/** How many kilometres from its middle a view shows ground, close up, where the Earth looks flat. */
+export function sightKm(view: View): number {
+  const { camera, viewport } = view;
+  // A leaning camera sees further than one that looks straight down.
+  return (Math.hypot(viewport.width, viewport.height) / 2) * metresPerPixel(view) / 1_000 * (camera.tilt ? 4 : 1.2);
+}
+
 export function metresPerPixel({ camera, viewport }: View): number {
   return camera.height / focal(viewport);
 }
