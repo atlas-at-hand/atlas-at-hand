@@ -44,7 +44,7 @@ it('reports a failed read', async () => {
 
 it('takes land and water from the shores of the date, where they count', async () => {
   const [wet, dry, faint] = [{ distance: -900, counts: 1 }, { distance: 900, counts: 1 }, { distance: -900, counts: 0.2 }];
-  expect(await readLayer('r', entry(elevation), 0, 0, wet)).toMatchObject({ value: -3.6 });
+  expect((await readLayer('r', entry(elevation), 0, 0, wet))!.value).toBeCloseTo(-3.6);
   const ice = { ...entry({ values: { quantity: 'surface_class', classes: [], base: [], change: false } }), layer: 'ice' as const };
   for (const [stored, shore, told] of [[1, wet, 0], [0, dry, 1], [1, faint, 1], [2, wet, 2]] as const) {
     values.set('/data/r/change.tif', stored);
