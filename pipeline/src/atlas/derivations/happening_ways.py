@@ -4,7 +4,8 @@
 
 A happening with `streets: true` tells where its people were and when. This finds how they walked between: the shortest
 way along the streets that the 3D city shows in that year, and along the story's own `passages` for the yards and alleys
-that the city lacks. It writes content/happenings/ways/<id>.json, which is committed, because a city takes minutes to
+that the city lacks. Of most old cities the files hold houses but few streets. There people walk between the houses,
+around walls and landmarks, over bridges, and along the streets that are known (`Ground`). It writes content/happenings/ways/<id>.json, which is committed, because a city takes minutes to
 derive and its sources are not on every computer. Run it again after changing a track, a passage or the city's streets;
 the check of the happenings names every stretch that has no way yet. It also lists who would have to run or creep.
 """
@@ -15,16 +16,20 @@ import json
 import math
 import sys
 from collections.abc import Iterable
-from functools import cache
+from functools import cached_property
 
 import numpy as np
 import shapely
 import shapely.ops
-from scipy import sparse
+from affine import Affine
+from rasterio.features import rasterize
+from scipy import ndimage, sparse
 from scipy.sparse.csgraph import dijkstra
 
+from atlas import way as grid
 from atlas.derivations.city import place
-from atlas.derivations.happenings import CONTENT, Happening, date_of, everything, stretches, ways_of
+from atlas.derivations.city.standing import Standing
+from atlas.derivations.happenings import CONTENT, DAY, Happening, date_of, everything, stretches, ways_of
 from atlas.derivations.london.streets import CARRIAGEWAY, RULE
 from atlas.paths import data_dir
 
@@ -39,6 +44,19 @@ GUESSED, BY_RULE = 2.0, round(2 * RULE * CARRIAGEWAY, 1)
 CROSSING = 14
 # Metres a minute that are a run, and that are too slow for a walk.
 RUN, CREEP = 115, 25
+# The same for riders and coaches at a gallop, by the type of their unit.
+GALLOP, MOUNTED = 300, ("cavalry", "dragoons", "baggage")
+# Kilometres of street to a square kilometre around a story's places from which the streets alone lead everywhere.
+STREETS_LEAD = 10
+# What a metre costs beside a metre of open ground: on a known street, close to a wall, through a landmark that stands
+# open, through a house, a town wall or a closed landmark, and through water. Nothing is quite shut, since a story may
+# begin in a house, and the files know no doors, gates or ferries.
+STREET, BESIDE, YARD, HOUSE, WATER = 0.7, 1.5, 2.0, 60.0, 60.0
+# The metres to a cell of the grid between houses, the metres that count as close to a wall, and the room around a
+# stretch: so many metres, or this part of its length, since the next bridge may lie far off.
+CELL, CLOSE, AROUND, ASIDE = 1.0, 1.5, 250, 0.4
+# Metres in water that are more than a rounded bank.
+WADES = 15
 
 
 class Streets:
@@ -128,6 +146,86 @@ class Streets:
         return _corners(a, line, b)
 
 
+class Ground:
+    """The open ground between what stands in a city, and the easiest ways over it."""
+
+    def __init__(self, city: Standing, passages: Iterable[shapely.LineString] = ()):
+        self.city, self.passages = city, list(passages)
+
+    @cached_property
+    def _marks(self) -> tuple[list, list]:
+        marks = self.city.landmarks()
+        return [land for _, land, is_open in marks if is_open], [land for _, land, is_open in marks if not is_open]
+
+    def costs(self, box: shapely.Polygon, cell: float) -> np.ndarray:
+        """What a metre costs in each cell of a box, from its south-west."""
+        west, south, east, north = box.bounds
+        height, width = math.ceil((north - south) / cell), math.ceil((east - west) / cell)
+
+        def drawn(shapes: Iterable, touched: bool = False) -> np.ndarray:
+            shapes = [shape for shape in shapes if not shape.is_empty and shape.intersects(box)]
+            if not shapes:
+                return np.zeros((height, width), bool)
+            return rasterize(shapes, (height, width), transform=Affine(cell, 0, west, 0, cell, south), all_touched=touched).astype(bool)
+
+        yards, closed = self._marks
+        streets = drawn(line.buffer(max(width / 2 - CLOSE, 1)) for line, width in self.city.streets())
+        walls = drawn(line.buffer(width / 2) for line, width in self.city.lines("wall"))
+        solid = drawn([*self.city.houses(box), *closed]) | walls
+        x, y = np.meshgrid(west + (np.arange(width) + 0.5) * cell, south + (np.arange(height) + 0.5) * cell)
+        cost = np.ones((height, width))
+        cost[ndimage.distance_transform_edt(~solid) * cell <= CLOSE] = BESIDE
+        cost[drawn(yards)] = YARD
+        cost[streets] = STREET
+        cost[self.city.wet(x, y)] = WATER
+        cost[solid] = HOUSE
+        # A street goes through a town wall by its gate, and a gate stands open.
+        cost[walls & streets] = STREET
+        cost[walls & drawn(land.buffer(3) for land in yards)] = YARD
+        cost[drawn(line.buffer(max(width / 2, 2)) for line, width in self.city.lines("bridge"))] = STREET
+        cost[drawn((line.buffer(1.5) for line in self.passages), touched=True)] = STREET
+        return cost
+
+    def wades(self, line: shapely.LineString) -> float:
+        """The metres of a way that lie in water, beside the bridges and passages."""
+        dry = shapely.union_all([bridge.buffer(max(width / 2, 2) + 3) for bridge, width in self.city.lines("bridge")] + [p.buffer(5) for p in self.passages])
+        spots = shapely.get_coordinates(line.segmentize(2).difference(dry))
+        return 2.0 * int(self.city.wet(*spots.T).sum()) if len(spots) else 0.0
+
+    def way(self, a: At, b: At) -> list[At]:
+        """The corners of the way from one place to another, without its two ends."""
+        if math.dist(a, b) <= CROSSING:
+            return []
+        box = shapely.LineString([a, b]).envelope.buffer(max(AROUND, ASIDE * math.dist(a, b)), join_style="mitre").envelope
+        cell = max(CELL, math.sqrt(box.area / grid.MOST))
+        cost = self.costs(box, cell)
+        west, south, *_ = box.bounds
+        at = lambda spot: (min(int((spot[1] - south) / cell), cost.shape[0] - 1), min(int((spot[0] - west) / cell), cost.shape[1] - 1))
+        cells = straightened(grid.cheapest(cost, np.zeros(len(cost)), 1, at(a), at(b)), cost)
+        return _corners(a, [a, *((west + (c + 0.5) * cell, south + (r + 0.5) * cell) for r, c in cells[1:-1]), b], b)
+
+
+def straightened(cells: list[tuple[int, int]], cost: np.ndarray) -> list[tuple[int, int]]:
+    """The way without the corners that only the grid's few directions give it: straight wherever that costs no more."""
+    corners = np.array(cells, dtype=float)
+    prices = np.hypot(*np.diff(corners, axis=0).T) * (cost[tuple(np.array(cells[1:]).T)] + cost[tuple(np.array(cells[:-1]).T)]) / 2
+    paid = np.concatenate([[0], np.cumsum(prices)])
+
+    def straight(i: int, j: int) -> float:
+        long = math.dist(cells[i], cells[j])
+        line = np.linspace(corners[i], corners[j], int(2 * long) + 2).round().astype(int)
+        return long * float(cost[line[:, 0], line[:, 1]].mean())
+
+    out, i = [cells[0]], 0
+    while i < len(cells) - 1:
+        j = len(cells) - 1
+        while j > i + 1 and straight(i, j) > paid[j] - paid[i] + 0.01:
+            j = i + max(1, int((j - i) * 0.85))
+        out.append(cells[j])
+        i = j
+    return out
+
+
 def _cut(line: shapely.LineString, start: float, end: float) -> list[At]:
     piece = shapely.ops.substring(line, start, end)
     return list(piece.coords)
@@ -147,22 +245,26 @@ def _corners(a: At, line: list[At], b: At) -> list[At]:
     return kept
 
 
-@cache
-def _index(city: str, release: str) -> dict:
-    return json.loads((data_dir() / "web" / release / city / "index.json").read_text())
-
-
-def streets(one: Happening, release: str) -> Streets:
-    """The net of a happening's city, around its places and in its year."""
-    year = date_of(one.start // 1440)[0]
+def streets(one: Happening, release: str) -> Streets | Ground:
+    """The streets of a happening's city around its places in its year, or the ground between its houses where few are known."""
+    # The year in which the map shows the city, as 78 for Pompeii, whose houses end with it in 79.
+    year = next((moment.city_year for moment in one.moments if moment.city_year is not None), date_of(one.start // DAY)[0])
+    standing = Standing(data_dir() / "web" / release / one.city, year)
     spots = [place.spot([at[1], at[0]]) for a, b, _ in stretches(one) for at in (a, b)]
     around = shapely.box(*np.min(spots, axis=0) - ROOM, *np.max(spots, axis=0) + ROOM)
+    passages = [place.line([(lat, lon) for lon, lat in p]) for p in one.passages]
+    near = [(line, width) for line, width in standing.streets() if line.length > 0 and line.intersects(around)]
+    if sum(line.length for line, _ in near) / 1000 < STREETS_LEAD * around.area / 1e6:
+        return Ground(standing, passages)
     # Streets that are gone but known are drawn by hand, some as wide as those by rule.
     known = shapely.union_all([place.line(entry["points"]) for entry in place.content("geography").get("gone", [])]).buffer(2)
-    guess = lambda way, line: way["width"] == BY_RULE and not known.contains(line)
-    lines = [(line := shapely.LineString(way["points"]), GUESSED if guess(way, line) else 1.0)
-             for way in _index(one.city, release)["ways"] if way["from"] <= year < way["to"] and way["surface"] != "rail"]
-    return Streets([(line, cost) for line, cost in lines if line.intersects(around)], [place.line([(lat, lon) for lon, lat in p]) for p in one.passages])
+    return Streets([(line, GUESSED if width == BY_RULE and not known.contains(line) else 1.0) for line, width in near], passages)
+
+
+def fastest(one: Happening, who: str) -> int:
+    """Metres a minute that somebody of a story can keep up."""
+    mounted = [unit.id for unit in one.units if unit.type in MOUNTED] + [person.id for person in one.people if person.mounted]
+    return GALLOP if who in mounted else RUN
 
 
 def found(one: Happening, release: str) -> tuple[dict[str, list], list[str]]:
@@ -176,8 +278,10 @@ def found(one: Happening, release: str) -> tuple[dict[str, list], list[str]]:
             long = sum(math.dist(x, y) for x, y in zip([p, *way], [*way, q]))
             lon, lat = place.to_globe(*np.array(way).T) if way else ((), ())
             out[ways_of(a, b)] = [[round(float(x), 6), round(float(y), 6)] for x, y in zip(lon, lat)]
+            if isinstance(net, Ground) and (wet := net.wades(shapely.LineString([p, *way, q]))) > WADES:
+                odd.append(f"{told[0][0]} {told[0][2]}: {wet:.0f} m through water")
             for who, minutes, when in told:
-                if long / minutes > RUN or (long > 40 and long / minutes < CREEP):
+                if long / minutes > fastest(one, who) or (long > 40 and long / minutes < CREEP):
                     odd.append(f"{who} {when}: {long:.0f} m in {minutes} min, {long / minutes:.0f} m/min")
     return out, odd
 

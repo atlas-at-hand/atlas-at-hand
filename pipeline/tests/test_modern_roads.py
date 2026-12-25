@@ -93,6 +93,34 @@ def test_known_dates_pull_only_near_roads_of_their_own_group():
     assert out[2:].tolist() == [1900, 1900]
 
 
+def test_a_dated_road_is_one_witness_however_many_stretches_it_has():
+    # Ten stretches of a road of 1800 on one side, and one of a road of 1950 on the other, equally far away.
+    places = np.array([[10 + i / 1000, 50.2] for i in range(10)] + [[10.0, 49.8], [10.0, 50.0]])
+    years = np.array([1800] * 10 + [1950, 0])
+    out = modern.pulled(np.full(12, 1875.0), places, years > 0, years, np.zeros(12, int))
+    assert abs(out[-1] - 1875) < 2
+
+
+def test_newly_dated_roads_do_not_empty_an_old_town():
+    places = np.column_stack([np.linspace(135.4, 135.6, 30), np.full(30, 34.7)])
+    years = np.where(np.arange(30) % 3 == 0, 1965, 0)
+    out = modern.pulled(np.full(30, 1880.0), places, years > 0, years, np.zeros(30, int))
+    assert np.all((out > 1900) & (out <= 1880 + modern.LATE))
+
+
+def test_a_loose_piece_is_joined_to_the_next_road_but_not_across_water():
+    kilometre = 1 / 111.195
+    long = np.array([[0.0, 0.0], [2.0, 0.0]])
+    # A side road that ends 2 km short of the long one, one that ends 5 km short, and a road joined to the first piece.
+    near, far = np.array([[1.0, 2 * kilometre], [1.0, 0.1]]), np.array([[0.5, 5 * kilometre], [0.5, 0.1]])
+    behind = np.array([[1.01, 0.1], [1.01, 0.2]])
+    found = modern.Stretches([long, near, far, behind], np.full(4, 3, np.int8), np.array([484, 170, 170, 170], np.int16), np.zeros(4, bool))
+    [(country, first), (_, second)] = sorted(modern.links(found, lambda at: np.ones(len(at), bool)), key=lambda link: link[1][:, 1].min())
+    assert country == 170 and np.allclose(first, [[1.0, 2 * kilometre], [1.0, 0.0]], atol=1e-4)
+    assert np.allclose(second[:, 1], 0.1)
+    assert modern.links(found, lambda at: np.zeros(len(at), bool)) == []
+
+
 def test_files_hold_the_roads_of_each_box_with_how_their_year_is_known(tmp_path):
     found = Dated([road(1, 1.2), road(1.2, 1.4), road(1, 1.4, 51), road(8, 8.4), road(9, 9.008), road(6, 6.4, 52)],
                   np.array([PRIMARY, PRIMARY, SECONDARY, HIGHWAY, HIGHWAY, SECONDARY]), np.arange(6) == 5,

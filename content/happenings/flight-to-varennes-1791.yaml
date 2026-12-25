@@ -1,7 +1,9 @@
 id: flight-to-varennes-1791
 name: The flight to Varennes
 kind: event
+checked: true
 city: paris
+streets: true
 summary: >-
   In the night of 20 to 21 June 1791 Louis XVI and his family slip out of Paris in disguise, to reach loyal troops near the frontier.
   They are recognised on the road and stopped in the small town of Varennes. Four days later they are back, and many French people begin
@@ -14,7 +16,7 @@ sides:
   - {id: nation, name: "Townspeople, guards and deputies", ink: red}
 
 places:
-  - {name: The meeting place, at: [2.33442, 48.86408], text: "The rue de l’Échelle by the small Carrousel square, where the coach waits."}
+  - {name: The meeting place, at: [2.33434, 48.86412], text: "The rue de l’Échelle by the small Carrousel square, where the coach waits."}
   - {name: The Villette gate, at: [2.36920, 48.88320], text: "The toll gate on the road to the east. The rotunda still stands."}
   - {name: Meaux, at: [2.87889, 48.96000]}
   - {name: Montmirail, at: [3.53706, 48.87019]}
@@ -22,7 +24,7 @@ places:
   - {name: Sainte-Menehould, at: [4.89900, 49.09270], text: "Drouet is the postmaster here."}
   - {name: Clermont, at: [5.07170, 49.10640], text: "The last post house. The road to Varennes turns north here."}
   - {name: Bridge of Somme-Vesle, at: [4.57540, 49.00610], text: "A lonely post house on the road. Its place here is estimated."}
-  - {name: Varennes, at: [5.03367, 49.22690], text: "About 1,300 people, on a hill and on both sides of the river Aire."}
+  - {name: Varennes, at: [5.03367, 49.22690], text: "About 1,400 people, on a hill and on both sides of the river Aire."}
   - {name: Montmédy, at: [5.36667, 49.52028], text: "The fortress near the frontier that the king wants to reach."}
 
 units:
@@ -31,83 +33,82 @@ units:
     name: The hired coach
     type: baggage
     track:
-      - {t: 1791-06-20T22:40, at: [2.33250, 48.86190], frontage_m: 5, depth_m: 8, note: "Axel von Fersen sits on the box, dressed as a coachman."}
-      - {t: 1791-06-20T22:50, at: [2.33250, 48.86190], frontage_m: 5, depth_m: 8, state: moving}
-      - {t: 1791-06-20T22:55, at: [2.32345, 48.86303], frontage_m: 5, depth_m: 8, state: moving, note: "Fersen drives round by the river, to look like any cab."}
-      - {t: 1791-06-20T22:58, at: [2.32018, 48.86405], frontage_m: 5, depth_m: 8, state: moving}
-      - {t: 1791-06-20T23:00, at: [2.32110, 48.86550], frontage_m: 5, depth_m: 8, state: moving}
-      - {t: 1791-06-20T23:04, at: [2.32400, 48.86880], frontage_m: 5, depth_m: 8, state: moving}
-      - {t: 1791-06-20T23:09, at: [2.33267, 48.86525], frontage_m: 5, depth_m: 8, state: moving}
-      - {t: 1791-06-20T23:12, at: [2.33442, 48.86408], frontage_m: 5, depth_m: 8, note: "The coach waits here for the others."}
-      - {t: 1791-06-21T00:40, at: [2.33442, 48.86408], frontage_m: 5, depth_m: 8, state: moving}
-      - {t: 1791-06-21T00:46, at: [2.33630, 48.86793], frontage_m: 5, depth_m: 8, state: moving}
-      - {t: 1791-06-21T00:54, at: [2.33320, 48.87318], frontage_m: 5, depth_m: 8, state: moving}
-      - {t: 1791-06-21T01:04, at: [2.32906, 48.88003], frontage_m: 5, depth_m: 8, note: "Fersen asks at a house in the rue de Clichy whether the big coach has left."}
-      - {t: 1791-06-21T01:09, at: [2.32906, 48.88003], frontage_m: 5, depth_m: 8, state: moving}
+      - {t: 1791-06-20T22:15, at: [2.33250, 48.86190], frontage_m: 5, depth_m: 8, note: "Axel von Fersen sits on the box, dressed as a coachman.", told: ["at a quarter past ten (Fersen’s diary)", "22:15"]}
+      - {t: 1791-06-20T22:32, at: [2.33250, 48.86190], frontage_m: 5, depth_m: 8, state: moving, note: "Fersen drives round by the river, so that the king has time to come.", route: told}
+      - {t: 1791-06-20T22:37, at: [2.32300, 48.86320], frontage_m: 5, depth_m: 8, state: moving, route: told}
+      - {t: 1791-06-20T22:41, at: [2.32110, 48.86550], frontage_m: 5, depth_m: 8, state: moving, route: told}
+      - {t: 1791-06-20T22:44, at: [2.32405, 48.86881], frontage_m: 5, depth_m: 8, state: moving, route: told}
+      - {t: 1791-06-20T22:49, at: [2.33278, 48.86520], frontage_m: 5, depth_m: 8, state: moving, route: told}
+      - {t: 1791-06-20T22:51, at: [2.33434, 48.86412], frontage_m: 5, depth_m: 8, note: "The coach waits here for the others."}
+      - {t: 1791-06-21T00:35, at: [2.33434, 48.86412], frontage_m: 5, depth_m: 8, state: moving, route: told}
+      - {t: 1791-06-21T00:42, at: [2.33630, 48.86793], frontage_m: 5, depth_m: 8, state: moving, note: "In the dark the king sees that this is the rue Sainte-Anne, and not the way to the gate.", route: told}
+      - {t: 1791-06-21T00:52, at: [2.33320, 48.87318], frontage_m: 5, depth_m: 8, state: moving, route: told}
+      - {t: 1791-06-21T01:03, at: [2.32906, 48.88003], frontage_m: 5, depth_m: 8, note: "Fersen asks at a house in the rue de Clichy whether the big coach has left."}
+      - {t: 1791-06-21T01:08, at: [2.32906, 48.88003], frontage_m: 5, depth_m: 8, state: moving}
       - {t: 1791-06-21T01:18, at: [2.33320, 48.87318], frontage_m: 5, depth_m: 8, state: moving}
-      - {t: 1791-06-21T01:23, at: [2.33941, 48.87191], frontage_m: 5, depth_m: 8, state: moving}
-      - {t: 1791-06-21T01:30, at: [2.35202, 48.86981], frontage_m: 5, depth_m: 8, state: moving}
-      - {t: 1791-06-21T01:33, at: [2.35560, 48.86917], frontage_m: 5, depth_m: 8, state: moving}
-      - {t: 1791-06-21T01:38, at: [2.35796, 48.87314], frontage_m: 5, depth_m: 8, state: moving}
-      - {t: 1791-06-21T01:50, at: [2.36890, 48.88290], frontage_m: 5, depth_m: 8, note: "Fersen looks for the big coach for about a quarter of an hour."}
-      - {t: 1791-06-21T02:12, at: [2.36890, 48.88290], frontage_m: 5, depth_m: 8, state: gone}
+      - {t: 1791-06-21T01:24, at: [2.33941, 48.87191], frontage_m: 5, depth_m: 8, state: moving}
+      - {t: 1791-06-21T01:34, at: [2.35202, 48.86981], frontage_m: 5, depth_m: 8, state: moving}
+      - {t: 1791-06-21T01:37, at: [2.35560, 48.86917], frontage_m: 5, depth_m: 8, state: moving}
+      - {t: 1791-06-21T01:43, at: [2.35796, 48.87314], frontage_m: 5, depth_m: 8, state: moving}
+      - {t: 1791-06-21T02:00, at: [2.36890, 48.88290], frontage_m: 5, depth_m: 8, note: "Fersen looks for the big coach for about a quarter of an hour.", told: ["at two o’clock (the historian Lenotre)", "02:00"]}
+      - {t: 1791-06-21T02:28, at: [2.36890, 48.88290], frontage_m: 5, depth_m: 8, state: gone}
   - id: berline
     side: court
     name: The royal coach
     type: baggage
     track:
-      - {t: 1791-06-21T01:30, at: [2.36990, 48.88350], frontage_m: 6, depth_m: 16, note: "A large travelling coach, a berline, dark green with yellow wheels and six horses."}
-      - {t: 1791-06-21T02:15, at: [2.36990, 48.88350], frontage_m: 6, depth_m: 16, state: moving}
-      - {t: 1791-06-21T02:30, at: [2.40168, 48.89400], frontage_m: 6, depth_m: 16, state: moving}
-      - {t: 1791-06-21T03:00, at: [2.48291, 48.90310], frontage_m: 6, depth_m: 16, note: "First change of horses, at Bondy. Fersen says goodbye."}
+      - {t: 1791-06-21T00:45, at: [2.36990, 48.88350], frontage_m: 6, depth_m: 16, note: "A large travelling coach, a berline, dark green with yellow wheels. Four horses pull it from here.", told: ["towards half past twelve, one o’clock (Balthasar, its driver)", "00:30", "01:00"]}
+      - {t: 1791-06-21T02:30, at: [2.36990, 48.88350], frontage_m: 6, depth_m: 16, state: moving, told: ["about half past two (the historian Lenotre)", "02:30"]}
+      - {t: 1791-06-21T02:40, at: [2.40168, 48.89400], frontage_m: 6, depth_m: 16, state: moving}
+      - {t: 1791-06-21T03:00, at: [2.48291, 48.90310], frontage_m: 6, depth_m: 16, note: "First change of horses, at Bondy: six from here on. Fersen says goodbye.", told: ["at three o’clock (the historian Browning)", "03:00"]}
       - {t: 1791-06-21T03:12, at: [2.48291, 48.90310], frontage_m: 6, depth_m: 16, state: moving}
       - {t: 1791-06-21T03:33, at: [2.53611, 48.91916], frontage_m: 6, depth_m: 16, state: moving}
       - {t: 1791-06-21T03:46, at: [2.56154, 48.93308], frontage_m: 6, depth_m: 16, state: moving}
-      - {t: 1791-06-21T04:30, at: [2.68842, 48.94450], frontage_m: 6, depth_m: 16, note: "Claye. The two waiting women join them in a light carriage."}
+      - {t: 1791-06-21T04:30, at: [2.68842, 48.94450], frontage_m: 6, depth_m: 16, note: "Claye. The two waiting women join them in a light carriage.", told: ["at half past four (the historian Browning)", "04:30"]}
       - {t: 1791-06-21T04:42, at: [2.68842, 48.94450], frontage_m: 6, depth_m: 16, state: moving}
       - {t: 1791-06-21T05:22, at: [2.79220, 48.95710], frontage_m: 6, depth_m: 16, state: moving}
-      - {t: 1791-06-21T06:00, at: [2.87889, 48.96000], frontage_m: 6, depth_m: 16, note: "Meaux, in full daylight."}
+      - {t: 1791-06-21T06:00, at: [2.87889, 48.96000], frontage_m: 6, depth_m: 16, note: "Meaux, in full daylight.", told: ["at six o’clock (the historian Browning)", "06:00"]}
       - {t: 1791-06-21T06:12, at: [2.87889, 48.96000], frontage_m: 6, depth_m: 16, state: moving}
-      - {t: 1791-06-21T06:38, at: [2.94917, 48.95694], frontage_m: 6, depth_m: 16, state: moving}
-      - {t: 1791-06-21T07:04, at: [3.01830, 48.95110], frontage_m: 6, depth_m: 16, state: moving}
-      - {t: 1791-06-21T07:45, at: [3.12923, 48.94359], frontage_m: 6, depth_m: 16, note: "La Ferté-sous-Jouarre."}
-      - {t: 1791-06-21T07:57, at: [3.12923, 48.94359], frontage_m: 6, depth_m: 16, state: moving}
-      - {t: 1791-06-21T08:42, at: [3.23462, 48.92261], frontage_m: 6, depth_m: 16, note: "Bussières."}
-      - {t: 1791-06-21T08:52, at: [3.23462, 48.92261], frontage_m: 6, depth_m: 16, state: moving}
-      - {t: 1791-06-21T09:42, at: [3.39806, 48.89694], frontage_m: 6, depth_m: 16, note: "Viels-Maisons."}
-      - {t: 1791-06-21T09:52, at: [3.39806, 48.89694], frontage_m: 6, depth_m: 16, state: moving}
-      - {t: 1791-06-21T10:20, at: [3.48120, 48.89370], frontage_m: 6, depth_m: 16, state: moving}
-      - {t: 1791-06-21T10:40, at: [3.53706, 48.87019], frontage_m: 6, depth_m: 16, note: "Montmirail."}
-      - {t: 1791-06-21T10:55, at: [3.53706, 48.87019], frontage_m: 6, depth_m: 16, state: moving}
-      - {t: 1791-06-21T11:20, at: [3.61543, 48.88137], frontage_m: 6, depth_m: 16, state: moving}
-      - {t: 1791-06-21T11:50, at: [3.70610, 48.88970], frontage_m: 6, depth_m: 16, note: "Fromentières."}
-      - {t: 1791-06-21T12:00, at: [3.70610, 48.88970], frontage_m: 6, depth_m: 16, state: moving}
-      - {t: 1791-06-21T12:22, at: [3.77591, 48.88089], frontage_m: 6, depth_m: 16, state: moving}
-      - {t: 1791-06-21T12:46, at: [3.85610, 48.88060], frontage_m: 6, depth_m: 16, note: "Étoges. The king’s daughter remembers that they thought they were recognised here."}
-      - {t: 1791-06-21T12:58, at: [3.85610, 48.88060], frontage_m: 6, depth_m: 16, state: moving}
-      - {t: 1791-06-21T13:33, at: [3.97610, 48.87010], frontage_m: 6, depth_m: 16, state: moving}
-      - {t: 1791-06-21T14:15, at: [4.10750, 48.90250], frontage_m: 6, depth_m: 16, note: "Chaintrix. The postmaster’s family recognise the king."}
-      - {t: 1791-06-21T14:40, at: [4.10750, 48.90250], frontage_m: 6, depth_m: 16, state: moving}
-      - {t: 1791-06-21T15:45, at: [4.29820, 48.95040], frontage_m: 6, depth_m: 16, state: moving}
-      - {t: 1791-06-21T16:10, at: [4.36286, 48.95850], frontage_m: 6, depth_m: 16, note: "Châlons, the only large town on the road."}
+      - {t: 1791-06-21T06:33, at: [2.94917, 48.95694], frontage_m: 6, depth_m: 16, state: moving}
+      - {t: 1791-06-21T06:55, at: [3.01830, 48.95110], frontage_m: 6, depth_m: 16, state: moving}
+      - {t: 1791-06-21T07:30, at: [3.12923, 48.94359], frontage_m: 6, depth_m: 16, note: "La Ferté-sous-Jouarre.", told: ["at half past seven (the historian Browning)", "07:30"]}
+      - {t: 1791-06-21T07:40, at: [3.12923, 48.94359], frontage_m: 6, depth_m: 16, state: moving}
+      - {t: 1791-06-21T08:12, at: [3.23462, 48.92261], frontage_m: 6, depth_m: 16, note: "Bussières."}
+      - {t: 1791-06-21T08:20, at: [3.23462, 48.92261], frontage_m: 6, depth_m: 16, state: moving}
+      - {t: 1791-06-21T09:07, at: [3.39806, 48.89694], frontage_m: 6, depth_m: 16, note: "Viels-Maisons."}
+      - {t: 1791-06-21T09:15, at: [3.39806, 48.89694], frontage_m: 6, depth_m: 16, state: moving}
+      - {t: 1791-06-21T09:39, at: [3.48120, 48.89370], frontage_m: 6, depth_m: 16, state: moving}
+      - {t: 1791-06-21T10:00, at: [3.53706, 48.87019], frontage_m: 6, depth_m: 16, note: "Montmirail.", told: ["at ten o’clock (the historian Browning)", "10:00"]}
+      - {t: 1791-06-21T10:12, at: [3.53706, 48.87019], frontage_m: 6, depth_m: 16, state: moving}
+      - {t: 1791-06-21T10:36, at: [3.61543, 48.88137], frontage_m: 6, depth_m: 16, state: moving}
+      - {t: 1791-06-21T11:02, at: [3.70610, 48.88970], frontage_m: 6, depth_m: 16, note: "Fromentières."}
+      - {t: 1791-06-21T11:10, at: [3.70610, 48.88970], frontage_m: 6, depth_m: 16, state: moving}
+      - {t: 1791-06-21T11:33, at: [3.77591, 48.88089], frontage_m: 6, depth_m: 16, state: moving}
+      - {t: 1791-06-21T12:00, at: [3.85610, 48.88060], frontage_m: 6, depth_m: 16, note: "Étoges. The king’s daughter remembers that they thought they were recognised here.", told: ["at noon (the historian Browning)", "12:00"]}
+      - {t: 1791-06-21T12:12, at: [3.85610, 48.88060], frontage_m: 6, depth_m: 16, state: moving}
+      - {t: 1791-06-21T13:04, at: [3.97610, 48.87010], frontage_m: 6, depth_m: 16, state: moving}
+      - {t: 1791-06-21T14:00, at: [4.10750, 48.90250], frontage_m: 6, depth_m: 16, note: "Chaintrix. The postmaster’s family recognise the king.", told: ["at two o’clock (the historian Browning)", "14:00"]}
+      - {t: 1791-06-21T14:25, at: [4.10750, 48.90250], frontage_m: 6, depth_m: 16, state: moving}
+      - {t: 1791-06-21T15:35, at: [4.29820, 48.95040], frontage_m: 6, depth_m: 16, state: moving}
+      - {t: 1791-06-21T16:00, at: [4.36286, 48.95850], frontage_m: 6, depth_m: 16, note: "Châlons, the only large town on the road.", told: ["at four o’clock (the king’s daughter)", "16:00"]}
       - {t: 1791-06-21T16:28, at: [4.36286, 48.95850], frontage_m: 6, depth_m: 16, state: moving}
-      - {t: 1791-06-21T17:15, at: [4.47028, 48.97694], frontage_m: 6, depth_m: 16, state: moving}
-      - {t: 1791-06-21T18:00, at: [4.57540, 49.00610], frontage_m: 6, depth_m: 16, note: "No hussars are here."}
-      - {t: 1791-06-21T18:10, at: [4.57540, 49.00610], frontage_m: 6, depth_m: 16, state: moving}
-      - {t: 1791-06-21T18:45, at: [4.69560, 49.03470], frontage_m: 6, depth_m: 16, state: moving}
-      - {t: 1791-06-21T19:15, at: [4.79674, 49.06892], frontage_m: 6, depth_m: 16, note: "Orbeval, another post house."}
-      - {t: 1791-06-21T19:26, at: [4.79674, 49.06892], frontage_m: 6, depth_m: 16, state: moving}
-      - {t: 1791-06-21T19:55, at: [4.89900, 49.09270], frontage_m: 6, depth_m: 16, note: "Sainte-Menehould."}
-      - {t: 1791-06-21T20:10, at: [4.89900, 49.09270], frontage_m: 6, depth_m: 16, state: moving}
-      - {t: 1791-06-21T20:36, at: [4.94007, 49.10102], frontage_m: 6, depth_m: 16, state: moving}
+      - {t: 1791-06-21T17:26, at: [4.47028, 48.97694], frontage_m: 6, depth_m: 16, state: moving}
+      - {t: 1791-06-21T18:30, at: [4.57540, 49.00610], frontage_m: 6, depth_m: 16, note: "No hussars are here.", told: ["at half past six (the historian Browning)", "18:30"]}
+      - {t: 1791-06-21T18:35, at: [4.57540, 49.00610], frontage_m: 6, depth_m: 16, state: moving}
+      - {t: 1791-06-21T19:03, at: [4.69560, 49.03470], frontage_m: 6, depth_m: 16, state: moving}
+      - {t: 1791-06-21T19:26, at: [4.79674, 49.06892], frontage_m: 6, depth_m: 16, note: "Orbeval, another post house."}
+      - {t: 1791-06-21T19:36, at: [4.79674, 49.06892], frontage_m: 6, depth_m: 16, state: moving}
+      - {t: 1791-06-21T20:00, at: [4.89900, 49.09270], frontage_m: 6, depth_m: 16, note: "Sainte-Menehould.", told: ["at eight o’clock (the historian Browning)", "20:00"]}
+      - {t: 1791-06-21T20:12, at: [4.89900, 49.09270], frontage_m: 6, depth_m: 16, state: moving}
+      - {t: 1791-06-21T20:37, at: [4.94007, 49.10102], frontage_m: 6, depth_m: 16, state: moving}
       - {t: 1791-06-21T21:03, at: [5.00390, 49.11140], frontage_m: 6, depth_m: 16, state: moving}
-      - {t: 1791-06-21T21:30, at: [5.07170, 49.10640], frontage_m: 6, depth_m: 16, note: "Clermont, the last post house. The road to Varennes turns north here."}
-      - {t: 1791-06-21T21:40, at: [5.07170, 49.10640], frontage_m: 6, depth_m: 16, state: moving}
-      - {t: 1791-06-21T22:16, at: [5.05940, 49.16170], frontage_m: 6, depth_m: 16, state: moving}
-      - {t: 1791-06-21T22:36, at: [5.04330, 49.19720], frontage_m: 6, depth_m: 16, state: moving}
-      - {t: 1791-06-21T22:52, at: [5.03227, 49.22540], frontage_m: 6, depth_m: 16, note: "The upper end of Varennes. They look for the fresh horses for about 35 minutes."}
-      - {t: 1791-06-21T23:27, at: [5.03227, 49.22540], frontage_m: 6, depth_m: 16, state: moving}
-      - {t: 1791-06-21T23:30, at: [5.03367, 49.22690], frontage_m: 6, depth_m: 16, state: captured, note: "Stopped under the arch of the church."}
+      - {t: 1791-06-21T21:30, at: [5.07170, 49.10640], frontage_m: 6, depth_m: 16, note: "Clermont, the last post house. The road to Varennes turns north here.", told: ["at half past nine (the historian Browning)", "21:30"]}
+      - {t: 1791-06-21T21:42, at: [5.07170, 49.10640], frontage_m: 6, depth_m: 16, state: moving}
+      - {t: 1791-06-21T22:20, at: [5.05940, 49.16170], frontage_m: 6, depth_m: 16, state: moving}
+      - {t: 1791-06-21T22:42, at: [5.04330, 49.19720], frontage_m: 6, depth_m: 16, state: moving}
+      - {t: 1791-06-21T23:00, at: [5.03227, 49.22540], frontage_m: 6, depth_m: 16, note: "The upper end of Varennes. They look for the fresh horses for about 35 minutes.", told: ["at eleven o’clock (the historian Browning)", "23:00"]}
+      - {t: 1791-06-21T23:35, at: [5.03227, 49.22540], frontage_m: 6, depth_m: 16, state: moving}
+      - {t: 1791-06-21T23:37, at: [5.03367, 49.22690], frontage_m: 6, depth_m: 16, state: captured, note: "Stopped under the arch of the church."}
       - {t: 1791-06-22T07:30, at: [5.03367, 49.22690], frontage_m: 6, depth_m: 16, state: captured, note: "The way back begins, at walking pace."}
       - {t: 1791-06-22T08:10, at: [5.04330, 49.19720], frontage_m: 6, depth_m: 16, state: captured}
       - {t: 1791-06-22T09:00, at: [5.05940, 49.16170], frontage_m: 6, depth_m: 16, state: captured}
@@ -140,7 +141,7 @@ units:
       - {t: 1791-06-24T12:55, at: [3.19639, 49.02222], frontage_m: 6, depth_m: 16, state: captured}
       - {t: 1791-06-24T13:10, at: [3.16450, 49.00950], frontage_m: 6, depth_m: 16, state: captured}
       - {t: 1791-06-24T14:00, at: [3.12923, 48.94359], frontage_m: 6, depth_m: 16, state: captured, note: "Dinner in the mayor’s house at La Ferté, beside the Marne."}
-      - {t: 1791-06-24T17:00, at: [3.12923, 48.94359], frontage_m: 6, depth_m: 16, state: captured}
+      - {t: 1791-06-24T17:00, at: [3.12923, 48.94359], frontage_m: 6, depth_m: 16, state: captured, told: ["at five o’clock (the historian Lenotre)", "17:00"]}
       - {t: 1791-06-24T18:20, at: [3.01830, 48.95110], frontage_m: 6, depth_m: 16, state: captured}
       - {t: 1791-06-24T19:20, at: [2.94917, 48.95694], frontage_m: 6, depth_m: 16, state: captured}
       - {t: 1791-06-24T20:30, at: [2.87889, 48.96000], frontage_m: 6, depth_m: 16, state: captured, note: "The last night, in the bishop’s palace at Meaux."}
@@ -167,7 +168,7 @@ units:
     strength: 40
     track:
       - {t: 1791-06-21T14:00, at: [4.57600, 49.00640], frontage_m: 40, depth_m: 15, note: "They are to say that they guard a transport of money."}
-      - {t: 1791-06-21T17:40, at: [4.57600, 49.00640], frontage_m: 40, depth_m: 15, state: moving, note: "Choiseul gives up waiting. They ride away across country."}
+      - {t: 1791-06-21T17:40, at: [4.57600, 49.00640], frontage_m: 40, depth_m: 15, state: moving, note: "Choiseul gives up waiting. They ride away across country.", told: ["half past five or a quarter to six (Choiseul)", "17:30", "17:45"]}
       - {t: 1791-06-21T19:55, at: [4.85860, 49.12440], frontage_m: 40, depth_m: 15, state: moving}
       - {t: 1791-06-22T00:50, at: [5.03300, 49.22640], frontage_m: 25, depth_m: 10, note: "They reach Varennes and are drawn up before the house. The king forbids force."}
       - {t: 1791-06-22T04:00, at: [5.03300, 49.22640], frontage_m: 25, depth_m: 10, state: disabled, note: "Many of them drink with the townspeople."}
@@ -198,7 +199,7 @@ units:
     name: Villagers and national guards
     type: crowd
     track:
-      - {t: 1791-06-21T23:28, at: [5.03380, 49.22710], frontage_m: 8, depth_m: 8, note: "A handful of men with guns. The alarm bell begins to call the town and the villages."}
+      - {t: 1791-06-21T23:35, at: [5.03380, 49.22710], frontage_m: 8, depth_m: 8, note: "A handful of men with guns. The alarm bell begins to call the town and the villages."}
       - {t: 1791-06-22T01:30, at: [5.03380, 49.22710], frontage_m: 60, depth_m: 60}
       - {t: 1791-06-22T07:30, at: [5.03380, 49.22710], frontage_m: 90, depth_m: 120, state: moving, strength: 6000, note: "About 6,000 men walk with the coach. New ones join at every village as others go home."}
       - {t: 1791-06-22T08:10, at: [5.04330, 49.19720], frontage_m: 30, depth_m: 900, state: moving}
@@ -232,7 +233,7 @@ units:
     name: The people of Paris
     type: crowd
     track:
-      - {t: 1791-06-21T08:30, at: [2.33310, 48.86150], frontage_m: 110, depth_m: 70, note: "People run to the palace when they hear that the king has gone."}
+      - {t: 1791-06-21T08:30, at: [2.33310, 48.86150], frontage_m: 110, depth_m: 70, note: "People run to the palace when they hear that the king has gone.", told: ["at half past eight (the historian Lenotre)", "08:30"]}
       - {t: 1791-06-21T14:30, at: [2.33310, 48.86150], frontage_m: 110, depth_m: 70, state: gone}
       - {t: 1791-06-25T17:00, at: [2.32110, 48.86550], frontage_m: 170, depth_m: 130, note: "They keep their hats on. Nobody cheers."}
       - {t: 1791-06-25T19:30, at: [2.32110, 48.86550], frontage_m: 170, depth_m: 130, state: gone}
@@ -243,136 +244,138 @@ people:
     role: King of the French, travelling as a steward called Durand
     side: court
     track:
-      - {t: 1791-06-20T19:00, at: [2.33165, 48.86262]}
-      - {t: 1791-06-21T00:08, at: [2.33165, 48.86262], note: "He walks out by the great gate in a plain coat and a round hat."}
-      - {t: 1791-06-21T00:12, at: [2.33290, 48.86190]}
-      - {t: 1791-06-21T00:17, at: [2.33377, 48.86320]}
-      - {t: 1791-06-21T00:20, with: hired-coach}
-      - {t: 1791-06-21T02:10, with: hired-coach}
-      - {t: 1791-06-21T02:14, with: berline}
-      - {t: 1791-06-21T23:35, with: berline}
-      - {t: 1791-06-21T23:50, at: [5.03357, 49.22731], note: "In the house of Sauce, the grocer."}
-      - {t: 1791-06-22T07:20, at: [5.03357, 49.22731]}
+      - {t: 1791-06-20T19:00, at: [2.33165, 48.86262], indoors: true}
+      - {t: 1791-06-21T00:01, at: [2.33165, 48.86262], indoors: true}
+      - {t: 1791-06-21T00:04, at: [2.33290, 48.86190], note: "He walks out by the great gate in a plain coat and a round hat.", route: told}
+      - {t: 1791-06-21T00:08, at: [2.33409, 48.86370], route: told}
+      - {t: 1791-06-21T00:10, with: hired-coach, told: ["only after midnight (Tourzel)", "00:00", "00:30"]}
+      - {t: 1791-06-21T02:17, with: hired-coach}
+      - {t: 1791-06-21T02:21, with: berline}
+      - {t: 1791-06-21T23:42, with: berline}
+      - {t: 1791-06-21T23:50, at: [5.03357, 49.22731], note: "In the house of Sauce, the grocer.", indoors: true}
+      - {t: 1791-06-22T07:20, at: [5.03357, 49.22731], indoors: true}
       - {t: 1791-06-22T07:30, with: berline}
       - {t: 1791-06-25T19:03, with: berline}
-      - {t: 1791-06-25T19:08, at: [2.33165, 48.86262]}
+      - {t: 1791-06-25T19:08, at: [2.33165, 48.86262], indoors: true}
   - id: marie-antoinette
     name: Marie Antoinette
     role: The queen, travelling as a governess called Madame Rochet
     side: court
     track:
-      - {t: 1791-06-20T19:00, at: [2.33155, 48.86240]}
-      - {t: 1791-06-20T22:35, at: [2.33155, 48.86240]}
-      - {t: 1791-06-20T22:42, at: [2.33240, 48.86195], note: "She takes the children to the coach herself."}
-      - {t: 1791-06-20T22:50, at: [2.33240, 48.86195]}
-      - {t: 1791-06-20T22:56, at: [2.33155, 48.86240]}
-      - {t: 1791-06-21T00:15, at: [2.33155, 48.86240]}
-      - {t: 1791-06-21T00:20, at: [2.33290, 48.86190], note: "She and her guide do not know the way to the meeting place."}
-      - {t: 1791-06-21T00:28, at: [2.33345, 48.86100]}
-      - {t: 1791-06-21T00:36, with: hired-coach}
-      - {t: 1791-06-21T02:10, with: hired-coach}
-      - {t: 1791-06-21T02:14, with: berline}
-      - {t: 1791-06-21T23:35, with: berline}
-      - {t: 1791-06-21T23:50, at: [5.03357, 49.22731]}
-      - {t: 1791-06-22T07:20, at: [5.03357, 49.22731]}
+      - {t: 1791-06-20T19:00, at: [2.33155, 48.86240], indoors: true}
+      - {t: 1791-06-20T22:26, at: [2.33155, 48.86240], indoors: true}
+      - {t: 1791-06-20T22:28, at: [2.33240, 48.86195], note: "She takes the children to the coach herself."}
+      - {t: 1791-06-20T22:32, at: [2.33240, 48.86195]}
+      - {t: 1791-06-20T22:34, at: [2.33155, 48.86240], indoors: true}
+      - {t: 1791-06-21T00:16, at: [2.33155, 48.86240], indoors: true}
+      - {t: 1791-06-21T00:19, at: [2.33290, 48.86190], note: "Her guide does not know the way to the meeting place. He has to ask the mounted sentry at the gate."}
+      - {t: 1791-06-21T00:21, at: [2.33290, 48.86190]}
+      - {t: 1791-06-21T00:26, at: [2.33409, 48.86370]}
+      - {t: 1791-06-21T00:28, with: hired-coach}
+      - {t: 1791-06-21T02:17, with: hired-coach}
+      - {t: 1791-06-21T02:21, with: berline}
+      - {t: 1791-06-21T23:42, with: berline}
+      - {t: 1791-06-21T23:50, at: [5.03357, 49.22731], indoors: true}
+      - {t: 1791-06-22T07:20, at: [5.03357, 49.22731], indoors: true}
       - {t: 1791-06-22T07:30, with: berline}
       - {t: 1791-06-25T19:05, with: berline}
-      - {t: 1791-06-25T19:10, at: [2.33155, 48.86240]}
+      - {t: 1791-06-25T19:10, at: [2.33155, 48.86240], indoors: true}
   - id: dauphin
     name: Louis-Charles
     role: Heir to the throne, dressed as a girl called Aglaé
     side: court
     track:
-      - {t: 1791-06-20T19:00, at: [2.33150, 48.86225]}
-      - {t: 1791-06-20T22:35, at: [2.33150, 48.86225]}
-      - {t: 1791-06-20T22:44, with: hired-coach}
-      - {t: 1791-06-21T02:10, with: hired-coach}
-      - {t: 1791-06-21T02:14, with: berline}
-      - {t: 1791-06-21T23:35, with: berline}
-      - {t: 1791-06-21T23:50, at: [5.03357, 49.22731], note: "He sleeps on a bed upstairs."}
-      - {t: 1791-06-22T07:20, at: [5.03357, 49.22731]}
+      - {t: 1791-06-20T19:00, at: [2.33150, 48.86225], indoors: true}
+      - {t: 1791-06-20T22:26, at: [2.33150, 48.86225], indoors: true}
+      - {t: 1791-06-20T22:30, with: hired-coach}
+      - {t: 1791-06-21T02:17, with: hired-coach}
+      - {t: 1791-06-21T02:21, with: berline}
+      - {t: 1791-06-21T23:42, with: berline}
+      - {t: 1791-06-21T23:50, at: [5.03357, 49.22731], note: "He sleeps on a bed upstairs.", indoors: true}
+      - {t: 1791-06-22T07:20, at: [5.03357, 49.22731], indoors: true}
       - {t: 1791-06-22T07:30, with: berline}
       - {t: 1791-06-25T19:06, with: berline}
-      - {t: 1791-06-25T19:11, at: [2.33150, 48.86225]}
+      - {t: 1791-06-25T19:11, at: [2.33150, 48.86225], indoors: true}
   - id: marie-therese
     name: Marie-Thérèse
     role: The king’s daughter, called Amélie on the journey
     side: court
     track:
-      - {t: 1791-06-20T19:00, at: [2.33145, 48.86215]}
-      - {t: 1791-06-20T22:35, at: [2.33145, 48.86215]}
-      - {t: 1791-06-20T22:44, with: hired-coach}
-      - {t: 1791-06-21T02:10, with: hired-coach}
-      - {t: 1791-06-21T02:14, with: berline}
-      - {t: 1791-06-21T23:35, with: berline}
-      - {t: 1791-06-21T23:50, at: [5.03357, 49.22731]}
-      - {t: 1791-06-22T07:20, at: [5.03357, 49.22731]}
+      - {t: 1791-06-20T19:00, at: [2.33145, 48.86215], indoors: true}
+      - {t: 1791-06-20T22:26, at: [2.33145, 48.86215], indoors: true}
+      - {t: 1791-06-20T22:30, with: hired-coach, told: ["at half past ten (she herself)", "22:30"]}
+      - {t: 1791-06-21T02:17, with: hired-coach}
+      - {t: 1791-06-21T02:21, with: berline}
+      - {t: 1791-06-21T23:42, with: berline}
+      - {t: 1791-06-21T23:50, at: [5.03357, 49.22731], indoors: true}
+      - {t: 1791-06-22T07:20, at: [5.03357, 49.22731], indoors: true}
       - {t: 1791-06-22T07:30, with: berline}
       - {t: 1791-06-25T19:06, with: berline}
-      - {t: 1791-06-25T19:11, at: [2.33145, 48.86215]}
+      - {t: 1791-06-25T19:11, at: [2.33145, 48.86215], indoors: true}
   - id: elisabeth
     name: Madame Élisabeth
     role: The king’s sister, called Rosalie on the journey
     side: court
     track:
-      - {t: 1791-06-20T19:00, at: [2.33175, 48.86285]}
-      - {t: 1791-06-20T23:18, at: [2.33175, 48.86285]}
-      - {t: 1791-06-20T23:23, at: [2.33300, 48.86210]}
-      - {t: 1791-06-20T23:27, at: [2.33377, 48.86320]}
-      - {t: 1791-06-20T23:30, with: hired-coach}
-      - {t: 1791-06-21T02:10, with: hired-coach}
-      - {t: 1791-06-21T02:14, with: berline}
-      - {t: 1791-06-21T23:35, with: berline}
-      - {t: 1791-06-21T23:50, at: [5.03357, 49.22731]}
-      - {t: 1791-06-22T07:20, at: [5.03357, 49.22731]}
+      - {t: 1791-06-20T19:00, at: [2.33175, 48.86285], indoors: true}
+      - {t: 1791-06-20T23:18, at: [2.33175, 48.86285], indoors: true}
+      - {t: 1791-06-20T23:21, at: [2.33290, 48.86190]}
+      - {t: 1791-06-20T23:25, at: [2.33409, 48.86370], note: "She sits down on a stone bench, until Fersen whispers that they are waiting for her."}
+      - {t: 1791-06-20T23:28, at: [2.33409, 48.86370]}
+      - {t: 1791-06-20T23:30, with: hired-coach, told: ["it was half past eleven (Tourzel)", "23:30"]}
+      - {t: 1791-06-21T02:17, with: hired-coach}
+      - {t: 1791-06-21T02:21, with: berline}
+      - {t: 1791-06-21T23:42, with: berline}
+      - {t: 1791-06-21T23:50, at: [5.03357, 49.22731], indoors: true}
+      - {t: 1791-06-22T07:20, at: [5.03357, 49.22731], indoors: true}
       - {t: 1791-06-22T07:30, with: berline}
       - {t: 1791-06-25T19:05, with: berline}
-      - {t: 1791-06-25T19:10, at: [2.33175, 48.86285]}
+      - {t: 1791-06-25T19:10, at: [2.33175, 48.86285], indoors: true}
   - id: tourzel
     name: Madame de Tourzel
     role: The children’s governess, travelling as the Baroness de Korff
     side: court
     track:
-      - {t: 1791-06-20T22:00, at: [2.33150, 48.86222]}
-      - {t: 1791-06-20T22:35, at: [2.33150, 48.86222]}
-      - {t: 1791-06-20T22:44, with: hired-coach}
-      - {t: 1791-06-21T02:10, with: hired-coach}
-      - {t: 1791-06-21T02:14, with: berline}
-      - {t: 1791-06-21T23:35, with: berline}
-      - {t: 1791-06-21T23:50, at: [5.03357, 49.22731]}
-      - {t: 1791-06-22T07:20, at: [5.03357, 49.22731]}
+      - {t: 1791-06-20T22:00, at: [2.33150, 48.86222], indoors: true}
+      - {t: 1791-06-20T22:26, at: [2.33150, 48.86222], indoors: true}
+      - {t: 1791-06-20T22:30, with: hired-coach}
+      - {t: 1791-06-21T02:17, with: hired-coach}
+      - {t: 1791-06-21T02:21, with: berline}
+      - {t: 1791-06-21T23:42, with: berline}
+      - {t: 1791-06-21T23:50, at: [5.03357, 49.22731], indoors: true}
+      - {t: 1791-06-22T07:20, at: [5.03357, 49.22731], indoors: true}
       - {t: 1791-06-22T07:30, with: berline}
       - {t: 1791-06-25T19:06, with: berline}
-      - {t: 1791-06-25T19:11, at: [2.33150, 48.86222]}
+      - {t: 1791-06-25T19:11, at: [2.33150, 48.86222], indoors: true}
   - id: waiting-women
     name: Mme Brunier and Mme de Neuville
     role: Two waiting women, in a light carriage of their own
     side: court
-    later: "The sources used here do not tell where they are taken."
+    later: "They are taken to the prison of the Abbaye, with the three guards."
     track:
       - {t: 1791-06-21T04:00, at: [2.68842, 48.94450]}
       - {t: 1791-06-21T04:42, with: berline}
-      - {t: 1791-06-25T18:40, with: berline}
+      - {t: 1791-06-25T19:00, with: berline}
     events:
-      - {t: 1791-06-25T18:40, kind: leaves}
+      - {t: 1791-06-25T19:10, kind: leaves}
   - id: guards
     name: Valory, Moustier and Malden
     role: Three former bodyguards, dressed as servants in yellow coats
     side: court
     track:
-      - {t: 1791-06-21T01:30, with: berline}
+      - {t: 1791-06-21T00:45, with: berline, note: "Moustier waits on the box, and Valory rides ahead to Bondy. Malden comes with the king."}
       - {t: 1791-06-25T19:00, with: berline}
     events:
-      - {t: 1791-06-25T19:04, kind: wounded, text: "Attacked at the palace door. They are hurt, but saved."}
+      - {t: 1791-06-25T19:04, kind: wounded, text: "Attacked at the palace door. Moustier is wounded, but all three are saved."}
   - id: fersen
     name: Axel von Fersen
     role: Swedish officer and friend of the queen, who planned the escape
     side: court
     later: "He gets out of France."
     track:
-      - {t: 1791-06-20T22:40, with: hired-coach}
-      - {t: 1791-06-21T02:10, with: hired-coach}
-      - {t: 1791-06-21T02:14, with: berline}
+      - {t: 1791-06-20T22:15, with: hired-coach}
+      - {t: 1791-06-21T02:17, with: hired-coach}
+      - {t: 1791-06-21T02:21, with: berline}
       - {t: 1791-06-21T03:08, with: berline}
       - {t: 1791-06-21T03:12, at: [2.48291, 48.90310]}
     events:
@@ -381,18 +384,18 @@ people:
     name: Lafayette
     role: Commander of the National Guard, who answers for the king
     side: nation
+    mounted: true
     later: "In the morning the Parisians blame him."
     track:
-      - {t: 1791-06-20T23:14, at: [2.33267, 48.86525]}
-      - {t: 1791-06-20T23:18, at: [2.33420, 48.86395], note: "His carriage passes the waiting coach."}
-      - {t: 1791-06-20T23:22, at: [2.33290, 48.86200]}
-      - {t: 1791-06-20T23:25, at: [2.33170, 48.86255]}
-      - {t: 1791-06-21T00:18, at: [2.33170, 48.86255]}
-      - {t: 1791-06-21T00:21, at: [2.33300, 48.86185], note: "His carriage passes close to the queen."}
-      - {t: 1791-06-21T00:26, at: [2.33420, 48.86395]}
-      - {t: 1791-06-21T00:30, at: [2.33267, 48.86525]}
+      - {t: 1791-06-20T23:13, at: [2.33278, 48.86520], route: told}
+      - {t: 1791-06-20T23:15, at: [2.33417, 48.86396], note: "His carriage passes the waiting coach.", told: ["about a quarter past eleven (the historian Lenotre)", "23:15"]}
+      - {t: 1791-06-20T23:18, at: [2.33290, 48.86190]}
+      - {t: 1791-06-20T23:20, at: [2.33170, 48.86255], indoors: true}
+      - {t: 1791-06-21T00:17, at: [2.33170, 48.86255], indoors: true}
+      - {t: 1791-06-21T00:20, at: [2.33300, 48.86190], note: "His carriage passes so close to the queen that she can touch a wheel with her cane."}
+      - {t: 1791-06-21T00:22, at: [2.33220, 48.86100]}
     events:
-      - {t: 1791-06-21T00:32, kind: leaves, text: "He drives home."}
+      - {t: 1791-06-21T00:22, kind: leaves, text: "His carriage turns towards the quay."}
   - id: choiseul
     name: Duke of Choiseul
     role: Commander of the first escort
@@ -424,8 +427,8 @@ people:
       - {t: 1791-06-21T21:18, at: [4.94007, 49.10102]}
       - {t: 1791-06-21T21:48, at: [5.00390, 49.11140], note: "He hears that the coach has turned towards Varennes, and leaves the main road."}
       - {t: 1791-06-21T22:25, at: [5.01700, 49.17000], note: "Through the forest. His way here is estimated."}
-      - {t: 1791-06-21T23:00, at: [5.03200, 49.22500]}
-      - {t: 1791-06-21T23:04, at: [5.03345, 49.22715], note: "At the inn of the Golden Arm he wakes the town."}
+      - {t: 1791-06-21T23:10, at: [5.03200, 49.22500]}
+      - {t: 1791-06-21T23:15, at: [5.03345, 49.22715], note: "At the inn of the Golden Arm he gives the alarm.", told: ["a quarter past eleven (the historian Browning)", "23:15"]}
       - {t: 1791-06-22T07:30, at: [5.03345, 49.22715]}
     events:
       - {t: 1791-06-22T07:30, kind: leaves}
@@ -434,12 +437,12 @@ people:
     role: Grocer and candle maker, and the town’s chief officer that night
     side: nation
     track:
-      - {t: 1791-06-21T22:00, at: [5.03357, 49.22731]}
-      - {t: 1791-06-21T23:15, at: [5.03357, 49.22731]}
-      - {t: 1791-06-21T23:30, at: [5.03370, 49.22700], note: "He reads the passport by the light of his lantern."}
-      - {t: 1791-06-21T23:40, at: [5.03370, 49.22700]}
-      - {t: 1791-06-21T23:50, at: [5.03357, 49.22731]}
-      - {t: 1791-06-22T07:28, at: [5.03357, 49.22731]}
+      - {t: 1791-06-21T22:00, at: [5.03357, 49.22731], indoors: true}
+      - {t: 1791-06-21T23:22, at: [5.03357, 49.22731], indoors: true}
+      - {t: 1791-06-21T23:37, at: [5.03370, 49.22700], note: "He reads the passport by the light of his lantern."}
+      - {t: 1791-06-21T23:43, at: [5.03370, 49.22700]}
+      - {t: 1791-06-21T23:50, at: [5.03357, 49.22731], indoors: true}
+      - {t: 1791-06-22T07:28, at: [5.03357, 49.22731], indoors: true}
       - {t: 1791-06-22T07:32, with: escort}
       - {t: 1791-06-22T10:00, with: escort}
     events:
@@ -450,8 +453,8 @@ people:
     side: nation
     track:
       - {t: 1791-06-21T23:55, at: [5.03310, 49.22650]}
-      - {t: 1791-06-22T00:05, at: [5.03357, 49.22731]}
-      - {t: 1791-06-22T01:00, at: [5.03357, 49.22731]}
+      - {t: 1791-06-22T00:05, at: [5.03357, 49.22731], indoors: true}
+      - {t: 1791-06-22T01:00, at: [5.03357, 49.22731], indoors: true}
     events:
       - {t: 1791-06-22T01:00, kind: leaves}
   - id: dampierre
@@ -495,40 +498,40 @@ moments:
       - "In April a crowd stops them from driving to Saint-Cloud, just outside the city, for Easter. Now they plan to slip away at night to Montmédy, a fortress near the frontier. General Bouillé has troops there that he still trusts."
     facts: [["Travellers", "11, with servants and guards"], ["On the passport", "A Russian baroness, her two daughters and her servants"]]
     doubt: "The king says he wants to stay in France and change the constitution. His enemies believe that he would come back with foreign armies. What he would have done is not known."
-  - t: 1791-06-20T22:43
+  - t: 1791-06-20T22:29
     title: The children go first
     view: {center: [2.3322, 48.8622], height: 420, tilt: 52, heading: 10}
     body:
       - "The queen wakes her children. The boy hopes that he is going to his soldiers: “Quick, quick, let us hurry, give me my sword, my boots, and let us go.” They put a girl’s dress on him. He tells his sister that they must be going to act in a play."
       - "Their governess, Madame de Tourzel, leads them through empty rooms into the courtyard. A coachman is waiting. He is Axel von Fersen, a Swedish officer and a friend of the queen."
-    doubt: "The king’s daughter remembers half past ten. Others put it later, up to eleven."
-  - t: 1791-06-21T00:22
+    doubt: "The king’s daughter, who was one of them, says half past ten, and the map follows her. Fersen’s diary has the children come out at a quarter past eleven."
+  - t: 1791-06-21T00:20
     title: Waiting in the dark
     view: {center: [2.3334, 48.8629], height: 520, tilt: 45, heading: 0}
     body:
       - "The coach stands in a side street. Lafayette, who commands the National Guard, drives past on his way to the palace. The governess hides the boy under her skirts."
-      - "The king cannot leave before Lafayette and the mayor have wished him good night. Then he walks out through the great gate, past the guards. The queen comes last. She and her guide do not know the way, and Lafayette’s carriage passes close by her in the dark."
-    doubt: "Tourzel waits three quarters of an hour, the king’s daughter “at least a full hour”. The hours of each person here are estimated from such remarks."
-  - t: 1791-06-21T02:12
+      - "The king cannot leave before Lafayette and the mayor have wished him good night. Then he walks out through the great gate, past the guards. The queen comes last. Her guide does not know the way, and Lafayette’s carriage passes close by her in the dark."
+    doubt: "The accounts differ. Tourzel, who sat in the coach, has Madame Élisabeth come at half past eleven and the king only after midnight, and the map follows her. Fersen’s diary has Élisabeth come at a quarter to twelve, then the king and the queen, and a start at midnight."
+  - t: 1791-06-21T02:10
     title: The big coach
     view: {center: [2.3690, 48.8832], height: 700, tilt: 45, heading: 40}
     body:
-      - "Fersen first drives across the city to ask whether the travelling coach has left. At the gate he cannot find it, and searches for a quarter of an hour. When they start at last, it is about two hours later than planned, and the sky is already growing light."
+      - "Fersen first drives across the city to ask whether the travelling coach has left. At the gate he cannot find it, and searches for a quarter of an hour. When they start at last, it is about an hour and a half later than planned, and the sky is already growing light."
       - "The coach has room for six people. Later stories make it a palace on wheels. Those who saw it say that it was large, but not extraordinary."
-    facts: [["Horses", "6"], ["Start", "About 2:00 or 2:30"]]
-    doubt: "Older accounts let them leave by the gate of Clichy. Lenotre traced the way to the Villette gate, and the map follows him."
+    facts: [["Horses", "4, and 6 from Bondy"], ["Start", "About 2:30"]]
+    doubt: "Older accounts let them leave by the gate of Clichy. Lenotre traced the way to the Villette gate, and the map follows him. Browning lets Fersen drive to the rue de Clichy by the Faubourg Saint-Honoré and the outer boulevard, and has them start at two, and Fersen’s diary has them in Bondy by half past one."
   - t: 1791-06-21T06:10
     title: Morning on the road
     view: {center: [2.88, 48.93], size_km: [130, 90]}
     body:
       - "At Bondy Fersen says goodbye. Every hour or two they stop at a post house for fresh horses. Nobody holds them up."
       - "At eight the king looks at his watch and says that Lafayette must now be in great trouble. He is cheerful. He gets out at some stops, and the children walk up the hills."
-    doubt: "The accounts differ by up to an hour at most post houses."
+    doubt: "Browning worked out the probable hour at each post house, and the map shows his. No traveller wrote them down on the way."
   - t: 1791-06-21T09:00
     title: An empty bed
     view: {center: [2.3325, 48.8620], height: 800, tilt: 50, heading: -20}
     body:
-      - "At seven the king’s servant says as always: “Sire, it is seven o’clock.” Then he draws back the bed curtains, and the bed is empty. In a quarter of an hour the whole palace knows, from the kitchens to the attics."
+      - "At seven the king’s servant says as always: “Sire, it is seven o’clock.” Then he draws back the bed curtains, and the bed is empty. Soon the whole palace knows, down to the kitchens."
       - "At nine the Assembly is told. The king has left a paper of 16 pages behind, in his own hand, that takes back what he has agreed to since 1789. In the streets people tear down signs with the royal arms."
   - t: 1791-06-21T14:25
     title: Someone knows him
@@ -536,29 +539,29 @@ moments:
     body:
       - "At Chaintrix the postmaster’s son-in-law, Gabriel Vallet, was in Paris the year before and knows the king at once. The family look after the tired children, and they do not call the guard. Vallet drives the horses to the next stop himself."
       - "On the way they fall twice, and time is lost. In Châlons more people recognise the king. Some praise God that they have seen him, and nobody stops the coach."
-    doubt: "The stop at Chaintrix is told by the family, who kept two silver bowls as a gift from the queen. None of the travellers mentions it. Tourzel says that the falls cost more than an hour. An officer gives half an hour."
-  - t: 1791-06-21T18:05
+    doubt: "The stop at Chaintrix is told by the family, who kept two silver bowls as a gift from the queen. None of the travellers mentions it. Tourzel says that the falls cost more than an hour. An officer gives half an hour. The king’s daughter has them in Châlons at four, Browning at five."
+  - t: 1791-06-21T18:33
     title: The soldiers are gone
     view: {center: [4.66, 49.05], size_km: [130, 90]}
     body:
       - "Forty horsemen under the Duke of Choiseul should wait at the lonely post house of Somme-Vesle. They expected the king by half past two. Peasants near by feared that the soldiers had come to collect unpaid rents, and gathered in anger."
-      - "Choiseul thought that the journey had been put off. He sent word to the other posts and rode away across country. The king finds an empty road. Tourzel remembers that he felt as if the earth gave way under him."
-    facts: [["Late", "About 3 hours or more"], ["The hussars left", "Between 17:30 and 17:45"]]
+      - "Choiseul thought that the journey had been put off. He sent word to the other posts and rode away across country. The king finds an empty road. He told an officer later that he felt as if the earth gave way under him."
+    facts: [["Late", "About 4 hours"], ["The hussars left", "Between 17:30 and 17:45"]]
     doubt: "The hour comes from Choiseul himself, who had to defend his choice. Many have doubted it."
-  - t: 1791-06-21T20:05
+  - t: 1791-06-21T20:08
     title: The postmaster of Sainte-Menehould
     body:
       - "Dragoons lounge about the town, and the townspeople do not trust them. The coach stops to change horses. Jean-Baptiste Drouet, the postmaster and once a dragoon himself, comes in from the fields and looks at it."
       - "The coach drives on, and the rumour runs through the town that it was the king. About an hour later the town council sends Drouet and his friend Guillaume on horseback to catch up with it."
     doubt: "Drouet later says that he knew the king from his portrait on a banknote. The historian Lenotre doubts it, and thinks that the talk in town came first."
-  - t: 1791-06-21T23:31
+  - t: 1791-06-21T23:38
     title: Stopped under the arch
     view: {center: [5.03, 49.23], size_km: [130, 90]}
     body:
       - "Fresh horses wait at an inn beyond the bridge, but the travellers do not know where. For about 35 minutes they ask at doors in the dark at the upper end of the town. Meanwhile Drouet rides in and gives the alarm. With a few men he blocks the bridge with a waggon of furniture."
       - "Under the arch of the church, men with guns stop the coach. The grocer Sauce, who acts for the town, finds nothing wrong with the passport. Drouet insists that they must wait."
-    facts: [["From Paris", "About 21 hours"], ["People of Varennes", "About 1,300"]]
-    doubt: "The sources disagree about the exact minutes: Tourzel puts the stop at about half past eleven, others a little before."
+    facts: [["From Paris", "About 21 hours"], ["People of Varennes", "About 1,400"]]
+    doubt: "The minutes do not fit together. Browning has the coach arrive at eleven and lose 35 minutes, and Tourzel says that it was half past eleven just before the stop."
   - t: 1791-06-22T00:55
     title: In the grocer’s house
     body:
@@ -583,7 +586,7 @@ moments:
     body:
       - "Three deputies from the Assembly meet the coach by the Marne. A crowd has tied a village priest to a horse and threatens to kill him. The king asks the deputy Barnave to save him, and he does."
       - "Barnave and his colleague Pétion get in, so that eight people now share the coach for two days. Pétion is surprised to find the king a kind man. Next day at La Ferté the mayor’s wife serves the queen dinner with her own hands. These are the only calm hours of the journey."
-    doubt: "The witnesses name different places for the meeting. Lenotre’s choice, the farm of Chêne-Fendu, is shown here, and its spot is estimated."
+    doubt: "The witnesses name different places for the meeting. Lenotre’s choice, the farm of Chêne-Fendu, is shown here, and its spot is estimated. They leave La Ferté at five in the afternoon says Lenotre, whom the map follows, and at three says Tourzel."
   - t: 1791-06-25T18:28
     title: Silence in Paris
     view: {center: [2.3235, 48.8650], height: 1100, tilt: 50, heading: 100}
@@ -593,8 +596,8 @@ moments:
     facts: [["Last day on the road", "13 hours"], ["Back at the palace", "About 19:00"]]
 
 notes:
-  - "The travellers and their hunters wrote their accounts later, often to defend themselves, and their hours differ by up to an hour and more. The map takes the hours of the historians Oscar Browning (1892) and G. Lenotre (1908), who compared them. Where the two differ, an hour between theirs is used."
-  - "The road is followed from post house to post house along today’s roads, which mostly keep the old line. Times between two stops, the walks through the palace courts, Drouet’s way through the forest and the place of the Somme-Vesle post house are estimated. So are the spot where the Count of Dampierre died and the exact place of the Monceau gate."
+  - "The travellers and their hunters wrote their accounts later, often to defend themselves, and their hours differ by up to an hour and more. The map shows hours that somebody gives, and says whose they are: in Paris those of the king’s daughter, Tourzel and Fersen, at most post houses those of the historian Oscar Browning (1892), and for the way back those of the historian G. Lenotre (1908)."
+  - "The road is followed from post house to post house along today’s roads, which mostly keep the old line. Times between two stops, the minutes of the walks through the palace courts, Drouet’s way through the forest and the place of the Somme-Vesle post house are estimated. So are the spot where the Count of Dampierre died and the exact place of the Monceau gate."
   - "Words in quotation marks are translated for this atlas from Tourzel, the king’s daughter and Lenotre. They were written down by people who wanted to be believed."
 sources:
   - {title: "Duchess of Tourzel, Memoirs, volume 1 (in French)", url: "https://www.gutenberg.org/ebooks/33258"}

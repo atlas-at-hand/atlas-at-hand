@@ -27,9 +27,9 @@ export type NearRoad = readonly [
 ];
 
 /** A road of today: how its year is known stands where older ones have their name, and then what kind of road it is. */
-export type ModernRoad = readonly [...Drawn, dated: 0 | 1 | 2, kind: 1 | 2 | 3];
-/** In the order of the pipeline's ESTIMATED, REPLACED and KNOWN: a guess, the end of the old road under it, or a source. */
-const DATED = ['guessed', 'replaced', 'known'] as const;
+export type ModernRoad = readonly [...Drawn, dated: 0 | 1 | 2 | 3, kind: 1 | 2 | 3];
+/** In the order of the pipeline's ESTIMATED, REPLACED, KNOWN and LINK: a guess, the end of the old road under it, a source, or a line over a gap. */
+const DATED = ['guessed', 'replaced', 'known', 'link'] as const;
 /** In the order of HIGHWAY, PRIMARY and SECONDARY in pipeline/src/atlas/derivations/modern_roads.py, which begin at 1. */
 const MODERN = ['highway', 'primary', 'secondary'] as const;
 

@@ -1,7 +1,9 @@
 id: ides-of-march
 name: The Ides of March
 kind: event
+checked: true
 city: rome
+streets: true
 summary: >-
   On 15 March 44 BCE a group of senators stab Julius Caesar to death at a meeting of the Senate. They mean to save the Republic. The civil
   wars that follow end it.
@@ -14,7 +16,7 @@ sides:
   - {id: others, name: Others, ink: slate}
 
 places:
-  - {name: Caesar’s house, at: [12.48695, 41.89145], text: "The Domus Publica, the house of the chief priest, beside the Vestals."}
+  - {name: Caesar’s house, at: [12.48695, 41.89145], text: "The Domus Publica, the house of the chief priest, on the Sacred Way. Its place here is approximate."}
   - {name: Pompey’s Senate hall, at: [12.47645, 41.89540], text: "The Curia of Pompey, at the end of the garden behind his theatre."}
   - {name: Temple of the Earth, at: [12.49050, 41.89250], text: "The Temple of Tellus stood somewhere on this slope. Its exact place is not known."}
 
@@ -25,19 +27,18 @@ units:
     type: crowd
     strength: 60
     track:
-      - {t: -44-03-15T07:30, at: [12.47580, 41.89535], frontage_m: 22, depth_m: 22, note: "“About sixty persons were engaged in the conspiracy” (Suetonius). Some 20 names are known."}
+      - {t: -44-03-15T07:10, at: [12.48505, 41.89262], frontage_m: 14, depth_m: 14, note: "The son of Cassius puts on the toga of a grown man today, and the plotters go with him to the Forum."}
+      - {t: -44-03-15T07:18, at: [12.48505, 41.89262], frontage_m: 14, depth_m: 14, state: moving}
+      - {t: -44-03-15T07:32, at: [12.47580, 41.89535], frontage_m: 22, depth_m: 22, note: "They wait for Caesar in Pompey’s portico. “About sixty persons were engaged in the conspiracy” (Suetonius)."}
       - {t: -44-03-15T11:28, at: [12.47580, 41.89535], frontage_m: 22, depth_m: 22, state: moving}
-      - {t: -44-03-15T11:36, at: [12.47640, 41.89540], frontage_m: 14, depth_m: 14, state: engaged}
-      - {t: -44-03-15T12:05, at: [12.47640, 41.89540], frontage_m: 14, depth_m: 14, state: moving, note: "They leave with their swords drawn and call the people to freedom."}
-      - {t: -44-03-15T12:12, at: [12.47690, 41.89470], frontage_m: 14, depth_m: 26, state: moving}
-      - {t: -44-03-15T12:20, at: [12.47900, 41.89320], frontage_m: 14, depth_m: 26, state: moving}
-      - {t: -44-03-15T12:30, at: [12.48120, 41.89130], frontage_m: 14, depth_m: 26, state: moving}
-      - {t: -44-03-15T12:38, at: [12.48370, 41.89210], frontage_m: 14, depth_m: 26, state: moving}
-      - {t: -44-03-15T12:46, at: [12.48250, 41.89195], frontage_m: 24, depth_m: 24, note: "On the Capitol, the hill of Jupiter’s temple."}
-      - {t: -44-03-15T15:30, at: [12.48250, 41.89195], frontage_m: 24, depth_m: 24, state: moving}
-      - {t: -44-03-15T15:50, at: [12.48440, 41.89260], frontage_m: 18, depth_m: 18}
+      - {t: -44-03-15T11:30, at: [12.47640, 41.89540], frontage_m: 14, depth_m: 14, state: engaged, note: "They stand round Caesar’s chair in the hall."}
+      - {t: -44-03-15T12:05, at: [12.47640, 41.89540], frontage_m: 14, depth_m: 26, state: moving, note: "They go through the Forum up to the Capitol with their swords drawn, and call the people to freedom."}
+      - {t: -44-03-15T12:18, at: [12.48505, 41.89262], frontage_m: 14, depth_m: 26, state: moving}
+      - {t: -44-03-15T12:24, at: [12.48250, 41.89195], frontage_m: 24, depth_m: 24, note: "On the Capitol, the hill of Jupiter’s temple. They set guards all round."}
+      - {t: -44-03-15T15:50, at: [12.48250, 41.89195], frontage_m: 24, depth_m: 24, state: moving}
+      - {t: -44-03-15T15:55, at: [12.48440, 41.89260], frontage_m: 18, depth_m: 18, note: "Brutus speaks to the people."}
       - {t: -44-03-15T16:40, at: [12.48440, 41.89260], frontage_m: 18, depth_m: 18, state: moving}
-      - {t: -44-03-15T17:00, at: [12.48250, 41.89195], frontage_m: 24, depth_m: 24}
+      - {t: -44-03-15T16:45, at: [12.48250, 41.89195], frontage_m: 24, depth_m: 24, note: "They are back on the Capitol."}
       - {t: -44-03-17T17:00, at: [12.48250, 41.89195], frontage_m: 24, depth_m: 24, state: gone, note: "They come down from the Capitol after the vote."}
   - id: senators
     side: others
@@ -46,24 +47,27 @@ units:
     track:
       - {t: -44-03-15T07:30, at: [12.47555, 41.89565], frontage_m: 40, depth_m: 26, note: "They wait for Caesar in Pompey’s portico."}
       - {t: -44-03-15T11:15, at: [12.47555, 41.89565], frontage_m: 40, depth_m: 26, state: moving}
-      - {t: -44-03-15T11:26, at: [12.47625, 41.89545], frontage_m: 24, depth_m: 24}
+      - {t: -44-03-15T11:17, at: [12.47625, 41.89545], frontage_m: 24, depth_m: 24, note: "They go into the hall."}
       - {t: -44-03-15T11:52, at: [12.47625, 41.89545], frontage_m: 24, depth_m: 24, state: routed, note: "They run for the door. Nobody follows them."}
-      - {t: -44-03-15T12:03, at: [12.47520, 41.89480], frontage_m: 90, depth_m: 70, state: routed}
-      - {t: -44-03-15T12:20, at: [12.47600, 41.89350], frontage_m: 200, depth_m: 160, state: gone}
-      - {t: -44-03-17T09:00, at: [12.49050, 41.89250], frontage_m: 30, depth_m: 30, note: "The Senate meets in the Temple of the Earth."}
-      - {t: -44-03-17T17:00, at: [12.49050, 41.89250], frontage_m: 30, depth_m: 30, state: gone}
+      - {t: -44-03-15T11:55, at: [12.47520, 41.89480], frontage_m: 90, depth_m: 70, state: routed}
+      - {t: -44-03-15T11:58, at: [12.47600, 41.89350], frontage_m: 200, depth_m: 160, state: gone}
+      - {t: -44-03-17T09:00, at: [12.49050, 41.89246], frontage_m: 30, depth_m: 30, indoors: true, note: "The Senate meets in the Temple of the Earth."}
+      - {t: -44-03-17T17:00, at: [12.49050, 41.89246], frontage_m: 30, depth_m: 30, state: gone}
   - id: people
     side: others
     name: The people
     type: crowd
     track:
-      - {t: -44-03-15T10:40, at: [12.48560, 41.89215], frontage_m: 60, depth_m: 30, state: moving, note: "People press round Caesar with letters and requests."}
-      - {t: -44-03-15T10:58, at: [12.48400, 41.89190], frontage_m: 50, depth_m: 30, state: gone}
-      - {t: -44-03-15T15:40, at: [12.48505, 41.89262], facing: 30, frontage_m: 60, depth_m: 34, note: "They hear Brutus in silence."}
+      - {t: -44-03-15T10:49, at: [12.48670, 41.89185], frontage_m: 30, depth_m: 24, state: moving, note: "People press round Caesar with letters and requests."}
+      - {t: -44-03-15T10:55, at: [12.48505, 41.89255], frontage_m: 50, depth_m: 30}
+      - {t: -44-03-15T11:04, at: [12.48505, 41.89255], frontage_m: 50, depth_m: 30, state: gone}
+      - {t: -44-03-15T15:45, at: [12.48505, 41.89262], facing: 30, frontage_m: 60, depth_m: 34, note: "They hear Brutus in silence."}
       - {t: -44-03-15T16:40, at: [12.48505, 41.89262], facing: 30, frontage_m: 60, depth_m: 34, state: gone}
       - {t: -44-03-20T11:00, at: [12.48535, 41.89252], facing: 30, frontage_m: 95, depth_m: 34, note: "The Forum fills for the funeral."}
       - {t: -44-03-20T14:00, at: [12.48535, 41.89252], facing: 30, frontage_m: 95, depth_m: 34, state: engaged, note: "They break up benches and tables for the fire."}
-      - {t: -44-03-20T16:00, at: [12.48600, 41.89230], frontage_m: 170, depth_m: 90, state: routed, note: "They run with burning wood to the houses of the killers."}
+      - {t: -44-03-20T14:43, at: [12.48535, 41.89252], facing: 30, frontage_m: 95, depth_m: 34, state: routed}
+      - {t: -44-03-20T14:45, at: [12.48600, 41.89230], frontage_m: 170, depth_m: 90, state: routed, note: "They run with burning wood to the houses of Brutus and Cassius, and are driven back."}
+      - {t: -44-03-20T15:30, at: [12.48600, 41.89230], frontage_m: 170, depth_m: 90, state: gone}
 
 people:
   - id: caesar
@@ -72,27 +76,20 @@ people:
     side: caesar
     commander: julius-caesar
     track:
-      - {t: -44-03-14T23:00, at: [12.48695, 41.89145]}
-      - {t: -44-03-15T10:35, at: [12.48695, 41.89145], note: "He sets out about the fifth hour, between ten and eleven (Suetonius)."}
-      - {t: -44-03-15T10:44, at: [12.48570, 41.89215]}
-      - {t: -44-03-15T10:54, at: [12.48390, 41.89190]}
-      - {t: -44-03-15T11:01, at: [12.48120, 41.89120]}
-      - {t: -44-03-15T11:09, at: [12.47880, 41.89310]}
-      - {t: -44-03-15T11:16, at: [12.47690, 41.89470]}
-      - {t: -44-03-15T11:20, at: [12.47600, 41.89520], note: "He gets out of his litter and talks to Popilius Laenas."}
-      - {t: -44-03-15T11:28, at: [12.47600, 41.89520]}
-      - {t: -44-03-15T11:32, at: [12.47648, 41.89540]}
-      - {t: -44-03-15T14:30, at: [12.47648, 41.89540], note: "Three slaves lift him onto a litter."}
-      - {t: -44-03-15T14:38, at: [12.47690, 41.89470]}
-      - {t: -44-03-15T14:48, at: [12.47880, 41.89310]}
-      - {t: -44-03-15T14:58, at: [12.48120, 41.89120]}
-      - {t: -44-03-15T15:08, at: [12.48390, 41.89190]}
-      - {t: -44-03-15T15:18, at: [12.48570, 41.89215]}
-      - {t: -44-03-15T15:26, at: [12.48695, 41.89145]}
-      - {t: -44-03-20T11:30, at: [12.48695, 41.89145]}
-      - {t: -44-03-20T12:00, at: [12.48470, 41.89262], note: "The body lies before the speakers’ platform on a bed of ivory."}
-      - {t: -44-03-20T14:00, at: [12.48470, 41.89262]}
-      - {t: -44-03-20T14:20, at: [12.48615, 41.89200], note: "The body burns here. A temple to him will stand on the spot."}
+      - {t: -44-03-14T23:00, at: [12.48695, 41.89145], indoors: true, note: "He is back from supper."}
+      - {t: -44-03-15T10:50, at: [12.48695, 41.89145], note: "He sets out in a litter.", told: ["about the fifth hour (Suetonius)", "10:00", "11:00"]}
+      - {t: -44-03-15T10:55, at: [12.48490, 41.89245], note: "Artemidorus gives him a note. He tries to read it, but too many people want to speak to him."}
+      - {t: -44-03-15T11:01, at: [12.48490, 41.89245]}
+      - {t: -44-03-15T11:16, at: [12.47600, 41.89520], note: "He gets out of his litter and listens to Popilius Laenas."}
+      - {t: -44-03-15T11:30, at: [12.47600, 41.89520]}
+      - {t: -44-03-15T11:32, at: [12.47648, 41.89540], note: "The senators rise as he comes in."}
+      - {t: -44-03-15T14:30, at: [12.47648, 41.89540], note: "Three slaves carry him home on a litter, through the Forum."}
+      - {t: -44-03-15T14:46, at: [12.48505, 41.89262]}
+      - {t: -44-03-15T14:50, at: [12.48695, 41.89145], indoors: true, note: "His body is at home."}
+      - {t: -44-03-20T11:42, at: [12.48695, 41.89145]}
+      - {t: -44-03-20T11:50, at: [12.48470, 41.89262], note: "The body lies before the speakers’ platform on a bed of ivory."}
+      - {t: -44-03-20T14:10, at: [12.48470, 41.89262]}
+      - {t: -44-03-20T14:14, at: [12.48615, 41.89200], note: "The body burns here. A temple to him will stand on the spot."}
     events:
       - {t: -44-03-15T11:46, kind: killed, text: "Killed with 23 wounds, at the foot of Pompey’s statue."}
   - id: calpurnia
@@ -100,13 +97,19 @@ people:
     role: Caesar’s wife
     side: caesar
     track:
-      - {t: -44-03-14T20:00, at: [12.48705, 41.89138]}
+      - {t: -44-03-14T20:00, at: [12.48705, 41.89138], indoors: true}
+      - {t: -44-03-15T14:47, at: [12.48705, 41.89138], note: "She runs out to meet the body, with other women of the house."}
+      - {t: -44-03-15T14:48, at: [12.48690, 41.89160]}
+      - {t: -44-03-15T14:50, at: [12.48690, 41.89160]}
+      - {t: -44-03-15T14:51, at: [12.48705, 41.89138], indoors: true}
+    events:
+      - {t: -44-03-15T22:00, kind: leaves}
   - id: brutus
     name: Marcus Brutus
     role: Praetor, a leader of the plot
     side: plot
     track:
-      - {t: -44-03-15T07:30, with: conspirators}
+      - {t: -44-03-15T07:34, with: conspirators, note: "He left home alone at daybreak, with a dagger that only his wife knew of."}
       - {t: -44-03-17T17:00, with: conspirators}
     events:
       - {t: -44-03-15T11:45, kind: wounded, text: "Cut in the hand by one of his own side."}
@@ -115,38 +118,45 @@ people:
     role: Praetor, a leader of the plot
     side: plot
     track:
-      - {t: -44-03-15T07:30, with: conspirators}
+      - {t: -44-03-15T07:10, with: conspirators}
       - {t: -44-03-17T17:00, with: conspirators}
+      - {t: -44-03-17T17:01, at: [12.48250, 41.89195]}
+      - {t: -44-03-17T18:00, at: [12.48250, 41.89195]}
+      - {t: -44-03-17T18:12, at: [12.49079, 41.89281], indoors: true, note: "He dines with Antony."}
+    events:
+      - {t: -44-03-17T22:00, kind: leaves}
   - id: decimus
     name: Decimus Brutus
     role: Caesar’s trusted friend, and one of the plot
     side: plot
     track:
-      - {t: -44-03-15T07:30, with: conspirators}
-      - {t: -44-03-15T09:20, at: [12.47600, 41.89520]}
-      - {t: -44-03-15T09:50, at: [12.48685, 41.89150]}
-      - {t: -44-03-15T10:35, at: [12.48685, 41.89150]}
-      - {t: -44-03-15T10:44, at: [12.48562, 41.89209]}
-      - {t: -44-03-15T10:54, at: [12.48382, 41.89186]}
-      - {t: -44-03-15T11:01, at: [12.48114, 41.89126]}
-      - {t: -44-03-15T11:09, at: [12.47872, 41.89316]}
-      - {t: -44-03-15T11:20, at: [12.47592, 41.89526]}
-      - {t: -44-03-15T11:30, with: conspirators}
+      - {t: -44-03-15T07:10, with: conspirators}
+      - {t: -44-03-15T09:33, with: conspirators}
+      - {t: -44-03-15T09:35, at: [12.47600, 41.89520], note: "He goes to fetch Caesar."}
+      - {t: -44-03-15T09:52, at: [12.48685, 41.89150], indoors: true}
+      - {t: -44-03-15T10:50, at: [12.48685, 41.89150], note: "He leads Caesar out by the hand."}
+      - {t: -44-03-15T10:55, at: [12.48484, 41.89250]}
+      - {t: -44-03-15T11:01, at: [12.48484, 41.89250]}
+      - {t: -44-03-15T11:16, at: [12.47592, 41.89526]}
+      - {t: -44-03-15T11:25, at: [12.47592, 41.89526]}
+      - {t: -44-03-15T11:28, with: conspirators}
       - {t: -44-03-17T17:00, with: conspirators}
   - id: casca
     name: Casca
-    role: He strikes first
+    role: One of the plot, who strikes first
     side: plot
     track:
-      - {t: -44-03-15T07:30, with: conspirators}
+      - {t: -44-03-15T07:10, with: conspirators}
       - {t: -44-03-17T17:00, with: conspirators}
   - id: trebonius
     name: Trebonius
-    role: He keeps Antony outside
+    role: One of the plot, who keeps Antony outside
     side: plot
     track:
-      - {t: -44-03-15T07:30, with: conspirators}
-      - {t: -44-03-15T11:24, at: [12.47575, 41.89500]}
+      - {t: -44-03-15T07:10, with: conspirators}
+      - {t: -44-03-15T11:18, with: conspirators}
+      - {t: -44-03-15T11:21, at: [12.47606, 41.89526], note: "He keeps Antony talking at the door."}
+      - {t: -44-03-15T12:03, at: [12.47606, 41.89526]}
       - {t: -44-03-15T12:05, with: conspirators}
       - {t: -44-03-17T17:00, with: conspirators}
   - id: antony
@@ -154,145 +164,159 @@ people:
     role: Consul with Caesar
     side: caesar
     track:
-      - {t: -44-03-15T10:35, at: [12.48702, 41.89152]}
-      - {t: -44-03-15T10:54, at: [12.48398, 41.89196]}
-      - {t: -44-03-15T11:09, at: [12.47888, 41.89304]}
-      - {t: -44-03-15T11:22, at: [12.47568, 41.89504]}
-      - {t: -44-03-15T11:52, at: [12.47568, 41.89504], note: "He puts on the clothes of an ordinary man and flees."}
-      - {t: -44-03-15T12:20, at: [12.48300, 41.89560]}
-      - {t: -44-03-15T12:40, at: [12.49080, 41.89290]}
-      - {t: -44-03-17T09:00, at: [12.49058, 41.89256]}
-      - {t: -44-03-20T11:00, at: [12.49080, 41.89290]}
-      - {t: -44-03-20T11:50, at: [12.48455, 41.89268], note: "He speaks from the platform."}
+      - {t: -44-03-15T10:00, at: [12.48702, 41.89156], indoors: true}
+      - {t: -44-03-15T10:50, at: [12.48702, 41.89156]}
+      - {t: -44-03-15T10:55, at: [12.48498, 41.89247]}
+      - {t: -44-03-15T11:01, at: [12.48498, 41.89247]}
+      - {t: -44-03-15T11:16, at: [12.47612, 41.89522]}
+      - {t: -44-03-15T11:52, at: [12.47612, 41.89522], note: "He puts on the clothes of an ordinary man and flees."}
+      - {t: -44-03-15T12:12, at: [12.49079, 41.89281], indoors: true, note: "He gets home in secret, says Cicero, with the help of men who want to save him."}
+      - {t: -44-03-17T08:58, at: [12.49079, 41.89281]}
+      - {t: -44-03-17T09:00, at: [12.49062, 41.89248], indoors: true, note: "He speaks for peace in the Senate."}
+      - {t: -44-03-17T17:00, at: [12.49062, 41.89248]}
+      - {t: -44-03-17T17:02, at: [12.49079, 41.89281], indoors: true}
+      - {t: -44-03-20T11:38, at: [12.49079, 41.89281]}
+      - {t: -44-03-20T11:48, at: [12.48455, 41.89268], note: "He speaks from the platform."}
+      - {t: -44-03-20T14:15, at: [12.48455, 41.89268]}
+    events:
+      - {t: -44-03-20T14:20, kind: leaves}
   - id: spurinna
     name: Spurinna
     role: A soothsayer
     side: others
     later: "No source tells more of him that day."
     track:
-      - {t: -44-03-15T10:30, at: [12.47620, 41.89505]}
+      - {t: -44-03-15T10:50, at: [12.47620, 41.89505]}
     events:
-      - {t: -44-03-15T12:10, kind: leaves}
+      - {t: -44-03-15T11:34, kind: leaves}
   - id: artemidorus
     name: Artemidorus
     role: A teacher of Greek who knows of the plot
     side: others
     later: "No source tells what he did after that."
     track:
-      - {t: -44-03-15T10:30, at: [12.48420, 41.89197]}
+      - {t: -44-03-15T10:40, at: [12.48496, 41.89240], note: "He waits with a note that tells of the plot."}
     events:
-      - {t: -44-03-15T11:30, kind: leaves}
+      - {t: -44-03-15T11:02, kind: leaves}
   - id: cinna
     name: Helvius Cinna
     role: A poet, and a friend of Caesar’s
     side: caesar
     track:
-      - {t: -44-03-20T12:30, at: [12.48720, 41.89290]}
-      - {t: -44-03-20T14:50, at: [12.48640, 41.89262]}
+      - {t: -44-03-20T14:50, at: [12.48720, 41.89288], note: "He has a fever, but comes to honour his friend."}
+      - {t: -44-03-20T14:53, at: [12.48640, 41.89218]}
     events:
-      - {t: -44-03-20T15:10, kind: killed, text: "Torn apart by the crowd, which takes him for another Cinna."}
+      - {t: -44-03-20T15:05, kind: killed, text: "Torn apart by the crowd, which takes him for another Cinna."}
 
 moments:
   - t: -44-03-14T21:00
     title: The last supper
     view: {center: [12.4852, 41.8921], height: 900, tilt: 58, heading: 40}
     body:
-      - "Caesar has won the civil war and is dictator for life. In three days he is to leave Rome for a war against the Parthians. About sixty senators have agreed to kill him first."
+      - "Caesar has won the civil war and is dictator for life. In three days he is to leave Rome for a war against the Parthians. About sixty men have agreed to kill him first."
       - "This evening he dines with Marcus Lepidus and signs letters at the table. The talk turns to the best way to die. “A sudden one”, says Caesar, before anyone else can answer."
+    facts: [[Date, "14 March 44 BCE, the day before the Ides"], [Told by, "Suetonius and Plutarch"]]
     doubt: "No source we have read says where Lepidus lived. The map shows Caesar’s own house by the Forum, where Calpurnia is, and Caesar once he is back."
-    facts: [[Date, "14 March 44 BCE, the day before the Ides"], [Told by, "Plutarch, Life of Caesar"]]
-    doubt: "Where Lepidus lived is not known, so the map shows the Forum."
   - t: -44-03-15T06:00
     title: Calpurnia’s dream
-    view: {center: [12.4868, 41.8916], height: 520, tilt: 60, heading: 60}
+    view: {center: [12.4861, 41.8920], height: 700, tilt: 60, heading: 60}
     body:
       - "In the night the doors and windows of Caesar’s house fly open. His wife Calpurnia sleeps badly. In one account she dreams that she holds him murdered in her arms, in another that the gable of their house falls down."
-      - "In the morning she begs him to stay at home. The priests kill several animals and find bad signs in all of them. Caesar feels unwell too, and decides to send Antony to dismiss the Senate."
+      - "In the morning she begs him to stay at home. The priests kill several animals and find bad signs in all of them. Caesar feels unwell too. He decides to send Antony to dismiss the Senate."
     facts: [[Told by, "Plutarch and Suetonius"]]
-  - t: -44-03-15T08:30
+  - t: -44-03-15T07:30
     title: The conspirators wait
     view: {center: [12.4759, 41.8953], height: 620, tilt: 56, heading: -70}
     body:
       - "The Senate meets in a hall that Pompey, Caesar’s dead enemy, built behind his theatre. The conspirators wait in the portico with daggers under their clothes. Several are judges, and they hear cases calmly while they wait."
       - "Caesar does not come. A senator, Popilius Laenas, whispers to Brutus and Cassius that he wishes them success, and that their secret is out. Then a messenger tells Brutus that his wife Porcia is dying. She has only fainted from fear. Brutus stays."
     facts: [["Conspirators", "about 60, of whom some 20 are known by name"], [Told by, "Plutarch, Life of Brutus"]]
-  - t: -44-03-15T10:00
+    doubt: "How they went there, and when, is an estimate. Plutarch says only that Brutus left home at daybreak and that the others came by way of the Forum."
+  - t: -44-03-15T09:50
     title: Decimus Brutus comes for Caesar
     view: {center: [12.4866, 41.8917], height: 520, tilt: 60, heading: 60}
     body:
       - "Decimus Brutus goes to fetch him. Caesar trusts him so much that his will names him as a second heir. Decimus is one of the conspirators."
       - "He laughs at the soothsayers. The senators are ready to vote Caesar a crown outside Italy, he says. Should someone tell them to come back when Calpurnia has better dreams? He takes Caesar by the hand and leads him out."
     facts: [[Told by, "Plutarch, Life of Caesar"]]
-  - t: -44-03-15T10:50
+  - t: -44-03-15T10:49
     title: A letter he does not read
     view: {center: [12.4836, 41.8920], height: 700, tilt: 56, heading: -50}
     body:
       - "Caesar sets out about the fifth hour, carried in a litter. People crowd round him with requests. Artemidorus, a teacher of Greek who knows of the plot, gives him a note: “Read this, Caesar, alone, and quickly.”"
       - "Caesar tries several times, but the crowd keeps him from it. He is still holding the note when he comes to the Senate."
-    facts: [[Distance, "about 1.3 kilometres"], [Told by, "Suetonius and Plutarch"]]
-    doubt: "No source gives the way he took. The map shows a likely one, round the foot of the Capitol. Some said that another man gave him the note."
-  - t: -44-03-15T11:22
+    facts: [[Distance, "a little more than 1 kilometre"], [Hour, "the fifth of the day, between ten and eleven"], [Told by, "Suetonius and Plutarch"]]
+    doubt: "No source gives the way he took. The map shows a likely one, and it is a guess that he got the note in the Forum. Some said that another man gave it to him."
+  - t: -44-03-15T11:16
     title: The Ides have come
     view: {center: [12.4761, 41.8952], height: 420, tilt: 58, heading: -40}
     body:
       - "Outside the hall Caesar meets the soothsayer Spurinna, who had warned him of danger until the Ides of March. “The Ides of March are come”, Caesar jokes. “They are come, but they are not past”, says Spurinna."
       - "Popilius Laenas now talks to Caesar for a long time. The conspirators think that he is giving them away, and reach for their daggers to kill themselves. Then Brutus sees that Laenas is only asking a favour. Trebonius holds Antony back at the door with a long talk."
     facts: [[Told by, "Suetonius and Plutarch"]]
-    doubt: "Plutarch names Trebonius in one book and Decimus Brutus in another as the man who kept Antony outside."
-  - t: -44-03-15T11:40
+    doubt: "Plutarch names Trebonius in one book and Decimus Brutus in another as the man who kept Antony outside. Cicero says that it was Trebonius."
+  - t: -44-03-15T11:32
     title: The murder
     view: {center: [12.47640, 41.89540], height: 300, tilt: 55, heading: -80}
     body:
       - "The senators rise as Caesar enters. When he has sat down, Tillius Cimber asks him to let his brother come back from exile. The others press round the chair, as if to support him. Caesar refuses. Cimber pulls the toga from his neck: the signal."
-      - "Casca strikes first, and only scratches him. Caesar grips his arm. Then daggers come from every side, so thickly that the attackers cut each other. Caesar pulls his toga over his head and falls at the foot of Pompey’s statue."
+      - "Casca strikes first, and wounds him only slightly. Caesar grips his arm. Then daggers come from every side, so thickly that the attackers cut each other. Caesar pulls his toga over his head and falls at the foot of Pompey’s statue."
     facts: [[Wounds, "23, of which one was deadly, in the opinion of the doctor Antistius"], [Told by, "Suetonius and Plutarch"]]
-    doubt: "Suetonius says that Caesar only groaned. Some writers told him that Caesar said to Brutus in Greek: “You too, my child?” “Et tu, Brute?” is Shakespeare’s."
-  - t: -44-03-15T12:10
+    doubt: "Suetonius says that Caesar only groaned. Some writers told him that Caesar said to Brutus in Greek: “You too, my child?” “Et tu, Brute?” is Shakespeare’s. Nicolaus of Damascus counts 35 wounds."
+  - t: -44-03-15T11:52
     title: “Freedom!”
     view: {center: [12.4796, 41.8936], height: 900, tilt: 54, heading: 60}
     body:
       - "Brutus steps forward to explain, but the senators run for the door. People shut their houses and leave their shops. Antony throws on the clothes of an ordinary man and hides."
-      - "The conspirators had agreed to kill nobody else. They march to the Capitol with bloody hands and drawn swords, and call the people to freedom. A few men who had no part in it join them, to share the honour. It later costs them their lives."
-    facts: [[Told by, "Plutarch, Life of Caesar and Life of Brutus"]]
-  - t: -44-03-15T14:35
+      - "The conspirators had agreed to kill nobody else. They march through the Forum up to the Capitol with bloody hands and drawn swords, and call the people to freedom. A few men who had no part in it join them, to share the honour. It later costs them their lives."
+    facts: [[Told by, "Plutarch and Nicolaus of Damascus"]]
+    doubt: "Cicero, who was in Rome, says that Antony got home in secret, with the help of men who wanted to save him. Plutarch says that he hid in a friend’s house."
+  - t: -44-03-15T14:28
     title: Three slaves carry him home
     view: {center: [12.4806, 41.8926], height: 900, tilt: 54, heading: 70}
     body:
-      - "Caesar’s body lies in the empty hall for some time. Then three of his slaves lay it on a litter and carry it home. One arm hangs down over the side."
+      - "Caesar’s body lies in the empty hall for some time. Then three of his slaves lay it on a litter and carry it home through the Forum. One arm hangs down over the side. People weep in the streets and on the roofs, and Calpurnia runs out to meet it."
       - "The conspirators had meant to throw the body into the Tiber and undo his laws. Fear of Antony and Lepidus stops them."
-    facts: [[Told by, "Suetonius"]]
+    facts: [[Told by, "Suetonius and Nicolaus of Damascus"]]
     doubt: "The hour is not known."
-  - t: -44-03-15T16:00
+  - t: -44-03-15T15:48
     title: Brutus speaks in the Forum
     view: {center: [12.4848, 41.8925], height: 460, tilt: 58, heading: -60}
     body:
-      - "Brutus comes down to the Forum and speaks to the people. They listen quietly: they pity Caesar, and they respect Brutus. When another speaker, Cinna, begins to insult Caesar, the crowd grows so angry that the conspirators go back up to the Capitol."
-    facts: [[Told by, "Plutarch"]]
-    doubt: "In his Life of Caesar, Plutarch puts this speech on the next day."
+      - "Senators and other people take courage and climb up to the men on the Capitol. Brutus comes down to the Forum with them and speaks. The crowd listens quietly: it pities Caesar, and it respects Brutus. When another speaker, Cinna, begins to insult Caesar, it grows so angry that the conspirators go back up to the Capitol."
+    facts: [[Told by, "Plutarch, Life of Brutus"]]
+    doubt: "In his Life of Caesar, Plutarch puts this speech on the next day. The hour is an estimate."
   - t: -44-03-17T12:00
     title: A truce
     view: {center: [12.4890, 41.8925], height: 800, tilt: 55, heading: 40}
     body:
-      - "The Senate meets in the Temple of the Earth. Antony and Cicero speak for peace. The killers are not to be punished, and everything that Caesar decided is to stand."
+      - "Two days have passed. The Senate meets in the Temple of the Earth, with armed men at every approach. Antony and Cicero speak for peace. The killers are not to be punished, and everything that Caesar decided is to stand."
       - "Antony sends his son to the Capitol as a hostage, and the conspirators come down. That evening Cassius dines with Antony, and Brutus with Lepidus."
-    facts: [[Date, "two days after the murder"], [Told by, "Plutarch, Life of Brutus"]]
-    doubt: "Plutarch puts this meeting on the day after the murder. Modern accounts put it two days after."
-  - t: -44-03-20T14:20
+    facts: [[Date, "17 March, two days after the murder"], [Told by, "Plutarch, and Cicero, who was there"]]
+    doubt: "Plutarch puts this meeting on the day after the murder. Cicero says that he came to it on the third day, counting that of the murder."
+  - t: -44-03-20T11:40
     title: The fire in the Forum
     view: {center: [12.4857, 41.8922], height: 520, tilt: 58, heading: -30}
     body:
-      - "Caesar’s will leaves money to every citizen, and his gardens by the Tiber to them all. At the funeral Antony shows the people the bloody toga. They heap up benches and tables, burn the body here in the Forum, and run with burning wood to the houses of the killers."
-      - "They meet the poet Helvius Cinna, a friend of Caesar’s. They take him for the Cinna who had insulted Caesar, and tear him apart."
+      - "Three days later comes the funeral. Caesar’s will leaves money to every citizen, and his gardens by the Tiber to them all. Antony shows the people the bloody toga. They heap up benches and tables, burn the body here in the Forum, and run with burning wood to the houses of the killers."
+      - "The crowd meets the poet Helvius Cinna, a friend of Caesar’s. It takes him for the Cinna who had insulted Caesar, and tears him apart."
       - "Brutus and Cassius soon leave the city. Two years later they lose a war against Antony and Caesar’s heir Octavian, the later Augustus. A temple is built where the body burned."
     facts: [[Left to each citizen, "300 sesterces"], [Told by, "Suetonius and Plutarch"]]
-    doubt: "The day of the funeral is not recorded. 20 March is a common estimate. Suetonius says that Antony had a decree read out and added only a few words."
+    doubt: "None of the old accounts that we read gives the day of the funeral. 20 March is a modern date. Suetonius says that Antony had a decree read out and added only a few words. Cicero blames his speech for the fire."
 
 notes:
-  - "No eyewitness’s account survives whole. Suetonius and Plutarch wrote about 150 years later, from books that are now mostly lost."
-  - "Only the fifth hour, when Caesar left home, is recorded. The other hours, the ways through the city and the places of single people are estimates."
+  - "No eyewitness’s account survives whole. Nicolaus of Damascus was about twenty at the time and wrote some decades later. Suetonius and Plutarch wrote about 150 years later, from books that are now mostly lost."
+  - "Only the fifth hour, when Caesar left home, is recorded. The Romans divided the time from sunrise to sunset into twelve hours. On this day the fifth ran from about ten to eleven, if noon is when the sun stands highest. All other hours are estimates."
+  - "Two ways are partly told: Nicolaus says that the killers went to the Capitol, and the body home, through the Forum. That Antony and Decimus Brutus walk beside Caesar’s litter is a guess, and so are the places of single people."
   - "The city around them is the atlas’s Rome of that year. Single houses in it are not evidence, and the Senate hall itself is not drawn, only the garden court it belonged to."
 sources:
-  - {title: "Suetonius, Life of Julius Caesar, chapters 80 to 85 (Thomson’s translation, Project Gutenberg)", url: "https://www.gutenberg.org/ebooks/6400"}
+  - {title: "Suetonius, Life of Julius Caesar, chapters 46 and 80 to 88 (Thomson’s translation, Project Gutenberg)", url: "https://www.gutenberg.org/ebooks/6400"}
   - {title: "Plutarch, Life of Caesar and Life of Brutus (Dryden and Clough’s translation, Project Gutenberg)", url: "https://www.gutenberg.org/ebooks/674"}
+  - {title: "Nicolaus of Damascus, Life of Augustus, chapters 23 to 27 (Hall’s translation, 1923)", url: "http://www.csun.edu/~hcfll004/nicolaus.html"}
+  - {title: "Cicero, Philippics 1 and 2 (Yonge’s translation, Project Gutenberg)", url: "https://www.gutenberg.org/ebooks/11080"}
   - {title: "Assassination of Julius Caesar (Wikipedia)", url: "https://en.wikipedia.org/wiki/Assassination_of_Julius_Caesar"}
+  - {title: "Nicolaus of Damascus (Wikipedia)", url: "https://en.wikipedia.org/wiki/Nicolaus_of_Damascus"}
+  - {title: "Mark Antony (Wikipedia), for the days from 17 to 20 March", url: "https://en.wikipedia.org/wiki/Mark_Antony"}
   - {title: "Curia of Pompey (Wikipedia)", url: "https://en.wikipedia.org/wiki/Curia_of_Pompey"}
+  - {title: "Temple of Caesar (Wikipedia)", url: "https://en.wikipedia.org/wiki/Temple_of_Caesar"}
+  - {title: "Temple of Tellus (Wikipedia)", url: "https://en.wikipedia.org/wiki/Temple_of_Tellus"}

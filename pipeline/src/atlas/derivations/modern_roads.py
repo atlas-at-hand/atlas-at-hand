@@ -27,7 +27,7 @@ from __future__ import annotations
 import json
 import multiprocessing
 import shutil
-from collections.abc import Iterator, Sequence
+from collections.abc import Callable, Iterator, Sequence
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from math import floor
@@ -38,6 +38,8 @@ import shapely
 import yaml
 from pydantic import BaseModel, ConfigDict, model_validator
 from scipy.ndimage import gaussian_filter, maximum_filter
+from scipy.sparse import csr_matrix
+from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 
 from atlas.catalogue import LegendEntry, Uncertainty, VectorSet, build_catalogue, write_vectors
@@ -59,7 +61,12 @@ HALF = 0.5
 # longer sees what was built, so a later date is that of a change.
 KNOWN_FROM, KNOWN_TO = 1700, 2015
 # Kilometres within which known dates pull at an estimate, how many of them count, and the weight of the estimate itself.
-PULL_KM, PULLERS, OWN = 100.0, 12, 0.6
+PULL_KM, PULLERS, OWN = 100.0, 12, 1.5
+# A dated road counts once in each square of so many degrees, however many stretches it has.
+ONCE = 0.5
+# The most years that known dates may put off an estimate. Somebody records the start of a road above all when it is new:
+# Osaka's dated roads are of 1965, and its old ones have no date. Without this the city had no roads before the war.
+LATE = 35
 # How far fields and towns count around a road, in cells of 5 minutes, and how much more a town counts than a field.
 AROUND, TOWNS = 4, 20
 # No road is estimated to be older than the first year in which the land around it held this part of its fields and towns of
@@ -71,6 +78,9 @@ APART, TO_ROAD_KM = 3, 15.0
 JOINED, BYWAY = 0.6, 1.4
 # The same for a motorway without a date of its own, which has often taken the place of the old main road.
 LAST_RESORT = 3.0
+# In some countries, such as Mexico and Colombia, the last kilometres of many roads are missing. A piece of the network
+# shorter than LOOSE_KM is joined to the nearest road by a straight line of at most LINK_KM, which is an estimate.
+LOOSE_KM, LINK_KM = 100.0, 3.0
 # How many parts of the known dates are hidden in turn, to see how far the estimates lie from them.
 FOLDS = 5
 
@@ -82,6 +92,8 @@ class Stretches:
     lines: list[np.ndarray]
     kind: np.ndarray
     country: np.ndarray
+    # Whether it is an estimated link (`links`) and not in GRIP4.
+    link: np.ndarray
 
     @property
     def middles(self) -> np.ndarray:
@@ -155,9 +167,64 @@ def cut(line: np.ndarray, km: float = PIECE_KM) -> Iterator[np.ndarray]:
         yield line[a : b + 1]
 
 
-def stretches(path: Path) -> Stretches:
-    """A region's roads, joined from crossing to crossing and cut into stretches."""
-    parts: dict[tuple[int, int], list[shapely.LineString]] = {}
+def links(found: Stretches, dry: Callable[[np.ndarray], np.ndarray]) -> list[tuple[int, np.ndarray]]:
+    """The country and the line of each link between a loose piece of the network and the road nearest to one of its ends.
+    `dry` says of places whether they are land, since a link never crosses water."""
+    joints, crossings = ends(found.lines)
+    size = whole_lengths(found.lines)
+    _, group = connected_components(csr_matrix((np.ones(len(joints)), joints.T), (len(crossings),) * 2), directed=False)
+    piece = group[joints[:, 0]]
+    lines = np.array([shapely.linestrings(line) for line in found.lines])
+    loose = np.flatnonzero(np.bincount(piece, size)[piece] < LOOSE_KM)
+    if len(loose) == 0:
+        return []
+    ends_at, of = tips(lines[loose]), np.tile(loose, 2)
+    wide = LINK_KM / 111.195 / np.cos(np.radians(np.abs(ends_at[:, 1]).clip(max=80)))
+    tip, line = shapely.STRtree(lines).query(shapely.points(ends_at), predicate="dwithin", distance=wide)
+    other = piece[of[tip]] != piece[line]
+    tip, line = tip[other], line[other]
+    on = shapely.get_coordinates(shapely.line_interpolate_point(lines[line], shapely.line_locate_point(lines[line], shapely.points(ends_at[tip])))).round(5)
+    km = np.hypot((on[:, 0] - ends_at[tip, 0]) * np.cos(np.radians(on[:, 1])), on[:, 1] - ends_at[tip, 1]) * 111.195
+    out = []
+    # The shortest links first, until each loose piece is joined to a piece that is long, or nothing is near.
+    whole, joined_to = np.bincount(piece, size), np.arange(piece.max() + 1)
+
+    def root(i: int) -> int:
+        while joined_to[i] != i:
+            i = joined_to[i]
+        return i
+
+    for i in np.argsort(km, kind="stable").tolist():
+        if km[i] > LINK_KM:
+            break
+        a, b = root(piece[of[tip[i]]]), root(piece[line[i]])
+        start, end = ends_at[tip[i]], on[i]
+        if a == b or whole[a] >= LOOSE_KM or not dry(np.linspace(start, end, 8)).all():
+            continue
+        joined_to[a] = b
+        whole[b] += whole[a]
+        out.append((int(found.country[of[tip[i]]]), np.array([start, end])))
+    return out
+
+
+def land_of_today(data_dir: Path) -> Callable[[np.ndarray], np.ndarray]:
+    """Whether places lie above the sea, from GEBCO in cells of 30 arc-seconds."""
+    heights = np.load(data_dir / "derived" / "gebco-2026" / "surface.30arcsec.npy", mmap_mode="r")
+    parts = heights.shape[1] // 360
+
+    def dry(places: np.ndarray) -> np.ndarray:
+        row, column = ((90 - places[:, 1]) * parts).astype(int), ((places[:, 0] + 180) * parts).astype(int)
+        return heights[row.clip(0, heights.shape[0] - 1), column % heights.shape[1]] > 0
+
+    return dry
+
+
+Parts = dict[tuple[int, int, bool], list]
+
+
+def stretches(path: Path, dry: Callable[[np.ndarray], np.ndarray]) -> Stretches:
+    """A region's roads, joined from crossing to crossing and cut into stretches, with links to those that lie loose."""
+    parts: Parts = {}
     for roads in grip.read_roads(path):
         for kind in (HIGHWAY, PRIMARY, SECONDARY):
             here = np.flatnonzero((roads.type == kind) & (roads.ends - roads.starts > 1))
@@ -166,7 +233,15 @@ def stretches(path: Path) -> Stretches:
                 size = roads.ends[own] - roads.starts[own]
                 points = np.repeat(roads.starts[own] - np.append(0, np.cumsum(size)[:-1]), size) + np.arange(size.sum())
                 lines = shapely.linestrings(roads.points[points].round(5), indices=np.repeat(np.arange(len(own)), size))
-                parts.setdefault((kind, int(country)), []).append(lines)
+                parts.setdefault((kind, int(country), False), []).append(lines)
+    found = joined_up(parts)
+    for country, line in links(found, dry):
+        parts.setdefault((SECONDARY, country, True), []).append(np.array([shapely.linestrings(line)]))
+    return joined_up(parts) if any(link for *_, link in parts) else found
+
+
+def joined_up(parts: Parts) -> Stretches:
+    """Stretches of the lines of each kind and country."""
     # Where three roads or more meet, of whatever kind.
     every = np.concatenate([line for some in parts.values() for line in some])
     met, count = np.unique(spots(tips(every)), return_counts=True)
@@ -175,8 +250,8 @@ def stretches(path: Path) -> Stretches:
     points, owner = shapely.get_coordinates(merged, return_index=True)
     points, owner, crossing = with_junctions(merged, points, owner, np.isin(spots(points), met[count > 2]))
     starts = np.append(np.searchsorted(owner, np.arange(len(merged))), len(points))
-    lines, kinds, countries, done = [], [], [], 0
-    for (kind, country), own in groups:
+    lines, kinds, countries, linked, done = [], [], [], [], 0
+    for (kind, country, link), own in groups:
         bounds = starts[done : done + len(own) + 1]
         done += len(own)
         whole = [part for a, b in zip(bounds, bounds[1:]) for part in between(points[a:b], crossing[a:b])]
@@ -184,9 +259,9 @@ def stretches(path: Path) -> Stretches:
             continue
         # Finer than the map draws them, so that nothing is lost here but work.
         size = [len(part) for part in whole]
-        joined_up = shapely.linestrings(np.concatenate(whole), indices=np.repeat(np.arange(len(whole)), size))
+        between_crossings = shapely.linestrings(np.concatenate(whole), indices=np.repeat(np.arange(len(whole)), size))
         pieces = []
-        for line in shapely.simplify(joined_up, NEAR.tolerance / 2, preserve_topology=False):
+        for line in shapely.simplify(between_crossings, NEAR.tolerance / 2, preserve_topology=False):
             points_left = shapely.get_coordinates(line)
             if len(points_left) > 1 and (points_left[0] != points_left[-1]).any() or len(points_left) > 2:
                 pieces.append(points_left)
@@ -196,7 +271,8 @@ def stretches(path: Path) -> Stretches:
         lines += cuts
         kinds += [kind] * len(cuts)
         countries += [country] * len(cuts)
-    return Stretches(lines, np.array(kinds, np.int8), np.array(countries, np.int16))
+        linked += [link] * len(cuts)
+    return Stretches(lines, np.array(kinds, np.int8), np.array(countries, np.int16), np.array(linked, bool))
 
 
 Span = tuple[int, int]
@@ -324,18 +400,22 @@ def moments(span: Span) -> tuple[int, int, int]:
 
 def pulled(year: np.ndarray, places: np.ndarray, known: np.ndarray, known_year: np.ndarray, group: np.ndarray) -> np.ndarray:
     """Estimates drawn towards what known dates near them say. `known` marks the stretches with such a date, and only
-    those of one `group` speak for each other."""
+    those of one `group` speak for each other. A long road has many stretches, but it is one witness (ONCE)."""
     out = year.copy()
     for number in np.unique(group):
         teachers = np.flatnonzero(known & (group == number))
         others = np.flatnonzero(group == number)
         if len(teachers) == 0:
             continue
-        away, which = cKDTree(sphere(places[teachers])).query(sphere(places[others]), k=min(PULLERS, len(teachers)))
+        square = np.column_stack([np.floor(places[teachers] / ONCE).astype(int), known_year[teachers]])
+        _, road, many = np.unique(square, axis=0, return_inverse=True, return_counts=True)
+        mean = lambda values: np.bincount(road.reshape(-1), values) / many
+        at = np.column_stack([mean(places[teachers, 0]), mean(places[teachers, 1])])
+        away, which = cKDTree(sphere(at)).query(sphere(places[others]), k=min(PULLERS, len(at)))
         away, which = away.reshape(len(others), -1), which.reshape(len(others), -1)
         weight = np.exp(-((away / 1000 / PULL_KM) ** 2))
-        off = (known_year - year)[teachers][which]
-        out[others] += (weight * off).sum(axis=1) / (weight.sum(axis=1) + OWN)
+        off = mean((known_year - year)[teachers].astype(float))[which]
+        out[others] += np.minimum((weight * off).sum(axis=1) / (weight.sum(axis=1) + OWN), LATE)
     return out
 
 
@@ -404,7 +484,7 @@ SHORTEST_KM = 0.3
 # Ends shorter than this are about a pixel where the far file still shows, and they are 40% of it.
 FAR_SHORTEST_KM = 1.0
 # Where a stretch has its year from.
-ESTIMATED, REPLACED, KNOWN = 0, 1, 2
+ESTIMATED, REPLACED, KNOWN, LINK = 0, 1, 2, 3
 
 ROAD_COLOUR = "#3f4a57"
 
@@ -415,7 +495,7 @@ def _kept(data_dir: Path, name: str) -> Path:
 
 def compare(path: Path, kept: Path, release_root: Path, data_dir: Path) -> str:
     """Date the roads of one region of GRIP4, and keep them. Gives a line that says how well."""
-    found = stretches(path)
+    found = stretches(path, land_of_today(data_dir))
     count, places = len(found.lines), found.middles
     km = whole_lengths(found.lines)
     looks = along(*joined(found.lines), STEP)
@@ -486,7 +566,8 @@ def compare(path: Path, kept: Path, release_root: Path, data_dir: Path) -> str:
 
     year = dating(sure)
     how = np.where(old > 0, REPLACED, np.where(sure & (year == known), KNOWN, ESTIMATED))
-    year = np.where(how == ESTIMATED, np.round(year / 10) * 10, year)
+    how = np.where(found.link, LINK, how)
+    year = np.where((how == ESTIMATED) | (how == LINK), np.round(year / 10) * 10, year)
     # In squares of 2 degrees, what each year would be without the known dates of its own part of the world.
     fold = (np.floor(places / 2).astype(int) @ [7, 13]) % FOLDS
     unseen = np.choose(fold, [dating(sure & (fold != number)) for number in range(FOLDS)])
@@ -508,7 +589,7 @@ METHOD = (
     "the other roads follow once a road leads to them, where land was settled densely (HYDE 3.3) before the rest. No "
     "estimate is older than the farms and towns around the road. Where only a motorway joins two towns, the atlas takes it "
     "that an older road ran there, and gives its year. Known dates near by pull the estimates towards them. Many of these roads follow far older tracks. Roads that were given up or built over before "
-    "GRIP4 was made are missing."
+    "GRIP4 was made are missing. Where a piece of the network ends at most 3 km short of the next road, a straight line joins them, which is an estimate."
 )
 ATTRIBUTION = (
     "Roads: GRIP4, Meijer et al. 2018 (CC BY 4.0), with data from © OpenStreetMap contributors (ODbL), changed; years estimated "
@@ -563,7 +644,7 @@ def rows(found: Dated) -> dict[tuple[int, int], list[Row]]:
 def write(boxes: dict[tuple[int, int], list[Row]], folder: Path) -> tuple[int, int]:
     """The files that atlas.derivations.roman_roads describes, with two differences. The index is marked as `dense`, so that
     the map shows fewer of them from afar. A near line has after its look, its years and its line how its year is known
-    (ESTIMATED, REPLACED or KNOWN) and its kind. Gives the number of roads and the first year."""
+    (ESTIMATED, REPLACED or KNOWN, or LINK for a link that the atlas made) and its kind. Gives the number of roads and the first year."""
     shutil.rmtree(folder, ignore_errors=True)
     entries, far, count, first = [], [], 0, STILL
     for (west, south), inside in sorted(boxes.items()):

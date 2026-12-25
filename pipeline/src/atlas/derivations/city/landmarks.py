@@ -995,6 +995,29 @@ def spot_of(entry: dict, outline: BaseGeometry | None) -> tuple[float, float]:
     return float(x), float(y)
 
 
+def described(entry: dict, x: float, y: float, outline: BaseGeometry | None) -> dict:
+    """What the index says of a landmark besides its place: its shapes through time and its texts."""
+    phases = []
+    for start, end, look, *own in entry["phases"]:
+        shape = placed(own[0] if own else entry["shape"], x, y, outline, entry["id"])
+        if shape["kind"] not in KINDS or look not in LOOKS:
+            raise ValueError(f"{entry['id']}: unknown shape {shape['kind']} or look {look}")
+        check_roof(shape, entry["id"])
+        phases.append({"from": place.year(start), "to": place.year(end), "look": look, **({"shape": shape} if own else {})})
+    if any(a["to"] > b["from"] for a, b in zip(phases, phases[1:])) or any(p["from"] >= p["to"] for p in phases):
+        raise ValueError(f"{entry['id']}: its phases overlap or run backwards")
+    whole = placed(entry["shape"], x, y, outline, entry["id"])
+    told = {
+        "turn": float(entry["turn"]), "rank": entry["rank"], "top": round(max(top(whole), roof_top(whole, outline)), 1),
+        "shape": whole, "phases": phases, "built": entry["built"], "text": entry["text"],
+        "sources": [wiki(title) for title in (entry["wiki"], *entry.get("also", []))], "evidence": entry["evidence"],
+    }
+    if "earlier" in entry:
+        name, until = entry["earlier"]
+        told["earlier"] = {"name": name, "until": place.year(until)}
+    return told
+
+
 def landmarks(entries: list[dict], features: list[Feature], ground) -> tuple[list[dict], list[tuple[BaseGeometry, int, int]], list[tuple[BaseGeometry, float]]]:
     """The landmarks for the map's index, and the land they take with the years they take it.
 
@@ -1009,16 +1032,10 @@ def landmarks(entries: list[dict], features: list[Feature], ground) -> tuple[lis
         outline = outlines.get(entry.get("osm"))
         x, y = spot_of(entry, outline)
         turn = float(entry["turn"])
-        phases = []
-        for start, end, look, *own in entry["phases"]:
-            shape = placed(own[0] if own else entry["shape"], x, y, outline, entry["id"])
-            if shape["kind"] not in KINDS or look not in LOOKS:
-                raise ValueError(f"{entry['id']}: unknown shape {shape['kind']} or look {look}")
-            check_roof(shape, entry["id"])
-            phases.append({"from": place.year(start), "to": place.year(end), "look": look, **({"shape": shape} if own else {})})
-            land.append((footprint(shape, look, x, y, turn, outline).buffer(AROUND.get(shape["kind"], 0)), place.year(start), place.year(end)))
-        if any(a["to"] > b["from"] for a, b in zip(phases, phases[1:])) or any(p["from"] >= p["to"] for p in phases):
-            raise ValueError(f"{entry['id']}: its phases overlap or run backwards")
+        told = described(entry, x, y, outline)
+        whole = told["shape"]
+        land += [(footprint(shape, p["look"], x, y, turn, outline).buffer(AROUND.get(shape["kind"], 0)), p["from"], p["to"])
+                 for p in told["phases"] for shape in [p.get("shape", whole)]]
         under = land[-1][0]
         if entry["shape"]["kind"] in SEATED:
             # The slope goes up behind the seats, so only the floor in front of them counts.
@@ -1028,7 +1045,6 @@ def landmarks(entries: list[dict], features: list[Feature], ground) -> tuple[lis
         spots = np.array([p.coords[0] for p in (under.centroid, *shapely.points(shapely.get_coordinates(under.segmentize(12).exterior if under.geom_type == "Polygon" else under)))])
         heights = ground.at(spots[:, 0], spots[:, 1])
         z = float(np.min(heights) if entry.get("base") == "low" else np.median(heights))
-        whole = placed(entry["shape"], x, y, outline, entry["id"])
         if whole["kind"] == "cavea":
             floors += [(entry["rank"], floor, z + over) for floor, over in terraces(whole, x, y, turn)]
         elif whole["kind"] == "rockcut" and not whole.get("free"):
@@ -1038,14 +1054,8 @@ def landmarks(entries: list[dict], features: list[Feature], ground) -> tuple[lis
         lon, lat = place.to_globe(x, y)
         landmark = {
             "id": entry["id"], "name": entry["name"], "at": [round(float(x), 1), round(float(y), 1), round(z, 1)],
-            "lat": round(float(lat), 6), "lon": round(float(lon), 6), "turn": turn, "rank": entry["rank"],
-            "top": round(max(top(whole), roof_top(whole, outline)), 1),
-            "shape": whole, "phases": phases, "built": entry["built"], "text": entry["text"],
-            "sources": [wiki(title) for title in (entry["wiki"], *entry.get("also", []))], "evidence": entry["evidence"],
+            "lat": round(float(lat), 6), "lon": round(float(lon), 6), **told,
         }
-        if "earlier" in entry:
-            name, until = entry["earlier"]
-            landmark["earlier"] = {"name": name, "until": place.year(until)}
         if outline is not None and entry["shape"]["kind"] in ("outline", "facade"):
             landmark["outline"] = [
                 [[[round(px - x, 1), round(py - y, 1)] for px, py in list(ring.coords)[:-1]] for ring in (part.exterior, *part.interiors)]

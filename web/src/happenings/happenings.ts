@@ -189,13 +189,22 @@ export function turnsOf(track: readonly { m: number; at?: LonLat; way?: LonLat[]
 /** Whether a track leads out of a town and its surroundings. */
 export const goesFar = (track: readonly { at: LonLat }[]): boolean => track.some(({ at }) => Math.hypot(...away(track[0]!.at, at)) > 50_000);
 
-/** The way of a track as points close enough to each other to bend with the globe, each with its minute. */
-export function wayOf(track: readonly { m: number; at: LonLat }[]): { m: number; at: LonLat }[] {
-  return track.flatMap((point, i) => {
-    const next = track[i + 1];
+/** A place on a way with its minute, and whether somebody told of the way on from it. */
+export interface WayPoint {
+  m: number;
+  at: LonLat;
+  sure?: true;
+}
+
+/** The way of a track, round its corners, as points close enough to each other to bend with the globe. */
+export function wayOf(track: readonly (WayPoint & { way?: LonLat[] })[]): WayPoint[] {
+  const minutes = turnsOf(track);
+  const turns = track.flatMap(({ at, way, sure }, i) => [at, ...(track[i + 1] ? (way ?? []) : [])].map((spot) => ({ at: spot, ...(sure && { sure }) }))).map((turn, i) => ({ m: minutes[i]!, ...turn }));
+  return turns.flatMap((point, i) => {
+    const next = turns[i + 1];
     if (!next) return [point];
     const steps = Math.max(1, Math.ceil(Math.hypot(wrap(next.at[0] - point.at[0]), next.at[1] - point.at[1]) / 2));
-    return Array.from({ length: steps }, (_, k) => ({ m: point.m + ((next.m - point.m) * k) / steps, at: between(point.at, next.at, k / steps) }));
+    return Array.from({ length: steps }, (_, k) => ({ ...point, m: point.m + ((next.m - point.m) * k) / steps, at: between(point.at, next.at, k / steps) }));
   });
 }
 const same = (a: LonLat, b: LonLat) => a[0] === b[0] && a[1] === b[1];
