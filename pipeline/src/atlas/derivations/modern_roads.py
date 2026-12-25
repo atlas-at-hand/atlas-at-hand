@@ -14,7 +14,8 @@ No estimate is older than the farms and towns around the road (`settled_since`),
 in the west of North America.
 
 Roads other than motorways then grow as a network (atlas.derivations.road_network): whole ways between towns, the largest
-towns first, and the others once a road leads to them. A date of the first kind says that there was a road by then, so a
+towns first, and the others once a road leads to them. Where only a motorway joins two towns, there was an older road, and it opens as
+one. A date of the first kind says that there was a road by then, so a
 way between towns may be older than the date of one part of it.
 
 `dates` compares all that, which takes minutes, and keeps the years in data/derived. `roads` writes the files and prints
@@ -41,7 +42,7 @@ from scipy.spatial import cKDTree
 
 from atlas.catalogue import LegendEntry, Uncertainty, VectorSet, build_catalogue, write_vectors
 from atlas.derivations.road_files import BOX, FAR, NEAR, packed, write_json
-from atlas.derivations.road_network import ends, grown, routes
+from atlas.derivations.road_network import MEET, ends, grown, routes
 from atlas.derivations.road_use import FINE, WAYS, Line, Points, along, followed, joined, sphere
 from atlas.fetch import SourceLock, load_lock, raw_path
 from atlas.importers import grip, hyde, itinere, ohm_roads, viabundus
@@ -68,6 +69,8 @@ FARMED, FARMED_KM2 = 0.05, 1.5
 APART, TO_ROAD_KM = 3, 15.0
 # The part of a region's time within which its towns are joined, and how much longer a secondary road counts than a primary.
 JOINED, BYWAY = 0.6, 1.4
+# The same for a motorway without a date of its own, which has often taken the place of the old main road.
+LAST_RESORT = 3.0
 # How many parts of the known dates are hidden in turn, to see how far the estimates lie from them.
 FOLDS = 5
 
@@ -107,6 +110,35 @@ def spots(points: np.ndarray) -> np.ndarray:
     return whole[:, 0] * 100_000_000 + whole[:, 1]
 
 
+def tips(lines: np.ndarray) -> np.ndarray:
+    """The first points of lines and then their last ones."""
+    return shapely.get_coordinates(np.concatenate([shapely.get_point(lines, i) for i in (0, -1)]))
+
+
+def with_junctions(lines: np.ndarray, points: np.ndarray, owner: np.ndarray, crossing: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """The points of lines, the line of each and whether it is a crossing, with a new crossing on every line beside which
+    another one ends. In many countries, roads end on a road that has no point there, or a little before it."""
+    ends_at = tips(lines)
+    reach = MEET / 111_195
+    # Degrees of longitude shrink to the north, so look wider and measure afterwards.
+    tip, line = shapely.STRtree(lines).query(shapely.points(ends_at), predicate="dwithin", distance=reach / np.cos(np.radians(np.abs(ends_at[:, 1]).clip(max=80))))
+    other = tip % len(lines) != line
+    tip, line = tip[other], line[other]
+    far = shapely.line_locate_point(lines[line], shapely.points(ends_at[tip]))
+    on = shapely.get_coordinates(shapely.line_interpolate_point(lines[line], far))
+    metres = np.hypot((on[:, 0] - ends_at[tip, 0]) * np.cos(np.radians(on[:, 1])), on[:, 1] - ends_at[tip, 1]) * 111_195
+    # Near the end of a line, the ends meet by themselves.
+    inside = (metres <= MEET) & (far > reach) & (far < shapely.length(lines[line]) - reach)
+    line, far, on = line[inside], far[inside], on[inside].round(5)
+
+    steps = np.append(0, np.hypot(*np.diff(points, axis=0).T))
+    steps[np.append(True, np.diff(owner) != 0)] = 0
+    gone = np.cumsum(steps)
+    along_it = gone - gone[np.searchsorted(owner, owner)]
+    order = np.lexsort((np.append(along_it, far), np.append(owner, line)))
+    return (np.concatenate([points, on])[order], np.append(owner, line)[order], np.append(crossing, np.ones(len(on), bool))[order])
+
+
 def between(line: np.ndarray, crossing: np.ndarray) -> Iterator[np.ndarray]:
     """A line from crossing to crossing. `crossing` says which of its points are one."""
     at = np.unique(np.concatenate([[0], np.flatnonzero(crossing), [len(line) - 1]]))
@@ -137,16 +169,17 @@ def stretches(path: Path) -> Stretches:
                 parts.setdefault((kind, int(country)), []).append(lines)
     # Where three roads or more meet, of whatever kind.
     every = np.concatenate([line for some in parts.values() for line in some])
-    tips = spots(np.concatenate([shapely.get_coordinates(shapely.get_point(every, i)) for i in (0, -1)]))
-    met, count = np.unique(tips, return_counts=True)
-    crossings = met[count > 2]
-    lines, kinds, countries = [], [], []
-    for (kind, country), some in sorted(parts.items()):
-        merged = shapely.get_parts(shapely.line_merge(shapely.multilinestrings(np.concatenate(some))))
-        points, owner = shapely.get_coordinates(merged, return_index=True)
-        crossing = np.isin(spots(points), crossings)
-        starts = np.append(np.searchsorted(owner, np.arange(len(merged))), len(points))
-        whole = [part for a, b in zip(starts, starts[1:]) for part in between(points[a:b], crossing[a:b])]
+    met, count = np.unique(spots(tips(every)), return_counts=True)
+    groups = [(key, shapely.get_parts(shapely.line_merge(shapely.multilinestrings(np.concatenate(some))))) for key, some in sorted(parts.items())]
+    merged = np.concatenate([lines for _, lines in groups])
+    points, owner = shapely.get_coordinates(merged, return_index=True)
+    points, owner, crossing = with_junctions(merged, points, owner, np.isin(spots(points), met[count > 2]))
+    starts = np.append(np.searchsorted(owner, np.arange(len(merged))), len(points))
+    lines, kinds, countries, done = [], [], [], 0
+    for (kind, country), own in groups:
+        bounds = starts[done : done + len(own) + 1]
+        done += len(own)
+        whole = [part for a, b in zip(bounds, bounds[1:]) for part in between(points[a:b], crossing[a:b])]
         if not whole:  # nothing but a line without length
             continue
         # Finer than the map draws them, so that nothing is lost here but work.
@@ -154,9 +187,9 @@ def stretches(path: Path) -> Stretches:
         joined_up = shapely.linestrings(np.concatenate(whole), indices=np.repeat(np.arange(len(whole)), size))
         pieces = []
         for line in shapely.simplify(joined_up, NEAR.tolerance / 2, preserve_topology=False):
-            points = shapely.get_coordinates(line)
-            if len(points) > 1 and (points[0] != points[-1]).any() or len(points) > 2:
-                pieces.append(points)
+            points_left = shapely.get_coordinates(line)
+            if len(points_left) > 1 and (points_left[0] != points_left[-1]).any() or len(points_left) > 2:
+                pieces.append(points_left)
         if not pieces:
             continue
         cuts = [part for line, km in zip(pieces, whole_lengths(pieces)) for part in (cut(line) if km >= 1.5 * PIECE_KM else (line,))]
@@ -361,7 +394,8 @@ def known_roads(data_dir: Path) -> dict[bool, tuple[list[Line], np.ndarray]]:
     return out
 
 
-# How a road is drawn: highways are wide, primary roads narrower, and secondary ones show only close up.
+# How a road is drawn: highways are wide, primary roads narrower, and secondary ones show only close up, unless they were
+# part of a way between two towns. Those are drawn like primary roads, so that the network is whole from afar too.
 LOOKS = {HIGHWAY: 0, PRIMARY: 2, SECONDARY: 1}
 # The last year of a road that is still there, which the map reads as such.
 STILL = 9999
@@ -407,37 +441,39 @@ def compare(path: Path, kept: Path, release_root: Path, data_dir: Path) -> str:
     plain = np.array([lands[int(c)].motorways is None for c in country])
     mixed = np.array([lands[int(c)].mixed for c in country])
     motorway = (found.kind == HIGHWAY) & ~plain & ~(mixed & (known_motorway == 0))
+
+    lock = load_lock(SOURCES_DIR, hyde.SOURCE_ID)
+    files = {name: raw_path(data_dir, lock.get(name).sha256) for name in (hyde.CROPLAND, hyde.URBAN)}
+    joints, crossings = ends(found.lines)
+    # Together, since each year of HYDE takes half a second to read.
+    since, since_there = np.split(settled_since(files, np.concatenate([places, crossings])), [count])
+    # The motorways that a source dates are closed to the ways between towns of old, and others are a last resort.
+    closed = motorway & (known_motorway > 0)
+    on_road = np.zeros(len(crossings), np.int16)
+    on_road[joints[~closed].reshape(-1)] = np.repeat(country[~closed], 2)
+    usable = np.flatnonzero(on_road)
+    town, joins = towns(files, lands, crossings[usable], on_road[usable])
+    joins = np.maximum(joins, since_there[usable[town]])
+    longer = np.select([closed, motorway, found.kind == SECONDARY], [np.inf, LAST_RESORT, BYWAY], 1)
+    ways, whole = routes(joints, len(crossings), km * longer, usable[town], joins, crossings)
+    inside = np.zeros(count, bool)
+    inside[np.concatenate([np.zeros(0, int), *ways])] = True
+    # Where a motorway is the only good way between two towns, it follows an older road that GRIP4 no longer has.
+    motorway &= ~inside
+
     kind = np.where((found.kind == HIGHWAY) & ~motorway, PRIMARY, found.kind)
     known = np.where(motorway, known_motorway, known_other)
     old = np.where(motorway, 0, near(*replaced_roads(release_root), REACH_OF_OLD))
     sure = known > 0
-
     spans = {lands[int(c)].span(k) for c in np.unique(country) for k in (HIGHWAY, PRIMARY, SECONDARY)}
-    lock = load_lock(SOURCES_DIR, hyde.SOURCE_ID)
-    files = {name: raw_path(data_dir, lock.get(name).sha256) for name in (hyde.CROPLAND, hyde.URBAN)}
     land = {year: settled(files, year) for year in sorted({year for span in spans for year in moments(span)})}
     alone, low, high = estimate(kind, country, places, km, lands, land)
-
-    joints, crossings = ends(found.lines)
-    # Together, since each year of HYDE takes half a second to read.
-    since, since_there = np.split(settled_since(files, np.concatenate([places, crossings])), [count])
     low = np.where(motorway, low, np.maximum([lands[int(c)].roads[0] for c in country], since))
     high = np.maximum(low, high)
-    alone = np.clip(alone, low, high)
-
-    on_road = np.zeros(len(crossings), np.int16)
-    on_road[joints[~motorway].reshape(-1)] = np.repeat(country[~motorway], 2)
-    usable = np.flatnonzero(on_road)
-    town, joins = towns(files, lands, crossings[usable], on_road[usable])
-    joins = np.maximum(joins, since_there[usable[town]])
-    cost = np.where(motorway, np.inf, km * np.where(kind == PRIMARY, 1, BYWAY))
-    ways, whole = routes(joints, len(crossings), cost, usable[town], joins, crossings)
-    inside = np.zeros(count, bool)
+    alone = np.where(inside, np.inf, np.clip(alone, low, high))
     for way, when in zip(ways, whole):
         # A way opens once most of the land along it is settled.
-        when = max(when, np.percentile(since[way], 75))
-        alone[way] = np.where(inside[way], np.minimum(alone[way], when), when)
-        inside[way] = True
+        alone[way] = np.minimum(alone[way], max(when, np.percentile(since[way], 75)))
 
     def dating(teachers: np.ndarray) -> np.ndarray:
         """The year of each road, where only the known dates of `teachers` are known."""
@@ -457,7 +493,7 @@ def compare(path: Path, kept: Path, release_root: Path, data_dir: Path) -> str:
 
     kept.parent.mkdir(parents=True, exist_ok=True)
     np.savez(kept, points=np.concatenate(found.lines).astype(np.float32), sizes=[len(line) for line in found.lines],
-             kind=found.kind, motorway=motorway, country=country, alone=alone.astype(np.int16), known=known,
+             kind=found.kind, between=inside, motorway=motorway, country=country, alone=alone.astype(np.int16), known=known,
              guess=unseen.astype(np.int16), year=year.astype(np.int16),
              how=how.astype(np.int8), km=km.astype(np.float32))
     return f"{km.sum():,.0f} km, dated {km[how == KNOWN].sum() / km.sum():.0%}, from old roads {km[how == REPLACED].sum() / km.sum():.0%}"
@@ -470,7 +506,8 @@ METHOD = (
     "Everywhere else the year is an estimate between the first and the last years in which the region built its roads "
     "(content/roads/built.yaml). The shortest ways between towns open first, those of the largest towns before others, and "
     "the other roads follow once a road leads to them, where land was settled densely (HYDE 3.3) before the rest. No "
-    "estimate is older than the farms and towns around the road. Known dates near by pull the estimates towards them. Many of these roads follow far older tracks. Roads that were given up or built over before "
+    "estimate is older than the farms and towns around the road. Where only a motorway joins two towns, the atlas takes it "
+    "that an older road ran there, and gives its year. Known dates near by pull the estimates towards them. Many of these roads follow far older tracks. Roads that were given up or built over before "
     "GRIP4 was made are missing."
 )
 ATTRIBUTION = (
@@ -489,6 +526,8 @@ class Dated:
 
     lines: list[np.ndarray]
     kind: np.ndarray
+    # Whether a stretch is part of a way between two towns.
+    between: np.ndarray
     year: np.ndarray
     how: np.ndarray
 
@@ -498,46 +537,50 @@ def load(path: Path) -> Dated:
     ends = np.cumsum(kept["sizes"])
     lines = np.split(kept["points"].astype(float).round(5), ends[:-1])
     long = np.flatnonzero(kept["km"] >= SHORTEST_KM)
-    return Dated([lines[i] for i in long], kept["kind"][long], kept["year"][long], kept["how"][long])
+    return Dated([lines[i] for i in long], kept["kind"][long], kept["between"][long], kept["year"][long], kept["how"][long])
 
 
-Row = tuple[int, int, int, shapely.LineString]
+# Its look, its kind, its year, how that is known and its line.
+Row = tuple[int, int, int, int, shapely.LineString]
 
 
 def rows(found: Dated) -> dict[tuple[int, int], list[Row]]:
     """The roads of each box, joined again where neighbours have one kind and one year."""
     middles = np.array([line[len(line) // 2] for line in found.lines])
     corner = np.floor(middles / BOX).astype(int) * BOX
-    keys = np.column_stack([corner, found.kind, found.year, found.how])
+    look = np.array([LOOKS[kind] for kind in range(1, 4)])[found.kind - 1]
+    look[found.between & (found.kind == SECONDARY)] = LOOKS[PRIMARY]
+    keys = np.column_stack([corner, look, found.kind, found.year, found.how])
     order = np.lexsort(keys.T[::-1])
     out: dict[tuple[int, int], list[Row]] = {}
     for group in np.split(order, np.flatnonzero((np.diff(keys[order], axis=0) != 0).any(axis=1)) + 1):
-        west, south, kind, year, how = map(int, keys[group[0]])
+        west, south, look_of, kind, year, how = map(int, keys[group[0]])
         merged = shapely.line_merge(shapely.multilinestrings([shapely.linestrings(found.lines[i]) for i in group]))
-        out.setdefault((west, south), []).extend((kind, year, how, line) for line in shapely.get_parts(merged))
+        out.setdefault((west, south), []).extend((look_of, kind, year, how, line) for line in shapely.get_parts(merged))
     return out
 
 
 def write(boxes: dict[tuple[int, int], list[Row]], folder: Path) -> tuple[int, int]:
     """The files that atlas.derivations.roman_roads describes, with two differences. The index is marked as `dense`, so that
-    the map shows fewer of them from afar. A near line has after its look, its years and its line only how its year is known
-    (ESTIMATED, REPLACED or KNOWN). Gives the number of roads and the first year."""
+    the map shows fewer of them from afar. A near line has after its look, its years and its line how its year is known
+    (ESTIMATED, REPLACED or KNOWN) and its kind. Gives the number of roads and the first year."""
     shutil.rmtree(folder, ignore_errors=True)
     entries, far, count, first = [], [], 0, STILL
     for (west, south), inside in sorted(boxes.items()):
         # The map draws later lines over earlier ones: the largest roads last.
-        inside.sort(key=lambda row: (-row[0], row[1], row[2], row[3].coords[0]))
-        low_x, low_y, high_x, high_y = shapely.bounds(shapely.multilinestrings([row[3] for row in inside]))
+        inside.sort(key=lambda row: (row[0] != LOOKS[SECONDARY], -row[1], row[2], row[3], row[4].coords[0]))
+        low_x, low_y, high_x, high_y = shapely.bounds(shapely.multilinestrings([row[4] for row in inside]))
         name = f"{west}_{south}"
         entries.append({
             "box": [floor(low_x * 100) / 100, floor(low_y * 100) / 100, -floor(-high_x * 100) / 100, -floor(-high_y * 100) / 100],
             "path": f"{folder.name}/near/{name}.json",
         })
-        near = [[LOOKS[kind], year, STILL, packed(line.coords, NEAR), how] for kind, year, how, line in inside]
+        near = [[look, year, STILL, packed(line.coords, NEAR), how, kind] for look, kind, year, how, line in inside]
         near = [row for row in near if len(row[3]) > 2]
-        km = whole_lengths([shapely.get_coordinates(row[3]) for row in inside])
-        small = [[LOOKS[kind], year, STILL, packed(line.coords, FAR)]
-                 for (kind, year, _, line), far_enough in zip(inside, km >= FAR_SHORTEST_KM) if kind != SECONDARY and far_enough]
+        km = whole_lengths([shapely.get_coordinates(row[4]) for row in inside])
+        small = [[look, year, STILL, packed(line.coords, FAR)]
+                 for (look, _, year, _, line), far_enough in zip(inside, km >= FAR_SHORTEST_KM)
+                 if look != LOOKS[SECONDARY] and far_enough]
         write_json(folder / "near" / f"{name}.json", near)
         far.append([row for row in small if len(row[3]) > 2])
         count, first = count + len(near), min([first, *(row[1] for row in near)])

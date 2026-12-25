@@ -29,7 +29,7 @@ describe('roads', () => {
   });
 
   it('tells what kind of road of today one is, and how its year is known', () => {
-    const today: ModernRoad = [2, 1820, 9999, [125_000, 419_000, 5_000, -4_000], 1];
+    const today: ModernRoad = [2, 1820, 9999, [125_000, 419_000, 5_000, -4_000], 1, 2];
     const [found] = roadsAround([today], 10_000, { lon: 12.75, lat: 41.7 }, 1900, 20);
     expect(found).toMatchObject({ first: 1820, main: true, modern: { kind: 'primary', dated: 'replaced' } });
     expect(roadsAround([today], 10_000, { lon: 12.75, lat: 41.7 }, 1800, 20)).toEqual([]);

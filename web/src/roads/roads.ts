@@ -26,12 +26,12 @@ export type NearRoad = readonly [
   replaced: 0 | 1,
 ];
 
-/** A road of today: how its year is known stands where older ones have their name. */
-export type ModernRoad = readonly [...Drawn, dated: 0 | 1 | 2];
+/** A road of today: how its year is known stands where older ones have their name, and then what kind of road it is. */
+export type ModernRoad = readonly [...Drawn, dated: 0 | 1 | 2, kind: 1 | 2 | 3];
 /** In the order of the pipeline's ESTIMATED, REPLACED and KNOWN: a guess, the end of the old road under it, or a source. */
 const DATED = ['guessed', 'replaced', 'known'] as const;
-/** By their looks (LOOKS in pipeline/src/atlas/derivations/modern_roads.py). */
-const MODERN = ['highway', 'secondary', 'primary'] as const;
+/** In the order of HIGHWAY, PRIMARY and SECONDARY in pipeline/src/atlas/derivations/modern_roads.py, which begin at 1. */
+const MODERN = ['highway', 'primary', 'secondary'] as const;
 
 /** A stretch of a trade route, by the route's number in the file of routes. */
 export type NearLeg = readonly [...Drawn, route: number, name: string | null, way: LegWay];
@@ -164,8 +164,8 @@ export function roadsAround(roads: readonly (NearRoad | ModernRoad)[], parts: nu
     const nearest = away(line, parts, place);
     if (nearest > km) continue;
     const shared = { main: isMain(look), certainty: certaintyOf(look), first, last, km: nearest };
-    if (row.length === 5) {
-      found.push({ ...shared, name: '', road: null, start: null, end: null, works: null, replaced: false, modern: { kind: MODERN[look]!, dated: DATED[row[4]] } });
+    if (row.length === 6) {
+      found.push({ ...shared, name: '', road: null, start: null, end: null, works: null, replaced: false, modern: { kind: MODERN[row[5] - 1]!, dated: DATED[row[4]] } });
       continue;
     }
     const [, , , , name, road, start, end, works, replaced] = row;

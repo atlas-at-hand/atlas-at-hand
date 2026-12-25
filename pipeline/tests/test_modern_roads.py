@@ -26,6 +26,15 @@ def test_a_long_road_is_cut_into_stretches_that_meet():
     assert (parts[0][0] == line[0]).all() and (parts[-1][-1] == line[-1]).all()
 
 
+def test_a_road_that_ends_beside_another_makes_a_crossing_there():
+    # The second ends 50 metres north of the first, which has no point there, the third 500 metres north of it.
+    lines = shapely.linestrings([[(10, 50), (11, 50)], [(10.5, 50.00045), (10.5, 50.3)], [(10.8, 50.0045), (10.8, 50.3)]])
+    points, owner = shapely.get_coordinates(lines, return_index=True)
+    points, owner, crossing = modern.with_junctions(lines, points, owner, np.zeros(6, bool))
+    assert owner.tolist() == [0, 0, 0, 1, 1, 2, 2]
+    assert points[crossing].tolist() == [[10.5, 50]]
+
+
 def test_all_lengths_at_once_are_those_of_each_line():
     lines = [road(10, 11), road(-170, -169.5, 60, 2), road(5, 5.1, 0)]
     assert modern.whole_lengths(lines) == pytest.approx([modern.lengths(line)[-1] for line in lines])
@@ -85,17 +94,18 @@ def test_known_dates_pull_only_near_roads_of_their_own_group():
 
 
 def test_files_hold_the_roads_of_each_box_with_how_their_year_is_known(tmp_path):
-    found = Dated([road(1, 1.2), road(1.2, 1.4), road(1, 1.4, 51), road(8, 8.4), road(9, 9.008)], np.array([PRIMARY, PRIMARY, SECONDARY, HIGHWAY, HIGHWAY]),
-                  np.array([1850, 1850, 1870, 1960, 1970]), np.array([KNOWN, KNOWN, 0, 0, 0]))
-    assert modern.write(modern.rows(found), tmp_path / "modern") == (4, 1850)
+    found = Dated([road(1, 1.2), road(1.2, 1.4), road(1, 1.4, 51), road(8, 8.4), road(9, 9.008), road(6, 6.4, 52)],
+                  np.array([PRIMARY, PRIMARY, SECONDARY, HIGHWAY, HIGHWAY, SECONDARY]), np.arange(6) == 5,
+                  np.array([1850, 1850, 1870, 1960, 1970, 1880]), np.array([KNOWN, KNOWN, 0, 0, 0, 0]))
+    assert modern.write(modern.rows(found), tmp_path / "modern") == (5, 1850)
     index = json.loads((tmp_path / "modern" / "index.json").read_text())
     assert index["dense"] and [entry["path"] for entry in index["boxes"]] == ["modern/near/0_50.json", "modern/near/5_50.json"]
     near = json.loads((tmp_path / "modern" / "near" / "0_50.json").read_text())
     # Neighbours with one year are one road again, and the larger road comes last, on top.
-    assert [(row[:3], row[4]) for row in near] == [([1, 1870, STILL], 0), ([2, 1850, STILL], KNOWN)]
-    # From afar, secondary roads and very short ones are left out.
+    assert [(row[:3], row[4:]) for row in near] == [([1, 1870, STILL], [0, SECONDARY]), ([2, 1850, STILL], [KNOWN, PRIMARY])]
+    # From afar, very short roads are left out, and secondary ones unless they lead from town to town.
     far = json.loads((tmp_path / "modern" / "far.json").read_text())
-    assert [[row[0] for row in box] for box in far] == [[2], [0]]
+    assert [[row[0] for row in box] for box in far] == [[2], [2, 0]]
 
 
 def test_dated_roads_need_a_year_a_line_and_an_open_licence(tmp_path):
@@ -113,6 +123,6 @@ def test_dated_roads_need_a_year_a_line_and_an_open_licence(tmp_path):
 
 
 def test_lines_are_whole_after_joining():
-    found = Dated([road(1, 1.2), road(1.2, 1.4)], np.array([PRIMARY] * 2), np.array([1850] * 2), np.array([0, 0]))
+    found = Dated([road(1, 1.2), road(1.2, 1.4)], np.array([PRIMARY] * 2), np.zeros(2, bool), np.array([1850] * 2), np.array([0, 0]))
     ((only,),) = modern.rows(found).values()
-    assert shapely.length(only[3]) == pytest.approx(0.4)
+    assert shapely.length(only[4]) == pytest.approx(0.4)
