@@ -42,6 +42,8 @@ const FLOAT = 4;
 const KEPT = 5;
 /** Where the simple lines of the far file would leave the roads by more than about a pixel, the near ones take over. */
 const NEAR_FROM = 1_200;
+/** The near files of a dense set are large, so they load for a smaller part of the world. */
+const DENSE_NEAR_FROM = 800;
 /** Pieces of near lines to keep, 36 bytes each, and the milliseconds that those beyond it stay after they were last drawn. */
 const KEPT_NEAR = PHONE ? 600_000 : 2_000_000;
 const STAY = 10_000;
@@ -50,7 +52,7 @@ const SECONDARY: [number, number] = [3_200, 1_500];
 /** The same for the primary roads of a dense set. */
 const PRIMARY: [number, number] = [6_500, 3_500];
 /** The secondary roads of a dense set are only in its near files. */
-const DENSE_SECONDARY: [number, number] = [1_200, 700];
+const DENSE_SECONDARY: [number, number] = [DENSE_NEAR_FROM, 500];
 /** The light edge that sets a road apart from dark woods and from the colours of states. */
 const EDGE_COLOUR = '#f6ead2';
 /** Trade routes are light lines on a dark edge, so that they stand out from the roads. */
@@ -124,7 +126,7 @@ export class RoadLayer {
     const { camera, viewport } = view;
     const perPixel = metresPerPixel(view);
     const held = this.held.get(scene.index)!;
-    if (perPixel > NEAR_FROM) return held.far.filter((pieces) => pieces !== null);
+    if (perPixel > (scene.index.dense ? DENSE_NEAR_FROM : NEAR_FROM)) return held.far.filter((pieces) => pieces !== null);
     // A leaning camera sees further than one that looks straight down.
     const reach = (Math.hypot(viewport.width, viewport.height) / 2) * perPixel / 1_000 * (camera.tilt ? 4 : 1.2);
     return scene.index.boxes.flatMap(({ box, path }, i) => {
