@@ -1,0 +1,393 @@
+# Datasets and map series with roads of the Nordic and Baltic countries. Format: FORMAT.md. Collected on 2026-12-25.
+- name: Viabundus 1.x
+  what: Main land and water routes of northern Europe 1350-1650, with towns, ferries, bridges, tolls and fairs; Denmark, Schleswig and Scania in this region
+  area: Denmark, Schleswig, Scania (of this region)
+  years:
+  - 1350
+  - 1650
+  dates_per_road: some
+  form: vector lines
+  url: https://www.landesgeschichte.uni-goettingen.de/handelsstrassen/documentation/Viabundus_Documentation%20DK.pdf
+  licence: not stated
+  licence_url: https://www.landesgeschichte.uni-goettingen.de/handelsstrassen/documentation/Viabundus_Documentation%20DK.pdf
+  size: null
+  opened: 'no'
+  note: The atlas already uses it. Only its documentation of Denmark was opened; the Zenodo record answered 403. Danish lines were traced from the concept maps of
+    the Royal Danish Academy and 1:20,000 maps of 1842-1899, those of Scania from a map of 1712, so the course is later than the period it stands for. Halland, Blekinge
+    and the rest of Sweden and Finland are not in the Danish part.
+- name: Historical roads of south-west Finland (HISCOM 2022)
+  what: 'Over 29,000 pieces of road traced from the Senate Atlas of 1870-1907, with class: main road, parish road, village road, cultivation road, path, winter road'
+  area: 'Finland: Turku to northern Satakunta, over 11,000 km2'
+  years:
+  - 1870
+  - 1907
+  dates_per_road: 'no'
+  form: vector lines
+  url: https://zenodo.org/records/10982101
+  licence: CC BY 4.0
+  licence_url: https://zenodo.org/records/10982101
+  size: null
+  opened: 'yes'
+  note: The record 8335931 is its first version; 10982101 is the newest. The guide says that the data are raw, that the density is uneven and that some survey lines
+    are in it. Class is in the field Tietyypit (1 main road to 6 winter road, 0 not classed). No year per road. A project for 1650-1917 followed from 2023.
+- name: 'Skelleftea: Kustlandsvägen about 1900'
+  what: The coast road of about 1900 in 327 pieces
+  area: Skellefteå municipality, Sweden
+  years:
+  - 1900
+  - 1900
+  dates_per_road: 'no'
+  form: vector lines (GeoJSON, Shapefile, CSV)
+  url: https://data-skelleftea.opendata.arcgis.com/datasets/b3b12f52941245b5aa29496f645fde88_250
+  licence: CC BY 4.0
+  licence_url: https://data-skelleftea.opendata.arcgis.com/datasets/b3b12f52941245b5aa29496f645fde88_250
+  size: 327 lines
+  opened: 'yes'
+  note: The best open line of a historic Swedish main road that was found. No year per piece.
+- name: 'Skelleftea: larger roads about 1960'
+  what: The larger roads of about 1960 in 404 pieces, with road number then and now
+  area: Skellefteå municipality, Sweden
+  years:
+  - 1960
+  - 1960
+  dates_per_road: 'no'
+  form: vector lines (GeoJSON, Shapefile, CSV)
+  url: https://data-skelleftea.opendata.arcgis.com/datasets/b3b12f52941245b5aa29496f645fde88_260
+  licence: CC BY 4.0
+  licence_url: https://data-skelleftea.opendata.arcgis.com/datasets/b3b12f52941245b5aa29496f645fde88_260
+  size: 404 lines
+  opened: 'yes'
+  note: Pairs with the layer of about 1900 to show what was replaced.
+- name: LstS Kulturvägar (roads of cultural value in Värmland)
+  what: 25 roads, each with a link to a PDF that tells its history
+  area: Värmland, Sweden
+  years: null
+  dates_per_road: some
+  form: vector lines (ArcGIS service, ATOM)
+  url: https://ext-geodata-lokala-visning.lansstyrelsen.se/arcgis/rest/services/LSTS/LstS_Kultur_faktaunderlag_ext/MapServer/1
+  licence: not stated (the national data portal files it as "nolicense")
+  licence_url: https://www.dataportal.se/en/datasets/778_39470
+  size: 25 lines
+  opened: 'yes'
+  note: All 25 were read, and most are in the roads file. The dates are in the PDFs, not in the lines. The line is that of the road of today, and one text (road 908)
+    says that the old road lay elsewhere. The licence must be asked for.
+- name: Häradsekonomiska kartan
+  what: Map series that shows roads, houses and land use
+  area: 13 Swedish counties; lacks Småland, Öland, Gotland, Bohuslän and the north
+  years:
+  - 1859
+  - 1934
+  dates_per_road: 'no'
+  form: scanned maps, georeferenced
+  url: https://www.naturvardsverket.se/verktyg-och-tjanster/kartor-och-karttjanster/historiska-kartor/
+  licence: not stated
+  licence_url: https://www.dataportal.se/en/datasets/778_39474
+  size: about 1,500 sheets of 15-20 MB
+  opened: 'yes'
+  note: The Environmental Protection Agency offers georeferenced sheets for download. The national data portal files the series as "nolicense", while Lantmäteriet
+    says of its open data in general that they are CC0 (https://www.lantmateriet.se/sv/geodata/vara-produkter/oppna-data/) and that it has withdrawn copyright claims
+    for the maps in its archive.
+- name: Generalstabskartan (Topografiska kartan)
+  what: Military map with roads by class; sheets 1:100,000 in the south, 1:200,000 in the north
+  area: Sweden
+  years:
+  - 1827
+  - 1971
+  dates_per_road: 'no'
+  form: scanned maps
+  url: https://www.dataportal.se/en/datasets/778_39289
+  licence: not stated ("nolicense" in the national data portal)
+  licence_url: https://www.dataportal.se/en/datasets/778_39289
+  size: null
+  opened: 'yes'
+  note: The best series for all main roads of Sweden in the 1800s. Printed from 1859. Lantmäteriet's own product page could not be opened (moved), so the licence
+    for this series is unproven.
+- name: Ekonomiska kartan
+  what: Map on air photographs with all roads
+  area: Sweden (inland Norrland at 1:20,000)
+  years:
+  - 1935
+  - 1978
+  dates_per_road: 'no'
+  form: scanned maps, georeferenced
+  url: https://www.dataportal.se/en/datasets/778_39425
+  licence: not stated ("nolicense" in the national data portal; the Zenodo record 23187826 calls it "open data under CC0")
+  licence_url: https://www.dataportal.se/en/datasets/778_39425
+  size: null
+  opened: 'yes'
+  note: 1:10,000. With Häradsekonomiska kartan it dates changes of a road between two sheets.
+- name: Lantmäteriet Historical maps
+  what: More than a million survey maps, with the roads of villages, from 1628 to 1928
+  area: Sweden
+  years:
+  - 1628
+  - 1928
+  dates_per_road: 'no'
+  form: scanned maps
+  url: https://www.lantmateriet.se/en/maps/historical-maps/
+  licence: '"Lantmäteriet has chosen to withdraw copyright claims for the maps that are available in the Swedish National Mapping Authority''s archive"'
+  licence_url: https://www.lantmateriet.se/en/maps/historical-maps/
+  size: over 1 million maps
+  opened: 'yes'
+  note: Free to look at and save, one by one. Not georeferenced. The place to check a single road in the 1600s and 1700s.
+- name: Routable historical road network from old map sheets
+  what: One corridor in the 1890s, the 1960s and today, read from map sheets by a program
+  area: Sjövik-Anten-Gräfsnäs-Sollebrunn-Nossebro, Sweden
+  years:
+  - 1890
+  - 2026
+  dates_per_road: some
+  form: vector lines
+  url: https://zenodo.org/records/23187826
+  licence: MIT for the derived data; OpenStreetMap parts ODbL 1.0; parish geometry CC0
+  licence_url: https://zenodo.org/records/23187826
+  size: null
+  opened: 'yes'
+  note: One corridor only, version 1.0.1 of October 2026. Shows a method, not a network.
+- name: Fornsök (ancient monuments)
+  what: All registered remains, hollow ways, road banks, milestones, bridges and fords among them
+  area: Sweden
+  years: null
+  dates_per_road: some
+  form: points, lines and areas
+  url: https://www.raa.se/hitta-information/fornsok/
+  licence: not stated on the pages opened
+  licence_url: https://www.raa.se/om-riksantikvarieambetet/om-webbplatsen/licenser/
+  size: null
+  opened: 'yes'
+  note: 'Milestones carry years. Records of hollow ways seldom have a date. The licence of the download was not found: read it before use.'
+- name: Riksintressen för kulturmiljövården
+  what: Descriptions of areas of national interest, with many old roads named and dated
+  area: Sweden
+  years: null
+  dates_per_road: some
+  form: printed text (PDF by county)
+  url: https://www.raa.se/samhallsutveckling/riksintresse-for-kulturmiljovarden/riksintressebeskrivningar/
+  licence: not stated
+  licence_url: https://www.raa.se/om-riksantikvarieambetet/om-webbplatsen/licenser/
+  size: null
+  opened: 'yes'
+  note: The best official source of dates for single Swedish roads. Its areas say which place, not the line.
+- name: NVDB, Nationell vägdatabas
+  what: All roads of today with class, number and more
+  area: Sweden
+  years:
+  - 2026
+  - 2026
+  dates_per_road: 'no'
+  form: vector lines
+  url: https://wiki.openstreetmap.org/wiki/WikiProject_Sweden/trafikverket
+  licence: CC0 (since 3 April 2017), according to the OpenStreetMap wiki
+  licence_url: https://wiki.openstreetmap.org/wiki/WikiProject_Sweden/trafikverket
+  size: null
+  opened: 'no'
+  note: Among the titles of its 47 sets in the national data portal none is a year of building. Trafikverket's own page was not opened.
+- name: Nordic main routes in the county report Värdefulla vägmiljöer (Västerbotten)
+  what: A GIS of 312 roads made in 2001
+  area: Västerbotten, Sweden
+  years: null
+  dates_per_road: some
+  form: vector lines, not published
+  url: https://www.lansstyrelsen.se/download/18.8cd5a1b19362fb4fc23b09/1732539892878/V%C3%A4rdefulla%20v%C3%A4gmilj%C3%B6er%20i%20V%C3%A4sterbottens%20l%C3%A4n.pdf
+  licence: not stated
+  licence_url: https://www.lansstyrelsen.se/download/18.8cd5a1b19362fb4fc23b09/1732539892878/V%C3%A4rdefulla%20v%C3%A4gmilj%C3%B6er%20i%20V%C3%A4sterbottens%20l%C3%A4n.pdf
+  size: 312 roads
+  opened: 'no'
+  note: Only the report was found. The county may give out the lines if asked.
+- name: RKY, built cultural environments of national value
+  what: Areas along the King's Road and the Ox Road of Häme among others
+  area: Finland
+  years: null
+  dates_per_road: some
+  form: areas (WMS, WFS, download)
+  url: https://avoindata.suomi.fi/data/en_GB/dataset/valtakunnallisesti-merkittavat-rakennetut-kulttuuriymparistot-rky
+  licence: CC BY 4.0
+  licence_url: https://avoindata.suomi.fi/data/en_GB/dataset/valtakunnallisesti-merkittavat-rakennetut-kulttuuriymparistot-rky
+  size: null
+  opened: 'yes'
+  note: Preserved stretches as areas, not the whole road.
+- name: 'Tien päällä: roads and routes of Uusimaa'
+  what: Report with a map of each of about 20 old roads, their dates and sources
+  area: Uusimaa, Finland
+  years: null
+  dates_per_road: 'yes'
+  form: printed map
+  url: https://uudenmaanliitto.fi/wp-content/uploads/2022/01/Tien-paalla-Uudenmaan-kulttuurihistoriallisesti-arvokkaat-tiet-ja-reitit.pdf
+  licence: not stated
+  licence_url: https://uudenmaanliitto.fi/wp-content/uploads/2022/01/Tien-paalla-Uudenmaan-kulttuurihistoriallisesti-arvokkaat-tiet-ja-reitit.pdf
+  size: null
+  opened: 'yes'
+  note: The best dated set of roads found in Finland. The maps could be redrawn over the road network of today; the background map is the National Land Survey's.
+- name: 'Riksantikvaren Kulturminner (Askeladden): sites, single monuments, security zones'
+  what: All protected monuments, roads and road stretches among them, with ids
+  area: Norway
+  years: null
+  dates_per_road: some
+  form: points, lines and areas (FGDB, GML, SOSI, PostGIS)
+  url: https://kartkatalog.geonorge.no/metadata/c72906a0-2bc2-41d7-bea2-c92d368e3c49
+  licence: NLOD 1.0
+  licence_url: https://kartkatalog.geonorge.no/metadata/c72906a0-2bc2-41d7-bea2-c92d368e3c49
+  size: null
+  opened: 'yes'
+  note: Updated 23 December 2026. The ids of the protected roads in the roads file are found here, and their geometry should be too. Take these lines first for Norway.
+- name: Riksantikvaren Kulturmiljøer
+  what: Protected environments as areas
+  area: Norway
+  years: null
+  dates_per_road: some
+  form: areas
+  url: https://kartkatalog.geonorge.no/metadata/17adbcac-bbb2-4efc-ab51-756573c8f178
+  licence: NLOD 2.0
+  licence_url: https://data.norge.no/nlod/no/2.0
+  size: null
+  opened: 'yes'
+  note: Areas, not lines.
+- name: 'Protection regulation chapter 29: roads of Statens vegvesen'
+  what: 48 protected roads and stretches with year, end coordinates and history
+  area: Norway
+  years:
+  - 1665
+  - 1999
+  dates_per_road: 'yes'
+  form: list of stops (coordinates in PDF)
+  url: https://www.vegvesen.no/vegprosjekter/historiske-veier/
+  licence: not stated
+  licence_url: https://www.vegvesen.no/vegprosjekter/historiske-veier/
+  size: 48 annexes
+  opened: 'yes'
+  note: Official dates by stretch. Coordinates are of the two ends in Euref89 UTM33.
+- name: Historiske veier Nordre Follo (Historiske veifar i Follo regionen)
+  what: Old roads of a district south of Oslo
+  area: Nordre Follo, Norway
+  years: null
+  dates_per_road: 'no'
+  form: vector lines
+  url: https://kartkatalog.geonorge.no/metadata/e1041408-e14f-42d0-a2cd-687026802950
+  licence: '"No conditions apply" (no licence named)'
+  licence_url: https://kartkatalog.geonorge.no/metadata/e1041408-e14f-42d0-a2cd-687026802950
+  size: null
+  opened: 'yes'
+  note: Not checked for years.
+- name: Kartverket Historiske kart, WMS
+  what: Georeferenced county maps (amtskart) at 1:200,000 with main roads
+  area: Norway
+  years:
+  - 1826
+  - null
+  dates_per_road: 'no'
+  form: scanned maps, georeferenced
+  url: https://kartkatalog.geonorge.no/metadata/f0ef87bf-91a1-4f00-b864-9655d3d7c1de
+  licence: CC BY 4.0
+  licence_url: https://www.kartverket.no/api-og-data/vilkar-for-bruk
+  size: null
+  opened: 'yes'
+  note: The first sheet is of 1826. The best series for all main roads of Norway in the 1800s. The last year is not stated on the page.
+- name: Kartverket Historiske kart, scans
+  what: Old maps as pictures, from 1773 and some from the 1600s
+  area: Norway
+  years:
+  - 1773
+  - null
+  dates_per_road: 'no'
+  form: scanned maps (JPEG)
+  url: https://kartkatalog.geonorge.no/metadata/a8b1ad90-e0fc-4ea0-bab8-dd80a8494052
+  licence: CC BY 4.0
+  licence_url: https://www.kartverket.no/api-og-data/vilkar-for-bruk
+  size: null
+  opened: 'yes'
+  note: Not georeferenced. The last year is not stated on the page.
+- name: Høje målebordsblade, BasemapH (Royal Danish Library)
+  what: Topographic maps 1:20,000 with all roads, scanned and georeferenced
+  area: Denmark
+  years:
+  - 1842
+  - 1899
+  dates_per_road: 'no'
+  form: scanned maps, georeferenced
+  url: https://loar.kb.dk/handle/1902/49086
+  licence: not seen on the page opened; Danish law lists the Høje målebordsblade among the data given freely to all
+  licence_url: https://www.retsinformation.dk/api/pdf/144716
+  size: 2.52 GB
+  opened: 'yes'
+  note: Not downloaded. The best series for Danish roads of the 1800s.
+- name: Land cover and land use in the late 1800s (Aarhus University)
+  what: Land use read from the old maps
+  area: Denmark
+  years: null
+  dates_per_road: 'no'
+  form: raster and vector
+  url: https://envs.au.dk/en/research-areas/society-environment-and-resources/land-use-and-gis/land-cover-and-land-use-in-the-late-1800s-for-download
+  licence: '"The data are open access"'
+  licence_url: https://envs.au.dk/en/research-areas/society-environment-and-resources/land-use-and-gis/land-cover-and-land-use-in-the-late-1800s-for-download
+  size: null
+  opened: 'yes'
+  note: About land, with roads only as a side matter.
+- name: Milestones of Denmark (Sten langs vore veje)
+  what: About 825 milestones and 67 in Schleswig-Holstein, by place
+  area: Denmark, Schleswig-Holstein
+  years: null
+  dates_per_road: some
+  form: points
+  url: https://www.vejhistorie.dk/sten-langs-vore-veje/databasen-sten-langs-vore-veje
+  licence: not stated
+  licence_url: null
+  size: about 890 points
+  opened: 'yes'
+  note: Shown on a map in the browser. Proves where the main highways ran.
+- name: Hovedlandevejsnettet i Danmark 1867
+  what: Map of all main highways in the year when they were complete
+  area: Denmark
+  years:
+  - 1867
+  - 1867
+  dates_per_road: 'no'
+  form: printed map
+  url: https://www.vejhistorie.dk/wp-content/uploads/2023/08/Den-danske-vej-i-200-aar-september-1993.pdf
+  licence: not stated
+  licence_url: https://www.vejhistorie.dk/wp-content/uploads/2023/08/Den-danske-vej-i-200-aar-september-1993.pdf
+  size: null
+  opened: 'yes'
+  note: A page of the book. Could be traced over the 1:20,000 maps.
+- name: Mellin, Atlas von Liefland (1798)
+  what: Atlas with a road network
+  area: Estonia and northern Latvia
+  years:
+  - 1798
+  - 1798
+  dates_per_road: 'no'
+  form: scanned maps
+  url: https://www.ra.ee/kaardid/index.php/en/map/view?id=27203
+  licence: not stated ("No access restriction")
+  licence_url: https://www.ra.ee/kaardid/index.php/en/map/view?id=27203
+  size: sheets EAA.2041.1.183-189
+  opened: 'yes'
+  note: The National Archives of Estonia say that the sheets show the road network ("teedevõrk") at about 1:200,000. The best map of the Livonian post roads before
+    the highways.
+- name: Latvian state road maps of 1918 and 1938
+  what: Two printed maps of the state network
+  area: Latvia
+  years:
+  - 1918
+  - 1938
+  dates_per_road: 'no'
+  form: printed map
+  url: https://proceedings-paris2007.piarc.org/ressources/files/5/HS025-Dziedataja-E.pdf
+  licence: not stated
+  licence_url: https://proceedings-paris2007.piarc.org/ressources/files/5/HS025-Dziedataja-E.pdf
+  size: null
+  opened: 'yes'
+  note: Small pictures in a paper.
+- name: Lists of motorway openings (Swedish, Norwegian and Danish Wikipedia)
+  what: Every stretch with the year or day it opened
+  area: Sweden, Norway, Denmark
+  years:
+  - 1953
+  - 2026
+  dates_per_road: 'yes'
+  form: list of stops
+  url: https://sv.wikipedia.org/wiki/Motorv%C3%A4gar_i_Sverige
+  licence: CC BY-SA 4.0
+  licence_url: https://sv.wikipedia.org/wiki/Motorv%C3%A4gar_i_Sverige
+  size: over 450 stretches
+  opened: 'yes'
+  note: Turned into entries in the roads file. The Swedish page asks for more sources itself. Join to OpenStreetMap by junction names.

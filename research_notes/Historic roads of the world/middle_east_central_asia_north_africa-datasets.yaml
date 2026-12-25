@@ -1,0 +1,325 @@
+- name: VIA-TARIQ, medieval road system in the Levant
+  what: Main and secondary roads of the Levant with the itinerary (barid, Hajj Route), the medieval source, the literature, and how certain each line is; with sites
+    (cities, stations, forts, bridges) that have their own first and last dates
+  area: Syria, Lebanon, Israel and Palestine, Jordan, Sinai and southern Turkey
+  years:
+  - 650
+  - 1517
+  dates_per_road: 'no'
+  form: vector lines (Shapefile, GeoJSON), four files by period
+  url: https://doi.org/10.5281/zenodo.21981430
+  licence: CC-BY 4.0 International
+  licence_url: https://zenodo.org/api/records/21981430/files/readme.md/content
+  size: 1.8 to 2.0 MB per road file as GeoJSON
+  opened: 'yes'
+  note: 'The best data set of the area. Dates by period only: 650-950, 950-1250, 1250-1350, 1350-1517. Certain means within 50 m in mountains and 200 m on flat ground;
+    Hypothetical is "mostly unfixed desert routes". Few lines are Certain: 107 of 543 in the first file and 103 of 630 in the last (counted in the files). No field
+    survey. It holds re-used Roman roads. Paper: https://reference-global.com/article/10.5334/joad.231?tab=article'
+- name: al-Thurayya (after G. Cornu's atlas)
+  what: Routes of the early Islamic world between named places
+  area: Morocco and Spain to Central Asia and the Indus
+  years:
+  - 800
+  - 1000
+  dates_per_road: 'no'
+  form: vector lines (GeoJSON), 2,053 lines
+  url: https://althurayya.github.io
+  licence: Data CC BY 4.0, but it "does not automatically apply to source-derived material, third-party data"
+  licence_url: https://github.com/althurayya/althurayya.github.io
+  size: 6.7 MB (routes.json)
+  opened: 'yes'
+  note: 'The years are the 9th and 10th centuries of its sources, not dates of roads. Each line has only the two places and a length. The lines come from Cornu, Atlas
+    du monde arabo-islamique (Brill 1983), a work in copyright: ask before use.'
+- name: OWTRAD, Old World Trade Routes
+  what: 'About 64 sets of routes digitised from books: Persia 550-450 BCE, Iran and Turkmenistan 900-1300, Anatolia 1200-1400, Turkey 1300-1600, North Africa 1300-1900
+    (pilgrim roads), Morocco 200-1930, north-west China 1920 and more'
+  area: Africa, Asia, Middle East, Europe
+  years:
+  - -4000
+  - 1950
+  dates_per_road: some
+  form: lists of nodes and segments (CSV, MapInfo, KML)
+  url: http://www.ciolek.com/OWTRAD/DATA/oddda.html
+  licence: Creative Commons Attribution-Noncommercial 2.5 License
+  licence_url: http://www.ciolek.com/OWTRAD/DATA/oddda-africa.html
+  size: null
+  opened: 'yes'
+  note: 'The site says 4,000 BCE to about 1820 CE; some sets go on to 1950. Not usable as lines: the segments "simply link nodes with straight lines" (ICOMOS Silk
+    Roads study, figure 9). Non-commercial licence. Good as a list of stops and of the books behind them. Each set has one period, not one per road.'
+- name: ICOMOS Silk Roads thematic study, GIS
+  what: Main and minor Silk Road routes digitised by the study, corridors, and M. Siroux's caravanserais and routes of Iran (1949)
+  area: China to the Mediterranean
+  years:
+  - -200
+  - 1600
+  dates_per_road: 'no'
+  form: vector lines (Shapefile, KML), described in the report
+  url: https://openarchive.icomos.org/1487
+  licence: CC BY-NC-SA for the report
+  licence_url: https://openarchive.icomos.org/1487
+  size: report of 164 pages; GIS size not stated
+  opened: 'yes'
+  note: The report promises the data "as digital resources to support this publication", but no public download was found. Routes were "digitised at an approximate
+    scale of 1:25,000" along passes and fords for corridors of 60 km width, so they are modern reconstructions of a way. The years are the study's scope.
+- name: Mongol-Yuan travellers on the Silk Road
+  what: Itineraries of 15 travellers with 673 points in 64 sections
+  area: Europe to China
+  years:
+  - 1218
+  - 1353
+  dates_per_road: 'yes'
+  form: points and lines (GIS)
+  url: https://doi.org/10.57760/sciencedb.622
+  licence: CC BY 4.0
+  licence_url: https://api.datacite.org/dois/10.57760/sciencedb.622
+  size: 6.5 MB
+  opened: 'yes'
+  note: Only the metadata was opened. A traveller's itinerary has a date, but its line between stops is reconstructed.
+- name: Caravanserais and qanat networks in Khorasan
+  what: 280 caravanserais
+  area: Khorasan and Semnan, Iran
+  years:
+  - null
+  - null
+  dates_per_road: 'no'
+  form: points
+  url: https://zenodo.org/records/15675619
+  licence: CC BY 4.0
+  licence_url: https://zenodo.org/records/15675619
+  size: 0.75 MB
+  opened: 'yes'
+  note: Points only; they show where caravan roads passed, not their lines.
+- name: 203 Iranian caravanserais
+  what: Caravanserais
+  area: Iran
+  years:
+  - null
+  - null
+  dates_per_road: 'no'
+  form: points
+  url: https://zenodo.org/records/6862789
+  licence: not stated; access restricted
+  licence_url: null
+  size: null
+  opened: 'yes'
+  note: Must be asked for.
+- name: Deutsche Heereskarte 1:200,000, Turkey, with classed roads
+  what: Map section of about 150,000 km2 and samples in which stabilised roads (şose), cart roads, inferior roads, footpaths and railways are marked
+  area: North-west and central Anatolia (Balıkesir, Bursa, Eskişehir, Ankara, Yozgat)
+  years:
+  - null
+  - null
+  dates_per_road: 'no'
+  form: scanned maps with training samples for road recognition
+  url: https://doi.org/10.5281/zenodo.7072623
+  licence: CC BY 4.0
+  licence_url: https://zenodo.org/api/records/7072623
+  size: 1.1 GB
+  opened: 'yes'
+  note: 'Not a finished road network: samples from which one can be extracted. A map of the Second World War; the date of the survey behind each sheet was not read.'
+- name: PEF Survey of Western Palestine 1:63,360, georeferenced
+  what: 26 sheets as one picture, with roads and tracks
+  area: Israel and Palestine, west of the Jordan
+  years:
+  - 1871
+  - 1877
+  dates_per_road: 'no'
+  form: scanned maps, georeferenced
+  url: https://doi.pangaea.de/10.1594/PANGAEA.819656
+  licence: Creative Commons Attribution 3.0 Unported (CC-BY-3.0)
+  licence_url: https://doi.pangaea.de/10.1594/PANGAEA.819656
+  size: null
+  opened: 'yes'
+  note: Registration error 74.4 m, median error 153.6 m. Must be traced by hand. The best map of the roads before motor cars there.
+- name: R. Kiepert, Karte von Kleinasien 1:400,000
+  what: 24 sheets with roads and tracks
+  area: Turkey, northern Syria and Iraq
+  years:
+  - 1902
+  - 1916
+  dates_per_road: 'no'
+  form: scanned maps, not georeferenced
+  url: https://geodata.lib.berkeley.edu/catalog/stanford-vr945vt6563
+  licence: This item is in the public domain. There are no restrictions on use.
+  licence_url: https://geodata.lib.berkeley.edu/catalog/stanford-vr945vt6563
+  size: null
+  opened: 'yes'
+  note: Must be georeferenced and traced. The years are those of the edition, not of each survey.
+- name: US Army Map Service, Algeria P741 1:50,000 and P541 1:200,000
+  what: Roads by class (hard surface, loose surface, track) as drawn on military maps
+  area: Algeria
+  years:
+  - 1941
+  - null
+  dates_per_road: 'no'
+  form: scanned maps
+  url: https://legacy.lib.utexas.edu/maps/ams/
+  licence: Most of the maps scanned by the University of Texas Libraries and served from this web site are in the public domain.
+  licence_url: https://legacy.lib.utexas.edu/maps/faq.html
+  size: null
+  opened: 'yes'
+  note: The library's list was opened, not the sheets. Each sheet carries the year of its own survey, often older than the edition. "The U.S. Government may claim
+    copyright outside of the U.S." The classes of road are to be read on each sheet's key.
+- name: US Army Map Service, Morocco 1:50,000 and P531 1:200,000
+  what: Roads by class (hard surface, loose surface, track) as drawn on military maps
+  area: Morocco
+  years:
+  - 1941
+  - null
+  dates_per_road: 'no'
+  form: scanned maps
+  url: https://legacy.lib.utexas.edu/maps/ams/
+  licence: Most of the maps scanned by the University of Texas Libraries and served from this web site are in the public domain.
+  licence_url: https://legacy.lib.utexas.edu/maps/faq.html
+  size: null
+  opened: 'yes'
+  note: The library's list was opened, not the sheets. Each sheet carries the year of its own survey, often older than the edition. "The U.S. Government may claim
+    copyright outside of the U.S." The classes of road are to be read on each sheet's key.
+- name: US Army Map Service, North Africa P502 1:250,000
+  what: Roads by class (hard surface, loose surface, track) as drawn on military maps
+  area: Algeria, Egypt, Libya, Morocco, Tunisia
+  years:
+  - 1954
+  - null
+  dates_per_road: 'no'
+  form: scanned maps
+  url: https://legacy.lib.utexas.edu/maps/ams/
+  licence: Most of the maps scanned by the University of Texas Libraries and served from this web site are in the public domain.
+  licence_url: https://legacy.lib.utexas.edu/maps/faq.html
+  size: null
+  opened: 'yes'
+  note: The library's list was opened, not the sheets. Each sheet carries the year of its own survey, often older than the edition. "The U.S. Government may claim
+    copyright outside of the U.S." The classes of road are to be read on each sheet's key.
+- name: US Army Map Service, Libya P461 1:500,000 (1941), Cyrenaica P662 (1940-) and Tripoli P661 (1936-) 1:100,000
+  what: Roads by class (hard surface, loose surface, track) as drawn on military maps
+  area: Libya
+  years:
+  - 1940
+  - null
+  dates_per_road: 'no'
+  form: scanned maps
+  url: https://legacy.lib.utexas.edu/maps/ams/
+  licence: Most of the maps scanned by the University of Texas Libraries and served from this web site are in the public domain.
+  licence_url: https://legacy.lib.utexas.edu/maps/faq.html
+  size: null
+  opened: 'yes'
+  note: The library's list was opened, not the sheets. Each sheet carries the year of its own survey, often older than the edition. "The U.S. Government may claim
+    copyright outside of the U.S." The classes of road are to be read on each sheet's key.
+- name: US Army Map Service, Egypt 4085 1:100,000
+  what: Roads by class (hard surface, loose surface, track) as drawn on military maps
+  area: Egypt
+  years:
+  - 1941
+  - null
+  dates_per_road: 'no'
+  form: scanned maps
+  url: https://legacy.lib.utexas.edu/maps/ams/
+  licence: Most of the maps scanned by the University of Texas Libraries and served from this web site are in the public domain.
+  licence_url: https://legacy.lib.utexas.edu/maps/faq.html
+  size: null
+  opened: 'yes'
+  note: The library's list was opened, not the sheets. Each sheet carries the year of its own survey, often older than the edition. "The U.S. Government may claim
+    copyright outside of the U.S." The classes of road are to be read on each sheet's key.
+- name: US Army Map Service, Levant K421 1:500,000 (GB War Office)
+  what: Roads by class (hard surface, loose surface, track) as drawn on military maps
+  area: Syria, Lebanon, Israel and Palestine, Jordan
+  years:
+  - 1942
+  - null
+  dates_per_road: 'no'
+  form: scanned maps
+  url: https://legacy.lib.utexas.edu/maps/ams/
+  licence: Most of the maps scanned by the University of Texas Libraries and served from this web site are in the public domain.
+  licence_url: https://legacy.lib.utexas.edu/maps/faq.html
+  size: null
+  opened: 'yes'
+  note: The library's list was opened, not the sheets. Each sheet carries the year of its own survey, often older than the edition. "The U.S. Government may claim
+    copyright outside of the U.S." The classes of road are to be read on each sheet's key.
+- name: US Army Map Service, Iraq and Iran K501 1:253,440
+  what: Roads by class (hard surface, loose surface, track) as drawn on military maps
+  area: Iraq and Iran
+  years:
+  - 1931
+  - null
+  dates_per_road: 'no'
+  form: scanned maps
+  url: https://legacy.lib.utexas.edu/maps/ams/
+  licence: Most of the maps scanned by the University of Texas Libraries and served from this web site are in the public domain.
+  licence_url: https://legacy.lib.utexas.edu/maps/faq.html
+  size: null
+  opened: 'yes'
+  note: The library's list was opened, not the sheets. Each sheet carries the year of its own survey, often older than the edition. "The U.S. Government may claim
+    copyright outside of the U.S." The classes of road are to be read on each sheet's key.
+- name: US Army Map Service, Iran K502 1:250,000
+  what: Roads by class (hard surface, loose surface, track) as drawn on military maps
+  area: Iran
+  years:
+  - 1953
+  - null
+  dates_per_road: 'no'
+  form: scanned maps
+  url: https://maps.lib.utexas.edu/maps/iran.html
+  licence: Most of the maps scanned by the University of Texas Libraries and served from this web site are in the public domain.
+  licence_url: https://legacy.lib.utexas.edu/maps/faq.html
+  size: null
+  opened: 'yes'
+  note: The library's list was opened, not the sheets. Each sheet carries the year of its own survey, often older than the edition. "The U.S. Government may claim
+    copyright outside of the U.S." The classes of road are to be read on each sheet's key.
+- name: US Army Map Service, Mongolia L522 1:250,000
+  what: Roads by class (hard surface, loose surface, track) as drawn on military maps
+  area: Mongolia and borders of Siberia and Xinjiang
+  years:
+  - 1955
+  - null
+  dates_per_road: 'no'
+  form: scanned maps
+  url: https://legacy.lib.utexas.edu/maps/ams/
+  licence: Most of the maps scanned by the University of Texas Libraries and served from this web site are in the public domain.
+  licence_url: https://legacy.lib.utexas.edu/maps/faq.html
+  size: null
+  opened: 'yes'
+  note: The library's list was opened, not the sheets. Each sheet carries the year of its own survey, often older than the edition. "The U.S. Government may claim
+    copyright outside of the U.S." The classes of road are to be read on each sheet's key.
+- name: Russian Military Topographic Map Collection (Indiana University)
+  what: Russian and Soviet military maps with roads
+  area: Caucasus, Russia and neighbours
+  years:
+  - null
+  - null
+  dates_per_road: 'no'
+  form: scanned maps, on request
+  url: https://geodata.lib.berkeley.edu/catalog/VAC9619-000137
+  licence: The maps in the Russian Military Topographic Map Collection are in the public domain.
+  licence_url: https://geodata.lib.berkeley.edu/catalog/VAC9619-000137
+  size: null
+  opened: 'yes'
+  note: 'One sheet was opened as an example (issued 1931); the years of the whole collection were not read. Later sheets of the Soviet General Staff may be in copyright:
+    libraries disagree, and no clear statement was opened.'
+- name: Historical paved roads of Mazandaran
+  what: Survey of twenty paved roads of the Safavid and Qajar periods
+  area: Mazandaran, northern Iran
+  years:
+  - null
+  - null
+  dates_per_road: some
+  form: article with maps and tables
+  url: https://jarcs.ut.ac.ir/article_103412.html?lang=en
+  licence: This work is licensed under a Creative Commons Attribution 4.0 International License.
+  licence_url: https://jarcs.ut.ac.ir/article_103412.html?lang=en
+  size: null
+  opened: 'yes'
+  note: Not a data set. The abstract names the reigns of Shah Abbas I (995–1038 AH) and Naser al-Din Shah (1264–1313 AH).
+- name: Al-Rashid, survey of the Darb Zubayda
+  what: Thesis with maps and the list of stations of the pilgrim road from Kufa to Mecca
+  area: Saudi Arabia and Iraq
+  years:
+  - null
+  - null
+  dates_per_road: some
+  form: printed maps in a thesis (PDF)
+  url: https://etheses.whiterose.ac.uk/id/eprint/21108/
+  licence: not stated
+  licence_url: null
+  size: two PDFs of 49 and 56 MB
+  opened: 'yes'
+  note: The record was opened; the thesis itself was not read (download too slow). The first place to look for dated stations and milestones.

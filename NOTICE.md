@@ -138,7 +138,9 @@ OpenStreetMap, © OpenStreetMap contributors, which stay under the ODbL 1.0
 (https://opendatacommons.org/licenses/odbl/1-0/). The atlas leaves out the
 smaller roads, joins and simplifies the lines and gives each a year in which it
 was built. That year is an estimate for most of them. It comes from the dated
-roads of OpenHistoricalMap (CC0, https://www.openhistoricalmap.org/copyright),
+roads of OpenHistoricalMap (CC0, and ODbL for the many pieces copied from
+OpenStreetMap, © OpenStreetMap contributors,
+https://www.openhistoricalmap.org/copyright),
 the older roads named here, the fields and towns of HYDE 3.3 and
 `content/roads/built.yaml`.
 
