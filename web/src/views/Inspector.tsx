@@ -8,7 +8,7 @@ import { type Holding, type Moment, peoplesHere, useHoldings } from '../data/vec
 import { ROADS_KM, ROUTES_KM, useLegsHere, useNear, useRoadsHere } from '../data/roads';
 import { holds, shoreAt, type Shores } from '../data/shores';
 import { capitalsAround, type Names } from '../names/names';
-import { away, type Leg, type Road, type RoadIndex, type Route, type WaterLine } from '../roads/roads';
+import { away, type Leg, type Road, type RoadIndex, type Route, STILL, type WaterLine } from '../roads/roads';
 import { formatYear } from '../chronology';
 import { eraLabels, locale, t } from '../i18n';
 import type { People, Peoples } from '../regions/peoples';
@@ -92,7 +92,7 @@ export function Inspector(props: Props) {
 
   const seats = names && point ? both.map((m) => ({ date: m.date, here: capitalsAround(names.capitalsAt(m.date), point) })) : [];
 
-  const roadsHere = useRoadsHere(release, props.roads, point, year, quietly)?.slice(0, MAX_ROADS) ?? [];
+  const roadsHere = useRoadsHere(release, props.roads, point, year, quietly)?.filter(once).slice(0, MAX_ROADS) ?? [];
   const legsHere = useLegsHere(release, props.routeIndexes, point, year, quietly)?.slice(0, MAX_ROADS) ?? [];
 
   const arms = useNear<WaterLine>(release, useMemo(() => (shores?.rivers ? [shores.rivers] : []), [shores]), point, ROADS_KM, quietly);
@@ -196,6 +196,9 @@ export function Inspector(props: Props) {
   );
 }
 
+/** Of the ways that are only estimated, the nearest says all there is to say. */
+const once = (road: Road, i: number, roads: readonly Road[]) => !road.guessed || roads.findIndex(({ guessed }) => guessed) === i;
+
 /** The sources of sea ice do not cover the whole Earth, so only where they have ice is there something to say. */
 const iced = (reading: Reading | undefined) => reading === undefined || reading.failed || reading.value === SEA_ICE;
 
@@ -235,9 +238,19 @@ function LegLines({ leg: { name, way, certainty, first, last }, route, onRoute }
   );
 }
 
-function RoadLines({ road: { name, main, certainty, road, start, end, works, first, last, replaced, modern } }: { road: Road }) {
+function RoadLines({ road: { name, main, certainty, road, start, end, works, first, last, replaced, guessed, modern } }: { road: Road }) {
   const date = (year: number | null) => (year === null ? t('roadUndated') : formatYear(year, locale, eraLabels));
-  const dates = { start: date(first), end: date(last) };
+  // Nobody knows an estimate to the year.
+  const about = (year: number) => date(year > 0 ? Math.round(year / 10) * 10 || 1 : 1 - (Math.round((1 - year) / 10) * 10 || 1));
+  const dates = { start: modern?.dated === 'known' || start !== null ? date(first) : about(first), end: about(last) };
+  if (guessed) {
+    return (
+      <>
+        <p className="value">{t('oldWay')}</p>
+        <p className="meta">{t('oldWayEstimate', dates)}</p>
+      </>
+    );
+  }
   if (modern) {
     return (
       <>
@@ -252,7 +265,7 @@ function RoadLines({ road: { name, main, certainty, road, start, end, works, fir
       <p className="meta">
         {t(main ? 'roadMain' : 'roadSecondary')}, {t(`road.${certainty}`)}. {road && `${road}. `}
         {start !== null || end !== null ? `${t('roadDates', { start: date(start), end: date(end) })} ` : ''}
-        {end === null && t(replaced ? 'roadReplaced' : 'roadGivenUp', dates)}
+        {end === null && (replaced === last ? t('roadEnded', dates) : replaced ? t('roadReplaced', { start: dates.start, year: about(replaced) }) : t(last >= STILL ? 'roadStill' : 'roadGivenUp', dates))}
         {works && ` ${t('source')}: ${works}`}
       </p>
     </>

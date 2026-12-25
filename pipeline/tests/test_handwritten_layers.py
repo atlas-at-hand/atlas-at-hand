@@ -8,7 +8,7 @@ import yaml
 
 from atlas import way
 from atlas.derivations import early_peoples, trade_routes, viabundus
-from atlas.derivations.road_use import Region, Use
+from atlas.derivations.road_use import STILL, Region, Use
 from atlas.handwritten import NOW, Source, _year
 from atlas.importers import viabundus as viabundus_source
 from atlas.importers.itinere import Segment
@@ -160,12 +160,31 @@ REGION = Region(name="Here", countries=(276,), given_up=(500, 900), replaced=(17
 def test_viabundus_roads_outlast_the_source_until_modern_roads_come():
     def years(start=None, end=None, today=1.0, kind=2.5):
         segment = Segment(1, "", "Main Road", "Conjectured", start, end, None, None, ((10, 50), (11, 51)))
-        road = viabundus.dated(segment, Use(today, kind, 1.0, 276), REGION)
+        road = viabundus.dated(segment, 1130, Use(today, kind, 1.0, 276), REGION)
         return road.first, road.last, road.replaced
-    assert years() == (viabundus.FOUNDED, 1820, True)
-    assert years(today=0.1) == (viabundus.FOUNDED, 1750, False)
-    assert years(1400, 1500) == (1400, 1500, False)
+    first, last, replaced = years()
+    assert (first, last) == (1130, STILL) and abs(replaced - 1825) <= 12
+    first, last, replaced = years(today=0.1)
+    assert first == 1130 and abs(last - 1780) <= 12 and replaced == 0
+    assert years(1400, 1500) == (1400, 1500, 0)
     assert years(start=1400)[0] == 1400
+
+
+def test_medieval_roads_begin_with_the_places_they_join():
+    def way(number, *line, start=None):
+        return Segment(number, "", "Main Road", "Certain", start, None, None, None, line)
+    a, b, c, d = (10.0, 50.0), (10.3, 50.0), (10.6, 50.0), (10.9, 50.0)
+    settlements = [(*a, 903), (*b, 1012), (*c, 1163), (*d, 1231)]
+    years = viabundus.begun([way(1, a, b), way(2, b, c), way(3, c, d, start=1301)], settlements).tolist()
+    assert years == [1012, 1163, 1301]
+    # A year that ends in 00 stands for its century, so that not all of them begin at once.
+    assert viabundus.within(np.array([1200, 1250, 1275, 1231])).tolist() == [100, 50, 25, 0]
+
+
+def test_reads_when_a_settlement_is_first_mentioned(tmp_path):
+    path = tmp_path / "nodes.csv"
+    path.write_text("\ufeffid,longitude,latitude,Settlement_From,Town_From\n1,10,50,1012,1250\n2,11,51,,1300\n3,12,52,,\n")
+    assert viabundus_source.read_settlements(path) == [(10, 50, 1012), (11, 51, 1300)]
 
 
 def test_reads_roads_of_viabundus_without_its_water(tmp_path):

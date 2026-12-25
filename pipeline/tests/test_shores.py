@@ -140,5 +140,23 @@ def test_a_trade_route_may_follow_an_arm(data, monkeypatch):
     shores.arm.cache_clear()
 
 
+def test_an_estimated_way_stays_out_of_the_water_of_its_time():
+    grid = shores.Grid((30.0, 31.0, 31.0, 32.0))
+    dry, wide, narrow = (np.ones(grid.shape, np.float32) for _ in range(3))
+    wide[:, 100:150], narrow[:, 100:103] = -1, -1
+    ground = object.__new__(shores.DryGround)
+    ground.regions = [(shapely.box(*grid.box), grid, {(0, 500): wide, (500, 1000): narrow, (1000, NOW): dry})]
+    way = shapely.LineString([(30.1, 31.5), (30.9, 31.5)])
+    found = ground.cut(way, 200, 1500)
+    # Two parts beside the wide water, then the whole way, over a narrow water that a ferry crosses too.
+    assert [(a, b) for a, b, _ in found] == [(200, 499), (200, 499), (500, 1500)]
+    assert found[0][2].bounds[2] == pytest.approx(30.4, abs=0.01) and found[1][2].bounds[0] == pytest.approx(30.6, abs=0.01)
+    assert found[2][2] is way
+    away = shapely.LineString([(10.0, 50.0), (10.1, 50.0)])
+    assert ground.cut(away, 200, 1500) == [(200, 1500, away)]
+    short = shapely.LineString([(30.8, 31.5), (30.81, 31.5)])
+    assert ground.cut(short, 200, 400) == [(200, 400, short)]
+
+
 def test_the_source_can_be_published():
     assert load_source(SOURCES_DIR / "shores.yaml").id == shores.SOURCE_ID

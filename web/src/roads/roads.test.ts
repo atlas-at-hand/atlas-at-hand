@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { inUse, legsAround, LOOKS, type ModernRoad, type NearLeg, type NearRoad, PIECE, pieces, roadsAround, touches, unpack, yearOfUse } from './roads';
+import { inUse, legsAround, LOOKS, type ModernRoad, type NearLeg, type NearRoad, type OldWay, PIECE, pieces, roadsAround, touches, unpack, yearOfUse } from './roads';
 
-const ROAD: NearRoad = [0, -311, 480, [125_000, 419_000, 5_000, -4_000], 'Roma-Capua', 'Via Appia', -311, null, 'A book', 1];
+const ROAD: NearRoad = [0, -311, 480, [125_000, 419_000, 5_000, -4_000], 'Roma-Capua', 'Via Appia', -311, null, 'A book', 1750];
 const TRACK: NearRoad = [5, 100, 200, [125_000, 418_000, 5_000, -4_000], 'A-B', null, null, null, null, 0];
 
 describe('roads', () => {
@@ -21,7 +21,7 @@ describe('roads', () => {
     const on = { lon: 12.75, lat: 41.7 };
     const found = roadsAround([TRACK, ROAD], 10_000, on, 150, 20);
     expect(found.map(({ name }) => name)).toEqual(['Roma-Capua', 'A-B']);
-    expect(found[0]).toMatchObject({ main: true, certainty: 'certain', road: 'Via Appia', start: -311, end: null, last: 480, replaced: true });
+    expect(found[0]).toMatchObject({ main: true, certainty: 'certain', road: 'Via Appia', start: -311, end: null, last: 480, replaced: 1750 });
     expect(found[0]!.km).toBeLessThan(0.01);
     expect(found[1]).toMatchObject({ main: false, certainty: 'hypothetical' });
     expect(roadsAround([TRACK, ROAD], 10_000, on, 300, 20)).toHaveLength(1);
@@ -34,6 +34,18 @@ describe('roads', () => {
     expect(found).toMatchObject({ first: 1820, main: true, modern: { kind: 'primary', dated: 'replaced' } });
     expect(roadsAround([today], 10_000, { lon: 12.75, lat: 41.7 }, 1800, 20)).toEqual([]);
     expect(roadsAround([ROAD], 10_000, { lon: 12.75, lat: 41.7 }, 1, 20)[0]!.modern).toBeNull();
+  });
+
+  it('reads the end of a replaced road in older releases', () => {
+    const old = [...ROAD.slice(0, 9), 1] as unknown as NearRoad;
+    expect(roadsAround([old], 10_000, { lon: 12.75, lat: 41.7 }, 1, 20)[0]).toMatchObject({ last: 480, replaced: 480 });
+  });
+
+  it('says that nobody wrote down an estimated way', () => {
+    const way: OldWay = [4, 900, 1850, [125_000, 419_000, 5_000, -4_000], 'way'];
+    const [found] = roadsAround([way], 10_000, { lon: 12.75, lat: 41.7 }, 1200, 20);
+    expect(found).toMatchObject({ guessed: true, certainty: 'hypothetical', first: 900, last: 1850, modern: null });
+    expect(roadsAround([ROAD], 10_000, { lon: 12.75, lat: 41.7 }, 1, 20)[0]!.guessed).toBe(false);
   });
 
   it('knows which boxes lie near a place, with degrees of longitude that narrow to the north', () => {

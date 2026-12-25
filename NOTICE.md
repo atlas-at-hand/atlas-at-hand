@@ -124,9 +124,11 @@ premodern European transport and mobility", version 2.1,
 doi:10.5281/zenodo.25012263, https://www.viabundus.eu, licensed CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/). The atlas simplifies the lines,
 leaves out waterways and ferries, and estimates when roads without dates were in
-use, with today's roads of GRIP4 as below.
+use, from the first mention of the places they join and with today's roads of
+GRIP4 as below.
 
-The roads of today (`grip4-2018/` in a release) are the highways, primary and
+The roads of today (`grip4-2018/` in a release), and the estimated old ways along
+their lines (`old-ways/`), are the highways, primary and
 secondary roads of GRIP4 (Meijer, J. R., Huijbregts, M. A. J., Schotten, C. G. J.
 and Schipper, A. M. (2018), "Global patterns of current and future road
 infrastructure", Environmental Research Letters 13, 064006,

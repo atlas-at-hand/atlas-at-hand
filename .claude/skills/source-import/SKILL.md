@@ -109,6 +109,7 @@ PaleoMIST 1.0 replaced it on 2026-12-17 because it has no licence. Its review st
 ### viabundus-2.1
 
 - The edges hold land and winter roads, rivers, canals, coasts and ferries. Most have no years of their own, which means the whole period from 1350 to 1650.
+- In the table of nodes, a first mention in "the 12th century" is written 1100, so years that end in 00, 50 or 25 are the first of a span. A node is often older than its first mention.
 - It covers the Low Countries, Germany, Denmark, Poland and the eastern Baltic. A place outside of that without a road says nothing.
 
 ### gapslip-2.1
