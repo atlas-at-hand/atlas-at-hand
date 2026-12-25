@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { dataUrl } from '../data/catalogue';
-import { type CityScene, GlobeMap, type GridLayer } from '../gl/map';
+import { type CityScene, GlobeMap, type GridLayer, type ShoreScene } from '../gl/map';
 import { CLOSED_IN_CITY } from '../gl/phone';
 import type { RegionScene } from '../gl/regionLayer';
 import type { RoadScene } from '../gl/roadLayer';
@@ -59,6 +59,8 @@ interface Props {
   /** States, borders and inland water. */
   regions: RegionScene | null;
   roads: readonly RoadScene[];
+  /** The shores of a region at the date, where they differ from the terrain's. */
+  shores: ShoreScene | null;
   names: NameScene | null;
   /** A city to show close up. */
   city: CityScene | null;
@@ -89,7 +91,7 @@ const MARKER_COLOUR = '#ff5a36';
 const SETTLE = 150;
 
 export function GlView(props: Props) {
-  const { release, mode, camera, layers, regions, roads, names, city, cityNames, waiting, link, marker, credits, story, acted, label, notes, testId } = props;
+  const { release, mode, camera, layers, regions, roads, shores, names, city, cityNames, waiting, link, marker, credits, story, acted, label, notes, testId } = props;
   const container = useRef<HTMLDivElement>(null);
   const labels = useRef<HTMLCanvasElement>(null);
   const nameLayer = useRef<NameLayer | null>(null);
@@ -166,6 +168,7 @@ export function GlView(props: Props) {
   }, [map, layers]);
   useEffect(() => map?.setRegions(regions), [map, regions]);
   useEffect(() => map?.setRoads(roads), [map, roads]);
+  useEffect(() => map?.setShores(shores), [map, shores]);
   useEffect(() => map?.setCity(city), [map, city?.id, city?.url, city?.year, city?.landmark]);
   useEffect(() => map?.setWaiting(waiting), [map, waiting]);
   useEffect(() => {

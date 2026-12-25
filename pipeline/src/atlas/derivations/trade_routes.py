@@ -33,7 +33,7 @@ from pydantic import Field, ValidationError, model_validator
 
 from atlas import way
 from atlas.catalogue import LegendEntry, Uncertainty, VectorSet, build_catalogue, write_vectors
-from atlas.derivations import common
+from atlas.derivations import common, shores
 from atlas.derivations.road_files import FAR, NEAR, Level, whole, write_json
 from atlas.handwritten import Id, Point, Source, Strict, Text, Year, missing_articles
 from atlas.importers.itinere import CERTAINTIES
@@ -64,13 +64,19 @@ class Leg(Strict):
     way: Literal["road", "track", "railway", "river", "canal", "sea"]
     periods: Annotated[list[tuple[Year, Year]], Field(min_length=1)]
     certainty: Literal["certain", "conjectured", "hypothetical"]
-    stops: Annotated[list[Id | Point], Field(min_length=2)]
+    stops: list[Id | Point] = []
+    # In place of stops: a river of content/shores, whose course changes with time.
+    arm: Text | None = None
 
     @model_validator(mode="after")
     def _in_order(self) -> "Leg":
         dates = [year for period in self.periods for year in period]
         if any(a > b for a, b in zip(dates, dates[1:])):
             raise ValueError("periods must follow each other in time")
+        if self.arm is not None and (self.stops or self.way != "river"):
+            raise ValueError("an arm is a river, and has no stops")
+        if self.arm is None and len(self.stops) < 2:
+            raise ValueError("a leg has at least 2 stops, or an arm")
         return self
 
 
@@ -182,6 +188,8 @@ CODE = hashlib.sha256(Path(way.__file__).read_bytes()).hexdigest()[:12]
 
 def course(leg: Leg, places: dict[str, Place]) -> way.Line:
     """The whole way of a leg, kept between runs."""
+    if leg.arm is not None:
+        return shores.arm(leg.arm)
     points = stops(leg, places)
     if leg.way == "canal":
         # The rivers of the map have no canals, so one runs from stop to stop.
@@ -304,6 +312,8 @@ def roundabout(route: Route, places: dict[str, Place]) -> list[str]:
     """Legs whose way is far longer than their stops ask for, as where the map lacks a river."""
     out = []
     for leg in route.legs:
+        if leg.arm is not None:
+            continue
         asked, found = _length(stops(leg, places)), _length(course(leg, places))
         if found > 2.2 * asked and found - asked > 150:
             out.append(f"{route.id}: the way of {leg.name or 'a leg'} by {leg.way} is {found:.0f} km for {asked:.0f} km between its stops. Look at it")

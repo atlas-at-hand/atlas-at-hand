@@ -320,6 +320,7 @@ IN_REPOSITORY = {
     # Hand-written files in content/peoples, content/routes and content/happenings.
     "early-peoples": lambda: CONTENT_DIR / "peoples",
     "trade-routes": lambda: CONTENT_DIR / "routes",
+    "shores": lambda: CONTENT_DIR / "shores",
     "happenings": lambda: CONTENT_DIR / "happenings",
     # Each city's hand-written files are in content/<city>.
     **{city.id: (lambda city=city: city.content) for city in place.CITIES},

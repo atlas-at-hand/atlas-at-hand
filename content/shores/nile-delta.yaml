@@ -1,0 +1,259 @@
+# The delta of the Nile from 20,000 BCE to today: its coast, its lagoons and lakes, and the arms of the river.
+# README.md says how to write such a file. Places are [longitude, latitude].
+id: nile-delta
+name: Nile delta
+box: [28.9, 28.8, 33.6, 32.6]      # west, south, east, north. The changes fade out towards its edge
+
+note: >-
+  In the ice age the sea lies 45 to 70 kilometres further out, and the Nile crosses a sandy plain in many braided channels. As the ice
+  melts the sea rises, and around 6000 BCE it comes furthest inland, over all of what is now Lake Manzala. Then the mud of the river
+  builds the delta. Its arms are few and shift over time: ancient writers name seven, and since the Middle Ages there are two. The lakes
+  behind the beaches form and shrink. Since about 1900 the sea takes back land at the two mouths, and since the High Dam of Aswan the
+  river brings no new mud.
+
+method: >-
+  The coasts and lagoons of about 5450 BCE, 2500 BCE and 1 CE are measured off the maps of Stanley and Warne (1998), which rest on
+  drilled cores. Today's come from OpenStreetMap. Those of 1500 to 1900 are today's with the changes that surveys
+  measured. Between the years with a map the shore moves evenly.
+uncertainty: >-
+  Shores before 1800 may be wrong by 10 km or more, and their dates by some centuries, as the maps are small and old radiocarbon dates from
+  the delta tend to come out too old. The upper courses of the lost arms are joined through the towns that lay on them. The small bends in the shores of
+  lagoons before today's are made up, as no map shows them.
+
+sources:
+  - {title: "Stanley and Warne (1998), Nile Delta in its Destruction Phase, Journal of Coastal Research 14(3)", url: "https://journals.flvc.org/jcr/article/download/80668/77851"}
+  - {title: "Warne and Stanley (1993), Late Quaternary Evolution of the Northwest Nile Delta, Journal of Coastal Research 9(1)", url: "https://ojs.test.flvc.org/jcr/article/download/78957/76331/85464"}
+  - {title: "Stanley and Clemente (2017), Increased Land Subsidence and Sea-Level Rise are Submerging Egypt's Nile Delta Coastal Margin, GSA Today 27(5)"}
+  - {title: "Fanos (1995), The Impact of Human Activities on the Erosion and Accretion of the Nile Delta Coast, Journal of Coastal Research 11(3)", url: "https://journals.flvc.org/jcr/article/download/79860/77125"}
+  - {title: "Flaux and others (2012), Environmental changes in the Maryut lagoon during the last 2000 years"}
+  - {title: "Flaux and others (2021), on the Holocene history of the Maryut lagoon, E&G Quaternary Science Journal 70", url: "https://egqsj.copernicus.org/articles/70/93/2021/egqsj-70-93-2021.pdf"}
+  - {title: "Strabo, Geography 17.1"}
+  - {title: "Encyclopaedia Britannica (1911), Egypt; Suez Canal; Fayum", url: "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Suez_Canal"}
+  - {title: "Lake Manzala (Wikipedia)", url: "https://en.wikipedia.org/wiki/Lake_Manzala"}
+  - {title: "Lake Mariout (Wikipedia)", url: "https://en.wikipedia.org/wiki/Lake_Mariout"}
+  - {title: "Great Bitter Lake (Wikipedia)", url: "https://en.wikipedia.org/wiki/Great_Bitter_Lake"}
+  - {title: "Canal of the Pharaohs (Wikipedia)", url: "https://en.wikipedia.org/wiki/Canal_of_the_Pharaohs"}
+  - {title: "Lake Moeris (Wikipedia)", url: "https://en.wikipedia.org/wiki/Lake_Moeris"}
+
+# Until this year the sea of the terrain's own reconstruction shows, far out on the shelf. From then on it turns into the first coast below.
+reconstruction_until: 8000 BCE
+
+# The latitude of the shore at some longitudes, from west to east. `today: true` is OpenStreetMap's coast, and `moved` the kilometres
+# to the north that it lay from there, at some longitudes and evenly between them.
+coasts:
+  # The furthest advance of the sea. The map is of its furthest reach anywhere, so no single year looked quite so.
+  - year: 6000 BCE
+    line: [[28.9, 30.85], [29.5, 31.00], [29.75, 31.12], [30.0, 31.30], [30.07, 31.35], [30.11, 31.30], [30.09, 31.18], [30.25, 31.19], [30.375, 31.33], [30.5, 31.39], [30.75, 31.40], [31.0, 31.47], [31.125, 31.47],
+           [31.25, 31.42], [31.40, 31.28], [31.5, 31.20], [31.625, 31.18], [31.75, 31.10], [31.875, 30.86], [32.0, 30.79], [32.25, 30.76], [32.5, 30.77], [32.75, 30.85], [32.9, 31.00], [33.1, 31.17], [33.6, 31.12]]
+  - year: 5450 BCE
+    line: [[28.9, 30.84], [29.5, 30.99], [29.75, 31.11], [30.0, 31.30], [30.125, 31.36], [30.25, 31.36], [30.375, 31.37], [30.5, 31.45], [30.75, 31.60], [31.0, 31.70], [31.125, 31.73], [31.25, 31.70],
+           [31.375, 31.55], [31.5, 31.39], [31.625, 31.21], [31.75, 31.07], [31.875, 31.00], [32.0, 30.97], [32.25, 30.96], [32.5, 30.97], [32.75, 31.00], [32.9, 31.05], [33.1, 31.19], [33.6, 31.12]]
+  - year: 2500 BCE
+    line: [[28.9, 30.83], [29.5, 30.98], [29.75, 31.10], [30.0, 31.30], [30.125, 31.36], [30.25, 31.37], [30.375, 31.39], [30.5, 31.45], [30.75, 31.57], [31.0, 31.67], [31.125, 31.69], [31.25, 31.64],
+           [31.375, 31.53], [31.5, 31.39], [31.625, 31.26], [31.75, 31.16], [31.875, 31.13], [32.0, 31.09], [32.25, 31.07], [32.5, 30.99], [32.75, 31.00], [32.9, 31.05], [33.1, 31.20], [33.6, 31.12]]
+  - year: 1
+    line: [[28.9, 30.83], [29.5, 30.97], [29.75, 31.10], [30.0, 31.29], [30.125, 31.36], [30.25, 31.40], [30.375, 31.45], [30.5, 31.50], [30.75, 31.58], [31.0, 31.65], [31.125, 31.66], [31.25, 31.63],
+           [31.375, 31.57], [31.5, 31.51], [31.625, 31.46], [31.75, 31.43], [31.875, 31.40], [32.0, 31.35], [32.25, 31.23], [32.5, 31.11], [32.75, 31.04], [32.9, 31.07], [33.1, 31.21], [33.6, 31.12]]
+  # The Canopic and Sebennitic mouths wash away, the beach grows out past Pelusium by about 850, and Rosetta's point begins.
+  - year: 1000
+    line: [[28.9, 30.83], [29.5, 30.97], [29.75, 31.10], [30.0, 31.28], [30.09, 31.32], [30.18, 31.29], [30.28, 31.32], [30.375, 31.39], [30.5, 31.46], [30.75, 31.55], [31.0, 31.62], [31.125, 31.63], [31.25, 31.60],
+           [31.375, 31.55], [31.5, 31.49], [31.625, 31.45], [31.75, 31.44], [31.875, 31.44], [32.0, 31.39], [32.25, 31.28], [32.5, 31.12], [32.75, 31.04], [32.9, 31.07], [33.1, 31.22], [33.6, 31.12]]
+  # Rosetta's point grew 8.5 to 11 km from 1500 to 1900, and that of Damietta about 6 km from 1800 to 1909. Since then the
+  # sea has taken back 4.4 to 5.8 km of the one and some 2.5 km of the other.
+  - year: 1500
+    today: true
+    moved: [[30.1, 0], [30.28, -1.5], [30.37, -5], [30.46, -2], [30.62, 0], [31.70, 0], [31.80, -4], [31.86, -7], [31.95, -4], [32.10, 0]]
+  - year: 1800
+    today: true
+    moved: [[30.1, 0], [30.28, -0.5], [30.37, 1.5], [30.46, 0.5], [30.62, 0], [31.70, 0], [31.80, -1.5], [31.86, -1.5], [31.95, -1], [32.10, 0]]
+  - year: 1905
+    today: true
+    moved: [[30.1, 0], [30.28, 1], [30.37, 5], [30.46, 1.5], [30.62, 0], [31.70, 0], [31.80, 1], [31.86, 2.5], [31.95, 0.5], [32.10, 0]]
+  - {year: 1991, today: true}
+
+# Lakes, lagoons and bays. Each has its outline in some years, changes evenly between them, and is gone with `area: none`.
+# `today: true` takes the water of OpenStreetMap inside `area`. A strip of beach stays between a lagoon and the sea, but not with `open: true`.
+waters:
+  - name: Abu Qir and Mareotis in the Bronze Age
+    shapes:
+      - {year: 6000 BCE, area: none}
+      - {year: 5450 BCE, area: [[30.14, 31.35], [30.18, 31.35], [30.17, 31.28], [30.12, 31.15], [30.04, 31.11], [29.97, 31.14], [29.98, 31.23]]}
+      - {year: 2500 BCE, area: [[29.51, 30.90], [29.84, 31.05], [30.02, 31.22], [30.10, 31.31], [30.13, 31.20], [30.23, 31.03], [30.24, 30.95], [30.14, 30.90], [29.96, 30.94], [29.82, 31.00]]}
+      - {year: 600 BCE, area: none}
+  # Ancient writers praise its wine, papyrus and fish. It dries to salt marsh in the Middle Ages, fills again from the 13th century and is dry in 1798.
+  # In 1801 British troops cut the bank at Abu Qir to let in the sea against the French in Alexandria.
+  - name: Lake Mareotis
+    shapes:
+      - {year: 1200 BCE, area: none}
+      - {year: 600 BCE, area: [[29.51, 30.90], [29.84, 31.05], [29.93, 31.14], [30.03, 31.17], [30.13, 31.13], [30.20, 31.03], [30.24, 30.96], [30.14, 30.92], [29.96, 30.96], [29.82, 31.01]]}
+      - {year: 200, area: [[29.45, 30.88], [29.84, 31.07], [29.93, 31.16], [30.05, 31.19], [30.15, 31.15], [30.18, 31.04], [30.28, 30.97], [30.17, 30.93], [29.98, 30.95], [29.82, 31.01]]}
+      - {year: 800, area: [[29.60, 30.95], [29.84, 31.06], [29.93, 31.15], [30.02, 31.16], [30.08, 31.10], [30.08, 31.02], [29.98, 31.01], [29.84, 31.03]]}
+      - {year: 1050, area: none}
+      - {year: 1250, area: none}
+      - {year: 1400, area: [[29.60, 30.95], [29.84, 31.06], [29.93, 31.15], [30.02, 31.16], [30.06, 31.10], [30.04, 31.04], [29.96, 31.04], [29.84, 31.03]]}
+      - {year: 1700, area: none}
+      - {year: 1800, area: none}
+      - {year: 1801, area: [[29.50, 30.92], [29.84, 31.07], [29.93, 31.16], [30.03, 31.17], [30.12, 31.10], [30.20, 30.99], [30.14, 30.95], [29.99, 30.99], [29.84, 31.03]]}
+      - {year: 1812, area: [[29.60, 30.96], [29.84, 31.06], [29.92, 31.14], [29.98, 31.13], [29.98, 31.07], [29.90, 31.06], [29.80, 31.02]]}
+      - {year: 1892, area: [[29.55, 30.94], [29.84, 31.07], [29.93, 31.16], [30.01, 31.16], [30.04, 31.08], [29.98, 31.03], [29.84, 31.02]]}
+      - {year: 1950, area: [[29.55, 30.94], [29.84, 31.07], [29.93, 31.16], [30.00, 31.15], [30.02, 31.08], [29.95, 31.04], [29.84, 31.02]]}
+      - {year: 1990, today: true, area: [[29.3, 30.80], [29.80, 31.03], [29.96, 31.21], [30.05, 31.20], [30.05, 31.02], [29.4, 30.80]]}
+  - name: Lagoon of Abu Qir
+    shapes:
+      - {year: 1200 BCE, area: none}
+      - {year: 600 BCE, area: [[30.13, 31.27], [30.17, 31.28], [30.28, 31.30], [30.36, 31.31], [30.42, 31.24], [30.38, 31.17], [30.25, 31.14], [30.17, 31.18]]}
+      - {year: 1, area: [[30.15, 31.29], [30.28, 31.32], [30.39, 31.34], [30.46, 31.26], [30.41, 31.15], [30.27, 31.12], [30.17, 31.18]]}
+      - {year: 800, area: [[29.98, 31.23], [30.06, 31.27], [30.12, 31.26], [30.30, 31.29], [30.38, 31.25], [30.30, 31.19], [30.12, 31.17], [30.00, 31.21]]}
+      - {year: 1600, area: [[29.97, 31.23], [30.05, 31.27], [30.10, 31.24], [30.10, 31.18], [30.00, 31.21]]}
+      - {year: 1887, area: [[29.97, 31.23], [30.05, 31.27], [30.10, 31.24], [30.10, 31.18], [30.00, 31.21]]}
+      - {year: 1888, area: none}     # pumped dry for fields
+  - name: Lake Idku
+    shapes:
+      - {year: 800, area: none}
+      - {year: 1600, area: [[30.15, 31.23], [30.22, 31.26], [30.40, 31.33], [30.39, 31.26], [30.30, 31.20]]}
+      - {year: 1920, area: [[30.15, 31.23], [30.22, 31.25], [30.36, 31.30], [30.36, 31.25], [30.29, 31.20]]}
+      - {year: 1990, area: [[30.15, 31.24], [30.22, 31.26], [30.31, 31.27], [30.30, 31.24], [30.22, 31.21]]}
+  # West of the Sebennitic mouth. The ancient Greeks call it the lake of Buto.
+  - name: Lake Burullus
+    shapes:
+      - {year: 6000 BCE, area: none}
+      - {year: 5450 BCE, area: [[30.51, 31.38], [30.82, 31.57], [31.00, 31.63], [31.02, 31.41], [30.60, 31.36]]}
+      - {year: 2500 BCE, area: [[30.71, 31.49], [30.98, 31.60], [31.03, 31.43], [30.82, 31.41]]}
+      - {year: 1, area: [[30.60, 31.39], [30.84, 31.52], [31.03, 31.59], [31.02, 31.36], [30.82, 31.28], [30.69, 31.36]]}
+      - {year: 800, area: [[30.55, 31.40], [30.84, 31.51], [31.06, 31.57], [31.10, 31.41], [31.02, 31.30], [30.78, 31.27], [30.62, 31.33]]}
+      - {year: 1800, area: [[30.53, 31.41], [30.84, 31.51], [31.00, 31.56], [31.18, 31.51], [31.10, 31.41], [31.04, 31.32], [30.77, 31.32], [30.63, 31.31]]}
+      - {year: 1910, area: [[30.53, 31.41], [30.84, 31.51], [31.00, 31.56], [31.16, 31.51], [31.08, 31.42], [31.00, 31.36], [30.77, 31.34], [30.63, 31.33]]}
+      - {year: 1980, today: true, area: [[30.50, 31.36], [30.55, 31.47], [31.00, 31.59], [31.12, 31.59], [31.10, 31.42], [30.60, 31.34]]}
+  - name: Lagoon between the Sebennitic and Mendesian mouths
+    shapes:
+      - {year: 6000 BCE, area: none}
+      - {year: 5450 BCE, area: [[31.17, 31.49], [31.36, 31.44], [31.48, 31.33], [31.58, 31.17], [31.49, 31.07], [31.17, 31.28]]}
+      - {year: 2500 BCE, area: [[31.14, 31.46], [31.40, 31.42], [31.66, 31.17], [31.57, 31.08], [31.15, 31.26]]}
+      - {year: 1, area: [[31.15, 31.50], [31.54, 31.43], [31.70, 31.39], [31.62, 31.27], [31.46, 31.21], [31.15, 31.34]]}
+      - {year: 900, area: none}
+  # Marsh and fields with some open water in antiquity. By the 9th century a wide lake, with the island town of Tinnis in it.
+  # Four fifths of what there was around 1900 have been drained or turned into fish ponds.
+  - name: Lake Manzala
+    shapes:
+      - {year: 1500 BCE, area: none}
+      - {year: 25 BCE, area: [[31.90, 31.33], [32.05, 31.29], [32.10, 31.22], [31.98, 31.18], [31.88, 31.24]]}
+      - {year: 400, area: [[31.86, 31.35], [32.05, 31.31], [32.18, 31.23], [32.10, 31.14], [31.95, 31.16], [31.83, 31.25]]}
+      - {year: 850, area: [[31.78, 31.38], [31.90, 31.41], [32.06, 31.35], [32.36, 31.18], [32.33, 31.00], [32.25, 30.99], [32.06, 31.08], [31.95, 31.16], [31.75, 31.24]]}
+      - {year: 1800, area: [[31.79, 31.40], [31.88, 31.45], [32.06, 31.36], [32.30, 31.25], [32.42, 31.18], [32.35, 30.95], [32.29, 30.95], [32.06, 31.10], [31.95, 31.15], [31.73, 31.24]]}
+      - {year: 1868, area: [[31.79, 31.40], [31.88, 31.45], [32.06, 31.36], [32.30, 31.25], [32.42, 31.18], [32.35, 30.95], [32.29, 30.95], [32.06, 31.10], [31.95, 31.15], [31.73, 31.24]]}
+      - {year: 1920, area: [[31.79, 31.40], [31.88, 31.45], [32.06, 31.36], [32.27, 31.25], [32.28, 31.02], [32.06, 31.11], [31.95, 31.16], [31.76, 31.24]]}
+      - {year: 1990, today: true, area: [[31.74, 31.22], [31.74, 31.42], [31.86, 31.51], [32.02, 31.42], [32.34, 31.23], [32.34, 31.12], [32.10, 31.12], [31.90, 31.14]]}
+  - name: Eastern lagoons
+    shapes:
+      - {year: 5450 BCE, area: none}
+      - {year: 2500 BCE, area: [[31.78, 31.10], [32.00, 31.04], [32.17, 31.00], [32.11, 30.92], [31.67, 31.04]]}
+      - {year: 700 BCE, area: none}
+  # The salt pans and ponds east of the canal, which it cut off from Lake Manzala.
+  - name: Lagoon of Pelusium
+    shapes:
+      - {year: 1200 BCE, area: none}
+      - {year: 1, area: [[32.24, 31.16], [32.34, 31.12], [32.62, 31.02], [32.62, 30.95], [32.37, 30.93], [32.22, 31.01]]}
+      - {year: 850, area: [[32.33, 31.17], [32.45, 31.09], [32.58, 31.02], [32.55, 30.96], [32.37, 30.95], [32.31, 31.01]]}
+      - {year: 1500, area: none}
+  - name: The ponds east of the canal
+    shapes:
+      - {year: 1868, area: none}
+      - {year: 1900, area: [[32.36, 31.20], [32.42, 31.18], [32.52, 31.09], [32.48, 31.03], [32.36, 31.06]]}
+      - {year: 1990, today: true, area: [[32.34, 31.22], [32.44, 31.20], [32.60, 31.08], [32.50, 31.03], [32.34, 31.05]]}
+  # The Serbonian bog of the ancients, which water came to and left.
+  - name: Lake Bardawil
+    shapes:
+      - {year: 3000 BCE, area: none}
+      - {year: 1000 BCE, area: [[32.72, 31.05], [32.90, 31.08], [33.08, 31.20], [33.20, 31.20], [33.42, 31.13], [33.36, 31.10], [33.20, 31.06], [33.12, 31.04], [33.05, 31.09], [32.90, 31.07]]}
+      - {year: 1800, area: [[32.72, 31.05], [32.90, 31.08], [33.08, 31.20], [33.20, 31.20], [33.42, 31.13], [33.36, 31.10], [33.20, 31.06], [33.12, 31.04], [33.05, 31.09], [32.90, 31.07]]}
+      - {year: 1950, area: [[32.72, 31.05], [32.90, 31.08], [33.08, 31.20], [33.20, 31.20], [33.42, 31.13], [33.36, 31.10], [33.20, 31.06], [33.12, 31.04], [33.05, 31.09], [32.90, 31.07]]}
+  # Sweet while the canal of the pharaohs brings the Nile, and a dry basin of salt after the canal closes in 767, until
+  # the Suez Canal lets the sea in from March 1869.
+  - name: Bitter Lakes
+    shapes:
+      - {year: 2000 BCE, area: none}
+      - {year: 500 BCE, today: true, area: [[32.28, 30.24], [32.28, 30.44], [32.42, 30.44], [32.60, 30.26], [32.60, 30.17], [32.48, 30.17]]}
+      - {year: 700, today: true, area: [[32.28, 30.24], [32.28, 30.44], [32.42, 30.44], [32.60, 30.26], [32.60, 30.17], [32.48, 30.17]]}
+      - {year: 850, area: none}
+      - {year: 1868, area: none}
+      - {year: 1869, today: true, area: [[32.28, 30.24], [32.28, 30.44], [32.42, 30.44], [32.60, 30.26], [32.60, 30.17], [32.48, 30.17]]}
+  - name: Lake Timsah
+    shapes:
+      - {year: 1861, area: none}
+      - {year: 1862, today: true, area: [[32.24, 30.54], [32.24, 30.60], [32.33, 30.60], [32.33, 30.54]]}
+  # Small lakes of salt and soda, fed by ground water. The sea never reached the valley, which lies 24 metres below it.
+  - name: Lakes of the Wadi el-Natrun
+    small: true
+    shapes:
+      - {year: 8000 BCE, area: none}
+      - {year: 6500 BCE, today: true, area: [[30.10, 30.40], [30.12, 30.50], [30.25, 30.48], [30.45, 30.36], [30.40, 30.30]]}
+
+# Lakes that fill a hollow of the ground up to a level, in metres above the sea of today.
+levels:
+  # The Nile fills the hollow of the Faiyum by a side arm. The kings of the Middle Kingdom regulate it, the first
+  # Ptolemies hold the water back to win fields, and what is left has shrunk ever since.
+  - name: Lake Moeris
+    area: [[30.15, 29.36], [30.15, 29.70], [31.12, 29.72], [31.14, 29.42], [31.05, 29.34], [30.93, 29.22], [30.93, 29.02], [30.575, 29.02], [30.575, 29.28], [30.50, 29.34]]
+    levels: [[9500 BCE, none], [8000 BCE, 12], [7000 BCE, 18], [6200 BCE, 12], [5000 BCE, 17], [3500 BCE, 14], [2500 BCE, 12], [1850 BCE, 18], [450 BCE, 16], [280 BCE, 14], [240 BCE, 0], [100, -10], [600, -25], [1000, -35], [1900, -43], [1950, today]]
+  - name: Lakes of the Wadi el-Rayan
+    area: [[30.25, 29.02], [30.25, 29.32], [30.56, 29.32], [30.56, 29.02]]
+    levels: [[1972, none], [1980, today]]    # drained water of the Faiyum, led there since 1973
+
+# The arms of the river, from the parting to the sea. Each is cut where water of its time begins.
+rivers:
+  - name: Nile
+    natural_earth: Nile        # its course south of the delta, from the older map
+    periods: [[20000 BCE, 3000 BCE]]
+  - name: Nile
+    lines: [[[31.2365, 30.1241], [31.21, 30.140], [31.17, 30.150], [31.1419, 30.1712]]]
+    periods: [[2500 BCE, now]]
+  - name: Channels of the ice age
+    lines:
+      - [[31.24, 30.12], [31.05, 30.35], [30.70, 30.60], [30.40, 30.75], [30.25, 31.20], [30.10, 31.75]]
+      - [[31.05, 30.35], [30.80, 30.65], [30.60, 31.00], [30.45, 31.40], [30.33, 31.80], [30.30, 31.98]]
+      - [[31.24, 30.12], [31.05, 30.55], [30.86, 30.80], [30.90, 31.20], [30.80, 31.60], [30.78, 32.00]]
+      - [[31.24, 30.12], [31.16, 30.45], [31.10, 30.75], [31.22, 31.20], [31.34, 31.75], [31.36, 32.10]]
+      - [[31.24, 30.12], [31.38, 30.45], [31.41, 30.75], [31.62, 31.20], [31.78, 31.75], [31.80, 32.05]]
+      - [[31.38, 30.45], [31.60, 30.62], [31.82, 30.80], [31.95, 31.20], [32.10, 31.70], [32.14, 32.00]]
+      - [[31.95, 31.20], [32.30, 31.50], [32.55, 31.75], [32.62, 31.85]]
+    periods: [[20000 BCE, 7501 BCE]]
+  - name: Western arm of the early Holocene
+    lines: [[[31.24, 30.12], [30.95, 30.32], [30.55, 30.60], [30.38, 30.80], [30.38, 31.00], [30.42, 31.32], [30.45, 31.45]]]
+    periods: [[7500 BCE, 5451 BCE]]
+  - name: Middle arm of the early Holocene
+    lines: [[[31.24, 30.12], [31.05, 30.35], [30.80, 30.60], [30.68, 30.88], [30.75, 31.10], [30.87, 31.42], [30.90, 31.60]]]
+    periods: [[7500 BCE, 5451 BCE]]
+  - name: Eastern arm of the early Holocene
+    lines: [[[31.24, 30.12], [31.36, 30.40], [31.45, 30.72], [31.47, 31.00], [31.60, 31.18], [31.70, 31.30]]]
+    periods: [[7500 BCE, 5451 BCE]]
+  # The westernmost and one of the largest arms of antiquity. The ports of Naukratis, Canopus and Herakleion lie on it.
+  - name: Canopic arm
+    lines: [[[31.24, 30.12], [31.13, 30.16], [30.95, 30.30], [30.84, 30.44], [30.76, 30.62], [30.69, 30.72], [30.59, 30.90], [30.48, 30.99], [30.34, 31.06], [30.24, 31.12], [30.15, 31.18], [30.12, 31.31], [30.12, 31.40]]]
+    periods: [[5450 BCE, 900]]
+  # Herodotus says that people dug it. It takes over the water of its neighbours between 500 and 1000.
+  - name: Rosetta arm
+    openstreetmap: [Rosetta Branch]
+    periods: [[600 BCE, now]]
+  - name: Sebennitic arm
+    lines: [[[31.24, 30.12], [31.15, 30.35], [31.13, 30.55], [31.11, 30.72], [31.12, 30.88], [31.18, 30.97], [31.09, 31.06], [31.12, 31.24], [31.09, 31.42], [31.11, 31.64], [31.12, 31.85]]]
+    periods: [[5450 BCE, 1000]]
+  - name: Saitic arm
+    lines: [[[31.13, 30.45], [31.05, 30.50], [30.82, 30.71], [30.83, 30.85], [30.82, 31.01], [30.79, 31.25], [30.85, 31.45]]]
+    periods: [[3500 BCE, 100]]
+  - name: Damietta arm
+    openstreetmap: [فرع دمياط]      # its name there is in Arabic only
+    periods: [[2500 BCE, now]]
+  - name: Mendesian arm
+    lines: [[[31.14, 30.46], [31.20, 30.54], [31.28, 30.60], [31.43, 30.71], [31.49, 30.91], [31.52, 30.96], [31.58, 31.04], [31.73, 31.15], [31.90, 31.38], [31.94, 31.48]]]
+    periods: [[5450 BCE, 700]]
+  - name: Tanitic arm
+    lines: [[[31.24, 30.12], [31.35, 30.35], [31.45, 30.50], [31.60, 30.62], [31.75, 30.72], [31.85, 30.90], [31.88, 30.98], [32.00, 31.05], [32.17, 31.14], [32.34, 31.26]]]
+    periods: [[1200 BCE, 1200]]
+  # The way into Egypt from the east, with the fortress of Pelusium at its mouth.
+  - name: Pelusiac arm
+    lines: [[[31.24, 30.12], [31.35, 30.35], [31.51, 30.57], [31.70, 30.68], [31.80, 30.73], [31.83, 30.79], [32.03, 30.82], [32.17, 30.86], [32.37, 30.94], [32.54, 31.04], [32.57, 31.15]]]
+    periods: [[5450 BCE, 850]]
+  # From the Nile by the Wadi Tumilat and the Bitter Lakes to the Red Sea. How long it was open each time is not known.
+  - name: Canal of the Pharaohs
+    lines: [[[31.51, 30.57], [31.72, 30.55], [31.95, 30.55], [32.10, 30.55], [32.27, 30.57], [32.33, 30.42]], [[32.55, 30.19], [32.55, 30.10], [32.55, 29.97]]]
+    periods: [[500 BCE, 300 BCE], [270 BCE, 30 BCE], [110, 400], [642, 767]]

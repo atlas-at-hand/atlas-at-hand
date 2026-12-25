@@ -25,6 +25,8 @@ routes:
         stops: [chang-an, [103.8, 36.06], dunhuang]       # ids of places, or points the way passes
 ```
 
+A leg by `river` may take `arm: Canopic arm` in place of `stops`. It then follows that river of `content/shores/`, for deltas whose arms moved.
+
 ## Rules
 
 - **Dates** are strings with an era before year 1 (`130 BCE`) and plain numbers after it (`760`). A leg shows for as long as it was used, not until the state that built it fell. When use stopped and began again, give several periods. Where no source gives a year, estimate it, and let the note say so.

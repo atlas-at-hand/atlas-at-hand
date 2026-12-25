@@ -15,6 +15,7 @@ import { groundOf, type Step, type War } from '../wars/wars';
 import { type Catalogue, dataUrl, type VectorSet } from './catalogue';
 import { json, useFile } from './files';
 import { covers } from './roads';
+import { isShores } from './shores';
 
 /** What the map shows: a year as it stood at its end, or a step of a war as it stood after a border change. */
 export interface Moment {
@@ -34,7 +35,7 @@ export const EARLY_PEOPLES = 'early-peoples';
 
 /** The vector sets of the layers that are on. They share one index, but for that of the early peoples. */
 export function activeVectors(catalogue: Catalogue | null, layers: readonly LayerId[]): VectorSet[] {
-  return (catalogue?.vectors ?? []).filter((set) => !APART.includes(set.layer) && layers.includes(set.layer));
+  return (catalogue?.vectors ?? []).filter((set) => !APART.includes(set.layer) && !isShores(set) && layers.includes(set.layer));
 }
 
 /** The release's timeline, loaded when a date needs it. The sets of a release share one. */

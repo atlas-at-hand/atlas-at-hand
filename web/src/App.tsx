@@ -20,6 +20,7 @@ import { useObservations } from './data/observations';
 import { activeVectors, EARLY_PEOPLES, type Moment, useNames, useNameScene, usePeoples, usePolities, useRegionScene, useTimeline } from './data/vectors';
 import { useFile, useFiles } from './data/files';
 import { covers, roadsOf, useRoads, useRoadScenes, useRoutes } from './data/roads';
+import { useShores, useShoreScene, useWithRivers } from './data/shores';
 import { type Battlefield, cameraFor, loadField, loadHappening, openField, useHappenings } from './data/happenings';
 import { isOfWars, loadStep, showsPage, useMoment, useStory } from './data/wars';
 import { Player } from './happenings/player';
@@ -230,10 +231,13 @@ export function App() {
   const routeNumber = routes?.findIndex(({ id }) => id === routeId) ?? -1;
   const route = routes?.[routeNumber] ?? null;
   const routeFocus = route && routeNumber;
-  const roads = useRoadScenes(state.release, roadSets, roadIndexes, state.year, routeFocus);
-  const compareRoads = useRoadScenes(state.release, roadSets, roadIndexes, state.compareYear, routeFocus);
+  const { shores, loading: shoresLoading } = useShores(state.release, catalogue, failed);
+  const [shoreScene, compareShores] = [useShoreScene(state.release, shores, state.year), useShoreScene(state.release, shores, state.compareYear)];
+  const watered = state.layers.includes('inland_water');
+  const roads = useWithRivers(state.release, shores, state.year, watered, useRoadScenes(state.release, roadSets, roadIndexes, state.year, routeFocus));
+  const compareRoads = useWithRivers(state.release, shores, state.compareYear, watered, useRoadScenes(state.release, roadSets, roadIndexes, state.compareYear, routeFocus));
   const indexesOf = (layer: LayerId) => roadIndexes.filter((index, i) => index !== null && roadSets[i]!.layer === layer).map((index) => index!);
-  const listed = useMemo(() => [...vectors, ...roadSets], [vectors, roadSets]);
+  const listed = useMemo(() => [...vectors, ...(shores && watered ? [shores.set] : []), ...roadSets], [vectors, shores, watered, roadSets]);
   const [marker, setMarker] = useState<number | null>(null);
   useEffect(() => setMarker(null), [step]);
 
@@ -402,11 +406,12 @@ export function App() {
         layers={second ? compareLayers : layers}
         regions={scene}
         roads={second ? compareRoads : roads}
+        shores={second ? compareShores : shoreScene}
         // Close to a battlefield its own names count, and the state's would lie right over them.
         names={battlefield && state.camera.height < MIN_VIEW_HEIGHT ? null : second ? compareNames : mapNames}
         cityNames={second ? comparedNames : named}
         city={nearestSet ? { id: nearestSet.id, url: dataUrl(state.release, nearestSet.index), year: second ? year : cityYear, landmark } : null}
-        waiting={status === 'loading' || ((loading || roadsLoading || (story !== null && !onPage && war === null) || (played !== null && happening === null)) && vectorError === null)}
+        waiting={status === 'loading' || ((loading || roadsLoading || shoresLoading || (story !== null && !onPage && war === null) || (played !== null && happening === null)) && vectorError === null)}
         link={link}
         onCameraChange={store.setCamera}
         marker={state.inspect}
@@ -543,6 +548,7 @@ export function App() {
           active={active}
           compare={compareActive}
           compareYear={state.compareYear}
+          shores={watered ? shores : null}
           observations={observations}
           reconstructionId={reconstructionId}
           timeline={state.layers.includes('states') ? timeline : null}
