@@ -213,9 +213,17 @@ function LegLines({ leg: { name, way, certainty, first, last }, route, onRoute }
   );
 }
 
-function RoadLines({ road: { name, main, certainty, road, start, end, works, first, last, replaced } }: { road: Road }) {
+function RoadLines({ road: { name, main, certainty, road, start, end, works, first, last, replaced, modern } }: { road: Road }) {
   const date = (year: number | null) => (year === null ? t('roadUndated') : formatYear(year, locale, eraLabels));
   const dates = { start: date(first), end: date(last) };
+  if (modern) {
+    return (
+      <>
+        <p className="value">{t(`modernRoad.${modern.kind}`)}</p>
+        <p className="meta">{t(`modernRoad.${modern.dated}`, dates)}</p>
+      </>
+    );
+  }
   return (
     <>
       <p className="value">{name || t('roadNameless')}</p>

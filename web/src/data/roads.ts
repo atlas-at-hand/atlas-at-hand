@@ -2,7 +2,7 @@
 
 import { useMemo } from 'react';
 import type { RoadScene } from '../gl/roadLayer';
-import { type Leg, legsAround, type NearLeg, type NearRoad, type Road, type RoadIndex, roadsAround, type Route, touches } from '../roads/roads';
+import { type Leg, legsAround, type NearLeg, type ModernRoad, type NearRoad, type Road, type RoadIndex, roadsAround, type Route, touches } from '../roads/roads';
 import { type Catalogue, dataUrl, type VectorSet } from './catalogue';
 import { useFile, useFiles } from './files';
 import type { LayerId } from '../state/mapState';
@@ -63,7 +63,7 @@ function useNear<Row>(release: string, indexes: readonly RoadIndex[], point: At,
 
 /** The roads near a point in a year, the nearest first. Null while they load. */
 export function useRoadsHere(release: string, indexes: readonly RoadIndex[], point: At, year: number, onError: (error: unknown) => void): Road[] | null {
-  const near = useNear<NearRoad>(release, indexes, point, ROADS_KM, onError);
+  const near = useNear<NearRoad | ModernRoad>(release, indexes, point, ROADS_KM, onError);
   return useMemo(
     () => (near && point ? near.flatMap(({ parts, rows }) => roadsAround(rows, parts, point, year, ROADS_KM)).sort((a, b) => a.km - b.km) : null),
     [near, point, year],

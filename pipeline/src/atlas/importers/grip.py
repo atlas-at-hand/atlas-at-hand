@@ -1,4 +1,4 @@
-"""GRIP4, the roads of today in one harmonised set (Meijer et al. 2018), for the three regions that hold the Roman Empire.
+"""GRIP4, the roads of today in one harmonised set (Meijer et al. 2018), for the whole world.
 
 One zipped shapefile per region. `read_roads` reads the lines and their type as delivered. Quirks are in
 .claude/skills/source-import/SKILL.md.
@@ -20,12 +20,18 @@ from atlas.fetch import Download
 SOURCE_ID = "grip4-2018"
 
 _ZENODO = "https://zenodo.org/api/records/6420961/files/{}/content"
-# Africa, Europe, and the Middle East with Central Asia.
+# North America, Central and South America, Africa, Europe, the Middle East with Central Asia, South and East Asia, and Oceania.
 FILES = {
+    "GRIP4_Region1_vector_shp.zip": "24680b88e7f58b973b267ecbc8a02618",
+    "GRIP4_Region2_vector_shp.zip": "02b7eab418d81c141c37d7d619c58b51",
     "GRIP4_Region3_vector_shp.zip": "7c0c8786a442d26c389865c17acf79b8",
     "GRIP4_Region4_vector_shp.zip": "b8789bef5948390fbc29f2865c3d3592",
     "GRIP4_Region5_vector_shp.zip": "b5b24101119a53d971835fcb87a79ae2",
+    "GRIP4_Region6_vector_shp.zip": "e2f3ec7515284cdc8b812a6a7e76e089",
+    "GRIP4_Region7_vector_shp.zip": "25e1603fbd505bc6eb06059b2237e670",
 }
+# Africa, Europe, and the Middle East with Central Asia, which hold the Roman Empire and northern Europe.
+OLD_WORLD = ("Region3", "Region4", "Region5")
 DOWNLOADS = [Download(name, _ZENODO.format(name), md5) for name, md5 in FILES.items()]
 
 # GP_RTP: 1 highways, 2 primary, 3 secondary, 4 tertiary and 5 local roads.

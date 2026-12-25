@@ -10,6 +10,8 @@ export interface RoadIndex {
   parts: { far: number; near: number };
   /** West, south, east and north of the roads in it, and the file with them close up. */
   boxes: { box: Box; path: string }[];
+  /** So many roads that only the largest show from afar. */
+  dense?: true;
   /** The file that tells of the trade routes, where these are any. */
   routes?: string;
 }
@@ -23,6 +25,13 @@ export type NearRoad = readonly [
   ...Drawn, name: string, road: string | null, start: number | null, end: number | null, works: string | null,
   replaced: 0 | 1,
 ];
+
+/** A road of today: how its year is known stands where older ones have their name, and then what kind of road it is. */
+export type ModernRoad = readonly [...Drawn, dated: 0 | 1 | 2, kind: 1 | 2 | 3];
+/** In the order of the pipeline's ESTIMATED, REPLACED and KNOWN: a guess, the end of the old road under it, or a source. */
+const DATED = ['guessed', 'replaced', 'known'] as const;
+/** In the order of HIGHWAY, PRIMARY and SECONDARY in pipeline/src/atlas/derivations/modern_roads.py, which begin at 1. */
+const MODERN = ['highway', 'primary', 'secondary'] as const;
 
 /** A stretch of a trade route, by the route's number in the file of routes. */
 export type NearLeg = readonly [...Drawn, route: number, name: string | null, way: LegWay];
@@ -124,6 +133,8 @@ export interface Road {
   last: number;
   /** Whether a modern road took its place then, as far as the atlas can tell. */
   replaced: boolean;
+  /** What kind of road of today it is, and how the year is known in which it was built. Null for older roads. */
+  modern: { kind: (typeof MODERN)[number]; dated: (typeof DATED)[number] } | null;
   km: number;
 }
 
@@ -145,12 +156,20 @@ function away(line: readonly number[], parts: number, { lat, lon }: { lat: numbe
 }
 
 /** The roads that show in a year within some kilometres of a place, the nearest first. */
-export function roadsAround(roads: readonly NearRoad[], parts: number, place: { lat: number; lon: number }, year: number, km: number): Road[] {
+export function roadsAround(roads: readonly (NearRoad | ModernRoad)[], parts: number, place: { lat: number; lon: number }, year: number, km: number): Road[] {
   const found: Road[] = [];
-  for (const [look, first, last, line, name, road, start, end, works, replaced] of roads) {
+  for (const row of roads) {
+    const [look, first, last, line] = row;
     if (year < first || year > last) continue;
     const nearest = away(line, parts, place);
-    if (nearest <= km) found.push({ name, main: isMain(look), certainty: certaintyOf(look), road, start, end, works, first, last, replaced: replaced === 1, km: nearest });
+    if (nearest > km) continue;
+    const shared = { main: isMain(look), certainty: certaintyOf(look), first, last, km: nearest };
+    if (row.length === 6) {
+      found.push({ ...shared, name: '', road: null, start: null, end: null, works: null, replaced: false, modern: { kind: MODERN[row[5] - 1]!, dated: DATED[row[4]] } });
+      continue;
+    }
+    const [, , , , name, road, start, end, works, replaced] = row;
+    found.push({ ...shared, name, road, start, end, works, replaced: replaced === 1, modern: null });
   }
   return found.sort((a, b) => a.km - b.km);
 }

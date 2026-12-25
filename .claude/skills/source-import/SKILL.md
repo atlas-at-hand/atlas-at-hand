@@ -93,9 +93,18 @@ PaleoMIST 1.0 replaced it on 2026-12-17 because it has no licence. Its review st
 
 ### grip4-2018
 
-- The atlas reads three of the seven regions: 3 (Africa), 4 (Europe) and 5 (Middle East and Central Asia). It uses them only to see which Roman roads a road of today still follows.
+- `atlas.derivations.modern_roads` draws classes 1 to 3 of all seven regions and gives each stretch a year. `road_use.py` reads only the regions of `grip.OLD_WORLD`, to see which old roads a road of today still follows.
+- It has no dates. Its roads are those of about 1997 to 2015, by country, so what was built later is missing.
+- In many countries, such as Brazil, Mexico and Japan, side roads end on a road that has no point there, or a few metres before it. Join them first (`with_junctions` in `modern_roads.py`), or the network falls apart. In Brazil a quarter of it did.
 - Europe's shapefile is larger than 2 GB once unpacked, so `atlas.importers.grip` reads it in chunks from a temporary file. Countries are numbers of ISO 3166, and Serbia and Montenegro may still be 891.
 - Class 5 (local roads) is dense in some countries and nearly absent in others, so it is left out of comparisons between countries.
+
+### openhistoricalmap-roads-2026
+
+- A start says that there was a road by then, not that it was built then. Peaks in 1925 and 1926 are the numbering of the U.S. Highways, and round years are often those of an old map.
+- Overpass answers 200 even when a query runs out of time, and says so in `remark` at the end, so `atlas.importers.ohm_roads` checks that. Ask for one class of road at a time.
+- Coverage is very uneven: dense in the United States, Europe and South Africa, and nearly nothing in South America, the Middle East and most of Africa.
+- Some roads name a licence of their own in the tag `license`. The importer leaves out those that forbid commercial use or ask for permission.
 
 ### viabundus-2.1
 

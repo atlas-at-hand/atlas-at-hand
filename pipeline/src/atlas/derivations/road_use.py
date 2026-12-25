@@ -191,6 +191,8 @@ def use(segments: Sequence[Segment], data_dir: Path) -> dict[int, Use]:
     at, way, kind, some, country = [], [], [], [], []
     lock = load_lock(SOURCES_DIR, grip.SOURCE_ID)
     for file in lock.files:
+        if not any(region in file.name for region in grip.OLD_WORLD):
+            continue
         for roads in grip.read_roads(raw_path(data_dir, file.sha256)):
             # A few roads have no country.
             placed = np.flatnonzero(roads.country)[::10]
