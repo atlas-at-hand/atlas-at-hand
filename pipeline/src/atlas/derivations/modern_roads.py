@@ -354,6 +354,8 @@ LOOKS = {HIGHWAY: 0, PRIMARY: 2, SECONDARY: 1}
 STILL = 9999
 # Shorter ends of roads are ramps and links that nobody would see.
 SHORTEST_KM = 0.3
+# Ends shorter than this are about a pixel where the far file still shows, and they are 40% of it.
+FAR_SHORTEST_KM = 1.0
 # Where a stretch has its year from.
 ESTIMATED, REPLACED, KNOWN = 0, 1, 2
 
@@ -512,7 +514,9 @@ def write(boxes: dict[tuple[int, int], list[Row]], folder: Path) -> tuple[int, i
         })
         near = [[LOOKS[kind], year, STILL, packed(line.coords, NEAR), how] for kind, year, how, line in inside]
         near = [row for row in near if len(row[3]) > 2]
-        small = [[LOOKS[kind], year, STILL, packed(line.coords, FAR)] for kind, year, _, line in inside if kind != SECONDARY]
+        km = whole_lengths([shapely.get_coordinates(row[3]) for row in inside])
+        small = [[LOOKS[kind], year, STILL, packed(line.coords, FAR)]
+                 for (kind, year, _, line), far_enough in zip(inside, km >= FAR_SHORTEST_KM) if kind != SECONDARY and far_enough]
         write_json(folder / "near" / f"{name}.json", near)
         far.append([row for row in small if len(row[3]) > 2])
         count, first = count + len(near), min([first, *(row[1] for row in near)])

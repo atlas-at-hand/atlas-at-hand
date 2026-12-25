@@ -74,14 +74,15 @@ def test_known_dates_pull_only_near_roads_of_their_own_group():
 
 
 def test_files_hold_the_roads_of_each_box_with_how_their_year_is_known(tmp_path):
-    found = Dated([road(1, 1.2), road(1.2, 1.4), road(1, 1.4, 51), road(8, 8.4)], np.array([PRIMARY, PRIMARY, SECONDARY, HIGHWAY]),
-                  np.array([1850, 1850, 1870, 1960]), np.array([KNOWN, KNOWN, 0, 0]))
-    assert modern.write(modern.rows(found), tmp_path / "modern") == (3, 1850)
+    found = Dated([road(1, 1.2), road(1.2, 1.4), road(1, 1.4, 51), road(8, 8.4), road(9, 9.008)], np.array([PRIMARY, PRIMARY, SECONDARY, HIGHWAY, HIGHWAY]),
+                  np.array([1850, 1850, 1870, 1960, 1970]), np.array([KNOWN, KNOWN, 0, 0, 0]))
+    assert modern.write(modern.rows(found), tmp_path / "modern") == (4, 1850)
     index = json.loads((tmp_path / "modern" / "index.json").read_text())
     assert index["dense"] and [entry["path"] for entry in index["boxes"]] == ["modern/near/0_50.json", "modern/near/5_50.json"]
     near = json.loads((tmp_path / "modern" / "near" / "0_50.json").read_text())
     # Neighbours with one year are one road again, and the larger road comes last, on top.
     assert [(row[:3], row[4]) for row in near] == [([1, 1870, STILL], 0), ([2, 1850, STILL], KNOWN)]
+    # From afar, secondary roads and very short ones are left out.
     far = json.loads((tmp_path / "modern" / "far.json").read_text())
     assert [[row[0] for row in box] for box in far] == [[2], [0]]
 
