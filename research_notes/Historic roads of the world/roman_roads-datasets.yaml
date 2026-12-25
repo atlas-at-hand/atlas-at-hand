@@ -1,0 +1,315 @@
+# Datasets on the roads of the Roman Empire and what became of them. BCE years are negative as written (-312 is 312 BCE).
+# Ordered by use for the question: when was each road built, and when was it given up?
+# years is null where the page that was read gives no years.
+- name: Itiner-e, live site and nightly export
+  what: Lines of the Roman roads, 14,769 segments, with certainty class, bibliography and, for a few, dates or the name of a magistrate or emperor
+  area: The Roman Empire at its greatest extent, about 150 CE
+  years: [-312, 400]
+  dates_per_road: some
+  form: vector lines (ndjson)
+  url: https://itiner-e.org/
+  licence: CC BY 4.0
+  licence_url: https://itiner-e.org/about
+  size: not stated
+  opened: yes
+  note: >-
+    Counted in the export of 2026-12-20 - 298,938 km of roads, 7,910 km with lowerDate, 2,814 km with upperDate and 58,347 km with
+    constructionPeriod. The last mostly names the earliest dated milestone, so it says by when a road existed. A date of 0 means unknown.
+    Some values are impossible or are clearly repairs. The authors say that growth and change over time cannot be shown from it.
+- name: Itiner-e static version 2024 (Zenodo 17122148)
+  what: The same roads as published with the article of 2025, with field description and bibliography
+  area: The Roman Empire at its greatest extent, about 150 CE
+  years: [-312, 400]
+  dates_per_road: some
+  form: vector lines (GeoPackage, shapefile, GeoJSON)
+  url: https://zenodo.org/records/17122148
+  licence: not stated (on Zenodo; the site itself says CC BY 4.0)
+  licence_url: https://itiner-e.org/about
+  size: GeoPackage 33.6 MB, GeoJSON 78.1 MB, shapefile 138.0 MB
+  opened: yes
+  note: Unknown dates are 9999 here, not 0. Good for a fixed version to cite. The licence should be confirmed with the authors or from the article.
+- name: How Roman is your road? Data and code (Zenodo 23673516)
+  what: Itiner-e's roads of Great Britain laid over today's A-roads, with corrected coordinates
+  area: Great Britain
+  years: [2026, 2026]
+  dates_per_road: no
+  form: vector lines (GeoJSON)
+  url: https://zenodo.org/records/23673516
+  licence: CC BY 4.0
+  licence_url: https://zenodo.org/records/23673516
+  size: Itiner-e subset 0.7 MB
+  opened: yes
+  note: >-
+    States that Itiner-e's lines in Britain lie about 100 m east of the modern roads known to follow them, and that reading them as OSGB36 (EPSG 4277)
+    takes the offset away (median gap on the A429 from 106 m to 8 m). Worth checking in the atlas. 20 % of the 11,578 km lie under an A-road today.
+    By one independent author, not peer reviewed.
+- name: The Gough Map roads of England, GIS (ADS, doi 10.5284/1124312)
+  what: The red lines of the Gough Map traced on real roads, each segment marked Roman, early medieval, after 1086 or early modern
+  area: England and Wales
+  years: [1400, 1400]
+  dates_per_road: yes
+  form: vector lines (three GIS archives)
+  url: https://archaeologydataservice.ac.uk/archives/collections/view/1007268/
+  licence: Creative Commons Attribution 4.0 International License
+  licence_url: https://archaeologydataservice.ac.uk/archives/collections/view/1007268/
+  size: not stated
+  opened: yes
+  note: The best open data on which Roman roads of England were still in use about 1400 (1,611.7 km). A road missing from it is not proved unused. The article is Oksanen and Brookes 2025.
+- name: The Afterlife of Roman Roads in England, PAS medieval coins and R code (Zenodo 15272359)
+  what: Findspots of medieval coins used to test which roads were in use
+  area: England and Wales
+  years: [600, 1544]
+  dates_per_road: no
+  form: points (CSV)
+  url: https://zenodo.org/records/15272359
+  licence: CC BY 4.0
+  licence_url: https://zenodo.org/records/15272359
+  size: 3.3 MB
+  opened: yes
+  note: Evidence for use, not roads.
+- name: Geospatial data for the Medieval road system in the Levant (Bilād al-Šām)
+  what: Roads and sites of four periods - 650-950, 950-1250, 1250-1350 and 1350-1517
+  area: Syria, Lebanon, Israel, Palestine, Jordan
+  years: [650, 1517]
+  dates_per_road: yes
+  form: vector lines and points (shapefile, GeoJSON)
+  url: https://zenodo.org/records/21904951
+  licence: CC BY 4.0
+  licence_url: https://zenodo.org/records/21904951
+  size: not stated in full; site files about 0.1 MB each
+  opened: yes
+  note: >-
+    One network per period (11,500 to 12,300 km each), so the period is the date. By an author of Itiner-e, described in JOAD 14 (doi 10.5334/joad.231).
+    Laid over Itiner-e it shows which Roman roads were in use after 650. It gives no such comparison itself.
+- name: Roman road system in Portugal (Zenodo 10552608)
+  what: Roman roads after Soutinho
+  area: Portugal
+  years: null
+  dates_per_road: no
+  form: vector lines (GeoPackage)
+  url: https://zenodo.org/records/10552608
+  licence: CC BY 4.0
+  licence_url: https://zenodo.org/records/10552608
+  size: 2.6 MB
+  opened: yes
+  note: The site viasromanas.pt describes each milestone with its emperor.
+- name: Roman roads from Hispania (Zenodo 14254118)
+  what: The roads of Hispania as published in Itiner-e
+  area: Spain, Portugal
+  years: null
+  dates_per_road: some
+  form: vector lines (shapefile)
+  url: https://zenodo.org/records/14254118
+  licence: CC BY 4.0
+  licence_url: https://zenodo.org/records/14254118
+  size: about 2.9 MB
+  opened: yes
+  note: Already within Itiner-e.
+- name: Mercator-e
+  what: Transport networks of the Iberian Peninsula in Roman times, the Middle Ages, modern times and the 19th century
+  area: Spain, Portugal
+  years: null
+  dates_per_road: no
+  form: vector lines
+  url: https://fabricadesites.fcsh.unl.pt/mercator-e/
+  licence: not stated
+  licence_url: null
+  size: not stated
+  opened: yes
+  note: >-
+    Says that the "historical networks" are "available to download". Four networks of four periods would show which Roman roads were still used.
+    The files and the terms were not found on the pages read; ask Pau de Soto.
+- name: Viator-e
+  what: Project that drew the Roman roads of the western provinces
+  area: Western Roman Empire
+  years: null
+  dates_per_road: no
+  form: vector lines (within Itiner-e)
+  url: https://viatore.icac.cat/
+  licence: not stated
+  licence_url: null
+  size: not stated
+  opened: yes
+  note: Its data went into Itiner-e.
+- name: Het Romeins wegennet in Vlaanderen (Zenodo 5778458)
+  what: Excavated pieces of Roman roads in Flanders, and main routes drawn from them, graded as established or presumed
+  area: Flanders
+  years: null
+  dates_per_road: no
+  form: vector lines and points (MapInfo)
+  url: https://zenodo.org/records/5778458
+  licence: CC BY 4.0
+  licence_url: https://zenodo.org/records/5778458
+  size: small
+  opened: yes
+  note: Rests on excavation. The report behind it (doi 10.55465/IPEY5420) may date the sites; it was not opened.
+- name: Imperial timber? Supplementary table 1 (Zenodo 12918528)
+  what: Tree-ring series from the limes road in the Netherlands
+  area: Netherlands
+  years: [100, 125]
+  dates_per_road: yes
+  form: table (CSV)
+  url: https://zenodo.org/records/12918528
+  licence: CC BY-SA 4.0
+  licence_url: https://zenodo.org/records/12918528
+  size: 0.2 MB
+  opened: yes
+  note: Dates to the year for the few places dug. No lines.
+- name: LIRE v3.0, Latin Inscriptions of the Roman Empire (Zenodo 8431452)
+  what: 182,852 dated Latin inscriptions with coordinates, milestones among them by type
+  area: Roman Empire
+  years: [-50, 350]
+  dates_per_road: some
+  form: points (GeoParquet, GeoJSON)
+  url: https://zenodo.org/records/8431452
+  licence: CC BY 4.0
+  licence_url: https://zenodo.org/records/8431452
+  size: Parquet 62.0 MB, GeoJSON 474.1 MB
+  opened: yes
+  note: >-
+    The best open list of milestones with years. A milestone near a line shows that the road was kept up in that year. It does not show when it was built.
+    Greek milestones are missing. The files were not downloaded.
+- name: SDAM epigraphic_roads
+  what: Scripts and tables on milestones from EDH and EDCS
+  area: Roman Empire
+  years: null
+  dates_per_road: some
+  form: scripts, tables
+  url: https://github.com/sdam-au/epigraphic_roads
+  licence: "CC BY-NC-SA 4.0 in the badge, CC-BY-SA 4.0 in the text"
+  licence_url: https://raw.githubusercontent.com/sdam-au/epigraphic_roads/master/README.md
+  size: not stated
+  opened: yes
+  note: Unfinished, and its licence contradicts itself. LIRE is the better way in.
+- name: AWMC geodata (roads of the Barrington Atlas)
+  what: Roads of the Barrington Atlas of the Greek and Roman World
+  area: Greek and Roman world
+  years: null
+  dates_per_road: no
+  form: vector lines (GeoJSON, shapefile)
+  url: https://github.com/AWMC/geodata
+  licence: ODC Open Database License (ODbL 1.0)
+  licence_url: https://raw.githubusercontent.com/AWMC/geodata/master/README.md
+  size: not stated
+  opened: yes
+  note: Based on the Barrington Atlas, whose roads Itiner-e also used.
+- name: Desert Networks, least cost network (Zenodo 4291876)
+  what: Modelled camel routes of the Eastern Desert in Ptolemaic and Roman times
+  area: Egypt, Eastern Desert
+  years: null
+  dates_per_road: no
+  form: raster and vector
+  url: https://zenodo.org/records/4291876
+  licence: CC BY 4.0
+  licence_url: https://zenodo.org/records/4291876
+  size: 1,787 MB
+  opened: yes
+  note: Modelled ways, not finds. The itineraries with dates by period are at desertnetworks.huma-num.fr, which is closed until 2027-01-04 and could not be read. Their dates are partly in Itiner-e already.
+- name: Roads of Roman Britain, gazetteer of the RRRA
+  what: Description of each Roman road of Britain with its Margary number and evidence
+  area: Great Britain
+  years: null
+  dates_per_road: some
+  form: text and web maps
+  url: https://roadsofromanbritain.org/
+  licence: "Creative Commons Attribution-NonCommercial 2.0 UK: England & Wales License"
+  licence_url: https://roadsofromanbritain.org/
+  size: not stated
+  opened: yes
+  note: In progress. Its text may be cited, not copied into the atlas.
+- name: D. French, Roman Roads and Milestones of Asia Minor (RRMAM), vols 1 to 4
+  what: Every known milestone of Anatolia with text and emperor, and the roads they stood on
+  area: Turkey
+  years: null
+  dates_per_road: yes
+  form: printed maps and catalogue (PDF)
+  url: https://biaa.ac.uk/publication/open-access-electronic-publications/roman-roads/
+  licence: not stated
+  licence_url: null
+  size: not stated
+  opened: yes
+  note: Free to download, says the page, but the PDFs answered 403. Itiner-e's dates in Anatolia come from it.
+- name: Viabundus, pre-modern street map
+  what: Roads of northern Europe in the late Middle Ages and early modern times
+  area: Northern Europe
+  years: null
+  dates_per_road: some
+  form: vector lines
+  url: https://www.landesgeschichte.uni-goettingen.de/roads/viabundus/
+  licence: see the atlas's own source record viabundus-2.1
+  licence_url: null
+  size: not stated
+  opened: yes
+  note: Only the blog was read here. Where its roads lie on Roman ones, as from Cologne to Jülich, it shows the use after Rome.
+- name: ORBIS
+  what: Model of travel in the Roman world, with main roads
+  area: Roman Empire
+  years: null
+  dates_per_road: no
+  form: web model
+  url: https://orbis.stanford.edu/
+  licence: "tiles CC BY-NC 3.0; the data not stated"
+  licence_url: https://orbis.stanford.edu/
+  size: not stated
+  opened: yes
+  note: A model of travel, no dates per road were seen.
+- name: OmnesViae
+  what: The Peutinger Map as a route planner
+  area: Roman Empire
+  years: null
+  dates_per_road: no
+  form: web map, list of stops
+  url: https://omnesviae.org/
+  licence: not stated
+  licence_url: null
+  size: not stated
+  opened: yes
+  note: The page holds almost no text without its program.
+- name: DARMC, Digital Atlas of Roman and Medieval Civilizations
+  what: Roman roads after the Barrington Atlas, and medieval layers
+  area: Europe, Mediterranean
+  years: null
+  dates_per_road: no
+  form: vector lines
+  url: https://darmc.harvard.edu/data-availability
+  licence: not stated
+  licence_url: null
+  size: not stated
+  opened: no
+  note: The page answered 403.
+- name: Epigraphic Database Heidelberg (EDH)
+  what: Latin inscriptions with dates, milestones by type
+  area: Roman Empire
+  years: null
+  dates_per_road: some
+  form: points, tables
+  url: https://edh.ub.uni-heidelberg.de/
+  licence: not stated
+  licence_url: null
+  size: not stated
+  opened: no
+  note: Behind a check against robots. LIRE holds its dated inscriptions.
+- name: Pleiades
+  what: Ancient places with periods, among them stations and some roads
+  area: Ancient world
+  years: null
+  dates_per_road: some
+  form: points
+  url: https://pleiades.stoa.org/
+  licence: not stated
+  licence_url: null
+  size: not stated
+  opened: no
+  note: Behind a check against robots. Itiner-e's export already links places on its roads to Pleiades, with startYear and endYear of the place, which date the stations rather than the road.
+- name: Corpus Inscriptionum Latinarum XVII, Miliaria imperii Romani
+  what: The scholarly edition of the milestones, by province
+  area: Roman Empire
+  years: null
+  dates_per_road: yes
+  form: printed books
+  url: https://cil.bbaw.de/
+  licence: not stated
+  licence_url: null
+  size: not stated
+  opened: no
+  note: The page tried was not found. It is the authority for every year taken from a milestone; Itiner-e cites its parts 2 and 4.2.
