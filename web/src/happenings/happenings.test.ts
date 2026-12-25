@@ -1,5 +1,5 @@
 import { expect, it, vi } from 'vitest';
-import { around, busy, goesFar, type Happening, laterOf, latestNotes, type Person, personAt, turnsOf, type Unit, unitAt, wayOf } from './happenings';
+import { around, busy, goesFar, type Happening, laterOf, latestNotes, type Person, personAt, routeAt, routes, turnsOf, type Unit, unitAt, wayOf } from './happenings';
 import { courseOf, minuteAt, Player, secondAt } from './player';
 import { dateOf, formatDay, formatTime } from './time';
 
@@ -97,6 +97,15 @@ it('knows who is on the map during a moment', () => {
   expect(around(visitor, units, 0, 15)).toBe(true);
   expect(around(visitor, units, 25, 60)).toBe(false);
   expect(around(visitor, units, 25, 61)).toBe(true);
+});
+
+it('tells the routes that somebody told of from those that are guessed', () => {
+  const track = [{ m: 0, at: [10, 50] as [number, number] }, { m: 10, at: [10.01, 50] as [number, number], sure: true as const }, { m: 20, at: [10.02, 50] as [number, number] }, { m: 30, at: [10.02, 50] as [number, number] }];
+  const walker: Person = { ...person, track, events: [] };
+  expect([5, 15, 25].map((minute) => routeAt(walker, minute))).toEqual([false, true, null]);
+  expect(routes({ units: [], people: [walker] }, 0, 10)).toEqual({ guessed: [walker.name], told: [] });
+  expect(routes({ units: [], people: [walker] }, 5, 25)).toEqual({ guessed: [walker.name], told: [walker.name] });
+  expect(routes({ units: [], people: [{ ...walker, events: [{ m: 0, kind: 'leaves' }] }] }, 0, 10)).toEqual({ guessed: [], told: [] });
 });
 
 it('follows the corners of a way at an even pace', () => {
