@@ -65,6 +65,17 @@ def test_densely_settled_land_gets_its_roads_first():
     assert low.tolist() == [1800, 1800, 1950] and high.tolist() == [1870, 1870, 2000]
 
 
+def test_land_counts_as_settled_once_its_farms_have_begun(monkeypatch):
+    # Fields that grow from 1860 on at 100 degrees west, and that were always there at 10 east.
+    def fields(files, year):
+        land = np.zeros((2160, 4320))
+        land[:, :2160] = max(0, year - 1850)
+        land[:, 2160:] = 40
+        return land
+    monkeypatch.setattr(modern, "settled", fields)
+    assert modern.settled_since({}, np.array([[-100.0, 40.0], [10.0, 50.0]])).tolist() == [1860, 1700]
+
+
 def test_known_dates_pull_only_near_roads_of_their_own_group():
     places = np.array([[10.0, 50.0], [10.1, 50.0], [40.0, 50.0], [10.1, 50.0]])
     known = np.array([True, False, False, False])

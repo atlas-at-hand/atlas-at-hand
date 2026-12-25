@@ -10,6 +10,9 @@ year from the first of these that has one:
    motorways. Within that time, places that were settled more densely (HYDE's fields and towns) come first, and primary
    roads before secondary ones. Dates of the first kind within some 100 km then pull the estimate towards them.
 
+No estimate is older than the farms and towns around the road (`settled_since`), which matters where settlers came late, as
+in the west of North America.
+
 Roads other than motorways then grow as a network (atlas.derivations.road_network): whole ways between towns, the largest
 towns first, and the others once a road leads to them. A date of the first kind says that there was a road by then, so a
 way between towns may be older than the date of one part of it.
@@ -58,6 +61,9 @@ KNOWN_FROM, KNOWN_TO = 1700, 2015
 PULL_KM, PULLERS, OWN = 100.0, 12, 0.6
 # How far fields and towns count around a road, in cells of 5 minutes, and how much more a town counts than a field.
 AROUND, TOWNS = 4, 20
+# No road is estimated to be older than the first year in which the land around it held this part of its fields and towns of
+# 1950, or this many square kilometres of them in each cell of 5 minutes. So roads follow settlers across a continent.
+FARMED, FARMED_KM2 = 0.05, 1.5
 # A town is the most built-up cell of 5 minutes within so many cells, and joins a crossing within so many kilometres.
 APART, TO_ROAD_KM = 3, 15.0
 # The part of a region's time within which its towns are joined, and how much longer a secondary road counts than a primary.
@@ -244,6 +250,13 @@ def at_cells(grid: np.ndarray, places: np.ndarray) -> np.ndarray:
     return grid[np.clip(((90 - lat) * 12).astype(int), 0, grid.shape[0] - 1), ((lon + 180) * 12).astype(int) % grid.shape[1]]
 
 
+def settled_since(files: dict[str, Path], places: np.ndarray) -> np.ndarray:
+    """The first year, to the nearest ten, in which the land around each place was settled. FARMED says what counts as that."""
+    years = np.arange(1700, 1951, 10)
+    held = np.array([at_cells(settled(files, year), places) for year in years])
+    return years[np.argmax(held >= np.minimum(FARMED * held[-1], FARMED_KM2), axis=0)]
+
+
 def early(values: np.ndarray, km: np.ndarray) -> np.ndarray:
     """0 for the most densely settled roads and 1 for the least, by the part of all their kilometres before each."""
     order = np.argsort(-values, kind="stable")
@@ -405,18 +418,25 @@ def compare(path: Path, kept: Path, release_root: Path, data_dir: Path) -> str:
     land = {year: settled(files, year) for year in sorted({year for span in spans for year in moments(span)})}
     alone, low, high = estimate(kind, country, places, km, lands, land)
 
+    since = settled_since(files, places)
+    low = np.where(motorway, low, np.maximum([lands[int(c)].roads[0] for c in country], since))
+    high = np.maximum(low, high)
+    alone = np.clip(alone, low, high)
+
     joints, crossings = ends(found.lines)
     on_road = np.zeros(len(crossings), np.int16)
     on_road[joints[~motorway].reshape(-1)] = np.repeat(country[~motorway], 2)
     usable = np.flatnonzero(on_road)
     town, joins = towns(files, lands, crossings[usable], on_road[usable])
+    joins = np.maximum(joins, settled_since(files, crossings[usable[town]]))
     cost = np.where(motorway, np.inf, km * np.where(kind == PRIMARY, 1, BYWAY))
     ways, whole = routes(joints, len(crossings), cost, usable[town], joins, crossings)
     inside = np.zeros(count, bool)
     for way, when in zip(ways, whole):
+        # A way opens once most of the land along it is settled.
+        when = max(when, np.percentile(since[way], 75))
         alone[way] = np.where(inside[way], np.minimum(alone[way], when), when)
         inside[way] = True
-    low = np.where(motorway, low, [lands[int(c)].roads[0] for c in country])
 
     def dating(teachers: np.ndarray) -> np.ndarray:
         """The year of each road, where only the known dates of `teachers` are known."""
@@ -448,8 +468,8 @@ METHOD = (
     "along it, that is the year. Where an older road of the atlas ran along it until a modern one came, it begins then. "
     "Everywhere else the year is an estimate between the first and the last years in which the region built its roads "
     "(content/roads/built.yaml). The shortest ways between towns open first, those of the largest towns before others, and "
-    "the other roads follow once a road leads to them, where land was settled densely (HYDE 3.3) before the rest. Known "
-    "dates near by pull the estimates towards them. Many of these roads follow far older tracks. Roads that were given up or built over before "
+    "the other roads follow once a road leads to them, where land was settled densely (HYDE 3.3) before the rest. No "
+    "estimate is older than the farms and towns around the road. Known dates near by pull the estimates towards them. Many of these roads follow far older tracks. Roads that were given up or built over before "
     "GRIP4 was made are missing."
 )
 ATTRIBUTION = (
