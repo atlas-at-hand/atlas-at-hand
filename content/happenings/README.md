@@ -80,9 +80,23 @@ Without `streets: true` everybody moves in a straight line, through houses too. 
 
 which needs the city derived, writes the ways to `ways/<id>.json`, to be committed with the story, and names who would have to run or creep. The check says if a way is missing. `happening_ways.py` holds the rules.
 
-- **Give a point at each corner that a source names**, as for a constable's round. The rest is the shortest way, and the notes say so.
+- **Give a point at each corner that a source names**, as for a constable's round. The rest is the shortest way.
 - **Somebody whom nobody saw for hours is off the map:** `kind: leaves`, and a point of the track when they are seen again. They do not walk in between.
 - **Look at who meets whom.** Two people whose ways cross must have seen each other, or the text says why not.
+
+- **The notes, the map and the panel call every such route hypothetical,** and draw it dashed. Write `route: told` on the point where a stretch begins only if a source names its streets.
+
+## Times that people reported
+
+In a story that rests on witnesses, each time is the one that they gave.
+
+```yaml
+- {t: 1888-09-08T04:46, at: [-0.07310, 51.52050], note: "He sits down on the back step.", told: ["between 4.45 a.m. and 4.50 a.m.", "04:45", "04:50"]}
+```
+
+- **`told`** holds the very words of the source, then the time by the clock, or the first and last that the words can mean. If somebody else than the person gave it, their name follows the words in brackets. It works on points and on events.
+- **The check compares `t` with it.** Never shift a time to make two reports fit together. Show both, and say in `doubt` that they do not agree. If a report cannot be shown at its time, as when a policeman says that he was called before the body was found, `moved` says why, and the panel shows both times.
+- **Once a story has one such time, the panel marks every note without `told` as an estimate.**
 
 ## The ground of a battle
 

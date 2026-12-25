@@ -129,12 +129,41 @@ class Side(Strict):
     polities: list[str] = []
 
 
-class UnitPoint(Strict):
+Clock = Annotated[str, Field(pattern=r"^([01]\d|2[0-3]):[0-5]\d$")]
+
+
+class Timed(Strict):
+    """Something at a time, and how the time is known."""
+
     t: Time
+    # The time in the very words of whoever gave it, with their name in brackets if it is somebody else, and by the clock:
+    # one time, or the first and the last that it can mean.
+    # In a story with such times, those without one are shown as estimates.
+    told: tuple[Text, Clock] | tuple[Text, Clock, Clock] | None = None
+    # Why the map shows it at another time than the one told.
+    moved: Text | None = None
+
+    @model_validator(mode="after")
+    def _as_told(self) -> "Timed":
+        if self.told is None:
+            if self.moved is not None:
+                raise ValueError("`moved` says why the time is not the one `told`, which is missing")
+            return self
+        first, last = (int(clock[:2]) * 60 + int(clock[3:]) for clock in (self.told[1], self.told[-1]))
+        meant = (self.t - first) % DAY <= (last - first) % DAY
+        if meant == (self.moved is not None):
+            raise ValueError(f"it stands at the time told ({self.told[0]}), so `moved` has nothing to explain" if meant
+                             else f"it does not stand at the time told ({self.told[0]}): put it there, or say why in `moved`")
+        return self
+
+
+class UnitPoint(Timed):
     at: Point
     facing: float | None = None
     frontage_m: Metres | None = None
     depth_m: Metres | None = None
+    # Whether a source names the streets on to the next point. Any other route in a story with `streets` is hypothetical.
+    route: Literal["told"] | None = None
     # It carries on until a later point changes it, but moving ends with its stretch.
     state: State | None = None
     strength: int | None = None
@@ -158,9 +187,10 @@ class Unit(Strict):
     later: Text | None = None
 
 
-class PersonPoint(Strict):
-    t: Time
+class PersonPoint(Timed):
     at: Point | None = None
+    # As with a unit.
+    route: Literal["told"] | None = None
     # The unit that the person moves with from then on.
     with_: Id | None = Field(None, alias="with")
     note: Text | None = None
@@ -172,8 +202,7 @@ class PersonPoint(Strict):
         return self
 
 
-class Happened(Strict):
-    t: Time
+class Happened(Timed):
     kind: Literal["wounded", "killed", "captured", "command", "arrives", "leaves", "action"]
     # What happens at this very time. Somebody may leave the map without a word.
     text: Text | None = None
@@ -271,6 +300,8 @@ class Happening(Strict):
             wrong.append("a moment lies outside the start and the end")
         if self.streets and self.city is None:
             wrong.append("streets are those of a city")
+        if not self.streets and any(p.route for who in [*self.units, *self.people] for p in who.track):
+            wrong.append("a route is one along `streets`")
         if wrong:
             raise ValueError("; ".join(sorted(wrong)))
         return self
@@ -393,6 +424,10 @@ def _some(**fields: object) -> dict:
     return {key: value for key, value in fields.items() if value not in (None, [], ())}
 
 
+def _time(point: Timed) -> dict:
+    return {"told": point.told and point.told[0], "moved": point.moved}
+
+
 def _states(track: list[UnitPoint]) -> list[str]:
     """The state at each point of a track. One that came back after it had gone is formed again."""
     states = []
@@ -410,11 +445,13 @@ def written(one: Happening) -> dict:
     # The way that leads on from a point of a track to the next.
     onward = lambda track: [known.get(ways_of(p.at, q.at)) if p.at and q and q.at else None for p, q in zip(track, [*track[1:], None])]
     unit_point = lambda p, state, way: _some(m=p.t - since, at=p.at, way=way, facing=p.facing, width=p.frontage_m, depth=p.depth_m,
-                                        state=None if state == "formed" else state, strength=p.strength, note=p.note, side=p.side)
+                                        state=None if state == "formed" else state, strength=p.strength, note=p.note, side=p.side, sure=p.route and True, **_time(p))
     carried = lambda values, first: list(itertools.accumulate([first, *values], lambda before, value: before if value is None else value))[1:]
+    timed = [p for who in [*one.units, *one.people] for p in [*who.track, *getattr(who, "events", [])]]
     views = carried((m.view for m in one.moments), one.view)
     return {
         **entry(one), "day": day, "from": one.start - since, "until": one.end - since, "clock": one.clock, "view": _view(one.view),
+        **_some(streets=one.streets or None, reported=any(p.told for p in timed) or None),
         "sides": [{"id": s.id, "name": s.name, "ink": s.ink} for s in one.sides],
         "units": [{
             **_some(id=u.id, side=u.side, name=u.name, short=u.short, type=u.type, echelon=u.echelon, strength=u.strength, commander=u.commander, later=u.later),
@@ -422,8 +459,8 @@ def written(one: Happening) -> dict:
         } for u in one.units],
         "people": [{
             **_some(id=p.id, side=p.side, name=p.name, role=p.role, commander=p.commander, later=p.later),
-            "track": [_some(m=q.t - since, at=q.at, way=way, **{"with": q.with_}, note=q.note) for q, way in zip(p.track, onward(p.track))],
-            "events": [_some(m=e.t - since, kind=e.kind, text=e.text, at=e.at) for e in p.events],
+            "track": [_some(m=q.t - since, at=q.at, way=way, **{"with": q.with_}, note=q.note, sure=q.route and True, **_time(q)) for q, way in zip(p.track, onward(p.track))],
+            "events": [_some(m=e.t - since, kind=e.kind, text=e.text, at=e.at, **_time(e)) for e in p.events],
         } for p in one.people],
         "places": [_some(name=p.name, at=p.at, text=p.text) for p in one.places],
         "moments": [_some(m=m.t - since, title=m.title, view=_view(view), cityYear=year, body=m.body, facts=m.facts, doubt=m.doubt)

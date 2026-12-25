@@ -29,6 +29,7 @@ export function PlayerBar({ player, onMoment }: { player: Player; onMoment: (mom
           ))}
         </div>
       </div>
+      {happening.streets && <p className="legend">{t('routesDashed')}</p>}
       <button type="button" className="speed" aria-label={t('playerSpeed', { speed })} onClick={() => player.setSpeed(next)}>{speed}×</button>
     </div>
   );

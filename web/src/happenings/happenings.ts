@@ -33,11 +33,21 @@ export type HappeningView = { at: LonLat } & ({ size: [width: number, height: nu
 
 export type UnitState = 'formed' | 'moving' | 'engaged' | 'routed' | 'disabled' | 'destroyed' | 'captured' | 'gone';
 
-export interface UnitPoint {
+/** How a time is known, in a story whose times are `reported`: without `told` it is an estimate. */
+export interface Timed {
+  /** The time in the words of whoever gave it. */
+  told?: string;
+  /** Why the map shows it at another time. */
+  moved?: string;
+}
+
+export interface UnitPoint extends Timed {
   m: number;
   at: LonLat;
   /** The corners of the way on to the next point, where it is not a straight line. */
   way?: LonLat[];
+  /** A source names the streets of this way. In a story with `streets` any other is hypothetical. */
+  sure?: true;
   /** Degrees from north. Without it a unit faces the way it goes. */
   facing?: number;
   /** Metres across its front, and from front to back. */
@@ -68,17 +78,18 @@ export interface Unit {
   later?: string;
 }
 
-export interface PersonPoint {
+export interface PersonPoint extends Timed {
   m: number;
   at?: LonLat;
   /** As with a unit. */
   way?: LonLat[];
+  sure?: true;
   /** The unit the person moves with. */
   with?: string;
   note?: string;
 }
 
-export interface PersonEvent {
+export interface PersonEvent extends Timed {
   m: number;
   kind: 'wounded' | 'killed' | 'captured' | 'command' | 'arrives' | 'leaves' | 'action';
   /** Somebody may leave without a word. */
@@ -117,6 +128,10 @@ export interface Happening extends HappeningEntryWithoutCount {
   until: number;
   /** Whether the hours count. A voyage tells days. */
   clock: boolean;
+  /** Its people keep to the streets of a city. */
+  streets?: true;
+  /** Its times are those that people reported, or else marked as estimates. */
+  reported?: true;
   view: HappeningView;
   sides: { id: string; name: string; ink: Ink }[];
   units: Unit[];
@@ -324,12 +339,39 @@ export function around(person: Person, units: ReadonlyMap<string, Unit>, from: n
   return [from, ...turns.filter((m) => m > from && m < until)].some((minute) => personAt(person, minute, units) !== null);
 }
 
+/** The shortest way in metres that counts as a route, rather than a few steps. */
+const ROUTE = 20;
+
+/** The routes that somebody takes along the streets between two minutes, and whether a source names their streets. */
+function routesOf({ track, events = [] }: Pick<Unit, 'track'> & { events?: PersonEvent[] } | Person, from: number, until: number): boolean[] {
+  return track.flatMap((point, i) => {
+    const next = track[i + 1];
+    if (!point.at || !next?.at || next.m <= from || point.m >= until || Math.hypot(...away(point.at, next.at)) < ROUTE) return [];
+    return events.some(({ m, kind }) => kind === 'leaves' && m >= point.m && m < next.m) ? [] : [point.sure === true];
+  });
+}
+
+/** Whether the route that somebody is on at a minute is known. Null if they are on none. */
+export const routeAt = (who: Unit | Person, minute: number): boolean | null => routesOf(who, minute, minute + 0.01)[0] ?? null;
+
+/** Who takes a route between two minutes that is only a guess, and who one that a source names. Some do both. */
+export function routes({ units, people }: Pick<Happening, 'units' | 'people'>, from: number, until: number): { guessed: string[]; told: string[] } {
+  const all = [...units, ...people].map((who) => ({ name: who.name, sure: routesOf(who, from, until) }));
+  return { guessed: all.filter(({ sure }) => sure.includes(false)).map(({ name }) => name), told: all.filter(({ sure }) => sure.includes(true)).map(({ name }) => name) };
+}
+
+export interface Note extends Timed {
+  m: number;
+  who: string;
+  text: string;
+}
+
 /** What the tracks say happened in the minutes up to one, in the order in which it happened. */
-export function latestNotes({ units, people }: Pick<Happening, 'units' | 'people'>, minute: number, since: number): { m: number; who: string; text: string }[] {
-  const said = (name: string, m: number, text: string | undefined) => (text !== undefined && m <= minute && m > since ? [{ m, who: name, text }] : []);
+export function latestNotes({ units, people }: Pick<Happening, 'units' | 'people'>, minute: number, since: number): Note[] {
+  const said = (who: string, { m, told, moved }: Timed & { m: number }, text: string | undefined): Note[] => (text !== undefined && m <= minute && m > since ? [{ m, who, text, told, moved }] : []);
   return [
-    ...units.flatMap(({ name, track }) => track.flatMap(({ m, note }) => said(name, m, note))),
-    ...people.flatMap(({ name, track, events }) => [...track.flatMap(({ m, note }) => said(name, m, note)), ...events.flatMap(({ m, text }) => said(name, m, text))]),
+    ...units.flatMap(({ name, track }) => track.flatMap((point) => said(name, point, point.note))),
+    ...people.flatMap(({ name, track, events }) => [...track.flatMap((point) => said(name, point, point.note)), ...events.flatMap((event) => said(name, event, event.text))]),
   ].sort((a, b) => a.m - b.m);
 }
 

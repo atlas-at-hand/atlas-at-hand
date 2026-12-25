@@ -2,7 +2,7 @@
 // that plays it lies over the map (PlayerBar).
 
 import { useEffect, useMemo, useSyncExternalStore } from 'react';
-import { around, type Happening, type HappeningEntry, KINDS, laterOf, latestNotes } from '../happenings/happenings';
+import { around, type Happening, type HappeningEntry, KINDS, laterOf, latestNotes, type Note, routeAt, routes } from '../happenings/happenings';
 import type { Player } from '../happenings/player';
 import { dayAt, formatDay, formatHour, formatTime } from '../happenings/time';
 import { t } from '../i18n';
@@ -100,6 +100,16 @@ export function HappeningPanel({ happening, player, relief, actor, onActor, onMo
       ))}
     </ul>
   );
+  // How each time is known: in the words of a witness, or as an estimate.
+  const howKnown = ({ m, told, moved }: Note) => {
+    // Who said it stands behind the words, in brackets.
+    const words = told?.replace(/^(.*?)( \([^)]*\))?$/, '“$1”$2');
+    if (moved !== undefined) return t('happeningMoved', { when: when(m), told: words!, moved });
+    if (words !== undefined) return t('happeningTold', { told: words });
+    return happening.reported ? t('happeningEstimated') : null;
+  };
+  const ways = useMemo(() => (happening.streets ? routes(happening, moment.m, moments[at + 1]?.m ?? happening.until) : null), [happening, moments, moment, at]);
+  const route = useSyncExternalStore(player.subscribe, () => (chosen && happening.streets ? routeAt(chosen, player.minute) : null));
   const side = happening.sides.find(({ id }) => id === chosen?.side);
   const groups = useMemo((): PickerGroup[] => {
     const days = new Map<string, PickerOption[]>();
@@ -131,6 +141,7 @@ export function HappeningPanel({ happening, player, relief, actor, onActor, onMo
           <p className="meta">{side?.name}</p>
           {person?.role && <p>{person.role}.</p>}
           {unit?.strength !== undefined && <p>{t('actorStrength', { count: unit.strength.toLocaleString() })}</p>}
+          {route !== null && <p className="doubt">{t(route ? 'routeTold' : 'routeGuessed')}</p>}
           {later !== null && <p><strong>{t('actorLater')}</strong> {later}</p>}
           <p className="hint">{t('actorFollow')}</p>
           {person?.commander && (
@@ -153,10 +164,12 @@ export function HappeningPanel({ happening, player, relief, actor, onActor, onMo
         <>
           <h4>{t('happeningNow')}</h4>
           <ul className="notes">
-            {notes.map(({ m, who, text }) => <li key={`${m} ${who} ${text}`}><strong>{who}</strong>{` (${when(m)})`}: {text}</li>)}
+            {notes.map((note) => <li key={`${note.m} ${note.who} ${note.text}`}><strong>{note.who}</strong>{` (${when(note.m)})`}: {note.text}{howKnown(note) !== null && <span className="known">{howKnown(note)}</span>}</li>)}
           </ul>
         </>
       )}
+      {ways && ways.guessed.length > 0 && <p className="doubt"><strong>{t('routesGuessed')}</strong> {ways.guessed.join(', ')}. {t('routesGuessedWhy')}</p>}
+      {ways && ways.told.length > 0 && <p className="doubt"><strong>{t('routesTold')}</strong> {ways.told.join(', ')}.</p>}
       {here.length > 0 && (
         <>
           <h4>{t('happeningPeople')}</h4>

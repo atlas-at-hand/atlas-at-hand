@@ -4,7 +4,7 @@
 import type { GlobeMap } from '../gl/map';
 import { metresPerPixel, pixelRatio, type Place, projector, type View } from '../gl/view';
 import { INKS } from '../wars/looks';
-import { goesFar, type Person, personAt, type Standing, turnsOf, type Unit, unitAt, wayOf } from './happenings';
+import { goesFar, type Person, personAt, pointAt, type Standing, turnsOf, type Unit, unitAt, wayOf } from './happenings';
 import type { Player } from './player';
 
 type Spot = { x: number; y: number };
@@ -41,6 +41,8 @@ const PINS: readonly (readonly [number, number])[] = [30, 54, 78, 102].flatMap((
 const TRAIL = 0.45;
 /** How many minutes the trail of somebody on foot goes back at most. */
 const STEPS = 12;
+/** Pixels of line and of gap where a route is only a guess. */
+const DASHES = [7, 6];
 const TURN = Math.PI * (3 - Math.sqrt(5));
 
 export class ActorLayer {
@@ -240,7 +242,7 @@ export class ActorLayer {
   }
 
   private fading(
-    track: Parameters<typeof turnsOf>[0], from: number, placeAt: (minute: number) => readonly [number, number] | undefined, ink: string, wide: number, edge: string | null,
+    track: readonly (Parameters<typeof turnsOf>[0][number] & { sure?: true })[], from: number, placeAt: (minute: number) => readonly [number, number] | undefined, ink: string, wide: number, edge: string | null,
     spotOf: (at: readonly [number, number]) => Spot | null,
   ): void {
     const { minute } = this.player;
@@ -249,13 +251,19 @@ export class ActorLayer {
       const place = placeAt(m);
       return place ? spotOf(place) : null;
     });
+    // A route that nobody told of is dashed.
+    const guessed = [from, ...turnsOf(track).filter((m) => m > from && m < minute)].map((m) => this.player.happening.streets === true && track[pointAt(track, m)]?.sure !== true);
     // Between houses a line needs a light edge to be seen.
     for (const [colour, more, strong] of [...(edge === null ? [] : [[edge, 2.4, 0.75] as const]), [ink, 0, edge === null ? 0.5 : 1] as const]) {
       context.strokeStyle = colour;
+      let gone = 0;
       for (let i = 1; i < spots.length; i++) {
         const [a, b] = [spots[i - 1], spots[i]];
         if (!a || !b || Math.hypot(a.x - b.x, a.y - b.y) < 1) continue;
         const part = i / (spots.length - 1);
+        context.setLineDash(guessed[i - 1] ? DASHES : []);
+        context.lineDashOffset = gone;
+        gone += Math.hypot(a.x - b.x, a.y - b.y);
         context.globalAlpha = strong * (0.2 + 0.8 * part);
         context.lineWidth = 1 + (wide - 1) * part + more;
         context.beginPath();
@@ -264,6 +272,7 @@ export class ActorLayer {
         context.stroke();
       }
     }
+    context.setLineDash([]);
     context.globalAlpha = 1;
   }
 

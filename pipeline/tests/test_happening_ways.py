@@ -70,6 +70,24 @@ def test_a_story_in_the_streets_needs_the_way_of_each_stretch(tmp_path, monkeypa
     assert track[0]["way"] == [[12.4805, 41.8901]] and "way" not in track[1]
 
 
+def test_a_time_is_the_one_that_was_told_or_the_map_says_why(tmp_path, monkeypatch):
+    def host(**fields):
+        return [{**EVENT["people"][0], "track": [{"t": "-44-03-14T20:05", "at": [12.48, 41.89], "note": "Dinner.", **fields}], "events": []}]
+
+    found, faults = made(tmp_path, monkeypatch, people=host(told=["about eight", "20:00"]))
+    assert found == [] and "does not stand at the time told (about eight)" in faults[0]
+    [one], faults = made(tmp_path, monkeypatch, people=host(told=["about eight", "20:00"], moved="He had no watch"))
+    point = happenings.written(one)["people"][0]["track"][0]
+    assert faults == [] and (point["told"], point["moved"]) == ("about eight", "He had no watch") and happenings.written(one)["reported"]
+    # Between the first and the last time that the words can mean, there is nothing to explain.
+    [one], faults = made(tmp_path, monkeypatch, people=host(told=["between eight and ten past", "20:00", "20:10"]))
+    assert faults == []
+    for fields, fault in [({"told": ["eight", "20:00", "20:10"], "moved": "Why"}, "nothing to explain"), ({"moved": "Why"}, "which is missing"),
+                          ({"route": "told"}, "a route is one along `streets`")]:
+        found, faults = made(tmp_path, monkeypatch, people=host(**fields))
+        assert found == [] and fault in faults[0]
+
+
 def test_nobody_in_the_streets_of_a_story_is_faster_than_a_runner():
     for one in happenings.everything()[0]:
         known = happenings.ways(one)
