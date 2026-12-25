@@ -53,6 +53,13 @@ it('takes people along with their unit, and off the map when they leave', () => 
   expect(personAt(person, 70, units)).toBeNull();
 });
 
+it('knows who is indoors, until they set out', () => {
+  const inside: Unit = { ...unit, track: [{ m: 0, at: [10, 50], indoors: true }, { m: 10, at: [10, 50] }, { m: 20, at: [10.01, 50] }] };
+  expect([5, 15].map((minute) => unitAt(inside, minute)!.indoors)).toEqual([true, false]);
+  const bea: Person = { id: 'bea', side: 'one', name: 'Bea', events: [], track: [{ m: 0, at: [10, 50], indoors: true }, { m: 10, at: [10, 50] }, { m: 20, at: [10.01, 50] }] };
+  expect([5, 15].map((minute) => personAt(bea, minute, units)!.indoors)).toEqual([true, false]);
+});
+
 it('tells what the tracks said lately, in its order', () => {
   expect(latestNotes(happening, 25, 0).map(({ who, text }) => `${who}: ${text}`)).toEqual(['Guard: Halt.', 'Ann: Hurt.']);
   const silent: Person = { ...person, events: [{ m: 22, kind: 'leaves' }] };

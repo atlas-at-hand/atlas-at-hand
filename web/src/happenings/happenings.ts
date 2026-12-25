@@ -56,6 +56,8 @@ export interface UnitPoint extends Timed {
   /** Formed if not given. */
   state?: UnitState;
   strength?: number;
+  /** Inside a house, for as long as it stays there. */
+  indoors?: true;
   note?: string;
   /** The side it goes over to. */
   side?: string;
@@ -86,6 +88,7 @@ export interface PersonPoint extends Timed {
   sure?: true;
   /** The unit the person moves with. */
   with?: string;
+  indoors?: true;
   note?: string;
 }
 
@@ -215,6 +218,7 @@ export interface Standing {
   depth: number;
   state: UnitState;
   moving: boolean;
+  indoors: boolean;
   side: string;
   /** What the track last said of it. */
   note?: string;
@@ -258,6 +262,7 @@ export function unitAt({ track, size, side }: Pick<Unit, 'track' | 'size' | 'sid
     depth: mix(point.depth, next?.depth, size[1]),
     state,
     moving: going,
+    indoors: point.indoors === true && !going,
     side: last('side') ?? side,
     note: last('note'),
   };
@@ -273,6 +278,7 @@ export interface PersonStanding {
   /** The unit the person is with. */
   with: string | null;
   moving: boolean;
+  indoors: boolean;
   /** What has happened to the person so far, such as a wound. */
   fate: PersonEvent | null;
   note?: string;
@@ -300,13 +306,13 @@ export function personAt(person: Person, minute: number, units: ReadonlyMap<stri
   const fate = fates.at(-1) ?? null;
   if (!here) return null;
   const rest = { fate, note: point.note };
-  if (!next || (point.with !== undefined && point.with === next.with)) return { at: here, with: fell ? null : (point.with ?? null), moving: false, ...rest };
+  if (!next || (point.with !== undefined && point.with === next.with)) return { at: here, with: fell ? null : (point.with ?? null), moving: false, indoors: point.indoors === true, ...rest };
   const there = place(next, minute) ?? place(next, next.m) ?? here;
   // From or to a unit people go late, at a walk, and stay with it until then.
   const [x, y] = away(here, there);
   const walk = point.with !== undefined || next.with !== undefined ? Math.min(next.m - point.m, Math.max(2, Math.hypot(x, y) / WALK)) : next.m - point.m;
   const part = Math.min(1, Math.max(0, (minute - (next.m - walk)) / walk));
-  return { at: along(here, point.way, there, part).at, with: part === 0 ? (point.with ?? null) : null, moving: part > 0 && !same(here, there), ...rest };
+  return { at: along(here, point.way, there, part).at, with: part === 0 ? (point.with ?? null) : null, moving: part > 0 && !same(here, there), indoors: point.indoors === true && (part === 0 || same(here, there)), ...rest };
 }
 /** Metres a minute. */
 const WALK = 80;
