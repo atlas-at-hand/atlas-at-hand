@@ -45,7 +45,7 @@ from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 
 from atlas.catalogue import LegendEntry, Uncertainty, VectorSet, build_catalogue, write_vectors
-from atlas.derivations import old_ways
+from atlas.derivations import old_ways, shores
 from atlas.derivations.road_files import BOX, FAR, NEAR, STILL, lengths, packed, write_json
 from atlas.derivations.road_network import MEET, ends, grown, routes
 from atlas.derivations.road_use import FINE, WAYS, Line, Points, along, followed, joined, sphere
@@ -622,7 +622,7 @@ OLD_METHOD = (
     "18th to 20th centuries. Each is joined to the towns near it, by the shortest way over the roads of today (GRIP4), once the "
     "land around it was farmed or built on (HYDE 3.3), the larger towns before the smaller ones. A way shows until the road of "
     "today was built on its line. Where a road of the Roman Empire (Itiner-e) or of northern Europe (Viabundus) runs within "
-    f"{old_ways.BESIDE / 1000:.0f} km in the same direction, that road stands in its place."
+    f"{old_ways.BESIDE / 1000:.0f} km in the same direction, that road stands in its place. In the Nile delta the ways end where the water of their time begins."
 )
 OLD_UNCERTAINTY = (
     "Nobody recorded these ways. That people went from place to place is certain, but which way they took and since when are guesses, which "
@@ -719,7 +719,7 @@ def write(boxes: dict[tuple[int, int], list[Row]], folder: Path) -> tuple[int, i
 OLD_WAY = 4
 
 
-def write_old(files: list[Path], folder: Path) -> tuple[int, int, int]:
+def write_old(files: list[Path], folder: Path, dry: shores.DryGround) -> tuple[int, int, int]:
     """The files of the old ways. A near line has nothing after its line but the word that says what it is."""
     boxes: dict[tuple[int, int], list[Line_]] = {}
     for path in files:
@@ -735,7 +735,8 @@ def write_old(files: list[Path], folder: Path) -> tuple[int, int, int]:
         for group in np.split(order, np.flatnonzero((np.diff(keys[order], axis=0) != 0).any(axis=1)) + 1):
             west, south, first, last = map(int, keys[group[0]])
             merged = shapely.line_merge(shapely.multilinestrings([shapely.linestrings(lines[i]) for i in group]))
-            boxes.setdefault((west, south), []).extend((OLD_WAY, first, last, line, ["way"]) for line in shapely.get_parts(merged))
+            boxes.setdefault((west, south), []).extend(
+                (OLD_WAY, a, b, part, ["way"]) for line in shapely.get_parts(merged) for a, b, part in dry.cut(line, first, last))
     return write_lines(boxes, folder)
 
 
@@ -806,7 +807,7 @@ def roads(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str) 
         citation=str(record.citation), publishable=not publication_blockers(record), first_year=first_year, last_year=None,
         legend=(LegendEntry(label="Road of modern times", colour=ROAD_COLOUR),), index=f"{record.id}/index.json",
     )
-    ways, first, last = write_old(files, root / OLD_ID)
+    ways, first, last = write_old(files, root / OLD_ID, shores.DryGround(data_dir))
     old = VectorSet(
         id=OLD_ID, layer="roads", title="Old ways, estimated", source_id=record.id, evidence_class="derived_estimate",
         method=OLD_METHOD, uncertainty=Uncertainty(state="qualitative", text=OLD_UNCERTAINTY), attribution=OLD_ATTRIBUTION,

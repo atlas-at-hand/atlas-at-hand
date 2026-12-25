@@ -483,8 +483,8 @@ def needed(frames: dict[int, np.ndarray], keep: set[int]) -> list[int]:
     return years
 
 
-def pieces(line: np.ndarray, land: np.ndarray, grid: Grid) -> list[np.ndarray]:
-    """The parts of a line that lie on land, and those outside the box."""
+def pieces(line: np.ndarray, land: np.ndarray, grid: Grid, crossed: float = 0) -> list[np.ndarray]:
+    """The parts of a line that lie on land, and those outside the box. Water up to `crossed` metres wide between two of them does not part them."""
     far = np.append(0, np.cumsum(np.hypot(*(np.diff(line, axis=0) * [KM * 1000 * np.cos(np.radians(line[:-1, 1].mean())), KM * 1000]).T)))
     looks = np.unique(np.concatenate([far, np.arange(0, far[-1], LOOK)]))
     points = np.column_stack([np.interp(looks, far, line[:, 0]), np.interp(looks, far, line[:, 1])])
@@ -493,6 +493,12 @@ def pieces(line: np.ndarray, land: np.ndarray, grid: Grid) -> list[np.ndarray]:
     outside = (row < 0) | (row >= grid.shape[0]) | (column < 0) | (column >= grid.shape[1])
     dry = outside | (land[row.clip(0, grid.shape[0] - 1), column.clip(0, grid.shape[1] - 1)] > 0)
     runs = np.split(np.arange(len(looks)), np.flatnonzero(np.diff(dry)) + 1)
+    if crossed:
+        for run in runs[1:-1]:
+            dry[run] |= looks[run[-1]] - looks[run[0]] <= crossed
+        if dry.all():
+            return [points]
+        runs = np.split(np.arange(len(looks)), np.flatnonzero(np.diff(dry)) + 1)
     return [points[run] for run in runs if dry[run[0]] and looks[run[-1]] - looks[run[0]] >= SHORTEST]
 
 
@@ -520,9 +526,7 @@ def model_lands(root: Path, grid: Grid, until: int) -> dict[tuple[int, int], np.
 def rivers(shores: Shores, years: list[int], borders: Path, early: dict[tuple[int, int], np.ndarray]) -> list[list]:
     """The arms, each cut where the water of its time begins, as rows for the files. `early` has the land while the reconstruction's sea shows."""
     region, out = shores.region, []
-    after = [year for year in years if year >= region.reconstruction_until]
-    later = [year for a, b in zip(after, [*after[1:], after[-1] + 1]) for year in range(a, b, CUT)]
-    lands = {**early, **{(a, b): shores.land((a + b) // 2) for a, b in zip(later, [*later[1:], NOW])}}
+    lands = {**early, **later_lands(shores, years)}
     for river in region.rivers:
         if river.lines is not None:
             lines = [rounded(np.array(line, float), closed=False, times=3) for line in river.lines]
@@ -531,18 +535,55 @@ def rivers(shores: Shores, years: list[int], borders: Path, early: dict[tuple[in
         else:
             lines = natural_earth(borders, river.natural_earth)
         for first, last in river.periods:
-            rows: list[list] = []
-            for (a, b), land in lands.items():
-                begin, end = max(a, first), min(b - 1, last) if b != NOW else last
-                if end < begin:
-                    continue
-                cut = [part for line in lines for part in pieces(line, land, shores.grid)]
-                if rows and len(rows[-1][2]) == len(cut) and all(np.array_equal(x, y) for x, y in zip(rows[-1][2], cut)):
-                    rows[-1][1] = end
-                else:
-                    rows.append([begin, end, cut])
-            out += [[river.name, *row] for row in rows]
+            out += [[river.name, *row] for row in on_land(lines, first, last, lands, shores.grid)]
     return out
+
+
+Lands = dict[tuple[int, int], np.ndarray]
+
+
+def later_lands(shores: Shores, years: list[int]) -> Lands:
+    """The land from the end of the reconstruction's sea on, for times of CUT years at most between the `years`."""
+    after = [year for year in years if year >= shores.region.reconstruction_until]
+    later = [year for a, b in zip(after, [*after[1:], after[-1] + 1]) for year in range(a, b, CUT)]
+    return {(a, b): shores.land((a + b) // 2) for a, b in zip(later, [*later[1:], NOW])}
+
+
+def on_land(lines: list[np.ndarray], first: int, last: int, lands: Lands, grid: Grid, crossed: float = 0) -> list[list]:
+    """Lines that show from `first` to `last`, as the parts that lie on land in each time: its first year, its last one and the parts."""
+    rows: list[list] = []
+    for (a, b), land in lands.items():
+        begin, end = max(a, first), min(b - 1, last) if b != NOW else last
+        if end < begin:
+            continue
+        cut = [part for line in lines for part in pieces(line, land, grid, crossed)]
+        if rows and len(rows[-1][2]) == len(cut) and all(np.array_equal(x, y) for x, y in zip(rows[-1][2], cut)):
+            rows[-1][1] = end
+        else:
+            rows.append([begin, end, cut])
+    return rows
+
+
+# Water this narrow, in metres, does not stop a way on land: people wade it, or take a ferry.
+FERRY = 2_000
+
+
+class DryGround:
+    """The ground that was dry in each time, in the regions with shores of their own, for the ways on land that the atlas estimates."""
+
+    def __init__(self, data: Path) -> None:
+        self.regions = [(shapely.box(*region.box), shores.grid, later_lands(shores, region.years)) for region in regions() for shores in [Shores(region, data)]]
+
+    def cut(self, line: shapely.LineString, first: int, last: int) -> list[tuple[int, int, shapely.LineString]]:
+        """A way as the parts of it that people could walk, each with its first and its last year."""
+        for box, grid, lands in self.regions:
+            if box.intersects(line):
+                whole_line = shapely.get_coordinates(line)
+                rows = on_land([whole_line], first, last, lands, grid, FERRY)
+                # A way that was dry all along keeps its own points.
+                return [(a, b, line if len(parts) == 1 and np.array_equal(parts[0][[0, -1]], whole_line[[0, -1]]) else shapely.LineString(part))
+                        for a, b, parts in rows for part in parts]
+        return [(first, last, line)]
 
 
 def write_rivers(rows: list[list], folder: Path, path: str) -> None:
