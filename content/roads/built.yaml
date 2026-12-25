@@ -1,14 +1,16 @@
 # When today's main roads and motorways were built, region by region, for the stretches that no source dates.
 #
 # roads: from when to when most engineered roads were built: with a foundation, a hard surface or at least drains and bridges,
-#   for wagons or motor cars. Many of them follow far older tracks. Primary roads take the first 70% of this time and
-#   secondary roads the last 70%, and land that was settled densely comes before land that was not.
+#   for wagons or motor cars. Many of them follow far older tracks. The ways between towns take the first 60% of this
+#   time, the largest towns first. Of the others, primary roads take the first 70% and secondary roads the last 70%, and
+#   land that was settled densely comes before land that was not.
 # motorways: the same for roads with separate carriageways and no crossings. null where a region has few or none, and its
 #   largest roads then count as roads.
 # The last year is 2015 at most, when the map of roads that the atlas uses was made.
 # These years are estimates for a whole region. Where OpenHistoricalMap has many dated roads, the spans follow what lies
 # between the earliest and the latest tenth of them. Correct them, and give the work that says so under `sources`. An empty
 # list means that nobody has looked for one yet.
+# mixed: true where the highways of GRIP4 hold ordinary main roads too. Those that no dated motorway follows then count as roads.
 # note: says which of the years are guesses.
 # countries: numbers of ISO 3166. Every country with roads belongs to one region.
 
@@ -17,6 +19,7 @@ regions:
     countries: [826, 833, 831, 832]
     roads: [1700, 1900]
     motorways: [1960, 1990]
+    mixed: true
     note: >-
       Turnpike trusts spread in the 18th century, and in the 1830s they kept some 48,000 km. The military roads of the Scottish Highlands date from the 1720s on. The last years of both spans are guesses.
     sources:
@@ -89,6 +92,7 @@ regions:
     countries: [752, 578, 208, 246, 234, 248, 744]
     roads: [1800, 1965]
     motorways: [1962, 2008]
+    mixed: true
     note: >-
       Guesses.
     sources: []

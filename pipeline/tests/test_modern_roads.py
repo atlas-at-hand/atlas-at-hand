@@ -26,6 +26,11 @@ def test_a_long_road_is_cut_into_stretches_that_meet():
     assert (parts[0][0] == line[0]).all() and (parts[-1][-1] == line[-1]).all()
 
 
+def test_all_lengths_at_once_are_those_of_each_line():
+    lines = [road(10, 11), road(-170, -169.5, 60, 2), road(5, 5.1, 0)]
+    assert modern.whole_lengths(lines) == pytest.approx([modern.lengths(line)[-1] for line in lines])
+
+
 def test_every_country_has_one_region_and_primary_roads_come_first():
     found = modern.regions()
     assert found[250].name == "France"

@@ -10,6 +10,10 @@ year from the first of these that has one:
    motorways. Within that time, places that were settled more densely (HYDE's fields and towns) come first, and primary
    roads before secondary ones. Dates of the first kind within some 100 km then pull the estimate towards them.
 
+Roads other than motorways then grow as a network (atlas.derivations.road_network): whole ways between towns, the largest
+towns first, and the others once a road leads to them. A date of the first kind says that there was a road by then, so a
+way between towns may be older than the date of one part of it.
+
 `dates` compares all that, which takes minutes, and keeps the years in data/derived. `roads` writes the files and prints
 how far the estimates lie from known dates that they have not seen.
 """
@@ -19,7 +23,7 @@ from __future__ import annotations
 import json
 import multiprocessing
 import shutil
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from math import floor
@@ -29,11 +33,12 @@ import numpy as np
 import shapely
 import yaml
 from pydantic import BaseModel, ConfigDict, model_validator
-from scipy.ndimage import gaussian_filter
+from scipy.ndimage import gaussian_filter, maximum_filter
 from scipy.spatial import cKDTree
 
 from atlas.catalogue import LegendEntry, Uncertainty, VectorSet, build_catalogue, write_vectors
 from atlas.derivations.road_files import BOX, FAR, NEAR, packed, write_json
+from atlas.derivations.road_network import ends, grown, routes
 from atlas.derivations.road_use import FINE, WAYS, Line, Points, along, followed, joined, sphere
 from atlas.fetch import SourceLock, load_lock, raw_path
 from atlas.importers import grip, hyde, itinere, ohm_roads, viabundus
@@ -53,6 +58,12 @@ KNOWN_FROM, KNOWN_TO = 1700, 2015
 PULL_KM, PULLERS, OWN = 100.0, 12, 0.6
 # How far fields and towns count around a road, in cells of 5 minutes, and how much more a town counts than a field.
 AROUND, TOWNS = 4, 20
+# A town is the most built-up cell of 5 minutes within so many cells, and joins a crossing within so many kilometres.
+APART, TO_ROAD_KM = 3, 15.0
+# The part of a region's time within which its towns are joined, and how much longer a secondary road counts than a primary.
+JOINED, BYWAY = 0.6, 1.4
+# How many parts of the known dates are hidden in turn, to see how far the estimates lie from them.
+FOLDS = 5
 
 
 @dataclass(frozen=True)
@@ -73,6 +84,28 @@ def lengths(line: np.ndarray) -> np.ndarray:
     steps = np.diff(np.radians(line), axis=0)
     across = np.cos(np.radians((line[1:, 1] + line[:-1, 1]) / 2))
     return np.append(0, np.cumsum(np.hypot(steps[:, 0] * across, steps[:, 1]) * 6371.0088))
+
+
+def whole_lengths(lines: Sequence[np.ndarray]) -> np.ndarray:
+    """The kilometres of each line, all at once."""
+    size = np.array([len(line) for line in lines])
+    far = lengths(np.concatenate(lines))
+    last = np.cumsum(size) - 1
+    # The steps from one line to the next count for neither.
+    return far[last] - far[last - size + 1]
+
+
+def spots(points: np.ndarray) -> np.ndarray:
+    """A number for each place, to about a metre."""
+    whole = np.round(points * 1e5).astype(np.int64)
+    return whole[:, 0] * 100_000_000 + whole[:, 1]
+
+
+def between(line: np.ndarray, crossing: np.ndarray) -> Iterator[np.ndarray]:
+    """A line from crossing to crossing. `crossing` says which of its points are one."""
+    at = np.unique(np.concatenate([[0], np.flatnonzero(crossing), [len(line) - 1]]))
+    for a, b in zip(at, at[1:]):
+        yield line[a : b + 1]
 
 
 def cut(line: np.ndarray, km: float = PIECE_KM) -> Iterator[np.ndarray]:
@@ -96,17 +129,34 @@ def stretches(path: Path) -> Stretches:
                 points = np.repeat(roads.starts[own] - np.append(0, np.cumsum(size)[:-1]), size) + np.arange(size.sum())
                 lines = shapely.linestrings(roads.points[points].round(5), indices=np.repeat(np.arange(len(own)), size))
                 parts.setdefault((kind, int(country)), []).append(lines)
+    # Where three roads or more meet, of whatever kind.
+    every = np.concatenate([line for some in parts.values() for line in some])
+    tips = spots(np.concatenate([shapely.get_coordinates(shapely.get_point(every, i)) for i in (0, -1)]))
+    met, count = np.unique(tips, return_counts=True)
+    crossings = met[count > 2]
     lines, kinds, countries = [], [], []
     for (kind, country), some in sorted(parts.items()):
-        # Finer than the map draws them, so that nothing is lost here but work.
         merged = shapely.get_parts(shapely.line_merge(shapely.multilinestrings(np.concatenate(some))))
-        for line in shapely.simplify(merged, NEAR.tolerance / 2, preserve_topology=False):
+        points, owner = shapely.get_coordinates(merged, return_index=True)
+        crossing = np.isin(spots(points), crossings)
+        starts = np.append(np.searchsorted(owner, np.arange(len(merged))), len(points))
+        whole = [part for a, b in zip(starts, starts[1:]) for part in between(points[a:b], crossing[a:b])]
+        if not whole:  # nothing but a line without length
+            continue
+        # Finer than the map draws them, so that nothing is lost here but work.
+        size = [len(part) for part in whole]
+        joined_up = shapely.linestrings(np.concatenate(whole), indices=np.repeat(np.arange(len(whole)), size))
+        pieces = []
+        for line in shapely.simplify(joined_up, NEAR.tolerance / 2, preserve_topology=False):
             points = shapely.get_coordinates(line)
             if len(points) > 1 and (points[0] != points[-1]).any() or len(points) > 2:
-                cuts = list(cut(points))
-                lines += cuts
-                kinds += [kind] * len(cuts)
-                countries += [country] * len(cuts)
+                pieces.append(points)
+        if not pieces:
+            continue
+        cuts = [part for line, km in zip(pieces, whole_lengths(pieces)) for part in (cut(line) if km >= 1.5 * PIECE_KM else (line,))]
+        lines += cuts
+        kinds += [kind] * len(cuts)
+        countries += [country] * len(cuts)
     return Stretches(lines, np.array(kinds, np.int8), np.array(countries, np.int16))
 
 
@@ -122,6 +172,7 @@ class Region(BaseModel):
     countries: tuple[int, ...]
     roads: Span
     motorways: Span | None
+    mixed: bool = False
     note: str
     sources: tuple[str, ...]
 
@@ -242,6 +293,36 @@ def pulled(year: np.ndarray, places: np.ndarray, known: np.ndarray, known_year: 
     return out
 
 
+def towns(files: dict[str, Path], found: dict[int, Region], places: np.ndarray, country: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """The crossings that are towns, and the year in which each joins the network. `places` are the crossings, each with a
+    country. The largest town of a region joins first."""
+    out, years = [], []
+    names = np.array([found[c].name for c in country])
+    for name in np.unique(names):
+        here = np.flatnonzero(names == name)
+        first, last = found[int(country[here][0])].roads
+        built = gaussian_filter(np.mean([hyde.read(files[hyde.URBAN], hyde.URBAN, y) for y in moments((first, last))], axis=0), 0.7)
+        row, column = np.nonzero((built == maximum_filter(built, 2 * APART + 1)) & (built > 0))
+        middles = np.column_stack([(column + 0.5) / 12 - 180, 90 - (row + 0.5) / 12])
+        away, nearest = cKDTree(sphere(places[here])).query(sphere(middles), distance_upper_bound=TO_ROAD_KM * 1000)
+        some = np.flatnonzero(np.isfinite(away))
+        some = some[np.argsort(-built[row[some], column[some]], kind="stable")]
+        nodes = here[nearest[some]]
+        nodes = nodes[np.sort(np.unique(nodes, return_index=True)[1])]
+        out.append(nodes)
+        years.append(first + JOINED * (last - first) * np.arange(len(nodes)) / max(1, len(nodes)))
+    return np.concatenate(out), np.concatenate(years)
+
+
+def by_ways(year: np.ndarray, ways: Sequence[np.ndarray], sure: np.ndarray) -> np.ndarray:
+    """Years with which each way between two towns opens as a whole, in the middle year of its parts. A road in several
+    opens with the first, and one whose year is `sure` may have been there before."""
+    out = np.where(sure, year, np.inf)
+    for way in ways:
+        out[way] = np.minimum(out[way], np.median(year[way]))
+    return np.where(np.isfinite(out), out, year)
+
+
 def replaced_roads(release_root: Path) -> tuple[list[Line], np.ndarray]:
     """The older roads that a modern one replaced, and when, as the release shows them."""
     lines, years = [], []
@@ -287,18 +368,13 @@ def compare(path: Path, kept: Path, release_root: Path, data_dir: Path) -> str:
     """Date the roads of one region of GRIP4, and keep them. Gives a line that says how well."""
     found = stretches(path)
     count, places = len(found.lines), found.middles
-    km = np.array([lengths(line)[-1] for line in found.lines])
+    km = whole_lengths(found.lines)
     looks = along(*joined(found.lines), STEP)
     box = shapely.box(*(places.min(axis=0) - 1), *(places.max(axis=0) + 1))
 
     def near(lines: list[Line], years: np.ndarray, reach: float) -> np.ndarray:
         inside = np.flatnonzero(shapely.intersects(box, shapely.points([line[len(line) // 2] for line in lines])))
         return followed_years(looks, count, [lines[i] for i in inside], years[inside], reach)
-
-    dated = known_roads(data_dir)
-    motorway = found.kind == HIGHWAY
-    known = np.where(motorway, near(*dated[True], REACH), near(*dated[False], REACH))
-    old = np.where(motorway, 0, near(*replaced_roads(release_root), REACH_OF_OLD))
 
     # Few roads have no country. They take that of the road beside them.
     country = found.country.copy()
@@ -309,44 +385,69 @@ def compare(path: Path, kept: Path, release_root: Path, data_dir: Path) -> str:
     lands = regions()
     if unknown := set(country.tolist()) - lands.keys():
         raise ValueError(f"content/roads/built.yaml has no region for the countries {sorted(unknown)}")
+
+    dated = known_roads(data_dir)
+    known_motorway, known_other = near(*dated[True], REACH), near(*dated[False], REACH)
+    # Some highways are main roads of old, and the atlas dates them as such.
+    plain = np.array([lands[int(c)].motorways is None for c in country])
+    mixed = np.array([lands[int(c)].mixed for c in country])
+    motorway = (found.kind == HIGHWAY) & ~plain & ~(mixed & (known_motorway == 0))
+    kind = np.where((found.kind == HIGHWAY) & ~motorway, PRIMARY, found.kind)
+    known = np.where(motorway, known_motorway, known_other)
+    old = np.where(motorway, 0, near(*replaced_roads(release_root), REACH_OF_OLD))
+    sure = known > 0
+
     spans = {lands[int(c)].span(k) for c in np.unique(country) for k in (HIGHWAY, PRIMARY, SECONDARY)}
     lock = load_lock(SOURCES_DIR, hyde.SOURCE_ID)
     files = {name: raw_path(data_dir, lock.get(name).sha256) for name in (hyde.CROPLAND, hyde.URBAN)}
     land = {year: settled(files, year) for year in sorted({year for span in spans for year in moments(span)})}
-    alone, low, high = estimate(found.kind, country, places, km, lands, land)
-    sure = known > 0
-    year = np.clip(pulled(alone, places, sure, known, motorway), low, high)
-    year = np.where(old > 0, old, np.round(year / 10) * 10)
-    # Where an old road ran until a modern one came, there was a road all along.
-    year = np.where(sure, np.where(old > 0, np.minimum(known, old), known), year)
-    how = np.where(sure & (year == known), KNOWN, np.where(old > 0, REPLACED, ESTIMATED))
+    alone, low, high = estimate(kind, country, places, km, lands, land)
+
+    joints, crossings = ends(found.lines)
+    on_road = np.zeros(len(crossings), np.int16)
+    on_road[joints[~motorway].reshape(-1)] = np.repeat(country[~motorway], 2)
+    usable = np.flatnonzero(on_road)
+    town, joins = towns(files, lands, crossings[usable], on_road[usable])
+    cost = np.where(motorway, np.inf, km * np.where(kind == PRIMARY, 1, BYWAY))
+    ways, whole = routes(joints, len(crossings), cost, usable[town], joins, crossings)
+    inside = np.zeros(count, bool)
+    for way, when in zip(ways, whole):
+        alone[way] = np.where(inside[way], np.minimum(alone[way], when), when)
+        inside[way] = True
+    low = np.where(motorway, low, [lands[int(c)].roads[0] for c in country])
+
+    def dating(teachers: np.ndarray) -> np.ndarray:
+        """The year of each road, where only the known dates of `teachers` are known."""
+        guess = np.clip(pulled(alone, places, teachers, known, motorway), low, high)
+        # A known date says that there was a road by then. So it can make a way between towns older, but not younger.
+        guess = np.where(inside, np.minimum(guess, alone), guess)
+        year = by_ways(np.where(teachers, known, guess), ways, teachers)
+        year = np.where(old > 0, old, year)
+        return grown(joints, len(crossings), year, inside | (old > 0), teachers | motorway)
+
+    year = dating(sure)
+    how = np.where(old > 0, REPLACED, np.where(sure & (year == known), KNOWN, ESTIMATED))
+    year = np.where(how == ESTIMATED, np.round(year / 10) * 10, year)
+    # In squares of 2 degrees, what each year would be without the known dates of its own part of the world.
+    fold = (np.floor(places / 2).astype(int) @ [7, 13]) % FOLDS
+    unseen = np.choose(fold, [dating(sure & (fold != number)) for number in range(FOLDS)])
 
     kept.parent.mkdir(parents=True, exist_ok=True)
     np.savez(kept, points=np.concatenate(found.lines).astype(np.float32), sizes=[len(line) for line in found.lines],
-             kind=found.kind, country=country, alone=alone.astype(np.int16), known=known,
-             guess=unseen(alone, low, high, places, sure, known, motorway).astype(np.int16), year=year.astype(np.int16),
+             kind=found.kind, motorway=motorway, country=country, alone=alone.astype(np.int16), known=known,
+             guess=unseen.astype(np.int16), year=year.astype(np.int16),
              how=how.astype(np.int8), km=km.astype(np.float32))
     return f"{km.sum():,.0f} km, dated {km[how == KNOWN].sum() / km.sum():.0%}, from old roads {km[how == REPLACED].sum() / km.sum():.0%}"
-
-
-def unseen(alone: np.ndarray, low: np.ndarray, high: np.ndarray, places: np.ndarray, sure: np.ndarray, known: np.ndarray,
-           motorway: np.ndarray) -> np.ndarray:
-    """What each estimate would be without the known dates of its own part of the world, in squares of 2 degrees."""
-    fold = (np.floor(places / 2).astype(int) @ [7, 13]) % 5
-    guess = alone.copy()
-    for number in range(5):
-        hidden = fold == number
-        guess[hidden] = np.clip(pulled(alone, places, sure & ~hidden, known, motorway), low, high)[hidden]
-    return guess
 
 
 METHOD = (
     "The highways, primary and secondary roads of GRIP4, as they were in about 1997 to 2015, simplified to within about 80 "
     "metres. It has no dates, so the atlas gives each stretch of about 20 km a year. Where OpenHistoricalMap has a dated road "
     "along it, that is the year. Where an older road of the atlas ran along it until a modern one came, it begins then. "
-    "Everywhere else the year is an estimate: between the first and the last years in which the region built its roads "
-    "(content/roads/built.yaml), land that was settled densely (HYDE 3.3) comes first, and known dates near by pull the "
-    "estimate towards them. Many of these roads follow far older tracks. Roads that were given up or built over before "
+    "Everywhere else the year is an estimate between the first and the last years in which the region built its roads "
+    "(content/roads/built.yaml). The shortest ways between towns open first, those of the largest towns before others, and "
+    "the other roads follow once a road leads to them, where land was settled densely (HYDE 3.3) before the rest. Known "
+    "dates near by pull the estimates towards them. Many of these roads follow far older tracks. Roads that were given up or built over before "
     "GRIP4 was made are missing."
 )
 ATTRIBUTION = (
@@ -436,9 +537,9 @@ def dates(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str) 
 
 def off(files: list[Path]) -> str:
     """How far the estimates of the whole world lie from the dates that were hidden from them."""
-    known, guess, kind = (np.concatenate([np.load(path)[name] for path in files]) for name in ("known", "guess", "kind"))
+    known, guess, motorway = (np.concatenate([np.load(path)[name] for path in files]) for name in ("known", "guess", "motorway"))
     out = []
-    for name, group in (("motorways", kind == HIGHWAY), ("other roads", kind != HIGHWAY)):
+    for name, group in (("motorways", motorway), ("other roads", ~motorway)):
         away = np.abs(guess.astype(int) - known)[group & (known > 0)]
         out.append(f"half of those of {name} lay within {np.median(away):.0f} years, and nine in ten within {np.percentile(away, 90):.0f}")
     return "; ".join(out)

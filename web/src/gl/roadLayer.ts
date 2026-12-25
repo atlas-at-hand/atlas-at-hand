@@ -3,6 +3,7 @@
 import { json } from '../data/files';
 import { type FarRoad, PIECE, pieces, type RoadIndex, touches } from '../roads/roads';
 import { compile, type Device, type Program } from './device';
+import { PHONE } from './phone';
 import { rgb } from './ramp';
 import { ROAD_FRAGMENT, ROAD_OVERLAY_FRAGMENT, ROAD_VERTEX } from './roadShaders';
 import { FULL_VERTEX } from './shaders';
@@ -32,6 +33,8 @@ interface Pieces {
   array: WebGLVertexArrayObject;
   buffer: WebGLBuffer;
   count: number;
+  /** When the map last drew them, in milliseconds. */
+  used: number;
 }
 
 const FLOAT = 4;
@@ -39,10 +42,15 @@ const FLOAT = 4;
 const KEPT = 5;
 /** Where the simple lines of the far file would leave the roads by more than about a pixel, the near ones take over. */
 const NEAR_FROM = 1_200;
+/** Pieces of near lines to keep, 36 bytes each, and the milliseconds that those beyond it stay after they were last drawn. */
+const KEPT_NEAR = PHONE ? 600_000 : 2_000_000;
+const STAY = 10_000;
 /** Metres per pixel where secondary roads begin to show, and where they show in full. */
 const SECONDARY: [number, number] = [3_200, 1_500];
 /** The same for the primary roads of a dense set. */
 const PRIMARY: [number, number] = [6_500, 3_500];
+/** The secondary roads of a dense set are only in its near files. */
+const DENSE_SECONDARY: [number, number] = [1_200, 700];
 /** The light edge that sets a road apart from dark woods and from the colours of states. */
 const EDGE_COLOUR = '#f6ead2';
 /** Trade routes are light lines on a dark edge, so that they stand out from the roads. */
@@ -124,10 +132,12 @@ export class RoadLayer {
       if (held.near[i] === null) {
         held.near[i] = 'loading';
         void this.load<FarRoad[]>(scene.url(path), scene.index, (roads) => {
+          this.forget();
           held.near[i] = this.upload(roads, scene.index.parts.near);
         }, () => (held.near[i] = 'failed'));
       }
       const near = held.near[i];
+      if (near !== null && typeof near === 'object') near.used = performance.now();
       return (typeof near === 'object' ? near : held.far[i]) ?? [];
     });
   }
@@ -156,7 +166,7 @@ export class RoadLayer {
     // Roads widen as the map comes closer, from a hair's breadth on the whole globe.
     const widen = Math.min(2.2, Math.max(0.6, (3_000 / perPixel) ** 0.35));
     const shown = ([from, full]: [number, number]) => Math.min(1, Math.max(0, (from - perPixel) / (from - full)));
-    const secondary = shown(SECONDARY);
+    const secondary = shown(scene.index.dense ? DENSE_SECONDARY : SECONDARY);
     // Trade routes are wide enough to follow on the whole globe, and their tracks and rivers show there too.
     const wide = scene.routes ? 1.1 * Math.max(1, widen) : widen;
     gl.uniform2f(at('widths'), (scene.routes ? 1.25 : 1.1) * wide * ratio, (scene.routes ? 1 : 0.65) * wide * ratio);
@@ -197,7 +207,20 @@ export class RoadLayer {
       gl.vertexAttribDivisor(location, 1);
     }
     gl.bindVertexArray(null);
-    return { array, buffer, count: data.length / PIECE };
+    return { array, buffer, count: data.length / PIECE, used: performance.now() };
+  }
+
+  /** Lets go of near lines that have been out of view for a while, the longest first, once there are many. */
+  private forget(): void {
+    const all = [...this.held.values()].flatMap(({ near }) => near.flatMap((pieces, i) =>
+      pieces !== null && typeof pieces === 'object' ? [{ near, i, pieces }] : []));
+    let many = all.reduce((sum, { pieces }) => sum + pieces.count, 0);
+    for (const { near, i, pieces } of all.sort((a, b) => a.pieces.used - b.pieces.used)) {
+      if (many <= KEPT_NEAR || performance.now() - pieces.used < STAY) return;
+      this.drop(pieces);
+      near[i] = null;
+      many -= pieces.count;
+    }
   }
 
   private drop({ array, buffer }: Pieces): void {
