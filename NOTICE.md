@@ -124,7 +124,21 @@ premodern European transport and mobility", version 2.1,
 doi:10.5281/zenodo.25012263, https://www.viabundus.eu, licensed CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/). The atlas simplifies the lines,
 leaves out waterways and ferries, and estimates when roads without dates were in
-use, with today's roads of GRIP4 as below. No line of GRIP4 is in a release.
+use, with today's roads of GRIP4 as below.
+
+The roads of today (`grip4-2018/` in a release) are the highways, primary and
+secondary roads of GRIP4 (Meijer, J. R., Huijbregts, M. A. J., Schotten, C. G. J.
+and Schipper, A. M. (2018), "Global patterns of current and future road
+infrastructure", Environmental Research Letters 13, 064006,
+doi:10.5281/zenodo.6420961), licensed CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). They contain data from
+OpenStreetMap, © OpenStreetMap contributors, which stay under the ODbL 1.0
+(https://opendatacommons.org/licenses/odbl/1-0/). The atlas leaves out the
+smaller roads, joins and simplifies the lines and gives each a year in which it
+was built. That year is an estimate for most of them. It comes from the dated
+roads of OpenHistoricalMap (CC0, https://www.openhistoricalmap.org/copyright),
+the older roads named here, the fields and towns of HYDE 3.3 and
+`content/roads/built.yaml`.
 
 The trade routes (`trade-routes/`) and the peoples before 3000 BCE
 (`early-peoples/`) are the project's own, CC BY-SA 4.0, and name their sources
@@ -166,8 +180,7 @@ infrastructure", Environmental Research Letters 13, 064006,
 doi:10.5281/zenodo.6420961, CC BY 4.0), which contain data from OpenStreetMap
 (© OpenStreetMap contributors, ODbL,
 https://www.openstreetmap.org/copyright), and with those of Viabundus 2.1
-(CC BY 4.0, https://www.viabundus.eu). No line of GRIP4 is in a release. No
-terms are added to the licence.
+(CC BY 4.0, https://www.viabundus.eu). No terms are added to the licence.
 
 The sea-level records of Hibbert et al. (`hibbert-2018/` and
 `observations/hibbert-2018.rsl.json` in a release) are adapted from Hibbert, F.

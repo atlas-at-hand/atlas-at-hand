@@ -1,0 +1,101 @@
+import gzip
+import json
+
+import numpy as np
+import pytest
+import shapely
+from pydantic import ValidationError
+
+from atlas.derivations import modern_roads as modern
+from atlas.derivations.modern_roads import HIGHWAY, KNOWN, PRIMARY, SECONDARY, STILL, Dated, Region
+from atlas.derivations.road_use import along, joined
+from atlas.importers.ohm_roads import read_roads, year
+
+HERE = Region(name="Here", countries=(1,), roads=(1800, 1900), motorways=(1950, 2000), note="", sources=())
+
+
+def road(west, east, lat=50.0, points=50):
+    return np.column_stack([np.linspace(west, east, points), np.full(points, lat)])
+
+
+def test_a_long_road_is_cut_into_stretches_that_meet():
+    line = road(10, 11)
+    parts = list(modern.cut(line))
+    assert len(parts) == 4  # 71 km
+    assert all((a[-1] == b[0]).all() for a, b in zip(parts, parts[1:]))
+    assert (parts[0][0] == line[0]).all() and (parts[-1][-1] == line[-1]).all()
+
+
+def test_every_country_has_one_region_and_primary_roads_come_first():
+    found = modern.regions()
+    assert found[250].name == "France"
+    assert HERE.span(PRIMARY) == (1800, 1870) and HERE.span(SECONDARY) == (1830, 1900)
+    assert HERE.span(HIGHWAY) == (1950, 2000)
+    # A country without motorways has only large main roads.
+    assert HERE.model_copy(update={"motorways": None}).span(HIGHWAY) == (1800, 1900)
+
+
+def test_years_that_run_backward_or_past_the_source_are_refused():
+    for roads in ((1900, 1800), (1900, 2020)):
+        with pytest.raises(ValidationError):
+            Region(name="Here", countries=(1,), roads=roads, motorways=None, note="", sources=())
+
+
+def test_a_stretch_takes_the_year_of_a_dated_road_along_most_of_it():
+    lines = [road(10, 10.2), road(10, 10.2, 51), road(10, 10.2, 52)]
+    looks = along(*joined(lines), modern.STEP)
+    # The first is followed all along, 100 metres away, the second for a quarter of its way and the third not at all.
+    dated = [road(10, 10.2, 50.001), road(10, 10.05, 51)]
+    assert modern.followed_years(looks, 3, dated, np.array([1931, 1950]), modern.REACH).tolist() == [1931, 0, 0]
+    assert modern.followed_years(looks, 3, [], np.array([]), modern.REACH).tolist() == [0, 0, 0]
+
+
+def test_densely_settled_land_gets_its_roads_first():
+    places = np.array([[10.0, 50.0], [20.0, 50.0], [10.0, 50.0]])
+    land = np.zeros((2160, 4320))
+    land[:, 2280:2290] = 5  # 10 to 10.8 degrees east
+    years, low, high = modern.estimate(np.array([PRIMARY, PRIMARY, HIGHWAY]), np.array([1, 1, 1]), places, np.ones(3), {1: HERE},
+                                       {y: land for y in (1800, 1840, 1870, 1950, 1980, 2000)})
+    assert years[0] < years[1]
+    assert low.tolist() == [1800, 1800, 1950] and high.tolist() == [1870, 1870, 2000]
+
+
+def test_known_dates_pull_only_near_roads_of_their_own_group():
+    places = np.array([[10.0, 50.0], [10.1, 50.0], [40.0, 50.0], [10.1, 50.0]])
+    known = np.array([True, False, False, False])
+    out = modern.pulled(np.full(4, 1900.0), places, known, np.array([1840, 0, 0, 0]), np.array([0, 0, 0, 1]))
+    assert 1850 < out[1] < 1880
+    assert out[2:].tolist() == [1900, 1900]
+
+
+def test_files_hold_the_roads_of_each_box_with_how_their_year_is_known(tmp_path):
+    found = Dated([road(1, 1.2), road(1.2, 1.4), road(1, 1.4, 51), road(8, 8.4)], np.array([PRIMARY, PRIMARY, SECONDARY, HIGHWAY]),
+                  np.array([1850, 1850, 1870, 1960]), np.array([KNOWN, KNOWN, 0, 0]))
+    assert modern.write(modern.rows(found), tmp_path / "modern") == (3, 1850)
+    index = json.loads((tmp_path / "modern" / "index.json").read_text())
+    assert index["dense"] and [entry["path"] for entry in index["boxes"]] == ["modern/near/0_50.json", "modern/near/5_50.json"]
+    near = json.loads((tmp_path / "modern" / "near" / "0_50.json").read_text())
+    # Neighbours with one year are one road again, and the larger road comes last, on top.
+    assert [(row[:3], row[4]) for row in near] == [([1, 1870, STILL], 0), ([2, 1850, STILL], KNOWN)]
+    far = json.loads((tmp_path / "modern" / "far.json").read_text())
+    assert [[row[0] for row in box] for box in far] == [[2], [0]]
+
+
+def test_dated_roads_need_a_year_a_line_and_an_open_licence(tmp_path):
+    line = [{"lon": 1.0, "lat": 2.0}, {"lon": 1.1, "lat": 2.0}]
+    ways = [{"tags": {"highway": "trunk", "start_date": "1926-11-11", "ref": "US 1"}, "geometry": line},
+            {"tags": {"highway": "trunk", "start_date": "soon"}, "geometry": line},
+            {"tags": {"highway": "trunk", "start_date": "1950"}, "geometry": line[:1]},
+            {"tags": {"highway": "trunk", "start_date": "1950", "license": "CC-BY-NC-4.0"}, "geometry": line}]
+    path = tmp_path / "trunk.json.gz"
+    with gzip.open(path, "wt") as file:
+        json.dump({"elements": ways}, file)
+    (only,) = read_roads(path)
+    assert (only.start, only.end, only.name) == (1926, None, "US 1")
+    assert [year(text) for text in ("-0312", "0090", None, "19260")] == [-312, 90, None, None]
+
+
+def test_lines_are_whole_after_joining():
+    found = Dated([road(1, 1.2), road(1.2, 1.4)], np.array([PRIMARY] * 2), np.array([1850] * 2), np.array([0, 0]))
+    ((only,),) = modern.rows(found).values()
+    assert shapely.length(only[3]) == pytest.approx(0.4)

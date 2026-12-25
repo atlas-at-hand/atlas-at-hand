@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { inUse, legsAround, LOOKS, type NearLeg, type NearRoad, PIECE, pieces, roadsAround, touches, unpack, yearOfUse } from './roads';
+import { inUse, legsAround, LOOKS, type ModernRoad, type NearLeg, type NearRoad, PIECE, pieces, roadsAround, touches, unpack, yearOfUse } from './roads';
 
 const ROAD: NearRoad = [0, -311, 480, [125_000, 419_000, 5_000, -4_000], 'Roma-Capua', 'Via Appia', -311, null, 'A book', 1];
 const TRACK: NearRoad = [5, 100, 200, [125_000, 418_000, 5_000, -4_000], 'A-B', null, null, null, null, 0];
@@ -26,6 +26,14 @@ describe('roads', () => {
     expect(found[1]).toMatchObject({ main: false, certainty: 'hypothetical' });
     expect(roadsAround([TRACK, ROAD], 10_000, on, 300, 20)).toHaveLength(1);
     expect(roadsAround([TRACK, ROAD], 10_000, { lon: 12.75, lat: 45 }, 150, 20)).toEqual([]);
+  });
+
+  it('tells what kind of road of today one is, and how its year is known', () => {
+    const today: ModernRoad = [2, 1820, 9999, [125_000, 419_000, 5_000, -4_000], 1];
+    const [found] = roadsAround([today], 10_000, { lon: 12.75, lat: 41.7 }, 1900, 20);
+    expect(found).toMatchObject({ first: 1820, main: true, modern: { kind: 'primary', dated: 'replaced' } });
+    expect(roadsAround([today], 10_000, { lon: 12.75, lat: 41.7 }, 1800, 20)).toEqual([]);
+    expect(roadsAround([ROAD], 10_000, { lon: 12.75, lat: 41.7 }, 1, 20)[0]!.modern).toBeNull();
   });
 
   it('knows which boxes lie near a place, with degrees of longitude that narrow to the north', () => {

@@ -30,6 +30,8 @@ FILES = {
     "GRIP4_Region6_vector_shp.zip": "e2f3ec7515284cdc8b812a6a7e76e089",
     "GRIP4_Region7_vector_shp.zip": "25e1603fbd505bc6eb06059b2237e670",
 }
+# Africa, Europe, and the Middle East with Central Asia, which hold the Roman Empire and northern Europe.
+OLD_WORLD = ("Region3", "Region4", "Region5")
 DOWNLOADS = [Download(name, _ZENODO.format(name), md5) for name, md5 in FILES.items()]
 
 # GP_RTP: 1 highways, 2 primary, 3 secondary, 4 tertiary and 5 local roads.

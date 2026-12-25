@@ -14,6 +14,8 @@ uniform float year;
 // Of main and of secondary roads: their width in pixels and how strongly they show.
 uniform vec2 widths;
 uniform vec2 strengths;
+// How strongly main roads show that are not of the first rank.
+uniform float lesser;
 // The trade route that matters, counted from 1, or -1 where none matters more than the others.
 uniform float focus;
 // The width of the edge around a road, in pixels.
@@ -28,7 +30,7 @@ void main() {
   float route = floor(facts.x / ${LOOKS}.0);
   float look = facts.x - route * ${LOOKS}.0;
   bool secondary = mod(look, 2.0) > 0.5;
-  strength = (secondary ? strengths.y : strengths.x) * (focus < 0.0 || route == focus ? 1.0 : 0.3);
+  strength = (secondary ? strengths.y : look > 1.5 ? strengths.x * lesser : strengths.x) * (focus < 0.0 || route == focus ? 1.0 : 0.3);
   if (year < facts.y || year > facts.z || strength <= 0.0) return;
   // Certain roads are wider than conjectured ones, and hypothetical ones are dashed.
   width = (secondary ? widths.y : widths.x) * (look < 1.5 ? 1.35 : 1.0);

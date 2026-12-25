@@ -1,0 +1,497 @@
+# When today's main roads and motorways were built, region by region, for the stretches that no source dates.
+#
+# roads: from when to when most engineered roads were built: with a foundation, a hard surface or at least drains and bridges,
+#   for wagons or motor cars. Many of them follow far older tracks. Primary roads take the first 70% of this time and
+#   secondary roads the last 70%, and land that was settled densely comes before land that was not.
+# motorways: the same for roads with separate carriageways and no crossings. null where a region has few or none, and its
+#   largest roads then count as roads.
+# The last year is 2015 at most, when the map of roads that the atlas uses was made.
+# These years are estimates for a whole region. Where OpenHistoricalMap has many dated roads, the spans follow what lies
+# between the earliest and the latest tenth of them. Correct them, and give the work that says so under `sources`. An empty
+# list means that nobody has looked for one yet.
+# note: says which of the years are guesses.
+# countries: numbers of ISO 3166. Every country with roads belongs to one region.
+
+regions:
+  - name: Britain
+    countries: [826, 833, 831, 832]
+    roads: [1700, 1900]
+    motorways: [1960, 1990]
+    note: >-
+      Turnpike trusts spread in the 18th century, and in the 1830s they kept some 48,000 km. The military roads of the Scottish Highlands date from the 1720s on. The last years of both spans are guesses.
+    sources:
+      - "Turnpike trust (Wikipedia), https://en.wikipedia.org/wiki/Turnpike_trust"
+      - "Military roads of Scotland (Wikipedia), https://en.wikipedia.org/wiki/Military_roads_of_Scotland"
+
+  - name: Ireland
+    countries: [372]
+    roads: [1730, 1900]
+    motorways: [1983, 2010]
+    note: >-
+      Guesses, after the turnpikes of the 18th century.
+    sources: []
+
+  - name: France
+    countries: [250, 492, 20]
+    roads: [1730, 1900]
+    motorways: [1960, 2005]
+    note: >-
+      The state school of road engineers was founded in 1747, and Trudaine's atlas of 1745 to 1780 shows the royal roads. The first and last years are guesses.
+    sources:
+      - "Daniel-Charles Trudaine (Wikipedia), https://en.wikipedia.org/wiki/Daniel-Charles_Trudaine"
+
+  - name: Low Countries
+    countries: [56, 528, 442]
+    roads: [1720, 1900]
+    motorways: [1950, 1995]
+    note: >-
+      Guesses.
+    sources: []
+
+  - name: Germany
+    countries: [276]
+    roads: [1750, 1910]
+    motorways: [1935, 2000]
+    note: >-
+      The first engineered road (Chaussee) in Swabia was built in 1753, and Prussia built most of its own after 1807. The first motorway opened in 1932 between Cologne and Bonn. The other years are guesses.
+    sources:
+      - "Autobahn (Wikipedia), https://en.wikipedia.org/wiki/Autobahn"
+      - "Chaussee (Wikipedia), https://en.wikipedia.org/wiki/Chaussee"
+
+  - name: Alps
+    countries: [756, 40, 438]
+    roads: [1750, 1910]
+    motorways: [1960, 2000]
+    note: >-
+      The road over the Simplon was built from 1801 to 1805. The first Swiss motorway opened near Lucerne in 1955. The other years are guesses.
+    sources:
+      - "Motorways of Switzerland (Wikipedia), https://en.wikipedia.org/wiki/Motorways_of_Switzerland"
+      - "Simplon Pass (Wikipedia), https://en.wikipedia.org/wiki/Simplon_Pass"
+
+  - name: Italy
+    countries: [380, 674, 336, 470]
+    roads: [1770, 1950]
+    motorways: [1950, 1990]
+    note: >-
+      The first motorway, from Milan to the lakes, opened in 1924, and that from Milan to Rome in 1964. The other years are guesses.
+    sources:
+      - "Autostrade of Italy (Wikipedia), https://en.wikipedia.org/wiki/Autostrade_of_Italy"
+
+  - name: Iberia
+    countries: [724, 620, 292]
+    roads: [1761, 1950]
+    motorways: [1970, 2010]
+    note: >-
+      A decree of 1761 began Spain's first general plan of roads. The other years are guesses.
+    sources: []
+
+  - name: Nordic countries
+    countries: [752, 578, 208, 246, 234, 248, 744]
+    roads: [1800, 1965]
+    motorways: [1962, 2008]
+    note: >-
+      Guesses.
+    sources: []
+
+  - name: Iceland and Greenland
+    countries: [352, 304]
+    roads: [1890, 1980]
+    motorways: null
+    note: >-
+      Guesses.
+    sources: []
+
+  - name: Poland and the Baltic
+    countries: [616, 440, 428, 233]
+    roads: [1815, 1985]
+    motorways: [1980, 2013]
+    note: >-
+      Guesses. The oldest motorways are German ones of the 1930s.
+    sources: []
+
+  - name: Middle Danube
+    countries: [203, 703, 348]
+    roads: [1750, 1960]
+    motorways: [1975, 2012]
+    note: >-
+      Guesses.
+    sources: []
+
+  - name: Western Balkans
+    countries: [705, 191, 70, 688, 891, 499, 807, 8, 383]
+    roads: [1780, 1975]
+    motorways: [1972, 2012]
+    note: >-
+      Guesses.
+    sources: []
+
+  - name: Lower Danube
+    countries: [642, 498, 100]
+    roads: [1830, 1975]
+    motorways: [1975, 2013]
+    note: >-
+      Guesses.
+    sources: []
+
+  - name: Greece and Cyprus
+    countries: [300, 196]
+    roads: [1830, 1975]
+    motorways: [1973, 2010]
+    note: >-
+      Guesses.
+    sources: []
+
+  - name: Russia, Ukraine and Belarus
+    countries: [643, 804, 112]
+    roads: [1870, 1990]
+    motorways: [1985, 2014]
+    note: >-
+      Guesses. The first long paved road ran from Saint Petersburg to Moscow, and most others are Soviet.
+    sources: []
+
+  - name: Caucasus
+    countries: [268, 51, 31]
+    roads: [1799, 1980]
+    motorways: null
+    note: >-
+      The Georgian Military Road was begun in its present form in 1799 and finished in 1817. The last year is a guess.
+    sources:
+      - "Georgian Military Road (Wikipedia), https://en.wikipedia.org/wiki/Georgian_Military_Road"
+
+  - name: Central Asia
+    countries: [398, 417, 762, 795, 860]
+    roads: [1900, 1988]
+    motorways: null
+    note: >-
+      Guesses. Most roads are Soviet.
+    sources: []
+
+  - name: Mongolia
+    countries: [496]
+    roads: [1930, 2015]
+    motorways: null
+    note: >-
+      Guesses.
+    sources: []
+
+  - name: Turkey
+    countries: [792]
+    roads: [1860, 1985]
+    motorways: [1980, 2014]
+    note: >-
+      The first motorway opened in 1973. The other years are guesses.
+    sources:
+      - "Otoyol (Wikipedia), https://en.wikipedia.org/wiki/Otoyol"
+
+  - name: Levant and Iraq
+    countries: [760, 422, 400, 376, 275, 368]
+    roads: [1880, 1990]
+    motorways: [1965, 2005]
+    note: >-
+      Guesses.
+    sources: []
+
+  - name: Arabia
+    countries: [682, 887, 512, 784, 634, 48, 414]
+    roads: [1935, 2008]
+    motorways: [1970, 2012]
+    note: >-
+      Guesses. Nearly all roads came with the oil.
+    sources: []
+
+  - name: Iran
+    countries: [364]
+    roads: [1920, 1995]
+    motorways: [1970, 2014]
+    note: >-
+      Guesses.
+    sources: []
+
+  - name: Afghanistan
+    countries: [4]
+    roads: [1920, 2012]
+    motorways: null
+    note: >-
+      Guesses.
+    sources: []
+
+  - name: India, Pakistan, Bangladesh and Sri Lanka
+    countries: [356, 586, 50, 144]
+    roads: [1830, 1995]
+    motorways: [1997, 2015]
+    note: >-
+      The Grand Trunk Road was rebuilt between 1833 and 1860. In 1943 engineers planned for 532,700 km by 1963, which was reached in the late 1950s. The first expressway between cities, from Mumbai to Pune, opened in parts from 2000. The other years are guesses.
+    sources:
+      - "Roads in India (Wikipedia), https://en.wikipedia.org/wiki/Roads_in_India"
+      - "Expressways of India (Wikipedia), https://en.wikipedia.org/wiki/Expressways_of_India"
+      - "Grand Trunk Road (Wikipedia), https://en.wikipedia.org/wiki/Grand_Trunk_Road"
+
+  - name: Himalaya
+    countries: [524, 64]
+    roads: [1953, 2012]
+    motorways: null
+    note: >-
+      Guesses. Both countries had no motor roads to the outside before the 1950s.
+    sources: []
+
+  - name: China
+    countries: [156, 344, 446]
+    roads: [1913, 2000]
+    motorways: [1988, 2015]
+    note: >-
+      The first expressways opened in 1988. The first and the last year of the roads are guesses.
+    sources:
+      - "Expressways of China (Wikipedia), https://en.wikipedia.org/wiki/Expressways_of_China"
+
+  - name: Taiwan
+    countries: [158]
+    roads: [1900, 1980]
+    motorways: [1974, 2006]
+    note: >-
+      Guesses.
+    sources: []
+
+  - name: Japan
+    countries: [392]
+    roads: [1876, 1985]
+    motorways: [1963, 2012]
+    note: >-
+      The first section of the expressway from Nagoya to Kobe opened in 1963. The other years are guesses.
+    sources:
+      - "Expressways of Japan (Wikipedia), https://en.wikipedia.org/wiki/Expressways_of_Japan"
+
+  - name: Korea
+    countries: [410, 408]
+    roads: [1905, 1988]
+    motorways: [1968, 2012]
+    note: >-
+      The first expressway of South Korea opened on 21 December 1968. The other years are guesses.
+    sources:
+      - "Expressways in South Korea (Wikipedia), https://en.wikipedia.org/wiki/Expressways_in_South_Korea"
+
+  - name: Vietnam, Laos and Cambodia
+    countries: [704, 418, 116]
+    roads: [1898, 2000]
+    motorways: [2001, 2015]
+    note: >-
+      Guesses. The first roads are colonial.
+    sources: []
+
+  - name: Thailand
+    countries: [764]
+    roads: [1930, 1998]
+    motorways: [1981, 2010]
+    note: >-
+      Guesses.
+    sources: []
+
+  - name: Myanmar
+    countries: [104]
+    roads: [1870, 2005]
+    motorways: null
+    note: >-
+      Guesses.
+    sources: []
+
+  - name: Malaysia, Singapore and Brunei
+    countries: [458, 702, 96]
+    roads: [1880, 1995]
+    motorways: [1966, 2008]
+    note: >-
+      The motorway along Malaysia's west coast opened in stages from 1982 to 1994. The other years are guesses.
+    sources:
+      - "North–South Expressway (Malaysia) (Wikipedia), https://en.wikipedia.org/wiki/North–South_Expressway_(Malaysia)"
+
+  - name: Indonesia and East Timor
+    countries: [360, 626]
+    roads: [1808, 2000]
+    motorways: [1978, 2015]
+    note: >-
+      The Great Post Road over Java was built under Daendels, governor from 1808 to 1811, with forced labour that cost thousands of lives. The other years are guesses.
+    sources:
+      - "Great Post Road (Wikipedia), https://en.wikipedia.org/wiki/Great_Post_Road"
+
+  - name: Philippines
+    countries: [608]
+    roads: [1890, 1990]
+    motorways: [1968, 2012]
+    note: >-
+      Guesses.
+    sources: []
+
+  - name: Egypt and Libya
+    countries: [818, 434]
+    roads: [1920, 2000]
+    motorways: [1959, 2013]
+    note: >-
+      Guesses.
+    sources: []
+
+  - name: Maghreb
+    countries: [12, 504, 788, 732]
+    roads: [1840, 1985]
+    motorways: [1978, 2015]
+    note: >-
+      Guesses. The first roads are colonial.
+    sources: []
+
+  - name: West Africa
+    countries: [204, 854, 132, 270, 288, 324, 384, 430, 466, 478, 562, 566, 624, 686, 694, 768]
+    roads: [1900, 2003]
+    motorways: null
+    note: >-
+      Guesses. The first motor roads are colonial, and many were built with forced labour.
+    sources: []
+
+  - name: Central Africa
+    countries: [120, 140, 148, 178, 180, 226, 266, 678, 24]
+    roads: [1910, 2006]
+    motorways: null
+    note: >-
+      Guesses. The first motor roads are colonial, and many were built with forced labour.
+    sources: []
+
+  - name: East Africa
+    countries: [108, 404, 646, 800, 834, 231, 232, 262, 706, 729, 728, 736]
+    roads: [1900, 2006]
+    motorways: null
+    note: >-
+      Guesses.
+    sources: []
+
+  - name: Southern Africa
+    countries: [710, 426, 748, 516, 72]
+    roads: [1845, 1985]
+    motorways: [1965, 2005]
+    note: >-
+      Thomas Bain planned and built more than 900 km of roads and passes of the Cape between 1848 and 1888. The other years are guesses.
+    sources:
+      - "Thomas Charles John Bain (Wikipedia), https://en.wikipedia.org/wiki/Thomas_Charles_John_Bain"
+
+  - name: Zambia, Zimbabwe, Malawi and Mozambique
+    countries: [716, 894, 454, 508]
+    roads: [1900, 1995]
+    motorways: null
+    note: >-
+      Guesses.
+    sources: []
+
+  - name: Islands of the Indian Ocean
+    countries: [450, 174, 175, 690, 480, 638, 462, 86]
+    roads: [1820, 1990]
+    motorways: null
+    note: >-
+      Guesses.
+    sources: []
+
+  - name: Islands of the South Atlantic
+    countries: [654, 238, 239]
+    roads: [1830, 1995]
+    motorways: null
+    note: >-
+      Guesses.
+    sources: []
+
+  - name: United States
+    countries: [840, 60, 666]
+    roads: [1785, 1935]
+    motorways: [1950, 1992]
+    note: >-
+      Turnpikes and state roads came first in the east, and roads for motor cars nearly everywhere after the federal law of 1916. Most of the Interstates were built from 1956 to 1992. The other years are guesses.
+    sources:
+      - "Good Roads Movement (Wikipedia), https://en.wikipedia.org/wiki/Good_Roads_Movement"
+      - "Interstate Highway System (Wikipedia), https://en.wikipedia.org/wiki/Interstate_Highway_System"
+
+  - name: Canada
+    countries: [124]
+    roads: [1793, 1971]
+    motorways: [1955, 2005]
+    note: >-
+      The last gap in the network of the Trans-Canada Highway was closed in 1971. The other years are guesses.
+    sources:
+      - "Trans-Canada Highway (Wikipedia), https://en.wikipedia.org/wiki/Trans-Canada_Highway"
+
+  - name: Mexico
+    countries: [484]
+    roads: [1925, 1988]
+    motorways: [1952, 2012]
+    note: >-
+      In 1950 Mexico was the first country of Latin America to finish its part of the Pan-American Highway. The other years are guesses.
+    sources:
+      - "Pan-American Highway (Wikipedia), https://en.wikipedia.org/wiki/Pan-American_Highway"
+
+  - name: Central America
+    countries: [320, 222, 340, 558, 188, 591, 84]
+    roads: [1925, 1998]
+    motorways: null
+    note: >-
+      Guesses, after the agreement of 1937 on the Pan-American Highway.
+    sources:
+      - "Pan-American Highway (Wikipedia), https://en.wikipedia.org/wiki/Pan-American_Highway"
+
+  - name: Caribbean
+    countries: [192, 214, 332, 388, 630, 780, 52, 28, 44, 136, 212, 308, 312, 474, 500, 659, 662, 670, 660, 796, 850, 92, 531, 533, 534, 535, 652, 663]
+    roads: [1800, 1975]
+    motorways: [1960, 2005]
+    note: >-
+      Guesses.
+    sources: []
+
+  - name: Northern Andes
+    countries: [170, 862, 218, 604, 68]
+    roads: [1905, 1995]
+    motorways: [1953, 2012]
+    note: >-
+      Guesses.
+    sources: []
+
+  - name: Guianas
+    countries: [328, 740, 254]
+    roads: [1880, 2000]
+    motorways: null
+    note: >-
+      Guesses.
+    sources: []
+
+  - name: Brazil
+    countries: [76]
+    roads: [1861, 1995]
+    motorways: [1947, 2012]
+    note: >-
+      The road from Petrópolis to Juiz de Fora was paved in 1861, the first in Latin America. Brazil had 35,496 km of paved roads in 1967. The other years are guesses.
+    sources:
+      - "Brazilian Highway System (Wikipedia), https://en.wikipedia.org/wiki/Brazilian_Highway_System"
+
+  - name: Argentina, Chile, Uruguay and Paraguay
+    countries: [32, 152, 858, 600]
+    roads: [1890, 1985]
+    motorways: [1960, 2012]
+    note: >-
+      In 1931 Argentina had only 2,000 km of roads, and in 1932 it founded its national road office. The other years are guesses.
+    sources:
+      - "Dirección Nacional de Vialidad (Wikipedia), https://en.wikipedia.org/wiki/Dirección_Nacional_de_Vialidad"
+
+  - name: Australia
+    countries: [36, 574]
+    roads: [1810, 1989]
+    motorways: [1962, 2013]
+    note: >-
+      The states founded their road offices between 1913 and 1926, and by 1989 the last gravel on the national highways was sealed. The other years are guesses.
+    sources:
+      - "Highways in Australia (Wikipedia), https://en.wikipedia.org/wiki/Highways_in_Australia"
+
+  - name: New Zealand
+    countries: [554]
+    roads: [1840, 1970]
+    motorways: [1950, 2013]
+    note: >-
+      Guesses.
+    sources: []
+
+  - name: Islands of the Pacific
+    countries: [242, 598, 90, 540, 548, 583, 584, 585, 316, 580, 882, 16, 776, 184, 258, 570, 798, 520, 296, 876, 772, 162, 166]
+    roads: [1880, 1998]
+    motorways: null
+    note: >-
+      Guesses.
+    sources: []
