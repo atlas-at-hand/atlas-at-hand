@@ -418,17 +418,18 @@ def compare(path: Path, kept: Path, release_root: Path, data_dir: Path) -> str:
     land = {year: settled(files, year) for year in sorted({year for span in spans for year in moments(span)})}
     alone, low, high = estimate(kind, country, places, km, lands, land)
 
-    since = settled_since(files, places)
+    joints, crossings = ends(found.lines)
+    # Together, since each year of HYDE takes half a second to read.
+    since, since_there = np.split(settled_since(files, np.concatenate([places, crossings])), [count])
     low = np.where(motorway, low, np.maximum([lands[int(c)].roads[0] for c in country], since))
     high = np.maximum(low, high)
     alone = np.clip(alone, low, high)
 
-    joints, crossings = ends(found.lines)
     on_road = np.zeros(len(crossings), np.int16)
     on_road[joints[~motorway].reshape(-1)] = np.repeat(country[~motorway], 2)
     usable = np.flatnonzero(on_road)
     town, joins = towns(files, lands, crossings[usable], on_road[usable])
-    joins = np.maximum(joins, settled_since(files, crossings[usable[town]]))
+    joins = np.maximum(joins, since_there[usable[town]])
     cost = np.where(motorway, np.inf, km * np.where(kind == PRIMARY, 1, BYWAY))
     ways, whole = routes(joints, len(crossings), cost, usable[town], joins, crossings)
     inside = np.zeros(count, bool)
