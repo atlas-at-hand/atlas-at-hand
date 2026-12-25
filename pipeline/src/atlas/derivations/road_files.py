@@ -18,6 +18,8 @@ from atlas.importers.itinere import CERTAINTIES, Segment
 
 # The size of a box in degrees.
 BOX = 5
+# The last year of a road that is still followed, which the map reads as such.
+STILL = 9999
 # How far a line may leave the source's, and the parts of a degree it is written in.
 @dataclass(frozen=True)
 class Level:
@@ -32,8 +34,8 @@ class Road:
     segment: Segment
     first: int
     last: int
-    # Whether it shows until a modern road took its place.
-    replaced: bool = False
+    # The year in which a modern road took over its line, or 0. The old road shows on, since people still go that way.
+    replaced: int = 0
 
     @property
     def look(self) -> int:
@@ -43,6 +45,13 @@ class Road:
 def astronomical(year: int | None) -> int | None:
     """A year as a source writes it, where -312 is 312 BCE."""
     return None if year is None else from_era(abs(year), Era.BCE if year < 0 else Era.CE)
+
+
+def lengths(line: np.ndarray) -> np.ndarray:
+    """Kilometres from the start of a line to each of its points."""
+    steps = np.diff(np.radians(line), axis=0)
+    across = np.cos(np.radians((line[1:, 1] + line[:-1, 1]) / 2))
+    return np.append(0, np.cumsum(np.hypot(steps[:, 0] * across, steps[:, 1]) * 6371.0088))
 
 
 def packed(line: tuple[tuple[float, float], ...], level: Level) -> list[int]:
@@ -81,7 +90,7 @@ def write_roads(id: str, kept: list[Road], places: dict[int, np.ndarray], releas
         far.append([[road.look, road.first, road.last, packed(road.segment.line, FAR)] for road in inside])
         write_json(folder / "near" / f"{name}.json", [
             [road.look, road.first, road.last, packed(road.segment.line, NEAR), road.segment.name, road.segment.itinerary,
-             astronomical(road.segment.start), astronomical(road.segment.end), road.segment.bibliography, int(road.replaced)] for road in inside])
+             astronomical(road.segment.start), astronomical(road.segment.end), road.segment.bibliography, road.replaced] for road in inside])
     first_year, last_year = min(road.first for road in kept), max(road.last for road in kept)
     write_json(folder / "far.json", far)
     write_json(folder / "index.json", {

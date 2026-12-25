@@ -2,7 +2,8 @@
 
 A road shows for as long as it was used, so the question is whether later roads still follow it. `use` looks at every
 road each STEP metres. A later road follows it there if it runs the same way within REACH. If that holds for half of
-the road or more, it stayed in use until a modern road took its place, and otherwise it was given up long before.
+the road or more, people still go that way: the road shows on, and `taken_over` estimates when a modern road took its line.
+Otherwise it was given up long before.
 A road that is left as a gap between two others would be odd, so each takes half its answer from the roads that it meets
 (`with_neighbours`). Of the roads kept, that joins 92% into networks of over 1,000 km, where each road on its own gives
 85%. content/roads/end_of_use.yaml says when either happened, region by region, and `end` picks the year in that span.
@@ -25,6 +26,7 @@ from pydantic import BaseModel, ConfigDict, model_validator
 from scipy.sparse import csr_array
 from scipy.spatial import cKDTree
 
+from atlas.derivations.road_files import STILL
 from atlas.fetch import load_lock, raw_path
 from atlas.importers import grip, viabundus
 from atlas.importers.itinere import Segment
@@ -283,16 +285,41 @@ def regions(path: Path = CONTENT_DIR / "roads" / "end_of_use.yaml") -> dict[int,
     return out
 
 
-def end(found: Use, region: Region, start: int) -> int:
-    """The estimated last year of use of a road from `start`, to the nearest ten, since nobody knows it better."""
+def drift(at: np.ndarray) -> np.ndarray:
+    """A number from -1 to 1 for each place, nearly the same for places close by. Estimates for a whole region that
+    lean on it do not all fall in one year, and neighbours still change together."""
+    lon, lat = np.asarray(at, float).reshape(-1, 2).T
+    return (np.sin(lon * 5.1 + lat * 2.3) + np.sin(lat * 7.7 - lon * 3.1 + 1.3) + np.sin(lon * 11.9 + lat * 9.1 + 4.2)) / 3
+
+
+def chance(at: np.ndarray) -> np.ndarray:
+    """A number from 0 to 1 for each place, always the same and unlike that of its neighbours."""
+    lon, lat = np.asarray(at, float).reshape(-1, 2).T
+    return (np.sin(lon * 127.1 + lat * 311.7) * 43758.5453) % 1
+
+
+# How many years `drift` may move an estimate.
+DRIFT = 12
+
+
+def taken_over(found: Use, region: Region, start: int, off: float = 0) -> int:
+    """The estimated year in which a modern road took over the line of a road from `start`, or 0 where none did."""
+    if found.today < HALF:
+        return 0
+    (first, last), part = region.replaced, (found.kind - 1) / (LOWEST - 1)
+    first = max(first, start)
+    return max(round(first + part * max(last - first, 0) + off * DRIFT), start + 1)
+
+
+def end(found: Use, region: Region, start: int, off: float = 0) -> int:
+    """The estimated last year of use of a road from `start`: STILL where a road of today follows it."""
     if found.today >= HALF:
-        (first, last), part = region.replaced, (found.kind - 1) / (LOWEST - 1)
-    else:
-        (first, last), part = region.given_up, found.today / HALF
+        return STILL
+    first, last = region.given_up
     # A road built after others were given up had its own time.
     first = max(first, start)
-    year = round((first + part * max(last - first, 0)) / 10) * 10
-    return max(year, VIABUNDUS_END) if found.medieval >= HALF else year
+    year = max(round(first + found.today / HALF * max(last - first, 0) + off * DRIFT), start)
+    return max(year, VIABUNDUS_END + round(off * DRIFT)) if found.medieval >= HALF else year
 
 
 def save(uses: dict[int, Use], path: Path) -> None:

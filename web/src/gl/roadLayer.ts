@@ -39,7 +39,7 @@ interface Pieces {
 
 const FLOAT = 4;
 /** Indexes kept on the GPU: as many as a release has. */
-const KEPT = 5;
+const KEPT = 7;
 /** Where the simple lines of the far file would leave the roads by more than about a pixel, the near ones take over. */
 const NEAR_FROM = 1_200;
 /** The near files of a dense set are large, so they load for a smaller part of the world. */

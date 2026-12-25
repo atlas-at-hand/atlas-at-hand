@@ -2,14 +2,16 @@
 
 import { useMemo } from 'react';
 import type { RoadScene } from '../gl/roadLayer';
-import { type Leg, legsAround, type NearLeg, type ModernRoad, type NearRoad, type Road, type RoadIndex, roadsAround, type Route, touches } from '../roads/roads';
+import { type Leg, legsAround, type NearLeg, type ModernRoad, type NearRoad, type OldWay, type Road, type RoadIndex, roadsAround, type Route, touches } from '../roads/roads';
 import { type Catalogue, dataUrl, type VectorSet } from './catalogue';
 import { useFile, useFiles } from './files';
 import type { LayerId } from '../state/mapState';
 
 /** The release's sets of roads and trade routes, of the layers that are on. */
 export function roadsOf(catalogue: Catalogue | null, layers: readonly LayerId[]): VectorSet[] {
-  return (catalogue?.vectors ?? []).filter(({ layer }) => (layer === 'roads' || layer === 'routes') && layers.includes(layer));
+  // Later networks lie over earlier ones, and the trade routes over them all.
+  return (catalogue?.vectors ?? []).filter(({ layer }) => (layer === 'roads' || layer === 'routes') && layers.includes(layer))
+    .sort((a, b) => Number(a.layer === 'routes') - Number(b.layer === 'routes') || a.first_year - b.first_year);
 }
 
 /** Whether a set covers a year. */
@@ -63,7 +65,7 @@ function useNear<Row>(release: string, indexes: readonly RoadIndex[], point: At,
 
 /** The roads near a point in a year, the nearest first. Null while they load. */
 export function useRoadsHere(release: string, indexes: readonly RoadIndex[], point: At, year: number, onError: (error: unknown) => void): Road[] | null {
-  const near = useNear<NearRoad | ModernRoad>(release, indexes, point, ROADS_KM, onError);
+  const near = useNear<NearRoad | ModernRoad | OldWay>(release, indexes, point, ROADS_KM, onError);
   return useMemo(
     () => (near && point ? near.flatMap(({ parts, rows }) => roadsAround(rows, parts, point, year, ROADS_KM)).sort((a, b) => a.km - b.km) : null),
     [near, point, year],

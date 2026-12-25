@@ -17,18 +17,23 @@ export interface RoadIndex {
 }
 export type Box = [west: number, south: number, east: number, north: number];
 
+/** The last year of a road that is still there. */
+export const STILL = 9999;
+
 /** Its look, the first and the last year it shows, and its packed line. */
 type Drawn = readonly [look: number, first: number, last: number, line: readonly number[]];
 /** With the number of its trade route, if it belongs to one. */
 export type FarRoad = readonly [...Drawn, route?: unknown, ...unknown[]];
 export type NearRoad = readonly [
   ...Drawn, name: string, road: string | null, start: number | null, end: number | null, works: string | null,
-  replaced: 0 | 1,
+  replaced: number,
 ];
 
 /** A road of today: how its year is known stands where older ones have their name, and then what kind of road it is. */
 export type ModernRoad = readonly [...Drawn, dated: 0 | 1 | 2 | 3, kind: 1 | 2 | 3];
-/** In the order of the pipeline's ESTIMATED, REPLACED, KNOWN and LINK: a guess, the end of the old road under it, a source, or a line over a gap. */
+/** A way that no source has, where the atlas thinks that people went before the road of today (old_ways.py). */
+export type OldWay = readonly [...Drawn, 'way'];
+/** In the order of the pipeline's ESTIMATED, REPLACED, KNOWN and LINK: a guess, the time when it took the line of an old road, a source, or a line over a gap. */
 const DATED = ['guessed', 'replaced', 'known', 'link'] as const;
 /** In the order of HIGHWAY, PRIMARY and SECONDARY in pipeline/src/atlas/derivations/modern_roads.py, which begin at 1. */
 const MODERN = ['highway', 'primary', 'secondary'] as const;
@@ -131,8 +136,10 @@ export interface Road {
   /** The first and the last year it shows. */
   first: number;
   last: number;
-  /** Whether a modern road took its place then, as far as the atlas can tell. */
-  replaced: boolean;
+  /** The year in which a modern road took its line, as far as the atlas can tell. Null where none did. */
+  replaced: number | null;
+  /** Whether no source has it, and the atlas only thinks that people went this way. */
+  guessed: boolean;
   /** What kind of road of today it is, and how the year is known in which it was built. Null for older roads. */
   modern: { kind: (typeof MODERN)[number]; dated: (typeof DATED)[number] } | null;
   km: number;
@@ -156,7 +163,7 @@ function away(line: readonly number[], parts: number, { lat, lon }: { lat: numbe
 }
 
 /** The roads that show in a year within some kilometres of a place, the nearest first. */
-export function roadsAround(roads: readonly (NearRoad | ModernRoad)[], parts: number, place: { lat: number; lon: number }, year: number, km: number): Road[] {
+export function roadsAround(roads: readonly (NearRoad | ModernRoad | OldWay)[], parts: number, place: { lat: number; lon: number }, year: number, km: number): Road[] {
   const found: Road[] = [];
   for (const row of roads) {
     const [look, first, last, line] = row;
@@ -164,12 +171,17 @@ export function roadsAround(roads: readonly (NearRoad | ModernRoad)[], parts: nu
     const nearest = away(line, parts, place);
     if (nearest > km) continue;
     const shared = { main: isMain(look), certainty: certaintyOf(look), first, last, km: nearest };
+    const unnamed = { name: '', road: null, start: null, end: null, works: null, replaced: null };
+    if (row.length === 5) {
+      found.push({ ...shared, ...unnamed, guessed: true, modern: null });
+      continue;
+    }
     if (row.length === 6) {
-      found.push({ ...shared, name: '', road: null, start: null, end: null, works: null, replaced: false, modern: { kind: MODERN[row[5] - 1]!, dated: DATED[row[4]] } });
+      found.push({ ...shared, ...unnamed, guessed: false, modern: { kind: MODERN[row[5] - 1]!, dated: DATED[row[4]] } });
       continue;
     }
     const [, , , , name, road, start, end, works, replaced] = row;
-    found.push({ ...shared, name, road, start, end, works, replaced: replaced === 1, modern: null });
+    found.push({ ...shared, name, road, start, end, works, replaced: replaced || null, guessed: false, modern: null });
   }
   return found.sort((a, b) => a.km - b.km);
 }

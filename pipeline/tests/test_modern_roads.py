@@ -124,8 +124,8 @@ def test_a_loose_piece_is_joined_to_the_next_road_but_not_across_water():
 def test_files_hold_the_roads_of_each_box_with_how_their_year_is_known(tmp_path):
     found = Dated([road(1, 1.2), road(1.2, 1.4), road(1, 1.4, 51), road(8, 8.4), road(9, 9.008), road(6, 6.4, 52)],
                   np.array([PRIMARY, PRIMARY, SECONDARY, HIGHWAY, HIGHWAY, SECONDARY]), np.arange(6) == 5,
-                  np.array([1850, 1850, 1870, 1960, 1970, 1880]), np.array([KNOWN, KNOWN, 0, 0, 0, 0]))
-    assert modern.write(modern.rows(found), tmp_path / "modern") == (5, 1850)
+                  np.array([1850, 1850, 1870, 1960, 1970, 1880]), np.array([KNOWN, KNOWN, 0, 0, 0, 0]), np.full(6, STILL))
+    assert modern.write(modern.rows(found), tmp_path / "modern") == (5, 1850, STILL)
     index = json.loads((tmp_path / "modern" / "index.json").read_text())
     assert index["dense"] and [entry["path"] for entry in index["boxes"]] == ["modern/near/0_50.json", "modern/near/5_50.json"]
     near = json.loads((tmp_path / "modern" / "near" / "0_50.json").read_text())
@@ -150,7 +150,18 @@ def test_dated_roads_need_a_year_a_line_and_an_open_licence(tmp_path):
     assert [year(text) for text in ("-0312", "0090", None, "19260")] == [-312, 90, None, None]
 
 
+def test_a_highway_on_an_older_road_was_a_main_road_first():
+    here, mixed = HERE, HERE.model_copy(update={"mixed": True})
+    kind, motorway = np.array([HIGHWAY, HIGHWAY, HIGHWAY, SECONDARY]), np.array([False, True, False, False])
+    places = np.array([[10.0, 50.0], [10.1, 50.0], [20.0, 50.0], [10.0, 50.0]])
+    kinds, years, how, last, again = modern.as_built(kind, motorway, np.array([1, 1, 2, 1]), np.array([1800, 1966, 1810, 1900]), np.array([modern.REPLACED, KNOWN, 0, 0]),
+                                                     places, {1: here, 2: mixed})
+    assert kinds.tolist() == [PRIMARY, HIGHWAY, PRIMARY, SECONDARY, HIGHWAY]
+    assert years.tolist() == [1800, 1966, 1810, 1900, 1966] and last.tolist() == [1965, STILL, STILL, STILL, STILL]
+    assert again.tolist() == [0] and how[-1] == modern.ESTIMATED
+
+
 def test_lines_are_whole_after_joining():
-    found = Dated([road(1, 1.2), road(1.2, 1.4)], np.array([PRIMARY] * 2), np.zeros(2, bool), np.array([1850] * 2), np.array([0, 0]))
+    found = Dated([road(1, 1.2), road(1.2, 1.4)], np.array([PRIMARY] * 2), np.zeros(2, bool), np.array([1850] * 2), np.array([0, 0]), np.full(2, STILL))
     ((only,),) = modern.rows(found).values()
-    assert shapely.length(only[4]) == pytest.approx(0.4)
+    assert shapely.length(only[5]) == pytest.approx(0.4)

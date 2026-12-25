@@ -7,8 +7,9 @@ import numpy as np
 import pytest
 
 from atlas.catalogue import Catalogue
-from atlas.derivations.road_use import Region, Use, along, end, followed, joined, moved, regions, with_neighbours
-from atlas.derivations.roman_roads import FAR, LAST_YEAR, NEAR, Road, conquests, dated, middle, packed, write
+from atlas.derivations.road_network import spreading
+from atlas.derivations.road_use import STILL, Region, Use, along, chance, drift, end, followed, joined, moved, regions, taken_over, with_neighbours
+from atlas.derivations.roman_roads import FAR, LAST_YEAR, NEAR, Road, begun, conquests, dated, middle, packed, write
 from atlas.importers.grip import read_roads
 from atlas.importers.itinere import Segment, read_segments
 from atlas.paths import SOURCES_DIR
@@ -55,30 +56,55 @@ LOST, KEPT = Use(0.25, 2, 0, 380), Use(0.5, 2.5, 0, 380)
 
 
 def test_years_come_from_the_source_before_the_estimates():
-    def years(held=-263, found=LOST, **changes):
-        road = dated(replace(ROAD, **changes), held, found, REGION)
+    def years(built=-263, found=LOST, **changes):
+        road = dated(replace(ROAD, **changes), built, found, REGION)
         return road.first, road.last, road.replaced
-    assert years() == (-263, 700, False)
-    assert years(found=KEPT) == (-263, 1820, True)
+    first, last, replaced = years()
+    assert first == -263 and abs(last - 700) <= 12 and replaced == 0
+    # People still go along a road that one of today follows.
+    first, last, replaced = years(found=KEPT)
+    assert (first, last) == (-263, STILL) and abs(replaced - 1825) <= 12
     # 312 BCE is the astronomical year -311.
-    assert years(start=-312) == (-311, 700, False)
-    assert years(start=98, end=300, found=KEPT) == (98, 300, False)
+    assert years(start=-312)[0] == -311
+    assert years(start=98, end=300, found=KEPT) == (98, 300, 0)
     # Gone before Rome came, and built when others of its kind were already given up.
-    assert years(end=-300) == (-299, -299, False)
-    assert years(start=700) == (700, 800, False)
-    assert years(start=1200) == (1200, 1200, False)
-    assert years(held=None) == (116, 700, False)
+    assert years(end=-300) == (-299, -299, 0)
+    assert years(start=700)[0] == 700 and abs(years(start=700)[1] - 800) <= 12
+    assert years(start=1200)[0] == 1200 and 1200 <= years(start=1200)[1] <= 1212
     with pytest.raises(ValueError, match="before it starts"):
         years(start=300, end=200)
 
 
 def test_less_of_a_road_followed_means_an_earlier_end():
     ends = [end(Use(share, 2, 0, 380), REGION, 0) for share in (0, 0.1, 0.3, 0.49)]
-    assert ends == sorted(ends) and (ends[0], ends[-1]) == (500, 890)
-    # A highway took over before a small road did.
-    assert [end(Use(1, kind, 0, 380), REGION, 0) for kind in (1, 4)] == [1750, 1900]
+    assert ends == sorted(ends) and (ends[0], ends[-1]) == (500, 892)
+    # A highway took over before a small road did, and the way was used on.
+    assert [taken_over(Use(1, kind, 0, 380), REGION, 0) for kind in (1, 4)] == [1750, 1900]
+    assert end(Use(1, 1, 0, 380), REGION, 0) == STILL and taken_over(Use(0.2, 1, 0, 380), REGION, 0) == 0
     # A road that was in use between 1350 and 1650 was not given up before.
     assert end(Use(0, 0, 0.6, 380), REGION, 0) == 1650
+
+
+def test_estimates_of_neighbours_change_together():
+    places = np.array([[12.5, 41.9], [12.51, 41.9], [18.0, 44.0]])
+    assert abs(drift(places[:1])[0] - drift(places[1:2])[0]) < 0.1 and np.abs(drift(places)).max() <= 1
+    assert ((chance(places) >= 0) & (chance(places) < 1)).all() and chance(places).tolist() == chance(places).tolist()
+
+
+def test_roads_are_built_onwards_from_those_that_are_there():
+    # Four roads of 100 km in a row, and one that nothing reaches.
+    joints, places = np.array([[0, 1], [1, 2], [2, 3], [3, 4], [5, 6]]), np.array([[i, 0.0] for i in range(5)] + [[50, 0], [51, 0]], float)
+    opens, known = np.array([-300.0, -300, -300, 0, -300]), np.array([False, False, True, False, False])
+    opens[2] = -290
+    year = spreading(joints, places, np.full(5, 100.0), opens, known, np.full(5, 10.0), 0)
+    assert year[0] == -300 and year[1] == -290 and year[2] == -290 and year[3] == 0 and np.isinf(year[4])
+
+
+def test_a_conquered_land_does_not_get_all_its_roads_in_one_year():
+    chain = [replace(ROAD, id=i, line=((12.5 + i / 2, 41.9), (13.0 + i / 2, 41.9))) for i in range(40)]
+    years = begun(chain, [-200] * 40)
+    assert years.min() == -200 and (years >= -200).all() and len(set(years.tolist())) > 10
+    assert begun([replace(ROAD, start=-312), ROAD], [None, None])[0] == -311
 
 
 def test_the_file_of_regions_gives_each_country_one():
@@ -154,7 +180,7 @@ def test_files_for_the_map(tmp_path):
     record = load_source(SOURCES_DIR / "itiner-e-2026.yaml")
     side = replace(ROAD, id=2, type="Secondary Road", certainty="Hypothetical", line=((11.0, 42.0), (11.1, 42.1)))
     far_off = replace(ROAD, id=3, name="Londinium-Verulamium", start=-100, line=((-0.1, 51.5), (-0.3, 51.75)))
-    kept = [Road(ROAD, -311, 1800, True), Road(side, -263, 700), Road(far_off, -99, 409)]
+    kept = [Road(ROAD, -311, 1800, 1750), Road(side, -263, 700), Road(far_off, -99, 409)]
     write(record, kept, {road.segment.id: middle(road.segment.line) for road in kept}, tmp_path)
     index = json.loads((tmp_path / record.id / "index.json").read_text())
     assert (index["first_year"], index["last_year"]) == (-311, 1800)

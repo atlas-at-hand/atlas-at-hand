@@ -20,6 +20,8 @@ from atlas.derivations.road_use import sphere
 MEET = 150.0
 # How many towns a new one is joined to, out of how many near ones, and how much longer than a straight line a way may be.
 LINKS, LOOKED_AT, DETOUR = 3, 8, 2.5
+# The widest gap in kilometres over which `spreading` goes on.
+GAP_KM = 60.0
 
 
 def ends(lines: Sequence[np.ndarray]) -> tuple[np.ndarray, np.ndarray]:
@@ -67,6 +69,43 @@ def routes(joints: np.ndarray, crossings: int, cost: np.ndarray, towns: np.ndarr
                 out.append(np.asarray(number[way[:-1], way[1:]]).reshape(-1).astype(int) - 1)
                 years.append(year[ranks[i]])
     return out, np.array(years)
+
+
+def spreading(joints: np.ndarray, places: np.ndarray, km: np.ndarray, opens: np.ndarray, known: np.ndarray, pace: np.ndarray, start: int) -> np.ndarray:
+    """The year of each road when roads are built onwards from those that are there, `pace` kilometres a year. `opens` is
+    the first year in which one may be built, and `known` marks the roads whose year that is. The network begins at the
+    crossing `start`. Parts of it that do not meet are joined over a gap of up to GAP_KM."""
+    count = len(places)
+    usable = joints[:, 0] != joints[:, 1]
+    _, part = connected_components(csr_matrix((np.ones(usable.sum()), joints[usable].T), (count, count)), directed=False)
+    away, near = cKDTree(sphere(places)).query(sphere(places), k=min(count, 12), distance_upper_bound=GAP_KM * 1000)
+    a, column = np.nonzero(np.isfinite(away) & (part[np.minimum(near, count - 1)] != part[:, None]))
+    gaps = np.column_stack([a, near[a, column]])
+    pairs = np.concatenate([joints, gaps])
+    # Nobody waits for a gap, but to cross one takes as long as to build a road over it.
+    takes = np.concatenate([km / pace, away[a, column] / 1000 / pace.max()])
+    begins = np.concatenate([opens, np.full(len(gaps), -np.inf)])
+
+    order = np.argsort(pairs.reshape(-1), kind="stable")
+    bounds = np.searchsorted(pairs.reshape(-1)[order], np.arange(count + 1)).tolist()
+    roads, pairs, takes, begins = (order // 2).tolist(), pairs.tolist(), takes.tolist(), begins.tolist()
+    year, reached = np.full(len(pairs), np.inf).tolist(), np.full(count, np.inf).tolist()
+    heap = [(begins[i], node) for i in np.flatnonzero(known) for node in pairs[i]]
+    heap.append((min(begins[: len(joints)]), start))
+    heapq.heapify(heap)
+    while heap:
+        now, node = heapq.heappop(heap)
+        if now >= reached[node]:
+            continue
+        reached[node] = now
+        for road in roads[bounds[node] : bounds[node + 1]]:
+            begun = max(now, begins[road])
+            year[road] = min(year[road], begun)
+            for other in pairs[road]:
+                if begun + takes[road] < reached[other]:
+                    heapq.heappush(heap, (begun + takes[road], other))
+    out = np.array(year[: len(joints)])
+    return np.where(known, opens, out)
 
 
 def grown(joints: np.ndarray, crossings: int, year: np.ndarray, first: np.ndarray, sure: np.ndarray) -> np.ndarray:
