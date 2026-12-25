@@ -1,13 +1,14 @@
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { formatCoordinates } from '../coordinates';
 import { type ActiveLayer, alternatives, type Catalogue } from '../data/catalogue';
 import { describeAnomaly, describeReading, formatSeaLevel, observationAge, shownDate, sourceDate } from '../data/describe';
 import { NEARBY_KM, nearby, sourcesOf, type Observation } from '../data/observations';
 import { type Reading, useReadings } from '../data/inspect';
 import { type Holding, type Moment, peoplesHere, useHoldings } from '../data/vectors';
-import { ROADS_KM, ROUTES_KM, useLegsHere, useRoadsHere } from '../data/roads';
+import { ROADS_KM, ROUTES_KM, useLegsHere, useNear, useRoadsHere } from '../data/roads';
+import { holds, shoreAt, type Shores } from '../data/shores';
 import { capitalsAround, type Names } from '../names/names';
-import { type Leg, type Road, type RoadIndex, type Route, STILL } from '../roads/roads';
+import { away, type Leg, type Road, type RoadIndex, type Route, STILL, type WaterLine } from '../roads/roads';
 import { formatYear } from '../chronology';
 import { eraLabels, locale, t } from '../i18n';
 import type { People, Peoples } from '../regions/peoples';
@@ -26,6 +27,8 @@ interface Props {
   active: ActiveLayer[];
   /** Layers at the compare date, when comparing. */
   compare: ActiveLayer[] | null;
+  /** The shores and river arms of a region through time. */
+  shores: Shores | null;
   observations: Observation[];
   /** The reconstruction the observations are compared against. */
   reconstructionId: string | null;
@@ -71,7 +74,12 @@ export function Inspector(props: Props) {
     () => rows.flatMap(({ entry, others, compared }) => [entry, ...others, ...(compared ? [compared] : [])]),
     [rows],
   );
-  const readings = useReadings(release, entries, point);
+  const { shores, compareYear } = props;
+  const shoreOf = useCallback(
+    async (entry: ActiveLayer) => (shores && point ? shoreAt(release, shores, compare?.includes(entry) && compareYear !== null ? compareYear : year, point) : null),
+    [release, shores, point, compare, compareYear, year],
+  );
+  const readings = useReadings(release, entries, point, shoreOf);
 
   // The year compared with has its own row, like the other layers.
   const both: Moment[] = [moment, ...(props.compareYear === null ? [] : [{ date: endOf(props.compareYear) }])];
@@ -86,6 +94,10 @@ export function Inspector(props: Props) {
 
   const roadsHere = useRoadsHere(release, props.roads, point, year, quietly)?.filter(once).slice(0, MAX_ROADS) ?? [];
   const legsHere = useLegsHere(release, props.routeIndexes, point, year, quietly)?.slice(0, MAX_ROADS) ?? [];
+
+  const arms = useNear<WaterLine>(release, useMemo(() => (shores?.rivers ? [shores.rivers] : []), [shores]), point, ROADS_KM, quietly);
+  const watered = point !== null && shores !== null && holds(shores.index.box, point);
+  const near = watered && arms ? arms.flatMap(({ parts, rows }) => rows.filter(([, first, last, line]) => year >= first && year <= last && away(line, parts, point) <= ROADS_KM)) : [];
 
   if (!point) return <p className="hint">{t('inspectHint')}</p>;
   const readable = rows.filter(({ entry }) => entry.snapshot.values);
@@ -122,6 +134,16 @@ export function Inspector(props: Props) {
             )}
           </div>
         ))}
+      {watered && (
+        <div className="reading" data-testid="reading-shores">
+          <h3>{shores.index.name}</h3>
+          {near.filter(([, , , , name], i) => near.findIndex((other) => other[4] === name) === i).map(([, first, last, , name]) => (
+            <p key={name} className="value">{name}, {routeYears(first, last)}</p>
+          ))}
+          <p className="meta">{shores.index.note} {shores.set.uncertainty.text}</p>
+          <p className="meta">{t('source')}: {shores.index.sources.join('; ')}</p>
+        </div>
+      )}
       {timeline && held.length > 0 && (
         <div className="reading" data-testid="reading-states">
           <h3>{t('layer.states')}</h3>

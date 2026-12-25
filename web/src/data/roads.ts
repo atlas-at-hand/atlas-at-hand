@@ -51,7 +51,7 @@ export const ROUTES_KM = 25;
 type At = { lat: number; lon: number } | null;
 
 /** The rows of some indexes that may come near a point. Null while they load. */
-function useNear<Row>(release: string, indexes: readonly RoadIndex[], point: At, km: number, onError: (error: unknown) => void): { parts: number; rows: Row[] }[] | null {
+export function useNear<Row>(release: string, indexes: readonly RoadIndex[], point: At, km: number, onError: (error: unknown) => void): { parts: number; rows: Row[] }[] | null {
   const key = indexes.map(({ far }) => far).join();
   const boxes = useMemo(
     () => (point ? indexes.flatMap(({ boxes, parts }) => boxes.filter(({ box }) => touches(box, point, km)).map(({ path }) => ({ path, parts: parts.near }))) : []),

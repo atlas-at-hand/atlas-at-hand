@@ -242,21 +242,53 @@ routes:
       The Nile is Egypt's great road. The stream carries boats north, and the wind, which mostly blows from the north, takes them
       south under sail. Above Aswan six stretches of rapids block the way, and boats pass some of them only when the river is in
       flood. So goods change boats at the island of Elephantine, on the border with Nubia, where gold, ivory and ebony come from
-      the south, and captives too. Egyptian troops and traders push up the White Nile around 1840, and slave raiding follows them.
+      the south, and captives too. In the delta most ships from the sea first take the eastern arm, past Avaris and Pelusium. From
+      about 650 BCE Greek traders come up the Canopic arm in the west. Both silt up, and since the Middle Ages the mouths at Damietta
+      and Rosetta take their place. In 1820 the Mahmoudiyah Canal opens a way from the river to Alexandria.
+      Egyptian troops and traders push up the White Nile around 1840, and slave raiding follows them.
       The start of the lines above Aswan is an estimate.
     sources:
       - {title: "Nile (Wikipedia)", url: "https://en.wikipedia.org/wiki/Nile"}
+      - {title: "Pelusium (Wikipedia)", url: "https://en.wikipedia.org/wiki/Pelusium"}
+      - {title: "Naucratis (Wikipedia)", url: "https://en.wikipedia.org/wiki/Naucratis"}
+      - {title: "Mahmoudiyah Canal (Wikipedia)", url: "https://en.wikipedia.org/wiki/Mahmoudiyah_Canal"}
       - {title: "Elephantine (Wikipedia)", url: "https://en.wikipedia.org/wiki/Elephantine"}
       - {title: "Cataracts of the Nile (Wikipedia)", url: "https://en.wikipedia.org/wiki/Cataracts_of_the_Nile"}
       - {title: "Boats in ancient Egypt (Fitzwilliam Museum, fact sheet)", url: "https://schools.fitzmuseum.cam.ac.uk/wp-content/uploads/2022/03/fs_boats.pdf"}
       - {title: "Turco-Egyptian Sudan (Wikipedia)", url: "https://en.wikipedia.org/wiki/Turco-Egyptian_Sudan"}
       - {title: "Gondokoro (Wikipedia)", url: "https://en.wikipedia.org/wiki/Gondokoro"}
     legs:
-      - name: The Delta to Aswan
+      # The arms are those of content/shores/nile-delta.yaml. When the traffic moved from one to the next is an estimate.
+      - name: Pelusiac arm
+        way: river
+        periods: [[4000 BCE, 850]]
+        certainty: certain
+        arm: Pelusiac arm
+      - name: Canopic arm
+        way: river
+        periods: [[650 BCE, 800]]
+        certainty: certain
+        arm: Canopic arm
+      - name: Damietta arm
+        way: river
+        periods: [[800, now]]
+        certainty: certain
+        arm: Damietta arm
+      - name: Rosetta arm
+        way: river
+        periods: [[800, now]]
+        certainty: certain
+        arm: Rosetta arm
+      - name: Mahmoudiyah Canal
+        way: canal
+        periods: [[1820, now]]
+        certainty: certain
+        stops: [[30.528, 31.188], [30.432, 31.088], [30.3, 31.105], [30.264, 31.116], [30.155, 31.134], [30.09, 31.158], [29.99, 31.221], [29.883, 31.185]]
+      - name: Cairo to Aswan
         way: river
         periods: [[4000 BCE, now]]
         certainty: certain
-        stops: [[31.82, 31.45], [31.25, 30.6], cairo, [31.1, 29.1], [30.76, 28.1], asyut, [31.78, 26.45], coptos, [32.63, 25.7], [32.87, 24.98], aswan]
+        stops: [[31.142, 30.171], [31.236, 30.124], cairo, [31.1, 29.1], [30.76, 28.1], asyut, [31.78, 26.45], coptos, [32.63, 25.7], [32.87, 24.98], aswan]
       - name: Aswan to Dongola
         way: river
         periods: [[2500 BCE, now]]

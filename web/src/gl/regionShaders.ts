@@ -68,14 +68,32 @@ void main() {
 export const AREA_OVERLAY_FRAGMENT = `${HEADER}${PLACE}${SURFACE}${SHADE}${GROUND}${SATELLITE}
 uniform sampler2D drawn;
 uniform bool shaded;
+// Below this there is no state, only a trace of a mark or of a smoothed edge.
+const float FAINT = 0.05;
 // Over the landscape, states end at its own coast and leave its ice bare, which would look like land in their colours.
 uniform bool natural;
 out vec4 colour;
 void main() {
   vec4 area = texelFetch(drawn, ivec2(gl_FragCoord.xy), 0);
   Place p = place();
+  // States are drawn within the coasts and lakes of today. Where the shores of the date have land beyond those, they reach on to it.
+  if (natural && area.a < FAINT && shoreAt(p.uv, p.dx, p.dy).y > 0.5) {
+    float reach = 2.5 / max(length(p.dy) * 20015.0, 1e-6);
+    ivec2 edge = textureSize(drawn, 0) - 1;
+    for (int i = 0; i < 144; i++) {
+      int ring = i / 12 + 1;
+      float angle = (float(i - (ring - 1) * 12) + 0.5 * float(ring - ring / 2 * 2)) * 0.5235988;
+      vec2 way = vec2(cos(angle), sin(angle));
+      area = texelFetch(drawn, clamp(ivec2(gl_FragCoord.xy + way * float(ring) * reach), ivec2(0), edge), 0);
+      if (area.a < FAINT) continue;
+      // Past the smoothed edge, unless the land there is too narrow.
+      vec4 past = texelFetch(drawn, clamp(ivec2(gl_FragCoord.xy + way * (float(ring) * reach + 3.0)), ivec2(0), edge), 0);
+      if (past.a > area.a) area = past;
+      break;
+    }
+  }
   if (natural) {
-    area *= max(landAt(groundHeight(p)), dryAt(satellite(p.uv, p.dx, p.dy)));
+    area *= max(landAt(groundHeight(p)), dryAt(satellite(p.uv, p.dx, p.dy)) * (1.0 - shoreAt(p.uv, p.dx, p.dy).y));
     float ice = textureGrad(shares, p.uv, p.dx, p.dy).r;
     area *= 1.0 - clamp((ice - 0.5) / max(fwidth(ice), 1e-3) + 0.5, 0.0, 1.0);
   }

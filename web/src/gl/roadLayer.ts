@@ -19,6 +19,8 @@ export interface RoadScene {
   colour: string;
   /** Trade routes, which are few and show in full from any distance. */
   routes: boolean;
+  /** Rivers, which have no edge. */
+  water?: boolean;
   /** The number of the route that matters. The others are paler. */
   focus: number | null;
 }
@@ -175,7 +177,7 @@ export class RoadLayer {
     gl.uniform2f(at('strengths'), 1, scene.routes ? 1 : 0.85 * secondary);
     gl.uniform1f(at('lesser'), scene.index.dense ? shown(PRIMARY) : 1);
     gl.uniform1f(at('focus'), scene.focus === null ? -1 : scene.focus + 1);
-    gl.uniform1f(at('edge'), EDGE * Math.min(1, widen) * ratio);
+    gl.uniform1f(at('edge'), scene.water ? 0 : EDGE * Math.min(1, widen) * ratio);
     // Dashes grow in whole steps of two, so they stay put on the ground while the map zooms.
     const perRadian = (focal(view.viewport) * EARTH_RADIUS_M) / view.camera.height;
     gl.uniform1f(at('scale'), 2 ** Math.round(Math.log2(perRadian)) * ratio);
@@ -191,7 +193,7 @@ export class RoadLayer {
     gl.useProgram(this.overlay.program);
     this.device.bind('drawn', target.texture);
     gl.uniform4f(this.overlay.at('ink'), ...rgb(scene.colour), 0.95 * quiet);
-    gl.uniform4f(this.overlay.at('edgeInk'), ...rgb(scene.routes ? ROUTE_EDGE : EDGE_COLOUR), (scene.routes ? 0.75 : scene.index.dense ? 0.3 : 0.55) * quiet);
+    gl.uniform4f(this.overlay.at('edgeInk'), ...rgb(scene.routes ? ROUTE_EDGE : EDGE_COLOUR), (scene.water ? 0 : scene.routes ? 0.75 : scene.index.dense ? 0.3 : 0.55) * quiet);
     this.device.fill();
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
   }

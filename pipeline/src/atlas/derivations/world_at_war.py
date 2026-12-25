@@ -38,7 +38,7 @@ from pathlib import Path
 
 from atlas.catalogue import LegendEntry, Uncertainty, VectorSet, build_catalogue, write_vectors
 from atlas.colour import line_ink, mark_colour, muted_fill
-from atlas.derivations import state_times
+from atlas.derivations import shores, state_times
 from atlas.importers import world_at_war as source
 from atlas.sources import SourceRecord, get_source, publication_blockers
 
@@ -306,6 +306,12 @@ def states(record: SourceRecord, built: Path, data_dir: Path, release: str) -> l
         {"kind": marsh["kind"], "rings": marsh["rings"], "w": len(labels["water"]) + i}
         for i, marsh in enumerate(labels["marshes"])
     ]
+    # Where the atlas has shores and river arms of its own, those of today would show at every date. They keep their place in
+    # the file, since the trade routes follow them, with a last entry of the list of periods that is empty.
+    never = len(labels["water"]) + len(labels["marshes"])
+    hidden = shores.replaced(regions, [region.box for region in shores.regions()])
+    for shape_ in hidden:
+        shape_["w"] = never
     years = [source.key_year(key) for key in borders["keys"]]
     if years != sorted(years):
         raise ValueError("border changes are not in date order")
@@ -332,6 +338,7 @@ def states(record: SourceRecord, built: Path, data_dir: Path, release: str) -> l
         "water": [
             *(periods(w["periods"]) for w in labels["water"]),
             *(periods([[marsh["from"], marsh["until"]]]) for marsh in labels["marshes"]),
+            *([[]] if hidden else []),
         ],
         "peoples": f"{record.id}/peoples.json",
         "wars": f"{record.id}/wars.json",

@@ -19,6 +19,7 @@ from atlas.derivations import (
     paleomist,
     roman_roads,
     sea_ice,
+    shores,
     trade_routes,
     world_at_war,
 )
@@ -43,6 +44,7 @@ DERIVATIONS = {
     grip.SOURCE_ID: modern_roads.STEPS,
     trade_routes.SOURCE_ID: trade_routes.STEPS,
     early_peoples.SOURCE_ID: early_peoples.STEPS,
+    shores.SOURCE_ID: shores.STEPS,
     happenings.SOURCE_ID: happenings.STEPS,
     battlefields_importer.SOURCE_ID: battlefields.STEPS,
     sea_ice_index.SOURCE_ID: sea_ice.STEPS,

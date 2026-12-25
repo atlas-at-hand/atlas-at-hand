@@ -3,6 +3,10 @@
 import { useEffect, useState } from 'react';
 import { type ActiveLayer, dataUrl, FLOATING_ICE } from './catalogue';
 import { interpolateAt, sampleAt } from './sample';
+import { type Shore, shored } from './shores';
+
+/** The classes for water, in the ice layer, the coastline and the landscape, and for land in the first two. */
+const [WATER, LAND] = [0, 1];
 
 export interface Reading {
   entry: ActiveLayer;
@@ -13,7 +17,7 @@ export interface Reading {
   failed: boolean;
 }
 
-export async function readLayer(release: string, entry: ActiveLayer, lat: number, lon: number): Promise<Reading | null> {
+export async function readLayer(release: string, entry: ActiveLayer, lat: number, lon: number, shore: Shore | null = null): Promise<Reading | null> {
   const { product, snapshot } = entry;
   if (!snapshot.values) return null;
   try {
@@ -21,14 +25,14 @@ export async function readLayer(release: string, entry: ActiveLayer, lat: number
     const bases = (product.values?.base ?? []).map((path) => dataUrl(release, path));
     if (!product.values?.change) {
       const [value, base] = await Promise.all([sampleAt(url, lat, lon), firstValue(bases, lat, lon)]);
-      return { entry, value, base, failed: false };
+      return { entry, value: value === null || !shore || shore.counts <= 0.5 ? value : besides(entry.layer, value, shore.distance > 0), base, failed: false };
     }
     const [change, base, surface] = await Promise.all([
       interpolateAt(url, lat, lon),
       firstValue(bases, lat, lon),
       snapshot.classes ? sampleAt(dataUrl(release, snapshot.classes), lat, lon) : null,
     ]);
-    const height = change === null || base === null ? null : base + change;
+    const height = change === null || base === null ? null : shored(base + change, shore);
     if (product.values.quantity !== 'surface_class') return { entry, value: height, base, failed: false };
     // Land or sea, with the rule the map draws the coastline by.
     const floating = product.floating_is_sea && surface === FLOATING_ICE;
@@ -36,6 +40,12 @@ export async function readLayer(release: string, entry: ActiveLayer, lat: number
   } catch {
     return { entry, value: null, base: null, failed: true };
   }
+}
+
+/** A class of a map without the shores of the date, put right by them: whether its place is land, though not whether it has ice. */
+function besides(layer: ActiveLayer['layer'], value: number, land: boolean): number {
+  if (layer === 'ice' || layer === 'coastline') return value > LAND ? value : land ? LAND : WATER;
+  return layer === 'biome' && !land ? WATER : value;
 }
 
 async function firstValue(urls: string[], lat: number, lon: number): Promise<number | null> {
@@ -46,24 +56,28 @@ async function firstValue(urls: string[], lat: number, lon: number): Promise<num
   return null;
 }
 
+const NONE = () => Promise.resolve(null);
+
 /** Read every entry at the point. Readings arrive together once all have loaded. */
 export function useReadings(
   release: string,
   entries: readonly ActiveLayer[],
   point: { lat: number; lon: number } | null,
+  /** The shore near the point at the date of an entry, where the release has shores of its own. Keep it between renders. */
+  shoreOf: (entry: ActiveLayer) => Promise<Shore | null> = NONE,
 ): Map<ActiveLayer, Reading> | null {
   const [readings, setReadings] = useState<Map<ActiveLayer, Reading> | null>(null);
   useEffect(() => {
     if (!point) return setReadings(null);
     let current = true;
     setReadings(null);
-    Promise.all(entries.map((entry) => readLayer(release, entry, point.lat, point.lon))).then((results) => {
+    Promise.all(entries.map(async (entry) => readLayer(release, entry, point.lat, point.lon, await shoreOf(entry).catch(() => null)))).then((results) => {
       if (!current) return;
       setReadings(new Map(results.flatMap((r) => (r ? [[r.entry, r] as const] : []))));
     });
     return () => {
       current = false;
     };
-  }, [release, entries, point]);
+  }, [release, entries, point, shoreOf]);
   return readings;
 }
