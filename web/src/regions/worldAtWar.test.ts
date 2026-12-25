@@ -89,10 +89,14 @@ describe.skipIf(!release)('every year from 3000 BCE to today', async () => {
 
   it('shows the same dated water, marshes and treaty lines', { timeout: 120_000 }, async () => {
     const dated = labels.water.length;
+    // The atlas has its own marshes where content/shores/ draws the land, and hides World at War's there: they never show.
+    const hidden = regions.marshes.filter(({ w }) => index.water[w]!.length === 0);
+    expect(hidden.map(({ kind }) => kind)).toEqual(['delta']);
+    const own = new Set(hidden.map(({ rings }) => JSON.stringify(rings)));
     expect(await differing((year, _key, map) =>
       equal(index.water.slice(0, dated).map((periods) => shows(endOf(year), periods)), map.water)
       && equal(regions.marshes.filter(({ w }) => shows(endOf(year), index.water[w]!)).map(({ kind, rings }) => [kind, rings]),
-        map.marshes.map((m: any) => [m.kind, m.rings]))
+        map.marshes.filter((m: any) => !own.has(JSON.stringify(m.rings))).map((m: any) => [m.kind, m.rings]))
       && equal(index.treaty_lines.filter(({ periods }) => periods.some((p) => inPeriod(endOf(year), p))).map(({ name }) => name),
         map.lines.map((line: any) => line.name)))).toEqual([]);
   });
