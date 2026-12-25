@@ -29,7 +29,8 @@ places:
   rhodes: {name: Rhodes, at: [28.24, 36.46]}
   kommos: {name: Kommos, at: [24.75, 35.01]}
   candia: {name: Candia (Heraklion), at: [25.14, 35.37]}
-  damietta: {name: Eastern mouth of the Nile, at: [31.85, 31.55]}
+  damietta: {name: Mouth of the Nile at Damietta, at: [31.85, 31.55]}
+  pelusiac-mouth: {name: Pelusiac mouth of the Nile, at: [32.6, 31.2]}
   alexandria: {name: Alexandria, at: [29.88, 31.22]}
   piraeus: {name: Piraeus, at: [23.63, 37.93]}
   milos: {name: Milos, at: [24.45, 36.72]}
@@ -319,7 +320,7 @@ routes:
       - way: sea
         periods: [[3000 BCE, 2180 BCE], [2000 BCE, 1070 BCE], [950 BCE, 330 BCE]]
         certainty: conjectured
-        stops: [byblos, tyre, [34.5, 31.67], damietta]
+        stops: [byblos, tyre, [34.5, 31.67], pelusiac-mouth]
 
   - id: ur-dilmun-magan-meluhha
     name: Ur, Dilmun, Magan and Meluhha
@@ -397,12 +398,12 @@ routes:
         way: sea
         periods: [[1650 BCE, 1180 BCE]]
         certainty: conjectured
-        stops: [damietta, tyre, ugarit, enkomi, [33.0, 34.55], gelidonya, [29.68, 36.1], rhodes, kommos]
+        stops: [pelusiac-mouth, tyre, ugarit, enkomi, [33.0, 34.55], gelidonya, [29.68, 36.1], rhodes, kommos]
       - name: From Crete to Egypt
         way: sea
         periods: [[1950 BCE, 1180 BCE]]
         certainty: conjectured
-        stops: [kommos, marsa-matruh, [30.4, 31.6], damietta]
+        stops: [kommos, marsa-matruh, [30.4, 31.85], [31.1, 31.95], pelusiac-mouth]
       - name: The Aegean
         way: sea
         periods: [[1950 BCE, 1180 BCE]]
@@ -473,7 +474,7 @@ routes:
         way: sea
         periods: [[800 BCE, 330 BCE]]
         certainty: hypothetical
-        stops: [[14.3, 32.68], [20.0, 32.9], alexandria, damietta, tyre]
+        stops: [[14.3, 32.68], [20.0, 32.9], alexandria, [31.1, 31.95], pelusiac-mouth, tyre]
       - name: The Atlantic coast of Morocco
         way: sea
         periods: [[700 BCE, 146 BCE]]

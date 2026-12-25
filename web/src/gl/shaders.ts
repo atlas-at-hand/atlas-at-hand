@@ -132,8 +132,29 @@ float modern(vec2 uv, vec2 dx, vec2 dy) {
   return textureGrad(tiles, vec3(inside, float(found.x - 1u)), dx * scale, dy * scale).r;
 }
 
+// Shores of a region through time (atlas.derivations.shores) in the years around the date: metres to the nearest one, above 0
+// on land, and from 0 to 255 how far they count. The box is its corner in the north-west and its size. Without a size there is none.
+uniform sampler2D shoreBefore;
+uniform sampler2D shoreAfter;
+uniform vec4 shoreBox;
+uniform float shoreTurn;
+
+vec2 shoreAt(vec2 uv, vec2 dx, vec2 dy) {
+  if (shoreBox.z == 0.0) return vec2(0.0);
+  vec2 at = (vec2(fract(uv.x), uv.y) - shoreBox.xy) / shoreBox.zw;
+  if (at != clamp(at, 0.0, 1.0)) return vec2(0.0);
+  vec2 across = dx / shoreBox.zw, down = dy / shoreBox.zw;
+  vec2 found = mix(textureGrad(shoreBefore, at, across, down).rg, textureGrad(shoreAfter, at, across, down).rg, shoreTurn);
+  return vec2(found.x, found.y / 255.0);
+}
+
 float elevation(vec2 uv, vec2 dx, vec2 dy) {
-  return modern(uv, dx, dy) + textureGrad(grid, uv, dx, dy).r;
+  float z = modern(uv, dx, dy) + textureGrad(grid, uv, dx, dy).r;
+  vec2 shore = shoreAt(uv, dx, dy);
+  if (shore.y == 0.0) return z;
+  // Land keeps its relief and stays above the sea, and water its depth.
+  float slope = shore.x * 0.004;
+  return mix(z, slope > 0.0 ? max(z, min(slope, 2.0)) : min(z, max(slope, -4.0)), shore.y);
 }
 
 float cellHeight(vec2 uv) {
@@ -336,7 +357,7 @@ void main() {
   // model's 1-degree cells reach past it, as along East Antarctica. In the ice age the picture's ice and rock
   // would draw today's coasts on the larger sheets, so all of the date's ice takes one colour.
   float still = iced ? edge(textureGrad(present, p.uv, p.dx, p.dy).r, 0.5) * todays : 0.0;
-  land = max(land, dryAt(picture));
+  land = max(land, dryAt(picture) * (1.0 - shoreAt(p.uv, p.dx, p.dy).y));
   vec4 stored = textureGrad(change, p.uv, p.dx, p.dy);
   vec3 since = stored.rgb - 128.0 / 255.0;
   // A lake of the date covers the ground below its level.

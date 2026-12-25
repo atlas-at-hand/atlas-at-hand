@@ -33,6 +33,8 @@ const DATED = ['guessed', 'replaced', 'known', 'link'] as const;
 /** In the order of HIGHWAY, PRIMARY and SECONDARY in pipeline/src/atlas/derivations/modern_roads.py, which begin at 1. */
 const MODERN = ['highway', 'primary', 'secondary'] as const;
 
+/** An arm of a river, with its name (atlas.derivations.shores). */
+export type WaterLine = readonly [...Drawn, name: string];
 /** A stretch of a trade route, by the route's number in the file of routes. */
 export type NearLeg = readonly [...Drawn, route: number, name: string | null, way: LegWay];
 export type LegWay = 'road' | 'track' | 'railway' | 'river' | 'canal' | 'sea';
@@ -139,7 +141,7 @@ export interface Road {
 }
 
 /** How many kilometres a line passes from a place. */
-function away(line: readonly number[], parts: number, { lat, lon }: { lat: number; lon: number }): number {
+export function away(line: readonly number[], parts: number, { lat, lon }: { lat: number; lon: number }): number {
   const across = Math.cos(lat * RAD);
   let nearest = Infinity;
   // A line over the Pacific runs on past 180 degrees.
