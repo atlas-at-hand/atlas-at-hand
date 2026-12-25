@@ -148,6 +148,12 @@ one by one. The ways of the routes are found on GEBCO_2026 and Natural Earth.
 The battles, events and voyages (`happenings/`) are the project's own too, CC
 BY-SA 4.0, and each names its sources.
 
+The shores and river arms through time (`shores/`) are the project's own, CC BY-SA
+4.0, measured by hand off the published maps that `content/shores/` names, for
+the Nile delta mostly those of Stanley and Warne (1998). Today's coast, lakes and
+rivers in them are from © OpenStreetMap contributors and stay under the ODbL 1.0
+(https://opendatacommons.org/licenses/odbl/1-0/).
+
 The ground of 15 battles (`battlefields/`) is adapted from the battle sites of
 World at War by Mats Larsson, https://github.com/matsakelarsson/world-at-war, CC
 BY-SA 4.0. Its relief is derived from Copernicus GLO-30 (© DLR e.V. 2010-2014
