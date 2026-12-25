@@ -225,6 +225,7 @@ const en = {
   routesGuessedWhy: 'Nobody told which streets they took. The map shows the shortest way between the places that are told of or estimated.',
   routesTold: 'Routes told by a witness, wholly or in part:',
   routesDashed: 'Dashed line: hypothetical route. Solid line: route told by a witness.',
+  actorIndoors: '{name} (indoors)',
   routeGuessed: 'The route shown now is hypothetical. Which streets they took is not known.',
   routeTold: 'A witness told of the route shown now.',
   happeningNow: 'What happens next',

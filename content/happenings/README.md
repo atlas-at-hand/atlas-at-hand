@@ -68,6 +68,7 @@ sources:
 - **One thread.** Each moment begins where the last one ended: how much time has gone by, and who this is. Tell what happens first, and then the person's past.
 - **Take people off the map** (`state: gone`, `kind: leaves`) once nothing more is known of them. The dead stay where they fell, or on board their ship, and leave the map by themselves after a week.
 - **Give two points to whoever waits:** one when they come and one when they go. With one alone they creep towards the next place all the while.
+- **Say who is `indoors: true`,** on the point from which they are inside a house. The map then draws no figures on its roof, and writes "(indoors)" behind the name. It ends when they move, or with the next point.
 - **A voyage, or an event that goes farther than 50 km, shows its whole way:** a line behind the ship or coach and dots ahead. So give a point at each cape, strait and bend.
 - **The view shows the people of its moment** until the next one begins, also where they walk to. Begin a moment when its action starts, not when it is over.
 - **Look at every moment** in the app. A crowd must stand in the square, and not on the roof beside it. `facing` turns it.

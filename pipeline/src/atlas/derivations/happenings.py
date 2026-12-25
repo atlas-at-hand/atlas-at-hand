@@ -167,6 +167,8 @@ class UnitPoint(Timed):
     # It carries on until a later point changes it, but moving ends with its stretch.
     state: State | None = None
     strength: int | None = None
+    # Inside a house from this point until they move or the next point says otherwise. The map then draws no figures.
+    indoors: Literal[True] | None = None
     note: Text | None = None
     side: Id | None = None
 
@@ -193,6 +195,8 @@ class PersonPoint(Timed):
     route: Literal["told"] | None = None
     # The unit that the person moves with from then on.
     with_: Id | None = Field(None, alias="with")
+    # As with a unit.
+    indoors: Literal[True] | None = None
     note: Text | None = None
 
     @model_validator(mode="after")
@@ -445,7 +449,7 @@ def written(one: Happening) -> dict:
     # The way that leads on from a point of a track to the next.
     onward = lambda track: [known.get(ways_of(p.at, q.at)) if p.at and q and q.at else None for p, q in zip(track, [*track[1:], None])]
     unit_point = lambda p, state, way: _some(m=p.t - since, at=p.at, way=way, facing=p.facing, width=p.frontage_m, depth=p.depth_m,
-                                        state=None if state == "formed" else state, strength=p.strength, note=p.note, side=p.side, sure=p.route and True, **_time(p))
+                                        state=None if state == "formed" else state, strength=p.strength, indoors=p.indoors, note=p.note, side=p.side, sure=p.route and True, **_time(p))
     carried = lambda values, first: list(itertools.accumulate([first, *values], lambda before, value: before if value is None else value))[1:]
     timed = [p for who in [*one.units, *one.people] for p in [*who.track, *getattr(who, "events", [])]]
     views = carried((m.view for m in one.moments), one.view)
@@ -459,7 +463,7 @@ def written(one: Happening) -> dict:
         } for u in one.units],
         "people": [{
             **_some(id=p.id, side=p.side, name=p.name, role=p.role, commander=p.commander, later=p.later),
-            "track": [_some(m=q.t - since, at=q.at, way=way, **{"with": q.with_}, note=q.note, sure=q.route and True, **_time(q)) for q, way in zip(p.track, onward(p.track))],
+            "track": [_some(m=q.t - since, at=q.at, way=way, **{"with": q.with_}, indoors=q.indoors, note=q.note, sure=q.route and True, **_time(q)) for q, way in zip(p.track, onward(p.track))],
             "events": [_some(m=e.t - since, kind=e.kind, text=e.text, at=e.at, **_time(e)) for e in p.events],
         } for p in one.people],
         "places": [_some(name=p.name, at=p.at, text=p.text) for p in one.places],

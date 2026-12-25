@@ -3,6 +3,7 @@
 
 import type { GlobeMap } from '../gl/map';
 import { metresPerPixel, pixelRatio, type Place, projector, type View } from '../gl/view';
+import { t } from '../i18n';
 import { INKS } from '../wars/looks';
 import { goesFar, type Person, personAt, pointAt, type Standing, turnsOf, type Unit, unitAt, wayOf } from './happenings';
 import type { Player } from './player';
@@ -27,6 +28,7 @@ interface PlacedPerson {
   pin: Spot;
   ink: string;
   dead: boolean;
+  indoors: boolean;
 }
 
 /** The least size of a block in pixels, across and along. */
@@ -278,6 +280,10 @@ export class ActorLayer {
 
   private unit(block: PlacedUnit, perPixel: number): void {
     const { unit, standing: { state }, spot, right, ahead, half, ink } = block;
+    if (block.standing.indoors) {
+      if (unit.id === this.chosen) this.ring(spot, 14);
+      return;
+    }
     if (unit.looks === 'crowd') return this.crowd(block, perPixel);
     const { context } = this;
     const [paper, dark] = this.dark ? ['#0f151c', '#e6eaee'] : ['#fdfdfb', '#1c232b'];
@@ -409,7 +415,7 @@ export class ActorLayer {
         const [across, along] = [Math.cos(place * TURN) * Math.sqrt(place / 9) * 0.8 * block.half[0], Math.sin(place * TURN) * Math.sqrt(place / 9) * 0.8 * block.half[1]];
         spot = { x: spot.x + block.right.x * across + block.ahead.x * along, y: spot.y + block.right.y * across + block.ahead.y * along };
       }
-      found.push({ person, spot, ink: this.ink(person.side), dead: standing.fate?.kind === 'killed' });
+      found.push({ person, spot, ink: this.ink(person.side), dead: standing.fate?.kind === 'killed', indoors: standing.indoors });
     }
     const taken: Spot[] = [];
     const free = (pin: Spot) => taken.every((other) => Math.hypot(other.x - pin.x, other.y - pin.y) > PIN * 2 + 2) && pin.x > PIN && pin.x < width - PIN && pin.y > PIN && pin.y < height - PIN;
@@ -426,7 +432,7 @@ export class ActorLayer {
     });
   }
 
-  private stand({ spot, pin, ink, dead }: PlacedPerson, perPixel: number): void {
+  private stand({ spot, pin, ink, dead, indoors }: PlacedPerson, perPixel: number): void {
     const { context } = this;
     const paper = this.dark ? '#0f151c' : '#fdfdfb';
     const tall = Math.max(FIGURES.least * PERSON, (FIGURES.metres * PERSON) / perPixel);
@@ -438,7 +444,8 @@ export class ActorLayer {
       context.lineTo(pin.x, pin.y + PIN);
       context.stroke();
     }
-    this.figure(spot, tall, ink, dead);
+    // On the roof of the house a figure would seem to stand outside.
+    if (!indoors) this.figure(spot, tall, ink, dead);
   }
 
   private pin({ person, pin, ink, dead }: PlacedPerson): void {
@@ -494,8 +501,8 @@ export class ActorLayer {
       }
     };
     const first = [...this.people].sort((a, b) => Number(b.person.id === this.chosen) - Number(a.person.id === this.chosen));
-    for (const { person, pin } of first) {
-      put(person.name, '600 12px system-ui, sans-serif', (long) => [
+    for (const { person, pin, indoors } of first) {
+      put(named(person.name, indoors), '600 12px system-ui, sans-serif', (long) => [
         { x: pin.x + PIN + 6, y: pin.y }, { x: pin.x - PIN - 6 - long, y: pin.y }, { x: pin.x - long / 2, y: pin.y - PIN - 11 }, { x: pin.x - long / 2, y: pin.y + PIN + 11 },
       ]);
     }
@@ -503,12 +510,14 @@ export class ActorLayer {
       if (unit.named === false || standing.state === 'destroyed') continue;
       const reach = Math.max(Math.abs(right.x) * half[0], Math.abs(ahead.x) * half[1]) + 6;
       const under = Math.max(Math.abs(right.y) * half[0], Math.abs(ahead.y) * half[1]) + 12;
-      const text = unit.short !== undefined && this.blocks.length > 12 ? unit.short : unit.name;
+      const text = named(unit.short !== undefined && this.blocks.length > 12 ? unit.short : unit.name, standing.indoors);
       put(text, '500 11px system-ui, sans-serif', (long) => [{ x: spot.x + reach, y: spot.y }, { x: spot.x - reach - long, y: spot.y }, { x: spot.x - long / 2, y: spot.y + under }]);
     }
     for (const { name, spot } of places) put(name, 'italic 500 11px system-ui, sans-serif', (long) => [{ x: spot.x - long / 2, y: spot.y + 12 }, { x: spot.x - long / 2, y: spot.y - 12 }]);
   }
 }
+
+const named = (name: string, indoors: boolean) => (indoors ? t('actorIndoors', { name }) : name);
 
 /** The first and the last capital of a name, as those of d'Erlon and of Horatio, Viscount Nelson. */
 const initials = (name: string) => name.split(/\s+/).map((word) => word.match(/\p{Lu}/u)?.[0]).filter((letter) => letter !== undefined).filter((_, i, all) => i === 0 || i === all.length - 1).join('');
