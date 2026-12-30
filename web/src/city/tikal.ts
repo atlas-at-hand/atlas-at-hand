@@ -47,7 +47,7 @@ export function stairs(out: Solids, side: 0 | 1 | 2 | 3, wide: number, from: num
 }
 
 /** A pyramid in tiers, each a little inside the one below. Its top is `top` of its foot, at `high`. */
-function tiersOf(out: Solids, x: number, y: number, [width, depth]: readonly [number, number], top: number, high: number, tiers: number, skin: Skin, tablero = false): void {
+export function tiersOf(out: Solids, x: number, y: number, [width, depth]: readonly [number, number], top: number, high: number, tiers: number, skin: Skin, tablero = false): void {
   for (let i = 0; i < tiers; i++) {
     const [a, b] = [1 - ((1 - top) * i) / tiers, 1 - ((1 - top) * (i + 1)) / tiers];
     const [low, up] = [i === 0 ? -2 : (high * i) / tiers, (high * (i + 1)) / tiers];
@@ -163,13 +163,20 @@ function house(out: Solids, x: number, y: number, width: number, depth: number, 
 
 /**
  * A palace of Tikal: a long house of vaulted rooms in `storeys`, each standing back from the one below, on a platform `base`
- * high. With a `court` four houses stand around a yard. `comb` is a low roof comb, and `thatch` a roof of palm leaves.
+ * high. With a `court` four houses stand around a yard. `comb` is a low roof comb, and `thatch` a roof of palm leaves. A `terrace`,
+ * given by its width and depth, makes the platform wider than the house and gives it tiers.
  */
-export function vaulted(out: Solids, { width, depth, height, doors, storeys = 1, base = 1, court, comb = 0, thatch = false, colour = 'red' }: Of<'vaulted'>, look: Look, seed = 0): void {
+export function vaulted(out: Solids, { width, depth, height, doors, storeys = 1, base = 1, terrace, court, comb = 0, thatch = false, colour = 'red' }: Of<'vaulted'>, look: Look, seed = 0): void {
   const skin = SKINS[look === 'whole' || look === 'early' ? colour : 'stone'];
   const grown = look === 'grass';
-  frustum(out, 0, 0, [width + 4, depth + 4], -2, [width + 2.4, depth + 2.4], base, grown ? MOUND : skin.face, grown ? MOUND : skin.floor);
-  if (!grown && base > 1.2) stairs(out, 0, Math.min(width * 0.4, 14), depth / 2 + 1.5 + base * 1.4, depth / 2 + 1, -0.5, base, skin);
+  if (terrace && !grown) {
+    tiersOf(out, 0, 0, terrace, 0.88, base, Math.max(1, Math.round(base / 2.4)), skin);
+    stairs(out, 0, Math.min(terrace[0] * 0.4, 14), terrace[1] / 2 + base * 0.8, terrace[1] * 0.44, -0.5, base, skin);
+  } else {
+    const [wide, deep] = terrace ?? [width + 4, depth + 4];
+    frustum(out, 0, 0, [wide, deep], -2, [wide - 1.6, deep - 1.6], base, grown ? MOUND : skin.face, grown ? MOUND : skin.floor);
+    if (!grown && base > 1.2) stairs(out, 0, Math.min(width * 0.4, 14), depth / 2 + 1.5 + base * 1.4, depth / 2 + 1, -0.5, base, skin);
+  }
   if (court) {
     const deep = Math.max(3.5, Math.min(7, Math.min(width, depth) * 0.2));
     const count = (long: number) => Math.max(1, Math.round(long / 6));

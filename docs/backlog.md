@@ -105,6 +105,14 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Warsaw in the war, closer.** The footbridge over Chłodna Street, the sidings of the Umschlagplatz, the gates of the ghetto, the moving line of its wall and the streets of Muranów before 1943 are not in the 3D city, and it falls into ruin by whole years. Then read Białoszewski, Szpilman and the diaries of Czerniaków and Berg in full and set `checked`. *Suggested place.*
 - [ ] **Commanders of the Warsaw Rising.** Bór-Komorowski, Chruściel, Berling and Rokossovsky have no entry. *Suggested place.*
 - [ ] **Better old shores of the Pearl River delta and the Thermaic Gulf.** Find openly licensed maps of 1850 to 1950, draw the old shores of Hong Kong outside the city's square, and add the swamp of Giannitsa as a dated marsh. States leave a wedge near Hong Kong and Lantau without colour. *Suggested place.*
+- [ ] **Moscow in 1812:** the 3D city shows the Kremlin already blown up in September, lacks the bridges at Dorogomilovo and over the Yauza, and labels the trading rows of 1825 "GUM". Then read Tolycheva, Caulaincourt and Stendhal's letters. *Suggested place.*
+- [ ] **Baghdad in 1258:** its gates are drawn closed, and the rampart that the Mongols dug around it is missing. *Suggested place.*
+- [ ] **Calakmul:** its causeways 1, 2, 7 and 8, Structures X, XVI and XVIII and eight reservoirs, once an open source gives their places. World at War has it as the Kaanul capital at all dates, but before about 635 that was Dzibanche. *Suggested place.*
+- [ ] **Red Cloud and Cortés against books.** Red Cloud's autobiography (R. Eli Paul, 1997) in full, a source for Red Cloud at Platte Bridge in 1865, and a monograph on Cortés's estates for the counts of enslaved people in 1549. *Suggested place.*
+- [ ] **Philadelphia:** compare the outlines of the town and the old banks of the Delaware with old maps, check the years of some 20 modern towers, and bring its derivation from 6 minutes under 5. *Suggested place.*
+- [ ] **The Fens and Romney Marsh:** the barrier islands off Lincolnshire that the sea took in the 13th century, and a check of the shores against Waller (1994) and the volumes of the Fenland Survey. *Suggested place.*
+- [ ] **Gaps in rivers beside the drawn shores.** `shores.py` drops pieces of river under 4 km, which leaves gaps where OpenStreetMap splits a river by name. *Suggested place.*
+- [ ] **Three stories of the Wash and the Marsh:** King John's lost baggage in 1216, the flood of Wisbech in 1236 and the storm of 1287 that took Old Winchelsea. *Suggested place.*
 
 ## Priority 3: open to everyone
 
