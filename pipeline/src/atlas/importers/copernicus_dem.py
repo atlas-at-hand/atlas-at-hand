@@ -155,7 +155,10 @@ TILES = ("N40_00_E028", "N40_00_E029", "N41_00_E028", "N41_00_E029",  # Istanbul
          "N32_00_E035",  # Hattin and Ain Jalut
          "N29_00_E113", "N29_00_E114", "N30_00_E113", "N30_00_E114",  # Red Cliffs
          "N34_00_E126",  # Myeongnyang
-         "N49_00_E001")  # Rouen
+         "N49_00_E001",  # Rouen
+         "N39_00_W078",  # Antietam
+         "N45_00_W108",  # Little Bighorn
+         "N37_00_W077")  # Yorktown
 _NAMES = [f"Copernicus_DSM_COG_10_{t}_00_DEM" for t in TILES]
 DOWNLOADS = [Download(f"{n}.tif", f"https://copernicus-dem-30m.s3.amazonaws.com/{n}/{n}.tif", None) for n in _NAMES]
 CRS = "EPSG:4326"
