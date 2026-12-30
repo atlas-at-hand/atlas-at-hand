@@ -29,6 +29,8 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Sea ice by season and year.** The map draws the ice that lasts through a summer of our time in every month and year, so Shackleton's and Franklin's ships lie in open water in winter. *Suggested place.*
 - [ ] **Links from one story to the next,** as from Franklin to those who looked for the ships, or from the Tea Party to the war that followed. *Suggested place.*
 - [ ] **Commanders that the battles name and World at War lacks:** Charles Martel, Alp Arslan, Romanos IV, Alfonso VIII and Muhammad al-Nasir. *Suggested place.*
+- [ ] **French and Swedish for the older commanders.** 941 strings are missing in each language. *Suggested place.*
+- [ ] **Check Samori's steps against Yves Person's work,** which was not read when they were written. *Suggested place.*
 - [ ] **Wars of Oceania without steps,** ten of them, such as Whanganui in 1847, the Dog Tax War, Castle Hill and New Britain in 1943. *Suggested place.*
 - [ ] **Beaches and moles in Barcelona.** Grass lies behind a thin strip of sand, and on the moles of the Olympic harbour. *Suggested place.*
 - [ ] **The Pearl River's delta through time,** as a file in `content/shores/`. The landscape shows false water there outside Guangzhou's square. *Suggested place.*
