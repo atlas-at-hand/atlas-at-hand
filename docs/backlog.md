@@ -102,6 +102,9 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Delhi's two stories against their witnesses.** Dastanbuy, Tytler and Kidwai are still to be read in full. *Suggested place.*
 - [ ] **The older French of the Reconquista** is raw machine translation with plain errors. *Suggested place.*
 - [ ] **El Cid and the Almoravids against Fletcher, Montaner and the full Tibyan** of Abd Allah of Granada. *Suggested place.*
+- [ ] **Warsaw in the war, closer.** The footbridge over Chłodna Street, the sidings of the Umschlagplatz, the gates of the ghetto, the moving line of its wall and the streets of Muranów before 1943 are not in the 3D city, and it falls into ruin by whole years. Then read Białoszewski, Szpilman and the diaries of Czerniaków and Berg in full and set `checked`. *Suggested place.*
+- [ ] **Commanders of the Warsaw Rising.** Bór-Komorowski, Chruściel, Berling and Rokossovsky have no entry. *Suggested place.*
+- [ ] **Better old shores of the Pearl River delta and the Thermaic Gulf.** Find openly licensed maps of 1850 to 1950, draw the old shores of Hong Kong outside the city's square, and add the swamp of Giannitsa as a dated marsh. States leave a wedge near Hong Kong and Lantau without colour. *Suggested place.*
 
 ## Priority 3: open to everyone
 
