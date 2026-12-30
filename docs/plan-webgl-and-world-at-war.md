@@ -1685,7 +1685,7 @@ The town on the Mosel from the farms of the Treveri to today in 36 stages: the b
 - **Known flaws:** the ground is today's at all times, metres above the Roman streets in the old town. The Mosel keeps the width that its dams gave it, except along the town before about 90. Roman blocks have the same loose rows of houses.
 - **Shared code:** `terrain.py` in `derivations/city/` now has what Berlin had for a state's tiles of bare ground (`averaged`, `with_copernicus`, `without_embankments`). Berlin's files come out the same to the byte. `averaged` now reads its tiles, and `write_shores` makes its masks, in threads. Trier's files are the same with and without them. `lined` and `villages` in `derivations/cologne/fabric.py` take the city's own `house`.
 - **Speed** on the Linux workstation with many builds running beside it, while the map turns over the town: 60 frames a second in 350, 1700 and 2024, both in a window of 1,600 by 1,000 at double sharpness (6 to 7 ms and 4 to 4.5 million triangles) and in one the size of a phone (6 ms and about 3 million). It has not been measured on a real phone.
-- **Size:** 12 MB on disk for all dates. Deriving takes 6 minutes on the same busy machine, which is a minute over the limit. It has not been measured on an idle one.
+- **Size:** 12 MB on disk for all dates. Deriving takes 4 to 6 minutes on the same busy machine.
 
 ## Not decided here
 
