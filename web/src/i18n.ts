@@ -366,6 +366,7 @@ const en = {
   'cityEnterText.genoa': 'See Genoa climb from a fort above an inlet to a republic of sailors and bankers, with its towers, palaces, walls on the ridges, lighthouse and port won from the sea, up close.',
   'cityEnterText.ravenna': 'See Ravenna rise between lagoons as a port of the Roman fleet and a capital of emperors and Goths, with its churches of mosaic, and watch the sea move nine kilometres away, up close.',
   'cityEnterText.syracuse': 'See Syracuse grow from a landing on Ortygia into the greatest city of the Greek West, hold out against Athens, fall to Rome and rise again after the earthquake of 1693, up close.',
+  'cityEnterText.thessaloniki': 'See Thessaloniki by its gulf, from Cassander\'s town to the palace of Galerius, the churches, the mosques, the great Jewish city and the port of today, up close.',
   'cityEnterText.corinth': 'See Corinth between its two seas, from the first farmers and the city of the tyrants to the Roman colony, Acrocorinth, the canal and the new town on the coast, up close.',
   'cityEnterText.babylon': 'See Babylon by the Euphrates up close, from a small town to the city of the Ishtar Gate and the temple tower, and its ruins beside Hillah.',
   'cityEnterText.samarra': 'See the caliphs\' city of Samarra spread along the Tigris and fall empty, with its spiral minaret, palaces and racecourses, and the town around the golden dome, up close.',

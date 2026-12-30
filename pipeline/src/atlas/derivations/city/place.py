@@ -657,6 +657,11 @@ TRIER = City("trier", 49.7550, 6.6420, first=-99, base=130.0)
 # Alpheios with Pisa, Miraka, Krestena and Skillous on the rest. The valley floor lies 25 to 40 m up and the hills reach 800 m.
 OLYMPIA = City("olympia", 37.6400, 21.6280, first=-2999)
 
+# Between the walled city and Kalamaria, so that the port, the old town up to the Heptapyrgion, Toumba and the cape of Karabournaki lie on the finer
+# ground in the middle, and Oraiokastro, the hill forts, Pylaia, Panorama, the fields toward the Axios in the west and the airport at Mikra, 11 km to the
+# south, on the rest. The story begins with the village on the mound of Toumba.
+THESSALONIKI = City("thessaloniki", 40.6200, 22.9480, first=-1299)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 # In the old city between Beijing Road and the Six Banyan pagoda, so that the walls, the king's tomb, Yuexiu Hill, Shamian and

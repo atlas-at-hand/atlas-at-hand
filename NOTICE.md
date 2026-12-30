@@ -1690,3 +1690,14 @@ Research Centre, CC BY 4.0), changed, and the heights of the ground from the sam
 Copernicus WorldDEM-30 as at Constantinople, with the same terms, changed. The
 texts, landmarks and outlines in `content/olympia/` are the atlas's own, under
 CC BY-SA 4.0.
+
+The houses, streets, waters and trees of Thessaloniki (`thessaloniki/` in a
+release) are derived from OpenStreetMap, under the Open Database License, and so
+are these. The heights of the ground come from the same Copernicus WorldDEM-30 as
+at Constantinople, with the same terms, and the years of many of today's houses
+from GHS-BUILT-S R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed. In `content/thessaloniki/`, the streets and the shore before 1917 are
+traced from plans in the public domain, by Antonio Vitali (1871) and Adolf Struck
+(1905). The course of the walls and the harbour that are gone follows Struck and
+the studies of Georgios Velenis, whose plans are not copied. The texts, landmarks
+and outlines are the atlas's own, under CC BY-SA 4.0.

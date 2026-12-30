@@ -1760,6 +1760,19 @@ The holy place in the valley of the Alpheios, from a mound of the Bronze Age to 
 - **Speed:** on the build machine 60 frames a second in a large sharp window in 396 BCE with all tents (3.8 ms a frame, 4.3 million triangles). It has not been measured on a real phone.
 - **Size:** 13 MB on disk for all dates. Deriving takes about two minutes with other work running beside it.
 
+## The city of Thessaloniki (2026-12-30)
+
+Thessaloniki by its gulf, from the mound of Toumba in 1300 BCE to today in 31 stages: the towns by the bay, Cassander's foundation, the Roman agora, the palace, arch and Rotunda of Galerius, Constantine's harbour, the great walls and churches, the sacks of 904, 1185 and 1430, the Ottoman city, the Jewish city after 1492, the first quay, the fire of 1917 and Hébrard's plan, the exchange of populations, the deportation of 1943 and the city of today. Toumba, Karabournaki, Kalamaria, the plain in the west and the airport are on its ground too.
+
+- **What is known:** 140 landmarks: 96 stand, 16 are known from excavations and 28 are inferred. The walls that stand and today's 162,000 buildings follow OpenStreetMap. The lower town's streets before 1917 follow Struck's plan of 1905, the shore before the quay Vitali's of 1871, and the burned ground the plan of the commission of 1917.
+- **What is estimated:** every house before about 1920 and the years of most later ones, how full each quarter was, the bay in the west before the rivers filled it (it can be wrong by a kilometre or more), the shape of Constantine's harbour and when it silted up, and the shapes of the synagogues, the small mosques and the sea side of the palace.
+- **Debated, and said so in the texts:** where Therma lay, how large Cassander's city was, and when the White Tower was built.
+- **The shore:** 24 entries of `shores` move it, from the bay at the foot of the western hills to the piers of the port. Each old street ends at the sea of its time.
+- **Graves and rubble:** the Jewish cemetery is rows of low stones that fill outward from 1493 and are gone after 1942. After the fires of 1890 and 1917 a third of the houses stand as shells and the others lie as heaps, until new ones follow.
+- **Known flaws:** beyond the city's square the map draws today's delta as land in antiquity, so its shore breaks off at the western edge. That needs a file for the Thermaic Gulf in `content/shores/`. The sea stands at today's height in every age. Eight small mosques stand for more than forty.
+- **Speed** on the build machine, in a large sharp window, while the map turns over the city: 60 frames a second in 310, 1900 and today (4 ms and up to 4.7 million triangles). It has not been measured on a real phone.
+- **Size:** 14 MB on disk for all dates. Deriving takes 220 to 340 seconds while other cities are built beside it.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).
