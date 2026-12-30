@@ -185,7 +185,14 @@ The shores of Ionia and the bay of Troy are the project's own lines. Single plac
 on the fronts of the Maeander's delta were read by eye off a map after Müllenhoff
 (2005), of which no line is traced, and the foot of the hills beside the
 plains was made by a script from Copernicus WorldDEM-30, with the same notice as at
-Constantinople, changed. Today's coast, lakes and rivers in all these regions are
+Constantinople, changed. The shores of the Fens and of Romney Marsh are the
+project's own lines too. Single places on them were read by eye off maps after M.
+Waller (1994) and A. Long, M. Waller and A. Plater in M. Waller and J. Kirby (2021)
+and off those of D. Smith and others (2010), of which no line is traced. The edge
+of the low ground there was made by a script from OS Terrain 50, contains OS data ©
+Crown copyright and database right 2026, licensed under the Open Government Licence
+v3.0 (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/),
+changed. Today's coast, lakes and rivers in all these regions are
 from © OpenStreetMap contributors and stay under the ODbL 1.0
 (https://opendatacommons.org/licenses/odbl/1-0/).
 
@@ -1814,3 +1821,13 @@ some houses come from GHS-BUILT-S R2023A (European Commission, Joint Research
 Centre, CC BY 4.0), changed. The texts, landmarks and outlines in
 `content/lyon/` are the atlas's own, written from the articles of the French
 Wikipedia (CC BY-SA 4.0) that each landmark names.
+
+The houses, streets, rivers, wharves, rail yards and trees of Philadelphia and
+Camden (`philadelphia/` in a release) are derived from OpenStreetMap, under the
+Open Database License, and so are these. The years of many of today's houses come
+from the U.S. Census Bureau's American Community Survey of 2020 to 2024 (table
+B25034, public domain) and from GHS-BUILT-S and GHS-BUILT-H R2023A (European
+Commission, Joint Research Centre, CC BY 4.0). The heights of the ground come from
+the U.S. Geological Survey's 3D Elevation Program (public domain). All are
+changed. The texts, landmarks and outlines in `content/philadelphia/` are the
+atlas's own.

@@ -446,6 +446,7 @@ const en = {
   'cityEnterText.kaifeng': 'See the Song capital and the cities that the Yellow River buried one on top of another, up close.',
   'cityEnterText.new_york': 'See New York grow from Mannahatta of the Lenape and Dutch New Amsterdam to the city of towers, up close.',
   'cityEnterText.washington': 'See Washington grow from the villages of the Nacotchtank and L\'Enfant\'s plan to the capital of today, up close.',
+  'cityEnterText.philadelphia': 'See Philadelphia grow from the towns of the Lenape and William Penn\'s plan to Center City today, up close.',
   'cityEnterText.miami': 'See Miami grow from the village of the Tequesta at the river’s mouth to a city of towers and islands dredged from the bay, up close.',
   'cityEnterText.san_francisco': 'See San Francisco grow from the villages of the Yelamu and a Spanish mission into the city of the gold rush, burn in 1906 and rise again between its two bridges, up close.',
   'cityEnterText.los_angeles': 'See Los Angeles grow from the Tongva village and the pueblo by the river into a city of freeways and towers, up close.',
