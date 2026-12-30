@@ -140,7 +140,7 @@ def test_a_time_is_the_one_that_was_told_or_the_map_says_why(tmp_path, monkeypat
     [one], faults = made(tmp_path, monkeypatch, people=host(told=["between eight and ten past", "20:00", "20:10"]))
     assert faults == []
     for fields, fault in [({"told": ["eight", "20:00", "20:10"], "moved": "Why"}, "nothing to explain"), ({"moved": "Why"}, "which is missing"),
-                          ({"route": "told"}, "a route is one along `streets`")]:
+                          ({"route": "told"}, "a route is told only in a story with `streets` or `hypothetical` ways")]:
         found, faults = made(tmp_path, monkeypatch, people=host(**fields))
         assert found == [] and fault in faults[0]
 

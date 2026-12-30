@@ -1,0 +1,650 @@
+id: norse-vinland-1000
+name: The Norse voyages to Vinland
+kind: voyage
+summary: >-
+  Around the year 1000 people from Greenland sail to North America, build houses, trade and fight with the people who live there, and leave
+  again. Two Icelandic sagas tell of it and disagree. On Newfoundland the houses have been found, and wood that was cut in 1021.
+checked: true
+clock: false
+days: false
+hypothetical: true
+start: 986-07-01T08:00
+end: 1025-10-01T08:00
+view: {center: [-50, 57], size_km: [2600, 1800]}
+sides:
+  - {id: greenland, name: Greenlanders, ink: blue}
+  - {id: iceland, name: Traders from Iceland and Norway, ink: teal}
+  - {id: people, name: "People of the land, whom the Norse call Skrellings", ink: orange}
+
+places:
+  - {name: Brattahlid, at: [-45.515, 61.152], text: "The farm of Eric the Red in the Eastern Settlement of Greenland."}
+  - {name: Herjolfsnes, at: [-44.7, 59.983], text: "The farm of Bjarni’s father."}
+  - {name: Western Settlement, at: [-50.3, 64.4]}
+  - {name: "Helluland, “land of flat rock”", at: [-65.0, 62.9], text: "Usually taken for Baffin Island."}
+  - {name: "Markland, “land of woods”", at: [-58.4, 54.0], text: "Usually taken for Labrador."}
+  - {name: L’Anse aux Meadows, at: [-55.533, 51.596], text: "The only Norse settlement in America that has been found."}
+  - {name: "Hop, “tidal lagoon”", at: [-65.1, 47.1], text: "Nobody knows where it was. The mark follows the archaeologist Birgitta Wallace, who looks for it around the Miramichi."}
+
+units:
+  - id: bjarni-ship
+    side: iceland
+    name: Bjarni’s ship
+    type: ship
+    commander: bjarni
+    track:
+      - {t: 0986-07-10T08:00, at: [-21.200, 63.750], note: "They leave Iceland for Greenland."}
+      - {t: 0986-07-16T03:00, at: [-34.000, 60.500]}
+      - {t: 0986-07-27T03:00, at: [-50.500, 51.500]}
+      - {t: 0986-07-29T02:00, at: [-53.000, 53.200]}
+      - {t: 0986-07-31T10:00, at: [-57.000, 54.600]}
+      - {t: 0986-08-04T10:00, at: [-60.000, 59.000]}
+      - {t: 0986-08-07T22:00, at: [-63.900, 62.600]}
+      - {t: 0986-08-11T14:00, at: [-56.000, 60.500]}
+      - {t: 0986-08-12T19:00, at: [-53.113, 60.506]}
+      - {t: 0986-08-13T16:00, at: [-51.045, 60.494]}
+      - {t: 0986-08-14T03:00, at: [-49.936, 60.476]}
+      - {t: 0986-08-14T16:00, at: [-48.703, 60.442]}
+      - {t: 0986-08-14T21:00, at: [-48.168, 60.416]}
+      - {t: 0986-08-15T06:00, at: [-47.294, 60.346]}
+      - {t: 0986-08-15T13:00, at: [-46.663, 60.278]}
+      - {t: 0986-08-15T22:00, at: [-45.788, 60.144]}
+      - {t: 0986-08-16T09:00, at: [-44.850, 59.950], note: "They come ashore below the farm of Bjarni’s father."}
+      - {t: 0986-09-20T08:00, at: [-44.850, 59.950], state: gone}
+  - id: leif-ship
+    side: greenland
+    name: Leif’s ship
+    type: ship
+    strength: 35
+    commander: leif
+    track:
+      - {t: 1001-06-20T08:00, at: [-45.560, 61.120], note: "Leif sets out with a crew of 35."}
+      - {t: 1001-06-20T14:00, at: [-45.720, 61.020]}
+      - {t: 1001-06-21T08:00, at: [-46.050, 60.920]}
+      - {t: 1001-06-21T14:00, at: [-46.383, 60.750]}
+      - {t: 1001-06-21T20:00, at: [-46.864, 60.693]}
+      - {t: 1001-06-22T02:00, at: [-47.393, 60.640]}
+      - {t: 1001-06-22T08:00, at: [-47.912, 60.624]}
+      - {t: 1001-06-22T15:00, at: [-48.345, 60.792]}
+      - {t: 1001-06-22T22:00, at: [-48.737, 61.038]}
+      - {t: 1001-06-23T07:00, at: [-49.155, 61.339]}
+      - {t: 1001-06-23T13:00, at: [-49.427, 61.568]}
+      - {t: 1001-06-23T23:00, at: [-49.735, 61.921]}
+      - {t: 1001-06-24T04:00, at: [-49.817, 62.150]}
+      - {t: 1001-06-30T18:00, at: [-63.800, 62.700], note: "They row ashore on a land of flat rock."}
+      - {t: 1001-07-08T08:00, at: [-63.800, 62.700]}
+      - {t: 1001-07-12T21:00, at: [-60.500, 58.500]}
+      - {t: 1001-07-14T02:00, at: [-59.454, 57.442]}
+      - {t: 1001-07-14T23:00, at: [-58.716, 56.675]}
+      - {t: 1001-07-15T11:00, at: [-58.330, 56.256]}
+      - {t: 1001-07-15T23:00, at: [-57.911, 55.781]}
+      - {t: 1001-07-16T05:00, at: [-57.739, 55.567]}
+      - {t: 1001-07-16T15:00, at: [-57.477, 55.201]}
+      - {t: 1001-07-16T22:00, at: [-57.301, 54.926]}
+      - {t: 1001-07-17T08:00, at: [-57.089, 54.519]}
+      - {t: 1001-07-17T20:00, at: [-56.900, 54.050], note: "They land on a white beach below woods."}
+      - {t: 1001-07-22T08:00, at: [-56.900, 54.050]}
+      - {t: 1001-07-23T06:00, at: [-55.650, 53.517]}
+      - {t: 1001-07-24T15:00, at: [-55.200, 52.200]}
+      - {t: 1001-07-25T03:00, at: [-55.583, 51.750]}
+      - {t: 1001-07-25T06:00, at: [-55.560, 51.620], note: "They run aground at low tide and go ashore."}
+      - {t: 1002-05-25T08:00, at: [-55.560, 51.620], note: "They sail with timber and grapes."}
+      - {t: 1002-05-25T20:00, at: [-55.383, 52.083]}
+      - {t: 1002-05-25T23:00, at: [-55.200, 52.200]}
+      - {t: 1002-06-01T03:00, at: [-52.000, 58.000]}
+      - {t: 1002-06-04T04:00, at: [-49.000, 60.600]}
+      - {t: 1002-06-04T13:00, at: [-48.228, 60.606]}
+      - {t: 1002-06-04T20:00, at: [-47.686, 60.613]}
+      - {t: 1002-06-04T23:00, at: [-47.404, 60.620]}
+      - {t: 1002-06-05T03:00, at: [-47.099, 60.631]}
+      - {t: 1002-06-05T04:00, at: [-46.975, 60.638]}
+      - {t: 1002-06-05T07:00, at: [-46.792, 60.656]}
+      - {t: 1002-06-05T08:00, at: [-46.671, 60.672]}
+      - {t: 1002-06-05T10:00, at: [-46.531, 60.704]}
+      - {t: 1002-06-05T12:00, at: [-46.417, 60.750]}
+      - {t: 1002-06-05T13:00, at: [-46.350, 60.750]}
+      - {t: 1002-06-05T14:00, at: [-46.317, 60.783]}
+      - {t: 1002-06-05T15:00, at: [-46.283, 60.783]}
+      - {t: 1002-06-05T18:00, at: [-46.117, 60.917]}
+      - {t: 1002-06-05T19:00, at: [-46.050, 60.920]}
+      - {t: 1002-06-06T00:00, at: [-45.720, 61.020]}
+      - {t: 1002-06-06T06:00, at: [-45.560, 61.120], note: "Home, with 15 people taken off a rock on the way."}
+      - {t: 1002-09-01T08:00, at: [-45.560, 61.120], state: gone}
+  - id: thorvald-ship
+    side: greenland
+    name: Thorvald’s ship
+    type: ship
+    strength: 30
+    commander: thorvald
+    track:
+      - {t: 1003-06-25T08:00, at: [-45.560, 61.120], note: "Thorvald sails in his brother’s ship with 30 men."}
+      - {t: 1003-06-25T14:00, at: [-45.720, 61.020]}
+      - {t: 1003-06-26T08:00, at: [-46.050, 60.920]}
+      - {t: 1003-06-26T09:00, at: [-46.117, 60.917]}
+      - {t: 1003-06-26T10:00, at: [-46.150, 60.883]}
+      - {t: 1003-06-26T11:00, at: [-46.183, 60.850]}
+      - {t: 1003-06-26T13:00, at: [-46.283, 60.783]}
+      - {t: 1003-06-26T15:00, at: [-46.417, 60.750]}
+      - {t: 1003-06-26T16:00, at: [-46.487, 60.727]}
+      - {t: 1003-06-27T06:00, at: [-47.307, 60.322]}
+      - {t: 1003-06-27T20:00, at: [-48.155, 59.904]}
+      - {t: 1003-06-28T07:00, at: [-48.817, 59.577]}
+      - {t: 1003-06-29T06:00, at: [-50.119, 58.932]}
+      - {t: 1003-06-30T15:00, at: [-52.000, 58.000]}
+      - {t: 1003-07-06T18:00, at: [-55.200, 52.200]}
+      - {t: 1003-07-07T07:00, at: [-55.583, 51.750]}
+      - {t: 1003-07-07T10:00, at: [-55.560, 51.620], note: "They move into Leif’s houses."}
+      - {t: 1004-05-20T08:00, at: [-55.560, 51.620], note: "A few men explore the coast to the west in the ship’s boat."}
+      - {t: 1004-05-20T21:00, at: [-56.020, 51.641]}
+      - {t: 1004-05-21T07:00, at: [-56.392, 51.575]}
+      - {t: 1004-05-21T21:00, at: [-56.800, 51.400]}
+      - {t: 1004-05-23T19:00, at: [-58.400, 51.180]}
+      - {t: 1004-05-24T10:00, at: [-58.737, 50.918]}
+      - {t: 1004-05-24T21:00, at: [-58.987, 50.730]}
+      - {t: 1004-05-25T09:00, at: [-59.292, 50.516]}
+      - {t: 1004-05-26T01:00, at: [-59.706, 50.281]}
+      - {t: 1004-05-26T12:00, at: [-60.017, 50.150]}
+      - {t: 1004-05-26T14:00, at: [-60.100, 50.150]}
+      - {t: 1004-08-10T08:00, at: [-60.100, 50.150]}
+      - {t: 1004-08-10T23:00, at: [-59.667, 50.330]}
+      - {t: 1004-08-11T13:00, at: [-59.267, 50.536]}
+      - {t: 1004-08-12T04:00, at: [-58.898, 50.785]}
+      - {t: 1004-08-13T03:00, at: [-58.400, 51.180]}
+      - {t: 1004-08-15T00:00, at: [-56.800, 51.400]}
+      - {t: 1004-08-16T08:00, at: [-55.783, 51.717]}
+      - {t: 1004-08-16T15:00, at: [-55.560, 51.620], note: "Back at the houses for a second winter."}
+      - {t: 1005-06-01T08:00, at: [-55.560, 51.620], note: "Thorvald goes east and then north with the ship."}
+      - {t: 1005-06-02T15:00, at: [-55.300, 52.300]}
+      - {t: 1005-06-04T19:00, at: [-55.617, 53.450]}
+      - {t: 1005-06-06T10:00, at: [-56.717, 54.050]}
+      - {t: 1005-06-06T15:00, at: [-56.900, 54.050], note: "The keel breaks on a cape. They repair the ship and set up the old keel as a mark."}
+      - {t: 1005-07-10T08:00, at: [-56.900, 54.050]}
+      - {t: 1005-07-11T01:00, at: [-57.283, 54.183]}
+      - {t: 1005-07-12T03:00, at: [-57.900, 54.300], note: "They kill eight people whom they find under boats of skin."}
+      - {t: 1005-08-01T08:00, at: [-57.900, 54.300], note: "The crew leaves the grave of Thorvald."}
+      - {t: 1005-08-02T11:00, at: [-56.900, 54.100]}
+      - {t: 1005-08-03T23:00, at: [-55.783, 53.650]}
+      - {t: 1005-08-06T12:00, at: [-55.300, 52.300]}
+      - {t: 1005-08-07T19:00, at: [-55.560, 51.620], note: "A third winter at the houses."}
+      - {t: 1006-05-25T08:00, at: [-55.560, 51.620]}
+      - {t: 1006-05-25T20:00, at: [-55.383, 52.083]}
+      - {t: 1006-05-25T23:00, at: [-55.200, 52.200]}
+      - {t: 1006-06-01T03:00, at: [-52.000, 58.000]}
+      - {t: 1006-06-04T04:00, at: [-49.000, 60.600]}
+      - {t: 1006-06-04T13:00, at: [-48.228, 60.606]}
+      - {t: 1006-06-04T20:00, at: [-47.686, 60.613]}
+      - {t: 1006-06-04T23:00, at: [-47.404, 60.620]}
+      - {t: 1006-06-05T03:00, at: [-47.099, 60.631]}
+      - {t: 1006-06-05T04:00, at: [-46.975, 60.638]}
+      - {t: 1006-06-05T07:00, at: [-46.792, 60.656]}
+      - {t: 1006-06-05T08:00, at: [-46.671, 60.672]}
+      - {t: 1006-06-05T10:00, at: [-46.531, 60.704]}
+      - {t: 1006-06-05T12:00, at: [-46.417, 60.750]}
+      - {t: 1006-06-05T13:00, at: [-46.350, 60.750]}
+      - {t: 1006-06-05T14:00, at: [-46.317, 60.783]}
+      - {t: 1006-06-05T15:00, at: [-46.283, 60.783]}
+      - {t: 1006-06-05T18:00, at: [-46.117, 60.917]}
+      - {t: 1006-06-05T19:00, at: [-46.050, 60.920]}
+      - {t: 1006-06-06T00:00, at: [-45.720, 61.020]}
+      - {t: 1006-06-06T06:00, at: [-45.560, 61.120], note: "They tell Leif what has happened."}
+      - {t: 1006-06-25T08:00, at: [-45.560, 61.120], state: gone}
+  - id: boats-of-the-fjord
+    side: people
+    name: People of the fjord
+    type: crowd
+    track:
+      - {t: 1005-07-11T08:00, at: [-58.350, 54.220], note: "Three boats of skin lie on the beach, with three people under each. Houses can be seen further in."}
+      - {t: 1005-07-20T08:00, at: [-58.350, 54.220]}
+      - {t: 1005-07-20T18:00, at: [-57.960, 54.290], note: "They come in many boats and shoot at the ship."}
+      - {t: 1005-07-21T08:00, at: [-57.960, 54.290]}
+      - {t: 1005-07-22T08:00, at: [-58.450, 54.200], state: gone}
+  - id: thorstein-ship
+    side: greenland
+    name: Thorstein’s ship
+    type: ship
+    strength: 25
+    commander: thorstein
+    track:
+      - {t: 1006-07-05T08:00, at: [-45.560, 61.120], note: "Thorstein and Gudrid set out with 25 men."}
+      - {t: 1006-07-05T14:00, at: [-45.720, 61.020]}
+      - {t: 1006-07-06T08:00, at: [-46.050, 60.920]}
+      - {t: 1006-07-06T10:00, at: [-46.117, 60.917]}
+      - {t: 1006-07-06T13:00, at: [-46.150, 60.883]}
+      - {t: 1006-07-06T16:00, at: [-46.183, 60.850]}
+      - {t: 1006-07-06T22:00, at: [-46.283, 60.783]}
+      - {t: 1006-07-07T10:00, at: [-46.546, 60.715]}
+      - {t: 1006-07-07T21:00, at: [-46.808, 60.638]}
+      - {t: 1006-07-08T06:00, at: [-47.006, 60.575]}
+      - {t: 1006-07-08T19:00, at: [-47.288, 60.482]}
+      - {t: 1006-07-09T03:00, at: [-47.467, 60.420]}
+      - {t: 1006-07-09T22:00, at: [-47.887, 60.271]}
+      - {t: 1006-07-10T16:00, at: [-48.268, 60.134]}
+      - {t: 1006-07-12T02:00, at: [-48.988, 59.872]}
+      - {t: 1006-07-14T02:00, at: [-50.000, 59.500]}
+      - {t: 1006-07-24T05:00, at: [-48.000, 56.500]}
+      - {t: 1006-08-02T01:00, at: [-53.000, 57.000]}
+      - {t: 1006-08-13T15:00, at: [-51.000, 60.500]}
+      - {t: 1006-08-20T14:00, at: [-55.000, 61.500]}
+      - {t: 1006-08-26T17:00, at: [-53.500, 63.300]}
+      - {t: 1006-08-27T17:00, at: [-53.037, 63.546]}
+      - {t: 1006-08-28T11:00, at: [-52.706, 63.716]}
+      - {t: 1006-08-28T19:00, at: [-52.530, 63.802]}
+      - {t: 1006-08-29T07:00, at: [-52.287, 63.911]}
+      - {t: 1006-08-29T19:00, at: [-52.030, 64.017]}
+      - {t: 1006-08-30T04:00, at: [-51.750, 64.017]}
+      - {t: 1006-08-30T09:00, at: [-51.600, 64.000], note: "They reach the Western Settlement at the start of winter."}
+      - {t: 1007-05-20T08:00, at: [-51.600, 64.000], note: "Gudrid takes the bodies of the dead south to be buried."}
+      - {t: 1007-05-27T08:00, at: [-52.600, 63.000]}
+      - {t: 1007-06-02T08:00, at: [-50.300, 61.500]}
+      - {t: 1007-06-07T08:00, at: [-48.000, 60.550]}
+      - {t: 1007-06-09T08:00, at: [-46.300, 60.780]}
+      - {t: 1007-06-10T08:00, at: [-46.050, 60.920]}
+      - {t: 1007-06-10T20:00, at: [-45.720, 61.020]}
+      - {t: 1007-06-11T08:00, at: [-45.560, 61.120]}
+      - {t: 1007-09-01T08:00, at: [-45.560, 61.120], state: gone}
+  - id: karlsefni-ship
+    side: iceland
+    name: Karlsefni’s ship
+    type: ship
+    strength: 65
+    commander: karlsefni
+    track:
+      - {t: 1008-06-15T08:00, at: [-45.560, 61.120], note: "60 men and five women set out, with cattle."}
+      - {t: 1008-06-15T14:00, at: [-45.720, 61.020]}
+      - {t: 1008-06-16T08:00, at: [-46.050, 60.920]}
+      - {t: 1008-06-16T09:00, at: [-46.117, 60.917]}
+      - {t: 1008-06-16T10:00, at: [-46.150, 60.883]}
+      - {t: 1008-06-16T11:00, at: [-46.183, 60.850]}
+      - {t: 1008-06-16T13:00, at: [-46.283, 60.783]}
+      - {t: 1008-06-16T15:00, at: [-46.417, 60.750]}
+      - {t: 1008-06-16T16:00, at: [-46.487, 60.727]}
+      - {t: 1008-06-17T06:00, at: [-47.307, 60.322]}
+      - {t: 1008-06-17T20:00, at: [-48.155, 59.904]}
+      - {t: 1008-06-18T07:00, at: [-48.817, 59.577]}
+      - {t: 1008-06-19T06:00, at: [-50.119, 58.932]}
+      - {t: 1008-06-20T15:00, at: [-52.000, 58.000]}
+      - {t: 1008-06-26T18:00, at: [-55.200, 52.200]}
+      - {t: 1008-06-27T07:00, at: [-55.583, 51.750]}
+      - {t: 1008-06-27T10:00, at: [-55.560, 51.620], note: "They carry their bedding ashore at Leif’s houses."}
+      - {t: 1009-06-05T08:00, at: [-55.560, 51.620], note: "They explore the coast to the south."}
+      - {t: 1009-06-05T18:00, at: [-55.973, 51.664]}
+      - {t: 1009-06-06T04:00, at: [-56.368, 51.564]}
+      - {t: 1009-06-06T22:00, at: [-57.000, 51.300]}
+      - {t: 1009-06-10T13:00, at: [-59.200, 49.500]}
+      - {t: 1009-06-13T15:00, at: [-60.600, 47.800]}
+      - {t: 1009-06-14T08:00, at: [-61.269, 47.771]}
+      - {t: 1009-06-14T21:00, at: [-61.757, 47.740]}
+      - {t: 1009-06-15T11:00, at: [-62.330, 47.679]}
+      - {t: 1009-06-15T22:00, at: [-62.712, 47.597]}
+      - {t: 1009-06-16T11:00, at: [-63.174, 47.443]}
+      - {t: 1009-06-16T21:00, at: [-63.500, 47.300]}
+      - {t: 1009-06-18T09:00, at: [-64.900, 47.250], note: "They come to a river that runs through a lake into the sea."}
+      - {t: 1009-08-25T08:00, at: [-64.900, 47.250], note: "After the fight they turn back north."}
+      - {t: 1009-08-26T20:00, at: [-63.500, 47.300]}
+      - {t: 1009-08-27T18:00, at: [-62.683, 47.466]}
+      - {t: 1009-08-28T10:00, at: [-62.104, 47.581]}
+      - {t: 1009-08-29T05:00, at: [-61.388, 47.715]}
+      - {t: 1009-08-29T16:00, at: [-60.962, 47.788]}
+      - {t: 1009-08-30T01:00, at: [-60.600, 47.800]}
+      - {t: 1009-09-02T03:00, at: [-59.200, 49.500]}
+      - {t: 1009-09-05T18:00, at: [-57.000, 51.300]}
+      - {t: 1009-09-07T02:00, at: [-55.817, 51.717]}
+      - {t: 1009-09-07T10:00, at: [-55.560, 51.620], note: "Back at the houses for the winter."}
+      - {t: 1010-05-25T08:00, at: [-55.560, 51.620], note: "They give up the settlement and sail for home."}
+      - {t: 1010-05-26T05:00, at: [-55.383, 52.083]}
+      - {t: 1010-05-28T18:00, at: [-55.617, 53.450]}
+      - {t: 1010-05-30T10:00, at: [-56.717, 54.050]}
+      - {t: 1010-05-30T14:00, at: [-56.900, 54.050], note: "In Markland they seize two boys."}
+      - {t: 1010-06-08T08:00, at: [-56.900, 54.050]}
+      - {t: 1010-06-13T05:00, at: [-52.000, 58.000]}
+      - {t: 1010-06-16T06:00, at: [-49.000, 60.600]}
+      - {t: 1010-06-16T15:00, at: [-48.228, 60.606]}
+      - {t: 1010-06-16T21:00, at: [-47.686, 60.613]}
+      - {t: 1010-06-17T01:00, at: [-47.404, 60.620]}
+      - {t: 1010-06-17T04:00, at: [-47.099, 60.631]}
+      - {t: 1010-06-17T06:00, at: [-46.975, 60.638]}
+      - {t: 1010-06-17T08:00, at: [-46.792, 60.656]}
+      - {t: 1010-06-17T10:00, at: [-46.671, 60.672]}
+      - {t: 1010-06-17T11:00, at: [-46.531, 60.704]}
+      - {t: 1010-06-17T13:00, at: [-46.417, 60.750]}
+      - {t: 1010-06-17T14:00, at: [-46.350, 60.750]}
+      - {t: 1010-06-17T15:00, at: [-46.317, 60.783]}
+      - {t: 1010-06-17T16:00, at: [-46.283, 60.783]}
+      - {t: 1010-06-17T20:00, at: [-46.117, 60.917]}
+      - {t: 1010-06-17T21:00, at: [-46.050, 60.920]}
+      - {t: 1010-06-18T02:00, at: [-45.720, 61.020]}
+      - {t: 1010-06-18T08:00, at: [-45.560, 61.120], note: "Home with skins, vines and grapes."}
+      - {t: 1011-06-01T08:00, at: [-45.560, 61.120], state: gone}
+  - id: people-of-hop
+    side: people
+    name: People of the south
+    type: crowd
+    track:
+      - {t: 1009-07-02T08:00, at: [-64.600, 46.700], note: "They come from the south in many boats of skin."}
+      - {t: 1009-07-05T08:00, at: [-64.860, 47.180], note: "They look at the strangers and offer furs for red cloth."}
+      - {t: 1009-07-20T08:00, at: [-64.860, 47.180], note: "A bull runs out of the wood. They flee to their boats."}
+      - {t: 1009-07-21T08:00, at: [-64.600, 46.700]}
+      - {t: 1009-08-10T08:00, at: [-64.600, 46.700]}
+      - {t: 1009-08-12T08:00, at: [-64.860, 47.180], state: engaged, note: "They attack with slings."}
+      - {t: 1009-08-13T08:00, at: [-64.860, 47.180], note: "They row away again. Many of them are dead."}
+      - {t: 1009-08-15T08:00, at: [-64.600, 46.700], state: gone}
+  - id: brothers-ship
+    side: iceland
+    name: Helgi and Finnbogi’s ship
+    type: ship
+    strength: 30
+    commander: helgi
+    track:
+      - {t: 1011-06-20T08:00, at: [-45.620, 61.070], note: "Helgi and Finnbogi sail with 30 men, and with women."}
+      - {t: 1011-06-20T11:00, at: [-45.850, 60.980]}
+      - {t: 1011-06-20T13:00, at: [-46.017, 61.017]}
+      - {t: 1011-06-20T15:00, at: [-46.083, 60.983]}
+      - {t: 1011-06-20T16:00, at: [-46.117, 60.950]}
+      - {t: 1011-06-20T17:00, at: [-46.050, 60.920]}
+      - {t: 1011-06-20T18:00, at: [-46.117, 60.917]}
+      - {t: 1011-06-20T19:00, at: [-46.150, 60.883]}
+      - {t: 1011-06-20T20:00, at: [-46.183, 60.850]}
+      - {t: 1011-06-20T22:00, at: [-46.283, 60.783]}
+      - {t: 1011-06-21T03:00, at: [-46.718, 60.669]}
+      - {t: 1011-06-21T09:00, at: [-47.138, 60.529]}
+      - {t: 1011-06-21T14:00, at: [-47.450, 60.408]}
+      - {t: 1011-06-21T20:00, at: [-47.890, 60.225]}
+      - {t: 1011-06-22T01:00, at: [-48.165, 60.101]}
+      - {t: 1011-06-22T11:00, at: [-48.805, 59.796]}
+      - {t: 1011-06-22T20:00, at: [-49.385, 59.514]}
+      - {t: 1011-06-23T15:00, at: [-50.474, 58.972]}
+      - {t: 1011-06-24T17:00, at: [-52.000, 58.200]}
+      - {t: 1011-06-30T17:00, at: [-55.100, 52.300]}
+      - {t: 1011-07-01T07:00, at: [-55.617, 51.783]}
+      - {t: 1011-07-01T10:00, at: [-55.600, 51.660], note: "They arrive first and carry their things into Leif’s house."}
+      - {t: 1012-01-20T08:00, at: [-55.600, 51.660], state: captured, note: "Freydis has the brothers and all their people killed, and takes the ship."}
+      - {t: 1012-02-10T08:00, at: [-55.600, 51.660], state: gone}
+  - id: freydis-ship
+    side: greenland
+    name: Freydis’s ship
+    type: ship
+    strength: 35
+    commander: freydis
+    track:
+      - {t: 1011-06-20T08:00, at: [-45.560, 61.120], note: "Freydis and Thorvard sail with 35 men, five more than agreed."}
+      - {t: 1011-06-20T14:00, at: [-45.720, 61.020]}
+      - {t: 1011-06-21T08:00, at: [-46.050, 60.920]}
+      - {t: 1011-06-21T09:00, at: [-46.117, 60.917]}
+      - {t: 1011-06-21T10:00, at: [-46.150, 60.883]}
+      - {t: 1011-06-21T11:00, at: [-46.183, 60.850]}
+      - {t: 1011-06-21T13:00, at: [-46.283, 60.783]}
+      - {t: 1011-06-21T15:00, at: [-46.417, 60.750]}
+      - {t: 1011-06-21T16:00, at: [-46.487, 60.727]}
+      - {t: 1011-06-22T06:00, at: [-47.307, 60.322]}
+      - {t: 1011-06-22T20:00, at: [-48.155, 59.904]}
+      - {t: 1011-06-23T07:00, at: [-48.817, 59.577]}
+      - {t: 1011-06-24T06:00, at: [-50.119, 58.932]}
+      - {t: 1011-06-25T15:00, at: [-52.000, 58.000]}
+      - {t: 1011-07-01T18:00, at: [-55.200, 52.200]}
+      - {t: 1011-07-02T07:00, at: [-55.583, 51.750]}
+      - {t: 1011-07-02T10:00, at: [-55.560, 51.620]}
+      - {t: 1012-05-20T08:00, at: [-55.560, 51.620], note: "They leave in the brothers’ larger ship."}
+      - {t: 1012-05-20T20:00, at: [-55.383, 52.083]}
+      - {t: 1012-05-20T23:00, at: [-55.200, 52.200]}
+      - {t: 1012-05-27T03:00, at: [-52.000, 58.000]}
+      - {t: 1012-05-30T04:00, at: [-49.000, 60.600]}
+      - {t: 1012-05-30T13:00, at: [-48.228, 60.606]}
+      - {t: 1012-05-30T20:00, at: [-47.686, 60.613]}
+      - {t: 1012-05-30T23:00, at: [-47.404, 60.620]}
+      - {t: 1012-05-31T03:00, at: [-47.099, 60.631]}
+      - {t: 1012-05-31T04:00, at: [-46.975, 60.638]}
+      - {t: 1012-05-31T07:00, at: [-46.792, 60.656]}
+      - {t: 1012-05-31T08:00, at: [-46.671, 60.672]}
+      - {t: 1012-05-31T10:00, at: [-46.531, 60.704]}
+      - {t: 1012-05-31T12:00, at: [-46.417, 60.750]}
+      - {t: 1012-05-31T13:00, at: [-46.350, 60.750]}
+      - {t: 1012-05-31T14:00, at: [-46.317, 60.783]}
+      - {t: 1012-05-31T15:00, at: [-46.283, 60.783]}
+      - {t: 1012-05-31T18:00, at: [-46.117, 60.917]}
+      - {t: 1012-05-31T19:00, at: [-46.050, 60.920]}
+      - {t: 1012-06-01T00:00, at: [-45.720, 61.020]}
+      - {t: 1012-06-01T06:00, at: [-45.560, 61.120], note: "Freydis says that the others chose to stay behind."}
+      - {t: 1012-08-01T08:00, at: [-45.560, 61.120], state: gone}
+  - id: woodcutters
+    side: greenland
+    name: People of the houses
+    type: crowd
+    strength: 80
+    track:
+      - {t: 1021-01-01T08:00, at: [-55.540, 51.590], note: "Somebody cuts three trees here with an axe or a knife of metal."}
+      - {t: 1022-05-20T08:00, at: [-55.540, 51.590], note: "They leave, and take their tools with them. The year is an estimate."}
+      - {t: 1022-06-01T08:00, at: [-55.500, 51.640], state: gone}
+
+people:
+  - id: bjarni
+    name: Bjarni Herjolfsson
+    role: Trader from Iceland. Only the Saga of the Greenlanders knows him
+    side: iceland
+    track:
+      - {t: 986-07-10T08:00, with: bjarni-ship}
+    events:
+      - {t: 986-09-19T08:00, kind: leaves, text: "He gives up the sea and stays on his father’s farm."}
+  - id: eric
+    name: Eric the Red
+    role: Founder of the settlements in Greenland
+    side: greenland
+    track:
+      - {t: 1001-06-19T08:00, at: [-45.515, 61.152], note: "He falls from his horse on the way to the ship and stays at home."}
+    events:
+      - {t: 1002-12-20T08:00, kind: killed, text: "Dies in the winter after Leif’s return. In the other saga he is still alive years later."}
+  - id: leif
+    name: Leif Ericsson
+    role: Son of Eric the Red
+    side: greenland
+    track:
+      - {t: 1001-06-20T08:00, with: leif-ship}
+    events:
+      - {t: 1002-08-31T08:00, kind: leaves, text: "He is called Leif the Lucky from now on."}
+    later: "He does not go to Vinland again. He lends his houses there to others, but never gives them away."
+  - id: tyrker
+    name: Tyrker
+    role: A German who has lived with Leif’s family for many years
+    side: greenland
+    track:
+      - {t: 1001-06-20T08:00, with: leif-ship}
+    events:
+      - {t: 1001-09-20T08:00, kind: action, text: "Comes back late from the woods and says that he has found grapes."}
+      - {t: 1002-08-31T08:00, kind: leaves}
+  - id: thorvald
+    name: Thorvald Ericsson
+    role: Leif’s brother
+    side: greenland
+    track:
+      - {t: 1003-06-25T08:00, with: thorvald-ship}
+      - {t: 1005-07-20T08:00, at: [-57.900, 54.300]}
+    events:
+      - {t: 1005-07-20T20:00, kind: killed, text: "Dies of an arrow and is buried on the cape where he had wanted to live."}
+  - id: thorstein
+    name: Thorstein Ericsson
+    role: Leif’s brother
+    side: greenland
+    track:
+      - {t: 1006-07-05T08:00, with: thorstein-ship}
+    events:
+      - {t: 1006-12-01T08:00, kind: killed, text: "Dies of a sickness that kills many of the crew."}
+  - id: gudrid
+    name: Gudrid Thorbjarnardottir
+    role: Married to Thorstein, then to Karlsefni
+    side: greenland
+    track:
+      - {t: 1002-06-04T08:00, with: leif-ship, note: "She is one of the 15 people on the rock."}
+      - {t: 1002-08-31T08:00, at: [-45.515, 61.152]}
+      - {t: 1006-07-05T08:00, with: thorstein-ship}
+      - {t: 1007-08-31T08:00, at: [-45.515, 61.152], note: "She lives in Leif’s house and marries Karlsefni in the winter."}
+      - {t: 1008-06-15T08:00, with: karlsefni-ship}
+    events:
+      - {t: 1011-05-31T08:00, kind: leaves, text: "She sails east with her husband and her son."}
+    later: "The saga says that she lives in Iceland, makes a pilgrimage to the south after her husband’s death, and ends her days as a nun."
+  - id: karlsefni
+    name: Thorfinn Karlsefni
+    role: Rich trader from Iceland
+    side: iceland
+    track:
+      - {t: 1007-08-01T08:00, at: [-45.515, 61.152], note: "He comes from Norway with a ship and spends the winter with Leif."}
+      - {t: 1008-06-14T08:00, at: [-45.515, 61.152]}
+      - {t: 1008-06-15T08:00, with: karlsefni-ship}
+    events:
+      - {t: 1011-05-31T08:00, kind: leaves, text: "He sails for Norway with a rich cargo."}
+    later: "He buys a farm in the north of Iceland and stays there."
+  - id: snorri
+    name: Snorri
+    role: Son of Gudrid and Karlsefni, born in Vinland
+    side: iceland
+    track:
+      - {t: 1008-10-15T08:00, with: karlsefni-ship, note: "He is born, the first child of Europeans in America that any text names."}
+    events:
+      - {t: 1011-05-31T08:00, kind: leaves}
+    later: "He takes over the farm in Iceland and has a church built there. Bishops of Iceland descend from him."
+  - id: markland-boys
+    name: Two boys from Markland
+    role: Taken from their parents
+    side: people
+    track:
+      - {t: 1010-06-01T08:00, with: karlsefni-ship, note: "The crew seizes them. The adults with them get away."}
+    events:
+      - {t: 1010-09-01T08:00, kind: action, text: "They are taught Norse and baptised."}
+      - {t: 1011-05-31T08:00, kind: leaves}
+    later: "What became of them is not told."
+  - id: freydis
+    name: Freydis
+    role: Daughter of Eric the Red
+    side: greenland
+    track:
+      - {t: 1011-06-20T08:00, with: freydis-ship}
+    events:
+      - {t: 1012-07-31T08:00, kind: leaves, text: "She goes home to her farm."}
+    later: "Leif hears the truth from three of her men. He does not punish her, but people think ill of her family from then on."
+  - id: helgi
+    name: Helgi and Finnbogi
+    role: Two brothers from the east of Iceland
+    side: iceland
+    track:
+      - {t: 1011-06-20T08:00, with: brothers-ship}
+    events:
+      - {t: 1012-01-20T08:00, kind: killed, text: "Killed with all their men, bound and led out one by one."}
+
+moments:
+  - t: 986-07-20T08:00
+    title: Three lands in the fog
+    view: {center: [-45, 57], size_km: [3000, 1900]}
+    body:
+      - "Eric the Red has just led settlers from Iceland to Greenland. The trader Bjarni Herjolfsson comes home to Iceland, hears that his father has gone with them, and sails after him. North winds and fog drive him off his course."
+      - "When the sun comes back he sees a land with low hills and woods, then a second flat and wooded land, then a third with mountains and ice. None of them looks like the Greenland he has been told of. He does not go ashore, though his crew wants to, and at last finds his father’s farm."
+    facts: [[Year, "985 or 986"], [Lands seen, "3"]]
+    doubt: "Only the Saga of the Greenlanders tells of Bjarni. In the Saga of Eric the Red it is Leif who first comes to these coasts, by accident, on his way home from Norway."
+  - t: 1001-06-25T08:00
+    title: Leif buys the ship
+    view: {center: [-53, 61.6], size_km: [1300, 850]}
+    body:
+      - "Fifteen years later there is much talk of new lands in Greenland. Leif, a son of Eric the Red, buys Bjarni’s ship and finds a crew of 35."
+      - "He asks his old father to lead them. On the way to the shore Eric falls from his horse and hurts his foot. “It is not designed for me to discover more lands than the one in which we are now living,” he says, and stays."
+    facts: [[Crew, "35"], [Settlers in Greenland, "about 400 to 500"]]
+    doubt: "No source gives the year. It is counted from the kings of Norway whom the sagas mention, and may be wrong by several years. All later dates here are counted on from this one by the winters of the saga."
+  - t: 1001-07-02T08:00
+    title: Flat rock, then woods
+    view: {center: [-60, 58.2], size_km: [1700, 1150]}
+    body:
+      - "Leif goes the way of Bjarni backwards. The first land has no grass, only flat rock from the sea to the ice. He calls it Helluland, land of flat rock."
+      - "The second land is low and wooded, with wide beaches of white sand. He calls it Markland, land of woods. For people from Greenland, where no tall trees grow, timber is a treasure."
+      - "Then a north-east wind takes them out to sea for two days."
+    doubt: "Helluland is usually taken for Baffin Island and Markland for Labrador. The saga gives no distances that could prove it. The ways on the map are estimates."
+  - t: 1001-07-25T12:00
+    title: Leif’s houses
+    view: {center: [-55.9, 51.75], size_km: [330, 220]}
+    body:
+      - "They come to a sound between an island and a cape. At low tide the ship runs aground, but the men cannot wait and run ashore, to a river that flows out of a lake. There they build a large house for the winter."
+      - "There are more salmon than they have ever seen, and the winter is mild. One evening Tyrker, a German who has known Leif since he was a child, comes back late and excited. He has found vines and grapes. Leif calls the country Vinland, land of wine."
+    facts: [["Leif’s crew", "35"], [Winters, "1"]]
+    doubt: "Grapes do not grow at L’Anse aux Meadows on Newfoundland, where Norse houses have been found, and its winters have frost. The archaeologist Birgitta Wallace, who dug there, thinks that the saga mixes this place with another further south. The map puts Leif’s houses here."
+  - t: 1002-05-25T12:00
+    title: Leif the Lucky
+    view: {center: [-51, 56.8], size_km: [1700, 1150]}
+    body:
+      - "In spring the ship sails home full of timber, with the boat full of grapes. Off Greenland Leif sees people on a rock in the sea. He takes all 15 on board, and is called Leif the Lucky for it."
+      - "One of them is a woman named Gudrid. She will go further than anybody else in this story."
+    facts: [[Rescued, "15"]]
+    doubt: "The Saga of Eric the Red tells of the rescue too, but not of Gudrid on the rock. In that saga she comes to Greenland with her father."
+  - t: 1005-06-20T08:00
+    title: Nine people under three boats
+    view: {center: [-57.2, 53.4], size_km: [520, 350]}
+    body:
+      - "Leif’s brother Thorvald has taken over the ship and the houses. In his third summer he breaks the keel on a cape, mends it, and lands in a wooded fjord. “Here I should like to make my home,” he says."
+      - "On the beach lie three boats of skin with three people under each. The Norse kill eight of them. The ninth escapes and comes back with many boats. In the shooting an arrow hits Thorvald under the arm, and he dies."
+      - "This is the first meeting of Europeans and Americans that any text tells of. The Norse call the others Skrellings. What they called themselves, and why they came, no Norse writer asked."
+    facts: [[Killed on the beach, "8"], [Thorvald’s crew, "30"]]
+    doubt: "Where it happened is not known. In the Saga of Eric the Red Thorvald dies on another voyage, by the arrow of a creature with one foot."
+  - t: 1006-07-15T08:00
+    title: A summer lost at sea
+    view: {center: [-50.5, 60.2], size_km: [1500, 1000]}
+    body:
+      - "The third brother, Thorstein, wants to bring Thorvald’s body home. He has married Gudrid, and she comes along. They never reach Vinland. All summer the ship is driven to and fro, until nobody knows where they are."
+      - "At the start of winter they land in the Western Settlement of Greenland. A sickness breaks out, and Thorstein and many of the crew die. In spring Gudrid takes the dead home for burial."
+    facts: [[Crew, "25 men, and Gudrid"]]
+    doubt: "The way at sea is drawn at random, since the saga says only that they were lost."
+  - t: 1008-06-20T08:00
+    title: Sixty men, five women and a bull
+    view: {center: [-51.5, 56.4], size_km: [1700, 1150]}
+    body:
+      - "Thorfinn Karlsefni, a rich trader from Iceland, marries Gudrid and wants to settle in Vinland. He takes 60 men, five women and cattle. Leif lends him the houses, but will not give them away."
+      - "In the first autumn Gudrid bears a son, Snorri. Then people come out of the woods with packs of furs. They want weapons, which Karlsefni forbids his men to sell. The women bring out milk instead, and the visitors give their furs for it."
+    facts: [["In the Saga of the Greenlanders", "65 people"], ["In the Saga of Eric the Red", "160 people"]]
+    doubt: "The Saga of the Greenlanders puts the birth in the second year, and the Saga of Eric the Red in the first autumn. The map follows the second. Birgitta Wallace thinks that the houses were a camp for work and not meant as a colony."
+  - t: 1009-06-15T08:00
+    title: The fight at the lagoon
+    view: {center: [-61.2, 49.0], size_km: [1050, 720]}
+    body:
+      - "Karlsefni goes south to a river with a lagoon, which they call Hop. Here grow the vines that they have looked for. People come in boats of skin and pay with furs for strips of red cloth. When the cloth runs short the Norse cut it narrower, and still get as much."
+      - "Then Karlsefni’s bull runs out of the wood, bellowing, and the visitors flee. Three weeks later they come back in great numbers and attack with slings. Two Norse are dead, and many of the others."
+      - "The country is good, the Norse decide, but they would never live in peace in it. On the way north they find five people asleep on the shore and kill them."
+    facts: [[Norse dead, "2"]]
+    doubt: "This is the account of the Saga of Eric the Red. The other saga has the fight at Leif’s houses, after a man was killed for reaching for a weapon. How long they stayed at Hop is told in two ways, a year or barely two months. Where it was is not known. The map follows Wallace, who argues for the Miramichi in New Brunswick."
+  - t: 1010-05-25T12:00
+    title: Two boys from Markland
+    view: {center: [-52.5, 56.4], size_km: [1700, 1150]}
+    body:
+      - "The men quarrel over the women, and the settlers give up. On the way home they meet a man, two women and two children in Markland. They seize the two boys. The adults get away."
+      - "The boys are baptised and learn Norse. They give the names of their parents, Vaetilldi and Uvaegi, and tell of a land where people wear white clothes and carry poles with cloth on them. It is the only time in this story that people of the land speak."
+    doubt: "Only the Saga of Eric the Red tells of the boys, and it was written down some 200 years later."
+  - t: 1011-06-25T08:00
+    title: Freydis
+    view: {center: [-51.5, 56.4], size_km: [1700, 1150]}
+    body:
+      - "Leif’s sister Freydis sails with two brothers from Iceland, Helgi and Finnbogi. They are to share everything and bring 30 men each. She hides five more on board."
+      - "At the houses they fall out over who may live there. One winter morning she tells her husband that the brothers have struck her. He and his men seize the others asleep, and she has every man killed. Nobody will kill the five women, so she does it herself."
+      - "At home she says that the others stayed behind. The story comes out all the same."
+    facts: [[Women killed, "5"]]
+    doubt: "The other saga knows nothing of this. There Freydis goes with Karlsefni, and when the men run from the attack at Hop she picks up a dead man’s sword and faces the attackers alone. Neither portrait can be checked."
+  - t: 1021-06-01T08:00
+    title: Wood cut in 1021
+    view: {center: [-55.6, 51.6], size_km: [240, 160]}
+    body:
+      - "At L’Anse aux Meadows stand eight buildings of turf, with room for 70 to 90 people. They smelt a little iron, make nails and repair ships. A spindle whorl shows that women are here too."
+      - "Somebody cuts three trees with a metal blade. A storm of particles from the sun left its mark in every tree on Earth that was growing in 993. By counting the rings from that mark to the bark, scientists found in 2021 that all three were felled in 1021."
+      - "It is the only year of the Norse in America that is known for certain. By the winters of the saga, everybody in this story had long gone home by then."
+    facts: [[Trees dated, "3"], [Year, "1021"], [Buildings, "8"]]
+    doubt: "The wood shows that people from Europe were here in 1021. It does not show when they first came, nor who they were. Either the sagas leave voyages out, or the usual date for Leif is too early."
+  - t: 1022-05-25T08:00
+    title: The houses stand empty
+    view: {center: [-56, 54], size_km: [2300, 1550]}
+    body:
+      - "The Norse leave L’Anse aux Meadows in good order and take their tools along. They lose a bronze pin, and three butternuts lie in the waste. Such nuts do not grow on Newfoundland, but do in New Brunswick, where wild grapes grow too. So somebody here had been further south."
+      - "Greenland is a young colony of a few hundred people and cannot settle a second country, least of all one where others live. But the way is not forgotten. In 1121 a bishop sails in search of Vinland, and in 1347 a small ship reaches Iceland that has been to Markland."
+    facts: [[Bishop Eric sails, "1121"], [Last ship from Markland, "1347"]]
+    doubt: "The year in which the houses were left is not known. A study of all radiocarbon dates allows for visits over as much as a century."
+
+notes:
+  - "Two sagas tell of the voyages, the Saga of the Greenlanders and the Saga of Eric the Red. Icelanders wrote them down in the 13th century, more than 200 years later, from stories told in the families of those who took part. They agree on the people and the lands, and disagree on how many voyages there were, who led them and what happened. This story follows the Saga of the Greenlanders. The voyage to Hop and the two boys of Markland come from the Saga of Eric the Red."
+  - "Every way on the map is hypothetical. The sagas name lands, winds and days of sailing, but no place can be found from them. The ships go at 110 to 130 km a day at sea and half as fast along a coast, which is an estimate."
+  - "Every year but 1021 is an estimate. The voyages begin about 1001 and are counted on by the winters that the Saga of the Greenlanders tells of. In the Saga of Eric the Red all of it takes about three years."
+  - "The sagas tell the story of one side only. People had lived on these coasts for thousands of years. Archaeologists found their hearths at L’Anse aux Meadows from before and after the Norse, but none from the same time."
+  - "Adam of Bremen wrote of Vinland, its vines and its wild wheat in about 1075, long before the sagas. He had it from the king of Denmark."
+sources:
+  - {title: "The Saga of Eric the Red and the Vinland History of the Flat Island Book (Saga of the Greenlanders), translated by A. M. Reeves, with Adam of Bremen and the Icelandic annals, in The Northmen, Columbus and Cabot, 1906", url: "https://www.gutenberg.org/ebooks/18571"}
+  - {title: "Kuitems and others, Evidence for European presence in the Americas in AD 1021, Nature 601, 2022", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8770119/"}
+  - {title: "Birgitta Wallace, The Norse in Newfoundland: L’Anse aux Meadows and Vinland, Newfoundland Studies 19, 2003", url: "https://journals.lib.unb.ca/index.php/NFLDS/article/view/140"}
+  - {title: "Birgitta Wallace, L’Anse aux Meadows, Leif Eriksson’s Home in Vinland, Journal of the North Atlantic, Special Volume 2, 2009"}
+  - {title: "Ledger, Girdland-Flink and Forbes, New horizons at L’Anse aux Meadows, PNAS 116, 2019", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6681721/"}
