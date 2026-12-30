@@ -8,12 +8,12 @@ import type { Pen } from './pen';
 
 const C = {
   land: '#8f8f62', water: '#3f6377', shore: '#2f4d5e', stream: '#4d7488', reeds: '#54747a', shoal: 'rgb(214 200 160 / 55%)',
-  roof: '#a8674a', roofEdge: '#6b3d2a', yard: '#a89f7d', stone: '#c9c1b0', stoneEdge: '#5b5346', square: '#b8ad8f', village: '#a08a69',
+  roof: '#a8674a', roofEdge: '#6b3d2a', yard: '#a89f7d', stone: '#c9c1b0', stoneEdge: '#5b5346', square: '#b8ad8f', village: '#a08a69', burnt: '#5d5650',
   road: '#cdbf9c', roadEdge: '#7d6f50', hedge: '#3f5629', fence: '#6b5d43', earth: '#75623f', rail: '#3b3a38', contour: 'rgb(60 45 20 / 26%)',
 };
 const ITALIC = new Set(['hill', 'stream', 'river', 'depth', 'shoal', 'cape', 'woods', 'marsh', 'ditch', 'beach', 'sector']);
 /** What the panel tells of rather than the map. */
-const NAMELESS = new Set(['block', 'street', 'square', 'gate', 'church', 'castle', 'moat', 'wall', 'building', 'fence']);
+const NAMELESS = new Set(['burnt', 'block', 'street', 'square', 'gate', 'church', 'castle', 'moat', 'wall', 'building', 'fence']);
 const LARGE = new Set(['town', 'hill', 'river', 'beach', 'depth', 'shoal', 'cape', 'island']);
 
 export const isThere = ({ from, until }: Pick<Feature, 'from' | 'until'>, minute: number) => (from === undefined || from <= minute) && (until === undefined || minute < until);
@@ -67,6 +67,7 @@ export function drawField(pen: Pen, field: Field, relief: ImageBitmap | null, mi
 
   areas('town', C.village, C.roofEdge, 1.2);
   areas('village', C.village, C.roofEdge, 0.8);
+  areas('burnt', C.burnt);
   lines('moat', (one) => pen.stroke(one.lines, C.water, pen.wide(one.width ?? 12, 3)));
   areas('square', C.square);
   lines('street', (one) => pen.stroke(one.lines, C.square, pen.wide(one.width ?? 7, 1.2)));
