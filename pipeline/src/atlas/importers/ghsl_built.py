@@ -40,7 +40,7 @@ TILES = ("R5_C21",  # Istanbul, Athens, Knossos, Ephesus and Corinth
          "R5_C29",  # Luoyang and Kaifeng
          "R7_C18",  # Timbuktu
          "R10_C11",  # Quito
-         "R4_C19",  # Florence and Bruges
+         "R4_C19",  # Florence, Bruges and Trier
          "R7_C28",  # Mandalay and Bagan
          "R7_C11",  # Havana
          "R5_C12",  # Washington and New York

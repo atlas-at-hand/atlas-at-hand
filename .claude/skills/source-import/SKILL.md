@@ -827,3 +827,16 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - The map service has the outlines but no dates. The web interface filters on one term of its list of dates at a time, 50 buildings to a page, and a wider term also returns the buildings of the narrower ones below it.
 - A date can be that of a front, of a core behind it or of a rebuilding. Many outlines are whole blocks or streets, which say nothing of one house.
+
+### openstreetmap-rheinland-pfalz-luxembourg-2026
+
+- Two of Geofabrik's extracts, as they were on 1 January 2026, because the square around Trier crosses the Mosel and the Sauer into Luxembourg. What crosses the border is in both, so keep each number once.
+- The weirs and harbours of today's Mosel are part of its area. Several bridges over the Mosel and the Sauer have no name on their ways, so `bridge_years` in `content/trier/geography.yaml` lists them by number.
+
+### dgm1-rheinland-pfalz-2025 and lod2-rheinland-pfalz-2026
+
+- Both are under dl-de/by-2-0. The credit must read as the state words it, with the year of the data: `©GeoBasis-DE / LVermGeoRP2026, dl-de/by-2-0, www.lvermgeo.rlp.de [data changed]`.
+- One file per square (1 km for the ground, 2 km for the buildings), named after its south-west corner in kilometres of EPSG:25832. A name carries the year of the edition (`_2025.tif`), so a new edition will likely have other addresses. There are no checksums, so the lock holds the first download's SHA-256.
+- Squares inside Luxembourg do not exist, and those on the border have no data beyond the shared rivers.
+- The building files are CityGML 1.0 and 3 GB as text around Trier. `importers/lod2_rlp.py` keeps them gzipped. Many buildings are in parts with their own roofs, and the part's `roofType` counts. The model has no years.
+- The ground model is bare ground, with the embankments of today's railways and motorways in it. `without_embankments` in `derivations/city/terrain.py` takes them out.

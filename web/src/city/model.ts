@@ -126,8 +126,8 @@ export type Shape =
       wings?: [width: number, depth: number, height: number]; storey?: number; colour?: 'marble' | 'ochre' | 'rose' | 'white'; roof?: 'tiles' | 'flat'; court?: number;
     }
   | { kind: 'octagon'; diameter: number; height: number }
-  /** A small round house of columns on a tall foot, or a square one. */
-  | { kind: 'shrine'; side: number; foot: number; height: number; square?: boolean }
+  /** A small round house of columns on a tall foot, or a square one. `solid` is a pillar tomb without rooms, as at Igel. */
+  | { kind: 'shrine'; side: number; foot: number; height: number; square?: boolean; solid?: boolean }
   /** Roofs side by side, for ships drawn out of the water. */
   | { kind: 'sheds'; width: number; depth: number; height: number; count: number }
   /** A parish church with a tower of this side at its front, up to `top`. `open` is one without a roof. A `saddle` tip is a saddle roof between stepped gables. */
@@ -1329,6 +1329,18 @@ export type Shape =
   | { kind: 'gantries'; count: number; spacing: number; height: number }
   /** The stadium of 1989: straight red stands and a square tower at each corner up to `tower`. */
   | { kind: 'ferraris'; width: number; depth: number; height: number; tower: number }
+  /** The Porta Nigra (trier.ts): the bare gate, Saint Simeon's church in it, or the gate with the church's apse. `fresh` is its stone before it went dark. */
+  | { kind: 'nigra'; width: number; depth: number; height: number; form?: 'gate' | 'church' | 'apse'; fresh?: boolean }
+  /** Trier Cathedral, by how far it had come. */
+  | { kind: 'trierdom'; width: number; depth: number; height: number; built?: 'twin' | 'quadrat' | 'west' | 'choir' | 'gothic' | 'baroque' | 'today' }
+  /** The Church of Our Lady in Trier, its middle tower up to `tower`. */
+  | { kind: 'liebfrauen'; width: number; depth: number; height: number; tower: number }
+  /** Constantine's audience hall in Trier: the hall, the archbishop's castle in its walls, or a wing of the elector's palace. `plastered` as the Romans had it. */
+  | { kind: 'aula'; width: number; depth: number; height: number; form?: 'hall' | 'castle' | 'palace'; plastered?: boolean }
+  /** The hot room of Trier's Imperial Baths, its middle `ahead` metres before the landmark's place, with a `court` behind it. */
+  | { kind: 'caldarium'; width: number; depth: number; height: number; ahead?: number; court?: [width: number, depth: number]; form?: 'barracks' | 'castle' | 'ruin' }
+  /** A crane in a round stone tower, its roof up to `top`. */
+  | { kind: 'krahnen'; diameter: number; height: number; top: number; arms: 1 | 2 }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';

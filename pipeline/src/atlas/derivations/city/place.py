@@ -593,6 +593,11 @@ GENOA = City("genoa", 44.4180, 8.9230, first=-799)
 # the coast is outside. The hills around the valley rise to 1,720 m from a plain near the sea, so the heights take a coarser step.
 CARAL = City("caral", -10.8930, -77.5200, first=-3099, base=350.0, step=0.03, fine=(-900.0, 600.0))
 
+# On the market of Trier's old town, so that the whole Roman town inside its wall, Saint Matthias, the Petrisberg and the west bank lie on the
+# finer ground in the middle, and Pfalzel, Ehrang and the harbour down the Mosel, Igel with its column, Konz on the mouth of the Saar, and the
+# corner of Luxembourg on the rest. The river lies some 125 m up and the hills beside it reach 400 m. The story begins with the farms of the Treveri.
+TRIER = City("trier", 49.7550, 6.6420, first=-99, base=130.0)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

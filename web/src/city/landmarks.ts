@@ -3,6 +3,7 @@
 
 import earcut from 'earcut';
 import { antiochene } from './antioch';
+import { aula, caldarium, krahnen, liebfrauen, nigra, trierdom } from './trier';
 import { tyrian } from './tyre';
 import { windmill } from './amsterdam';
 import { campanile } from './venice';
@@ -543,6 +544,12 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'pirellone': return pirellone(out, shape);
     case 'caselli': return caselli(out, shape);
     case 'colonne': return colonne(out, shape);
+    case 'nigra': return nigra(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'trierdom': return trierdom(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'liebfrauen': return liebfrauen(out, shape, look);
+    case 'aula': return aula(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'caldarium': return caldarium(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'krahnen': return krahnen(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

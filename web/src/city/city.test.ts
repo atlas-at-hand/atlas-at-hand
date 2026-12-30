@@ -613,6 +613,26 @@ describe('shapes', () => {
     expect(highest({ kind: 'kranhaus', width: 34, depth: 70, height: 62, arm: 22 })).toBeCloseTo(62, 0);
   });
 
+  it('builds the buildings of Trier to their heights, whole and in ruins', () => {
+    const gate = { kind: 'nigra', width: 36, depth: 21.5, height: 29.3 } as const;
+    expect(highest(gate)).toBeCloseTo(29.3, 0);
+    // The bell tower over the western tower of the gate that was a church.
+    expect(highest({ ...gate, form: 'church' })).toBeCloseTo(51.3, 0);
+    const cathedral = { kind: 'trierdom', width: 41, depth: 112, height: 39 } as const;
+    const stages = (['twin', 'quadrat', 'west', 'choir', 'gothic', 'baroque', 'today'] as const).map((built) => Math.round(highest({ ...cathedral, built }) ?? 0));
+    expect(stages).toEqual([22, 43, 43, 44, 76, 60, 74]);
+    expect(highest({ kind: 'liebfrauen', width: 43, depth: 50, height: 34, tower: 50 })).toBeCloseTo(50, 0);
+    const hall = { kind: 'aula', width: 32, depth: 71, height: 33 } as const;
+    expect(highest(hall)).toBeCloseTo(33, 0);
+    // Fire took the roof and left the walls.
+    expect(highest(hall, 'ruin')).toBeLessThan(28);
+    const baths = { kind: 'caldarium', width: 66, depth: 32, height: 19 } as const;
+    expect(highest(baths)).toBeLessThanOrEqual(19);
+    expect(highest(baths)).toBeGreaterThan(14);
+    expect(highest({ kind: 'krahnen', diameter: 9, height: 7, top: 12, arms: 2 })).toBeCloseTo(13.6, 0);
+    expect(highest({ kind: 'shrine', side: 5.3, foot: 4.5, height: 23, square: true, solid: true })).toBeCloseTo(23, 1);
+  });
+
   it.each<Shape>([
     { kind: 'peten', width: 60, depth: 60, height: 18, radial: true, top: 0.4, stair: 14 },
     { kind: 'kukulkan', width: 55.3, height: 24 },
