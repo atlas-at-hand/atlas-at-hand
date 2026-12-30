@@ -24,7 +24,7 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Credits that cover the map.** On a computer the credits stand open over the lower third of the map near a city, and over more than half of it in the compare view in a small window. On a phone they fold into a button. *Suggested place.*
 - [ ] **Harbours before they were dug.** `derivations/budapest/waters.py` widens all of today's water in early years, which may show harbours that were dug later. Cologne had the same fault and was put right in its own code. Look at Budapest before the 1870s first. *Suggested place.*
 - [ ] **Borders and years that stories found wrong.** Serbia's border of 1914 lies too far north at Belgrade, so Semlin shows as Serbian. Cyprus in the 13th century is drawn as Nicaean and then Byzantine, but it was the Lusignan kingdom. Ireland shows as the United Kingdom until December 1922. Tokyo's fire of 1923 leaves out western Kanda, and the empty depot ground in Honjo has buildings in 1922. Ring roads of today show round Ahmedabad in 1930. The war gives 21 April 1526 for Panipat, but the battle's own story reckons 20 April from the weekday and the moon. Dengzhou and Xinyang show in Qi's colour when Yue Fei takes them in 1134, because the pieces of the map are coarse there. *Suggested place.*
-- [ ] **More commanders of battles that are told:** McClellan, de Grasse, and those of the sieges of Jerusalem. *Suggested place.*
+- [ ] **More commanders of battles that are told:** McClellan, and de Grasse. *Suggested place.*
 - [ ] **Two wars that commanders took part in and World at War lacks:** Tenshō-Jingo 1582 and Clive's attack on Gheria 1756. *Suggested place.*
 - [ ] **A fire disappears when its middle is off the screen,** in every happening that has one. Look at `web/src/happenings/actorLayer.ts`. *Suggested place.*
 - [ ] **The yard and the lower rampart under the Ludwig wing in Prague.** The 3D palace closes them in, and the men of 1618 fell there. *Suggested place.*
@@ -84,7 +84,6 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Lyon: the traboules**, better roofs from LiDAR HD, and more states of the Rhône between 1770 and 1860. *Suggested place.*
 - [ ] **Dublin: bare ground between Prince's Street and Middle Abbey Street**, and the Grand Canal broken at Mount Street. *Suggested place.*
 - [ ] **Garibaldi, Dessalines and Romanos: better places** for Cormier, Tyropoion and Larissa, and the date of São José do Norte. *Suggested place.*
-- [ ] **London's old Palace of Westminster in its real buildings**, with the House of Lords, the Painted Chamber and clear yards, the Tower's outer wall and lodgings, and houses in Hoxton. *Suggested place.*
 - [ ] **Paris in 1871:** barricades, Père-Lachaise cemetery, more houses in Belleville and Charonne, and the Vendôme Column gone from 16 May. *Suggested place.*
 - [ ] **French and Swedish for the outcomes of the American, Mysore and Irish wars** that Cornwallis fought in. *Suggested place.*
 - [ ] **Jerusalem's citadel before 1099,** which the 3D city lacks, and its houses after the fall of 70, which look unharmed. *Suggested place.*
@@ -140,6 +139,8 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Sagrajas, Valencia and Alarcos:** check the stories against Huici Miranda, the full Primera Crónica General, Ibn Idhari, Tibi's edition of Abd Allah's memoirs, Montaner and Fletcher. Valencia could be a 3D city. *Suggested place.*
 - [ ] **Berlin in 1938 and 1945:** the Interior Ministry by the Moltke Bridge, the police headquarters at Alexanderplatz and Israel's department store are missing. The Soviet War Memorial in the Tiergarten has its name already in April 1945. The map shows the occupation zones for the whole of 1945, so they stand there during the battle in April. Read the Sopade reports and the Wiener Library's reports. *Suggested place.*
 - [ ] **Akbar in Kashmir, 1586:** that war is still a bare entry, so it is not among Akbar's steps. The outcome of the Mughal conquest of Hindustan in 1526 has no French or Swedish. *Suggested place.*
+- [ ] **London:** derive it in full once its four missing sources are on the build machine, so that the ground is level under the new buildings of Westminster, Whitehall and the Tower. Draw the Tower's drained moat as a lawn, and the Horse Guards before 1749. *Suggested place.*
+- [ ] **Titus, Bar Kokhba and Godfrey:** the older French of the First Crusade is from a machine. Vespasian as a commander, Henry IV's war in Italy from 1081 to 1084, and stories of Betar and Masada are missing. *Suggested place.*
 
 ## Priority 3: open to everyone
 
