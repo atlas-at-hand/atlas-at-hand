@@ -2,7 +2,8 @@
 # README.md says how to write such a file. Places are [longitude, latitude].
 id: mississippi-delta
 name: Mississippi delta
-box: [-92.6, 28.4, -88.3, 30.6]
+# The extracts of Louisiana and Mississippi hold the coastline as far as 88.33 W.
+box: [-92.6, 28.4, -88.36, 30.6]
 sea: [south, east]
 
 note: >-
@@ -22,7 +23,8 @@ uncertainty: >-
   2,000 years ago and the Lafourche lobe after it. Hijma and others say 3,800 to 1,900 and 1,500 to 600 years ago, and the atlas follows
   them. The Maringouin lobe has only the older dates, 8,000 to 6,000 years ago, and its river is a guess. How far each lobe had come at a time,
   and the shores between the lobes, are estimates. Lakes have today's outlines. The shores of 1838 are those of the 1930s but for the
-  bird's foot, though the outer islands were larger then. Before 1800 BCE the river north of the delta shows on its later course.
+  bird's foot, though the outer islands were larger then. The many ponds in the farmland of the north-west
+  on the maps from 1973 on are probably flooded fields. Before 1800 BCE the river north of the delta shows on its later course.
 
 sources:
   - {title: "Hijma and others (2017), Late Holocene evolution of a coupled, mud-dominated delta plain-chenier plain system, coastal Louisiana, USA, Earth Surface Dynamics 5", url: "https://doi.org/10.5194/esurf-5-689-2017"}
@@ -32,6 +34,7 @@ sources:
   - {title: "Independent Levee Investigation Team (2006), New Orleans Levee Systems, chapter 3, on the Pine Island beach", url: "https://biotech.law.lsu.edu/katrina/ILIT/report/CH_3.pdf"}
   - {title: "Sand Resources, Regional Geology, and Coastal Processes of the Chandeleur Islands Coastal System, USGS Scientific Investigations Report 2009-5252", url: "https://pubs.usgs.gov/sir/2009/5252/"}
   - {title: "Deterioration and Restoration of Coastal Wetlands, Coastal Engineering Proceedings, with the breaches of the bird's foot after Coleman and Gagliano (1964)", url: "https://icce-ojs-tamu.tdl.org/icce/index.php/icce/article/download/2712/2376"}
+  - {title: "Brief of the State of Louisiana in United States v. Louisiana, appendices with the statement of Professor James P. Morgan (1968), on the breaches of the bird's foot", url: "https://www.supremecourt.gov/pdfs/recordsandbriefs/1000370881/1000370881_004.pdf"}
   - {title: "Couvillion and others (2017), Land Area Change in Coastal Louisiana (1932 to 2016), USGS Scientific Investigations Map 3381", url: "https://doi.org/10.3133/sim3381"}
   - {title: "Couvillion (2018), Land area in coastal Louisiana (1932 to 2016), multi-date composites for specific years, USGS data release", url: "https://doi.org/10.5066/P99LJJZZ"}
   - {title: "Bayou Lafourche (Wikipedia)", url: "https://en.wikipedia.org/wiki/Bayou_Lafourche"}
@@ -63,6 +66,13 @@ coasts:
            [-90.63, 29.37], [-90.57, 29.39], [-90.55, 29.50], [-90.5, 29.52], [-90.42, 29.45], [-90.36, 29.40], [-90.3, 29.42], [-90.28, 29.50], [-90.33, 29.57], [-90.45, 29.66], [-90.5, 29.80], [-90.45, 29.95],
            [-90.42, 30.08], [-90.52, 30.20], [-90.5, 30.32], [-90.2, 30.37], [-90.0, 30.33], [-89.85, 30.25], [-89.65, 30.22], [-89.55, 30.23], [-89.4, 30.30], [-89.2, 30.33], [-88.9, 30.37], [-88.6, 30.33], [-88.3, 30.34]]
     islands: *spit
+  # The St. Bernard lobe reaches the spit. The lake behind it is still open in the east.
+  - year: 1400 BCE
+    line: [[-92.6, 29.65], [-92.35, 29.65], [-92.2, 29.68], [-92.15, 29.62], [-91.95, 29.56], [-91.8, 29.51], [-91.62, 29.43], [-91.5, 29.34], [-91.2, 29.25], [-91.0, 29.19], [-90.9, 29.21], [-90.8, 29.30], [-90.72, 29.42],
+           [-90.63, 29.37], [-90.57, 29.39], [-90.55, 29.50], [-90.5, 29.52], [-90.42, 29.45], [-90.36, 29.40], [-90.3, 29.42], [-90.28, 29.50], [-90.33, 29.57], [-90.33, 29.68], [-90.22, 29.70], [-90.1, 29.64],
+           [-89.95, 29.62], [-89.83, 29.70], [-89.65, 29.72], [-89.5, 29.78], [-89.46, 29.86], [-89.52, 29.94], [-89.64, 29.95], [-89.7, 29.94], [-89.8, 29.97], [-89.74, 30.03], [-89.66, 30.08], [-89.6, 30.13], [-89.64, 30.17],
+           [-89.75, 30.15], [-89.9, 30.09], [-90.05, 30.05], [-90.18, 30.03], [-90.35, 30.04], [-90.42, 30.10], [-90.52, 30.20], [-90.5, 30.32], [-90.2, 30.37], [-90.0, 30.33], [-89.85, 30.25], [-89.65, 30.22], [-89.55, 30.23],
+           [-89.4, 30.30], [-89.2, 30.33], [-88.9, 30.37], [-88.6, 30.33], [-88.3, 30.34]]
   # The Teche lobe at its widest, and the St. Bernard lobe on its way out. It closes off Lake Pontchartrain.
   - year: 1000 BCE
     line: [[-92.6, 29.65], [-92.35, 29.64], [-92.2, 29.68], [-92.15, 29.62], [-91.95, 29.56], [-91.8, 29.51], [-91.62, 29.43], [-91.5, 29.34], [-91.2, 29.25], [-91.0, 29.19], [-90.9, 29.21], [-90.8, 29.30], [-90.72, 29.42],
@@ -127,6 +137,21 @@ waters:
     shapes:
       - {year: 3700 BCE, area: none}
       - {year: 1800 BCE, today: true, area: [[-90.50, 29.98], [-90.50, 30.42], [-89.98, 30.42], [-89.70, 30.24], [-89.72, 30.13], [-89.95, 30.00]]}
+  # New Orleans fills its lakefront from 1926 to 1934. The outline is that of content/new_orleans/geography.yaml.
+  - name: Lake Pontchartrain, off the old lakefront of New Orleans
+    open: true
+    shapes:
+      - {year: 1400 BCE, area: none}
+      - {year: 1000 BCE, area: &front [[-90.123, 30.02], [-90.115, 30.021], [-90.105, 30.021], [-90.095, 30.021], [-90.088, 30.022], [-90.075, 30.022], [-90.065, 30.024], [-90.055, 30.026], [-90.045, 30.026], [-90.035, 30.023], [-90.031, 30.023], [-90.031, 30.06], [-90.123, 30.06]]}
+      - {year: 1926, area: *front}
+      - {year: 1934, area: none}
+  - name: Lake Pontchartrain, under the later airport of New Orleans
+    open: true
+    shapes:
+      - {year: 1400 BCE, area: none}
+      - {year: 1000 BCE, area: &airport [[-90.03, 30.03], [-90.015, 30.032], [-90.015, 30.06], [-90.03, 30.06]]}
+      - {year: 1926, area: *airport}
+      - {year: 1934, area: none}
   - name: Lake Maurepas
     shapes:
       - {year: 1800 BCE, area: none}
@@ -139,7 +164,7 @@ waters:
   - name: Lakes Salvador and Cataouatche
     shapes:
       - {year: 100, area: none}
-      - {year: 1000, today: true, area: [[-90.36, 29.62], [-90.36, 29.90], [-90.08, 29.90], [-90.08, 29.62]]}
+      - {year: 1000, today: true, area: [[-90.34, 29.65], [-90.34, 29.90], [-90.14, 29.90], [-90.14, 29.76], [-90.10, 29.72], [-90.17, 29.65]]}
   - name: Lakes Verret and Palourde
     shapes:
       - {year: 100, area: none}
@@ -166,8 +191,8 @@ waters:
       - {year: 1838, area: [[-90.06, 29.30], [-90.08, 29.44], [-89.98, 29.50], [-89.85, 29.44], [-89.76, 29.33], [-89.9, 29.28]]}
       - {year: 1839, area: none}
 
-  # Bays between the passes, which fill with mud after the river breaks its bank: at the Jump in 1839, at Cubits Gap in 1862, where
-  # people cut it, at Baptiste Collette in 1874 and at Garden Island Bay in 1891. Their outlines are estimates.
+  # Bays between the passes, which fill with mud after the river breaks its bank: at the Jump in 1839 (or 1838), at Cubits Gap in 1862
+  # (or 1864) and Baptiste Collette in 1874, where people dug through it, and at Garden Island Bay in 1891. Their outlines are estimates.
   - name: West Bay
     open: true
     shapes:
@@ -226,11 +251,15 @@ rivers:
       - [[-90.989, 30.114], [-90.955, 30.108], [-90.946, 30.133], [-90.924, 30.132], [-90.898, 30.067], [-90.842, 30.051], [-90.821, 29.981], [-90.661, 30.05], [-90.621, 30.031], [-90.574, 30.052], [-90.489, 30.052], [-90.468, 29.999],
          [-90.412, 29.992], [-90.393, 29.954], [-90.344, 29.933], [-90.26, 29.97], [-90.207, 29.923], [-90.145, 29.955], [-90.137, 29.917], [-90.116, 29.908], [-90.068, 29.921], [-90.051, 29.959], [-90.0, 29.945], [-89.93, 29.93], [-89.91, 29.88], [-89.85, 29.86],
          [-89.75, 29.84], [-89.62, 29.83], [-89.45, 29.85], [-89.25, 29.88], [-89.0, 29.88], [-88.80, 29.90], [-88.55, 29.90]]
-      # Bayou Terre aux Boeufs, Bayou Sauvage and Bayou Barataria.
+      # Bayou Terre aux Boeufs and Bayou Barataria.
       - [[-89.91, 29.88], [-89.83, 29.80], [-89.73, 29.74], [-89.55, 29.69], [-89.35, 29.62], [-89.12, 29.52], [-88.90, 29.40], [-88.80, 29.30]]
-      - [[-90.26, 29.97], [-90.16, 29.99], [-90.08, 29.99], [-89.98, 30.03], [-89.88, 30.06], [-89.78, 30.07], [-89.68, 30.09], [-89.58, 30.10]]
       - [[-90.116, 29.908], [-90.10, 29.86], [-90.07, 29.82], [-90.07, 29.77], [-90.10, 29.68], [-90.06, 29.56], [-89.98, 29.42], [-89.93, 29.28], [-89.92, 29.08]]
     periods: [[1800 BCE, 300]]
+  # Along the sand of the old spit, once the lobe has reached it.
+  - name: Bayou Sauvage
+    lines:
+      - [[-90.26, 29.97], [-90.16, 29.99], [-90.08, 29.99], [-89.98, 30.03], [-89.88, 30.06], [-89.78, 30.07], [-89.68, 30.09], [-89.58, 30.10]]
+    periods: [[1400 BCE, 300]]
   # The river left it between about 1300 and 1500. A dam at its head has closed it since 1904.
   - name: Bayou Lafourche
     openstreetmap: [Bayou Lafourche]
@@ -257,8 +286,9 @@ rivers:
     openstreetmap: [Wax Lake Outlet]
     periods: [[1942, now]]
   - name: Pearl
-    openstreetmap: [Pearl River]
+    openstreetmap: [Pearl River, Wilson Slough, West Pearl River]
     periods: [[3000 BCE, now]]
   - name: Pascagoula
-    openstreetmap: [Pascagoula River]
+    lines: [[[-88.641, 30.61], [-88.639, 30.598], [-88.63, 30.6], [-88.612, 30.597], [-88.604, 30.59], [-88.585, 30.59], [-88.571, 30.584], [-88.583, 30.577], [-88.585, 30.56], [-88.577, 30.554], [-88.593, 30.545], [-88.587, 30.535], [-88.601, 30.516],
+             [-88.617, 30.51], [-88.59, 30.498], [-88.564, 30.494], [-88.557, 30.471], [-88.56, 30.453], [-88.569, 30.446], [-88.558, 30.441], [-88.56, 30.425], [-88.585, 30.411], [-88.578, 30.396], [-88.565, 30.39], [-88.567, 30.345]]]
     periods: [[3000 BCE, now]]

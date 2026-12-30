@@ -64,6 +64,8 @@ RIM, BEHIND = 0.15, 10_000.0
 BEACH = 900.0
 # Arms of a canal and harbour basins of today's coastline that are narrower than this, in degrees, are not sea on this map.
 NARROW = 0.006
+# Degrees by which today's water may be drawn more simply, some 50 metres. A delta can have a million points.
+SIMPLER = 0.0005
 # A frame is left out if its neighbours give the same water but for this part of the box.
 SAME = 0.0002
 RIVER_COLOUR = "#3f8fc4"
@@ -321,13 +323,18 @@ def _wanted(region: Region) -> dict:
 def _read_today(region: Region, data: Path) -> str:
     wanted = _wanted(region)
     coast, lakes, rivers = [], [], {name: [] for name in wanted["rivers"]}
+    seen = set()
     for sha256 in wanted["files"]:
         for feature in osm.read(raw_path(data, sha256), region.box):
             kind, line = feature.shape.geom_type, feature.tags
+            # What crosses the border between two extracts is in both.
+            if (feature.id, kind) in seen:
+                continue
+            seen.add((feature.id, kind))
             if line.get("natural") == "coastline" and kind == "LineString":
                 coast.append(feature.shape)
             elif line.get("natural") == "water" and kind != "LineString" and feature.shape.area > 2e-5 and line.get("water") not in ("river", "canal"):
-                lakes.append(feature.shape)
+                lakes.append(shapely.simplify(feature.shape, SIMPLER, preserve_topology=False))
             elif line.get("waterway") == "river" and kind == "LineString":
                 for key in {line.get("name"), line.get("name:en")} & rivers.keys():
                     rivers[key].append(feature.shape)
@@ -351,18 +358,19 @@ def today(record: SourceRecord, _lock, data: Path, release: str) -> list[VectorS
 
 def sea(coast: list[shapely.LineString], box: Box) -> BaseGeometry:
     """The water beside the coastline, which OpenStreetMap draws with the land on its left, without channels that are too narrow to see."""
-    window = shapely.box(*box)
+    window, coast = shapely.box(*box), shapely.simplify(coast, SIMPLER).tolist()
     edges = shapely.node(shapely.union_all([window.exterior, *(line.intersection(window) for line in coast)]))
     areas = shapely.get_parts(shapely.polygonize([edges])).tolist()
-    tree, votes = shapely.STRtree(areas), np.zeros(len(areas))
-    for line in coast:
-        corners = np.array(line.coords)
-        middles, ahead = (corners[1:] + corners[:-1]) / 2, np.diff(corners, axis=0)
-        long = np.hypot(*ahead.T)
-        right = np.column_stack([ahead[:, 1], -ahead[:, 0]]) / np.maximum(long, 1e-12)[:, None]
-        for side in (1, -1):
-            spot, area = tree.query(shapely.points(middles + right * side * 1e-6), predicate="within")
-            np.add.at(votes, area, long[spot] * side)
+    corners = [np.array(line.coords) for line in coast]
+    middles = np.concatenate([(line[1:] + line[:-1]) / 2 for line in corners])
+    ahead = np.concatenate([np.diff(line, axis=0) for line in corners])
+    long = np.hypot(*ahead.T)
+    right = np.column_stack([ahead[:, 1], -ahead[:, 0]]) / np.maximum(long, 1e-12)[:, None]
+    votes = np.zeros(len(areas))
+    for side in (1, -1):
+        # Asked by area, which GEOS prepares. Asked by point it would go through all corners each time, too slow for a delta with thousands of islands.
+        area, spot = shapely.STRtree(shapely.points(middles + right * side * 1e-6)).query(areas, predicate="contains")
+        np.add.at(votes, area, long[spot] * side)
     whole_sea = shapely.union_all([area for area, vote in zip(areas, votes) if vote > 0])
     return whole_sea.buffer(-NARROW / 2).buffer(NARROW / 2).intersection(window)
 

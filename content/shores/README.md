@@ -56,4 +56,4 @@ In `pipeline/`:
     uv run atlas derive shores --step today                   # 3 minutes. Reads the regions that are new, or whose box, extracts or names of rivers changed
     uv run atlas derive shores --step shores
 
-It needs the extracts that the regions name, fetched, and `atlas.gebco_stream`. Then look at every age in pictures: tests do not see a lake that is missing.
+It needs the extracts that the regions name, fetched, and `atlas.gebco_stream`. An extract ends near the border of its country or state. The coastline must run on to the edge of the box, or land and sea come out as one, so end the box before it stops or name the neighbour's extract too. Then look at every age in pictures: tests do not see a lake that is missing.

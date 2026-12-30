@@ -16,6 +16,7 @@ import shapely
 from scipy import ndimage
 from shapely.geometry.base import BaseGeometry
 
+from atlas.derivations import shore_maps_louisiana
 from atlas.fetch import load_lock, raw_path
 from atlas.importers import rce_paleogeography as rce
 from atlas.paths import SOURCES_DIR, data_dir
@@ -60,6 +61,7 @@ MAPS: dict[str, Reader] = {
     # All water of today, lakes too.
     "today": lambda grid, today: broad(grid.mask(today), grid),
     **{f"rce-{name}": partial(_rce_water, name) for name in rce.YEARS},
+    **shore_maps_louisiana.MAPS,
 }
 BEDS: dict[str, Reader] = {f"rce-{name}": partial(_rce, name, rce.DRAINED) for name in ("1850nc", "2000nc")}
 
