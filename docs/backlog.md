@@ -76,7 +76,6 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Red Cloud, Cochise and Victorio as commanders.** Their wars have steps. *Suggested place.*
 - [ ] **Leyte Gulf as Filipinos told it.** The story rests on American and Japanese accounts. *Suggested place.*
 - [ ] **Read through the older French texts of wars.** Two wars had about 60 poor sentences, corrected in December 2026, and seven others had faulty ones. The rest may be as bad. *Suggested place.*
-- [ ] **The Snapphanar,** the peasants who fought Swedish rule in Scania, in the Scanian War and its story. *Suggested place.*
 - [ ] **The deltas of the Hermus at Smyrna and of the Caicus at Pergamon** through time, as files in `content/shores/`. *Suggested place.*
 - [ ] **War areas over old bays.** They follow today's coast, so Alexander's covers the Gulf of Latmos in 334 BCE. *Suggested place.*
 - [ ] **Wilusa's border on Gallipoli** in 1250 BCE is a straight line across the peninsula. *Suggested place.*
@@ -119,6 +118,17 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Commanders of the Bronze and Iron Ages:** Thutmose III, Ramesses II, Muwatalli II, Hattusili III and Sennacherib. *Suggested place.*
 - [ ] **The French of the Italian Wars,** steps 1 to 8 and 13, is raw machine translation with errors. *Suggested place.*
 - [ ] **Barbarossa and de Ruyter against their own writings,** the Gazavat and the journals. Preveza in 1538, the Four Days' Battle and the raid on the Medway could be told moment by moment. *Suggested place.*
+- [ ] **Palermo, Messina, Acre, Bidar and Tver** as cities, where Ibn Jubayr and Nikitin stayed. *Suggested place.*
+- [ ] **Mahmud Gawan, Uzun Hasan and William II of Sicily** as commanders, next to the travellers who met them. *Suggested place.*
+- [ ] **The three travellers:** compare Egeria, Ibn Jubayr and Nikitin with the editions and translations of Maraval, Broadhurst, Lurie and Semyonov. *Suggested place.*
+- [ ] **The Volga delta:** its coast is blocky in 1468, when Nikitin sailed through it. *Suggested place.*
+- [ ] **A story in several places:** a happening has one ground. Selma and Montgomery, or Washington and Birmingham, need several. *Suggested place.*
+- [ ] **The Mall in Washington in 1963** lacks the Navy and Munitions Buildings and the trees along the Reflecting Pool. *Suggested place.*
+- [ ] **Copenhagen in 1659:** the last houses outside the western rampart, which were burned before the siege. Read Terlon's and Dahlbergh's memoirs for the winter of 1658. *Suggested place.*
+- [ ] **The Dead Sea:** blue wedges lie along sea level near Jericho (`dry_land` in `derivations/landscape.py`), and the levels of the Dead Sea and Lake Lisan before 1935 are missing. *Suggested place.*
+- [ ] **Jericho:** published plans for the hippodrome, Kypros, Hisham's Palace and Tulul Abu el-Alayiq. Somebody who knows the place should read the texts on Joshua, the camps and the settlements. *Suggested place.*
+- [ ] **Stories of Yoshitsune, Masashige and Shingen:** Ichi-no-Tani, Chihaya, Minatogawa, Kawanakajima in 1561 and Mikatagahara as battles, and Uesugi Kenshin and Ashikaga Takauji as commanders. Read the Azuma Kagami and the Gyokuyō for Yoshitsune's steps. *Suggested place.*
+- [ ] **Around Kyoto:** Lake Biwa is a slab with four corners, and the trade route to the Inland Sea zigzags over land where boats went down the Yodo. *Suggested place.*
 
 ## Priority 3: open to everyone
 
