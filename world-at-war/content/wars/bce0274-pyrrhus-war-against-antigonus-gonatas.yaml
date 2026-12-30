@@ -1,0 +1,209 @@
+id: pyrrhus-war-against-antigonus-gonatas
+name: Pyrrhus’s war against Antigonus Gonatas
+start: "-274"
+end: "-272"
+tier: B
+summary: "The last war of Pyrrhus of Epirus. He came home from Italy in 275 BCE with 8,500 men and no money to pay them, and in 274 BCE he invaded the Macedon of Antigonus Gonatas for plunder. Antigonus’s army went over to him in a mountain pass, and he held most of Macedon and Thessaly for about two years. In 272 BCE he took an army into the Peloponnese for Cleonymus, a prince who wanted the throne of Sparta. The Spartans, women and old men among them, dug a ditch and kept him out. He went on to Argos, where he was killed in a street fight at night, by one account after a woman had thrown a roof tile at him. Antigonus took back Macedon and was the strongest king in Greece for the next thirty years."
+countries: [gr, al, mk]
+sides:
+  - id: epi
+    name: Pyrrhus of Epirus
+    polities: [epirus-ancient]
+    ink: navy
+    moves: Moves of Pyrrhus
+    success: Success of Pyrrhus
+  - id: ant
+    name: Antigonus Gonatas and Sparta
+    polities: [macedon, sparta]
+    ink: red
+    moves: Moves of Antigonus and Sparta
+    success: Success of Antigonus and Sparta
+notes:
+  - The main source is Plutarch’s Life of Pyrrhus, written almost four centuries later from older books that are lost, among them those of Hieronymus of Cardia, who served Antigonus, and of Phylarchus. Pausanias says that Hieronymus wrote to please the king.
+  - Sparta and Macedon were old enemies and fought together only against Pyrrhus.
+sources:
+  - title: "Plutarch, Lives, translation edited by A. H. Clough (Project Gutenberg)"
+    url: https://www.gutenberg.org/ebooks/674
+  - title: "Pausanias, Description of Greece, book 1, chapters 11–13 (ToposText)"
+    url: https://topostext.org/work/213
+  - title: "Diodorus Siculus, Library of History, fragments of book 22 (ToposText)"
+    url: https://topostext.org/work/134
+  - title: "Justin, Epitome of the Philippic History of Pompeius Trogus, book 25 (attalus.org)"
+    url: https://www.attalus.org/translate/justin4.html
+  - title: Pyrrhus’s invasion of the Peloponnese (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Pyrrhus%27s_invasion_of_the_Peloponnese
+  - title: Battle of the Aous (274 BC) (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_the_Aous_(274_BC)
+  - title: Antigonus II Gonatas (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Antigonus_II_Gonatas
+steps:
+  - title: An army changes sides
+    date: 274 BCE
+    when: "-274"
+    borders: "-274"
+    countries: [gr, al, mk]
+    commanders: [pyrrhus-of-epirus]
+    body:
+      - Pyrrhus had asked Antigonus for soldiers and money for his war in Italy, and had been refused. That was his pretext. The reason, Plutarch says, was that he could not pay his men. He hired Gauls and went into Macedon to plunder. Towns fell to him, and 2,000 Macedonian soldiers joined him, and he began to think of the throne.
+      - He met Antigonus in a narrow pass. Historians place it in the gorge of the Aous. He attacked from behind, where Antigonus’s own Gauls fought until most of them were dead. The men with the elephants gave themselves up. Then he stretched out his hand to the Macedonian infantry and called their officers by name, and they came over to him.
+      - Antigonus fled to Thessalonica with a few horsemen and kept the towns on the coast. Pyrrhus hung the shields of the Gauls in the temple of Athena Itonia in Thessaly. In the old capital Aegae he left Gauls as a garrison. They dug up the royal graves for gold and scattered the bones, and he let it pass. The Macedonians did not forget it.
+    facts:
+      - [Army brought home from Italy, "8,000 foot and 500 horse"]
+      - [Battle in the pass, "274 BCE, victory of Pyrrhus"]
+      - [Left to Antigonus, "Thessalonica and other towns on the coast"]
+    markers:
+      - kind: battle
+        side: epi
+        name: Battle of the Aous
+        date: 274 BCE
+        text: Antigonus’s infantry goes over to Pyrrhus. Plutarch speaks only of a narrow pass, and the place is a modern conclusion.
+        lonlat: [20.1, 40.28]
+        lp: l
+      - kind: taken
+        side: epi
+        name: Aegae
+        date: 274 BCE
+        text: Pyrrhus’s Gauls plunder the graves of the Macedonian kings.
+        lonlat: [22.32, 40.48]
+        lp: b
+      - kind: held
+        side: ant
+        name: Thessalonica
+        date: 274 BCE
+        text: Antigonus escapes here with a few horsemen.
+        lonlat: [22.94, 40.64]
+        lp: r
+      - kind: event
+        side: epi
+        name: Temple of Athena Itonia
+        date: 274 BCE
+        text: Pyrrhus gives the shields of the Gauls to the goddess. The temple lay between Pherae and Larissa, and its place here is approximate.
+        lonlat: [22.6, 39.5]
+        lp: r
+    arrows:
+      - side: epi
+        label: Pyrrhus
+        phase: 1
+        via: [[20.8, 39.55], [20.55, 39.85], [20.4, 40.1], [20.18, 40.26]]
+      - side: ant
+        label: Antigonus
+        phase: 1
+        via: [[22.4, 40.75], [21.6, 40.7], [20.9, 40.55], [20.5, 40.35], [20.2, 40.3]]
+      - side: epi
+        phase: 2
+        via: [[20.3, 40.35], [21.0, 40.5], [21.6, 40.55], [22.25, 40.5]]
+      - side: ant
+        phase: 2
+        via: [[20.6, 40.5], [21.3, 40.75], [22.1, 40.85], [22.85, 40.68]]
+  - title: The ditch before Sparta
+    date: 272 BCE
+    when: "-272"
+    borders: "-273"
+    countries: [gr]
+    commanders: [pyrrhus-of-epirus]
+    body:
+      - Cleonymus, of one of Sparta’s two royal families, had been passed over for the throne, and his young wife Chilonis loved the king’s son Acrotatus. He asked Pyrrhus to put him on the throne. Pyrrhus came with 25,000 foot, 2,000 horse and 24 elephants. He told envoys that he had come to free cities from Antigonus, and began to plunder as soon as he crossed the border. King Areus was away in Crete with most of the army.
+      - Pyrrhus arrived in the evening and waited for the morning. That night the Spartans meant to send the women to Crete. Archidamia, a woman of the royal house, came to the council with a sword and asked if they thought that the women would want to live when Sparta was lost. Women, girls and old men then dug a ditch in front of the enemy camp, about 240 metres long, and sank wagons to their axles at the ends. The young men slept.
+      - The city held for two days. On the second Pyrrhus broke through on horseback, but an arrow hit his horse and it threw him. Then help came by both roads, mercenaries of Antigonus from Corinth and Areus with 2,000 men from Crete. Pyrrhus gave up.
+    facts:
+      - [Army of Pyrrhus, "25,000 foot, 2,000 horse and 24 elephants"]
+      - [The ditch, "800 feet long, 6 cubits wide and 4 deep (Phylarchus, in Plutarch)"]
+      - [Siege of Sparta, "272 BCE, failed"]
+    markers:
+      - kind: siege
+        side: ant
+        name: Siege of Sparta
+        date: 272 BCE
+        text: Women and old men dig a ditch in one night, and the city holds out until help arrives.
+        lonlat: [22.43, 37.08]
+        lp: r
+      - kind: event
+        side: epi
+        name: Megalopolis
+        date: 272 BCE
+        text: Pyrrhus tells envoys from Sparta that he means them no harm.
+        lonlat: [22.13, 37.4]
+        lp: l
+      - kind: held
+        side: ant
+        name: Corinth
+        date: 272 BCE
+        text: Antigonus’s fortress on the Isthmus, from which he sends mercenaries to Sparta.
+        lonlat: [22.88, 37.9]
+        lp: r
+    arrows:
+      - side: epi
+        label: Pyrrhus
+        phase: 1
+        via: [[21.41, 38.37], [21.7, 38.22], [21.95, 37.85], [22.1, 37.45], [22.25, 37.22], [22.4, 37.1]]
+      - side: ant
+        label: Areus
+        phase: 2
+        via: [[24.2, 35.5], [23.4, 35.95], [22.75, 36.55], [22.55, 36.8], [22.46, 37.03]]
+      - side: ant
+        label: Mercenaries of Antigonus
+        phase: 2
+        via: [[22.85, 37.85], [22.7, 37.62], [22.45, 37.45], [22.42, 37.15]]
+  - title: Death in Argos
+    date: 272 BCE
+    when: "-272-10"
+    borders: "-273"
+    countries: [gr]
+    commanders: [pyrrhus-of-epirus]
+    body:
+      - Pyrrhus meant to spend the winter in Laconia. But in Argos two leading men were at odds. One had called in Antigonus, so the other, Aristeas, called in Pyrrhus. He marched north, with Areus harassing his rear all the way. In a pass the Spartans killed his eldest son, Ptolemy.
+      - He camped by Nauplia. Antigonus held the heights and would not come down to fight. The people of Argos begged both kings to go away. Aristeas opened a gate at night, and Pyrrhus’s Gauls reached the marketplace. The elephants did not fit through the gate until the towers had been lifted off their backs, and the noise woke the city. Antigonus and Areus sent in soldiers. Nobody could see or give orders in the narrow streets.
+      - At dawn Pyrrhus tried to get out. A garbled message made his son Helenus push in through the same gate, and an elephant fell in it. A young Argive wounded Pyrrhus slightly. As he turned on the man, the man’s mother, a poor old woman, threw a tile from a roof and hit him on the neck. He fell from his horse, and one of Antigonus’s soldiers cut off his head. The Argives said that the woman was the goddess Demeter.
+    facts:
+      - [Death of Pyrrhus, "272 BCE, aged about 46"]
+      - [Death of his son Ptolemy, "on the march from Sparta"]
+      - [After the battle, "his army and camp surrendered to Antigonus"]
+    markers:
+      - kind: battle
+        side: ant
+        name: Battle of Argos
+        date: 272 BCE
+        text: Pyrrhus is killed in the streets, stunned by a roof tile.
+        lonlat: [22.72, 37.63]
+        lp: t
+      - kind: event
+        side: epi
+        name: Nauplia
+        date: 272 BCE
+        text: Pyrrhus camps here and challenges Antigonus to fight in the plain.
+        lonlat: [22.8, 37.57]
+        lp: r
+      - kind: battle
+        side: ant
+        name: Death of Ptolemy
+        date: 272 BCE
+        text: The Spartans kill Pyrrhus’s son in a pass on the road to Argos. The place is not known.
+        lonlat: [22.47, 37.36]
+        lp: l
+    arrows:
+      - side: epi
+        label: Pyrrhus
+        phase: 1
+        via: [[22.43, 37.13], [22.46, 37.3], [22.5, 37.45], [22.65, 37.52], [22.78, 37.56]]
+      - side: ant
+        label: Antigonus
+        phase: 1
+        via: [[22.87, 37.87], [22.8, 37.75], [22.73, 37.68]]
+      - side: ant
+        label: Areus
+        phase: 2
+        via: [[22.38, 37.12], [22.41, 37.32], [22.45, 37.48], [22.62, 37.58], [22.7, 37.62]]
+      - side: epi
+        phase: 2
+        via: [[22.79, 37.58], [22.76, 37.61], [22.73, 37.63]]
+outcome:
+  title: Macedon goes back to Antigonus
+  body:
+    - Antigonus had won Macedon back while Pyrrhus was in the south. He wept when his son brought him the head, Plutarch says, and scolded him for it, because his own father and grandfather had fallen from the same height. He had Pyrrhus burned with honours and let Helenus and the officers go home.
+    - Epirus kept its borders and two districts that Pyrrhus had taken earlier, Tymphaea and Parauaea, but it was never a great power again. Antigonus left garrisons in Corinth and other cities, and tyrants friendly to him ruled in several more, Argos among them. Within a few years Sparta was at war with him, in the Chremonidean War. Tarentum, where a garrison of Pyrrhus still stood, surrendered to Rome in the year of his death.
+    - The dead are not counted in any source. Plutarch says only that nearly all the men who defended Sparta were wounded, and very many killed.
+  facts:
+    - [Result, "Victory of Antigonus; Pyrrhus killed"]
+    - [Land, "Macedon and Thessaly back to Antigonus; Epirus kept Tymphaea and Parauaea"]
+    - [Killed, "Pyrrhus and his son Ptolemy; the losses of the armies are not recorded"]
+    - [Peace, "None recorded; the army of Pyrrhus surrendered at Argos"]

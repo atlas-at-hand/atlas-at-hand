@@ -2,7 +2,7 @@ id: achaemenid-conquest-of-the-indus-valley
 name: Achaemenid conquest of the Indus valley
 start: "c. -535"
 end: "c. -518"
-tier: C
+tier: B
 summary: "The campaigns in which the Persian kings Cyrus the Great and Darius I brought the lands of the north-west of the Indian subcontinent into the Achaemenid Empire. Cyrus, who conquered eastern Iran and the lands of the Hindu Kush about 545–535 BCE, probably reached the Indus and organised Gandara, the land of the Kabul river around Peshawar, as a province; Greek writers say he took tribute from Indian peoples. After the troubles at his accession Darius I went further: the Behistun inscription of about 518 BCE lists Gandara and Sattagydia among his lands, and later inscriptions add Hindush, the land of the Indus, probably the Punjab west of the Jhelum around Taxila or, as others think, the lower Indus. Herodotus says that Darius sent Scylax of Caryanda down the Indus to the sea and then conquered the Indians, who paid the largest tribute of any province, in gold dust. Nothing is known of the fighting. Indian soldiers served in Xerxes’ army against Greece in 480 BCE, and the Indian provinces appear on the tombs of the Persian kings until the middle of the 4th century BCE; when Alexander arrived in 327 BCE he found local kings, not Persian satraps."
 countries: [pk, af]
 sides:
@@ -31,3 +31,83 @@ sources:
     url: https://www.livius.org/articles/person/scylax-of-caryanda
   - title: "Pierre Briant, From Cyrus to Alexander: A History of the Persian Empire (Eisenbrauns, 2002)"
   - title: "Herodotus, Histories, book 3, chapters 94–106, and book 4, chapter 44"
+  - title: "Pliny the Elder, Natural History, book 6, chapter 92 (attalus.org)"
+    url: https://www.attalus.org/pliny/hn6b.html
+  - title: "Arrian, Indica, chapters 1 and 9 (Fordham University)"
+    url: https://sourcebooks.web.fordham.edu/ancient/arrian-bookVIII-India.asp
+  - title: "Arrian, The Anabasis of Alexander, translated by E. J. Chinnock (Project Gutenberg)"
+    url: https://www.gutenberg.org/ebooks/46976
+steps:
+  - title: Cyrus and Gandara
+    date: c. 535 BCE
+    when: "-535"
+    borders: "-535"
+    countries: [pk, af]
+    commanders: [cyrus-the-great]
+    body:
+      - Late in his reign Cyrus’s armies came to the valley of the Kabul river. No text of the time says so. When Darius I listed the lands that were his in about 520 BCE, before he had campaigned there himself, Gandara was one of them. Historians conclude that Cyrus had taken it.
+      - Roman and Greek writers preserve scraps. Pliny says that Cyrus destroyed the city of Capisa, north of today’s Kabul. Arrian says that the Assacenians and Astacenians, between the Kabul river and the Indus, paid tribute to him. The same Arrian writes, from Indian informants, that Cyrus never invaded India at all. For him India began at the Indus, so both may be true.
+      - People in the desert of Gedrosia told Alexander’s men that Cyrus had tried that way to India too, and had come out with seven men left.
+    facts:
+      - [Capisa, "destroyed by Cyrus (Pliny, Natural History 6.92)"]
+      - [Tribute, "from the Assacenians and Astacenians (Arrian, Indica 1)"]
+      - [In Gedrosia, "seven survivors, by local tradition (Arrian, Anabasis 6.24)"]
+    markers:
+      - kind: taken
+        side: per
+        name: Capisa
+        date: c. 535 BCE
+        text: The city that Pliny says Cyrus destroyed. It is usually placed at Begram, north of Kabul.
+        lonlat: [69.32, 34.99]
+        lp: l
+      - kind: event
+        side: per
+        name: Gandara
+        date: c. 535 BCE
+        text: The valley around today’s Peshawar, a Persian province by about 520 BCE.
+        lonlat: [71.73, 34.15]
+        lp: r
+    arrows:
+      - side: per
+        label: Cyrus
+        via: [[66.9, 36.6], [68.0, 35.9], [68.9, 35.1], [69.4, 34.7], [70.4, 34.4], [71.4, 34.15]]
+  - title: Darius and the voyage of Scylax
+    date: c. 519–515 BCE
+    when: "-518"
+    borders: "-517"
+    countries: [pk, af]
+    body:
+      - Darius I wanted to know where the Indus reached the sea. He sent ships with men whom he trusted, among them Scylax, a Greek from Caryanda in Caria. They set out from Caspatyrus in the land of the Pactyans, somewhere on the Kabul river, and sailed down to the sea and then west along the coast. In the thirtieth month they came to the Red Sea near Egypt.
+      - After that, Herodotus says, Darius subdued the Indians and used that sea. Nothing is told of the fighting. His later inscriptions add a new land, Hindush, on the Indus. Herodotus counts its tribute at 360 talents of gold dust a year, the largest of all.
+    facts:
+      - [Voyage of Scylax, "about thirty months (Herodotus 4.44)"]
+      - [Tribute of the Indians, "360 talents of gold dust a year (Herodotus 3.94)"]
+    markers:
+      - kind: event
+        side: per
+        name: Caspatyrus
+        date: c. 518 BCE
+        text: Scylax’s ships start here. The place is not known, only that it lay on the Kabul river or near its mouth.
+        lonlat: [71.98, 34.0]
+        lp: t
+      - kind: event
+        side: per
+        name: Mouth of the Indus
+        date: c. 518 BCE
+        text: The ships come out into the sea and turn west.
+        lonlat: [67.6, 24.1]
+        lp: r
+    arrows:
+      - side: per
+        label: Scylax
+        via: [[72.2, 33.9], [71.9, 33.0], [71.2, 31.6], [70.7, 30.2], [70.0, 28.8], [68.6, 27.4], [68.0, 26.0], [68.3, 25.0], [67.6, 24.1]]
+outcome:
+  title: The Indus becomes the edge of the Persian Empire
+  body:
+    - Gandara, Sattagydia and Hindush were Persian provinces for a century or more. Their soldiers marched with Xerxes to Greece in 480 BCE, in cotton clothes and with bows of cane, and Herodotus writes that the Indians brought more gold than any other people.
+    - Nothing is recorded of the price the conquered paid in lives. By the time of Alexander, in 327 BCE, local kings ruled here again, and he met no Persian governor beyond the Hindu Kush.
+  facts:
+    - [Result, "Persian conquest"]
+    - [Persia won, "Gandara, Sattagydia and Hindush"]
+    - [Losses, "Not recorded"]
+    - [Persian rule ended, "in the 4th century BCE, when is not known"]
