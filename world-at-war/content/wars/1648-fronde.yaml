@@ -2,7 +2,7 @@ id: fronde
 name: The Fronde
 start: "1648-08-26"
 end: "1653"
-tier: C
+tier: B
 summary: A series of civil wars in France during the minority of Louis XIV, against the government of the Queen Regent, Anne of Austria, and her chief minister, Cardinal Mazarin, whose taxes for the war with Spain had become unbearable. When the government arrested leaders of the Parlement of Paris in August 1648, barricades went up in the streets; the court fled the capital in January 1649 and the Prince of Condé blockaded it until the Peace of Rueil in March. Mazarin then had Condé and other princes arrested, setting off the “Fronde of the princes”, in which Condé allied with Spain. Turenne, now fighting for the crown, met Condé at the Faubourg Saint-Antoine outside Paris on 2 July 1652, where the guns of the Bastille covered Condé’s retreat into the city. Louis XIV re-entered Paris in October 1652 and Mazarin returned in February 1653; Bordeaux, the last centre of revolt, surrendered in the summer of 1653. Condé fought for Spain until 1659, and the young king never forgot the humiliations of these years.
 countries: [fr]
 sides:
@@ -10,14 +10,20 @@ sides:
     name: The crown (Anne of Austria and Mazarin)
     polities: [france]
     ink: navy
+    moves: Royal moves
+    success: Royal success
   - id: fro
     name: The Frondeurs (the Parlement of Paris and the princes)
     polities: []
     ink: red
+    moves: Moves by the Frondeurs
+    success: Success for the Frondeurs
   - id: es
     name: Spain (allied with Condé)
     polities: [spain, habsburg-netherlands]
     ink: gold
+    moves: Spanish moves
+    success: Spanish success
 notes:
   - The name comes from the fronde, a sling used by Paris street boys. Historians distinguish the Fronde of the Parlement (1648–1649) and the Fronde of the princes (1650–1653). Turenne fought against the court in 1650 and for it from 1651.
 sources:
@@ -27,3 +33,241 @@ sources:
     url: https://www.britannica.com/event/The-Fronde
   - title: Battle of the Faubourg St Antoine (Wikipedia)
     url: https://en.wikipedia.org/wiki/Battle_of_the_Faubourg_St_Antoine
+  - title: Fronde (French Wikipedia)
+    url: https://fr.wikipedia.org/wiki/Fronde_(histoire)
+  - title: Battle of Rethel (1650) (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Rethel_(1650)
+  - title: Battle of Bléneau (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Bl%C3%A9neau
+  - title: Bataille du faubourg Saint-Antoine (French Wikipedia)
+    url: https://fr.wikipedia.org/wiki/Bataille_du_faubourg_Saint-Antoine
+  - title: Ormée (French Wikipedia)
+    url: https://fr.wikipedia.org/wiki/Orm%C3%A9e
+  - title: "Jean Jacquart, La Fronde des princes dans la région parisienne (1960), OpenEdition Books"
+    url: https://books.openedition.org/psorbonne/2360
+  - title: "Thomas Longueville, Marshall Turenne (Longmans, 1907), Internet Archive"
+    url: https://archive.org/details/marshallturenne00longrich
+steps:
+  - title: Barricades and the blockade of Paris
+    date: August 1648 – April 1649
+    when: "1648-08-26"
+    borders: "1649-03-11"
+    countries: [fr]
+    side_names:
+      fro: Success for the Parlement’s side
+    move_names:
+      fro: Moves by the Parlement’s side
+    body:
+      - France had been at war with Spain since 1635, and its people paid for it. A run of poor harvests came on top of taxes that had grown threefold under Richelieu. In 1648 Cardinal Mazarin, who governed with the king’s mother, Anne of Austria, took away four years’ pay from the judges and officials of the high courts. They sat down together and drew up twenty-seven articles, which would have cut taxes and put the crown’s money under their eye. On 26 August Anne had their most popular spokesman, the old judge Pierre Broussel, arrested. Paris put up 1,260 barricades, and she let him go two days later.
+      - In the night before 6 January 1649 the court slipped away to Saint-Germain with the ten-year-old Louis XIV. The Prince of Condé closed the roads to Paris with 8,000 to 10,000 men. His own brother and sister, Conti and Madame de Longueville, stood on the other side. The price of bread rose fourfold in two months, the Seine flooded the city, and soldiers of both armies robbed the villages. When some nobles began to deal with Spain, and news came that the English had beheaded their king, the judges made peace at Rueil on 11 March. Everyone was pardoned.
+    facts:
+      - [Barricades, "1,260 in Paris, 26–28 August 1648"]
+      - [Blockade of Paris, "January – March 1649"]
+      - [Peace of Rueil, "11 March 1649"]
+    markers:
+      - kind: event
+        side: fro
+        name: Paris
+        date: 26–28 August 1648
+        text: The citizens’ militia barred the streets around the Palais-Royal, where the queen was, until Broussel came home.
+        lonlat: [2.347, 48.857]
+        lp: r
+      - kind: event
+        side: crown
+        name: Saint-Germain-en-Laye
+        date: 6 January 1649
+        text: The court fled here by night in midwinter and stayed until the war was over.
+        lonlat: [2.094, 48.899]
+        lp: l
+      - kind: battle
+        side: crown
+        name: Charenton
+        date: 8 February 1649
+        text: Condé’s troops beat the Parlement’s men here, and Paris lost its hope of breaking the blockade.
+        lonlat: [2.412, 48.823]
+        lp: r
+      - kind: treaty
+        name: Peace of Rueil
+        date: 11 March 1649
+        text: A compromise between the court and the judges. A second treaty at Saint-Germain on 1 April took in the nobles.
+        lonlat: [2.177, 48.877]
+        lp: t
+  - title: The princes in prison
+    date: January 1650 – February 1651
+    when: "1650-01-18"
+    borders: "1650-12-15"
+    countries: [fr, be]
+    commanders: [turenne]
+    side_names:
+      fro: Success for the princes
+    move_names:
+      fro: Moves by the princes’ party
+    body:
+      - Condé had saved the court and wanted to be paid for it with a share in the government. On 18 January 1650 Mazarin had him, his brother Conti and his brother-in-law Longueville arrested. Their friends raised the provinces they governed. The court travelled from one to the next with the boy king and quieted Normandy and Burgundy, and Bordeaux after a siege. Marshal Turenne went to Stenay on the Meuse, Condé’s own fortress, where Madame de Longueville joined him, and there they made a treaty with Spain. He gave out that he was fighting the cardinal and not the king.
+      - In the summer he came down through Champagne with Spanish troops, and his horsemen got close enough to Paris for the prisoners to be moved to Le Havre. On 15 December, on the plain south-east of Rethel, he attacked Marshal du Plessis-Praslin’s army when it seemed to be in disorder. He was beaten, and got away with a few men. Three villages on the battlefield were never rebuilt. But the victory made Mazarin look so strong that the judges and the princes’ friends joined against him. He fled in February 1651, opened the prison at Le Havre himself, and went on to exile near Cologne.
+    facts:
+      - [Princes arrested, "18 January 1650; freed in February 1651"]
+      - [Battle of Rethel, "15 December 1650, royal victory"]
+      - [Turenne’s losses, "4,000 men and 8 guns, by Susane’s history of the French infantry"]
+    markers:
+      - kind: event
+        side: crown
+        name: Vincennes
+        date: 18 January 1650
+        text: The three princes were first locked up in this castle, just east of Paris.
+        lonlat: [2.436, 48.843]
+        lp: b
+      - kind: held
+        side: fro
+        name: Stenay
+        date: 1650–1654
+        text: Condé’s fortress on the Meuse was the base of the princes’ party. The king’s army took it only in 1654.
+        lonlat: [5.187, 49.491]
+        lp: r
+      - kind: siege
+        side: crown
+        name: Bordeaux
+        date: Summer – 5 October 1650
+        text: Condé’s wife had brought her small son here and won over the city. It let the king in when she and her allies were allowed to leave freely.
+        lonlat: [-0.58, 44.84]
+      - kind: battle
+        side: crown
+        name: Battle of Rethel
+        date: 15 December 1650
+        text: The battle was fought near Sommepy, some 25 km from the town. People said that Mazarin named it after Rethel because he had been there, and not on the field.
+        lonlat: [4.53, 49.28]
+        lp: b
+      - kind: event
+        name: Le Havre
+        date: February 1651
+        text: Mazarin came in person to set the princes free, hoping for their thanks, and got none.
+        lonlat: [0.107, 49.494]
+    arrows:
+      - side: fro
+        label: Turenne
+        phase: 1
+        via: [[5.15, 49.48], [4.75, 49.6], [4.4, 49.52], [3.75, 49.32]]
+      - side: crown
+        label: Plessis-Praslin
+        phase: 2
+        via: [[4.03, 49.25], [4.25, 49.42], [4.36, 49.45], [4.48, 49.31]]
+  - title: Condé’s war and the guns of the Bastille
+    date: September 1651 – July 1652
+    when: "1651-09-07"
+    borders: "1652-07-02"
+    countries: [fr]
+    commanders: [turenne]
+    side_names:
+      fro: Success for Condé
+    move_names:
+      fro: Moves by Condé
+    body:
+      - The victors fell out at once. Turenne made his peace with the court in May 1651. Condé left Paris the day before Louis XIV was declared of age, on 7 September, went to Bordeaux and signed a treaty with Spain. When he was losing the south-west he rode across France with a few companions to join an army that his friends had brought from the Netherlands. In the night of 6 April 1652 he broke up half the king’s army in its quarters near Bléneau. The court, a few hours away at Gien, thought it was lost. Turenne, with fewer men, took up so strong a position in the morning that Condé drew off.
+      - Turenne then shut up Condé’s army in Étampes, and turned back the Duke of Lorraine, who had come to help the prince with an army that lived by robbery. On 2 July he caught Condé against the closed gates of Paris. They fought in the streets of the Faubourg Saint-Antoine, while the king watched from a hill. Then the king’s cousin, the Grande Mademoiselle, had the gate opened, and the guns of the Bastille fired on the royal troops. Two days later soldiers dressed as workmen set fire to the city hall and killed about thirty of the notables who met there, because they wanted peace.
+    facts:
+      - [King of age, "7 September 1651, aged 13"]
+      - [Battle of Bléneau, "7 April 1652, undecided; Condé drew off"]
+      - [Faubourg Saint-Antoine, "2 July 1652"]
+    markers:
+      - kind: held
+        side: fro
+        name: Bordeaux
+        date: 1651–1653
+        text: Condé’s capital in the south-west. He promised Spain a port on the Gironde for money and soldiers.
+        lonlat: [-0.58, 44.84]
+        lp: l
+      - kind: event
+        side: fro
+        name: Orléans
+        date: 27 March 1652
+        text: The Grande Mademoiselle, the daughter of the Duke of Orléans, got into her father’s city and had its gates shut to the king’s army.
+        lonlat: [1.905, 47.9]
+        lp: l
+      - kind: battle
+        name: Battle of Bléneau
+        date: 6–7 April 1652
+        text: Condé beat Marshal d’Hocquincourt in the night, and Turenne stopped him in the morning. Condé called it a victory.
+        lonlat: [2.95, 47.7]
+        lp: r
+      - kind: siege
+        side: crown
+        name: Étampes
+        date: May – June 1652
+        text: Turenne besieged Condé’s army here until the Lorrainers came near. Burials in the villages around peaked in these weeks.
+        lonlat: [2.16, 48.435]
+        lp: l
+      - kind: event
+        side: crown
+        name: Villeneuve-Saint-Georges
+        date: June 1652
+        text: Turenne cut the Duke of Lorraine’s army off from Condé’s and made it leave.
+        lonlat: [2.45, 48.73]
+        lp: r
+      - kind: battle
+        side: crown
+        name: Faubourg Saint-Antoine
+        date: 2 July 1652
+        text: Turenne’s men stormed barricade after barricade under fire from the houses. Mazarin’s nephew Paul Mancini was among those who died of it.
+        lonlat: [2.375, 48.853]
+        lp: t
+    arrows:
+      - side: fro
+        label: Condé
+        phase: 1
+        via: [[0.62, 44.2], [1.4, 45.4], [2.6, 46.6], [2.95, 47.3], [2.75, 47.95]]
+      - side: crown
+        label: Turenne
+        phase: 2
+        via: [[2.75, 47.65], [2.45, 48.0], [2.2, 48.38]]
+      - side: crown
+        phase: 3
+        via: [[2.22, 48.45], [2.4, 48.6], [2.47, 48.72], [2.42, 48.84]]
+  - title: Hunger and the king’s return
+    date: July 1652 – August 1653
+    when: "1652-10-21"
+    borders: "1653-08-03"
+    countries: [fr]
+    commanders: [turenne]
+    side_names:
+      fro: Held by the rebels
+    body:
+      - That summer the country around Paris died. The king’s army, Condé’s and that of the Duke of Lorraine had all been through it. The harvest of 1651 had been poor, the horses had been stolen, fields stood uncut, and people who had fled into walled towns caught a disease that nobody named. From parish registers the historian Jean Jacquart reckoned that in the places he studied about a quarter of the people were lost in one year, a figure he called imprecise. War alone did not do it, he wrote, but it made a common disaster much worse.
+      - Mazarin went abroad a second time to take away the rebels’ excuse, and Paris tired of Condé, who left on 13 October 1652 to serve Spain. Louis XIV rode in on 21 October and forbade the judges to meddle in affairs of state. The cardinal came back in February 1653, to cheers. In Bordeaux a league of small officials, traders and craftsmen, called the Ormée after the elms they met under, had taken the city from its judges. It held down the price of bread and rents, and later threw out or taxed those it feared. Royal troops entered on 3 August 1653. One of its leaders, Dureteste, once a butcher, was broken on the wheel.
+    facts:
+      - [Deaths around Paris in 1652, "about a quarter of the people in the parishes studied (Jacquart)"]
+      - [Louis XIV back in Paris, "21 October 1652"]
+      - [Bordeaux surrenders, "30 July 1653; royal troops entered on 3 August"]
+    markers:
+      - kind: event
+        side: crown
+        name: Paris
+        date: 21 October 1652
+        text: The king moved into the Louvre and sent the rebel leaders away.
+        lonlat: [2.347, 48.857]
+        lp: r
+      - kind: toll
+        name: Champlan
+        date: "1652"
+        text: Burials in this village south of Paris were nearly ten times those of an ordinary year.
+        lonlat: [2.277, 48.71]
+        lp: l
+      - kind: held
+        side: fro
+        name: Bordeaux
+        date: June 1652 – July 1653
+        text: The Ormée had perhaps 4,000 members. It asked Cromwell’s England for help and got only talk of a trade treaty.
+        lonlat: [-0.58, 44.84]
+    arrows:
+      - side: crown
+        label: Louis XIV
+        via: [[2.1, 49.05], [2.05, 48.92], [2.3, 48.86]]
+outcome:
+  title: The crown stronger than before
+  body:
+    - "The Fronde had begun as a demand that the king should tax and govern with his courts. The judges, the princes and the towns never agreed on what they wanted, and the crown bought off or beat each of them alone. The reforms of 1648 were dropped, and the judges of Paris were told to keep out of politics. After Mazarin died in 1661 Louis XIV governed without a chief minister. The Fronde is often counted as the last great revolt of the French nobility."
+    - "Condé was sentenced to death in 1654 and fought for Spain until the peace of 1659, when the king pardoned him. Turenne, a rebel in 1650, was the crown’s first general from 1652. The long war gave Spain back Dunkirk, Gravelines and Barcelona in 1652. The villages around Paris paid most. Jacquart found houses still in ruins ten years later and debts of the war years that one parish paid off only in 1699."
+  facts:
+    - [Result, "Victory of the crown; the reforms of 1648 undone"]
+    - [Spain gained, "Dunkirk, Gravelines and Barcelona, retaken in 1652"]
+    - [Deaths, "no total is known; about a quarter of the people around Paris in 1652, by Jacquart’s rough estimate"]
+    - [Treaties, "Rueil, 11 March 1649; Saint-Germain, 1 April 1649"]
