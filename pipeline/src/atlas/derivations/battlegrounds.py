@@ -56,10 +56,12 @@ ATTRIBUTION = (
 RELIEF = "Copernicus DEM GLO-30, a survey by satellite of 2011 to 2015"
 # What the map can draw: covers of web/src/happenings/field/field.ts, and features of drawField.ts by the shape they need.
 COVERS = {"ploughland", "stubble", "winter-grain", "fallow", "meadow", "pasture", "gardens", "marsh", "heath", "woods", "vineyard", "pond",
-          "sand", "bocage", "paddy", "flooded", "camp"}
-AREAS = {"town", "village", "water", "marsh", "woods", "shoal", "square", "block", "building", "castle", "church", "burnt"}
-LINES = {"road", "track", "railway", "river", "stream", "ditch", "wall", "earthwork", "hedge", "fence", "moat", "depth"}
+          "sand", "bocage", "paddy", "flooded", "camp", "snow", "ice"}
+AREAS = {"town", "village", "water", "ice", "marsh", "woods", "shoal", "square", "block", "building", "castle", "church", "burnt"}
+LINES = {"road", "track", "railway", "river", "frozen-river", "stream", "ditch", "wall", "earthwork", "hedge", "fence", "moat", "depth"}
 POINTS = {"hill", "cape", "sector", "church", "castle", "windmill", "gate", "strongpoint", "battery", "monument", "island", "beach", "town", "village"}
+# Areas without heights of their own.
+WET = {"water", "ice", "pond"}
 # Features of today's map that a file gets only by their number, never by their name.
 MODERN = {"motorway", "motorway_link", "trunk", "trunk_link", "construction", "proposed"}
 # Metres over which the heights are smoothed: roofs, treetops and road banks go, and hills stay.
@@ -95,6 +97,8 @@ class Shape(Strict):
     osm: list[Text] | None = None
     # The sea beside OpenStreetMap's coastline.
     sea: bool = False
+    # Pieces of that coastline which the extract lacks, as beyond a border, with the land on their left. Their ends join the nearest loose end.
+    coast: list[Line] = []
     # Areas that belong to it too, as sea that is land today, and areas that do not.
     plus: list[Ring] = []
     minus: list[Ring] = []
@@ -112,8 +116,10 @@ class Shape(Strict):
             raise ValueError("across_m needs `at`")
         if (self.plus or self.minus) and not (self.polygon or self.osm or self.sea):
             raise ValueError("plus and minus change an area")
-        if self.sea and self.kind != "water":
-            raise ValueError("the sea is of the kind water")
+        if self.coast and not self.sea:
+            raise ValueError("coast adds to the coastline of the sea")
+        if self.sea and self.kind not in WET:
+            raise ValueError("the sea is of the kind water, or ice where it is frozen")
         for time in (self.from_, self.until):
             if time is not None:
                 happenings._minute(time)
@@ -239,6 +245,16 @@ def _rings(rings: list[Ring]) -> BaseGeometry:
     return shapely.union_all([shapely.make_valid(shapely.Polygon(ring)) for ring in rings])
 
 
+def _joined(coast: list[shapely.LineString], pieces: list[Line]) -> list[shapely.LineString]:
+    """The coastline with the pieces that a file adds, whose ends move to loose ends within some 500 metres."""
+    if not pieces:
+        return coast
+    whole = shapely.get_parts(shapely.line_merge(shapely.union_all(coast), directed=True)).tolist()
+    loose = [end for line in whole if not line.is_closed for end in (line.coords[0], line.coords[-1])]
+    near = lambda point: next((end for end in sorted(loose, key=lambda end: math.dist(end, point))[:1] if math.dist(end, point) < 0.005), point)
+    return [*whole, *(shapely.LineString([near(piece[0]), *piece[1:-1], near(piece[-1])]) for piece in pieces)]
+
+
 def placed(shape: Shape, box: Box, features: list[osm.Feature]) -> BaseGeometry:
     """Where something lies, cut to the box."""
     window = shapely.box(*box)
@@ -249,7 +265,7 @@ def placed(shape: Shape, box: Box, features: list[osm.Feature]) -> BaseGeometry:
         return shapely.line_merge(lines) if lines.geom_type == "MultiLineString" else lines
     if shape.sea:
         coast = [f.shape for f in features if f.tags.get("natural") == "coastline" and f.shape.geom_type == "LineString"]
-        area = sea(coast, box, narrow=0, simpler=0)
+        area = sea(_joined(coast, shape.coast), box, narrow=0, simpler=0)
     else:
         area = shapely.Polygon(shape.polygon) if shape.polygon else asked(shape, features)
     # An outline that crosses itself leaves lines and points behind, which are no area.
@@ -417,7 +433,7 @@ def make(one: Ground, start: int, data: Path) -> tuple[dict, bytes]:
         return shape, at, {"kind": shape.kind, "named": shape.named, "smooth": shape.smooth, **{key: value for key, value in extra.items() if value}, **_coordinates(at, tolerance)}
 
     areas, things = [told(shape) for shape in one.areas], [told(shape) for shape in one.features]
-    drawn, picture = relief(one, shapely.union_all([at for shape, at, _ in [*areas, *things] if shape.kind in ("water", "pond")]), data)
+    drawn, picture = relief(one, shapely.union_all([at for shape, at, _ in [*areas, *things] if shape.kind in WET]), data)
     year, month, day = happenings.date_of(start // happenings.DAY)
     battle = {
         "start": f"{year}-{month:02}-{day:02}" if year > 0 else f"-{1 - year}-{month:02}-{day:02}",

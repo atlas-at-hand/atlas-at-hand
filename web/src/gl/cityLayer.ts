@@ -18,6 +18,7 @@ import { SOLID_STRIDE } from '../city/solids';
 import { BLOCK_STRIDE, blockShape, type Houses, ROOF_STRIDE, STAND_STRIDE, type TileBlocks, type TileMesh, TREE_STRIDE, WALL_STRIDE } from '../city/tiles';
 import { compile, type Device, decodeImage, loadBlob, type Program } from './device';
 import { halfFloats } from './half';
+import type { CityScene } from './map';
 import { FULL_VERTEX } from './shaders';
 import { unproject, type View } from './view';
 
@@ -217,6 +218,8 @@ export class CityLayer {
   private shade: { key: string; matrix: Float32Array; cell: number } | null = null;
   private frame = 0;
   private year = 2000;
+  /** Whether snow and ice lie on it. */
+  private frozen = false;
   /** The landmark to light up. */
   private lit: string | null = null;
   private started = false;
@@ -285,9 +288,10 @@ export class CityLayer {
     for (const { program } of Object.values(this.programs)) gl.deleteProgram(program);
   }
 
-  show(year: number, lit: string | null): void {
+  show({ year, landmark, frozen = false }: Pick<CityScene, 'year' | 'landmark' | 'frozen'>): void {
     this.year = year;
-    this.lit = lit;
+    this.frozen = frozen;
+    this.lit = landmark;
     this.changed();
   }
 
@@ -413,7 +417,7 @@ export class CityLayer {
   /** The pixels of the picture: fewer while the view or the year changes, and a frame with all of them once it rests. */
   private size(view: View, width: number, height: number): [number, number] {
     const now = performance.now();
-    const key = JSON.stringify([view.camera, view.projection, width, height, this.year]);
+    const key = JSON.stringify([view.camera, view.projection, width, height, this.year, this.frozen]);
     if (key !== this.last.view) this.last = { view: key, at: now };
     const scale = Math.sqrt(MOVING_PIXELS / (width * height));
     this.coarse = scale < 1 && now - this.last.at < REST;
@@ -948,6 +952,7 @@ export class CityLayer {
     gl.uniform3fv(program.at('sun'), SUN);
     gl.uniform3fv(program.at('hazeColour'), HAZE);
     gl.uniform1f(program.at('haze'), haze);
+    gl.uniform1f(program.at('frozen'), this.frozen ? 1 : 0);
     gl.uniform1f(program.at('shadeCell'), this.shade?.cell ?? 0);
     if (this.shade) gl.uniformMatrix4fv(program.at('toShade'), false, this.shade.matrix);
   }

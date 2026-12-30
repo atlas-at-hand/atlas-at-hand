@@ -73,6 +73,8 @@ uniform float shadeCell;
 uniform vec3 hazeColour;
 // One over the distance in which haze takes most of the colour.
 uniform float haze;
+// 1 on a winter's day of a story, when snow lies on the ground and ice on the water, and else 0.
+uniform float frozen;
 
 float lit(vec3 at, vec3 normal) {
   if (shadeCell == 0.0) return 1.0;
@@ -87,6 +89,8 @@ float lit(vec3 at, vec3 normal) {
 }
 /** Warm light from the sun and blue light from the sky. */
 vec3 lighted(vec3 colour, vec3 normal, vec3 at) {
+  // Snow stays on what is not steep.
+  colour = mix(colour, vec3(0.97, 1.0, 1.04), frozen * 0.85 * smoothstep(0.45, 0.9, normal.z));
   float direct = max(dot(normal, sun), 0.0);
   if (direct > 0.0) direct *= lit(at, normal);
   vec3 sky = mix(vec3(0.42, 0.40, 0.40), vec3(0.50, 0.55, 0.64), normal.z * 0.5 + 0.5);
@@ -138,6 +142,8 @@ void main() {
 }`;
 
 export const GROUND_FRAGMENT = `${HEADER}${GROUND}${NOISE}${LIGHT}
+// Metres from the middle of the town between which the ice of a hard winter breaks up. An estimate.
+const vec2 ICE_ENDS = vec2(3200.0, 5200.0);
 in vec3 at;
 in vec3 from;
 ${SHORE}// Since when the ground is built on, until when, and since when again, as codes of years.
@@ -474,6 +480,13 @@ void main() {
     float mirror = (0.05 + 0.7 * pow(1.0 - max(dot(toEye, up), 0.0), 4.0)) * (1.0 - 0.6 * canals);
     float glint = pow(max(dot(reflect(-sun, up), toEye), 0.0), 90.0) * 0.5;
     vec3 flow = mix(deep * (0.55 + 0.6 * lit(at, vec3(0.0, 0.0, 1.0))), hazeColour, mirror) + glint;
+    if (frozen > 0.0) {
+      // Grey ice with snow blown over it, which breaks up some kilometres off the town, where the open water begins.
+      float drift = smoothstep(0.35, 0.65, clouds(at.xy / 90.0));
+      vec3 ice = mix(vec3(0.62, 0.69, 0.73), vec3(0.76, 0.80, 0.83), drift) * (0.97 + 0.06 * noise(at.xy / 4.0));
+      float floes = smoothstep(0.42, 0.5, clouds(at.xy / 260.0 + 3.0) + 0.6 * smoothstep(ICE_ENDS.y, ICE_ENDS.x, length(at.xy)) - 0.3 * smoothstep(ICE_ENDS.x, ICE_ENDS.y, length(at.xy)));
+      flow = mix(flow, ice * (0.55 + 0.6 * lit(at, vec3(0.0, 0.0, 1.0))), frozen * floes);
+    }
     result = mix(result, flow, water);
   }
   // The last kilometres blend into the atlas's landscape.
@@ -1051,7 +1064,11 @@ in vec3 from;
 in vec3 facing;
 in vec3 tint;
 out vec4 colour;
-void main() { colour = vec4(hazed(lighted(tint, normalize(facing), at), length(from)), 1.0); }`;
+void main() {
+  // Without their leaves.
+  vec3 bare = mix(tint, vec3(0.36, 0.32, 0.27), frozen * 0.75);
+  colour = vec4(hazed(lighted(bare, normalize(facing), at), length(from)), 1.0);
+}`;
 
 /** For the shadows only the depth counts. */
 export const DEPTH_FRAGMENT = `${HEADER}

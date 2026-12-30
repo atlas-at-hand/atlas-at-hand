@@ -289,6 +289,10 @@ class Happening(Strict):
     # Whether its people keep to the streets of its city, and the yards and alleys that the city lacks, as lines.
     streets: bool = False
     passages: list[Annotated[list[Point], Field(min_length=2)]] = []
+    # Whether the map draws the whole ways of an event that goes farther than 50 km.
+    ways: bool = True
+    # Whether snow lies on its city and ice on the water. The 3D city is drawn as on a day in summer otherwise.
+    frozen: bool = False
     moments: Annotated[list[Moment], Field(min_length=2)]
     notes: list[Text] = []
     sources: list[Source]
@@ -317,6 +321,8 @@ class Happening(Strict):
             wrong.append("a moment lies outside the start and the end")
         if self.streets and self.city is None:
             wrong.append("streets are those of a city")
+        if self.frozen and self.city is None:
+            wrong.append("frozen is a city: other ground has the cover snow and the kind ice in content/battlefields")
         if self.clock and not self.days:
             wrong.append("without its days a story has no hours: write `clock: false` too")
         if not self.streets and not self.hypothetical and any(p.route for who in [*self.units, *self.people] for p in who.track):
@@ -480,8 +486,8 @@ def written(one: Happening) -> dict:
     views = carried((m.view for m in one.moments), one.view)
     return {
         **entry(one), "day": day, "from": one.start - since, "until": one.end - since, "clock": one.clock, "view": _view(one.view),
-        **({} if one.days else {"days": False}),
-        **_some(streets=one.streets or None, hypothetical=one.hypothetical or None, reported=any(p.told for p in timed) or None),
+        **({} if one.days else {"days": False}), **({} if one.ways else {"ways": False}),
+        **_some(streets=one.streets or None, hypothetical=one.hypothetical or None, frozen=one.frozen or None, reported=any(p.told for p in timed) or None),
         "sides": [{"id": s.id, "name": s.name, "ink": s.ink} for s in one.sides],
         "units": [{
             **_some(id=u.id, side=u.side, name=u.name, short=u.short, type=u.type, echelon=u.echelon, strength=u.strength, commander=u.commander, later=u.later),

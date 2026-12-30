@@ -17,6 +17,8 @@ clock: true                      # false for a voyage, which tells days and no h
 days: false                      # optional, with clock: false: only the years are known, roughly. The map then writes "c. 1003" for every date
 hypothetical: true               # optional: no source tells the ways between the places. The map then draws them dashed and says so
 streets: true                    # optional, in a city: its people keep to the streets of their year, see below
+ways: false                      # optional: no lines behind or ahead of anybody, where a unit stands for many small groups over a country and years
+frozen: true                     # optional, in a city: snow lies on it and ice on its water, out to some 4 km. The map draws a day in summer otherwise
 passages:                        # with it: yards and alleys that the 3D city lacks, as lines
   - [[12.4760, 41.8950], [12.4762, 41.8953]]
 start: -44-03-14T20:00           # -44 is 44 BCE. Dates before 15 October 1582 are Julian
@@ -74,7 +76,7 @@ sources:
 - **A voyage, or an event that goes farther than 50 km, shows its whole way:** a line behind the ship or coach and dots ahead. So give a point at each cape, strait and bend.
 - **Where only the places are known,** write `hypothetical: true`, and `route: told` on the point where a stretch begins whose way a source does tell. Where only the years are known, write `days: false`: `t` still needs a day, but nobody sees it.
 - **The view shows the people of its moment** until the next one begins, also where they walk to. Begin a moment when its action starts, not when it is over.
-- **A fire** is a unit of the type `fire`: one for each quarter that burns, whose `frontage_m` and `depth_m` grow, and `state: destroyed` once it is burnt out. A chain or a bridge across the water is one of the type `floats`, as wide as the water. A **wave** of the sea is one of the type `wave`, which runs along its track: `frontage_m` is the length of its crest, and `depth_m` how far its middle runs ahead of its ends. Water in the streets is one of the type `flood`, a soft patch over the ground that is flooded, drawn fainter while its state is `routed` and the water runs off. Its outline is always an estimate, so say so in the notes. List them before the people, so that a click finds the people first.
+- **A fire** is a unit of the type `fire`: one for each quarter that burns, whose `frontage_m` and `depth_m` grow, and `state: destroyed` once it is burnt out. A chain or a bridge across the water is one of the type `floats`, as wide as the water. A **wave** of the sea is one of the type `wave`, which runs along its track: `frontage_m` is the length of its crest, and `depth_m` how far its middle runs ahead of its ends. Water in the streets is one of the type `flood`, a soft patch over the ground that is flooded, drawn fainter while its state is `routed` and the water runs off. A lane sawn through the ice of a `frozen` city is a `flood` too, long and narrow. Its outline is always an estimate, so say so in the notes. List them before the people, so that a click finds the people first.
 - **Look at every moment** in the app. A crowd must stand in the square, and not on the roof beside it. `facing` turns it.
 
 ## People in the streets
