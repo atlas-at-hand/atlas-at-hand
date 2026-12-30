@@ -168,6 +168,11 @@ it('draws a journey round the corners of its ways, and knows who told of them', 
   expect(way.map(({ m, at, sure }) => [Math.round(m), at.map((part) => Number(part.toFixed(6))), sure])).toEqual([[0, [0, 0], true], [10, [0, 0.01], true], [20, [0.01, 0.01], undefined], [30, [0.02, 0.01], undefined]]);
 });
 
+it('draws no way to where a unit comes back after it was gone', () => {
+  const way = wayOf([{ m: 0, at: [0, 0] }, { m: 10, at: [1, 0], state: 'gone' }, { m: 90, at: [30, 0] }, { m: 100, at: [31, 0] }]);
+  expect(way.map(({ m, gone }) => [m, gone])).toEqual([[0, undefined], [10, true], [90, undefined], [100, undefined]]);
+});
+
 it('tells a journey from a walk through a town', () => {
   expect(goesFar([{ at: [2.33, 48.86] }, { at: [5.03, 49.23] }, { at: [2.33, 48.86] }])).toBe(true);
   expect(goesFar([{ at: [-0.09, 51.5] }, { at: [-0.12, 51.52] }])).toBe(false);

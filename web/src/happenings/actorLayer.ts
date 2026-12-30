@@ -203,16 +203,17 @@ export class ActorLayer {
       const pale = this.player.happening.hypothetical === true && now === null;
       if (pale && way[0]!.m > minute) continue;
       const here = now ? [spotOf(now.at)] : [];
-      const gone = way.filter(({ m }) => m <= minute);
-      const ahead = way.filter(({ m }) => m > minute).map(({ at }) => spotOf(at));
+      const behind = way.filter(({ m }) => m <= minute);
+      const ahead = way.filter(({ m }) => m > minute).flatMap(({ at, gone }) => (gone ? [spotOf(at), null] : [spotOf(at)]));
       // Stretches that somebody told of, and dashed ones that nobody did.
       const passed: { spots: (Spot | null)[]; dash: number[] }[] = [];
-      gone.forEach(({ at, sure }) => {
+      behind.forEach(({ at, sure, gone }) => {
         const dash = guesses(this.player.happening) && !sure ? DASHES : SOLID;
         const spot = spotOf(at);
         const last = passed.at(-1);
         last?.spots.push(spot);
         if (last?.dash !== dash) passed.push({ spots: [spot], dash });
+        if (gone) passed.at(-1)!.spots.push(null);
       });
       passed.at(-1)?.spots.push(...here);
       const [ink, edge] = [this.ink(now?.side ?? unit.side), '#fff'];
@@ -226,7 +227,7 @@ export class ActorLayer {
         context.lineWidth = wide;
         context.setLineDash([...dash]);
         context.beginPath();
-        // The line begins again behind the globe's edge, and on the other side of the flat map.
+        // The line begins again behind the globe's edge, on the other side of the flat map, and where a unit comes back after it was gone.
         let last: Spot | null = null;
         for (const spot of spots) {
           if (spot && last && Math.abs(spot.x - last.x) * perPixel < 1e7) context.lineTo(spot.x, spot.y);
