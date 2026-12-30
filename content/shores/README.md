@@ -55,7 +55,7 @@ rivers:                                 # from the parting to the sea, cut where
 ## Rules
 
 - **A region without a shore**, for a river inland, has `coasts: [{year: 2000, today: true}]` and an extract without a coastline there. `indus-valley.yaml` is one.
-- **An inland sea** has `sea: []`, no `coasts` and no `reconstruction_until`, and its water comes from `levels` and `waters` alone. `aral-sea.yaml` and `caspian-sea.yaml` are such seas. `openstreetmap` may be empty where nothing says `today`. The level may lie above or below the ocean's. The map shows these seas from any height, and the others only below 12,000 km.
+- **An inland sea** has `sea: []`, no `coasts` and no `reconstruction_until`, and its water comes from `levels` and `waters` alone. `aral-sea.yaml` and `caspian-sea.yaml` are such seas. So are the lakes of `lake-chad.yaml` and `basin-of-mexico.yaml`. Keep all water of a lake high above the sea more than 0.15 degrees inside the box, because it fades out towards the edge. `openstreetmap` may be empty where nothing says `today`. The level may lie above or below the ocean's. The map shows these seas from any height, and the others only below 12,000 km.
 - **Cells.** All images on the screen lie in sheets as large as the largest region's image, so a region wider than about 8 degrees needs fewer `cells`. With fewer than 120 a cell is wider than those of the terrain, and `levels` then follow its average.
 - **`natural_earth`** takes out only what it names, also what World at War dates, where the other rivers and lakes in the box should stay.
 - **A level** follows the ground of today. A sea floor that rivers have raised or the wind has moved since gives a wrong shore, so compare its area with a published one.

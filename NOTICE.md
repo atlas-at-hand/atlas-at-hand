@@ -181,6 +181,11 @@ Guadalquivir follow the maps in R. L. D. Villarías-Robles, A. Rodríguez-Ramír
 others (2024), Frontiers in Marine Science 11, 1379920, CC BY 4.0, and the first
 edition of the Mapa Topográfico Nacional 1:50,000 of the Instituto Geográfico
 Nacional, CC BY 4.0 ign.es, both traced by hand, point by point, and changed.
+The lakes of the Basin of Mexico in 1803 are taken by a script from Figure 2 of the
+paper doi:10.3389/fenvs.2023.1217343 in Frontiers in Environmental Science 11 (2023),
+CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), which redraws Humboldt's map,
+and are changed: smoothed and joined to the shores of the atlas's Mexico City. Its other old
+shores, and all of Lake Chad's, are contours of the GEBCO_2026 Grid, changed.
 The shores of Ionia and the bay of Troy are the project's own lines. Single places
 on the fronts of the Maeander's delta were read by eye off a map after Müllenhoff
 (2005), of which no line is traced, and the foot of the hills beside the

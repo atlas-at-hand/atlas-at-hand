@@ -159,13 +159,26 @@ vec2 shoreAt(vec2 uv, vec2 dx, vec2 dy) {
   return vec2(0.0);
 }
 
-float elevation(vec2 uv, vec2 dx, vec2 dy) {
-  float z = modern(uv, dx, dy) + textureGrad(grid, uv, dx, dy).r;
-  vec2 shore = shoreAt(uv, dx, dy);
+float raise(float z, vec2 shore, float bed) {
   if (shore.y == 0.0) return z;
   // Land keeps its relief and stays above the sea, and water its depth.
   float slope = shore.x * 0.004;
-  return mix(z, slope > 0.0 ? max(z, min(slope, 2.0)) : min(z, max(slope, -4.0)), shore.y);
+  return mix(z, slope > 0.0 ? max(z, min(slope, 2.0)) : bed, shore.y);
+}
+
+float elevation(vec2 uv, vec2 dx, vec2 dy) {
+  float z = modern(uv, dx, dy) + textureGrad(grid, uv, dx, dy).r;
+  vec2 shore = shoreAt(uv, dx, dy);
+  return raise(z, shore, min(z, max(shore.x * 0.004, -4.0)));
+}
+
+// The same for shading. A lake far above the sea, such as Texcoco at 2,240 metres, keeps the height of its bed, or its shores would look
+// like cliffs that fall to the sea.
+float relief(vec2 uv, vec2 dx, vec2 dy) {
+  float z = modern(uv, dx, dy) + textureGrad(grid, uv, dx, dy).r;
+  vec2 shore = shoreAt(uv, dx, dy);
+  float bed = min(z, max(shore.x * 0.004, -4.0));
+  return raise(z, shore, mix(bed, z, smoothstep(5.0, 50.0, z)));
 }
 
 float cellHeight(vec2 uv) {
@@ -191,9 +204,9 @@ float shadeOver(Place p, float least) {
   // Terrain filtered over the step, so that nothing smaller shows.
   float wider = stepV / max(length(vec2(p.dx.y, p.dy.y)), 1e-9);
   vec2 dx = p.dx * max(wider, 1.0), dy = p.dy * max(wider, 1.0);
-  float gx = (elevation(p.uv + east, dx, dy) - elevation(p.uv - east, dx, dy))
+  float gx = (relief(p.uv + east, dx, dy) - relief(p.uv - east, dx, dy))
     / (2.0 * stepU * 2.0 * PI * RADIUS * cosLat);
-  float gy = (elevation(p.uv + south, dx, dy) - elevation(p.uv - south, dx, dy)) / (2.0 * stepV * PI * RADIUS);
+  float gy = (relief(p.uv + south, dx, dy) - relief(p.uv - south, dx, dy)) / (2.0 * stepV * PI * RADIUS);
   // Exaggerate relief more at coarse scales, where slopes average out.
   float exaggeration = exp2(clamp(6.0 + log2(fine * 256.0), 0.0, 6.0));
   vec3 normal = normalize(vec3(-gx * exaggeration, gy * exaggeration, 1.0));
