@@ -24,7 +24,7 @@ import os
 import shutil
 import sys
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
-from functools import cache
+from functools import cache, cached_property
 from pathlib import Path
 from typing import Annotated, Literal
 
@@ -74,6 +74,8 @@ RIVER_COLOUR = "#3f8fc4"
 LOOK, SHORTEST = 300.0, 4_000.0
 # Metres within the edge of the known ground in which the changes fade out.
 KNOWN = 5_000.0
+# Degrees between two pieces of a river that a trade route still follows as one.
+GAP = 0.03
 # Years after which an arm is cut anew where the shore moves.
 CUT = 250
 
@@ -93,6 +95,8 @@ class Coast(Strict):
     map: Text | None = None
     # Land before a coast with a line.
     islands: list[Ring] = []
+    # Ground in which all of today's water that is wide enough to see counts as sea, such as the inlets behind a coast with a line.
+    creeks: list[Ring] = []
     today: bool = False
     # Longitudes, or latitudes beside an eastern or western sea, each with the kilometres that the coast lay out towards the sea from today's.
     moved: Annotated[list[tuple[float, float]], Field(min_length=2)] | None = None
@@ -105,6 +109,8 @@ class Coast(Strict):
             raise ValueError(f"there is no map {self.map}")
         if self.islands and self.line is None:
             raise ValueError("maps and today's coast have their own islands")
+        if self.creeks and self.map is not None:
+            raise ValueError("maps have their own creeks")
         if self.moved and not self.today:
             raise ValueError("only today's coast can be moved")
         if self.moved and [a for a, _ in self.moved] != sorted(a for a, _ in self.moved):
@@ -115,7 +121,15 @@ class Coast(Strict):
 class Shape(Strict):
     year: Year
     area: Ring | Literal["none"]
+    # Land within an outline that is drawn by hand.
+    islands: list[Ring] = []
     today: bool = False
+
+    @model_validator(mode="after")
+    def _own(self) -> Shape:
+        if self.islands and (self.today or self.area == "none"):
+            raise ValueError("today's water has its own islands")
+        return self
 
 
 def _in_order(years: list[int]) -> None:
@@ -235,6 +249,8 @@ class Region(Strict):
     cut_rivers: bool = False
     # Without it all of its rivers and lakes that have no date and lie wholly inside make way.
     natural_earth: Kept | None = None
+    # Whether `today` in `waters` also finds rivers that OpenStreetMap draws as areas, for rivers some kilometres wide.
+    wide_rivers: bool = False
     # The ground that the file knows. Outside it the terrain's own shore shows.
     known: Ring | None = None
     reconstruction_until: Year | None = None
@@ -397,7 +413,9 @@ def _today_file(region: Region, data: Path) -> Path:
 def _wanted(region: Region) -> dict:
     """What today's water of a region is read from. The kept file holds it too, so that a change shows."""
     return {"files": [lock.sha256 for source in region.openstreetmap for lock in load_lock(SOURCES_DIR, source).files], "box": list(region.box),
-            "rivers": sorted({name for river in region.rivers for name in river.openstreetmap or ()})}
+            "rivers": sorted({name for river in region.rivers for name in river.openstreetmap or ()}),
+            # Left out where it says nothing, so that the kept files of other regions stay good.
+            **({"wide_rivers": True} if region.wide_rivers else {})}
 
 
 def _read_today(region: Region, data: Path) -> str:
@@ -413,7 +431,7 @@ def _read_today(region: Region, data: Path) -> str:
             seen.add((feature.id, kind))
             if line.get("natural") == "coastline" and kind == "LineString":
                 coast.append(feature.shape)
-            elif line.get("natural") == "water" and kind != "LineString" and feature.shape.area > 2e-5 and line.get("water") not in ("river", "canal"):
+            elif line.get("natural") == "water" and kind != "LineString" and feature.shape.area > 2e-5 and (region.wide_rivers or line.get("water") not in ("river", "canal")):
                 lakes.append(shapely.simplify(feature.shape, SIMPLER, preserve_topology=False))
             elif line.get("waterway") == "river" and kind == "LineString":
                 for key in {line.get("name"), line.get("name:en")} & rivers.keys():
@@ -471,8 +489,24 @@ def arm(name: str) -> list[tuple[float, float]]:
                 return [tuple(point) for point in rounded(np.array(river.lines[0], float), closed=False, times=3).tolist()]
             drawn = json.loads(_today_file(region, data_dir()).read_text())["rivers"]
             lines = [shapely.get_coordinates(part) for key in river.openstreetmap or () for part in shapely.get_parts(shapely.from_wkt(drawn[key]))]
-            return [tuple(point) for point in max(within(lines, river.area) if river.area else lines, key=lambda line: shapely.length(shapely.linestrings(line))).tolist()]
+            return [tuple(point) for point in joined(within(lines, river.area) if river.area else lines).tolist()]
     raise ValueError(f"content/shores has no river named {name}")
+
+
+def joined(lines: list[np.ndarray]) -> np.ndarray:
+    """The longest of some lines with those that go on from its ends, across the gaps where OpenStreetMap has another name or none."""
+    rest = sorted(lines, key=lambda line: shapely.length(shapely.linestrings(line)))
+    way = rest.pop()
+    while rest:
+        # Each other line from either of its ends, after the end of the way or, turned round, before its start.
+        gap, i, turned, ahead = min((float(np.hypot(*(end - start))), i, turned, ahead) for i, line in enumerate(rest) for turned in (False, True)
+                                    for ahead, end, start in ((True, way[-1], line[-1 if turned else 0]), (False, way[0], line[-1 if turned else 0])))
+        if gap > GAP:
+            break
+        line = rest.pop(i)
+        line = line[::-1] if turned else line
+        way = np.concatenate([way, line]) if ahead else np.concatenate([line[::-1], way])
+    return way
 
 
 # --- shapes as distances
@@ -607,6 +641,10 @@ def at(keys: list[Key], year: int) -> tuple[np.ndarray | None, float]:
     return drawn(keys[-1])
 
 
+def _island(ring: Ring) -> BaseGeometry:
+    return shapely.make_valid(shapely.Polygon(rounded(np.array(ring, float), closed=True)))
+
+
 def edge(box: Box, side: Side) -> BaseGeometry:
     """A strip along one side of a box."""
     west, south, east, north = box
@@ -679,10 +717,10 @@ class Shores:
             line = rounded(np.array(coast.line, float), closed=False)
             first, last = ((west, east) if along[0] == 0 else (south, north))
             around = [(first - 1, line[0][along[1]]), *line[:, along], (last + 1, line[-1][along[1]]), (last + 1, far + out), (first - 1, far + out)]
-            islands = [shapely.make_valid(shapely.Polygon(rounded(np.array(ring, float), closed=True))) for ring in coast.islands]
-            return shapely.make_valid(shapely.Polygon(np.array(around, float)[:, along])).difference(shapely.union_all(islands))
+            open_sea = shapely.make_valid(shapely.Polygon(np.array(around, float)[:, along]))
+            return self._creeks(coast, open_sea.difference(shapely.union_all([_island(ring) for ring in coast.islands])))
         if not coast.moved:
-            return self.open
+            return self._creeks(coast, self.open)
         places, km = np.array(coast.moved, float).T
         # Kilometres in a degree towards the sea.
         degree = KM if along[1] == 1 else KM * np.cos(np.radians((south + north) / 2))
@@ -696,7 +734,19 @@ class Shores:
             by[:, along[1]] = np.where((far - points[:, along[1]]) * out > 0.3, out * (km[low] * (1 - ease) + km[low + 1] * ease) / degree, 0)
             return points + by
 
-        return shapely.make_valid(shapely.transform(shapely.segmentize(self.open, 0.01), move))
+        return self._creeks(coast, shapely.make_valid(shapely.transform(shapely.segmentize(self.open, 0.01), move)))
+
+    def _creeks(self, coast: Coast, water: BaseGeometry) -> BaseGeometry:
+        """The sea of a coast with today's water in the ground of its creeks."""
+        if not coast.creeks:
+            return water
+        ground = shapely.union_all([shapely.Polygon(ring) for ring in coast.creeks])
+        return shapely.union_all([water, self.wide_water.intersection(ground)])
+
+    @cached_property
+    def wide_water(self) -> BaseGeometry:
+        """Today's water without channels that are too narrow to see."""
+        return self.all_water.buffer(-NARROW / 2).buffer(NARROW / 2)
 
     def _shape(self, shape: Shape, traced: bool) -> np.ndarray | None:
         if shape.area == "none":
@@ -704,7 +754,8 @@ class Shores:
         if shape.today:
             return self.grid.distance(self.ponds.intersection(shapely.Polygon(shape.area)))
         outline = shapely.segmentize(shapely.Polygon(rounded(np.array(shape.area, float), closed=True)), 0.005)
-        return self.grid.distance(shapely.make_valid(outline if traced else shapely.transform(outline, bent)))
+        outline = shapely.make_valid(outline if traced else shapely.transform(outline, bent))
+        return self.grid.distance(outline.difference(shapely.union_all([_island(ring) for ring in shape.islands])))
 
     def _level(self, level: Level, height: float | str) -> np.ndarray | None:
         if height == "none":

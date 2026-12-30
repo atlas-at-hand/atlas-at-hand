@@ -31,10 +31,19 @@
      [1638, 1657, whole], [1659, now, ruin]],
    built: "1607, rebuilt in 1623 and 1638, its stone base again in 1659",
    text: "The tallest castle keep in Japan, with five storeys and 51 metres high. The Meireki fire of 1657 burned it, and only its stone base was built again.", wiki: Edo_Castle}
-- {id: honmaru-palace, name: Honmaru Palace, at: [35.68620, 139.75560], turn: 180, rank: 2, evidence: inferred,
-   shape: {kind: goten, width: 180, depth: 180, height: 13, halls: 7, wall: wood, roof: tiles},
+# The Honmaru had three parts from south to north: the halls of state, the shogun's offices and rooms, and the Ooku.
+- {id: honmaru-palace, name: Honmaru Palace, at: [35.68530, 139.75570], turn: 180, rank: 2, evidence: inferred,
+   shape: {kind: goten, width: 130, depth: 110, height: 14, halls: 4, wall: wood, roof: tiles},
    phases: [[1607, 1657, whole], [1659, 1863, whole]], built: "early 17th century, rebuilt after the fire of 1657 and after fires between 1844 and 1863",
-   text: "The halls where the shōgun ruled and lived covered 33,000 square metres in the 1630s. A fire in 1863 burned them, and they were not built again.", wiki: Edo_Castle}
+   text: "The halls of state, where the shōgun received lords and envoys. With the rooms behind them they covered 33,000 square metres in the 1630s. In one of their corridors Asano Naganori attacked Kira Yoshinaka in 1701. A fire in 1863 burned them, and they were not built again. How the halls are placed here is a guess.", wiki: Edo_Castle}
+- {id: honmaru-nakaoku, name: Shōgun's rooms in the Honmaru, at: [35.68640, 139.75540], turn: 180, rank: 4, evidence: inferred,
+   shape: {kind: goten, width: 120, depth: 95, height: 12, halls: 4, wall: wood, roof: tiles},
+   phases: [[1607, 1657, whole], [1659, 1863, whole]], built: "early 17th century, rebuilt after fires",
+   text: "The middle part of the palace, where the shōgun lived and worked with his councillors. How the halls are placed here is a guess.", wiki: Edo_Castle}
+- {id: honmaru-ooku, name: Ōoku, at: [35.68745, 139.75590], turn: 180, rank: 3, evidence: inferred,
+   shape: {kind: goten, width: 140, depth: 100, height: 11, halls: 5, wall: wood, roof: tiles},
+   phases: [[1607, 1657, whole], [1659, 1863, whole]], built: "early 17th century, rebuilt after fires",
+   text: "The northern part of the palace, where the shōgun's wife, mother and concubines lived with hundreds of women who served them. Men other than the shōgun were kept out. How the halls are placed here is a guess.", wiki: Ōoku}
 - {id: nishinomaru-palace, name: Nishinomaru Palace, at: [35.68250, 139.75280], turn: 110, rank: 3, evidence: inferred,
    shape: {kind: goten, width: 150, depth: 130, height: 12, halls: 5, wall: wood, roof: tiles}, phases: [[1600, 1873, whole]], built: "in the 1590s, rebuilt after fires",
    text: "The palace of the retired shōgun and the heir, where the shōgun moved when the Honmaru burned. The emperor lived here from 1868 until it burned on 5 May 1873.", wiki: Edo_Castle}
@@ -287,9 +296,15 @@
 - {id: wtc, name: World Trade Center Building, at: [35.65530, 139.75580], turn: 90, rank: 3, evidence: standing,
    shape: {kind: block, width: 50, depth: 40, height: 152, style: concrete}, phases: [[1970, 2021, whole]], built: "1970",
    text: "One of Japan's first skyscrapers, and its tallest until 1971. Its demolition, finished in 2023, was the largest ever of a building of its height.", wiki: "World_Trade_Center_(Tokyo)"}
+- {id: kira-house, name: House of Kira Yoshinaka, at: [35.69309, 139.79410], turn: 90, rank: 3, evidence: inferred,
+   shape: {kind: goten, width: 40, depth: 84, height: 9, halls: 3, wall: wood, roof: tiles}, phases: [[1701, 1703, whole]], built: "a retainer's house, given to Kira in September 1701",
+   text: "The shōgun's government moved Kira here from a house near the castle, five months after Asano's attack on him. The forty-seven rōnin broke in before dawn on 31 January 1703 and killed him. The lot measured about 8,400 square metres. A small park on its northern edge keeps its memory. How its halls are placed here is a guess.", wiki: Forty-seven_rōnin}
+- {id: asano-house, name: Upper house of the Asano of Akō, at: [35.66720, 139.77680], turn: 270, rank: 3, evidence: inferred,
+   shape: {kind: goten, width: 70, depth: 80, height: 11, halls: 4, wall: wood, roof: tiles}, phases: [[1660, 1702, whole]], built: "17th century, taken by the government in 1701",
+   text: "The chief house in Edo of the lords of Akō, at Teppōzu on the shore. Asano Naganori's men had to leave it within days of his death in April 1701. Saint Luke's hospital stands on its ground. How its halls are placed here is a guess.", wiki: Asano_Naganori}
 - {id: sengakuji, name: Sengaku-ji, osm: w92648543, turn: 177, rank: 2, evidence: standing,
    shape: {kind: hondo, width: 33, depth: 24, height: 15, eaves: 6, wall: wood, roof: copper}, phases: [[1642, now, whole]], built: "rebuilt here after the fire of 1641",
-   text: "Asano Naganori and the forty-seven rōnin who avenged him in 1702 are buried here.", wiki: Sengaku-ji}
+   text: "Asano Naganori and the rōnin who avenged him in January 1703 are buried here.", wiki: Sengaku-ji}
 
 # Roppongi, Toranomon and Azabudai
 - {id: mori-tower, name: Roppongi Hills Mori Tower, osm: w153924771, turn: 150, rank: 2, evidence: standing,

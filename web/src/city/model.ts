@@ -1532,6 +1532,43 @@ export type Shape =
   | { kind: 'knoll'; width: number; depth: number; height: number; stone?: number }
   | { kind: 'junk'; length: number; height: number; masts?: 1 | 2 | 3; furled?: boolean; count?: number; spread?: number }
   | { kind: 'pans'; width: number; depth: number; across: number; along: number }
+  /**
+   * York (york.ts). `minster`: a church on a cross with a square east end, whose `choir` may be lower than its nave, a square tower or a `spire`
+   * over the `crossing`, west `towers` that high or none, and a `chapter` house north of it. `burned` is the part without a roof. `motte`: a mound
+   * as wide as its foot with a `keep` that is `tall`, of timber, whole of stone on four lobes, its empty shell, or that with a deck. `bar`: a gate
+   * with hanging `turrets`, a `barbican` that reaches so far out and a house of timber at the `back`. `multangular`: a tower of ten sides, of whose
+   * height the uppermost metres were `raised` in the Middle Ages.
+   */
+  | {
+      kind: 'eboracan'; form: 'minster'; width: number; depth: number; height: number; transept: number; crossing: number; towers?: number; spire?: number; chapter?: boolean; choir?: number;
+      burned?: 'nave' | 'choir' | 'transept';
+    }
+  | { kind: 'eboracan'; form: 'motte'; width: number; height: number; keep?: 'timber' | 'stone' | 'shell' | 'deck'; tall?: number }
+  | { kind: 'eboracan'; form: 'bar'; width: number; depth: number; height: number; barbican?: number; turrets?: boolean; back?: boolean }
+  | { kind: 'eboracan'; form: 'multangular'; width: number; height: number; raised?: number }
+  /**
+   * Volubilis (volubilis.ts): the basilica with its long front of eight arches, the arch of Caracalla, the Capitol on its stair, the arcades along the
+   * main street, a town gate between round towers, an olive press built again, rooms around a `yard`, and the burial mound. In a ruin `standing` is the share of the
+   * columns or piers that stand. Above a half the front, the arch or the gate stands too, as restored.
+   */
+  | {
+      kind: 'volubilitan'; form: 'basilica' | 'arch' | 'capitol' | 'arcade' | 'gate' | 'press' | 'yard' | 'mound'; width: number; depth: number; height: number;
+      standing?: number; /** Of the Capitol's podium. */ base?: number; openings?: 1 | 2 | 3; /** How much the ground rises along an arcade, from left to right as one looks out of it. */ slope?: number;
+      /** Whether the pipeline levels the ground under it. */ level?: boolean;
+    }
+  /**
+   * El Tajín (tajin.ts). By its `form`: a `pyramid` or platform in `tiers`, the lowest `rows` of them, or all, with niches so many metres apart, a `stair` that wide on its
+   * front, or on its back too with two `flights`, `divided` by a balustrade or by `blocks` of niches one over the other. On its `summit`, `back` metres behind the middle, stand a `temple`
+   * (width, depth, height) or several `temples` side by side, a `hall` of rooms under concrete in `storeys` behind `piers` or round `columns`, or `battlements` that high. `stones` stand in a
+   * row before it. What was `kept` shows its tiers under the forest too. A `court` for the ball game has an `alley` along its depth, upright or `sloped` walls, and carved `panels`. The
+   * `fret` is a wall of niches on the plan of a stepped fret. A market has `count` stalls. The pole of the `volador` stands in a ring `width` wide.
+   */
+  | {
+      kind: 'tajin'; form: 'pyramid' | 'court' | 'fret' | 'stalls' | 'volador'; width: number; depth: number; height: number; tiers?: number; summit?: [width: number, depth: number];
+      niches?: number; rows?: number; stair?: number; flights?: 1 | 2; divided?: boolean; blocks?: number; back?: number; temple?: [width: number, depth: number, height: number]; temples?: number;
+      hall?: [width: number, depth: number, height: number]; piers?: number; storeys?: 1 | 2; columns?: 1; battlements?: number; stones?: number; kept?: boolean; lift?: number;
+      alley?: number; sloped?: boolean; panels?: number; count?: number; colour?: 'red' | 'blue' | 'white' | 'fret';
+    }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';

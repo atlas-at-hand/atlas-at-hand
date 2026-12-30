@@ -1,0 +1,163 @@
+id: schleswig-war-1410
+name: War over Schleswig (1410–1435)
+start: "1410"
+end: "1435"
+tier: B
+summary: A long war between the kings of the Kalmar Union and the counts of Holstein over the duchy of Schleswig, the land between Denmark and Germany. Queen Margaret was close to winning it by loans, pledges and pressure when she died at Flensburg in 1412. Her heir, Eric of Pomerania, fought on for more than twenty years, drew the Hanseatic towns into the war against him, and lost nearly all of the duchy. The taxes for the war helped to drive the Swedes to revolt.
+countries: [dk, de]
+sides:
+  - id: dk
+    name: Denmark and the Kalmar Union
+    polities: [denmark-norway, sweden]
+    ink: red
+    moves: Union moves
+    success: Success for the union
+  - id: hol
+    name: Holstein and the Hanseatic towns
+    polities: [danish-duchies]
+    ink: teal
+    moves: Holstein and Hanseatic moves
+    success: Success for Holstein and the Hanseatic towns
+notes:
+  - The map shows Schleswig as a Danish duchy throughout. The counts of Holstein held it as a fief of the Danish crown. The war was about whether they could keep it. Which castle was in whose hands changed often, and the map does not show that.
+  - The sources read for this entry are encyclopedias and the Swedish biography of Margaret. The Swedish rhymed chronicle gives the war of 1410 a few lines.
+sources:
+  - title: "Erik Lönnroth, Margareta, in Svenskt biografiskt lexikon"
+    url: https://sok.riksarkivet.se/sbl/artikel/9097
+  - title: "Aksel E. Christensen, Margrete 1., in Dansk Biografisk Leksikon"
+    url: https://biografiskleksikon.lex.dk/Margrete_1.
+  - title: "Anders Bøgh, Vivian Etting and Stefan Pajung, Margrete 1., 1353-1412 (danmarkshistorien.lex.dk)"
+    url: https://danmarkshistorien.lex.dk/Margrete_1.,_1353-1412
+  - title: Erik 7. af Pommern (Danish Wikipedia)
+    url: https://da.wikipedia.org/wiki/Erik_7._af_Pommern
+  - title: Gerhard VI. (Holstein-Rendsburg) (German Wikipedia)
+    url: https://de.wikipedia.org/wiki/Gerhard_VI._(Holstein-Rendsburg)
+  - title: Flensburg (German Wikipedia)
+    url: https://de.wikipedia.org/wiki/Flensburg
+  - title: Duborg Slot (Danish Wikipedia)
+    url: https://da.wikipedia.org/wiki/Duborg_Slot
+  - title: Dano-Hanseatic War, 1426–1435 (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Dano-Hanseatic_War_(1426%E2%80%931435)
+  - title: Bombardment of Copenhagen, 1428 (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Bombardment_of_Copenhagen_(1428)
+  - title: Abraham Brodersson (Swedish Wikipedia)
+    url: https://sv.wikipedia.org/wiki/Abraham_Brodersson
+steps:
+  - title: The queen’s last war
+    date: 1410–1412
+    when: "1410"
+    borders: "1412"
+    countries: [dk, de, se]
+    commanders: [margaret-i-of-denmark]
+    view: { center: [10.0, 55.0], size: [300, 280] }
+    body:
+      - In 1386 Margaret had needed peace in the south, so she let Count Gerhard VI of Holstein have the duchy of Schleswig. In 1404 he marched into Dithmarschen, a marshland of free farmers. The farmers trapped his knights and killed him. His sons were small and his widow Elisabeth was short of money. Margaret lent it, and took castles and districts as pledges. King Eric became the children’s guardian.
+      - Gerhard’s brother Henry saw what was coming, and in 1410 it came to war. Fortune went back and forth, with truces in between. During one of them King Eric had his own commander beheaded, the rich Swedish knight Abraham Brodersson. The charge was that he had raped a young woman at Sønderborg. He had also grown powerful enough to trouble a king.
+      - By a treaty at Kolding in 1411 large parts of the duchy were left in Danish hands, and a castle rose above Flensburg. The Holsteiners occupied the town to have it pulled down. In October 1412 Margaret sailed there to settle the matter, and on 24 October the townspeople swore loyalty to her. Four days later she was dead.
+    facts:
+      - [Started by, "Pledges in Schleswig that Margaret would not give back"]
+      - [Flensburg’s oath, "24 October 1412"]
+    markers:
+      - kind: battle
+        side: none
+        name: Dithmarschen
+        date: 4 August 1404
+        text: Farmers of the marshes killed Count Gerhard VI and most of his knights at the Hamme. That opened the door to Margaret.
+        lonlat: [9.08, 54.2]
+        lp: r
+      - kind: event
+        side: dk
+        name: Sønderborg
+        date: "1410"
+        text: The Danes attacked the castle here. Abraham Brodersson was arrested during the truce.
+        lonlat: [9.78, 54.91]
+        lp: r
+      - kind: treaty
+        side: dk
+        name: Kolding
+        date: "1411"
+        text: The treaty left Denmark in possession of much of Schleswig.
+        lonlat: [9.47, 55.49]
+        lp: l
+      - kind: taken
+        side: dk
+        name: Flensburg
+        date: 24 October 1412
+        text: The richest town of the duchy. Margaret died on board her ship in the harbour on 28 October.
+        lonlat: [9.435, 54.79]
+        lp: l
+    arrows:
+      - side: dk
+        label: Margaret, 1412
+        label_at: [10.6, 54.6]
+        via: [[11.13, 55.32], [11.0, 55.05], [10.95, 54.85], [10.75, 54.66], [10.45, 54.7], [10.05, 54.8], [9.75, 54.84], [9.47, 54.82]]
+    areas:
+      - style: contested
+        label: Duchy of Schleswig
+        atoms: [DE-SH~schleswig, DK-83~jut~nschleswig]
+  - title: Eric’s war against Holstein and the Hansa
+    date: 1413–1432
+    when: "1413"
+    borders: "1428"
+    countries: [dk, de, se, "no"]
+    view: { center: [11.6, 55.05], size: [560, 500] }
+    body:
+      - In 1413 a Danish court declared the duchy forfeit, because the counts had made war on their lord. Eric built castles along the border and attacked in 1416. He took the town of Schleswig in 1417 and lost most of what he held elsewhere. By 1422 he had only Flensburg left. The German king Sigismund, his cousin, judged in 1424 that Schleswig belonged to Denmark. The counts did not obey.
+      - The war began again in 1426. Danish mercenaries plundered Flensburg. Count Henry IV was killed before the town in 1427. The Hanseatic towns joined the counts, for Eric had let Dutch ships into the Baltic and wanted a toll from every ship in the Sound. In 1428 they came twice to Copenhagen. Queen Philippa led the defence in April while the king prayed at Sorø. In June they came back and wrecked the fleet in the harbour.
+      - Bergen was plundered in 1428 and 1429, and Bornholm in 1427. In 1431 Flensburg fell to Holstein and the towns, and was plundered again. A truce followed in 1432.
+    facts:
+      - [Ships off Copenhagen, "Up to 260 in April 1428, with 12,000 men"]
+      - [Flensburg, "Taken by the Danes in 1426 and by Holstein in 1431, and plundered both times"]
+    markers:
+      - kind: siege
+        side: hol
+        name: Flensburg
+        date: 1426–1431
+        text: The town changed hands twice in five years.
+        lonlat: [9.435, 54.79]
+        lp: l
+      - kind: taken
+        side: dk
+        name: Schleswig
+        date: "1417"
+        text: Eric took the town that gave the duchy its name, but could not keep it.
+        lonlat: [9.57, 54.515]
+        lp: l
+      - kind: naval
+        side: hol
+        name: Copenhagen
+        date: April and June 1428
+        text: The April attack failed. In June the towns sank ships loaded with stone in the harbour mouth, and only three ships of the fleet came through undamaged.
+        lonlat: [12.6, 55.68]
+        lp: r
+      - kind: event
+        side: hol
+        name: Bornholm
+        date: "1427"
+        text: Hanseatic crews plundered the island.
+        lonlat: [14.9, 55.12]
+        lp: b
+    arrows:
+      - side: hol
+        label: Hanseatic fleet, 1428
+        label_at: [12.9, 54.55]
+        via: [[11.45, 54.05], [12.0, 54.4], [12.75, 54.75], [12.75, 55.15], [12.68, 55.55]]
+      - side: dk
+        label: Eric, 1416–1417
+        label_at: [8.9, 55.2]
+        via: [[9.47, 55.49], [9.35, 55.2], [9.33, 54.9], [9.5, 54.58]]
+    areas:
+      - style: contested
+        label: Duchy of Schleswig
+        atoms: [DE-SH~schleswig, DK-83~jut~nschleswig]
+outcome:
+  title: Holstein keeps Schleswig, and Eric loses his crowns
+  body:
+    - In 1434 the miners and farmers of central Sweden rose against Eric’s bailiffs and taxes. He could not fight two wars. In 1435 he made peace at Vordingborg with Holstein and the Hanseatic towns. Count Adolf VIII kept the duchy of Schleswig. The towns had their privileges confirmed and no longer paid the toll in the Sound, though other ships did.
+    - Denmark and Sweden deposed Eric in 1439, and Norway followed in 1442. Margaret had won ground with money and patience. He had used it up by force. When Adolf died in 1459 without children, the nobles of both lands chose the Danish king, Christian I, as their lord. So Schleswig came back to the king after all, tied to Holstein, and the two were fought over again in the 19th century.
+  facts:
+    - [Result, "Holstein kept Schleswig"]
+    - [Land, "The map shows no change; Schleswig stayed a fief of Denmark in the hands of the counts"]
+    - [Money, "The Hanseatic towns freed from the Sound toll"]
+    - [Killed, "Unknown"]
+    - [Treaties, "Vordingborg, 1435"]
