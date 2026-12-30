@@ -827,3 +827,8 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - The map service has the outlines but no dates. The web interface filters on one term of its list of dates at a time, 50 buildings to a page, and a wider term also returns the buildings of the narrower ones below it.
 - A date can be that of a front, of a core behind it or of a rebuilding. Many outlines are whole blocks or streets, which say nothing of one house.
+
+### openstreetmap-bosnia-herzegovina-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026. Around Sarajevo only 92 of 34,142 buildings carry a `start_date`, so the ground of 1914 in `content/battlefields/sarajevo-1914.yaml` shows today's houses and says so.
+- The old bridges are areas with their names, such as the Latin Bridge (w543582059). The governor's residence, the Konak, has no name, and the quay and the streets have the names of today.
