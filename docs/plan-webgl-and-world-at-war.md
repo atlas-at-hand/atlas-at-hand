@@ -1747,7 +1747,7 @@ York between the Ouse and the Foss, from the farms of 1000 BCE to today in 31 st
 - **Known flaws:** the ground is today's in every age, several metres above the Roman streets. The Rowntree works is one plain block. Suburbs from 1860 to today show only houses that still stand.
 - **Shared code:** `levelled` of Edinburgh and `_joined` of London take their limits as arguments, and the readers of OS Terrain 50 and of the Council Tax lists take another square and other areas. Their defaults are the ones that Edinburgh and London had, so those two should come out the same. Neither was derived again to compare.
 - **Speed:** on this Linux machine's graphics card, while the map turns over the middle, 60 frames a second at a phone's size (2.8 ms a frame and 1.9 million triangles in 1400, 2.1 ms and 2.2 million in 1900, 2.2 ms and 2.1 million today) and at 1400 by 900 on a sharp screen (3.4 ms and 2.8 million today). It has not been measured on a real phone.
-- **Size:** 8 MB on disk for all dates. Deriving took 4 to 7 minutes on a machine that other jobs kept busy.
+- **Size:** 8 MB on disk for all dates. Deriving takes about 3.5 minutes, and up to 7 on a machine that other jobs keep busy.
 
 ## Not decided here
 
