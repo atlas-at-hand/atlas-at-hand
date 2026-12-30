@@ -189,6 +189,18 @@ Nacional, CC BY 4.0 ign.es, both traced by hand, point by point, and changed.
 Today's coast, lakes and rivers in them are from © OpenStreetMap contributors and stay under the ODbL 1.0
 (https://opendatacommons.org/licenses/odbl/1-0/).
 
+The shores of the Pearl River delta of 5000, 3000, 1000 and 250 BCE and of 1350
+(`shores/pearl-river-delta/`) are traced by a script from figure 6 of Y. Tang and
+others (2023), Holocene Evolution of the Pearl River Delta, Journal of Marine
+Science and Engineering 11, 1986, CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/), and changed: set on the ground,
+simplified, smoothed, without narrow channels, and with other land at Zhuhai and
+Macau. Those of 800 to 1949 begin from the same lines. The shores of the Thermaic
+Gulf (`shores/thermaic-gulf/`) are drawn by hand after texts, and no map was
+traced for them. Today's coast and rivers in both are from © OpenStreetMap
+contributors and stay under the ODbL 1.0
+(https://opendatacommons.org/licenses/odbl/1-0/).
+
 The ground of the other battles (`battlegrounds/`) is the project's own, CC BY-SA
 4.0, drawn after the works that `content/battlefields/` names. Its relief is made
 from Copernicus WorldDEM-30, with the same notice as at Constantinople, changed.
