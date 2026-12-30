@@ -57,8 +57,8 @@ RELIEF = "Copernicus DEM GLO-30, a survey by satellite of 2011 to 2015"
 # What the map can draw: covers of web/src/happenings/field/field.ts, and features of drawField.ts by the shape they need.
 COVERS = {"ploughland", "stubble", "winter-grain", "fallow", "meadow", "pasture", "gardens", "marsh", "heath", "woods", "vineyard", "pond",
           "sand", "bocage", "paddy", "flooded", "camp"}
-AREAS = {"town", "village", "water", "marsh", "woods", "shoal", "square", "block", "building", "castle", "church"}
-LINES = {"road", "track", "river", "stream", "ditch", "wall", "earthwork", "hedge", "fence", "moat", "depth"}
+AREAS = {"town", "village", "water", "marsh", "woods", "shoal", "square", "block", "building", "castle", "church", "burnt"}
+LINES = {"road", "track", "railway", "river", "stream", "ditch", "wall", "earthwork", "hedge", "fence", "moat", "depth"}
 POINTS = {"hill", "cape", "sector", "church", "castle", "windmill", "gate", "strongpoint", "battery", "monument", "island", "beach", "town", "village"}
 # Features of today's map that a file gets only by their number, never by their name.
 MODERN = {"motorway", "motorway_link", "trunk", "trunk_link", "construction", "proposed"}

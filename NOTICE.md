@@ -183,7 +183,11 @@ The ground of the other battles (`battlegrounds/`) is the project's own, CC BY-S
 4.0, drawn after the works that `content/battlefields/` names. Its relief is made
 from Copernicus WorldDEM-30, with the same notice as at Constantinople, changed.
 Its streams, coasts and some other shapes are from © OpenStreetMap contributors
-and stay under the ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/).
+and stay under the ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/). The
+burned ground, the shore and some rivers of Hiroshima in 1945 were traced by a
+script from a map in "The Effects of Atomic Bombs on Hiroshima and Nagasaki" of
+the United States Strategic Bombing Survey (1946), in the public domain, and
+changed: set on today's ground and simplified.
 
 The ground of 15 battles (`battlefields/`) is adapted from the battle sites of
 World at War by Mats Larsson, https://github.com/matsakelarsson/world-at-war, CC

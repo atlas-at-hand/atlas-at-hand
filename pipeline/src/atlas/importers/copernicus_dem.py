@@ -173,7 +173,9 @@ TILES = ("N40_00_E028", "N40_00_E029", "N41_00_E028", "N41_00_E029",  # Istanbul
          "N38_00_W004",  # Las Navas de Tolosa
          "N48_00_E010",  # Blenheim
          "N51_00_E016",  # Leuthen
-         "N42_00_W074", "N43_00_W074")  # Saratoga
+         "N42_00_W074", "N43_00_W074",  # Saratoga
+         "N34_00_E132",  # Hiroshima
+         "N32_00_E129")  # Nagasaki
 _NAMES = [f"Copernicus_DSM_COG_10_{t}_00_DEM" for t in TILES]
 DOWNLOADS = [Download(f"{n}.tif", f"https://copernicus-dem-30m.s3.amazonaws.com/{n}/{n}.tif", None) for n in _NAMES]
 CRS = "EPSG:4326"
