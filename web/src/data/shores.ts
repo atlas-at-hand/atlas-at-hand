@@ -1,11 +1,11 @@
 // The shores of regions through time, from the files that pipeline/src/atlas/derivations/shores.py describes.
 
 import { useMemo } from 'react';
-import type { ShoreScene } from '../gl/map';
+import type { ShoreScene } from '../gl/shoreImages';
 import type { RoadScene } from '../gl/roadLayer';
 import type { RoadIndex } from '../roads/roads';
 import { type Catalogue, dataUrl, type VectorSet } from './catalogue';
-import { useFile } from './files';
+import { useFiles } from './files';
 import { loadImage } from '../gl/device';
 
 export interface ShoreIndex {
@@ -21,8 +21,8 @@ export interface ShoreIndex {
 
 export const isShores = ({ source_id }: Pick<VectorSet, 'source_id'>): boolean => source_id === 'shores';
 
-/** The release's set of shores. There is one region so far, and the map can draw one. */
-export const shoresOf = (catalogue: Catalogue | null): VectorSet | null => catalogue?.vectors?.find(isShores) ?? null;
+/** The release's regions with shores of their own. */
+export const shoresOf = (catalogue: Catalogue | null): VectorSet[] => catalogue?.vectors?.filter(isShores) ?? [];
 
 /** The frames around a year, and how far it lies from the first to the second. */
 export function framesAt(frames: ShoreIndex['frames'], year: number): { before: string; after: string; turn: number } | null {
@@ -40,27 +40,32 @@ export interface Shores {
   rivers: RoadIndex | null;
 }
 
-/** The shores of a release, once loaded. */
-export function useShores(release: string, catalogue: Catalogue | null, onError: (error: unknown) => void): { shores: Shores | null; loading: boolean } {
-  const set = shoresOf(catalogue);
-  const index = useFile<ShoreIndex>(set && dataUrl(release, set.index), onError);
-  const rivers = useFile<RoadIndex>(index && dataUrl(release, index.rivers), onError);
-  return useMemo(() => ({ shores: set && index && { set, index, rivers }, loading: set !== null && rivers === null }), [set, index, rivers]);
+/** The regions of a release with shores of their own, each once loaded. */
+export function useShores(release: string, catalogue: Catalogue | null, onError: (error: unknown) => void): { shores: Shores[]; loading: boolean } {
+  const sets = useMemo(() => shoresOf(catalogue), [catalogue]);
+  const indexes = useFiles<ShoreIndex>(sets.map((set) => dataUrl(release, set.index)), onError);
+  const rivers = useFiles<RoadIndex>(indexes.map((index) => index && dataUrl(release, index.rivers)), onError);
+  // The list stays the same one until another file has loaded.
+  const loaded = [...indexes, ...rivers].filter((file) => file !== null).length;
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  return useMemo(() => ({ shores: sets.flatMap((set, i) => (indexes[i] ? [{ set, index: indexes[i], rivers: rivers[i] ?? null }] : [])), loading: loaded < 2 * sets.length }), [sets, release, loaded]);
 }
 
-export function useShoreScene(release: string, shores: Shores | null, year: number | null): ShoreScene | null {
-  return useMemo(() => {
-    const around = shores && year !== null ? framesAt(shores.index.frames, year) : null;
-    return around && { box: shores!.index.box, before: dataUrl(release, around.before), after: dataUrl(release, around.after), turn: around.turn };
-  }, [release, shores, year]);
+export function useShoreScenes(release: string, shores: readonly Shores[], year: number | null): readonly ShoreScene[] {
+  return useMemo(() => shores.flatMap(({ index }) => {
+    const around = year === null ? null : framesAt(index.frames, year);
+    return around ? [{ box: index.box, before: dataUrl(release, around.before), after: dataUrl(release, around.after), turn: around.turn }] : [];
+  }), [release, shores, year]);
 }
 
 /** The roads of a year with the river arms below them. */
-export function useWithRivers(release: string, shores: Shores | null, year: number | null, shown: boolean, roads: readonly RoadScene[]): readonly RoadScene[] {
+export function useWithRivers(release: string, shores: readonly Shores[], year: number | null, shown: boolean, roads: readonly RoadScene[]): readonly RoadScene[] {
   return useMemo(() => {
-    if (!shores?.rivers || year === null || !shown) return roads;
-    const colour = shores.set.legend[0]?.colour ?? '#3f8fc4';
-    return [{ index: shores.rivers, url: (path: string) => dataUrl(release, path), year, colour, routes: false, water: true, focus: null }, ...roads];
+    if (year === null || !shown) return roads;
+    const arms = shores.flatMap(({ set, rivers }) => (rivers
+      ? [{ index: rivers, url: (path: string) => dataUrl(release, path), year, colour: set.legend[0]?.colour ?? '#3f8fc4', routes: false, water: true, focus: null }]
+      : []));
+    return arms.length > 0 ? [...arms, ...roads] : roads;
   }, [release, shores, year, shown, roads]);
 }
 

@@ -1,9 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { framesAt, holds, shored } from './shores';
+import type { Catalogue } from './catalogue';
+import { framesAt, holds, shored, shoresOf } from './shores';
 
 const FRAMES = [-19999, -7999, 1000].map((year) => ({ year, path: String(year) }));
 
 describe('shores', () => {
+  it('are those of every region in the release', () => {
+    const vectors = [['shores-a', 'shores'], ['roads', 'itiner-e-2026'], ['shores-b', 'shores']].map(([id, source_id]) => ({ id, source_id }));
+    expect(shoresOf({ vectors } as unknown as Catalogue).map(({ id }) => id)).toEqual(['shores-a', 'shores-b']);
+    expect(shoresOf(null)).toEqual([]);
+  });
+
   it('lie between the frames around a year', () => {
     expect(framesAt(FRAMES, -30000)).toEqual({ before: '-19999', after: '-19999', turn: 0 });
     expect(framesAt(FRAMES, -13999)).toEqual({ before: '-19999', after: '-7999', turn: 0.5 });
