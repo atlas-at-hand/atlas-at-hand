@@ -1,0 +1,689 @@
+id: las-navas-de-tolosa-1212
+name: "Battle of Las Navas de Tolosa"
+kind: battle
+summary: >-
+  Three Christian kings of Spain march south with a crusade against the Almohad caliph, who rules Morocco and the Muslim half of the peninsula. He closes the mountain pass before them. A local man shows them another way, and two days later the caliph's army is destroyed.
+checked: true
+war: reconquista
+step: 8
+start: "1212-07-13T06:00"
+end: "1212-07-23T20:00"
+view: { center: [-3.56, 38.362], size_km: [9.5, 8] }
+sides:
+  - { id: kings, name: "Castile, Aragon and Navarre", ink: red }
+  - { id: almohads, name: "Almohad caliphate", ink: green }
+  - { id: towns, name: "People of Baeza and Úbeda", ink: slate }
+units:
+  - id: vanguard
+    side: kings
+    name: "Vanguard under Diego López"
+    short: "Vanguard"
+    type: cavalry
+    commander: diego
+    track:
+      - { t: "1212-07-13T06:00", at: [-3.5475, 38.401], state: formed, frontage_m: 250, depth_m: 120 }
+      - { t: "1212-07-13T17:30", at: [-3.5475, 38.401], state: moving, frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-13T17:55", at: [-3.56, 38.4085], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-13T18:20", at: [-3.571, 38.4105], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-13T18:45", at: [-3.5805, 38.4045], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-13T19:05", at: [-3.583, 38.397], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-13T19:25", at: [-3.5858, 38.3905], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-13T19:45", at: [-3.583, 38.3825], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-13T20:15", at: [-3.5768, 38.3712], state: formed, frontage_m: 250, depth_m: 120 }
+      - { t: "1212-07-14T10:20", at: [-3.5768, 38.3712], state: engaged, facing: 150, frontage_m: 350, depth_m: 120, note: "Muslim horsemen come up to stop the camp being pitched. After a long fight they are driven off (Rodrigo)." }
+      - { t: "1212-07-14T12:00", at: [-3.5768, 38.3712], state: formed, facing: 150, frontage_m: 250, depth_m: 120 }
+      - { t: "1212-07-16T06:00", at: [-3.5768, 38.3712], state: moving, facing: 150, frontage_m: 250, depth_m: 120 }
+      - { t: "1212-07-16T07:15", at: [-3.57185, 38.36371], state: formed, facing: 150, frontage_m: 900, depth_m: 180 }
+      - { t: "1212-07-16T08:20", at: [-3.57185, 38.36371], state: moving, facing: 150, frontage_m: 900, depth_m: 180, note: "At about the third hour of the day, between eight and nine, they charge (Arnaud Amalric)." }
+      - { t: "1212-07-16T08:45", at: [-3.56813, 38.35863], state: engaged, facing: 150, frontage_m: 900, depth_m: 180 }
+      - { t: "1212-07-16T09:10", at: [-3.56612, 38.3559], facing: 150, frontage_m: 900, depth_m: 180, note: "They come over the ridge and down into the valley behind it (Arnaud Amalric)." }
+      - { t: "1212-07-16T09:50", at: [-3.56497, 38.35433], facing: 150, frontage_m: 900, depth_m: 180 }
+      - { t: "1212-07-16T10:20", at: [-3.56354, 38.35238], facing: 150, frontage_m: 900, depth_m: 180 }
+      - { t: "1212-07-16T10:45", at: [-3.56343, 38.35223], facing: 150, frontage_m: 900, depth_m: 180, note: "The Almohads hold their ground, and the climb has tired the horses (Rodrigo)." }
+      - { t: "1212-07-16T11:30", at: [-3.56526, 38.35472], facing: 150, frontage_m: 900, depth_m: 180 }
+      - { t: "1212-07-16T12:30", at: [-3.5644, 38.35355], facing: 150, frontage_m: 900, depth_m: 180 }
+      - { t: "1212-07-16T13:00", at: [-3.56154, 38.34965], facing: 150, frontage_m: 900, depth_m: 180 }
+      - { t: "1212-07-16T13:25", at: [-3.56039, 38.34809], facing: 150, frontage_m: 900, depth_m: 180 }
+      - { t: "1212-07-16T13:50", at: [-3.55781, 38.34457], state: moving, facing: 150, frontage_m: 600, depth_m: 180 }
+      - { t: "1212-07-16T16:30", at: [-3.527, 38.292], facing: 150, frontage_m: 900, depth_m: 180 }
+      - { t: "1212-07-16T18:30", at: [-3.522, 38.285], facing: 150, frontage_m: 900, depth_m: 180 }
+      - { t: "1212-07-16T20:30", at: [-3.552, 38.34], state: formed, facing: 180, frontage_m: 300, depth_m: 140 }
+      - { t: "1212-07-18T06:00", at: [-3.552, 38.34], state: moving, facing: 180, frontage_m: 80, depth_m: 300 }
+      - { t: "1212-07-18T10:00", at: [-3.53073, 38.285], frontage_m: 80, depth_m: 300 }
+      - { t: "1212-07-18T14:00", at: [-3.5226, 38.21061], state: formed, facing: 180, frontage_m: 300, depth_m: 140 }
+      - { t: "1212-07-20T05:00", at: [-3.5226, 38.21061], state: moving, facing: 180, frontage_m: 80, depth_m: 300 }
+      - { t: "1212-07-20T11:00", at: [-3.50573, 38.1], frontage_m: 80, depth_m: 300 }
+      - { t: "1212-07-20T16:00", at: [-3.49417, 38.00612], state: formed, facing: 180, frontage_m: 300, depth_m: 140 }
+      - { t: "1212-07-21T06:00", at: [-3.49417, 38.00612], state: moving, facing: 180, frontage_m: 300, depth_m: 140 }
+      - { t: "1212-07-21T11:00", at: [-3.393, 38.023], state: formed, facing: 120, frontage_m: 400, depth_m: 150 }
+      - { t: "1212-07-23T06:00", at: [-3.393, 38.023], state: engaged, facing: 120, frontage_m: 400, depth_m: 150 }
+      - { t: "1212-07-23T14:00", at: [-3.393, 38.023], state: formed, facing: 120, frontage_m: 400, depth_m: 150 }
+      - { t: "1212-07-23T20:00", at: [-3.393, 38.023], facing: 120, frontage_m: 400, depth_m: 150 }
+  - id: orders
+    side: kings
+    name: "Second line, with the military orders"
+    short: "Orders"
+    type: cavalry
+    track:
+      - { t: "1212-07-13T06:00", at: [-3.552, 38.403], state: formed, frontage_m: 250, depth_m: 120 }
+      - { t: "1212-07-14T05:20", at: [-3.552, 38.403], state: moving, frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T05:45", at: [-3.56, 38.4085], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T06:10", at: [-3.571, 38.4105], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T06:35", at: [-3.5805, 38.4045], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T06:55", at: [-3.583, 38.397], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T07:15", at: [-3.5858, 38.3905], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T07:35", at: [-3.583, 38.3825], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T08:05", at: [-3.5785, 38.3733], state: formed, frontage_m: 250, depth_m: 120 }
+      - { t: "1212-07-16T06:00", at: [-3.5785, 38.3733], state: moving, facing: 150, frontage_m: 250, depth_m: 120 }
+      - { t: "1212-07-16T07:15", at: [-3.5734, 38.36581], state: formed, facing: 150, frontage_m: 800, depth_m: 160 }
+      - { t: "1212-07-16T08:30", at: [-3.5734, 38.36581], state: moving, facing: 150, frontage_m: 800, depth_m: 160 }
+      - { t: "1212-07-16T09:30", at: [-3.56755, 38.35785], facing: 150, frontage_m: 800, depth_m: 160 }
+      - { t: "1212-07-16T10:30", at: [-3.56515, 38.35457], state: engaged, facing: 150, frontage_m: 800, depth_m: 160, note: "They have come up to the first line, and the two are mixed together (Rodrigo)." }
+      - { t: "1212-07-16T11:30", at: [-3.56669, 38.35668], facing: 150, frontage_m: 800, depth_m: 160 }
+      - { t: "1212-07-16T12:30", at: [-3.56583, 38.35551], facing: 150, frontage_m: 800, depth_m: 160 }
+      - { t: "1212-07-16T13:00", at: [-3.56616, 38.34963], facing: 150, frontage_m: 800, depth_m: 160 }
+      - { t: "1212-07-16T13:25", at: [-3.56543, 38.34684], facing: 150, frontage_m: 800, depth_m: 160 }
+      - { t: "1212-07-16T13:50", at: [-3.56335, 38.3431], state: moving, facing: 150, frontage_m: 800, depth_m: 160 }
+      - { t: "1212-07-16T16:30", at: [-3.54, 38.297], facing: 150, frontage_m: 800, depth_m: 160 }
+      - { t: "1212-07-16T18:30", at: [-3.537, 38.29], facing: 150, frontage_m: 800, depth_m: 160 }
+      - { t: "1212-07-16T20:30", at: [-3.5545, 38.3425], state: formed, facing: 180, frontage_m: 300, depth_m: 140 }
+      - { t: "1212-07-18T06:00", at: [-3.5545, 38.3425], state: moving, facing: 180, frontage_m: 80, depth_m: 300 }
+      - { t: "1212-07-18T10:00", at: [-3.52729, 38.285], frontage_m: 80, depth_m: 300 }
+      - { t: "1212-07-18T14:00", at: [-3.51504, 38.21061], state: formed, facing: 180, frontage_m: 300, depth_m: 140 }
+      - { t: "1212-07-20T05:00", at: [-3.51504, 38.21061], state: moving, facing: 180, frontage_m: 80, depth_m: 300 }
+      - { t: "1212-07-20T11:00", at: [-3.50229, 38.1], frontage_m: 80, depth_m: 300 }
+      - { t: "1212-07-20T16:00", at: [-3.48867, 38.00612], state: formed, facing: 180, frontage_m: 300, depth_m: 140 }
+      - { t: "1212-07-21T06:00", at: [-3.48867, 38.00612], state: moving, facing: 180, frontage_m: 300, depth_m: 140 }
+      - { t: "1212-07-21T11:00", at: [-3.396, 38.017], state: formed, facing: 120, frontage_m: 400, depth_m: 150 }
+      - { t: "1212-07-23T06:00", at: [-3.396, 38.017], state: engaged, facing: 120, frontage_m: 400, depth_m: 150 }
+      - { t: "1212-07-23T14:00", at: [-3.396, 38.017], state: formed, facing: 120, frontage_m: 400, depth_m: 150 }
+      - { t: "1212-07-23T20:00", at: [-3.396, 38.017], facing: 120, frontage_m: 400, depth_m: 150 }
+  - id: townsmen
+    side: kings
+    name: "Militias of the Castilian towns"
+    short: "Militias"
+    type: infantry
+    track:
+      - { t: "1212-07-13T06:00", at: [-3.545, 38.4025], state: formed, frontage_m: 250, depth_m: 120 }
+      - { t: "1212-07-14T05:40", at: [-3.545, 38.4025], state: moving, frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T06:05", at: [-3.56, 38.4085], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T06:30", at: [-3.571, 38.4105], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T06:55", at: [-3.5805, 38.4045], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T07:15", at: [-3.583, 38.397], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T07:35", at: [-3.5858, 38.3905], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T07:55", at: [-3.583, 38.3825], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T08:25", at: [-3.5795, 38.3757], state: formed, frontage_m: 250, depth_m: 120 }
+      - { t: "1212-07-16T06:00", at: [-3.5795, 38.3757], state: moving, facing: 150, frontage_m: 250, depth_m: 120 }
+      - { t: "1212-07-16T07:15", at: [-3.57259, 38.36472], state: formed, facing: 150, frontage_m: 1500, depth_m: 150 }
+      - { t: "1212-07-16T08:30", at: [-3.57259, 38.36472], state: moving, facing: 150, frontage_m: 1500, depth_m: 150 }
+      - { t: "1212-07-16T09:50", at: [-3.56641, 38.35629], state: engaged, facing: 150, frontage_m: 1500, depth_m: 150 }
+      - { t: "1212-07-16T10:50", at: [-3.56583, 38.35551], state: routed, facing: 150, frontage_m: 1500, depth_m: 150, note: "Some of the townsmen run (Rodrigo). Arnaud Amalric calls them \"men of the Sierra\", on horse and on foot." }
+      - { t: "1212-07-16T11:40", at: [-3.56841, 38.35902], state: formed, facing: 150, frontage_m: 1500, depth_m: 150 }
+      - { t: "1212-07-16T12:30", at: [-3.56813, 38.35863], state: moving, facing: 150, frontage_m: 1500, depth_m: 150 }
+      - { t: "1212-07-16T13:20", at: [-3.5624, 38.35082], state: engaged, facing: 150, frontage_m: 1500, depth_m: 150 }
+      - { t: "1212-07-16T14:30", at: [-3.55896, 38.34613], state: formed, facing: 150, frontage_m: 1500, depth_m: 150 }
+      - { t: "1212-07-16T20:30", at: [-3.544, 38.34], state: formed, facing: 180, frontage_m: 300, depth_m: 140 }
+      - { t: "1212-07-18T06:00", at: [-3.544, 38.34], state: moving, facing: 180, frontage_m: 80, depth_m: 300 }
+      - { t: "1212-07-18T10:00", at: [-3.52156, 38.285], frontage_m: 80, depth_m: 300 }
+      - { t: "1212-07-18T14:00", at: [-3.50244, 38.21061], state: formed, facing: 180, frontage_m: 300, depth_m: 140 }
+      - { t: "1212-07-20T05:00", at: [-3.50244, 38.21061], state: moving, facing: 180, frontage_m: 80, depth_m: 300 }
+      - { t: "1212-07-20T11:00", at: [-3.49656, 38.1], frontage_m: 80, depth_m: 300 }
+      - { t: "1212-07-20T16:00", at: [-3.4795, 38.00612], state: formed, facing: 180, frontage_m: 300, depth_m: 140 }
+      - { t: "1212-07-21T06:00", at: [-3.4795, 38.00612], state: moving, facing: 180, frontage_m: 300, depth_m: 140 }
+      - { t: "1212-07-21T11:00", at: [-3.388, 38.004], state: formed, facing: 120, frontage_m: 400, depth_m: 150 }
+      - { t: "1212-07-23T06:00", at: [-3.388, 38.004], state: engaged, facing: 120, frontage_m: 400, depth_m: 150 }
+      - { t: "1212-07-23T14:00", at: [-3.388, 38.004], state: formed, facing: 120, frontage_m: 400, depth_m: 150 }
+      - { t: "1212-07-23T20:00", at: [-3.388, 38.004], facing: 120, frontage_m: 400, depth_m: 150 }
+  - id: rear
+    side: kings
+    name: "Last line of King Alfonso"
+    short: "Alfonso"
+    type: cavalry
+    commander: alfonso
+    track:
+      - { t: "1212-07-13T06:00", at: [-3.5505, 38.4015], state: formed, frontage_m: 250, depth_m: 120 }
+      - { t: "1212-07-14T05:00", at: [-3.5505, 38.4015], state: moving, frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T05:25", at: [-3.56, 38.4085], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T05:50", at: [-3.571, 38.4105], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T06:15", at: [-3.5805, 38.4045], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T06:35", at: [-3.583, 38.397], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T06:55", at: [-3.5858, 38.3905], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T07:15", at: [-3.583, 38.3825], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T07:45", at: [-3.5815, 38.3782], state: formed, frontage_m: 250, depth_m: 120 }
+      - { t: "1212-07-16T06:10", at: [-3.5815, 38.3782], state: moving, facing: 150, frontage_m: 250, depth_m: 120 }
+      - { t: "1212-07-16T07:15", at: [-3.575, 38.368], state: formed, facing: 150, frontage_m: 700, depth_m: 160 }
+      - { t: "1212-07-16T09:30", at: [-3.575, 38.368], state: moving, facing: 150, frontage_m: 700, depth_m: 160 }
+      - { t: "1212-07-16T10:30", at: [-3.56956, 38.36058], state: formed, facing: 150, frontage_m: 700, depth_m: 160 }
+      - { t: "1212-07-16T12:20", at: [-3.56956, 38.36058], state: moving, facing: 150, frontage_m: 700, depth_m: 160, note: "King Alfonso rides to the front with his last line." }
+      - { t: "1212-07-16T12:50", at: [-3.55971, 38.35256], state: engaged, facing: 150, frontage_m: 700, depth_m: 160 }
+      - { t: "1212-07-16T13:20", at: [-3.56068, 38.34848], facing: 150, frontage_m: 700, depth_m: 160 }
+      - { t: "1212-07-16T13:50", at: [-3.55982, 38.34731], state: formed, facing: 150, frontage_m: 700, depth_m: 160, note: "They stop at the caliph's camp while others go on." }
+      - { t: "1212-07-16T15:30", at: [-3.55982, 38.34731], state: moving, facing: 150, frontage_m: 700, depth_m: 160 }
+      - { t: "1212-07-16T17:00", at: [-3.547, 38.338], state: formed, facing: 150, frontage_m: 700, depth_m: 160 }
+      - { t: "1212-07-16T20:30", at: [-3.5485, 38.3385], state: formed, facing: 180, frontage_m: 300, depth_m: 140 }
+      - { t: "1212-07-18T06:00", at: [-3.5485, 38.3385], state: moving, facing: 180, frontage_m: 80, depth_m: 300 }
+      - { t: "1212-07-18T10:00", at: [-3.525, 38.285], frontage_m: 80, depth_m: 300 }
+      - { t: "1212-07-18T14:00", at: [-3.51, 38.21061], state: formed, facing: 180, frontage_m: 300, depth_m: 140 }
+      - { t: "1212-07-20T05:00", at: [-3.51, 38.21061], state: moving, facing: 180, frontage_m: 80, depth_m: 300 }
+      - { t: "1212-07-20T11:00", at: [-3.5, 38.1], frontage_m: 80, depth_m: 300 }
+      - { t: "1212-07-20T16:00", at: [-3.485, 38.00612], state: formed, facing: 180, frontage_m: 300, depth_m: 140 }
+      - { t: "1212-07-21T06:00", at: [-3.485, 38.00612], state: moving, facing: 180, frontage_m: 300, depth_m: 140 }
+      - { t: "1212-07-21T11:00", at: [-3.399, 38.011], state: formed, facing: 120, frontage_m: 400, depth_m: 150 }
+      - { t: "1212-07-23T06:00", at: [-3.399, 38.011], state: engaged, facing: 120, frontage_m: 400, depth_m: 150 }
+      - { t: "1212-07-23T14:00", at: [-3.399, 38.011], state: formed, facing: 120, frontage_m: 400, depth_m: 150 }
+      - { t: "1212-07-23T20:00", at: [-3.399, 38.011], facing: 120, frontage_m: 400, depth_m: 150 }
+  - id: aragon
+    side: kings
+    name: "Army of Aragon"
+    short: "Aragon"
+    type: cavalry
+    commander: peter
+    track:
+      - { t: "1212-07-13T06:00", at: [-3.5435, 38.401], state: formed, frontage_m: 250, depth_m: 120 }
+      - { t: "1212-07-14T05:10", at: [-3.5435, 38.401], state: moving, frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T05:35", at: [-3.56, 38.4085], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T06:00", at: [-3.571, 38.4105], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T06:25", at: [-3.5805, 38.4045], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T06:45", at: [-3.583, 38.397], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T07:05", at: [-3.5858, 38.3905], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T07:25", at: [-3.583, 38.3825], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T07:55", at: [-3.5805, 38.3762], state: formed, frontage_m: 250, depth_m: 120 }
+      - { t: "1212-07-16T06:00", at: [-3.5805, 38.3762], state: moving, facing: 150, frontage_m: 250, depth_m: 120 }
+      - { t: "1212-07-16T07:15", at: [-3.56101, 38.36967], state: formed, facing: 150, frontage_m: 800, depth_m: 220 }
+      - { t: "1212-07-16T08:20", at: [-3.56101, 38.36967], state: moving, facing: 150, frontage_m: 800, depth_m: 220 }
+      - { t: "1212-07-16T09:10", at: [-3.5582, 38.36314], state: engaged, facing: 150, frontage_m: 800, depth_m: 220 }
+      - { t: "1212-07-16T10:30", at: [-3.55477, 38.35845], facing: 150, frontage_m: 800, depth_m: 220 }
+      - { t: "1212-07-16T11:30", at: [-3.55563, 38.35962], facing: 150, frontage_m: 800, depth_m: 220 }
+      - { t: "1212-07-16T12:30", at: [-3.55505, 38.35884], facing: 150, frontage_m: 800, depth_m: 220 }
+      - { t: "1212-07-16T13:20", at: [-3.5548, 38.35219], facing: 150, frontage_m: 800, depth_m: 220 }
+      - { t: "1212-07-16T13:50", at: [-3.55144, 38.34851], state: moving, facing: 150, frontage_m: 800, depth_m: 220 }
+      - { t: "1212-07-16T16:30", at: [-3.514, 38.297], facing: 150, frontage_m: 800, depth_m: 220 }
+      - { t: "1212-07-16T18:30", at: [-3.512, 38.29], facing: 150, frontage_m: 800, depth_m: 220 }
+      - { t: "1212-07-16T20:30", at: [-3.5455, 38.3435], state: formed, facing: 180, frontage_m: 300, depth_m: 140 }
+      - { t: "1212-07-18T06:00", at: [-3.5455, 38.3435], state: moving, facing: 180, frontage_m: 80, depth_m: 300 }
+      - { t: "1212-07-18T10:00", at: [-3.51813, 38.285], frontage_m: 80, depth_m: 300 }
+      - { t: "1212-07-18T14:00", at: [-3.49488, 38.21061], state: formed, facing: 180, frontage_m: 300, depth_m: 140 }
+      - { t: "1212-07-20T05:00", at: [-3.49488, 38.21061], state: moving, facing: 180, frontage_m: 80, depth_m: 300 }
+      - { t: "1212-07-20T11:00", at: [-3.49313, 38.1], frontage_m: 80, depth_m: 300 }
+      - { t: "1212-07-20T16:00", at: [-3.474, 38.00612], state: formed, facing: 180, frontage_m: 300, depth_m: 140 }
+      - { t: "1212-07-21T06:00", at: [-3.474, 38.00612], state: moving, facing: 180, frontage_m: 300, depth_m: 140 }
+      - { t: "1212-07-21T11:00", at: [-3.379, 38.022], state: formed, facing: 120, frontage_m: 400, depth_m: 150 }
+      - { t: "1212-07-23T06:00", at: [-3.379, 38.022], state: engaged, facing: 120, frontage_m: 400, depth_m: 150 }
+      - { t: "1212-07-23T09:00", at: [-3.3752, 38.017], state: engaged, facing: 120, frontage_m: 400, depth_m: 150, note: "Half of a tower that the Aragonese have undermined falls, and they break in (Arnaud Amalric)." }
+      - { t: "1212-07-23T10:00", at: [-3.374, 38.0155], facing: 120, frontage_m: 400, depth_m: 150 }
+      - { t: "1212-07-23T14:00", at: [-3.374, 38.0155], state: formed, facing: 120, frontage_m: 400, depth_m: 150 }
+      - { t: "1212-07-23T20:00", at: [-3.374, 38.0155], facing: 120, frontage_m: 400, depth_m: 150 }
+  - id: navarre
+    side: kings
+    name: "Knights of Navarre, with town militias"
+    short: "Navarre"
+    type: cavalry
+    commander: sancho
+    track:
+      - { t: "1212-07-13T06:00", at: [-3.555, 38.4045], state: formed, frontage_m: 250, depth_m: 120 }
+      - { t: "1212-07-14T05:30", at: [-3.555, 38.4045], state: moving, frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T05:55", at: [-3.56, 38.4085], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T06:20", at: [-3.571, 38.4105], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T06:45", at: [-3.5805, 38.4045], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T07:05", at: [-3.583, 38.397], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T07:25", at: [-3.5858, 38.3905], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T07:45", at: [-3.583, 38.3825], frontage_m: 60, depth_m: 250 }
+      - { t: "1212-07-14T08:15", at: [-3.5822, 38.38], state: formed, frontage_m: 250, depth_m: 120 }
+      - { t: "1212-07-16T06:00", at: [-3.5822, 38.38], state: moving, facing: 150, frontage_m: 250, depth_m: 120 }
+      - { t: "1212-07-16T07:15", at: [-3.58341, 38.36053], state: formed, facing: 150, frontage_m: 700, depth_m: 180 }
+      - { t: "1212-07-16T08:20", at: [-3.58341, 38.36053], state: moving, facing: 150, frontage_m: 700, depth_m: 180 }
+      - { t: "1212-07-16T09:10", at: [-3.57833, 38.35451], state: engaged, facing: 150, frontage_m: 700, depth_m: 180 }
+      - { t: "1212-07-16T10:30", at: [-3.57461, 38.34944], facing: 150, frontage_m: 700, depth_m: 180 }
+      - { t: "1212-07-16T11:30", at: [-3.57547, 38.35061], facing: 150, frontage_m: 700, depth_m: 180 }
+      - { t: "1212-07-16T12:30", at: [-3.5749, 38.34983], facing: 150, frontage_m: 700, depth_m: 180 }
+      - { t: "1212-07-16T13:20", at: [-3.5682, 38.3461], facing: 150, frontage_m: 700, depth_m: 180 }
+      - { t: "1212-07-16T13:50", at: [-3.56632, 38.34175], state: moving, facing: 150, frontage_m: 700, depth_m: 180 }
+      - { t: "1212-07-16T16:30", at: [-3.552, 38.3], facing: 150, frontage_m: 700, depth_m: 180 }
+      - { t: "1212-07-16T18:30", at: [-3.55, 38.294], facing: 150, frontage_m: 700, depth_m: 180 }
+      - { t: "1212-07-16T20:30", at: [-3.5565, 38.3385], state: formed, facing: 180, frontage_m: 300, depth_m: 140 }
+      - { t: "1212-07-18T06:00", at: [-3.5565, 38.3385], state: moving, facing: 180, frontage_m: 80, depth_m: 300 }
+      - { t: "1212-07-18T10:00", at: [-3.51469, 38.285], frontage_m: 80, depth_m: 300 }
+      - { t: "1212-07-18T14:00", at: [-3.48731, 38.21061], state: formed, facing: 180, frontage_m: 300, depth_m: 140 }
+      - { t: "1212-07-20T05:00", at: [-3.48731, 38.21061], state: moving, facing: 180, frontage_m: 80, depth_m: 300 }
+      - { t: "1212-07-20T11:00", at: [-3.48969, 38.1], frontage_m: 80, depth_m: 300 }
+      - { t: "1212-07-20T16:00", at: [-3.4685, 38.00612], state: formed, facing: 180, frontage_m: 300, depth_m: 140 }
+      - { t: "1212-07-21T06:00", at: [-3.4685, 38.00612], state: moving, facing: 180, frontage_m: 300, depth_m: 140 }
+      - { t: "1212-07-21T11:00", at: [-3.383, 37.999], state: formed, facing: 120, frontage_m: 400, depth_m: 150 }
+      - { t: "1212-07-23T06:00", at: [-3.383, 37.999], state: engaged, facing: 120, frontage_m: 400, depth_m: 150 }
+      - { t: "1212-07-23T14:00", at: [-3.383, 37.999], state: formed, facing: 120, frontage_m: 400, depth_m: 150 }
+      - { t: "1212-07-23T20:00", at: [-3.383, 37.999], facing: 120, frontage_m: 400, depth_m: 150 }
+  - id: first-line
+    side: almohads
+    name: "The first line"
+    short: "First line"
+    type: cavalry
+    track:
+      - { t: "1212-07-13T06:00", at: [-3.54319, 38.28449], state: moving, frontage_m: 80, depth_m: 300 }
+      - { t: "1212-07-13T13:00", at: [-3.5535, 38.344], state: formed, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-14T11:00", at: [-3.5535, 38.344], state: moving, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-14T12:00", at: [-3.56755, 38.35785], state: formed, facing: 330, frontage_m: 1300, depth_m: 120 }
+      - { t: "1212-07-14T18:30", at: [-3.56755, 38.35785], state: moving, facing: 330, frontage_m: 1300, depth_m: 120 }
+      - { t: "1212-07-14T19:30", at: [-3.5535, 38.344], state: formed, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-15T05:30", at: [-3.5535, 38.344], state: moving, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-15T06:30", at: [-3.56755, 38.35785], state: formed, facing: 330, frontage_m: 1300, depth_m: 120 }
+      - { t: "1212-07-15T13:00", at: [-3.56755, 38.35785], state: moving, facing: 330, frontage_m: 1300, depth_m: 120 }
+      - { t: "1212-07-15T14:00", at: [-3.5535, 38.344], state: formed, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-16T05:45", at: [-3.5535, 38.344], state: moving, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-16T07:45", at: [-3.56755, 38.35785], state: formed, facing: 330, frontage_m: 1300, depth_m: 120 }
+      - { t: "1212-07-16T08:42", at: [-3.56755, 38.35785], state: routed, facing: 330, frontage_m: 1300, depth_m: 120, note: "The first line runs at the first charge. No dead are found where it stood (Arnaud Amalric)." }
+      - { t: "1212-07-16T09:20", at: [-3.5561, 38.35576], frontage_m: 1300, depth_m: 120 }
+      - { t: "1212-07-16T10:20", at: [-3.538, 38.333], frontage_m: 1300, depth_m: 120 }
+      - { t: "1212-07-16T12:00", at: [-3.52, 38.29], frontage_m: 1300, depth_m: 120 }
+      - { t: "1212-07-16T13:30", at: [-3.505, 38.262], state: gone, facing: 330, frontage_m: 1300, depth_m: 120 }
+  - id: volunteers
+    side: almohads
+    name: "Volunteers for the faith"
+    short: "Volunteers"
+    type: infantry
+    track:
+      - { t: "1212-07-13T06:00", at: [-3.54569, 38.28149], state: moving, frontage_m: 80, depth_m: 300 }
+      - { t: "1212-07-13T13:00", at: [-3.556, 38.341], state: formed, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-14T11:00", at: [-3.556, 38.341], state: moving, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-14T12:00", at: [-3.56515, 38.35457], state: formed, facing: 330, frontage_m: 1300, depth_m: 160 }
+      - { t: "1212-07-14T18:30", at: [-3.56515, 38.35457], state: moving, facing: 330, frontage_m: 1300, depth_m: 160 }
+      - { t: "1212-07-14T19:30", at: [-3.556, 38.341], state: formed, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-15T05:30", at: [-3.556, 38.341], state: moving, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-15T06:30", at: [-3.56515, 38.35457], state: formed, facing: 330, frontage_m: 1300, depth_m: 160 }
+      - { t: "1212-07-15T13:00", at: [-3.56515, 38.35457], state: moving, facing: 330, frontage_m: 1300, depth_m: 160 }
+      - { t: "1212-07-15T14:00", at: [-3.556, 38.341], state: formed, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-16T05:45", at: [-3.556, 38.341], state: moving, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-16T07:45", at: [-3.56515, 38.35457], state: formed, facing: 330, frontage_m: 1300, depth_m: 160 }
+      - { t: "1212-07-16T09:15", at: [-3.56515, 38.35457], state: engaged, facing: 330, frontage_m: 1300, depth_m: 160, note: "The volunteers, who have come unpaid for the sake of their faith, are attacked." }
+      - { t: "1212-07-16T10:10", at: [-3.56469, 38.35394], state: destroyed, facing: 330, frontage_m: 1300, depth_m: 160, note: "The volunteers are killed \"to the last man\" (Rawd al-Qirtas)." }
+  - id: andalusians
+    side: almohads
+    name: "Troops of al-Andalus"
+    short: "al-Andalus"
+    type: cavalry
+    track:
+      - { t: "1212-07-13T06:00", at: [-3.53669, 38.28549], state: moving, frontage_m: 80, depth_m: 300 }
+      - { t: "1212-07-13T13:00", at: [-3.547, 38.345], state: formed, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-14T11:00", at: [-3.547, 38.345], state: moving, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-14T12:00", at: [-3.54845, 38.35976], state: formed, facing: 330, frontage_m: 600, depth_m: 140 }
+      - { t: "1212-07-14T18:30", at: [-3.54845, 38.35976], state: moving, facing: 330, frontage_m: 600, depth_m: 140 }
+      - { t: "1212-07-14T19:30", at: [-3.547, 38.345], state: formed, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-15T05:30", at: [-3.547, 38.345], state: moving, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-15T06:30", at: [-3.54845, 38.35976], state: formed, facing: 330, frontage_m: 600, depth_m: 140 }
+      - { t: "1212-07-15T13:00", at: [-3.54845, 38.35976], state: moving, facing: 330, frontage_m: 600, depth_m: 140 }
+      - { t: "1212-07-15T14:00", at: [-3.547, 38.345], state: formed, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-16T05:45", at: [-3.547, 38.345], state: moving, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-16T07:45", at: [-3.54845, 38.35976], state: formed, facing: 330, frontage_m: 600, depth_m: 140 }
+      - { t: "1212-07-16T10:25", at: [-3.54845, 38.35976], state: routed, facing: 330, frontage_m: 600, depth_m: 140, note: "The commanders of al-Andalus ride off with all their men (Rawd al-Qirtas)." }
+      - { t: "1212-07-16T11:30", at: [-3.53, 38.335], frontage_m: 600, depth_m: 140 }
+      - { t: "1212-07-16T13:00", at: [-3.512, 38.29], frontage_m: 600, depth_m: 140 }
+      - { t: "1212-07-16T14:00", at: [-3.5, 38.262], state: gone, facing: 330, frontage_m: 600, depth_m: 140 }
+  - id: almohad-horse
+    side: almohads
+    name: "Almohad horsemen"
+    short: "Almohads"
+    type: cavalry
+    track:
+      - { t: "1212-07-13T06:00", at: [-3.54019, 38.28649], state: moving, frontage_m: 80, depth_m: 300 }
+      - { t: "1212-07-13T13:00", at: [-3.5505, 38.346], state: formed, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-14T11:00", at: [-3.5505, 38.346], state: moving, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-14T12:00", at: [-3.5624, 38.35082], state: formed, facing: 330, frontage_m: 1500, depth_m: 220 }
+      - { t: "1212-07-14T18:30", at: [-3.5624, 38.35082], state: moving, facing: 330, frontage_m: 1500, depth_m: 220 }
+      - { t: "1212-07-14T19:30", at: [-3.5505, 38.346], state: formed, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-15T05:30", at: [-3.5505, 38.346], state: moving, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-15T06:30", at: [-3.5624, 38.35082], state: formed, facing: 330, frontage_m: 1500, depth_m: 220 }
+      - { t: "1212-07-15T13:00", at: [-3.5624, 38.35082], state: moving, facing: 330, frontage_m: 1500, depth_m: 220 }
+      - { t: "1212-07-15T14:00", at: [-3.5505, 38.346], state: formed, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-16T05:45", at: [-3.5505, 38.346], state: moving, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-16T07:45", at: [-3.5624, 38.35082], state: formed, facing: 330, frontage_m: 1500, depth_m: 220 }
+      - { t: "1212-07-16T10:10", at: [-3.5624, 38.35082], state: engaged, facing: 330, frontage_m: 1500, depth_m: 220 }
+      - { t: "1212-07-16T10:50", at: [-3.56286, 38.35144], facing: 330, frontage_m: 1500, depth_m: 220, note: "With their drums beating they push the Christians back (Arnaud Amalric)." }
+      - { t: "1212-07-16T11:30", at: [-3.56423, 38.35332], facing: 330, frontage_m: 1500, depth_m: 220 }
+      - { t: "1212-07-16T12:35", at: [-3.56326, 38.35199], facing: 330, frontage_m: 1500, depth_m: 220 }
+      - { t: "1212-07-16T13:00", at: [-3.56125, 38.34926], facing: 330, frontage_m: 1500, depth_m: 220 }
+      - { t: "1212-07-16T13:12", at: [-3.55869, 38.34938], state: routed, facing: 330, frontage_m: 1500, depth_m: 220 }
+      - { t: "1212-07-16T16:20", at: [-3.505, 38.262], frontage_m: 1500, depth_m: 220 }
+      - { t: "1212-07-16T19:30", at: [-3.5, 38.215], state: gone, facing: 330, frontage_m: 1500, depth_m: 220 }
+  - id: arabs-west
+    side: almohads
+    name: "Arab horsemen"
+    short: "Arabs"
+    type: cavalry
+    track:
+      - { t: "1212-07-13T06:00", at: [-3.54969, 38.27849], state: moving, frontage_m: 80, depth_m: 300 }
+      - { t: "1212-07-13T13:00", at: [-3.56, 38.338], state: formed, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-14T11:00", at: [-3.56, 38.338], state: moving, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-14T12:00", at: [-3.58234, 38.34644], state: formed, facing: 330, frontage_m: 500, depth_m: 120 }
+      - { t: "1212-07-14T18:30", at: [-3.58234, 38.34644], state: moving, facing: 330, frontage_m: 500, depth_m: 120 }
+      - { t: "1212-07-14T19:30", at: [-3.56, 38.338], state: formed, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-15T05:30", at: [-3.56, 38.338], state: moving, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-15T06:30", at: [-3.58234, 38.34644], state: formed, facing: 330, frontage_m: 500, depth_m: 120 }
+      - { t: "1212-07-15T13:00", at: [-3.58234, 38.34644], state: moving, facing: 330, frontage_m: 500, depth_m: 120 }
+      - { t: "1212-07-15T14:00", at: [-3.56, 38.338], state: formed, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-16T05:45", at: [-3.56, 38.338], state: moving, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-16T07:45", at: [-3.58234, 38.34644], state: formed, facing: 330, frontage_m: 500, depth_m: 120 }
+      - { t: "1212-07-16T09:00", at: [-3.58234, 38.34644], state: moving, facing: 330, frontage_m: 500, depth_m: 120 }
+      - { t: "1212-07-16T09:40", at: [-3.57885, 38.34439], state: engaged, facing: 330, frontage_m: 500, depth_m: 120 }
+      - { t: "1212-07-16T12:50", at: [-3.57806, 38.34422], facing: 330, frontage_m: 500, depth_m: 120 }
+      - { t: "1212-07-16T13:12", at: [-3.57358, 38.34262], state: routed, facing: 330, frontage_m: 500, depth_m: 120 }
+      - { t: "1212-07-16T15:00", at: [-3.556, 38.308], frontage_m: 500, depth_m: 120 }
+      - { t: "1212-07-16T18:00", at: [-3.545, 38.262], state: gone, facing: 330, frontage_m: 500, depth_m: 120 }
+  - id: arabs-east
+    side: almohads
+    name: "Arab horsemen"
+    short: "Arabs"
+    type: cavalry
+    track:
+      - { t: "1212-07-13T06:00", at: [-3.53369, 38.28099], state: moving, frontage_m: 80, depth_m: 300 }
+      - { t: "1212-07-13T13:00", at: [-3.544, 38.3405], state: formed, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-14T11:00", at: [-3.544, 38.3405], state: moving, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-14T12:00", at: [-3.54784, 38.36524], state: formed, facing: 330, frontage_m: 500, depth_m: 120 }
+      - { t: "1212-07-14T18:30", at: [-3.54784, 38.36524], state: moving, facing: 330, frontage_m: 500, depth_m: 120 }
+      - { t: "1212-07-14T19:30", at: [-3.544, 38.3405], state: formed, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-15T05:30", at: [-3.544, 38.3405], state: moving, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-15T06:30", at: [-3.54784, 38.36524], state: formed, facing: 330, frontage_m: 500, depth_m: 120 }
+      - { t: "1212-07-15T13:00", at: [-3.54784, 38.36524], state: moving, facing: 330, frontage_m: 500, depth_m: 120 }
+      - { t: "1212-07-15T14:00", at: [-3.544, 38.3405], state: formed, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-16T05:45", at: [-3.544, 38.3405], state: moving, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-16T07:45", at: [-3.54784, 38.36524], state: formed, facing: 330, frontage_m: 500, depth_m: 120 }
+      - { t: "1212-07-16T09:00", at: [-3.54784, 38.36524], state: moving, facing: 330, frontage_m: 500, depth_m: 120, note: "The Arab horsemen do not hold a line. They ride away and come back (Rodrigo)." }
+      - { t: "1212-07-16T09:40", at: [-3.5437, 38.3614], state: engaged, facing: 330, frontage_m: 500, depth_m: 120 }
+      - { t: "1212-07-16T12:50", at: [-3.54312, 38.36062], facing: 330, frontage_m: 500, depth_m: 120 }
+      - { t: "1212-07-16T13:12", at: [-3.54041, 38.35873], state: routed, facing: 330, frontage_m: 500, depth_m: 120 }
+      - { t: "1212-07-16T15:00", at: [-3.515, 38.315], frontage_m: 500, depth_m: 120 }
+      - { t: "1212-07-16T18:00", at: [-3.495, 38.262], state: gone, facing: 330, frontage_m: 500, depth_m: 120 }
+  - id: guard
+    side: almohads
+    name: "The caliph's guard"
+    short: "Guard"
+    type: infantry
+    commander: nasir
+    track:
+      - { t: "1212-07-13T06:00", at: [-3.54019, 38.28249], state: moving, frontage_m: 80, depth_m: 300 }
+      - { t: "1212-07-13T13:00", at: [-3.5505, 38.342], state: formed, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-14T11:00", at: [-3.5505, 38.342], state: moving, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-14T12:00", at: [-3.55976, 38.34723], state: formed, facing: 330, frontage_m: 320, depth_m: 260 }
+      - { t: "1212-07-14T18:30", at: [-3.55976, 38.34723], state: moving, facing: 330, frontage_m: 320, depth_m: 260 }
+      - { t: "1212-07-14T19:30", at: [-3.5505, 38.342], state: formed, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-15T05:30", at: [-3.5505, 38.342], state: moving, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-15T06:30", at: [-3.55976, 38.34723], state: formed, facing: 330, frontage_m: 320, depth_m: 260 }
+      - { t: "1212-07-15T13:00", at: [-3.55976, 38.34723], state: moving, facing: 330, frontage_m: 320, depth_m: 260 }
+      - { t: "1212-07-15T14:00", at: [-3.5505, 38.342], state: formed, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-16T05:45", at: [-3.5505, 38.342], state: moving, facing: 330, frontage_m: 300, depth_m: 150 }
+      - { t: "1212-07-16T07:45", at: [-3.55976, 38.34723], state: formed, facing: 330, frontage_m: 320, depth_m: 260 }
+      - { t: "1212-07-16T13:00", at: [-3.55976, 38.34723], state: engaged, facing: 330, frontage_m: 320, depth_m: 260 }
+      - { t: "1212-07-16T13:30", at: [-3.55976, 38.34723], state: destroyed, facing: 330, frontage_m: 320, depth_m: 260, note: "The Christians turn their armoured horses round and push backwards into the ring of guards until it breaks (Rawd al-Qirtas)." }
+  - id: pass-guard
+    side: almohads
+    name: "Men who hold the gorge"
+    short: "Gorge"
+    type: infantry
+    track:
+      - { t: "1212-07-13T06:00", at: [-3.543, 38.387], state: formed, facing: 340, frontage_m: 200, depth_m: 80 }
+      - { t: "1212-07-13T11:00", at: [-3.543, 38.387], state: engaged, facing: 340, frontage_m: 200, depth_m: 80, note: "They hold the gorge that the way down leads through (Rodrigo)." }
+      - { t: "1212-07-13T19:00", at: [-3.543, 38.387], state: formed, facing: 340, frontage_m: 200, depth_m: 80 }
+      - { t: "1212-07-14T08:30", at: [-3.543, 38.387], state: moving, facing: 340, frontage_m: 200, depth_m: 80 }
+      - { t: "1212-07-14T09:30", at: [-3.5456, 38.3925], state: formed, facing: 340, frontage_m: 200, depth_m: 80, note: "They take the empty castle and are glad: it looks as if the Christians have gone home (Rodrigo)." }
+      - { t: "1212-07-14T13:30", at: [-3.5456, 38.3925], state: moving, facing: 340, frontage_m: 200, depth_m: 80 }
+      - { t: "1212-07-14T16:30", at: [-3.548, 38.348], state: formed, facing: 340, frontage_m: 200, depth_m: 80 }
+      - { t: "1212-07-16T05:45", at: [-3.548, 38.348], state: gone, facing: 340, frontage_m: 200, depth_m: 80 }
+  - id: baeza-people
+    side: towns
+    name: "People of Baeza"
+    short: "Baeza"
+    type: crowd
+    track:
+      - { t: "1212-07-13T06:00", at: [-3.466, 37.994], state: formed, frontage_m: 250, depth_m: 150 }
+      - { t: "1212-07-17T08:00", at: [-3.466, 37.994], state: moving, frontage_m: 60, depth_m: 300, note: "News of the defeat has come. Whoever can walk leaves for Úbeda." }
+      - { t: "1212-07-17T14:00", at: [-3.3745, 38.012], state: formed, frontage_m: 250, depth_m: 150 }
+      - { t: "1212-07-23T09:15", at: [-3.3745, 38.012], state: routed, frontage_m: 250, depth_m: 150 }
+      - { t: "1212-07-23T10:15", at: [-3.37, 38.009], state: formed, frontage_m: 250, depth_m: 150, note: "The people crowd into the last part of the town, which is the strongest." }
+      - { t: "1212-07-23T16:00", at: [-3.37, 38.009], state: captured, frontage_m: 250, depth_m: 150, note: "The people of Úbeda and all who fled there become prisoners." }
+      - { t: "1212-07-23T20:00", at: [-3.37, 38.009], frontage_m: 250, depth_m: 150 }
+  - id: ubeda-people
+    side: towns
+    name: "People of Úbeda"
+    short: "Úbeda"
+    type: crowd
+    later: "The Latin Chronicle says that almost 100,000 people were taken here, with women and children, and spread over all the lands of the Christians."
+    track:
+      - { t: "1212-07-13T06:00", at: [-3.369, 38.0125], state: formed, frontage_m: 300, depth_m: 250 }
+      - { t: "1212-07-23T09:15", at: [-3.369, 38.0125], frontage_m: 300, depth_m: 250 }
+      - { t: "1212-07-23T10:15", at: [-3.368, 38.0085], frontage_m: 300, depth_m: 250 }
+      - { t: "1212-07-23T16:00", at: [-3.368, 38.0085], state: captured, frontage_m: 300, depth_m: 250 }
+      - { t: "1212-07-23T20:00", at: [-3.368, 38.0085], frontage_m: 300, depth_m: 250 }
+people:
+  - id: alfonso
+    name: "Alfonso VIII"
+    role: "King of Castile. In 1195 the Almohads destroyed his army at Alarcos."
+    side: kings
+    mounted: true
+    track:
+      - { t: "1212-07-13T06:00", with: rear }
+      - { t: "1212-07-23T20:00", with: rear }
+    events:
+      - { t: "1212-07-13T16:00", kind: action, text: "He refuses to turn back: the people would take it for flight, and nobody could hold them (Rodrigo)." }
+      - { t: "1212-07-16T12:10", kind: action, text: "\"Archbishop, let us die here, you and I,\" he says (Rodrigo)." }
+    later: "He died in 1214."
+  - id: peter
+    name: "Peter II"
+    role: "King of Aragon."
+    side: kings
+    mounted: true
+    track:
+      - { t: "1212-07-13T06:00", with: aragon }
+      - { t: "1212-07-23T20:00", with: aragon }
+    events:
+      - { t: "1212-07-15T10:00", kind: action, text: "He makes his nephew Nuño Sánchez a knight (Rodrigo)." }
+    later: "He was killed the next year at Muret, fighting against crusaders in the south of France."
+  - id: sancho
+    name: "Sancho VII"
+    role: "King of Navarre. Until this summer he was at odds with Alfonso, and he has come with scarcely 200 knights."
+    side: kings
+    mounted: true
+    track:
+      - { t: "1212-07-13T06:00", with: navarre }
+      - { t: "1212-07-23T20:00", with: navarre }
+    later: "Alfonso gave him back some castles that he had taken from Navarre (Latin Chronicle)."
+  - id: rodrigo
+    name: "Rodrigo Jiménez de Rada"
+    role: "Archbishop of Toledo. He was in the battle and wrote a history of Spain."
+    side: kings
+    mounted: true
+    track:
+      - { t: "1212-07-13T06:00", with: rear }
+      - { t: "1212-07-23T20:00", with: rear }
+    events:
+      - { t: "1212-07-16T12:12", kind: action, text: "\"No,\" he answers the king. \"Here you will win\" (his own account)." }
+  - id: arnaud
+    name: "Arnaud Amalric"
+    role: "Archbishop of Narbonne. He led the crusade against the heretics of southern France, and has stayed when most northerners went home."
+    side: kings
+    mounted: true
+    track:
+      - { t: "1212-07-13T06:00", with: orders }
+      - { t: "1212-07-23T20:00", with: orders }
+    later: "His letter about the battle warns the heretics of Toulouse to fear the same."
+  - id: diego
+    name: "Diego López de Haro"
+    role: "Lord of Biscay, who leads the way."
+    side: kings
+    mounted: true
+    track:
+      - { t: "1212-07-13T06:00", with: vanguard }
+      - { t: "1212-07-23T20:00", with: vanguard }
+  - id: shepherd
+    name: "The man who knew the way"
+    role: "\"A man of the place, very shabby\", writes Rodrigo, and calls him a shepherd. King Alfonso calls him a peasant."
+    side: kings
+    track:
+      - { t: "1212-07-13T17:00", at: [-3.5478, 38.4006] }
+      - { t: "1212-07-13T17:30", with: vanguard }
+      - { t: "1212-07-13T20:15", with: vanguard }
+    events:
+      - { t: "1212-07-13T17:00", kind: arrives, text: "He tells the king of an easier way over the mountain." }
+      - { t: "1212-07-13T20:15", kind: leaves, text: "The way proves to be as he said. Nobody writes down his name." }
+    later: "Later writers made a saint in disguise out of him, or gave him a name."
+  - id: pascual
+    name: "Domingo Pascual"
+    role: "Canon of Toledo, who carries the archbishop's cross."
+    side: kings
+    mounted: true
+    track:
+      - { t: "1212-07-16T06:10", with: rear }
+      - { t: "1212-07-16T20:30", with: rear }
+    events:
+      - { t: "1212-07-16T20:30", kind: leaves }
+      - { t: "1212-07-16T13:18", kind: action, text: "He rides through the enemy's ranks with the cross and is not hurt, by a miracle, says Rodrigo." }
+  - id: nasir
+    name: "Muhammad al-Nasir"
+    role: "Caliph of the Almohads for thirteen years. Christians call him Miramolin, from his title Commander of the Faithful."
+    side: almohads
+    mounted: true
+    track:
+      - { t: "1212-07-13T06:00", with: guard }
+      - { t: "1212-07-16T13:15", with: guard }
+      - { t: "1212-07-16T13:40", at: [-3.546, 38.333] }
+      - { t: "1212-07-16T16:00", at: [-3.505, 38.2] }
+      - { t: "1212-07-16T19:00", at: [-3.468, 37.993] }
+    events:
+      - { t: "1212-07-14T17:00", kind: command, text: "He writes to Baeza and Jaén that he has three kings trapped, who cannot hold out more than three days (Rodrigo)." }
+      - { t: "1212-07-16T13:05", kind: action, text: "\"The truth is in God, and the lie is in Satan,\" he says, and stays seated on his shield (Rawd al-Qirtas)." }
+      - { t: "1212-07-16T13:15", kind: action, text: "He gets on a mare that an Arab gives him, and flees (Rawd al-Qirtas)." }
+      - { t: "1212-07-16T19:00", kind: leaves, text: "In Baeza they ask him what to do. \"I can help neither myself nor you. God be with you,\" he says, and rides on to Jaén (Rodrigo)." }
+    later: "He went home to Marrakesh and died in the year after."
+  - id: jami
+    name: "Abu Said ibn Jami"
+    role: "The caliph's vizier. The soldiers blame men like him for their missing pay."
+    side: almohads
+    mounted: true
+    track:
+      - { t: "1212-07-13T06:00", with: guard }
+      - { t: "1212-07-16T13:10", with: guard }
+    events:
+      - { t: "1212-07-13T12:00", kind: command, text: "In the camp he has insulted the commanders of al-Andalus and sent them away from the Almohads (Rawd al-Qirtas)." }
+      - { t: "1212-07-16T13:10", kind: leaves }
+places:
+  - { name: "Úbeda", at: [-3.369, 38.0125] }
+  - { name: "Baeza", at: [-3.468, 37.993] }
+  - { name: "Vilches", at: [-3.51, 38.207], text: "A castle on the road south, where some of the fugitives took refuge." }
+moments:
+  - t: "1212-07-13T08:00"
+    title: "Three kings on a mountain"
+    body:
+      - "For five hundred years Muslims have ruled the south of Spain and Christians the north. The south now belongs to the Almohads, a dynasty from Morocco. King Alfonso VIII of Castile lost his army to them at Alarcos in 1195. This year the Pope promises forgiveness of sins to all who march with him. Peter II of Aragon has come, Sancho VII of Navarre, and thousands from beyond the Pyrenees."
+      - "On the way south the northerners stormed the castle of Malagón, where nearly all who had held it were killed. At Calatrava the kings let the Muslims go free. Three days later most northerners went home (Arnaud Amalric). The kings had not let them kill and plunder, says the Moroccan historian al-Marrakushi. This Friday the others climb the Sierra Morena, the mountains before Andalusia."
+    facts: [["Christians", "12,000 to 14,000"], ["Almohad army", "22,000 to 30,000"]]
+    doubt: "The numbers are modern estimates. King Alfonso wrote to the Pope of 185,000 Muslim horsemen, and the Moroccan Rawd al-Qirtas counts 160,000 volunteers alone."
+    view: { center: [-3.55, 38.391], size_km: [8, 6.5] }
+  - t: "1212-07-13T14:00"
+    title: "The way is closed"
+    body:
+      - "The way down leads through a gorge, and the caliph's men are holding it. A thousand men could defend it against everybody under heaven, writes King Alfonso. Beyond it they can see the red tent of the caliph himself. There is little water on the ridge, and men are killed on both sides in fights over it."
+      - "Some lords want to go back down and look for a pass two or three days away. Alfonso says no. If the people see them turn round they will think it is flight, and the army will fall apart (Rodrigo, archbishop of Toledo, who was there)."
+    view: { center: [-3.545, 38.398], size_km: [5, 4] }
+  - t: "1212-07-13T17:00"
+    title: "A man who knows the mountain"
+    body:
+      - "A man of the place comes to the king, \"very shabby\", as Rodrigo writes. He has herded animals here, and he knows a way round that is not guarded. The lords do not like to trust such a person with an army, so Diego López de Haro and García Romero of Aragon ride ahead to look."
+      - "It is true. They come out on a hill with a flat top, and stay there. Both King Alfonso and Rodrigo are sure that God has sent the man. Neither of them tells his name."
+    doubt: "Later tradition gave him one, and even made him Saint Isidore in disguise."
+    view: { center: [-3.565, 38.399], size_km: [7, 5.6] }
+  - t: "1212-07-14T05:10"
+    title: "Round the mountain"
+    body:
+      - "Early on Saturday the army leaves the ridge in a long thin line. The path is steep, stony, thickly wooded and without water, but not one man is lost (King Alfonso). The Muslims at the gorge see the camp empty. They think the crusade is over and move into the castle on the slope with joy."
+      - "Then they see tents going up on the hill to the west. Horsemen ride out to stop it and are beaten back after a long fight (Rodrigo)."
+    doubt: "That the new way was the Puerto del Rey, and the hill the one called Mesa del Rey today, the King's Table, is what most who have studied it think. No writer of the time names either."
+    view: { center: [-3.565, 38.396], size_km: [8, 6.4] }
+  - t: "1212-07-14T12:30"
+    title: "The caliph offers battle"
+    body:
+      - "Caliph Muhammad al-Nasir draws up his whole army before the hill. He himself is on a height that is hard to climb. He waits from noon until evening. The kings do not come down: their horses are worn out."
+      - "The caliph takes this for fear. He writes to the towns of Baeza and Jaén that he has three kings in a trap, who cannot last three days. Some of his own men see it otherwise, says Rodrigo: people who set up camp in such good order want to fight."
+    view: { center: [-3.564, 38.37], size_km: [8.5, 6.8] }
+  - t: "1212-07-15T08:00"
+    title: "A Sunday of waiting"
+    body:
+      - "On Sunday the caliph waits again, in the shade of his red tent, until past noon. King Alfonso will not fight on the Lord's day, his daughter writes. The archers skirmish. In the camp the bishops go from town to town and from lord to lord, to preach courage and forgiveness."
+      - "The Muslim army has troubles that the kings may not know of. The soldiers used to be paid every four months, and now their pay is late. Al-Marrakushi heard it from several of them. The men of al-Andalus, the Muslim part of Spain, are bitter for another reason. Their commander at Calatrava, Ibn Qadis, gave up the castle to save the people in it. The caliph's vizier had him strangled (Rawd al-Qirtas)."
+    doubt: "The Rawd al-Qirtas was written in Fez a century later, for the dynasty that overthrew the Almohads."
+  - t: "1212-07-16T00:30"
+    title: "Midnight"
+    body:
+      - "Around midnight a herald calls through the Christian tents: everybody must arm for the battle of the Lord. The men confess and go to mass. Then they form up as agreed, each line with townsmen among the knights: Diego López and the Castilians in front, the military orders behind them, Alfonso last, the Aragonese on the left and Navarre on the right (Rodrigo)."
+    doubt: "Rodrigo puts Navarre on the right. That Aragon stood on the left follows from it."
+    view: { center: [-3.574, 38.376], size_km: [4.5, 3.6] }
+  - t: "1212-07-16T08:20"
+    title: "The charge"
+    body:
+      - "In the morning the kings' army takes the narrow plain below its hill before the Muslims can. At about the third hour, between eight and nine, the first knights charge."
+      - "The Muslim first line stands on a low rise and has not expected it. It runs, and so do the Arab horsemen on the hillocks beside it. That is their way of fighting: they ride off, turn round and come back (Arnaud Amalric; Rodrigo)."
+    doubt: "Where on the plain the lines met is not told. The map follows those who place the caliph on the hill Cerro de los Olivares, and his camp by today's Santa Elena."
+    view: { center: [-3.5665, 38.3635], size_km: [6.5, 5.2] }
+  - t: "1212-07-16T09:15"
+    title: "The volunteers"
+    body:
+      - "Beyond the rise, in a dip, stand the volunteers. They are not soldiers by trade and have come for their faith. The knights fall on them \"like clouds of locusts\", says the Rawd al-Qirtas, and they are killed to the last man, before the eyes of the regular troops, who do not move."
+      - "Then the commanders of al-Andalus ride away with all their men. They have not forgotten Ibn Qadis."
+    doubt: "Al-Marrakushi, who wrote only twelve years afterwards, tells it more simply: the Almohad soldiers, angry about their pay, did not draw their swords and fled at the first attack. The Christian accounts have them fight hard."
+  - t: "1212-07-16T10:50"
+    title: "The line gives way"
+    body:
+      - "The caliph's best troops are waiting on the slope of the last hill, with their drums beating. The knights come up it on tired horses and are stopped. Then they are driven back. Townsmen begin to run, and to those behind it looks as if the whole army is in flight (Arnaud Amalric)."
+      - "Some cry that the Christians are beaten (Latin Chronicle)."
+    view: { center: [-3.564, 38.356], size_km: [4.5, 3.6] }
+  - t: "1212-07-16T12:10"
+    title: "\"Let us die here\""
+    body:
+      - "\"Archbishop, let us die here, you and I,\" says King Alfonso. \"No,\" Rodrigo answers. \"Here you will win.\" A knight, Fernando García, holds the king back until help can go forward in good order."
+      - "Then the king has his banner carried up the hill, and rides with all he has left. When the Muslims see new ranks coming they give way (Latin Chronicle). The kings of Aragon and Navarre attack with him (Arnaud Amalric)."
+    doubt: "The conversation is Rodrigo's own story, written about thirty years later. Alfonso's daughter heard that the king charged three times, and that it lasted into the afternoon."
+  - t: "1212-07-16T13:05"
+    title: "The red tent"
+    body:
+      - "The caliph is sitting on his shield before his tent, with his horse beside him. Round him stand his guards, black soldiers for the most part, behind a barrier of arrow baskets. Some have tied their legs together so that they cannot run (Rodrigo)."
+      - "When the ring breaks, an Arab brings him a mare. \"How long will you stay sitting? The Muslims are dead.\" He rides away (Rawd al-Qirtas). Arnaud Amalric has him flee before all others. Al-Marrakushi writes the opposite: he stood firm like no king before him, and without that nobody would have come away."
+    doubt: "The tale that Sancho of Navarre broke the chains round the tent, and that they are the ones in the arms of Navarre, is from later centuries. It was known by the 15th."
+    view: { center: [-3.56, 38.35], size_km: [2.8, 2.2] }
+  - t: "1212-07-16T15:30"
+    title: "No prisoners"
+    body:
+      - "The horsemen hunt the fugitives until dark, and kill more of them than in the battle (King Alfonso). His heralds have called out that nobody is to be taken alive, says the Rawd al-Qirtas. People wander over the mountains like sheep without a shepherd, \"and wherever they were found, they were slaughtered\" (Latin Chronicle)."
+      - "Alfonso's daughter Berenguela writes to her sister that 70,000 men and 15,000 women are dead. The number cannot be right, but it tells that there were women in the camp."
+    facts: [["Muslim dead", "60,000 (Arnaud Amalric) to 200,000 (Rodrigo)"], ["Christian dead", "25 (Rodrigo) to 200 (Berenguela)"]]
+    doubt: "No historian believes these figures. The real losses are not known."
+    view: { center: [-3.54, 38.332], size_km: [13, 10.5] }
+  - t: "1212-07-17T09:00"
+    title: "Firewood"
+    body:
+      - "The army rests for two days in the caliph's camp. For weeks there was too little to eat, and here there is plenty. The men cook with the shafts of the enemy's arrows and lances, and burn only half of them (King Alfonso)."
+      - "In Baeza, 40 km to the south, people know by now. Whoever can walk flees to Úbeda, which has strong walls. They know of nobody who has ever taken it (King Alfonso)."
+    view: { center: [-3.552, 38.344], size_km: [4, 3.2] }
+  - t: "1212-07-20T15:00"
+    title: "Baeza is empty"
+    body:
+      - "On Friday the army reaches Baeza. Only some sick and disabled people are left, who have taken refuge in the mosque. They die there when it burns (Rodrigo). Al-Marrakushi writes that Alfonso burned the houses and destroyed the largest mosque."
+      - "Úbeda, 9 km away, is full. The people of the whole country round have crowded into it."
+    view: { center: [-3.43, 38.02], size_km: [17, 14] }
+  - t: "1212-07-23T06:00"
+    title: "Úbeda"
+    body:
+      - "On Monday the town is attacked. For three hours nothing gives, and then the Aragonese bring down half a tower. The people inside offer a great sum to be left in peace, and the kings accept. The archbishops forbid it. In the end the walls are torn down and all who are left become prisoners, to work for Christians and to rebuild monasteries (Arnaud Amalric; Rodrigo; King Alfonso). \"This was a greater blow to the Muslims than the defeat in battle\", writes al-Marrakushi, and tells of women and children taken to every Christian land."
+      - "Sickness breaks out in the crowded camp, and the kings go home. They have not won the south yet. From 1224 quarrels over the throne tear the Almohad empire apart, and by 1248 Castile has taken Córdoba, Jaén and Seville. The kingdom of Granada stays Muslim until 1492."
+    doubt: "Al-Marrakushi has the siege last thirteen days. Alfonso wrote of 60,000 who perished here, by which he seems to mean both the dead and the enslaved. Historians still argue how much of what followed the battle decided. Francisco García Fitz thinks that the word \"decisive\" needs care."
+    view: { center: [-3.376, 38.015], size_km: [5, 4] }
+notes:
+  - "Christian accounts, all read in translation: the letters of King Alfonso, of Arnaud Amalric and of Alfonso's daughter Berenguela, written within months; the history of Rodrigo Jiménez de Rada, who was there and wrote about thirty years later; and the Latin Chronicle of the Kings of Castile."
+  - "Muslim accounts: al-Marrakushi, who finished his history of the Almohads in 1224 and had talked with men of that army; and the Rawd al-Qirtas, written in Fez in the 14th century, which we read in French."
+  - "No account says exactly where the armies stood. The places here follow local historians (Rosado Llamas and López Payer): the pass Puerto del Rey, the camp on the Mesa del Rey, the fight on the plain of Las Américas, and the caliph on the Cerro de los Olivares. The hours apart from midnight and the third hour, the widths of the lines and the ways of the troops are our estimate."
+  - "Dates are in the Julian calendar. The battle was on Monday 16 July 1212, or 14 Safar 609. Muslims call it al-Iqab."
+sources:
+  - { title: "Contemporary accounts of the battle of Las Navas de Tolosa: letters of Arnaud Amalric, Alfonso VIII and Berenguela, trans. G. A. Loud, University of Leeds", url: "https://ims.leeds.ac.uk/wp-content/uploads/sites/29/2019/02/Las-Navas-de-Tolosa.pdf" }
+  - { title: "Al-Marrakushi, Alfonso VIII and the Latin Chronicle of the Kings of Castile, on De Re Militari", url: "https://deremilitari.org/2014/11/three-sources-on-the-battle-of-las-novas-de-tolosa-in-1212/" }
+  - { title: "Rodrigo Jiménez de Rada, Historia de los hechos de España, trans. J. Fernández Valverde (1989), book VIII, chapters 5-12" }
+  - { title: "Roudh el-Kartas (Rawd al-Qirtas), trans. A. Beaumier (1860), pp. 337-343", url: "https://archive.org/details/roudhelkartashis00ibnauoft" }
+  - { title: "M. D. Rosado Llamas and M. G. López Payer, La Batalla de las Navas de Tolosa. Historia y mito (2001), extract on the site of Miranda del Rey", url: "http://mirandadelrey.blogspot.com/p/miranda-del-rey-en-la-batalla-de-las.html" }
+  - { title: "Navas de Tolosa: la arqueología revela una batalla excepcional, no decisiva, El Español, 12 March 2024", url: "https://www.elespanol.com/historia/20240312/navas-tolosa-arqueologia-revela-batalla-excepcional-no-decisiva/838916133_0.amp.html" }
+  - { title: "Wikipedia, Almohad Caliphate", url: "https://en.wikipedia.org/wiki/Almohad_Caliphate" }
+  - { title: "Wikipedia, Coat of arms of Navarre", url: "https://en.wikipedia.org/wiki/Coat_of_arms_of_Navarre" }
+  - { title: "Wikipedia, Battle of Las Navas de Tolosa", url: "https://en.wikipedia.org/wiki/Battle_of_Las_Navas_de_Tolosa" }
