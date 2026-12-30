@@ -19,8 +19,8 @@ STEP = 50
 CELLS = 200
 FILE = "terr50_gagg_gb.zip"
 DOWNLOADS = [Download(FILE, "https://api.os.uk/downloads/v1/products/Terrain50/downloads?area=GB&format=ASCII+Grid+and+GML+%28Grid%29&redirect", "feba9008db55cdcb5c5e5b7896e3428b")]
-# The south-west corners of the squares of 100 km that the cities lie in: London in TQ and Edinburgh in NT.
-CORNERS = {"tq": (500_000, 100_000), "nt": (300_000, 600_000)}
+# The south-west corners of the squares of 100 km that the cities lie in: London in TQ, Edinburgh in NT and York in SE.
+CORNERS = {"tq": (500_000, 100_000), "nt": (300_000, 600_000), "se": (400_000, 400_000)}
 
 
 def mosaic(path: Path, east: range, north: range, square: str = "tq") -> tuple[np.ndarray, Affine]:

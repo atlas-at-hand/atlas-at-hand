@@ -2,7 +2,7 @@ id: byzantine-seljuk-wars
 name: Byzantine–Seljuk wars
 start: "1048"
 end: "1081"
-tier: B
+tier: A
 summary: The wars in which the Seljuk Turks and the Turkmen tribes that followed them broke Byzantine power in Armenia and Asia Minor. After two decades of raids, during which Alp Arslan took Ani in 1064, the sultan defeated and captured the Emperor Romanos IV Diogenes at Manzikert in 1071. The Byzantine civil wars that followed let Turkish bands settle across Anatolia, and by 1081 a Seljuk prince ruled from Nicaea, close to Constantinople.
 countries: [tr, am, ge, sy]
 sides:
@@ -21,7 +21,8 @@ sides:
 notes:
   - Many raiders were Turkmen bands, only loosely under the Seljuk sultans, who were often more concerned with Iran, Iraq and the Fatimids of Egypt. Byzantine writers called all of them Turks.
   - The main sources are Byzantine (Michael Attaleiates, who was at Manzikert, Michael Psellos, John Skylitzes and Nikephoros Bryennios), Armenian (Aristakes Lastivertsi and Matthew of Edessa) and Arabic and Persian historians such as Ibn al-Athir. They differ on numbers, on the terms agreed after Manzikert and on what happened to the troops sent to Khliat.
-  - Place names. Manzikert is Malazgirt, Khliat is Ahlat, Theodosiopolis is Erzurum, Kapetron is Pasinler, Sebasteia is Sivas, Melitene is Malatya, Caesarea is Kayseri, Iconium is Konya, Chonae is Honaz, Dokeia is Tokat, Kotyaion is Kütahya and Nicaea is İznik. Ani, the old Armenian capital, lies in ruins on today’s Turkish–Armenian border.
+  - Alp Arslan’s words come from writers of a later time. No Muslim account of Manzikert from his own day is known. Matthew of Edessa and Ibn al-Athir, who let him speak, wrote about fifty and a hundred and fifty years after him. Aristakes lived when Ani fell. He was a priest, and saw in it God’s punishment for usury and injustice.
+  - Place names. Manzikert is Malazgirt, Khliat is Ahlat, Theodosiopolis is Erzurum, Kapetron is Pasinler, Sebasteia is Sivas, Neokaisareia is Niksar, Amaseia is Amasya, Tephrike is Divriği, Koloneia is Şebinkarahisar, Melitene is Malatya, Caesarea is Kayseri, Iconium is Konya, Chonae is Honaz, Dokeia is Tokat, Kotyaion is Kütahya and Nicaea is İznik. Ani, the old Armenian capital, lies in ruins on today’s Turkish–Armenian border.
 sources:
   - title: Byzantine–Seljuk wars (Wikipedia)
     url: https://en.wikipedia.org/wiki/Byzantine%E2%80%93Seljuk_wars
@@ -43,6 +44,16 @@ sources:
     url: https://www.britannica.com/biography/Alp-Arslan
   - title: Seljuk Empire (Wikipedia)
     url: https://en.wikipedia.org/wiki/Seljuk_Empire
+  - title: "Aristakes Lastivertsi, History, chapter 24, tr. R. Bedrosian (Internet Archive)"
+    url: https://archive.org/details/AristakesLastivertsisHistory
+  - title: "Matthew of Edessa, Chronicle, tr. R. Bedrosian, sections 54–56 and 69–72 (Internet Archive)"
+    url: https://archive.org/details/ChronicleMatthewEdessa
+  - title: "Ibn al-Athir, al-Kamil fi l-tarikh, on the years 456 and 463, in Arabic (Shamela)"
+    url: https://shamela.ws/book/21712/4718
+  - title: "Michael Attaleiates, Historia, Bonn edition with Latin translation (1853), pp. 97–179 (Internet Archive)"
+    url: https://archive.org/details/MichaelAttaliotaHistoria
+  - title: "Michael Psellos, Chronographia, book VII, tr. E. R. A. Sewter (Fordham University)"
+    url: https://sourcebooks.fordham.edu/basis/psellus-chrono07.asp
 steps:
   - title: Kapetron and the first raids
     date: 1048–1059
@@ -98,25 +109,34 @@ steps:
       - side: sel
         phase: 3
         via: [[40.5, 39.6], [38.8, 39.75], [37.15, 39.75]]
-  - title: Ani and the raids into Anatolia
-    date: 1064–1070
+  - title: Ani
+    date: summer 1064
     when: "1064"
-    borders: "1070"
-    countries: [tr, am, ge, sy]
+    borders: "1064-08-15"
+    countries: [tr, am, ge]
+    commanders: [alp-arslan]
     body:
-      - "In 1064 Tughril’s nephew and successor, Alp Arslan, invaded Georgia and Armenia and besieged Ani, the former Armenian royal city, now held by a Byzantine garrison. It fell on 16 August, and Armenian and Arab writers describe the slaughter of many of its people. The next year the Armenian king of Kars handed his land to the empire in exchange for estates in Asia Minor. Turkmen bands now rode deep into Anatolia almost every year: they plundered Caesarea in 1067, Neocaesarea and Amorium in 1068, Iconium in 1069 and Chonae, near the Aegean, in 1070."
-      - "In 1068 the general Romanos Diogenes married the widowed empress Eudokia and became emperor. He set out to rebuild the eastern army, much of it now foreign mercenaries, and campaigned every year. In 1068 he marched into Syria and took Hierapolis (Manbij); in 1069 he campaigned in Cappadocia and towards Lake Van with little result. In 1070, while he stayed in Constantinople, his general Manuel Komnenos was defeated and captured near Sebasteia. Romanos resolved to secure the frontier by retaking the fortresses around Lake Van."
+      - "Alp Arslan followed his uncle Tughril as sultan in 1063. In 1064 he marched to the Caucasus with his son Malik-Shah, then a boy, and his vizier Nizam al-Mulk. He built boats to cross the Aras. Fortress after fortress fell in the Georgian and Armenian borderlands. Kiurike, king of Lori, gave him a daughter in marriage “out of fear”, writes Matthew of Edessa. In the town of Akhalkalaki people were killed in crowds and boys and girls taken away as slaves."
+      - "Then he besieged Ani, on its rock above the river, once the seat of the Armenian kings. A Byzantine garrison under two Georgian commanders held it now. Ibn al-Athir counts more than 500 churches there, and Matthew of Edessa a thousand. The Seljuks had almost given up when the defence broke down. In Ibn al-Athir a piece of the wall fell by itself. In the Armenian accounts the guards and their princes quarrelled, the commanders withdrew into the citadel, and the people saw it and fled."
+      - "The city fell on 16 August. Children were torn from their mothers, writes Aristakes, a priest of that time. People fled into a stronghold without food or drink and had to come out again. So many were killed that soldiers could not get through the streets, says Ibn al-Athir, and as many were led away as slaves. The letter of victory was read out in the caliph’s palace in Baghdad. Ani was lived in again under Muslim lords, but many of its people were gone."
     facts:
       - [Ani taken, "16 August 1064"]
+      - [Killed and enslaved, "a great many; 50,000 prisoners by one Muslim account, a number that cannot be checked"]
       - [Sultan, "Alp Arslan (1063–1072)"]
-      - [Emperor, "Romanos IV Diogenes (1068–1071)"]
     markers:
       - kind: siege
         side: sel
         name: Ani
         date: 16 August 1064
-        text: Alp Arslan took the walled city on its river gorge after a siege. Many of its people were killed or enslaved, and it never fully recovered.
+        text: Alp Arslan took the walled city on its river gorge after a siege. Many of its people were killed or enslaved.
         lonlat: [43.572, 40.507]
+      - kind: taken
+        side: sel
+        name: Akhalkalaki
+        date: summer 1064
+        text: The town in the Georgian highlands was stormed and many of its people were killed or enslaved.
+        lonlat: [43.49, 41.41]
+        lp: t
       - kind: event
         side: byz
         name: Kars
@@ -124,6 +144,25 @@ steps:
         text: The last Armenian king of Kars, Gagik-Abas, ceded his kingdom to Byzantium and moved to Asia Minor.
         lonlat: [43.096, 40.608]
         lp: l
+    arrows:
+      - side: sel
+        label: Alp Arslan
+        phase: 1
+        via: [[45.77, 38.43], [45.41, 39.2], [44.9, 40.2], [44.5, 41.0], [43.6, 41.38]]
+      - side: sel
+        phase: 2
+        via: [[43.4, 41.3], [43.3, 40.95], [43.5, 40.56]]
+  - title: Raids across Anatolia
+    date: 1067–1070
+    when: "1067"
+    borders: "1070"
+    countries: [tr, sy]
+    body:
+      - "Turkmen bands now rode deep into Anatolia almost every year. They plundered Caesarea in 1067, Neocaesarea and Amorium in 1068, Iconium in 1069 and Chonae, near the Aegean, in 1070. The sultan was elsewhere, in Iran, in Khwarazm and in Georgia. For the people of the towns it made no difference whether he had sent the riders or not."
+      - "The emperor Constantine X Doukas died in 1067. His widow Eudokia ruled for their sons, the regiments of the east had few men and little pay, and she and the Doukas family wanted different things. At the start of 1068 she married a general, Romanos Diogenes, and made him emperor. He campaigned in the east in that year and the next. The bands went round his army, or came when it had gone home."
+    facts:
+      - [Emperor, "Romanos IV Diogenes (1068–1071)"]
+    markers:
       - kind: taken
         side: sel
         name: Caesarea
@@ -148,37 +187,186 @@ steps:
         date: "1070"
         text: The furthest raid yet, into western Asia Minor; the famous church of the Archangel Michael was desecrated.
         lonlat: [29.27, 37.76]
+    arrows:
+      - side: sel
+        label: Turkmen bands
+        via: [[37.5, 39.3], [35.6, 38.8], [33.6, 38.3], [32.6, 37.95]]
+  - title: Romanos marches to Syria
+    date: spring 1068 – January 1069
+    when: "1068-11"
+    borders: "1068-11"
+    countries: [tr, sy]
+    commanders: [romanos-iv-diogenes]
+    body:
+      - "Michael Attaleiates rode with this army as a judge and saw the men whom Romanos had called up. They were few, he writes, bent with poverty, badly armed and without horses, and even their banners looked as if they had hung in smoke. For years nobody had paid or drilled them. The emperor called up young men, and hired Franks, Uz and other foreigners."
+      - "When he heard that Turks had sacked Neokaisareia, he left the foot soldiers and the baggage behind and rode after them for eight days through the mountains near Tephrike. He caught them and set their prisoners free. In the autumn he went south to Hierapolis, a town of the emir of Aleppo. Most of the people had fled over the Euphrates. He took the walls almost without a fight, held them against the emir’s horsemen on 20 November and left a garrison."
+      - "On the way home, in the last days of December, men and horses froze to death in the passes of the Taurus. There the news came that other Turks had sacked Amorium behind his back. Michael Psellos, who hated him, wrote that the emperor had wandered about without knowing where he was going, and brought back no spoils."
+    facts:
+      - [Emperor in the field, "spring 1068 – end of January 1069"]
+      - [Hierapolis taken, "November 1068"]
+      - [Lost meanwhile, "Neokaisareia and Amorium, plundered"]
+    markers:
+      - kind: taken
+        side: sel
+        name: Neokaisareia
+        date: "1068"
+        text: Plundered by Turks while the emperor was gathering his army.
+        lonlat: [36.95, 40.59]
+        lp: t
+      - kind: event
+        side: byz
+        name: Tephrike (approximate)
+        date: autumn 1068
+        text: After eight days of riding the emperor caught the raiders in the mountains and freed their captives.
+        lonlat: [38.12, 39.37]
+        lp: r
       - kind: taken
         side: byz
         name: Hierapolis (Manbij)
         date: November 1068
         text: Romanos took the Syrian town from the Mirdasid emirs of Aleppo, allies of the Seljuks.
         lonlat: [37.955, 36.528]
+      - kind: taken
+        side: sel
+        name: Amorium
+        date: late 1068
+        text: Sacked while the emperor was in Syria.
+        lonlat: [31.29, 39.02]
+        lp: l
+    arrows:
+      - side: byz
+        label: Romanos IV
+        phase: 1
+        via: [[29.1, 40.95], [30.6, 40.0], [33.0, 39.75], [35.0, 39.7], [37.0, 39.75]]
+      - side: byz
+        label: After the raiders
+        phase: 2
+        via: [[37.0, 39.75], [37.6, 39.75], [38.1, 39.42]]
+      - side: byz
+        label: To Hierapolis
+        phase: 3
+        via: [[37.0, 39.7], [36.9, 38.9], [36.5, 38.05], [36.92, 37.6], [37.38, 37.13], [37.9, 36.6]]
+      - side: byz
+        label: Home in winter
+        phase: 4
+        via: [[37.85, 36.5], [37.05, 36.55], [36.5, 36.3], [36.17, 36.55], [35.65, 36.96], [34.9, 37.4], [34.4, 37.8], [32.8, 38.6]]
+  - title: The march that turned back
+    date: 1069 – 1070
+    when: "1069-06"
+    borders: "1069-06"
+    countries: [tr]
+    commanders: [romanos-iv-diogenes]
+    body:
+      - "The campaign of 1069 began with a mutiny. The Norman captain Robert Crispin, who thought himself badly paid, robbed tax collectors and beat the troops sent against him at Easter. At Dorylaion he asked for pardon and got it, but was then accused again and dismissed."
+      - "Romanos beat a band near Larissa, east of Caesarea, and had the prisoners put to death the next day. One of their leaders had offered a great ransom and the freedom of Greek captives. Near Melitene he wanted to go home. Attaleiates says that he himself talked him into going on towards Khliat on Lake Van, from where the raiders came. The emperor crossed the Euphrates, then gave it up in the summer heat and turned into the mountains. He left the stronger half of the army with Philaretos Brachamios, who was beaten."
+      - "Meanwhile the Turks rode past them all and plundered Iconium. Armenians in the mountains above Tarsus took nearly all the booty back from them. The raiders got away by night to Aleppo. In 1070 Romanos stayed in the capital, where he trusted nobody. His young general Manuel Komnenos was beaten and captured near Sebasteia, and other raiders came as far as Chonae."
+    facts:
+      - [Army in the field, "spring to autumn 1069"]
+      - ["In 1070", "the emperor stayed in Constantinople"]
+      - ["Halting places in the east", "estimates"]
+    markers:
+      - kind: battle
+        side: byz
+        name: Larissa (approximate)
+        date: "1069"
+        text: The emperor beat a Turkish band and had his prisoners killed.
+        lonlat: [36.35, 38.75]
+        lp: t
+      - kind: event
+        side: byz
+        name: The Euphrates (approximate)
+        date: summer 1069
+        text: Romanos crossed the river on the way to Khliat and then turned back.
+        lonlat: [39.0, 38.65]
+        lp: b
+      - kind: taken
+        side: sel
+        name: Iconium
+        date: "1069"
+        text: Plundered while the imperial army was at the Euphrates.
+        lonlat: [32.493, 37.874]
+        lp: l
+      - kind: battle
+        side: sel
+        name: Sebasteia
+        date: "1070"
+        text: Manuel Komnenos was defeated near the city and captured.
+        lonlat: [37.015, 39.75]
+        lp: t
+    arrows:
+      - side: byz
+        label: Romanos IV
+        phase: 1
+        via: [[30.5, 39.78], [32.8, 39.3], [35.4, 38.75], [36.35, 38.72], [38.2, 38.5], [39.0, 38.65], [40.2, 38.9]]
+      - side: byz
+        label: Into the mountains
+        phase: 2
+        via: [[40.2, 38.9], [39.6, 39.3], [39.5, 39.74], [38.42, 40.27], [37.05, 39.78]]
+      - side: sel
+        label: Raiders of Iconium
+        phase: 2
+        via: [[36.0, 39.0], [34.2, 38.3], [32.55, 37.93]]
+      - side: sel
+        label: To Aleppo
+        phase: 3
+        via: [[32.6, 37.85], [33.6, 37.2], [34.9, 36.95], [36.1, 36.9], [37.1, 36.27]]
+  - title: Edessa and Aleppo
+    date: 1070 – spring 1071
+    when: "1071"
+    borders: "1071"
+    countries: [tr, sy]
+    commanders: [alp-arslan]
+    body:
+      - "In 1070 a rebel vizier in Egypt asked Alp Arslan for help against the Fatimid caliph, and the sultan set out for the west with his whole army. He took Manzikert in a single day, because its Byzantine guards had run away, and went on by Amida, where one of his wives bore a son, Tutush. The Kurdish ruler of the region gave him 100,000 dinars and food for the army. The sultan heard that the food had been squeezed out of the villages and sent it back, says Ibn al-Athir."
+      - "Edessa held out. Matthew of Edessa, who came from there, tells that the townspeople were frozen with fear until one of the sultan’s own men secretly sent them word to man their walls. They dug tunnels against his tunnels and burned his siege tower. After fifty days he went away, with 50,000 dinars by another account. The orchards and vineyards round the city had been cut down to fill the moat."
+      - "Mahmud, the emir of Aleppo, had just had the prayers in his mosques changed from the caliph of Cairo to the one of Baghdad, much against the will of his people, who were Shia. He would not come out to the sultan. When bread had grown dear and the fighting hard he came at night with his mother, and she said to the sultan: “This is my son. Do with him as you like.” Alp Arslan gave him his city back. Then he heard that the emperor was marching east."
+    facts:
+      - [Siege of Edessa, "50 days by Matthew’s count, held"]
+      - [Aleppo, "submitted in spring 1071"]
+    markers:
+      - kind: taken
+        side: sel
+        name: Manzikert
+        date: 1070–1071
+        text: Taken in one day by Matthew’s account.
+        lonlat: [42.544, 39.148]
+        lp: t
+      - kind: held
+        side: byz
+        name: Edessa
+        date: early 1071
+        text: The city under Duke Basil, son of Alousianos, held out against the sultan.
+        lonlat: [38.79, 37.16]
+        lp: t
+      - kind: siege
+        side: sel
+        name: Aleppo
+        date: spring 1071
+        text: The emir Mahmud ibn Nasr submitted and kept his city.
+        lonlat: [37.16, 36.2]
+        lp: b
     arrows:
       - side: sel
         label: Alp Arslan
         phase: 1
-        via: [[45.0, 41.0], [44.2, 40.7], [43.65, 40.53]]
+        via: [[44.4, 38.6], [43.4, 39.0], [42.6, 39.12]]
       - side: sel
         phase: 2
-        via: [[37.5, 39.3], [35.6, 38.8], [33.6, 38.3], [32.6, 37.95]]
-      - side: byz
-        label: Romanos IV, 1068
-        phase: 2
-        via: [[35.0, 38.0], [36.3, 37.2], [37.9, 36.6]]
-  - title: Manzikert and the Turkish settlement of Anatolia
-    date: 1071–1081
+        via: [[42.4, 39.0], [41.2, 38.2], [40.23, 37.92], [39.3, 37.6], [38.85, 37.2]]
+      - side: sel
+        phase: 3
+        via: [[38.7, 37.1], [38.0, 36.8], [37.25, 36.27]]
+  - title: Manzikert
+    date: August 1071
     when: "1071-08-26"
-    borders: "1081-06"
+    borders: "1071-08-25"
     countries: [tr, am]
+    commanders: [alp-arslan, romanos-iv-diogenes]
     body:
       - "In the spring of 1071 Romanos marched east with a large but mixed army: Byzantine regiments, Armenian and Georgian levies, Norman and Frankish mercenaries under Roussel de Bailleul, Pecheneg and Uz horsemen and part of the Varangian Guard, perhaps 40,000 men in all. Alp Arslan, who had been campaigning in northern Syria on his way to fight the Fatimids, hurried north. Unaware how close he was, Romanos split his forces, sending Joseph Tarchaneiotes and Roussel with about half the army towards Khliat, and took Manzikert himself on 23 August. The Khliat force took no further part; Muslim writers say it was beaten, Byzantine writers that it withdrew."
       - "On 26 August, having rejected a Seljuk offer of terms, Romanos advanced across the plain. The Turkish horse archers fell back before him, shooting into his flanks. By evening he had reached the sultan’s camp without forcing a battle and ordered a return to his own. In the confusion Andronikos Doukas, commanding the rearguard and the son of Romanos’s rival, the Caesar John Doukas, marched off the field instead of covering the withdrawal. The Turks attacked, the wings broke and Romanos, fighting on, was wounded and captured, the first Byzantine emperor to become the prisoner of a Muslim ruler. Most of the army escaped, and losses may have been lower than later writers claimed."
-      - "Alp Arslan treated Romanos generously and freed him after a week, on terms that included a ransom, a yearly tribute and, in some accounts, Manzikert, Antioch, Edessa and Hierapolis. But the Doukas family had already made Michael VII emperor; Romanos was defeated, surrendered at Adana and was blinded in June 1072, dying of his wounds. In the civil wars of the next decade, against Roussel de Bailleul, Nikephoros Botaneiates and Nikephoros Melissenos, emperors and rebels alike hired Turkish bands and let them garrison towns, while Turkmen settled across the plateau. When Alexios I Komnenos seized the throne in April 1081, Suleiman ibn Qutulmish ruled from Nicaea. Many historians see these civil wars, more than the battle itself, as the cause of the loss of Anatolia."
     facts:
       - [Battle of Manzikert, "26 August 1071, Seljuk victory; Romanos IV captured"]
-      - [Romanos IV blinded, "29 June 1072, at Kotyaion"]
-      - [Nicaea, "Seat of Suleiman ibn Qutulmish by 1081"]
     markers:
       - kind: taken
         side: byz
@@ -199,17 +387,6 @@ steps:
         text: Romanos’s withdrawal at nightfall turned into a rout when the rearguard under Andronikos Doukas left the field. The emperor was captured and brought before Alp Arslan.
         lonlat: [42.59, 39.08]
         lp: b
-      - kind: event
-        name: Adana
-        date: "1072"
-        text: Besieged here by Andronikos Doukas, Romanos surrendered on a promise of safety. He was blinded at Kotyaion on 29 June 1072 and died soon after.
-        lonlat: [35.321, 37.0]
-      - kind: taken
-        side: sel
-        name: Nicaea
-        date: c. 1080–1081
-        text: Turkish troops brought in by rival Byzantine claimants garrisoned the city, and Suleiman ibn Qutulmish made it his capital. In 1081 Alexios I agreed with him a frontier on the river Drakon, on the Gulf of Nicomedia.
-        lonlat: [29.72, 40.43]
     arrows:
       - side: byz
         label: Romanos IV
@@ -223,9 +400,127 @@ steps:
         label: Alp Arslan
         phase: 1
         via: [[38.8, 37.2], [41.0, 38.15], [42.45, 38.72], [42.6, 39.0]]
+  - title: The sultan’s guest
+    date: 27 August – September 1071
+    when: "1071-09-03"
+    borders: "1071-08-27"
+    countries: [tr, am]
+    commanders: [alp-arslan, romanos-iv-diogenes]
+    body:
+      - "Alp Arslan treated Romanos as a guest and freed him after about a week, on terms that included a ransom, a yearly tribute and, in some accounts, Manzikert, Antioch, Edessa and Hierapolis. What the two said to each other is told in several ways. In Attaleiates, who was in the Byzantine army, the sultan embraces his prisoner. In Ibn al-Athir he first strikes him three times with a whip for having refused peace. By Matthew of Edessa they swore friendship."
+      - "By Attaleiates the two ate at the same table for eight days. The sultan asked what Romanos would have done if he had won. “I would have beaten you to death,” he answered. Alp Arslan said that he would not be so harsh, for he had heard that Christ taught people to forgive. Even Psellos tells that he set free every prisoner whom the emperor named. None of the writers was in the tent. John Skylitzes and others have the sultan set his foot on the emperor’s neck. Some Muslim writers go further and tell that he was chained, beaten and offered for sale."
+      - "Romanos rode off in Turkish dress with an escort and with the sultan’s envoys. At Theodosiopolis he rested, had his wounded hand treated and put on Greek clothes again. Then he heard that he was no longer emperor. In Constantinople the Doukas family had proclaimed the young Michael VII, and Psellos boasts that the advice to shut Romanos out was his own. Eudokia, who had wanted to receive her husband, was put in a convent. Paul, the governor of Edessa, had joined him on the road and slipped away at the news."
+    facts:
+      - [Terms, "a ransom of 1.5 million dinars and a truce of fifty years, by Ibn al-Athir’s account"]
+      - [Prisoner, "about eight days"]
+      - [Michael VII proclaimed, "October 1071 in most works; some of these events may be earlier"]
+    markers:
+      - kind: event
+        name: The sultan’s camp (approximate)
+        date: 27 August – early September 1071
+        text: Romanos was held here as a guest and freed after about eight days.
+        lonlat: [42.62, 39.05]
+        lp: b
+      - kind: event
+        side: byz
+        name: Theodosiopolis
+        date: September 1071
+        text: The emperor rested here and had his hand treated.
+        lonlat: [41.276, 39.905]
+        lp: t
+      - kind: event
+        side: byz
+        name: Koloneia
+        date: September 1071
+        text: He was on the road near here when he learned that he had been deposed.
+        lonlat: [38.42, 40.29]
+        lp: t
+    arrows:
+      - side: byz
+        label: Romanos IV
+        via: [[42.55, 39.1], [42.0, 39.6], [41.3, 39.88], [40.2, 40.0], [39.3, 40.15], [38.45, 40.27], [37.4, 40.35], [36.6, 40.32]]
+  - title: An emperor against an emperor
+    date: autumn 1071 – June 1072
+    when: "1071-11"
+    borders: "1071-11"
+    countries: [tr]
+    commanders: [romanos-iv-diogenes]
+    body:
+      - "Romanos gathered men in the castle of Dokeia. Constantine, a son of the Caesar John Doukas, came against him with the Normans of Robert Crispin, who had a score to settle. Near Amaseia the Cappadocian general Theodore Alyates fought for Romanos, lost, and was blinded with tent pegs. Romanos had to leave for Cappadocia and shut himself up in the fort of Tyropoion."
+      - "Khatchatur, the Armenian governor of Antioch, had been sent to fight him and joined him instead. He owed him his office. He took Romanos over the Taurus to Cilicia, and there they sat through the winter. Attaleiates thinks that this was the mistake, because it gave the other side time. Michael offered pardon, says Psellos, and Romanos would hear of nothing but the throne."
+      - "In the spring of 1072 Andronikos Doukas, who had left him in the lurch at Manzikert, came through the hills of Isauria. Crispin’s charge broke Khatchatur’s line. Romanos held Adana until there was nothing more to eat. The help that he expected from the sultan did not come. It was agreed that he should give up the crown and become a monk, and three bishops swore that no harm would come to him."
+    facts:
+      - ["Under arms", "Greeks and Armenians on both sides, Normans for Michael"]
+      - [Winter quarters, "Cilicia, 1071–1072"]
+      - [Surrender, "Adana, spring or early summer 1072"]
+    markers:
+      - kind: event
+        side: byz
+        name: Dokeia
+        date: autumn 1071
+        text: Romanos gathered troops in the castle here.
+        lonlat: [36.55, 40.32]
+        lp: r
+      - kind: battle
+        side: byz
+        name: Amaseia (approximate)
+        date: autumn 1071
+        text: Theodore Alyates was beaten here, fighting for Romanos.
+        lonlat: [35.83, 40.65]
+        lp: t
+      - kind: event
+        side: byz
+        name: Tyropoion (approximate)
+        date: late 1071
+        text: A fort in Cappadocia where Khatchatur found him.
+        lonlat: [36.1, 38.75]
+        lp: r
+      - kind: siege
+        side: byz
+        name: Adana
+        date: "1072"
+        text: Romanos gave himself up when the food had run out.
+        lonlat: [35.321, 37.0]
+        lp: b
+    arrows:
+      - side: byz
+        label: Romanos IV
+        phase: 1
+        via: [[36.5, 40.28], [36.2, 39.7], [36.1, 38.8]]
+      - side: byz
+        label: Khatchatur and Romanos
+        phase: 2
+        via: [[36.1, 38.7], [35.4, 38.1], [34.9, 37.45], [35.28, 37.03]]
+      - side: byz
+        label: Andronikos Doukas
+        phase: 3
+        via: [[30.0, 40.2], [31.4, 38.6], [32.5, 37.8], [33.4, 36.75], [34.4, 36.7], [34.9, 36.93], [35.25, 36.98]]
+  - title: Civil war and the settlement of Anatolia
+    date: 1071–1081
+    when: "1072"
+    borders: "1081-06"
+    countries: [tr]
+    body:
+      - "While Romanos was a prisoner the Doukas family had made Michael VII emperor. Romanos was defeated, surrendered at Adana and was blinded in June 1072, dying of his wounds. In the civil wars of the next decade, against Roussel de Bailleul, Nikephoros Botaneiates and Nikephoros Melissenos, emperors and rebels alike hired Turkish bands and let them garrison towns, while Turkmen settled across the plateau. When Alexios I Komnenos seized the throne in April 1081, Suleiman ibn Qutulmish ruled from Nicaea. Many historians see these civil wars, more than the battle itself, as the cause of the loss of Anatolia."
+      - "Matthew of Edessa writes that Alp Arslan wept when he heard of the blinding, called his oath void and sent out his men like “the cubs of lions”. The words are Matthew’s, fifty years on. The sultan himself went east and died in 1072. Who suffered was not in doubt. By 1080, Matthew says, there was no bread in the land, farmers had been killed or taken away, and whole districts stood empty."
+    facts:
+      - [Romanos IV blinded, "29 June 1072, at Kotyaion"]
+      - [Nicaea, "Seat of Suleiman ibn Qutulmish by 1081"]
+    markers:
+      - kind: event
+        name: Adana
+        date: "1072"
+        text: Besieged here by Andronikos Doukas, Romanos surrendered on a promise of safety. He was blinded at Kotyaion on 29 June 1072 and died soon after.
+        lonlat: [35.321, 37.0]
+      - kind: taken
+        side: sel
+        name: Nicaea
+        date: c. 1080–1081
+        text: Turkish troops brought in by rival Byzantine claimants garrisoned the city, and Suleiman ibn Qutulmish made it his capital. In 1081 Alexios I agreed with him a frontier on the river Drakon, on the Gulf of Nicomedia.
+        lonlat: [29.72, 40.43]
+    arrows:
       - side: sel
         label: Suleiman
-        phase: 3
         via: [[32.5, 39.0], [30.8, 39.8], [29.78, 40.38]]
 outcome:
   title: Armenia and Asia Minor lost to the Turks

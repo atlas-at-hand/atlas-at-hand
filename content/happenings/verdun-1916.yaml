@@ -1,0 +1,763 @@
+id: verdun-1916
+name: Battle of Verdun
+kind: battle
+summary: >-
+  Germany attacks the hills around an old French fortress town and cannot stop. For ten months both armies feed men into a strip of ground a few kilometres deep. When it ends the front is almost back where it began, some 300,000 men are dead, and nine villages are gone.
+checked: true
+war: first-world-war
+step: 15
+start: 1916-02-21T06:00
+end: 1916-12-18T18:00
+view:
+  center: [5.3850, 49.2150]
+  size_km: [27, 22]
+sides:
+  - { id: german, name: German army, ink: gold, polities: [germany] }
+  - { id: french, name: French army, ink: blue, polities: [france] }
+  - { id: villagers, name: People of the villages, ink: none }
+
+units:
+  # The German army, right bank of the Meuse
+  - id: de-guns
+    side: german
+    name: "German heavy guns"
+    short: "Guns"
+    type: artillery
+    echelon: army
+    track:
+      - { t: 1916-02-21T06:00, at: [5.3700, 49.3120], facing: 180, state: engaged, frontage_m: 7000, depth_m: 1200, note: "The bombardment begins at a quarter past seven. The army has 1,201 guns, two thirds of them heavy" }
+      - { t: 1916-02-21T16:00, at: [5.3700, 49.3120], facing: 180, state: engaged, frontage_m: 7000, depth_m: 1200 }
+      - { t: 1916-03-10T12:00, at: [5.3900, 49.2950], facing: 180, state: engaged, frontage_m: 7000, depth_m: 1200, note: "Dragged forward through mud as the front moves south" }
+      - { t: 1916-07-12T12:00, at: [5.3900, 49.2950], facing: 180, state: engaged, frontage_m: 7000, depth_m: 1200 }
+      - { t: 1916-12-18T18:00, at: [5.3900, 49.2950], facing: 180, state: engaged, frontage_m: 7000, depth_m: 1200 }
+  - id: de-vii
+    side: german
+    name: "General von Zwehl's VII Reserve Corps"
+    short: "VII Reserve"
+    type: infantry
+    echelon: corps
+    track:
+      - { t: 1916-02-21T06:00, at: [5.3420, 49.2920], facing: 180, state: formed, frontage_m: 3600, depth_m: 700 }
+      - { t: 1916-02-21T16:00, at: [5.3420, 49.2920], facing: 180, state: engaged, frontage_m: 3600, depth_m: 700 }
+      - { t: 1916-02-22T17:00, at: [5.3500, 49.2730], facing: 180, state: engaged, frontage_m: 3400, depth_m: 700, note: "Takes the village of Haumont" }
+      - { t: 1916-02-24T02:00, at: [5.3480, 49.2580], facing: 180, state: engaged, frontage_m: 3400, depth_m: 700, note: "In Samogneux" }
+      - { t: 1916-02-26T12:00, at: [5.3560, 49.2430], facing: 180, state: engaged, frontage_m: 3400, depth_m: 700, note: "Under fire from French guns across the river" }
+      - { t: 1916-03-10T12:00, at: [5.3560, 49.2430], facing: 180, state: formed, frontage_m: 3400, depth_m: 700 }
+      - { t: 1916-06-22T12:00, at: [5.3560, 49.2400], facing: 180, state: formed, frontage_m: 3400, depth_m: 700, note: "Whoever holds this stretch faces the Côte du Poivre" }
+      - { t: 1916-12-14T12:00, at: [5.3560, 49.2400], facing: 180, state: formed, frontage_m: 3400, depth_m: 700 }
+      - { t: 1916-12-15T10:00, at: [5.3560, 49.2400], facing: 180, state: engaged, frontage_m: 3400, depth_m: 700 }
+      - { t: 1916-12-15T14:00, at: [5.3560, 49.2530], facing: 180, state: routed, frontage_m: 2600, depth_m: 700 }
+      - { t: 1916-12-18T18:00, at: [5.3560, 49.2530], facing: 180, state: formed, frontage_m: 2600, depth_m: 700 }
+  - id: de-xviii
+    side: german
+    name: "XVIII Corps"
+    short: "XVIII"
+    type: infantry
+    echelon: corps
+    track:
+      - { t: 1916-02-21T06:00, at: [5.3980, 49.2930], facing: 180, state: formed, frontage_m: 3400, depth_m: 700 }
+      - { t: 1916-02-21T16:45, at: [5.3980, 49.2870], facing: 180, state: engaged, frontage_m: 3400, depth_m: 700, note: "Into the Bois des Caures behind flamethrowers and storm troops with hand grenades" }
+      - { t: 1916-02-22T16:00, at: [5.4020, 49.2740], facing: 180, state: engaged, frontage_m: 3400, depth_m: 700 }
+      - { t: 1916-02-24T14:00, at: [5.4100, 49.2560], facing: 180, state: engaged, frontage_m: 3400, depth_m: 700, note: "Takes Beaumont and the wood behind it" }
+      - { t: 1916-02-26T12:00, at: [5.4080, 49.2370], facing: 180, state: engaged, frontage_m: 3000, depth_m: 700, note: "Through Louvemont" }
+      - { t: 1916-03-10T12:00, at: [5.4080, 49.2370], facing: 180, state: formed, frontage_m: 3000, depth_m: 700 }
+      - { t: 1916-03-20T12:00, at: [5.4080, 49.2370], facing: 180, state: gone, frontage_m: 3000, depth_m: 700 }
+  - id: de-iii
+    side: german
+    name: "General von Lochow's III Corps"
+    short: "III"
+    type: infantry
+    echelon: corps
+    track:
+      - { t: 1916-02-21T06:00, at: [5.4450, 49.2890], facing: 180, state: formed, frontage_m: 3400, depth_m: 700 }
+      - { t: 1916-02-21T16:45, at: [5.4460, 49.2830], facing: 180, state: engaged, frontage_m: 3400, depth_m: 700 }
+      - { t: 1916-02-23T16:00, at: [5.4500, 49.2700], facing: 190, state: engaged, frontage_m: 3400, depth_m: 700, note: "Takes the Herbebois. One division attacks with its band playing" }
+      - { t: 1916-02-24T16:00, at: [5.4480, 49.2520], facing: 180, state: engaged, frontage_m: 3400, depth_m: 700 }
+      - { t: 1916-02-25T15:00, at: [5.4460, 49.2380], facing: 180, state: engaged, frontage_m: 3400, depth_m: 700 }
+      - { t: 1916-02-26T12:00, at: [5.4540, 49.2220], facing: 180, state: engaged, frontage_m: 3200, depth_m: 600 }
+      - { t: 1916-03-04T12:00, at: [5.4430, 49.2210], facing: 200, state: engaged, frontage_m: 3200, depth_m: 600, note: "Takes what is left of the village of Douaumont" }
+      - { t: 1916-04-10T12:00, at: [5.4430, 49.2210], facing: 200, state: formed, frontage_m: 3200, depth_m: 600 }
+      - { t: 1916-05-22T12:00, at: [5.4450, 49.2190], facing: 200, state: engaged, frontage_m: 3200, depth_m: 600, note: "Its 5th Division holds the fort and the ground beside it" }
+      - { t: 1916-05-26T12:00, at: [5.4450, 49.2190], facing: 200, state: formed, frontage_m: 3200, depth_m: 600 }
+      - { t: 1916-06-10T12:00, at: [5.4450, 49.2190], facing: 200, state: gone, frontage_m: 3200, depth_m: 600 }
+  - id: de-24
+    side: german
+    name: "Infantry Regiment 24, from Brandenburg"
+    short: "Regiment 24"
+    type: infantry
+    echelon: regiment
+    track:
+      - { t: 1916-02-24T18:00, at: [5.4430, 49.2440], facing: 180, state: formed, frontage_m: 900, depth_m: 250 }
+      - { t: 1916-02-25T15:00, at: [5.4430, 49.2360], facing: 180, state: engaged, frontage_m: 900, depth_m: 250, note: "Reaches the day's goal in twenty minutes and runs on" }
+      - { t: 1916-02-25T16:30, at: [5.4390, 49.2185], facing: 190, state: engaged, frontage_m: 500, depth_m: 200, note: "On the roof of the fort in falling snow. Their own guns do not believe them and go on firing" }
+      - { t: 1916-02-25T18:00, at: [5.4380, 49.2172], facing: 190, state: formed, frontage_m: 400, depth_m: 200, note: "The fort is theirs, almost without a shot" }
+      - { t: 1916-03-06T12:00, at: [5.4380, 49.2172], facing: 190, state: formed, frontage_m: 400, depth_m: 200 }
+      - { t: 1916-03-10T12:00, at: [5.4400, 49.2300], facing: 0, state: gone, frontage_m: 400, depth_m: 200 }
+  - id: de-xv
+    side: german
+    name: "General von Deimling's XV Corps"
+    short: "XV"
+    type: infantry
+    echelon: corps
+    track:
+      - { t: 1916-02-21T06:00, at: [5.5480, 49.2520], facing: 230, state: formed, frontage_m: 4000, depth_m: 700 }
+      - { t: 1916-02-25T12:00, at: [5.5480, 49.2520], facing: 230, state: moving, frontage_m: 4000, depth_m: 700 }
+      - { t: 1916-02-27T12:00, at: [5.5250, 49.2150], facing: 230, state: engaged, frontage_m: 4000, depth_m: 700, note: "Over the plain, after a French line that has been drawn back to the hills" }
+      - { t: 1916-03-09T12:00, at: [5.5000, 49.2130], facing: 230, state: engaged, frontage_m: 3800, depth_m: 600 }
+      - { t: 1916-05-31T12:00, at: [5.4950, 49.2130], facing: 220, state: formed, frontage_m: 3600, depth_m: 600 }
+      - { t: 1916-06-02T04:00, at: [5.4760, 49.2060], facing: 220, state: engaged, frontage_m: 2600, depth_m: 500, note: "Storms Fort Vaux and gets on its roof" }
+      - { t: 1916-06-07T06:30, at: [5.4740, 49.2040], facing: 220, state: formed, frontage_m: 2600, depth_m: 500 }
+      - { t: 1916-06-23T06:00, at: [5.4740, 49.1990], facing: 220, state: engaged, frontage_m: 2600, depth_m: 400 }
+      - { t: 1916-10-23T12:00, at: [5.4760, 49.1975], facing: 220, state: formed, frontage_m: 2600, depth_m: 400 }
+      - { t: 1916-10-24T18:00, at: [5.4790, 49.2030], facing: 220, state: engaged, frontage_m: 2600, depth_m: 400, note: "Holds the fort of Vaux for another week" }
+      - { t: 1916-11-02T06:00, at: [5.4850, 49.2110], facing: 220, state: moving, frontage_m: 2600, depth_m: 400, note: "Leaves the fort at night after an explosion inside it" }
+      - { t: 1916-11-05T12:00, at: [5.4900, 49.2150], facing: 220, state: formed, frontage_m: 2600, depth_m: 400 }
+      - { t: 1916-12-15T10:00, at: [5.4900, 49.2150], facing: 220, state: engaged, frontage_m: 2600, depth_m: 400 }
+      - { t: 1916-12-15T16:00, at: [5.4960, 49.2280], facing: 220, state: routed, frontage_m: 2600, depth_m: 500 }
+      - { t: 1916-12-18T18:00, at: [5.4960, 49.2280], facing: 220, state: formed, frontage_m: 2600, depth_m: 500 }
+  - id: de-fleury
+    side: german
+    name: "Alpine Corps and Bavarians"
+    short: "Alpine Corps"
+    type: infantry
+    echelon: corps
+    track:
+      - { t: 1916-06-20T12:00, at: [5.4320, 49.2170], facing: 190, state: formed, frontage_m: 3600, depth_m: 600 }
+      - { t: 1916-06-23T05:00, at: [5.4320, 49.2170], facing: 190, state: engaged, frontage_m: 3600, depth_m: 600, note: "After a night of gas shells" }
+      - { t: 1916-06-23T09:00, at: [5.4310, 49.1990], facing: 190, state: engaged, frontage_m: 3400, depth_m: 700, note: "Takes the work of Thiaumont and reaches Fleury" }
+      - { t: 1916-06-25T12:00, at: [5.4310, 49.1990], facing: 190, state: formed, frontage_m: 3400, depth_m: 700, note: "No water comes up. The attack is stopped" }
+      - { t: 1916-07-11T06:00, at: [5.4330, 49.1985], facing: 190, state: engaged, frontage_m: 3400, depth_m: 700 }
+      - { t: 1916-07-12T14:00, at: [5.4330, 49.1980], facing: 190, state: formed, frontage_m: 3400, depth_m: 700 }
+      - { t: 1916-08-17T20:00, at: [5.4330, 49.1980], facing: 190, state: engaged, frontage_m: 3400, depth_m: 700 }
+      - { t: 1916-08-18T12:00, at: [5.4310, 49.2010], facing: 190, state: formed, frontage_m: 3400, depth_m: 600 }
+      - { t: 1916-09-20T12:00, at: [5.4310, 49.2010], facing: 190, state: formed, frontage_m: 3400, depth_m: 600 }
+      - { t: 1916-09-25T12:00, at: [5.4350, 49.2250], facing: 0, state: gone, frontage_m: 3400, depth_m: 600 }
+  - id: de-140
+    side: german
+    name: "Thirty men of Infantry Regiment 140"
+    short: "140th"
+    type: infantry
+    echelon: company
+    strength: 30
+    track:
+      - { t: 1916-07-11T20:00, at: [5.4420, 49.1970], facing: 200, state: formed, frontage_m: 250, depth_m: 120 }
+      - { t: 1916-07-12T08:00, at: [5.4393, 49.1886], facing: 200, state: engaged, frontage_m: 200, depth_m: 100, note: "On top of Fort Souville" }
+      - { t: 1916-07-12T11:00, at: [5.4393, 49.1886], facing: 200, state: engaged, frontage_m: 200, depth_m: 100 }
+      - { t: 1916-07-12T14:00, at: [5.4420, 49.1960], facing: 200, state: gone, frontage_m: 200, depth_m: 100 }
+  - id: de-october
+    side: german
+    name: "Four German divisions"
+    short: "Four divisions"
+    type: infantry
+    echelon: corps
+    track:
+      - { t: 1916-09-20T12:00, at: [5.4300, 49.2040], facing: 190, state: formed, frontage_m: 5200, depth_m: 700, note: "Some of them are worn out" }
+      - { t: 1916-10-20T06:00, at: [5.4300, 49.2040], facing: 190, state: engaged, frontage_m: 5200, depth_m: 700, note: "Shelled for six days with more than 850,000 shells" }
+      - { t: 1916-10-24T11:40, at: [5.4300, 49.2040], facing: 190, state: engaged, frontage_m: 5200, depth_m: 700, note: "The attack comes out of the fog" }
+      - { t: 1916-10-24T15:00, at: [5.4320, 49.2300], facing: 190, state: routed, frontage_m: 4600, depth_m: 700, note: "More than 6,000 are taken prisoner in two days" }
+      - { t: 1916-10-26T12:00, at: [5.4320, 49.2320], facing: 190, state: formed, frontage_m: 4600, depth_m: 700 }
+      - { t: 1916-12-09T06:00, at: [5.4320, 49.2320], facing: 190, state: engaged, frontage_m: 4600, depth_m: 700 }
+      - { t: 1916-12-15T10:00, at: [5.4320, 49.2320], facing: 190, state: engaged, frontage_m: 4600, depth_m: 700, note: "Five divisions stand here by now, two of them with less than half of their men" }
+      - { t: 1916-12-15T15:00, at: [5.4350, 49.2430], facing: 190, state: captured, frontage_m: 4200, depth_m: 700, note: "Of 21,000 men in front 13,500 are lost. Most are taken prisoner in their shelters" }
+      - { t: 1916-12-16T12:00, at: [5.4350, 49.2430], facing: 190, state: gone, frontage_m: 4200, depth_m: 700 }
+  - id: de-pioneers
+    side: german
+    name: "Captain Prollius and 26 pioneers"
+    short: "Pioneers"
+    type: engineers
+    echelon: company
+    strength: 27
+    track:
+      - { t: 1916-10-24T07:00, at: [5.4380, 49.2168], facing: 190, state: formed, frontage_m: 200, depth_m: 100, note: "The garrison left the burning fort yesterday evening. These men went back in this morning" }
+      - { t: 1916-10-24T15:00, at: [5.4380, 49.2168], facing: 190, state: engaged, frontage_m: 200, depth_m: 100 }
+      - { t: 1916-10-24T20:00, at: [5.4380, 49.2168], facing: 190, state: captured, frontage_m: 200, depth_m: 100 }
+      - { t: 1916-10-25T08:00, at: [5.4380, 49.2168], facing: 190, state: gone, frontage_m: 200, depth_m: 100 }
+  # The German army, left bank
+  - id: de-west
+    side: german
+    name: "German corps on the left bank"
+    short: "West group"
+    type: infantry
+    echelon: corps
+    track:
+      - { t: 1916-02-21T06:00, at: [5.2350, 49.2750], facing: 180, state: formed, frontage_m: 7500, depth_m: 700 }
+      - { t: 1916-03-06T10:00, at: [5.2450, 49.2700], facing: 180, state: engaged, frontage_m: 8000, depth_m: 700, note: "General von Gossler's VI Reserve Corps, and more corps after it" }
+      - { t: 1916-03-07T12:00, at: [5.2550, 49.2530], facing: 180, state: engaged, frontage_m: 8000, depth_m: 800, note: "Over the brook of Forges" }
+      - { t: 1916-03-14T12:00, at: [5.2450, 49.2480], facing: 180, state: engaged, frontage_m: 7500, depth_m: 800, note: "On the lower top of the Mort-Homme" }
+      - { t: 1916-04-09T12:00, at: [5.2350, 49.2430], facing: 180, state: engaged, frontage_m: 7500, depth_m: 800, note: "Two villages have been taken in the last days" }
+      - { t: 1916-05-07T12:00, at: [5.2350, 49.2380], facing: 180, state: engaged, frontage_m: 7500, depth_m: 700, note: "Hill 304. French shells keep everyone off the crest itself" }
+      - { t: 1916-05-24T12:00, at: [5.2400, 49.2330], facing: 180, state: engaged, frontage_m: 7500, depth_m: 700, note: "Takes Cumières" }
+      - { t: 1916-06-15T12:00, at: [5.2400, 49.2330], facing: 180, state: formed, frontage_m: 7500, depth_m: 700 }
+      - { t: 1916-12-18T18:00, at: [5.2400, 49.2330], facing: 180, state: formed, frontage_m: 7500, depth_m: 700 }
+  # The French army, right bank
+  - id: fr-72
+    side: french
+    name: "72nd Division"
+    short: "72nd"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1916-02-21T06:00, at: [5.3400, 49.2790], facing: 0, state: formed, frontage_m: 3600, depth_m: 700 }
+      - { t: 1916-02-21T17:00, at: [5.3400, 49.2790], facing: 0, state: engaged, frontage_m: 3600, depth_m: 700 }
+      - { t: 1916-02-22T17:00, at: [5.3460, 49.2630], facing: 0, state: engaged, frontage_m: 3000, depth_m: 700 }
+      - { t: 1916-02-23T20:00, at: [5.3480, 49.2530], facing: 0, state: engaged, frontage_m: 2600, depth_m: 700 }
+      - { t: 1916-02-24T16:00, at: [5.3600, 49.2350], facing: 0, state: routed, frontage_m: 2000, depth_m: 900 }
+      - { t: 1916-02-25T12:00, at: [5.3750, 49.2000], facing: 0, state: gone, frontage_m: 2000, depth_m: 900 }
+  - id: fr-driant
+    side: french
+    name: "56th and 59th Chasseurs"
+    short: "Chasseurs"
+    type: infantry
+    echelon: battalion
+    strength: 1200
+    track:
+      - { t: 1916-02-21T06:00, at: [5.4030, 49.2770], facing: 0, state: formed, frontage_m: 1400, depth_m: 500 }
+      - { t: 1916-02-21T07:15, at: [5.4030, 49.2770], facing: 0, state: engaged, frontage_m: 1400, depth_m: 500, note: "Under the bombardment for more than nine hours" }
+      - { t: 1916-02-21T17:00, at: [5.4030, 49.2760], facing: 0, state: engaged, frontage_m: 1300, depth_m: 450, note: "Those who are left shoot from what is left of the trenches" }
+      - { t: 1916-02-22T12:00, at: [5.4040, 49.2740], facing: 0, state: engaged, frontage_m: 1000, depth_m: 400 }
+      - { t: 1916-02-22T16:30, at: [5.4060, 49.2690], facing: 0, state: routed, frontage_m: 600, depth_m: 300, strength: 118, note: "Surrounded. Some hundred and more get away to Beaumont" }
+      - { t: 1916-02-23T06:00, at: [5.4080, 49.2520], facing: 180, state: gone, frontage_m: 300, depth_m: 200, strength: 118 }
+  - id: fr-51
+    side: french
+    name: "51st Division"
+    short: "51st"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1916-02-21T06:00, at: [5.4500, 49.2740], facing: 0, state: formed, frontage_m: 3600, depth_m: 700 }
+      - { t: 1916-02-21T17:00, at: [5.4500, 49.2740], facing: 0, state: engaged, frontage_m: 3600, depth_m: 700 }
+      - { t: 1916-02-23T16:00, at: [5.4500, 49.2590], facing: 0, state: engaged, frontage_m: 3400, depth_m: 700 }
+      - { t: 1916-02-24T16:00, at: [5.4500, 49.2420], facing: 0, state: routed, frontage_m: 2800, depth_m: 900 }
+      - { t: 1916-02-25T14:00, at: [5.4450, 49.2050], facing: 0, state: gone, frontage_m: 2000, depth_m: 900 }
+  - id: fr-xx
+    side: french
+    name: "General Balfourier's XX Corps"
+    short: "XX"
+    type: infantry
+    echelon: corps
+    track:
+      - { t: 1916-02-24T18:00, at: [5.4050, 49.1730], facing: 20, state: moving, frontage_m: 900, depth_m: 3000, note: "Marched up through the snow and sent into the line on arrival" }
+      - { t: 1916-02-25T16:00, at: [5.4250, 49.2090], facing: 0, state: formed, frontage_m: 4800, depth_m: 700 }
+      - { t: 1916-02-26T12:00, at: [5.4330, 49.2130], facing: 0, state: engaged, frontage_m: 4600, depth_m: 600 }
+      - { t: 1916-03-02T12:00, at: [5.4300, 49.2160], facing: 0, state: engaged, frontage_m: 4600, depth_m: 600 }
+      - { t: 1916-03-10T12:00, at: [5.4350, 49.2100], facing: 0, state: formed, frontage_m: 4600, depth_m: 600 }
+      - { t: 1916-04-12T12:00, at: [5.4350, 49.2100], facing: 0, state: formed, frontage_m: 4600, depth_m: 600 }
+      - { t: 1916-04-14T12:00, at: [5.4100, 49.1760], facing: 200, state: gone, frontage_m: 900, depth_m: 3000 }
+  - id: fr-poivre
+    side: french
+    name: "The French on the Côte du Poivre"
+    short: "Poivre"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1916-02-25T12:00, at: [5.3650, 49.2260], facing: 0, state: engaged, frontage_m: 3600, depth_m: 500 }
+      - { t: 1916-04-09T12:00, at: [5.3650, 49.2260], facing: 0, state: engaged, frontage_m: 3600, depth_m: 500, note: "Holds against another attack" }
+      - { t: 1916-04-20T12:00, at: [5.3650, 49.2260], facing: 0, state: formed, frontage_m: 3600, depth_m: 500 }
+      - { t: 1916-12-14T12:00, at: [5.3650, 49.2260], facing: 0, state: formed, frontage_m: 3600, depth_m: 500 }
+      - { t: 1916-12-15T10:00, at: [5.3650, 49.2260], facing: 0, state: engaged, frontage_m: 3600, depth_m: 500 }
+      - { t: 1916-12-15T14:00, at: [5.3650, 49.2420], facing: 0, state: engaged, frontage_m: 3600, depth_m: 500, note: "Takes Vacherauville and the hill behind it" }
+      - { t: 1916-12-18T18:00, at: [5.3620, 49.2430], facing: 0, state: formed, frontage_m: 3600, depth_m: 500 }
+  - id: fr-centre
+    side: french
+    name: "French divisions before Souville"
+    short: "Before Souville"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1916-04-12T12:00, at: [5.4350, 49.2040], facing: 0, state: formed, frontage_m: 4200, depth_m: 500, note: "Division after division takes its turn" }
+      - { t: 1916-05-22T12:00, at: [5.4450, 49.2030], facing: 0, state: engaged, frontage_m: 3600, depth_m: 500 }
+      - { t: 1916-06-09T12:00, at: [5.4300, 49.2020], facing: 0, state: engaged, frontage_m: 4200, depth_m: 500 }
+      - { t: 1916-06-23T05:00, at: [5.4300, 49.2020], facing: 0, state: engaged, frontage_m: 4200, depth_m: 500 }
+      - { t: 1916-06-23T09:00, at: [5.4330, 49.1890], facing: 0, state: engaged, frontage_m: 3600, depth_m: 400, note: "Driven back to the last ridge before the town" }
+      - { t: 1916-07-12T10:00, at: [5.4350, 49.1870], facing: 0, state: engaged, frontage_m: 3600, depth_m: 400, note: "Machine gunners climb out of the fort and stop the attack" }
+      - { t: 1916-08-18T12:00, at: [5.4350, 49.1890], facing: 0, state: formed, frontage_m: 3600, depth_m: 400 }
+      - { t: 1916-10-23T06:00, at: [5.4350, 49.1890], facing: 0, state: formed, frontage_m: 3600, depth_m: 400 }
+      - { t: 1916-10-23T20:00, at: [5.4250, 49.1750], facing: 200, state: gone, frontage_m: 3000, depth_m: 400 }
+  - id: fr-5
+    side: french
+    name: "General Mangin's 5th Division"
+    short: "Mangin's 5th"
+    type: infantry
+    echelon: division
+    strength: 12000
+    track:
+      - { t: 1916-05-17T06:00, at: [5.4360, 49.2060], facing: 0, state: formed, frontage_m: 1200, depth_m: 700 }
+      - { t: 1916-05-22T11:50, at: [5.4365, 49.2090], facing: 0, state: engaged, frontage_m: 1100, depth_m: 500 }
+      - { t: 1916-05-22T12:10, at: [5.4372, 49.2145], facing: 0, state: engaged, frontage_m: 1000, depth_m: 400, note: "On the fort. They hold half of the roof and never get below" }
+      - { t: 1916-05-24T08:00, at: [5.4372, 49.2140], facing: 0, state: engaged, frontage_m: 900, depth_m: 400, strength: 7000 }
+      - { t: 1916-05-24T18:00, at: [5.4365, 49.2080], facing: 0, state: routed, frontage_m: 900, depth_m: 500, strength: 6360, note: "Cut off men in the fort surrender, about 1,000 of them" }
+      - { t: 1916-05-26T12:00, at: [5.4200, 49.1850], facing: 200, state: gone, frontage_m: 900, depth_m: 500, strength: 6360 }
+  - id: fr-vaux
+    side: french
+    name: "Garrison of Fort Vaux"
+    short: "Fort Vaux"
+    type: infantry
+    echelon: company
+    track:
+      - { t: 1916-05-14T12:00, at: [5.4695, 49.2004], facing: 20, state: formed, frontage_m: 300, depth_m: 150, note: "Crowded with wounded men and with others who sought shelter" }
+      - { t: 1916-06-02T04:00, at: [5.4695, 49.2004], facing: 20, state: engaged, frontage_m: 300, depth_m: 150, note: "Germans stand on the roof. The fight goes on in the dark passages, over walls of sandbags" }
+      - { t: 1916-06-06T20:00, at: [5.4695, 49.2004], facing: 20, state: engaged, frontage_m: 300, depth_m: 150, note: "No water since the 4th" }
+      - { t: 1916-06-07T06:30, at: [5.4695, 49.2004], facing: 20, state: captured, frontage_m: 300, depth_m: 150, strength: 574 }
+      - { t: 1916-06-07T18:00, at: [5.4695, 49.2004], facing: 20, state: gone, frontage_m: 300, depth_m: 150 }
+  - id: fr-347
+    side: french
+    name: "Survivors of the 347th Infantry"
+    short: "347th"
+    type: infantry
+    echelon: company
+    strength: 800
+    track:
+      - { t: 1916-06-05T22:00, at: [5.4270, 49.2060], facing: 0, state: formed, frontage_m: 500, depth_m: 200 }
+      - { t: 1916-06-08T10:00, at: [5.4270, 49.2060], facing: 0, state: engaged, frontage_m: 500, depth_m: 200, note: "The German attack runs over the regiment" }
+      - { t: 1916-06-08T22:00, at: [5.4230, 49.2020], facing: 200, state: routed, frontage_m: 250, depth_m: 150, strength: 40, note: "Some forty men and eight machine guns slip away from a farm that is nearly surrounded" }
+      - { t: 1916-06-09T07:00, at: [5.3870, 49.1660], facing: 200, state: formed, frontage_m: 200, depth_m: 100, strength: 40, note: "In a barracks in Verdun" }
+      - { t: 1916-06-10T22:00, at: [5.3870, 49.1660], facing: 200, state: formed, frontage_m: 200, depth_m: 100 }
+      - { t: 1916-06-11T09:00, at: [5.4310, 49.1905], facing: 20, state: formed, frontage_m: 250, depth_m: 150, strength: 150, note: "Back up to the wood by Fleury, where the rest of the regiment has gathered" }
+      - { t: 1916-06-20T12:00, at: [5.4310, 49.1905], facing: 20, state: formed, frontage_m: 250, depth_m: 150 }
+      - { t: 1916-06-21T12:00, at: [5.4000, 49.1700], facing: 200, state: gone, frontage_m: 200, depth_m: 100, strength: 150 }
+  - id: fr-tunnel
+    side: french
+    name: "Soldiers in the Tavannes tunnel"
+    short: "Tunnel"
+    type: crowd
+    echelon: company
+    track:
+      - { t: 1916-08-20T12:00, at: [5.4528, 49.1800], facing: 90, state: formed, frontage_m: 600, depth_m: 80, note: "A barracks, a hospital and a store of ammunition in one long tube" }
+      - { t: 1916-09-04T21:00, at: [5.4528, 49.1800], facing: 90, state: engaged, frontage_m: 600, depth_m: 80, note: "Grenades catch fire by the entrance" }
+      - { t: 1916-09-06T12:00, at: [5.4528, 49.1800], facing: 90, state: formed, frontage_m: 600, depth_m: 80 }
+      - { t: 1916-09-20T12:00, at: [5.4528, 49.1800], facing: 90, state: gone, frontage_m: 600, depth_m: 80 }
+  # October and December
+  - id: fr-ricm
+    side: french
+    name: "Colonial Regiment of Morocco"
+    short: "Colonials"
+    type: infantry
+    echelon: regiment
+    track:
+      - { t: 1916-08-17T20:00, at: [5.4290, 49.1890], facing: 20, state: formed, frontage_m: 700, depth_m: 250 }
+      - { t: 1916-08-18T10:00, at: [5.4350, 49.1950], facing: 20, state: engaged, frontage_m: 700, depth_m: 250, note: "Clears the last Germans out of what was Fleury" }
+      - { t: 1916-08-24T12:00, at: [5.4350, 49.1950], facing: 20, state: formed, frontage_m: 700, depth_m: 250 }
+      - { t: 1916-08-26T12:00, at: [5.4100, 49.1750], facing: 200, state: gone, frontage_m: 700, depth_m: 250 }
+      - { t: 1916-10-23T22:00, at: [5.4300, 49.1990], facing: 20, state: formed, frontage_m: 900, depth_m: 250 }
+      - { t: 1916-10-24T11:40, at: [5.4300, 49.1990], facing: 20, state: engaged, frontage_m: 900, depth_m: 250 }
+      - { t: 1916-10-24T13:40, at: [5.4340, 49.2090], facing: 20, state: engaged, frontage_m: 900, depth_m: 250 }
+      - { t: 1916-10-24T15:00, at: [5.4385, 49.2165], facing: 20, state: engaged, frontage_m: 600, depth_m: 250, note: "On the fort and into it" }
+      - { t: 1916-10-30T06:00, at: [5.4385, 49.2175], facing: 20, state: formed, frontage_m: 600, depth_m: 250 }
+      - { t: 1916-10-31T06:00, at: [5.4200, 49.1850], facing: 200, state: gone, frontage_m: 600, depth_m: 250 }
+  - id: fr-africans
+    side: french
+    name: "43rd Senegalese Battalion and Somalis"
+    short: "West Africans, Somalis"
+    type: infantry
+    echelon: battalion
+    track:
+      - { t: 1916-10-23T22:00, at: [5.4240, 49.1985], facing: 20, state: formed, frontage_m: 500, depth_m: 250, note: "Men from all over French West Africa, with two companies of Somalis" }
+      - { t: 1916-10-24T11:40, at: [5.4240, 49.1985], facing: 20, state: engaged, frontage_m: 500, depth_m: 250, note: "With the colonial regiment over the first German trenches" }
+      - { t: 1916-10-24T13:40, at: [5.4280, 49.2090], facing: 20, state: engaged, frontage_m: 500, depth_m: 250 }
+      - { t: 1916-10-24T15:30, at: [5.4320, 49.2150], facing: 20, state: engaged, frontage_m: 500, depth_m: 250 }
+      - { t: 1916-10-30T06:00, at: [5.4320, 49.2160], facing: 20, state: formed, frontage_m: 500, depth_m: 250 }
+      - { t: 1916-10-31T06:00, at: [5.4150, 49.1850], facing: 200, state: gone, frontage_m: 500, depth_m: 250 }
+  - id: fr-tirailleurs
+    side: french
+    name: "Zouaves and North African tirailleurs"
+    short: "Zouaves, tirailleurs"
+    type: infantry
+    echelon: brigade
+    track:
+      - { t: 1916-10-23T22:00, at: [5.4130, 49.2010], facing: 20, state: formed, frontage_m: 1300, depth_m: 300 }
+      - { t: 1916-10-24T11:40, at: [5.4130, 49.2010], facing: 20, state: engaged, frontage_m: 1300, depth_m: 300 }
+      - { t: 1916-10-24T13:00, at: [5.4180, 49.2090], facing: 20, state: engaged, frontage_m: 1300, depth_m: 300, note: "Thiaumont is French again" }
+      - { t: 1916-10-24T15:30, at: [5.4230, 49.2200], facing: 20, state: engaged, frontage_m: 1300, depth_m: 300, note: "In the village of Douaumont, or where it was" }
+      - { t: 1916-10-31T06:00, at: [5.4230, 49.2200], facing: 20, state: formed, frontage_m: 1300, depth_m: 300 }
+      - { t: 1916-11-01T06:00, at: [5.4050, 49.1900], facing: 200, state: gone, frontage_m: 1300, depth_m: 300 }
+  - id: fr-133
+    side: french
+    name: "General Passaga's 133rd Division"
+    short: "133rd"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1916-10-23T22:00, at: [5.4470, 49.1950], facing: 20, state: formed, frontage_m: 1700, depth_m: 400 }
+      - { t: 1916-10-24T11:40, at: [5.4470, 49.1950], facing: 20, state: engaged, frontage_m: 1700, depth_m: 400 }
+      - { t: 1916-10-24T15:00, at: [5.4530, 49.2110], facing: 20, state: engaged, frontage_m: 1700, depth_m: 400, note: "Clears the wood of la Caillette" }
+      - { t: 1916-10-30T06:00, at: [5.4530, 49.2120], facing: 20, state: formed, frontage_m: 1700, depth_m: 400 }
+      - { t: 1916-12-14T12:00, at: [5.4530, 49.2160], facing: 10, state: formed, frontage_m: 2000, depth_m: 400 }
+      - { t: 1916-12-15T10:00, at: [5.4530, 49.2160], facing: 10, state: engaged, frontage_m: 2000, depth_m: 400 }
+      - { t: 1916-12-15T15:00, at: [5.4620, 49.2360], facing: 10, state: engaged, frontage_m: 2000, depth_m: 400 }
+      - { t: 1916-12-18T18:00, at: [5.4650, 49.2370], facing: 10, state: formed, frontage_m: 2000, depth_m: 400, note: "By the ruins of Bezonvaux" }
+  - id: fr-74
+    side: french
+    name: "General de Lardemelle's 74th Division"
+    short: "74th"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1916-10-23T22:00, at: [5.4670, 49.1920], facing: 30, state: formed, frontage_m: 1700, depth_m: 400 }
+      - { t: 1916-10-24T11:40, at: [5.4670, 49.1920], facing: 30, state: engaged, frontage_m: 1700, depth_m: 400 }
+      - { t: 1916-10-24T16:00, at: [5.4700, 49.1960], facing: 30, state: engaged, frontage_m: 1700, depth_m: 400, note: "Stopped before Fort Vaux" }
+      - { t: 1916-11-02T08:00, at: [5.4705, 49.1995], facing: 30, state: moving, frontage_m: 1500, depth_m: 400 }
+      - { t: 1916-11-03T02:00, at: [5.4720, 49.2020], facing: 30, state: formed, frontage_m: 1500, depth_m: 400, note: "A company finds the fort empty" }
+      - { t: 1916-11-05T12:00, at: [5.4790, 49.2060], facing: 30, state: formed, frontage_m: 1700, depth_m: 400 }
+      - { t: 1916-12-18T18:00, at: [5.4790, 49.2060], facing: 30, state: formed, frontage_m: 1700, depth_m: 400 }
+  - id: fr-december
+    side: french
+    name: "Divisions of the December attack"
+    short: "December attack"
+    type: infantry
+    echelon: corps
+    track:
+      - { t: 1916-12-12T12:00, at: [5.4170, 49.2210], facing: 10, state: formed, frontage_m: 3400, depth_m: 500, note: "Among them the 37th and the 38th, with many North Africans" }
+      - { t: 1916-12-15T10:00, at: [5.4170, 49.2210], facing: 10, state: engaged, frontage_m: 3400, depth_m: 500 }
+      - { t: 1916-12-15T14:00, at: [5.4130, 49.2380], facing: 10, state: engaged, frontage_m: 3400, depth_m: 500, note: "Through Louvemont" }
+      - { t: 1916-12-18T18:00, at: [5.4150, 49.2400], facing: 10, state: formed, frontage_m: 3400, depth_m: 500 }
+  # The French army, left bank
+  - id: fr-67
+    side: french
+    name: "67th Division"
+    short: "67th"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1916-02-21T06:00, at: [5.2500, 49.2530], facing: 0, state: formed, frontage_m: 6500, depth_m: 500 }
+      - { t: 1916-03-06T10:00, at: [5.2500, 49.2530], facing: 0, state: engaged, frontage_m: 6500, depth_m: 500 }
+      - { t: 1916-03-07T12:00, at: [5.2550, 49.2330], facing: 0, state: engaged, frontage_m: 6000, depth_m: 600 }
+      - { t: 1916-03-20T12:00, at: [5.2500, 49.2270], facing: 0, state: formed, frontage_m: 6000, depth_m: 600 }
+      - { t: 1916-04-01T12:00, at: [5.2550, 49.2050], facing: 180, state: gone, frontage_m: 6000, depth_m: 600 }
+  - id: fr-west
+    side: french
+    name: "The French on the Mort-Homme and Hill 304"
+    short: "Left bank"
+    type: infantry
+    echelon: corps
+    track:
+      - { t: 1916-04-01T06:00, at: [5.2350, 49.2280], facing: 0, state: formed, frontage_m: 7200, depth_m: 600 }
+      - { t: 1916-04-09T12:00, at: [5.2350, 49.2280], facing: 0, state: engaged, frontage_m: 7200, depth_m: 600 }
+      - { t: 1916-05-07T12:00, at: [5.2350, 49.2210], facing: 0, state: engaged, frontage_m: 7200, depth_m: 500 }
+      - { t: 1916-05-24T12:00, at: [5.2400, 49.2185], facing: 0, state: engaged, frontage_m: 7200, depth_m: 500 }
+      - { t: 1916-06-15T12:00, at: [5.2400, 49.2185], facing: 0, state: formed, frontage_m: 7200, depth_m: 500 }
+      - { t: 1916-12-18T18:00, at: [5.2400, 49.2185], facing: 0, state: formed, frontage_m: 7200, depth_m: 500 }
+  - id: fr-guns
+    side: french
+    name: "French guns behind the ridge of Marre"
+    short: "Guns"
+    type: artillery
+    echelon: corps
+    track:
+      - { t: 1916-02-24T12:00, at: [5.2930, 49.1960], facing: 40, state: engaged, frontage_m: 4000, depth_m: 500, note: "They fire over the river into the side of the German attack" }
+      - { t: 1916-06-22T22:00, at: [5.2930, 49.1960], facing: 40, state: engaged, frontage_m: 4000, depth_m: 500 }
+      - { t: 1916-12-18T18:00, at: [5.2930, 49.1960], facing: 40, state: engaged, frontage_m: 4000, depth_m: 500 }
+  # The road, the villages
+  - id: fr-lorries
+    side: french
+    name: "Lorries from Bar-le-Duc"
+    short: "Lorries"
+    type: baggage
+    echelon: corps
+    track:
+      - { t: 1916-02-26T06:00, at: [5.2925, 49.1120], facing: 15, state: moving, frontage_m: 120, depth_m: 3500, note: "One vehicle every fourteen seconds" }
+      - { t: 1916-12-18T18:00, at: [5.2925, 49.1120], facing: 15, state: moving, frontage_m: 120, depth_m: 3500 }
+  - id: fr-road
+    side: french
+    name: "Territorials mending the road"
+    short: "Territorials"
+    type: engineers
+    echelon: brigade
+    track:
+      - { t: 1916-02-27T06:00, at: [5.3090, 49.1390], facing: 45, state: moving, frontage_m: 100, depth_m: 1600, note: "Men too old for the front. They throw stones under the wheels" }
+      - { t: 1916-12-18T18:00, at: [5.3090, 49.1390], facing: 45, state: moving, frontage_m: 100, depth_m: 1600 }
+  - id: vi-fleury
+    side: villagers
+    name: "The people of Fleury"
+    short: "Fleury"
+    type: crowd
+    echelon: company
+    strength: 422
+    track:
+      - { t: 1916-02-21T08:00, at: [5.4353, 49.1956], facing: 200, state: formed, frontage_m: 250, depth_m: 100, note: "Woken by the guns and told to leave" }
+      - { t: 1916-02-21T14:00, at: [5.4353, 49.1956], facing: 200, state: moving, frontage_m: 60, depth_m: 500 }
+      - { t: 1916-02-21T20:00, at: [5.4080, 49.1780], facing: 220, state: moving, frontage_m: 60, depth_m: 500, note: "On foot through the snow" }
+      - { t: 1916-02-22T10:00, at: [5.3300, 49.1480], facing: 240, state: gone, frontage_m: 60, depth_m: 500 }
+
+people:
+  - id: driant
+    name: "Émile Driant"
+    role: "Commander of the Chasseurs in the Bois des Caures, writer and member of parliament, 60 years old"
+    side: french
+    later: "The Germans buried him and wrote to his widow by way of Switzerland. He lies in the wood today, by a monument to him and his men."
+    track:
+      - { t: 1916-02-21T06:00, at: [5.4050, 49.2716] }
+      - { t: 1916-02-22T12:00, at: [5.4050, 49.2716] }
+      - { t: 1916-02-22T16:30, at: [5.4060, 49.2690] }
+    events:
+      - { t: 1916-02-21T06:30, kind: action, text: "He had warned parliament that the forts around Verdun had been stripped of their guns" }
+      - { t: 1916-02-22T15:00, kind: command, text: "Orders those who are left to fall back" }
+      - { t: 1916-02-22T16:30, kind: killed, text: "Shot as he leaves the wood" }
+  - id: chenot
+    name: "Warrant Officer Chenot"
+    role: "Keeper of Fort Douaumont and its one working gun turret"
+    side: french
+    track:
+      - { t: 1916-02-21T06:00, at: [5.4380, 49.2168] }
+      - { t: 1916-02-25T17:00, at: [5.4380, 49.2168] }
+    events:
+      - { t: 1916-02-25T17:00, kind: captured, text: "Taken with his gunners and the elderly soldiers in the cellars" }
+      - { t: 1916-02-26T12:00, kind: leaves }
+  - id: kunze
+    name: "Sergeant Kunze"
+    role: "Pioneer of Regiment 24"
+    side: german
+    track:
+      - { t: 1916-02-25T15:00, with: de-24 }
+      - { t: 1916-02-25T16:30, at: [5.4394, 49.2182] }
+      - { t: 1916-02-25T18:00, at: [5.4380, 49.2170] }
+      - { t: 1916-02-26T12:00, at: [5.4380, 49.2170] }
+    events:
+      - { t: 1916-02-25T16:40, kind: action, text: "Climbs through a gun slit of the ditch and walks alone through the passages of the fort" }
+      - { t: 1916-02-26T12:00, kind: leaves }
+  - id: radtke
+    name: "Lieutenant Eugen Radtke"
+    role: "Reserve officer of Regiment 24"
+    side: german
+    track:
+      - { t: 1916-02-25T15:00, with: de-24 }
+      - { t: 1916-02-26T12:00, with: de-24 }
+    events:
+      - { t: 1916-02-25T17:15, kind: command, text: "Brings the small groups together and secures the fort" }
+      - { t: 1916-02-26T12:00, kind: leaves }
+  - id: brandis
+    name: "Lieutenant Cordt von Brandis"
+    role: "Officer of Regiment 24"
+    side: german
+    track:
+      - { t: 1916-02-25T15:00, with: de-24 }
+      - { t: 1916-02-26T12:00, with: de-24 }
+    events:
+      - { t: 1916-02-25T18:00, kind: action, text: "Arrives last and takes the report to headquarters. He gets the highest medal, and Radtke and Kunze get none" }
+      - { t: 1916-02-26T12:00, kind: leaves }
+  - id: petain
+    name: "Philippe Pétain"
+    role: "General. He takes over the defence at eleven at night on 25 February"
+    side: french
+    later: "In 1940 he became head of the French state that worked with Nazi Germany. A court condemned him for it in 1945."
+    track:
+      - { t: 1916-02-25T23:00, at: [5.2852, 49.0915], note: "His headquarters are at Souilly, down this road and beyond the edge of the map" }
+      - { t: 1916-05-01T12:00, at: [5.2852, 49.0915] }
+    events:
+      - { t: 1916-02-26T08:00, kind: command, text: "Orders the forts manned again and the divisions changed often, before they are used up" }
+      - { t: 1916-04-10T09:00, kind: command, text: "His order of the day ends \"Courage! We shall beat them!\"" }
+      - { t: 1916-05-01T12:00, kind: leaves, text: "Promoted. General Nivelle takes his place" }
+  - id: de-gaulle
+    name: "Captain Charles de Gaulle"
+    role: "Company commander of the 33rd Infantry, 25 years old"
+    side: french
+    later: "He was a prisoner to the end of the war. In 1940 he led the French who fought on against Germany."
+    track:
+      - { t: 1916-02-26T18:00, at: [5.4300, 49.2195] }
+      - { t: 1916-03-02T12:00, at: [5.4300, 49.2195] }
+    events:
+      - { t: 1916-03-02T12:00, kind: captured, text: "Taken as his company is overrun by the village of Douaumont" }
+      - { t: 1916-03-04T12:00, kind: leaves }
+  - id: raynal
+    name: "Major Sylvain-Eugène Raynal"
+    role: "Commander of Fort Vaux. He still walks with the stick of a wounded man"
+    side: french
+    later: "The Crown Prince gave him a sword as a mark of respect. He came home from a prison camp in 1918 and published his diary."
+    track:
+      - { t: 1916-05-14T12:00, at: [5.4695, 49.2004] }
+      - { t: 1916-06-07T06:30, at: [5.4695, 49.2004] }
+      - { t: 1916-06-07T18:00, at: [5.4900, 49.2150] }
+    events:
+      - { t: 1916-06-04T11:30, kind: action, text: "Sends off his last pigeon" }
+      - { t: 1916-06-04T16:00, kind: command, text: "Gives out no more water that day, to save the little that is left" }
+      - { t: 1916-06-07T06:30, kind: captured, text: "Leaves the fort last, after his wounded" }
+      - { t: 1916-06-08T06:00, kind: leaves }
+  - id: herduin
+    name: "Second Lieutenant Henri Herduin"
+    role: "Company commander of the 347th Infantry, a weaver's son from Reims, 35 years old"
+    side: french
+    later: "His widow and the League of Human Rights fought for his name. A court cleared him and Millant in 1926."
+    track:
+      - { t: 1916-06-05T22:00, with: fr-347 }
+      - { t: 1916-06-11T09:00, with: fr-347 }
+      - { t: 1916-06-11T17:00, at: [5.4310, 49.1905] }
+    events:
+      - { t: 1916-06-11T17:00, kind: killed, text: "Shot by his own men on a colonel's written order, without a trial. He gives the command to fire himself" }
+  - id: millant
+    name: "Second Lieutenant Pierre Millant"
+    role: "Company commander of the 347th Infantry"
+    side: french
+    later: "Cleared by a court in 1926, together with Herduin."
+    track:
+      - { t: 1916-06-05T22:00, with: fr-347 }
+      - { t: 1916-06-11T09:00, with: fr-347 }
+      - { t: 1916-06-11T17:00, at: [5.4312, 49.1904] }
+    events:
+      - { t: 1916-06-11T17:00, kind: killed, text: "Shot beside Herduin" }
+  - id: mangin
+    name: "Charles Mangin"
+    role: "General. In 1910 he wrote a book asking for an army of Africans to fight for France"
+    side: french
+    track:
+      - { t: 1916-10-23T12:00, at: [5.4080, 49.1870] }
+      - { t: 1916-12-18T18:00, at: [5.4080, 49.1870] }
+    events:
+      - { t: 1916-10-24T11:40, kind: command, text: "Sends three divisions into the fog" }
+  - id: croll
+    name: "Major Croll"
+    role: "Battalion commander of the Colonial Regiment of Morocco"
+    side: french
+    track:
+      - { t: 1916-10-24T11:40, at: [5.4300, 49.2000] }
+      - { t: 1916-10-24T14:30, at: [5.4375, 49.2160] }
+      - { t: 1916-10-30T06:00, at: [5.4380, 49.2168] }
+    events:
+      - { t: 1916-10-24T14:40, kind: action, text: "Stands alone before the fort. The battalion that should enter it has lost its way in the fog" }
+      - { t: 1916-10-30T06:00, kind: leaves }
+  - id: dumont
+    name: "Paul Dumont"
+    role: "Sapper"
+    side: french
+    track:
+      - { t: 1916-10-24T11:40, at: [5.4300, 49.1995] }
+      - { t: 1916-10-24T15:00, at: [5.4385, 49.2172] }
+      - { t: 1916-10-30T06:00, at: [5.4385, 49.2172] }
+    events:
+      - { t: 1916-10-24T15:10, kind: action, text: "First into the fort. With four men he takes 28 prisoners in one of its shelters" }
+      - { t: 1916-10-30T06:00, kind: leaves }
+
+places:
+  - { name: Trench of the bayonets, at: [5.4275, 49.2125], text: "A legend of the battle. French soldiers were found here after the war with their rifles upright in the earth, and people believed that a shell had buried them as they stood." }
+
+moments:
+  # English Wikipedia (Battle of Verdun), French Wikipedia (Fleury), Michelin guide
+  - t: 1916-02-21T08:00
+    title: The guns open
+    view: { center: [5.3900, 49.2450], size_km: [23, 18] }
+    body:
+      - "At a quarter past seven in the morning more than 800 German guns begin to fire on French trenches, forts and the town of Verdun. The noise is heard 160 km away. It goes on until late afternoon, with about a million shells."
+      - "The French had taken most guns out of these forts, because Belgian forts had fallen so fast in 1914. Only two or three divisions hold the line. The people of Fleury, a village of farmers and woodcutters, are told to leave in the snow. None of them will live here again."
+      - "Why here? General von Falkenhayn wrote after the war that he had wanted to bleed the French army white. Many historians think that he made that up when the town had not fallen."
+    facts: [["German guns", "1,201 in the army, 808 in the bombardment"], ["French guns", "632"], ["People of Fleury", "422 in 1913"]]
+    doubt: "Falkenhayn's plan is known from a memorandum of Christmas 1915 that nobody has found in the files. Afflerbach thinks that it was written after the war but shows what he thought. Krumeich calls it an excuse, and Foley believes it."
+  # English Wikipedia (Battle of Verdun, Émile Driant), Michelin
+  - t: 1916-02-22T15:30
+    title: The wood of Caures
+    view: { center: [5.4030, 49.2720], size_km: [7, 5.6] }
+    body:
+      - "Two battalions of light infantry hold this wood. Their commander, Émile Driant, sits in parliament and had complained there that Verdun was not ready. The bombardment has turned the trees to splinters. The Germans come with flamethrowers and hand grenades."
+      - "The Chasseurs hold out for a day and a night. On the second afternoon they are surrounded. Driant sends the last of them back and is shot. Of 1,200 men some 120 get away."
+    doubt: "Counts of the survivors run from 110 to 118."
+  # English and French Wikipedia (Fort Douaumont)
+  - t: 1916-02-25T16:45
+    title: A fort with nobody in it
+    view: { center: [5.4360, 49.2190], size_km: [5, 4] }
+    body:
+      - "Fort Douaumont is the largest of all. This afternoon it holds one gun crew and some 57 elderly soldiers, who sit in the cellars because of the shelling. Nobody is on watch. No order to defend the fort has reached anyone."
+      - "Men of a Brandenburg regiment have run past their goal to escape their own shells. In the falling snow they find a gap in the railings. Sergeant Kunze climbs through a gun slit and walks alone down empty passages until he finds the gunners. By dusk the fort is German, almost without a shot."
+      - "At eleven at night General Philippe Pétain takes over the defence."
+    doubt: "Who was first was argued about for years. Lieutenant von Brandis came last and carried the report, and he became the hero."
+  # French Wikipedia (Voie sacrée, Bataille de Verdun), Michelin
+  - t: 1916-03-01T10:00
+    title: One road
+    view: { center: [5.3350, 49.1500], size_km: [16, 12.8] }
+    body:
+      - "The railways to Verdun are cut or under fire. What is left is a narrow road from Bar-le-Duc. A vehicle passes every fourteen seconds, day and night. One that breaks down is pushed into the ditch. Men too old for the front throw stones under the wheels without stopping."
+      - "Pétain sends divisions up for a short time and pulls them out before they are used up. So the battle passes through nearly the whole French army. By July 70 of its 95 divisions have been here. German divisions stay, and are filled up with recruits."
+      - "Beside the fort the village of Douaumont still holds. Tomorrow a young captain, Charles de Gaulle, will be captured there."
+    facts: [["On the road in a week", "90,000 men and 50,000 tonnes"]]
+  # Michelin, English Wikipedia, French Wikipedia
+  - t: 1916-04-09T13:00
+    title: The other bank
+    view: { center: [5.2500, 49.2330], size_km: [13, 10.4] }
+    body:
+      - "French guns behind the hills on the left bank fire into the side of the German attack. Since March the Germans have been trying to take those hills too. One is called Mort-Homme, the dead man, and had that name long before the war. Another has only its height for a name, 304 metres."
+      - "Today they attack on both sides of the river. The gain is a few hundred metres of slope. Pétain writes to his army: 'Courage! We shall beat them!'"
+      - "By the end of May the Germans hold both tops. The shelling has made Hill 304 some metres lower."
+    facts: [["German losses by the end of March", "81,607"]]
+  # English Wikipedia (Battle of Verdun, Fort Douaumont), Michelin
+  - t: 1916-05-22T12:10
+    title: Two days on the roof
+    view: { center: [5.4380, 49.2120], size_km: [5, 4] }
+    body:
+      - "Two weeks ago a store of grenades blew up inside Fort Douaumont and set flamethrower fuel alight. A German doctor who was there counted 800 to 900 dead. Most were walled up in two vaults, where 679 of them still lie."
+      - "Now General Mangin sends his division to take the fort back. After a bombardment on both sides some of his companies have 45 men left before they start. They reach the roof in a quarter of an hour, and there they are stuck. Two days later the Germans cut them off."
+    facts: [["French losses in three days", "5,640 of 12,000"], ["German losses", "about 4,500"]]
+  # Raynal's diary, Bordeaux, French Wikipedia (Fort de Souville)
+  - t: 1916-06-04T11:30
+    title: The last pigeon
+    view: { center: [5.4660, 49.2010], size_km: [4.4, 3.5] }
+    body:
+      - "Germans have been standing on Fort Vaux for two days. Below them Major Raynal and his men fight in dark passages, behind walls of sandbags, against gas and flames. Many more men are crammed in than the fort has room for, and a lot of them are wounded."
+      - "Raynal lets his last pigeon go. 'We are still holding out,' says the paper it carries. 'It is urgent that we should be extricated. This is my last pigeon.' The bird reaches Verdun wounded. The same day a sergeant tells him in a choked voice that the cistern is almost empty. The gauge had been wrong."
+      - "Men lick the damp from the walls. Three days later they give up."
+    facts: [["Prisoners from the fort", "574"], ["German losses around it, 1 to 10 June", "2,742"]]
+    doubt: "Raynal's own diary says that he sent two pigeons that day, and that the wounded one had lost its message. Bordeaux, who wrote in the same year, prints the message as the wounded bird brought it."
+  # French Wikipedia (Henri Herduin)
+  - t: 1916-06-11T16:50
+    title: Shot by their own side
+    view: { center: [5.4200, 49.1930], size_km: [6, 4.8] }
+    body:
+      - "Three days ago the 347th Infantry was overrun near Thiaumont. Two young officers, Henri Herduin and Pierre Millant, got some forty men and eight machine guns out at night. They had no food and no ammunition left. They took them down to Verdun and slept."
+      - "This morning they came back up to the regiment. A paper was waiting. 'Shoot Lieutenants Herduin and Millant immediately.' Herduin asked to be heard, and his letter came back unopened. There is no trial. His own men have to do it, and as the officer in charge cannot, Herduin gives them the order himself."
+      - "'My children, we are not cowards,' he says to them. Ten years later a court clears both men."
+    doubt: "Others were shot on both sides in this war. For Verdun we have no count of them."
+  # English Wikipedia
+  - t: 1916-06-23T09:00
+    title: Green Cross
+    view: { center: [5.4300, 49.1980], size_km: [8, 6.4] }
+    body:
+      - "In the night 116,000 German shells filled with a new gas, marked with a green cross, fell on the French batteries. Many guns are silent. At dawn a wave of Bavarians and other troops comes over the ridge and takes Fleury. They are 5 km from the citadel of Verdun."
+      - "By evening they are stuck. No water comes up, and the French guns begin to fire again. The village will change hands sixteen times by the middle of August. Then nobody can tell where it stood."
+      - "General Nivelle tells his men not to let them pass. Tomorrow the British and French guns begin to fire on the Somme."
+    facts: [["French losses by the end of May", "about 185,000"], ["German losses in June", "near 200,000"]]
+  # English Wikipedia
+  - t: 1916-07-12T09:00
+    title: The roofs of Verdun
+    view: { center: [5.4200, 49.1800], size_km: [9, 7.2] }
+    body:
+      - "Thirty men of a German regiment have climbed onto Fort Souville. From here they can see the roofs of Verdun and the tower of the cathedral. Nobody in their army will come nearer. Sixty French machine gunners have come up out of the fort, and the thirty go back or give up."
+      - "Last night Falkenhayn ordered the army to stop attacking. He needs its guns and divisions on the Somme and in the east. At the end of August he loses his post."
+  # English and French Wikipedia (Tunnel de Tavannes)
+  - t: 1916-09-04T21:00
+    title: The tunnel
+    view: { center: [5.4500, 49.1850], size_km: [6, 4.8] }
+    body:
+      - "The railway tunnel of Tavannes has been a shelter since the war began. Staff officers, reserves, a field hospital and stores of ammunition share it. Bunks stand three high along the wall. This evening grenades by the western entrance catch fire, and the draught carries it inside."
+      - "Men who run out at the other end run into shellfire. The fire kills 474 French soldiers, many of whom had come here to be safe or to be nursed."
+  # French Wikipedia (Fort de Douaumont, Tirailleurs sénégalais), English Wikipedia, Michelin
+  - t: 1916-10-24T14:50
+    title: Out of the fog
+    view: { center: [5.4380, 49.2070], size_km: [6.5, 5.2] }
+    body:
+      - "After four days of heavy shells a fire broke out in Fort Douaumont, and yesterday its garrison left. This morning a captain and 26 pioneers went back in. At twenty to twelve three French divisions walk into thick fog behind a wall of their own shells."
+      - "In the middle goes the Colonial Regiment of Morocco, whose men are French, with a battalion of West Africans and two companies of Somalis. Beside them are Zouaves, Algerians and Tunisians. They take in an afternoon what the Germans took in months. The first man in the fort is a sapper, Paul Dumont."
+      - "The Africans are called Senegalese, but they come from all over French West Africa. Some volunteered. Many were taken by quota, and villages that rose against it were shelled in this same year."
+    facts: [["Prisoners in two days", "more than 6,000"], ["Losses of the colonial regiment that day", "111 dead and 389 wounded"], ["West Africans recruited in the war", "about 200,000, of whom some 30,000 died"]]
+    doubt: "Both a colonial battalion and the 321st Infantry said that they were first on the fort. How many Senegalese and Somalis fell that day we have not found."
+  # English Wikipedia, French Wikipedia (Bataille de Verdun and the villages)
+  - t: 1916-12-18T12:00
+    title: Nine villages
+    view: { center: [5.3950, 49.2300], size_km: [23, 18] }
+    body:
+      - "One more French attack has taken Louvemont and Bezonvaux, or the mud where they were, with over 11,000 prisoners. The Germans are 7.5 km farther from Verdun than in July. The front lies within a few kilometres of where it was in February. The battle has lasted 302 days."
+      - "Nine villages have been wiped out. Six were never built again. Beaumont, Bezonvaux, Cumières, Fleury, Haumont and Louvemont still have a mayor each, and no inhabitants. The state planted forest over the ground, because it was too full of shells and of the dead to be ploughed."
+      - "In the ossuary by Douaumont lie the bones of soldiers of both sides whom nobody could name."
+    facts: [["French dead and missing", "about 162,000"], ["French losses in all", "377,231 (Doughty), or 362,000 (Wendt, 1931)"], ["German dead and missing", "about 143,000"], ["German losses in all", "336,831 (Wendt), or 373,882 (McRandle and Quirk)"]]
+    doubt: "Losses here are the dead, the missing, the wounded and prisoners. The two armies counted in different ways, and the Germans left some lightly wounded men out. Churchill's higher numbers took in the whole Western Front."
+
+notes:
+  - "Divisions and corps were relieved again and again. A unit that stands in one place for months stands for whoever was there, and says so where it can. Its place is drawn by eye from the villages, woods and hills that the sources name."
+  - "The clock runs through ten months. Days of heavy fighting that are not told here happened in nearly every week."
+  - "Times are French time. The Germans were one hour ahead. When exactly Herduin and Millant were shot on 11 June we have not found, and the afternoon is a guess."
+  - "Bordeaux and the Michelin guide were written by Frenchmen during and just after the war, and Raynal wrote about himself. For the German side we have read mostly secondary works."
+sources:
+  - { title: "Wikipedia, Battle of Verdun, with the losses after Wendt, Doughty, McRandle and Quirk, and Foley", url: "https://en.wikipedia.org/wiki/Battle_of_Verdun" }
+  - { title: "Wikipédia, Bataille de Verdun, with its articles on Fleury and the other destroyed villages", url: "https://fr.wikipedia.org/wiki/Bataille_de_Verdun" }
+  - { title: "Wikipédia, Fort de Douaumont, after the French official history", url: "https://fr.wikipedia.org/wiki/Fort_de_Douaumont" }
+  - { title: "Journal du commandant Raynal, Le fort de Vaux (Paris 1919), at the Internet Archive", url: "https://archive.org/search?query=Journal+du+commandant+Raynal" }
+  - { title: "Henry Bordeaux, The Last Days of Fort Vaux (London 1917), at Project Gutenberg", url: "https://www.gutenberg.org/ebooks/48532" }
+  - { title: "The Battle of Verdun (1914-1918), Michelin guide, at Project Gutenberg", url: "https://www.gutenberg.org/ebooks/53408" }
+  - { title: "Wikipédia, Henri Herduin", url: "https://fr.wikipedia.org/wiki/Henri_Herduin" }
+  - { title: "Wikipédia, Tunnel de Tavannes", url: "https://fr.wikipedia.org/wiki/Tunnel_de_Tavannes" }
+  - { title: "Wikipédia, Tirailleurs sénégalais", url: "https://fr.wikipedia.org/wiki/Tirailleurs_s%C3%A9n%C3%A9galais" }
+  - { title: "Wikipédia, Voie sacrée", url: "https://fr.wikipedia.org/wiki/Voie_sacr%C3%A9e_(Meuse)" }

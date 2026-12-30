@@ -5,7 +5,7 @@ import { housesFor } from './houses';
 
 const square = (x: number, y: number, size: number) => [x, y, x + size, y, x + size, y + size, x, y + size];
 const field: Field = {
-  center: [4.41, 50.68], box: [[-3000, -2000], [3000, 2000]], ground: 'stubble', areas: [{ kind: 'woods', label: 'The wood', rings: [square(0, 0, 100)] }],
+  center: [4.41, 50.68], box: [[-3000, -2000], [3000, 2000]], ground: 'stubble', areas: [{ kind: 'woods', label: 'The wood', rings: [square(0, 0, 100)], until: 800 }],
   features: [
     { kind: 'road', name: 'The road', lines: [[0, 0, 100, 0]] },
     { kind: 'village', name: 'Plancenoit', rings: [square(500, 0, 200)] },
@@ -24,6 +24,7 @@ it('names what is there at the time, settlements first', () => {
   expect(labelsOf(field, 0).map(({ name }) => name)).toEqual(['Hof', 'Plancenoit', 'The wood', 'The road']);
   expect(labelsOf(field, 650).map(({ name }) => name)).toContain('New works');
   expect(isThere(field.features[3]!, 700)).toBe(false);
+  expect(labelsOf(field, 800).map(({ name }) => name)).not.toContain('The wood');
 });
 
 it('lines a block with the same houses each time, none beyond its walls by more than a yard', () => {

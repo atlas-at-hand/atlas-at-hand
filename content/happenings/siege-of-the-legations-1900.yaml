@@ -1,0 +1,627 @@
+id: siege-of-the-legations-1900
+name: The siege of the legations in Beijing
+kind: siege
+city: beijing
+streets: true
+war: boxer-rebellion
+step: 3
+summary: >-
+  In the dry summer of 1900 young men called Boxers come to Beijing. They blame the foreigners and their churches for the drought, and kill
+  Chinese Christians. The court joins them. For 55 days the foreign legations and a cathedral are besieged. Officials who warn against the war
+  are beheaded. In August eight foreign armies take the city, plunder it and kill many who had no part in it.
+start: 1900-04-29T09:00
+end: 1901-09-07T14:00
+view: {center: [116.3950, 39.9060], height: 7600, tilt: 42, heading: 0}
+sides:
+  - {id: boxers, name: Boxers, ink: orange}
+  - {id: court, name: The court and its soldiers, ink: purple}
+  - {id: town, name: People of Beijing, ink: gold}
+  - {id: converts, name: Chinese Christians, ink: green}
+  - {id: foreign, name: Foreigners and their guards, ink: blue}
+  - {id: armies, name: The eight armies, ink: navy}
+passages:   # gates, the bridge over the canal and the opening under the wall, which the 3D city lacks
+  - [[116.40050, 39.90070], [116.40055, 39.89870]]
+  - [[116.43180, 39.92290], [116.42830, 39.92290]]
+  - [[116.39113, 39.90880], [116.39108, 39.91060]]
+  - [[116.39105, 39.91100], [116.39100, 39.91330]]
+  - [[116.39097, 39.91400], [116.39095, 39.91500]]
+  - [[116.39080, 39.91760], [116.39078, 39.91830]]
+  - [[116.39070, 39.92100], [116.39068, 39.92330]]
+  - [[116.39320, 39.87180], [116.39330, 39.86850]]
+places:
+  - {name: British Legation, at: [116.39930, 39.90330], text: "The largest of the eleven legations. Most of the foreign civilians live here during the siege."}
+  - {name: The Fu, at: [116.40240, 39.90440], text: "The mansion and park of Prince Su, across the canal from the British Legation. Chinese Christians shelter in it."}
+  - {name: Hanlin Academy, at: [116.39930, 39.90545], text: "The house of the court’s scholars, with its library."}
+  - {name: French Legation, at: [116.40450, 39.90230], text: "French and Austrian sailors hold it."}
+  - {name: Beitang, at: [116.37255, 39.92391], text: "The North Cathedral, inside the walls of the Imperial City."}
+  - {name: Nantang, at: [116.36921, 39.89951], text: "The South Church, on the site of a chapel of 1605."}
+  - {name: Dongtang, at: [116.40591, 39.91595], text: "The East Church."}
+  - {name: Zongli Yamen, at: [116.41500, 39.91310], text: "The office that deals with foreign states. Its place in the lane is approximate."}
+  - {name: Yiluandian, at: [116.37830, 39.91450], text: "A hall by the western lakes, where the empress dowager holds court. The spot shown is approximate."}
+  - {name: Caishikou, at: [116.36800, 39.88800], text: "The vegetable market in the outer city, where criminals are put to death."}
+  - {name: Water Gate, at: [116.40050, 39.89930], text: "The opening through which the canal of the quarter runs out under the city wall."}
+
+units:
+  - {id: fire-dongtang, side: boxers, name: Fire at the East Church, type: fire, track: [{t: 1900-06-13T19:30, at: [116.40591, 39.91595], frontage_m: 40, depth_m: 50}, {t: 1900-06-14T04:00, at: [116.40591, 39.91595], frontage_m: 40, depth_m: 50, state: destroyed}, {t: 1900-06-16T04:00, at: [116.40591, 39.91595], frontage_m: 40, depth_m: 50, state: gone}]}
+  - {id: fire-nantang, side: boxers, name: Fire at the South Church, type: fire, track: [{t: 1900-06-14T11:30, at: [116.36921, 39.89951], frontage_m: 50, depth_m: 60, told: ["about half past eleven (Bishop Favier’s diary)", "11:30"]}, {t: 1900-06-15T12:00, at: [116.36921, 39.89951], frontage_m: 50, depth_m: 60, state: destroyed}, {t: 1900-06-17T04:00, at: [116.36921, 39.89951], frontage_m: 50, depth_m: 60, state: gone}]}
+  - {id: fire-dashilan, side: boxers, name: Fire in the shopping streets, type: fire, track: [{t: 1900-06-16T09:30, at: [116.38980, 39.89440], frontage_m: 60, depth_m: 60, note: "It starts at a shop that sells foreign medicines. The hour is an estimate."}, {t: 1900-06-16T11:00, at: [116.38960, 39.89560], frontage_m: 330, depth_m: 290, note: "The south wind drives it towards the city wall."}, {t: 1900-06-16T20:00, at: [116.38960, 39.89600], frontage_m: 360, depth_m: 380}, {t: 1900-06-17T06:00, at: [116.38960, 39.89600], frontage_m: 360, depth_m: 380, state: destroyed}, {t: 1900-06-18T06:00, at: [116.38960, 39.89600], frontage_m: 360, depth_m: 380, state: gone}]}
+  - {id: fire-tower, side: boxers, name: Fire in the archers’ tower, type: fire, track: [{t: 1900-06-16T11:30, at: [116.39160, 39.89790], frontage_m: 50, depth_m: 24}, {t: 1900-06-16T20:00, at: [116.39160, 39.89790], frontage_m: 50, depth_m: 24, state: destroyed}, {t: 1900-06-17T20:00, at: [116.39160, 39.89790], frontage_m: 50, depth_m: 24, state: gone}]}
+  - {id: fire-hanlin, side: court, name: Fire in the Hanlin Academy, type: fire, track: [{t: 1900-06-23T11:15, at: [116.39930, 39.90600], frontage_m: 50, depth_m: 30, note: "The fire starts in the northern halls, and the wind blows from the north."}, {t: 1900-06-23T12:30, at: [116.39930, 39.90550], frontage_m: 110, depth_m: 110}, {t: 1900-06-23T18:00, at: [116.39930, 39.90550], frontage_m: 110, depth_m: 110, state: destroyed}, {t: 1900-06-24T18:00, at: [116.39930, 39.90550], frontage_m: 110, depth_m: 110, state: gone}]}
+
+  - id: readers
+    side: town
+    name: People at a placard
+    type: crowd
+    track:
+      - {t: 1900-04-29T09:00, at: [116.36715, 39.92180], frontage_m: 22, depth_m: 8, facing: 0, note: "A placard has gone up in the west of the city. Those who can read tell the others what it says. The street is an estimate."}
+      - {t: 1900-04-29T14:00, at: [116.36715, 39.92180], frontage_m: 22, depth_m: 8, facing: 0, state: gone}
+  - id: drill
+    side: boxers
+    name: Young men who drill
+    type: crowd
+    track:
+      - {t: 1900-04-29T09:00, at: [116.36690, 39.91980], frontage_m: 12, depth_m: 16, facing: 180, note: "They bow, say a spell, fall down, and rise with a god in them. Since the spring such groups drill in the capital too. The street is an estimate."}
+      - {t: 1900-04-29T14:00, at: [116.36690, 39.91980], frontage_m: 12, depth_m: 16, facing: 180, state: gone}
+  - id: gansu-gate
+    side: court
+    name: Soldiers from Gansu
+    type: cavalry
+    track:
+      - {t: 1900-06-11T12:00, at: [116.39330, 39.86820], frontage_m: 40, depth_m: 14, facing: 0, note: "Troops of General Dong Fuxiang, many of them Muslims from the far west, camp by the southern gate."}
+      - {t: 1900-06-11T18:00, at: [116.39330, 39.86820], frontage_m: 40, depth_m: 14, facing: 0, state: gone}
+  - id: boxers-east
+    side: boxers
+    name: Boxers who come through the Hata gate
+    type: crowd
+    track:
+      - {t: 1900-06-13T18:00, at: [116.41205, 39.90060], frontage_m: 14, depth_m: 60, facing: 0, note: "They wear red headcloths and sashes, and carry swords and spears."}
+      - {t: 1900-06-13T18:10, at: [116.41205, 39.90060], frontage_m: 14, depth_m: 60, facing: 0, state: moving}
+      - {t: 1900-06-13T19:10, at: [116.40500, 39.91590], frontage_m: 10, depth_m: 60, facing: 0, note: "They burn the churches, schools and hospitals of the missions, one after the other."}
+      - {t: 1900-06-13T21:30, at: [116.40500, 39.91590], frontage_m: 10, depth_m: 60, facing: 0}
+      - {t: 1900-06-14T01:00, at: [116.40500, 39.91590], frontage_m: 10, depth_m: 60, state: gone}
+  - id: boxers-west
+    side: boxers
+    name: Boxers at the South Church
+    type: crowd
+    track:
+      - {t: 1900-06-14T10:30, at: [116.36795, 39.90080], frontage_m: 18, depth_m: 60, facing: 180}
+      - {t: 1900-06-14T11:30, at: [116.36795, 39.90020], frontage_m: 18, depth_m: 60, facing: 90, state: engaged, note: "They burn the church, the hospitals and the houses of Christian families around it, and kill those they find."}
+      - {t: 1900-06-15T07:00, at: [116.36795, 39.90020], frontage_m: 18, depth_m: 60, facing: 90, state: routed, note: "They run from the foreign soldiers."}
+      - {t: 1900-06-15T07:30, at: [116.36770, 39.90600], frontage_m: 18, depth_m: 60, state: gone}
+  - id: rescue
+    side: foreign
+    name: American and Russian marines
+    type: infantry
+    track:
+      - {t: 1900-06-15T06:00, at: [116.39800, 39.90080], frontage_m: 5, depth_m: 22, facing: 270, state: moving, note: "They go out to look for survivors. The hours are estimates."}
+      - {t: 1900-06-15T07:00, at: [116.37060, 39.90060], frontage_m: 5, depth_m: 22, facing: 270, state: engaged, note: "They shoot 26 Boxers, by their own count."}
+      - {t: 1900-06-15T08:30, at: [116.37060, 39.90060], frontage_m: 5, depth_m: 22, facing: 90, state: moving}
+      - {t: 1900-06-15T09:40, at: [116.39800, 39.90080], frontage_m: 5, depth_m: 22, state: gone}
+  - id: saved
+    side: converts
+    name: Survivors from the South Church
+    type: crowd
+    strength: 230
+    track:
+      - {t: 1900-06-15T07:10, at: [116.36960, 39.90070], frontage_m: 10, depth_m: 40, facing: 90, note: "They have hidden among the burned houses for a day and a night."}
+      - {t: 1900-06-15T08:30, at: [116.36960, 39.90070], frontage_m: 5, depth_m: 60, facing: 90, state: moving}
+      - {t: 1900-06-15T09:50, at: [116.40200, 39.90100], frontage_m: 5, depth_m: 60, facing: 90, note: "They are given shelter in the outer courts of Prince Su’s mansion."}
+      - {t: 1900-06-15T11:00, at: [116.40200, 39.90100], frontage_m: 5, depth_m: 60, state: gone}
+  - id: boxers-fire
+    side: boxers
+    name: Boxers in the shopping streets
+    type: crowd
+    track:
+      - {t: 1900-06-16T09:20, at: [116.39180, 39.89350], frontage_m: 16, depth_m: 40, facing: 0, note: "When the wind takes the flames, some of them kneel and beg the god of fire to stop them."}
+      - {t: 1900-06-16T13:00, at: [116.39180, 39.89350], frontage_m: 16, depth_m: 40, facing: 0, state: gone}
+  - id: shopkeepers
+    side: town
+    name: Shopkeepers and their families
+    type: crowd
+    track:
+      - {t: 1900-06-16T09:40, at: [116.39170, 39.89560], frontage_m: 18, depth_m: 120, facing: 180, note: "They carry out what they can. This is the richest shopping quarter of the city."}
+      - {t: 1900-06-16T11:00, at: [116.39170, 39.89560], frontage_m: 18, depth_m: 120, facing: 180, state: moving}
+      - {t: 1900-06-16T11:30, at: [116.39230, 39.88900], frontage_m: 18, depth_m: 120, facing: 180}
+      - {t: 1900-06-17T06:00, at: [116.39230, 39.88900], frontage_m: 18, depth_m: 120, state: gone}
+  - id: officials
+    side: court
+    name: Princes and officials on their knees
+    type: crowd
+    strength: 100
+    track:
+      - {t: 1900-06-16T12:00, at: [116.37830, 39.91450], frontage_m: 16, depth_m: 10, facing: 0, indoors: true, note: "About a hundred men kneel in the room, and the last of them outside the door."}
+      - {t: 1900-06-17T18:00, at: [116.37830, 39.91450], frontage_m: 16, depth_m: 10, facing: 0, indoors: true, state: gone}
+  - id: chairs
+    side: foreign
+    name: The German minister’s two sedan chairs
+    type: crowd
+    strength: 12
+    track:
+      - {t: 1900-06-20T08:20, at: [116.40400, 39.90110], frontage_m: 3, depth_m: 16, facing: 90, note: "Bearers carry two chairs. Two grooms ride with them, and there is no guard."}
+      - {t: 1900-06-20T08:25, at: [116.40400, 39.90110], frontage_m: 3, depth_m: 16, facing: 90, state: moving, note: "They go by the lane called Taijichang and Chang’an Street."}
+      - {t: 1900-06-20T08:48, at: [116.41190, 39.91050], frontage_m: 3, depth_m: 16, facing: 0, state: routed, note: "The bearers put the chairs down and run."}
+      - {t: 1900-06-20T08:52, at: [116.41195, 39.90900], frontage_m: 3, depth_m: 16, state: gone}
+  - id: enhai-men
+    side: court
+    name: En Hai’s soldiers
+    type: infantry
+    strength: 30
+    track:
+      - {t: 1900-06-20T08:10, at: [116.41170, 39.91090], frontage_m: 18, depth_m: 4, facing: 90, note: "About thirty men stand by a police post."}
+      - {t: 1900-06-20T08:48, at: [116.41170, 39.91090], frontage_m: 18, depth_m: 4, facing: 90, state: engaged}
+      - {t: 1900-06-20T09:30, at: [116.41170, 39.91090], frontage_m: 18, depth_m: 4, facing: 90, state: gone}
+  - id: schoolgirls
+    side: converts
+    name: Schoolgirls and other Protestants
+    type: crowd
+    strength: 700
+    track:
+      - {t: 1900-06-20T10:30, at: [116.41060, 39.90130], frontage_m: 6, depth_m: 90, facing: 270, note: "They have lived in the Methodist mission for eleven days. The girls took turns to stand guard."}
+      - {t: 1900-06-20T11:30, at: [116.41060, 39.90130], frontage_m: 6, depth_m: 90, facing: 270, state: moving, note: "126 schoolgirls walk in front, with the American missionaries."}
+      - {t: 1900-06-20T12:10, at: [116.39950, 39.90100], frontage_m: 6, depth_m: 90, facing: 270}
+      - {t: 1900-06-20T15:30, at: [116.39950, 39.90100], frontage_m: 6, depth_m: 90, facing: 90, state: moving}
+      - {t: 1900-06-20T16:00, at: [116.40240, 39.90250], frontage_m: 40, depth_m: 30}
+      - {t: 1900-08-15T08:00, at: [116.40240, 39.90250], frontage_m: 40, depth_m: 30, state: gone}
+  - id: fu
+    side: converts
+    name: Catholics in the Fu
+    type: crowd
+    strength: 1700
+    track:
+      - {t: 1900-06-20T16:00, at: [116.40240, 39.90350], frontage_m: 90, depth_m: 50, facing: 0, note: "They camp in the courts and gardens of the mansion. Prince Su has left it to them."}
+      - {t: 1900-07-13T18:00, at: [116.40200, 39.90330], frontage_m: 70, depth_m: 50, facing: 0, note: "The defenders have had to give up more than half of the grounds."}
+      - {t: 1900-08-09T12:00, at: [116.40200, 39.90330], frontage_m: 70, depth_m: 50, facing: 0, note: "A count finds 412 men, 755 women and 546 children. They eat chaff, sorghum seeds and leaves, baked into flat cakes."}
+      - {t: 1900-08-15T08:00, at: [116.40200, 39.90330], frontage_m: 70, depth_m: 50, state: gone}
+  - id: shiba
+    side: foreign
+    name: Shiba’s men and Chinese volunteers
+    type: infantry
+    track:
+      - {t: 1900-06-20T16:00, at: [116.40240, 39.90480], frontage_m: 110, depth_m: 6, facing: 0, state: engaged, note: "Lieutenant Colonel Shiba Gorō has some two dozen Japanese sailors, and arms Chinese converts beside them."}
+      - {t: 1900-07-13T18:00, at: [116.40210, 39.90390], frontage_m: 90, depth_m: 6, facing: 20, state: engaged}
+      - {t: 1900-07-17T18:00, at: [116.40210, 39.90390], frontage_m: 90, depth_m: 6, facing: 20, state: formed, note: "The firing stops for a while."}
+      - {t: 1900-08-14T15:00, at: [116.40210, 39.90390], frontage_m: 90, depth_m: 6, facing: 20}
+      - {t: 1900-08-15T08:00, at: [116.40210, 39.90390], frontage_m: 90, depth_m: 6, state: gone}
+  - id: british-post
+    side: foreign
+    name: People in the British Legation
+    type: crowd
+    strength: 800
+    track:
+      - {t: 1900-06-20T16:00, at: [116.39930, 39.90270], frontage_m: 70, depth_m: 50, facing: 0, note: "Diplomats, missionaries, traders, women and children crowd into one compound, with their Chinese servants."}
+      - {t: 1900-06-23T11:20, at: [116.39930, 39.90430], frontage_m: 80, depth_m: 12, facing: 0, state: moving, note: "Men, women and children pass buckets from the wells."}
+      - {t: 1900-06-23T18:00, at: [116.39930, 39.90270], frontage_m: 70, depth_m: 50, facing: 0, state: formed}
+      - {t: 1900-08-14T15:00, at: [116.39930, 39.90270], frontage_m: 70, depth_m: 50, facing: 0}
+      - {t: 1900-08-16T08:00, at: [116.39930, 39.90270], frontage_m: 70, depth_m: 50, state: gone}
+  - id: french-post
+    side: foreign
+    name: French and Austrian sailors
+    type: infantry
+    track:
+      - {t: 1900-06-20T16:00, at: [116.40500, 39.90230], frontage_m: 60, depth_m: 6, facing: 90, state: engaged}
+      - {t: 1900-07-13T18:00, at: [116.40400, 39.90200], frontage_m: 60, depth_m: 6, facing: 90, state: engaged, note: "Two mines blow up a large part of the French Legation."}
+      - {t: 1900-07-17T18:00, at: [116.40400, 39.90200], frontage_m: 60, depth_m: 6, facing: 90, state: formed}
+      - {t: 1900-08-15T08:00, at: [116.40400, 39.90200], frontage_m: 60, depth_m: 6, state: gone}
+  - id: gansu-west
+    side: court
+    name: Dong Fuxiang’s soldiers
+    type: infantry
+    track:
+      - {t: 1900-06-20T15:30, at: [116.39660, 39.90380], frontage_m: 150, depth_m: 10, facing: 90, note: "The troops from Gansu hold the west side."}
+      - {t: 1900-06-20T16:00, at: [116.39660, 39.90380], frontage_m: 150, depth_m: 10, facing: 90, state: engaged, told: ["at four o’clock (Arthur Smith and others)", "16:00"]}
+      - {t: 1900-07-17T18:00, at: [116.39660, 39.90380], frontage_m: 150, depth_m: 10, facing: 90, state: formed}
+      - {t: 1900-08-13T20:00, at: [116.39660, 39.90380], frontage_m: 150, depth_m: 10, facing: 90, state: engaged, note: "The last night is one of the most violent."}
+      - {t: 1900-08-14T14:30, at: [116.39660, 39.90380], frontage_m: 150, depth_m: 10, state: gone}
+  - id: field-force
+    side: court
+    name: Soldiers of Ronglu’s army
+    type: infantry
+    track:
+      - {t: 1900-06-20T15:30, at: [116.40680, 39.90330], frontage_m: 150, depth_m: 10, facing: 270, note: "Their commander Ronglu is against this siege."}
+      - {t: 1900-06-20T16:00, at: [116.40680, 39.90330], frontage_m: 150, depth_m: 10, facing: 270, state: engaged}
+      - {t: 1900-07-17T18:00, at: [116.40680, 39.90330], frontage_m: 150, depth_m: 10, facing: 270, state: formed, note: "The firing dies down but never quite ends."}
+      - {t: 1900-08-13T20:00, at: [116.40680, 39.90330], frontage_m: 150, depth_m: 10, facing: 270, state: engaged}
+      - {t: 1900-08-14T14:30, at: [116.40680, 39.90330], frontage_m: 150, depth_m: 10, state: gone}
+  - id: beitang-inside
+    side: converts
+    name: Catholics in the Beitang
+    type: crowd
+    strength: 3300
+    track:
+      - {t: 1900-06-15T18:00, at: [116.37255, 39.92500], frontage_m: 110, depth_m: 60, facing: 0, note: "Some 900 men, 1,800 women and children, 450 schoolgirls and 51 infants live behind the walls."}
+      - {t: 1900-08-16T10:00, at: [116.37255, 39.92500], frontage_m: 110, depth_m: 60, facing: 0}
+      - {t: 1900-08-17T10:00, at: [116.37255, 39.92500], frontage_m: 110, depth_m: 60, state: gone}
+  - id: beitang-guard
+    side: foreign
+    name: French and Italian sailors
+    type: infantry
+    strength: 43
+    track:
+      - {t: 1900-06-15T18:00, at: [116.37255, 39.92330], frontage_m: 60, depth_m: 5, facing: 180, note: "Thirty French and ten Italian sailors and their officers hold a wall 1,300 metres long."}
+      - {t: 1900-06-15T19:45, at: [116.37255, 39.92330], frontage_m: 60, depth_m: 5, facing: 180, state: engaged, told: ["quarter to eight in the evening (Bishop Favier’s diary)", "19:45"]}
+      - {t: 1900-08-16T10:00, at: [116.37255, 39.92330], frontage_m: 60, depth_m: 5, facing: 180, state: formed}
+      - {t: 1900-08-17T10:00, at: [116.37255, 39.92330], frontage_m: 60, depth_m: 5, state: gone}
+  - id: beitang-boxers
+    side: boxers
+    name: Boxers and soldiers at the Beitang
+    type: crowd
+    track:
+      - {t: 1900-06-15T19:00, at: [116.37290, 39.92160], frontage_m: 60, depth_m: 16, facing: 0, note: "They come on in the belief that no bullet can hurt them. The first volley kills or wounds 47."}
+      - {t: 1900-06-15T19:45, at: [116.37290, 39.92160], frontage_m: 60, depth_m: 16, facing: 0, state: engaged}
+      - {t: 1900-08-16T08:00, at: [116.37290, 39.92160], frontage_m: 60, depth_m: 16, facing: 180, state: engaged}
+      - {t: 1900-08-16T10:00, at: [116.37290, 39.92160], frontage_m: 60, depth_m: 16, state: destroyed, note: "By the bishop’s count more than 800 Boxers and soldiers are killed around the church on this day."}
+      - {t: 1900-08-17T10:00, at: [116.37290, 39.92160], frontage_m: 60, depth_m: 16, state: gone}
+  - id: onlookers
+    side: town
+    name: People at the place of execution
+    type: crowd
+    track:
+      - {t: 1900-07-28T13:00, at: [116.36840, 39.88810], frontage_m: 30, depth_m: 12, facing: 270}
+      - {t: 1900-07-28T17:00, at: [116.36840, 39.88810], frontage_m: 30, depth_m: 12, facing: 270, state: gone}
+  - id: sikhs
+    side: armies
+    name: Indian soldiers of the British army
+    type: infantry
+    track:
+      - {t: 1900-08-14T13:00, at: [116.43520, 39.89290], frontage_m: 8, depth_m: 120, facing: 270, state: moving, note: "Sikhs, Rajputs and Punjabis enter the outer city by a gate that hardly anyone defends."}
+      - {t: 1900-08-14T14:25, at: [116.40055, 39.89850], frontage_m: 5, depth_m: 60, facing: 0, state: moving, note: "They wade through the mud of the canal under the wall."}
+      - {t: 1900-08-14T14:40, at: [116.40060, 39.90150], frontage_m: 6, depth_m: 90, facing: 0, state: formed, told: ["2.30 p.m. (English Wikipedia; Oliphant and others say up to 3)", "14:30", "15:00"]}
+      - {t: 1900-08-14T20:00, at: [116.40060, 39.90150], frontage_m: 6, depth_m: 90, state: gone}
+  - id: japanese
+    side: armies
+    name: Japanese soldiers
+    type: infantry
+    track:
+      - {t: 1900-08-14T08:00, at: [116.43150, 39.92290], frontage_m: 180, depth_m: 40, facing: 270, state: engaged, note: "They attack this gate all day."}
+      - {t: 1900-08-14T21:00, at: [116.43150, 39.92290], frontage_m: 60, depth_m: 80, facing: 270, state: moving, note: "They blow up the gate in the evening."}
+      - {t: 1900-08-14T23:00, at: [116.41140, 39.92280], frontage_m: 14, depth_m: 150, facing: 270}
+      - {t: 1900-08-15T20:00, at: [116.41140, 39.92280], frontage_m: 14, depth_m: 150, state: gone}
+  - id: americans
+    side: armies
+    name: American soldiers
+    type: infantry
+    track:
+      - {t: 1900-08-15T07:00, at: [116.39180, 39.90150], frontage_m: 60, depth_m: 40, facing: 0, state: engaged, note: "They shoot their way through the gates in front of the palace, and are then ordered to stop."}
+      - {t: 1900-08-15T12:00, at: [116.39130, 39.90450], frontage_m: 60, depth_m: 40, facing: 0, state: formed}
+      - {t: 1900-08-15T20:00, at: [116.39130, 39.90450], frontage_m: 60, depth_m: 40, state: gone}
+  - id: carts
+    side: court
+    name: Three common carts
+    type: baggage
+    track:
+      - {t: 1900-08-15T04:30, at: [116.39070, 39.92330], frontage_m: 4, depth_m: 30, facing: 0, note: "The empress dowager, the emperor and a few others leave by the north gate of the palace. The number of carts and the hours are estimates."}
+      - {t: 1900-08-15T04:40, at: [116.39070, 39.92330], frontage_m: 4, depth_m: 30, facing: 0, state: moving}
+      - {t: 1900-08-15T06:00, at: [116.37330, 39.94650], frontage_m: 4, depth_m: 30, facing: 0, state: moving, note: "They pass Deshengmen among soldiers and people who flee."}
+      - {t: 1900-08-15T06:10, at: [116.37330, 39.94930], frontage_m: 4, depth_m: 30, facing: 0, state: gone}
+  - id: fleeing
+    side: town
+    name: People who flee
+    type: crowd
+    track:
+      - {t: 1900-08-15T04:30, at: [116.37640, 39.94100], frontage_m: 12, depth_m: 120, facing: 315, state: moving}
+      - {t: 1900-08-15T06:30, at: [116.37330, 39.94640], frontage_m: 12, depth_m: 120, facing: 0, note: "Many families try to get out to the north and west."}
+      - {t: 1900-08-15T12:00, at: [116.37330, 39.94640], frontage_m: 12, depth_m: 120, state: gone}
+  - id: relief-beitang
+    side: armies
+    name: Japanese and French soldiers
+    type: infantry
+    track:
+      - {t: 1900-08-16T07:30, at: [116.36810, 39.90850], frontage_m: 10, depth_m: 120, facing: 0, state: moving}
+      - {t: 1900-08-16T09:00, at: [116.37360, 39.92120], frontage_m: 10, depth_m: 60, facing: 0, state: engaged, note: "The Japanese come first and the French soon after."}
+      - {t: 1900-08-16T10:00, at: [116.37360, 39.92120], frontage_m: 10, depth_m: 60, facing: 0, state: formed, told: ["about ten o’clock (Bishop Favier’s diary, for the French)", "10:00"]}
+      - {t: 1900-08-17T08:00, at: [116.37360, 39.92120], frontage_m: 10, depth_m: 60, state: gone}
+  - id: parade
+    side: armies
+    name: The parade through the palace
+    type: infantry
+    track:
+      - {t: 1900-08-28T07:30, at: [116.39110, 39.90880], frontage_m: 8, depth_m: 160, facing: 0, note: "Soldiers of the eight armies line up to march through the Forbidden City. The hours are estimates."}
+      - {t: 1900-08-28T08:00, at: [116.39110, 39.90880], frontage_m: 8, depth_m: 160, facing: 0, state: moving}
+      - {t: 1900-08-28T09:20, at: [116.39070, 39.92330], frontage_m: 8, depth_m: 160, facing: 0}
+      - {t: 1900-08-28T10:00, at: [116.39070, 39.92330], frontage_m: 8, depth_m: 160, state: gone}
+  - id: flags
+    side: town
+    name: People with little flags
+    type: crowd
+    track:
+      - {t: 1900-08-28T07:30, at: [116.41125, 39.92100], frontage_m: 12, depth_m: 60, facing: 180, note: "Whoever goes out carries the flag of one of the armies, and hopes that it will protect him."}
+      - {t: 1900-08-28T12:00, at: [116.41125, 39.92100], frontage_m: 12, depth_m: 60, state: gone}
+  - id: guard-1901
+    side: armies
+    name: Foreign guards of the Legation Quarter
+    type: infantry
+    track:
+      - {t: 1901-09-07T10:00, at: [116.39800, 39.90080], frontage_m: 5, depth_m: 24, facing: 90, note: "From now on the quarter has its own garrison."}
+      - {t: 1901-09-07T14:00, at: [116.39800, 39.90080], frontage_m: 5, depth_m: 24, facing: 90}
+
+people:
+  - id: sugiyama
+    name: Sugiyama Akira
+    role: Secretary of the Japanese legation
+    side: foreign
+    track:
+      - {t: 1900-06-11T14:00, at: [116.39320, 39.87600]}
+      - {t: 1900-06-11T14:20, at: [116.39330, 39.86860]}
+    events:
+      - {t: 1900-06-11T14:00, kind: action, text: "He goes alone and unarmed towards the railway station, to meet foreign troops who are expected there. He is 38."}
+      - {t: 1900-06-11T14:20, kind: killed, text: "Soldiers from Gansu pull him from his cart and kill him. The hour is an estimate."}
+    later: "The foreign troops that he went to meet never came. Boxers and soldiers forced Admiral Seymour’s column to turn back."
+  - id: ketteler
+    name: Clemens von Ketteler
+    role: German minister
+    side: foreign
+    track:
+      - {t: 1900-06-20T08:20, with: chairs}
+      - {t: 1900-06-20T08:48, with: chairs}
+    events:
+      - {t: 1900-06-20T08:20, kind: action, text: "He sets out for the Zongli Yamen, though his colleagues warn him. A week ago he beat a boy whom he took for a Boxer, and locked him up. The boy is dead."}
+      - {t: 1900-06-20T08:48, kind: killed, text: "He is shot dead in his chair. The minute is an estimate."}
+    later: "The peace of 1901 made China build an arch of marble over the street where he fell. In 1919 the arch was moved to a park and given a new inscription."
+  - id: cordes
+    name: Heinrich Cordes
+    role: His interpreter
+    side: foreign
+    track:
+      - {t: 1900-06-20T08:20, with: chairs}
+      - {t: 1900-06-20T08:47, with: chairs}
+      - {t: 1900-06-20T08:49, at: [116.41260, 39.91075]}
+      - {t: 1900-06-20T09:30, at: [116.41060, 39.90130]}
+    events:
+      - {t: 1900-06-20T08:48, kind: wounded, text: "He stands up in his chair as the shots fall, and is hit in the thigh. He gets away through the lanes."}
+      - {t: 1900-06-20T09:30, kind: leaves, text: "He reaches the Methodist mission."}
+  - id: en-hai
+    name: En Hai
+    role: Officer of a banner regiment
+    side: court
+    track:
+      - {t: 1900-06-20T08:10, at: [116.41182, 39.91080]}
+      - {t: 1900-06-20T09:30, at: [116.41182, 39.91080]}
+      - {t: 1900-12-31T13:00, at: [116.41182, 39.91080]}
+      - {t: 1900-12-31T15:00, at: [116.41182, 39.91080]}
+    events:
+      - {t: 1900-06-20T08:48, kind: action, text: "He shoots at the first chair. He says later that he had orders, and that the minister fired first. Cordes says that Ketteler carried no weapon."}
+      - {t: 1900-06-20T09:30, kind: leaves}
+      - {t: 1900-12-31T13:00, kind: arrives, text: "The Japanese have caught him, because he pawned the minister’s watch. They have handed him to the Germans."}
+      - {t: 1900-12-31T15:00, kind: killed, text: "He is beheaded on the spot where he shot Ketteler. He had not begged for his life."}
+  - id: cixi
+    name: Empress Dowager Cixi
+    role: Ruler of China in the emperor’s place
+    side: court
+    track:
+      - {t: 1900-06-16T12:00, at: [116.37830, 39.91462], indoors: true}
+      - {t: 1900-06-17T18:00, at: [116.37830, 39.91462], indoors: true}
+      - {t: 1900-08-15T04:30, with: carts}
+      - {t: 1900-08-15T06:10, with: carts}
+    events:
+      - {t: 1900-06-17T16:00, kind: action, text: "“To fight once and go under is better than to wait for ruin,” she says, as an official who knelt there wrote it down."}
+      - {t: 1900-06-17T18:00, kind: leaves}
+      - {t: 1900-08-15T04:30, kind: action, text: "She wears a plain summer dress, and her hair in a simple bun."}
+      - {t: 1900-08-15T06:10, kind: leaves}
+    later: "She came back in January 1902 and ruled until she died in 1908. She then allowed some of the reforms that she had stopped in 1898."
+  - id: guangxu
+    name: The Guangxu Emperor
+    role: Emperor without power since 1898
+    side: court
+    track:
+      - {t: 1900-06-16T12:00, at: [116.37822, 39.91460], indoors: true}
+      - {t: 1900-06-17T18:00, at: [116.37822, 39.91460], indoors: true}
+      - {t: 1900-08-15T04:30, with: carts}
+      - {t: 1900-08-15T06:10, with: carts}
+    events:
+      - {t: 1900-06-16T12:20, kind: action, text: "He asks his officials angrily why they have let the Boxers into the capital."}
+      - {t: 1900-06-17T18:00, kind: leaves}
+      - {t: 1900-08-15T06:10, kind: leaves}
+    later: "He died one day before Cixi, in 1908."
+  - id: zhen
+    name: Consort Zhen
+    role: The emperor’s favourite, locked up since 1898
+    side: court
+    track:
+      - {t: 1900-08-14T20:00, at: [116.39375, 39.92080], indoors: true}
+      - {t: 1900-08-15T04:15, at: [116.39380, 39.92070]}
+    events:
+      - {t: 1900-08-15T04:15, kind: killed, text: "She drowns in a well of the palace at the age of 24. By most accounts a eunuch pushed her in on Cixi’s order. The hour is an estimate."}
+  - id: xu
+    name: Xu Jingcheng
+    role: Former minister to Germany and Russia
+    side: court
+    track:
+      - {t: 1900-07-28T13:30, at: [116.36800, 39.88810]}
+      - {t: 1900-07-28T15:00, at: [116.36800, 39.88810]}
+    events:
+      - {t: 1900-07-28T15:00, kind: killed, text: "He is beheaded. When war was decided, the emperor had held on to his hand and asked for more time. The hour is an estimate."}
+    later: "The court cleared his name within a year."
+  - id: yuan
+    name: Yuan Chang
+    role: Official of the Zongli Yamen
+    side: court
+    track:
+      - {t: 1900-07-28T13:30, at: [116.36800, 39.88803]}
+      - {t: 1900-07-28T15:00, at: [116.36800, 39.88803]}
+    events:
+      - {t: 1900-07-28T15:00, kind: killed, text: "He is beheaded. In the council he had said that nobody ever won a war by magic."}
+    later: "The court cleared his name within a year."
+  - id: favier
+    name: Alphonse Favier
+    role: Bishop of Beijing
+    side: foreign
+    track:
+      - {t: 1900-06-15T18:00, at: [116.37255, 39.92420], indoors: true}
+      - {t: 1900-08-16T10:00, at: [116.37255, 39.92420], indoors: true}
+    events:
+      - {t: 1900-08-10T09:00, kind: action, text: "He writes that there are two ounces of food a day for each. People eat leaves and roots."}
+      - {t: 1900-08-16T10:00, kind: leaves}
+    later: "He allowed his people to take food and goods from the houses around for eight days. Newspapers called it plunder, and he denied that."
+  - id: henry
+    name: Paul Henry
+    role: Commander of the French sailors, 23 years old
+    side: foreign
+    track:
+      - {t: 1900-06-15T18:00, at: [116.37230, 39.92345]}
+      - {t: 1900-07-30T08:00, at: [116.37230, 39.92345]}
+    events:
+      - {t: 1900-07-30T08:00, kind: killed, text: "He is shot on the wall. The hour is an estimate."}
+  - id: james
+    name: Huberty James
+    role: Professor at the university
+    side: foreign
+    track:
+      - {t: 1900-06-20T14:00, at: [116.40190, 39.90290]}
+      - {t: 1900-06-20T16:10, at: [116.40060, 39.90620]}
+      - {t: 1900-06-20T17:00, at: [116.40060, 39.90620]}
+    events:
+      - {t: 1900-06-20T14:00, kind: action, text: "With the reporter George Morrison he has persuaded Prince Su to let the converts into his mansion."}
+      - {t: 1900-06-20T16:10, kind: captured, text: "He walks out onto the northern bridge, and Chinese soldiers take him away. They kill him some days later."}
+      - {t: 1900-06-20T17:00, kind: leaves}
+  - id: wang-yirong
+    name: Wang Yirong
+    role: Head of the imperial college
+    side: court
+    track:
+      - {t: 1900-08-14T18:00, at: [116.40280, 39.91480], indoors: true}
+      - {t: 1900-08-14T20:00, at: [116.40280, 39.91480], indoors: true}
+    events:
+      - {t: 1900-08-14T20:00, kind: killed, text: "“I cannot rightly go on living,” he tells his family. He takes poison, and then goes into the well of his house. His wife dies with him. The hour is an estimate."}
+    later: "The year before he had seen that signs on old bones, sold as medicine, were the oldest Chinese writing."
+
+moments:
+  - t: 1900-04-29T10:00
+    title: No rain
+    view: {center: [116.3671, 39.9212], height: 420, tilt: 50, heading: 0}
+    city_year: 1899
+    facts: [["On a Boxer placard", "“No rain, the earth is parched, for the churches block the sky”"], ["What to do", "“Tear up the railways, pull down the wires”"]]
+    body:
+      - "It has hardly rained in northern China for a year, and nothing can be sown. The Yellow River had flooded a wide country shortly before. Hungry young men with no work in the fields learn an art of fighting. They say spells and believe that gods enter them and that bullets cannot hurt them. Foreigners call them Boxers."
+      - "They have grievances that everyone knows. Foreign powers have taken harbours and land. Missionaries protect their converts in lawsuits, and some churches stand where temples stood. Today a placard hangs in the west of Beijing. That it does not rain is the work of the foreign devils, it says."
+    doubt: "Little is left in the Boxers’ own words, mostly placards and rhymes. Nearly all else about them was written by their enemies."
+  - t: 1900-06-13T20:00
+    title: The churches burn
+    view: {center: [116.3990, 39.9010], height: 6400, tilt: 45, heading: 0}
+    body:
+      - "Boxers have cut the railway. On 11 June a Japanese secretary, Sugiyama Akira, rides out of the southern gate to look for foreign troops. Soldiers from Gansu, whom the court has called to the capital, kill him. The next day or the one after, the German minister von Ketteler beats a boy he takes for a Boxer and locks him up. The boy dies."
+      - "On the evening of 13 June Boxers come in through the gates and burn the churches, first in the east and the next day in the west. They hunt Chinese Christians, whom they call “second foreigners”, and kill them in the streets and houses. Of the 700 Russian Orthodox Christians of Beijing 200 to 400 die this summer. The Catholics and Protestants were not counted. Foreign guards go out and bring in some hundreds. They also shoot at Chinese in the streets who are no Boxers."
+    doubt: "The accounts disagree about where Sugiyama died, in the gate or at the station outside it, and about how and on which day the boy died."
+  - t: 1900-06-16T11:45
+    title: Fire at the Front Gate
+    view: {center: [116.3905, 39.8968], height: 1500, tilt: 50, heading: 0}
+    facts: [["Shops burned", "about 1,000, by a Chinese count"]]
+    body:
+      - "Boxers set fire to a shop that sells foreign medicines, in the busiest streets of the city. A south wind takes the flames from roof to roof. Frightened Boxers kneel and beg the god of fire for help. A thousand shops burn, with the banks and the silversmiths, and at last the archers’ tower of the Front Gate."
+      - "“The splendour of two hundred years was gone in one morning,” writes the court official Yun Yuding. The people who lose their shops here have nothing to do with the foreigners."
+    doubt: "The area that burned is drawn from descriptions, and its edges are estimates."
+  - t: 1900-06-17T15:00
+    title: A hundred men on their knees
+    view: {center: [116.3795, 39.9140], height: 1300, tilt: 48, heading: 0}
+    city_year: 1900
+    body:
+      - "The empress dowager Cixi rules, and keeps her nephew, the Guangxu Emperor, without power. Yesterday, while the shops still burned, she called the princes and officials together. One began to say how the Boxers could be sent away. Prince Duan shouted that this was the way to lose the people’s hearts. Yuan Chang said that magic had never won a war. “If magic cannot be relied on, can the people’s hearts not be relied on?” Cixi answered. “China is as weak as can be. All we have is the people’s hearts.”"
+      - "Now they kneel here again. A paper is read out in which the foreign powers seem to demand that she give up her power. She says that it is better to fight and go under than to wait for ruin. On the 19th the foreigners are told to leave the city within 24 hours."
+    doubt: "Yun Yuding, who was in the room, wrote this down later, and he disliked Prince Duan. He says that the paper with the demands was false. On the morning of the 17th foreign ships had taken the forts at Dagu on the coast, but Beijing did not know that yet."
+  - t: 1900-06-20T08:44
+    title: Two sedan chairs
+    view: {center: [116.4100, 39.9075], height: 1300, tilt: 50, heading: 0}
+    body:
+      - "The ministers have asked for a talk and get no answer. Ketteler will not wait. He has himself carried to the foreign office with his interpreter Cordes. On the wide street in the east of the city a banner officer, En Hai, steps forward and shoots him in his chair. Cordes is wounded and escapes."
+      - "Until this morning most ministers meant to leave the city and go to the coast. Now nobody dares."
+    doubt: "En Hai later said that he had orders to kill foreigners, and that Ketteler shot first. Cordes said that his chief did not carry his pistol that day. A groom heard several shots almost at once. Who gave an order is not known."
+  - t: 1900-06-20T16:05
+    title: The first shots
+    view: {center: [116.4015, 39.9030], height: 1300, tilt: 50, heading: 0}
+    facts: [["Foreign civilians", "473"], ["Foreign soldiers", "about 409"], ["Chinese Christians", "about 3,000"]]
+    body:
+      - "At noon 126 schoolgirls and hundreds of other Chinese Protestants walk along Legation Street. The foreigners had first thought of leaving without them. The girls wept when they heard it. Now they and some 2,000 Catholics are to live in the mansion of Prince Su, called the Fu. The prince has given it up under pressure."
+      - "At four o’clock soldiers open fire from east and west. The next day the court declares war in an edict. “Rather than beg for our lives and bear the shame for ever,” it says, “let us strike with all our strength and see who is the stronger.” It offers rewards for foreigners."
+  - t: 1900-06-23T12:00
+    title: The library burns
+    view: {center: [116.3993, 39.9050], height: 520, tilt: 50, heading: -10}
+    body:
+      - "Only a wall separates the British Legation from the Hanlin Academy, where the scholars of the empire work. Its halls hold what is left of an encyclopedia of the year 1408, which filled 11,000 handwritten volumes. Today the halls burn, with the wind towards the legation. People pass buckets, and marines pull down buildings to stop the fire."
+      - "The legation is saved and the library lost. A few people carry books out, some to save them and some to keep them."
+    doubt: "The besieged say that Chinese soldiers lit the fire. Chinese accounts often blame the British. Many volumes had gone missing long before. Yun Yuding remembered 8,000 when he joined the academy."
+  - t: 1900-07-05T09:00
+    title: In the Fu
+    view: {center: [116.4022, 39.9040], height: 480, tilt: 50, heading: 0}
+    facts: [["Sandbags a girl sews in a day", "30 to 100"], ["Foreign soldiers killed in the siege", "55 of 409"], ["Chinese Christians killed", "not counted"]]
+    body:
+      - "The Japanese officer Shiba holds the Fu with a few sailors and Chinese converts. Chinese men build almost every barricade of the quarter, dig, and carry messages through the lines, and many who go do not come back. Schoolgirls sew sandbags of curtains and silk, and tie up their hair like boys to carry bricks. “The native Christians have saved this place,” says the reporter Morrison."
+      - "They are not treated alike. The Protestants are fed through their missionaries. The Catholics, most of them poor, get bad grain and later leaves. While foreigners eat horse meat and rice, the children in the Fu begin to die."
+    doubt: "What we know of the converts comes mostly from what they told missionaries, who then printed it in English."
+  - t: 1900-07-18T17:00
+    title: A truce here, a mine there
+    view: {center: [116.3800, 39.9140], height: 5200, tilt: 45, heading: 0}
+    facts: [["In the Beitang", "some 3,300 people, 43 of them sailors"], ["Dead by the mine of 18 July", "25"]]
+    body:
+      - "Since yesterday the guns around the legations are quiet. Tianjin has fallen to the foreign armies, and the court sends melons and flour. The commander Ronglu never wanted this siege and has held back his big guns. Townspeople have a rhyme for it: “Eat your noodles without vinegar, shell the Beitang; eat your noodles without sauce, shell the legations.”"
+      - "The Beitang gets no truce. Here Bishop Favier and over 3,000 Chinese Catholics are shut in, most of them women and children. This afternoon a mine under the wall kills 25. The food runs down to two ounces a day. On 12 August another mine buries more than 80 people, 51 of them small children."
+  - t: 1900-07-28T14:30
+    title: The men who said no
+    view: {center: [116.3680, 39.8886], height: 460, tilt: 50, heading: 0}
+    body:
+      - "Xu Jingcheng and Yuan Chang know Europe and have warned against a war with everybody at once. Today they are beheaded at the vegetable market, without a trial. Three more follow on 11 August: Xu Yongyi, Lishan and Lianyuan, who had wept in the council."
+      - "Others die here of whom few have heard. Boxers who could not take the Beitang went out of the city and seized more than seventy villagers on their way to market, and said that they were a secret sect. They were beheaded unheard, one woman with her child in her arms. In the east of the city soldiers rob houses, those of ministers too."
+    doubt: "Bold letters to the throne by Yuan Chang were printed later. Yun Yuding heard that they were never sent. He gives no date for the villagers."
+  - t: 1900-08-14T14:35
+    title: Through the canal
+    view: {center: [116.4080, 39.9010], height: 3600, tilt: 48, heading: 0}
+    facts: [["Besieged for", "55 days"], ["The relief army", "about 20,000 men"]]
+    body:
+      - "At two in the morning the besieged hear guns in the east. By day four armies attack four gates, each eager to be the first. The Japanese fight at theirs until night, and the Russians and Americans on the wall. Indian soldiers of the British army find a gate almost empty. They cross the outer city, and wade through the canal under the great wall into the Legation Quarter."
+      - "On the banks Chinese converts watch them pass. Ladies come out in their best dresses."
+      - "Among those who die at the southern gates is a guardsman named Yongshou. His son is a baby of one year, and will become the writer Lao She."
+    doubt: "Lao She’s father died in these days at the Front Gate or at Tiananmen. The accounts differ."
+  - t: 1900-08-15T05:15
+    title: In common carts
+    view: {center: [116.3830, 39.9350], height: 4000, tilt: 45, heading: 0}
+    body:
+      - "Before sunrise Cixi flees, dressed as a woman of the people. The emperor goes with her. His favourite, Consort Zhen, does not. She lies dead in a well of the palace. The way leads north through Deshengmen and then west for weeks, to Xi’an."
+      - "Those who stay behind fear what will come. In many houses whole families kill themselves, most of all among the bannermen and officials. Wang Yirong, who had discovered China’s oldest writing, had called the Boxers unreliable. Then he was made to lead the city’s militia. Last evening he died in the well of his house, and his wife with him. Women drown themselves so as not to fall into the hands of the soldiers."
+    doubt: "How Consort Zhen died was told in several ways by people of the palace. Nobody has counted the suicides."
+  - t: 1900-08-16T09:30
+    title: The Beitang opens
+    view: {center: [116.3729, 39.9232], height: 800, tilt: 50, heading: 0}
+    facts: [["Buried in the garden of the Beitang", "more than 400"], ["Of these, children", "about 170"]]
+    body:
+      - "Two days after the legations are free, Japanese soldiers come upon the cathedral. Then the French arrive and shoot down those who still fight around it. By the bishop’s count more than 800 Boxers and soldiers die here today."
+      - "The red cloths of the Boxers have vanished from the streets. The foreign soldiers cannot tell who was one, and many do not ask."
+  - t: 1900-08-28T08:20
+    title: The city is shared out
+    view: {center: [116.3990, 39.9150], height: 3400, tilt: 48, heading: 0}
+    city_year: 1901
+    body:
+      - "The armies march through the Forbidden City to show who has won. They have cut Beijing into districts, one for each power. For weeks soldiers of all of them plunder houses, shops and temples. Diplomats and missionaries take their share. At the British Legation the loot is sold by auction every day but Sunday."
+      - "Soldiers shoot people as Boxers without asking further, and rape women. Witnesses blame the Russians, French, Germans, Japanese and Indians, mostly those of another army than their own. An American missionary writes that hundreds of women and girls killed themselves. On thousands of doors hang little flags with the words “Compliant subjects of the Great Japanese Nation”."
+      - "For miles no shop is open. The dead lie in the streets. In the autumn German columns go out to burn villages in the country around."
+    doubt: "Nobody knows how many people were killed after the city fell. Each army excused its own men."
+  - t: 1901-09-07T11:00
+    title: The bill
+    view: {center: [116.4015, 39.9030], height: 1700, tilt: 48, heading: 0}
+    facts: [["To pay", "450 million taels of silver in 39 years"], ["En Hai", "beheaded on 31 December 1900"]]
+    body:
+      - "A treaty is signed. China pays more than a year’s income of the state, puts to death or banishes the princes and officials who backed the Boxers, and has sent a prince to Berlin to say sorry for Ketteler. Foreign troops stay in the city. The Fu and the ground of the Hanlin go to the legations, and no Chinese may live in the quarter."
+      - "The people of Beijing are not asked, nor are the converts, whose dead nobody counted. In January the court comes home."
+      - "For a long time the besieged told this story, and in it the Boxers were a mob. In China they were later praised as patriots. Historians today look at both, at the hunger and anger that drove them and at the thousands of Chinese whom they killed."
+notes:
+  - "The dates follow World at War’s account of the Boxer Rebellion. Where a unit stood is placed from maps and descriptions of the siege, and is approximate. Most hours are estimates."
+  - "Chinese voices: the court official Yun Yuding, whose memoir (Chongling chuanxin lu) tells of the councils, the executions and the flight; Boxer placards and a street rhyme; and the reports of Chinese schoolgirls and messengers, which missionaries printed. Yun wrote in about 1911, and looked back in anger at those who had led the court to war."
+  - "Among the besieged we used Arthur Smith, Bishop Favier’s diary and the diary of Nigel Oliphant. The famous diary of a Manchu named Jingshan is a forgery, so nothing here comes from it."
+  - "For the plunder and the killing after 14 August we relied on Smith and on the articles of the Chinese and English Wikipedia, which quote soldiers and reporters."
+  - "The 3D city was given the British Legation, the Hanlin Academy, the mansion of Prince Su and the Zongli Yamen for this story. Their places are known roughly, and how their halls looked is a guess."
+sources:
+  - {title: "Yun Yuding, 崇陵傳信錄 (Chinese Wikisource)", url: "https://zh.wikisource.org/wiki/崇陵傳信錄"}
+  - {title: "Luella Miner, China’s Book of Martyrs, 1903", url: "https://archive.org/details/chinasbookofmart00mine"}
+  - {title: "I. T. Headland, Chinese Heroes, 1902", url: "https://archive.org/details/chineseheroesbei00headrich"}
+  - {title: "Bishop Favier’s diary, The Heart of Pekin, 1901", url: "https://archive.org/details/heartofpekinbish00frer"}
+  - {title: "Arthur H. Smith, China in Convulsion, volume 2, 1901", url: "https://archive.org/details/chinainconvulsio02smituoft"}
+  - {title: "Nigel Oliphant, A Diary of the Siege of the Legations in Peking, 1901", url: "https://archive.org/details/cu31924023150687"}
+  - {title: "The edict of war of 21 June 1900 (Chinese Wikisource)", url: "https://zh.wikisource.org/wiki/宣戰詔書"}
+  - {title: "Boxer movement (Chinese Wikipedia)", url: "https://zh.wikipedia.org/wiki/义和团运动"}
+  - {title: "War of the eight armies (Chinese Wikipedia)", url: "https://zh.wikipedia.org/wiki/八国联军之役"}
+  - {title: "En Hai (Chinese Wikipedia)", url: "https://zh.wikipedia.org/wiki/恩海"}
+  - {title: "Dongjiaomin Lane, with the street rhyme (Chinese Wikipedia)", url: "https://zh.wikipedia.org/wiki/东交民巷"}
+  - {title: "Consort Zhen (Chinese Wikipedia)", url: "https://zh.wikipedia.org/wiki/珍妃"}
+  - {title: "Lao She (Chinese Wikipedia)", url: "https://zh.wikipedia.org/wiki/老舍"}
+  - {title: "Siege of the International Legations", url: "https://en.wikipedia.org/wiki/Siege_of_the_International_Legations"}
+  - {title: "Battle of Peking (1900)", url: "https://en.wikipedia.org/wiki/Battle_of_Peking_(1900)"}
+  - {title: "Boxer Rebellion", url: "https://en.wikipedia.org/wiki/Boxer_Rebellion"}
+  - {title: "Wang Yirong (Chinese Wikipedia)", url: "https://zh.wikipedia.org/wiki/王懿荣"}
+  - {title: "Clemens von Ketteler", url: "https://en.wikipedia.org/wiki/Clemens_von_Ketteler"}

@@ -1,0 +1,679 @@
+id: naseby-1645
+name: Battle of Naseby
+kind: battle
+summary: >-
+  On a June morning in the middle of England the New Model Army of Parliament meets the army of King Charles I. Prince Rupert wins on one side and rides on too far. Oliver Cromwell wins on the other and turns back. The king's foot soldiers, many of them Welsh, are taken almost to the last man. Afterwards the victors kill about a hundred women of the king's camp.
+checked: true
+war: wars-of-the-three-kingdoms
+step: 7
+start: 1645-06-14T05:00
+end: 1645-06-15T10:00
+view:
+  center: [-0.9900, 52.4180]
+  size_km: [8, 6]
+sides:
+  - { id: parliament, name: "Army of Parliament, the New Model", ink: orange, polities: [england] }
+  - { id: royalists, name: Army of the king, ink: red }
+  - { id: camp, name: "Women and servants of the king's camp", ink: brown }
+units:
+  # Parliament. The places of the lines are those of Glenn Foard, for the Battlefields Trust
+  - id: nm-ireton
+    side: parliament
+    name: "Ireton's horse of the left wing"
+    short: "Ireton's horse"
+    type: cavalry
+    track:
+      - { t: 1645-06-14T05:00, at: [-0.9875, 52.3894], facing: 20, state: moving, frontage_m: 100, depth_m: 500 }
+      - { t: 1645-06-14T07:30, at: [-0.9820, 52.4055], facing: 20, state: formed, frontage_m: 450, depth_m: 120 }
+      - { t: 1645-06-14T09:00, at: [-0.9820, 52.4055], facing: 20, frontage_m: 450, depth_m: 120 }
+      - { t: 1645-06-14T09:15, at: [-0.9871, 52.4074], facing: 285, state: moving, frontage_m: 100, depth_m: 500 }
+      - { t: 1645-06-14T09:50, at: [-1.0076, 52.4128], facing: 357, state: formed, frontage_m: 460, depth_m: 120 }
+      - { t: 1645-06-14T10:08, at: [-1.0076, 52.4128], facing: 357, frontage_m: 460, depth_m: 120 }
+      - { t: 1645-06-14T10:14, at: [-1.0073, 52.4143], facing: 357, state: engaged, frontage_m: 460, depth_m: 120, note: "Some ride at the enemy, and some wait" }
+      - { t: 1645-06-14T10:22, at: [-1.0054, 52.4120], facing: 350, state: engaged, frontage_m: 460, depth_m: 140 }
+      - { t: 1645-06-14T10:28, at: [-1.0062, 52.4066], facing: 170, state: routed, frontage_m: 460, depth_m: 200, note: "They blame pits of water and ditches that nobody had seen" }
+      - { t: 1645-06-14T10:45, at: [-1.0021, 52.3958], facing: 170, state: routed, frontage_m: 600, depth_m: 500, note: "Some do not stop before Northampton, 24 km away" }
+      - { t: 1645-06-14T11:00, at: [-1.0055, 52.4075], facing: 20, state: formed, frontage_m: 300, depth_m: 120, note: "Some of the beaten regiments have come back" }
+      - { t: 1645-06-14T11:12, at: [-1.0024, 52.4156], facing: 70, state: engaged, frontage_m: 300, depth_m: 120 }
+      - { t: 1645-06-14T11:40, at: [-0.9986, 52.4192], facing: 10, state: formed, frontage_m: 350, depth_m: 120 }
+      - { t: 1645-06-14T12:00, at: [-0.9971, 52.4227], facing: 5, state: formed, frontage_m: 400, depth_m: 120 }
+      - { t: 1645-06-14T12:40, at: [-0.9745, 52.4441], facing: 30, state: moving, frontage_m: 300, depth_m: 200 }
+      - { t: 1645-06-14T14:00, at: [-0.9562, 52.4718], facing: 20, state: gone, frontage_m: 300, depth_m: 200 }
+  - id: nm-okey
+    side: parliament
+    name: "Okey's dragoons, who ride to battle and fight on foot"
+    short: "Okey's dragoons"
+    type: musketeers
+    strength: 676
+    track:
+      - { t: 1645-06-14T05:00, at: [-0.9932, 52.3975], facing: 20, state: moving, frontage_m: 60, depth_m: 250 }
+      - { t: 1645-06-14T09:30, at: [-0.9989, 52.4075], facing: 290, state: moving, frontage_m: 60, depth_m: 250, note: "They were handing out bullets in a meadow, when Cromwell came and sent them forward" }
+      - { t: 1645-06-14T09:52, at: [-1.0109, 52.4152], facing: 100, state: formed, frontage_m: 500, depth_m: 25 }
+      - { t: 1645-06-14T10:10, at: [-1.0109, 52.4152], facing: 100, state: engaged, frontage_m: 500, depth_m: 25, note: "They shoot at the king's horsemen from the side, through the hedge" }
+      - { t: 1645-06-14T10:35, at: [-1.0109, 52.4152], facing: 100, state: formed, frontage_m: 500, depth_m: 25 }
+      - { t: 1645-06-14T11:05, at: [-1.0097, 52.4156], facing: 90, state: moving, frontage_m: 350, depth_m: 60, note: "They get on their horses" }
+      - { t: 1645-06-14T11:12, at: [-1.0030, 52.4187], facing: 95, state: engaged, frontage_m: 350, depth_m: 60 }
+      - { t: 1645-06-14T11:35, at: [-0.9979, 52.4191], facing: 60, state: formed, frontage_m: 300, depth_m: 60 }
+      - { t: 1645-06-14T12:00, at: [-1.0022, 52.4223], facing: 5, state: engaged, frontage_m: 300, depth_m: 60 }
+      - { t: 1645-06-14T12:30, at: [-0.9864, 52.4370], facing: 30, state: moving, frontage_m: 100, depth_m: 250 }
+      - { t: 1645-06-14T14:00, at: [-0.9562, 52.4700], facing: 20, state: gone, frontage_m: 100, depth_m: 250 }
+  - id: nm-forlorn
+    side: parliament
+    name: "Forlorn hope, 300 musketeers sent ahead"
+    short: "Forlorn hope"
+    type: musketeers
+    strength: 300
+    track:
+      - { t: 1645-06-14T09:52, at: [-0.9987, 52.4148], facing: 357, state: formed, frontage_m: 250, depth_m: 30 }
+      - { t: 1645-06-14T10:10, at: [-0.9987, 52.4148], facing: 357, state: engaged, frontage_m: 250, depth_m: 30 }
+      - { t: 1645-06-14T10:16, at: [-0.9987, 52.4133], facing: 357, state: moving, frontage_m: 250, depth_m: 30, note: "They fall back to the line, as ordered" }
+      - { t: 1645-06-14T10:20, at: [-0.9988, 52.4120], facing: 357, state: gone, frontage_m: 250, depth_m: 30 }
+  - id: nm-foot
+    side: parliament
+    name: "Skippon's foot, first line"
+    short: "Skippon's foot"
+    type: pike
+    track:
+      - { t: 1645-06-14T05:00, at: [-0.9911, 52.3948], facing: 20, state: moving, frontage_m: 60, depth_m: 600 }
+      - { t: 1645-06-14T07:30, at: [-0.9732, 52.4059], facing: 20, state: formed, frontage_m: 700, depth_m: 90 }
+      - { t: 1645-06-14T09:05, at: [-0.9732, 52.4059], facing: 20, frontage_m: 700, depth_m: 90 }
+      - { t: 1645-06-14T09:45, at: [-0.9999, 52.4133], facing: 357, state: formed, frontage_m: 560, depth_m: 90 }
+      - { t: 1645-06-14T09:55, at: [-0.9999, 52.4125], facing: 357, state: moving, frontage_m: 560, depth_m: 90, note: "They step back a hundred paces, out of sight behind the brow. Many of them have never seen a battle" }
+      - { t: 1645-06-14T10:14, at: [-0.9999, 52.4125], facing: 357, frontage_m: 560, depth_m: 90 }
+      - { t: 1645-06-14T10:18, at: [-0.9999, 52.4135], facing: 357, state: engaged, frontage_m: 560, depth_m: 90 }
+      - { t: 1645-06-14T10:30, at: [-0.9999, 52.4121], facing: 357, state: engaged, frontage_m: 560, depth_m: 100 }
+      - { t: 1645-06-14T10:40, at: [-1.0000, 52.4104], facing: 0, state: routed, frontage_m: 560, depth_m: 140, note: "Nearly the whole front gives way. Officers and ensigns run into the ranks of the second line and stay there" }
+      - { t: 1645-06-14T11:00, at: [-1.0000, 52.4113], facing: 357, state: formed, frontage_m: 560, depth_m: 100 }
+      - { t: 1645-06-14T11:20, at: [-0.9987, 52.4156], facing: 0, state: moving, frontage_m: 560, depth_m: 100 }
+      - { t: 1645-06-14T11:45, at: [-0.9956, 52.4205], facing: 5, state: formed, frontage_m: 560, depth_m: 100 }
+      - { t: 1645-06-14T12:00, at: [-0.9948, 52.4236], facing: 5, state: formed, frontage_m: 560, depth_m: 100 }
+      - { t: 1645-06-14T13:00, at: [-0.9948, 52.4236], facing: 5, frontage_m: 560, depth_m: 100, note: "They guard the prisoners, and take from them what those had taken in Leicester" }
+      - { t: 1645-06-14T18:00, at: [-0.9579, 52.4638], facing: 40, state: moving, frontage_m: 60, depth_m: 600 }
+      - { t: 1645-06-14T18:40, at: [-0.9518, 52.4691], facing: 40, state: gone, frontage_m: 60, depth_m: 600 }
+  - id: nm-fairfax
+    side: parliament
+    name: "Fairfax's own regiment of foot"
+    short: "Fairfax's regiment"
+    type: pike
+    track:
+      - { t: 1645-06-14T05:00, at: [-0.9889, 52.3939], facing: 20, state: moving, frontage_m: 60, depth_m: 200 }
+      - { t: 1645-06-14T07:30, at: [-0.9666, 52.4063], facing: 20, state: formed, frontage_m: 130, depth_m: 90 }
+      - { t: 1645-06-14T09:05, at: [-0.9666, 52.4063], facing: 20, frontage_m: 130, depth_m: 90 }
+      - { t: 1645-06-14T09:45, at: [-0.9946, 52.4133], facing: 357, state: formed, frontage_m: 130, depth_m: 90 }
+      - { t: 1645-06-14T09:55, at: [-0.9946, 52.4125], facing: 357, state: moving, frontage_m: 130, depth_m: 90 }
+      - { t: 1645-06-14T10:14, at: [-0.9946, 52.4125], facing: 357, frontage_m: 130, depth_m: 90 }
+      - { t: 1645-06-14T10:18, at: [-0.9946, 52.4135], facing: 357, state: engaged, frontage_m: 130, depth_m: 90, note: "They are the only ones in front who do not give way" }
+      - { t: 1645-06-14T11:00, at: [-0.9946, 52.4137], facing: 357, state: engaged, frontage_m: 130, depth_m: 90 }
+      - { t: 1645-06-14T11:12, at: [-0.9928, 52.4173], facing: 340, state: moving, frontage_m: 130, depth_m: 90 }
+      - { t: 1645-06-14T11:20, at: [-0.9934, 52.4205], facing: 215, state: engaged, frontage_m: 130, depth_m: 90, note: "They go round and hit the last block from behind" }
+      - { t: 1645-06-14T11:35, at: [-0.9934, 52.4205], facing: 215, state: formed, frontage_m: 130, depth_m: 90 }
+      - { t: 1645-06-14T12:00, at: [-0.9897, 52.4236], facing: 5, state: formed, frontage_m: 130, depth_m: 90 }
+      - { t: 1645-06-14T18:00, at: [-0.9571, 52.4642], facing: 40, state: moving, frontage_m: 60, depth_m: 200 }
+      - { t: 1645-06-14T18:40, at: [-0.9511, 52.4695], facing: 40, state: gone, frontage_m: 60, depth_m: 200 }
+  - id: nm-reserve
+    side: parliament
+    name: "Second line of foot, under Rainsborough, Hammond and Pride"
+    short: "Second line"
+    type: pike
+    track:
+      - { t: 1645-06-14T05:00, at: [-0.9919, 52.3921], facing: 20, state: moving, frontage_m: 60, depth_m: 400 }
+      - { t: 1645-06-14T07:30, at: [-0.9732, 52.4041], facing: 20, state: formed, frontage_m: 450, depth_m: 90 }
+      - { t: 1645-06-14T09:05, at: [-0.9732, 52.4041], facing: 20, frontage_m: 450, depth_m: 90 }
+      - { t: 1645-06-14T09:48, at: [-0.9988, 52.4102], facing: 357, state: formed, frontage_m: 450, depth_m: 90 }
+      - { t: 1645-06-14T10:35, at: [-0.9988, 52.4102], facing: 357, frontage_m: 450, depth_m: 90 }
+      - { t: 1645-06-14T10:45, at: [-0.9988, 52.4112], facing: 357, state: engaged, frontage_m: 480, depth_m: 90 }
+      - { t: 1645-06-14T11:10, at: [-0.9984, 52.4147], facing: 357, state: engaged, frontage_m: 480, depth_m: 90 }
+      - { t: 1645-06-14T11:25, at: [-0.9964, 52.4182], facing: 10, state: formed, frontage_m: 480, depth_m: 90 }
+      - { t: 1645-06-14T12:00, at: [-0.9949, 52.4218], facing: 5, state: formed, frontage_m: 480, depth_m: 90 }
+      - { t: 1645-06-14T18:00, at: [-0.9594, 52.4629], facing: 40, state: moving, frontage_m: 60, depth_m: 400 }
+      - { t: 1645-06-14T18:40, at: [-0.9533, 52.4682], facing: 40, state: gone, frontage_m: 60, depth_m: 400 }
+  - id: nm-cromwell
+    side: parliament
+    name: "Cromwell's horse of the right wing, first line"
+    short: "Cromwell's horse"
+    type: cavalry
+    commander: cromwell
+    track:
+      - { t: 1645-06-14T05:00, at: [-0.9846, 52.3912], facing: 20, state: moving, frontage_m: 100, depth_m: 500 }
+      - { t: 1645-06-14T07:30, at: [-0.9607, 52.4076], facing: 20, state: formed, frontage_m: 500, depth_m: 110 }
+      - { t: 1645-06-14T09:05, at: [-0.9607, 52.4076], facing: 20, frontage_m: 500, depth_m: 110 }
+      - { t: 1645-06-14T09:45, at: [-0.9902, 52.4132], facing: 357, state: formed, frontage_m: 440, depth_m: 110 }
+      - { t: 1645-06-14T10:35, at: [-0.9902, 52.4132], facing: 357, frontage_m: 440, depth_m: 110 }
+      - { t: 1645-06-14T10:42, at: [-0.9891, 52.4150], facing: 0, state: engaged, frontage_m: 440, depth_m: 110, note: "They ride downhill. On the far right the rabbit warren and the furze slow them" }
+      - { t: 1645-06-14T10:52, at: [-0.9876, 52.4191], facing: 5, state: engaged, frontage_m: 440, depth_m: 120 }
+      - { t: 1645-06-14T11:05, at: [-0.9874, 52.4258], facing: 5, state: moving, frontage_m: 400, depth_m: 120, note: "They follow the beaten riders a quarter of a mile beyond the field" }
+      - { t: 1645-06-14T11:25, at: [-0.9896, 52.4276], facing: 5, state: formed, frontage_m: 450, depth_m: 110, note: "They stand between the king and his foot" }
+      - { t: 1645-06-14T12:00, at: [-0.9874, 52.4280], facing: 5, state: formed, frontage_m: 450, depth_m: 110 }
+      - { t: 1645-06-14T12:12, at: [-0.9805, 52.4397], facing: 30, state: moving, frontage_m: 400, depth_m: 200 }
+      - { t: 1645-06-14T12:28, at: [-0.9608, 52.4638], facing: 25, state: moving, frontage_m: 300, depth_m: 300 }
+      - { t: 1645-06-14T13:00, at: [-0.9532, 52.4727], facing: 20, state: moving, frontage_m: 300, depth_m: 300 }
+      - { t: 1645-06-14T13:20, at: [-0.9472, 52.4789], facing: 15, state: gone, frontage_m: 300, depth_m: 300 }
+  - id: nm-cromwell-2
+    side: parliament
+    name: "Cromwell's second and third lines"
+    short: "Cromwell's reserves"
+    type: cavalry
+    track:
+      - { t: 1645-06-14T05:00, at: [-0.9846, 52.3885], facing: 20, state: moving, frontage_m: 100, depth_m: 500 }
+      - { t: 1645-06-14T07:30, at: [-0.9607, 52.4058], facing: 20, state: formed, frontage_m: 450, depth_m: 110 }
+      - { t: 1645-06-14T09:05, at: [-0.9607, 52.4058], facing: 20, frontage_m: 450, depth_m: 110 }
+      - { t: 1645-06-14T09:48, at: [-0.9900, 52.4112], facing: 357, state: formed, frontage_m: 450, depth_m: 130 }
+      - { t: 1645-06-14T10:48, at: [-0.9900, 52.4112], facing: 357, frontage_m: 450, depth_m: 130 }
+      - { t: 1645-06-14T11:00, at: [-0.9891, 52.4164], facing: 330, state: moving, frontage_m: 400, depth_m: 120 }
+      - { t: 1645-06-14T11:06, at: [-0.9910, 52.4186], facing: 290, state: engaged, frontage_m: 350, depth_m: 120, note: "Cromwell turns them against the side of the king's foot" }
+      - { t: 1645-06-14T11:25, at: [-0.9920, 52.4209], facing: 330, state: formed, frontage_m: 350, depth_m: 120 }
+      - { t: 1645-06-14T12:00, at: [-0.9911, 52.4254], facing: 5, state: formed, frontage_m: 400, depth_m: 110 }
+      - { t: 1645-06-14T12:12, at: [-0.9850, 52.4370], facing: 30, state: moving, frontage_m: 400, depth_m: 200 }
+      - { t: 1645-06-14T12:28, at: [-0.9653, 52.4602], facing: 25, state: moving, frontage_m: 300, depth_m: 300 }
+      - { t: 1645-06-14T13:00, at: [-0.9577, 52.4700], facing: 20, state: moving, frontage_m: 300, depth_m: 300 }
+      - { t: 1645-06-14T13:20, at: [-0.9502, 52.4763], facing: 15, state: gone, frontage_m: 300, depth_m: 300 }
+  - id: nm-rossiter
+    side: parliament
+    name: "Rossiter's horse from Lincolnshire"
+    short: "Rossiter"
+    type: cavalry
+    strength: 400
+    track:
+      - { t: 1645-06-14T09:40, at: [-0.9573, 52.4260], facing: 250, state: moving, frontage_m: 60, depth_m: 250 }
+      - { t: 1645-06-14T10:08, at: [-0.9870, 52.4114], facing: 357, state: formed, frontage_m: 120, depth_m: 90, note: "They have ridden all this way and come just in time" }
+      - { t: 1645-06-14T10:48, at: [-0.9870, 52.4114], facing: 357, frontage_m: 120, depth_m: 90 }
+      - { t: 1645-06-14T10:55, at: [-0.9861, 52.4190], facing: 0, state: engaged, frontage_m: 120, depth_m: 90 }
+      - { t: 1645-06-14T11:25, at: [-0.9852, 52.4267], facing: 5, state: formed, frontage_m: 150, depth_m: 90 }
+      - { t: 1645-06-14T12:20, at: [-0.9776, 52.4396], facing: 30, state: moving, frontage_m: 150, depth_m: 100 }
+      - { t: 1645-06-14T13:20, at: [-0.9472, 52.4780], facing: 15, state: gone, frontage_m: 150, depth_m: 100 }
+  - id: nm-guns
+    side: parliament
+    name: "Eleven guns of Parliament"
+    short: "Guns"
+    type: artillery
+    track:
+      - { t: 1645-06-14T08:30, at: [-0.9873, 52.4011], facing: 330, state: moving, frontage_m: 30, depth_m: 250 }
+      - { t: 1645-06-14T09:50, at: [-0.9995, 52.4138], facing: 357, state: formed, frontage_m: 500, depth_m: 30 }
+      - { t: 1645-06-14T10:12, at: [-0.9995, 52.4138], facing: 357, state: engaged, frontage_m: 500, depth_m: 30, note: "Two or three shots, most of them too high. Then the lines are too close" }
+      - { t: 1645-06-14T10:18, at: [-0.9995, 52.4138], facing: 357, state: formed, frontage_m: 500, depth_m: 30 }
+      - { t: 1645-06-14T18:00, at: [-0.9995, 52.4138], facing: 357, frontage_m: 500, depth_m: 30 }
+  - id: nm-train
+    side: parliament
+    name: "Wagons of Parliament, with a guard of musketeers"
+    short: "Wagons"
+    type: baggage
+    track:
+      - { t: 1645-06-14T07:00, at: [-0.9991, 52.3989], facing: 290, state: formed, frontage_m: 250, depth_m: 150 }
+      - { t: 1645-06-14T10:36, at: [-0.9991, 52.3989], facing: 290, state: engaged, frontage_m: 250, depth_m: 150 }
+      - { t: 1645-06-14T10:46, at: [-0.9991, 52.3989], facing: 290, state: formed, frontage_m: 250, depth_m: 150 }
+      - { t: 1645-06-14T18:00, at: [-0.9991, 52.3989], facing: 290, frontage_m: 250, depth_m: 150 }
+  # The king's army
+  - id: r-rupert
+    side: royalists
+    name: "Rupert's horse of the right wing"
+    short: "Rupert's horse"
+    type: cavalry
+    track:
+      - { t: 1645-06-14T07:30, at: [-0.9582, 52.4507], facing: 200, state: formed, frontage_m: 350, depth_m: 110 }
+      - { t: 1645-06-14T09:00, at: [-0.9582, 52.4507], facing: 200, frontage_m: 350, depth_m: 110 }
+      - { t: 1645-06-14T09:15, at: [-0.9717, 52.4378], facing: 230, state: moving, frontage_m: 80, depth_m: 500 }
+      - { t: 1645-06-14T09:50, at: [-1.0012, 52.4232], facing: 187, state: formed, frontage_m: 380, depth_m: 110 }
+      - { t: 1645-06-14T10:06, at: [-1.0012, 52.4232], facing: 187, frontage_m: 380, depth_m: 110 }
+      - { t: 1645-06-14T10:12, at: [-1.0053, 52.4179], facing: 187, state: engaged, frontage_m: 380, depth_m: 110, note: "They ride along the hedge, under the fire of the dragoons, and halt once to get into line" }
+      - { t: 1645-06-14T10:20, at: [-1.0058, 52.4138], facing: 187, state: engaged, frontage_m: 380, depth_m: 110 }
+      - { t: 1645-06-14T10:30, at: [-1.0055, 52.4057], facing: 185, state: moving, frontage_m: 380, depth_m: 200 }
+      - { t: 1645-06-14T10:38, at: [-1.0005, 52.4012], facing: 160, state: engaged, frontage_m: 300, depth_m: 150, note: "'Quarter?' they offer the guards of the wagons. The guards shoot" }
+      - { t: 1645-06-14T10:47, at: [-1.0005, 52.4021], facing: 340, state: moving, frontage_m: 300, depth_m: 150 }
+      - { t: 1645-06-14T11:05, at: [-1.0117, 52.4256], facing: 20, state: moving, frontage_m: 200, depth_m: 300, note: "They ride back round the field. Their horses are tired out" }
+      - { t: 1645-06-14T11:25, at: [-0.9932, 52.4317], facing: 185, state: formed, frontage_m: 350, depth_m: 110 }
+      - { t: 1645-06-14T11:55, at: [-0.9932, 52.4317], facing: 185, frontage_m: 350, depth_m: 110 }
+      - { t: 1645-06-14T12:05, at: [-0.9774, 52.4450], facing: 30, state: routed, frontage_m: 350, depth_m: 250 }
+      - { t: 1645-06-14T12:40, at: [-0.9561, 52.4745], facing: 20, state: gone, frontage_m: 300, depth_m: 400 }
+  - id: r-astley
+    side: royalists
+    name: "Brigade of Sir Bernard Astley, most of them from Wales"
+    short: "Astley's brigade"
+    type: pike
+    track:
+      - { t: 1645-06-14T07:30, at: [-0.9538, 52.4507], facing: 200, state: formed, frontage_m: 160, depth_m: 100 }
+      - { t: 1645-06-14T09:05, at: [-0.9538, 52.4507], facing: 200, frontage_m: 160, depth_m: 100 }
+      - { t: 1645-06-14T09:55, at: [-0.9971, 52.4224], facing: 187, state: formed, frontage_m: 150, depth_m: 100 }
+      - { t: 1645-06-14T10:08, at: [-0.9971, 52.4224], facing: 187, frontage_m: 150, depth_m: 100 }
+      - { t: 1645-06-14T10:17, at: [-0.9990, 52.4148], facing: 187, state: engaged, frontage_m: 150, depth_m: 100 }
+      - { t: 1645-06-14T10:38, at: [-0.9991, 52.4125], facing: 187, state: engaged, frontage_m: 150, depth_m: 100 }
+      - { t: 1645-06-14T10:55, at: [-0.9990, 52.4133], facing: 187, state: engaged, frontage_m: 150, depth_m: 100 }
+      - { t: 1645-06-14T11:08, at: [-0.9981, 52.4169], facing: 187, state: engaged, frontage_m: 150, depth_m: 110 }
+      - { t: 1645-06-14T11:15, at: [-0.9976, 52.4182], facing: 10, state: routed, frontage_m: 170, depth_m: 140 }
+      - { t: 1645-06-14T11:25, at: [-0.9974, 52.4191], facing: 0, state: captured, frontage_m: 170, depth_m: 140 }
+      - { t: 1645-06-14T17:00, at: [-0.9974, 52.4191], facing: 0, frontage_m: 170, depth_m: 140 }
+      - { t: 1645-06-14T17:30, at: [-0.9623, 52.4611], facing: 40, state: captured, frontage_m: 40, depth_m: 200 }
+      - { t: 1645-06-14T18:30, at: [-0.9473, 52.4726], facing: 40, state: gone, frontage_m: 40, depth_m: 200 }
+  - id: r-bard
+    side: royalists
+    name: "Brigade of Henry Bard, most of them from Wales"
+    short: "Bard's brigade"
+    type: pike
+    commander: astley
+    track:
+      - { t: 1645-06-14T07:30, at: [-0.9508, 52.4507], facing: 200, state: formed, frontage_m: 160, depth_m: 100 }
+      - { t: 1645-06-14T09:05, at: [-0.9508, 52.4507], facing: 200, frontage_m: 160, depth_m: 100 }
+      - { t: 1645-06-14T09:55, at: [-0.9946, 52.4219], facing: 187, state: formed, frontage_m: 150, depth_m: 100 }
+      - { t: 1645-06-14T10:08, at: [-0.9946, 52.4219], facing: 187, frontage_m: 150, depth_m: 100 }
+      - { t: 1645-06-14T10:17, at: [-0.9965, 52.4148], facing: 187, state: engaged, frontage_m: 150, depth_m: 100, note: "One volley at short range, and then swords and the butts of their muskets" }
+      - { t: 1645-06-14T10:38, at: [-0.9966, 52.4125], facing: 187, state: engaged, frontage_m: 150, depth_m: 100 }
+      - { t: 1645-06-14T10:55, at: [-0.9965, 52.4133], facing: 187, state: engaged, frontage_m: 150, depth_m: 100 }
+      - { t: 1645-06-14T11:08, at: [-0.9956, 52.4169], facing: 187, state: engaged, frontage_m: 150, depth_m: 110, note: "Horsemen from two sides, foot in front, and nobody to help them" }
+      - { t: 1645-06-14T11:15, at: [-0.9951, 52.4182], facing: 10, state: routed, frontage_m: 170, depth_m: 140 }
+      - { t: 1645-06-14T11:25, at: [-0.9949, 52.4191], facing: 0, state: captured, frontage_m: 170, depth_m: 140, note: "They put down their arms and ask for quarter, and get it" }
+      - { t: 1645-06-14T17:00, at: [-0.9949, 52.4191], facing: 0, frontage_m: 170, depth_m: 140, note: "They are led to Harborough. Most of them spend the night locked in the church" }
+      - { t: 1645-06-14T17:30, at: [-0.9616, 52.4611], facing: 40, state: captured, frontage_m: 40, depth_m: 200 }
+      - { t: 1645-06-14T18:30, at: [-0.9466, 52.4726], facing: 40, state: gone, frontage_m: 40, depth_m: 200 }
+  - id: r-lisle
+    side: royalists
+    name: "Brigade of George Lisle, most of them from Wales"
+    short: "Lisle's brigade"
+    type: pike
+    track:
+      - { t: 1645-06-14T07:30, at: [-0.9479, 52.4506], facing: 200, state: formed, frontage_m: 160, depth_m: 100 }
+      - { t: 1645-06-14T09:05, at: [-0.9479, 52.4506], facing: 200, frontage_m: 160, depth_m: 100 }
+      - { t: 1645-06-14T09:55, at: [-0.9921, 52.4214], facing: 187, state: formed, frontage_m: 150, depth_m: 100 }
+      - { t: 1645-06-14T10:08, at: [-0.9921, 52.4214], facing: 187, frontage_m: 150, depth_m: 100 }
+      - { t: 1645-06-14T10:17, at: [-0.9940, 52.4148], facing: 187, state: engaged, frontage_m: 150, depth_m: 100 }
+      - { t: 1645-06-14T10:38, at: [-0.9941, 52.4125], facing: 187, state: engaged, frontage_m: 150, depth_m: 100 }
+      - { t: 1645-06-14T10:55, at: [-0.9940, 52.4133], facing: 187, state: engaged, frontage_m: 150, depth_m: 100 }
+      - { t: 1645-06-14T11:08, at: [-0.9931, 52.4169], facing: 187, state: engaged, frontage_m: 150, depth_m: 110 }
+      - { t: 1645-06-14T11:15, at: [-0.9926, 52.4182], facing: 10, state: routed, frontage_m: 170, depth_m: 140 }
+      - { t: 1645-06-14T11:25, at: [-0.9924, 52.4191], facing: 0, state: captured, frontage_m: 170, depth_m: 140 }
+      - { t: 1645-06-14T17:00, at: [-0.9924, 52.4191], facing: 0, frontage_m: 170, depth_m: 140 }
+      - { t: 1645-06-14T17:30, at: [-0.9609, 52.4611], facing: 40, state: captured, frontage_m: 40, depth_m: 200 }
+      - { t: 1645-06-14T18:30, at: [-0.9459, 52.4726], facing: 40, state: gone, frontage_m: 40, depth_m: 200 }
+  - id: r-howard
+    side: royalists
+    name: "Howard's horse, between the foot"
+    short: "Howard's horse"
+    type: cavalry
+    track:
+      - { t: 1645-06-14T09:15, at: [-0.9568, 52.4458], facing: 230, state: moving, frontage_m: 60, depth_m: 250 }
+      - { t: 1645-06-14T09:55, at: [-0.9947, 52.4236], facing: 187, state: formed, frontage_m: 300, depth_m: 60 }
+      - { t: 1645-06-14T10:12, at: [-0.9957, 52.4191], facing: 187, state: moving, frontage_m: 300, depth_m: 60 }
+      - { t: 1645-06-14T10:22, at: [-0.9965, 52.4155], facing: 187, state: engaged, frontage_m: 300, depth_m: 60 }
+      - { t: 1645-06-14T11:05, at: [-0.9956, 52.4209], facing: 10, state: routed, frontage_m: 300, depth_m: 120 }
+      - { t: 1645-06-14T11:25, at: [-0.9939, 52.4312], facing: 187, state: formed, frontage_m: 250, depth_m: 90 }
+      - { t: 1645-06-14T12:00, at: [-0.9774, 52.4441], facing: 30, state: routed, frontage_m: 250, depth_m: 200 }
+      - { t: 1645-06-14T12:40, at: [-0.9562, 52.4727], facing: 20, state: gone, frontage_m: 250, depth_m: 300 }
+  - id: r-langdale
+    side: royalists
+    name: "Langdale's Northern Horse"
+    short: "Northern Horse"
+    type: cavalry
+    strength: 1500
+    track:
+      - { t: 1645-06-14T07:30, at: [-0.9420, 52.4492], facing: 200, state: formed, frontage_m: 400, depth_m: 110 }
+      - { t: 1645-06-14T09:00, at: [-0.9420, 52.4492], facing: 200, frontage_m: 400, depth_m: 110 }
+      - { t: 1645-06-14T09:15, at: [-0.9569, 52.4404], facing: 230, state: moving, frontage_m: 80, depth_m: 500 }
+      - { t: 1645-06-14T09:52, at: [-0.9877, 52.4205], facing: 187, state: formed, frontage_m: 390, depth_m: 110 }
+      - { t: 1645-06-14T10:40, at: [-0.9877, 52.4205], facing: 187, frontage_m: 390, depth_m: 110 }
+      - { t: 1645-06-14T10:46, at: [-0.9884, 52.4164], facing: 187, state: engaged, frontage_m: 390, depth_m: 110, note: "They come uphill, through furze and rabbit holes, against twice their number" }
+      - { t: 1645-06-14T10:54, at: [-0.9871, 52.4204], facing: 10, state: routed, frontage_m: 390, depth_m: 200 }
+      - { t: 1645-06-14T11:10, at: [-0.9866, 52.4303], facing: 10, state: routed, frontage_m: 400, depth_m: 250 }
+      - { t: 1645-06-14T11:25, at: [-0.9873, 52.4330], facing: 187, state: formed, frontage_m: 400, depth_m: 110 }
+      - { t: 1645-06-14T11:58, at: [-0.9873, 52.4330], facing: 187, frontage_m: 400, depth_m: 110 }
+      - { t: 1645-06-14T12:10, at: [-0.9745, 52.4459], facing: 30, state: routed, frontage_m: 400, depth_m: 250 }
+      - { t: 1645-06-14T12:45, at: [-0.9517, 52.4745], facing: 20, state: gone, frontage_m: 300, depth_m: 400 }
+  - id: r-blue
+    side: royalists
+    name: "Rupert's foot and the king's Life Guard of Foot"
+    short: "Regiment that stands"
+    type: pike
+    strength: 800
+    track:
+      - { t: 1645-06-14T07:30, at: [-0.9493, 52.4524], facing: 200, state: formed, frontage_m: 200, depth_m: 90 }
+      - { t: 1645-06-14T09:05, at: [-0.9493, 52.4524], facing: 200, frontage_m: 200, depth_m: 90 }
+      - { t: 1645-06-14T09:58, at: [-0.9941, 52.4245], facing: 187, state: formed, frontage_m: 150, depth_m: 90 }
+      - { t: 1645-06-14T10:35, at: [-0.9941, 52.4245], facing: 187, frontage_m: 150, depth_m: 90 }
+      - { t: 1645-06-14T10:50, at: [-0.9948, 52.4198], facing: 187, state: formed, frontage_m: 130, depth_m: 100 }
+      - { t: 1645-06-14T11:05, at: [-0.9949, 52.4194], facing: 187, state: engaged, frontage_m: 130, depth_m: 100, note: "They stand 'like a rock', and throw back two charges" }
+      - { t: 1645-06-14T11:25, at: [-0.9949, 52.4194], facing: 187, state: engaged, frontage_m: 110, depth_m: 100 }
+      - { t: 1645-06-14T11:32, at: [-0.9949, 52.4194], facing: 187, state: routed, frontage_m: 110, depth_m: 110 }
+      - { t: 1645-06-14T11:38, at: [-0.9949, 52.4194], facing: 187, state: captured, frontage_m: 100, depth_m: 100 }
+      - { t: 1645-06-14T17:00, at: [-0.9949, 52.4194], facing: 187, frontage_m: 100, depth_m: 100 }
+      - { t: 1645-06-14T17:30, at: [-0.9631, 52.4602], facing: 40, state: captured, frontage_m: 40, depth_m: 120 }
+      - { t: 1645-06-14T18:30, at: [-0.9481, 52.4718], facing: 40, state: gone, frontage_m: 40, depth_m: 120 }
+  - id: r-king
+    side: royalists
+    name: "The king's Life Guard of Horse"
+    short: "Life Guard"
+    type: cavalry
+    strength: 500
+    track:
+      - { t: 1645-06-14T07:30, at: [-0.9522, 52.4534], facing: 200, state: formed, frontage_m: 200, depth_m: 90 }
+      - { t: 1645-06-14T09:05, at: [-0.9522, 52.4534], facing: 200, frontage_m: 200, depth_m: 90 }
+      - { t: 1645-06-14T10:00, at: [-0.9923, 52.4254], facing: 187, state: formed, frontage_m: 220, depth_m: 80 }
+      - { t: 1645-06-14T10:55, at: [-0.9923, 52.4254], facing: 187, frontage_m: 220, depth_m: 80 }
+      - { t: 1645-06-14T11:01, at: [-0.9915, 52.4236], facing: 175, state: moving, frontage_m: 220, depth_m: 80 }
+      - { t: 1645-06-14T11:04, at: [-0.9911, 52.4272], facing: 20, state: routed, frontage_m: 220, depth_m: 120, note: "Somebody shouts 'March to the right'. They turn and gallop off in a crowd" }
+      - { t: 1645-06-14T11:12, at: [-0.9910, 52.4312], facing: 187, state: formed, frontage_m: 220, depth_m: 90 }
+      - { t: 1645-06-14T11:55, at: [-0.9910, 52.4312], facing: 187, frontage_m: 220, depth_m: 90 }
+      - { t: 1645-06-14T12:08, at: [-0.9759, 52.4459], facing: 30, state: routed, frontage_m: 220, depth_m: 200 }
+      - { t: 1645-06-14T12:40, at: [-0.9546, 52.4754], facing: 20, state: gone, frontage_m: 220, depth_m: 300 }
+  - id: r-guns
+    side: royalists
+    name: "The king's twelve guns"
+    short: "Guns"
+    type: artillery
+    track:
+      - { t: 1645-06-14T09:30, at: [-0.9717, 52.4369], facing: 230, state: moving, frontage_m: 30, depth_m: 300 }
+      - { t: 1645-06-14T10:05, at: [-0.9941, 52.4227], facing: 187, state: formed, frontage_m: 350, depth_m: 30 }
+      - { t: 1645-06-14T11:30, at: [-0.9941, 52.4227], facing: 187, state: captured, frontage_m: 350, depth_m: 30 }
+      - { t: 1645-06-14T18:00, at: [-0.9941, 52.4227], facing: 187, frontage_m: 350, depth_m: 30 }
+  - id: r-train
+    side: royalists
+    name: "The king's wagons, about 200"
+    short: "Wagons"
+    type: baggage
+    track:
+      - { t: 1645-06-14T08:00, at: [-0.9566, 52.4547], facing: 230, state: formed, frontage_m: 250, depth_m: 200 }
+      - { t: 1645-06-14T09:20, at: [-0.9627, 52.4476], facing: 230, state: moving, frontage_m: 60, depth_m: 700 }
+      - { t: 1645-06-14T10:10, at: [-0.9910, 52.4326], facing: 20, state: formed, frontage_m: 300, depth_m: 200 }
+      - { t: 1645-06-14T11:58, at: [-0.9910, 52.4326], facing: 20, frontage_m: 300, depth_m: 200 }
+      - { t: 1645-06-14T12:12, at: [-0.9910, 52.4326], facing: 20, state: captured, frontage_m: 300, depth_m: 200, note: "In one of them is the king's box of private letters" }
+      - { t: 1645-06-14T18:00, at: [-0.9910, 52.4326], facing: 20, frontage_m: 300, depth_m: 200 }
+  - id: women
+    side: camp
+    name: "Women of the camp, with servants and children"
+    short: "Women of the camp"
+    type: crowd
+    track:
+      - { t: 1645-06-14T08:00, at: [-0.9551, 52.4552], facing: 200, state: formed, frontage_m: 90, depth_m: 60, note: "Wives of soldiers and officers, and others who live with the army" }
+      - { t: 1645-06-14T09:20, at: [-0.9612, 52.4485], facing: 230, state: moving, frontage_m: 40, depth_m: 200 }
+      - { t: 1645-06-14T10:10, at: [-0.9887, 52.4335], facing: 200, state: formed, frontage_m: 90, depth_m: 60 }
+      - { t: 1645-06-14T11:50, at: [-0.9887, 52.4335], facing: 200, frontage_m: 90, depth_m: 60 }
+      - { t: 1645-06-14T12:00, at: [-0.9872, 52.4343], facing: 30, state: routed, frontage_m: 90, depth_m: 80, note: "The army runs past them, and they run too" }
+      - { t: 1645-06-14T12:30, at: [-0.9671, 52.4472], facing: 30, state: routed, frontage_m: 120, depth_m: 100 }
+      - { t: 1645-06-14T12:45, at: [-0.9648, 52.4485], facing: 30, state: routed, frontage_m: 120, depth_m: 100, note: "Horsemen kill a hundred or more of them and cut the faces of others" }
+      - { t: 1645-06-14T14:30, at: [-0.9648, 52.4485], facing: 30, state: formed, frontage_m: 100, depth_m: 80 }
+      - { t: 1645-06-14T17:00, at: [-0.9648, 52.4485], facing: 30, state: gone, frontage_m: 100, depth_m: 80 }
+people:
+  - id: fairfax
+    name: "Sir Thomas Fairfax"
+    role: "Captain General of Parliament's New Model Army, 33 years old"
+    side: parliament
+    commander: thomas-fairfax
+    track:
+      - { t: 1645-06-14T05:00, at: [-0.9814, 52.4019] }
+      - { t: 1645-06-14T07:30, at: [-0.9709, 52.4077], note: "He sees the king's army gathering on the opposite hill, three miles away" }
+      - { t: 1645-06-14T09:05, at: [-0.9709, 52.4077] }
+      - { t: 1645-06-14T09:45, at: [-0.9958, 52.4115] }
+      - { t: 1645-06-14T10:35, at: [-0.9958, 52.4115] }
+      - { t: 1645-06-14T10:50, at: [-0.9929, 52.4137], note: "His helmet has been knocked off. He rides on bareheaded" }
+      - { t: 1645-06-14T11:12, at: [-0.9925, 52.4182] }
+      - { t: 1645-06-14T11:20, at: [-0.9934, 52.4202] }
+      - { t: 1645-06-14T11:45, at: [-0.9941, 52.4218] }
+      - { t: 1645-06-14T12:00, at: [-0.9933, 52.4245] }
+      - { t: 1645-06-14T18:00, at: [-0.9579, 52.4638] }
+      - { t: 1645-06-14T18:40, at: [-0.9504, 52.4700] }
+    events:
+      - { t: 1645-06-14T11:30, kind: action, text: "He kills the man who carries the colours. A soldier who picks them up boasts of the deed. \"Let him take that honour to himself. I have honour enough,\" Fairfax says when he hears of it" }
+  - id: skippon
+    name: "Philip Skippon"
+    role: "Sergeant Major General, who leads the foot"
+    side: parliament
+    track:
+      - { t: 1645-06-14T05:00, with: nm-foot }
+      - { t: 1645-06-14T07:30, at: [-0.9725, 52.4050] }
+      - { t: 1645-06-14T09:05, at: [-0.9725, 52.4050] }
+      - { t: 1645-06-14T09:45, at: [-0.9995, 52.4120] }
+      - { t: 1645-06-14T10:28, at: [-0.9995, 52.4121] }
+      - { t: 1645-06-14T10:45, at: [-0.9988, 52.4097], note: "He should leave the field, says Fairfax. He will not go 'so long as a man would stand'" }
+      - { t: 1645-06-14T18:00, at: [-0.9990, 52.4012] }
+    events:
+      - { t: 1645-06-14T10:28, kind: wounded, text: "A musket ball goes through his armour into his side" }
+  - id: cromwell
+    name: "Oliver Cromwell"
+    role: "Lieutenant General of the Horse, 46 years old, a member of Parliament"
+    side: parliament
+    commander: oliver-cromwell
+    track:
+      - { t: 1645-06-14T05:00, at: [-0.9828, 52.4019] }
+      - { t: 1645-06-14T07:30, at: [-0.9680, 52.4081] }
+      - { t: 1645-06-14T09:05, at: [-0.9680, 52.4081] }
+      - { t: 1645-06-14T09:40, at: [-1.0062, 52.4089], note: "He rides over to Okey, and has the dragoons go to the hedge" }
+      - { t: 1645-06-14T09:55, at: [-0.9907, 52.4123] }
+      - { t: 1645-06-14T10:36, with: nm-cromwell }
+      - { t: 1645-06-14T10:56, at: [-0.9883, 52.4186] }
+      - { t: 1645-06-14T11:06, with: nm-cromwell-2 }
+      - { t: 1645-06-14T12:20, with: nm-cromwell-2 }
+      - { t: 1645-06-14T13:15, at: [-0.9517, 52.4754] }
+    events:
+      - { t: 1645-06-14T18:30, kind: action, text: "In Harborough he writes to the Speaker of the House of Commons, before he sleeps" }
+  - id: ireton
+    name: "Henry Ireton"
+    role: "Commissary General since this morning, leads the horse on the left"
+    side: parliament
+    track:
+      - { t: 1645-06-14T05:00, with: nm-ireton }
+      - { t: 1645-06-14T10:14, with: nm-ireton }
+      - { t: 1645-06-14T10:22, at: [-1.0024, 52.4142], note: "He turns to help the foot beside him, and rides into the pikes" }
+      - { t: 1645-06-14T10:26, at: [-0.9987, 52.4165] }
+      - { t: 1645-06-14T11:10, at: [-0.9979, 52.4178] }
+      - { t: 1645-06-14T11:20, at: [-1.0002, 52.4138] }
+      - { t: 1645-06-14T18:00, at: [-0.9990, 52.4003] }
+    events:
+      - { t: 1645-06-14T10:24, kind: wounded, text: "His horse is shot. A pike goes through his thigh and a halberd hits his face" }
+      - { t: 1645-06-14T10:26, kind: captured, text: "The king's foot take him prisoner" }
+      - { t: 1645-06-14T11:15, kind: action, text: "In the confusion of the defeat he gets away from his guards" }
+  - id: okey
+    name: "John Okey"
+    role: "colonel of the dragoons"
+    side: parliament
+    track:
+      - { t: 1645-06-14T05:00, with: nm-okey }
+      - { t: 1645-06-14T12:30, with: nm-okey }
+      - { t: 1645-06-14T13:55, at: [-0.9577, 52.4691] }
+  - id: charles
+    name: "Charles I"
+    role: "King of England, Scotland and Ireland, 44 years old"
+    side: royalists
+    track:
+      - { t: 1645-06-14T07:30, at: [-0.9537, 52.4529] }
+      - { t: 1645-06-14T09:05, at: [-0.9537, 52.4529] }
+      - { t: 1645-06-14T10:00, at: [-0.9923, 52.4249] }
+      - { t: 1645-06-14T10:58, at: [-0.9923, 52.4247] }
+      - { t: 1645-06-14T11:02, at: [-0.9915, 52.4236], note: "He wants to lead his guards against Cromwell's horsemen" }
+      - { t: 1645-06-14T11:12, at: [-0.9910, 52.4308] }
+      - { t: 1645-06-14T11:50, at: [-0.9917, 52.4303], note: "'One charge more, and we recover the day!' But they will not" }
+      - { t: 1645-06-14T11:55, at: [-0.9917, 52.4303] }
+      - { t: 1645-06-14T12:08, at: [-0.9759, 52.4459] }
+      - { t: 1645-06-14T12:40, at: [-0.9546, 52.4754] }
+    events:
+      - { t: 1645-06-14T12:42, kind: leaves, text: "He rides to Leicester, and on the same evening to Ashby-de-la-Zouch" }
+  - id: rupert
+    name: "Prince Rupert"
+    role: "the king's nephew, son of a German prince, 25 years old, commands the king's army"
+    side: royalists
+    track:
+      - { t: 1645-06-14T07:30, at: [-0.9567, 52.4503] }
+      - { t: 1645-06-14T08:50, at: [-0.9688, 52.4369], note: "The scoutmaster has seen no enemy, so he rides out to look for himself" }
+      - { t: 1645-06-14T09:15, at: [-0.9777, 52.4316] }
+      - { t: 1645-06-14T09:50, with: r-rupert }
+      - { t: 1645-06-14T12:05, with: r-rupert }
+      - { t: 1645-06-14T12:38, at: [-0.9569, 52.4736] }
+  - id: langdale
+    name: "Sir Marmaduke Langdale"
+    role: "leads the horsemen of the north"
+    side: royalists
+    track:
+      - { t: 1645-06-14T07:30, with: r-langdale }
+      - { t: 1645-06-14T12:44, with: r-langdale }
+    events:
+      - { t: 1645-06-14T12:45, kind: leaves, text: "He gets away to Newark with those who are left" }
+  - id: astley
+    name: "Jacob, Lord Astley"
+    role: "leads the king's foot, about 65 years old"
+    side: royalists
+    track:
+      - { t: 1645-06-14T07:30, at: [-0.9508, 52.4516] }
+      - { t: 1645-06-14T09:05, at: [-0.9508, 52.4516] }
+      - { t: 1645-06-14T09:55, with: r-bard }
+      - { t: 1645-06-14T10:58, with: r-bard }
+      - { t: 1645-06-14T11:12, at: [-0.9911, 52.4254] }
+      - { t: 1645-06-14T11:25, at: [-0.9902, 52.4321] }
+      - { t: 1645-06-14T12:00, at: [-0.9902, 52.4321] }
+      - { t: 1645-06-14T12:40, at: [-0.9561, 52.4754] }
+    events:
+      - { t: 1645-06-14T12:41, kind: leaves, text: "He gets away" }
+  - id: carnwath
+    name: "The Earl of Carnwath"
+    role: "a Scottish nobleman beside the king"
+    side: royalists
+    track:
+      - { t: 1645-06-14T09:05, at: [-0.9530, 52.4534] }
+      - { t: 1645-06-14T10:00, at: [-0.9917, 52.4251] }
+      - { t: 1645-06-14T11:00, at: [-0.9917, 52.4248] }
+      - { t: 1645-06-14T11:02, at: [-0.9912, 52.4238], note: "He grabs the bridle of the king's horse: 'Will you go upon your death?'" }
+      - { t: 1645-06-14T11:12, at: [-0.9904, 52.4310] }
+      - { t: 1645-06-14T11:55, at: [-0.9904, 52.4310] }
+      - { t: 1645-06-14T12:40, at: [-0.9543, 52.4759] }
+    events:
+      - { t: 1645-06-14T12:42, kind: leaves, text: "He rides away with the king" }
+  - id: walker
+    name: "Sir Edward Walker"
+    role: "the king's secretary at war, who writes down what he sees"
+    side: royalists
+    track:
+      - { t: 1645-06-14T09:05, at: [-0.9544, 52.4534] }
+      - { t: 1645-06-14T10:00, at: [-0.9929, 52.4256] }
+      - { t: 1645-06-14T11:00, at: [-0.9929, 52.4256] }
+      - { t: 1645-06-14T11:12, at: [-0.9922, 52.4315] }
+      - { t: 1645-06-14T11:55, at: [-0.9922, 52.4315] }
+      - { t: 1645-06-14T12:40, at: [-0.9554, 52.4759] }
+    events:
+      - { t: 1645-06-14T12:42, kind: leaves, text: "He rides away with the king" }
+moments:
+  # Gardiner; Wikipedia with Royle and Young/Holmes; Rushworth
+  - t: 1645-06-14T05:00
+    title: "Two weeks after Leicester"
+    view: { center: [-0.9738, 52.4126], size_km: [8, 6.0] }
+    body:
+      - "For nearly three years King Charles and his Parliament have fought a war over who rules England. Two weeks ago the king's army stormed the town of Leicester, killed several hundred soldiers and townspeople there and carried off what it could. Now Parliament's new army has caught up with it."
+      - "It is called the New Model Army. Many of its foot soldiers were pressed into service this spring, and the king's officers laugh at it. Its commander, Sir Thomas Fairfax, has been marching since daybreak. He stops on a hill near the village of Naseby. The fields are misty."
+    facts: [["Parliament's army", "about 14,000"], ["The king's army", "7,500 to 9,000"], ["Killed in Leicester", "over 700, it was said"]]
+    doubt: "The older count of the king's army is 7,500. The Battlefields Trust gives 12,000 men for the king and 15,000 for Parliament, and two members of Parliament with the army also wrote 'about 12,000'."
+  # Gardiner, note on the preliminary manoeuvres
+  - t: 1645-06-14T08:30
+    title: "Three miles apart"
+    view: { center: [-0.9675, 52.4306], size_km: [9, 6.8] }
+    body:
+      - "The king's men stand on a high ridge near Harborough and wait. His scoutmaster comes back and says that he has seen no enemy for miles. Prince Rupert does not believe it and rides out to look. He finds Parliament's horsemen, and they seem to be going back."
+      - "They are only looking for better ground. 'Let us, I beseech you, draw back to yonder hill,' Oliver Cromwell is said to have told Fairfax. The valley in front was wet, and he feared that the king's men would never attack there. Rupert sends for the whole army."
+    facts: [["From hill to hill", "about 5 km"]]
+    doubt: "Cromwell's words are from a pamphlet by somebody who signed as W. G. The historian Gardiner thought them likely. Where exactly the army stood at that hour is not known."
+  # Slingsby and Sprigge in Gardiner; Rushworth
+  - t: 1645-06-14T09:25
+    title: "Both go sideways"
+    view: { center: [-0.9824, 52.4226], size_km: [7.5, 5.6] }
+    body:
+      - "Straight ahead there are 'burts and water' between the armies, writes Sir Henry Slingsby, who rides in the king's army. So Rupert leads his men round to the west, to a rise called Dust Hill. Fairfax sees it and moves along on his own side."
+      - "At last they face each other across a shallow valley, Broad Moor. It is 'a fair piece of ground, partly corn and partly heath'. The farmers of Naseby work their land in large open fields without hedges. But in the west begin the old closes of Sulby, with thick hedges. That is where one wing of both armies ends."
+    facts: [["Width of the field", "about 1.6 km"]]
+    doubt: "Nobody is sure what Slingsby meant by 'burts'. Gardiner guessed bushes."
+  # Gardiner; Cromwell, July 1645, in Gardiner; Rushworth; Young and Holmes through Wikipedia
+  - t: 1645-06-14T10:00
+    title: "Behind the brow"
+    view: { center: [-0.9957, 52.4182], size_km: [4.2, 3.2] }
+    body:
+      - "Parliament's foot soldiers step back a hundred paces behind the top of their hill. Perhaps they are not to see the enemy yet, and perhaps the enemy is not to see how many they are. Cromwell, who has to put 'a company of poor ignorant men' in order, rides along alone and has to smile. He is sure that God will win this for them."
+      - "The king's foot are 'Welshmen for the most part'. Their word for today is 'Queen Mary', after the king's wife. The other side's is 'God our strength'."
+    facts: [["Foot of Parliament", "about 7,000"], ["Foot of the king", "about 4,000"], ["Horse of Parliament", "about 6,000"], ["Horse of the king", "about 4,000"]]
+    doubt: "'Welshmen for the most part' is Gardiner's phrase. No list of the common soldiers exists that we know of."
+  # Gardiner; Ede-Borrett through Wikipedia; Battlefields Trust, plan of finds
+  - t: 1645-06-14T10:12
+    title: "Through the hedge"
+    view: { center: [-1.0031, 52.4156], size_km: [2.8, 2.1] }
+    body:
+      - "Between nine and ten Cromwell found Colonel Okey's dragoons in a meadow behind the lines and sent them forward. Now they lie behind Sulby hedge. When Rupert's horsemen come up the slope, the shots hit them from the side."
+      - "They come on all the same. Henry Ireton has led this wing of Parliament's horse for only a few hours. Some of his regiments ride forward, others wait where they are. The second line of the king's horse breaks through them."
+    facts: [["Okey's dragoons", "676 by the pay lists"], ["Usually said", "1,000"]]
+    doubt: "Where the dragoons lay is known from the hedge, which stands on old maps, and from lead bullets found along it."
+  # Walker through Wikipedia; Rushworth; Battlefields Trust
+  - t: 1645-06-14T10:26
+    title: "One volley"
+    view: { center: [-0.9980, 52.4138], size_km: [2.2, 1.7] }
+    body:
+      - "The foot 'hardly saw each other' until they were close, writes the king's secretary Walker, 'and so made only one volley'. Then the king's men go in with swords and the butts of their muskets. They have fought for years, and they are fewer. Parliament's front line gives way almost everywhere."
+      - "A ball goes through Philip Skippon's side. He stays, so that nobody loses heart. Ireton turns his own troop to help and rides into the pikes, and is wounded and taken. The beaten regiments run back into the second line. It holds."
+    doubt: "The thickest finds of musket balls lie on the slope behind Parliament's first line. That fits the story that this line was pushed back."
+  # Rushworth; Gardiner; Battlefields Trust
+  - t: 1645-06-14T10:38
+    title: "At the wagons"
+    view: { center: [-1.0018, 52.4066], size_km: [3.6, 2.7] }
+    body:
+      - "Rupert has beaten one whole wing and gallops on, nearly as far as Naseby. There stand the wagons of Parliament's army. He offers the guards quarter. They shoot instead."
+      - "Behind him his horsemen are scattered over miles of country. On the battlefield there is no one now to help the king's foot from this side. Rupert sees it, leaves the wagons and starts to gather his men. It takes him half an hour or more."
+    doubt: "The place of the wagons is known only roughly, from old accounts and finds."
+  # Gardiner; Rushworth; Wikipedia
+  - t: 1645-06-14T10:50
+    title: "Rabbit holes"
+    view: { center: [-0.9906, 52.4173], size_km: [2.6, 2.0] }
+    body:
+      - "On the other side Cromwell has waited. Langdale's Northern Horse have to ride uphill at him, past furze bushes and through a warren full of rabbit holes. They fire at close range and then use their swords. These men from Yorkshire have long been sullen and want to go home. There are twice as many against them, and they are driven back."
+      - "Cromwell does not do what Rupert did. He sends part of his men after them. He keeps the rest together and turns them to the left, where the king's foot are winning."
+    facts: [["Cromwell's wing", "about 3,600"], ["Langdale's horse", "1,500 to 2,000"]]
+  # Gardiner; Wikipedia
+  - t: 1645-06-14T11:01
+    title: "The bridle"
+    view: { center: [-0.9919, 52.4218], size_km: [2.4, 1.8] }
+    body:
+      - "The king still has his guards. He puts himself at their head to ride at Cromwell's men. Then the Earl of Carnwath takes hold of his bridle. 'Will you go upon your death?' The king's horse turns, somebody calls 'March to the right', and all of them gallop to the rear."
+      - "In the valley the foot are alone. Okey's dragoons have mounted and come out from behind their hedge. Some of Ireton's men are back as well. One regiment after another throws down its pikes and asks for quarter."
+  # Rushworth; Kingdomes Weekly Intelligencer and Foard through Wikipedia; Battlefields Trust
+  - t: 1645-06-14T11:22
+    title: "Like a rock"
+    view: { center: [-0.9942, 52.4191], size_km: [1.6, 1.2] }
+    body:
+      - "One block does not give in. It stood 'like a rock', writes John Rushworth, who was Fairfax's secretary, and would not move an inch. A newspaper of Parliament says 'like a wall of brass'. Two charges fail."
+      - "Then Fairfax sends his horse guards at the front and leads his own regiment round to the back, 'and so they might meet together in the middle'. He has lost his helmet. When it is over, the king has no infantry any more."
+    facts: [["Prisoners", "4,000 to 5,000"], ["Officers among them", "nearly 500"]]
+    doubt: "Bullets lie thick near a small wood called Long Hold, about a kilometre north of where the lines met. Glenn Foard, who studied the finds, thinks that these men stood there."
+  # Rushworth; Gardiner
+  - t: 1645-06-14T11:50
+    title: "One charge more"
+    view: { center: [-0.9911, 52.4272], size_km: [3.2, 2.4] }
+    body:
+      - "Rupert is back, too late. The king and his horsemen are in line again and look down on the men who were their army. Fairfax does not hurry. He waits until his foot have caught up, and puts everybody in order as in the morning."
+      - "'One charge more, and we recover the day!' cries the king. His riders look at the line in front of them, with guns and foot and dragoons who have started to shoot, and they turn away. For 14 miles, almost to Leicester, Parliament's horsemen are behind them."
+  # Gardiner; Wikipedia with Hughes and Wedgwood; ordinance of 24 October 1644 on British History Online; letters in Rushworth
+  - t: 1645-06-14T12:30
+    title: "The women"
+    view: { center: [-0.9775, 52.4405], size_km: [5.6, 4.2] }
+    body:
+      - "Women have followed the king's army with the wagons. Many are wives of soldiers and officers. Now they run with the rest. Parliament's horsemen kill a hundred or more of them. They cut the faces of others, to mark them for life. None of the letters of the commanders to Parliament says a word of it."
+      - "The pamphlets sold in London do. They say that the dead were Irish, 'with cruel countenances', and the others harlots, and so it was right. An order of Parliament forbade quarter to Irishmen taken in arms. It did not speak of women. Historians think that they were probably Welsh. The soldiers heard a language they did not know, and took it for Irish."
+    facts: [["Women killed", "100 or more"], ["Punished for it", "nobody, as far as we have read"]]
+    doubt: "No account that we read says which regiments did it. Where it happened is not certain, and the way drawn here is a guess. A study by the historian Mark Stoyle has Farndon Field in its title. We could not read it, nor the pamphlets themselves, which we quote from Gardiner. We know of no list of their names."
+  # Gardiner; Wikipedia; Battlefields Trust, plan of finds
+  - t: 1645-06-14T13:00
+    title: "On the way to Leicester"
+    view: { center: [-0.9655, 52.4530], size_km: [8, 6.0] }
+    body:
+      - "The wagons are taken, with the plunder of Leicester in them. The soldiers take it from the prisoners a second time. Whether the people of Leicester ever get anything back, the works read here do not say."
+      - "North of the battlefield some of the beaten try to stop on a steep hill, Castle Yard. Lead bullets on its slopes show where. Others take a wrong turning into the village of Marston Trussell, people there tell, and are killed when they find no way out behind the churchyard."
+    facts: [["Wagons taken", "about 200"], ["Guns taken", "12"]]
+    doubt: "Castle Yard is known only from the finds. No letter of the time that we read tells of it. The story of the churchyard is a local one."
+  # Rushworth; Gardiner; Battlefields Trust; SP 28/173 through Wikipedia
+  - t: 1645-06-15T10:00
+    title: "Who counted"
+    view: { center: [-0.9792, 52.4316], size_km: [9, 6.8] }
+    body:
+      - "The members of Parliament who are with the army count 600 dead on the king's side and 'not above a hundred' of their own. Gardiner reckons 700 in the battle and 300 in the pursuit. The common prisoners are marched to London. Of the officers there is a list, and on it are an Owen, a Griffith, a Pritchard, a Morgan Evans. The soldiers are only a number."
+      - "'He that ventures his life for the liberty of his country,' Cromwell has written that night, 'I wish he trust God for the liberty of his conscience.' The House of Commons leaves that sentence out when it prints the letter. But it prints the king's own letters from the captured box. In them he asks for soldiers from Ireland and from abroad. That wins Parliament many friends. The king never has an army like this one again, and within a year he has lost the war."
+    facts: [["Dead of the king's side", "600 (Parliament's men there) to 1,000 (Gardiner)"], ["Dead of Parliament's side", "about 100 (the same men) to 150"], ["Wounded of Parliament's side", "over 500 by the hospital accounts"], ["Prisoners", "4,000 to 5,000"]]
+    doubt: "Rushworth, who was with the army, writes that he could not get any certain account of the dead. Nobody put the women in a count of losses."
+notes:
+  - "The date is that of the old calendar, which England still used. On the Continent it was 24 June 1645."
+  - "The lines and hedges are drawn after the plans that Glenn Foard made for the Battlefields Trust, from old maps and accounts and from the finds of musket balls. Two local men, Burton and Westaway, had collected most of them with metal detectors by 2002. So this ground is better known than that of most battles of its time. But a bullet shows where it fell, not whose it was or at what hour."
+  - "The movements before ten and the pursuit are estimates. So are the hours: the battle began at about ten, and Cromwell wrote of three hours' fight, two members of Parliament of two."
+  - "The course follows John Rushworth, who was secretary to Fairfax and printed the letters of the commanders, and S. R. Gardiner, who compared the accounts of both sides in 1889. Walker, Slingsby and Sprigge are quoted from later works, not from their own books."
+sources:
+  - { title: "John Rushworth, Historical Collections, volume 6, with the letters of Fairfax, Cromwell and the committee", url: "https://www.british-history.ac.uk/rushworth-papers/vol6/pp23-89" }
+  - { title: "Three letters on the victory at Naseby, printed in 1645", url: "https://www.battlefieldstrust.com/media/368.pdf" }
+  - { title: "Samuel Rawson Gardiner, History of the Great Civil War, volume 2, 1889", url: "https://archive.org/details/historyofgreatci02gard" }
+  - { title: "Battlefields Trust, Battle of Naseby, with Glenn Foard's plans and the plan of finds", url: "https://www.battlefieldstrust.com/resource-centre/civil-war/battleview.asp?BattleFieldId=51" }
+  - { title: "Ordinance of 24 October 1644 against quarter for Irishmen", url: "https://www.british-history.ac.uk/no-series/acts-ordinances-interregnum/pp554-555" }
+  - { title: "Battle of Naseby, on Wikipedia, with Royle, Young and Holmes, Foard, Hughes and Wedgwood", url: "https://en.wikipedia.org/wiki/Battle_of_Naseby" }
+  - { title: "Marston Trussell, on Wikipedia", url: "https://en.wikipedia.org/wiki/Marston_Trussell" }

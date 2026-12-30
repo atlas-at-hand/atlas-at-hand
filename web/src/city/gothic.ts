@@ -16,10 +16,10 @@ const COPPER: Surface = { ...S.slate, colour: [108, 150, 128] };
 const windows = (a: number, b: number, masonry = STONE) => patterned(masonry, MATERIAL.arcade, a, b);
 
 /** A pointed roof on a tower or over a crossing, with eight sides. */
-const needle = (out: Solids, x: number, y: number, low: number, high: number, r: number, surface: Surface) => out.round(x, y, low, high, r, 0.08, surface, 8);
+export const needle = (out: Solids, x: number, y: number, low: number, high: number, r: number, surface: Surface) => out.round(x, y, low, high, r, 0.08, surface, 8);
 
 /** A round window in a wall that faces the front (1) or the back (-1), or one of the sides. */
-function rose(out: Solids, [x, y]: readonly [number, number], z: number, r: number, facing: 'front' | 'left' | 'right'): void {
+export function rose(out: Solids, [x, y]: readonly [number, number], z: number, r: number, facing: 'front' | 'left' | 'right'): void {
   const spot = (angle: number, radius: number): [number, number, number] => {
     const [along, up] = [radius * Math.cos(angle), radius * Math.sin(angle)];
     return facing === 'front' ? [x - along, y, z + up] : facing === 'right' ? [x, y + along, z + up] : [x, y - along, z + up];
@@ -34,7 +34,7 @@ function rose(out: Solids, [x, y]: readonly [number, number], z: number, r: numb
   }
 }
 
-function gothicTower(out: Solids, x: number, y: number, side: number, height: number, nave: number, masonry = STONE, cap = masonry, helm = false): void {
+export function gothicTower(out: Solids, x: number, y: number, side: number, height: number, nave: number, masonry = STONE, cap = masonry, helm = false): void {
   // Much higher than the church, it carries a spire, or else a low helm where it has one.
   const top = helm ? height - side * 1.1 : height > nave * 1.75 ? height * 0.62 : height;
   const split = Math.min(nave * 0.9, top * 0.66);

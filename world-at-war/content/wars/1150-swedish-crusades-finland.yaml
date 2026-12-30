@@ -23,6 +23,7 @@ notes:
   - Medieval dates are as given in the chronicles.
   - Migrated from Sweden at War, so the story is told from Sweden’s side.
   - The sequence for the Tavastia expedition follows the traditional date of about 1249–1250. Some historians place it before the battle on the Neva.
+  - The one full account of the Tavastia expedition is in Erik’s Chronicle, a Swedish rhymed chronicle of the 1320s. Its unknown author wrote some seventy years after the event, and his hero is Birger’s grandson, Duke Erik. A chronicle from Lübeck says only that Birger brought Finland under Sweden.
 sources:
   - url: https://en.wikipedia.org/wiki/Swedish%E2%80%93Novgorodian_Wars
     title: Swedish–Novgorodian Wars (Wikipedia)
@@ -32,11 +33,17 @@ sources:
     url: https://www.academia.edu/14546779/Early_Russian_Swedish_Rivalry_The_Battle_on_the_Neva_in_1240_and_Birger_Magnusson_s_Second_Crusade_to_Tavastia_Scandinavian_Journal_of_History_16_4_1991_269_95
   - title: Battle of the Neva (Wikipedia)
     url: https://en.wikipedia.org/wiki/Battle_of_the_Neva
+  - title: "Erikskrönikan, in G. E. Klemming (ed.), Svenska medeltidens rim-krönikor 1 (1865), Internet Archive"
+    url: https://archive.org/details/SvenskaMedeltidensRim1
+  - title: Toinen ristiretki Suomeen (Finnish Wikipedia)
+    url: https://fi.wikipedia.org/wiki/Toinen_ristiretki_Suomeen
+  - title: "Sten Engström, Birger Magnusson, in Svenskt biografiskt lexikon"
+    url: https://sok.riksarkivet.se/sbl/artikel/18238
 steps:
   - title: Crusades into Finland
-    date: c. 1150–1250
+    date: c. 1150–1240
     when: "1150"
-    borders: "1250"
+    borders: "1240"
     countries:
       - se
       - ru
@@ -50,12 +57,10 @@ steps:
         - 681
     body:
       - "Medieval Sweden pushed east across the Baltic. Later chronicles tell of a first crusade to south-western Finland in the 1150s under King Eric and Bishop Henry, though historians doubt how much of the story is true. Raids went both ways: in 1164 Swedes attacked Ladoga, and in 1187 raiders from the eastern Baltic sacked Sigtuna."
-      - In July 1240 a Swedish force that sailed up the Neva was beaten by Prince Alexander of Novgorod, who earned the name Nevsky for it. Sweden turned instead to Tavastia in inner Finland. Around 1249–1250 Birger Jarl led an expedition there, defeated the Tavastians and began building a castle, bringing the region under Swedish rule.
+      - In July 1240 a Swedish force that sailed up the Neva was beaten by Prince Alexander of Novgorod, who earned the name Nevsky for it. A late and unclear source makes Birger Magnusson, later Birger Jarl, the leader of that force, but the Swedish national biography finds this doubtful.
     facts:
       - - Battle of the Neva
         - July 1240, Novgorodian victory
-      - - Tavastia
-        - Under Swedish rule from c. 1249–1250
     markers:
       - kind: event
         side: none
@@ -83,14 +88,6 @@ steps:
           - 30.5877
           - 59.8089
         text: Alexander of Novgorod surprised a Swedish force camped where the Izhora joins the Neva. The battle is known mainly from the Novgorod chronicle.
-      - kind: taken
-        side: se
-        name: Tavastia
-        date: c. 1249–1250
-        lonlat:
-          - 24.4593
-          - 60.9981
-        text: Birger Jarl defeated the Tavastians and began a castle, traditionally identified as Häme Castle, though it may have been the older Hakoinen.
     arrows:
       - side: se
         phase: 1
@@ -115,27 +112,6 @@ steps:
             - 60.3987
           - - 22.1507
             - 60.4188
-      - side: se
-        label: Birger Jarl
-        label_at:
-          - 23.2001
-          - 61.1983
-        phase: 3
-        bezier:
-          - - 22.4498
-            - 60.5493
-          - - 22.5899
-            - 60.5992
-          - - 22.9859
-            - 60.7764
-          - - 23.3019
-            - 60.8487
-          - - 23.6193
-            - 60.9203
-          - - 24.1757
-            - 60.9557
-          - - 24.3512
-            - 60.9774
       - side: se
         label: "1240"
         label_at:
@@ -163,13 +139,44 @@ steps:
             - 59.8336
           - - 30.4495
             - 59.8186
+  - title: Birger Jarl in Tavastia
+    date: 1249–1250, or 1238–1239 (disputed)
+    when: "1249-09"
+    borders: "1250"
+    countries: [se, fi]
+    commanders: [birger-jarl]
+    body:
+      - The Tavastians farmed and hunted around the lakes of inner Finland, with no ruler over them. In December 1237 Pope Gregory IX wrote to the archbishop of Uppsala that they had left the Christian faith for their old gods, and he called for a war against them. The letter uses the stock phrases of the papal office, so it need not tell what really happened. The Tavastians left no account of their own.
+      - "Erik’s Chronicle tells how the king gave the command to his brother-in-law Birger. Men took down old swords from their nails, and women wrung their hands on the shore. The heathens knew that the fleet was coming and stood ready, but they fled from the Swedes in the fight. Those who took baptism kept their goods and their lives. “Whichever heathen would not have it so,” says the chronicle, “they let death come over him.” The Swedes built a castle and settled the land with Christian men."
+      - The chronicle gives no year, but it says that King Erik died while the army was away, and that was in February 1250. Many historians have therefore placed the expedition in 1249. Others point to the papal letter of 1237 and choose 1238 or 1239. They note that Birger met the king of Norway on the Swedish border as late as the summer of 1249. Rolf Pipping, who defended the later date, held that they may have met as early as March. The map follows the later date.
+    facts:
+      - [Main source, "Erik’s Chronicle, written in the 1320s"]
+      - [Numbers, "The chronicle gives none, for either army or for the dead"]
+      - [Proposed dates, "1238–1239, or 1248–1250"]
+    markers:
+      - kind: taken
+        side: se
+        name: Tavastia
+        date: c. 1249–1250
+        text: The chronicle calls the new castle “Taffwesta borg”. Tradition says that this was Häme Castle, where the town of Hämeenlinna now stands.
+        lonlat: [24.4593, 60.9981]
+        lp: l
+      - kind: event
+        side: none
+        name: Hakoinen
+        date: 1200s
+        text: This hill castle in Janakkala is older than Häme Castle in the eyes of many scholars, and it may be the one that Birger’s men built.
+        lonlat: [24.63, 60.88]
+        lp: r
+    arrows:
+      - side: se
+        label: Birger Jarl (route unknown)
+        label_at: [21.3, 59.75]
+        via: [[18.4, 59.55], [19.3, 59.85], [20.4, 60.05], [21.5, 60.25], [22.2, 60.42], [23.2, 60.72], [24.3, 60.96]]
     areas:
       - style: gained
         label: Under Swedish rule by about 1250
-        atoms:
-          - FI-06
-          - FI-11
-          - FI-16
+        atoms: [FI-06, FI-11, FI-16]
 outcome:
   title: Western Finland Swedish
   body:

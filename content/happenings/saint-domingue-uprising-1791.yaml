@@ -1,0 +1,575 @@
+id: saint-domingue-uprising-1791
+name: "The uprising in the north of Saint-Domingue"
+kind: event
+summary: "In August 1791 enslaved people on the richest sugar plain in the world rise against their masters. They have planned it for weeks. Within days hundreds of plantations burn, and people are killed on both sides, far more of them Black than white. It is the beginning of the revolution that ends slavery here and makes Haiti."
+checked: false
+war: haitian-revolution
+step: 2
+start: 1791-08-14T12:00
+end: 1791-12-24T18:00
+view: {center: [-72.275, 19.705], size_km: [36, 24]}
+sides:
+  - {id: rising, name: "The insurgents", ink: red}
+  - {id: colony, name: "The white colonists and their troops", ink: blue}
+  - {id: colour, name: "Free people of colour", ink: gold}
+  - {id: fire, name: "Fire", ink: orange}
+units:
+  - id: fire-chabaud
+    side: fire
+    name: "Chabaud"
+    named: false
+    type: fire
+    track:
+      - {t: 1791-08-20T22:00, at: [-72.4270, 19.6560], facing: 0, frontage_m: 60, depth_m: 60, state: engaged, note: "The shed with the dry cane stalks burns on the Chabaud plantation in Limbé."}
+      - {t: 1791-08-21T00:00, at: [-72.4270, 19.6560], facing: 0, frontage_m: 150, depth_m: 120}
+      - {t: 1791-08-21T04:00, at: [-72.4270, 19.6560], facing: 0, frontage_m: 150, depth_m: 120, state: destroyed}
+      - {t: 1791-08-22T12:00, at: [-72.4270, 19.6560], facing: 0, frontage_m: 150, depth_m: 120, state: gone}
+  - id: fire-noe
+    side: fire
+    name: "Noé"
+    named: false
+    type: fire
+    track:
+      - {t: 1791-08-23T00:00, at: [-72.3010, 19.6680], facing: 0, frontage_m: 100, depth_m: 80, state: engaged, note: "About midnight the first plantation is set on fire."}
+      - {t: 1791-08-23T04:00, at: [-72.3010, 19.6680], facing: 0, frontage_m: 1200, depth_m: 900}
+      - {t: 1791-08-24T12:00, at: [-72.3010, 19.6680], facing: 0, frontage_m: 1600, depth_m: 1300, state: destroyed}
+      - {t: 1791-09-20T12:00, at: [-72.3010, 19.6680], facing: 0, frontage_m: 1600, depth_m: 1300, state: gone}
+  - id: fire-acul
+    side: fire
+    name: "Clément and Flaville"
+    named: false
+    type: fire
+    track:
+      - {t: 1791-08-23T01:00, at: [-72.3040, 19.6530], facing: 0, frontage_m: 100, depth_m: 80, state: engaged}
+      - {t: 1791-08-23T07:00, at: [-72.3040, 19.6530], facing: 0, frontage_m: 1600, depth_m: 900}
+      - {t: 1791-08-24T12:00, at: [-72.3040, 19.6530], facing: 0, frontage_m: 2000, depth_m: 1300, state: destroyed}
+      - {t: 1791-09-20T12:00, at: [-72.3040, 19.6530], facing: 0, frontage_m: 2000, depth_m: 1300, state: gone}
+  - id: fire-limbe
+    side: fire
+    name: "Limbé"
+    named: false
+    type: fire
+    track:
+      - {t: 1791-08-23T07:00, at: [-72.4010, 19.7130], facing: 0, frontage_m: 100, depth_m: 100, state: engaged, note: "The first cane fields of Limbé catch fire."}
+      - {t: 1791-08-23T18:00, at: [-72.4010, 19.7130], facing: 0, frontage_m: 1100, depth_m: 2200}
+      - {t: 1791-08-25T12:00, at: [-72.4010, 19.7130], facing: 0, frontage_m: 1300, depth_m: 2800, state: destroyed}
+      - {t: 1791-09-20T12:00, at: [-72.4010, 19.7130], facing: 0, frontage_m: 1300, depth_m: 2800, state: gone}
+  - id: fire-plaine
+    side: fire
+    name: "Plaine-du-Nord"
+    named: false
+    type: fire
+    track:
+      - {t: 1791-08-23T12:00, at: [-72.2720, 19.6880], facing: 0, frontage_m: 100, depth_m: 100, state: engaged}
+      - {t: 1791-08-24T04:00, at: [-72.2720, 19.6880], facing: 0, frontage_m: 2200, depth_m: 1600}
+      - {t: 1791-08-28T12:00, at: [-72.2720, 19.6880], facing: 0, frontage_m: 2800, depth_m: 2300, state: destroyed}
+      - {t: 1791-09-20T12:00, at: [-72.2720, 19.6880], facing: 0, frontage_m: 2800, depth_m: 2300, state: gone}
+  - id: fire-galliffet
+    side: fire
+    name: "Galliffet and Petite-Anse"
+    named: false
+    type: fire
+    track:
+      - {t: 1791-08-24T04:00, at: [-72.2260, 19.6860], facing: 0, frontage_m: 100, depth_m: 100, state: engaged}
+      - {t: 1791-08-24T12:00, at: [-72.2260, 19.6860], facing: 0, frontage_m: 2000, depth_m: 2000}
+      - {t: 1791-08-28T12:00, at: [-72.2260, 19.6860], facing: 0, frontage_m: 2600, depth_m: 2600, state: destroyed}
+      - {t: 1791-09-20T12:00, at: [-72.2260, 19.6860], facing: 0, frontage_m: 2600, depth_m: 2600, state: gone}
+  - id: fire-morin
+    side: fire
+    name: "Quartier-Morin"
+    named: false
+    type: fire
+    track:
+      - {t: 1791-08-25T18:00, at: [-72.1640, 19.7030], facing: 0, frontage_m: 100, depth_m: 100, state: engaged, note: "The parish of Quartier-Morin burns. Until now people on its plantations had kept the bands out."}
+      - {t: 1791-08-26T12:00, at: [-72.1640, 19.7030], facing: 0, frontage_m: 2600, depth_m: 2200}
+      - {t: 1791-08-28T12:00, at: [-72.1640, 19.7030], facing: 0, frontage_m: 3000, depth_m: 2600, state: destroyed}
+      - {t: 1791-09-20T12:00, at: [-72.1640, 19.7030], facing: 0, frontage_m: 3000, depth_m: 2600, state: gone}
+  - id: fire-limonade
+    side: fire
+    name: "Limonade"
+    named: false
+    type: fire
+    track:
+      - {t: 1791-08-25T22:00, at: [-72.1200, 19.6820], facing: 0, frontage_m: 100, depth_m: 100, state: engaged}
+      - {t: 1791-08-26T18:00, at: [-72.1200, 19.6820], facing: 0, frontage_m: 2200, depth_m: 2200}
+      - {t: 1791-08-28T12:00, at: [-72.1200, 19.6820], facing: 0, frontage_m: 2800, depth_m: 2600, state: destroyed}
+      - {t: 1791-09-20T12:00, at: [-72.1200, 19.6820], facing: 0, frontage_m: 2800, depth_m: 2600, state: gone}
+  - id: fire-acul-north
+    side: fire
+    name: "Acul, towards the bay"
+    named: false
+    type: fire
+    track:
+      - {t: 1791-08-23T04:00, at: [-72.3230, 19.6930], facing: 0, frontage_m: 100, depth_m: 100, state: engaged}
+      - {t: 1791-08-23T12:00, at: [-72.3230, 19.6930], facing: 0, frontage_m: 1500, depth_m: 1300}
+      - {t: 1791-08-28T12:00, at: [-72.3230, 19.6930], facing: 0, frontage_m: 1800, depth_m: 1600, state: destroyed}
+      - {t: 1791-09-20T12:00, at: [-72.3230, 19.6930], facing: 0, frontage_m: 1800, depth_m: 1600, state: gone}
+  - id: fire-limbe-south
+    side: fire
+    name: "Upper Limbé"
+    named: false
+    type: fire
+    track:
+      - {t: 1791-08-23T10:00, at: [-72.4080, 19.6850], facing: 0, frontage_m: 100, depth_m: 100, state: engaged}
+      - {t: 1791-08-24T06:00, at: [-72.4080, 19.6850], facing: 0, frontage_m: 1100, depth_m: 1800}
+      - {t: 1791-08-28T12:00, at: [-72.4080, 19.6850], facing: 0, frontage_m: 1400, depth_m: 2100, state: destroyed}
+      - {t: 1791-09-20T12:00, at: [-72.4080, 19.6850], facing: 0, frontage_m: 1400, depth_m: 2100, state: gone}
+  - id: fire-plaine-south
+    side: fire
+    name: "Upper Plaine-du-Nord"
+    named: false
+    type: fire
+    track:
+      - {t: 1791-08-24T00:00, at: [-72.2650, 19.6500], facing: 0, frontage_m: 100, depth_m: 100, state: engaged}
+      - {t: 1791-08-24T18:00, at: [-72.2650, 19.6500], facing: 0, frontage_m: 2300, depth_m: 1600}
+      - {t: 1791-08-28T12:00, at: [-72.2650, 19.6500], facing: 0, frontage_m: 2600, depth_m: 1900, state: destroyed}
+      - {t: 1791-09-20T12:00, at: [-72.2650, 19.6500], facing: 0, frontage_m: 2600, depth_m: 1900, state: gone}
+  - id: fire-petite-anse
+    side: fire
+    name: "Petite-Anse"
+    named: false
+    type: fire
+    track:
+      - {t: 1791-08-24T10:00, at: [-72.1990, 19.7080], facing: 0, frontage_m: 100, depth_m: 100, state: engaged}
+      - {t: 1791-08-25T12:00, at: [-72.1990, 19.7080], facing: 0, frontage_m: 1900, depth_m: 1500}
+      - {t: 1791-08-28T12:00, at: [-72.1990, 19.7080], facing: 0, frontage_m: 2200, depth_m: 1800, state: destroyed}
+      - {t: 1791-09-20T12:00, at: [-72.1990, 19.7080], facing: 0, frontage_m: 2200, depth_m: 1800, state: gone}
+  - id: fire-petite-anse-south
+    side: fire
+    name: "Upper Petite-Anse"
+    named: false
+    type: fire
+    track:
+      - {t: 1791-08-24T14:00, at: [-72.2050, 19.6580], facing: 0, frontage_m: 100, depth_m: 100, state: engaged}
+      - {t: 1791-08-25T12:00, at: [-72.2050, 19.6580], facing: 0, frontage_m: 2000, depth_m: 1700}
+      - {t: 1791-08-28T12:00, at: [-72.2050, 19.6580], facing: 0, frontage_m: 2300, depth_m: 2000, state: destroyed}
+      - {t: 1791-09-20T12:00, at: [-72.2050, 19.6580], facing: 0, frontage_m: 2300, depth_m: 2000, state: gone}
+  - id: fire-morin-south
+    side: fire
+    name: "Upper Quartier-Morin"
+    named: false
+    type: fire
+    track:
+      - {t: 1791-08-25T20:00, at: [-72.1650, 19.6700], facing: 0, frontage_m: 100, depth_m: 100, state: engaged}
+      - {t: 1791-08-26T16:00, at: [-72.1650, 19.6700], facing: 0, frontage_m: 1700, depth_m: 1500}
+      - {t: 1791-08-28T12:00, at: [-72.1650, 19.6700], facing: 0, frontage_m: 2000, depth_m: 1800, state: destroyed}
+      - {t: 1791-09-20T12:00, at: [-72.1650, 19.6700], facing: 0, frontage_m: 2000, depth_m: 1800, state: gone}
+  - id: fire-limonade-south
+    side: fire
+    name: "Upper Limonade"
+    named: false
+    type: fire
+    track:
+      - {t: 1791-08-26T02:00, at: [-72.0980, 19.6480], facing: 0, frontage_m: 100, depth_m: 100, state: engaged}
+      - {t: 1791-08-26T18:00, at: [-72.0980, 19.6480], facing: 0, frontage_m: 1900, depth_m: 1600}
+      - {t: 1791-08-28T12:00, at: [-72.0980, 19.6480], facing: 0, frontage_m: 2200, depth_m: 1900, state: destroyed}
+      - {t: 1791-09-20T12:00, at: [-72.0980, 19.6480], facing: 0, frontage_m: 2200, depth_m: 1900, state: gone}
+  - id: delegates
+    side: rising
+    name: "Delegates of the plantations"
+    short: "Delegates"
+    type: crowd
+    strength: 200
+    track:
+      - {t: 1791-08-14T14:00, at: [-72.2590, 19.7212], state: formed, facing: 0, frontage_m: 40, depth_m: 30, note: "Two from each plantation, from Port-Margot in the west to Limonade in the east."}
+      - {t: 1791-08-14T23:00, at: [-72.2590, 19.7212], state: formed, facing: 0, frontage_m: 40, depth_m: 30}
+      - {t: 1791-08-14T23:30, at: [-72.2590, 19.7212], state: gone, facing: 0, frontage_m: 40, depth_m: 30}
+  - id: workers
+    side: rising
+    name: "People in the cane fields"
+    short: "Field workers"
+    type: crowd
+    track:
+      - {t: 1791-08-15T05:00, at: [-72.2560, 19.7185], state: formed, facing: 180, frontage_m: 160, depth_m: 12, note: "Men and women work side by side in a row. A driver walks behind them with a whip."}
+      - {t: 1791-08-15T18:30, at: [-72.2560, 19.7170], state: formed, facing: 180, frontage_m: 160, depth_m: 12}
+      - {t: 1791-08-15T19:00, at: [-72.2560, 19.7170], state: gone, facing: 180, frontage_m: 160, depth_m: 12}
+  - id: ceremony
+    side: rising
+    name: "The gathering of Bois Caïman"
+    short: "Gathering"
+    type: crowd
+    track:
+      - {t: 1791-08-21T21:00, at: [-72.2745, 19.7229], state: formed, facing: 0, frontage_m: 40, depth_m: 40, note: "People gather in the wood by night. The day and the place are disputed."}
+      - {t: 1791-08-22T02:00, at: [-72.2745, 19.7229], state: formed, facing: 0, frontage_m: 40, depth_m: 40}
+      - {t: 1791-08-22T02:30, at: [-72.2745, 19.7229], state: gone, facing: 0, frontage_m: 40, depth_m: 40}
+  - id: boukman-band
+    side: rising
+    name: "Boukman’s band"
+    type: crowd
+    commander: boukman
+    track:
+      - {t: 1791-08-22T22:00, at: [-72.3095, 19.6560], state: formed, facing: 100, frontage_m: 60, depth_m: 30, note: "People of the Flaville and Turpin plantations set out."}
+      - {t: 1791-08-22T22:15, at: [-72.3095, 19.6560], state: moving, facing: 100, frontage_m: 60, depth_m: 30}
+      - {t: 1791-08-22T22:45, at: [-72.2990, 19.6555], state: engaged, facing: 0, frontage_m: 80, depth_m: 40, note: "At Clément they join the people there and choose their leaders."}
+      - {t: 1791-08-22T23:15, at: [-72.2990, 19.6555], state: moving, facing: 0, frontage_m: 80, depth_m: 40}
+      - {t: 1791-08-22T23:50, at: [-72.3000, 19.6665], state: engaged, facing: 0, frontage_m: 100, depth_m: 50, note: "At Noé they kill the manager and the refiner, and spare the surgeon and his wife."}
+      - {t: 1791-08-23T01:30, at: [-72.3000, 19.6665], state: moving, facing: 270, frontage_m: 120, depth_m: 60}
+      - {t: 1791-08-23T05:00, at: [-72.3140, 19.6780], state: engaged, facing: 0, frontage_m: 250, depth_m: 100, note: "Plantation after plantation joins them in the parish of Acul."}
+      - {t: 1791-08-23T11:00, at: [-72.3140, 19.6780], state: moving, facing: 90, frontage_m: 400, depth_m: 150}
+      - {t: 1791-08-23T17:00, at: [-72.2690, 19.6790], state: engaged, facing: 45, frontage_m: 500, depth_m: 200}
+      - {t: 1791-08-24T08:00, at: [-72.2690, 19.6790], state: moving, facing: 45, frontage_m: 500, depth_m: 200}
+      - {t: 1791-08-24T12:00, at: [-72.2370, 19.7190], state: engaged, facing: 45, frontage_m: 500, depth_m: 200, note: "They come up the road towards Le Cap. Cannon at Haut-du-Cap fire on them."}
+      - {t: 1791-08-24T15:00, at: [-72.2370, 19.7190], state: moving, facing: 200, frontage_m: 500, depth_m: 200}
+      - {t: 1791-08-24T19:00, at: [-72.2690, 19.6920], state: formed, facing: 45, frontage_m: 500, depth_m: 200}
+      - {t: 1791-09-20T12:00, at: [-72.2690, 19.6920], state: moving, facing: 270, frontage_m: 500, depth_m: 200}
+      - {t: 1791-09-22T12:00, at: [-72.3150, 19.6450], state: formed, facing: 0, frontage_m: 400, depth_m: 200, note: "Camps in the hills of Acul."}
+      - {t: 1791-11-06T12:00, at: [-72.3150, 19.6450], state: engaged, facing: 0, frontage_m: 400, depth_m: 200}
+      - {t: 1791-11-07T15:00, at: [-72.3150, 19.6450], state: routed, facing: 180, frontage_m: 400, depth_m: 200}
+      - {t: 1791-11-08T12:00, at: [-72.3150, 19.6250], state: gone, facing: 180, frontage_m: 400, depth_m: 200}
+  - id: limbe-band
+    side: rising
+    name: "The insurgents of Limbé"
+    short: "Limbé band"
+    type: crowd
+    track:
+      - {t: 1791-08-23T06:00, at: [-72.4080, 19.6900], state: formed, facing: 0, frontage_m: 100, depth_m: 60}
+      - {t: 1791-08-23T07:00, at: [-72.4080, 19.6900], state: moving, facing: 0, frontage_m: 200, depth_m: 80}
+      - {t: 1791-08-23T10:00, at: [-72.4035, 19.7040], state: engaged, facing: 0, frontage_m: 300, depth_m: 120, note: "They take the village of Limbé."}
+      - {t: 1791-11-05T12:00, at: [-72.4035, 19.7040], state: formed, facing: 90, frontage_m: 300, depth_m: 120}
+      - {t: 1791-11-06T12:00, at: [-72.4100, 19.6700], state: gone, facing: 180, frontage_m: 300, depth_m: 120}
+  - id: anse-band
+    side: rising
+    name: "The insurgents of Petite-Anse"
+    short: "Petite-Anse band"
+    type: crowd
+    track:
+      - {t: 1791-08-24T01:00, at: [-72.2120, 19.6900], state: formed, facing: 225, frontage_m: 100, depth_m: 60, note: "In the parish of Petite-Anse, too, one plantation fetches the next."}
+      - {t: 1791-08-24T02:30, at: [-72.2120, 19.6900], state: moving, facing: 225, frontage_m: 200, depth_m: 80}
+      - {t: 1791-08-24T04:30, at: [-72.2300, 19.6785], state: engaged, facing: 225, frontage_m: 300, depth_m: 120}
+      - {t: 1791-08-25T14:00, at: [-72.2300, 19.6785], state: moving, facing: 90, frontage_m: 300, depth_m: 120}
+      - {t: 1791-08-25T18:00, at: [-72.1700, 19.6990], state: engaged, facing: 90, frontage_m: 500, depth_m: 150}
+      - {t: 1791-08-26T12:00, at: [-72.1270, 19.6750], state: engaged, facing: 90, frontage_m: 500, depth_m: 150}
+      - {t: 1791-08-27T12:00, at: [-72.1270, 19.6750], state: moving, facing: 270, frontage_m: 500, depth_m: 150}
+      - {t: 1791-08-28T12:00, at: [-72.2330, 19.6770], state: formed, facing: 0, frontage_m: 500, depth_m: 250, note: "The great camp of the insurgents is on the Galliffet plantation. They bring in cannon from the coast."}
+      - {t: 1791-09-27T06:00, at: [-72.2330, 19.6770], state: engaged, facing: 0, frontage_m: 500, depth_m: 250}
+      - {t: 1791-09-28T12:00, at: [-72.2330, 19.6770], state: moving, facing: 150, frontage_m: 500, depth_m: 250, note: "Troops from Le Cap take the camp, and the insurgents go to the hills."}
+      - {t: 1791-09-30T12:00, at: [-72.1750, 19.5950], state: formed, facing: 0, frontage_m: 400, depth_m: 250, note: "Their main camps are now round Grande-Rivière."}
+      - {t: 1791-12-24T18:00, at: [-72.1750, 19.5950], state: formed, facing: 0, frontage_m: 400, depth_m: 250}
+  - id: refugees
+    side: colony
+    name: "Whites of Limbé"
+    type: crowd
+    strength: 100
+    track:
+      - {t: 1791-08-23T07:30, at: [-72.4020, 19.7100], state: formed, facing: 0, frontage_m: 30, depth_m: 20}
+      - {t: 1791-08-23T08:00, at: [-72.4020, 19.7100], state: moving, facing: 0, frontage_m: 30, depth_m: 20, note: "About 100 people make for the landing place on the coast."}
+      - {t: 1791-08-23T12:00, at: [-72.3900, 19.8020], state: formed, facing: 0, frontage_m: 30, depth_m: 20, note: "They get into boats for Le Cap."}
+      - {t: 1791-08-23T14:00, at: [-72.3900, 19.8020], state: gone, facing: 0, frontage_m: 30, depth_m: 20}
+  - id: haut-du-cap
+    side: colony
+    name: "Post at Haut-du-Cap"
+    type: infantry
+    strength: 250
+    commander: touzard
+    track:
+      - {t: 1791-08-23T15:00, at: [-72.2080, 19.7480], state: moving, facing: 220, frontage_m: 60, depth_m: 20, note: "Two or three hundred National Guards with three cannon leave the town."}
+      - {t: 1791-08-23T17:00, at: [-72.2300, 19.7245], state: formed, facing: 225, frontage_m: 120, depth_m: 20}
+      - {t: 1791-08-24T11:30, at: [-72.2300, 19.7245], state: engaged, facing: 225, frontage_m: 120, depth_m: 20, note: "The guns stop the bands on the highway."}
+      - {t: 1791-08-24T16:00, at: [-72.2300, 19.7245], state: formed, facing: 225, frontage_m: 120, depth_m: 20}
+      - {t: 1791-12-24T18:00, at: [-72.2300, 19.7245], state: formed, facing: 225, frontage_m: 120, depth_m: 20}
+  - id: petite-anse
+    side: colony
+    name: "Post at Petite-Anse"
+    type: infantry
+    strength: 200
+    track:
+      - {t: 1791-08-25T08:00, at: [-72.1880, 19.7360], state: formed, facing: 180, frontage_m: 100, depth_m: 20}
+      - {t: 1791-12-24T18:00, at: [-72.1880, 19.7360], state: formed, facing: 180, frontage_m: 100, depth_m: 20}
+  - id: fauvette
+    side: colony
+    name: "Corvette Fauvette"
+    short: "Fauvette"
+    type: ship
+    track:
+      - {t: 1791-08-24T08:00, at: [-72.1925, 19.7470], state: formed, facing: 180, frontage_m: 12, depth_m: 40, note: "Her guns cover the road to Petite-Anse."}
+      - {t: 1791-09-10T12:00, at: [-72.1925, 19.7470], state: formed, facing: 180, frontage_m: 12, depth_m: 40}
+      - {t: 1791-09-10T18:00, at: [-72.1925, 19.7470], state: gone, facing: 180, frontage_m: 12, depth_m: 40}
+  - id: colour-people
+    side: colour
+    name: "Free people of colour of Le Cap"
+    short: "Free people of colour"
+    type: crowd
+    track:
+      - {t: 1791-08-23T13:00, at: [-72.2030, 19.7590], state: formed, facing: 0, frontage_m: 40, depth_m: 30, note: "Whites hunt people of mixed descent in the streets. The survivors are put under guard in a church."}
+      - {t: 1791-08-24T09:00, at: [-72.2030, 19.7590], state: formed, facing: 0, frontage_m: 40, depth_m: 30, note: "The men offer to fight the insurgents. Their wives and children stay behind as hostages."}
+      - {t: 1791-08-24T18:00, at: [-72.2030, 19.7590], state: gone, facing: 0, frontage_m: 40, depth_m: 30}
+  - id: column
+    side: colony
+    name: "Troops from Le Cap"
+    type: infantry
+    track:
+      - {t: 1791-09-26T20:00, at: [-72.2250, 19.7290], state: moving, facing: 190, frontage_m: 150, depth_m: 40}
+      - {t: 1791-09-27T06:00, at: [-72.2300, 19.6850], state: engaged, facing: 190, frontage_m: 300, depth_m: 40}
+      - {t: 1791-09-28T18:00, at: [-72.2300, 19.6850], state: gone, facing: 190, frontage_m: 300, depth_m: 40}
+      - {t: 1791-11-05T06:00, at: [-72.2650, 19.7110], state: moving, facing: 260, frontage_m: 150, depth_m: 40, note: "Columns march to Acul and to Limbé."}
+      - {t: 1791-11-06T10:00, at: [-72.3150, 19.6550], state: engaged, facing: 180, frontage_m: 300, depth_m: 40}
+      - {t: 1791-11-08T12:00, at: [-72.3150, 19.6550], state: gone, facing: 180, frontage_m: 300, depth_m: 40}
+people:
+  - id: boukman
+    name: "Boukman"
+    role: "Driver, then coachman, on a plantation in Acul"
+    side: rising
+    later: "Haitians honour him as the man who opened the revolution. That he was a Vodou priest is told only by later writers."
+    track:
+      - {t: 1791-08-21T21:00, at: [-72.2745, 19.7231]}
+      - {t: 1791-08-22T02:00, at: [-72.2745, 19.7231]}
+      - {t: 1791-08-22T21:00, at: [-72.2985, 19.6550]}
+      - {t: 1791-08-22T22:45, with: boukman-band}
+      - {t: 1791-11-07T14:00, at: [-72.3150, 19.6460]}
+    events:
+      - {t: 1791-08-22T22:50, kind: command, text: "The people of two plantations choose him and Auguste as their leaders."}
+      - {t: 1791-11-07T14:30, kind: killed, text: "Killed in a fight near Fond-Bleu. The dragoon who shot him was called Michel, writes the historian Madiou."}
+  - id: fatiman
+    name: "Cécile Fatiman"
+    role: "Priestess, by tradition"
+    side: rising
+    later: "She married Louis Pierrot, an officer who was president of Haiti in 1845 and 1846. Her family said that she lived to be 112."
+    track:
+      - {t: 1791-08-21T21:00, at: [-72.2741, 19.7227]}
+      - {t: 1791-08-22T02:00, at: [-72.2741, 19.7227]}
+    events:
+      - {t: 1791-08-22T02:15, kind: leaves}
+  - id: francois
+    name: "François"
+    role: "Enslaved on the Chapotin plantation"
+    side: rising
+    track:
+      - {t: 1791-08-14T14:00, with: delegates}
+      - {t: 1791-08-14T23:00, with: delegates}
+      - {t: 1791-08-20T22:00, at: [-72.4262, 19.6562]}
+      - {t: 1791-08-21T10:00, at: [-72.4262, 19.6562]}
+    events:
+      - {t: 1791-08-20T23:00, kind: captured, text: "Arrested after the fire at Chabaud. Under questioning he tells of the meeting at Lenormand’s."}
+      - {t: 1791-08-21T12:00, kind: leaves}
+  - id: odelucq
+    name: "Odelucq"
+    role: "Manager of the Galliffet plantations"
+    side: colony
+    track:
+      - {t: 1791-08-24T03:00, at: [-72.2320, 19.6775]}
+      - {t: 1791-08-24T05:00, at: [-72.2320, 19.6775]}
+    events:
+      - {t: 1791-08-24T05:00, kind: killed, text: "Killed on the plantation that he had run for 15 years."}
+  - id: blanchelande
+    name: "Philibert de Blanchelande"
+    role: "Governor of Saint-Domingue"
+    side: colony
+    later: "The guillotine ended his life in Paris in April 1793."
+    track:
+      - {t: 1791-08-22T10:00, at: [-72.2020, 19.7600]}
+      - {t: 1791-12-24T18:00, at: [-72.2020, 19.7600]}
+    events:
+      - {t: 1791-08-22T12:00, kind: action, text: "He hears of arrests in Limbé. He now believes in a plot against Le Cap, but does not know whose."}
+      - {t: 1791-09-02T12:00, kind: action, text: "He writes to Paris that everything is burned from Plaisance to Trou, and asks for 15,000 muskets and 6,000 soldiers."}
+  - id: touzard
+    name: "Anne-Louis de Touzard"
+    role: "Officer, one-armed since the American war"
+    side: colony
+    track:
+      - {t: 1791-08-24T08:00, with: haut-du-cap}
+      - {t: 1791-12-24T18:00, with: haut-du-cap}
+  - id: saint-leger
+    name: "Edmond de Saint-Léger"
+    role: "One of three civil commissioners sent by France"
+    side: colony
+    track:
+      - {t: 1791-11-29T12:00, at: [-72.2015, 19.7605]}
+      - {t: 1791-12-21T08:00, at: [-72.2015, 19.7605]}
+      - {t: 1791-12-21T10:00, at: [-72.1996, 19.7394]}
+      - {t: 1791-12-21T13:00, at: [-72.1996, 19.7394]}
+      - {t: 1791-12-21T15:00, at: [-72.2015, 19.7605]}
+      - {t: 1791-12-24T18:00, at: [-72.2015, 19.7605]}
+    events:
+      - {t: 1791-12-21T11:00, kind: action, text: "He walks alone among the angry insurgents and asks Jean-François to come back."}
+  - id: jean-francois
+    name: "Jean-François Papillon"
+    role: "Leader of the insurgents, a runaway before the rising"
+    side: rising
+    later: "He fought for Spain against France until 1795, went into exile, and died in Cádiz."
+    track:
+      - {t: 1791-08-28T12:00, with: anse-band}
+      - {t: 1791-12-20T12:00, with: anse-band}
+      - {t: 1791-12-21T10:00, at: [-72.1985, 19.7388]}
+      - {t: 1791-12-21T13:00, at: [-72.1985, 19.7388]}
+      - {t: 1791-12-22T12:00, with: anse-band}
+      - {t: 1791-12-24T18:00, with: anse-band}
+  - id: biassou
+    name: "Georges Biassou"
+    role: "Leader of the insurgents"
+    side: rising
+    later: "He too served Spain, and died in Spanish Florida in 1801."
+    track:
+      - {t: 1791-08-28T12:00, with: anse-band}
+      - {t: 1791-12-24T18:00, with: anse-band}
+  - id: jeannot
+    name: "Jeannot Bullet"
+    role: "Leader of the insurgents in the east"
+    side: rising
+    track:
+      - {t: 1791-09-30T12:00, at: [-72.1500, 19.6030]}
+      - {t: 1791-11-01T12:00, at: [-72.1500, 19.6030]}
+    events:
+      - {t: 1791-11-01T12:00, kind: killed, text: "Shot by order of Jean-François for his cruelty to prisoners. The day is an estimate."}
+  - id: toussaint
+    name: "Toussaint, later Louverture"
+    role: "A free man of about 48 at the Bréda plantation"
+    side: rising
+    commander: toussaint-louverture
+    later: "He became the greatest general of the revolution and governor of the whole island. The French took him prisoner in 1802, and he died in a French fort in April 1803."
+    track:
+      - {t: 1791-08-22T10:00, at: [-72.2297, 19.7228], note: "He looks after the animals and drives the manager’s coach at Bréda."}
+      - {t: 1791-10-10T10:00, at: [-72.2297, 19.7228], note: "He leaves for the camp of Biassou, where he treats the wounded and writes letters."}
+      - {t: 1791-10-12T12:00, with: anse-band}
+      - {t: 1791-12-22T08:00, with: anse-band}
+      - {t: 1791-12-23T12:00, at: [-72.2050, 19.7520], note: "He brings the white prisoners to Le Cap alive."}
+      - {t: 1791-12-24T18:00, at: [-72.2020, 19.7590]}
+places:
+  - {name: "Saint-Michel", at: [-72.1983, 19.7398], text: "The plantation where Jean-François met the commissioners from France. Today a quarter of Cap-Haïtien has the name, and the exact spot is a guess."}
+moments:
+  - t: 1791-08-14T15:00
+    title: "Two from every plantation"
+    view: {center: [-72.2590, 19.7205], size_km: [3, 2]}
+    body:
+      - "Sunday, 14 August 1791. On the Lenormand de Mézy plantation, an hour or two from the port of Le Cap, about 200 men have come together. They are enslaved, but they are drivers and coachmen, whom the masters trust and let travel. Each plantation has sent two."
+      - "A young man of mixed descent reads papers aloud. The King and the National Assembly in Paris, he says, have given the enslaved three free days a week, and the planters are hiding it. No such law exists. Some want to rise this very night. The rest want to wait for troops from France, and they win."
+    facts:
+      - ["Whites in the northern province", "about 16,000"]
+      - ["Free people of colour", "about 9,000"]
+      - ["Enslaved", "about 170,000"]
+    doubt: "We know of the meeting from men who were arrested and questioned, some of them, it is said, under torture. Garran-Coulon, who studied the files in Paris in the 1790s, gives two delegates for each plantation, and Madiou, a Haitian historian, 200 in all. The hour is an estimate. The figures under this text are those of Moreau de Saint-Méry, a colonist and a lawyer."
+  - t: 1791-08-15T05:30
+    title: "Whips before sunrise"
+    view: {center: [-72.2560, 19.7190], size_km: [3, 2]}
+    body:
+      - "The next morning begins like every other. A French visitor, the Baron de Wimpffen, wrote that in this colony no cock wakes you. You hear the crack of whips and smothered cries. Men and women go out to hoe, cut and carry cane, with a driver and his whip behind them. Whoever disobeys or runs away is flogged. Some masters maim or burn people. The law forbids it, and hardly anybody is punished for it."
+      - "So many die that the planters keep buying more. Two in three of the enslaved were born in Africa. The largest group are people from Kongo and Angola, and some of them have been soldiers in the wars there."
+    facts:
+      - ["Deaths a year on sugar plantations here", "6 to 10 in 100"]
+    doubt: "The death rate is the estimate of modern historians. That two thirds were born in Africa comes from Moreau de Saint-Méry. None of the people who worked in these fields could leave a written account of it. The people in this field stand for those of all the plantations."
+  - t: 1791-08-20T22:30
+    title: "A fire too early"
+    view: {center: [-72.4150, 19.6750], size_km: [9, 6]}
+    body:
+      - "Not everybody can wait. In Limbé somebody sets fire to a shed on the Chabaud plantation. The planters catch a man called François and question him, and he tells them of the meeting."
+      - "One manager, whom people call kind, asks his own workers if it is true. He offers them his head if they have anything against him. They swear that it is a lie. The planters send word to Le Cap. The governor believes that there is a plot, but not that enslaved people could have made it alone."
+    doubt: "Garran-Coulon has this fire in the night of 20 August. A report of the planters’ assembly has it four days earlier. The plantation’s place on the map is a guess."
+  - t: 1791-08-21T22:30
+    title: "Bois Caïman"
+    view: {center: [-72.2730, 19.7228], size_km: [2.4, 1.6]}
+    body:
+      - "Haitians tell it so. In a wood called Bois Caïman, in a night of storm, Boukman and the priestess Cécile Fatiman lead a Vodou ceremony. She kills a black pig. All who are there swear on its blood to be free or to die. This is where the nation begins, and every August people celebrate it."
+      - "On paper there is less. Antoine Dalmas, a doctor on the Galliffet plantation, wrote about two years later of a sacrifice in a wood. He gave no names, and he despised the people he wrote about. Fatiman is first named in a book of 1954, after what her grandson told."
+    doubt: "Historians argue about it. Léon-François Hoffmann held that Dalmas made the story up to blacken the rebels. David Geggus thinks that there were two gatherings, the political one at Lenormand’s on 14 August and a religious one about 21 August, which later writers made into one. Jean Fouchard and others after him looked for the roots of the rising in the long resistance of runaways. Dalmas has the wood on the Choiseul plantation towards Petite-Anse. The map shows the place near Morne-Rouge where people honour it today."
+  - t: 1791-08-22T22:05
+    title: "Ten in the evening"
+    view: {center: [-72.3040, 19.6610], size_km: [5, 3.4]}
+    body:
+      - "Monday, 22 August, about ten in the evening. People from the plantations Flaville and Turpin walk over to their neighbours at Clément. There they choose two leaders. One is Boukman, a big man who drives his master’s coach."
+      - "They go from house to house. At Noé they kill the manager and the refiner. They let the surgeon and his wife live, and elsewhere a carpenter. About midnight the first cane field burns."
+    doubt: "This follows Garran-Coulon, who had the witnesses’ statements before him. They were all whites who got away. The three plantations beside Flaville are set by guess."
+  - t: 1791-08-23T09:00
+    title: "Those who die and those who are hidden"
+    view: {center: [-72.3500, 19.7000], size_km: [18, 12]}
+    body:
+      - "In the morning all of Acul is burning, and Limbé after it. The insurgents carry fire into mills, houses and cane fields, and one plantation after another joins them. A third have guns, and the others the tools of their work. Before noon 37 owners, managers and refiners are dead."
+      - "About a hundred whites reach the sea and get into boats. Others live because somebody hides them. The Baillon family spends three weeks in the woods. An enslaved nurse of the family and her husband, who is himself with the rebels, bring them food and show them the way out."
+    facts:
+      - ["Insurgents after the first days", "12,000 to 15,000 (Garran-Coulon)"]
+    doubt: "The planters’ assembly told Paris of rape, of a man sawn in two, and of a dead child carried as a flag. Garran-Coulon wrote that nobody knew how far such acts had been proved. Some whites were killed cruelly. The assembly also wanted soldiers, money and an end to talk of rights, and such stories helped it."
+  - t: 1791-08-23T17:00
+    title: "Fear in Le Cap"
+    view: {center: [-72.2120, 19.7450], size_km: [7, 4.7]}
+    body:
+      - "Alarm bells ring in Le Cap. No ship may leave. White women and children go on board, and so do many Black men, under guard, because people are afraid of their own servants. National Guards drag three cannon to Haut-du-Cap, on the only road from the plain."
+      - "In the streets a crowd looks for somebody to blame. It turns on the free people of colour, who own land and some of them slaves, but have no equal rights. Several are murdered. The rest are locked in a church. The next day their men are given arms to fight the rebels, and their families stay as hostages."
+    doubt: "Dalmas counts seven or eight murdered. Others, among them the general Pamphile de Lacroix, write of many."
+  - t: 1791-08-24T04:45
+    title: "Happy as a slave of Galliffet"
+    view: {center: [-72.2290, 19.6820], size_km: [5, 3.4]}
+    body:
+      - "“Happy as one of Galliffet’s negroes” is a saying among the whites. The Marquis de Galliffet’s plantations count as the best kept in the colony. Before daybreak on the second night people come here too. The manager, Odelucq, has run the place for 15 years. He is killed."
+      - "Those who work here join the rising like the others. The great house becomes its main camp."
+    doubt: "Dalmas, who worked here as a doctor, says that a man named Mathurin killed Odelucq. The assembly’s report says that his own coachman did. The report also has it all in the first night. The plantation’s place on the map is a guess."
+  - t: 1791-08-24T12:30
+    title: "The guns at Haut-du-Cap"
+    view: {center: [-72.2280, 19.7260], size_km: [5, 3.4]}
+    body:
+      - "At noon thousands come up the highway towards Le Cap. At Haut-du-Cap the hills and the river leave only a narrow way through, and there the cannon stand. The insurgents have to turn back. Without guns they cannot take the town."
+      - "But the whites cannot get out either. The governor has too few soldiers to hold more than two or three posts, and so the plain is lost."
+    doubt: "Dalmas tells of the bands that the guns stopped. The hour and the way they came are estimates."
+  - t: 1791-08-26T20:00
+    title: "A burning plain"
+    view: {center: [-72.2550, 19.7050], size_km: [36, 24]}
+    body:
+      - "Now Quartier-Morin and Limonade burn as well. On some plantations the enslaved themselves had kept the bands out for three days. From Le Cap people see fire along the whole horizon, and at night a glow like the northern lights, writes Dalmas. The fires last for weeks."
+      - "Boukman, Jean-François, Biassou and Jeannot each lead a part. They call themselves the King’s men. In Kongo, too, soldiers fought for a king."
+    facts:
+      - ["Sugar plantations burned by the fourth day", "about 100 (Dalmas)"]
+      - ["After two months", "180 (Bryan Edwards)"]
+      - ["Coffee, cotton and indigo plantations", "about 900 (Edwards)"]
+    doubt: "The planters’ assembly told Paris of 200 sugar and 1,200 coffee plantations. That talk of a king also came from Kongo is an idea of the historian John Thornton. The shapes of the fires are estimates."
+  - t: 1791-09-28T09:00
+    title: "Ten for one"
+    view: {center: [-72.2200, 19.7150], size_km: [14, 9.5]}
+    body:
+      - "Troops from Le Cap now march out. They kill Black people wherever they meet them, says General Lacroix, even those who run to their masters for help. That drives still more into the rebel camps. Heads on stakes stand along the roads, Black heads at the whites’ camps and white heads at the rebels’."
+      - "Under the window of the English planter Bryan Edwards two prisoners are broken on the wheel. Well-dressed people look on from the houses opposite and do not stir. After forty minutes English sailors put an end to the suffering of one of them."
+    facts:
+      - ["Whites killed in two months", "over 2,000 (Edwards)"]
+      - ["Insurgents dead by weapons or hunger", "over 10,000 (Edwards)"]
+      - ["Executed", "some hundreds (Edwards)"]
+    doubt: "Edwards owned plantations in Jamaica and had his figures from the planters. The assembly told Paris on 3 November of more than 1,000 whites killed, and expected 15,000 Black dead. Later books have everything between several hundred and 4,000 whites. Nobody counted the Black dead one by one. The day that the troops took the camp at Galliffet is an estimate."
+  - t: 1791-10-12T12:00
+    title: "“Conquer or die”"
+    view: {center: [-72.2000, 19.6400], size_km: [24, 16]}
+    body:
+      - "The governor has called on the rebels to give up. They answer in a letter. “See this land that we have watered with our sweat, or rather with our blood.” They want no gold, they write, only “this dear liberty”. If the whites leave Le Cap, there will be peace. Their watchword is “Conquer or die”."
+      - "About this time a man of 48 comes to the camps in the hills. Toussaint was born enslaved at Bréda and has been free for years. He stayed at first and helped the manager’s family to safety. He knows medicinal plants, he can write, and Biassou makes him his secretary."
+    doubt: "The letter has no sure date. Lacroix and Madiou print it with small differences. Nobody noted the day when Toussaint came."
+  - t: 1791-11-07T14:00
+    title: "A head on the square"
+    view: {center: [-72.2450, 19.6880], size_km: [32, 21]}
+    body:
+      - "In November two columns push into Acul and Limbé. In a fight near Fond-Bleu a dragoon shoots Boukman. The soldiers burn his body and set his head on a pike on the main square of Le Cap. In the rebel camps people wear mourning for him, and many want to kill the white prisoners in revenge."
+      - "Another leader falls by his own side. Jeannot has had prisoners tortured to death, one after another. When Jean-François learns of it, he marches against him and has him shot. Garran-Coulon remarked that the whites had punished none of their own murderers."
+    doubt: "The French Wikipedia and others give 7 November for Boukman’s death. The sources we read name only the month. Jeannot was shot at about the same time."
+  - t: 1791-12-21T11:00
+    title: "Four hundred freedoms"
+    view: {center: [-72.2000, 19.7450], size_km: [7, 4.7]}
+    body:
+      - "Three commissioners from France have landed at Le Cap. The first thing they saw were gallows along the shore, with Black people and people of colour on them. Jean-François comes to meet them at the plantation Saint-Michel. A planter strikes him with a riding whip. He turns away, and Saint-Léger, one of the commissioners, walks alone among the rebels to bring him back."
+      - "He asks for little. Four hundred of the leaders are to be free, and the rest will go back to the fields. As a sign he returns about twenty prisoners, and Toussaint brings them safely to the town."
+    doubt: "Lacroix and Madiou tell of the meeting. The place is a guess, and 21 December is the day that later books give."
+  - t: 1791-12-24T12:00
+    title: "No"
+    view: {center: [-72.2350, 19.6900], size_km: [34, 23]}
+    body:
+      - "The colonial assembly will not bargain with rebels. “Continue to give proofs of your repentance,” its president tells Toussaint and the others. They go back to the hills and say that no peace can be had. The war goes on. In August 1793 a commissioner of the French Republic, in need of soldiers, declares the enslaved of the north free, and in February 1794 the Convention in Paris abolishes slavery in all French colonies."
+      - "UNESCO chose 23 August, the first morning of the rising, as the day on which the world remembers the slave trade and its abolition."
+    doubt: "How little the leaders asked for was held against them later. They left no word of why."
+notes:
+  - "Nearly everything that was written at the time comes from whites who lost by the rising: the planters’ assembly, the governor, and Dalmas, a doctor on one of the plantations. They wanted troops and money from France and blamed the friends of abolition there. They had reason to count the dead whites high and to be silent about their own killings."
+  - "Jean-Philippe Garran-Coulon wrote the fullest account for the French parliament in the 1790s. He was against slavery. He had the statements of prisoners and witnesses, and says where he doubts them. We follow him for the first two nights."
+  - "Haitian writers recorded what old people told, from the 1820s on. Thomas Madiou, whose history came out in 1847, could still ask people who had been there. Memory in families and in Vodou is a source of its own, and we name it as such."
+  - "The word negro stands only where we quote people of the time."
+  - "Hours, ways and the sizes of bands and fires are estimates where the text gives no source. Today’s names of places set Lenormand, Flaville and Bréda on the map. The other plantations are guesses."
+  - "We know the historians Geggus, Hoffmann, Fouchard and Thornton here from summaries and quotations, and have not read their books for this story."
+sources:
+  - {title: "Garran-Coulon, Rapport sur les troubles de Saint-Domingue, volume II (1798)", url: "https://archive.org/details/rapportsurlestro01fran"}
+  - {title: "Antoine Dalmas, Histoire de la révolution de Saint-Domingue, volume I (1814)", url: "https://archive.org/details/histoiredelarv00dalm"}
+  - {title: "A Particular Account of the Commencement and Progress of the Insurrection of the Negroes in St. Domingo, the assembly’s speech of 3 November 1791 (1792)", url: "https://archive.org/details/particularaccoun00sain"}
+  - {title: "Copie de la lettre de M. de Blanchelande, 2 September 1791", url: "https://archive.org/details/copiedelalettre00blan"}
+  - {title: "Bryan Edwards, An Historical Survey of the French Colony in the Island of St. Domingo (1797)", url: "https://archive.org/details/historicalsurvey00edwa"}
+  - {title: "Pamphile de Lacroix, Mémoires pour servir à l’histoire de la révolution de Saint-Domingue, volume I (1819)", url: "https://archive.org/details/mmoirespourser01lacr"}
+  - {title: "Thomas Madiou, Histoire d’Haïti, volume I (1847)", url: "https://archive.org/details/histoiredhaiti01madi"}
+  - {title: "Moreau de Saint-Méry, Description de la partie française de l’isle Saint-Domingue, volume I (1797)", url: "https://archive.org/details/descriptiontopog00more"}
+  - {title: "Wimpffen, Voyage à Saint-Domingue pendant les années 1788, 1789 et 1790", url: "https://archive.org/details/voyagesaintdomin00wimp"}
+  - {title: "Sean D. Anderson, thesis on the rising of 1791, Lehigh University (2016)", url: "https://preserve.lehigh.edu/_flysystem/fedora/2023-11/preservebp-10368401.pdf"}
+  - {title: "The Bois Caïman Ceremony: Fact or Myth, letters by Daniel Simidor, Rachel Beauvoir-Dominique and Bob Corbett (2002)", url: "https://web.archive.org/web/20050317085542/http://www.webster.edu/~corbetre/haiti/history/revolution/caiman.htm"}
+  - {title: "Bois Caïman (Wikipedia)", url: "https://en.wikipedia.org/wiki/Bois_Ca%C3%AFman"}
+  - {title: "Cécile Fatiman (Wikipedia)", url: "https://en.wikipedia.org/wiki/C%C3%A9cile_Fatiman"}
+  - {title: "Dutty Boukman (Wikipedia)", url: "https://en.wikipedia.org/wiki/Dutty_Boukman"}
+  - {title: "Slavery in Haiti (Wikipedia)", url: "https://en.wikipedia.org/wiki/Slavery_in_Haiti"}
+  - {title: "Haitian Revolution (Wikipedia)", url: "https://en.wikipedia.org/wiki/Haitian_Revolution"}
+  - {title: "Jean-François Papillon (Wikipedia)", url: "https://en.wikipedia.org/wiki/Jean-Fran%C3%A7ois_Papillon"}
+  - {title: "Georges Biassou (Wikipedia)", url: "https://en.wikipedia.org/wiki/Georges_Biassou"}

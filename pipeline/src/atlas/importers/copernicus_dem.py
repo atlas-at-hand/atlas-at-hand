@@ -179,7 +179,25 @@ TILES = ("N40_00_E028", "N40_00_E029", "N41_00_E028", "N41_00_E029",  # Istanbul
          "N50_00_E036", "N51_00_E036",  # Prokhorovka
          "N39_00_W078",  # Antietam
          "N45_00_W108",  # Little Bighorn
-         "N37_00_W077")  # Yorktown
+         "N37_00_W077",  # Yorktown
+         "N49_00_E002", "N50_00_E002",  # The Somme
+         "N49_00_E005",  # Verdun
+         "N51_00_E012",  # Breitenfeld
+         "N49_00_E004",  # Rocroi
+         "N52_00_W001", "N52_00_W002",  # Naseby
+         "S29_00_E030",  # Isandlwana and Rorke's Drift
+         "N14_00_E039",  # Adwa, east of 39 degrees
+         "N19_00_W073",  # The Northern Plain of Saint-Domingue and Vertières
+         "N40_00_E027",  # Granicus
+         "N32_00_E073",  # Hydaspes
+         "N42_00_E021",  # Kosovo
+         "N43_00_E024",  # Nicopolis
+         "N45_00_E018", "N46_00_E018",  # Mohács
+         "N43_00_E012", "N43_00_E013",  # Lake Trasimene and the Metaurus
+         "N34_00_E132",  # Hiroshima
+         "N32_00_E129",  # Nagasaki
+         "N33_00_E130", "N33_00_E131", "N34_00_E130", "N34_00_E131",  # Dan-no-ura and Hakata Bay
+         "N35_00_E136", "N35_00_E137")  # Okehazama
 _NAMES = [f"Copernicus_DSM_COG_10_{t}_00_DEM" for t in TILES]
 DOWNLOADS = [Download(f"{n}.tif", f"https://copernicus-dem-30m.s3.amazonaws.com/{n}/{n}.tif", None) for n in _NAMES]
 CRS = "EPSG:4326"

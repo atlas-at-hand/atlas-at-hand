@@ -58,6 +58,10 @@ sources:
     url: https://de.wikipedia.org/wiki/Deutscher_Krieg
   - title: Prager Frieden (1866) (German Wikipedia)
     url: https://de.wikipedia.org/wiki/Prager_Frieden_(1866)
+  - title: Battaglia di Bezzecca (Italian Wikipedia)
+    url: https://it.wikipedia.org/wiki/Battaglia_di_Bezzecca
+  - title: "Autobiography of Giuseppe Garibaldi, volume 2, tr. A. Werner (1889, Internet Archive)"
+    url: https://archive.org/details/autobiographygi00garigoog
 steps:
   - title: Holstein and the north German states
     date: June 1866
@@ -223,12 +227,6 @@ steps:
         date: 24 June 1866
         text: Archduke Albrecht’s South Army attacked the Italians as they advanced from the Mincio and drove them back across the river.
         lonlat: [10.796, 45.379]
-      - kind: battle
-        side: it
-        name: Bezzecca
-        date: 21 July 1866
-        text: Garibaldi’s volunteers, the Hunters of the Alps, won the hardest fight of their campaign in the valleys west of Lake Garda.
-        lonlat: [10.717, 45.9]
       - kind: naval
         side: at
         name: Battle of Lissa
@@ -249,10 +247,6 @@ steps:
         label: Cialdini
         phase: 2
         via: [[11.62, 44.84], [11.85, 45.4], [12.6, 45.8], [13.3, 46.0]]
-      - side: it
-        label: Garibaldi
-        phase: 2
-        via: [[10.22, 45.55], [10.5, 45.75], [10.7, 45.89]]
       - side: at
         label: Tegetthoff
         phase: 4
@@ -261,6 +255,63 @@ steps:
         label: Persano
         phase: 3
         via: [[13.52, 43.62], [14.8, 43.4], [16.0, 43.2]]
+  - title: Garibaldi in the Trentino
+    date: 23 June – 11 August 1866
+    when: "1866-07-01"
+    borders: "1866-07-01"
+    countries: [it, at]
+    commanders: [giuseppe-garibaldi]
+    view:
+      center: [10.62, 45.82]
+      size: [95, 80]
+    body:
+      - "Garibaldi was given nearly 40,000 volunteers, far more than the government had wanted, and the same poor guns as always. His task was to go up the valleys west of Lake Garda towards Trento. The Austrians under General Franz Kuhn were fewer, but they were trained men with better rifles who knew the mountains, and many people of the valleys were on their side."
+      - "On 3 July he was hit in the thigh at Monte Suello, and from then on he gave his orders from a carriage. His men took the fort of Ampola and on 21 July beat off an attack at Bezzecca. It was the only Italian success of the war, and it cost them many more men than the Austrians. The way to Trento seemed open."
+      - "Then the war was over. Prussia had made its truce, and Italy was to have Venetia but not the Trentino. On 9 August Garibaldi was ordered to leave what he had taken. He answered by telegraph with one word, “Obbedisco”, “I obey”. Italian schoolchildren still learn it. The valleys stayed Austrian until 1918."
+    facts:
+      - [Volunteers, "nearly 40,000"]
+      - [Bezzecca, "21 July 1866"]
+      - [Losses at Bezzecca, "Italians 121 dead, 451 wounded and 1,070 captured; Austrians 25 dead, 82 wounded and about 100 captured"]
+    markers:
+      - kind: battle
+        side: it
+        name: Ponte Caffaro
+        date: 25 June 1866
+        text: The first fight, at the bridge on the border.
+        lonlat: [10.52, 45.82]
+        lp: l
+      - kind: battle
+        side: at
+        name: Monte Suello
+        date: 3 July 1866
+        text: Garibaldi was wounded in the thigh. His men were thrown back and got the hill when the Austrians left it.
+        lonlat: [10.49, 45.79]
+        lp: b
+      - kind: taken
+        side: it
+        name: Fort Ampola
+        date: 19 July 1866
+        text: Volunteers dragged guns up the rocks and forced the small fort to give up.
+        lonlat: [10.65, 45.87]
+        lp: t
+      - kind: battle
+        side: it
+        name: Bezzecca
+        date: 21 July 1866
+        text: Garibaldi’s volunteers, the Hunters of the Alps, won the hardest fight of their campaign in the valleys west of Lake Garda.
+        lonlat: [10.717, 45.9]
+    arrows:
+      - side: it
+        label: Garibaldi
+        phase: 1
+        via: [[10.22, 45.55], [10.45, 45.65], [10.50, 45.78], [10.58, 45.86]]
+      - side: it
+        phase: 2
+        via: [[10.58, 45.87], [10.65, 45.87], [10.71, 45.90]]
+      - side: at
+        label: Kuhn
+        phase: 2
+        via: [[11.05, 46.05], [10.84, 45.89], [10.73, 45.90]]
   - title: The Main campaign
     date: 1–27 July 1866
     when: "1866-07-04"
