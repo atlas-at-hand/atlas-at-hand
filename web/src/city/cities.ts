@@ -359,6 +359,11 @@ export const CITIES = [
     home: { lat: 30.2470, lon: 120.1700, height: 3_800, tilt: 59, heading: 265 },
   },
   {
+    // From over Kowloon's tip across the harbour to Victoria, with the Peak behind it.
+    id: 'hong_kong', lat: 22.305, lon: 114.172, reach: 13_000,
+    home: { lat: 22.2840, lon: 114.1620, height: 4_600, tilt: 62, heading: 205 },
+  },
+  {
     // From over Hongkou up the Huangpu, with the Bund and the old city to the right of the river and Lujiazui to the left.
     id: 'shanghai', lat: 31.233, lon: 121.485, reach: 13_000,
     home: { lat: 31.2370, lon: 121.4920, height: 3_400, tilt: 60, heading: 200 },
@@ -689,6 +694,11 @@ export const CITIES = [
     // From over the Alpheios, across the temples to the hill of Kronos.
     id: 'olympia', lat: 37.64, lon: 21.628, reach: 13_000,
     home: { lat: 37.6384, lon: 21.6304, height: 950, tilt: 60, heading: 340 },
+  },
+  {
+    // From over the sea south-east of the old town, with the harbour in front, the walls, and Lovrijenac and Lapad behind them.
+    id: 'dubrovnik', lat: 42.646, lon: 18.1, reach: 13_000,
+    home: { lat: 42.6405, lon: 18.1098, height: 1_050, tilt: 60, heading: 315 },
   },
   {
     // From over the southern blocks, along the main avenue to the theatre and the acropolis, with Taygetos to the left.

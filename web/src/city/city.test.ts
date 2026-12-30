@@ -1182,6 +1182,22 @@ describe('shapes', () => {
     expect(highest(arena, 'ruin')).toBeLessThan(6);
   });
 
+  it('builds the towers, palaces, churches and ships of Dubrovnik to their heights, and leaves low walls in 1667', () => {
+    const minceta: Shape = { kind: 'ragusan', form: 'rondel', width: 25, depth: 25, height: 27, turret: true };
+    expect(highest(minceta)).toBeCloseTo(28.3, 0);
+    expect(highest({ kind: 'ragusan', form: 'lovrijenac', width: 52, depth: 40, height: 21 })).toBeCloseTo(22.7, 0);
+    for (const form of ['sponza', 'rector'] as const) {
+      expect(highest({ kind: 'ragusan', form, width: 30, depth: 36, height: 13 })).toBeLessThan(17);
+      expect(highest({ kind: 'ragusan', form, width: 30, depth: 36, height: 13 }, 'ruin')).toBeLessThan(10);
+    }
+    expect(highest({ kind: 'ragusan', form: 'church', width: 24, depth: 40, height: 19, transept: 31, dome: 40 })).toBeCloseTo(40, 0);
+    expect(highest({ kind: 'ragusan', form: 'church', width: 14, depth: 24, height: 13, towers: 21 })).toBeLessThan(22);
+    expect(highest({ kind: 'ragusan', form: 'house', width: 14, depth: 12, height: 9 })).toBeCloseTo(9, 0);
+    expect(highest({ kind: 'ragusan', form: 'chapel', width: 7, depth: 12, height: 8, bells: 3 })).toBeLessThan(12);
+    expect(highest({ kind: 'ragusan', form: 'liner', width: 34, depth: 270, height: 50 })).toBeCloseTo(50, 0);
+    expect(highest({ kind: 'ragusan', form: 'boats', width: 46, depth: 44, height: 2 })).toBeLessThan(2.1);
+  });
+
   it('raises the stelae, mansions, churches and tombs of Aksum, and lays the fallen stelae down', () => {
     const stela: Shape = { kind: 'aksumite', form: 'stela', width: 2.65, depth: 1.2, height: 21, storeys: 10 };
     expect(highest(stela)).toBeCloseTo(21, 0);
@@ -1397,6 +1413,16 @@ describe('shapes', () => {
       [{ kind: 'sacello', width: 10.3, depth: 12.8, height: 7.4, arm: 4.9, tower: 10.6 }, 10.6], [{ kind: 'cilindro', diameter: 9, height: 38 }, 38],
       [{ kind: 'liburna', length: 30, count: 6, spacing: 13 }, 12.6], [{ kind: 'refrigerante', diameter: 44, height: 55 }, 55],
     ] as const) expect(Math.abs(highest(shape as Parameters<typeof highest>[0]) - top), shape.kind).toBeLessThan(3);
+  });
+
+  it('builds the banks, the hills and the junks of Hong Kong as high as their recipes say', () => {
+    for (const [shape, top] of [
+      [{ kind: 'prisms', width: 52, depth: 52, roof: 315, height: 367 }, 367], [{ kind: 'hangers', width: 55, depth: 70, height: 179 }, 179],
+      [{ kind: 'gull', width: 200, depth: 150, height: 42 }, 42],
+      [{ kind: 'knoll', width: 200, depth: 150, height: 30 }, 30], [{ kind: 'knoll', width: 60, depth: 60, height: 18, stone: 14 }, 27.8],
+      [{ kind: 'junk', length: 24, height: 20 }, 19.6], [{ kind: 'junk', length: 24, height: 20, furled: true, count: 5, spread: 200 }, 20],
+      [{ kind: 'pans', width: 90, depth: 60, across: 5, along: 3 }, 0.42],
+    ] as const) expect(Math.abs(highest(shape as Parameters<typeof highest>[0]) - top), JSON.stringify(shape)).toBeLessThan(1);
   });
 
   it('builds the towers of Lujiazui and the red crown of the Expo as high as they are, on the ground they take', () => {

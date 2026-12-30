@@ -110,6 +110,7 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "dom", "romanik", "torburg", "ratsturm", "schraegseil", "kranhaus",
          "treasury", "peripteros", "votive", "exvoto", "stadion", "castalia", "grotto",
          "tyrian",
+         "ragusan",
          "duomo", "castello", "galleria", "velasca", "sansiro", "bosco", "lorenzo", "lombarda", "broletto", "pirellone", "caselli", "colonne",
          "lanterna", "sanlorenzo", "ligure", "soprana", "bigo", "bolla", "matitone", "morandi", "scafo", "flyover", "gantries", "ferraris",
          "supe",
@@ -126,6 +127,7 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "sagrada", "catalana", "gaudi", "calatrava", "collserola", "vela",
          "akhet",
          "nigra", "trierdom", "liebfrauen", "aula", "caldarium", "krahnen",
+         "prisms", "hangers", "gull", "knoll", "junk", "pans",
          "lakonian"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
@@ -565,6 +567,12 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         return place.rectangle(x, y, side, side, turn)
     if kind == "bigo":
         return shapely.Point(x, y).buffer(shape["reach"] * 0.3)
+    if kind == "junk":
+        # Several ride at anchor on open water and take no land.
+        return place.rectangle(x, y, shape["length"] * 0.24, shape["length"], turn)
+    if kind == "knoll":
+        # It covers the ground, which keeps its own height, as an oval.
+        return shapely.affinity.rotate(shapely.affinity.scale(shapely.Point(x, y).buffer(0.5, 12), shape["width"], shape["depth"]), -turn)
     if kind == "pearl":
         # The hall around its foot; its three legs stand out farther.
         return shapely.Point(x, y).buffer(shape["diameter"] * 0.7)

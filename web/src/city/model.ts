@@ -1303,6 +1303,15 @@ export type Shape =
    */
   | { kind: 'tyrian'; form: 'temple' | 'engine' | 'dyeworks' | 'tomb' | 'cistern' | 'urnfield' | 'arena'; width: number; depth: number; height: number; pillars?: boolean }
   /**
+   * Dubrovnik (dubrovnik.ts): a round tower with a corbelled crown, with a slim one on top where it has a `turret` (rondel), Fort Lovrijenac, a
+   * fountain with a dome, or the small one with a cup (`turret`), the Sponza, the Rector's Palace, a small church with a bell-cote for so many `bells`, a `dome` with its top so high
+   * or a `porch` so deep, a baroque church with a `transept` so wide, a `dome` or two `towers` with their tops so high, a large house, the halls of the Lazareti, the knight Orlando with a flagstaff (`turret`), a cross, a cruise ship, small boats in rows and a tram.
+   */
+  | {
+      kind: 'ragusan'; form: 'rondel' | 'lovrijenac' | 'fountain' | 'sponza' | 'rector' | 'chapel' | 'church' | 'house' | 'lazaret' | 'orlando' | 'cross' | 'liner' | 'tram' | 'boats';
+      width: number; depth: number; height: number; turret?: boolean; bells?: 1 | 3; dome?: number; porch?: number; transept?: number; towers?: number;
+    }
+  /**
    * Milan (milan.ts). The cathedral with its front to the west: `width` over its transept, `depth` long, the nave's roof at `height` and the
    * Madonna's head at `top`. `built` is how far it had come: the choir, the tower over the crossing with half the nave, the nave with a rough
    * front, the great spire, or all of it with its front.
@@ -1517,6 +1526,17 @@ export type Shape =
   | { kind: 'caldarium'; width: number; depth: number; height: number; ahead?: number; court?: [width: number, depth: number]; form?: 'barracks' | 'castle' | 'ruin' }
   /** A crane in a round stone tower, its roof up to `top`. */
   | { kind: 'krahnen'; diameter: number; height: number; top: number; arms: 1 | 2 }
+  /**
+   * Hong Kong (hongkong.ts). The Bank of China Tower, `roof` metres high below its masts; the Hongkong Bank of 1985; a hill that was cut away later, with a
+   * boulder of `stone` metres on its top or none; a junk, whose sails are down when `furled`, or `count` of them over a circle `spread` metres wide; and
+   * `across` by `along` salt pans.
+   */
+  | { kind: 'prisms'; width: number; depth: number; roof: number; height: number }
+  | { kind: 'hangers'; width: number; depth: number; height: number }
+  | { kind: 'gull'; width: number; depth: number; height: number }
+  | { kind: 'knoll'; width: number; depth: number; height: number; stone?: number }
+  | { kind: 'junk'; length: number; height: number; masts?: 1 | 2 | 3; furled?: boolean; count?: number; spread?: number }
+  | { kind: 'pans'; width: number; depth: number; across: number; along: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';
