@@ -606,6 +606,12 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The northern row of charts is LiDAR of 2011; the others come from satellite pictures of 2017 to 2021. Both are of the ground without houses or trees, and both show today's city, which has sunk by up to about 9 m since 1900, so `derivations/mexico_city/lake.py` draws it level.
 - INEGI's terms of free use ask for the credit "Fuente: INEGI" with the product's name, a note that the data were changed, and no hint that INEGI endorses the atlas (`NOTICE.md`).
 
+### inegi-mdt-5m-el-tajin
+
+- Ten charts of the same product, eight of 2011 and two of 2016, for the ruins, Papantla, the land south of them and Poza Rica. INEGI has none of the land to the east, the north-east and the west, so `derivations/el_tajin/relief.py` fills it from Copernicus.
+- To find which charts exist, choose resolution 5 m and "terreno" in the app at https://www.inegi.org.mx/app/geo2/elevacionesmex/. Its answer names each chart's product number.
+- INEGI's program took the pyramids for buildings and left them out. Only the plazas, the terraces and the platform of Building 5 are in the ground, so their heights can be read from it, but no pyramid's.
+
 ### openstreetmap-mali-2026
 
 - The whole country from Geofabrik, as it was on 1 January 2026. Around Timbuktu the canal from Kabara is relation 15764188 with its banks as `waterway=canal` lines, and the floodplain of the Niger is areas of `natural=wetland` and `landuse=farmland`. The three great mosques are relation 6859531 (Djinguereber), relation 7500203 (Sankore) and way 308864956 (Sidi Yahya). Few buildings have a name, a use or a year.
@@ -618,6 +624,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - Around Palenque it has the ruins in the centre as `historic=ruins` areas with their names, turned as the buildings are, and few houses of the town. The town's streets are complete. Of the streams of the ruins only the Otulum has a full line, and the river Michol begins as a line two kilometres north of the ruins. Two landmarks to name: way 160083180 is called "Templo XII", but is the temple that INAH calls XII-A. The Tren Maya and the older railway are both `railway=rail`, told apart by their names ("Tren Maya", "Línea FA").
 - Around Uxmal it maps the ruins of Uxmal and Kabah as `building` or `historic` areas turned as they are, 109 outlines in all, and nothing of Nohpat, Xcoch, the cisterns, the ponds or the city wall. The village of Santa Elena has its streets and its church, and its houses come from `overture-uxmal-2026`.
 - Around Monte Albán and Oaxaca it has only 3,434 buildings, but every street, 240 kilometres of rivers and streams and the plazas. The houses come from `overture-monte-alban-2026`, half from Microsoft and half from Google. The railways are `disused` or `abandoned`, not `rail`, the Atoyac has no name above the city, and the Jalatlaco is the part of the `Río San Felipe` with a `tunnel`.
+- Around El Tajín it has the numbered buildings of the park as areas turned as they are, many of them twice, once as a line and once as an area. The mounds outside the park, most ball courts' names and the streams between the buildings are missing. The wood around the ruins is way 333655062. The houses come from `overture-el-tajin-2026`: 106,487 outlines from Microsoft, 49,042 from Google and 13,089 from OpenStreetMap.
 
 ### openstreetmap-peru-2026
 

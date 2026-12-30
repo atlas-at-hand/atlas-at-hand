@@ -129,7 +129,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "nigra", "trierdom", "liebfrauen", "aula", "caldarium", "krahnen",
          "prisms", "hangers", "gull", "knoll", "junk", "pans",
          "eboracan",
-         "volubilitan"}
+         "volubilitan",
+         "tajin"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -183,7 +184,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "hispalense", "hemiciclo",
          "sagrada", "catalana",
          "nigra", "trierdom", "liebfrauen", "aula", "caldarium",
-         "eboracan"}
+         "eboracan",
+         "tajin"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -245,7 +247,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "sagrada": 6, "catalana": 2,
           "nigra": 5, "trierdom": 5, "liebfrauen": 3, "aula": 5, "caldarium": 4, "krahnen": 3,
           "eboracan": 1,
-          "volubilitan": 1}
+          "volubilitan": 1,
+          "tajin": 2}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # How far the foot of the stair of a platform of Teotihuacan stands out before it (web/src/city/teotihuacan.ts).
@@ -258,6 +261,9 @@ KUKULKAN_TOP = 0.36
 MANSARD_RUN = 0.75
 # And those of Caral (web/src/city/caral.ts).
 SUPE_RUN = 1.35
+# How far each tier of a pyramid of El Tajín stands inside the one below, if its top has no size of its own. The stairs climb at 45 degrees
+# (web/src/city/tajin.ts).
+TAJIN_LEDGE = 2.4
 # Banks of seats on a slope, with a level floor in front.
 SEATED = {"cavea", "stade"}
 # How far the ground is made level before a front cut into a cliff, in metres, if it has no terrace, and how far into the cliff.
@@ -610,6 +616,18 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
             return shapely.union_all([place.rectangle(x, y, shape["width"] + 2 * out, shape["depth"] * 0.5, turn), place.rectangle(x, y, shape["width"] * 0.5, shape["depth"] + 2 * out, turn),
                                       place.rectangle(x, y, shape["width"], shape["depth"], turn)])
         return shapely.union_all([place.rectangle(x, y, shape["width"], shape["depth"], turn), place.rectangle(*_ahead(x, y, turn, (shape["depth"] + out) / 2), shape["width"] * 0.5, out, turn)])
+    if kind == "tajin":
+        base = place.rectangle(x, y, shape["width"], shape["depth"], turn)
+        if not shape.get("stair") or look in ("floor", "grass"):
+            return base
+        tiers = shape.get("tiers", 1)
+        top_ = shape.get("summit", [0, shape["depth"] - tiers * TAJIN_LEDGE * 2])[1]
+        edge = shape["depth"] + (top_ - shape["depth"]) * (tiers - 1) / tiers
+        out = max(1.0, ((edge + top_) / 2 if tiers > 1 else top_) / 2 + shape["height"] - shape["depth"] / 2)
+        parts = [base]
+        for ahead in (1, -1)[:shape.get("flights", 1)]:
+            parts.append(place.rectangle(*_ahead(x, y, turn, ahead * (shape["depth"] + out) / 2), shape["stair"] + 3, out, turn))
+        return shapely.union_all(parts)
     if kind == "supe":
         # Its platforms, stairs and courts, and the round plaza in front (web/src/city/caral.ts).
         a = np.radians(turn)
@@ -871,6 +889,10 @@ def top(shape: dict) -> float:
         highs.append(shape["base"] + shape["height"])
     if shape["kind"] == "heap" and shape.get("core"):
         highs.append(shape["core"][1])
+    if shape["kind"] == "tajin":
+        # What stands on its top, and the figures on the pole.
+        over = max(shape.get("temple", [0, 0, 0])[2], shape.get("hall", [0, 0, 0])[2], shape.get("battlements", 0), 2 if shape["form"] == "volador" else 0)
+        highs.append(shape.get("lift", 0) + shape["height"] + over)
     if shape["kind"] == "supe":
         highs += [part[4] + 2.5 for part in shape.get("parts", [])]
     if shape["kind"] == "lying":

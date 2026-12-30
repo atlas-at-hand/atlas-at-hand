@@ -536,6 +536,12 @@ export const CITIES = [
     home: { lat: 20.6832, lon: -88.5685, height: 900, tilt: 60, heading: 25 },
   },
   {
+    // Between the ruins and the hills, so that Papantla and Poza Rica lie on its ground too. It opens over the south of the plazas, with the
+    // Pyramid of the Niches in the middle and Tajín Chico on its hill behind.
+    id: 'el_tajin', lat: 20.454, lon: -97.386, reach: 13_000,
+    home: { lat: 20.4482, lon: -97.3777, height: 620, tilt: 60, heading: 5 },
+  },
+  {
     // From over the north-east of the ruins, with the Palace and its tower in the middle, the Temple of the Inscriptions behind it and the mountains beyond.
     id: 'palenque', lat: 17.489, lon: -92.035, reach: 13_000,
     home: { lat: 17.4841, lon: -92.0463, height: 750, tilt: 60, heading: 205 },

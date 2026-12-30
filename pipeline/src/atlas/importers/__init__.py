@@ -248,7 +248,7 @@ DOWNLOADS = {
     ice7g_na.SOURCE_ID: ice7g_na.DOWNLOADS,
     ign_ground.SOURCE_ID: ign_ground.DOWNLOADS,
     ign_mdt.SOURCE_ID: ign_mdt.DOWNLOADS,
-    inegi_ground.SOURCE_ID: inegi_ground.DOWNLOADS,
+    **inegi_ground.DOWNLOADS,
     ipr_praha.SOURCE_ID: ipr_praha.DOWNLOADS,
     glacial_pollen.SOURCE_ID: glacial_pollen.DOWNLOADS,
     paleogris.SOURCE_ID: paleogris.DOWNLOADS,

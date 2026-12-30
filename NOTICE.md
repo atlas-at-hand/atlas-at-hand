@@ -1753,3 +1753,18 @@ Research Centre, CC BY 4.0), all changed. Places of houses and walls were read b
 eye from the plan on the site of the Volubilis project (sitedevolubilis.org) and
 from plans on Wikimedia Commons, and drawn anew. The texts, landmarks and outlines
 in `content/volubilis/` are the atlas's own, under CC BY-SA 4.0.
+
+The houses, streets, water and forest of El Tajín, Papantla and Poza Rica
+(`el_tajin/` in a release) are derived from OpenStreetMap, and today's houses from
+Overture Maps (with data from OpenStreetMap, Google Open Buildings, CC BY 4.0, and
+Microsoft ML Buildings), and are offered under the Open Database License as well.
+The years and heights of today's houses come from GHS-BUILT-S and GHS-BUILT-H
+R2023A (European Commission, Joint Research Centre, CC BY 4.0), changed. The
+heights of the ground: Fuente: INEGI, Modelo Digital de Elevación de Alta
+Resolución LiDAR, tipo terreno, escala 1:10 000, under INEGI's Términos de Libre
+Uso de la Información (https://www.inegi.org.mx/inegi/terminos.html). The atlas has
+changed them: it averages them to another grid and sets plazas and terraces level,
+so they are not INEGI's heights there. INEGI does not endorse the atlas. Where
+INEGI has no chart, the ground comes from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms. The texts, landmarks and outlines in
+`content/el_tajin/` are the atlas's own.
