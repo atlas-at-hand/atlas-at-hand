@@ -1461,6 +1461,11 @@ export type Shape =
       tents?: [x: number, y: number, z: number, size: number, turn: number, kind: number][];
     }
   /**
+   * Sparta (sparta.ts), by `form`: the throne of Apollo at Amyclae around the god, who is `statue` metres high with his base (`early` without the
+   * throne); a round altar of steps; a terrace with a ramp and a `shrine` so high on it, for Menelaus and Helen; and the round building of the acropolis.
+   */
+  | { kind: 'lakonian'; form: 'throne' | 'altar' | 'heroon' | 'round'; width: number; depth: number; height: number; statue?: number; shrine?: number }
+  /**
    * Shanghai (shanghai.ts). The Oriental Pearl Tower, `diameter` across its largest ball; the Jin Mao Tower and the World Financial Center, `width` across the
    * side of their square foot; the Shanghai Tower, `diameter` across its rounded triangle; and the China Pavilion, `width` across its roof.
    */

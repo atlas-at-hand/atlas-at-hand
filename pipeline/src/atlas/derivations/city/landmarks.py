@@ -125,7 +125,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "fleet", "ladies", "transamerica", "sutro", "saddles",
          "sagrada", "catalana", "gaudi", "calatrava", "collserola", "vela",
          "akhet",
-         "nigra", "trierdom", "liebfrauen", "aula", "caldarium", "krahnen"}
+         "nigra", "trierdom", "liebfrauen", "aula", "caldarium", "krahnen",
+         "lakonian"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -178,7 +179,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "ravennate", "vitale", "teodorico",
          "hispalense", "hemiciclo",
          "sagrada", "catalana",
-         "nigra", "trierdom", "liebfrauen", "aula", "caldarium"}
+         "nigra", "trierdom", "liebfrauen", "aula", "caldarium",
+         "lakonian"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -764,6 +766,8 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         if shape["form"] in ("ashaltar", "camp"):
             return shapely.Point(x, y).buffer(shape["width"] / 2 if shape["form"] == "ashaltar" else 3)
         return place.rectangle(x, y, shape["width"], shape["depth"], turn)
+    if kind == "lakonian" and shape["form"] in ("altar", "round"):
+        return shapely.Point(x, y).buffer(shape["width"] / 2 + 1)
     if kind == "sepulchre":
         # The rotunda stands at the landmark's place, and the church runs back from it.
         a, back = np.radians(turn), shape["depth"] / 2 - shape["rotunda"] / 2
@@ -991,6 +995,8 @@ def top(shape: dict) -> float:
         highs += [shape.get("arch", 0), shape["height"] * 1.9 if shape.get("masts") else 0]
     if shape["kind"] == "fleet":
         highs.append(shape["depth"])
+    if shape["kind"] == "lakonian":
+        highs += [shape.get("statue", 0), shape["height"] + shape.get("shrine", 0)]
     return float(max(highs))
 
 

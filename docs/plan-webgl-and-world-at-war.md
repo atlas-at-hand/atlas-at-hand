@@ -1760,6 +1760,18 @@ The holy place in the valley of the Alpheios, from a mound of the Bronze Age to 
 - **Speed:** on the build machine 60 frames a second in a large sharp window in 396 BCE with all tents (3.8 ms a frame, 4.3 million triangles). It has not been measured on a real phone.
 - **Size:** 13 MB on disk for all dates. Deriving takes about two minutes with other work running beside it.
 
+## The city of Sparta (2026-12-30)
+
+The valley of the Eurotas from 2000 BCE to today in 36 stages: the tomb of Vapheio, the mansions of the Menelaion, the palace of Ayios Vasileios, the villages, the helots and perioikoi, Orthia, the throne of Apollo, the earthquake, Thucydides on a city without fine buildings, Epaminondas, Pyrrhus, the wall of Nabis, the Roman town and its floggings for visitors, the late wall, Lakedaimon, Mystras from the castle of 1249 to the fire of 1825, the grid of 1834 and the town of today. Mystras and the summit of Taygetos are on its ground.
+
+- **What is known:** 58 landmarks. The ruins, walls and lanes of Mystras stand where OpenStreetMap's mappers drew them. Today's 13,058 houses are Overture's outlines.
+- **The villages:** Classical Sparta is drawn as loose hamlets with fields between them. Where the houses stood is not known, and the texts say so.
+- **The ground:** the acropolis has no hollow before the theatre was built (`ground_before`). `crags` in a city's `grounds/` file is new: from which height mountains are bare limestone, with cliffs below. Other cities do not set it.
+- **What is estimated:** every house before about 1975 and how full each place was, the lines of the palisade, of the wall of Nabis and of most of the late wall, the ancient streets, the places of the agora, the Persian Stoa and the council house, the look of the throne, the older houses of Magoula, most groves and every tree of the past.
+- **Known flaws:** the wall of Nabis is 7.5 kilometres long here and was 48 stades, about 9. The Eurotas keeps today's bed. Houses on the slope of Mystras stand on level floors, so their downhill walls look tall.
+- **Speed:** SPEED
+- **Size:** SIZE
+
 ## The city of Thessaloniki (2026-12-30)
 
 Thessaloniki by its gulf, from the mound of Toumba in 1300 BCE to today in 31 stages: the towns by the bay, Cassander's foundation, the Roman agora, the palace, arch and Rotunda of Galerius, Constantine's harbour, the great walls and churches, the sacks of 904, 1185 and 1430, the Ottoman city, the Jewish city after 1492, the first quay, the fire of 1917 and Hébrard's plan, the exchange of populations, the deportation of 1943 and the city of today. Toumba, Karabournaki, Kalamaria, the plain in the west and the airport are on its ground too.

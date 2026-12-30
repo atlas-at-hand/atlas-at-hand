@@ -690,6 +690,11 @@ export const CITIES = [
     id: 'olympia', lat: 37.64, lon: 21.628, reach: 13_000,
     home: { lat: 37.6384, lon: 21.6304, height: 950, tilt: 60, heading: 340 },
   },
+  {
+    // From over the southern blocks, along the main avenue to the theatre and the acropolis, with Taygetos to the left.
+    id: 'sparta', lat: 37.066, lon: 22.43, reach: 13_000,
+    home: { lat: 37.0785, lon: 22.4265, height: 1_900, tilt: 61, heading: 330 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

@@ -662,6 +662,11 @@ OLYMPIA = City("olympia", 37.6400, 21.6280, first=-2999)
 # south, on the rest. The story begins with the village on the mound of Toumba.
 THESSALONIKI = City("thessaloniki", 40.6200, 22.9480, first=-1299)
 
+# In the fields south of the town, so that the acropolis, the sanctuaries by the Eurotas, the Menelaion, today's town and Amyclae's hill lie on the
+# finer ground, and Mystras 5 kilometres to the west, the gorges and forests of Taygetos up to its summit of 2,405 m, the palace of Ayios Vasileios in
+# the south and Sellasia in the north on the rest. The mountains need a step of 4 cm. The story begins with the lords of the Menelaion.
+SPARTA = City("sparta", 37.0660, 22.4300, first=-1999, low=50.0, base=200.0, step=0.04, fine=(400.0, -400.0))
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 # In the old city between Beijing Road and the Six Banyan pagoda, so that the walls, the king's tomb, Yuexiu Hill, Shamian and
