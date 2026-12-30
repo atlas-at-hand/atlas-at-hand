@@ -156,6 +156,14 @@ the Nile delta mostly those of Stanley and Warne (1998). Those of the Rhine delt
 are adapted from the palaeogeographic maps of the Atlas of the Holocene
 Netherlands, version 2.1, by P. Vos, M. van der Meulen, H. Weerts and J.
 Bazelmans, © Rijksdienst voor het Cultureel Erfgoed, TNO and Deltares, CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/), changed. The old courses of the
+Yellow River down to that of 1194 are traced by a script from "Yellow River
+watercourse changes en.svg" by Stevenliuyi and Esiymbro on Wikimedia Commons, CC
+BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), and changed: set on
+the ground, simplified, smoothed, cut at the shores and joined to other lines.
+Shores from 602 BCE to 1855 and two old lakes follow points read off the same map
+by eye. The shores of 4000 and 2500 BCE there follow points read off a map of
+Wang and others (2020), doi:10.5194/esurf-2020-21, CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), changed. Today's coast, lakes and
 rivers in them are from © OpenStreetMap contributors and stay under the ODbL 1.0
 (https://opendatacommons.org/licenses/odbl/1-0/).
