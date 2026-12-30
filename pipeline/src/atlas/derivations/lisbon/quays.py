@@ -16,13 +16,15 @@ WIDTH, PAVED, FOOT = 3.0, 18.0, -1.5
 
 def quays(geography: dict, water, ground, first: int = FIRST) -> tuple[list[dict], list[tuple]]:
     """Walls along the water in the land won since `first`, and the paved strips behind them with their years."""
+    fills = [(place.year(fill["year"]), place.area(fill["area"])) for fill in geography["fills"]]
+    return along([(year, area) for year, area in fills if year >= first], water, ground)
+
+
+def along(fills: list[tuple], water, ground) -> tuple[list[dict], list[tuple]]:
+    """The same for pieces of won land that are shapes already, each with its year."""
     walls, paved = [], []
     edge = water.boundary
-    for fill in geography["fills"]:
-        year = place.year(fill["year"])
-        if year < first:
-            continue
-        area = place.area(fill["area"])
+    for year, area in fills:
         land = area.difference(water)
         if land.is_empty:
             continue

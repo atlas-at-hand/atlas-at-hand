@@ -193,7 +193,15 @@ The ground of the other battles (`battlegrounds/`) is the project's own, CC BY-S
 4.0, drawn after the works that `content/battlefields/` names. Its relief is made
 from Copernicus WorldDEM-30, with the same notice as at Constantinople, changed.
 Its streams, coasts and some other shapes are from © OpenStreetMap contributors
-and stay under the ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/).
+and stay under the ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/). The
+burned ground, the shore and some rivers of Hiroshima in 1945 were traced by a
+script from a map in "The Effects of Atomic Bombs on Hiroshima and Nagasaki" of
+the United States Strategic Bombing Survey (1946), in the public domain, and
+changed: set on today's ground and simplified. The town, quays, trams, railway and
+burned ground of Nagasaki in 1945 were traced and changed in the same way from two
+maps of the United States government in the public domain: "Nagasaki Area (Urban)"
+of XX Bomber Command (1945) and the map of damage in "The Atomic Bombings of
+Hiroshima and Nagasaki" of the Manhattan Engineer District (1946).
 
 The ground of 15 battles (`battlefields/`) is adapted from the battle sites of
 World at War by Mats Larsson, https://github.com/matsakelarsson/world-at-war, CC
@@ -706,8 +714,10 @@ release) are derived from OpenStreetMap, under the Open Database License, and
 so are these. The heights of the ground come from the same Copernicus
 WorldDEM-30 as at Constantinople, with the same terms, changed, and the years
 and heights of houses built after 1975 from GHS-BUILT-S and GHS-BUILT-H R2023A
-(European Commission, Joint Research Centre, CC BY 4.0), changed. The texts,
-landmarks and outlines in `content/copenhagen/` are the atlas's own.
+(European Commission, Joint Research Centre, CC BY 4.0), changed. The area of the
+fire of 1728 was traced from Joachim Hassing's map of that year (Wikimedia
+Commons, public domain) and changed: set on the ground and simplified. The texts,
+landmarks and other outlines in `content/copenhagen/` are the atlas's own.
 
 The houses, streets, waters, walls and trees of Toledo (`toledo/` in a release)
 are derived from OpenStreetMap, under the Open Database License, and so are
@@ -1242,6 +1252,17 @@ changed, and the heights of the ground from the same Copernicus WorldDEM-30 as a
 Constantinople, with the same terms. The texts, landmarks and outlines in
 `content/shanghai/` are the atlas's own.
 
+The houses, streets, waters, walls and trees of Hong Kong (`hong_kong/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, release 2026-12-16.0, with the same data of OpenStreetMap and of
+Shi and others (2023) as at Hangzhou, under the Open Database License, and so are
+these. The shores of earlier years and some 3,000 houses that are gone come from
+OpenHistoricalMap (CC0), changed. The heights and years of many of today's houses
+come from GHS-BUILT-H and GHS-BUILT-S R2023A (European Commission, Joint Research
+Centre, CC BY 4.0), changed, and the heights of the ground from the same
+Copernicus WorldDEM-30 as at Constantinople, with the same terms, changed. The
+texts, landmarks and outlines in `content/hong_kong/` are the atlas's own.
+
 The houses, streets, waters, walls and trees of Warsaw (`warsaw/` in a release)
 are derived from OpenStreetMap, under the Open Database License, and so are
 these. The heights of the ground come from the terrain model NMT of Główny
@@ -1690,3 +1711,22 @@ Research Centre, CC BY 4.0), changed, and the heights of the ground from the sam
 Copernicus WorldDEM-30 as at Constantinople, with the same terms, changed. The
 texts, landmarks and outlines in `content/olympia/` are the atlas's own, under
 CC BY-SA 4.0.
+
+The houses, streets, waters and trees of Thessaloniki (`thessaloniki/` in a
+release) are derived from OpenStreetMap, under the Open Database License, and so
+are these. The heights of the ground come from the same Copernicus WorldDEM-30 as
+at Constantinople, with the same terms, and the years of many of today's houses
+from GHS-BUILT-S R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed. In `content/thessaloniki/`, the streets and the shore before 1917 are
+traced from plans in the public domain, by Antonio Vitali (1871) and Adolf Struck
+(1905). The course of the walls and the harbour that are gone follows Struck and
+the studies of Georgios Velenis, whose plans are not copied. The texts, landmarks
+and outlines are the atlas's own, under CC BY-SA 4.0.
+
+The houses, streets, water and trees of Dubrovnik (`dubrovnik/` in a release) are
+derived from OpenStreetMap under the Open Database License, and so are these. The
+heights of the ground come from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms, changed, and the years and heights of houses
+built after 1975 from GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission,
+Joint Research Centre, CC BY 4.0), changed. The texts, landmarks and outlines in
+`content/dubrovnik/` are the atlas's own, under CC BY-SA 4.0.
