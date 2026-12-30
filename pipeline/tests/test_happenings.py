@@ -104,6 +104,13 @@ def test_a_happening_comes_out_as_the_map_reads_it(tmp_path, monkeypatch):
     assert one["units"][0]["looks"] == "crowd"
 
 
+@pytest.mark.parametrize("kind, looks", [("ship", "ship"), ("aircraft", "air"), ("train", "rail")])
+def test_a_journey_has_ships_planes_and_trains(tmp_path, monkeypatch, kind, looks):
+    found, faults = made(tmp_path, monkeypatch, units=[{**EVENT["units"][0], "type": kind}])
+    assert not faults
+    assert happenings.written(found[0])["units"][0]["looks"] == looks
+
+
 def test_one_happening_written_twice_is_named(tmp_path, monkeypatch):
     [one] = made(tmp_path, monkeypatch)[0]
     assert "are they one?" in happenings.likely_doubles([one, one.model_copy(update={"id": "again"})])[0]
