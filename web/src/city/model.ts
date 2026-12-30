@@ -1319,6 +1319,22 @@ export type Shape =
   | { kind: 'gantries'; count: number; spacing: number; height: number }
   /** The stadium of 1989: straight red stands and a square tower at each corner up to `tower`. */
   | { kind: 'ferraris'; width: number; depth: number; height: number; tower: number }
+  /** Barcelona (barcelona.ts). The Sagrada Família in the steps in which it grew, each with what came before it, up to `height`. */
+  | { kind: 'sagrada'; width: number; depth: number; height: number; built: 'crypt' | 'apse' | 'nativity' | 'passion' | 'nave' | 'evangelists' | 'mary' | 'whole' }
+  /**
+   * A church of Catalan Gothic with `bays` between its buttresses. Its aisles reach the share `aisles` of the height of the nave, and with 1 it is one broad room.
+   * `bells` are towers with eight sides, at metres right and ahead of its middle. `spire` is the top of the openwork spire behind the front of the cathedral.
+   */
+  | {
+      kind: 'catalana'; width: number; depth: number; height: number; aisles?: number; bays?: number; bells?: { x: number; y: number; side: number; height: number }[];
+      spire?: number; front?: 'plain' | 'rose' | 'gothic';
+    }
+  /** Gaudí's Casa Milà, drawn from its outline, Casa Batlló, and the hall of columns and the gatehouses of the Park Güell. */
+  | { kind: 'gaudi'; form: 'mila' | 'batllo' | 'hall' | 'lodge'; width: number; depth: number; height: number }
+  /** Calatrava's white tower on Montjuïc, Foster's guyed tower on Collserola, and the hotel like a sail. */
+  | { kind: 'calatrava'; width: number; depth: number; height: number }
+  | { kind: 'collserola'; width: number; depth: number; height: number }
+  | { kind: 'vela'; width: number; depth: number; height: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';

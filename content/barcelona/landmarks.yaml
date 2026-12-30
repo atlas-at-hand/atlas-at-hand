@@ -1,0 +1,648 @@
+# The landmarks of Barcelona, with the recipe each one is drawn from (web/src/city/landmarks.ts and barcelona.ts know the shapes).
+# The keys are explained at the top of content/rome/landmarks.yaml. New here, in barcelona.ts: sagrada is Gaudí's church in the
+# steps in which it grew, catalana a church of Catalan Gothic, gaudi his houses and the Park Güell, calatrava and collserola the two
+# towers of 1992, and vela the hotel like a sail. Dates come from the articles that each entry names.
+
+# Before the Middle Ages
+- {id: laietani, name: Village of the Laietani, at: [41.41930, 2.16160], turn: 200, rank: 1, evidence: excavated,
+   shape: {kind: thatched, width: 6, depth: 10, height: 4.5},
+   phases: [[400 BCE, 200 BCE, whole]], built: "4th century BCE",
+   text: "People have lived on the Turó de la Rovira since the 4th century BCE, when it held a village of the Laietani, an Iberian people. The archaeologist Josep Colomines i Roca began to dig here in 1932. This house is a guess, and so is the end of the village.", wiki: "Turó_de_la_Rovira", also: ["Laietani"]}
+- {id: forum, name: Forum of Barcino, at: [41.38262, 2.17715], turn: 135, rank: 2, evidence: inferred,
+   shape: {kind: court, width: 48, depth: 62, height: 8, porch: 6, ground: paving, stone: true},
+   phases: [[5 BCE, 480, whole]], built: "soon after the founding of the town; its size and its end are estimates",
+   text: "The two main streets of the Roman town crossed at its forum, near today's Plaça de Sant Jaume. Council, courts and markets met here. Its exact plan is not known.", wiki: "ca:Bàrcino", also: ["ca:El_Gòtic"]}
+- {id: temple, name: Temple of Augustus, at: [41.38345, 2.17702], turn: 135, rank: 1, evidence: excavated,
+   shape: {kind: temple, width: 17.5, depth: 35, podium: 3, column: 9, front: 6, around: true, standing: 4},
+   phases: [[5 BCE, 480, whole], [1900, now, ruin]], built: "between about 15 BCE and the 1st century CE",
+   text: "The temple on the highest point of the Roman town. That it was dedicated to Augustus is a tradition and not proven. Four of its columns still stand in a courtyard of the Carrer del Paradís.", wiki: "Temple_of_Augustus,_Barcelona", also: ["ca:Temple_d'August_de_Barcelona"]}
+- {id: porta-praetoria, name: Porta Praetoria, at: [41.38432, 2.17548], turn: 315, rank: 3, evidence: standing,
+   shape: {kind: gate, width: 26, height: 12, tower: 8},
+   phases: [[8 BCE, 1300, whole]], built: "with the first wall, about 10 BCE",
+   text: "The gate of the Roman town towards the mountains. Carts used its middle passage and walkers the ones at the sides. Two of its towers and one side passage still stand at the Plaça Nova, built into later houses.", wiki: "ca:Bàrcino", also: ["ca:Muralla_romana_de_Barcelona"]}
+- {id: minicii, name: Baths of the Minicii, at: [41.38180, 2.17760], turn: 45, rank: 3, evidence: excavated,
+   shape: {kind: baths, width: 30, depth: 36, height: 10},
+   phases: [[125, 500, whole]], built: "125; its end is an estimate",
+   text: "Public baths that Lucius Minicius Natalis and his son gave to the town where they were born. The son won a chariot race at Olympia in the year 129. Remains lie under the Plaça de Sant Miquel.", wiki: "ca:Bàrcino", also: ["Barcino"]}
+- {id: necropolis, name: Roman burial road, at: [41.38432, 2.17255], turn: 135, rank: 3, evidence: excavated,
+   shape: {kind: urns, count: 26, spacing: 3.6, height: 1.2},
+   phases: [[90, 290, whole], [1957, now, whole]], built: "1st to 3rd century",
+   text: "Tombs of the 1st to the 3rd century along a road outside the walls. Builders found them in the 1950s on the ground of a former convent. They now lie in a garden below the level of the street.", wiki: "ca:Plaça_de_la_Vila_de_Madrid"}
+- {id: early-basilica, name: First cathedral, at: [41.38412, 2.17655], turn: 315, rank: 2, evidence: excavated,
+   shape: {kind: hall, width: 20, depth: 36, height: 11, apse: true},
+   phases: [[343, 985, whole]], built: "4th century",
+   text: "Christians built a church in the northern corner of the town in the 4th century, with a baptistery and a bishop's house beside it. The soldiers of al-Mansur destroyed it in the raid of 985. Its remains lie under the cathedral of today.", wiki: "ca:Catedral_de_Barcelona", also: ["Barcelona_Cathedral"]}
+
+# The Middle Ages
+- {id: cathedral, name: Cathedral, at: [41.38385, 2.17640], turn: 313, rank: 1, evidence: standing,
+   shape: {kind: catalana, width: 40, depth: 93, height: 28, aisles: 0.84, bays: 8, front: gothic, spire: 80, bells: [{x: 24, y: -14, side: 8, height: 53}, {x: -24, y: -14, side: 8, height: 53}]},
+   phases: [[1058, 1329, whole, {kind: church, width: 24, depth: 54, height: 16, facade: false}], [1329, 1417, whole, {kind: catalana, width: 40, depth: 60, height: 28, aisles: 0.84, bays: 5, bells: [{x: 24, y: 2, side: 8, height: 53}, {x: -24, y: 2, side: 8, height: 53}]}], [1417, 1890, whole, {kind: catalana, width: 40, depth: 93, height: 28, aisles: 0.84, bays: 8, bells: [{x: 24, y: -14, side: 8, height: 53}, {x: -24, y: -14, side: 8, height: 53}]}], [1890, 1912, whole, {kind: catalana, width: 40, depth: 93, height: 28, aisles: 0.84, bays: 8, front: gothic, bells: [{x: 24, y: -14, side: 8, height: 53}, {x: -24, y: -14, side: 8, height: 53}]}], [1912, now, whole]], built: "from 1298 to 1417, its cloister to 1448, its front from 1887 to 1890 and its spire from 1906 to 1912",
+   text: "The Cathedral of the Holy Cross and Saint Eulalia, begun on 1 May 1298 where a Romanesque church of 1058 had stood. Its front was a bare wall for more than four centuries. The banker Manuel Girona and his children paid for the front and the spire of today, after a drawing of 1408.", wiki: "Barcelona_Cathedral", also: ["ca:Catedral_de_Barcelona"]}
+- {id: palau-reial, name: Royal palace, osm: r7363116, turn: 51, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 19, wall: travertine, storey: 9, roof: tiles},
+   phases: [[1060, 1359, whole, {kind: outline, height: 12, wall: travertine, storey: 6, roof: tiles}], [1370, now, whole]], built: "11th century, the great hall from 1359",
+   text: "The palace of the counts of Barcelona, who were also kings of Aragon from the 12th century. King Peter the Ceremonious had its great hall, the Tinell, built from 1359 on. Later the Inquisition sat here. It is part of the museum of the city's history.", wiki: "ca:Palau_Reial_Major", also: ["ca:Saló_del_Tinell"]}
+- {id: santa-agata, name: Chapel of Santa Àgata, osm: w643162805, turn: 135, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: travertine, storey: 12, roof: tiles, towers: [{at: [6, -8], side: 5, height: 31, flat: true}]},
+   phases: [[1310, now, whole]], built: "from 1302; its end is an estimate",
+   text: "The chapel of the royal palace, built on the Roman wall for James II and Blanche of Naples. Its altar of 1465 is the work of Jaume Huguet.", wiki: "ca:Capella_de_Santa_Àgata"}
+- {id: palau-episcopal, name: Bishop's palace, osm: r2874766, turn: 137, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: plaster, storey: 5.5, roof: tiles},
+   phases: [[1176, now, whole]], built: "12th century, changed many times",
+   text: "The bishop bought this ground beside the Roman gate in 1078. A letter of the pope of 1176 speaks of the palace and its towers, which are those of the Roman wall.", wiki: "ca:Palau_Episcopal_de_Barcelona"}
+- {id: ardiaca, name: Archdeacon's house, osm: r7364282, turn: 49, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, storey: 5, roof: tiles},
+   phases: [[1200, now, whole]], built: "12th century, rebuilt from 1479 to about 1514",
+   text: "The archdeacons of the cathedral lived on two towers of the Roman wall. Lluís Desplà made the house a small palace with a doorway in the new style of Italy. It holds the archive of the city.", wiki: "ca:Casa_de_l'Ardiaca"}
+- {id: santa-maria-mar, name: Santa Maria del Mar, at: [41.38383, 2.18205], turn: 210, rank: 1, evidence: standing,
+   shape: {kind: catalana, width: 34, depth: 81, height: 33, aisles: 0.88, bays: 8, front: rose, bells: [{x: 12.5, y: 38, side: 7, height: 47}, {x: -12.5, y: 38, side: 7, height: 47}]},
+   phases: [[998, 1329, whole, {kind: church, width: 13, depth: 28, height: 10}], [1383, 1496, whole, {kind: catalana, width: 34, depth: 81, height: 33, aisles: 0.88, bays: 8, front: rose, bells: [{x: 12.5, y: 38, side: 7, height: 34}, {x: -12.5, y: 38, side: 7, height: 34}]}], [1496, 1902, whole, {kind: catalana, width: 34, depth: 81, height: 33, aisles: 0.88, bays: 8, front: rose, bells: [{x: 12.5, y: 38, side: 7, height: 47}, {x: -12.5, y: 38, side: 7, height: 40}]}], [1902, now, whole]], built: "from 1329 to 1383, its towers 1496 and 1902",
+   text: "The church of the sailors and merchants of the Ribera. The porters of the harbour carried its stones down from Montjuïc, and its people paid for it. In the earthquake of 1428 the rose window fell and killed about thirty. It was set on fire in July 1936.", wiki: "Santa_Maria_del_Mar,_Barcelona", also: ["ca:Santa_Maria_del_Mar"]}
+- {id: santa-maria-pi, name: Santa Maria del Pi, at: [41.38199, 2.17390], turn: 218, rank: 1, evidence: standing,
+   shape: {kind: catalana, width: 30, depth: 60, height: 27, aisles: 1, bays: 7, front: rose, bells: [{x: -17, y: 6, side: 12, height: 54}]},
+   phases: [[987, 1319, whole, {kind: church, width: 11, depth: 22, height: 9}], [1391, 1497, whole, {kind: catalana, width: 30, depth: 60, height: 27, aisles: 1, bays: 7, front: rose, bells: [{x: -17, y: 6, side: 12, height: 30}]}], [1497, now, whole]], built: "from 1319 to 1391, its bell tower from 1379 to 1497",
+   text: "Saint Mary of the Pine, one broad room under a single vault. A smaller church stood here in 987, outside the walls of the time. Its great rose window was lost in the fire of 1936 and made again.", wiki: "Santa_Maria_del_Pi,_Barcelona", also: ["ca:Santa_Maria_del_Pi"]}
+- {id: sant-pau-camp, name: Sant Pau del Camp, at: [41.37620, 2.16960], turn: 317, rank: 2, evidence: standing,
+   shape: {kind: church, width: 13, depth: 24, height: 9, transept: 22, dome: {diameter: 6, top: 15, along: 0.2}},
+   phases: [[911, 985, whole, {kind: church, width: 11, depth: 20, height: 8}], [1117, now, whole]], built: "before 911, rebuilt after 1096; its year is an estimate",
+   text: "Saint Paul in the Fields, a small monastery that stood among gardens outside the walls. A gravestone names Count Guifré, who died in 911. It was ruined in the raid of 985 and built again.", wiki: "Sant_Pau_del_Camp", also: ["ca:Sant_Pau_del_Camp"]}
+- {id: sant-pere, name: Sant Pere de les Puel·les, at: [41.38967, 2.17864], turn: 216, rank: 2, evidence: standing,
+   shape: {kind: church, width: 24, depth: 40, height: 14, tower: {x: 6, y: -6, side: 8, height: 25}},
+   phases: [[945, now, whole]], built: "consecrated in 945, changed many times",
+   text: "The church of a convent of nuns that Count Sunyer and Countess Riquilda founded. Their daughter Adelaida was its first abbess. The raid of 985 destroyed it, and Count Borrell II had it rebuilt. Houses grew around it before the wall reached it.", wiki: "Sant_Pere_de_les_Puelles", also: ["ca:Sant_Pere_de_les_Puel·les"]}
+- {id: santa-anna, name: Santa Anna, at: [41.38580, 2.17163], turn: 244, rank: 3, evidence: standing,
+   shape: {kind: church, width: 11, depth: 46, height: 12, transept: 26},
+   phases: [[1177, now, whole]], built: "from 1177, its nave longer from about 1300",
+   text: "The monastery of the knights and canons of the Holy Sepulchre, who came from Jerusalem in 1141. The church has the shape of a Greek cross with a longer nave.", wiki: "ca:Santa_Anna_de_Barcelona"}
+- {id: marcus, name: Chapel of Marcús, at: [41.38582, 2.18110], turn: 300, rank: 3, evidence: standing,
+   shape: {kind: church, width: 8, depth: 14, height: 8},
+   phases: [[1188, now, whole]], built: "from 1166 to 1188",
+   text: "Bernat Marcús, a rich townsman, gave ground on the road to France for a hostel, a hospital for the poor and a cemetery. Only the chapel is left.", wiki: "ca:Capella_d'en_Marcús"}
+- {id: sants-just, name: Sants Just i Pastor, at: [41.38267, 2.17809], turn: 234, rank: 2, evidence: standing,
+   shape: {kind: catalana, width: 24, depth: 46, height: 21, aisles: 1, bays: 5, front: rose, bells: [{x: -9, y: 22, side: 7, height: 37}]},
+   phases: [[1363, now, whole]], built: "from 1342; its bell tower from 1559 to 1572",
+   text: "A parish church of one broad room inside the Roman walls, on the spot of an older one. Two towers were planned, and only one was finished.", wiki: "ca:Església_dels_Sants_Just_i_Pastor"}
+- {id: santa-caterina-convent, name: Convent of Santa Caterina, at: [41.38610, 2.17850], turn: 219, rank: 2, evidence: excavated,
+   shape: {kind: catalana, width: 24, depth: 72, height: 24, aisles: 1, bays: 9, front: rose, bells: [{x: 14, y: -14, side: 7, height: 45}]},
+   phases: [[1268, 1837, whole]], built: "13th century; its year is an estimate",
+   text: "The first house of the Dominicans in the city, on ground they got from 1219 on. A crowd burned it in 1835, and it was pulled down. The market of Santa Caterina stands in its place, and parts of the foundations can be seen under it.", wiki: "ca:Convent_de_Santa_Caterina_(Barcelona)"}
+- {id: sant-francesc, name: Convent of Sant Francesc, at: [41.37763, 2.17857], turn: 300, rank: 2, evidence: inferred,
+   shape: {kind: catalana, width: 24, depth: 72, height: 22, aisles: 1, bays: 9, front: rose},
+   phases: [[1260, 1837, whole]], built: "from 1240; its year is an estimate",
+   text: "The first and largest house of the Franciscans in the city, by the sea at the foot of the Rambla. The friars were sent away in 1836 and it was pulled down in 1837. Nothing is left of it but one figure from a tomb.", wiki: "ca:Convent_de_Sant_Francesc_de_Barcelona"}
+- {id: carme, name: Convent of the Carme, at: [41.38255, 2.16905], turn: 145, rank: 2, evidence: inferred,
+   shape: {kind: catalana, width: 24, depth: 60, height: 22, aisles: 1, bays: 7, front: rose},
+   phases: [[1330, 1835, whole], [1835, 1874, ruin]], built: "between 1293 and 1381; its year is an estimate",
+   text: "The house of the Carmelites, burned in July 1835. The university used what was left from 1838 to 1872, and in 1874 it was pulled down for new streets. Its Gothic doorway now stands in Sant Adrià.", wiki: "ca:Convent_del_Carme_(Barcelona)"}
+- {id: jonqueres, name: Convent of Jonqueres, at: [41.38905, 2.17430], turn: 200, rank: 3, evidence: excavated,
+   shape: {kind: catalana, width: 16, depth: 40, height: 17, aisles: 1, bays: 5},
+   phases: [[1320, 1869, whole]], built: "from 1293; its year is an estimate",
+   text: "Nuns of noble families lived here from 1293. The city pulled the convent down in 1868 and 1869. Its church and cloister were carried stone by stone to the Eixample.", wiki: "ca:Monestir_de_Jonqueres", also: ["ca:Església_de_la_Concepció_(Barcelona)"]}
+- {id: agusti-vell, name: Convent of Sant Agustí, osm: r8656440, turn: 166, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 14, wall: travertine, storey: 5, roof: tiles},
+   phases: [[1400, now, whole]], built: "church from 1349, cloister in the 14th and 15th century; its year is an estimate",
+   text: "The friars of Saint Augustine settled in the Ribera in 1309. Much of the convent was ruined in the siege of 1714 and by the clearing for the Citadel, and soldiers moved into the rest. It is now a centre for the neighbourhood.", wiki: "ca:Convent_de_Sant_Agustí_Vell"}
+- {id: santa-clara, name: Convent of Santa Clara, at: [41.38600, 2.18640], turn: 230, rank: 3, evidence: inferred,
+   shape: {kind: catalana, width: 18, depth: 44, height: 17, aisles: 1, bays: 6, bells: [{x: 10, y: -10, side: 6, height: 28}]},
+   phases: [[1260, 1716, whole]], built: "from about 1233; its year and place are estimates",
+   text: "By tradition the first house of the Poor Clares in Spain and Portugal. The siege of 1714 left it badly damaged, and Philip V had it levelled for the Citadel. The nuns were given a part of the old royal palace.", wiki: "ca:Convent_de_Santa_Clara_de_Barcelona"}
+- {id: sant-cugat-rec, name: Sant Cugat del Rec, at: [41.38640, 2.18030], turn: 250, rank: 3, evidence: inferred,
+   shape: {kind: church, width: 13, depth: 28, height: 11},
+   phases: [[1023, 1936, whole]], built: "consecrated in 1023",
+   text: "A parish church beside the Rec, the canal that drove the mills. By tradition Saint Cucuphas was put to death here. It was burned in the summer of 1936, and its ruins were cleared away.", wiki: "ca:Sant_Cugat_del_Rec"}
+- {id: lloctinent, name: Viceroy's palace, osm: r3338150, turn: 133, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: travertine, storey: 6, roof: tiles},
+   phases: [[1557, now, whole]], built: "from 1549 to 1557",
+   text: "Built for the king's lieutenants in Catalonia, who found it too poor and lived elsewhere. For a long time it held the archive of the Crown of Aragon.", wiki: "ca:Palau_del_Lloctinent"}
+- {id: generalitat, name: Palace of the Generalitat, osm: r2874767, turn: 135, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 20, wall: travertine, storey: 6, roof: tiles, domes: [{at: [26, -26], diameter: 11, top: 34}]},
+   phases: [[1403, 1600, whole, {kind: outline, height: 15, wall: travertine, storey: 6, roof: tiles}], [1600, now, whole]], built: "a house bought in 1400, larger from 1416, its front designed in 1596; the year in which the front was ready is an estimate",
+   text: "The seat of the government of Catalonia. Its deputies bought a house here in 1400, in the quarter from which the Jews had been driven nine years before. It is one of the few medieval buildings in Europe still used by the institution that built it.", wiki: "Palace_of_the_Generalitat_of_Catalonia"}
+- {id: ajuntament, name: City Hall, osm: r4090997, turn: 315, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 21, wall: travertine, storey: 6.5, roof: tiles},
+   phases: [[1399, 1847, whole, {kind: outline, height: 15, wall: travertine, storey: 6.5, roof: tiles}], [1847, now, whole]], built: "Gothic front 1399, front on the square 1847",
+   text: "The Council of the Hundred governed the city from the 13th century to 1714 and met here in a Gothic hall. The front on the Plaça de Sant Jaume dates from 1847.", wiki: "ca:Casa_de_la_Ciutat_(Barcelona)"}
+- {id: sant-jaume-old, name: Old church of Sant Jaume, at: [41.38250, 2.17695], turn: 45, rank: 3, evidence: inferred,
+   shape: {kind: catalana, width: 15, depth: 34, height: 14, aisles: 1, bays: 5},
+   phases: [[1388, 1823, whole]], built: "mentioned in 985, made new in 1388",
+   text: "It stood where the Plaça de Sant Jaume is now, with a porch of arches under which the Council of the Hundred once met. It was pulled down in the 1820s to make the square.", wiki: "ca:Església_de_Sant_Jaume_(Barcelona)"}
+- {id: templars, name: Palace of the Templars, at: [41.38070, 2.17750], turn: 135, rank: 3, evidence: excavated,
+   shape: {kind: palace, width: 46, depth: 60, height: 14, courts: 1, wing: 12, colour: travertine, roof: tiles},
+   phases: [[1150, 1858, whole]], built: "from 1134; its year is an estimate",
+   text: "The house of the Knights Templar against the southern corner of the Roman wall. After their order was dissolved it became the smaller royal palace. The countess who owned it sold it for building in 1857, and people protested in vain. Its chapel still stands.", wiki: "ca:Palau_Reial_Menor"}
+- {id: llotja, name: Llotja, osm: r4081408, turn: 32, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 19, wall: travertine, storey: 6, roof: tiles},
+   phases: [[1357, 1397, whole, {kind: outline, height: 9, wall: travertine, storey: 6, roof: tiles}], [1397, 1802, whole, {kind: outline, height: 15, wall: travertine, storey: 12, roof: tiles}], [1802, now, whole]], built: "first porch 1352 to 1357, great hall 1384 to 1397, the shell around it 1774 to 1802",
+   text: "The exchange of the merchants, on the beach when it was new. Its Gothic hall is hidden inside a building of the 18th century. The stock exchange was here until 1994.", wiki: "ca:Llotja_de_Mar", also: ["Llotja_de_Barcelona"]}
+- {id: drassanes, name: Royal Shipyard, osm: r14531953, turn: 113, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, storey: 9, roof: {kind: gable, pitch: 24, colour: tiles}},
+   phases: [[1283, 1390, whole, {kind: sheds, width: 70, depth: 90, height: 9, count: 7}], [1390, now, whole]], built: "from the 13th century, rebuilt at the end of the 16th",
+   text: "The halls where the war galleys of the Crown of Aragon were built and kept. Digging in 2012 showed that the halls of today were built at the end of the 16th century on top of the older ones. They hold the maritime museum.", wiki: "Barcelona_Royal_Shipyard", also: ["ca:Drassanes_Reials_de_Barcelona"]}
+- {id: santa-creu, name: Hospital of the Holy Cross, at: [41.38115, 2.16995], turn: 146, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 74, depth: 78, height: 14, courts: 1, wing: 13, storey: 7, colour: travertine, roof: tiles},
+   phases: [[1415, now, whole]], built: "from 1401; its year is an estimate",
+   text: "In 1401 the city and the cathedral joined six small hospitals into this one. The sick of the city came here until the new Hospital de Sant Pau took over in the 20th century.", wiki: "Hospital_de_la_Santa_Creu", also: ["ca:Hospital_de_la_Santa_Creu_de_Barcelona"]}
+- {id: angels, name: Convent of the Àngels, at: [41.38265, 2.16710], turn: 60, rank: 3, evidence: standing,
+   shape: {kind: catalana, width: 20, depth: 40, height: 17, aisles: 1, bays: 5},
+   phases: [[1566, now, whole]], built: "founded in 1485, here from 1562 to 1566",
+   text: "Dominican nuns moved here from outside the walls, because their first convent was unsafe and stood in the way of the city's defence. It shows art today.", wiki: "ca:Convent_dels_Àngels"}
+- {id: pedralbes, name: Monastery of Pedralbes, at: [41.39570, 2.11220], turn: 226, rank: 1, evidence: standing,
+   shape: {kind: catalana, width: 26, depth: 62, height: 19, aisles: 1, bays: 7, front: rose, bells: [{x: 14, y: -8, side: 8, height: 38}]},
+   phases: [[1327, now, whole]], built: "founded in 1326, consecrated on 3 May 1327",
+   text: "Queen Elisenda de Montcada, the last wife of James II, founded this house of Poor Clares and lived beside it as a widow. Many of its nuns came from noble families. The last three left in 2025. It is a museum.", wiki: "Monastery_of_Pedralbes", also: ["ca:Monestir_de_Santa_Maria_de_Pedralbes"]}
+- {id: pedralbes-cloister, name: Cloister of Pedralbes, at: [41.39595, 2.11170], turn: 226, rank: 3, evidence: standing,
+   shape: {kind: court, width: 46, depth: 46, height: 10, porch: 6, ground: grass, stone: true},
+   phases: [[1345, now, whole]], built: "14th century; its year is an estimate",
+   text: "The cloister of the monastery, 40 metres long, with slender columns and three floors.", wiki: "Monastery_of_Pedralbes"}
+- {id: sant-cugat-valles, name: Monastery of Sant Cugat, at: [41.47370, 2.08460], turn: 270, rank: 2, evidence: standing,
+   shape: {kind: catalana, width: 28, depth: 56, height: 18, aisles: 0.7, bays: 6, front: rose, bells: [{x: 0, y: -14, side: 11, height: 28}, {x: -18, y: -4, side: 8, height: 38}]},
+   phases: [[850, 1190, whole, {kind: church, width: 14, depth: 30, height: 10}], [1337, now, whole]], built: "9th century, this church from the 12th to the 14th; its years are estimates",
+   text: "A Benedictine abbey on the ruins of a Roman fort beyond the hills. It owned land all over the county. The 144 capitals of its cloister are carved, and one of the sculptors, Arnau Cadell, signed his name.", wiki: "ca:Monestir_de_Sant_Cugat_del_Vallès"}
+- {id: bellvitge-chapel, name: Chapel of Bellvitge, at: [41.34743, 2.10972], turn: 84, rank: 3, evidence: standing,
+   shape: {kind: church, width: 9, depth: 19, height: 8},
+   phases: [[1279, now, whole]], built: "mentioned in 1279, rebuilt later",
+   text: "For centuries this chapel stood alone among the wet fields of the delta. Since the 1960s the towers of Bellvitge stand around it.", wiki: "ca:Mare_de_Déu_de_Bellvitge", also: ["Bellvitge"]}
+- {id: sant-marti-vell, name: Sant Martí de Provençals, at: [41.42082, 2.19704], turn: 203, rank: 3, evidence: standing,
+   shape: {kind: catalana, width: 14, depth: 24, height: 12, aisles: 1, bays: 4},
+   phases: [[1052, 1432, whole, {kind: church, width: 8, depth: 15, height: 7}], [1432, now, whole]], built: "a chapel in 1052, this church from 1432",
+   text: "The church of a village of farms on the plain. Later the village became one of the great factory towns around Barcelona.", wiki: "ca:Església_de_Sant_Martí_de_Provençals"}
+- {id: castell-port, name: Castle of Port, at: [41.35540, 2.15070], turn: 200, rank: 3, evidence: inferred,
+   shape: {kind: tower, side: 11, height: 14, stone: true},
+   phases: [[1020, 1550, whole], [1550, 1700, ruin]], built: "mentioned in 1020, work on it in 1460; its end is an estimate",
+   text: "A small castle on the southern foot of Montjuïc that watched the old anchorage and the roads of the delta. It lost its use and fell into ruin.", wiki: "ca:Castell_de_Port"}
+- {id: montjuic-tower, name: Watchtower of Montjuïc, at: [41.36334, 2.16617], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: tower, side: 7, height: 15, stone: true},
+   phases: [[1300, 1640, whole]], built: "in the Middle Ages; its year is an estimate",
+   text: "A lookout stood on the hill long before the castle and told the town of ships that came near. How it looked is a guess.", wiki: "ca:Castell_de_Montjuïc", also: ["Montjuïc_Castle"]}
+
+# The 16th to the 18th century
+- {id: portal-mar, name: Portal de Mar, at: [41.38150, 2.18390], turn: 135, rank: 2, evidence: inferred,
+   shape: {kind: arch, width: 20, depth: 8, height: 12, openings: 1},
+   phases: [[1544, 1834, whole], [1848, 1859, whole, {kind: arch, width: 30, depth: 9, height: 17, openings: 3}]], built: "1544, a new gate from 1844 to 1848",
+   text: "The gate from the Pla de Palau to the harbour, opened in 1544. The old gate was pulled down from 1834 on. A larger one took its place, and it went with the walls in 1859.", wiki: "ca:Portal_de_Mar"}
+- {id: porters, name: Customs house, osm: r6045318, turn: 32, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 17, wall: rose, storey: 5.5, roof: flat},
+   phases: [[1792, now, whole]], built: "from 1790 to 1792",
+   text: "The new customs house, after fire destroyed the old one in 1777. Later it was the seat of the civil governor, who stood for the state in the province.", wiki: "ca:Duana_de_Barcelona"}
+- {id: betlem, name: Betlem, at: [41.38308, 2.17118], turn: 150, rank: 2, evidence: standing,
+   shape: {kind: church, width: 30, depth: 52, height: 22, facade: true},
+   phases: [[1690, now, whole]], built: "from 1681; its year is an estimate",
+   text: "The church of the Jesuits on the Rambla, in place of one that burned in 1671. The king expelled the Jesuits from Spain in 1767. Fire destroyed its rich inside in 1936.", wiki: "ca:Església_de_Betlem"}
+- {id: felip-neri, name: Sant Felip Neri, at: [41.38325, 2.17475], turn: 39, rank: 2, evidence: standing,
+   shape: {kind: church, width: 22, depth: 36, height: 18, facade: true},
+   phases: [[1752, now, whole]], built: "from 1721 to 1752",
+   text: "On 30 January 1938 Italian bombs fell on this square. 42 people died, most of them children who had taken shelter in the church's cellar. The wall still shows the marks.", wiki: "ca:Església_de_Sant_Felip_Neri_de_Barcelona", also: ["ca:Plaça_de_Sant_Felip_Neri"]}
+- {id: merce, name: La Mercè, at: [41.37963, 2.17967], turn: 210, rank: 1, evidence: standing,
+   shape: {kind: church, width: 30, depth: 54, height: 20, facade: true, dome: {diameter: 13, top: 40, along: -0.22}},
+   phases: [[1267, 1765, whole, {kind: church, width: 14, depth: 38, height: 13}], [1775, 1888, whole, {kind: church, width: 30, depth: 54, height: 20, facade: true}], [1888, now, whole]], built: "from 1765 to 1775, in place of a church of 1267, its dome 1888",
+   text: "The church of Our Lady of Mercy, whom the city honours every September. The friars of this house raised money to buy back Christians held as slaves in Muslim countries. The dome and the figure on it are from 1888.", wiki: "La_Mercè", also: ["ca:Basílica_de_la_Mercè"]}
+- {id: agusti-nou, name: Sant Agustí Nou, at: [41.38016, 2.17208], turn: 326, rank: 3, evidence: standing,
+   shape: {kind: church, width: 36, depth: 66, height: 21, facade: true},
+   phases: [[1750, now, whole]], built: "from 1728, in use from 1750",
+   text: "The new church of the friars whose old convent had been cut up for the Citadel. Its front was never finished.", wiki: "ca:Església_de_Sant_Agustí_Nou"}
+- {id: citadel, name: Citadel, at: [41.38790, 2.18840], turn: 0, rank: 1, evidence: inferred,
+   shape: {kind: bastions, height: 9, rampart: 14, gorge: 70, parapet: 1.5,
+     trace: [[41.38547, 2.18789], [41.38757, 2.18517], [41.39011, 2.18691], [41.38960, 2.19070], [41.38678, 2.19131]],
+     faces: []},
+   phases: [[1719, 1869, whole]], built: "from 1716 to 1725, pulled down from 1868",
+   text: "A fortress with five bastions that Philip V had built to keep the conquered city under guard. About a thousand houses of the Ribera were pulled down for it, and their owners got nothing. People hated it as a prison. The city got the ground back in 1869.", wiki: "ca:Fortalesa_de_la_Ciutadella", also: ["ca:Parc_de_la_Ciutadella"]}
+- {id: parliament, name: Parliament of Catalonia, osm: r118402, turn: 148, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 15, wall: rose, storey: 6, roof: tiles},
+   phases: [[1748, now, whole]], built: "from 1716 to 1748",
+   text: "The arsenal of the Citadel, one of the few parts of the fortress that were kept. It became a royal residence, then a museum. The Parliament of Catalonia met here from 1932 to 1939 and has done so again since 1980.", earlier: [Arsenal, 1932], wiki: "ca:Palau_del_Parlament_de_Catalunya"}
+- {id: castell-montjuic, name: Montjuïc Castle, at: [41.36334, 2.16617], turn: 60, rank: 1, evidence: standing,
+   shape: {kind: palace, width: 88, depth: 92, height: 9, courts: 1, wing: 22, colour: travertine, roof: flat},
+   phases: [[1641, 1751, whole, {kind: fort, wall: 7, square: true, towers: [[41.36375, 2.16615, 14, 9], [41.36335, 2.16670, 14, 9], [41.36293, 2.16619, 14, 9], [41.36333, 2.16564, 14, 9]]}], [1753, now, whole]], built: "from 1640, rebuilt from 1751; its year is an estimate",
+   text: "A fort was thrown up here in 1640, and in January 1641 it turned back the army of Philip IV. In later years its guns were often aimed at the city, and prisoners were shot in its moat. Lluís Companys, president of Catalonia, was one of them, in 1940. The city has owned it since 2007.", wiki: "Montjuïc_Castle", also: ["Battle_of_Montjuïc_(1641)", "ca:Castell_de_Montjuïc"]}
+- {id: sant-miquel-port, name: Sant Miquel del Port, at: [41.38000, 2.18859], turn: 252, rank: 2, evidence: standing,
+   shape: {kind: church, width: 26, depth: 42, height: 17, facade: true},
+   phases: [[1755, 1863, whole, {kind: church, width: 26, depth: 28, height: 17, facade: true}], [1863, now, whole]], built: "from 1753, made longer in 1863",
+   text: "The church of the Barceloneta, the new quarter of straight streets for sailors and fishermen, blessed on 27 September 1755. The engineer Pedro Martín Cermeño drew it. The houses around it had to stay low for the sake of the guns.", wiki: "ca:Sant_Miquel_del_Port", also: ["ca:La_Barceloneta"]}
+- {id: virreina, name: La Virreina, osm: w132533806, turn: 60, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 19, wall: travertine, storey: 6, roof: tiles},
+   phases: [[1778, now, whole]], built: "from 1772 to 1778",
+   text: "Manuel d'Amat, who was viceroy of Peru from 1761 to 1776, had this palace built on the Rambla. It has the name of his wife, the virreina or vicereine. It shows exhibitions now.", wiki: "Virreina_Palace"}
+- {id: moja, name: Palau Moja, osm: r11259745, turn: 243, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: rose, storey: 6, roof: tiles},
+   phases: [[1789, now, whole]], built: "from 1774 to 1789",
+   text: "A sober palace on the Rambla. Francesc Pla, called el Vigatà, painted its great hall in 1791.", wiki: "ca:Palau_Moja"}
+- {id: teatre-principal, name: Teatre Principal, osm: r10667100, turn: 45, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 19, wall: plaster, storey: 6, roof: tiles},
+   phases: [[1603, 1787, whole, {kind: outline, height: 11, wall: plaster, storey: 5, roof: tiles}], [1788, now, whole]], built: "from 1596, rebuilt after a fire in 1787",
+   text: "The oldest theatre of the city. The king gave the Hospital of the Holy Cross the sole right to put on plays, and the money went to the sick.", wiki: "ca:Teatre_Principal_(Barcelona)"}
+- {id: caritat, name: House of Charity, osm: r2873579, turn: 143, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 18, wall: plaster, storey: 5, roof: tiles},
+   phases: [[1802, now, whole]], built: "founded in 1802, closed in 1957",
+   text: "Poor people and orphans were housed here from 1802 to 1957. It is a centre for contemporary culture now.", wiki: "Centre_de_Cultura_Contemporània_de_Barcelona", also: ["ca:Casa_de_la_Caritat_de_Barcelona"]}
+- {id: surgery, name: College of Surgery, osm: w37142823, turn: 53, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 13, wall: travertine, storey: 6, roof: tiles},
+   phases: [[1764, now, whole]], built: "founded in 1760; the year of the building is an estimate",
+   text: "Surgeons for the army and for the towns learned their trade here, on real bodies. The king founded the college in 1760 at the urging of Pere Virgili. The academy of medicine has the house now.", wiki: "ca:Reial_Col·legi_de_Cirurgia_de_Barcelona", also: ["ca:Reial_Acadèmia_de_Medicina_de_Catalunya"]}
+- {id: sarria-church, name: Sant Vicenç de Sarrià, at: [41.39955, 2.12130], turn: 157, rank: 3, evidence: standing,
+   shape: {kind: church, width: 24, depth: 44, height: 16, facade: true, tower: {x: -9, y: 17, side: 5.5, height: 30}},
+   phases: [[1147, 1781, whole, {kind: church, width: 11, depth: 26, height: 10}], [1789, now, whole]], built: "1147, 1370, and this one from 1781, blessed in 1789",
+   text: "The church of Sarrià, once a village on the slope. The first one was consecrated in 1147.", wiki: "ca:Església_de_Sant_Vicenç_de_Sarrià"}
+- {id: badalona-church, name: Santa Maria de Badalona, at: [41.45266, 2.24627], turn: 146, rank: 3, evidence: standing,
+   shape: {kind: church, width: 24, depth: 36, height: 16, facade: true, tower: {x: -9, y: 13, side: 5.5, height: 32}},
+   phases: [[1112, 1759, whole, {kind: church, width: 11, depth: 24, height: 10}], [1765, now, whole]], built: "consecrated in 1112, this one in the 18th century; its year is an estimate",
+   text: "It stands at the top of the old town of Badalona, probably where a temple of the Roman town of Baetulo was. The old church stood until 1759.", wiki: "ca:Santa_Maria_de_Badalona"}
+
+# The 19th century
+- {id: llobregat-light, name: Llobregat Lighthouse, at: [41.32507, 2.15225], turn: 200, rank: 2, evidence: standing,
+   shape: {kind: pinnacled, side: 8, height: 32},
+   phases: [[1852, now, whole]], built: "1852",
+   text: "It stood at the edge of the sea when it was lit in 1852. The harbour has grown around it since, and it is more than a kilometre from open water. A watchtower of 1566 stood near it.", wiki: "ca:Far_del_Llobregat"}
+- {id: bonaplata, name: Bonaplata factory, at: [41.38385, 2.16835], turn: 60, rank: 2, evidence: inferred,
+   shape: {kind: power, width: 26, depth: 48, height: 15, top: 26, chimneys: [[9, -28]]},
+   phases: [[1833, 1835, whole], [1835, 1838, ruin, {kind: block, width: 26, depth: 48, height: 10, style: brick}]], built: "1832 and 1833",
+   text: "The first factory in Spain to drive machines with steam. It gave work to 600 or 700 people. In the night of 4 to 5 August 1835 a crowd burned it, and several of its defenders were killed. Some of the crowd were workers who feared for their work.", wiki: "Bonaplata_Factory", also: ["ca:Fàbrica_Bonaplata,_Vilaregut,_Rull_i_Cia"]}
+- {id: torin, name: El Torín, at: [41.38260, 2.19180], turn: 0, rank: 2, evidence: inferred,
+   shape: {kind: amphitheatre, length: 84, width: 84, height: 13, arena: [48, 48], storeys: 2},
+   phases: [[1834, 1946, whole]], built: "opened in July 1834",
+   text: "The first permanent bullring of the city, at the Barceloneta. After a bad fight on 25 July 1835 the angry crowd marched to the Rambla, and that night convents were set on fire.", wiki: "ca:El_Torín"}
+- {id: vapor-vell, name: Vapor Vell, at: [41.37681, 2.13441], turn: 163, rank: 2, evidence: standing,
+   shape: {kind: power, width: 20, depth: 90, height: 16, top: 38, chimneys: [[14, 10]]},
+   phases: [[1846, 1986, whole], [1998, now, whole, {kind: block, width: 20, depth: 90, height: 16, style: brick, roof: hip}]], built: "1844 to 1846; the years of its rebuilding are estimates",
+   text: "The Old Steam, a cotton mill of Joan Güell in Sants. When it opened, 145 women, 49 girls, 38 men and 25 boys worked at its machines.", wiki: "ca:Vapor_Vell_(Sants)"}
+- {id: boqueria, name: La Boqueria, osm: r6288735, turn: 60, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 10, wall: glass, roof: lead},
+   phases: [[1840, 1914, whole, {kind: court, width: 62, depth: 84, height: 8, porch: 8, stone: true}], [1914, now, whole]], built: "from 1840, its iron roof 1914",
+   text: "The market on the Rambla. Butchers are mentioned near this gate of the old wall as early as 1217.", wiki: "La_Boqueria"}
+- {id: santa-caterina-market, name: Santa Caterina market, osm: w31957078, turn: 39, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: plaster, storey: 7, roof: tiles},
+   phases: [[1848, now, whole]], built: "1848, its new roof 2005",
+   text: "A market on the ground of the burned convent, opened on 15 August 1848. Enric Miralles and Benedetta Tagliabue gave it a waving roof in many colours, which is not drawn here. It opened again on 10 May 2005.", wiki: "ca:Mercat_de_Santa_Caterina"}
+- {id: liceu, name: Liceu opera house, osm: w10426929, turn: 60, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 24, wall: plaster, storey: 7, roof: flat},
+   phases: [[1847, 1861, whole], [1862, 1994, whole], [1994, 1999, ruin], [1999, now, whole]], built: "1847, rebuilt in 1862 and 1999",
+   text: "The members of a society paid for this opera house and owned its boxes. On 7 November 1893 an anarchist threw two bombs into the seats and killed about twenty people. It burned in 1861 and in 1994.", wiki: "Liceu", also: ["Liceu_bombing"]}
+- {id: placa-reial, name: Plaça Reial, at: [41.38010, 2.17535], turn: 45, rank: 1, evidence: standing,
+   shape: {kind: palace, width: 104, depth: 76, height: 20, courts: 1, wing: 10, storey: 4.6, colour: plaster, roof: flat},
+   phases: [[1859, now, whole]], built: "designed in 1848; its year is an estimate",
+   text: "A square with arcades on the ground of the convent of the Capuchins, which disappeared after 1835. The lamps are the first work the city gave to Antoni Gaudí, in 1878.", wiki: "Royal_Square_(Barcelona)", also: ["ca:Convent_de_Santa_Madrona"]}
+- {id: university, name: University, at: [41.38669, 2.16384], turn: 135, rank: 1, evidence: standing,
+   shape: {kind: palace, width: 130, depth: 82, height: 18, courts: 2, wing: 12, storey: 6, colour: travertine, roof: tiles},
+   phases: [[1872, now, whole]], built: "from 1863, in use from 1872; the first year is an estimate",
+   text: "Elies Rogent's building for the university, which had come back to the city after more than a century. Philip V had closed it after 1714 and moved it to Cervera.", wiki: "University_of_Barcelona", also: ["ca:Convent_del_Carme_(Barcelona)"]}
+- {id: seminari, name: Seminary, osm: r1691537, turn: 135, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 19, wall: travertine, storey: 6, roof: tiles},
+   phases: [[1882, now, whole]], built: "from 1878 to 1882; its years are estimates",
+   text: "The school for priests of the diocese, laid out as a cross in a block of the Eixample.", wiki: "ca:Seminari_Conciliar_de_Barcelona"}
+- {id: concepcio, name: La Concepció, at: [41.39480, 2.16755], turn: 315, rank: 3, evidence: standing,
+   shape: {kind: catalana, width: 20, depth: 44, height: 18, aisles: 1, bays: 5, front: rose, bells: [{x: -14, y: 6, side: 6, height: 36}]},
+   phases: [[1871, now, whole]], built: "here since 1871, its stones from the 14th century",
+   text: "The church of the convent of Jonqueres, taken down in the old town and put up again in the Eixample. It opened on 14 June 1871. Its bell tower comes from another church of the old town, Sant Miquel.", wiki: "ca:Església_de_la_Concepció_(Barcelona)"}
+- {id: born, name: Born market, osm: w136060835, turn: 135, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 14, wall: glass, roof: {kind: gable, pitch: 24, colour: tiles}},
+   phases: [[1878, now, whole]], built: "from 1874 to 1878",
+   text: "The first great iron hall of the city, and its wholesale market for fruit until 1971. When it was being rebuilt in 2002, streets and houses of the Ribera came to light that were pulled down after 1714. They can be seen inside.", wiki: "Mercat_del_Born", also: ["ca:Barri_de_la_Ribera"]}
+- {id: sant-antoni, name: Sant Antoni market, at: [41.37862, 2.16205], turn: 45, rank: 2, evidence: standing,
+   shape: {kind: domed, width: 98, depth: 98, height: 15, cross: true, porticos: 0, dome: {diameter: 22, top: 33, surface: lead}, colour: pink},
+   phases: [[1882, now, whole]], built: "from 1879 to 1882",
+   text: "An iron market in the shape of a cross that fills a whole block. It opened on 24 September 1882, outside the line of the old wall, and again on 23 May 2018 after long works.", wiki: "ca:Mercat_de_Sant_Antoni"}
+- {id: cascada, name: Cascade, at: [41.39013, 2.18653], turn: 225, rank: 2, evidence: standing,
+   shape: {kind: monument, width: 36, depth: 16, height: 16},
+   phases: [[1882, now, whole]], built: "finished in 1882",
+   text: "A fountain like a triumphal arch in the park that took the place of the Citadel. Josep Fontserè designed it, and the young Gaudí worked on its water.", wiki: "ca:Parc_de_la_Ciutadella"}
+- {id: umbracle, name: Umbracle, at: [41.38678, 2.18510], turn: 225, rank: 3, evidence: standing,
+   shape: {kind: shed, width: 58, depth: 33, height: 12, spans: 3, face: brick},
+   phases: [[1884, now, whole]], built: "designed in 1883",
+   text: "A house of wooden slats that gives shade to plants from the tropics.", wiki: "ca:Umbracle_(Barcelona)"}
+- {id: hivernacle, name: Hivernacle, at: [41.38766, 2.18393], turn: 225, rank: 3, evidence: standing,
+   shape: {kind: crystal, width: 58, depth: 26, height: 11},
+   phases: [[1887, now, whole]], built: "from 1883 to 1887",
+   text: "A greenhouse of iron and glass by Josep Amargós, ready for the exhibition of 1888.", wiki: "ca:Hivernacle_(Barcelona)"}
+- {id: tres-dragons, name: Castle of the Three Dragons, osm: w33570474, turn: 315, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 19, wall: brick, storey: 9, roof: flat, towers: [{at: [-20, 4], side: 9, height: 34, flat: true}, {at: [2, 22], side: 8, height: 27, flat: true}]},
+   phases: [[1888, now, whole]], built: "1887 and 1888",
+   text: "Lluís Domènech i Montaner built this brick castle as the café and restaurant of the exhibition of 1888.", wiki: "Castle_of_the_Three_Dragons", also: ["ca:Castell_dels_Tres_Dragons"]}
+- {id: industry-1888, name: Palace of Industry, at: [41.38740, 2.19080], turn: 285, rank: 2, evidence: inferred,
+   shape: {kind: shed, width: 260, depth: 90, height: 14, spans: 9, face: brick},
+   phases: [[1888, 1890, whole]], built: "for the exhibition of 1888; the year of its end is an estimate",
+   text: "The largest building of the exhibition, with 70,000 square metres of halls. Its shape here is simpler than it was.", wiki: "ca:Exposició_Universal_de_Barcelona"}
+- {id: belles-arts, name: Palace of Fine Arts, at: [41.38965, 2.18235], turn: 225, rank: 2, evidence: inferred,
+   shape: {kind: domed, width: 88, depth: 44, height: 18, porticos: 1, dome: {diameter: 14, top: 28, surface: lead}, corners: {diameter: 8, top: 30, surface: lead}, colour: ochre},
+   phases: [[1888, 1942, whole]], built: "1888",
+   text: "The queen regent opened the exhibition in its great hall on 20 May 1888. A bomb hit it in March 1938, and the city of the dictatorship pulled it down in 1942 and sold the iron.", wiki: "ca:Palau_de_les_Belles_Arts"}
+- {id: gran-hotel, name: Gran Hotel Internacional, at: [41.37830, 2.18070], turn: 130, rank: 2, evidence: inferred,
+   shape: {kind: block, width: 150, depth: 34, height: 20, style: plaster, roof: hip},
+   phases: [[1888, 1889, whole]], built: "1888",
+   text: "A hotel for 2,000 guests of the exhibition, on ground won from the sea. It was meant to stand for one season and was then taken down.", wiki: "ca:Exposició_Universal_de_Barcelona"}
+- {id: arc-triomf, name: Arc de Triomf, at: [41.39104, 2.18065], turn: 135, rank: 1, evidence: standing,
+   shape: {kind: arch, width: 28, depth: 11, height: 30, openings: 1},
+   phases: [[1888, now, whole]], built: "1888",
+   text: "The gate of the exhibition of 1888, of red brick, by Josep Vilaseca. It stands for no battle. The carving over the arch shows the city receiving its guests.", wiki: "Arc_de_Triomf"}
+- {id: colom, name: Columbus monument, at: [41.37580, 2.17777], turn: 135, rank: 1, evidence: standing,
+   shape: {kind: column, height: 60, diameter: 3.4},
+   phases: [[1888, now, whole]], built: "from 1882 to 1888",
+   text: "Columbus on an iron column at the foot of the Rambla, where the sea wall had stood. He reported to the king and queen in Barcelona in 1493. For millions in the Americas his voyages brought conquest and slavery, and the monument is argued about.", wiki: "Columbus_Monument,_Barcelona", also: ["ca:Monument_a_Colom"]}
+- {id: concepcio-market, name: Concepció market, osm: w176206668, turn: 45, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: glass, roof: {kind: gable, pitch: 24, colour: tiles}},
+   phases: [[1888, now, whole]], built: "1888; its year is an estimate",
+   text: "One of the iron markets with which the city fed its new blocks of the Eixample.", wiki: "ca:Mercat_de_la_Concepció", also: ["List_of_markets_in_Barcelona"]}
+- {id: sagrat-cor, name: Sagrat Cor, at: [41.42207, 2.11874], turn: 103, rank: 1, evidence: standing,
+   shape: {kind: domed, width: 40, depth: 40, height: 38, porticos: 0, dome: {diameter: 13, top: 74, surface: lead}, corners: {diameter: 8, top: 52, surface: lead}, colour: ochre},
+   phases: [[1911, 1935, whole, {kind: block, width: 44, depth: 40, height: 14, style: marble}], [1961, now, whole]], built: "from 1902 to 1961",
+   text: "The church of the Sacred Heart on the Tibidabo, 512 metres above the sea. Enric Sagnier began it and his son finished it. A figure of Christ stands on top.", wiki: "Temple_Expiatori_del_Sagrat_Cor", also: ["Tibidabo"]}
+- {id: poblenou-cemetery, name: Poblenou Cemetery, at: [41.39582, 2.20280], turn: 223, rank: 2, evidence: standing,
+   shape: {kind: palace, width: 170, depth: 300, height: 7, courts: 2, wing: 6, colour: plaster, roof: flat},
+   phases: [[1819, now, whole]], built: "1775, rebuilt from 1819",
+   text: "The first modern cemetery of the city, far outside the walls. Napoleon's soldiers destroyed it in 1813. Rows of niches for the many stand in front, and the tombs of rich families behind them.", wiki: "Poblenou_Cemetery", also: ["ca:Cementiri_del_Poblenou"]}
+- {id: clinic, name: Hospital Clínic, at: [41.38920, 2.15230], turn: 135, rank: 3, evidence: standing,
+   shape: {kind: palace, width: 220, depth: 110, height: 19, courts: 3, wing: 16, storey: 5, colour: plaster, roof: tiles},
+   phases: [[1906, now, whole]], built: "from 1888, opened on 23 December 1906",
+   text: "The teaching hospital of the university, on two blocks of the Eixample.", wiki: "ca:Hospital_Clínic_de_Barcelona"}
+- {id: model, name: Model Prison, osm: r9972410, turn: 135, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, storey: 4, roof: tiles, domes: [{at: [0, 0], diameter: 14, top: 22}]},
+   phases: [[1904, now, whole]], built: "from 1887 to 1904",
+   text: "Wings of single cells around a tower from which one guard could watch them all. In 1942 it held 6,464 prisoners. More than 1,600 were taken from it to be shot between 1939 and 1955. It closed in June 2017.", wiki: "ca:Presó_Model_de_Barcelona"}
+- {id: nord, name: Nord station, osm: w134894542, turn: 315, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 17, wall: travertine, storey: 6, roof: lead},
+   phases: [[1861, now, whole]], built: "1861, larger from 1910 to 1915",
+   text: "The station of the railway to Zaragoza. The last train left in 1972. Table tennis was played here at the Olympic Games of 1992, and buses leave from it now.", wiki: "ca:Estació_del_Nord_(Barcelona)"}
+- {id: franca, name: França station, osm: w306085430, turn: 225, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 20, wall: travertine, storey: 6, roof: lead},
+   phases: [[1854, 1924, whole, {kind: shed, width: 70, depth: 120, height: 12, spans: 2, face: stone}], [1929, now, whole]], built: "1854, this building 1929",
+   text: "Trains to Granollers and later to France left from here. The first railway in mainland Spain, to Mataró, had opened close by on 28 October 1848. The curved iron halls are from 1929.", wiki: "ca:Estació_de_França", also: ["Barcelona_França_railway_station"]}
+
+# Modernisme
+- {id: sagrada, name: Sagrada Família, at: [41.40357, 2.17434], turn: 135, rank: 1, evidence: standing,
+   shape: {kind: sagrada, width: 76, depth: 96, height: 172.5, built: whole},
+   phases: [[1883, 1893, whole, {kind: sagrada, width: 76, depth: 96, height: 5, built: crypt}], [1893, 1925, whole, {kind: sagrada, width: 76, depth: 96, height: 38, built: apse}], [1925, 1976, whole, {kind: sagrada, width: 76, depth: 96, height: 107, built: nativity}], [1976, 2000, whole, {kind: sagrada, width: 76, depth: 96, height: 112, built: passion}], [2000, 2019, whole, {kind: sagrada, width: 76, depth: 96, height: 112, built: nave}], [2019, 2021, whole, {kind: sagrada, width: 76, depth: 96, height: 135, built: evangelists}], [2021, 2026, whole, {kind: sagrada, width: 76, depth: 96, height: 138, built: mary}], [2026, now, whole]], built: "from 19 March 1882, not finished",
+   text: "Antoni Gaudí worked on this church from 1883 until a tram struck him in 1926. At that time less than a quarter of it stood. Visitors and gifts pay for the work. The cross on the central tower was set in February 2026, 172.5 metres up, and the front towards the sea is still to come. The steps in which it is drawn are simpler than the real ones.", wiki: "Sagrada_Família"}
+- {id: sagrada-school, name: School of the Sagrada Família, at: [41.40299, 2.17419], turn: 45, rank: 3, evidence: standing,
+   shape: {kind: hall, width: 12, depth: 22, height: 5, face: brick},
+   phases: [[1909, now, whole]], built: "1909",
+   text: "Gaudí built this small school with a waving roof for the children of the workers.", wiki: "Sagrada_Família"}
+- {id: vicens, name: Casa Vicens, osm: w132514125, turn: 158, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 16, wall: rose, storey: 4, roof: tiles},
+   phases: [[1885, now, whole]], built: "from 1883 to 1885",
+   text: "Gaudí's first large house, for the broker Manel Vicens, covered with green and white tiles. It stood in a garden in Gràcia, then a town of its own.", wiki: "Casa_Vicens"}
+- {id: guell-pavilions, name: Güell Pavilions, at: [41.38930, 2.11941], turn: 130, rank: 3, evidence: standing,
+   shape: {kind: gaudi, form: lodge, width: 14, depth: 14, height: 11},
+   phases: [[1887, now, whole]], built: "from 1884 to 1887",
+   text: "The gatehouse and stables of Eusebi Güell's country estate. An iron dragon guards the gate.", wiki: "Güell_Pavilions"}
+- {id: palau-guell, name: Palau Güell, osm: w166565579, turn: 37, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 20, wall: travertine, storey: 5, roof: flat, domes: [{at: [0, 0], diameter: 5, top: 32}]},
+   phases: [[1888, now, whole]], built: "from 1886 to 1888",
+   text: "The town house of the manufacturer Eusebi Güell, Gaudí's great patron. The chimneys on its roof are covered with bits of tile.", wiki: "Palau_Güell"}
+- {id: teresianes, name: Teresian College, at: [41.39975, 2.13325], turn: 60, rank: 3, evidence: standing,
+   shape: {kind: block, width: 58, depth: 18, height: 19, style: brick},
+   phases: [[1889, now, whole]], built: "1888 and 1889",
+   text: "A plain school of brick and rubble that Gaudí built for an order of nuns with little money.", wiki: "ca:Col·legi_de_les_Teresianes_(Barcelona)"}
+- {id: calvet, name: Casa Calvet, osm: w614574610, turn: 135, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: travertine, storey: 4, roof: flat},
+   phases: [[1900, now, whole]], built: "from 1898 to 1900",
+   text: "Gaudí's most ordinary house, for a textile manufacturer, squeezed in between its neighbours.", wiki: "Casa_Calvet"}
+- {id: bellesguard, name: Bellesguard, at: [41.40955, 2.12686], turn: 145, rank: 2, evidence: standing,
+   shape: {kind: campanile, side: 15, height: 18, top: 33, spire: pyramid, stone: true},
+   phases: [[1410, 1700, whole, {kind: tower, side: 16, height: 14, stone: true}], [1909, now, whole]], built: "from 1900 to 1909, on the ground of a castle of the 15th century",
+   text: "King Martin the Humane had a country house here, with a wide view over the town. Gaudí built this one like a small castle in memory of it. The end of the old house is an estimate.", wiki: "ca:Torre_Bellesguard"}
+- {id: batllo, name: Casa Batlló, at: [41.39162, 2.16487], turn: 45, rank: 1, evidence: standing,
+   shape: {kind: gaudi, form: batllo, width: 14.5, depth: 30, height: 32},
+   phases: [[1877, 1904, whole, {kind: block, width: 14.5, depth: 30, height: 22, style: plaster}], [1906, now, whole]], built: "1877, made new from 1904 to 1906",
+   text: "Gaudí gave an ordinary house a front like bones and scales. Many see a dragon in the roof and Saint George's lance in the small tower.", wiki: "Casa_Batlló"}
+- {id: amatller, name: Casa Amatller, osm: r9427552, turn: 45, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 26, wall: rose, storey: 4, roof: flat},
+   phases: [[1875, 1898, whole, {kind: outline, height: 21, wall: plaster, storey: 4.5, roof: flat}], [1900, now, whole]], built: "1875, made new from 1898 to 1900",
+   text: "The house of a chocolate maker. Josep Puig i Cadafalch gave it a stepped gable like those of Flanders.", wiki: "Casa_Amatller"}
+- {id: lleo-morera, name: Casa Lleó Morera, osm: w679019157, turn: 45, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 24, wall: marble, storey: 4, roof: flat},
+   phases: [[1864, 1902, whole, {kind: outline, height: 20, wall: plaster, storey: 4.5, roof: flat}], [1905, now, whole]], built: "1864, made new from 1902 to 1905",
+   text: "Lluís Domènech i Montaner's house beside two others by his rivals. People call the row the block of discord.", wiki: "Casa_Lleó_Morera"}
+- {id: mila, name: Casa Milà, osm: r8974896, turn: 45, rank: 1, evidence: standing,
+   shape: {kind: gaudi, form: mila, width: 35, depth: 58, height: 26},
+   phases: [[1912, now, whole]], built: "from 1906 to 1912",
+   text: "Gaudí's last house for people to live in. Its stone front has no straight wall, and iron frames carry the floors. People mocked it as la Pedrera, the quarry.", wiki: "La_Pedrera,_Barcelona"}
+- {id: marti, name: Els Quatre Gats, osm: w214448203, turn: 329, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: brick, storey: 4, roof: flat},
+   phases: [[1896, now, whole]], built: "1896",
+   text: "Casa Martí, by Josep Puig i Cadafalch. Painters and writers met in the beer hall on its ground floor from 1897 to 1903, the young Picasso among them.", wiki: "Casa_Martí"}
+- {id: punxes, name: Casa de les Punxes, osm: w1288798874, turn: 162, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 24, wall: brick, storey: 4, roof: tiles, towers: [{at: [-22, 2], side: 7, height: 34}, {at: [4, 13], side: 7, height: 34}, {at: [22, 8], side: 7, height: 34}, {at: [20, -9], side: 7, height: 34}]},
+   phases: [[1905, now, whole]], built: "1905",
+   text: "The House of Spikes, three houses for three sisters under one coat of brick, with pointed towers at the corners.", wiki: "Casa_de_les_Punxes"}
+- {id: quadras, name: Palau del Baró de Quadras, osm: w646004637, turn: 141, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 21, wall: marble, storey: 4, roof: tiles},
+   phases: [[1906, now, whole]], built: "from 1903 to 1906",
+   text: "A small palace by Josep Puig i Cadafalch on the Diagonal.", wiki: "ca:Palau_del_Baró_de_Quadras"}
+- {id: macaya, name: Palau Macaya, osm: w242760877, turn: 225, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: marble, storey: 5, roof: tiles},
+   phases: [[1901, now, whole]], built: "from 1899 to 1901",
+   text: "A white house with carved windows by Josep Puig i Cadafalch.", wiki: "ca:Palau_Macaya"}
+- {id: musica, name: Palau de la Música Catalana, osm: w377216661, turn: 138, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 22, wall: brick, storey: 5, roof: flat},
+   phases: [[1908, now, whole]], built: "from 1905 to 1908",
+   text: "A choir, the Orfeó Català, paid for this concert hall with help from many people of the city. Lluís Domènech i Montaner gave it walls of glass and a great skylight of coloured glass.", wiki: "Palau_de_la_Música_Catalana"}
+- {id: sant-pau, name: Hospital de Sant Pau, at: [41.41265, 2.17555], turn: 225, rank: 1, evidence: standing,
+   shape: {kind: domed, width: 86, depth: 34, height: 18, porticos: 0, dome: {diameter: 10, top: 34, surface: lead}, tower: {at: [0, 12], side: 7, top: 62}, colour: pink},
+   phases: [[1910, now, whole]], built: "from 1902, in use from 1916 to 2009; the year of this part is an estimate",
+   text: "A hospital like a garden town by Lluís Domènech i Montaner. The sick lay in separate houses among trees, joined by tunnels. The banker Pau Gil left the money for it. It took over from the old Hospital of the Holy Cross.", wiki: "Hospital_de_Sant_Pau", also: ["ca:Hospital_de_la_Santa_Creu_i_Sant_Pau"]}
+- {id: park-guell, name: Park Güell, at: [41.41391, 2.15259], turn: 200, rank: 1, evidence: standing,
+   shape: {kind: gaudi, form: hall, width: 44, depth: 42, height: 8},
+   phases: [[1914, now, whole]], built: "from 1900 to 1914",
+   text: "Eusebi Güell wanted a garden suburb with sixty houses here. Almost nobody bought a plot, and the city made it a public park. This hall of columns was meant as its market, and children play on its roof.", wiki: "Park_Güell"}
+- {id: park-guell-lodge, name: Gatehouse of Park Güell, at: [41.41335, 2.15305], turn: 170, rank: 3, evidence: standing,
+   shape: {kind: gaudi, form: lodge, width: 12, depth: 16, height: 29},
+   phases: [[1903, now, whole]], built: "from 1901 to 1903; its years are estimates",
+   text: "One of two houses at the gate of the park, with a tower in blue and white.", wiki: "Park_Güell"}
+- {id: monumental, name: La Monumental, at: [41.40009, 2.18122], turn: 45, rank: 2, evidence: standing,
+   shape: {kind: amphitheatre, length: 101, width: 101, height: 17, arena: [54, 54], storeys: 2},
+   phases: [[1914, now, whole]], built: "1914, larger in 1916",
+   text: "The last bullring in use in Catalonia. The Beatles played here on 3 July 1965. The Catalan parliament banned bullfights in 2010, and the last one took place in September 2011.", wiki: "La_Monumental", also: ["ca:La_Monumental"]}
+- {id: arenas, name: Las Arenas, at: [41.37630, 2.14930], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: amphitheatre, length: 100, width: 100, height: 20, arena: [50, 50], storeys: 3},
+   phases: [[1900, 2004, whole], [2011, now, whole, {kind: rotunda, diameter: 100, height: 24, dome: 5, surface: brick}]], built: "1900, shops since 2011; the years of the rebuilding are estimates",
+   text: "A bullring at the Plaça d'Espanya. Its round wall of red brick was kept, and shops fill the inside now.", wiki: "Plaça_d'Espanya,_Barcelona"}
+- {id: casaramona, name: CaixaForum, osm: w217475661, turn: 45, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 13, wall: brick, storey: 5, roof: flat, towers: [{at: [-14, 26], side: 5, height: 32, flat: true}, {at: [18, -8], side: 5, height: 28, flat: true}]},
+   phases: [[1913, now, whole]], built: "from 1911 to 1913; its years are estimates",
+   text: "A cotton mill by Josep Puig i Cadafalch that made blankets and towels. The police kept horses in it for a long time. It has shown art since 2002.", earlier: [Casaramona factory, 2002], wiki: "ca:Fàbrica_Casaramona", also: ["CaixaForum_Barcelona"]}
+- {id: fabra, name: Fabra Observatory, at: [41.41843, 2.12409], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: domed, width: 32, depth: 16, height: 10, porticos: 0, dome: {diameter: 10, top: 18, surface: lead}, colour: ochre},
+   phases: [[1904, now, whole]], built: "1904",
+   text: "From here Josep Comas i Solà found comets and asteroids. The manufacturer Camil Fabra left the money for it.", wiki: "Fabra_Observatory", also: ["ca:Observatori_Fabra"]}
+- {id: damm, name: Damm brewery, osm: w220240437, turn: 45, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: brick, storey: 5, roof: tiles},
+   phases: [[1905, now, whole]], built: "1905; its year is an estimate",
+   text: "A brewery on a whole block. Beer is no longer made here, and concerts are held in its yard.", wiki: "ca:Fàbrica_Damm"}
+- {id: water-tower, name: Water tower of the Besòs, at: [41.40579, 2.21230], turn: 54, rank: 3, evidence: standing,
+   shape: {kind: campanile, side: 9, height: 56, top: 63, spire: flat},
+   phases: [[1882, now, whole]], built: "from 1880, opened on 21 June 1882",
+   text: "A tower of brick by Pere Falqués, 63 metres high, that held water for the city and for the factories of Poblenou. When it opened, its first tank stood 51 metres up.", wiki: "ca:Torre_de_les_Aigües_del_Besòs"}
+- {id: fabra-coats, name: Fabra i Coats, osm: w115312476, turn: 7, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 17, wall: brick, storey: 4.5, roof: tiles},
+   phases: [[1880, now, whole]], built: "19th and early 20th century; its year is an estimate",
+   text: "A thread mill in Sant Andreu. Its first part was ready in 1856.", wiki: "ca:Fabra_i_Coats"}
+
+# 1929 and the 20th century
+- {id: palau-nacional, name: Palau Nacional, at: [41.36827, 2.15368], turn: 333, rank: 1, evidence: standing,
+   shape: {kind: domed, width: 146, depth: 130, height: 26, porticos: 1, dome: {diameter: 32, top: 68, surface: lead}, corners: {diameter: 13, top: 46, surface: lead}, colour: ochre},
+   phases: [[1929, now, whole]], built: "from 1926 to 1929",
+   text: "The main palace of the exhibition of 1929, whose first stone was laid on 30 June 1926. The national museum of Catalan art fills it.", wiki: "Palau_Nacional"}
+- {id: venetian, name: Venetian Towers, at: [41.37397, 2.14962], turn: 333, rank: 2, evidence: standing,
+   shape: {kind: campanile, side: 7.2, height: 39, top: 47, spire: pyramid},
+   phases: [[1929, now, whole]], built: "from 1927 to 1929",
+   text: "Two towers of brick like the bell tower of Saint Mark's in Venice, at the gate of the exhibition of 1929.", wiki: "Venetian_Towers"}
+- {id: venetian-east, name: Venetian Tower, at: [41.37410, 2.14997], turn: 333, rank: 3, evidence: standing,
+   shape: {kind: campanile, side: 7.2, height: 39, top: 47, spire: pyramid},
+   phases: [[1929, now, whole]], built: "from 1927 to 1929",
+   text: "The eastern one of the pair. It once held sirens for emergencies.", wiki: "Venetian_Towers"}
+- {id: magic-fountain, name: Magic Fountain, at: [41.37116, 2.15174], turn: 333, rank: 2, evidence: standing,
+   shape: {kind: basin, width: 50, depth: 46, height: 1.5},
+   phases: [[1929, now, whole]], built: "1929",
+   text: "Carles Buïgas made water, light and colour move together. The first show was on 19 May 1929, the day before the exhibition opened.", wiki: "Magic_Fountain_of_Montjuïc"}
+- {id: mies, name: Barcelona Pavilion, at: [41.37055, 2.14996], turn: 63, rank: 2, evidence: standing,
+   shape: {kind: hondo, width: 25, depth: 14, height: 4.2, eaves: 3.2, roofs: 1, wall: white, roof: copper},
+   phases: [[1929, 1930, whole, {kind: block, width: 25, depth: 14, height: 3.6, style: glass}], [1986, now, whole, {kind: block, width: 25, depth: 14, height: 3.6, style: glass}]], built: "1929, built again by 1986",
+   text: "Germany's pavilion of 1929, by Ludwig Mies van der Rohe and Lilly Reich. It was taken down after a few months. Architects missed it so much that it was built again from 1983 to 1986 on the same spot.", wiki: "Barcelona_Pavilion"}
+- {id: poble-espanyol, name: Poble Espanyol, at: [41.36870, 2.14790], turn: 62, rank: 2, evidence: standing,
+   shape: {kind: gate, width: 24, height: 12, tower: 9},
+   phases: [[1929, now, whole]], built: "1929",
+   text: "A made-up village for the exhibition of 1929, with 117 houses copied from all over Spain.", wiki: "Poble_Espanyol"}
+- {id: teatre-grec, name: Teatre Grec, at: [41.36951, 2.15965], turn: 357, rank: 3, evidence: standing,
+   shape: {kind: cavea, diameter: 60, height: 12, orchestra: 20},
+   phases: [[1929, now, whole]], built: "1929",
+   text: "A theatre after the Greek ones, in an old quarry of Montjuïc. The summer festival of the city has its name.", wiki: "ca:Teatre_Grec", also: ["Festival_Grec_de_Barcelona"]}
+- {id: stadium, name: Olympic Stadium, at: [41.36477, 2.15567], turn: 91, rank: 1, evidence: standing,
+   shape: {kind: stadium, length: 270, width: 186, height: 20, field: [176, 92], roof: true},
+   phases: [[1929, 1986, whole, {kind: stadium, length: 270, width: 186, height: 15, field: [176, 92]}], [1989, now, whole]], built: "1927 to 1929, made new inside until 1989",
+   text: "Built for the exhibition of 1929 and in the hope of Olympic Games. In 1936 a People's Olympiad, against the games in Hitler's Berlin, was to open here, but the civil war began the same week. The games came in 1992.", wiki: "Estadi_Olímpic_Lluís_Companys"}
+- {id: cable-sebastia, name: Sant Sebastià cable car tower, at: [41.37300, 2.18890], turn: 100, rank: 2, evidence: standing,
+   shape: {kind: lattice, side: 16, height: 78},
+   phases: [[1931, now, whole]], built: "1931",
+   text: "The seaward end of the cable car over the harbour, which opened in 1931.", wiki: "Port_Vell_Aerial_Tramway"}
+- {id: cable-jaume, name: Jaume I cable car tower, at: [41.37250, 2.18060], turn: 100, rank: 2, evidence: standing,
+   shape: {kind: lattice, side: 20, height: 107},
+   phases: [[1931, now, whole]], built: "1931",
+   text: "The middle tower of the cable car, 107 metres high.", wiki: "ca:Torre_de_Jaume_I", also: ["Port_Vell_Aerial_Tramway"]}
+- {id: pedralbes-palace, name: Royal Palace of Pedralbes, osm: w642721562, turn: 151, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 16, wall: rose, storey: 5.5, roof: tiles},
+   phases: [[1924, now, whole]], built: "from 1921 to 1924",
+   text: "A palace for King Alfonso XIII when he came to the city. He left Spain in 1931, and the city got it.", wiki: "ca:Palau_Reial_de_Pedralbes"}
+- {id: casa-bloc, name: Casa Bloc, osm: r7432188, turn: 86, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 22, wall: concrete, roof: flat},
+   phases: [[1939, now, whole]], built: "from 1933, almost finished in 1936; the year in which people moved in is an estimate",
+   text: "Flats for workers, planned in 1932 by Josep Lluís Sert, Josep Torres Clavé and Joan Baptista Subirana. The war stopped the work when it was almost done. After it, soldiers' families and widows and orphans of the war moved in instead of the workers.", wiki: "ca:Casa_Bloc"}
+- {id: battery, name: Anti-aircraft battery, at: [41.41940, 2.16175], turn: 51, rank: 2, evidence: standing,
+   shape: {kind: drum, diameter: 14, height: 2, base: 1, top: trees},
+   phases: [[1938, now, whole]], built: "during the civil war; the year is an estimate",
+   text: "Guns of the Republic stood here against the bombers of 1937 and 1938. After the war people without homes lived in the empty rooms, and a shanty town grew around them. It lasted into the 1990s.", wiki: "Turó_de_la_Rovira"}
+- {id: les-corts, name: Camp de Les Corts, at: [41.38430, 2.13370], turn: 130, rank: 2, evidence: inferred,
+   shape: {kind: stadium, length: 160, width: 120, height: 14, field: [101, 62]},
+   phases: [[1922, 1966, whole]], built: "1922",
+   text: "The ground of FC Barcelona until 1957. In 1925 the crowd whistled at the Spanish anthem, and the dictator Primo de Rivera closed it for months.", wiki: "Camp_de_Les_Corts"}
+- {id: sarria-stadium, name: Sarrià Stadium, at: [41.39300, 2.13370], turn: 45, rank: 3, evidence: inferred,
+   shape: {kind: stadium, length: 160, width: 128, height: 18, field: [103, 70]},
+   phases: [[1923, 1997, whole]], built: "1923",
+   text: "The ground of the club Espanyol. Italy beat Brazil here 3 to 2 at the World Cup of 1982.", wiki: "Sarrià_Stadium"}
+- {id: camp-nou, name: Camp Nou, at: [41.38089, 2.12281], turn: 68, rank: 1, evidence: standing,
+   shape: {kind: stadium, length: 225, width: 190, height: 44, field: [105, 68]},
+   phases: [[1957, now, whole]], built: "1957",
+   text: "The stadium of FC Barcelona, opened on 24 September 1957. It is the largest in Europe by its seats. Work to make it larger still began in June 2023, and games came back in November 2025.", wiki: "Camp_Nou", also: ["ca:Camp_Nou"]}
+- {id: seat, name: SEAT factory, at: [41.34150, 2.13550], turn: 135, rank: 2, evidence: inferred,
+   shape: {kind: shed, width: 420, depth: 260, height: 12, spans: 14, face: brick},
+   phases: [[1953, 1996, whole]], built: "1953; its size, place and end are estimates",
+   text: "Spain's first large car factory, in the free zone behind the port. Tens of thousands came from the south of Spain to work here and lived in new estates around the city. From 1957 it made the small SEAT 600.", wiki: "SEAT", also: ["ca:SEAT_600"]}
+- {id: edifici-colon, name: Edifici Colon, at: [41.37600, 2.17530], turn: 60, rank: 2, evidence: standing,
+   shape: {kind: block, width: 24, depth: 34, height: 110, style: concrete},
+   phases: [[1970, now, whole]], built: "1970",
+   text: "The first tower of the city over a hundred metres high.", wiki: "Edificio_Colón", also: ["ca:Edifici_Colon"]}
+- {id: walden, name: Walden 7, at: [41.38080, 2.06720], turn: 30, rank: 2, evidence: standing,
+   shape: {kind: block, width: 80, depth: 70, height: 50, style: brick},
+   phases: [[1975, now, whole]], built: "1975",
+   text: "A block of 446 flats like a red fortress in Sant Just Desvern, by Ricardo Bofill.", wiki: "Walden_7"}
+- {id: fundacio-miro, name: Fundació Joan Miró, osm: r3347844, turn: 319, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 9, wall: marble, storey: 9, roof: flat},
+   phases: [[1975, now, whole]], built: "opened on 10 June 1975",
+   text: "A white museum on Montjuïc by Josep Lluís Sert, a friend of the painter Joan Miró, who gave his work to it.", wiki: "Fundació_Joan_Miró"}
+- {id: sant-adria-power, name: Three Chimneys, at: [41.42683, 2.23530], turn: 317, rank: 1, evidence: standing,
+   shape: {kind: power, width: 170, depth: 60, height: 60, top: 200, chimneys: [[-52, 0], [0, 0], [52, 0]]},
+   phases: [[1976, now, whole]], built: "from 1971 to 1976; the height of the halls is an estimate",
+   text: "A power station on the beach of Sant Adrià. It closed in 2011. The people of the town voted in 2008 to keep its three chimneys, 200 metres high.", wiki: "ca:Central_tèrmica_de_Sant_Adrià_de_Besòs"}
+- {id: sants, name: Sants station, osm: w134565983, turn: 51, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 12, wall: concrete, roof: flat},
+   phases: [[1979, now, whole]], built: "1979",
+   text: "The main station of the city since the railways were put underground. Fast trains from Madrid have come here since 2008.", wiki: "Barcelona_Sants_railway_station", also: ["ca:Estació_de_Barcelona-Sants"]}
+
+# 1992 and after
+- {id: sant-jordi, name: Palau Sant Jordi, at: [41.36322, 2.15256], turn: 91, rank: 1, evidence: standing,
+   shape: {kind: domed, width: 196, depth: 110, height: 15, porticos: 0, dome: {diameter: 96, top: 45, surface: lead}, colour: ochre},
+   phases: [[1990, now, whole]], built: "from 1985 to 1990",
+   text: "A sports hall for the games of 1992 by Arata Isozaki, beside the stadium on Montjuïc.", wiki: "Palau_Sant_Jordi"}
+- {id: calatrava, name: Montjuïc tower, at: [41.36428, 2.15061], turn: 12, rank: 1, evidence: standing,
+   shape: {kind: calatrava, width: 33, depth: 33, height: 136},
+   phases: [[1992, now, whole]], built: "from 1989 to 1992",
+   text: "Santiago Calatrava's white tower sent out the pictures of the Olympic Games of 1992.", wiki: "Montjuïc_Communications_Tower"}
+- {id: collserola, name: Collserola tower, at: [41.41728, 2.11427], turn: 0, rank: 1, evidence: standing,
+   shape: {kind: collserola, width: 150, depth: 150, height: 288.4},
+   phases: [[1992, now, whole]], built: "1991 and 1992",
+   text: "Norman Foster's tower for radio and television, on the hills above the city. Its shaft of concrete is thin, and steel cables hold it.", wiki: "Torre_de_Collserola", also: ["ca:Torre_de_Collserola"]}
+- {id: arts, name: Hotel Arts, at: [41.38689, 2.19622], turn: 135, rank: 1, evidence: standing,
+   shape: {kind: block, width: 36, depth: 36, height: 154, style: glass},
+   phases: [[1992, now, whole]], built: "from 1992 to 1994",
+   text: "A hotel of 154 metres behind an outer frame of white steel. It was not ready for the games and was finished in 1994.", wiki: "Hotel_Arts"}
+- {id: mapfre, name: Torre Mapfre, at: [41.38778, 2.19735], turn: 135, rank: 2, evidence: standing,
+   shape: {kind: block, width: 33, depth: 33, height: 154, style: glass},
+   phases: [[1992, now, whole]], built: "1992",
+   text: "Offices, exactly as high as the hotel beside it. The two towers mark the Olympic port.", wiki: "Torre_Mapfre"}
+- {id: bac-roda, name: Bac de Roda bridge, at: [41.41621, 2.19242], turn: 45, rank: 2, evidence: standing,
+   shape: {kind: bowstring, length: 128, width: 26, deck: 8, height: 20},
+   phases: [[1987, now, whole]], built: "from 1984 to 1987; the first year is an estimate",
+   text: "An early bridge by Santiago Calatrava over the railway, between two neighbourhoods that had been cut apart.", wiki: "ca:Pont_de_Bac_de_Roda"}
+- {id: maremagnum, name: Maremagnum, osm: r8997222, turn: 31, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 16, wall: glass, roof: flat},
+   phases: [[1995, now, whole]], built: "1995",
+   text: "Shops and restaurants on a pier of the old harbour.", wiki: "ca:Maremagnum", also: ["Port_Vell"]}
+- {id: aquarium, name: Aquarium, osm: r8997224, turn: 29, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 15, wall: concrete, roof: flat},
+   phases: [[1995, now, whole]], built: "1995",
+   text: "Tanks with fish of the Mediterranean, on the same pier.", wiki: "ca:Aquàrium_de_Barcelona"}
+- {id: wtc, name: World Trade Center, osm: r8997199, turn: 121, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 36, wall: concrete, roof: flat},
+   phases: [[1999, now, whole]], built: "opened in July 1999",
+   text: "Offices and a hotel like a ship at the end of a pier, by Henry Cobb. Cruise ships tie up beside it.", wiki: "World_Trade_Center_Barcelona"}
+- {id: macba, name: MACBA, osm: w36930946, turn: 148, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 23, wall: marble, storey: 7, roof: flat},
+   phases: [[1995, now, whole]], built: "from 1991 to 1995",
+   text: "Richard Meier's white museum of contemporary art in the Raval. It opened on 28 November 1995. Skaters from all over the world come to the square in front of it.", wiki: "Barcelona_Museum_of_Contemporary_Art"}
+- {id: tnc, name: National Theatre, at: [41.39995, 2.18575], turn: 225, rank: 2, evidence: standing,
+   shape: {kind: portico, width: 58, depth: 110, height: 22, columns: 8, porch: [56, 14]},
+   phases: [[1996, now, whole]], built: "from 1991 to 1996",
+   text: "A theatre like a Greek temple with glass walls, by Ricardo Bofill.", wiki: "Teatre_Nacional_de_Catalunya"}
+- {id: auditori, name: L'Auditori, osm: r4123031, turn: 135, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 20, wall: concrete, roof: flat},
+   phases: [[1999, now, whole]], built: "opened in March 1999",
+   text: "Concert halls by Rafael Moneo, home of the city's symphony orchestra.", wiki: "L'Auditori"}
+- {id: forum-building, name: Fòrum building, osm: w36990744, turn: 315, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 25, wall: glass, storey: 25, roof: flat},
+   phases: [[2004, now, whole]], built: "2004",
+   text: "A blue triangle with sides of 180 metres that seems to float above the ground, by Herzog and de Meuron. It holds the museum of natural science.", wiki: "Forum_Building", also: ["ca:Edifici_Fòrum"]}
+- {id: glories, name: Torre Glòries, at: [41.40352, 2.18952], turn: 110, rank: 1, evidence: standing,
+   shape: {kind: skyscraper, width: 39, depth: 39, height: 144.4, form: bullet},
+   phases: [[2005, now, whole]], built: "from 1999 to 2004, opened in June 2005",
+   text: "Jean Nouvel's tower, 144 metres high, with a skin of coloured metal and glass that is lit at night. It was built for the water company Agbar.", earlier: [Torre Agbar, 2017], wiki: "Torre_Glòries", also: ["ca:Torre_Glòries"]}
+- {id: prbb, name: Biomedical research park, osm: w74068875, turn: 113, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 30, wall: glass, roof: flat},
+   phases: [[2006, now, whole]], built: "opened in May 2006",
+   text: "Six research centres in one building with a hollow middle, beside the hospital on the beach.", wiki: "Barcelona_Biomedical_Research_Park"}
+- {id: vela, name: W hotel, at: [41.36872, 2.18998], turn: 170, rank: 1, evidence: standing,
+   shape: {kind: vela, width: 110, depth: 62, height: 99},
+   phases: [[2009, now, whole]], built: "opened in October 2009",
+   text: "A hotel like a sail on ground won from the sea, by Ricardo Bofill. Neighbours fought against it, because it stands about 20 metres from the water, and the law asked for 100.", wiki: "W_Barcelona"}
+- {id: rcde, name: RCDE Stadium, at: [41.34786, 2.07563], turn: 100, rank: 2, evidence: standing,
+   shape: {kind: stadium, length: 215, width: 180, height: 30, field: [105, 68], roof: true},
+   phases: [[2009, now, whole]], built: "opened in August 2009",
+   text: "The ground of the club Espanyol, between Cornellà and El Prat.", wiki: "RCDE_Stadium"}
+- {id: dhub, name: Disseny Hub, osm: r6056831, turn: 45, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 24, wall: concrete, roof: flat},
+   phases: [[2013, now, whole]], built: "from 2009 to 2013, open since December 2014",
+   text: "The museum of design at the Plaça de les Glòries, by the office of Oriol Bohigas and his partners.", wiki: "ca:Disseny_Hub_Barcelona"}
+- {id: encants, name: Encants market, osm: w239567902, turn: 135, rank: 2, evidence: standing,
+   shape: {kind: outline, height: 22, wall: glass, roof: lead},
+   phases: [[2013, now, whole]], built: "2013",
+   text: "The flea market of the city, under a new high roof since 25 September 2013. Goods are auctioned here three mornings a week, and the old Catalan word for that, encant, gave it its name.", wiki: "ca:Mercat_dels_Encants"}
+- {id: diagonal-zero, name: Diagonal ZeroZero, at: [41.41060, 2.21880], turn: 20, rank: 3, evidence: standing,
+   shape: {kind: block, width: 26, depth: 44, height: 110, style: glass},
+   phases: [[2011, now, whole]], built: "2011",
+   text: "A white tower of 25 floors where the Diagonal reaches the sea.", wiki: "Diagonal_ZeroZero"}

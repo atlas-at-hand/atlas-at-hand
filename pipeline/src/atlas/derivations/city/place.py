@@ -588,6 +588,10 @@ MILAN = City("milan", 45.4700, 9.1850, first=-589, low=60.0, base=120.0)
 # Staglieno in the valley of the Bisagno, Quarto and Nervi in the east on the rest. Half of the square is the sea.
 GENOA = City("genoa", 44.4180, 8.9230, first=-799)
 
+# By the Plaça de Catalunya, so that the old town, the Eixample, Montjuïc and the port lie on the finer ground, and the ridge of
+# Collserola, the airport in the delta of the Llobregat, Sant Cugat and Badalona on the rest. A third of the square is the sea.
+BARCELONA = City("barcelona", 41.3850, 2.1700, first=-599)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))

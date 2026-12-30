@@ -1208,6 +1208,18 @@ describe('shapes', () => {
     expect(gate).toBeLessThan(28);
   });
 
+  it('builds Barcelona’s churches, Gaudí’s houses, the towers of 1992 and the hotel as high as their recipes say', () => {
+    const church = { kind: 'catalana', width: 40, depth: 93, height: 28, aisles: 0.84, bays: 8 } as const;
+    for (const [shape, top] of [
+      [church, 28], [{ ...church, bells: [{ x: 24, y: -14, side: 8, height: 53 }] }, 53], [{ ...church, front: 'gothic', spire: 80 }, 80],
+      [{ kind: 'sagrada', width: 76, depth: 96, height: 5, built: 'crypt' }, 5], [{ kind: 'sagrada', width: 76, depth: 96, height: 107, built: 'nativity' }, 107],
+      [{ kind: 'sagrada', width: 76, depth: 96, height: 172.5, built: 'whole' }, 172.5],
+      [{ kind: 'gaudi', form: 'batllo', width: 14.5, depth: 30, height: 32 }, 32], [{ kind: 'gaudi', form: 'mila', width: 35, depth: 58, height: 26 }, 31],
+      [{ kind: 'gaudi', form: 'hall', width: 44, depth: 42, height: 8 }, 8], [{ kind: 'gaudi', form: 'lodge', width: 12, depth: 16, height: 29 }, 29],
+      [{ kind: 'calatrava', width: 33, depth: 33, height: 136 }, 136], [{ kind: 'collserola', width: 150, depth: 150, height: 288 }, 288], [{ kind: 'vela', width: 110, depth: 62, height: 99 }, 99],
+    ] as const) expect([shape.kind, Math.abs(highest(shape as Parameters<typeof highest>[0]) - top) < 3.5 || highest(shape as Parameters<typeof highest>[0])]).toEqual([shape.kind, true]);
+  });
+
   it('builds the pyramids, the Sphinx and the mosques of Cairo as high as they are', () => {
     const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
       const out = new Solids();

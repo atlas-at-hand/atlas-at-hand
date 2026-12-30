@@ -28,6 +28,7 @@ import { boulders, daga, monoliths, stonecone } from './zimbabwe';
 import { caballitos, ciudadela, huaca } from './chimu';
 import { beehive, liongate, palatial, postern, rundbau, shaftgraves } from './mycenae';
 import { bigo, bolla, ferraris, flyover, gantries, lanterna, ligure, matitone, morandi, sanlorenzo, scafo, soprana } from './genoa';
+import { calatrava, catalana, collserola, gaudi, sagrada, vela } from './barcelona';
 import { assunta, conca, fonte, mangia, nuovo, portone, pubblico } from './siena';
 import { bentpyramid, heap, lying, niched, qasr, sedcourt, steppyramid, suntemple } from './memphis';
 import { bosco, broletto, caselli, castello, colonne, duomo, galleria, lombarda, lorenzo, pirellone, sansiro, velasca } from './milan';
@@ -541,6 +542,12 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'pirellone': return pirellone(out, shape);
     case 'caselli': return caselli(out, shape);
     case 'colonne': return colonne(out, shape);
+    case 'sagrada': return sagrada(out, shape);
+    case 'catalana': return catalana(out, shape, look);
+    case 'gaudi': return gaudi(out, shape, landmark);
+    case 'calatrava': return calatrava(out, shape);
+    case 'collserola': return collserola(out, shape);
+    case 'vela': return vela(out, shape);
     case 'outline': return outline(out, shape, look, landmark);
   }
 }

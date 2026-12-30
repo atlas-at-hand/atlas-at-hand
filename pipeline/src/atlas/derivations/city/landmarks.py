@@ -110,7 +110,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "treasury", "peripteros", "votive", "exvoto", "stadion", "castalia", "grotto",
          "tyrian",
          "duomo", "castello", "galleria", "velasca", "sansiro", "bosco", "lorenzo", "lombarda", "broletto", "pirellone", "caselli", "colonne",
-         "lanterna", "sanlorenzo", "ligure", "soprana", "bigo", "bolla", "matitone", "morandi", "scafo", "flyover", "gantries", "ferraris"}
+         "lanterna", "sanlorenzo", "ligure", "soprana", "bigo", "bolla", "matitone", "morandi", "scafo", "flyover", "gantries", "ferraris",
+         "sagrada", "catalana", "gaudi", "calatrava", "collserola", "vela"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -154,7 +155,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "treasury", "peripteros", "stadion",
          "tyrian",
          "castello", "galleria", "sansiro", "lorenzo",
-         "sanlorenzo", "ligure", "ferraris"}
+         "sanlorenzo", "ligure", "ferraris",
+         "sagrada", "catalana"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -205,7 +207,8 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "dom": 6, "romanik": 3, "torburg": 3,
           "treasury": 1, "peripteros": 2, "exvoto": 1, "castalia": 2, "grotto": 3,
           "tyrian": 3,
-          "duomo": 5, "castello": 6, "galleria": 1, "sansiro": 8, "lorenzo": 3, "lombarda": 2}
+          "duomo": 5, "castello": 6, "galleria": 1, "sansiro": 8, "lorenzo": 3, "lombarda": 2,
+          "sagrada": 6, "catalana": 2}
 # The top of a temple's platform as shares of its foot, and the length of its stair for each metre of height (web/src/city/mexico.ts).
 TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 # How far the foot of the stair of a platform of Teotihuacan stands out before it (web/src/city/teotihuacan.ts).
@@ -232,7 +235,7 @@ NEAR = 1_000.0
 def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: BaseGeometry | None) -> BaseGeometry:
     """The land a landmark takes, in metres."""
     kind = shape["kind"]
-    if kind == "outline" or (kind == "facade" and outline is not None):
+    if kind == "outline" or (kind in ("facade", "gaudi") and outline is not None):
         return outline
     if kind == "bastions":
         return ramparts(shape, x, y)
@@ -837,6 +840,8 @@ def top(shape: dict) -> float:
         highs += [(shape.get(part) or {}).get("top", 0) for part in ("lantern", "tribune")]
     if shape["kind"] == "sansiro":
         highs.append(shape.get("roof", 0))
+    if shape["kind"] == "catalana":
+        highs += [shape.get("spire", 0), *(bell["height"] for bell in shape.get("bells", []))]
     if shape["kind"] in ("stadium", "tent"):
         highs += [shape.get("arch", 0), shape["height"] * 1.9 if shape.get("masts") else 0]
     return float(max(highs))
@@ -983,7 +988,7 @@ def spot_of(entry: dict, outline: BaseGeometry | None) -> tuple[float, float]:
     """The middle of a landmark. A mosque's hall lies behind its court where the outline holds both."""
     if "at" in entry:
         return place.spot(entry["at"])
-    if entry["shape"]["kind"] in ("outline", "facade", "bastions"):
+    if entry["shape"]["kind"] in ("outline", "facade", "bastions", "gaudi"):
         return outline.centroid.coords[0]
     corners = box_around(shapely.convex_hull(outline))
     x, y = corners.mean(axis=0)
@@ -1056,7 +1061,7 @@ def landmarks(entries: list[dict], features: list[Feature], ground) -> tuple[lis
             "id": entry["id"], "name": entry["name"], "at": [round(float(x), 1), round(float(y), 1), round(z, 1)],
             "lat": round(float(lat), 6), "lon": round(float(lon), 6), **told,
         }
-        if outline is not None and entry["shape"]["kind"] in ("outline", "facade"):
+        if outline is not None and entry["shape"]["kind"] in ("outline", "facade", "gaudi"):
             landmark["outline"] = [
                 [[[round(px - x, 1), round(py - y, 1)] for px, py in list(ring.coords)[:-1]] for ring in (part.exterior, *part.interiors)]
                 for part in (shapely.geometry.polygon.orient(p) for p in shapely.get_parts(outline.simplify(0.4)))
