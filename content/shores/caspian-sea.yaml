@@ -1,0 +1,126 @@
+# The Caspian Sea with the Volga delta, the northern plain and the Garabogazkol (Kara-Bogaz-Gol) from 20,000 BCE to today. README.md says how to write
+# such a file. Places are [longitude, latitude], and heights are metres against today's ocean.
+id: caspian-sea
+name: Caspian Sea
+box: [42.475, 36.1875, 56.6, 52.0]
+cells: 64                               # wide cells, since the sea is 1,200 km long
+sea: []                                 # an inland sea with a level of its own
+
+note: >-
+  The Caspian has no outlet. Its level follows the Volga, which brings four fifths of its water, and not the ocean. As the ice age ends, cold wet years and
+  frozen ground send far more water down the rivers. The sea rises some 60 metres above today's level, fills the
+  Volga valley beyond Saratov and runs over through the Manych to the Black Sea. This is the Khvalynian sea. Then it falls below today's level by more than 20
+  metres, in what is called the Mangyshlak low, and the northern third is dry land. In the 6th century the kings of Persia wall the pass
+  at Derbent and lead the walls into the sea. The sea is mostly low until the 13th century, and houses near Baku and at the mouth of the Kura stand on ground that later floods. About 1300 it rises
+  fast and drowns the port of Abeskun. It stands high again in the 17th and the 18th century. From 1929 to 1977 it falls three metres, as the climate turns dry and dams hold
+  the Volga back. By 1995 it has risen two and a half metres, which floods towns on the coasts. Since then it has fallen, and in 2023
+  it passed the low of 1977. In 1980 Soviet engineers close the strait to the Garabogazkol to save water. The bay is dry
+  by 1984, its salt blows over the land, and in 1992 the strait is opened again.
+
+method: >-
+  Shores are contour lines of the GEBCO_2026 Grid at the level of each time, averaged over a cell of about 1.7 km. The levels of the ice age follow Gelfan and
+  others (2024) and the works they compare, those of the last 1,400 years the lists in Naderi Beni and others (2013), and those since 1837 the
+  gauges. The Volga, the Ural and other large rivers are Natural Earth's of today, cut where the sea begins, and run on
+  over the dry sea floor along lines that the atlas estimates.
+uncertainty: >-
+  The ground is today's. The Volga has built much of its delta since, so its shores before 1900 may be wrong by tens of kilometres. On the
+  northern plain one metre of level moves the shore by up to 30 km. The highest dated shore of the Khvalynian sea lies at 35 metres, which is drawn for about
+  16,500 to 15,000 years ago. A higher one at 48 to 50 metres has no date and is not drawn. Others put the high stand at 22 metres, or
+  a first one before 25,000 years ago. The low at the end of the ice age lay at 50 metres below the ocean at least, by some accounts at 80.
+  From about 6000 BCE to 300 CE only a middle level is drawn, although the sea went up and down by several metres. Scholars disagree most about the 10th century.
+  Varushchenko and others have the sea at 35 to 36 metres below the ocean, Gumilev and Karpychev at 33, and Naderi Beni and others at 23 to 24, since Abeskun was a port then. The
+  atlas draws 30. For about 1304 the estimates run from 19 to 28 metres below the ocean, and 23 is drawn. Whether the Amu Darya, which reached the Caspian at the time, had a part in that rise is not known.
+
+sources:
+  - {title: "Gelfan and others (2024), Hydroclimatic processes as the primary drivers of the Early Khvalynian transgression of the Caspian Sea, Hydrology and Earth System Sciences 28, CC BY 4.0", url: "https://doi.org/10.5194/hess-28-241-2024"}
+  - {title: "Kurbanov and others (2021), First reliable chronology for the Early Khvalynian Caspian Sea transgression in the Lower Volga River valley, abstract", url: "https://doi.org/10.1111/bor.12478"}
+  - {title: "Leroy and others (2007), River inflow and salinity changes in the Caspian Sea during the last 5500 years, on the Mangyshlak and the Derbent low", url: "https://bura.brunel.ac.uk/bitstream/2438/4297/1/LeroyetalHolocCSfinal.pdf"}
+  - {title: "Naderi Beni and others (2013), Caspian sea-level changes during the last millennium, Climate of the Past 9, CC BY 3.0, with the lists of Brückner, Varushchenko and Karpychev", url: "https://doi.org/10.5194/cp-9-1645-2013"}
+  - {title: "Каспийское море (Russian Wikipedia), with the gauges since 1837", url: "https://ru.wikipedia.org/wiki/Каспийское_море"}
+  - {title: "Court and others (2025), Rapid decline of Caspian Sea level threatens ecosystem integrity, biodiversity protection, and human infrastructure", url: "https://doi.org/10.1038/s43247-025-02212-5"}
+  - {title: "Caspian Sea, Global Water Monitor of NASA, heights from satellites to December 2026", url: "https://earth.gsfc.nasa.gov/gwm/lake/270"}
+  - {title: "Garabogazköl (Wikipedia), on the dam of 1980", url: "https://en.wikipedia.org/wiki/Garabogazköl"}
+  - {title: "Derbent (Wikipedia), on the walls", url: "https://en.wikipedia.org/wiki/Derbent"}
+
+attribution: "Shores of the Caspian Sea by Atlas at hand (CC BY-SA 4.0), after GEBCO_2026, levels from Gelfan and others 2024 (CC BY 4.0), Naderi Beni and others 2013 (CC BY 3.0) and the works it names, with rivers of Natural Earth"
+openstreetmap: []
+natural_earth:                          # all other rivers and lakes in the box stay
+  rivers: [Volga, Ural, Terek, Sulak, Samur, Kura, Sefid, Atrek]
+
+levels:
+  - name: Caspian Sea
+    # Without the ground west of the divide in the Manych, which today lies at 26 m. The overflow narrows there.
+    area: [[44.00, 42.50], [44.00, 45.70], [43.10, 46.02], [43.10, 46.10], [44.00, 46.40], [44.00, 52.00], [56.50, 52.00], [56.50, 36.25], [46.00, 36.25], [46.00, 42.50]]
+    steps: 2
+    levels:
+      - [20000 BCE, 5]                  # Kurbanov and others (2023): about 5 m before 27,000 years ago, and some 2 m more by 20,000
+      - [16050 BCE, 7]
+      - [14550 BCE, 35]                 # the highest dated shore, 16,500 to 14,500 years ago (Koriche and others), or 16,000 (Arslanov and others)
+      - [13050 BCE, 35]
+      - [12050 BCE, 10]                 # below 11 m by 14,000 years ago
+      - [11050 BCE, 0]                  # the Late Khvalynian stages of Arslanov and others, 14,000 to 12,000 years ago
+      - [10050 BCE, -12]
+      - [9000 BCE, -50]                 # Mangyshlak, about 11,000 to 8,600 radiocarbon years ago
+      - [7650 BCE, -50]
+      - [6000 BCE, -24]                 # an estimate. "Generally moderately high" (Leroy and others)
+      - [300, -25]
+      - [600, -29]                      # Karpychev: -28 to -31 from 600 to 900
+      - [1000, -30]
+      - [1100, -32]                     # Varushchenko: -31.7 to -34 in the 11th to 13th centuries
+      - [1234, -31]                     # a caravanserai at Baku or Derbent built on ground that later floods
+      - [1304, -23]                     # -19 to -28
+      - [1340, -24]                     # Gorgan and the west coast, -22 to -24
+      - [1390, -27]                     # -24 to -29
+      - [1440, -26]
+      - [1485, -28]                     # -27 to -31
+      - [1590, -28.5]                   # a tower added near the water line at Derbent
+      - [1628, -23.5]                   # -23 to -24
+      - [1668, -24]
+      - [1717, -25.9]                   # Brückner, and the map of Bekovich-Cherkassky at -25.5
+      - [1743, -22.8]
+      - [1805, -22.6]
+      - [1816, -23.8]
+      - [1830, -25.6]
+      - [1845, -26.5]
+      - [1870, -26]
+      - [1882, -25.2]                   # from here on gauges
+      - [1929, -25.9]
+      - [1941, -27.8]
+      - [1977, -29]
+      - [1995, -26.6]
+      - [2005, -26.9]
+      - [2017, -28]
+      - [2023, -29.1]                   # November 2023
+      - [2026, -29.3]                   # NASA's satellites have it 0.2 m lower than in January 2024
+  # Its bed lies above the level that GEBCO's water surface shows, so that one outline stands for all levels.
+  - name: Garabogazkol
+    area: [[52.74, 41.75], [52.86, 41.35], [52.94, 41.00], [53.02, 40.60], [54.00, 40.55], [55.10, 40.70], [55.10, 41.20], [54.20, 41.85], [53.95, 42.25], [53.00, 42.25]]
+    levels:
+      - [20000 BCE, -27.6]
+      - [9600 BCE, -27.6]
+      - [9500 BCE, none]                # cut off. An estimate
+      - [6700 BCE, none]
+      - [6600 BCE, -27.6]
+      - [1050, -27.6]
+      - [1100, none]                    # cut off while the sea stands lower than about -31 m. An estimate
+      - [1234, none]
+      - [1270, -27.6]
+      - [1980, -27.6]                   # the dam closes in March
+      - [1984, none]
+      - [1992, none]                    # opened in June
+      - [1996, -27.6]
+
+rivers:
+  - {name: Volga, natural_earth: Volga, area: [[42.48, 45.50], [49.50, 45.50], [49.50, 52.00], [42.48, 52.00]], periods: [[20000 BCE, now]]}
+  - {name: Volga over the sea floor, lines: [[[48.63, 46.09], [48.90, 45.70], [49.30, 45.20], [49.60, 44.70], [50.00, 44.20], [50.10, 43.90]]], periods: [[20000 BCE, now]]}
+  - {name: Ural, natural_earth: Ural, area: [[50.00, 46.50], [56.60, 46.50], [56.60, 52.00], [50.00, 52.00]], periods: [[20000 BCE, now]]}
+  - {name: Ural over the sea floor, lines: [[[51.72, 46.94], [51.50, 46.40], [51.10, 45.70], [50.70, 45.10], [50.20, 44.60], [50.00, 44.20]]], periods: [[20000 BCE, now]]}
+  - {name: Terek, natural_earth: Terek, periods: [[20000 BCE, now]]}
+  - {name: Terek over the sea floor, lines: [[[47.47, 43.76], [47.90, 43.80], [48.40, 43.75]]], periods: [[20000 BCE, now]]}
+  - {name: Sulak, natural_earth: Sulak, periods: [[20000 BCE, now]]}
+  - {name: Samur, natural_earth: Samur, periods: [[20000 BCE, now]]}
+  - {name: Kura, natural_earth: Kura, area: [[42.48, 38.50], [50.00, 38.50], [50.00, 43.00], [42.48, 43.00]], periods: [[20000 BCE, now]]}
+  - {name: Sefid Rud, natural_earth: Sefid, periods: [[20000 BCE, now]]}
+  - {name: Atrek, natural_earth: Atrek, area: [[53.00, 36.50], [56.60, 36.50], [56.60, 38.50], [53.00, 38.50]], periods: [[20000 BCE, now]]}
+  # Down the lower Manych to the Don, while the sea stands above the divide at 26 m.
+  - {name: Overflow through the Manych, lines: [[[43.30, 46.05], [42.60, 46.33], [41.90, 46.50], [41.10, 46.75], [40.40, 47.10], [39.95, 47.25], [39.40, 47.18]]], periods: [[15150 BCE, 12700 BCE]]}

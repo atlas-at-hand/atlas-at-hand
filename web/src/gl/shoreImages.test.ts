@@ -13,9 +13,13 @@ describe('the images of shores', () => {
   });
 
   it('get layers that hold the largest region', () => {
-    // 250 cells a degree, and a little room beside them.
-    expect(sheetSize([[0, 0, 4, 2], [10, 10, 12, 13]], [0, 0, 4, 2], 1000)).toEqual([1024, 768]);
-    expect(sheetSize([[0, 0, 4.096, 2]], [0, 0, 4.096, 2], 1024)).toEqual([1088, 512]);
+    const region = (cells: number, ...box: [number, number, number, number]) => ({ box, cells });
+    // A little room beside the cells.
+    expect(sheetSize([region(250, 0, 0, 4, 2), region(250, 10, 10, 12, 13)], 1)).toEqual([1024, 768]);
+    expect(sheetSize([region(250, 0, 0, 4.096, 2)], 1)).toEqual([1088, 512]);
+    // An inland sea of 14 degrees has wider cells, and images of half the size take a quarter of the room.
+    expect(sheetSize([region(250, 0, 0, 8, 4), region(64, 42, 36, 56, 52)], 1)).toEqual([2048, 1088]);
+    expect(sheetSize([region(250, 0, 0, 8, 4), region(64, 42, 36, 56, 52)], 2)).toEqual([1024, 576]);
   });
 
   it('come for the regions closest to the camera first', () => {

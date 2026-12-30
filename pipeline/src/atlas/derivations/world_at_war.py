@@ -310,8 +310,9 @@ def states(record: SourceRecord, built: Path, data_dir: Path, release: str) -> l
     # the file, since the trade routes follow them, with a last entry of the list of periods that is empty.
     never = len(labels["water"]) + len(labels["marshes"])
     own = shores.regions()
-    hidden = shores.replaced(regions, [region.box for region in own])
+    hidden = shores.replaced(regions, [region.box for region in own if region.natural_earth is None])
     hidden += shores.cut_rivers(regions, [region.box for region in own if region.cut_rivers])
+    hidden += [shape_ for region in own if region.natural_earth is not None for shape_ in shores.named(regions, region)]
     for shape_ in hidden:
         shape_["w"] = never
     years = [source.key_year(key) for key in borders["keys"]]

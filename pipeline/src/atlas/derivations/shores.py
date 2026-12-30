@@ -11,7 +11,8 @@ that the sea never reached look flooded. Writes to <release>/shores/<id>/:
 
 `today` reads today's water of each new or changed region from OpenStreetMap (3 minutes) and keeps it, and `shores` makes the files.
 `replaced` tells the derivation of World at War which of Natural Earth's rivers and lakes these take the place of, and `cut_rivers`
-ends its other rivers at the box of a region that asks for it.
+ends its other rivers at the box of a region that asks for it. Of an inland sea, whose level is its own, the files are the only shore: the
+terrain's own sea never shows in the box, and heights above and below the sea alike become land or water by the level of the year.
 
 `python -m atlas.derivations.shores check` reads the content and lists what is wrong with it.
 """
@@ -51,7 +52,7 @@ CONTENT = REPO / "content" / "shores"
 FIRST_YEAR = -19999
 KM = 111.195
 # Cells per degree of the images, and how many times finer the shapes are drawn before they are averaged, so that a shore lies
-# between cells and not on their edges.
+# between cells and not on their edges. A region larger than the others can have wider cells.
 PARTS, FINER = 250, 3
 # Metres beyond which it no longer matters how far a shore is.
 FAR_OFF = 30_000.0
@@ -141,12 +142,26 @@ class Water(Strict):
 class Level(Strict):
     name: Text
     area: Ring
+    # Metres by which the level may rise or fall between two years that are drawn. Without it only the years of `levels` are, and on
+    # flat ground a shore that moves far between two of them would show as pale ground halfway.
+    steps: Annotated[float, Field(gt=0)] | None = None
     levels: list[tuple[Year, float | Literal["none", "today"]]]
 
     @model_validator(mode="after")
     def _order(self) -> Level:
         _in_order([year for year, _ in self.levels])
         return self
+
+    @property
+    def drawn(self) -> list[tuple[int, float | str]]:
+        """The levels, with those on the way between two heights that lie further apart than `steps`."""
+        out = self.levels[:1]
+        for (a, low), (b, high) in zip(self.levels, self.levels[1:]):
+            if self.steps is not None and not isinstance(low, str) and not isinstance(high, str):
+                parts = min(b - a, int(np.ceil(abs(high - low) / self.steps)))
+                out += [(a + round((b - a) * i / parts), low + (high - low) * i / parts) for i in range(1, parts)]
+            out.append((b, high))
+        return out
 
 
 class River(Strict):
@@ -192,25 +207,38 @@ class Dam(Strict):
     line: Annotated[list[Point], Field(min_length=2)]
 
 
+class Kept(Strict):
+    """Which of Natural Earth's rivers and lakes make way, where the others stay."""
+
+    # By name. They end at the box, and `rivers` has their course inside it.
+    rivers: list[Text] = []
+    # Lakes that lie in this area, also those that World at War dates.
+    lakes: Ring | None = None
+
+
 class Region(Strict):
     id: Id
     name: Text
     box: Box
-    # The sides that the open sea touches. The first says which way the coasts run.
-    sea: Annotated[list[Side], Field(min_length=1)] = ["north"]
+    # Cells of the images to a degree. All images of a screen lie in sheets of one size, so no region may have many more cells than the others.
+    cells: Annotated[int, Field(ge=50, le=PARTS)] = PARTS
+    # The sides that the open sea touches. The first says which way the coasts run. An inland sea has none, and no coasts.
+    sea: list[Side] = ["north"]
     note: Text
     method: Text
     uncertainty: Text
     sources: Annotated[list[Source], Field(min_length=1)]
     attribution: Text
-    # The extracts of OpenStreetMap that hold today's water, as ids of sources/.
-    openstreetmap: Annotated[list[Id], Field(min_length=1)]
+    # The extracts of OpenStreetMap that hold today's water, as ids of sources/. A region that is all drawn needs none.
+    openstreetmap: list[Id]
     # Whether Natural Earth's rivers that go on outside the box end at its edge, since the file has them inside.
     cut_rivers: bool = False
+    # Without it all of its rivers and lakes that have no date and lie wholly inside make way.
+    natural_earth: Kept | None = None
     # The ground that the file knows. Outside it the terrain's own shore shows.
     known: Ring | None = None
-    reconstruction_until: Year
-    coasts: Annotated[list[Coast], Field(min_length=1)]
+    reconstruction_until: Year | None = None
+    coasts: list[Coast] = []
     changes: list[Change] = []
     dams: list[Dam] = []
     waters: list[Water] = []
@@ -219,7 +247,17 @@ class Region(Strict):
 
     @model_validator(mode="after")
     def _order(self) -> Region:
-        _in_order([FIRST_YEAR, self.reconstruction_until, *(coast.year for coast in self.coasts)])
+        if not self.sea:
+            if self.coasts or self.reconstruction_until is not None or self.changes or self.dams:
+                raise ValueError("an inland region has levels, waters and rivers, but no coasts")
+        elif not self.coasts or self.reconstruction_until is None:
+            raise ValueError("a region beside the sea needs coasts, and reconstruction_until")
+        else:
+            _in_order([FIRST_YEAR, self.reconstruction_until, *(coast.year for coast in self.coasts)])
+        if not self.openstreetmap and self.reads_today:
+            raise ValueError("today's water and rivers come from extracts under openstreetmap")
+        if self.cut_rivers and self.natural_earth is not None:
+            raise ValueError("natural_earth names the rivers that end at the box, and cut_rivers takes all")
         for change in self.changes:
             if not self.coasts[0].year < change.year <= self.coasts[-1].year:
                 raise ValueError(f"{change.name} has no coast before or after it")
@@ -236,6 +274,11 @@ class Region(Strict):
         return next(coast for coast in self.coasts if coast.year >= year)
 
     @property
+    def reads_today(self) -> bool:
+        return any(coast.today for coast in self.coasts) or any(river.openstreetmap for river in self.rivers) or any(
+            s.today for w in self.waters for s in w.shapes) or any(height == "today" for level in self.levels for _, height in level.levels)
+
+    @property
     def sudden(self) -> set[int]:
         """The years on both sides of a change, and those in which a lake was at its largest."""
         return {year for made in (*self.changes, *self.dams) for year in (made.year - 1, made.year)} | {c.full for c in self.changes if c.full is not None}
@@ -248,8 +291,13 @@ class Region(Strict):
     @property
     def years(self) -> list[int]:
         """Every year in which something changes its course."""
-        return sorted({FIRST_YEAR, self.reconstruction_until - 1, self.reconstruction_until, *(c.year for c in self.coasts), *self.sudden,
-                       *(s.year for w in self.waters for s in w.shapes), *(year for level in self.levels for year, _ in level.levels)})
+        return sorted({FIRST_YEAR, *self.fixed, *(c.year for c in self.coasts), *self.sudden,
+                       *(s.year for w in self.waters for s in w.shapes), *(year for level in self.levels for year, _ in level.drawn)})
+
+    @property
+    def fixed(self) -> set[int]:
+        """The years around the one in which these shores take over from the reconstruction."""
+        return set() if self.reconstruction_until is None else {self.reconstruction_until - 1, self.reconstruction_until, self.coasts[0].year}
 
 
 def read(path: Path) -> Region:
@@ -280,12 +328,27 @@ def replaced(water: dict, boxes: list[Box]) -> list[dict]:
             *(marsh for marsh in water.get("marshes", ()) if marsh["kind"] == "delta" and any(around(marsh, box) for box in boxes))]
 
 
-def cut_rivers(water: dict, boxes: list[Box]) -> list[dict]:
-    """The rivers without a date that cross the edge of a box, which now show only outside it, and all that lie within one. Adds the parts
-    outside to `water` as rivers of their own, marked `cut`, and returns the whole ones, whose lines the trade routes follow."""
+def named(water: dict, region: Region) -> list[dict]:
+    """The rivers and lakes that make way for a region that names them under `natural_earth`, in the box of which the others stay."""
+    kept = region.natural_earth
+    scale, start = np.array(water["scale"]), np.array(water["translate"])
+    out = cut_rivers(water, [region.box], kept.rivers)
+    if kept.lakes is not None:
+        area = shapely.Polygon(kept.lakes)
+        out += [lake for lake in water["lakes"] if area.contains(shapely.MultiLineString(
+            [np.cumsum(np.array(water["arcs"][a if a >= 0 else ~a], float), axis=0) * scale + start for a in _numbers(lake["arcs"])]))]
+    return out
+
+
+def cut_rivers(water: dict, boxes: list[Box], names: list[str] | None = None) -> list[dict]:
+    """The rivers without a date that cross the edge of a box, which now show only outside it, and all that lie within one, or only those
+    with one of the names. Adds the parts outside to `water` as rivers of their own, marked `cut`, and returns the whole ones, whose lines the
+    trade routes follow."""
     scale, start = np.array(water["scale"]), np.array(water["translate"])
     inside, whole_ones = shapely.union_all([shapely.box(*box) for box in boxes]), []
     for river in list(water["rivers"]) if boxes else ():
+        if names is not None and _name(river) not in names:
+            continue
         lines = [shapely.linestrings(np.cumsum(np.array(water["arcs"][a if a >= 0 else ~a], float), axis=0) * scale + start) for a in _numbers(river["arcs"])]
         crossed = [line.intersects(inside) for line in lines]
         if not any(crossed) or "w" in river and not all(line.within(inside) for line in lines):
@@ -304,6 +367,11 @@ def cut_rivers(water: dict, boxes: list[Box]) -> list[dict]:
     return whole_ones
 
 
+def _name(shape: dict) -> str:
+    """Natural Earth writes some names with two spaces, which `Text` turns into one."""
+    return " ".join(str(shape.get("n", "")).split())
+
+
 def _numbers(arcs: list | int) -> list[int]:
     return [arcs] if isinstance(arcs, int) else [number for part in arcs for number in _numbers(part)]
 
@@ -313,7 +381,7 @@ def natural_earth(path: Path, name: str) -> list[np.ndarray]:
     raw = json.loads(path.read_text())
     scale, start = np.array(raw["scale"]), np.array(raw["translate"])
     out = [np.cumsum(np.array(raw["arcs"][a if a >= 0 else ~a], float), axis=0) * scale + start
-           for river in raw["rivers"] if river.get("n") == name and not river.get("cut") for a in _numbers(river["arcs"])]
+           for river in raw["rivers"] if _name(river) == name and not river.get("cut") for a in _numbers(river["arcs"])]
     if not out:
         raise ValueError(f"World at War has no river named {name}")
     return out
@@ -363,7 +431,7 @@ def _read_today(region: Region, data: Path) -> str:
 
 def today(record: SourceRecord, _lock, data: Path, release: str) -> list[VectorSet]:
     """Keep today's sea, lakes and river arms of each region whose file is missing or was made from something else."""
-    old = [region for region in regions() if not (path := _today_file(region, data)).exists() or json.loads(path.read_text()).get("from") != _wanted(region)]
+    old = [region for region in regions() if region.openstreetmap and not (path := _today_file(region, data)).exists() or json.loads(path.read_text()).get("from") != _wanted(region)]
     with ProcessPoolExecutor(min(len(old), os.cpu_count() or 1) or 1) as pool:
         for line in pool.map(_read_today, old, [data] * len(old)):
             print(line)
@@ -436,19 +504,24 @@ def bent(points: np.ndarray) -> np.ndarray:
 class Grid:
     """The cells of a region's images, from its north-western corner."""
 
-    def __init__(self, box: Box) -> None:
-        self.box = box
+    def __init__(self, box: Box, parts: int = PARTS) -> None:
+        self.box, self.parts = box, parts
         west, south, east, north = box
-        self.shape = (round((north - south) * PARTS), round((east - west) * PARTS))
-        self.step = (KM * 1000 / PARTS, KM * 1000 / PARTS * float(np.cos(np.radians((south + north) / 2))))
+        self.shape = (round((north - south) * parts), round((east - west) * parts))
+        self.step = (KM * 1000 / parts, KM * 1000 / parts * float(np.cos(np.radians((south + north) / 2))))
         rows, columns = self.shape
-        self.lon = west + (np.arange(columns) + 0.5) / PARTS
-        self.lat = north - (np.arange(rows) + 0.5) / PARTS
+        self.lon = west + (np.arange(columns) + 0.5) / parts
+        self.lat = north - (np.arange(rows) + 0.5) / parts
 
     @property
     def metres(self) -> tuple[float, float]:
         """Metres in a degree of longitude and of latitude."""
-        return self.step[1] * PARTS, self.step[0] * PARTS
+        return self.step[1] * self.parts, self.step[0] * self.parts
+
+    def cells_of(self, points: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        """The row and the column in which each point lies, which may be outside."""
+        west, _, _, north = self.box
+        return np.floor((north - points[:, 1]) * self.parts).astype(int), np.floor((points[:, 0] - west) * self.parts).astype(int)
 
     @property
     def fine_step(self) -> tuple[float, float]:
@@ -488,11 +561,14 @@ def below(level: float, area: BaseGeometry, grid: Grid) -> np.ndarray:
     """The finer cells of the hollow in `area` that lie below a level, as a mask."""
     west, south, east, north = grid.box
     parts = _ground().shape[1] / 360
-    lon = west + (np.arange(grid.shape[1] * FINER) + 0.5) / (PARTS * FINER)
-    lat = north - (np.arange(grid.shape[0] * FINER) + 0.5) / (PARTS * FINER)
+    lon = west + (np.arange(grid.shape[1] * FINER) + 0.5) / (grid.parts * FINER)
+    lat = north - (np.arange(grid.shape[0] * FINER) + 0.5) / (grid.parts * FINER)
     rows, columns = np.meshgrid((90 - lat) * parts - 0.5, (lon + 180) * parts - 0.5, indexing="ij")
     top, left = int(rows.min()) - 2, int(columns.min()) - 2
     window = np.array(_ground()[top : int(rows.max()) + 4, left : int(columns.max()) + 4], np.float32)
+    if grid.parts < parts:
+        # The heights are whole metres, which on a plain are steps kilometres wide. Averaged over a cell they become a slope again.
+        window = ndimage.gaussian_filter(window, parts / grid.parts * 0.75)
     heights = ndimage.map_coordinates(window, [rows - top, columns - left], order=1)
     inside = rasterio.features.rasterize([area], heights.shape, transform=rasterio.transform.from_bounds(*grid.box, heights.shape[1], heights.shape[0])).astype(bool)
     pools, count = ndimage.label((heights < level) & inside)
@@ -542,9 +618,10 @@ class Shores:
     """The water of a region in any year."""
 
     def __init__(self, region: Region, data: Path) -> None:
-        self.region, self.grid = region, Grid(region.box)
-        raw = json.loads(_today_file(region, data).read_text())
-        self.sea, self.lakes = shapely.from_wkt(raw["sea"]), shapely.from_wkt(raw["lakes"])
+        self.region, self.grid = region, Grid(region.box, region.cells)
+        raw = json.loads(_today_file(region, data).read_text()) if region.openstreetmap else {"sea": "POLYGON EMPTY", "lakes": "POLYGON EMPTY", "rivers": {}}
+        # Rounded in the file, some of its outlines cross themselves.
+        self.sea, self.lakes = (shapely.make_valid(shapely.from_wkt(raw[key])) for key in ("sea", "lakes"))
         self.all_water = shapely.union_all([self.sea, self.lakes])
         self.arms = {name: shapely.from_wkt(line) for name, line in raw["rivers"].items()}
         # The parts that reach the side of the sea are the ones that the coasts are about. Those that reach only the far side stay.
@@ -563,18 +640,21 @@ class Shores:
                 keys = [(c.year, found) for c, found in zip(region.coasts, coasts)]
             coasts = pool.map(self.grid.distance, [found for _, found in keys])
             waters = [[pool.submit(self._shape, shape, water.traced) for shape in water.shapes] for water in region.waters]
-            levels = [[pool.submit(self._level, level, height) for _, height in level.levels] for level in region.levels]
+            levels = [[pool.submit(self._level, level, height) for _, height in level.drawn] for level in region.levels]
             rest = pool.submit(self.grid.distance, self.rest)
             behind = pool.submit(self.grid.distance, self.open)
-            self.coasts: list[Key] = [(year, found, True) for (year, _), found in zip(keys, coasts)]
+            # An inland sea has no coast, and only the lakes below are water.
+            self.coasts: list[Key] = [(year, found, True) for (year, _), found in zip(keys, coasts)] or [(FIRST_YEAR, self.grid.distance(self.open), True)]
             self.waters: list[list[Key]] = [
                 *([(s.year, f.result(), s.today or w.open) for s, f in zip(w.shapes, found)] for w, found in zip(region.waters, waters)),
-                *([(year, f.result(), True) for (year, _), f in zip(level.levels, found)] for level, found in zip(region.levels, levels))]
+                *([(year, f.result(), True) for (year, _), f in zip(level.drawn, found)] for level, found in zip(region.levels, levels))]
             self.rest_far, self.behind = rest.result(), behind.result()
-        self.rest_keys: list[Key] = [(region.coasts[0].year, self.rest_far, True)]
+        self.rest_keys: list[Key] = [(self.coasts[0][0], self.rest_far, True)]
 
     def from_model(self, early: dict[tuple[int, int], np.ndarray]) -> None:
         """Begin with the sea that the reconstruction has in the last year before these shores, so that the one goes over into the other."""
+        if not early:
+            return
         water = early[max(early)] <= 0
         parts, _ = ndimage.label(water)
         rows = {"north": parts[0], "south": parts[-1], "west": parts[:, 0], "east": parts[:, -1]}
@@ -634,7 +714,8 @@ class Shores:
 
     def land(self, year: int) -> np.ndarray:
         """Metres to the nearest shore, below 0 on water."""
-        water = np.maximum(self.behind, self.rest_far) if year < self.region.reconstruction_until else np.maximum(at(self.coasts, year)[0], at(self.rest_keys, year)[0])
+        until = self.region.reconstruction_until
+        water = np.maximum(self.behind, self.rest_far) if until is not None and year < until else np.maximum(at(self.coasts, year)[0], at(self.rest_keys, year)[0])
         for keys in self.waters:
             here, beach = at(keys, year)
             if here is not None:
@@ -649,7 +730,7 @@ class Shores:
         rim = np.clip(np.minimum(np.minimum(lon - west, east - lon), np.minimum(lat - south, north - lat)) / RIM, 0, 1)
         if self.region.known is not None:
             rim = rim * np.clip(grid.distance(shapely.Polygon(self.region.known)) / KNOWN, 0, 1)
-        if year >= self.region.reconstruction_until:
+        if self.region.reconstruction_until is None or year >= self.region.reconstruction_until:
             return rim
         return rim * np.clip(-np.maximum(self.behind, self.rest_far) / BEHIND, 0, 1)
 
@@ -678,8 +759,7 @@ def pieces(line: np.ndarray, land: np.ndarray, grid: Grid, crossed: float = 0) -
     far = np.append(0, np.cumsum(np.hypot(*(np.diff(line, axis=0) * [KM * 1000 * np.cos(np.radians(line[:-1, 1].mean())), KM * 1000]).T)))
     looks = np.unique(np.concatenate([far, np.arange(0, far[-1], LOOK)]))
     points = np.column_stack([np.interp(looks, far, line[:, 0]), np.interp(looks, far, line[:, 1])])
-    west, south, east, north = grid.box
-    row, column = ((north - points[:, 1]) * PARTS).astype(int), ((points[:, 0] - west) * PARTS).astype(int)
+    row, column = grid.cells_of(points)
     outside = (row < 0) | (row >= grid.shape[0]) | (column < 0) | (column >= grid.shape[1])
     dry = outside | (land[row.clip(0, grid.shape[0] - 1), column.clip(0, grid.shape[1] - 1)] > 0)
     runs = np.split(np.arange(len(looks)), np.flatnonzero(np.diff(dry)) + 1)
@@ -692,8 +772,11 @@ def pieces(line: np.ndarray, land: np.ndarray, grid: Grid, crossed: float = 0) -
     return [points[run] for run in runs if dry[run[0]] and looks[run[-1]] - looks[run[0]] >= SHORTEST]
 
 
-def model_lands(root: Path, grid: Grid, until: int) -> dict[tuple[int, int], np.ndarray]:
-    """The land of the first reconstruction in the release for each of its dates, above 0 on land, from FIRST_YEAR to the year before `until`."""
+def model_lands(root: Path, grid: Grid, until: int | None) -> dict[tuple[int, int], np.ndarray]:
+    """The land of the first reconstruction in the release for each of its dates, above 0 on land, from FIRST_YEAR to the year before `until`,
+    and none for an inland region, where it never shows."""
+    if until is None:
+        return {}
     product = next(p for p in json.loads((root / "catalogue.json").read_text())["products"] if p["id"].endswith(".terrain"))
     found = sorted((s["year"], s["values"]) for s in product["snapshots"])
     lat, lon = np.meshgrid(grid.lat, grid.lon, indexing="ij")
@@ -742,7 +825,8 @@ Lands = dict[tuple[int, int], np.ndarray]
 
 def later_lands(shores: Shores, years: list[int]) -> Lands:
     """The land from the end of the reconstruction's sea on, for times of CUT years at most between the `years`."""
-    after = [year for year in years if year >= shores.region.reconstruction_until]
+    until = shores.region.reconstruction_until
+    after = [year for year in years if until is None or year >= until]
     later = [year for a, b in zip(after, [*after[1:], after[-1] + 1]) for year in range(a, b, CUT)]
     return {(a, b): shores.land((a + b) // 2) for a, b in zip(later, [*later[1:], NOW])}
 
@@ -798,8 +882,7 @@ class DryGround:
             points = np.concatenate([lines[i] for i in here])
             sizes = np.array([len(lines[i]) for i in here])
             starts = np.cumsum(sizes) - sizes
-            row = ((north - points[:, 1]) * PARTS).astype(int).clip(0, grid.shape[0] - 1)
-            column = ((points[:, 0] - west) * PARTS).astype(int).clip(0, grid.shape[1] - 1)
+            row, column = (at.clip(0, size - 1) for at, size in zip(grid.cells_of(points), grid.shape))
             still = np.ones(len(here), bool)
             for (begin, _), land in sorted(lands.items(), key=lambda item: item[0], reverse=True):
                 still &= np.add.reduceat(land[row, column] > -FORD, starts, dtype=int) * 2 > sizes
@@ -836,7 +919,7 @@ def write(record: SourceRecord, _lock: SourceLock | None, data: Path, release: s
         early = model_lands(root, shores.grid, region.reconstruction_until)
         shores.from_model(early)
         frames = {year: shores.land(year) for year in region.years}
-        years = needed(frames, {FIRST_YEAR, region.reconstruction_until - 1, region.reconstruction_until, region.coasts[0].year} | region.sudden)
+        years = needed(frames, {FIRST_YEAR} | region.fixed | region.sudden)
         folder, path = root / SOURCE_ID / region.id, f"{SOURCE_ID}/{region.id}"
         shutil.rmtree(folder, ignore_errors=True)
         folder.mkdir(parents=True)
@@ -844,7 +927,7 @@ def write(record: SourceRecord, _lock: SourceLock | None, data: Path, release: s
             (folder / f"{year}.webp").write_bytes(grids.encode(np.rint(frames[year] / STEP) * STEP, np.rint(shores.counts(year) * 255).astype(np.uint8)))
         write_rivers(rivers(shores, years, borders, early), folder / "rivers", f"{path}/rivers")
         write_json(folder / "index.json", {
-            "name": region.name, "box": region.box, "note": region.note, "sources": [source.title for source in region.sources],
+            "name": region.name, "box": region.box, "cells": region.cells, "inland": not region.sea, "note": region.note, "sources": [source.title for source in region.sources],
             "frames": [{"year": year, "path": f"{path}/{year}.webp"} for year in years], "rivers": f"{path}/rivers/index.json"})
         product = VectorSet(
             id=f"{SOURCE_ID}-{region.id}", layer="inland_water", title=region.name, source_id=record.id, evidence_class="derived_estimate",

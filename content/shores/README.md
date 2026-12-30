@@ -1,19 +1,21 @@
 # Shores and river arms through time
 
-The map adds a coarse change in height to the ground of today, so at every date it draws today's coast at the sea level of that date. That is right for rocky coasts and wrong where rivers have built the land, where people have drained or dug it, or where hollows lie below the sea. Each file here says for one such region where its water was. `pipeline/src/atlas/derivations/shores.py` turns it into images of the distance to the shore, which the map lays over its terrain, and into lines for the arms of the river.
+The map adds a coarse change in height to the ground of today, so at every date it draws today's coast at the sea level of that date. That is right for rocky coasts and wrong where rivers have built the land, where people have drained or dug it, where hollows lie below the sea, or where an inland sea has a level of its own. Each file here says for one such region where its water was. `pipeline/src/atlas/derivations/shores.py` turns it into images of the distance to the shore, which the map lays over its terrain, and into lines for the arms of the river.
 
 ```yaml
 id: nile-delta
 name: Nile delta
 box: [28.9, 29.1, 33.6, 32.6]           # west, south, east, north. The changes fade out towards its edge. No two regions may overlap, but they may touch
-sea: [north]                            # every side of the box that the open sea touches. North if left out
+sea: [north]                            # every side of the box that the open sea touches. North if left out, and [] for an inland sea
 note: ...                               # short, plain sentences in the present tense
 method: ...
 uncertainty: ...
 sources: [{title: ..., url: ...}]       # works that say it, never invented
 attribution: ...                        # the credit on the map
 openstreetmap: [openstreetmap-egypt-2026]   # the extracts with today's water, as ids of sources/
+cells: 64                               # optional: cells of the images to a degree, 250 if left out
 cut_rivers: true                        # Natural Earth's rivers that go on outside end at the box, and `rivers` below has them inside it
+natural_earth: {rivers: [Syr Darya], lakes: [...]}   # only these rivers, and the lakes that lie in this area, make way for the file
 reconstruction_until: 8000 BCE          # until then the sea of the terrain's own reconstruction shows
 
 coasts:                                 # in order of time
@@ -40,7 +42,7 @@ waters:                                 # lakes, lagoons and bays
       - {year: 1990, today: true, area: [...]}   # OpenStreetMap's water inside the area
 
 levels:                                 # lakes that fill a hollow up to a level, in metres above today's sea
-  - {name: Lake Moeris, area: [...], levels: [[8000 BCE, 12], [600, -25], [1950, today]]}
+  - {name: Lake Moeris, area: [...], levels: [[8000 BCE, 12], [600, -25], [1950, today]]}   # `steps: 3` draws the shore for every 3 metres on the way
 
 rivers:                                 # from the parting to the sea, cut where the water of the time begins
   - {name: Canopic arm, lines: [[[31.24, 30.12], ...]], periods: [[5450 BCE, 900]]}
@@ -51,6 +53,11 @@ rivers:                                 # from the parting to the sea, cut where
 ## Rules
 
 - **A region without a shore**, for a river inland, has `coasts: [{year: 2000, today: true}]` and an extract without a coastline there. `indus-valley.yaml` is one.
+- **An inland sea** has `sea: []`, no `coasts` and no `reconstruction_until`, and its water comes from `levels` and `waters` alone. `aral-sea.yaml` and `caspian-sea.yaml` are such seas. `openstreetmap` may be empty where nothing says `today`. The level may lie above or below the ocean's. The map shows these seas from any height, and the others only below 12,000 km.
+- **Cells.** All images on the screen lie in sheets as large as the largest region's image, so a region wider than about 8 degrees needs fewer `cells`. With fewer than 120 a cell is wider than those of the terrain, and `levels` then follow its average.
+- **`natural_earth`** takes out only what it names, also what World at War dates, where the other rivers and lakes in the box should stay.
+- **A level** follows the ground of today. A sea floor that rivers have raised or the wind has moved since gives a wrong shore, so compare its area with a published one.
+- **`steps`** matters where the ground is flat. Between two levels far apart the shore moves so far that pale ground shows halfway.
 - **Between two years** a shore moves evenly. A change within one year, such as a cut dyke, takes two entries a year apart. The distances in the files stop at 30 km, so where a shore moves further than about 50 km, write one or two years in between. Otherwise pale ground that is neither land nor sea shows halfway.
 - **From `none` or to `none`** a lake grows from its middle or shrinks to it.
 - **A beach** stays between the sea and a lagoon drawn by hand. Today's water comes as it is.
@@ -58,7 +65,7 @@ rivers:                                 # from the parting to the sea, cut where
 - **The box cuts today's coastline** at both ends. An extract ends its coastline a little outside its country, and where the coastline ends inside the box, land and sea become one.
 - **A map** needs an open licence, a source record and a reader in `shore_maps.py`. Name it in `attribution`. Rivers narrower than 400 metres are left out of its water, so draw them under `rivers`.
 - **What is an estimate is said** in `uncertainty`, or in a comment at the entry.
-- Natural Earth's undated rivers and lakes that lie wholly inside the box no longer show, so the file needs every river the map should have there. With `cut_rivers` that holds for the large rivers that go on outside too, and for the dated ones inside.
+- Without `natural_earth`, Natural Earth's undated rivers and lakes that lie wholly inside the box no longer show, so the file needs every river the map should have there. With `cut_rivers` that holds for the large rivers that go on outside too, and for the dated ones inside.
 
 ## Check and derive
 

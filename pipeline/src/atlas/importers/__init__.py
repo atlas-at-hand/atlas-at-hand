@@ -214,6 +214,7 @@ from atlas.importers import (
     osm_kosovo,
     osm_chugoku,
     osm_kyushu,
+    osm_kazakhstan,
 )
 from atlas.paths import CONTENT_DIR
 
@@ -377,6 +378,7 @@ DOWNLOADS = {
     onroerend_erfgoed.SOURCE_ID: onroerend_erfgoed.DOWNLOADS,
     osm_afghanistan.SOURCE_ID: osm_afghanistan.DOWNLOADS,
     osm_turkmenistan.SOURCE_ID: osm_turkmenistan.DOWNLOADS,
+    osm_kazakhstan.SOURCE_ID: osm_kazakhstan.DOWNLOADS,
     osm_jordan.SOURCE_ID: osm_jordan.DOWNLOADS,
     osm_guatemala.SOURCE_ID: osm_guatemala.DOWNLOADS,
     osm_myanmar.SOURCE_ID: osm_myanmar.DOWNLOADS,

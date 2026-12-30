@@ -9,10 +9,15 @@ import { useFiles } from './files';
 import { loadImage } from '../gl/device';
 
 const METRES_A_DEGREE = 111_190;
+const CELLS = 250;
 
 export interface ShoreIndex {
   name: string;
   box: readonly [west: number, south: number, east: number, north: number];
+  /** Cells of its images to a degree. Files from before inland seas came leave it out. */
+  cells?: number;
+  /** Whether it holds seas and lakes far from the ocean alone. */
+  inland?: boolean;
   note: string;
   sources: string[];
   /** In order of time. */
@@ -62,7 +67,7 @@ export function inSight(shores: readonly Shores[], camera: { lat: number; lon: n
 export function useShoreScenes(release: string, shores: readonly Shores[], year: number | null): readonly ShoreScene[] {
   return useMemo(() => shores.flatMap(({ index }) => {
     const around = year === null ? null : framesAt(index.frames, year);
-    return around ? [{ box: index.box, before: dataUrl(release, around.before), after: dataUrl(release, around.after), turn: around.turn }] : [];
+    return around ? [{ box: index.box, cells: index.cells ?? CELLS, inland: index.inland ?? false, before: dataUrl(release, around.before), after: dataUrl(release, around.after), turn: around.turn }] : [];
   }), [release, shores, year]);
 }
 
