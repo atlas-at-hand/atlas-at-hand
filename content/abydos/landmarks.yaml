@@ -1,0 +1,327 @@
+# The landmarks of Abydos in Upper Egypt, with the recipe each one is drawn from (web/src/city/landmarks.ts, abydos.ts, thebes.ts, memphis.ts and amarna.ts know
+# the shapes). The keys are explained at the top of content/rome/landmarks.yaml.
+# Places come from OpenStreetMap, whose mappers drew the temple of Seti I, the Osireion, the temple of Ramesses II, the Portal Temple, the Shunet el-Zebib and six of the
+# royal tombs. Other places were read one by one, by eye, from descriptions, small published maps and satellite pictures; README.md says how good they are. No plan was copied.
+# Years are astronomical: -1278 is 1279 BCE. Scholars date the kings before 664 BCE some years to a century differently. When a ruin fell is mostly a guess.
+
+# Umm el-Qa'ab, the cemetery of the first kings.
+- {id: cemetery-u, name: "Cemetery U", at: [26.1764, 31.9080], turn: 39, rank: 3, evidence: excavated,
+   shape: {kind: akhet, form: graves, width: 130, depth: 80, height: 0.6, count: 260},
+   phases: [[-3989, -3000, whole], [-3000, 1899, ruin]],
+   built: "about 4000 to 3100 BCE",
+   text: "The oldest graves of Abydos, about 700 pits in the sand. Some grow larger and richer until they are the graves of rulers. A mark on the map stands for several graves.", wiki: "Umm_El_Qa'ab"}
+- {id: tomb-uj, name: "Tomb U-j", at: [26.17605, 31.90765], turn: 39, rank: 1, evidence: excavated,
+   shape: {kind: abydene, form: royal, width: 10.2, depth: 8.2, height: 0.8, rooms: [4, 3], stelae: false, level: true},
+   phases: [[-3299, -2720, whole], [-2720, 1988, ruin], [1988, 2000, floor], [2000, now, ruin]],
+   built: "about 3300 to 3200 BCE",
+   text: "Twelve rooms of mud brick under a roof of beams, for a ruler who is perhaps called Scorpion. About 700 wine jars of foreign shape stand in three of them. Some 186 small labels with signs are among the oldest writing known. The place is approximate, and so are the years in which it lay open.", wiki: "Umm_El_Qa'ab", also: ["Scorpion_I", "Günter_Dreyer"]}
+- {id: tomb-iry-hor, name: "Tomb of Iry-Hor", at: [26.17550, 31.90895], turn: 39, rank: 4, evidence: excavated,
+   shape: {kind: abydene, form: royal, width: 12, depth: 5, height: 0.8, rooms: [2, 1], stelae: false},
+   phases: [[-3169, -2720, whole], [-2720, 1899, ruin], [1899, 1905, floor], [1905, now, ruin]],
+   built: "about 3170 BCE",
+   text: "Two separate pits for a king from before Narmer, whose name was found on jars here and on a rock in Sinai.", wiki: "Iry-Hor"}
+- {id: tomb-ka, name: "Tomb of Ka", at: [26.17572, 31.90885], turn: 39, rank: 4, evidence: excavated,
+   shape: {kind: abydene, form: royal, width: 9, depth: 6, height: 0.8, rooms: [2, 1], stelae: false},
+   phases: [[-3129, -2720, whole], [-2720, 1902, ruin], [1902, 1905, floor], [1905, now, ruin]],
+   built: "about 3130 BCE",
+   text: "Two brick-lined pits, each about 6 by 3 metres. The king's name stood on more than forty jars and vessels.", wiki: "Ka_(pharaoh)"}
+- {id: tomb-narmer, name: "Tomb of Narmer", at: [26.17596, 31.90862], turn: 39, rank: 2, evidence: excavated,
+   shape: {kind: abydene, form: royal, width: 10, depth: 6, height: 0.8, rooms: [2, 1], stelae: false},
+   phases: [[-3089, -2720, whole], [-2720, 1899, ruin], [1899, 1905, floor], [1905, now, ruin]],
+   built: "about 3100 to 3050 BCE",
+   text: "Two rooms of mud brick for the king whom many take for the first of all Egypt. Next to the work done for him elsewhere, it is a small grave.", wiki: "Narmer"}
+- {id: tomb-aha, name: "Tomb of Hor-Aha", at: [26.17568, 31.90822], turn: 39, rank: 2, evidence: excavated,
+   shape: {kind: abydene, form: royal, width: 26, depth: 11, height: 1, rooms: [3, 1], graves: 36, level: true},
+   phases: [[-3059, -2720, whole], [-2720, 1899, ruin], [1899, 1905, floor], [1905, now, ruin]],
+   built: "about 3050 BCE",
+   text: "Three great chambers, and 36 smaller graves in three rows beside them, drawn here in rows around them. Servants, women, dwarfs and dogs lie there, and young lions. It is the first royal tomb here with people of the court buried beside it.", wiki: "Hor-Aha", also: ["Ancient_Egyptian_retainer_sacrifices"]}
+- {id: tomb-djer, name: "Tomb of Djer, later the tomb of Osiris", at: [26.17530, 31.90768], turn: 39, rank: 1, evidence: excavated,
+   shape: {kind: abydene, form: royal, width: 19, depth: 18, height: 1.1, rooms: [4, 1], graves: 318, level: true},
+   phases: [[-3009, -2720, whole], [-2720, -1940, ruin], [-1940, 400, ruin, {kind: abydene, form: royal, width: 19, depth: 18, height: 1.1, sherds: true, level: true}], [400, 1897, ruin, {kind: abydene, form: royal, width: 19, depth: 18, height: 1.1, sherds: true, level: true}], [1897, 1910, floor], [1910, now, ruin, {kind: abydene, form: royal, width: 19, depth: 18, height: 1.1, sherds: true, level: true}]],
+   built: "about 3000 BCE",
+   text: "318 people lie in rows of small graves around the king. A thousand years later the priests take this tomb for that of the god Osiris. Its stairs are cleared, a stone figure of the god on his bier is put inside, and pilgrims leave their pots here for some 1,500 years.", wiki: "Djer", also: ["Umm_El_Qa'ab"]}
+- {id: tomb-djet, name: "Tomb of Djet", at: [26.17487, 31.90738], turn: 39, rank: 3, evidence: excavated,
+   shape: {kind: abydene, form: royal, width: 13, depth: 11, height: 1, rooms: [4, 1], graves: 174, level: true},
+   phases: [[-2979, -2720, whole], [-2720, -1900, ruin], [-1900, 1896, ruin, {kind: abydene, form: royal, width: 13, depth: 11, height: 1, sherds: true, level: true}], [1896, 1910, floor], [1910, now, ruin, {kind: abydene, form: royal, width: 13, depth: 11, height: 1, sherds: true, level: true}]],
+   built: "about 2980 BCE",
+   text: "The king whose name is a snake, with 174 small graves around him. His slab with the snake and the falcon stands in the Louvre today. The tomb was burned on purpose.", wiki: "Djet", also: ["Émile_Amélineau"]}
+- {id: tomb-merneith, name: "Tomb of Queen Merneith", at: [26.17460, 31.90695], turn: 39, rank: 2, evidence: excavated,
+   shape: {kind: abydene, form: royal, width: 16, depth: 13, height: 1, rooms: [3, 3], graves: 40, level: true},
+   phases: [[-2965, -2720, whole], [-2720, -1900, ruin], [-1900, 1900, ruin, {kind: abydene, form: royal, width: 16, depth: 13, height: 1, sherds: true, level: true}], [1900, now, floor]],
+   built: "about 2965 BCE",
+   text: "A queen buried like a king, probably because she ruled for her young son Den. At least 40 servants lie around her. Petrie took the tomb for that of an unknown king.", wiki: "Merneith"}
+- {id: tomb-den, name: "Tomb of Den", at: [26.17440, 31.90776], turn: 39, rank: 1, evidence: excavated,
+   shape: {kind: abydene, form: royal, width: 17, depth: 23, height: 1.2, rooms: [1, 2], graves: 136, level: true},
+   phases: [[-2929, -2720, whole], [-2720, -1900, ruin], [-1900, 1900, ruin, {kind: abydene, form: royal, width: 17, depth: 23, height: 1.2, sherds: true, level: true}], [1900, now, floor]],
+   built: "about 2930 BCE",
+   text: "The first tomb here with a staircase, so that it could be finished and filled while the king lived. Its floor was red and black granite from Aswan. 136 men and women were buried around him at the same time.", wiki: "Den_(pharaoh)"}
+- {id: tomb-anedjib, name: "Tomb of Anedjib", at: [26.17452, 31.90845], turn: 39, rank: 4, evidence: excavated,
+   shape: {kind: abydene, form: royal, width: 16.4, depth: 9, height: 0.9, rooms: [2, 1], graves: 64, level: true},
+   phases: [[-2919, -2720, whole], [-2720, -1900, ruin], [-1900, 1900, ruin, {kind: abydene, form: royal, width: 16.4, depth: 9, height: 0.9, sherds: true, level: true}], [1900, 1910, floor], [1910, now, ruin, {kind: abydene, form: royal, width: 16.4, depth: 9, height: 0.9, sherds: true, level: true}]],
+   built: "about 2920 BCE",
+   text: "The smallest of the royal tombs of the First Dynasty, 16.4 by 9 metres, with 64 small graves around it.", wiki: "Anedjib"}
+- {id: tomb-semerkhet, name: "Tomb of Semerkhet", at: [26.17413, 31.90807], turn: 39, rank: 3, evidence: excavated,
+   shape: {kind: abydene, form: royal, width: 21, depth: 13, height: 1.1, rooms: [5, 1], level: true},
+   phases: [[-2909, -2720, whole], [-2720, -1900, ruin], [-1900, 1899, ruin, {kind: abydene, form: royal, width: 21, depth: 13, height: 1.1, sherds: true, level: true}], [1899, now, floor]],
+   built: "about 2910 BCE",
+   text: "Here 67 small graves lie against the king's chamber and one mound covers them all. That is one of the reasons to think that these people were killed when he was buried.", wiki: "Semerkhet", also: ["Ancient_Egyptian_retainer_sacrifices"]}
+- {id: tomb-qaa, name: "Tomb of Qa'a", at: [26.17390, 31.90788], turn: 39, rank: 3, evidence: excavated,
+   shape: {kind: abydene, form: royal, width: 22, depth: 12, height: 1.1, rooms: [5, 1], level: true},
+   phases: [[-2889, -2720, whole], [-2720, -1900, ruin], [-1900, 1900, ruin, {kind: abydene, form: royal, width: 22, depth: 12, height: 1.1, sherds: true, level: true}], [1900, now, floor]],
+   built: "about 2890 BCE",
+   text: "The last king of the First Dynasty, and the last with a crowd of people buried beside him: 26 of them. After him servants made of clay and stone take their place.", wiki: "Qa'a", also: ["Ancient_Egyptian_retainer_sacrifices"]}
+- {id: tomb-peribsen, name: "Tomb of Peribsen", at: [26.17547, 31.90715], turn: 39, rank: 3, evidence: excavated,
+   shape: {kind: abydene, form: royal, width: 16, depth: 13, height: 1, rooms: [3, 3], level: true},
+   phases: [[-2729, -2720, whole], [-2720, -1940, ruin], [-1940, 1899, ruin, {kind: abydene, form: royal, width: 16, depth: 13, height: 1, sherds: true, level: true}], [1899, now, floor]],
+   built: "about 2730 BCE",
+   text: "After some 150 years in which the kings were buried at Saqqara, one is buried here again, in a tomb built in haste. On his slabs stands the animal of the god Seth in place of the falcon.", wiki: "Seth-Peribsen"}
+- {id: tomb-khasekhemwy, name: "Tomb of Khasekhemwy", at: [26.17272, 31.90806], turn: 58, rank: 1, evidence: excavated,
+   shape: {kind: abydene, form: royal, width: 70, depth: 14, height: 1.4, rooms: [18, 3], level: true},
+   phases: [[-2688, -2150, whole], [-2150, 1897, ruin, {kind: abydene, form: royal, width: 70, depth: 14, height: 1.4, sherds: true, level: true}], [1897, now, floor]],
+   built: "about 2690 BCE",
+   text: "The last royal tomb of the old cemetery, 70 metres long, with 58 rooms in a row around a chamber of cut limestone, one of the oldest rooms of stone known. Robbers missed his sceptre of gold and red stone.", wiki: "Khasekhemwy"}
+
+# The enclosures of the kings beside the town, and the boats.
+- {id: enclosure-aha, name: "Enclosures of Hor-Aha", at: [26.19080, 31.90985], turn: 48.6, rank: 4, evidence: excavated,
+   shape: {kind: abydene, form: fort, width: 33, depth: 22, height: 5, thick: 2, graves: 12, left: 0.12},
+   phases: [[-3059, -3040, whole], [-3040, 1950, ruin]],
+   built: "about 3050 BCE",
+   text: "The oldest of the walled places by the town, found from 2001 on. There were three; one is drawn. People of the court lie in graves around it, and ten donkeys lay beside another. It seems to have been pulled down soon after the burial of the king.", wiki: "https://www.penn.museum/sites/expedition/abydos-2/", also: ["Hor-Aha"]}
+- {id: enclosure-djer, name: "Enclosure of Djer", at: [26.19085, 31.90745], turn: 48.6, rank: 3, evidence: excavated,
+   shape: {kind: abydene, form: fort, width: 96, depth: 53, height: 7, thick: 3, graves: 269, left: 0.1},
+   phases: [[-3014, -2990, whole], [-2990, 1950, ruin]],
+   built: "about 3010 BCE",
+   text: "A wall around an open court, for the rites of the dead king. 269 small graves stand in rows around it. Only their outline shows today where the wall was.", wiki: "https://www.penn.museum/sites/expedition/abydos-2/", also: ["Djer"]}
+- {id: western-mastaba, name: "The Western Mastaba", at: [26.19012, 31.90888], turn: 48.6, rank: 4, evidence: excavated,
+   shape: {kind: abydene, form: fort, width: 60, depth: 28, height: 6, thick: 3, chapel: false, left: 0.14},
+   phases: [[-2909, -2880, whole], [-2880, 1950, ruin]],
+   built: "about 2900 BCE",
+   text: "Petrie took it for a tomb. It is another enclosure, probably of a king from the end of the First Dynasty.", wiki: "https://www.penn.museum/sites/expedition/abydos-2/"}
+- {id: enclosure-peribsen, name: "Enclosure of Peribsen, the Middle Fort", at: [26.19037, 31.90665], turn: 48.6, rank: 3, evidence: excavated,
+   shape: {kind: abydene, form: fort, width: 100, depth: 55, height: 7.5, thick: 3, left: 0.12},
+   phases: [[-2729, -2690, whole], [-2690, now, ruin]],
+   built: "about 2730 BCE",
+   text: "Seals of the king were found by its eastern door and in a shrine inside. Its walls are nearly gone.", wiki: "Seth-Peribsen"}
+- {id: shunet-el-zebib, name: "Shunet el-Zebib", at: [26.18950, 31.90803], turn: 48.6, rank: 1, evidence: standing,
+   shape: {kind: abydene, form: fort, width: 137, depth: 77, height: 11.5, thick: 5, outer: true, left: 0.92},
+   phases: [[-2689, -2200, whole], [-2200, 2001, ruin], [2001, now, floor, {kind: abydene, form: fort, width: 137, depth: 77, height: 11.5, thick: 5, outer: true, left: 0.9}]],
+   built: "about 2690 BCE",
+   text: "The enclosure of King Khasekhemwy, whose brick walls have stood up to 11 metres high for 4,700 years. It is not a fort. Its name means a store of raisins. In the last centuries before our era people buried ibises in it, and hornets hollow out its bricks today. Since 2001 its holes are being filled with new bricks, some 250,000 of them.", wiki: "Shunet_El_Zebib", also: ["https://abydos.org/khasekhemwy"]}
+- {id: boat-graves, name: "Boat graves", at: [26.19015, 31.90955], turn: 48.6, rank: 2, evidence: excavated,
+   shape: {kind: abydene, form: boats, width: 60, depth: 27, height: 0.5, count: 14},
+   phases: [[-3054, -2700, whole], [-2700, 1991, ruin], [1991, 2003, floor], [2003, now, ruin]],
+   built: "about 3000 BCE",
+   text: "Fourteen boats some 23 metres long lie side by side, each in a grave of brick in the shape of a boat, plastered white. Their planks of tamarisk were tied together with rope. They are among the oldest boats of planks known. Which king they were for is not known, perhaps Aha or Djer.", wiki: "Abydos_boats", also: ["https://www.penn.museum/sites/expedition/boat-graves-and-pyramid-origins/"]}
+- {id: brewery, name: "The brewery of the first kings", at: [26.19235, 31.90590], turn: 48.6, rank: 1, evidence: inferred,
+   shape: {kind: abydene, form: brewery, width: 56, depth: 34, height: 1.7, count: 8, level: true},
+   phases: [[-3099, -2990, whole], [-2990, 2018, ruin], [2018, 2022, floor], [2022, now, ruin]],
+   built: "about 3100 BCE",
+   text: "Long sheds, each with about forty vats in two rows over fires, for beer that probably went to the rites of the first kings. At least eight are counted. It is the oldest brewery of this size known. It was dug out from 2018 on. It lies in the north of the desert strip; its exact place on the map is a guess.", wiki: "https://abydos.org/brewery", also: ["https://issuu.com/nyuifa/docs/ifaannual2020-2021/40", "Abydos,_Egypt"]}
+- {id: deir-sitt-damiana, name: "Monastery of Apa Moses, Deir Sitt Damiana", at: [26.19228, 31.90705], turn: 48.6, rank: 2, evidence: standing,
+   shape: {kind: abydene, form: deir, width: 32, depth: 27, height: 5.5, rooms: [5, 4]},
+   phases: [[1200, now, whole]],
+   built: "age unknown",
+   text: "A Coptic monastery and village inside the walls of an enclosure of the early kings. The village has stood since the Middle Ages. It bears the names of Saint Damiana and of Moses, a monk of Abydos who founded monasteries in late antiquity. When its church was built is not known here, and 1200 is a guess.", wiki: "https://de.wikipedia.org/wiki/Abydos_(%C3%84gypten)", also: ["Abydos,_Egypt"]}
+
+# Kom es-Sultan: the town and the temple of Osiris.
+- {id: temple-khentiamentiu, name: "Temple of Khentiamentiu", at: [26.1921, 31.9113], turn: 38, rank: 2, evidence: excavated, earlier: ["Shrine of the jackal god", -2600],
+   shape: {kind: naos, width: 16, depth: 22, height: 5, stone: mudbrick},
+   phases: [[-3079, -2600, whole, {kind: naos, width: 9, depth: 12, height: 3.6, stone: mudbrick}], [-2600, -2290, whole], [-2290, -1960, whole, {kind: naos, width: 20, depth: 27, height: 6, columns: 4, stone: mudbrick}]],
+   built: "from about 3100 BCE on, larger under Pepi I about 2300 BCE",
+   text: "The god of the oldest temple is Khentiamentiu, the foremost of the westerners, that is of the dead. In time he becomes one with Osiris. Nine or ten temples follow each other on this spot, each on the remains of the last. In one of their stores lay the only known portrait of King Khufu, of ivory and as long as a finger.", wiki: "Kom_El_Sultan", also: ["Abydos,_Egypt", "Khufu_Statuette"]}
+- {id: temple-osiris, name: "Temple of Osiris", at: [26.19206, 31.91126], turn: 38, rank: 1, evidence: excavated,
+   shape: {kind: papyrus, width: 34, depth: 48, height: 8, columns: [6, 6], stone: limestone, standing: 0, walls: 0.12},
+   phases: [[-1959, -1460, whole, {kind: naos, width: 24, depth: 34, height: 7, columns: 6, stone: limestone}], [-1460, -369, whole], [-369, 400, whole, {kind: papyrus, width: 44, depth: 60, height: 9.5, columns: [8, 7], stone: limestone}], [400, 1200, ruin, {kind: papyrus, width: 44, depth: 60, height: 9.5, columns: [8, 7], standing: 0.12, walls: 0.2, stone: limestone}], [1200, now, ruin, {kind: papyrus, width: 44, depth: 60, height: 9.5, columns: [8, 7], standing: 0, walls: 0.07, stone: limestone}]],
+   built: "rebuilt by Senusret I about 1950 BCE, Thutmose III about 1450 BCE, Amasis about 550 BCE and Nectanebo I about 370 BCE",
+   text: "The main temple of Abydos, where the feast of the god begins and ends. King after king builds it anew. Most of its limestone went into the lime kilns, and only foundations are left. What it looked like in each age is an estimate.", wiki: "Kom_El_Sultan", also: ["Abydos,_Egypt", "https://abydos.org/osiris"]}
+- {id: osiris-pylon, name: "Gate of the temple of Osiris", at: [26.19238, 31.91155], turn: 38, rank: 3, evidence: inferred,
+   shape: {kind: bekhen, width: 44, depth: 7, height: 14, gate: [5, 8], masts: 1, stone: limestone},
+   phases: [[-1449, 400, whole], [400, 900, ruin]],
+   built: "about 1450 BCE",
+   text: "Thutmose III gives the temple a great gateway of granite. That it stood between two towers, and how high, is an estimate.", wiki: "Abydos,_Egypt"}
+- {id: amasis-shrine, name: "Shrine of Amasis", at: [26.1918, 31.91104], turn: 38, rank: 4, evidence: inferred,
+   shape: {kind: naos, width: 5, depth: 6, height: 5, stone: granite},
+   phases: [[-559, 400, whole], [400, 1200, ruin]],
+   built: "about 560 to 530 BCE",
+   text: "A shrine cut from a single block of red granite for the figure of the god. It stood inside the temple; it is drawn behind it so that it can be seen.", wiki: "Abydos,_Egypt"}
+- {id: portal-temple, name: "The Portal Temple of Ramesses II", at: [26.19179, 31.91004], turn: 41, rank: 2, evidence: excavated,
+   shape: {kind: papyrus, width: 45, depth: 40, height: 7.5, columns: [8, 6], court: 1, sides: [front, back], square: true, stone: limestone, standing: 0.12, walls: 0.12},
+   phases: [[-1274, 100, whole], [100, now, ruin]],
+   built: "about 1290 to 1260 BCE",
+   text: "A temple beside the wall of Osiris, begun perhaps under Seti I. Four huge columns and two courts are left. On scraps of pottery the foremen kept account of the boats, the stones and the gangs. Under its lost back rooms lay the older chapels of the pilgrims.", wiki: "Portal_Temple"}
+- {id: portal-temple-halls, name: "Back rooms of the Portal Temple", at: [26.19153, 31.90979], turn: 41, rank: 4, evidence: inferred,
+   shape: {kind: naos, width: 30, depth: 32, height: 6.5, stone: limestone, walls: 0.05},
+   phases: [[-1274, 100, whole], [100, now, ruin]],
+   built: "about 1290 to 1260 BCE",
+   text: "Nothing of the back of the temple is left. What is drawn is a guess after other temples.", wiki: "Portal_Temple"}
+- {id: chapels-terrace, name: "Chapels at the Terrace of the Great God", at: [26.19163, 31.90985], turn: 41, rank: 1, evidence: excavated,
+   shape: {kind: abydene, form: chapels, width: 88, depth: 66, height: 4.2, count: 130},
+   phases: [[-1929, -1330, whole], [-1330, -1290, ruin]],
+   built: "about 1930 to 1650 BCE",
+   text: "Families put up small vaulted chapels here with slabs that bear their names, so that they can share for ever in the procession of Osiris and in its offerings. Nobody is buried in them. There are large ones for officials and some no bigger than a box. Each is drawn after a rule, not after a plan.", wiki: "https://www.penn.museum/sites/expedition/abydos-and-the-university-museum/", also: ["Portal_Temple"]}
+- {id: chapels-north, name: "Chapels behind the wall of Osiris", at: [26.19222, 31.90928], turn: 41, rank: 3, evidence: excavated,
+   shape: {kind: abydene, form: chapels, width: 74, depth: 50, height: 3.4, count: 80},
+   phases: [[-1899, -1290, whole], [-1290, 1899, ruin]],
+   built: "about 1900 to 1650 BCE",
+   text: "More chapels and slabs of the Middle Kingdom, which visitors and later graves crowd out. Mariette's men took hundreds of the slabs without noting where they had stood.", wiki: "Abydos,_Egypt", also: ["Ikhernofret_Stela"]}
+- {id: thutmose-chapel, name: "Chapel of Thutmose III", at: [26.19085, 31.91075], turn: 221, rank: 4, evidence: excavated,
+   shape: {kind: naos, width: 9, depth: 14, height: 5, columns: 2, stone: limestone, walls: 0.1},
+   phases: [[-1449, 100, whole], [100, now, ruin]],
+   built: "about 1450 BCE",
+   text: "A small chapel of limestone where the desert way of the procession begins. Trees stood before it.", wiki: "https://www.penn.museum/sites/expedition/abydos-2/"}
+- {id: north-cemetery, name: "North Cemetery", at: [26.19190, 31.90835], turn: 48.6, rank: 3, evidence: excavated,
+   shape: {kind: akhet, form: graves, width: 90, depth: 80, height: 0.7, count: 190},
+   phases: [[-2100, 300, whole], [300, 1858, ruin]],
+   built: "about 2100 BCE to Roman times",
+   text: "For more than two thousand years people of Abydos are buried here, poor and rich, close together and over older graves. A mark stands for many of them.", wiki: "Abydos,_Egypt"}
+- {id: middle-cemetery, name: "Middle Cemetery", at: [26.18770, 31.91290], turn: 43, rank: 3, evidence: excavated,
+   shape: {kind: akhet, form: graves, width: 190, depth: 130, height: 0.8, count: 300},
+   phases: [[-2420, 300, whole], [300, 1858, ruin]],
+   built: "from about 2400 BCE on",
+   text: "The cemetery on the ridge across the desert way, begun by the officials of the Old Kingdom.", wiki: "Autobiography_of_Weni"}
+- {id: tomb-weni, name: "Tomb of Weni", at: [26.18735, 31.91120], turn: 43, rank: 3, evidence: excavated,
+   shape: {kind: niched, width: 29, depth: 29, height: 5, niches: 7},
+   phases: [[-2269, -1700, whole], [-1700, now, ruin]],
+   built: "about 2270 BCE",
+   text: "Weni served three kings as judge, general and governor, and had his life written on the wall of his tomb here. Mariette took the text to Cairo and lost the place, which was found again in 1999. Size and place are approximate.", wiki: "Autobiography_of_Weni"}
+
+# The temples of Seti I and Ramesses II.
+- {id: seti-pylon, name: "First pylon of Seti's temple", at: [26.18571, 31.91972], turn: 36.5, rank: 3, evidence: excavated,
+   shape: {kind: bekhen, width: 64, depth: 9, height: 17, gate: [6, 10], masts: 2, stone: limestone, left: 0.08, right: 0.08},
+   phases: [[-1274, 500, whole], [500, now, ruin]],
+   built: "about 1290 to 1270 BCE",
+   text: "The front of the temple, finished by Ramesses II. Nearly all of it is gone; its height is an estimate.", wiki: "Temple_of_Seti_I_(Abydos)"}
+- {id: seti-first-court, name: "First court of Seti's temple", at: [26.18546, 31.91952], turn: 36.5, rank: 4, evidence: excavated,
+   shape: {kind: papyrus, width: 57, depth: 56, height: 8, columns: [12, 11], court: 1, sides: [back], square: true, stone: limestone, standing: 0.1, walls: 0.2},
+   phases: [[-1274, 500, whole], [500, now, ruin]],
+   built: "about 1280 to 1270 BCE",
+   text: "Ramesses II has himself and his battles carved around the court that his father left unfinished.", wiki: "Temple_of_Seti_I_(Abydos)"}
+- {id: seti-second-court, name: "Second court of Seti's temple", at: [26.18505, 31.91919], turn: 36.5, rank: 4, evidence: standing,
+   shape: {kind: papyrus, width: 57, depth: 52, height: 8.5, columns: [12, 10], court: 1, sides: [back], square: true, stone: limestone, standing: 1, walls: 0.35},
+   phases: [[-1274, 700, whole], [700, now, ruin]],
+   built: "about 1280 to 1270 BCE",
+   text: "Twelve square pillars before the halls are the front that visitors see today. Behind them Ramesses II closed six of the seven doors.", wiki: "Temple_of_Seti_I_(Abydos)"}
+- {id: seti-temple, name: "Temple of Seti I", at: [26.18464, 31.91884], turn: 36.5, rank: 1, evidence: standing,
+   shape: {kind: papyrus, width: 57, depth: 64, height: 9, columns: [14, 6], stone: limestone, level: true},
+   phases: [[-1284, now, whole]],
+   built: "about 1290 to 1279 BCE, finished by Ramesses II",
+   text: "Two halls of columns and seven chapels side by side, for Osiris, Isis, Horus, Amun, Ra-Horakhty, Ptah and the king himself. Its reliefs are among the finest of Egypt. A beam in it shows the so-called helicopter: titles of Seti that Ramesses II had filled with plaster and carved over, until the plaster fell and both could be seen at once.", wiki: "Temple_of_Seti_I_(Abydos)", also: ["Helicopter_hieroglyphs"]}
+- {id: seti-annex, name: "Gallery of the Kings and southern rooms", at: [26.18424, 31.91927], turn: 36.5, rank: 2, evidence: standing,
+   shape: {kind: papyrus, width: 64, depth: 44, height: 6, columns: [10, 6], stone: limestone, standing: 0.6, walls: 0.9, level: true},
+   phases: [[-1284, 700, whole], [700, now, ruin]],
+   built: "about 1290 to 1279 BCE",
+   text: "On the wall of a corridor Seti and his son Ramesses make offerings to 76 kings before them, from Menes on. Some are left out without a word, such as Hatshepsut and Akhenaten. It is one of the main sources for the order of the kings. The rooms for boats and slaughter lie behind it.", wiki: "Abydos_King_List", also: ["Temple_of_Seti_I_(Abydos)"]}
+- {id: seti-palace, name: "Small palace beside the temple", at: [26.18509, 31.92003], turn: 36.5, rank: 4, evidence: excavated,
+   shape: {kind: akhet, form: offices, width: 60, depth: 26, height: 4.5, rows: 2},
+   phases: [[-1274, -1000, whole], [-1000, 1900, ruin], [1950, now, ruin]],
+   built: "about 1275 BCE",
+   text: "A hall and rooms for the king on his visits, among the stores. Its size is an estimate. It was dug out in the 1950s.", wiki: "Abydos,_Egypt", also: ["Dorothy_Eady"]}
+- {id: seti-magazines, name: "Stores of Seti's temple", at: [26.1847, 31.91968], turn: 126.5, rank: 3, evidence: excavated,
+   shape: {kind: vaults, width: 82, depth: 58, height: 4.5, count: 16},
+   phases: [[-1279, 300, whole], [300, 1900, ruin], [1950, now, floor]],
+   built: "about 1280 BCE",
+   text: "Long vaulted rooms of mud brick for grain, wine and cloth. A temple is also a great household, and most of the people who work for it are farmers, bakers, weavers and boatmen.", wiki: "Abydos,_Egypt"}
+- {id: osireion, name: "The Osireion", at: [26.18414, 31.91843], turn: 36.5, rank: 1, evidence: standing,
+   shape: {kind: abydene, form: osireion, width: 31, depth: 39, height: 4, sunk: 9, reach: 112},
+   phases: [[-1284, 400, whole], [400, 1913, ruin], [1913, now, floor]],
+   built: "about 1290 BCE, its passage decorated under Merneptah about 1210 BCE",
+   text: "A hall under the ground behind the temple, with an island and ten pillars of red granite in a ring of water, as a tomb for Osiris and for Seti as Osiris. Because it is so plain and so deep, some hold it to be far older than Seti. Archaeologists date it to him by his name in its joints, its plan and its place on the axis of his temple. The ground water stands in it today.", wiki: "Osireion", also: ["Abydos,_Egypt"]}
+- {id: ramesses-pylon, name: "Gate of the temple of Ramesses II", at: [26.18691, 31.91674], turn: 43, rank: 4, evidence: standing,
+   shape: {kind: bekhen, width: 40, depth: 6, height: 11, gate: [4.5, 7], stone: limestone, left: 0.1, right: 0.1},
+   phases: [[-1276, 500, whole], [500, now, ruin]],
+   built: "about 1275 BCE",
+   text: "Only the lowest courses of the gate are left. Its towers and their height are estimates.", wiki: "Abydos,_Egypt"}
+- {id: ramesses-court, name: "Court of the temple of Ramesses II", at: [26.18661, 31.91642], turn: 43, rank: 3, evidence: standing,
+   shape: {kind: papyrus, width: 38, depth: 34, height: 6.5, columns: [8, 7], court: 1, square: true, osirides: true, stone: limestone, standing: 0.8, walls: 0.35},
+   phases: [[-1276, 500, whole], [500, now, ruin]],
+   built: "about 1275 BCE",
+   text: "Square pillars stand around the court, with the king before them in the shape of Osiris.", wiki: "Abydos,_Egypt"}
+- {id: ramesses-temple, name: "Temple of Ramesses II", at: [26.18638, 31.91618], turn: 43, rank: 1, evidence: standing,
+   shape: {kind: papyrus, width: 38, depth: 36, height: 7, columns: [8, 6], square: true, stone: limestone, standing: 0.3, walls: 0.3, level: true},
+   phases: [[-1276, 500, whole], [500, now, ruin]],
+   built: "about 1275 BCE",
+   text: "The king builds his own, smaller temple near his father's. The battle of Kadesh runs around its outer walls, of which the lower parts stand. A second list of kings was broken out of it and sold to the British Museum in 1837.", wiki: "Abydos,_Egypt", also: ["Abydos_King_List"]}
+- {id: ramesses-magazines, name: "Stores of the temple of Ramesses II", at: [26.18677, 31.91612], turn: 313, rank: 4, evidence: excavated,
+   shape: {kind: vaults, width: 90, depth: 26, height: 4, count: 16},
+   phases: [[-1274, 300, whole], [300, 1980, ruin], [1980, now, floor]],
+   built: "about 1275 BCE",
+   text: "Vaulted rooms of brick beside the temple.", wiki: "Abydos,_Egypt"}
+- {id: excavators-house, name: "House of the excavators", at: [26.18480, 31.91582], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: block, width: 26, depth: 22, height: 4.5, style: plaster},
+   phases: [[1967, now, whole]],
+   built: "1967",
+   text: "The University of Pennsylvania and its partners have worked from a house here since 1967. An older one stood in its place, from the digs before the First World War. That it is this one of the two houses in the desert was read from a satellite picture.", wiki: "https://www.penn.museum/sites/expedition/abydos-and-the-university-museum/"}
+
+# South Abydos: Senusret III, his town, and the kings around him.
+- {id: senusret-temple-gate, name: "Gate of the temple of Senusret III", at: [26.17863, 31.92852], turn: 25, rank: 4, evidence: excavated,
+   shape: {kind: bekhen, width: 44, depth: 6, height: 9, gate: [4, 6], stone: mudbrick, left: 0.12, right: 0.1},
+   phases: [[-1849, -1650, whole], [-1650, now, ruin]],
+   built: "about 1850 BCE",
+   text: "The front of the temple towards the fields and the river. Its height is an estimate.", wiki: "Wah-Sut"}
+- {id: senusret-temple, name: "Temple of Senusret III", at: [26.17837, 31.92838], turn: 25, rank: 2, evidence: excavated,
+   shape: {kind: naos, width: 18, depth: 34, height: 7, columns: 6, stone: limestone, walls: 0.08},
+   phases: [[-1849, -1650, whole], [-1650, now, ruin]],
+   built: "about 1850 BCE",
+   text: "Here the dead king is given bread and beer each day. Thousands of beakers and the seals of boxes and doors were found in its rubbish. The bakers and brewers worked beside it, on some 6,000 square metres.", wiki: "Wah-Sut", also: ["Senusret_III"]}
+- {id: temple-bakery, name: "Bakeries and breweries of the temple", at: [26.17809, 31.92904], turn: 25, rank: 4, evidence: excavated,
+   shape: {kind: akhet, form: stores, width: 60, depth: 46, height: 3.2, rows: 3},
+   phases: [[-1849, -1650, whole], [-1650, 1994, ruin]],
+   built: "about 1850 BCE",
+   text: "Broken bread moulds and beer jars cover the ground east of the temple.", wiki: "Wah-Sut"}
+- {id: mayors-house, name: "The mayor's house of Wah-Sut", at: [26.17720, 31.93170], turn: 16, rank: 1, evidence: excavated,
+   shape: {kind: akhet, form: offices, width: 53, depth: 83, height: 5, rows: 4, level: true},
+   phases: [[-1849, -1640, whole], [-1640, 1994, ruin], [1994, now, floor]],
+   built: "about 1850 BCE",
+   text: "The largest house of the town, 53 by about 83 metres, with a granary of ten rooms and a hall with columns. Six mayors are known by name who lived here one after the other, one of them the son of the last. Later Reniseneb, a king's daughter, has rooms where the granary was. A painted brick that women used in childbirth was found in it.", wiki: "Wah-Sut", also: ["https://www.penn.museum/sites/expedition/wah-sut-excavating-a-middle-kingdom-town/", "https://www.penn.museum/documents/publications/expedition/48-2/Mayor.pdf"]}
+- {id: senusret-tomb, name: "Tomb of Senusret III", at: [26.17125, 31.9242], turn: 25, rank: 1, evidence: excavated,
+   shape: {kind: hypogeum, width: 10, height: 3.5, court: 22, stone: mudbrick},
+   phases: [[-1849, -1650, whole], [1902, 2011, ruin], [2011, now, whole, {kind: shed, width: 9, depth: 49, height: 5, spans: 1}]],
+   built: "about 1850 BCE",
+   text: "A passage runs 180 metres into the rock, some 30 metres deep, and bends around chambers lined with quartzite and limestone. Its walls copy a brick palace. The hill above it was called the Mountain of Anubis, and seen from the temple it has the shape of a pyramid. Whether the king was buried here or at his pyramid at Dahshur is debated. A roof covers its entrance since 2011 or 2012.", wiki: "Senusret_III", also: ["Wah-Sut"]}
+- {id: tomb-s9, name: "Tomb S9, perhaps of Neferhotep I", at: [26.17250, 31.92450], turn: 25, rank: 3, evidence: excavated,
+   shape: {kind: cased, side: 32, height: 20, casing: none},
+   phases: [[-1729, -1640, whole], [-1640, now, ruin, {kind: heap, side: 38, height: 1.6, stone: mudbrick}]],
+   built: "about 1730 BCE",
+   text: "A royal tomb of the 13th Dynasty behind a wavy white wall. Whether a small pyramid or a flat mound stood on it is open; a pyramid is drawn.", wiki: "S_9_(Abydos)"}
+- {id: tomb-s10, name: "Tomb S10, probably of Sobekhotep IV", at: [26.17240, 31.92370], turn: 25, rank: 3, evidence: excavated,
+   shape: {kind: cased, side: 28, height: 18, casing: none},
+   phases: [[-1719, -1640, whole], [-1640, now, ruin, {kind: heap, side: 34, height: 1.6, stone: mudbrick}]],
+   built: "about 1720 BCE",
+   text: "Robbed within a few generations, on the orders of later kings. Its sarcophagus chamber of red quartzite, 60 tons, was dragged to another king's tomb, and the planks of its coffin went into the tomb of Senebkay. The pyramid is a guess.", wiki: "S_10_(Abydos)"}
+- {id: tomb-senebkay, name: "Tomb of Senebkay", at: [26.17258, 31.92328], turn: 25, rank: 1, evidence: excavated,
+   shape: {kind: abydene, form: royal, width: 8, depth: 16, height: 0.9, rooms: [1, 4], stelae: false},
+   phases: [[-1629, -1600, whole], [-1600, 2014, ruin], [2014, now, floor]],
+   built: "about 1650 to 1600 BCE",
+   text: "A king nobody had heard of until January 2014. He was killed at 35 to 40 years of age, with 18 wounds from axes and other weapons on his bones. His small tomb is built of stones and boards from older ones. He and the men in the tombs beside his may belong to a short line of kings who ruled only this region. Not all scholars agree.", wiki: "Senebkay", also: ["Abydos_Dynasty"]}
+
+# South Abydos: Ahmose.
+- {id: ahmose-pyramid, name: "Pyramid of Ahmose", at: [26.1751, 31.9377], turn: 44, rank: 1, evidence: standing,
+   shape: {kind: cased, side: 52.5, height: 45},
+   phases: [[-1534, -1529, whole, {kind: cased, side: 52.5, height: 45, built: 0.4}], [-1529, -300, whole], [-300, now, ruin, {kind: heap, side: 86, height: 10}]],
+   built: "about 1530 BCE",
+   text: "The last pyramid that a king of Egypt builds in Egypt, 52.5 metres wide and once about 45 high. It is a memorial without any room inside. When its casing of limestone was taken, the sand and rubble within ran out to the low hill of today.", wiki: "Pyramid_of_Ahmose"}
+- {id: ahmose-temple, name: "Pyramid temple of Ahmose", at: [26.1755, 31.93813], turn: 44, rank: 2, evidence: excavated,
+   shape: {kind: papyrus, width: 42, depth: 46, height: 6, columns: [8, 8], court: 2, sides: [back], stone: mudbrick, standing: 0, walls: 0.12},
+   phases: [[-1529, -1150, whole], [-1150, now, ruin]],
+   built: "about 1530 BCE",
+   text: "More than 2,000 broken pieces of painted relief were found here. They show ships, archers and the king's war against the Hyksos, with the oldest pictures of horses and chariots in Egypt.", wiki: "Pyramid_of_Ahmose"}
+- {id: ahmose-temple-c, name: "Temple of Ahmose-Nefertari", at: [26.17514, 31.93838], turn: 44, rank: 4, evidence: excavated,
+   shape: {kind: naos, width: 20, depth: 28, height: 5, stone: mudbrick, walls: 0.12},
+   phases: [[-1524, -1150, whole], [-1150, now, ruin]],
+   built: "about 1525 BCE",
+   text: "One of three small temples by the corner of the pyramid, for the king's sister and wife. Centuries later people still ask the dead king for his judgement when his image is carried past them in a boat.", wiki: "Pyramid_of_Ahmose"}
+- {id: tetisheri-pyramid, name: "Pyramid of Tetisheri", at: [26.17060, 31.93510], turn: 34, rank: 2, evidence: excavated,
+   shape: {kind: cased, side: 22, height: 18},
+   phases: [[-1527, -300, whole], [-300, 1950, ruin, {kind: heap, side: 28, height: 2.4, stone: mudbrick}], [1950, now, ruin, {kind: heap, side: 28, height: 1.6, stone: mudbrick}]],
+   built: "about 1527 BCE",
+   text: "On a slab found here in 1902 Ahmose tells his wife that he will build a pyramid for his grandmother Tetisheri, though she has a tomb at Thebes. The excavators took this pile of bricks for a shrine. That it was the pyramid itself was shown a hundred years later, in 2004.", wiki: "Pyramid_of_Ahmose", also: ["Tetisheri"]}
+- {id: ahmose-osiris-tomb, name: "Osiris tomb of Ahmose", at: [26.16580, 31.93350], turn: 25, rank: 4, evidence: excavated,
+   shape: {kind: hypogeum, width: 4, height: 2.4, court: 6, stone: limestone},
+   phases: [[-1527, now, whole]],
+   built: "about 1527 BCE",
+   text: "A plain hole in the sand leads to a winding passage with a hall of 18 pillars cut from the rock. It is a tomb for the god, not for a man.", wiki: "Pyramid_of_Ahmose"}
+- {id: ahmose-terraces, name: "Terrace temple of Ahmose", at: [26.16400, 31.93240], turn: 25, rank: 3, evidence: excavated,
+   shape: {kind: djeser, width: 60, terraces: [[16, 4], [16, 4]], top: 18, ramp: 6, stone: mudbrick, standing: 0},
+   phases: [[-1527, -1150, whole], [-1150, now, ruin]],
+   built: "about 1527 BCE",
+   text: "Terraces of brick and rough stone climb the foot of the cliff at the end of the king's line of buildings. Small boats and pots were left here as gifts.", wiki: "Pyramid_of_Ahmose"}

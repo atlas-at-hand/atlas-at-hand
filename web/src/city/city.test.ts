@@ -854,6 +854,35 @@ describe('shapes', () => {
     expect(corners({ kind: 'akhet', form: 'graves', width: 80, depth: 330, height: 0.6, count: 600 })).toBeGreaterThan(600 * 20);
   });
 
+  it('builds the shapes of Abydos: mounds with graves around them, high walls that stay for ages, and the Osireion in its pit', () => {
+    const corners = (shape: Shape) => {
+      const out = new Solids();
+      addLandmark(out, { at: [0, 0, 0], turn: 0, shape, phases: [{ from: 0, to: 1, look: 'whole' }] });
+      return out.count;
+    };
+    const tomb: Shape = { kind: 'abydene', form: 'royal', width: 19, depth: 18, height: 2.2, rooms: [3, 2], graves: 318 };
+    expect(highest(tomb)).toBeGreaterThan(1);
+    // Every one of the people around the king has a grave.
+    expect(corners(tomb) - corners({ ...tomb, graves: 0 })).toBeGreaterThan(318 * 12);
+    const fort: Shape = { kind: 'abydene', form: 'fort', width: 77, depth: 137, height: 12, thick: 5.5, outer: true, chapel: true };
+    expect(highest(fort)).toBeGreaterThan(11);
+    expect(highest({ ...fort, left: 0.9 }, 'ruin')).toBeGreaterThan(8);
+    expect(highest({ ...fort, left: 0.1 }, 'ruin')).toBeLessThan(4);
+    // The hall lies under a mound until it is dug out, and then its pillars stay below the ground around it.
+    const hall: Shape = { kind: 'abydene', form: 'osireion', width: 31, depth: 39, height: 2, sunk: 9, reach: 70 };
+    expect(highest(hall)).toBeGreaterThan(1);
+    expect(highest(hall, 'floor')).toBeLessThan(2.5);
+    const chapels: Shape = { kind: 'abydene', form: 'chapels', width: 60, depth: 40, height: 3, count: 90 };
+    expect(highest({ ...chapels, relief: [[0, 0], [5, 5], [10, 10]] })).toBeGreaterThan(9);
+    expect(highest(chapels)).toBeLessThan(5);
+    for (const shape of [
+      { kind: 'abydene', form: 'boats', width: 60, depth: 23, height: 0.8, count: 14 }, { kind: 'abydene', form: 'brewery', width: 34, depth: 20, height: 1.6, count: 8 },
+      { kind: 'abydene', form: 'deir', width: 32, depth: 27, height: 5.5, rooms: [5, 4] },
+    ] as Extract<Shape, { kind: 'abydene' }>[]) {
+      for (const look of ['whole', 'ruin', 'floor'] as const) expect(highest(shape, look), `${shape.form} ${look}`).toBeLessThan(shape.height * 2 + 1);
+    }
+  });
+
   it('sets the gifts of Delphi on their shafts, and leaves a stump of them', () => {
     expect(highest({ kind: 'votive', height: 12.45, foot: [2.2, 2.2], shaft: 'column', gift: 'sphinx', crown: 2.3 })).toBeCloseTo(12.45, 0);
     expect(highest({ kind: 'votive', height: 12.45, foot: [2.2, 2.2], shaft: 'column', gift: 'sphinx', crown: 2.3, stump: 1.1 }, 'ruin')).toBeLessThan(2);

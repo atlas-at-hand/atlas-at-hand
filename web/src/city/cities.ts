@@ -726,6 +726,11 @@ export const CITIES = [
     id: 'lyon', lat: 45.758, lon: 4.832, reach: 13_000,
     home: { lat: 45.7605, lon: 4.8265, height: 1_700, tilt: 62, heading: 290 },
   },
+  {
+    // From the fields over the temple of Seti I, with that of Ramesses II, the enclosures and the desert way to the royal tombs behind it.
+    id: 'abydos', lat: 26.205, lon: 31.945, reach: 13_000,
+    home: { lat: 26.1862, lon: 31.9165, height: 1_500, tilt: 60, heading: 235 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

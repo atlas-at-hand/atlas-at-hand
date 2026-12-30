@@ -92,11 +92,11 @@ def cliffs(surface: ground.Ground, smooth: ground.Ground, low: BaseGeometry) -> 
     return ground.Ground(*grids, surface.fine)
 
 
-def sloping(marks: list[dict], heights: ground.Ground) -> None:
-    """Gives each cemetery the heights of the ground under it, every 20 metres or so from its back left corner, so that its graves lie on the slope."""
+def sloping(marks: list[dict], heights: ground.Ground, forms: tuple[str, ...] = ("graves",)) -> None:
+    """Gives each cemetery, or each field of another of these forms, the heights of the ground under it, every 20 metres or so from its back left corner, so that its graves lie on the slope."""
     for mark in marks:
         shape, (x, y, z), a = mark["shape"], mark["at"], np.radians(mark["turn"])
-        if shape.get("form") != "graves":
+        if shape.get("form") not in forms:
             continue
         right, ahead = np.meshgrid(*(np.linspace(-size / 2, size / 2, max(2, round(size / 20) + 1)) for size in (shape["width"], shape["depth"])))
         under = heights.at((x + np.cos(a) * right + np.sin(a) * ahead).ravel(), (y - np.sin(a) * right + np.cos(a) * ahead).ravel()) - z

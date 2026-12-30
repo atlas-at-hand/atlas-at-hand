@@ -1861,6 +1861,18 @@ The town between the Rhône and the Saône from traders with Marseille about 550
 - **Speed** on the build machine while the map turns over the middle, in a large sharp window: 60 frames a second in 150 (4.8 ms and 3.8 million triangles) and today (4.7 ms, 4.8 million), and 38 to 48 in moments when other builds used the same graphics card, which also slowed Paris. It has not been measured on a real phone.
 - **Size:** 16 MB on disk for all dates, with 224,000 houses and 187,000 trees in 256 tiles. Deriving took 456 to 534 seconds with many other builds beside it, more than the five minutes aimed at.
 
+## The city of Abydos (2026-12-30)
+
+The cemetery of the first kings of Egypt and the city of Osiris, from the first graves about 4000 BCE to Arabah el-Madfuna today in 33 stages: the ruler with labels in his tomb, beer for a royal feast, those who are buried beside the king, boats in the sand, Khasekhemwy, the crime of Thinis, the way of Osiris, the chapels of the pilgrims, the tomb under the hill, life in Wah-Sut, Senebkay, the last royal pyramid, Seti's temple, the Osireion, the workers' notes, the Mother of Pots, the great brick wall, Strabo, the oracle of Bes, the monks, the buried village, Mariette, Petrie, Calverley and Broome, Omm Sety, the boats, the water under the temples.
+
+- **What is known:** 62 landmarks. The temples of Seti I and Ramesses II, the Shunet el-Zebib, the wall of Kom es-Sultan and the pyramid of Ahmose stand where OpenStreetMap or satellite pictures have them. Sizes and numbers of graves come from the articles that each entry links. The plans of the excavators have no open licence, so none was copied, and the royal tombs were placed one by one, by eye.
+- **What is debated:** how many of the people around the kings of the First Dynasty were killed for the burial, whether Senusret III lies here, and whether there was an Abydos Dynasty. The texts say so. Those who hold the Osireion to be far older than Seti I are named, with the finds that date it to him. The "helicopter" is told as two titles cut over each other.
+- **What is estimated:** the town of Osiris, which lies under the village: its edges, its houses in each century and its streets. So are the canal from the Nile, the form of the temple of Osiris in each age, most heights, the brewery's place, and every population figure before our time.
+- **The Nile:** drawn in its bed of today at all dates, because its older beds are not known here.
+- **The ground:** today's at all dates, but for the pit of the Osireion, which opens in 1913. The desert keeps the model as it is and the valley is smoothed, as at Amarna.
+- **Known flaws:** one mark in a cemetery stands for many graves. The desert fields of today are outlines drawn by eye, and all begin at one time.
+- **Shared code:** `abydene` is a new kind of landmark. Memphis' houses and Amarna's sloping graves take parameters now, and both cities stay as they were.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

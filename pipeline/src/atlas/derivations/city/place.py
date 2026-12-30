@@ -704,6 +704,11 @@ VOLUBILIS = City("volubilis", 34.0700, -5.5480, first=-299, low=0.0, base=390.0)
 # Poza Rica 12 km to the north-west on the rest. The low hills between the rivers reach about 300 m.
 EL_TAJIN = City("el_tajin", 20.4540, -97.3860, first=-99, base=120.0)
 
+# In the fields between the ruins and the Nile, so that el-Balyana on the river, Bardis and the villages of the valley lie on the ground together with the
+# whole of Abydos. The finer ground lies south-west of the middle, under the ruins from the town of Osiris to the cliffs behind the pyramid of Ahmose
+# and the royal tombs of Umm el-Qa'ab. The fields lie 66 m up, the low desert 70 to 120 and the plateau about 350. The story begins with the first graves about 4000 BCE.
+ABYDOS = City("abydos", 26.2050, 31.9450, first=-3999, base=70.0, fine=(-2500.0, -2450.0))
+
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
 
 # Half the side of the ground, and of the finer ground in the middle, or around the city's `fine`, in metres.
