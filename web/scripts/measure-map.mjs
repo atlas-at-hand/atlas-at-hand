@@ -89,7 +89,7 @@ if (Number(year) >= -2999) {
 
 if (Number(year) >= -2999) {
   // Six steps of the longest war, each with a flight to its view, its areas and its arrows.
-  await page.goto(`${base}/?r=${release}&t=1942&layers=${layers},wars&war=second-world-war&step=20`);
+  await page.goto(`${base}/?r=${release}&t=1942&layers=${layers},wars&war=second-world-war&step=22`);
   await page.waitForSelector('[data-testid=war-story] nav button');
   await idle();
   await page.evaluate(() => window.longTasks.splice(0));

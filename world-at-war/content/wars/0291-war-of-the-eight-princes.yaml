@@ -2,7 +2,7 @@ id: war-of-the-eight-princes
 name: War of the Eight Princes
 start: "291"
 end: "306"
-tier: C
+tier: B
 summary: "The civil wars among the princes of the Sima family that wrecked the Western Jin dynasty a decade after it had reunited China. Emperor Hui, who succeeded his father Sima Yan in 290, was mentally disabled, and his empress Jia Nanfeng seized power in 291 with the help of Sima Wei, Prince of Chu, who killed the regent Yang Jun; she then had Sima Wei kill the new regent, Sima Liang, Prince of Runan, and executed Sima Wei in turn. In 300 Sima Lun, Prince of Zhao, killed the empress and in 301 took the throne himself; the princes of Qi, Chengdu and Hejian rose and killed him. Over the next five years Sima Jiong, Sima Ai, Sima Ying and Sima Yong each held the court and were overthrown in turn, and the emperor was carried between Luoyang, Ye and Chang’an. In 306 Sima Yue, Prince of Donghai, won control, and early in 307 the emperor died, perhaps poisoned. The princes had brought Xiongnu, Xianbei and Wuhuan horsemen into their wars; in 304 the Xiongnu leader Liu Yuan, an officer of Sima Ying, proclaimed his own kingdom, and the risings of the northern peoples that followed destroyed the Western Jin in the north."
 countries: [cn]
 sides:
@@ -27,3 +27,198 @@ sources:
     url: https://en.wikipedia.org/wiki/Jia_Nanfeng
   - title: "Albert E. Dien and Keith N. Knapp (eds.), The Cambridge History of China, vol. 2: The Six Dynasties, 220–589 (Cambridge University Press, 2019)"
   - title: "Mark Edward Lewis, China between Empires: The Northern and Southern Dynasties (Harvard University Press, 2009)"
+  - title: 資治通鑑 (Zizhi Tongjian), book 84 (Chinese Wikisource, in Chinese)
+    url: https://zh.wikisource.org/wiki/%E8%B3%87%E6%B2%BB%E9%80%9A%E9%91%91/%E5%8D%B7084
+  - title: 資治通鑑 (Zizhi Tongjian), book 85 (Chinese Wikisource, in Chinese)
+    url: https://zh.wikisource.org/wiki/%E8%B3%87%E6%B2%BB%E9%80%9A%E9%91%91/%E5%8D%B7085
+  - title: 資治通鑑 (Zizhi Tongjian), book 86 (Chinese Wikisource, in Chinese)
+    url: https://zh.wikisource.org/wiki/%E8%B3%87%E6%B2%BB%E9%80%9A%E9%91%91/%E5%8D%B7086
+  - title: Emperor Hui of Jin (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Emperor_Hui_of_Jin
+steps:
+  - title: An empress, a usurper and three princes
+    date: 291–301
+    when: "291"
+    borders: "301"
+    countries: [cn]
+    body:
+      - Emperor Wu had reunited China in 280. To protect his heir he gave his many relatives provinces and armies. The heir, Emperor Hui, could not rule because of a mental disability, so whoever stood next to him ruled in his name. In 291 that was his wife, Jia Nanfeng. In four months she had two regents and a prince killed at Luoyang, and then governed for nine years.
+      - "In 300 she had the crown prince murdered. The emperor’s great-uncle Sima Lun used the outcry to kill her, and early in 301 he put himself on the throne. Three princes with armies of their own then marched on Luoyang: Sima Jiong from Xuchang, Sima Ying from Ye and Sima Yong from Chang’an."
+      - Ying lost 10,000 men at Huangqiao, turned back and smashed the same army in a surprise attack. Lun’s own guards arrested him, and he was made to kill himself. The fighting had lasted some sixty days, and nearly 100,000 people were dead. Yangdi, where Jiong had fought, was starving. Ying sent grain there and had 8,000 coffins made for the fallen.
+    facts:
+      - [Rule of Empress Jia, "291–300"]
+      - [Sima Lun on the throne, "February – May 301"]
+      - [Dead in 301, "nearly 100,000 in some sixty days, says the Zizhi Tongjian"]
+    markers:
+      - kind: capital
+        side: jia
+        name: Luoyang
+        date: 291–301
+        text: The capital, where one ruler after another seized the emperor and his seal.
+        lonlat: [112.62, 34.73]
+        lp: b
+      - kind: battle
+        side: pr
+        name: Battle of Huangqiao
+        date: "301"
+        text: First a defeat for Sima Ying with 10,000 dead, then a surprise attack that opened the road to Luoyang.
+        lonlat: [113.05, 34.98]
+        lp: t
+      - kind: battle
+        side: jia
+        name: Yangdi
+        date: "301"
+        text: Lun’s general Zhang Hong held Sima Jiong here for weeks, and the district went hungry.
+        lonlat: [113.47, 34.15]
+        lp: l
+    arrows:
+      - phase: 1
+        side: jia
+        via: [[112.75, 34.76], [112.95, 34.86], [113.03, 34.93]]
+      - phase: 1
+        side: jia
+        label: Zhang Hong
+        via: [[112.7, 34.65], [113.05, 34.4], [113.4, 34.22]]
+      - phase: 2
+        side: pr
+        label: Sima Ying
+        via: [[114.4, 36.3], [114.25, 35.7], [113.7, 35.2], [113.15, 35.02]]
+      - phase: 2
+        side: pr
+        label: Sima Jiong
+        via: [[114.2, 33.75], [113.85, 34.0], [113.55, 34.13]]
+      - phase: 2
+        side: pr
+        label: Sima Yong
+        via: [[109.05, 34.35], [110.2, 34.57], [111.4, 34.72], [112.45, 34.72]]
+      - phase: 3
+        side: pr
+        via: [[113.0, 34.92], [112.8, 34.8], [112.68, 34.75]]
+  - title: The siege of Luoyang
+    date: 303–304
+    when: "303"
+    borders: "304"
+    countries: [cn]
+    body:
+      - Sima Jiong now ruled for the emperor, and the others soon wanted his place. In January 303 Sima Ai killed him after three days of fighting inside Luoyang. That autumn Sima Yong sent Zhang Fang from Chang’an with 70,000 men against Ai, and Sima Ying sent Lu Ji from Ye with more than 200,000. These are the figures of the histories and may be too high.
+      - Zhang Fang broke into the city, plundered it and left some 10,000 dead. Ai threw Lu Ji back at the Jianchun gate, where bodies blocked the stream. Fang then broke the dam that drove the capital’s mills. Slaves had to hull the army’s rice by hand, boys of thirteen were called up, and a measure of rice cost 10,000 cash.
+      - In March 304 Sima Yue, who was inside the city, gave Ai up to end the siege, and Fang burned him alive. On his way home Fang carried off more than 10,000 enslaved women from Luoyang. When food ran out, his men killed some of them to eat.
+    facts:
+      - [Killing of Sima Jiong, "January 303, with more than 2,000 followers"]
+      - [Siege of Luoyang, "autumn 303 – March 304"]
+      - [Armies against Luoyang, "270,000 men in the histories"]
+    markers:
+      - kind: siege
+        side: pr
+        name: Siege of Luoyang
+        date: autumn 303 – March 304
+        text: Sima Ai kept the emperor beside him in battle, so that attackers would not dare to shoot.
+        lonlat: [112.62, 34.73]
+        lp: b
+      - kind: capital
+        side: pr
+        name: Ye
+        date: 303–304
+        text: Sima Ying’s city. After Ai’s death he ruled the empire from here as heir to the throne.
+        lonlat: [114.4, 36.33]
+        lp: r
+      - kind: capital
+        side: pr
+        name: Chang’an
+        date: 303–304
+        text: Sima Yong’s city. A governor on Ai’s side broke in with 5,000 men and was beaten.
+        lonlat: [108.88, 34.32]
+        lp: b
+    arrows:
+      - phase: 1
+        side: pr
+        label: Zhang Fang
+        via: [[109.1, 34.36], [110.3, 34.58], [111.2, 34.7], [112.1, 34.72], [112.5, 34.72]]
+      - phase: 1
+        side: pr
+        label: Lu Ji
+        via: [[114.38, 36.2], [114.2, 35.6], [113.5, 35.0], [112.75, 34.78]]
+      - phase: 2
+        side: pr
+        via: [[112.45, 34.62], [111.4, 34.55], [110.2, 34.45], [109.1, 34.25]]
+  - title: The emperor dragged across his empire
+    date: 304–306
+    when: "304"
+    borders: "306"
+    countries: [cn]
+    body:
+      - "In September 304 Sima Yue took the emperor along on a march of 100,000 men against Ye. They were beaten at Dangyin. Three arrows hit the emperor and his courtiers fled, all but Ji Shao, who died shielding him. Later, when servants wanted to wash the emperor’s robe, he said: “This is Ji’s blood. Do not wash it off.”"
+      - Wang Jun, governor in the north, came down on Ye with Xianbei and Wuhuan horsemen and sacked it. The riders carried off many women. He ordered that anyone who hid one should die, and 8,000 were drowned in the Yi river. Sima Ying fled to Luoyang with the emperor in an ox cart. Zhang Fang then stripped the palaces there and took them both to Chang’an.
+      - In 305 Yue gathered the east against Sima Yong. Yong had Zhang Fang killed and offered his head for peace, in vain. In 306 Yue’s Xianbei took Chang’an and killed more than 20,000 people. Officials hid in the hills and lived on acorns, and in June the emperor came home to Luoyang.
+    facts:
+      - [Battle of Dangyin, "September 304"]
+      - [Liu Yuan proclaims Han, "autumn 304, at Zuoguocheng"]
+      - [Sack of Chang’an, "306, more than 20,000 killed"]
+    markers:
+      - kind: battle
+        side: pr
+        name: Battle of Dangyin
+        date: September 304
+        text: Shi Chao, for Sima Ying, beat Sima Yue and captured the emperor.
+        lonlat: [114.36, 35.92]
+        lp: r
+      - kind: taken
+        side: pr
+        name: Ye
+        date: autumn 304
+        text: Plundered by Wang Jun’s troops after Sima Ying’s army had melted away.
+        lonlat: [114.4, 36.33]
+        lp: l
+      - kind: taken
+        side: pr
+        name: Chang’an
+        date: "306"
+        text: Taken by Sima Yue’s general Qi Hong. Sima Yong fled alone into the mountains.
+        lonlat: [108.88, 34.32]
+        lp: b
+      - kind: event
+        name: Zuoguocheng
+        date: autumn 304
+        text: Liu Yuan, whom Sima Ying had sent home to raise Xiongnu horsemen for him, made himself king of Han instead.
+        lonlat: [111.2, 37.85]
+        lp: l
+    arrows:
+      - phase: 1
+        side: pr
+        label: Sima Yue
+        via: [[112.75, 34.8], [113.6, 35.2], [114.25, 35.8]]
+      - phase: 2
+        side: pr
+        label: Wang Jun
+        via: [[116.3, 39.8], [115.3, 38.6], [114.8, 37.6], [114.5, 36.5]]
+      - phase: 3
+        side: pr
+        label: Zhang Fang with the emperor
+        via: [[112.45, 34.6], [111.3, 34.36], [110.2, 34.3], [109.1, 34.3]]
+      - phase: 4
+        side: pr
+        label: Sima Yue
+        via: [[118.2, 34.5], [116.9, 34.2], [115.4, 34.1], [113.9, 34.4], [112.75, 34.68]]
+      - phase: 5
+        side: pr
+        label: Qi Hong
+        via: [[112.4, 34.8], [111.2, 34.82], [110.2, 34.66], [109.1, 34.45]]
+outcome:
+  title: One prince left, and an empire lost
+  date: 306–316
+  land: false  # all the princes belong to one polity, Jin, on the map
+  body:
+    - Sima Yue won. Sima Ying was strangled at Ye late in 306, and soon after Sima Yong was called to court and strangled in his carriage on the way. The emperor died in January 307 after eating poisoned bread. Nobody proved who gave it to him. Of the eight princes only Yue was left.
+    - The north was ruined. Farmers and soldiers who had lost everything joined Liu Yuan’s Han state, and so did tribes the princes had hired. Yue died in 311, and Shi Le, a man once sold as a slave, destroyed his army. That summer Han took Luoyang and the new emperor. Chang’an fell in 316. A prince who had gone south kept the dynasty alive at Jiankang, today’s Nanjing. The north did not come under one lasting rule again for more than a century.
+  facts:
+    - [Result, "Sima Yue victorious; seven of the eight princes killed"]
+    - [Land, "None between the princes; Liu Yuan’s Han in the north and Cheng in Sichuan broke away in 304"]
+    - [Killed, "no total is known; the histories count nearly 100,000 in 301 and more than 20,000 at Chang’an in 306"]
+    - [Fall of Luoyang, "July 311, to Liu Yuan’s heirs"]
+  markers:
+    - kind: taken
+      name: Luoyang
+      date: July 311
+      text: Hungry and almost without soldiers, the capital fell to the state of Han.
+      lonlat: [112.62, 34.73]
+      lp: b

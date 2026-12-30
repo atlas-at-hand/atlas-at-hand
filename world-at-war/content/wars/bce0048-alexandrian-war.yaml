@@ -2,10 +2,9 @@ id: alexandrian-war
 name: Alexandrian war
 start: "-48-10"
 end: "-47-02"
-tier: C
+tier: B
 summary: The war Julius Caesar fought in Alexandria after following Pompey to Egypt. Pompey was killed on landing in September 48 BCE by order of the advisers of the young Ptolemy XIII, who was at war with his sister and co-ruler Cleopatra VII. Caesar arrived with about 4,000 men, took up residence in the palace and sided with Cleopatra. The royal army under Achillas and the people of Alexandria besieged him there for months. Caesar burned the ships in the harbour, a fire that some ancient writers say damaged the Library, fought for the Pharos island and once had to swim to safety. Ptolemy’s sister Arsinoe IV joined the besiegers. A relief army under Mithridates of Pergamon took Pelusium and marched up the Delta, and early in 47 BCE Caesar joined it and defeated the royal army at the Nile; Ptolemy XIII drowned in the retreat. Cleopatra ruled with her younger brother Ptolemy XIV, and Arsinoe was taken to Rome.
 countries: [eg]
-commanders: [julius-caesar]
 sides:
   - id: cae
     name: Julius Caesar and Cleopatra VII
@@ -29,3 +28,122 @@ sources:
   - title: Siege of Alexandria (47 BC) (Wikipedia)
     url: https://en.wikipedia.org/wiki/Siege_of_Alexandria_(47_BC)
   - title: "Adrian Goldsworthy, Caesar: Life of a Colossus (Yale University Press, 2006)"
+  - title: The Alexandrian War (LacusCurtius)
+    url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Caesar/Alexandrian_War/A*.html
+  - title: Cassius Dio, Roman History, book 42 (LacusCurtius)
+    url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/42*.html
+  - title: Plutarch, Life of Caesar (LacusCurtius)
+    url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Caesar*.html
+steps:
+  - title: Two rulers and a guest
+    date: summer – November 48 BCE
+    when: "-48-10"
+    borders: "-48-10"
+    countries: [eg]
+    commanders: [julius-caesar, cleopatra-vii]
+    body:
+      - "Ptolemy XII had left Egypt to his daughter Cleopatra and her brother Ptolemy XIII together. The boy’s guardians drove her out. In the summer of 48 BCE she came back from Syria with an army and faced her brother’s near Pelusium. Neither attacked. Pompey landed there on his flight from Pharsalus and was murdered by the king’s men. A few days later Caesar followed him to Alexandria with about 4,000 soldiers."
+      - "Caesar moved into the palace, asked for money the late king had owed, and announced that he would judge between the two. Cleopatra had to get past her brother’s guards to be heard. Plutarch tells that a friend, Apollodorus of Sicily, rowed her in at dusk and carried her to Caesar tied up in a bedding sack. Cassius Dio knows only that she came to the palace secretly by night. Caesar’s own book does not say how she came."
+      - "Caesar read out the late king’s will and gave the kingdom back to both. The Egyptians were already angry about the money, some of which had come out of their temples. The guardian Pothinus called the royal army from Pelusium."
+    facts:
+      - [Age of the rulers, "Cleopatra about 21, Ptolemy XIII about 13"]
+      - [Caesar’s force, "about 4,000 men"]
+    markers:
+      - kind: event
+        name: Near Pelusium
+        date: summer 48 BCE
+        text: Cleopatra’s army and her brother’s faced each other here when Pompey landed and was killed.
+        lonlat: [32.55, 31.04]
+        lp: b
+      - kind: event
+        side: cae
+        name: The palace of Alexandria
+        date: October 48 BCE
+        text: Cleopatra came to Caesar here by night. Most of the palace quarter has since sunk into the harbour.
+        lonlat: [29.91, 31.21]
+        lp: l
+    arrows:
+      - side: cae
+        label: Caesar
+        via: [[28.22, 36.44], [28.26, 36.42], [28.38, 36.38], [29.82, 31.22], [29.86, 31.18], [29.9, 31.2]]
+      - side: cae
+        label: Cleopatra
+        via: [[33.2, 31.3], [32.5, 31.5], [31.2, 31.85], [30.3, 31.6], [29.92, 31.26]]
+  - title: The siege of the palace
+    date: November 48 – early 47 BCE
+    when: "-48-11"
+    borders: "-48-11"
+    countries: [eg]
+    commanders: [julius-caesar, cleopatra-vii]
+    body:
+      - "The royal army under Achillas marched in, some 20,000 strong, and the townspeople joined it. They blocked the streets with walls of squared stone forty feet high and armed adult slaves. An officer of Caesar’s, who wrote the Alexandrian War, gives their reasons. The Romans were making a habit of coming, he has them say, and unless Caesar was driven out Egypt would become a province."
+      - "Caesar burned the ships in the docks, more than a hundred and ten of them, so that they could not be used against him. The fire reached buildings on the shore. Some ancient writers say it burned the great Library, and others speak of stores of books or do not mention it. Cleopatra’s sister Arsinoe slipped out of the palace and was made queen. Her tutor Ganymedes pumped seawater into the conduits that fed Caesar’s quarter. His soldiers dug wells through the night and found fresh water."
+      - "Caesar took the island of Pharos, let his men loot it and carried off 6,000 prisoners. On the causeway to the island his troops then panicked. Some 400 legionaries and more sailors were lost, and Caesar swam to a ship. Cleopatra stayed in the palace all this time."
+    facts:
+      - [Royal army, "about 20,000 men"]
+      - [Ships burned, "more than 110"]
+      - [Taken on Pharos, "6,000 prisoners (The Alexandrian War)"]
+      - [Lost on the causeway, "about 400 legionaries and more sailors"]
+    markers:
+      - kind: siege
+        side: pt
+        name: The palace quarter
+        date: November 48 – early 47 BCE
+        text: Caesar and Cleopatra were shut in here with 4,000 men.
+        lonlat: [29.91, 31.21]
+        lp: r
+      - kind: taken
+        side: cae
+        name: Pharos
+        date: early 47 BCE
+        text: Caesar took the island with the lighthouse and pulled its houses down.
+        lonlat: [29.88, 31.215]
+        lp: l
+  - title: The battle on the Nile
+    date: early 47 BCE
+    when: "-47-01"
+    borders: "-47-02"
+    countries: [eg]
+    commanders: [julius-caesar]
+    body:
+      - "The Alexandrians asked Caesar to give them their king, and he let the boy go. Ptolemy wept at parting and then led the war against him. Meanwhile Mithridates of Pergamon came overland from Syria with a relief army, with Judaean troops under Antipater, the father of Herod. He took Pelusium in a day and marched up the edge of the Delta."
+      - "The king went up the Nile by ship to stop him. Caesar sailed round the city to the west and marched through the desert’s edge, and joined Mithridates first. The royal camp stood on high ground between the river and a marsh. On the second day some cohorts climbed the highest side, which had been left almost empty, and the defenders broke. Many jumped from the rampart. The king’s ship was swamped by men trying to climb aboard, and he drowned."
+    facts:
+      - [Battle of the Nile, "early 47 BCE, victory of Caesar"]
+      - [Dead, "Ptolemy XIII, drowned; no count of the others"]
+    markers:
+      - kind: taken
+        side: cae
+        name: Pelusium
+        date: early 47 BCE
+        text: Mithridates of Pergamon stormed the fortress in a day.
+        lonlat: [32.55, 31.04]
+      - kind: battle
+        side: cae
+        name: Battle of the Nile
+        date: early 47 BCE
+        text: The place is not known. It was probably on the western arm of the river, between Memphis and Alexandria.
+        lonlat: [30.7, 30.45]
+        lp: b
+    arrows:
+      - side: cae
+        label: Mithridates of Pergamon
+        via: [[34.4, 31.35], [33.2, 31.05], [32.5, 30.98], [31.7, 30.5], [31.25, 30.1], [30.85, 30.3]]
+      - side: cae
+        label: Caesar
+        via: [[29.75, 31.05], [29.85, 30.85], [30.2, 30.65], [30.6, 30.45]]
+      - side: pt
+        label: Ptolemy XIII
+        via: [[30.05, 31.2], [30.45, 31.05], [30.7, 30.75], [30.75, 30.5]]
+outcome:
+  title: Cleopatra keeps the throne
+  body:
+    - "Alexandria surrendered. Caesar could have made Egypt a province and did not. By the late king’s will he gave the throne to Cleopatra and her younger brother Ptolemy XIV, who was eleven or twelve. The Alexandrian War says that the pair could not count on the love of their people, since they had stood by Caesar, and that he left legions there to protect them, and to hold them down if they proved ungrateful."
+    - "Rome took no land. Cyprus, which it had annexed in 58 BCE, went back to the Ptolemies. Arsinoe was led in chains through Rome in Caesar’s triumph of 46 BCE, where the crowd pitied her, and was then allowed to live in the temple of Artemis at Ephesus. Mark Antony had her killed in 41 BCE."
+    - "In June 47 BCE Cleopatra bore a son, Ptolemy Caesar, whom the Alexandrians called Caesarion. She said that Caesar was his father. A stela from the Serapeum of Memphis gives the day as 23 June."
+  facts:
+    - [Result, "Victory of Caesar and Cleopatra"]
+    - [Land, "None to Rome; Cyprus given back to the Ptolemies"]
+    - [Killed, "Ptolemy XIII, Achillas and Pothinus; the dead of the city and the armies were not counted"]
+    - [Prisoners, "6,000 from Pharos; Arsinoe IV shown in Caesar’s triumph"]
+    - [Garrison, "Three legions left in Egypt"]

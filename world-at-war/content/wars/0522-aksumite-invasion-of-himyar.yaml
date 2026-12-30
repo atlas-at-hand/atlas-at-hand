@@ -1,0 +1,148 @@
+id: aksumite-invasion-of-himyar
+name: Aksumite invasion of Himyar
+start: "c. 522"
+end: "c. 525"
+tier: B
+summary: The invasion of South Arabia by the Christian kingdom of Aksum that ended the Himyarite kingdom. About 522 Yusuf As’ar Yath’ar, known to Arab tradition as Dhu Nuwas, a king who had adopted Judaism, took power in Himyar, attacked the Aksumite garrison at Zafar and in 523 besieged Najran, where many Christians were killed, an event recorded by Syriac writers and remembered as the martyrdom of Najran. The Aksumite king Kaleb, with ships from the Eastern Roman Empire, crossed the Red Sea about 525, defeated Yusuf, who was killed, and set up a Christian Himyarite, Sumyafa Ashwa, as his vassal. A few years later the Aksumite general Abraha overthrew Sumyafa and ruled Yemen himself, recognising Aksum only in name.
+countries: [ye, sa, et, er]
+sides:
+  - id: aks
+    name: Aksum
+    polities: [aksum]
+    ink: purple
+    moves: Aksumite moves
+    success: Aksumite success
+  - id: him
+    name: Himyar
+    polities: [himyar]
+    ink: teal
+    moves: Himyarite moves
+    success: Himyarite success
+notes:
+  - The date of Kaleb’s invasion is given as 525 by most historians and as 518 or 530 by others; the sources are Syriac letters, the Book of the Himyarites, Greek writers, South Arabian inscriptions and much later Arabic traditions.
+sources:
+  - title: Aksumite invasion of Himyar (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Aksumite_invasion_of_Himyar
+  - title: Dhu Nuwas (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Dhu_Nuwas
+  - title: Kaleb of Axum (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Kaleb_of_Axum
+  - title: "G. W. Bowersock, The Throne of Adulis: Red Sea Wars on the Eve of Islam (Oxford University Press, 2013)"
+  - title: "Procopius, History of the Wars, translated by H. B. Dewing, book 1, 20 (Project Gutenberg)"
+    url: https://www.gutenberg.org/ebooks/16764
+  - title: "Christian community of Najran (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Christian_community_of_Najran
+  - title: "Abraha (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Abraha
+  - title: "Sumyafa Ashwa (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Sumyafa_Ashwa
+steps:
+  - title: Yusuf’s campaigns and the dead of Najran
+    date: 522 – 523
+    when: "522"
+    borders: "0523"
+    countries: [ye, sa, et, er]
+    body:
+      - "Aksum had sent an army to Himyar about 518 and left a Christian king and a garrison there. After that king’s death Yusuf As’ar Yath’ar, who followed Judaism, took the throne. He killed the Aksumites in Zafar and burned their church, and then took the plain along the Red Sea as far as the strait of Bab al-Mandab. His general Sharah’il cut off Najran, an oasis with many Christians and ties to Rome, which had refused to send Yusuf troops."
+      - "Najran gave itself up in 523 on a promise of safety. The king had its leaders killed, among them the elder Arethas, and women and children died as well. How many is unclear. Early accounts speak of about 200 or 340 dead and others of 2,000, and later legends of many thousands. Yusuf’s own inscriptions count more than 12,000 killed or taken as trophies, 11,000 captives and 290,000 animals for all his campaigns, and say nothing of religion. Many historians now see the killing as a king’s punishment of a disloyal town."
+    facts:
+      - [Yusuf takes power, "About 522"]
+      - [Fall of Najran, "523, or 524 by other reckonings"]
+      - [Dead at Najran, "About 200 to 2,000 in early accounts"]
+      - [Captives of all the campaigns, "About 11,000 by the inscriptions"]
+    markers:
+      - kind: taken
+        side: him
+        name: Zafar
+        date: About 522
+        text: Yusuf killed the Aksumite garrison in the capital and burned the church.
+        lonlat: [44.4, 14.21]
+        lp: r
+      - kind: taken
+        side: him
+        name: Mukha
+        date: 522–523
+        text: The coast was taken and guarded against ships from Aksum.
+        lonlat: [43.25, 13.32]
+        lp: l
+      - kind: taken
+        side: him
+        name: Najran
+        date: "523"
+        text: The oasis surrendered, and many of its Christians were killed.
+        lonlat: [44.18, 17.49]
+        lp: r
+    arrows:
+      - side: him
+        label: Yusuf
+        phase: 1
+        via: [[44.33, 14.15], [43.8, 13.8], [43.33, 13.4]]
+      - side: him
+        label: Sharah’il
+        phase: 2
+        via: [[44.4, 14.35], [44.2, 15.4], [44.0, 16.5], [44.14, 17.35]]
+  - title: Kaleb crosses the Red Sea
+    date: About 525
+    when: "c. 525"
+    borders: "525"
+    countries: [ye, sa, et, er]
+    body:
+      - "Survivors carried the news to Aksum and Constantinople. Bishops spread it in letters that were read aloud in churches. The emperor Justin, who wanted friends on the trade route to India that did not pass through Persia, urged King Kaleb of Aksum to go to war and is said to have sent ships. Kaleb gathered a fleet, probably at his port of Adulis, and crossed about 525."
+      - "Accounts of the landing differ. Procopius writes only that Kaleb killed the king and many of his men. Arab tradition tells that Yusuf, when he saw that all was lost, rode his horse into the sea and was not seen again. The Aksumites took Zafar with its royal treasure. Churches were rebuilt, and people who had been made to become Jews could be Christians again. Now it was Himyar’s Jews who were persecuted in revenge."
+    facts:
+      - [Date, "525 by most accounts; 518 to 530 have been proposed"]
+      - [Roman ships, "70 by one account"]
+      - [Army of Aksum, "Not known; later writers give very large numbers"]
+    markers:
+      - kind: capital
+        side: aks
+        name: Aksum
+        date: About 525
+        text: The city of King Kaleb, a Christian kingdom since the fourth century.
+        lonlat: [38.72, 14.13]
+        lp: b
+      - kind: naval
+        side: aks
+        name: Adulis
+        date: About 525
+        text: Aksum’s great port, where the fleet probably gathered.
+        lonlat: [39.66, 15.26]
+        lp: t
+      - kind: battle
+        side: aks
+        name: The landing (approximate)
+        date: About 525
+        text: Yusuf’s army was beaten on the coast and he died.
+        lonlat: [43.3, 13.45]
+        lp: l
+      - kind: taken
+        side: aks
+        name: Zafar
+        date: About 525
+        text: Kaleb’s soldiers took the capital of Himyar.
+        lonlat: [44.4, 14.21]
+        lp: r
+    arrows:
+      - side: aks
+        label: Kaleb
+        phase: 1
+        via: [[38.8, 14.2], [39.3, 14.75], [39.63, 15.18]]
+      - side: aks
+        label: The fleet
+        phase: 2
+        via: [[39.9, 15.35], [41.3, 14.75], [42.5, 13.95], [43.2, 13.5]]
+      - side: aks
+        label: To Zafar
+        phase: 3
+        via: [[43.4, 13.5], [43.9, 13.8], [44.33, 14.15]]
+outcome:
+  title: Vassal kings, and then Abraha
+  countries: [ye, sa, et, er]
+  body:
+    - "Kaleb made Sumyafa Ashwa, a Himyarite Christian, king under a yearly tribute and sailed home. Procopius writes that many of his soldiers, among them slaves and men who had broken the law, stayed because the land was good. Some years later, in about 531 or 535, they shut Sumyafa up in a fortress and made Abraha king, who had been the slave of a Roman trader in Adulis. Kaleb sent 3,000 men against him, but they killed their commander and joined Abraha. A second army was beaten."
+    - "Abraha ruled Yemen for decades and later agreed to pay tribute to Kaleb’s successor. The memory of Najran lived on among Christians, who honour Arethas as a saint, and many Muslims see it in the Quran’s verses on the People of the Ditch. For Himyar’s Jews and Christians alike, the wars had meant death and flight. Persia drove the last Aksumite rulers out between about 570 and 575."
+  facts:
+    - [Result, "Aksum won; the kingdom of Himyar lost its independence"]
+    - [Land, "Himyar came under a king who paid tribute to Aksum"]
+    - [Losses, "Not known"]
+    - [Abraha takes the throne, "About 531 or 535"]

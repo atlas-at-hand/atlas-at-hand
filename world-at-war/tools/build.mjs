@@ -505,7 +505,7 @@ async function buildCommanders() {
 /**
  * A commander's trips, checked and made ready like war steps (buildStep): a
  * trip has no sides, and its journey, the way the commander went, is a list
- * of legs by land, sea or river, each a smooth curve ({ by, line: [[lon,
+ * of legs by land, sea, river or air, each a smooth curve ({ by, line: [[lon,
  * lat], …] }, tools/journey.mjs) that its view takes in when it has none of
  * its own. A voyage over land or a march over the sea is warned about.
  */

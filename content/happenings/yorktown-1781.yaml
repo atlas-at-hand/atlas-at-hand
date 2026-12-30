@@ -1,0 +1,1164 @@
+id: yorktown-1781
+name: Siege of Yorktown
+kind: siege
+summary: >-
+  In the autumn of 1781 a British army is shut in at a small port in Virginia. A French fleet holds the sea, and French and American soldiers dig their way towards the town. After three weeks Lord Cornwallis surrenders, and Britain gives up the war. With him are thousands of Black people who had fled slavery on his promise of protection. He drives many of them out to die, and George Washington has the others rounded up for their owners.
+checked: true
+war: american-revolutionary-war
+step: 13
+start: 1781-09-05T10:00
+end: 1781-10-26T12:00
+view:
+  center: [-76.5060, 37.2270]
+  size_km: [6, 5]
+sides:
+  - { id: allies, name: "Continental Army and Virginia militia", ink: blue, polities: [united-states] }
+  - { id: french, name: "French army and fleet", ink: teal, polities: [france] }
+  - { id: british, name: "British army and fleet, with Germans and Loyalists", ink: red, polities: [united-kingdom] }
+  - { id: refugees, name: "People who have fled slavery", ink: gold }
+
+units:
+  # The battle off the Capes on 5 September
+  - id: auguste
+    side: french
+    name: "Auguste, with Bougainville"
+    short: "Auguste"
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6096, 36.9827], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5553, 36.9710], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5390, 36.9675], facing: 105, state: engaged }
+      - { t: 1781-09-05T18:20, at: [-75.4684, 36.9523], facing: 105, state: engaged }
+      - { t: 1781-09-05T19:30, at: [-75.4358, 36.9453], facing: 105, state: gone }
+  - id: french-2
+    side: french
+    name: "French ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6121, 36.9833], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5578, 36.9716], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5415, 36.9680], facing: 105, state: engaged }
+      - { t: 1781-09-05T18:20, at: [-75.4709, 36.9528], facing: 105, state: engaged }
+      - { t: 1781-09-05T19:30, at: [-75.4383, 36.9458], facing: 105, state: gone }
+  - id: french-3
+    side: french
+    name: "French ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6146, 36.9838], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5603, 36.9721], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5440, 36.9686], facing: 105, state: engaged }
+      - { t: 1781-09-05T18:20, at: [-75.4734, 36.9534], facing: 105, state: engaged }
+      - { t: 1781-09-05T19:30, at: [-75.4408, 36.9463], facing: 105, state: gone }
+  - id: french-4
+    side: french
+    name: "French ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6171, 36.9843], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5628, 36.9726], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5465, 36.9691], facing: 105, state: engaged }
+      - { t: 1781-09-05T18:20, at: [-75.4759, 36.9539], facing: 105, state: engaged }
+      - { t: 1781-09-05T19:30, at: [-75.4433, 36.9469], facing: 105, state: gone }
+  - id: french-5
+    side: french
+    name: "French ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6196, 36.9849], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5653, 36.9732], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5490, 36.9697], facing: 105, state: engaged }
+      - { t: 1781-09-05T18:20, at: [-75.4784, 36.9544], facing: 105, state: engaged }
+      - { t: 1781-09-05T19:30, at: [-75.4458, 36.9474], facing: 105, state: gone }
+  - id: french-6
+    side: french
+    name: "French ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6221, 36.9854], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5678, 36.9737], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5515, 36.9702], facing: 105, state: engaged }
+      - { t: 1781-09-05T18:20, at: [-75.4809, 36.9550], facing: 105, state: engaged }
+      - { t: 1781-09-05T19:30, at: [-75.4483, 36.9479], facing: 105, state: gone }
+  - id: french-7
+    side: french
+    name: "French ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6246, 36.9860], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5703, 36.9742], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5540, 36.9707], facing: 105, state: engaged }
+      - { t: 1781-09-05T18:20, at: [-75.4834, 36.9555], facing: 105, state: engaged }
+      - { t: 1781-09-05T19:30, at: [-75.4508, 36.9485], facing: 105, state: gone }
+  - id: french-8
+    side: french
+    name: "French ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6271, 36.9865], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5728, 36.9748], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5565, 36.9713], facing: 105, state: engaged }
+      - { t: 1781-09-05T18:20, at: [-75.4859, 36.9561], facing: 105, state: engaged }
+      - { t: 1781-09-05T19:30, at: [-75.4533, 36.9490], facing: 105, state: gone }
+  - id: french-9
+    side: french
+    name: "French ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6296, 36.9870], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5753, 36.9753], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5590, 36.9718], facing: 105, state: engaged }
+      - { t: 1781-09-05T18:20, at: [-75.4884, 36.9566], facing: 105, state: engaged }
+      - { t: 1781-09-05T19:30, at: [-75.4558, 36.9496], facing: 105, state: gone }
+  - id: french-10
+    side: french
+    name: "French ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6321, 36.9876], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5778, 36.9759], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5615, 36.9723], facing: 105, state: engaged }
+      - { t: 1781-09-05T18:20, at: [-75.4909, 36.9571], facing: 105, state: engaged }
+      - { t: 1781-09-05T19:30, at: [-75.4583, 36.9501], facing: 105, state: gone }
+  - id: french-11
+    side: french
+    name: "French ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6346, 36.9881], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5803, 36.9764], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5640, 36.9729], facing: 105, state: engaged }
+      - { t: 1781-09-05T18:20, at: [-75.4934, 36.9577], facing: 105, state: engaged }
+      - { t: 1781-09-05T19:30, at: [-75.4608, 36.9506], facing: 105, state: gone }
+  - id: french-12
+    side: french
+    name: "French ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6371, 36.9886], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5828, 36.9769], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5665, 36.9734], facing: 105, state: moving }
+      - { t: 1781-09-05T18:20, at: [-75.4959, 36.9582], facing: 105, state: moving }
+      - { t: 1781-09-05T19:30, at: [-75.4633, 36.9512], facing: 105, state: gone }
+  - id: ville-de-paris
+    side: french
+    name: "Ville de Paris, de Grasse's flagship"
+    short: "Ville de Paris"
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6396, 36.9892], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5853, 36.9775], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5690, 36.9740], facing: 105, state: moving }
+      - { t: 1781-09-05T18:20, at: [-75.4984, 36.9587], facing: 105, state: moving }
+      - { t: 1781-09-05T19:30, at: [-75.4658, 36.9517], facing: 105, state: gone }
+  - id: french-14
+    side: french
+    name: "French ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6421, 36.9897], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5878, 36.9780], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5715, 36.9745], facing: 105, state: moving }
+      - { t: 1781-09-05T18:20, at: [-75.5009, 36.9593], facing: 105, state: moving }
+      - { t: 1781-09-05T19:30, at: [-75.4683, 36.9523], facing: 105, state: gone }
+  - id: french-15
+    side: french
+    name: "French ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6446, 36.9903], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5903, 36.9786], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5740, 36.9750], facing: 105, state: moving }
+      - { t: 1781-09-05T18:20, at: [-75.5034, 36.9598], facing: 105, state: moving }
+      - { t: 1781-09-05T19:30, at: [-75.4708, 36.9528], facing: 105, state: gone }
+  - id: french-16
+    side: french
+    name: "French ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6471, 36.9908], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5928, 36.9791], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5765, 36.9756], facing: 105, state: moving }
+      - { t: 1781-09-05T18:20, at: [-75.5059, 36.9604], facing: 105, state: moving }
+      - { t: 1781-09-05T19:30, at: [-75.4733, 36.9533], facing: 105, state: gone }
+  - id: french-17
+    side: french
+    name: "French ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6496, 36.9913], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5953, 36.9796], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5790, 36.9761], facing: 105, state: moving }
+      - { t: 1781-09-05T18:20, at: [-75.5084, 36.9609], facing: 105, state: moving }
+      - { t: 1781-09-05T19:30, at: [-75.4758, 36.9539], facing: 105, state: gone }
+  - id: french-18
+    side: french
+    name: "French ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6521, 36.9919], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5978, 36.9802], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5815, 36.9767], facing: 105, state: moving }
+      - { t: 1781-09-05T18:20, at: [-75.5109, 36.9614], facing: 105, state: moving }
+      - { t: 1781-09-05T19:30, at: [-75.4783, 36.9544], facing: 105, state: gone }
+  - id: french-19
+    side: french
+    name: "French ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6546, 36.9924], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.6003, 36.9807], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5840, 36.9772], facing: 105, state: moving }
+      - { t: 1781-09-05T18:20, at: [-75.5134, 36.9620], facing: 105, state: moving }
+      - { t: 1781-09-05T19:30, at: [-75.4808, 36.9550], facing: 105, state: gone }
+  - id: french-20
+    side: french
+    name: "French ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6570, 36.9930], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.6027, 36.9812], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5865, 36.9777], facing: 105, state: moving }
+      - { t: 1781-09-05T18:20, at: [-75.5159, 36.9625], facing: 105, state: moving }
+      - { t: 1781-09-05T19:30, at: [-75.4833, 36.9555], facing: 105, state: gone }
+  - id: french-21
+    side: french
+    name: "French ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6595, 36.9935], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.6052, 36.9818], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5890, 36.9783], facing: 105, state: moving }
+      - { t: 1781-09-05T18:20, at: [-75.5184, 36.9631], facing: 105, state: moving }
+      - { t: 1781-09-05T19:30, at: [-75.4858, 36.9560], facing: 105, state: gone }
+  - id: french-22
+    side: french
+    name: "French ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6620, 36.9940], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.6077, 36.9823], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5915, 36.9788], facing: 105, state: moving }
+      - { t: 1781-09-05T18:20, at: [-75.5209, 36.9636], facing: 105, state: moving }
+      - { t: 1781-09-05T19:30, at: [-75.4883, 36.9566], facing: 105, state: gone }
+  - id: french-23
+    side: french
+    name: "French ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6645, 36.9946], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.6102, 36.9829], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5940, 36.9793], facing: 105, state: moving }
+      - { t: 1781-09-05T18:20, at: [-75.5234, 36.9641], facing: 105, state: moving }
+      - { t: 1781-09-05T19:30, at: [-75.4908, 36.9571], facing: 105, state: gone }
+  - id: french-24
+    side: french
+    name: "French ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6670, 36.9951], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.6127, 36.9834], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5965, 36.9799], facing: 105, state: moving }
+      - { t: 1781-09-05T18:20, at: [-75.5259, 36.9647], facing: 105, state: moving }
+      - { t: 1781-09-05T19:30, at: [-75.4933, 36.9576], facing: 105, state: gone }
+  - id: shrewsbury
+    side: british
+    name: "Shrewsbury"
+    short: "Shrewsbury"
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6051, 36.9964], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5527, 36.9789], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5373, 36.9727], facing: 105, state: engaged }
+      - { t: 1781-09-05T18:20, at: [-75.4667, 36.9575], facing: 105, state: disabled }
+      - { t: 1781-09-05T19:30, at: [-75.4341, 36.9505], facing: 105, state: gone }
+  - id: british-2
+    side: british
+    name: "British ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6063, 37.0008], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5544, 36.9816], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5393, 36.9748], facing: 105, state: engaged }
+      - { t: 1781-09-05T18:20, at: [-75.4687, 36.9595], facing: 105, state: disabled }
+      - { t: 1781-09-05T19:30, at: [-75.4361, 36.9525], facing: 105, state: gone }
+  - id: british-3
+    side: british
+    name: "British ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6075, 37.0052], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5562, 36.9844], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5413, 36.9768], facing: 105, state: engaged }
+      - { t: 1781-09-05T18:20, at: [-75.4707, 36.9616], facing: 105, state: engaged }
+      - { t: 1781-09-05T19:30, at: [-75.4381, 36.9545], facing: 105, state: gone }
+  - id: british-4
+    side: british
+    name: "British ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6087, 37.0096], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5579, 36.9872], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5433, 36.9788], facing: 105, state: engaged }
+      - { t: 1781-09-05T18:20, at: [-75.4727, 36.9636], facing: 105, state: engaged }
+      - { t: 1781-09-05T19:30, at: [-75.4401, 36.9566], facing: 105, state: gone }
+  - id: princessa
+    side: british
+    name: "Princessa, with Admiral Drake"
+    short: "Princessa"
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6099, 37.0140], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5597, 36.9899], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5453, 36.9808], facing: 105, state: engaged }
+      - { t: 1781-09-05T18:20, at: [-75.4747, 36.9656], facing: 105, state: disabled }
+      - { t: 1781-09-05T19:30, at: [-75.4421, 36.9586], facing: 105, state: gone }
+  - id: terrible
+    side: british
+    name: "Terrible"
+    short: "Terrible"
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6111, 37.0184], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5615, 36.9927], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5473, 36.9829], facing: 105, state: engaged }
+      - { t: 1781-09-05T18:20, at: [-75.4767, 36.9676], facing: 105, state: disabled, note: "Leaking badly. She takes in water faster than the pumps can lift it" }
+      - { t: 1781-09-05T19:30, at: [-75.4441, 36.9606], facing: 105, state: gone }
+  - id: british-7
+    side: british
+    name: "British ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6123, 37.0228], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5632, 36.9955], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5493, 36.9849], facing: 105, state: engaged }
+      - { t: 1781-09-05T18:20, at: [-75.4787, 36.9697], facing: 105, state: disabled }
+      - { t: 1781-09-05T19:30, at: [-75.4461, 36.9626], facing: 105, state: gone }
+  - id: british-8
+    side: british
+    name: "British ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6135, 37.0272], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5650, 36.9982], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5513, 36.9869], facing: 105, state: engaged }
+      - { t: 1781-09-05T18:20, at: [-75.4807, 36.9717], facing: 105, state: engaged }
+      - { t: 1781-09-05T19:30, at: [-75.4481, 36.9647], facing: 105, state: gone }
+  - id: british-9
+    side: british
+    name: "British ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6147, 37.0316], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5667, 37.0010], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5533, 36.9889], facing: 105, state: engaged }
+      - { t: 1781-09-05T18:20, at: [-75.4827, 36.9737], facing: 105, state: engaged }
+      - { t: 1781-09-05T19:30, at: [-75.4501, 36.9667], facing: 105, state: gone }
+  - id: london
+    side: british
+    name: "London, Admiral Graves's flagship"
+    short: "London"
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6160, 37.0360], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5685, 37.0038], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5553, 36.9910], facing: 105, state: moving }
+      - { t: 1781-09-05T18:20, at: [-75.4847, 36.9757], facing: 105, state: moving }
+      - { t: 1781-09-05T19:30, at: [-75.4521, 36.9687], facing: 105, state: gone }
+  - id: british-11
+    side: british
+    name: "British ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6172, 37.0404], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5702, 37.0065], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5573, 36.9930], facing: 105, state: moving }
+      - { t: 1781-09-05T18:20, at: [-75.4867, 36.9778], facing: 105, state: moving }
+      - { t: 1781-09-05T19:30, at: [-75.4541, 36.9707], facing: 105, state: gone }
+  - id: british-12
+    side: british
+    name: "British ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6184, 37.0448], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5720, 37.0093], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5593, 36.9950], facing: 105, state: moving }
+      - { t: 1781-09-05T18:20, at: [-75.4887, 36.9798], facing: 105, state: moving }
+      - { t: 1781-09-05T19:30, at: [-75.4561, 36.9728], facing: 105, state: gone }
+  - id: british-13
+    side: british
+    name: "British ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6196, 37.0492], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5737, 37.0121], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5613, 36.9970], facing: 105, state: moving }
+      - { t: 1781-09-05T18:20, at: [-75.4907, 36.9818], facing: 105, state: moving }
+      - { t: 1781-09-05T19:30, at: [-75.4581, 36.9748], facing: 105, state: gone }
+  - id: british-14
+    side: british
+    name: "British ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6208, 37.0536], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5755, 37.0148], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5633, 36.9991], facing: 105, state: moving }
+      - { t: 1781-09-05T18:20, at: [-75.4927, 36.9838], facing: 105, state: moving }
+      - { t: 1781-09-05T19:30, at: [-75.4601, 36.9768], facing: 105, state: gone }
+  - id: british-15
+    side: british
+    name: "British ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6220, 37.0580], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5773, 37.0176], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5653, 37.0011], facing: 105, state: moving }
+      - { t: 1781-09-05T18:20, at: [-75.4947, 36.9859], facing: 105, state: moving }
+      - { t: 1781-09-05T19:30, at: [-75.4621, 36.9788], facing: 105, state: gone }
+  - id: barfleur
+    side: british
+    name: "Barfleur, with Admiral Hood"
+    short: "Barfleur"
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6232, 37.0624], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5790, 37.0204], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5673, 37.0031], facing: 105, state: moving }
+      - { t: 1781-09-05T18:20, at: [-75.4967, 36.9879], facing: 105, state: moving }
+      - { t: 1781-09-05T19:30, at: [-75.4641, 36.9809], facing: 105, state: gone }
+  - id: british-17
+    side: british
+    name: "British ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6244, 37.0668], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5808, 37.0231], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5693, 37.0051], facing: 105, state: moving }
+      - { t: 1781-09-05T18:20, at: [-75.4987, 36.9899], facing: 105, state: moving }
+      - { t: 1781-09-05T19:30, at: [-75.4661, 36.9829], facing: 105, state: gone }
+  - id: british-18
+    side: british
+    name: "British ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6256, 37.0712], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5825, 37.0259], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5713, 37.0072], facing: 105, state: moving }
+      - { t: 1781-09-05T18:20, at: [-75.5007, 36.9919], facing: 105, state: moving }
+      - { t: 1781-09-05T19:30, at: [-75.4681, 36.9849], facing: 105, state: gone }
+  - id: british-19
+    side: british
+    name: "British ship of the line"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-05T13:30, at: [-75.6269, 37.0756], facing: 105, state: moving }
+      - { t: 1781-09-05T15:45, at: [-75.5843, 37.0287], facing: 105, state: moving }
+      - { t: 1781-09-05T16:15, at: [-75.5733, 37.0092], facing: 105, state: moving }
+      - { t: 1781-09-05T18:20, at: [-75.5027, 36.9940], facing: 105, state: moving }
+      - { t: 1781-09-05T19:30, at: [-75.4701, 36.9869], facing: 105, state: gone }
+  # In the town
+  - id: fugitives
+    side: refugees
+    name: "Black men, women and children behind the British lines"
+    short: "Refugees"
+    type: crowd
+    track:
+      - { t: 1781-09-28T06:00, at: [-76.5078, 37.2342], frontage_m: 350, depth_m: 120, state: formed, note: "They dig the earthworks of the town, cook, wash and carry for the army" }
+      - { t: 1781-10-05T08:00, at: [-76.5078, 37.2342], frontage_m: 350, depth_m: 120, state: formed, strength: 2000, note: "Cornwallis lets some 2,000 stay to work" }
+      - { t: 1781-10-19T10:00, at: [-76.5078, 37.2342], frontage_m: 350, depth_m: 120, state: formed }
+      - { t: 1781-10-25T09:00, at: [-76.5078, 37.2342], frontage_m: 350, depth_m: 120, state: moving, note: "Washington orders that they be taken to guard posts on both sides of the river" }
+      - { t: 1781-10-25T14:00, at: [-76.5015, 37.2322], frontage_m: 120, depth_m: 80, state: captured, note: "Under guard. Free people are sorted from those who are to be sent back to their owners" }
+      - { t: 1781-10-26T12:00, at: [-76.5015, 37.2322], frontage_m: 120, depth_m: 80, state: captured }
+    later: "Owners came or sent for them. Others were taken as servants by French and American officers, or sold in the West Indies. Some reached New York with the British and were free."
+  - id: driven-out
+    side: refugees
+    name: "People sick with smallpox, whom the British have sent away"
+    short: "The sick"
+    type: crowd
+    track:
+      - { t: 1781-10-04T16:00, at: [-76.5110, 37.2330], frontage_m: 60, depth_m: 40, state: moving }
+      - { t: 1781-10-05T08:00, at: [-76.5150, 37.2275], frontage_m: 300, depth_m: 200, state: disabled, note: "The British have sent them out of the town. They lie in the thickets without food or shelter" }
+      - { t: 1781-10-14T20:00, at: [-76.5150, 37.2275], frontage_m: 300, depth_m: 200, state: disabled }
+      - { t: 1781-10-15T04:00, at: [-76.5150, 37.2275], frontage_m: 300, depth_m: 200, state: disabled }
+      - { t: 1781-10-15T06:00, at: [-76.5100, 37.2275], frontage_m: 400, depth_m: 250, state: disabled, note: "More are driven out. Now they are between the guns of both sides" }
+      - { t: 1781-10-19T10:00, at: [-76.5100, 37.2275], frontage_m: 400, depth_m: 250, state: disabled, note: "Hundreds are dead. Those who can walk have gone into the woods" }
+      - { t: 1781-10-22T10:00, at: [-76.5100, 37.2275], state: gone }
+  - id: garrison
+    side: british
+    name: "Cornwallis's regiments, west of the Hampton road"
+    short: "British regiments"
+    type: infantry
+    echelon: brigade
+    track:
+      - { t: 1781-09-28T06:00, at: [-76.5115, 37.2245], facing: 220, frontage_m: 700, depth_m: 150, state: formed, note: "In the outer works, between the heads of two creeks" }
+      - { t: 1781-09-29T22:00, at: [-76.5115, 37.2245], facing: 220, frontage_m: 700, depth_m: 150, state: moving, note: "Ordered back into the town during the night" }
+      - { t: 1781-09-30T03:00, at: [-76.5098, 37.2335], facing: 230, frontage_m: 700, depth_m: 100, state: formed }
+      - { t: 1781-10-09T17:00, at: [-76.5098, 37.2335], facing: 230, frontage_m: 700, depth_m: 100, state: engaged }
+      - { t: 1781-10-17T10:00, at: [-76.5098, 37.2335], facing: 230, frontage_m: 700, depth_m: 100, state: formed }
+      - { t: 1781-10-19T11:30, at: [-76.5098, 37.2335], facing: 230, frontage_m: 700, depth_m: 100, state: formed }
+      - { t: 1781-10-19T13:30, at: [-76.5062, 37.2262], facing: 180, frontage_m: 30, depth_m: 600, state: moving }
+      - { t: 1781-10-19T15:00, at: [-76.5068, 37.2150], facing: 180, frontage_m: 300, depth_m: 200, state: captured, note: "They lay down their arms. Some throw them on the heap to break them (Thacher)" }
+      - { t: 1781-10-19T17:30, at: [-76.5098, 37.2335], frontage_m: 500, depth_m: 100, state: captured }
+      - { t: 1781-10-21T10:00, at: [-76.5098, 37.2335], frontage_m: 500, depth_m: 100, state: captured }
+      - { t: 1781-10-21T12:00, at: [-76.5098, 37.2335], frontage_m: 60, depth_m: 700, state: gone, note: "Marched off to prison camps inland" }
+  - id: guards
+    side: british
+    name: "The Guards and the light infantry, east of the Hampton road"
+    short: "Guards"
+    type: infantry
+    echelon: brigade
+    track:
+      - { t: 1781-09-28T06:00, at: [-76.5020, 37.2305], facing: 160, frontage_m: 450, depth_m: 100, state: formed }
+      - { t: 1781-10-09T17:00, at: [-76.5020, 37.2305], facing: 160, frontage_m: 450, depth_m: 100, state: engaged }
+      - { t: 1781-10-17T10:00, at: [-76.5020, 37.2305], facing: 160, frontage_m: 450, depth_m: 100, state: formed }
+      - { t: 1781-10-19T11:30, at: [-76.5020, 37.2305], facing: 160, frontage_m: 450, depth_m: 100, state: formed }
+      - { t: 1781-10-19T13:30, at: [-76.5063, 37.2215], facing: 175, frontage_m: 30, depth_m: 350, state: moving }
+      - { t: 1781-10-19T15:00, at: [-76.5055, 37.2160], facing: 180, frontage_m: 250, depth_m: 150, state: captured }
+      - { t: 1781-10-19T17:30, at: [-76.5020, 37.2310], frontage_m: 400, depth_m: 100, state: captured }
+      - { t: 1781-10-21T10:00, at: [-76.5020, 37.2310], frontage_m: 400, depth_m: 100, state: captured }
+      - { t: 1781-10-21T12:00, at: [-76.5020, 37.2310], frontage_m: 50, depth_m: 400, state: gone }
+  - id: germans
+    side: british
+    name: "Regiments from Ansbach, Bayreuth and Hesse"
+    short: "Germans"
+    type: infantry
+    echelon: brigade
+    track:
+      - { t: 1781-09-28T06:00, at: [-76.5052, 37.2308], facing: 180, frontage_m: 350, depth_m: 100, state: formed, note: "Princes at home have hired them out. One of them, Johann Doehla, keeps a diary" }
+      - { t: 1781-10-10T06:00, at: [-76.5052, 37.2308], facing: 180, frontage_m: 350, depth_m: 100, state: engaged, note: "They pitch their tents inside the earthworks because of the shells" }
+      - { t: 1781-10-19T11:40, at: [-76.5052, 37.2308], facing: 180, frontage_m: 350, depth_m: 100, state: engaged }
+      - { t: 1781-10-19T13:40, at: [-76.5054, 37.2310], facing: 190, frontage_m: 30, depth_m: 350, state: moving }
+      - { t: 1781-10-19T15:10, at: [-76.5078, 37.2160], facing: 180, frontage_m: 250, depth_m: 150, state: captured }
+      - { t: 1781-10-19T17:30, at: [-76.5052, 37.2312], frontage_m: 350, depth_m: 100, state: captured }
+      - { t: 1781-10-21T10:00, at: [-76.5052, 37.2312], frontage_m: 350, depth_m: 100, state: captured }
+      - { t: 1781-10-21T12:00, at: [-76.5052, 37.2312], frontage_m: 50, depth_m: 400, state: gone }
+  - id: fusiliers
+    side: british
+    name: "Royal Welch Fusiliers in the star redoubt"
+    short: "Fusiliers"
+    type: infantry
+    echelon: company
+    track:
+      - { t: 1781-09-28T06:00, at: [-76.5164, 37.2396], facing: 260, frontage_m: 90, depth_m: 60, state: formed }
+      - { t: 1781-09-30T09:00, at: [-76.5164, 37.2396], facing: 260, frontage_m: 90, depth_m: 60, state: engaged, note: "French soldiers drive the outposts in, but the redoubt holds" }
+      - { t: 1781-10-14T19:50, at: [-76.5164, 37.2396], facing: 260, frontage_m: 90, depth_m: 60, state: engaged, note: "A sham attack, to draw eyes away from the other end of the line" }
+      - { t: 1781-10-19T13:30, at: [-76.5164, 37.2396], state: gone }
+  - id: redoubt-nine
+    side: british
+    name: "British and Germans in redoubt 9"
+    short: "Redoubt 9"
+    type: infantry
+    echelon: company
+    strength: 120
+    track:
+      - { t: 1781-09-28T06:00, at: [-76.4975, 37.2284], facing: 170, frontage_m: 40, depth_m: 40, state: formed }
+      - { t: 1781-10-14T20:00, at: [-76.4975, 37.2284], facing: 170, frontage_m: 40, depth_m: 40, state: engaged }
+      - { t: 1781-10-14T20:25, at: [-76.4975, 37.2284], facing: 170, frontage_m: 40, depth_m: 40, state: captured, note: "Eighteen are dead and about 45 are prisoners (Thacher)" }
+      - { t: 1781-10-15T06:00, at: [-76.4975, 37.2284], state: gone }
+  - id: redoubt-ten
+    side: british
+    name: "Major Campbell's men in redoubt 10"
+    short: "Redoubt 10"
+    type: infantry
+    echelon: company
+    strength: 70
+    track:
+      - { t: 1781-09-28T06:00, at: [-76.4965, 37.2284], facing: 160, frontage_m: 35, depth_m: 35, state: formed }
+      - { t: 1781-10-14T20:00, at: [-76.4965, 37.2284], facing: 160, frontage_m: 35, depth_m: 35, state: engaged }
+      - { t: 1781-10-14T20:10, at: [-76.4965, 37.2284], facing: 160, frontage_m: 35, depth_m: 35, state: captured, note: "Campbell and about 30 men are prisoners. The others get away" }
+      - { t: 1781-10-15T06:00, at: [-76.4965, 37.2284], state: gone }
+  - id: sortie
+    side: british
+    name: "Colonel Abercrombie's 350 men, who break out"
+    short: "Sortie"
+    type: infantry
+    echelon: battalion
+    strength: 350
+    track:
+      - { t: 1781-10-16T03:50, at: [-76.5045, 37.2285], facing: 170, frontage_m: 60, depth_m: 100, state: moving }
+      - { t: 1781-10-16T04:05, at: [-76.5030, 37.2258], facing: 150, frontage_m: 120, depth_m: 50, state: engaged, note: "They spike seven or eight guns (Thacher)" }
+      - { t: 1781-10-16T04:30, at: [-76.5040, 37.2282], facing: 340, frontage_m: 100, depth_m: 80, state: routed }
+      - { t: 1781-10-16T05:00, at: [-76.5035, 37.2300], state: gone }
+  - id: boats
+    side: british
+    name: "Boats that carry soldiers over the river"
+    short: "Boats"
+    type: landing-craft
+    track:
+      - { t: 1781-10-16T22:00, at: [-76.5025, 37.2345], facing: 10, state: moving, note: "Cornwallis wants to bring his fit men over and break out to the north. The sick are to stay behind" }
+      - { t: 1781-10-16T23:00, at: [-76.5010, 37.2460], facing: 10, state: formed }
+      - { t: 1781-10-16T23:20, at: [-76.5010, 37.2460], facing: 190, state: moving }
+      - { t: 1781-10-17T00:10, at: [-76.4900, 37.2370], facing: 120, state: disabled, note: "Storm and rain drive the boats down the river" }
+      - { t: 1781-10-17T04:00, at: [-76.4900, 37.2370], facing: 120, state: disabled }
+      - { t: 1781-10-17T06:00, at: [-76.4940, 37.2360], facing: 280, state: moving }
+      - { t: 1781-10-17T08:00, at: [-76.5010, 37.2350], facing: 280, state: gone }
+  - id: tarleton
+    side: british
+    name: "Tarleton's Legion and other troops at Gloucester"
+    short: "Gloucester garrison"
+    type: cavalry
+    echelon: brigade
+    track:
+      - { t: 1781-09-28T06:00, at: [-76.5010, 37.2515], facing: 0, frontage_m: 400, depth_m: 150, state: formed }
+      - { t: 1781-10-03T08:00, at: [-76.5010, 37.2515], facing: 0, frontage_m: 400, depth_m: 150, state: moving, note: "They ride out for maize and fodder" }
+      - { t: 1781-10-03T11:00, at: [-76.4930, 37.2800], facing: 0, frontage_m: 300, depth_m: 150, state: engaged, note: "Lauzun's French horsemen charge them, and they lose about 50 men" }
+      - { t: 1781-10-03T14:00, at: [-76.5010, 37.2515], facing: 0, frontage_m: 400, depth_m: 150, state: formed, note: "Back behind their lines, where they stay" }
+      - { t: 1781-10-19T15:00, at: [-76.5010, 37.2515], facing: 0, frontage_m: 400, depth_m: 150, state: captured }
+      - { t: 1781-10-21T12:00, at: [-76.5010, 37.2515], state: gone }
+  # On the river
+  - id: charon
+    side: british
+    name: "Charon, 44 guns"
+    short: "Charon"
+    type: ship
+    track:
+      - { t: 1781-09-28T06:00, at: [-76.5070, 37.2400], facing: 120, state: formed, note: "Many of her guns and sailors have gone ashore into the batteries" }
+      - { t: 1781-10-10T20:00, at: [-76.5070, 37.2400], facing: 120, state: engaged }
+      - { t: 1781-10-10T21:00, at: [-76.5065, 37.2415], facing: 90, state: disabled, note: "French red-hot shot has set her on fire" }
+      - { t: 1781-10-11T01:00, at: [-76.5065, 37.2415], facing: 90, state: disabled }
+      - { t: 1781-10-11T03:00, at: [-76.5040, 37.2440], facing: 60, state: destroyed, note: "Burnt to the water" }
+  - id: transport-one
+    side: british
+    name: "Transport ship"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-28T06:00, at: [-76.5085, 37.2412], facing: 120, state: formed }
+      - { t: 1781-10-10T19:15, at: [-76.5085, 37.2412], facing: 120, state: formed }
+      - { t: 1781-10-10T21:15, at: [-76.5085, 37.2412], facing: 100, state: disabled }
+      - { t: 1781-10-11T02:00, at: [-76.5070, 37.2430], facing: 80, state: destroyed }
+  - id: transport-two
+    side: british
+    name: "Transport ship"
+    named: false
+    type: ship
+    track:
+      - { t: 1781-09-28T06:00, at: [-76.5052, 37.2388], facing: 130, state: formed }
+      - { t: 1781-10-10T21:20, at: [-76.5052, 37.2388], facing: 130, state: disabled }
+      - { t: 1781-10-11T02:00, at: [-76.5035, 37.2405], facing: 100, state: destroyed }
+  - id: guadaloupe
+    side: british
+    name: "Guadaloupe, 28 guns"
+    short: "Guadaloupe"
+    type: ship
+    track:
+      - { t: 1781-09-28T06:00, at: [-76.5030, 37.2375], facing: 130, state: formed }
+      - { t: 1781-10-10T20:00, at: [-76.5030, 37.2375], facing: 130, state: formed }
+      - { t: 1781-10-10T22:00, at: [-76.5030, 37.2375], facing: 60, state: moving, note: "The ships that still can sail over to Gloucester, out of range" }
+      - { t: 1781-10-10T23:30, at: [-76.4990, 37.2465], facing: 60, state: formed }
+      - { t: 1781-10-12T06:00, at: [-76.4990, 37.2465], facing: 60, state: destroyed, note: "Hit there too, and burnt. The day is an estimate" }
+  - id: sunk-ships
+    side: british
+    name: "Ships sunk before the town, to keep the French from landing"
+    short: "Sunk ships"
+    type: floats
+    track:
+      - { t: 1781-10-01T06:00, at: [-76.5015, 37.2345], facing: 45, frontage_m: 500, depth_m: 12, state: formed, note: "Cornwallis has his own ships sunk off the beach" }
+      - { t: 1781-10-26T12:00, at: [-76.5015, 37.2345], facing: 45, frontage_m: 500, depth_m: 12, state: formed }
+  # The French
+  - id: saint-simon
+    side: french
+    name: "The Marquis de Saint-Simon's regiments, from the West Indies"
+    short: "Saint-Simon"
+    type: infantry
+    echelon: division
+    strength: 3000
+    track:
+      - { t: 1781-09-28T06:00, at: [-76.5595, 37.2440], facing: 100, frontage_m: 80, depth_m: 900, state: moving }
+      - { t: 1781-09-28T17:00, at: [-76.5330, 37.2420], facing: 100, frontage_m: 600, depth_m: 150, state: formed }
+      - { t: 1781-09-30T06:00, at: [-76.5330, 37.2420], facing: 100, frontage_m: 600, depth_m: 150, state: formed }
+      - { t: 1781-09-30T08:00, at: [-76.5270, 37.2415], facing: 100, frontage_m: 500, depth_m: 150, state: engaged }
+      - { t: 1781-10-07T04:00, at: [-76.5270, 37.2415], facing: 100, frontage_m: 500, depth_m: 150, state: engaged }
+      - { t: 1781-10-07T06:00, at: [-76.5225, 37.2408], facing: 100, frontage_m: 350, depth_m: 120, state: engaged, note: "They dig a trench and a battery of their own between the river and the creek" }
+      - { t: 1781-10-19T12:00, at: [-76.5225, 37.2408], facing: 100, frontage_m: 350, depth_m: 120, state: formed }
+      - { t: 1781-10-26T12:00, at: [-76.5225, 37.2408], facing: 100, frontage_m: 350, depth_m: 120, state: formed }
+  - id: french-battery
+    side: french
+    name: "French guns by the river"
+    short: "French battery"
+    type: artillery
+    track:
+      - { t: 1781-10-09T06:00, at: [-76.5207, 37.2402], facing: 80, frontage_m: 90, depth_m: 25, state: formed }
+      - { t: 1781-10-09T15:00, at: [-76.5207, 37.2402], facing: 80, frontage_m: 90, depth_m: 25, state: engaged, note: "The first to open fire, about three in the afternoon" }
+      - { t: 1781-10-17T10:00, at: [-76.5207, 37.2402], facing: 80, frontage_m: 90, depth_m: 25, state: formed }
+      - { t: 1781-10-22T12:00, at: [-76.5207, 37.2402], state: gone }
+  - id: rochambeau-army
+    side: french
+    name: "Rochambeau's four regiments, who have marched from Rhode Island"
+    short: "Rochambeau"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1781-09-28T06:00, at: [-76.5595, 37.2425], facing: 110, frontage_m: 80, depth_m: 1500, state: moving, note: "They march from Williamsburg at five in the morning" }
+      - { t: 1781-09-28T17:00, at: [-76.5270, 37.2240], facing: 80, frontage_m: 1100, depth_m: 200, state: formed }
+      - { t: 1781-10-06T18:00, at: [-76.5270, 37.2240], facing: 80, frontage_m: 1100, depth_m: 200, state: formed }
+      - { t: 1781-10-06T21:00, at: [-76.5072, 37.2230], facing: 10, frontage_m: 500, depth_m: 120, state: formed, note: "They dig the left half of the first line, in turns" }
+      - { t: 1781-10-10T10:00, at: [-76.5072, 37.2230], facing: 10, frontage_m: 500, depth_m: 120, state: engaged, note: "The great French battery beside the Hampton road opens fire" }
+      - { t: 1781-10-11T20:00, at: [-76.5072, 37.2230], facing: 10, frontage_m: 500, depth_m: 120, state: engaged }
+      - { t: 1781-10-11T22:00, at: [-76.5038, 37.2250], facing: 10, frontage_m: 450, depth_m: 120, state: engaged }
+      - { t: 1781-10-17T10:00, at: [-76.5038, 37.2250], facing: 10, frontage_m: 450, depth_m: 120, state: formed }
+      - { t: 1781-10-19T10:00, at: [-76.5038, 37.2250], facing: 10, frontage_m: 450, depth_m: 120, state: formed }
+      - { t: 1781-10-19T12:00, at: [-76.5070, 37.2195], facing: 90, frontage_m: 1000, depth_m: 50, state: formed, note: "In white, on the west side of the road, with a band that plays drums and tambourines" }
+      - { t: 1781-10-19T16:00, at: [-76.5070, 37.2195], facing: 90, frontage_m: 1000, depth_m: 50, state: formed }
+      - { t: 1781-10-19T17:00, at: [-76.5270, 37.2240], facing: 80, frontage_m: 1100, depth_m: 200, state: formed }
+      - { t: 1781-10-26T12:00, at: [-76.5270, 37.2240], facing: 80, frontage_m: 1100, depth_m: 200, state: formed }
+  - id: deux-ponts
+    side: french
+    name: "400 French grenadiers and light infantry under Colonel Deux-Ponts"
+    short: "French storm"
+    type: infantry
+    echelon: battalion
+    strength: 400
+    track:
+      - { t: 1781-10-14T19:30, at: [-76.4987, 37.2266], facing: 30, frontage_m: 50, depth_m: 80, state: formed }
+      - { t: 1781-10-14T20:00, at: [-76.4985, 37.2269], facing: 30, frontage_m: 50, depth_m: 80, state: moving }
+      - { t: 1781-10-14T20:08, at: [-76.4978, 37.2278], facing: 20, frontage_m: 60, depth_m: 50, state: engaged, note: "They wait under fire until the men with axes have cut a way through the pointed branches" }
+      - { t: 1781-10-14T20:25, at: [-76.4975, 37.2283], facing: 0, frontage_m: 50, depth_m: 40, state: engaged, note: "Almost a quarter of them are dead or wounded" }
+      - { t: 1781-10-15T06:00, at: [-76.4975, 37.2283], state: gone }
+  - id: lauzun
+    side: french
+    name: "Lauzun's Legion, marines and militia before Gloucester"
+    short: "Choisy and Lauzun"
+    type: cavalry
+    echelon: brigade
+    strength: 2900
+    track:
+      - { t: 1781-09-28T06:00, at: [-76.4890, 37.3000], facing: 190, frontage_m: 600, depth_m: 200, state: formed }
+      - { t: 1781-10-03T10:00, at: [-76.4890, 37.3000], facing: 190, frontage_m: 600, depth_m: 200, state: moving }
+      - { t: 1781-10-03T11:00, at: [-76.4915, 37.2830], facing: 190, frontage_m: 400, depth_m: 150, state: engaged }
+      - { t: 1781-10-04T06:00, at: [-76.4915, 37.2830], facing: 190, frontage_m: 400, depth_m: 150, state: engaged }
+      - { t: 1781-10-04T08:00, at: [-76.4950, 37.2680], facing: 190, frontage_m: 900, depth_m: 150, state: formed }
+      - { t: 1781-10-26T12:00, at: [-76.4950, 37.2680], facing: 190, frontage_m: 900, depth_m: 150, state: formed }
+  # The Americans
+  - id: light-division
+    side: allies
+    name: "Lafayette's light infantry"
+    short: "Lafayette"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1781-09-28T06:00, at: [-76.5595, 37.2100], facing: 100, frontage_m: 60, depth_m: 1200, state: moving }
+      - { t: 1781-09-29T12:00, at: [-76.4955, 37.2100], facing: 0, frontage_m: 500, depth_m: 150, state: formed }
+      - { t: 1781-10-07T12:00, at: [-76.4955, 37.2100], facing: 0, frontage_m: 500, depth_m: 150, state: moving }
+      - { t: 1781-10-07T14:00, at: [-76.4962, 37.2218], facing: 0, frontage_m: 400, depth_m: 80, state: engaged, note: "The divisions take turns in the trenches, a day and a night each" }
+      - { t: 1781-10-17T10:00, at: [-76.4962, 37.2218], facing: 0, frontage_m: 400, depth_m: 80, state: formed }
+      - { t: 1781-10-19T10:00, at: [-76.4962, 37.2218], facing: 0, frontage_m: 400, depth_m: 80, state: formed }
+      - { t: 1781-10-19T12:00, at: [-76.5054, 37.2215], facing: 260, frontage_m: 500, depth_m: 50, state: formed, note: "On the east side of the road" }
+      - { t: 1781-10-19T16:00, at: [-76.5054, 37.2215], facing: 260, frontage_m: 500, depth_m: 50, state: formed }
+      - { t: 1781-10-19T17:00, at: [-76.4955, 37.2100], facing: 0, frontage_m: 500, depth_m: 150, state: formed }
+      - { t: 1781-10-26T12:00, at: [-76.4955, 37.2100], facing: 0, frontage_m: 500, depth_m: 150, state: formed }
+  - id: rhode-island
+    side: allies
+    name: "Rhode Island Regiment"
+    short: "Rhode Islanders"
+    type: infantry
+    echelon: regiment
+    track:
+      - { t: 1781-09-28T06:00, at: [-76.5595, 37.2070], facing: 100, frontage_m: 40, depth_m: 300, state: moving, note: "Among them are men who were slaves in 1778 and became free by enlisting" }
+      - { t: 1781-09-29T12:00, at: [-76.4890, 37.2105], facing: 0, frontage_m: 200, depth_m: 100, state: formed }
+      - { t: 1781-10-06T18:00, at: [-76.4890, 37.2105], facing: 0, frontage_m: 200, depth_m: 100, state: moving, note: "General Lincoln leads the first night's digging, and they belong to his division" }
+      - { t: 1781-10-06T21:00, at: [-76.4948, 37.2227], facing: 0, frontage_m: 200, depth_m: 50, state: formed }
+      - { t: 1781-10-07T14:00, at: [-76.4948, 37.2227], facing: 0, frontage_m: 200, depth_m: 50, state: moving }
+      - { t: 1781-10-07T16:00, at: [-76.4890, 37.2105], facing: 0, frontage_m: 200, depth_m: 100, state: formed }
+      - { t: 1781-10-19T10:00, at: [-76.4890, 37.2105], facing: 0, frontage_m: 200, depth_m: 100, state: moving }
+      - { t: 1781-10-19T12:00, at: [-76.5035, 37.2174], facing: 245, frontage_m: 200, depth_m: 50, state: formed }
+      - { t: 1781-10-19T16:00, at: [-76.5035, 37.2174], facing: 245, frontage_m: 200, depth_m: 50, state: formed }
+      - { t: 1781-10-19T17:00, at: [-76.4890, 37.2105], facing: 0, frontage_m: 200, depth_m: 100, state: formed }
+      - { t: 1781-10-26T12:00, at: [-76.4890, 37.2105], facing: 0, frontage_m: 200, depth_m: 100, state: formed }
+    later: "Rhode Island paid its Black veterans late or never. In 1784 thirteen of them hired a man to press for their back pay."
+  - id: steuben
+    side: allies
+    name: "Steuben's and Lincoln's divisions"
+    short: "Continentals"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1781-09-28T06:00, at: [-76.5595, 37.2050], facing: 100, frontage_m: 60, depth_m: 2000, state: moving }
+      - { t: 1781-09-29T12:00, at: [-76.5050, 37.2060], facing: 0, frontage_m: 900, depth_m: 200, state: formed }
+      - { t: 1781-10-19T10:00, at: [-76.5050, 37.2060], facing: 0, frontage_m: 900, depth_m: 200, state: moving }
+      - { t: 1781-10-19T12:00, at: [-76.5010, 37.2136], facing: 240, frontage_m: 600, depth_m: 50, state: formed }
+      - { t: 1781-10-19T16:00, at: [-76.5010, 37.2136], facing: 240, frontage_m: 600, depth_m: 50, state: formed }
+      - { t: 1781-10-19T17:00, at: [-76.5050, 37.2060], facing: 0, frontage_m: 900, depth_m: 200, state: formed }
+      - { t: 1781-10-26T12:00, at: [-76.5050, 37.2060], facing: 0, frontage_m: 900, depth_m: 200, state: formed }
+  - id: militia
+    side: allies
+    name: "Virginia militia under Governor Nelson"
+    short: "Militia"
+    type: infantry
+    echelon: division
+    strength: 3000
+    track:
+      - { t: 1781-09-28T06:00, at: [-76.5595, 37.2010], facing: 100, frontage_m: 60, depth_m: 1500, state: moving }
+      - { t: 1781-09-29T12:00, at: [-76.4860, 37.2030], facing: 0, frontage_m: 600, depth_m: 200, state: formed }
+      - { t: 1781-10-26T12:00, at: [-76.4860, 37.2030], facing: 0, frontage_m: 600, depth_m: 200, state: formed }
+  - id: american-battery
+    side: allies
+    name: "General Knox's American guns"
+    short: "American battery"
+    type: artillery
+    track:
+      - { t: 1781-10-09T06:00, at: [-76.4942, 37.2236], facing: 330, frontage_m: 100, depth_m: 25, state: formed }
+      - { t: 1781-10-09T17:00, at: [-76.4942, 37.2236], facing: 330, frontage_m: 100, depth_m: 25, state: engaged }
+      - { t: 1781-10-14T06:00, at: [-76.4942, 37.2236], facing: 330, frontage_m: 100, depth_m: 25, state: engaged }
+      - { t: 1781-10-15T18:00, at: [-76.4942, 37.2236], facing: 330, frontage_m: 100, depth_m: 25, state: engaged }
+      - { t: 1781-10-15T20:00, at: [-76.4982, 37.2274], facing: 330, frontage_m: 100, depth_m: 25, state: engaged, note: "The guns are pulled forward to the second line" }
+      - { t: 1781-10-17T10:00, at: [-76.4982, 37.2274], facing: 330, frontage_m: 100, depth_m: 25, state: formed }
+      - { t: 1781-10-22T12:00, at: [-76.4982, 37.2274], state: gone }
+  - id: hamilton-storm
+    side: allies
+    name: "400 American light infantry under Colonel Hamilton"
+    short: "American storm"
+    type: infantry
+    echelon: battalion
+    strength: 400
+    track:
+      - { t: 1781-10-14T19:30, at: [-76.4945, 37.2243], facing: 340, frontage_m: 40, depth_m: 100, state: formed, note: "Washington speaks to them. Their guns are not loaded, so that no shot gives them away" }
+      - { t: 1781-10-14T20:00, at: [-76.4947, 37.2248], facing: 340, frontage_m: 40, depth_m: 100, state: moving }
+      - { t: 1781-10-14T20:06, at: [-76.4962, 37.2279], facing: 340, frontage_m: 50, depth_m: 50, state: engaged, note: "They do not wait for the axes and climb through the branches" }
+      - { t: 1781-10-14T20:12, at: [-76.4965, 37.2283], facing: 340, frontage_m: 40, depth_m: 40, state: engaged, note: "Nine of them are dead and 31 wounded (Hamilton's report)" }
+      - { t: 1781-10-15T06:00, at: [-76.4965, 37.2283], state: gone }
+
+people:
+  - id: isaac
+    name: "Isaac, later Isaac Granger Jefferson"
+    role: "Five years old, enslaved by Thomas Jefferson"
+    side: refugees
+    track:
+      - { t: 1781-09-28T06:00, at: [-76.5050, 37.2318] }
+      - { t: 1781-10-25T09:00, at: [-76.5050, 37.2318] }
+      - { t: 1781-10-25T14:00, with: fugitives }
+    events:
+      - { t: 1781-10-10T10:00, kind: action, text: "Jumps off the ground each time the big guns fire" }
+    later: "Washington had the family brought to Richmond and wrote to Jefferson to fetch them. Isaac was a smith at Monticello. In 1847, as an old man, he told what he remembered of Yorktown."
+  - id: ursula
+    name: "Ursula and George Granger, with their family"
+    role: "Cook and smith, Isaac's parents, enslaved by Thomas Jefferson"
+    side: refugees
+    track:
+      - { t: 1781-09-28T06:00, at: [-76.5054, 37.2320] }
+      - { t: 1781-10-25T09:00, at: [-76.5054, 37.2320] }
+      - { t: 1781-10-25T14:00, with: fugitives }
+    later: "They came back to Monticello as slaves. Jupiter, Sukey, Mary and their children had been at Yorktown with them."
+  - id: james
+    name: "James, later James Lafayette"
+    role: "Enslaved man who spies for Lafayette in the British camp"
+    side: allies
+    track:
+      - { t: 1781-09-05T12:00, at: [-76.5068, 37.2344] }
+      - { t: 1781-09-28T12:00, at: [-76.5068, 37.2344] }
+    events:
+      - { t: 1781-09-05T12:00, kind: action, text: "Carries letters for the British and reports what he hears to Lafayette" }
+      - { t: 1781-09-28T12:00, kind: leaves }
+    later: "Virginia freed slaves who had fought with a gun, and he had only spied. His first petition failed, and Lafayette wrote a testimonial for him. He was free from January 1787 and took Lafayette's name."
+  - id: washington
+    name: George Washington
+    role: "Commander of both armies"
+    side: allies
+    commander: george-washington
+    track:
+      - { t: 1781-09-14T16:00, at: [-76.7060, 37.2710] }
+      - { t: 1781-09-17T10:00, at: [-76.7060, 37.2710] }
+      - { t: 1781-09-18T10:00, at: [-76.7060, 37.2710] }
+      - { t: 1781-09-18T12:00, at: [-76.0700, 36.9700] }
+      - { t: 1781-09-18T18:00, at: [-76.0700, 36.9700] }
+      - { t: 1781-09-22T10:00, at: [-76.0700, 36.9700] }
+      - { t: 1781-09-22T12:00, at: [-76.7060, 37.2710] }
+      - { t: 1781-09-28T05:00, at: [-76.7060, 37.2710] }
+      - { t: 1781-09-28T15:00, at: [-76.7060, 37.2710] }
+      - { t: 1781-09-28T17:00, at: [-76.5326, 37.2026] }
+      - { t: 1781-10-09T15:00, at: [-76.5326, 37.2026] }
+      - { t: 1781-10-09T17:00, at: [-76.4943, 37.2233] }
+      - { t: 1781-10-09T18:30, at: [-76.4943, 37.2233] }
+      - { t: 1781-10-09T20:00, at: [-76.5326, 37.2026] }
+      - { t: 1781-10-14T18:00, at: [-76.5326, 37.2026] }
+      - { t: 1781-10-14T19:30, at: [-76.4946, 37.2240] }
+      - { t: 1781-10-14T21:00, at: [-76.4946, 37.2240] }
+      - { t: 1781-10-14T23:00, at: [-76.5326, 37.2026] }
+      - { t: 1781-10-19T11:00, at: [-76.5326, 37.2026] }
+      - { t: 1781-10-19T12:00, at: [-76.5062, 37.2240] }
+      - { t: 1781-10-19T16:00, at: [-76.5062, 37.2240] }
+      - { t: 1781-10-19T18:00, at: [-76.5326, 37.2026] }
+      - { t: 1781-10-26T12:00, at: [-76.5326, 37.2026] }
+    events:
+      - { t: 1781-09-18T12:00, kind: action, text: "Visits Admiral de Grasse on his flagship and persuades him to stay until the end of October" }
+      - { t: 1781-10-14T20:05, kind: action, text: "Watches the storm in the open. An aide asks him to step back. \"If you are afraid, you have liberty to step back,\" he answers (Thacher)" }
+      - { t: 1781-10-25T09:00, kind: action, text: "Orders that all Black people round Yorktown be held, and those who are not free sent back to their owners" }
+  - id: rochambeau
+    name: "Count of Rochambeau"
+    role: "Commander of the French army"
+    side: french
+    track:
+      - { t: 1781-09-28T06:00, with: rochambeau-army }
+      - { t: 1781-10-19T12:00, at: [-76.5066, 37.2240] }
+      - { t: 1781-10-19T16:30, at: [-76.5066, 37.2240] }
+      - { t: 1781-10-19T18:00, at: [-76.5290, 37.2120] }
+      - { t: 1781-10-26T12:00, at: [-76.5290, 37.2120] }
+  - id: de-grasse
+    name: "Count de Grasse"
+    role: "Admiral of the French fleet"
+    side: french
+    track:
+      - { t: 1781-09-05T12:30, with: ville-de-paris }
+      - { t: 1781-09-05T19:30, at: [-75.4560, 36.9350] }
+      - { t: 1781-09-11T10:00, at: [-75.4560, 36.9350] }
+      - { t: 1781-09-11T12:00, at: [-76.0700, 36.9700] }
+      - { t: 1781-10-26T12:00, at: [-76.0700, 36.9700] }
+    events:
+      - { t: 1781-09-11T12:00, kind: action, text: "Back in the bay, which his fleet now closes" }
+  - id: lafayette
+    name: "Marquis de Lafayette"
+    role: "American general, a Frenchman of 24"
+    side: allies
+    track:
+      - { t: 1781-09-14T16:00, at: [-76.7055, 37.2705] }
+      - { t: 1781-09-28T05:00, at: [-76.7055, 37.2705] }
+      - { t: 1781-09-28T12:00, with: light-division }
+  - id: hamilton
+    name: Alexander Hamilton
+    role: "Lieutenant Colonel, 24 or 26 years old"
+    side: allies
+    track:
+      - { t: 1781-10-14T19:30, with: hamilton-storm }
+      - { t: 1781-10-15T06:00, with: light-division }
+    events:
+      - { t: 1781-10-14T19:30, kind: action, text: "Has claimed the attack, since he is the officer of the day" }
+      - { t: 1781-10-14T20:12, kind: action, text: "Stops a captain who wants to kill the captured major in revenge" }
+  - id: olney
+    name: Stephen Olney
+    role: "Captain of the Rhode Island light infantry"
+    side: allies
+    track:
+      - { t: 1781-10-14T19:30, with: hamilton-storm }
+      - { t: 1781-10-14T20:08, at: [-76.4963, 37.2281] }
+      - { t: 1781-10-14T21:00, at: [-76.4963, 37.2281] }
+      - { t: 1781-10-14T23:30, at: [-76.4950, 37.2120] }
+    events:
+      - { t: 1781-10-14T20:08, kind: action, text: "Climbs the wall and calls \"Captain Olney's company, form here!\"" }
+      - { t: 1781-10-14T20:09, kind: wounded, text: "Stabbed in the thigh and the belly with bayonets" }
+      - { t: 1781-10-15T08:00, kind: leaves, text: "Taken to the hospital in Williamsburg" }
+    later: "The surgeons thought that he would die. He was back with his men after three weeks and wrote his memories down as an old man."
+  - id: thacher
+    name: James Thacher
+    role: "Army surgeon from Massachusetts, who keeps a journal"
+    side: allies
+    track:
+      - { t: 1781-10-06T20:00, at: [-76.4950, 37.2215] }
+      - { t: 1781-10-10T18:00, at: [-76.4950, 37.2215] }
+      - { t: 1781-10-10T20:00, at: [-76.4940, 37.2229] }
+      - { t: 1781-10-11T02:00, at: [-76.4940, 37.2229] }
+      - { t: 1781-10-14T18:30, at: [-76.4940, 37.2229] }
+      - { t: 1781-10-14T20:30, at: [-76.4963, 37.2279] }
+      - { t: 1781-10-19T10:00, at: [-76.4963, 37.2279] }
+      - { t: 1781-10-19T12:00, at: [-76.5050, 37.2205] }
+      - { t: 1781-10-19T16:00, at: [-76.5050, 37.2205] }
+      - { t: 1781-10-20T08:00, at: [-76.5050, 37.2205] }
+      - { t: 1781-10-20T10:00, at: [-76.4955, 37.2105] }
+      - { t: 1781-10-26T12:00, at: [-76.4955, 37.2105] }
+  - id: cornwallis
+    name: "Lord Cornwallis"
+    role: "Commander of the British army"
+    side: british
+    track:
+      - { t: 1781-09-05T12:00, at: [-76.5062, 37.2312] }
+      - { t: 1781-10-10T12:00, at: [-76.5062, 37.2312], indoors: true }
+      - { t: 1781-10-11T06:00, at: [-76.5062, 37.2312], indoors: true }
+      - { t: 1781-10-11T08:00, at: [-76.5080, 37.2342], indoors: true, note: "Shells have wrecked his first headquarters" }
+      - { t: 1781-10-26T12:00, at: [-76.5080, 37.2342], indoors: true }
+    events:
+      - { t: 1781-10-19T14:00, kind: action, text: "Says that he is ill and does not come to the surrender" }
+  - id: ewald
+    name: Johann Ewald
+    role: "Captain of the Hessian Jäger, light troops with rifles"
+    side: british
+    track:
+      - { t: 1781-10-14T22:00, at: [-76.5085, 37.2300] }
+      - { t: 1781-10-15T06:00, at: [-76.5085, 37.2300] }
+      - { t: 1781-10-19T13:00, at: [-76.5085, 37.2300] }
+    events:
+      - { t: 1781-10-14T23:00, kind: action, text: "Meets people in the dark who have been driven out and are starving" }
+      - { t: 1781-10-19T13:00, kind: leaves }
+  - id: laurens
+    name: John Laurens
+    role: "Lieutenant Colonel, aide of Washington"
+    side: allies
+    track:
+      - { t: 1781-10-14T19:30, with: hamilton-storm }
+      - { t: 1781-10-15T06:00, with: light-division }
+      - { t: 1781-10-18T09:00, at: [-76.4876, 37.2219], indoors: true }
+      - { t: 1781-10-18T23:00, at: [-76.4876, 37.2219], indoors: true }
+      - { t: 1781-10-19T10:00, at: [-76.4876, 37.2219], indoors: true }
+      - { t: 1781-10-19T12:00, at: [-76.5058, 37.2235] }
+    events:
+      - { t: 1781-10-18T09:00, kind: action, text: "Settles the terms with a Frenchman and two British officers in Moore's house" }
+      - { t: 1781-10-19T17:00, kind: leaves }
+  - id: ohara
+    name: "Charles O'Hara"
+    role: "Brigadier of the Guards"
+    side: british
+    track:
+      - { t: 1781-10-19T13:30, with: guards }
+      - { t: 1781-10-19T14:05, at: [-76.5063, 37.2236] }
+      - { t: 1781-10-19T14:20, at: [-76.5063, 37.2236] }
+      - { t: 1781-10-19T15:00, with: guards }
+    events:
+      - { t: 1781-10-19T14:05, kind: action, text: "Takes off his hat to Washington and excuses Cornwallis. Washington points him to General Lincoln" }
+      - { t: 1781-10-21T12:00, kind: leaves }
+
+places:
+  - { name: Moore's house, at: [-76.4876, 37.2219], text: "Here two British officers, a Frenchman and an American settled the terms on 18 October. It stands." }
+  - { name: Cape Henry, at: [-76.0080, 36.9260], text: "The south side of the entrance to Chesapeake Bay, 60 km from Yorktown." }
+
+moments:
+  - t: 1781-09-05T16:00
+    title: The sea is closed
+    view: { center: [-75.5480, 36.9760], size_km: [6.5, 5] }
+    body:
+      - "Lord Cornwallis has fortified the port of Yorktown and waits for ships from New York. They come, but a French fleet from the West Indies has got there first. Outside Chesapeake Bay 24 French ships of the line meet 19 British ones."
+      - "They fire at each other until sunset. No ship is taken, but several of the British can hardly be steered, and the Terrible leaks so badly that her own side sinks her. After some days Admiral Graves sails back to New York. No help can reach Cornwallis by sea, and he cannot leave."
+    facts: [["French", "24 ships of the line"], ["British", "19 ships of the line"], ["Killed and wounded", "about 200 French, 336 British"]]
+    doubt: "The place and the times are known roughly. How the lines are drawn is an estimate: the ships in front were in the fight, and those at the back hardly at all."
+  - t: 1781-09-28T07:00
+    title: Two armies on the road
+    view: { center: [-76.5230, 37.2270], size_km: [9, 7.5] }
+    body:
+      - "Three weeks later some 16,000 men march on Yorktown from Williamsburg. About half are French. General Rochambeau brought his regiments all the way from Rhode Island, and others came with the fleet. George Washington commands them all."
+      - "In the town are 7,500 soldiers and also some thousands of Black people. They ran away from their owners in Virginia when Cornwallis marched through, for he sent nobody back who did not want to go. They dug his earthworks. Isaac is one of them, a boy of five. His whole family belonged to Thomas Jefferson."
+    facts: [["Americans", "about 8,500"], ["French", "about 7,500"], ["British and Germans", "about 7,500"]]
+    doubt: "Isaac's family came to Yorktown from Richmond, where British soldiers had taken them along in January. Whether his parents wanted to go he does not say."
+  - t: 1781-09-30T07:00
+    title: Empty earthworks
+    view: { center: [-76.5090, 37.2270], size_km: [4, 3.4] }
+    body:
+      - "On the third morning the outer works are empty. In the night Cornwallis has pulled his men into the town. A letter from New York has promised him ships and men within days."
+      - "French and American soldiers move into the empty works at once. Now they are within range of the town. For a week they cut branches and weave baskets to hold up the walls of the trenches."
+  - t: 1781-10-05T10:00
+    title: Sent out to die
+    view: { center: [-76.5120, 37.2300], size_km: [2.6, 2.2] }
+    body:
+      - "Food is short in the town, and smallpox is spreading. Many of the refugees have never met the disease before. Cornwallis keeps about 2,000 to work and sends the others away. The sick lie down in the woods and between the lines."
+      - "The American surgeon James Thacher notes that \"a large number of negroes sick with the small pox\" has come out, and thinks it is done to infect his army. General Edward Hand writes that almost every thicket holds a body. He believes that some starve because they are so afraid of their owners."
+    doubt: "Nobody counted them. The historian Gregory Urwin writes of hundreds who died in the open. Where they lie on the map is a guess."
+  - t: 1781-10-06T21:00
+    title: The first night of digging
+    view: { center: [-76.5010, 37.2245], size_km: [2.6, 2.2] }
+    body:
+      - "It is dark and raining a little. Some 1,500 men with spades walk to a line of pine strips that the engineers have laid out 700 metres from the British guns. Behind them 2,800 lie with loaded muskets. By dawn they stand in a trench two kilometres long."
+      - "The Rhode Island Regiment belongs to the division that digs. In 1778 its state bought the freedom of slaves who enlisted. Up to 140 of its men then were Black. Now they serve in the same regiment as white men."
+    doubt: "How many Black soldiers were still in the regiment at Yorktown, and that it dug on this very night, was not found in a source."
+  - t: 1781-10-09T17:00
+    title: The guns open
+    view: { center: [-76.5050, 37.2290], size_km: [3.6, 3.1] }
+    body:
+      - "Three days later the guns are in place. The French begin at three in the afternoon. At five Washington himself fires the first American gun. From then on it hardly stops for eight days."
+      - "The German Johann Doehla sees men \"lying nearly everywhere who were mortally wounded\". Isaac jumps off the ground at each shot. \"It was very sickly at York: great many colored people died there,\" he says as an old man. He remembers it seemed \"like heaven & earth was come together\"."
+  - t: 1781-10-10T21:00
+    title: The Charon burns
+    view: { center: [-76.5050, 37.2390], size_km: [2.8, 2.4] }
+    body:
+      - "The next evening French gunners heat their shot until it glows and fire at the ships off the town. The Charon catches fire, and two transport ships with her. Fire runs up the tarred ropes."
+      - "Thacher watches from the bank. He finds it \"one of the most sublime and magnificent spectacles which can be imagined\"."
+  - t: 1781-10-14T19:40
+    title: Two redoubts in the way
+    view: { center: [-76.4970, 37.2270], size_km: [1.2, 1.05] }
+    body:
+      - "A second trench is half done, 300 metres from the town. Two small forts near the river block the rest. Tonight they are to be stormed, one by 400 Frenchmen and one by 400 Americans."
+      - "Alexander Hamilton leads the Americans. In front walks the light company from Rhode Island under Captain Stephen Olney. Washington speaks to them. \"I thought then, that his Excellency's knees rather shook, but I have since doubted whether it was not mine,\" Olney writes."
+  - t: 1781-10-14T20:06
+    title: Ten minutes
+    view: { center: [-76.4970, 37.2279], size_km: [0.8, 0.7] }
+    body:
+      - "Pointed branches ring both forts. The Americans squeeze through them and are over the wall within ten minutes. Olney is stabbed in the thigh and the belly. The French stop to have a way cut, as they were taught, and are shot at all the while. Then they take their fort too."
+      - "Before dawn both forts are part of the second trench. From here the guns cannot miss."
+    facts: [["American dead", "9"], ["French dead", "15"], ["French dead and wounded", "almost 100"]]
+    doubt: "Many books say that Black soldiers of Rhode Island stormed this fort. Olney does not tell who his 40 men were. Reports of the losses differ a little."
+  - t: 1781-10-15T10:00
+    title: Between two fires
+    view: { center: [-76.5085, 37.2295], size_km: [2, 1.7] }
+    body:
+      - "In these days the British drive more Black people out of the town. The Hessian captain Johann Ewald takes part in it and writes: \"We had used them to good advantage and set them free, and now, with fear and trembling, they had to face the reward of their cruel masters.\""
+      - "On patrol in the night he meets many of them, starving, between the guns of both sides. His men force them to go on."
+    doubt: "Ewald gives the day as that of the attack. His words were read in a reader's comment under Gregory Urwin's article, which quotes page 335 of his printed diary, and not in the book."
+  - t: 1781-10-16T23:00
+    title: The storm
+    view: { center: [-76.4990, 37.2400], size_km: [3, 2.6] }
+    body:
+      - "The night before, 350 British broke into the French trench and spiked some guns. A few hours later the guns fired again. Now Cornwallis tries the last way out. Boats are to bring his fit men over the river to Gloucester, and from there they would march to New York."
+      - "The first are across when a storm breaks and drives the boats down the river. In the morning those who crossed have to come back."
+  - t: 1781-10-17T10:00
+    title: A drummer on the wall
+    view: { center: [-76.5030, 37.2270], size_km: [2.4, 2.1] }
+    body:
+      - "At ten in the morning a drummer in red stands on the wall and beats his drum. An officer comes with him and waves a white handkerchief. The firing stops."
+      - "The next day four officers haggle over the terms in the house of Augustine Moore. The British ask that nobody be punished for having joined them. Washington refuses. Another article lets owners take back any property in the town. That means people too."
+    doubt: "The white handkerchief is from Wikipedia. Hatch writes only of a drummer in red and an officer."
+  - t: 1781-10-19T14:00
+    title: The surrender
+    view: { center: [-76.5050, 37.2210], size_km: [2.8, 2.4] }
+    body:
+      - "The French stand on one side of the Hampton road and the Americans on the other, over more than a kilometre. A crowd from the country has come to watch, and nobody speaks. The British march out between them with slow drums and flags rolled up."
+      - "Cornwallis says that he is ill and sends General O'Hara. In a field beside the road the men lay down their muskets, and some throw them down hard. On the same day a British fleet with 7,000 soldiers leaves New York to help them."
+    facts: [["Prisoners", "7,000 to 8,000"], ["Killed and wounded in the siege", "about 550 British, 275 French, 260 Americans"]]
+    doubt: "It is often said that the band played \"The World Turned Upside Down\". Thacher, who was there, hears only a British march."
+  - t: 1781-10-25T10:00
+    title: Back to slavery
+    view: { center: [-76.5060, 37.2320], size_km: [2.2, 1.9] }
+    body:
+      - "Six days after the victory Washington gives another order. His soldiers are to seize all Black people in and around the town and bring them to two guarded posts by the river. Those who can prove that they are free may go. The others are sent back to their owners. Isaac's family is among them."
+      - "James, who spied for Lafayette in the British camp, is still a slave too, for the law frees only those who carried a gun. He has to wait until 1787."
+      - "The war is all but over. In March the House of Commons votes to stop attacking in America, and in 1783 Britain recognizes the United States. About one in five of its people is Black, and most of them are slaves."
+
+notes:
+  - "The place and shape of the siege lines come from the trenches that the National Park Service has built again. The British line, the camps and the woods are drawn roughly."
+  - "The days and hours of the siege come from Charles Hatch and from the journal of the surgeon James Thacher. Where soldiers stood within their lines, and who had which turn in the trenches, is an estimate."
+  - "The people who had fled slavery left almost no words of their own from the siege. Isaac Granger Jefferson told his memories to Charles Campbell in 1847, who wrote them down in the spelling of the time."
+  - "The British fleet is drawn with 19 ships and the French with 24, as single ships in a line. Only a few are named, and no ship's own way is known here."
+  - "Black men served on the American side too. A French officer drew a soldier of the Rhode Island Regiment at Yorktown, and a German officer in French service thought that a quarter of the American army was Black."
+
+sources:
+  - { title: "Charles E. Hatch, Yorktown and the Siege of 1781 (National Park Service, 1954)", url: "https://www.gutenberg.org/ebooks/54080" }
+  - { title: "James Thacher, A Military Journal during the American Revolutionary War (1823)", url: "https://archive.org/details/militaryjournal00thac" }
+  - { title: "Catherine Williams, Biography of Revolutionary Heroes (1839), with the memories of Stephen Olney", url: "https://archive.org/details/biographyofrevol00will" }
+  - { title: "Isaac Jefferson, Life of Isaac Jefferson of Petersburg, Virginia, Blacksmith (1847), Encyclopedia Virginia", url: "https://encyclopediavirginia.org/entries/life-of-isaac-jefferson-of-petersburg-virginia-blacksmith-by-isaac-jefferson-1847/" }
+  - { title: "Gregory J. W. Urwin, The Yorktown Tragedy: Washington's Slave Roundup (Journal of the American Revolution, 2021)", url: "https://allthingsliberty.com/2021/10/the-yorktown-tragedy-washingtons-slave-roundup/" }
+  - { title: "Gregory J. W. Urwin, Abandoned to the Arts and Arms of the Enemy (Harmon Memorial Lecture, 2014)", url: "https://www.usafa.edu/app/uploads/Harmon57.pdf" }
+  - { title: "William S. Baker, Itinerary of General Washington (1892)", url: "https://archive.org/details/itineraryofgener00bake" }
+  - { title: "Wikipedia, Siege of Yorktown", url: "https://en.wikipedia.org/wiki/Siege_of_Yorktown" }
+  - { title: "Wikipedia, Battle of the Chesapeake", url: "https://en.wikipedia.org/wiki/Battle_of_the_Chesapeake" }
+  - { title: "Wikipedia, 1st Rhode Island Regiment", url: "https://en.wikipedia.org/wiki/1st_Rhode_Island_Regiment" }
+  - { title: "Wikipedia, James Armistead Lafayette", url: "https://en.wikipedia.org/wiki/James_Armistead_Lafayette" }
