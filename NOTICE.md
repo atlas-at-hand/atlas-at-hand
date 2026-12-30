@@ -229,6 +229,19 @@ traced for them. Today's coast and rivers in both are from © OpenStreetMap
 contributors and stay under the ODbL 1.0
 (https://opendatacommons.org/licenses/odbl/1-0/).
 
+The shores around Lake Mälaren (`shores/malaren/`), those of the High Coast, Umeå
+and the Kvarken (`shores/kvarken/`) and those at Oulu (`shores/oulu/`) are made by a
+script. In Sweden they come from the shore displacement model
+(Strandförskjutningsmodell) 1.0 of the Geological Survey of Sweden (SGU), CC0, and in
+Finland from the Elevation model 10 m of the National Land Survey of Finland as
+delivered in 2019, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Both are
+changed: turned into the height at which each place left the sea, set on the atlas's
+grid and cut at the level of each year, without narrow channels and small islets. The
+levels follow the formulas of T. Påsse and J. Daniels (2015), SGU Rapporter och
+meddelanden 137. Today's coast, lakes and rivers there are from © OpenStreetMap
+contributors and stay under the ODbL 1.0
+(https://opendatacommons.org/licenses/odbl/1-0/).
+
 The ground of the other battles (`battlegrounds/`) is the project's own, CC BY-SA
 4.0, drawn after the works that `content/battlefields/` names. Its relief is made
 from Copernicus WorldDEM-30, with the same notice as at Constantinople, changed.

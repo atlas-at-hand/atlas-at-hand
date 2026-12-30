@@ -560,13 +560,18 @@ class Grid:
         return np.floor((north - points[:, 1]) * self.parts).astype(int), np.floor((points[:, 0] - west) * self.parts).astype(int)
 
     @property
+    def fine_shape(self) -> tuple[int, int]:
+        """The rows and columns of finer cells."""
+        return self.shape[0] * FINER, self.shape[1] * FINER
+
+    @property
     def fine_step(self) -> tuple[float, float]:
         """The height and width of a finer cell in metres."""
         return self.step[0] / FINER, self.step[1] / FINER
 
     def mask(self, shape: BaseGeometry | list[BaseGeometry]) -> np.ndarray:
         """The finer cells in a shape, or in any of a list."""
-        rows, columns = self.shape[0] * FINER, self.shape[1] * FINER
+        rows, columns = self.fine_shape
         drawn = [part for part in (shape if isinstance(shape, list) else [shape]) if not part.is_empty]
         if not drawn:
             return np.zeros((rows, columns), bool)
@@ -704,7 +709,8 @@ class Shores:
         water = early[max(early)] <= 0
         parts, _ = ndimage.label(water)
         rows = {"north": parts[0], "south": parts[-1], "west": parts[:, 0], "east": parts[:, -1]}
-        open_sea, rest = (np.isin(parts, np.setdiff1d(np.concatenate([rows[side] for side in sides]), 0)) for sides in (self.region.sea, self.region.behind))
+        # A strait with sea on two sides across from each other has none behind it.
+        open_sea, rest = (np.isin(parts, np.setdiff1d([number for side in sides for number in rows[side]], 0)) for sides in (self.region.sea, self.region.behind))
         until, first = self.region.reconstruction_until, self.region.coasts[0].year
         self.coasts.insert(0, (until, self.grid.distance(np.kron(open_sea, np.ones((FINER, FINER), bool))), True))
         self.rest_keys = [(until, self.grid.distance(np.kron(rest & ~open_sea, np.ones((FINER, FINER), bool))), True), (first, self.rest_far, True)]
@@ -875,8 +881,10 @@ def rivers(shores: Shores, years: list[int], borders: Path, early: dict[tuple[in
 
 def within(lines: list[np.ndarray], area: Ring) -> list[np.ndarray]:
     """The parts of lines inside an area, joined where they meet."""
-    parts = shapely.intersection(shapely.multilinestrings([shapely.linestrings(line) for line in lines]), shapely.Polygon(area))
-    return [shapely.get_coordinates(part) for part in shapely.get_parts(shapely.line_merge(parts)) if part.length > 0]
+    # One by one, since a cut of all at once would part them wherever two meet, and leave pieces too short to show.
+    cut = shapely.get_parts(shapely.intersection([shapely.linestrings(line) for line in lines], shapely.Polygon(area)))
+    whole = shapely.line_merge(shapely.multilinestrings(cut[shapely.length(cut) > 0]))
+    return [shapely.get_coordinates(part) for part in shapely.get_parts(whole)]
 
 
 Lands = dict[tuple[int, int], np.ndarray]

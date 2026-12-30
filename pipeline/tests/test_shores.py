@@ -476,3 +476,10 @@ def test_the_lake_around_mexico_city_changes_with_the_citys_own():
 
 def test_the_source_can_be_published():
     assert load_source(SOURCES_DIR / "shores.yaml").id == shores.SOURCE_ID
+
+
+def test_a_river_with_side_arms_stays_whole_inside_its_area():
+    main, side = np.array([[-1.0, 0.5], [2.0, 0.5]]), np.array([[0.5, 0.5], [0.5, 2.0]])
+    found = shores.within([main, side, main + [0, 5]], [(0, 0), (1, 0), (1, 1), (0, 1)])
+    # The side arm begins on the main one and does not part it.
+    assert sorted(line.tolist() for line in found) == [[[0, 0.5], [1, 0.5]], [[0.5, 0.5], [0.5, 1]]]

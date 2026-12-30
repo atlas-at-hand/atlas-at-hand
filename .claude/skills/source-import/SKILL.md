@@ -1004,6 +1004,17 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Geofabrik's extract of the old region Rhône-Alpes as it was on 1 January 2026. The buildings around Lyon come from the cadastre and few have a year, so the houses are taken from BD TOPO.
 
+### sgu-shore-displacement-1.0
+
+- The bulk download is one GeoPackage of 6.2 GB in a zip of 3.5 GB. SGU's OGC API Features gives the areas of one age that touch a box. Filter with `bp='1200'`, since `bp` is text there. An unknown query parameter such as `bp=1200` is ignored without an error.
+- There is no map for 1,100 years before 1950. The Baltic Ice Lake and the Ancylus Lake are class 2, not 1. Class 4, lakes, holds only hollows of the height model and few of the real lakes.
+- Areas come whole, so the Baltic reaches far beyond the box. The answer holds the time of asking, which the importer leaves out so that the SHA-256 stays the same.
+- Finland and the other countries around rest on heights of 1 to 10 km. Do not use the areas there.
+
+### nls-finland-dem-10m-2019
+
+- The Land Survey's own service needs a key. FUNET keeps the sheets of 2019 open, one GeoTIFF of 24 by 12 km each. The open sea is about 0.41 to 0.45 m in the sheets of the sea and slightly below 0 or without a height in others, so count everything below 0.46 m as sea.
+
 ### openstreetmap-pennsylvania-new-jersey-2026
 
 - Two extracts from Geofabrik, as they were on 1 January 2026, because the square around Philadelphia reaches over the Delaware. A closed way comes as a line and as an area, so keep each number once per kind of shape. The square has about 572,000 building outlines, and 478,000 of them have a height. Few have `start_date`.

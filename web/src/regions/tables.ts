@@ -27,6 +27,9 @@ export const STATE_OPACITY = 0.8;
 const LAKE_OPACITY = 0.95;
 /** Faint: a hint of wet ground. */
 const MARSH_OPACITY = 0.4;
+/** Land that no state holds: too faint to see, and with more colour than its opacity allows, which nothing else has. By it the shader
+ *  knows such land from ground outside the source's coasts (`bare` in AREA_OVERLAY_FRAGMENT). */
+export const BARE = [8, 0, 0, 2] as const;
 
 export interface Tables {
   width: number;
@@ -57,7 +60,7 @@ export function tables({ numbers, lakes, rivers, marshes }: RegionInfo, { states
     const [inks, muted] = [stateInks(states.colours), stateInks(states.muted)];
     states.owners.forEach((owner, atom) => {
       holders[numbers.atoms + atom] = owner;
-      if (owner >= 0) paint(numbers.atoms + atom, (states.focus && !states.focus.has(owner) ? muted : inks)[owner]!);
+      paint(numbers.atoms + atom, owner < 0 ? BARE : (states.focus && !states.focus.has(owner) ? muted : inks)[owner]!);
     });
   }
   if (water) {
