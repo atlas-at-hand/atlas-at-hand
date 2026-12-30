@@ -828,3 +828,12 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - The map service has the outlines but no dates. The web interface filters on one term of its list of dates at a time, 50 buildings to a page, and a wider term also returns the buildings of the narrower ones below it.
 - A date can be that of a front, of a core behind it or of a rebuilding. Many outlines are whole blocks or streets, which say nothing of one house.
+
+### usgs-louisiana-land-2018
+
+- Each year is an item of its own in ScienceBase with one GeoTIFF of 1 (land), 2 (water) and 0 (outside the survey) in UTM zone 15 north. The surveys do not cover the same ground, and those of 1932 and 1956 leave out much land north of the marshes, so `shore_maps_louisiana.py` takes today's water there.
+- The maps count open water of any kind. The ponds in the farmland near Abbeville are probably flooded fields.
+
+### openstreetmap-mississippi-2026
+
+- Its coastline ends at 88.33 W, just past the border with Alabama. A box that reaches farther gets a coastline that does not close, and `shores.sea` then takes the land for sea.
