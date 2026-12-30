@@ -1,6 +1,7 @@
 // The clock of a happening over the map: play and pause, the time, a slider with its moments, and the speed.
 
 import { type CSSProperties, useSyncExternalStore } from 'react';
+import { guesses } from '../happenings/happenings';
 import { type Player, secondAt, SPEEDS } from '../happenings/player';
 import { formatTime } from '../happenings/time';
 import { t } from '../i18n';
@@ -29,7 +30,7 @@ export function PlayerBar({ player, onMoment }: { player: Player; onMoment: (mom
           ))}
         </div>
       </div>
-      {happening.streets && <p className="legend">{t('routesDashed')}</p>}
+      {guesses(happening) && <p className="legend">{t(happening.streets ? 'routesDashed' : 'waysDashed')}</p>}
       <button type="button" className="speed" aria-label={t('playerSpeed', { speed })} onClick={() => player.setSpeed(next)}>{speed}×</button>
     </div>
   );

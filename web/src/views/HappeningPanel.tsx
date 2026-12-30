@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useSyncExternalStore } from 'react';
 import { around, type Happening, type HappeningEntry, KINDS, laterOf, latestNotes, type Note, routeAt, routes } from '../happenings/happenings';
 import type { Player } from '../happenings/player';
-import { dayAt, formatDay, formatHour, formatTime } from '../happenings/time';
+import { dayAt, formatDate, formatDay, formatHour, formatTime } from '../happenings/time';
 import { t } from '../i18n';
 import type { Story } from '../state/mapState';
 import { inkStyle } from '../wars/looks';
@@ -60,8 +60,8 @@ export function HappeningPanel({ happening, player, relief, actor, onActor, onMo
   const last = moments.length - 1;
   // An hour is enough on the day that the moment above names. Any other day is named too.
   const when = (m: number) => {
+    if (!happening.clock) return formatDate(happening, m);
     const day = dayAt(happening.day, m);
-    if (!happening.clock) return formatDay(day);
     return formatDay(day) === formatDay(dayAt(happening.day, moment.m)) ? formatHour(m) : t('happeningTime', { date: formatDay(day, false), hour: formatHour(m) });
   };
 
@@ -114,7 +114,7 @@ export function HappeningPanel({ happening, player, relief, actor, onActor, onMo
   const groups = useMemo((): PickerGroup[] => {
     const days = new Map<string, PickerOption[]>();
     moments.forEach(({ m, title }, i) => {
-      const day = formatDay(dayAt(happening.day, m));
+      const day = formatDate(happening, m);
       if (!days.has(day)) days.set(day, []);
       days.get(day)!.push({ key: String(i), text: `${i + 1}. ${title}`, detail: formatTime(happening, m) });
     });
@@ -170,6 +170,7 @@ export function HappeningPanel({ happening, player, relief, actor, onActor, onMo
       )}
       {ways && ways.guessed.length > 0 && <p className="doubt"><strong>{t('routesGuessed')}</strong> {ways.guessed.join(', ')}. {t('routesGuessedWhy')}</p>}
       {ways && ways.told.length > 0 && <p className="doubt"><strong>{t('routesTold')}</strong> {ways.told.join(', ')}.</p>}
+      {happening.hypothetical && <p className="doubt"><strong>{t('waysGuessed')}</strong> {t('waysGuessedWhy')}</p>}
       {here.length > 0 && (
         <>
           <h4>{t('happeningPeople')}</h4>

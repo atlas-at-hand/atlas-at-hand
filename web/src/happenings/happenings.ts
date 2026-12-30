@@ -46,7 +46,7 @@ export interface UnitPoint extends Timed {
   at: LonLat;
   /** The corners of the way on to the next point, where it is not a straight line. */
   way?: LonLat[];
-  /** A source names the streets of this way. In a story with `streets` any other is hypothetical. */
+  /** A source tells of this way. In a story with `streets` or `hypothetical` ways any other is a guess. */
   sure?: true;
   /** Degrees from north. Without it a unit faces the way it goes. */
   facing?: number;
@@ -131,6 +131,10 @@ export interface Happening extends HappeningEntryWithoutCount {
   until: number;
   /** Whether the hours count. A voyage tells days. */
   clock: boolean;
+  /** Nobody knows its days, only about which year it was. */
+  days?: false;
+  /** No source tells the ways between its places, other than those marked `sure`. */
+  hypothetical?: true;
   /** Its people keep to the streets of a city. */
   streets?: true;
   /** Its times are those that people reported, or else marked as estimates. */
@@ -149,6 +153,9 @@ type HappeningEntryWithoutCount = Omit<HappeningEntry, 'moments'>;
 const RAD = Math.PI / 180;
 const METRES = 111_195;
 const wrap = (degrees: number) => ((((degrees + 180) % 360) + 360) % 360) - 180;
+
+/** Whether a way that no source tells of is drawn dashed. */
+export const guesses = ({ streets, hypothetical }: Pick<Happening, 'streets' | 'hypothetical'>) => streets === true || hypothetical === true;
 
 /** Metres east and north from one place to another, for the short ways between two points of a track. */
 export function away([lon, lat]: LonLat, [east, north]: LonLat): [x: number, y: number] {
