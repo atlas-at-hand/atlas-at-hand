@@ -134,6 +134,9 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Londonderry, Henson and David-Néel:** read Zheutlin, Herbert, Harper and Désiré-Marchand's maps and correct the stories, then set `checked`. Londonderry needs a marker for a bicycle, and Henson and Peary could be explorers to follow. *Suggested place.*
 - [ ] **Commanders nobody has begun:** Thutmose III, Ramesses II, Sennacherib, Nebuchadnezzar, Chandragupta, Ashoka, Rani Lakshmibai, Ranjit Singh, Amina, Osei Tutu, Usman dan Fodio, de Grasse, McClellan, Custer, Bór-Komorowski, Berling and Rokossovsky. *Suggested place.*
 - [ ] **Events, battles and flights nobody has begun:** Seoul on 1 March 1919, Lisbon on 25 April 1974, King John's baggage in 1216, the flood at Wisbech in 1236, Old Winchelsea in 1287, Preveza in 1538, the Four Days' Battle and the Medway, and the flights of Chamberlin and Byrd in 1927. *Suggested place.*
+- [ ] **Riga:** quays instead of green banks, the sand hills before the ramparts, ornaments on the art nouveau houses, and a derivation faster than its 7 minutes. *Suggested place.*
+- [ ] **Fei River, Talas and Panipat in 1761:** compare World at War's texts on these wars with the stories, since some numbers differ. Read Rogers, Bielenstein and Diefenbach. Fu Jian, Xie Xuan, Gao Xianzhi, Ahmad Shah Durrani and Sadashivrao Bhau could be commanders. *Suggested place.*
+- [ ] **1968:** Nanterre and the Renault works on Île Seguin are missing in Paris, and Ruzyně airport in Prague. Bratislava is not a 3D city. Dubček, Svoboda and de Gaulle could be followed. *Suggested place.*
 
 ## Priority 3: open to everyone
 
