@@ -114,7 +114,15 @@ class Coast(Strict):
 class Shape(Strict):
     year: Year
     area: Ring | Literal["none"]
+    # Land within an outline that is drawn by hand.
+    islands: list[Ring] = []
     today: bool = False
+
+    @model_validator(mode="after")
+    def _own(self) -> Shape:
+        if self.islands and (self.today or self.area == "none"):
+            raise ValueError("today's water has its own islands")
+        return self
 
 
 def _in_order(years: list[int]) -> None:
@@ -531,6 +539,10 @@ def at(keys: list[Key], year: int) -> tuple[np.ndarray | None, float]:
     return drawn(keys[-1])
 
 
+def _island(ring: Ring) -> BaseGeometry:
+    return shapely.make_valid(shapely.Polygon(rounded(np.array(ring, float), closed=True)))
+
+
 def edge(box: Box, side: Side) -> BaseGeometry:
     """A strip along one side of a box."""
     west, south, east, north = box
@@ -599,8 +611,7 @@ class Shores:
             line = rounded(np.array(coast.line, float), closed=False)
             first, last = ((west, east) if along[0] == 0 else (south, north))
             around = [(first - 1, line[0][along[1]]), *line[:, along], (last + 1, line[-1][along[1]]), (last + 1, far + out), (first - 1, far + out)]
-            islands = [shapely.make_valid(shapely.Polygon(rounded(np.array(ring, float), closed=True))) for ring in coast.islands]
-            return shapely.make_valid(shapely.Polygon(np.array(around, float)[:, along])).difference(shapely.union_all(islands))
+            return shapely.make_valid(shapely.Polygon(np.array(around, float)[:, along])).difference(shapely.union_all([_island(ring) for ring in coast.islands]))
         if not coast.moved:
             return self.open
         places, km = np.array(coast.moved, float).T
@@ -624,7 +635,8 @@ class Shores:
         if shape.today:
             return self.grid.distance(self.ponds.intersection(shapely.Polygon(shape.area)))
         outline = shapely.segmentize(shapely.Polygon(rounded(np.array(shape.area, float), closed=True)), 0.005)
-        return self.grid.distance(shapely.make_valid(outline if traced else shapely.transform(outline, bent)))
+        outline = shapely.make_valid(outline if traced else shapely.transform(outline, bent))
+        return self.grid.distance(outline.difference(shapely.union_all([_island(ring) for ring in shape.islands])))
 
     def _level(self, level: Level, height: float | str) -> np.ndarray | None:
         if height == "none":

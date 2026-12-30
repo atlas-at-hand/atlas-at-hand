@@ -156,8 +156,7 @@ the Nile delta mostly those of Stanley and Warne (1998). Those of the Po delta a
 traced by script from the maps of Cibin and Stefani (2009) in the notes to sheet
 187 Codigoro of the Geological Map of Italy, © ISPRA, whose site publishes under
 CC BY 4.0, and from Vanio Preti's animation of the delta (Wikimedia Commons, CC
-BY-SA 3.0), and are changed from both. Those of the Rhine delta
-the Nile delta mostly those of Stanley and Warne (1998). Those of the Danube delta
+BY-SA 3.0), and are changed from both. Those of the Danube delta
 are drawn through the dated places that Vespremeanu-Stroe and others (2017) list,
 and after points read by eye off a map of 1867 and a chart of 1919, both in the
 public domain. No line of them is traced from a map. Those of the Rhine delta
@@ -172,21 +171,22 @@ the ground, simplified, smoothed, cut at the shores and joined to other lines.
 Shores from 602 BCE to 1855 and two old lakes follow points read off the same map
 by eye. The shores of 4000 and 2500 BCE there follow points read off a map of
 Wang and others (2020), doi:10.5194/esurf-2020-21, CC BY 4.0
-(https://creativecommons.org/licenses/by/4.0/), changed. Today's coast, lakes and
-rivers in them are from © OpenStreetMap contributors and stay under the ODbL 1.0
 (https://creativecommons.org/licenses/by/4.0/), changed. For the Indus delta the
 points of the old arms and of the shore of 325 BCE were read by eye off the maps
 in M. R. Haig, The Indus Delta Country (1894), whose copyright has expired. Its
 shores of 1758, 1896, 1953 and 2000 were traced by a script from the zero line
 of the GEBCO_2026 Grid (GEBCO Compilation Group 2026), which is in the public
-domain, and changed. Today's coast, lakes and rivers in them are from ©
-OpenStreetMap contributors and stay under the ODbL 1.0
-(https://creativecommons.org/licenses/by/4.0/), changed. Those at the mouth of the
+domain, and changed. Those at the mouth of the
 Guadalquivir follow the maps in R. L. D. Villarías-Robles, A. Rodríguez-Ramírez and
 others (2024), Frontiers in Marine Science 11, 1379920, CC BY 4.0, and the first
 edition of the Mapa Topográfico Nacional 1:50,000 of the Instituto Geográfico
 Nacional, CC BY 4.0 ign.es, both traced by hand, point by point, and changed.
-Today's coast, lakes and rivers in them are from © OpenStreetMap contributors and stay under the ODbL 1.0
+The shores of Ionia and the bay of Troy are the project's own lines. Single places
+on the fronts of the Maeander's delta were read by eye off a map after Müllenhoff
+(2005), of which no line is traced, and the foot of the hills beside the
+plains was made by a script from Copernicus WorldDEM-30, with the same notice as at
+Constantinople, changed. Today's coast, lakes and rivers in all these regions are
+from © OpenStreetMap contributors and stay under the ODbL 1.0
 (https://opendatacommons.org/licenses/odbl/1-0/).
 
 The ground of the other battles (`battlegrounds/`) is the project's own, CC BY-SA

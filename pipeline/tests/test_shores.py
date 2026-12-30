@@ -124,6 +124,15 @@ def test_a_bay_is_open_and_islands_are_dry(data):
     assert all(land(made, 1000, 31, lat) < 0 for lat in (31.4, 31.497, 31.55)) and land(made, 1000, 31, 31.8) > 0
 
 
+def test_a_bay_drawn_by_hand_may_have_islands(data):
+    ring, island = [[30.8, 30.8], [31.2, 30.8], [31.2, 31.2], [30.8, 31.2]], [[30.95, 30.95], [31.05, 30.95], [31.05, 31.05], [30.95, 31.05]]
+    made = shores.Shores(region(waters=[{"name": "Bay", "open": True, "traced": True, "shapes": [{"year": 1000, "area": ring, "islands": [island]}]}]), data)
+    assert land(made, 1000, 31, 31) > 0 > land(made, 1000, 31.1, 31.1)
+    for wrong in ({"area": "none"}, {"area": ring, "today": True}):
+        with pytest.raises(ValidationError):
+            region(waters=[{"name": "Bay", "shapes": [{"year": 1000, "islands": [island], **wrong}]}])
+
+
 def test_a_traced_outline_has_no_made_up_bends(data):
     ring = [*([round(30.5 + i / 10, 1), 30.5] for i in range(11)), [31.5, 30.9], [30.5, 30.9]]
     drawn, traced = (shores.Shores(region(waters=[{"name": "Lagoon", "traced": traced, "shapes": [{"year": 1000, "area": ring}]}]), data) for traced in (False, True))
