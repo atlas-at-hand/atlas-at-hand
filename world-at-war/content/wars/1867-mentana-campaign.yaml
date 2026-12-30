@@ -2,7 +2,7 @@ id: mentana-campaign
 name: Mentana campaign
 start: "1867-09"
 end: "1867-11-03"
-tier: C
+tier: B
 summary: Giuseppe Garibaldi’s attempt in autumn 1867 to take Rome, the last remnant of the Papal States, after the French garrison had left under the September Convention of 1864. The Italian government, bound by the convention, had Garibaldi arrested in September and sent to Caprera, but he escaped, and volunteer columns crossed into Papal territory. A rising in Rome on 22 October failed, the brothers Enrico and Giovanni Cairoli were defeated at Villa Glori, and Garibaldi took Monterotondo on 26 October. France sent troops back to Rome, and on 3 November Papal troops and a French brigade armed with the new Chassepot rifle defeated Garibaldi’s volunteers at Mentana. Garibaldi was arrested again on Italian soil, and the French garrison stayed in Rome until 1870.
 countries: [it, fr, va]
 sides:
@@ -10,14 +10,20 @@ sides:
     name: Garibaldi’s volunteers
     polities: [garibaldini]
     ink: red
+    moves: Garibaldi’s moves
+    success: Garibaldine success
   - id: pap
     name: Papal States
     polities: [papal-states]
     ink: gold
+    moves: Papal moves
+    success: Papal success
   - id: fr
     name: France
     polities: [france]
     ink: blue
+    moves: French moves
+    success: French success
 notes:
   - The French commander, General Pierre de Failly, reported that the Chassepots had “done wonders”, a phrase that angered Italian opinion. A bomb attack by Roman patriots on the Serristori barracks on 22 October killed more than 20 Papal Zouaves; two of the men responsible were executed in 1868.
 sources:
@@ -25,3 +31,128 @@ sources:
     url: https://en.wikipedia.org/wiki/Battle_of_Mentana
   - title: Mentana (Wikipedia)
     url: https://en.wikipedia.org/wiki/Mentana
+  - title: Battaglia di Mentana (Italian Wikipedia)
+    url: https://it.wikipedia.org/wiki/Battaglia_di_Mentana
+  - title: "Autobiography of Giuseppe Garibaldi, volume 2, tr. A. Werner (1889, Internet Archive)"
+    url: https://archive.org/details/autobiographygi00garigoog
+steps:
+  - title: Escape from Caprera
+    date: September – 22 October 1867
+    when: "1867-10-14"
+    borders: "1867-10-14"
+    countries: [it, va]
+    commanders: [giuseppe-garibaldi]
+    body:
+      - "The French garrison had left Rome in December 1866. In September 1867 Garibaldi spoke at a peace congress in Geneva, where he called the papacy “the negation of God”, and went straight on to prepare a war against it. On 24 September the Italian government had him arrested in bed at Sinalunga. It sent him home to Caprera and put warships round the island."
+      - "He was 60 and stiff with arthritis. On the evening of 14 October, in the hour before the moon rose, he paddled past the navy to Maddalena in a duck boat that hardly showed above the water. Friends took him over to Sardinia, across it on horseback, and in a fishing boat to Tuscany. On the 20th he stood in Florence, the capital, and spoke to a crowd. The government had just fallen, and nobody arrested him."
+      - "His sons and friends had already crossed the border with bands of volunteers. The Romans were supposed to rise on 22 October. Only a few did. A mine under a barracks killed more than twenty of the pope’s soldiers, many of them bandsmen, and two men were later executed for it. The brothers Cairoli, who were bringing weapons down the Tiber, were surrounded at Villa Glori the next day."
+    facts:
+      - [Arrested, "24 September 1867"]
+      - [Escaped, "night of 14 October 1867"]
+      - [Rising in Rome, "22 October 1867, put down in a night"]
+    markers:
+      - kind: event
+        side: gar
+        name: Sinalunga
+        date: 24 September 1867
+        text: Garibaldi was arrested on the way to the border.
+        lonlat: [11.74, 43.21]
+        lp: r
+      - kind: event
+        side: gar
+        name: Caprera
+        date: 14 October 1867
+        text: He slipped past the warships in a small boat at night.
+        lonlat: [9.47, 41.21]
+        lp: l
+      - kind: event
+        side: gar
+        name: Florence
+        date: 20–22 October 1867
+        text: Garibaldi appeared in public in the capital and took a train to the border.
+        lonlat: [11.25, 43.77]
+        lp: t
+      - kind: battle
+        side: pap
+        name: Villa Glori
+        date: 23 October 1867
+        text: Enrico Cairoli was killed and his brother Giovanni badly wounded outside Rome.
+        lonlat: [12.49, 41.93]
+        lp: b
+    arrows:
+      - side: gar
+        label: Garibaldi
+        phase: 1
+        via: [[9.47, 41.21], [9.42, 41.20], [9.35, 41.10], [9.72, 40.85]]
+      - side: gar
+        phase: 2
+        via: [[9.75, 40.88], [10.0, 41.8], [10.2, 42.6], [10.42, 43.25]]
+      - side: gar
+        phase: 3
+        via: [[10.45, 43.30], [10.9, 43.6], [11.22, 43.76]]
+  - title: Monterotondo and Mentana
+    date: 23 October – 4 November 1867
+    when: "1867-11-03"
+    borders: "1867-11-03"
+    countries: [it, va, fr]
+    commanders: [giuseppe-garibaldi]
+    view:
+      center: [12.3, 42.05]
+      size: [125, 90]
+    body:
+      - "Garibaldi crossed the border on 23 October to several thousand volunteers with old muskets and little food. On the 25th they attacked Monterotondo, and in the night they burned down its gate. On the 30th he stood on a hill outside Rome and waited for the city to rise. It stayed quiet. The king had disowned him, French troops had landed at Civitavecchia, and more than 2,000 of his men went home."
+      - "On 3 November he was on the way to Tivoli with about 5,000 when the pope’s army met him at Mentana, 3,000 men, a third of them from other countries. The volunteers held the village and drove them back in the afternoon. Then more than 2,000 French came up behind with a new rifle, the Chassepot, that could be fired twelve times a minute. That decided it. About 150 volunteers were dead, and most who had not fled gave up the next morning."
+      - "Garibaldi took a train north and was arrested again at Figline. After three weeks in the fort of Varignano he was let go. Hardly anybody in the countryside around Rome had helped him. He wrote about that with bitterness, and blamed the priests."
+    facts:
+      - [Monterotondo taken, "26 October 1867"]
+      - [Mentana, "3 November 1867"]
+      - [Dead, "about 150 volunteers, 30 papal soldiers and 2 French"]
+    markers:
+      - kind: taken
+        side: gar
+        name: Monterotondo
+        date: 25–26 October 1867
+        text: The volunteers burned the gate and took the town.
+        lonlat: [12.62, 42.05]
+        lp: t
+      - kind: battle
+        side: pap
+        name: Mentana
+        date: 3 November 1867
+        text: Papal and French troops beat the volunteers.
+        lonlat: [12.64, 42.03]
+        lp: r
+      - kind: event
+        side: fr
+        name: Civitavecchia
+        date: 29 October 1867
+        text: French troops landed to save the pope’s rule.
+        lonlat: [11.796, 42.093]
+        lp: l
+      - kind: held
+        side: pap
+        name: Rome
+        date: 22–30 October 1867
+        text: The rising that Garibaldi waited for did not come.
+        lonlat: [12.48, 41.90]
+        lp: b
+    arrows:
+      - side: gar
+        label: Garibaldi
+        phase: 1
+        via: [[12.72, 42.21], [12.68, 42.12], [12.63, 42.06]]
+      - side: gar
+        phase: 2
+        via: [[12.62, 42.04], [12.56, 41.98], [12.52, 41.95]]
+      - side: fr
+        label: Papal army and French
+        phase: 3
+        via: [[12.51, 41.92], [12.58, 41.96], [12.64, 42.02]]
+outcome:
+  title: The pope keeps Rome for three years
+  body:
+    - "The French soldiers stayed. In parliament in Paris their minister Eugène Rouher swore that Italy would never have Rome. The Italian left could not forgive Napoleon III for Mentana, and in 1870, when he fought Prussia, Italy did not help him. The garrison went home for that war, and Italian troops entered Rome on 20 September 1870. Garibaldi was not asked to come."
+  facts:
+    - [Result, "Papal and French victory; Rome stayed with the pope until 1870"]
+    - [Volunteers at Mentana, "about 150 dead, 220 wounded and 1,700 captured"]
+    - [Papal and French losses, "32 dead and 140 wounded"]
