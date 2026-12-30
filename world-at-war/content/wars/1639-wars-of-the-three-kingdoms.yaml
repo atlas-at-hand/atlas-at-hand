@@ -75,6 +75,24 @@ sources:
     url: https://www.olivercromwell.org/wordpress/wp-content/uploads/2018/04/gazetteer%201.pdf
   - title: "Battlefield record for Worcester, 1651 (Historic England)"
     url: https://historicengland.org.uk/listing/the-list/list-entry/1000042
+  - title: Oliver Cromwell (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Oliver_Cromwell
+  - title: Sack of Wexford (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Sack_of_Wexford
+  - title: Siege of Waterford (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Siege_of_Waterford
+  - title: Siege of Clonmel (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Siege_of_Clonmel
+  - title: Battle of Winceby (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Winceby
+  - title: Down Survey (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Down_Survey
+  - title: Plantations of Ireland (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Plantations_of_Ireland
+  - title: "Charles Firth, Oliver Cromwell and the Rule of the Puritans in England (1900), Project Gutenberg"
+    url: https://www.gutenberg.org/ebooks/57268
+  - title: "The Letters and Speeches of Oliver Cromwell, ed. Thomas Carlyle and S. C. Lomas, vol. 1 (Methuen, 1904), Internet Archive"
+    url: https://archive.org/details/cu31924024898292
 steps:
   - title: The Covenant and the Irish rising
     date: 1637–1641
@@ -193,11 +211,83 @@ steps:
         label: Essex
         phase: 1
         via: [[-2.22, 52.19], [-1.85, 52.18], [-1.52, 52.15]]
+  - title: Cromwell in the eastern counties
+    date: January – October 1643
+    when: "1643-05-13"
+    borders: "1643-10-11"
+    countries: [gb]
+    commanders: [oliver-cromwell]
+    body:
+      - Oliver Cromwell, member of Parliament for Cambridge, was 43 and had never been a soldier when the war began. He had seen Parliament’s cavalry beaten at Edgehill, and he told his cousin John Hampden why. The troopers, he said, were “old decayed serving-men, tapsters, and such kind of fellows”, and they would never stand up to gentlemen. In January 1643 he went home to raise men who believed in the cause. He took gentlemen as officers when he could get them, and plain men when he could not. “I had rather have a plain russet-coated captain that knows what he fights for, and loves what he knows”, he wrote, “than that which you call a gentleman and is nothing else.” He fined his men for swearing, forbade plunder, and wrote letter after letter to get them their pay.
+      - The counties of East Anglia had joined in the Eastern Association to keep the war outside their borders, and the Earl of Newcastle’s Royalists were coming south towards them. Cromwell’s regiment beat a larger body of cavalry near Grantham in May. In July he took Burghley House and beat the Royalists who were besieging Gainsborough, and when Newcastle’s whole army came up he covered the retreat, a few troops at a time turning to face the enemy. On 11 October, at Winceby in Lincolnshire, he and Sir Thomas Fairfax routed the Royalist horse in half an hour. The same day the garrison of Hull drove off its besiegers. In January 1644 Cromwell became second in command of the Association’s army.
+    facts:
+      - [Battle of Winceby, "11 October 1643, Parliamentarian victory"]
+      - [Lost at Winceby, "about 300 Royalists and 20 Parliamentarians"]
+    markers:
+      - kind: event
+        side: parl
+        name: Cambridge
+        date: August 1642
+        text: In August 1642 Cromwell had stopped most of the colleges’ silver on its way to the King.
+        lonlat: [0.12, 52.205]
+        lp: r
+      - kind: battle
+        side: parl
+        name: Battle of Grantham
+        date: 13 May 1643
+        text: Cromwell’s first fight in command. His troopers charged “at a pretty round trot” and broke a force twice their size.
+        lonlat: [-0.64, 52.915]
+        lp: l
+      - kind: taken
+        side: parl
+        name: Burghley House
+        date: 24 July 1643
+        text: Cromwell took the great house near Stamford with its Royalist garrison, on his way to Gainsborough.
+        lonlat: [-0.452, 52.642]
+        lp: l
+      - kind: battle
+        side: parl
+        name: Battle of Gainsborough
+        date: 28 July 1643
+        text: Cromwell’s men killed the Royalist general Charles Cavendish. The town fell to Newcastle’s army a few days later.
+        lonlat: [-0.77, 53.39]
+        lp: l
+      - kind: battle
+        side: parl
+        name: Battle of Winceby
+        date: 11 October 1643
+        text: Cromwell’s horse was killed under him in the first charge, and he fought on with a trooper’s.
+        lonlat: [-0.032, 53.2]
+        lp: r
+      - kind: held
+        side: parl
+        name: Hull
+        date: September – October 1643
+        text: Newcastle besieged the town in vain. The Fairfaxes had sent their cavalry over the Humber to Cromwell.
+        lonlat: [-0.332, 53.744]
+        lp: r
+    arrows:
+      - side: parl
+        label: Cromwell
+        phase: 1
+        via: [[0.1, 52.25], [-0.2, 52.55], [-0.43, 52.62]]
+      - side: parl
+        phase: 2
+        via: [[-0.47, 52.67], [-0.6, 52.95], [-0.72, 53.35]]
+      - side: roy
+        label: Newcastle
+        phase: 3
+        via: [[-1.1, 53.9], [-1.1, 53.55], [-0.82, 53.42]]
+      - side: parl
+        label: Cromwell and Fairfax
+        phase: 4
+        via: [[0.02, 52.99], [0.0, 53.1], [-0.03, 53.18]]
   - title: The Solemn League and Marston Moor
     date: 1643–1644
-    when: "1643"
+    when: "1644-01-19"
     borders: "1644-07-16"
     countries: [gb, ie]
+    commanders: [oliver-cromwell]
     body:
       - The year 1643 went the King’s way. The Earl of Newcastle beat the Fairfaxes at Adwalton Moor in June and took most of Yorkshire, Royalist cavalry won at Roundway Down in July, and Rupert stormed Bristol, England’s second city, on 26 July. Essex saved Gloucester in September and fought his way home at Newbury. Both sides looked for allies. Charles made a truce with the Irish Confederates so that he could bring troops home, and Parliament agreed the Solemn League and Covenant with the Scots, promising to reform the Church of England on Presbyterian lines in return for an army.
       - In January 1644 about 20,000 Scots under the Earl of Leven crossed the Tweed, and with the Fairfaxes and the Earl of Manchester’s army they besieged York. Rupert relieved the city, then attacked them at Marston Moor on 2 July. More than 40,000 men fought, and Oliver Cromwell’s cavalry broke the Royalist right and won the battle; about 4,000 Royalists were killed. York surrendered on 16 July, and the north was lost to the King. In the south he did better, trapping Essex’s army in Cornwall, where its infantry surrendered at Lostwithiel in September.
@@ -270,6 +360,7 @@ steps:
     when: "1645-02-15"
     borders: "1646-06-24"
     countries: [gb, ie]
+    commanders: [oliver-cromwell]
     body:
       - Parliament reorganised its forces as the New Model Army under Sir Thomas Fairfax, with Cromwell commanding the cavalry. On 14 June 1645, at Naseby in Northamptonshire, it destroyed the King’s main field army. Some 4,500 Royalist infantry were captured, and so was the King’s correspondence, which showed him seeking Irish and foreign troops; Parliament published it. Fairfax beat the western Royalists at Langport in July, and in September Rupert surrendered Bristol. The remaining Royalist garrisons fell one by one.
       - In Scotland, James Graham, Marquis of Montrose, leading Highlanders and Irish troops sent from Ulster, won six victories in a year, the last at Kilsyth on 15 August 1645. At Philiphaugh on 13 September a Covenanter army destroyed his force, and prisoners and camp followers were massacred. In Ireland Owen Roe O’Neill beat the Scottish army in Ulster at Benburb in June 1646. By then the war in England was over. On 5 May 1646 Charles gave himself up to the Scottish army besieging Newark, and Oxford surrendered on 24 June.
@@ -340,6 +431,7 @@ steps:
     when: "1647-01-30"
     borders: "1648-12-06"
     countries: [gb]
+    commanders: [oliver-cromwell]
     body:
       - The Scots handed Charles over to Parliament in January 1647 on payment of part of the money owed to their army. Parliament’s Presbyterian majority then tried to disband the New Model Army without its arrears of pay, and the army seized the King and marched on London; at Putney its officers and the radical Levellers debated who should have the vote. Charles escaped in November but was held at Carisbrooke Castle on the Isle of Wight, where he signed a secret Engagement with Scottish nobles, who would restore him in return for three years of Presbyterianism in England.
       - In 1648 risings broke out in South Wales, Kent and Essex, and part of the navy mutinied. The army crushed them one by one, the Welsh at St Fagans in May, Kent at Maidstone on 1 June, and Colchester after a siege of eleven weeks, after which two Royalist commanders were shot. On 8 July the Duke of Hamilton led the Engagers’ army into England, and on 17–19 August Cromwell, with fewer men, destroyed it around Preston. On 6 December soldiers under Colonel Thomas Pride kept out of the Commons the members who still wanted a settlement with the King.
@@ -404,18 +496,19 @@ steps:
         label: Fairfax
         phase: 1
         via: [[0.52, 51.27], [0.37, 51.44], [0.6, 51.7], [0.88, 51.88]]
-  - title: The regicide and Cromwell in Ireland
-    date: 1649–1650
+  - title: The regicide and Rathmines
+    date: January – August 1649
     when: "1649-01-30"
-    borders: "1650-05-26"
+    borders: "1649-08-02"
     countries: [gb, ie]
+    commanders: [oliver-cromwell]
     body:
       - A High Court of Justice set up by the purged Commons tried Charles for treason against his people, and he was beheaded outside the Banqueting House in Whitehall on 30 January 1649. England abolished the monarchy and the House of Lords and became a Commonwealth. The Scots, who had not been consulted, proclaimed his son King Charles II. In Ireland the Confederates and the Royalists under the Marquis of Ormond joined forces and held almost all the country except Dublin and Derry.
-      - On 2 August Colonel Michael Jones routed Ormond’s army at Rathmines, outside Dublin, and on 15 August Cromwell landed with about 12,000 veterans. He stormed Drogheda on 11 September, and his troops killed most of the garrison, many after they had surrendered, together with Catholic clergy and an unknown number of civilians. At Wexford in October between 1,500 and 2,000 soldiers and townspeople died in the sack. At Clonmel in May 1650 Hugh O’Neill’s garrison inflicted the New Model Army’s heaviest losses before slipping away. Cromwell returned to England that month, leaving the war to his son-in-law Henry Ireton.
+      - Cromwell’s name is the third of the 59 on the King’s death warrant. In March he agreed to command the army that was to conquer Ireland. Many of the soldiers did not want to go before they had their arrears of pay, and many agreed with the Levellers, who asked for a democratic republic. In May Cromwell and Fairfax surprised the mutineers by night at Burford in Oxfordshire, and three of them were shot in the churchyard. On 2 August, before the army had sailed, Colonel Michael Jones routed Ormond’s army at Rathmines outside Dublin.
     facts:
       - [Execution of Charles I, "30 January 1649"]
-      - [Storming of Drogheda, "11 September 1649"]
-      - [Cromwell in Ireland, "15 August 1649 – 26 May 1650"]
+      - [Mutineers shot at Burford, "three"]
+      - [Battle of Rathmines, "2 August 1649, Parliamentarian victory"]
     side_names:
       roy: Royalists and Irish Confederates
     markers:
@@ -425,6 +518,13 @@ steps:
         date: 30 January 1649
         text: Charles I was beheaded on a scaffold outside the Banqueting House.
         lonlat: [-0.126, 51.504]
+        lp: r
+      - kind: event
+        name: Burford
+        date: May 1649
+        text: Cromwell and Fairfax broke the mutiny here. The prisoners had to stand on the church roof and watch as three of them were shot.
+        lonlat: [-1.64, 51.81]
+        lp: t
       - kind: battle
         side: parl
         name: Battle of Rathmines
@@ -432,30 +532,57 @@ steps:
         text: Michael Jones’s Dublin garrison surprised and routed Ormond’s besieging army, letting Cromwell land unopposed.
         lonlat: [-6.27, 53.32]
         lp: b
+      - kind: held
+        side: parl
+        name: Derry
+        date: 1649
+        text: With Dublin, the last large town in Ireland that was still held for Parliament.
+        lonlat: [-7.32, 54.995]
+        lp: r
+  - title: Drogheda and Wexford
+    date: August – October 1649
+    when: "1649-08-15"
+    borders: "1649-10-11"
+    countries: [ie]
+    commanders: [oliver-cromwell]
+    body:
+      - Cromwell landed at Dublin on 15 August with about 12,000 veterans and marched on Drogheda, which Sir Arthur Aston held with some 2,550 men, Irish and English, Catholic and Protestant. Aston refused to give it up. On 11 September the guns had broken the wall. The first attack was beaten back, and a second got in. Cromwell forbade his men “to spare any that were in arms in the town”. Men who had surrendered on a promise of their lives were killed, and so was every priest who was found. About thirty died when the steeple of St Peter’s, where they had fled, was set on fire. Hugh Peters, an army chaplain, counted 3,552 dead, about 2,800 of them soldiers. That leaves 700 to 800 people of the town. Royalist newspapers wrote of 2,000 civilians, and Irish clergy later of 4,000. Some historians doubt that many were killed.
+      - Cromwell called it “a righteous judgment of God upon these barbarous wretches” and hoped it would “prevent the effusion of blood for the future”. The Irish rebels of 1641 had never held Drogheda. The historian John Morrill calls the killing without parallel in the British and Irish history of the century. At Wexford on 11 October the commander of the castle gave it up while the town was still bargaining. The soldiers broke in and killed. Cromwell had not ordered it, and Firth notes that he showed no regret. He put the dead at “not many less than two thousand”. Some 300 of them drowned when their boats sank. The historian C. H. Firth reckoned 1,500, soldiers and townspeople. Cromwell wrote to Parliament that most of the townspeople had fled or been killed, and that he wished “an honest people would come and plant here”.
+    facts:
+      - [Killed at Drogheda, "about 2,800 soldiers and 700–800 civilians, from Hugh Peters’s count; the number of civilians is disputed"]
+      - [Killed at Wexford, "nearly 2,000 (Cromwell); 1,500 (Firth)"]
+      - [Sent to Barbados, "most of about 200 men who surrendered in the towers of Drogheda; every tenth man in one tower was killed"]
+    side_names:
+      roy: Royalists and Irish Confederates
+    markers:
+      - kind: event
+        side: parl
+        name: Dublin
+        date: 15 August 1649
+        text: Cromwell’s fleet of 35 ships came into Dublin Bay, and Ireton followed two days later with 77 more.
+        lonlat: [-6.26, 53.347]
+        lp: l
       - kind: siege
         side: parl
         name: Drogheda
         date: 3–11 September 1649
-        text: Cromwell listed about 2,800 of the garrison killed after the storm. How many civilians died is not known.
+        text: The town was stormed and its garrison killed. How many civilians died is not known.
         lonlat: [-6.35, 53.714]
+        lp: r
+      - kind: taken
+        side: parl
+        name: Dundalk
+        date: September 1649
+        text: The garrison left when it heard of Drogheda, as did that of Trim.
+        lonlat: [-6.405, 54.005]
+        lp: l
       - kind: siege
         side: parl
         name: Wexford
         date: 11 October 1649
         text: The town was stormed during negotiations, and soldiers and civilians were killed in the streets or drowned fleeing across the River Slaney.
         lonlat: [-6.457, 52.334]
-      - kind: taken
-        side: parl
-        name: Kilkenny
-        date: March 1650
-        text: The former Confederate capital surrendered to Cromwell on terms.
-        lonlat: [-7.251, 52.651]
-      - kind: siege
-        side: parl
-        name: Clonmel
-        date: April–May 1650
-        text: The defenders trapped the stormers in a lane behind the breach and killed perhaps 2,000 of them, then left by night.
-        lonlat: [-7.712, 52.354]
+        lp: r
     arrows:
       - side: parl
         label: Cromwell
@@ -464,14 +591,85 @@ steps:
       - side: parl
         phase: 2
         via: [[-6.25, 53.33], [-6.12, 52.95], [-6.44, 52.36]]
+  - title: Munster and Clonmel
+    date: October 1649 – May 1650
+    when: "1649-10-19"
+    borders: "1650-05-26"
+    countries: [ie]
+    commanders: [oliver-cromwell]
+    body:
+      - New Ross surrendered on 19 October. In Cork the English Protestant soldiers, who had fought for Parliament until 1648, rose and changed sides, and Youghal, Kinsale and Bandon followed after secret talks. That gave Cromwell the harbours of the south. Waterford shut its gates. He lay before it for a week in stormy weather and left on 2 December. Sickness had cut his field force there from 6,500 men to about 3,000, and Michael Jones, who had won at Rathmines, died of fever.
+      - At the end of January Cromwell marched again, and Kilkenny, the old Confederate capital, surrendered in March on terms. At Clonmel in May, Hugh O’Neill built a trap of walls and guns behind the breach, and between 1,000 and 2,500 of the stormers were killed, the New Model Army’s heaviest loss. When his powder was gone he slipped away by night. The mayor then made terms, and Cromwell kept them when he learned that the garrison had left. The townspeople were spared. Cromwell sailed from Youghal on 26 May, because Parliament wanted him against the Scots, and left the war to his son-in-law Henry Ireton. It went on for three years.
+    facts:
+      - [Cromwell in Ireland, "15 August 1649 – 26 May 1650"]
+      - [Before Waterford, "6,500 men at the start, about 3,000 fit at the end"]
+      - [Killed before Clonmel, "1,000 to 2,500, depending on the source"]
+    side_names:
+      roy: Royalists and Irish Confederates
+    markers:
+      - kind: taken
+        side: parl
+        name: New Ross
+        date: 19 October 1649
+        text: The town opened its gates as soon as the guns had made a breach.
+        lonlat: [-6.945, 52.396]
+        lp: r
+      - kind: taken
+        side: parl
+        name: Cork
+        date: October 1649
+        text: English soldiers of the garrison rose and brought the city over to Parliament.
+        lonlat: [-8.47, 51.9]
+        lp: l
+      - kind: event
+        side: parl
+        name: Youghal
+        date: December 1649 – May 1650
+        text: Cromwell’s winter quarters, and the port he left from.
+        lonlat: [-7.85, 51.95]
+        lp: b
+      - kind: held
+        side: irl
+        name: Waterford
+        date: 24 November – 2 December 1649
+        text: The city held out, helped by the weather and by sickness in the English camp. It surrendered to Ireton in August 1650.
+        lonlat: [-7.11, 52.26]
+        lp: r
+      - kind: taken
+        side: parl
+        name: Kilkenny
+        date: March 1650
+        text: The former Confederate capital surrendered to Cromwell on terms.
+        lonlat: [-7.251, 52.651]
+        lp: t
+      - kind: siege
+        side: parl
+        name: Clonmel
+        date: April–May 1650
+        text: The defenders trapped the stormers in a lane behind the breach, then left by night.
+        lonlat: [-7.712, 52.354]
+        lp: l
+    arrows:
       - side: parl
+        label: Cromwell, autumn
+        phase: 1
+        via: [[-6.47, 52.37], [-6.92, 52.4], [-7.1, 52.29]]
+      - side: parl
+        phase: 2
+        via: [[-7.15, 52.24], [-7.62, 52.1], [-7.83, 51.97]]
+      - side: parl
+        label: Cromwell, spring
         phase: 3
-        via: [[-6.47, 52.37], [-6.94, 52.42], [-7.25, 52.62], [-7.68, 52.37]]
+        via: [[-7.87, 51.98], [-8.2, 52.25], [-7.9, 52.5], [-7.3, 52.63]]
+      - side: parl
+        phase: 4
+        via: [[-7.27, 52.62], [-7.45, 52.45], [-7.68, 52.37]]
   - title: Dunbar and Worcester
     date: 1650–1651
     when: "1650-06-23"
     borders: "1651-09-03"
     countries: [gb]
+    commanders: [oliver-cromwell]
     body:
       - Charles II landed in Scotland in June 1650 after swearing to the Covenants, and the Commonwealth struck first. Cromwell invaded in July, but David Leslie’s army blocked him outside Edinburgh until, short of food and sick, the English fell back to Dunbar. On 3 September Cromwell attacked the Scots as they came down from the hills and routed them. Estimates of the Scottish dead range from a few hundred to several thousand, and at least 6,000 were captured; thousands of the prisoners died on the march south and in captivity at Durham, and many survivors were sent to the colonies.
       - Charles was crowned at Scone on 1 January 1651. In July an English army crossed the Firth of Forth and won at Inverkeithing, and Charles gambled on invading England with a mainly Scottish army, hoping English Royalists would rise. Few did. Cromwell caught him at Worcester on 3 September 1651, a year to the day after Dunbar, and destroyed his army. Charles escaped, hiding at one point in an oak tree at Boscobel, and reached France six weeks later. In Scotland General George Monck took Stirling and stormed Dundee, and the country was occupied.
@@ -545,6 +743,7 @@ steps:
     when: "1651-10-27"
     borders: "1653-12-16"
     countries: [ie, gb]
+    commanders: [oliver-cromwell]
     body:
       - In Ireland, Ireton took Limerick in October 1651 after a long siege and died of plague a month later. Galway, the last city, surrendered on 12 May 1652, and the last organised Irish force gave up at Cloughoughter in County Cavan on 27 April 1653, though guerrillas fought on. War, famine and plague had cost Ireland perhaps a fifth of its people. Tens of thousands of Irish soldiers left to serve in Spain and France, and thousands of prisoners and destitute people were shipped as servants to the colonies, Barbados above all.
       - The Act for the Settlement of Ireland of August 1652 confiscated the land of those who had fought against Parliament, to pay the soldiers and the investors who had financed the war. Catholic landowners allowed to keep any land were to be moved west of the Shannon, to Connacht and Clare, and by some estimates Catholic ownership fell to about 8%. Scotland was declared united with the Commonwealth in February 1652 and held down by Monck’s garrisons. In England Cromwell dissolved the Rump in April 1653, and on 16 December he became Lord Protector of England, Scotland and Ireland.
@@ -583,6 +782,39 @@ steps:
         date: 16 December 1653
         text: Cromwell was installed as Lord Protector under the Instrument of Government, a written constitution drawn up by army officers.
         lonlat: [-0.125, 51.5]
+    areas:
+      - style: outline
+        side: irl
+        label: Connacht and Clare, set aside for transplanted Catholic landowners
+        atoms: [IE-G, IRL-5568, IE-MO, IE-SO, IE-RN, IE-LM, IE-CE]
+  - title: The land taken in Ireland
+    date: 1652–1660
+    when: "1653-12-17"
+    borders: "1656"
+    countries: [ie]
+    commanders: [oliver-cromwell]
+    body:
+      - Parliament had paid for the war with land it did not yet have. In 1642 it had promised two and a half million acres of Ireland to investors, called adventurers, and by 1653 it owed them, its soldiers and its suppliers more than three and a half million pounds. The Act of 1652 took the land of Catholic owners to pay them. Those allowed to keep a part were to have it west of the Shannon and had to be there by 1 May 1654. In the end it was mostly landowners who had to go, because the new owners needed labourers and craftsmen. Most received poorer land than they had lost, and some received nothing. William Petty and about a thousand helpers measured the confiscated land in 1655 and 1656, and it was shared out by lot.
+      - By 1656 two-thirds of the land had new owners, Firth writes. Catholics had owned about 60% of it in 1641. By 1660 they had about 20%, in Pádraig Lenihan’s figures. More than 12,000 soldiers were given land and about 7,500 settled. Many others sold theirs. Catholic worship was forbidden and priests were hunted. Thousands of people were shipped to the West Indies and America as bound servants. Estimates run from 12,000 to 50,000. Cromwell approved of the confiscations, though he held back a plan to move all the Irish west. Charles II gave back about a third of the land in 1662. The slogan “To hell or to Connacht” is remembered as Cromwell’s, but no order with these words is known.
+    facts:
+      - [Land owned by Catholics, "about 60% in 1641 and 20% in 1660 (Lenihan)"]
+      - [Soldiers who settled, "about 7,500 of more than 12,000 who were given land"]
+      - [Dead in Ireland since 1641, "618,000, or 40% of the people (William Petty); 15–25% (modern estimates)"]
+      - [Shipped overseas as servants, "12,000 to 50,000 (estimates)"]
+    markers:
+      - kind: event
+        name: West of the Shannon
+        date: by 1 May 1654
+        text: Landowners who were to keep a part of their land had to move here with their households.
+        lonlat: [-8.5, 53.4]
+        lp: l
+      - kind: event
+        side: parl
+        name: Dublin
+        date: 1655–1656
+        text: William Petty ran the Down Survey, which mapped the confiscated land parish by parish. He himself ended with some 30,000 acres.
+        lonlat: [-6.26, 53.347]
+        lp: r
     areas:
       - style: outline
         side: irl

@@ -50,13 +50,27 @@ sources:
     url: https://www.rijksmuseum.nl/en/collection/object/French-Commanders-at-the-Siege-of-Rheinberg-1672--06a6d1d59859dd5cfc503d86a37a9555?tab=catalogue
   - title: The war in the northeastern Dutch Republic in 1672 (Rijksmuseum)
     url: https://www.rijksmuseum.nl/nl/collectie/publicatie/Een-schricklijck-jaer-de-oorlog-van-1672-in-het-noordoosten-van-de-Republiek--22059d85f17144aeab25025e46a6b0e6
+  - title: Battle of Sinsheim (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Sinsheim
+  - title: Battle of Entzheim (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Entzheim
+  - title: Battle of Mulhouse (1674) (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Mulhouse_(1674)
+  - title: Treaty of Vossem (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Treaty_of_Vossem
+  - title: Ravage du Palatinat (French Wikipedia)
+    url: https://fr.wikipedia.org/wiki/Ravage_du_Palatinat
+  - title: "Thomas Longueville, Marshall Turenne (Longmans, 1907), Internet Archive"
+    url: https://archive.org/details/marshallturenne00longrich
+  - title: "Voltaire, Le Siècle de Louis XIV, chapter 12 (1751), French Wikisource"
+    url: https://fr.wikisource.org/wiki/Le_Si%C3%A8cle_de_Louis_XIV
 steps:
   - title: The Rampjaar and the Water Line
     date: 1672
     when: "1672-04-06"
     borders: "1672-08-28"
     countries: [nl, de, be, gb]
-    commanders: [marlborough]
+    commanders: [marlborough, turenne]
     body:
       - Louis XIV meant to punish the Dutch for checking his conquests in the Spanish Netherlands in 1668. Having bought England’s alliance in the secret Treaty of Dover and isolated the Republic, he declared war on 6 April 1672 and marched down the Meuse with well over 100,000 men, bypassing Maastricht. On 12 June his army crossed the Rhine at Tolhuis near Lobith, outflanking the Dutch defences on the IJssel, and Utrecht opened its gates. France’s allies, the Bishop of Münster and the Elector of Cologne, overran Overijssel and Drenthe and laid siege to Groningen.
       - The Dutch remember 1672 as the Rampjaar, the disaster year, when the people were said to be irrational, the government desperate and the country beyond saving. They saved Holland by opening the sluices of the Water Line from Muiden to Gorinchem, flooding a belt of land the French could not cross. At sea de Ruyter attacked the Anglo-French fleet at Solebay on 7 June and prevented a landing. In the panic the young William III was made stadtholder and captain-general, and on 20 August a mob in The Hague murdered Johan de Witt and his brother Cornelis.
@@ -100,6 +114,13 @@ steps:
         text: Johan and Cornelis de Witt were dragged from the Gevangenpoort prison and killed by a mob.
         lonlat: [4.309, 52.08]
         lp: l
+      - kind: siege
+        side: fr
+        name: Nijmegen
+        date: July 1672
+        text: Turenne took Arnhem and then this town on the river Waal.
+        lonlat: [5.862, 51.847]
+        lp: b
     arrows:
       - side: fr
         label: Louis XIV
@@ -121,19 +142,19 @@ steps:
         side: nl
         label: Hollandic Water Line, flooded from June 1672 (approximate)
         line: [[5.07, 52.34], [5.02, 52.22], [4.88, 52.09], [4.85, 51.95], [4.97, 51.83]]
-  - title: Maastricht, Seneffe and Turenne’s winter campaign
-    date: 1673–1675
+  - title: Maastricht, Bonn and Seneffe
+    date: 1673–1674
     when: "1673-06-30"
-    borders: "1675-07-27"
+    borders: "1674-08-11"
     countries: [nl, be, de, fr, es]
-    commanders: [marlborough]
+    commanders: [marlborough, turenne]
     body:
       - In June 1673 Louis took Maastricht after a siege directed by Vauban, in which the musketeer d’Artagnan was killed. But France’s gains alarmed Europe. The Emperor, Spain and the Duke of Lorraine allied with the Dutch, William retook Naarden and, with the imperial army, Bonn, and in 1674 the French left almost all of the Republic. England made peace in February 1674. That spring Louis conquered Franche-Comté from Spain, and in August William and the Prince of Condé fought the bloody battle of Seneffe, both claiming victory.
-      - On the Rhine Marshal Turenne faced larger imperial armies. He beat them at Sinsheim on 16 June 1674 and then laid waste much of the Palatinate. In the autumn the allies took up winter quarters in Alsace, but Turenne marched south behind the Vosges in midwinter, came out at Belfort and surprised them at Turckheim on 5 January 1675, driving them back over the Rhine. On 27 July 1675, while manoeuvring against the imperial general Raimondo Montecuccoli near Sasbach in Baden, Turenne was killed by a cannonball.
+      - Turenne had been sent into Germany in August 1672 to keep the Emperor and Brandenburg away from the Dutch. In the winter, when armies usually rested, he drove them out of Westphalia, took Unna and Soest and quartered his men on the Elector of Brandenburg’s lands. The elector was short of money and made a separate peace at Vossem in June 1673. That autumn Turenne had to cover Alsace as well as the lower Rhine. The imperial general Raimondo Montecuccoli made him believe that he was coming for Alsace, went down the river instead and joined William before Bonn.
     facts:
       - [Siege of Maastricht, "surrendered 30 June 1673"]
       - [Battle of Seneffe, "11 August 1674, indecisive"]
-      - [Battle of Turckheim, "5 January 1675, French victory"]
+      - [Peace of Vossem, "June 1673, Brandenburg leaves the war for a year"]
     markers:
       - kind: siege
         side: fr
@@ -164,32 +185,101 @@ steps:
         date: 11 August 1674
         text: Condé attacked William’s army on the march. After a day of slaughter, with some 15,000 or more killed and wounded, both sides claimed victory.
         lonlat: [4.26, 50.53]
-      - kind: battle
+      - kind: taken
         side: fr
-        name: Battle of Sinsheim
-        date: 16 June 1674
-        text: Turenne beat an imperial force before the main allied army could gather.
-        lonlat: [8.808, 49.233]
-      - kind: battle
-        side: fr
-        name: Battle of Turckheim
-        date: 5 January 1675
-        text: Turenne surprised the allies near Colmar after his march behind the Vosges, and they withdrew across the Rhine.
-        lonlat: [7.27, 48.086]
-      - kind: event
-        name: Sasbach
-        date: 27 July 1675
-        text: Turenne was killed by a cannonball while reconnoitring. The French army retreated across the Rhine.
-        lonlat: [8.092, 48.638]
+        name: Unna and Soest
+        date: February 1673
+        text: Turenne took both towns in midwinter and drove the Brandenburgers out of Westphalia.
+        lonlat: [7.69, 51.535]
+        lp: r
+      - kind: treaty
+        name: Peace of Vossem
+        date: June 1673
+        text: The Elector of Brandenburg gave up his alliance with the Dutch, and France gave him back his towns. A year later he was in the war again.
+        lonlat: [4.56, 50.83]
+        lp: b
     arrows:
       - side: fr
-        label: Turenne
-        via: [[6.55, 48.6], [6.55, 48.05], [6.85, 47.66], [7.25, 48.06]]
+        label: Turenne, winter
+        via: [[6.62, 51.66], [7.2, 51.6], [7.65, 51.54], [8.1, 51.57], [8.75, 51.72]]
     areas:
       - style: occupied
         side: fr
         label: Conquered by France, 1674
         atoms: [FR-25, FR-39, FR-70]
+  - title: The Palatinate burned, and a winter march
+    date: June 1674 – July 1675
+    when: "1674-06-16"
+    borders: "1675-07-27"
+    countries: [de, fr]
+    commanders: [turenne, marlborough]
+    body:
+      - In 1674 Turenne had to keep the imperial armies out of Alsace with far fewer men than they had. He crossed the Rhine in June and beat a part of them at Sinsheim, and the town was destroyed. In July he came back and took his army into the Palatinate, between the Rhine and the Neckar. The soldiers ate the country bare. Peasants killed those they caught alone, and soldiers, the English first, it was said, burned villages in revenge. Then burning became a way of war, to leave the enemy nothing to eat and to punish the Elector Palatine, Karl Ludwig, who had left France’s side. French historians count 32 places destroyed in the second half of July. Voltaire wrote of two towns and 25 villages.
+      - Dufay, the French governor of Philippsburg, reported to the minister Louvois on 9 September that he had burned thirteen towns and villages in two weeks and that not a soul was left in any of them. The elector reproached Turenne, his kinsman, for ruining “so many innocent families” and asked him to name a place for a duel. Turenne answered that some villages had been burned without his order, and let the challenge pass. In October he fought the main imperial army to a draw at Entzheim. When it lay in winter quarters around Colmar, he marched behind the snowy Vosges to Belfort, surprised it, beat it at Turckheim on 5 January 1675 and drove it over the Rhine. On 27 July, near Sasbach in Baden, a cannonball killed him.
+    facts:
+      - [Destroyed in the Palatinate, "32 places in two weeks of July 1674 (French historians); 27 in all (Voltaire); 13 more in two weeks around the start of September (Dufay’s own report)"]
+      - [Battle of Turckheim, "5 January 1675, French victory"]
+      - [Death of Turenne, "27 July 1675, aged 63"]
+    markers:
+      - kind: battle
+        side: fr
+        name: Battle of Sinsheim
+        date: 16 June 1674
+        text: Turenne beat an imperial force before the main allied army could gather. Between 2,000 and 3,000 men died, and the town was destroyed.
+        lonlat: [8.808, 49.233]
+        lp: r
+      - kind: toll
+        name: Mannheim
+        date: July 1674
+        text: Voltaire tells that the elector saw two towns and 25 villages in flames from his castle here.
+        lonlat: [8.466, 49.487]
+        lp: t
+      - kind: event
+        side: fr
+        name: Philippsburg
+        date: 1674
+        text: The French fortress on the right bank of the Rhine. Turenne’s armies crossed here, and its governor burned the country around it.
+        lonlat: [8.455, 49.237]
+        lp: l
+      - kind: battle
+        name: Battle of Entzheim
+        date: 4 October 1674
+        text: Turenne attacked in rain and mist before the Elector of Brandenburg could bring 20,000 more men. Neither side won. John Churchill, the later Duke of Marlborough, led an English regiment for the French.
+        lonlat: [7.638, 48.534]
+        lp: l
+      - kind: battle
+        side: fr
+        name: Battle of Mulhouse
+        date: 29 December 1674
+        text: Turenne’s advance guard scattered the first imperial cavalry it met.
+        lonlat: [7.34, 47.75]
+        lp: r
+      - kind: battle
+        side: fr
+        name: Battle of Turckheim
+        date: 5 January 1675
+        text: Turenne surprised the allies near Colmar after his march behind the Vosges, and they withdrew across the Rhine. They left 3,000 sick and wounded in Colmar.
+        lonlat: [7.27, 48.086]
+        lp: r
+      - kind: event
+        name: Sasbach
+        date: 27 July 1675
+        text: Turenne was killed by a cannonball while reconnoitring. The French army retreated across the Rhine.
+        lonlat: [8.092, 48.638]
+        lp: r
+    arrows:
+      - side: fr
+        label: Turenne, summer
+        phase: 1
+        via: [[8.1, 49.2], [8.44, 49.24], [8.6, 49.35], [8.62, 49.5]]
+      - side: al
+        label: Bournonville
+        phase: 2
+        via: [[8.35, 49.95], [8.1, 49.0], [7.95, 48.7], [7.7, 48.55]]
+      - side: fr
+        label: Turenne, winter
+        phase: 3
+        via: [[7.4, 48.75], [6.75, 48.6], [6.5, 48.1], [6.8, 47.66], [7.3, 47.76], [7.28, 48.05]]
   - title: Valenciennes, Cassel and Nijmegen
     date: 1676–1678
     when: "1676"
