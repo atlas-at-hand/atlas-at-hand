@@ -1,0 +1,691 @@
+id: october-revolution-1917
+name: The October Revolution in Petrograd
+kind: event
+checked: true
+war: russian-civil-war
+step: 1
+city: st_petersburg
+streets: true
+passages:   # the Palace Square with the arch and the gate of the palace, the square before the Mariinsky Palace, the end of the Millionnaya, and the ways into the fortress, the city hall and Smolny
+  - [[30.31764, 59.93646], [30.31766, 59.93778], [30.31696, 59.93828], [30.31710, 59.93858], [30.31600, 59.93880], [30.31490, 59.93959], [30.31440, 59.93990], [30.31494, 59.94042]]
+  - [[30.31696, 59.93828], [30.31429, 59.93856], [30.31276, 59.93806]]
+  - [[30.31440, 59.93990], [30.31416, 59.93971]]
+  - [[30.31490, 59.93959], [30.31662, 59.94007], [30.31662, 59.94060], [30.31860, 59.94142], [30.31880, 59.94151], [30.32219, 59.94289]]
+  - [[30.31440, 59.93990], [30.31360, 59.94060], [30.31229, 59.94070]]
+  - [[30.30821, 59.93160], [30.30912, 59.93132], [30.30980, 59.93172], [30.31010, 59.93160]]
+  - [[30.32544, 59.95106], [30.32440, 59.95250], [30.32273, 59.95271], [30.32216, 59.95137], [30.32070, 59.95080], [30.31703, 59.94980]]
+  - [[30.33000, 59.93495], [30.32965, 59.93465], [30.32915, 59.93440]]
+  - [[30.39100, 59.94620], [30.39330, 59.94600], [30.39570, 59.94640]]
+summary: >-
+  In two nights and two days of November 1917 the Bolsheviks take power in Petrograd, then the capital of Russia. Soldiers, sailors and armed
+  workers occupy stations, bridges and the telephone exchange almost without a shot. The ministers sit in the Winter Palace until they are arrested
+  in the second night. Trams run and theatres play all the while.
+start: 1917-11-06T10:00
+end: 1917-11-08T23:00
+view: {center: [30.3350, 59.9430], height: 6500, tilt: 50, heading: 0}
+sides:
+  - {id: soviet, name: Bolsheviks and those who follow them, ink: red}
+  - {id: government, name: The Provisional Government, ink: blue}
+  - {id: moderates, name: Other socialists and the City Duma, ink: teal}
+  - {id: people, name: People of the city, ink: orange}
+  - {id: foreign, name: Foreigners, ink: slate}
+
+places:
+  - {name: Smolny, at: [30.3958, 59.9464], text: "Once a school for daughters of the nobility. The Petrograd Soviet, the council of the workers and soldiers, meets here, and so does its Military Revolutionary Committee."}
+  - {name: Winter Palace, at: [30.31388, 59.94048], text: "The old palace of the tsars, now the seat of the Provisional Government."}
+  - {name: Mariinsky Palace, at: [30.30978, 59.93075], text: "The Council of the Republic meets here. It is a parliament that nobody elected, called to advise the government until there is a real one."}
+  - {name: Red Arch, at: [30.31726, 59.93807], text: "The arch of the General Staff, which leads from the Morskaya to the Palace Square."}
+  - {name: Telephone exchange, at: [30.31510, 59.93427], text: "In the Morskaya. Whoever holds it can cut off the government’s telephones."}
+  - {name: City Duma, at: [30.32901, 59.93433], text: "The city council, elected in the summer."}
+  - {name: Peter and Paul Fortress, at: [30.31650, 59.95011], text: "A fortress and prison. Its gun is fired every day at noon."}
+  - {name: Nikolaevsky Bridge, at: [30.28970, 59.93470], text: "The bridge nearest to the sea. The cruiser Aurora lies beside it."}
+  - {name: Pavlovsky barracks, at: [30.32774, 59.94381], text: "Barracks on the Field of Mars."}
+  - {name: Grenadersky barracks, at: [30.32943, 59.96705], text: "Barracks on the Petrograd side, north of the river."}
+  - {name: British embassy, at: [30.33081, 59.94611], text: "The ambassador and his military attaché watch from here."}
+
+units:
+  - id: smolny-guard
+    side: soviet
+    name: Red Guards at Smolny
+    type: crowd
+    track:
+      - {t: 1917-11-06T10:00, at: [30.39330, 59.94620], frontage_m: 14, depth_m: 24, facing: 270, note: "Workers with rifles, and soldiers, guard the building in which the Soviet meets."}
+      - {t: 1917-11-07T04:00, at: [30.39330, 59.94620], frontage_m: 14, depth_m: 24, facing: 270, note: "On the steps stands a huddled group of boys in workmen’s clothes. They hold rifles with bayonets and talk nervously.", told: ["Toward four in the morning (John Reed)", "03:45", "04:15"]}
+      - {t: 1917-11-07T20:00, at: [30.39330, 59.94620], frontage_m: 18, depth_m: 30, facing: 270, note: "They have built a bonfire at the gate. By its light the sentries slowly spell out every pass."}
+      - {t: 1917-11-08T23:00, at: [30.39330, 59.94620], frontage_m: 14, depth_m: 24, facing: 270}
+  - id: delegates
+    side: soviet
+    name: Congress of Soviets
+    type: crowd
+    track:
+      - {t: 1917-11-07T17:00, at: [30.39590, 59.94650], frontage_m: 14, depth_m: 40, indoors: true, note: "Soldiers, workers and a few peasants have come from all over Russia. The meeting was to open at five, and they wait.", told: ["The meeting was to open at five (Bessie Beatty)", "17:00"]}
+      - {t: 1917-11-07T22:40, at: [30.39590, 59.94650], frontage_m: 14, depth_m: 40, indoors: true, note: "The congress opens at last, while the guns are heard through the windows.", told: ["At twenty minutes to eleven (Bessie Beatty)", "22:40"]}
+      - {t: 1917-11-08T05:17, at: [30.39590, 59.94650], frontage_m: 14, depth_m: 40, indoors: true, note: "Krylenko, a young officer staggering with fatigue, reads a telegram. The army on the northern front will not fight them.", told: ["It was exactly 5:17 A.M. (John Reed)", "05:17"]}
+      - {t: 1917-11-08T06:00, at: [30.39590, 59.94650], frontage_m: 14, depth_m: 40, state: gone, note: "They walk out past the cannon into a cold morning."}
+      - {t: 1917-11-08T19:00, at: [30.39590, 59.94650], frontage_m: 14, depth_m: 40, indoors: true, state: formed, note: "They gather for the second evening."}
+      - {t: 1917-11-08T23:00, at: [30.39590, 59.94650], frontage_m: 14, depth_m: 40, indoors: true}
+  - id: council
+    side: moderates
+    name: Council of the Republic
+    type: crowd
+    track:
+      - {t: 1917-11-06T12:30, at: [30.30978, 59.93075], frontage_m: 20, depth_m: 20, indoors: true, note: "Its members come from the parties and from societies of all kinds."}
+      - {t: 1917-11-06T20:30, at: [30.30978, 59.93075], frontage_m: 20, depth_m: 20, state: gone, note: "They ask for land for the peasants and talks on peace, to take away the ground for a revolt. The motion also blames the government."}
+      - {t: 1917-11-07T11:30, at: [30.30978, 59.93075], frontage_m: 20, depth_m: 20, indoors: true, state: formed, note: "About a hundred members have come. They find that their telephones are dead."}
+      - {t: 1917-11-07T12:35, at: [30.30978, 59.93075], frontage_m: 20, depth_m: 20, indoors: true, note: "By 56 votes to 48 they decide to yield to force and go home."}
+      - {t: 1917-11-07T12:40, at: [30.30978, 59.93075], frontage_m: 20, depth_m: 20, indoors: true}
+      - {t: 1917-11-07T12:45, at: [30.30980, 59.93172], frontage_m: 14, depth_m: 14, note: "The sailors study their passes with great care and let nearly all of them go."}
+      - {t: 1917-11-07T13:10, at: [30.30980, 59.93172], frontage_m: 14, depth_m: 14, state: gone}
+  - id: square-sailors
+    side: soviet
+    name: Soldiers and sailors at the Mariinsky Palace
+    type: crowd
+    track:
+      - {t: 1917-11-07T12:00, at: [30.30912, 59.93132], frontage_m: 34, depth_m: 8, facing: 335, note: "An armoured car with a red flag stands with them. They walk into the palace and fill the doors.", told: ["It was noon (Bessie Beatty)", "12:00"]}
+      - {t: 1917-11-07T13:30, at: [30.30912, 59.93132], frontage_m: 34, depth_m: 8, facing: 335, note: "They pile up boxes, barrels and firewood across the streets. One expects shooting soon and cannot say from whom."}
+      - {t: 1917-11-07T18:00, at: [30.30912, 59.93132], frontage_m: 34, depth_m: 8, state: gone}
+  - id: morskaya-pickets
+    side: government
+    name: Soldiers who stop cars
+    type: crowd
+    strength: 20
+    track:
+      - {t: 1917-11-06T15:30, at: [30.31740, 59.93655], frontage_m: 12, depth_m: 8, note: "They stop private cars and send them to the Winter Palace. Nobody in the crowd knows whose soldiers they are."}
+      - {t: 1917-11-06T19:00, at: [30.31740, 59.93655], frontage_m: 12, depth_m: 8, state: gone}
+  - id: aurora
+    side: soviet
+    name: Cruiser Aurora
+    type: ship
+    track:
+      - {t: 1917-11-07T08:00, at: [30.28760, 59.93400], frontage_m: 17, depth_m: 126, facing: 60, note: "The British ambassador hears that she and three other ships have come from Kronstadt.", told: ["About 8 a.m. (George Buchanan, British ambassador)", "07:45", "08:15"]}
+      - {t: 1917-11-07T20:45, at: [30.28760, 59.93400], frontage_m: 17, depth_m: 126, facing: 60, state: engaged, note: "Her guns are heard all over the city. Her sailors say that they fire blanks.", told: ["about 8.45 (Alfred Knox)", "20:40", "21:00"]}
+      - {t: 1917-11-07T22:00, at: [30.28760, 59.93400], frontage_m: 17, depth_m: 126, facing: 60, state: formed, note: "The guns are silent for about an hour.", told: ["till ten o’clock (George Buchanan, British ambassador)", "22:00"]}
+      - {t: 1917-11-07T23:00, at: [30.28760, 59.93400], frontage_m: 17, depth_m: 126, facing: 60, state: engaged, told: ["At eleven o’clock it began again (George Buchanan, British ambassador)", "23:00"]}
+      - {t: 1917-11-08T02:00, at: [30.28760, 59.93400], frontage_m: 17, depth_m: 126, facing: 60, state: formed}
+      - {t: 1917-11-08T23:00, at: [30.28760, 59.93400], frontage_m: 17, depth_m: 126, facing: 60}
+  - id: fortress
+    side: soviet
+    name: Guns of the fortress
+    type: artillery
+    track:
+      - {t: 1917-11-07T18:30, at: [30.31730, 59.94890], frontage_m: 60, depth_m: 8, facing: 160, note: "The gunners say that the shells do not fit and that the oil is missing. In truth they do not want to fire."}
+      - {t: 1917-11-07T21:00, at: [30.31730, 59.94890], frontage_m: 60, depth_m: 8, facing: 160, state: engaged, note: "They fire after all, first blanks and then a few shells.", told: ["at 9 p.m. of a few blank rounds (George Buchanan, British ambassador)", "21:00"]}
+      - {t: 1917-11-07T22:00, at: [30.31730, 59.94890], frontage_m: 60, depth_m: 8, facing: 160, state: formed}
+      - {t: 1917-11-07T23:00, at: [30.31730, 59.94890], frontage_m: 60, depth_m: 8, facing: 160, state: engaged, told: ["At eleven o’clock it began again (George Buchanan, British ambassador)", "23:00"]}
+      - {t: 1917-11-08T02:00, at: [30.31730, 59.94890], frontage_m: 60, depth_m: 8, facing: 160, state: gone}
+  - id: exchange-guard
+    side: soviet
+    name: Guard of the telephone exchange
+    type: crowd
+    track:
+      - {t: 1917-11-07T07:00, at: [30.31510, 59.93430], frontage_m: 10, depth_m: 10, indoors: true, note: "Soldiers have taken the exchange in the small hours. The palace is cut off from the city’s telephones."}
+      - {t: 1917-11-07T15:06, at: [30.31510, 59.93430], frontage_m: 10, depth_m: 10, indoors: true, state: engaged, note: "They shoot from the front of the building."}
+      - {t: 1917-11-07T15:25, at: [30.31510, 59.93430], frontage_m: 10, depth_m: 10, indoors: true, state: formed}
+      - {t: 1917-11-08T12:00, at: [30.31510, 59.93430], frontage_m: 10, depth_m: 10, state: gone}
+  - id: exchange-cadets
+    side: government
+    name: Cadets sent to the exchange
+    type: infantry
+    track:
+      - {t: 1917-11-07T14:30, at: [30.31500, 59.93900], frontage_m: 40, depth_m: 10, facing: 160, note: "They stand on the square in long coats, and an officer speaks to them. They give three short shouts."}
+      - {t: 1917-11-07T14:55, at: [30.31500, 59.93900], frontage_m: 6, depth_m: 40, state: moving, route: told, note: "They march through the Red Arch to take back the telephone exchange."}
+      - {t: 1917-11-07T15:05, at: [30.31590, 59.93490], frontage_m: 9, depth_m: 45, facing: 230, state: engaged, note: "They kneel along the walls with their rifles aimed at the exchange. Fire from its front and from an armoured car drives them off.", told: ["At three o’clock I started (Bessie Beatty)", "15:00", "15:15"]}
+      - {t: 1917-11-07T15:22, at: [30.31590, 59.93490], frontage_m: 9, depth_m: 45, state: routed}
+      - {t: 1917-11-07T15:34, at: [30.31500, 59.93900], frontage_m: 40, depth_m: 10, facing: 160, state: formed, note: "They come back a little out of step. Two of them hold up a third."}
+      - {t: 1917-11-07T16:00, at: [30.31500, 59.93900], frontage_m: 20, depth_m: 10, state: gone}
+  - id: cadets
+    side: government
+    name: Officer cadets
+    type: infantry
+    track:
+      - {t: 1917-11-07T08:00, at: [30.31416, 59.93971], frontage_m: 40, depth_m: 20, indoors: true, note: "They have slept for days on dirty mattresses in the state rooms. There is hardly any food."}
+      - {t: 1917-11-07T14:45, at: [30.31416, 59.93971], frontage_m: 40, depth_m: 20, indoors: true, note: "Most are young. Many were common soldiers until the officers’ schools were opened to them."}
+      - {t: 1917-11-07T19:00, at: [30.31416, 59.93971], frontage_m: 40, depth_m: 20, indoors: true, note: "They ask the ministers whether they should fight or go home. The ministers will not order either.", told: ["About seven in the evening (the minister Malyantovich, told by Sukhanov)", "18:45", "19:15"]}
+      - {t: 1917-11-07T20:45, at: [30.31416, 59.93971], frontage_m: 40, depth_m: 20, indoors: true, state: engaged}
+      - {t: 1917-11-07T22:00, at: [30.31416, 59.93971], frontage_m: 30, depth_m: 20, indoors: true, state: engaged, note: "A large part of them leaves. The others disarm small parties who come in by side doors.", told: ["At 10 p.m. (Alfred Knox)", "22:00"]}
+      - {t: 1917-11-08T02:12, at: [30.31416, 59.93971], frontage_m: 20, depth_m: 20, indoors: true, state: captured, note: "They give up their rifles. Asked whether they will fight the people again, they say no, one after the other."}
+      - {t: 1917-11-08T04:00, at: [30.31416, 59.93971], frontage_m: 20, depth_m: 20, state: gone, note: "Many are let go. Others are taken to barracks."}
+  - id: battery
+    side: government
+    name: Cadets of the artillery school
+    type: artillery
+    track:
+      - {t: 1917-11-07T14:00, at: [30.31440, 59.93945], frontage_m: 30, depth_m: 8, facing: 160, note: "They have six field guns behind the woodpile."}
+      - {t: 1917-11-07T18:15, at: [30.31440, 59.93945], frontage_m: 5, depth_m: 40, state: moving, note: "Most of them go back to their school and take four of the six guns with them.", told: ["At 6:15 p.m. (Wikipedia)", "18:15"]}
+      - {t: 1917-11-07T18:32, at: [30.32700, 59.94460], frontage_m: 5, depth_m: 40, state: gone}
+  - id: women
+    side: government
+    name: Company of the Women’s Battalion
+    type: infantry
+    strength: 137
+    track:
+      - {t: 1917-11-07T08:00, at: [30.31450, 59.93935], frontage_m: 50, depth_m: 6, facing: 340, note: "They parade on the square. Afterwards they decide to stay with the government.", told: ["this morning early (Captain Artsybashev, told by John Reed)", "07:00", "09:00"]}
+      - {t: 1917-11-07T09:03, at: [30.31450, 59.93935], frontage_m: 50, depth_m: 6, facing: 340, state: moving}
+      - {t: 1917-11-07T09:06, at: [30.31416, 59.93971], frontage_m: 20, depth_m: 14, indoors: true, note: "They are volunteers. Among them are students, dressmakers and working girls."}
+      - {t: 1917-11-07T15:43, at: [30.31416, 59.93971], frontage_m: 20, depth_m: 14, state: moving}
+      - {t: 1917-11-07T15:45, at: [30.31477, 59.93968], frontage_m: 46, depth_m: 6, facing: 142, note: "They pile the palace’s winter firewood into a wall before the main gate."}
+      - {t: 1917-11-07T20:43, at: [30.31477, 59.93968], frontage_m: 46, depth_m: 6, facing: 160, state: moving}
+      - {t: 1917-11-07T20:45, at: [30.31416, 59.93971], frontage_m: 20, depth_m: 14, indoors: true, note: "In a back room they wait out the shooting. The ministers hear by mistake that they have gone home."}
+      - {t: 1917-11-08T02:20, at: [30.31416, 59.93971], frontage_m: 20, depth_m: 14, indoors: true, state: captured, note: "They are disarmed. The Bolshevik commissar says that they did not know what to do with them."}
+      - {t: 1917-11-08T03:38, at: [30.31416, 59.93971], frontage_m: 20, depth_m: 14, indoors: true, state: captured}
+      - {t: 1917-11-08T03:40, at: [30.31490, 59.93959], frontage_m: 5, depth_m: 50, state: captured, note: "Soldiers march them to the barracks of the Pavlovsky Regiment."}
+      - {t: 1917-11-08T04:00, at: [30.32774, 59.94381], frontage_m: 20, depth_m: 14, state: captured, indoors: true, note: "Here some of them are beaten and insulted."}
+      - {t: 1917-11-08T10:00, at: [30.32774, 59.94381], frontage_m: 5, depth_m: 50, state: captured, note: "They are moved to the barracks of the Grenadersky Regiment. The hour is an estimate."}
+      - {t: 1917-11-08T10:50, at: [30.32943, 59.96705], frontage_m: 20, depth_m: 14, state: captured, indoors: true, note: "Only a barrier of beds stands between them and the soldiers, who shout threats."}
+      - {t: 1917-11-08T20:15, at: [30.32943, 59.96705], frontage_m: 5, depth_m: 50, state: moving, note: "The order to free them has come. A strong guard walks with them to the station."}
+      - {t: 1917-11-08T20:50, at: [30.35610, 59.95540], frontage_m: 20, depth_m: 10}
+      - {t: 1917-11-08T21:00, at: [30.35610, 59.95540], frontage_m: 20, depth_m: 10, state: gone, note: "They take a train to Levashovo, where the battalion has its camp.", told: ["at 9 p.m. for Levashova (Alfred Knox)", "21:00"]}
+    later: "A commission of the City Duma, whose majority was against the Bolsheviks, went to see them. It reported on 16 November that none had been thrown out of a window of the palace, that three had been raped, and that one had taken her own life. The battalion was dissolved on 21 November."
+  - id: ministers
+    side: government
+    name: The ministers
+    type: headquarters
+    track:
+      - {t: 1917-11-07T10:30, at: [30.31229, 59.94070], frontage_m: 10, depth_m: 10, indoors: true, note: "They sit around a table in the Malachite Hall, whose windows look on the river. They make the doctor Kishkin commander of the city."}
+      - {t: 1917-11-07T19:30, at: [30.31229, 59.94070], frontage_m: 10, depth_m: 10, indoors: true, note: "Twenty minutes to surrender, or the guns will fire, says a paper from the Bolsheviks. The ministers do not answer, and move to an inner room.", told: ["About seven in the evening, and more than half an hour (the minister Malyantovich, told by Sukhanov)", "19:00", "20:00"]}
+      - {t: 1917-11-08T00:00, at: [30.31229, 59.94070], frontage_m: 10, depth_m: 10, indoors: true, note: "A message says that troops are on the march to help them. They pass it on to the city by telephone.", told: ["at midnight (Alfred Knox)", "00:00"]}
+      - {t: 1917-11-08T02:14, at: [30.31229, 59.94070], frontage_m: 10, depth_m: 10, indoors: true, state: captured, note: "They sit down at the table, and the door flies open. Antonov-Ovseenko tells them that they are arrested.", told: ["By 2:10 a.m. (Wikipedia), At 2.30 a.m. (Alfred Knox)", "02:10", "02:30"]}
+      - {t: 1917-11-08T02:51, at: [30.31229, 59.94070], frontage_m: 10, depth_m: 10, indoors: true, state: captured}
+      - {t: 1917-11-08T02:55, at: [30.31490, 59.93959], frontage_m: 4, depth_m: 24, state: captured, route: told, note: "Sailors lead them away on foot. In the dark an angry crowd presses in, and more than once their lives hang by a thread.", told: ["Between two and three in the night (Nikolai Sukhanov)", "02:00", "03:00"]}
+      - {t: 1917-11-08T03:16, at: [30.32940, 59.94620], frontage_m: 4, depth_m: 24, state: captured, route: told}
+      - {t: 1917-11-08T03:31, at: [30.32216, 59.95137], frontage_m: 4, depth_m: 24, state: captured}
+      - {t: 1917-11-08T03:36, at: [30.31703, 59.94980], frontage_m: 10, depth_m: 10, state: captured, indoors: true, note: "The cells of the fortress held the tsar’s ministers in spring and Bolsheviks in summer."}
+      - {t: 1917-11-08T23:00, at: [30.31703, 59.94980], frontage_m: 10, depth_m: 10, state: captured, indoors: true}
+  - id: besiegers
+    side: soviet
+    name: Soldiers and Red Guards at the arch
+    type: crowd
+    track:
+      - {t: 1917-11-07T17:30, at: [30.31760, 59.93735], frontage_m: 10, depth_m: 30, facing: 340, note: "They stare at the bright windows of the palace. One asks how they can shoot at women."}
+      - {t: 1917-11-07T19:40, at: [30.31760, 59.93735], frontage_m: 10, depth_m: 50, facing: 340}
+      - {t: 1917-11-07T20:45, at: [30.31760, 59.93735], frontage_m: 10, depth_m: 60, facing: 340, state: engaged}
+      - {t: 1917-11-08T02:05, at: [30.31760, 59.93735], frontage_m: 10, depth_m: 60, facing: 340, state: moving, note: "They pour through the arch without a song or a cheer. In the open they stoop and run."}
+      - {t: 1917-11-08T02:08, at: [30.31590, 59.93885], frontage_m: 30, depth_m: 30, facing: 340, note: "For a few minutes they crowd behind the foot of the Alexander Column."}
+      - {t: 1917-11-08T02:10, at: [30.31590, 59.93885], frontage_m: 40, depth_m: 20, facing: 340, state: moving, note: "They climb over the woodpile. Nobody shoots any more."}
+      - {t: 1917-11-08T02:12, at: [30.31494, 59.94042], frontage_m: 30, depth_m: 30, indoors: true, note: "Some break open packing cases. Others shout that this is the property of the people, and take the things out of their hands."}
+      - {t: 1917-11-08T05:00, at: [30.31494, 59.94042], frontage_m: 30, depth_m: 30, state: gone}
+  - id: river-party
+    side: soviet
+    name: Sailors and Pavlovsky soldiers
+    type: crowd
+    track:
+      - {t: 1917-11-07T19:30, at: [30.31870, 59.94090], frontage_m: 9, depth_m: 40, facing: 250, note: "They wait at the Winter Canal, behind the palace."}
+      - {t: 1917-11-07T22:25, at: [30.31870, 59.94090], frontage_m: 9, depth_m: 40, state: moving, note: "Only three of the many doors are guarded. Small parties slip in by the others.", told: ["at 10:25 p.m. (Wikipedia)", "22:25"]}
+      - {t: 1917-11-07T22:32, at: [30.31454, 59.94098], frontage_m: 20, depth_m: 20, indoors: true, note: "The first are caught and disarmed. Later and larger bands disarm the cadets, says an officer of the palace, in a domestic manner."}
+      - {t: 1917-11-08T05:00, at: [30.31454, 59.94098], frontage_m: 20, depth_m: 20, state: gone}
+  - id: cars
+    side: soviet
+    name: Armoured cars
+    type: armour
+    track:
+      - {t: 1917-11-07T09:30, at: [30.31580, 59.93880], frontage_m: 30, depth_m: 8, facing: 340, note: "Four cars stand under the column with their guns pointed at the palace. The mechanics joke about where Kerensky has gone."}
+      - {t: 1917-11-07T12:30, at: [30.31580, 59.93880], frontage_m: 30, depth_m: 8, state: gone}
+      - {t: 1917-11-07T18:00, at: [30.31755, 59.93665], frontage_m: 8, depth_m: 16, facing: 340, state: formed, note: "A small boy climbs up one of them and looks down the barrel of a machine gun.", told: ["At six o’clock yesterday evening (George Buchanan, British ambassador)", "18:00"]}
+      - {t: 1917-11-08T03:00, at: [30.31755, 59.93665], frontage_m: 8, depth_m: 16, state: gone}
+  - id: nevsky
+    side: people
+    name: People on the Nevsky
+    type: crowd
+    track:
+      - {t: 1917-11-06T14:00, at: [30.32250, 59.93590], frontage_m: 26, depth_m: 70, facing: 100, note: "Crowds gather at the corners. The raised bridges have frightened people in the centre."}
+      - {t: 1917-11-06T23:00, at: [30.32250, 59.93590], frontage_m: 26, depth_m: 70, state: gone}
+      - {t: 1917-11-07T09:00, at: [30.32250, 59.93590], frontage_m: 24, depth_m: 60, facing: 100, state: formed, note: "Trams run, with small boys hanging on every projection. Some shops are open, others are closing."}
+      - {t: 1917-11-07T18:30, at: [30.32250, 59.93590], frontage_m: 24, depth_m: 60, state: gone}
+      - {t: 1917-11-07T19:00, at: [30.33560, 59.93425], frontage_m: 26, depth_m: 110, facing: 100, state: formed, note: "The whole city seems to be out for a walk. At every corner people argue. The signs of the cinemas are lit."}
+      - {t: 1917-11-08T00:20, at: [30.33560, 59.93425], frontage_m: 26, depth_m: 110, state: gone}
+      - {t: 1917-11-08T09:00, at: [30.32250, 59.93590], frontage_m: 24, depth_m: 60, facing: 100, state: formed, note: "Hundreds of thousands have slept through the night and now go to work. New posters are on every wall."}
+      - {t: 1917-11-08T23:00, at: [30.32250, 59.93590], frontage_m: 24, depth_m: 60, facing: 100}
+  - id: procession
+    side: moderates
+    name: Procession of the City Duma
+    type: crowd
+    strength: 400
+    commander: schreider
+    track:
+      - {t: 1917-11-08T00:45, at: [30.33000, 59.93495], frontage_m: 9, depth_m: 60, facing: 280, state: moving, note: "They want to go to the palace without weapons and die with the ministers. Men in frock coats, women and old revolutionaries walk four abreast."}
+      - {t: 1917-11-08T00:52, at: [30.32690, 59.93530], frontage_m: 9, depth_m: 60, facing: 280, note: "Sailors bar the street at the Catherine Canal."}
+      - {t: 1917-11-08T01:15, at: [30.32690, 59.93530], frontage_m: 9, depth_m: 60, facing: 280, note: "The mayor asks whether they will be shot if they go on. A sailor says no. Another cries that they will be spanked.", told: ["It was one by the clock in the steeple of the Nicolaievski Station (Bessie Beatty)", "01:00", "01:20"]}
+      - {t: 1917-11-08T02:00, at: [30.32690, 59.93530], frontage_m: 9, depth_m: 60, facing: 100, state: moving, note: "They turn round, four abreast as before, and go back to the city hall.", told: ["It was then two o’clock in the morning (Louise Bryant)", "02:00"]}
+      - {t: 1917-11-08T02:07, at: [30.33000, 59.93495], frontage_m: 9, depth_m: 30, state: moving}
+      - {t: 1917-11-08T02:09, at: [30.32915, 59.93440], frontage_m: 9, depth_m: 20, indoors: true, note: "In the city hall they found a committee to save the country and the revolution from the Bolsheviks."}
+      - {t: 1917-11-08T23:00, at: [30.32915, 59.93440], frontage_m: 9, depth_m: 20, indoors: true}
+  - id: cordon
+    side: soviet
+    name: Sailors across the Nevsky
+    type: crowd
+    strength: 20
+    track:
+      - {t: 1917-11-08T00:30, at: [30.32570, 59.93545], frontage_m: 26, depth_m: 3, facing: 100, note: "They have orders to let nobody through and orders not to shoot."}
+      - {t: 1917-11-08T02:30, at: [30.32570, 59.93545], frontage_m: 26, depth_m: 3, facing: 100, state: gone}
+  - id: truck
+    side: soviet
+    name: Truck with leaflets
+    type: baggage
+    track:
+      - {t: 1917-11-08T00:25, at: [30.39230, 59.94640], frontage_m: 3, depth_m: 6, state: moving, route: told, note: "Sailors and workers throw leaflets into the dark streets. They say that the government is deposed. It is still sitting in the palace."}
+      - {t: 1917-11-08T01:00, at: [30.36092, 59.93115], frontage_m: 3, depth_m: 6, state: moving, route: told, note: "The station clock says one.", told: ["It was one by the clock (Bessie Beatty)", "01:00"]}
+      - {t: 1917-11-08T01:14, at: [30.32800, 59.93520], frontage_m: 3, depth_m: 6, note: "Sailors stop it at the canal."}
+      - {t: 1917-11-08T01:30, at: [30.32800, 59.93520], frontage_m: 3, depth_m: 6, state: gone}
+
+people:
+  - id: kerensky
+    name: Alexander Kerensky
+    role: Prime minister of the Provisional Government
+    side: government
+    mounted: true
+    track:
+      - {t: 1917-11-06T13:00, at: [30.30970, 59.93070], indoors: true}
+      - {t: 1917-11-06T14:20, at: [30.30970, 59.93070], indoors: true}
+      - {t: 1917-11-06T14:30, at: [30.31229, 59.94070], indoors: true}
+      - {t: 1917-11-07T08:15, at: [30.31229, 59.94070], indoors: true}
+      - {t: 1917-11-07T08:20, at: [30.31840, 59.93840], indoors: true}
+      - {t: 1917-11-07T09:02, at: [30.31840, 59.93840], indoors: true}
+      - {t: 1917-11-07T09:05, at: [30.31710, 59.93858], route: told, told: ["About 9 A. M. (John Reed’s notes)", "08:50", "09:10"]}
+      - {t: 1917-11-07T09:11, at: [30.30840, 59.93240], route: told}
+      - {t: 1917-11-07T09:32, at: [30.31857, 59.89197]}
+    events:
+      - {t: 1917-11-06T13:10, kind: action, text: "He tells the Council of the Republic that part of the city is in a state of insurrection, and asks for its support."}
+      - {t: 1917-11-07T07:00, kind: action, text: "He lies down on a couch in his clothes and cannot sleep. The Cossacks he has called are still, they say, saddling their horses.", told: ["At seven o’clock in the morning (Kerensky)", "07:00"]}
+      - {t: 1917-11-07T09:05, kind: action, text: "He drives off in an open car to fetch troops, with a second car under an American flag behind him.", told: ["About 9 A. M. (John Reed’s notes)", "08:50", "09:10"]}
+      - {t: 1917-11-07T09:12, kind: action, text: "Bolshevik soldiers at the Astoria know him at once. They stand to attention, and he salutes."}
+      - {t: 1917-11-07T09:32, kind: leaves, text: "He passes the Moscow Gate on the road to Gatchina."}
+    later: "He came back with a few hundred Cossacks, was beaten outside the city within a week, and fled in a sailor’s clothes. He lived abroad until 1970."
+  - id: lenin
+    name: Vladimir Lenin
+    role: Leader of the Bolsheviks
+    side: soviet
+    track:
+      - {t: 1917-11-07T14:35, at: [30.39590, 59.94650], indoors: true, told: ["about three o’clock (Nikolai Sukhanov, who came when Lenin was already speaking)", "14:30", "15:00"]}
+      - {t: 1917-11-07T15:30, at: [30.39590, 59.94650], indoors: true}
+      - {t: 1917-11-08T20:40, at: [30.39590, 59.94650], indoors: true}
+      - {t: 1917-11-08T23:00, at: [30.39590, 59.94650], indoors: true}
+    events:
+      - {t: 1917-11-07T14:45, kind: action, text: "He speaks to the Petrograd Soviet, bald and clean-shaven after four months in hiding. Some know him only by his voice."}
+      - {t: 1917-11-07T15:30, kind: leaves}
+      - {t: 1917-11-08T20:40, kind: action, text: "He holds on to the reading desk until the cheers end. Then he says: “We shall now proceed to construct the Socialist order!”", told: ["It was just 8.40 (John Reed)", "20:40"]}
+    later: "He led Soviet Russia until his illness and died in 1924. The city bore his name, as Leningrad, from 1924 to 1991."
+  - id: trotsky
+    name: Leon Trotsky
+    role: Chairman of the Petrograd Soviet
+    side: soviet
+    track:
+      - {t: 1917-11-06T10:00, at: [30.39560, 59.94630], indoors: true}
+      - {t: 1917-11-08T23:00, at: [30.39560, 59.94630], indoors: true}
+    events:
+      - {t: 1917-11-07T14:35, kind: action, text: "He declares that the Provisional Government no longer exists. “We do not know of a single victim,” he says."}
+      - {t: 1917-11-07T23:50, kind: action, text: "He calls after those who leave the congress that they belong in the garbage heap of history."}
+    later: "He built the Red Army. Stalin drove him out of the country in 1929, and an agent of Stalin’s killed him in Mexico in 1940."
+  - id: martov
+    name: Julius Martov
+    role: Leader of the left-wing Mensheviks
+    side: moderates
+    track:
+      - {t: 1917-11-07T22:40, at: [30.39600, 59.94655], indoors: true}
+      - {t: 1917-11-08T03:00, at: [30.39600, 59.94655], indoors: true}
+    events:
+      - {t: 1917-11-07T22:55, kind: action, text: "He asks the congress to stop the bloodshed first and to form a government of all socialist parties. The hall agrees without a vote against."}
+      - {t: 1917-11-08T03:00, kind: leaves, text: "His group decides by a narrow vote to go. The hour is an estimate."}
+    later: "He stayed in opposition, was allowed to leave Russia in 1920 and died in Germany in 1923."
+  - id: antonov
+    name: Vladimir Antonov-Ovseenko
+    role: Member of the Military Revolutionary Committee
+    side: soviet
+    track:
+      - {t: 1917-11-07T18:30, at: [30.31770, 59.94939]}
+      - {t: 1917-11-07T19:50, at: [30.31770, 59.94939]}
+      - {t: 1917-11-08T02:05, with: besiegers}
+    events:
+      - {t: 1917-11-07T19:00, kind: action, text: "He wants the noon gun fired as a signal for the Aurora. It will not go off."}
+      - {t: 1917-11-07T19:50, kind: leaves, text: "He drives to the palace to see for himself."}
+      - {t: 1917-11-08T02:14, kind: action, text: "“I declare to you, members of the Provisional Government, that you are arrested.”", told: ["By 2:10 a.m. (Wikipedia), At 2.30 a.m. (Alfred Knox)", "02:10", "02:30"]}
+      - {t: 1917-11-08T05:00, kind: leaves}
+    later: "He was shot in 1938, in Stalin’s purges."
+  - id: kishkin
+    name: Nikolai Kishkin
+    role: Doctor and minister, commander for a day
+    side: government
+    track:
+      - {t: 1917-11-07T10:30, with: ministers}
+    events:
+      - {t: 1917-11-07T11:00, kind: command, text: "The ministers give him full powers over the city. He dismisses the military commander."}
+      - {t: 1917-11-07T22:40, kind: action, text: "Two cadets have been hurt by a hand grenade inside the palace. He dresses their wounds. The hour is an estimate."}
+  - id: schreider
+    name: Grigory Schreider
+    role: Mayor of Petrograd
+    side: moderates
+    track:
+      - {t: 1917-11-08T00:45, with: procession}
+    events:
+      - {t: 1917-11-08T00:46, kind: action, text: "White-bearded, he walks at the head of the procession."}
+  - id: sukhanov
+    name: Nikolai Sukhanov
+    role: Writer, of Martov’s party
+    side: moderates
+    track:
+      - {t: 1917-11-07T12:25, at: [30.31850, 59.93580], told: ["shortly after twelve (Sukhanov)", "12:05", "12:30"]}
+      - {t: 1917-11-07T12:33, at: [30.31468, 59.93348]}
+      - {t: 1917-11-07T12:42, at: [30.31468, 59.93348]}
+      - {t: 1917-11-07T12:49, at: [30.31010, 59.93160]}
+      - {t: 1917-11-07T13:10, at: [30.31010, 59.93160]}
+      - {t: 1917-11-07T14:58, at: [30.39560, 59.94640], indoors: true, told: ["about three o’clock (Sukhanov)", "14:45", "15:15"]}
+      - {t: 1917-11-07T15:40, at: [30.39560, 59.94640], indoors: true}
+      - {t: 1917-11-07T20:00, at: [30.39560, 59.94640], indoors: true, told: ["probably about eight (Sukhanov)", "19:45", "20:15"]}
+      - {t: 1917-11-08T05:55, at: [30.39560, 59.94640], indoors: true}
+    events:
+      - {t: 1917-11-07T12:35, kind: action, text: "An officer in a line of soldiers on the Moika tells him: “They ordered us to come out, and why nobody knows. Against our own people. It is strange.”"}
+      - {t: 1917-11-07T14:58, kind: action, text: "He watches the Soviet and sees neither enthusiasm nor a festive mood.", told: ["about three o’clock (Sukhanov)", "14:45", "15:15"]}
+      - {t: 1917-11-07T15:40, kind: leaves}
+      - {t: 1917-11-08T05:55, kind: leaves, text: "He goes home with the others."}
+    later: "He wrote seven volumes about 1917. He regretted all his life that his group had left the congress. He was shot in 1940."
+  - id: reed
+    name: John Reed
+    role: American reporter, for the Bolsheviks
+    side: foreign
+    track:
+      - {t: 1917-11-07T12:00, at: [30.32800, 59.93515], told: ["The noon cannon boomed (John Reed)", "12:00"]}
+      - {t: 1917-11-07T12:20, at: [30.31755, 59.93640]}
+      - {t: 1917-11-07T12:40, at: [30.30945, 59.93243]}
+      - {t: 1917-11-07T13:25, at: [30.30945, 59.93243]}
+      - {t: 1917-11-07T13:52, at: [30.31490, 59.93959]}
+      - {t: 1917-11-07T13:54, at: [30.31416, 59.93971], indoors: true}
+      - {t: 1917-11-07T17:30, at: [30.31416, 59.93971], indoors: true}
+      - {t: 1917-11-07T17:40, at: [30.31795, 59.93720], indoors: true}
+      - {t: 1917-11-07T18:40, at: [30.31795, 59.93720], indoors: true}
+      - {t: 1917-11-07T18:42, at: [30.31755, 59.93760]}
+      - {t: 1917-11-07T22:40, at: [30.39570, 59.94655], indoors: true}
+      - {t: 1917-11-08T00:20, at: [30.39570, 59.94655], indoors: true}
+      - {t: 1917-11-08T00:25, with: truck}
+      - {t: 1917-11-08T01:16, at: [30.32770, 59.93528]}
+      - {t: 1917-11-08T02:05, at: [30.32770, 59.93528]}
+      - {t: 1917-11-08T02:12, at: [30.31945, 59.93612]}
+      - {t: 1917-11-08T02:15, at: [30.31945, 59.93612]}
+      - {t: 1917-11-08T02:20, at: [30.32440, 59.93555]}
+      - {t: 1917-11-08T02:31, at: [30.32440, 59.93555]}
+      - {t: 1917-11-08T02:40, at: [30.31755, 59.93760]}
+      - {t: 1917-11-08T02:45, at: [30.31490, 59.93959]}
+      - {t: 1917-11-08T02:48, at: [30.31494, 59.94042], indoors: true}
+      - {t: 1917-11-08T03:20, at: [30.31494, 59.94042], indoors: true}
+    events:
+      - {t: 1917-11-07T17:40, kind: action, text: "He dines in the Hotel France. In the middle of the soup a waiter asks him to move to the back, because there will be shooting."}
+      - {t: 1917-11-07T18:50, kind: leaves}
+      - {t: 1917-11-07T23:59, kind: action, text: "He gets a pass from the Military Revolutionary Committee."}
+      - {t: 1917-11-08T02:12, kind: action, text: "Red Guards at the Moika do not accept the pass. The reporters go back to the canal, and the commander there gives them a man who takes them through."}
+      - {t: 1917-11-08T03:20, kind: leaves, text: "A crowd in the palace takes him and his friends for looters. A commissar leads them out to the river.", told: ["It was now after three in the morning (John Reed)", "03:00", "03:30"]}
+    later: "He wrote Ten Days That Shook the World and died of typhus in Moscow in 1920."
+  - id: beatty
+    name: Bessie Beatty
+    role: American reporter, with sympathy for the revolution
+    side: foreign
+    track:
+      - {t: 1917-11-07T09:00, at: [30.30935, 59.93325], indoors: true, told: ["It was nine o’clock (Bessie Beatty)", "09:00"]}
+      - {t: 1917-11-07T09:20, at: [30.30935, 59.93325], indoors: true}
+      - {t: 1917-11-07T11:00, at: [30.31660, 59.93870]}
+      - {t: 1917-11-07T11:47, at: [30.31660, 59.93870]}
+      - {t: 1917-11-07T12:00, at: [30.30952, 59.93233], told: ["It was noon when I returned (Bessie Beatty)", "12:00"]}
+      - {t: 1917-11-07T12:50, at: [30.30952, 59.93233]}
+      - {t: 1917-11-07T15:00, at: [30.31130, 59.93330], told: ["At three o’clock I started for Smolney (Bessie Beatty)", "15:00"]}
+      - {t: 1917-11-07T15:05, at: [30.31460, 59.93450]}
+      - {t: 1917-11-07T15:06, at: [30.31440, 59.93465], indoors: true}
+      - {t: 1917-11-07T15:15, at: [30.31440, 59.93465], indoors: true}
+      - {t: 1917-11-07T17:00, at: [30.39550, 59.94655], indoors: true, told: ["It was nearly five (Bessie Beatty)", "16:50", "17:00"]}
+      - {t: 1917-11-08T00:20, at: [30.39550, 59.94655], indoors: true}
+      - {t: 1917-11-08T00:25, with: truck}
+      - {t: 1917-11-08T01:16, at: [30.32760, 59.93532]}
+      - {t: 1917-11-08T02:05, at: [30.32760, 59.93532]}
+      - {t: 1917-11-08T02:12, at: [30.31950, 59.93610]}
+      - {t: 1917-11-08T02:15, at: [30.31950, 59.93610]}
+      - {t: 1917-11-08T02:20, at: [30.32445, 59.93553]}
+      - {t: 1917-11-08T02:31, at: [30.32445, 59.93553]}
+      - {t: 1917-11-08T02:45, at: [30.31755, 59.93765], told: ["It was quarter of three (Bessie Beatty)", "02:45"]}
+      - {t: 1917-11-08T02:50, at: [30.31488, 59.93956]}
+      - {t: 1917-11-08T02:53, at: [30.31494, 59.94042], indoors: true}
+      - {t: 1917-11-08T03:20, at: [30.31494, 59.94042], indoors: true}
+    events:
+      - {t: 1917-11-07T09:00, kind: action, text: "Her hotel is full of soldiers and Red Guards. A young officer bows and lets her pass.", told: ["It was nine o’clock (Bessie Beatty)", "09:00"]}
+      - {t: 1917-11-07T09:25, kind: leaves, text: "She hurries to her bank. It shuts within the hour."}
+      - {t: 1917-11-07T11:05, kind: action, text: "On the Palace Square she listens to mechanics at the armoured cars. One says that Kerensky fled dressed as a nurse, and the others laugh."}
+      - {t: 1917-11-07T12:50, kind: leaves}
+      - {t: 1917-11-07T15:06, kind: action, text: "A house porter pulls her into his yard when the shooting begins. A dozen people hide there. One is a beggar without legs."}
+      - {t: 1917-11-07T15:16, kind: leaves}
+      - {t: 1917-11-07T17:00, kind: action, text: "She reaches Smolny after a long way round.", told: ["It was nearly five (Bessie Beatty)", "16:50", "17:00"]}
+      - {t: 1917-11-08T02:45, kind: action, text: "She stands under the arch and hears three shots. A sailor comes out of the dark and says that it is all over.", told: ["It was quarter of three (Bessie Beatty)", "02:45"]}
+      - {t: 1917-11-08T03:20, kind: leaves}
+  - id: bryant
+    name: Louise Bryant
+    role: American reporter, for the Bolsheviks
+    side: foreign
+    track:
+      - {t: 1917-11-07T13:52, at: [30.31495, 59.93957]}
+      - {t: 1917-11-07T13:54, at: [30.31420, 59.93974], indoors: true}
+      - {t: 1917-11-07T17:30, at: [30.31420, 59.93974], indoors: true, told: ["At five-thirty (Louise Bryant)", "17:30"]}
+      - {t: 1917-11-07T17:36, at: [30.31755, 59.93755]}
+      - {t: 1917-11-08T00:25, with: truck}
+      - {t: 1917-11-08T01:16, at: [30.32780, 59.93524]}
+      - {t: 1917-11-08T02:05, at: [30.32780, 59.93524]}
+      - {t: 1917-11-08T02:12, at: [30.31955, 59.93608]}
+      - {t: 1917-11-08T02:15, at: [30.31955, 59.93608]}
+      - {t: 1917-11-08T02:20, at: [30.32450, 59.93551]}
+      - {t: 1917-11-08T02:31, at: [30.32450, 59.93551]}
+      - {t: 1917-11-08T02:40, at: [30.31750, 59.93755]}
+      - {t: 1917-11-08T02:46, at: [30.31495, 59.93957]}
+      - {t: 1917-11-08T02:49, at: [30.31490, 59.94045], indoors: true}
+      - {t: 1917-11-08T05:00, at: [30.31490, 59.94045], indoors: true}
+    events:
+      - {t: 1917-11-07T16:00, kind: action, text: "She sees a little man with a huge camera walk out into the line of fire. He photographs the women at the woodpile. The hour is an estimate."}
+      - {t: 1917-11-07T17:40, kind: leaves}
+      - {t: 1917-11-08T05:00, kind: leaves, told: ["About five o’clock the same morning (Louise Bryant)", "05:00"]}
+  - id: olev
+    name: Robert Olev
+    role: Officer cadet
+    side: government
+    track:
+      - {t: 1917-11-07T14:45, with: cadets}
+    events:
+      - {t: 1917-11-07T14:50, kind: action, text: "He and two friends tell John Reed that they do not want to be officers any more, because officers are so unpopular."}
+      - {t: 1917-11-07T15:00, kind: action, text: "If they lose, they say, each of them keeps one bullet for himself."}
+    later: "What became of him the sources do not say. The cadets whom the reporters met again that night were alive and glad that it was over."
+  - id: shub
+    name: Anna Shub
+    role: Soldier of the Women’s Battalion, 17
+    side: government
+    track:
+      - {t: 1917-11-07T08:00, with: women}
+    events:
+      - {t: 1917-11-07T09:10, kind: action, text: "She left her home in Mogilev because she wanted to help the tired soldiers. She has learnt that women were sent to shame them."}
+    later: "Louise Bryant met her that winter. She lived in one room with her comrade Kira, a chest of posters and a sick sparrow. She said that they had been fooled into fighting their own people."
+  - id: kira
+    name: Kira Volakettnova
+    role: Soldier of the Women’s Battalion, a dressmaker
+    side: government
+    track:
+      - {t: 1917-11-07T08:00, with: women}
+    events:
+      - {t: 1917-11-08T04:30, kind: wounded, text: "She quarrels with a big soldier of the Pavlovsky Regiment. He pushes her, and she falls out of a window. The house and the hour are estimates."}
+      - {t: 1917-11-08T09:55, kind: leaves, text: "The same soldier weeps and carries her to a hospital."}
+    later: "She said that he came to see her there every day."
+  - id: knox
+    name: Alfred Knox
+    role: British military attaché
+    side: foreign
+    mounted: true
+    track:
+      - {t: 1917-11-07T16:00, at: [30.31640, 59.93890], told: ["at 4 p.m. on the 7th (Alfred Knox)", "16:00"]}
+      - {t: 1917-11-07T16:10, at: [30.31640, 59.93890]}
+      - {t: 1917-11-07T16:35, at: [30.33010, 59.94630]}
+      - {t: 1917-11-08T17:30, at: [30.33010, 59.94630]}
+      - {t: 1917-11-08T17:50, at: [30.39340, 59.94600]}
+      - {t: 1917-11-08T17:55, at: [30.39570, 59.94620], indoors: true}
+      - {t: 1917-11-08T18:30, at: [30.39570, 59.94620], indoors: true}
+      - {t: 1917-11-08T18:32, at: [30.39340, 59.94600]}
+      - {t: 1917-11-08T18:58, at: [30.32860, 59.96690]}
+      - {t: 1917-11-08T19:25, at: [30.32860, 59.96690]}
+      - {t: 1917-11-08T19:42, at: [30.33010, 59.94630]}
+    events:
+      - {t: 1917-11-07T16:36, kind: leaves}
+      - {t: 1917-11-08T17:30, kind: action, text: "Two officers of the Women’s Battalion have come to the embassy for help. He drives with them to Smolny. The hour is an estimate."}
+      - {t: 1917-11-08T18:10, kind: action, text: "He demands that the women be freed at once. After two visits to the next room the secretary says that the order will be signed."}
+      - {t: 1917-11-08T19:00, kind: action, text: "A commissar says that the women fought to the last with bombs and revolvers. He will not let them go without a paper."}
+      - {t: 1917-11-08T19:45, kind: leaves}
+  - id: buchanan
+    name: George Buchanan
+    role: British ambassador
+    side: foreign
+    track:
+      - {t: 1917-11-07T20:45, at: [30.33073, 59.94600], indoors: true}
+      - {t: 1917-11-08T01:00, at: [30.33073, 59.94600], indoors: true}
+    events:
+      - {t: 1917-11-07T21:00, kind: action, text: "From the embassy windows he watches the bombardment, and the trams that cross the Troitsky Bridge as usual.", told: ["at 9 p.m. (George Buchanan, British ambassador)", "21:00"]}
+      - {t: 1917-11-08T01:00, kind: leaves}
+
+moments:
+  - t: 1917-11-06T10:10
+    title: Two powers in one city
+    view: {center: [30.3945, 59.9465], height: 620, tilt: 56, heading: 60}
+    body:
+      - "Petrograd is the capital of Russia, a country at war and short of bread. In March a revolution ended the rule of the tsar. Since then a Provisional Government rules without having been elected, beside the soviets, councils of workers and soldiers. It has put off peace, the land question and the election."
+      - "In Smolny, once a school for noble girls, the Bolsheviks now lead the Petrograd Soviet. Its Military Revolutionary Committee gives orders to the garrison. Before dawn the government had the Bolshevik presses seized. The committee opens them again and calls it defence."
+    facts: [["The date", "6 November. In Russia it is 24 October"], ["Soldiers in the city", "about 200,000, writes Sukhanov"]]
+    doubt: "Russia still used the Julian calendar, 13 days behind ours. There the day of the rising was 25 October, and so it is called the October Revolution."
+  - t: 1917-11-06T13:10
+    title: “A state of insurrection”
+    view: {center: [30.3092, 59.9315], height: 480, tilt: 55, heading: 180}
+    body:
+      - "Alexander Kerensky, the prime minister, speaks in the Mariinsky Palace. Part of the city, he says, is in a state of insurrection. He asks the Council of the Republic for support, and most of its members rise and clap."
+      - "In the evening they vote. They want land for the peasants and talks on peace at once, to take away the ground for a revolt, and they put part of the blame on the government. Kerensky is hurt and offers to resign."
+    doubt: "Nobody gives the hour of the speech. It was early in the afternoon."
+  - t: 1917-11-06T15:40
+    title: Cars and bridges
+    view: {center: [30.3190, 59.9368], height: 520, tilt: 56, heading: 300}
+    body:
+      - "The staff has the bridges over the Neva raised, to keep the workers’ quarters away from the centre. Red Guards, armed workers, let them down again. Cadets from the officers’ schools raise them once more. They quarrel, and whoever is fewer gives way."
+      - "The raised bridges alarm the whole city. At the corner of the Nevsky soldiers stop private cars, and nobody knows whose soldiers they are. A few sailors come by, laughing. “Kronstadt is coming!” says one. Kronstadt is the island of the Baltic Fleet, which follows the Bolsheviks."
+    doubt: "John Reed saw the soldiers and the sailors in the afternoon. The hour is an estimate."
+  - t: 1917-11-07T04:00
+    title: “We’re moving!”
+    view: {center: [30.3940, 59.9462], height: 420, tilt: 58, heading: 80}
+    body:
+      - "Twelve hours later the meeting in Smolny is over. The other socialists have warned that a rising will end the revolution. A Bolshevik named Zorin tells the American reporter John Reed: “We’re moving!” Units are on their way to the telephone exchange, the telegraph and the State Bank."
+      - "Since two o’clock small groups have been taking the stations and bridges. It is like a change of the guard. The cadets who stand there go, and others take their place. The city sleeps and notices nothing."
+    facts: [["Dead in this night", "none, says Sukhanov"], ["Soldiers who took part", "fewer than a tenth, he guesses"]]
+  - t: 1917-11-07T09:06
+    title: Kerensky drives away
+    view: {center: [30.3130, 59.9356], height: 900, tilt: 52, heading: 200}
+    body:
+      - "The palace has no telephone any more, and sailors stand on the bridge under Kerensky’s window. The Cossacks he called have not come. He decides to fetch troops himself, and drives through the city in an open car so that nobody suspects a flight."
+      - "Soldiers of the Bolsheviks know him at once. Out of habit they stand to attention, and he salutes. An hour later the Military Revolutionary Committee declares to the citizens of Russia that his government is deposed. The other ministers are still in the palace."
+    facts: [["The proclamation", "10 in the morning"], ["Its promise", "peace, land for the peasants, control for the workers"]]
+    doubt: "Notes that Reed prints say about nine. The British ambassador says that Kerensky sent for a car about ten, and his attaché heard five. An American diplomat lent the second car. Kerensky says that he did not ask for it."
+  - t: 1917-11-07T12:44
+    title: The Council goes home
+    view: {center: [30.3092, 59.9320], height: 420, tilt: 56, heading: 180}
+    body:
+      - "The gun of the fortress has struck noon as every day. Sailors and soldiers walk into the Mariinsky Palace and line the stairs. “No more Council,” one tells the president. “Run along home now!” After some debate the members vote to yield to force."
+      - "Nikolai Sukhanov, a socialist writer who is against the rising, comes too late. On the way an officer has told him that they were ordered out and nobody knows why. “Against our own people. It is strange.”"
+    facts: [["The vote", "56 to 48"], ["On the Nevsky", "the trams run, and small boys hang on them"]]
+    doubt: "Sukhanov and Beatty put this at noon, and Louise Bryant at two."
+  - t: 1917-11-07T14:36
+    title: A bald man speaks
+    view: {center: [30.3950, 59.9464], height: 460, tilt: 56, heading: 60}
+    body:
+      - "The Petrograd Soviet meets in the great hall of Smolny. Leon Trotsky, its chairman, declares that the government no longer exists, and that not one person has been hurt. Then a bald, clean-shaven man goes to the desk. Sukhanov knows him only by his voice."
+      - "It is Vladimir Lenin, who leads the Bolsheviks and has been in hiding for four months. He promises to end the war and to give the landlords’ land to the peasants. There is a storm of applause. Sukhanov looks at the crowd and sees no enthusiasm. Perhaps, he thinks, they are tired."
+  - t: 1917-11-07T15:04
+    title: Shots in the Morskaya
+    view: {center: [30.3158, 59.9355], height: 380, tilt: 54, heading: 215}
+    body:
+      - "A company of cadets marches from the palace to win back the telephone exchange. They kneel along the walls and aim. The guard fires from the building, and an armoured car comes round the corner. The cadets run."
+      - "Bessie Beatty, an American reporter, was on her way to Smolny. A house porter pulls her into his yard and bolts the iron door. A dozen strangers hide there with her. Beside her is a beggar who has lost both legs."
+    doubt: "From a window of the palace, Reed saw the cadets come back with one man held up by two others."
+  - t: 1917-11-07T16:00
+    title: Behind the firewood
+    view: {center: [30.3147, 59.9398], height: 330, tilt: 55, heading: 340}
+    body:
+      - "The palace is a barracks. In its state rooms cadets lie on dirty mattresses among bottles and cigarette ends. They let the Americans walk about and talk with them. They boast, and they do not know what to do. There is hardly any food."
+      - "A company of the Women’s Battalion is here as well. The women volunteered to fight the Germans. Now they pile firewood into a wall before the gate. A little man with a huge camera walks out between the two sides, sets up his tripod and takes their picture."
+    facts: [["In the palace", "about 2,000 at first, says the British attaché. Others say less"], ["Women", "137"]]
+    doubt: "Anna Shub, who was 17, said later that they were asked to come and fight the revolution. Others report that they chose to stay with the government."
+  - t: 1917-11-07T18:45
+    title: “We have fired on Russian women”
+    view: {center: [30.3170, 59.9381], height: 420, tilt: 55, heading: 335}
+    body:
+      - "It is dark. Under the Red Arch soldiers stare at the lit windows of the palace. “How can we shoot at them?” one asks. “They will say we have fired on Russian women.” On the other side of the square most of the artillery cadets have just left with their guns."
+      - "About seven the last cadets ask the ministers whether to fight or go home. The ministers say that each must decide for himself. A paper gives them twenty minutes to surrender. They do not reply, and move to a room that does not face the river."
+    facts: [["Trams, theatres and cinemas", "open as usual"]]
+  - t: 1917-11-07T21:00
+    title: The guns on the river
+    view: {center: [30.3085, 59.9420], height: 1900, tilt: 55, heading: 250}
+    body:
+      - "The gunners in the fortress have found excuses for two hours. Now they fire, and so does the cruiser Aurora beside the Nikolaevsky Bridge. At the British embassy the ambassador stands at the window. He sees the flashes, and the trams that cross the bridge as on any evening."
+      - "Most of the shots are blanks. Next day he finds three marks of shells on the river side of the palace, and thousands of bullet marks on the other. Inside, the Cossacks have gone home because they see no sense in staying."
+    facts: [["Firing", "from nine to ten, and again from eleven"]]
+    doubt: "The first shot is given as 8:45, 9, 9:45 and 10. The Aurora’s sailors swore that they fired only blanks. The ministers were shown a splinter that their admiral took for hers."
+  - t: 1917-11-07T22:42
+    title: The congress splits
+    view: {center: [30.3950, 59.9464], height: 460, tilt: 58, heading: 60}
+    body:
+      - "Delegates of soviets from all Russia have waited since five. As they begin, guns boom through the windows. Julius Martov, a socialist whom many respect, asks them to stop the bloodshed first and to form a government of all their parties. Everybody agrees."
+      - "Nothing comes of it. The moderate socialists call the rising a crime and walk out to join the ministers. Trotsky shouts after them that they belong in the garbage heap of history. The Bolsheviks and their allies keep the hall."
+    facts: [["Delegates", "513 seated, says Beatty. Sukhanov has 860"], ["Bolsheviks in the chair", "14 of 25"]]
+    doubt: "About fifty left, says Reed. Beatty says a hundred or more."
+  - t: 1917-11-08T01:16
+    title: “We will spank you!”
+    view: {center: [30.3266, 59.9353], height: 300, tilt: 55, heading: 285}
+    body:
+      - "A few hundred people have come down the Nevsky, four abreast, to die with the ministers. The old mayor Schreider leads them. Many of them sat in the tsar’s prisons. Twenty sailors bar the way. “Will you shoot us?” No, says a sailor, they do not shoot people without weapons."
+      - "What will he do then? “We will spank you!” cries another. After a long argument they turn round. If they go on, says an old man who once made bombs, somebody will be killed, and no good will come of it. They walk back to the city hall in the same order."
+    facts: [["In the procession", "200 to 500, by four witnesses"]]
+    doubt: "Beatty saw one o’clock on a station clock shortly before. Bryant says that it was two."
+  - t: 1917-11-08T02:07
+    title: Into the palace
+    view: {center: [30.3152, 59.9393], height: 360, tilt: 55, heading: 335}
+    body:
+      - "Small parties have slipped in by unguarded doors since half past ten. First the cadets disarmed them, then they the cadets. Now a mass of soldiers and Red Guards runs over the dark square and climbs the woodpile. Hardly a shot is fired."
+      - "“We are ready to fight to the last man,” a cadet reports to the ministers. They tell him that they want no blood. Antonov-Ovseenko, a member of the committee, comes in with the crowd and arrests them. Downstairs others stop the looting and search everybody at the door."
+    facts: [["Dead that night", "about ten, thinks the British attaché. Six attackers, says Beatty"], ["Taken", "a sofa cushion, a candle, a coat hanger, but also silver and clocks"]]
+    doubt: "Reed writes that he ran with the crowd. Beatty, who was with him, says that the palace had already given up when they reached the arch. A great storming was first shown in 1920, in a pageant, and in films after it."
+  - t: 1917-11-08T03:06
+    title: To the fortress
+    view: {center: [30.3240, 59.9455], height: 1300, tilt: 55, heading: 20}
+    body:
+      - "The ministers are led away on foot, along the Millionnaya and over the Troitsky Bridge. People in the dark street want to kill them, and shots fall. The sailors bring them to the fortress alive."
+      - "John Reed’s group is still in the palace. Some soldiers take the Americans for thieves. A soldier holds their pass upside down, because he cannot read. In Smolny the congress hears the names of the prisoners and declares that it takes power in Russia."
+    facts: [["The session ends", "about six in the morning"], ["Against the proclamation", "two votes, and 12 did not vote"]]
+  - t: 1917-11-08T10:00
+    title: The morning after
+    view: {center: [30.3215, 59.9372], height: 700, tilt: 55, heading: 300}
+    body:
+      - "Hundreds of thousands of people have slept through it. They get up and go to work, and the shops open. The papers of the right are missing, and sailors burn heaps of one of them in the street. The walls are full of posters for and against."
+      - "In the city hall the other parties have founded a committee to save the country from the Bolsheviks. Civil servants refuse to work for the new rulers. Everybody speaks of Kerensky, who is said to be coming with an army."
+    facts: [["Loot from the palace", "worth 50,000 dollars, says Reed. The city council said 500 million roubles"]]
+  - t: 1917-11-08T19:02
+    title: The women in the barracks
+    view: {center: [30.3300, 59.9660], height: 620, tilt: 55, heading: 330}
+    body:
+      - "The women of the battalion are prisoners in a barracks north of the river. In another one, in the night, they were beaten and insulted. Two of their officers have begged the British embassy for help, and the attaché Alfred Knox has driven to Smolny and demanded that they be freed."
+      - "The commissar here still refuses. An hour later the order arrives. Guards take the women to the Finland Station, and at nine they leave by train for their camp."
+    doubt: "Terrible stories went round. A commission of the city council, which was against the Bolsheviks, found that three women had been raped and that one killed herself. Kira Volakettnova, a dressmaker, told Bryant that a soldier pushed her from a window in a quarrel."
+  - t: 1917-11-08T20:42
+    title: Peace and land, on paper
+    view: {center: [30.3945, 59.9463], height: 520, tilt: 57, heading: 70}
+    body:
+      - "Lenin waits until the cheers end. “We shall now proceed to construct the Socialist order!” He reads out a call to all nations at war to make peace at once. A second decree takes the land from its owners without payment. In the night the congress sets up a government of Bolsheviks alone."
+      - "In Moscow the fight took a week and many lives. The assembly that was to give Russia a constitution was elected in November. The Bolsheviks won about a quarter of its seats, and in January they sent it home after one day. Russia left the war in March 1918, and years of civil war began."
+    facts: [["The assembly", "175 Bolsheviks among 715 members"], ["The new calendar", "from February 1918"]]
+
+notes:
+  - "All days and hours are those of our calendar. In Russia it was 24 to 26 October."
+  - "Each witness stood somewhere. John Reed, Louise Bryant and Albert Rhys Williams were American reporters who wished the Bolsheviks well. Bessie Beatty was milder. Nikolai Sukhanov belonged to Martov’s left-wing Mensheviks and was against the rising and against the ministers. Kerensky defends himself. Alfred Knox and George Buchanan served the British government, which wanted Russia to stay in the war, and Knox’s book shows a dislike of Jews."
+  - "The minister Malyantovich wrote about the hours in the palace. We know his account only from Sukhanov, who mocks it. We read Sukhanov in Russian, and the English of his words is ours. The decrees were read in a collection that reprints the translations of Bunyan and Fisher, not in their own book."
+  - "The hours do not agree. A time with a witness’s name is as that person gave it, and every other is an estimate between them. The ways through the streets are estimates too, except for Kerensky’s drive, the cadets’ march, the truck and the way of the ministers to the fortress."
+  - "The size of the crowds on the map is an estimate. How many people died was never settled. A Bolshevik soldier told Knox of 500 killed and wounded, and Knox did not believe him."
+sources:
+  - {title: "John Reed, Ten Days That Shook the World (1919, Project Gutenberg)", url: "https://www.gutenberg.org/ebooks/3076"}
+  - {title: "Nikolai Sukhanov, Zapiski o revolyutsii, book 7 (1923, in Russian)", url: "http://az.lib.ru/s/suhanow_n_n/text_1922_zapiski_o_revolyutzii.shtml"}
+  - {title: "Bessie Beatty, The Red Heart of Russia (1918)", url: "https://archive.org/details/redheartofrussia00beatrich"}
+  - {title: "Louise Bryant, Six Red Months in Russia (1918)", url: "https://archive.org/details/sixredmonthsinrussia"}
+  - {title: "Albert Rhys Williams, Through the Russian Revolution (1921)", url: "https://archive.org/details/throughrussianre00willuoft"}
+  - {title: "Alfred Knox, With the Russian Army, 1914-1917, vol. 2 (1921)", url: "https://archive.org/details/withrussianarmy02alfr"}
+  - {title: "George Buchanan, My Mission to Russia, vol. 2 (1923)", url: "https://archive.org/details/mymissiontorussi02buch"}
+  - {title: "Alexander Kerensky, The Catastrophe (1927)", url: "https://archive.org/details/in.ernet.dli.2015.188383"}
+  - {title: "Decrees and Documents of the Russian Revolution (Marxists Internet Archive)", url: "https://www.marxists.org/history/ussr/events/revolution/documents/decrees.pdf"}
+  - {title: "October Revolution (Wikipedia)", url: "https://en.wikipedia.org/wiki/October_Revolution"}

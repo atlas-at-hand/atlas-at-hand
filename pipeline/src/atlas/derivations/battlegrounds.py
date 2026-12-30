@@ -234,7 +234,8 @@ def placed(shape: Shape, box: Box, features: list[osm.Feature]) -> BaseGeometry:
         area = sea(coast, box, narrow=0, simpler=0)
     else:
         area = shapely.Polygon(shape.polygon) if shape.polygon else asked(shape, features)
-    return shapely.make_valid(area).union(_rings(shape.plus)).difference(_rings(shape.minus)).intersection(window)
+    # An outline that crosses itself leaves lines and points behind, which are no area.
+    return shapely.make_valid(area).union(_rings(shape.plus)).difference(_rings(shape.minus)).intersection(window).buffer(0)
 
 
 def _coordinates(shape: BaseGeometry, tolerance: float) -> dict:

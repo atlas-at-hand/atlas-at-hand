@@ -66,7 +66,7 @@ In `pipeline/`:
     uv run python -m atlas.derivations.shores check           # and --links for its Wikipedia articles
     uv run atlas derive world-at-war                          # after a new region, whose rivers it hides
     uv run atlas fetch rce-paleogeography-2.1                 # the maps of the Rhine delta
-    uv run atlas derive shores --step today                   # 3 minutes. Reads the regions that are new, or whose box, extracts or names of rivers changed
+    uv run atlas derive shores --step today                   # 3 to 8 minutes. Reads the regions that are new, or whose box, extracts or names of rivers changed
     uv run atlas derive shores --step shores
     uv run atlas derive shores --step roads                   # keeps the old ways and the modern roads of the release off the water of their time
 

@@ -105,7 +105,7 @@ export type Shape =
    * landmark's place, whatever its turn; `landmarks.yaml` gives them as latitude and longitude instead, and placed() in
    * landmarks.py turns them into metres.
    */
-  | { kind: 'fort'; towers: [number, number, number, number][]; wall: number; town?: boolean; cones?: boolean; light?: boolean; square?: boolean }
+  | { kind: 'fort'; towers: [number, number, number, number][]; wall: number; town?: boolean; cones?: boolean; light?: boolean; square?: boolean; /** Of brick instead of stone. */ brick?: boolean }
   | { kind: 'basin'; width: number; depth: number; height: number; dry?: boolean }
   | { kind: 'hanging'; length: number; side: number; width: number; deck: number; height: number; leaning?: boolean; /** Painted red, as in Lisbon. */ red?: boolean; /** Held by straight cables in fans from the towers, without main cables. */ stayed?: boolean; /** Towers of stone with pointed arches, as the Brooklyn Bridge's. */ stone?: boolean }
   | { kind: 'gate'; width: number; depth: number; height: number; tower: number }
@@ -597,7 +597,7 @@ export type Shape =
   /** Giotto's bell tower of marble, with a flat top. */
   | { kind: 'giotto'; side: number; height: number }
   /** An eight-sided chapel `width` across, its walls up to `height`, under a pointed dome of tiles with a lantern up to `top`. `foot` is where it begins, over a church. */
-  | { kind: 'ottagono'; width: number; depth: number; height: number; top: number; foot?: number; stone?: 'plaster' | 'stone' | 'marble' }
+  | { kind: 'ottagono'; width: number; depth: number; height: number; top: number; foot?: number; stone?: 'plaster' | 'stone' | 'marble' | 'brick' }
   /**
    * A church of Florence: a nave between aisles, or without them where it is `open`, with its roof at `height`, a `transept` that wide, a front
    * of marble, stone or plaster or left rough, a bell tower at metres right and ahead of its middle, and an eight-sided dome over the nave.
@@ -1320,6 +1320,26 @@ export type Shape =
   | { kind: 'caselli'; width: number; depth: number; height: number; gap: number }
   /** A row of `count` columns that carry a wall with an arch in the middle. */
   | { kind: 'colonne'; width: number; depth: number; height: number; count: number }
+  /**
+   * Ravenna (ravenna.ts). A basilica of bare brick with a high nave, or `five` naves, an apse, a hall across the front (`narthex` metres deep) and a yard
+   * before it (`atrium`). `tower` stands at metres right and ahead of the middle, round where it has a `diameter`.
+   */
+  | {
+      kind: 'ravennate'; width: number; depth: number; height: number; five?: boolean; narthex?: number; atrium?: number; transept?: number; front?: 'brick' | 'marble' | 'plaster';
+      tower?: { x: number; y: number; diameter?: number; side?: number; height: number };
+    }
+  /** San Vitale: eight sides around eight higher ones, with a hall askew before it between two round towers, one of which carries bells up to `belfry`. */
+  | { kind: 'vitale'; width: number; depth: number; height: number; narthex?: number; belfry?: number }
+  /** The mausoleum of Theoderic: two storeys of ten sides under one block of stone. */
+  | { kind: 'teodorico'; diameter: number; height: number }
+  /** A small church in the shape of a cross, its arms `arm` wide, with a square tower over the middle up to `tower`. */
+  | { kind: 'sacello'; width: number; depth: number; height: number; arm?: number; tower?: number }
+  /** A round bell tower of brick. */
+  | { kind: 'cilindro'; diameter: number; height: number }
+  /** Roman war galleys `length` metres long, so many side by side with their bows to the front. */
+  | { kind: 'liburna'; length: number; count: number; spacing: number }
+  /** A cooling tower of concrete, `diameter` metres wide at its foot. */
+  | { kind: 'refrigerante'; diameter: number; height: number }
   /**
    * Genoa (genoa.ts). The Lanterna: a square shaft `side` wide up to `lower`, a smaller one on it, each under a terrace, and the lamp's house up to
    * `height`. With `merlons` it is the medieval tower with its open fire.

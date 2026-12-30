@@ -721,6 +721,10 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The census of Liguria shares its table of counts with Lazio's and has its own shapes (region 7). Genoa's ground needs the TINITALY tiles `w49045` and `w49050`.
 - The region's own terrain of 5 metres is tagged as open data in its INSPIRE records, but they name no licence, so Genoa does not use it.
 
+### istat-census-2011-emilia-romagna
+
+- The census of Emilia-Romagna shares its table of counts with Lazio's and has its own shapes (region 8). Ravenna's ground needs the TINITALY tiles `w49070` and `w49075`.
+
 ### openstreetmap-nepal-2026
 
 - The whole country from Geofabrik, as it was on 1 January 2026, 0.41 GB. Kathmandu Living Labs, the Humanitarian OpenStreetMap Team and many others drew nearly every house of the valley: 428,620 buildings in the 26 km square, so `derivations/kathmandu/modern.py` leaves out small unnamed outlines farther than 5, 7 and 9.5 km from the middle to keep the folder at 20 MB. Of the 901,438 buildings in the box that is read, 37,202 have `building:levels`, 10,109 a `start_date` and 559 a `height`, so heights come from GHSL for most.
@@ -862,3 +866,8 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The map is a set of vector layers in metres on a grid of its own: x is the easting in UTM zone 35N less 515,471, and y the northing less 4,330,665. `importers/pergamon_map.py` reads them.
 - Its contour lines have no heights, only a layer for the tens, the fives, the even and the odd metres. `derivations/pergamon/relief.py` finds each line's height from the Copernicus model, which lies about 1.6 metres lower than the numbers printed on the map. The lines were drawn from a grid of about 30 metres, so they need smoothing.
 - The repository, its API and the README in the archive say CC BY 4.0. The institute's blog asked readers of an older version to write before publishing it, and that page could not be read on 2026-12-29.
+
+### openstreetmap-bosnia-herzegovina-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026. Around Sarajevo only 92 of 34,142 buildings carry a `start_date`, so the ground of 1914 in `content/battlefields/sarajevo-1914.yaml` shows today's houses and says so.
+- The old bridges are areas with their names, such as the Latin Bridge (w543582059). The governor's residence, the Konak, has no name, and the quay and the streets have the names of today.
