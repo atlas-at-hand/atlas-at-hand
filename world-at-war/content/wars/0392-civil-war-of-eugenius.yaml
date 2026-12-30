@@ -2,20 +2,25 @@ id: civil-war-of-eugenius
 name: Civil war of Eugenius
 start: "392"
 end: "394-09-06"
-tier: C
+tier: B
 summary: The last civil war between east and west before the final division of the Roman Empire. In May 392 the young western emperor Valentinian II was found hanged at Vienne, after quarrelling with his Frankish general Arbogast; Arbogast, who as a barbarian could not take the throne himself, raised the rhetorician Eugenius, a Christian who was friendly to the old pagan aristocracy of Rome. Theodosius I refused to recognise him and made his own son Honorius emperor of the West. In 394 Theodosius marched west with an army that included some 20,000 Goths under Alaric, and on 5–6 September met Arbogast and Eugenius on the river Frigidus (the Vipava, in modern Slovenia). On the first day the Goths suffered heavy losses; on the second a strong wind, the bora, blew dust into the faces of the western army, which broke. Eugenius was captured and beheaded, and Arbogast killed himself. Christian writers saw the battle as a victory over paganism. Theodosius died in January 395, and the empire was divided between his sons.
-countries: [si, it, fr]
+countries: [si, it, fr, tr, bg, rs]
 sides:
   - id: the
     name: Theodosius I
     polities: [roman-empire]
     ink: red
+    moves: Moves of Theodosius
+    success: Success of Theodosius
   - id: eug
     name: Eugenius and Arbogast
     polities: [roman-empire]
     ink: blue
+    moves: Moves of Eugenius and Arbogast
+    success: Success of Eugenius and Arbogast
 notes:
   - The base map shows the Roman Empire as one state. The role of the wind and the religious meaning of the battle come from Christian writers such as Ambrose, Rufinus and Orosius, and the poet Claudian.
+  - The battlefield has not been found. Most historians look for it in the Vipava valley in Slovenia, others on the Isonzo.
 sources:
   - title: Battle of the Frigidus (Wikipedia)
     url: https://en.wikipedia.org/wiki/Battle_of_the_Frigidus
@@ -24,3 +29,79 @@ sources:
   - title: Theodosius I (Britannica)
     url: https://www.britannica.com/biography/Theodosius-I
   - title: "Stephen Williams and Gerard Friell, Theodosius: The Empire at Bay (Batsford, 1994)"
+  - title: Zosimus, New History, book 4 (tertullian.org)
+    url: https://www.tertullian.org/fathers/zosimus04_book4.htm
+  - title: Orosius, Against the Pagans, book 7 (attalus.org)
+    url: https://www.attalus.org/translate/orosius7B.html
+  - title: Socrates, Church History, book 5 (New Advent)
+    url: https://www.newadvent.org/fathers/26015.htm
+steps:
+  - title: A teacher of rhetoric as emperor
+    date: 392–394
+    when: "392"
+    borders: "393"
+    countries: [fr, it]
+    body:
+      - "On 15 May 392 the young emperor Valentinian II was found hanged at Vienne in Gaul. His Frankish general Arbogast, with whom he had quarrelled, said that he had killed himself. Zosimus, Orosius and Socrates say that he was murdered. Arbogast could not become emperor himself, and on 22 August he put forward Eugenius, a teacher of rhetoric who had become a high official at the palace."
+      - "Eugenius sent envoys to Theodosius in Constantinople, who gave them presents and no clear answer. In January 393 Theodosius named his own son Honorius, eight years old, emperor of the West. Eugenius and Arbogast moved into Italy that spring. Eugenius was a Christian, but he gave money for pagan temples in Rome, and Bishop Ambrose left Milan before he came."
+    facts:
+      - [Death of Valentinian II, "15 May 392"]
+      - [Eugenius made emperor, "22 August 392"]
+    markers:
+      - kind: event
+        side: none
+        name: Vienne
+        date: 15 May 392
+        text: Valentinian II was found dead in his residence.
+        lonlat: [4.87, 45.52]
+        lp: l
+      - kind: event
+        side: eug
+        name: Milan
+        date: spring 393
+        text: Eugenius brought his court here, and Bishop Ambrose left the city.
+        lonlat: [9.19, 45.46]
+    arrows:
+      - side: eug
+        label: Eugenius and Arbogast
+        via: [[4.9, 45.55], [5.9, 45.55], [6.9, 45.7], [7.4, 45.7], [8.2, 45.4], [9.1, 45.44]]
+  - title: The battle of the Frigidus
+    date: May–September 394
+    when: "394"
+    borders: "394-09-06"
+    countries: [si, it, rs, bg, tr]
+    commanders: [alaric]
+    body:
+      - "Theodosius left Constantinople in May 394. With his Roman soldiers marched thousands of Goths from the lower Danube, who owed the empire service in return for their land. Alaric led some of them. Arbogast left the passes of the Julian Alps almost open and waited with his whole army on the western side, by the river Frigidus."
+      - "On 5 September Theodosius sent the Goths and his other allies down first. They were beaten with great loss. Orosius gives the number of 10,000 dead Goths and calls their loss a gain. In the night Arbogast’s men closed the mountain paths behind Theodosius, and then those men changed sides. On the second day, the church historians say, a storm blew dust and javelins back into the faces of the western army. It broke. Eugenius was beheaded, and Arbogast killed himself."
+      - "The Goths went home believing that they had been put in front to be used up. Alaric had hoped for a Roman command, and Zosimus says that he was angry to be left with only the foreign troops."
+    facts:
+      - [Battle, "5–6 September 394, victory of Theodosius"]
+      - [Goths with Theodosius, "about 20,000, by later writers"]
+      - [Goths killed, "about 10,000 (Orosius)"]
+    markers:
+      - kind: battle
+        side: the
+        name: Battle of the Frigidus
+        date: 5–6 September 394
+        text: The Goths lost thousands of men on the first day, and the western army broke on the second. The place is approximate.
+        lonlat: [13.93, 45.87]
+        lp: l
+    arrows:
+      - side: the
+        label: Theodosius and the Goths
+        via: [[28.9, 41.03], [26.56, 41.68], [24.75, 42.15], [23.32, 42.7], [21.9, 43.32], [20.5, 44.75], [19.6, 45.0], [18.0, 45.55], [16.4, 46.2], [14.6, 46.05], [14.05, 45.87]]
+      - side: eug
+        label: Arbogast
+        via: [[9.25, 45.45], [11.0, 45.42], [12.3, 45.7], [13.35, 45.8], [13.8, 45.88]]
+outcome:
+  title: One emperor for four months
+  body:
+    - "Theodosius ruled the whole empire once more, but only for four months. He died in Milan on 17 January 395. His son Arcadius, about seventeen, became emperor in the East and Honorius, ten years old, in the West. No one ruled both halves for long again."
+    - "No land changed hands. The dead were never counted, apart from Orosius’s 10,000 Goths. Theodosius pardoned the soldiers of the losing side who asked for it. The Goths had paid most for the victory and got little for it. Early in 395 they rose under Alaric."
+    - "The battle is often told as the last stand of the pagans. The historian Alan Cameron rejects this: the idea comes from the church historian Rufinus, and Eugenius was a Christian himself."
+  facts:
+    - [Result, "Victory of Theodosius; Eugenius and Arbogast died"]
+    - [Land, "None changed hands; the empire was divided again in January 395"]
+    - [Killed, "About 10,000 Goths (Orosius); the rest were not counted"]
+    - [Theodosius died, "17 January 395, in Milan"]

@@ -1,0 +1,420 @@
+# The landmarks of Shanghai, with the recipe each one is drawn from (web/src/city/landmarks.ts and shanghai.ts know the
+# shapes). The keys are explained at the top of content/rome/landmarks.yaml, and those of the Chinese halls, gates and
+# pagodas at the top of content/beijing/landmarks.yaml. Places and outlines of what stands come from OpenStreetMap, and
+# so do the years where no article gives one. Sizes are published ones where the article gives them, else read from the
+# outline and the number of floors. What is gone stands where the articles and the street names put it, and its shape is
+# a plain reconstruction. The halls of temples were rebuilt many times, and they are drawn alike through all their years.
+
+# Longhua, Zhenru and the other old temples
+- {id: longhua-pagoda, name: Longhua Pagoda, osm: w47011877, turn: 160, rank: 1, evidence: standing,
+   shape: {kind: pagoda, diameter: 13, height: 40.4, eaves: 7, style: storeys, tiles: grey}, phases: [[977, now, whole]],
+   built: "977, repaired many times, given back its form of the Song in 1954",
+   text: "Seven storeys of brick with balconies and eaves of wood, built when Shanghai was hardly a village. The temple beside it is said to date from the third century.", wiki: Longhua_Temple}
+- {id: longhua-maitreya, name: Maitreya Hall of Longhua Temple, osm: w206174628, turn: 160, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 24, depth: 13, height: 12, roof: gable, tiles: grey, walls: earth}, phases: [[977, 1860, early], [1880, now, whole]],
+   built: "The temple before 977, its halls of today from the late 19th century", text: "The first hall of Longhua Temple, behind its gate.", wiki: Longhua_Temple}
+- {id: longhua-kings, name: Hall of the Heavenly Kings of Longhua Temple, osm: w70560726, turn: 160, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 23, depth: 17, height: 13, roof: gable, eaves: 2, tiles: grey, walls: earth}, phases: [[977, 1860, early], [1880, now, whole]],
+   built: "The temple before 977, its halls of today from the late 19th century", text: "The second hall of Longhua, with statues of the four kings who guard the quarters of the world.", wiki: Longhua_Temple}
+- {id: longhua-hall, name: Grand Hall of Longhua Temple, osm: w70560729, turn: 160, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 26, depth: 22, height: 17, roof: hip, eaves: 2, tiles: grey, walls: earth, terrace: [1, 1, 3]}, phases: [[977, 1860, early], [1880, now, whole]],
+   built: "The temple before 977, its halls of today from the late 19th century", text: "The main hall of the oldest temple in the city. The army took over the temple more than once, and in 1937 a Japanese camp for civilians stood nearby.", wiki: Longhua_Temple}
+- {id: longhua-sansheng, name: Hall of the Three Sages of Longhua Temple, osm: w70560728, turn: 160, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 26, depth: 20, height: 15, roof: gable, eaves: 2, tiles: grey, walls: earth}, phases: [[977, 1860, early], [1880, now, whole]],
+   built: "The temple before 977, its halls of today from the late 19th century", text: "The hall behind the main one.", wiki: Longhua_Temple}
+- {id: zhenru-hall, name: Main hall of Zhenru Temple, osm: w489505048, turn: 180, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 15, depth: 15, height: 11, roof: gable, tiles: grey, walls: earth, terrace: [0.8, 1, 2]}, phases: [[1320, now, whole]],
+   built: "1320, rebuilt in 1895 after a war, given back its form of the Yuan in 1963 and 1964", text: "A hall of three bays each way, the oldest wooden building in Shanghai. Many of its beams are of 1320, and carpenters wrote the names of the parts on them in ink.", wiki: "Zhenru_Temple_(Shanghai)"}
+- {id: zhenru-pagoda, name: Pagoda of Zhenru Temple, at: [31.25216, 121.39652], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: pagoda, diameter: 13, height: 53, eaves: 9, sides: 4, style: storeys, tiles: grey}, phases: [[1999, now, whole]],
+   built: "1999", text: "A new pagoda behind the old hall.", wiki: "Zhenru_Temple_(Shanghai)"}
+- {id: jingan-hall, name: Main hall of Jing'an Temple, osm: w1246090668, turn: 152, rank: 1, evidence: standing,
+   shape: {kind: dian, width: 32, depth: 26, height: 26, roof: gable, eaves: 2, tiles: yellow, walls: earth, terrace: [3, 1, 4]},
+   phases: [[1216, 1851, early, {kind: dian, width: 22, depth: 16, height: 13, roof: gable, tiles: grey, walls: earth}], [1880, 1972, whole, {kind: dian, width: 24, depth: 18, height: 15, roof: gable, eaves: 2, tiles: grey, walls: earth}], [1991, now, whole]],
+   built: "moved here in 1216, rebuilt in 1880, burned in 1972, built again after 1984, its golden roofs later",
+   text: "The Temple of Peace and Quiet gave its name to the road and the district. It was a plastics factory in the Cultural Revolution and burned in 1972. Its golden roofs now stand among towers of offices.", wiki: "Jing'an_Temple"}
+- {id: jingan-pagoda, name: Pagoda of Jing'an Temple, at: [31.22575, 121.44034], turn: 152, rank: 3, evidence: standing,
+   shape: {kind: pagoda, diameter: 13, height: 63, eaves: 7, sides: 4, style: storeys, tiles: yellow}, phases: [[2010, now, whole]],
+   built: "2010", text: "A square pagoda under golden roofs, added when the temple was rebuilt.", wiki: "Jing'an_Temple"}
+- {id: jade-buddha, name: Main hall of the Jade Buddha Temple, osm: w165791548, turn: 149, rank: 1, evidence: standing,
+   shape: {kind: dian, width: 28, depth: 20, height: 18, roof: hip, eaves: 2, tiles: grey, walls: earth, terrace: [1, 1, 3]}, phases: [[1928, now, whole]],
+   built: "founded in 1882, on this place from 1918 to 1928", text: "Two statues of the Buddha in jade came here from Burma by sea in 1882, one sitting and one lying down. They are in halls of their own beside this one.", wiki: Jade_Buddha_Temple}
+- {id: chenxiang, name: Chenxiang Pavilion, at: [31.22935, 121.48556], turn: 175, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 20, depth: 15, height: 13, roof: gable, eaves: 2, tiles: grey, walls: earth}, phases: [[1600, now, whole]],
+   built: "1600, rebuilt in 1815", text: "Pan Yunduan, who laid out Yu Garden, built this temple for a statue of Guanyin in aloeswood. It has been a nunnery for a long time. Red Guards broke the statue in 1966, and the halls were a factory for a while.", wiki: Chenxiang_Pavilion}
+- {id: qinciyangdian, name: Qinciyang Hall, at: [31.23600, 121.52845], turn: 180, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 24, depth: 16, height: 14, roof: gable, eaves: 2, tiles: grey, walls: red}, phases: [[1770, now, whole]],
+   built: "its age is not known, renamed in the 18th century", text: "A temple of the Taoists. Legend dates it to the third century, and its name of today to the emperor Qianlong.", wiki: "zh:钦赐仰殿"}
+- {id: xiahai, name: Xiahai Temple, at: [31.25750, 121.50237], turn: 135, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 22, depth: 14, height: 13, roof: gable, eaves: 2, tiles: grey, walls: earth}, phases: [[1780, 1937, whole], [1941, now, whole]],
+   built: "18th century, burned in 1937, rebuilt in 1941", text: "Fishermen prayed here to the goddess of the sea. Hongkou has its name from the creek beside it.", wiki: "zh:下海廟"}
+- {id: fazangjiang, name: Fazangjiang Temple, osm: w508909419, turn: 155, rank: 4, evidence: standing,
+   shape: {kind: facade, height: 15, colour: grey, roof: gable}, phases: [[1924, now, whole]],
+   built: "1924", text: "A temple in the French concession, built in the mixed style of its time.", wiki: "zh:法藏讲寺"}
+- {id: yuan-sluice, name: Museum of the Yuan water gate, osm: w496387563, turn: 180, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 9, wall: concrete, roof: flat}, phases: [[2012, now, whole]],
+   built: "a sluice of about 1320, found in 2002, the museum opened in 2012", text: "Builders found a stone sluice of the Yuan here, seven metres and more below the street. It kept the silt of the tide out of a branch of the Wusong.", wiki: "zh:志丹苑元代水闸遗址"}
+
+# The town and its wall
+- {id: great-east-gate, name: Great East Gate, at: [31.22460, 121.49412], turn: 78, rank: 2, evidence: inferred,
+   shape: &gate {kind: gatehouse, width: 24, depth: 16, base: 8, height: 17, hall: [16, 9], tiles: grey, walls: grey, arches: 1}, phases: [[1553, 1912, whole]],
+   built: "1553", text: "One of the six gates of the wall, also called Chaozong Gate. The road through it led from the county office to the quays.", wiki: Old_City_of_Shanghai}
+- {id: small-east-gate, name: Small East Gate, at: [31.22775, 121.49262], turn: 75, rank: 3, evidence: inferred, shape: *gate, phases: [[1553, 1912, whole]],
+   built: "1553", text: "Baodai Gate, where the creek Fangbang came in through a water gate beside it.", wiki: Old_City_of_Shanghai}
+- {id: great-south-gate, name: Great South Gate, at: [31.21707, 121.48930], turn: 180, rank: 3, evidence: inferred, shape: *gate, phases: [[1553, 1912, whole]],
+   built: "1553", text: "Kualong Gate, the Gate of the Crossing Dragon.", wiki: Old_City_of_Shanghai}
+- {id: small-south-gate, name: Small South Gate, at: [31.21772, 121.49292], turn: 145, rank: 4, evidence: inferred, shape: *gate, phases: [[1553, 1912, whole]],
+   built: "1553", text: "Chaoyang Gate, on the way to the quays at Dongjiadu.", wiki: Old_City_of_Shanghai}
+- {id: old-west-gate, name: Old West Gate, at: [31.22185, 121.48032], turn: 235, rank: 3, evidence: inferred, shape: *gate, phases: [[1553, 1912, whole]],
+   built: "1553", text: "Yifeng Gate, on the road to Xujiahui. The quarter here is still called Laoximen, the Old West Gate.", wiki: Old_City_of_Shanghai}
+- {id: old-north-gate, name: Old North Gate, at: [31.23098, 121.48330], turn: 345, rank: 3, evidence: inferred, shape: *gate, phases: [[1553, 1912, whole]],
+   built: "1553", text: "Yanhai Gate, the only one in the north until the 1860s. The French concession began outside it, and French guns broke the wall nearby in January 1855.", wiki: Old_City_of_Shanghai}
+- {id: new-north-gate, name: New North Gate, at: [31.23144, 121.48690], turn: 0, rank: 4, evidence: inferred, shape: *gate, phases: [[1866, 1912, whole]],
+   built: "1866", text: "A seventh gate towards the French concession, called Zhangchuan. Some accounts date it to 1860.", wiki: Old_City_of_Shanghai}
+- {id: dajing, name: Dajing Pavilion, at: [31.22675, 121.47855], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 15, depth: 10, height: 18, roof: gable, eaves: 2, storeys: 2, tiles: grey, walls: grey}, phases: [[1557, now, whole]],
+   built: "an arrow tower of 1557, later a temple of Guandi", text: "The only piece of the wall still in place, with a temple on it. Arrow towers were added to the wall four years after it was built, against the pirates who had plundered the town in 1553.", wiki: Old_City_of_Shanghai}
+- {id: county-office, name: County office, at: [31.22330, 121.48960], turn: 180, rank: 2, evidence: inferred,
+   shape: {kind: dian, width: 24, depth: 13, height: 10, roof: gable, tiles: grey, walls: grey}, phases: [[1292, 1853, whole], [1856, 1914, whole]],
+   built: "the seat of the county from 1292", text: "The magistrate judged and gathered the taxes here. The Small Swords stormed it on 7 September 1853 and killed him.", wiki: Old_City_of_Shanghai, also: [Small_Swords_Society]}
+- {id: city-god, name: Temple of the City God, osm: w428202597, turn: 170, rank: 1, evidence: standing,
+   shape: {kind: dian, width: 16, depth: 17, height: 13, roof: gable, eaves: 2, tiles: grey, walls: red}, phases: [[1403, 1922, whole], [1926, now, whole]],
+   built: "made the temple of the city god in 1403, this hall of 1926", text: "The gods of the city keep it safe here, above all Qin Yubo, whom the first Ming emperor named to the post. The hall burned in 1922 and was rebuilt in concrete. In the Cultural Revolution it was a shop.", wiki: "City_God_Temple_of_Shanghai"}
+- {id: sansui, name: Sansui Hall of Yu Garden, osm: w428179901, turn: 165, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 17, depth: 13, height: 9, roof: gable, tiles: black, walls: earth}, phases: [[1760, now, whole]],
+   built: "1760", text: "The large hall by the entrance of Yu Garden. Merchants of grain and beans met here.", wiki: Yu_Garden}
+- {id: dianchun, name: Dianchun Hall of Yu Garden, osm: w428179914, turn: 172, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 19, depth: 13, height: 9, roof: gable, tiles: black, walls: earth}, phases: [[1820, now, whole]],
+   built: "about 1820", text: "The hall of the sugar and dried fruit merchants from Fujian. The Small Swords led their rising from it between 1853 and 1855.", wiki: Yu_Garden, also: [Small_Swords_Society]}
+- {id: yu-rockery, name: Great Rockery of Yu Garden, at: [31.22975, 121.48722], turn: 180, rank: 2, evidence: standing,
+   shape: {kind: rock, width: 28, depth: 16, height: 12}, phases: [[1577, now, whole]],
+   built: "1577", text: "A hill of yellow stone in the garden that Pan Yunduan, an official, laid out from 1559 to 1577 for his parents. It opened to the public in 1961.", wiki: Yu_Garden}
+- {id: huxinting, name: Huxinting Tea House, osm: w228035340, turn: 169, rank: 1, evidence: standing,
+   shape: {kind: dian, width: 14, depth: 8, height: 11, roof: hip, eaves: 2, storeys: 2, tiles: black, walls: red}, phases: [[1784, now, whole]],
+   built: "1784 as a pavilion of the garden, a tea house since 1855", text: "A tea house in the middle of a pond, reached by a bridge of nine turns, because evil spirits were thought to go only straight. The British army used it as its base for some days in 1842.", wiki: Yu_Garden}
+- {id: confucian-hall, name: Hall of the Confucian Temple, at: [31.22025, 121.48330], turn: 154, rank: 2, evidence: standing,
+   shape: {kind: dian, width: 22, depth: 16, height: 14, roof: hip, eaves: 2, tiles: grey, walls: red, terrace: [1, 1, 3]}, phases: [[1855, now, whole]],
+   built: "the temple founded in 1294, on this place since 1855", text: "The county school prayed to Confucius here. Its older temple in the east of the town was destroyed in the rising of the Small Swords. A public library stood in its grounds from 1932.", wiki: "zh:上海文庙"}
+- {id: kuixing, name: Kuixing Pavilion, at: [31.21955, 121.48375], turn: 154, rank: 4, evidence: standing,
+   shape: {kind: pagoda, diameter: 9, height: 20, eaves: 3, sides: 6, style: storeys, tiles: black}, phases: [[1855, now, whole]],
+   built: "1855", text: "A tower of three storeys for the star that helps with examinations.", wiki: "zh:上海文庙"}
+- {id: merchants-guild, name: Guildhall of the junk merchants, osm: w419825799, turn: 203, rank: 3, evidence: standing,
+   shape: {kind: dian, width: 26, depth: 18, height: 12, roof: gable, eaves: 2, tiles: grey, walls: grey}, phases: [[1715, now, whole]],
+   built: "1715", text: "Owners of sand junks, the flat ships of the northern trade, met here beside the quays. It had a stage for plays.", wiki: "zh:商船会馆"}
+- {id: dongjiadu, name: St Francis Xavier Church, at: [31.21679, 121.50010], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: baroque, width: 31, depth: 54, height: 18, towers: 0}, phases: [[1853, now, whole]],
+   built: "1847 to 1853", text: "The first cathedral of the Catholics in Shanghai, modelled on a church of the Jesuits in Rome. It was a warehouse in the Cultural Revolution.", wiki: "St._Francis_Xavier_Church_(Shanghai)"}
+- {id: fuyou-mosque, name: Fuyou Road Mosque, osm: w1343630535, turn: 173, rank: 4, evidence: standing,
+   shape: {kind: dian, width: 20, depth: 11, height: 9, roof: gable, tiles: grey, walls: earth}, phases: [[1870, now, whole]],
+   built: "1870", text: "The oldest mosque in the town, built by Muslims from Nanjing.", wiki: "zh:福佑路清真寺"}
+- {id: xiaotaoyuan, name: Xiaotaoyuan Mosque, osm: w494394246, turn: 71, rank: 3, evidence: standing,
+   shape: {kind: outline, height: 12, wall: plaster, roof: flat, domes: [{at: [0, 0], diameter: 7, top: 19, surface: lead}]}, phases: [[1927, now, whole]],
+   built: "founded in 1917, this building of 1925 to 1927", text: "The Mosque of the Little Peach Garden. Pilgrims from all over China waited here for a ship to Mecca.", wiki: Xiaotaoyuan_Mosque}
+
+# The Bund, from south to north
+- {id: signal-tower, name: Gutzlaff Signal Tower, at: [31.23516, 121.48778], turn: 55, rank: 2, evidence: standing,
+   shape: {kind: spire, diameter: 6, height: 50, cap: none, stone: banded, storey: 6}, phases: [[1884, 1907, whole, {kind: mast, diameter: 1.2, height: 33}], [1908, now, whole]],
+   built: "a mast of 1884, the tower of 1907", text: "The Jesuits of Xujiahui sent their weather reports here, and flags and a ball of time told them to the ships. In 1993 the tower was moved 22 metres when the riverside road was widened.", wiki: Gutzlaff_Signal_Tower}
+- {id: bund-1, name: Asia Building, osm: w178410323, turn: 73, rank: 3, evidence: standing, shape: {kind: facade, height: 30, colour: sand, storey: 4.2, roof: flat}, phases: [[1916, now, whole]],
+   built: "1916", text: "No. 1 the Bund, first the McBain Building, then the offices of Shell and the Asiatic Petroleum Company.", wiki: The_Bund}
+- {id: shanghai-club, name: Shanghai Club, osm: w178410325, turn: 73, rank: 2, evidence: standing, shape: {kind: facade, height: 23, colour: white, storey: 4.2, roof: flat, domes: [{at: [31.23592, 121.48690], diameter: 6, top: 30, surface: green}, {at: [31.23570, 121.48698], diameter: 6, top: 30, surface: green}]},
+   phases: [[1864, 1909, whole, {kind: facade, width: 36, depth: 40, height: 15, colour: brick, roof: iron}], [1911, now, whole]],
+   built: "a house of 1864, this one of 1911", text: "The club of the British, with a bar 34 metres long that was called the longest in the world. Where a man stood at it showed his rank. Women and Chinese stayed outside.", wiki: Shanghai_Club_Building}
+- {id: bund-3, name: Union Building, osm: w178408816, turn: 73, rank: 3, evidence: standing, shape: {kind: facade, height: 28, colour: sand, storey: 4, roof: flat, domes: [{at: [31.23625, 121.48657], diameter: 6, top: 40, surface: green}]}, phases: [[1916, now, whole]],
+   built: "1916; OpenStreetMap has 1922", text: "No. 3 the Bund, built for insurance companies on a frame of steel, one of the first in the city.", wiki: The_Bund}
+- {id: bund-5, name: Nissin Building, osm: w178408821, turn: 73, rank: 4, evidence: standing, shape: {kind: facade, height: 29, colour: grey, storey: 4.1, roof: flat}, phases: [[1925, now, whole]],
+   built: "1925", text: "No. 5 the Bund, the office of a Japanese shipping company whose steamers ran up the Yangtze.", wiki: The_Bund}
+- {id: bund-6, name: Imperial Bank of China, osm: w178408827, turn: 73, rank: 3, evidence: standing, shape: {kind: facade, height: 20, colour: white, storey: 4.5, roof: {kind: hipped, pitch: 45, colour: slate}}, phases: [[1897, now, whole]],
+   built: "1897", text: "The seat of the first modern bank owned by Chinese, in the Gothic taste of the English.", wiki: The_Bund}
+- {id: bund-7, name: Great Northern Telegraph Building, osm: w178408810, turn: 73, rank: 4, evidence: standing, shape: {kind: facade, height: 19, colour: white, storey: 4.5, roof: {kind: hipped, pitch: 45, colour: slate}}, phases: [[1908, now, whole]],
+   built: "1908", text: "The Danish company that laid the telegraph cable to Shanghai. The first telephone switchboard of the city worked on this ground in 1882.", wiki: The_Bund}
+- {id: bund-9, name: China Merchants Steam Navigation Company, osm: w178408820, turn: 73, rank: 4, evidence: standing, shape: {kind: facade, height: 16, colour: brick, storey: 4.8, roof: iron}, phases: [[1901, now, whole]],
+   built: "1901", text: "The office of the first shipping line owned by Chinese. The company was founded in 1872.", wiki: The_Bund}
+- {id: hsbc, name: HSBC Building, osm: r2380996, turn: 79, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 25, colour: sand, storey: 5, roof: flat, domes: [{at: [31.23800, 121.48556], diameter: 20, top: 52, surface: lead}], portico: {at: [31.23806, 121.48579], width: 26, columns: 6, turn: 79}}, phases: [[1923, now, whole]],
+   built: "1921 to 1923, by Palmer and Turner", text: "The bank called it the most luxurious building between the Suez Canal and the Bering Strait. The city government worked here from 1955 to 1995. An architect had the mosaics of the dome painted over in 1956 to save them, and they came to light again in 1997.", wiki: "HSBC_Building,_the_Bund"}
+- {id: customs, name: Customs House, osm: w178407318, turn: 83, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 35, storey: 4.4, wall: travertine, roof: flat, towers: [{at: [3, 0], side: 13, height: 79, flat: true}, {at: [3, 0], side: 8, height: 90, flat: true}]},
+   phases: [[1857, 1890, early, {kind: gatehouse, width: 30, depth: 12, base: 5, height: 13, hall: [22, 9], tiles: grey, walls: earth, style: open}],
+            [1891, 1925, whole, {kind: steeple, width: 36, depth: 16, height: 13, side: 8, top: 33, tip: saddle, brick: true}], [1927, now, whole]],
+   built: "a yamen of 1857, a red building with a clock tower of 1891, this one finished on 19 December 1927", text: "The customs of China were run from here by foreigners until 1949, first of all by Robert Hart. The clock was made in England after that of Westminster. In the Cultural Revolution it played The East Is Red.", wiki: "Custom_House,_Shanghai"}
+- {id: bund-14, name: Bank of Communications, osm: w178405872, turn: 77, rank: 4, evidence: standing, shape: {kind: facade, height: 30, colour: white, storey: 4.3, roof: flat}, phases: [[1948, now, whole]],
+   built: "1948", text: "No. 14, the last building raised on the Bund before the People's Republic. Trade unions use it now.", wiki: The_Bund}
+- {id: bund-15, name: Russo-Chinese Bank, osm: w178405875, turn: 76, rank: 4, evidence: standing, shape: {kind: facade, height: 19, colour: white, storey: 5.5, roof: flat}, phases: [[1903, now, whole]],
+   built: "1903", text: "No. 15. Its bank paid for the railway across Manchuria.", wiki: The_Bund}
+- {id: bund-16, name: Bank of Taiwan, osm: w1196704496, turn: 74, rank: 4, evidence: standing, shape: {kind: facade, height: 20, colour: white, storey: 5, roof: flat}, phases: [[1924, now, whole]],
+   built: "1924", text: "No. 16, the bank of the Japanese colony on Taiwan.", wiki: The_Bund}
+- {id: bund-17, name: North China Daily News Building, osm: w1196704497, turn: 73, rank: 3, evidence: standing, shape: {kind: facade, height: 38, colour: grey, storey: 4, roof: flat, domes: [{at: [31.24017, 121.48533], diameter: 4.5, top: 46, surface: green}, {at: [31.24006, 121.48537], diameter: 4.5, top: 46, surface: green}]}, phases: [[1924, now, whole]],
+   built: "1924", text: "The home of the main English newspaper of the China coast, which appeared until 1951.", wiki: The_Bund, also: [North_China_Daily_News]}
+- {id: bund-18, name: Chartered Bank Building, osm: w1196704498, turn: 74, rank: 4, evidence: standing, shape: {kind: facade, height: 26, colour: sand, storey: 5, roof: flat}, phases: [[1923, now, whole]],
+   built: "1923", text: "No. 18, the Shanghai seat of a bank that is now Standard Chartered.", wiki: The_Bund}
+- {id: palace-hotel, name: Palace Hotel, osm: w177998982, turn: 78, rank: 2, evidence: standing, shape: {kind: facade, height: 27, colour: brick, storey: 4.4, roof: {kind: hipped, pitch: 35, colour: slate}}, phases: [[1908, now, whole]],
+   built: "1908", text: "A hotel of red and white brick with the first lifts in the city. Sun Yat-sen stayed here in 1911. It became the south building of the Peace Hotel in 1965.", wiki: Peace_Hotel}
+- {id: sassoon-house, name: Sassoon House, osm: r2376366, turn: 96, rank: 1, evidence: standing,
+   shape: {kind: outline, height: 46, storey: 4.2, wall: travertine, roof: flat, towers: [{at: [14, -1], side: 17, height: 67, flat: true}], domes: []},
+   phases: [[1929, now, whole]], built: "1926 to 1929, by Palmer and Turner", text: "Victor Sassoon, whose family had made its fortune in opium and cotton, built offices, shops and the Cathay Hotel under one green pyramid, 77 metres high. It has been the Peace Hotel since 1956.", wiki: Peace_Hotel}
+- {id: bank-of-china, name: Bank of China Building, osm: w177995050, turn: 97, rank: 2, evidence: standing,
+   shape: {kind: setback, width: 28, depth: 20, height: 70, tiers: [[28, 20, 58], [20, 16, 66]], crown: none, face: granite}, phases: [[1937, now, whole]],
+   built: "1937", text: "The only tall building on the old Bund built for a Chinese owner, with a blue roof. The story goes that Sassoon would not let it rise above his own house.", wiki: The_Bund}
+- {id: bund-24, name: Yokohama Specie Bank, osm: w177993356, turn: 98, rank: 4, evidence: standing, shape: {kind: facade, height: 30, colour: sand, storey: 4.5, roof: flat}, phases: [[1924, now, whole]],
+   built: "1924", text: "No. 24, the seat of a Japanese bank until 1945.", wiki: The_Bund}
+- {id: bund-26, name: Yangtze Insurance Building, osm: w177931019, turn: 97, rank: 4, evidence: standing, shape: {kind: facade, height: 29, colour: grey, storey: 4.2, roof: flat}, phases: [[1918, now, whole]],
+   built: "1918", text: "No. 26. It insured ships and their loads.", wiki: The_Bund}
+- {id: bund-27, name: Jardine Matheson Building, osm: w177930855, turn: 97, rank: 2, evidence: standing, shape: {kind: facade, height: 31, colour: grey, storey: 4.6, roof: flat},
+   phases: [[1851, 1920, whole, {kind: block, width: 30, depth: 26, height: 11, style: arches, roof: hip}], [1922, now, whole]],
+   built: "a house of about 1851, this one of 1922", text: "The house of the largest British trading company in China, which grew rich on opium and tea. It took the first plot on the Bund.", wiki: The_Bund, also: ["Jardines_(company)"]}
+- {id: bund-28, name: Glen Line Building, osm: w177930858, turn: 91, rank: 4, evidence: standing, shape: {kind: facade, height: 31, colour: sand, storey: 4.2, roof: flat}, phases: [[1922, now, whole]],
+   built: "1922", text: "Offices of a British shipping line.", wiki: The_Bund}
+- {id: bund-29, name: Bank of Indochina, osm: w177930859, turn: 91, rank: 4, evidence: standing, shape: {kind: facade, height: 21, colour: white, storey: 6, roof: flat}, phases: [[1914, now, whole]],
+   built: "1914", text: "No. 29, the bank of the French colonies.", wiki: The_Bund}
+- {id: british-consulate, name: British Consulate, at: [31.24420, 121.48470], turn: 90, rank: 1, evidence: standing,
+   shape: {kind: block, width: 48, depth: 26, height: 14, style: arches, roof: hip}, phases: [[1849, 1870, whole, {kind: block, width: 34, depth: 20, height: 10, style: arches, roof: hip}], [1873, now, whole]],
+   built: "on this ground since 1849, the house of 1873", text: "The oldest house on the Bund, with verandas and a lawn. Until 1943 British subjects in China answered to their own courts, and the main one was here.", wiki: The_Bund}
+- {id: heroes, name: Monument to the People's Heroes, at: [31.24428, 121.48696], turn: 66, rank: 2, evidence: standing,
+   shape: {kind: obelisk, height: 60, base: true}, phases: [[1993, now, whole]],
+   built: "1993", text: "Three blades of granite, 60 metres high, for those who died in the struggles since the Opium War. They stand at the end of the old Public Garden, which kept Chinese out until 1928.", wiki: "Shanghai_People's_Heroes_Memorial_Tower"}
+- {id: waibaidu, name: Waibaidu Bridge, at: [31.24531, 121.48574], turn: 16, rank: 1, evidence: standing, base: low, earlier: [Garden Bridge, 1945],
+   shape: {kind: trussed, length: 105, spans: 2, width: 18, deck: 5, height: 9}, phases: [[1856, 1871, early, {kind: trussed, length: 105, spans: 7, width: 7, deck: 5, height: 1.2}], [1876, 1906, early, {kind: trussed, length: 105, spans: 9, width: 12, deck: 5, height: 1.2}], [1908, now, whole]],
+   built: "wooden bridges of 1856 and 1876, this one opened on 20 January 1908", text: "The first steel bridge of its kind in China. Wills' Bridge of 1856 took a toll from Chinese, and the city bought it out after protests. From 1937 Japanese sentries stood on it, and Chinese had to bow to them.", wiki: Waibaidu_Bridge}
+
+# North of Suzhou Creek
+- {id: broadway-mansions, name: Broadway Mansions, osm: w488961017, turn: 191, rank: 1, evidence: standing,
+   shape: {kind: vysotka, width: 34, depth: 28, height: 70, top: 78, wings: [70, 26, 48], colour: brick}, phases: [[1934, now, whole]],
+   built: "1930 to 1934, by Palmer and Turner", text: "Flats of brown brick, 19 storeys high, that step down on both sides. Japanese officers ran the opium trade and questioned prisoners here in the war, and foreign reporters lived on its top floors after it.", wiki: Broadway_Mansions}
+- {id: astor-house, name: Astor House Hotel, osm: w293504494, turn: 190, rank: 2, evidence: standing, shape: {kind: facade, height: 24, colour: white, storey: 4.4, roof: iron},
+   phases: [[1858, 1908, whole, {kind: block, width: 50, depth: 40, height: 11, style: arches, roof: hip}], [1911, now, whole]],
+   built: "here since 1858, this building of 1910", text: "The first grand hotel of the city. It lit electric lamps in 1882 and showed the first films in Shanghai in 1897. Since 2018 it is a museum of the stock market.", wiki: "Astor_House_Hotel_(Shanghai)"}
+- {id: russian-consulate, name: Russian Consulate, osm: w24476069, turn: 185, rank: 3, evidence: standing, shape: {kind: facade, height: 17, colour: grey, storey: 4.3, roof: red}, phases: [[1917, now, whole]],
+   built: "1917", text: "The house of the Russian consul by the Garden Bridge. It has been closed and opened again with each turn in the friendship of the two states.", wiki: The_Bund}
+- {id: post-office, name: General Post Office, osm: w11629370, turn: 152, rank: 1, evidence: standing,
+   shape: {kind: facade, height: 23, colour: sand, storey: 5, roof: flat, spires: [{at: [31.24612, 121.48069], side: 12, height: 38, top: 51, skin: green}]}, phases: [[1924, now, whole]],
+   built: "1922 to 1924, by Stewardson and Spence", text: "The main post office, with columns along two streets and a clock tower on the corner. The Postal Museum is in it.", wiki: "General_Post_Office_Building,_Shanghai"}
+- {id: embankment, name: Embankment Building, at: [31.24555, 121.47960], turn: 165, rank: 2, evidence: standing, shape: {kind: block, width: 130, depth: 30, height: 32, style: concrete},
+   phases: [[1935, now, whole]], built: "1931 to 1935", text: "Sassoon's long block of flats, bent like an S for his name. Its shape is drawn straight here.", wiki: "zh:河滨大楼"}
+- {id: capitol, name: Capitol Building, osm: w293504471, turn: 353, rank: 4, evidence: standing, shape: {kind: facade, height: 32, colour: grey, storey: 4.2, roof: flat}, phases: [[1928, now, whole]],
+   built: "1925 to 1928", text: "Offices, flats and a cinema by the creek.", wiki: "zh:光陆大楼"}
+- {id: christian-lit, name: Christian Literature Society, osm: w494084421, turn: 265, rank: 4, evidence: standing, shape: {kind: facade, height: 34, colour: brick, storey: 4, roof: flat}, phases: [[1932, now, whole]],
+   built: "1930 to 1932, by László Hudec", text: "A tower of dark brick for a publisher of the missions, back to back with the True Light Building of the Baptists.", wiki: "zh:真光广学大楼"}
+- {id: true-light, name: True Light Building, osm: w446934740, turn: 85, rank: 4, evidence: standing, shape: {kind: facade, height: 36, colour: brick, storey: 4, roof: flat}, phases: [[1932, now, whole]],
+   built: "1930 to 1932, by László Hudec", text: "Offices of the Baptists, with ribs of brick that point upwards.", wiki: "zh:真光广学大楼"}
+- {id: union-church, name: Union Church, at: [31.24502, 121.48408], turn: 22, rank: 4, evidence: standing, shape: {kind: steeple, width: 14, depth: 28, height: 12, side: 5, top: 33, tip: spire, brick: true}, phases: [[1886, 2007, whole], [2010, now, whole]],
+   built: "1886, rebuilt after a fire in 2007", text: "The church of the Protestants who were not Anglicans, beside the creek.", wiki: "zh:新天安堂"}
+- {id: slaughterhouse, name: Municipal slaughterhouse, osm: w131469476, turn: 270, rank: 2, evidence: standing, shape: {kind: facade, height: 20, colour: grey, storey: 5, roof: flat}, phases: [[1933, now, whole]],
+   built: "1933", text: "Cattle walked up ramps of concrete to the upper floors of this slaughterhouse, the largest of the city. It is now full of shops and stages.", wiki: 1933_Old_Millfun}
+- {id: ohel-moshe, name: Ohel Moshe Synagogue, at: [31.25610, 121.50470], turn: 220, rank: 2, evidence: standing, shape: {kind: block, width: 14, depth: 22, height: 13, style: brick, roof: hip}, phases: [[1927, now, whole]],
+   built: "a house turned into a synagogue in 1927", text: "The synagogue of the Russian Jews. From 1943 it was in the middle of the area where the Japanese made about 20,000 stateless refugees live. It is the Shanghai Jewish Refugees Museum now, with the names of 13,732 of them on a wall.", wiki: Shanghai_Jewish_Refugees_Museum, also: [Shanghai_Ghetto]}
+- {id: ward-road-gaol, name: Ward Road Gaol, at: [31.25840, 121.51000], turn: 220, rank: 2, evidence: standing, shape: {kind: palace, width: 150, depth: 170, height: 20, courts: 4, wing: 13, storey: 3.4, colour: brick, roof: flat},
+   phases: [[1903, 1934, whole, {kind: palace, width: 100, depth: 80, height: 13, courts: 2, wing: 12, storey: 3.4, colour: brick, roof: flat}], [1935, now, whole]],
+   built: "1901 to 1903, rebuilt until 1935", text: "The prison of the Settlement, once called the largest in the world, and known as Tilanqiao. In 1934 it held 6,000 prisoners in 2,925 cells, and many fell ill with tuberculosis. It moved out of the city in 2024. The plan here is simplified.", wiki: Tilanqiao_Prison}
+- {id: waterworks, name: Yangshupu Waterworks, at: [31.25200, 121.52010], turn: 350, rank: 2, evidence: standing, shape: {kind: sheds, width: 120, depth: 46, height: 12, count: 5}, phases: [[1883, now, whole]],
+   built: "1881 to 1883", text: "It gave the settlements clean water from August 1883, when Li Hongzhang came to open it. Its brick halls have battlements like an English castle. It still works.", wiki: "zh:杨树浦水厂"}
+- {id: yangshupu-power, name: Yangshupu Power Station, at: [31.25870, 121.54450], turn: 215, rank: 2, evidence: standing, shape: {kind: power, width: 150, depth: 60, height: 30, top: 105, chimneys: [[-45, 0], [0, 0], [45, 0]]},
+   phases: [[1913, 1940, whole, {kind: power, width: 110, depth: 50, height: 24, top: 60, chimneys: [[-30, 0], [0, 0], [30, 0]]}], [1941, 2010, whole]],
+   built: "1911 to 1913, enlarged many times, closed in 2010", text: "It was once the largest power station in the Far East and ran the mills around it. Its tall chimneys were a mark for ships.", wiki: "zh:杨树浦发电厂"}
+- {id: hongkou-stadium, name: Hongkou Football Stadium, at: [31.27331, 121.47631], turn: 90, rank: 3, evidence: standing, shape: {kind: stadium, length: 215, width: 190, height: 34, field: [105, 68], roof: true}, phases: [[1999, now, whole]],
+   built: "1999", text: "The first stadium in China built only for football, on the edge of the old Hongkou Park.", wiki: Hongkou_Football_Stadium}
+- {id: luxun-museum, name: Lu Xun Museum, osm: w404710124, turn: 188, rank: 3, evidence: standing, shape: {kind: facade, height: 11, colour: white, roof: {kind: gable, pitch: 28, colour: slate}}, phases: [[1956, now, whole]],
+   built: "1956, rebuilt in 1999", text: "The writer Lu Xun lived in Hongkou for the last nine years of his life, until 1936. His tomb is in this park.", wiki: Lu_Xun_Park}
+- {id: naval-hq, name: Headquarters of the Japanese landing force, osm: w1080935708, turn: 292, rank: 3, evidence: standing, shape: {kind: outline, height: 18, storey: 4, wall: concrete, roof: flat}, phases: [[1933, now, whole]],
+   built: "1933, after the fighting of 1932", text: "The barracks of the Japanese marines, a fortress of concrete at the end of North Sichuan Road. Fighting began close to it in January 1932 and in August 1937.", wiki: Battle_of_Shanghai}
+- {id: north-station, name: North Station, at: [31.25130, 121.47490], turn: 180, rank: 1, evidence: inferred, shape: {kind: facade, width: 58, depth: 24, height: 19, colour: brick, storey: 4.6, roof: flat},
+   phases: [[1909, 1932, whole], [1932, 1933, ruin], [1933, 1937, whole], [1937, 1938, ruin], [1938, 1987, whole, {kind: block, width: 58, depth: 20, height: 9, style: brick}]],
+   built: "1908 and 1909, destroyed in 1932, repaired, bombed in 1937", text: "The main station of Shanghai until 1987, for the trains to Nanjing and Hangzhou. Trenches and barbed wire ran around it in both battles. A smaller copy of the building of 1909 is a railway museum today.", wiki: "Shanghai_North_railway_station"}
+- {id: commercial-press, name: Commercial Press, at: [31.25950, 121.47265], turn: 90, rank: 1, evidence: inferred, shape: {kind: sheds, width: 170, depth: 90, height: 14, count: 5}, phases: [[1907, 1932, whole], [1932, 1936, ruin, {kind: hall, width: 150, depth: 60, height: 14}]],
+   built: "on Baoshan Road from about 1907", text: "The largest publisher in China, whose books taught a generation to read. Japanese planes bombed it on 29 January 1932, and four fifths of what it owned was lost.", wiki: Commercial_Press}
+- {id: oriental-library, name: Oriental Library, at: [31.25990, 121.47415], turn: 90, rank: 2, evidence: inferred, shape: {kind: block, width: 40, depth: 24, height: 21, style: concrete}, phases: [[1925, 1932, whole], [1932, 1936, ruin, {kind: hall, width: 40, depth: 24, height: 21}]],
+   built: "1925", text: "The library of the Commercial Press, open to all, with more than half a million books. It burned in early February 1932, and scraps of its pages came down over the city.", wiki: Commercial_Press}
+- {id: sihang, name: Sihang Warehouse, at: [31.24227, 121.46645], turn: 257, rank: 1, evidence: standing, shape: {kind: block, width: 64, depth: 54, height: 25, style: concrete}, phases: [[1932, now, whole]],
+   built: "1932", text: "The joint warehouse of four banks. From 27 to 31 October 1937 about 414 soldiers held it against the Japanese while the crowds in the Settlement watched from across the creek. The shell holes in its west wall were laid open again in 2015.", wiki: Defense_of_Sihang_Warehouse}
+- {id: boc-warehouse, name: Bank of China warehouse, osm: w495675825, turn: 190, rank: 4, evidence: standing, shape: {kind: outline, height: 28, storey: 4, wall: brick, roof: flat}, phases: [[1935, now, whole]],
+   built: "1935", text: "One of the many godowns along the creek, where boats from the country unloaded.", wiki: Suzhou_Creek}
+- {id: fuxin, name: Fuxin flour mill, osm: w495666213, turn: 198, rank: 3, evidence: standing, shape: {kind: outline, height: 15, storey: 4.5, wall: brick, roof: tiles}, phases: [[1912, now, whole]],
+   built: "founded in 1912, milling since 1914", text: "The first flour mill in Shanghai of the brothers Rong from Wuxi. By 1921 the company had eight.", wiki: "zh:福新面粉厂"}
+- {id: railway-station, name: Shanghai Railway Station, osm: w97546596, turn: 205, rank: 2, evidence: standing, shape: {kind: outline, height: 18, storey: 6, wall: glass, roof: flat}, phases: [[1987, now, whole]],
+   built: "opened on 28 December 1987", text: "The station that took over from the North Station. Millions have come to work in the city through it.", wiki: Shanghai_railway_station}
+
+# Between Suzhou Creek and the old city
+- {id: holy-trinity, name: Holy Trinity Church, osm: w292718778, turn: 74, rank: 1, evidence: standing, shape: {kind: steeple, width: 20, depth: 44, height: 19, side: 7, top: 46, tip: spire, brick: true},
+   phases: [[1869, 1901, whole, {kind: steeple, width: 20, depth: 44, height: 19, side: 7, top: 30, tip: none, brick: true}], [1901, 1966, whole], [1966, 2009, whole, {kind: steeple, width: 20, depth: 44, height: 19, side: 7, top: 30, tip: none, brick: true}], [2010, now, whole]],
+   built: "1866 to 1869 after plans by George Gilbert Scott, the spire added in 1901", text: "The Red Church of the British, later a cathedral. Red Guards broke its spire in 1966, and it was a theatre and offices until its repair before 2010.", wiki: "Holy_Trinity_Church,_Shanghai"}
+- {id: municipal-council, name: Municipal Council, osm: r17625579, turn: 76, rank: 2, evidence: standing, shape: {kind: facade, height: 22, colour: sand, storey: 4.5, roof: flat}, phases: [[1922, now, whole]],
+   built: "1922", text: "The seat of the council that ran the International Settlement for its ratepayers. Chinese paid most of the taxes and had no seat in it until 1928. Chen Yi became mayor here in May 1949.", wiki: Shanghai_International_Settlement}
+- {id: hamilton-house, name: Hamilton House, osm: w380340010, turn: 31, rank: 3, evidence: standing, shape: &twin {kind: setback, width: 30, depth: 28, height: 64, tiers: [[30, 28, 52], [16, 26, 60]], crown: none, face: limestone}, phases: [[1934, now, whole]],
+   built: "1931 to 1933, by Palmer and Turner", text: "One of Sassoon's twin towers that curve around a crossing.", wiki: "zh:汉弥尔登大楼"}
+- {id: metropole, name: Metropole Hotel, osm: w232498681, turn: 121, rank: 3, evidence: standing, shape: *twin, phases: [[1934, now, whole]],
+   built: "1934, by Palmer and Turner", text: "The second of Sassoon's twin towers, a hotel from the start.", wiki: "zh:都城饭店"}
+- {id: development, name: Development Building, osm: w447017703, turn: 210, rank: 4, evidence: standing, shape: {kind: setback, width: 25, depth: 24, height: 72, tiers: [[25, 24, 56], [18, 18, 64]], crown: none, face: limestone}, phases: [[1936, now, whole]],
+   built: "1936", text: "A tower of offices in stepped blocks, across the street from the Metropole.", wiki: "zh:汉弥尔登大楼"}
+- {id: st-joseph, name: St Joseph's Church, osm: w446934320, turn: 71, rank: 3, evidence: standing, shape: {kind: steeple, width: 20, depth: 40, height: 15, side: 6, top: 42, tip: spire}, phases: [[1861, now, whole]],
+   built: "1860 to 1861", text: "The church of the French concession, near the river.", wiki: "zh:洋泾浜圣若瑟堂"}
+- {id: sincere, name: Sincere, osm: w490267531, turn: 345, rank: 3, evidence: standing, shape: {kind: facade, height: 29, colour: grey, storey: 4.3, roof: flat, spires: [{at: [31.23752, 121.47338], side: 8, height: 41, top: 50, skin: lead}]}, phases: [[1917, now, whole]],
+   built: "opened on 20 October 1917", text: "The first of the great department stores on Nanking Road, with a hotel and a fairground on its roof. A bomb that fell beside it on 23 August 1937 killed 215 people.", wiki: "zh:上海先施公司大楼"}
+- {id: wing-on, name: Wing On, osm: w51317420, turn: 165, rank: 2, evidence: standing, shape: {kind: facade, height: 29, colour: grey, storey: 4.4, roof: flat, spires: [{at: [31.23720, 121.47385], side: 6, height: 38, top: 46, skin: lead}]}, phases: [[1918, now, whole]],
+   built: "1918", text: "The store of the Kwok brothers from Zhongshan, who had begun with fruit in Sydney.", wiki: Wing_On}
+- {id: sun-sun, name: Sun Sun, osm: w490266387, turn: 345, rank: 3, evidence: standing, shape: {kind: facade, height: 30, colour: grey, storey: 4.2, roof: flat, spires: [{at: [31.23783, 121.47208], side: 6, height: 42, top: 50, skin: lead}]}, phases: [[1926, now, whole]],
+   built: "1926", text: "The third of the great stores, with a radio station behind glass.", wiki: "zh:新新百貨公司"}
+- {id: the-sun, name: The Sun, osm: w490270437, turn: 345, rank: 3, evidence: standing, shape: {kind: facade, height: 42, colour: sand, storey: 4.6, roof: flat}, phases: [[1936, now, whole]],
+   built: "opened on 10 January 1936", text: "The last of the four great stores, with the first escalators in the city. It became the No. 1 Department Store in 1953.", wiki: "zh:上海市第一百货商店"}
+- {id: moore, name: Moore Memorial Church, osm: w1197586458, turn: 248, rank: 3, evidence: standing, shape: {kind: steeple, width: 26, depth: 44, height: 17, side: 9, top: 42, tip: none, brick: true}, phases: [[1931, now, whole]],
+   built: "1931, by László Hudec", text: "The church of the American Methodists by the racecourse. A school used it from 1966 until services began again in 1979.", wiki: László_Hudec}
+- {id: race-club, name: Race Club, osm: w39764333, turn: 79, rank: 2, evidence: standing, shape: {kind: facade, height: 24, colour: brick, storey: 5, roof: flat, spires: [{at: [31.23297, 121.46655], side: 9, height: 44, top: 53, skin: lead}]}, phases: [[1934, now, whole]],
+   built: "1934", text: "The clubhouse of the racecourse, where the city came to bet. The course before it is the People's Park and People's Square of today. It was a library and then a museum of art, and now shows the history of the city.", wiki: Shanghai_Race_Club}
+- {id: great-world, name: Great World, osm: w369238007, turn: 57, rank: 2, evidence: standing, shape: {kind: facade, height: 17, colour: yellow, storey: 4.2, roof: flat, spires: [{at: [31.23046, 121.47492], side: 11, height: 36, top: 55, skin: lead}]}, phases: [[1928, now, whole]],
+   built: "founded in 1917, rebuilt in 1928", text: "Operas, conjurers, distorting mirrors and food on every floor, for a small ticket. On 14 August 1937 bombs from a Chinese plane fell by accident on the crossing below, where refugees crowded. About two thousand people were killed or hurt.", wiki: "zh:上海大世界", also: [Battle_of_Shanghai]}
+- {id: concert-hall, name: Nanking Theatre, osm: w133465370, turn: 325, rank: 4, evidence: standing, shape: {kind: facade, height: 18, colour: white, storey: 5, roof: flat}, phases: [[1930, now, whole]],
+   built: "1930, moved 66 metres in the 2000s", text: "A cinema of 1930 that became the Shanghai Concert Hall. It was lifted and rolled away from the elevated road. The map draws it at its new place from the start.", wiki: Shanghai_Concert_Hall}
+- {id: park-hotel, name: Park Hotel, osm: w369342509, turn: 169, rank: 1, evidence: standing, shape: {kind: setback, width: 30, depth: 40, height: 83.8, tiers: [[30, 40, 52], [24, 26, 66], [16, 18, 78]], crown: none, face: brick}, phases: [[1934, now, whole]],
+   built: "opened on 1 December 1934, by László Hudec", text: "At 83.8 metres it was the tallest building in Asia until 1963, and in Shanghai until the 1980s. The city measures its maps from its flagpole.", wiki: Park_Hotel_Shanghai}
+- {id: pacific-hotel, name: Pacific Hotel, osm: w369342492, turn: 165, rank: 4, evidence: standing, shape: {kind: facade, height: 34, colour: sand, storey: 4.2, roof: flat, domes: [{at: [31.23618, 121.46802], diameter: 8, top: 52, surface: lead}]}, phases: [[1926, now, whole]],
+   built: "1926", text: "Built for an insurance company, with a tower that looks out over the racecourse.", wiki: Nanjing_Road}
+- {id: grand-cinema, name: Grand Cinema, osm: w369342598, turn: 165, rank: 3, evidence: standing, shape: {kind: facade, height: 17, colour: sand, storey: 5.5, roof: flat}, phases: [[1933, now, whole]],
+   built: "1933, by László Hudec", text: "A cinema for some 2,000 people with a tower of glass over its door.", wiki: László_Hudec}
+- {id: shanghai-museum, name: Shanghai Museum, osm: w161090899, turn: 143, rank: 1, evidence: standing, shape: {kind: rotunda, diameter: 80, height: 29.5, surface: concrete}, phases: [[1996, now, whole]],
+   built: "opened on 12 October 1996, by Xing Tonghe", text: "A round top on a square foot, like the bronze cooking vessels it holds. The heavens were thought round and the earth square.", wiki: Shanghai_Museum}
+- {id: grand-theatre, name: Grand Theatre, osm: w39763758, turn: 143, rank: 2, evidence: standing, shape: {kind: outline, height: 38, storey: 6, wall: glass, roof: flat}, phases: [[1998, now, whole]],
+   built: "1998, by Jean-Marie Charpentier", text: "An opera house of glass under a roof that curves up at its ends. The curve is left out here.", wiki: Shanghai_Grand_Theatre}
+- {id: urban-planning, name: Urban Planning Exhibition Hall, osm: w39763847, turn: 233, rank: 4, evidence: standing, shape: {kind: outline, height: 41, storey: 6, wall: glass, roof: flat}, phases: [[2000, now, whole]],
+   built: "2000", text: "It holds a model of the whole inner city.", wiki: Shanghai_Urban_Planning_Exhibition_Center}
+- {id: tomorrow-square, name: Tomorrow Square, at: [31.23262, 121.46530], turn: 150, rank: 2, evidence: standing, shape: {kind: skyscraper, width: 42, depth: 42, height: 284.6, form: spike}, phases: [[2003, now, whole]],
+   built: "2003", text: "A square tower that turns by 45 degrees halfway up and ends in four claws.", wiki: Tomorrow_Square}
+- {id: bund-center, name: Bund Center, osm: w10726438, turn: 166, rank: 3, evidence: standing, shape: {kind: setback, width: 46, depth: 44, height: 198.9, tiers: [[46, 44, 178]], crown: taper, face: glass}, phases: [[2002, now, whole]],
+   built: "2002", text: "A tower with a crown like an open lotus, lit at night.", wiki: Bund_Center}
+- {id: raffles, name: Raffles City, osm: w445860578, turn: 255, rank: 4, evidence: standing, shape: {kind: setback, width: 44, depth: 40, height: 222, tiers: [[44, 40, 210]], crown: none, face: glass}, phases: [[2003, now, whole]],
+   built: "2003", text: "Offices and shops by People's Square.", wiki: "Raffles_City_Shanghai"}
+
+# The French concession and the west
+- {id: first-congress, name: House of the First Party Congress, osm: w372180467, turn: 164, rank: 1, evidence: standing, shape: {kind: facade, height: 8.5, colour: grey, storey: 4, roof: {kind: gable, pitch: 28, colour: slate}}, phases: [[1920, now, whole]],
+   built: "1920", text: "Thirteen delegates of the Communist Party of China met here from 23 July 1921, in a newly built lane house. A visit by a stranger made them end their congress on a lake at Jiaxing.", wiki: "Site_of_the_First_National_Congress_of_the_Chinese_Communist_Party"}
+- {id: sun-yat-sen, name: House of Sun Yat-sen, osm: w206603275, turn: 163, rank: 3, evidence: standing, shape: {kind: facade, height: 9, colour: grey, storey: 4, roof: {kind: hipped, pitch: 30, colour: red}}, phases: [[1916, now, whole]],
+   built: "about 1916 by OpenStreetMap, 1919 by other accounts", text: "Sun Yat-sen and Soong Ching-ling lived in this house from 1918 to 1924.", wiki: "zh:上海中山故居"}
+- {id: cathay-mansions, name: Cathay Mansions, osm: w442103696, turn: 167, rank: 2, evidence: standing, shape: {kind: facade, height: 57, colour: brick, storey: 4, roof: flat}, phases: [[1929, now, whole]],
+   built: "1929", text: "Sassoon's first tall block of flats. Since 1951 it is part of the Jinjiang Hotel, where Richard Nixon and Zhou Enlai signed the Shanghai Communiqué in February 1972.", wiki: Jinjiang_Hotel}
+- {id: grosvenor, name: Grosvenor House, osm: w292719673, turn: 213, rank: 2, evidence: standing, shape: {kind: vysotka, width: 32, depth: 26, height: 72, top: 78, wings: [92, 24, 52], colour: brick}, phases: [[1935, now, whole]],
+   built: "1934 to 1935", text: "Flats for the rich in brown brick, stepped like Broadway Mansions.", wiki: "zh:峻岭寄庐"}
+- {id: lyceum, name: Lyceum Theatre, osm: w449067893, turn: 257, rank: 3, evidence: standing, shape: {kind: facade, height: 17, colour: brick, storey: 5, roof: flat}, phases: [[1931, now, whole]],
+   built: "1931", text: "The theatre of the British amateurs, whose first house of 1867 stood behind the Bund. In 1945 the singer Mei Lanfang came back to the stage here, after eight years in which he would not perform for the Japanese.", wiki: "zh:兰心大戏院"}
+- {id: cathay-theatre, name: Cathay Theatre, osm: w445267150, turn: 200, rank: 3, evidence: standing, shape: {kind: facade, height: 14, colour: brick, storey: 4.5, roof: flat, spires: [{at: [31.21985, 121.45705], side: 5, height: 24, top: 31, skin: lead}]}, phases: [[1932, now, whole]],
+   built: "1932", text: "A cinema with a stepped tower on the corner of Avenue Joffre, still showing films.", wiki: "zh:国泰电影院"}
+- {id: st-nicholas, name: St Nicholas Church, osm: w206609489, turn: 253, rank: 3, evidence: standing, shape: {kind: onion, width: 13, depth: 15, height: 11, top: 23, domes: 5}, phases: [[1934, now, whole]],
+   built: "1932 to 1934", text: "A church in memory of the last tsar, built by Russians who had fled the revolution.", wiki: "zh:上海圣尼古拉堂"}
+- {id: orthodox-cathedral, name: Cathedral of the Mother of God, osm: w206602289, turn: 249, rank: 1, evidence: standing, shape: {kind: onion, width: 24, depth: 26, height: 18, top: 35, domes: 5}, phases: [[1937, now, whole]],
+   built: "1933 to 1937", text: "The main church of about 20,000 Russians who lived in the French concession, with five blue domes. John, their bishop, led thousands of them away by ship in 1949.", wiki: "zh:圣母大堂_(上海)"}
+- {id: all-saints, name: All Saints Church, at: [31.21753, 121.46926], turn: 67, rank: 4, evidence: standing, shape: {kind: steeple, width: 17, depth: 34, height: 14, side: 6, top: 28, tip: none, brick: true}, phases: [[1925, now, whole]],
+   built: "1925", text: "A church of red brick for Chinese Anglicans.", wiki: "zh:诸圣堂_(上海)"}
+- {id: community-church, name: Community Church, osm: w205186467, turn: 122, rank: 4, evidence: standing, shape: {kind: longhall, width: 28, depth: 42, height: 16}, phases: [[1925, now, whole]],
+   built: "1925", text: "A church of many nations, begun by Americans, under ivy on Hengshan Road.", wiki: "zh:上海国际礼拜堂"}
+- {id: gascogne, name: Gascogne Apartments, osm: w495913753, turn: 164, rank: 4, evidence: standing, shape: {kind: facade, height: 45, colour: sand, storey: 3.6, roof: flat}, phases: [[1935, now, whole]],
+   built: "1935", text: "Flats in bands of cream and brown.", wiki: "zh:淮海公寓"}
+- {id: normandie, name: Normandie Apartments, osm: w293434151, turn: 235, rank: 1, evidence: standing, earlier: [Normandie Apartments, 1953], shape: {kind: facade, height: 30, colour: brick, storey: 3.8, roof: flat}, phases: [[1924, now, whole]],
+   built: "1924, by László Hudec", text: "Flats shaped like the bow of a ship where two streets meet. It has been Wukang Mansion since 1953. In the Cultural Revolution dozens of people who were hounded as enemies ended their lives here.", wiki: Wukang_Mansion}
+- {id: soong, name: House of Soong Ching-ling, at: [31.20610, 121.43440], turn: 180, rank: 4, evidence: standing, shape: {kind: block, width: 24, depth: 15, height: 9, style: plaster, roof: hip}, phases: [[1920, now, whole]],
+   built: "about 1920", text: "The widow of Sun Yat-sen lived here from 1948 to 1963.", wiki: Soong_Ching-ling}
+- {id: moller, name: Moller Villa, at: [31.22495, 121.45187], turn: 180, rank: 2, evidence: standing, shape: {kind: block, width: 38, depth: 22, height: 13, style: brick, roof: slate}, phases: [[1936, now, whole]],
+   built: "1936", text: "A house of steep brown gables like one from a Nordic fairy tale, for the shipowner Eric Moller. The story is that his daughter had dreamt it.", wiki: Moller_Villa}
+- {id: hardoon, name: Hardoon's house, at: [31.22640, 121.44800], turn: 180, rank: 3, evidence: inferred, shape: {kind: block, width: 40, depth: 24, height: 14, style: arches, roof: hip}, phases: [[1910, 1953, whole]],
+   built: "1902 to 1910", text: "Silas Hardoon was born in Baghdad and came to own much of Nanking Road. His garden was the largest private one in the city and had schools of Chinese learning in it.", wiki: "zh:爱俪园"}
+- {id: exhibition-centre, name: Sino-Soviet Friendship Building, at: [31.22590, 121.44825], turn: 157, rank: 1, evidence: standing, earlier: [Sino-Soviet Friendship Building, 1968],
+   shape: {kind: vysotka, width: 44, depth: 44, height: 46, top: 110.4, wings: [130, 90, 22], colour: cream}, phases: [[1955, now, whole]],
+   built: "4 May 1954 to 5 March 1955", text: "Soviet and Chinese architects built it in ten months in place of Hardoon's garden. Its gilded spire was the highest point of the city until 1988. It is the Shanghai Exhibition Centre now.", wiki: Shanghai_Exhibition_Centre}
+- {id: childrens-palace, name: Marble House of the Kadoories, osm: w448178917, turn: 152, rank: 3, evidence: standing, shape: {kind: facade, height: 14, colour: white, storey: 5, roof: flat}, phases: [[1924, now, whole]],
+   built: "1924", text: "The house of the Kadoorie family, who came from Baghdad by way of Bombay. In 1953 Soong Ching-ling made it a palace for children, the first in China.", wiki: "zh:嘉道理爵士公馆"}
+- {id: paramount, name: Paramount Ballroom, osm: w206349164, turn: 125, rank: 2, evidence: standing, shape: {kind: facade, height: 18, colour: sand, storey: 4.2, roof: flat, spires: [{at: [31.22558, 121.43970], side: 6, height: 28, top: 38, skin: lead}]}, phases: [[1933, now, whole]],
+   built: "1933, by S. J. Young", text: "The best known dance hall of the 1930s, under a tower of light. It was a cinema for propaganda films from 1956.", wiki: "Paramount_(Shanghai)"}
+- {id: ohel-rachel, name: Ohel Rachel Synagogue, osm: w206515891, turn: 175, rank: 3, evidence: standing, shape: {kind: portico, width: 18, depth: 26, height: 13, columns: 2, porch: [10, 4], storey: 6, colour: rose, roof: tiles}, phases: [[1920, now, whole]],
+   built: "1920", text: "Built by the Sassoons for 700 people, and the first house in Shanghai raised as a synagogue. The Japanese army used it as a stable.", wiki: Ohel_Rachel_Synagogue}
+- {id: st-teresa, name: St Teresa's Church, osm: w745219322, turn: 249, rank: 4, evidence: standing, shape: {kind: basilica, width: 20, depth: 32, height: 14}, phases: [[1931, now, whole]],
+   built: "1931", text: "A church among the lanes of the western district.", wiki: "Roman_Catholic_Diocese_of_Shanghai"}
+- {id: majestic, name: Majestic Theatre, osm: w429868562, turn: 236, rank: 4, evidence: standing, shape: {kind: facade, height: 16, colour: sand, storey: 5, roof: flat}, phases: [[1941, now, whole]],
+   built: "1941, by Fan Wenzhao", text: "The last of the great cinemas, opened a few weeks before the Japanese marched into the Settlement.", wiki: "zh:美琪大戏院"}
+- {id: xujiahui-cathedral, name: St Ignatius Cathedral, osm: w155515137, turn: 94, rank: 1, evidence: standing,
+   shape: {kind: cathedral, width: 28, depth: 69, height: 27, transept: 43, towers: [57, 57], brick: true},
+   phases: [[1851, 1909, early, {kind: baroque, width: 17, depth: 40, height: 13, towers: 0}], [1910, 1966, whole], [1966, 1980, whole, {kind: cathedral, width: 28, depth: 69, height: 27, transept: 43, towers: [31, 31], brick: true}], [1981, now, whole]],
+   built: "a church of 1851, this one of 1906 to 1910", text: "The Jesuits settled at Xujiahui in 1847, on the land of the family of Xu Guangqi, whom Matteo Ricci had baptised. Red Guards tore the spires down in 1966. They were built again about 1980.", wiki: "St._Ignatius_Cathedral"}
+- {id: zikawei-library, name: Zikawei Library, osm: w293862126, turn: 186, rank: 3, evidence: standing, shape: {kind: facade, height: 11, colour: white, storey: 5, roof: {kind: gable, pitch: 30, colour: red}}, phases: [[1897, now, whole]],
+   built: "the library founded in 1847, this building of 1897", text: "The library of the Jesuits, with half a million books in many languages. The order also ran schools, an orphanage with workshops, and an observatory that warned ships of typhoons.", wiki: Bibliotheca_Zi-Ka-Wei}
+- {id: xu-tomb, name: Tomb of Xu Guangqi, at: [31.19050, 121.43095], turn: 180, rank: 3, evidence: standing, shape: {kind: drum, diameter: 16, height: 3, top: trees}, phases: [[1641, now, whole]],
+   built: "1641", text: "Xu Guangqi, a minister of the Ming, translated Euclid with Matteo Ricci and wrote a great book on farming. He tried out sweet potatoes on his fields here.", wiki: Xu_Guangqi}
+- {id: martyrs, name: Longhua Martyrs' Memorial, at: [31.17858, 121.44441], turn: 160, rank: 3, evidence: standing, shape: {kind: pyramid, side: 58, height: 36, glass: true}, phases: [[1995, now, whole]],
+   built: "1995", text: "A pyramid of blue glass where the garrison of the Nationalists had its prison. From 1927 on it shot hundreds of communists and workers here.", wiki: Longhua_Temple}
+- {id: longhua-airport, name: Terminal of Longhua Airport, osm: w279318456, turn: 123, rank: 3, evidence: standing, shape: {kind: outline, height: 13, storey: 4.3, wall: concrete, roof: flat}, phases: [[1946, now, whole]],
+   built: "1946, by OpenStreetMap", text: "Longhua was an airfield from 1922 and the main airport of the city until 1966. The ground of its runway is a park now.", wiki: Shanghai_Longhua_Airport}
+- {id: indoor-stadium, name: Indoor Stadium, at: [31.18331, 121.43371], turn: 180, rank: 3, evidence: standing, shape: {kind: rotunda, diameter: 114, height: 33, surface: concrete}, phases: [[1975, now, whole]],
+   built: "1975", text: "A round hall for basketball and shows, from the last years of Mao.", wiki: Shanghai_Indoor_Stadium}
+- {id: shanghai-stadium, name: Shanghai Stadium, at: [31.18334, 121.43737], turn: 180, rank: 2, evidence: standing, shape: {kind: stadium, length: 270, width: 265, height: 60, field: [180, 100], roof: true}, phases: [[1997, now, whole]],
+   built: "1997", text: "Built for the National Games of 1997, under a roof like a saddle. Since its rebuilding from 2020 to 2022 it is a football ground for 72,000.", wiki: Shanghai_Stadium}
+- {id: shanghai-library, name: Shanghai Library, osm: w293434188, turn: 143, rank: 3, evidence: standing, shape: {kind: outline, height: 28, storey: 4.5, wall: concrete, roof: flat, towers: [{at: [28, 8], side: 28, height: 106, flat: true}, {at: [-38, -12], side: 20, height: 58, flat: true}]}, phases: [[1996, now, whole]],
+   built: "1996", text: "One of the largest libraries in the world, with two towers for its stacks.", wiki: Shanghai_Library}
+- {id: hong-kong-new-world, name: Hong Kong New World Tower, osm: w65254415, turn: 160, rank: 3, evidence: standing, shape: {kind: setback, width: 42, depth: 37, height: 242, tiers: [[42, 37, 225]], crown: needle, top: 278, face: glass}, phases: [[2002, now, whole]],
+   built: "2002", text: "A tower of shops, offices and a hotel on Huaihai Road, once Avenue Joffre.", wiki: "zh:K11_(上海市)"}
+
+# The south of the city and the ground of the Expo
+- {id: arsenal, name: Jiangnan Arsenal, at: [31.19930, 121.48150], turn: 170, rank: 1, evidence: inferred, shape: {kind: power, width: 150, depth: 70, height: 13, top: 36, chimneys: [[-45, 10], [35, 10]]}, phases: [[1867, 1938, whole], [1938, 2008, whole, {kind: sheds, width: 190, depth: 90, height: 18, count: 5}]],
+   built: "founded in 1865, here since 1867", text: "Founded by Zeng Guofan and Li Hongzhang to make guns and ships as good as those of the West. It launched its first steamer in 1868 and translated books on science. As the Jiangnan shipyard it left for Changxing Island before the Expo.", wiki: Jiangnan_Shipyard}
+- {id: power-station-art, name: Nanshi Power Plant, osm: w298132744, turn: 211, rank: 2, evidence: standing, earlier: [Nanshi Power Plant, 2007], shape: {kind: power, width: 129, depth: 69, height: 42, top: 165, chimneys: [[40, 20]]}, phases: [[1935, 1984, whole, {kind: power, width: 110, depth: 60, height: 28, top: 70, chimneys: [[40, 20]]}], [1985, now, whole]],
+   built: "here since 1935, this building and its chimney of 1985", text: "The power plant of the Chinese city, on this place since 1935. It was a pavilion of the Expo in 2010 and has been the Power Station of Art, a museum, since 2012. Its chimney of 165 metres is a thermometer.", wiki: Power_Station_of_Art}
+- {id: expo-museum, name: World Expo Museum, osm: w490656166, turn: 170, rank: 3, evidence: standing, shape: {kind: outline, height: 28, storey: 6, wall: rose, roof: flat}, phases: [[2017, now, whole]],
+   built: "opened on 1 May 2017", text: "A museum of all the world's fairs.", wiki: "zh:世博会博物馆"}
+- {id: china-pavilion, name: China Pavilion, at: [31.18648, 121.48993], turn: 170, rank: 1, evidence: standing, shape: {kind: dougong, width: 139.8, depth: 139.8, height: 63}, phases: [[2010, now, whole]],
+   built: "finished on 8 February 2010, by He Jingtang", text: "The red crown of Expo 2010, stacked like the wooden brackets under an old roof. It has been the China Art Museum since October 2012.", wiki: China_Pavilion_at_Expo_2010, also: [China_Art_Museum]}
+- {id: expo-arena, name: Mercedes-Benz Arena, at: [31.19100, 121.48868], turn: 47, rank: 2, evidence: standing, shape: {kind: rotunda, diameter: 180, height: 41, dome: 26, roof: lead}, phases: [[2010, now, whole]],
+   built: "2010", text: "A hall shaped like a shell or a saucer, built for the shows of the Expo.", wiki: "Mercedes-Benz_Arena_(Shanghai)"}
+- {id: expo-centre, name: Expo Centre, osm: w301872135, turn: 350, rank: 4, evidence: standing, shape: {kind: outline, height: 40, storey: 6, wall: glass, roof: flat}, phases: [[2010, now, whole]],
+   built: "2010", text: "The hall for the congresses of the Expo.", wiki: Expo_2010}
+- {id: opera-house, name: Grand Opera House, osm: w1316877742, turn: 347, rank: 3, evidence: standing, shape: {kind: outline, height: 28, wall: plaster, roof: paving}, phases: [[2025, now, whole]],
+   built: "about 2025, by Snøhetta", text: "An opera house whose roof turns like an opened fan down to the river. It is drawn flat here.", wiki: "zh:上海大歌剧院"}
+- {id: yuanwang, name: Yuanwang 1, at: [31.19621, 121.48475], turn: 169, rank: 3, evidence: standing, shape: {kind: ship, width: 22.6, depth: 190, height: 38, masts: 2}, phases: [[2010, now, whole]],
+   built: "launched in 1977", text: "A ship that followed the rockets and satellites of China across the oceans. The Jiangnan shipyard built it and has it back in an old dock.", wiki: Yuan_Wang-class_tracking_ship}
+
+# The Civic Centre in the north-east
+- {id: city-hall, name: City hall of Greater Shanghai, osm: w43779987, turn: 180, rank: 1, evidence: standing, shape: {kind: dian, width: 93, depth: 25, height: 31, roof: hip, storeys: 3, tiles: green, walls: earth, terrace: [2, 1, 6]}, phases: [[1933, now, whole]],
+   built: "June 1931 to October 1933, by Dong Dayou", text: "The Nationalists planned a new centre here, away from the foreign settlements, on streets in the form of the character for China. The city hall was among the few parts finished before the war. It is now a college of sport.", wiki: Greater_Shanghai_Plan}
+- {id: civic-library, name: City library at Jiangwan, osm: w176724786, turn: 90, rank: 3, evidence: standing, shape: {kind: gatehouse, width: 62, depth: 46, base: 12, height: 25, hall: [18, 14], tiles: yellow, walls: earth, eaves: 2}, phases: [[1935, now, whole]],
+   built: "1935, by Dong Dayou", text: "A library with a drum tower on its roof. It stood empty for years and opened as a library again in 2018.", wiki: Greater_Shanghai_Plan}
+- {id: civic-museum, name: City museum at Jiangwan, osm: w176724001, turn: 270, rank: 3, evidence: standing, shape: {kind: gatehouse, width: 66, depth: 48, base: 12, height: 25, hall: [20, 15], tiles: yellow, walls: earth, eaves: 2}, phases: [[1935, now, whole]],
+   built: "1935, by Dong Dayou", text: "The twin of the library. A hospital has it now.", wiki: Greater_Shanghai_Plan}
+- {id: jiangwan-stadium, name: Jiangwan Stadium, at: [31.30800, 121.51230], turn: 153, rank: 2, evidence: standing, shape: {kind: stadium, length: 300, width: 160, height: 11, field: [190, 95]}, phases: [[1935, now, whole]],
+   built: "1935, by Dong Dayou", text: "It was the largest stadium in the Far East when the National Games were held here in 1935.", wiki: Jiangwan_Stadium}
+
+# Pudong
+- {id: chen-house, name: House of Chen Guichun, osm: w165168180, turn: 165, rank: 3, evidence: standing, shape: {kind: facade, height: 8, colour: grey, roof: {kind: gable, pitch: 28, colour: slate}}, phases: [[1917, now, whole]],
+   built: "1914 to 1917", text: "The house of a shipping merchant, the only one left of the old Lujiazui. The towers grew around it.", wiki: Lujiazui}
+- {id: oriental-pearl, name: Oriental Pearl Tower, at: [31.24189, 121.49526], turn: 180, rank: 1, evidence: standing, shape: {kind: pearl, diameter: 50, height: 468}, phases: [[1994, now, whole]],
+   built: "1991 to 1994, by Jiang Huancheng", text: "A television tower of eleven balls on legs, 468 metres high, the first sign of the new Pudong. It was the tallest structure in China until 2007.", wiki: Oriental_Pearl_Tower}
+- {id: jin-mao, name: Jin Mao Tower, at: [31.23718, 121.50142], turn: 134, rank: 1, evidence: standing, shape: {kind: jinmao, width: 53, depth: 53, height: 420.5}, phases: [[1999, now, whole]],
+   built: "1994 to 1999, by Skidmore, Owings and Merrill", text: "88 storeys that step in like a pagoda. A hotel fills the top, around a well 33 floors deep.", wiki: Jin_Mao_Tower}
+- {id: swfc, name: Shanghai World Financial Center, osm: w10691100, turn: 130, rank: 1, evidence: standing, shape: {kind: aperture, width: 58, depth: 58, height: 492}, phases: [[2008, now, whole]],
+   built: "1997 to 2008, by Kohn Pedersen Fox", text: "The opening at its top lets the wind through. It was to be round, but many saw the rising sun of Japan in that, and it became a trapezium.", wiki: Shanghai_World_Financial_Center}
+- {id: shanghai-tower, name: Shanghai Tower, osm: w165792123, turn: 0, rank: 1, evidence: standing, shape: {kind: helix, diameter: 84, height: 632}, phases: [[2015, now, whole]],
+   built: "2008 to 2014, opened in 2015, by Gensler", text: "The tallest building in China, with 128 storeys under a skin of glass that turns by about 120 degrees on its way up.", wiki: Shanghai_Tower}
+- {id: ifc-two, name: Shanghai IFC, osm: w423304682, turn: 117, rank: 3, evidence: standing, shape: {kind: setback, width: 50, depth: 50, height: 259.9, tiers: [[50, 50, 240]], crown: taper, face: glass}, phases: [[2010, now, whole]],
+   built: "2010, by César Pelli", text: "One of two towers cut like crystals.", wiki: Lujiazui}
+- {id: ifc-hsbc, name: HSBC tower of Shanghai IFC, osm: w164968674, turn: 178, rank: 3, evidence: standing, shape: {kind: setback, width: 48, depth: 45, height: 249.9, tiers: [[48, 45, 230]], crown: taper, face: glass}, phases: [[2009, now, whole]],
+   built: "2009, by César Pelli", text: "HSBC, which had left its palace on the Bund in 1955, came back to Shanghai on this side of the river.", wiki: Lujiazui}
+- {id: aurora, name: Aurora Plaza, osm: w164970992, turn: 275, rank: 3, evidence: standing, shape: {kind: setback, width: 56, depth: 46, height: 185, tiers: [[56, 46, 178]], crown: none, face: glass}, phases: [[2003, now, whole]],
+   built: "2003", text: "A slab of golden glass that is one great screen at night.", wiki: Aurora_Plaza}
+- {id: taiping, name: Taiping Financial Tower, osm: w135635393, turn: 172, rank: 4, evidence: standing, shape: {kind: skyscraper, width: 46, depth: 44, height: 238, form: bullet}, phases: [[2011, now, whole]],
+   built: "2011", text: "A tower of offices among the many of Lujiazui.", wiki: Lujiazui}
+- {id: jasper, name: Zhongrong Jasper Tower, osm: r12981309, turn: 127, rank: 4, evidence: standing, shape: {kind: skyscraper, width: 58, depth: 42, height: 220, form: wedge}, phases: [[2009, now, whole]],
+   built: "2009", text: "A tower whose top is cut at a slant.", wiki: Lujiazui}
+- {id: convention-centre, name: International Convention Center, osm: w40778072, turn: 240, rank: 3, evidence: standing, shape: {kind: outline, height: 32, storey: 5, wall: glass, roof: flat, domes: [{at: [-55, 38], diameter: 48, top: 52, surface: lead}, {at: [55, -32], diameter: 38, top: 40, surface: lead}]}, phases: [[1999, now, whole]],
+   built: "1999", text: "A hall between two globes of glass with the map of the world on them.", wiki: Shanghai_International_Convention_Center}
+- {id: museum-pudong, name: Museum of Art Pudong, osm: w803292747, turn: 242, rank: 4, evidence: standing, shape: {kind: outline, height: 30, storey: 7, wall: marble, roof: flat}, phases: [[2021, now, whole]],
+   built: "2021, by Jean Nouvel", text: "A white box of granite across the river from the Bund.", wiki: "zh:浦东美术馆"}
+- {id: science-museum, name: Science and Technology Museum, osm: w43927496, turn: 325, rank: 3, evidence: standing, shape: {kind: outline, height: 32, storey: 8, wall: glass, roof: lead, domes: [{at: [0, 0], diameter: 56, top: 42, surface: lead}]}, phases: [[2001, now, whole]],
+   built: "2001", text: "A glass globe holds up the middle of its long curved roof. Leaders of the Pacific states met here in October 2001.", wiki: Shanghai_Science_and_Technology_Museum}
+- {id: oriental-art, name: Oriental Art Center, osm: w43927310, turn: 200, rank: 3, evidence: standing, shape: {kind: outline, height: 34, storey: 6, wall: glass, roof: flat}, phases: [[2004, now, whole]],
+   built: "2004, by Paul Andreu", text: "Five halls like the petals of a flower.", wiki: Oriental_Art_Center}
+- {id: museum-east, name: Shanghai Museum East, osm: w1034667864, turn: 214, rank: 3, evidence: standing, shape: {kind: outline, height: 45, storey: 6, wall: marble, roof: flat}, phases: [[2024, now, whole]],
+   built: "2024", text: "The new and larger house of the Shanghai Museum.", wiki: Shanghai_Museum}
+- {id: white-magnolia, name: White Magnolia Plaza, osm: w442978949, turn: 199, rank: 2, evidence: standing, shape: {kind: skyscraper, width: 66, depth: 44, height: 320, form: bullet}, phases: [[2017, now, whole]],
+   built: "2017", text: "The tallest building west of the river, on the old wharves of the North Bund. The white magnolia is the flower of the city.", wiki: White_Magnolia_Plaza}
+
+# Bridges over the Huangpu
+- {id: nanpu-bridge, name: Nanpu Bridge, at: [31.20753, 121.50093], turn: 113, rank: 1, evidence: standing, base: low, shape: {kind: hanging, length: 423, side: 170, width: 30, deck: 46, height: 150, stayed: true}, phases: [[1991, now, whole]],
+   built: "opened on 1 December 1991", text: "The first bridge over the Huangpu in the city. Before it, people crossed by ferry or through a tunnel. In December 1987 a crowd at a ferry in the fog had crushed many to death.", wiki: Nanpu_Bridge}
+- {id: yangpu-bridge, name: Yangpu Bridge, at: [31.25714, 121.54140], turn: 133, rank: 1, evidence: standing, base: low, shape: {kind: hanging, length: 602, side: 243, width: 30, deck: 48, height: 223, stayed: true}, phases: [[1993, now, whole]],
+   built: "opened in 1993", text: "Its span of 602 metres was the longest of any bridge held by straight cables when it opened.", wiki: Yangpu_Bridge}
+- {id: xupu-bridge, name: Xupu Bridge, at: [31.12941, 121.46447], turn: 67, rank: 3, evidence: standing, base: low, shape: {kind: hanging, length: 590, side: 200, width: 35, deck: 46, height: 217, stayed: true}, phases: [[1997, now, whole]],
+   built: "1997", text: "The southern bridge of the outer ring road.", wiki: Xupu_Bridge}
+- {id: lupu-bridge, name: Lupu Bridge, at: [31.19116, 121.47641], turn: 161, rank: 1, evidence: standing, base: low, shape: {kind: bowstring, length: 550, spans: 1, width: 29, deck: 46, height: 100}, phases: [[2003, now, whole]],
+   built: "opened on 28 June 2003", text: "The longest arch of steel in the world until 2009, with a span of 550 metres. Visitors used to climb the arch.", wiki: Lupu_Bridge}

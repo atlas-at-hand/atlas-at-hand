@@ -1,0 +1,240 @@
+id: fall-of-the-samanids
+name: Fall of the Samanids
+start: "0992-05"
+end: "1005-01"
+tier: B
+summary: The end of the Samanid emirs, who had ruled Transoxiana and Khorasan from Bukhara for a century and under whom Persian became a language of poetry and scholarship again. Their generals no longer obeyed them, and the Kara-Khanid Turks pressed from the steppe. In 992 a Kara-Khanid khan held Bukhara for a few months. Emir Nuh II called in Sabuktigin of Ghazni, a former slave of his house, whose son Mahmud was given the army of Khorasan in 994. After Sabuktigin’s death Mahmud took Ghazni from his brother, and in 999 he beat the Samanids at Merv and kept Khorasan for himself. That October the Kara-Khanids entered Bukhara unopposed. A last prince, al-Muntasir, fought on for five years until he was killed near Merv. The Amu Darya became the border between Mahmud and the Kara-Khanids.
+countries: [uz, tm, af, ir, tj]
+sides:
+  - id: sam
+    name: Samanid emirs
+    polities: [samanids]
+    ink: green
+    moves: Samanid moves
+    success: Samanid success
+  - id: gha
+    name: Ghaznavids
+    polities: [ghaznavids]
+    ink: orange
+    moves: Ghaznavid moves
+    success: Ghaznavid success
+  - id: kar
+    name: Kara-Khanids
+    polities: [karakhanids]
+    ink: brown
+    moves: Kara-Khanid moves
+    success: Kara-Khanid success
+  - id: gen
+    name: Rebel generals of Khorasan
+    polities: []
+    ink: slate
+    moves: Moves of the rebel generals
+    success: Success of the rebel generals
+notes:
+  - The fullest account, by al-Utbi, was written by a secretary at Mahmud’s court, and Gardizi and Bayhaqi, a generation or two later, also served his family. They present Mahmud as the defender of the wronged emir. The historian Hilal al-Sabi in Baghdad kept Mahmud’s own report on the battle of Merv and an eyewitness’s story of the fall of Bukhara.
+  - "The numbers for the battle of Merv come from Mahmud’s report to the caliph. The year of al-Muntasir’s death is given as 1004 or 1005."
+sources:
+  - title: Samanid Empire (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Samanid_Empire
+  - title: Mansur II (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Mansur_II
+  - title: Isma’il Muntasir (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Isma%27il_Muntasir
+  - title: Battle of Ghazni (998) (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Ghazni_(998)
+  - title: Maḥmud b. Sebüktegin (Encyclopaedia Iranica)
+    url: https://www.iranicaonline.org/articles/mahmud-b-sebuktegin/
+  - title: "W. Barthold, Turkestan down to the Mongol Invasion, 2nd ed. (London, 1928)"
+    url: https://archive.org/details/Barthold1928Turkestan
+  - title: "Muhammad Nazim, The Life and Times of Sultan Mahmud of Ghazna (Cambridge, 1931)"
+    url: https://archive.org/details/dli.csl.5267
+steps:
+  - title: The emir and his generals
+    date: 992–995
+    when: "0992-05"
+    borders: "0995-07"
+    countries: [uz, af, ir]
+    commanders: [mahmud-of-ghazni]
+    body:
+      - In May 992 the Kara-Khanid ruler Bughra Khan rode into Bukhara. The Samanid general Fa’iq had lost a battle to him, perhaps on purpose, and went over to him. Emir Nuh II fled across the Amu Darya. The khan soon fell ill, left the city and died, and Turkmens and townspeople fell on his rearguard. Nuh came back, but his generals Abu Ali Simjuri and Fa’iq now joined forces against him in Khorasan.
+      - The emir turned to Sabuktigin, who ruled at Ghazni and had once been a slave soldier of the Samanids. On 23 October 994 they beat the rebels near Herat. Sabuktigin’s eldest son Mahmud, 22 years old, led the attack that decided the day, and Nuh gave him the command of the army of Khorasan. In the spring the rebels drove him out of Nishapur again. His father came, and on 22 July 995 the two defeated them near Tus.
+    facts:
+      - [Bughra Khan in Bukhara, "from May 992, for a few months"]
+      - [Battle of Herat, 23 October 994]
+      - [Battle of Tus, 22 July 995]
+    markers:
+      - kind: taken
+        side: kar
+        name: Bukhara
+        date: May 992
+        text: Bughra Khan takes the Samanid capital, and leaves it when he falls ill.
+        lonlat: [64.42, 39.77]
+      - kind: battle
+        side: gha
+        name: Herat
+        date: 23 October 994
+        text: Sabuktigin and Mahmud win for Emir Nuh, who gives Mahmud the army of Khorasan.
+        lonlat: [62.2, 34.35]
+      - kind: taken
+        side: gen
+        name: Nishapur
+        date: April 995
+        text: Abu Ali and Fa’iq surprise Mahmud, take the town and capture his elephants.
+        lonlat: [58.8, 36.21]
+        lp: l
+      - kind: battle
+        side: gha
+        name: Tus
+        date: 22 July 995
+        text: Father and son beat the two generals, who seek peace with the emir.
+        lonlat: [59.51, 36.47]
+        lp: r
+    arrows:
+      - side: kar
+        label: Bughra Khan, 992
+        phase: 1
+        via: [[69.6, 40.6], [67.8, 40.0], [66.1, 39.8], [64.6, 39.78]]
+      - side: gha
+        label: Sabuktigin and Mahmud, 994
+        phase: 2
+        via: [[68.42, 33.55], [67.3, 34.5], [65.2, 34.45], [62.4, 34.38]]
+      - side: gha
+        label: Mahmud, 994–995
+        phase: 3
+        via: [[62.0, 34.5], [60.9, 35.3], [59.9, 35.9], [58.95, 36.18]]
+      - side: gha
+        label: Sabuktigin, 995
+        phase: 4
+        via: [[62.25, 34.55], [61.3, 35.6], [60.4, 36.2], [59.65, 36.42]]
+  - title: Two brothers and two emirs
+    date: 997–999
+    when: "0998-03"
+    borders: "0999-05-16"
+    countries: [af, tm, ir]
+    commanders: [mahmud-of-ghazni]
+    body:
+      - Sabuktigin died in August 997 and left Ghazni and Balkh to a younger son, Isma’il. Mahmud, who was in Nishapur, offered him Balkh or the army of Khorasan in return for Ghazni. Isma’il refused. In March 998 Mahmud beat him on the plain of Ghazni and promised to treat him kindly. He kept his brother in comfort and, after a plot against his own life the next year, had him held at Juzjan until he died.
+      - Meanwhile the young emir Mansur II had given the army of Khorasan to another general, Begtuzun. Mahmud came to take it back. On 2 February 999 Begtuzun and Fa’iq, who thought that Mansur would give them up to Mahmud, seized the emir, blinded him and made his brother Abd al-Malik emir. Mahmud marched as Mansur’s avenger, made peace, and turned back to fight when his rearguard was attacked and robbed. Near Merv on 16 May 999 he won Khorasan. He did not hand it back. The caliph in Baghdad sent him a patent for it and the title Yamin al-Dawla, “Right Hand of the State”.
+    facts:
+      - [Battle of Ghazni, March 998]
+      - [Mansur II overthrown, 2 February 999]
+      - [Battle of Merv, 16 May 999]
+      - [Samanid losses, "2,000 dead and 2,500 prisoners, by Mahmud’s report"]
+    markers:
+      - kind: battle
+        side: gha
+        name: Ghazni
+        date: March 998
+        text: Mahmud charges in the evening and breaks his brother’s army.
+        lonlat: [68.42, 33.55]
+      - kind: event
+        side: sam
+        name: Sarakhs
+        date: 2 February 999
+        text: Emir Mansur II is seized by his own generals on the way back from a hunt, and blinded.
+        lonlat: [61.15, 36.54]
+        lp: l
+      - kind: battle
+        side: gha
+        name: Merv
+        date: 16 May 999
+        text: Mahmud reported 32,000 horsemen and 140 elephants on his own side.
+        lonlat: [62.16, 37.66]
+    arrows:
+      - side: gha
+        label: Mahmud, 998
+        phase: 1
+        via: [[58.9, 36.15], [60.7, 35.2], [62.2, 34.3], [64.2, 32.6], [65.9, 32.1], [68.3, 33.45]]
+      - side: gha
+        label: Mahmud, 999
+        phase: 2
+        via: [[66.8, 36.6], [64.4, 35.9], [62.8, 35.9], [61.4, 36.45]]
+      - side: gha
+        phase: 3
+        via: [[61.25, 36.65], [61.6, 37.2], [62.05, 37.6]]
+      - side: sam
+        label: Flight of Abd al-Malik
+        phase: 4
+        via: [[62.3, 37.8], [63.2, 38.7], [64.3, 39.65]]
+    areas:
+      - style: gained
+        side: gha
+        label: Khorasan, taken by Mahmud
+        atoms: [IR-30, IR-31, IR-29, TM-M~merv, TM-A, AF-HER, AF-BDG, AF-BAL, AF-JOW, AF-FYB, AF-SAR, AF-SAM]
+  - title: Bukhara, and the last Samanid
+    date: October 999 – January 1005
+    when: "0999-10-23"
+    borders: "1005-01"
+    countries: [uz, tj, tm, ir]
+    commanders: [mahmud-of-ghazni]
+    body:
+      - The Kara-Khanid ruler of Transoxiana, Nasr, called the Ilig Khan, saw his chance. Preachers in the mosques of Bukhara called on the people to defend the emir. The people asked their own scholars, who answered that Muslims need not let themselves be killed when princes fight over the goods of this world. On 23 October 999 Nasr rode in without a fight. He sent the whole Samanid family to Uzgend as prisoners. Mahmud married a daughter of Nasr, and in 1001 envoys settled the Amu Darya as the border between them.
+      - One Samanid prince, Isma’il, walked out of the prison at Uzgend in women’s clothes. As al-Muntasir, “the victorious”, he took Bukhara for a short time. In February 1001 he took Nishapur from Mahmud’s brother Nasr, and Mahmud came himself to win it back. Oghuz Turks helped him for the sake of the booty. In May or June 1004 volunteers from Samarkand joined him, and he beat the Ilig Khan’s army. Then his allies went home, and an officer deserted with 5,000 men. He escaped over the river with eight companions. Around the turn of the year Arab nomads near Merv, with whom he had taken shelter, killed him. Mahmud had their chief put to death.
+    facts:
+      - [Bukhara taken, 23 October 999]
+      - [Border agreed, "The Amu Darya, 1001"]
+      - [Al-Muntasir’s last victory, May or June 1004]
+      - [Al-Muntasir killed, "December 1004 or January 1005"]
+    markers:
+      - kind: taken
+        side: kar
+        name: Bukhara
+        date: 23 October 999
+        text: The Ilig Khan enters the capital of the Samanids without resistance and seizes their treasury.
+        lonlat: [64.42, 39.77]
+      - kind: event
+        side: kar
+        name: Uzgend
+        date: from 999
+        text: The seat of the Ilig Khan, where the Samanid family was held.
+        lonlat: [73.3, 40.77]
+      - kind: taken
+        side: sam
+        name: Nishapur
+        date: 25 February 1001
+        text: Al-Muntasir drives out Mahmud’s brother Nasr, until Mahmud comes.
+        lonlat: [58.8, 36.21]
+        lp: l
+      - kind: battle
+        side: sam
+        name: Burnamadh
+        date: May or June 1004
+        text: Al-Muntasir’s last victory, east of Samarkand. The site is approximate.
+        lonlat: [68.3, 39.95]
+      - kind: event
+        side: sam
+        name: Near Merv
+        date: around January 1005
+        text: Al-Muntasir is killed in an Arab camp. The place is approximate.
+        lonlat: [62.6, 37.4]
+    arrows:
+      - side: kar
+        label: Ilig Khan
+        phase: 1
+        via: [[73.2, 40.75], [70.9, 40.45], [69.2, 40.1], [67.1, 39.72], [64.6, 39.78]]
+      - side: sam
+        label: Al-Muntasir, 1000–1001
+        phase: 2
+        via: [[59.4, 42.1], [61.5, 40.9], [63.3, 40.0], [64.3, 39.8]]
+      - side: sam
+        phase: 3
+        via: [[64.2, 39.65], [63.4, 39.0], [61.0, 37.7], [58.95, 36.3]]
+      - side: sam
+        label: Al-Muntasir, 1004
+        phase: 4
+        via: [[63.7, 39.1], [64.8, 40.1], [66.3, 40.2], [68.15, 39.98]]
+    areas:
+      - style: gained
+        side: kar
+        label: Transoxiana, taken by the Kara-Khanids
+        atoms: [UZ-BU, UZ-NW, TM-L~amu, UZ-SA, UZ-QA, UZ-JI, UZ-SU, TJ-DU, TJK-368, TJ-KT, UZ-TK, UZ-TO, UZ-SI, UZ-FA, UZ-AN, UZ-NG, TJ-SU]
+outcome:
+  title: An empire shared out along the Amu Darya
+  body:
+    - "The Samanid state was gone. The Kara-Khanids kept Transoxiana with Bukhara and Samarkand, and Mahmud everything south of the Amu Darya, from Nishapur to Balkh. Khwarazm stayed with the Ma’munids of Gurganj until Mahmud took it in 1017. Nasr and Mahmud confirmed the river as their border in 1001, and went to war over it in 1006."
+    - "For the townspeople little seemed to change, and the historian Barthold doubts that anyone saw what the day meant. From then on Turkic dynasties ruled the country for centuries. The new rulers were Muslims. Persian went on as a language of the court: Mahmud drew poets to Ghazni, and Ferdowsi, who had begun his Shahnameh under the Samanids at Tus, finished it under him."
+  facts:
+    - [Result, "End of the Samanid emirate"]
+    - [Samanids lost, "All their lands: Transoxiana to the Kara-Khanids, Khorasan to Mahmud of Ghazni"]
+    - [Rebel generals, "Abu Ali died a prisoner; Fa’iq died in 999, Begtuzun was arrested at Bukhara"]
+    - [Agreement, "1001, the Amu Darya as the border between Mahmud and the Ilig Khan"]
