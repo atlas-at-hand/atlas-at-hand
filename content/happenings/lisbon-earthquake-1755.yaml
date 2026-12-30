@@ -1,0 +1,502 @@
+id: lisbon-earthquake-1755
+name: The Lisbon earthquake
+kind: event
+checked: true
+city: lisbon
+streets: true
+passages:   # two gates in the wall along the river, which the 3D city lacks. Their places are estimates
+  - [[-9.13520, 38.70895], [-9.13530, 38.70790]]
+  - [[-9.13735, 38.70885], [-9.13720, 38.70790]]
+summary: >-
+  On the morning of All Saints’ Day 1755 the ground under Lisbon shakes for minutes, while the churches are full. An hour later the river
+  rises over its banks, and then the city burns for days. Survivors wrote down where they ran, who helped them and whom they had to leave behind.
+start: 1755-11-01T09:00
+end: 1755-11-10T18:00
+view: {center: [-9.1380, 38.7095], height: 2300, tilt: 55, heading: 10}
+sides:
+  - {id: people, name: People of Lisbon, ink: orange}
+  - {id: letters, name: Those who wrote it down, ink: blue}
+  - {id: helpers, name: Those who helped, ink: green}
+  - {id: court, name: The king and his court, ink: purple}
+
+places:
+  - {name: Terreiro do Paço, at: [-9.13650, 38.70760], text: "The great square between the royal palace and the river."}
+  - {name: Cais de Pedra, at: [-9.13640, 38.70665], text: "The Stone Quay, new and built of rough marble. Exactly where it lay is an estimate."}
+  - {name: Rossio, at: [-9.13950, 38.71370], text: "The other great square, with a daily market. The Inquisition, the church of São Domingos and the royal hospital stand around it."}
+  - {name: São Paulo, at: [-9.14550, 38.70795], text: "The parish church of the quarter west of the palace, close to the river."}
+  - {name: The Mint, at: [-9.14740, 38.70835], text: "A low and strong building where the gold from Brazil is coined."}
+  - {name: Rua das Pedras Negras, at: [-9.13455, 38.71045], text: "A narrow street on the slope between the church of the Magdalene and the castle."}
+  - {name: Fish market, at: [-9.13280, 38.70790], text: "A large open place by the river, from where a road leads out of the city."}
+  - {name: Belém, at: [-9.20100, 38.69800], text: "A village by the river with country houses of the king, about 6 km west of the city."}
+
+units:
+  - id: square
+    side: people
+    name: People on the palace square
+    type: crowd
+    track:
+      - {t: 1755-11-01T10:05, at: [-9.13650, 38.70785], frontage_m: 60, depth_m: 40, facing: 180, note: "They come out of the narrow streets to where no wall can fall on them. Many are in their nightclothes."}
+      - {t: 1755-11-01T11:00, at: [-9.13650, 38.70785], frontage_m: 90, depth_m: 50, facing: 180, state: routed, note: "Those at the water’s edge scream that the sea is coming. Many run back among the broken houses, where the ground shakes again."}
+      - {t: 1755-11-01T11:06, at: [-9.13670, 38.70825], frontage_m: 90, depth_m: 25, facing: 180, note: "Friends embrace. Hundreds kneel around the priests and ask to be forgiven."}
+      - {t: 1755-11-01T18:00, at: [-9.13620, 38.70775], frontage_m: 110, depth_m: 50, facing: 180, note: "They sit on their bundles for the night and sing litanies."}
+      - {t: 1755-11-02T09:00, at: [-9.13620, 38.70775], frontage_m: 110, depth_m: 50, facing: 180, note: "Everybody is trying to get into a boat."}
+      - {t: 1755-11-02T10:15, at: [-9.13620, 38.70775], frontage_m: 80, depth_m: 40, facing: 180, note: "The bundles in the square catch fire. People move into the corner by the palace wall."}
+      - {t: 1755-11-02T10:25, at: [-9.13715, 38.70765], frontage_m: 25, depth_m: 50, facing: 90}
+      - {t: 1755-11-03T12:00, at: [-9.13715, 38.70765], frontage_m: 25, depth_m: 50, state: gone}
+  - id: quay
+    side: people
+    name: People on the Stone Quay
+    type: crowd
+    track:
+      - {t: 1755-11-01T10:15, at: [-9.13640, 38.70665], frontage_m: 50, depth_m: 10, facing: 180, note: "The quay looks like a safe place. Boats full of people lie beside it."}
+      - {t: 1755-11-01T11:02, at: [-9.13640, 38.70665], frontage_m: 50, depth_m: 10, facing: 180, state: destroyed, note: "The water takes the quay, the boats and the people."}
+      - {t: 1755-11-01T11:30, at: [-9.13640, 38.70665], frontage_m: 50, depth_m: 10, facing: 180, state: gone}
+  - id: paulo
+    side: people
+    name: People at São Paulo
+    type: crowd
+    track:
+      - {t: 1755-11-01T10:00, at: [-9.14390, 38.70640], frontage_m: 50, depth_m: 25, facing: 180, note: "Canons in purple, priests in the robes of the mass and ladies without shoes kneel side by side. They cry: “Mercy, my God!”"}
+      - {t: 1755-11-01T11:00, at: [-9.14390, 38.70640], frontage_m: 50, depth_m: 25, facing: 180, state: routed, note: "The river comes at them like a mountain. Some are swept away, and others stand in water to the waist."}
+      - {t: 1755-11-01T11:05, at: [-9.14330, 38.70830], frontage_m: 20, depth_m: 40}
+      - {t: 1755-11-01T13:00, at: [-9.14330, 38.70830], frontage_m: 20, depth_m: 40, state: gone}
+  - id: rossio
+    side: people
+    name: People from the Rossio
+    type: crowd
+    track:
+      - {t: 1755-11-01T09:00, at: [-9.13950, 38.71360], frontage_m: 30, depth_m: 50, facing: 0, note: "It is a holiday. Most are on their way to mass or in church."}
+      - {t: 1755-11-01T10:00, at: [-9.13950, 38.71360], frontage_m: 55, depth_m: 80, facing: 0, note: "The injured are carried here. Priests go from one to the next."}
+      - {t: 1755-11-01T12:15, at: [-9.13950, 38.71360], frontage_m: 40, depth_m: 80, facing: 330, state: moving, note: "Smoke rises from São Domingos. They leave for the hills in the north."}
+      - {t: 1755-11-01T12:50, at: [-9.14150, 38.72150], frontage_m: 120, depth_m: 80, note: "They spend the night in the fields. It is very cold."}
+      - {t: 1755-11-04T12:00, at: [-9.14150, 38.72150], frontage_m: 120, depth_m: 80, note: "They live in tents made of sheets and carpets."}
+      - {t: 1755-11-10T15:00, at: [-9.14150, 38.72150], frontage_m: 120, depth_m: 80, state: gone}
+  - id: road
+    side: people
+    name: People leaving by the river road
+    type: crowd
+    track:
+      - {t: 1755-11-01T12:00, at: [-9.13290, 38.70790], frontage_m: 10, depth_m: 80, facing: 70, state: moving, note: "They go east along the river, the only way without houses."}
+      - {t: 1755-11-01T12:25, at: [-9.12300, 38.71250], frontage_m: 10, depth_m: 120, state: moving}
+      - {t: 1755-11-01T13:10, at: [-9.11150, 38.72650], frontage_m: 10, depth_m: 120, state: moving}
+      - {t: 1755-11-01T13:50, at: [-9.10350, 38.73800], frontage_m: 60, depth_m: 60}
+      - {t: 1755-11-02T12:00, at: [-9.10350, 38.73800], frontage_m: 60, depth_m: 60, state: gone}
+  - id: ships
+    side: people
+    name: Ships at anchor
+    type: ship
+    track:
+      - {t: 1755-11-01T09:00, at: [-9.13900, 38.70350], facing: 45, note: "Ships of many countries lie in the river. Their masters see the whole city sway."}
+      - {t: 1755-11-01T11:00, at: [-9.13900, 38.70350], facing: 45, state: disabled, note: "Cables break. Ships spin round, and large boats turn over."}
+      - {t: 1755-11-01T11:06, at: [-9.13780, 38.70250], facing: 200, state: disabled}
+      - {t: 1755-11-01T11:12, at: [-9.13950, 38.70300], facing: 330, state: formed}
+      - {t: 1755-11-02T18:00, at: [-9.13950, 38.70300], facing: 330}
+      - {t: 1755-11-10T18:00, at: [-9.13950, 38.70300], facing: 330}
+  - id: lathams-boat
+    side: letters
+    name: Latham’s boat
+    type: ship
+    commander: latham
+    track:
+      - {t: 1755-11-01T09:25, at: [-9.13500, 38.70500], frontage_m: 3, depth_m: 9}
+      - {t: 1755-11-01T09:40, at: [-9.14400, 38.70250], frontage_m: 3, depth_m: 9}
+      - {t: 1755-11-01T10:15, at: [-9.17000, 38.69600], frontage_m: 3, depth_m: 9, state: gone}
+  - id: nuns
+    side: people
+    name: Nuns of Santa Clara
+    type: crowd
+    track:
+      - {t: 1755-11-01T09:55, at: [-9.12500, 38.71580], frontage_m: 20, depth_m: 15, note: "Their convent has fallen, and 63 of them are dead. The others leave a house that they were never to leave."}
+      - {t: 1755-11-01T10:40, at: [-9.12500, 38.71580], frontage_m: 6, depth_m: 25, state: moving}
+      - {t: 1755-11-01T11:10, at: [-9.12650, 38.72150], frontage_m: 20, depth_m: 15, note: "They walk through the fields on their own and look for relatives or shelter."}
+      - {t: 1755-11-02T12:00, at: [-9.12650, 38.72150], frontage_m: 20, depth_m: 15, state: gone}
+  - id: royal
+    side: court
+    name: The royal family and the court
+    type: crowd
+    commander: joseph
+    track:
+      - {t: 1755-11-01T09:00, at: [-9.20060, 38.69860], frontage_m: 25, depth_m: 20, indoors: true, note: "They heard mass at sunrise and are at Belém for the holiday."}
+      - {t: 1755-11-01T09:50, at: [-9.20060, 38.69900], frontage_m: 40, depth_m: 25, note: "They run into the garden. The house stands, and nobody is hurt."}
+      - {t: 1755-11-10T18:00, at: [-9.20060, 38.69900], frontage_m: 60, depth_m: 40, note: "They live in tents."}
+  - id: diggers
+    side: helpers
+    name: Sampaio’s helpers
+    type: crowd
+    strength: 12
+    track:
+      - {t: 1755-11-03T09:00, at: [-9.13720, 38.71285], frontage_m: 8, depth_m: 6, note: "The priest Monsignor Sampaio climbs through the ruins with a few people. They dig out the living and bury the dead. Their number here is an estimate."}
+      - {t: 1755-11-10T09:00, at: [-9.13720, 38.71285], frontage_m: 8, depth_m: 6, state: moving}
+      - {t: 1755-11-10T09:15, at: [-9.13620, 38.71440], frontage_m: 8, depth_m: 6, note: "They go on for many weeks."}
+      - {t: 1755-11-10T15:00, at: [-9.13620, 38.71440], frontage_m: 8, depth_m: 6, state: gone}
+
+people:
+  - id: chase
+    name: Thomas Chase
+    role: English merchant’s son, 26 years old today
+    side: letters
+    track:
+      - {t: 1755-11-01T09:00, at: [-9.13490, 38.71068], indoors: true}
+      - {t: 1755-11-01T10:05, at: [-9.13490, 38.71068], indoors: true}
+      - {t: 1755-11-01T10:07, at: [-9.13455, 38.71045]}
+      - {t: 1755-11-01T10:40, at: [-9.13455, 38.71045]}
+      - {t: 1755-11-01T10:44, at: [-9.13425, 38.71060], indoors: true}
+      - {t: 1755-11-01T23:00, at: [-9.13425, 38.71060], indoors: true}
+      - {t: 1755-11-01T23:20, at: [-9.13590, 38.70785]}
+      - {t: 1755-11-02T05:00, at: [-9.13590, 38.70785]}
+      - {t: 1755-11-02T05:06, at: [-9.13500, 38.70755]}
+      - {t: 1755-11-02T05:40, at: [-9.13500, 38.70755]}
+      - {t: 1755-11-02T05:45, at: [-9.13690, 38.70765]}
+      - {t: 1755-11-02T09:15, at: [-9.13690, 38.70765]}
+      - {t: 1755-11-02T09:19, at: [-9.13665, 38.70685]}
+      - {t: 1755-11-02T09:50, at: [-9.13665, 38.70685]}
+      - {t: 1755-11-02T09:54, at: [-9.13690, 38.70760]}
+      - {t: 1755-11-02T10:30, at: [-9.13690, 38.70760]}
+      - {t: 1755-11-02T10:33, at: [-9.13760, 38.70795]}
+      - {t: 1755-11-02T12:30, at: [-9.13760, 38.70795]}
+      - {t: 1755-11-02T12:33, at: [-9.13690, 38.70760]}
+      - {t: 1755-11-02T15:50, at: [-9.13690, 38.70760]}
+      - {t: 1755-11-02T15:54, at: [-9.13665, 38.70685]}
+      - {t: 1755-11-02T16:00, at: [-9.13640, 38.70610]}
+      - {t: 1755-11-02T16:20, at: [-9.13150, 38.70700]}
+      - {t: 1755-11-02T16:45, at: [-9.12000, 38.71280]}
+      - {t: 1755-11-02T17:05, at: [-9.12010, 38.71390]}
+      - {t: 1755-11-02T18:00, at: [-9.11380, 38.72470]}
+    events:
+      - {t: 1755-11-01T09:45, kind: action, text: "He runs up to a room with windows on all sides at the top of the house. The walls around him grind together, and he falls.", told: ["about three quarters after nine o’clock (Chase himself)", "09:45"]}
+      - {t: 1755-11-01T09:52, kind: wounded, text: "He wakes between four high walls. His right arm is broken, and he cannot see how he will ever get out."}
+      - {t: 1755-11-01T10:10, kind: action, text: "He has crept through a hole into the next house and down to the street. Where three streets meet he can go no further."}
+      - {t: 1755-11-01T14:00, kind: action, text: "He lies in a garden room and eats a little fish.", told: ["about two o’clock (Chase himself)", "14:00"]}
+      - {t: 1755-11-01T17:00, kind: action, text: "The fire is close. He begs Forg to kill him and not to leave him to the flames.", told: ["till about five o’clock (Chase himself)", "17:00"]}
+      - {t: 1755-11-01T23:00, kind: action, text: "Two servants carry him away in a chair, under a quilt.", told: ["about eleven o’clock (Chase himself)", "23:00"]}
+      - {t: 1755-11-02T10:20, kind: action, text: "His quilt catches fire. Somebody pulls it off him and stamps the flames out."}
+      - {t: 1755-11-02T11:30, kind: action, text: "An Irish woman who knew his father gives him a large piece of watermelon."}
+      - {t: 1755-11-02T18:00, kind: leaves, text: "He reaches the country house of a friend. A surgeon will have to set his arm."}
+    later: "He sailed to England at the end of November and wrote all this to his mother on 31 December. He lived until 1788."
+  - id: forg
+    name: John Ernest Forg
+    role: Merchant from Hamburg
+    side: helpers
+    track:
+      - {t: 1755-11-01T10:20, at: [-9.13440, 38.71046]}
+      - {t: 1755-11-01T10:40, at: [-9.13440, 38.71046]}
+      - {t: 1755-11-01T10:43, at: [-9.13418, 38.71066]}
+      - {t: 1755-11-01T23:20, at: [-9.13418, 38.71066]}
+      - {t: 1755-11-01T23:40, at: [-9.13580, 38.70780]}
+      - {t: 1755-11-02T10:30, at: [-9.13695, 38.70770]}
+      - {t: 1755-11-02T10:33, at: [-9.13755, 38.70790]}
+      - {t: 1755-11-02T12:30, at: [-9.13755, 38.70790]}
+      - {t: 1755-11-02T12:33, at: [-9.13695, 38.70770]}
+      - {t: 1755-11-02T12:50, at: [-9.13695, 38.70770]}
+      - {t: 1755-11-02T12:54, at: [-9.13650, 38.70690]}
+    events:
+      - {t: 1755-11-01T10:40, kind: action, text: "He finds Chase lying before his door. “Let me carry you upstairs, and try what we can do for you.”"}
+      - {t: 1755-11-01T14:00, kind: action, text: "He sends servants to fetch an old lame lady who was left alone, and gives dinner to everybody in his garden.", told: ["about two o’clock (Chase)", "14:00"]}
+      - {t: 1755-11-01T17:30, kind: action, text: "Every half hour he climbs to the roof to see where the fire is."}
+      - {t: 1755-11-02T10:30, kind: action, text: "He carries Chase out of the heat to a corner by the palace."}
+      - {t: 1755-11-02T12:54, kind: leaves, text: "He goes to the river with his old uncle and the lame lady to look for a boat."}
+  - id: carriers
+    name: Two Black servants
+    role: Their names are not told
+    side: helpers
+    track:
+      - {t: 1755-11-02T04:50, at: [-9.13575, 38.70790]}
+      - {t: 1755-11-02T05:00, at: [-9.13575, 38.70790]}
+      - {t: 1755-11-02T05:06, at: [-9.13508, 38.70760]}
+      - {t: 1755-11-02T05:40, at: [-9.13508, 38.70760]}
+      - {t: 1755-11-02T05:45, at: [-9.13700, 38.70760]}
+      - {t: 1755-11-02T15:50, at: [-9.13700, 38.70760]}
+      - {t: 1755-11-02T15:54, at: [-9.13670, 38.70690]}
+      - {t: 1755-11-02T16:00, at: [-9.13645, 38.70612]}
+      - {t: 1755-11-02T16:20, at: [-9.13155, 38.70702]}
+      - {t: 1755-11-02T16:45, at: [-9.12005, 38.71282]}
+      - {t: 1755-11-02T17:05, at: [-9.12015, 38.71388]}
+      - {t: 1755-11-02T18:00, at: [-9.11385, 38.72466]}
+    events:
+      - {t: 1755-11-02T05:00, kind: action, text: "They carry Chase away from the flames, and then the bundles of the family they work for.", told: ["about five o’clock (Chase)", "05:00"]}
+      - {t: 1755-11-02T15:50, kind: action, text: "One of them has found a boat for eighteen shillings and takes Chase on his back."}
+      - {t: 1755-11-02T17:10, kind: action, text: "They take turns to carry him. They are so tired that he expects them to fall at every step."}
+      - {t: 1755-11-02T18:00, kind: leaves}
+  - id: paulo-writer
+    name: An Englishman at São Paulo
+    role: His name is not told
+    side: letters
+    track:
+      - {t: 1755-11-01T09:00, at: [-9.14600, 38.70860], indoors: true}
+      - {t: 1755-11-01T09:54, at: [-9.14600, 38.70860], indoors: true}
+      - {t: 1755-11-01T09:59, at: [-9.14415, 38.70680]}
+      - {t: 1755-11-01T11:00, at: [-9.14415, 38.70680]}
+      - {t: 1755-11-01T11:01, at: [-9.14405, 38.70695]}
+      - {t: 1755-11-01T11:08, at: [-9.14405, 38.70695]}
+      - {t: 1755-11-01T11:12, at: [-9.14490, 38.70805]}
+      - {t: 1755-11-01T12:20, at: [-9.14490, 38.70805]}
+      - {t: 1755-11-01T12:26, at: [-9.14680, 38.70815]}
+      - {t: 1755-11-01T18:00, at: [-9.14680, 38.70815]}
+    events:
+      - {t: 1755-11-01T09:45, kind: action, text: "He is finishing a letter when the table trembles. First he thinks of coaches in the street.", told: ["between the hours of nine and ten (he himself)", "09:00", "10:00"]}
+      - {t: 1755-11-01T09:56, kind: action, text: "He climbs over the ruins of the church to get to the river."}
+      - {t: 1755-11-01T11:01, kind: action, text: "He holds on to a large beam until the water runs back."}
+      - {t: 1755-11-01T12:26, kind: action, text: "At the Mint he meets the one officer who has not run away."}
+      - {t: 1755-11-01T18:00, kind: leaves, text: "The burning city is so bright that he can read by it."}
+    later: "Charles Davy, a clergyman, printed his report in England. It is often called Davy’s own, but Davy was not there."
+  - id: officer
+    name: The officer at the Mint
+    role: A nobleman’s son of 17 or 18
+    side: helpers
+    track:
+      - {t: 1755-11-01T09:00, at: [-9.14690, 38.70822]}
+      - {t: 1755-11-04T12:00, at: [-9.14690, 38.70822]}
+    events:
+      - {t: 1755-11-01T10:00, kind: action, text: "His soldiers run away. He stays at the gate."}
+      - {t: 1755-11-02T12:00, kind: action, text: "He has the buildings next to the Mint pulled down, so that the fire cannot jump over."}
+      - {t: 1755-11-04T12:00, kind: leaves, text: "After three days on guard he has saved the Mint and its gold."}
+  - id: merchant
+    name: An English merchant
+    role: His name is not told
+    side: letters
+    track:
+      - {t: 1755-11-01T09:00, at: [-9.13720, 38.70990], indoors: true}
+      - {t: 1755-11-01T10:30, at: [-9.13720, 38.70990], indoors: true}
+      - {t: 1755-11-01T10:42, at: [-9.13680, 38.70800]}
+      - {t: 1755-11-01T12:00, at: [-9.13680, 38.70800]}
+      - {t: 1755-11-01T12:06, at: [-9.13300, 38.70800]}
+      - {t: 1755-11-01T12:30, at: [-9.13300, 38.70800]}
+      - {t: 1755-11-01T12:48, at: [-9.12300, 38.71250]}
+      - {t: 1755-11-01T13:20, at: [-9.11150, 38.72650]}
+      - {t: 1755-11-01T13:50, at: [-9.10350, 38.73800]}
+    events:
+      - {t: 1755-11-01T09:45, kind: action, text: "His books fall from their shelves. He gets dressed, and then the second shock comes. He waits on a stone staircase for the house to fall.", told: ["about ten of the clock (he himself)", "09:45", "10:15"]}
+      - {t: 1755-11-01T10:10, kind: action, text: "He digs his housekeeper out of the rubble and leaves her with an Irish family next door. No surgeon can be found."}
+      - {t: 1755-11-01T11:00, kind: action, text: "He sees the river rise more than twenty feet and sink again within a minute.", told: ["at about eleven of the clock (he himself)", "11:00"]}
+      - {t: 1755-11-01T12:00, kind: action, text: "He goes to the fish market and joins a family who sit looking at the ruins of their house.", told: ["till about twelve (he himself)", "12:00"]}
+      - {t: 1755-11-01T13:50, kind: leaves, text: "He reaches the country house of another Englishman, about five kilometres to the east. Several families find shelter there."}
+    later: "The next days he came back for his books. When he sent for more, his house was on fire. His housekeeper lived."
+  - id: fowke
+    name: Fowke and his family
+    role: English merchant
+    side: letters
+    track:
+      - {t: 1755-11-01T09:00, at: [-9.13750, 38.71050], indoors: true}
+      - {t: 1755-11-01T10:10, at: [-9.13750, 38.71050], indoors: true}
+      - {t: 1755-11-01T10:15, at: [-9.13700, 38.71120]}
+      - {t: 1755-11-01T10:30, at: [-9.13700, 38.71120]}
+      - {t: 1755-11-01T10:45, at: [-9.13940, 38.71340]}
+      - {t: 1755-11-01T11:15, at: [-9.13940, 38.71340]}
+      - {t: 1755-11-01T11:45, at: [-9.14100, 38.72100]}
+      - {t: 1755-11-02T11:35, at: [-9.14100, 38.72100]}
+      - {t: 1755-11-02T13:30, at: [-9.10800, 38.79300]}
+    events:
+      - {t: 1755-11-01T09:45, kind: action, text: "He runs for a stone arch, and two others follow. One of them, Francisco, dies on the way.", told: ["about ten o’clock (Fowke himself)", "09:45", "10:15"]}
+      - {t: 1755-11-01T10:10, kind: action, text: "They pull his brother’s son Harry out of the rubble, hurt but alive."}
+      - {t: 1755-11-01T10:45, kind: action, text: "On the Rossio only three of his people are still with him. A young man named Neb goes back to look for the others."}
+      - {t: 1755-11-01T12:00, kind: action, text: "In the fields the third shock forces them to lie down."}
+      - {t: 1755-11-02T11:35, kind: action, text: "After a night in his nightgown and slippers he sets out for Sacavém.", told: ["half an hour after eleven o’clock (Fowke himself)", "11:30", "11:40"]}
+      - {t: 1755-11-02T13:30, kind: leaves, text: "In Sacavém he hears that both families are alive.", told: ["about one o’clock (Fowke himself)", "12:45", "13:30"]}
+    later: "Sixteen days after the fire the rubble was still so hot that it set baskets alight."
+  - id: wolfall
+    name: Richard Wolfall
+    role: English surgeon
+    side: letters
+    track:
+      - {t: 1755-11-01T10:20, at: [-9.13600, 38.70800]}
+      - {t: 1755-11-01T13:00, at: [-9.13600, 38.70800]}
+    events:
+      - {t: 1755-11-01T12:00, kind: action, text: "He sees walls open from top to bottom, more than a hand wide, and close again.", told: ["about twelve o’clock (Wolfall himself)", "12:00"]}
+      - {t: 1755-11-01T13:00, kind: leaves, text: "He is one of three English surgeons. They have neither instruments nor bandages."}
+  - id: latham
+    name: J. Latham
+    role: English merchant
+    side: letters
+    track:
+      - {t: 1755-11-01T09:25, with: lathams-boat}
+    events:
+      - {t: 1755-11-01T09:40, kind: action, text: "His boat shakes as if it had run aground, in the middle of the river. Then he sees the houses fall."}
+      - {t: 1755-11-01T10:10, kind: leaves}
+      - {t: 1755-11-01T11:00, kind: action, text: "He has been ashore in a village for a quarter of an hour. The water comes over the road, and he runs for the high ground."}
+  - id: clergyman
+    name: An English clergyman
+    role: New in the city, here for his health
+    side: people
+    track:
+      - {t: 1755-11-01T09:00, at: [-9.13380, 38.71260]}
+      - {t: 1755-11-01T19:30, at: [-9.13380, 38.71260]}
+    events:
+      - {t: 1755-11-01T09:45, kind: action, text: "He is taking a walk on the platform of the castle and sees the city fall below him."}
+      - {t: 1755-11-01T18:30, kind: action, text: "A crowd closes round him, and he fears for his life. But the priests only want to save his soul and baptise him. Then they kneel and embrace him."}
+      - {t: 1755-11-01T19:30, kind: leaves}
+  - id: mendonca
+    name: Joaquim Moreira de Mendonça
+    role: Keeper of the city’s land register
+    side: letters
+    track:
+      - {t: 1755-11-01T09:00, at: [-9.13600, 38.72620]}
+      - {t: 1755-11-01T10:00, at: [-9.13600, 38.72620]}
+      - {t: 1755-11-01T10:03, at: [-9.13560, 38.72570]}
+      - {t: 1755-11-10T18:00, at: [-9.13560, 38.72570]}
+    events:
+      - {t: 1755-11-01T09:40, kind: action, text: "He feels the shock in his garden. It lasts six or seven minutes, with two short pauses.", told: ["a little after half past nine (Mendonça himself)", "09:30", "09:45"]}
+      - {t: 1755-11-01T20:00, kind: action, text: "Thousands flee from the field before his house, because the fire may reach the powder in the castle. He stays to guard the register."}
+      - {t: 1755-11-10T15:00, kind: leaves}
+    later: "In 1758 he printed a history of the world’s earthquakes, with the fullest report on this one."
+  - id: joseph
+    name: King Joseph I
+    role: King of Portugal
+    side: court
+    track:
+      - {t: 1755-11-01T09:00, with: royal}
+    events:
+      - {t: 1755-11-01T10:00, kind: action, text: "A stone is said to have grazed the queen’s neck on the stairs."}
+      - {t: 1755-11-04T10:00, kind: command, text: "He lets food into the city free of tax and orders that looters be tried and hanged on the same day."}
+    later: "He never again wanted to live between stone walls. His next palace was built of wood."
+  - id: carvalho
+    name: Sebastião José de Carvalho e Melo
+    role: The king’s minister
+    side: court
+    track:
+      - {t: 1755-11-01T14:00, at: [-9.20030, 38.69930]}
+      - {t: 1755-11-10T18:00, at: [-9.20030, 38.69930]}
+    events:
+      - {t: 1755-11-04T10:00, kind: action, text: "He writes one order after another: guard the roads, bury the dead, keep the prices of October."}
+    later: "He ruled Portugal in the king’s name until 1777. He is known by a title he got in 1769, Marquis of Pombal."
+  - id: girl
+    name: A girl in the Rua dos Canos
+    role: Buried for nine days
+    side: people
+    track:
+      - {t: 1755-11-10T09:30, at: [-9.13605, 38.71455]}
+      - {t: 1755-11-10T18:00, at: [-9.13605, 38.71455]}
+    events:
+      - {t: 1755-11-10T10:00, kind: action, text: "She is taken out of the ruins alive. The hour is an estimate, and nobody wrote down her name.", told: ["after nine days (Mendonça)", "09:30", "18:00"]}
+      - {t: 1755-11-10T15:00, kind: leaves}
+
+moments:
+  - t: 1755-11-01T09:20
+    title: All Saints’ Day
+    city_year: 1754
+    view: {center: [-9.1380, 38.7095], height: 2300, tilt: 55, heading: 10}
+    body:
+      - "It is Saturday, a holiday, sunny and as warm as summer. Lisbon is rich from the gold and sugar of Brazil, where enslaved people dig and plant. By the river stands the king’s palace, and beside it an opera house that opened this spring."
+      - "The churches are full. Candles burn on every altar. The narrow streets behind the square have houses of four, five and six floors."
+    facts: [["People in the city", "about 200,000, by a modern estimate"], ["The day", "All Saints, 1 November 1755"]]
+  - t: 1755-11-01T09:41
+    title: The room at the top of the house
+    view: {center: [-9.1348, 38.7103], height: 420, tilt: 52, heading: 10}
+    body:
+      - "Thomas Chase turns 26 today, in the house where he was born. He is opening a drawer when the ground trembles. He knows at once what it is and runs up to a room with windows all round, to see if the other houses shake too."
+      - "They do. The walls of the whole street grind against each other, and the house next door falls. Then the floor goes from under him. He wakes four floors down, in a gap two feet wide, with his mouth full of rubble and a broken arm."
+    facts: [["The first shock", "a little after half past nine"], ["How long", "between three and a half and seven minutes"]]
+    doubt: "The witnesses put the first shock between twenty to ten and ten o’clock. The 3D city shows the houses whole until the fires are out. How many had fallen, and which, is not known street by street."
+  - t: 1755-11-01T10:07
+    title: Whoever is left
+    view: {center: [-9.1361, 38.7105], height: 560, tilt: 54, heading: 0}
+    body:
+      - "Dust hides the sun. A second shock brings down what was cracked. An English merchant digs his housekeeper out of the rubble at their own door. A few streets away the Fowke family climb over what was their street and call each other’s names."
+      - "Chase has crawled through a hole into the next house. A Portuguese man, white with dust, puts him in a chair and prays, and then runs for his life. Chase gets as far as the corner. People he knows stand near him, too stunned to notice, until a man from Hamburg named Forg opens his door."
+    doubt: "Two of these reports came out in London within weeks. The merchant did not sign his. Where exactly his house stood he does not say, and the map guesses."
+  - t: 1755-11-01T10:25
+    title: To the river
+    view: {center: [-9.1385, 38.7074], height: 900, tilt: 55, heading: 10}
+    body:
+      - "Most people think the same thing: away from the walls. They run to the great square before the palace, to the new Stone Quay and to the bank of the river at São Paulo. Purple robes, nightshirts and bare feet are side by side."
+      - "An Englishman who lived near São Paulo has climbed over the ruins of its church. Around him everybody kneels and cries for mercy. From here one can hear the same cry from the hill above."
+  - t: 1755-11-01T10:59
+    title: The sea comes in
+    view: {center: [-9.1441, 38.7070], height: 420, tilt: 55, heading: 200}
+    body:
+      - "Somebody shouts that the sea is coming. There is no wind, but the river heaves and swells. Then a mass of water rises like a mountain and rushes at the shore, roaring."
+      - "The Englishman gets hold of a large beam and hangs on. Many around him are swept away. Within a minute the river runs back, and ships that lay in deep water stand on the ground. It comes back at least twice more."
+    facts: [["Height", "over 6 metres, as the merchant saw it"], ["How far it reached", "about 250 metres into the city"], ["Drowned in Lisbon", "about 900, by a modern estimate"]]
+    doubt: "The merchant guesses that it was eleven o’clock. Others leave only about 40 minutes between the shock and the wave, and the Englishman at São Paulo even less. The map cannot show the water rising."
+  - t: 1755-11-01T11:03
+    title: The Stone Quay
+    view: {center: [-9.1365, 38.7070], height: 480, tilt: 55, heading: 190}
+    body:
+      - "The quay is new, built of rough marble, and merchants land their goods on it. This morning it filled with people who felt safe there. When the water falls back, the quay is gone, with everybody on it and the boats beside it."
+      - "In the square people run back into the broken streets in fear of the river, and the ground shakes once more. Some of them die there, under walls that had held until now."
+    facts: [["On the quay", "300 people (Chase), 3,000 (Latham)"]]
+    doubt: "All Lisbon said that the earth had swallowed the quay. Two engineers looked later and found its stones in the river bed, rolled there by the water. Chase was told that it sank about noon."
+  - t: 1755-11-01T12:00
+    title: Out of the city
+    view: {center: [-9.1350, 38.7125], height: 2600, tilt: 50, heading: 10}
+    body:
+      - "The third great shock comes at noon. The surgeon Wolfall sees walls open and close again. He could help the injured, but he has no bandage and no knife. Now whoever can walk leaves the city."
+      - "The merchant goes east along the river, the only one in his group with a hat and shoes. The Fowkes lie flat in the fields to the north. Behind them smoke rises in several places, first from São Domingos. In the churches the candles of the feast have fallen among curtains and beams."
+    facts: [["Fires seen at once", "in six or seven places"]]
+  - t: 1755-11-01T14:00
+    title: Dinner in the garden
+    view: {center: [-9.1344, 38.7105], height: 330, tilt: 52, heading: 20}
+    body:
+      - "The dust settles and the sun comes out. High up behind his house Forg has a garden, and English, Dutch, Irish and Portuguese neighbours sit in it. He has had some fish cooked. They should eat, he says, before they go."
+      - "They thank him and leave, and nobody offers to take Chase along. Forg stays with him, and with his old uncle and a lame lady whom he has had fetched from her empty house. From his bed Chase can see the fire."
+  - t: 1755-11-01T18:15
+    title: A fire nobody puts out
+    view: {center: [-9.1385, 38.7112], height: 2100, tilt: 55, heading: 0}
+    body:
+      - "When it grows dark the whole city is bright enough to read by. The wind has risen. The fires have grown together, and those who could fight them are gone. People still lie in the ruins with broken legs, and in the royal hospital are patients who cannot get up."
+      - "A rumour says that the fire will reach the powder in the castle. Thousands more flee in the night. Later many believed that thieves had spread it, to have the city for themselves."
+    facts: [["The city burned", "for five or six days"], ["Lost", "the opera, the palace and its library, and the papers of the state"]]
+    doubt: "Some men were hanged for setting fires, and one is said to have confessed that he burned the palace. But the merchant wrote that smoke rose in six or seven places within minutes. The map does not show the flames."
+  - t: 1755-11-01T23:00
+    title: The chair
+    view: {center: [-9.1354, 38.7100], height: 700, tilt: 54, heading: 0}
+    body:
+      - "Forg puts on his hat and cloak. There is one way left, he says. A man who may be his nephew and two servants carry Chase down the hill in a chair, and a man with a torch walks ahead. Voices call for help from the dark."
+      - "They pass the church of the Magdalene. Its doors are open and people are inside. At the end of the Rua Nova both sides of the street are on fire. In the square the palace burns slowly. They lay Chase under a market stall, and for the first time he thinks that he may live."
+    facts: [["Told by", "Thomas Chase, in a letter to his mother"]]
+  - t: 1755-11-02T10:16
+    title: Fire on every side
+    view: {center: [-9.1364, 38.7074], height: 480, tilt: 54, heading: 340}
+    body:
+      - "At five this Sunday morning the wind turned and drove the fire down to the square. The custom house burned, then the timber on the shore, then the palace for a second time. Boats came at nine and were full at once."
+      - "Now bundles burn all over the square. A mule with its harness on fire gallops through the crowd. Forg carries Chase into a corner by the palace wall. People kneel round him with a crucifix. He is a Protestant and pretends to have fainted. Then the wind drops, and the flames stand still."
+  - t: 1755-11-02T15:50
+    title: Eighteen shillings
+    view: {center: [-9.1345, 38.7078], height: 900, tilt: 52, heading: 30}
+    body:
+      - "Forg has gone to look for a boat and has not come back. The family that Chase lies beside will not take him along. He asks if one of the two Black servants with them may help him. The man goes, bargains, and comes back with a place for eighteen shillings."
+      - "The boatmen put them ashore too early. They call Chase a heretic, and the servants devils. The two carry him on their shoulders in turns for more than a mile, along a road full of silent people. At nightfall they reach the country house of a friend, and Chase gives each of them eighteen shillings."
+    doubt: "Chase tells the names of their masters, but not theirs. Nor does he say if they were free. Forg did come back, it turned out, and searched the square for him in vain."
+  - t: 1755-11-04T10:00
+    title: Orders from a tent
+    city_year: 1755
+    view: {center: [-9.2006, 38.6984], height: 620, tilt: 54, heading: 350}
+    body:
+      - "The king and his family were at Belém when it happened, and their house stood firm. Now they live in tents and will not go indoors. The minister Carvalho sends out orders. Food comes in without tax, prices may not rise, and nobody may leave without a pass."
+      - "Looters are tried and hanged on the same day, on six high gallows. Priests and soldiers bury the dead. At the palace of Palhavã the king’s three half-brothers feed more than a thousand people in their garden for months."
+    facts: [["Hanged", "at least 34 people. Chase heard of more than 80"]]
+    doubt: "Asked what to do, the minister is said to have answered: “Bury the dead and heal the living.” None of the letters used here has these words."
+  - t: 1755-11-10T10:00
+    title: After nine days
+    view: {center: [-9.1368, 38.7140], height: 1500, tilt: 55, heading: 0}
+    body:
+      - "The middle of the city is ash. The rest is full of broken houses, and hardly anybody lives in it. In the Rua dos Canos helpers pull a girl out of the ruins. She has lived there for nine days."
+      - "The priest Sampaio has gone through the rubble since the first days. He will bury 240 people. Nobody knows how many died. Mendonça, who asked in every way he could think of, came to ten thousand. Most others put it far higher."
+    facts: [["Dead in Lisbon", "10,000 (Mendonça, 1758), 30,000 to 40,000 (a modern estimate)"], ["Dead elsewhere", "thousands, above all in Morocco"], ["Burned", "about a third of the city"], ["Fit to live in", "less than a third of the houses"]]
+    doubt: "The English letters speak of 40,000 to 60,000 dead in the city. Mendonça answers that people had fled to every corner of the country, and that nobody had counted them. He does not say who dug out the girl. The map puts Sampaio’s helpers there."
+  - t: 1755-11-10T16:00
+    title: A city with straight streets
+    city_year: 1785
+    view: {center: [-9.1378, 38.7098], height: 1500, tilt: 55, heading: 0}
+    body:
+      - "The king decides to build Lisbon again in the same place. Within six months more than nine thousand huts stand in squares and fields. The engineer Manuel da Maia plans wide, straight streets, and houses with a wooden frame inside the walls that can sway without falling."
+      - "The map shows the same view thirty years later. In every parish the priest had to answer how long the ground shook, what the sea did and how many had died. Scientists still use those answers."
+    facts: [["Huts built", "over 9,000 in six months"], ["Felt", "all over Portugal, and in Spain and Morocco"]]
+
+notes:
+  - "The story follows people who wrote down what they saw. Chase’s letter was printed in 1813, the others in 1755 to 1758. Most of these letter writers were English merchants, and they were much better off than most people in the city. Only Mendonça writes as a man of Lisbon, and the poor speak in none of them."
+  - "The hours do not agree. The first shock is put at 9.40, at a quarter to ten and at about ten. Each person has the hour that they gave themselves. Times without a source are estimates."
+  - "The ways that people took, the places of their houses and of the gates in the river wall are estimates. So are the country house east of the city and the village where Latham landed. Most writers name no more than a street or a church. The shore is that of the 3D city."
+  - "The 3D city stands as it was in 1754 until the fires are out, and then as it was after them. In truth walls and roofs lay in every street from the first minutes. Neither the water nor the flames are shown."
+  - "The English of Mendonça’s words is ours."
+sources:
+  - {title: "Thomas Chase, letter to his mother of 31 December 1755, part 1 (The Gentleman’s Magazine, February 1813)", url: "https://archive.org/details/sim_gentlemans-magazine_1813-02_83"}
+  - {title: "Thomas Chase, letter to his mother, part 2 (The Gentleman’s Magazine, March 1813)", url: "https://archive.org/details/sim_gentlemans-magazine_1813-03_83"}
+  - {title: "Thomas Chase, letter to his mother, part 3 (The Gentleman’s Magazine, April 1813)", url: "https://archive.org/details/sim_gentlemans-magazine_1813-04_83"}
+  - {title: "The earthquake at Lisbon, a survivor’s report printed by Charles Davy (Internet Modern History Sourcebook)", url: "https://sourcebooks.fordham.edu/mod/1755lisbonquake.asp"}
+  - {title: "An account of the late dreadful earthquake and fire, by a merchant resident there (London, 1755)", url: "https://archive.org/details/bim_eighteenth-century_an-account-of-the-late-d_merchant-resident-there_1755"}
+  - {title: "A genuine letter to Mr Joseph Fowke from his brother near Lisbon (London, 1755)", url: "https://archive.org/details/bim_eighteenth-century_a-genuine-letter-to-mr-_fowke-francis-resident_1755"}
+  - {title: "Letters of Wolfall, Sacchetti, Latham and others (Philosophical Transactions 49, 1755)", url: "https://archive.org/details/jstor-104952"}
+  - {title: "Joachim Joseph Moreira de Mendonça, Historia universal dos terremotos (Lisbon, 1758)", url: "https://archive.org/details/historiauniversa00mend"}
+  - {title: "Baptista and Miranda, Revision of the Portuguese catalog of tsunamis (2009)", url: "https://nhess.copernicus.org/articles/9/25/2009/"}
+  - {title: "Baptista and others, Potential inundation of Lisbon downtown by a 1755-like tsunami (2011)", url: "https://nhess.copernicus.org/articles/11/3319/2011/"}
+  - {title: "1755 Lisbon earthquake (Wikipedia)", url: "https://en.wikipedia.org/wiki/1755_Lisbon_earthquake"}
