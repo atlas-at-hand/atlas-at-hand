@@ -1,0 +1,647 @@
+id: bouvines-1214
+name: Battle of Bouvines
+kind: battle
+summary: >-
+  On a hot Sunday an emperor's army catches the king of France at a bridge. He turns round and fights, is pulled off his horse by foot soldiers, and wins. On his way home peasants laugh at the captured count of Flanders.
+checked: false
+war: anglo-french-war-1202
+step: 2
+start: "1214-07-27T10:30"
+end: "1214-07-28T12:00"
+view: { center: [3.21555, 50.58510], size_km: [5.0, 3.4] }
+sides:
+  - { id: french, name: "Philip II's army", ink: blue, polities: [france] }
+  - { id: allies, name: "Otto IV and his allies", ink: orange, polities: [hre, flanders, england] }
+  - { id: country, name: "Country people", ink: slate }
+units:
+  - id: rearguard
+    side: french
+    name: "Rearguard: light horse, crossbowmen and men from Champagne"
+    short: "Rearguard"
+    type: cavalry
+    commander: melun
+    track:
+      - { t: "1214-07-27T10:30", at: [3.29000, 50.58750], facing: 100, frontage_m: 200, depth_m: 60, state: formed, note: "The viscount of Melun keeps watch from a rise, more than three miles from the king (William the Breton). Which rise is unknown." }
+      - { t: "1214-07-27T11:30", at: [3.28000, 50.58580], facing: 100, frontage_m: 200, depth_m: 60, state: engaged, note: "They hold off the enemy 'with greatest difficulty and danger' (William the Breton)." }
+      - { t: "1214-07-27T12:45", at: [3.23800, 50.58000], facing: 100, frontage_m: 200, depth_m: 60, state: engaged }
+      - { t: "1214-07-27T13:35", at: [3.21445, 50.58145], facing: 48, frontage_m: 200, depth_m: 40, state: formed }
+      - { t: "1214-07-27T14:40", at: [3.21445, 50.58145], facing: 48, frontage_m: 200, depth_m: 40, state: moving }
+      - { t: "1214-07-27T14:55", at: [3.21952, 50.58338], facing: 48, frontage_m: 200, depth_m: 40, state: engaged, note: "The viscount's knights ride right through the Flemish ranks and back by another way (William the Breton)." }
+      - { t: "1214-07-27T15:15", at: [3.21566, 50.58153], facing: 48, frontage_m: 200, depth_m: 40, state: formed }
+      - { t: "1214-07-27T15:40", at: [3.21898, 50.58295], facing: 48, frontage_m: 200, depth_m: 40, state: engaged }
+      - { t: "1214-07-27T17:00", at: [3.21940, 50.58319], facing: 48, frontage_m: 200, depth_m: 40, state: engaged }
+      - { t: "1214-07-27T17:20", at: [3.21762, 50.58229], facing: 48, frontage_m: 200, depth_m: 40, state: formed }
+      - { t: "1214-07-27T19:45", at: [3.21762, 50.58229], facing: 48, frontage_m: 200, depth_m: 40, state: moving }
+      - { t: "1214-07-27T20:30", at: [3.17200, 50.58300], facing: 300, frontage_m: 200, depth_m: 60, state: formed }
+      - { t: "1214-07-28T09:00", at: [3.17200, 50.58300], facing: 300, frontage_m: 200, depth_m: 60, state: moving }
+      - { t: "1214-07-28T10:00", at: [3.19500, 50.57350], facing: 300, frontage_m: 200, depth_m: 60, state: moving }
+      - { t: "1214-07-28T11:30", at: [3.20900, 50.54800], facing: 300, frontage_m: 200, depth_m: 60, state: gone }
+  - id: soissons
+    side: french
+    name: "Mounted sergeants from the valley of Soissons"
+    short: "Sergeants"
+    type: cavalry
+    strength: 150
+    track:
+      - { t: "1214-07-27T11:00", at: [3.21500, 50.57700], facing: 285, frontage_m: 50, depth_m: 350, state: moving }
+      - { t: "1214-07-27T11:50", at: [3.17600, 50.58220], facing: 300, frontage_m: 60, depth_m: 300, state: formed }
+      - { t: "1214-07-27T12:50", at: [3.17600, 50.58220], facing: 300, frontage_m: 60, depth_m: 300, state: moving, note: "'To arms!' Trumpets call back those who have crossed the bridge (William the Breton)." }
+      - { t: "1214-07-27T13:10", at: [3.19600, 50.57700], facing: 300, frontage_m: 60, depth_m: 300, state: moving }
+      - { t: "1214-07-27T13:40", at: [3.21854, 50.58004], facing: 48, frontage_m: 220, depth_m: 20, state: formed, note: "Sergeants are not knights. They have been picked to ride first (William the Breton)." }
+      - { t: "1214-07-27T14:00", at: [3.21854, 50.58004], facing: 48, frontage_m: 220, depth_m: 20, state: moving }
+      - { t: "1214-07-27T14:05", at: [3.22159, 50.58178], facing: 48, frontage_m: 220, depth_m: 20, state: engaged, note: "The Flemish knights do not even ride out against them. They stand and kill the horses (William the Breton)." }
+      - { t: "1214-07-27T14:30", at: [3.22148, 50.58172], facing: 48, frontage_m: 220, depth_m: 20, state: disabled, note: "Nearly all have lost their horses. They fight on, on foot (William the Breton)." }
+      - { t: "1214-07-27T17:10", at: [3.22085, 50.58136], facing: 48, frontage_m: 220, depth_m: 20, state: formed }
+      - { t: "1214-07-27T19:45", at: [3.22085, 50.58136], facing: 48, frontage_m: 220, depth_m: 20, state: moving }
+      - { t: "1214-07-27T21:00", at: [3.17200, 50.58350], facing: 48, frontage_m: 220, depth_m: 20, state: formed }
+      - { t: "1214-07-28T09:00", at: [3.17200, 50.58350], facing: 48, frontage_m: 220, depth_m: 20, state: gone }
+  - id: champagne
+    side: french
+    name: "Knights of Champagne"
+    short: "Champagne"
+    type: cavalry
+    strength: 180
+    track:
+      - { t: "1214-07-27T11:00", at: [3.21500, 50.57700], facing: 285, frontage_m: 50, depth_m: 350, state: moving }
+      - { t: "1214-07-27T12:00", at: [3.17600, 50.58220], facing: 300, frontage_m: 60, depth_m: 300, state: formed }
+      - { t: "1214-07-27T12:50", at: [3.17600, 50.58220], facing: 300, frontage_m: 60, depth_m: 300, state: moving, note: "'To arms!' Trumpets call back those who have crossed the bridge (William the Breton)." }
+      - { t: "1214-07-27T13:10", at: [3.19650, 50.57650], facing: 300, frontage_m: 60, depth_m: 300, state: moving }
+      - { t: "1214-07-27T13:40", at: [3.21776, 50.57911], facing: 48, frontage_m: 330, depth_m: 25, state: formed, note: "'Extend yourselves through the field,' Guérin tells them, so that all can fight in one line (William the Breton)." }
+      - { t: "1214-07-27T14:15", at: [3.21776, 50.57911], facing: 48, frontage_m: 330, depth_m: 25, state: moving }
+      - { t: "1214-07-27T14:25", at: [3.22093, 50.58104], facing: 48, frontage_m: 330, depth_m: 25, state: engaged, note: "They meet the Flemish knights who have ridden out, and take Gauthier de Ghistelles and Buridan (William the Breton)." }
+      - { t: "1214-07-27T17:00", at: [3.22159, 50.58178], facing: 48, frontage_m: 330, depth_m: 25, state: engaged }
+      - { t: "1214-07-27T17:20", at: [3.22043, 50.58112], facing: 48, frontage_m: 330, depth_m: 25, state: formed }
+      - { t: "1214-07-27T19:45", at: [3.22043, 50.58112], facing: 48, frontage_m: 330, depth_m: 25, state: moving }
+      - { t: "1214-07-27T20:50", at: [3.17400, 50.58420], facing: 48, frontage_m: 330, depth_m: 25, state: formed }
+      - { t: "1214-07-28T09:00", at: [3.17400, 50.58420], facing: 48, frontage_m: 330, depth_m: 25, state: gone }
+  - id: st-pol-knights
+    side: french
+    name: "Knights of St Pol"
+    short: "St Pol"
+    type: cavalry
+    commander: st-pol
+    track:
+      - { t: "1214-07-27T11:00", at: [3.21500, 50.57700], facing: 285, frontage_m: 50, depth_m: 350, state: moving }
+      - { t: "1214-07-27T12:05", at: [3.17600, 50.58220], facing: 300, frontage_m: 60, depth_m: 300, state: formed }
+      - { t: "1214-07-27T12:50", at: [3.17600, 50.58220], facing: 300, frontage_m: 60, depth_m: 300, state: moving, note: "'To arms!' Trumpets call back those who have crossed the bridge (William the Breton)." }
+      - { t: "1214-07-27T13:10", at: [3.19000, 50.57850], facing: 300, frontage_m: 60, depth_m: 300, state: moving }
+      - { t: "1214-07-27T13:40", at: [3.21574, 50.58013], facing: 48, frontage_m: 200, depth_m: 30, state: formed }
+      - { t: "1214-07-27T14:30", at: [3.21574, 50.58013], facing: 48, frontage_m: 200, depth_m: 30, state: moving }
+      - { t: "1214-07-27T14:36", at: [3.22077, 50.58276], facing: 48, frontage_m: 200, depth_m: 30, state: engaged, note: "'No less swiftly than if an eagle were flying into doves' they ride through the enemy and back, taking no prisoners (William the Breton)." }
+      - { t: "1214-07-27T14:50", at: [3.21759, 50.58070], facing: 48, frontage_m: 200, depth_m: 30, state: formed, note: "They stop to catch their breath." }
+      - { t: "1214-07-27T15:10", at: [3.22044, 50.58246], facing: 48, frontage_m: 200, depth_m: 30, state: engaged }
+      - { t: "1214-07-27T15:40", at: [3.21781, 50.58095], facing: 48, frontage_m: 200, depth_m: 30, state: formed }
+      - { t: "1214-07-27T16:00", at: [3.22064, 50.58245], facing: 48, frontage_m: 200, depth_m: 30, state: engaged }
+      - { t: "1214-07-27T17:00", at: [3.22095, 50.58250], facing: 48, frontage_m: 200, depth_m: 30, state: engaged }
+      - { t: "1214-07-27T17:20", at: [3.21951, 50.58204], facing: 48, frontage_m: 200, depth_m: 30, state: formed }
+      - { t: "1214-07-27T19:45", at: [3.21951, 50.58204], facing: 48, frontage_m: 200, depth_m: 30, state: moving }
+      - { t: "1214-07-27T20:50", at: [3.17300, 50.58500], facing: 48, frontage_m: 200, depth_m: 30, state: formed }
+      - { t: "1214-07-28T09:00", at: [3.17300, 50.58500], facing: 48, frontage_m: 200, depth_m: 30, state: gone }
+  - id: burgundians
+    side: french
+    name: "Burgundians, with Beaumont and Montmorency"
+    short: "Burgundy"
+    type: cavalry
+    commander: burgundy
+    track:
+      - { t: "1214-07-27T11:00", at: [3.21500, 50.57700], facing: 285, frontage_m: 50, depth_m: 350, state: moving }
+      - { t: "1214-07-27T12:10", at: [3.17600, 50.58220], facing: 300, frontage_m: 60, depth_m: 300, state: formed }
+      - { t: "1214-07-27T12:50", at: [3.17600, 50.58220], facing: 300, frontage_m: 60, depth_m: 300, state: moving, note: "'To arms!' Trumpets call back those who have crossed the bridge (William the Breton)." }
+      - { t: "1214-07-27T13:10", at: [3.19750, 50.57600], facing: 300, frontage_m: 60, depth_m: 300, state: moving }
+      - { t: "1214-07-27T13:40", at: [3.21935, 50.57772], facing: 48, frontage_m: 280, depth_m: 35, state: formed }
+      - { t: "1214-07-27T14:40", at: [3.21935, 50.57772], facing: 48, frontage_m: 280, depth_m: 35, state: moving }
+      - { t: "1214-07-27T14:50", at: [3.22317, 50.58026], facing: 48, frontage_m: 280, depth_m: 35, state: engaged, note: "Their fat duke goes down with his horse. They crowd round him and lift him onto another (William the Breton)." }
+      - { t: "1214-07-27T17:00", at: [3.22350, 50.58070], facing: 48, frontage_m: 280, depth_m: 35, state: engaged }
+      - { t: "1214-07-27T17:20", at: [3.22235, 50.58004], facing: 48, frontage_m: 280, depth_m: 35, state: formed }
+      - { t: "1214-07-27T19:45", at: [3.22235, 50.58004], facing: 48, frontage_m: 280, depth_m: 35, state: moving }
+      - { t: "1214-07-27T21:00", at: [3.17000, 50.58500], facing: 48, frontage_m: 280, depth_m: 35, state: formed }
+      - { t: "1214-07-28T09:00", at: [3.17000, 50.58500], facing: 48, frontage_m: 280, depth_m: 35, state: gone }
+  - id: royal-knights
+    side: french
+    name: "King's knights"
+    short: "King"
+    type: cavalry
+    commander: philip
+    track:
+      - { t: "1214-07-27T11:00", at: [3.22500, 50.57780], facing: 285, frontage_m: 50, depth_m: 250, state: moving }
+      - { t: "1214-07-27T11:45", at: [3.18800, 50.57860], facing: 285, frontage_m: 60, depth_m: 60, state: formed, note: "The king has taken off his armour and rests under an ash tree near the church (William the Breton)." }
+      - { t: "1214-07-27T12:50", at: [3.18800, 50.57860], facing: 285, frontage_m: 60, depth_m: 60, state: moving }
+      - { t: "1214-07-27T13:20", at: [3.21250, 50.58336], facing: 48, frontage_m: 260, depth_m: 40, state: formed, note: "They stand close around the king, in the front line (William the Breton)." }
+      - { t: "1214-07-27T17:15", at: [3.21250, 50.58336], facing: 48, frontage_m: 260, depth_m: 40, state: moving, note: "Barres, Mauvoisin, La Truie and others put themselves in front of the king (William the Breton)." }
+      - { t: "1214-07-27T17:22", at: [3.21387, 50.58414], facing: 48, frontage_m: 260, depth_m: 40, state: engaged }
+      - { t: "1214-07-27T17:50", at: [3.21628, 50.58540], facing: 48, frontage_m: 260, depth_m: 40, state: engaged, note: "They push Otto's knights back until they can reach for his bridle (William the Breton)." }
+      - { t: "1214-07-27T18:20", at: [3.21701, 50.58582], facing: 48, frontage_m: 260, depth_m: 40, state: engaged }
+      - { t: "1214-07-27T18:40", at: [3.21576, 50.58522], facing: 48, frontage_m: 260, depth_m: 40, state: formed }
+      - { t: "1214-07-27T19:45", at: [3.21576, 50.58522], facing: 48, frontage_m: 260, depth_m: 40, state: moving }
+      - { t: "1214-07-27T20:20", at: [3.17700, 50.58280], facing: 300, frontage_m: 80, depth_m: 60, state: formed }
+      - { t: "1214-07-28T09:00", at: [3.17700, 50.58280], facing: 300, frontage_m: 80, depth_m: 60, state: moving }
+      - { t: "1214-07-28T09:50", at: [3.19500, 50.57350], facing: 160, frontage_m: 40, depth_m: 200, state: moving }
+      - { t: "1214-07-28T11:20", at: [3.20900, 50.54800], facing: 160, frontage_m: 40, depth_m: 200, state: gone }
+  - id: communes
+    side: french
+    name: "Foot soldiers of the towns"
+    short: "Townsmen"
+    type: infantry
+    strength: 2150
+    track:
+      - { t: "1214-07-27T11:00", at: [3.18150, 50.57920], facing: 300, frontage_m: 30, depth_m: 700, state: moving, note: "Men of Corbie, Amiens, Arras, Beauvais, Compiègne and other towns have gone ahead towards the night's camp (William the Breton)." }
+      - { t: "1214-07-27T12:30", at: [3.15800, 50.59020], facing: 300, frontage_m: 120, depth_m: 300, state: formed }
+      - { t: "1214-07-27T15:45", at: [3.15800, 50.59020], facing: 300, frontage_m: 120, depth_m: 300, state: moving, note: "They come back behind the banner of St Denis, too late for the start (William the Breton)." }
+      - { t: "1214-07-27T16:40", at: [3.18800, 50.57860], facing: 70, frontage_m: 40, depth_m: 600, state: moving }
+      - { t: "1214-07-27T17:05", at: [3.21355, 50.58396], facing: 48, frontage_m: 420, depth_m: 40, state: formed, note: "They push past the king's knights and stand in front of him (William the Breton)." }
+      - { t: "1214-07-27T17:10", at: [3.21387, 50.58414], facing: 48, frontage_m: 420, depth_m: 40, state: engaged }
+      - { t: "1214-07-27T17:18", at: [3.21177, 50.58294], facing: 48, frontage_m: 700, depth_m: 80, state: routed, note: "Otto's men scatter them and make their way through (William the Breton)." }
+      - { t: "1214-07-27T17:45", at: [3.21008, 50.58197], facing: 48, frontage_m: 400, depth_m: 80, state: formed }
+      - { t: "1214-07-27T19:45", at: [3.21008, 50.58197], facing: 48, frontage_m: 400, depth_m: 80, state: moving }
+      - { t: "1214-07-27T21:00", at: [3.15800, 50.59020], facing: 300, frontage_m: 120, depth_m: 300, state: formed }
+      - { t: "1214-07-28T09:00", at: [3.15800, 50.59020], facing: 300, frontage_m: 120, depth_m: 300, state: gone }
+  - id: dreux
+    side: french
+    name: "Dreux, Beauvais and the men of Brittany"
+    short: "Dreux"
+    type: cavalry
+    commander: beauvais
+    track:
+      - { t: "1214-07-27T11:00", at: [3.21500, 50.57700], facing: 285, frontage_m: 50, depth_m: 350, state: moving }
+      - { t: "1214-07-27T12:15", at: [3.17600, 50.58220], facing: 300, frontage_m: 60, depth_m: 300, state: formed }
+      - { t: "1214-07-27T12:50", at: [3.17600, 50.58220], facing: 300, frontage_m: 60, depth_m: 300, state: moving, note: "'To arms!' Trumpets call back those who have crossed the bridge (William the Breton)." }
+      - { t: "1214-07-27T13:10", at: [3.19000, 50.57850], facing: 300, frontage_m: 60, depth_m: 300, state: moving }
+      - { t: "1214-07-27T13:40", at: [3.20764, 50.58638], facing: 48, frontage_m: 330, depth_m: 40, state: formed }
+      - { t: "1214-07-27T17:05", at: [3.20764, 50.58638], facing: 48, frontage_m: 330, depth_m: 40, state: engaged }
+      - { t: "1214-07-27T17:25", at: [3.20732, 50.58608], facing: 48, frontage_m: 330, depth_m: 40, state: engaged, note: "Pressed back at first by Salisbury and Boulogne (Verbruggen, in Wikipedia)." }
+      - { t: "1214-07-27T18:00", at: [3.20979, 50.58810], facing: 48, frontage_m: 330, depth_m: 40, state: engaged }
+      - { t: "1214-07-27T18:30", at: [3.21082, 50.58844], facing: 48, frontage_m: 330, depth_m: 40, state: formed }
+      - { t: "1214-07-27T19:45", at: [3.21082, 50.58844], facing: 48, frontage_m: 330, depth_m: 40, state: moving }
+      - { t: "1214-07-27T20:40", at: [3.16900, 50.58620], facing: 48, frontage_m: 330, depth_m: 40, state: formed }
+      - { t: "1214-07-28T09:00", at: [3.16900, 50.58620], facing: 48, frontage_m: 330, depth_m: 40, state: gone }
+  - id: st-valery
+    side: french
+    name: "Foot and knights from Ponthieu"
+    short: "St-Valéry"
+    type: infantry
+    strength: 2050
+    commander: valery
+    track:
+      - { t: "1214-07-27T11:00", at: [3.21500, 50.57700], facing: 285, frontage_m: 50, depth_m: 350, state: moving }
+      - { t: "1214-07-27T12:20", at: [3.17600, 50.58220], facing: 300, frontage_m: 60, depth_m: 300, state: formed }
+      - { t: "1214-07-27T12:50", at: [3.17600, 50.58220], facing: 300, frontage_m: 60, depth_m: 300, state: moving, note: "'To arms!' Trumpets call back those who have crossed the bridge (William the Breton)." }
+      - { t: "1214-07-27T13:10", at: [3.19000, 50.57850], facing: 300, frontage_m: 60, depth_m: 300, state: moving }
+      - { t: "1214-07-27T13:40", at: [3.20451, 50.58846], facing: 48, frontage_m: 300, depth_m: 50, state: formed }
+      - { t: "1214-07-27T17:05", at: [3.20451, 50.58846], facing: 48, frontage_m: 300, depth_m: 50, state: engaged }
+      - { t: "1214-07-27T17:55", at: [3.21021, 50.58713], facing: 48, frontage_m: 300, depth_m: 50, state: engaged, note: "Fifty knights and 2,000 sergeants on foot get William des Barres out of the hands of the enemy (William the Breton)." }
+      - { t: "1214-07-27T18:20", at: [3.21155, 50.58644], facing: 48, frontage_m: 300, depth_m: 50, state: formed }
+      - { t: "1214-07-27T18:55", at: [3.21155, 50.58644], facing: 48, frontage_m: 300, depth_m: 50, state: moving }
+      - { t: "1214-07-27T19:05", at: [3.21322, 50.58715], facing: 48, frontage_m: 260, depth_m: 80, state: engaged, note: "They fall on the last Brabanters 'as the hungry wolf throws himself on the sheep' (William the Breton)." }
+      - { t: "1214-07-27T19:30", at: [3.21364, 50.58739], facing: 48, frontage_m: 260, depth_m: 80, state: formed }
+      - { t: "1214-07-27T19:50", at: [3.21364, 50.58739], facing: 48, frontage_m: 260, depth_m: 80, state: moving }
+      - { t: "1214-07-27T21:00", at: [3.16600, 50.58700], facing: 48, frontage_m: 260, depth_m: 80, state: formed }
+      - { t: "1214-07-28T09:00", at: [3.16600, 50.58700], facing: 48, frontage_m: 260, depth_m: 80, state: gone }
+  - id: tents
+    side: french
+    name: "Tents and carts"
+    short: "Tents"
+    type: baggage
+    track:
+      - { t: "1214-07-27T11:00", at: [3.16000, 50.58950], facing: 300, frontage_m: 260, depth_m: 180, state: formed, note: "Sent ahead towards Lille." }
+      - { t: "1214-07-28T08:30", at: [3.16000, 50.58950], facing: 300, frontage_m: 260, depth_m: 180, state: moving }
+      - { t: "1214-07-28T09:30", at: [3.17700, 50.58150], facing: 300, frontage_m: 260, depth_m: 180, state: moving }
+      - { t: "1214-07-28T10:30", at: [3.20400, 50.57050], facing: 300, frontage_m: 260, depth_m: 180, state: moving }
+      - { t: "1214-07-28T11:50", at: [3.20850, 50.54700], facing: 300, frontage_m: 260, depth_m: 180, state: gone }
+  - id: flemish-knights
+    side: allies
+    name: "Knights of Flanders and Hainaut"
+    short: "Ferrand"
+    type: cavalry
+    strength: 1000
+    commander: ferrand
+    track:
+      - { t: "1214-07-27T11:00", at: [3.30500, 50.58920], facing: 265, frontage_m: 60, depth_m: 500, state: moving }
+      - { t: "1214-07-27T12:45", at: [3.25500, 50.58120], facing: 265, frontage_m: 60, depth_m: 500, state: engaged, note: "They drive the French rearguard before them." }
+      - { t: "1214-07-27T13:35", at: [3.22201, 50.58202], facing: 228, frontage_m: 620, depth_m: 45, state: formed }
+      - { t: "1214-07-27T14:00", at: [3.22201, 50.58202], facing: 228, frontage_m: 620, depth_m: 45, state: engaged, note: "They are indignant that sergeants attack them, and not knights (William the Breton)." }
+      - { t: "1214-07-27T17:00", at: [3.22254, 50.58232], facing: 228, frontage_m: 620, depth_m: 45, state: destroyed, note: "Killed, taken or in flight, after three hours (William the Breton)." }
+      - { t: "1214-07-27T21:00", at: [3.22254, 50.58232], facing: 228, frontage_m: 620, depth_m: 45, state: destroyed }
+  - id: flemish-foot
+    side: allies
+    name: "Foot soldiers of Flanders and Hainaut"
+    short: "Foot"
+    type: infantry
+    track:
+      - { t: "1214-07-27T11:30", at: [3.30500, 50.58920], facing: 265, frontage_m: 60, depth_m: 700, state: moving }
+      - { t: "1214-07-27T13:50", at: [3.22470, 50.58308], facing: 228, frontage_m: 600, depth_m: 60, state: formed, note: "What they did in the battle is not told." }
+      - { t: "1214-07-27T17:00", at: [3.22470, 50.58308], facing: 228, frontage_m: 600, depth_m: 60, state: routed }
+      - { t: "1214-07-27T17:50", at: [3.24300, 50.58992], facing: 60, frontage_m: 700, depth_m: 400, state: routed }
+      - { t: "1214-07-27T19:00", at: [3.26907, 50.60242], facing: 60, frontage_m: 700, depth_m: 400, state: gone }
+  - id: german-foot
+    side: allies
+    name: "German foot soldiers with hooks and lances"
+    short: "German foot"
+    type: infantry
+    track:
+      - { t: "1214-07-27T11:30", at: [3.30800, 50.58970], facing: 265, frontage_m: 60, depth_m: 700, state: moving }
+      - { t: "1214-07-27T13:30", at: [3.21650, 50.58564], facing: 228, frontage_m: 480, depth_m: 45, state: formed }
+      - { t: "1214-07-27T17:05", at: [3.21650, 50.58564], facing: 228, frontage_m: 480, depth_m: 45, state: moving }
+      - { t: "1214-07-27T17:10", at: [3.21429, 50.58438], facing: 228, frontage_m: 480, depth_m: 45, state: engaged }
+      - { t: "1214-07-27T17:18", at: [3.21271, 50.58348], facing: 228, frontage_m: 300, depth_m: 40, state: engaged, note: "With iron hooks they pull the king of France off his horse (William the Breton)." }
+      - { t: "1214-07-27T17:35", at: [3.21324, 50.58378], facing: 228, frontage_m: 300, depth_m: 40, state: destroyed, note: "All who had reached the king are killed (William the Breton)." }
+      - { t: "1214-07-27T21:00", at: [3.21324, 50.58378], facing: 228, frontage_m: 300, depth_m: 40, state: destroyed }
+  - id: otto-knights
+    side: allies
+    name: "Otto's knights"
+    short: "Otto"
+    type: cavalry
+    commander: otto
+    track:
+      - { t: "1214-07-27T11:30", at: [3.30800, 50.58970], facing: 265, frontage_m: 50, depth_m: 300, state: moving }
+      - { t: "1214-07-27T13:30", at: [3.21797, 50.58649], facing: 228, frontage_m: 260, depth_m: 45, state: formed, note: "In the middle, packed very close (William the Breton)." }
+      - { t: "1214-07-27T17:10", at: [3.21797, 50.58649], facing: 228, frontage_m: 260, depth_m: 45, state: moving }
+      - { t: "1214-07-27T17:22", at: [3.21450, 50.58450], facing: 228, frontage_m: 260, depth_m: 45, state: engaged, note: "They have sworn to go for the king and nobody else. So prisoners told it afterwards (William the Breton)." }
+      - { t: "1214-07-27T17:50", at: [3.21712, 50.58588], facing: 228, frontage_m: 260, depth_m: 45, state: engaged }
+      - { t: "1214-07-27T18:20", at: [3.21806, 50.58642], facing: 228, frontage_m: 260, depth_m: 45, state: destroyed, note: "Four of the best fight on after Otto has gone, and are taken (William the Breton)." }
+      - { t: "1214-07-27T21:00", at: [3.21806, 50.58642], facing: 228, frontage_m: 260, depth_m: 45, state: destroyed }
+  - id: eagle
+    side: allies
+    name: "Wagon with the golden eagle"
+    short: "Eagle"
+    type: baggage
+    track:
+      - { t: "1214-07-27T11:45", at: [3.30800, 50.58970], facing: 265, frontage_m: 20, depth_m: 30, state: moving }
+      - { t: "1214-07-27T13:40", at: [3.21902, 50.58709], facing: 228, frontage_m: 20, depth_m: 30, state: formed, note: "A gilded eagle over a dragon, on a tall pole in a wagon (William the Breton)." }
+      - { t: "1214-07-27T18:15", at: [3.21902, 50.58709], facing: 228, frontage_m: 20, depth_m: 30, state: captured, note: "The French smash the wagon and bring the eagle to the king with its wings torn off (William the Breton)." }
+      - { t: "1214-07-27T21:00", at: [3.21902, 50.58709], facing: 228, frontage_m: 20, depth_m: 30, state: captured }
+  - id: brabant-lords
+    side: allies
+    name: "Riders of Brabant, Limburg and Hugh of Boves"
+    short: "Brabant"
+    type: cavalry
+    track:
+      - { t: "1214-07-27T11:45", at: [3.30800, 50.58970], facing: 265, frontage_m: 50, depth_m: 400, state: moving }
+      - { t: "1214-07-27T13:45", at: [3.21613, 50.58846], facing: 228, frontage_m: 220, depth_m: 45, state: formed }
+      - { t: "1214-07-27T17:50", at: [3.21613, 50.58846], facing: 228, frontage_m: 220, depth_m: 45, state: routed, note: "The dukes and Hugh of Boves flee, with others in groups of fifty or forty (William the Breton)." }
+      - { t: "1214-07-27T18:40", at: [3.24089, 50.60081], facing: 50, frontage_m: 500, depth_m: 400, state: routed }
+      - { t: "1214-07-27T19:30", at: [3.26707, 50.61459], facing: 50, frontage_m: 500, depth_m: 400, state: gone }
+  - id: brabanters
+    side: allies
+    name: "Brabanters, foot soldiers in a double ring"
+    short: "Brabanters"
+    type: infantry
+    strength: 700
+    commander: renaud
+    track:
+      - { t: "1214-07-27T11:45", at: [3.30900, 50.58990], facing: 265, frontage_m: 40, depth_m: 200, state: moving }
+      - { t: "1214-07-27T13:45", at: [3.21376, 50.58771], facing: 228, frontage_m: 90, depth_m: 90, state: formed, note: "Two rows of men stand close together in a circle, with one opening. The count of Boulogne rides out through it and comes back in to rest (William the Breton)." }
+      - { t: "1214-07-27T17:10", at: [3.21345, 50.58753], facing: 228, frontage_m: 90, depth_m: 90, state: engaged }
+      - { t: "1214-07-27T19:05", at: [3.21375, 50.58758], facing: 228, frontage_m: 90, depth_m: 90, state: engaged }
+      - { t: "1214-07-27T19:28", at: [3.21375, 50.58758], facing: 228, frontage_m: 90, depth_m: 90, state: destroyed, note: "Killed or taken to the last man (William the Breton)." }
+      - { t: "1214-07-27T21:00", at: [3.21375, 50.58758], facing: 228, frontage_m: 90, depth_m: 90, state: destroyed }
+  - id: english
+    side: allies
+    name: "Salisbury's English"
+    short: "English"
+    type: infantry
+    commander: salisbury
+    track:
+      - { t: "1214-07-27T11:45", at: [3.30900, 50.58990], facing: 265, frontage_m: 40, depth_m: 300, state: moving }
+      - { t: "1214-07-27T13:50", at: [3.21035, 50.59011], facing: 228, frontage_m: 330, depth_m: 40, state: formed, note: "Paid by King John of England." }
+      - { t: "1214-07-27T17:05", at: [3.21035, 50.59011], facing: 228, frontage_m: 330, depth_m: 40, state: moving }
+      - { t: "1214-07-27T17:20", at: [3.20682, 50.58737], facing: 228, frontage_m: 330, depth_m: 40, state: engaged }
+      - { t: "1214-07-27T17:55", at: [3.20926, 50.58900], facing: 228, frontage_m: 330, depth_m: 40, state: routed, note: "They run when their earl is taken." }
+      - { t: "1214-07-27T18:50", at: [3.23605, 50.60288], facing: 50, frontage_m: 500, depth_m: 400, state: routed }
+      - { t: "1214-07-27T19:40", at: [3.26118, 50.61606], facing: 50, frontage_m: 500, depth_m: 400, state: gone }
+  - id: prisoners
+    side: allies
+    name: "Prisoners"
+    short: "Prisoners"
+    type: crowd
+    strength: 130
+    track:
+      - { t: "1214-07-27T19:50", at: [3.21434, 50.58259], facing: 48, frontage_m: 40, depth_m: 40, state: captured }
+      - { t: "1214-07-27T20:40", at: [3.17450, 50.58180], facing: 48, frontage_m: 40, depth_m: 40, state: captured, note: "Thirty nobles stand before the king, five of them counts. He lets them live (William the Breton)." }
+      - { t: "1214-07-28T08:40", at: [3.17450, 50.58180], facing: 48, frontage_m: 40, depth_m: 40, state: captured, note: "They are loaded on carts, in chains and ropes (William the Breton)." }
+      - { t: "1214-07-28T09:45", at: [3.19500, 50.57350], facing: 160, frontage_m: 20, depth_m: 150, state: captured }
+      - { t: "1214-07-28T10:20", at: [3.21600, 50.56500], facing: 160, frontage_m: 20, depth_m: 150, state: captured }
+      - { t: "1214-07-28T11:40", at: [3.20900, 50.54800], facing: 160, frontage_m: 20, depth_m: 150, state: gone }
+  - id: reapers
+    side: country
+    name: "Reapers and people of the villages"
+    short: "Reapers"
+    type: crowd
+    strength: 150
+    track:
+      - { t: "1214-07-28T09:40", at: [3.22000, 50.56500], facing: 250, frontage_m: 40, depth_m: 60, state: formed, note: "They come to the road with rakes and scythes on their shoulders to see Ferrand in chains (William the Breton)." }
+      - { t: "1214-07-28T12:00", at: [3.22000, 50.56500], facing: 250, frontage_m: 40, depth_m: 60, state: formed }
+people:
+  - id: philip
+    name: "Philip II Augustus"
+    role: "King of France, 48 years old."
+    side: french
+    mounted: true
+    track:
+      - { t: "1214-07-27T11:00", with: royal-knights }
+      - { t: "1214-07-27T11:46", at: [3.18720, 50.57855] }
+      - { t: "1214-07-27T12:40", at: [3.18720, 50.57855] }
+      - { t: "1214-07-27T12:55", with: royal-knights }
+      - { t: "1214-07-27T17:12", with: royal-knights }
+      - { t: "1214-07-27T17:18", at: [3.21261, 50.58342] }
+      - { t: "1214-07-27T17:35", at: [3.21261, 50.58342] }
+      - { t: "1214-07-27T17:50", at: [3.21408, 50.58426] }
+      - { t: "1214-07-27T18:40", with: royal-knights }
+      - { t: "1214-07-28T11:00", with: royal-knights }
+    events:
+      - { t: "1214-07-27T12:40", kind: action, text: "He prays briefly in the church, arms himself and mounts 'as joyfully as if he had been called to a wedding' (William the Breton)." }
+      - { t: "1214-07-27T17:18", kind: action, text: "Pulled from his horse by foot soldiers. His armour saves him, and he is soon mounted again (William the Breton)." }
+      - { t: "1214-07-27T19:40", kind: command, text: "Nobody may pursue for more than a mile. Night is near, and the prisoners might get away (William the Breton)." }
+      - { t: "1214-07-28T11:10", kind: leaves }
+    later: "He ruled for nine more years, and no lord in the north of France took up arms against him again."
+  - id: guerin
+    name: "Brother Guérin"
+    role: "Bishop-elect of Senlis and a Hospitaller. He still wears the habit of his order, and he arranges the ranks."
+    side: french
+    mounted: true
+    track:
+      - { t: "1214-07-27T10:30", with: rearguard }
+      - { t: "1214-07-27T10:50", at: [3.27000, 50.58400] }
+      - { t: "1214-07-27T11:20", at: [3.22500, 50.57820] }
+      - { t: "1214-07-27T11:50", at: [3.18850, 50.57840] }
+      - { t: "1214-07-27T12:55", at: [3.18850, 50.57840] }
+      - { t: "1214-07-27T13:25", at: [3.21713, 50.57875] }
+      - { t: "1214-07-27T17:20", at: [3.21713, 50.57875] }
+      - { t: "1214-07-27T18:45", at: [3.21488, 50.58544] }
+      - { t: "1214-07-27T19:30", at: [3.21488, 50.58544] }
+      - { t: "1214-07-27T20:20", with: royal-knights }
+      - { t: "1214-07-28T11:00", with: royal-knights }
+    events:
+      - { t: "1214-07-27T11:20", kind: action, text: "He tells the king that the enemy is coming ready for battle: he has seen the horses in their armour, and foot soldiers in front (William the Breton)." }
+      - { t: "1214-07-27T18:50", kind: action, text: "The count of Boulogne gives him his sword (William the Breton)." }
+      - { t: "1214-07-28T11:10", kind: leaves }
+  - id: william
+    name: "William the Breton"
+    role: "The king's chaplain, and our main witness."
+    side: french
+    track:
+      - { t: "1214-07-27T11:46", at: [3.18735, 50.57845] }
+      - { t: "1214-07-27T12:50", at: [3.18735, 50.57845] }
+      - { t: "1214-07-27T13:25", at: [3.21184, 50.58261] }
+      - { t: "1214-07-27T19:45", at: [3.21184, 50.58261] }
+      - { t: "1214-07-27T20:20", with: royal-knights }
+      - { t: "1214-07-28T11:00", with: royal-knights }
+    events:
+      - { t: "1214-07-27T14:00", kind: action, text: "He stands behind the king and sings psalms with another clerk, as well as they can through their tears (William the Breton)." }
+      - { t: "1214-07-28T11:10", kind: leaves }
+  - id: melun
+    name: "The Viscount of Melun"
+    role: "He leads the light horse at the rear."
+    side: french
+    mounted: true
+    track:
+      - { t: "1214-07-27T10:30", with: rearguard }
+      - { t: "1214-07-28T11:00", with: rearguard }
+    events:
+      - { t: "1214-07-28T11:10", kind: leaves }
+  - id: st-pol
+    name: "Gaucher, Count of St Pol"
+    role: "Some suspect him of being in league with the enemy."
+    side: french
+    mounted: true
+    track:
+      - { t: "1214-07-27T12:05", with: st-pol-knights }
+      - { t: "1214-07-27T20:50", with: st-pol-knights }
+    events:
+      - { t: "1214-07-27T13:50", kind: action, text: "Today he will be 'a good traitor', he tells Guérin (William the Breton)." }
+      - { t: "1214-07-27T15:42", kind: action, text: "He bends over his horse's neck and rides into the enemy to get one of his knights out (William the Breton)." }
+      - { t: "1214-07-27T21:30", kind: leaves }
+  - id: burgundy
+    name: "Eudes, Duke of Burgundy"
+    role: "Leads the largest body of knights on the right."
+    side: french
+    mounted: true
+    track:
+      - { t: "1214-07-27T12:10", with: burgundians }
+      - { t: "1214-07-27T21:00", with: burgundians }
+    events:
+      - { t: "1214-07-27T14:52", kind: action, text: "His horse is killed under him. Back in the saddle, he goes for everyone in reach (William the Breton)." }
+      - { t: "1214-07-27T21:30", kind: leaves }
+  - id: montigny
+    name: "Galon de Montigny"
+    role: "Carries the king's banner of golden lilies. He is a good knight, and not a rich one."
+    side: french
+    track:
+      - { t: "1214-07-27T13:20", with: royal-knights }
+      - { t: "1214-07-27T17:12", with: royal-knights }
+      - { t: "1214-07-27T17:17", at: [3.21264, 50.58331] }
+      - { t: "1214-07-27T17:35", at: [3.21264, 50.58331] }
+      - { t: "1214-07-27T17:50", at: [3.21410, 50.58418] }
+      - { t: "1214-07-27T18:40", with: royal-knights }
+      - { t: "1214-07-28T11:00", with: royal-knights }
+    events:
+      - { t: "1214-07-27T17:18", kind: action, text: "He swings the banner again and again to call for help (William the Breton)." }
+      - { t: "1214-07-28T11:10", kind: leaves }
+  - id: tristan
+    name: "Pierre Tristan"
+    role: "A knight of the king's household."
+    side: french
+    track:
+      - { t: "1214-07-27T13:20", with: royal-knights }
+      - { t: "1214-07-27T17:12", with: royal-knights }
+      - { t: "1214-07-27T17:17", at: [3.21262, 50.58352] }
+      - { t: "1214-07-27T17:35", at: [3.21262, 50.58352] }
+      - { t: "1214-07-27T17:50", with: royal-knights }
+      - { t: "1214-07-28T11:00", with: royal-knights }
+    events:
+      - { t: "1214-07-27T17:18", kind: action, text: "He gets off his horse and stands in front of the king (William the Breton)." }
+      - { t: "1214-07-28T11:10", kind: leaves }
+  - id: longchamp
+    name: "Stephen of Longchamp"
+    role: "One of the knights who guard the king."
+    side: french
+    track:
+      - { t: "1214-07-27T13:20", with: royal-knights }
+      - { t: "1214-07-27T17:40", with: royal-knights }
+    events:
+      - { t: "1214-07-27T17:40", kind: killed, text: "Killed in front of the king by a knife through the eye slit of his helmet (William the Breton)." }
+  - id: valery
+    name: "Thomas of St-Valéry"
+    role: "Leads the men of his own country on the left."
+    side: french
+    mounted: true
+    track:
+      - { t: "1214-07-27T12:20", with: st-valery }
+      - { t: "1214-07-27T21:00", with: st-valery }
+    events:
+      - { t: "1214-07-27T21:30", kind: leaves }
+  - id: beauvais
+    name: "Philip of Dreux, Bishop of Beauvais"
+    role: "A bishop who fights. He is a cousin of the king."
+    side: french
+    mounted: true
+    track:
+      - { t: "1214-07-27T12:15", with: dreux }
+      - { t: "1214-07-27T20:40", with: dreux }
+    events:
+      - { t: "1214-07-27T17:50", kind: action, text: "He knocks the earl of Salisbury off his horse with a mace (Bradbury, in Wikipedia)." }
+      - { t: "1214-07-27T21:30", kind: leaves }
+  - id: otto
+    name: "Otto IV"
+    role: "Emperor. The pope has excommunicated him, and half of Germany follows a rival."
+    side: allies
+    mounted: true
+    track:
+      - { t: "1214-07-27T11:30", with: otto-knights }
+      - { t: "1214-07-27T17:55", with: otto-knights }
+      - { t: "1214-07-27T18:05", at: [3.22453, 50.58951] }
+      - { t: "1214-07-27T18:40", at: [3.25004, 50.60242] }
+      - { t: "1214-07-27T19:00", at: [3.26570, 50.61017] }
+    events:
+      - { t: "1214-07-27T17:55", kind: action, text: "A knife meant for him kills his horse. It carries him out of the fight before it drops, and he rides off on another (William the Breton)." }
+      - { t: "1214-07-27T19:05", kind: leaves }
+    later: "He lost Germany to Frederick II and died four years later on the Harzburg."
+  - id: ferrand
+    name: "Ferrand of Portugal"
+    role: "Count of Flanders by marriage. The king of France is his lord, and has taken two of his towns."
+    side: allies
+    track:
+      - { t: "1214-07-27T11:00", with: flemish-knights }
+      - { t: "1214-07-27T16:55", with: flemish-knights }
+      - { t: "1214-07-27T17:10", at: [3.21770, 50.57955] }
+      - { t: "1214-07-27T19:50", at: [3.21433, 50.58247] }
+      - { t: "1214-07-27T19:55", with: prisoners }
+      - { t: "1214-07-28T11:00", with: prisoners }
+    events:
+      - { t: "1214-07-27T17:00", kind: captured, text: "Thrown to the ground, wounded and half dead with tiredness, he gives himself up (William the Breton)." }
+      - { t: "1214-07-28T11:10", kind: leaves }
+    later: "He spent more than twelve years in the tower of the Louvre."
+  - id: renaud
+    name: "Renaud, Count of Boulogne"
+    role: "He was once a friend of King Philip, and has lost his lands to him. He was against fighting today."
+    side: allies
+    track:
+      - { t: "1214-07-27T11:45", with: brabanters }
+      - { t: "1214-07-27T18:40", with: brabanters }
+      - { t: "1214-07-27T18:48", at: [3.21479, 50.58564] }
+      - { t: "1214-07-27T19:30", at: [3.21479, 50.58564] }
+      - { t: "1214-07-27T19:55", with: prisoners }
+      - { t: "1214-07-28T11:00", with: prisoners }
+    events:
+      - { t: "1214-07-27T13:50", kind: action, text: "He tells Hugh of Boves: you will run away, and I will fight and be killed or taken (William the Breton)." }
+      - { t: "1214-07-27T18:50", kind: captured, text: "Trapped under his dead horse while knights quarrel over who has caught him (William the Breton)." }
+      - { t: "1214-07-28T11:10", kind: leaves }
+    later: "He was kept at Péronne on a chain so short that he could take only half a step. He died a prisoner in 1227."
+  - id: salisbury
+    name: "William Longsword, Earl of Salisbury"
+    role: "Half-brother of King John of England."
+    side: allies
+    track:
+      - { t: "1214-07-27T11:45", with: english }
+      - { t: "1214-07-27T17:50", with: english }
+      - { t: "1214-07-27T18:10", at: [3.20779, 50.58574] }
+      - { t: "1214-07-27T19:50", at: [3.21404, 50.58254] }
+      - { t: "1214-07-27T19:55", with: prisoners }
+      - { t: "1214-07-28T11:00", with: prisoners }
+    events:
+      - { t: "1214-07-27T17:52", kind: captured, text: "Taken on the French left." }
+      - { t: "1214-07-28T11:10", kind: leaves }
+    later: "Freed later in exchange for a French prisoner."
+  - id: commotus
+    name: "Commotus"
+    role: "A boy. Nothing else is known of him."
+    side: french
+    track:
+      - { t: "1214-07-27T18:44", at: [3.21434, 50.58556] }
+      - { t: "1214-07-27T18:49", at: [3.21475, 50.58564] }
+      - { t: "1214-07-27T19:20", at: [3.21475, 50.58564] }
+    events:
+      - { t: "1214-07-27T18:49", kind: action, text: "He pulls off the fallen count's helmet and wounds him in the head (William the Breton)." }
+      - { t: "1214-07-27T19:25", kind: leaves }
+moments:
+  - t: "1214-07-27T11:10"
+    title: "A march on a Sunday"
+    body:
+      - "King Philip II of France is marching from Tournai to Lille. For four days his army has burnt and robbed its way through Flanders 'to the left and the right', because the count of Flanders has gone over to his enemies. King John of England has paid for a great alliance against him: Emperor Otto, Flanders, Boulogne, Brabant."
+      - "Otto's army has followed. Brother Guérin, a monk of the Hospitallers and soon a bishop, sees it from a rise: the horses are in armour, and foot soldiers walk in front. That means battle. The king's lords do not believe it. It is Sunday, and they want to get on."
+    facts: [["French", "about 1,300 knights and 5,000 on foot (modern estimates)"], ["Allies", "about 1,400 knights and 7,500 on foot (modern estimates)"]]
+    doubt: "Almost all that is known comes from one man, the king's chaplain William the Breton. He stood behind the king and thought that God was on his side."
+    view: { center: [3.22800, 50.58600], size_km: [10.5, 7.2] }
+  - t: "1214-07-27T12:20"
+    title: "Under the ash tree"
+    body:
+      - "Most of the army is over the bridge of Bouvines, the only good way across the marshes. The day is very hot. The king has taken off his armour and rests in the shade of an ash tree by the church of St Peter."
+      - "A rider comes shouting: the enemy is upon the rearguard. The king goes into the church, says a short prayer and arms himself. Trumpets call back everybody who has crossed. The foot soldiers of the towns are far ahead with the banner of St Denis, which should lead the army. He does not wait for it."
+    view: { center: [3.18500, 50.58150], size_km: [3.6, 2.5] }
+  - t: "1214-07-27T13:42"
+    title: "Two lines in the sun"
+    body:
+      - "Otto had expected to catch half an army at the bridge. Now the whole of it turns round and faces him. His men leave the road and spread out to the north, on slightly higher ground, with the sun in their eyes. The French have it on their shoulders. Their first rank is 1,040 paces long."
+      - "King Philip stands in front, in the middle. Across from him a wagon carries Otto's standard, a golden eagle above a dragon. The king says that the enemy's pay was squeezed 'from the tears of the poor'. Behind him his chaplain sings psalms and weeps."
+    doubt: "Where exactly the lines ran is not known. The map follows modern accounts, which have the French face north-east. That a guard of royal sergeants held the bridge is a later tradition."
+    view: { center: [3.21608, 50.58540], size_km: [4.4, 3.0] }
+  - t: "1214-07-27T14:00"
+    title: "Sergeants go first"
+    body:
+      - "On the right Guérin starts the battle with 150 mounted sergeants from the valley of Soissons. They are not knights, and the knights of Flanders are insulted. They stay where they are and let the sergeants come."
+      - "Nearly all the sergeants lose their horses. They fight on, on foot. 'Death to the French!' shouts one of the Flemish knights, until some of them surround him and cut his throat."
+    facts: [["Sergeants killed", "two of 150 (William the Breton)"]]
+    view: { center: [3.22176, 50.58502], size_km: [2.8, 1.9] }
+  - t: "1214-07-27T14:40"
+    title: "Three hours of knights"
+    body:
+      - "Now the knights ride. The count of St Pol goes straight through the Flemish ranks and comes back another way. Then he stops to breathe, and does it again. The duke of Burgundy, a fat man, falls with his dead horse. His people lift him onto another."
+      - "Mail and helmets are so good by now that few knights die. The horses do. Around them it is hot, and it goes on for three hours."
+    view: { center: [3.22177, 50.58515], size_km: [2.8, 1.9] }
+  - t: "1214-07-27T16:58"
+    title: "Ferrand gives up"
+    body:
+      - "Ferrand, count of Flanders, lies on the ground with many wounds, too tired to fight. He surrenders to two brothers. Without him the Flemish line falls apart. Those who can, flee."
+      - "At the same time the foot soldiers of the towns arrive at last, from Corbie, Amiens, Arras, Beauvais and Compiègne. They have marched back over the bridge behind the banner of St Denis. They push through to the king and stand in front of him."
+    view: { center: [3.21949, 50.58554], size_km: [3.0, 2.1] }
+  - t: "1214-07-27T17:12"
+    title: "The king on the ground"
+    body:
+      - "They cannot hold. Otto's knights and German foot soldiers scatter them. While the king's knights ride against Otto, the foot soldiers reach the king himself. They hook him with their lances and pull him off his horse."
+      - "His armour keeps their blades out. Pierre Tristan jumps down and stands before him. Galon de Montigny, who carries the banner with the lilies, swings it to call for help. Then the knights are back, and all the men who had touched the king are killed."
+    doubt: "Some historians doubt that enemies pulled him down, and think that he fell in the crush among his own men."
+    view: { center: [3.21526, 50.58639], size_km: [2.1, 1.5] }
+  - t: "1214-07-27T17:45"
+    title: "Otto turns his back"
+    body:
+      - "The enemy uses long thin knives with three edges, made to go through the gaps in armour. One kills Stephen of Longchamp in front of the king, through the eye slit of his helmet."
+      - "A French knight has Otto's horse by the bridle. Another stabs at him twice. The second blow hits the horse in the eye. It rears, turns and runs, and the emperor with it. 'We will not see his face again today,' says King Philip. The golden eagle is brought to him with broken wings."
+    view: { center: [3.21704, 50.58620], size_km: [2.0, 1.4] }
+  - t: "1214-07-27T18:30"
+    title: "A ring of foot soldiers"
+    body:
+      - "The dukes have fled. Renaud, count of Boulogne, still fights. He uses a ring of foot soldiers as his castle, two rows deep. He rides out, strikes, and comes back in through the one opening to rest."
+      - "In the end he has six knights left. A sergeant on foot, Pierre de la Tournelle, lifts the cover of his horse and stabs it. The count lies with his leg under it while knights quarrel over whose prisoner he is. A boy called Commotus pulls off his helmet and wounds him. When Guérin comes, he gives him his sword."
+    view: { center: [3.21387, 50.58656], size_km: [1.7, 1.2] }
+  - t: "1214-07-27T19:02"
+    title: "Seven hundred Brabanters"
+    body:
+      - "The great lords have run away or have been captured, and can hope to be ransomed. The foot soldiers from Brabant who had made the ring still stand. There are 700 of them, and they are worn out."
+      - "The king sends 50 knights and 2,000 foot against them. William the Breton praises how completely it was done: the attackers lost one man, who was found among the dead and got well again. No one offered the Brabanters terms, as far as he tells."
+    view: { center: [3.21290, 50.58697], size_km: [1.5, 1.0] }
+  - t: "1214-07-27T19:45"
+    title: "Trumpets"
+    body:
+      - "The sun is going down. The king has the trumpets call back the pursuers. In the evening the captured nobles are brought before him. He lets them live, though his own vassals among them could be beheaded by law. They are worth more alive."
+      - "Nobody counts the dead foot soldiers."
+    facts: [["Nobles taken", "5 counts and 25 lords with banners (William the Breton)"], ["Allied knights killed", "169 (figure given in Wikipedia)"]]
+    view: { center: [3.19000, 50.58400], size_km: [5.2, 3.6] }
+  - t: "1214-07-28T10:00"
+    title: "Rakes and scythes"
+    body:
+      - "On Monday the king sets out for home with his prisoners on carts. It is the wheat harvest. All along the way peasants, old women and children come to the road. They shout at Ferrand, whom they had feared not long ago. His name is also a word for a grey horse, so they make jokes about horses and irons. In Paris the feast lasts seven days and nights."
+      - "The defeat costs Otto his empire and King John the lands he had hoped to win back. The next year his barons make him accept Magna Carta."
+      - "French kings, and later French schoolbooks, made Bouvines the birthday of the nation: king, nobles and townsmen together against a foreign enemy. Its 700th anniversary was kept in July 1914. The monument was not finished when the next war came. It carries the words: 'The battle of the Marne is Bouvines renewed at a distance of seven hundred years.'"
+    doubt: "William speaks of the roads to Paris in general. That reapers stood on this one is an assumption. For the people of Flanders, whose villages had burnt the week before, he has no word of pity."
+    view: { center: [3.21300, 50.57250], size_km: [3.4, 2.4] }
+notes:
+  - "William the Breton wrote about the battle in prose and in verse. Used here are his Latin prose, as far as Ferrand's capture, and a version of his prose account from there to the end, both in English translation. Everything in quotation marks is from them unless it says otherwise."
+  - "William gives no hours, except that the fight on the right lasted three and that the night was near at the end. The clock is estimated from this and from the sunset, at about twenty to eight."
+  - "He tells the fights one after another, right, centre and left. Some of them probably happened at the same time."
+  - "The French stand to the south-west and the allies to the north-east, on the fields between Bouvines, Gruson and Cysoing. The places of the single troops within the lines are estimates."
+  - "The numbers of men are modern estimates, made partly from a list of what the French towns had to send. The numbers of prisoners and of reapers drawn here are only for the picture."
+  - "Dates are in the Julian calendar."
+sources:
+  - { title: "William the Breton, Gesta Philippi Augusti, chapters 181-190, trans. C. J. Rogers and others, on De Re Militari", url: "https://deremilitari.org/2025/01/battle-of-bouvines-1214-gesta-philipi-augusti/" }
+  - { title: "The Battle of Bouvines according to William the Breton (prose account), trans. C. Tihanyi, from G. Duby, The Legend of Bouvines (1990), on De Re Militari", url: "https://www.deremilitari.org/RESOURCES/SOURCES/bouvines5.htm" }
+  - { title: "Wikipedia, Battle of Bouvines", url: "https://en.wikipedia.org/wiki/Battle_of_Bouvines" }
+  - { title: "Wikipédia, Bataille de Bouvines", url: "https://fr.wikipedia.org/wiki/Bataille_de_Bouvines" }
