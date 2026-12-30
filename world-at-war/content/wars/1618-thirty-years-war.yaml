@@ -136,6 +136,18 @@ sources:
     url: https://en.wikipedia.org/wiki/Henri_de_La_Tour_d%27Auvergne,_Viscount_of_Turenne
   - title: "Thomas Longueville, Marshall Turenne (Longmans, 1907), Internet Archive"
     url: https://archive.org/details/marshallturenne00longrich
+  - title: "Karl Wittich, Tilly (Allgemeine Deutsche Biographie, 1894), German Wikisource"
+    url: https://de.wikisource.org/wiki/ADB:Tilly,_Johann_Tserclaes_Graf_von
+  - title: "Otto Guericke on the sack of Magdeburg, 1631 (German History in Documents and Images)"
+    url: https://germanhistorydocs.org/en/from-the-reformations-to-the-thirty-years-war-1500-1648/a-local-apocalypse-the-sack-of-magdeburg-1631
+  - title: "Sack of Magdeburg (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Sack_of_Magdeburg
+  - title: "Magdeburger Hochzeit (German Wikipedia)"
+    url: https://de.wikipedia.org/wiki/Magdeburger_Hochzeit
+  - title: "Asmus Teufel, linen weaver, on the storming of Münden, 1626 (Bernd Warlich, Der Dreißigjährige Krieg in Selbstzeugnissen)"
+    url: https://www.30jaehrigerkrieg.de/teufel-duwel-asmus/
+  - title: "Blutpfingsten, on Münden in 1626 (Church district of Göttingen-Münden, 2026)"
+    url: https://goettingen-muenden.de/aktuelles/2026_presse/20260511_Blutpfingsten
 steps:
   - title: Defenestration and the Bohemian Revolt
     date: 1618–1619
@@ -208,6 +220,7 @@ steps:
     when: "1620"
     borders: "1620-11-08"
     countries: [cz, at, de]
+    commanders: [tilly]
     side_names:
       foe: Imperial and Catholic League success
     move_names:
@@ -279,6 +292,7 @@ steps:
     when: "1621"
     borders: "1623-02-25"
     countries: [de, be, nl, es]
+    commanders: [tilly]
     side_names:
       foe: Imperial and Catholic League success
       pal: Success for Frederick’s allies
@@ -449,11 +463,78 @@ steps:
       - side: dk
         label: Christian IV
         via: [[9.6, 53.75], [9.8, 53.0], [10.5, 52.2]]
+  - title: Münden and Göttingen
+    date: June – August 1626
+    when: "1626-06-09"
+    borders: "1626"
+    countries: [de]
+    commanders: [tilly]
+    side_names:
+      foe: Catholic League success
+    move_names:
+      foe: Catholic League moves
+    view:
+      center: [9.98, 51.53]
+      size: [130, 100]
+    body:
+      - Tilly wanted the crossings of the Weser and its feeder rivers before he met the king of Denmark. Münden, where the Werra and the Fulda join, was a town of about 2,500 people. The Danes had forced 800 soldiers on it, and country people had fled inside the walls. The council and the clergy begged the commander to accept Tilly’s terms, and he refused. He had deserted from the League’s army and could expect no mercy. Asmus Teufel, a master weaver of linen who served one of the town’s cannon, counted 748 shots fired at it in one day. On the evening of 9 June, after eleven failed attempts, Tilly’s infantry broke in.
+      - They killed until the next morning. Teufel wrote that the soldiers took ransoms and that others then came and killed the people who had paid. The laws of war let soldiers plunder a town taken by storm, but not torture and murder those who gave themselves up. Göttingen held out for about seven weeks. Tilly had miners from the Harz dig a new bed for the river Leine to cut off its water, and the town gave in on 11 August. In the Harz itself miners, woodmen and farmers had taken up arms against the soldiers who lived off them. They ambushed League troops from the forest and helped the Danes.
+    facts:
+      - [Killed at Münden, "Disputed, from about 800 townspeople in one report of the time to more than 2,000 civilians in a church account of 2026"]
+      - [Tilly’s losses there, "About 100 killed and 300 wounded"]
+      - [Göttingen, "Surrendered on 11 August 1626"]
+    markers:
+      - kind: siege
+        side: foe
+        name: Münden
+        date: 6–9 June 1626
+        text: Stormed on the Tuesday after Whitsun, by the Protestant calendar. A doctor in Hildesheim wrote down that 1,763 bodies were thrown into the Weser.
+        lonlat: [9.65, 51.415]
+        lp: l
+      - kind: siege
+        side: foe
+        name: Göttingen
+        date: June – 11 August 1626
+        text: The Danish king was on his way to relieve the town when it surrendered.
+        lonlat: [9.935, 51.533]
+        lp: r
+      - kind: event
+        name: Duderstadt
+        date: July 1626
+        text: Tilly and Wallenstein met here and agreed on a plan. Neither kept to it, and each blamed the other.
+        lonlat: [10.25, 51.513]
+        lp: r
+      - kind: held
+        side: dk
+        name: Northeim
+        date: Summer 1626
+        text: The Danes reached this town in time and held it until June 1627.
+        lonlat: [10.0, 51.706]
+        lp: r
+      - kind: event
+        side: foe
+        name: Kassel
+        date: Summer 1626 – March 1627
+        text: With Münden lost, Landgrave Maurice of Hesse had to give way to the League. He abdicated in March 1627.
+        lonlat: [9.49, 51.315]
+        lp: l
+      - kind: event
+        side: dk
+        name: The Harz
+        date: 1625–1627
+        text: Bands of miners, woodmen and farmers, called the Harz riflemen, attacked League soldiers and their supplies.
+        lonlat: [10.45, 51.77]
+        lp: r
+    arrows:
+      - side: foe
+        label: Tilly
+        via: [[9.68, 51.43], [9.76, 51.5], [9.9, 51.53]]
   - title: Lutter
     date: Summer 1626
     when: "1626-08-27"
     borders: "1626"
     countries: [dk, de]
+    commanders: [tilly]
     side_names:
       foe: Imperial and Catholic League success
     move_names:
@@ -750,14 +831,58 @@ steps:
           - PL-ZP
           - PL-ZP~pomO
           - PL-ZP~pomS
-  - title: Magdeburg and Breitenfeld
+  - title: The sack of Magdeburg
+    date: November 1630 – May 1631
+    when: "1631-05-20"
+    borders: "1630"
+    countries: [de]
+    commanders: [tilly]
+    side_names:
+      foe: Imperial and Catholic League success
+    move_names:
+      foe: Imperial and Catholic League moves
+    body:
+      - Magdeburg, a Lutheran city on the Elbe, was the first German city after Stralsund to ally itself with the Swedish king. He sent it a commander, Dietrich von Falkenberg, and promised help. The richer citizens feared the Emperor, while fishermen, boatmen, craftsmen and porters mostly wanted to resist. Tilly’s field marshal Pappenheim closed the roads in November, and Tilly came with the main army in the spring. He called on the city three times to surrender. On 20 May, while the council was still arguing about terms, Pappenheim’s men came over the wall. Tilly’s soldiers were hungry and had long gone unpaid. They plundered house after house, killed men, women and children, and raped. By ten in the morning, wrote the councillor Otto Guericke, the city was on fire, and by ten at night it lay in ashes.
+      - Nobody counted the dead. Guericke put them at some 20,000 with the two suburbs, and said that the number could not be known. Pappenheim wrote that more than 20,000 souls had died and that all his soldiers had become rich. Most suffocated or burned in cellars and houses. Between 1,000 and 4,000 lived through it in the cathedral, and the soldiers led other survivors to their camp and asked money for them. Who lit the fire is not known. Each side blamed the other. Some reports say that the attackers set single houses alight to drive the defenders out, and that the wind did the rest. Karl Wittich, a Protestant historian of the 19th century, held that Falkenberg had planned to burn the city, but that men in Tilly’s army shared the guilt. Tilly had wanted the city whole, as a base on the Elbe, and gave orders to put the fire out. In June his army had to leave because the land around could not feed it.
+    facts:
+      - [Killed, "About 20,000 by the estimates of Guericke and Pappenheim. No list was made."]
+      - [People in the city before, "25,000 to 35,000, with refugees, by estimate"]
+      - [Burned, "About 1,700 of 1,900 buildings"]
+      - [Living there in 1632, "449"]
+    markers:
+      - kind: siege
+        side: foe
+        name: Magdeburg
+        date: Late November 1630 – 20 May 1631
+        text: Tilly had bodies carted to the Elbe, since they could not all be buried. In places people still found the dead in cellars a year later.
+        lonlat: [11.6301, 52.1303]
+        lp: r
+      - kind: taken
+        side: se
+        name: Frankfurt an der Oder
+        date: 13 April 1631
+        text: The Swedes took the town by storm and sacked it. Tilly turned back on the way to its relief.
+        lonlat: [14.55, 52.345]
+        lp: b
+      - kind: event
+        side: foe
+        name: Mühlhausen
+        date: Summer 1631
+        text: Tilly moved to Thuringia with about 24,000 men to find food, and made the land pay.
+        lonlat: [10.452, 51.208]
+        lp: l
+    arrows:
+      - side: foe
+        label: To Thuringia, June
+        via: [[11.55, 52.08], [11.3, 51.8], [10.95, 51.45], [10.5, 51.23]]
+  - title: Breitenfeld
     date: "1631"
-    when: "1631"
+    when: "1631-09-17"
     borders: "1630"
     countries:
       - se
       - de
-    commanders: [gustavus-adolphus]
+    commanders: [gustavus-adolphus, tilly]
     view:
       center:
         - 11.0017
@@ -889,9 +1014,71 @@ steps:
           - PL-ZP
           - PL-ZP~pomO
           - PL-ZP~pomS
+  - title: The Lech and the death of Tilly
+    date: October 1631 – April 1632
+    when: "1632-03-09"
+    borders: "1630"
+    countries: [de]
+    commanders: [gustavus-adolphus, tilly]
+    body:
+      - After Breitenfeld Tilly gathered a new army within weeks, about 40,000 men by some counts in October 1631. He could not feed it. Bavaria sent no money, and the soldiers, hungry and half naked, deserted in crowds as the winter came. The Emperor called most of his own regiments away to Bohemia, and in December Tilly had 8,000 men left for the field. He spent the winter at Nördlingen. In March 1632 he marched on Bamberg, which the Swedish general Horn had taken the month before, and drove him out. His men then burned the small town of Königsberg.
+      - Gustav Adolf came back from the Rhine with a larger army and took Donauwörth. Tilly dug in behind the Lech at Rain, on the border of Bavaria. During the night before 15 April the Swedes built a bridge of boats about 5 km upstream. While Tilly tried to stop them a ball shattered his right thigh, and Elector Maximilian ordered a retreat. Tilly was carried to Ingolstadt. From his bed he wrote to Wallenstein, who had the command again, and begged him to send help. He died on 30 April, aged 73, while the Swedish king stood before the walls. That spring the Swedes plundered Bavaria far and wide, and Bavarian peasants fought them in a war of ambushes.
+    facts:
+      - [Armies at Rain, "About 37,500 Swedes and their allies against 22,000"]
+      - [Losses at Rain, "About 2,000 on each side, by one estimate, and some 1,000 of Tilly’s men taken prisoner"]
+      - [Left in Tilly’s will, "60,000 thalers to his old regiments"]
+    markers:
+      - kind: taken
+        side: foe
+        name: Rothenburg
+        date: November 1631
+        text: The Protestant imperial city gave in after a bombardment, for fear of Magdeburg’s fate. Tilly’s soldiers stripped the town and the country around it.
+        lonlat: [10.18, 49.378]
+        lp: l
+      - kind: held
+        side: se
+        name: Nuremberg
+        date: November – December 1631
+        text: Tilly camped before the walls, but he had too few guns and too little food for a siege.
+        lonlat: [11.077, 49.454]
+        lp: r
+      - kind: taken
+        side: foe
+        name: Bamberg
+        date: 9 March 1632
+        text: Tilly’s last victory. He had to give the city up again a few weeks later.
+        lonlat: [10.887, 49.893]
+        lp: r
+      - kind: battle
+        side: se
+        name: Battle of Rain
+        date: 15 April 1632
+        text: Tilly and his second-in-command, Aldringen, were both badly wounded, and the army left its trenches during the night.
+        lonlat: [10.908, 48.6794]
+        lp: l
+      - kind: held
+        side: foe
+        name: Ingolstadt
+        date: April – May 1632
+        text: Tilly died here on 30 April. The Swedes could not take the fortress and marched on to Munich.
+        lonlat: [11.425, 48.765]
+        lp: r
+    arrows:
+      - side: foe
+        label: Tilly to Bamberg
+        phase: 1
+        via: [[10.49, 48.85], [11.2, 49.1], [11.5, 49.5], [11.2, 49.8], [10.95, 49.88]]
+      - side: se
+        label: Gustav Adolf
+        phase: 2
+        via: [[11.05, 49.42], [10.95, 49.05], [10.8, 48.75], [10.88, 48.65]]
+      - side: foe
+        label: Retreat
+        phase: 3
+        via: [[10.95, 48.69], [11.2, 48.74], [11.39, 48.76]]
   - title: Into Bavaria, and death at Lützen
     date: "1632"
-    when: "1632"
+    when: "1632-05-17"
     borders: "1630"
     countries:
       - se
@@ -1547,7 +1734,7 @@ steps:
     when: "1643-11-24"
     borders: "1645-08-03"
     countries: [de, fr]
-    commanders: [turenne]
+    commanders: [turenne, conde]
     side_names:
       foe: Bavarian and Imperial success
     move_names:
