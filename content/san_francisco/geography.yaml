@@ -1,0 +1,311 @@
+# The ground of San Francisco through time, written by hand. Places are [latitude, longitude], areas lists of them. The
+# shores of six surveys are measured (surveys.yaml). Every other outline here is an estimate, drawn from articles, from the
+# government's survey sheets of 1852, 1857 and 1882, which show each house, and from today's streets.
+
+# Parts of the city whose houses look different: the business district, Chinatown, the wooden city outside the fire of
+# 1906, the Sunset and the Richmond on the old dunes, and the industrial ground South of Market.
+zones:
+  core: [[37.7986, -122.4040], [37.7986, -122.3960], [37.7930, -122.3905], [37.7880, -122.3925], [37.7826, -122.4000], [37.7795, -122.4040], [37.7830, -122.4085], [37.7845, -122.4125], [37.7905, -122.4125], [37.7912, -122.4062], [37.7960, -122.4052]]
+  chinatown: [[37.7970, -122.4095], [37.7975, -122.4050], [37.7912, -122.4045], [37.7908, -122.4085]]
+  soma: [[37.7908, -122.3995], [37.7880, -122.3870], [37.7690, -122.3990], [37.7690, -122.4130], [37.7730, -122.4190]]
+  dunes: [[37.7880, -122.5150], [37.7880, -122.4590], [37.7750, -122.4570], [37.7655, -122.4570], [37.7640, -122.4640], [37.7340, -122.4720], [37.7340, -122.5080]]
+  city: [[37.8120, -122.5150], [37.8120, -122.3500], [37.7082, -122.3500], [37.7082, -122.5100]]
+
+# The ground built on by each year, every one holding those before it. Beyond the last, the oldest of today's buildings in
+# each street block, by the assessor's roll, say when the city reached it (derivations/los_angeles/fabric.py).
+growth:
+  - year: 1848
+    areas:
+      # Yerba Buena around its plaza, and the houses beside the mission.
+      - [[37.7977, -122.4080], [37.7982, -122.4038], [37.7925, -122.4029], [37.7920, -122.4070]]
+      - [[37.7655, -122.4275], [37.7655, -122.4245], [37.7630, -122.4245], [37.7630, -122.4275]]
+  - year: 1851
+    areas:
+      - [[37.7977, -122.4095], [37.7986, -122.4012], [37.7908, -122.3995], [37.7888, -122.4020], [37.7912, -122.4077]]
+      # Happy Valley and Rincon Point, South of Market.
+      - [[37.7908, -122.3995], [37.7880, -122.4028], [37.7850, -122.3985], [37.7868, -122.3905], [37.7900, -122.3930]]
+      - [[37.7665, -122.4275], [37.7665, -122.4225], [37.7625, -122.4225], [37.7625, -122.4275]]
+  - year: 1857
+    areas:
+      - [[37.7997, -122.4001], [37.8031, -122.4032], [37.8060, -122.4075], [37.8054, -122.4153], [37.7985, -122.4170], [37.7914, -122.4141], [37.7844, -122.4093], [37.7888, -122.4020], [37.7945, -122.3955]]
+      - [[37.7945, -122.3955], [37.7877, -122.4034], [37.7845, -122.4043], [37.7787, -122.3970], [37.7807, -122.3905], [37.7853, -122.3880], [37.7908, -122.3905]]
+      - [[37.7675, -122.4275], [37.7675, -122.4190], [37.7610, -122.4190], [37.7610, -122.4275]]
+  - year: 1869
+    areas:
+      - [[37.7997, -122.3985], [37.8075, -122.4090], [37.8060, -122.4200], [37.8020, -122.4247], [37.7752, -122.4193], [37.7725, -122.4070], [37.7718, -122.4017], [37.7771, -122.3950], [37.7807, -122.3890], [37.7950, -122.3940]]
+      - [[37.7700, -122.4270], [37.7700, -122.4170], [37.7560, -122.4165], [37.7560, -122.4270]]
+      - [[37.7790, -122.4290], [37.7790, -122.4190], [37.7715, -122.4220], [37.7715, -122.4290]]
+      - [[37.7620, -122.3900], [37.7620, -122.3840], [37.7560, -122.3840], [37.7560, -122.3900]]
+      # Oakland's streets reach west to the ferry at the end of the railway.
+      - [[37.8100, -122.2820], [37.8100, -122.2700], [37.7960, -122.2700], [37.7960, -122.2820]]
+      # Sausalito's first streets.
+      - [[37.8580, -122.4830], [37.8580, -122.4780], [37.8520, -122.4780], [37.8520, -122.4830]]
+  - year: 1884
+    areas:
+      - [[37.7997, -122.3960], [37.8078, -122.4090], [37.8065, -122.4220], [37.8020, -122.4330], [37.7971, -122.4400], [37.7881, -122.4405], [37.7713, -122.4371], [37.7627, -122.4352], [37.7513, -122.4341], [37.7423, -122.4220], [37.7482, -122.4100], [37.7530, -122.4063], [37.7658, -122.4075], [37.7718, -122.4017], [37.7771, -122.3950], [37.7807, -122.3880], [37.7950, -122.3930]]
+      - [[37.7640, -122.3930], [37.7640, -122.3830], [37.7540, -122.3830], [37.7540, -122.3930]]
+      - [[37.7460, -122.3920], [37.7460, -122.3860], [37.7330, -122.3870], [37.7330, -122.3920]]
+      - [[37.8170, -122.2960], [37.8170, -122.2700], [37.7950, -122.2700], [37.7980, -122.2960]]
+      - [[37.8700, -122.3010], [37.8700, -122.2900], [37.8620, -122.2890], [37.8620, -122.3000]]
+      - [[37.7790, -122.2860], [37.7790, -122.2700], [37.7710, -122.2700], [37.7710, -122.2860]]
+      - [[37.8610, -122.4870], [37.8610, -122.4780], [37.8510, -122.4780], [37.8510, -122.4870]]
+  - year: 1906
+    areas:
+      - [[37.8360, -122.3000], [37.8360, -122.2700], [37.7950, -122.2700], [37.7980, -122.3010]]
+      - [[37.8720, -122.3030], [37.8720, -122.2700], [37.8480, -122.2700], [37.8480, -122.2940]]
+      - [[37.7800, -122.2900], [37.7800, -122.2700], [37.7660, -122.2700], [37.7700, -122.2900]]
+      - [[37.8630, -122.4890], [37.8630, -122.4770], [37.8500, -122.4780], [37.8500, -122.4890]]
+  - year: 1930
+    areas:
+      - [[37.9060, -122.3060], [37.9060, -122.2700], [37.7950, -122.2700], [37.7980, -122.3010]]
+      - [[37.7100, -122.4750], [37.7100, -122.4400], [37.6990, -122.4400], [37.6990, -122.4750]]
+
+# The share of the lots in that ground that were built on by each year.
+filled_lots: [[1838, 0.0], [1846, 0.2], [1848, 0.4], [1849, 0.8], [1851, 0.92], [1862, 0.95], [1890, 1.0]]
+
+# The great fires. Every house inside an outline ends in that year, and the lots fill again. The first, of 24 December
+# 1849, counts with those of 1850. The fires of 1850 and 1851 are drawn from accounts of their streets, that of 1906 from the known edge of the burned district.
+fires:
+  - {year: 1850, area: [[37.7962, -122.4065], [37.7970, -122.4020], [37.7930, -122.4010], [37.7925, -122.4045], [37.7944, -122.4062]]}
+  - {year: 1851, area: [[37.7975, -122.4078], [37.7986, -122.4008], [37.7907, -122.3995], [37.7888, -122.4020], [37.7912, -122.4062]]}
+  - {year: 1906, area: [[37.7950, -122.3940], [37.7984, -122.3985], [37.7985, -122.4023], [37.8030, -122.4040], [37.8064, -122.4072], [37.8079, -122.4140], [37.8066, -122.4205], [37.8030, -122.4245], [37.7986, -122.4240], [37.7922, -122.4227], [37.7920, -122.4244], [37.7874, -122.4234], [37.7876, -122.4218], [37.7813, -122.4205], [37.7806, -122.4237], [37.7804, -122.4254], [37.7758, -122.4243], [37.7719, -122.4234], [37.7691, -122.4268], [37.7582, -122.4258], [37.7587, -122.4169], [37.7680, -122.4178], [37.7702, -122.4130], [37.7718, -122.4017], [37.7771, -122.3950], [37.7805, -122.3903], [37.7838, -122.3888], [37.7908, -122.3900]]}
+
+# Ground inside the burned district that the fire spared: the houses on Russian Hill, the west side of Telegraph Hill where
+# neighbours fought the flames with wine and wet sacks, and the blocks by Jackson Street.
+spared:
+  - [[37.7992, -122.4148], [37.7992, -122.4120], [37.7974, -122.4116], [37.7974, -122.4144]]
+  - [[37.8027, -122.4068], [37.8030, -122.4043], [37.8000, -122.4038], [37.7997, -122.4058]]
+  - [[37.7974, -122.4038], [37.7977, -122.4014], [37.7955, -122.4010], [37.7951, -122.4033]]
+
+# Ground where houses never stood although the city reached it: squares, parks, the railway's yards and the military posts.
+open:
+  - [[37.7951, -122.4057], [37.7951, -122.4050], [37.7944, -122.4048], [37.7943, -122.4055]]
+  - [[37.7883, -122.4083], [37.7885, -122.4070], [37.7876, -122.4068], [37.7874, -122.4081]]
+  - [[37.7775, -122.3990], [37.7771, -122.3945], [37.7725, -122.3990], [37.7725, -122.4030]]
+  - [[37.8060, -122.4730], [37.8060, -122.4480], [37.7880, -122.4460], [37.7870, -122.4830], [37.8040, -122.4800]]
+  - [[37.8080, -122.4320], [37.8080, -122.4255], [37.8030, -122.4250], [37.8030, -122.4315]]
+
+# The port, along which ships unloaded: no houses stood on its quay.
+quay: [[37.8110, -122.4220], [37.8110, -122.3830], [37.7760, -122.3830], [37.7760, -122.3920], [37.7850, -122.3910], [37.7930, -122.3955], [37.8010, -122.4010], [37.8060, -122.4120], [37.8060, -122.4220]]
+
+# Ground cleared of its houses, which end between the two years. Freeways clear their own ground (derivations/san_francisco/roads.py).
+cleared:
+  - {name: The new Civic Center, from: 1912, to: 1913, area: [[37.7808, -122.4205], [37.7812, -122.4155], [37.7776, -122.4148], [37.7772, -122.4198]]}
+  - {name: The produce market, from: 1959, to: 1962, area: [[37.7984, -122.4000], [37.7984, -122.3965], [37.7948, -122.3958], [37.7945, -122.3995]]}
+  - {name: The Western Addition's first clearance along Geary, from: 1956, to: 1962, area: [[37.7866, -122.4285], [37.7862, -122.4395], [37.7812, -122.4385], [37.7826, -122.4240], [37.7856, -122.4246]]}
+  - {name: The Western Addition's second clearance, from: 1966, to: 1974, area: [[37.7862, -122.4320], [37.7862, -122.4240], [37.7800, -122.4235], [37.7790, -122.4330], [37.7770, -122.4400], [37.7815, -122.4400], [37.7826, -122.4320]]}
+  - {name: Yerba Buena Center, from: 1967, to: 1976, area: [[37.7871, -122.4024], [37.7836, -122.3980], [37.7808, -122.4015], [37.7842, -122.4060]]}
+  - {name: Hunters Point's yards, from: 1940, to: 1941, area: [[37.7310, -122.3700], [37.7290, -122.3560], [37.7170, -122.3580], [37.7190, -122.3720]]}
+
+# How the shores are put together until each year: the surveys an age starts from, the first that covers a place coming
+# first (surveys.yaml), today's map elsewhere, with the fills and channels below that came after it undone.
+shores:
+  - {until: 1850, surveys: [1857, 1852, 1853, 1882, 1943]}
+  - {until: 1852, surveys: [1857, 1852, 1853, 1882, 1943]}
+  - {until: 1857, surveys: [1857, 1852, 1853, 1882, 1943]}
+  - {until: 1870, surveys: [1857, 1852, 1853, 1882, 1943]}
+  - {until: 1882, surveys: [1882, 1857, 1852, 1853, 1943]}
+  - {until: 1900, surveys: [1882, 1857, 1852, 1853, 1943]}
+  - {until: 1913, surveys: [1943]}
+  - {until: 1937, surveys: [1943]}
+  - {until: 1942, surveys: [1943]}
+  - {until: 1957, surveys: [1943]}
+  - {until: 1969, surveys: [1943]}
+  - {until: 1980, surveys: [1979, 1943]}
+
+# Of the survey of 1882 only the old port is whole. Elsewhere its lines leave gaps.
+trusted:
+  1882: [[37.8096, -122.4110], [37.8096, -122.3500], [37.7740, -122.3500], [37.7740, -122.4110]]
+
+# Land made in the bay, water before its first whole year as land. With a `shore`, only what that survey had as water.
+filled:
+  # Yerba Buena Cove reached in to Montgomery Street. Merchants filled their water lots with sand from the hills, and ships were sunk and built over.
+  - {name: the first water lots, from: 1851, area: [[37.7984, -122.4021], [37.7970, -122.4032], [37.7950, -122.4034], [37.7930, -122.4028], [37.7910, -122.4010], [37.7899, -122.3995], [37.7909, -122.3985], [37.7932, -122.4007], [37.7950, -122.4012], [37.7975, -122.4012]]}
+  - {name: the cove to Battery Street, from: 1853, area: [[37.7986, -122.4014], [37.7950, -122.4014], [37.7932, -122.4008], [37.7908, -122.3987], [37.7898, -122.3994], [37.7888, -122.3968], [37.7905, -122.3962], [37.7932, -122.3996], [37.7955, -122.3999], [37.7986, -122.4005]]}
+  - {name: the cove to Front Street and beyond, from: 1858, area: [[37.8000, -122.4007], [37.7955, -122.4001], [37.7932, -122.3998], [37.7905, -122.3964], [37.7887, -122.3970], [37.7862, -122.3905], [37.7905, -122.3860], [37.8010, -122.3930]]}
+  - {name: the land behind the first seawall, from: 1871, area: [[37.8010, -122.4015], [37.7960, -122.3965], [37.7930, -122.3938], [37.7900, -122.3930], [37.7900, -122.3850], [37.8010, -122.3900], [37.8060, -122.4000]]}
+  - {name: Mission Bay, from: 1901, shore: 1857, area: [[37.7775, -122.3950], [37.7775, -122.3850], [37.7640, -122.3850], [37.7640, -122.3930], [37.7690, -122.4010], [37.7725, -122.4010]]}
+  - {name: Harbor View, the ground of the exhibition, from: 1914, shore: 1857, area: [[37.8100, -122.4490], [37.8100, -122.4315], [37.8020, -122.4315], [37.8020, -122.4490]]}
+  - {name: Islais Creek and India Basin, from: 1938, shore: 1852, area: [[37.7530, -122.3890], [37.7530, -122.3700], [37.7350, -122.3700], [37.7350, -122.3800], [37.7400, -122.3890]]}
+  - {name: Treasure Island, from: 1938, area: [[37.8400, -122.3880], [37.8400, -122.3580], [37.8152, -122.3600], [37.8152, -122.3690], [37.8160, -122.3730], [37.8190, -122.3830]]}
+  - {name: Hunters Point's yards, from: 1943, shore: 1852, area: [[37.7330, -122.3660], [37.7330, -122.3500], [37.7120, -122.3500], [37.7120, -122.3740], [37.7220, -122.3710], [37.7270, -122.3640]]}
+  - {name: Alameda's air station, from: 1938, shore: 1853, area: [[37.7950, -122.3400], [37.7930, -122.2980], [37.7830, -122.2960], [37.7700, -122.2960], [37.7700, -122.3400]]}
+  - {name: Oakland's outer harbour and the army base, from: 1938, shore: 1853, area: [[37.8330, -122.3500], [37.8330, -122.3060], [37.8230, -122.3000], [37.8100, -122.3080], [37.8085, -122.3500]]}
+  - {name: Candlestick Point, from: 1961, shore: 1853, area: [[37.7170, -122.3880], [37.7170, -122.3700], [37.7060, -122.3700], [37.7060, -122.3880]]}
+  - {name: Oakland's western port, from: 1938, shore: 1853, area: [[37.8110, -122.3500], [37.8110, -122.3080], [37.7940, -122.3080], [37.7940, -122.3500]]}
+  - {name: Berkeley's and Emeryville's marinas, from: 1958, shore: 1853, area: [[37.8820, -122.3300], [37.8820, -122.3040], [37.8320, -122.2990], [37.8320, -122.3300]]}
+  - {name: Fisherman's Wharf and its breakwater, from: 1901, shore: 1857, area: [[37.8130, -122.4260], [37.8130, -122.4050], [37.8050, -122.4050], [37.8050, -122.4260]]}
+  # The survey of 1857 counts this wharf as land. It is one of the `bridges` here.
+  - {name: Meiggs' Wharf in the survey, from: 1901, area: [[37.8096, -122.4140], [37.8096, -122.4118], [37.8056, -122.4118], [37.8056, -122.4140]]}
+  - {name: the piers of the Bay Bridge, from: 1937, shore: 1852, area: [[37.7895, -122.3870], [37.8085, -122.3670], [37.8055, -122.3645], [37.7875, -122.3845]]}
+cuts: []
+
+# Streams too narrow for the surveys' vectors, drawn wider than they were so that they show.
+channels:
+  - {name: Mission Creek, from: 3000 BCE, to: 1874, width: 24, points: [[37.7700, -122.3985], [37.7700, -122.4040], [37.7690, -122.4090], [37.7665, -122.4115], [37.7655, -122.4160], [37.7648, -122.4195]]}
+  - {name: Islais Creek, from: 3000 BCE, to: 1925, width: 26, points: [[37.7475, -122.3850], [37.7455, -122.3920], [37.7440, -122.3980], [37.7425, -122.4040]]}
+  - {name: Precita Creek, from: 3000 BCE, to: 1890, width: 20, points: [[37.7475, -122.3880], [37.7490, -122.3960], [37.7500, -122.4030]]}
+moles:
+  - {name: the mole of Oakland Pier, from: 1871, to: 1938, width: 60, points: [[37.8045, -122.3010], [37.8080, -122.3200], [37.8100, -122.3340]]}
+
+# Lakes by the year they were made; those named nowhere were always there.
+dug:
+  - {name: Golden Gate Park's lakes, from: 1893, area: [[37.7740, -122.5110], [37.7740, -122.4540], [37.7640, -122.4540], [37.7640, -122.5110]]}
+  - {name: the hills' reservoirs, from: 1885, area: [[37.7700, -122.4560], [37.7700, -122.4350], [37.7250, -122.4350], [37.7250, -122.4560]]}
+  - {name: Mountain Lake, from: 3000 BCE, area: [[37.7900, -122.4730], [37.7900, -122.4680], [37.7860, -122.4680], [37.7860, -122.4730]]}
+  - {name: Lake Merced, from: 3000 BCE, area: [[37.7350, -122.5080], [37.7350, -122.4840], [37.7030, -122.4840], [37.7030, -122.5080]]}
+quarried: 1955
+
+# The villages of the Yelamu and their neighbours. Their names come from the mission's registers and their places are rough.
+# The great shellmounds of the East Bay are older.
+villages:
+  - {name: Chutchui, at: [37.7662, -122.4215], radius: 80, levels: [[-2999, 0.3], [500, 0.6], [1500, 0.8], [1776, 0.8], [1780, 0.0]]}
+  - {name: Sitlintac, at: [37.7712, -122.4070], radius: 65, levels: [[-2999, 0.2], [500, 0.6], [1500, 0.8], [1776, 0.8], [1780, 0.0]]}
+  - {name: Amuctac, at: [37.7135, -122.4110], radius: 65, levels: [[-2999, 0.2], [1500, 0.8], [1776, 0.8], [1782, 0.0]]}
+  - {name: Tubsinte, at: [37.7100, -122.4000], radius: 65, levels: [[-2999, 0.2], [1500, 0.8], [1776, 0.8], [1782, 0.0]]}
+  - {name: Petlenuc, at: [37.8015, -122.4530], radius: 60, levels: [[-2999, 0.2], [600, 0.6], [1500, 0.7], [1776, 0.7], [1780, 0.0]]}
+  - {name: The village by the Emeryville Shellmound, at: [37.8346, -122.2912], radius: 110, levels: [[-900, 0.1], [-800, 0.5], [500, 0.9], [1500, 0.8], [1600, 0.0]]}
+  - {name: The village by the West Berkeley Shellmound, at: [37.8674, -122.3003], radius: 90, levels: [[-2999, 0.9], [500, 0.8], [800, 0.6], [1200, 0.0]]}
+  - {name: A Coast Miwok village at Sausalito, at: [37.8582, -122.4835], radius: 65, levels: [[-2999, 0.2], [1500, 0.8], [1780, 0.7], [1800, 0.0]]}
+
+# Houses outside the town, tents and camps, whose places are rough.
+farms:
+  - {name: The mission's people, at: [37.7650, -122.4258], from: 1784, to: 1838, count: 70, spread: 110, adobe: true}
+  - {name: The Presidio's families, at: [37.7988, -122.4555], from: 1815, to: 1850, count: 12, spread: 260, adobe: true}
+  - {name: Yerba Buena's first houses, at: [37.7948, -122.4052], from: 1835, to: 1849, count: 26, spread: 190}
+  - {name: Tents of Happy Valley, at: [37.7885, -122.3985], from: 1849, to: 1851, count: 260, spread: 330, tents: true}
+  - {name: Tents on Telegraph Hill, at: [37.8000, -122.4040], from: 1849, to: 1851, count: 150, spread: 230, tents: true}
+  - {name: Tents on the slopes above the plaza, at: [37.7935, -122.4090], from: 1849, to: 1851, count: 190, spread: 330, tents: true}
+  - {name: Houses along the plank road, at: [37.7730, -122.4170], from: 1851, to: 1868, count: 24, spread: 900}
+  - {name: Dairies of Cow Hollow, at: [37.7985, -122.4350], from: 1861, to: 1890, count: 26, spread: 620}
+  - {name: Chinese market gardens and fishing huts by Hunters Point, at: [37.7330, -122.3850], from: 1870, to: 1930, count: 18, spread: 620}
+  - {name: Farms of the Outside Lands, at: [37.7820, -122.4700], from: 1864, to: 1905, count: 22, spread: 1500}
+  - {name: Farms south of the hills, at: [37.7220, -122.4400], from: 1860, to: 1908, count: 40, spread: 2600}
+  - {name: Carville, at: [37.7610, -122.5085], from: 1896, to: 1912, count: 60, spread: 330, cars: true}
+  - {name: Refugees' tents in the Presidio, at: [37.7990, -122.4560], from: 1906, to: 1908, count: 420, spread: 480, tents: true}
+  - {name: Refugees' tents in Golden Gate Park, at: [37.7720, -122.4620], from: 1906, to: 1908, count: 420, spread: 620, tents: true}
+  - {name: Refugees' tents at Lobos Square, at: [37.8020, -122.4335], from: 1906, to: 1908, count: 170, spread: 210, tents: true}
+  - {name: Cottages for refugees in Dolores Park, at: [37.7598, -122.4270], from: 1906, to: 1908, count: 130, spread: 160, cottages: true}
+  - {name: Cottages for refugees by Park Presidio, at: [37.7790, -122.4722], from: 1906, to: 1908, count: 260, spread: 330, cottages: true}
+  - {name: War workers' housing on Hunters Point, at: [37.7300, -122.3800], from: 1942, to: 1966, count: 330, spread: 760, barracks: true}
+  - {name: War workers' housing in Marin City, at: [37.8705, -122.5110], from: 1942, to: 1960, count: 140, spread: 420, barracks: true}
+
+# Paved squares with their years.
+squares: []
+
+# Yards, quays and fairs where no grass grew, though houses may stand on them.
+paved:
+  - {name: The yards of Union Iron Works, from: 1885, area: [[37.7640, -122.3885], [37.7640, -122.3790], [37.7575, -122.3790], [37.7575, -122.3885]]}
+  - {name: The court of the Midwinter Fair, from: 1894, area: [[37.7720, -122.4680], [37.7712, -122.4657], [37.7692, -122.4682], [37.7700, -122.4705]]}
+  - {name: The railway's yards on Mission Bay, from: 1901, area: [[37.7775, -122.3950], [37.7765, -122.3880], [37.7680, -122.3860], [37.7690, -122.4000]]}
+  - {name: Fort Mason's quay, from: 1912, area: [[37.8080, -122.4330], [37.8080, -122.4295], [37.8047, -122.4295], [37.8047, -122.4330]]}
+  - {name: The exposition of 1915, from: 1914, area: [[37.8070, -122.4495], [37.8070, -122.4300], [37.8012, -122.4290], [37.8003, -122.4495]]}
+  - {name: Treasure Island, from: 1938, area: [[37.8400, -122.3880], [37.8400, -122.3580], [37.8150, -122.3600], [37.8150, -122.3690], [37.8160, -122.3730], [37.8190, -122.3830]]}
+  - {name: The naval air station of Alameda, from: 1940, area: [[37.7920, -122.3300], [37.7910, -122.2980], [37.7780, -122.2970], [37.7760, -122.3300]]}
+  - {name: Hunters Point's yards, from: 1941, area: [[37.7310, -122.3700], [37.7290, -122.3560], [37.7120, -122.3560], [37.7120, -122.3740], [37.7190, -122.3730]]}
+  - {name: Oakland's army base, from: 1941, area: [[37.8290, -122.3250], [37.8270, -122.2990], [37.8110, -122.3060], [37.8110, -122.3300]]}
+  - {name: Marinship, from: 1942, area: [[37.8680, -122.4990], [37.8660, -122.4910], [37.8610, -122.4910], [37.8620, -122.4960]]}
+  - {name: Oakland's western port, from: 1937, area: [[37.8120, -122.3500], [37.8120, -122.3080], [37.7940, -122.3080], [37.7940, -122.3500]]}
+
+# Roads before the streets, and the rails of the cable cars. The courses of the old roads are rough.
+streets:
+  - {name: The path from the Presidio to the mission, from: 1776, to: 1865, width: 4, surface: earth, points: [[37.7965, -122.4575], [37.7920, -122.4480], [37.7850, -122.4400], [37.7760, -122.4340], [37.7690, -122.4285], [37.7645, -122.4265]]}
+  - {name: The path from Yerba Buena to the mission, from: 1835, to: 1851, width: 4, surface: earth, points: [[37.7945, -122.4050], [37.7900, -122.4060], [37.7850, -122.4090], [37.7790, -122.4130], [37.7730, -122.4185], [37.7665, -122.4210], [37.7645, -122.4255]]}
+  - {name: The path from Yerba Buena to the Presidio, from: 1835, to: 1862, width: 4, surface: earth, points: [[37.7950, -122.4058], [37.7975, -122.4110], [37.7985, -122.4200], [37.7990, -122.4330], [37.7980, -122.4470], [37.7975, -122.4560]]}
+  - {name: The plank road to the mission, from: 1851, to: 1868, width: 8, surface: wood, points: [[37.7888, -122.4013], [37.7845, -122.4043], [37.7790, -122.4110], [37.7730, -122.4186], [37.7650, -122.4197]]}
+  - {name: The mission road to San Jose, from: 1776, to: 1890, width: 5, surface: earth, points: [[37.7645, -122.4255], [37.7560, -122.4195], [37.7482, -122.4183], [37.7410, -122.4228], [37.7287, -122.4313], [37.7165, -122.4411], [37.7030, -122.4600]]}
+  - {name: The Point Lobos toll road, from: 1863, to: 1905, width: 8, surface: earth, points: [[37.7833, -122.4395], [37.7813, -122.4589], [37.7801, -122.4848], [37.7795, -122.5030], [37.7785, -122.5120]]}
+  - {name: The beach, from: 3000 BCE, to: now, width: 46, surface: earth, points: [[37.7755, -122.5130], [37.7700, -122.5123], [37.7640, -122.5116], [37.7560, -122.5105], [37.7480, -122.5092], [37.7400, -122.5080], [37.7330, -122.5068]]}
+
+walls: []
+aqueducts: []
+# Wharves and bridges that are gone. Long Wharf ran out from Commercial Street, and the other wharves stood beside it.
+bridges:
+  - {name: Long Wharf, from: 1849, to: 1856, width: 12, height: 3, surface: wood, span: 6, clear: 3, line: [[37.7942, -122.4030], [37.7956, -122.3936]]}
+  - {name: Pacific Street Wharf, from: 1850, to: 1857, width: 10, surface: wood, span: 6, clear: 3, line: [[37.7974, -122.4028], [37.7983, -122.3962]]}
+  - {name: Broadway Wharf, from: 1850, to: 1866, width: 11, surface: wood, span: 6, clear: 3, line: [[37.7985, -122.4014], [37.7992, -122.3965]]}
+  - {name: Jackson Street Wharf, from: 1850, to: 1857, width: 9, surface: wood, span: 6, clear: 3, line: [[37.7966, -122.4030], [37.7973, -122.3975]]}
+  - {name: Clay Street Wharf, from: 1850, to: 1857, width: 9, surface: wood, span: 6, clear: 3, line: [[37.7949, -122.4028], [37.7961, -122.3950]]}
+  - {name: Sacramento Street Wharf, from: 1850, to: 1857, width: 9, surface: wood, span: 6, clear: 3, line: [[37.7935, -122.4026], [37.7946, -122.3950]]}
+  - {name: California Street Wharf, from: 1850, to: 1857, width: 9, surface: wood, span: 6, clear: 3, line: [[37.7927, -122.4016], [37.7938, -122.3950]]}
+  - {name: Market Street Wharf, from: 1850, to: 1857, width: 10, surface: wood, span: 6, clear: 3, line: [[37.7902, -122.3999], [37.7932, -122.3962]]}
+  - {name: Meiggs' Wharf, from: 1853, to: 1881, width: 12, surface: wood, span: 6, clear: 3, line: [[37.8052, -122.4125], [37.8089, -122.4132], [37.8088, -122.4123]]}
+# Both great bridges are landmarks.
+bridge_years: {}
+
+# Woods and gardens beside today's parks: the oaks and willows in the sheltered valleys, and the forest the Army planted in the Presidio.
+woods:
+  - {name: The Presidio's forest, from: 1886, to: now, spread: 330, area: [[37.8010, -122.4760], [37.7975, -122.4640], [37.7935, -122.4480], [37.7885, -122.4480], [37.7885, -122.4700], [37.7900, -122.4830]]}
+  - {name: Sutro's forest, from: 1888, to: 1930, spread: 420, area: [[37.7630, -122.4590], [37.7600, -122.4500], [37.7400, -122.4530], [37.7330, -122.4640], [37.7400, -122.4700], [37.7560, -122.4640]]}
+
+# Names on the map, with the years they show.
+quarters:
+  - {name: San Francisco Bay, at: [37.8080, -122.3480], kind: water, from: 1769, to: now}
+  - {name: Golden Gate, at: [37.8130, -122.4930], kind: water, from: 1846, to: now}
+  - {name: Pacific Ocean, at: [37.7600, -122.5400], kind: water, from: 1769, to: now}
+  - {name: Richardson Bay, at: [37.8700, -122.4920], kind: water, from: 1850, to: now}
+  - {name: Raccoon Strait, at: [37.8680, -122.4420], kind: water, from: 1850, to: now}
+  - {name: Yerba Buena Cove, at: [37.7945, -122.3965], kind: water, from: 1776, to: 1857}
+  - {name: Mission Bay, at: [37.7710, -122.3900], kind: water, from: 1776, to: 1890}
+  - {name: Lake Merced, at: [37.7220, -122.4960], kind: water, from: 1774, to: now}
+  - {name: Islais Creek, at: [37.7470, -122.3890], kind: water, from: 1776, to: 1925}
+  - {name: Telegraph Hill, at: [37.8024, -122.4058], kind: hill, from: 1850, to: now}
+  - {name: Russian Hill, at: [37.8010, -122.4180], kind: hill, from: 1847, to: now}
+  - {name: Nob Hill, at: [37.7928, -122.4145], kind: hill, from: 1870, to: now}
+  - {name: Rincon Hill, at: [37.7858, -122.3925], kind: hill, from: 1849, to: now}
+  - {name: Twin Peaks, at: [37.7525, -122.4476], kind: hill, from: 1850, to: now}
+  - {name: Lone Mountain, at: [37.7795, -122.4520], kind: hill, from: 1850, to: now}
+  - {name: Yerba Buena, at: [37.7948, -122.4052], kind: quarter, from: 1835, to: 1847}
+  - {name: Mission Dolores, at: [37.7630, -122.4262], kind: quarter, from: 1776, to: 1880}
+  - {name: Presidio, at: [37.7960, -122.4660], kind: quarter, from: 1776, to: now}
+  - {name: Happy Valley, at: [37.7890, -122.3990], kind: quarter, from: 1849, to: 1870}
+  - {name: Sydney Town, at: [37.7993, -122.4035], kind: quarter, from: 1849, to: 1856}
+  - {name: Barbary Coast, at: [37.7972, -122.4045], kind: quarter, from: 1856, to: 1917}
+  - {name: Chinatown, at: [37.7945, -122.4070], kind: quarter, from: 1853, to: now}
+  - {name: North Beach, at: [37.8010, -122.4100], kind: quarter, from: 1855, to: now}
+  - {name: Financial District, at: [37.7935, -122.4000], kind: quarter, from: 1900, to: now}
+  - {name: South of the Slot, at: [37.7790, -122.4060], kind: quarter, from: 1875, to: 1940}
+  - {name: SoMa, at: [37.7780, -122.4060], kind: quarter, from: 1980, to: now}
+  - {name: Tenderloin, at: [37.7840, -122.4140], kind: quarter, from: 1890, to: now}
+  - {name: Mission District, at: [37.7590, -122.4180], kind: quarter, from: 1880, to: now}
+  - {name: Potrero Hill, at: [37.7600, -122.4000], kind: quarter, from: 1870, to: now}
+  - {name: Cow Hollow, at: [37.7975, -122.4360], kind: quarter, from: 1861, to: now}
+  - {name: Pacific Heights, at: [37.7925, -122.4350], kind: quarter, from: 1880, to: now}
+  - {name: Western Addition, at: [37.7815, -122.4350], kind: quarter, from: 1870, to: now}
+  - {name: Japantown, at: [37.7858, -122.4300], kind: quarter, from: 1907, to: now}
+  - {name: Fillmore, at: [37.7815, -122.4320], kind: quarter, from: 1900, to: now}
+  - {name: Haight-Ashbury, at: [37.7700, -122.4469], kind: quarter, from: 1890, to: now}
+  - {name: The Castro, at: [37.7610, -122.4350], kind: quarter, from: 1965, to: now}
+  - {name: Eureka Valley, at: [37.7610, -122.4350], kind: quarter, from: 1880, to: 1965}
+  - {name: Noe Valley, at: [37.7510, -122.4330], kind: quarter, from: 1880, to: now}
+  - {name: Bernal Heights, at: [37.7400, -122.4160], kind: quarter, from: 1880, to: now}
+  - {name: Harbor View, at: [37.8035, -122.4400], kind: quarter, from: 1870, to: 1912}
+  - {name: Marina District, at: [37.8030, -122.4380], kind: quarter, from: 1922, to: now}
+  - {name: Outside Lands, at: [37.7580, -122.4850], kind: quarter, from: 1850, to: 1900}
+  - {name: Richmond District, at: [37.7800, -122.4800], kind: quarter, from: 1890, to: now}
+  - {name: Sunset District, at: [37.7500, -122.4900], kind: quarter, from: 1890, to: now}
+  - {name: Bayview, at: [37.7310, -122.3920], kind: quarter, from: 1880, to: now}
+  - {name: Hunters Point, at: [37.7270, -122.3720], kind: quarter, from: 1860, to: now}
+  - {name: Excelsior, at: [37.7210, -122.4300], kind: quarter, from: 1900, to: now}
+  - {name: Alcatraz, at: [37.8268, -122.4230], kind: quarter, from: 1775, to: now}
+  - {name: Angel Island, at: [37.8610, -122.4320], kind: quarter, from: 1775, to: now}
+  - {name: Yerba Buena Island, at: [37.8100, -122.3650], kind: quarter, from: 1850, to: now}
+  - {name: Treasure Island, at: [37.8240, -122.3710], kind: quarter, from: 1937, to: now}
+  - {name: Sausalito, at: [37.8570, -122.4830], kind: quarter, from: 1868, to: now}
+  - {name: Tiburon, at: [37.8740, -122.4570], kind: quarter, from: 1884, to: now}
+  - {name: Marin Headlands, at: [37.8300, -122.5050], kind: quarter, from: 1850, to: now}
+  - {name: Oakland, at: [37.8060, -122.2850], kind: quarter, from: 1852, to: now}
+  - {name: Emeryville, at: [37.8330, -122.2900], kind: quarter, from: 1896, to: now}
+  - {name: Berkeley, at: [37.8650, -122.2880], kind: quarter, from: 1878, to: now}
+  - {name: Alameda, at: [37.7760, -122.2830], kind: quarter, from: 1854, to: now}
+  - {name: Daly City, at: [37.7000, -122.4650], kind: quarter, from: 1911, to: now}
+
+# Valleys and shores where live oaks and willows grew before the city, with the square metres per tree.
+valleys:
+  - {name: Willows and oaks by the mission's creek and lagoon, spread: 700, area: [[37.7690, -122.4330], [37.7700, -122.4230], [37.7680, -122.4150], [37.7600, -122.4160], [37.7560, -122.4220], [37.7560, -122.4330], [37.7630, -122.4380]]}
+  - {name: Oaks above Yerba Buena Cove and on Rincon Hill, spread: 1300, area: [[37.7960, -122.4100], [37.7960, -122.4040], [37.7880, -122.4010], [37.7850, -122.3930], [37.7810, -122.3960], [37.7850, -122.4070], [37.7900, -122.4120]]}
+  - {name: Oaks behind the Presidio, spread: 1500, area: [[37.7990, -122.4600], [37.7980, -122.4450], [37.7920, -122.4440], [37.7900, -122.4550]]}
+  - {name: The oaks of Oakland, spread: 900, area: [[37.8200, -122.2850], [37.8200, -122.2700], [37.7950, -122.2700], [37.7950, -122.2850]]}
+  - {name: The oaks of Alameda, spread: 900, area: [[37.7800, -122.2850], [37.7800, -122.2700], [37.7690, -122.2700], [37.7700, -122.2850]]}
+  - {name: Trees along the valleys of Sausalito and Mill Valley, spread: 900, area: [[37.9060, -122.5500], [37.9060, -122.5300], [37.8800, -122.5150], [37.8520, -122.4830], [37.8500, -122.4900], [37.8780, -122.5300]]}
+  - {name: The woods of Angel Island, spread: 800, area: [[37.8690, -122.4330], [37.8650, -122.4180], [37.8590, -122.4210], [37.8580, -122.4370], [37.8650, -122.4430]]}

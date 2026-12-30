@@ -46,13 +46,15 @@ def _soft(values: np.ndarray, over: int = 15) -> np.ndarray:
     return np.convolve(padded, np.ones(2 * over + 1) / (2 * over + 1), mode="valid")
 
 
+def moved(points: np.ndarray, reach: float, wave: float) -> np.ndarray:
+    """Points moved a little, the same place always the same way, with waves of about so many metres."""
+    x, y = points.T / wave
+    return points + reach * np.column_stack([np.sin(2.3 * y + 1.7 * np.sin(1.9 * x)) + 0.5 * np.sin(5.1 * y - 2.2 * x), np.sin(2.1 * x + 1.5 * np.sin(2.6 * y)) + 0.5 * np.sin(4.7 * x + 2.9 * y)]) / 1.5
+
+
 def rough(shape: BaseGeometry, reach: float, wave: float) -> BaseGeometry:
     """An outline drawn by hand with edges as uneven as real ones. The same place always moves the same way, so neighbours still meet."""
-    def moved(points: np.ndarray) -> np.ndarray:
-        x, y = points.T / wave
-        return points + reach * np.column_stack([np.sin(2.3 * y + 1.7 * np.sin(1.9 * x)) + 0.5 * np.sin(5.1 * y - 2.2 * x), np.sin(2.1 * x + 1.5 * np.sin(2.6 * y)) + 0.5 * np.sin(4.7 * x + 2.9 * y)]) / 1.5
-
-    return shapely.make_valid(shapely.transform(shapely.segmentize(shape, wave / 6), moved))
+    return shapely.make_valid(shapely.transform(shapely.segmentize(shape, wave / 6), lambda points: moved(points, reach, wave)))
 
 
 def waters(geography: dict, river: BaseGeometry, whole: BaseGeometry) -> Waters:

@@ -66,6 +66,9 @@ from atlas.importers import (
     osm_kanto,
     osm_london,
     osm_madrid,
+    osm_cataluna,
+    ign_mdt_barcelona,
+    open_data_bcn,
     osm_mexico,
     osm_morocco,
     osm_netherlands,
@@ -102,6 +105,7 @@ from atlas.importers import (
     istat_2011_toscana,
     osm_tunisia,
     osm_nepal,
+    osm_guangdong,
     osm_jiangsu,
     osm_pakistan,
     osm_scotland,
@@ -125,6 +129,8 @@ from atlas.importers import (
     osm_warminsko_mazurskie,
     osm_chubu,
     osm_poitou_charentes,
+    osm_schwaben,
+    osm_dolnoslaskie,
     overture,
     pergamon_map,
     paleogris,
@@ -155,6 +161,7 @@ from atlas.importers import (
     ign_mdt_toledo,
     catastro_granada,
     ign_mdt_granada,
+    ign_mdt_seville,
     osm_mali,
     osm_ireland,
     niah,
@@ -179,6 +186,10 @@ from atlas.importers import (
     miami_dade_buildings,
     microsoft_buildings,
     noaa_shorelines_miami,
+    noaa_shorelines_san_francisco,
+    osm_norcal,
+    usgs_3dep_san_francisco,
+    sf_buildings,
 )
 from atlas.paths import CONTENT_DIR
 
@@ -244,6 +255,9 @@ DOWNLOADS = {
     osm_kanto.SOURCE_ID: osm_kanto.DOWNLOADS,
     osm_london.SOURCE_ID: osm_london.DOWNLOADS,
     osm_madrid.SOURCE_ID: osm_madrid.DOWNLOADS,
+    osm_cataluna.SOURCE_ID: osm_cataluna.DOWNLOADS,
+    ign_mdt_barcelona.SOURCE_ID: ign_mdt_barcelona.DOWNLOADS,
+    open_data_bcn.SOURCE_ID: open_data_bcn.DOWNLOADS,
     osm_mexico.SOURCE_ID: osm_mexico.DOWNLOADS,
     osm_morocco.SOURCE_ID: osm_morocco.DOWNLOADS,
     osm_netherlands.SOURCE_ID: osm_netherlands.DOWNLOADS,
@@ -281,6 +295,7 @@ DOWNLOADS = {
     istat_2011_toscana.SOURCE_ID: istat_2011_toscana.DOWNLOADS,
     osm_tunisia.SOURCE_ID: osm_tunisia.DOWNLOADS,
     osm_nepal.SOURCE_ID: osm_nepal.DOWNLOADS,
+    osm_guangdong.SOURCE_ID: osm_guangdong.DOWNLOADS,
     osm_jiangsu.SOURCE_ID: osm_jiangsu.DOWNLOADS,
     osm_pakistan.SOURCE_ID: osm_pakistan.DOWNLOADS,
     osm_scotland.SOURCE_ID: osm_scotland.DOWNLOADS,
@@ -306,6 +321,8 @@ DOWNLOADS = {
     osm_warminsko_mazurskie.SOURCE_ID: osm_warminsko_mazurskie.DOWNLOADS,
     osm_chubu.SOURCE_ID: osm_chubu.DOWNLOADS,
     osm_poitou_charentes.SOURCE_ID: osm_poitou_charentes.DOWNLOADS,
+    osm_schwaben.SOURCE_ID: osm_schwaben.DOWNLOADS,
+    osm_dolnoslaskie.SOURCE_ID: osm_dolnoslaskie.DOWNLOADS,
     **overture.DOWNLOADS,
     pergamon_map.SOURCE_ID: pergamon_map.DOWNLOADS,
     **microsoft_buildings.DOWNLOADS,
@@ -334,6 +351,7 @@ DOWNLOADS = {
     ign_mdt_toledo.SOURCE_ID: ign_mdt_toledo.DOWNLOADS,
     catastro_granada.SOURCE_ID: catastro_granada.DOWNLOADS,
     ign_mdt_granada.SOURCE_ID: ign_mdt_granada.DOWNLOADS,
+    ign_mdt_seville.SOURCE_ID: ign_mdt_seville.DOWNLOADS,
     osm_mali.SOURCE_ID: osm_mali.DOWNLOADS,
     osm_ireland.SOURCE_ID: osm_ireland.DOWNLOADS,
     niah.SOURCE_ID: niah.DOWNLOADS,
@@ -356,6 +374,10 @@ DOWNLOADS = {
     usgs_3dep_miami.SOURCE_ID: usgs_3dep_miami.DOWNLOADS,
     miami_dade_buildings.SOURCE_ID: miami_dade_buildings.DOWNLOADS,
     noaa_shorelines_miami.SOURCE_ID: noaa_shorelines_miami.DOWNLOADS,
+    noaa_shorelines_san_francisco.SOURCE_ID: noaa_shorelines_san_francisco.DOWNLOADS,
+    osm_norcal.SOURCE_ID: osm_norcal.DOWNLOADS,
+    usgs_3dep_san_francisco.SOURCE_ID: usgs_3dep_san_francisco.DOWNLOADS,
+    sf_buildings.SOURCE_ID: sf_buildings.DOWNLOADS,
 }
 
 # Sources this repository holds itself. Each function builds their files and returns the folder.
@@ -373,6 +395,6 @@ IN_REPOSITORY = {
 
 # Files fetched at the same time, where not the default.
 WORKERS = {bag3d.SOURCE_ID: 8, apur_buildings.SOURCE_ID: 2, ign_mdt.SOURCE_ID: 4, ign_mdt_cordoba.SOURCE_ID: 4,
-           gugik_nmt.SOURCE_ID: 24, ign_mdt_toledo.SOURCE_ID: 4, ign_mdt_granada.SOURCE_ID: 4,
+           gugik_nmt.SOURCE_ID: 24, ign_mdt_toledo.SOURCE_ID: 4, ign_mdt_granada.SOURCE_ID: 4, ign_mdt_seville.SOURCE_ID: 4, ign_mdt_barcelona.SOURCE_ID: 4,
            gugik_nmt_warsaw.SOURCE_ID: 24, nyc_buildings.SOURCE_ID: 4,
            dc_historic_buildings.SOURCE_ID: 4, miami_dade_buildings.SOURCE_ID: 4, noaa_shorelines_miami.SOURCE_ID: 2}
