@@ -53,7 +53,7 @@ def test_content_is_sound():
         assert not blocked and all((SOURCES_DIR / f"{source}.lock.json").exists() for source in region.openstreetmap)
     # Where two regions overlap, the map could show only one of them.
     boxes = [shapely.box(*region.box) for region in found]
-    assert not any(a.intersects(b) for i, a in enumerate(boxes) for b in boxes[:i])
+    assert not any(a.intersection(b).area for i, a in enumerate(boxes) for b in boxes[:i])
 
 
 @pytest.mark.parametrize("changes", [
