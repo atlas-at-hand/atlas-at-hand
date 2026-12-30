@@ -24,14 +24,14 @@ TILES = ("R5_C21",  # Istanbul, Athens, Knossos, Ephesus, Corinth and Pergamon
          "R3_C19",  # Amsterdam, Copenhagen and Bruges
          "R5_C30",  # Seoul and Gyeongju
          "R5_C18",  # Madrid, Lisbon, Fez, Córdoba, Toledo, Granada and Seville
-         "R7_C29",  # Hanoi and Hue
+         "R7_C29",  # Hanoi, Hue and Hong Kong
          "R5_C24",  # Samarkand, Bukhara and Herat
          "R8_C28",  # Bangkok and Ayutthaya
          "R4_C21",  # Kyiv
          "R8_C29",  # Angkor
          "R6_C22",  # Jerusalem and Hebron
          "R5_C19",  # Tunis
-         "R5_C20",  # Naples
+         "R5_C20",  # Naples, Olympia and Thessaloniki
          "R3_C18",  # Edinburgh and Dublin
          "R6_C29",  # Nanjing
          "R6_C30",  # Hangzhou and Shanghai

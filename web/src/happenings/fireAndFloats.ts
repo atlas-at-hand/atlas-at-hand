@@ -1,5 +1,5 @@
-// Two things in a story that are no people and no ships: a fire on the ground, and a line of floats across the water,
-// as a harbour boom or a bridge of barrels. Both are drawn to scale over the map.
+// Things in a story that are no people and no ships: a fire on the ground, a flood in the streets, and a line of floats
+// across the water, as a harbour boom or a bridge of barrels. All are drawn to scale over the map.
 
 type Spot = { x: number; y: number };
 
@@ -41,21 +41,31 @@ export function floatsOf(ground: Ground, perPixel: number): Spot[] {
   return Array.from({ length: many }, (_, i) => placeAt(ground, (i / (many - 1)) * 2 - 1, 0));
 }
 
-/** The burnt ground, and on it the flames while it burns. */
-export function drawFire(context: CanvasRenderingContext2D, ground: Ground, burning: boolean, perPixel: number): void {
-  const { spot, right, ahead, half } = ground;
+/** Fills a ground with a colour that is even over most of it and fades away at its edge. */
+function fillGround(context: CanvasRenderingContext2D, { spot, right, ahead, half }: Ground, [inner, outer, edge]: [string, string, string]): void {
   context.save();
   context.transform(right.x * half[0], right.y * half[0], -ahead.x * half[1], -ahead.y * half[1], spot.x, spot.y);
-  const soot = context.createRadialGradient(0, 0, 0.3, 0, 0, 1.08);
-  const [inner, outer] = burning ? ['rgb(96 32 10 / 62%)', 'rgb(240 110 20 / 34%)'] : ['rgb(26 22 20 / 66%)', 'rgb(26 22 20 / 50%)'];
-  soot.addColorStop(0, inner);
-  soot.addColorStop(0.8, outer);
-  soot.addColorStop(1, 'rgb(26 22 20 / 0%)');
-  context.fillStyle = soot;
+  const fill = context.createRadialGradient(0, 0, 0.3, 0, 0, 1.08);
+  fill.addColorStop(0, inner);
+  fill.addColorStop(0.8, outer);
+  fill.addColorStop(1, edge);
+  context.fillStyle = fill;
   context.beginPath();
   context.arc(0, 0, 1.08, 0, Math.PI * 2);
   context.fill();
   context.restore();
+}
+
+/** Ground under water. The soft edge says that nobody drew the line of the water. It is fainter while the water runs off. */
+export function drawFlood(context: CanvasRenderingContext2D, ground: Ground, high: boolean): void {
+  const strength = high ? 1 : 0.5;
+  fillGround(context, ground, [`rgb(38 92 128 / ${46 * strength}%)`, `rgb(48 104 138 / ${36 * strength}%)`, 'rgb(48 104 138 / 0%)']);
+}
+
+/** The burnt ground, and on it the flames while it burns. */
+export function drawFire(context: CanvasRenderingContext2D, ground: Ground, burning: boolean, perPixel: number): void {
+  const [inner, outer] = burning ? ['rgb(96 32 10 / 62%)', 'rgb(240 110 20 / 34%)'] : ['rgb(26 22 20 / 66%)', 'rgb(26 22 20 / 50%)'];
+  fillGround(context, ground, [inner!, outer!, 'rgb(26 22 20 / 0%)']);
   if (!burning) return;
   const tall = Math.max(FLAMES.least, FLAMES.metres / perPixel);
   const now = performance.now() / 1000;
