@@ -628,6 +628,10 @@ RAVENNA = City("ravenna", 44.4170, 12.2100, first=-479)
 # plateau of the Aljarafe rises to some 150 m. Its story begins with Valencina.
 SEVILLE = City("seville", 37.3860, -5.9920, first=-2699)
 
+# On the harbour's north shore in Kowloon, so that both sides of the harbour from the Peak to the Walled City and Shek Kip Mei lie on the finer ground,
+# and Aberdeen, Stanley, Lei Yue Mun, Kwun Tong, Sai Kung's first hills, Sha Tin with the head of Tolo Harbour, Tsuen Wan, Kwai Chung's port and
+# Tsing Yi on the rest. Chek Lap Kok, Tai Po and Tuen Mun are outside. The story begins under the Tang.
+HONG_KONG = City("hong_kong", 22.3050, 114.1720, first=700)
 # On the Huangpu before the Bund, so that the old county town inside its round wall, the foreign settlements, Zhabei, Hongkou and Lujiazui
 # lie on the finer ground in the middle, and Longhua, Xujiahui, Zhenru, Jiangwan with the civic centre of 1933, Yangshupu, the ground of the
 # Expo, Hongqiao's old airport and the villages of Pudong on the rest. The plain lies some 3 to 5 m up. The story begins with Longhua's pagoda.
@@ -668,6 +672,10 @@ THESSALONIKI = City("thessaloniki", 40.6200, 22.9480, first=-1299)
 # the Thirteen Factories lie on the finer ground, and the Pearl River with Honam, Huangpu's pagoda at Pazhou, Tianhe's
 # towers, Fangcun and Baiyun Hill on the rest. The story begins shortly before the Qin founded Panyu in 214 BCE.
 GUANGZHOU = City("guangzhou", 23.1230, 113.2680, first=-249)
+
+# North-west of the old town, so that it, Lokrum's north, Gruž, Lapad and Srđ lie on the finer ground, and the Ombla up to its spring, Cavtat
+# and the islets of the first quarantine on the rest. The story begins when Epidaurum was still the town of this coast.
+DUBROVNIK = City("dubrovnik", 42.6460, 18.1000, first=300)
 
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
 
