@@ -1400,6 +1400,16 @@ describe('shapes', () => {
     ] as const) expect(Math.abs(highest(shape as Parameters<typeof highest>[0]) - top), shape.kind).toBeLessThan(3);
   });
 
+  it('builds the banks, the hills and the junks of Hong Kong as high as their recipes say', () => {
+    for (const [shape, top] of [
+      [{ kind: 'prisms', width: 52, depth: 52, roof: 315, height: 367 }, 367], [{ kind: 'hangers', width: 55, depth: 70, height: 179 }, 179],
+      [{ kind: 'gull', width: 200, depth: 150, height: 42 }, 42],
+      [{ kind: 'knoll', width: 200, depth: 150, height: 30 }, 30], [{ kind: 'knoll', width: 60, depth: 60, height: 18, stone: 14 }, 27.8],
+      [{ kind: 'junk', length: 24, height: 20 }, 19.6], [{ kind: 'junk', length: 24, height: 20, furled: true, count: 5, spread: 200 }, 20],
+      [{ kind: 'pans', width: 90, depth: 60, across: 5, along: 3 }, 0.42],
+    ] as const) expect(Math.abs(highest(shape as Parameters<typeof highest>[0]) - top), JSON.stringify(shape)).toBeLessThan(1);
+  });
+
   it('builds the towers of Lujiazui and the red crown of the Expo as high as they are, on the ground they take', () => {
     for (const shape of [
       { kind: 'pearl', diameter: 50, height: 468 }, { kind: 'jinmao', width: 53, depth: 53, height: 420.5 }, { kind: 'aperture', width: 58, depth: 58, height: 492 },

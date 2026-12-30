@@ -1784,6 +1784,18 @@ Dubrovnik, once Ragusa, from the settlement on the rock in late antiquity to tod
 - **Speed** on the build machine while the map turns over the city, in a large sharp window: 60 frames a second in 1600 and today (3.6 ms and 2 million triangles), with other work running. It has not been measured on a real phone.
 - **Size:** 5 MB on disk for all dates. Deriving took 82 to 196 seconds, as much other work ran beside it.
 
+## The city of Hong Kong (2026-12-30)
+
+From villages, salt pans and pearl boats in 700 to today in 31 stages: the state's salt field, the two boy emperors of the Song, the coast emptied in 1661, the walls of Nga Tsin Wai, the flag of 1841, the fort at Kowloon, the first praya, the plague of 1894, the lease of 1898, Statue Square and the Peak, the strikes, Praya East, the battle and the occupation, the refugees, Shek Kip Mei, the runway in the bay, 1967, the towers, the treaty of 1984, the Walled City full and pulled down, the handover, the last flight, the defenders of the harbour, 2014, 2019, the security law and today.
+
+- **What is known:** the shore in 31 ages, from the pieces of filled sea that volunteers of OpenHistoricalMap traced from old plans, nearly all with the last year in which each was water. 177 landmarks, most of them on an outline of OpenStreetMap or OpenHistoricalMap. The claims of the stages and the population and the dates of the landmarks were checked against the articles they cite. About 3,000 houses that are gone come from plans, mostly of Victoria about 1897, and so do the blocks of the Walled City. About 1,500 of today's buildings have a year, and those of the large housing estates take the estate's.
+- **What is estimated:** about 70,000 houses laid out by rule: tong lau, huts, villas, works, resettlement blocks and villages. How full a quarter was in a year is a guess, and so are the first years of most villages, the hamlets of the Tang, the salt pans, the boats, the height of the Sacred Hill and the years of most of today's buildings. Some 50 pieces of filled sea have a year from the history of their place. The reservoirs come from their articles.
+- **Known flaws:** the shore before 1841 is that of 1841, though the bays silted up. Morrison Hill is drawn 52 metres high instead of 61. The ground between towers on steep slopes can be wrong by ten metres. The fences, flyovers and ladder streets are missing, and the Coliseum is a box.
+- **Left out:** the government's own data of building outlines, heights and ages. Its terms do not say that it may be changed or that works made from it may be published. Tuen Mun and the airport of 1998 lie outside the square.
+- **Shared code:** six new landmark shapes at the end of their list (`web/src/city/hongkong.ts`), and no new house style. `along` in `lisbon/quays.py` is split off for the sea walls, and `_village` in `beijing/fabric.py` no longer stops at a short stream, and `laid_out` in `city/quarters.py` can be told how few years a house may stand. No other city's files change.
+- **Speed** on the build machine while the map turns over Central, in a window of 1,400 by 900 at double sharpness: 60 frames a second in 1904 (3.8 ms and 3.2 million triangles) and today (3.8 ms, 3.0 million). It has not been measured on a real phone.
+- **Size:** 13 MB on disk for all dates. Deriving takes 3 and a half minutes, or 5 with other work beside it.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

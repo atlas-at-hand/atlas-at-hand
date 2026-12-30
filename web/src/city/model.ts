@@ -1521,6 +1521,17 @@ export type Shape =
   | { kind: 'caldarium'; width: number; depth: number; height: number; ahead?: number; court?: [width: number, depth: number]; form?: 'barracks' | 'castle' | 'ruin' }
   /** A crane in a round stone tower, its roof up to `top`. */
   | { kind: 'krahnen'; diameter: number; height: number; top: number; arms: 1 | 2 }
+  /**
+   * Hong Kong (hongkong.ts). The Bank of China Tower, `roof` metres high below its masts; the Hongkong Bank of 1985; a hill that was cut away later, with a
+   * boulder of `stone` metres on its top or none; a junk, whose sails are down when `furled`, or `count` of them over a circle `spread` metres wide; and
+   * `across` by `along` salt pans.
+   */
+  | { kind: 'prisms'; width: number; depth: number; roof: number; height: number }
+  | { kind: 'hangers'; width: number; depth: number; height: number }
+  | { kind: 'gull'; width: number; depth: number; height: number }
+  | { kind: 'knoll'; width: number; depth: number; height: number; stone?: number }
+  | { kind: 'junk'; length: number; height: number; masts?: 1 | 2 | 3; furled?: boolean; count?: number; spread?: number }
+  | { kind: 'pans'; width: number; depth: number; across: number; along: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';
