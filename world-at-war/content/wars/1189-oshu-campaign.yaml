@@ -1,9 +1,9 @@
 id: oshu-campaign
 name: Ōshū campaign
-start: "1189"
-end: "1189"
-tier: C
-summary: "The campaign in which Minamoto no Yoritomo destroyed the Northern Fujiwara of Hiraizumi, who had ruled Mutsu and Dewa for a century, and brought the warriors of all Japan under his regime in Kamakura. Yoritomo’s brother Yoshitsune, who had fallen out with him after the Genpei War, had found refuge with Fujiwara no Hidehira at Hiraizumi. After Hidehira’s death his son Yasuhira gave in to pressure from Kamakura and the court and attacked Yoshitsune at his residence on the Koromo River in the leap fourth month of 1189; Yoshitsune killed himself. Yoritomo marched north anyway, without waiting for an imperial mandate, with three armies, along the Pacific coast, the inland road and the Sea of Japan coast, raised from across the country. On the tenth day of the eighth month his army stormed the earthworks the Fujiwara had built at Atsukashiyama, where Yasuhira’s half-brother Kunihira was killed; Yasuhira abandoned Taga and set fire to Hiraizumi, which the Kamakura army entered on the 22nd. Fleeing north, Yasuhira was killed by one of his own retainers, Kawada Jirō, early in the ninth month. Yoritomo executed the killer, displayed Yasuhira’s head as his ancestor Minamoto no Yoriyoshi had displayed Abe no Sadato’s, and made Kasai Kiyoshige his commissioner for Mutsu. A rising by a former Fujiwara vassal, Ōkawa Kanetō, was put down in 1190. Yoritomo was appointed shōgun in 1192."
+start: "1189-06-15"
+end: "1189-10-14"
+tier: B
+summary: "The campaign in which Minamoto no Yoritomo destroyed the Northern Fujiwara of Hiraizumi, who had ruled Mutsu and Dewa for a century, and brought the warriors of all Japan under his regime in Kamakura. Yoritomo’s brother Yoshitsune, who had fallen out with him after the Genpei War, had found refuge with Fujiwara no Hidehira at Hiraizumi. After Hidehira’s death his son Yasuhira gave in to pressure from Kamakura and the court and attacked Yoshitsune at his residence on the Koromo River on 15 June 1189; Yoshitsune killed himself. Yoritomo marched north anyway, without waiting for an imperial mandate, with three armies, along the Pacific coast, the inland road and the Sea of Japan coast, raised from across the country. On 21 September his army stormed the earthworks the Fujiwara had built at Atsukashiyama, and Yasuhira’s half-brother Kunihira was killed in the flight. Yasuhira abandoned Taga and set fire to Hiraizumi, which the Kamakura army entered on 3 October. Fleeing north, Yasuhira was killed by one of his own retainers, Kawada Jirō, on 14 October. Yoritomo executed the killer, displayed Yasuhira’s head as his ancestor Minamoto no Yoriyoshi had displayed Abe no Sadato’s, and made Kasai Kiyoshige his commissioner for Mutsu. A rising by a former Fujiwara vassal, Ōkawa Kanetō, was put down in 1190. Yoritomo was appointed shōgun in 1192."
 countries: [jp]
 sides:
   - id: kam
@@ -19,7 +19,7 @@ sides:
     moves: Fujiwara moves
     success: Fujiwara success
 notes:
-  - The main source, the Azuma kagami, is a chronicle of the Kamakura shogunate; the old name “Ōshū punitive expedition” (Ōshū seibatsu) follows its view, and Japanese historians now prefer “Ōshū campaign” (Ōshū kassen). Some historians count it as the last campaign of the Genpei War. Dates are months of the Japanese lunar calendar.
+  - The main source, the Azuma kagami, is a chronicle of the Kamakura shogunate; the old name “Ōshū punitive expedition” (Ōshū seibatsu) follows its view, and Japanese historians now prefer “Ōshū campaign” (Ōshū kassen). Some historians count it as the last campaign of the Genpei War. Day dates are the Julian equivalents of the Japanese lunar dates.
 sources:
   - title: Battle of Ōshū (Wikipedia)
     url: https://en.wikipedia.org/wiki/Battle_of_%C5%8Csh%C5%AB
@@ -31,3 +31,153 @@ sources:
     url: https://en.wikipedia.org/wiki/Hiraizumi
   - title: Minamoto Yoritomo (Britannica)
     url: https://www.britannica.com/biography/Minamoto-Yoritomo
+  - title: 衣川の戦い (Battle of Koromogawa, Japanese Wikipedia)
+    url: https://ja.wikipedia.org/wiki/衣川の戦い
+  - title: 阿津賀志山の戦い (Battle of Atsukashiyama, Japanese Wikipedia)
+    url: https://ja.wikipedia.org/wiki/阿津賀志山の戦い
+  - title: 大河兼任の乱 (Ōkawa Kanetō’s rebellion, Japanese Wikipedia)
+    url: https://ja.wikipedia.org/wiki/大河兼任の乱
+steps:
+  - title: The death of Yoshitsune
+    date: 1187 – June 1189
+    when: "1189-06-15"
+    borders: "1189-06-15"
+    countries: [jp]
+    commanders: [minamoto-no-yoshitsune]
+    view:
+      center: [141.110, 38.994]
+      size: [24, 20]
+    body:
+      - "Fujiwara no Hidehira, who had taken Yoshitsune in, died on 30 November 1187. He had told his sons to follow Yoshitsune as their general. Yoritomo did not attack. He had the court in Kyoto send one order after another to the new lord, Yasuhira, to hand his brother over. That way the north would quarrel with itself."
+      - "After a year and a half Yasuhira gave in. On 15 June 1189 he sent 500 riders, the chronicle says, to the house by the Koromo river where Yoshitsune lived with his family and about ten men. The men fought and died. Yoshitsune did not fight. He went into the chapel, killed his wife, who was 22 by the Japanese count, and their daughter of four, and then himself."
+      - "The Azuma Kagami tells this in a few lines. That Benkei stood dead on his feet in the gate, held up by the arrows, is from the Gikeiki, two centuries later. The head was sent to Kamakura in a black box filled with rice wine, and took 43 days. Two of Yoritomo’s officers looked at it on the beach of Koshigoe, and the chronicle says that everyone who stood by wept."
+    facts:
+      - [Death of Hidehira, "30 November 1187"]
+      - [Death of Yoshitsune, "15 June 1189"]
+      - [Strength (Azuma Kagami), "500 riders against about ten men"]
+      - [The head seen at Koshigoe, "27 July 1189"]
+    markers:
+      - kind: battle
+        side: fuj
+        name: Koromogawa
+        date: 15 June 1189
+        text: Yoshitsune died in the house of Fujiwara no Motonari. The hill of Takadachi, marked here, is the old guess. A site north of the river is the other.
+        lonlat: [141.1135, 38.9973]
+        lp: t
+      - kind: capital
+        side: fuj
+        name: Yanaginogosho
+        date: "1189"
+        text: The seat of the Northern Fujiwara by the Kitakami river.
+        lonlat: [141.1192, 38.9936]
+        lp: r
+      - kind: event
+        side: fuj
+        name: Chūson-ji
+        date: from about 1105
+        text: The temple of the Fujiwara lords, with its golden hall. Their mummified bodies still lie there.
+        lonlat: [141.1027, 39.0015]
+        lp: l
+    arrows:
+      - side: fuj
+        label: Yasuhira’s riders
+        via: [[141.1192, 38.9936], [141.1172, 38.9958], [141.1142, 38.9971]]
+  - title: The wall at Atsukashiyama
+    date: September 1189
+    when: "1189-09-21"
+    borders: "1189-09-21"
+    countries: [jp]
+    body:
+      - "Yasuhira had bought nothing. Yoritomo now called him a criminal for having sheltered Yoshitsune, and then for having killed a vassal of Kamakura without leave. The retired emperor wrote that the matter was closed. Yoritomo left without his permission on 1 September. He called up warriors from the whole country, from Satsuma in the south on, among them men who had fought for the Taira, for Yoshinaka and for Yoshitsune. Those who stayed away lost their land."
+      - "Three armies went north. The Fujiwara had dug a double ditch and thrown up a wall for more than 3 km across the road at Atsukashiyama, and let river water in. On the night of 18 September 80 labourers with spades filled in a stretch of the ditch for the army to cross. They are among the few working people whom the chronicle mentions. After three days of fighting the wall fell on 21 September. Fujiwara no Kunihira, who had led the defence, was caught and killed as he fled."
+    facts:
+      - [Yoritomo leaves Kamakura, "1 September 1189"]
+      - [Battle of Atsukashiyama, "19–21 September 1189, Kamakura victory"]
+      - [Strength, "20,000 defenders by the Azuma Kagami, a figure that nobody can check"]
+    markers:
+      - kind: capital
+        side: kam
+        name: Kamakura
+        date: 1 September 1189
+        text: Yoritomo led the middle army himself, his first campaign in nine years.
+        lonlat: [139.5564, 35.3261]
+        lp: r
+      - kind: battle
+        side: kam
+        name: Atsukashiyama
+        date: 19–21 September 1189
+        text: The ditch and wall across the road north. Parts of them can still be seen in the fields.
+        lonlat: [140.5658, 37.8881]
+        lp: l
+      - kind: held
+        side: fuj
+        name: Taga
+        date: September 1189
+        text: The old seat of the governors of Mutsu, where Yasuhira waited. He left when the wall fell.
+        lonlat: [140.9883, 38.3067]
+        lp: r
+    arrows:
+      - side: kam
+        label: Yoritomo
+        phase: 1
+        via: [[139.5564, 35.3261], [139.47, 35.67], [139.88, 36.55], [140.2288, 37.047], [140.45, 37.6], [140.56, 37.87]]
+      - side: kam
+        label: Coast army
+        phase: 1
+        via: [[140.1, 35.65], [140.45, 36.35], [140.9, 37.05], [141.0, 37.7], [140.98, 38.27]]
+      - side: kam
+        label: Northern army
+        phase: 1
+        via: [[139.1, 36.4], [138.9, 37.2], [139.1, 37.95], [139.6, 38.45], [139.85, 38.9]]
+  - title: Hiraizumi in ashes
+    date: October 1189
+    when: "1189-10-14"
+    borders: "1189-10-14"
+    countries: [jp]
+    body:
+      - "Yasuhira ran, and had his own city set on fire. When Yoritomo rode into Hiraizumi on 3 October, the great houses were burned and nobody was left to fight him. Yasuhira wrote and asked for mercy. Yoritomo went on north to Kuriyagawa instead, where his ancestor had beaten another lord of the north more than a century before."
+      - "Yasuhira tried to get across to Ezo, now Hokkaido. On 14 October, at Nie no Saku, his own retainer Kawada Jirō killed him and brought the head to Yoritomo. Yoritomo had Kawada executed for betraying his lord."
+    facts:
+      - [Hiraizumi entered, "3 October 1189"]
+      - [Death of Yasuhira, "14 October 1189"]
+    markers:
+      - kind: taken
+        side: kam
+        name: Hiraizumi
+        date: 3 October 1189
+        text: A city of temples and gardens, burned by its own lord.
+        lonlat: [141.1103, 38.9886]
+        lp: r
+      - kind: toll
+        side: kam
+        name: Nie no Saku
+        date: 14 October 1189
+        text: Yasuhira was killed here by his retainer Kawada Jirō, near today’s Ōdate.
+        lonlat: [140.6, 40.23]
+        lp: l
+      - kind: event
+        side: kam
+        name: Kuriyagawa
+        date: October 1189
+        text: Yoritomo’s farthest camp, in today’s Morioka.
+        lonlat: [141.1212, 39.7123]
+        lp: r
+    arrows:
+      - side: kam
+        label: Yoritomo
+        phase: 1
+        via: [[140.9883, 38.3067], [141.0, 38.65], [141.1103, 38.9886], [141.15, 39.35], [141.1212, 39.7]]
+      - side: fuj
+        label: Yasuhira
+        phase: 1
+        via: [[141.1, 38.99], [140.95, 39.4], [140.75, 39.9], [140.6, 40.21]]
+outcome:
+  title: The north under Kamakura
+  body:
+    - "Yoritomo won in seven weeks. A family that had ruled the north for about a century was gone, and with it the last lords in Japan who could stand up to him. The court sent its permission for the war after it was over. Nobody counted the dead."
+    - "The warriors of the north lost their land, and men from the east came in as stewards. That winter a rumour ran that Yoshitsune was alive. Ōkawa Kanetō, a retainer of Yasuhira, had used his name, and then the name of Yoshinaka’s dead son, to raise men. He wanted to be the first, he said, to avenge a lord and not a relative. The chronicle gives him 7,000 riders, and says that 5,000 of them drowned when the ice of a lagoon broke. He was beaten in the spring of 1190 and hid at the temple of Kurihara. Woodcutters there thought his brocade and his gilded sword odd, and killed him with their axes."
+  facts:
+    - [Result, "Victory of Kamakura; the Northern Fujiwara destroyed"]
+    - [Land, "Mutsu and Dewa, with the estates of the Fujiwara and their men, given to eastern warriors"]
+    - [Killed, "No count"]
+    - [Treaties, "None"]
