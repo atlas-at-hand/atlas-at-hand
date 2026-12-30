@@ -148,6 +148,7 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Machine French in World at War:** French files that begin with "Some French text was translated automatically" need a rewrite. The outcomes of the Khmelnytsky uprising and of the Russo-Polish war of 1654 are not translated. *Suggested place.*
 - [ ] **Spellings in World at War:** Chettos and Chettus, Nabatean and Nabataean, Pippin and Pepin, Hadrian and Adrian. Check what the Muslim conquest of the Levant says of Constantine III. *Suggested place.*
 - [ ] **Sobieski in Moldavia:** some dates of 1686 come from a blog. Replace them with those of a scholarly source. Rupert's and Montrose's steps follow their admirers Scott, Wishart and Gordon, so read modern historians. *Suggested place.*
+- [ ] **Athens, Alexandria and Florence for their stories:** Athens lacks the huts between the Long Walls, a fountain house, the Eleusinion and the mass grave at Kerameikos. Alexandria lacks the governor's palace, a synagogue and the bishop's house. Florence draws the hall of 1495 as large as the later wings of the dukes, and lacks the pyramid of the bonfire and the platform of the ordeal. *Suggested place.*
 
 ## Priority 3: open to everyone
 
