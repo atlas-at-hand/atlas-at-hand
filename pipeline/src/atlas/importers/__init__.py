@@ -142,6 +142,7 @@ from atlas.importers import (
     osm_sachsen,
     osm_champagne_ardenne,
     osm_northamptonshire,
+    osm_south_africa,
     overture,
     pergamon_map,
     paleogris,
@@ -410,6 +411,7 @@ DOWNLOADS = {
     usgs_3dep_san_francisco.SOURCE_ID: usgs_3dep_san_francisco.DOWNLOADS,
     sf_buildings.SOURCE_ID: sf_buildings.DOWNLOADS,
     osm_southern_russia.SOURCE_ID: osm_southern_russia.DOWNLOADS,
+    osm_south_africa.SOURCE_ID: osm_south_africa.DOWNLOADS,
 }
 
 # Sources this repository holds itself. Each function builds their files and returns the folder.
