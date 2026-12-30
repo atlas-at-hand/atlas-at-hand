@@ -1,0 +1,533 @@
+id: gaugamela-331bce
+name: "Battle of Gaugamela"
+kind: battle
+summary: >-
+  On a plain that he has had levelled for his chariots, Darius III of Persia awaits Alexander with a far larger army. Alexander charges into a gap in the line, straight at the king, and the Persian empire is lost.
+checked: true
+war: alexanders-conquest-of-the-persian-empire
+step: 5
+start: "-331-09-30T07:00"
+end: "-331-10-01T18:30"
+view: { center: [43.437, 36.606], size_km: [14, 9.3] }
+sides:
+  - { id: macedon, name: "Macedonians and allies", ink: blue, polities: [macedon] }
+  - { id: persians, name: "Persian army", ink: red, polities: [achaemenid-empire] }
+units:
+  - id: companions
+    side: macedon
+    name: "Companion cavalry"
+    short: "Companions"
+    type: cavalry
+    commander: alexander
+    track:
+      - { t: "-331-09-30T07:00", at: [43.39189, 36.60906], facing: 100, frontage_m: 420, depth_m: 130, state: formed, note: "The heavy horse of the Macedonian nobles, under Philotas. Alexander rides with its first squadron, which Clitus commands (Arrian 3.11)." }
+      - { t: "-331-10-01T07:30", at: [43.39189, 36.60906], facing: 100, frontage_m: 420, depth_m: 130, state: formed }
+      - { t: "-331-10-01T08:45", at: [43.42322, 36.60365], facing: 100, frontage_m: 420, depth_m: 130, state: moving }
+      - { t: "-331-10-01T09:15", at: [43.42993, 36.59689], facing: 95, frontage_m: 420, depth_m: 130, state: moving }
+      - { t: "-331-10-01T10:00", at: [43.43441, 36.59193], facing: 90, frontage_m: 420, depth_m: 130, state: moving, note: "Alexander keeps moving to the right, off the ground that the Persians have levelled." }
+      - { t: "-331-10-01T10:45", at: [43.4372, 36.59148], facing: 85, frontage_m: 420, depth_m: 130, state: formed }
+      - { t: "-331-10-01T11:00", at: [43.43776, 36.59193], facing: 45, frontage_m: 250, depth_m: 260, state: moving, note: "A gap has opened in the Persian front. He forms a wedge and charges straight at Darius (Arrian 3.14)." }
+      - { t: "-331-10-01T11:15", at: [43.45007, 36.60094], facing: 50, frontage_m: 250, depth_m: 260, state: engaged }
+      - { t: "-331-10-01T11:40", at: [43.45399, 36.60365], facing: 60, frontage_m: 300, depth_m: 200, state: engaged }
+      - { t: "-331-10-01T12:05", at: [43.46574, 36.59689], facing: 125, frontage_m: 300, depth_m: 250, state: moving, note: "Behind the fugitives, until Parmenion’s call for help comes. He turns back." }
+      - { t: "-331-10-01T12:20", at: [43.46797, 36.59599], facing: 310, frontage_m: 300, depth_m: 250, state: moving }
+      - { t: "-331-10-01T12:45", at: [43.45343, 36.61311], facing: 310, frontage_m: 350, depth_m: 180, state: engaged, note: "Parthian, Indian and Persian horsemen on their way out ride straight into them. The hardest cavalry fight of the day. About 60 Companions are killed (Arrian 3.15)." }
+      - { t: "-331-10-01T13:30", at: [43.45119, 36.61446], facing: 310, frontage_m: 350, depth_m: 180, state: engaged }
+      - { t: "-331-10-01T14:00", at: [43.46462, 36.6032], facing: 130, frontage_m: 250, depth_m: 300, state: moving, note: "After Darius again, for as long as there is daylight." }
+      - { t: "-331-10-01T15:15", at: [43.51609, 36.56354], facing: 130, frontage_m: 250, depth_m: 300, state: moving }
+      - { t: "-331-10-01T15:50", at: [43.54854, 36.53831], facing: 130, frontage_m: 250, depth_m: 300, state: gone }
+  - id: hypaspists
+    side: macedon
+    name: "Hypaspists"
+    short: "Hypaspists"
+    type: infantry
+    commander: nicanor
+    track:
+      - { t: "-331-09-30T07:00", at: [43.39189, 36.61221], facing: 100, frontage_m: 250, depth_m: 90, state: formed, note: "The shield bearers, picked infantry of the guard, under Nicanor (Arrian 3.11)." }
+      - { t: "-331-10-01T07:30", at: [43.39189, 36.61221], facing: 100, frontage_m: 250, depth_m: 90, state: formed }
+      - { t: "-331-10-01T08:45", at: [43.42322, 36.6068], facing: 100, frontage_m: 250, depth_m: 90, state: moving }
+      - { t: "-331-10-01T09:15", at: [43.42993, 36.60004], facing: 95, frontage_m: 250, depth_m: 90, state: moving }
+      - { t: "-331-10-01T10:00", at: [43.43385, 36.59599], facing: 90, frontage_m: 250, depth_m: 90, state: moving }
+      - { t: "-331-10-01T10:45", at: [43.43608, 36.59599], facing: 80, frontage_m: 250, depth_m: 90, state: engaged, note: "Chariots roll through the ranks, which open for them. Grooms and hypaspists deal with them behind the line (Arrian 3.13)." }
+      - { t: "-331-10-01T11:20", at: [43.44783, 36.60094], facing: 60, frontage_m: 250, depth_m: 90, state: engaged }
+      - { t: "-331-10-01T11:45", at: [43.45287, 36.60185], facing: 70, frontage_m: 250, depth_m: 90, state: engaged }
+      - { t: "-331-10-01T14:00", at: [43.45678, 36.6014], facing: 90, frontage_m: 250, depth_m: 90, state: formed }
+      - { t: "-331-10-01T18:30", at: [43.45678, 36.6014], facing: 90, frontage_m: 250, depth_m: 90, state: formed }
+  - id: phalanx-right
+    side: macedon
+    name: "Phalanx, brigades of Coenus, Perdiccas, Meleager and Polyperchon"
+    short: "Phalanx, right"
+    type: pike
+    commander: coenus
+    track:
+      - { t: "-331-09-30T07:00", at: [43.39189, 36.61672], facing: 100, frontage_m: 750, depth_m: 60, state: formed, note: "Foot soldiers with pikes about five metres long, held in both hands." }
+      - { t: "-331-10-01T07:30", at: [43.39189, 36.61672], facing: 100, frontage_m: 750, depth_m: 60, state: formed }
+      - { t: "-331-10-01T08:45", at: [43.42322, 36.61131], facing: 100, frontage_m: 750, depth_m: 60, state: moving }
+      - { t: "-331-10-01T09:15", at: [43.42993, 36.60455], facing: 95, frontage_m: 750, depth_m: 60, state: moving }
+      - { t: "-331-10-01T10:00", at: [43.43329, 36.60094], facing: 90, frontage_m: 750, depth_m: 60, state: moving }
+      - { t: "-331-10-01T10:45", at: [43.43552, 36.60094], facing: 88, frontage_m: 750, depth_m: 60, state: engaged }
+      - { t: "-331-10-01T11:20", at: [43.44671, 36.60455], facing: 75, frontage_m: 750, depth_m: 60, state: engaged, note: "They follow the wedge. Behind them a gap opens towards the brigades on the left." }
+      - { t: "-331-10-01T11:45", at: [43.45119, 36.605], facing: 75, frontage_m: 750, depth_m: 60, state: engaged }
+      - { t: "-331-10-01T14:00", at: [43.45455, 36.60545], facing: 90, frontage_m: 750, depth_m: 60, state: formed }
+      - { t: "-331-10-01T18:30", at: [43.45455, 36.60545], facing: 90, frontage_m: 750, depth_m: 60, state: formed }
+  - id: phalanx-left
+    side: macedon
+    name: "Phalanx, brigades of Simmias and Craterus"
+    short: "Phalanx, left"
+    type: pike
+    track:
+      - { t: "-331-09-30T07:00", at: [43.39189, 36.62212], facing: 100, frontage_m: 400, depth_m: 60, state: formed, note: "Simmias leads the brigade of his brother Amyntas, who is away in Macedonia for recruits (Arrian 3.11)." }
+      - { t: "-331-10-01T07:30", at: [43.39189, 36.62212], facing: 100, frontage_m: 400, depth_m: 60, state: formed }
+      - { t: "-331-10-01T08:45", at: [43.42322, 36.61672], facing: 100, frontage_m: 400, depth_m: 60, state: moving }
+      - { t: "-331-10-01T09:15", at: [43.42993, 36.60996], facing: 95, frontage_m: 400, depth_m: 60, state: moving }
+      - { t: "-331-10-01T10:00", at: [43.43273, 36.60662], facing: 90, frontage_m: 400, depth_m: 60, state: moving }
+      - { t: "-331-10-01T10:45", at: [43.43441, 36.60662], facing: 90, frontage_m: 400, depth_m: 60, state: engaged }
+      - { t: "-331-10-01T11:20", at: [43.43552, 36.60815], facing: 70, frontage_m: 400, depth_m: 60, state: engaged, note: "The left wing is in trouble, so they halt and stay with it (Arrian 3.14)." }
+      - { t: "-331-10-01T13:15", at: [43.43608, 36.6086], facing: 60, frontage_m: 400, depth_m: 60, state: engaged }
+      - { t: "-331-10-01T14:00", at: [43.44112, 36.60951], facing: 90, frontage_m: 400, depth_m: 60, state: formed }
+      - { t: "-331-10-01T18:30", at: [43.44112, 36.60951], facing: 90, frontage_m: 400, depth_m: 60, state: formed }
+  - id: left-horse
+    side: macedon
+    name: "Thessalian and allied Greek cavalry"
+    short: "Thessalians"
+    type: cavalry
+    commander: parmenion
+    track:
+      - { t: "-331-09-30T07:00", at: [43.39189, 36.62663], facing: 100, frontage_m: 500, depth_m: 110, state: formed, note: "The left wing under old Parmenion, with the horsemen of Thessaly and of the Greek allies." }
+      - { t: "-331-10-01T07:30", at: [43.39189, 36.62663], facing: 100, frontage_m: 500, depth_m: 110, state: formed }
+      - { t: "-331-10-01T08:45", at: [43.42322, 36.62122], facing: 100, frontage_m: 500, depth_m: 110, state: moving }
+      - { t: "-331-10-01T09:15", at: [43.42993, 36.61446], facing: 95, frontage_m: 500, depth_m: 110, state: moving }
+      - { t: "-331-10-01T10:00", at: [43.43161, 36.61131], facing: 85, frontage_m: 500, depth_m: 110, state: formed }
+      - { t: "-331-10-01T11:00", at: [43.43161, 36.61176], facing: 70, frontage_m: 500, depth_m: 110, state: engaged, note: "Mazaeus presses them from the front and round the flank." }
+      - { t: "-331-10-01T11:45", at: [43.42993, 36.61176], facing: 40, frontage_m: 450, depth_m: 110, state: engaged }
+      - { t: "-331-10-01T13:00", at: [43.43105, 36.61221], facing: 45, frontage_m: 450, depth_m: 110, state: engaged, note: "By the time Alexander comes, the Thessalians have almost won on their own (Arrian 3.15)." }
+      - { t: "-331-10-01T14:00", at: [43.44671, 36.61491], facing: 100, frontage_m: 450, depth_m: 110, state: moving }
+      - { t: "-331-10-01T15:00", at: [43.47245, 36.59959], facing: 110, frontage_m: 450, depth_m: 110, state: moving, note: "Parmenion takes the Persian camp with its baggage, elephants and camels (Arrian 3.15)." }
+      - { t: "-331-10-01T16:00", at: [43.48811, 36.59328], facing: 110, frontage_m: 450, depth_m: 110, state: formed }
+      - { t: "-331-10-01T18:30", at: [43.48811, 36.59328], facing: 110, frontage_m: 450, depth_m: 110, state: formed }
+  - id: left-guard
+    side: macedon
+    name: "Left flank: Thracians and Greek horsemen"
+    short: "Left flank"
+    type: cavalry
+    track:
+      - { t: "-331-09-30T07:00", at: [43.39021, 36.63023], facing: 100, frontage_m: 250, depth_m: 150, state: formed, note: "Set back at an angle, because the Persian line is much longer (Arrian 3.12)." }
+      - { t: "-331-10-01T07:30", at: [43.39021, 36.63023], facing: 100, frontage_m: 250, depth_m: 150, state: formed }
+      - { t: "-331-10-01T08:45", at: [43.42154, 36.62483], facing: 100, frontage_m: 250, depth_m: 150, state: moving }
+      - { t: "-331-10-01T09:15", at: [43.42825, 36.61807], facing: 95, frontage_m: 250, depth_m: 150, state: moving }
+      - { t: "-331-10-01T10:00", at: [43.42825, 36.61446], facing: 45, frontage_m: 250, depth_m: 150, state: formed }
+      - { t: "-331-10-01T11:00", at: [43.42792, 36.61473], facing: 30, frontage_m: 250, depth_m: 150, state: engaged }
+      - { t: "-331-10-01T13:15", at: [43.42792, 36.61455], facing: 30, frontage_m: 250, depth_m: 150, state: engaged }
+      - { t: "-331-10-01T14:00", at: [43.43441, 36.61491], facing: 90, frontage_m: 250, depth_m: 150, state: formed }
+      - { t: "-331-10-01T18:30", at: [43.43441, 36.61491], facing: 90, frontage_m: 250, depth_m: 150, state: formed }
+  - id: right-guard
+    side: macedon
+    name: "Right flank: mercenary horse, Paeonians, archers and veterans"
+    short: "Right flank"
+    type: cavalry
+    track:
+      - { t: "-331-09-30T07:00", at: [43.39189, 36.605], facing: 100, frontage_m: 300, depth_m: 160, state: formed, note: "Set back at an angle too. In front rides Menidas with Greek mercenaries, behind him the Paeonians, and then Agrianian javelin men, archers and veterans on foot (Arrian 3.12)." }
+      - { t: "-331-10-01T07:30", at: [43.39189, 36.605], facing: 100, frontage_m: 300, depth_m: 160, state: formed }
+      - { t: "-331-10-01T08:45", at: [43.42322, 36.59959], facing: 100, frontage_m: 300, depth_m: 160, state: moving }
+      - { t: "-331-10-01T09:15", at: [43.42993, 36.59283], facing: 95, frontage_m: 300, depth_m: 160, state: moving }
+      - { t: "-331-10-01T10:00", at: [43.43273, 36.58788], facing: 110, frontage_m: 300, depth_m: 160, state: moving }
+      - { t: "-331-10-01T10:15", at: [43.43496, 36.58652], facing: 100, frontage_m: 300, depth_m: 160, state: engaged, note: "Menidas charges first and is thrown back. Then squadron after squadron goes in. Many of them are killed, for the Scythians and their horses wear more armour (Arrian 3.13)." }
+      - { t: "-331-10-01T11:10", at: [43.43608, 36.58652], facing: 95, frontage_m: 300, depth_m: 160, state: engaged }
+      - { t: "-331-10-01T11:30", at: [43.44336, 36.58698], facing: 90, frontage_m: 300, depth_m: 160, state: moving, note: "The Persian left breaks, and they follow." }
+      - { t: "-331-10-01T12:30", at: [43.46462, 36.58517], facing: 100, frontage_m: 300, depth_m: 160, state: formed }
+      - { t: "-331-10-01T18:30", at: [43.46462, 36.58517], facing: 100, frontage_m: 300, depth_m: 160, state: formed }
+  - id: javelins
+    side: macedon
+    name: "Agrianians and javelin men"
+    short: "Javelin men"
+    type: infantry
+    track:
+      - { t: "-331-09-30T07:00", at: [43.39379, 36.60906], facing: 100, frontage_m: 300, depth_m: 40, state: formed, note: "Half of the Agrianians and archers, and Balacrus’ javelin men, posted in front of the Companions against the chariots (Arrian 3.12)." }
+      - { t: "-331-10-01T07:30", at: [43.39379, 36.60906], facing: 100, frontage_m: 300, depth_m: 40, state: formed }
+      - { t: "-331-10-01T08:45", at: [43.42512, 36.60365], facing: 100, frontage_m: 300, depth_m: 40, state: moving }
+      - { t: "-331-10-01T09:15", at: [43.43183, 36.59689], facing: 95, frontage_m: 300, depth_m: 40, state: moving }
+      - { t: "-331-10-01T10:00", at: [43.43631, 36.59193], facing: 90, frontage_m: 350, depth_m: 40, state: moving }
+      - { t: "-331-10-01T10:35", at: [43.43933, 36.5922], facing: 85, frontage_m: 350, depth_m: 40, state: engaged, note: "They throw javelins at the horses, grab the reins and pull the drivers down (Arrian 3.13)." }
+      - { t: "-331-10-01T11:00", at: [43.43888, 36.58968], facing: 85, frontage_m: 300, depth_m: 40, state: formed }
+      - { t: "-331-10-01T18:30", at: [43.43888, 36.58968], facing: 85, frontage_m: 300, depth_m: 40, state: formed }
+  - id: second
+    side: macedon
+    name: "Second line of the phalanx"
+    short: "Second line"
+    type: infantry
+    track:
+      - { t: "-331-09-30T07:00", at: [43.38853, 36.61852], facing: 100, frontage_m: 1300, depth_m: 60, state: formed, note: "Alexander doubles his line. The men behind have orders to turn about if the army is surrounded (Arrian 3.12)." }
+      - { t: "-331-10-01T07:30", at: [43.38853, 36.61852], facing: 100, frontage_m: 1300, depth_m: 60, state: formed }
+      - { t: "-331-10-01T08:45", at: [43.41986, 36.61311], facing: 100, frontage_m: 1300, depth_m: 60, state: moving }
+      - { t: "-331-10-01T09:15", at: [43.42657, 36.60635], facing: 95, frontage_m: 1300, depth_m: 60, state: moving }
+      - { t: "-331-10-01T10:00", at: [43.42881, 36.6023], facing: 90, frontage_m: 1300, depth_m: 60, state: moving }
+      - { t: "-331-10-01T11:20", at: [43.42993, 36.60275], facing: 90, frontage_m: 1300, depth_m: 60, state: formed }
+      - { t: "-331-10-01T11:40", at: [43.42545, 36.60455], facing: 280, frontage_m: 1000, depth_m: 60, state: moving, note: "They turn round and march back to the baggage (Arrian 3.14)." }
+      - { t: "-331-10-01T12:20", at: [43.40699, 36.60951], facing: 285, frontage_m: 700, depth_m: 60, state: engaged }
+      - { t: "-331-10-01T13:00", at: [43.40643, 36.60951], facing: 100, frontage_m: 700, depth_m: 60, state: formed }
+      - { t: "-331-10-01T18:30", at: [43.40643, 36.60951], facing: 100, frontage_m: 700, depth_m: 60, state: formed }
+  - id: baggage
+    side: macedon
+    name: "Baggage, servants and captives"
+    short: "Baggage"
+    type: baggage
+    track:
+      - { t: "-331-09-30T07:00", at: [43.38405, 36.62032], facing: 100, frontage_m: 450, depth_m: 300, state: formed, note: "Drivers, servants and grooms, with foreign captives under guard. Arrian speaks of a great number of them (3.10)." }
+      - { t: "-331-10-01T07:30", at: [43.38405, 36.62032], facing: 100, frontage_m: 450, depth_m: 300, state: formed }
+      - { t: "-331-10-01T09:15", at: [43.40307, 36.60996], facing: 100, frontage_m: 450, depth_m: 300, state: formed, note: "Guarded by Thracian foot soldiers. Where it stood is not known." }
+      - { t: "-331-10-01T11:45", at: [43.40307, 36.60996], facing: 100, frontage_m: 450, depth_m: 300, state: engaged, note: "Horsemen break in. Most of the people here are unarmed. Captives take up weapons and help the attackers (Arrian 3.14)." }
+      - { t: "-331-10-01T12:30", at: [43.40307, 36.60996], facing: 100, frontage_m: 450, depth_m: 300, state: formed }
+      - { t: "-331-10-01T18:30", at: [43.40307, 36.60996], facing: 100, frontage_m: 450, depth_m: 300, state: formed }
+  - id: darius-guard
+    side: persians
+    name: "Darius with his guard"
+    short: "Royal guard"
+    type: cavalry
+    commander: darius
+    track:
+      - { t: "-331-09-30T07:00", at: [43.45567, 36.605], facing: 275, frontage_m: 450, depth_m: 150, state: formed, note: "The king in the middle of the line, as Persian kings did. Round him his kinsmen on horseback and the apple bearers, spearmen with golden apples on their spear butts (Arrian 3.11)." }
+      - { t: "-331-10-01T09:15", at: [43.45567, 36.605], facing: 275, frontage_m: 450, depth_m: 150, state: formed }
+      - { t: "-331-10-01T11:10", at: [43.45567, 36.60455], facing: 250, frontage_m: 450, depth_m: 150, state: engaged }
+      - { t: "-331-10-01T11:35", at: [43.45622, 36.60455], facing: 110, frontage_m: 400, depth_m: 200, state: routed, note: "Darius turns his chariot. Arrian says that he was the first to flee (3.14). A Babylonian who wrote in those weeks says that his troops deserted him." }
+      - { t: "-331-10-01T12:20", at: [43.49147, 36.58067], facing: 130, frontage_m: 350, depth_m: 300, state: routed }
+      - { t: "-331-10-01T13:20", at: [43.54742, 36.53921], facing: 130, frontage_m: 350, depth_m: 300, state: gone }
+  - id: greeks-n
+    side: persians
+    name: "Greek mercenaries"
+    short: "Mercenaries"
+    type: infantry
+    track:
+      - { t: "-331-09-30T07:00", at: [43.45488, 36.60933], facing: 275, frontage_m: 280, depth_m: 90, state: formed, note: "Greeks who serve the king for pay. The only foot soldiers who could stand up to the Macedonians, says Arrian (3.11)." }
+      - { t: "-331-10-01T09:15", at: [43.45488, 36.60933], facing: 275, frontage_m: 280, depth_m: 90, state: formed }
+      - { t: "-331-10-01T11:20", at: [43.45455, 36.60888], facing: 255, frontage_m: 280, depth_m: 90, state: engaged }
+      - { t: "-331-10-01T11:55", at: [43.4579, 36.60815], facing: 130, frontage_m: 280, depth_m: 120, state: routed }
+      - { t: "-331-10-01T13:05", at: [43.49819, 36.57165], facing: 130, frontage_m: 224.0, depth_m: 180.0, state: routed }
+      - { t: "-331-10-01T14:15", at: [43.54742, 36.53651], facing: 130, frontage_m: 224.0, depth_m: 180.0, state: gone }
+  - id: greeks-s
+    side: persians
+    name: "Greek mercenaries"
+    short: "Mercenaries"
+    type: infantry
+    track:
+      - { t: "-331-09-30T07:00", at: [43.45488, 36.60067], facing: 275, frontage_m: 280, depth_m: 90, state: formed, note: "The other half, on the king’s left. Some 2,000 of them stayed with him after the battle (Arrian 3.16)." }
+      - { t: "-331-10-01T09:15", at: [43.45488, 36.60067], facing: 275, frontage_m: 280, depth_m: 90, state: formed }
+      - { t: "-331-10-01T11:15", at: [43.45399, 36.60067], facing: 245, frontage_m: 280, depth_m: 90, state: engaged }
+      - { t: "-331-10-01T11:45", at: [43.4579, 36.60049], facing: 130, frontage_m: 280, depth_m: 120, state: routed }
+      - { t: "-331-10-01T12:55", at: [43.49819, 36.57165], facing: 130, frontage_m: 224.0, depth_m: 180.0, state: routed }
+      - { t: "-331-10-01T14:05", at: [43.54742, 36.53651], facing: 130, frontage_m: 224.0, depth_m: 180.0, state: gone }
+  - id: elephants
+    side: persians
+    name: "Elephants and 50 chariots"
+    short: "Elephants"
+    type: cavalry
+    track:
+      - { t: "-331-09-30T07:00", at: [43.45097, 36.605], facing: 275, frontage_m: 350, depth_m: 60, state: formed, note: "About 15 elephants from the Indus (Arrian 3.8). No source says what they did in the battle." }
+      - { t: "-331-10-01T09:15", at: [43.45097, 36.605], facing: 275, frontage_m: 350, depth_m: 60, state: formed }
+      - { t: "-331-10-01T10:40", at: [43.45097, 36.605], facing: 270, frontage_m: 350, depth_m: 60, state: formed }
+      - { t: "-331-10-01T11:20", at: [43.46126, 36.60815], facing: 90, frontage_m: 350, depth_m: 60, state: routed }
+      - { t: "-331-10-01T12:30", at: [43.48588, 36.59509], facing: 110, frontage_m: 350, depth_m: 60, state: captured, note: "Parmenion finds the elephants in the camp (Arrian 3.15)." }
+  - id: left-foot
+    side: persians
+    name: "Persians, Susians and Cadusians"
+    short: "Persians, left"
+    type: infantry
+    track:
+      - { t: "-331-09-30T07:00", at: [43.45622, 36.59464], facing: 275, frontage_m: 900, depth_m: 130, state: formed, note: "Foot and horse mixed (Arrian 3.11)." }
+      - { t: "-331-10-01T09:15", at: [43.45622, 36.59464], facing: 275, frontage_m: 900, depth_m: 130, state: formed }
+      - { t: "-331-10-01T10:20", at: [43.45511, 36.59193], facing: 275, frontage_m: 900, depth_m: 130, state: formed }
+      - { t: "-331-10-01T11:10", at: [43.45511, 36.59103], facing: 280, frontage_m: 800, depth_m: 130, state: engaged, note: "Many horsemen have gone off to the left. That leaves a gap." }
+      - { t: "-331-10-01T11:40", at: [43.45902, 36.59058], facing: 130, frontage_m: 700, depth_m: 180, state: routed }
+      - { t: "-331-10-01T13:15", at: [43.49819, 36.57165], facing: 130, frontage_m: 560.0, depth_m: 270.0, state: routed }
+      - { t: "-331-10-01T14:50", at: [43.54742, 36.53651], facing: 130, frontage_m: 560.0, depth_m: 270.0, state: gone }
+  - id: bactrians
+    side: persians
+    name: "Bactrian and Arachotian cavalry"
+    short: "Bactrians"
+    type: cavalry
+    commander: bessus
+    track:
+      - { t: "-331-09-30T07:00", at: [43.45622, 36.58562], facing: 275, frontage_m: 850, depth_m: 130, state: formed, note: "From what is now Afghanistan and its neighbours, under Bessus." }
+      - { t: "-331-10-01T09:15", at: [43.45622, 36.58562], facing: 275, frontage_m: 850, depth_m: 130, state: formed }
+      - { t: "-331-10-01T10:00", at: [43.45119, 36.58292], facing: 280, frontage_m: 850, depth_m: 130, state: moving }
+      - { t: "-331-10-01T10:25", at: [43.44168, 36.58382], facing: 295, frontage_m: 600, depth_m: 160, state: engaged, note: "They come to help the Scythians, stop the flight, and a great cavalry fight begins (Arrian 3.13)." }
+      - { t: "-331-10-01T11:15", at: [43.44112, 36.58427], facing: 295, frontage_m: 600, depth_m: 160, state: engaged }
+      - { t: "-331-10-01T11:35", at: [43.45007, 36.58427], facing: 100, frontage_m: 500, depth_m: 200, state: moving, note: "They hear that the king is gone and ride after him. They keep together, and stay with him as far as Media (Arrian 3.16)." }
+      - { t: "-331-10-01T12:20", at: [43.49371, 36.56625], facing: 130, frontage_m: 400, depth_m: 300, state: moving }
+      - { t: "-331-10-01T13:05", at: [43.53623, 36.5338], facing: 130, frontage_m: 400, depth_m: 300, state: gone }
+  - id: scythians
+    side: persians
+    name: "Scythian horsemen and 1,000 Bactrians"
+    short: "Scythians"
+    type: cavalry
+    track:
+      - { t: "-331-09-30T07:00", at: [43.45175, 36.58743], facing: 275, frontage_m: 350, depth_m: 70, state: formed, note: "Riders from the steppe, posted in front of the left wing (Arrian 3.11)." }
+      - { t: "-331-10-01T09:15", at: [43.45175, 36.58743], facing: 275, frontage_m: 350, depth_m: 70, state: formed }
+      - { t: "-331-10-01T09:50", at: [43.44336, 36.58698], facing: 275, frontage_m: 350, depth_m: 70, state: moving, note: "They ride along the line and attack the front of Alexander’s right wing, to keep him from moving further (Arrian 3.13)." }
+      - { t: "-331-10-01T10:12", at: [43.43754, 36.5868], facing: 275, frontage_m: 350, depth_m: 70, state: engaged }
+      - { t: "-331-10-01T11:15", at: [43.43799, 36.58472], facing: 290, frontage_m: 350, depth_m: 70, state: engaged }
+      - { t: "-331-10-01T11:35", at: [43.44559, 36.58247], facing: 130, frontage_m: 350, depth_m: 100, state: routed }
+      - { t: "-331-10-01T12:45", at: [43.49819, 36.57165], facing: 130, frontage_m: 280.0, depth_m: 150.0, state: routed }
+      - { t: "-331-10-01T13:55", at: [43.54742, 36.53651], facing: 130, frontage_m: 280.0, depth_m: 150.0, state: gone }
+  - id: chariots-left
+    side: persians
+    name: "100 chariots with scythes"
+    short: "Chariots"
+    type: cavalry
+    track:
+      - { t: "-331-09-30T07:00", at: [43.45208, 36.59373], facing: 275, frontage_m: 600, depth_m: 40, state: formed, note: "Blades stick out from the axles and the yoke. The ground in front has been levelled for them." }
+      - { t: "-331-10-01T09:15", at: [43.45208, 36.59373], facing: 275, frontage_m: 600, depth_m: 40, state: formed }
+      - { t: "-331-10-01T10:25", at: [43.45119, 36.59328], facing: 275, frontage_m: 600, depth_m: 40, state: moving }
+      - { t: "-331-10-01T10:35", at: [43.4409, 36.59283], facing: 275, frontage_m: 600, depth_m: 40, state: engaged, note: "Javelins bring down many before they arrive. For the others the Macedonians open lanes (Arrian 3.13). Diodorus describes how men lost arms and heads to the blades (17.58)." }
+      - { t: "-331-10-01T10:50", at: [43.4372, 36.59419], facing: 275, frontage_m: 500, depth_m: 60, state: destroyed }
+  - id: right-foot
+    side: persians
+    name: "Medes, Parthians, Sacians and others"
+    short: "Medes and others"
+    type: cavalry
+    track:
+      - { t: "-331-09-30T07:00", at: [43.45622, 36.61627], facing: 275, frontage_m: 1000, depth_m: 130, state: formed, note: "Peoples from western Iran to the Caspian Sea and the steppe (Arrian 3.8, 3.11)." }
+      - { t: "-331-10-01T09:15", at: [43.45622, 36.61627], facing: 275, frontage_m: 1000, depth_m: 130, state: formed }
+      - { t: "-331-10-01T10:45", at: [43.45007, 36.61536], facing: 260, frontage_m: 1000, depth_m: 130, state: moving }
+      - { t: "-331-10-01T11:10", at: [43.44, 36.61401], facing: 250, frontage_m: 700, depth_m: 130, state: engaged }
+      - { t: "-331-10-01T12:40", at: [43.44392, 36.61356], facing: 120, frontage_m: 600, depth_m: 150, state: engaged, note: "The news of the king’s flight reaches them last. They turn, and meet Alexander coming back." }
+      - { t: "-331-10-01T13:30", at: [43.45455, 36.61131], facing: 130, frontage_m: 500, depth_m: 200, state: routed }
+      - { t: "-331-10-01T14:40", at: [43.50154, 36.56895], facing: 130, frontage_m: 400.0, depth_m: 300.0, state: routed }
+      - { t: "-331-10-01T15:50", at: [43.55078, 36.53651], facing: 130, frontage_m: 400.0, depth_m: 300.0, state: gone }
+  - id: mazaeus-horse
+    side: persians
+    name: "Syrians and Mesopotamians, with the best cavalry"
+    short: "Mazaeus’ cavalry"
+    type: cavalry
+    commander: mazaeus
+    track:
+      - { t: "-331-09-30T07:00", at: [43.45622, 36.62528], facing: 275, frontage_m: 850, depth_m: 140, state: formed, note: "Under Mazaeus, governor of these lands (Arrian 3.8, Diodorus 17.59)." }
+      - { t: "-331-10-01T09:15", at: [43.45622, 36.62528], facing: 275, frontage_m: 850, depth_m: 140, state: formed }
+      - { t: "-331-10-01T10:45", at: [43.44783, 36.62393], facing: 265, frontage_m: 850, depth_m: 140, state: moving }
+      - { t: "-331-10-01T11:05", at: [43.43441, 36.61987], facing: 215, frontage_m: 600, depth_m: 160, state: engaged, note: "They ride round the Macedonian left and attack it from the side (Arrian 3.14)." }
+      - { t: "-331-10-01T12:50", at: [43.43496, 36.61987], facing: 215, frontage_m: 600, depth_m: 160, state: engaged }
+      - { t: "-331-10-01T13:20", at: [43.44224, 36.62032], facing: 110, frontage_m: 500, depth_m: 200, state: routed }
+      - { t: "-331-10-01T14:20", at: [43.49259, 36.59869], facing: 130, frontage_m: 500, depth_m: 250, state: routed }
+      - { t: "-331-10-01T15:20", at: [43.54966, 36.55814], facing: 130, frontage_m: 500, depth_m: 250, state: gone }
+  - id: armenians
+    side: persians
+    name: "Armenians and Cappadocians, with 50 chariots"
+    short: "Armenians"
+    type: cavalry
+    track:
+      - { t: "-331-09-30T07:00", at: [43.45175, 36.62257], facing: 275, frontage_m: 500, depth_m: 70, state: formed, note: "Posted in front of the right wing (Arrian 3.11)." }
+      - { t: "-331-10-01T09:15", at: [43.45175, 36.62257], facing: 275, frontage_m: 500, depth_m: 70, state: formed }
+      - { t: "-331-10-01T10:45", at: [43.44336, 36.61852], facing: 260, frontage_m: 500, depth_m: 70, state: moving }
+      - { t: "-331-10-01T11:00", at: [43.43496, 36.61401], facing: 245, frontage_m: 450, depth_m: 80, state: engaged }
+      - { t: "-331-10-01T12:50", at: [43.4353, 36.61446], facing: 245, frontage_m: 450, depth_m: 80, state: engaged }
+      - { t: "-331-10-01T13:20", at: [43.44336, 36.61581], facing: 130, frontage_m: 450, depth_m: 150, state: routed }
+      - { t: "-331-10-01T14:30", at: [43.50378, 36.56715], facing: 130, frontage_m: 360.0, depth_m: 225.0, state: routed }
+      - { t: "-331-10-01T15:40", at: [43.55301, 36.53651], facing: 130, frontage_m: 360.0, depth_m: 225.0, state: gone }
+  - id: breakthrough
+    side: persians
+    name: "Indian and Persian horsemen"
+    short: "Indians"
+    type: cavalry
+    track:
+      - { t: "-331-09-30T07:00", at: [43.45846, 36.60725], facing: 275, frontage_m: 300, depth_m: 90, state: formed, note: "From the centre of the line (Arrian 3.14)." }
+      - { t: "-331-10-01T09:15", at: [43.45846, 36.60725], facing: 275, frontage_m: 300, depth_m: 90, state: formed }
+      - { t: "-331-10-01T11:15", at: [43.45119, 36.60725], facing: 270, frontage_m: 250, depth_m: 90, state: moving }
+      - { t: "-331-10-01T11:27", at: [43.43832, 36.60554], facing: 275, frontage_m: 150, depth_m: 160, state: moving, note: "Through the gap in the phalanx." }
+      - { t: "-331-10-01T11:45", at: [43.40699, 36.60933], facing: 280, frontage_m: 300, depth_m: 120, state: engaged, note: "They do not turn against the back of the phalanx. They fall upon the baggage (Arrian 3.14)." }
+      - { t: "-331-10-01T12:20", at: [43.40755, 36.61005], facing: 60, frontage_m: 300, depth_m: 120, state: engaged }
+      - { t: "-331-10-01T12:45", at: [43.43105, 36.62302], facing: 80, frontage_m: 250, depth_m: 120, state: routed }
+      - { t: "-331-10-01T13:10", at: [43.45455, 36.61491], facing: 130, frontage_m: 250, depth_m: 120, state: engaged }
+      - { t: "-331-10-01T13:35", at: [43.45902, 36.61131], facing: 130, frontage_m: 250, depth_m: 150, state: routed }
+      - { t: "-331-10-01T14:45", at: [43.50042, 36.56985], facing: 130, frontage_m: 200.0, depth_m: 225.0, state: routed }
+      - { t: "-331-10-01T15:55", at: [43.54966, 36.53651], facing: 130, frontage_m: 200.0, depth_m: 225.0, state: gone }
+  - id: rear
+    side: persians
+    name: "Babylonians, Uxians, Sitacenians and men from the Persian Gulf"
+    short: "Babylonians and others"
+    type: infantry
+    track:
+      - { t: "-331-09-30T07:00", at: [43.46406, 36.605], facing: 275, frontage_m: 1700, depth_m: 260, state: formed, note: "Levies from the land where the war is now, standing in deep ranks behind the line (Arrian 3.11)." }
+      - { t: "-331-10-01T09:15", at: [43.46406, 36.605], facing: 275, frontage_m: 1700, depth_m: 260, state: formed }
+      - { t: "-331-10-01T11:30", at: [43.46406, 36.605], facing: 275, frontage_m: 1700, depth_m: 260, state: formed }
+      - { t: "-331-10-01T11:50", at: [43.46574, 36.6041], facing: 130, frontage_m: 1400, depth_m: 350, state: routed }
+      - { t: "-331-10-01T13:25", at: [43.49819, 36.57165], facing: 130, frontage_m: 1120.0, depth_m: 525.0, state: routed }
+      - { t: "-331-10-01T15:00", at: [43.54742, 36.53651], facing: 130, frontage_m: 1120.0, depth_m: 525.0, state: gone }
+people:
+  - id: alexander
+    name: "Alexander"
+    role: "King of Macedon, 25 years old."
+    side: macedon
+    commander: alexander-the-great
+    mounted: true
+    track:
+      - { t: "-331-09-30T07:00", with: companions }
+    events:
+      - { t: "-331-09-30T08:00", kind: command, text: "Most officers want to attack at once. Parmenion advises to camp and look at the ground first, and the king agrees (Arrian 3.9)." }
+      - { t: "-331-09-30T11:00", kind: action, text: "He rides round the whole plain with light troops and Companions (Arrian 3.9)." }
+      - { t: "-331-09-30T21:30", kind: action, text: "Parmenion suggests an attack in the dark. He answers that it would be mean to steal a victory (Arrian 3.10)." }
+      - { t: "-331-10-01T07:30", kind: action, text: "He has overslept, and his friends have to wake him (Diodorus 17.56)." }
+  - id: parmenion
+    name: "Parmenion"
+    role: "The most senior general, commander of the left wing. He had served Alexander’s father."
+    side: macedon
+    mounted: true
+    later: "The next year Alexander had his son Philotas executed, and then had him killed too, though nothing was proved against him."
+    track:
+      - { t: "-331-09-30T07:00", with: left-horse }
+    events:
+      - { t: "-331-10-01T12:00", kind: command, text: "He sends riders to Alexander for help (Arrian 3.15). Diodorus says that they never found him (17.60)." }
+  - id: nicanor
+    name: "Nicanor"
+    role: "Parmenion’s son, commander of the hypaspists."
+    side: macedon
+    track:
+      - { t: "-331-09-30T07:00", with: hypaspists }
+  - id: coenus
+    name: "Coenus"
+    role: "Commander of the brigade nearest to the hypaspists."
+    side: macedon
+    track:
+      - { t: "-331-09-30T07:00", with: phalanx-right }
+    events:
+      - { t: "-331-10-01T11:35", kind: wounded, text: "Wounded in the battle (Arrian 3.15)." }
+  - id: hephaestion
+    name: "Hephaestion"
+    role: "Alexander’s closest friend."
+    side: macedon
+    mounted: true
+    track:
+      - { t: "-331-09-30T07:00", with: companions }
+    events:
+      - { t: "-331-10-01T13:10", kind: wounded, text: "A spear hits his arm (Arrian 3.15, Diodorus 17.61)." }
+  - id: sisygambis
+    name: "Sisygambis"
+    role: "Mother of Darius, a captive since the battle of Issus two years before."
+    side: persians
+    track:
+      - { t: "-331-09-30T07:00", with: baggage }
+    events:
+      - { t: "-331-10-01T12:00", kind: action, text: "Captive women run to meet the Persian riders and call to her. She stays where she is (Diodorus 17.59)." }
+  - id: darius
+    name: "Darius III"
+    role: "King of Persia."
+    side: persians
+    later: "He tried to gather a new army in Media. In the summer of 330 BCE Bessus and others took him prisoner and killed him."
+    track:
+      - { t: "-331-09-30T07:00", with: darius-guard }
+    events:
+      - { t: "-331-09-30T20:00", kind: command, text: "He keeps his men under arms all night, because he fears an attack (Arrian 3.11)." }
+  - id: bessus
+    name: "Bessus"
+    role: "Satrap of Bactria."
+    side: persians
+    mounted: true
+    track:
+      - { t: "-331-09-30T07:00", with: bactrians }
+  - id: mazaeus
+    name: "Mazaeus"
+    role: "Satrap in Syria and Mesopotamia. Before the battle he had the land along Alexander’s way burned (Diodorus 17.55)."
+    side: persians
+    mounted: true
+    later: "A few weeks later he was Alexander’s satrap of Babylon (Arrian 3.16)."
+    track:
+      - { t: "-331-09-30T07:00", with: mazaeus-horse }
+places:
+  - { name: Gaugamela, at: [43.475, 36.591], text: "The village that gave the battle its name. Here is Tell Gomel, a large mound of ruins, which archaeologists from Udine and Kraków take for Gaugamela itself." }
+moments:
+  - t: "-331-09-30T07:00"
+    title: "A plain made level"
+    view: { center: [43.437, 36.606], size_km: [14, 9.3] }
+    body:
+      - "Two years after his defeat at Issus, Darius III has chosen the ground himself. On a plain east of the Tigris, in what is now northern Iraq, his men have cleared and levelled the earth for his horsemen and for 200 chariots with blades on their wheels."
+      - "Alexander marched through the night. At daybreak his army comes over the hills in the west and sees them."
+    facts: [["Alexander", "7,000 horse and about 40,000 foot (Arrian)"], ["Darius", "40,000 horse and 1,000,000 foot (Arrian). Modern estimates 50,000 to 250,000 in all"]]
+    doubt: "Where the battlefield lies is not proved. The map follows the archaeologists who place it by Tell Gomel, north-west of Erbil. Others look nearer to Qaraqosh."
+  - t: "-331-09-30T20:30"
+    title: "Two nights"
+    view: { center: [43.437, 36.606], size_km: [14, 9.3] }
+    body:
+      - "The Macedonians eat and sleep. The Persians have no real camp and expect an attack in the dark, so their whole army stands in its ranks all night."
+      - "Old Parmenion does advise Alexander to attack at night. He will not steal a victory, the king is said to have answered."
+  - t: "-331-10-01T07:30"
+    title: "Overslept"
+    view: { center: [43.437, 36.606], size_km: [14, 9.3] }
+    body:
+      - "The sun is up and Alexander is still asleep. Parmenion gives the first orders himself. At last they wake the king."
+      - "In Babylon a scholar who wrote down each night’s stars also noted this day, the 24th of the month Ulūlu. That is why we know the date."
+    facts: [["The date", "1 October 331 BCE, from the Babylonian diary"], ["Eleven nights before", "an eclipse of the moon"]]
+  - t: "-331-10-01T09:15"
+    title: "Longer than any line"
+    view: { center: [43.44, 36.603], size_km: [7.8, 5.2] }
+    body:
+      - "Bactrians, Scythians, Persians, Medes, Syrians, Babylonians, Armenians, Indians and Greek mercenaries stand opposite the Macedonians. Their line is so much longer that Alexander sets his flanks back at an angle and puts a second line behind the first."
+      - "We know Darius’ order of battle from a written plan which the Macedonians captured. So wrote Aristobulus, who was there."
+  - t: "-331-10-01T10:12"
+    title: "Off the good ground"
+    view: { center: [43.44, 36.593], size_km: [5.0, 3.4] }
+    body:
+      - "Alexander leads his army forward and to the right, further and further. Soon he will be off the levelled ground. Darius sends the horsemen of his left wing round him to stop it."
+      - "The first Greek squadron is driven back at once. Others follow. More and more riders are drawn into this fight, on both sides."
+  - t: "-331-10-01T10:35"
+    title: "Scythes"
+    view: { center: [43.44, 36.593], size_km: [5.0, 3.4] }
+    body:
+      - "Darius sends the chariots. Javelin men run at them, hit the horses and drag drivers down by the reins. Where a chariot gets through, the soldiers step aside and let it pass."
+      - "Arrian says that they did hardly any harm. Diodorus tells of terrible wounds."
+  - t: "-331-10-01T11:08"
+    title: "The gap"
+    view: { center: [43.44, 36.603], size_km: [7.8, 5.2] }
+    body:
+      - "So many Persian horsemen have ridden off to the flank that a hole opens in their front. Alexander turns his Companions into a wedge, takes the nearest infantry along, and rides at Darius."
+      - "The Macedonians thrust their spears at the faces of the king’s guard. After a short fight Darius turns and flees."
+    doubt: "The Greek authors say that Darius fled first. The Babylonian diary, written at the time, says that his troops deserted him and went to their cities."
+  - t: "-331-10-01T11:45"
+    title: "In the baggage"
+    view: { center: [43.433, 36.612], size_km: [5.6, 3.7] }
+    body:
+      - "The phalanx has torn apart too. Indian and Persian riders gallop through the gap, all the way to the baggage. The people there are drivers and servants, and most have no weapons. Captives join the riders."
+      - "Among the captives is the mother of Darius. The others call to her to come, and she does not move. Then the second line of the phalanx turns round and drives the riders out."
+  - t: "-331-10-01T12:20"
+    title: "Help for Parmenion"
+    view: { center: [43.44, 36.603], size_km: [7.8, 5.2] }
+    body:
+      - "Mazaeus has ridden round the Macedonian left, and Parmenion sends for help. There is so much dust that nobody can see how the battle stands. On this wing they do not know yet that their king is gone."
+      - "Alexander gives up the chase and turns back."
+  - t: "-331-10-01T12:55"
+    title: "The way out"
+    view: { center: [43.44, 36.603], size_km: [7.8, 5.2] }
+    body:
+      - "On his way he meets thousands of horsemen who want to go home, and he is in their way. Nobody throws javelins or manoeuvres any more. Each man tries to break through. Sixty Companions are killed, and Hephaestion is wounded."
+      - "Before he reaches Parmenion, the Thessalians have already won."
+  - t: "-331-10-01T14:30"
+    title: "Pursuit"
+    view: { center: [43.437, 36.606], size_km: [14, 9.3] }
+    body:
+      - "Alexander hunts Darius until dark, rests across the river until midnight, and rides on. The next day he is in Arbela, today’s Erbil, and finds the king’s chariot and treasure, but not the king."
+      - "Along the road the Macedonians kill those who cannot get away."
+  - t: "-331-10-01T18:00"
+    title: "King of Asia"
+    view: { center: [43.437, 36.606], size_km: [14, 9.3] }
+    body:
+      - "Nobody counted the dead of the losing side. They came from half of Asia, and most of them had no say in whether to come."
+      - "Darius escapes over the mountains to Media. Three weeks later Babylon opens its gates to Alexander. The Persian empire has lost its richest cities, and the king who still claims it has less than a year to live."
+    facts: [["Macedonian dead", "about 100 (Arrian), 500 (Diodorus), under 300 (Curtius)"], ["Persian dead", "300,000 (Arrian), 90,000 (Diodorus), 40,000 (Curtius)"], ["How far to trust them", "not at all, for the Persian side"]]
+notes:
+  - "The main source is Arrian (3.7-15), who wrote 450 years later but used Ptolemy and Aristobulus, two of Alexander’s officers. Diodorus (17.53-61) follows another tradition. All of them tell it from the Macedonian side."
+  - "The one report from the time itself is a clay tablet from Babylon, an astronomical diary. It gives the day, speaks of a panic in the Persian camp two weeks before, and says that the troops deserted the king."
+  - "A million foot soldiers could not have been fed there, or found room on this plain. The blocks of the Persian army are drawn without numbers."
+  - "The order of the units is Arrian’s. How long the lines were, which way they faced, where the camps stood and every hour are estimates. Arrian gives only daybreak and the pursuit until dark."
+  - "The battlefield is placed as by the Gaugamela Project of the Jagiellonian University in Kraków, which works with the University of Udine: on the plain west of Tell Gomel, with the Macedonians coming from the hills in the west. The mound has been excavated, but no trace of the battle itself is proof yet."
+sources:
+  - title: "Arrian, The Anabasis of Alexander, translated by E. J. Chinnock (Project Gutenberg): 3.7-16"
+    url: https://www.gutenberg.org/ebooks/46976
+  - title: "Diodorus Siculus, Library of History 17.53-61 (ToposText)"
+    url: https://topostext.org/work/134
+  - title: "R. J. van der Spek, ‘Darius III, Alexander the Great and Babylonian scholarship’, Achaemenid History 13 (2003)"
+    url: https://archive.org/details/DariusIiiAlexanderTheGreatAndBabylonianScholarship2003
+  - title: "Astronomical diary for 331/330 BCE, translated on Livius.org"
+    url: https://www.livius.org/sources/content/oriental-varia/a-contemporary-account-of-the-battle-of-gaugamela
+  - title: "The Gaugamela Project (Land of Nineveh Archaeological Project)"
+    url: https://www.terradininive.com/il-progetto-gaugamela/?lang=en
+  - title: "J. Lendering, ‘Gaugamela (331 BCE)’, Livius.org"
+    url: https://www.livius.org/articles/battle/gaugamela-331-bce/
+  - title: "Battle of Gaugamela (Wikipedia), for the modern estimates and the numbers of Curtius"
+    url: https://en.wikipedia.org/wiki/Battle_of_Gaugamela

@@ -2,7 +2,7 @@ id: jaga-invasion-of-kongo
 name: Jaga invasion of Kongo
 start: "1568"
 end: "1575"
-tier: C
+tier: B
 summary: "The invasion of the Kingdom of Kongo by warriors the Portuguese called “Jaga”, and the Portuguese expedition that restored King Álvaro I. In the traditional account, taken from the book that Kongo’s ambassador Duarte Lopes gave to Filippo Pigafetta in Rome (1591), the Jaga crossed into Kongo from the east in 1568, soon after Álvaro I came to the throne, routed his army and sacked the capital, Mbanza Kongo. The king and his court fled to an island in the Congo River, where, Pigafetta wrote, hunger and disease killed many and starving refugees sold one another as slaves to Portuguese traders from São Tomé for food. Álvaro appealed to King Sebastian of Portugal, who sent about 600 soldiers, most of them from São Tomé, under Francisco de Gouveia Sottomaior, the island’s governor. With them and Kongo’s own forces Álvaro took back his capital and drove the invaders out by the mid-1570s; the Jaga remained a power on the eastern frontier and later served Kongo’s rival kings as mercenaries. The price of the rescue was Portuguese influence: Álvaro let Paulo Dias de Novais found a colony at Luanda in 1575–1576, on land that Kongo claimed, and Portuguese priests gained a voice at court. Who the Jaga were is debated. Older writers linked them with the Imbangala of Angola, whom the Portuguese also called Jaga; Joseph Miller (1972) showed that the two were different groups, and many historians have identified the invaders with people from the Kwango valley later known as the Yaka. John Thornton (2022), using newly found documents, among them a petition by the Jesuit João Ribeiro Gaio, who served with the Portuguese relief army from 1571 to 1575, argues that the invasion had begun by 1567, under King Bernardo I, whom a contemporary testimony says the Jaga killed; that the invaders were a small, skilled army that came through the empire of Mwene Muji, near Lake Mai-Ndombe, and had “no domicile nor a king of their own”, rather than a migrating people; and that they were expelled around 1575."
 countries: [ao, cd]
 sides:
@@ -38,3 +38,133 @@ sources:
     url: https://journals.openedition.org/etudesafricaines/38894
   - title: Imbangala (Wikipedia)
     url: https://en.wikipedia.org/wiki/Imbangala
+  - title: Paulo Dias de Novais (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Paulo_Dias_de_Novais
+  - title: Mbanza Kongo (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Mbanza_Kongo
+steps:
+  - title: The fall of Mbanza Kongo
+    date: c. 1567–1570
+    when: "1568"
+    borders: "1568-06-01"
+    countries: [ao, cd]
+    body:
+      - "Kongo in the 1560s was a Christian kingdom that traded with Portugal and sold captives to the merchants of São Tomé. According to the documents John Thornton published in 2022, King Bernardo I was killed by the Jaga, probably in 1567. Álvaro I followed him in 1568. The Jaga came from the east, through the lands of Mwene Muji near Lake Mai-Ndombe, and beat the army of Mbata, the kingdom’s eastern province. Then they took and sacked the capital, Mbanza Kongo, which the Portuguese called São Salvador."
+      - "The king, his court and many townspeople fled to an island in the Congo River. Hunger and disease killed many of them there. Duarte Lopes later told of starving refugees who sold one another to traders from São Tomé for food. How many Jaga there were is uncertain. An Italian account of the time speaks of 3,000 and a petition of 1588 of 60,000. Thornton thinks they were few and skilled."
+    facts:
+      - [King Bernardo I killed, "Probably 1567"]
+      - [Álvaro I becomes king, "1568"]
+      - [Size of the Jaga army, "3,000 to 60,000 in the sources"]
+    markers:
+      - kind: battle
+        side: jg
+        name: Mbata (approximate)
+        date: c. 1568
+        text: The Jaga beat the army of Kongo’s eastern province. The place of the battle is not known.
+        lonlat: [15.6, -6.0]
+        lp: r
+      - kind: taken
+        side: jg
+        name: Mbanza Kongo (São Salvador)
+        date: c. 1568
+        text: The capital of Kongo, taken and sacked by the Jaga.
+        lonlat: [14.248, -6.268]
+        lp: b
+      - kind: event
+        side: kg
+        name: Island in the Congo River (approximate)
+        date: c. 1568–1571
+        text: The king and his court took refuge on an island whose position is not known. Many died of hunger and disease.
+        lonlat: [13.05, -5.87]
+        lp: t
+    arrows:
+      - side: jg
+        label: Jaga (route approximate)
+        phase: 1
+        via: [[18.1, -3.4], [17.2, -4.7], [16.3, -5.6], [15.7, -5.97]]
+      - side: jg
+        label: To the capital
+        phase: 2
+        via: [[15.5, -6.05], [14.9, -6.25], [14.35, -6.27]]
+      - side: kg
+        label: Flight of the king
+        phase: 3
+        via: [[14.15, -6.22], [13.7, -6.08], [13.15, -5.92]]
+    areas:
+      - style: occupied
+        side: jg
+        label: Country overrun by the Jaga (approximate)
+        polygon: [[13.6, -5.75], [14.5, -5.2], [15.6, -5.2], [16.4, -5.6], [16.3, -6.4], [15.4, -6.8], [14.3, -6.75], [13.7, -6.4]]
+  - title: The relief from São Tomé
+    date: c. 1571–1575
+    when: "1571"
+    borders: "1572-01-01"
+    countries: [ao, cd, pt]
+    body:
+      - "Álvaro asked King Sebastian of Portugal for help. Francisco de Gouveia Sottomaior, governor of São Tomé, brought about 600 men. Together with Kongo’s own soldiers they fought the Jaga for several years, since the war did not end with the return to Mbanza Kongo. Dominican friars witnessed fighting in Nsundi, the northern province, in the early 1570s, and many of Gouveia’s men died in these years. João Ribeiro Gaio served in the force from 1571 to 1575."
+      - "By about 1575 the invaders were driven out of the kingdom. Many Jaga who were taken prisoner were sold as slaves, some of them to São Tomé. Gouveia also had orders from Lisbon to make Álvaro a vassal of Portugal and to build a fort. Portuguese already living in Kongo, led by Francisco Barbuda, opposed the plan."
+    facts:
+      - [Portuguese force, "About 600 men"]
+      - [Service of João Ribeiro Gaio, "1571–1575"]
+      - [Jaga expelled, "c. 1575"]
+    markers:
+      - kind: event
+        side: pt
+        name: São Tomé
+        date: c. 1571
+        text: Gouveia gathered about 600 men on the island that he governed.
+        lonlat: [6.73, 0.34]
+        lp: r
+      - kind: taken
+        side: kg
+        name: Mbanza Kongo (São Salvador)
+        date: Early 1570s
+        text: Álvaro I returned to his capital with Gouveia’s soldiers and his own.
+        lonlat: [14.248, -6.268]
+        lp: b
+      - kind: battle
+        side: kg
+        name: Nsundi (approximate)
+        date: Early 1570s
+        text: Dominican friars witnessed fighting in Kongo’s northern province.
+        lonlat: [14.9, -5.1]
+        lp: r
+    arrows:
+      - side: pt
+        label: Gouveia
+        phase: 1
+        via: [[6.9, 0.1], [8.6, -2.6], [10.9, -5.2], [12.3, -6.07]]
+      - side: pt
+        label: Gouveia and Álvaro (route approximate)
+        phase: 2
+        via: [[12.5, -6.12], [13.4, -6.3], [14.13, -6.27]]
+      - side: jg
+        label: Jaga driven out
+        phase: 3
+        via: [[15.2, -6.0], [16.1, -5.85], [17.1, -5.6]]
+    areas:
+      - style: outline
+        side: kg
+        label: Kingdom of Kongo
+        atoms: [CD-BC, AO-ZAI, AO-UIG, AO-BGO, AO-LUA]
+outcome:
+  title: Kongo restored, with Portugal beside it
+  land: false                # the only land that changed hands, Luanda, went to Portuguese Angola in another story
+  countries: [ao, cd, pt]
+  body:
+    - "Álvaro I kept his throne and his kingdom, and he ruled until 1587. No treaty with the Jaga is known. The people taken for Jaga later in the reign lived on the eastern frontier, and by 1608, Thornton writes, they were obedient to Kongo and were becoming Christians. The cost to ordinary people cannot be counted. They had fled, starved or been sold on both sides of the war."
+    - "Portugal did not get the vassal that it wanted, but it did gain a base. Paulo Dias de Novais landed at Luanda in February 1575 and founded a colony there, on a coast that Kongo claimed. Álvaro sent troops to help him against Ndongo, and Ndongo beat them in 1580. The colony became Portuguese Angola, which went to war with Kongo itself in the next century."
+  facts:
+    - [Result, "The Jaga driven out; Álvaro I restored"]
+    - [Kongo lost, "No province to the Jaga; the coast at Luanda became a Portuguese colony from 1575"]
+    - [Portugal gained, "Influence at court and a foothold at Luanda"]
+    - [Losses, "Not known; heavy among the Portuguese and among the refugees"]
+    - [Treaties, "None known"]
+  markers:
+    - kind: event
+      side: pt
+      name: Luanda
+      date: 11 February 1575
+      text: Paulo Dias de Novais landed here with settlers and soldiers and began the colony of Angola.
+      lonlat: [13.234, -8.837]
+      lp: r

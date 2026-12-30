@@ -1,0 +1,216 @@
+id: cao-caos-conquest-of-the-north
+name: Cao Cao’s conquest of the north
+start: "202"
+end: 207-11
+tier: B
+summary: After his defeat at Guandu, Yuan Shao died in 202 and left four provinces north of the Yellow River to sons who hated each other. Cao Cao attacked the brothers, then drew back and let them fight. When the elder, Yuan Tan, asked him for help in 203, he marched on their capital Ye, dug a ditch around it, filled it from the Zhang River and starved the city into surrender in September 204. He killed Yuan Tan in 205 and took the last province in the west in 206. In 207 he crossed the mountains with a small force and beat the Wuhuan horsemen who sheltered the other two brothers. The governor of Liaodong sent him their heads.
+countries: [cn]
+sides:
+  - id: cao
+    name: Cao Cao
+    polities: [han-dynasty]
+    ink: navy
+    moves: Moves of Cao Cao
+    success: Success of Cao Cao
+  - id: yuan
+    name: The sons of Yuan Shao and the Wuhuan
+    polities: [han-dynasty]
+    ink: orange
+    moves: Moves of the Yuan
+    success: Success of the Yuan
+notes:
+  - The map shows the Han realm as one polity, for all the warlords claimed to serve the Han emperor.
+  - Months are those of the Chinese lunar calendar, which begin some weeks later than the Western ones; Western dates are given where the sources convert them.
+  - The road through the mountains in 207 is known by its stages, Lulong, Botan and Pinggang, but where White Wolf Mountain lay is not certain. The map follows the view that it was south-west of Liucheng, near today’s Chaoyang.
+sources:
+  - title: "Rafe de Crespigny, To Establish Peace: Being the Chronicle of Later Han for the Years 189 to 220 AD, from Sima Guang’s Zizhi tongjian (Australian National University, 1996)"
+    url: http://hdl.handle.net/1885/212581
+  - title: Battle of Ye (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Ye
+  - title: Battle of White Wolf Mountain (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_White_Wolf_Mountain
+steps:
+  - title: The quarrelling brothers
+    date: 202–203
+    when: 202-10
+    borders: 203-12
+    countries: [cn]
+    commanders: [cao-cao]
+    body:
+      - Yuan Shao had not said clearly which son should follow him. His officers chose the younger, Yuan Shang, and the eldest, Yuan Tan, called himself general at Liyang on the Yellow River. When Cao Cao crossed in the autumn of 202 the brothers stood together. He beat them at Liyang in the spring of 203, followed them to Ye and cut the ripe wheat around the city.
+      - His generals wanted to finish the war. His adviser Guo Jia said that the brothers would support each other under attack and fight each other if left alone. Cao Cao went south, and the brothers were soon at war. Yuan Tan, beaten and shut up in Pingyuan, sent to Cao Cao for help in the autumn. By winter Cao Cao was back at Liyang.
+    facts:
+      - [Yuan Shao dies, 28 June 202]
+      - [Battle of Liyang, spring 203]
+    markers:
+      - kind: battle
+        side: cao
+        name: Liyang
+        date: spring 203
+        text: Cao Cao beats both brothers.
+        lonlat: [114.5, 35.75]
+        lp: r
+      - kind: capital
+        side: yuan
+        name: Ye
+        date: "203"
+        text: Capital of the Yuan family.
+        lonlat: [114.4, 36.3]
+        lp: l
+      - kind: siege
+        side: yuan
+        name: Pingyuan
+        date: autumn 203
+        text: Yuan Shang besieges his brother Yuan Tan.
+        lonlat: [116.45, 37.15]
+        lp: t
+    arrows:
+      - side: cao
+        label: Cao Cao
+        via: [[114.1, 34.95], [114.45, 35.65], [114.42, 36.2]]
+      - side: yuan
+        label: Yuan Shang
+        via: [[114.55, 36.35], [115.5, 36.7], [116.35, 37.1]]
+  - title: The siege of Ye
+    date: spring – September 204
+    when: 204-03
+    borders: 204-09
+    countries: [cn]
+    commanders: [cao-cao]
+    body:
+      - To feed a long siege Cao Cao dammed the Qi River and led it into a canal towards Ye, so that grain could come by boat. In the spring of 204, while Yuan Shang was away fighting his brother again, he attacked the city. Mounds and tunnels failed. In the fifth month he had a shallow ditch dug around the walls, some 17 km long, and the defender Shen Pei laughed at it. In one night Cao Cao’s men dug it twenty feet deep and let in the Zhang River. By the eighth month more than half the people in the city had starved.
+      - Yuan Shang came back with 10,000 men and was beaten. His seals and banners were shown to the defenders, and his army scattered. On 13 September Shen Pei’s nephew opened a gate by night. Shen Pei fought in the streets, refused to submit and was executed. Cao Cao wept at Yuan Shao’s grave and made Ye his own seat.
+    facts:
+      - [Fall of Ye, 13 September 204]
+      - [Dead in the city, 'more than half the people, by hunger']
+    markers:
+      - kind: siege
+        side: cao
+        name: Ye
+        date: spring – 13 September 204
+        text: Cao Cao surrounds the city with a ditch fed by the Zhang River.
+        lonlat: [114.4, 36.3]
+        lp: l
+      - kind: event
+        side: cao
+        name: Qi canal
+        date: "204"
+        text: The river is dammed so that grain boats can reach the army.
+        lonlat: [114.25, 35.5]
+        lp: l
+      - kind: held
+        side: yuan
+        name: Pingyuan
+        date: "204"
+        text: Yuan Tan’s town.
+        lonlat: [116.45, 37.15]
+        lp: t
+    arrows:
+      - side: cao
+        label: Cao Cao
+        via: [[114.45, 35.6], [114.4, 35.95], [114.4, 36.22]]
+      - side: yuan
+        label: Yuan Shang
+        via: [[116.3, 37.05], [115.2, 36.85], [114.45, 36.5]]
+  - title: Nanpi and Bing province
+    date: 205–206
+    when: 205-01
+    borders: 206-05
+    countries: [cn]
+    commanders: [cao-cao]
+    body:
+      - Yuan Tan had used the siege to take his brother’s land for himself. Cao Cao broke with him and attacked him at Nanpi in the first month of 205. When the attack wavered he beat the drum himself, and Yuan Tan was killed as he fled. The far north went over too, and Yuan Shang and his brother Yuan Xi fled to the Wuhuan, herdsmen and horsemen beyond the frontier.
+      - In the west their cousin Gao Gan held Bing province and had submitted, then risen again. Early in 206 Cao Cao crossed the Taihang mountains in snow and besieged the Huguan pass, which surrendered in the third month. Gao Gan was caught and killed on his way south.
+    facts:
+      - [Battle of Nanpi, 'first month of 205, Yuan Tan killed']
+      - [Huguan, surrendered in the third month of 206]
+    markers:
+      - kind: battle
+        side: cao
+        name: Nanpi
+        date: early 205
+        text: Yuan Tan is beaten and killed.
+        lonlat: [116.7, 38.03]
+        lp: r
+      - kind: siege
+        side: cao
+        name: Huguan
+        date: spring 206
+        text: The mountain pass surrenders, and Bing province with it.
+        lonlat: [113.2, 36.12]
+        lp: l
+      - kind: capital
+        side: cao
+        name: Ye
+        date: from 204
+        text: Now Cao Cao’s seat.
+        lonlat: [114.4, 36.3]
+        lp: b
+    arrows:
+      - side: cao
+        label: Cao Cao, 205
+        phase: 1
+        via: [[114.4, 36.35], [115.6, 37.1], [116.6, 37.95]]
+      - side: cao
+        label: Cao Cao, 206
+        phase: 2
+        via: [[114.3, 36.3], [113.75, 36.05], [113.28, 36.12]]
+  - title: White Wolf Mountain
+    date: summer – autumn 207
+    when: 207-06
+    borders: 207-11
+    countries: [cn]
+    commanders: [cao-cao]
+    body:
+      - Cao Cao had two canals dug so that grain could follow him north, and in the summer of 207 he set out against the Wuhuan. Rain flooded the road along the coast. A local man, Tian Chou, knew an old way through the mountains that had been out of use for almost two hundred years. Cao Cao put up a sign saying that he would wait for autumn, left his baggage and led his men by the Lulong pass over more than 500 li (some 200 km) of trackless hills, filling in valleys as he went.
+      - In the eighth month he met the Wuhuan by surprise near White Wolf Mountain. He had few men in armour, but he saw from a height that the enemy was in disorder and sent Zhang Liao to charge. Their leader Tadun was killed, and the histories say that more than 200,000 people, Wuhuan and Chinese, surrendered. On the way home there was no water for days and the army killed horses to eat. Cao Cao then rewarded those who had advised against the march, for he had been lucky, he said, and their advice had been sound.
+    facts:
+      - [Battle of White Wolf Mountain, 'eighth month of 207, Tadun killed']
+      - [Surrendered, 'more than 200,000 people by the histories']
+    markers:
+      - kind: battle
+        side: cao
+        name: White Wolf Mountain
+        date: eighth month of 207
+        text: Zhang Liao’s charge breaks the Wuhuan. The site is not certain.
+        lonlat: [119.9, 41.2]
+        lp: l
+      - kind: taken
+        side: cao
+        name: Liucheng
+        date: autumn 207
+        text: Chief town of the Wuhuan.
+        lonlat: [120.35, 41.45]
+        lp: r
+      - kind: event
+        side: cao
+        name: Lulong pass
+        date: summer 207
+        text: Tian Chou shows the forgotten road through the hills.
+        lonlat: [118.35, 40.4]
+        lp: l
+      - kind: event
+        side: yuan
+        name: Liaodong
+        date: autumn 207
+        text: Gongsun Kang kills the two Yuan brothers and sends Cao Cao their heads.
+        lonlat: [123.18, 41.27]
+        lp: b
+    arrows:
+      - side: cao
+        label: Cao Cao
+        via: [[116.0, 39.0], [117.6, 39.9], [118.35, 40.4], [118.55, 40.95], [118.85, 41.4], [119.8, 41.22]]
+      - side: yuan
+        label: Flight of the Yuan brothers
+        via: [[120.4, 41.45], [121.6, 41.5], [123.05, 41.3]]
+outcome:
+  title: One lord in the north
+  body:
+    - Yuan Shang and Yuan Xi fled to Gongsun Kang in Liaodong with a few thousand riders. Cao Cao did not follow. If he attacked, he said, they would help each other, and if he left them alone Gongsun Kang would settle the matter for him. Soon the heads of the two brothers arrived.
+    - Cao Cao now ruled the whole Yellow River plain, the richest and most populous part of the empire. The Wuhuan who had surrendered were moved inside the frontier, and their horsemen became the best cavalry in his army. The next year he abolished the three great offices of state, made himself Imperial Chancellor and marched south against Liu Biao.
+  facts:
+    - [Result, Victory of Cao Cao]
+    - [Land, "Cao Cao gained the four provinces of the Yuan: Ji, Qing, You and Bing"]
+    - [Losses, unknown; more than half the people of Ye starved]
+    - [Treaties, None]
+    - [Afterwards, Cao Cao marched south to Jing province in 208]

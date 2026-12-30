@@ -2,7 +2,7 @@ id: yakima-war
 name: Yakima War
 start: "1855-09"
 end: "1858-09"
-tier: C
+tier: B
 summary: "A war of 1855–1858 in Washington and Oregon territories between the United States and the Yakama and other peoples of the Columbia Plateau, fought together with the Puget Sound War west of the Cascades. At the Walla Walla Council of May–June 1855, Governor Isaac Stevens of Washington Territory and Joel Palmer of Oregon pressed the Yakama, Nez Perce, Walla Walla, Cayuse and Umatilla to cede most of their land for reservations, and within weeks the ceded land was declared open while miners bound for a gold strike near Fort Colville crossed Yakama country. Some miners were killed, and in September 1855 Yakama men killed the Indian agent Andrew Bolon. The Yakama under Kamiakin defeated Major Granville Haller’s troops at Toppenish Creek on 6 October 1855, and Oregon volunteers seized the Walla Walla leader Peopeomoxmox during talks under a flag of truce and killed him in December. West of the mountains the Nisqually leader Leschi, who had refused the Medicine Creek treaty of 1854, led Nisqually, Puyallup, Muckleshoot and Klickitat fighters; after deaths among the settlers on the White River in October 1855 they attacked Seattle on 26 January 1856 and were driven off by the sloop-of-war USS Decatur, and Yakama and Klickitat fighters attacked the settlement at the Cascades of the Columbia in March. Leschi was later captured and hanged on 19 February 1858; a historical court in Washington exonerated him in 2004. The war flared again in 1858, when Spokane, Coeur d’Alene and Palouse fighters defeated Lieutenant Colonel Edward Steptoe at Pine Creek on 17 May. Colonel George Wright defeated them at Four Lakes and Spokane Plains on 1 and 5 September, had about 800 of their horses shot and hanged Qualchan and other men. Kamiakin went into exile in British territory, and the Senate ratified the 1855 treaties in 1859. Some peoples fought for the United States, among them the Snoqualmie under Patkanim and Nez Perce scouts with Wright."
 countries: [us]
 sides:
@@ -10,16 +10,22 @@ sides:
     name: Yakama, Walla Walla, Palouse and other Plateau peoples (Kamiakin, Peopeomoxmox); Spokane and Coeur d’Alene in 1858
     polities: [yakama]
     ink: brown
+    moves: Plateau peoples’ moves
+    success: Plateau peoples’ success
   - id: nis
     name: Nisqually, Puyallup, Muckleshoot and Klickitat (Leschi)
     polities: [nisqually]
     ink: teal
+    moves: Nisqually and allied moves
+    success: Nisqually and allied success
   - id: us
     name: United States (US Army, Washington and Oregon volunteers)
     polities: [united-states]
     ink: blue
+    moves: US moves
+    success: US success
 notes:
-  - The war in the Puget Sound region (1855–1856) is often told as a separate Puget Sound War; it is included here, as the brief for this site asks.
+  - The war in the Puget Sound region (1855–1856) is often told as a separate Puget Sound War; it is included here. Sources differ by a day on Toppenish Creek, 5 or 6 October 1855, and on the attack on Seattle, 25 or 26 January 1856.
 sources:
   - title: Yakima War (Wikipedia)
     url: https://en.wikipedia.org/wiki/Yakima_War
@@ -33,3 +39,175 @@ sources:
     url: https://en.wikipedia.org/wiki/Leschi_(Nisqually)
   - title: Walla Walla Council (Wikipedia)
     url: https://en.wikipedia.org/wiki/Walla_Walla_Council
+  - title: "Yakama War begins on October 5, 1855 (HistoryLink)"
+    url: https://www.historylink.org/File/5311
+  - title: "Native Americans attack Seattle on January 26, 1856 (HistoryLink)"
+    url: https://www.historylink.org/File/5208
+  - title: "Native Americans attack and kill 14 Americans at the Cascades of the Columbia on March 26, 1856 (HistoryLink)"
+    url: https://www.historylink.org/File/5190
+  - title: Battle of Walla Walla (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Walla_Walla
+  - title: Battle of Four Lakes (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Four_Lakes
+  - title: Battle of Pine Creek (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Pine_Creek
+steps:
+  - title: Toppenish Creek and Walla Walla
+    date: "October – December 1855"
+    when: "1855-10-05"
+    borders: "1855-10-05"
+    countries: [us]
+    body:
+      - "In June 1855 Governor Stevens had pressed the Plateau peoples to give up most of their land for reservations. The Senate had not yet approved the treaties when gold seekers crossed Yakama country. Some of them killed Yakama women and were killed in turn, and then the agent Andrew Bolon was killed. On 5 October Kamiakin’s men met Major Haller with 84 soldiers at Toppenish Creek and drove them back to The Dalles."
+      - "In November Major Rains came back with some 700 men. After a skirmish at Union Gap the Yakama withdrew, and the troops burned St Joseph’s Mission. In December Oregon volunteers marched on the Walla Walla after a raid on a trading post. Their leader Peopeomoxmox came out to talk and was held. On the first day of the four-day battle that followed, his guards killed him and three other hostages."
+    facts:
+      - [Toppenish Creek, "5 soldiers killed and 17 wounded; 2 Yakama killed"]
+      - [Battle of Walla Walla, "7–11 December 1855"]
+    markers:
+      - kind: treaty
+        name: Walla Walla
+        date: "June 1855"
+        text: "At the council here the Yakama, Nez Perce, Cayuse, Umatilla and Walla Walla signed away most of their land."
+        lonlat: [-118.335, 46.065]
+        lp: r
+      - kind: battle
+        side: yak
+        name: Toppenish Creek
+        date: "5 October 1855"
+        text: "Some 300 Yakama and allies by one account, many more by others, defeated Haller."
+        lonlat: [-120.55, 46.31]
+        lp: l
+      - kind: battle
+        side: us
+        name: Union Gap
+        date: "9–10 November 1855"
+        text: The Yakama held off Rains long enough for their families to cross the river.
+        lonlat: [-120.479, 46.525]
+        lp: t
+      - kind: battle
+        side: us
+        name: Battle of Walla Walla
+        date: "7–11 December 1855"
+        text: Peopeomoxmox was killed while a hostage. Volunteers found 39 dead Native fighters.
+        lonlat: [-118.72, 46.04]
+        lp: b
+    arrows:
+      - side: us
+        label: Haller
+        phase: 1
+        via: [[-121.15, 45.63], [-120.85, 45.85], [-120.6, 46.22]]
+      - side: us
+        label: Oregon volunteers
+        phase: 2
+        via: [[-121.1, 45.6], [-120.2, 45.75], [-119.3, 45.8], [-118.85, 45.97]]
+  - title: Puget Sound and the Cascades
+    date: "October 1855 – 1856"
+    when: "1856-01-26"
+    borders: "1856-01-26"
+    countries: [us]
+    body:
+      - "West of the mountains the treaty of Medicine Creek had taken the river land of the Nisqually. Fighting began in late October 1855, and eight or nine settlers were killed on the White River. The authorities moved about 4,000 people who had taken no part to Fox Island, where many died for want of food, water and shelter."
+      - "On 26 January 1856 fighters attacked Seattle for a day. Two settlers died, and the guns of the sloop Decatur kept the attackers in the woods. In March, volunteers beat Leschi’s men at Connell’s Prairie, and he crossed the mountains. On the 26th Yakama, Klickitat and Cascades men struck the portage at the Cascades of the Columbia and killed seventeen people. Troops relieved it, and nine Cascades men were hanged, though they had given themselves up."
+    facts:
+      - [Confined on Fox Island and elsewhere, "About 4,000 people"]
+      - [Killed at the Cascades, "14 settlers and 3 soldiers"]
+    markers:
+      - kind: battle
+        side: nis
+        name: White River
+        date: "28 October 1855"
+        text: Eight or nine settlers were killed. Three children escaped to Seattle.
+        lonlat: [-122.2, 47.28]
+        lp: r
+      - kind: held
+        side: us
+        name: Seattle
+        date: "26 January 1856"
+        text: "The settlers held the blockhouse, helped by the guns of the Decatur."
+        lonlat: [-122.33, 47.605]
+        lp: l
+      - kind: battle
+        side: yak
+        name: Cascades of the Columbia
+        date: "26 March 1856"
+        text: The portage was the only easy way through the mountains.
+        lonlat: [-121.9, 45.66]
+        lp: b
+      - kind: event
+        side: us
+        name: Fort Steilacoom
+        date: "19 February 1858"
+        text: Leschi was hanged near here for a death in the fighting. The army thought it no murder and would not hang him itself.
+        lonlat: [-122.565, 47.176]
+        lp: b
+    arrows:
+      - side: nis
+        label: Attack on Seattle
+        phase: 1
+        via: [[-121.95, 47.35], [-122.1, 47.52], [-122.29, 47.6]]
+      - side: yak
+        label: Yakama and Klickitat
+        phase: 2
+        via: [[-120.75, 46.3], [-121.25, 46], [-121.8, 45.72]]
+  - title: "Steptoe and Wright, 1858"
+    date: "May – September 1858"
+    when: "1858-09-01"
+    borders: "1858-09-01"
+    countries: [us]
+    body:
+      - "In May 1858 Colonel Steptoe rode north from Fort Walla Walla with about 160 men, short of ammunition. Coeur d’Alene, Spokane and Palouse fighters stopped him at Pine Creek on the 17th. After a day of fighting his men had about three rounds each, and they slipped away in rain and darkness."
+      - "Colonel Wright came with some 500 soldiers, 30 Nez Perce scouts and new rifles that shot farther than any gun the Plateau fighters had. He won at Four Lakes on 1 September and on the Spokane Plains on the 5th without losing a man. He then had 600 to 900 captured horses shot and burned stores of grain. At the councils that ended the campaign he hanged Qualchan, who had come in to talk, and other men."
+    facts:
+      - [Wright’s force, "About 500 soldiers, 200 drovers and 30 Nez Perce"]
+      - [Horses shot, "600 to 900, 9–10 September 1858"]
+    markers:
+      - kind: battle
+        side: yak
+        name: Pine Creek
+        date: "17 May 1858"
+        text: Steptoe’s column was surrounded and escaped by night.
+        lonlat: [-117.365, 47.229]
+        lp: r
+      - kind: battle
+        side: us
+        name: Four Lakes
+        date: "1 September 1858"
+        text: Wright’s long-range rifles decided the battle.
+        lonlat: [-117.61, 47.551]
+        lp: l
+      - kind: battle
+        side: us
+        name: Spokane Plains
+        date: "5 September 1858"
+        text: "A running fight of several hours, in which the prairie was set on fire."
+        lonlat: [-117.476, 47.678]
+        lp: t
+      - kind: event
+        side: us
+        name: Latah Creek
+        date: "23–25 September 1858"
+        text: "The Spokane made peace here, and Wright hanged Qualchan."
+        lonlat: [-117.23, 47.34]
+        lp: r
+    arrows:
+      - side: us
+        label: Steptoe
+        phase: 1
+        via: [[-118.3, 46.1], [-117.7, 46.45], [-117.4, 46.9], [-117.36, 47.18]]
+      - side: us
+        label: Wright
+        phase: 2
+        via: [[-118.4, 46.15], [-118.17, 46.58], [-117.95, 47.1], [-117.65, 47.5]]
+outcome:
+  title: The Plateau taken for settlement
+  borders: "1859-06-30"
+  countries: [us]
+  land: false  # the Native nations own no land on the map
+  body:
+    - "The United States won. The Senate ratified the treaties in 1859, and the Yakama kept about a tenth of their land as a reservation, with rights to fish and hunt in their old places. The Spokane and Coeur d’Alene signed agreements with Wright but no treaty for land. Kamiakin never accepted the reservation. He lived in British Columbia and later in his father’s Palouse country."
+    - "On Puget Sound the territory hanged Leschi for murder, though army officers held that he had been a lawful fighter in a war. In 2004 a Historical Court in Washington agreed with them. Its ruling cleared his name but had no legal force."
+  facts:
+    - [Result, "US victory"]
+    - [Yakama lost, "About 90 per cent of their land"]
+    - [Killed, "No reliable total"]
+    - [Treaties, "Treaties of 1854–1855, the Plateau ones ratified in 1859"]
