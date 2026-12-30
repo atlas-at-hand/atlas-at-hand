@@ -139,6 +139,10 @@ from atlas.importers import (
     osm_schwaben,
     osm_dolnoslaskie,
     osm_lorraine,
+    osm_sachsen,
+    osm_champagne_ardenne,
+    osm_northamptonshire,
+    osm_south_africa,
     overture,
     pergamon_map,
     paleogris,
@@ -203,6 +207,9 @@ from atlas.importers import (
     usgs_3dep_san_francisco,
     sf_buildings,
     osm_southern_russia,
+    osm_haiti,
+    osm_bulgaria,
+    osm_kosovo,
 )
 from atlas.paths import CONTENT_DIR
 
@@ -344,6 +351,9 @@ DOWNLOADS = {
     osm_schwaben.SOURCE_ID: osm_schwaben.DOWNLOADS,
     osm_dolnoslaskie.SOURCE_ID: osm_dolnoslaskie.DOWNLOADS,
     osm_lorraine.SOURCE_ID: osm_lorraine.DOWNLOADS,
+    osm_sachsen.SOURCE_ID: osm_sachsen.DOWNLOADS,
+    osm_champagne_ardenne.SOURCE_ID: osm_champagne_ardenne.DOWNLOADS,
+    osm_northamptonshire.SOURCE_ID: osm_northamptonshire.DOWNLOADS,
     **overture.DOWNLOADS,
     pergamon_map.SOURCE_ID: pergamon_map.DOWNLOADS,
     **microsoft_buildings.DOWNLOADS,
@@ -404,6 +414,10 @@ DOWNLOADS = {
     usgs_3dep_san_francisco.SOURCE_ID: usgs_3dep_san_francisco.DOWNLOADS,
     sf_buildings.SOURCE_ID: sf_buildings.DOWNLOADS,
     osm_southern_russia.SOURCE_ID: osm_southern_russia.DOWNLOADS,
+    osm_south_africa.SOURCE_ID: osm_south_africa.DOWNLOADS,
+    osm_haiti.SOURCE_ID: osm_haiti.DOWNLOADS,
+    osm_bulgaria.SOURCE_ID: osm_bulgaria.DOWNLOADS,
+    osm_kosovo.SOURCE_ID: osm_kosovo.DOWNLOADS,
 }
 
 # Sources this repository holds itself. Each function builds their files and returns the folder.

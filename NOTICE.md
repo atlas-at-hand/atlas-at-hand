@@ -706,8 +706,10 @@ release) are derived from OpenStreetMap, under the Open Database License, and
 so are these. The heights of the ground come from the same Copernicus
 WorldDEM-30 as at Constantinople, with the same terms, changed, and the years
 and heights of houses built after 1975 from GHS-BUILT-S and GHS-BUILT-H R2023A
-(European Commission, Joint Research Centre, CC BY 4.0), changed. The texts,
-landmarks and outlines in `content/copenhagen/` are the atlas's own.
+(European Commission, Joint Research Centre, CC BY 4.0), changed. The area of the
+fire of 1728 was traced from Joachim Hassing's map of that year (Wikimedia
+Commons, public domain) and changed: set on the ground and simplified. The texts,
+landmarks and other outlines in `content/copenhagen/` are the atlas's own.
 
 The houses, streets, waters, walls and trees of Toledo (`toledo/` in a release)
 are derived from OpenStreetMap, under the Open Database License, and so are
@@ -1679,3 +1681,25 @@ follow the plan of Augusta Treverorum by Haselburg-müller on Wikimedia Commons
 `content/trier/dated.yaml` come from the lists of cultural monuments of the
 German Wikipedia (CC BY-SA 4.0), and that file is under the same licence. The
 other texts, landmarks and outlines in `content/trier/` are the atlas's own.
+
+The houses, streets, streams, fields and trees of Olympia (`olympia/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap and Microsoft. Overture
+offers them under the Open Database License, and so are these. The places of the
+ancient buildings are those that OpenStreetMap's mappers drew. The years of many
+of today's houses come from GHS-BUILT-S R2023A (European Commission, Joint
+Research Centre, CC BY 4.0), changed, and the heights of the ground from the same
+Copernicus WorldDEM-30 as at Constantinople, with the same terms, changed. The
+texts, landmarks and outlines in `content/olympia/` are the atlas's own, under
+CC BY-SA 4.0.
+
+The houses, streets, waters and trees of Thessaloniki (`thessaloniki/` in a
+release) are derived from OpenStreetMap, under the Open Database License, and so
+are these. The heights of the ground come from the same Copernicus WorldDEM-30 as
+at Constantinople, with the same terms, and the years of many of today's houses
+from GHS-BUILT-S R2023A (European Commission, Joint Research Centre, CC BY 4.0),
+changed. In `content/thessaloniki/`, the streets and the shore before 1917 are
+traced from plans in the public domain, by Antonio Vitali (1871) and Adolf Struck
+(1905). The course of the walls and the harbour that are gone follows Struck and
+the studies of Georgios Velenis, whose plans are not copied. The texts, landmarks
+and outlines are the atlas's own, under CC BY-SA 4.0.

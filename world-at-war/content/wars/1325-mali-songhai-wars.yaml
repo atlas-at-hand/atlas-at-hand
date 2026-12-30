@@ -2,8 +2,8 @@ id: mali-songhai-wars
 name: Mali and Gao
 start: "1325"
 end: "1464"
-tier: C
-summary: "The long contest for Gao and the middle Niger between the Mali Empire and the Songhai kings of Gao. Malian armies probably conquered the kingdom of Gao in the late thirteenth century, between about 1275 and 1300; the Timbuktu chronicles date its submission to Mansa Musa’s pilgrimage of 1324–1325, when he built a mosque at Gao on his way home, and Ibn Battuta, who passed through Gao in 1353, still found it part of Mali. Malian rule was not continuous: the ruler of Gao paid tribute and broke away whenever Mali was in difficulty. Songhai tradition tells how two princes held at the Mali court, Ali Kolon and Sulayman Nar, slipped away, beat off the horsemen sent after them and made themselves independent at Gao, founding the Sonni dynasty; its date is uncertain, but Gao seems to have been free of Mali by the end of the fourteenth century, when Mali was weakened by succession quarrels. Mali held Timbuktu and the inland Niger delta for longer. A Mossi army sacked Timbuktu in the 1330s, but Malian governors returned and stayed until the Tuareg took the town in 1433. The last Sonni kings before Sonni Ali carried the war west: Sonni Madawu raided Niani, the Malian capital, and carried off twenty-four groups of the mansa’s servile people, and Sonni Sulayman Dama sacked Mema, the centre of Mali’s Soninke province. Sonni Ali’s conquests from 1464 made Gao the master of the Niger bend."
+tier: B
+summary: "The long contest between the Mali Empire and the kings of Gao for the middle Niger. Mali had conquered Gao by the time Mansa Musa came home from Mecca in 1325, and probably a generation earlier. In 1353 Ibn Battuta still found it a town of Mali. Its rulers broke away whenever Mali was weak. A legend tells of two princes, Ali Kolon and Selman Nar, who fled from the court of Mali and freed their country. By the end of the fourteenth century Gao was free. Its last kings before Sonni Ali raided Mali itself. From 1464 Sonni Ali made Gao the master of the middle Niger."
 countries: [ml, ne]
 sides:
   - id: mali
@@ -14,6 +14,8 @@ sides:
     name: Kingdom of Gao (the Sonni)
     polities: [songhai]
     ink: orange
+    moves: Moves of Gao
+    success: Success of Gao
 notes:
   - "Almost everything known comes from the two Timbuktu chronicles of the seventeenth century (the Tarikh al-Sudan and the Tarikh al-Fattash), from Ibn Battuta and Ibn Khaldun, and from Songhai tradition. The date of Mali’s conquest of Gao is disputed: Maurice Delafosse put it in 1324–1325, Charles Monteil and later historians earlier. The story of Ali Kolon’s escape is a legend whose date historians place anywhere from the thirteenth to the late fourteenth century."
 sources:
@@ -29,3 +31,81 @@ sources:
     url: https://www.sahistory.org.za/archive/general-history-africa-volume-iv-africa-twelfth-sixteenth-century
   - title: "al-Sa’di, Tarikh es-Soudan, French translation by O. Houdas, 1900 (Internet Archive)"
     url: https://archive.org/details/tarikhessoudanpa00sadauoft
+steps:
+  - title: Gao under Mali
+    date: 1325–1353
+    when: "1325"
+    borders: "1325"
+    countries: [ml]
+    body:
+      - "Gao was an old trading town on the Niger with kings of its own. In 1325 it obeyed Mali. Mansa Musa stopped there on his way home from Mecca and had a mosque built. Al-Sa’di says that Gao submitted then, while Musa was away. Most historians now think that Mali had taken it some decades before."
+      - "Vassal kings had to send their sons to serve at the court of Mali. Some went home after a time. Others served until they died. Ibn Battuta passed through in 1353 and called Gao one of the finest towns of the Black peoples."
+    facts:
+      - [Mansa Musa in Gao, "1325"]
+      - [Ibn Battuta in Gao, "1353"]
+    markers:
+      - kind: taken
+        side: mali
+        name: Gao
+        date: by 1325
+        text: The town obeyed Mali when Mansa Musa came home from Mecca. He had a mosque built here.
+        lonlat: [-0.044, 16.272]
+        lp: r
+      - kind: event
+        side: mali
+        name: Timbuktu
+        date: "1325"
+        text: Also under Mali from this time.
+        lonlat: [-3.008, 16.773]
+        lp: t
+  - title: The two princes, a legend
+    date: fourteenth century
+    when: "1390"
+    borders: "1390"
+    countries: [ml]
+    body:
+      - "Al-Sa’di tells it like this. Ali Kolon and his half-brother Selman Nar served at the court of Mali. Ali rode out on raids, as young nobles did, each time a little nearer to home, until he knew every road. He hid weapons and food along the way. Then the brothers fed their horses well and rode for Songhai. Horsemen came after them with orders to kill them. The brothers turned and fought them off, again and again, and reached Gao."
+      - "Ali took the title sonni and ruled in freedom. The story explains where the Sonni kings came from. When it happened, or whether it did, nobody knows. Mali lost its hold on Gao by the end of the fourteenth century, when its princes fought one another for the throne."
+    facts:
+      - [Gao free of Mali, "by the end of the fourteenth century"]
+    markers:
+      - kind: event
+        side: gao
+        name: Gao
+        date: fourteenth century
+        text: Here Ali Kolon became the first Sonni, in the legend.
+        lonlat: [-0.044, 16.272]
+        lp: r
+  - title: Gao strikes back
+    date: before 1464
+    when: "1460"
+    borders: "1460"
+    countries: [ml]
+    body:
+      - "In the fifteenth century the war went the other way. Sonni Madawu, the father of Sonni Ali, led a great raid on the capital of Mali and sacked it. He carried off twenty-four groups of people who belonged to the king of Mali. They had been bound to one master and were now bound to another."
+      - "The next king, Sulayman Dama, destroyed Mema, the old kingdom at the edge of the lakes. These two raids are known from the Tarikh al-Fattash. The number of twenty-four groups comes with the parts of the book that were changed in the nineteenth century, so it may not be old."
+    facts:
+      - [Raid on the capital of Mali, "mid-fifteenth century, undated"]
+      - [Mema destroyed, "shortly before 1464"]
+    markers:
+      - kind: taken
+        side: gao
+        name: Mema
+        date: shortly before 1464
+        text: Destroyed by Sonni Sulayman Dama (marker approximate).
+        lonlat: [-5.100, 15.300]
+        lp: l
+    arrows:
+      - side: gao
+        label: Sulayman Dama against Mema (approximate)
+        via: [[-0.300, 16.000], [-1.700, 15.700], [-3.400, 15.500], [-4.950, 15.320]]
+outcome:
+  title: The vassal outgrows its master
+  body:
+    - "Mali lost Gao, then Timbuktu to the Tuareg in about 1433, and Mema to the Songhai raid. It kept the upper Niger and the west for another century. No peace was made. The wars ran on into those of Sonni Ali, who took what was left to Mali in the lakes and the inland delta."
+    - "What these wars cost the people on the river, the chronicles do not say."
+  facts:
+    - [Result, "Gao independent by about 1400 and the stronger side by 1464"]
+    - [Mali lost, "Gao, Timbuktu (to the Tuareg) and Mema"]
+    - [Songhai won, "Its independence, and the way west"]
+    - [Killed, "Not recorded"]

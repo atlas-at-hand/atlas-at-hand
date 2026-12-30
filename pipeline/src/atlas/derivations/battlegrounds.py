@@ -120,6 +120,14 @@ class Shape(Strict):
         return self
 
 
+class Younger(Strict):
+    """A heap, a pit or a group of tall roofs that people made since, which the heights of today show."""
+
+    name: Text
+    # Its outline, with a little of the old ground around it.
+    polygon: Ring
+
+
 class Ground(Strict):
     id: Id
     # West, south, east and north.
@@ -134,6 +142,8 @@ class Ground(Strict):
     smooth_m: Annotated[float, Field(gt=0)] = SMOOTH
     # False where today's heights say nothing of that day, as in a city that has dug its hills away. The ground is then flat.
     relief: bool = True
+    # What is taken out of today's heights. The ground there then runs on from its rim.
+    levelled: list[Younger] = []
     areas: list[Shape] = []
     features: list[Shape]
     # What the panel tells of the ground: how it differs from today's and what is not known. The rest it lists by itself.
@@ -284,6 +294,25 @@ def heights(box: Box, data: Path) -> np.ndarray:
     return out[0].astype(float)
 
 
+def level(z: np.ndarray, box: Box, rings: list[Ring]) -> np.ndarray:
+    """The heights with the ground inside each ring drawn on from the heights along its rim."""
+    west, south, east, north = box
+    grid = rasterio.transform.from_bounds(west, south, east, north, z.shape[1], z.shape[0])
+    z = z.copy()
+    for ring in rings:
+        inside = rasterio.features.rasterize([shapely.Polygon(ring)], z.shape, transform=grid).astype(bool)
+        rim = ndimage.binary_dilation(inside, iterations=2) & ~inside
+        rows, columns = np.nonzero(inside)
+        if rows.size and rim.any():
+            where = np.argwhere(rim).astype(float)
+            # Each point takes the mean of the rim, the nearer the more.
+            for start in range(0, rows.size, 20_000):
+                part = slice(start, start + 20_000)
+                apart = np.hypot(rows[part, None] - where[:, 0], columns[part, None] - where[:, 1])
+                z[rows[part], columns[part]] = np.average(np.broadcast_to(z[rim], apart.shape), axis=1, weights=apart**-2.0)
+    return z
+
+
 def shaded(z: np.ndarray, step: float, water: np.ndarray) -> np.ndarray:
     """Light from the north-west over the heights, as black and white with their strength. Low ground is raised so that it can be seen."""
     down, right = np.gradient(z, step)
@@ -335,7 +364,7 @@ def relief(one: Ground, water: BaseGeometry, data: Path) -> tuple[dict, bytes]:
         picture = io.BytesIO()
         Image.new("RGBA", (1, 1)).save(picture, "WEBP")
         return {"bbox": one.box, "interval": 1, "resolution_m": 1, "source": "none", "contours": []}, picture.getvalue()
-    z = heights(one.box, data)
+    z = level(heights(one.box, data), one.box, [y.polygon for y in one.levelled])
     step = (north - south) * 110_540 / z.shape[0]
     z = ndimage.gaussian_filter(z, one.smooth_m / step, mode="nearest")
     wet = np.zeros(z.shape, bool) if water.is_empty else rasterio.features.rasterize(
@@ -365,6 +394,7 @@ def about(one: Ground) -> list[str]:
     return [
         *one.notes,
         *([f"The heights are today's, smoothed ({RELIEF})."] if one.relief else []),
+        *([f"Taken out of the heights, since people made them later: {', '.join(y.name for y in one.levelled)}."] if one.levelled else []),
         *([f"Estimated: {names(guessed)}."] if guessed else []),
         *([f"Drawn as today's OpenStreetMap has it: {names(now)}."] if now else []),
     ]
