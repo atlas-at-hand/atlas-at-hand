@@ -651,7 +651,7 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 ### openstreetmap-andalucia-2026
 
-- Andalusia from Geofabrik, as it was on 1 January 2026, 165 MB, for Córdoba. The Great Mosque is the relation of the Mezquita-Catedral, and the excavated part of Madinat al-Zahra is a relation of 11 ha, much less than the walled city of 112 ha.
+- Andalusia from Geofabrik, as it was on 1 January 2026, 165 MB, for Córdoba, Granada and Seville. The Great Mosque is the relation of the Mezquita-Catedral, and the excavated part of Madinat al-Zahra is a relation of 11 ha, much less than the walled city of 112 ha.
 
 ### catastro-buildings-cordoba-2026
 
@@ -827,3 +827,12 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - The map service has the outlines but no dates. The web interface filters on one term of its list of dates at a time, 50 buildings to a page, and a wider term also returns the buildings of the narrower ones below it.
 - A date can be that of a front, of a core behind it or of a rebuilding. Many outlines are whole blocks or streets, which say nothing of one house.
+
+### overture-seville-2026
+
+- In Spain, Overture has the buildings of the Instituto Geográfico Nacional (CC BY 4.0) wherever OpenStreetMap has none: 181,223 of the 230,566 around Seville, 172,400 of them with a number of floors. It gives no years.
+- The Spanish cadastre has the years, but in December 2026 its Atom download could not be reached. Its web feature service (`ovc.catastro.meh.es/INSPIRE/wfsBU.aspx`) refuses boxes above 4 square kilometres and answers 403 once an address has used up its requests for the hour, which was still so an hour later.
+
+### ign-mdt05-seville
+
+- Read like Madrid's, as 16 squares of 7 km. The open pit of the mine Cobre Las Cruces, north-west of the city, has 6,489 cells without a height, so `filled` in `derivations/seville/__init__.py` fills the pit from its rim, as the land lay before the mine.

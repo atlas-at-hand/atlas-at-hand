@@ -110,7 +110,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "treasury", "peripteros", "votive", "exvoto", "stadion", "castalia", "grotto",
          "tyrian",
          "duomo", "castello", "galleria", "velasca", "sansiro", "bosco", "lorenzo", "lombarda", "broletto", "pirellone", "caselli", "colonne",
-         "lanterna", "sanlorenzo", "ligure", "soprana", "bigo", "bolla", "matitone", "morandi", "scafo", "flyover", "gantries", "ferraris"}
+         "lanterna", "sanlorenzo", "ligure", "soprana", "bigo", "bolla", "matitone", "morandi", "scafo", "flyover", "gantries", "ferraris",
+         "giralda", "torreoro", "hispalense", "hemiciclo", "setas"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -154,7 +155,8 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "treasury", "peripteros", "stadion",
          "tyrian",
          "castello", "galleria", "sansiro", "lorenzo",
-         "sanlorenzo", "ligure", "ferraris"}
+         "sanlorenzo", "ligure", "ferraris",
+         "hispalense", "hemiciclo"}
 # The sizes of buildings that have a drawing of their own, with room for their porches.
 OWN = {"erechtheion": (21, 25), "propylaia": (48, 38)}
 # Streets and squares around them, in metres.
@@ -273,8 +275,13 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         a, r = np.radians(turn), shape["curve"]
         return shapely.union_all([place.rectangle(x, y, shape["width"], shape["depth"], turn),
                                   place.rectangle(x + np.sin(a) * (shape["depth"] / 2 + r * 0.25), y + np.cos(a) * (shape["depth"] / 2 + r * 0.25), 2 * r, r * 0.5, turn)])
-    if kind in ("tholos", "rotunda", "playhouse", "tent", "mast", "minar", "petals", "spindle", "dovecote", "menar", "torreon", "windmill", "observatory", "kalon", "manar", "khuhi", "dhamek", "lat", "henge", "post", "bottle", "daga", "stonecone", "shaftgraves", "rundbau", "kouloura", "lobed", "icehouse", "hafezieh"):
+    if kind in ("tholos", "rotunda", "playhouse", "tent", "mast", "minar", "petals", "spindle", "dovecote", "menar", "torreon", "windmill", "observatory", "kalon", "manar", "khuhi", "dhamek", "lat", "henge", "post", "bottle", "daga", "stonecone", "shaftgraves", "rundbau", "kouloura", "lobed", "icehouse", "hafezieh", "torreoro"):
         return shapely.Point(x, y).buffer(shape["diameter"] / 2 + shape.get("aisle", 0))
+    if kind == "hemiciclo":
+        # Half an oval behind its open side, with the two towers at the ends (web/src/city/seville.ts).
+        half = [(shape["width"] / 2 * np.cos(t), -shape["reach"] * np.sin(t)) for t in np.linspace(0, np.pi, 33)]
+        a = np.radians(turn)
+        return shapely.Polygon([(x + u * np.cos(a) + v * np.sin(a), y - u * np.sin(a) + v * np.cos(a)) for u, v in half]).buffer(shape["depth"] / 2)
     if kind == "drum":
         return place.rectangle(x, y, shape["base"], shape["base"], turn) if shape.get("base") else shapely.Point(x, y).buffer(shape["diameter"] / 2 + 4)
     if kind == "theatre":
@@ -312,7 +319,7 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
     if kind in ("circus", "colonnade"):
         return place.rectangle(x, y, shape["width"], shape["length"], turn)
     if kind in ("pyramid", "tower", "lattice", "clock", "pinnacled", "cased", "kremlin", "belfry", "gojunoto", "campanario",
-                "campanile", "giotto", "chaukhandi", "storeyed", "mangia", "bentpyramid", "heap", "ratsturm", "lanterna"):
+                "campanile", "giotto", "chaukhandi", "storeyed", "mangia", "bentpyramid", "heap", "ratsturm", "lanterna", "giralda"):
         # A gate of two towers stands across the way.
         return place.rectangle(x, y, shape["side"] + shape.get("pair", 0), shape["side"], turn)
     if kind == "horns":

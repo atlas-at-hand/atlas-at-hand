@@ -135,6 +135,7 @@ from atlas.importers import (
     ign_mdt_toledo,
     catastro_granada,
     ign_mdt_granada,
+    ign_mdt_seville,
     osm_mali,
     osm_ireland,
     niah,
@@ -292,6 +293,7 @@ DOWNLOADS = {
     ign_mdt_toledo.SOURCE_ID: ign_mdt_toledo.DOWNLOADS,
     catastro_granada.SOURCE_ID: catastro_granada.DOWNLOADS,
     ign_mdt_granada.SOURCE_ID: ign_mdt_granada.DOWNLOADS,
+    ign_mdt_seville.SOURCE_ID: ign_mdt_seville.DOWNLOADS,
     osm_mali.SOURCE_ID: osm_mali.DOWNLOADS,
     osm_ireland.SOURCE_ID: osm_ireland.DOWNLOADS,
     niah.SOURCE_ID: niah.DOWNLOADS,
@@ -328,6 +330,6 @@ IN_REPOSITORY = {
 
 # Files fetched at the same time, where not the default.
 WORKERS = {bag3d.SOURCE_ID: 8, apur_buildings.SOURCE_ID: 2, ign_mdt.SOURCE_ID: 4, ign_mdt_cordoba.SOURCE_ID: 4,
-           gugik_nmt.SOURCE_ID: 24, ign_mdt_toledo.SOURCE_ID: 4, ign_mdt_granada.SOURCE_ID: 4,
+           gugik_nmt.SOURCE_ID: 24, ign_mdt_toledo.SOURCE_ID: 4, ign_mdt_granada.SOURCE_ID: 4, ign_mdt_seville.SOURCE_ID: 4,
            gugik_nmt_warsaw.SOURCE_ID: 24, nyc_buildings.SOURCE_ID: 4,
            dc_historic_buildings.SOURCE_ID: 4, miami_dade_buildings.SOURCE_ID: 4, noaa_shorelines_miami.SOURCE_ID: 2}

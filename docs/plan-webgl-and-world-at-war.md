@@ -1579,6 +1579,17 @@ Genoa in Liguria, from the bare hill of 800 BCE to today in 32 stages: the walle
 - **Speed** on this MacBook while the map turns over the town, in a large sharp window, with other work running beside it: 22 frames a second in 1700 (43 ms and 5.5 million triangles) and 24 today (39 ms, 5.2 million). It has not been measured on a real phone.
 - **Size:** 10 MB on disk for all dates. Deriving takes 3 to 5 minutes.
 
+## The city of Seville (2026-12-30)
+
+Spal, Roman Hispalis, Islamic Ishbiliya and the harbour of the Indies on the Guadalquivir, from the Copper Age settlement of Valencina in 2700 BCE to today in 31 stages: the Phoenician traders, Scipio's Italica and Hadrian's new town, the oil for Rome, Isidore, the Viking raid of 844, the Abbadid kings, the long wall, the Almohad capital with its bridge of boats and great mosque, the Golden Tower, the conquest of 1248, the Mudéjar palace, the attack on the Jewish quarter in 1391, the Inquisition in Triana, the cathedral, Magellan, the House of Trade, the plague of 1649, the move to Cádiz, the tobacco factory, the iron bridge, the end of the walls, the exhibition of 1929, the Civil War, the new river, the estates, the Expo of 1992 and today.
+
+- **What is known:** 184 landmarks, most of them on their outlines in OpenStreetMap. Five new shapes draw the Giralda in its three ages, the Golden Tower, the cathedral, the Plaza de España and the Metropol Parasol. Today's buildings are OpenStreetMap's, and where it has none IGN's with their floors, through Overture Maps. The ground is IGN's MDT05 at 5 metres. The river has the course of each age: before 1100 after the maps of Borja Barrera and others (2018), then after Spain's map 1:50,000 and the aerial photographs of 1956 and 1973 to 1986.
+- **What is estimated:** the river before the 18th century, to about 200 metres and its years to a century; the wall, forum, stores and church of Hispalis; the plans of the Al-Mubarak palace, the Buhaira and the House of Trade; the line of the wall between its remains and gates; how full each quarter was in each age, the villages and farms, the gardens, orchards and olive groves; the ships; the years of today's houses, since the Spanish cadastre's services gave no answers; and every house before the 20th century.
+- **Known flaws:** the ground is today's in every year, so the beds dug since 1926 are low ground before they hold water. The brooks Tagarete and Tamarguillo are lines on the ground, too narrow for the map's water. The dam of 1951 is drawn as a plug of land at Chapina.
+- **Shared code:** the five kinds of landmark stand at the end of their lists. Córdoba's code that joins IGN's squares now also gives them to Seville (`stitched`), and Córdoba and Granada read the same heights as before.
+- **Speed** @SPEED@
+- **Size:** @SIZE@
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).
