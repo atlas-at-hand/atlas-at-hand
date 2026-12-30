@@ -25,7 +25,7 @@ coasts:                                 # in order of time
     moved: [[30.28, 0], [30.37, 1.5]]   # kilometres out to sea from today's, at some longitudes, or latitudes beside an eastern or western sea
 
 waters:                                 # lakes, lagoons and bays
-  - name: Lake Mareotis                 # with `open: true` for a bay without a beach before it
+  - name: Lake Mareotis                 # with `open: true` for a bay without a beach before it, and `traced: true` for outlines traced from a map, which then get no made-up bends
     shapes:
       - {year: 1200 BCE, area: none}
       - {year: 600 BCE, area: [[29.51, 30.90], ...]}

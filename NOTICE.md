@@ -152,7 +152,9 @@ BY-SA 4.0, and each names its sources.
 
 The shores and river arms through time (`shores/`) are the project's own, CC BY-SA
 4.0, measured by hand off the published maps that `content/shores/` names, for
-the Nile delta mostly those of Stanley and Warne (1998). Today's coast, lakes and
+the Nile delta mostly those of Stanley and Warne (1998), and for the Po delta those
+of Cibin and Stefani (2009) and the animation of Vanio Preti (Wikimedia Commons,
+CC BY-SA 3.0). Today's coast, lakes and
 rivers in them are from © OpenStreetMap contributors and stay under the ODbL 1.0
 (https://opendatacommons.org/licenses/odbl/1-0/).
 
