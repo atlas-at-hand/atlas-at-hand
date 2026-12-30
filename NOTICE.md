@@ -157,6 +157,10 @@ traced by script from the maps of Cibin and Stefani (2009) in the notes to sheet
 187 Codigoro of the Geological Map of Italy, © ISPRA, whose site publishes under
 CC BY 4.0, and from Vanio Preti's animation of the delta (Wikimedia Commons, CC
 BY-SA 3.0), and are changed from both. Those of the Rhine delta
+the Nile delta mostly those of Stanley and Warne (1998). Those of the Danube delta
+are drawn through the dated places that Vespremeanu-Stroe and others (2017) list,
+and after points read by eye off a map of 1867 and a chart of 1919, both in the
+public domain. No line of them is traced from a map. Those of the Rhine delta
 are adapted from the palaeogeographic maps of the Atlas of the Holocene
 Netherlands, version 2.1, by P. Vos, M. van der Meulen, H. Weerts and J.
 Bazelmans, © Rijksdienst voor het Cultureel Erfgoed, TNO and Deltares, CC BY 4.0
