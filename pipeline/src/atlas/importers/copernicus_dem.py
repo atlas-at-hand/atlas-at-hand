@@ -171,6 +171,9 @@ TILES = ("N40_00_E028", "N40_00_E029", "N41_00_E028", "N41_00_E029",  # Istanbul
          "N46_00_E000",  # Tours
          "N38_00_E042", "N39_00_E042",  # Manzikert
          "N38_00_W004",  # Las Navas de Tolosa
+         "N48_00_E010",  # Blenheim
+         "N51_00_E016",  # Leuthen
+         "N42_00_W074", "N43_00_W074",  # Saratoga
          "S29_00_E030",  # Isandlwana and Rorke's Drift
          "N14_00_E039")  # Adwa, east of 39 degrees
 _NAMES = [f"Copernicus_DSM_COG_10_{t}_00_DEM" for t in TILES]
