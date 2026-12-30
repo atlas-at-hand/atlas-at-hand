@@ -53,12 +53,19 @@ sources:
     url: https://www.musee-conde.fr/fr/notice/pe-354-les-actions-du-grand-conde-rocroi-1643-75a16b46-3253-4289-8cb5-069ba7a4d422
   - title: "Royalist and Cromwellian armies in Flanders, 1657–1662 (Royal Historical Society)"
     url: https://www.cambridge.org/core/journals/transactions-of-the-royal-historical-society/article/abs/royalist-and-cromwellian-armies-in-flanders-16571662/E8A17082C807048828A54AF363C9BF65
+  - title: "Eveline Godley, The Great Condé (John Murray, 1915), Internet Archive"
+    url: https://archive.org/details/greatcondlifeo00godluoft
+  - title: "Alphonse Feillet, La misère au temps de la Fronde et saint Vincent de Paul (1886), Internet Archive"
+    url: https://archive.org/details/lamisreautemps00feil
+  - title: "Battle of Valenciennes (1656) (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Battle_of_Valenciennes_(1656)
 steps:
   - title: Rocroi
     date: 1639–1643
     when: "1643-05-19"
     borders: "1643-05-19"
     countries: [fr, be, es]
+    commanders: [conde]
     body:
       - After the Spanish invasion of Picardy in 1636 was thrown back, the war slowly turned France’s way. The French took Hesdin in 1639 and Arras, the capital of Artois, after a long siege in 1640. That year Catalonia and Portugal rose against Philip IV’s government; the Catalans put themselves under Louis XIII, and French troops helped them, taking Perpignan in 1642 and with it Roussillon. Cardinal Richelieu died in December 1642 and Louis XIII on 14 May 1643, leaving a four-year-old king, Louis XIV, under the regency of his mother, Anne of Austria, and Cardinal Mazarin.
       - Spain’s commander in the Netherlands, Francisco de Melo, hoped to exploit the change of reign. In May 1643 he invaded through the Ardennes and besieged the small fortress of Rocroi. The 21-year-old Duke of Enghien marched to relieve it and attacked on 19 May. His cavalry routed the Spanish horse on one wing and then fell on the Spanish infantry, the famous tercios, which beat off several attacks before they were broken; Spanish losses in dead and prisoners were very heavy. Rocroi ended the tercios’ reputation for invincibility, and Enghien went on to take Thionville in August.
@@ -121,7 +128,7 @@ steps:
     when: "1648-08-20"
     borders: "1652-10-21"
     countries: [fr, be, nl, de, es]
-    commanders: [turenne]
+    commanders: [turenne, conde]
     body:
       - France pushed into Flanders and took Dunkirk in October 1646, with the Dutch fleet blockading the port. But in January 1648 the Dutch made a separate peace with Spain at Münster, and the Peace of Westphalia that October ended France’s war with the Emperor, not with Spain. On 20 August 1648 Condé, as Enghien now was, beat Archduke Leopold Wilhelm’s army at Lens, the last great battle of the Thirty Years’ War. Days later Paris rose against Mazarin and his war taxes, and barricades went up in the streets. It was the start of the Fronde, a series of revolts that lasted until 1653.
       - The Paris Parlement’s revolt was settled in 1649, but the great nobles took up the fight. Condé, arrested in 1650 and freed in 1651, rebelled and allied with Spain. On 2 July 1652 Turenne, now loyal to the crown, nearly destroyed Condé’s army against the walls of Paris, until the king’s cousin, the Grande Mademoiselle, had the gates opened and the guns of the Bastille fired on the royal troops. Spain used France’s disorder to retake Dunkirk and Gravelines in 1652, and Barcelona surrendered to Philip IV that October, ending the Catalan revolt. Louis XIV returned to Paris the same month, and Condé went over to Spain.
@@ -168,12 +175,80 @@ steps:
         label: Leopold Wilhelm
         phase: 1
         via: [[3.06, 50.63], [2.9, 50.5], [2.85, 50.43]]
+  - title: Condé in Spanish service
+    date: October 1652 – May 1657
+    when: "1653-10"
+    borders: "1653-10"
+    countries: [fr, be, es]
+    commanders: [conde]
+    body:
+      - Condé left Paris in October 1652 with what remained of his army and went over to Spain, which made him a commander of its troops in the Netherlands. That autumn he took a string of towns in Champagne, most of which Turenne won back. In the autumn of 1653 he took Rocroi, where he had beaten the Spaniards ten years before, and lay sick with fever while it fell. A court in Paris condemned him to death in his absence. The Spanish generals did not trust him and seldom followed his advice, and he and his officers were short of money all the time.
+      - The money came from the villages. Condé’s governor at Rocroi had forms printed that told the people of a place to send someone to agree on what they would pay, “on pain of being raided”. The name of the place and the date were filled in by hand. Fabert, the king’s governor of Sedan, wrote in November 1653 that Condé’s men had made more than 220 villages around Charleville, Mézières, Sedan and Mouzon pay within little more than a month. The king’s own armies and the Lorrainers robbed the same country, and farmers stopped sowing. In Picardy people said that they had only their eyes left, to weep with. At Rethel priests sent by Vincent de Paul nursed sick soldiers in the market halls and fed peasants who came in barefoot.
+    facts:
+      - [In Spanish service, "October 1652 – January 1660"]
+      - [Villages that paid Condé’s men, "160 near Charleville and Mézières and 66 near Sedan and Mouzon, by Fabert’s letter of 9 November 1653"]
+      - [People in Sainte-Menehould, "Down to 53 at one point, wrote the Gazette"]
+    markers:
+      - kind: taken
+        side: con
+        name: Rethel
+        date: 30 October 1652
+        text: Condé’s governor here sold passes at 13 livres a month to people who wanted to travel or work in safety.
+        lonlat: [4.365, 49.51]
+        lp: l
+      - kind: taken
+        side: con
+        name: Sainte-Menehould
+        date: November 1652
+        text: Condé took the town after a siege. The king’s army won it back a year later.
+        lonlat: [4.9, 49.09]
+        lp: b
+      - kind: siege
+        side: con
+        name: Rocroi
+        date: September 1653
+        text: The town fell after a siege of three weeks. Condé held it until the peace of 1659.
+        lonlat: [4.525, 49.926]
+        lp: t
+      - kind: held
+        side: con
+        name: Stenay
+        date: Until August 1654
+        text: Condé’s own fortress on the Meuse. The young Louis XIV watched his army besiege it.
+        lonlat: [5.187, 49.491]
+        lp: r
+      - kind: battle
+        side: con
+        name: Cambrai
+        date: Late May 1657
+        text: Turenne had just closed in on the city. Condé rode through his lines before dawn with 4,000 to 5,000 horsemen, and Turenne gave up the siege. The parish priest who guided them had lost his way in the dark.
+        lonlat: [3.235, 50.176]
+        lp: l
+      - kind: event
+        side: es
+        name: Montdidier
+        date: Summer 1653
+        text: Condé’s steward asked the town for 100 hogsheads of wine and 50,000 rations of bread, and was shown the empty cellars and lofts. It paid a part. The Spaniards then plundered and burned some 60 villages and small towns around it.
+        lonlat: [2.57, 49.647]
+        lp: l
+    arrows:
+      - side: con
+        label: Condé, 1652
+        phase: 1
+        via: [[2.45, 48.95], [3.1, 49.25], [3.9, 49.45], [4.33, 49.5]]
+      - side: con
+        phase: 2
+        via: [[4.42, 49.48], [4.7, 49.3], [4.88, 49.12]]
+      - side: con
+        label: To Rocroi, 1653
+        phase: 3
+        via: [[2.7, 49.75], [3.3, 49.95], [3.95, 49.98], [4.47, 49.94]]
   - title: The Dunes and the Peace of the Pyrenees
     date: 1654–1659
     when: "1654-08-25"
     borders: "1659-11-07"
     countries: [fr, be, es, gb]
-    commanders: [turenne]
+    commanders: [turenne, conde]
     side_names:
       con: Success for Condé
     move_names:
