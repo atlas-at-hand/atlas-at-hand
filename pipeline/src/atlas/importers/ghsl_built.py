@@ -15,7 +15,7 @@ TILES = ("R5_C21",  # Istanbul, Athens, Knossos, Ephesus, Corinth and Pergamon
          "R5_C22", "R5_C23",  # Baghdad and Damascus
          "R3_C21",  # Moscow and St Petersburg
          "R6_C26",  # Delhi, Kathmandu, Agra and Varanasi
-         "R7_C9",  # Mexico City
+         "R7_C9",  # Mexico City and El Tajín
          "R5_C31",  # Tokyo and Kyoto
          "R4_C20",  # Vienna, Prague, Budapest, Kraków and Venice
          "R6_C23",  # Isfahan and Babylon

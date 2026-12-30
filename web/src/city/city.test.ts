@@ -523,6 +523,19 @@ describe('shapes', () => {
     }
   });
 
+  it('builds the pyramids, halls and courts of El Tajín as high as they were', () => {
+    const niches: Shape = { kind: 'tajin', form: 'pyramid', width: 35.5, depth: 35.5, height: 15, tiers: 6, summit: [7.8, 7.8], niches: 1.57, stair: 7.4, blocks: 5, temple: [7, 7, 3.6], kept: true };
+    expect(highest(niches)).toBeGreaterThan(18);
+    expect(highest(niches)).toBeLessThan(20);
+    // Its temple is gone, and so are the walls of the halls of Tajín Chico.
+    expect(highest(niches, 'ruin')).toBeLessThan(highest(niches) - 1);
+    const hall: Shape = { kind: 'tajin', form: 'pyramid', width: 29, depth: 23.4, height: 4.5, tiers: 3, summit: [23, 17], niches: 1.9, stair: 15, hall: [21, 13, 4.4], piers: 5, colour: 'fret' };
+    expect(highest(hall)).toBeGreaterThan(8.5);
+    expect(highest(hall, 'ruin')).toBeLessThan(highest(hall));
+    expect(highest({ kind: 'tajin', form: 'court', width: 18, depth: 60, height: 2.2, alley: 10.5, panels: 6 })).toBeCloseTo(2.2, 0);
+    expect(highest({ kind: 'tajin', form: 'volador', width: 16, depth: 16, height: 30 })).toBeGreaterThan(30);
+  });
+
   it('builds Chichen Itza as high as it was, and leaves bare stone and mounds after it', () => {
     const castillo: Shape = { kind: 'kukulkan', width: 55.3, height: 24, tiers: 9, top: 0.36, temple: 6, stair: 9 };
     expect(highest(castillo)).toBeCloseTo(30.9, 0);

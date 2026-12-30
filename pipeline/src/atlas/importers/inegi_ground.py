@@ -1,4 +1,4 @@
-"""The bare ground of Mexico City, every 5 metres (INEGI's terrain models of the 1:10,000 charts).
+"""The bare ground of Mexico City and of El Tajín, every 5 metres (INEGI's terrain models of the 1:10,000 charts).
 
 INEGI made them from points that cameras on satellites and aircraft measured, without buildings and trees. Each chart
 is a zip with one text file of easting, northing and height, in UTM zone 14 north. Quirks are in the source-import skill.
@@ -16,6 +16,7 @@ from affine import Affine
 from atlas.fetch import Download
 
 SOURCE_ID = "inegi-mdt-5m-mexico-city"
+EL_TAJIN = "inegi-mdt-5m-el-tajin"
 CRS = "EPSG:32614"
 STEP = 5.0
 _URL = ("https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/geografia/"
@@ -43,7 +44,27 @@ CHARTS = (
     ("E14A39F1", "889463839804"),
     ("E14A39F2", "889463839811"),
 )
-DOWNLOADS = [Download(f"{key.lower()}_as.zip", _URL.format(upc=upc), None) for key, upc in CHARTS]
+# The charts around El Tajín: the four that hold the city and Papantla, four south of them and two with Poza Rica. INEGI has none of the land
+# to the east, the north-east and the west.
+EL_TAJIN_CHARTS = (
+    ("F14D75C1", "702825346614"),
+    ("F14D75C2", "702825346621"),
+    ("F14D75C3", "702825346638"),
+    ("F14D75C4", "702825346645"),
+    ("F14D75E1", "702825346690"),
+    ("F14D75E2", "702825346706"),
+    ("F14D75F1", "702825346737"),
+    ("F14D75F2", "702825346744"),
+    ("F14D65E3", "889463520016"),
+    ("F14D65E4", "889463520023"),
+)
+
+
+def _downloads(charts: tuple[tuple[str, str], ...]) -> list[Download]:
+    return [Download(f"{key.lower()}_as.zip", _URL.format(upc=upc), None) for key, upc in charts]
+
+
+DOWNLOADS = {SOURCE_ID: _downloads(CHARTS), EL_TAJIN: _downloads(EL_TAJIN_CHARTS)}
 
 
 def read(path: Path) -> tuple[np.ndarray, Affine]:

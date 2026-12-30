@@ -660,6 +660,10 @@ TRIER = City("trier", 49.7550, 6.6420, first=-99, base=130.0)
 # towers, Fangcun and Baiyun Hill on the rest. The story begins shortly before the Qin founded Panyu in 214 BCE.
 GUANGZHOU = City("guangzhou", 23.1230, 113.2680, first=-249)
 
+# North-west of the ruins, so that El Tajín with its two streams lies on the finer ground, and Papantla 7 km to the east and the oil town of
+# Poza Rica 11 km to the north-west on the rest. The low hills between the rivers reach about 300 m.
+EL_TAJIN = City("el_tajin", 20.4540, -97.3860, first=-99, base=120.0)
+
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
 
 # Half the side of the ground, and of the finer ground in the middle, or around the city's `fine`, in metres.

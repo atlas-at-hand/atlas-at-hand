@@ -1748,6 +1748,19 @@ The town on the Mosel from the farms of the Treveri to today in 36 stages: the b
 - **Speed** on the Linux workstation with many builds running beside it, while the map turns over the town: 60 frames a second in 350, 1700 and 2024, both in a window of 1,600 by 1,000 at double sharpness (6 to 7 ms and 4 to 4.5 million triangles) and in one the size of a phone (6 ms and about 3 million). It has not been measured on a real phone.
 - **Size:** 12 MB on disk for all dates. Deriving takes 4 to 6 minutes on the same busy machine.
 
+## The city of El Tajín (2026-12-30)
+
+The city of niches and ball courts in the hills of northern Veracruz, from the farmers between two streams of 100 BCE to today in 29 stages: the first platforms, one village among several, lords who play ball, far Teotihuacan, the market by the streams, the Pyramid of the Niches, the ball game and its gods, homes beyond the streams, the Great Xicalcoliuhqui, roofs of concrete, 13 Rabbit, who these people were, the fire, the forest, Papantla under the Aztecs, epidemics, Diego Ruiz, Nebel, vanilla and land, the first clearing, the oil camp, García Payón, the gas over Poza Rica, Brüggemann, World Heritage, the flying men and the lasers of 2013.
+
+- **What is known:** 92 landmarks. The numbered and lettered buildings of the park have their places, turns and sizes from OpenStreetMap, and the plazas their heights from INEGI's model of the bare ground.
+- **What is debated, and said so in the texts:** who built the city, when the great buildings were raised (sources differ by a century or more), whether it fell to an attack or emptied slowly, and whether anybody lived there when the Spaniards came.
+- **What is estimated:** every home of the people, all heights but that of the Pyramid of the Niches, all temples on top, the mounds outside the park, the market's stalls, the streams between the great buildings, the paths, how much forest was cut, and the towns before 1975.
+- **The ground:** INEGI's charts of 5 metres for the ruins, Papantla and Poza Rica, and Copernicus beyond them. The program that made the charts took the pyramids for buildings and left them out, which suits the atlas.
+- **Known flaws:** the ground is the same in every year, so the terraces of Tajín Chico are there before their builders. 14 of the 20 known ball courts are drawn, since the places of the others were not found. The terrace walls on the hills are left out, because lines of equal height looked like a map's contours.
+- **Shared code:** `tajin` is a new kind of landmark. `outlines` in `palenque/modern.py` takes the Overture extract as an argument. The houses of Palenque's old town had their corners the wrong way round and were drawn as flat sheets; they get their roofs when Palenque is derived again.
+- **Speed** on the build machine while the map turns over the ruins, in a window of 1,600 by 1,000 at double sharpness and with many builds running: 60 frames a second in 1000 (5.6 ms and 7.8 million triangles, most of them trees) and 54 in 2020 (9.6 ms, 7.5 million), and 42 in a window of a phone's size at triple sharpness. It has not been measured on a real phone.
+- **Size:** 11 MB on disk for all dates. Deriving takes about two minutes.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

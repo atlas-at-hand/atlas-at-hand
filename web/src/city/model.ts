@@ -1498,6 +1498,19 @@ export type Shape =
   | { kind: 'caldarium'; width: number; depth: number; height: number; ahead?: number; court?: [width: number, depth: number]; form?: 'barracks' | 'castle' | 'ruin' }
   /** A crane in a round stone tower, its roof up to `top`. */
   | { kind: 'krahnen'; diameter: number; height: number; top: number; arms: 1 | 2 }
+  /**
+   * El Tajín (tajin.ts). By its `form`: a `pyramid` or platform in `tiers`, the lowest `rows` of them, or all, with niches so many metres apart, a `stair` that wide on its
+   * front, or on its back too with two `flights`, `divided` by a balustrade or by `blocks` of niches one over the other. On its `top`, `back` metres behind the middle, stand a `temple`
+   * (width, depth, height) or several `temples` side by side, a `hall` of rooms under concrete in `storeys` behind `piers` or round `columns`, or `battlements` that high. `stones` stand in a
+   * row before it. What was `kept` shows its tiers under the forest too. A `court` for the ball game has an `alley` along its depth, upright or `sloped` walls, and carved `panels`. The
+   * `fret` is a wall of niches on the plan of a stepped fret. A market has `count` stalls. The pole of the `volador` stands in a ring `width` wide.
+   */
+  | {
+      kind: 'tajin'; form: 'pyramid' | 'court' | 'fret' | 'stalls' | 'volador'; width: number; depth: number; height: number; tiers?: number; summit?: [width: number, depth: number];
+      niches?: number; rows?: number; stair?: number; flights?: 1 | 2; divided?: boolean; blocks?: number; back?: number; temple?: [width: number, depth: number, height: number]; temples?: number;
+      hall?: [width: number, depth: number, height: number]; piers?: number; storeys?: 1 | 2; columns?: 1; battlements?: number; stones?: number; kept?: boolean; lift?: number;
+      alley?: number; sloped?: boolean; panels?: number; count?: number; colour?: 'red' | 'blue' | 'white' | 'fret';
+    }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';
