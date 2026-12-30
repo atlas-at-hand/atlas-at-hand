@@ -172,6 +172,14 @@ class Change(Strict):
     area: Ring
     # A lake that grew until people drained it, whose bed the next coast's map shows.
     drained: bool = False
+    # The year by which that lake was at its largest, if long before the change.
+    full: Year | None = None
+
+    @model_validator(mode="after")
+    def _lake(self) -> Change:
+        if self.full is not None and not (self.drained and self.full < self.year):
+            raise ValueError("only a drained lake was full in a year before the change")
+        return self
 
 
 class Dam(Strict):
@@ -215,6 +223,8 @@ class Region(Strict):
                 raise ValueError(f"{change.name} has no coast before or after it")
             if change.drained and self.after(change.year).map not in shore_maps.BEDS:
                 raise ValueError(f"the coast after {change.name} shows no beds of drained lakes")
+            if change.full is not None and change.full <= self.coasts[self.coasts.index(self.after(change.year)) - 1].year:
+                raise ValueError(f"{change.name} was full before the coast it grew from")
         if any(dam.year <= self.coasts[0].year for dam in self.dams):
             raise ValueError("a dam comes after the first coast")
         return self
@@ -225,8 +235,8 @@ class Region(Strict):
 
     @property
     def sudden(self) -> set[int]:
-        """The years on both sides of a change."""
-        return {year for made in (*self.changes, *self.dams) for year in (made.year - 1, made.year)}
+        """The years on both sides of a change, and those in which a lake was at its largest."""
+        return {year for made in (*self.changes, *self.dams) for year in (made.year - 1, made.year)} | {c.full for c in self.changes if c.full is not None}
 
     @property
     def behind(self) -> list[Side]:
@@ -325,7 +335,7 @@ def _read_today(region: Region, data: Path) -> str:
     coast, lakes, rivers = [], [], {name: [] for name in wanted["rivers"]}
     seen = set()
     for sha256 in wanted["files"]:
-        for feature in osm.read(raw_path(data, sha256), region.box):
+        for feature in osm.read(raw_path(data, sha256), region.box, ("natural", "waterway")):
             kind, line = feature.shape.geom_type, feature.tags
             # What crosses the border between two extracts is in both.
             if (feature.id, kind) in seen:
@@ -752,6 +762,8 @@ def on_land(lines: list[np.ndarray], first: int, last: int, lands: Lands, grid: 
 
 # Water this narrow, in metres, does not stop a way on land: people wade it, or take a ferry.
 FERRY = 2_000
+# A road so many metres out from the drawn shore may still lie on land, since the shores are no more exact than that.
+FORD = 400
 
 
 class DryGround:
@@ -770,6 +782,27 @@ class DryGround:
                 return [(a, b, line if len(parts) == 1 and np.array_equal(parts[0][[0, -1]], whole_line[[0, -1]]) else shapely.LineString(part))
                         for a, b, parts in rows for part in parts]
         return [(first, last, line)]
+
+    def since(self, lines: list[np.ndarray]) -> np.ndarray:
+        """For each line the year from which most of its points have been on dry ground until today. It is FIRST_YEAR away from these
+        shores, and where most of the line crosses water today, as a long bridge does."""
+        out = np.full(len(lines), FIRST_YEAR)
+        middles = np.array([line[len(line) // 2] for line in lines])
+        for _, grid, lands in self.regions:
+            west, south, east, north = grid.box
+            here = np.flatnonzero((middles[:, 0] > west) & (middles[:, 0] < east) & (middles[:, 1] > south) & (middles[:, 1] < north))
+            if len(here) == 0:
+                continue
+            points = np.concatenate([lines[i] for i in here])
+            sizes = np.array([len(lines[i]) for i in here])
+            starts = np.cumsum(sizes) - sizes
+            row = ((north - points[:, 1]) * PARTS).astype(int).clip(0, grid.shape[0] - 1)
+            column = ((points[:, 0] - west) * PARTS).astype(int).clip(0, grid.shape[1] - 1)
+            still = np.ones(len(here), bool)
+            for (begin, _), land in sorted(lands.items(), key=lambda item: item[0], reverse=True):
+                still &= np.add.reduceat(land[row, column] > -FORD, starts, dtype=int) * 2 > sizes
+                out[here[still]] = begin
+        return out
 
 
 def write_rivers(rows: list[list], folder: Path, path: str) -> None:
@@ -824,20 +857,29 @@ def write(record: SourceRecord, _lock: SourceLock | None, data: Path, release: s
     return products
 
 
-def old_ways(_record: SourceRecord, _lock: SourceLock | None, data: Path, release: str) -> list[VectorSet]:
-    """Cut the dashed old ways that the release has already to the ground that was dry in their time.
+def roads_again(_record: SourceRecord, _lock: SourceLock | None, data: Path, release: str) -> list[VectorSet]:
+    """Keep the roads that the release has already off the water of their time: the dashed old ways end at it, and a modern road
+    whose year is an estimate waits until its ground is drained.
 
     `atlas derive grip4-2018` does the same when it makes them, but needs 4 GB of sources. Ways that were cut for a sea that a
     region no longer has come back only with that.
     """
-    folder = data / "web" / release / "old-ways"
-    if (folder / "index.json").exists():
-        dry = DryGround(data)
-        print(f"old ways cut again in {cut_again(folder, [area for area, _, _ in dry.regions], dry.cut)} boxes")
+    from atlas.derivations.modern_roads import KNOWN, OLD_ID  # which reads this module too
+
+    dry, root = DryGround(data), data / "web" / release
+    areas = [area for area, _, _ in dry.regions]
+
+    def later(row: list, line: shapely.LineString) -> list[tuple[int, int, shapely.LineString]]:
+        first = row[1] if row[4] == KNOWN else max(row[1], int(dry.since([shapely.get_coordinates(line)])[0]))
+        return [(first, row[2], line)] if first <= row[2] else []
+
+    for name, cut in ((OLD_ID, lambda row, line: dry.cut(line, row[1], row[2])), ("grip4-2018", later)):
+        if (root / name / "index.json").exists():
+            print(f"{name}: {cut_again(root / name, areas, cut)} boxes changed")
     return []
 
 
-STEPS = {"today": today, "shores": write, "old-ways": old_ways}
+STEPS = {"today": today, "shores": write, "roads": roads_again}
 
 
 def main(arguments: list[str]) -> int:

@@ -597,7 +597,7 @@ METHOD = (
     "Everywhere else the year is an estimate between the first and the last years in which the region built its roads "
     "(content/roads/built.yaml). The shortest ways between towns open first, those of the largest towns before others, and "
     "the other roads follow once a road leads to them, where land was settled densely (HYDE 3.3) before the rest. No "
-    "estimate is older than the farms and towns around the road. Where only a motorway joins two towns, the atlas takes it "
+    "estimate is older than the farms and towns around the road, or than its ground where people drained a lake or the sea. Where only a motorway joins two towns, the atlas takes it "
     "that an older road ran there, which shows as a main road until the motorways near by were built. Known dates near by pull the estimates towards them. Many of these roads follow far older tracks. Roads that were given up or built over before "
     "GRIP4 was made are missing. Where a piece of the network ends at most 3 km short of the next road, a straight line joins them, which is an estimate."
 )
@@ -782,12 +782,20 @@ def off(files: list[Path]) -> str:
     return "; ".join(out)
 
 
+def on_dry_ground(found: Dated, dry: shores.DryGround) -> Dated:
+    """The roads with none on the bed of a lake or a sea that people had not yet drained. A road with a known date keeps it."""
+    year = np.where(found.how == KNOWN, found.year, np.maximum(found.year, dry.since(found.lines)))
+    kept = np.flatnonzero(year <= found.last)
+    return Dated([found.lines[i] for i in kept], found.kind[kept], found.between[kept], year[kept], found.how[kept], found.last[kept])
+
+
 def roads(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str) -> list[VectorSet]:
     root = data_dir / "web" / release
     files = [_kept(data_dir, file.name) for file in lock.files]
     boxes: dict[tuple[int, int], list[Row]] = {}
+    dry = shores.DryGround(data_dir)
     for path in files:
-        for box, inside in rows(load(path)).items():
+        for box, inside in rows(on_dry_ground(load(path), dry)).items():
             boxes.setdefault(box, []).extend(inside)
     count, first_year, _ = write(boxes, root / record.id)
     product = VectorSet(
@@ -796,7 +804,7 @@ def roads(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str) 
         citation=str(record.citation), publishable=not publication_blockers(record), first_year=first_year, last_year=None,
         legend=(LegendEntry(label="Road of modern times", colour=ROAD_COLOUR),), index=f"{record.id}/index.json",
     )
-    ways, first, last = write_old(files, root / OLD_ID, shores.DryGround(data_dir))
+    ways, first, last = write_old(files, root / OLD_ID, dry)
     old = VectorSet(
         id=OLD_ID, layer="roads", title="Old ways, estimated", source_id=record.id, evidence_class="derived_estimate",
         method=OLD_METHOD, uncertainty=Uncertainty(state="qualitative", text=OLD_UNCERTAINTY), attribution=OLD_ATTRIBUTION,

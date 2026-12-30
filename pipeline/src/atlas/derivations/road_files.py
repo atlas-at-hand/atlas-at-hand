@@ -117,10 +117,10 @@ def unpacked(line: list[int], level: Level) -> np.ndarray:
     return np.cumsum(np.array(line).reshape(-1, 2), axis=0) / level.parts
 
 
-def cut_again(folder: Path, areas: list[shapely.Polygon], cut: Callable[[shapely.LineString, int, int], list[tuple[int, int, shapely.LineString]]]) -> int:
-    """Cuts the ways that a release has already, where they lie in one of `areas`, and leaves the files of all other boxes as they are.
+def cut_again(folder: Path, areas: list[shapely.Polygon], cut: Callable[[list, shapely.LineString], list[tuple[int, int, shapely.LineString]]]) -> int:
+    """Changes the roads that a release has already, where they lie in one of `areas`, and leaves the files of all other boxes as they are.
 
-    Gives how many boxes changed. Cutting twice gives the same files.
+    `cut` gets a line of the near file and its shape, and gives the parts to keep, each with its years. Gives how many boxes changed.
     """
     index, far = (json.loads((folder / name).read_text()) for name in ("index.json", "far.json"))
     changed = 0
@@ -129,7 +129,7 @@ def cut_again(folder: Path, areas: list[shapely.Polygon], cut: Callable[[shapely
             continue
         path = folder.parent / entry["path"]
         rows = json.loads(path.read_text())
-        lines = [(row, part) for row in rows for part in cut(shapely.LineString(unpacked(row[3], NEAR)), row[1], row[2])]
+        lines = [(row, part) for row in rows for part in cut(row, shapely.LineString(unpacked(row[3], NEAR)))]
         near = [[row[0], first, last, packed(line.coords, NEAR), *row[4:]] for row, (first, last, line) in lines]
         near = [row for row in near if len(row[3]) > 2]
         if near == rows:

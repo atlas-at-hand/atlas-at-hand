@@ -842,3 +842,9 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - Geofabrik cuts India into zones, and `southern-zone` holds Karnataka, Andhra Pradesh, Telangana, Tamil Nadu, Kerala and Puducherry. Around Hampi it has the outlines of most ruins, but only 2,223 of the 99,000 houses, so those come from Overture (`overture-vijayanagara-2026`, 91,303 from Google and 5,780 from Microsoft).
 - Farmland around Hampi is hardly mapped, so `derivations/vijayanagara/land.py` takes level ground without houses or rock as fields. The old course of the Tungabhadra under the reservoir is still there as a line (`w164754264`, `w30735013`), and the reservoir is a relation (`r1593736`).
+
+### rce-paleogeography-2.1
+
+- The service of the RCE gives each map as one GeoJSON. It stops answering when several are asked for at once, so fetch one at a time.
+- Each of its layers of watercourses holds those of all dates, so one is enough. They have no names.
+- The class `getijdenzone` is ground that the tide covers. The map of 1850 shows the Haarlemmermeer dry, which it was from 1852. The older maps have the ground of the later polders as land or water of their time, and `droogmakerij` only from 1850 on.
