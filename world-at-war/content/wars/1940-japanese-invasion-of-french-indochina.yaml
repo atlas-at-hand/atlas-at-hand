@@ -2,7 +2,7 @@ id: japanese-invasion-of-french-indochina
 name: Japanese invasion of French Indochina and the coup of 1945
 start: "1940-09-22"
 end: "1945-05-15"
-tier: C
+tier: B
 summary: "Japan’s entry into French Indochina in 1940–1941 and its overthrow of the French administration in March 1945. After the fall of France in June 1940, Japan, at war with China, demanded that the colony stop supplies reaching China by the railway from Haiphong to Kunming. Governor-General Catroux gave way, and his successor, Admiral Decoux, loyal to the Vichy government, negotiated with General Nishihara Issaku over bases and troops. On 22 September 1940, hours after an agreement allowing 6,000 Japanese troops in Tonkin had been signed in Hanoi, the Japanese 5th Division crossed the Chinese border at Đồng Đăng and attacked the French posts; Lạng Sơn surrendered on 25 September, and on 26 September about 4,500 Japanese troops landed south of Haiphong while aircraft bombed the port. About 100 Japanese and several hundred French and Vietnamese soldiers were killed before Tokyo called a halt; Japan returned Lạng Sơn on 5 October and kept its bases in the north. On 28 July 1941, under an agreement with Vichy, some 140,000 Japanese troops occupied southern Indochina, and the United States answered by freezing Japanese assets and cutting off oil. The French administration stayed in place under Japanese military control for four more years; during the war Indochina was the base for the Japanese invasions of Malaya, Thailand and Burma. In 1944–1945 a famine in northern Vietnam, caused by Japanese and French requisitions of rice, Allied bombing of transport, the switch to industrial crops and floods and drought, killed an estimated 400,000 to 2 million people. On 9 March 1945 Japan disarmed the French in a surprise coup (Operation Meigō). The garrisons of Hanoi, Huế and Lạng Sơn resisted; at Lạng Sơn and Đồng Đăng hundreds of prisoners were executed, and General Lemonnier was beheaded after refusing to sign a surrender. General Alessandri’s column fought its way to China, where more than 3,000 colonial troops arrived by May. French losses were about 4,200 killed and 15,000 interned. Under Japanese sponsorship Emperor Bảo Đại declared the independence of the Empire of Vietnam on 11 March 1945, King Norodom Sihanouk that of Cambodia on 13 March, and King Sisavang Vong of Luang Prabang that of Laos on 8 April. The vacuum this left opened the way for the Viet Minh’s August Revolution after Japan’s surrender."
 countries: [vn, kh, la, jp]
 sides:
@@ -10,10 +10,14 @@ sides:
     name: Japan
     polities: [japan]
     ink: red
+    moves: Japanese moves
+    success: Japanese success
   - id: fr
     name: French Indochina (Vichy France)
     polities: [french-indochina]
     ink: blue
+    moves: French moves
+    success: French success
 notes:
   - The French in Indochina recognised the Vichy government from 1940 to 1944. Most of the soldiers on the French side were Vietnamese, Cambodian and Lao colonial troops.
   - Casualty figures for 1940 differ; Japanese reports gave 67 to 71 of their own killed, and French and Vietnamese losses are estimated at about 900 killed, wounded and captured. Estimates of the famine dead range from about 400,000 to 2 million.
@@ -29,3 +33,170 @@ sources:
     url: https://en.wikipedia.org/wiki/Vietnamese_famine_of_1945
   - title: Empire of Vietnam (Wikipedia)
     url: https://en.wikipedia.org/wiki/Empire_of_Vietnam
+  - title: Invasion japonaise de l’Indochine (French Wikipedia)
+    url: https://fr.wikipedia.org/wiki/Invasion_japonaise_de_l%27Indochine
+  - title: Cochinchina uprising (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Cochinchina_uprising
+steps:
+  - title: Lạng Sơn and Haiphong, September 1940
+    date: June – October 1940
+    when: "1940-06"
+    borders: "1940-09-24"
+    countries: [vn, jp]
+    view:
+      center: [106.4, 21.5]
+      size: [330, 280]
+    body:
+      - China’s last railway to the sea ran from Kunming to Haiphong. In June 1940, with France beaten by Germany, Japan demanded that it be closed to arms. Governor-General Catroux gave in and was dismissed. His successor, Admiral Decoux, had 32,000 regular soldiers and 17,000 auxiliaries, most of them from the colony, with old weapons and no hope of help. On the afternoon of 22 September the two sides agreed that 6,000 Japanese could be stationed in Tonkin and use four airfields.
+      - The Japanese army across the border in China did not want to wait for its part. At ten that night the 5th Division crossed at Đồng Đăng, and the shooting spread to other posts. Lạng Sơn gave up on the 25th. Carrier aircraft attacked the coast, and on the 26th about 4,500 men with a dozen tanks landed south of Haiphong. Bombs fell on the city and caused casualties. That evening the fighting stopped. Japan apologised, gave Lạng Sơn back and freed the prisoners, and kept its bases.
+    facts:
+      - [Agreement of Hanoi, "22 September 1940; 6,000 Japanese soldiers, four airfields"]
+      - [Japanese losses, "71 killed and 230 wounded in the 5th Division"]
+      - [French and Vietnamese losses, "408 killed by the Japanese count; 824 killed or missing in the French Wikipedia"]
+    markers:
+      - kind: taken
+        side: jp
+        name: Đồng Đăng
+        date: 22–23 September 1940
+        text: The border post where the 5th Division crossed, an hour after its commanders had been told of the agreement.
+        lonlat: [106.698, 21.951]
+        lp: t
+      - kind: taken
+        side: jp
+        name: Lạng Sơn
+        date: 25 September 1940
+        text: Its garrison surrendered after throwing the breech blocks of its heavy guns into the river. The town was handed back on 5 October.
+        lonlat: [106.761, 21.853]
+        lp: r
+      - kind: naval
+        side: jp
+        name: Dong Tac
+        date: 26 September 1940
+        text: The landing south of Haiphong. The place is approximate.
+        lonlat: [106.76, 20.73]
+        lp: r
+      - kind: air
+        side: jp
+        name: Haiphong
+        date: 26 September 1940
+        text: Bombed as the troops came ashore. Nine hundred Japanese soldiers stayed in the port.
+        lonlat: [106.683, 20.865]
+        lp: l
+      - kind: treaty
+        name: Hanoi
+        date: 22 September 1940
+        text: Generals Martin and Nishihara signed the agreement here, seven and a half hours before a Japanese ultimatum ran out.
+        lonlat: [105.85, 21.03]
+        lp: b
+    arrows:
+      - side: jp
+        label: 5th Division
+        phase: 1
+        via: [[106.9, 22.2], [106.74, 22.0], [106.75, 21.89]]
+      - side: jp
+        label: Landing force
+        phase: 2
+        via: [[107.6, 20.35], [107.2, 20.5], [106.82, 20.7]]
+  - title: The whole colony under Japan
+    date: 1941–1944
+    when: "1941-07"
+    borders: "1941-08"
+    countries: [vn, kh, la, jp]
+    body:
+      - On 28 July 1941, with Vichy’s consent, about 140,000 Japanese troops began to move into the south. From Saigon’s port and airfields they could reach Malaya and the Dutch Indies. The United States froze Japan’s money and stopped its oil. In December those bases were used to attack Malaya.
+      - Decoux’s officials and soldiers stayed in place. At the end of 1940 they had crushed a rising of farmers in the Mekong delta. Japan got rice, rubber and transport from them without having to govern. For the farmers it meant two masters. They had to sell rice at low fixed prices and plant jute and cotton where food had grown.
+    facts:
+      - [Entry into the south, "28 July 1941"]
+      - [Japanese troops, "about 140,000, most of them on their way to other fronts"]
+    markers:
+      - kind: held
+        side: jp
+        name: Saigon
+        date: July 1941
+        text: Port, airfields and headquarters for the Japanese advance on South-East Asia.
+        lonlat: [106.7, 10.78]
+        lp: r
+      - kind: held
+        side: jp
+        name: Phnom Penh
+        date: "1941"
+        text: Cambodia had to accept Japanese garrisons as well.
+        lonlat: [104.92, 11.56]
+        lp: l
+      - kind: capital
+        side: fr
+        name: Hanoi
+        date: 1940–1945
+        text: Seat of Decoux’s government, which stayed in office beside a Japanese garrison.
+        lonlat: [105.85, 21.03]
+        lp: t
+    arrows:
+      - side: jp
+        label: Troopships, July 1941
+        phase: 1
+        via: [[110.0, 17.8], [110.6, 14.5], [109.9, 11.6], [108.0, 10.1], [106.95, 10.45]]
+  - title: The coup of March 1945
+    date: March – May 1945
+    when: "1945-03-09"
+    borders: "1945-03-12"
+    countries: [vn, kh, la, jp]
+    body:
+      - By 1945 France was free, and Japan expected the colony’s army to help an Allied landing. On the evening of 9 March, after an ultimatum to Decoux, Japanese troops struck at every garrison at once. The towns of Laos and Cambodia fell almost without a fight. Hanoi’s citadel held out for some hours, and the guard at Huế for 19. At Lạng Sơn the garrison fought until the next day. The Japanese then executed several hundred prisoners. General Lemonnier was made to dig a grave beside the civil governor, Auphelle, and was beheaded because he would not sign a surrender.
+      - General Alessandri led 5,700 men west towards China. On the way he disarmed his Vietnamese riflemen and left them, far from their homes and with the Japanese close behind. The rest crossed the border by early May and were interned. In the same weeks hunger was at its worst in the north. Japan had the emperor Bảo Đại and the kings of Cambodia and Luang Prabang declare independence, while its army stayed.
+    facts:
+      - [Coup, "9 March 1945"]
+      - [Dead at Lạng Sơn, "544 Europeans, 387 of them executed, and 1,832 Tonkinese, 103 of them executed"]
+      - [Dead at Hanoi, "292 on the French side, 212 Japanese"]
+    markers:
+      - kind: taken
+        side: jp
+        name: Lạng Sơn
+        date: 9–12 March 1945
+        text: The bloodiest fight of the coup. At nearby Đồng Đăng a company held out for three days, and its 53 survivors were killed.
+        lonlat: [106.761, 21.853]
+        lp: r
+      - kind: taken
+        side: jp
+        name: Hanoi
+        date: 9–10 March 1945
+        text: The garrison under General Mordant surrendered after several hours.
+        lonlat: [105.85, 21.03]
+        lp: b
+      - kind: taken
+        side: jp
+        name: Huế
+        date: 9–10 March 1945
+        text: The guards fought for 19 hours. Two days later Bảo Đại declared Vietnam independent in his palace here.
+        lonlat: [107.58, 16.47]
+        lp: r
+      - kind: taken
+        side: jp
+        name: Saigon
+        date: 9 March 1945
+        text: The colonial regiment was surrounded in its barracks and disarmed after its commander had been arrested.
+        lonlat: [106.7, 10.78]
+        lp: r
+      - kind: battle
+        side: jp
+        name: Điện Biên Phủ
+        date: April 1945
+        text: Alessandri’s rearguard fought here on the way to China.
+        lonlat: [103.02, 21.39]
+        lp: l
+    arrows:
+      - side: fr
+        label: Alessandri’s column
+        phase: 1
+        via: [[105.4, 21.15], [104.6, 21.2], [103.92, 21.33], [103.15, 21.45], [102.4, 22.1], [102.1, 22.7]]
+outcome:
+  title: An empire lost to both
+  date: August 1945
+  land: false  # Japan annexed nothing, and the map keeps French Indochina through the coup
+  body:
+    - Japan won twice and kept nothing. The fighting of 1940 gave it a base for the attack on South-East Asia, and the coup of 1945 removed the French in days. Five months later it surrendered to the Allies. The French lost about 4,200 killed in the coup, half of them from the colony, and 15,000 taken prisoner, of whom about 1,500 died in the camps. After the war a French court in Saigon tried 230 Japanese and had 63 executed.
+    - The people of Tonkin paid most. Between 400,000 and 2 million starved to death in 1944 and 1945. Floods, drought and insects had ruined harvests, both administrations went on taking rice, and Allied bombing had cut the roads and railways to the south. The Viet Minh urged farmers to seize the rice stores, and grew from a guerrilla band into a mass movement. When Japan gave up in August, no one was in charge, and Hồ Chí Minh declared Vietnam independent on 2 September. France came back to fight for the colony.
+  facts:
+    - [Result, "Japanese success in 1940 and 1945, undone by Japan’s surrender in August 1945"]
+    - [Land, "No land was annexed by Japan; the three states declared independent in 1945 were under its army"]
+    - ["French side, 1945", "about 4,200 killed, 15,000 captured, 1,500 dead in captivity"]
+    - [Famine of 1944–1945, "400,000 to 2 million dead"]

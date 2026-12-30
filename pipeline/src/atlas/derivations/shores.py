@@ -236,7 +236,7 @@ def today(record: SourceRecord, _lock, data: Path, release: str) -> list[VectorS
     return []
 
 
-def sea(coast: list[shapely.LineString], box: tuple[float, float, float, float]) -> BaseGeometry:
+def sea(coast: list[shapely.LineString], box: tuple[float, float, float, float], narrow: float = NARROW) -> BaseGeometry:
     """The water beside the coastline, which OpenStreetMap draws with the land on its left, without channels that are too narrow to see."""
     window = shapely.box(*box)
     edges = shapely.node(shapely.union_all([window.exterior, *(line.intersection(window) for line in coast)]))
@@ -251,7 +251,7 @@ def sea(coast: list[shapely.LineString], box: tuple[float, float, float, float])
             spot, area = tree.query(shapely.points(middles + right * side * 1e-6), predicate="within")
             np.add.at(votes, area, long[spot] * side)
     whole_sea = shapely.union_all([area for area, vote in zip(areas, votes) if vote > 0])
-    return whole_sea.buffer(-NARROW / 2).buffer(NARROW / 2).intersection(window)
+    return whole_sea.buffer(-narrow / 2).buffer(narrow / 2).intersection(window)
 
 
 @cache

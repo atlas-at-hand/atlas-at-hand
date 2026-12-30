@@ -2,7 +2,7 @@ id: dayan-khan-wars
 name: Dayan Khan’s wars
 start: "1480"
 end: "1517"
-tier: C
+tier: B
 summary: "The wars by which Dayan Khan (Batumöngke), a boy of the Chinggisid line proclaimed khan of the Eastern Mongols in about 1479–1480, reunited the Mongols east of the Altai after the collapse of Oirat power. In his early years the campaigns were led by Mandukhai Khatun, widow of the previous khan, who later married him; she defeated the Oirats, and in 1483 the two drove out the taishi Ismayil, who fled towards Hami and was killed there. The right-wing tümens of the Ordos, Tümed and Yöngshiyebü, dominated by the chiefs Ibarai and Mandulai, rejected his authority and killed his son Ulus Bolad when he came to them as jinong. After a defeat at the Turgen stream, Dayan Khan crushed them in 1510 at Dalan Terigün; Mandulai was killed and Ibarai fled to Kokonor, and in 1513 another son, Barsu Bolad, was installed as jinong. Dayan Khan organised the Eastern Mongols into six tümens ruled by his descendants, a structure that lasted until the 17th century. Throughout these years the Mongols raided the Ming frontier, attacking Ningxia in 1500 and Datong and Xuanfu repeatedly, and in 1517 a large raid was turned back by the Zhengde Emperor at Yingzhou; the Ming answered by extending its frontier walls. Dayan Khan’s death is usually dated 1517, though dates up to 1543 are given."
 countries: [mn, cn]
 sides:
@@ -41,3 +41,160 @@ sources:
     url: https://en.wikipedia.org/wiki/Timeline_of_the_Northern_Yuan
   - title: Dayan Khan (Britannica)
     url: https://www.britannica.com/biography/Dayan-Khan
+  - title: Mandukhai Khatun (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Mandukhai_Khatun
+  - title: ダラン・テリグンの戦い (Battle of Dalan Terigün, Japanese Wikipedia)
+    url: https://ja.wikipedia.org/wiki/%E3%83%80%E3%83%A9%E3%83%B3%E3%83%BB%E3%83%86%E3%83%AA%E3%82%B0%E3%83%B3%E3%81%AE%E6%88%A6%E3%81%84
+  - title: Battle of Yingzhou (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Yingzhou
+steps:
+  - title: Mandukhai and the boy khan
+    date: about 1480–1483
+    when: "1480"
+    borders: "1483-06"
+    countries: [mn, cn]
+    body:
+      - For most of the 15th century the khans of the Eastern Mongols were puppets. Chiefs without the blood of Chinggis, who took the title taishi, set them up and killed them. When the khan Manduul died, his widow Mandukhai did not marry one of these men. She took in a sick child of about seven, Batumöngke, the last boy of the line, and had him raised to the throne at the shrine that the Chahar kept.
+      - "She led the army herself against the Oirats in the west and beat them. A later Oirat chronicle says she then gave them humbling laws: no helmet crest longer than two fingers, and no knives at meals. In 1483 her troops turned on the taishi Ismayil, who had taken the boy’s mother as his wife. He fled towards Hami and was killed there, and the mother was brought back. The places and routes on this map are approximate, since the chronicles name few."
+    facts:
+      - [Khan, "Batumöngke, about seven years old, with the title Dayan Khan"]
+      - [Commander, "Mandukhai, widow of the last khan"]
+      - [Ismayil, "driven out in 1483, killed near Hami"]
+    markers:
+      - kind: battle
+        side: dy
+        name: Defeat of the Oirats
+        date: about 1480
+        text: Mandukhai’s victory in the west. The place is not known for certain; the marker stands on the border between the two peoples.
+        lonlat: [97.2, 47.6]
+        lp: t
+      - kind: event
+        side: oi
+        name: Ismayil killed near Hami
+        date: 1483 or later
+        text: The taishi fled to the oasis of Hami, whose Muslim and Mongol lords had him killed.
+        lonlat: [93.5, 42.8]
+        lp: b
+    arrows:
+      - side: dy
+        label: Mandukhai
+        phase: 1
+        via: [[113.5, 45.0], [107.5, 46.6], [101.5, 47.4], [98.0, 47.6]]
+      - side: oi
+        label: Ismayil’s flight
+        phase: 2
+        via: [[108.5, 41.6], [103.5, 41.9], [98.5, 42.3], [94.2, 42.8]]
+  - title: The right wing broken at Dalan Terigün
+    date: about 1509–1512
+    when: "1509"
+    borders: "1510-06"
+    countries: [mn, cn]
+    body:
+      - Three great divisions of the south-west, the Ordos, Tümed and Yöngshiyebü, made up the right wing. Dayan Khan sent his son Ulus Bolad to rule them as jinong, the khan’s deputy. As the young man was being installed at the Eight White Yurts, the shrine of Chinggis in the Ordos, a brawl broke out and he was killed. His brother Barsu Bolad escaped. The khan marched against the chiefs Ibarai and Mandulai, but part of his own army went over to them, and he was beaten near the Turgen stream.
+      - He came back with the Khorchin and Abagha, peoples ruled by descendants of Chinggis’s brothers. The Mongol chronicles say that at Dalan Terigün he hid his black banner and raised that of the Uriankhai. The Tümed charged towards the wrong flag, the khan’s own troops struck them in the flank, and the right wing broke. The chronicles have Mandulai killed there. The Ming court’s records still name him and Ibarai on the Gansu border until 1514, and tell of another great defeat in 1511.
+    facts:
+      - [Battle of Dalan Terigün, "1509 or 1510, victory of Dayan Khan"]
+      - [Dayan Khan’s army, "Chahar, Khalkha and Uriankhai, with the Khorchin and Abagha"]
+      - [Barsu Bolad made jinong, "1512 or 1513"]
+    markers:
+      - kind: event
+        side: rw
+        name: Eight White Yurts
+        date: about 1508
+        text: Ulus Bolad was killed at the shrine of Chinggis Khan in the Ordos as he took up his office. The shrine moved with its keepers, so the place is approximate.
+        lonlat: [109.0, 39.3]
+        lp: b
+      - kind: battle
+        side: rw
+        name: Turgen stream
+        date: about 1509
+        text: Dayan Khan’s first attack failed when many of the Uriankhai changed sides. Somewhere in the land of the Tümed.
+        lonlat: [111.9, 40.9]
+        lp: r
+      - kind: battle
+        side: dy
+        name: Dalan Terigün
+        date: 1509 or 1510
+        text: The victory that ended the rule of the taishis. Historians place it in the Yin mountains or in the western Ordos; the marker is an estimate.
+        lonlat: [109.6, 41.0]
+        lp: t
+      - kind: event
+        side: rw
+        name: Kokonor
+        date: after 1510
+        text: Ibarai fled along the Gansu border to the great lake and stayed active there until 1533.
+        lonlat: [100.2, 36.9]
+        lp: b
+    arrows:
+      - side: dy
+        label: Dayan Khan
+        phase: 1
+        via: [[116.5, 44.0], [114.0, 42.4], [111.2, 41.3], [110.0, 41.05]]
+      - side: rw
+        label: Ibarai’s flight
+        phase: 2
+        via: [[109.0, 40.8], [106.0, 40.3], [103.3, 39.0], [101.0, 38.4], [100.3, 37.3]]
+  - title: Raids on the Ming, and an emperor in the field
+    date: 1500–1517
+    when: "1517"
+    borders: "1517-10-20"
+    countries: [cn, mn]
+    body:
+      - Dayan Khan first sent envoys to trade with the Ming. When the talks failed he raided. In 1500 he struck at Ningxia, the next year a Ming force nearly caught him in his camp, and raids on the whole frontier went on year after year. For the farming villages along the walls they meant burned houses, stolen herds and people carried off. From 1513 the Mongols built camps near Datong and Xuanfu and rode towards Beijing.
+      - In October 1517 about 50,000 horsemen crossed the border. The Zhengde Emperor, who was at the frontier against his ministers’ wishes, took command of the relief himself. After several days of fighting around Yingzhou, south of Datong, the Mongols rode off, and a dust storm stopped the pursuit. The court’s own annals count 16 Mongols and 52 Ming soldiers killed, and 563 Ming wounded. The emperor claimed a great victory and said he had killed a man himself. Some officials refused the silver badges he handed out for it.
+    facts:
+      - [Battle of Yingzhou, "16–21 October 1517; the Mongols withdrew"]
+      - [Forces, "about 50,000 Mongol horsemen; the Ming number is unknown"]
+      - [Killed, "16 Mongols and 52 Ming by the court’s annals; the historian Li Xun thinks both sides lost about as many"]
+    markers:
+      - kind: battle
+        side: dy
+        name: Ningxia
+        date: 1500–1501
+        text: A great raid on the garrison region in the bend of the Yellow River. A Ming counter-attack the next year drove Dayan Khan back to the Kherlen.
+        lonlat: [106.27, 38.47]
+        lp: b
+      - kind: held
+        side: mg
+        name: Xuanfu
+        date: "1517"
+        text: The garrison town where the Zhengde Emperor set up his headquarters, styling himself a general.
+        lonlat: [115.05, 40.6]
+        lp: r
+      - kind: held
+        side: mg
+        name: Datong
+        date: 1504–1517
+        text: The main fortress of the northern frontier, raided again and again.
+        lonlat: [113.3, 40.08]
+        lp: l
+      - kind: battle
+        side: mg
+        name: Yingzhou
+        date: 16–21 October 1517
+        text: The only large battle of the reign. The Mongols withdrew at dusk on the fourth or fifth day.
+        lonlat: [113.19, 39.55]
+        lp: b
+    arrows:
+      - side: dy
+        label: Raid of 1500
+        phase: 1
+        via: [[108.8, 39.9], [107.5, 39.2], [106.5, 38.6]]
+      - side: dy
+        label: Dayan Khan, 1517
+        phase: 2
+        via: [[111.8, 41.9], [112.3, 40.8], [112.8, 39.9]]
+      - side: mg
+        label: Zhengde Emperor
+        phase: 3
+        via: [[115.0, 40.5], [114.3, 40.1], [113.4, 39.65]]
+outcome:
+  title: Six tümens for the khan’s sons
+  body:
+    - Dayan Khan won his war at home and drew his war abroad. He did not enslave the beaten right wing. He gave it his son Barsu Bolad as jinong, did away with the titles taishi and chingsang under which outsiders had ruled, and shared the six tümens among his sons. Mongol nobles then lived without civil war among themselves for a century, but the khan’s own power shrank as each branch went its own way.
+    - The Oirats lost their hold on the east for good. Against the Ming neither side took land. There was no peace and no regular trade, so the raids went on under his grandsons, among them Altan Khan, until a treaty in 1571. Dayan Khan probably died in 1517, the year of Yingzhou. His descendants ruled most of Mongolia until the Manchus took it in the 17th century.
+  facts:
+    - [Result, "The Eastern Mongols united under Dayan Khan; no decision against the Ming"]
+    - [Land, "No change on the Ming border; the right wing’s pastures in and around the Ordos came under the khan’s son"]
+    - [Losses, "unknown"]
+    - [Death of Dayan Khan, "probably 1517; some chronicles say 1543"]

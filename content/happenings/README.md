@@ -14,6 +14,8 @@ city: rome                       # optional: a city of the atlas
 war: caesars-civil-war           # optional: a war of World at War, with the number of its step, from 1
 step: 3
 clock: true                      # false for a voyage, which tells days and no hours
+days: false                      # optional, with clock: false: only the years are known, roughly. The map then writes "c. 1003" for every date
+hypothetical: true               # optional: no source tells the ways between the places. The map then draws them dashed and says so
 streets: true                    # optional, in a city: its people keep to the streets of their year, see below
 passages:                        # with it: yards and alleys that the 3D city lacks, as lines
   - [[12.4760, 41.8950], [12.4762, 41.8953]]
@@ -66,11 +68,13 @@ sources:
 - **People, not only leaders.** Show what happened to those who had no say. Do not describe violence for its own sake.
 - **A note says what happens at its own time.** The panel lists the notes with their hours and days as the clock runs, so nobody may be told at three in the night what they do that afternoon. Give what comes later its own time, also after the person has left the map (`kind: action`), or put it in `later`. The check finds the plain cases. Say who "he" and "they" are, since each note stands alone.
 - **One thread.** Each moment begins where the last one ended: how much time has gone by, and who this is. Tell what happens first, and then the person's past.
-- **Take people off the map** (`state: gone`, `kind: leaves`) once nothing more is known of them. The dead stay where they fell, or on board their ship, and leave the map by themselves after a week.
+- **Take people off the map** (`state: gone`, `kind: leaves`) once nothing more is known of them. The dead stay where they fell, or on board their ship, and leave the map by themselves after a week. A unit may come back at a later point. No line is drawn for the time between.
 - **Give two points to whoever waits:** one when they come and one when they go. With one alone they creep towards the next place all the while.
 - **Say who is `indoors: true`,** on the point from which they are inside a house. The map then draws no figures on its roof, and writes "(indoors)" behind the name. It ends when they move, or with the next point.
 - **A voyage, or an event that goes farther than 50 km, shows its whole way:** a line behind the ship or coach and dots ahead. So give a point at each cape, strait and bend.
+- **Where only the places are known,** write `hypothetical: true`, and `route: told` on the point where a stretch begins whose way a source does tell. Where only the years are known, write `days: false`: `t` still needs a day, but nobody sees it.
 - **The view shows the people of its moment** until the next one begins, also where they walk to. Begin a moment when its action starts, not when it is over.
+- **A fire** is a unit of the type `fire`: one for each quarter that burns, whose `frontage_m` and `depth_m` grow, and `state: destroyed` once it is burnt out. A chain or a bridge across the water is one of the type `floats`, as wide as the water. List them before the people, so that a click finds the people first.
 - **Look at every moment** in the app. A crowd must stand in the square, and not on the roof beside it. `facing` turns it.
 
 ## People in the streets
@@ -104,7 +108,7 @@ In a story that rests on witnesses, each time is the one that they gave.
 
 ## The ground of a battle
 
-The 15 battles that World at War tells on sites of their own were taken over from there, and are changed here from now on. Their ground (fields, woods, roads, houses, relief) still comes from those sites: `uv run atlas derive battlefields-2026`, after fetching it. The map draws it under the battle with the same `id` (`web/src/happenings/field/`), and the camera may then come close. Any other battle is played on the landscape, from 60 km up, or in the 3D city it names.
+The 15 battles that World at War tells on sites of their own were taken over from there, and are changed here from now on. Their ground (fields, woods, roads, houses, relief) still comes from those sites: `uv run atlas derive battlefields-2026`, after fetching it. The map draws it under the battle with the same `id` (`web/src/happenings/field/`), and the camera may then come close. Any other battle gets its ground from a file in `content/battlefields/`, whose README says how to write one. Without it, a battle is played on the landscape, from 60 km up, or in the 3D city it names.
 
 ## Check
 

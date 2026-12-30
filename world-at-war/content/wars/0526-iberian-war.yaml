@@ -2,7 +2,7 @@ id: iberian-war
 name: Iberian War
 start: "526"
 end: "532"
-tier: C
+tier: B
 summary: "The war between the Eastern Roman and Sasanian empires that began over Iberia in the Caucasus, whose king Gurgenes rebelled against Persia and fled to the Romans. Fighting spread to Lazica and to Mesopotamia. In 530 Belisarius defeated a much larger Persian army before the walls of Dara, and Sittas beat another at Satala in Armenia. In 531 a Persian army with the Lakhmid king al-Mundhir III crossed the Euphrates into Commagene; Belisarius followed it, and at Callinicum on 19 April the Persians won a costly victory. When Kavad I died later that year his son Khosrow I made the “Eternal Peace” of 532 with Justinian: Rome paid 11,000 pounds of gold, both sides returned the forts they had taken, and Lazica stayed under Rome."
 countries: [tr, sy, iq, ge]
 sides:
@@ -30,3 +30,134 @@ sources:
   - title: Eternal Peace (532) (Wikipedia)
     url: https://en.wikipedia.org/wiki/Eternal_Peace_(532)
   - title: Geoffrey Greatrex, Rome and Persia at War, 502–532 (Francis Cairns, 1998)
+  - title: Battle of Thannuris (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Thannuris
+  - title: Battle of Satala (530) (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Satala_(530)
+  - title: "Procopius, History of the Wars, books I–II, tr. H. B. Dewing (Project Gutenberg)"
+    url: https://www.gutenberg.org/ebooks/16764
+steps:
+  - title: Iberia, and forts on the frontier
+    date: 526–529
+    when: "526"
+    borders: "528"
+    countries: [tr, sy, ge]
+    commanders: [belisarius]
+    body:
+      - "King Kavad of Persia told the Iberians, who were Christians, to follow Persian customs and leave their dead to the birds. Their king Gurgenes turned to the Roman emperor for help. Too few soldiers came, and he fled to Constantinople with his family and nobles. Persians now held Iberia and forts at the edge of Lazica."
+      - "Two young officers of Justinian’s guard, Belisarius and Sittas, led plundering raids into Persian Armenia. In 527 Belisarius was put in charge of the fortress of Dara, and Procopius became his adviser. He was ordered to build a fort near the border, and the Persians drove the builders off. In 528 a Roman army was led into hidden trenches at Thannuris in the desert. The foot soldiers were killed or taken prisoner, and Belisarius got away to Dara with the horsemen."
+    facts:
+      - [Belisarius at Dara, "from 527"]
+      - [Battle of Thannuris, "528, Persian victory"]
+    markers:
+      - kind: event
+        side: sas
+        name: Mtskheta
+        date: 526–527
+        text: The royal seat of Iberia. Its king fled to the Romans and the Persians kept the country.
+        lonlat: [44.72, 41.84]
+        lp: t
+      - kind: event
+        side: byz
+        name: Dara
+        date: from 527
+        text: Belisarius commanded the Roman fortress that faced Persian Nisibis.
+        lonlat: [40.95, 37.18]
+        lp: l
+      - kind: battle
+        side: sas
+        name: Battle of Thannuris
+        date: "528"
+        text: The Romans rode into pits and trenches dug by the Persians.
+        lonlat: [40.95, 36.5]
+    arrows:
+      - side: byz
+        label: Belisarius and Sittas
+        phase: 1
+        via: [[39.7, 39.8], [40.6, 39.7], [41.5, 39.6], [42.5, 39.5]]
+      - side: byz
+        phase: 2
+        via: [[40.93, 37.12], [40.9, 36.85], [40.94, 36.58]]
+  - title: Dara and Satala
+    date: summer 530
+    when: "530"
+    borders: "530"
+    countries: [tr, ge]
+    commanders: [belisarius]
+    body:
+      - "Belisarius was now general of the East. With 25,000 men he waited for 40,000 Persians outside the walls of Dara, behind a long trench with crossings. The Persian general Perozes sent him word to have a bath ready for the next day. The first day passed in skirmishes and two duels, both won by Andreas, who was no soldier but a trainer of wrestlers."
+      - "On the second day 10,000 more Persians came from Nisibis. Pharas and 300 Heruls hid behind a hill on the Roman left and fell on the Persians from the rear. On the right the Persian Immortals broke through and were cut off, and about 5,000 were killed there. The Persian foot soldiers threw down their shields and ran. Belisarius let them go."
+      - "That same summer Sittas and Dorotheus, outnumbered two to one, beat a Persian army at Satala in Armenia. Two Persian forts went over to the Romans, one of them with the gold mines of Pharangium."
+    facts:
+      - [At Dara, "25,000 Romans against 50,000 Persians (Procopius)"]
+      - [At Satala, "15,000 Romans against 30,000 Persians (Procopius)"]
+      - [Persians killed at Dara, "about 8,000 (Procopius)"]
+    markers:
+      - kind: battle
+        side: byz
+        name: Battle of Dara
+        date: summer 530
+        text: Belisarius beat a Persian army twice the size of his own.
+        lonlat: [40.95, 37.15]
+        lp: l
+      - kind: battle
+        side: byz
+        name: Battle of Satala
+        date: summer 530
+        text: Sittas attacked the Persians from behind the hills and drove them off.
+        lonlat: [39.6, 40.05]
+        lp: t
+    arrows:
+      - side: sas
+        label: Perozes
+        via: [[42.3, 36.6], [41.7, 36.9], [41.22, 37.06], [41.0, 37.12]]
+      - side: sas
+        label: Mermeroes
+        via: [[42.0, 39.9], [41.2, 39.95], [40.3, 40.1], [39.7, 40.07]]
+  - title: Callinicum and the Eternal Peace
+    date: 531–532
+    when: "531"
+    borders: "532"
+    countries: [sy, tr, iq]
+    commanders: [belisarius]
+    body:
+      - "In the spring of 531 the Persian Azarethes and the Lakhmid king al-Mundhir led 15,000 horsemen up the Euphrates and round the Roman forts, towards Antioch. Belisarius hurried after them with 20,000 men and they turned back. He wanted only to see them out of the country. His soldiers called him a coward and demanded battle, on the day before Easter, when many of them were fasting."
+      - "At Callinicum the Arab allies on the Roman right gave way and the cavalry fled. The foot soldiers stood with their backs to the river until night. Procopius, his adviser, says that Belisarius got off his horse and fought beside them. Malalas says that he fled in a boat and that two other officers held on. Justinian had the battle looked into and called Belisarius home."
+      - "Kavad died that autumn. His son Khosrow needed quiet at home, and Justinian wanted his hands free. In 532 they made a peace without an end date. It held for eight years."
+    facts:
+      - [Battle of Callinicum, "19 April 531, Persian victory"]
+      - [Price of the peace, "11,000 pounds of gold, paid by Rome"]
+    markers:
+      - kind: battle
+        side: sas
+        name: Battle of Callinicum
+        date: 19 April 531
+        text: The Persians won, but with such losses that their general was disgraced at home.
+        lonlat: [39.05, 35.95]
+        lp: r
+      - kind: event
+        side: byz
+        name: Gabbula
+        date: spring 531
+        text: The Persians had come this far when Belisarius made them turn back.
+        lonlat: [37.55, 36.05]
+        lp: t
+    arrows:
+      - side: sas
+        label: Azarethes and al-Mundhir
+        phase: 1
+        via: [[41.6, 34.3], [40.3, 35.2], [39.1, 35.75], [38.3, 35.8], [37.65, 35.95]]
+      - side: byz
+        label: Belisarius
+        phase: 2
+        via: [[40.9, 37.2], [39.7, 37.2], [38.75, 37.1], [38.0, 36.75], [37.7, 36.35], [38.2, 36.0], [38.95, 35.97]]
+outcome:
+  title: A peace without an end date
+  body:
+    - "Neither empire won. By the peace of 532 each gave back the forts it had taken, and the Romans moved the commander of their frontier troops from Dara back to Constantina. The Persians kept Iberia, where the war had begun, and never restored its king. The Iberians who had fled to Constantinople could choose to stay or go home."
+    - "Rome paid 11,000 pounds of gold, once, instead of a yearly sum for the guarding of the Caucasus passes. Lazica stayed under Rome. The peace gave Justinian the army with which he took Africa the next year. Khosrow watched those victories with growing alarm, Procopius writes, and broke the peace in 540."
+  facts:
+    - [Result, "No clear winner; Eternal Peace of 532"]
+    - [Land, "Forts in Lazica and Persian Armenia given back; Iberia stayed under Persia"]
+    - [Killed, "About 8,000 Persians at Dara (Procopius); no count for the whole war"]
+    - [Money, "11,000 pounds of gold from Rome to Persia"]

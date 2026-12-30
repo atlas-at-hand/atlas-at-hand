@@ -2,7 +2,7 @@ id: ottoman-conquest-of-the-morea
 name: Ottoman conquest of the Morea
 start: "1458-05"
 end: "1461-07"
-tier: C
+tier: B
 summary: The conquest of the Despotate of the Morea, the last Byzantine state in Greece, by Mehmed II. The despots Thomas and Demetrios Palaiologos, brothers of the last emperor, quarrelled constantly and neglected their tribute. In May 1458 Mehmed invaded, took the Acrocorinth after a siege and annexed the north of the peninsula, including Corinth and Patras, leaving the brothers the south as tributaries. When they went to war with each other again, Thomas seeking help from the West and Demetrios from the Ottomans, Mehmed returned in 1460. Demetrios surrendered Mystras on 29 May 1460 and went into Ottoman service; Thomas fled to Corfu and Rome. Castles such as Salmeniko held out until July 1461. Venice kept Modon, Coron, Nauplia and Argos, and Monemvasia placed itself under the pope and later Venice.
 countries: [gr]
 sides:
@@ -10,14 +10,133 @@ sides:
     name: Despotate of the Morea
     polities: [byzantium]
     ink: purple
+    moves: Moves of the despots
+    success: Success of the despots
   - id: ott
     name: Ottoman Empire
     polities: [ottoman]
     ink: teal
+    moves: Ottoman moves
+    success: Ottoman success
 notes:
   - Mystras fell on 29 May 1460, seven years to the day after Constantinople. Venice’s attempt to take the peninsula in the war of 1463–1479 has its own entry.
+  - The map gives the whole peninsula to the despots until 1460, because its areas are too large to show the part the sultan took in 1458.
 sources:
   - title: Ottoman conquest of the Morea (Wikipedia)
     url: https://en.wikipedia.org/wiki/Ottoman_conquest_of_the_Morea
   - title: Despotate of the Morea (Wikipedia)
     url: https://en.wikipedia.org/wiki/Despotate_of_the_Morea
+  - title: Thomas Palaiologos (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Thomas_Palaiologos
+  - title: Demetrios Palaiologos (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Demetrios_Palaiologos
+steps:
+  - title: The siege of Acrocorinth
+    date: May – October 1458
+    when: "1458-05-15"
+    borders: "1458-10"
+    countries: [gr]
+    commanders: [mehmed-ii]
+    body:
+      - After the fall of Constantinople the last emperor’s brothers, Thomas and Demetrios Palaiologos, kept the Morea as tributaries of the sultan. They were three years behind with their payments, and Mehmed heard that they were asking the West for help. On 15 May 1458 he entered the peninsula. He left part of his army before the Acrocorinth, the rock above Corinth, and led the rest through the mountains of the interior, taking castles. Mouchli gave up after he had cut off its water. The people of Patras had fled before he came, and the citadel surrendered.
+      - The Acrocorinth held out until 6 August, when it ran short of food and its last commander, Matthew Asen, gave it up. The brothers had to leave the sultan the northern part of the peninsula with Corinth and Patras, and promise tribute for what remained to them. Thousands of people were taken away to live in Constantinople, which Mehmed was filling again.
+    facts:
+      - [Mehmed enters the Morea, "15 May 1458"]
+      - [Acrocorinth surrenders, "6 August 1458"]
+      - [Tribute afterwards, "3,000 gold pieces a year"]
+    markers:
+      - kind: taken
+        side: ott
+        name: Acrocorinth
+        date: 6 August 1458
+        text: The fortress surrenders after nearly three months, short of food.
+        lonlat: [22.872, 37.891]
+      - kind: taken
+        side: ott
+        name: Mouchli
+        date: Summer 1458
+        text: Mehmed cuts the water supply, and the town in the middle of the Morea gives up after three days.
+        lonlat: [22.47, 37.48]
+      - kind: taken
+        side: ott
+        name: Patras
+        date: Summer 1458
+        text: The people have fled, and the citadel surrenders. Mehmed invites them to come back.
+        lonlat: [21.735, 38.245]
+        lp: l
+    arrows:
+      - side: ott
+        label: Mehmed II
+        phase: 1
+        via: [[23.2, 38.3], [23.1, 38.0], [22.9, 37.92]]
+      - side: ott
+        label: Mehmed II
+        phase: 2
+        via: [[22.75, 37.85], [22.4, 37.8], [22.45, 37.55], [22.1, 37.8], [21.8, 38.18]]
+      - side: ott
+        label: Mehmed II
+        phase: 3
+        via: [[21.85, 38.27], [22.2, 38.2], [22.75, 37.95]]
+  - title: Mystras without a fight
+    date: May 1460 – July 1461
+    when: "1460-05-31"
+    borders: "1460-07"
+    countries: [gr]
+    commanders: [mehmed-ii]
+    body:
+      - In January 1459 Thomas attacked the Ottoman garrisons and his brother’s towns together, with a few hundred soldiers sent by the pope and the duchess of Milan. Demetrios turned to the sultan. In the spring of 1460 Mehmed came for both of them. His men stood before Mystras on 29 May, seven years to the day after Constantinople had fallen. Two days later the sultan arrived himself, and Demetrios came out to him and gave up his capital. His wife and daughter had to go with the sultan.
+      - Mehmed then went west against Thomas’s towns. Some opened their gates. At Kastritza the men were killed and the women and children enslaved, and at Gardiki, where thousands had taken refuge, the sources speak of 6,000 dead. After that most castles gave up. Thomas sailed for Corfu in July. The castle of Salmeniko on the Gulf of Corinth held out until July 1461 under Graitzas Palaiologos, and its garrison was allowed to leave.
+    facts:
+      - [Mystras surrenders, "29–31 May 1460"]
+      - [Thomas leaves for Corfu, "July 1460"]
+      - [Salmeniko surrenders, "July 1461"]
+    markers:
+      - kind: taken
+        side: ott
+        name: Mystras
+        date: 31 May 1460
+        text: Demetrios Palaiologos gives up the capital of the despotate to the sultan.
+        lonlat: [22.383, 37.067]
+      - kind: toll
+        side: ott
+        name: Gardiki
+        date: Summer 1460
+        text: The sources give 6,000 people killed after the town surrendered. The site is approximate.
+        lonlat: [22.05, 37.22]
+        lp: l
+      - kind: held
+        side: mor
+        name: Salmeniko
+        date: until July 1461
+        text: The last castle of the Morea holds out for a year after the despots are gone.
+        lonlat: [21.97, 38.27]
+      - kind: held
+        side: mor
+        name: Monemvasia
+        date: "1460"
+        text: The rock on the sea does not surrender. It puts itself under the pope and in 1464 under Venice.
+        lonlat: [23.05, 36.69]
+    arrows:
+      - side: ott
+        label: Mehmed II
+        phase: 1
+        via: [[22.85, 37.85], [22.55, 37.55], [22.42, 37.3], [22.4, 37.12]]
+      - side: ott
+        label: Mehmed II
+        phase: 2
+        via: [[22.35, 37.15], [22.15, 37.25], [21.85, 37.1], [21.7, 36.98]]
+      - side: mor
+        label: Thomas
+        phase: 3
+        via: [[21.6, 36.9], [21.0, 37.4], [20.4, 38.5], [19.95, 39.55]]
+outcome:
+  title: The end of the Byzantine Morea
+  body:
+    - The peninsula became an Ottoman province, apart from the harbours of Venice, Modon, Coron, Nauplia and Argos, and the rock of Monemvasia. With it went the last land ruled by the family of the Byzantine emperors in Greece.
+    - Demetrios lived on the income of some islands and the town of Ainos that the sultan gave him, and died a monk at Edirne in 1470. Thomas brought the head of the apostle Andrew from Patras to Rome and died there in 1465. The pope saw to the upbringing of his children, and his daughter Zoe, later called Sophia, married Ivan III of Moscow.
+    - How many people died or were enslaved is not known. The chroniclers give 6,000 dead at Gardiki, and about 10,000 people were sent from the Morea to live in the suburbs of Constantinople.
+  facts:
+    - [Result, "Ottoman conquest of the Despotate of the Morea"]
+    - [Land, "The Morea to the Ottoman Empire, except the Venetian harbours and Monemvasia"]
+    - [Killed at Gardiki, "6,000, by the chroniclers"]
+    - [Moved to Constantinople, "about 10,000 people in 1460"]
