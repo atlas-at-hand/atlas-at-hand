@@ -1,0 +1,571 @@
+id: fall-of-the-berlin-wall-1989
+name: The fall of the Berlin Wall
+kind: event
+checked: true
+city: berlin
+streets: true
+passages:   # the crossings of the border, where the 3D city shows only the strip and the Wall
+  - [[13.40420, 52.55444], [13.40240, 52.55455], [13.40020, 52.55470], [13.39840, 52.55477], [13.39700, 52.55485], [13.39500, 52.55500]]
+  - [[13.38070, 52.51648], [13.38010, 52.51640], [13.37900, 52.51632], [13.37772, 52.51627], [13.37660, 52.51622], [13.37500, 52.51612]]
+  - [[13.38990, 52.51030], [13.38997, 52.50990], [13.39004, 52.50950], [13.39018, 52.50860], [13.39030, 52.50775], [13.39038, 52.50700]]
+  - [[13.37950, 52.50978], [13.37830, 52.50962], [13.37640, 52.50955], [13.37500, 52.50945]]
+summary: >-
+  For 28 years a wall has kept the people of East Germany from the west of Berlin. In the autumn of 1989 they march for freedom, first in Leipzig.
+  On the evening of 9 November a party official says on television that they may travel, at once. He is mistaken about the hour. Thousands walk to
+  the border, and before midnight an officer at Bornholmer Straße lets them all through.
+start: 1989-10-09T17:00
+end: 1989-11-12T14:00
+view: {center: [13.3960, 52.5290], height: 9000, tilt: 45, heading: 0}
+sides:
+  - {id: people, name: People of East Germany, ink: orange}
+  - {id: west, name: People of the West, ink: blue}
+  - {id: border, name: Border guards and passport officers, ink: olive}
+  - {id: party, name: The leaders in East Berlin, ink: red}
+
+places:
+  - {name: Nikolaikirche in Leipzig, at: [12.37890, 51.34030], text: "The church of St Nicholas. People have met here for prayers for peace on Monday evenings since 1982."}
+  - {name: Bornholmer Straße crossing, at: [13.40060, 52.55440], text: "One of the crossings between the two halves of the city, with huts for passports and customs, at the east end of the Bösebrücke. The 3D city shows the ground without its huts."}
+  - {name: Bösebrücke, at: [13.39830, 52.55478], text: "A steel bridge over the railway. The border runs under it, and its west end is in West Berlin."}
+  - {name: International Press Centre, at: [13.39500, 52.51200], text: "In Mohrenstraße. East German television shows the press conference from here as it happens."}
+  - {name: Central Committee, at: [13.39950, 52.51420], text: "The head office of the Socialist Unity Party, which has ruled East Germany since the state began."}
+  - {name: Checkpoint Charlie, at: [13.39041, 52.50754], text: "The crossing in Friedrichstraße for foreigners, diplomats and the soldiers of the Western powers."}
+  - {name: Brandenburg Gate, at: [13.37772, 52.51627], text: "It stands inside the border strip. The Wall in front of it is low, three metres high, and almost as thick, so that people can stand on it."}
+  - {name: Schöneberg Town Hall, at: [13.34380, 52.48480], text: "The seat of West Berlin’s government."}
+  - {name: Potsdamer Platz, at: [13.37650, 52.50950], text: "The busiest square of Berlin before the war. In 1989 it is an empty strip of sand between two walls."}
+  - {name: Kurfürstendamm, at: [13.33350, 52.50380], text: "The main shopping street of West Berlin."}
+
+units:
+  - id: leipzig
+    side: people
+    name: Marchers in Leipzig
+    type: crowd
+    strength: 70000
+    track:
+      - {t: 1989-10-09T17:00, at: [12.37890, 51.34030], frontage_m: 60, depth_m: 60, note: "Monday prayers begin in the Nikolaikirche and three other churches. A crowd waits outside.", told: ["Mondays at 5 p.m. (Wikipedia)", "17:00"]}
+      - {t: 1989-10-09T18:10, at: [12.37890, 51.34030], frontage_m: 20, depth_m: 300, state: moving, note: "They come out with burning candles in their hands."}
+      - {t: 1989-10-09T18:30, at: [12.38150, 51.33900], frontage_m: 30, depth_m: 600, state: moving, note: "They set out round the ring road of the old town. The hours of the march are estimates."}
+      - {t: 1989-10-09T19:00, at: [12.38100, 51.34400], frontage_m: 30, depth_m: 900, state: moving}
+      - {t: 1989-10-09T19:25, at: [12.37290, 51.34440], frontage_m: 30, depth_m: 900, state: moving, note: "They pass the Reformed church, where two men film them from the tower."}
+      - {t: 1989-10-09T19:40, at: [12.36970, 51.34140], frontage_m: 30, depth_m: 900, state: moving, note: "They pass the office of the secret police, the Stasi, at the Round Corner. Nobody stops them."}
+      - {t: 1989-10-09T20:10, at: [12.37200, 51.33600], frontage_m: 30, depth_m: 900}
+      - {t: 1989-10-09T20:40, at: [12.37200, 51.33600], frontage_m: 30, depth_m: 300, state: gone}
+  - id: alexanderplatz
+    side: people
+    name: People on Alexanderplatz
+    type: crowd
+    track:
+      - {t: 1989-11-04T11:00, at: [13.41360, 52.52185], frontage_m: 150, depth_m: 110, facing: 120, note: "Between 250,000 and 500,000 people demand free speech, a free press and the right to assemble. The organisers count up to a million.", told: ["from the morning to the afternoon (Chronik der Mauer)", "09:00", "15:00"]}
+      - {t: 1989-11-04T14:30, at: [13.41360, 52.52185], frontage_m: 150, depth_m: 110, facing: 120, state: gone}
+  - id: reporters
+    side: west
+    name: Reporters
+    type: crowd
+    track:
+      - {t: 1989-11-09T17:50, at: [13.39500, 52.51200], frontage_m: 16, depth_m: 14, indoors: true, note: "Reporters from many countries fill the hall. For nearly an hour they hear nothing new."}
+      - {t: 1989-11-09T18:58, at: [13.39500, 52.51200], frontage_m: 16, depth_m: 14, indoors: true, note: "Some hurry out of the hall to their telephones."}
+      - {t: 1989-11-09T19:10, at: [13.39500, 52.51200], frontage_m: 16, depth_m: 14, indoors: true, state: gone}
+  - id: stream
+    side: people
+    name: People on the bridge
+    type: crowd
+    track:
+      - {t: 1989-11-09T21:35, at: [13.40180, 52.55460], frontage_m: 6, depth_m: 10, state: moving, note: "Small groups are let in, stamped and let out. They run across the bridge and cheer."}
+      - {t: 1989-11-09T21:41, at: [13.39700, 52.55485], frontage_m: 6, depth_m: 14}
+      - {t: 1989-11-09T21:55, at: [13.39700, 52.55485], frontage_m: 6, depth_m: 14, state: gone}
+      - {t: 1989-11-09T23:32, at: [13.40180, 52.55460], frontage_m: 16, depth_m: 60, facing: 278, state: moving, note: "Thousands stream into the crossing, past the empty desks and over the bridge."}
+      - {t: 1989-11-09T23:38, at: [13.39880, 52.55475], frontage_m: 16, depth_m: 330, facing: 278, note: "West Berlin’s police report a stream of people “like ants”. The guards have drawn back.", told: ["at 11.37 p.m. (West Berlin police)", "23:37", "23:38"]}
+      - {t: 1989-11-10T00:15, at: [13.39880, 52.55475], frontage_m: 16, depth_m: 330, facing: 278, note: "About 20,000 people have crossed since half past eleven, by the estimate of the officer in charge.", told: ["between 11.30 p.m. and 12.15 a.m. (the head of the crossing)", "00:15"]}
+      - {t: 1989-11-10T03:00, at: [13.39880, 52.55475], frontage_m: 14, depth_m: 200, facing: 278, note: "Many are on their way home again."}
+      - {t: 1989-11-10T05:00, at: [13.39880, 52.55475], frontage_m: 14, depth_m: 100, facing: 278, state: gone}
+  - id: bornholmer
+    side: people
+    name: People at the barrier
+    type: crowd
+    track:
+      - {t: 1989-11-09T19:08, at: [13.40275, 52.55452], frontage_m: 9, depth_m: 5, facing: 278, strength: 20, note: "Ten or twenty people ask at the barrier whether they may cross."}
+      - {t: 1989-11-09T19:30, at: [13.40280, 52.55452], frontage_m: 14, depth_m: 10, facing: 278, strength: 100, note: "Now 50 to 100 stand there. The guards ask them to come back tomorrow.", told: ["towards 7.30 p.m. (the historian Hertle)", "19:20", "19:40"]}
+      - {t: 1989-11-09T20:30, at: [13.40290, 52.55451], frontage_m: 18, depth_m: 22, facing: 278, note: "More than a hundred are here. The passport officers can no longer see how far back the crowd goes.", told: ["at 8.30 p.m. (Hertle)", "20:30"]}
+      - {t: 1989-11-09T21:00, at: [13.40320, 52.55449], frontage_m: 20, depth_m: 65, facing: 278, note: "They shout for the barrier to open. Behind them cars stand in a queue more than a kilometre long.", told: ["towards 9 p.m. (Hertle)", "20:50", "21:10"]}
+      - {t: 1989-11-09T21:30, at: [13.40350, 52.55447], frontage_m: 22, depth_m: 105, facing: 278, strength: 1000, note: "Between 500 and 1,000 people have come.", told: ["at 9.30 p.m. (Chronik der Mauer)", "21:30"]}
+      - {t: 1989-11-09T23:00, at: [13.40430, 52.55442], frontage_m: 26, depth_m: 220, facing: 278, note: "Thousands press against the crossing. They call in chorus “Open the gate!” and “We’ll come back!”", told: ["towards 11 p.m. (Chronik der Mauer)", "22:50", "23:10"]}
+      - {t: 1989-11-09T23:28, at: [13.40425, 52.55442], frontage_m: 26, depth_m: 230, facing: 278, state: engaged, note: "They push the wire fence in front of the crossing aside."}
+      - {t: 1989-11-10T00:15, at: [13.40425, 52.55442], frontage_m: 24, depth_m: 230, facing: 278}
+      - {t: 1989-11-10T02:30, at: [13.40425, 52.55442], frontage_m: 18, depth_m: 100, facing: 278, state: gone}
+  - id: bornholmer-guards
+    side: border
+    name: Staff of the crossing
+    type: infantry
+    commander: jaeger
+    strength: 37
+    track:
+      - {t: 1989-11-09T18:30, at: [13.40120, 52.55452], frontage_m: 26, depth_m: 10, facing: 98, note: "14 passport officers, five border guards and 16 to 18 customs officers. The passport officers wear the uniform of the guards, but they belong to the Stasi."}
+      - {t: 1989-11-09T21:05, at: [13.40120, 52.55452], frontage_m: 26, depth_m: 10, facing: 98, note: "A silent alarm calls in 50 to 60 more passport officers. They have pistols and a few submachine guns. The officers think it hopeless to use them.", told: ["towards 9 p.m. (Hertle)", "20:50", "21:10"]}
+      - {t: 1989-11-09T21:32, at: [13.40120, 52.55452], frontage_m: 26, depth_m: 10, facing: 98, state: engaged, note: "They open three desks and let the loudest go."}
+      - {t: 1989-11-09T23:32, at: [13.40110, 52.55430], frontage_m: 26, depth_m: 8, facing: 0, state: disabled, note: "They unlock the barrier and step back."}
+      - {t: 1989-11-10T02:00, at: [13.40110, 52.55430], frontage_m: 26, depth_m: 8, facing: 0, state: gone}
+  - id: wedding
+    side: west
+    name: West Berliners at the bridge
+    type: crowd
+    track:
+      - {t: 1989-11-09T23:00, at: [13.39600, 52.55492], frontage_m: 18, depth_m: 30, facing: 98, note: "They wait at the west end of the bridge. When they came is an estimate."}
+      - {t: 1989-11-09T23:40, at: [13.39600, 52.55492], frontage_m: 20, depth_m: 50, facing: 98, note: "They cheer everybody who comes across."}
+      - {t: 1989-11-10T03:00, at: [13.39600, 52.55492], frontage_m: 18, depth_m: 30, facing: 98, state: gone}
+  - id: cafe
+    side: west
+    name: Guests of the Café Adler
+    type: crowd
+    strength: 8
+    track:
+      - {t: 1989-11-09T20:06, at: [13.39042, 52.50735], frontage_m: 4, depth_m: 4, state: moving, note: "They come out of the café beside Checkpoint Charlie with sparkling wine and fresh coffee. Their number is an estimate."}
+      - {t: 1989-11-09T20:10, at: [13.39032, 52.50772], frontage_m: 5, depth_m: 3, facing: 0, note: "They want to drink with the East German guards. “We don’t drink on duty,” say the guards, friendly but firm.", told: ["at 8.10 p.m. (Hertle)", "20:10"]}
+      - {t: 1989-11-09T20:16, at: [13.39032, 52.50772], frontage_m: 5, depth_m: 3, state: moving}
+      - {t: 1989-11-09T20:20, at: [13.39042, 52.50735], frontage_m: 4, depth_m: 4, state: gone}
+  - id: charlie-west
+    side: west
+    name: Crowd at Checkpoint Charlie
+    type: crowd
+    track:
+      - {t: 1989-11-09T21:30, at: [13.39042, 52.50715], frontage_m: 14, depth_m: 35, facing: 355, note: "Several hundred people have gathered on the western side.", told: ["towards 9.30 p.m. (Hertle)", "21:20", "21:40"]}
+      - {t: 1989-11-09T22:05, at: [13.39042, 52.50718], frontage_m: 14, depth_m: 50, facing: 355, note: "Sixty or seventy of them walk over the white line into East Berlin. They go back when they are asked to.", told: ["at 10.05 p.m. (Hertle)", "22:05"]}
+      - {t: 1989-11-09T22:45, at: [13.39042, 52.50705], frontage_m: 16, depth_m: 110, facing: 355, strength: 3000, note: "About 3,000 people stand right up to the line. They shout “Let us in!”", told: ["at 10.45 p.m. (the officer on duty)", "22:45"]}
+      - {t: 1989-11-10T00:05, at: [13.39042, 52.50705], frontage_m: 16, depth_m: 110, facing: 355, state: moving, note: "The gates are open, and people walk both ways. No guard knows any more who came from where.", told: ["at 12.05 a.m. (Stasi report)", "00:05"]}
+      - {t: 1989-11-10T00:14, at: [13.39022, 52.50830], frontage_m: 14, depth_m: 160, facing: 355}
+      - {t: 1989-11-10T04:00, at: [13.39022, 52.50830], frontage_m: 14, depth_m: 80, facing: 355, state: gone}
+  - id: charlie-east
+    side: people
+    name: East Berliners in Friedrichstraße
+    type: crowd
+    track:
+      - {t: 1989-11-09T21:30, at: [13.39002, 52.50958], frontage_m: 8, depth_m: 6, facing: 175, note: "The first few ask at the barrier how one can travel now.", told: ["towards 9.30 p.m. (Hertle)", "21:20", "21:40"]}
+      - {t: 1989-11-09T22:45, at: [13.38998, 52.50982], frontage_m: 11, depth_m: 50, facing: 175, note: "Several hundred wait on foot and in cars. They shout “Let us out!”", told: ["at 10.45 p.m. (the officer on duty)", "22:45"]}
+      - {t: 1989-11-10T00:05, at: [13.38998, 52.50982], frontage_m: 11, depth_m: 50, facing: 175, state: moving}
+      - {t: 1989-11-10T00:13, at: [13.39040, 52.50690], frontage_m: 14, depth_m: 60, facing: 175}
+      - {t: 1989-11-10T01:30, at: [13.39040, 52.50690], frontage_m: 14, depth_m: 60, facing: 175, state: gone}
+  - id: charlie-guards
+    side: border
+    name: Guards at Checkpoint Charlie
+    type: infantry
+    strength: 200
+    track:
+      - {t: 1989-11-09T20:00, at: [13.39025, 52.50790], frontage_m: 14, depth_m: 6, facing: 175}
+      - {t: 1989-11-09T22:40, at: [13.39025, 52.50788], frontage_m: 18, depth_m: 4, facing: 175, note: "They put their submachine guns away in the armoury and form a chain in front of the Wall. About 200 armed men are on the crossing."}
+      - {t: 1989-11-09T23:05, at: [13.39025, 52.50788], frontage_m: 18, depth_m: 4, facing: 175, note: "They push a few East Berliners at a time through a small gate to the west. Then they lock all the gates.", told: ["at 11.05 p.m. (the crossing’s logbook)", "23:05"]}
+      - {t: 1989-11-10T00:05, at: [13.39016, 52.50870], frontage_m: 16, depth_m: 8, facing: 175, state: disabled}
+      - {t: 1989-11-10T04:00, at: [13.39016, 52.50870], frontage_m: 16, depth_m: 8, facing: 175, state: gone}
+  - id: gate-west
+    side: west
+    name: Crowd west of the Gate
+    type: crowd
+    track:
+      - {t: 1989-11-09T22:44, at: [13.37585, 52.51618], frontage_m: 40, depth_m: 18, facing: 85, strength: 500, note: "Some 400 to 500 people have come. A few hit the Wall with hammers.", told: ["at 10.44 p.m. (West Berlin police)", "22:44"]}
+      - {t: 1989-11-09T23:55, at: [13.37560, 52.51617], frontage_m: 70, depth_m: 45, facing: 85, note: "Now there are several thousand.", told: ["a few minutes before midnight (Hertle)", "23:50", "23:59"]}
+      - {t: 1989-11-10T05:00, at: [13.37560, 52.51617], frontage_m: 60, depth_m: 40, facing: 85, note: "Two to three thousand are still here. The square rings with hammers and chisels."}
+      - {t: 1989-11-10T14:00, at: [13.37560, 52.51617], frontage_m: 90, depth_m: 60, facing: 85, note: "Thousands from both halves of the city fill the square and the Wall."}
+      - {t: 1989-11-11T07:00, at: [13.37560, 52.51617], frontage_m: 80, depth_m: 45, facing: 85, note: "After hours of hammering, a piece of the Wall south of the Gate is about to come loose.", told: ["at 7 a.m. (Chronik der Mauer)", "07:00"]}
+      - {t: 1989-11-11T12:00, at: [13.37500, 52.51612], frontage_m: 50, depth_m: 40, facing: 85, note: "Their own police park vans before the Wall and keep them back."}
+      - {t: 1989-11-11T18:00, at: [13.37500, 52.51612], frontage_m: 50, depth_m: 30, facing: 85, state: gone}
+  - id: on-the-wall
+    side: west
+    name: People on the Wall
+    type: crowd
+    track:
+      - {t: 1989-11-09T23:56, at: [13.37684, 52.51621], frontage_m: 50, depth_m: 3, facing: 85, note: "They climb up and stay. The guards turn a hose on them. It helps for a moment only.", told: ["a few minutes before midnight (Hertle)", "23:50", "23:59"]}
+      - {t: 1989-11-10T01:15, at: [13.37684, 52.51621], frontage_m: 50, depth_m: 3, facing: 85, note: "They dance on the Wall, and many jump down on the eastern side."}
+      - {t: 1989-11-10T05:00, at: [13.37684, 52.51621], frontage_m: 50, depth_m: 3, facing: 85, note: "Several hundred hold the top of the Wall."}
+      - {t: 1989-11-10T23:00, at: [13.37684, 52.51621], frontage_m: 50, depth_m: 3, facing: 85, note: "Under the lights of television many are drunk. They shout “The Wall must go!” and take sledgehammers to it.", told: ["at 11 p.m. (Chronik der Mauer)", "23:00"]}
+      - {t: 1989-11-11T08:50, at: [13.37684, 52.51621], frontage_m: 50, depth_m: 3, facing: 85, state: moving, note: "Border guards climb up and send them down, without any violence.", told: ["at 8.50 a.m. (G.)", "08:50"]}
+      - {t: 1989-11-11T08:58, at: [13.37580, 52.51618], frontage_m: 60, depth_m: 12, facing: 85}
+      - {t: 1989-11-11T10:30, at: [13.37580, 52.51618], frontage_m: 60, depth_m: 12, facing: 85, state: gone}
+  - id: cadets
+    side: border
+    name: Officer cadets at the Gate
+    type: infantry
+    strength: 39
+    track:
+      - {t: 1989-11-10T00:00, at: [13.37730, 52.51626], frontage_m: 40, depth_m: 6, facing: 265, note: "Young men from the officers’ school. 39 of them guard a stretch that five companies held before.", told: ["at midnight (G., one of them)", "00:00"]}
+      - {t: 1989-11-10T01:12, at: [13.37800, 52.51630], frontage_m: 40, depth_m: 6, facing: 85, state: routed, note: "About 300 people come from their own side of the city. They step back.", told: ["at 1.10 a.m. (Hertle)", "01:08", "01:15"]}
+      - {t: 1989-11-10T01:16, at: [13.37810, 52.51690], frontage_m: 30, depth_m: 8, facing: 180, note: "Their orders are to stand aside and on no account to use their guns."}
+      - {t: 1989-11-10T03:00, at: [13.37810, 52.51690], frontage_m: 30, depth_m: 8, facing: 180, strength: 447, note: "By now 447 more border troops and 100 policemen have come. They form chains and ask people to leave.", told: ["towards 3 a.m. (Hertle)", "02:50", "03:10"]}
+      - {t: 1989-11-10T03:20, at: [13.37840, 52.51630], frontage_m: 60, depth_m: 8, facing: 85}
+      - {t: 1989-11-10T05:00, at: [13.37840, 52.51630], frontage_m: 60, depth_m: 8, facing: 85, note: "The ground between the Wall and the eastern fence is empty again.", told: ["between 4.30 and 5 a.m. (Stasi report)", "04:30", "05:00"]}
+      - {t: 1989-11-11T06:00, at: [13.37715, 52.51624], frontage_m: 50, depth_m: 6, facing: 265, note: "They are back at the Gate. In the meantime people have painted the Wall and thrown bottles over it.", told: ["at 6 a.m. (G.)", "06:00"]}
+      - {t: 1989-11-11T08:50, at: [13.37715, 52.51624], frontage_m: 50, depth_m: 6, facing: 265, state: moving, note: "They climb the Wall.", told: ["at 8.50 a.m. (G.)", "08:50"]}
+      - {t: 1989-11-11T08:54, at: [13.37685, 52.51621], frontage_m: 50, depth_m: 3, facing: 265, note: "They stand on the Wall and look at the West Berliners. Some of these insult them. Others bring chocolate and coffee, which they do not accept."}
+      - {t: 1989-11-11T15:00, at: [13.37685, 52.51621], frontage_m: 50, depth_m: 3, facing: 265, note: "On the way back many East Germans greet them. “That was new, too,” writes one of them.", told: ["until 3 p.m. (G.)", "15:00"]}
+      - {t: 1989-11-11T15:30, at: [13.37715, 52.51624], frontage_m: 40, depth_m: 6, state: gone}
+  - id: linden
+    side: people
+    name: People from Unter den Linden
+    type: crowd
+    strength: 300
+    track:
+      - {t: 1989-11-10T01:06, at: [13.38560, 52.51685], frontage_m: 14, depth_m: 45, facing: 265, state: moving, note: "Some come from East Berlin. Others are West Berliners who have walked in through the open crossings.", told: ["at 1.06 a.m. (police log)", "01:06"]}
+      - {t: 1989-11-10T01:12, at: [13.38030, 52.51642], frontage_m: 40, depth_m: 10, facing: 265, state: moving, note: "They climb the iron fence of the closed square and walk past the guards.", told: ["at 1.10 a.m. (Hertle)", "01:08", "01:15"]}
+      - {t: 1989-11-10T01:16, at: [13.37800, 52.51628], frontage_m: 40, depth_m: 40, facing: 265, note: "They walk through the Gate, there and back, again and again."}
+      - {t: 1989-11-10T03:10, at: [13.37800, 52.51628], frontage_m: 60, depth_m: 40, facing: 265, note: "Middle-aged people who knew the Gate before the Wall want to touch it once."}
+      - {t: 1989-11-10T04:20, at: [13.37800, 52.51628], frontage_m: 30, depth_m: 20, facing: 265, state: moving}
+      - {t: 1989-11-10T04:35, at: [13.38130, 52.51650], frontage_m: 14, depth_m: 30, state: gone}
+  - id: kudamm
+    side: people
+    name: People on the Kurfürstendamm
+    type: crowd
+    track:
+      - {t: 1989-11-10T01:00, at: [13.33420, 52.50415], frontage_m: 40, depth_m: 300, facing: 60, note: "Strangers from both halves of the city celebrate in the street until the morning."}
+      - {t: 1989-11-10T06:00, at: [13.33420, 52.50415], frontage_m: 40, depth_m: 150, facing: 60, state: gone}
+      - {t: 1989-11-11T10:00, at: [13.33420, 52.50415], frontage_m: 45, depth_m: 420, facing: 60, note: "Far more than a million visitors are in West Berlin. Even people on foot can hardly move here."}
+      - {t: 1989-11-11T20:00, at: [13.33420, 52.50415], frontage_m: 45, depth_m: 420, facing: 60, state: gone}
+  - id: schoeneberg
+    side: west
+    name: Rally at Schöneberg Town Hall
+    type: crowd
+    track:
+      - {t: 1989-11-10T17:00, at: [13.34490, 52.48480], frontage_m: 90, depth_m: 45, facing: 265, note: "Between 20,000 and 40,000 people listen to the mayor, the foreign minister, a former chancellor and the chancellor.", told: ["at 5 p.m. (Chronik der Mauer)", "17:00"]}
+      - {t: 1989-11-10T18:30, at: [13.34490, 52.48480], frontage_m: 90, depth_m: 45, facing: 265, state: gone}
+  - id: potsdamer
+    side: people
+    name: People at Potsdamer Platz
+    type: crowd
+    track:
+      - {t: 1989-11-12T07:30, at: [13.37900, 52.50972], frontage_m: 24, depth_m: 60, facing: 262, note: "East Berliners wait for the new crossing."}
+      - {t: 1989-11-12T08:00, at: [13.37900, 52.50972], frontage_m: 14, depth_m: 60, facing: 262, state: moving, note: "The mayors of both halves of the city open it.", told: ["at 8 a.m. (Chronik der Mauer)", "08:00"]}
+      - {t: 1989-11-12T08:08, at: [13.37640, 52.50955], frontage_m: 14, depth_m: 260, facing: 262, note: "About a million East Germans visit West Berlin on this Sunday."}
+      - {t: 1989-11-12T14:00, at: [13.37640, 52.50955], frontage_m: 14, depth_m: 260, facing: 262}
+  - id: potsdamer-west
+    side: west
+    name: West Berliners at Potsdamer Platz
+    type: crowd
+    track:
+      - {t: 1989-11-12T07:30, at: [13.37545, 52.50946], frontage_m: 32, depth_m: 34, facing: 82}
+      - {t: 1989-11-12T14:00, at: [13.37545, 52.50946], frontage_m: 32, depth_m: 34, facing: 82}
+
+people:
+  - id: masur
+    name: Kurt Masur
+    role: Conductor of the Gewandhaus Orchestra
+    side: people
+    track:
+      - {t: 1989-10-09T17:30, at: [12.38080, 51.33790]}
+      - {t: 1989-10-09T19:00, at: [12.38080, 51.33790]}
+    events:
+      - {t: 1989-10-09T18:00, kind: action, text: "The loudspeakers of the city carry his voice. He reads an appeal for calm that he has written with a cabaret artist, a theologian and three party officials."}
+      - {t: 1989-10-09T19:00, kind: leaves}
+  - id: schefke
+    name: Siegbert Schefke
+    role: Dissident with a camera
+    side: people
+    track:
+      - {t: 1989-10-09T17:30, at: [12.37290, 51.34450], indoors: true}
+      - {t: 1989-10-09T20:30, at: [12.37290, 51.34450], indoors: true}
+      - {t: 1989-11-09T20:40, at: [13.40278, 52.55455]}
+      - {t: 1989-11-09T21:33, at: [13.40278, 52.55455]}
+      - {t: 1989-11-09T21:36, at: [13.40120, 52.55462]}
+      - {t: 1989-11-09T21:40, at: [13.40120, 52.55462]}
+      - {t: 1989-11-09T21:46, at: [13.39640, 52.55490]}
+    events:
+      - {t: 1989-10-09T19:10, kind: action, text: "He and Aram Radomski lie hidden in the tower of the Reformed church and film the march. Western reporters are not allowed into Leipzig."}
+      - {t: 1989-10-09T20:30, kind: leaves, text: "A West German reporter smuggles the film out."}
+      - {t: 1989-10-10T22:30, kind: action, text: "West German television shows the film. It says that an Italian crew made it. People in the East see it too."}
+      - {t: 1989-11-09T20:40, kind: action, text: "He is one of the first who loudly demand to be let through. The hour is an estimate."}
+      - {t: 1989-11-09T21:38, kind: action, text: "A guard stamps his identity card across the photograph. It means that he may not come back, but nobody tells him."}
+      - {t: 1989-11-09T21:46, kind: leaves, text: "He walks into West Berlin with Radomski."}
+    later: "He became a television journalist in Leipzig and has written a book about his life."
+  - id: radomski
+    name: Aram Radomski
+    role: Photographer, once a political prisoner
+    side: people
+    track:
+      - {t: 1989-10-09T17:30, at: [12.37292, 51.34448], indoors: true}
+      - {t: 1989-10-09T20:30, at: [12.37292, 51.34448], indoors: true}
+      - {t: 1989-11-09T20:40, at: [13.40280, 52.55449]}
+      - {t: 1989-11-09T21:33, at: [13.40280, 52.55449]}
+      - {t: 1989-11-09T21:36, at: [13.40122, 52.55464]}
+      - {t: 1989-11-09T21:40, at: [13.40122, 52.55464]}
+      - {t: 1989-11-09T21:46, at: [13.39642, 52.55492]}
+    events:
+      - {t: 1989-10-09T20:30, kind: leaves}
+      - {t: 1989-11-09T21:38, kind: action, text: "His card gets the same stamp as Schefke’s."}
+      - {t: 1989-11-09T21:46, kind: leaves}
+  - id: krenz
+    name: Egon Krenz
+    role: Head of the party since 18 October
+    side: party
+    track:
+      - {t: 1989-11-09T16:00, at: [13.39945, 52.51425], indoors: true}
+      - {t: 1989-11-10T09:30, at: [13.39945, 52.51425], indoors: true}
+    events:
+      - {t: 1989-11-09T16:00, kind: action, text: "He reads the new travel rule to the Central Committee. It is meant for the next day.", told: ["at 4 p.m. (Chronik der Mauer)", "16:00"]}
+      - {t: 1989-11-09T17:30, kind: action, text: "He hands Schabowski the new rule and a text for the press.", told: ["at 5.30 p.m. (Chronik der Mauer)", "17:30"]}
+      - {t: 1989-11-09T20:47, kind: action, text: "The meeting ends. Nobody in it has heard what is going on at the border.", told: ["at 8.47 p.m. (Chronik der Mauer)", "20:47"]}
+      - {t: 1989-11-10T09:00, kind: action, text: "He asks the party’s leaders: “Who got us into this?”", told: ["at 9 a.m. (Chronik der Mauer)", "09:00"]}
+      - {t: 1989-11-10T09:30, kind: leaves}
+    later: "He gave up his posts in December 1989. In 1997 a court sentenced him to six and a half years in prison for the killings at the border, and he served almost four."
+  - id: schabowski
+    name: Günter Schabowski
+    role: The party’s spokesman
+    side: party
+    track:
+      - {t: 1989-11-09T17:30, at: [13.39950, 52.51420], indoors: true}
+      - {t: 1989-11-09T17:42, at: [13.39950, 52.51420], indoors: true}
+      - {t: 1989-11-09T17:55, at: [13.39505, 52.51205], indoors: true}
+      - {t: 1989-11-09T19:25, at: [13.39505, 52.51205], indoors: true}
+    events:
+      - {t: 1989-11-09T18:00, kind: action, text: "He opens his press conference.", told: ["at 6 p.m. (Chronik der Mauer)", "18:00"]}
+      - {t: 1989-11-09T18:53, kind: action, text: "An Italian reporter, Riccardo Ehrman, asks about travel. He takes out the sheet of paper and reads it aloud. When does it begin? “As far as I know, at once, without delay.”", told: ["6.53 p.m. (Hertle)", "18:53"]}
+      - {t: 1989-11-09T19:08, kind: action, text: "An American asks him if this means freedom to travel. “Yes, of course,” he says. He looks at his sheet of paper once more."}
+      - {t: 1989-11-09T19:25, kind: leaves, text: "He drives home to Wandlitz, worn out after days with hardly any sleep. He has no idea what he has set off."}
+    later: "A court convicted him in 1997 for his share in the deaths at the border. He admitted his guilt and spoke against the state he had served. He died in 2015."
+  - id: brokaw
+    name: Tom Brokaw
+    role: Reporter of the American network NBC
+    side: west
+    track:
+      - {t: 1989-11-09T18:00, at: [13.39490, 52.51195], indoors: true}
+      - {t: 1989-11-09T19:20, at: [13.39490, 52.51195], indoors: true}
+      - {t: 1989-11-09T20:00, at: [13.37600, 52.51618]}
+      - {t: 1989-11-09T20:30, at: [13.37600, 52.51618]}
+    events:
+      - {t: 1989-11-09T19:05, kind: action, text: "He is the only one with an interview. The answers seem unreal to him."}
+      - {t: 1989-11-09T19:20, kind: leaves}
+      - {t: 1989-11-09T20:05, kind: action, text: "He reports live from the almost empty square before the Gate. From tomorrow morning, he says, East Germans will be able to cross the Wall. The hour is an estimate."}
+      - {t: 1989-11-09T20:30, kind: leaves}
+  - id: jaeger
+    name: Harald Jäger
+    role: Lieutenant colonel, on duty at the passport control
+    side: border
+    track:
+      - {t: 1989-11-09T18:30, at: [13.40080, 52.55438], indoors: true}
+      - {t: 1989-11-09T19:22, at: [13.40080, 52.55438], indoors: true}
+      - {t: 1989-11-09T19:25, at: [13.40225, 52.55456]}
+      - {t: 1989-11-09T19:50, at: [13.40225, 52.55456]}
+      - {t: 1989-11-09T19:53, at: [13.40080, 52.55438], indoors: true}
+      - {t: 1989-11-09T22:20, at: [13.40080, 52.55438], indoors: true}
+      - {t: 1989-11-09T22:23, at: [13.39905, 52.55470]}
+      - {t: 1989-11-09T22:40, at: [13.39905, 52.55470]}
+      - {t: 1989-11-09T22:43, at: [13.40080, 52.55438], indoors: true}
+      - {t: 1989-11-09T23:50, at: [13.40080, 52.55438], indoors: true}
+      - {t: 1989-11-09T23:53, at: [13.39980, 52.55440], indoors: true}
+      - {t: 1989-11-10T00:30, at: [13.39980, 52.55440], indoors: true}
+    events:
+      - {t: 1989-11-09T18:53, kind: action, text: "He is eating his supper in front of the television. “That is nonsense,” he says, and leaves his food. He rings his superior in the Stasi. “Wait,” says the colonel, “and send them back.”"}
+      - {t: 1989-11-09T19:30, kind: action, text: "He tells the people at the barrier that he has no orders to let them out.", told: ["towards 7.30 p.m. (Hertle)", "19:20", "19:40"]}
+      - {t: 1989-11-09T21:10, kind: action, text: "He asks by telephone to be allowed to let them go. By accident he hears a general ask whether he can judge the situation, or whether he is only afraid.", told: ["shortly after 9 p.m. (Hertle)", "21:01", "21:15"]}
+      - {t: 1989-11-09T21:20, kind: command, text: "He gets his order. Let the loudest go, stamp their photographs, and do not let them come back.", told: ["9.20 p.m. (Hertle)", "21:20"]}
+      - {t: 1989-11-09T22:25, kind: action, text: "Parents stand crying on the bridge. Their children are asleep at home, and the guards will not let them back in. He says that he will make an exception. The hour is an estimate."}
+      - {t: 1989-11-09T23:30, kind: command, text: "He rings his superior. “It cannot be held any longer. I am stopping the checks and letting the people out.”", told: ["towards 11.30 p.m. (Hertle)", "23:25", "23:35"]}
+      - {t: 1989-11-09T23:55, kind: action, text: "He goes to an old hut to be alone and cry. A captain already stands there in tears."}
+      - {t: 1989-11-10T00:30, kind: leaves}
+    later: "He lost his post in 1990, when the Stasi was closed down. He was out of work for almost two years, ran a newspaper shop and worked as a watchman. He has told his story in a book. He called that night the most terrible and the most beautiful thing he ever lived through."
+  - id: sens
+    name: Manfred Sens
+    role: Major, on duty for the border troops
+    side: border
+    track:
+      - {t: 1989-11-09T18:45, at: [13.40110, 52.55440], indoors: true}
+      - {t: 1989-11-09T19:08, at: [13.40110, 52.55440], indoors: true}
+      - {t: 1989-11-09T19:12, at: [13.40228, 52.55452]}
+      - {t: 1989-11-09T23:29, at: [13.40228, 52.55452]}
+      - {t: 1989-11-09T23:32, at: [13.39905, 52.55480]}
+      - {t: 1989-11-10T00:20, at: [13.39905, 52.55480]}
+    events:
+      - {t: 1989-11-09T19:12, kind: action, text: "He lives close by. Some of the people who want to go to the west are his neighbours."}
+      - {t: 1989-11-09T20:00, kind: action, text: "He asks his regiment for orders. It has none. “Leave the weapons where they are, so that nothing happens,” is the advice."}
+      - {t: 1989-11-09T23:33, kind: action, text: "He opens the barrier on the bridge."}
+      - {t: 1989-11-10T00:20, kind: leaves}
+  - id: young-reader
+    name: A young man
+    role: His name is not told
+    side: people
+    track:
+      - {t: 1989-11-09T20:20, at: [13.40270, 52.55450]}
+      - {t: 1989-11-09T21:00, at: [13.40270, 52.55450]}
+    events:
+      - {t: 1989-11-09T20:36, kind: action, text: "A policeman has just told the crowd through a loudspeaker to go home. He takes the report of the state’s news agency out of his pocket and reads it aloud.", told: ["shortly after 8.30 p.m. (Hertle)", "20:31", "20:45"]}
+      - {t: 1989-11-09T21:00, kind: leaves}
+  - id: petschull
+    name: Jürgen Petschull
+    role: West German journalist
+    side: west
+    track:
+      - {t: 1989-11-10T01:06, with: linden}
+    events:
+      - {t: 1989-11-10T01:20, kind: action, text: "He climbs the fence too and stands under the columns. “Complete strangers embrace. Many weep,” he writes. “Some stroke the cold stone.”"}
+      - {t: 1989-11-10T02:30, kind: leaves}
+  - id: g
+    name: G.
+    role: Officer cadet, known by one letter of his name
+    side: border
+    track:
+      - {t: 1989-11-10T00:00, with: cadets}
+    events:
+      - {t: 1989-11-10T01:30, kind: action, text: "“For many a world had collapsed,” he writes to his family. “We felt let down.”"}
+      - {t: 1989-11-11T12:00, kind: action, text: "A girl from West Berlin calls up to him: “Make a good socialism over there, then we’ll come over to you!” He writes that it gave him strength."}
+      - {t: 1989-11-11T15:30, kind: leaves}
+    later: "He sent his letter on 11 November. It is printed in a book of memories of that night."
+  - id: staff-officer
+    name: An officer of the border command
+    role: His name is not given
+    side: border
+    track:
+      - {t: 1989-11-10T02:30, at: [13.37850, 52.51640]}
+      - {t: 1989-11-10T02:44, at: [13.37850, 52.51640]}
+      - {t: 1989-11-10T02:47, at: [13.37730, 52.51626]}
+      - {t: 1989-11-10T02:52, at: [13.37850, 52.51640]}
+      - {t: 1989-11-10T04:30, at: [13.37850, 52.51640]}
+    events:
+      - {t: 1989-11-10T02:35, kind: action, text: "He asks people to go home. “It doesn’t work,” he finds. Everybody wants to walk through the Gate just once."}
+      - {t: 1989-11-10T02:46, kind: action, text: "He pushes a woman in a wheelchair through the Gate and back again. The hour is an estimate."}
+      - {t: 1989-11-10T04:30, kind: leaves}
+  - id: brandt
+    name: Willy Brandt
+    role: Mayor of West Berlin when the Wall was built, later chancellor
+    side: west
+    track:
+      - {t: 1989-11-10T14:00, at: [13.37590, 52.51605]}
+      - {t: 1989-11-10T14:40, at: [13.37590, 52.51605]}
+      - {t: 1989-11-10T17:00, at: [13.34448, 52.48485]}
+      - {t: 1989-11-10T18:15, at: [13.34448, 52.48485]}
+    events:
+      - {t: 1989-11-10T14:10, kind: action, text: "At the Wall he and the mayor, Walter Momper, ask people to climb down.", told: ["in the early afternoon (Chronik der Mauer)", "13:00", "15:00"]}
+      - {t: 1989-11-10T14:40, kind: leaves}
+      - {t: 1989-11-10T17:20, kind: action, text: "He speaks at the town hall where he was mayor."}
+      - {t: 1989-11-10T18:15, kind: leaves}
+  - id: kohl
+    name: Helmut Kohl
+    role: Chancellor of West Germany
+    side: west
+    track:
+      - {t: 1989-11-10T17:00, at: [13.34449, 52.48475]}
+      - {t: 1989-11-10T18:15, at: [13.34449, 52.48475]}
+    events:
+      - {t: 1989-11-10T17:45, kind: action, text: "He was on a state visit to Poland the night before. Much of the crowd boos him. He asks people to stay calm and speaks of the unity of the nation."}
+      - {t: 1989-11-10T18:15, kind: leaves}
+
+moments:
+  - t: 1989-10-09T18:40
+    title: Seventy thousand in Leipzig
+    view: {center: [12.85, 51.95], size_km: [230, 180]}
+    body:
+      - "Germany has been two states since 1949. The eastern one is ruled by a single party, and its people may not leave. Since the summer tens of thousands have fled through Hungary and Prague. Others march. Every Monday they come out of the Nikolaikirche in Leipzig, and each week there are more of them."
+      - "A week ago the police beat them. The newspaper has printed a threat to stop them “with weapons in hand”. Tonight about 70,000 people walk round the old town with candles. The police and the soldiers do not step in."
+    facts: [["Marchers on 9 October", "about 70,000"], ["On 16 October", "more than 100,000"], ["On 23 October", "about 300,000"]]
+    doubt: "Who decided not to use force is disputed. Egon Krenz has claimed it. Historians find that officials in Leipzig decided, and that his answer came when the march was over."
+  - t: 1989-11-04T11:40
+    title: Half a million at Alexanderplatz
+    view: {center: [13.4134, 52.5216], height: 900, tilt: 52, heading: -20}
+    body:
+      - "The old leader, Erich Honecker, has fallen. In East Berlin a crowd fills Alexanderplatz to demand free speech, a free press and the right to assemble. Actors, writers and a pastor speak. So do men of the state, among them Günter Schabowski of the party’s leadership. When a former general of the secret police speaks, people whistle at him."
+      - "In these days more than 40,000 people leave for the West through Czechoslovakia. To stop this, the leaders need a new rule for travel."
+    facts: [["People on the square", "250,000 to 500,000"]]
+  - t: 1989-11-09T18:50
+    title: At once, without delay
+    view: {center: [13.3962, 52.5127], height: 850, tilt: 50, heading: 10}
+    body:
+      - "Schabowski has talked to the press for almost an hour, live on television. He did not hear his colleagues discuss the new rule. He has it on a sheet of paper that Krenz gave him an hour before he began. It says that East Germans may apply for trips abroad and will soon get permission."
+      - "The rule should begin tomorrow morning. A reporter asks when it takes effect. Schabowski turns his papers over. “As far as I know, at once, without delay.” For West Berlin too? “Yes, yes.”"
+    facts: [["The question", "18:53"], ["End of the press conference", "19:00:54"], ["First report that the border opens", "19:05"]]
+    doubt: "Several reporters called out at the same time. Who asked when the rule begins has been disputed ever since."
+  - t: 1989-11-09T19:28
+    title: The first at the barrier
+    view: {center: [13.4016, 52.5546], height: 330, tilt: 55, heading: -60}
+    body:
+      - "Workers, students and artists live around Bornholmer Straße in the north of East Berlin. Some have seen Schabowski on television and walk over to have a look. The officer on duty at the passport control, Harald Jäger, has done this work for 25 years. He too saw it, over his supper."
+      - "Now he stands at the barrier with Major Sens of the border troops. He has rung his superior in the Stasi, the secret police, and nobody has told him anything. He asks the people to come back tomorrow. They stay."
+    facts: [["Killed at the Berlin Wall since 1961", "at least 140 people"]]
+    doubt: "The 3D city has the Wall and the strip of 1989, but not the huts and barriers of the crossing. Where exactly each man stood is an estimate."
+  - t: 1989-11-09T20:31
+    title: Not here and not today
+    view: {center: [13.4030, 52.5545], height: 330, tilt: 55, heading: -75}
+    body:
+      - "A police car has arrived. An officer speaks through its loudspeaker. “It is not possible to let you leave here and today.” They should go to the police in the morning and apply. A young man pulls the official report out of his pocket and reads it to him aloud."
+      - "At eight o’clock the main news of West German television reported that East Germany opens its border. More and more people come to see for themselves, and their cars begin to fill the street."
+    facts: [["Waiting at three crossings at 20:15", "80, by the police count"], ["Staff at Bornholmer Straße", "about 37"]]
+  - t: 1989-11-09T21:21
+    title: Let the loudest out
+    view: {center: [13.4005, 52.5546], height: 420, tilt: 52, heading: -40}
+    body:
+      - "Jäger has asked to let the people go. The answer is a trick. He should let the loudest out, and have a stamp put half across the photograph in their identity cards. Those who have the stamp may not come home. They are thrown out of their country without knowing it."
+      - "Two of the first are Siegbert Schefke and Aram Radomski, who filmed the march in Leipzig. But the others see that some are let through. They shout louder. And soon the first come back over the bridge, happy, to go home to their children. The guards refuse them, and some begin to cry. Jäger lets them in, against his orders."
+    facts: [["People at the barrier at 21:30", "500 to 1,000"]]
+    doubt: "At another crossing, in Sonnenallee, a mother and her daughter of 18 were told that they would have to stay in the West. They quarrelled, because the daughter wanted to go all the same. Then a second officer said that they could come back."
+  - t: 1989-11-09T22:42
+    title: Let us in, let us out
+    view: {center: [13.3902, 52.5084], height: 480, tilt: 52, heading: 20}
+    body:
+      - "At Checkpoint Charlie most of the crowd is on the western side. Earlier the tenant of the café on the corner brought the guards a tray of sparkling wine and hot coffee, and they sent him back. Now 3,000 people press forward."
+      - "In the West the evening news begins with the words that the gates in the Wall stand wide open. It is not true yet. The guards lock every gate and hear the West Berliners call “Let us in!” in front and the East Berliners “Let us out!” behind."
+    facts: [["West of the checkpoint", "about 3,000"], ["East of it", "several hundred"]]
+    doubt: "The guards had put their submachine guns away. One of their officers said nine years later that he feared one thing most: somebody might jump over the Wall, and somebody else might shoot."
+  - t: 1989-11-09T23:29
+    title: We are opening everything
+    view: {center: [13.4006, 52.5547], height: 560, tilt: 54, heading: -50}
+    body:
+      - "Thousands stand at Bornholmer Straße and shout for the gate. They push the wire fence aside. Jäger fears for the lives of his men, and for what could happen if somebody reached for their guns. No order comes from above. He rings his superior and says that he will stop the checks."
+      - "“We’re opening the floodgates!” a colleague tells Major Sens. The barrier goes up. People run through the crossing and over the bridge, some without any papers, and strangers on the other side cheer them."
+    facts: [["The barrier opens", "about 23:30"], ["Across the bridge by 0:15", "about 20,000 people, by estimate"]]
+    doubt: "Most accounts say half past eleven. Others give 23:07 or 23:29. An officer of another crossing, at Waltersdorfer Chaussee on the edge of the city, said in 2009 that he had opened his earlier. That is in doubt."
+  - t: 1989-11-10T00:02
+    title: Every gate in the city
+    view: {center: [13.3902, 52.5082], height: 700, tilt: 50, heading: 15}
+    body:
+      - "Two minutes after midnight the police of East Berlin note that all the crossings between the two halves of the city are open. At Checkpoint Charlie people walk in both directions, and the guards have stopped asking for papers."
+      - "The army raises the alert for the regiments at the Wall, about 12,000 men. No further orders follow. The commander of the border troops in Berlin has told his officers to keep calm, to avoid any clash and not to use their guns. The generals and ministers who could decide something else say nothing in public."
+    facts: [["All crossings open", "0:02"], ["Alert for the border regiments", "0:20"]]
+  - t: 1989-11-10T01:10
+    title: Through the Brandenburg Gate
+    view: {center: [13.3775, 52.5164], height: 420, tilt: 55, heading: -70}
+    body:
+      - "The Gate has stood alone in the border strip for 28 years. West Berliners have climbed onto the Wall in front of it and dance there. Then about 300 people come down Unter den Linden from the east, climb the fence and walk up to it, past 39 young cadets."
+      - "They go through it and back, again and again. Strangers embrace, and many weep. An officer who has come to send them away pushes a woman in a wheelchair through the Gate, and then back again. Before five in the morning the guards have cleared the square, with words alone."
+    facts: [["From the east", "about 300 people"], ["Border troops brought in by 3:00", "447"]]
+  - t: 1989-11-10T14:05
+    title: The day after
+    view: {center: [13.3770, 52.5164], height: 620, tilt: 52, heading: 60}
+    body:
+      - "At eight this morning the state tried to ask for visas again. It was impossible. Long queues stand before the banks of West Berlin, where every visitor from the East gets 100 marks as a welcome. In the shops ten of their own marks buy as much as one of the West."
+      - "Thousands stand on the Wall at the Brandenburg Gate. Willy Brandt was mayor when it was built, and asks them to climb down. What few people know is that the East German army has put a division and an air assault regiment on alert since one o’clock."
+    facts: [["Welcome money", "100 marks each"], ["A month’s average pay in the East", "less than 100 marks of the West at this rate"]]
+  - t: 1989-11-10T17:05
+    title: Speeches at the town hall
+    view: {center: [13.3447, 52.4848], height: 520, tilt: 52, heading: -80}
+    body:
+      - "The politicians of the West speak at Schöneberg Town Hall. Chancellor Kohl was in Warsaw last night and has flown in. Many in the crowd support the mayor’s party and boo him. He warns against rash words and speaks of the unity of the nation."
+      - "In Moscow the foreign minister says that the events are East Germany’s own affair. The Soviet Union has 350,000 soldiers in the country. They stay in their barracks."
+    facts: [["At the rally", "20,000 to 40,000 people"]]
+  - t: 1989-11-11T08:48
+    title: Soldiers on the Wall
+    view: {center: [13.3770, 52.5164], height: 380, tilt: 55, heading: 40}
+    body:
+      - "All night people have worked on the Wall with sledgehammers, and by morning a piece of it is close to falling. The cadets climb up, ask everybody to get down, and line up along the top. On the other side the West Berlin police draw up their vans to keep the crowd away."
+      - "The defence minister rings a general. Would he march to Berlin with two regiments to clear the Wall? The general asks if there is really no other way. There is. By one o’clock the Gate is quiet, and the alert is called off."
+    facts: [["Visitors in West Berlin that Saturday", "well over a million"]]
+    doubt: "The call about the two regiments is known from what the general said about it."
+  - t: 1989-11-12T07:58
+    title: A road through the strip
+    view: {center: [13.3770, 52.5096], height: 640, tilt: 52, heading: -20}
+    body:
+      - "At Potsdamer Platz the mayors of East and West Berlin open a new crossing on the empty strip. A million people visit the West on this Sunday. At one o’clock the defence minister says on television that guards may no longer shoot at the border."
+      - "Most visitors go home again in the evening. But the state that needed the Wall does not last a year more. The Brandenburg Gate opened on 22 December. On 3 October 1990 East Germany joined the West, and Germany was one country."
+    facts: [["The Wall stood", "13 August 1961 to 9 November 1989"], ["Germany united", "3 October 1990"]]
+
+notes:
+  - "The hours and words of the night come mostly from the historian Hans-Hermann Hertle, who worked through the logbooks of the police, the border troops and the Stasi and talked to many of those who were there. The website Chronik der Mauer prints chapters of the 2019 edition of his book, and we read those. The quotations are our translations from German."
+  - "Harald Jäger and Manfred Sens told their stories years later. Nobody has found the logbook of the passport control at Bornholmer Straße, so for what happened inside the crossing there is hardly anything but memories."
+  - "Everybody who is named here was in public office or has told the story in public. Those whose names the sources leave out stay without a name."
+  - "The places where groups stood within a square or a street, their width and the ways between places are estimates. So is each hour that has no words of a source with it. The march in Leipzig is drawn on the known ring road, at a pace that we guessed."
+sources:
+  - {title: "Hans-Hermann Hertle, Sofort, unverzüglich (2019), on the press conference", url: "https://www.chronik-der-mauer.de/material/184399/hans-hermann-hertle-9-november-1989-18-00-uhr-schabowskis-auftritt"}
+  - {title: "Hertle, on the crossing at Bornholmer Straße", url: "https://www.chronik-der-mauer.de/material/184406/hans-hermann-hertle-9-november-1989-20-30-24-00-uhr-grenzuebergang-bornholmer-strasse-wir-fluten-jetzt"}
+  - {title: "Hertle, on Checkpoint Charlie", url: "https://www.chronik-der-mauer.de/material/184404/hans-hermann-hertle-9-november-1989-grenzuebergang-checkpoint-charlie-lasst-uns-rein-lasst-uns-raus"}
+  - {title: "Hertle, on the crossing in Sonnenallee", url: "https://www.chronik-der-mauer.de/material/184403/hans-hermann-hertle-9-november-1989-grenzuebergang-sonnenallee-alles-aufmachen"}
+  - {title: "Hertle, on the Brandenburg Gate", url: "https://www.chronik-der-mauer.de/material/184405/hans-hermann-hertle-9-november-1989-brandenburger-tor-tanz-auf-der-mauer"}
+  - {title: "Letter of an officer cadet to his family, 11 November 1989", url: "https://www.chronik-der-mauer.de/material/178901/brief-eines-offiziersschuelers-der-grenztruppen-an-seine-angehoerigen-ost-berlin-11-november-1989"}
+  - {title: "Chronik der Mauer, November 1989, hour by hour", url: "https://www.chronik-der-mauer.de/chronik/_year1989/_month11/?month=11&year=1989"}
+  - {title: "Chronik der Mauer, The people killed at the Berlin Wall", url: "https://www.chronik-der-mauer.de/todesopfer/"}
+  - {title: "Wikipedia (German), Harald Jäger", url: "https://de.wikipedia.org/wiki/Harald_Jäger"}
+  - {title: "Wikipedia (German), Siegbert Schefke", url: "https://de.wikipedia.org/wiki/Siegbert_Schefke"}
+  - {title: "Wikipedia (German), Montagsdemonstrationen 1989/1990 in der DDR", url: "https://de.wikipedia.org/wiki/Montagsdemonstrationen_1989/1990_in_der_DDR"}
+  - {title: "Wikipedia (German), Alexanderplatz-Demonstration", url: "https://de.wikipedia.org/wiki/Alexanderplatz-Demonstration"}
+  - {title: "Wikipedia, Fall of the Berlin Wall", url: "https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall"}
+  - {title: "Wikipedia, Egon Krenz", url: "https://en.wikipedia.org/wiki/Egon_Krenz"}
+  - {title: "Wikipedia, Günter Schabowski", url: "https://en.wikipedia.org/wiki/Günter_Schabowski"}

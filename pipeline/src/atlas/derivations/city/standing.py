@@ -86,7 +86,9 @@ class Standing:
         return [(shapely.LineString([p[:2] for p in entry["points"]]), entry["width"]) for entry in self.index["lines"] if entry["kind"] in kinds and self._now(entry)]
 
     def streets(self) -> list[tuple[shapely.LineString, float]]:
-        return [(shapely.LineString(way["points"]), way["width"]) for way in self.index["ways"] if self._now(way) and way["surface"] != "rail"]
+        """The streets with their widths, without the rings of earth that draw bare ground, as in the death strip of Berlin."""
+        return [(shapely.LineString(way["points"]), way["width"]) for way in self.index["ways"]
+                if self._now(way) and way["surface"] != "rail" and not (way["surface"] == "earth" and way["points"][0] == way["points"][-1])]
 
     @cached_property
     def _depth(self) -> np.ndarray:
