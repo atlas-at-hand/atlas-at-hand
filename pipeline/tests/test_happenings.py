@@ -22,9 +22,20 @@ EVENT = {
     "sources": [],
 }
 
+WALL = {"id": "wall", "side": "one", "name": "A wall", "kind": "wall", "from": "-44-03-15T09:00", "points": [[12.48, 41.89], [12.49, 41.89]], "basis": "Its course is a guess."}
+DITCH = {"id": "ditch", "side": "one", "name": "A ditch", "kind": "trench", "ground": ["Ditch"], "basis": "Dug out in 1990", "estimate": False}
+GROUND = {"features": [
+    {"kind": "ditch", "name": "Ditch", "from": "-44-03-15T08:00", "until": "-44-03-15T11:00"},
+    {"kind": "earthwork", "name": "Ditch", "from": "-44-03-15T09:00"},
+    {"kind": "hill", "name": "Moat"},
+]}
+
 
 def made(tmp_path, monkeypatch, **changes):
     monkeypatch.setattr(happenings, "CONTENT", tmp_path)
+    monkeypatch.setattr(happenings, "GROUNDS", tmp_path / "grounds")
+    (tmp_path / "grounds").mkdir(exist_ok=True)
+    (tmp_path / "grounds" / "a-meeting.yaml").write_text(yaml.safe_dump(GROUND))
     (tmp_path / "a-meeting.yaml").write_text(yaml.safe_dump({**EVENT, **changes}))
     return happenings.everything()
 
@@ -53,6 +64,14 @@ def test_days_follow_the_calendar_of_their_time():
     ({"days": False}, "no hours"),
     ({"city": None, "frozen": True}, "frozen is a city"),
     ({"units": [{**EVENT["units"][0], "track": [{"t": "-44-03-15T10:00", "at": [12.48, 41.89], "route": "told"}]}]}, "a route is told only"),
+    ({"lines": [{**WALL, "side": "two"}]}, "no side two"),
+    ({"lines": [{**WALL, "id": "guests"}]}, "guests is used twice"),
+    ({"lines": [{**WALL, "ground": ["Rampart"]}]}, "either `points` or `ground`"),
+    ({"lines": [{**DITCH, "ground": ["Moat"]}]}, "no line 'Moat'"),
+    ({"lines": [{**WALL, "until": "-44-03-14T20:00"}]}, "begin before it ends"),
+    ({"units": [{**EVENT["units"][0], "type": "infantry", "figures": 200}]}, "only a crowd"),
+    ({"units": [{**EVENT["units"][0], "figures": 5000}]}, "less than or equal to 600"),
+    ({"snow": [{"center": [12.48, 41.89], "radius_km": 0, "basis": "A guess"}]}, "greater than 0"),
 ])
 def test_faults_are_named(tmp_path, monkeypatch, changes, fault):
     _, faults = made(tmp_path, monkeypatch, **changes)
@@ -68,6 +87,20 @@ def test_a_story_may_say_that_its_days_and_ways_are_not_known(tmp_path, monkeypa
     assert [point.get("sure") for point in story["units"][0]["track"]] == [True, None]
     plain = happenings.written(made(tmp_path, monkeypatch)[0][0])
     assert "days" not in plain and "hypothetical" not in plain
+
+
+def test_walls_trenches_and_snow_have_their_times(tmp_path, monkeypatch):
+    snow = {"center": [12.48, 41.89], "radius_km": 30, "until": "-44-03-15T00:00", "basis": "It snowed."}
+    found, faults = made(tmp_path, monkeypatch, lines=[WALL, DITCH], snow=[snow])
+    assert not faults
+    story = happenings.written(found[0])
+    wall, ditch = story["lines"]
+    assert wall == {"id": "wall", "side": "one", "name": "A wall", "kind": "wall", "at": [(12.48, 41.89), (12.49, 41.89)], "basis": "Its course is a guess", "from": 33 * 60}
+    # The ditch stands from its first part on, and its second part is never taken away.
+    assert (ditch["ground"], ditch["from"], ditch.get("until"), ditch["measured"]) == (["Ditch"], 32 * 60, None, True)
+    assert story["snow"] == [{"at": (12.48, 41.89), "radius": 30, "basis": "It snowed", "until": 24 * 60}]
+    plain = happenings.written(made(tmp_path, monkeypatch)[0][0])
+    assert "lines" not in plain and "snow" not in plain
 
 
 def test_a_story_may_have_a_frozen_city_and_no_ways(tmp_path, monkeypatch):

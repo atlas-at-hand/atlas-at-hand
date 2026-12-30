@@ -2,7 +2,7 @@
 // each a list of its own that typing filters, showing the one on the map.
 
 import { useMemo } from 'react';
-import { formatSpan, formatYear } from '../chronology';
+import { formatYear } from '../chronology';
 import { countryName, eraLabels, locale, type MessageKey, t } from '../i18n';
 import type { CommanderEntry } from '../regions/timeline';
 import { inUse, type Route } from '../roads/roads';
@@ -11,7 +11,7 @@ import type { Story } from '../state/mapState';
 import { type WarEntry, warsIn } from '../wars/wars';
 import { happeningGroups } from './HappeningPanel';
 import { Picker, type PickerGroup, type PickerOption } from './Picker';
-import { goodsOf, routeYears, stepCount, warYears } from './words';
+import { goodsOf, lifeYears, routeYears, stepCount, warYears } from './words';
 
 export interface CityChoice {
   id: string;
@@ -91,8 +91,8 @@ export function Explore(props: ExploreProps) {
   }, [countries, regions, wars]);
 
   const commanderGroups = useMemo((): PickerGroup[] => (!commanders ? [] : [{
-    options: [...commanders].sort((a, b) => a.born - b.born).map(({ id, name, born, died }) => ({
-      key: id, text: name, detail: formatSpan(born, died, { locale, eraLabels, today: '', circa: String }),
+    options: [...commanders].sort((a, b) => a.born - b.born).map((one) => ({
+      key: one.id, text: one.name, detail: lifeYears(one),
     })),
   }]), [commanders]);
 
