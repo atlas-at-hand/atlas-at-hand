@@ -93,6 +93,22 @@ sources:
     url: https://www.gutenberg.org/ebooks/57268
   - title: "The Letters and Speeches of Oliver Cromwell, ed. Thomas Carlyle and S. C. Lomas, vol. 1 (Methuen, 1904), Internet Archive"
     url: https://archive.org/details/cu31924024898292
+  - title: "Short Memorials of Thomas Lord Fairfax (1699), Internet Archive"
+    url: https://archive.org/details/shortmemorialsof00fair
+  - title: "Clements Markham, A Life of the Great Lord Fairfax (Macmillan, 1870), Internet Archive"
+    url: https://archive.org/details/alifegreatlordf01markgoog
+  - title: "The Autobiography of Joseph Lister of Bradford (1842), Internet Archive"
+    url: https://archive.org/details/autobiographyofj00listuoft
+  - title: "S. R. Gardiner, History of the Great Civil War, vol. 4, Internet Archive"
+    url: https://archive.org/details/in.ernet.dli.2015.172829
+  - title: "Joshua Sprigge, Anglia Rediviva (1647, printed again in 1854), Internet Archive"
+    url: https://archive.org/details/angliaredivivaen00spri
+  - title: "Battle of Nantwich (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Battle_of_Nantwich
+  - title: "Battle of Langport (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Battle_of_Langport
+  - title: "Battle of Torrington (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Battle_of_Torrington
 steps:
   - title: The Covenant and the Irish rising
     date: 1637–1641
@@ -211,12 +227,80 @@ steps:
         label: Essex
         phase: 1
         via: [[-2.22, 52.19], [-1.85, 52.18], [-1.52, 52.15]]
+  - title: The Fairfaxes in the West Riding
+    date: October 1642 – July 1643
+    when: "1643-01-23"
+    borders: "1643-10-11"
+    countries: [gb]
+    commanders: [thomas-fairfax]
+    view:
+      center: [-1.05, 53.76]
+      size: [150, 110]
+    body:
+      - The cloth towns of the West Riding, Leeds, Bradford, Halifax and Wakefield, lived by weaving and mostly sided with Parliament. The gentry of Yorkshire mostly sided with the King. Lord Fairfax and his son Sir Thomas led the smaller party, with little money and few trained soldiers. In January 1643 Sir Thomas stormed Leeds with 1,200 to 1,300 men, half of them trained soldiers and the rest people from the towns and farms, with scythes and clubs. In March the King’s cavalry rode down such men on Seacroft Moor and took many prisoners. Their wives and children came to him day after day and begged for them. To get prisoners to exchange for them he attacked Wakefield in May and took about 1,400.
+      - The Earl of Newcastle came with a far larger army and beat the Fairfaxes at Adwalton Moor on 30 June. Bradford was full of the wounded, and only one barrel of powder was left. Before dawn on 2 July Sir Thomas broke out of the town with about 50 horsemen. Anne Fairfax, who rode behind an officer, was captured. Joseph Lister, an apprentice, stayed in the town and wrote later of the weeping and wringing of hands. People expected a massacre, because Newcastle was said to have ordered one. It did not come, and Lister put the dead at no more than half a score. The soldiers sold what they had plundered at a fair outside the town, and the streets lay full of chaff, feathers and meal from the beds and sacks they had cut open.
+    facts:
+      - [Leeds taken, "23 January 1643, with 40 to 50 killed"]
+      - [Adwalton Moor, "3,000 against 10,000 to 12,000 by Sir Thomas’s own count; modern counts are closer together"]
+      - [Lady Fairfax, "Captured, and sent on to Hull by Newcastle in his own coach"]
+    markers:
+      - kind: taken
+        side: parl
+        name: Leeds
+        date: 23 January 1643
+        text: Fairfax’s men came along both sides of the river and forced the barricades in the streets after two hours.
+        lonlat: [-1.545, 53.797]
+        lp: r
+      - kind: battle
+        side: roy
+        name: Seacroft Moor
+        date: 30 March 1643
+        text: The day was hot, and Fairfax’s foot soldiers had gone into the houses to look for drink. Goring’s cavalry caught them on the open moor.
+        lonlat: [-1.45, 53.825]
+        lp: r
+      - kind: taken
+        side: parl
+        name: Wakefield
+        date: 21 May 1643
+        text: Stormed in the early morning by about 1,100 men, who had expected 800 or 900 defenders and found 3,000.
+        lonlat: [-1.5, 53.683]
+        lp: r
+      - kind: battle
+        side: roy
+        name: Battle of Adwalton Moor
+        date: 30 June 1643
+        text: Newcastle’s pikemen broke the Fairfaxes’ line when it seemed to be winning, and Yorkshire was lost.
+        lonlat: [-1.664, 53.751]
+        lp: b
+      - kind: taken
+        side: roy
+        name: Bradford
+        date: 2 July 1643
+        text: The townspeople had hung woolsacks on the church tower to protect it from the cannon.
+        lonlat: [-1.75, 53.795]
+        lp: l
+      - kind: held
+        side: parl
+        name: Hull
+        date: July 1643
+        text: Fairfax reached the port after forty hours on horseback, shot through the wrist. His small daughter had fainted on the way and had been left at a house. He sent a ship for her the next day.
+        lonlat: [-0.332, 53.744]
+        lp: r
+    arrows:
+      - side: roy
+        label: Newcastle
+        phase: 1
+        via: [[-1.1, 53.94], [-1.35, 53.8], [-1.5, 53.72], [-1.63, 53.74]]
+      - side: parl
+        label: Sir Thomas Fairfax
+        phase: 2
+        via: [[-1.72, 53.8], [-1.55, 53.79], [-1.07, 53.783], [-0.8, 53.6], [-0.44, 53.69], [-0.34, 53.73]]
   - title: Cromwell in the eastern counties
     date: January – October 1643
     when: "1643-05-13"
     borders: "1643-10-11"
     countries: [gb]
-    commanders: [oliver-cromwell]
+    commanders: [oliver-cromwell, thomas-fairfax]
     body:
       - Oliver Cromwell, member of Parliament for Cambridge, was 43 and had never been a soldier when the war began. He had seen Parliament’s cavalry beaten at Edgehill, and he told his cousin John Hampden why. The troopers, he said, were “old decayed serving-men, tapsters, and such kind of fellows”, and they would never stand up to gentlemen. In January 1643 he went home to raise men who believed in the cause. He took gentlemen as officers when he could get them, and plain men when he could not. “I had rather have a plain russet-coated captain that knows what he fights for, and loves what he knows”, he wrote, “than that which you call a gentleman and is nothing else.” He fined his men for swearing, forbade plunder, and wrote letter after letter to get them their pay.
       - The counties of East Anglia had joined in the Eastern Association to keep the war outside their borders, and the Earl of Newcastle’s Royalists were coming south towards them. Cromwell’s regiment beat a larger body of cavalry near Grantham in May. In July he took Burghley House and beat the Royalists who were besieging Gainsborough, and when Newcastle’s whole army came up he covered the retreat, a few troops at a time turning to face the enemy. On 11 October, at Winceby in Lincolnshire, he and Sir Thomas Fairfax routed the Royalist horse in half an hour. The same day the garrison of Hull drove off its besiegers. In January 1644 Cromwell became second in command of the Association’s army.
@@ -282,12 +366,63 @@ steps:
         label: Cromwell and Fairfax
         phase: 4
         via: [[0.02, 52.99], [0.0, 53.1], [-0.03, 53.18]]
+  - title: Nantwich
+    date: November 1643 – January 1644
+    when: "1643-12-29"
+    borders: "1643-10-11"
+    countries: [gb]
+    commanders: [thomas-fairfax]
+    body:
+      - After his truce with the Irish Confederates the King brought regiments home from Ireland to fight in England. Most of these men were English. They had been sent to fight the Irish, and they had been badly fed and paid. Their enemies called them Irish and papists all the same. Lord Byron led several of the regiments through Cheshire. On 26 December his men lit a fire at the door of the church in Barthomley to smoke out the local militia inside, and killed at least twelve of them after they had given themselves up. By January Nantwich was the only town in Cheshire that still held for Parliament, and Byron lay around it in the snow.
+      - Parliament sent Fairfax over the Pennines in midwinter with 1,800 horsemen. He had bought cloth on his own credit for 1,500 of his men. In Manchester he was given foot soldiers so ragged that he wept, he wrote, to see them. On 25 January 1644 a sudden thaw carried away the bridge over the Weaver and left Byron’s army cut in two. Fairfax attacked the half that lay around the church at Acton, and the garrison came out of the town behind it. About 1,500 of the King’s men gave themselves up. Many of them changed sides and joined the army that had taken them. A colonel named George Monck did not. He went to the Tower of London, and sixteen years later he and Fairfax brought the monarchy back.
+    facts:
+      - [Byron’s army, "About 3,800 men"]
+      - [Killed, "Some 200 Royalists"]
+      - [Taken prisoner, "About 1,500"]
+    markers:
+      - kind: battle
+        side: parl
+        name: Battle of Nantwich
+        date: 25 January 1644
+        text: Fairfax’s men drove Byron’s infantry from hedge to hedge until it was shut in around Acton church.
+        lonlat: [-2.52, 53.067]
+        lp: l
+      - kind: event
+        side: roy
+        name: Barthomley
+        date: 26 December 1643
+        text: The dead were mostly men of the local militia. Byron approved of the killing.
+        lonlat: [-2.35, 53.07]
+        lp: r
+      - kind: event
+        side: parl
+        name: Manchester
+        date: January 1644
+        text: Fairfax gathered his infantry here.
+        lonlat: [-2.24, 53.48]
+        lp: r
+      - kind: event
+        side: roy
+        name: Chester
+        date: November 1643
+        text: The regiments from Ireland landed on the Dee and gathered here.
+        lonlat: [-2.89, 53.19]
+        lp: l
+    arrows:
+      - side: roy
+        label: Byron
+        phase: 1
+        via: [[-2.85, 53.17], [-2.6, 53.2], [-2.45, 53.14], [-2.5, 53.08]]
+      - side: parl
+        label: Fairfax
+        phase: 2
+        via: [[-0.45, 52.89], [-1.1, 53.05], [-1.65, 53.3], [-2.2, 53.46], [-2.5, 53.25], [-2.55, 53.1]]
   - title: The Solemn League and Marston Moor
     date: 1643–1644
     when: "1644-01-19"
     borders: "1644-07-16"
     countries: [gb, ie]
-    commanders: [oliver-cromwell]
+    commanders: [oliver-cromwell, thomas-fairfax]
     body:
       - The year 1643 went the King’s way. The Earl of Newcastle beat the Fairfaxes at Adwalton Moor in June and took most of Yorkshire, Royalist cavalry won at Roundway Down in July, and Rupert stormed Bristol, England’s second city, on 26 July. Essex saved Gloucester in September and fought his way home at Newbury. Both sides looked for allies. Charles made a truce with the Irish Confederates so that he could bring troops home, and Parliament agreed the Solemn League and Covenant with the Scots, promising to reform the Church of England on Presbyterian lines in return for an army.
       - In January 1644 about 20,000 Scots under the Earl of Leven crossed the Tweed, and with the Fairfaxes and the Earl of Manchester’s army they besieged York. Rupert relieved the city, then attacked them at Marston Moor on 2 July. More than 40,000 men fought, and Oliver Cromwell’s cavalry broke the Royalist right and won the battle; about 4,000 Royalists were killed. York surrendered on 16 July, and the north was lost to the King. In the south he did better, trapping Essex’s army in Cornwall, where its infantry surrendered at Lostwithiel in September.
@@ -360,7 +495,7 @@ steps:
     when: "1645-02-15"
     borders: "1646-06-24"
     countries: [gb, ie]
-    commanders: [oliver-cromwell]
+    commanders: [oliver-cromwell, thomas-fairfax]
     body:
       - Parliament reorganised its forces as the New Model Army under Sir Thomas Fairfax, with Cromwell commanding the cavalry. On 14 June 1645, at Naseby in Northamptonshire, it destroyed the King’s main field army. Some 4,500 Royalist infantry were captured, and so was the King’s correspondence, which showed him seeking Irish and foreign troops; Parliament published it. Fairfax beat the western Royalists at Langport in July, and in September Rupert surrendered Bristol. The remaining Royalist garrisons fell one by one.
       - In Scotland, James Graham, Marquis of Montrose, leading Highlanders and Irish troops sent from Ulster, won six victories in a year, the last at Kilsyth on 15 August 1645. At Philiphaugh on 13 September a Covenanter army destroyed his force, and prisoners and camp followers were massacred. In Ireland Owen Roe O’Neill beat the Scottish army in Ulster at Benburb in June 1646. By then the war in England was over. On 5 May 1646 Charles gave himself up to the Scottish army besieging Newark, and Oxford surrendered on 24 June.
@@ -426,12 +561,83 @@ steps:
         side: roy
         label: Held by the Royalists, spring 1645 (approximate)
         atoms: [GB-GWN, GB-AGY, GB-CWY, GB-DEN, GB-FLN, GB-WRX, GB-POW, GB-CGN, GB-CMN, GB-PEM, GB-SWA, GB-NTL, GB-BGE, GB-VGL, GB-CRF, GB-RCT, GB-MTY, GB-CAY, GB-BGW, GB-TOF, GB-NWP, GB-MON, GB-CON, GB-DEV, GB-TOB, GB-SOM, GB-BAS, GB-NSM, GB-BST, GB-SGC, GB-DOR, GB-BMH, GB-HEF, GB-WOR, GB-OXF]
+  - title: The New Model Army goes west
+    date: July 1645 – June 1646
+    when: "1645-07-10"
+    borders: "1646-06-24"
+    countries: [gb]
+    commanders: [thomas-fairfax, oliver-cromwell]
+    body:
+      - After Naseby Fairfax marched to Somerset, where Lord Goring commanded the last field army of the King in the south. At Langport on 10 July 1645 two regiments of Welsh foot, most of them raw recruits, held the hedges along the lane by which he had to come. His cavalry charged up that lane and broke Goring’s line. The country people hated Goring’s soldiers, who had robbed them for months. Farmers called clubmen had banded together to keep the soldiers of both sides out of their villages, and they now attacked the men who fled. The next day Fairfax met them at Middlezoy. He promised that his army would pay for what it took, and leave them in peace if they did not help the King.
+      - Bridgwater fell on 23 July. More than 800 women, children and others came out before the end, and a large part of the town burned. Prince Rupert gave up Bristol in September. Through the winter Fairfax worked his way into Devon. At Torrington, in the night of 16 February 1646, 80 barrels of powder blew up in the church, where the captured Royalists had been shut in. The last western army surrendered in Cornwall in March, and Fairfax sent its soldiers home. He offered Oxford terms that let the garrison march out with its flags flying and go home. When it left in June, one of his first orders was a guard for the Bodleian Library.
+    facts:
+      - [Langport, "About 300 Royalists killed and 500 taken prisoner"]
+      - [Bridgwater, "Most of the garrison of 1,500 changed sides"]
+      - [Oxford surrenders, "24 June 1646"]
+    markers:
+      - kind: battle
+        side: parl
+        name: Battle of Langport
+        date: 10 July 1645
+        text: Goring’s men set fire to the town as they fled. Soldiers and townspeople put it out.
+        lonlat: [-2.801, 51.042]
+        lp: r
+      - kind: event
+        side: parl
+        name: Middlezoy
+        date: 11 July 1645
+        text: Fairfax came to terms with the clubmen of Somerset here.
+        lonlat: [-2.89, 51.09]
+        lp: l
+      - kind: siege
+        side: parl
+        name: Bridgwater
+        date: 21–23 July 1645
+        text: Two years later Fairfax asked for lower taxes for the ruined town.
+        lonlat: [-3.003, 51.128]
+        lp: l
+      - kind: taken
+        side: parl
+        name: Bristol
+        date: 10 September 1645
+        text: Rupert surrendered after Fairfax had stormed the outer forts.
+        lonlat: [-2.583, 51.45]
+        lp: r
+      - kind: battle
+        side: parl
+        name: Battle of Torrington
+        date: 16 February 1646
+        text: Fairfax was nearly killed by the explosion in the church. Nobody knows how the powder caught fire.
+        lonlat: [-4.143, 50.953]
+        lp: l
+      - kind: event
+        side: parl
+        name: Truro
+        date: March 1646
+        text: The King’s western army gave up its arms here.
+        lonlat: [-5.051, 50.263]
+        lp: r
+      - kind: taken
+        side: parl
+        name: Oxford
+        date: 24 June 1646
+        text: The King had slipped out of his capital in disguise at the end of April. His garrison laid down its arms on 24 June.
+        lonlat: [-1.258, 51.752]
+        lp: r
+    arrows:
+      - side: parl
+        label: Fairfax
+        phase: 1
+        via: [[-1.0, 52.3], [-1.55, 51.75], [-1.8, 51.3], [-2.45, 50.98], [-2.76, 51.03]]
+      - side: parl
+        phase: 2
+        via: [[-3.0, 51.05], [-3.5, 50.72], [-3.95, 50.85], [-4.35, 50.68], [-5.0, 50.29]]
   - title: The Second Civil War and Preston
     date: 1647–1648
     when: "1647-01-30"
     borders: "1648-12-06"
     countries: [gb]
-    commanders: [oliver-cromwell]
+    commanders: [oliver-cromwell, thomas-fairfax]
     body:
       - The Scots handed Charles over to Parliament in January 1647 on payment of part of the money owed to their army. Parliament’s Presbyterian majority then tried to disband the New Model Army without its arrears of pay, and the army seized the King and marched on London; at Putney its officers and the radical Levellers debated who should have the vote. Charles escaped in November but was held at Carisbrooke Castle on the Isle of Wight, where he signed a secret Engagement with Scottish nobles, who would restore him in return for three years of Presbyterianism in England.
       - In 1648 risings broke out in South Wales, Kent and Essex, and part of the navy mutinied. The army crushed them one by one, the Welsh at St Fagans in May, Kent at Maidstone on 1 June, and Colchester after a siege of eleven weeks, after which two Royalist commanders were shot. On 8 July the Duke of Hamilton led the Engagers’ army into England, and on 17–19 August Cromwell, with fewer men, destroyed it around Preston. On 6 December soldiers under Colonel Thomas Pride kept out of the Commons the members who still wanted a settlement with the King.
@@ -496,12 +702,56 @@ steps:
         label: Fairfax
         phase: 1
         via: [[0.52, 51.27], [0.37, 51.44], [0.6, 51.7], [0.88, 51.88]]
+  - title: The siege of Colchester
+    date: June – August 1648
+    when: "1648-06-13"
+    borders: "1648-12-06"
+    countries: [gb]
+    commanders: [thomas-fairfax]
+    body:
+      - Fairfax broke the rising in Kent at Maidstone on 1 June, in the rain and from street to street. About 500 of the Royalists crossed the Thames with the Earl of Norwich, joined the rising in Essex under Sir Charles Lucas, and shut themselves up in Colchester. The cloth town had been on Parliament’s side. They were some 4,000 men. Fairfax lost at least 500 in his first assault. He then dug ten forts around the town and set out to starve it, while ships closed the river. By August people ate horses, dogs and cats. Hungry women stood with their children before Norwich’s door and cried for bread. The mayor asked Fairfax to let the townspeople leave. He answered that it did not stand with his trust. Fewer mouths meant a longer siege.
+      - On 21 August the Royalists opened a gate and let out a crowd of women and children. Fairfax’s sentries fired over their heads and threatened to strip them. They spent the night at a mill between the lines, and the Royalists took them in again in the morning. When the town gave up on 28 August, the officers had to surrender “to mercy”, which meant that Fairfax could do with them as he liked. That evening his council of war had Sir Charles Lucas and Sir George Lisle shot behind the castle. An Italian officer, Bernardo Guasconi, had already taken off his doublet when he was spared. Fairfax wrote that it was done to satisfy military justice, “and in part of avenge for the innocent blood” they had spilled. Royalists called it murder. The historian S. R. Gardiner thought that it could not be justified. The common soldiers had been promised their lives. They were shut in churches, robbed of their clothes and marched off to ports, many to be shipped to the West Indies or sold for soldiers to Venice.
+    facts:
+      - [Siege, "13 June – 28 August 1648"]
+      - [Fine on the town, "£14,000 in place of plunder. £2,000 was let off, and £2,000 offered to the poor, by Gardiner’s account"]
+      - [Shot after the surrender, "Sir Charles Lucas and Sir George Lisle"]
+    markers:
+      - kind: battle
+        side: parl
+        name: Battle of Maidstone
+        date: 1 June 1648
+        text: Fairfax, ill with gout, led the attack himself.
+        lonlat: [0.524, 51.27]
+        lp: b
+      - kind: siege
+        side: parl
+        name: Colchester
+        date: 13 June – 28 August 1648
+        text: Lisle told the soldiers of the firing party to come closer. One answered that they would hit him. “I have been nearer you when you have missed me”, he said.
+        lonlat: [0.9, 51.89]
+        lp: r
+      - kind: event
+        side: roy
+        name: Stratford and Bow
+        date: Early June 1648
+        text: The Royalists from Kent crossed the Thames here and hoped that London would join them. It did not.
+        lonlat: [-0.01, 51.535]
+        lp: l
+    arrows:
+      - side: roy
+        label: Norwich
+        phase: 1
+        via: [[0.35, 51.4], [0.03, 51.5], [0.2, 51.6], [0.47, 51.735], [0.85, 51.87]]
+      - side: parl
+        label: Fairfax
+        phase: 2
+        via: [[0.5, 51.3], [0.45, 51.42], [0.45, 51.48], [0.5, 51.75], [0.83, 51.86]]
   - title: The regicide and Rathmines
     date: January – August 1649
     when: "1649-01-30"
     borders: "1649-08-02"
     countries: [gb, ie]
-    commanders: [oliver-cromwell]
+    commanders: [oliver-cromwell, thomas-fairfax]
     body:
       - A High Court of Justice set up by the purged Commons tried Charles for treason against his people, and he was beheaded outside the Banqueting House in Whitehall on 30 January 1649. England abolished the monarchy and the House of Lords and became a Commonwealth. The Scots, who had not been consulted, proclaimed his son King Charles II. In Ireland the Confederates and the Royalists under the Marquis of Ormond joined forces and held almost all the country except Dublin and Derry.
       - Cromwell’s name is the third of the 59 on the King’s death warrant. In March he agreed to command the army that was to conquer Ireland. Many of the soldiers did not want to go before they had their arrears of pay, and many agreed with the Levellers, who asked for a democratic republic. In May Cromwell and Fairfax surprised the mutineers by night at Burford in Oxfordshire, and three of them were shot in the churchyard. On 2 August, before the army had sailed, Colonel Michael Jones routed Ormond’s army at Rathmines outside Dublin.

@@ -99,7 +99,7 @@ def lined(features: list[Feature], geography: dict, closed: BaseGeometry, green:
              for f in sorted(geography.get("fires", []), key=lambda f: f["year"])]
     lots, owns, aways = [], [], []
     shapes = dict(geography, opened=[], lost={"areas": []}, streets=[])
-    for block in london.blocks(features, reach.with_roads(shapes), closed):
+    for block in london.blocks_today(features, reach.with_roads(shapes), closed):
         middle = block.representative_point()
         first = reach.years(np.array([middle.coords[0]]))[0][0]
         first = last if np.isnan(first) else first
