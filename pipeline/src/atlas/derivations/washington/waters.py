@@ -35,13 +35,13 @@ BASIN = 5000
 RIVERS = ((38.8650, -77.0450), (38.8000, -77.0350), (38.9000, -77.0650), (38.8700, -76.9950), (38.8700, -77.0230), (38.9200, -77.1050))
 
 
-def rivers(features: list[Feature]) -> BaseGeometry:
-    """The Potomac, the Washington Channel and the Anacostia."""
+def rivers(features: list[Feature], points: tuple[tuple[float, float], ...] = RIVERS) -> BaseGeometry:
+    """The Potomac, the Washington Channel and the Anacostia, or the rivers of another city that touch its `points`."""
     window = shapely.box(-place.HALF, -place.HALF, place.HALF, place.HALF)
     parts = [shapely.make_valid(place.plane(f.shape)).intersection(window) for f in features
              if f.shape.geom_type.endswith("Polygon") and f.tags.get("natural") == "water" and f.tags.get("water") == "river"]
     joined = shapely.union_all([p for p in parts if not p.is_empty]).buffer(4).buffer(-4)
-    seeds = [shapely.Point(place.spot(p)) for p in RIVERS]
+    seeds = [shapely.Point(place.spot(p)) for p in points]
     return shapely.union_all([p for p in place.polygons(joined) if any(p.buffer(30).contains(s) for s in seeds)])
 
 
@@ -55,13 +55,13 @@ def basins(features: list[Feature]) -> list[BaseGeometry]:
 
 def waters(features: list[Feature], geography: dict, river: BaseGeometry, inland: list[BaseGeometry]) -> shores.Waters:
     """The water of each age, by London's rules, with each canal of `canals` as a basin as wide as it was."""
-    dug = [*geography["dug"], *({"name": c["name"], "from": c["from"], "to": c["to"], "area": _area(c)} for c in geography["canals"])]
+    dug = [*geography["dug"], *({"name": c["name"], "from": c["from"], "to": c["to"], "area": canal(c)} for c in geography["canals"])]
     return london.waters(features, {**geography, "dug": dug}, river, inland, AGES, OTHERS)
 
 
-def _area(canal: dict) -> list[list[float]]:
+def canal(entry: dict) -> list[list[float]]:
     """A canal's line, as wide as the canal, as places on the globe."""
-    shape = place.line(canal["points"]).buffer(canal["width"] / 2, cap_style="flat").simplify(1)
+    shape = place.line(entry["points"]).buffer(entry["width"] / 2, cap_style="flat").simplify(1)
     lon, lat = place.to_globe(*np.array(shape.exterior.coords).T)
     return [[float(a), float(o)] for a, o in zip(lat, lon, strict=True)]
 

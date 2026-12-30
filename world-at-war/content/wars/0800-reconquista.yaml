@@ -46,6 +46,24 @@ sources:
     url: https://en.wikipedia.org/wiki/Battle_of_Sagrajas
   - title: El Cid (Wikipedia)
     url: https://en.wikipedia.org/wiki/El_Cid
+  - title: Rodrigo Díaz de Vivar (Spanish Wikipedia)
+    url: https://es.wikipedia.org/wiki/Rodrigo_D%C3%ADaz_de_Vivar
+  - title: "Historia Roderici, in Latin, in Gestas de Rodrigo el Campeador, ed. A. Bonilla, 1911 (Internet Archive)"
+    url: https://archive.org/details/gestasderodrigoe00boniuoft
+  - title: "R. Dozy, Le Cid d’après de nouveaux documents, 1860, with Ibn Bassam’s chapter and the siege of Valencia after Ibn Alqama, in French (Internet Archive)"
+    url: https://archive.org/details/leciddapresdenou00dozy
+  - title: "The memoirs of Abd Allah of Granada on Sagrajas and Aledo, tr. A. T. Tibi, 1986, in English (De Re Militari)"
+    url: https://deremilitari.org/2013/11/warfare-in-eleventh-century-spain-al-andalus-according-to-the-tibyan/
+  - title: "Al-Marrakushi, Histoire des Almohades, tr. E. Fagnan, 1893, in French (Internet Archive)"
+    url: https://archive.org/details/histoiredesalmo00margoog
+  - title: "The Poems of Mu’tamid, King of Seville, tr. D. L. Smith, 1915 (Internet Archive)"
+    url: https://archive.org/details/poemsofmutamidki00almu
+  - title: Battle of Cuarte (Spanish Wikipedia)
+    url: https://es.wikipedia.org/wiki/Batalla_de_Cuarte
+  - title: Siege of Aledo (Spanish Wikipedia)
+    url: https://es.wikipedia.org/wiki/Sitio_de_Aledo
+  - title: Jimena Díaz (Spanish Wikipedia)
+    url: https://es.wikipedia.org/wiki/Jimena_D%C3%ADaz
   - title: Conquest of Zaragoza (1118) (Wikipedia)
     url: https://en.wikipedia.org/wiki/Conquest_of_Zaragoza_(1118)
   - title: Siege of Lisbon (Wikipedia)
@@ -320,56 +338,91 @@ steps:
         label: Alfonso VI
         phase: 2
         via: [[-3.7, 42.35], [-3.69, 41.67], [-3.75, 40.6], [-4.0, 39.9]]
-  - title: Sagrajas and El Cid’s Valencia
-    date: 1086–1102
-    when: "1086"
-    borders: "1102-05-05"
-    countries: [es, ma]
+  - title: A Castilian in the pay of Zaragoza
+    date: 1081–1086
+    when: "1082"
+    borders: "1085-05-25"
+    countries: [es]
+    commanders: [el-cid]
     body:
-      - The fall of Toledo alarmed the taifa kings. Al-Mutamid of Seville and others called on Yusuf ibn Tashfin, emir of the Almoravids, a strict Berber religious movement that had conquered Morocco. His army crossed to Algeciras in the summer of 1086, and on 23 October, at Sagrajas (al-Zallaqa) near Badajoz, it routed Alfonso VI, who escaped wounded. Yusuf went home, but he returned in 1088 and, finding the taifa rulers as divided as ever, deposed them one by one from 1090, beginning with Granada and Seville, until al-Andalus was an Almoravid province.
-      - In the east one Christian leader held his ground. Rodrigo Díaz de Vivar, El Cid, a Castilian noble twice exiled by Alfonso VI, had served the Muslim rulers of Zaragoza and built up a following of his own. He besieged Valencia from 1092, starved it into surrender in June 1094, beat an Almoravid army at Cuarte that October and ruled the city as an independent lord. After his death in 1099 his widow, Jimena, held it until 1102, when Alfonso VI judged it indefensible, evacuated it and set it on fire. The Almoravids entered on 5 May.
+      - "Rodrigo Díaz, a knight from the country round Burgos, had carried the royal standard for Sancho II of Castile. When Sancho was murdered in 1072 he went over to the brother who inherited, Alfonso VI, and married Jimena, a count’s daughter from Asturias. Then, without orders, he raided the land of Toledo, whose king was Alfonso’s client. He brought back 7,000 captives, men and women, says the Historia Roderici, the Latin account of his life. Alfonso banished him. The book blames envious men at court."
+      - "Rodrigo went to Barcelona and from there to Zaragoza, where the Muslim king al-Mutamin took him in and listened to his advice. For about five years he led Zaragoza’s soldiers against the king’s own brother, who held Lleida, Tortosa and Denia, and against that brother’s Christian allies. At Almenar in 1082 he captured the count of Barcelona, and let him go after five days. Round Morella he left no house standing, by the Historia."
+      - "In 1084 he beat the king of Aragon, and the people of Zaragoza, men and women, came out as far as Fuentes to meet him. A Christian in a Muslim king’s service was nothing strange. Rulers of both faiths hired whoever could fight, and most of their wars were with neighbours of their own faith."
+    facts:
+      - [Banished, "late in 1080 or early in 1081"]
+      - [Battle of Almenar, "1082, the count of Barcelona captured"]
+      - [Battle near Morella, "14 August 1084, the king of Aragon beaten"]
+    markers:
+      - kind: capital
+        side: and
+        name: Zaragoza
+        date: 1081–1086
+        text: Rodrigo served three of its Muslim kings, one after the other.
+        lonlat: [-0.883, 41.65]
+        lp: l
+      - kind: battle
+        side: and
+        name: Battle of Almenar
+        date: "1082"
+        text: Rodrigo had advised the king to buy the enemy off. When they refused he fought, and took Count Berenguer Ramon prisoner.
+        lonlat: [0.568, 41.797]
+        lp: t
+      - kind: battle
+        side: and
+        name: Morella
+        date: 14 August 1084
+        text: Rodrigo beat King Sancho Ramírez of Aragon and the ruler of Lleida somewhere between here and the Ebro. The place is disputed.
+        lonlat: [-0.1, 40.62]
+        lp: b
+      - kind: event
+        side: and
+        name: Lleida
+        date: 1081–1086
+        text: The brother and rival of Zaragoza’s king ruled here, with Christian allies of his own.
+        lonlat: [0.627, 41.617]
+        lp: r
+    arrows:
+      - side: and
+        label: Rodrigo Díaz, 1082
+        phase: 1
+        via: [[-0.86, 41.68], [-0.4, 41.85], [0.19, 41.91], [0.53, 41.81]]
+      - side: and
+        label: "1084"
+        phase: 2
+        via: [[-0.87, 41.62], [-0.55, 41.35], [-0.2, 41.0], [-0.11, 40.67]]
+  - title: Sagrajas
+    date: "1086"
+    when: "1086"
+    borders: "1086-10-23"
+    countries: [es, ma]
+    commanders: [yusuf-ibn-tashfin]
+    body:
+      - "The fall of Toledo frightened the taifa kings. Al-Mutamid of Seville and others called on Yusuf ibn Tashfin, emir of the Almoravids, who ruled from the Sahara to Algiers. One of al-Mutamid’s sons warned him. The king is said to have answered that he would rather drive camels in Africa than herd pigs in Castile. Abd Allah, the young king of Granada, wrote his memoirs later. Yusuf promised, he says, to leave each of them his own land."
+      - "Alfonso VI marched to meet them near Badajoz. The two sides had agreed on a day, but the Castilians attacked before it, on Friday 23 October. The blow fell on the baggage, writes Abd Allah, and many who could not defend themselves were killed. Then the Almoravids came up. The Castilians had come far in heavy armour, and they were cut down along the road as they fled. Alfonso got away with a wound in the leg."
+      - "Nobody knows how many fought. The Moroccan Rawd al-Qirtas, from the 14th century, counts 280,000 Christians, which is impossible. Spanish historians today reckon with about 2,500 Christians and 7,500 Muslims. Abd Allah, who was there, says that few Muslims fell. Yusuf told the taifa kings to stop quarrelling, for that had let the Christians in. Then he went home, where his son had died."
     facts:
       - [Battle of Sagrajas, "23 October 1086, Almoravid victory"]
-      - [El Cid takes Valencia, June 1094]
-      - [Valencia abandoned, May 1102]
+      - [Armies, "perhaps 2,500 against 7,500; the chronicles give tens and hundreds of thousands"]
+      - [Losses, "not known; heavy on the Christian side"]
     markers:
       - kind: event
         side: afr
         name: Algeciras
         date: July 1086
-        text: Al-Mutamid of Seville handed over the port so that Yusuf’s army could land.
+        text: Al-Mutamid had asked for thirty days to clear the port. Yusuf’s vanguard crossed at once and gave the town until noon.
         lonlat: [-5.454, 36.127]
+      - kind: event
+        side: and
+        name: Seville
+        date: autumn 1086
+        text: The armies gathered here. The king of Almería excused himself as too old and sent his son.
+        lonlat: [-5.995, 37.389]
       - kind: battle
         side: afr
         name: Battle of Sagrajas
         date: 23 October 1086
-        text: Yusuf’s Almoravids and the taifa armies routed Alfonso VI, who escaped with a leg wound. Christian losses were heavy.
+        text: Yusuf’s Almoravids and the taifa armies routed Alfonso VI. In Arabic the place is called al-Zallaqa.
         lonlat: [-6.901, 38.923]
-      - kind: held
-        side: chr
-        name: Aledo
-        date: "1088"
-        text: A Castilian garrison in this castle held out against Yusuf and the taifa kings, whose quarrels during the siege persuaded him to depose them.
-        lonlat: [-1.574, 37.796]
-      - kind: taken
-        side: afr
-        name: Seville
-        date: September 1091
-        text: Almoravid troops took the city and sent al-Mutamid into exile at Aghmat in Morocco, where he died in 1095.
-        lonlat: [-5.995, 37.389]
-      - kind: taken
-        side: chr
-        name: Valencia
-        date: June 1094
-        text: After a siege of almost two years the starving city surrendered to the Cid, who later had its qadi, Ibn Jahhaf, burned alive.
-        lonlat: [-0.376, 39.47]
-      - kind: battle
-        side: chr
-        name: Battle of Cuarte
-        date: 21 October 1094
-        text: The Cid broke the Almoravid army that had come to retake Valencia, the first defeat of a large Almoravid army in the peninsula.
-        lonlat: [-0.431, 39.481]
-        lp: l
     arrows:
       - side: afr
         label: Yusuf ibn Tashfin
@@ -377,12 +430,303 @@ steps:
         via: [[-5.32, 35.89], [-5.45, 36.13], [-5.99, 37.39], [-6.85, 38.86]]
       - side: chr
         label: Alfonso VI
-        phase: 2
+        phase: 1
         via: [[-4.02, 39.86], [-5.5, 39.4], [-6.4, 39.1], [-6.86, 38.96]]
+  - title: Aledo
+    date: "1088"
+    when: "1088"
+    borders: "1088-11"
+    countries: [es, ma]
+    commanders: [yusuf-ibn-tashfin]
+    body:
+      - "Castilian knights had taken the castle of Aledo, far to the south-east, and from there they killed and carried off the people of the country round it. Al-Mutamid of Seville crossed the sea himself to ask for help, and in 1088 Yusuf came back. Some accounts say 1089. The kings of Seville, Granada, Málaga and Almería joined him with their siege engines. The king of Almería had brought a huge one, called an elephant. The garrison set it on fire."
+      - "The siege took about four months. God used it to show “the princes’ spiteful feelings towards one another”, writes Abd Allah of Granada, who was in the camp. His own subjects came there to complain of him, and at home they stopped paying their taxes. The ruler of Murcia was feeding the castle in secret. Judges of Islamic law found against him, and he was led off in irons. His men went home."
+      - "When Alfonso approached with an army Yusuf drew off. He had not taken Aledo, but he had seen how little the taifa kings were worth to each other and to their people. It was a time that “augured well for the Almoravids”, says Abd Allah. He wrote that as their prisoner."
+    facts:
+      - [Siege of Aledo, "about four months in 1088 (by other accounts 1089), given up"]
+      - [Garrison, "12,000 by the Rawd al-Qirtas, with only a hundred left alive; far too many for the place"]
+    markers:
+      - kind: held
+        side: chr
+        name: Aledo
+        date: "1088"
+        text: A Castilian garrison held out against Yusuf and four taifa kings. Alfonso VI had the castle pulled down in 1092.
+        lonlat: [-1.573, 37.791]
+        lp: r
+      - kind: event
+        side: and
+        name: Murcia
+        date: "1088"
+        text: The city shut its gates to al-Mutamid’s men after its ruler had been put in irons.
+        lonlat: [-1.13, 37.984]
+        lp: r
+      - kind: event
+        side: and
+        name: Granada
+        date: "1088"
+        text: Abd Allah made ready to receive Yusuf as his guest on the way back.
+        lonlat: [-3.6, 37.177]
+        lp: t
+    arrows:
+      - side: afr
+        label: Yusuf ibn Tashfin
+        phase: 1
+        via: [[-5.45, 36.13], [-4.42, 36.75], [-3.55, 37.12], [-2.5, 37.5], [-1.63, 37.77]]
       - side: chr
-        label: El Cid
+        label: Alfonso VI
+        phase: 2
+        via: [[-4.02, 39.86], [-2.9, 39.2], [-1.75, 38.5], [-1.56, 37.85]]
+  - title: Rodrigo and the count of Barcelona
+    date: 1089–1090
+    when: "1089"
+    borders: "1090-06"
+    countries: [es]
+    commanders: [el-cid]
+    body:
+      - "Alfonso had taken Rodrigo back after Sagrajas and banished him again when he failed to meet him on the way to Aledo. For a time he locked up Jimena and the children. From then on Rodrigo worked for himself. He moved through the east with an army of his own, and the Muslim rulers there paid him to protect them, or to leave them alone. One of them was al-Qadir, whom Alfonso had moved from Toledo to Valencia."
+      - "Count Berenguer Ramon of Barcelona wanted the same money. In the summer of 1090 he surprised Rodrigo in a mountain valley called Tévar, near Morella. The Historia Roderici has the letters that the two men are supposed to have sent each other first. Rodrigo’s gods are the mountains, the ravens and the crows, writes the count, for he believes in the flight of birds more than in God."
+      - "Rodrigo fell from his horse and was hurt, and his men won without him. The count was a prisoner for the second time. He and another lord promised 80,000 marks, says the Historia, and Rodrigo let them off. The farmers who had to feed his army for months on end hardly appear in the book."
+    facts:
+      - [Battle of Tévar, "summer 1090, the count of Barcelona captured"]
+      - [Captives, "about 5,000 by the Historia Roderici"]
+    markers:
+      - kind: battle
+        side: chr
+        name: Battle of Tévar
+        date: summer 1090
+        text: The valley is thought to lie near the pass of Torre Miró, north of Morella. The position is an estimate.
+        lonlat: [-0.09, 40.68]
+        lp: t
+      - kind: event
+        side: chr
+        name: Burriana
+        date: 1089–1090
+        text: One of Rodrigo’s camps. He sat there “like an immovable stone”, says the Historia.
+        lonlat: [-0.085, 39.89]
+        lp: r
+      - kind: event
+        side: and
+        name: Valencia
+        date: "1089"
+        text: Al-Qadir paid Rodrigo for protection, and his subjects paid al-Qadir.
+        lonlat: [-0.376, 39.47]
+        lp: l
+      - kind: event
+        side: chr
+        name: Elche
+        date: winter 1088–1089
+        text: Rodrigo kept Christmas here after the king had cast him off, and then moved north along the coast.
+        lonlat: [-0.7, 38.27]
+        lp: l
+    arrows:
+      - side: chr
+        label: Rodrigo Díaz, 1089
+        phase: 1
+        via: [[-0.68, 38.3], [-0.15, 38.62], [-0.05, 38.85], [-0.33, 39.2], [-0.12, 39.85]]
+      - side: chr
+        label: Berenguer Ramon
+        phase: 2
+        via: [[2.17, 41.39], [1.24, 41.12], [0.52, 40.81], [-0.04, 40.7]]
+  - title: Granada and Seville
+    date: 1090–1091
+    when: "1090-09"
+    borders: "1091-09-07"
+    countries: [es, ma]
+    commanders: [yusuf-ibn-tashfin]
+    body:
+      - "In 1090 Yusuf crossed for the third time and came for the taifa kings. Jurists had told him that he could. The kings taxed their people more than Islamic law allowed and paid the money to a Christian king. In September Abd Allah gave up Granada. He and his brother, who had ruled Málaga, were sent to Morocco. In Aghmat, at the foot of the Atlas, Abd Allah wrote down how he had lost his kingdom. Pieces of his book have come to light in the Qarawiyyin mosque in Fez."
+      - "Yusuf went home and left the rest to his kinsman Sir ibn Abi Bakr. In spring 1091 Córdoba fell, and al-Mutamid’s son was killed there. In September the Almoravids broke into Seville from the river. People swam for their lives, jumped from the walls and crawled out through the drains, writes al-Marrakushi. Al-Mutamid fought at a gate in his shirt, without armour. The soldiers left the townspeople nothing. One of his sons gave up his castle on a promise of safety and was murdered on his way out."
+      - "Al-Mutamid ended in Aghmat too. His daughters spun for wages there, one of them for the daughter of a man who had once cleared the street before him. He had always written poems and did not stop. In one he meets people on their way to pray for rain and offers them his tears. Those are too dark with blood, they tell him. He died in 1095."
+    facts:
+      - [Granada surrenders, "September 1090"]
+      - [Seville taken, "about 7 September 1091"]
+      - [Taifas left, "Badajoz until 1094, Valencia until 1102 and Zaragoza until 1110"]
+    markers:
+      - kind: taken
+        side: afr
+        name: Granada
+        date: September 1090
+        text: Abd Allah, the last king of his Berber family, surrendered to Yusuf.
+        lonlat: [-3.6, 37.177]
+        lp: r
+      - kind: taken
+        side: afr
+        name: Córdoba
+        date: March 1091
+        text: Al-Mutamid’s son al-Mamun died defending the city.
+        lonlat: [-4.78, 37.884]
+        lp: t
+      - kind: taken
+        side: afr
+        name: Seville
+        date: September 1091
+        text: The Almoravids burned al-Mutamid’s ships on the river and plundered the city.
+        lonlat: [-5.995, 37.389]
+        lp: l
+      - kind: taken
+        side: afr
+        name: Almería
+        date: "1091"
+        text: The king fled over the sea to Ifriqiya with his family and his treasure.
+        lonlat: [-2.464, 36.842]
+        lp: r
+      - kind: event
+        name: Aghmat
+        date: 1090–1095
+        text: The two kings lived here as exiles. Al-Mutamid’s grave can still be visited.
+        lonlat: [-7.8, 31.425]
+        lp: b
+    arrows:
+      - side: afr
+        label: Yusuf ibn Tashfin, 1090
+        phase: 1
+        via: [[-5.45, 36.13], [-4.78, 37.8], [-4.03, 39.75]]
+      - side: afr
+        phase: 2
+        via: [[-4.0, 39.7], [-3.75, 38.4], [-3.62, 37.25]]
+      - side: afr
+        label: Sir ibn Abi Bakr, 1091
         phase: 3
-        via: [[-0.88, 41.65], [-0.5, 40.6], [-0.4, 39.55]]
+        via: [[-5.5, 36.2], [-5.95, 36.8], [-6.0, 37.33]]
+  - title: Hunger in Valencia
+    date: 1092–1094
+    when: "1092"
+    borders: "1094-06-15"
+    countries: [es]
+    commanders: [el-cid]
+    body:
+      - "In 1092 Rodrigo burned and plundered La Rioja, the land of an old enemy at Alfonso’s court. Even his own chronicle calls the raid impious and without mercy. While he was away the people of Valencia rose against al-Qadir. An Almoravid troop came in to help, al-Qadir was killed on 28 October, and the city’s judge, Ibn Jahhaf, took his place. Rodrigo came back, burned the suburbs, ate the harvest and let nothing through."
+      - "Ibn Alqama lived in the city and wrote down what happened. His book is lost, but a Castilian chronicle of the 13th century took over much of it. The price of a measure of wheat went from 12 gold dinars to 90. People fished grape skins out of the drains, and some ate human flesh. The dead were buried ten to a pit. Those who got out were killed or sold to slave dealers, some for a loaf of bread. Rodrigo wanted them to stay inside and eat up the stores. He had people who left burned alive where the city could see it, eighteen in one day."
+      - "An Almoravid army came close and turned round in the night. In June 1094 the gates opened. The people looked as if they had come out of their graves, says the chronicle. Rodrigo promised them their goods and two days a week on which he would hear every complaint. Not long after he sent most of them out to the suburb of Alcudia. Those who had money he kept."
+    facts:
+      - [Siege of Valencia, "from late 1092, with a truce in the summer of 1093"]
+      - [Surrender, "between 15 and 17 June 1094"]
+      - [Dead of the siege, "not counted"]
+    markers:
+      - kind: taken
+        side: chr
+        name: Valencia
+        date: June 1094
+        text: The starving city surrendered to Rodrigo, who ruled it as his own, Muslims and Christians together.
+        lonlat: [-0.376, 39.47]
+        lp: r
+      - kind: taken
+        side: chr
+        name: El Puig
+        date: "1093"
+        text: The castle of Cebolla, as it was called then, was Rodrigo’s camp and market during the siege.
+        lonlat: [-0.303, 39.589]
+        lp: r
+      - kind: event
+        side: chr
+        name: Logroño
+        date: "1092"
+        text: Rodrigo burned the towns of La Rioja from Alfaro to Nájera.
+        lonlat: [-2.445, 42.466]
+        lp: t
+    arrows:
+      - side: chr
+        label: Rodrigo Díaz, 1092
+        phase: 1
+        via: [[-0.9, 41.68], [-1.65, 42.15], [-2.0, 42.3], [-2.4, 42.45]]
+      - side: chr
+        phase: 2
+        via: [[-0.85, 41.6], [-0.95, 40.9], [-0.65, 40.1], [-0.33, 39.62]]
+  - title: Cuarte, a judge and the coast
+    date: 1094–1098
+    when: "1094-10-21"
+    borders: "1098-06-24"
+    countries: [es]
+    commanders: [el-cid]
+    body:
+      - "Yusuf sent an army under his nephew Muhammad to take Valencia back. It camped on the plain of Cuarte and shouted and shot arrows round the walls for ten days. The Historia Roderici gives it 150,000 horsemen. A modern study says 8,000 to 10,000 men. On 21 October 1094 Rodrigo came round behind the tents with most of his force while a small troop kept the enemy busy in front. By noon he had the camp, and the women and children in it were his captives. It was the first big defeat for the Almoravids in the peninsula."
+      - "In 1095 Rodrigo had the judge Ibn Jahhaf tortured over al-Qadir’s jewels and then burned alive in a pit. A man who saw it told the writer Ibn Bassam of Santarém that the judge pulled the burning wood closer to end it sooner. Rodrigo wanted to burn the wife and daughters too, and was talked out of it. Ibn Bassam curses him for it, and a few lines later calls his courage one of God’s miracles."
+      - "In 1097 he beat the nephew again at Bairén, with the help of Peter I of Aragon, while archers shot at them from Almoravid ships. That August his son Diego was killed at Consuegra, in a battle that Alfonso lost to Yusuf’s army. In 1098 it was the turn of Murviedro, today’s Sagunto. “This tyrant Rodrigo” would not let them live there, its people say in the Historia. They asked the emir, King Alfonso, Zaragoza, Albarracín and Barcelona for help. Nobody came. Many of those who stayed were sent to Valencia in chains."
+    facts:
+      - [Battle of Cuarte, "21 October 1094, victory for Rodrigo"]
+      - [Ibn Jahhaf burned, "May or June 1095"]
+      - [Battle of Bairén, "1097, victory for Rodrigo"]
+      - [Murviedro taken, "24 June 1098"]
+    markers:
+      - kind: battle
+        side: chr
+        name: Battle of Cuarte
+        date: 21 October 1094
+        text: Rodrigo broke the Almoravid army that had come to retake Valencia.
+        lonlat: [-0.431, 39.481]
+        lp: l
+      - kind: battle
+        side: chr
+        name: Battle of Bairén
+        date: "1097"
+        text: Rodrigo and Peter I had the enemy on the hill and enemy ships on the other side. They broke through about midday.
+        lonlat: [-0.186, 38.995]
+        lp: r
+      - kind: taken
+        side: chr
+        name: Murviedro (Sagunto)
+        date: 24 June 1098
+        text: The town surrendered after several truces in which it had looked for help.
+        lonlat: [-0.278, 39.676]
+        lp: t
+      - kind: battle
+        side: afr
+        name: Battle of Consuegra
+        date: 15 August 1097
+        text: Yusuf’s army beat Alfonso VI. Rodrigo’s son Diego was killed.
+        lonlat: [-3.607, 39.46]
+        lp: t
+    arrows:
+      - side: afr
+        label: Yusuf’s nephew Muhammad
+        phase: 1
+        via: [[-3.6, 37.2], [-1.6, 37.75], [-0.8, 38.7], [-0.45, 39.42]]
+      - side: chr
+        label: Rodrigo Díaz
+        phase: 2
+        via: [[-0.38, 39.44], [-0.45, 39.1], [-0.52, 38.98], [-0.23, 38.98]]
+      - side: afr
+        label: From Córdoba, 1097
+        phase: 2
+        via: [[-4.78, 37.9], [-4.1, 38.6], [-3.65, 39.4]]
+  - title: Jimena’s Valencia
+    date: 1099–1102
+    when: "1099"
+    borders: "1102-05-05"
+    countries: [es]
+    commanders: [el-cid]
+    body:
+      - "Rodrigo died in Valencia in the summer of 1099, of natural causes. Jimena held the city for almost three years. In May 1101 she gave its cathedral, until lately the great mosque, a tenth of everything she owned. Her signature in her own hand is on the charter, which is still in Salamanca."
+      - "Then the Almoravid general Mazdali closed in. After seven months of siege Jimena sent the bishop to Alfonso VI. The king came, but he found no lord willing to hold a city so far from Castile. In May 1102 he led out Jimena and all the Christians with their goods, and with them Rodrigo’s body. Then he set Valencia on fire."
+      - "“The enemy has burned the greater part of it”, wrote Ibn Tahir, once ruler of Murcia, who lived there. The city still wore the black clothes they had left on it, he went on. But it had its soil, its gardens and its river, and it would dress in its fine robes again. He was still alive there when he was about eighty."
+    facts:
+      - [Rodrigo’s death, "July 1099 by the Historia Roderici; others say May"]
+      - [Valencia abandoned, "May 1102, after a siege of seven months"]
+      - [Almoravids enter, "5 May 1102"]
+    markers:
+      - kind: taken
+        side: afr
+        name: Valencia
+        date: 5 May 1102
+        text: Mazdali’s army entered a burned city. It stayed Muslim until 1238.
+        lonlat: [-0.376, 39.47]
+        lp: r
+      - kind: event
+        side: chr
+        name: San Pedro de Cardeña
+        date: "1102"
+        text: Rodrigo was buried in this monastery near Burgos. Since 1921 he and Jimena have lain in Burgos cathedral.
+        lonlat: [-3.608, 42.303]
+        lp: t
+    arrows:
+      - side: afr
+        label: Mazdali
+        phase: 1
+        via: [[-1.13, 38.0], [-0.75, 38.65], [-0.5, 39.1], [-0.4, 39.42]]
+      - side: chr
+        label: Jimena and Alfonso VI
+        phase: 2
+        via: [[-0.42, 39.49], [-1.1, 39.49], [-2.2, 39.9], [-3.3, 40.6], [-3.69, 41.67], [-3.62, 42.25]]
   - title: Zaragoza and Alfonso the Battler
     date: 1108–1134
     when: "1108"
@@ -577,12 +921,56 @@ steps:
         label: The raids of 1196–1197
         phase: 2
         via: [[-4.3, 38.9], [-4.4, 39.7], [-3.8, 40.4], [-3.2, 40.62]]
+  - title: Salvatierra
+    date: "1211"
+    when: "1211"
+    borders: "1211-09"
+    countries: [es, ma]
+    commanders: [muhammad-al-nasir]
+    body:
+      - "When the truce broke down the Castilians raided Almohad land again. The caliph was now al-Mansur’s son Muhammad al-Nasir, about thirty years old. In the spring of 1211 he brought an army over the strait. By the Moroccan Rawd al-Qirtas it took two months to ship the men, the horses and the gear. The caliph landed last, at Tarifa in May, and went on to Seville."
+      - "That summer he besieged Salvatierra, a castle on a steep hill that the knights of Calatrava held in the middle of Almohad country. The Rawd tells that he stayed so long that swallows nested on his tent and their young flew away. It speaks of eight months. Al-Marrakushi, who wrote in 1224, gives no number. The Rawd blames the vizier Ibn Jami, who would not let him leave such a castle behind him. The cold and the lack of food wore the army out."
+      - "The castle gave up when it could hold no longer. The loss frightened the Christians, says al-Marrakushi, and sent Alfonso calling for help to the ends of Christendom, even to Constantinople. The pope made it a crusade."
+    facts:
+      - [Crossing, "March to May 1211, by the Rawd al-Qirtas"]
+      - [Salvatierra taken, "1211, after a siege of some months"]
+      - [Siege engines, "forty, by the Rawd al-Qirtas"]
+    markers:
+      - kind: taken
+        side: afr
+        name: Salvatierra
+        date: "1211"
+        text: The castle of the knights of Calatrava surrendered after a long siege.
+        lonlat: [-3.822, 38.669]
+        lp: r
+      - kind: event
+        side: afr
+        name: Tarifa
+        date: May 1211
+        text: The judges and holy men of al-Andalus waited on the beach to greet the caliph.
+        lonlat: [-5.606, 36.013]
+        lp: r
+      - kind: event
+        side: afr
+        name: Seville
+        date: 1211–1212
+        text: The caliph’s quarters before and after the siege.
+        lonlat: [-5.995, 37.389]
+        lp: l
+    arrows:
+      - side: afr
+        label: Al-Nasir
+        phase: 1
+        via: [[-5.55, 35.86], [-5.61, 36.02], [-5.95, 36.7], [-6.0, 37.33]]
+      - side: afr
+        phase: 2
+        via: [[-5.95, 37.42], [-4.78, 37.9], [-4.1, 38.4], [-3.85, 38.64]]
   - title: Las Navas de Tolosa and Úbeda
     date: "1212"
     when: "1212-07-16"
     borders: "1212-07-16"
     countries: [es, pt, ma]
-    commanders: [alfonso-viii]
+    commanders: [alfonso-viii, muhammad-al-nasir]
     body:
       - "Pope Innocent III proclaimed a crusade, and in 1212 Alfonso VIII, Peter II of Aragon and Sancho VII of Navarre joined forces, with the military orders, a Portuguese contingent and crusaders from beyond the Pyrenees. At Malagón the northerners killed nearly everyone in the castle. At Calatrava the kings let the garrison go, and most of the northerners went home, angry about the heat and about the lost plunder."
       - "Crossing the Sierra Morena by a little-used pass, the army met the caliph Muhammad al-Nasir at Las Navas de Tolosa on 16 July 1212 and broke his army. Alfonso wrote to the pope of 100,000 dead Muslims or more and of twenty or thirty Christians, a fact “scarcely to be believed”, as he says himself. Historians do not believe it. Archbishop Rodrigo of Toledo rode beside the king that day, and the fullest account we have is his."
