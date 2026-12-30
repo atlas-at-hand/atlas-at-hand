@@ -824,15 +824,25 @@ export type Shape =
       kind: 'peten'; width: number; depth: number; height: number; tiers?: number; top?: number; shrine?: number; comb?: number; stair?: number;
       radial?: boolean; tablero?: boolean; masks?: boolean; colour?: 'red' | 'white' | 'stone';
     }
-  /** A long house of vaulted rooms in `storeys` on a platform `base` high, or four of them around a `court`. */
+  /** A long house of vaulted rooms in `storeys` on a platform `base` high, or on a wider `terrace` in tiers, or four of them around a `court`. */
   | {
-      kind: 'vaulted'; width: number; depth: number; height: number; doors?: number; storeys?: number; base?: number; court?: boolean;
+      kind: 'vaulted'; width: number; depth: number; height: number; doors?: number; storeys?: number; base?: number; terrace?: [width: number, depth: number]; court?: boolean;
       comb?: number; thatch?: boolean; colour?: 'red' | 'white' | 'stone';
     }
   /** A twin-pyramid group: two pyramids `side` wide in the west and the east of a platform, plain stelae, a walled yard and a long house. */
   | { kind: 'twins'; width: number; depth: number; side: number; height: number; stelae?: number }
   /** Rows of stelae, each with a round altar before it unless `altars` is false. */
   | { kind: 'estelas'; width: number; depth: number; count: number; spacing: number; height: number; rows?: number; gap?: number; altars?: boolean }
+  /**
+   * The great pyramid of Calakmul (calakmul.ts): a platform `height` high in `tiers`, whose top is the share `top` of its foot, with one or
+   * three `flights` of stairs on its front, the middle one `stair` wide, `masks` rows of great faces between them, and `tops`: small
+   * pyramids on it, each `at` metres to the right and ahead of its middle, with its `size` (width, depth, height), the way it looks and its temple.
+   */
+  | {
+      kind: 'triada'; width: number; depth: number; height: number; tiers?: number; top?: number; stair?: number; flights?: 1 | 3; masks?: number;
+      tops: { at: [number, number]; size: [width: number, depth: number, height: number]; turn?: number; top?: number; shrine?: number; comb?: number; stair?: number }[];
+      colour?: 'red' | 'white' | 'stone';
+    }
   /** A low platform with a stair on its front. */
   | { kind: 'platform'; width: number; depth: number; height: number; colour?: 'red' | 'white' | 'stone' }
   /**

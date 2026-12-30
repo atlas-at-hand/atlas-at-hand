@@ -1,0 +1,679 @@
+# The city's stages razed the northern ghetto in 1943, and the atlas knows only whole years: `city_year` is 1942 as long as houses stand, and 1943 once they are burnt.
+id: warsaw-ghetto-1940
+name: The Warsaw ghetto and its uprising
+kind: event
+summary: >-
+  In November 1940 the Germans lock about 400,000 Jews behind a wall in the middle of Warsaw. Tens of thousands die there of hunger and disease. In the summer of 1942 the SS takes about 265,000 of them to Treblinka and murders them. When it comes for the last ones in April 1943, a few hundred fight, and tens of thousands hide.
+checked: false
+city: warsaw
+war: second-world-war
+step: 20
+streets: true
+start: 1940-11-16T07:00
+end: 1946-09-18T14:00
+view: {center: [20.9930, 52.2440], height: 3000, tilt: 50, heading: 0}
+sides:
+  - {id: jews, name: People of the ghetto, ink: gold}
+  - {id: fight, name: Jewish fighters, ink: blue}
+  - {id: council, name: Jewish Council and its police, ink: purple}
+  - {id: out, name: People outside the wall, ink: green}
+  - {id: de, name: Germany and its auxiliaries, ink: slate}
+units:
+  # --- fires, first, so that a click finds the people
+  - id: fire-brush
+    side: de
+    name: Fire in the brushmakers’ block
+    type: fire
+    named: false
+    track:
+      - {t: 1943-04-20T19:00, at: [21.0015, 52.2503], frontage_m: 60, depth_m: 60, state: engaged}
+      - {t: 1943-04-21T02:00, at: [21.0015, 52.2503], frontage_m: 230, depth_m: 150, state: engaged}
+      - {t: 1943-04-23T06:00, at: [21.0015, 52.2503], frontage_m: 230, depth_m: 150, state: destroyed}
+      - {t: 1943-04-28T06:00, at: [21.0015, 52.2503], state: gone}
+  - id: fire-north
+    side: de
+    name: Fire in the central ghetto
+    type: fire
+    named: false
+    track:
+      - {t: 1943-04-22T08:00, at: [20.9955, 52.2512], frontage_m: 120, depth_m: 100, state: engaged}
+      - {t: 1943-04-25T12:00, at: [20.9950, 52.2505], frontage_m: 500, depth_m: 380, state: engaged}
+      - {t: 1943-05-05T12:00, at: [20.9940, 52.2500], frontage_m: 800, depth_m: 600, state: engaged}
+      - {t: 1943-05-08T06:00, at: [20.9940, 52.2500], frontage_m: 800, depth_m: 600, state: destroyed}
+      - {t: 1943-05-20T06:00, at: [20.9940, 52.2500], state: gone}
+  - id: fire-shops
+    side: de
+    name: Fire in the workshops
+    type: fire
+    named: false
+    track:
+      - {t: 1943-04-27T08:00, at: [20.9880, 52.2428], frontage_m: 100, depth_m: 80, state: engaged}
+      - {t: 1943-05-02T12:00, at: [20.9880, 52.2428], frontage_m: 400, depth_m: 220, state: engaged}
+      - {t: 1943-05-05T12:00, at: [20.9880, 52.2428], frontage_m: 400, depth_m: 220, state: destroyed}
+      - {t: 1943-05-15T12:00, at: [20.9880, 52.2428], state: gone}
+  # --- the people of the ghetto
+  - id: movers
+    side: jews
+    name: People at the gate of the ghetto
+    short: At the gate
+    type: crowd
+    track:
+      - {t: 1940-11-16T07:00, at: [20.9900, 52.2376], facing: 80, frontage_m: 8, depth_m: 60, state: formed, note: "In the morning people on their way to work find the gates guarded. From today nobody may go out without a pass."}
+      - {t: 1940-11-16T18:00, at: [20.9900, 52.2376], facing: 80, frontage_m: 8, depth_m: 60, state: gone}
+  - id: kitchen
+    side: jews
+    name: People waiting for soup
+    short: Soup kitchen
+    type: crowd
+    track:
+      - {t: 1941-05-08T10:00, at: [20.9945, 52.2417], facing: 160, frontage_m: 6, depth_m: 50, state: formed, note: "They wait for a plate of soup. Many come from small towns, from which the Germans have driven them into the city."}
+      - {t: 1941-05-08T18:00, at: [20.9945, 52.2417], facing: 160, frontage_m: 6, depth_m: 50, state: gone}
+  - id: smugglers
+    side: jews
+    name: Children at the wall
+    short: Children
+    type: crowd
+    strength: 12
+    track:
+      - {t: 1941-05-08T09:00, at: [20.9893, 52.2384], facing: 200, frontage_m: 12, depth_m: 6, state: formed, note: "They stand near the gate and wait until the guards look away. Then they run out to find bread and potatoes for their families."}
+      - {t: 1941-05-08T18:00, at: [20.9893, 52.2384], facing: 200, frontage_m: 12, depth_m: 6, state: gone}
+  - id: bridge-crowd
+    side: jews
+    name: People at the footbridge
+    short: Footbridge
+    type: crowd
+    track:
+      - {t: 1942-01-26T10:00, at: [20.98965, 52.2380], facing: 180, frontage_m: 8, depth_m: 50, state: formed, note: "They go up the wooden stairs, over the street and down again on the other side."}
+      - {t: 1942-01-26T18:00, at: [20.98965, 52.2380], facing: 180, frontage_m: 8, depth_m: 50, state: gone}
+  - id: umschlag
+    side: jews
+    name: People at the Umschlagplatz
+    short: Umschlagplatz
+    type: crowd
+    track:
+      - {t: 1942-07-22T12:00, at: [20.98905, 52.25235], facing: 330, frontage_m: 40, depth_m: 40, state: formed, note: "The first of them come from the shelters for refugees, from the prison and from among the beggars of the streets."}
+      - {t: 1942-07-22T18:00, at: [20.98905, 52.25235], facing: 330, frontage_m: 40, depth_m: 40, state: formed, note: "The first train has left for Treblinka, with 6,250 people."}
+      - {t: 1942-08-04T10:00, at: [20.98905, 52.25235], facing: 330, frontage_m: 55, depth_m: 50, state: formed, note: "They sit on the ground in the yard with their bundles. There is no water."}
+      - {t: 1942-08-05T17:00, at: [20.98905, 52.25235], facing: 330, frontage_m: 55, depth_m: 50, state: formed}
+      - {t: 1942-09-06T12:00, at: [20.98905, 52.25235], facing: 330, frontage_m: 55, depth_m: 50, state: formed}
+      - {t: 1942-09-21T17:00, at: [20.98905, 52.25235], facing: 330, frontage_m: 40, depth_m: 40, state: gone, note: "On the Day of Atonement the last train of this summer leaves with 2,196 people. Policemen of the ghetto and their families are among them."}
+      - {t: 1943-01-18T10:00, at: [20.98905, 52.25235], facing: 330, frontage_m: 40, depth_m: 30, state: formed}
+      - {t: 1943-01-21T18:00, at: [20.98905, 52.25235], facing: 330, frontage_m: 40, depth_m: 30, state: gone, note: "In four days the Germans have taken about 5,000 people."}
+  - id: orphans
+    side: jews
+    name: Children of the orphanage
+    short: Orphanage
+    type: crowd
+    strength: 192
+    track:
+      - {t: 1942-08-05T07:00, at: [21.00340, 52.23235], facing: 260, frontage_m: 4, depth_m: 60, state: formed, note: "The children come out of the house and line up."}
+      - {t: 1942-08-05T09:00, at: [21.00340, 52.23235], facing: 260, frontage_m: 4, depth_m: 60, state: moving, note: "They walk through the ghetto to the north."}
+      - {t: 1942-08-05T11:30, at: [20.99010, 52.25220], facing: 330, frontage_m: 12, depth_m: 20, state: formed}
+      - {t: 1942-08-05T17:00, at: [20.99010, 52.25220], facing: 330, frontage_m: 12, depth_m: 20, state: gone, note: "They are put on the train to Treblinka."}
+  - id: kettle
+    side: jews
+    name: People in the kettle
+    short: The kettle
+    type: crowd
+    track:
+      - {t: 1942-09-06T08:00, at: [20.9900, 52.2509], facing: 70, frontage_m: 8, depth_m: 260, state: formed, note: "Everyone who is left has to come to these few streets by ten in the morning, and to leave the door at home open."}
+      - {t: 1942-09-11T18:00, at: [20.9900, 52.2509], facing: 70, frontage_m: 8, depth_m: 120, state: gone, note: "The selection is over. Whoever has no number, and is not in hiding, has been taken away."}
+  - id: bunkers
+    side: jews
+    name: Families in the bunkers
+    short: In the bunkers
+    type: crowd
+    track:
+      - {t: 1943-04-19T03:00, at: [20.9905, 52.2508], frontage_m: 60, depth_m: 40, state: formed, indoors: true, note: "Most people go down into bunkers that they have dug under the houses since the winter. They have stored food and water there."}
+      - {t: 1943-04-25T12:00, at: [20.9905, 52.2508], frontage_m: 60, depth_m: 40, state: formed, indoors: true, note: "The air is so bad that a candle does not burn, Anielewicz writes. The houses above them are on fire."}
+      - {t: 1943-05-16T18:00, at: [20.9905, 52.2508], frontage_m: 40, depth_m: 30, state: gone, note: "Stroop counts 631 bunkers destroyed. Some people are still hidden under the ruins."}
+  - id: caught
+    side: jews
+    name: People taken from the bunkers
+    short: Captured
+    type: crowd
+    track:
+      - {t: 1943-04-25T10:00, at: [20.9953, 52.2494], facing: 320, frontage_m: 5, depth_m: 70, state: formed, note: "Those who come out are searched and lined up in the street."}
+      - {t: 1943-04-25T13:00, at: [20.9953, 52.2494], facing: 320, frontage_m: 5, depth_m: 70, state: moving, note: "Guards lead them along Zamenhofa Street to the trains."}
+      - {t: 1943-04-25T13:20, at: [20.98960, 52.25210], facing: 320, frontage_m: 20, depth_m: 30, state: formed}
+      - {t: 1943-04-25T19:00, at: [20.98960, 52.25210], facing: 320, frontage_m: 20, depth_m: 30, state: gone}
+  # --- the fighters
+  - id: zob-january
+    side: fight
+    name: Anielewicz’s group
+    type: infantry
+    commander: anielewicz
+    track:
+      - {t: 1943-01-18T09:40, at: [20.9940, 52.2499], facing: 330, frontage_m: 4, depth_m: 15, state: formed, note: "They have let themselves be caught, with pistols under their coats, and walk in the column to the Umschlagplatz."}
+      - {t: 1943-01-18T10:00, at: [20.9927, 52.2519], facing: 330, frontage_m: 4, depth_m: 15, state: engaged, note: "At a signal each of them turns on the nearest guard and shoots. The people of the column run."}
+      - {t: 1943-01-18T11:00, at: [20.9927, 52.2519], state: gone, note: "Nearly all of the group are dead. Anielewicz gets away."}
+  - id: zob-mila
+    side: fight
+    name: ŻOB groups at Miła and Zamenhofa
+    short: ŻOB
+    type: infantry
+    commander: anielewicz
+    track:
+      - {t: 1943-04-19T03:00, at: [20.9930, 52.2513], facing: 150, frontage_m: 50, depth_m: 20, state: formed, indoors: true, note: "They stand at the windows with pistols, a few rifles, home-made grenades and bottles of petrol."}
+      - {t: 1943-04-19T06:30, at: [20.9930, 52.2513], facing: 150, frontage_m: 50, depth_m: 20, state: engaged, indoors: true, note: "They let the column come close and then throw everything at once. A tank burns."}
+      - {t: 1943-04-19T14:00, at: [20.9930, 52.2513], facing: 150, frontage_m: 50, depth_m: 20, state: formed, indoors: true}
+      - {t: 1943-04-22T18:00, at: [20.9930, 52.2513], state: gone, note: "The house is lost to the fire. From now on the groups hide in bunkers by day and come out at night."}
+  - id: zob-nalewki
+    side: fight
+    name: ŻOB groups at Nalewki and Gęsia
+    short: ŻOB
+    type: infantry
+    track:
+      - {t: 1943-04-19T03:00, at: [20.9993, 52.2497], facing: 170, frontage_m: 40, depth_m: 15, state: formed, indoors: true}
+      - {t: 1943-04-19T06:15, at: [20.9993, 52.2497], facing: 170, frontage_m: 40, depth_m: 15, state: engaged, indoors: true, note: "They throw bombs whose fuses have to be lit with a match."}
+      - {t: 1943-04-19T14:00, at: [20.9993, 52.2497], facing: 170, frontage_m: 40, depth_m: 15, state: formed, indoors: true}
+      - {t: 1943-04-20T10:00, at: [20.9993, 52.2497], state: gone}
+  - id: zzw
+    side: fight
+    name: ŻZW on Muranowski Square
+    short: ŻZW
+    type: infantry
+    strength: 250
+    commander: frenkiel
+    track:
+      - {t: 1943-04-19T03:00, at: [20.9976, 52.2530], facing: 170, frontage_m: 40, depth_m: 15, state: formed, indoors: true, note: "The Jewish Military Union is the second fighting group, of the Zionist right. It has more and better weapons, and a tunnel under the wall."}
+      - {t: 1943-04-19T15:00, at: [20.9976, 52.2530], facing: 170, frontage_m: 40, depth_m: 15, state: engaged, indoors: true, note: "Two flags fly from the roof, the Polish one and the blue and white one of the Jews."}
+      - {t: 1943-04-22T18:00, at: [20.9976, 52.2530], facing: 170, frontage_m: 40, depth_m: 15, state: engaged, indoors: true}
+      - {t: 1943-04-25T22:00, at: [20.9976, 52.2530], state: gone, note: "The last of them leave through the tunnel."}
+    later: "Most of those who got out were betrayed or found, and killed near Otwock or in hiding places in Warsaw. Few lived to tell of it, and false stories filled the gap."
+  - id: brush
+    side: fight
+    name: Groups in the brushmakers’ block
+    short: Brushmakers
+    type: infantry
+    commander: edelman
+    track:
+      - {t: 1943-04-20T06:00, at: [21.0007, 52.2499], facing: 210, frontage_m: 40, depth_m: 15, state: formed, indoors: true, note: "They have buried a mine under the gate. Rotem watches from a window with his hand on the switch."}
+      - {t: 1943-04-20T14:00, at: [21.0007, 52.2499], facing: 210, frontage_m: 40, depth_m: 15, state: engaged, indoors: true}
+      - {t: 1943-04-20T22:00, at: [21.0007, 52.2499], facing: 210, frontage_m: 40, depth_m: 15, state: routed, note: "Their block burns on all sides. They run with rags around their feet for a gap in the inner wall."}
+      - {t: 1943-04-20T22:30, at: [20.9976, 52.2512], frontage_m: 20, depth_m: 15, state: gone}
+  - id: mila18
+    side: fight
+    name: Fighters in the bunker at Miła 18
+    short: Miła 18
+    type: infantry
+    strength: 120
+    commander: anielewicz
+    track:
+      - {t: 1943-05-07T18:00, at: [20.99255, 52.25160], frontage_m: 25, depth_m: 20, state: formed, indoors: true, note: "About 300 people are in this bunker. Smugglers have built it, and have taken the fighters in."}
+      - {t: 1943-05-08T12:00, at: [20.99255, 52.25160], frontage_m: 25, depth_m: 20, state: engaged, indoors: true, note: "Germans stand over the entrances and let gas in."}
+      - {t: 1943-05-08T15:00, at: [20.99255, 52.25160], frontage_m: 25, depth_m: 20, state: destroyed}
+      - {t: 1943-05-10T15:00, at: [20.99255, 52.25160], state: gone}
+  - id: sewer
+    side: fight
+    name: Fighters in the sewer
+    short: In the sewer
+    type: infantry
+    strength: 50
+    track:
+      - {t: 1943-05-09T03:00, at: [21.0003, 52.2513], frontage_m: 3, depth_m: 30, state: moving, note: "Two Polish sewer workers lead them. In places they have to crawl."}
+      - {t: 1943-05-09T09:00, at: [20.98767, 52.23074], frontage_m: 3, depth_m: 30, state: formed, indoors: true, note: "They reach the shaft under Prosta Street and wait there, with water up to the lips, Edelman writes."}
+      - {t: 1943-05-10T10:00, at: [20.98767, 52.23074], frontage_m: 3, depth_m: 30, state: formed, note: "The cover is lifted and they climb out into the daylight."}
+      - {t: 1943-05-10T10:30, at: [20.98767, 52.23074], state: gone, note: "The lorry drives off with about forty people. Some are still below."}
+    later: "The lorry took them to the woods near Łomianki. Those who were left in the sewer were killed when they tried to come out."
+  # --- the council's police and the Germans
+  - id: police
+    side: council
+    name: Police of the ghetto
+    short: Ghetto police
+    type: infantry
+    track:
+      - {t: 1942-07-22T11:00, at: [20.99075, 52.25235], facing: 250, frontage_m: 25, depth_m: 5, state: formed, note: "The Jewish police must bring the people here. They have been told that they and their families will be spared."}
+      - {t: 1942-08-04T10:00, at: [20.99075, 52.25235], facing: 250, frontage_m: 25, depth_m: 5, state: formed, note: "Each of them now has to bring a number of people a day."}
+      - {t: 1942-09-21T17:00, at: [20.99075, 52.25235], state: gone}
+  - id: ss-council
+    side: de
+    name: Cars of the SS
+    short: SS
+    type: infantry
+    track:
+      - {t: 1942-07-22T10:00, at: [20.9998, 52.23645], facing: 20, frontage_m: 30, depth_m: 8, state: formed, note: "Several cars stop in front of the Jewish Council. SS men surround the house."}
+      - {t: 1942-07-22T12:00, at: [20.9998, 52.23645], state: gone}
+  - id: gate-guard
+    side: de
+    name: Guards of the ghetto
+    short: Guards
+    type: infantry
+    track:
+      - {t: 1940-11-16T07:00, at: [20.98925, 52.2372], facing: 70, frontage_m: 12, depth_m: 4, state: formed, note: "German police stand outside the gate with Polish police, and Jewish police inside it."}
+      - {t: 1940-11-16T18:00, at: [20.98925, 52.2372], state: gone}
+      - {t: 1942-01-26T10:00, at: [20.98925, 52.2372], facing: 70, frontage_m: 12, depth_m: 4, state: formed, note: "The guards stand under the bridge. Whoever crosses has to take off his hat to them, Lubetkin tells."}
+      - {t: 1942-01-26T18:00, at: [20.98925, 52.2372], state: gone}
+  - id: ss-umschlag
+    side: de
+    name: SS and Trawniki men
+    short: SS
+    type: infantry
+    track:
+      - {t: 1942-07-22T12:00, at: [20.98835, 52.25285], facing: 140, frontage_m: 40, depth_m: 4, state: formed, note: "SS men and guards trained at Trawniki, most of them former prisoners of war from the Soviet Union, stand around the yard."}
+      - {t: 1942-09-21T17:00, at: [20.98835, 52.25285], state: gone}
+  - id: ss-column
+    side: de
+    name: Column of the SS and police
+    short: SS
+    type: infantry
+    strength: 850
+    commander: stroop
+    track:
+      - {t: 1943-04-19T05:50, at: [20.9990, 52.2470], facing: 345, frontage_m: 10, depth_m: 120, state: formed}
+      - {t: 1943-04-19T06:00, at: [20.9990, 52.2470], facing: 345, frontage_m: 10, depth_m: 120, state: moving, note: "850 men with a tank and two armoured cars march in, by Stroop’s count."}
+      - {t: 1943-04-19T06:15, at: [20.9988, 52.2491], facing: 345, frontage_m: 10, depth_m: 120, state: engaged}
+      - {t: 1943-04-19T07:30, at: [20.9988, 52.2491], facing: 165, frontage_m: 10, depth_m: 120, state: routed, note: "The column goes back out of the gate."}
+      - {t: 1943-04-19T07:40, at: [20.9990, 52.2470], facing: 345, frontage_m: 10, depth_m: 120, state: formed}
+      - {t: 1943-04-19T08:00, at: [20.9990, 52.2470], facing: 345, frontage_m: 10, depth_m: 120, state: moving, note: "Stroop sends them in again, in small groups and along the walls."}
+      - {t: 1943-04-19T15:00, at: [20.9983, 52.2520], facing: 350, frontage_m: 14, depth_m: 60, state: engaged}
+      - {t: 1943-04-19T20:30, at: [20.9983, 52.2520], facing: 350, frontage_m: 14, depth_m: 60, state: gone, note: "For the night the Germans leave the ghetto."}
+  - id: ss-brush
+    side: de
+    name: SS at the brushmakers’ gate
+    short: SS
+    type: infantry
+    track:
+      - {t: 1943-04-20T13:50, at: [21.0003, 52.24932], facing: 60, frontage_m: 5, depth_m: 40, state: moving}
+      - {t: 1943-04-20T14:00, at: [21.0004, 52.24945], facing: 60, frontage_m: 5, depth_m: 40, state: engaged, note: "The mine goes off under the first rows."}
+      - {t: 1943-04-20T14:20, at: [20.9992, 52.24930], facing: 60, frontage_m: 5, depth_m: 40, state: routed}
+      - {t: 1943-04-20T19:00, at: [20.9992, 52.24930], facing: 60, frontage_m: 30, depth_m: 10, state: engaged, note: "They set the block on fire from outside."}
+      - {t: 1943-04-21T06:00, at: [20.9992, 52.24930], state: gone}
+  - id: ss-fires
+    side: de
+    name: SS with flame throwers
+    short: SS
+    type: infantry
+    commander: stroop
+    track:
+      - {t: 1943-04-22T08:00, at: [20.9957, 52.2492], facing: 330, frontage_m: 30, depth_m: 8, state: engaged, note: "They burn the ghetto one block after another."}
+      - {t: 1943-05-07T18:00, at: [20.9957, 52.2492], facing: 330, frontage_m: 30, depth_m: 8, state: gone}
+  - id: ss-mila
+    side: de
+    name: SS over the bunker
+    short: SS
+    type: infantry
+    track:
+      - {t: 1943-05-08T11:30, at: [20.9921, 52.2513], facing: 40, frontage_m: 30, depth_m: 8, state: engaged}
+      - {t: 1943-05-08T18:00, at: [20.9921, 52.2513], state: gone}
+  - id: guns
+    side: de
+    name: Guns on Krasiński Square
+    short: Guns
+    type: artillery
+    track:
+      - {t: 1943-04-19T14:00, at: [21.0052, 52.2487], facing: 300, frontage_m: 30, depth_m: 8, state: engaged, note: "They fire over the wall into the ghetto."}
+      - {t: 1943-04-25T09:00, at: [21.0052, 52.2487], state: gone}
+  # --- outside the wall
+  - id: onlookers
+    side: out
+    name: People on Krasiński Square
+    short: Onlookers
+    type: crowd
+    track:
+      - {t: 1943-04-25T12:00, at: [21.0061, 52.2491], facing: 300, frontage_m: 35, depth_m: 20, state: formed, note: "It is Easter Sunday. People watch the smoke over the wall."}
+      - {t: 1943-04-25T19:00, at: [21.0061, 52.2491], state: gone}
+people:
+  - id: czerniakow
+    name: Adam Czerniaków
+    role: Head of the Jewish Council
+    side: council
+    track:
+      - {t: 1941-05-08T10:00, at: [20.9996, 52.23675], indoors: true, note: "He writes in his diary: “Children starving to death.”"}
+      - {t: 1941-05-08T18:00, at: [20.9996, 52.23675], indoors: true}
+      - {t: 1942-07-22T10:00, at: [20.9996, 52.23675], indoors: true, note: "Höfle dictates to him what is to happen, and asks for 6,000 people by the afternoon."}
+      - {t: 1942-07-22T12:00, at: [20.9996, 52.23675], indoors: true, note: "He refuses to sign the poster. It goes up with the words “The Jewish Council”."}
+      - {t: 1942-07-23T18:00, at: [20.9996, 52.23675], indoors: true, note: "Two SS men have him fetched to the office. They want more people, and probably the children too."}
+    events:
+      - {t: 1941-05-08T18:00, kind: leaves}
+      - {t: 1942-07-23T20:30, kind: killed, text: "He takes his own life with cyanide."}
+  - id: ringelblum
+    name: Emanuel Ringelblum
+    role: Historian
+    side: jews
+    track:
+      - {t: 1942-02-07T14:00, at: [21.00262, 52.24425], indoors: true, note: "He collects what others write: diaries, posters, school essays, recipes, jokes, tram tickets."}
+      - {t: 1942-02-07T19:00, at: [21.00262, 52.24425], indoors: true}
+      - {t: 1944-03-07T07:00, at: [20.97870, 52.21235], indoors: true, note: "He has written here for months, about Poles and Jews in this war."}
+      - {t: 1944-03-07T12:00, at: [20.97870, 52.21235]}
+    events:
+      - {t: 1942-02-07T19:00, kind: leaves}
+      - {t: 1944-03-07T10:00, kind: captured, text: "Germans and Polish police surround the garden. They take out everyone, with his wife Judyta and his son Uri."}
+      - {t: 1944-03-07T12:00, kind: leaves}
+    later: "The Germans shot him, his family and the others within a few days, in the ruins by the Pawiak prison."
+  - id: auerbach
+    name: Rachel Auerbach
+    role: Writer, runs a soup kitchen
+    side: jews
+    track:
+      - {t: 1941-05-08T09:00, at: [20.99470, 52.24185], indoors: true, note: "She has run the kitchen at Leszno 40 since the autumn of 1939. She sees the same people grow thinner until they stop coming."}
+      - {t: 1941-05-08T18:00, at: [20.99470, 52.24185], indoors: true}
+      - {t: 1946-09-18T09:00, at: [20.98520, 52.24280], note: "She has asked again and again that somebody should dig here."}
+      - {t: 1946-09-18T14:00, at: [20.98520, 52.24280]}
+    events:
+      - {t: 1941-05-08T18:00, kind: leaves}
+    later: "She left the ghetto in March 1943 and lived under a false name. After the war she collected the accounts of survivors, first in Poland and then at Yad Vashem in Israel, and testified against Eichmann in 1961."
+  - id: berg
+    name: Mary Berg
+    role: Schoolgirl, 17
+    side: jews
+    track:
+      - {t: 1942-07-22T10:00, at: [20.99080, 52.24635], indoors: true, note: "Her mother is an American citizen, so the family is held in the Pawiak prison, to be exchanged. She sees the street from the window and keeps a diary."}
+      - {t: 1942-08-05T12:00, at: [20.99080, 52.24635], indoors: true, note: "She writes of children who come out of a home below her window, “holding each other by their little hands”."}
+      - {t: 1943-01-17T12:00, at: [20.99080, 52.24635], indoors: true}
+    events:
+      - {t: 1943-01-17T12:00, kind: leaves, text: "She is taken to a camp for foreigners at Vittel in France."}
+    later: "She reached New York in March 1944. Her diary came out in February 1945, one of the first books in English about the ghetto."
+  - id: korczak
+    name: Janusz Korczak
+    role: Doctor and writer, runs an orphanage
+    side: jews
+    track:
+      - {t: 1942-07-18T16:00, at: [21.00355, 52.23225], indoors: true, note: "The children play “The Post Office” by Tagore, about a boy who may not leave his room."}
+      - {t: 1942-08-05T07:00, at: [21.00355, 52.23225], indoors: true}
+      - {t: 1942-08-05T09:00, with: orphans, note: "He has been offered hiding places outside the wall and has refused them."}
+    events:
+      - {t: 1942-08-05T17:00, kind: leaves, text: "He goes into the wagon with the children."}
+    later: "Nobody saw him again. He was murdered at Treblinka, with Wilczyńska and the children, on the day of arrival or soon after."
+  - id: wilczynska
+    name: Stefania Wilczyńska
+    role: Head teacher of the orphanage
+    side: jews
+    track:
+      - {t: 1942-08-05T07:00, at: [21.00348, 52.23243], note: "She has run the house with him for thirty years. In 1939 she could have left Poland, and stayed with the children."}
+      - {t: 1942-08-05T09:00, with: orphans}
+    events:
+      - {t: 1942-08-05T17:00, kind: leaves}
+  - id: frydrych
+    name: Zalman Frydrych
+    role: Courier of the Bund
+    side: fight
+    track:
+      - {t: 1942-08-04T10:00, at: [20.98790, 52.25170], note: "The underground has sent him after the trains. A railwayman tells him that they go to Treblinka, full, and come back empty."}
+      - {t: 1942-08-04T18:00, at: [20.98790, 52.25170]}
+    events:
+      - {t: 1942-08-04T18:00, kind: leaves}
+  - id: anielewicz
+    name: Mordechai Anielewicz
+    role: Commander of the ŻOB, 23 or 24
+    side: fight
+    track:
+      - {t: 1943-01-18T09:40, with: zob-january}
+      - {t: 1943-04-19T03:00, with: zob-mila}
+      - {t: 1943-04-22T18:00, with: zob-mila}
+      - {t: 1943-05-07T18:00, with: mila18}
+    events:
+      - {t: 1943-01-18T11:00, kind: leaves}
+      - {t: 1943-04-22T18:00, kind: leaves}
+      - {t: 1943-04-23T12:00, kind: action, text: "He writes to Yitzhak Zuckerman outside the wall: “The dream of my life has risen to become fact.”"}
+      - {t: 1943-05-08T14:00, kind: killed, text: "He dies in the bunker, with his friend Mira Fuchrer. Nobody who saw it lived long enough to tell how."}
+  - id: lubetkin
+    name: Zivia Lubetkin
+    role: Leader in the ŻOB, 28
+    side: fight
+    track:
+      - {t: 1943-04-19T03:00, with: zob-nalewki, note: "About twenty young people are with her in the house at Nalewki 23."}
+      - {t: 1943-04-20T10:00, with: zob-nalewki}
+      - {t: 1943-05-08T23:00, at: [20.99255, 52.25145], note: "She comes back to Miła 18 from another bunker and finds only a few survivors outside."}
+      - {t: 1943-05-08T23:40, at: [20.99255, 52.25145]}
+      - {t: 1943-05-09T03:00, with: sewer}
+    events:
+      - {t: 1943-04-20T10:00, kind: leaves}
+      - {t: 1943-05-10T10:30, kind: leaves, text: "In the lorry she says that there are still people below. The lorry leaves."}
+    later: "She fought in the Warsaw Rising of 1944, helped to found a kibbutz of ghetto fighters in Israel, and testified at the trial of Eichmann in 1961."
+  - id: edelman
+    name: Marek Edelman
+    role: Commander in the brushmakers’ block
+    side: fight
+    track:
+      - {t: 1943-04-20T06:00, with: brush}
+      - {t: 1943-04-20T22:30, with: brush}
+      - {t: 1943-05-09T03:00, with: sewer}
+    events:
+      - {t: 1943-04-20T22:30, kind: leaves}
+      - {t: 1943-05-10T10:30, kind: leaves}
+    later: "He wrote “The Ghetto Fights” in 1945, stayed in Poland and became a heart doctor in Łódź. He died in 2009."
+  - id: rotem
+    name: Simcha Rotem, “Kazik”
+    role: Courier of the ŻOB, 19
+    side: fight
+    track:
+      - {t: 1943-04-20T06:00, with: brush}
+      - {t: 1943-04-20T22:30, with: brush}
+      - {t: 1943-05-09T00:30, at: [21.0003, 52.2513], note: "He has come back through the sewers. He runs from ruin to ruin, calls, and hears only a woman’s voice, which he cannot find."}
+      - {t: 1943-05-09T02:30, at: [21.0003, 52.2513], note: "He goes down again and meets ten fighters in the dark. He tells them to fetch the rest."}
+      - {t: 1943-05-10T09:30, at: [20.98745, 52.23085], note: "He waits in the street for the lorries. He has ordered two, and one comes."}
+      - {t: 1943-05-10T10:30, at: [20.98745, 52.23085]}
+    events:
+      - {t: 1943-04-20T22:30, kind: leaves}
+      - {t: 1943-05-09T02:30, kind: leaves}
+      - {t: 1943-05-10T10:30, kind: leaves, text: "He gives the order to drive and jumps on."}
+    later: "He took part in the Rising of 1944 and later lived in Jerusalem. He died in 2018, and was long held to be the last living fighter."
+  - id: frenkiel
+    name: Paweł Frenkiel
+    role: Commander of the ŻZW
+    side: fight
+    track:
+      - {t: 1943-04-19T03:00, with: zzw}
+      - {t: 1943-04-25T22:00, with: zzw}
+    events:
+      - {t: 1943-04-25T22:00, kind: leaves}
+    later: "By some accounts he was killed in June 1943 in a flat on Grzybowska Street. Hardly anything about him is certain, not even what he looked like."
+  - id: hofle
+    name: Hermann Höfle
+    role: SS officer in charge of the deportations
+    side: de
+    track:
+      - {t: 1942-07-22T10:00, at: [20.99965, 52.23668], indoors: true}
+      - {t: 1942-07-22T12:00, at: [20.99965, 52.23668], indoors: true}
+    events:
+      - {t: 1942-07-22T12:00, kind: leaves}
+    later: "He was arrested in 1961 and hanged himself in prison before he could be tried."
+  - id: stroop
+    name: Jürgen Stroop
+    role: SS and police leader in Warsaw
+    side: de
+    track:
+      - {t: 1943-04-19T08:00, at: [20.99900, 52.24620], note: "He takes over the command after the first attack has failed. He writes a report every day, for his superiors."}
+      - {t: 1943-04-19T20:30, at: [20.99900, 52.24620]}
+      - {t: 1943-05-16T20:00, at: [21.00180, 52.24350]}
+      - {t: 1943-05-16T20:30, at: [21.00180, 52.24350]}
+    events:
+      - {t: 1943-04-19T20:30, kind: leaves}
+      - {t: 1943-05-16T20:15, kind: command, text: "He has the Great Synagogue blown up, as a sign that he has finished."}
+      - {t: 1943-05-16T20:30, kind: leaves}
+    later: "A Polish court sentenced him to death. He was hanged in Warsaw on 6 March 1952."
+  - id: wolski
+    name: Mieczysław Wolski
+    role: Gardener
+    side: out
+    track:
+      - {t: 1944-03-07T07:00, at: [20.97845, 52.21250], indoors: true, note: "He, his mother, his sisters and his nephew have hidden about forty people under the greenhouse. The family has opened a small shop, so that nobody wonders about the food."}
+      - {t: 1944-03-07T12:00, at: [20.97845, 52.21250]}
+    events:
+      - {t: 1944-03-07T10:00, kind: captured, text: "He and his nephew Janusz Wysocki are arrested with the people they hid."}
+      - {t: 1944-03-07T12:00, kind: leaves}
+    later: "The Germans shot both of them with the people from the bunker."
+places:
+  - {name: Great Synagogue, at: [21.0026, 52.2439]}
+  - {name: Umschlagplatz, at: [20.9890, 52.2523]}
+  - {name: Pawiak prison, at: [20.9908, 52.2465]}
+  - {name: Miła 18, at: [20.99255, 52.25160]}
+  - {name: Krasiński Square, at: [21.0060, 52.2492]}
+moments:
+  - t: 1940-11-16T07:00
+    title: The gates close
+    city_year: 1940
+    view: {center: [20.9930, 52.2425], height: 3000, tilt: 50, heading: 0}
+    body:
+      - "Germany has occupied Warsaw for a year. More than a third of a million Jews live here, and it is the largest Jewish city in Europe. They already have to wear a white armband with a blue star."
+      - "In October the German governor, Ludwig Fischer, ordered them into a few streets. About 138,000 Jews had to move in and 113,000 Poles had to move out. This Saturday the gates are shut. A wall some three metres high runs around the quarter."
+    facts: [["Inside the wall", "about 400,000 people"], ["Share of Warsaw’s people", "almost a third"], ["Share of its ground", "2.4 per cent"]]
+    doubt: "Some accounts give 15 November as the day of the closing. The figures are those of the United States Holocaust Memorial Museum. The line of the wall changed many times, and the 3D city shows one line for all the years."
+  - t: 1941-05-08T10:00
+    title: Hunger
+    view: {center: [20.9930, 52.2402], height: 700, tilt: 58, heading: 15}
+    body:
+      - "The ration cards of the ghetto give a few hundred calories a day. Nobody can live on them. Smuggled food keeps the ghetto alive, and children bring much of it. They run out through the gates and holes in the wall."
+      - "On Leszno Street the writer Rachel Auerbach runs a kitchen that hands out up to 2,000 plates of soup a day. She comes to see that it saves hardly anyone. It lets them die more slowly. In summer more than 5,000 people a month die in the ghetto."
+    facts: [["Died of hunger and disease until July 1942", "83,000 to 100,000"], ["Eaten a day in 1941, on average", "1,125 calories"]]
+    doubt: "Historians count the dead differently: about 83,000 (USHMM) or 92,000 (Polish Wikipedia, after the ghetto’s own figures) before the deportations. The place of the kitchen on the street and of the children at the wall is estimated. The day is that of Czerniaków’s note."
+  - t: 1942-01-26T10:00
+    title: The footbridge
+    city_year: 1942
+    view: {center: [20.9896, 52.2377], height: 330, tilt: 60, heading: 20}
+    body:
+      - "Chłodna Street cuts the ghetto in two, since Germans and Poles need it for the traffic to the river. From today the two parts are joined by a wooden bridge, as high as the second floor of the houses."
+      - "It has become the picture that many people have of the ghetto. Zivia Lubetkin, who crossed it, tells that guards shot at people who did not take off their hats."
+    doubt: "The 3D city has no footbridge. It stood between the houses 23 and 26, near the corner with Żelazna Street."
+  - t: 1942-02-07T14:00
+    title: The archive
+    view: {center: [21.0024, 52.2443], height: 330, tilt: 58, heading: -30}
+    body:
+      - "The historian Emanuel Ringelblum has gathered several dozen people who write down what happens. They meet on Saturdays and call themselves Oyneg Shabes, Joy of the Sabbath. Rachel Auerbach is one of them. They want both the great and the small things: prices, songs, last letters."
+      - "This winter a man called Szlama Ber Winer has reached them. He has escaped from Chełmno, where he had to bury people who had been killed with gas in vans. The group writes down his account and gets it out to London. Few in the ghetto believe it."
+    doubt: "The exact Saturday and the place of the meeting are estimated. Ringelblum’s relief work had its offices in the building beside the Great Synagogue, which is today the Jewish Historical Institute."
+  - t: 1942-07-22T10:00
+    title: “Resettlement”
+    view: {center: [20.9998, 52.2367], height: 420, tilt: 58, heading: -20}
+    body:
+      - "At about ten the SS officer Hermann Höfle comes to the Jewish Council. A young interpreter, Marcel Reich-Ranicki, takes the minutes. All Jews of Warsaw, whatever their age and sex, will be “resettled in the East”. Those with work are said to be exempt."
+      - "Adam Czerniaków, the head of the council, writes in his diary that he has to deliver 6,000 people by four in the afternoon, and that it will be at least as many each day. Around noon the posters go up. Most readers hope that they are among the exempt."
+    facts: [["On the first train", "6,250 people"]]
+  - t: 1942-07-23T18:00
+    title: Czerniaków’s answer
+    view: {center: [20.9997, 52.2367], height: 300, tilt: 60, heading: 20}
+    body:
+      - "Czerniaków has asked the Germans to spare the children in the homes. This evening two SS men call him back to his office. When they have gone he takes poison. In a note to his wife he writes: “They demand of me to kill the children of my people with my own hands. There is nothing left for me but to die.”"
+      - "Some in the ghetto honour him for it. Others are angry. Marek Edelman, then a young socialist in the underground, thinks that he should have told everyone the truth and called on them to resist."
+    doubt: "What the two SS men said is not known. That they asked for the children comes from his note."
+  - t: 1942-08-04T10:00
+    title: Bread and jam
+    view: {center: [20.9893, 52.2519], height: 500, tilt: 56, heading: -10}
+    body:
+      - "Every day the streets are closed one after another, and people are driven to this yard by the railway, the Umschlagplatz. The ghetto’s own police do much of it, under German orders. Now the posters promise three kilos of bread and a kilo of jam to whoever comes of their own will. Starving families come."
+      - "Doctors and nurses smuggle a few people out by putting white coats on them. The underground has sent Zalman Frydrych after the trains. He comes back with the truth: they go to Treblinka, eighty kilometres away, and nobody lives there."
+    facts: [["Taken in one day", "often 6,000 people or more"], ["Hour of the trains", "about four or five in the afternoon"]]
+    doubt: "The 3D city shows the memorial of 1988 and today’s houses here, and not the sidings and the school beside the yard. The day of Frydrych’s return is estimated, and lies in early August."
+  - t: 1942-08-05T07:00
+    title: Korczak’s children
+    view: {center: [21.0024, 52.2324], height: 420, tilt: 58, heading: -60}
+    body:
+      - "Soldiers come to the orphanage on Sienna Street. Janusz Korczak, a doctor whose children’s books and radio talks all Poland knows, has run it for thirty years with Stefania Wilczyńska. Friends outside have offered to hide him. He says that one does not leave a sick child in the night."
+      - "About 192 children and a dozen grown-ups walk some four kilometres through the ghetto. The writer Joshua Perle sees Korczak “holding the hand of a child, without a hat”. In the afternoon the train takes them to Treblinka."
+    facts: [["Children taken from about thirty homes", "about 4,000"]]
+    doubt: "The day was 5 or 6 August. There were 192, 196 or 200 children. The story that an officer at the station offered to let Korczak go exists in several versions and is doubted. Their way through the streets is estimated."
+  - t: 1942-09-06T08:00
+    title: The kettle
+    view: {center: [20.9905, 52.2513], height: 620, tilt: 56, heading: 20}
+    body:
+      - "After six weeks the SS orders everyone who is left into a few streets around Miła. The workshops and the council get 32,000 numbers, which are worth a life. Whoever has none goes to the trains. Mothers paint their daughters’ cheeks, Lubetkin tells, to make them look older."
+      - "On 21 September it is over. About 35,000 Jews may stay, and perhaps 25,000 more are hidden in the houses. Hardly any of them are children or old."
+    facts: [["Taken from the kettle", "about 54,000 people"], ["Deported that summer, by historians", "about 253,000 to 300,000"], ["By the SS’s own count", "310,322"]]
+    doubt: "Nearly all who were deported were murdered in the gas chambers of Treblinka within hours. About 11,000 went to labour camps."
+  - t: 1943-01-18T09:40
+    title: The first shots
+    view: {center: [20.9934, 52.2506], height: 460, tilt: 56, heading: -20}
+    body:
+      - "Those who are left are mostly young and have lost their families. Many blame themselves for not having fought. The Jewish Combat Organization, ŻOB, has been formed out of youth movements and parties. It has a few pistols."
+      - "This morning the SS comes back for more. Mordechai Anielewicz and some others have walked into a column of prisoners. At the corner of Niska Street they open fire. Others shoot from the houses. After four days the Germans stop, with fewer people than they came for."
+    doubt: "Himmler had come to Warsaw on 9 January and ordered that 8,000 people be taken. The Germans took about 5,000 to 6,500. Whether the Germans stopped because of the shots is not certain, but the people of the ghetto believed it, and from now on they dug bunkers and listened to the ŻOB."
+  - t: 1943-04-19T06:00
+    title: They march in
+    view: {center: [20.9975, 52.2488], height: 800, tilt: 56, heading: -15}
+    body:
+      - "It is the eve of Passover. At six in the morning the SS marches in to empty the ghetto for good. The streets are dead. Then bombs and bottles fall from the windows at two crossings. The column runs back. “We knew beforehand that they would defeat us”, says Lubetkin."
+      - "The SS replaces its commander with Jürgen Stroop, who sends the men in again at eight. By evening they have found 580 people. In the ghetto there are still some 50,000."
+    facts: [["Fighters", "about 500 of the ŻOB, 250 of the ŻZW"], ["Germans and auxiliaries a day", "about 2,000"], ["German losses in the first attack", "12 men (Stroop), far more (the fighters)"]]
+    doubt: "Stroop’s report is exact about hours and units, but it was written by a murderer to please Himmler, and it calls the people of the ghetto bandits. Edelman writes that by two in the afternoon no living German was left in the ghetto. Stroop writes that they left it in the evening."
+  - t: 1943-04-19T15:00
+    title: Two flags
+    view: {center: [20.9980, 52.2527], height: 380, tilt: 58, heading: -30}
+    body:
+      - "The hardest fight is on Muranowski Square. Here stands the other group, the Jewish Military Union, ŻZW, with a machine gun. Over its house fly the Polish and the Jewish flag. People see them from the streets outside, and even Stroop writes about them."
+      - "Outside, a unit of the Polish Home Army tries in the evening to blow a hole in the wall on Bonifraterska Street, and loses two men, Eugeniusz Morawski and Józef Wilk. The Home Army has given the ghetto some dozens of pistols. Many inside had hoped for more."
+    doubt: "Nearly all of the ŻZW died, and for years the ŻOB’s survivors hardly spoke of it. Later several Poles said that they had fought beside it. The historians Dariusz Libionka and Laurence Weinbaum hold much of that for invented, with the commander Apfelbaum. On which day the flags went up is disputed too."
+  - t: 1943-04-20T13:50
+    title: The mine at the gate
+    view: {center: [21.0008, 52.2497], height: 330, tilt: 58, heading: 30}
+    body:
+      - "In a separate block the ghetto’s brushmakers work for the German army. Edelman commands five groups here. When the SS comes to the gate on Wałowa Street, a mine goes off under it. Simcha Rotem, who is nineteen, sees something new to him: Germans running away."
+      - "They do not try it a third time. In the evening they set the block on fire from all sides. The groups get out at night through a gap in the inner wall."
+    doubt: "Edelman gives two in the afternoon, and Rotem the early morning. Edelman wrote of over a hundred dead Germans, and Polish historians write of about a dozen. Michał Klepfisz, who had made the ŻOB’s bombs, fell in this fight."
+  - t: 1943-04-25T12:00
+    title: Fire
+    view: {center: [20.9985, 52.2500], height: 1200, tilt: 55, heading: -60}
+    body:
+      - "The SS now burns the ghetto, house by house. “The fire fought us”, Lubetkin says. People jump from the upper floors. Under the ground thousands sit in bunkers without air. Most of the people of the uprising are these, who have no weapon and will not come out."
+      - "Outside the wall it is Easter. People stand on Krasiński Square and watch, Edelman writes. A merry-go-round turns there beside the wall, and the poet Czesław Miłosz puts it into a poem that spring. An appeal of the ŻOB to the Poles says that this is a fight “for your freedom and ours”."
+    facts: [["Order to burn", "Himmler, 23 April (Stroop)"]]
+    doubt: "Fires had burnt since 20 April. The areas that burn here on the map are estimated. Whether the merry-go-round ran on the worst days is still argued over."
+  - t: 1943-05-08T11:30
+    title: Miła 18
+    city_year: 1943
+    view: {center: [20.9925, 52.2515], height: 330, tilt: 58, heading: 25}
+    body:
+      - "The staff of the ŻOB has found a place in a big bunker that belongs to smugglers. The SS has found it too. The smugglers and many of the others come out. The fighters stay, and gas is let in."
+      - "Arie Wilner calls out that they should not fall alive into the hands of the Germans, and many kill themselves and each other. About 120 fighters die, Anielewicz among them. Some fifteen get out by an entrance that the Germans have missed."
+    doubt: "Stroop writes that he found the bunker on 7 May, with 200 Jews, of whom 60 were taken. The story of the suicides comes from the few who got out, above all Tosia Altman, who died soon after. How Anielewicz died is not known. The dead were never dug out."
+  - t: 1943-05-10T09:30
+    title: Out of the sewer
+    view: {center: [20.9878, 52.2307], height: 300, tilt: 58, heading: 10}
+    body:
+      - "Rotem got out through a tunnel ten days ago to find help. Last night but one he came back through the sewers and found about fifty survivors. They have waited under this street for more than a day. At ten in the morning a lorry stops, the cover is lifted, and one by one they climb out, armed and black with dirt, in front of a crowd."
+      - "It takes too long, and German guards stand close by. Rotem lets the lorry leave while about fifteen people are still below. They are killed. Lubetkin has asked him to wait. He has always said that nobody would have got out alive if he had."
+    facts: [["Got away", "about 40"]]
+    doubt: "Edelman writes of 48 hours in the sewer. The hours that he and Rotem give leave room for about thirty. Stroop counted 30 to 35 people, Rotem 50 to 60. Their way under the streets is estimated."
+  - t: 1943-05-16T20:00
+    title: The synagogue
+    city_year: 1942
+    view: {center: [21.0026, 52.2438], height: 300, tilt: 60, heading: 165}
+    body:
+      - "This is the Great Synagogue, which held more than 2,000 people. It lies outside the ghetto by now, and nobody has fought in it. At a quarter past eight in the evening Stroop has it blown up."
+      - "He binds his reports in leather, with photographs, under the title “The Jewish quarter of Warsaw is no more”. The pictures were meant to show his success. They have become the best-known pictures of the crime."
+    facts: [["Caught or killed, by Stroop’s count", "56,065 people"], ["German dead, by his count", "16"], ["Sent to camps near Lublin", "about 42,000, most of them shot in November 1943"]]
+    doubt: "Stroop’s figure for his own dead is thought too low. The Polish underground press wrote of 86. The 3D city stands here in the year before, since it knows only whole years. From 1943 on the synagogue is gone in it."
+  - t: 1944-03-07T07:00
+    title: On the other side
+    city_year: 1943
+    view: {center: [20.9787, 52.2125], height: 330, tilt: 56, heading: 20}
+    body:
+      - "About 28,000 Jews have hidden among the Poles of Warsaw, by the estimate of the historian Gunnar Paulsson. Helping them is punished with death. He thinks that 70,000 to 90,000 people helped, and that 3,000 to 4,000 lived by blackmail or denounced them. Most looked away."
+      - "Ringelblum, his wife and his son are hidden with some thirty others under a greenhouse in Ochota. The gardener Mieczysław Wolski and his family feed them, with help from the secret council Żegota. Somebody has betrayed them. This morning the police come."
+    doubt: "Who betrayed the hiding place is not certain. Paulsson’s figures are estimates, since hiding and betrayal left few records."
+  - t: 1946-09-18T09:00
+    title: Ten boxes in the rubble
+    city_year: 1946
+    view: {center: [20.9851, 52.2430], height: 420, tilt: 56, heading: 30}
+    body:
+      - "Where the ghetto stood there is a field of bricks. In August 1942, while the trains ran, three members of Ringelblum’s circle buried ten metal boxes under a school at Nowolipki 68. Of the whole group three people are alive. One of them, Rachel Auerbach, has kept asking for a search."
+      - "Today the boxes are dug out. Two milk cans follow in 1950. A third part has never been found. What we know of the ghetto from those who died in it comes above all from these papers."
+    facts: [["Found", "about 35,000 pages"]]
+notes:
+  - "This story is told as far as possible from the words of the people of the ghetto: Czerniaków’s diary, the diary of Mary Berg, Anielewicz’s last letter, Marek Edelman’s report of 1945, the testimony of Zivia Lubetkin and Rachel Auerbach in Jerusalem in 1961, and talks with Simcha Rotem. Czerniaków, Berg and Perle were read in the extracts that the cited pages quote."
+  - "The Stroop report is the document of the man who destroyed the ghetto. It calls the fighters bandits and praises its own side. It is used here for hours, units and places, and its figures are named as his."
+  - "The figures disagree, since the murderers counted for their own ends and most of the witnesses died. Where two are given, the text says who gives them."
+  - "The 3D city knows only whole years. It shows the ghetto as it stood in 1940 and 1942 until the fire, and its ruins from 8 May 1943. It lacks the footbridge, the sidings of the Umschlagplatz, the gates and the changes of the wall. The houses stand along the streets of today, since those of old Muranów are not in it."
+  - "The old streets lay a little differently from today’s, so all places inside the ghetto are correct only to some tens of metres. The ways of people, the shape of the fires and the sizes of crowds are estimated."
+sources:
+  - {title: "Marek Edelman, The Ghetto Fights, 1946 (University of Pennsylvania)", url: "https://www.writing.upenn.edu/~afilreis/Holocaust/warsaw-uprising.html"}
+  - {title: "The trial of Adolf Eichmann, session 25: testimony of Zivia Lubetkin (Nizkor, archived)", url: "https://web.archive.org/web/2012/http://www.nizkor.org/hweb/people/e/eichmann-adolf/transcripts/Sessions/Session-025-04.html"}
+  - {title: "The trial of Adolf Eichmann, session 26: testimony of Rachel Auerbach (Nizkor, archived)", url: "https://web.archive.org/web/2012/http://www.nizkor.org/hweb/people/e/eichmann-adolf/transcripts/Sessions/Session-026-01.html"}
+  - {title: "The last letter of Mordechai Anielewicz, 23 April 1943 (Yad Vashem, archived)", url: "https://web.archive.org/web/2012/http://www1.yadvashem.org/about_holocaust/documents/part2/doc145.html"}
+  - {title: "Conversations with Simha Rotem (Yad Vashem, archived)", url: "https://web.archive.org/web/2020/https://www.yadvashem.org/articles/interviews/kazik.html"}
+  - {title: "The Stroop report, Nuremberg document 1061-PS, written by the perpetrators (Yale Law School)", url: "https://avalon.law.yale.edu/imt/1061-ps.asp"}
+  - {title: "Warsaw (United States Holocaust Memorial Museum)", url: "https://encyclopedia.ushmm.org/content/en/article/warsaw"}
+  - {title: "Warsaw Ghetto Uprising (United States Holocaust Memorial Museum)", url: "https://encyclopedia.ushmm.org/content/en/article/warsaw-ghetto-uprising"}
+  - {title: "Rokhl Auerbakh: Literature as Social Service and the Warsaw Ghetto Soup Kitchen (Culture.pl)", url: "https://culture.pl/en/article/rokhl-auerbakh-literature-as-social-service-warsaw-ghetto"}
+  - {title: "Wikipedia: Wielka akcja deportacyjna w getcie warszawskim (in Polish)", url: "https://pl.wikipedia.org/wiki/Wielka_akcja_deportacyjna_w_getcie_warszawskim"}
+  - {title: "Wikipedia: Powstanie w getcie warszawskim (in Polish)", url: "https://pl.wikipedia.org/wiki/Powstanie_w_getcie_warszawskim"}
+  - {title: "Wikipedia: Warsaw Ghetto", url: "https://en.wikipedia.org/wiki/Warsaw_Ghetto"}
+  - {title: "Wikipedia: Adam Czerniaków", url: "https://en.wikipedia.org/wiki/Adam_Czerniak%C3%B3w"}
+  - {title: "Wikipedia: Janusz Korczak, with the words of Joshua Perle and Mary Berg", url: "https://en.wikipedia.org/wiki/Janusz_Korczak"}
+  - {title: "Wikipedia: Mary Berg", url: "https://en.wikipedia.org/wiki/Mary_Berg"}
+  - {title: "Wikipedia: Ringelblum Archive", url: "https://en.wikipedia.org/wiki/Ringelblum_Archive"}
+  - {title: "Wikipedia: Jewish Military Union", url: "https://en.wikipedia.org/wiki/Jewish_Military_Union"}
+  - {title: "Wikipedia: Bunkier Anielewicza w Warszawie (in Polish)", url: "https://pl.wikipedia.org/wiki/Bunkier_Anielewicza_w_Warszawie"}
+  - {title: "Wikipedia: Bunkier „Krysia” (in Polish)", url: "https://pl.wikipedia.org/wiki/Bunkier_%E2%80%9EKrysia%E2%80%9D"}
+  - {title: "Wikipedia: Szmalcownik, with the estimates of Gunnar Paulsson", url: "https://en.wikipedia.org/wiki/Szmalcownik"}
+  - {title: "Wikipedia: Plac Krasińskich w Warszawie (in Polish)", url: "https://pl.wikipedia.org/wiki/Plac_Krasi%C5%84skich_w_Warszawie"}

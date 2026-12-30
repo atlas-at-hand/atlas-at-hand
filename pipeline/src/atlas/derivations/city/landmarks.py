@@ -80,7 +80,7 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "harappan", "khuhi", "thul",
          "talud", "compound", "balloons",
          "ghat", "mahal", "nagara", "dhamek", "chaukhandi", "lat", "trussed",
-         "peten", "vaulted", "twins", "estelas", "platform",
+         "peten", "vaulted", "twins", "estelas", "platform", "triada",
          "domus",
          "earthwork", "henge", "thatched", "post", "catenary", "deckarch", "steamboat", "bottle",
          "ziggurat", "shaftgrave", "reedhall", "reedboat", "shelter",
@@ -148,7 +148,7 @@ LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall
          "nabtemple", "colonnades",
          "harappan", "thul",
          "talud", "compound",
-         "peten", "vaulted", "twins", "estelas", "platform",
+         "peten", "vaulted", "twins", "estelas", "platform", "triada",
          "domus",
          "earthwork",
          "ziggurat",
@@ -210,7 +210,7 @@ AROUND = {"amphitheatre": 24, "circus": 8, "theatre": 8, "baths": 8, "temple": 5
           "nabtemple": 5, "colonnades": 2,
           "harappan": 1, "thul": 3,
           "talud": 3, "compound": 2,
-          "peten": 5, "vaulted": 4, "twins": 4, "estelas": 1, "platform": 1,
+          "peten": 5, "vaulted": 4, "twins": 4, "estelas": 1, "platform": 1, "triada": 4,
           "domus": 2,
           "earthwork": 4, "henge": 3, "thatched": 2,
           "ziggurat": 2, "shaftgrave": 1, "reedhall": 1,
@@ -256,6 +256,8 @@ TEOCALLI_TOP, TEOCALLI_RUN = (0.4, 0.46), 0.8
 TALUD_STAIR = 4.2
 # The same for the pyramids of Tikal, whose top may be another share of their foot (web/src/city/tikal.ts).
 PETEN_TOP, PETEN_RUN = 0.46, 0.8
+# The share of its foot that the top of a great pyramid with several temples has. web/src/city/calakmul.ts has the same.
+TRIADA_TOP = 0.66
 # The same for the pyramids of Chichen Itza, whose stairs climb at 45 degrees (web/src/city/chichen.ts).
 KUKULKAN_TOP = 0.36
 # How far the stairs of Palenque run for each metre they rise (web/src/city/palenque.ts).
@@ -414,6 +416,12 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         if shape.get("radial"):
             return place.rectangle(x, y, shape["width"] + out * 2, shape["depth"] + out * 2, turn)
         return place.rectangle(*_ahead(x, y, turn, out / 2), shape["width"], shape["depth"] + out, turn)
+    if kind == "triada":
+        # Its stairs stand out of the front.
+        ledges = shape["depth"] / 2 * (1 - shape.get("top", TRIADA_TOP))
+        over = ledges / (3 * shape.get("tiers", 5)) + 0.6
+        out = max(over, shape["height"] * PETEN_RUN - ledges + over)
+        return place.rectangle(*_ahead(x, y, turn, out / 2), shape["width"], shape["depth"] + out, turn)
     if kind == "kukulkan":
         out = max(1.0, shape["height"] - shape["width"] / 2 * (1 - shape.get("top", KUKULKAN_TOP)))
         if shape.get("single"):
@@ -447,6 +455,10 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
         # The stairs reach out before it and behind (web/src/city/uxmal.ts).
         front = shape["depth"] * 0.4 + shape["height"] * 0.363 if shape.get("mouth", True) else shape["depth"] / 2
         return place.rectangle(*_ahead(x, y, turn, (front - shape["depth"] * 0.54) / 2), shape["width"], front + shape["depth"] * 0.54, turn)
+    if kind == "vaulted" and shape.get("terrace"):
+        wide, deep = shape["terrace"]
+        out = shape.get("base", 1) * 0.8
+        return place.rectangle(*_ahead(x, y, turn, out / 2), wide, deep + out, turn)
     if kind == "range":
         wide, deep = shape.get("terrace") or (shape["width"] + 3, shape["depth"] + 3)
         out = shape.get("base", 1)
@@ -979,6 +991,8 @@ def top(shape: dict) -> float:
         highs.append(max(z + 1.25 * wide for _, _, z, wide in shape["at"]))
     if shape["kind"] == "peten":
         highs.append(shape["height"] + shape.get("shrine", 0) + shape.get("comb", 0))
+    if shape["kind"] == "triada":
+        highs.append(shape["height"] + max(t["size"][2] + t.get("shrine", 0) + t.get("comb", 0) for t in shape["tops"]))
     if shape["kind"] == "citadelgate":
         highs.append(shape["block"][2] + 2)
     if shape["kind"] == "vaulted":
