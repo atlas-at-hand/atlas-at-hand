@@ -261,34 +261,28 @@ legend {
 }
 
 .credits {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-end;
   right: 0;
   bottom: 0;
   max-width: 100%;
-  padding: 2px 8px;
+  padding-left: 8px;
+  border-top-left-radius: 8px;
   font-size: 0.7rem;
   pointer-events: none;
 }
 
+/* The first three lines. A button in the corner opens the rest. */
 .credits p {
-  margin: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  margin: 2px 0;
+  overflow: hidden;
 }
 
 .credits button {
-  display: none;
-}
-
-/* On a phone and over a story a button in the corner opens the credits, since they are long. */
-.credits.folds {
-  display: flex;
-  flex-direction: row-reverse;
-  align-items: flex-end;
-  padding: 0;
-  border-top-left-radius: 8px;
-  pointer-events: auto;
-}
-
-.credits.folds button {
-  display: block;
   flex: none;
   width: 32px;
   height: 32px;
@@ -298,12 +292,26 @@ legend {
   color: inherit;
   font: italic 600 1rem Georgia, 'Times New Roman', serif;
   cursor: pointer;
+  pointer-events: auto;
+}
+
+.credits.open p {
+  display: block;
+  max-height: 50dvh;
+  overflow-y: auto;
+  pointer-events: auto;
+}
+
+/* On a phone and over a story there is only the button. */
+.credits.folds {
+  padding: 0;
+  pointer-events: auto;
 }
 
 .credits.folds p {
   max-height: 30dvh;
+  margin: 0;
   padding: 6px 0 6px 8px;
-  overflow-y: auto;
 }
 
 .credits.folds:not(.open) p {
@@ -980,6 +988,13 @@ canvas.ground,
   animation: journey-flow 0.8s linear infinite;
 }
 
+.journey .air {
+  stroke: light-dark(#6a3d9a, #cbaef0);
+  stroke-width: 2.8;
+  stroke-dasharray: 0.1 5.4;
+  animation: journey-flow 0.8s linear infinite;
+}
+
 .journey .flow {
   stroke: light-dark(#fff, #11161c);
   stroke-width: 1.4;
@@ -993,7 +1008,7 @@ canvas.ground,
   stroke-width: 1.4;
 }
 
-/* Both dash patterns are 11 pixels long. */
+/* Every dash pattern repeats in 11 pixels. */
 @keyframes journey-flow {
   to {
     stroke-dashoffset: -11;

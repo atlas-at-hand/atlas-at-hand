@@ -1,0 +1,584 @@
+id: little-bighorn-1876
+name: Battle of the Greasy Grass, or the Little Bighorn
+kind: battle
+summary: >-
+  In the summer of 1876 some thousands of Lakota, Cheyenne and Arapaho camp together by a river that the Lakota call the Greasy Grass. Soldiers have come to force them onto a reservation. The 7th Cavalry attacks in the middle of the day, and women and children are among the first dead. The warriors kill 210 men of its commander, George Custer, and most of his officers. Within a year their people have lost the war and the Black Hills.
+checked: true
+war: great-sioux-war
+step: 4
+start: 1876-06-24T20:00
+end: 1876-06-27T14:00
+view:
+  center: [-107.4060, 45.5400]
+  size_km: [10, 10]
+sides:
+  - { id: camp, name: "Lakota, Northern Cheyenne and Arapaho", ink: red }
+  - { id: army, name: "7th Cavalry of the United States", ink: blue, polities: [united-states] }
+  - { id: scouts, name: "Crow and Arikara scouts", ink: teal }
+
+units:
+  # The people of the camp
+  - id: diggers
+    side: camp
+    name: "Women and children who dig turnips across the river"
+    short: "Turnip diggers"
+    type: crowd
+    strength: 30
+    track:
+      - { t: 1876-06-25T09:00, at: [-107.4130, 45.5330], frontage_m: 60, depth_m: 40, state: moving }
+      - { t: 1876-06-25T10:00, at: [-107.4020, 45.5385], frontage_m: 120, depth_m: 80, state: formed, note: "Women and children cross the river to dig wild turnips on the slopes" }
+      - { t: 1876-06-25T14:20, at: [-107.4020, 45.5385], frontage_m: 120, depth_m: 80, state: formed, note: "They see soldiers far to the east. Some of the young ones run to warn the camp" }
+      - { t: 1876-06-25T15:00, at: [-107.4092, 45.5358], frontage_m: 60, depth_m: 40, state: disabled, note: "Cut off, they hide in the trees by the river until the guns are quiet (Pretty White Buffalo)" }
+      - { t: 1876-06-25T16:15, at: [-107.4092, 45.5358], frontage_m: 60, depth_m: 40, state: moving }
+      - { t: 1876-06-25T16:30, at: [-107.4170, 45.5350], frontage_m: 60, depth_m: 40, state: gone }
+  - id: families-south
+    side: camp
+    name: "Women, children and old people of the southern circles"
+    short: "Families, south"
+    type: crowd
+    strength: 2500
+    track:
+      - { t: 1876-06-24T20:00, at: [-107.4190, 45.5310], frontage_m: 700, depth_m: 450, state: formed }
+      - { t: 1876-06-25T15:18, at: [-107.4190, 45.5310], frontage_m: 700, depth_m: 450, state: formed, note: "The women are packing, for the camp means to move that day" }
+      - { t: 1876-06-25T15:22, at: [-107.4210, 45.5320], frontage_m: 700, depth_m: 450, state: routed, note: "Bullets rattle through the tipi poles. Mothers look for their children and children for their mothers" }
+      - { t: 1876-06-25T15:50, at: [-107.4395, 45.5345], frontage_m: 900, depth_m: 300, state: formed, note: "On the benchland west of the camp. From there they watch the fighting" }
+      - { t: 1876-06-25T17:45, at: [-107.4395, 45.5345], frontage_m: 900, depth_m: 300, state: moving }
+      - { t: 1876-06-25T19:30, at: [-107.4390, 45.5420], frontage_m: 1200, depth_m: 400, state: formed, note: "After a death a camp moves. The Lakota put up small shelters of willow nearer to the hills and leave the tipis of the dead standing" }
+      - { t: 1876-06-26T17:30, at: [-107.4390, 45.5420], frontage_m: 1200, depth_m: 400, state: moving, note: "The camp packs and leaves, with the Cheyenne in front and the Hunkpapa last" }
+      - { t: 1876-06-26T20:30, at: [-107.4270, 45.5080], frontage_m: 500, depth_m: 2500, state: gone, note: "South along the benchland towards the Bighorn Mountains" }
+  - id: families-north
+    side: camp
+    name: "Women, children and old people of the northern circles"
+    short: "Families, north"
+    type: crowd
+    strength: 2500
+    track:
+      - { t: 1876-06-24T20:00, at: [-107.4255, 45.5465], frontage_m: 700, depth_m: 450, state: formed }
+      - { t: 1876-06-25T15:25, at: [-107.4255, 45.5465], frontage_m: 700, depth_m: 450, state: routed, note: "They pack small bundles and go north down the valley" }
+      - { t: 1876-06-25T16:00, at: [-107.4390, 45.5560], frontage_m: 700, depth_m: 300, state: formed, note: "Those who have crossed the river come back when a second band of soldiers shows on the ridge" }
+      - { t: 1876-06-25T17:45, at: [-107.4390, 45.5560], frontage_m: 700, depth_m: 300, state: formed }
+      - { t: 1876-06-25T19:30, at: [-107.4450, 45.5600], frontage_m: 600, depth_m: 400, state: formed, note: "The new Cheyenne camp, a mile down the river" }
+      - { t: 1876-06-26T17:30, at: [-107.4450, 45.5600], frontage_m: 600, depth_m: 400, state: moving }
+      - { t: 1876-06-26T20:30, at: [-107.4240, 45.5010], frontage_m: 500, depth_m: 1500, state: gone, note: "At the head of the march to the south" }
+  # The fighting men
+  - id: hunkpapa
+    side: camp
+    name: "Hunkpapa and Blackfeet Lakota warriors"
+    short: "Hunkpapa"
+    type: cavalry
+    track:
+      - { t: 1876-06-25T15:20, at: [-107.4180, 45.5285], facing: 170, frontage_m: 300, depth_m: 120, state: moving, note: "The first to ride out, while their families run" }
+      - { t: 1876-06-25T15:30, at: [-107.4165, 45.5252], facing: 165, frontage_m: 600, depth_m: 150, state: engaged }
+      - { t: 1876-06-25T15:55, at: [-107.4120, 45.5215], facing: 90, frontage_m: 700, depth_m: 200, state: engaged }
+      - { t: 1876-06-25T16:08, at: [-107.3890, 45.5205], facing: 90, frontage_m: 400, depth_m: 300, state: engaged, note: "They ride among the fleeing soldiers as if after buffalo" }
+      - { t: 1876-06-25T16:30, at: [-107.4120, 45.5450], facing: 330, frontage_m: 200, depth_m: 700, state: moving, note: "Down the valley to the second band of soldiers" }
+      - { t: 1876-06-25T16:55, at: [-107.4140, 45.5585], facing: 340, frontage_m: 500, depth_m: 250, state: engaged }
+      - { t: 1876-06-25T17:15, at: [-107.4195, 45.5650], facing: 330, frontage_m: 400, depth_m: 250, state: engaged }
+      - { t: 1876-06-25T17:35, at: [-107.4245, 45.5685], facing: 320, frontage_m: 300, depth_m: 250, state: engaged }
+      - { t: 1876-06-25T18:00, at: [-107.3950, 45.5380], facing: 160, frontage_m: 500, depth_m: 300, state: moving }
+      - { t: 1876-06-25T18:45, at: [-107.3790, 45.5245], facing: 170, frontage_m: 500, depth_m: 150, state: engaged, note: "On the heights round the soldiers who are left" }
+      - { t: 1876-06-26T16:00, at: [-107.3790, 45.5245], facing: 170, frontage_m: 500, depth_m: 150, state: engaged }
+      - { t: 1876-06-26T19:00, at: [-107.3790, 45.5245], facing: 170, frontage_m: 500, depth_m: 150, state: engaged }
+      - { t: 1876-06-26T19:30, at: [-107.4170, 45.5290], facing: 200, frontage_m: 300, depth_m: 300, state: moving, note: "Hunkpapa scouts cover the end of the march" }
+      - { t: 1876-06-26T21:00, at: [-107.4240, 45.5130], facing: 180, frontage_m: 200, depth_m: 500, state: gone }
+  - id: oglala
+    side: camp
+    name: "Oglala and Brule Lakota warriors, among them Crazy Horse"
+    short: "Oglala"
+    type: cavalry
+    track:
+      - { t: 1876-06-25T15:25, at: [-107.4290, 45.5370], facing: 170, frontage_m: 300, depth_m: 150, state: moving }
+      - { t: 1876-06-25T15:42, at: [-107.4205, 45.5195], facing: 110, frontage_m: 500, depth_m: 200, state: engaged, note: "Hundreds ride round the open end of the soldiers' line" }
+      - { t: 1876-06-25T15:57, at: [-107.4110, 45.5180], facing: 80, frontage_m: 500, depth_m: 200, state: engaged }
+      - { t: 1876-06-25T16:08, at: [-107.3920, 45.5185], facing: 80, frontage_m: 300, depth_m: 300, state: engaged }
+      - { t: 1876-06-25T16:35, at: [-107.4270, 45.5450], facing: 330, frontage_m: 200, depth_m: 700, state: moving }
+      - { t: 1876-06-25T16:55, at: [-107.4310, 45.5640], facing: 60, frontage_m: 300, depth_m: 300, state: engaged, note: "Up the ravines from the river" }
+      - { t: 1876-06-25T17:15, at: [-107.4170, 45.5705], facing: 220, frontage_m: 400, depth_m: 200, state: engaged, note: "Many accounts tell of a charge by Crazy Horse. Where and when it struck is an estimate" }
+      - { t: 1876-06-25T17:35, at: [-107.4240, 45.5725], facing: 220, frontage_m: 300, depth_m: 200, state: engaged }
+      - { t: 1876-06-25T18:05, at: [-107.3900, 45.5420], facing: 160, frontage_m: 400, depth_m: 400, state: moving }
+      - { t: 1876-06-25T18:50, at: [-107.3715, 45.5235], facing: 230, frontage_m: 500, depth_m: 150, state: engaged }
+      - { t: 1876-06-26T16:00, at: [-107.3715, 45.5235], facing: 230, frontage_m: 500, depth_m: 150, state: engaged }
+      - { t: 1876-06-26T19:00, at: [-107.4230, 45.5250], facing: 200, frontage_m: 200, depth_m: 600, state: gone }
+  - id: cheyenne
+    side: camp
+    name: "Northern Cheyenne warriors, with a few Arapaho"
+    short: "Cheyenne"
+    type: cavalry
+    track:
+      - { t: 1876-06-25T15:35, at: [-107.4270, 45.5490], facing: 120, frontage_m: 250, depth_m: 120, state: formed }
+      - { t: 1876-06-25T16:22, at: [-107.4215, 45.5492], facing: 90, frontage_m: 250, depth_m: 100, state: engaged, note: "Three Cheyenne and four Lakota are said to be the first across the river to meet the soldiers" }
+      - { t: 1876-06-25T16:40, at: [-107.4255, 45.5580], facing: 45, frontage_m: 400, depth_m: 150, state: engaged }
+      - { t: 1876-06-25T17:05, at: [-107.4265, 45.5628], facing: 40, frontage_m: 500, depth_m: 200, state: engaged, note: "They leave their ponies in the gullies and creep up through the sagebrush" }
+      - { t: 1876-06-25T17:20, at: [-107.4285, 45.5660], facing: 30, frontage_m: 450, depth_m: 200, state: engaged }
+      - { t: 1876-06-25T17:35, at: [-107.4305, 45.5690], facing: 60, frontage_m: 350, depth_m: 200, state: engaged }
+      - { t: 1876-06-25T19:00, at: [-107.4420, 45.5590], facing: 0, frontage_m: 300, depth_m: 200, state: formed }
+      - { t: 1876-06-26T16:45, at: [-107.4420, 45.5590], facing: 0, frontage_m: 300, depth_m: 200, state: formed }
+      - { t: 1876-06-26T17:15, at: [-107.4420, 45.5590], facing: 180, frontage_m: 300, depth_m: 200, state: formed }
+      - { t: 1876-06-26T20:15, at: [-107.4230, 45.5000], facing: 180, frontage_m: 200, depth_m: 500, state: gone }
+  - id: miniconjou
+    side: camp
+    name: "Miniconjou and Sans Arc Lakota warriors"
+    short: "Miniconjou"
+    type: cavalry
+    track:
+      - { t: 1876-06-25T15:28, at: [-107.4180, 45.5395], facing: 170, frontage_m: 300, depth_m: 150, state: moving }
+      - { t: 1876-06-25T15:50, at: [-107.4150, 45.5265], facing: 150, frontage_m: 400, depth_m: 150, state: engaged }
+      - { t: 1876-06-25T16:05, at: [-107.4150, 45.5265], facing: 330, frontage_m: 300, depth_m: 150, state: moving }
+      - { t: 1876-06-25T16:28, at: [-107.4185, 45.5470], facing: 40, frontage_m: 300, depth_m: 120, state: engaged }
+      - { t: 1876-06-25T16:55, at: [-107.4220, 45.5595], facing: 30, frontage_m: 500, depth_m: 200, state: engaged }
+      - { t: 1876-06-25T17:20, at: [-107.4240, 45.5645], facing: 0, frontage_m: 400, depth_m: 200, state: engaged }
+      - { t: 1876-06-25T17:35, at: [-107.4275, 45.5672], facing: 0, frontage_m: 300, depth_m: 150, state: engaged }
+      - { t: 1876-06-25T18:10, at: [-107.3850, 45.5310], facing: 160, frontage_m: 400, depth_m: 300, state: moving }
+      - { t: 1876-06-25T18:55, at: [-107.3750, 45.5165], facing: 340, frontage_m: 500, depth_m: 120, state: engaged, note: "Behind the next ridges, on the other side of the soldiers" }
+      - { t: 1876-06-26T16:00, at: [-107.3750, 45.5165], facing: 340, frontage_m: 500, depth_m: 120, state: engaged }
+      - { t: 1876-06-26T19:00, at: [-107.4215, 45.5230], facing: 200, frontage_m: 200, depth_m: 600, state: gone }
+  # The army
+  - id: reno
+    side: army
+    name: "Major Reno's three companies (A, G and M)"
+    short: "Reno"
+    type: cavalry
+    echelon: battalion
+    strength: 140
+    track:
+      - { t: 1876-06-25T14:15, at: [-107.3390, 45.5045], facing: 270, frontage_m: 40, depth_m: 350, state: moving, note: "Down Reno Creek, on the left bank" }
+      - { t: 1876-06-25T15:05, at: [-107.3780, 45.5020], facing: 270, frontage_m: 40, depth_m: 300, state: moving, note: "Custer orders him to charge and promises that the whole regiment will support him" }
+      - { t: 1876-06-25T15:12, at: [-107.3860, 45.5045], facing: 320, frontage_m: 150, depth_m: 150, state: moving, note: "Across the river, three kilometres short of the camp" }
+      - { t: 1876-06-25T15:20, at: [-107.4115, 45.5205], facing: 335, frontage_m: 450, depth_m: 60, state: engaged, note: "He halts and dismounts his men in a thin line. Every fourth man holds the horses" }
+      - { t: 1876-06-25T15:40, at: [-107.4115, 45.5205], facing: 320, frontage_m: 420, depth_m: 60, state: engaged }
+      - { t: 1876-06-25T15:45, at: [-107.4065, 45.5245], facing: 280, frontage_m: 250, depth_m: 150, state: engaged, note: "Back into the trees. Warriors creep up to set fire to the brush" }
+      - { t: 1876-06-25T15:57, at: [-107.4065, 45.5245], facing: 130, frontage_m: 150, depth_m: 200, state: routed, note: "Reno rides out and leaves the wounded behind. Not everybody hears the order" }
+      - { t: 1876-06-25T16:06, at: [-107.3865, 45.5203], facing: 100, frontage_m: 100, depth_m: 500, state: routed, note: "The horses jump from a high bank into the river and climb the bluffs. Over 30 men are dead" }
+      - { t: 1876-06-25T16:20, at: [-107.3785, 45.5208], facing: 260, frontage_m: 150, depth_m: 150, state: disabled }
+      - { t: 1876-06-25T17:30, at: [-107.3785, 45.5208], facing: 330, frontage_m: 150, depth_m: 150, state: formed }
+      - { t: 1876-06-25T17:50, at: [-107.3850, 45.5285], facing: 330, frontage_m: 60, depth_m: 400, state: moving }
+      - { t: 1876-06-25T18:20, at: [-107.3780, 45.5212], facing: 330, frontage_m: 250, depth_m: 100, state: engaged, note: "They dig shallow holes with knives, cups and pans" }
+      - { t: 1876-06-26T20:00, at: [-107.3780, 45.5212], facing: 330, frontage_m: 250, depth_m: 100, state: formed }
+      - { t: 1876-06-27T14:00, at: [-107.3780, 45.5212], facing: 330, frontage_m: 250, depth_m: 100, state: formed }
+  - id: benteen
+    side: army
+    name: "Captain Benteen's three companies (D, H and K)"
+    short: "Benteen"
+    type: cavalry
+    echelon: battalion
+    strength: 125
+    track:
+      - { t: 1876-06-25T15:30, at: [-107.3380, 45.5010], facing: 270, frontage_m: 40, depth_m: 300, state: moving, note: "Sent off to the south at noon, he found nobody there" }
+      - { t: 1876-06-25T16:05, at: [-107.3700, 45.5035], facing: 320, frontage_m: 40, depth_m: 300, state: moving, note: "A trumpeter has brought him Custer's order to come quickly" }
+      - { t: 1876-06-25T16:20, at: [-107.3765, 45.5195], facing: 330, frontage_m: 200, depth_m: 100, state: formed, note: "He meets Reno's beaten men and stays" }
+      - { t: 1876-06-25T17:00, at: [-107.3765, 45.5195], facing: 330, frontage_m: 200, depth_m: 100, state: moving, note: "Captain Weir rides north to look for Custer, and the others follow" }
+      - { t: 1876-06-25T17:25, at: [-107.3915, 45.5335], facing: 330, frontage_m: 250, depth_m: 120, state: formed, note: "From the peaks they see dust, smoke and riders on a far ridge" }
+      - { t: 1876-06-25T17:50, at: [-107.3915, 45.5335], facing: 330, frontage_m: 250, depth_m: 120, state: engaged }
+      - { t: 1876-06-25T18:15, at: [-107.3768, 45.5190], facing: 170, frontage_m: 250, depth_m: 100, state: engaged, note: "Driven back to the first hill" }
+      - { t: 1876-06-26T20:00, at: [-107.3768, 45.5190], facing: 170, frontage_m: 250, depth_m: 100, state: formed }
+      - { t: 1876-06-27T14:00, at: [-107.3768, 45.5190], facing: 170, frontage_m: 250, depth_m: 100, state: formed }
+  - id: packs
+    side: army
+    name: "The pack mules with the cartridges, and Company B"
+    short: "Pack train"
+    type: baggage
+    strength: 125
+    track:
+      - { t: 1876-06-25T15:55, at: [-107.3380, 45.5030], facing: 270, frontage_m: 30, depth_m: 700, state: moving }
+      - { t: 1876-06-25T17:10, at: [-107.3750, 45.5205], facing: 330, frontage_m: 150, depth_m: 150, state: formed, note: "The mules reach the hill. They never get to Custer" }
+      - { t: 1876-06-27T14:00, at: [-107.3750, 45.5205], facing: 330, frontage_m: 150, depth_m: 150, state: formed, note: "Dead horses and mules lie round the wounded as a wall" }
+  - id: keogh
+    side: army
+    name: "Companies C, I and L with Custer, under Captain Keogh"
+    short: "Keogh"
+    type: cavalry
+    echelon: battalion
+    strength: 125
+    track:
+      - { t: 1876-06-25T14:15, at: [-107.3380, 45.5070], facing: 270, frontage_m: 40, depth_m: 300, state: moving, note: "Down Reno Creek, on the right bank" }
+      - { t: 1876-06-25T15:05, at: [-107.3670, 45.5080], facing: 300, frontage_m: 40, depth_m: 300, state: moving }
+      - { t: 1876-06-25T15:32, at: [-107.3830, 45.5262], facing: 330, frontage_m: 40, depth_m: 300, state: moving, note: "Along the bluffs, in sight of the camp" }
+      - { t: 1876-06-25T15:55, at: [-107.3840, 45.5405], facing: 330, frontage_m: 40, depth_m: 300, state: moving, note: "Down Cedar Coulee" }
+      - { t: 1876-06-25T16:20, at: [-107.4030, 45.5565], facing: 230, frontage_m: 250, depth_m: 80, state: engaged, note: "On the ridge above the coulees. Hundreds of cartridge cases were found there, so the way is an estimate from them" }
+      - { t: 1876-06-25T16:40, at: [-107.4180, 45.5638], facing: 200, frontage_m: 300, depth_m: 100, state: engaged }
+      - { t: 1876-06-25T17:05, at: [-107.4180, 45.5638], facing: 200, frontage_m: 300, depth_m: 100, state: engaged, note: "The line on the south end of the ridge breaks" }
+      - { t: 1876-06-25T17:18, at: [-107.4205, 45.5672], facing: 320, frontage_m: 150, depth_m: 250, state: routed, note: "Company I dies together on the east side of the ridge" }
+      - { t: 1876-06-25T17:22, at: [-107.4205, 45.5672], facing: 320, frontage_m: 150, depth_m: 250, state: destroyed }
+  - id: yates
+    side: army
+    name: "Companies E and F with Custer, under Captain Yates"
+    short: "Custer and Yates"
+    type: cavalry
+    echelon: battalion
+    strength: 85
+    track:
+      - { t: 1876-06-25T14:15, at: [-107.3420, 45.5065], facing: 270, frontage_m: 40, depth_m: 200, state: moving }
+      - { t: 1876-06-25T15:05, at: [-107.3700, 45.5085], facing: 300, frontage_m: 40, depth_m: 200, state: moving, note: "Reno crosses the river. Custer turns off to the right" }
+      - { t: 1876-06-25T15:34, at: [-107.3855, 45.5290], facing: 330, frontage_m: 40, depth_m: 200, state: moving }
+      - { t: 1876-06-25T15:58, at: [-107.3870, 45.5430], facing: 300, frontage_m: 40, depth_m: 200, state: moving, note: "Into Medicine Tail Coulee" }
+      - { t: 1876-06-25T16:20, at: [-107.4150, 45.5488], facing: 260, frontage_m: 150, depth_m: 80, state: engaged, note: "Near the ford. Cartridge cases show some shooting here. How close Custer came to the water is disputed" }
+      - { t: 1876-06-25T16:28, at: [-107.4150, 45.5488], facing: 20, frontage_m: 100, depth_m: 120, state: moving }
+      - { t: 1876-06-25T16:50, at: [-107.4240, 45.5678], facing: 230, frontage_m: 250, depth_m: 80, state: engaged }
+      - { t: 1876-06-25T17:10, at: [-107.4275, 45.5700], facing: 230, frontage_m: 250, depth_m: 80, state: engaged, note: "Some 40 men gather round Custer and shoot their horses for a wall" }
+      - { t: 1876-06-25T17:35, at: [-107.4278, 45.5698], facing: 230, frontage_m: 120, depth_m: 80, state: destroyed, note: "None of them lives" }
+  - id: company-e
+    side: army
+    name: "Men of Company E, who ride grey horses"
+    short: "Company E"
+    type: cavalry
+    echelon: company
+    strength: 40
+    track:
+      - { t: 1876-06-25T17:12, at: [-107.4275, 45.5695], facing: 210, frontage_m: 80, depth_m: 40, state: moving, note: "Down from the hill towards the river" }
+      - { t: 1876-06-25T17:22, at: [-107.4305, 45.5658], facing: 200, frontage_m: 60, depth_m: 100, state: engaged }
+      - { t: 1876-06-25T17:30, at: [-107.4311, 45.5650], facing: 200, frontage_m: 40, depth_m: 120, state: destroyed, note: "In the ravine. Men who buried the dead counted at least 28 there" }
+  - id: arikara
+    side: scouts
+    name: "Arikara scouts, and two Crow"
+    short: "Arikara scouts"
+    type: cavalry
+    strength: 35
+    track:
+      - { t: 1876-06-25T14:15, at: [-107.3420, 45.5035], facing: 270, frontage_m: 40, depth_m: 100, state: moving }
+      - { t: 1876-06-25T15:10, at: [-107.3860, 45.5025], facing: 310, frontage_m: 80, depth_m: 60, state: moving }
+      - { t: 1876-06-25T15:20, at: [-107.4170, 45.5180], facing: 330, frontage_m: 200, depth_m: 50, state: engaged, note: "On the open end of Reno's line" }
+      - { t: 1876-06-25T15:40, at: [-107.4170, 45.5180], facing: 150, frontage_m: 200, depth_m: 80, state: routed }
+      - { t: 1876-06-25T16:10, at: [-107.3770, 45.5130], facing: 100, frontage_m: 200, depth_m: 150, state: moving, note: "Back across the river and over the hills. Goose and other scouts stay with Reno" }
+      - { t: 1876-06-25T17:30, at: [-107.3400, 45.5050], facing: 90, frontage_m: 100, depth_m: 300, state: gone }
+  - id: terry
+    side: army
+    name: "The column of General Terry and Colonel Gibbon"
+    short: "Terry and Gibbon"
+    type: infantry
+    track:
+      - { t: 1876-06-26T19:00, at: [-107.4600, 45.5900], facing: 170, frontage_m: 300, depth_m: 300, state: formed, note: "They camp for the night where Crow Agency stands today" }
+      - { t: 1876-06-27T07:30, at: [-107.4600, 45.5900], facing: 170, frontage_m: 300, depth_m: 300, state: moving }
+      - { t: 1876-06-27T09:30, at: [-107.4240, 45.5420], facing: 150, frontage_m: 200, depth_m: 800, state: moving, note: "Through the empty camp. A few tipis still stand, with the dead inside" }
+      - { t: 1876-06-27T11:00, at: [-107.3900, 45.5205], facing: 90, frontage_m: 200, depth_m: 300, state: formed }
+      - { t: 1876-06-27T14:00, at: [-107.3900, 45.5205], facing: 90, frontage_m: 200, depth_m: 300, state: formed }
+
+people:
+  - id: wooden-leg
+    name: Wooden Leg
+    role: Northern Cheyenne, 18 years old
+    side: camp
+    track:
+      - { t: 1876-06-24T21:00, at: [-107.4210, 45.5440] }
+      - { t: 1876-06-25T04:00, at: [-107.4210, 45.5440] }
+      - { t: 1876-06-25T12:00, at: [-107.4210, 45.5440] }
+      - { t: 1876-06-25T12:30, at: [-107.4240, 45.5492] }
+      - { t: 1876-06-25T15:22, at: [-107.4240, 45.5492] }
+      - { t: 1876-06-25T15:32, at: [-107.4295, 45.5497] }
+      - { t: 1876-06-25T15:55, at: [-107.4110, 45.5180] }
+      - { t: 1876-06-25T16:06, at: [-107.3880, 45.5200] }
+      - { t: 1876-06-25T16:25, at: [-107.3880, 45.5200] }
+      - { t: 1876-06-25T16:45, at: [-107.4270, 45.5560] }
+      - { t: 1876-06-25T17:05, at: [-107.4265, 45.5632] }
+      - { t: 1876-06-25T17:25, at: [-107.4240, 45.5720] }
+      - { t: 1876-06-25T17:50, at: [-107.4310, 45.5648] }
+      - { t: 1876-06-25T19:00, at: [-107.4450, 45.5595] }
+      - { t: 1876-06-26T17:30, at: [-107.4450, 45.5595] }
+      - { t: 1876-06-26T20:30, with: families-north }
+    events:
+      - { t: 1876-06-24T21:00, kind: action, text: "Dances until dawn with girls of the Sans Arc camp" }
+      - { t: 1876-06-25T12:30, kind: action, text: "Bathes in the river with his brother and falls asleep under the trees" }
+      - { t: 1876-06-25T15:32, kind: action, text: "Paints his face and combs his hair while his father tells him to hurry" }
+      - { t: 1876-06-25T16:04, kind: action, text: "Takes a rifle from a soldier in the chase" }
+      - { t: 1876-06-25T20:45, kind: action, text: "Sits with his friend Noisy Walking, who is dying" }
+      - { t: 1876-06-26T20:30, kind: leaves }
+    later: "Hunger drove him onto a reservation, and the government sent the Cheyenne far south to Indian Territory. He came back north. As an old man he told his life to the doctor Thomas Marquis, who published it in 1931."
+  - id: pretty-white-buffalo
+    name: "Pretty White Buffalo, Pte-San-Waste-Win"
+    role: "Hunkpapa Lakota, wife of Spotted Horn Bull"
+    side: camp
+    track:
+      - { t: 1876-06-25T06:00, at: [-107.4165, 45.5310] }
+      - { t: 1876-06-25T15:20, at: [-107.4165, 45.5310] }
+      - { t: 1876-06-25T15:40, at: [-107.4205, 45.5350] }
+      - { t: 1876-06-25T16:10, at: [-107.4195, 45.5440] }
+      - { t: 1876-06-25T17:35, at: [-107.4255, 45.5535] }
+      - { t: 1876-06-25T18:00, at: [-107.4262, 45.5690] }
+      - { t: 1876-06-25T19:30, with: families-south }
+    events:
+      - { t: 1876-06-25T06:00, kind: action, text: "Cooks buffalo meat with turnips for her brother and packs for the move" }
+      - { t: 1876-06-25T15:20, kind: action, text: "Hears bullets rattle through the tipi poles" }
+      - { t: 1876-06-26T20:30, kind: leaves }
+    later: "She lived at the Standing Rock agency and told the battle to its agent, James McLaughlin, who printed her account in 1910."
+  - id: red-horse
+    name: Red Horse
+    role: "Miniconjou Lakota chief"
+    side: camp
+    track:
+      - { t: 1876-06-25T13:00, at: [-107.4090, 45.5385] }
+      - { t: 1876-06-25T14:30, at: [-107.4090, 45.5385] }
+      - { t: 1876-06-25T15:00, at: [-107.4175, 45.5375] }
+      - { t: 1876-06-25T15:30, with: miniconjou }
+    events:
+      - { t: 1876-06-25T13:00, kind: action, text: "Digs turnips with four women" }
+      - { t: 1876-06-25T14:35, kind: action, text: "Sees a cloud of dust and runs to the council lodge" }
+      - { t: 1876-06-26T19:00, kind: leaves }
+    later: "In 1881, on the Cheyenne River reservation, he told an army doctor of the battle and drew it on more than 40 sheets, with the dead of both sides."
+  - id: gall
+    name: "Gall, Phizi"
+    role: "Hunkpapa Lakota war leader"
+    side: camp
+    track:
+      - { t: 1876-06-25T15:18, at: [-107.4180, 45.5300] }
+      - { t: 1876-06-25T15:45, at: [-107.4180, 45.5300] }
+      - { t: 1876-06-25T16:30, at: [-107.4175, 45.5475] }
+      - { t: 1876-06-25T16:55, at: [-107.4165, 45.5585] }
+      - { t: 1876-06-25T17:35, with: hunkpapa }
+    events:
+      - { t: 1876-06-25T15:22, kind: action, text: "Two of his wives and three of his children are shot dead at the south end of the camp" }
+      - { t: 1876-06-26T21:00, kind: leaves }
+    later: "He went to Canada with Sitting Bull and came back to surrender when the people there began to starve. He became a farmer and a judge on the Standing Rock reservation."
+  - id: sitting-bull
+    name: "Sitting Bull, Thathanka Iyotake"
+    role: "Hunkpapa Lakota leader and holy man"
+    side: camp
+    track:
+      - { t: 1876-06-24T20:00, at: [-107.4155, 45.5295] }
+      - { t: 1876-06-25T15:20, at: [-107.4155, 45.5295] }
+      - { t: 1876-06-25T16:00, with: families-south }
+    events:
+      - { t: 1876-06-26T20:30, kind: leaves }
+    later: "He led his people to Canada and surrendered at Fort Buford on 19 July 1881. Agency police shot him dead in 1890."
+  - id: crazy-horse
+    name: "Crazy Horse, Thasunke Witko"
+    role: "Oglala Lakota war leader"
+    side: camp
+    track:
+      - { t: 1876-06-25T15:25, with: oglala }
+    events:
+      - { t: 1876-06-26T19:00, kind: leaves }
+    later: "He surrendered in May 1877. A soldier stabbed him with a bayonet at Camp Robinson on 5 September, as he was about to be locked up."
+  - id: lame-white-man
+    name: Lame White Man
+    role: "Cheyenne war chief"
+    side: camp
+    track:
+      - { t: 1876-06-25T16:40, with: cheyenne }
+      - { t: 1876-06-25T17:05, at: [-107.4262, 45.5640] }
+      - { t: 1876-06-25T17:15, at: [-107.4270, 45.5668] }
+    events:
+      - { t: 1876-06-25T17:05, kind: action, text: "Calls out \"Come. We can kill all of them.\"" }
+      - { t: 1876-06-25T17:15, kind: killed, text: "Killed. A Lakota takes him for one of the army's scouts and scalps him (Wooden Leg)" }
+  - id: noisy-walking
+    name: Noisy Walking
+    role: "Northern Cheyenne, 18, friend of Wooden Leg"
+    side: camp
+    track:
+      - { t: 1876-06-25T16:40, with: cheyenne }
+      - { t: 1876-06-25T17:20, at: [-107.4313, 45.5645] }
+      - { t: 1876-06-25T18:15, at: [-107.4313, 45.5645] }
+      - { t: 1876-06-25T19:15, at: [-107.4460, 45.5605] }
+    events:
+      - { t: 1876-06-25T17:20, kind: wounded, text: "Hit by three bullets and stabbed" }
+      - { t: 1876-06-25T18:15, kind: action, text: "His parents fetch him with a horse and a drag of tipi poles" }
+      - { t: 1876-06-26T17:30, kind: leaves }
+    later: "He died of his wounds."
+  - id: custer
+    name: George Armstrong Custer
+    role: "Lieutenant Colonel, commander of the 7th Cavalry"
+    side: army
+    track:
+      - { t: 1876-06-25T14:15, with: yates }
+      - { t: 1876-06-25T17:10, at: [-107.4276, 45.5703] }
+    events:
+      - { t: 1876-06-25T15:34, kind: action, text: "Looks down on the camp from the bluffs" }
+      - { t: 1876-06-25T17:30, kind: killed, text: "Killed on the hill, with his brothers Thomas and Boston, a nephew and a brother-in-law near him" }
+  - id: reno-person
+    name: Marcus Reno
+    role: Major
+    side: army
+    track:
+      - { t: 1876-06-25T14:15, with: reno }
+    later: "A court of inquiry in 1879 looked into his conduct at his own request and did not blame him. The army dismissed him in 1880 for other matters."
+  - id: benteen-person
+    name: Frederick Benteen
+    role: Captain
+    side: army
+    track:
+      - { t: 1876-06-25T15:30, with: benteen }
+  - id: martin
+    name: "John Martin, born Giovanni Martino"
+    role: "Trumpeter, an immigrant from Italy"
+    side: army
+    mounted: true
+    track:
+      - { t: 1876-06-25T14:15, with: yates }
+      - { t: 1876-06-25T15:45, at: [-107.3860, 45.5345] }
+      - { t: 1876-06-25T16:03, at: [-107.3690, 45.5040] }
+      - { t: 1876-06-25T16:20, with: benteen }
+    events:
+      - { t: 1876-06-25T15:45, kind: action, text: "Rides back with Custer's note to Benteen. No other soldier who comes back has seen Custer so late" }
+  - id: bloody-knife
+    name: Bloody Knife
+    role: "Scout, son of an Arikara mother and a Hunkpapa father"
+    side: scouts
+    track:
+      - { t: 1876-06-25T14:15, with: arikara }
+      - { t: 1876-06-25T15:20, with: reno }
+      - { t: 1876-06-25T15:54, at: [-107.4070, 45.5242] }
+    events:
+      - { t: 1876-06-25T15:55, kind: killed, text: "Shot in the trees beside Major Reno" }
+  - id: dorman
+    name: Isaiah Dorman
+    role: "Interpreter, a Black man with a Dakota wife"
+    side: army
+    track:
+      - { t: 1876-06-25T14:15, with: reno }
+      - { t: 1876-06-25T15:59, at: [-107.4035, 45.5218] }
+    events:
+      - { t: 1876-06-25T16:00, kind: killed, text: "Killed as Reno's men flee, by people among whom he had lived" }
+  - id: half-yellow-face
+    name: "Half Yellow Face and White Swan"
+    role: "Crow scouts"
+    side: scouts
+    track:
+      - { t: 1876-06-25T14:15, with: arikara }
+      - { t: 1876-06-25T15:20, with: reno }
+    events:
+      - { t: 1876-06-25T16:00, kind: action, text: "White Swan is badly wounded" }
+    later: "White Swan lived. He became known for the pictures of the battle that he painted."
+  - id: curly
+    name: "Curly, White Man Runs Him, Goes Ahead and Hairy Moccasin"
+    role: "Crow scouts with Custer"
+    side: scouts
+    mounted: true
+    track:
+      - { t: 1876-06-25T14:15, with: yates }
+      - { t: 1876-06-25T15:58, at: [-107.3870, 45.5430] }
+      - { t: 1876-06-25T16:35, at: [-107.3560, 45.5330] }
+    events:
+      - { t: 1876-06-25T16:00, kind: action, text: "Custer lets the Crow go, since they have done their work and found the camp" }
+      - { t: 1876-06-25T16:35, kind: leaves }
+    later: "White Man Runs Him was the first to tell Terry's officers that Custer's men were dead."
+
+places:
+  - { name: The memorials of today, at: [-107.4270, 45.5700], text: "About 40 soldiers died here with Custer. The names of the dead soldiers are on the monument. Since 1991 the law has also provided for a memorial to the Lakota and Cheyenne who died. It stands beside the hill." }
+
+moments:
+  - t: 1876-06-24T21:00
+    title: Six circles by the Greasy Grass
+    view: { center: [-107.4215, 45.5400], size_km: [5, 4.5] }
+    body:
+      - "Some 8,000 people are camped along the river, in six circles of tipis over three kilometres. They are Lakota and Northern Cheyenne, with a few Arapaho. Wooden Leg, a Cheyenne of 18, goes to a dance in the camp of the Sans Arc and stays till dawn."
+      - "Many have left the reservations for the summer hunt, and others have never lived on one. In 1868 the United States promised the Lakota the Black Hills. Six years later Custer's soldiers found gold there. The government ordered everybody to a reservation by 31 January 1876 and has sent the army after those who did not come."
+    facts: [["People", "about 8,000"], ["Fighting men", "1,500 to 1,800"]]
+    doubt: "The numbers are the National Park Service's. Others count between 900 and 2,500 fighting men, and those who were there speak of ten thousand people and more."
+  - t: 1876-06-25T09:00
+    title: A morning like any other
+    view: { center: [-107.4170, 45.5380], size_km: [4.5, 4] }
+    body:
+      - "It is getting hot. Women pack, for the camp means to move. Boys take the ponies out to graze, and others fish or bathe. Women and children cross the river to dig wild turnips."
+      - "There is talk of soldiers beyond the hills in the east. \"I did not think anyone would come and attack us so strong as we were,\" the Oglala Low Dog says of that morning. Two weeks before, at the Sun Dance, Sitting Bull had a vision of soldiers falling upside down into the camp."
+  - t: 1876-06-25T14:15
+    title: Those who are coming
+    view: { center: [-107.3680, 45.5080], size_km: [6, 5] }
+    body:
+      - "Some 600 men of the 7th Cavalry ride down a creek towards the river. At dawn their scouts saw the pony herds from a lookout called the Crow's Nest. Custer thinks that he has been seen and that the camp will scatter. So he attacks at once, and in four parts: his own, Major Reno's, Captain Benteen's and the pack mules."
+      - "The scouts are Crow and Arikara. This valley is Crow land by treaty, and the Lakota have taken their hunting grounds. The Arikara too have been at war with the Lakota for a lifetime. Half Yellow Face, a Crow, warns Custer: \"You and I are going home today by a road we do not know.\""
+    facts: [["Custer", "210 men"], ["Reno", "140 men"], ["Benteen", "125 men"], ["Pack train", "125 men"]]
+    doubt: "Watches in the army and the sun as the camp saw it do not agree. The hours here are the army's, and most are estimates."
+  - t: 1876-06-25T15:21
+    title: Bullets through the tipi poles
+    view: { center: [-107.4120, 45.5250], size_km: [3.6, 3.1] }
+    body:
+      - "An hour later Reno crosses the river and rides at the south end of the camp. Nobody has seen him behind the trees. A few hundred metres short of the tipis he stops, and his men fire on foot."
+      - "\"Like that the soldiers were upon us. Through the tepee poles their bullets rattled,\" says Pretty White Buffalo of the Hunkpapa. Two wives and three children of the war leader Gall are killed. \"My heart was very bad that day,\" he says later. Six women and four children are known to have died in these minutes."
+  - t: 1876-06-25T15:32
+    title: "\"Young men, go out and fight them\""
+    view: { center: [-107.4170, 45.5290], size_km: [5, 4.5] }
+    body:
+      - "The shooting wakes Wooden Leg by the river. Old men call through the camp: \"Soldiers are here! Young men, go out and fight them.\" Women make small bundles and run for the hills with the children. His father holds the horse while Wooden Leg paints his face."
+      - "The dust is so thick that he cannot see where he rides. Hundreds of riders sweep round the open end of Reno's line. The Arikara there give way, and the soldiers fall back into the trees by the river."
+  - t: 1876-06-25T15:45
+    title: Custer on the bluffs
+    view: { center: [-107.3900, 45.5330], size_km: [5, 4.5] }
+    body:
+      - "Custer has not followed Reno. He has turned right and rides along the bluffs on the other bank with five companies. From up there he sees how large the camp is. He sends the trumpeter John Martin back with a note for Benteen: \"Come on. Big Village. Be quick. Bring packs.\""
+      - "The Crow scouts put on their own clothes for the fight, and Custer tells them that they may go. Four of them turn back a little later."
+    doubt: "From here on Custer's way is an estimate. None of the soldiers who went on with him lived. It is put together from cartridge cases, from where the dead lay, and from the accounts of the scouts and of those who fought him."
+  - t: 1876-06-25T15:57
+    title: Out of the trees
+    view: { center: [-107.3960, 45.5215], size_km: [3.5, 3] }
+    body:
+      - "Warriors creep up to set fire to the trees. The scout Bloody Knife is shot dead beside Reno. Reno rides out for the river with whoever follows, and the wounded stay behind. The riders of the camp catch up with the tired horses and kill more than 30 men on the way and in the water."
+      - "Bloody Knife grew up among the Hunkpapa and was mistreated there for his Arikara mother. Lakota warriors killed two of his brothers in 1862. Isaiah Dorman, the interpreter, dies too. He was Black, perhaps once a slave, and his wife was a Dakota."
+  - t: 1876-06-25T16:20
+    title: The ford
+    view: { center: [-107.4130, 45.5510], size_km: [4, 3.5] }
+    body:
+      - "Twenty minutes later soldiers appear at the other end of the camp, above the ford. The women there turn back. Three Cheyenne, Bobtail Horse, Roan Bear and Buffalo Calf, ride through the water to meet them with four Lakota. Soon there are hundreds behind them."
+      - "Pretty White Buffalo watches from the bank. \"And my heart was sad for the soldiers of Long Hair, though they sought the lives of our men; but I was a woman of the Sioux,\" she says. Long Hair is Custer."
+    doubt: "Some say that Custer tried to cross here, and one account has him shot in the water. Gall and others say that he never came to the river."
+  - t: 1876-06-25T16:55
+    title: Arrows from the gullies
+    view: { center: [-107.4230, 45.5650], size_km: [3, 2.7] }
+    body:
+      - "The soldiers have gone up to a long, bare ridge. The warriors leave their ponies and creep towards it through gullies and sagebrush. They have more bows than guns. An arrow can be shot in a high curve, and the bowman stays hidden. The soldiers hardly see whom to shoot at."
+      - "Wooden Leg thinks that this slow fight lasts an hour and a half. Boys and old men on ponies watch from the hills around."
+    doubt: "Lakota and Cheyenne accounts give the whole fight anything from half an hour to some hours. Here it lasts an hour and a quarter."
+  - t: 1876-06-25T17:08
+    title: The line breaks
+    view: { center: [-107.4225, 45.5665], size_km: [2.4, 2.1] }
+    body:
+      - "About 40 soldiers ride down from the ridge to clear a gully. The warriors there run back. The Cheyenne chief Lame White Man rides among them and calls: \"Come. We can kill all of them.\" He is dead a few minutes later."
+      - "On the south end of the ridge the companies under Captain Keogh are overrun. Many accounts tell of Crazy Horse riding through them. The Miniconjou Red Horse sees soldiers throw away their guns and raise their hands: \"Sioux, pity us; take us prisoners.\" Nobody takes prisoners."
+    doubt: "Wooden Leg says that many soldiers shot themselves. Other Lakota and Cheyenne praise how they fought. Red Horse counts \"five brave stands\"."
+  - t: 1876-06-25T17:24
+    title: The last hill
+    view: { center: [-107.4280, 45.5690], size_km: [1.8, 1.6] }
+    body:
+      - "Some 40 men are left with Custer on the end of the ridge, behind dead horses. Others have run for a ravine and die there. \"The smoke of the shooting and the dust of the horses shut out the hill,\" says Pretty White Buffalo."
+      - "Then it is over. About 210 soldiers, scouts and civilians lie on the ridges. Women come across the river to look for their husbands and sons. Wooden Leg does not like to hear them weep. He finds his friend Noisy Walking in a gully with three bullet wounds."
+    facts: [["Killed with Custer", "about 210"]]
+  - t: 1876-06-25T17:40
+    title: What the others see
+    view: { center: [-107.3860, 45.5290], size_km: [4, 3.5] }
+    body:
+      - "Six kilometres away Benteen has found Reno's beaten men on a hill. They heard volleys from the north more than an hour ago. Captain Weir rides out to look, and most of the others follow him."
+      - "From the peaks they see dust, and riders who shoot at things on the ground. They do not know what it is. Then the riders come for them. They hurry back to the first hill and dig in with knives and cups."
+  - t: 1876-06-25T20:45
+    title: A night of mourning
+    view: { center: [-107.4270, 45.5480], size_km: [6, 5.5] }
+    body:
+      - "The dead of the camp have been laid in clefts of the rock, or dressed and left in their tipis. Women have cut their arms and legs in grief. The families of the dead burn or give away all they own. \"There was no dancing nor celebrating of any kind in any of the camps that night,\" says Wooden Leg."
+      - "Noisy Walking asks for a little water. His father, a healer, says that it would kill him, and almost chokes on the words."
+    facts: [["Dead of the camp", "31 to more than 100"]]
+    doubt: "Pretty White Buffalo remembers fires and dancing. The soldiers on the hill also thought that they heard a feast. Red Horse counted 136 dead, which is more than other counts."
+  - t: 1876-06-26T10:00
+    title: Thirst on the hill
+    view: { center: [-107.3790, 45.5200], size_km: [2.6, 2.3] }
+    body:
+      - "It is the next day. Some 350 soldiers lie on the hill in the sun, under fire from all sides. The wounded beg for water. Volunteers run down a ravine to the river with kettles and canteens, and some of them are shot."
+      - "In the afternoon scouts tell the camp that more soldiers are marching up the valley. The chiefs decide not to fight them."
+    facts: [["Medals of Honor", "24, most for fetching water"]]
+  - t: 1876-06-26T18:30
+    title: The camp leaves
+    view: { center: [-107.4270, 45.5270], size_km: [7, 6] }
+    body:
+      - "Towards evening thousands of people and ponies move off to the south, towards the Bighorn Mountains. The Cheyenne go first and the Hunkpapa last. The tipis of the dead stay standing. Families in mourning leave their meat, robes and pots behind."
+  - t: 1876-06-27T10:30
+    title: What came after
+    view: { center: [-107.4060, 45.5480], size_km: [8, 7] }
+    body:
+      - "On the third day the column of General Terry finds the dead on the ridge. The 7th Cavalry has lost 268 men. The news reaches the cities in the first days of July, as the United States turn a hundred years old."
+      - "The answer is hunger. In August Congress stops all food for the Lakota until they give up the Black Hills. A tenth of the men sign, where the treaty asks for three quarters. The hills are taken by law in February 1877. By then the army is hunting the camps through the snow. Crazy Horse surrenders in May and is killed in September."
+      - "In 1980 the Supreme Court found that the hills had been taken unlawfully and awarded money for them. The Lakota nations have refused it. They want the land."
+    facts: [["7th Cavalry", "268 dead"], ["Lakota men who signed", "about a tenth"]]
+
+notes:
+  - "This battle is told from the camp first. Wooden Leg told his story to the doctor Thomas Marquis, who published it in 1931. Pretty White Buffalo told hers to the agent James McLaughlin, who had power over her people and wrote it down in his own English. Red Horse spoke to an army doctor in 1881 through signs and an interpreter. Each saw one part of the field."
+  - "Where the warriors rode is estimated. They fought as single men and small groups, not as the blocks that the map shows, and the names of the circles say only from which part of the camp most of them came. Their numbers at each hour are unknown, so none are given."
+  - "Custer's movements after he left the bluffs are an estimate, and scholars do not agree on them. The map follows the National Park Service: along Medicine Tail Coulee, some shots at the ford, then to the ridge, where the southern companies break first. Which officer led which companies is also an estimate."
+  - "The Crow and the Arikara did not fight for the army alone. In 1868 a treaty had left the Crow this valley, and the Lakota had come into it by war. After the battle the Crow chief Plenty Coups said that his people could sleep without fear for the first time."
+  - "The Park Service dates Terry's arrival to the day after the camp left, 27 June, as here."
+
+sources:
+  - { title: "Thomas B. Marquis, A Warrior Who Fought Custer, told by Wooden Leg (1931)", url: "https://www.gutenberg.org/ebooks/78411" }
+  - { title: "James McLaughlin, My Friend the Indian (1910), chapters IX and X, with the account of Pretty White Buffalo", url: "https://archive.org/details/myfriendindian00mcla" }
+  - { title: "Garrick Mallery, Picture-Writing of the American Indians (1893), with the account and drawings of Red Horse", url: "https://www.gutenberg.org/ebooks/54653" }
+  - { title: "National Park Service, The Story of the Battle, with the words of Low Dog", url: "https://www.nps.gov/libi/learn/historyculture/battle-story.htm" }
+  - { title: "National Park Service, Gall", url: "https://www.nps.gov/libi/learn/historyculture/gall.htm" }
+  - { title: "Wikipedia, Battle of the Little Bighorn", url: "https://en.wikipedia.org/wiki/Battle_of_the_Little_Bighorn" }
+  - { title: "Wikipedia, Gall", url: "https://en.wikipedia.org/wiki/Gall_(Native_American_leader)" }
+  - { title: "Wikipedia, Bloody Knife", url: "https://en.wikipedia.org/wiki/Bloody_Knife" }
+  - { title: "Wikipedia, Isaiah Dorman", url: "https://en.wikipedia.org/wiki/Isaiah_Dorman" }
+  - { title: "Wikipedia, White Swan", url: "https://en.wikipedia.org/wiki/White_Swan" }
