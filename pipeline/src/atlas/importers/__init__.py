@@ -96,6 +96,7 @@ from atlas.importers import (
     osm_denmark,
     osm_sud,
     osm_sudan,
+    osm_montana,
     osm_isole,
     osm_nord_ovest,
     milan_dbt,
@@ -196,6 +197,7 @@ from atlas.importers import (
     osm_norcal,
     usgs_3dep_san_francisco,
     sf_buildings,
+    osm_southern_russia,
 )
 from atlas.paths import CONTENT_DIR
 
@@ -291,6 +293,7 @@ DOWNLOADS = {
     osm_denmark.SOURCE_ID: osm_denmark.DOWNLOADS,
     osm_sud.SOURCE_ID: osm_sud.DOWNLOADS,
     osm_sudan.SOURCE_ID: osm_sudan.DOWNLOADS,
+    osm_montana.SOURCE_ID: osm_montana.DOWNLOADS,
     osm_isole.SOURCE_ID: osm_isole.DOWNLOADS,
     osm_nord_ovest.SOURCE_ID: osm_nord_ovest.DOWNLOADS,
     milan_dbt.SOURCE_ID: milan_dbt.DOWNLOADS,
@@ -390,6 +393,7 @@ DOWNLOADS = {
     osm_norcal.SOURCE_ID: osm_norcal.DOWNLOADS,
     usgs_3dep_san_francisco.SOURCE_ID: usgs_3dep_san_francisco.DOWNLOADS,
     sf_buildings.SOURCE_ID: sf_buildings.DOWNLOADS,
+    osm_southern_russia.SOURCE_ID: osm_southern_russia.DOWNLOADS,
 }
 
 # Sources this repository holds itself. Each function builds their files and returns the folder.

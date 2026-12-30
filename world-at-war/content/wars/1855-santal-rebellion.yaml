@@ -2,7 +2,7 @@ id: santal-rebellion
 name: Santal rebellion
 start: "1855-06-30"
 end: "1856-02"
-tier: C
+tier: B
 summary: "A rising of the Santals of the Rajmahal hills and the Damin-i-koh, in today’s Jharkhand, known to the Santals as the Hul (“rebellion”). Settled in the Damin-i-koh under East India Company rule from the 1830s, many Santals had fallen into debt to moneylenders and traders from the plains, lost land to zamindars and suffered from the police and the courts. On 30 June 1855 the brothers Sidhu and Kanhu Murmu of Bhognadih, with their brothers Chand and Bhairav, called on the Santals to drive out the outsiders, and thousands rose against moneylenders, zamindars and the Company, attacking police posts, plundering markets and cutting the roads and railway works between Bhagalpur and Rajmahal. They defeated several Company detachments in July, but were beaten at Maheshpur on 24 July. Company troops and landholders’ levies then crushed the rising, burning villages and killing many; martial law was in force from November 1855 to January 1856. Sidhu and Kanhu were captured and executed. Estimates of the number of Santals killed range from about 10,000 to more than 15,000. Afterwards the Company made the area a separate district with its own administration, the Santal Parganas, under Act XXXVII of 1855."
 countries: [in]
 sides:
@@ -10,10 +10,14 @@ sides:
     name: East India Company
     polities: [british-india]
     ink: red
+    moves: Company moves
+    success: Company success
   - id: santal
     name: Santal rebels
     polities: [santals]
     ink: green
+    moves: Santal moves
+    success: Santal success
 notes:
   - Sources differ on the numbers who rose, from about 10,000 at the start to 30,000 or more, and on several dates, including that of martial law.
 sources:
@@ -25,3 +29,164 @@ sources:
     url: https://en.banglapedia.org/index.php/Santal_Rebellion
   - title: Santhal Pargana division (Wikipedia)
     url: https://en.wikipedia.org/wiki/Santhal_Pargana_division
+  - title: W. W. Hunter, The Annals of Rural Bengal (London, 1868; Internet Archive)
+    url: https://archive.org/details/annalsofruralben00hunt
+  - title: "Santal Rebellion: Documents, with Kanhu’s statement of 20 December 1855 and texts by Buckland and O’Malley (Internet Archive)"
+    url: https://archive.org/details/dli.bengal.10689.12742
+steps:
+  - title: Ten thousand at Bhognadih
+    date: 30 June – 15 July 1855
+    when: "1855-06-30"
+    borders: "1855-07"
+    countries: [in]
+    body:
+      - The Company had invited the Santals to clear the forest of the Damin-i-koh. In 1838 some 3,000 lived there, in 1851 more than 82,000. Traders and moneylenders followed them. They bought rice with one set of weights and sold salt with another, and a man who had borrowed a little could work for the lender until he died, and his children after him. The nearest court was days away and served the lenders.
+      - On 30 June 1855 about 10,000 Santals met at Bhognadih. The brothers Sidhu and Kanhu Murmu told them that a god had come to them and ordered them to take the land into their own hands. A week later a police inspector came with moneylenders to arrest them. “I cut Manik Mudi’s head off, and Sidhu killed the inspector,” Kanhu said later in his statement. The rising spread to the Ganges and south into Birbhum. The rebels killed moneylenders, landowners’ men and some Europeans, two of them women, and burned villages.
+    facts:
+      - [Gathering at Bhognadih, "30 June 1855, about 10,000 people"]
+      - [First killing, "7 July 1855"]
+      - [Santals in the Damin-i-koh, "82,790 in 1851"]
+    markers:
+      - kind: event
+        side: santal
+        name: Bhognadih
+        date: 30 June 1855
+        text: The village of the Murmu brothers.
+        lonlat: [87.604, 24.868]
+        lp: l
+      - kind: taken
+        side: santal
+        name: Pakur
+        date: July 1855
+        text: Plundered after the rebels had wrecked railway works on the way.
+        lonlat: [87.85, 24.64]
+        lp: r
+      - kind: held
+        side: eic
+        name: Rajmahal
+        date: July 1855
+        text: The railway engineer Vigors walled up his house, and officials held out in it.
+        lonlat: [87.83, 25.05]
+        lp: r
+    arrows:
+      - phase: 1
+        side: santal
+        via: [[87.61, 24.93], [87.6, 25.1], [87.5, 25.24]]
+      - phase: 1
+        side: santal
+        label: Sidhu and Kanhu
+        via: [[87.63, 24.84], [87.73, 24.72], [87.82, 24.65]]
+      - phase: 1
+        side: santal
+        via: [[87.56, 24.82], [87.45, 24.5], [87.45, 24.2], [87.5, 24.0]]
+    areas:
+      - style: outline
+        side: santal
+        label: Damin-i-koh (approximate)
+        polygon: [[87.35, 25.15], [87.62, 25.2], [87.78, 25.0], [87.75, 24.75], [87.62, 24.5], [87.5, 24.3], [87.3, 24.35], [87.25, 24.7], [87.28, 24.95]]
+  - title: Bows against muskets
+    date: July – September 1855
+    when: "1855-07-15"
+    borders: "1855-08"
+    countries: [in]
+    body:
+      - The first troops to come were the Hill Rangers from Bhagalpur. On 16 July the Santals beat them at Pialapur with bows and axes and killed 25 men and some officers. Rain had wet the caps of the muskets, and many took it as a sign of divine protection.
+      - In the south soldiers from Berhampore met the brothers at Maheshpur and shot about 100 to 200 Santals in a few minutes. Sources give the day as 15 or 24 July. On 24 July they took Barhait. Sidhu was betrayed and caught in August. The government then offered pardon to all but the leaders if they gave up within ten days. Few did. In September the rising flared up again farther south, with some 30,000 men, and more than 80 villages were burned in two weeks.
+    facts:
+      - [Fight at Pialapur, "16 July 1855, Santal victory"]
+      - [Fight at Maheshpur, "15 or 24 July 1855; 100 killed, or 200 killed and wounded"]
+      - [Rebels in arms, "about 30,000 in September"]
+    markers:
+      - kind: battle
+        side: santal
+        name: Pialapur
+        date: 16 July 1855
+        text: Major Burroughs’ rangers were driven from the field. The place, near Pirpainti, is approximate.
+        lonlat: [87.45, 25.24]
+        lp: b
+      - kind: battle
+        side: eic
+        name: Maheshpur
+        date: 15 or 24 July 1855
+        text: Sidhu, Kanhu and Bhairab were wounded here.
+        lonlat: [87.763, 24.479]
+        lp: b
+      - kind: taken
+        side: eic
+        name: Barhait
+        date: 24 July 1855
+        text: The main market of the hills, next to the brothers’ village.
+        lonlat: [87.607, 24.89]
+        lp: l
+    arrows:
+      - phase: 1
+        side: eic
+        label: Hill Rangers
+        via: [[87.0, 25.25], [87.2, 25.28], [87.4, 25.27]]
+      - phase: 1
+        side: eic
+        label: Troops from Berhampore
+        via: [[88.24, 24.12], [88.1, 24.45], [87.95, 24.62], [87.8, 24.52]]
+      - phase: 2
+        side: eic
+        via: [[87.74, 24.53], [87.65, 24.7], [87.62, 24.85]]
+      - phase: 3
+        side: santal
+        via: [[87.5, 24.45], [87.3, 24.2], [87.1, 24.0]]
+  - title: Martial law
+    date: November 1855 – February 1856
+    when: "1855-11-10"
+    borders: "1856-02"
+    countries: [in]
+    body:
+      - On 10 November the government proclaimed martial law between the Ganges and the Grand Trunk Road. Some 12,000 to 14,000 soldiers closed in. They drove the Santals from their villages and burned the houses, and hunger and disease did the rest. Patrols kept the rebels from crossing the road to the south. Kanhu was caught near Jamtara.
+      - "Major Jervis, who fought there, told Hunter: “It was not war, it was execution.” As long as their drums beat, whole parties stood and let themselves be shot. There was not a sepoy in the war, he said, who did not feel ashamed of himself."
+    facts:
+      - [Martial law, "10 November 1855 – 3 January 1856"]
+      - [Company troops, "12,000–14,000"]
+      - [Weapons of the Santals, "bows, axes and swords"]
+    markers:
+      - kind: event
+        side: eic
+        name: Kanhu captured
+        date: late 1855
+        text: Taken north-east of Jamtara. The place is approximate.
+        lonlat: [86.98, 24.06]
+        lp: l
+      - kind: held
+        side: eic
+        name: Grand Trunk Road
+        date: November 1855 – January 1856
+        text: Troops along the road kept the rising out of the coalfield at Raniganj.
+        lonlat: [87.12, 23.61]
+        lp: b
+    arrows:
+      - phase: 1
+        side: eic
+        via: [[87.1, 25.2], [87.2, 24.95], [87.3, 24.7]]
+      - phase: 1
+        side: eic
+        via: [[88.1, 24.2], [87.85, 24.25], [87.55, 24.3]]
+      - phase: 1
+        side: eic
+        via: [[87.5, 23.88], [87.4, 24.05], [87.3, 24.25]]
+      - phase: 1
+        side: eic
+        via: [[87.05, 23.65], [87.0, 23.85], [87.05, 24.05]]
+    areas:
+      - style: contested
+        side: santal
+        label: Country under martial law (approximate)
+        polygon: [[87.1, 25.15], [87.7, 25.2], [87.85, 24.9], [87.85, 24.5], [87.7, 24.1], [87.3, 23.85], [86.8, 23.95], [86.75, 24.4], [86.95, 24.8]]
+outcome:
+  title: A district of their own
+  date: 1856 and after
+  land: false  # the Santals had no state on the map, and the land stayed with the Company
+  body:
+    - The Company won. Sidhu and Kanhu were executed. How many Santals died nobody counted. Estimates run from 10,000 to more than 15,000. Banglapedia writes that prisoners were put to work in chains on the railway they had attacked.
+    - The government admitted that the Santals had been cheated. Act XXXVII of 1855 made their country a district, the Santal Parganas, where the ordinary laws of Bengal did not apply. Santals still remember 30 June as Hul Day.
+  facts:
+    - [Result, "Rising crushed"]
+    - [Land, "No change of ruler; the Santal Parganas became a separate district of about 14,000 km²"]
+    - [Santals killed, "10,000 to more than 15,000 (estimates)"]
+    - [Europeans killed, "at least three men and two women"]
