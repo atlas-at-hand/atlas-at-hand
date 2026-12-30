@@ -2,7 +2,7 @@ id: scottish-norwegian-war
 name: Scottish–Norwegian War
 start: "1262"
 end: "1266-07-02"
-tier: C
+tier: B
 summary: A war between Scotland and Norway over the Hebrides and the Isle of Man, Norwegian since 1098. In 1263 King Haakon IV sailed with more than 120 ships to defend the isles, but the clash at Largs on 2 October was indecisive and Haakon died in Orkney that winter. By the Treaty of Perth in 1266 Norway sold the Hebrides and Man to Scotland for 4,000 marks and an annual payment of 100 marks, while Scotland recognised Norwegian rule over Orkney and Shetland.
 countries: ["no", gb]
 sides:
@@ -10,12 +10,17 @@ sides:
     name: Norway
     polities: [norway]
     ink: red
+    moves: Norwegian moves
+    success: Norwegian success
   - id: sco
     name: Scotland
     polities: [scotland]
     ink: navy
+    moves: Scottish moves
+    success: Scottish success
 notes:
   - Largs is often remembered in Scotland as a great victory, but the Norwegian sources describe a skirmish fought by part of the army on the shore after storms drove ships aground; most historians see it as indecisive.
+  - The only full account is the saga of Haakon that Sturla Thordarson wrote for Haakon’s son soon after, from Norwegian witnesses. The Scottish records of the campaign are almost all lost.
 sources:
   - title: Scottish–Norwegian War (Wikipedia)
     url: https://en.wikipedia.org/wiki/Scottish%E2%80%93Norwegian_War
@@ -23,3 +28,164 @@ sources:
     url: https://en.wikipedia.org/wiki/Battle_of_Largs
   - title: Treaty of Perth (Wikipedia)
     url: https://en.wikipedia.org/wiki/Treaty_of_Perth
+  - title: Sturla Thordarson, The Norwegian Account of Haco’s Expedition Against Scotland, translated by James Johnstone (Project Gutenberg)
+    url: https://www.gutenberg.org/ebooks/18299
+  - title: Treaty of Perth (Gazetteer for Scotland)
+    url: https://www.scottish-places.info/events/eventfirst171.html
+steps:
+  - title: King Haakon’s fleet
+    date: 1262 – September 1263
+    when: "1262"
+    borders: "1263-08"
+    countries: ["no", gb]
+    body:
+      - The Norwegian king ruled the western isles through chiefs who mostly ruled themselves. The Scottish kings had tried to buy them. In 1262 the Earl of Ross raided Skye, and the islanders wrote to Norway that he had burned villages and churches and killed men, women and children. The saga adds that children were lifted on spear points. That is an enemy’s charge, and nobody can check it now.
+      - Haakon IV had reigned for 46 years. In July 1263 he sailed from Bergen himself. In Orkney the sun shrank to a thin ring, the eclipse of 5 August, which lets us date the voyage. At Kerrera he had over 100 ships. Fifty went ahead to plunder Kintyre, where they burned hamlets until the king called them off. Its lords gave in and paid 1,000 cattle. Ewen of Argyll, who held land from both kings, told Haakon that he could not serve him and gave his islands back.
+    facts:
+      - [Fleet, "over 100 ships at Kerrera; about 120 by other accounts"]
+      - [Fine on Kintyre and Islay, "1,000 cattle"]
+    markers:
+      - kind: event
+        side: nor
+        name: Bergen
+        date: July 1263
+        text: The fleet gathered here in the spring.
+        lonlat: [5.32, 60.39]
+        lp: l
+      - kind: event
+        side: sco
+        name: Skye
+        date: "1262"
+        text: Raided by the Earl of Ross. The islanders’ letter about it brought Haakon west.
+        lonlat: [-6.25, 57.35]
+        lp: l
+      - kind: event
+        side: nor
+        name: Ronaldsvoe
+        date: 5 August 1263
+        text: The eclipse. From here Haakon sent men to Caithness to demand tribute, and got it.
+        lonlat: [-2.96, 58.83]
+        lp: r
+      - kind: event
+        side: nor
+        name: Kerrera
+        date: August 1263
+        text: Dugald of the Isles joined the fleet here. Magnus of Man had come at Skye.
+        lonlat: [-5.55, 56.4]
+        lp: l
+      - kind: taken
+        side: nor
+        name: Rothesay
+        date: late summer of 1263
+        text: The castle on Bute surrendered. Rudri, who claimed the island as his birthright, killed nine of the garrison after they had been let go.
+        lonlat: [-5.06, 55.84]
+        lp: r
+    arrows:
+      - side: sco
+        label: Earl of Ross
+        phase: 1
+        via: [[-4.6, 57.6], [-5.3, 57.45], [-5.95, 57.33]]
+        label_at: [-4.5, 57.45]
+      - side: nor
+        label: Haakon IV
+        phase: 2
+        via: [[4.7, 60.4], [2.0, 60.5], [-0.9, 60.15]]
+      - side: nor
+        phase: 3
+        via: [[-1.2, 59.85], [-1.9, 59.2], [-2.7, 58.86]]
+      - side: nor
+        phase: 4
+        via: [[-3.1, 58.75], [-4.4, 58.72], [-5.3, 58.6], [-5.95, 58.15], [-6.0, 57.75], [-5.85, 57.35]]
+      - side: nor
+        phase: 5
+        via: [[-5.75, 57.15], [-6.15, 56.85], [-6.2, 56.7], [-5.95, 56.58], [-5.6, 56.45]]
+      - side: nor
+        phase: 6
+        via: [[-5.62, 56.32], [-5.75, 56.1], [-5.72, 55.85], [-5.75, 55.7]]
+    areas:
+      - style: outline
+        side: nor
+        label: Inner Hebrides, under the king of Norway (approximate)
+        polygons: [[[-6.75, 57.45], [-6.35, 57.72], [-6.12, 57.62], [-5.68, 57.27], [-5.95, 57.02], [-6.3, 57.15], [-6.7, 57.3]], [[-6.38, 56.3], [-6.3, 56.62], [-6.0, 56.65], [-5.65, 56.45], [-5.85, 56.32]], [[-6.5, 55.68], [-6.42, 55.9], [-6.1, 55.93], [-5.7, 56.13], [-5.85, 55.85], [-6.05, 55.6], [-6.3, 55.57]]]
+  - title: The storm at Largs
+    date: September – October 1263
+    when: "1263-09"
+    borders: "1263-10-02"
+    countries: ["no", gb]
+    body:
+      - The fleet anchored off Arran, and friars carried offers between the kings. Alexander III would give up everything but Bute, Arran and the Cumbraes. He did not hurry, for autumn was on his side. When the talks broke down, Haakon sent sixty ships up Loch Long. Their crews dragged boats over the narrow neck of land to Loch Lomond, burned the farms on its islands and shores, and drove off cattle. Nobody recorded how many people died there.
+      - A night storm drove several ships ashore at Largs. On 2 October 800 or 900 Norwegians were on the beach, saving a cargo, when a Scottish army came up from the south. The Norwegians on a mound fell back, the rest thought that they were fleeing, and men drowned in overloaded boats. They fought on until evening, took the mound back and rowed out. The saga puts ten Scots against each Norwegian. Historians think that the numbers were more even.
+    facts:
+      - [Battle of Largs, "2 October 1263, no clear winner"]
+      - [Norwegians ashore, "800 to 900, by the saga"]
+      - [Scottish horsemen, "500 in one manuscript of the saga, 1,500 in another"]
+    markers:
+      - kind: event
+        name: Arran
+        date: September 1263
+        text: Haakon’s anchorage during the talks.
+        lonlat: [-5.1, 55.55]
+        lp: l
+      - kind: event
+        side: nor
+        name: Tarbet
+        date: late September 1263
+        text: Here the boats were dragged from Loch Long to Loch Lomond, less than three kilometres overland.
+        lonlat: [-4.72, 56.2]
+        lp: l
+      - kind: naval
+        name: Loch Long
+        date: late September 1263
+        text: A storm broke up about ten of the raiders’ ships.
+        lonlat: [-4.87, 56.03]
+        lp: l
+      - kind: battle
+        name: Largs
+        date: 2 October 1263
+        text: The Norwegians came back the next morning for their dead and later burned the stranded ships.
+        lonlat: [-4.87, 55.79]
+        lp: r
+    arrows:
+      - side: nor
+        label: Haakon IV
+        phase: 1
+        via: [[-5.8, 55.6], [-5.88, 55.35], [-5.62, 55.22], [-5.25, 55.35], [-5.0, 55.55], [-4.97, 55.7]]
+      - side: nor
+        label: Sixty ships
+        phase: 2
+        via: [[-4.95, 55.82], [-4.92, 55.97], [-4.83, 56.1], [-4.76, 56.18]]
+        label_at: [-5.15, 55.95]
+      - side: nor
+        phase: 3
+        via: [[-4.7, 56.2], [-4.65, 56.15], [-4.6, 56.08]]
+      - side: sco
+        label: Scottish army
+        phase: 4
+        via: [[-4.63, 55.47], [-4.68, 55.62], [-4.83, 55.77]]
+outcome:
+  title: Islands sold for 4,000 marks
+  countries: ["no", gb]
+  body:
+    - Scotland won in the end, though not at Largs. Haakon meant to go on in the spring. He fell ill at Kirkwall, had the sagas of his forefathers read to him by day and night, and died in December 1263. In 1264 Alexander’s earls went through the isles, and Magnus of Man changed sides. Haakon’s son wanted peace, and in 1266 he sold what he could no longer hold.
+    - The islanders had paid for both sides, in cattle to Haakon and in burned villages to the Earl of Ross. The yearly 100 marks were dropped only when a Danish princess married the Scottish king in 1469. Norway kept Orkney and Shetland.
+  facts:
+    - [Result, "Scottish victory by treaty"]
+    - [Scotland won, "The Hebrides and the Isle of Man"]
+    - [Norway kept, "Orkney and Shetland"]
+    - [Price, "4,000 marks, and 100 marks a year"]
+    - [Treaty, "Perth, 2 July 1266"]
+    - [Killed, "no count"]
+  markers:
+    - kind: event
+      side: nor
+      name: Kirkwall
+      date: December 1263
+      text: Haakon died in the bishop’s palace here. He was buried by the shrine of Saint Magnus and taken home to Bergen in the spring.
+      lonlat: [-2.96, 58.98]
+      lp: r
+    - kind: treaty
+      name: Perth
+      date: 2 July 1266
+      text: Norway gave up the isles and Man for money.
+      lonlat: [-3.43, 56.4]
+      lp: r

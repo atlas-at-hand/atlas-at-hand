@@ -301,7 +301,7 @@ export function giotto(out: Solids, { side, height }: Of<'giotto'>): void {
 
 /** An eight-sided chapel or crossing: walls `width` across up to `height`, and a pointed dome of red tiles under a lantern up to `top`. */
 export function ottagono(out: Solids, { width, height, top, foot = 0, stone = 'plaster' }: Of<'ottagono'>): void {
-  const wall = { plaster: S.plaster, stone: PIETRAFORTE, marble: PANELS }[stone];
+  const wall = { plaster: S.plaster, stone: PIETRAFORTE, marble: PANELS, brick: MATTONE }[stone];
   cupola(out, 0, 0, foot - 3, width, height, top, wall);
 }
 
