@@ -87,7 +87,7 @@ which needs the city derived, writes the ways to `ways/<id>.json`, to be committ
 
 - **Put nobody who stands outdoors into a house,** or they walk through its wall. `happening_ways.py` cannot know the doors.
 - **Where a river or a wall has a crossing that the city lacks,** as the bridges over the Fleet in London, give it as a line in `passages`.
-- **`mounted: true`** on a person who rides or drives lets them go faster than a runner. Units of riders and coaches do so by their type.
+- **`mounted: true`** on a person who rides or drives lets them go faster than a runner. Units of riders, coaches and tanks do so by their type.
 - **Give a point at each corner that a source names**, as for a constable's round. The rest is the shortest way.
 - **Somebody whom nobody saw for hours is off the map:** `kind: leaves`, and a point of the track when they are seen again. They do not walk in between.
 - **Look at who meets whom.** Two people whose ways cross must have seen each other, or the text says why not.
