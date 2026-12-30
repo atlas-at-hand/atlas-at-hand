@@ -1,0 +1,789 @@
+id: ibn-jubayr-1183
+name: Ibn Jubayr’s journey to Mecca and back
+kind: voyage
+city: damascus
+summary: >-
+  Ibn Jubayr, a secretary from Granada, goes to Mecca on a Genoese ship and comes home by way of Baghdad, Damascus and Acre. In the lands of
+  Saladin and the crusaders, war and trade go on side by side. He sees Muslims and Christians in chains, each in the other’s towns. Off Messina
+  his ship is wrecked, and the Christian king of Sicily pays for the rescue of the poor.
+checked: true
+clock: false
+hypothetical: true
+start: 1183-02-03T06:00
+end: 1185-05-01T08:00
+view: {center: [20, 32], size_km: [5400, 3500]}
+sides:
+  - {id: pilgrims, name: Ibn Jubayr and his friends, ink: green}
+  - {id: muslims, name: Other Muslims, ink: teal}
+  - {id: franks, name: Christian rulers and shipmasters, ink: blue}
+  - {id: captives, name: Captives, ink: orange}
+
+places:
+  - {name: Granada, at: [-3.5985, 37.1775]}
+  - {name: Ceuta, at: [-5.315, 35.889]}
+  - {name: Capo San Marco, at: [8.435, 39.862], text: "Qusmarka in the text, with the ruins of ancient Tharros."}
+  - {name: Alexandria, at: [29.900, 31.199]}
+  - {name: Cairo, at: [31.250, 30.045]}
+  - {name: Qus, at: [32.764, 25.918]}
+  - {name: Aydhab, at: [36.489, 22.331], text: "The pilgrims’ port on the Red Sea. Only ruins are left."}
+  - {name: Jeddah, at: [39.170, 21.485]}
+  - {name: Mecca, at: [39.826, 21.4225]}
+  - {name: Medina, at: [39.611, 24.468]}
+  - {name: Al-Tha‘labiyya, at: [43.25, 28.15], text: "A station on the pilgrims’ road. The place is an estimate."}
+  - {name: Kufa, at: [44.40, 32.03]}
+  - {name: Baghdad, at: [44.395, 33.335]}
+  - {name: Mosul, at: [43.135, 36.342]}
+  - {name: Harran, at: [39.030, 36.865]}
+  - {name: Aleppo, at: [37.160, 36.199]}
+  - {name: Homs, at: [36.715, 34.730]}
+  - {name: Damascus, at: [36.3065, 33.5115]}
+  - {name: Karak, at: [35.702, 31.181], text: "A castle of the crusaders on the road from Damascus to Mecca and Egypt."}
+  - {name: Nablus, at: [35.262, 32.219]}
+  - {name: Banyas, at: [35.694, 33.248]}
+  - {name: Tibnin, at: [35.412, 33.193]}
+  - {name: Acre, at: [35.070, 32.922]}
+  - {name: Tyre, at: [35.197, 33.271]}
+  - {name: Messina, at: [15.560, 38.193]}
+  - {name: Palermo, at: [13.361, 38.116]}
+  - {name: Trapani, at: [12.508, 38.015]}
+  - {name: Favignana, at: [12.327, 37.931], text: "Probably the monk’s island of the text."}
+  - {name: Cartagena, at: [-0.986, 37.605]}
+
+units:
+  - id: road-to-ceuta
+    side: pilgrims
+    name: Ibn Jubayr and his friend
+    short: Ibn Jubayr
+    type: crowd
+    track:
+      - {t: 1183-02-03T06:00, at: [-3.599, 37.178]}
+      - {t: 1183-02-03T09:00, at: [-3.599, 37.178], note: "He sets out for Mecca with his friend Ahmad ibn Hassan."}
+      - {t: 1183-02-04T16:00, at: [-3.919, 37.485]}
+      - {t: 1183-02-05T10:00, at: [-4.013, 37.692]}
+      - {t: 1183-02-06T00:00, at: [-3.879, 37.844]}
+      - {t: 1183-02-06T08:00, at: [-3.790, 37.770], note: "In Jaén they settle some business."}
+      - {t: 1183-02-14T08:00, at: [-3.790, 37.770]}
+      - {t: 1183-02-14T12:00, at: [-3.852, 37.833]}
+      - {t: 1183-02-14T20:00, at: [-4.023, 37.769]}
+      - {t: 1183-02-15T05:00, at: [-4.090, 37.590]}
+      - {t: 1183-02-15T16:00, at: [-4.337, 37.677]}
+      - {t: 1183-02-16T03:00, at: [-4.440, 37.470]}
+      - {t: 1183-02-17T05:00, at: [-5.080, 37.540]}
+      - {t: 1183-02-17T20:00, at: [-5.100, 37.240]}
+      - {t: 1183-02-18T13:00, at: [-5.508, 37.188]}
+      - {t: 1183-02-19T07:00, at: [-5.773, 36.900]}
+      - {t: 1183-02-19T14:00, at: [-5.810, 36.750]}
+      - {t: 1183-02-20T06:00, at: [-5.930, 36.460]}
+      - {t: 1183-02-21T08:00, at: [-5.605, 36.013]}
+      - {t: 1183-02-22T08:00, at: [-5.605, 36.013], note: "Over the strait to Africa."}
+      - {t: 1183-02-22T16:00, at: [-5.559, 35.845]}
+      - {t: 1183-02-23T08:00, at: [-5.559, 35.845]}
+      - {t: 1183-02-23T17:00, at: [-5.315, 35.889], note: "In Ceuta they find a Genoese ship bound for Alexandria."}
+      - {t: 1183-02-24T11:00, at: [-5.315, 35.889]}
+      - {t: 1183-02-24T12:00, at: [-5.300, 35.905], state: gone}
+  - id: ship-to-egypt
+    side: franks
+    name: A Genoese ship
+    short: The Genoese ship
+    type: ship
+    track:
+      - {t: 1183-02-23T17:00, at: [-5.300, 35.905]}
+      - {t: 1183-02-24T12:00, at: [-5.300, 35.905], note: "The ship sails at noon, along the coast of Andalusia."}
+      - {t: 1183-02-27T16:00, at: [-2.190, 36.620]}
+      - {t: 1183-03-01T14:00, at: [-0.600, 37.600]}
+      - {t: 1183-03-03T01:00, at: [0.217, 38.617]}
+      - {t: 1183-03-03T08:00, at: [0.300, 38.850], note: "Off Denia the ship leaves the coast."}
+      - {t: 1183-03-03T12:00, at: [0.300, 38.850]}
+      - {t: 1183-03-04T03:00, at: [1.350, 38.550]}
+      - {t: 1183-03-05T02:00, at: [3.000, 39.100]}
+      - {t: 1183-03-05T22:00, at: [4.300, 39.700]}
+      - {t: 1183-03-07T23:00, at: [8.100, 39.700], note: "In the night the coast of Sardinia is suddenly a mile away."}
+      - {t: 1183-03-08T06:00, at: [8.100, 39.700], note: "A storm drives them up and down the coast."}
+      - {t: 1183-03-08T21:00, at: [7.950, 40.150]}
+      - {t: 1183-03-09T09:00, at: [8.350, 39.883]}
+      - {t: 1183-03-09T12:00, at: [8.455, 39.872], note: "They anchor by the ruins of an old town."}
+      - {t: 1183-03-13T12:00, at: [8.455, 39.872], note: "They sail on along Sardinia."}
+      - {t: 1183-03-14T14:00, at: [8.100, 39.000]}
+      - {t: 1183-03-15T04:00, at: [8.600, 38.720], note: "The coast of Sardinia falls behind."}
+      - {t: 1183-03-16T08:00, at: [11.400, 37.750], note: "Waves like mountains. The wind tears a sail and breaks its yard."}
+      - {t: 1183-03-16T10:00, at: [11.400, 37.750]}
+      - {t: 1183-03-17T07:00, at: [12.900, 37.300], note: "The sun comes out. Sicily lies before them."}
+      - {t: 1183-03-18T13:00, at: [14.883, 36.583]}
+      - {t: 1183-03-18T18:00, at: [15.250, 36.550], note: "They leave Sicily."}
+      - {t: 1183-03-18T19:00, at: [15.250, 36.550]}
+      - {t: 1183-03-19T07:00, at: [16.300, 36.450], note: "Far behind them Etna shows, under snow."}
+      - {t: 1183-03-22T07:00, at: [24.300, 34.450], note: "They pass Crete by reckoning and do not see it."}
+      - {t: 1183-03-23T07:00, at: [25.200, 31.850], note: "The coast of Africa comes into sight."}
+      - {t: 1183-03-25T13:00, at: [28.500, 31.250]}
+      - {t: 1183-03-26T11:00, at: [29.885, 31.205], note: "They anchor after thirty days on the ship."}
+      - {t: 1183-03-28T08:00, at: [29.885, 31.205], state: gone}
+  - id: in-egypt
+    side: pilgrims
+    name: Ibn Jubayr in Egypt
+    short: Ibn Jubayr
+    type: crowd
+    track:
+      - {t: 1183-03-26T14:00, at: [29.900, 31.199], note: "Officials search everybody, down to the belt."}
+      - {t: 1183-04-03T08:00, at: [29.900, 31.199], note: "On to Cairo."}
+      - {t: 1183-04-03T15:00, at: [29.837, 31.008]}
+      - {t: 1183-04-04T02:00, at: [30.156, 30.877]}
+      - {t: 1183-04-04T07:00, at: [30.333, 30.887]}
+      - {t: 1183-04-04T14:00, at: [30.471, 31.037]}
+      - {t: 1183-04-05T08:00, at: [31.000, 30.790], note: "They keep the feast of sacrifice in a village of the Delta."}
+      - {t: 1183-04-05T14:00, at: [31.000, 30.790]}
+      - {t: 1183-04-06T10:00, at: [31.206, 30.180]}
+      - {t: 1183-04-06T16:00, at: [31.232, 30.007], note: "They lodge near the mosque of Amr."}
+      - {t: 1183-05-01T08:00, at: [31.232, 30.007], note: "They go up the Nile by boat."}
+      - {t: 1183-05-03T11:00, at: [31.200, 29.400]}
+      - {t: 1183-05-04T22:00, at: [31.050, 29.000]}
+      - {t: 1183-05-06T18:00, at: [30.850, 28.500]}
+      - {t: 1183-05-08T04:00, at: [30.762, 28.095], note: "At Minya officials search the pilgrims."}
+      - {t: 1183-05-09T22:00, at: [30.850, 27.600]}
+      - {t: 1183-05-11T16:00, at: [31.190, 27.200]}
+      - {t: 1183-05-13T03:00, at: [31.450, 26.850]}
+      - {t: 1183-05-14T11:00, at: [31.745, 26.560], note: "At Akhmim the pilgrims stand in a row, men and women, and are searched again."}
+      - {t: 1183-05-15T11:00, at: [31.900, 26.320]}
+      - {t: 1183-05-16T08:00, at: [32.100, 26.140]}
+      - {t: 1183-05-17T14:00, at: [32.500, 26.060]}
+      - {t: 1183-05-18T09:00, at: [32.720, 26.170]}
+      - {t: 1183-05-19T01:00, at: [32.800, 26.000]}
+      - {t: 1183-05-19T08:00, at: [32.764, 25.918], note: "At Qus the caravans for the Red Sea gather."}
+      - {t: 1183-06-06T08:00, at: [32.764, 25.918], note: "Into the desert, on camels."}
+      - {t: 1183-06-08T10:00, at: [33.210, 25.544]}
+      - {t: 1183-06-09T18:00, at: [33.329, 25.208]}
+      - {t: 1183-06-11T06:00, at: [33.600, 24.900]}
+      - {t: 1183-06-16T06:00, at: [34.596, 23.935]}
+      - {t: 1183-06-17T17:00, at: [34.800, 23.600]}
+      - {t: 1183-06-19T13:00, at: [35.150, 23.231]}
+      - {t: 1183-06-25T08:00, at: [36.489, 22.331], note: "At Aydhab they wait for a boat."}
+      - {t: 1183-07-18T08:00, at: [36.489, 22.331]}
+      - {t: 1183-07-18T12:00, at: [36.500, 22.325], state: gone}
+  - id: red-sea-boat
+    side: muslims
+    name: The sewn boat over the Red Sea
+    short: The sewn boat
+    type: ship
+    track:
+      - {t: 1183-07-18T08:00, at: [36.500, 22.325]}
+      - {t: 1183-07-19T08:00, at: [36.500, 22.325], note: "A boat sewn with coconut fibre takes them over the Red Sea."}
+      - {t: 1183-07-20T20:00, at: [37.600, 22.000], note: "A storm in the night drives the boat off its way."}
+      - {t: 1183-07-21T06:00, at: [37.600, 22.000]}
+      - {t: 1183-07-24T07:00, at: [38.550, 21.750]}
+      - {t: 1183-07-26T08:00, at: [39.145, 21.480], note: "Between the reefs to Jeddah."}
+      - {t: 1183-07-28T08:00, at: [39.145, 21.480], state: gone}
+  - id: caravan
+    side: pilgrims
+    name: Ibn Jubayr with the caravans
+    short: Ibn Jubayr
+    type: crowd
+    track:
+      - {t: 1183-07-26T10:00, at: [39.170, 21.485], note: "The emir of Mecca holds the pilgrims back."}
+      - {t: 1183-08-02T08:00, at: [39.170, 21.485], note: "They may go on to Mecca, by night."}
+      - {t: 1183-08-03T07:00, at: [39.477, 21.396]}
+      - {t: 1183-08-04T08:00, at: [39.826, 21.422], note: "He enters Mecca, half a year after he left Granada."}
+      - {t: 1184-04-01T08:00, at: [39.826, 21.422], note: "He joins the caravan to Iraq."}
+      - {t: 1184-04-02T08:00, at: [39.700, 21.620], note: "The caravan waits outside Mecca."}
+      - {t: 1184-04-08T08:00, at: [39.700, 21.620], note: "The great caravan goes north, by torchlight."}
+      - {t: 1184-04-09T06:00, at: [39.360, 21.920]}
+      - {t: 1184-04-09T18:00, at: [39.320, 22.155]}
+      - {t: 1184-04-12T11:00, at: [38.785, 23.369]}
+      - {t: 1184-04-13T08:00, at: [38.790, 23.780], note: "At Badr, where Muhammad won his first battle."}
+      - {t: 1184-04-13T16:00, at: [38.790, 23.780]}
+      - {t: 1184-04-14T06:00, at: [38.906, 23.977]}
+      - {t: 1184-04-16T08:00, at: [39.611, 24.468], note: "Five days in Medina."}
+      - {t: 1184-04-21T08:00, at: [39.611, 24.468], note: "On into the desert of Najd."}
+      - {t: 1184-04-22T09:00, at: [40.054, 24.779]}
+      - {t: 1184-04-23T07:00, at: [40.515, 24.880]}
+      - {t: 1184-04-24T20:00, at: [41.133, 25.367]}
+      - {t: 1184-04-25T20:00, at: [41.450, 25.750]}
+      - {t: 1184-04-28T11:00, at: [42.329, 26.740]}
+      - {t: 1184-04-29T08:00, at: [42.519, 27.113], note: "At Fayd, half-way, the people sell food to the pilgrims."}
+      - {t: 1184-04-30T08:00, at: [42.519, 27.113]}
+      - {t: 1184-05-01T13:00, at: [42.763, 27.556]}
+      - {t: 1184-05-03T08:00, at: [43.250, 28.150], note: "At the pool of al-Tha‘labiyya thousands press for water."}
+      - {t: 1184-05-03T14:00, at: [43.250, 28.150]}
+      - {t: 1184-05-06T00:00, at: [43.562, 29.399]}
+      - {t: 1184-05-08T08:00, at: [43.800, 30.600], note: "At Waqisa people from Kufa bring flour, bread and fruit."}
+      - {t: 1184-05-08T14:00, at: [43.800, 30.600]}
+      - {t: 1184-05-11T08:00, at: [44.400, 32.030], note: "In Kufa most of the houses are ruins."}
+      - {t: 1184-05-12T08:00, at: [44.400, 32.030]}
+      - {t: 1184-05-13T08:00, at: [44.433, 32.482], note: "Over the new bridge of boats at Hilla."}
+      - {t: 1184-05-13T15:00, at: [44.433, 32.482]}
+      - {t: 1184-05-14T13:00, at: [44.423, 32.794]}
+      - {t: 1184-05-15T08:00, at: [44.520, 33.050], note: "In a village within sight of the arch of Ctesiphon."}
+      - {t: 1184-05-16T04:00, at: [44.520, 33.050]}
+      - {t: 1184-05-16T10:00, at: [44.395, 33.335], note: "He reaches Baghdad and stays thirteen days."}
+      - {t: 1184-05-28T16:00, at: [44.395, 33.335], note: "He leaves with the caravan of two princesses."}
+      - {t: 1184-05-30T00:00, at: [44.230, 33.850]}
+      - {t: 1184-05-31T08:00, at: [43.800, 34.235], note: "A day by the Tigris, across from the ruins of Samarra."}
+      - {t: 1184-05-31T18:00, at: [43.800, 34.235]}
+      - {t: 1184-06-01T08:00, at: [43.679, 34.616], note: "In Tikrit people are honest with their scales, he finds."}
+      - {t: 1184-06-01T18:00, at: [43.679, 34.616]}
+      - {t: 1184-06-04T04:00, at: [43.280, 35.800], note: "Black pitch boils out of the ground beside the road."}
+      - {t: 1184-06-04T14:00, at: [43.350, 36.000]}
+      - {t: 1184-06-05T08:00, at: [43.135, 36.342], note: "In Mosul the whole town comes out to meet the princesses."}
+      - {t: 1184-06-08T16:00, at: [43.135, 36.342]}
+      - {t: 1184-06-09T20:00, at: [42.496, 36.512]}
+      - {t: 1184-06-12T08:00, at: [41.217, 37.067]}
+      - {t: 1184-06-13T08:00, at: [41.217, 37.067]}
+      - {t: 1184-06-13T18:00, at: [40.585, 37.192]}
+      - {t: 1184-06-15T08:00, at: [40.585, 37.192]}
+      - {t: 1184-06-16T08:00, at: [40.070, 36.850]}
+      - {t: 1184-06-16T18:00, at: [40.070, 36.850]}
+      - {t: 1184-06-18T08:00, at: [39.030, 36.865], note: "In Harran strangers do not have to ask for bread."}
+      - {t: 1184-06-20T08:00, at: [39.030, 36.865]}
+      - {t: 1184-06-20T20:00, at: [38.696, 36.633]}
+      - {t: 1184-06-21T08:00, at: [38.262, 36.555], note: "Over the Euphrates in small boats."}
+      - {t: 1184-06-21T14:00, at: [38.262, 36.555]}
+      - {t: 1184-06-22T07:00, at: [37.956, 36.527]}
+      - {t: 1184-06-23T07:00, at: [37.550, 36.370]}
+      - {t: 1184-06-23T13:00, at: [37.431, 36.373]}
+      - {t: 1184-06-24T08:00, at: [37.160, 36.199], note: "In Aleppo."}
+      - {t: 1184-06-28T08:00, at: [37.160, 36.199]}
+      - {t: 1184-06-29T00:00, at: [37.054, 35.838]}
+      - {t: 1184-06-30T03:00, at: [36.742, 35.263]}
+      - {t: 1184-06-30T08:00, at: [36.753, 35.134]}
+      - {t: 1184-06-30T18:00, at: [36.753, 35.134]}
+      - {t: 1184-06-30T22:00, at: [36.688, 35.031]}
+      - {t: 1184-07-01T08:00, at: [36.715, 34.730], note: "In Homs he asks for the hospital."}
+      - {t: 1184-07-02T08:00, at: [36.715, 34.730]}
+      - {t: 1184-07-03T04:00, at: [36.883, 34.333]}
+      - {t: 1184-07-03T14:00, at: [36.745, 34.155]}
+      - {t: 1184-07-04T04:00, at: [36.800, 33.856]}
+      - {t: 1184-07-04T12:00, at: [36.735, 33.708]}
+      - {t: 1184-07-04T23:00, at: [36.525, 33.554]}
+      - {t: 1184-07-05T08:00, at: [36.306, 33.511], note: "In Damascus he rests for ten weeks."}
+      - {t: 1184-09-13T16:00, at: [36.306, 33.511], note: "He leaves with a caravan of merchants for Acre."}
+      - {t: 1184-09-14T08:00, at: [36.067, 33.298]}
+      - {t: 1184-09-14T17:00, at: [35.880, 33.310]}
+      - {t: 1184-09-15T06:00, at: [35.880, 33.310]}
+      - {t: 1184-09-15T10:00, at: [35.877, 33.206]}
+      - {t: 1184-09-15T15:00, at: [35.694, 33.248], note: "Banyas is the last town of the Muslims."}
+      - {t: 1184-09-15T18:00, at: [35.694, 33.248]}
+      - {t: 1184-09-15T22:00, at: [35.565, 33.225]}
+      - {t: 1184-09-16T04:00, at: [35.565, 33.225]}
+      - {t: 1184-09-16T15:00, at: [35.412, 33.193], note: "At Tibnin the Franks take their toll."}
+      - {t: 1184-09-17T04:00, at: [35.412, 33.193], note: "On through villages of Muslim farmers."}
+      - {t: 1184-09-17T16:00, at: [35.120, 32.960], note: "A Muslim headman gives the whole caravan supper."}
+      - {t: 1184-09-18T06:00, at: [35.120, 32.960]}
+      - {t: 1184-09-18T10:00, at: [35.072, 32.923], note: "The customs clerks of Acre are Christians and write Arabic."}
+      - {t: 1184-09-20T08:00, at: [35.072, 32.923], note: "He goes to Tyre to look at a ship."}
+      - {t: 1184-09-20T11:00, at: [35.104, 33.049]}
+      - {t: 1184-09-20T15:00, at: [35.235, 33.169]}
+      - {t: 1184-09-20T17:00, at: [35.199, 33.271], note: "Eleven days in Tyre."}
+      - {t: 1184-09-30T08:00, at: [35.199, 33.271], note: "Back to Acre by sea."}
+      - {t: 1184-09-30T23:00, at: [35.050, 33.060]}
+      - {t: 1184-10-01T08:00, at: [35.069, 32.922], note: "They take passages on a big ship for Messina."}
+      - {t: 1184-10-18T07:00, at: [35.069, 32.922], note: "The ship has sailed without them. They hire a rowing boat."}
+      - {t: 1184-10-18T17:00, at: [34.750, 32.980], state: gone}
+  - id: ship-from-acre
+    side: franks
+    name: The big ship from Acre
+    short: The ship from Acre
+    type: ship
+    track:
+      - {t: 1184-10-06T08:00, at: [35.052, 32.912], note: "More than two thousand people are on board, most of them pilgrims from Jerusalem."}
+      - {t: 1184-10-18T05:00, at: [35.052, 32.912], note: "At dawn the ship sails."}
+      - {t: 1184-10-18T17:00, at: [34.750, 32.980], note: "A rowing boat catches up with the ship."}
+      - {t: 1184-10-18T18:00, at: [34.750, 32.980]}
+      - {t: 1184-10-23T08:00, at: [32.600, 34.000], note: "A west wind sets in. The captain, a Genoese, tacks to right and left."}
+      - {t: 1184-10-27T00:00, at: [30.600, 34.700], note: "A yard breaks at midnight and falls into the sea with its sail."}
+      - {t: 1184-10-27T06:00, at: [30.600, 34.700]}
+      - {t: 1184-10-31T08:00, at: [30.300, 34.900], note: "The sea lies smooth like glass."}
+      - {t: 1184-11-01T04:00, at: [30.300, 34.900], note: "The pilgrims light candles for All Saints."}
+      - {t: 1184-11-04T08:00, at: [30.000, 35.000]}
+      - {t: 1184-11-08T18:00, at: [28.600, 35.300]}
+      - {t: 1184-11-13T08:00, at: [27.100, 35.420], note: "They anchor by a Greek island and buy bread and meat."}
+      - {t: 1184-11-14T12:00, at: [27.100, 35.420]}
+      - {t: 1184-11-14T19:00, at: [26.700, 34.800]}
+      - {t: 1184-11-15T12:00, at: [24.800, 34.650], note: "South along Crete."}
+      - {t: 1184-11-17T08:00, at: [23.000, 34.950], note: "Crete is out of sight. The ship flies on under a north wind."}
+      - {t: 1184-11-18T00:00, at: [21.600, 35.300], note: "At midnight the wind turns west and becomes a storm."}
+      - {t: 1184-11-19T08:00, at: [23.200, 35.750], note: "The storm has blown them back. Crete lies before them again."}
+      - {t: 1184-11-20T08:00, at: [22.300, 35.550], note: "Other ships come into sight on the same way."}
+      - {t: 1184-11-22T08:00, at: [22.950, 36.150], note: "They shelter four days by an island. Barley bread is dear."}
+      - {t: 1184-11-26T08:00, at: [22.950, 36.150]}
+      - {t: 1184-11-27T21:00, at: [20.600, 36.200]}
+      - {t: 1184-11-29T15:00, at: [18.000, 36.700], note: "Thunder and hail."}
+      - {t: 1184-11-30T08:00, at: [16.600, 37.100], note: "At daybreak Sicily lies before them."}
+      - {t: 1184-12-01T08:00, at: [17.700, 37.300], note: "A gale drives them back out to sea."}
+      - {t: 1184-12-02T08:00, at: [17.700, 37.300], note: "The wind drops at last."}
+      - {t: 1184-12-06T18:00, at: [16.750, 38.150], note: "Off Calabria many pilgrims go ashore out of hunger."}
+      - {t: 1184-12-07T12:00, at: [16.750, 38.150]}
+      - {t: 1184-12-08T06:00, at: [16.100, 37.820]}
+      - {t: 1184-12-08T18:00, at: [15.620, 37.920], note: "After dark they enter the strait."}
+      - {t: 1184-12-09T00:00, at: [15.578, 38.183], note: "The wind throws the ship on the shore."}
+      - {t: 1184-12-09T09:00, at: [15.578, 38.183]}
+      - {t: 1184-12-10T08:00, at: [15.578, 38.184], state: gone}
+  - id: in-sicily
+    side: pilgrims
+    name: Ibn Jubayr in Sicily
+    short: Ibn Jubayr
+    type: crowd
+    track:
+      - {t: 1184-12-09T09:30, at: [15.560, 38.193], note: "Boats bring the people ashore."}
+      - {t: 1184-12-18T03:00, at: [15.560, 38.193], note: "A small boat takes them along the north coast."}
+      - {t: 1184-12-18T06:00, at: [15.660, 38.280]}
+      - {t: 1184-12-18T14:00, at: [15.240, 38.300]}
+      - {t: 1184-12-19T01:00, at: [14.740, 38.200]}
+      - {t: 1184-12-19T16:00, at: [14.020, 38.043]}
+      - {t: 1184-12-20T00:00, at: [14.020, 38.043]}
+      - {t: 1184-12-20T09:00, at: [13.705, 37.990], note: "At Termini the wind turns against them."}
+      - {t: 1184-12-21T07:00, at: [13.705, 37.990], note: "They walk on. Christians greet them on the road."}
+      - {t: 1184-12-21T12:00, at: [13.504, 37.929]}
+      - {t: 1184-12-21T17:00, at: [13.520, 38.085], note: "In a castle of pious Muslims they hear the call to prayer again."}
+      - {t: 1184-12-22T07:00, at: [13.520, 38.085]}
+      - {t: 1184-12-22T10:00, at: [13.361, 38.116], note: "They are led through the king’s courts and questioned kindly."}
+      - {t: 1184-12-28T08:00, at: [13.361, 38.116], note: "They ride to Trapani."}
+      - {t: 1184-12-28T13:00, at: [13.250, 37.923]}
+      - {t: 1184-12-28T18:00, at: [12.965, 37.980]}
+      - {t: 1184-12-29T05:00, at: [12.965, 37.980]}
+      - {t: 1184-12-29T16:00, at: [12.508, 38.015], note: "In Trapani they rent a house and wait for spring."}
+      - {t: 1185-03-13T12:00, at: [12.508, 38.015]}
+      - {t: 1185-03-13T13:00, at: [12.500, 38.010], state: gone}
+  - id: ship-home
+    side: franks
+    name: A Genoese ship to Spain
+    short: The ship home
+    type: ship
+    track:
+      - {t: 1185-03-12T08:00, at: [12.498, 38.008]}
+      - {t: 1185-03-25T07:00, at: [12.498, 38.008], note: "After twelve days on board the wind is right."}
+      - {t: 1185-03-25T15:00, at: [12.335, 37.945], note: "At an island they meet friends whom they last saw in Mecca."}
+      - {t: 1185-03-26T04:00, at: [12.335, 37.945]}
+      - {t: 1185-03-27T08:00, at: [10.600, 38.300], note: "The wind turns and sends them back."}
+      - {t: 1185-03-28T03:00, at: [12.335, 37.945], note: "At the island for the second time."}
+      - {t: 1185-03-29T17:00, at: [12.335, 37.945]}
+      - {t: 1185-03-31T07:00, at: [8.750, 38.650], note: "Off the end of Sardinia, after two nights of strong wind."}
+      - {t: 1185-04-01T08:00, at: [8.930, 37.500], note: "They shelter four days by La Galite, an island without people."}
+      - {t: 1185-04-05T02:00, at: [8.930, 37.500]}
+      - {t: 1185-04-06T05:00, at: [7.900, 38.200]}
+      - {t: 1185-04-09T08:00, at: [4.200, 38.700]}
+      - {t: 1185-04-13T20:00, at: [1.420, 38.720], note: "At Ibiza they see the mountains of home at sunset."}
+      - {t: 1185-04-16T10:00, at: [1.420, 38.720]}
+      - {t: 1185-04-17T05:00, at: [0.350, 38.600]}
+      - {t: 1185-04-18T10:00, at: [-0.600, 37.600]}
+      - {t: 1185-04-18T17:00, at: [-0.985, 37.590], note: "They land at Cartagena."}
+      - {t: 1185-04-20T08:00, at: [-0.985, 37.590], state: gone}
+  - id: last-road
+    side: pilgrims
+    name: Ibn Jubayr on the last stretch
+    short: Ibn Jubayr
+    type: crowd
+    track:
+      - {t: 1185-04-18T18:00, at: [-0.986, 37.600]}
+      - {t: 1185-04-19T14:00, at: [-0.986, 37.600]}
+      - {t: 1185-04-20T12:00, at: [-1.130, 37.985]}
+      - {t: 1185-04-20T14:00, at: [-1.130, 37.985]}
+      - {t: 1185-04-21T00:00, at: [-1.355, 37.887]}
+      - {t: 1185-04-21T18:00, at: [-1.700, 37.675]}
+      - {t: 1185-04-22T06:00, at: [-1.700, 37.675]}
+      - {t: 1185-04-22T12:00, at: [-1.802, 37.427]}
+      - {t: 1185-04-22T18:00, at: [-2.130, 37.390]}
+      - {t: 1185-04-23T06:00, at: [-2.130, 37.390]}
+      - {t: 1185-04-23T14:00, at: [-2.558, 37.583]}
+      - {t: 1185-04-23T18:00, at: [-2.775, 37.490]}
+      - {t: 1185-04-24T06:00, at: [-2.775, 37.490]}
+      - {t: 1185-04-24T09:00, at: [-2.877, 37.571]}
+      - {t: 1185-04-24T12:00, at: [-3.038, 37.527]}
+      - {t: 1185-04-24T16:00, at: [-3.167, 37.400]}
+      - {t: 1185-04-24T18:00, at: [-3.137, 37.300]}
+      - {t: 1185-04-25T06:00, at: [-3.137, 37.300]}
+      - {t: 1185-04-25T09:00, at: [-3.246, 37.425]}
+      - {t: 1185-04-25T11:00, at: [-3.458, 37.440]}
+      - {t: 1185-04-25T15:00, at: [-3.665, 37.275]}
+      - {t: 1185-04-25T17:00, at: [-3.599, 37.178], note: "He comes home to Granada."}
+      - {t: 1185-05-01T08:00, at: [-3.599, 37.178]}
+  - id: sold-in-sardinia
+    side: captives
+    name: Eighty Muslim men and women for sale
+    type: crowd
+    strength: 80
+    later: "Nobody knows what became of them."
+    track:
+      - {t: 1183-03-10T08:00, at: [8.525, 39.885], note: "Raiders have brought them from the Muslim coasts. They are sold in the market."}
+      - {t: 1183-03-14T08:00, at: [8.525, 39.885], state: gone}
+  - id: raiders-of-the-red-sea
+    side: captives
+    name: Christian prisoners on camels
+    type: crowd
+    track:
+      - {t: 1183-03-29T08:00, at: [29.9105, 31.1985], note: "Christian prisoners ride through Alexandria tied to camels, facing the tails, to drums and horns."}
+      - {t: 1183-04-02T08:00, at: [29.9105, 31.1985], state: gone}
+  - id: builders-of-the-citadel
+    side: captives
+    name: Christian prisoners who build the citadel
+    type: crowd
+    track:
+      - {t: 1183-04-08T08:00, at: [31.2600, 30.0305], note: "Christian prisoners saw marble, cut big stones and dig the ditch in the rock."}
+      - {t: 1183-05-02T08:00, at: [31.2600, 30.0305], state: gone}
+  - id: people-of-nablus
+    side: captives
+    name: People from Nablus, driven to Damascus
+    type: crowd
+    track:
+      - {t: 1184-09-12T08:00, at: [36.08, 33.35]}
+      - {t: 1184-09-15T12:00, at: [36.285, 33.495], note: "Franks and Samaritans, taken at Nablus, come to Damascus as slaves."}
+      - {t: 1184-09-20T08:00, at: [36.285, 33.495], state: gone}
+  - id: captives-of-acre
+    side: captives
+    name: Muslim captives in Acre
+    type: crowd
+    track:
+      - {t: 1184-09-18T08:00, at: [35.0755, 32.9235], note: "Muslim men drag chains at hard labour. Women wear iron rings on their legs."}
+      - {t: 1184-10-18T08:00, at: [35.0755, 32.9235], state: gone}
+  - id: fleet
+    side: franks
+    name: King William’s fleet
+    type: galley
+    later: "In the summer of 1185 the fleet takes Durazzo and Thessalonica from the Byzantines."
+    track:
+      - {t: 1184-12-07T08:00, at: [15.566, 38.197], note: "In Messina King William’s new fleet is being built."}
+      - {t: 1185-03-20T08:00, at: [15.566, 38.197], state: gone}
+
+people:
+  - id: ibn-jubayr
+    name: Ibn Jubayr
+    role: Secretary and poet from Granada, 38 years old
+    side: pilgrims
+    later: "He goes to the East twice more. He dies in Alexandria in 1217."
+    track:
+      - {t: 1183-02-03T06:00, with: road-to-ceuta}
+      - {t: 1183-02-24T11:30, with: ship-to-egypt}
+      - {t: 1183-03-26T14:00, with: in-egypt}
+      - {t: 1183-07-18T10:00, with: red-sea-boat}
+      - {t: 1183-07-26T12:00, with: caravan}
+      - {t: 1184-10-18T17:00, with: ship-from-acre}
+      - {t: 1184-12-09T09:40, with: in-sicily}
+      - {t: 1185-03-13T12:30, with: ship-home}
+      - {t: 1185-04-18T18:30, with: last-road}
+  - id: ahmad
+    name: Ahmad ibn Hassan
+    role: Physician from Granada, his friend
+    side: pilgrims
+    track:
+      - {t: 1183-02-03T06:00, with: road-to-ceuta}
+      - {t: 1183-02-24T11:30, with: ship-to-egypt}
+      - {t: 1183-03-26T14:00, with: in-egypt}
+      - {t: 1183-07-18T10:00, with: red-sea-boat}
+      - {t: 1183-07-26T12:00, with: caravan}
+    events:
+      - {t: 1183-03-26T15:00, kind: action, text: "He is led from office to office and asked for news of the West."}
+      - {t: 1183-12-10T08:00, kind: leaves}
+  - id: saladin
+    name: Saladin
+    role: Sultan of Egypt and Damascus
+    side: muslims
+    commander: saladin
+    track:
+      - {t: 1184-08-20T08:00, at: [35.72, 31.20]}
+      - {t: 1184-09-03T08:00, at: [35.70, 31.22]}
+      - {t: 1184-09-08T08:00, at: [35.27, 32.23]}
+      - {t: 1184-09-15T17:00, at: [36.302, 33.512]}
+    events:
+      - {t: 1184-08-25T08:00, kind: action, text: "Besieges the castle of Karak."}
+      - {t: 1184-09-08T09:00, kind: action, text: "Falls on Nablus while the Frankish army is at Karak."}
+      - {t: 1184-09-15T18:00, kind: action, text: "Back in Damascus. He gives his soldiers all that they have taken."}
+      - {t: 1184-10-05T08:00, kind: leaves}
+  - id: khatun
+    name: Saljuqa Khatun
+    role: Princess of 25, daughter of the sultan of Konya
+    side: muslims
+    track:
+      - {t: 1184-04-02T09:00, with: caravan}
+      - {t: 1184-04-05T21:00, at: [39.828, 21.424]}
+      - {t: 1184-04-07T20:00, with: caravan}
+    events:
+      - {t: 1184-04-05T21:30, kind: action, text: "Has slipped back into Mecca by night. The whole caravan waits for her."}
+      - {t: 1184-06-05T10:00, kind: action, text: "Rides into Mosul with gold on her camels."}
+      - {t: 1184-06-08T12:00, kind: leaves}
+  - id: headman
+    name: A Muslim headman
+    role: Runs a village near Acre for its Frankish lord
+    side: muslims
+    track:
+      - {t: 1184-09-15T08:00, at: [35.121, 32.961]}
+    events:
+      - {t: 1184-09-17T19:00, kind: action, text: "Has everybody from the caravan to supper, great and small."}
+      - {t: 1184-09-19T08:00, kind: leaves}
+  - id: man-from-bona
+    name: A man from Bône
+    role: Once a captive, bought free by a merchant of Damascus
+    side: captives
+    track:
+      - {t: 1184-09-13T16:30, with: caravan}
+      - {t: 1184-09-20T07:30, at: [35.0720, 32.9225]}
+    events:
+      - {t: 1184-09-26T08:00, kind: action, text: "He is baptized and stays with the Christians in Acre."}
+      - {t: 1184-10-06T08:00, kind: leaves}
+  - id: william
+    name: William II
+    role: King of Sicily, called about thirty by Ibn Jubayr
+    side: franks
+    later: "He dies in 1189 without children."
+    track:
+      - {t: 1184-12-07T08:00, at: [15.5555, 38.1935]}
+    events:
+      - {t: 1184-12-09T09:00, kind: action, text: "Pays a hundred gold coins to the boatmen, so that they fetch the poor as well."}
+      - {t: 1184-12-20T08:00, kind: leaves}
+  - id: abd-al-masih
+    name: Abd al-Masih
+    role: A eunuch at King William’s court, a Muslim in secret
+    side: muslims
+    track:
+      - {t: 1184-12-08T08:00, at: [15.5545, 38.1945]}
+    events:
+      - {t: 1184-12-13T18:00, kind: action, text: "Sends everybody out of the room and asks about Mecca."}
+      - {t: 1184-12-19T08:00, kind: leaves}
+  - id: ibn-hammud
+    name: Abu l-Qasim ibn Hammud
+    role: Head of the Muslims of Sicily
+    side: muslims
+    track:
+      - {t: 1185-02-08T08:00, at: [12.5075, 38.0165]}
+    events:
+      - {t: 1185-02-10T10:00, kind: action, text: "Weeps when he tells how it stands with the Muslims."}
+      - {t: 1185-02-25T08:00, kind: leaves}
+  - id: girl-of-trapani
+    name: A girl from Trapani
+    role: Not yet of age. Her name is not told
+    side: muslims
+    later: "Ibn Jubayr does not say whether she reached Spain."
+    track:
+      - {t: 1185-02-20T08:00, at: [12.5090, 38.0155]}
+      - {t: 1185-03-13T12:30, with: ship-home}
+    events:
+      - {t: 1185-03-01T08:00, kind: action, text: "Agrees to leave her father, two brothers and little sister."}
+      - {t: 1185-03-25T07:30, kind: leaves}
+
+moments:
+  - t: 1183-02-05T12:00
+    title: From Granada to Mecca
+    view: {center: [-4.4, 37.3], size_km: [460, 330]}
+    body:
+      - "Ibn Jubayr writes letters for the governor of Granada. He is 38. On 3 February 1183 he leaves for Mecca with his friend Ahmad ibn Hassan. From now on he keeps a diary with the days of the Muslim and the Christian calendar."
+      - "In Ceuta they find a Genoese ship bound for Alexandria. They go on board. Most pilgrims from the West sail with Christians."
+    facts: [[Leaves, "Thursday, 3 February 1183"], [Home again, "2 years and 3 months later"]]
+    doubt: "He does not say why he went. A much later story tells that the governor forced him to drink seven cups of wine and then gave him seven cups of gold, and that he went to make up for it."
+  - t: 1183-03-11T12:00
+    title: Eighty people for sale
+    view: {center: [8.5, 39.85], size_km: [85, 60]}
+    body:
+      - "Storm-winds drive the ship to a bay in Sardinia. A Muslim passenger who knows the language goes to the nearest town with some of the crew to fetch supplies."
+      - "He comes back with news. In the market he has seen about eighty Muslims, men and women, who were being sold. Raiders had just brought them from the coasts of the Muslim lands. “God help them in his mercy”, Ibn Jubayr writes. He can do nothing. The ship takes in wood and water and sails on."
+    facts: [[For sale, "about 80 people"]]
+    doubt: "Which town it was he does not say. The mark stands near Cabras, an estimate."
+  - t: 1183-03-16T09:00
+    title: Mountains on the move
+    view: {center: [11.6, 37.9], size_km: [900, 620]}
+    body:
+      - "After Sardinia a storm falls on them by night. Rain flies like arrows. The waves come “from every side, like mountains on the move”. The wind tears a sail and breaks the yard. All that day the Muslims raise their hands and pray."
+      - "The next morning the sun shines. The oldest sailors, Christians and Muslims, say that they have never seen the like."
+    facts: [[Ceuta to Alexandria, "30 days"]]
+  - t: 1183-03-26T15:00
+    title: Hands in their belts
+    view: {center: [29.895, 31.203], height: 3000, tilt: 55, heading: 160}
+    body:
+      - "In Alexandria officials come on board and write down each Muslim, with his name, looks and home. All bags go to the customs house. It is so crowded that much gets lost. Men reach into the pilgrims’ belts, and then make them swear that they have hidden nothing. He calls it a scene of shame. Saladin surely does not know of it, he thinks."
+      - "Otherwise he praises the sultan. In Alexandria strangers find schools, baths and a hospital. Travellers from the West get two loaves of bread a day."
+      - "He climbs the lighthouse and prays in the mosque at its top."
+    facts: [[Bread, "2 loaves a day"]]
+  - t: 1183-04-01T10:00
+    title: The other captives
+    view: {center: [29.905, 31.199], height: 1600, tilt: 55, heading: 70}
+    body:
+      - "A crowd stands in the street. Christian prisoners are led in on camels, tied with their faces to the tails, among drums and horns."
+      - "Ibn Jubayr asks what they have done. The story could break one’s heart, he writes. They had carried ships in pieces over land to the Red Sea. There they burned some sixteen ships, took one with pilgrims, and killed the people of a caravan. No Christian had ever come into that sea."
+    facts: [[Ships burned, "about 16"]]
+    doubt: "The raid was sent by Reynald of Châtillon, the lord of Karak. The street and the day are estimates."
+  - t: 1183-04-12T12:00
+    title: Beds for the sick, stones for the captives
+    view: {center: [31.246, 30.020], height: 5400, tilt: 50, heading: 45}
+    body:
+      - "In Cairo Saladin has turned a palace into a hospital. The sick lie in made beds, men and women apart. A third part has rooms with iron bars for the mad. Every day somebody looks after them all."
+      - "Above the town a citadel is being built. The work is done by Christian prisoners, more than one can count. They saw the marble, cut great stones and dig the ditch out of the rock."
+      - "Pilgrims once had to pay seven and a half dinars each to go to Mecca, and those who could not were tortured. Saladin has ended it."
+    facts: [[Old pilgrim tax, "7½ dinars"]]
+  - t: 1183-05-10T12:00
+    title: Long needles
+    view: {center: [31.8, 27.2], size_km: [520, 380]}
+    body:
+      - "Eighteen days up the Nile to Qus. On the way officials stop the boats and put their hands into the pilgrims’ clothes. At one place all have to stand in a row, women too. Men with long needles stab through the sacks of food, in case there is something in them."
+      - "They are taking money meant for God from the poorest, he writes. Again he is sure that the sultan does not know."
+  - t: 1183-07-05T12:00
+    title: “Ours are the planks”
+    view: {center: [36.6, 22.4], size_km: [280, 200]}
+    body:
+      - "Across the desert they came to Aydhab, on a bare coast. Bags of pepper lay by the road without a guard, because so many are carried through. In Aydhab nothing grows. Even the water is brought and sold."
+      - "The boats have no nails. They are sewn with coconut fibre, and the sails are woven of palm leaves. The owners pack the pilgrims in like hens in a coop, to be paid for the boat in a single trip. They have a saying: “Ours are the planks, the pilgrims’ are the lives.”"
+      - "He speaks with contempt of the Beja who live here. It is their coast, and they lead lost travellers to water, for pay."
+    facts: [[In Aydhab, "23 days"]]
+  - t: 1183-07-26T09:00
+    title: Jeddah
+    view: {center: [38.4, 21.9], size_km: [420, 300]}
+    body:
+      - "For eight days the boat creeps between the reefs, through a storm and against the wind. They die many times and live again many times, he writes."
+      - "In Jeddah the emir of Mecca has the pilgrims held. Money and grain that Saladin has promised him are late. They must answer for one another with their purses before they may go on."
+      - "Descendants of the Prophet live in this land in misery. They rent out camels, if they have any, and sell milk, water or wood. Their women carry it on their own backs."
+    facts: [[Over the Red Sea, "8 days"]]
+  - t: 1183-08-04T08:00
+    title: Mecca
+    view: {center: [39.826, 21.4225], size_km: [36, 26]}
+    body:
+      - "On 4 August he enters Mecca at dawn. All around him pilgrims call out: Here I am, O God. He stays for eight months, longer than most, and describes the holy places day by day."
+    facts: [[Arrives, "4 August 1183"], [Stay, "about 8 months"]]
+  - t: 1184-04-06T10:00
+    title: The princess is gone
+    view: {center: [39.75, 21.57], size_km: [64, 46]}
+    body:
+      - "He wants to go home by way of Iraq. The great caravan already stands outside Mecca. Three princesses travel with it. One of them is missing, Saljuqa, 25 years old, a daughter of the sultan of Konya. She has gone back to Mecca by night with her servants. The emir sends people after her, and thousands of travellers wait."
+      - "On the third night she is back. The guesses why she went vary, Ibn Jubayr writes. She gives much to the poor. About thirty camels carry water for those who walk."
+      - "Then a drum beats, and they move on by torchlight."
+    facts: [[Princesses with the caravan, "3"]]
+  - t: 1184-05-03T11:00
+    title: Seven dead at the water
+    view: {center: [43.0, 28.4], size_km: [520, 380]}
+    body:
+      - "In the desert of Najd the caravan lives from one pool to the next. Queen Zubayda of Baghdad had many of them built nearly four hundred years ago."
+      - "At al-Tha‘labiyya so many people storm the water that he can only compare it to an attack on a fortress. Seven men are crushed or trodden under in the water. They hurried to drink, he writes, and came to their death."
+    facts: [[Dead, "7"], [Medina to Kufa, "20 days"]]
+  - t: 1184-05-20T12:00
+    title: Baghdad has seen better days
+    view: {center: [44.390, 33.340], height: 4200, tilt: 55, heading: 160}
+    body:
+      - "Much of the famous city has gone, and only the name is left, he finds. The Tigris runs between its two halves like a polished mirror. There are thirty colleges and, somebody tells him, two thousand baths."
+      - "He does not like the people. They look down on strangers and think that God has no other country than theirs. Then he hears their preachers. Grown men sob, throw themselves down and confess what they have done. He takes back half of what he said."
+    facts: [[Colleges, "about 30"], [Stay, "13 days"]]
+  - t: 1184-07-01T12:00
+    title: “All of Homs is a hospital!”
+    view: {center: [38.7, 35.4], size_km: [850, 600]}
+    body:
+      - "Through Mosul and over the Euphrates he comes to Syria. In Harran the poor stranger need not beg, people press their bread on him. In a village they pass, the Christians’ pigs run about as tame as dogs."
+      - "Homs lies a few miles from a castle of the crusaders, whose raids may come any day. Ibn Jubayr asks an old man whether the town has a hospital. The man is annoyed. “All of Homs is a hospital!” he says."
+  - t: 1184-08-01T12:00
+    title: Damascus
+    view: {center: [36.306, 33.511], height: 3600, tilt: 55, heading: 15}
+    body:
+      - "Those are right, he writes, who say: “If Paradise is on earth, it is Damascus without a doubt.” Gardens lie around the city like the ring around the moon."
+      - "Nowhere is a stranger better off. Whoever wants to study finds bread, a room and a teacher. He calls to the young people of his home: come here, the door stands open. If a poor man will not take his bread, a farmer weeps."
+      - "When pilgrims come back from Mecca, women hand them bread, take it back after the first bite and eat it themselves, for the blessing."
+    facts: [[In Damascus, "10 weeks"], [Baths, "about 100"]]
+  - t: 1184-09-14T12:00
+    title: War is one thing, trade another
+    view: {center: [35.85, 33.22], size_km: [300, 220]}
+    body:
+      - "Saladin besieged the castle of Karak all summer. When the whole army of the Franks came to its aid, he slipped past it and fell on Nablus. Now thousands of prisoners are driven into Damascus, Franks and Samaritans."
+      - "On the same day Ibn Jubayr leaves the city with a caravan of Muslim merchants, for the land of the Franks. Their prisoners go in and our caravans go out, he marvels. Nobody stops the merchants on either side. “The people of war are busy with their war. The people live in safety, and the world belongs to whoever wins.”"
+      - "On the way stands a great oak. If Frankish robbers catch somebody beyond it, he is a captive. On this side they let him go. They keep to that."
+    facts: [[Prisoners, "thousands, not counted"]]
+    doubt: "Saladin’s way and the day at Nablus are estimates. He came back to Damascus on Saturday, 15 September."
+  - t: 1184-09-17T12:00
+    title: Farmers under Frankish lords
+    view: {center: [35.25, 33.08], size_km: [80, 58]}
+    body:
+      - "From the castle of Tibnin to Acre the road runs through one village after another. All the people are Muslims, and all the land belongs to the Franks. They give half of the harvest, one dinar and five qirats a head, and a small tax on the fruit of their trees. Otherwise they are left alone. Their houses are their own."
+      - "This hurts him. Farmers under Muslim lords fare worse, and they know it. A Muslim complains of the injustice of his own lord and praises that of the enemy, he writes."
+      - "In the evening the headman of a village has the whole caravan to supper in his house. He is a Muslim, and the Franks have put him in charge."
+    facts: [[For the lord, "half the harvest"], [Tax per head, "1 dinar, 5 qirats"]]
+    doubt: "He passed through in one day and saw what a guest sees. How free the farmers were to leave he does not say."
+  - t: 1184-09-19T12:00
+    title: Chains in Acre
+    view: {center: [35.070, 32.923], size_km: [9, 6.5]}
+    body:
+      - "Acre stinks, he writes, and is full of pigs and crosses. People push through the streets. Ships from everywhere lie in the harbour. In one former mosque Christians and Muslims both pray, each towards his own side."
+      - "Then he sees the captives. Muslim men drag their chains at hard labour like slaves. Women work too, with iron rings on their legs. “Hearts break for them, and pity is of no use to them.”"
+      - "Those from the far West have nobody here to buy them free. So Muslims leave money for them in their wills. Two rich merchants of Damascus, Nasr ibn Qawam and Abu l-Durr Yaqut, spend it and their own on ransoms."
+    facts: [[Ransomed first, "captives from the Maghreb"]]
+    doubt: "He gives no number. The place of the figures is an estimate."
+  - t: 1184-09-26T12:00
+    title: A wedding in Tyre
+    view: {center: [35.1985, 33.272], height: 1800, tilt: 55, heading: 285}
+    body:
+      - "He has come to Tyre to look at a ship, and finds it too small. At the harbour he sees a Frankish bride. Two men lead her. Her silk train drags on the ground, a net of gold covers her hair, and she steps “like a dove”. Muslims stand in the rows and watch with the Christians. He watches too, and asks God to keep him from temptation."
+      - "Old men tell him how the city fell sixty years ago. Some had wanted to kill their families and die fighting. The scholars held them back. Many left. Some came back, because they could not live without their home."
+      - "A man from Bône in Africa travelled in his caravan. He was a captive once and had been bought free. Now he stays in Acre and is baptized."
+    facts: [[Tyre fell, "1124"]]
+  - t: 1184-10-18T09:00
+    title: The ship has gone
+    view: {center: [34.9, 32.95], size_km: [65, 46]}
+    body:
+      - "They have taken passages to Messina on a very large ship. More than two thousand Christian pilgrims are on board, on their way home from Jerusalem. For twelve days everybody waits for the east wind. Ibn Jubayr and his friends sleep on land."
+      - "In the morning the sea is empty. The ship has sailed at dawn, with all that they own. They hire a boat with four oars and row after it. In the evening they catch up."
+    facts: [[On board, "over 2,000 people, he writes"]]
+    doubt: "His number is hard to believe for a ship of that time."
+  - t: 1184-11-01T00:00
+    title: Candles on a sea of glass
+    view: {center: [30.0, 34.9], size_km: [650, 450]}
+    body:
+      - "The wind blew from the wrong side, and a yard broke. Then it dropped altogether. The sea is as smooth as glass, he writes, and the ship seems to hang between two skies."
+      - "It is the night of All Saints. Each Christian on board, small or great, man or woman, holds a burning candle. The priests preach one after the other. The whole ship shines, above and below."
+      - "Two Muslims and two pilgrims have died and gone into the sea. The captain keeps what they own. That is the custom, he hears."
+    facts: [[All Saints, "1 November"]]
+  - t: 1184-12-07T12:00
+    title: A pound of bread for four
+    view: {center: [18.2, 37.7], size_km: [1000, 700]}
+    body:
+      - "People thought the voyage would take ten or fifteen days. It has taken fifty. Storms blew them back to Crete, and once from the sight of Sicily. Four men share a pound of dry bread a day and soften it in a little water."
+      - "Off Calabria many of the Christian pilgrims have had enough and go ashore. They sell what food they have left. The Muslims buy it, at any price."
+      - "On this morning they see Etna before them."
+    facts: [[A day’s food, "1 pound of dry bread for 4"]]
+    doubt: "He names Crete and Calabria. The line between them, and the islands where they sheltered, are estimates."
+  - t: 1184-12-09T00:30
+    title: Shipwreck off Messina
+    view: {center: [15.590, 38.188], size_km: [16, 11.5]}
+    body:
+      - "At midnight, in the strait, sailors scream. The wind is driving the ship on the shore. The captain slashes the sail with his knife, but it is too late. The ship strikes. One of the two rudders breaks. Children and women cry out in the dark. The Muslims make themselves ready to die."
+      - "The one big boat brings the important people ashore and is smashed on the beach. The rest wait. At sunrise they see Messina, half a mile away."
+      - "Small boats come out, and the boatmen want a lot of money. King William himself stands on the shore. He notices some poor Muslims who look down from the ship and cannot pay, and gives a hundred gold coins for them. The next day the sea breaks up the ship."
+    facts: [[King William pays, "100 quarter dinars"], [Distance to town, "under half a mile"]]
+    doubt: "Without the king the ship would have been plundered and the Muslims made slaves, Ibn Jubayr thinks. That was the custom."
+  - t: 1184-12-13T18:00
+    title: The secret of Abd al-Masih
+    view: {center: [15.5565, 38.194], size_km: [8, 5.7]}
+    body:
+      - "King William reads and writes Arabic. His cook is a Muslim, and so are the eunuchs who run his court, though they may not say so. In an earthquake he heard the whole palace call on God and the Prophet. Let each pray to whom he worships, he said."
+      - "One of these men asks the travellers to his house. His name is Abd al-Masih, Servant of Christ. He looks round and sends out everybody whom he does not trust. Then he asks about Mecca. He begs for some small thing from there."
+      - "“You can show your Islam openly”, he says. “We hide our faith and fear for our lives.” They are slaves of the king. Ibn Jubayr gives him what he has."
+    facts: [[In Messina, "9 days"]]
+  - t: 1184-12-25T11:00
+    title: Christmas in Palermo
+    view: {center: [13.362, 38.115], size_km: [8, 5.7]}
+    body:
+      - "On the road to Palermo Christians greet them first and kindly. That is dangerous, he thinks, for simple Muslims might come to like them. In a castle by the sea he hears the call to prayer, for the first time in a long while."
+      - "The Muslims of Palermo have mosques, markets and a judge of their own. But they may not hold the Friday sermon, and nothing they own is safe."
+      - "At Christmas he goes to see a church. The walls are all gold and coloured marble, the sun shines through golden glass, and he needs God’s help against so much beauty. The Christian women wear gold silk, veils and henna. They look like Muslims and speak Arabic well."
+    facts: [[The church, "Santa Maria dell’Ammiraglio, the Martorana"]]
+  - t: 1185-02-20T12:00
+    title: “I wish we could be sold”
+    view: {center: [12.62, 38.0], size_km: [45, 32]}
+    body:
+      - "They wait in Trapani for spring. The king lets no ship leave until his fleet has sailed. Nobody knows where it will go."
+      - "Abu l-Qasim ibn Hammud comes to town, the head of the Muslims of Sicily. Enemies had accused him of letters to the ruler of the Maghreb, and he had to pay over thirty thousand dinars. “I wish that I and my family could be sold”, he says. “Perhaps the sale would free us from what we are in.” He weeps, and they weep with him."
+      - "A father from Trapani offers one of the pilgrims his young daughter as a wife, so that she may live among Muslims. He asks her too. “If you hold me back, you will answer for me”, she says. She has no mother. She leaves two brothers and a little sister."
+    facts: [[Paid by Ibn Hammud, "over 30,000 dinars"]]
+    doubt: "Ibn Jubayr writes that the parents fear above all that an angry child may run to a church and be baptized. Then they lose it for good. Other days in this stay are not told, so the day here is an estimate."
+  - t: 1185-03-25T16:00
+    title: Friends across the rail
+    view: {center: [12.40, 37.97], size_km: [48, 34]}
+    body:
+      - "They sail at last, and a wrong wind sends them to an island after a few hours. Another Genoese ship is lying there, with more than two hundred pilgrims from the West. They come from Alexandria."
+      - "They are the friends whom he last saw in Mecca a year ago. Nobody had heard from the others since. Some come from Granada, and one shared his lodgings. They hang over the side, shout and weep for joy. It is like a second feast."
+    facts: [[Pilgrims on the other ship, "over 200"]]
+  - t: 1185-04-25T16:00
+    title: Home
+    view: {center: [-2.4, 37.6], size_km: [400, 280]}
+    body:
+      - "Two more times the wind turns against them. On 13 April at sunset he sees the mountains of Spain. Five days later they land at Cartagena, and on 25 April he is in his house in Granada."
+      - "He ends with a line from an old poem, about the traveller who throws down his staff and is glad to be home."
+    facts: [[Away, "2 years, 2 months and 22 days"]]
+
+notes:
+  - "Everything here rests on Ibn Jubayr’s own diary, read in Arabic. The words in quotation marks are the atlas’s own English of it. He gives the days of both calendars, so most dates are his."
+  - "He writes as a pious Muslim in a time of war, and curses the Christians’ kings and towns in one line and praises them in the next. The atlas leaves out the curses. What he says of the Beja, the people of Baghdad and the Sicilian Christians is his view."
+  - "The map draws likely ways between the places he names. Where the ship was on the open sea is an estimate, and so are the places of the captives’ figures."
+  - "Of his friend Ahmad ibn Hassan the atlas shows only the way to Mecca. The diary names him there in December 1183 and not again."
+sources:
+  - {title: "Ibn Jubayr, Rihla, in Arabic (OpenITI)", url: "https://github.com/OpenITI/0625AH/tree/master/data/0614IbnJubayr/0614IbnJubayr.Rihla"}
+  - {title: "Ibn Jubayr (Wikipedia)", url: "https://en.wikipedia.org/wiki/Ibn_Jubayr"}
+  - {title: "Raynald of Châtillon (Wikipedia)", url: "https://en.wikipedia.org/wiki/Raynald_of_Châtillon"}
+  - {title: "William II of Sicily (Wikipedia)", url: "https://en.wikipedia.org/wiki/William_II_of_Sicily"}
