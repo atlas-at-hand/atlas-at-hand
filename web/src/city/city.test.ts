@@ -1291,6 +1291,16 @@ describe('shapes', () => {
     expect(gate).toBeLessThan(28);
   });
 
+  it('builds Ravenna’s basilicas, San Vitale, Theoderic’s tomb, galleys and cooling towers as high as their recipes say', () => {
+    for (const [shape, top] of [
+      [{ kind: 'ravennate', width: 31, depth: 66, height: 21, narthex: 7, tower: { x: 18, y: 10, diameter: 7.4, height: 37.5 } }, 37.5],
+      [{ kind: 'ravennate', width: 35, depth: 64, height: 19, five: true }, 19], [{ kind: 'vitale', width: 35, depth: 48, height: 28.7, narthex: 5 }, 28.7],
+      [{ kind: 'vitale', width: 35, depth: 48, height: 28.7, narthex: 5, belfry: 33 }, 33], [{ kind: 'teodorico', diameter: 14, height: 16 }, 16],
+      [{ kind: 'sacello', width: 10.3, depth: 12.8, height: 7.4, arm: 4.9, tower: 10.6 }, 10.6], [{ kind: 'cilindro', diameter: 9, height: 38 }, 38],
+      [{ kind: 'liburna', length: 30, count: 6, spacing: 13 }, 12.6], [{ kind: 'refrigerante', diameter: 44, height: 55 }, 55],
+    ] as const) expect(Math.abs(highest(shape as Parameters<typeof highest>[0]) - top), shape.kind).toBeLessThan(3);
+  });
+
   it('builds Barcelona’s churches, Gaudí’s houses, the towers of 1992 and the hotel as high as their recipes say', () => {
     const church = { kind: 'catalana', width: 40, depth: 93, height: 28, aisles: 0.84, bays: 8 } as const;
     for (const [shape, top] of [

@@ -2,7 +2,7 @@ id: ghaznavid-karakhanid-war
 name: Ghaznavid–Karakhanid war
 start: "1006"
 end: "1008-01-05"
-tier: C
+tier: B
 summary: The war over Khorasan between Mahmud of Ghazni and the Kara-Khanid ruler Nasr, the Ilig Khan, who had divided the lands of the Samanids between them along the Oxus in 999. In 1006, while Mahmud was campaigning at Multan in India, the Ilig Khan sent two armies across the river; Chaghartigin took Balkh and Subashitigin took Herat. Mahmud hurried back and drove them out within months. In 1008 the Ilig Khan returned with his kinsman Yusuf Qadir Khan and a large army, but on 5 January 1008, on the plain of Katar about 20 km from Balkh, Mahmud’s army and its war elephants routed them, and many Kara-Khanid soldiers drowned in the Oxus as they fled. The frontier stayed on the Oxus, and relations improved under the Ilig Khan’s successors.
 countries: [af, uz, tm]
 sides:
@@ -31,3 +31,120 @@ sources:
     url: https://www.iranicaonline.org/articles/mahmud-b-sebuktegin/
   - title: Qarakhanid (Encyclopaedia Iranica)
     url: https://www.iranicaonline.org/articles/qarakhanid/
+  - title: "W. Barthold, Turkestan down to the Mongol Invasion, 2nd ed. (London, 1928)"
+    url: https://archive.org/details/Barthold1928Turkestan
+  - title: "Muhammad Nazim, The Life and Times of Sultan Mahmud of Ghazna (Cambridge, 1931)"
+    url: https://archive.org/details/dli.csl.5267
+steps:
+  - title: Khorasan overrun and won back
+    date: "1006"
+    when: "1006"
+    borders: "1006-09"
+    countries: [af, ir, tm, uz]
+    commanders: [mahmud-of-ghazni]
+    body:
+      - Early in 1006 Mahmud was at Multan, far to the south on the Indus plain. The Ilig Khan, whose daughter he had married, sent two armies over the Amu Darya. Chaghartigin took Balkh. Its people fought back, and he let his men plunder the city for it. Subashitigin took Herat and sent officers on to Nishapur, where the notables went over to him.
+      - Mahmud rode back by Ghazni and over the Hindu Kush, and Chaghartigin fled across the river before he came. Subashitigin was cut off from the crossings. Mahmud’s general Arslan Jadhib, with 10,000 men, hunted him from Merv to Sarakhs and on to Jurjan by the Caspian Sea and back. He escaped over the desert with a few men. His brother and 700 others were caught. By the autumn Khorasan was Mahmud’s again.
+    facts:
+      - [Balkh and Herat taken, "early 1006, by the Kara-Khanids"]
+      - [Arslan Jadhib’s force, "10,000"]
+      - [Khorasan cleared, autumn 1006]
+    markers:
+      - kind: taken
+        side: kar
+        name: Balkh
+        date: early 1006
+        text: Chaghartigin takes the city against the resistance of its people and has it plundered.
+        lonlat: [66.9, 36.76]
+      - kind: taken
+        side: kar
+        name: Herat
+        date: early 1006
+        text: Subashitigin makes the city his base in Khorasan.
+        lonlat: [62.2, 34.35]
+        lp: l
+      - kind: taken
+        side: kar
+        name: Nishapur
+        date: "1006"
+        text: The notables of the town side with the Kara-Khanids.
+        lonlat: [58.8, 36.21]
+        lp: l
+      - kind: event
+        side: gha
+        name: Ghazni
+        date: "1006"
+        text: Mahmud arrives from Multan, gathers his army and marches over the mountains to Balkh.
+        lonlat: [68.42, 33.55]
+    arrows:
+      - side: kar
+        label: Chaghartigin
+        phase: 1
+        via: [[66.9, 39.55], [67.0, 38.3], [67.2, 37.35], [66.95, 36.85]]
+      - side: kar
+        label: Subashitigin
+        phase: 1
+        via: [[64.3, 39.6], [63.0, 38.3], [62.4, 36.4], [62.2, 34.5]]
+      - side: gha
+        label: Mahmud
+        phase: 2
+        via: [[71.4, 30.3], [70.0, 31.8], [68.5, 33.4], [68.9, 35.0], [68.2, 36.2], [67.0, 36.7]]
+      - side: gha
+        label: Arslan Jadhib
+        phase: 3
+        via: [[62.3, 34.6], [62.2, 37.4], [61.15, 36.6], [58.0, 37.3], [55.4, 37.25]]
+    areas:
+      - style: occupied
+        side: kar
+        label: Held by the Kara-Khanids for part of 1006 (approximate)
+        atoms: [AF-BAL, AF-HER, AF-BDG, IR-30]
+  - title: The battle near Balkh
+    date: "1007 – 5 January 1008"
+    when: "1008-01-05"
+    borders: "1008-01-05"
+    countries: [af, uz]
+    commanders: [mahmud-of-ghazni]
+    body:
+      - The Ilig Khan asked his kinsman Yusuf Qadir Khan for help and came himself. The chroniclers count 40,000 or 50,000 men. They crossed the Amu Darya in the cold season and met Mahmud on the plain of Katar, about 20 km from Balkh. He had Turkish, Indian, Afghan and Oghuz soldiers, and a line of war elephants in armour. The chroniclers say there were 500 of these.
+      - On 5 January the Ilig Khan charged Mahmud’s centre with 500 horsemen and almost broke it. The story goes that Mahmud climbed a small hill, prayed, and then led the charge himself. The elephants pulled riders from their horses and trampled them. The army fled to the river, and many drowned in it. Mahmud went after them in the winter cold, until news of a revolt in India called him back.
+    facts:
+      - [Battle on the plain of Katar, 5 January 1008]
+      - [Kara-Khanid army, "40,000 or 50,000, by the chroniclers"]
+      - [Mahmud’s elephants, "500, by the chroniclers"]
+    markers:
+      - kind: battle
+        side: gha
+        name: Plain of Katar
+        date: 5 January 1008
+        text: Mahmud and his elephants break the army of the Ilig Khan. The site is approximate; some sources name the bridge of Charkhiyan.
+        lonlat: [66.78, 36.88]
+        lp: l
+      - kind: event
+        side: gha
+        name: The Amu Darya
+        date: January 1008
+        text: Many of the fleeing soldiers drown in the river.
+        lonlat: [67.0, 37.36]
+    arrows:
+      - side: kar
+        label: Ilig Khan and Qadir Khan
+        phase: 1
+        via: [[67.0, 39.5], [66.6, 38.4], [66.5, 37.5], [66.72, 36.98]]
+      - side: gha
+        label: Mahmud
+        phase: 1
+        via: [[68.42, 33.6], [68.9, 35.0], [68.2, 36.2], [66.95, 36.72], [66.82, 36.84]]
+      - side: kar
+        label: Flight
+        phase: 2
+        via: [[66.85, 36.97], [67.0, 37.3], [67.1, 38.2]]
+outcome:
+  title: The river stays the border
+  body:
+    - "Mahmud had won, and the Kara-Khanids did not come over the river again while he lived. He took no land beyond it either. The Ilig Khan died in 1012 or 1013, at odds with his own brother Tughan Khan of Kashgar, who had kept out of the war and sent envoys to Mahmud."
+    - "The people who paid were those of Balkh, plundered for having fought, and those of Khorasan, through which armies had passed for a year. Barthold sets the notables of Nishapur, who had welcomed the invaders, beside those of Transoxiana, who had done the same in 999. Seventeen years later Mahmud and Qadir Khan, the enemy of 1008, met as friends near Samarkand."
+  facts:
+    - [Result, "Ghaznavid victory; the border stays on the Amu Darya"]
+    - [Land, "None changed hands"]
+    - [Losses, "Not known; many Kara-Khanid soldiers drowned"]
+    - [Treaty, "None recorded"]

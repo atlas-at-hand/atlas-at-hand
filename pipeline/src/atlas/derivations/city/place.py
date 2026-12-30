@@ -618,6 +618,11 @@ VIJAYANAGARA = City("vijayanagara", 15.3100, 76.4400, first=-1499, low=300.0, ba
 # the river in Lake Ilmen on the rest. The river runs about 18 m up and the hills around reach no more than 40 m.
 NOVGOROD = City("novgorod", 58.5140, 31.2800, first=750, low=-10.0, base=20.0)
 
+# On the old town, so that it and Theoderic's mausoleum lie on the finer ground, and Classe with its port and pinewood in the south, the ship
+# canal, Marina di Ravenna and the sea in the east, the pinewood of San Vitale and the lagoons of the north-east on the rest. The ground lies
+# a metre or two above the sea, and in the drained lagoons below it.
+RAVENNA = City("ravenna", 44.4170, 12.2100, first=-479)
+
 # By the Plaça de Catalunya, so that the old town, the Eixample, Montjuïc and the port lie on the finer ground, and the ridge of
 # Collserola, the airport in the delta of the Llobregat, Sant Cugat and Badalona on the rest. A third of the square is the sea.
 BARCELONA = City("barcelona", 41.3850, 2.1700, first=-299)
