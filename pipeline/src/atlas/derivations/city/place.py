@@ -597,7 +597,7 @@ CARAL = City("caral", -10.8930, -77.5200, first=-3099, base=350.0, step=0.03, fi
 # finer ground in the middle, and Italica 8 km to the north-west, the Copper Age town of Valencina and El Carambolo on the edge of the
 # Aljarafe, the old bends of the Guadalquivir, the airport and Dos Hermanas on the rest. The plain lies 3 to 15 m above the sea and the
 # plateau of the Aljarafe rises to some 150 m. Its story begins with Valencina.
-SEVILLE = City("seville", 37.3860, -5.9920, first=-2999)
+SEVILLE = City("seville", 37.3860, -5.9920, first=-2699)
 
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.

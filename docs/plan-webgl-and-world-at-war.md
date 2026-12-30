@@ -1599,8 +1599,8 @@ Spal, Roman Hispalis, Islamic Ishbiliya and the harbour of the Indies on the Gua
 - **What is estimated:** the river before the 18th century, to about 200 metres and its years to a century; the wall, forum, stores and church of Hispalis; the plans of the Al-Mubarak palace, the Buhaira and the House of Trade; the line of the wall between its remains and gates; how full each quarter was in each age, the villages and farms, the gardens, orchards and olive groves; the ships; the years of today's houses, since the Spanish cadastre's services gave no answers; and every house before the 20th century.
 - **Known flaws:** the ground is today's in every year, so the beds dug since 1926 are low ground before they hold water. The brooks Tagarete and Tamarguillo are lines on the ground, too narrow for the map's water. The dam of 1951 is drawn as a plug of land at Chapina.
 - **Shared code:** the five kinds of landmark stand at the end of their lists. Córdoba's code that joins IGN's squares now also gives them to Seville (`stitched`), and Córdoba and Granada read the same heights as before.
-- **Speed** @SPEED@
-- **Size:** @SIZE@
+- **Speed** on a Linux computer with a graphics card while the map turns over the old town, with other work running: 59 to 60 frames a second at a phone's size, with 2.4 ms a frame and 4.0 million triangles in 1400, 5.4 ms and 4.6 million in 1700, and 5.6 ms and 4.4 million today, and 57 to 60 on a large sharp screen (5.1 to 8.4 ms, 5.1 to 5.8 million). It has not been measured on an M1 or a real phone.
+- **Size:** 14 MB on disk for all dates. Deriving takes 4 and a half minutes beside other work.
 
 ## Not decided here
 
