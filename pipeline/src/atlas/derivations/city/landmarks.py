@@ -120,7 +120,8 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "ravennate", "vitale", "teodorico", "sacello", "cilindro", "liburna", "refrigerante",
          "pearl", "jinmao", "aperture", "helix", "dougong",
          "giralda", "torreoro", "hispalense", "hemiciclo", "setas",
-         "canton", "zhongshan"}
+         "canton", "zhongshan",
+         "fleet", "ladies", "transamerica", "sutro", "saddles"}
 LOOKS = {"whole", "ruin", "early", "grass", "garden", "castle", "floor", "vaults"}
 # These have a level floor, so the ground under them is made level.
 LEVEL = {"amphitheatre", "stadium", "theatre", "circus", "court", "baths", "hall", "colonnade", "mosque", "sophia", "forum", "basin",
@@ -539,6 +540,12 @@ def footprint(shape: dict, look: str, x: float, y: float, turn: float, outline: 
     if kind == "flyover":
         # The road runs on posts over streets and quays, and takes a narrow strip from the houses.
         return shapely.LineString([(x + px, y + py) for px, py in shape["path"]]).buffer(shape["width"] / 2, cap_style="flat")
+    if kind == "fleet":
+        # The ships lie on the water and take no land, but a footprint needs one place.
+        return shapely.Point(x, y).buffer(2)
+    if kind in ("transamerica", "sutro", "saddles"):
+        side = shape["side"] * (1.25 if kind == "saddles" else 1)
+        return place.rectangle(x, y, side, side, turn)
     if kind == "bigo":
         return shapely.Point(x, y).buffer(shape["reach"] * 0.3)
     if kind == "pearl":
@@ -933,6 +940,8 @@ def top(shape: dict) -> float:
         highs.append(4)
     if shape["kind"] in ("stadium", "tent"):
         highs += [shape.get("arch", 0), shape["height"] * 1.9 if shape.get("masts") else 0]
+    if shape["kind"] == "fleet":
+        highs.append(shape["depth"])
     return float(max(highs))
 
 
@@ -988,7 +997,7 @@ def placed(shape: dict, x: float, y: float, outline: BaseGeometry | None = None,
         if any(abs(p["at"][0] - city.lat) < 0.5 and abs(p["at"][1] - city.lon) < 0.5 for key in ("towers", "domes", "minarets") for p in shape.get(key, []) if "at" in p):
             raise ValueError(f"{of}: write the parts of an outline in metres east and north of its place, not as [latitude, longitude]")
     out = _placed(shape, x, y, outline)
-    if (far := reach(out)) > (near * 5 if shape["kind"] == "flyover" else near):
+    if (far := reach(out)) > (near * 5 if shape["kind"] in ("flyover", "fleet") else near):
         raise ValueError(f"{of}: a part of its {shape['kind']} lies {far:,.0f} m from its place; write each as [latitude, longitude]")
     return out
 
@@ -998,7 +1007,7 @@ def reach(shape: dict) -> float:
     kind = shape["kind"]
     if kind in ("fort", "turrets"):
         points = [t[:2] for t in shape["towers"]]
-    elif kind in ("bazaar", "teak", "flyover"):
+    elif kind in ("bazaar", "teak", "flyover", "fleet"):
         points = shape["path"]
     elif kind == "facade":
         points = [p["at"] for key in ("spires", "domes") for p in shape.get(key, [])] + ([shape["portico"]["at"]] if "portico" in shape else [])
@@ -1031,7 +1040,7 @@ def _placed(shape: dict, x: float, y: float, outline: BaseGeometry | None) -> di
         sx, sy = place.spot(stair["at"]) if stair else (x, y)
         return {**shape, "trace": ring(shape["trace"]), "steps": [{**s, "trace": ring(s["trace"])} for s in shape.get("steps", [])],
                 **({"stair": {**stair, "at": [round(float(sx - x), 1), round(float(sy - y), 1)]}} if stair else {})}
-    if shape["kind"] in ("bazaar", "teak", "crag", "sphinxes", "flyover"):
+    if shape["kind"] in ("bazaar", "teak", "crag", "sphinxes", "flyover", "fleet"):
         return {**shape, "path": [[round(px - x, 1), round(py - y, 1)] for px, py in (place.spot(p) for p in shape["path"])]}
     if shape["kind"] == "facade":
         def moved(part: dict) -> dict:
@@ -1159,8 +1168,9 @@ def landmarks(entries: list[dict], features: list[Feature], ground) -> tuple[lis
     return out, land, [(shape, z) for _, shape, z in sorted(floors, key=lambda f: -f[0])]
 
 
-def cleared(buildings: list[Building], land: list[tuple[BaseGeometry, int, int]], share: float = 0.22) -> list[Building]:
-    """Houses end where a landmark takes their ground, and start again only once it is gone."""
+def cleared(buildings: list[Building], land: list[tuple[BaseGeometry, int, int]], share: float = 0.22, shortest: int = 4) -> list[Building]:
+    """Houses end where a landmark takes their ground, and start again only once it is gone. Those that would then stand
+    for less than the `shortest` years are left out."""
     tree = shapely.STRtree([shape for shape, _, _ in land])
     shapes = [b.shape for b in buildings]
     pairs = tree.query(shapes, predicate="intersects")
@@ -1179,12 +1189,12 @@ def cleared(buildings: list[Building], land: list[tuple[BaseGeometry, int, int]]
                 building.end = min(building.end, start)
             elif building.start < end:
                 building.start = end
-        if building.end - building.start >= 4:
+        if building.end - building.start >= shortest:
             out.append(building)
     return out
 
 
-def replaced(old: list[Building], new: list[Building]) -> list[Building]:
+def replaced(old: list[Building], new: list[Building], shortest: int = 4) -> list[Building]:
     """Houses of an earlier city end when the first later one needs their ground."""
     tree = shapely.STRtree([b.shape for b in new])
     starts = np.array([b.start for b in new])
@@ -1194,7 +1204,7 @@ def replaced(old: list[Building], new: list[Building]) -> list[Building]:
     out = []
     for b, end in zip(old, ends.tolist(), strict=True):
         b.end = min(b.end, end)
-        if b.end - b.start >= 4:
+        if b.end - b.start >= shortest:
             out.append(b)
     return out
 

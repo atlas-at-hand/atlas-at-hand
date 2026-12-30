@@ -83,7 +83,7 @@ export type Shape =
   | { kind: 'pyramid'; side: number; height: number; glass?: boolean }
   | { kind: 'tower'; side: number; height: number; steps?: number; stone?: boolean }
   | { kind: 'block'; width: number; depth: number; height: number; style: 'brick' | 'plaster' | 'marble' | 'columns' | 'arches' | 'glass' | 'flats' | 'concrete'; roof?: 'hip' | 'slate' }
-  | { kind: 'rotunda'; diameter: number; height: number; dome?: number; aisle?: number; surface?: 'brick' | 'concrete'; roof?: 'lead' }
+  | { kind: 'rotunda'; diameter: number; height: number; dome?: number; aisle?: number; surface?: 'brick' | 'concrete' | 'glass'; roof?: 'lead' }
   | { kind: 'colonnade'; length: number; width: number; height: number; deep: number }
   | { kind: 'monument'; width: number; depth: number; height: number }
   | { kind: 'basilica'; width: number; depth: number; height: number; dome?: number }
@@ -1373,6 +1373,18 @@ export type Shape =
   | { kind: 'gantries'; count: number; spacing: number; height: number }
   /** The stadium of 1989: straight red stands and a square tower at each corner up to `tower`. */
   | { kind: 'ferraris'; width: number; depth: number; height: number; tower: number }
+  /**
+   * Sailing ships at anchor or laid up, about `depth` metres long, one at each point of the path, which is in metres east and north of the
+   * place. They head `heading` degrees from north, each up to `spread` more or less. `bare` ships have lost their upper masts.
+   */
+  | { kind: 'fleet'; path: [x: number, y: number][]; depth: number; heading?: number; spread?: number; bare?: boolean }
+  /** A row of `count` painted houses of wood with bays, porches and steep gables, each `step` metres higher than the one before it. */
+  | { kind: 'ladies'; count: number; width: number; depth: number; height: number; step?: number }
+  /** The Transamerica Pyramid, `side` metres wide at its foot. The Sutro Tower, its three legs `side` metres apart. */
+  | { kind: 'transamerica'; side: number; height: number }
+  | { kind: 'sutro'; side: number; height: number }
+  /** The Cathedral of Saint Mary: curved walls of concrete from a square on a low hall up to a cross. */
+  | { kind: 'saddles'; side: number; base: number; height: number }
   /**
    * Aksum (aksum.ts): a stela, carved as a house of so many `storeys` or plain, one `fallen` and broken (`depth` is its length on the ground and
    * `height` how thick it is), a field of `count` rough ones, a mansion around a pavilion `side` metres square, the church of five aisles on

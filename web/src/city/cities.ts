@@ -640,6 +640,11 @@ export const CITIES = [
     home: { lat: 37.3865, lon: -5.9955, height: 1_900, tilt: 60, heading: 350 },
   },
   {
+    // From over the bay by the Ferry Building, up Market Street to Twin Peaks, with the towers and Telegraph Hill on the right.
+    id: 'san_francisco', lat: 37.79, lon: -122.42, reach: 13_000,
+    home: { lat: 37.7945, lon: -122.3975, height: 3_600, tilt: 58, heading: 262 },
+  },
+  {
     // From Wukro Maray in the west to the airport in the east, with Beta Giyorgis, the stelae, the quarries of Gobedra and the plain in the south.
     id: 'aksum', lat: 14.13, lon: 38.72, reach: 13_000,
     home: { lat: 14.1312, lon: 38.7190, height: 900, tilt: 62, heading: 15 },

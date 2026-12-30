@@ -1326,6 +1326,16 @@ describe('shapes', () => {
     ] as const) expect(Math.abs(highest(shape as Parameters<typeof highest>[0]) - top), shape.kind).toBeLessThan(3);
   });
 
+  it('builds San Francisco’s ships, houses, towers and cathedral as high as their recipes say', () => {
+    for (const [shape, top] of [
+      [{ kind: 'transamerica', side: 53, height: 260 }, 260], [{ kind: 'sutro', side: 45, height: 298 }, 298], [{ kind: 'saddles', side: 60, base: 12, height: 58 }, 62],
+      [{ kind: 'ladies', count: 7, width: 7.6, depth: 18, height: 13 }, 13], [{ kind: 'ladies', count: 7, width: 7.6, depth: 18, height: 13, step: -1 }, 16],
+    ] as const) expect(Math.abs(highest(shape as Parameters<typeof highest>[0]) - top), shape.kind).toBeLessThan(5);
+    const fleet: Parameters<typeof highest>[0] = { kind: 'fleet', path: [[0, 0], [60, 20], [130, -10]], depth: 36, heading: 40, spread: 20 };
+    expect(highest(fleet)).toBeGreaterThan(20);
+    expect(highest(fleet)).toBeLessThan(45);
+  });
+
   it('builds the pyramids, the Sphinx and the mosques of Cairo as high as they are', () => {
     const top = (shape: Parameters<typeof addLandmark>[1]['shape'], look: 'whole' | 'ruin' = 'whole') => {
       const out = new Solids();

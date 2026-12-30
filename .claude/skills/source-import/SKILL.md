@@ -846,6 +846,24 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 - The map service has the outlines but no dates. The web interface filters on one term of its list of dates at a time, 50 buildings to a page, and a wider term also returns the buildings of the narrower ones below it.
 - A date can be that of a front, of a core behind it or of a rebuilding. Many outlines are whole blocks or streets, which say nothing of one house.
 
+### openstreetmap-northern-california-2026
+
+- Geofabrik cuts California in two, and "NorCal" (`us/california/norcal`) holds the whole bay. San Francisco's buildings there are the city's own outlines without their years, so the houses come from DataSF.
+
+### datasf-buildings-2026
+
+- DataSF moved from `data.sfgov.org` to `data.sf.gov`, and the old address redirects. The outlines are asked for as CSV, a page at a time, ordered by their id.
+- The outlines are of 2010 and carry the number of their lot (`mblr`). The assessor's roll counts flats by lots of their own, which the dataset of parcels maps to the lot on the map (`mapblklot`).
+- The roll has the year 1900 for any old house, because the papers burned in 1906. It has no year for land that pays no tax. It also has values and addresses, so ask only for the lot and the year.
+
+### noaa-shorelines-san-francisco
+
+- As for Miami. The vectors of all sheets of a project come with each of its sheets, so one sheet of each project is enough. The surveys of 1852 draw the marshes as water and those of 1853 and 1857 as land with creeks.
+
+### usgs-3dep-13-san-francisco-2026
+
+- One tile, `n38w123`.
+
 ### usgs-louisiana-land-2018
 
 - Each year is an item of its own in ScienceBase with one GeoTIFF of 1 (land), 2 (water) and 0 (outside the survey) in UTM zone 15 north. The surveys do not cover the same ground, and those of 1932 and 1956 leave out much land north of the marshes, so `shore_maps_louisiana.py` takes today's water there.

@@ -67,6 +67,7 @@ import { kofun } from './nara';
 import { cheomseong, mound, seoktap } from './gyeongju';
 import { ballcourt, baroque, TEZONTLE, teocalli } from './mexico';
 import { deco } from './miami';
+import { fleet, ladies, saddles, sutro, transamerica } from './sanfrancisco';
 import { ta, tai } from './xian';
 import { umayyad } from './damascus';
 import { campanario, mezquita, noria } from './cordoba';
@@ -129,7 +130,7 @@ const WALLS: Record<string, Surface> = {
 const TRODDEN: Surface = { material: MATERIAL.plain, colour: [176, 158, 128] };
 
 /** Kinds whose towers, path or trace are in metres east and north of the place (placed() in landmarks.py), whatever its turn. */
-const UNTURNED = new Set<Shape['kind']>(['conca', 'fort', 'bazaar', 'bastions', 'ark', 'arg', 'manar', 'turrets', 'teak', 'takht', 'crag', 'sphinxes', 'flyover']);
+const UNTURNED = new Set<Shape['kind']>(['conca', 'fort', 'bazaar', 'bastions', 'ark', 'arg', 'manar', 'turrets', 'teak', 'takht', 'crag', 'sphinxes', 'flyover', 'fleet']);
 
 /** Add everything a landmark was, each phase with its years. */
 export function addLandmark(out: Solids, landmark: Pick<Landmark, 'at' | 'turn' | 'shape' | 'phases' | 'outline'>): void {
@@ -369,6 +370,11 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'flyover': return flyover(out, shape);
     case 'gantries': return gantries(out, shape);
     case 'ferraris': return ferraris(out, shape);
+    case 'fleet': return fleet(out, shape);
+    case 'ladies': return ladies(out, shape);
+    case 'transamerica': return transamerica(out, shape);
+    case 'sutro': return sutro(out, shape);
+    case 'saddles': return saddles(out, shape);
     case 'aramane': return aramane(out, shape, look, seedOf(landmark));
     case 'dibba': return dibba(out, shape, look, seedOf(landmark));
     case 'gajashala': return gajashala(out, shape, look);
@@ -1126,11 +1132,11 @@ function block(out: Solids, { width, depth, height, style, roof }: Of<'block'>):
 
 function rotunda(out: Solids, { diameter, height, dome: rise, surface, aisle, roof }: Of<'rotunda'>, look: Look): void {
   const r = diameter / 2;
-  const wall = patterned(surface === 'concrete' ? S.concrete : S.brick, surface === 'concrete' ? MATERIAL.flats : MATERIAL.windows, r * 0.45, height * 0.5);
+  const wall = surface === 'glass' ? patterned(S.glass, MATERIAL.glass, 3, 4) : patterned(surface === 'concrete' ? S.concrete : S.brick, surface === 'concrete' ? MATERIAL.flats : MATERIAL.windows, r * 0.45, height * 0.5);
   if (look === 'ruin') return ragged(out, circle(0, 0, r, 10), 0, height, S.brick, 1.8, diameter);
-  if (aisle) out.round(0, 0, -2, height * 0.45, r + aisle, r + aisle, wall, 32).round(0, 0, height * 0.45, height * 0.62, r + aisle + 0.6, r, S.tiles, 32);
+  if (aisle) out.round(0, 0, -2, height * 0.45, r + aisle, r + aisle, wall, 32).round(0, 0, height * 0.45, height * 0.62, r + aisle + 0.6, r, surface === 'glass' ? wall : S.tiles, 32);
   out.round(0, 0, -2, height, r, r, wall, 32);
-  const cover = roof === 'lead' ? S.lead : surface === 'concrete' ? S.concrete : S.tiles;
+  const cover = surface === 'glass' ? { ...S.glass, colour: [150, 178, 168] as const } : roof === 'lead' ? S.lead : surface === 'concrete' ? S.concrete : S.tiles;
   if (rise) out.dome(0, 0, height, r * 1.02, rise, cover, { sides: 32 });
   else out.round(0, 0, height, height + r * 0.35, r * 1.04, 0.2, cover, 32);
 }
