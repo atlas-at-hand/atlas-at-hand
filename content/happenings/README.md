@@ -14,6 +14,8 @@ city: rome                       # optional: a city of the atlas
 war: caesars-civil-war           # optional: a war of World at War, with the number of its step, from 1
 step: 3
 clock: true                      # false for a voyage, which tells days and no hours
+days: false                      # optional, with clock: false: only the years are known, roughly. The map then writes "c. 1003" for every date
+hypothetical: true               # optional: no source tells the ways between the places. The map then draws them dashed and says so
 streets: true                    # optional, in a city: its people keep to the streets of their year, see below
 passages:                        # with it: yards and alleys that the 3D city lacks, as lines
   - [[12.4760, 41.8950], [12.4762, 41.8953]]
@@ -70,6 +72,7 @@ sources:
 - **Give two points to whoever waits:** one when they come and one when they go. With one alone they creep towards the next place all the while.
 - **Say who is `indoors: true`,** on the point from which they are inside a house. The map then draws no figures on its roof, and writes "(indoors)" behind the name. It ends when they move, or with the next point.
 - **A voyage, or an event that goes farther than 50 km, shows its whole way:** a line behind the ship or coach and dots ahead. So give a point at each cape, strait and bend.
+- **Where only the places are known,** write `hypothetical: true`, and `route: told` on the point where a stretch begins whose way a source does tell. Where only the years are known, write `days: false`: `t` still needs a day, but nobody sees it.
 - **The view shows the people of its moment** until the next one begins, also where they walk to. Begin a moment when its action starts, not when it is over.
 - **A fire** is a unit of the type `fire`: one for each quarter that burns, whose `frontage_m` and `depth_m` grow, and `state: destroyed` once it is burnt out. A chain or a bridge across the water is one of the type `floats`, as wide as the water. List them before the people, so that a click finds the people first.
 - **Look at every moment** in the app. A crowd must stand in the square, and not on the roof beside it. `facing` turns it.
