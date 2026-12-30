@@ -102,6 +102,8 @@ TYPES: dict[str, tuple[str, float, float]] = {
     "landing-craft": ("ship", 9, 50), "aircraft": ("air", 30, 30),
     # No people: a quarter on fire, whose ground lies burnt once it is `destroyed`, and a chain or a bridge on floats.
     "fire": ("fire", 100, 100), "floats": ("floats", 400, 4),
+    # A wave of the sea: as wide as its crest, and as deep as the middle of the crest runs ahead of its ends.
+    "wave": ("wave", 5000, 1000),
 }
 State = Literal["formed", "moving", "engaged", "routed", "disabled", "destroyed", "captured", "gone"]
 Metres = Annotated[float, Field(gt=0, le=200_000)]
