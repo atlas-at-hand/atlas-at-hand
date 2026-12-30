@@ -5,7 +5,8 @@ import type { GlobeMap } from '../gl/map';
 import { metresPerPixel, pixelRatio, type Place, projector, type View } from '../gl/view';
 import { t } from '../i18n';
 import { INKS } from '../wars/looks';
-import { goesFar, type Person, personAt, pointAt, type Standing, turnsOf, type Unit, unitAt, wayOf } from './happenings';
+import { drawFire, drawFloats } from './fireAndFloats';
+import { goesFar, guesses, lies, type Person, personAt, pointAt, type Standing, turnsOf, type Unit, unitAt, wayOf } from './happenings';
 import type { Player } from './player';
 
 type Spot = { x: number; y: number };
@@ -32,7 +33,7 @@ interface PlacedPerson {
 }
 
 /** The least size of a block in pixels, across and along. */
-const LEAST = { land: [16, 9], crowd: [12, 12], ship: [6, 18], air: [14, 14] } as const;
+const LEAST = { land: [16, 9], crowd: [12, 12], ship: [6, 18], air: [14, 14], fire: [12, 12], floats: [20, 4] } as const;
 const FIGURES = { most: 70, metres: 1.75, least: 9 };
 /** A person's own figure is a little larger, to stand out in a crowd. */
 const PERSON = 1.4;
@@ -162,10 +163,10 @@ export class ActorLayer {
     // Close up between houses, a way through the whole country would hide the one just walked.
     const near = happening.streets === true && metresPerPixel(view) < NEAR;
     const far = new Set(near ? [] : happening.kind === 'voyage' ? happening.units : happening.kind === 'event' ? happening.units.filter(({ track }) => goesFar(track)) : []);
-    for (const block of this.blocks) if (!far.has(block.unit)) this.trail(block, spotOf);
+    for (const block of this.blocks) if (!far.has(block.unit) && !lies(block.unit)) this.trail(block, spotOf);
     this.voyage(far, spotOf, metresPerPixel(view));
-    // Those further back first.
-    for (const block of [...this.blocks].sort((a, b) => a.spot.y - b.spot.y)) this.unit(block, metresPerPixel(view));
+    // What lies on the ground first, and then those further back.
+    for (const block of [...this.blocks].sort((a, b) => Number(lies(b.unit)) - Number(lies(a.unit)) || a.spot.y - b.spot.y)) this.unit(block, metresPerPixel(view));
     this.placePeople(spotOf, inside, { width, height });
     this.steps(spotOf);
     // All pins lie over all figures, and whoever the story names first on top.
@@ -192,7 +193,7 @@ export class ActorLayer {
     return { unit, standing, spot, right: towards(standing.facing + 90), ahead: towards(standing.facing), half, ink: this.ink(standing.side) };
   }
 
-  /** The whole way of each ship or coach: a line behind it, and dots ahead. */
+  /** The whole way of each ship or coach: a line behind it, and dots ahead. Hypothetical voyages may be many: one still to come is not shown, and one that is over is pale. */
   private voyage(units: Iterable<Unit>, spotOf: (at: readonly [number, number]) => Spot | null, perPixel: number): void {
     const { context } = this;
     const { minute } = this.player;
@@ -200,17 +201,20 @@ export class ActorLayer {
       if (!this.ways.has(unit.id)) this.ways.set(unit.id, wayOf(unit.track));
       const way = this.ways.get(unit.id)!;
       const now = unitAt(unit, minute);
+      const pale = this.player.happening.hypothetical === true && now === null;
+      if (pale && way[0]!.m > minute) continue;
       const here = now ? [spotOf(now.at)] : [];
-      const gone = way.filter(({ m }) => m <= minute);
-      const ahead = way.filter(({ m }) => m > minute).map(({ at }) => spotOf(at));
+      const behind = way.filter(({ m }) => m <= minute);
+      const ahead = way.filter(({ m }) => m > minute).flatMap(({ at, gone }) => (gone ? [spotOf(at), null] : [spotOf(at)]));
       // Stretches that somebody told of, and dashed ones that nobody did.
       const passed: { spots: (Spot | null)[]; dash: number[] }[] = [];
-      gone.forEach(({ at, sure }) => {
-        const dash = this.player.happening.streets === true && !sure ? DASHES : SOLID;
+      behind.forEach(({ at, sure, gone }) => {
+        const dash = guesses(this.player.happening) && !sure ? DASHES : SOLID;
         const spot = spotOf(at);
         const last = passed.at(-1);
         last?.spots.push(spot);
         if (last?.dash !== dash) passed.push({ spots: [spot], dash });
+        if (gone) passed.at(-1)!.spots.push(null);
       });
       passed.at(-1)?.spots.push(...here);
       const [ink, edge] = [this.ink(now?.side ?? unit.side), '#fff'];
@@ -220,11 +224,11 @@ export class ActorLayer {
         ...passed.map(({ spots, dash }) => [spots, edge, 0.75, 4.6, dash] as const), ...passed.map(({ spots, dash }) => [spots, ink, 1, 2.4, dash] as const),
       ]) {
         context.strokeStyle = colour;
-        context.globalAlpha = alpha;
+        context.globalAlpha = pale ? alpha * 0.4 : alpha;
         context.lineWidth = wide;
         context.setLineDash([...dash]);
         context.beginPath();
-        // The line begins again behind the globe's edge, and on the other side of the flat map.
+        // The line begins again behind the globe's edge, on the other side of the flat map, and where a unit comes back after it was gone.
         let last: Spot | null = null;
         for (const spot of spots) {
           if (spot && last && Math.abs(spot.x - last.x) * perPixel < 1e7) context.lineTo(spot.x, spot.y);
@@ -270,7 +274,7 @@ export class ActorLayer {
       return place ? spotOf(place) : null;
     });
     // A route that nobody told of is dashed.
-    const guessed = [from, ...turnsOf(track).filter((m) => m > from && m < minute)].map((m) => this.player.happening.streets === true && track[pointAt(track, m)]?.sure !== true);
+    const guessed = [from, ...turnsOf(track).filter((m) => m > from && m < minute)].map((m) => guesses(this.player.happening) && track[pointAt(track, m)]?.sure !== true);
     // Between houses a line needs a light edge to be seen.
     for (const [colour, more, strong] of [...(edge === null ? [] : [[edge, 2.4, 0.75] as const]), [ink, 0, edge === null ? 0.5 : 1] as const]) {
       context.strokeStyle = colour;
@@ -303,6 +307,12 @@ export class ActorLayer {
     if (unit.looks === 'crowd') return this.crowd(block, perPixel);
     const { context } = this;
     const [paper, dark] = this.dark ? ['#0f151c', '#e6eaee'] : ['#fdfdfb', '#1c232b'];
+    if (unit.looks === 'fire') drawFire(context, block, state !== 'destroyed', perPixel);
+    if (unit.looks === 'floats') drawFloats(context, block, state !== 'destroyed', perPixel, ink, paper);
+    if (lies(unit)) {
+      if (unit.id === this.chosen) this.ring(spot, Math.hypot(right.x, right.y) * half[0] + 7);
+      return;
+    }
     context.save();
     // From here on x runs to the unit's right and y to its back, in units of half its size.
     context.transform(right.x * half[0], right.y * half[0], -ahead.x * half[1], -ahead.y * half[1], spot.x, spot.y);

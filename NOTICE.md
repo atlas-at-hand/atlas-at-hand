@@ -156,6 +156,12 @@ the Nile delta mostly those of Stanley and Warne (1998). Today's coast, lakes an
 rivers in them are from © OpenStreetMap contributors and stay under the ODbL 1.0
 (https://opendatacommons.org/licenses/odbl/1-0/).
 
+The ground of the other battles (`battlegrounds/`) is the project's own, CC BY-SA
+4.0, drawn after the works that `content/battlefields/` names. Its relief is made
+from Copernicus WorldDEM-30, with the same notice as at Constantinople, changed.
+Its streams, coasts and some other shapes are from © OpenStreetMap contributors
+and stay under the ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/).
+
 The ground of 15 battles (`battlefields/`) is adapted from the battle sites of
 World at War by Mats Larsson, https://github.com/matsakelarsson/world-at-war, CC
 BY-SA 4.0. Its relief is derived from Copernicus GLO-30 (© DLR e.V. 2010-2014
@@ -1230,6 +1236,16 @@ GHS-BUILT-S R2023A (European Commission, Joint Research Centre, CC BY 4.0),
 changed, and the heights of the ground from the same Copernicus WorldDEM-30 as at
 Constantinople, with the same terms, changed. The texts, landmarks and outlines
 in `content/chan_chan/` are the atlas's own.
+
+The houses, roads, river and trees of Caral and the Supe valley (`caral/` in a
+release) are derived from OpenStreetMap and from the buildings of the Overture
+Maps Foundation, which joins data of OpenStreetMap, Google and Microsoft. Both
+are under the Open Database License, and so are these. The heights and years of
+many of today's houses come from GHS-BUILT-H and GHS-BUILT-S R2023A (European
+Commission, Joint Research Centre, CC BY 4.0), changed, and the heights of the
+ground from the same Copernicus WorldDEM-30 as at Constantinople, with the same
+terms, changed. The texts, landmarks and outlines in `content/caral/` are the
+atlas's own.
 
 The houses, streets, river and trees of Quito (`quito/` in a release) are
 derived from OpenStreetMap and from the buildings of the Overture Maps

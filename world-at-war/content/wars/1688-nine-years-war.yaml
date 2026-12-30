@@ -4,7 +4,7 @@ start: "1688-09-24"
 end: "1697-10-30"
 tier: B
 summary: A war between Louis XIV’s France and a European coalition, the Grand Alliance, led by William III of the Dutch Republic and England, fought in the Spanish Netherlands, on the Rhine, in Italy and Catalonia, at sea, in Ireland and in North America. After the devastation of the Palatinate and years of costly sieges, the Peace of Ryswick in 1697 made France give back most of its gains since 1678, except Strasbourg, and recognise William as King of England.
-countries: [fr, be, nl, de, gb, es, lu]
+countries: [fr, be, nl, de, gb, es, lu, it, at]
 sides:
   - id: fr
     name: France
@@ -19,7 +19,7 @@ sides:
     moves: Allied moves
     success: Allied success
 notes:
-  - Also called the War of the Grand Alliance, the War of the League of Augsburg and the War of the Palatine Succession. Its campaigns in Ireland (the Williamite War) and Scotland (the Jacobite rising of 1689) have their own entries; those in Italy, Catalonia and North America (King William’s War) are not shown here.
+  - Also called the War of the Grand Alliance, the War of the League of Augsburg and the War of the Palatine Succession. Its campaigns in Ireland (the Williamite War) and Scotland (the Jacobite rising of 1689) have their own entries; those in Catalonia and North America (King William’s War) are not shown here.
   - Dates are New Style (Gregorian), as used on the Continent. English accounts give Old Style dates, ten days earlier; Beachy Head, for example, was 30 June 1690 Old Style.
 sources:
   - title: Nine Years’ War (Wikipedia)
@@ -46,12 +46,23 @@ sources:
     url: https://www.servicehistorique.sga.defense.gouv.fr/es/node/1148092
   - title: Contemporary plans of the early campaigns, 1688–1694 (Royal Collection Trust)
     url: https://militarymaps.rct.uk/other-17th-century-conflicts/nine-years-war-war-of-the-grand-alliance-1688-97/1688-94
+  - title: "Battle of Staffarda (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Battle_of_Staffarda
+  - title: "Siege of Cuneo (1691) (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Siege_of_Cuneo_(1691)
+  - title: "Battle of Marsaglia (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Battle_of_Marsaglia
+  - title: "Treaty of Turin (1696) (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Treaty_of_Turin_(1696)
+  - title: "G. B. Malleson, Prince Eugene of Savoy (1888), Internet Archive"
+    url: https://archive.org/details/in.ernet.dli.2015.505362
 steps:
   - title: The devastation of the Palatinate
     date: 1688–1689
     when: "1688-09-24"
     borders: "1689-09-08"
     countries: [de, fr, be]
+    commanders: [eugene-of-savoy, marlborough]
     body:
       - Louis XIV wanted the Emperor, victorious against the Ottomans since the siege of Vienna, to turn the twenty-year Truce of Ratisbon into a permanent peace that would confirm the reunions, and he claimed part of the Palatinate for his sister-in-law, the Duchess of Orléans. In late September 1688 French armies crossed the Rhine, besieged Philippsburg, which fell on 30 October, and occupied Mainz, Heidelberg, Mannheim and much of the Rhineland, expecting a short war. Instead William of Orange sailed for England, and the German princes, the Emperor, the Dutch and England combined against France.
       - To deny the allied armies food and shelter, the war minister Louvois ordered the systematic destruction of the land the French could not hold. In the winter and spring of 1689 French troops burned Mannheim, Heidelberg, Speyer, Worms, Oppenheim and dozens of other towns and villages, driving out their people. The devastation united Germany against Louis and was remembered there for centuries. In May 1689 the Emperor and the Dutch formed the Grand Alliance, which England soon joined, and that year the allies beat a French army at Walcourt on 25 August, retook Mainz on 8 September and Bonn in October.
@@ -176,6 +187,69 @@ steps:
         text: Russell’s boats burned the French ships that had taken refuge under the shore batteries at Saint-Vaast-la-Hougue.
         lonlat: [-1.266, 49.589]
         lp: b
+  - title: Savoy and Piedmont
+    date: 1690–1696
+    when: "1690-08-18"
+    borders: "1693-10-04"
+    countries: [it, fr, es, at]
+    commanders: [eugene-of-savoy]
+    body:
+      - Louis XIV treated the Duke of Savoy, Victor Amadeus II, as a dependant, held two fortresses in his lands, Pinerolo and Casale, and in 1690 demanded his army and his citadels too. The duke joined the Grand Alliance instead. The French general Catinat beat him at Staffarda on 18 August 1690. The duke’s cousin Prince Eugene, who had advised against the battle, covered the retreat with the cavalry. French troops overran Savoy and Nice and burned farms and villages in Piedmont, and peasants found with weapons were hanged. In June 1691 Eugene rode to the relief of Cuneo with 2,500 horsemen, and the besiegers fled before he came.
+      - With German, Spanish and Protestant reinforcements the allies crossed the Alps into Dauphiné in 1692, took Embrun and burned Gap, until the duke fell ill and they went home. On 4 October 1693 Catinat won again at Marsaglia, where the allies lost about 11,000 men killed, wounded or captured. Failed harvests brought famine to Piedmont. The duke then bargained in secret, and by the Treaty of Turin of 29 August 1696 he got back his lands and Pinerolo, its walls pulled down, and changed sides. The remaining allies agreed to a truce in Italy in October.
+    facts:
+      - [Battle of Staffarda, "18 August 1690, French victory"]
+      - [Battle of Marsaglia, "4 October 1693, French victory"]
+      - [Treaty of Turin, "29 August 1696; Savoy leaves the alliance"]
+    markers:
+      - kind: battle
+        side: fr
+        name: Battle of Staffarda
+        date: 18 August 1690
+        text: Catinat finds a way through the marshes on the duke’s flank. The allies lose 2,800 killed or wounded, 1,200 prisoners and 11 of their 12 guns.
+        lonlat: [7.44, 44.72]
+        lp: l
+      - kind: held
+        side: ga
+        name: Cuneo
+        date: June 1691
+        text: The French give up the siege when they hear that Eugene’s cavalry is coming, and leave their wounded and heavy guns behind.
+        lonlat: [7.55, 44.39]
+        lp: b
+      - kind: taken
+        side: ga
+        name: Embrun
+        date: August 1692
+        text: The only allied invasion of France in this war. The army burns Gap and goes back over the mountains.
+        lonlat: [6.5, 44.56]
+        lp: l
+      - kind: battle
+        side: fr
+        name: Battle of Marsaglia
+        date: 4 October 1693
+        text: Catinat, marching to save Pinerolo, breaks the allied left. Eugene commands the centre.
+        lonlat: [7.55, 44.98]
+      - kind: treaty
+        name: Treaty of Turin
+        date: 29 August 1696
+        text: The duke makes a separate peace and marries his daughter to Louis XIV’s grandson.
+        lonlat: [7.68, 45.07]
+        lp: t
+    arrows:
+      - side: fr
+        label: Catinat
+        phase: 1
+        via: [[7.33, 44.88], [7.37, 44.78], [7.42, 44.73]]
+      - side: ga
+        label: Eugene
+        phase: 2
+        via: [[7.68, 45.0], [7.64, 44.8], [7.72, 44.65], [7.58, 44.42]]
+      - side: ga
+        label: Into Dauphiné
+        phase: 3
+        via: [[7.5, 44.42], [7.1, 44.35], [6.9, 44.42], [6.68, 44.6], [6.52, 44.57], [6.1, 44.56]]
+      - side: fr
+        phase: 4
+        via: [[7.05, 45.13], [7.35, 45.08], [7.5, 45.0]]
   - title: Namur and Ryswick
     date: 1693–1697
     when: "1693-07-29"

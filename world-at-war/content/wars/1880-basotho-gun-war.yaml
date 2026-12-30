@@ -2,7 +2,7 @@ id: basotho-gun-war
 name: Basotho Gun War
 start: "1880-09-13"
 end: "1881-04-29"
-tier: C
+tier: B
 summary: "The war in which the Basotho resisted the Cape Colony’s attempt to disarm them, and kept their guns. Basutoland, a British protectorate since 1868, had been annexed to the Cape in 1871. Many Basotho had bought rifles with wages earned at the Kimberley diamond fields, and to them guns meant the defence of their land and cattle and the standing of grown men. In 1879 the Cape doubled the hut tax, crushed the rising of the Baphuthi chief Moorosi in the south and announced that the Quthing district would be opened to white settlement; Gordon Sprigg’s government extended the Peace Preservation Act of 1878 to Basutoland, and in 1880 ordered all firearms handed in for compensation. Most chiefs refused. The paramount chief Letsie I stayed formally loyal; his son Lerotholi led the resistance in the south and besieged the magistracy at Mafeteng, and Letsie’s brother Masopha held Thaba Bosiu and blockaded Maseru, while Jonathan Molapo in the north sided with the government against his kinsman Joel Molapo. Cape forces, the Cape Mounted Riflemen, yeomanry and burgher volunteers under Brigadier-General Charles Clarke and Lieutenant-Colonel Frederick Carrington, entered Basutoland on 13 September 1880, but the Basotho, mounted and armed with rifles, fought them to a standstill: at Qalabane on 19 October 1880 Lerotholi’s horsemen cut up a Cape column. The Cape spent about £3 million and lost some 94 men killed. On 29 April 1881 the High Commissioner, Sir Hercules Robinson, gave an award that let the Basotho keep their guns on payment of a licence fee, with a fine in cattle and an amnesty, and Quthing remained Basotho land. Unrest continued, and in 1884 the Cape handed Basutoland back to the Crown, which ruled it as a High Commission territory; that is why Lesotho was not included in the Union of South Africa in 1910 and became independent in 1966."
 countries: [ls, za]
 sides:
@@ -27,3 +27,182 @@ sources:
     url: https://en.wikipedia.org/wiki/Lerotholi
   - title: History of Lesotho (Wikipedia)
     url: https://en.wikipedia.org/wiki/History_of_Lesotho
+  - title: Battle of Qalabani (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Qalabani
+  - title: Masopha (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Masopha
+  - title: Moorosi (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Moorosi
+  - title: "Port Elizabeth of Yore: PAG and the Basuto Gun War (The Casual Observer)"
+    url: https://thecasualobserver.co.za/port-elizabeth-of-yore-pag-and-the-basuto-gun-war/
+steps:
+  - title: The magistracies besieged
+    date: July – September 1880
+    when: "1880-09-13"
+    borders: "1880-09-13"
+    countries: [ls, za]
+    body:
+      - "Moorosi’s mountain had been stormed in November 1879, and the Cape government now ordered all Basotho to hand in their guns. A delegation that travelled to Cape Town in June 1880 was not allowed to speak in parliament. At the assembly of 3 July Lerotholi, heir of the paramount chief Letsie, spoke against the order, and Masopha began to fortify Thaba Bosiu. Few people obeyed, and those who did fled to the magistrates’ posts from their neighbours."
+      - "On 13 September Frederick Carrington crossed the border from Wepener with 212 Cape Mounted Riflemen. Lerotholi’s horsemen met him outside Mafeteng and then shut him in there. Masopha blockaded Maseru and burned its main buildings, and Joel Molapo besieged Hlotse in the north. The Cape gave up its posts at Mohale’s Hoek and Quthing."
+    facts:
+      - [Assembly on the order to disarm, "3 July 1880"]
+      - [Carrington enters Basutoland, "13 September 1880"]
+      - [Basotho in arms, "About 23,000 mounted men by one count"]
+      - [Cape troops in the war, "About 3,000 white and 1,000 African"]
+    markers:
+      - kind: siege
+        side: bas
+        name: Mafeteng
+        date: From 13 September 1880
+        text: Lerotholi besieged Carrington’s riflemen in the magistracy.
+        lonlat: [27.237, -29.823]
+        lp: b
+      - kind: siege
+        side: bas
+        name: Maseru
+        date: From September 1880
+        text: Masopha blockaded about 200 riflemen and burned the main buildings.
+        lonlat: [27.478, -29.31]
+        lp: l
+      - kind: siege
+        side: bas
+        name: Hlotse
+        date: From September 1880
+        text: Joel Molapo’s attack was beaten off, and a siege followed.
+        lonlat: [28.045, -28.872]
+        lp: r
+      - kind: held
+        side: bas
+        name: Thaba Bosiu
+        date: "1880"
+        text: Moshoeshoe’s old mountain stronghold, held by Masopha.
+        lonlat: [27.67, -29.355]
+        lp: r
+      - kind: taken
+        side: bas
+        name: Mohale’s Hoek
+        date: September 1880
+        text: The Cape left this post and the one at Quthing.
+        lonlat: [27.477, -30.152]
+        lp: r
+    arrows:
+      - side: cape
+        label: Carrington
+        phase: 1
+        via: [[27.02, -29.72], [27.11, -29.78], [27.21, -29.82]]
+      - side: bas
+        label: Masopha
+        phase: 2
+        via: [[27.65, -29.37], [27.58, -29.36], [27.5, -29.32]]
+      - side: bas
+        label: Joel Molapo
+        phase: 2
+        via: [[28.3, -28.76], [28.2, -28.8], [28.07, -28.86]]
+  - title: Qalabane and the relief of Mafeteng
+    date: October – December 1880
+    when: "1880-10-19"
+    borders: "1880-10-19"
+    countries: [ls, za]
+    view:
+      center: [27.32, -29.71]
+      size: [75, 55]
+    body:
+      - "Brigadier-General Charles Clarke set out from Wepener with about 1,600 men and five guns. On 19 October 1880, at the hill of Qalabane, some 300 Basotho horsemen charged a troop of yeomanry that had ridden ahead. They killed 32 or 33 men within minutes and rode off again; about 40 Basotho were killed. Clarke reached Mafeteng the same day and ended the siege. The column then stormed Lerotholi’s village, but it could not hold the country beyond its camps."
+      - "Risings broke out at the same time in the Transkei and Griqualand East, for reasons of their own, and the Cape had to divide its troops. The Basotho now fought from hills and stone walls and seldom charged. In the north Jonathan Molapo stayed on the side of the government, against his kinsman Joel, and families found themselves on both sides of the war."
+    facts:
+      - [Battle of Qalabane, "19 October 1880"]
+      - [Cape losses there, "32 or 33 killed, 7 to 10 wounded"]
+      - [Basotho losses there, "About 40 killed"]
+    markers:
+      - kind: battle
+        side: bas
+        name: Qalabane
+        date: 19 October 1880
+        text: Basotho horsemen cut up a troop of Cape yeomanry.
+        lonlat: [27.183, -29.764]
+        lp: t
+      - kind: held
+        side: cape
+        name: Mafeteng
+        date: 19 October 1880
+        text: Clarke’s column relieved the garrison.
+        lonlat: [27.237, -29.823]
+        lp: b
+      - kind: held
+        side: bas
+        name: Morija and Matsieng
+        date: Late 1880
+        text: The Basotho kept the Cape column from the mission of Morija and from Letsie’s village beside it.
+        lonlat: [27.54, -29.622]
+        lp: r
+    arrows:
+      - side: cape
+        label: Clarke
+        phase: 1
+        via: [[27.03, -29.71], [27.1, -29.75], [27.17, -29.775], [27.23, -29.815]]
+      - side: bas
+        label: Lerotholi
+        phase: 1
+        via: [[27.33, -29.7], [27.26, -29.72], [27.195, -29.755]]
+  - title: Stalemate and the governor’s award
+    date: January – April 1881
+    when: "1881-01-14"
+    borders: "1881-04-29"
+    countries: [ls, za]
+    view:
+      center: [27.38, -29.72]
+      size: [50, 38]
+    body:
+      - "On 14 January 1881, near Thaba Tsoeu, the burghers of a Cape column pushed on against orders, and Chief Maama’s horsemen rode in among them. The rest of the column then cleared the ridges. The Cape lost 16 killed and 21 wounded by one count, and more by the regimental account. Peace talks that month failed, but a truce of a week let the Basotho bring in food. In February the Cape troops took Ramokoatsi and beat off a large attack at Boleka, yet they never reached Morija."
+      - "The war had cost the Cape about £3 million, and its parliament was losing patience. On 17 April Lerotholi and the governor’s agent signed an armistice outside Maseru. On 29 April the High Commissioner, Sir Hercules Robinson, gave his award: the Basotho could keep their guns if they registered them and paid £1 a year for each. They were to pay a fine of 5,000 cattle and make good the losses of traders and loyalists, there would be an amnesty, and Quthing would not be taken from them."
+    facts:
+      - [Fight near Thaba Tsoeu, "14 January 1881"]
+      - [Armistice, "17 April 1881"]
+      - [Robinson’s award, "29 April 1881"]
+    markers:
+      - kind: battle
+        name: Thaba Tsoeu (approximate)
+        date: 14 January 1881
+        text: Basotho horsemen cut up the burghers of a Cape column, whose other troops then cleared the ridges.
+        lonlat: [27.31, -29.79]
+        lp: b
+      - kind: battle
+        side: cape
+        name: Ramokoatsi
+        date: February 1881
+        text: The Cape column took the position but came no nearer to Morija.
+        lonlat: [27.348, -29.748]
+        lp: r
+      - kind: battle
+        side: cape
+        name: Boleka
+        date: 15 February 1881
+        text: A Cape square beat off a large attack. The Cape counted 138 Basotho casualties.
+        lonlat: [27.377, -29.673]
+        lp: t
+    arrows:
+      - side: cape
+        label: Carrington
+        phase: 1
+        via: [[27.245, -29.82], [27.28, -29.79], [27.335, -29.755]]
+      - side: cape
+        label: To Boleka
+        phase: 2
+        via: [[27.355, -29.74], [27.375, -29.72], [27.38, -29.685]]
+      - side: bas
+        label: Lerotholi
+        phase: 2
+        via: [[27.52, -29.63], [27.46, -29.64], [27.395, -29.665]]
+outcome:
+  title: The Basotho keep their guns
+  countries: [ls, za]
+  body:
+    - "The Cape had gone to war to disarm the Basotho and did not manage it. Lerotholi and other chiefs welcomed the award and soon paid 3,000 of the 5,000 cattle, but Masopha refused it, and the officials could not enforce it. The Cape cancelled the award in March 1882 and repealed the law on disarmament for Basutoland in April. In September 1882 General Charles Gordon went to Thaba Bosiu to talk with Masopha, while the Cape’s minister had agreed to let other chiefs attack him. Gordon came back with nothing and resigned."
+    - "The people who had handed in their guns fared worst. Loyalists had lost houses, herds and fields, and many moved to the Orange Free State. In 1883 the Cape parliament voted to give Basutoland up, and from 18 March 1884 Britain governed it directly, through the chiefs. No land changed hands. The Basotho kept a country of their own when the Union of South Africa was formed in 1910."
+  facts:
+    - [Result, "Stalemate in the field; the Basotho kept their guns"]
+    - [Land, "No change; Quthing stayed Basotho"]
+    - [Cape losses, "94 killed and 112 wounded by one count"]
+    - [Basotho losses, "Not known"]
+    - [Cost to the Cape, "About £3 million by January 1881"]
+    - [Settlement, "Award of Sir Hercules Robinson, 29 April 1881; cancelled in 1882"]

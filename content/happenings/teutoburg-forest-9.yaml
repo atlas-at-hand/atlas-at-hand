@@ -1,0 +1,436 @@
+id: teutoburg-forest-9
+name: Battle of the Teutoburg Forest
+kind: battle
+summary: >-
+  Arminius, a prince of the Cherusci with Roman citizenship, leads a Roman army into a trap and destroys it over several days. Where that was is still argued about. The map ends the battle at Kalkriese.
+checked: true
+war: early-imperial-campaigns-in-germania
+step: 4
+start: "9-09-20T08:00"
+end: "9-09-26T12:00"
+view: { center: [8.67838, 52.31168], size_km: [75, 50] }
+sides:
+  - { id: romans, name: "Varus's army", ink: red, polities: [roman-empire] }
+  - { id: germans, name: "Arminius and his allies", ink: green }
+units:
+  - id: horse
+    side: romans
+    name: "Roman horse"
+    short: "Horse"
+    type: cavalry
+    commander: numonius
+    track:
+      - { t: "9-09-20T08:00", at: [8.99637, 52.14859], facing: 330, frontage_m: 140, depth_m: 140, state: formed, note: "Three divisions of horse (Velleius 2.117.1). Their place in the column is a guess." }
+      - { t: "9-09-21T07:00", at: [8.99637, 52.14859], facing: 330, frontage_m: 140, depth_m: 140, state: moving }
+      - { t: "9-09-21T17:00", at: [8.77825, 52.29458], facing: 292, frontage_m: 140, depth_m: 140, state: formed }
+      - { t: "9-09-22T07:00", at: [8.77825, 52.29458], facing: 292, frontage_m: 140, depth_m: 140, state: moving }
+      - { t: "9-09-22T10:30", at: [8.67260, 52.31230], facing: 280, frontage_m: 30, depth_m: 500, state: engaged, note: "Attacked from all sides at once, first with spears from a distance and then at close quarters (Dio 56.20.4)." }
+      - { t: "9-09-22T16:00", at: [8.60735, 52.31825], facing: 278, frontage_m: 140, depth_m: 140, state: formed }
+      - { t: "9-09-23T08:00", at: [8.60735, 52.31825], facing: 278, frontage_m: 140, depth_m: 140, state: moving }
+      - { t: "9-09-23T12:30", at: [8.51276, 52.32694], facing: 278, frontage_m: 30, depth_m: 500, state: engaged }
+      - { t: "9-09-23T18:30", at: [8.44090, 52.33627], facing: 283, frontage_m: 30, depth_m: 500, state: engaged }
+      - { t: "9-09-24T07:00", at: [8.43947, 52.33647], facing: 301, frontage_m: 30, depth_m: 500, state: moving }
+      - { t: "9-09-24T12:00", at: [8.25466, 52.38627], facing: 301, frontage_m: 30, depth_m: 500, state: moving, note: "Numonius rides off for the Rhine with them and leaves the foot without cover (Velleius 2.119.4). The day is not told." }
+      - { t: "9-09-24T17:00", at: [8.03903, 52.41482], facing: 301, frontage_m: 30, depth_m: 500, state: destroyed, note: "They are caught and do not survive those they left (Velleius 2.119.4). Where, nobody knows." }
+      - { t: "9-09-24T20:00", at: [8.03903, 52.41482], facing: 301, frontage_m: 30, depth_m: 500, state: gone }
+  - id: legion-front
+    side: romans
+    name: "First legion of the column"
+    short: "Legion"
+    type: infantry
+    track:
+      - { t: "9-09-20T08:00", at: [8.99985, 52.14973], facing: 330, frontage_m: 140, depth_m: 140, state: formed, note: "Which of the three, the Seventeenth, the Eighteenth and the Nineteenth, marched where is not known." }
+      - { t: "9-09-21T07:00", at: [8.99985, 52.14973], facing: 330, frontage_m: 140, depth_m: 140, state: moving }
+      - { t: "9-09-21T17:00", at: [8.78222, 52.29454], facing: 292, frontage_m: 140, depth_m: 140, state: formed }
+      - { t: "9-09-22T07:00", at: [8.78222, 52.29454], facing: 292, frontage_m: 140, depth_m: 140, state: moving }
+      - { t: "9-09-22T10:30", at: [8.69285, 52.31011], facing: 280, frontage_m: 30, depth_m: 1700, state: engaged, note: "Attacked from all sides at once, first with spears from a distance and then at close quarters (Dio 56.20.4)." }
+      - { t: "9-09-22T16:00", at: [8.61122, 52.31882], facing: 278, frontage_m: 140, depth_m: 140, state: formed }
+      - { t: "9-09-23T08:00", at: [8.61122, 52.31882], facing: 278, frontage_m: 140, depth_m: 140, state: moving }
+      - { t: "9-09-23T12:30", at: [8.53314, 52.32524], facing: 278, frontage_m: 30, depth_m: 1700, state: engaged }
+      - { t: "9-09-23T18:30", at: [8.46097, 52.33346], facing: 283, frontage_m: 30, depth_m: 1700, state: engaged, note: "In the woods they have too little room to form a line, and run into one another and into the trees (Dio 56.21.2)." }
+      - { t: "9-09-24T07:00", at: [8.45523, 52.33427], facing: 283, frontage_m: 30, depth_m: 1700, state: engaged }
+      - { t: "9-09-24T18:00", at: [8.23602, 52.39157], facing: 293, frontage_m: 30, depth_m: 1700, state: engaged }
+      - { t: "9-09-25T06:30", at: [8.17928, 52.40400], facing: 286, frontage_m: 30, depth_m: 1700, state: engaged }
+      - { t: "9-09-25T11:00", at: [8.10716, 52.41283], facing: 279, frontage_m: 30, depth_m: 1700, state: engaged }
+      - { t: "9-09-25T14:00", at: [8.09844, 52.41371], facing: 282, frontage_m: 30, depth_m: 1700, state: engaged }
+      - { t: "9-09-25T15:00", at: [8.10425, 52.41310], facing: 279, frontage_m: 60, depth_m: 700, state: destroyed }
+  - id: legion-middle
+    side: romans
+    name: "Second legion of the column"
+    short: "Legion"
+    type: infantry
+    commander: varus
+    track:
+      - { t: "9-09-20T08:00", at: [8.99608, 52.15184], facing: 330, frontage_m: 140, depth_m: 140, state: formed, note: "Which of the three, the Seventeenth, the Eighteenth and the Nineteenth, marched where is not known." }
+      - { t: "9-09-21T07:00", at: [8.99608, 52.15184], facing: 330, frontage_m: 140, depth_m: 140, state: moving }
+      - { t: "9-09-21T17:00", at: [8.78815, 52.29230], facing: 292, frontage_m: 140, depth_m: 140, state: formed }
+      - { t: "9-09-22T07:00", at: [8.78815, 52.29230], facing: 292, frontage_m: 140, depth_m: 140, state: moving }
+      - { t: "9-09-22T10:30", at: [8.73046, 52.30603], facing: 280, frontage_m: 30, depth_m: 1700, state: engaged, note: "Attacked from all sides at once, first with spears from a distance and then at close quarters (Dio 56.20.4)." }
+      - { t: "9-09-22T16:00", at: [8.61788, 52.31756], facing: 278, frontage_m: 140, depth_m: 140, state: formed }
+      - { t: "9-09-23T08:00", at: [8.61788, 52.31756], facing: 278, frontage_m: 140, depth_m: 140, state: moving }
+      - { t: "9-09-23T12:30", at: [8.57101, 52.32208], facing: 278, frontage_m: 30, depth_m: 1700, state: engaged }
+      - { t: "9-09-23T18:30", at: [8.49823, 52.32825], facing: 283, frontage_m: 30, depth_m: 1700, state: engaged }
+      - { t: "9-09-24T07:00", at: [8.48504, 52.33009], facing: 283, frontage_m: 30, depth_m: 1700, state: engaged }
+      - { t: "9-09-24T18:00", at: [8.26321, 52.38309], facing: 301, frontage_m: 30, depth_m: 1700, state: engaged }
+      - { t: "9-09-25T06:30", at: [8.19585, 52.40110], facing: 286, frontage_m: 30, depth_m: 1700, state: engaged }
+      - { t: "9-09-25T11:00", at: [8.12420, 52.41125], facing: 279, frontage_m: 30, depth_m: 1700, state: engaged }
+      - { t: "9-09-25T14:00", at: [8.11546, 52.41206], facing: 279, frontage_m: 30, depth_m: 1700, state: engaged }
+      - { t: "9-09-25T15:00", at: [8.12172, 52.41148], facing: 279, frontage_m: 60, depth_m: 700, state: destroyed, note: "When word spreads that Varus is dead, nobody defends himself any longer (Dio 56.22.1)." }
+  - id: baggage
+    side: romans
+    name: "Wagons and pack animals"
+    short: "Wagons"
+    type: baggage
+    track:
+      - { t: "9-09-20T08:00", at: [9.00155, 52.14984], facing: 330, frontage_m: 140, depth_m: 140, state: formed, note: "Many of both, 'as in time of peace' (Dio 56.20.2)." }
+      - { t: "9-09-21T07:00", at: [9.00155, 52.14984], facing: 330, frontage_m: 140, depth_m: 140, state: moving }
+      - { t: "9-09-21T17:00", at: [8.79439, 52.29224], facing: 292, frontage_m: 140, depth_m: 140, state: formed }
+      - { t: "9-09-22T07:00", at: [8.79439, 52.29224], facing: 292, frontage_m: 140, depth_m: 140, state: moving }
+      - { t: "9-09-22T10:30", at: [8.76095, 52.29976], facing: 292, frontage_m: 30, depth_m: 1800, state: engaged, note: "Storm and rain. The ground is slippery round the roots and logs, and treetops break off and fall (Dio 56.20.3)." }
+      - { t: "9-09-22T16:00", at: [8.62397, 52.31836], facing: 280, frontage_m: 140, depth_m: 140, state: formed }
+      - { t: "9-09-23T08:00", at: [8.62396, 52.31830], facing: 270, frontage_m: 140, depth_m: 140, state: destroyed, note: "Most of the wagons, and all else that they can do without, are burned or left behind (Dio 56.21.1)." }
+      - { t: "9-09-24T08:00", at: [8.62396, 52.31830], facing: 270, frontage_m: 140, depth_m: 140, state: gone }
+  - id: families
+    side: romans
+    name: "Women, children and servants"
+    short: "Families"
+    type: crowd
+    track:
+      - { t: "9-09-20T08:00", at: [8.99578, 52.15130], facing: 330, frontage_m: 140, depth_m: 140, state: formed, note: "'Not a few women and children and a large retinue of servants' go with the army (Dio 56.20.2). Nobody counted them." }
+      - { t: "9-09-21T07:00", at: [8.99578, 52.15130], facing: 330, frontage_m: 140, depth_m: 140, state: moving }
+      - { t: "9-09-21T17:00", at: [8.79805, 52.29002], facing: 292, frontage_m: 140, depth_m: 140, state: formed }
+      - { t: "9-09-22T07:00", at: [8.79805, 52.29002], facing: 292, frontage_m: 140, depth_m: 140, state: moving }
+      - { t: "9-09-22T10:30", at: [8.78543, 52.29364], facing: 292, frontage_m: 40, depth_m: 700, state: engaged, note: "Mixed in with the wagons and the soldiers when the attack comes (Dio 56.20.5)." }
+      - { t: "9-09-22T16:00", at: [8.62832, 52.31666], facing: 280, frontage_m: 140, depth_m: 140, state: formed }
+      - { t: "9-09-23T08:00", at: [8.62832, 52.31666], facing: 280, frontage_m: 140, depth_m: 140, state: moving }
+      - { t: "9-09-23T12:30", at: [8.62919, 52.31700], facing: 280, frontage_m: 40, depth_m: 700, state: engaged }
+      - { t: "9-09-23T18:30", at: [8.55644, 52.32330], facing: 278, frontage_m: 40, depth_m: 700, state: engaged }
+      - { t: "9-09-24T07:00", at: [8.53140, 52.32538], facing: 278, frontage_m: 40, depth_m: 700, state: engaged }
+      - { t: "9-09-24T18:00", at: [8.30347, 52.36814], facing: 301, frontage_m: 40, depth_m: 700, state: engaged }
+      - { t: "9-09-25T06:30", at: [8.22067, 52.39550], facing: 293, frontage_m: 40, depth_m: 700, state: engaged }
+      - { t: "9-09-25T11:00", at: [8.15025, 52.40826], facing: 281, frontage_m: 40, depth_m: 700, state: engaged }
+      - { t: "9-09-25T14:00", at: [8.14157, 52.40930], facing: 281, frontage_m: 40, depth_m: 700, state: engaged }
+      - { t: "9-09-25T15:00", at: [8.14201, 52.40925], facing: 281, frontage_m: 60, depth_m: 700, state: captured, note: "What happens to them here is not told." }
+      - { t: "9-09-26T08:00", at: [8.14201, 52.40925], facing: 281, frontage_m: 60, depth_m: 700, state: captured }
+      - { t: "9-09-26T08:50", at: [8.17828, 52.41824], facing: 281, frontage_m: 60, depth_m: 700, state: gone }
+    later: "No source says what became of them. Forty years after the battle Roman troops freed a few survivors from slavery among the Chatti (Tacitus, Annals 12.27). Who they were is not told."
+  - id: legion-rear
+    side: romans
+    name: "Third legion of the column"
+    short: "Legion"
+    type: infantry
+    track:
+      - { t: "9-09-20T08:00", at: [9.00026, 52.14897], facing: 330, frontage_m: 140, depth_m: 140, state: formed, note: "Which of the three, the Seventeenth, the Eighteenth and the Nineteenth, marched where is not known." }
+      - { t: "9-09-21T07:00", at: [9.00026, 52.14897], facing: 330, frontage_m: 140, depth_m: 140, state: moving }
+      - { t: "9-09-21T17:00", at: [8.80315, 52.28997], facing: 292, frontage_m: 140, depth_m: 140, state: formed }
+      - { t: "9-09-22T07:00", at: [8.80315, 52.28997], facing: 292, frontage_m: 140, depth_m: 140, state: moving }
+      - { t: "9-09-22T10:30", at: [8.80990, 52.28752], facing: 292, frontage_m: 30, depth_m: 1700, state: engaged, note: "Attacked from all sides at once, first with spears from a distance and then at close quarters (Dio 56.20.4)." }
+      - { t: "9-09-22T16:00", at: [8.63333, 52.31727], facing: 280, frontage_m: 140, depth_m: 140, state: formed }
+      - { t: "9-09-23T08:00", at: [8.63333, 52.31727], facing: 280, frontage_m: 140, depth_m: 140, state: moving }
+      - { t: "9-09-23T12:30", at: [8.65523, 52.31418], facing: 280, frontage_m: 30, depth_m: 1700, state: engaged }
+      - { t: "9-09-23T18:30", at: [8.58265, 52.32111], facing: 278, frontage_m: 30, depth_m: 1700, state: engaged }
+      - { t: "9-09-24T07:00", at: [8.55237, 52.32364], facing: 278, frontage_m: 30, depth_m: 1700, state: engaged }
+      - { t: "9-09-24T18:00", at: [8.32171, 52.36157], facing: 292, frontage_m: 30, depth_m: 1700, state: engaged }
+      - { t: "9-09-25T06:30", at: [8.23167, 52.39268], facing: 293, frontage_m: 30, depth_m: 1700, state: engaged }
+      - { t: "9-09-25T11:00", at: [8.16195, 52.40686], facing: 281, frontage_m: 30, depth_m: 1700, state: engaged }
+      - { t: "9-09-25T14:00", at: [8.15328, 52.40790], facing: 281, frontage_m: 30, depth_m: 1700, state: engaged }
+      - { t: "9-09-25T15:00", at: [8.15212, 52.40804], facing: 281, frontage_m: 60, depth_m: 700, state: destroyed }
+  - id: cohorts
+    side: romans
+    name: "Six cohorts of allied foot"
+    short: "Cohorts"
+    type: infantry
+    track:
+      - { t: "9-09-20T08:00", at: [9.00474, 52.15043], facing: 330, frontage_m: 140, depth_m: 140, state: formed, note: "Velleius counts six (2.117.1). Where they marched is a guess." }
+      - { t: "9-09-21T07:00", at: [9.00474, 52.15043], facing: 330, frontage_m: 140, depth_m: 140, state: moving }
+      - { t: "9-09-21T17:00", at: [8.80682, 52.28775], facing: 292, frontage_m: 140, depth_m: 140, state: formed }
+      - { t: "9-09-22T07:00", at: [8.80682, 52.28775], facing: 292, frontage_m: 140, depth_m: 140, state: moving }
+      - { t: "9-09-22T10:30", at: [8.83438, 52.28141], facing: 292, frontage_m: 30, depth_m: 900, state: engaged, note: "Attacked from all sides at once, first with spears from a distance and then at close quarters (Dio 56.20.4)." }
+      - { t: "9-09-22T16:00", at: [8.63767, 52.31557], facing: 280, frontage_m: 140, depth_m: 140, state: formed }
+      - { t: "9-09-23T08:00", at: [8.63767, 52.31557], facing: 280, frontage_m: 140, depth_m: 140, state: moving }
+      - { t: "9-09-23T12:30", at: [8.68128, 52.31136], facing: 280, frontage_m: 30, depth_m: 900, state: engaged }
+      - { t: "9-09-23T18:30", at: [8.60887, 52.31893], facing: 278, frontage_m: 30, depth_m: 900, state: engaged }
+      - { t: "9-09-24T07:00", at: [8.57334, 52.32189], facing: 278, frontage_m: 30, depth_m: 900, state: engaged }
+      - { t: "9-09-24T18:00", at: [8.34132, 52.35667], facing: 292, frontage_m: 30, depth_m: 900, state: engaged }
+      - { t: "9-09-25T06:30", at: [8.24267, 52.38987], facing: 293, frontage_m: 30, depth_m: 900, state: engaged }
+      - { t: "9-09-25T11:00", at: [8.17348, 52.40502], facing: 286, frontage_m: 30, depth_m: 900, state: engaged }
+      - { t: "9-09-25T14:00", at: [8.16499, 52.40650], facing: 281, frontage_m: 30, depth_m: 900, state: engaged }
+      - { t: "9-09-25T15:00", at: [8.17221, 52.40524], facing: 286, frontage_m: 60, depth_m: 700, state: destroyed }
+  - id: cherusci
+    side: germans
+    name: "Cherusci under Arminius"
+    short: "Cherusci"
+    type: infantry
+    commander: arminius
+    track:
+      - { t: "9-09-20T08:00", at: [9.01318, 52.15541], facing: 270, frontage_m: 200, depth_m: 80, state: formed, note: "Arminius leads men of his own people who serve with the Roman army." }
+      - { t: "9-09-21T07:00", at: [9.01318, 52.15541], facing: 270, frontage_m: 200, depth_m: 80, state: moving, note: "They escort Varus as he sets out (Dio 56.19.4)." }
+      - { t: "9-09-21T13:00", at: [8.94071, 52.22258], facing: 270, frontage_m: 200, depth_m: 80, state: moving, note: "Their leaders ask to be excused, so that they can gather allies who will come to help (Dio 56.19.4)." }
+      - { t: "9-09-21T18:00", at: [8.80421, 52.26462], facing: 270, frontage_m: 200, depth_m: 80, state: formed }
+      - { t: "9-09-22T07:00", at: [8.80421, 52.26462], facing: 270, frontage_m: 200, depth_m: 80, state: moving }
+      - { t: "9-09-22T10:30", at: [8.70642, 52.30543], facing: 10, frontage_m: 900, depth_m: 60, state: engaged, note: "Out of the thickest woods, by paths that they know (Dio 56.20.4)." }
+      - { t: "9-09-22T16:00", at: [8.61821, 52.30996], facing: 10, frontage_m: 900, depth_m: 60, state: formed }
+      - { t: "9-09-23T08:00", at: [8.61821, 52.30996], facing: 10, frontage_m: 900, depth_m: 60, state: moving }
+      - { t: "9-09-23T18:30", at: [8.45982, 52.33039], facing: 10, frontage_m: 900, depth_m: 60, state: engaged }
+      - { t: "9-09-24T07:00", at: [8.46584, 52.32631], facing: 10, frontage_m: 900, depth_m: 60, state: moving }
+      - { t: "9-09-24T18:00", at: [8.24597, 52.38512], facing: 10, frontage_m: 900, depth_m: 60, state: engaged }
+      - { t: "9-09-25T06:30", at: [8.19849, 52.39595], facing: 10, frontage_m: 900, depth_m: 60, state: moving }
+      - { t: "9-09-25T11:00", at: [8.15119, 52.40512], facing: 0, frontage_m: 1000, depth_m: 60, state: engaged }
+      - { t: "9-09-25T14:00", at: [8.14289, 52.40730], facing: 0, frontage_m: 1000, depth_m: 60, state: engaged }
+      - { t: "9-09-26T08:30", at: [8.14289, 52.40730], facing: 0, frontage_m: 1000, depth_m: 60, state: formed }
+      - { t: "9-09-26T08:50", at: [8.14289, 52.40730], facing: 0, frontage_m: 1000, depth_m: 60, state: gone }
+  - id: band-hills
+    side: germans
+    name: "Warriors on the side of the hills"
+    short: "Warriors"
+    type: infantry
+    track:
+      - { t: "9-09-22T10:30", at: [8.71224, 52.30490], facing: 10, frontage_m: 1100, depth_m: 60, state: engaged, note: "Lightly armed, they come and go as they like (Dio 56.21.4). Names of their peoples are not told here. Later writers find the lost eagles with the Bructeri and the Marsi (Tacitus, Annals 1.60 and 2.25)." }
+      - { t: "9-09-22T16:00", at: [8.65315, 52.30694], facing: 10, frontage_m: 1100, depth_m: 60, state: formed }
+      - { t: "9-09-23T08:00", at: [8.65315, 52.30694], facing: 10, frontage_m: 1100, depth_m: 60, state: formed }
+      - { t: "9-09-23T12:30", at: [8.55286, 52.32050], facing: 8, frontage_m: 1100, depth_m: 60, state: engaged }
+      - { t: "9-09-23T18:30", at: [8.47992, 52.32767], facing: 13, frontage_m: 1100, depth_m: 60, state: engaged }
+      - { t: "9-09-24T07:00", at: [8.47836, 52.32349], facing: 13, frontage_m: 1100, depth_m: 60, state: engaged }
+      - { t: "9-09-24T18:00", at: [8.25710, 52.38178], facing: 31, frontage_m: 1100, depth_m: 60, state: engaged }
+      - { t: "9-09-25T06:30", at: [8.18683, 52.39949], facing: 16, frontage_m: 1100, depth_m: 60, state: engaged }
+      - { t: "9-09-25T11:00", at: [8.11558, 52.40895], facing: 9, frontage_m: 1100, depth_m: 60, state: engaged }
+      - { t: "9-09-25T14:00", at: [8.10685, 52.40976], facing: 9, frontage_m: 1100, depth_m: 60, state: engaged }
+      - { t: "9-09-26T08:30", at: [8.10685, 52.40976], facing: 9, frontage_m: 1100, depth_m: 60, state: formed }
+      - { t: "9-09-26T08:50", at: [8.10685, 52.40976], facing: 9, frontage_m: 1100, depth_m: 60, state: gone }
+  - id: band-plain
+    side: germans
+    name: "Warriors on the side of the plain"
+    short: "Warriors"
+    type: infantry
+    track:
+      - { t: "9-09-22T10:30", at: [8.76556, 52.30192], facing: 202, frontage_m: 1100, depth_m: 60, state: engaged, note: "On all sides at once (Dio 56.20.4)." }
+      - { t: "9-09-22T16:00", at: [8.70940, 52.31578], facing: 190, frontage_m: 1100, depth_m: 60, state: formed }
+      - { t: "9-09-23T08:00", at: [8.70940, 52.31578], facing: 190, frontage_m: 1100, depth_m: 60, state: formed }
+      - { t: "9-09-23T12:30", at: [8.60663, 52.32221], facing: 188, frontage_m: 1100, depth_m: 60, state: engaged }
+      - { t: "9-09-23T18:30", at: [8.53382, 52.32827], facing: 188, frontage_m: 1100, depth_m: 60, state: engaged }
+      - { t: "9-09-24T07:00", at: [8.53476, 52.33253], facing: 188, frontage_m: 1100, depth_m: 60, state: engaged }
+      - { t: "9-09-24T18:00", at: [8.30757, 52.37020], facing: 211, frontage_m: 1100, depth_m: 60, state: engaged }
+      - { t: "9-09-25T06:30", at: [8.21281, 52.40082], facing: 203, frontage_m: 1100, depth_m: 60, state: engaged }
+      - { t: "9-09-25T11:00", at: [8.14080, 52.41251], facing: 191, frontage_m: 1100, depth_m: 60, state: engaged }
+      - { t: "9-09-25T14:00", at: [8.13213, 52.41355], facing: 191, frontage_m: 1100, depth_m: 60, state: engaged }
+      - { t: "9-09-26T08:30", at: [8.13213, 52.41355], facing: 191, frontage_m: 1100, depth_m: 60, state: formed }
+      - { t: "9-09-26T08:50", at: [8.13213, 52.41355], facing: 191, frontage_m: 1100, depth_m: 60, state: gone }
+  - id: newcomers
+    side: germans
+    name: "Warriors who join late"
+    short: "Newcomers"
+    type: infantry
+    track:
+      - { t: "9-09-24T18:00", at: [8.13195, 52.39385], facing: 0, frontage_m: 300, depth_m: 80, state: formed, note: "Many who held back at first now join, largely in the hope of plunder (Dio 56.21.4)." }
+      - { t: "9-09-25T05:00", at: [8.13195, 52.39385], facing: 0, frontage_m: 300, depth_m: 80, state: moving }
+      - { t: "9-09-25T07:00", at: [8.12900, 52.40737], facing: 0, frontage_m: 400, depth_m: 40, state: formed, note: "Drawn behind the turf wall on the Oberesch. Whether Germans built it, and for this battle, is disputed." }
+      - { t: "9-09-25T09:30", at: [8.12900, 52.40737], facing: 0, frontage_m: 400, depth_m: 40, state: engaged }
+      - { t: "9-09-25T14:00", at: [8.12900, 52.40737], facing: 0, frontage_m: 400, depth_m: 40, state: engaged }
+      - { t: "9-09-25T15:30", at: [8.12887, 52.41027], facing: 0, frontage_m: 400, depth_m: 40, state: formed }
+      - { t: "9-09-26T08:30", at: [8.12887, 52.41027], facing: 0, frontage_m: 400, depth_m: 40, state: formed }
+      - { t: "9-09-26T08:50", at: [8.12887, 52.41027], facing: 0, frontage_m: 400, depth_m: 40, state: gone }
+people:
+  - id: varus
+    name: "Publius Quinctilius Varus"
+    role: "Governor of Germania. Before that he governed Syria: 'he entered the rich province a poor man, but left it a rich man and the province poor' (Velleius 2.117.2). Velleius also calls him mild and quiet."
+    side: romans
+    mounted: true
+    track:
+      - { t: "9-09-20T08:00", at: [9.00000, 52.15000] }
+      - { t: "9-09-21T07:00", at: [9.00000, 52.15000] }
+      - { t: "9-09-21T09:00", with: legion-middle }
+    events:
+      - { t: "9-09-20T20:00", kind: action, text: "Segestes warns him, and he does not believe it (Velleius 2.118.4)." }
+      - { t: "9-09-25T13:00", kind: killed, text: "Already wounded and afraid of being taken alive, he kills himself, and the officers round him do the same (Dio 56.21.5)." }
+    later: "His men tried to burn his body. The enemy cut off the head. It was taken to Maroboduus, king of the Marcomanni, who sent it on to Augustus. It was buried in the tomb of Varus's family (Velleius 2.119.5)."
+  - id: arminius
+    name: "Arminius"
+    role: "Son of Sigimer, a prince of the Cherusci. He has served with the Romans and is a Roman knight (Velleius 2.118.2). We know him only from Roman and Greek writers."
+    side: germans
+    mounted: true
+    track:
+      - { t: "9-09-20T08:00", at: [9.00088, 52.15036] }
+      - { t: "9-09-21T07:00", at: [9.00088, 52.15036] }
+      - { t: "9-09-21T09:00", with: cherusci }
+    events:
+      - { t: "9-09-20T19:00", kind: action, text: "He and Segimerus eat at Varus's table, as they often do (Dio 56.19.2)." }
+      - { t: "9-09-22T10:30", kind: command, text: "He and his allies show themselves as enemies (Dio 56.19.5)." }
+    later: "Germanicus fought him in 15 and 16 CE and did not beat him for good. His own kinsmen killed him in 21 CE."
+  - id: segestes
+    name: "Segestes"
+    role: "A nobleman of the Cherusci, loyal to Rome (Velleius 2.118.4)."
+    side: romans
+    track:
+      - { t: "9-09-20T08:00", at: [8.99912, 52.15054] }
+      - { t: "9-09-21T07:00", at: [8.99912, 52.15054] }
+    events:
+      - { t: "9-09-20T20:00", kind: action, text: "He tells Varus of the plot and asks him to put the plotters in chains (Velleius 2.118.4)." }
+      - { t: "9-09-21T07:00", kind: leaves }
+    later: "His daughter Thusnelda was married to Arminius. In 15 CE he handed her to the Romans. She and her little son Thumelicus, born in captivity, were led through Rome in Germanicus's triumph, while Segestes looked on as a guest of honour (Strabo 7.1.4)."
+  - id: numonius
+    name: "Vala Numonius"
+    role: "Varus's lieutenant, with the horse."
+    side: romans
+    mounted: true
+    track:
+      - { t: "9-09-20T08:00", with: horse }
+      - { t: "9-09-24T17:00", with: horse }
+    events:
+      - { t: "9-09-24T12:00", kind: action, text: "He tries to reach the Rhine with the horsemen and leaves the foot behind (Velleius 2.119.4)." }
+      - { t: "9-09-24T17:00", kind: killed, text: "He dies in flight (Velleius 2.119.4). The day is a guess." }
+  - id: eggius
+    name: "Lucius Eggius"
+    role: "One of two prefects of the camp (Velleius 2.119.4)."
+    side: romans
+    track:
+      - { t: "9-09-24T08:00", with: legion-front }
+      - { t: "9-09-25T11:00", with: legion-front }
+    events:
+      - { t: "9-09-25T12:30", kind: killed, text: "Velleius praises how he died, but does not say how it was (2.119.4). The hour is a guess." }
+  - id: ceionius
+    name: "Ceionius"
+    role: "The other prefect of the camp (Velleius 2.119.4)."
+    side: romans
+    track:
+      - { t: "9-09-24T08:00", with: legion-rear }
+      - { t: "9-09-25T14:00", with: legion-rear }
+    events:
+      - { t: "9-09-25T14:00", kind: captured, text: "When most of the army is dead he proposes to surrender (Velleius 2.119.4)." }
+    later: "Velleius holds it against him, and writes that he would rather die by torture than in battle (2.119.4)."
+  - id: caelius
+    name: "Marcus Caelius"
+    role: "A centurion of the Eighteenth Legion from Bononia, fifty-three and a half years old. His gravestone names him. Where he fell is not known."
+    side: romans
+    track:
+      - { t: "9-09-24T08:00", with: legion-middle }
+      - { t: "9-09-25T11:00", with: legion-middle }
+    events:
+      - { t: "9-09-25T12:00", kind: killed, text: "He 'fell in the war of Varus', says his stone. The day and place are a guess." }
+    later: "His brother Publius set up a stone for him by the Rhine near Xanten. It shows him with two of his freedmen, Privatus and Thiaminus, and says that bones may be laid there. His own were never found."
+  - id: caldus
+    name: "Caldus Caelius"
+    role: "A young Roman among the prisoners (Velleius 2.120.6)."
+    side: romans
+    track:
+      - { t: "9-09-25T08:00", with: legion-rear }
+      - { t: "9-09-25T15:00", with: legion-rear }
+      - { t: "9-09-26T07:00", at: [8.15212, 52.40804] }
+    events:
+      - { t: "9-09-25T15:00", kind: captured, text: "Taken alive." }
+      - { t: "9-09-26T08:30", kind: killed, text: "He kills himself with the chain that he is bound with (Velleius 2.120.6). The day is a guess." }
+moments:
+  - t: "9-09-20T08:00"
+    title: "A summer among the Cherusci"
+    body:
+      - "For twenty years Roman armies have marched through the land between the Rhine and the Elbe. Some of its peoples now visit markets that the Romans hold, and the first towns are being built (Dio 56.18.1-2). The new governor, Publius Quinctilius Varus, wants to go faster. He gives orders as if they were slaves of the Romans, and he takes money from them (Dio 56.18.3)."
+      - "He has spent the summer by the Weser in the land of the Cherusci, holding court. Three of the five legions on the Rhine are with him. Many soldiers are away, lent to villages that asked for guards against robbers or escorts for their grain (Dio 56.19.1)."
+    facts: [["Roman soldiers", "perhaps 15,000 to 20,000 (modern estimate)"], ["Warriors against them", "not known"]]
+    doubt: "No writer says where the camp was, or gives a date. World at War's September is a modern estimate, and the days shown here are made up so that the story can run. So is the whole way of the army."
+    view: { center: [9.06000, 52.09000], size_km: [75, 50] }
+  - t: "9-09-20T19:00"
+    title: "Guests at table"
+    body:
+      - "Arminius and Segimerus, two noblemen of the Cherusci, often eat with Varus (Dio 56.19.2). Arminius has fought on Rome's side and holds the rank of a Roman knight. In secret he has won over one leader after another to a plan against the Romans, and a day is set (Velleius 2.118.2-3)."
+      - "Segestes, another nobleman of the Cherusci, tells Varus and asks him to put them all in chains. Varus does not believe it (Velleius 2.118.4). He scolds those who warn him for speaking ill of his friends (Dio 56.19.3)."
+    doubt: "Everything we know of the plan comes from Roman and Greek writers. Dio lived two centuries later. No one on the other side left a word in writing."
+  - t: "9-09-21T07:00"
+    title: "The army sets out"
+    body:
+      - "News comes of a rising far away. The plotters have arranged it, so that Varus will march through country that he believes to be friendly (Dio 56.19.3-4)."
+      - "He takes everybody along: the legions, many wagons and pack animals, and not a few women, children and servants (Dio 56.20.2). Modern writers think that such a column was 15 to 20 km long. The Cherusci ride with it for a while. Then they ask leave to go and fetch their allies."
+      - "Meanwhile the villages kill the soldiers whom they had asked for (Dio 56.19.5)."
+    view: { center: [8.92615, 52.22775], size_km: [75, 50] }
+  - t: "9-09-22T10:00"
+    title: "Out of the woods"
+    body:
+      - "The army is among steep wooded hills, cutting trees and building its own road. A storm comes up. The ground turns slippery round the roots, and the tops of trees break off and fall (Dio 56.20.1-3)."
+      - "Then the enemy is there, on all sides at once. The soldiers walk mixed in with wagons and people without weapons. They cannot form up, and wherever they are attacked they are fewer than the attackers (Dio 56.20.4-5)."
+    doubt: "Some historians think that storms, bogs and dark woods are what Romans expected of Germania, and that Dio painted them in. Florus tells it quite differently: the Germans break into the camp while Varus is holding court (2.30)."
+    view: { center: [8.73625, 52.30541], size_km: [20, 13.2] }
+  - t: "9-09-22T16:00"
+    title: "A camp on a wooded hill"
+    body:
+      - "They find a place on a wooded height and dig in for the night. Most of the wagons, and all that they can do without, they burn or leave behind (Dio 56.21.1)."
+    view: { center: [8.62051, 52.31794], size_km: [12, 7.9] }
+  - t: "9-09-23T08:00"
+    title: "Open country, and woods again"
+    body:
+      - "The next day they march in better order and even reach open country, though they lose people there too. Then the way leads into woods again, and here they lose the most. Horse and foot try to attack together where there is no room, and they run into one another and into the trees (Dio 56.21.1-2)."
+    view: { center: [8.54771, 52.32402], size_km: [20, 13.2] }
+  - t: "9-09-24T08:00"
+    title: "The horsemen ride off"
+    body:
+      - "More and more warriors come. Many had waited to see who would win, and now they hope for plunder (Dio 56.21.4)."
+      - "Vala Numonius, Varus's lieutenant, takes the horsemen and tries to get through to the Rhine. The foot is left without them. He does not get there, and nor do they (Velleius 2.119.4)."
+    doubt: "Velleius does not say when this was."
+    view: { center: [8.38985, 52.34454], size_km: [20, 13.2] }
+  - t: "9-09-25T06:30"
+    title: "Rain, between a hill and a bog"
+    body:
+      - "The fourth day dawns with heavy rain and wind. The soldiers can hardly stand. Their shields are soaked, and bows and javelins are of no use (Dio 56.21.3)."
+      - "The map has them now at Kalkriese, north of Osnabrück. Between the hill in the south and a great bog in the north there is a strip of dry ground about 6 km long, and 1 km wide at its narrowest."
+    doubt: "No ancient writer names Kalkriese. Tacitus only says that the dead lay 'not far from the Teutoburgian Forest', and nobody knows which hills he meant (Annals 1.60). The hills called that today got the name much later, from his book. Most historians think that Kalkriese at least belongs to the battle. Others think of a fight in 15 CE, when Germanicus's general Caecina was attacked."
+    view: { center: [8.12900, 52.40750], size_km: [7.5, 5] }
+  - t: "9-09-25T09:30"
+    title: "A wall of turf"
+    body:
+      - "At the foot of the hill, on a field called the Oberesch, somebody built a wall of turf, about 400 m long. When archaeologists found it in 1990 they took it for an ambush: the Germans stood behind it and attacked the column as it squeezed past."
+      - "When a second bank came to light 125 m further north in 2016, some read the two as the sides of a Roman camp. A dig in 2021 found that the western ditch does not fit such a camp, so the first idea is open again."
+    facts: [["Length", "about 400 m"], ["Height", "perhaps 2 m"], ["Built by", "disputed"]]
+    view: { center: [8.12900, 52.40850], size_km: [2.6, 1.8] }
+  - t: "9-09-25T12:00"
+    title: "Varus gives up"
+    body:
+      - "Varus and his chief officers are wounded and fear being taken alive. They kill themselves. As word of it spreads, those who are left stop fighting. Some do as their general did, and others drop their weapons and let anyone kill them who will (Dio 56.21.5-56.22.1)."
+      - "Of the two prefects of the camp, Lucius Eggius dies in a way that Velleius admires, and Ceionius proposes to surrender (2.119.4)."
+    view: { center: [8.13300, 52.41050], size_km: [4.5, 3] }
+  - t: "9-09-25T15:00"
+    title: "What stayed in the ground"
+    body:
+      - "The ground at Kalkriese has given up thousands of Roman pieces: coins, razors, keys, surgeons' tools, and the iron mask of a horseman's helmet. A soldier's plate armour lay there with an iron shackle for neck and hands at its shoulders. Hairpins and a brooch suggest that women were there. Several people buried their money and never came back for it. No coin is known to be younger than the year 9."
+      - "There are also bones, in pits. The human ones are from seventeen people, all of them men between twenty-five and forty-five, and they lay in the open for years before someone buried them. Remains of eight horses and thirty mules were found as well."
+      - "In 2022 researchers compared the metal of the finds with that from other camps, and found the mark of the Nineteenth Legion, one of the three that Varus lost. The museum calls this strong support and not proof."
+    view: { center: [8.12900, 52.40850], size_km: [2.6, 1.8] }
+  - t: "9-09-26T08:00"
+    title: "The captives"
+    body:
+      - "Some are taken alive. Tribunes and chief centurions are killed at altars in the woods (Tacitus, Annals 1.61). Florus tells of great cruelty to the lawyers from Varus's court (2.30)."
+      - "Others become slaves. Some are bought free by their families years later, but may never set foot in Italy again (Dio 56.22.4). Forty years on, Romans raiding the Chatti still find and free men from Varus's army (Tacitus, Annals 12.27). Of the women and children nobody writes."
+    view: { center: [8.12900, 52.40750], size_km: [7.5, 5] }
+  - t: "9-09-26T09:00"
+    title: "One fort holds out"
+    body:
+      - "In the days that follow, every Roman fort east of the Rhine falls but one. Velleius calls it Aliso. Its archers keep the besiegers off, but nobody comes to help and the food runs out (Dio 56.22.2a-2b; Velleius 2.120.4)."
+      - "One stormy night they slip out, few soldiers and many without weapons. They pass two rings of guards. At the third the women and children, tired and cold and afraid in the dark, call to the soldiers to come back, and all are discovered. They are saved because the besiegers turn to plundering, and because trumpeters blow the signal of a relief force on the march (Dio 56.22.2-3)."
+    doubt: "Where Aliso was is not known. The map looks at Haltern on the Lippe, which many take for it."
+    view: { center: [7.18000, 51.74000], size_km: [120, 80] }
+  - t: "9-09-26T10:00"
+    title: "Rome"
+    body:
+      - "In Rome Augustus lets his hair and beard grow for months, and is said to knock his head against a door and cry: 'Quintilius Varus, give me back my legions!' (Suetonius, Augustus 23)."
+      - "He fears that the Germans will come. No man of military age wants to enrol, so he has them draw lots, takes the property and rights of those who refuse, and has some put to death. The Gauls and Germans who live in Rome have to leave the city (Dio 56.23). Nobody comes over the Rhine."
+    view: { center: [12.48000, 41.89000], size_km: [90, 60] }
+  - t: "9-09-26T11:00"
+    title: "Six years later"
+    body:
+      - "In the year 15 a Roman army under Germanicus comes to the place. Survivors show where the eagles were lost and where Varus fell. Bones lie white on the ground, scattered or in heaps, and skulls are nailed to trees. The soldiers bury them all, not knowing whether they are covering a stranger or a brother (Tacitus, Annals 1.61-62)."
+      - "Two of the three eagles are found in these years, and the third under Claudius (Tacitus, Annals 1.60 and 2.25; Dio 60.8.7). Rome's army goes back to the Rhine, and in the end stays there. The numbers of the three legions are never given out again."
+    view: { center: [8.12900, 52.40750], size_km: [7.5, 5] }
+notes:
+  - "The story follows Cassius Dio (56.18-24), the only full account, written two centuries later. Velleius Paterculus (2.117-120) served in the same army and wrote twenty years after the battle, but only in short. Tacitus tells of the visit to the field in 15 CE (Annals 1.59-62). Florus (2.30) contradicts Dio on how it began."
+  - "Everything on the map before Kalkriese is a guess: the camp on the Weser, the way along the north foot of the hills, the places of the first three days and the order of the column. Only the sequence comes from Dio: an attack in the hills, a camp on a wooded height, open country, woods, and a last day of rain."
+  - "Kalkriese is the best-founded place for the end of the battle, or for part of it, and it is not proved. For it speak the coins, none known to be later than 9 CE, some of them stamped VAR, the bones that lay long in the open, and the metal of the Nineteenth Legion. Against it, critics such as Peter Kehne and Reinhard Wolters say that the finds cannot be dated so closely that Caecina's battle of 15 CE is ruled out, that no find names one of the three legions for certain, and that the ground does not fit the texts."
+  - "The dates are made up. Dio, Velleius and Suetonius give none. The bones of mules at Kalkriese point to late summer or autumn."
+  - "The names of peoples stand only where a source has them. 'Germans' is what the Romans called them. They were many peoples, and Arminius's alliance was a new thing."
+sources:
+  - { title: "Cassius Dio, Roman History 56.18-24 and 60.8, trans. E. Cary (Loeb), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/56*.html" }
+  - { title: "Velleius Paterculus, Roman History 2.117-120, trans. F. W. Shipley (Loeb), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Velleius_Paterculus/2D*.html" }
+  - { title: "Tacitus, Annals 1.59-62, 2.25 and 12.27, trans. J. Jackson (Loeb), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Tacitus/Annals/1D*.html" }
+  - { title: "Florus, Epitome 2.30, trans. E. S. Forster (Loeb), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Florus/Epitome/2E*.html" }
+  - { title: "Suetonius, Augustus 23, trans. J. C. Rolfe (Loeb), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Suetonius/12Caesars/Augustus*.html" }
+  - { title: "Strabo, Geography 7.1.4, trans. H. L. Jones (Loeb), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/7A*.html" }
+  - { title: "Varusschlacht im Osnabrücker Land, Museum und Park Kalkriese: the metal of the Nineteenth Legion", url: "https://www.kalkriese-varusschlacht.de/die-varusschlacht/metallurgischer-fingerabdruck-1.html" }
+  - { title: "Wikipedia (German), Varusschlacht", url: "https://de.wikipedia.org/wiki/Varusschlacht" }
+  - { title: "Wikipedia (German), Fundregion Kalkriese", url: "https://de.wikipedia.org/wiki/Fundregion_Kalkriese" }
+  - { title: "Wikipedia, Kalkriese", url: "https://en.wikipedia.org/wiki/Kalkriese" }
+  - { title: "Wikipedia (German), Caeliusstein", url: "https://de.wikipedia.org/wiki/Caeliusstein" }

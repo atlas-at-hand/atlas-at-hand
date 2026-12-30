@@ -1,18 +1,22 @@
 id: bar-confederation
 name: Bar Confederation
-start: "1768"
+start: "1768-02-29"
 end: "1772"
-tier: C
+tier: B
 summary: In February 1768 Polish nobles formed a confederation at Bar in Podolia against Russian domination, King Stanisław August and the rights for Protestants and Orthodox that Russia had forced on the Sejm. Four years of guerrilla war against Russian troops followed, during which Cossacks in Russian service, chasing confederates, raided the Ottoman border town of Balta, which helped start the Russo-Turkish War of 1768–1774. The last strongholds, among them Częstochowa, fell in 1772, the year Russia, Prussia and Austria took almost a third of Poland–Lithuania in the First Partition.
-countries: [pl, lt, by, ua, ru]
+countries: [pl, lt, by, ua, ru, lv, de, at]
 sides:
   - id: bar
     name: Bar Confederates
     ink: brown
+    moves: Confederate moves
+    success: Confederate success
   - id: ru
     name: Russian Empire and the royal government
     polities: [russia]
     ink: green
+    moves: Russian and royal moves
+    success: Russian and royal success
 notes:
   - Dates are New Style (Gregorian).
 sources:
@@ -20,3 +24,152 @@ sources:
     url: https://en.wikipedia.org/wiki/Bar_Confederation
   - title: First Partition of Poland (Wikipedia)
     url: https://en.wikipedia.org/wiki/First_Partition_of_Poland
+  - title: "Battle of Orzechowo (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Battle_of_Orzechowo
+  - title: "Battle of Lanckorona (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Battle_of_Lanckorona
+  - title: "Battle of Stołowicze (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Battle_of_Sto%C5%82owicze
+  - title: "Massacre of Uman (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Massacre_of_Uman
+  - title: "Casimir Pulaski (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Casimir_Pulaski
+  - title: "W. Lyon Blease, Suvorof (Constable, 1920), Internet Archive"
+    url: https://archive.org/details/suvorofa00bleauoft
+steps:
+  - title: Bar, Kraków and the revolt in Ukraine
+    date: February – October 1768
+    when: "1768-02-29"
+    borders: "1768-08-22"
+    countries: [ua, pl, by, ru]
+    body:
+      - Russia had put Stanisław August on the Polish throne in 1764, and its ambassador, Nikolai Repnin, had opponents in the Sejm arrested and sent to Russia. Under his pressure the Sejm gave Protestants and Orthodox Christians equal political rights and accepted Russia as guarantor of the constitution. On 29 February 1768 a group of nobles signed a confederation at Bar in Podolia, a lawful form of armed protest in Poland, for the Catholic faith and the old liberties of the nobility. Russian and royal troops took Bar on 20 June and Kraków, which had joined them, in August, and many confederates crossed into Ottoman Moldavia.
+      - In May the Orthodox peasants and Cossacks of right-bank Ukraine rose against their Polish lords, the revolt called the Koliivshchyna. At Uman in June they massacred Poles and Jews who had taken refuge in the town. Older accounts give 20,000 dead, and historians today think of some 2,000. Russian and Polish troops put the revolt down, with many hangings. Cossacks chasing confederates also raided Balta on the Ottoman side of the border, and in the autumn the sultan declared war on Russia. That war drew away Russian troops and kept the confederation alive.
+    facts:
+      - [Confederation signed, "29 February 1768, at Bar"]
+      - [Bar taken, "20 June 1768"]
+      - [Kraków taken, "22 August 1768"]
+    markers:
+      - kind: event
+        side: bar
+        name: Bar
+        date: 29 February 1768
+        text: The act of confederation is signed. Russian and royal troops take the town on 20 June.
+        lonlat: [27.68, 49.08]
+      - kind: event
+        name: Uman
+        date: June 1768
+        text: Rebel peasants and Cossacks take the town and kill Poles and Jews for three days, perhaps 2,000 people.
+        lonlat: [30.22, 48.75]
+      - kind: event
+        name: Balta
+        date: Summer 1768
+        text: Cossacks in Russian service raid the Ottoman border town. The Ottoman Empire makes it a reason for war.
+        lonlat: [29.62, 47.94]
+      - kind: taken
+        side: ru
+        name: Kraków
+        date: 22 August 1768
+        text: Royal and Russian troops take back the city after a siege.
+        lonlat: [19.94, 50.06]
+    arrows:
+      - side: bar
+        label: Into Moldavia
+        via: [[27.68, 49.08], [27.3, 48.75], [26.9, 48.45], [26.7, 48.2]]
+  - title: Lanckorona and Stołowicze
+    date: September 1769 – September 1771
+    when: "1769-09-13"
+    borders: "1771-09-24"
+    countries: [pl, by, ru]
+    commanders: [suvorov]
+    body:
+      - The confederates never had one army. Bands of nobles rode out from castles and monasteries, took money and food from the villages and scattered when Russian columns came. One of those columns, a few hundred men based on Lublin, was led by Alexander Suvorov, then a brigadier. On 13 September 1769 at Orzechowo he beat Kazimierz Pułaski, who had about 2,000 men, and was made a general for it. The confederates’ council, which met on Austrian and Hungarian soil, declared the king dethroned in October 1770, and France sent money and an officer, Charles François Dumouriez, to train an infantry and strengthen a chain of forts near Kraków.
+      - In February 1771 Suvorov failed to storm the castle of Lanckorona and was grazed by a bullet. On 21 May he met Dumouriez’s army on the ridge beside it and broke it in half an hour. About 500 confederates were killed and 200 taken. In September Michał Kazimierz Ogiński, grand hetman of Lithuania, joined the confederates and beat a Russian detachment. Suvorov marched against him and fell on his camp at Stołowicze in the dark on 24 September with fewer than 1,000 men, took hundreds of prisoners and all his guns, and ended the war in Lithuania.
+    facts:
+      - [Battle of Orzechowo, "13 September 1769, Russian victory"]
+      - [Battle of Lanckorona, "21 May 1771, Russian victory"]
+      - [Battle of Stołowicze, "24 September 1771, Russian victory"]
+    markers:
+      - kind: battle
+        side: ru
+        name: Battle of Orzechowo
+        date: 13 September 1769
+        text: Suvorov, with 320 to 450 men, beats a much larger body of confederate horsemen south of Brest.
+        lonlat: [23.75, 51.8]
+      - kind: battle
+        side: ru
+        name: Battle of Lanckorona
+        date: 21 May 1771
+        text: Cossacks and cavalry charge uphill, and Dumouriez’s troops give way. The castle itself holds out until 1772.
+        lonlat: [19.71, 49.85]
+        lp: b
+      - kind: battle
+        side: ru
+        name: Battle of Stołowicze
+        date: 24 September 1771
+        text: A night attack scatters Ogiński’s army, and he flees abroad.
+        lonlat: [26.03, 53.21]
+    arrows:
+      - side: ru
+        label: Suvorov
+        phase: 1
+        via: [[22.57, 51.25], [21.75, 50.68], [20.95, 50.02], [20.3, 49.93], [19.78, 49.86]]
+      - side: ru
+        phase: 2
+        via: [[22.57, 51.25], [23.2, 51.75], [23.68, 52.08], [24.6, 52.5], [25.4, 52.9], [25.98, 53.18]]
+  - title: Wawel, Częstochowa and the First Partition
+    date: November 1771 – 1772
+    when: "1771-11-03"
+    borders: "1772-08-13"
+    countries: [pl, by, lv, ua, ru, de, at]
+    commanders: [suvorov]
+    body:
+      - On 3 November 1771 confederates seized the king in a Warsaw street. He got away the same night, but the attempt cost them much sympathy abroad, and Austria expelled their council. On a winter night in early 1772 French officers and confederates crept into Wawel Castle in Kraków through a drain and took it. Suvorov came to besiege it and failed to storm it, and the garrison gave up from hunger at the end of April. He gave the French commander, Choisy, his sword back. Tyniec fell in July and Częstochowa in August.
+      - Meanwhile Russia, Prussia and Austria had agreed to take land. By the conventions of 5 August 1772 Poland–Lithuania lost almost a third of its territory. None of the people who lived there had been asked, and the Sejm was made to consent the next year with foreign troops in Warsaw. About 5,000 captured confederates, some with their families, were sent to Siberia. The Russian colonel Ivan Drewitz was accused of having prisoners’ hands cut off.
+    facts:
+      - [The king abducted, "3 November 1771"]
+      - [Wawel Castle surrendered, "28 April 1772"]
+      - [First Partition, "5 August 1772"]
+    markers:
+      - kind: event
+        side: bar
+        name: The king abducted
+        date: 3 November 1771
+        text: Confederates seize Stanisław August near his palace. He is free again within hours.
+        lonlat: [21.01, 52.24]
+      - kind: siege
+        side: ru
+        name: Wawel Castle
+        date: February – April 1772
+        text: Taken by surprise by Choisy’s men, then starved out by Suvorov.
+        lonlat: [19.94, 50.05]
+      - kind: siege
+        side: ru
+        name: Częstochowa
+        date: August 1772
+        text: The fortified monastery of Jasna Góra, the confederates’ strongest place, surrenders ten weeks after Pułaski has left it.
+        lonlat: [19.1, 50.81]
+    areas:
+      - style: gained
+        side: ru
+        label: Taken by Russia, 1772 (approximate)
+        atoms: [LV-REZ, LV-DGV!, BY-HO~ru1772, BY-MA~ru1772, BY-VI!]
+      - style: lost
+        side: bar
+        label: Taken by Prussia, 1772 (approximate)
+        atoms: [PL-PM!, PL-PM~de1930, PL-PM~eprussia, PL-KP!, PL-KP~netze, PL-WP~de1930, PL-WN~warm]
+      - style: lost
+        side: bar
+        label: Taken by Austria, 1772 (approximate)
+        atoms: [PL-MA~galicia, PL-PK, PL-SL~polLes!, UA-46, UA-26, UA-61]
+outcome:
+  title: The confederation beaten, and a third of the country lost
+  borders: "1772-09"
+  body:
+    - The confederates had taken up arms against Russian control and ended with more of it. Russia kept its hold on the king and what was left of the state. Austria took the most people, about 2.65 million, in the south; Russia about 1.3 million in the east; and Prussia, with the smallest share, about 580,000 and the lower Vistula, on which much of Poland’s trade went out to sea.
+    - Some 100,000 nobles are thought to have taken part, in about 500 clashes. Pułaski left the country and was killed in 1779 fighting for American independence. The shock of the partition led to reforms, among them the Commission of National Education of 1773, often called the first ministry of education in Europe. In Poland the confederation has been remembered both as the first national rising and as the last revolt of a selfish nobility.
+  facts:
+    - [Result, "Russian and royal victory; First Partition of Poland–Lithuania"]
+    - [Poland–Lithuania lost, "almost a third of its territory, to Russia, Prussia and Austria"]
+    - [Sent to Siberia, "about 5,000 confederates"]
+    - [Treaties, "Partition conventions of 5 August 1772"]
