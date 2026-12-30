@@ -1532,6 +1532,20 @@ export type Shape =
   | { kind: 'knoll'; width: number; depth: number; height: number; stone?: number }
   | { kind: 'junk'; length: number; height: number; masts?: 1 | 2 | 3; furled?: boolean; count?: number; spread?: number }
   | { kind: 'pans'; width: number; depth: number; across: number; along: number }
+  /**
+   * York (york.ts). `minster`: a church on a cross with a square east end, whose `choir` may be lower than its nave, a square tower or a `spire`
+   * over the `crossing`, west `towers` that high or none, and a `chapter` house north of it. `burned` is the part without a roof. `motte`: a mound
+   * as wide as its foot with a `keep` that is `tall`, of timber, whole of stone on four lobes, its empty shell, or that with a deck. `bar`: a gate
+   * with hanging `turrets`, a `barbican` that reaches so far out and a house of timber at the `back`. `multangular`: a tower of ten sides, of whose
+   * height the uppermost metres were `raised` in the Middle Ages.
+   */
+  | {
+      kind: 'eboracan'; form: 'minster'; width: number; depth: number; height: number; transept: number; crossing: number; towers?: number; spire?: number; chapter?: boolean; choir?: number;
+      burned?: 'nave' | 'choir' | 'transept';
+    }
+  | { kind: 'eboracan'; form: 'motte'; width: number; height: number; keep?: 'timber' | 'stone' | 'shell' | 'deck'; tall?: number }
+  | { kind: 'eboracan'; form: 'bar'; width: number; depth: number; height: number; barbican?: number; turrets?: boolean; back?: boolean }
+  | { kind: 'eboracan'; form: 'multangular'; width: number; height: number; raised?: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';
