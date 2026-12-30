@@ -98,6 +98,13 @@ def test_a_large_hall_without_a_year_is_from_after_the_war():
     assert min(modern._by_size(6, 2000, "industrial", np.random.default_rng(i)) for i in range(50)) >= 1948
 
 
+def test_a_large_building_has_windows_if_it_is_high_and_is_a_hall_if_it_is_low():
+    def kind(use, walls):
+        row = Outline("w1", {"building": use}, shapely.box(0, 0, 60, 60), shapely.Point(30, 30))
+        return modern.looks(row, 1975, walls, np.random.default_rng(0))[0]
+    assert [kind("yes", 18), kind("retail", 18), kind("yes", 7), kind("industrial", 18)] == ["flats", "flats", "hall", "hall"]
+
+
 def test_the_railway_on_the_citys_bank_is_younger_than_the_one_across_the_river():
     bank = shapely.box(0, -20_000, 20_000, 20_000)
     line = {"surface": "rail", "from": 1860}

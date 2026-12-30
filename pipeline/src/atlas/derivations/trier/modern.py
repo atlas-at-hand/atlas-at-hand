@@ -39,6 +39,9 @@ LISTED = 14.0
 # than the first number, or more than the second under any roof.
 KEPT, WITHIN = 1900, (900, 3000)
 HIGH = 24
+# A large building of these uses is a hall, unless its walls are this high in metres: then it has floors with windows.
+FLOORED = {"yes", "office", "school", "university", "hospital", "retail", "commercial"}
+STOREYS = 11
 
 
 @dataclass
@@ -198,7 +201,7 @@ def looks(row: Outline, year: int, walls: float, rng: np.random.Generator) -> tu
     use, area = row.tags["building"], row.shape.area
     if use in CHURCHES:
         return "church", False
-    if use in HALLS or (area > 2500 and use in ("yes", "industrial", "university", "school", "hospital", "office")):
+    if (use in HALLS or (use in FLOORED and area > 2500)) and not (use in FLOORED and walls >= STOREYS):
         return "hall", True
     if use in HOUSES or (area < 170 and walls < 7.5 and year >= 1880):
         return "villa" if year < 1945 or rng.random() < 0.4 else "semi", False
