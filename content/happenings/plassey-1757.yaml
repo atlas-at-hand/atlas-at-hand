@@ -1,0 +1,544 @@
+id: plassey-1757
+name: "Battle of Plassey"
+kind: battle
+summary: "Robert Clive stands with 3,000 men of the English East India Company before the great army of the Nawab of Bengal. Most of that army does not fight, because its generals and the richest bankers of Bengal have sold their ruler beforehand."
+checked: false
+war: british-conquest-of-bengal
+step: 3
+start: 1757-06-05T09:00
+end: 1757-08-31T18:00
+view: {center: [88.24945, 23.80114], size_km: [4, 3.2]}
+sides:
+  - {id: company, name: "English East India Company", ink: red}
+  - {id: nawab, name: "Army of the Nawab of Bengal", ink: green}
+  - {id: people, name: "People of Bengal", ink: olive}
+units:
+  - id: boats
+    side: company
+    name: "The Company’s boats"
+    short: "Boats"
+    type: ship
+    track:
+      - {t: 1757-06-05T09:00, at: [88.36950, 22.86700], state: formed, facing: 0, frontage_m: 60, depth_m: 700}
+      - {t: 1757-06-13T09:00, at: [88.36950, 22.86700], state: moving, facing: 0, frontage_m: 60, depth_m: 700, note: "Rowers and hauliers from Bengal pull 200 boats against the stream."}
+      - {t: 1757-06-14T15:00, at: [88.36000, 23.22000], state: formed, facing: 0, frontage_m: 60, depth_m: 700, note: "At Kalna Watts joins the army. He has fled from Murshidabad."}
+      - {t: 1757-06-15T06:00, at: [88.36000, 23.22000], state: moving, facing: 0, frontage_m: 60, depth_m: 700}
+      - {t: 1757-06-16T17:00, at: [88.26000, 23.51000], state: formed, facing: 0, frontage_m: 60, depth_m: 700}
+      - {t: 1757-06-18T06:00, at: [88.26000, 23.51000], state: moving, facing: 0, frontage_m: 60, depth_m: 700}
+      - {t: 1757-06-19T18:00, at: [88.13700, 23.64400], state: formed, facing: 20, frontage_m: 60, depth_m: 700, note: "Katwa. A store with rice for 10,000 men for a year is found here."}
+      - {t: 1757-06-22T05:20, at: [88.13700, 23.64400], state: moving, facing: 20, frontage_m: 60, depth_m: 700, note: "The army crosses the river."}
+      - {t: 1757-06-22T16:30, at: [88.14500, 23.65200], state: moving, facing: 30, frontage_m: 60, depth_m: 700}
+      - {t: 1757-06-23T01:00, at: [88.23782, 23.79066], state: formed, facing: 28, frontage_m: 40, depth_m: 400, note: "The boats lie beside the grove."}
+      - {t: 1757-06-23T18:30, at: [88.23782, 23.79066], state: formed, facing: 28, frontage_m: 40, depth_m: 400}
+      - {t: 1757-06-24T06:00, at: [88.23782, 23.79066], state: gone, facing: 28, frontage_m: 40, depth_m: 400}
+  - id: europeans
+    side: company
+    name: "The Company’s Europeans"
+    short: "Europeans"
+    type: infantry
+    strength: 750
+    commander: clive
+    track:
+      - {t: 1757-06-23T01:00, at: [88.24558, 23.79462], state: formed, facing: 23, frontage_m: 260, depth_m: 40, note: "They lie down among the mango trees."}
+      - {t: 1757-06-23T06:30, at: [88.24558, 23.79462], state: moving, facing: 23, frontage_m: 260, depth_m: 40}
+      - {t: 1757-06-23T07:15, at: [88.24801, 23.79587], state: formed, facing: 23, frontage_m: 260, depth_m: 40, note: "About 650 foot soldiers, and with them 100 topasses, Christians of mixed Portuguese and Indian descent."}
+      - {t: 1757-06-23T08:00, at: [88.24801, 23.79587], state: engaged, facing: 23, frontage_m: 260, depth_m: 40}
+      - {t: 1757-06-23T08:35, at: [88.24801, 23.79587], state: moving, facing: 23, frontage_m: 260, depth_m: 40, note: "They fall back behind the low bank of the grove."}
+      - {t: 1757-06-23T08:50, at: [88.24558, 23.79462], state: engaged, facing: 23, frontage_m: 260, depth_m: 40}
+      - {t: 1757-06-23T14:45, at: [88.24558, 23.79462], state: moving, facing: 23, frontage_m: 260, depth_m: 40}
+      - {t: 1757-06-23T15:15, at: [88.24842, 23.80052], state: engaged, facing: 358, frontage_m: 260, depth_m: 40}
+      - {t: 1757-06-23T16:00, at: [88.24865, 23.80405], state: engaged, facing: 358, frontage_m: 260, depth_m: 40}
+      - {t: 1757-06-23T16:30, at: [88.24865, 23.80405], state: moving, facing: 351, frontage_m: 260, depth_m: 40, note: "The whole line goes forward."}
+      - {t: 1757-06-23T17:00, at: [88.24855, 23.81077], state: formed, facing: 20, frontage_m: 260, depth_m: 40}
+      - {t: 1757-06-23T18:00, at: [88.24855, 23.81077], state: moving, facing: 20, frontage_m: 260, depth_m: 40}
+      - {t: 1757-06-23T20:00, at: [88.26200, 23.87500], state: formed, facing: 20, frontage_m: 260, depth_m: 40, note: "They sleep at Daudpur, six miles on."}
+      - {t: 1757-06-24T14:00, at: [88.26200, 23.87500], state: gone, facing: 20, frontage_m: 260, depth_m: 40}
+  - id: sepoys-right
+    side: company
+    name: "Sepoys, right"
+    short: "Sepoys"
+    type: infantry
+    strength: 1050
+    track:
+      - {t: 1757-06-23T01:00, at: [88.24617, 23.79273], state: formed, facing: 23, frontage_m: 260, depth_m: 40, note: "They lie down among the mango trees."}
+      - {t: 1757-06-23T06:30, at: [88.24617, 23.79273], state: moving, facing: 23, frontage_m: 260, depth_m: 40}
+      - {t: 1757-06-23T07:15, at: [88.25088, 23.79473], state: formed, facing: 23, frontage_m: 260, depth_m: 40, note: "Indian foot soldiers in the Company's pay. The 2,100 of them are two thirds of Clive's army."}
+      - {t: 1757-06-23T08:00, at: [88.25088, 23.79473], state: engaged, facing: 23, frontage_m: 260, depth_m: 40}
+      - {t: 1757-06-23T08:35, at: [88.25088, 23.79473], state: moving, facing: 23, frontage_m: 260, depth_m: 40, note: "They fall back behind the low bank of the grove."}
+      - {t: 1757-06-23T08:50, at: [88.24617, 23.79273], state: engaged, facing: 23, frontage_m: 260, depth_m: 40}
+      - {t: 1757-06-23T14:45, at: [88.24617, 23.79273], state: moving, facing: 23, frontage_m: 260, depth_m: 40}
+      - {t: 1757-06-23T15:15, at: [88.24994, 23.79993], state: engaged, facing: 358, frontage_m: 260, depth_m: 40}
+      - {t: 1757-06-23T16:00, at: [88.25077, 23.80450], state: engaged, facing: 358, frontage_m: 260, depth_m: 40}
+      - {t: 1757-06-23T16:30, at: [88.25077, 23.80450], state: moving, facing: 351, frontage_m: 260, depth_m: 40, note: "The whole line goes forward."}
+      - {t: 1757-06-23T17:00, at: [88.25063, 23.81201], state: formed, facing: 20, frontage_m: 260, depth_m: 40}
+      - {t: 1757-06-23T18:00, at: [88.25063, 23.81201], state: moving, facing: 20, frontage_m: 260, depth_m: 40}
+      - {t: 1757-06-23T20:00, at: [88.26200, 23.87500], state: formed, facing: 20, frontage_m: 260, depth_m: 40, note: "They sleep at Daudpur, six miles on."}
+      - {t: 1757-06-24T14:00, at: [88.26200, 23.87500], state: gone, facing: 20, frontage_m: 260, depth_m: 40}
+  - id: sepoys-left
+    side: company
+    name: "Sepoys, left"
+    short: "Sepoys"
+    type: infantry
+    strength: 1050
+    track:
+      - {t: 1757-06-23T01:00, at: [88.24458, 23.79551], state: formed, facing: 23, frontage_m: 200, depth_m: 40, note: "They lie down among the mango trees."}
+      - {t: 1757-06-23T06:30, at: [88.24458, 23.79551], state: moving, facing: 23, frontage_m: 200, depth_m: 40}
+      - {t: 1757-06-23T07:15, at: [88.24540, 23.79695], state: formed, facing: 23, frontage_m: 200, depth_m: 40, note: "The other half of the sepoys, next to the hunting lodge."}
+      - {t: 1757-06-23T08:00, at: [88.24540, 23.79695], state: engaged, facing: 23, frontage_m: 200, depth_m: 40}
+      - {t: 1757-06-23T08:35, at: [88.24540, 23.79695], state: moving, facing: 23, frontage_m: 200, depth_m: 40, note: "They fall back behind the low bank of the grove."}
+      - {t: 1757-06-23T08:50, at: [88.24458, 23.79551], state: engaged, facing: 23, frontage_m: 200, depth_m: 40}
+      - {t: 1757-06-23T14:45, at: [88.24458, 23.79551], state: moving, facing: 23, frontage_m: 200, depth_m: 40}
+      - {t: 1757-06-23T15:15, at: [88.24667, 23.80069], state: engaged, facing: 358, frontage_m: 200, depth_m: 40}
+      - {t: 1757-06-23T16:00, at: [88.24685, 23.80399], state: engaged, facing: 358, frontage_m: 200, depth_m: 40}
+      - {t: 1757-06-23T16:30, at: [88.24685, 23.80399], state: moving, facing: 351, frontage_m: 200, depth_m: 40, note: "The whole line goes forward."}
+      - {t: 1757-06-23T17:00, at: [88.24674, 23.80969], state: formed, facing: 20, frontage_m: 200, depth_m: 40}
+      - {t: 1757-06-23T18:00, at: [88.24674, 23.80969], state: moving, facing: 20, frontage_m: 200, depth_m: 40}
+      - {t: 1757-06-23T20:00, at: [88.26200, 23.87500], state: formed, facing: 20, frontage_m: 200, depth_m: 40, note: "They sleep at Daudpur, six miles on."}
+      - {t: 1757-06-24T14:00, at: [88.26200, 23.87500], state: gone, facing: 20, frontage_m: 200, depth_m: 40}
+  - id: guns
+    side: company
+    name: "Two guns and two howitzers"
+    short: "Guns"
+    type: artillery
+    track:
+      - {t: 1757-06-23T01:00, at: [88.24498, 23.79338], state: formed, facing: 23, frontage_m: 90, depth_m: 30}
+      - {t: 1757-06-23T06:30, at: [88.24498, 23.79338], state: moving, facing: 23, frontage_m: 90, depth_m: 30}
+      - {t: 1757-06-23T07:15, at: [88.24625, 23.79888], state: formed, facing: 23, frontage_m: 90, depth_m: 30, note: "They stand behind two brick kilns, 200 yards ahead."}
+      - {t: 1757-06-23T08:00, at: [88.24625, 23.79888], state: engaged, facing: 23, frontage_m: 90, depth_m: 30}
+      - {t: 1757-06-23T08:50, at: [88.24625, 23.79888], state: engaged, facing: 23, frontage_m: 90, depth_m: 30}
+      - {t: 1757-06-23T14:25, at: [88.24625, 23.79888], state: engaged, facing: 23, frontage_m: 90, depth_m: 30}
+      - {t: 1757-06-23T14:30, at: [88.24625, 23.79888], state: moving, facing: 358, frontage_m: 90, depth_m: 30}
+      - {t: 1757-06-23T15:15, at: [88.24852, 23.80194], state: engaged, facing: 358, frontage_m: 90, depth_m: 30}
+      - {t: 1757-06-23T16:30, at: [88.24852, 23.80194], state: moving, facing: 358, frontage_m: 90, depth_m: 30}
+      - {t: 1757-06-23T17:00, at: [88.24843, 23.80833], state: formed, facing: 20, frontage_m: 90, depth_m: 30}
+      - {t: 1757-06-23T18:00, at: [88.24843, 23.80833], state: gone, facing: 20, frontage_m: 90, depth_m: 30}
+  - id: french
+    side: nawab
+    name: "Frenchmen under Sinfray"
+    short: "French"
+    type: artillery
+    commander: sinfray
+    track:
+      - {t: 1757-06-23T05:30, at: [88.24854, 23.80975], state: moving, facing: 197, frontage_m: 110, depth_m: 30, note: "Some 40 to 50 men who got away when the English took Chandannagar in March, with four light guns."}
+      - {t: 1757-06-23T06:45, at: [88.24838, 23.80266], state: formed, facing: 197, frontage_m: 110, depth_m: 30}
+      - {t: 1757-06-23T08:00, at: [88.24838, 23.80266], state: engaged, facing: 197, frontage_m: 110, depth_m: 30, note: "The first shot of the day comes from here."}
+      - {t: 1757-06-23T14:30, at: [88.24838, 23.80266], state: engaged, facing: 197, frontage_m: 110, depth_m: 30}
+      - {t: 1757-06-23T14:35, at: [88.24838, 23.80266], state: moving, facing: 20, frontage_m: 110, depth_m: 30, note: "Left alone, they carry their guns back to the redoubt."}
+      - {t: 1757-06-23T15:00, at: [88.24841, 23.80783], state: moving, facing: 20, frontage_m: 110, depth_m: 30}
+      - {t: 1757-06-23T15:05, at: [88.24842, 23.80886], state: engaged, facing: 197, frontage_m: 110, depth_m: 30}
+      - {t: 1757-06-23T16:40, at: [88.24842, 23.80886], state: engaged, facing: 197, frontage_m: 110, depth_m: 30}
+      - {t: 1757-06-23T16:45, at: [88.24842, 23.80886], state: routed, facing: 20, frontage_m: 110, depth_m: 30}
+      - {t: 1757-06-23T17:30, at: [88.24964, 23.81549], state: gone, facing: 20, frontage_m: 110, depth_m: 30}
+  - id: mirmadan-men
+    side: nawab
+    name: "Men of Mir Madan and Mohan Lal"
+    short: "Mir Madan"
+    type: infantry
+    commander: mohanlal
+    track:
+      - {t: 1757-06-23T05:00, at: [88.24959, 23.81139], state: formed, facing: 197, frontage_m: 350, depth_m: 250}
+      - {t: 1757-06-23T05:30, at: [88.24959, 23.81139], state: moving, facing: 197, frontage_m: 350, depth_m: 250}
+      - {t: 1757-06-23T06:45, at: [88.24960, 23.80584], state: formed, facing: 197, frontage_m: 350, depth_m: 250, note: "Orme has 5,000 horsemen and 7,000 men on foot here, the part of the army that is loyal to the Nawab."}
+      - {t: 1757-06-23T08:00, at: [88.24960, 23.80584], state: engaged, facing: 197, frontage_m: 350, depth_m: 250}
+      - {t: 1757-06-23T11:30, at: [88.24957, 23.80473], state: engaged, facing: 197, frontage_m: 350, depth_m: 250, note: "They push forward little by little."}
+      - {t: 1757-06-23T14:00, at: [88.24957, 23.80473], state: engaged, facing: 197, frontage_m: 350, depth_m: 250}
+      - {t: 1757-06-23T14:10, at: [88.24957, 23.80473], state: engaged, facing: 197, frontage_m: 350, depth_m: 250}
+      - {t: 1757-06-23T14:15, at: [88.24957, 23.80473], state: moving, facing: 20, frontage_m: 350, depth_m: 250, note: "Mohan Lal has obeyed the order to go back. When the men see it, they lose heart."}
+      - {t: 1757-06-23T14:45, at: [88.24929, 23.80997], state: moving, facing: 20, frontage_m: 350, depth_m: 250}
+      - {t: 1757-06-23T14:50, at: [88.24924, 23.81084], state: engaged, facing: 197, frontage_m: 350, depth_m: 250}
+      - {t: 1757-06-23T16:35, at: [88.24957, 23.81136], state: engaged, facing: 197, frontage_m: 350, depth_m: 250}
+      - {t: 1757-06-23T16:40, at: [88.24959, 23.81139], state: routed, facing: 20, frontage_m: 350, depth_m: 250}
+      - {t: 1757-06-23T17:30, at: [88.25037, 23.81864], state: gone, facing: 20, frontage_m: 350, depth_m: 250}
+  - id: durlabh-men
+    side: nawab
+    name: "Troops of Rai Durlabh"
+    short: "Rai Durlabh"
+    type: cavalry
+    commander: durlabh
+    track:
+      - {t: 1757-06-23T05:00, at: [88.25389, 23.81261], state: formed, facing: 200, frontage_m: 700, depth_m: 120}
+      - {t: 1757-06-23T05:30, at: [88.25389, 23.81261], state: moving, facing: 200, frontage_m: 700, depth_m: 120}
+      - {t: 1757-06-23T07:15, at: [88.25613, 23.80547], state: formed, facing: 234, frontage_m: 700, depth_m: 120, note: "Their chief is in the plot. They stand and look on."}
+      - {t: 1757-06-23T13:55, at: [88.25613, 23.80547], state: formed, facing: 234, frontage_m: 700, depth_m: 120}
+      - {t: 1757-06-23T14:00, at: [88.25613, 23.80547], state: moving, facing: 20, frontage_m: 700, depth_m: 120}
+      - {t: 1757-06-23T14:55, at: [88.25520, 23.81330], state: moving, facing: 20, frontage_m: 700, depth_m: 120}
+      - {t: 1757-06-23T15:00, at: [88.25511, 23.81401], state: formed, facing: 200, frontage_m: 700, depth_m: 120}
+      - {t: 1757-06-23T16:50, at: [88.25511, 23.81401], state: gone, facing: 200, frontage_m: 700, depth_m: 120}
+  - id: yarlutf
+    side: nawab
+    name: "Troops of Yar Lutf Khan"
+    short: "Yar Lutf"
+    type: cavalry
+    track:
+      - {t: 1757-06-23T05:00, at: [88.25783, 23.81225], state: formed, facing: 200, frontage_m: 600, depth_m: 120}
+      - {t: 1757-06-23T05:30, at: [88.25783, 23.81225], state: moving, facing: 200, frontage_m: 600, depth_m: 120}
+      - {t: 1757-06-23T07:10, at: [88.25896, 23.79852], state: moving, facing: 200, frontage_m: 600, depth_m: 120}
+      - {t: 1757-06-23T07:15, at: [88.25902, 23.79783], state: formed, facing: 266, frontage_m: 600, depth_m: 120, note: "Yar Lutf Khan is in the plot too."}
+      - {t: 1757-06-23T13:55, at: [88.25902, 23.79783], state: formed, facing: 266, frontage_m: 600, depth_m: 120}
+      - {t: 1757-06-23T14:00, at: [88.25902, 23.79783], state: moving, facing: 20, frontage_m: 600, depth_m: 120}
+      - {t: 1757-06-23T15:25, at: [88.25814, 23.81159], state: moving, facing: 20, frontage_m: 600, depth_m: 120}
+      - {t: 1757-06-23T15:30, at: [88.25809, 23.81240], state: formed, facing: 200, frontage_m: 600, depth_m: 120}
+      - {t: 1757-06-23T16:50, at: [88.25809, 23.81240], state: gone, facing: 200, frontage_m: 600, depth_m: 120}
+  - id: mirjafar-men
+    side: nawab
+    name: "Troops of Mir Jafar"
+    short: "Mir Jafar"
+    type: cavalry
+    commander: mirjafar
+    track:
+      - {t: 1757-06-23T05:00, at: [88.25988, 23.81144], state: formed, facing: 200, frontage_m: 800, depth_m: 120}
+      - {t: 1757-06-23T05:30, at: [88.25988, 23.81144], state: moving, facing: 200, frontage_m: 800, depth_m: 120}
+      - {t: 1757-06-23T07:40, at: [88.25633, 23.79233], state: moving, facing: 200, frontage_m: 800, depth_m: 120}
+      - {t: 1757-06-23T07:45, at: [88.25619, 23.79160], state: formed, facing: 298, frontage_m: 800, depth_m: 120, note: "They reach round the Company's flank and do not fire."}
+      - {t: 1757-06-23T14:05, at: [88.25619, 23.79160], state: formed, facing: 298, frontage_m: 800, depth_m: 120}
+      - {t: 1757-06-23T14:10, at: [88.25619, 23.79160], state: moving, facing: 20, frontage_m: 800, depth_m: 120, note: "They are the last to leave."}
+      - {t: 1757-06-23T14:45, at: [88.25384, 23.79493], state: moving, facing: 20, frontage_m: 800, depth_m: 120}
+      - {t: 1757-06-23T14:50, at: [88.25350, 23.79541], state: formed, facing: 300, frontage_m: 800, depth_m: 120, note: "Near the grove they stop and turn. The English do not know who they are and fire on them."}
+      - {t: 1757-06-23T15:20, at: [88.25850, 23.79772], state: formed, facing: 300, frontage_m: 800, depth_m: 120}
+      - {t: 1757-06-23T17:00, at: [88.25840, 23.80309], state: formed, facing: 300, frontage_m: 800, depth_m: 120, note: "They stand apart until it is over."}
+      - {t: 1757-06-24T09:00, at: [88.25840, 23.80309], state: gone, facing: 300, frontage_m: 800, depth_m: 120}
+  - id: oxguns
+    side: nawab
+    name: "Heavy guns on ox-drawn stages"
+    short: "Heavy guns"
+    type: artillery
+    track:
+      - {t: 1757-06-23T05:30, at: [88.25130, 23.81106], state: moving, facing: 197, frontage_m: 700, depth_m: 50, note: "Each stands on a stage with its powder and gunners. Forty or fifty pairs of white oxen pull it, and an elephant pushes behind."}
+      - {t: 1757-06-23T07:30, at: [88.25547, 23.80202], state: formed, facing: 231, frontage_m: 700, depth_m: 50}
+      - {t: 1757-06-23T08:10, at: [88.25547, 23.80202], state: engaged, facing: 231, frontage_m: 700, depth_m: 50}
+      - {t: 1757-06-23T12:00, at: [88.25529, 23.80123], state: engaged, facing: 231, frontage_m: 700, depth_m: 50}
+      - {t: 1757-06-23T12:30, at: [88.25529, 23.80123], state: formed, facing: 231, frontage_m: 700, depth_m: 50, note: "The rain has wetted the powder. The guns fall almost silent."}
+      - {t: 1757-06-23T13:55, at: [88.25529, 23.80123], state: formed, facing: 231, frontage_m: 700, depth_m: 50}
+      - {t: 1757-06-23T14:00, at: [88.25529, 23.80123], state: moving, facing: 20, frontage_m: 700, depth_m: 50, note: "The oxen are yoked again."}
+      - {t: 1757-06-23T15:25, at: [88.25233, 23.81035], state: moving, facing: 20, frontage_m: 700, depth_m: 50}
+      - {t: 1757-06-23T15:30, at: [88.25216, 23.81089], state: engaged, facing: 197, frontage_m: 700, depth_m: 50}
+      - {t: 1757-06-23T16:45, at: [88.25216, 23.81089], state: captured, facing: 197, frontage_m: 700, depth_m: 50}
+      - {t: 1757-06-23T18:30, at: [88.25216, 23.81089], state: gone, facing: 197, frontage_m: 700, depth_m: 50}
+  - id: nawab-camp
+    side: nawab
+    name: "The Nawab’s camp"
+    short: "Camp"
+    type: baggage
+    track:
+      - {t: 1757-06-22T12:00, at: [88.25187, 23.81547], state: formed, facing: 200, frontage_m: 1000, depth_m: 600, note: "Drums and horns are heard from here all night."}
+      - {t: 1757-06-23T16:45, at: [88.25187, 23.81547], state: formed, facing: 200, frontage_m: 1000, depth_m: 600}
+      - {t: 1757-06-23T17:00, at: [88.25187, 23.81547], state: captured, facing: 200, frontage_m: 1000, depth_m: 600}
+      - {t: 1757-06-24T06:00, at: [88.25187, 23.81547], state: gone, facing: 200, frontage_m: 1000, depth_m: 600}
+  - id: city
+    side: people
+    name: "People of Murshidabad"
+    short: "People"
+    type: crowd
+    track:
+      - {t: 1757-06-05T09:00, at: [88.27000, 24.18400], state: formed, frontage_m: 400, depth_m: 300, note: "A rich city of silk weavers, merchants and bankers."}
+      - {t: 1757-08-31T18:00, at: [88.27000, 24.18400], state: formed, frontage_m: 400, depth_m: 300}
+  - id: treasure
+    side: company
+    name: "100 boats with silver"
+    short: "Silver"
+    type: ship
+    track:
+      - {t: 1757-07-05T08:00, at: [88.26600, 24.17000], state: formed, facing: 180, frontage_m: 60, depth_m: 500, note: "More than 7 million rupees in coin are packed in 700 chests."}
+      - {t: 1757-07-06T08:00, at: [88.26600, 24.17000], state: moving, facing: 180, frontage_m: 60, depth_m: 500}
+      - {t: 1757-07-08T08:00, at: [88.14500, 23.65000], state: moving, facing: 150, frontage_m: 60, depth_m: 500}
+      - {t: 1757-07-09T18:00, at: [88.37200, 23.41000], state: moving, facing: 180, frontage_m: 60, depth_m: 500, note: "At Nadia the squadron's boats join them, with flags and music."}
+      - {t: 1757-07-12T12:00, at: [88.34000, 22.57000], state: formed, facing: 180, frontage_m: 60, depth_m: 500}
+      - {t: 1757-08-31T18:00, at: [88.34000, 22.57000], state: formed, facing: 180, frontage_m: 60, depth_m: 500}
+people:
+  - id: siraj
+    name: "Siraj ud-Daulah"
+    role: "Nawab of Bengal, about 24"
+    side: nawab
+    mounted: true
+    later: "He lies in the garden tomb of Khushbagh beside his grandfather. Orme calls him a tyrant. Ghulam Husain also blames him for the way he hurt and insulted people, and still tells of his betrayal with pity."
+    track:
+      - {t: 1757-06-05T09:00, at: [88.26400, 24.17900]}
+      - {t: 1757-06-19T08:00, at: [88.26400, 24.17900]}
+      - {t: 1757-06-19T18:00, at: [88.25600, 24.05000]}
+      - {t: 1757-06-22T06:00, at: [88.25600, 24.05000]}
+      - {t: 1757-06-22T12:30, at: [88.25140, 23.81383]}
+      - {t: 1757-06-23T16:30, at: [88.25140, 23.81383]}
+      - {t: 1757-06-23T23:30, at: [88.26400, 24.17900]}
+      - {t: 1757-06-24T22:00, at: [88.26400, 24.17900]}
+      - {t: 1757-06-30T04:00, at: [87.84000, 25.05000]}
+      - {t: 1757-07-02T23:50, at: [88.26500, 24.18000]}
+    events:
+      - {t: 1757-06-23T16:30, kind: action, text: "He flees on a camel, with some 2,000 horsemen."}
+      - {t: 1757-06-24T22:00, kind: action, text: "He leaves by night in a plain dress, with Lutf-un-nisa and a few servants, and goes up the river by boat."}
+      - {t: 1757-06-30T04:00, kind: captured, text: "Near Rajmahal a man whom he once wronged knows him and gives him away."}
+      - {t: 1757-07-02T23:50, kind: killed, text: "He is killed in the palace by order of Miran, the son of Mir Jafar."}
+  - id: mirjafar
+    name: "Mir Jafar"
+    role: "Paymaster of the Nawab’s army"
+    side: nawab
+    mounted: true
+    later: "The Company took his throne away in 1760, when he could not pay, and gave it back in 1763. He died in 1765. In Bengal his name still means traitor."
+    track:
+      - {t: 1757-06-05T09:00, at: [88.27900, 24.19600]}
+      - {t: 1757-06-19T08:00, at: [88.27900, 24.19600]}
+      - {t: 1757-06-22T12:30, at: [88.25555, 23.81495]}
+      - {t: 1757-06-23T05:30, at: [88.25555, 23.81495]}
+      - {t: 1757-06-23T07:45, at: [88.25660, 23.79102]}
+      - {t: 1757-06-23T12:20, at: [88.25660, 23.79102]}
+      - {t: 1757-06-23T12:50, at: [88.25230, 23.81382]}
+      - {t: 1757-06-23T13:30, at: [88.25230, 23.81382]}
+      - {t: 1757-06-23T14:05, at: [88.25660, 23.79102]}
+      - {t: 1757-06-23T14:50, at: [88.25418, 23.79528]}
+      - {t: 1757-06-23T15:20, at: [88.25888, 23.79740]}
+      - {t: 1757-06-24T07:00, at: [88.25891, 23.80258]}
+      - {t: 1757-06-24T10:00, at: [88.26220, 23.87650]}
+      - {t: 1757-06-24T12:00, at: [88.26220, 23.87650]}
+      - {t: 1757-06-24T19:00, at: [88.27900, 24.19600]}
+      - {t: 1757-06-29T10:00, at: [88.26450, 24.17950]}
+      - {t: 1757-08-31T18:00, at: [88.26450, 24.17950]}
+  - id: durlabh
+    name: "Rai Durlabh"
+    role: "Minister and general, in the plot"
+    side: nawab
+    mounted: true
+    track:
+      - {t: 1757-06-19T08:00, at: [88.27400, 24.18800]}
+      - {t: 1757-06-22T12:30, at: [88.25424, 23.81315]}
+      - {t: 1757-06-23T05:30, at: [88.25424, 23.81315]}
+      - {t: 1757-06-23T07:15, at: [88.25648, 23.80601]}
+      - {t: 1757-06-23T14:00, at: [88.25648, 23.80601]}
+      - {t: 1757-06-23T15:00, at: [88.25536, 23.81450]}
+      - {t: 1757-06-23T16:50, at: [88.25536, 23.81450]}
+      - {t: 1757-06-23T23:50, at: [88.27400, 24.18800]}
+      - {t: 1757-08-31T18:00, at: [88.27400, 24.18800]}
+  - id: mirmadan
+    name: "Mir Madan"
+    role: "Loyal general of the Nawab"
+    side: nawab
+    mounted: true
+    track:
+      - {t: 1757-06-23T05:30, at: [88.24951, 23.81067]}
+      - {t: 1757-06-23T06:45, at: [88.24961, 23.80530]}
+      - {t: 1757-06-23T11:30, at: [88.24939, 23.80436]}
+      - {t: 1757-06-23T12:10, at: [88.24927, 23.80401]}
+    events:
+      - {t: 1757-06-23T12:10, kind: killed, text: "A cannon ball takes off his thigh. He is carried to the Nawab's tent and dies there."}
+  - id: mohanlal
+    name: "Mohan Lal"
+    role: "Minister of the Nawab, a Kashmiri"
+    side: nawab
+    mounted: true
+    track:
+      - {t: 1757-06-23T05:30, at: [88.24986, 23.81121]}
+      - {t: 1757-06-23T06:45, at: [88.25012, 23.80594]}
+      - {t: 1757-06-23T11:30, at: [88.25010, 23.80492]}
+      - {t: 1757-06-23T14:10, at: [88.25010, 23.80492]}
+      - {t: 1757-06-23T14:50, at: [88.24960, 23.81085]}
+      - {t: 1757-06-23T16:40, at: [88.24960, 23.81085]}
+      - {t: 1757-06-23T17:30, at: [88.25056, 23.81889]}
+    events:
+      - {t: 1757-06-23T16:00, kind: wounded, text: "Clive hears that he has been wounded. When it happened is not known."}
+      - {t: 1757-06-23T17:30, kind: leaves, text: "He gets away from the field."}
+  - id: sinfray
+    name: "Sinfray"
+    role: "Leader of the Frenchmen"
+    side: nawab
+    track:
+      - {t: 1757-06-23T05:30, at: [88.24857, 23.80990]}
+      - {t: 1757-06-23T06:45, at: [88.24838, 23.80307]}
+      - {t: 1757-06-23T14:35, at: [88.24838, 23.80307]}
+      - {t: 1757-06-23T15:05, at: [88.24844, 23.80915]}
+      - {t: 1757-06-23T16:45, at: [88.24844, 23.80915]}
+      - {t: 1757-06-23T17:30, at: [88.24968, 23.81565]}
+    events:
+      - {t: 1757-06-23T17:30, kind: leaves, text: "He escapes with the others."}
+  - id: clive
+    name: "Robert Clive"
+    role: "Colonel in the Company’s service"
+    side: company
+    mounted: true
+    later: "Clive took some 160,000 pounds out of the treasury in Murshidabad, a vast fortune, and later got a yearly rent as well. He had to answer for it before Parliament in 1773, and died the year after."
+    track:
+      - {t: 1757-06-05T09:00, at: [88.36800, 22.86900]}
+      - {t: 1757-06-13T09:00, at: [88.36800, 22.86900]}
+      - {t: 1757-06-14T15:00, at: [88.35800, 23.22100]}
+      - {t: 1757-06-15T06:00, at: [88.35800, 23.22100]}
+      - {t: 1757-06-16T17:00, at: [88.25800, 23.51100]}
+      - {t: 1757-06-18T06:00, at: [88.25800, 23.51100]}
+      - {t: 1757-06-19T18:00, at: [88.13300, 23.64400]}
+      - {t: 1757-06-22T12:00, at: [88.13300, 23.64400]}
+      - {t: 1757-06-22T16:30, at: [88.14600, 23.65300]}
+      - {t: 1757-06-23T01:00, at: [88.24466, 23.79624]}
+      - {t: 1757-06-23T06:00, at: [88.24443, 23.79719]}
+      - {t: 1757-06-23T08:50, at: [88.24443, 23.79719]}
+      - {t: 1757-06-23T14:30, at: [88.24443, 23.79719]}
+      - {t: 1757-06-23T14:50, at: [88.24837, 23.80184]}
+      - {t: 1757-06-23T16:30, at: [88.24869, 23.80326]}
+      - {t: 1757-06-23T17:00, at: [88.24898, 23.81069]}
+      - {t: 1757-06-23T18:00, at: [88.24898, 23.81069]}
+      - {t: 1757-06-23T20:00, at: [88.26100, 23.87500]}
+      - {t: 1757-06-24T14:00, at: [88.26100, 23.87500]}
+      - {t: 1757-06-25T12:00, at: [88.25000, 24.09000]}
+      - {t: 1757-06-29T08:00, at: [88.25000, 24.09000]}
+      - {t: 1757-06-29T10:00, at: [88.26350, 24.17850]}
+      - {t: 1757-08-31T18:00, at: [88.26350, 24.17850]}
+    events:
+      - {t: 1757-06-21T17:00, kind: action, text: "An hour after the council has voted to wait, he orders the march."}
+      - {t: 1757-06-23T06:00, kind: action, text: "From the roof of the hunting lodge he sees the Nawab's army come out."}
+  - id: watts
+    name: "William Watts"
+    role: "The Company’s agent at court"
+    side: company
+    mounted: true
+    track:
+      - {t: 1757-06-05T09:00, at: [88.25600, 24.13000]}
+      - {t: 1757-06-05T17:00, at: [88.25600, 24.13000]}
+      - {t: 1757-06-05T19:00, at: [88.27880, 24.19550]}
+      - {t: 1757-06-05T22:00, at: [88.27880, 24.19550]}
+      - {t: 1757-06-06T06:00, at: [88.25600, 24.13000]}
+      - {t: 1757-06-13T17:30, at: [88.25600, 24.10000]}
+      - {t: 1757-06-14T00:00, at: [88.27000, 23.59000]}
+      - {t: 1757-06-14T15:00, at: [88.35850, 23.22050]}
+      - {t: 1757-06-15T06:00, at: [88.35850, 23.22050]}
+      - {t: 1757-06-16T17:00, at: [88.25850, 23.51050]}
+      - {t: 1757-06-18T06:00, at: [88.25850, 23.51050]}
+      - {t: 1757-06-19T18:00, at: [88.13350, 23.64350]}
+      - {t: 1757-06-22T12:00, at: [88.13350, 23.64350]}
+      - {t: 1757-06-22T16:30, at: [88.14650, 23.65280]}
+      - {t: 1757-06-23T01:00, at: [88.24448, 23.79586]}
+      - {t: 1757-06-23T14:45, at: [88.24448, 23.79586]}
+      - {t: 1757-06-23T17:00, at: [88.24889, 23.81029]}
+      - {t: 1757-06-23T18:00, at: [88.24889, 23.81029]}
+      - {t: 1757-06-23T20:00, at: [88.26150, 23.87450]}
+      - {t: 1757-06-25T09:00, at: [88.26150, 23.87450]}
+      - {t: 1757-06-25T15:00, at: [88.27850, 24.19500]}
+      - {t: 1757-08-31T18:00, at: [88.27850, 24.19500]}
+    events:
+      - {t: 1757-06-05T19:00, kind: action, text: "He is carried into Mir Jafar's house in a covered litter, as women travel. There Mir Jafar swears to the treaty."}
+      - {t: 1757-06-13T17:30, kind: action, text: "With greyhounds, as if for a hunt, he rides out of the city and flees south through the night."}
+places:
+  - {name: "Murshidabad", at: [88.27000, 24.18000], text: "The capital of Bengal under the Nawabs."}
+  - {name: "Katwa", at: [88.12870, 23.64430], text: "A small town with a mud fort on the river."}
+  - {name: "Daudpur", at: [88.26200, 23.87500], text: "Clive’s first night after the battle was here. The spot is an estimate."}
+  - {name: "Chandannagar", at: [88.36700, 22.86700], text: "A French trading town, which the English took in March 1757."}
+  - {name: "Calcutta", at: [88.34500, 22.57000], text: "The Company’s town. Siraj ud-Daulah had taken it in June 1756, and Clive won it back in January 1757."}
+  - {name: "Palashi monument (today)", at: [88.24885, 23.79506], text: "A pillar of 1883, set up again under Lord Curzon. The river has washed away much of the field beside it."}
+moments:
+  - t: 1757-06-05T19:00
+    title: "The bargain"
+    view: {center: [88.268, 24.17], size_km: [14, 9.52]}
+    body:
+      - "In the evening a covered litter is carried into a house in Murshidabad, the capital of Bengal. Inside sits not a lady but William Watts of the English East India Company. The owner of the house, the general Mir Jafar, holds the Koran on his head, lays a hand on the head of his son and swears to a treaty."
+      - "The young Nawab, Siraj ud-Daulah, has insulted and robbed many great men. Mir Jafar, the minister Rai Durlabh and the Jagat Seths, the richest bankers in the land, want him gone. If the Company marches, Mir Jafar will not fight. He will be Nawab, and he will pay."
+    facts:
+      - ["For the Company", "10 million rupees"]
+      - ["For the English of Calcutta", "5 million"]
+      - ["For Indians and Armenians there", "2.7 million"]
+      - ["For the army and the ships", "5 million"]
+    doubt: "Ghulam Husain Khan, a historian who lived at the time, says that he could not learn all the terms. The sums are those in Orme’s history and in the treaty."
+  - t: 1757-06-13T09:00
+    title: "Two hundred boats"
+    view: {center: [88.36, 22.93], size_km: [40, 27.2]}
+    body:
+      - "Clive marches from Chandannagar. The Company took the town from the French in March. The Europeans and the guns go in 200 boats, which Bengali rowers pull against the stream. The sepoys, Indian soldiers of the Company, walk on the bank."
+      - "One man knows too much. The merchant Omichund has carried messages, and now wants a share in writing, or he may tell the Nawab. So the English write two treaties. In the one on red paper, which they show him, he gets his money. Admiral Watson refuses to sign it, and somebody else writes his name."
+    facts:
+      - ["Clive’s army", "about 3,000 men, two thirds of them Indian"]
+    doubt: "Clive told Parliament in 1773 that a clerk, Mr Lushington, signed for Watson on his order, and that he believed Watson had allowed it."
+  - t: 1757-06-21T16:00
+    title: "A council votes to wait"
+    view: {center: [88.137, 23.648], size_km: [8, 5.44]}
+    body:
+      - "The rains have broken. At Katwa the soldiers leave their tents for the empty houses of the town, whose people have fled. Mir Jafar’s letters are few and unclear. He has sworn friendship to the Nawab on the Koran as well."
+      - "Clive has no horsemen. If he crosses the river and is beaten, nobody will come back. He asks his officers. Thirteen, Clive first among them, vote to wait, and seven to attack. Then he walks alone in a grove for about an hour, and orders the crossing for the next morning."
+    doubt: "Orme tells of the hour in the grove. Clive himself says that he changed his mind within a day."
+  - t: 1757-06-23T02:00
+    title: "The mango grove"
+    view: {center: [88.24876, 23.80683], size_km: [4.8, 4.3]}
+    body:
+      - "At one in the morning, wet and tired, the army reaches a grove of mango trees by the river, near the village of Plassey. Drums and horns sound through the dark. The Nawab’s camp is only a mile away."
+      - "There Siraj has sat alone in his tent. At sunset his servants went out to pray, one after another, and a thief slipped in. The Nawab called them back with the words, “Sure they see me dead.”"
+    facts:
+      - ["The grove", "about 730 by 270 metres"]
+    doubt: "The river has moved since and has washed away the grove and most of the field. The old bank, the grove and the camp are estimates after a plan drawn at the time."
+  - t: 1757-06-23T07:55
+    title: "An army in a half circle"
+    view: {center: [88.24852, 23.80194], size_km: [3.7, 3.3]}
+    body:
+      - "At daybreak the Nawab’s army comes out of its lines. Clive watches from the roof of a hunting lodge and is amazed at the numbers and the splendour. Horsemen, foot and guns form a bow that reaches almost round the grove. Each heavy gun stands on a stage drawn by 40 or 50 pairs of white oxen, and an elephant pushes behind."
+      - "Clive draws up his men in one thin line before the trees. Most of the bow belongs to the three chiefs who are in the plot. Only the men of Mir Madan and Mohan Lal, and a few Frenchmen, mean to fight."
+    facts:
+      - ["The Nawab’s army, says Orme", "50,000 on foot, 18,000 on horses"]
+      - ["Says another journal", "35,000 on foot, 15,000 on horses"]
+      - ["The Company", "about 3,000"]
+    doubt: "The numbers on the Nawab’s side are guesses by his enemies."
+  - t: 1757-06-23T08:30
+    title: "Half an hour in the open"
+    view: {center: [88.24852, 23.80194], size_km: [3.7, 3.3]}
+    body:
+      - "At eight the French gun by the pond fires first. It kills one man of the grenadiers and wounds another. Then all the guns on the plain begin. Most of the balls fly too high, but in half an hour the Company loses 30 men."
+      - "Clive pulls everyone back behind the bank of the grove. The soldiers sit on the ground, and the balls hit the trees. At eleven he and his officers agree to hold out until night and then to attack the camp."
+  - t: 1757-06-23T12:15
+    title: "Rain, and the death of Mir Madan"
+    view: {center: [88.24852, 23.80194], size_km: [3.7, 3.3]}
+    body:
+      - "About noon a heavy shower comes down on the plain. The Nawab’s powder gets wet, and his guns fall almost silent. The Company’s gunners have kept theirs dry."
+      - "A cannon ball hits Mir Madan, the best of the loyal generals. He is carried to the Nawab’s tent and dies before his eyes."
+    doubt: "Orme has it about noon. Ghulam Husain says that Mir Madan had pushed on almost to the grove when he was hit, and that it was about three in the afternoon."
+  - t: 1757-06-23T13:15
+    title: "The turban"
+    view: {center: [88.25134, 23.80735], size_km: [4.2, 3.8]}
+    body:
+      - "Siraj sends for Mir Jafar, again and again, until he comes with armed men around him. The Nawab takes off his turban, lays it before him and begs him to save his honour and his life. Mir Jafar answers coldly that the day is almost over. He should call back the troops, and tomorrow they will fight together."
+      - "Mohan Lal sends word from the front that this is no time to retreat, for his men would run. The order comes a second and a third time, and he obeys. Meanwhile Mir Jafar writes to Clive and urges him to attack. The messenger does not dare to cross the field."
+    doubt: "Ghulam Husain gives the talk in full, but he was not in the tent and says himself that the turban was a report. Orme has Rai Durlabh advise the retreat."
+  - t: 1757-06-23T14:55
+    title: "Who are those horsemen?"
+    view: {center: [88.24852, 23.80194], size_km: [3.7, 3.3]}
+    body:
+      - "The great army turns round and goes slowly back to its camp. Only the French stay. Major Kilpatrick runs forward to the pond without orders. Clive is in the lodge changing his wet clothes, or asleep, as some said. He rushes out, scolds the major, and then sees that the chance is good."
+      - "A large body of horsemen lags behind and comes close to the grove. The English fire on it. These are Mir Jafar’s troops, and nobody has recognised their signals."
+  - t: 1757-06-23T16:50
+    title: "The camp falls"
+    view: {center: [88.25059, 23.80893], size_km: [4, 3.6]}
+    body:
+      - "The Company’s guns now shoot into the camp from the high banks of the ponds. They kill the oxen, and the heavy guns stick fast. Matchlock men still fire from every ditch and bush. Then the horsemen who stood apart ride away, and Clive understands that they are his friends. He storms the redoubt and the mound beside it."
+      - "Siraj has already fled on a camel. At five the English walk through a camp full of tents, cattle and goods, with nobody in it. They have lost some 20 dead. About 500 lie dead on the other side."
+    facts:
+      - ["Company, dead", "4 Europeans, 14 to 16 sepoys"]
+      - ["Nawab, dead", "about 500, a guess"]
+    doubt: "Orme counts about 20 Europeans dead and wounded together."
+  - t: 1757-06-24T10:30
+    title: "“Yours, not mine”"
+    view: {center: [88.262, 24.06], size_km: [60, 40.8]}
+    body:
+      - "In the morning Mir Jafar rides to the English camp. When the guard lifts its muskets to salute him he starts back in fear. Clive embraces him and calls him Nawab. He has already written to him, “I congratulate you on the victory, which is yours not mine.”"
+      - "In Murshidabad Siraj opens his treasury to win soldiers. They take the money and go home. In the night he slips away by boat with Lutf-un-nisa. Near Rajmahal a man whom he had wronged gives him away. On 2 July he is killed in his own palace, by order of Mir Jafar’s son."
+    doubt: "Orme says that Siraj had once had the man’s ears cut off. Ghulam Husain and Clive make him a holy man, in whose hut the fugitives took shelter."
+  - t: 1757-07-06T08:00
+    title: "Seven hundred chests"
+    view: {center: [88.265, 24.165], size_km: [8, 5.44]}
+    body:
+      - "On 29 June Clive leads Mir Jafar to the throne. The next day, in the bankers’ house, an Englishman tells Omichund that the red paper was a trick. “You are to have nothing.” Then the treasury is counted. It holds far less than was promised."
+      - "On 6 July 100 boats leave with 7 million rupees in silver. Lower down flags fly and music plays. It is a first payment. Clive himself gets a fortune, and so do the men of the Calcutta council. The Jagat Seths have helped to make a ruler, as before. This time the new ruler owes everything to foreigners with an army."
+    facts:
+      - ["Paid by the end of August", "10,765,737 rupees"]
+  - t: 1757-08-31T12:00
+    title: "What it cost Bengal"
+    view: {center: [88.3, 23.4], size_km: [190, 129.2]}
+    body:
+      - "To pay, Mir Jafar needs more from the land, and it is never enough. In 1760 the Company replaces him. Its servants trade on their own account and refuse to pay the taxes that Indian merchants pay. In 1765, after another war, the Mughal emperor grants it the right to collect the taxes of Bengal. It raises them."
+      - "In 1769 and 1770 the rains fail and rice becomes dear. The Company gives little help and goes on collecting. People then thought that seven to ten million died. Some historians today think of one million or a little more. Many of the dead were spinners and weavers, who had no store of rice. From Bengal the Company went on to rule most of India."
+    doubt: "How much of the famine was the Company’s fault is still argued about. Nobody counted the dead."
+notes:
+  - "The Bhagirathi has moved since 1757 and has eaten most of the battlefield. The bank, the grove, the lodge, the ponds and the lines are drawn after a plan that S. C. Hill printed, which we laid on today’s map ourselves. They may lie half a kilometre off."
+  - "The hours follow Robert Orme, who wrote some twenty years later from letters and talks with officers, and the letters and journals in Hill’s collection. Ghulam Husain Khan wrote his Siyar al-Mutakhkhirin in Persian about 1780. He knew the court, and blames both the Nawab and those who betrayed him."
+  - "What the soldiers of the Nawab, the sepoys, the rowers and the people of the villages thought is hardly written down anywhere."
+sources:
+  - {title: "Robert Orme, A History of the Military Transactions of the British Nation in Indostan, volume II", url: "https://archive.org/details/historyofmilitar02ormeuoft"}
+  - {title: "Ghulam Husain Khan, The Seir Mutaqherin, volume II, translated by Haji Mustafa", url: "https://archive.org/details/in.ernet.dli.2015.189348"}
+  - {title: "S. C. Hill, Bengal in 1756-1757, volume I", url: "https://archive.org/details/dli.ernet.677"}
+  - {title: "S. C. Hill, Bengal in 1756-1757, volume II, with Clive's letters and a plan of the battle", url: "https://archive.org/details/dli.ernet.678"}
+  - {title: "S. C. Hill, Bengal in 1756-1757, volume III", url: "https://archive.org/details/dli.ernet.236260"}
+  - {title: "Battle of Plassey (Wikipedia)", url: "https://en.wikipedia.org/wiki/Battle_of_Plassey"}
+  - {title: "Robert Clive (Wikipedia)", url: "https://en.wikipedia.org/wiki/Robert_Clive"}
+  - {title: "Mir Qasim (Wikipedia)", url: "https://en.wikipedia.org/wiki/Mir_Qasim"}
+  - {title: "Siraj ud-Daulah (Wikipedia)", url: "https://en.wikipedia.org/wiki/Siraj_ud-Daulah"}
+  - {title: "Mir Jafar (Wikipedia)", url: "https://en.wikipedia.org/wiki/Mir_Jafar"}
+  - {title: "Palashi Monument (Wikipedia)", url: "https://en.wikipedia.org/wiki/Palashi_Monument"}
+  - {title: "Great Bengal famine of 1770 (Wikipedia)", url: "https://en.wikipedia.org/wiki/Great_Bengal_famine_of_1770"}

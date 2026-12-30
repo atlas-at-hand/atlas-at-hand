@@ -1,0 +1,363 @@
+id: raid-of-jebe-and-subutai
+name: Raid of Jebe and Subutai
+start: "1220-12"
+end: "1224"
+tier: A
+summary: The ride of the Mongol generals Jebe and Subutai round the Caspian Sea, begun when the Khwarazmshah they had been sent to hunt was dead. With perhaps 20,000 men they twice broke the army of Georgia, took ransoms from Tabriz and destroyed Maragha and other cities, crossed the Caucasus, and beat the Alans and the Kipchaks, whom the Rus’ called Polovtsy and the Greeks Cumans. On 31 May 1223 they defeated the princes of southern Rus’ and their Kipchak allies on the Kalka, near the Sea of Azov. The Volga Bulgars ambushed them on the way home. They conquered no land, but they learned the way, and Subutai came back to stay in 1236.
+countries: [mn, ir, az, ge, am, ru, ua]
+sides:
+  - id: mon
+    name: Mongol Empire
+    polities: [mongol-empire]
+    ink: olive
+    moves: Mongol moves
+    success: Mongol success
+  - id: cau
+    name: Georgia, Shirvan and Azerbaijan
+    polities: [georgia, shirvan, eldiguzids, derbent]
+    ink: red
+    moves: Georgian moves
+    success: Georgian success
+  - id: st
+    name: Alans, Kipchaks and Volga Bulgars
+    polities: [alans, cuman-kipchak-confederation, volga-bulgars]
+    ink: purple
+    moves: Moves by the steppe peoples and the Bulgars
+    success: Success for the steppe peoples and the Bulgars
+  - id: rus
+    name: Princes of southern Rus’
+    polities: [kievan-rus, principality-of-kyiv, chernigov, galicia-volhynia, smolensk]
+    ink: green
+    moves: Rus’ moves
+    success: Rus’ success
+notes:
+  - The people who tell of the raid saw only a piece of it each. Kirakos of Gandzak wrote in Armenia some twenty to forty years later, Ibn al-Athir in Mosul from the reports of travellers, and the chronicles of Novgorod and Galicia for the Rus’ princes. The Chinese biographies of Subutai in the Yuan shi were put together in 1369–1370 from older family records. None gives a trustworthy count of any army.
+  - The order of events in the Caucasus is uncertain. Here the second battle with the Georgians stands in the autumn of 1221; some accounts put it in September 1222. The Rus’ chronicles place the Kalka under 1223 or 1224, and most historians today accept 31 May 1223.
+  - The sites of most of the battles are approximate. The Kalka is usually taken to be the Kalchyk or another small river near Mariupol.
+sources:
+  - title: Battle of the Kalka River (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_the_Kalka_River
+  - title: Mongol invasions of Georgia (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Mongol_invasions_of_Georgia
+  - title: Battle of Khunan (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Khunan
+  - title: Mongol invasions of Azerbaijan (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Mongol_invasions_of_Azerbaijan
+  - title: Mongol invasion of Alania (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Mongol_invasion_of_Alania
+  - title: Battle of Samara Bend (Wikipedia, with the account of Ibn al-Athir translated by D. S. Richards)
+    url: https://en.wikipedia.org/wiki/Battle_of_Samara_Bend
+  - title: Jebe (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Jebe
+  - title: "Kirakos Gandzakets’i’s History of the Armenians, chapter 11, translated by Robert Bedrosian"
+    url: https://www.attalus.org/armenian/kg7.htm
+  - title: "The Chronicle of Novgorod 1016–1471, translated by Robert Michell and Nevill Forbes (London, 1914)"
+    url: http://faculty.washington.edu/dwaugh/rus/texts/MF1914.pdf
+  - title: "Hypatian Chronicle, the Galician–Volhynian part (in Old Russian)"
+    url: http://litopys.org.ua/ipatlet/ipat32.htm
+  - title: "Yuan shi, chapter 121, biography of Subutai (in Chinese)"
+    url: https://zh.wikisource.org/wiki/元史/卷121
+steps:
+  - title: Winter on the Mughan steppe
+    date: December 1220 – February 1221
+    when: "1220-12"
+    borders: "1221-01"
+    countries: [ir, az, ge, am]
+    commanders: [subutai]
+    body:
+      - The Khwarazmshah Muhammad II died on his island in the Caspian in December 1220, and the two generals who had chased him across Iran were free. Jebe, once an enemy archer who had shot Genghis Khan’s horse or the khan himself, asked for leave to ride home round the north of the Caspian. While they waited they made for the grass of the Mughan steppe, on the lower Aras and Kura. On the way they came to Tabriz. Its ruler, the atabeg Özbeg, paid them in money, clothing and horses to leave the city alone, and they did.
+      - Kurdish and Turkmen horsemen joined them for the plunder. In January 1221 they rode up the Kura towards Tbilisi. King George IV of Georgia, called Lasha, met them with some 10,000 men. He beat the Turkmens in front, and the Mongols behind them beat him.
+      - Nobody knew who they were. Kirakos of Gandzak, a young man in Armenia at the time, writes of a rumour that they were Christians with a miracle-working cross, come to avenge the Christians on the Muslims. So people did not shut themselves in. One priest took his people out to meet them with crosses in front, and they were all killed.
+    facts:
+      - [Mongol army, "perhaps 20,000 men, a modern estimate"]
+      - [Tabriz, "bought off for the first time"]
+      - [Georgian army, "about 10,000 men by modern accounts"]
+    markers:
+      - kind: event
+        side: mon
+        name: Tabriz
+        date: winter 1220–1221
+        text: The atabeg Özbeg paid the Mongols with money, clothing and horses, and the city was spared.
+        lonlat: [46.29, 38.07]
+        lp: l
+      - kind: event
+        side: mon
+        name: The Mughan steppe
+        date: winter 1220–1221
+        text: Winter pasture for the Mongols’ horses, where Kurds and Turkmens joined them.
+        lonlat: [48.2, 39.4]
+        lp: b
+      - kind: battle
+        side: mon
+        name: Near Tbilisi
+        date: January – February 1221
+        text: George IV drove back the Turkmens in front and was then beaten by the Mongols. The site is approximate.
+        lonlat: [45.1, 41.45]
+        lp: t
+    arrows:
+      - side: mon
+        label: Jebe and Subutai
+        phase: 1
+        via: [[48.4, 35.0], [47.3, 36.6], [46.45, 37.95]]
+      - side: mon
+        phase: 2
+        via: [[46.45, 38.15], [47.3, 38.9], [48.05, 39.35]]
+      - side: mon
+        phase: 3
+        via: [[48.0, 39.6], [47.0, 40.5], [46.0, 41.05], [45.2, 41.35]]
+      - side: cau
+        label: George IV
+        phase: 3
+        via: [[44.8, 41.72], [45.0, 41.55]]
+  - title: Maragha, Hamadan and Khunan
+    date: March – autumn 1221
+    when: "1221-03"
+    borders: "1221-09"
+    countries: [ir, az, ge, am]
+    commanders: [subutai]
+    body:
+      - In March 1221 the Mongols turned south to Maragha. They drove prisoners in front of them against the walls, took the city at the end of the month and killed most of its people. Then they went back to Hamadan, which had submitted and paid the year before. It had nothing more to give and rose against them. The people fought back and killed many Mongols before the city was sacked.
+      - They came north again through Ardabil and Nakhchivan. Tabriz paid once more. Beylagan was plundered and destroyed. Ibn al-Athir, who wrote in Mosul, says that they ruined the cities of Azerbaijan and Arran and killed most of those who lived there, all in less than a year, and that the few who were left had no homes.
+      - King George had gathered a larger army with his chief commander Ivane. Kirakos tells what happened on the plain of Khunan, on the Kura. The Georgians put the enemy to flight and rode after them. Then men who had lain in ambush fell on them from behind, and those who had fled turned round. The king and all the princes fled. George died in January 1223, by later accounts of a wound from this battle, and his sister Rusudan followed him. A crusade he had promised to the pope came to nothing.
+    facts:
+      - [Maragha taken, "end of March 1221"]
+      - [Battle of Khunan, "autumn 1221, or September 1222 in some accounts, Mongol victory"]
+      - [The dead of the cities, "no trustworthy count exists"]
+    markers:
+      - kind: taken
+        side: mon
+        name: Maragha
+        date: March 1221
+        text: Stormed behind a screen of prisoners. Most of the people were killed.
+        lonlat: [46.24, 37.39]
+        lp: l
+      - kind: taken
+        side: mon
+        name: Hamadan
+        date: "1221"
+        text: The city had paid in 1220. When the Mongols came again the people fought, and the city was sacked.
+        lonlat: [48.515, 34.798]
+      - kind: taken
+        side: mon
+        name: Ardabil
+        date: "1221"
+        text: Taken and plundered on the way north.
+        lonlat: [48.29, 38.25]
+      - kind: taken
+        side: mon
+        name: Beylagan
+        date: "1221"
+        text: Plundered and destroyed. The Mongols kept their baggage in the marshes between here and Barda.
+        lonlat: [47.6, 39.78]
+      - kind: battle
+        side: mon
+        name: Khunan
+        date: autumn 1221
+        text: The Georgians rode after a fleeing enemy into an ambush. The site is approximate.
+        lonlat: [45.3, 41.3]
+        lp: t
+    arrows:
+      - side: mon
+        label: Jebe and Subutai
+        phase: 1
+        via: [[47.9, 39.3], [47.1, 38.4], [46.35, 37.5]]
+      - side: mon
+        phase: 2
+        via: [[46.4, 37.3], [47.2, 36.0], [48.4, 34.95]]
+      - side: mon
+        phase: 3
+        via: [[48.65, 34.95], [48.8, 36.6], [48.35, 38.1]]
+      - side: mon
+        phase: 4
+        via: [[48.2, 38.4], [47.9, 39.2], [47.5, 39.9], [46.5, 40.8], [45.4, 41.2]]
+      - side: cau
+        label: George IV and Ivane
+        phase: 4
+        via: [[44.8, 41.72], [45.05, 41.5], [45.25, 41.37]]
+  - title: Over the Caucasus to Sudak
+    date: "1222 – January 1223"
+    when: "1222"
+    borders: "1222-09"
+    countries: [az, ru, ua]
+    commanders: [subutai]
+    body:
+      - The Mongols plundered Shirvan and its city Shamakhi and wanted to pass by the sea at Derbent, but the men in the fortress did not open. By one account they asked for ten guides over the mountains and killed one of them as a warning to the rest. The Chinese biography of Subutai says that they cut a road through the rock. Kirakos writes that they filled the chasms with wood and stones, and with their own baggage and horses.
+      - North of the mountains the Alans and their neighbours stood against them together with the Kipchaks, the herding people who held the whole steppe from the Danube to beyond the Volga. The first fight settled nothing. According to Ibn al-Athir the Mongols then sent gifts to the Kipchaks and told them that the two were of one kin and that the Alans were strangers. The Kipchaks rode away. The Mongols beat the Alans, and then caught up with the Kipchaks, who thought themselves at peace, and took back more than they had given.
+      - The Kipchak chiefs Yuri Konchakovich and Daniel Kobyakovich were killed. Families fled to the woods and marshes, to the mountains and to Rus’. In January 1223 Mongols came to Sudak on the Crimean coast, the harbour of the Kipchaks’ trade with the south. A note in a Greek church book of the town gives the day, 27 January.
+    facts:
+      - [The way over the mountains, "past Derbent, by a road whose course is unknown"]
+      - [Kipchak chiefs killed, "Yuri Konchakovich and Daniel Kobyakovich"]
+      - [Mongols at Sudak, "27 January 1223"]
+    markers:
+      - kind: taken
+        side: mon
+        name: Shamakhi
+        date: c. 1222
+        text: The chief city of Shirvan was taken and plundered.
+        lonlat: [48.64, 40.63]
+        lp: l
+      - kind: held
+        side: cau
+        name: Derbent
+        date: c. 1222
+        text: The fortress that closes the road between the mountains and the sea did not let the Mongols through.
+        lonlat: [48.29, 42.06]
+      - kind: battle
+        side: mon
+        name: The Alans
+        date: c. 1222
+        text: Beaten when the Kipchaks had left them. The site is approximate.
+        lonlat: [45.4, 43.5]
+        lp: l
+      - kind: battle
+        side: mon
+        name: The Kipchaks
+        date: c. 1222
+        text: Caught in scattered camps and beaten. The site is approximate.
+        lonlat: [42.5, 46.0]
+        lp: t
+      - kind: taken
+        side: mon
+        name: Sudak
+        date: 27 January 1223
+        text: A note in a Greek church book gives the day. Whether the Mongols took the town is not certain.
+        lonlat: [34.97, 44.85]
+        lp: b
+    arrows:
+      - side: mon
+        label: Jebe and Subutai
+        phase: 1
+        via: [[46.6, 40.6], [47.7, 40.6], [48.55, 40.7]]
+      - side: mon
+        phase: 2
+        via: [[48.6, 40.8], [48.2, 41.3], [47.4, 41.9], [46.6, 42.7], [45.7, 43.4]]
+      - side: mon
+        phase: 3
+        via: [[45.2, 43.7], [44.0, 44.9], [42.7, 45.9]]
+      - side: st
+        label: Köten and the Kipchaks
+        phase: 4
+        via: [[41.8, 46.6], [38.0, 47.8], [34.0, 48.5], [31.5, 49.0]]
+      - side: mon
+        phase: 4
+        via: [[42.2, 46.3], [39.0, 47.3], [36.0, 46.8], [34.4, 46.0], [34.7, 45.1]]
+  - title: The Kalka
+    date: April – 3 June 1223
+    when: "1223-05-31"
+    borders: "1223-05"
+    countries: [ru, ua]
+    commanders: [subutai]
+    body:
+      - "The Kipchak khan Köten fled to his son-in-law, Prince Mstislav the Bold of Galich, with horses, camels, buffaloes and enslaved girls as gifts. “Our land they have taken away to-day; and yours will be taken to-morrow,” he said, in the words of the Novgorod chronicle. The princes of southern Rus’ met in Kiev and marched. At Zarub on the Dnieper ten Mongol envoys told them that the Mongols had come only against the Kipchaks, and had touched no town or village of theirs. The princes had them killed. A second embassy said that God would judge, and was let go."
+      - Mstislav the Bold crossed the Dnieper with a thousand men and beat the Mongol outpost. Its commander hid in a burial mound, and the Kipchaks found him and killed him. Some historians think that this was Jebe. The Mongols drew back, and the princes followed for eight or nine days across the steppe. No one of them had the command over the others, and Mstislav of Galich and Mstislav of Kiev were on bad terms.
+      - On 31 May 1223, across the little river Kalka, Mstislav the Bold went forward without telling the others. The Kipchaks in front broke and rode back through the Rus’ camp. The Mongols came in behind them. Mstislav of Kiev had stopped on a stony hill above the river and held out behind stakes for three days. Then Ploskyna, a leader of men from the borderlands who served the Mongols, kissed the cross and swore that they would be let go for a ransom. The Mongols killed the men and laid the princes under boards, on which they sat down to eat.
+      - Six more princes died on the way back to the Dnieper. Mstislav the Bold reached the boats and had the rest of them cut loose. The chronicle writes that every tenth man came home, and that Kipchaks killed some of the others for their horses and their clothes.
+    facts:
+      - [Battle of the Kalka River, "31 May 1223, Mongol victory"]
+      - [Rus’ army, "unknown; estimates run from 8,000 men to 80,000, and recent ones are low"]
+      - [Princes killed, "about nine, among them Mstislav of Kiev and Mstislav of Chernigov"]
+      - [Came home, "every tenth man, by the Novgorod chronicle"]
+    markers:
+      - kind: event
+        side: rus
+        name: Zarub
+        date: April – May 1223
+        text: Where the Rus’ army gathered at a ford of the Dnieper, and killed the Mongol envoys.
+        lonlat: [31.45, 49.95]
+        lp: t
+      - kind: battle
+        side: rus
+        name: The outpost
+        date: May 1223
+        text: Mstislav the Bold crosses the river and beats the Mongol rearguard. The site is approximate.
+        lonlat: [35.1, 47.8]
+        lp: l
+      - kind: battle
+        side: mon
+        name: Kalka
+        date: 31 May 1223
+        text: The Rus’ princes and the Kipchaks are beaten one after the other. The site is approximate.
+        lonlat: [37.5, 47.3]
+        lp: r
+      - kind: siege
+        side: mon
+        name: The stockade
+        date: 31 May – 3 June 1223
+        text: Mstislav of Kiev holds a stony hill for three days and gives himself up on a sworn promise, which is broken. Often looked for at the Kamiani Mohyly, the “stone graves”.
+        lonlat: [37.07, 47.28]
+        lp: b
+    arrows:
+      - side: rus
+        label: The Rus’ princes
+        phase: 1
+        via: [[30.55, 50.4], [31.4, 49.9], [33.0, 49.0], [34.6, 48.4], [35.0, 47.9]]
+      - side: rus
+        phase: 2
+        via: [[35.2, 47.75], [36.1, 47.55], [36.95, 47.4]]
+      - side: st
+        label: Köten and the Kipchaks
+        phase: 2
+        via: [[35.2, 47.95], [36.3, 47.8], [37.35, 47.45]]
+      - side: mon
+        label: Jebe and Subutai
+        phase: 3
+        via: [[38.4, 47.4], [37.95, 47.35], [37.6, 47.3]]
+      - side: mon
+        phase: 4
+        via: [[37.0, 47.1], [36.0, 47.35], [35.25, 47.65]]
+  - title: The Bulgars’ ambush and the way home
+    date: Summer 1223 – 1224
+    when: "1223-12"
+    borders: "1224"
+    countries: [ru, kz, mn]
+    commanders: [subutai]
+    body:
+      - "The Mongols plundered as far as the Dnieper and then turned back. “We know not whence they came, nor where they hid themselves again,” wrote the chronicler of Novgorod. They went to the Volga and against the Bulgars, a trading people with large towns on the middle river. Ibn al-Athir heard that the Bulgars laid ambushes in several places, drew the Mongols past them, came out behind them and killed most of them. He gives another report as well, which says nothing of the Bulgars. In that one the Mongols, about four thousand men, went to Saqsin on the lower Volga and home from there."
+      - Which of the two is right cannot be settled. Some historians count the ambush as a real defeat, others as a skirmish that grew in the telling. The Kipchaks and others who had fled went back to their pastures.
+      - Subutai led the army home across the Kazakh steppe and met Genghis Khan again, by the common account in 1224. Jebe did not come with him. He died on the way, or had been killed before the Kalka. Subutai brought a proposal for a unit of Merkits, Naimans, Kereits, Qangin and Kipchaks, men of the peoples whom the Mongols had beaten. His biography tells too of an enslaved Kipchak who had shown him where his master’s son was hiding. Subutai set him free. Genghis Khan had the man killed, because a man who was not true to his master would be true to no one.
+    facts:
+      - [The ambush, "late 1223 or 1224, told by Ibn al-Athir alone"]
+      - [Mongols who came home, "about 4,000 by one report"]
+      - [The ride, "more than three years, from Samarkand round the Caspian"]
+    markers:
+      - kind: battle
+        side: st
+        name: The Volga Bulgars
+        date: late 1223 or 1224
+        text: The Bulgars drew the Mongols past an ambush. The bend of the Volga near Samara is a modern guess at the place.
+        lonlat: [49.4, 53.3]
+        lp: t
+      - kind: event
+        side: mon
+        name: Saqsin
+        date: "1224"
+        text: The trading town on the lower Volga to which the Mongols went on the way home. The site is uncertain.
+        lonlat: [47.7, 46.5]
+        lp: l
+    arrows:
+      - side: mon
+        label: Subutai
+        phase: 1
+        via: [[37.6, 47.6], [41.5, 49.8], [45.5, 51.8], [49.0, 53.1]]
+      - side: st
+        phase: 2
+        via: [[49.2, 55.0], [49.9, 54.2], [49.6, 53.5]]
+      - side: mon
+        phase: 3
+        via: [[48.8, 53.0], [46.9, 50.5], [46.6, 48.4], [47.5, 46.7]]
+      - side: mon
+        phase: 4
+        via: [[48.0, 46.7], [53.0, 48.3], [60.0, 49.3], [68.0, 49.2], [76.0, 48.6], [82.5, 47.8]]
+outcome:
+  title: A ride without a conquest
+  borders: "1224"
+  land: false # the raid changed no borders: the Mongols went home and held nothing they had passed
+  countries: [mn, ir, az, ge, am, ru, ua]
+  body:
+    - The Mongols kept none of the lands they had passed through. No garrison stayed, and the borders stood as before. What they took was plunder, horses, and knowledge of the grass, rivers, towns and quarrels of the western steppe. In 1236 a grandson of Genghis Khan, Batu, came back to conquer, with Subutai beside him.
+    - Georgia had lost its field army and soon its king, and fell an easier prey to Jalal al-Din, the Khwarazmshah’s son, in 1225. Kiev, Chernigov and Galich had lost princes and men, but the princes went back to their feuds. The north-east of Rus’ had lost almost nothing, because its army came too late.
+    - The heaviest loss was that of people who had no part in any of it, in Maragha, Hamadan, Beylagan and the villages of Armenia and Azerbaijan. The writers of the time say that whole cities died. Nobody counted them.
+  facts:
+    - [Result, "Mongol victories over Georgia, the Alans, the Kipchaks and the Rus’ princes; a reverse against the Volga Bulgars"]
+    - [Land, "none changed hands"]
+    - [The dead, "unknown; at the Kalka nine of ten Rus’ soldiers by the Novgorod chronicle, which is probably too many"]

@@ -51,7 +51,8 @@ marshes:
     kind: delta
     label: [-89.37, 29.24]
     min_zoom: 2.4
-    source: Natural Earth, ne_10m_geography_regions_polys
+    from: "1400"
+    source: Natural Earth, ne_10m_geography_regions_polys. The river built this youngest lobe in the last thousand years (Hijma and others 2017, https://doi.org/10.5194/esurf-5-689-2017), and 1400 is an estimate.
     rings: [[[-89.15, 29.03], [-89.03, 29.18], [-89.17, 29.32], [-89.35, 29.37], [-89.48, 29.38], [-89.56, 29.47], [-89.77, 29.41], [-89.71, 29.31], [-89.51, 29.25], [-89.35, 29.07], [-89.25, 29.08], [-89.15, 29.03]]]
   - name: Niger Delta
     kind: delta
@@ -95,20 +96,68 @@ marshes:
     until: "1939"
     source: https://en.wikipedia.org/wiki/Pontine_Marshes   # drained 1930–1939
     rings: [[[12.77, 41.41], [12.83, 41.59], [12.91, 41.64], [13.07, 41.5], [13.18, 41.47], [13.25, 41.28], [13.1, 41.24], [13.03, 41.3], [12.77, 41.41]]]
+  # The marshes of the lower Euphrates and Tigris followed the head of the Gulf to the south-east. The atlas's own shore of each time is in
+  # ../content/shores/mesopotamia.yaml, so these rings stay on its land. The first four are estimates of where the wet ground lay.
+  - name: Mesopotamian Marshes
+    kind: marsh
+    label: [46.6, 31.55]
+    min_zoom: 1.6
+    from: "c. -5000"
+    until: "c. -2500"
+    source: Jotheri 2016, https://etheses.dur.ac.uk/11752/, figure 5.1, and Forti and others 2022, https://doi.org/10.1017/qua.2022.22   # marsh between Ur, Lagash and Amarah, behind the shore of about 4000 BCE
+    rings: [[[46.18, 30.84], [46.3, 30.84], [46.3, 31.02], [46.4, 31.16], [46.56, 31.28], [46.68, 31.42], [46.82, 31.56], [46.98, 31.67], [47.14, 31.77], [47.32, 31.79], [47.52, 31.76], [47.72, 31.67], [47.88, 31.53], [47.93, 31.62], [47.78, 31.8], [47.55, 31.92], [47.3, 31.95], [47.05, 31.88], [46.75, 31.72], [46.5, 31.55], [46.3, 31.36], [46.18, 31.12], [46.18, 30.84]]]
+  - name: Mesopotamian Marshes
+    kind: marsh
+    label: [46.7, 31.45]
+    min_zoom: 1.6
+    from: "c. -2500"
+    until: "c. -1000"
+    source: Jotheri 2016, https://etheses.dur.ac.uk/11752/, figure 5.1, and Forti and others 2022, https://doi.org/10.1017/qua.2022.22, figure 14   # the ground between the shores of about 4000 and 2500 BCE
+    rings: [[[46.3, 30.84], [46.45, 30.8], [46.68, 30.84], [46.68, 30.93], [46.62, 31.03], [46.7, 31.18], [46.86, 31.24], [46.96, 31.3], [47, 31.42], [47.18, 31.47], [47.32, 31.45], [47.38, 31.5], [47.46, 31.62], [47.56, 31.52], [47.66, 31.44], [47.86, 31.36], [47.88, 31.5], [47.72, 31.67], [47.52, 31.78], [47.3, 31.82], [47.05, 31.74], [46.82, 31.6], [46.62, 31.42], [46.4, 31.24], [46.28, 31.05], [46.3, 30.84]]]
+  - name: Mesopotamian Marshes
+    kind: marsh
+    label: [47.05, 31.3]
+    min_zoom: 1.6
+    from: "c. -1000"
+    until: "c. 500"
+    source: Jotheri 2016, https://etheses.dur.ac.uk/11752/, section 3.3, and Forti and others 2022, https://doi.org/10.1017/qua.2022.22   # fresh water for about 3000 years; the outline is that of 1973, less the ground that was sea about 1000 BCE
+    rings: [[[46.43, 30.82], [46.48, 30.89], [46.84, 30.98], [46.78, 31.18], [46.96, 31.32], [46.9, 31.43], [47.05, 31.72], [47.4, 31.48], [47.42, 31.05], [47.4, 30.84], [47.42, 30.64], [47.03, 30.65], [46.78, 30.75], [46.54, 30.71], [46.43, 30.82]],
+            [[47.45, 31.59], [47.5, 31.66], [47.34, 31.8], [47.24, 31.9], [47.31, 32.06], [47.65, 31.76], [47.93, 31.82], [47.84, 31.43], [47.87, 31.27], [47.68, 31.06], [47.53, 31.08], [47.46, 31.21], [47.45, 31.59]]]
+  # Al-Batiha of the Arab geographers: from the 5th century the rivers broke their neglected dykes, and the lower Euphrates and Tigris ended in it.
+  - name: Great Swamp
+    kind: marsh
+    label: [46.2, 31.3]
+    min_zoom: 1.6
+    from: "c. 500"
+    until: "c. 1550"
+    source: Le Strange 1905, The Lands of the Eastern Caliphate, chapters 2 and 3, https://archive.org/details/landsofeasternca00lest   # some 200 by 50 miles, from a few miles south of Kufa to the neighbourhood of Basra
+    rings: [[[44.44, 31.92], [44.72, 31.76], [45.1, 31.62], [45.5, 31.5], [45.95, 31.46], [46.3, 31.62], [46.65, 31.76], [47.05, 31.74], [47.4, 31.5], [47.42, 31.05], [47.7, 30.72], [47.78, 30.55], [47.55, 30.54], [47.2, 30.64], [46.8, 30.67], [46.5, 30.74], [46.36, 30.88], [46.2, 31.08], [45.9, 31.12], [45.5, 31.16], [45.1, 31.3], [44.75, 31.45], [44.5, 31.68], [44.44, 31.92]],
+            [[47.45, 31.59], [47.5, 31.66], [47.34, 31.8], [47.24, 31.9], [47.31, 32.06], [47.65, 31.76], [47.93, 31.82], [47.84, 31.43], [47.87, 31.27], [47.66, 31.01], [47.53, 31.02], [47.46, 31.21], [47.45, 31.59]]]
   - name: Mesopotamian Marshes
     kind: marsh
     label: [47.2, 31.25]
     min_zoom: 1.6
+    from: "c. 1550"
     until: "1993"
-    source: https://en.wikipedia.org/wiki/Mesopotamian_Marshes   # drained after the 1991 uprising: a tenth left by 2003
-    rings: [[[46.26, 31.04], [47.15, 31.83], [47.7, 31.95], [48.19, 31.56], [48.08, 31.46], [48.18, 30.44], [47.81, 30.52], [46.46, 30.89], [46.26, 31.04]]]
+    source: UNEP 2001, The Mesopotamian Marshlands, http://na.unep.net/siouxfalls/publications/meso.pdf, map 7   # permanent marsh and lakes in 1973 to 1976, 8,926 km2; drained after the uprising of 1991, most of it by 1993
+    rings: [[[46.43, 30.82], [46.48, 30.89], [46.84, 30.98], [46.78, 31.18], [46.96, 31.32], [46.9, 31.43], [47.02, 31.44], [47, 31.65], [47.05, 31.72], [47.21, 31.45], [47.4, 31.46], [47.45, 31.59], [47.41, 30.96], [47.74, 30.65], [47.79, 30.52], [47.59, 30.51], [47.64, 30.58], [47.59, 30.66], [47.48, 30.6], [47.43, 30.63], [47.03, 30.65], [46.98, 30.7], [46.82, 30.65], [46.78, 30.75], [46.62, 30.76], [46.54, 30.71], [46.43, 30.82]],
+            [[47.24, 31.9], [47.31, 32.06], [47.35, 31.97], [47.65, 31.76], [47.78, 31.75], [47.93, 31.82], [47.84, 31.43], [47.87, 31.27], [47.66, 31.01], [47.53, 31.02], [47.51, 31.17], [47.46, 31.21], [47.45, 31.59], [47.5, 31.66], [47.34, 31.8], [47.37, 31.88], [47.24, 31.9]]]
   - name: Hawizeh Marsh
     kind: marsh
     label: [47.71, 31.54]
     min_zoom: 2.4
     from: "1993"
-    source: https://en.wikipedia.org/wiki/Mesopotamian_Marshes   # the part left after the draining: 80 km north to south, 30 km across, centred on 31.54 N 47.71 E; the marshes flooded again since 2003 have no sourced extent
-    rings: [[[47.71, 31.9], [47.82, 31.79], [47.87, 31.54], [47.82, 31.29], [47.71, 31.18], [47.6, 31.29], [47.55, 31.54], [47.6, 31.79], [47.71, 31.9]]]
+    until: "2003-04"
+    source: UNEP 2001, The Mesopotamian Marshlands, http://na.unep.net/siouxfalls/publications/meso.pdf, map 8   # what was left in 2000: 1,025 of 3,076 km2 here, and almost nothing of the other marshes
+    rings: [[[47.51, 31.85], [47.69, 31.72], [47.88, 31.72], [47.91, 31.55], [47.84, 31.39], [47.75, 31.34], [47.62, 31.45], [47.55, 31.59], [47.65, 31.71], [47.51, 31.85]]]
+  - name: Mesopotamian Marshes
+    kind: marsh
+    label: [47.2, 31.0]
+    min_zoom: 1.6
+    from: "2003-04"
+    source: https://en.wikipedia.org/wiki/Mesopotamian_Marshes   # people broke the dykes from 2003 on: some three quarters flooded in 2008, 58 percent in 2015, and less in dry years. No map of the extent was found, so this is the outline of 1973 without the north of the Central Marshes, which came back last
+    rings: [[[46.43, 30.82], [46.48, 30.89], [46.84, 30.98], [46.95, 31.13], [47.2, 31.2], [47.42, 31.16], [47.41, 30.96], [47.74, 30.65], [47.79, 30.52], [47.59, 30.51], [47.64, 30.58], [47.59, 30.66], [47.48, 30.6], [47.43, 30.63], [47.03, 30.65], [46.98, 30.7], [46.82, 30.65], [46.78, 30.75], [46.62, 30.76], [46.54, 30.71], [46.43, 30.82]],
+            [[47.24, 31.9], [47.31, 32.06], [47.35, 31.97], [47.65, 31.76], [47.78, 31.75], [47.93, 31.82], [47.84, 31.43], [47.87, 31.27], [47.66, 31.01], [47.53, 31.02], [47.51, 31.17], [47.46, 31.21], [47.45, 31.59], [47.5, 31.66], [47.34, 31.8], [47.37, 31.88], [47.24, 31.9]]]
   - name: Hula swamp
     kind: marsh
     label: [35.62, 33.13]
