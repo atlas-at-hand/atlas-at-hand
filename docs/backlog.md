@@ -80,6 +80,7 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **The deltas of the Hermus at Smyrna and of the Caicus at Pergamon** through time, as files in `content/shores/`. *Suggested place.*
 - [ ] **War areas over old bays.** They follow today's coast, so Alexander's covers the Gulf of Latmos in 334 BCE. *Suggested place.*
 - [ ] **Wilusa's border on Gallipoli** in 1250 BCE is a straight line across the peninsula. *Suggested place.*
+- [ ] **The lakes of the Sylhet basin and Chalan Beel** in Bengal through time. *Suggested place.*
 
 ## Priority 3: open to everyone
 
