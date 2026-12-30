@@ -1,0 +1,750 @@
+# Delhi in the uprising of 1857. Few witnesses looked at a clock. Most hours are estimates, and the doubts and notes say so.
+id: delhi-1857
+name: Delhi in the uprising of 1857
+kind: event
+city: delhi
+streets: true
+passages:
+  - [[77.25200, 28.66450], [77.24420, 28.66300]]
+war: indian-rebellion-of-1857
+step: 4
+summary: >-
+  On 11 May 1857 Indian soldiers of the East India Company ride into Delhi, kill the British whom they find, and make an old poet, Bahadur Shah Zafar,
+  their emperor. In September a British army storms the city, kills many of its people and drives out the rest. This follows people of both sides,
+  and those who belonged to neither.
+start: 1857-05-11T06:30
+end: 1858-10-07T09:00
+view: {center: [77.2345, 28.6590], height: 4200, tilt: 48, heading: 0}
+sides:
+  - {id: city, name: People of Delhi, ink: gold}
+  - {id: court, name: The Mughal court, ink: purple}
+  - {id: sepoys, name: Soldiers who rose, ink: green}
+  - {id: christians, name: British and Indian Christians, ink: blue}
+  - {id: british, name: The British army and its Indian troops, ink: red}
+  - {id: fire, name: Fire, ink: orange}
+
+places:
+  - {name: Bridge of boats, at: [77.24420, 28.66300], text: "The road from Meerut comes over the Yamuna on it."}
+  - {name: The Magazine, at: [77.23250, 28.66400], text: "The Company’s store of guns and powder. The 3D city does not have it, and its place here is estimated."}
+  - {name: Diwan-i-Khas, at: [77.24358, 28.65647], text: "The hall in which the emperor receives people, and in which he will be tried."}
+  - {name: Police station, at: [77.23190, 28.65630], text: "The kotwali in Chandni Chowk, beside the Golden Mosque."}
+  - {name: Flagstaff Tower, at: [77.21816, 28.68797], text: "A round tower on the Ridge, near the houses of the garrison."}
+  - {name: Hindu Rao’s house, at: [77.21170, 28.67380], text: "A villa on the Ridge, the post of the British that was attacked most. The 3D city does not have it."}
+  - {name: Powder factory, at: [77.23020, 28.64950], text: "It was in a house of the late Begum Samru in the ward of Churiwalan. The exact place is estimated."}
+  - {name: Khooni Darwaza, at: [77.24102, 28.63599], text: "An old gate south of the city. Tradition says that the princes were shot here."}
+
+units:
+  - id: bridge
+    side: city
+    name: The bridge of boats
+    named: false
+    type: floats
+    track:
+      - {t: 1857-05-11T06:30, at: [77.24810, 28.66375], facing: 170, frontage_m: 700, note: "Planks lie over a row of boats. The road from Meerut comes over them."}
+      - {t: 1857-09-21T12:00, at: [77.24810, 28.66375], facing: 170, frontage_m: 700}
+  - id: waiting
+    side: city
+    name: People who wait for the emperor
+    type: crowd
+    strength: 10000
+    track:
+      - {t: 1857-09-12T20:00, at: [77.23000, 28.66645], facing: 302, frontage_m: 16, depth_m: 120, note: "They have come to the Kashmiri Gate because he is to lead them out tonight."}
+      - {t: 1857-09-13T00:00, at: [77.23000, 28.66645], facing: 302, frontage_m: 16, depth_m: 120, note: "At midnight he is still not there. Little by little they go home."}
+      - {t: 1857-09-13T00:40, at: [77.23000, 28.66645], state: gone}
+  - id: magazine-fire
+    side: fire
+    name: The Magazine blows up
+    named: false
+    type: fire
+    track:
+      - {t: 1857-05-11T16:00, at: [77.23250, 28.66400], frontage_m: 60, depth_m: 60, state: engaged}
+      - {t: 1857-05-11T20:00, at: [77.23250, 28.66400], frontage_m: 70, depth_m: 70, state: destroyed}
+      - {t: 1857-05-12T08:00, at: [77.23250, 28.66400], state: gone}
+
+  - id: factory-fire
+    side: fire
+    name: The powder factory
+    named: false
+    type: fire
+    track:
+      - {t: 1857-08-07T16:00, at: [77.23020, 28.64950], frontage_m: 40, depth_m: 40, state: engaged}
+      - {t: 1857-08-07T21:00, at: [77.23020, 28.64950], frontage_m: 50, depth_m: 50, state: destroyed}
+      - {t: 1857-08-08T08:00, at: [77.23020, 28.64950], state: gone}
+
+  - id: troopers
+    side: sepoys
+    name: Troopers from Meerut
+    type: cavalry
+    track:
+      - {t: 1857-05-11T06:45, at: [77.25200, 28.66450], frontage_m: 12, depth_m: 60, state: moving, note: "Riders of the 3rd Light Cavalry have come through the night from Meerut, about 60 km away."}
+      - {t: 1857-05-11T07:10, at: [77.24420, 28.66300], frontage_m: 6, depth_m: 60, state: moving, note: "They cross the bridge of boats. The toll-collector has been killed and his house set on fire."}
+      - {t: 1857-05-11T07:35, at: [77.24432, 28.65642], frontage_m: 30, depth_m: 8, note: "They stand below the windows of the palace and call to the emperor."}
+      - {t: 1857-05-11T08:00, at: [77.24432, 28.65642], frontage_m: 30, depth_m: 8, state: moving, note: "The gate below the palace stays shut. They ride south along the river to try another."}
+      - {t: 1857-05-11T08:25, at: [77.24560, 28.64950], frontage_m: 12, depth_m: 40, note: "At the Rajghat Gate people let them in."}
+      - {t: 1857-05-11T08:45, at: [77.24180, 28.64700], frontage_m: 12, depth_m: 40, state: engaged, note: "In Daryaganj, where many Christians live, they set houses on fire and kill the people who live there."}
+      - {t: 1857-05-11T09:20, at: [77.23840, 28.65590], frontage_m: 20, depth_m: 20, state: engaged}
+      - {t: 1857-05-11T12:00, at: [77.24150, 28.65575], frontage_m: 40, depth_m: 30, note: "They stable their horses in the palace. Its courts fill with soldiers."}
+      - {t: 1857-05-12T20:00, at: [77.24150, 28.65575], state: gone}
+  - id: foot
+    side: sepoys
+    name: Infantry from Meerut
+    type: infantry
+    track:
+      - {t: 1857-05-11T09:00, at: [77.25200, 28.66450], frontage_m: 10, depth_m: 120, state: moving, note: "The main body reaches the bridge about two hours after the first riders, a witness will tell the court."}
+      - {t: 1857-05-11T09:25, at: [77.23950, 28.66260], frontage_m: 10, depth_m: 90, state: moving}
+      - {t: 1857-05-11T09:50, at: [77.23820, 28.65560], frontage_m: 30, depth_m: 40}
+      - {t: 1857-05-11T13:00, at: [77.23820, 28.65560], frontage_m: 30, depth_m: 40, state: moving}
+      - {t: 1857-05-11T13:20, at: [77.23330, 28.66340], frontage_m: 60, depth_m: 25, state: engaged, note: "They bring ladders and climb the wall of the Magazine."}
+      - {t: 1857-05-11T16:00, at: [77.23330, 28.66340], frontage_m: 60, depth_m: 25, state: routed, note: "The powder goes up. About 25 soldiers are killed, Mainodin writes."}
+      - {t: 1857-05-11T17:10, at: [77.23330, 28.66340], frontage_m: 60, depth_m: 25, state: routed}
+      - {t: 1857-05-11T17:30, at: [77.23820, 28.65560], frontage_m: 30, depth_m: 40}
+      - {t: 1857-05-13T12:00, at: [77.23820, 28.65560], state: gone}
+  - id: onlookers
+    side: city
+    name: People at the Magazine
+    type: crowd
+    strength: 400
+    track:
+      - {t: 1857-05-11T14:00, at: [77.23390, 28.66470], frontage_m: 30, depth_m: 20, note: "A crowd has gathered to watch, and some hope for plunder."}
+      - {t: 1857-05-11T16:00, at: [77.23390, 28.66470], state: gone, note: "The explosion catches them. Mainodin counts 400 onlookers killed."}
+  - id: nine
+    side: christians
+    name: The nine in the Magazine
+    type: crowd
+    strength: 9
+    commander: willoughby
+    track:
+      - {t: 1857-05-11T09:30, at: [77.23250, 28.66400], frontage_m: 8, depth_m: 5, note: "They shut the gates, load the guns and lay a line of powder to the store."}
+      - {t: 1857-05-11T16:00, at: [77.23250, 28.66400], frontage_m: 8, depth_m: 5, state: destroyed, note: "At Willoughby’s order Conductor Buckley lifts his hat, and Conductor Scully lights the powder."}
+      - {t: 1857-05-11T16:20, at: [77.23250, 28.66400], state: gone}
+    later: "Willoughby, Forrest, Raynor and Buckley got out alive. A Mrs Scully and three children are on Mrs Aldwell’s list of the prisoners in the palace."
+  - id: main-guard
+    side: christians
+    name: Officers and families at the Main Guard
+    type: crowd
+    track:
+      - {t: 1857-05-11T11:00, at: [77.22960, 28.66640], frontage_m: 12, depth_m: 8, note: "Officers of the garrison, wives and children wait inside the Kashmiri Gate. Their own soldiers stand around them."}
+      - {t: 1857-05-11T17:45, at: [77.22960, 28.66640], frontage_m: 12, depth_m: 8, state: routed, note: "The soldiers open fire on them."}
+      - {t: 1857-05-11T18:16, at: [77.22960, 28.66640], frontage_m: 12, depth_m: 8, state: routed}
+      - {t: 1857-05-11T18:20, at: [77.23060, 28.66790], frontage_m: 12, depth_m: 8, state: routed, note: "They have let themselves down the wall on sword-belts tied together."}
+      - {t: 1857-05-11T19:36, at: [77.23060, 28.66790], frontage_m: 12, depth_m: 8, state: routed}
+      - {t: 1857-05-11T20:00, at: [77.22700, 28.67900], frontage_m: 6, depth_m: 10, state: gone}
+  - id: flagstaff
+    side: christians
+    name: Families at the Flagstaff Tower
+    type: crowd
+    track:
+      - {t: 1857-05-11T10:30, at: [77.21790, 28.68810], frontage_m: 18, depth_m: 12, note: "Families from the houses near the Ridge crowd into the tower. They wait for help from Meerut."}
+      - {t: 1857-05-11T18:30, at: [77.21790, 28.68810], frontage_m: 18, depth_m: 12, state: routed, note: "No help has come. They leave in carriages and on foot."}
+      - {t: 1857-05-11T19:30, at: [77.20400, 28.70400], frontage_m: 6, depth_m: 50, state: gone}
+  - id: prisoners
+    side: christians
+    name: Prisoners in the palace
+    type: crowd
+    strength: 50
+    track:
+      - {t: 1857-05-13T20:00, at: [77.23990, 28.65520], indoors: true, frontage_m: 6, depth_m: 6, note: "Mrs Aldwell counts 46 to 50 men, women and children in one room, very dark, with one door and no window."}
+      - {t: 1857-05-16T08:20, at: [77.23990, 28.65520], indoors: true, frontage_m: 6, depth_m: 6}
+      - {t: 1857-05-16T08:27, at: [77.23990, 28.65520], indoors: true, frontage_m: 6, depth_m: 6}
+      - {t: 1857-05-16T08:30, at: [77.24055, 28.65560], frontage_m: 8, depth_m: 6, note: "They are led out with a rope around the whole group."}
+      - {t: 1857-05-16T08:45, at: [77.24055, 28.65560], state: gone, note: "Under a pipal tree by the small tank they are killed with swords."}
+  - id: executioners
+    side: court
+    name: Armed men of the palace
+    type: crowd
+    track:
+      - {t: 1857-05-16T08:20, at: [77.24015, 28.65600], frontage_m: 14, depth_m: 6}
+      - {t: 1857-05-16T09:30, at: [77.24015, 28.65600], state: gone}
+
+  - id: delhi-army
+    side: sepoys
+    name: Soldiers in the city
+    type: infantry
+    track:
+      - {t: 1857-05-20T08:00, at: [77.22640, 28.65720], frontage_m: 60, depth_m: 40, note: "Regiment after regiment comes to Delhi. Many men live in shops and houses, because nobody has quarters for them."}
+      - {t: 1857-06-08T16:48, at: [77.22640, 28.65720], frontage_m: 60, depth_m: 40}
+      - {t: 1857-06-08T17:00, at: [77.22520, 28.66250], frontage_m: 120, depth_m: 40, note: "They have been beaten at Badli-ki-Serai and are back behind the walls."}
+      - {t: 1857-06-23T06:00, at: [77.22520, 28.66250], frontage_m: 120, depth_m: 40, state: moving}
+      - {t: 1857-06-23T06:34, at: [77.22520, 28.66250], frontage_m: 120, depth_m: 40, state: moving}
+      - {t: 1857-06-23T07:00, at: [77.21350, 28.66950], frontage_m: 150, depth_m: 40, state: engaged, note: "A hundred years after Plassey they attack the Ridge all day and lose heavily."}
+      - {t: 1857-06-23T17:34, at: [77.21350, 28.66950], frontage_m: 150, depth_m: 40, state: engaged}
+      - {t: 1857-06-23T18:00, at: [77.22520, 28.66250], frontage_m: 120, depth_m: 40}
+      - {t: 1857-09-14T05:55, at: [77.22520, 28.66250], frontage_m: 120, depth_m: 40}
+      - {t: 1857-09-14T06:00, at: [77.22650, 28.66380], frontage_m: 150, depth_m: 40, state: engaged, note: "They fight for the walls, and then for every lane."}
+      - {t: 1857-09-16T05:49, at: [77.22650, 28.66380], frontage_m: 150, depth_m: 40, state: engaged}
+      - {t: 1857-09-16T06:00, at: [77.22820, 28.65900], frontage_m: 150, depth_m: 40, state: engaged}
+      - {t: 1857-09-19T19:34, at: [77.22820, 28.65900], frontage_m: 150, depth_m: 40, state: engaged}
+      - {t: 1857-09-19T20:00, at: [77.22400, 28.64700], frontage_m: 10, depth_m: 120, state: routed, note: "The last regiments leave by the southern gates."}
+      - {t: 1857-09-20T03:31, at: [77.22400, 28.64700], frontage_m: 10, depth_m: 120, state: routed}
+      - {t: 1857-09-20T04:00, at: [77.21900, 28.63200], state: gone}
+  - id: bareilly
+    side: sepoys
+    name: The Bareilly brigade
+    type: infantry
+    commander: bakht-khan
+    track:
+      - {t: 1857-07-02T07:00, at: [77.25200, 28.66450], frontage_m: 8, depth_m: 150, state: moving, note: "Four regiments of foot, 700 riders, guns and 14 elephants come over the bridge."}
+      - {t: 1857-07-02T08:00, at: [77.24200, 28.64200], frontage_m: 40, depth_m: 40}
+      - {t: 1857-07-02T09:55, at: [77.24200, 28.64200], frontage_m: 40, depth_m: 40}
+      - {t: 1857-07-02T10:00, at: [77.24250, 28.63950], frontage_m: 120, depth_m: 60, note: "They camp outside the Delhi Gate."}
+      - {t: 1857-09-18T20:00, at: [77.24250, 28.63950], frontage_m: 120, depth_m: 60, state: moving}
+      - {t: 1857-09-18T22:11, at: [77.24250, 28.63950], frontage_m: 120, depth_m: 60, state: moving}
+      - {t: 1857-09-18T23:00, at: [77.24700, 28.61500], state: gone}
+
+  - id: ridge
+    side: british
+    name: The British on the Ridge
+    type: infantry
+    track:
+      - {t: 1857-06-08T13:00, at: [77.20400, 28.70200], facing: 160, frontage_m: 150, depth_m: 60, state: moving}
+      - {t: 1857-06-08T16:14, at: [77.20400, 28.70200], facing: 160, frontage_m: 150, depth_m: 60, state: moving}
+      - {t: 1857-06-08T17:00, at: [77.21450, 28.67950], facing: 110, frontage_m: 300, depth_m: 40, note: "They stand on the Ridge and look down on the city. They are too few to shut it in."}
+      - {t: 1857-09-13T22:00, at: [77.21450, 28.67950], facing: 110, frontage_m: 300, depth_m: 40}
+      - {t: 1857-09-21T12:00, at: [77.21450, 28.67950], state: gone}
+  - id: camp
+    side: british
+    name: The camp behind the Ridge
+    type: baggage
+    track:
+      - {t: 1857-06-08T18:00, at: [77.20900, 28.69100], frontage_m: 200, depth_m: 120, note: "For each British soldier there are several Indian servants, grooms, cooks and stretcher-bearers."}
+      - {t: 1857-09-21T12:00, at: [77.20900, 28.69100], state: gone}
+  - id: siege-guns
+    side: british
+    name: Siege guns
+    type: artillery
+    track:
+      - {t: 1857-09-08T05:00, at: [77.22250, 28.66950], facing: 130, frontage_m: 60, depth_m: 15, state: engaged, note: "The heavy guns fire at the Mori Bastion."}
+      - {t: 1857-09-11T08:00, at: [77.22780, 28.66990], facing: 160, frontage_m: 80, depth_m: 15, state: engaged, note: "New batteries stand near the wall. Indian labourers dug them at night, under fire."}
+      - {t: 1857-09-14T04:30, at: [77.22780, 28.66990], facing: 160, frontage_m: 80, depth_m: 15}
+      - {t: 1857-09-15T12:00, at: [77.22780, 28.66990], state: gone}
+  - id: column-breach
+    side: british
+    name: Nicholson’s and Jones’s columns
+    short: Nicholson
+    type: infantry
+    commander: nicholson
+    track:
+      - {t: 1857-09-14T04:30, at: [77.23000, 28.67030], facing: 180, frontage_m: 60, depth_m: 40, note: "They wait at the Qudsia Garden. It gets light, because the breach has been repaired in the night and the guns must open it again."}
+      - {t: 1857-09-14T05:50, at: [77.23000, 28.67030], facing: 180, frontage_m: 60, depth_m: 40, state: moving}
+      - {t: 1857-09-14T05:59, at: [77.23000, 28.67030], facing: 180, frontage_m: 60, depth_m: 40, state: moving}
+      - {t: 1857-09-14T06:05, at: [77.23010, 28.66720], facing: 200, frontage_m: 40, depth_m: 30, state: engaged, note: "They climb the broken wall."}
+      - {t: 1857-09-14T07:30, at: [77.22400, 28.66250], frontage_m: 20, depth_m: 60, state: engaged, note: "They have fought their way along inside the wall to the Kabul Gate."}
+      - {t: 1857-09-14T10:00, at: [77.22250, 28.66060], frontage_m: 8, depth_m: 50, state: engaged, note: "The lane to the Burn Bastion is swept by fire. They cannot get through."}
+      - {t: 1857-09-14T12:30, at: [77.22400, 28.66250], frontage_m: 30, depth_m: 40}
+      - {t: 1857-09-20T10:00, at: [77.22400, 28.66250], frontage_m: 30, depth_m: 40, state: gone}
+  - id: column-gate
+    side: british
+    name: Campbell’s column
+    type: infantry
+    track:
+      - {t: 1857-09-14T05:50, at: [77.22880, 28.66930], facing: 180, frontage_m: 14, depth_m: 50}
+      - {t: 1857-09-14T06:07, at: [77.22880, 28.66930], facing: 180, frontage_m: 14, depth_m: 50}
+      - {t: 1857-09-14T06:10, at: [77.22895, 28.66760], facing: 180, frontage_m: 14, depth_m: 40, state: engaged, note: "A few men with bags of powder run to the Kashmiri Gate and blow it open."}
+      - {t: 1857-09-14T07:30, at: [77.23000, 28.66300], frontage_m: 10, depth_m: 60, state: moving, note: "Theophilus Metcalfe, who was magistrate here, shows them the way through the lanes."}
+      - {t: 1857-09-14T08:34, at: [77.23000, 28.66300], frontage_m: 10, depth_m: 60, state: moving}
+      - {t: 1857-09-14T09:00, at: [77.23260, 28.65160], frontage_m: 20, depth_m: 30, state: engaged, note: "They stand near the Jama Masjid without powder bags or guns, and wait for the other columns."}
+      - {t: 1857-09-14T09:30, at: [77.23260, 28.65160], frontage_m: 20, depth_m: 30, state: routed}
+      - {t: 1857-09-14T10:33, at: [77.23260, 28.65160], frontage_m: 20, depth_m: 30, state: routed}
+      - {t: 1857-09-14T11:00, at: [77.23130, 28.66530], frontage_m: 30, depth_m: 30, note: "They are back at St James’s church."}
+      - {t: 1857-09-20T10:00, at: [77.23130, 28.66530], frontage_m: 30, depth_m: 30, state: gone}
+  - id: column-four
+    side: british
+    name: Reid’s column
+    type: infantry
+    track:
+      - {t: 1857-09-14T05:30, at: [77.20900, 28.67000], frontage_m: 40, depth_m: 40, state: moving, note: "Gurkhas, other British-led troops and men from Kashmir go for the western suburb."}
+      - {t: 1857-09-14T06:19, at: [77.20900, 28.67000], frontage_m: 40, depth_m: 40, state: moving}
+      - {t: 1857-09-14T06:30, at: [77.20650, 28.66500], frontage_m: 60, depth_m: 40, state: engaged, note: "The soldiers of the city hold Kishanganj and throw them back."}
+      - {t: 1857-09-14T09:30, at: [77.21170, 28.67300], frontage_m: 40, depth_m: 40}
+      - {t: 1857-09-20T10:00, at: [77.21170, 28.67300], state: gone}
+  - id: mosque-men
+    side: city
+    name: Men from the Jama Masjid
+    type: crowd
+    track:
+      - {t: 1857-09-14T08:30, at: [77.23460, 28.65070], frontage_m: 25, depth_m: 15}
+      - {t: 1857-09-14T09:05, at: [77.23460, 28.65070], frontage_m: 25, depth_m: 15, state: engaged, note: "They come down the steps with sticks, rods from their beds and swords, Zahir Dehlvi is told."}
+      - {t: 1857-09-14T09:25, at: [77.23290, 28.65190], frontage_m: 25, depth_m: 15, state: engaged}
+      - {t: 1857-09-14T10:30, at: [77.23290, 28.65190], state: gone}
+  - id: fleeing
+    side: city
+    name: People leaving the city
+    type: crowd
+    track:
+      - {t: 1857-09-17T05:00, at: [77.24056, 28.64200], frontage_m: 14, depth_m: 40, state: moving, note: "Thousands leave by the Delhi Gate, among them women who have never walked in a street."}
+      - {t: 1857-09-17T06:11, at: [77.24056, 28.64200], frontage_m: 14, depth_m: 40, state: moving}
+      - {t: 1857-09-17T06:30, at: [77.24250, 28.63300], frontage_m: 14, depth_m: 120, state: moving}
+      - {t: 1857-09-19T17:32, at: [77.24250, 28.63300], frontage_m: 14, depth_m: 120, state: moving}
+      - {t: 1857-09-19T18:00, at: [77.24600, 28.61800], frontage_m: 14, depth_m: 150, state: gone}
+  - id: tomb-crowd
+    side: city
+    name: People at Humayun’s Tomb
+    type: crowd
+    strength: 3000
+    track:
+      - {t: 1857-09-19T08:00, at: [77.24850, 28.59340], frontage_m: 80, depth_m: 40, note: "Thousands have followed the emperor to the tomb of his ancestor."}
+      - {t: 1857-09-21T14:00, at: [77.24850, 28.59340], frontage_m: 80, depth_m: 40}
+      - {t: 1857-09-22T13:30, at: [77.24850, 28.59340], frontage_m: 80, depth_m: 40, note: "They lay down swords and guns, and Hodson’s men pile them on a cart."}
+      - {t: 1857-09-23T12:00, at: [77.24850, 28.59340], state: gone}
+  - id: hodsons-horse
+    side: british
+    name: Hodson’s Horse
+    type: cavalry
+    commander: hodson
+    track:
+      - {t: 1857-09-21T09:00, at: [77.24050, 28.60500], frontage_m: 8, depth_m: 40, state: moving, note: "Hodson has fifty Indian riders with him."}
+      - {t: 1857-09-21T09:34, at: [77.24050, 28.60500], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1857-09-21T10:00, at: [77.24720, 28.59330], frontage_m: 12, depth_m: 20, note: "They wait two hours near the gate while messengers bargain inside."}
+      - {t: 1857-09-21T12:00, at: [77.24720, 28.59330], frontage_m: 12, depth_m: 20, state: moving}
+      - {t: 1857-09-21T14:30, at: [77.21950, 28.65750], frontage_m: 8, depth_m: 40, state: moving}
+      - {t: 1857-09-21T15:00, at: [77.23800, 28.65590], state: gone}
+      - {t: 1857-09-22T09:30, at: [77.24720, 28.59330], frontage_m: 30, depth_m: 12, note: "The next day there are a hundred riders."}
+      - {t: 1857-09-22T13:30, at: [77.24720, 28.59330], frontage_m: 30, depth_m: 12, state: moving}
+      - {t: 1857-09-22T15:00, at: [77.24130, 28.63480], frontage_m: 30, depth_m: 12}
+      - {t: 1857-09-22T15:30, at: [77.24130, 28.63480], frontage_m: 30, depth_m: 12, state: moving}
+      - {t: 1857-09-22T16:00, at: [77.23400, 28.65615], state: gone}
+  - id: princes
+    side: court
+    name: Mirza Mughal, Khizr Sultan and Abu Bakr
+    short: The princes
+    type: crowd
+    strength: 3
+    track:
+      - {t: 1857-09-22T11:00, at: [77.24800, 28.59330], frontage_m: 3, depth_m: 3, state: captured, note: "Two sons and a grandson of the emperor come out in a small cart drawn by bullocks."}
+      - {t: 1857-09-22T12:28, at: [77.24800, 28.59330], frontage_m: 3, depth_m: 3, state: captured}
+      - {t: 1857-09-22T13:10, at: [77.24400, 28.61500], frontage_m: 3, depth_m: 3, state: moving}
+      - {t: 1857-09-22T14:20, at: [77.24400, 28.61500], frontage_m: 3, depth_m: 3, state: moving}
+      - {t: 1857-09-22T15:00, at: [77.24115, 28.63520], frontage_m: 3, depth_m: 3}
+      - {t: 1857-09-22T15:20, at: [77.24115, 28.63520], state: gone, note: "Hodson shoots all three with his own hand."}
+  - id: turned-out
+    side: city
+    name: People turned out of the city
+    type: crowd
+    track:
+      - {t: 1857-09-23T08:00, at: [77.22300, 28.65665], frontage_m: 10, depth_m: 60, state: moving, note: "Old men, women and children who hid in cellars are sent out of the Lahore Gate, hundreds each day."}
+      - {t: 1857-09-23T08:46, at: [77.22300, 28.65665], frontage_m: 10, depth_m: 60, state: moving}
+      - {t: 1857-09-23T09:00, at: [77.21600, 28.65800], frontage_m: 10, depth_m: 80}
+      - {t: 1857-09-30T18:00, at: [77.21600, 28.65800], state: gone}
+
+people:
+  - id: zafar
+    name: Bahadur Shah Zafar
+    role: Mughal emperor and poet, about 81 years old
+    side: court
+    mounted: true
+    track:
+      - {t: 1857-05-11T07:00, at: [77.24358, 28.65647], indoors: true, note: "The British pay him a pension. He rules nothing but his palace."}
+      - {t: 1857-05-12T14:00, at: [77.24358, 28.65647], indoors: true}
+      - {t: 1857-05-12T14:20, at: [77.23800, 28.65592], note: "He rides out on an elephant and asks the shopkeepers to open."}
+      - {t: 1857-05-12T15:00, at: [77.22400, 28.65660]}
+      - {t: 1857-05-12T16:00, at: [77.24358, 28.65647], indoors: true}
+      - {t: 1857-09-17T02:00, at: [77.24358, 28.65647], indoors: true, note: "He gets away secretly under the palace windows, he will tell the court."}
+      - {t: 1857-09-17T06:00, at: [77.25065, 28.59329], indoors: true}
+      - {t: 1857-09-21T12:00, at: [77.25065, 28.59329], indoors: true}
+      - {t: 1857-09-21T12:14, at: [77.25065, 28.59329], indoors: true}
+      - {t: 1857-09-21T12:20, at: [77.24760, 28.59330], note: "He comes out in a litter and hands over his swords."}
+      - {t: 1857-09-21T15:00, at: [77.23750, 28.65590]}
+      - {t: 1857-09-21T15:13, at: [77.23750, 28.65590]}
+      - {t: 1857-09-21T15:20, at: [77.23430, 28.65690], indoors: true, note: "He is a prisoner. A guard has orders to shoot him if anybody tries to free him."}
+      - {t: 1858-01-26T12:00, at: [77.23430, 28.65690], indoors: true}
+      - {t: 1858-01-27T10:41, at: [77.23430, 28.65690], indoors: true}
+      - {t: 1858-01-27T11:00, at: [77.24358, 28.65647], indoors: true, note: "He is tried in his own hall of audience."}
+      - {t: 1858-10-07T03:30, at: [77.24358, 28.65647], indoors: true}
+      - {t: 1858-10-07T03:49, at: [77.24358, 28.65647], indoors: true}
+      - {t: 1858-10-07T04:00, at: [77.23800, 28.65592], note: "He is taken out of the city before it wakes."}
+      - {t: 1858-10-07T06:10, at: [77.23800, 28.65592]}
+      - {t: 1858-10-07T07:00, at: [77.24300, 28.63000]}
+    events:
+      - {t: 1857-09-21T12:20, kind: captured, text: "Hodson promises him his life."}
+      - {t: 1858-10-07T08:00, kind: leaves}
+    later: "He died in Rangoon on 7 November 1862, aged 87, and was buried behind his quarters. His grave is a shrine now."
+  - id: zahir-dehlvi
+    name: Zahir Dehlvi
+    role: Poet and official of the court, 22 years old
+    side: city
+    track:
+      - {t: 1857-05-11T09:00, at: [77.23420, 28.64890], indoors: true, note: "He is a young man with a post at court."}
+      - {t: 1857-05-11T10:05, at: [77.23420, 28.64890], indoors: true}
+      - {t: 1857-05-11T10:30, at: [77.24240, 28.65690], note: "He has gone to the palace, and finds its courts full of soldiers."}
+      - {t: 1857-05-11T17:35, at: [77.24240, 28.65690]}
+      - {t: 1857-05-11T18:00, at: [77.23420, 28.64890], indoors: true}
+      - {t: 1857-09-14T11:00, at: [77.23420, 28.64890]}
+      - {t: 1857-09-14T11:12, at: [77.23420, 28.64890]}
+      - {t: 1857-09-14T11:20, at: [77.23330, 28.65210], note: "He sees the dead in the bazaar by the mosque and asks how it happened."}
+      - {t: 1857-09-14T11:52, at: [77.23330, 28.65210]}
+      - {t: 1857-09-14T12:00, at: [77.23420, 28.64890], indoors: true}
+      - {t: 1857-09-17T01:00, at: [77.23420, 28.64890], note: "At one in the night his family is packed and on the way."}
+      - {t: 1857-09-17T01:44, at: [77.23420, 28.64890]}
+      - {t: 1857-09-17T02:00, at: [77.23950, 28.64330], indoors: true, note: "They come to his grandmother’s house near the Delhi Gate, where 200 people have gathered."}
+      - {t: 1857-09-17T05:00, at: [77.23950, 28.64330]}
+      - {t: 1857-09-17T05:43, at: [77.23950, 28.64330]}
+      - {t: 1857-09-17T06:00, at: [77.24180, 28.63600], note: "They leave the city at dawn, on foot."}
+    events:
+      - {t: 1857-09-17T07:30, kind: leaves}
+    later: "He wandered from place to place for years and died in Hyderabad in 1911. He wrote down his memories as an old man."
+  - id: mainodin
+    name: Mainodin Hassan Khan
+    role: Head of the police post in Paharganj
+    side: city
+    mounted: true
+    track:
+      - {t: 1857-05-11T09:40, at: [77.21950, 28.64250], note: "He gives the magistrate, Theophilus Metcalfe, clothes and a horse and hides him."}
+      - {t: 1857-05-11T10:20, at: [77.21950, 28.64250]}
+      - {t: 1857-05-11T11:00, at: [77.24310, 28.65620], indoors: true, note: "He asks the emperor for help to stop the killing."}
+      - {t: 1857-05-11T11:30, at: [77.24310, 28.65620]}
+      - {t: 1857-05-11T12:00, at: [77.24150, 28.64680], note: "With mace-bearers of the court he goes through Daryaganj, and saves about a dozen people."}
+      - {t: 1857-05-11T19:00, at: [77.24150, 28.64680]}
+    events:
+      - {t: 1857-05-11T20:00, kind: leaves}
+    later: "He fled to Arabia, came back after years, was tried and was acquitted. His account came out in English in 1898."
+  - id: jiwan-lal
+    name: Munshi Jiwan Lal
+    role: Clerk of the British agent
+    side: city
+    track:
+      - {t: 1857-05-11T10:00, at: [77.22700, 28.65480], indoors: true, note: "He locks the doors of his stone house. Two Brahmins and two Jats bring him the news each day, and he writes it down."}
+      - {t: 1857-09-20T12:00, at: [77.22700, 28.65480], indoors: true}
+    events:
+      - {t: 1857-08-08T10:00, kind: action, text: "Soldiers threaten him for money."}
+      - {t: 1857-09-21T12:00, kind: leaves}
+    later: "His diary came out in English in 1898. It follows the court from day to day, by a man who wanted the British to win."
+  - id: fraser
+    name: Simon Fraser
+    role: Commissioner of Delhi, the highest British official in the city
+    side: christians
+    mounted: true
+    track:
+      - {t: 1857-05-11T07:50, at: [77.23930, 28.66200], note: "He has driven to the gate at the bridge."}
+      - {t: 1857-05-11T08:50, at: [77.23930, 28.66200], note: "Troopers ride up and fire. He takes a musket from a guard and shoots one of them."}
+      - {t: 1857-05-11T09:15, at: [77.23900, 28.65590]}
+    events:
+      - {t: 1857-05-11T09:40, kind: killed, text: "Cut down at the foot of the stairs in the gate of the palace."}
+  - id: aldwell
+    name: Mrs Aldwell
+    role: Wife of a pensioner in Daryaganj, with three children
+    side: christians
+    track:
+      - {t: 1857-05-11T09:00, at: [77.24250, 28.64560], indoors: true, note: "Several Christians have come together in the house. They hold the gate with guns."}
+      - {t: 1857-05-11T15:20, at: [77.24250, 28.64560], note: "She has put on Indian clothes, as have the children. Two litters carry them away."}
+      - {t: 1857-05-11T15:49, at: [77.24250, 28.64560]}
+      - {t: 1857-05-11T16:00, at: [77.23900, 28.64850], indoors: true, note: "A grandson of the emperor takes them in. When he turns against them, her tailor hides them."}
+      - {t: 1857-05-13T19:00, at: [77.23900, 28.64850], indoors: true}
+      - {t: 1857-05-13T19:45, at: [77.23900, 28.64850], indoors: true}
+      - {t: 1857-05-13T20:00, at: [77.23990, 28.65520], indoors: true, note: "The guard at the palace takes them prisoner."}
+      - {t: 1857-05-16T19:00, at: [77.23990, 28.65520], indoors: true, note: "She has learnt the creed of Islam with her children and says that they are Muslims from Kashmir. They are left alive."}
+      - {t: 1857-05-16T19:45, at: [77.23990, 28.65520], indoors: true}
+      - {t: 1857-05-16T20:00, at: [77.23900, 28.64850], indoors: true}
+    events:
+      - {t: 1857-05-17T08:00, kind: leaves}
+    later: "She was arrested once more, and sepoys of the 38th regiment saved her. She told her story at the emperor’s trial."
+  - id: willoughby
+    name: George Willoughby
+    role: Lieutenant in charge of the Magazine
+    side: christians
+    track:
+      - {t: 1857-05-11T09:30, with: nine}
+      - {t: 1857-05-11T16:00, with: nine}
+      - {t: 1857-05-11T16:30, at: [77.22980, 28.66610], note: "He has come out of the ruins alive and reaches the Main Guard."}
+      - {t: 1857-05-11T17:45, at: [77.22980, 28.66610]}
+    events:
+      - {t: 1857-05-11T18:10, kind: leaves}
+    later: "He got out of Delhi and was killed near a village a few days on."
+  - id: vibart
+    name: Edward Vibart
+    role: Young officer of the 54th Native Infantry
+    side: christians
+    track:
+      - {t: 1857-05-11T11:00, with: main-guard}
+      - {t: 1857-05-11T18:20, with: main-guard, note: "He helps women down the wall into the ditch, 25 feet deep."}
+    events:
+      - {t: 1857-05-11T20:00, kind: leaves}
+    later: "A landlord named Cohen took his party in, and they reached Meerut. His family was killed at Cawnpore."
+  - id: tytler
+    name: Harriet Tytler
+    role: Wife of an officer of the 38th Native Infantry
+    side: christians
+    track:
+      - {t: 1857-05-11T10:30, with: flagstaff}
+      - {t: 1857-05-11T19:20, with: flagstaff, note: "She flees with her husband and two children. She is far gone with child."}
+      - {t: 1857-06-08T20:00, at: [77.21000, 28.69000], note: "She is back with the army, because her husband looks after its money chest."}
+      - {t: 1857-06-21T03:00, at: [77.21000, 28.69000], note: "She gives birth to a son in a cart."}
+      - {t: 1857-09-20T12:00, at: [77.21000, 28.69000]}
+    events:
+      - {t: 1857-05-11T19:35, kind: leaves}
+      - {t: 1857-09-20T18:00, kind: leaves}
+    later: "She and her husband learnt photography and made more than 300 pictures, many of them of places of the uprising. She died in Simla in 1907."
+  - id: baqir
+    name: Muhammad Baqir
+    role: Scholar and editor of the Dehli Urdu Akhbar
+    side: city
+    track:
+      - {t: 1857-05-11T10:00, at: [77.23180, 28.66300], indoors: true, note: "The principal of Delhi College, Francis Taylor, hides in his house for a day."}
+      - {t: 1857-05-17T08:00, at: [77.23180, 28.66300], indoors: true, note: "His weekly paper reports the rising and takes its side."}
+      - {t: 1857-07-12T08:00, at: [77.23180, 28.66300], indoors: true, note: "He gives the paper a new name after the emperor: Akhbar-uz-Zafar."}
+      - {t: 1857-09-14T12:00, at: [77.23180, 28.66300], indoors: true}
+    events:
+      - {t: 1857-09-14T14:00, kind: captured, text: "Arrested in the first arrests after the storm."}
+      - {t: 1857-09-16T12:00, kind: leaves}
+    later: "He was shot outside the Delhi Gate on 16 September, wrote the historian G. D. Chandan. Others say two days later, or that he was hanged or blown from a gun."
+  - id: bakht-khan
+    name: Bakht Khan
+    role: Officer of artillery with forty years’ service
+    side: sepoys
+    mounted: true
+    track:
+      - {t: 1857-07-02T07:00, with: bareilly}
+      - {t: 1857-07-02T10:30, with: bareilly}
+      - {t: 1857-07-02T12:00, at: [77.24310, 28.65640], indoors: true, note: "The emperor grasps his hand and makes him commander-in-chief."}
+      - {t: 1857-07-02T14:00, at: [77.24310, 28.65640], indoors: true}
+      - {t: 1857-07-02T15:00, with: bareilly}
+      - {t: 1857-09-18T20:30, with: bareilly}
+      - {t: 1857-09-19T09:00, at: [77.25020, 28.59290], note: "He asks the emperor to come with him and go on fighting. The old man stays."}
+      - {t: 1857-09-19T12:00, at: [77.25020, 28.59290]}
+    events:
+      - {t: 1857-09-19T13:00, kind: leaves}
+    later: "He fought on in Lucknow and was killed in 1859."
+  - id: nicholson
+    name: John Nicholson
+    role: Brigadier-general, 34 years old
+    side: british
+    track:
+      - {t: 1857-08-14T08:00, at: [77.20950, 28.69050], note: "He brings about 4,200 men from the Punjab."}
+      - {t: 1857-09-14T02:30, at: [77.20950, 28.69050]}
+      - {t: 1857-09-14T04:30, with: column-breach}
+      - {t: 1857-09-14T10:10, with: column-breach}
+    events:
+      - {t: 1857-09-14T10:10, kind: wounded, text: "Shot through the chest in the lane by the Burn Bastion."}
+      - {t: 1857-09-14T12:00, kind: leaves}
+    later: "He died on 23 September. The British made a hero of him. He had asked for a law that would let rebels be flayed or burnt alive."
+  - id: hodson
+    name: William Hodson
+    role: Captain and head of the army’s spies
+    side: british
+    track:
+      - {t: 1857-09-21T09:00, with: hodsons-horse}
+      - {t: 1857-09-21T15:00, with: hodsons-horse}
+      - {t: 1857-09-22T09:30, with: hodsons-horse}
+      - {t: 1857-09-22T16:00, with: hodsons-horse}
+    events:
+      - {t: 1857-09-21T15:10, kind: leaves}
+      - {t: 1857-09-22T16:10, kind: leaves}
+    later: "He was killed at Lucknow in March 1858. The quarrel about what he did here went on for decades."
+  - id: ghalib
+    name: Mirza Ghalib
+    role: Poet, 59 years old
+    side: city
+    track:
+      - {t: 1857-05-11T10:00, at: [77.22580, 28.65370], indoors: true, note: "The great poet of Urdu and Persian shuts his door in Ballimaran and begins to keep a journal."}
+      - {t: 1857-10-05T09:00, at: [77.22580, 28.65370], indoors: true}
+      - {t: 1857-10-05T09:50, at: [77.22580, 28.65370], indoors: true}
+      - {t: 1857-10-05T10:00, at: [77.22980, 28.65640], note: "Soldiers bring him to a British colonel for questioning."}
+      - {t: 1857-10-05T11:00, at: [77.22980, 28.65640]}
+      - {t: 1857-10-05T11:50, at: [77.22980, 28.65640]}
+      - {t: 1857-10-05T12:00, at: [77.22580, 28.65370], indoors: true}
+    events:
+      - {t: 1857-10-06T09:00, kind: leaves}
+    later: "He lived in Delhi until 1869."
+
+moments:
+  - t: 1857-05-11T07:35
+    title: Riders under the palace window
+    view: {center: [77.2438, 28.6575], height: 750, tilt: 55, heading: 215}
+    body:
+      - "It is Monday, the 16th day of Ramadan. Troopers from Meerut stand on the river bank and call up to Bahadur Shah Zafar, the last Mughal emperor. He is about 81, writes poems and lives on a British pension. The East India Company rules Delhi, with Indian soldiers under British officers."
+      - "Yesterday the garrison of Meerut rose. A trooper tells the captain of the palace guard why: “We have come from Meerut, where we have killed our officers, because they insisted on our using cartridges smeared with the fat of cows and pigs.” The captain sends them away, and the emperor has the gate shut."
+    facts: [["From Meerut to Delhi", "about 60 km, ridden in one night"], ["Forbidden to Hindus", "the fat of cows"], ["Forbidden to Muslims", "the fat of pigs"]]
+    doubt: "Whether anybody at the court knew of the rising beforehand was argued at the trial. The British prosecutor thought so. No witness proved it."
+  - t: 1857-05-11T08:45
+    title: Somebody opens a gate
+    view: {center: [77.2425, 28.6485], height: 800, tilt: 52, heading: -30}
+    body:
+      - "The riders try the next gate, at the Rajghat steps. Zahir Dehlvi, a poet of 22 with a post at court, hears that people who were waiting to bathe in the river pelted the gate until it was opened."
+      - "Behind it lies Daryaganj, where many Christians live. The riders kill people in their houses. One of the first is Chaman Lal, an Indian doctor and a Christian, in front of his hospital. Prisoners are freed from the jail, and people of the city join in to plunder. Others hide their neighbours."
+    facts: [["The first to die", "the toll-collector at the bridge"]]
+    doubt: "Who opened the gate is not certain. Several accounts name several people."
+  - t: 1857-05-11T09:35
+    title: On the stairs of the gate
+    view: {center: [77.2392, 28.6558], height: 430, tilt: 55, heading: 75}
+    body:
+      - "Simon Fraser is the highest British official in Delhi. He has shot a trooper at the bridge gate and driven to the palace. There he asks the emperor for two guns, and for litters to bring the women to safety. The emperor sends both. They come too late."
+      - "Men kill Fraser at the foot of the stairs. Then they go up. In the rooms above the gate they kill Captain Douglas, the chaplain Jennings, his daughter and her friend, Miss Clifford."
+    doubt: "One witness at the trial named a gem-cutter from the city as the first to strike, and then three men of the palace. Others blamed the soldiers."
+  - t: 1857-05-11T11:00
+    title: I am helpless
+    view: {center: [77.2425, 28.6562], height: 520, tilt: 55, heading: 60}
+    body:
+      - "Mainodin Hassan Khan runs a police post. This morning he has given a British magistrate his own clothes and a horse, and hidden him. Now he stands before the emperor and asks him to stop the killing. “I am helpless,” Zafar answers. “All my attendants have lost their heads or fled.”"
+      - "Mainodin takes two of the emperor’s mace-bearers and goes from house to house. He saves about a dozen people. He also has 19 Indian Christians let out by night."
+  - t: 1857-05-11T15:50
+    title: The Magazine
+    view: {center: [77.2329, 28.6640], height: 520, tilt: 52, heading: 10}
+    body:
+      - "Nine Britons hold the Company’s store of arms. In the name of the emperor they have been told to give it up. Hundreds have climbed the walls. The nine have fired their guns until not a round was left."
+      - "About four o’clock Lieutenant Willoughby has the powder lit. The whole city hears it. It kills some of the nine, soldiers on the wall, and very many people who had come to look on. Arms enough are left to equip the rising."
+    facts: [["Killed, says Mainodin", "25 soldiers and 400 onlookers"], ["Hour, by three witnesses", "about 3 or 4 in the afternoon"]]
+    doubt: "Mainodin’s figures are the only ones here, and he was not at the place himself."
+  - t: 1857-05-11T18:05
+    title: Down the wall
+    view: {center: [77.2296, 28.6664], height: 380, tilt: 55, heading: 195}
+    body:
+      - "At the Kashmiri Gate officers and their families have waited all day among soldiers who no longer obey. Now these open fire. Edward Vibart, a young officer, and others tie sword-belts together and let themselves down into the ditch. A mother of three has been shot through the shoulder."
+      - "On the Ridge outside the city, other families have looked out for help from the British soldiers in Meerut. None has come. Tonight they all flee through the fields. Some villagers rob them, and others feed and hide them."
+    facts: [["Depth of the ditch", "25 feet, by Vibart’s account"]]
+  - t: 1857-05-11T21:00
+    title: Who will pay you?
+    view: {center: [77.2424, 28.6560], height: 620, tilt: 54, heading: 85}
+    body:
+      - "The courts of the palace are full of soldiers and horses. Their officers have offered their service to the emperor. His doctor and adviser, Ahsanullah Khan, answers them: “The King has no treasury. How can he pay you?” They say: “We will bring the revenue of the whole Empire to your treasury.”"
+      - "In the night guns salute the emperor. In the same night he sends a rider on a camel to the British governor in Agra, to tell him what has happened."
+    doubt: "Did Zafar lead the rising? The British court said yes. He said that he was the soldiers’ prisoner. The papers of his court show a man who gives orders, complains, bargains with both sides and is seldom obeyed. Historians still weigh them."
+  - t: 1857-05-12T14:40
+    title: The emperor on his elephant
+    view: {center: [77.2318, 28.6562], height: 520, tilt: 54, heading: 80}
+    body:
+      - "The shops are shut and people are being robbed. Zafar rides through Chandni Chowk on an elephant and asks the shopkeepers to open. A few do."
+      - "In the evening officers push up to him because they have no food. “I say, you King! I say, you old fellow!” calls one, and another touches his beard. This is told by Jiwan Lal, a clerk of the British, who has locked himself in his house and pays four men to bring him the news."
+    doubt: "Jiwan Lal wrote for the British and hoped for their return. The translation of his diary is by a British official."
+  - t: 1857-05-16T08:30
+    title: The tree by the tank
+    view: {center: [77.2404, 28.6557], height: 330, tilt: 55, heading: 80}
+    body:
+      - "Christians who were found in the city are locked up in the palace, most of them women and children. This morning they are told that they will get a better room. Then they are led to the tank in the outer court and killed. A prince protests that Islam forbids the killing of women, and has to flee."
+      - "Mrs Aldwell and her three children are not taken. She has taught them the Muslim creed and says that they come from Kashmir. An old Muslim woman stays with them. She was locked up because she gave Christians food and water."
+    facts: [["Killed, by the charge at the trial", "49"], ["By a diary of the court", "52"], ["By Jiwan Lal", "nearly 40"]]
+    doubt: "Who gave the order? A diary of the court says that Zafar gave the prisoners up. Jiwan Lal says that he appealed to the soldiers’ religion and could do nothing. Zafar told the court: “I did not give orders.” Mrs Aldwell, who was inside, heard that servants of the palace did the killing."
+  - t: 1857-06-08T17:00
+    title: The British on the Ridge
+    view: {center: [77.2180, 28.6760], height: 2400, tilt: 52, heading: 150}
+    body:
+      - "A British army has fought its way down from the north. This afternoon it takes the Ridge, a long hill that ends a kilometre from the walls. It is too small to storm Delhi, and too small to shut it in. Food and new regiments still come into the city from the other side."
+      - "In Delhi Muhammad Baqir calls on Hindus and Muslims, in his weekly paper, to stand together. He was close to 80, and his paper was one of the first in Urdu."
+    facts: [["British loss at Badli-ki-Serai, the same day", "51 killed, 131 wounded"]]
+  - t: 1857-06-21T06:00
+    title: Stanley Delhi Force
+    view: {center: [77.2100, 28.6895], height: 900, tilt: 50, heading: 140}
+    body:
+      - "Harriet Tytler fled from the Ridge on 11 May. She has come back with the army, because her husband guards its money. Now she has a son, born in a waggon within the sound of the guns. He is christened Stanley Delhi Force. A soldier says: “Now we shall get our reinforcements.”"
+      - "Heat, rain and cholera kill people in both camps. The British eat and are carried and nursed thanks to thousands of Indian servants. The books seldom name them."
+    doubt: "This is told by Lord Roberts, who came to the camp a week later. Other accounts have her give birth in a cart while she fled. Her own memoir could not be read here."
+  - t: 1857-07-02T12:00
+    title: A gunner takes command
+    view: {center: [77.2415, 28.6500], height: 1700, tilt: 52, heading: 0}
+    body:
+      - "Bakht Khan has served the Company’s artillery for forty years. He leads in a whole brigade from Bareilly, paid six months in advance. Zafar makes him commander-in-chief, over the heads of the princes. Soldiers who plunder shall lose an arm. Princes who do so shall lose their noses and ears."
+      - "The princes do not forgive him. From now on several men command, and each attacks the Ridge without the others."
+    facts: [["The Bareilly brigade", "4 regiments of foot, 700 riders, 9 guns, 14 elephants"]]
+  - t: 1857-08-01T08:00
+    title: Petitions
+    view: {center: [77.2376, 28.6561], height: 900, tilt: 52, heading: 85}
+    body:
+      - "Every day people write to the emperor, and he answers in pencil. Shopkeepers say that soldiers live in front of their shops. A farmer’s fields are trampled. Merchants are asked for money a third time. A clerk of the governor’s office writes that twenty thousand men stand in the rain without food, for “the second day of starvation”."
+      - "It is the festival of sacrifice. To keep the peace between Hindus and Muslims, Zafar has forbidden the killing of cows. In a letter to his son he says that he is weary and helpless. He wants to put on the clothes of a beggar and go to Mecca."
+    doubt: "These papers were the evidence against him. The British court had them translated, and used them to show that he ruled. He said that soldiers brought him papers to seal, or sealed them themselves."
+  - t: 1857-08-07T17:00
+    title: Hunting for a traitor
+    view: {center: [77.2310, 28.6500], height: 900, tilt: 52, heading: 50}
+    body:
+      - "A powder factory has blown up in the ward of Churiwalan, and hundreds of workers are dead. Soldiers think that Ahsanullah Khan, the emperor’s doctor, has betrayed them. They plunder his house and want his life. Zafar puts himself in front of him, Zahir Dehlvi tells, and has to give him up as a prisoner for some days."
+      - "There are real spies. On the Ridge William Hodson heads the department that collects their reports."
+    facts: [["Killed, by Jiwan Lal", "494, and 13 got out"], ["By Mainodin", "200"]]
+    doubt: "Whether it was an accident nobody found out, Mainodin writes."
+  - t: 1857-09-12T21:00
+    title: Waiting for the emperor
+    view: {center: [77.2297, 28.6664], height: 700, tilt: 52, heading: -10}
+    body:
+      - "Heavy guns have reached the British. For days they have broken down the walls near the Kashmiri Gate, and shells kill men, women and children in the houses behind. People who want to leave are not let out."
+      - "Drums have called through the streets that the emperor himself will lead the attack tonight. Over ten thousand Muslims gather near the Kashmiri Gate and wait until midnight. He does not come."
+    facts: [["The guns open fire", "8 September"]]
+    doubt: "Jiwan Lal gives the number. Why Zafar stayed away he does not say."
+  - t: 1857-09-14T06:08
+    title: The storm
+    view: {center: [77.2293, 28.6680], height: 620, tilt: 54, heading: 185}
+    body:
+      - "Hardly five thousand men attack, in four columns and a reserve. Many of them are Indian or Nepalese: Sikhs, Punjabis, Pathans, Gurkhas. At the Kashmiri Gate a few carry bags of powder to the door under fire. Havildar Madhoo and other Indian sappers are among them. The gate falls."
+      - "In a lane inside the wall John Nicholson, who leads the first column, is shot. In the western suburb the men of the city throw a whole column back."
+    facts: [["Attackers killed or wounded this day", "1,170, more than one in five"], ["Loyal Indian soldiers among those hit in the six days", "1,677 of 3,817"]]
+    doubt: "What the defenders lost nobody wrote down."
+  - t: 1857-09-14T09:05
+    title: The steps of the Jama Masjid
+    view: {center: [77.2334, 28.6512], height: 430, tilt: 55, heading: 190}
+    body:
+      - "One column has come as far as the great mosque. The people inside fear that the soldiers will kill in the house of God, Zahir Dehlvi is told, and go out to them with sticks, bed rods and swords. After half an hour the British fall back to the church."
+      - "In the night, he writes, British soldiers climb over the roofs and kill people in their sleep. Their general, Wilson, thinks of giving up. For two days many of his men are drunk on plundered spirits."
+    doubt: "Zahir Dehlvi wrote as an old man, partly from what others had told him. Roberts says that the column fell back in good order, because it had nothing to blow in the doors of the mosque."
+  - t: 1857-09-17T05:20
+    title: Out of the Delhi Gate
+    view: {center: [77.2410, 28.6400], height: 700, tilt: 52, heading: 175}
+    body:
+      - "The emperor has left the palace by night. At midnight a servant knocks at Zahir Dehlvi’s door: “Can’t you see that the city is being murdered?” At dawn he goes out on foot with his family, among thousands. His wife’s father turns back, because a holy woman at the gate has said that God does not allow him to leave."
+      - "From the lane Kucha Chelan he hears that 1,400 men were led to the river and shot, and that women jumped into wells. Muhammad Baqir, the editor, has been arrested. He is shot in these days."
+    facts: [["Men killed from Kucha Chelan", "1,400, as Zahir Dehlvi heard it"]]
+    doubt: "The night on which Zafar left is given as that of the 16th, the 17th or the 18th. The number of 1,400 has only this one source here. Nobody on the British side counted the townspeople they killed."
+  - t: 1857-09-21T12:20
+    title: At Humayun’s Tomb
+    view: {center: [77.2494, 28.5934], height: 500, tilt: 54, heading: 80}
+    body:
+      - "Bakht Khan has begged the emperor to come with him to Lucknow and go on with the war. Zafar stayed, in the garden where his ancestor Humayun is buried. Now William Hodson waits at the gate with fifty riders. For two hours messengers go in and out."
+      - "Then come the litters, first that of Queen Zeenat Mahal and then the emperor’s. He asks Hodson to repeat with his own mouth that his life will be spared. Hodson does so, and adds that he will shoot him if anybody tries to free him."
+    doubt: "Hodson’s and an officer’s letters give the 21st, other accounts the 20th. The general had allowed him to promise the emperor’s life. A friend of his wrote that he did it against his own will."
+  - t: 1857-09-22T15:05
+    title: Three princes
+    view: {center: [77.2411, 28.6358], height: 420, tilt: 54, heading: 0}
+    body:
+      - "Hodson has gone back for the emperor’s sons Mirza Mughal and Khizr Sultan and his grandson Abu Bakr. They asked if they would live, and got no promise. They gave themselves up. Six thousand people at the tomb laid down their arms."
+      - "Close to the city he stops the cart. He tells them to take off their outer clothes and shoots them. The bodies lie in front of the police station for all to see. His officer, MacDowell, writes that the crowd was closing in and would have freed them."
+    facts: [["Hodson, in a letter", "“I made up my mind at the time to be abused”"]]
+    doubt: "Was it murder? Many British officers congratulated him. Others called it dishonourable, since the three were prisoners without arms. MacDowell accused them of murdering women and children. No court ever heard it."
+  - t: 1857-09-24T06:00
+    title: A city of the dead
+    view: {center: [77.2290, 28.6564], height: 620, tilt: 54, heading: 85}
+    body:
+      - "At first light Lieutenant Roberts marches through Chandni Chowk. It is, he writes, “a veritable city of the dead”. Soldiers search house after house for treasure. Old men, women and children come out of the cellars, and for a week they are sent out through the Lahore Gate by the hundred. They live in makeshift camps in the country around."
+      - "Gallows stand in front of the police station. Several hundred people are hanged with little or no trial, among them the rulers of Jhajjar, Ballabhgarh and Farrukhnagar. Mainodin, who had saved Christians in May, writes: “In the city no one’s life was safe. All able-bodied men who were seen were taken for rebels and shot.”"
+    facts: [["British force, killed in the siege", "992, by Roberts’s count"], ["Wounded", "2,845"], ["Townspeople killed", "nobody counted them"]]
+    doubt: "Figures of tens of thousands of dead civilians are repeated without a source."
+  - t: 1857-10-05T10:20
+    title: Half a Muslim
+    view: {center: [77.2280, 28.6553], height: 480, tilt: 54, heading: 60}
+    body:
+      - "Mirza Ghalib, the greatest poet of the city, has stayed behind his door through all of it. Today soldiers climb into his neighbourhood and bring him to a colonel, who asks if he is a Muslim. “Half,” says Ghalib. “I drink wine, but I don’t eat pork.” He may go home."
+      - "His brother Yusuf is dead. In a letter Ghalib writes that so many friends and relatives have died that not a single soul would be left to mourn for him."
+    doubt: "Mainodin says that Yusuf wandered out to see what the firing was and was killed. Ghalib’s own journal of these months, the Dastanbuy, could not be read here. The scene with the colonel comes from his pupil Hali, forty years later."
+  - t: 1858-01-27T11:00
+    title: The trial in the hall of audience
+    view: {center: [77.2432, 28.6564], height: 420, tilt: 55, heading: 80}
+    city_year: 1857
+    body:
+      - "The British try Zafar in his own palace. He is charged as a “false traitor” to the British government, and with the murder of the 49 prisoners. He says that he is not guilty."
+      - "“I was in their power, what could I do?” he has written. After 21 days the officers find him guilty of everything, on 9 March. They cannot sentence him to death, because Hodson promised him his life."
+    facts: [["The trial", "27 January to 9 March 1858"], ["Witnesses", "21"]]
+    doubt: "Zafar said that soldiers had made him seal papers, even empty envelopes, and that he did not know what they wrote. The prosecutor claimed that a “Mahommedan conspiracy” lay behind the whole rising. Hindus and Muslims had risen together."
+  - t: 1858-10-07T04:00
+    title: Before the city wakes
+    view: {center: [77.2380, 28.6545], height: 900, tilt: 52, heading: 60}
+    body:
+      - "At four in the morning bullock carts leave Delhi with riders of the 9th Lancers around them. In them are Zafar, his wife Zeenat Mahal, two sons and some servants. They will be taken to Rangoon in Burma."
+      - "The Mughals have reigned for more than three hundred years. The Company is gone too. The British crown rules India now, and the army pulls down most of the palace to build barracks."
+    facts: [["Zafar dies in Rangoon", "7 November 1862"]]
+
+notes:
+  - "Voices of Delhi: Zahir Dehlvi’s memories, written in old age and read here in excerpts from Rana Safvi’s translation. The accounts of Mainodin Hassan Khan and Munshi Jiwan Lal, translated by Charles Metcalfe. The petitions and orders of the court, in the record of the trial. Ghalib is quoted through others."
+  - "Voices of the British: Vibart, Griffiths, Roberts, Hodson and MacDowell. They wrote for readers at home, and most of them hated the men they fought."
+  - "The hours of 11 May are put together from witnesses who seldom agree. All other hours are estimates, save those that the text gives."
+  - "Ways are the shortest ones between the places that the sources name. The numbers of figures and the lines of the troops are estimates, and so are the exact places of private houses."
+  - "The houses of Zahir Dehlvi, Jiwan Lal, Ghalib and Baqir stand where their quarter was, or where it is likely. The exact places are not known here."
+  - "The 3D city lacks the Magazine, the police station and Hindu Rao’s house."
+sources:
+  - {title: "Charles Metcalfe (translator), Two Native Narratives of the Mutiny in Delhi (1898): Mainodin Hassan Khan and Munshi Jiwan Lal", url: "https://archive.org/details/in.ernet.dli.2015.284655"}
+  - {title: "Proceedings on the Trial of Muhammad Bahadur Shah, titular King of Delhi", url: "https://archive.org/details/dli.csl.7785"}
+  - {title: "Zahir Dehlvi, Dastan-e-Ghadar, translated by Rana Safvi: excerpt in Scroll", url: "https://scroll.in/article/838923"}
+  - {title: "Rana Safvi, 14th September 1857: Fall of Delhi, with a passage of Zahir Dehlvi", url: "https://ranasafvi.com/14th-september1857-fall-of-delhi/"}
+  - {title: "Edward Vibart, The Sepoy Mutiny as Seen by a Subaltern (1898)", url: "https://archive.org/details/sepoymutinyasse00vibagoog"}
+  - {title: "Lord Roberts, Forty-One Years in India", url: "https://www.gutenberg.org/ebooks/16528"}
+  - {title: "Charles John Griffiths, A Narrative of the Siege of Delhi", url: "https://archive.org/details/narrativeofsiege01grif"}
+  - {title: "William Hodson, Twelve Years of a Soldier’s Life in India, with MacDowell’s letter", url: "https://archive.org/details/b28709020"}
+  - {title: "Live History India, on Zahir Dehlvi and Delhi in 1857", url: "https://livehistoryindia.com/story/eras/what-happened-that-day-an-account-of-1857"}
+  - {title: "Rauf Parekh on Moulvi Muhammad Baqir, Dawn (2015)", url: "https://www.dawn.com/news/1208216"}
+  - {title: "Wikipedia, Siege of Delhi (1857)", url: "https://en.wikipedia.org/wiki/Siege_of_Delhi_(1857)"}
+  - {title: "Wikipedia, Bahadur Shah Zafar", url: "https://en.wikipedia.org/wiki/Bahadur_Shah_Zafar"}
+  - {title: "Wikipedia, Ghalib", url: "https://en.wikipedia.org/wiki/Ghalib"}
+  - {title: "Wikipedia, Harriet Tytler", url: "https://en.wikipedia.org/wiki/Harriet_Tytler"}
