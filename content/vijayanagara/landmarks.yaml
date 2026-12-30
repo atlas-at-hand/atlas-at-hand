@@ -1,0 +1,362 @@
+# The landmarks of Vijayanagara, with the recipe each one is drawn from (web/src/city/landmarks.ts and vijayanagara.ts
+# know the shapes). The keys are explained at the top of content/rome/landmarks.yaml. Most places and outlines are those
+# that OpenStreetMap's mappers drew. The rest come from A. H. Longhurst's guide of 1917 and can be wrong by 50 to 200
+# metres, and their texts say so. New here: a gate tower (gopura), a hall of pillars (mandapa), a temple in its court
+# (koil), whose parts are in metres from its middle (first to the right as one leaves by the front, then out of the
+# front), rows of shops along a street (salu), the platform of the Mahanavami (dibba), palaces of wood on platforms of
+# stone (aramane), the Lotus Mahal (kamal), the stables (gajashala), baths (snana), watch towers (kaval), the stone chariot
+# (ratha), figures cut from boulders (murti) and stepped tanks (kalyani), which the pipeline digs into the ground.
+# Heights are estimates unless the text gives one. Few buildings of the palace quarter have a date. Where the text gives
+# no source for one, the year is our estimate within the 15th or early 16th century. The city was sacked in 1565, and the
+# years in which its ruins were cleared are estimates from the reports of those who worked there.
+
+# Hampi: the temple of Virupaksha and the hill of Hemakuta
+- {id: virupaksha, name: Virupaksha temple, at: [15.33504, 76.45916], turn: 95, rank: 1, evidence: standing,
+   shape: {kind: koil, width: 84, depth: 176, height: 6, cloister: 6, gates: [{side: front, width: 27, depth: 19, height: 50, along: 1}, {side: left, width: 14, depth: 12, height: 18, along: -30}],
+     parts: [{as: gopura, at: [-9, 8], size: [22, 14, 19]}, {as: hall, at: [-11, -28], size: [26, 26, 7]}, {as: closed, at: [-12, -52], size: [18, 20, 6]}, {as: shrine, at: [-13, -72], size: [13, 13, 7], top: 17}, {as: shrine, at: [-36, -46], size: [9, 12, 5], top: 10}, {as: shrine, at: [-36, -66], size: [8, 9, 5], top: 10}, {as: hall, at: [22, 40], size: [32, 21, 7]}]},
+   phases: [[700, 1100, whole, {kind: koil, width: 20, depth: 26, height: 0, stepped: true, parts: [{as: shrine, at: [0, -5], size: [8, 8, 4], top: 8}, {as: hall, at: [0, 5], size: [8, 8, 3.4]}]}],
+     [1100, 1336, whole, {kind: koil, width: 70, depth: 80, height: 3, stepped: true, parts: [{as: shrine, at: [-13, -20], size: [10, 10, 5], top: 11}, {as: hall, at: [-13, -4], size: [16, 16, 4.5]}, {as: shrine, at: [16, -14], size: [7, 9, 4], top: 8}]}],
+     [1336, 1424, whole, {kind: koil, width: 84, depth: 110, height: 5, parts: [{as: closed, at: [-12, -32], size: [18, 20, 6]}, {as: shrine, at: [-13, -46], size: [13, 13, 7], top: 16}, {as: shrine, at: [-36, -34], size: [9, 12, 5], top: 10}, {as: hall, at: [-12, -8], size: [18, 18, 5]}]}],
+     [1424, now, whole]],
+   built: "a shrine from about the 7th century; enlarged in the 14th to 16th centuries; towers repaired in the early 19th",
+   text: "The temple of Virupaksha, a form of Shiva and husband of the river goddess Pampa. A small shrine stood here before the city, and its worship has never stopped. Lakkana Dandesha, a commander of Deva Raya II, enlarged it, and Krishnadevaraya added the pillared hall and the inner gate for his coronation in 1510. The eastern gate tower has nine storeys and is about 50 metres high.", wiki: "Virupaksha_Temple,_Hampi", also: ["https://archive.org/details/hampiruins00ahlo"]}
+- {id: kanakagiri-gopura, name: Kanakagiri gate tower, at: [15.33598, 76.45884], turn: 6, rank: 3, evidence: standing,
+   shape: {kind: gopura, width: 19, depth: 15, height: 26}, phases: [[1510, now, whole]], built: "early 16th century; repaired in 1837",
+   text: "The northern gate tower of the temple, on the way to the river. One account gives it to Krishnadevaraya, another to a chief of Kanakagiri north of the river. F. W. Robertson, the British collector of the district, had it repaired in 1837.", wiki: "Virupaksha_Temple,_Hampi", also: ["https://archive.org/details/hampiruins00ahlo"]}
+- {id: manmatha-tank, name: Manmatha tank, at: [15.33558, 76.45911], turn: 6, rank: 3, evidence: standing,
+   shape: {kind: kalyani, width: 60, depth: 34, deep: 4.5, water: 0.6, rim: 7}, phases: [[850, now, whole]], built: "about the 9th century",
+   text: "The stepped tank north of the temple. Small shrines from before the city stand around it, and an inscription of 1199 names one of Durga.", wiki: Hampi}
+- {id: virupaksha-bazaar, name: Virupaksha bazaar, at: [15.33445, 76.46342], turn: 10.7, rank: 2, evidence: standing,
+   shape: {kind: salu, length: 680, width: 32, deep: 9, height: 4.6, standing: 0.8}, phases: [[1430, 1565, whole], [1565, now, ruin]], built: "15th and 16th centuries",
+   text: "The chariot street of the temple, about 730 metres long and 32 metres wide, between two rows of pillared halls. Domingo Paes saw very beautiful houses here about 1520, with balconies and arcades that sheltered pilgrims. In the 20th century families moved into the ruined halls and kept shops there, until the authorities cleared them out from 2011.", wiki: Hampi, also: ["https://archive.org/details/hampiruins00ahlo", "https://archaeology.org/issues/53-1211/letter-from/247-india-living-heritage-at-risk"]}
+- {id: bazaar-nandi, name: Monolithic bull, at: [15.33381, 76.46693], turn: 281, rank: 4, evidence: standing,
+   shape: {kind: murti, height: 3.6, of: nandi}, phases: [[1500, now, whole]], built: "probably 16th century",
+   text: "Shiva's bull Nandi, cut from a boulder at the eastern end of the street, looking back to the temple.", wiki: Hampi, also: ["https://archive.org/details/hampiruins00ahlo"]}
+- {id: bazaar-pavilion, name: Two-storeyed hall of the bazaar, at: [15.33358, 76.46673], turn: 281, rank: 5, evidence: standing,
+   shape: {kind: mandapa, width: 16, depth: 14, height: 11, storeys: 2}, phases: [[1500, now, whole]], built: "by the 16th century, with older pillars",
+   text: "The hall where the temple's cars turn at the great spring festival. Some of its pillars are of the time of the Chalukyas, before the city.", wiki: "https://archive.org/details/hampiruins00ahlo"}
+- {id: hemakuta-triple, name: Triple-shrined temple, at: [15.33395, 76.45926], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: koil, width: 17, depth: 17, height: 0, stepped: true, parts: [{as: hall, at: [0, 2], size: [8, 12, 3.6]}, {as: shrine, at: [-6, -2], size: [5, 5, 3.6], top: 7}, {as: shrine, at: [6, -2], size: [5, 5, 3.6], top: 7}, {as: shrine, at: [0, -6], size: [5, 5, 3.6], top: 7}]},
+   phases: [[1310, now, whole]], built: "early 14th century, by Kampilideva",
+   text: "A temple of Shiva with three shrines under stepped pyramids of granite, built by Kampilideva, the last king of Kampili, whose inscriptions are cut here. It is often called Jain because of its form.", wiki: Kampili_kingdom, also: [Hampi]}
+- {id: hemakuta-ratnalinga, name: Temple on the slope of Hemakuta, at: [15.33389, 76.45880], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: koil, width: 24, depth: 19, height: 0, stepped: true, parts: [{as: hall, at: [0, 4], size: [14, 9, 3.6]}, {as: shrine, at: [-8, -3], size: [6, 6, 3.6], top: 7.4}, {as: shrine, at: [8, -3], size: [6, 6, 3.6], top: 7.4}, {as: shrine, at: [0, -5], size: [6, 6, 3.6], top: 7.4}]},
+   phases: [[1320, now, whole]], built: "14th century or earlier",
+   text: "One of the group of small temples above the courts of Virupaksha, with stepped pyramids over its shrines.", wiki: Hampi, also: ["https://archive.org/details/hampiruins00ahlo"]}
+- {id: mula-virupaksha, name: Mula Virupaksha temple, at: [15.33310, 76.45949], turn: 80, rank: 4, evidence: standing,
+   shape: {kind: koil, width: 14, depth: 14, height: 0, stepped: true, parts: [{as: shrine, at: [0, -3], size: [6, 6, 3], top: 5.6}, {as: hall, at: [0, 3], size: [8, 6, 2.8]}]},
+   phases: [[850, now, whole]], built: "before the city, perhaps 9th century or earlier",
+   text: "A small old temple of Shiva beside a pool on the bare rock. Longhurst thought that a few of the shrines here could be as old as the 7th century.", wiki: Hampi, also: ["https://archive.org/details/hampiruins00ahlo"]}
+- {id: hemakuta-gateway, name: Double-storeyed gateway of Hemakuta, at: [15.33255, 76.45963], turn: 160, rank: 4, evidence: standing,
+   shape: {kind: mandapa, width: 9, depth: 9, height: 8, storeys: 2}, phases: [[1400, now, whole]], built: "14th or 15th century",
+   text: "The southern way through the walls that guarded the hill and its temples, with a pillared room over the passage.", wiki: "https://archive.org/details/hampiruins00ahlo"}
+- {id: hemakuta-east-gate, name: Eastern gateway of Hemakuta, at: [15.33429, 76.46004], turn: 80, rank: 5, evidence: standing,
+   shape: {kind: mandapa, width: 13, depth: 11, height: 6}, phases: [[1400, now, whole]], built: "14th or 15th century",
+   text: "A ruined gateway above the head of the bazaar.", wiki: "https://archive.org/details/hampiruins00ahlo"}
+- {id: kadalekalu, name: Kadalekalu Ganesha, at: [15.33285, 76.46117], turn: 82, rank: 3, evidence: standing,
+   shape: {kind: koil, width: 14, depth: 28, height: 0, stepped: true, parts: [{as: closed, at: [0, -8], size: [11, 11, 7.5]}, {as: hall, at: [0, 5], size: [13, 15, 7]}]},
+   phases: [[1450, now, whole]], built: "15th or 16th century",
+   text: "The elephant-headed Ganesha, 4.5 metres high, cut from one boulder in a dark shrine behind a hall of unusually tall pillars. The name means a grain of gram.", wiki: Hampi, also: ["https://archive.org/details/hampiruins00ahlo"]}
+- {id: sasivekalu, name: Sasivekalu Ganesha, at: [15.33140, 76.45997], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: mandapa, width: 14, depth: 14, height: 4.5}, phases: [[1506, now, whole]], built: "early 16th century",
+   text: "A Ganesha 2.4 metres high, cut from one boulder, in an open hall. The name means a mustard seed.", wiki: Hampi, also: ["https://archive.org/details/hampiruins00ahlo"]}
+
+# Krishnapura: the temple of Krishna and the monoliths
+- {id: krishna-temple, name: Krishna temple, at: [15.33022, 76.46043], turn: 92, rank: 2, evidence: standing,
+   shape: {kind: koil, width: 71, depth: 97, height: 6.5, cloister: 5, gates: [{side: front, width: 21, depth: 14, height: 22}, {side: left, width: 12, depth: 9, height: 11}, {side: right, width: 12, depth: 9, height: 11}],
+     parts: [{as: hall, at: [0, 6], size: [22, 22, 5.5]}, {as: closed, at: [0, -13], size: [15, 16, 6]}, {as: shrine, at: [0, -29], size: [12, 13, 6.5], top: 16}, {as: shrine, at: [-22, -20], size: [8, 12, 4.5], top: 10}, {as: shrine, at: [20, -32], size: [6, 6, 4], top: 8}]},
+   phases: [[1515, 1565, whole], [1565, now, ruin]], built: "1515; Longhurst gives 1513",
+   text: "Krishnadevaraya built this temple for an image of the child Krishna that he brought from Udayagiri, a fort he had taken from the king of Odisha. Its eastern gate tower keeps figures of his warriors in plaster.", wiki: Hampi, also: ["https://archive.org/details/hampiruins00ahlo"]}
+- {id: krishna-bazaar, name: Krishna bazaar, at: [15.32989, 76.46343], turn: 1, rank: 4, evidence: excavated,
+   shape: {kind: salu, length: 387, width: 34, deep: 8, height: 4.4, standing: 0.45}, phases: [[1515, 1565, whole], [1565, now, ruin]], built: "with the temple, about 1515",
+   text: "The market street east of the Krishna temple. For a long time a field covered the ground between its pillared rows.", wiki: Hampi}
+- {id: krishna-tank, name: Tank of the Krishna temple, at: [15.33034, 76.46252], turn: 9, rank: 4, evidence: standing,
+   shape: {kind: kalyani, width: 54, depth: 26, deep: 4, water: 0.55, pavilion: 5, rim: 7}, phases: [[1515, 1565, whole], [1565, now, ruin]], built: "with the temple, about 1515",
+   text: "The temple's bathing tank beside the bazaar, with a pavilion in the water for the images at festivals.", wiki: Hampi}
+- {id: narasimha, name: Lakshmi Narasimha, at: [15.32912, 76.45895], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: murti, height: 6.7, of: narasimha}, phases: [[1528, now, whole]], built: "1528, in the reign of Krishnadevaraya",
+   text: "The man-lion Narasimha under a seven-headed snake, 6.7 metres high and cut from one boulder. An inscription says that a Brahmin made it, and that the king gave land for it. A small Lakshmi sat on his knee. The image was broken, and only her hand is left on his back.", wiki: Hampi, also: ["https://archive.org/details/hampiruins00ahlo"]}
+- {id: badavilinga, name: Badavilinga, at: [15.32933, 76.45905], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: mandapa, width: 9, depth: 9, height: 5, closed: true}, phases: [[1500, now, whole]], built: "probably 16th century",
+   text: "A lingam 3 metres high, cut from black stone, in a small room where a channel keeps the floor under water.", wiki: Hampi}
+- {id: chandikesvara, name: Chandikesvara temple, at: [15.32643, 76.45989], turn: 87, rank: 4, evidence: standing,
+   shape: {kind: koil, width: 28, depth: 35, height: 3.5, parts: [{as: hall, at: [0, 4], size: [14, 14, 4.5]}, {as: shrine, at: [0, -9], size: [9, 10, 5], top: 11}]},
+   phases: [[1545, 1565, whole], [1565, now, ruin]], built: "16th century",
+   text: "A small temple of Vishnu, in spite of its name, beside the road between the palaces and Hampi.", wiki: "https://archive.org/details/hampiruins00ahlo"}
+- {id: uddana-virabhadra, name: Uddana Virabhadra temple, at: [15.32595, 76.46005], turn: 275, rank: 4, evidence: standing,
+   shape: {kind: koil, width: 40, depth: 28, height: 4, gates: [{side: front, width: 9, depth: 7, height: 8}], parts: [{as: hall, at: [0, 1], size: [16, 12, 4.5]}, {as: shrine, at: [0, -9], size: [8, 8, 5], top: 9.5}]},
+   phases: [[1545, now, whole]], built: "1545",
+   text: "A temple of Virabhadra, a fierce form of Shiva, whose image is 3.6 metres high. People still worship here.", wiki: Hampi, also: ["https://archive.org/details/hampiruins00ahlo"]}
+
+# Along the river to the Vitthala temple
+- {id: matanga, name: Virabhadra temple on Matanga hill, at: [15.33150, 76.46825], turn: 9, rank: 2, evidence: standing,
+   shape: {kind: koil, width: 34, depth: 18, height: 0, parts: [{as: hall, at: [6, 0], size: [18, 14, 4]}, {as: shrine, at: [-8, 0], size: [9, 9, 4.5], top: 10}]},
+   phases: [[1380, now, whole]], built: "perhaps 14th century",
+   text: "A white shrine on the highest hill of the city, which is named after the sage Matanga of the Ramayana. From here one sees the river, the temples and the palaces.", wiki: Hampi, also: ["https://archive.org/details/hampiruins00ahlo"]}
+- {id: kodandarama, name: Kodandarama temple, at: [15.33584, 76.46782], turn: 6, rank: 3, evidence: standing,
+   shape: {kind: koil, width: 46, depth: 14, height: 0, parts: [{as: hall, at: [8, 0], size: [26, 12, 4.5]}, {as: shrine, at: [-13, -1], size: [9, 9, 5], top: 11}]},
+   phases: [[1480, now, whole]], built: "15th century, repaired often",
+   text: "A temple of Rama at Chakratirtha, where the river presses through a gorge. It is one of the few that were never given up.", wiki: "Tiruvengalanatha_Temple,_Hampi", also: ["https://archive.org/details/hampiruins00ahlo"]}
+- {id: hastagiri, name: Hastagiri Ranganatha temple, at: [15.33559, 76.46908], turn: 53, rank: 5, evidence: standing,
+   shape: {kind: koil, width: 16, depth: 17, height: 0, parts: [{as: hall, at: [0, 3], size: [13, 8, 3.6]}, {as: shrine, at: [0, -4], size: [6, 6, 4], top: 7}]},
+   phases: [[1530, 1565, whole], [1565, now, ruin]], built: "16th century",
+   text: "A small shrine of Vishnu asleep on the snake Shesha, at the river end of the Achyutaraya bazaar.", wiki: "https://archive.org/details/hampiruins00ahlo"}
+- {id: achyutaraya, name: Achyutaraya temple, at: [15.33198, 76.47010], turn: 2, rank: 1, evidence: standing,
+   shape: {kind: koil, width: 59, depth: 93, height: 6, cloister: 5, gates: [{side: front, width: 15, depth: 12, height: 18}, {side: left, width: 10, depth: 7, height: 9}, {side: right, width: 10, depth: 7, height: 9}],
+     parts: [{as: hall, at: [0, 14], size: [18, 18, 5.5]}, {as: closed, at: [0, -3], size: [15, 16, 6]}, {as: shrine, at: [0, -19], size: [11, 13, 6.5], top: 15}, {as: shrine, at: [-16, -22], size: [8, 16, 4.5], top: 9.5}, {as: hall, at: [21, 33], size: [8, 8, 4.5]}]},
+   phases: [[1534, 1565, whole], [1565, now, ruin]], built: "1534",
+   text: "The temple of Tiruvengalanatha, the Vishnu of Tirumala. Hiriya Tirumala, a brother-in-law of King Achyutaraya, built it in 1534 between two hills. It lost its worshippers when the court left.", wiki: "Tiruvengalanatha_Temple,_Hampi", also: ["https://archive.org/details/hampiruins00ahlo"]}
+- {id: achyutaraya-court, name: Outer court of the Achyutaraya temple, at: [15.33207, 76.47009], turn: 2, rank: 5, evidence: standing,
+   shape: {kind: koil, width: 90, depth: 157, height: 5, gates: [{side: front, width: 16, depth: 13, height: 20, along: -4}], parts: [{as: hall, at: [-28, 62], size: [21, 20, 6]}]},
+   phases: [[1534, 1565, whole], [1565, now, ruin]], built: "1534",
+   text: "The outer of the temple's two walls. In its north-western corner stands the hall for the yearly wedding of the god and the goddess.", wiki: "Tiruvengalanatha_Temple,_Hampi", also: ["https://archive.org/details/hampiruins00ahlo"]}
+- {id: sule-bazaar, name: Achyutaraya bazaar, at: [15.33439, 76.47010], turn: 87, rank: 3, evidence: standing,
+   shape: {kind: salu, length: 330, width: 28, deep: 8, height: 4.4, standing: 0.6}, phases: [[1534, 1565, whole], [1565, now, ruin]], built: "with the temple, about 1534",
+   text: "The market street that runs north from the Achyutaraya temple to the river. Its popular name, Sule Bazaar, means the street of the courtesans.", wiki: "Tiruvengalanatha_Temple,_Hampi", also: ["https://archive.org/details/hampiruins00ahlo"]}
+- {id: sule-tank, name: Tank of the Achyutaraya bazaar, at: [15.33491, 76.46950], turn: 82, rank: 4, evidence: standing,
+   shape: {kind: kalyani, width: 74, depth: 38, deep: 4.5, water: 0.5, pavilion: 6, walk: 4, rim: 8}, phases: [[1534, 1565, whole], [1565, now, ruin]], built: "with the temple, about 1534",
+   text: "A stepped tank with a pillared walk around it and a pavilion in the middle, west of the street.", wiki: "Tiruvengalanatha_Temple,_Hampi"}
+- {id: varaha, name: Varaha temple, at: [15.33620, 76.46978], turn: 76, rank: 4, evidence: standing,
+   shape: {kind: koil, width: 27, depth: 45, height: 4, gates: [{side: front, width: 11, depth: 8, height: 9}], parts: [{as: hall, at: [0, 4], size: [13, 14, 4.5]}, {as: shrine, at: [0, -11], size: [9, 10, 5], top: 10}]},
+   phases: [[1500, 1565, whole], [1565, now, ruin]], built: "15th or 16th century",
+   text: "A ruined temple whose gate bears the crest of the kings, a boar and a sword under the sun and the moon.", wiki: "https://archive.org/details/hampiruins00ahlo"}
+- {id: river-vishnu-temple, name: Vishnu temple by the river path, at: [15.33643, 76.47082], turn: 89, rank: 5, evidence: standing,
+   shape: {kind: koil, width: 27, depth: 48, height: 4, parts: [{as: hall, at: [0, 4], size: [13, 14, 4.5]}, {as: shrine, at: [0, -11], size: [9, 10, 5], top: 10}]},
+   phases: [[1530, 1565, whole], [1565, now, ruin]], built: "16th century",
+   text: "One of the small temples along the path between the Achyutaraya bazaar and the Vitthala temple.", wiki: "https://archive.org/details/hampiruins00ahlo"}
+- {id: narasimha-temple, name: Narasimha temple, at: [15.33749, 76.47175], turn: 118, rank: 4, evidence: standing,
+   shape: {kind: koil, width: 28, depth: 30, height: 3.5, stepped: true, parts: [{as: hall, at: [0, 2], size: [10, 12, 3.8]}, {as: shrine, at: [0, -8], size: [8, 8, 4], top: 9}]},
+   phases: [[1379, now, whole]], built: "by 1379, the year of an inscription",
+   text: "A temple with a stepped tower on a rise above the river, long taken for Jain. All its carvings are of Vishnu and his followers.", wiki: Hampi, also: ["https://archive.org/details/hampiruins00ahlo"]}
+- {id: narasimha-pavilion, name: Two-storeyed hall of the Narasimha temple, at: [15.33734, 76.47197], turn: 118, rank: 5, evidence: standing,
+   shape: {kind: mandapa, width: 7, depth: 7, height: 8, storeys: 2}, phases: [[1379, now, whole]], built: "14th century or later",
+   text: "A lookout of granite pillars on the southern side of the temple's court.", wiki: "https://archive.org/details/hampiruins00ahlo"}
+- {id: sita-tank, name: Sita Sarovara, at: [15.33914, 76.47181], turn: 0, rank: 5, evidence: standing,
+   shape: {kind: kalyani, width: 40, depth: 34, deep: 2.5, water: 0.6, rim: 7}, phases: [[1336, now, ruin]], built: "unknown",
+   text: "A pool by the river path that pilgrims connect with Sita of the Ramayana.", wiki: "https://archive.org/details/hampiruins00ahlo"}
+- {id: old-bridge, name: Bridge of pillars, at: [15.34161, 76.47108], turn: 73, rank: 3, evidence: standing, base: low,
+   shape: {kind: mandapa, width: 216, depth: 6, height: 7, base: 0.4}, phases: [[1540, now, ruin]], built: "perhaps after 1520",
+   text: "Two rows of tall granite pillars across the river, the remains of a bridge. Paes, who came about 1520, saw people cross only in round baskets covered with hides, so it is younger or was never finished.", wiki: "https://archive.org/details/hampiruins00ahlo", also: ["https://www.gutenberg.org/ebooks/3310"]}
+- {id: purandara, name: Purandaradasa hall, at: [15.34199, 76.47240], turn: 22, rank: 4, evidence: standing,
+   shape: {kind: mandapa, width: 24, depth: 12, height: 4.5}, phases: [[1500, now, whole]], built: "about 1500",
+   text: "A pillared hall by the water. Tradition says that the singer and saint Purandaradasa stayed here.", wiki: Hampi}
+- {id: kings-balance, name: "King's Balance", at: [15.34210, 76.47408], turn: 95, rank: 3, evidence: standing,
+   shape: {kind: gate, width: 4, depth: 1, height: 5, tower: 0.8}, phases: [[1520, now, whole]], built: "15th or 16th century",
+   text: "Two granite pillars and a beam. By tradition the king was weighed here against gold and jewels, which then went to the Brahmins. Its place here can be wrong by 50 metres.", wiki: Hampi, also: ["https://archive.org/details/hampiruins00ahlo"]}
+- {id: sadasiva-temple, name: Small temple of Vishnu, at: [15.34268, 76.47429], turn: 90, rank: 5, evidence: standing,
+   shape: {kind: koil, width: 15, depth: 19, height: 0, parts: [{as: hall, at: [0, 4], size: [12, 9, 4]}, {as: shrine, at: [0, -5], size: [7, 8, 4.5], top: 9}]},
+   phases: [[1562, 1565, whole], [1565, now, ruin]], built: "1561 to 1562",
+   text: "One of the last temples of the city, built in the reign of Sadasiva three years before its fall.", wiki: "https://archive.org/details/hampiruins00ahlo"}
+- {id: vitthala, name: Vitthala temple, at: [15.34227, 76.47549], turn: 90, rank: 1, evidence: standing,
+   shape: {kind: koil, width: 94, depth: 163, height: 7, cloister: 6, gates: [{side: front, width: 23, depth: 15, height: 20, along: -22}, {side: left, width: 15, depth: 11, height: 14, along: -30}, {side: right, width: 15, depth: 11, height: 14, along: 24}],
+     parts: [{as: hall, at: [2, 11], size: [32, 32, 7]}, {as: closed, at: [2, -14], size: [18, 18, 7]}, {as: shrine, at: [2, -33], size: [14, 20, 7], top: 16}, {as: hall, at: [28, 27], size: [17, 17, 6]}, {as: hall, at: [39, -37], size: [18, 28, 6]}, {as: hall, at: [-23, 49], size: [18, 18, 6]}, {as: shrine, at: [-32, -60], size: [12, 20, 5], top: 11}]},
+   phases: [[1430, 1513, whole, {kind: koil, width: 60, depth: 80, height: 4, parts: [{as: closed, at: [2, -14], size: [14, 16, 5]}, {as: shrine, at: [2, -28], size: [11, 12, 5], top: 12}]}], [1513, 1565, whole], [1565, now, ruin]],
+   built: "perhaps begun in the 15th century; rebuilt from 1513",
+   text: "The temple of Vitthala, a form of Vishnu, is the most richly carved of the city. Its hall stands on clusters of slender pillars that ring when they are struck. Inscriptions name gifts from 1513 to 1564. Some writers give its beginning to Deva Raya II, others to Krishnadevaraya.", wiki: Hampi, also: ["https://archive.org/details/hampiruins00ahlo"]}
+- {id: stone-chariot, name: Stone chariot, at: [15.34226, 76.47591], turn: 270, rank: 2, evidence: standing,
+   shape: {kind: ratha, width: 4.6, depth: 6.6, height: 6, tower: 10}, phases: [[1520, 1945, whole], [1945, now, ruin]], built: "early 16th century",
+   text: "A shrine of Garuda, the bird that carries Vishnu, in the form of a temple car. It is put together from blocks so well fitted that many took it for one stone. A small tower of brick once stood on it. A photograph of 1856 shows it. One historian says that it was taken down in the 1940s.", wiki: Hampi, also: ["https://archive.org/details/hampiruins00ahlo"]}
+- {id: vitthala-bazaar, name: Vitthala bazaar, at: [15.34100, 76.48047], turn: 15.6, rank: 3, evidence: excavated,
+   shape: {kind: salu, length: 860, width: 40, deep: 8, height: 4.4, standing: 0.35}, phases: [[1515, 1565, whole], [1565, now, ruin]], built: "early 16th century",
+   text: "The longest of the chariot streets, almost a kilometre long. Horses were sold here, by tradition. Stretches of its pillared rows still stand.", wiki: Hampi}
+- {id: vitthala-tank, name: Tank of the Vitthala temple, at: [15.34174, 76.47967], turn: 21, rank: 4, evidence: standing,
+   shape: {kind: kalyani, width: 60, depth: 34, deep: 4.5, water: 0.55, pavilion: 6, rim: 7}, phases: [[1515, 1565, whole], [1565, now, ruin]], built: "early 16th century",
+   text: "The temple's bathing tank on the northern side of the street, with a pavilion in the middle.", wiki: Hampi}
+- {id: kuduregombe, name: Kuduregombe hall, at: [15.34081, 76.48054], turn: 15, rank: 5, evidence: standing,
+   shape: {kind: mandapa, width: 14, depth: 14, height: 6}, phases: [[1520, now, whole]], built: "16th century",
+   text: "A hall in the Vitthala bazaar whose pillars bear riders on horses, which gave it its name.", wiki: Hampi}
+- {id: gejjala, name: Gejjala hall, at: [15.33976, 76.48500], turn: 15, rank: 5, evidence: standing,
+   shape: {kind: mandapa, width: 9, depth: 9, height: 4.5}, phases: [[1520, now, whole]], built: "16th century",
+   text: "A small hall at the eastern end of the Vitthala bazaar.", wiki: Hampi}
+- {id: tirumangai, name: Tirumangai Alvar temple, at: [15.34164, 76.47426], turn: 101, rank: 5, evidence: standing,
+   shape: {kind: koil, width: 28, depth: 34, height: 3.5, parts: [{as: hall, at: [0, 4], size: [16, 12, 4.5]}, {as: shrine, at: [0, -8], size: [8, 9, 5], top: 9}]},
+   phases: [[1534, 1565, whole], [1565, now, ruin]], built: "16th century",
+   text: "One of the shrines near the Vitthala temple for the poet-saints of Vishnu, the Alvars. OpenStreetMap names it after another of them, Nammalvar.", wiki: "https://www.openstreetmap.org/way/1245171146"}
+- {id: vitthala-shiva, name: Shiva temple by the Vitthala bazaar, at: [15.34392, 76.47638], turn: 178, rank: 5, evidence: standing,
+   shape: {kind: koil, width: 30, depth: 62, height: 4, gates: [{side: front, width: 10, depth: 8, height: 9}], parts: [{as: hall, at: [0, 4], size: [14, 16, 4.5]}, {as: shrine, at: [0, -14], size: [8, 9, 5], top: 10}]},
+   phases: [[1530, 1565, whole], [1565, now, ruin]], built: "16th century",
+   text: "A small temple of Shiva north of the street, at the foot of the rocks.", wiki: "https://archive.org/details/hampiruins00ahlo"}
+- {id: talarigattu-gate, name: Talarigattu gate, at: [15.33664, 76.48630], turn: 10, rank: 4, evidence: standing,
+   shape: {kind: gate, width: 6, depth: 9, height: 9, tower: 8}, phases: [[1420, 1565, whole], [1565, now, ruin]], built: "15th century, its upper part later",
+   text: "The road to the Vitthala temple and the river crossing passed under this gate. Its lower part is of stone with lintels, and the turret above of brick and plaster, in the style of the sultans' builders.", wiki: "https://archive.org/details/hampiruins00ahlo"}
+
+# The royal centre
+- {id: mahanavami, name: Mahanavami platform, at: [15.31598, 76.47086], turn: 270, rank: 1, evidence: excavated,
+   shape: {kind: dibba, tiers: [[40, 40, 5], [31, 31, 4], [24, 24, 3]], pavilion: 15, facing: true},
+   phases: [[1370, 1513, whole, {kind: dibba, tiers: [[40, 40, 5], [31, 31, 4]], pavilion: 14}], [1513, 1565, whole], [1565, 1760, ruin], [1760, now, floor]], built: "begun in the 14th century; enlarged after 1513",
+   text: "The king sat here through the nine nights of the Mahanavami, the great festival of autumn, when his captains brought their dues. Paes calls it the House of Victory, built after the war against Odisha of 1513, but its lowest stage is older. Hunters, dancers, horses and foreign visitors are carved on its sides. The pavilion of wood on top is gone.", wiki: Hampi, also: ["https://archive.org/details/hampiruins00ahlo", "https://www.gutenberg.org/ebooks/3310"]}
+- {id: audience-hall, name: "King's audience hall", at: [15.31640, 76.46926], turn: 0, rank: 2, evidence: excavated,
+   shape: {kind: aramane, width: 41, depth: 36, height: 27, plinth: 2.6, storeys: 3}, phases: [[1390, 1565, whole], [1565, 1700, ruin], [1700, 1900, grass], [1900, now, floor]], built: "14th or 15th century",
+   text: "The largest platform of the palace, with bases for six rows of ten pillars of wood. Abdur Razzak, the envoy of Persia who stood here in 1443, wrote that the hall rose above all the other lofty buildings. How it looked above the stone is an estimate.", wiki: Hampi, also: ["https://archive.org/details/hampiruins00ahlo"]}
+- {id: stepped-tank, name: Stepped tank, at: [15.31502, 76.47033], turn: 0, rank: 2, evidence: excavated,
+   shape: {kind: kalyani, width: 22, depth: 22, deep: 7, water: 0.35, rim: 8}, phases: [[1420, 1565, whole], [1984, now, whole]], built: "15th century; dug out in the 1980s",
+   text: "A square tank of dressed stone, about 22 metres wide, with small stairs on every side. A stone channel on pillars filled it. Silt hid it until archaeologists dug it out in the 1980s. The depth shown here is an estimate.", wiki: Hampi}
+- {id: great-bath, name: Great tank of the palace, at: [15.31433, 76.47047], turn: 6, rank: 4, evidence: excavated,
+   shape: {kind: kalyani, width: 67, depth: 22, deep: 2.5, water: 0.5, rim: 7}, phases: [[1420, 1565, whole], [1565, now, ruin]], built: "15th century",
+   text: "The largest tank of the palace, about 67 by 22 metres. Longhurst thought that it was for swimming and water sports.", wiki: Hampi, also: ["https://archive.org/details/hampiruins00ahlo"]}
+- {id: hundred-columns, name: Palace in the royal enclosure, at: [15.31557, 76.46986], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: aramane, width: 18, depth: 30, height: 14, plinth: 1.8, storeys: 2}, phases: [[1400, 1565, whole], [1565, 1700, ruin], [1700, 1980, grass], [1980, now, floor]], built: "14th or 15th century",
+   text: "One of the many platforms of palaces in the enclosure. Fire took their pillars, walls and roofs.", wiki: "https://archive.org/details/hampiruins00ahlo"}
+- {id: hazara-rama, name: Hazara Rama temple, at: [15.31783, 76.46885], turn: 89, rank: 1, evidence: standing,
+   shape: {kind: koil, width: 35, depth: 62, height: 5.5, gates: [{side: front, width: 10, depth: 7, height: 6.5}], parts: [{as: hall, at: [1, 9], size: [12, 11, 4.8]}, {as: closed, at: [1, -2], size: [11, 11, 5]}, {as: shrine, at: [1, -13], size: [8, 9, 5], top: 13}, {as: shrine, at: [-11, -9], size: [6, 9, 4.4], top: 9}, {as: hall, at: [-11, 22], size: [10, 12, 4.4]}]},
+   phases: [[1415, 1565, whole], [1565, now, ruin]], built: "early 15th century; Longhurst gives 1513",
+   text: "The temple of Rama in the middle of the palace, probably the kings' own. The story of the Ramayana is told in pictures around its walls, and outside them march elephants, horses, soldiers and dancers. Wikipedia follows those who give it to Deva Raya I, early in the 15th century.", wiki: Hampi, also: ["https://archive.org/details/hampiruins00ahlo"]}
+- {id: prasanna-virupaksha, name: Underground temple, at: [15.31780, 76.46409], turn: 99, rank: 3, evidence: excavated,
+   shape: {kind: koil, width: 48, depth: 66, height: 4.5, gates: [{side: front, width: 14, depth: 10, height: 6.5}], parts: [{as: hall, at: [0, 5], size: [22, 22, 4.2]}, {as: closed, at: [0, -13], size: [14, 14, 4.2]}, {as: shrine, at: [0, -24], size: [9, 9, 4.5], top: 9}]},
+   phases: [[1385, 1565, whole], [1565, 1750, ruin], [1750, 1890, grass, {kind: aramane, width: 48, depth: 66, height: 6, plinth: 2}], [1890, now, ruin]], built: "14th century, with later halls",
+   text: "The temple of Prasanna Virupaksha, built below the ground around it so that water could stand in the shrine. Silt later buried it to the roof, and it has been called the Underground temple since it was dug out.", wiki: Hampi, also: ["https://archive.org/details/hampiruins00ahlo"]}
+- {id: danaik-enclosure, name: Palace in the so-called Mint, at: [15.31832, 76.46758], turn: 0, rank: 4, evidence: excavated,
+   shape: {kind: aramane, width: 34, depth: 38, height: 16, plinth: 2, storeys: 2, wings: 8}, phases: [[1430, 1565, whole], [1565, 1700, ruin], [1700, 1980, grass], [1980, now, floor]], built: "15th century",
+   text: "The platform of a large palace in an enclosure that is called the Mint or the Danaik's enclosure, without proof of either. The danaik commanded the army.", wiki: "https://archive.org/details/hampiruins00ahlo"}
+- {id: mosque-pavilion, name: So-called mosque, at: [15.31885, 76.46765], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: mandapa, width: 24, depth: 13, height: 6, lime: true}, phases: [[1480, 1565, whole], [1565, now, ruin]], built: "15th or 16th century",
+   text: "An open pavilion of arches and small domes that faces north. Walls added on three sides made it look like a mosque, but it has no niche towards Mecca. Its place here can be wrong by 30 metres.", wiki: "https://archive.org/details/hampiruins00ahlo"}
+- {id: nw-watchtower, name: Watch tower of the palace, at: [15.31875, 76.46622], turn: 349, rank: 4, evidence: standing,
+   shape: {kind: kaval, width: 10, height: 15}, phases: [[1500, 1565, whole], [1565, now, ruin]], built: "15th or 16th century",
+   text: "A massive tower of stone with large windows on corbels. Longhurst thought that guns stood behind them.", wiki: "https://archive.org/details/hampiruins00ahlo"}
+- {id: octagonal-fountain, name: Octagonal pavilion, at: [15.31430, 76.46789], turn: 0, rank: 5, evidence: standing,
+   shape: {kind: snana, width: 13, height: 5, sides: 8, pool: 0.35, dry: true}, phases: [[1500, 1565, whole], [1565, now, ruin]], built: "15th or 16th century",
+   text: "A pavilion with eight arches around a small fountain. A great stone trough in it is said to have held milk for the poor at festivals.", wiki: "https://archive.org/details/hampiruins00ahlo"}
+- {id: queens-bath, name: "Queen's Bath", at: [15.31342, 76.47267], turn: 15, rank: 2, evidence: standing,
+   shape: {kind: snana, width: 27, height: 7, pool: 0.5}, phases: [[1500, 1565, whole], [1565, now, ruin]], built: "15th or 16th century",
+   text: "A bath behind plain walls, once with a moat around it. Inside, an arcade with carved balconies looks down on the pool. Nothing shows that it was the queen's. A guide by two archaeologists takes it for a bath for men and travellers.", wiki: Hampi, also: ["https://archive.org/details/hampiruins00ahlo"]}
+- {id: chandrasekhara, name: Chandrasekhara temple, at: [15.31364, 76.47441], turn: 103, rank: 4, evidence: standing,
+   shape: {kind: koil, width: 42, depth: 67, height: 5, gates: [{side: front, width: 14, depth: 10, height: 14}], parts: [{as: hall, at: [0, 5], size: [18, 18, 5]}, {as: shrine, at: [-6, -13], size: [8, 9, 5], top: 11}, {as: shrine, at: [6, -13], size: [8, 9, 5], top: 11}]},
+   phases: [[1520, 1565, whole], [1565, now, ruin]], built: "early 16th century",
+   text: "A temple with two shrines on the road between the palaces and Kamalapura.", wiki: "https://archive.org/details/hampiruins00ahlo"}
+- {id: sarasvati, name: Sarasvati temple, at: [15.31526, 76.47457], turn: 74, rank: 5, evidence: standing,
+   shape: {kind: koil, width: 20, depth: 30, height: 3, parts: [{as: hall, at: [0, 3], size: [9, 10, 4]}, {as: shrine, at: [0, -6], size: [7, 7, 4], top: 8}]},
+   phases: [[1450, 1565, whole], [1565, now, ruin]], built: "15th or 16th century",
+   text: "A small temple east of the palace. The name is that of the goddess of learning.", wiki: "https://www.openstreetmap.org/way/129325636"}
+- {id: octagonal-bath, name: Octagonal bath, at: [15.31553, 76.47568], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: snana, width: 24, height: 4, sides: 8, pool: 0.66}, phases: [[1500, 1565, whole], [1565, now, ruin]], built: "15th or 16th century",
+   text: "A pool with eight sides, a pillared walk around it and a platform in the water.", wiki: "https://archive.org/details/hampiruins00ahlo"}
+- {id: east-palace-1, name: Eastern palace, at: [15.31620, 76.47623], turn: 353, rank: 5, evidence: excavated,
+   shape: {kind: aramane, width: 44, depth: 40, height: 15, plinth: 2, storeys: 2, wings: 9}, phases: [[1440, 1565, whole], [1565, 1700, ruin], [1700, 1985, grass], [1985, now, floor]], built: "15th or 16th century",
+   text: "The platform of a palace beside the octagonal bath. Its owner is not known.", wiki: "https://www.openstreetmap.org/way/1364452913"}
+- {id: east-palace-2, name: Palace on the eastern rise, at: [15.31744, 76.47513], turn: 352, rank: 5, evidence: excavated,
+   shape: {kind: aramane, width: 40, depth: 44, height: 15, plinth: 2.2, storeys: 2, wings: 9}, phases: [[1440, 1565, whole], [1565, 1700, ruin], [1700, 1985, grass], [1985, now, floor]], built: "15th or 16th century",
+   text: "Footings of a large house or palace between the royal enclosure and the quarter to the east.", wiki: "https://www.openstreetmap.org/way/1364452903"}
+- {id: pan-supari, name: Pan-supari street, at: [15.31931, 76.47256], turn: 337.4, rank: 4, evidence: excavated,
+   shape: {kind: salu, length: 420, width: 26, deep: 6, height: 4, standing: 0.12}, phases: [[1426, 1565, whole], [1565, now, ruin]], built: "by 1426",
+   text: "The street of betel leaf and areca nut, which people chewed. An inscription of 1426 in the Parshvanatha temple names it. It ran from the Hazara Rama temple towards the river gate.", wiki: Hampi}
+- {id: parshvanatha, name: Parshvanatha temple, at: [15.32049, 76.47424], turn: 52, rank: 4, evidence: standing,
+   shape: {kind: koil, width: 28, depth: 44, height: 0, parts: [{as: hall, at: [0, 6], size: [12, 14, 4.6]}, {as: shrine, at: [0, -9], size: [9, 11, 5], top: 9}]},
+   phases: [[1426, 1565, whole], [1565, now, ruin]], built: "1426, by Deva Raya II",
+   text: "A temple of the Jains, whose merchants had a street of their own beside the palace. Deva Raya II had it built.", wiki: Hampi}
+- {id: ahmad-khan, name: "Ahmad Khan's mosque and tomb", at: [15.32007, 76.48038], turn: 90, rank: 3, evidence: standing,
+   shape: {kind: mandapa, width: 20, depth: 15, height: 4.6}, phases: [[1439, now, whole]], built: "1439",
+   text: "Ahmad Khan, an officer of Deva Raya II, built this mosque in the quarter where the king's Muslim soldiers and traders lived. It is a flat-roofed hall of pillars like those of the temples. Its place here can be wrong by 200 metres.", wiki: Hampi}
+- {id: ahmad-khan-tomb, name: "Tomb by Ahmad Khan's mosque", at: [15.32030, 76.48073], turn: 90, rank: 5, evidence: standing,
+   shape: {kind: mausoleum, side: 9, height: 6, dome: {diameter: 7.4, top: 10.5, rise: 3.6}}, phases: [[1445, now, whole]], built: "15th century",
+   text: "A square tomb under a dome beside the mosque. Its place here is an estimate.", wiki: Hampi}
+- {id: ganagitti, name: Ganagitti Jain temple, at: [15.31349, 76.47822], turn: 351, rank: 3, evidence: standing,
+   shape: {kind: koil, width: 17, depth: 25, height: 0, stepped: true, parts: [{as: hall, at: [0, 6], size: [13, 11, 4.4]}, {as: shrine, at: [0, -5], size: [9, 9, 4.6], top: 10}, {as: shrine, at: [-7, -2], size: [5, 6, 4]}]},
+   phases: [[1385, now, whole]], built: "1385",
+   text: "The oldest dated temple of the capital, built by Irugappa, a Jain general of Harihara II. A tall stone lamp pillar stands before it. The name means the oil-woman's temple.", wiki: Hampi, also: ["https://archive.org/details/hampiruins00ahlo"]}
+- {id: bhima-gate, name: "Bhima's gate", at: [15.31281, 76.48037], turn: 121, rank: 3, evidence: standing,
+   shape: {kind: gate, width: 6, depth: 12, height: 7, tower: 12}, phases: [[1400, 1565, whole], [1565, now, ruin]], built: "14th or 15th century",
+   text: "The strongest gate that is left. The road turned twice between massive walls, under the eyes of the hero Bhima, who is carved inside.", wiki: "https://archive.org/details/hampiruins00ahlo"}
+- {id: domed-gate, name: Domed gate, at: [15.31017, 76.48793], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: mausoleum, side: 13, height: 9, dome: {diameter: 10.5, top: 15.5, rise: 5}}, phases: [[1480, now, whole]], built: "15th or 16th century",
+   text: "One of the main ways into the city from the east, under a dome on four arches in the manner of the sultans' builders. Its place here follows Longhurst's description and can be wrong by 200 metres.", wiki: "https://archive.org/details/hampiruins00ahlo"}
+
+# The Zenana enclosure and the stables
+- {id: lotus-mahal, name: Lotus Mahal, at: [15.32029, 76.47140], turn: 3, rank: 1, evidence: standing,
+   shape: {kind: kamal, width: 17, height: 14}, phases: [[1520, 1565, whole], [1565, now, ruin]], built: "15th or 16th century",
+   text: "A pavilion of brick and plaster with open arches below and nine pyramids on its roof. The arches are those of the sultans' buildings, the roofs those of Hindu temples. It came through the sack almost whole. Its name is modern, and nobody knows for whom it was built.", wiki: Lotus_Mahal, also: ["https://archive.org/details/hampiruins00ahlo"]}
+- {id: zenana-palace, name: So-called palace of the queen, at: [15.32085, 76.47088], turn: 175, rank: 4, evidence: excavated,
+   shape: {kind: aramane, width: 46, depth: 29, height: 16, plinth: 2.4, storeys: 2}, phases: [[1430, 1565, whole], [1565, 1700, ruin], [1700, 1890, grass], [1890, now, floor]], built: "15th or 16th century",
+   text: "The platform of the largest building in the enclosure called the Zenana, the women's quarters. That name is a guess of the 19th century.", wiki: "https://archive.org/details/hampiruins00ahlo"}
+- {id: water-pavilion, name: Water pavilion, at: [15.32023, 76.47065], turn: 0, rank: 5, evidence: standing,
+   shape: {kind: mandapa, width: 14, depth: 10, height: 5, lime: true}, phases: [[1500, 1565, whole], [1565, now, ruin]], built: "15th or 16th century",
+   text: "A small pavilion that stood in the middle of a pool.", wiki: "https://archive.org/details/hampiruins00ahlo"}
+- {id: treasury, name: So-called treasury, at: [15.32119, 76.47030], turn: 264, rank: 5, evidence: standing,
+   shape: {kind: block, width: 29, depth: 13, height: 7, style: plaster}, phases: [[1480, 1565, whole], [1565, now, ruin]], built: "15th or 16th century",
+   text: "A long building without windows in the corner of the enclosure. What it was for is not known.", wiki: "https://www.openstreetmap.org/way/129323699"}
+- {id: north-watchtower, name: Northern watch tower, at: [15.32145, 76.47085], turn: 354, rank: 4, evidence: standing,
+   shape: {kind: kaval, width: 7, height: 15}, phases: [[1480, now, whole]], built: "15th or 16th century",
+   text: "A tower with arched windows over a small gate in the wall of the enclosure.", wiki: "https://archive.org/details/hampiruins00ahlo"}
+- {id: southeast-watchtower, name: Octagonal watch tower, at: [15.31986, 76.47193], turn: 8, rank: 4, evidence: standing,
+   shape: {kind: kaval, width: 6, height: 14, sides: 8}, phases: [[1480, now, whole]], built: "15th or 16th century",
+   text: "The tower in the south-eastern corner. Longhurst thought that the women of the court watched the city from it unseen.", wiki: "https://archive.org/details/hampiruins00ahlo"}
+- {id: elephant-stables, name: Elephant stables, at: [15.32110, 76.47279], turn: 269, rank: 1, evidence: standing,
+   shape: {kind: gajashala, width: 85, depth: 11, height: 14, bays: 11}, phases: [[1480, 1565, whole], [1565, now, ruin]], built: "15th or 16th century",
+   text: "Eleven high rooms in a row under domes of different kinds. The kings kept hundreds of elephants for war and for processions, and tradition says that the finest stood here.", wiki: Hampi, also: ["https://archive.org/details/hampiruins00ahlo"]}
+- {id: guards-quarters, name: "Guards' quarters", at: [15.32162, 76.47228], turn: 180, rank: 4, evidence: standing,
+   shape: {kind: block, width: 44, depth: 21, height: 7, style: arches}, phases: [[1480, 1565, whole], [1565, now, ruin]], built: "15th or 16th century",
+   text: "A building of arches around an inner court on a high platform beside the stables, perhaps for guards or for the keepers of the elephants.", wiki: "https://archive.org/details/hampiruins00ahlo"}
+- {id: nobles-palace, name: "Nobleman's palace", at: [15.31813, 76.46514], turn: 346, rank: 4, evidence: excavated,
+   shape: {kind: aramane, width: 34, depth: 50, height: 14, plinth: 1.8, storeys: 2, wings: 8}, phases: [[1430, 1565, whole], [1565, 1700, ruin], [1700, 1984, grass], [1984, now, floor]], built: "15th or 16th century",
+   text: "The best kept platform of a great house, with courts, a kitchen and drains. Plaster of its walls still stood when it was dug out.", wiki: "https://www.openstreetmap.org/way/1460223451"}
+- {id: nobles-1, name: "First house of the noblemen's quarter", at: [15.32070, 76.46476], turn: 345, rank: 5, evidence: excavated,
+   shape: {kind: aramane, width: 30, depth: 32, height: 12, plinth: 1.6, storeys: 2, wings: 7}, phases: [[1430, 1565, whole], [1565, 1700, ruin], [1700, 1984, grass], [1984, now, floor]], built: "15th or 16th century",
+   text: "One of more than a dozen platforms of great houses in this quarter. Its place within the quarter is an estimate.", wiki: "https://www.openstreetmap.org/way/1460223449"}
+- {id: nobles-2, name: "Second house of the noblemen's quarter", at: [15.32043, 76.46532], turn: 165, rank: 5, evidence: excavated,
+   shape: {kind: aramane, width: 32, depth: 34, height: 13, plinth: 1.6, storeys: 2, wings: 7}, phases: [[1430, 1565, whole], [1565, 1700, ruin], [1700, 1984, grass], [1984, now, floor]], built: "15th or 16th century",
+   text: "A great house between narrow lanes. Its place within the quarter is an estimate.", wiki: "https://www.openstreetmap.org/way/1460223449"}
+- {id: nobles-3, name: "Third house of the noblemen's quarter", at: [15.32007, 76.46462], turn: 345, rank: 5, evidence: excavated,
+   shape: {kind: aramane, width: 28, depth: 30, height: 12, plinth: 1.6, storeys: 2, wings: 6}, phases: [[1430, 1565, whole], [1565, 1700, ruin], [1700, 1984, grass], [1984, now, floor]], built: "15th or 16th century",
+   text: "A great house of the quarter. Its place within the quarter is an estimate.", wiki: "https://www.openstreetmap.org/way/1460223449"}
+- {id: nobles-4, name: "Fourth house of the noblemen's quarter", at: [15.31982, 76.46522], turn: 165, rank: 5, evidence: excavated,
+   shape: {kind: aramane, width: 30, depth: 30, height: 12, plinth: 1.6, storeys: 2, wings: 7}, phases: [[1430, 1565, whole], [1565, 1700, ruin], [1700, 1984, grass], [1984, now, floor]], built: "15th or 16th century",
+   text: "A great house of the quarter. Its place within the quarter is an estimate.", wiki: "https://www.openstreetmap.org/way/1460223449"}
+
+# The suburbs
+- {id: malyavanta, name: Malyavanta Raghunatha temple, at: [15.32447, 76.48781], turn: 76, rank: 2, evidence: standing,
+   shape: {kind: koil, width: 90, depth: 92, height: 5, cloister: 5, gates: [{side: front, width: 18, depth: 13, height: 19}, {side: right, width: 15, depth: 11, height: 15}], parts: [{as: hall, at: [0, 12], size: [24, 24, 5.5]}, {as: shrine, at: [0, -10], size: [14, 16, 6], top: 14}, {as: hall, at: [26, -20], size: [14, 14, 5]}, {as: shrine, at: [-22, -14], size: [8, 10, 4.5], top: 9}]},
+   phases: [[1500, now, whole]], built: "probably 16th century",
+   text: "A temple of Rama built around a boulder on Malyavanta hill, where the Ramayana lets Rama wait through the rains. The rock with the images rises through the roof. People still worship here.", wiki: Hampi, also: ["https://archive.org/details/hampiruins00ahlo"]}
+- {id: pattabhirama, name: Pattabhirama temple, at: [15.30571, 76.48289], turn: 90, rank: 2, evidence: standing,
+   shape: {kind: koil, width: 98, depth: 170, height: 6.5, cloister: 6, gates: [{side: front, width: 21, depth: 14, height: 21}, {side: left, width: 13, depth: 10, height: 11}, {side: right, width: 13, depth: 10, height: 11}], parts: [{as: hall, at: [0, 8], size: [26, 26, 6.5]}, {as: closed, at: [0, -14], size: [17, 18, 6.5]}, {as: shrine, at: [0, -32], size: [13, 16, 7], top: 17}, {as: shrine, at: [-26, -28], size: [10, 18, 5], top: 11}, {as: hall, at: [28, 24], size: [16, 16, 5.5]}]},
+   phases: [[1535, 1565, whole], [1565, now, ruin]], built: "early 16th century, probably under Achyutaraya",
+   text: "The temple of Rama in the suburb of Varadadevi Ammana Pattana, one of the largest of the city, in a wide court. Kamalapura lies next to it today.", wiki: Hampi, also: ["https://archive.org/details/hampiruins00ahlo"]}
+- {id: kadirampura-tomb-1, name: Great tomb of Kadirampura, at: [15.31036, 76.44850], turn: 0, rank: 4, evidence: standing,
+   shape: {kind: mausoleum, side: 15, height: 9, dome: {diameter: 12, top: 17, rise: 6}}, phases: [[1460, now, whole]], built: "15th or 16th century",
+   text: "One of two large domed tombs in an old Muslim burial ground on the way to Hospet. Who lies here is not known. Families driven out of the Hampi bazaar in 2011 were given plots near by.", wiki: "https://archive.org/details/hampiruins00ahlo", also: ["https://www.heritagedaily.com/2012/05/living-heritage-at-risk-hampi-india/40776"]}
+- {id: kadirampura-tomb-2, name: Small tomb of Kadirampura, at: [15.31047, 76.44890], turn: 0, rank: 5, evidence: standing,
+   shape: {kind: mausoleum, side: 11, height: 8, dome: {diameter: 9, top: 14, rise: 4.5}}, phases: [[1480, now, whole]], built: "15th or 16th century",
+   text: "The second of the domed tombs of Kadirampura.", wiki: "https://archive.org/details/hampiruins00ahlo"}
+- {id: mallikarjuna, name: Mallikarjuna temple of Malpanagudi, at: [15.28414, 76.42852], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: koil, width: 40, depth: 56, height: 4, gates: [{side: front, width: 12, depth: 9, height: 12}], parts: [{as: hall, at: [0, 4], size: [16, 18, 4.5]}, {as: shrine, at: [0, -13], size: [9, 11, 5], top: 11}]},
+   phases: [[1412, now, whole]], built: "between 1406 and 1422",
+   text: "The temple of Malpanagudi, a suburb on the road between Hospet and the city.", wiki: Hospet, also: ["https://www.openstreetmap.org/way/1394495489"]}
+- {id: anantasayana, name: Anantasayana temple, at: [15.27789, 76.40737], turn: 4, rank: 3, evidence: standing,
+   shape: {kind: koil, width: 74, depth: 126, height: 5, gates: [{side: front, width: 14, depth: 10, height: 13}], parts: [{as: hall, at: [0, 12], size: [24, 22, 7]}, {as: gopura, at: [0, -14], size: [27, 20, 24]}]},
+   phases: [[1524, now, whole]], built: "1524, by Krishnadevaraya",
+   text: "A shrine for an image of Vishnu lying on the snake Ananta, under a tall roof like a barrel. Krishnadevaraya built it in a new suburb outside Hospet. The great image is no longer here.", wiki: Hampi, also: ["https://archive.org/details/hampiruins00ahlo"]}
+- {id: jambunatha, name: Jambunatha temple, at: [15.25369, 76.37764], turn: 60, rank: 4, evidence: standing,
+   shape: {kind: koil, width: 28, depth: 40, height: 3.5, parts: [{as: hall, at: [0, 5], size: [14, 14, 4]}, {as: shrine, at: [0, -10], size: [8, 9, 4.5], top: 10}]},
+   phases: [[1549, now, whole]], built: "by 1549, the year of an inscription",
+   text: "A temple of Shiva on the hill above Hospet, beside a spring. Its place on the hill can be wrong by 200 metres.", wiki: "https://archive.org/details/hampiruins00ahlo"}
+
+# Anegundi and the northern bank
+- {id: onake-kindi, name: Onake Kindi, at: [15.35874, 76.48523], turn: 180, rank: 3, evidence: standing, base: low,
+   shape: {kind: boulders, width: 34, depth: 20, height: 9}, phases: [[-1500, now, whole]], built: "painted from about 1500 BCE",
+   text: "A gap between boulders where people of the Stone Age and the Iron Age painted bulls and people in red and white. One round picture may show a burial within a ring of stones. Its place here is an estimate.", wiki: Anegundi}
+- {id: anjanadri, name: Hanuman temple on Anjanadri, at: [15.35459, 76.46974], turn: 150, rank: 3, evidence: standing,
+   shape: {kind: koil, width: 14, depth: 18, height: 0, parts: [{as: hall, at: [0, 4], size: [12, 8, 3.6]}, {as: shrine, at: [0, -4], size: [8, 8, 4.4], top: 9}]},
+   phases: [[1500, now, whole]], built: "unknown",
+   text: "A white temple on a hill of boulders where many believe that the monkey god Hanuman was born. Several hundred steps lead up to it.", wiki: Kishkindha, also: [Anegundi]}
+- {id: pampa-sarovar, name: Pampa Sarovar, at: [15.35372, 76.47748], turn: 0, rank: 3, evidence: standing,
+   shape: {kind: kalyani, width: 60, depth: 50, deep: 3, water: 0.65, rim: 7}, phases: [[600, now, whole]], built: "unknown",
+   text: "One of the five holy lakes of the Hindus, where the goddess Pampa prayed for Shiva as her husband. A temple of Lakshmi stands on its bank.", wiki: Pampa_Sarovar}
+- {id: ranganatha-anegundi, name: Ranganatha temple of Anegundi, at: [15.35316, 76.49148], turn: 90, rank: 4, evidence: standing,
+   shape: {kind: koil, width: 26, depth: 38, height: 4, gates: [{side: front, width: 10, depth: 7, height: 10}], parts: [{as: hall, at: [0, 4], size: [14, 14, 4.4]}, {as: shrine, at: [0, -9], size: [8, 9, 4.6], top: 10}]},
+   phases: [[1500, now, whole]], built: "14th to 16th centuries",
+   text: "The temple in the middle of Anegundi. Its place here is an estimate.", wiki: Anegundi}
+- {id: chintamani, name: Chintamani temple, at: [15.34771, 76.49272], turn: 120, rank: 4, evidence: standing,
+   shape: {kind: koil, width: 40, depth: 50, height: 3.5, parts: [{as: hall, at: [0, 6], size: [16, 14, 4]}, {as: shrine, at: [0, -8], size: [8, 9, 4.6], top: 9.5}, {as: hall, at: [-12, -14], size: [8, 8, 4]}]},
+   phases: [[1450, now, whole]], built: "15th or 16th century",
+   text: "A group of shrines and halls on the river bank at Anegundi, above the place where the round boats land.", wiki: Anegundi}
+- {id: anegundi-gate, name: Gate of Anegundi, at: [15.36000, 76.48775], turn: 330, rank: 4, evidence: standing,
+   shape: {kind: gate, width: 5, depth: 9, height: 7, tower: 8}, phases: [[1330, now, whole]], built: "14th century, on an older wall",
+   text: "The northern gate of the old fort town. Its place here is an estimate.", wiki: Anegundi}
+- {id: bukka-aqueduct, name: "Bukka's aqueduct", at: [15.34648, 76.45322], turn: 18, rank: 4, evidence: standing, base: low,
+   shape: {kind: mandapa, width: 73, depth: 4, height: 6, base: 0.4}, phases: [[1380, 1565, whole], [1565, now, ruin]], built: "14th to 16th century",
+   text: "Pillars of granite that carried a canal over a hollow on the northern bank.", wiki: "https://www.openstreetmap.org/way/1124055294"}
+
+# Today
+- {id: hospet-station, name: Hospet railway station, at: [15.28651, 76.38665], turn: 200, rank: 4, evidence: standing,
+   shape: {kind: block, width: 51, depth: 20, height: 8, style: plaster}, phases: [[1960, now, whole]], built: "a railway since the late 19th century; the building later",
+   text: "The nearest station to Hampi. In 1917 visitors came here with the Madras and Southern Mahratta Railway and went on by cart. The town was renamed Hosapete in 2014.", wiki: Hosapete_Junction_railway_station, also: ["https://archive.org/details/hampiruins00ahlo"]}

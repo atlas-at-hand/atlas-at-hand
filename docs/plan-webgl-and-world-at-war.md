@@ -1579,6 +1579,20 @@ Genoa in Liguria, from the bare hill of 800 BCE to today in 32 stages: the walle
 - **Speed** on this MacBook while the map turns over the town, in a large sharp window, with other work running beside it: 22 frames a second in 1700 (43 ms and 5.5 million triangles) and 24 today (39 ms, 5.2 million). It has not been measured on a real phone.
 - **Size:** 10 MB on disk for all dates. Deriving takes 3 to 5 minutes.
 
+## The city of Vijayanagara (2026-12-30)
+
+The capital of southern India at Hampi, from the painted rocks of about 1500 BCE to the villages of today in 28 stages: Pampa's holy place, the shrines on Hemakuta, the fall of Kampili, the new capital of 1336, the walls, the canal of 1399, Conti, the Muslim quarter, Abdur Razzak, Krishnadevaraya, the platform of the Mahanavami, Paes, the great tank, the Vitthala temple, Achyutaraya, the full city of 1560, the sack of 1565, Federici in the empty houses, Mackenzie, the famine of 1866, Longhurst, the dam of 1953, the World Heritage, and the evictions of 2011 and 2020.
+
+- **What is known:** 97 landmarks, most of them on their outlines in OpenStreetMap, with sizes and dates from Longhurst's guide of 1917 and Wikipedia's articles. Thirteen new shapes (`web/src/city/vijayanagara.ts`) draw the gate towers, halls, temple courts, chariot streets, the platform, palaces, the Lotus Mahal, the elephant stables, baths, watch towers, the stone chariot, the figures cut from boulders and the stepped tanks. The tanks are dug into the ground, with steps down to the water. Today's houses are Overture's.
+- **What is estimated:** every house before today, the quarters and how full they were, most of the city walls between the stretches on the map, the great tank near Hospet, the palaces of wood above their platforms, and the places of about ten smaller monuments, which their texts name. The years of today's houses are estimates from drawn outlines, because the server of the satellite record of built-up ground was down.
+- **Debated, and said so in the texts:** the dates of the Hazara Rama and Krishna temples, who began the Vitthala temple, when the tower of the stone chariot was taken down, how far the sack of 1565 went, and how many people the city had.
+- **1565:** the quarters empty at once, and the houses stand empty for some years or decades and then lie as low heaps. The footings of the palaces show again where archaeologists dug from the 1980s on.
+- **Boulders:** the granite boulders of the hills are stored as a kind of tree at the end of `TREES` (`derivations/city/buildings.py` and `web/src/city/tiles.ts`), 87,000 of them, laid by chance on bare and steep ground. Which boulder lies where is not known from a map.
+- **Known flaws:** the reservoir beyond the city's square stays brown in the years just after 1953, because the world map below it shows no water there yet. The ground is today's, so canals and terraces of farmland show in every age. The Achyutaraya and Vitthala temples have fewer small shrines than in truth.
+- **Shared code:** the footings of excavated houses (`footings` in `derivations/hattusa/fabric.py`) take the years of the houses to show, and Hattusa's files come out byte for byte as before. Lines have a new cover, `turf`.
+- **Speed** on the build machine's desktop graphics card while the map turns over the royal centre, in a window of 1,400 by 900 at double sharpness and with other work running: 50 frames a second in 1550 (11 ms and 3.4 million triangles) and 56 today (8 ms, 2.7 million). It has not been measured on a real phone.
+- **Size:** 8 MB on disk for all dates. Deriving takes 3 to 4 minutes on the build machine with other cities being built beside it.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

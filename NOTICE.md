@@ -1477,3 +1477,12 @@ heights of the ground come from TINITALY 1.1 (INGV, CC BY 4.0), and the ages of
 many of today's houses from Istat's census of 2011 (CC BY 4.0). All are changed.
 The texts, landmarks, canals and outlines in `content/milan/` are the atlas's
 own.
+
+The houses, streets, canals, waters, boulders and trees of Vijayanagara at Hampi
+(`vijayanagara/` in a release) are derived from OpenStreetMap and from the
+buildings of the Overture Maps Foundation (release 2026-12-16.0), which joins
+data of OpenStreetMap, Google Open Buildings (CC BY 4.0) and Microsoft. Overture
+offers them under the Open Database License, and so are these. The heights of the
+ground come from the same Copernicus WorldDEM-30 as at Constantinople, with the
+same terms, changed. The texts, landmarks and outlines in `content/vijayanagara/`
+are the atlas's own, under CC BY-SA 4.0.

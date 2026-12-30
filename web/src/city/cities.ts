@@ -610,6 +610,11 @@ export const CITIES = [
     id: 'milan', lat: 45.47, lon: 9.185, reach: 13_000,
     home: { lat: 45.4680, lon: 9.1875, height: 3_000, tilt: 60, heading: 345 },
   },
+  {
+    // From over Kamalapura, with the royal centre in front, and the ridges, the temples of Hampi and the river behind.
+    id: 'vijayanagara', lat: 15.31, lon: 76.44, reach: 13_000,
+    home: { lat: 15.3235, lon: 76.4680, height: 3_600, tilt: 58, heading: 345 },
+  },
 ] as const satisfies readonly CityPlace[];
 
 /** The id of each city in CITIES. pipeline/src/atlas/derivations/city/place.py has the same ones. */

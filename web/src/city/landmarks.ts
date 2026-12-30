@@ -79,6 +79,7 @@ import { caracol, dais, guerreros, hypostyle, kukulkan, pelota, puuc } from './c
 import { aedicula, crossdomes, necropolis } from './ephesus';
 import { assyrian, hadba, mawsili } from './nineveh';
 import { adivino, chultun, portal, range } from './uxmal';
+import { aramane, dibba, gajashala, gopura, kalyani, kamal, kaval, koil, mandapa, murti, ratha, salu, snana } from './vijayanagara';
 import { ahuehuete, arcaded, arrowhead, sunkcourt, velaria, zapotec } from './zapotec';
 import { kilns, lankan, mondop, phra, phum, prangs, pratu, wihan } from './sukhothai';
 import { dom, kranhaus, ratsturm, romanik, schraegseil, torburg } from './cologne';
@@ -108,6 +109,8 @@ const WALLS: Record<string, Surface> = {
   causeway: { material: MATERIAL.blocks, colour: [118, 108, 94] },
   sandstone: { material: MATERIAL.blocks, colour: [176, 98, 72] }, quartzite: { material: MATERIAL.blocks, colour: [160, 150, 134] },
   plaster: { material: MATERIAL.plain, colour: [214, 200, 170] }, mound: { material: MATERIAL.grass, colour: [104, 116, 70] },
+  // Dry grass over ground that was not dug yet, as over the tanks of Vijayanagara.
+  turf: { material: MATERIAL.grass, colour: [134, 130, 92] },
   // The laterite of Angkor's walls, weathered dark red-brown and grey with lichen.
   laterite: { material: MATERIAL.blocks, colour: [112, 98, 88] },
   // The rammed earth and worn banks of Samarra, and its pale yellow brick.
@@ -130,6 +133,9 @@ export function addLandmark(out: Solids, landmark: Pick<Landmark, 'at' | 'turn' 
     else draw(out, shape, phase, landmark);
   }
 }
+
+/** A number for the chances of a landmark's ruin, the same each time. */
+const seedOf = ({ at }: Pick<Landmark, 'at'>): number => Math.round(Math.abs(at[0] * 7 + at[1] * 13));
 
 function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 'at' | 'turn' | 'outline'>): void {
   const { look } = phase;
@@ -351,6 +357,19 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'flyover': return flyover(out, shape);
     case 'gantries': return gantries(out, shape);
     case 'ferraris': return ferraris(out, shape);
+    case 'aramane': return aramane(out, shape, look, seedOf(landmark));
+    case 'dibba': return dibba(out, shape, look, seedOf(landmark));
+    case 'gajashala': return gajashala(out, shape, look);
+    case 'gopura': return gopura(out, shape, look, seedOf(landmark));
+    case 'kalyani': return kalyani(out, shape, look, seedOf(landmark));
+    case 'kamal': return kamal(out, shape, look);
+    case 'kaval': return kaval(out, shape, look, seedOf(landmark));
+    case 'koil': return koil(out, shape, look, seedOf(landmark));
+    case 'mandapa': return mandapa(out, shape, look, seedOf(landmark));
+    case 'murti': return murti(out, shape, look);
+    case 'ratha': return ratha(out, shape, look);
+    case 'salu': return salu(out, shape, look, seedOf(landmark));
+    case 'snana': return snana(out, shape, look);
     case 'halletoren': return halletoren(out, shape);
     case 'stadspoort': return stadspoort(out, shape);
     case 'raadhuis': return raadhuis(out, shape);
@@ -1212,7 +1231,7 @@ export function addLine(out: Solids, line: Line): void {
   if (line.surface === 'bank' || line.surface === 'loess') return bank(out, line);
   if (line.surface === 'rampart') return rampart(out, line);
   const stone = line.surface === 'brick' ? S.brick : line.surface === 'tuff' ? S.tuff : line.surface === 'concrete' ? S.concrete : line.surface === 'banded' ? S.banded : line.surface === 'wood' ? S.wood : (WALLS[line.surface] ?? S.travertine);
-  const sides = line.kind === 'wall' ? { ...stone, material: line.surface === 'banded' ? MATERIAL.bands : line.surface === 'red' || line.surface === 'plaster' ? MATERIAL.plain : line.surface === 'mound' ? MATERIAL.grass : MATERIAL.blocks } : patterned(stone, MATERIAL.openArcade, line.span ?? 6, line.height);
+  const sides = line.kind === 'wall' ? { ...stone, material: line.surface === 'banded' ? MATERIAL.bands : line.surface === 'red' || line.surface === 'plaster' ? MATERIAL.plain : line.surface === 'mound' || line.surface === 'turf' ? MATERIAL.grass : MATERIAL.blocks } : patterned(stone, MATERIAL.openArcade, line.span ?? 6, line.height);
   let along = 0;
   let next = 0;
   for (let i = 0; i + 1 < points.length; i++) {

@@ -1,0 +1,245 @@
+# The lakes, canals, walls, quarters and fields of Vijayanagara through time. Places are latitude and longitude. Rivers,
+# canals, the reservoir, the walls of the palace and today's roads are OpenStreetMap's, named here by their numbers there.
+# The city walls, the great tank, the quarters and how full they were in each century are drawn by hand and are estimates.
+# Today's houses come from Overture Maps (pipeline/src/atlas/derivations/vijayanagara/modern.py).
+
+# Standing water. The river is today's in every age, except where the reservoir covers it since 1953: there it follows the
+# line that OpenStreetMap's mappers drew through the lake. Every other lake of today counts as made after 1953.
+lakes:
+  # Kamalapura Kere, the lake that fed the palace. Its date is not known. The canal system was begun in the 14th century.
+  - {name: Kamalapura Kere, osm: w53560808, from: 1380, to: now}
+  # The great tank of Krishnadevaraya between the hills south of Hospet, which Paes and Nunes saw being built about 1520.
+  # Sewell found its place, and says that it failed. Its ground is dry, and its outline and its end are estimates.
+  - {name: The great tank of Krishnadevaraya, from: 1521, to: 1600,
+     area: [[15.24793, 76.36310], [15.25108, 76.37102], [15.24929, 76.37475], [15.24704, 76.37941], [15.24659, 76.38267], [15.24569, 76.38547], [15.24075, 76.38687], [15.23850, 76.39060], [15.23445, 76.39433], [15.23175, 76.38874], [15.23355, 76.38314], [15.23670, 76.37941], [15.23939, 76.37289], [15.24164, 76.36730], [15.24389, 76.36310]]}
+# The river through the ground of the reservoir, and how wide it is drawn there, in metres.
+river: {osm: [w164754264, w30735013], width: 260, reservoir: r1593736, dam: [15.26681, 76.33279], dammed: 1953}
+
+# Canals. The Turuttu canal leaves the river at a weir of 1399 and waters the valley between Hampi and the palace. The Basavanna
+# canal starts at a weir of 1521. The Raya canal, which feeds the lake of Kamalapura, is only known near the lake. The
+# Anegundi canal's year is an estimate. Every other canal of the map belongs to the dam and runs from 1953.
+canals:
+  - {name: Turuttu canal, osm: [w1460055273, w327102375], from: 1399, width: 7}
+  - {name: Anegundi canal, osm: [w388983257], from: 1400, width: 6}
+  - {name: Basavanna canal, osm: [w139448930, w836079446, w836079447, w836079440, w836079441, w835796812, w835796810, w835796809, w835796811], from: 1521, width: 7}
+  - {name: Raya canal, osm: [w310470122, w835652560, w835652559], from: 1399, width: 6}
+
+# The walls of the city were of granite blocks without mortar, with earth behind them and square bastions, and joined the hills
+# to each other. Abdur Razzak counted seven of them in 1443. Many stretches still stand. OpenStreetMap has only some, and the
+# lines between those are estimates that can be wrong by hundreds of metres. `traced` walls follow the map's own lines.
+walls:
+  - {name: Wall of the city, north-west, from: 1360, to: 1565, width: 6, height: 7, surface: quartzite, towers: 70, tower: [9, 9, 1.5], around: [15.32079, 76.47730],
+     points: [[15.31989, 76.46191], [15.32112, 76.46205], [15.32155, 76.46271], [15.32286, 76.46387], [15.32403, 76.46518], [15.32459, 76.46761], [15.32520, 76.46891], [15.32548, 76.47025], [15.32646, 76.47264], [15.32735, 76.47590], [15.32843, 76.47916], [15.33032, 76.48178], [15.33158, 76.48383]]}
+  - {name: Wall of the city, east and south, from: 1360, to: 1565, width: 6, height: 7, surface: quartzite, towers: 70, tower: [9, 9, 1.5], around: [15.32079, 76.47730],
+     points: [[15.33158, 76.48383], [15.33023, 76.48663], [15.32708, 76.48802], [15.32348, 76.48895], [15.31944, 76.48849], [15.31719, 76.48569], [15.31449, 76.48382], [15.31305, 76.48121]]}
+  - {name: Wall of the city, south-west, from: 1360, to: 1565, width: 6, height: 7, surface: quartzite, towers: 70, tower: [9, 9, 1.5], around: [15.32079, 76.47730],
+     points: [[15.31242, 76.48000], [15.31135, 76.47636], [15.31225, 76.47077], [15.31270, 76.46611], [15.31450, 76.46387], [15.31629, 76.46284], [15.31989, 76.46191]]}
+  - {name: Ruined wall of the city, north-west, from: 1565, to: now, width: 5, height: 3.4, surface: quartzite, points: [[15.31989, 76.46191], [15.32112, 76.46205], [15.32155, 76.46271]]}
+  - {name: Ruined wall of the city on the ridge, from: 1565, to: now, width: 5, height: 3.4, surface: quartzite, points: [[15.32430, 76.46658], [15.32459, 76.46761], [15.32520, 76.46891], [15.32548, 76.47025], [15.32646, 76.47264]]}
+  - {name: Ruined wall of the city, east, from: 1565, to: now, width: 5, height: 3, surface: quartzite, points: [[15.33158, 76.48383], [15.33023, 76.48663], [15.32708, 76.48802]]}
+  - {name: Ruined wall of the city by Bhima's gate, from: 1565, to: now, width: 5, height: 3.4, surface: quartzite, points: [[15.31305, 76.48121], [15.31449, 76.48382], [15.31719, 76.48569]]}
+  - {name: Ruined wall of the city, south, from: 1565, to: now, width: 5, height: 2.6, surface: quartzite, points: [[15.31242, 76.48000], [15.31135, 76.47636], [15.31171, 76.47403]]}
+  # The outer wall around the lake of Kamalapura and Malyavanta hill.
+  - {name: Outer wall, south, from: 1400, to: 1565, width: 6, height: 7, surface: quartzite, towers: 90, tower: [9, 9, 1.5], around: [15.31000, 76.47263],
+     points: [[15.32259, 76.44653], [15.31630, 76.44326], [15.30820, 76.44280], [15.30191, 76.44392], [15.29471, 76.44653], [15.28976, 76.45398], [15.28797, 76.46331], [15.28931, 76.47356], [15.29381, 76.48196], [15.30010, 76.48942], [15.30595, 76.49315], [15.31269, 76.49501], [15.31809, 76.49315], [15.31917, 76.49128]]}
+  - {name: Ruined outer wall, from: 1565, to: 1953, width: 5, height: 2.4, surface: quartzite, points: [[15.30191, 76.44392], [15.29471, 76.44653], [15.28976, 76.45398], [15.28797, 76.46331]]}
+  - {name: Ruined outer wall, east, from: 1565, to: now, width: 5, height: 2.4, surface: quartzite, points: [[15.30595, 76.49315], [15.31269, 76.49501], [15.31809, 76.49315]]}
+  # The wall north of Malpanagudi across the road from Hospet.
+  - {name: Wall of Malpanagudi, from: 1420, to: 1565, width: 6, height: 6.5, surface: quartzite, towers: 90, tower: [9, 9, 1.5], around: [15.31000, 76.47263], points: [[15.31359, 76.40084], [15.30730, 76.41296], [15.30191, 76.42508], [15.29291, 76.43441], [15.28392, 76.44280], [15.27672, 76.45398]]}
+  # The first gate that travellers from the coast met, in the gap between the hills south-west of Hospet.
+  - {name: Wall across the pass of Hospet, from: 1430, to: 1700, width: 6, height: 7, surface: quartzite, towers: 80, tower: [9, 9, 1.5], around: [15.31000, 76.44000], points: [[15.24299, 76.35797], [15.24164, 76.36077], [15.24056, 76.36357]]}
+  # The fort of Hospet. In the famine of 1866 the authorities paid the hungry to throw the wall into the moat. Its line is an estimate.
+  - {name: Fort of Hospet, from: 1509, to: 1866, width: 6, height: 7, surface: quartzite, towers: 90, tower: [10, 10, 2], around: [15.26952, 76.38174],
+     points: [[15.26592, 76.37568], [15.27042, 76.37521], [15.27447, 76.37661], [15.27537, 76.38220], [15.27402, 76.38686], [15.26952, 76.38826], [15.26503, 76.38640], [15.26395, 76.38034], [15.26592, 76.37568]]}
+  # The great dam of Krishnadevaraya's tank. The road to the west still runs along its bank.
+  - {name: Dam of the great tank, west, from: 1521, to: now, width: 45, height: 9, surface: bank, points: [[15.24793, 76.36123], [15.24856, 76.36590], [15.25171, 76.37102]]}
+  - {name: Dam of the great tank, east, from: 1521, to: now, width: 45, height: 8, surface: bank, points: [[15.24713, 76.37941], [15.24704, 76.38267], [15.24569, 76.38547], [15.24120, 76.38687]]}
+  # The dam of the Tungabhadra, begun in 1945.
+  - {name: Tungabhadra dam, from: 1951, to: now, width: 14, height: 14, surface: concrete, points: [[15.27597, 76.31918], [15.27238, 76.32533], [15.26860, 76.33093], [15.26393, 76.33653], [15.26114, 76.34026]]}
+  # The fort of Anegundi, on the hill west of the town and around it.
+  - {name: Fort of Anegundi, on the hill, from: 1310, to: 1750, width: 5, height: 6, surface: quartzite, towers: 80, tower: [8, 8, 1.5], around: [15.35406, 76.48383], points: [[15.35676, 76.47877], [15.35406, 76.47908], [15.35244, 76.47973], [15.35154, 76.48122], [15.35047, 76.48253], [15.34948, 76.48337]]}
+  - {name: Fort of Anegundi, on the hill, from: 1750, to: now, width: 4, height: 3.4, surface: quartzite, points: [[15.35676, 76.47877], [15.35406, 76.47908], [15.35244, 76.47973], [15.35154, 76.48122], [15.35047, 76.48253], [15.34948, 76.48337]]}
+  - {name: Town wall of Anegundi, from: 1310, to: 1780, width: 5, height: 6, surface: quartzite, towers: 80, tower: [8, 8, 1.5], around: [15.35406, 76.49129], points: [[15.35721, 76.48551], [15.36013, 76.48775], [15.36054, 76.49223], [15.35811, 76.49642]]}
+  # The walls of the palace that the map knows. Whole until the sack, then the lower parts of great blocks that still stand.
+  - {name: Walls of the palace, from: 1400, to: 1565, width: 2.6, height: 7.5, surface: quartzite,
+     traced: [w657944843, w657944845, w657944846, w657944847, w657944848, w657944849, w657944851, w657844781, w657966345, w688715186, w688715188, w688715192, w688715194, w688715196, w929240201, w929272472, w929275053, w929275054, w929243049]}
+  - {name: Ruined walls of the palace, from: 1565, to: now, width: 2.4, height: 4.2, surface: quartzite,
+     traced: [w657944843, w657944845, w657944846, w657944847, w657944848, w657944849, w657944851, w657844781, w657966345, w688715186, w688715188, w688715192, w688715194, w688715196, w929240201, w929272472, w929275053, w929275054, w929243049]}
+  - {name: Wall of the Zenana enclosure, from: 1430, to: now, width: 2.4, height: 6.5, surface: quartzite, traced: [w99301907]}
+  - {name: Wall of the Krishna temple, from: 1515, to: now, width: 2, height: 5, surface: quartzite, traced: [w928936055]}
+  - {name: Wall of the Talarigattu gate, from: 1400, to: now, width: 4, height: 5, surface: quartzite, traced: [w657946501, w657946502]}
+
+# The stone channel on pillars that carried water into the tanks of the palace (evidence: standing in part).
+aqueducts:
+  - {name: Channel of the palace tanks, points: [[15.31503, 76.47119], [15.31500, 76.47105], [15.31501, 76.47077], [15.31502, 76.47045]], from: 1420, to: 1565, height: 2.2, span: 3, width: 1.2}
+bridges: []
+bridge_years: {}
+
+# The settlements of each age, from the first that takes a place. `levels` are the share of the lots that were built on, by
+# year; all are estimates, and so are the edges. In 1565 every quarter that burned or was left empties at once (fabric.py).
+towns:
+  # The palaces of the king and his household. Each had walls around it.
+  - {name: Royal enclosure, style: palace, lot: 620, levels: [[1340, 0], [1350, 0.15], [1420, 0.35], [1500, 0.5], [1565, 0.5], [1566, 0]],
+     area: [[15.31575, 76.46471], [15.31432, 76.46574], [15.31387, 76.46797], [15.31395, 76.47208], [15.31629, 76.47254], [15.31899, 76.47217], [15.31908, 76.46844], [15.31899, 76.46499]]}
+  - {name: Noblemen's quarter, style: palace, lot: 520, levels: [[1370, 0], [1380, 0.2], [1450, 0.55], [1565, 0.6], [1566, 0]],
+     area: [[15.31899, 76.46340], [15.32124, 76.46359], [15.32169, 76.46499], [15.32124, 76.46658], [15.31917, 76.46676]]}
+  # The royal city inside its wall, where archaeologists find the ground full of house footings and sherds.
+  - {name: Western royal city, style: city, levels: [[1336, 0], [1346, 0.12], [1380, 0.35], [1440, 0.6], [1520, 0.78], [1565, 0.78], [1566, 0]],
+     area: [[15.31971, 76.46229], [15.32160, 76.46313], [15.32367, 76.46518], [15.32430, 76.46760], [15.32493, 76.46993], [15.32367, 76.47189], [15.32196, 76.47031], [15.32178, 76.46658], [15.31899, 76.46312]]}
+  - {name: Southern royal city, style: city, levels: [[1336, 0], [1346, 0.1], [1380, 0.3], [1440, 0.55], [1520, 0.72], [1565, 0.72], [1566, 0]],
+     area: [[15.31890, 76.46266], [15.31647, 76.46312], [15.31468, 76.46424], [15.31301, 76.46639], [15.31256, 76.47077], [15.31166, 76.47636], [15.31269, 76.47972], [15.31629, 76.47851], [15.31863, 76.47506], [15.31863, 76.47292], [15.31395, 76.47263], [15.31364, 76.46751], [15.31539, 76.46471]]}
+  # The quarter of the king's Muslim soldiers and traders in the north-east, with mosques and tombs, from about 1430.
+  - {name: Muslim quarter, style: city, levels: [[1420, 0], [1432, 0.3], [1480, 0.55], [1565, 0.62], [1566, 0]],
+     area: [[15.32277, 76.47683], [15.31944, 76.47870], [15.31944, 76.48196], [15.32349, 76.48616], [15.32933, 76.48662], [15.33050, 76.48401], [15.32708, 76.48010]]}
+  - {name: Eastern royal city, style: city, levels: [[1336, 0], [1346, 0.08], [1380, 0.28], [1440, 0.5], [1520, 0.68], [1565, 0.68], [1566, 0]],
+     area: [[15.31872, 76.47320], [15.31647, 76.47870], [15.31323, 76.48037], [15.31467, 76.48364], [15.31737, 76.48541], [15.31971, 76.48802], [15.32303, 76.48830], [15.32528, 76.48569], [15.32663, 76.48010], [15.32349, 76.47450], [15.32196, 76.47320]]}
+  # Hampi, the holy town by the temple of Virupaksha. A few families of priests stayed when the city fell.
+  - {name: Hampi, north of the bazaar, style: village, levels: [[640, 0], [700, 0.08], [1100, 0.15], [1336, 0.25], [1400, 0.4], [1500, 0.7], [1565, 0.7], [1566, 0.12], [1650, 0.06], [1800, 0.1], [1900, 0.18], [1980, 0.2], [1995, 0]],
+     area: [[15.33531, 76.46019], [15.33635, 76.46042], [15.33662, 76.46257], [15.33635, 76.46518], [15.33545, 76.46704], [15.33410, 76.46686]]}
+  - {name: Hampi, west of the temple, style: city, levels: [[1000, 0], [1010, 0.08], [1336, 0.15], [1400, 0.3], [1500, 0.55], [1565, 0.55], [1566, 0]],
+     area: [[15.33203, 76.45539], [15.33608, 76.45567], [15.33635, 76.45828], [15.33338, 76.45828], [15.33203, 76.45846]]}
+  - {name: Hampi, south of the bazaar, style: city, levels: [[1380, 0], [1400, 0.2], [1500, 0.5], [1565, 0.55], [1566, 0]],
+     area: [[15.33455, 76.46135], [15.33347, 76.46667], [15.33248, 76.46592], [15.33329, 76.46238]]}
+  - {name: Krishnapura, style: city, levels: [[1380, 0], [1400, 0.06], [1510, 0.2], [1520, 0.6], [1565, 0.65], [1566, 0]],
+     area: [[15.32781, 76.45539], [15.33149, 76.45585], [15.33158, 76.45968], [15.32969, 76.46518], [15.32879, 76.46536], [15.32844, 76.46098], [15.32754, 76.46005]]}
+  - {name: Achyutapura, style: city, levels: [[1525, 0], [1536, 0.5], [1565, 0.55], [1566, 0]],
+     area: [[15.33338, 76.46909], [15.33590, 76.46882], [15.33689, 76.47068], [15.33482, 76.47199], [15.33320, 76.47115]]}
+  - {name: Vitthalapura, style: city, levels: [[1400, 0], [1420, 0.08], [1512, 0.15], [1525, 0.5], [1565, 0.55], [1566, 0]],
+     area: [[15.34057, 76.47283], [15.34345, 76.47404], [15.34327, 76.47721], [15.34246, 76.48103], [15.34057, 76.48616], [15.33823, 76.48691], [15.33832, 76.48402], [15.33994, 76.47963], [15.34075, 76.47637]]}
+  # Talarigattu, on the road to the river crossing, is a village today.
+  - {name: Talarigattu, style: village, levels: [[1380, 0], [1400, 0.15], [1520, 0.4], [1565, 0.4], [1566, 0.08], [1800, 0.15], [1980, 0.2], [1995, 0]],
+     area: [[15.33230, 76.48476], [15.33590, 76.48457], [15.33608, 76.48737], [15.33302, 76.48802]]}
+  # The suburb of Varadadevi Ammana Pattana around the Pattabhirama temple. Kamalapura grew in its western part.
+  - {name: Kamalapura, style: village, levels: [[1390, 0], [1400, 0.1], [1500, 0.25], [1535, 0.5], [1565, 0.5], [1566, 0.15], [1700, 0.2], [1800, 0.35], [1900, 0.5], [1980, 0.5], [1995, 0]],
+     area: [[15.30370, 76.47375], [15.30838, 76.47357], [15.30910, 76.47683], [15.30838, 76.48121], [15.30415, 76.48149], [15.30316, 76.47776]]}
+  - {name: Varadadevi Ammana Pattana, style: city, levels: [[1500, 0], [1520, 0.15], [1536, 0.5], [1565, 0.55], [1566, 0]],
+     area: [[15.30262, 76.48158], [15.31036, 76.48131], [15.31053, 76.48569], [15.30775, 76.49082], [15.30415, 76.48988], [15.30226, 76.48662]]}
+  - {name: Kadirampura, style: village, levels: [[1420, 0], [1440, 0.25], [1520, 0.4], [1565, 0.4], [1566, 0.08], [1800, 0.15], [1980, 0.25], [1995, 0]],
+     area: [[15.30892, 76.44485], [15.31432, 76.44504], [15.31558, 76.45100], [15.31108, 76.45240], [15.30802, 76.44979]]}
+  # Hospet, which Krishnadevaraya founded as Nagalapura and named after his mother or his wife, before 1520.
+  - {name: Hospet, style: town, levels: [[1505, 0], [1520, 0.45], [1565, 0.55], [1566, 0.25], [1650, 0.25], [1800, 0.4], [1900, 0.6], [1960, 0.65], [1985, 0.3], [2000, 0]],
+     area: [[15.26637, 76.37614], [15.27042, 76.37568], [15.27402, 76.37707], [15.27492, 76.38220], [15.27357, 76.38640], [15.26952, 76.38761], [15.26548, 76.38593], [15.26449, 76.38034]]}
+  - {name: Anantasayana, style: village, levels: [[1518, 0], [1526, 0.4], [1565, 0.45], [1566, 0.08], [1800, 0.12], [1980, 0.15], [1995, 0]],
+     area: [[15.27492, 76.40318], [15.28077, 76.40317], [15.28167, 76.41063], [15.27582, 76.41250]]}
+  - {name: Malpanagudi, style: village, levels: [[1400, 0], [1412, 0.25], [1520, 0.45], [1565, 0.45], [1566, 0.12], [1800, 0.18], [1980, 0.25], [1995, 0]],
+     area: [[15.28167, 76.42415], [15.28797, 76.42415], [15.28887, 76.43208], [15.28257, 76.43347]]}
+  # The street with houses and shops along the whole way between the new town and the palace, as Paes and Nunes describe it.
+  - {name: Road from Hospet, west, style: town, levels: [[1505, 0], [1525, 0.42], [1565, 0.45], [1566, 0]], area: [[15.27670, 76.39653], [15.27930, 76.40257], [15.27667, 76.40378], [15.27405, 76.39770], [15.27044, 76.38835], [15.27311, 76.38724]]}
+  - {name: Road from Hospet, middle, style: town, levels: [[1420, 0], [1440, 0.1], [1525, 0.42], [1565, 0.45], [1566, 0]], area: [[15.28392, 76.41804], [15.28582, 76.42366], [15.28310, 76.42464], [15.28122, 76.41907], [15.27898, 76.41303], [15.28166, 76.41196]]}
+  - {name: Road from Hospet, east, style: town, levels: [[1420, 0], [1440, 0.12], [1525, 0.42], [1565, 0.45], [1566, 0]], area: [[15.29242, 76.43692], [15.29859, 76.44058], [15.30533, 76.44477], [15.30892, 76.44691], [15.30748, 76.44950], [15.30388, 76.44735], [15.29713, 76.44315], [15.29071, 76.43935], [15.28520, 76.43411], [15.28714, 76.43191]]}
+  - {name: Road to Krishnapura, style: town, levels: [[1420, 0], [1440, 0.12], [1525, 0.42], [1565, 0.45], [1566, 0]], area: [[15.31913, 76.45028], [15.32381, 76.45319], [15.32644, 76.45501], [15.32831, 76.45589], [15.32712, 76.45861], [15.32504, 76.45763], [15.32227, 76.45571], [15.31796, 76.45303], [15.31516, 76.45215], [15.31599, 76.44930]]}
+  # Anegundi, the older fort town across the river.
+  - {name: Anegundi, style: town, levels: [[590, 0], [600, 0.06], [1100, 0.15], [1300, 0.4], [1327, 0.45], [1336, 0.4], [1520, 0.4], [1565, 0.4], [1590, 0.25], [1800, 0.3], [1980, 0.35], [1995, 0]],
+     area: [[15.34822, 76.48616], [15.35676, 76.48570], [15.35964, 76.48803], [15.36000, 76.49223], [15.35766, 76.49614], [15.35406, 76.49642], [15.35001, 76.49456], [15.34822, 76.49222]]}
+  # Scattered houses between the fields inside the outer walls.
+  - {name: Plain west of the royal city, style: village, levels: [[1340, 0], [1360, 0.04], [1450, 0.12], [1530, 0.2], [1565, 0.2], [1566, 0]],
+     area: [[15.31135, 76.45305], [15.32124, 76.45399], [15.32322, 76.46098], [15.31944, 76.46163], [15.31584, 76.46256], [15.31135, 76.46331], [15.30460, 76.46051], [15.30595, 76.45305]]}
+  - {name: Between the royal city and the lake, style: village, levels: [[1380, 0], [1400, 0.08], [1450, 0.16], [1530, 0.28], [1565, 0.28], [1566, 0]],
+     area: [[15.31180, 76.46378], [15.31180, 76.46797], [15.31054, 76.47357], [15.30298, 76.47310], [15.30280, 76.46517], [15.30550, 76.46144]]}
+  - {name: East of the royal city, style: village, levels: [[1400, 0], [1420, 0.06], [1530, 0.16], [1565, 0.16], [1566, 0]],
+     area: [[15.31179, 76.48289], [15.31764, 76.48849], [15.31737, 76.49222], [15.31269, 76.49427], [15.30775, 76.49221], [15.31089, 76.48662]]}
+
+# Villages of the country, each with the years in which it had houses and the radius of its core. They stand where villages
+# stand today, and which of them are as old as the city is a guess.
+villages:
+  - {name: Chikka Hampi, at: [15.33261, 76.45507], radius: 90, from: 1980}
+  - {name: Sanapur, at: [15.34955, 76.43592], radius: 110, from: 1450}
+  - {name: Village north of Anegundi, at: [15.39217, 76.48642], radius: 110, from: 1500}
+  - {name: Village north-west of Hospet, at: [15.27901, 76.37460], radius: 100, from: 1520}
+  - {name: Village by the northern bank, at: [15.33904, 76.34849], radius: 110, from: 1500}
+  - {name: Village at the lake of the north, at: [15.34620, 76.37022], radius: 110, from: 1450}
+  - {name: Village in the north-west, at: [15.33871, 76.32829], radius: 110, from: 1600}
+  - {name: Village west of the river, at: [15.30828, 76.33853], radius: 120, from: 1500}
+  - {name: Village on the western road, at: [15.30017, 76.32165], radius: 100, from: 1600}
+  - {name: Village by the lower river, at: [15.35033, 76.53103], radius: 110, from: 1450}
+  - {name: Village in the south-east, at: [15.21917, 76.52775], radius: 100, from: 1650}
+  - {name: Village on the southern road, at: [15.24070, 76.48796], radius: 110, from: 1600}
+  - {name: Village of the north-east, at: [15.39463, 76.52252], radius: 110, from: 1500}
+  - {name: Village by the eastern hills, at: [15.24231, 76.52534], radius: 90, from: 1700}
+  - {name: Village on the northern fields, at: [15.34942, 76.39144], radius: 90, from: 1600}
+  - {name: Village east of Malyavanta, at: [15.33055, 76.51498], radius: 90, from: 1450}
+  - {name: Village on the river terrace, at: [15.32614, 76.32919], radius: 90, from: 1600}
+  - {name: Kallahalli, at: [15.22035, 76.40648], radius: 90, from: 1550}
+  - {name: Village under the northern hills, at: [15.39044, 76.33898], radius: 90, from: 1600}
+  - {name: Village on the road north, at: [15.38153, 76.48315], radius: 90, from: 1500}
+  - {name: Village by the western fields, at: [15.35238, 76.39994], radius: 90, from: 1600}
+  - {name: Village by the canal, at: [15.30710, 76.50834], radius: 80, from: 1500}
+  - {name: Village in the bend of the river, at: [15.29200, 76.35307], radius: 80, from: 1500}
+  - {name: Old town in the north-east, at: [15.41783, 76.53849], radius: 160, from: 1400}
+  - {name: Village in the south, at: [15.20044, 76.42495], radius: 80, from: 1700}
+  - {name: Village on the canal of Hospet, at: [15.30666, 76.39236], radius: 80, from: 1500}
+
+# The families who lived in and behind the ruined rows of the Hampi bazaar, and the guest houses of Virupapura Gaddi across the river.
+# How many stood in each year is an estimate.
+bazaar: {from: [1950, 1995], cleared: 2011, last: 2012, count: 150}
+gaddi: {from: [1995, 2012], cleared: 2020, count: 70, area: [[15.33797, 76.45725], [15.33986, 76.45725], [15.33995, 76.46285], [15.33878, 76.46471], [15.33779, 76.46425]]}
+
+# Where the excavators cleared the houses, from the year of the main seasons there (an estimate). The footings of stone inside
+# lie open from then on.
+excavated:
+  - {from: 1984, area: [[15.31566, 76.46462], [15.31423, 76.46555], [15.31378, 76.46797], [15.31386, 76.47263], [15.31908, 76.47264], [15.31908, 76.46480]]}
+  - {from: 1986, area: [[15.31890, 76.46331], [15.32133, 76.46350], [15.32178, 76.46499], [15.32133, 76.46667], [15.31908, 76.46685]]}
+
+# Where the towns had reached by each year, for the years of today's houses. No satellite record of their growth could be
+# used for this city, so all are estimates.
+later:
+  - {year: 1930, circles: [{at: [15.26970, 76.38174], radius: 720}, {at: [15.30613, 76.47758], radius: 380}, {at: [15.35271, 76.49176], radius: 330}]}
+  - {year: 1960, circles: [{at: [15.26952, 76.38313], radius: 1150}, {at: [15.30595, 76.47758], radius: 480}, {at: [15.26591, 76.34212], radius: 900}]}
+  - {year: 1980, circles: [{at: [15.26952, 76.38686], radius: 1900}, {at: [15.30550, 76.47776], radius: 640}, {at: [15.28527, 76.42881], radius: 280}]}
+  - {year: 2000, circles: [{at: [15.27042, 76.39059], radius: 3000}, {at: [15.30370, 76.47823], radius: 1000}, {at: [15.28572, 76.43068], radius: 500}, {at: [15.31315, 76.45026], radius: 380}]}
+
+squares:
+  - {name: Court of the audience hall, from: 1400, to: 1565, paved: true, area: [[15.31670, 76.46872], [15.31728, 76.46872], [15.31728, 76.46984], [15.31670, 76.46984]]}
+
+# Fields. The valley under the Turuttu canal has been under water and crops since the canal was dug. The royal city's own ground was
+# ploughed after the city fell. Today's farmland is every flat open piece of the plain (land.py).
+fields:
+  - {name: The royal city after its fall, from: 1650, to: now, area: [[15.31270, 76.46145], [15.32304, 76.46191], [15.32529, 76.46984], [15.32843, 76.47916], [15.32978, 76.48662], [15.32169, 76.48849], [15.31269, 76.48382], [15.31135, 76.48009], [15.31090, 76.46797]]}
+  - {name: The irrigated valley, from: 1399, to: now, area: [[15.32664, 76.45399], [15.32763, 76.46005], [15.32763, 76.46518], [15.32942, 76.46891], [15.33023, 76.47450], [15.33302, 76.48056], [15.33374, 76.48383], [15.33266, 76.48364], [15.33140, 76.48056], [15.32915, 76.47637], [15.32762, 76.47124], [15.32601, 76.46844], [15.32475, 76.46518], [15.32349, 76.46098], [15.32349, 76.45399]]}
+  - {name: The valley between Matanga and the ridge, from: 1399, to: now, area: [[15.32852, 76.46564], [15.32978, 76.46872], [15.33095, 76.47264], [15.33230, 76.47637], [15.33446, 76.48103], [15.33608, 76.48383], [15.33383, 76.48439], [15.33302, 76.48103], [15.33023, 76.47450], [15.32915, 76.46891]]}
+  - {name: Fields west of Hampi, from: 1399, to: now, area: [[15.33158, 76.43534], [15.32844, 76.44466], [15.32754, 76.45492], [15.33203, 76.45539], [15.33563, 76.45399], [15.33563, 76.44560], [15.33518, 76.43627]]}
+  - {name: Fields below the lake, from: 1400, to: now, area: [[15.30370, 76.45212], [15.30595, 76.45305], [15.30460, 76.46051], [15.30550, 76.46144], [15.30280, 76.46517], [15.30191, 76.45585]]}
+  - {name: Fields under the Basavanna canal, from: 1521, to: now, area: [[15.27402, 76.38220], [15.27492, 76.39339], [15.28302, 76.40737], [15.29021, 76.42322], [15.29651, 76.42881], [15.30820, 76.41669], [15.30460, 76.39338], [15.29650, 76.37007], [15.28750, 76.36075], [15.27221, 76.35423]]}
+  - {name: Fields of Anegundi, from: 1300, to: now, area: [[15.36126, 76.48383], [15.36845, 76.47917], [15.37295, 76.48850], [15.36665, 76.49876], [15.35945, 76.50062], [15.35856, 76.49689], [15.36081, 76.49223]]}
+
+# Streets of the city. Paes, Nunes and Abdur Razzak describe them as long and broad. Their lines between the gates and the temples are estimates.
+streets:
+  - {name: Road from Hospet to the city, from: 1420, to: 1950, width: 14, surface: earth, points: [[15.27177, 76.38779], [15.27537, 76.39712], [15.27924, 76.40551], [15.28257, 76.41856], [15.28572, 76.42881], [15.28617, 76.43301], [15.29156, 76.43814], [15.29786, 76.44186], [15.30460, 76.44606], [15.30955, 76.44886], [15.31854, 76.45166], [15.32304, 76.45445], [15.32574, 76.45632], [15.32853, 76.45772], [15.33005, 76.45940]]}
+  - {name: Road from the coast, from: 1430, to: 1950, width: 10, surface: earth, points: [[15.24164, 76.36077], [15.24748, 76.36543], [15.25153, 76.37102], [15.25783, 76.37521], [15.26413, 76.38034]]}
+  - {name: Street of Hampi and the palace, from: 1360, to: 1800, width: 12, surface: earth, points: [[15.33410, 76.46098], [15.33203, 76.46024], [15.32969, 76.45968], [15.32709, 76.45968], [15.32439, 76.46051], [15.32160, 76.46266], [15.31944, 76.46424], [15.31908, 76.46564], [15.31926, 76.46751], [15.31899, 76.46853]]}
+  - {name: Street to the river gate, from: 1360, to: 1565, width: 14, surface: earth, points: [[15.32011, 76.47450], [15.32196, 76.47776], [15.32439, 76.48150], [15.32753, 76.48429], [15.33158, 76.48541], [15.33608, 76.48625], [15.33904, 76.48597]]}
+  - {name: Street of the southern city, from: 1380, to: 1565, width: 12, surface: earth, points: [[15.31629, 76.47245], [15.31431, 76.47450], [15.31386, 76.47776], [15.31281, 76.48037]]}
+  - {name: Street to the domed gate, from: 1400, to: 1565, width: 12, surface: earth, points: [[15.31281, 76.48037], [15.31161, 76.48382], [15.31017, 76.48793]]}
+  - {name: Street to the Pattabhirama temple, from: 1500, to: 1565, width: 12, surface: earth, points: [[15.31281, 76.48037], [15.31000, 76.48121], [15.30865, 76.48382], [15.30658, 76.48429]]}
+  - {name: Way to Malyavanta, from: 1450, to: 1565, width: 8, surface: earth, points: [[15.32439, 76.48150], [15.32456, 76.48476], [15.32456, 76.48718]]}
+  - {name: River path, from: 1400, to: now, width: 5, surface: earth, points: [[15.33428, 76.46686], [15.33554, 76.46760], [15.33590, 76.46919], [15.33680, 76.47077], [15.33806, 76.47161], [15.34012, 76.47245], [15.34147, 76.47357], [15.34210, 76.47469]]}
+  - {name: Way from the crossing to Anegundi, from: 1336, to: 1950, width: 8, surface: earth, points: [[15.34588, 76.48877], [15.34822, 76.48905], [15.35181, 76.48989], [15.35586, 76.48896], [15.35964, 76.48784]]}
+  - {name: Way to the crossing, from: 1336, to: 1950, width: 8, surface: earth, points: [[15.33904, 76.48597], [15.34147, 76.48663], [15.34273, 76.48803]]}
+
+# Names on the map.
+quarters:
+  - {name: Tungabhadra, at: [15.33842, 76.44933], kind: water, from: -1999, to: now}
+  - {name: Hemakuta, at: [15.33320, 76.45921], kind: hill, from: 700, to: now}
+  - {name: Matanga, at: [15.33131, 76.46825], kind: hill, from: 1100, to: now}
+  - {name: Malyavanta, at: [15.32438, 76.48802], kind: hill, from: 1100, to: now}
+  - {name: Anjanadri, at: [15.35496, 76.46891], kind: hill, from: 1500, to: now}
+  - {name: Hampi, at: [15.33590, 76.46238], kind: quarter, from: 1336, to: now}
+  - {name: Krishnapura, at: [15.32960, 76.46191], kind: quarter, from: 1515, to: 1565}
+  - {name: Achyutapura, at: [15.33608, 76.47003], kind: quarter, from: 1534, to: 1565}
+  - {name: Vitthalapura, at: [15.34201, 76.47917], kind: quarter, from: 1515, to: 1565}
+  - {name: Royal enclosure, at: [15.31611, 76.47012], kind: quarter, from: 1360, to: 1565}
+  - {name: Royal enclosure, at: [15.31611, 76.47012], kind: quarter, from: 1917, to: now}
+  - {name: Noblemen's quarter, at: [15.32034, 76.46508], kind: quarter, from: 1985, to: now}
+  - {name: Muslim quarter, at: [15.32349, 76.48196], kind: quarter, from: 1435, to: 1565}
+  - {name: Varadadevi Ammana Pattana, at: [15.30730, 76.48569], kind: quarter, from: 1536, to: 1565}
+  - {name: Nagalapura, at: [15.26970, 76.38174], kind: quarter, from: 1520, to: 1600}
+  - {name: Hospet, at: [15.26970, 76.38174], kind: quarter, from: 1600, to: 2014}
+  - {name: Hosapete, at: [15.26970, 76.38407], kind: quarter, from: 2014, to: now}
+  - {name: Kamalapura, at: [15.30613, 76.47758], kind: quarter, from: 1566, to: now}
+  - {name: Kadirampura, at: [15.31270, 76.44979], kind: quarter, from: 1440, to: now}
+  - {name: Malpanagudi, at: [15.28527, 76.42881], kind: quarter, from: 1412, to: now}
+  - {name: Anegundi, at: [15.35361, 76.49129], kind: quarter, from: 1000, to: now}
+  - {name: Virupapura Gaddi, at: [15.33896, 76.46098], kind: quarter, from: 1995, to: 2020}
+  - {name: Kamalapura Kere, at: [15.29827, 76.46363], kind: water, from: 1380, to: now}
+  - {name: The great tank, at: [15.24344, 76.37568], kind: water, from: 1521, to: 1600}
+  - {name: Tungabhadra Reservoir, at: [15.25152, 76.32814], kind: water, from: 1953, to: now}

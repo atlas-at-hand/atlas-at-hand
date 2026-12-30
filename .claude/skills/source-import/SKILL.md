@@ -827,3 +827,8 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 
 - The map service has the outlines but no dates. The web interface filters on one term of its list of dates at a time, 50 buildings to a page, and a wider term also returns the buildings of the narrower ones below it.
 - A date can be that of a front, of a core behind it or of a rebuilding. Many outlines are whole blocks or streets, which say nothing of one house.
+
+### openstreetmap-india-south-2026
+
+- Geofabrik cuts India into zones, and `southern-zone` holds Karnataka, Andhra Pradesh, Telangana, Tamil Nadu, Kerala and Puducherry. Around Hampi it has the outlines of most ruins, but only 2,223 of the 99,000 houses, so those come from Overture (`overture-vijayanagara-2026`, 91,303 from Google and 5,780 from Microsoft).
+- Farmland around Hampi is hardly mapped, so `derivations/vijayanagara/land.py` takes level ground without houses or rock as fields. The old course of the Tungabhadra under the reservoir is still there as a line (`w164754264`, `w30735013`), and the reservoir is a relation (`r1593736`).
