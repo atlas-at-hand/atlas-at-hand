@@ -2,7 +2,7 @@ id: first-servile-war
 name: First Servile War
 start: "-135"
 end: "-132"
-tier: C
+tier: B
 summary: The first of three great slave revolts against the Roman Republic, fought in Sicily. Around 135 BCE slaves of the estates near Enna rose under Eunus, a Syrian slave said to be a prophet and wonder-worker, who took the royal name Antiochus. A second band in the west of the island under Cleon of Cilicia joined him, and the rebels, said to number tens of thousands, took Enna and Tauromenium and defeated several Roman armies. In 132 BCE the consul Publius Rupilius starved out and took Tauromenium and then Enna; Eunus was captured and died in prison, and Rupilius issued laws for the government of the province.
 countries: [it]
 sides:
@@ -10,13 +10,123 @@ sides:
     name: Roman Republic
     polities: [roman-empire]
     ink: red
+    moves: Roman moves
+    success: Roman success
   - id: reb
     name: Slaves of Sicily under Eunus
     polities: []
     ink: orange
+    moves: Rebel moves
+    success: Rebel success
 notes:
-  - The dates of the outbreak are uncertain (between 140 and 135 BCE), and the figures for the rebels (70,000 or 200,000) come from late summaries of Diodorus Siculus and are thought too high.
+  - The dates of the outbreak are uncertain (between 140 and 135 BCE). The figures for the rebels, 200,000 in the late summaries of Diodorus and 70,000 in Orosius, are thought too high.
 sources:
   - title: First Servile War (Wikipedia)
     url: https://en.wikipedia.org/wiki/First_Servile_War
   - title: "Keith Bradley, Slavery and Rebellion in the Roman World, 140 B.C.–70 B.C. (Indiana University Press, 1989)"
+  - title: Diodorus Siculus, Library, books 34–35, fragments (Attalus)
+    url: https://www.attalus.org/translate/diodorus34.html
+  - title: Slave revolts in Diodorus, Strabo, Florus and Orosius (Ancient History Sourcebook)
+    url: https://sourcebooks.fordham.edu/ancient/3slaverevolttexts.asp
+steps:
+  - title: A king among the slaves of Enna
+    date: c. 135 BCE
+    when: "-135"
+    borders: "-135"
+    body:
+      - Sicily grew grain and cattle for the Roman market, and the owners of its estates bought slaves in crowds. Diodorus, a Sicilian who wrote about a century later, says that they were branded, chained and given little to eat or wear. Herdsmen were left to rob travellers for what they lacked. At Enna, slaves without clothes asked their owner Damophilus for some. He asked whether travellers crossed the country naked, and had them beaten.
+      - They asked Eunus what the gods wanted. He was a slave from Apamea in Syria who told fortunes in the name of a Syrian goddess and breathed fire from a hollow nut. About 400 of them took Enna by night and killed many of its people, even infants. Damophilus was killed in the theatre. His daughter, who had been kind to the slaves, was taken unharmed to relatives in Catana. Eunus was made king as Antiochus and called his followers Syrians. When the Cilician herdsman Cleon rose as well, the owners hoped that the two would fight each other. Cleon put himself under Eunus instead.
+    facts:
+      - [Eunus’s force, "about 400 at Enna, over 6,000 three days later"]
+      - [Cleon’s force, "5,000 men"]
+      - [First Roman defeat, "8,000 Sicilians under Lucius Hypsaeus, beaten by 20,000 rebels, Diodorus says"]
+    markers:
+      - kind: taken
+        side: reb
+        name: Enna
+        date: c. 135 BCE
+        text: Taken by night. The rebels killed most of their prisoners but kept the armourers, who had to make weapons in chains.
+        lonlat: [14.28, 37.567]
+        lp: t
+      - kind: event
+        side: reb
+        name: Agrigentum
+        date: about a month later
+        text: Cleon, who herded horses, overran the city’s lands with his band.
+        lonlat: [13.584, 37.311]
+        lp: b
+      - kind: event
+        name: Catana
+        date: c. 135 BCE
+        text: Damophilus’s daughter was brought here under escort. Strabo lists the city among those that suffered later in the revolt.
+        lonlat: [15.087, 37.502]
+        lp: b
+    arrows:
+      - side: reb
+        label: Cleon
+        phase: 1
+        via: [[13.62, 37.33], [13.85, 37.42], [14.08, 37.48], [14.24, 37.55]]
+  - title: Hunger at Tauromenium
+    date: 134–132 BCE
+    when: "-134"
+    borders: "-132"
+    body:
+      - Rebels took the camps of four Roman commanders. Word of it set off risings at Rome, in Attica and on Delos, each put down within a short time. In Sicily the rebels spared the farms and stores that they would need themselves. It was poor free people, Diodorus says, who went out and burned the estates, because they envied the rich.
+      - Rome sent a consul three years running. The third, Publius Rupilius, shut the rebels up in Tauromenium until they starved. It was said that they ate the dead. A Syrian named Sarapion let the Romans into the citadel, and the prisoners were whipped and thrown from a cliff. At Enna Cleon died of his wounds after a sortie, and that city too was betrayed, for it stood too high to storm.
+    facts:
+      - [Consuls sent, "Fulvius Flaccus in 134, Calpurnius Piso in 133, Rupilius in 132 BCE"]
+      - [Rebels at the height, "200,000 by Diodorus, 70,000 by Orosius, over 60,000 by Florus; all doubtful"]
+    markers:
+      - kind: siege
+        side: rom
+        name: Tauromenium
+        date: 132 BCE
+        text: Starved out by Rupilius and opened by a traitor. Cleon’s brother Comanus was caught as he tried to get away.
+        lonlat: [15.285, 37.852]
+        lp: r
+      - kind: siege
+        side: rom
+        name: Enna
+        date: 132 BCE
+        text: The seat of King Antiochus, as Eunus called himself, held for about three years.
+        lonlat: [14.28, 37.567]
+        lp: l
+      - kind: held
+        side: rom
+        name: Messana
+        date: 135–132 BCE
+        text: Orosius says that slaves here were treated kindly and kept quiet. He also has Piso kill 8,000 rebels at “Mamertium”, which some take for this city.
+        lonlat: [15.555, 38.19]
+        lp: l
+    arrows:
+      - side: rom
+        label: Rupilius
+        phase: 1
+        via: [[15.5, 38.12], [15.4, 38.0], [15.31, 37.88]]
+      - side: rom
+        phase: 2
+        via: [[15.23, 37.82], [15.05, 37.72], [14.7, 37.62], [14.35, 37.57]]
+    areas:
+      - style: contested
+        side: reb
+        label: Where the revolt is attested (approximate)
+        polygon: [[13.45, 37.33], [13.55, 37.6], [14.0, 37.78], [14.6, 37.88], [15.1, 37.98], [15.27, 37.9], [15.12, 37.6], [15.05, 37.42], [14.5, 37.3], [14.0, 37.15]]
+outcome:
+  title: An ovation for a war on slaves
+  body:
+    - Rome won. Eunus fled to the cliffs with about 600 guards, who killed one another when Rupilius came near. He was dragged from a cave with his cook, his barber, his bath attendant and his jester, and died in prison at Morgantina. Florus gives the victory to a commander named Perperna instead, who crucified the last rebels and asked only for the lesser parade, the ovation, so as not to stain a triumph with the name of slaves.
+    - We know the rebels only through people of the owners’ side. No word of theirs survives. Diodorus wrote that the slaves’ violence came from the cruelty they had suffered. The estates went on as before, and in 104 BCE the slaves of Sicily rose again.
+  facts:
+    - [Result, "Roman victory, by siege, hunger and betrayal"]
+    - [Land, "None; Sicily stayed a Roman province"]
+    - [Slaves killed, "more than 20,000 at Tauromenium and Enna and 8,000 at Mamertium, Orosius says"]
+    - [Executed in Italy, "450 crucified at Minturnae, by Orosius"]
+    - [Free people killed, "no count"]
+  markers:
+    - kind: event
+      side: rom
+      name: Morgantina
+      date: 132 BCE
+      text: Eunus died here in prison, eaten by lice, Diodorus says.
+      lonlat: [14.48, 37.43]
+      lp: b

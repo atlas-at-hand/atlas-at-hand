@@ -1,0 +1,209 @@
+id: ghaznavid-conquests-in-iran-and-khwarazm
+name: Ghaznavid conquests in Iran and Khwarazm
+start: "1002-11"
+end: "1029-05-26"
+tier: B
+summary: The campaigns by which Mahmud of Ghazni, between his raids into India, brought the Muslim lands around him under his rule. He took Sistan from the last Saffarid prince in 1002 and 1003, subdued part of the mountains of Ghor in 1011, avenged the murder of his brother-in-law in Khwarazm in 1017 and kept the country, and in 1029, already very ill, took the rich city of Rayy from the Buyids. In Rayy he had people executed as heretics and books burned. When he died in 1030 he ruled from Rayy and the Aral Sea to the Punjab. The Seljuks took most of the western half of it from his son within ten years.
+countries: [af, ir, uz, tm]
+sides:
+  - id: gha
+    name: Ghaznavids
+    polities: [ghaznavids]
+    ink: orange
+    moves: Ghaznavid moves
+    success: Ghaznavid success
+  - id: saf
+    name: Saffarids of Sistan
+    polities: [saffarids]
+    ink: red
+    moves: Saffarid moves
+    success: Saffarid success
+  - id: gho
+    name: Chiefs of Ghor
+    polities: []
+    ink: olive
+    moves: Moves of the Ghor chiefs
+    success: Success of the Ghor chiefs
+  - id: kwa
+    name: Army of Khwarazm
+    polities: [mamunids]
+    ink: teal
+    moves: Khwarazmian moves
+    success: Khwarazmian success
+  - id: buy
+    name: Buyids of Rayy
+    polities: [buyids]
+    ink: blue
+    moves: Buyid moves
+    success: Buyid success
+notes:
+  - Nearly all that is known comes from writers who served Mahmud or his sons, al-Utbi, Gardizi and Bayhaqi, or who used them. The words that Mahmud and the ruler of Rayy are said to have exchanged are told by Ibn al-Athir two centuries later.
+  - The forts of Taq and Uk in Sistan and Ahangaran in Ghor are placed approximately on the map. Only the east of Ghor came under Mahmud in 1011; other parts followed in 1015 and 1020, and the centre was never held firmly.
+sources:
+  - title: Maḥmud b. Sebüktegin (Encyclopaedia Iranica)
+    url: https://www.iranicaonline.org/articles/mahmud-b-sebuktegin/
+  - title: Ghaznavids (Encyclopaedia Iranica)
+    url: https://www.iranicaonline.org/articles/ghaznavids
+  - title: "Muhammad Nazim, The Life and Times of Sultan Mahmud of Ghazna (Cambridge, 1931)"
+    url: https://archive.org/details/dli.csl.5267
+  - title: "W. Barthold, Turkestan down to the Mongol Invasion, 2nd ed. (London, 1928)"
+    url: https://archive.org/details/Barthold1928Turkestan
+  - title: Khalaf ibn Ahmad (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Khalaf_ibn_Ahmad
+  - title: Muhammad ibn Suri (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Muhammad_ibn_Suri
+  - title: Ma’munids (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Ma%27munids
+  - title: Majd al-Dawla (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Majd_al-Dawla
+steps:
+  - title: Sistan and Ghor
+    date: 1002–1011
+    when: "1002-11"
+    borders: "1011"
+    countries: [af, ir]
+    commanders: [mahmud-of-ghazni]
+    body:
+      - Khalaf ibn Ahmad, the last Saffarid ruler of Sistan, was a patron of scholars. He had also lured his own son Tahir into a trap and had him killed. His officers offered the country to Mahmud, who came in November 1002 and besieged Khalaf in the fort of Taq. He had the moat filled in, and elephants broke down the gate. Khalaf gave himself up and was allowed to live at Juzjan with his wealth. Within a year Sistan rose against its new master. Mahmud returned with 10,000 men, took the fort of Uk in a night attack in October 1003, and thousands were killed.
+      - The people of Ghor, the mountains east of Herat, lived behind passes and towers. Few of them were Muslims yet, and their chief Ibn Suri took toll from travellers. In 1011 Mahmud marched in. At Ahangaran 10,000 men held a height against him until noon, when he pretended to run. They came down after him and were beaten on open ground. Ibn Suri was caught and took poison on the way to Ghazni. A century and a half later the princes of Ghor burned Ghazni down.
+    facts:
+      - [Fort of Taq taken, late 1002]
+      - [Fort of Uk taken, October 1003]
+      - [Battle of Ahangaran, "1011, against 10,000 men of Ghor"]
+    link: { href: "#/war/ghurid-ghaznavid-wars", text: Ghurid–Ghaznavid wars }
+    markers:
+      - kind: taken
+        side: gha
+        name: Taq
+        date: late 1002
+        text: Khalaf surrenders when he sees elephants trample his men. The site is approximate.
+        lonlat: [61.7, 30.75]
+        lp: l
+      - kind: taken
+        side: gha
+        name: Uk
+        date: October 1003
+        text: The rebels of Sistan are overrun at night. The site is approximate.
+        lonlat: [61.9, 31.6]
+        lp: l
+      - kind: battle
+        side: gha
+        name: Ahangaran
+        date: "1011"
+        text: Mahmud draws the men of Ghor out of their positions with a feigned flight. The site is approximate.
+        lonlat: [65.1, 34.4]
+    arrows:
+      - side: gha
+        label: Mahmud, 1002 and 1003
+        phase: 1
+        via: [[68.42, 33.5], [65.9, 32.0], [64.4, 31.6], [62.6, 31.2], [61.8, 30.85]]
+      - side: gha
+        label: Mahmud, 1011
+        phase: 2
+        via: [[68.4, 33.6], [67.3, 34.45], [66.2, 34.5], [65.2, 34.42]]
+    areas:
+      - style: gained
+        side: gha
+        label: Sistan, 1003
+        atoms: [IR-13, AF-FRA, AF-NIM~sistan]
+      - style: gained
+        side: gha
+        label: Ghor, partly subdued from 1011
+        atoms: [AF-GHO]
+  - title: Khwarazm
+    date: March – July 1017
+    when: "1017-07-03"
+    borders: "1017"
+    countries: [uz, tm, af]
+    commanders: [mahmud-of-ghazni]
+    body:
+      - The shah of Khwarazm, Ma’mun II, was married to Mahmud’s sister. When Mahmud demanded to be named as overlord in the Friday prayers, Ma’mun gave in, and his army felt insulted. Soldiers under Alptigin of Bukhara marched on the capital, Gurganj, and murdered him on 17 March 1017. A boy of 17 was put in his place, and Alptigin ruled by fear for four months.
+      - Mahmud first got his sister home. Then he shipped an army down the Amu Darya from Termez. His vanguard was surprised at morning prayer, but on 3 July he beat the Khwarazmians and entered Gurganj. The leaders of the plot were trampled by elephants and hanged by the dead shah’s tomb. A rising followed, and his generals put it down with massacres. Altuntash, once a slave of Mahmud’s father, became shah of Khwarazm. Among those who were taken to Ghazni was the scholar al-Biruni, who used his years there to learn about India and wrote a book on it that is still read.
+    facts:
+      - [Ma’mun II murdered, 17 March 1017]
+      - [Battle for Gurganj, 3 July 1017]
+      - [Khwarazmian army, "50,000, by the chroniclers"]
+    markers:
+      - kind: event
+        side: gha
+        name: Termez
+        date: spring 1017
+        text: The army embarks here to go down the Amu Darya.
+        lonlat: [67.2, 37.24]
+      - kind: battle
+        side: gha
+        name: Hazarasp
+        date: 3 July 1017
+        text: Mahmud defeats Alptigin on the way to the capital. The site is approximate.
+        lonlat: [61.07, 41.32]
+      - kind: taken
+        side: gha
+        name: Gurganj
+        date: July 1017
+        text: The capital of Khwarazm, today’s Konye-Urgench. Many of its scholars had already left or were now taken to Ghazni.
+        lonlat: [59.15, 42.33]
+        lp: l
+    arrows:
+      - side: gha
+        label: Mahmud
+        phase: 1
+        via: [[66.9, 36.8], [67.15, 37.2], [65.8, 37.7], [64.0, 38.8], [62.5, 40.0], [61.3, 41.15]]
+      - side: gha
+        phase: 2
+        via: [[61.0, 41.4], [60.2, 41.9], [59.3, 42.28]]
+    areas:
+      - style: gained
+        side: gha
+        label: Khwarazm, given to Altuntash
+        atoms: [UZ-XO, "UZ-QR!", UZ-QR~kyzylkum, TM-D]
+  - title: Rayy
+    date: May 1029
+    when: "1029-05-26"
+    borders: "1029-05-26"
+    countries: [ir]
+    commanders: [mahmud-of-ghazni]
+    body:
+      - In Rayy, beside today’s Tehran, a woman had ruled for thirty years. Sayyida was the mother of the Buyid prince Majd al-Dawla, who had read his books and left the government to her. When she died in 1028 his soldiers got out of hand, and he asked Mahmud for help. Mahmud was already very ill. He sent 8,000 horsemen ahead with orders to seize the man who had called them, and entered the city himself on 26 May 1029 without a fight. He took a million dinars and jewels worth half as much.
+      - Had he read the Shahnameh, Mahmud is said to have asked him, and did he play chess? Yes, said the prince. Had he ever seen one king walk up to another on the board? Then came the executions. Mahmud wrote to the caliph that he had cleansed Rayy of heretics. Ismailis and people taken for them were hanged or stoned, scholars of the Mu’tazila school were sent to Khorasan in chains, and fifty camel-loads of their books were burned. The books he liked went to Ghazni. His son Mas’ud stayed behind and took Isfahan the next winter.
+    facts:
+      - [Rayy entered, 26 May 1029]
+      - [Taken there, "1,000,000 dinars, and jewels worth 500,000"]
+      - [Books burned, "50 camel-loads"]
+    markers:
+      - kind: taken
+        side: gha
+        name: Rayy
+        date: 26 May 1029
+        text: The city opens its gates. Majd al-Dawla and his son are sent to India as prisoners.
+        lonlat: [51.43, 35.59]
+      - kind: event
+        side: gha
+        name: Jurjan
+        date: spring 1029
+        text: Mahmud waits here while his vanguard goes to Rayy.
+        lonlat: [55.17, 37.25]
+    arrows:
+      - side: gha
+        label: Mahmud
+        phase: 1
+        via: [[62.2, 34.4], [60.0, 35.7], [58.8, 36.2], [57.3, 37.3], [55.3, 37.27]]
+      - side: gha
+        phase: 2
+        via: [[55.0, 37.15], [54.4, 36.4], [53.4, 35.6], [52.4, 35.35], [51.5, 35.57]]
+    areas:
+      - style: gained
+        side: gha
+        label: Rayy and its country
+        atoms: [IR-07, IRN-5490]
+outcome:
+  title: The widest empire of its day, for ten years
+  body:
+    - "Mahmud won every one of these campaigns. The Saffarids of Sistan, the Ma’munids of Khwarazm and the Buyids of Rayy lost their countries to him, and the chiefs of eastern Ghor paid him tribute. In the Iranian lands as in India he took the treasure home, and the taxes his standing army needed bore down hard on the people. Clifford Edmund Bosworth calls him “an unyielding despot unconcerned about his subjects except as sources of revenue”."
+    - "It did not last. The Seljuks beat his son Mas’ud at Dandanaqan in 1040 and took Khorasan, Sistan, Khwarazm and Rayy within a few years. The descendants of Altuntash had by then broken away, and the princes of Ghor destroyed Ghazni in the middle of the 12th century."
+  facts:
+    - [Result, "Ghaznavid victories; most of the conquests lost to the Seljuks by 1042"]
+    - [Saffarids lost, "Sistan (1003)"]
+    - [Ghor, "Eastern part tributary from 1011"]
+    - [Ma’munids lost, "Khwarazm (1017)"]
+    - [Buyids lost, "Rayy (1029), and Hamadan and Isfahan to Mas’ud in the months after"]
+    - [Killed, "Unknown; al-Utbi writes of thousands in Sistan, and massacres followed the rising in Khwarazm"]

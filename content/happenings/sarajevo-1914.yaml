@@ -1,0 +1,620 @@
+id: sarajevo-1914
+name: The assassination at Sarajevo
+kind: event
+checked: true
+war: first-world-war
+step: 1
+summary: >-
+  On 28 June 1914 a student shoots the heir to the throne of Austria-Hungary and his wife in Sarajevo. The next day crowds plunder the shops
+  of the city’s Serbs. Five weeks later the great powers of Europe are at war.
+start: 1914-06-28T07:30
+end: 1914-08-04T23:30
+view: {center: [18.4270, 43.8576], size_km: [1.9, 1.2]}
+sides:
+  - {id: empire, name: Austria-Hungary, ink: gold}
+  - {id: plot, name: The conspirators, ink: red}
+  - {id: city, name: People of Sarajevo, ink: teal}
+  - {id: rioters, name: Rioters, ink: orange}
+  - {id: serbia, name: Serbia, ink: purple}
+  - {id: powers, name: The other great powers, ink: slate}
+
+places:
+  - {name: Sarajevo, at: [18.42650, 43.86180], text: "Capital of Bosnia, in a narrow valley between steep hills."}
+  - {name: Town Hall, at: [18.43338, 43.85915], text: "Seat of the city council, at the upper end of the Appel Quay."}
+  - {name: Schiller’s shop, at: [18.42899, 43.85798], text: "A delicatessen at the corner of the quay and Franz Joseph Street. It is a museum today."}
+  - {name: Konak, at: [18.43045, 43.85635], text: "The residence of the governor, on the south side of the river. Its place on this map is likely and not certain."}
+  - {name: Hotel Evropa, at: [18.42729, 43.85854], text: "The largest hotel in Sarajevo. It belongs to Gligorije Jeftanović, a Serb merchant."}
+  - {name: Austro-Hungarian Bank, at: [18.42430, 43.85695], text: "On the quay. Its place is estimated from what the witnesses say."}
+  - {name: Catholic cathedral, at: [18.42537, 43.85942], text: "The Sacred Heart Cathedral."}
+  - {name: Orthodox cathedral, at: [18.42520, 43.85822], text: "The cathedral of the city’s Serbs."}
+  - {name: Barracks, at: [18.39800, 43.85690], text: "The old camp west of the town. The archduke inspects troops before he drives in, and it was probably here."}
+
+units:
+  - id: lead-cars
+    side: empire
+    name: The first cars
+    type: baggage
+    track:
+      - {t: 1914-06-28T09:40, at: [18.40080, 43.85556], frontage_m: 3, depth_m: 14, facing: 85, note: "Local policemen have taken the seats in the first car by mistake, and the guards for the archduke stay behind. The mayor and the chief of police sit in the second car."}
+      - {t: 1914-06-28T10:00, at: [18.40080, 43.85556], frontage_m: 3, depth_m: 14, facing: 85}
+      - {t: 1914-06-28T10:06, at: [18.41311, 43.85626], frontage_m: 3, depth_m: 14}
+      - {t: 1914-06-28T10:08, at: [18.42161, 43.85663], frontage_m: 3, depth_m: 14}
+      - {t: 1914-06-28T10:09, at: [18.42508, 43.85680], frontage_m: 3, depth_m: 14}
+      - {t: 1914-06-28T10:10, at: [18.42660, 43.85721], frontage_m: 3, depth_m: 14}
+      - {t: 1914-06-28T10:11, at: [18.42814, 43.85768], frontage_m: 3, depth_m: 14, note: "The cars ahead stop when the bang is heard."}
+      - {t: 1914-06-28T10:14, at: [18.42814, 43.85768], frontage_m: 3, depth_m: 14}
+      - {t: 1914-06-28T10:17, at: [18.43290, 43.85872], frontage_m: 3, depth_m: 14, facing: 70}
+      - {t: 1914-06-28T10:46, at: [18.43290, 43.85872], frontage_m: 3, depth_m: 14, facing: 250, note: "Nobody tells the drivers that the way has changed."}
+      - {t: 1914-06-28T10:48, at: [18.42886, 43.85782], frontage_m: 3, depth_m: 14, note: "The mayor’s car turns right into Franz Joseph Street, as the programme says."}
+      - {t: 1914-06-28T10:49, at: [18.42859, 43.85833], frontage_m: 3, depth_m: 14}
+      - {t: 1914-06-28T11:00, at: [18.42859, 43.85833], frontage_m: 3, depth_m: 14, state: gone}
+  - id: car
+    side: empire
+    name: The archduke’s car
+    type: baggage
+    track:
+      - {t: 1914-06-28T09:40, at: [18.40040, 43.85553], frontage_m: 3, depth_m: 5, facing: 85, note: "An open car, with its top folded down. It belongs to Count Harrach."}
+      - {t: 1914-06-28T10:00, at: [18.40040, 43.85553], frontage_m: 3, depth_m: 5, facing: 85}
+      - {t: 1914-06-28T10:06, at: [18.41270, 43.85612], frontage_m: 3, depth_m: 5}
+      - {t: 1914-06-28T10:08, at: [18.42100, 43.85661], frontage_m: 3, depth_m: 5}
+      - {t: 1914-06-28T10:09, at: [18.42440, 43.85677], frontage_m: 3, depth_m: 5}
+      - {t: 1914-06-28T10:10, at: [18.42595, 43.85701], frontage_m: 3, depth_m: 5, note: "The driver sees something fly towards him and speeds up. The bomb hits the folded top and falls into the street."}
+      - {t: 1914-06-28T10:11, at: [18.42780, 43.85758], frontage_m: 3, depth_m: 5, note: "The archduke has the cars stop, to learn who is hurt."}
+      - {t: 1914-06-28T10:14, at: [18.42780, 43.85758], frontage_m: 3, depth_m: 5}
+      - {t: 1914-06-28T10:17, at: [18.43255, 43.85864], frontage_m: 3, depth_m: 5, facing: 70, note: "They drive fast at first and then slowly, because he wants the people to see him."}
+      - {t: 1914-06-28T10:46, at: [18.43255, 43.85864], frontage_m: 3, depth_m: 5, facing: 250, note: "They set out for the hospital, straight along the quay."}
+      - {t: 1914-06-28T10:48, at: [18.42900, 43.85784], frontage_m: 3, depth_m: 5}
+      - {t: 1914-06-28T10:49, at: [18.42882, 43.85791], frontage_m: 3, depth_m: 5, facing: 340, note: "Potiorek calls out that this is the wrong way. The driver brakes, and the car stands still."}
+      - {t: 1914-06-28T10:50, at: [18.42882, 43.85791], frontage_m: 3, depth_m: 5, facing: 340}
+      - {t: 1914-06-28T10:51, at: [18.42900, 43.85736], frontage_m: 3, depth_m: 5, note: "It backs out of the street and drives over the Latin Bridge."}
+      - {t: 1914-06-28T10:52, at: [18.42928, 43.85655], frontage_m: 3, depth_m: 5}
+      - {t: 1914-06-28T10:53, at: [18.43012, 43.85634], frontage_m: 3, depth_m: 5}
+      - {t: 1914-06-28T14:00, at: [18.43012, 43.85634], frontage_m: 3, depth_m: 5, state: gone}
+  - id: suite-cars
+    side: empire
+    name: The cars behind
+    type: baggage
+    track:
+      - {t: 1914-06-28T09:40, at: [18.40000, 43.85552], frontage_m: 3, depth_m: 20, facing: 85, note: "Officers of the archduke and of the governor."}
+      - {t: 1914-06-28T10:00, at: [18.40000, 43.85552], frontage_m: 3, depth_m: 20, facing: 85}
+      - {t: 1914-06-28T10:06, at: [18.41230, 43.85598], frontage_m: 3, depth_m: 20}
+      - {t: 1914-06-28T10:08, at: [18.42040, 43.85660], frontage_m: 3, depth_m: 20}
+      - {t: 1914-06-28T10:09, at: [18.42380, 43.85674], frontage_m: 3, depth_m: 20}
+      - {t: 1914-06-28T10:10, at: [18.42560, 43.85691], frontage_m: 3, depth_m: 20, state: disabled, note: "The bomb goes off under the next car and wrecks it. Colonel Merizzi, some others in the cars and people in the street are hurt."}
+      - {t: 1914-06-28T10:13, at: [18.42560, 43.85691], frontage_m: 3, depth_m: 20, state: moving, note: "The rest pass the wreck and catch up."}
+      - {t: 1914-06-28T10:17, at: [18.43210, 43.85854], frontage_m: 3, depth_m: 12, state: formed, facing: 70}
+      - {t: 1914-06-28T10:46, at: [18.43210, 43.85854], frontage_m: 3, depth_m: 12, facing: 250}
+      - {t: 1914-06-28T10:49, at: [18.42940, 43.85792], frontage_m: 3, depth_m: 12}
+      - {t: 1914-06-28T11:00, at: [18.42940, 43.85792], frontage_m: 3, depth_m: 12, state: gone}
+  - id: quay-crowd
+    side: city
+    name: People at the Ćumurija Bridge
+    type: crowd
+    track:
+      - {t: 1914-06-28T09:15, at: [18.42560, 43.85704], frontage_m: 60, depth_m: 4, facing: 160, note: "Flags hang from the houses, as the mayor has asked. No soldiers line the street. About 60 policemen are on duty in the whole city."}
+      - {t: 1914-06-28T10:10, at: [18.42560, 43.85704], frontage_m: 60, depth_m: 4, facing: 160, state: routed, note: "Between 16 and 20 people are wounded, most of them onlookers."}
+      - {t: 1914-06-28T10:20, at: [18.42600, 43.85714], frontage_m: 40, depth_m: 6, facing: 160, state: formed}
+      - {t: 1914-06-28T12:00, at: [18.42600, 43.85714], frontage_m: 40, depth_m: 6, facing: 160, state: gone}
+  - id: bridge-crowd
+    side: city
+    name: People at the Latin Bridge
+    type: crowd
+    track:
+      - {t: 1914-06-28T09:30, at: [18.42840, 43.85783], frontage_m: 40, depth_m: 4, facing: 160, note: "It is a Sunday with splendid summer weather."}
+      - {t: 1914-06-28T10:50, at: [18.42840, 43.85783], frontage_m: 40, depth_m: 4, facing: 60, state: moving, note: "They fall upon the man with the pistol. Officers draw their sabres."}
+      - {t: 1914-06-28T10:51, at: [18.42870, 43.85789], frontage_m: 14, depth_m: 6, state: formed}
+      - {t: 1914-06-28T12:30, at: [18.42870, 43.85789], frontage_m: 14, depth_m: 6, state: gone}
+  - id: hall-women
+    side: city
+    name: Muslim women of Sarajevo
+    type: crowd
+    track:
+      - {t: 1914-06-28T09:45, at: [18.43340, 43.85920], frontage_m: 8, depth_m: 6, indoors: true, note: "They wait on the first floor of the Town Hall to greet the duchess."}
+      - {t: 1914-06-28T11:15, at: [18.43340, 43.85920], frontage_m: 8, depth_m: 6, state: gone}
+  - id: cathedral-crowd
+    side: rioters
+    name: Rioters of the evening
+    type: crowd
+    strength: 200
+    track:
+      - {t: 1914-06-28T21:00, at: [18.42535, 43.85908], frontage_m: 24, depth_m: 12, facing: 180, note: "Croats and Muslims gather before the Catholic cathedral and the palace of Archbishop Stadler."}
+      - {t: 1914-06-28T21:48, at: [18.42535, 43.85908], frontage_m: 24, depth_m: 12, state: moving}
+      - {t: 1914-06-28T21:52, at: [18.42572, 43.85860], frontage_m: 8, depth_m: 30, state: moving}
+      - {t: 1914-06-28T21:56, at: [18.42580, 43.85817], frontage_m: 8, depth_m: 30, state: moving}
+      - {t: 1914-06-28T22:00, at: [18.42725, 43.85826], frontage_m: 50, depth_m: 8, facing: 0, state: engaged, note: "They break into the Hotel Evropa and wreck it."}
+      - {t: 1914-06-28T23:30, at: [18.42725, 43.85826], frontage_m: 50, depth_m: 8, state: routed}
+      - {t: 1914-06-28T23:40, at: [18.42583, 43.85808], frontage_m: 20, depth_m: 20, state: gone}
+  - id: riders
+    side: empire
+    name: Mounted soldiers
+    type: cavalry
+    strength: 10
+    track:
+      - {t: 1914-06-28T23:24, at: [18.42886, 43.85782], frontage_m: 6, depth_m: 12, state: moving, note: "Ten armed men on horses are enough to end it for this night."}
+      - {t: 1914-06-28T23:26, at: [18.42859, 43.85833], frontage_m: 6, depth_m: 12, state: moving}
+      - {t: 1914-06-28T23:30, at: [18.42760, 43.85828], frontage_m: 9, depth_m: 6, facing: 265}
+      - {t: 1914-06-29T01:00, at: [18.42760, 43.85828], frontage_m: 9, depth_m: 6, state: gone}
+  - id: mob-west
+    side: rioters
+    name: Crowd in Ferhadija
+    type: crowd
+    track:
+      - {t: 1914-06-29T08:00, at: [18.42459, 43.85881], frontage_m: 12, depth_m: 50, facing: 80, note: "They sing and carry flags draped in black, with portraits of the emperor and the dead archduke. Politicians make speeches."}
+      - {t: 1914-06-29T08:40, at: [18.42459, 43.85881], frontage_m: 12, depth_m: 50, state: engaged, note: "They break into a school of the Serbs, and then into shops. The speakers are gone."}
+      - {t: 1914-06-29T10:00, at: [18.42619, 43.85915], frontage_m: 12, depth_m: 60, state: engaged, note: "Goods lie in the street. From many windows people applaud."}
+      - {t: 1914-06-29T12:30, at: [18.42816, 43.85934], frontage_m: 12, depth_m: 60, state: engaged}
+      - {t: 1914-06-29T16:00, at: [18.42816, 43.85934], frontage_m: 12, depth_m: 60, state: routed}
+      - {t: 1914-06-29T18:00, at: [18.42700, 43.85925], frontage_m: 12, depth_m: 40, state: gone}
+  - id: mob-east
+    side: rioters
+    name: Crowd in Franz Joseph Street
+    type: crowd
+    track:
+      - {t: 1914-06-29T08:30, at: [18.42480, 43.85797], frontage_m: 9, depth_m: 40, facing: 80, note: "The large crowd breaks up into small groups that move fast."}
+      - {t: 1914-06-29T09:30, at: [18.42583, 43.85808], frontage_m: 9, depth_m: 40, state: engaged, note: "They break into a bank, the office of the newspaper Srpska riječ and the house of Prosvjeta, a society that helps Serb students."}
+      - {t: 1914-06-29T12:00, at: [18.42714, 43.85825], frontage_m: 9, depth_m: 40, state: engaged, note: "The governor reports that well-dressed women take part in the looting."}
+      - {t: 1914-06-29T15:30, at: [18.42859, 43.85833], frontage_m: 9, depth_m: 40, state: engaged}
+      - {t: 1914-06-29T18:00, at: [18.42859, 43.85833], frontage_m: 9, depth_m: 40, state: gone}
+  - id: cathedral-guard
+    side: empire
+    name: Guard of the Orthodox cathedral
+    type: infantry
+    track:
+      - {t: 1914-06-29T09:00, at: [18.42470, 43.85822], frontage_m: 24, depth_m: 4, facing: 270, note: "Soldiers and police keep the crowd away from the cathedral and the house of the Serbs’ bishop. By the official reports both stay whole."}
+      - {t: 1914-06-30T06:00, at: [18.42470, 43.85822], frontage_m: 24, depth_m: 4, facing: 270, state: gone}
+  - id: shopkeepers
+    side: city
+    name: Serb families of the plundered shops
+    type: crowd
+    track:
+      - {t: 1914-06-29T08:30, at: [18.42700, 43.85880], frontage_m: 30, depth_m: 10, indoors: true, note: "Rumours say that they hide bombs. One man shoots at the plunderers to defend his brothers’ spice shop, and a Croat dies of it."}
+      - {t: 1914-06-29T19:00, at: [18.42700, 43.85880], frontage_m: 30, depth_m: 10, state: formed, note: "They have lost stock, money and furniture. About fifty people from both days are treated in hospitals."}
+      - {t: 1914-06-30T20:00, at: [18.42700, 43.85880], frontage_m: 30, depth_m: 10, state: gone}
+    later: "Pero Prijavić and Nikola Nožičić, two Serbs who were beaten, died some days later. In the war that followed, about 5,500 Serbs of Bosnia were imprisoned, and between 700 and 2,200 of them died in prison. About 5,200 families were driven out."
+  - id: coffins
+    side: empire
+    name: Train with the two coffins
+    short: Coffins
+    type: baggage
+    track:
+      - {t: 1914-06-30T08:00, at: [18.39800, 43.86000], state: moving, note: "The coffins go to the station."}
+      - {t: 1914-06-30T11:00, at: [17.96000, 43.65200], state: moving}
+      - {t: 1914-06-30T14:00, at: [17.81000, 43.34400], state: moving}
+      - {t: 1914-06-30T16:30, at: [17.65000, 43.05200], state: moving, note: "In Metković a small steamer takes them down the Neretva to the sea."}
+      - {t: 1914-06-30T18:30, at: [17.43500, 43.01900], state: gone}
+      - {t: 1914-07-02T08:00, at: [13.76800, 45.65000], state: moving, note: "In Trieste a train takes over the coffins."}
+      - {t: 1914-07-02T11:00, at: [14.51000, 46.05800], state: moving}
+      - {t: 1914-07-02T16:00, at: [15.41700, 47.07200], state: moving}
+      - {t: 1914-07-02T22:00, at: [16.37500, 48.18600], state: moving, note: "They reach Vienna late in the evening."}
+      - {t: 1914-07-02T23:30, at: [16.36550, 48.20750], state: formed, note: "They stand in the chapel of the Hofburg, the emperor’s palace. The duchess’s coffin stands lower than her husband’s, as a sign of her lower rank."}
+      - {t: 1914-07-03T22:00, at: [16.36550, 48.20750], state: moving, note: "Soldiers line the way to the Western Station."}
+      - {t: 1914-07-03T23:00, at: [16.33700, 48.19700], state: moving}
+      - {t: 1914-07-04T02:00, at: [15.21100, 48.20900], state: formed, note: "In Pöchlarn they wait for the first light."}
+      - {t: 1914-07-04T04:00, at: [15.21100, 48.20900], state: moving, note: "At daybreak a ferry takes them over the Danube."}
+      - {t: 1914-07-04T06:00, at: [15.20300, 48.24300], state: formed, note: "They are laid in the vault of Artstetten, the archduke’s own castle. The duchess may not lie in the crypt of the emperors."}
+      - {t: 1914-07-04T14:00, at: [15.20300, 48.24300], state: gone}
+  - id: viribus
+    side: empire
+    name: Battleship Viribus Unitis
+    type: ship
+    track:
+      - {t: 1914-06-30T16:00, at: [17.39000, 43.02500], frontage_m: 28, depth_m: 152, facing: 290, note: "Six days earlier she brought the archduke down the same coast."}
+      - {t: 1914-06-30T20:00, at: [17.39000, 43.02500], frontage_m: 28, depth_m: 152, state: moving, note: "She sails for Trieste with the coffins. Other warships go with her."}
+      - {t: 1914-06-30T21:20, at: [17.10000, 43.07500], frontage_m: 28, depth_m: 152, state: moving}
+      - {t: 1914-06-30T22:40, at: [16.72000, 43.04000], frontage_m: 28, depth_m: 152, state: moving}
+      - {t: 1914-07-01T00:00, at: [16.20000, 43.12500], frontage_m: 28, depth_m: 152, state: moving}
+      - {t: 1914-07-01T01:30, at: [15.75000, 43.33000], frontage_m: 28, depth_m: 152, state: moving}
+      - {t: 1914-07-01T05:00, at: [14.95000, 43.75000], frontage_m: 28, depth_m: 152, state: moving}
+      - {t: 1914-07-01T09:00, at: [14.15000, 44.33000], frontage_m: 28, depth_m: 152, state: moving}
+      - {t: 1914-07-01T12:00, at: [13.72000, 44.74000], frontage_m: 28, depth_m: 152, state: moving}
+      - {t: 1914-07-01T14:30, at: [13.46000, 45.08000], frontage_m: 28, depth_m: 152, state: moving}
+      - {t: 1914-07-01T17:30, at: [13.41000, 45.48000], frontage_m: 28, depth_m: 152, state: moving}
+      - {t: 1914-07-01T20:00, at: [13.72000, 45.65500], frontage_m: 28, depth_m: 152, state: formed}
+      - {t: 1914-07-02T12:00, at: [13.72000, 45.65500], frontage_m: 28, depth_m: 152, state: gone}
+  - id: semlin-guns
+    side: empire
+    name: Guns at Semlin and on the river
+    type: artillery
+    track:
+      - {t: 1914-07-29T12:00, at: [20.41500, 44.83800], frontage_m: 900, depth_m: 200, facing: 135, note: "Semlin lies in Austria-Hungary, across the river Sava from Belgrade. It is Zemun today."}
+      - {t: 1914-07-29T17:00, at: [20.41500, 44.83800], frontage_m: 900, depth_m: 200, facing: 135, state: engaged, note: "They shell Belgrade. A shell falls in the garden of the British legation."}
+      - {t: 1914-07-30T18:00, at: [20.41500, 44.83800], frontage_m: 900, depth_m: 200, facing: 135, state: formed, note: "The firing stops towards the evening of the second day."}
+      - {t: 1914-07-31T16:00, at: [20.41500, 44.83800], frontage_m: 900, depth_m: 200, facing: 135, state: engaged, note: "They begin again, and four gunboats on the river join in."}
+      - {t: 1914-07-31T23:00, at: [20.41500, 44.83800], frontage_m: 900, depth_m: 200, facing: 135, state: gone}
+  - id: belgrade
+    side: serbia
+    name: People of Belgrade
+    type: crowd
+    track:
+      - {t: 1914-07-29T12:00, at: [20.46200, 44.81500], frontage_m: 300, depth_m: 300, note: "Their government has gone to Nish. Nobody has told them whether the army will defend the city."}
+      - {t: 1914-07-29T18:30, at: [20.46200, 44.81500], frontage_m: 300, depth_m: 300, state: routed, note: "Some have looked for shelter in the British legation. The vice-consul sends them away, because it lies in the line of fire."}
+      - {t: 1914-07-31T23:00, at: [20.46200, 44.81500], frontage_m: 300, depth_m: 300, state: gone}
+  - id: german-army
+    side: powers
+    name: German army on the way to Belgium
+    type: infantry
+    track:
+      - {t: 1914-08-04T06:00, at: [6.08000, 50.77000], state: moving, note: "It must pass through Belgium to reach France by the plan of its generals."}
+      - {t: 1914-08-04T10:00, at: [5.97000, 50.74000], state: formed, note: "Soldiers have crossed the border at Gemmenich."}
+      - {t: 1914-08-04T23:30, at: [5.85000, 50.70000], state: formed}
+
+people:
+  - id: archduke
+    name: Franz Ferdinand
+    role: Archduke of Austria and heir to the throne
+    side: empire
+    track:
+      - {t: 1914-06-28T09:40, with: car, note: "He wears full uniform with all his medals, and a hat with green feathers."}
+      - {t: 1914-06-28T10:18, at: [18.43325, 43.85905], indoors: true, note: "“I make you a visit, and you receive me with bombs”, he interrupts the mayor. Then he lets him go on."}
+      - {t: 1914-06-28T10:45, at: [18.43325, 43.85905], indoors: true}
+      - {t: 1914-06-28T10:46, with: car, note: "He insists on seeing the wounded officer in the hospital."}
+      - {t: 1914-06-28T10:54, at: [18.43035, 43.85635], indoors: true}
+    events:
+      - {t: 1914-06-28T10:50, kind: wounded, text: "The bullet hits his neck. “It is nothing”, he says again and again, more and more faintly."}
+      - {t: 1914-06-28T11:15, kind: killed, text: "He dies in the Konak, a few minutes after his wife."}
+      - {t: 1914-06-30T08:00, kind: leaves}
+  - id: sophie
+    name: Sophie, Duchess of Hohenberg
+    role: Wife of Franz Ferdinand
+    side: empire
+    track:
+      - {t: 1914-06-28T09:40, with: car, note: "She wears a white dress and a large hat. She sits on his right."}
+      - {t: 1914-06-28T10:18, at: [18.43345, 43.85922], indoors: true, note: "She greets the Muslim women upstairs."}
+      - {t: 1914-06-28T10:45, at: [18.43345, 43.85922], indoors: true}
+      - {t: 1914-06-28T10:46, with: car}
+      - {t: 1914-06-28T10:54, at: [18.43040, 43.85630], indoors: true}
+    events:
+      - {t: 1914-06-28T10:50, kind: wounded, text: "She sinks against her husband. Potiorek thinks that she has fainted from fright."}
+      - {t: 1914-06-28T11:08, kind: killed, text: "The doctors can only find that she is dead. She leaves three young children."}
+      - {t: 1914-06-30T08:00, kind: leaves}
+  - id: potiorek
+    name: Oskar Potiorek
+    role: Military governor of Bosnia and Herzegovina
+    side: empire
+    track:
+      - {t: 1914-06-28T09:40, with: car, note: "He sits facing the couple and points out the sights."}
+      - {t: 1914-06-28T10:18, at: [18.43322, 43.85910], indoors: true, note: "He proposes to drive to the hospital along the quay, where nobody expects them."}
+      - {t: 1914-06-28T10:45, at: [18.43322, 43.85910], indoors: true}
+      - {t: 1914-06-28T10:46, with: car}
+      - {t: 1914-06-28T10:54, at: [18.43030, 43.85630], indoors: true}
+      - {t: 1914-06-30T08:00, at: [18.43030, 43.85630], indoors: true}
+    events:
+      - {t: 1914-06-29T16:00, kind: action, text: "He puts Sarajevo and its surroundings under martial law."}
+      - {t: 1914-06-30T09:00, kind: leaves}
+  - id: harrach
+    name: Franz von Harrach
+    role: Count, owner of the car
+    side: empire
+    track:
+      - {t: 1914-06-28T09:40, with: car, note: "He sits in front, beside the driver Leopold Lojka."}
+      - {t: 1914-06-28T10:46, with: car, note: "He stands on the left running board, to shield the archduke from the river side."}
+    events:
+      - {t: 1914-06-28T10:52, kind: action, text: "He hears the archduke say: “Sopherl, Sopherl, do not die, stay alive for our children!”"}
+      - {t: 1914-06-28T14:00, kind: leaves}
+  - id: princip
+    name: Gavrilo Princip
+    role: Student, 19 years old
+    side: plot
+    track:
+      - {t: 1914-06-28T09:10, at: [18.42620, 43.85719], note: "A farmer’s son from Bosnia. He walks up and down with the son of a state attorney, so as not to stand out."}
+      - {t: 1914-06-28T09:50, at: [18.42887, 43.85778], note: "He stands on the Latin Bridge."}
+      - {t: 1914-06-28T10:10, at: [18.42887, 43.85778], note: "He hears the bang and runs towards it."}
+      - {t: 1914-06-28T10:12, at: [18.42750, 43.85752], note: "He sees Čabrinović led away. The cars rush past him, too fast for a shot."}
+      - {t: 1914-06-28T10:16, at: [18.42887, 43.85778], note: "He goes back to the bridge. There are too many people."}
+      - {t: 1914-06-28T10:28, at: [18.42887, 43.85778]}
+      - {t: 1914-06-28T10:29, at: [18.42888, 43.85789], note: "He crosses to the corner and stands before a shop. A man he knows speaks to him, and he takes him for a spy."}
+      - {t: 1914-06-28T10:52, at: [18.42888, 43.85789]}
+      - {t: 1914-06-28T10:58, at: [18.42760, 43.85756]}
+    events:
+      - {t: 1914-06-28T10:50, kind: action, text: "The car stops in front of him. He draws his pistol and fires twice."}
+      - {t: 1914-06-28T10:51, kind: captured, text: "People and officers fall upon him and beat him. At the police station he is beaten again."}
+      - {t: 1914-06-28T10:59, kind: leaves}
+    later: "The court found that he had been under 20, too young for a death sentence, and gave him 20 years. He died of tuberculosis in prison. He said that he was not sorry for the archduke, that he had not meant to hit the duchess, and that the second shot was for Potiorek."
+  - id: cabrinovic
+    name: Nedeljko Čabrinović
+    role: Typesetter, 19 years old
+    side: plot
+    track:
+      - {t: 1914-06-28T07:50, at: [18.42640, 43.85795], indoors: true, note: "He takes a bomb and cyanide, sitting behind the grille of the pastry shop."}
+      - {t: 1914-06-28T08:20, at: [18.42640, 43.85795], indoors: true, note: "He has his picture taken, “so that a memory remains”. He gives his grandmother twenty crowns and says goodbye to his sister."}
+      - {t: 1914-06-28T09:55, at: [18.42597, 43.85692], note: "He walks up and down on the river side, near the bridge."}
+      - {t: 1914-06-28T10:10, at: [18.42597, 43.85692]}
+      - {t: 1914-06-28T10:11, at: [18.42610, 43.85683], note: "He swallows the poison, which does not work, and jumps over the wall into the river. It is a few centimetres deep."}
+      - {t: 1914-06-28T10:14, at: [18.42640, 43.85708]}
+      - {t: 1914-06-28T10:20, at: [18.42583, 43.85790]}
+    events:
+      - {t: 1914-06-28T10:10, kind: action, text: "He knocks the cap of his bomb against a post and throws. He sees the archduke look at him “with a cold glance”."}
+      - {t: 1914-06-28T10:12, kind: captured, text: "Police pull him out of the river."}
+      - {t: 1914-06-28T10:21, kind: leaves}
+    later: "In court he said that he was sorry for the wounded, and that he would have blown himself up had he known what would follow. The three children of the dead couple sent him a letter of forgiveness. He got 20 years and died of tuberculosis in prison."
+  - id: grabez
+    name: Trifko Grabež
+    role: Son of a priest, 19 years old today
+    side: plot
+    track:
+      - {t: 1914-06-28T08:00, at: [18.42644, 43.85799], indoors: true, note: "Ilić gives him a bomb and a pistol, and tells him to stay in reserve.", told: ["um 8 Uhr früh, at eight in the morning (Trifko Grabež)", "08:00"]}
+      - {t: 1914-06-28T08:20, at: [18.42644, 43.85799], indoors: true}
+      - {t: 1914-06-28T09:20, at: [18.42887, 43.85783], note: "He looks for Princip on the Latin Bridge and does not find him. Detectives look him over."}
+      - {t: 1914-06-28T09:25, at: [18.42887, 43.85783]}
+      - {t: 1914-06-28T10:05, at: [18.43058, 43.85820], note: "He waits at the Emperor’s Bridge, in a dense crowd. The cars might turn here for the Konak."}
+      - {t: 1914-06-28T10:52, at: [18.43058, 43.85820], note: "The cars pass him twice, and he does nothing. He hides his weapons under the roof of a friend’s house."}
+      - {t: 1914-06-28T11:10, at: [18.43180, 43.85990]}
+      - {t: 1914-06-28T13:00, at: [18.57000, 43.81700], note: "He buys a summer suit and goes home to Pale."}
+      - {t: 1914-06-29T09:00, at: [18.57000, 43.81700]}
+    events:
+      - {t: 1914-06-29T10:00, kind: captured, text: "Gendarmes stop him the next day because he has no pass."}
+      - {t: 1914-06-29T11:00, kind: leaves}
+    later: "He told the court that he would never have taken part, had he known that it would lead to a European war. He got 20 years and died of tuberculosis in prison in 1916."
+  - id: ilic
+    name: Danilo Ilić
+    role: Found the men and gives out the weapons
+    side: plot
+    track:
+      - {t: 1914-06-28T07:45, at: [18.42636, 43.85799], indoors: true, note: "He was trained as a teacher. In the end he has had doubts about the plan."}
+      - {t: 1914-06-28T08:20, at: [18.42636, 43.85799], indoors: true}
+      - {t: 1914-06-28T09:50, at: [18.42480, 43.85687], note: "He walks along the quay and speaks to the others."}
+      - {t: 1914-06-28T10:20, at: [18.42480, 43.85687]}
+    events:
+      - {t: 1914-06-28T10:30, kind: leaves}
+    later: "He was arrested in the search that followed and told the police the names of the others. He was old enough for a death sentence, and was hanged on 3 February 1915 with Veljko Čubrilović and Miško Jovanović, who had helped to bring the weapons."
+  - id: mehmedbasic
+    name: Muhamed Mehmedbašić
+    role: Carpenter, a Muslim
+    side: plot
+    track:
+      - {t: 1914-06-28T09:45, at: [18.42430, 43.85685], note: "He stands near the bank with a bomb. He later says that a policeman stood behind him."}
+      - {t: 1914-06-28T10:25, at: [18.42430, 43.85685]}
+    events:
+      - {t: 1914-06-28T10:30, kind: leaves}
+    later: "He fled to Montenegro, the only one to get away. He was arrested there and escaped again."
+  - id: cubrilovic
+    name: Vaso Čubrilović
+    role: Student, 17 years old
+    side: plot
+    track:
+      - {t: 1914-06-28T09:45, at: [18.42520, 43.85676], note: "He has a pistol and a bomb, and uses neither."}
+      - {t: 1914-06-28T10:25, at: [18.42520, 43.85676]}
+    events:
+      - {t: 1914-06-28T10:30, kind: leaves}
+    later: "He was arrested, tried with the others and sent to prison."
+  - id: popovic
+    name: Cvjetko Popović
+    role: Student, 18 years old
+    side: plot
+    track:
+      - {t: 1914-06-28T09:45, at: [18.42640, 43.85728], note: "He stands opposite the Ćumurija Bridge. When he sees the archduke he loses heart."}
+      - {t: 1914-06-28T10:12, at: [18.42640, 43.85728]}
+      - {t: 1914-06-28T10:20, at: [18.42590, 43.85780], note: "He hides his bomb behind a box in the cellar of Prosvjeta’s house."}
+    events:
+      - {t: 1914-06-28T10:30, kind: leaves}
+    later: "In court he said that he had not foreseen such dreadful consequences. He was sent to prison."
+  - id: jones
+    name: J. Francis Jones
+    role: British consul
+    side: powers
+    track:
+      - {t: 1914-06-29T10:00, at: [18.42640, 43.85900], note: "He sees goods being destroyed in the street."}
+      - {t: 1914-06-29T12:00, at: [18.42640, 43.85900]}
+      - {t: 1914-06-29T16:45, at: [18.42640, 43.85900]}
+      - {t: 1914-06-29T17:00, at: [18.41995, 43.85672], note: "“Violent anti-Servian demonstration”, he telegraphs. He has not heard of attacks on people.", told: ["5 P.M. (J. Francis Jones, the hour of his telegram)", "17:00"]}
+    events:
+      - {t: 1914-06-29T18:00, kind: leaves}
+  - id: sunaric
+    name: Jozo Sunarić, Šerif Arnautović and Danilo Dimović
+    role: A Croat, a Muslim and a Serb politician
+    side: city
+    track:
+      - {t: 1914-06-29T13:40, at: [18.42902, 43.85733]}
+      - {t: 1914-06-29T13:44, at: [18.42928, 43.85655]}
+      - {t: 1914-06-29T13:48, at: [18.43022, 43.85628], indoors: true, note: "They ask the governor together to protect the Serbs of the city."}
+      - {t: 1914-06-29T15:00, at: [18.43022, 43.85628], indoors: true}
+    events:
+      - {t: 1914-06-29T15:10, kind: leaves}
+  - id: hoyos
+    name: Count Hoyos
+    role: Official of the Foreign Ministry in Vienna
+    side: empire
+    track:
+      - {t: 1914-07-04T21:00, at: [16.36500, 48.20900], note: "He takes the night train to Berlin with a letter from his emperor."}
+      - {t: 1914-07-05T09:30, at: [13.38000, 52.51600], note: "He gives the letter to the Austrian ambassador, who takes it to Potsdam.", told: ["about 9:30 a.m. (Sidney Fay, historian)", "09:30"]}
+      - {t: 1914-07-06T18:00, at: [13.38000, 52.51600]}
+    events:
+      - {t: 1914-07-06T19:00, kind: leaves}
+  - id: william
+    name: William II
+    role: German emperor
+    side: powers
+    track:
+      - {t: 1914-07-05T12:00, at: [13.01600, 52.40100], indoors: true, note: "He reads the letter after lunch. The archduke was his friend."}
+      - {t: 1914-07-06T09:00, at: [13.01600, 52.40100], indoors: true, note: "He leaves for his cruise in the north."}
+    events:
+      - {t: 1914-07-06T09:30, kind: leaves}
+  - id: giesl
+    name: Baron Giesl
+    role: Envoy of Austria-Hungary in Belgrade
+    side: empire
+    track:
+      - {t: 1914-07-23T18:00, at: [20.46300, 44.81000], indoors: true, note: "He gives the note to the ministers and says that he will leave if the answer is not satisfactory by six on Saturday.", told: ["Finally at 6 o’clock (Sidney Fay, historian)", "18:00"]}
+      - {t: 1914-07-25T18:10, at: [20.46300, 44.81000], indoors: true}
+      - {t: 1914-07-25T18:30, at: [20.45600, 44.80800], note: "He and all his staff catch the half past six train.", told: ["the 6:30 P. M. train from Belgrade (Sidney Fay, historian)", "18:30"]}
+      - {t: 1914-07-25T18:40, at: [20.41200, 44.84300], note: "In Semlin, over the border, a telephone line has been kept free for him."}
+      - {t: 1914-07-25T19:30, at: [20.41200, 44.84300]}
+    events:
+      - {t: 1914-07-25T20:00, kind: leaves}
+  - id: pasic
+    name: Nikola Pašić
+    role: Prime minister of Serbia
+    side: serbia
+    track:
+      - {t: 1914-07-24T10:00, at: [20.46200, 44.80900], indoors: true, note: "He was away when the note came, and hurries back."}
+      - {t: 1914-07-25T17:55, at: [20.46200, 44.80900], note: "He brings the answer to the Austrian legation himself.", told: ["A few minutes before six (Sidney Fay, historian)", "17:50", "17:59"]}
+      - {t: 1914-07-25T21:40, at: [20.46200, 44.80900]}
+      - {t: 1914-07-25T22:00, at: [20.45600, 44.80800], note: "The government leaves for Nish, away from the border."}
+      - {t: 1914-07-26T08:00, at: [21.90000, 43.31800], indoors: true}
+      - {t: 1914-07-28T12:30, at: [21.90000, 43.31800], indoors: true, note: "The telegram with the declaration of war arrives. He suspects a trap to make Serbia attack first.", told: ["12:30 P.M. (Sidney Fay, historian)", "12:30"]}
+      - {t: 1914-08-04T23:30, at: [21.90000, 43.31800], indoors: true}
+  - id: pourtales
+    name: Count Pourtalès
+    role: German ambassador in Russia
+    side: powers
+    track:
+      - {t: 1914-08-01T18:00, at: [30.30900, 59.93300], indoors: true, note: "He receives the order to declare war.", told: ["about 6:00 P.M. (Sidney Fay, historian)", "18:00"]}
+      - {t: 1914-08-01T19:00, at: [30.31800, 59.93900], indoors: true, note: "He asks the foreign minister Sazonov three times for another answer, hands him the declaration of war, goes to the window and weeps."}
+    events:
+      - {t: 1914-08-01T21:00, kind: leaves}
+  - id: goschen
+    name: Edward Goschen
+    role: British ambassador in Germany
+    side: powers
+    track:
+      - {t: 1914-08-04T19:00, at: [13.38200, 52.51500], indoors: true, note: "He asks for a promise to respect Belgium. The chancellor answers that Britain goes to war “just for a scrap of paper”.", told: ["about 7 P.M. (Sidney Fay, historian)", "19:00"]}
+      - {t: 1914-08-04T23:30, at: [13.38200, 52.51500], indoors: true}
+
+moments:
+  - t: 1914-06-28T08:00
+    title: Bombs in a pastry shop
+    view: {center: [18.4268, 43.8577], size_km: [1.5, 1.0]}
+    body:
+      - "Sunday 28 June 1914 is a clear summer day in Sarajevo, the capital of Bosnia. Austria-Hungary has ruled Bosnia since 1878 and made it part of the empire in 1908. Among its people are Muslims, Serbs and Croats. Many Serbs would rather belong to Serbia next door."
+      - "In a pastry shop Danilo Ilić hands bombs and a pistol to two young men. Altogether six wait with weapons that day, most of them students. The heir to the throne is coming to visit."
+    facts: [["The weapons", "from Belgrade"], ["The youths", "all subjects of Austria-Hungary"]]
+    doubt: "Where the shop stood is not in the works read here, so its place is a guess. The weapons came through Major Tankosić and the railway clerk Ciganović in Belgrade. Historians still argue over how much Serbia’s government knew. A vague warning from its envoy in Vienna never led to anything."
+  - t: 1914-06-28T09:50
+    title: Six cars on St Vitus’s Day
+    view: {center: [18.4130, 43.8566], size_km: [3.2, 2.0]}
+    body:
+      - "Archduke Franz Ferdinand has watched army exercises near the city. He inspects troops and gets into an open car with his wife Sophie. Six cars are to drive along the river to the Town Hall."
+      - "The date is delicate. On this day, St Vitus’s Day, the Serbs remember the battle of Kosovo in 1389, which they lost to the Ottomans. A general has proposed to line the streets with soldiers. The governor’s side answered that this would offend loyal citizens."
+    facts: [["Policemen on duty", "about 60"]]
+    doubt: "Which barracks he inspected is not named in the works read here. The camp west of the town is likely."
+  - t: 1914-06-28T10:09
+    title: The first bomb
+    view: {center: [18.4262, 43.8571], size_km: [0.55, 0.38]}
+    body:
+      - "The cars pass two of the armed men, and neither moves. Near the Ćumurija Bridge Nedeljko Čabrinović, a typesetter, knocks the cap off his bomb and throws. It bounces off the folded top of the car and explodes under the next one."
+      - "Between 16 and 20 people are hurt, among them the governor’s adjutant Merizzi. Čabrinović swallows poison that does not work and jumps into the river, which is almost dry. “The fellow is insane”, says the archduke. “Let us proceed with our program.”"
+    facts: [["Wounded", "16 to 20"]]
+    doubt: "Count Harrach heard a shot first. Governor Potiorek heard a small bang, and Čabrinović says that it was the cap. The official report said that the archduke warded the bomb off with his arm. Others say that it hit the car."
+  - t: 1914-06-28T10:20
+    title: Welcome at the Town Hall
+    view: {center: [18.4326, 43.8589], size_km: [0.5, 0.35]}
+    body:
+      - "Mayor Fehim Čurčić has written a speech about how happy the city is, and begins to read it. “Enough of that”, the archduke interrupts. “I make you a visit, and you receive me with bombs.” Sophie whispers something to him, and the mayor may finish."
+      - "Upstairs Sophie meets Muslim women of the city. Downstairs the men discuss what to do. The archduke wants to see the wounded officer in the hospital."
+  - t: 1914-06-28T10:45
+    title: Nobody tells the drivers
+    view: {center: [18.4310, 43.8584], size_km: [0.75, 0.5]}
+    body:
+      - "The programme leads through the narrow Franz Joseph Street. Governor Potiorek decides that they will stay on the quay, where nobody expects them. That is also meant to punish the crowd, which will wait for them in vain."
+      - "The drivers do not hear of it. Merizzi, who might have told them, is in the hospital. Gavrilo Princip, a student of 19, has meanwhile crossed from the bridge to the corner of that very street."
+    facts: [["Departure", "about 10:45"]]
+  - t: 1914-06-28T10:48
+    title: The wrong turn
+    view: {center: [18.4289, 43.8578], size_km: [0.32, 0.22]}
+    body:
+      - "The mayor’s car turns right, and the archduke’s driver Leopold Lojka follows. “That’s the wrong way!” calls Potiorek. Lojka brakes. The car stands still a few steps from Princip."
+      - "Princip draws his pistol and fires twice. One bullet hits the archduke in the neck, the other hits Sophie in the body. For a moment both sit upright, and Potiorek believes that the shots have missed."
+    doubt: "Princip and most accounts speak of two shots. Potiorek heard two, perhaps three or four. No source of the time says that Princip was eating a sandwich. That tale probably comes from a novel of 2001."
+  - t: 1914-06-28T10:51
+    title: Over the bridge to the Konak
+    view: {center: [18.4296, 43.8571], size_km: [0.5, 0.36]}
+    body:
+      - "The car backs out and crosses the Latin Bridge to the Konak, the governor’s residence. Count Harrach, on the running board, hears the archduke beg Sophie to stay alive for their children."
+      - "Doctors run beside the car, but they cannot help. By half past eleven both are dead. They leave three young children. On the quay Princip is beaten and led away."
+    doubt: "One account says that Sophie was dead when they arrived. Potiorek says that the doctors found her dead after a quarter of an hour, and the archduke a few minutes later. The minutes on the map are estimates."
+  - t: 1914-06-28T21:45
+    title: The Hotel Evropa
+    view: {center: [18.4264, 43.8586], size_km: [0.6, 0.42]}
+    body:
+      - "In the evening Croats and Muslims gather at the Catholic cathedral. Princip is a Serb, and they want the city’s Serbs to pay. About ten o’clock some 200 people wreck the Hotel Evropa, which belongs to the Serb merchant Gligorije Jeftanović."
+      - "Later ten soldiers on horses clear the street. That night posters go up. They call on the people to cleanse the city of “subversive elements”."
+    facts: [["At the hotel", "about 200 people"]]
+  - t: 1914-06-29T08:00
+    title: Goods in the gutter
+    view: {center: [18.4264, 43.8587], size_km: [0.8, 0.55]}
+    body:
+      - "On Monday morning larger crowds march with black-draped flags and portraits of the dead man. After some speeches small groups break into shops, homes, a school and a bank of the Serbs. Goods lie all over the pavements, and people clap at the windows."
+      - "A witness sees the police arrive only when a shop is already empty. The families who lose everything had no part in the plot."
+    facts: [["Damage", "1.5 to 10 million crowns"], ["Treated in hospital", "about 50"]]
+    doubt: "Which shop was plundered at which hour is not known, and the ways of the crowds on the map are estimates. A Russian report spoke of more than 1,000 houses and shops. Some accounts say that two Serbs were killed at once. According to others they died of their injuries days later."
+  - t: 1914-06-29T13:40
+    title: Three men go to the governor
+    view: {center: [18.4278, 43.8576], size_km: [1.0, 0.7]}
+    body:
+      - "Jozo Sunarić, Šerif Arnautović and Danilo Dimović, one from each of the three large faiths, go to Potiorek together. They demand that he protect the Serbs. Alojzije Mišić, the Catholic bishop of Mostar, condemns the riots too."
+      - "Only now does Potiorek proclaim martial law. The British consul writes that a few hours earlier it would have spared “many innocent people” their suffering."
+    doubt: "Potiorek is blamed for the riots, and some historians say that he urged them on. The day and hour of the three men’s visit are an estimate. The British ambassador puts martial law in the afternoon, others in the evening."
+  - t: 1914-06-30T08:00
+    title: Two coffins go home
+    view: {center: [16.1, 45.9], height: 1100000}
+    body:
+      - "On Tuesday a train takes the coffins to the coast. The battleship Viribus Unitis carries them to Trieste, and another train to Vienna. Along the way, and most of all in Trieste, they are received with solemn honours."
+      - "Meanwhile the police search Bosnia. Ilić, questioned like many others, gives away the names of the plotters."
+  - t: 1914-07-03T16:00
+    title: A quarter of an hour
+    view: {center: [15.8, 48.22], height: 160000}
+    body:
+      - "The service in Vienna lasts fifteen minutes, to spare the old emperor. No foreign rulers have been asked to come. The three children do not take part in the public ceremonies."
+      - "At night the coffins leave for Artstetten on the Danube. Sophie may not lie in the crypt of the emperors, because of her rank. So both are buried at the archduke’s own castle."
+  - t: 1914-07-05T09:30
+    title: A letter to Berlin
+    view: {center: [14.8, 51.0], height: 900000}
+    body:
+      - "Vienna wants to settle accounts with Serbia, and fears that Russia will help the Serbs. So Count Hoyos brings a letter to Germany, the ally. The German emperor reads it in Potsdam on Sunday 5 July."
+      - "The answer is that he will “stand true by Austria’s side”. Historians call it the blank cheque, because it sets Vienna no limit. The emperor then goes on his summer cruise."
+    doubt: "Historians have argued for a hundred years about who bears how much of the blame. Sidney Fay, whose book is used here, wrote in 1928 and divided it among all the powers. Others lay more of it on Vienna and Berlin, or on Belgrade and St Petersburg."
+  - t: 1914-07-23T18:00
+    title: Forty-eight hours
+    view: {center: [20.45, 44.82], height: 62000}
+    body:
+      - "For almost three weeks little seems to happen. Then Austria-Hungary’s envoy in Belgrade hands over a note with demands, and gives Serbia until six o’clock on Saturday. Officials of the empire are to join the search for the plotters on Serbian soil."
+      - "The prime minister is away. The ministers who are there say that the time is too short. The envoy replies that there are railways, telegraphs and telephones."
+    doubt: "The atlas draws the border too far north here. It ran along the rivers Sava and Danube, so that Semlin, on the other bank, lay in Austria-Hungary."
+  - t: 1914-07-25T17:50
+    title: The half past six train
+    body:
+      - "Prime minister Nikola Pašić brings the answer himself, a few minutes before six. It accepts much, but not everything. Envoy Giesl glances at it, sends word that relations are broken off, and is on the train at half past six."
+      - "Both sides call up their soldiers. The Serbian government leaves the capital, which lies within range of the enemy’s guns, and goes to Nish."
+    facts: [["From answer to departure", "about half an hour"]]
+  - t: 1914-07-28T11:10
+    title: War by telegram
+    view: {center: [19.4, 45.9], height: 900000}
+    body:
+      - "One month after the shots Austria-Hungary declares war on Serbia, in an ordinary uncoded telegram. It leaves Vienna at 11:10 and reaches Nish at half past twelve. Pašić is not sure that it is real."
+  - t: 1914-07-29T17:00
+    title: Shells on Belgrade
+    view: {center: [20.45, 44.82], height: 62000}
+    body:
+      - "Shots and then shells fall on Belgrade from across the river. The railway bridge has been blown up. People look for shelter in the foreign legations."
+      - "The next day the city is shelled again, one quarter after another. An official in London notes that it looks like “an unnecessary piece of vandalism”. In St Petersburg the news hardens the mood, and Russia calls up its army."
+    doubt: "How many people died in these days is not in the works read here. The hour of the first shells is an estimate. The British envoy reported shots at 7:40 in the evening."
+  - t: 1914-08-01T18:00
+    title: The chain
+    view: {center: [18.0, 53.6], height: 3200000}
+    body:
+      - "Each power has promised help to another, and each fears to be late. Russia stands by Serbia, Germany by Austria-Hungary, France by Russia. On 1 August Germany calls up its army and declares war on Russia. The ambassador who has to deliver the note weeps."
+      - "On 3 August Germany declares war on France."
+    facts: [["28 July", "Austria-Hungary on Serbia"], ["1 August", "Germany on Russia"], ["3 August", "Germany on France"]]
+  - t: 1914-08-04T19:00
+    title: Belgium, and Britain
+    view: {center: [9.5, 51.5], height: 1500000}
+    body:
+      - "To reach France quickly, German troops march into Belgium, which had stayed out of the quarrel. Britain asks Germany to respect Belgium and wants an answer by midnight. No such promise comes, and Britain goes to war too."
+      - "Thirty-seven days have passed since the wrong turn in Sarajevo. Now Britain, France, Russia, Belgium and Serbia stand against Germany and Austria-Hungary."
+
+notes:
+  - "The trial of 25 people was held in Sarajevo from 12 to 23 October 1914, when the war had begun. The words of the accused, of Potiorek and of Harrach come from its record in the edition of “Professor Pharos”, Berlin 1918. The editor writes against Serbia and believes that Freemasons were behind the murder. His record is a translation into German, and the English is ours."
+  - "Farmers who had shown the students the way or hidden their weapons stood in court as well. Nedjo Kerović wept so much that the judge broke off the hearing. Mitar Kerović and Jakob Milović were found guilty of high treason. Even Pharos calls such men simple people who did not understand what it was about."
+  - "The British reports of June to August 1914 are those that the government printed in 1926. Sidney Fay, an American historian, had read the files of several countries. For the riots we had only the reports of the British consul and Wikipedia, which leans on historians such as Robert Donia and Vladimir Dedijer."
+  - "Few of the minutes are certain. The hours of 28 June follow Wikipedia (10:10 for the bomb, 10:45 for the departure) and Fay (about 11:30 for the deaths). The plotters’ places on the quay follow their words in court, which do not agree with each other in every detail. Fay puts three of them on the river side."
+  - "The hours are those of the place. The way of the ship and the hours of the trains are estimates between the towns and days that the British ambassador names."
+sources:
+  - {title: "Professor Pharos (ed.), Der Prozess gegen die Attentäter von Sarajevo (1918, in German)", url: "https://archive.org/details/derprozessgegend01prin"}
+  - {title: "Sidney B. Fay, The Origins of the World War (1928, second edition 1930)", url: "https://archive.org/details/in.ernet.dli.2015.149904"}
+  - {title: "British Documents on the Origins of the War, vol. 11: The Outbreak of War (1926)", url: "https://archive.org/details/in.ernet.dli.2015.172863"}
+  - {title: "Assassination of Archduke Franz Ferdinand (Wikipedia)", url: "https://en.wikipedia.org/wiki/Assassination_of_Archduke_Franz_Ferdinand"}
+  - {title: "Anti-Serb riots in Sarajevo (Wikipedia)", url: "https://en.wikipedia.org/wiki/Anti-Serb_riots_in_Sarajevo"}
+  - {title: "Austro-Hungarian entry into World War I (Wikipedia)", url: "https://en.wikipedia.org/wiki/Austro-Hungarian_entry_into_World_War_I"}
+  - {title: "Nedeljko Čabrinović (Wikipedia)", url: "https://en.wikipedia.org/wiki/Nedeljko_%C4%8Cabrinovi%C4%87"}
+  - {title: "Trifko Grabež (Wikipedia)", url: "https://en.wikipedia.org/wiki/Trifko_Grabe%C5%BE"}
+  - {title: "Konak na Bistriku (Bosnian Wikipedia)", url: "https://bs.wikipedia.org/wiki/Konak_na_Bistriku"}
