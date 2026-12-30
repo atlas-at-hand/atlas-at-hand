@@ -1,0 +1,382 @@
+id: boston-tea-party-1773
+name: The Boston Tea Party
+kind: event
+checked: true
+summary: >-
+  In December 1773 three vessels with tea of the East India Company lie at a wharf in Boston. A tax is due on it, and the town will not have it
+  landed. The governor will not let it leave. On the last evening before customs may seize it, men with blackened faces go on board and break
+  342 chests open. Thousands stand and watch. Nobody is tried for it.
+start: 1773-12-16T09:30
+end: 1773-12-17T12:00
+view: {center: [-71.05594, 42.35560], size_km: [2.2, 1.9]}
+sides:
+  - {id: town, name: People of Boston and the country, ink: orange}
+  - {id: party, name: Those who destroy the tea, ink: green}
+  - {id: ships, name: The tea ships, ink: blue}
+  - {id: crown, name: The governor and the navy, ink: red}
+
+places:
+  - {name: Old South, at: [-71.05860, 42.35699], text: "The Old South Meeting House, the largest hall in the town. It still stands."}
+  - {name: Griffin’s Wharf, at: [-71.05351, 42.35426], text: "The wharf where the tea ships lie. Today the shore is farther out, and the place is under streets and buildings."}
+  - {name: Town House, at: [-71.05743, 42.35894], text: "Seat of the governor and council. It is the Old State House of today."}
+  - {name: Crane’s shop, at: [-71.06518, 42.35108], text: "The workshop of the carpenter John Crane, near Hollis Street. Its exact place is an estimate."}
+  - {name: Edes and Gill, at: [-71.05849, 42.35913], text: "The printing office of the Boston Gazette, in Queen Street."}
+
+units:
+  - id: dartmouth
+    side: ships
+    name: The Dartmouth
+    type: ship
+    commander: hodgdon
+    track:
+      - {t: 1773-12-16T09:30, at: [-71.05343, 42.35406], frontage_m: 7, depth_m: 26, facing: 301, note: "The first of the three, here since 28 November. She has 114 chests of tea on board."}
+      - {t: 1773-12-17T12:00, at: [-71.05343, 42.35406], frontage_m: 7, depth_m: 26, facing: 301}
+  - id: eleanor
+    side: ships
+    name: The Eleanor
+    type: ship
+    track:
+      - {t: 1773-12-16T09:30, at: [-71.05284, 42.35417], frontage_m: 8, depth_m: 28, facing: 301, note: "Captain James Bruce’s ship of about 250 tons. She has 80 whole and 34 half chests."}
+      - {t: 1773-12-17T12:00, at: [-71.05284, 42.35417], frontage_m: 8, depth_m: 28, facing: 301}
+  - id: beaver
+    side: ships
+    name: The Beaver
+    type: ship
+    track:
+      - {t: 1773-12-16T09:30, at: [-71.05307, 42.35398], frontage_m: 6, depth_m: 22, facing: 301, note: "A brig that came to the wharf only the day before. Goods of several merchants lie on top of her tea."}
+      - {t: 1773-12-17T12:00, at: [-71.05307, 42.35398], frontage_m: 6, depth_m: 22, facing: 301}
+  - id: navy
+    side: crown
+    name: A warship of Admiral Montagu
+    type: ship
+    track:
+      - {t: 1773-12-16T09:30, at: [-71.04964, 42.35679], frontage_m: 10, depth_m: 38, facing: 200, note: "The squadron lies in sight of the wharf. Two other warships guard the ways out to the sea."}
+      - {t: 1773-12-17T12:00, at: [-71.04964, 42.35679], frontage_m: 10, depth_m: 38, facing: 200}
+  - id: meeting
+    side: town
+    name: The meeting in Old South
+    type: crowd
+    strength: 5000
+    track:
+      - {t: 1773-12-16T10:00, at: [-71.05860, 42.35699], frontage_m: 18, depth_m: 26, facing: 25, indoors: true, told: ["at 10 o’clock Thursday morning (John Andrews)", "10:00"], note: "The benches and the galleries are full. Nobody has to own land to speak or vote here, as in a town meeting."}
+      - {t: 1773-12-16T11:00, at: [-71.05860, 42.35699], frontage_m: 18, depth_m: 26, state: gone}
+      - {t: 1773-12-16T15:00, at: [-71.05860, 42.35699], frontage_m: 18, depth_m: 26, facing: 25, state: formed, indoors: true, told: ["They then adjourned ’till three o’clock, P.M. (a newspaper)", "15:00"], note: "They meet again. A newspaper calls it the fullest meeting ever known."}
+      - {t: 1773-12-16T18:05, at: [-71.05860, 42.35699], frontage_m: 18, depth_m: 26, state: gone}
+  - id: doors
+    side: town
+    name: The crowd
+    type: crowd
+    strength: 1500
+    track:
+      - {t: 1773-12-16T09:45, at: [-71.05855, 42.35665], frontage_m: 12, depth_m: 45, facing: 125, note: "It rains. Many have walked in from towns twenty miles around."}
+      - {t: 1773-12-16T11:00, at: [-71.05855, 42.35665], frontage_m: 12, depth_m: 45, facing: 125, state: gone}
+      - {t: 1773-12-16T14:50, at: [-71.05855, 42.35665], frontage_m: 12, depth_m: 50, facing: 125, state: formed, note: "The hall is full. Those who come now stand in the porch and in the street."}
+      - {t: 1773-12-16T18:05, at: [-71.05855, 42.35665], frontage_m: 12, depth_m: 50, facing: 125, state: moving, note: "They leave with a shout and three cheers."}
+      - {t: 1773-12-16T18:10, at: [-71.05702, 42.35648], frontage_m: 9, depth_m: 90, state: moving}
+      - {t: 1773-12-16T18:13, at: [-71.05571, 42.35664], frontage_m: 9, depth_m: 90, state: moving}
+      - {t: 1773-12-16T18:17, at: [-71.05503, 42.35593], frontage_m: 9, depth_m: 90, state: moving}
+      - {t: 1773-12-16T18:21, at: [-71.05423, 42.35499], frontage_m: 9, depth_m: 90, state: moving}
+      - {t: 1773-12-16T18:25, at: [-71.05417, 42.35408], frontage_m: 55, depth_m: 15, facing: 160, state: formed, note: "About two thousand people watch from the wharf and the shore, one of them reckons. Hardly anybody speaks."}
+      - {t: 1773-12-16T20:58, at: [-71.05417, 42.35408], frontage_m: 55, depth_m: 15, facing: 160, state: moving, note: "They go home. The town stays quiet all night."}
+      - {t: 1773-12-16T21:20, at: [-71.05520, 42.35462], frontage_m: 9, depth_m: 90, state: gone}
+  - id: guard
+    side: town
+    name: The guard on the wharf
+    type: crowd
+    strength: 25
+    track:
+      - {t: 1773-12-16T09:30, at: [-71.05369, 42.35438], frontage_m: 8, depth_m: 4, facing: 125, note: "Townsmen have kept watch here day and night since the first ship came, so that no tea is landed in secret."}
+      - {t: 1773-12-16T18:24, at: [-71.05369, 42.35438], frontage_m: 8, depth_m: 4, facing: 125, note: "Tonight’s guard comes from Paddock’s artillery company. Some of them join in."}
+      - {t: 1773-12-16T18:40, at: [-71.05369, 42.35438], frontage_m: 8, depth_m: 4, state: gone}
+  - id: hollis
+    side: party
+    name: Men from Hollis Street
+    short: Hollis Street
+    type: crowd
+    strength: 15
+    track:
+      - {t: 1773-12-16T17:20, at: [-71.06519, 42.35112], frontage_m: 5, depth_m: 4, indoors: true, note: "Carpenters and their neighbours black their faces in Crane’s workshop. Joseph Lovering, a boy of fifteen, holds the light."}
+      - {t: 1773-12-16T18:00, at: [-71.06506, 42.35113], frontage_m: 3, depth_m: 10, state: moving}
+      - {t: 1773-12-16T18:02, at: [-71.06398, 42.35086], frontage_m: 3, depth_m: 10, state: moving}
+      - {t: 1773-12-16T18:06, at: [-71.06282, 42.35291], frontage_m: 3, depth_m: 10, state: moving}
+      - {t: 1773-12-16T18:09, at: [-71.05987, 42.35288], frontage_m: 3, depth_m: 10, state: moving}
+      - {t: 1773-12-16T18:14, at: [-71.05717, 42.35368], frontage_m: 3, depth_m: 10, state: moving}
+      - {t: 1773-12-16T18:18, at: [-71.05558, 42.35375], frontage_m: 3, depth_m: 10, state: moving}
+      - {t: 1773-12-16T18:22, at: [-71.05386, 42.35452], frontage_m: 3, depth_m: 10, state: moving}
+      - {t: 1773-12-16T18:24, at: [-71.05347, 42.35430], frontage_m: 3, depth_m: 10, state: gone}
+  - id: hill
+    side: party
+    name: Men on Fort Hill
+    short: Fort Hill
+    type: crowd
+    strength: 100
+    track:
+      - {t: 1773-12-16T17:40, at: [-71.05307, 42.35565], frontage_m: 14, depth_m: 8, facing: 215, note: "Men gather with blankets round their heads, soot or paint on their faces, and hatchets. They speak a made-up language. None of them is a Native American."}
+      - {t: 1773-12-16T18:14, at: [-71.05307, 42.35565], frontage_m: 14, depth_m: 8, facing: 215, state: moving, note: "They go down to the wharf two by two."}
+      - {t: 1773-12-16T18:18, at: [-71.05403, 42.35513], frontage_m: 2, depth_m: 45, state: moving}
+      - {t: 1773-12-16T18:22, at: [-71.05386, 42.35452], frontage_m: 2, depth_m: 45, state: moving}
+      - {t: 1773-12-16T18:25, at: [-71.05339, 42.35425], frontage_m: 4, depth_m: 30, state: formed, told: ["Between six and seven o’clock this evening (log of the Dartmouth)", "18:00", "19:00"], note: "Leaders sort the men into three parties, one for each vessel."}
+      - {t: 1773-12-16T18:32, at: [-71.05339, 42.35425], frontage_m: 4, depth_m: 30, state: gone}
+  - id: one
+    side: party
+    name: The party on the Dartmouth
+    short: First party
+    type: crowd
+    strength: 40
+    track:
+      - {t: 1773-12-16T18:32, at: [-71.05343, 42.35406], frontage_m: 5, depth_m: 20, facing: 301, state: engaged, note: "They warn the mate and the customs officers to get out of the way, and open the hatches."}
+      - {t: 1773-12-16T19:15, at: [-71.05343, 42.35406], frontage_m: 5, depth_m: 20, note: "The chests come up on a tackle. On deck they are cut open and emptied over the side."}
+      - {t: 1773-12-16T20:50, at: [-71.05343, 42.35406], frontage_m: 5, depth_m: 20, state: gone}
+  - id: two
+    side: party
+    name: The party on the Eleanor
+    short: Second party
+    type: crowd
+    strength: 40
+    track:
+      - {t: 1773-12-16T18:32, at: [-71.05284, 42.35417], frontage_m: 5, depth_m: 20, facing: 301, state: engaged, note: "They break open the hatches and hoist up the tea."}
+      - {t: 1773-12-16T19:30, at: [-71.05284, 42.35417], frontage_m: 5, depth_m: 20, note: "Apprentices and labourers from the crowd climb on board and help. They wear no disguise."}
+      - {t: 1773-12-16T20:50, at: [-71.05284, 42.35417], frontage_m: 5, depth_m: 20, state: gone}
+  - id: three
+    side: party
+    name: The party on the Beaver
+    short: Third party
+    type: crowd
+    strength: 40
+    track:
+      - {t: 1773-12-16T18:32, at: [-71.05307, 42.35398], frontage_m: 4, depth_m: 16, facing: 301, state: engaged, note: "Captain Coffin begs them not to begin with his vessel. They ask him to go into his cabin, and promise to hurt nothing but the tea."}
+      - {t: 1773-12-16T19:20, at: [-71.05307, 42.35398], frontage_m: 4, depth_m: 16, note: "First they move the other merchants’ goods aside with care. Then they take out the tea."}
+      - {t: 1773-12-16T20:50, at: [-71.05307, 42.35398], frontage_m: 4, depth_m: 16, state: gone}
+  - id: boats
+    side: town
+    name: Men in small boats
+    type: ship
+    track:
+      - {t: 1773-12-17T08:00, at: [-71.05261, 42.35365], frontage_m: 2, depth_m: 6, facing: 170, note: "They row to wherever tea still floats and beat it under with their oars, so that nobody can save it."}
+      - {t: 1773-12-17T09:30, at: [-71.05257, 42.35256], frontage_m: 2, depth_m: 6, facing: 200}
+      - {t: 1773-12-17T11:00, at: [-71.05140, 42.35156], frontage_m: 2, depth_m: 6, facing: 150}
+      - {t: 1773-12-17T12:00, at: [-71.05026, 42.35102], frontage_m: 2, depth_m: 6, facing: 150}
+
+people:
+  - id: rotch
+    name: Francis Rotch
+    role: Quaker merchant of 23, part owner of the Dartmouth
+    side: ships
+    track:
+      - {t: 1773-12-16T10:05, at: [-71.05853, 42.35695], indoors: true}
+      - {t: 1773-12-16T10:40, at: [-71.05853, 42.35695], indoors: true}
+      - {t: 1773-12-16T10:50, at: [-71.05662, 42.35906]}
+      - {t: 1773-12-16T11:50, at: [-71.05662, 42.35906]}
+      - {t: 1773-12-16T12:15, at: [-71.06282, 42.35291]}
+      - {t: 1773-12-16T12:45, at: [-71.06701, 42.34569]}
+      - {t: 1773-12-16T14:15, at: [-71.0625, 42.2650]}
+      - {t: 1773-12-16T15:30, at: [-71.0625, 42.2650]}
+      - {t: 1773-12-16T17:15, at: [-71.06701, 42.34569]}
+      - {t: 1773-12-16T17:43, at: [-71.05867, 42.35676]}
+      - {t: 1773-12-16T17:45, at: [-71.05853, 42.35695], indoors: true}
+      - {t: 1773-12-16T18:05, at: [-71.05853, 42.35695], indoors: true}
+    events:
+      - {t: 1773-12-16T10:15, kind: action, text: "He says that customs refuse to let his ship leave with the tea on board. The meeting sends him to the governor to ask for a pass."}
+      - {t: 1773-12-16T14:20, kind: action, text: "Governor Hutchinson will not give a pass that the law forbids. He offers a letter to the admiral, who could protect the ship. Rotch says that nobody would help him to move her."}
+      - {t: 1773-12-16T17:45, kind: arrives, text: "He is back from Milton and tells the meeting that he has no pass.", told: ["In about three-quarters of an hour Mr. Rotch returned (a newspaper)", "17:45"]}
+      - {t: 1773-12-16T18:05, kind: leaves}
+    later: "The East India Company paid him for bringing the tea, and he lost nothing by it."
+  - id: quincy
+    name: Josiah Quincy
+    role: Lawyer, 29 years old
+    side: town
+    track:
+      - {t: 1773-12-16T15:05, at: [-71.05866, 42.35702], indoors: true}
+      - {t: 1773-12-16T18:05, at: [-71.05866, 42.35702], indoors: true}
+    events:
+      - {t: 1773-12-16T15:40, kind: action, text: "He warns the meeting that shouts and hosannas will not end the trials of this day, and that a terrible struggle may follow."}
+      - {t: 1773-12-16T18:05, kind: leaves}
+    later: "He died at sea in April 1775, on the way home from England."
+  - id: adams
+    name: Samuel Adams
+    role: Member of the assembly, leader of the opponents of the tax
+    side: town
+    track:
+      - {t: 1773-12-16T10:00, at: [-71.05862, 42.35695], indoors: true}
+      - {t: 1773-12-16T11:00, at: [-71.05862, 42.35695], indoors: true}
+      - {t: 1773-12-16T15:00, at: [-71.05862, 42.35695], indoors: true}
+      - {t: 1773-12-16T18:05, at: [-71.05862, 42.35695], indoors: true}
+    events:
+      - {t: 1773-12-16T11:00, kind: leaves}
+      - {t: 1773-12-16T15:00, kind: arrives, text: "He is back in the hall."}
+      - {t: 1773-12-16T17:55, kind: action, text: "He says: “This meeting can do nothing more to save the country.”"}
+      - {t: 1773-12-16T18:05, kind: leaves}
+  - id: hodgdon
+    name: Alexander Hodgdon
+    role: Mate of the Dartmouth
+    side: ships
+    track:
+      - {t: 1773-12-16T09:30, with: dartmouth}
+      - {t: 1773-12-17T12:00, with: dartmouth}
+    events:
+      - {t: 1773-12-16T18:32, kind: action, text: "The ship’s log says that people “dressed and whooping like Indians” warn him and the customs officers to get out of the way.", told: ["Between six and seven o’clock this evening (log of the Dartmouth)", "18:00", "19:00"]}
+  - id: tinney
+    name: John Tinney
+    role: Boatswain of the Eleanor
+    side: ships
+    track:
+      - {t: 1773-12-16T09:30, with: eleanor}
+      - {t: 1773-12-17T12:00, with: eleanor}
+    events:
+      - {t: 1773-12-16T18:32, kind: action, text: "He sees about a thousand unknown people come down the wharf. A number of them come on board.", told: ["about the hours of 6 or 7 o’clock", "18:00", "19:00"]}
+      - {t: 1773-12-17T10:00, kind: action, text: "He swears to it before a notary with his captain and the captain’s son. He signs with a cross."}
+  - id: andrews
+    name: John Andrews
+    role: Merchant, who wrote of it two days later
+    side: town
+    track:
+      - {t: 1773-12-16T17:52, at: [-71.05869, 42.35684]}
+      - {t: 1773-12-16T18:03, at: [-71.05869, 42.35684]}
+      - {t: 1773-12-16T19:00, at: [-71.05374, 42.35433]}
+      - {t: 1773-12-16T20:55, at: [-71.05374, 42.35433]}
+    events:
+      - {t: 1773-12-16T17:52, kind: arrives, text: "He hears shouts while he drinks tea at home, and comes to look. The house is so full that he gets no farther than the porch."}
+      - {t: 1773-12-16T18:03, kind: leaves, text: "He goes home contentedly and finishes his tea."}
+      - {t: 1773-12-16T19:00, kind: arrives, text: "He is told what goes on at the wharf. He does not believe it until he has seen it himself."}
+      - {t: 1773-12-16T20:55, kind: leaves, told: ["before nine o’clock in the evening", "20:00", "21:00"]}
+  - id: hewes
+    name: George Robert Twelves Hewes
+    role: Shoemaker, 31 years old
+    side: party
+    track:
+      - {t: 1773-12-16T18:10, at: [-71.05447, 42.35428]}
+      - {t: 1773-12-16T18:24, at: [-71.05347, 42.35430]}
+      - {t: 1773-12-16T18:32, with: three}
+    events:
+      - {t: 1773-12-16T18:10, kind: arrives, text: "He rubs his face and hands with coal dust in a blacksmith’s shop."}
+      - {t: 1773-12-16T18:35, kind: action, text: "His party makes him its boatswain, since he whistles so well. He asks the captain for the keys and a dozen candles, and gets them."}
+      - {t: 1773-12-16T19:50, kind: action, text: "He sees a man named O’Connor fill the lining of his coat with tea, and pulls the skirt off the coat."}
+      - {t: 1773-12-16T20:50, kind: leaves}
+    later: "He told his story in two books of the 1830s, when he was over ninety. By then he was one of the last who could."
+  - id: stevens
+    name: Ebenezer Stevens
+    role: Artilleryman of the militia
+    side: party
+    track:
+      - {t: 1773-12-16T18:28, with: one}
+    events:
+      - {t: 1773-12-16T18:28, kind: arrives, text: "He begins on the Dartmouth. The mate knows him, since he is courting the mate’s sister."}
+      - {t: 1773-12-16T18:42, kind: leaves, text: "He goes over to another vessel, so as to bring neither of them into trouble."}
+    later: "He became a general of artillery and married Hodgdon’s sister."
+  - id: sessions
+    name: Robert Sessions
+    role: Labourer from Connecticut
+    side: party
+    track:
+      - {t: 1773-12-16T19:10, at: [-71.05368, 42.35434]}
+      - {t: 1773-12-16T19:15, with: two}
+    events:
+      - {t: 1773-12-16T19:10, kind: arrives, text: "His employer says that they are throwing the tea overboard. He asks for leave and runs there."}
+      - {t: 1773-12-16T19:20, kind: action, text: "He helps with his own hands. Lamps and torches make the wharf as light as day, he says."}
+      - {t: 1773-12-16T20:50, kind: leaves}
+    later: "He left the town at once, since people had seen him without a disguise. Which vessel he was on he does not say."
+  - id: edes
+    name: Peter Edes
+    role: The printer’s son
+    side: town
+    track:
+      - {t: 1773-12-16T15:30, at: [-71.05849, 42.35913], indoors: true}
+      - {t: 1773-12-16T17:35, at: [-71.05849, 42.35913], indoors: true}
+      - {t: 1773-12-16T18:40, at: [-71.05453, 42.35386]}
+      - {t: 1773-12-16T19:45, at: [-71.05453, 42.35386]}
+    events:
+      - {t: 1773-12-16T15:30, kind: arrives, text: "Men meet in his father’s parlour. He may not come in. He makes punch for them in the next room and fills the bowl several times."}
+      - {t: 1773-12-16T17:36, kind: leaves, text: "The men have left at dark, and he goes for a walk to the wharves."}
+      - {t: 1773-12-16T18:40, kind: arrives, text: "He counts himself among as many as two thousand people who look on."}
+      - {t: 1773-12-16T19:45, kind: leaves, text: "He is tired and afraid of trouble, and goes home."}
+  - id: rowe
+    name: John Rowe
+    role: Merchant, who does business with the captain of the Eleanor
+    side: town
+    track:
+      - {t: 1773-12-16T09:30, at: [-71.05994, 42.35394], indoors: true}
+      - {t: 1773-12-17T12:00, at: [-71.05994, 42.35394], indoors: true}
+    events:
+      - {t: 1773-12-16T09:30, kind: action, text: "He feels a little unwell and stays at home all day and all evening."}
+      - {t: 1773-12-17T10:00, kind: action, text: "He writes in his diary that he is sincerely sorry, and that it might have been prevented."}
+
+moments:
+  - t: 1773-12-16T10:00
+    title: The last day
+    view: {center: [-71.05594, 42.35560], size_km: [2.2, 1.9]}
+    body:
+      - "Boston lies almost on an island. A narrow neck of land joins it to the mainland, and wharves line its shore. On this rainy Thursday thousands of people walk to the Old South Meeting House."
+      - "Three vessels with tea lie at Griffin’s Wharf. Parliament in London has put a tax of three pence a pound on it, though no colonist votes for Parliament. Whoever buys the tea pays the tax. So the town wants it sent back. The first ship has been here for almost twenty days. After that customs may seize the cargo, land it under the guns of the navy and sell it."
+    facts: [["Tea on board", "342 chests"], ["Its worth", "£9,659 by the company’s own claim"]]
+  - t: 1773-12-16T10:15
+    title: The Quaker’s errand
+    view: {center: [-71.05732, 42.35767], size_km: [0.9, 0.7]}
+    body:
+      - "The meeting calls for Francis Rotch, a merchant of 23 who owns part of the first ship. He has asked customs for leave to sail. They refuse while the tea is on board. The meeting orders him to get his ship ready all the same, and to ask the governor for a pass to go by the guns of the castle."
+      - "Rotch is caught between the two. If he sails without papers, the navy will take the ship. If he does not, he must fear the town. The governor is at his country house in Milton, seven miles away. The meeting breaks up until three."
+    doubt: "How Rotch travelled, and when he set out and arrived, is not told."
+  - t: 1773-12-16T15:00
+    title: Seven thousand people
+    view: {center: [-71.05800, 42.35689], size_km: [0.7, 0.55]}
+    body:
+      - "At three the hall is full again, and people stand in the streets around it. Perhaps two thousand have come from the country. In a town meeting only men with some property may vote. Here everybody may listen and shout, apprentices and servants too."
+      - "The lawyer Josiah Quincy warns them to think of what may follow. At half past four they vote that the tea shall not be landed. Rotch is not back. They become restless and vote to go home. Others beg them to wait, so that nobody can say they had not tried everything. They agree to one more hour."
+    facts: [["At the meeting", "5,000 to 7,000, by reports of the time"], ["Merchants who are to sell the tea", "most have fled to the castle in the harbour"]]
+  - t: 1773-12-16T17:45
+    title: By candlelight
+    view: {center: [-71.05829, 42.35694], size_km: [0.5, 0.4]}
+    body:
+      - "It is dark, and a few candles light the hall. Rotch comes in. The governor will not give him a pass. Would he send the ship back without one? He cannot, he says. It would ruin him. A doctor, Thomas Young, asks the people not to harm him."
+      - "Samuel Adams says that the meeting can do nothing more to save the country. About then, whoops sound from the door, and some in the gallery answer. The chairman declares the meeting closed. John Andrews, who stands in the porch, hears a noise as if hell had broken loose."
+    doubt: "Many books call Adams’s sentence a secret signal. No report of the time says so. One witness recalls that Adams took the whoops for a trick of his enemies and asked people to stay seated."
+  - t: 1773-12-16T18:06
+    title: Two by two
+    view: {center: [-71.05563, 42.35541], size_km: [1.15, 0.9]}
+    body:
+      - "The people stream down Milk Street and Hutchinson’s Street to the water. Others are there before them. In a carpenter’s shop, at a printer’s house and on Fort Hill, men have blacked their faces with soot and put on old gowns and blankets."
+      - "Reports call them Mohawks or Narragansetts. They are men of the town. Some are merchants and craftsmen, and many are apprentices. The dress keeps them from being known. Real Native people, whose name is borrowed here, have no part in it."
+    facts: [["In disguise", "from 20 to 200, by different accounts"]]
+    doubt: "Only later memories tell of the shop, the printer’s parlour and the groups, and the hours are estimates. Ebenezer Stevens said that hardly anybody was painted."
+  - t: 1773-12-16T18:32
+    title: Three ships, three parties
+    view: {center: [-71.05338, 42.35420], size_km: [0.32, 0.25]}
+    body:
+      - "They go on board. The crews are told to keep out of the way, and nobody fights. The shoemaker George Hewes asks a captain for his keys and some candles, and gets both. The captain asks only that they do no harm to the ship."
+      - "Captain Coffin of the Beaver says that his tea lies under other people’s goods. They move the goods first, and nothing else is damaged. When a padlock is broken, a new one is sent to its owner."
+    facts: [["Dartmouth", "114 chests"], ["Eleanor", "114 chests"], ["Beaver", "114 chests"]]
+    doubt: "The accounts do not agree on where each vessel lay, or whether all three were emptied together or one after the other. The places on the map are estimates."
+  - t: 1773-12-16T19:30
+    title: Axes in the silence
+    view: {center: [-71.05351, 42.35415], size_km: [0.26, 0.2]}
+    body:
+      - "Chest after chest comes up on ropes. Men split the wood with axes and tip the tea over the side. The water is so low that it piles up beside the ships, and boys wade in to tread it into the mud. The crowd on the shore can hear every stroke."
+      - "Nobody may keep any. A man named O’Connor has stuffed the lining of his coat. They take coat and tea from him and chase him through the crowd. The sailors of the navy can see it all from their ships. No order comes, and they do nothing."
+    doubt: "Hewes said that John Hancock, one of the richest men of the town, worked beside him. Historians doubt it. He also spoke of bright moonlight. By reckoning the moon was a thin crescent then, about three days old."
+  - t: 1773-12-16T20:50
+    title: Before nine
+    view: {center: [-71.05453, 42.35477], size_km: [0.6, 0.47]}
+    body:
+      - "The last chest is empty before nine. They sweep the decks and shake out their shoes. Then they march up the wharf and go home, without asking each other’s names."
+      - "Who were they? For fifty years those who knew kept silent. The first printed list came out in 1835, with 58 names. Later lists have more than a hundred, many of them from family stories. George Hewes, Robert Sessions, Ebenezer Stevens and a few more told of it themselves. For most other names there is no proof."
+    facts: [["Work done in", "two hours (Stevens) or three (a newspaper)"], ["Tried for it", "nobody"]]
+    doubt: "An admiral is said to have called from a window that they would have to pay the fiddler. That story, too, first appears in the 1830s."
+  - t: 1773-12-17T09:00
+    title: Tea on the shore
+    view: {center: [-71.05358, 42.35383], size_km: [1.6, 1.25]}
+    body:
+      - "The tide has carried tea along the shore to Dorchester. Men row out and push it under with their oars. The captain, the mate and the boatswain of the Eleanor go to a notary and swear to what they saw."
+      - "The town does not agree about it. John Adams writes in his diary of an epoch in history. The merchant John Rowe calls it a disastrous affair. In London there is anger. In 1774 Parliament closes the port of Boston until the tea is paid for, which costs dockers, sailors and shopkeepers their work. War breaks out in April 1775."
+    doubt: "Rowe is often said to have asked the meeting how tea would mix with salt water. His own diary says that he was at home that day."
+
+notes:
+  - "The story rests on papers of the same weeks: a newspaper report, the log of the Dartmouth, the sworn statement from the Eleanor, John Andrews’s letter of 18 December and John Rowe’s diary. Those who took part spoke only from the 1820s on, as old men, and they do not agree with each other. All but Rowe’s diary are printed in Francis Drake’s Tea Leaves of 1884."
+  - "Times without a source are estimates. So are the ways that people took, the size of the groups and the size and place of the ships. The way from the hall to the wharf along Milk Street and Hutchinson’s Street is the one that Drake’s map gives."
+  - "Drake gives the worth of the tea as £18,000. The figure of the company’s own claim, £9,659, is the one that historians use now."
+  - "In 1773 people called it the destruction of the tea. The name Tea Party came with the books of the 1830s."
+sources:
+  - {title: "Francis S. Drake, Tea Leaves: letters and documents on the shipment of tea in 1773 (Boston, 1884)", url: "https://archive.org/details/tealeavesbeingco00drakuoft"}
+  - {title: "Letters of John Andrews of Boston, 1772 to 1776 (edited 1866), letter of 18 December 1773", url: "https://archive.org/details/lettersofjohnand00andr"}
+  - {title: "Letters and Diary of John Rowe, Boston Merchant (edited 1903)", url: "https://archive.org/details/lettersdiaryofjo01rowe"}
+  - {title: "James Hawkes, A Retrospect of the Boston Tea-Party, with a memoir of George R. T. Hewes (New York, 1834)", url: "https://archive.org/details/retrospectofbost00hawk"}
+  - {title: "Traits of the Tea Party, being a memoir of George R. T. Hewes (New York, 1835)", url: "https://archive.org/details/traitsofteaparty00that"}
+  - {title: "Boston Tea Party (Wikipedia)", url: "https://en.wikipedia.org/wiki/Boston_Tea_Party"}

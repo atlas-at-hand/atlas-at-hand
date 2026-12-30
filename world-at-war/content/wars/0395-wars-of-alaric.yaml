@@ -2,9 +2,9 @@ id: wars-of-alaric
 name: Wars of Alaric
 start: "395"
 end: "410"
-tier: B
+tier: A
 summary: The wars of Alaric, leader of the Goths settled in the Balkans in 382, against the eastern and western Roman empires, which ended with the sack of Rome in 410. Alaric, who had commanded the Gothic allies of Theodosius at the Frigidus, rose in 395 to win a high command and pay for his people, and plundered Thrace, Macedonia and Greece. The eastern government bought him off with a command in Illyricum. In 401 he invaded Italy, but was beaten by the western general Stilicho at Pollentia and Verona in 402 and withdrew. After the emperor Honorius had Stilicho executed in 408, and Roman soldiers massacred the families of Gothic soldiers in Italy, thousands joined Alaric. He besieged Rome three times, set up a puppet emperor, and on 24 August 410 his Goths entered the city and plundered it for three days, the first time Rome had fallen to a foreign enemy in 800 years. Alaric died in southern Italy weeks later; his brother-in-law Athaulf led the Goths into Gaul.
-countries: [gr, bg, mk, al, it, rs, si]
+countries: [gr, bg, mk, al, it, rs, si, tr]
 sides:
   - id: rom
     name: Western and Eastern Roman Empires
@@ -20,6 +20,8 @@ sides:
     success: Success of Alaric
 notes:
   - The sources (the poems of Claudian, Zosimus, Olympiodorus’s fragments, Orosius and the church historians) often contradict each other; the dates of the battle of Verona (402 or 403) and of Alaric’s moves between 403 and 408 are uncertain. The eastern and western courts were often at odds and each tried to use Alaric against the other.
+  - No Goth’s own account survives. Claudian was Stilicho’s court poet and praises him. Zosimus wrote about a century later in Constantinople and blamed the fall of the city on the neglect of the old gods. Orosius wrote to show that Christianity was not to blame.
+  - Routes between the places that the sources name are estimates along Roman roads.
 sources:
   - title: Alaric I (Wikipedia)
     url: https://en.wikipedia.org/wiki/Alaric_I
@@ -31,71 +33,239 @@ sources:
   - title: "Douglas Boin, Alaric the Goth: An Outsider’s History of the Fall of Rome (W. W. Norton, 2020)"
   - title: Zosimus, New History, book 5 (tertullian.org)
     url: https://www.tertullian.org/fathers/zosimus05_book5.htm
+  - title: Zosimus, New History, book 6 (tertullian.org)
+    url: https://www.tertullian.org/fathers/zosimus06_book6.htm
+  - title: Claudian, The Gothic War (LacusCurtius)
+    url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Claudian/De_Bello_Gothico*.html
+  - title: Claudian, On the Sixth Consulship of Honorius (LacusCurtius)
+    url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Claudian/De_VI_Consulatu_Honorii*.html
+  - title: Orosius, Against the Pagans, book 7 (attalus.org)
+    url: https://www.attalus.org/translate/orosius7B.html
+  - title: Olympiodorus, in the Library of Photius (tertullian.org)
+    url: https://www.tertullian.org/fathers/photius_03bibliotheca.htm
+  - title: Sozomen, Church History, book 9 (New Advent)
+    url: https://www.newadvent.org/fathers/26029.htm
+  - title: Augustine, The City of God, book 1 (New Advent)
+    url: https://www.newadvent.org/fathers/120101.htm
+  - title: "J. B. Bury, History of the Later Roman Empire, chapters 5 and 6 (LacusCurtius)"
+    url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/secondary/BURLAT/6*.html
   - title: Procopius, History of the Wars, books III and IV, tr. H. B. Dewing (Project Gutenberg)
     url: https://www.gutenberg.org/ebooks/16765
 steps:
-  - title: Alaric in Greece
-    date: 395–397
+  - title: The Goths rise
+    date: spring 395
     when: "395"
-    borders: "396"
-    countries: [gr, bg, mk]
+    borders: "395-06"
+    countries: [bg, tr, gr, mk]
+    commanders: [alaric]
     body:
-      - "After the death of Theodosius in January 395 the empire was split between his young sons, Arcadius in the East and Honorius in the West, with the general Stilicho as the real power in the West. The Goths, who had lost heavily at the Frigidus and felt cheated of their reward, chose Alaric as their leader. They marched on Constantinople and then turned through Macedonia and Thessaly into Greece, passing Thermopylae unopposed."
-      - "Athens paid to be spared, according to Zosimus, although excavations show damage in the city from these years; Corinth, Argos and Sparta were plundered, and the sanctuary of Eleusis was destroyed. In 397 Stilicho landed in the Peloponnese and surrounded the Goths on the plateau of Pholoe, but Alaric escaped, perhaps because Stilicho let him go or because the eastern court, jealous of Stilicho, ordered him to leave. Arcadius then appointed Alaric commander of the Roman forces in Illyricum, which gave his Goths pay and access to the arms factories."
+      - "Theodosius died in January 395 and left the empire to two boys, Arcadius in the East and Honorius in the West. Behind them ruled the ministers Rufinus and Stilicho, who were enemies. The Goths had farmed land in Lower Moesia since 382 and owed the empire soldiers for it. They had just lost thousands of men for Theodosius at the Frigidus. Now they rose and followed Alaric."
+      - "They burned farms in Thrace and came close to the walls of Constantinople. Rufinus rode out to their camp, dressed as a Goth, and after the talks they turned west through Macedonia into Thessaly. Stilicho marched against them with the armies of both halves of the empire. The Goths shut themselves in behind a ring of wagons. Then an order came from Arcadius: Stilicho was to send the eastern troops home. He obeyed, and Greece lay open."
     facts:
       - [Leader of the Goths, "Alaric, from 395"]
-      - [Siege at Pholoe, "397, Alaric escaped"]
-      - [Alaric’s Roman command, "magister militum per Illyricum, from c. 397"]
+      - [Their land since 382, "Lower Moesia, between the Danube and the Balkan mountains"]
+      - [Goths killed by the Thessalians, "about 3,000 (Socrates)"]
     markers:
       - kind: event
         side: got
-        name: Athens
-        date: 396
-        text: The city paid Alaric to spare it, according to Zosimus; excavations suggest it was at least partly plundered.
-        lonlat: [23.73, 37.97]
-      - kind: taken
-        side: got
-        name: Corinth
-        date: 396
-        text: Corinth, Argos and Sparta were plundered by the Goths.
-        lonlat: [22.88, 37.91]
-        lp: l
-      - kind: siege
-        name: Pholoe
-        date: 397
-        text: Stilicho trapped Alaric on the plateau, but the Goths escaped.
-        lonlat: [21.7, 37.75]
+        name: Constantinople
+        date: spring 395
+        text: The Goths camped near the city, and Rufinus came out to talk.
+        lonlat: [28.95, 41.02]
+      - kind: event
+        side: none
+        name: Thessaly
+        date: "395"
+        text: Stilicho faced the Goths here until Arcadius called the eastern troops home. The place is approximate.
+        lonlat: [22.45, 39.65]
         lp: l
     arrows:
       - side: got
         label: Alaric
-        via: [[25.5, 43.0], [27.0, 41.5], [24.5, 41.0], [22.9, 40.6], [22.4, 39.5], [22.6, 38.8], [23.5, 38.2], [23.7, 37.98]]
+        phase: 1
+        via: [[25.3, 43.45], [25.9, 42.6], [26.56, 41.68], [27.4, 41.4], [28.6, 41.1]]
       - side: got
         label: Alaric
-        via: [[23.6, 37.95], [22.9, 37.9], [22.7, 37.6], [22.4, 37.1], [21.8, 37.7]]
-  - title: Pollentia and Verona
-    date: 401–403
-    when: "401"
+        phase: 2
+        via: [[28.3, 41.1], [26.9, 41.05], [25.9, 40.95], [24.5, 41.0], [23.3, 40.75], [22.6, 40.55], [22.4, 40.15], [22.45, 39.75]]
+      - side: rom
+        label: Stilicho
+        phase: 2
+        via: [[13.4, 45.8], [14.6, 45.9], [16.5, 45.4], [18.5, 45.2], [20.4, 44.7], [21.8, 43.3], [21.5, 42.0], [22.2, 40.9], [22.2, 40.0]]
+  - title: Athens spared, the Peloponnese plundered
+    date: 395–396
+    when: "396"
+    borders: "396"
+    countries: [gr]
+    commanders: [alaric]
+    body:
+      - "The garrison at Thermopylae left its post, and the Goths walked through the pass where a few Greeks had once held up the Persians. In Boeotia, Zosimus writes, they killed the men of the towns and carried off the women, the children and the money. The traces could still be seen in his own day, a hundred years later. They passed by Thebes, because its walls were strong and Alaric was in a hurry to reach Athens."
+      - "He took the harbour, Piraeus, and Athens made terms. Alaric came in with a few men, was entertained as a guest and left with gifts. Zosimus says that the goddess Athena on the wall had frightened him. The church historian Philostorgius says that he took the city, and excavations have found damage from about this time. The sanctuary of Demeter at Eleusis was plundered. Megara, Corinth, Argos and Sparta fell one after another."
+    facts:
+      - [Taken, "Piraeus, Eleusis, Megara, Corinth, Argos and Sparta"]
+      - [Carried off, "women and children of Boeotia, not counted"]
+    markers:
+      - kind: event
+        side: got
+        name: Thermopylae
+        date: "395"
+        text: The garrison under Gerontius left and let the Goths through.
+        lonlat: [22.54, 38.8]
+        lp: l
+      - kind: event
+        side: got
+        name: Athens
+        date: "396"
+        text: The city made terms with Alaric. How much damage it took is disputed.
+        lonlat: [23.73, 37.97]
+      - kind: taken
+        side: got
+        name: Corinth
+        date: "396"
+        text: The city was stormed, and then the towns around it.
+        lonlat: [22.88, 37.91]
+        lp: l
+      - kind: taken
+        side: got
+        name: Sparta
+        date: "396"
+        text: Zosimus says that the city had neither walls nor fighting men left.
+        lonlat: [22.43, 37.08]
+        lp: l
+    arrows:
+      - side: got
+        label: Alaric
+        via: [[22.42, 39.6], [22.4, 39.0], [22.55, 38.8], [22.9, 38.55], [23.3, 38.35], [23.6, 38.1], [23.7, 37.99]]
+      - side: got
+        label: Alaric
+        via: [[23.65, 38.02], [23.35, 38.0], [22.95, 37.9], [22.73, 37.65], [22.45, 37.4], [22.43, 37.12]]
+  - title: The escape from Pholoe
+    date: "397"
+    when: "397"
+    borders: "397"
+    countries: [gr, al]
+    commanders: [alaric]
+    body:
+      - "In the spring of 397 Stilicho crossed the sea from Italy, landed at Corinth and drove the Goths into the hills of Pholoe in Elis. He shut them in there and, Claudian says, turned the stream away from their camp. All the same Alaric got out, crossed to Epirus with his plunder and captives, and robbed the towns there too."
+      - "Why he got away is not known. Zosimus blames Stilicho, who amused himself with actors and dancers while his soldiers took what the Goths had left. Bury supposes a bargain between the two men. The court in Constantinople then declared Stilicho a public enemy and gave Alaric what he had wanted since the Frigidus, a high Roman command. As master of soldiers in Illyricum he could have weapons made for his men in the empire’s own workshops."
+    facts:
+      - [Siege on Pholoe, "397, Alaric escaped"]
+      - [Alaric’s Roman command, "master of soldiers in Illyricum, from about 397"]
+    markers:
+      - kind: siege
+        side: rom
+        name: Pholoe
+        date: "397"
+        text: Stilicho surrounded the Goths on the plateau, but they got away.
+        lonlat: [21.7, 37.75]
+        lp: r
+      - kind: event
+        side: got
+        name: Epirus
+        date: 397
+        text: The Goths plundered the towns here and stayed.
+        lonlat: [20.8, 39.4]
+        lp: l
+    arrows:
+      - side: rom
+        label: Stilicho
+        phase: 1
+        via: [[19.3, 38.3], [20.6, 38.15], [21.5, 38.27], [22.2, 38.15], [22.85, 37.95]]
+      - side: rom
+        phase: 2
+        via: [[22.8, 37.88], [22.4, 37.75], [21.85, 37.75]]
+      - side: got
+        label: Alaric
+        phase: 3
+        via: [[21.68, 37.85], [21.7, 38.25], [21.6, 38.42], [21.2, 38.75], [20.95, 39.15], [20.8, 39.4]]
+  - title: Over the Alps to Milan
+    date: November 401 – March 402
+    when: "401-11"
+    borders: "401-11"
+    countries: [si, it]
+    commanders: [alaric]
+    body:
+      - "The government in Constantinople changed, and Alaric seems to have lost his command and his supplies. In November 401, while Stilicho was fighting other invaders in Raetia, he led the Goths over the Julian Alps with their families and wagons. They fought their way over the Timavus, passed Aquileia and took towns in Venetia. The court poet Claudian describes people ready to flee by ship to Sardinia and Corsica."
+      - "The emperor Honorius, seventeen years old, was in Milan, and Alaric marched on the city. Stilicho crossed the snowbound Alps in the middle of winter to raise troops, and called soldiers from the Rhine and from Britain. He forced the crossing of the Adda and reached Milan about the end of February. Alaric turned west."
+    facts:
+      - [Crossing of the Alps, "November 401"]
+      - [Honorius shut in, "Milan, winter 401–402"]
+    markers:
+      - kind: battle
+        side: got
+        name: Timavus
+        date: November 401
+        text: The Goths forced the crossing of the river, close to Aquileia.
+        lonlat: [13.59, 45.79]
+      - kind: siege
+        side: got
+        name: Milan
+        date: winter 401–402
+        text: Honorius waited here until Stilicho came.
+        lonlat: [9.19, 45.46]
+        lp: l
+    arrows:
+      - side: got
+        label: Alaric
+        phase: 1
+        via: [[16.4, 45.7], [14.5, 46.05], [13.9, 45.85], [13.4, 45.8], [12.3, 45.65], [11.0, 45.42], [10.0, 45.45], [9.35, 45.47]]
+      - side: rom
+        label: Stilicho
+        phase: 2
+        via: [[10.3, 47.7], [9.6, 46.9], [9.35, 46.4], [9.4, 45.85], [9.5, 45.55], [9.25, 45.47]]
+  - title: Easter at Pollentia
+    date: 6 April 402
+    when: "402-04"
     borders: "402-04-06"
     countries: [it]
+    commanders: [alaric]
     body:
-      - "Late in 401, while Stilicho was fighting invaders in Raetia, Alaric crossed the Julian Alps into Italy and besieged Mediolanum, where Honorius was living. Stilicho returned with troops from the Rhine and Britain, and Honorius moved his court to Ravenna, protected by marshes, which remained the capital of the West."
-      - "On Easter Sunday, 6 April 402, Stilicho attacked the Gothic camp at Pollentia while the Christian Goths were at worship, and captured Alaric’s wife and children and much plunder. Alaric withdrew, and in 402 or 403 was beaten again near Verona and retreated to the Balkans. Stilicho made an alliance with him in 405 against the eastern court, hoping to win eastern Illyricum for the West."
+      - "The Goths camped at Pollentia on the river Tanarus. Claudian tells how an old warrior begged Alaric to turn back while he could, and how Alaric answered that a voice from a sacred grove had told him he would reach the City. The river nearby was called Urbs, “city”, and Claudian mocks that this was the city he reached."
+      - "Stilicho attacked on Easter Sunday, when the Goths, who were Christians, kept the feast. Saul, a chieftain of the Alans who fought for Rome, rode in first and was killed. The Romans took the camp, with Alaric’s wife and children and the plunder of Greece, and set free many captives. The Gothic horsemen got away. Claudian praises a great victory, the Gothic historian Jordanes claims one for the Goths, and Orosius writes that the Romans fought and won, and were beaten in winning. Alaric agreed to leave Italy."
     facts:
-      - [Battle of Pollentia, "6 April 402, Roman victory"]
-      - [Battle of Verona, "402 or 403, Roman victory"]
+      - [Battle of Pollentia, "6 April 402, undecided or a Roman victory"]
+      - [Captured, "the Gothic camp, with Alaric’s wife and children"]
     markers:
       - kind: battle
         side: rom
         name: Battle of Pollentia
         date: 6 April 402
-        text: Stilicho surprised the Gothic camp and captured Alaric’s family.
+        text: Stilicho took the Gothic camp and Alaric’s family. Alaric kept most of his horsemen.
         lonlat: [7.9, 44.69]
+      - kind: held
+        side: rom
+        name: Hasta
+        date: March 402
+        text: The walls of Asti held against the Goths.
+        lonlat: [8.2, 44.9]
+        lp: t
+    arrows:
+      - side: got
+        label: Alaric
+        phase: 1
+        via: [[9.0, 45.4], [8.6, 45.1], [8.3, 44.92], [7.95, 44.72]]
+      - side: rom
+        label: Stilicho
+        phase: 2
+        via: [[9.1, 45.4], [8.75, 44.95], [8.35, 44.75], [7.97, 44.68]]
+  - title: Caught near Verona
+    date: "402 or 403"
+    when: "403-07"
+    borders: "403-07"
+    countries: [it]
+    commanders: [alaric]
+    body:
+      - "Alaric went no farther than the edge of Italy and came back, or had never quite left. The year is uncertain: 402 for some historians, the summer of 403 for others. Near Verona Stilicho beat him, and Alaric himself was nearly taken. He looked for a path over the mountains and was surrounded on a hill."
+      - "There his army fell apart. Claudian says that the horses gnawed the bark from the trees, that bad food and the summer heat brought sickness, and that whole troops deserted. Stilicho let the rest go, and they went back to the Balkans. In Ravenna, behind its marshes, Honorius had found a safer home than Milan. In Rome the old walls were repaired."
+    facts:
+      - [Battle of Verona, "402 or 403, Roman victory"]
+      - [The western court, "in Ravenna from 402"]
+    markers:
       - kind: battle
         side: rom
         name: Battle of Verona
         date: 402 or 403
-        text: Alaric was beaten again and withdrew from Italy.
+        text: Alaric was beaten, surrounded and then let go.
         lonlat: [10.99, 45.44]
       - kind: capital
         side: rom
@@ -106,47 +276,157 @@ steps:
     arrows:
       - side: got
         label: Alaric
-        via: [[14.5, 46.0], [13.4, 45.8], [11.5, 45.4], [9.6, 45.4], [8.4, 44.9], [7.95, 44.7]]
-  - title: The sack of Rome
-    date: 408–410
-    when: "408"
-    borders: "410-08-24"
-    countries: [it]
+        via: [[11.0, 45.5], [11.9, 45.55], [12.6, 45.8], [13.4, 45.85], [14.5, 46.05], [16.0, 45.8]]
+  - title: Rome starves
+    date: autumn–December 408
+    when: "408-10"
+    borders: "408-11"
+    countries: [it, si]
+    commanders: [alaric]
     body:
-      - "In 408 Alaric demanded 4,000 pounds of gold for his services, and Stilicho persuaded the Senate to pay. Soon after, Honorius, convinced by Stilicho’s enemies that he was plotting, had him executed at Ravenna. Roman troops then killed the families of the barbarian soldiers in the Italian cities, and some 30,000 of these soldiers went over to Alaric, who marched on Rome and blockaded it until the Senate paid a huge ransom."
-      - "Honorius, safe in Ravenna, refused to give Alaric land and a command. In 409 Alaric besieged Rome again and had the Senate proclaim the senator Priscus Attalus emperor, but deposed him in 410 when talks with Honorius resumed and failed. On the night of 24 August 410 the Goths entered Rome by the Salarian Gate and plundered it for three days; the churches of Saint Peter and Saint Paul were respected as sanctuaries. The shock was felt across the empire, and moved Augustine to write The City of God. Alaric led his men south, planning to cross to Africa, but his fleet was wrecked, and he died at Consentia, where he was buried in the bed of the river Busento."
+      - "On 22 August 408 Honorius had Stilicho beheaded in Ravenna. Roman soldiers then murdered the wives and children of the foreign soldiers in the Italian cities, and Zosimus says that 30,000 of these men went over to Alaric. He offered peace for a moderate sum and an exchange of hostages. Honorius said no. Alaric marched from Noricum past Aquileia and over the Po, left Ravenna alone and stood before Rome in the autumn."
+      - "He closed the gates and the Tiber, on which the grain came up. The bread ration was cut to a half, then to a third. Hunger brought plague, and the dead lay in the streets because the cemeteries were outside the walls. Laeta, the widow of an emperor, fed as many as she could. The Senate had Stilicho’s widow Serena strangled, because it suspected her of helping the enemy."
+      - "Two envoys warned Alaric that the people of Rome were many and armed. “The thickest grass is easier to cut than the thinnest,” he said. He asked for all the gold, all the silver and all foreign slaves in the city. What would he leave them? “Their lives.” In the end he took a ransom, for which the Romans melted down statues of their gods, and went to Tuscany for the winter. Almost all the slaves of Rome ran away to him."
     facts:
-      - [Death of Stilicho, "22 August 408"]
-      - [Sack of Rome, "24–27 August 410"]
-      - [Death of Alaric, "late 410, at Consentia"]
+      - [Ransom, "5,000 pounds of gold, 30,000 of silver, 4,000 silk robes, 3,000 scarlet fleeces and 3,000 pounds of pepper"]
+      - [Slaves who joined the Goths, "40,000 (Zosimus)"]
     markers:
       - kind: event
         side: rom
         name: Ravenna
-        date: 408–410
-        text: Honorius had Stilicho executed here and refused Alaric’s terms.
+        date: 22 August 408
+        text: Stilicho was executed here. The Goths marched past the city.
         lonlat: [12.2, 44.42]
-      - kind: taken
+        lp: r
+      - kind: siege
         side: got
         name: Rome
-        date: 24 August 410
-        text: The Goths entered the city and plundered it for three days.
+        date: autumn 408
+        text: The city was starved until it paid.
         lonlat: [12.48, 41.89]
+        lp: l
+    arrows:
+      - side: got
+        label: Alaric
+        via: [[14.35, 46.65], [14.4, 46.1], [13.4, 45.8], [12.5, 45.65], [11.4, 45.3], [10.1, 45.15], [10.9, 44.7], [11.4, 44.45], [12.5, 44.03], [13.5, 43.5], [13.6, 42.9], [13.0, 42.45], [12.55, 41.98]]
+  - title: Alaric makes an emperor
+    date: 409 – July 410
+    when: "409"
+    borders: "409-12"
+    countries: [it]
+    commanders: [alaric]
+    body:
+      - "At Ariminum Alaric told the envoy Jovius what he wanted: gold and corn every year, and Venetia, Noricum and Dalmatia for his people. Jovius advised the emperor to add a high command. Honorius wrote back that no Goth would ever have it, and Jovius read the letter aloud in front of Alaric. Alaric lost his temper, thought better of it and sent bishops to ask for much less, only the poor land of Noricum on the Danube, and corn. The court had sworn by the emperor’s head never to make peace with him, and refused."
+      - "At the end of 409 he took Portus, the harbour with Rome’s grain, and the city gave in. The Senate made the prefect Attalus emperor at his word. Attalus named Alaric master of soldiers. The two marched on Ravenna, and Honorius had ships ready to flee, when some 4,000 soldiers landed from the East. The governor of Africa, loyal to Honorius, sent no more grain, and Rome starved again."
+      - "In the summer of 410 Alaric took the crown and purple robe off Attalus in front of the army at Ariminum and sent them to Honorius. The two were to meet near Ravenna. Sarus, a Goth in Roman service and an enemy of Alaric, attacked the camp with 300 men. Alaric blamed the emperor and turned towards Rome for the third time."
+    facts:
+      - [Alaric’s first demand, "Venetia, Noricum, Dalmatia, gold and corn"]
+      - [His last demand, "Noricum on the Danube, and corn"]
+      - [Attalus, "emperor from the end of 409 to the summer of 410"]
+    markers:
       - kind: event
+        side: none
+        name: Ariminum
+        date: 409 and 410
+        text: Talks with Jovius failed here, and here Attalus lost his crown.
+        lonlat: [12.57, 44.06]
+        lp: r
+      - kind: taken
         side: got
-        name: Consentia
-        date: late 410
-        text: Alaric died here and was buried in the bed of the Busento.
-        lonlat: [16.25, 39.3]
+        name: Portus
+        date: end of 409
+        text: Alaric took the harbour of Rome and its store of grain.
+        lonlat: [12.26, 41.78]
+        lp: l
+      - kind: siege
+        side: got
+        name: Ravenna
+        date: early 410
+        text: Honorius was about to flee when troops from the East arrived.
+        lonlat: [12.2, 44.42]
+        lp: l
     arrows:
       - side: got
         label: Alaric
         phase: 1
-        via: [[13.8, 45.9], [12.6, 45.2], [12.4, 44.0], [12.8, 43.0], [12.5, 41.95]]
+        via: [[11.6, 42.9], [12.1, 43.4], [12.4, 43.85], [12.55, 44.0]]
       - side: got
         label: Alaric
         phase: 2
-        via: [[12.6, 41.8], [14.2, 41.0], [15.6, 40.2], [16.2, 39.35]]
+        via: [[12.75, 43.95], [12.8, 43.4], [12.7, 42.8], [12.55, 42.3], [12.35, 41.85]]
+      - side: got
+        label: Alaric and Attalus
+        phase: 3
+        via: [[12.3, 41.98], [11.9, 42.8], [11.7, 43.6], [11.75, 44.2], [12.1, 44.38]]
+  - title: The sack of Rome
+    date: 24–27 August 410
+    when: "410-08"
+    borders: "410-08-24"
+    countries: [it]
+    commanders: [alaric]
+    body:
+      - "On 24 August 410 someone opened the Salarian Gate. Sozomen calls it treason. Procopius, over a century later, had heard two stories. In one, 300 young Goths had been given to the senators as slaves. In the other, the rich lady Proba let the enemy in because she could not bear to see the people starve."
+      - "The Goths plundered the city for three days. Houses near the gate burned, among them the palace that had belonged to the historian Sallust. Alaric ordered his men to spare everyone who had fled into the churches of Peter and Paul. Orosius tells of gold vessels carried through the streets to Saint Peter’s under Gothic guard, with the people singing behind them. Augustine, who wrote for the survivors, does not hide the rest: people were killed and could not be buried, women were raped, and many were led away as slaves."
+      - "No foreign enemy had taken Rome for 800 years. Refugees carried the news to Africa and Palestine. Pagans said that the old gods had left the city because it had left them, and Augustine began The City of God as an answer."
+    facts:
+      - [Sack of Rome, "24–27 August 410"]
+      - [Taken away, "Galla Placidia, the emperor’s sister, and many others"]
+      - [Dead, "not counted"]
+    markers:
+      - kind: taken
+        side: got
+        name: Rome
+        date: 24 August 410
+        text: The Goths came in by the Salarian Gate and plundered the city for three days.
+        lonlat: [12.48, 41.89]
+        lp: l
+    arrows:
+      - side: got
+        label: Alaric
+        via: [[12.2, 44.2], [12.75, 43.85], [12.75, 43.3], [12.7, 42.75], [12.55, 42.35], [12.5, 41.97]]
+  - title: The strait and the river
+    date: autumn 410
+    when: "410-10"
+    borders: "410-10"
+    countries: [it]
+    commanders: [alaric]
+    body:
+      - "Italy could not feed the Goths. Alaric led them south with their wagons, captives and booty, to cross to Africa, where Rome’s grain grew. They plundered Nola and Capua and passed by Naples. At Rhegium they collected ships and began to cross to Sicily. A storm wrecked the ships in the strait, in sight of those who were still on the shore. Olympiodorus heard another reason: a holy statue stood there and kept barbarians from crossing."
+      - "They turned back, and at Consentia Alaric fell ill and died, about forty years old. Jordanes, who wrote 140 years later, says that captives turned the river Busentus out of its bed and dug the grave there, that the river was let back over him and the treasure, and that the captives were then killed so that no one could tell the place. No older source has the story, and no one has found the grave."
+    facts:
+      - [Death of Alaric, "late 410, or early 411"]
+      - [His successor, "Athaulf, his wife’s brother"]
+    markers:
+      - kind: taken
+        side: got
+        name: Nola
+        date: autumn 410
+        text: The Goths plundered the town and took its bishop Paulinus prisoner, as Augustine tells.
+        lonlat: [14.53, 40.93]
+        lp: r
+      - kind: event
+        side: got
+        name: Rhegium
+        date: autumn 410
+        text: A storm wrecked the ships in the strait.
+        lonlat: [15.65, 38.11]
+        lp: r
+      - kind: event
+        side: got
+        name: Consentia
+        date: late 410
+        text: Alaric died here. By Jordanes’s story he was buried in the bed of the Busentus.
+        lonlat: [16.25, 39.3]
+        lp: r
+    arrows:
+      - side: got
+        label: Alaric
+        phase: 1
+        via: [[12.55, 41.85], [13.4, 41.45], [14.2, 41.1], [14.55, 40.9], [15.2, 40.5], [15.8, 40.1], [16.2, 39.4], [16.15, 38.8], [15.75, 38.2]]
+      - side: got
+        label: Alaric
+        phase: 2
+        via: [[15.85, 38.3], [16.3, 38.85], [16.3, 39.2]]
 outcome:
   title: Rome sacked, but no land won
   body:
