@@ -2,7 +2,7 @@ id: zulu-civil-war-1856
 name: Zulu civil war of 1856
 start: "1856"
 end: "1856-12-02"
-tier: C
+tier: B
 summary: "The succession war between two sons of King Mpande, decided at the battle of Ndondakusuka on the lower Tugela. Mpande, who had ruled the Zulu kingdom since 1840, named no heir, and in the 1850s his sons Cetshwayo, the eldest, and Mbuyazi, whom the king was thought to favour, built up rival followings: Cetshwayo’s party called itself the uSuthu, Mbuyazi’s the iziGqoza. In 1856 Mpande gave Mbuyazi land near the Tugela, and Mbuyazi moved south with his followers, their families and cattle, hoping for support from the Colony of Natal across the river. Cetshwayo followed with a larger army. On 2 December 1856, with the Tugela in flood behind them, the iziGqoza, about 7,000 fighting men, with the hunter John Dunn and a small party of Natal border police and African hunters on their side, were attacked by some 15,000 to 20,000 uSuthu near Ndondakusuka hill. Mbuyazi’s army broke, and his people were driven into the river: Mbuyazi and five of his brothers were killed, and the uSuthu killed many of the women and children who had come with the iziGqoza. Estimates of the dead, combatants and others, run to about 20,000, though no count was made; the place where the bodies washed up was afterwards called Mathambo, “the bones”. Cetshwayo was from then on the effective heir and, as Mpande aged, the real power in the kingdom; Mpande died in 1872 and Cetshwayo was installed in 1873. Dunn made his peace with him and became his adviser and a Zulu chief."
 countries: [za]
 sides:
@@ -20,6 +20,7 @@ sides:
     success: iziGqoza success
 notes:
   - The figure of about 20,000 dead, including non-combatants, follows the historian Ian Knight; contemporary accounts from Natal, where survivors and refugees arrived, describe the river full of bodies but give no reliable count.
+  - "Positions are approximate. The hill of Ndondakusuka, which gave the battle its name, was a homestead on the Zulu bank of the lower Tugela, a few kilometres from the ford."
 sources:
   - title: Battle of Ndondakusuka (Wikipedia)
     url: https://en.wikipedia.org/wiki/Battle_of_Ndondakusuka
@@ -29,3 +30,94 @@ sources:
     url: https://en.wikipedia.org/wiki/Mpande
   - title: John Dunn (Wikipedia)
     url: https://en.wikipedia.org/wiki/John_Robert_Dunn
+steps:
+  - title: Two princes
+    date: 1840 – November 1856
+    when: "1856-11"
+    borders: "1856-11-15"
+    countries: [za]
+    commanders: [cetshwayo]
+    body:
+      - "Mpande had made himself king with Boer help in 1840 and did not say who should follow him. Cetshwayo was his eldest son. But the king preferred Mbuyazi, whose mother had come to him from Shaka’s household. When an ox was killed and shields were cut from its hide, Mpande ordered the best side to go to Mbuyazi. A councillor warned him that this meant putting Cetshwayo aside. The king did not take it back."
+      - "Young men chose their prince. Cetshwayo’s party, the uSuthu, grew much larger than Mbuyazi’s iziGqoza. In 1856 Mpande gave Mbuyazi land in the south, by the border with Natal, where help might be found. In November Mbuyazi moved there with his fighting men, their families and their cattle, and Cetshwayo called up his followers and came after him."
+    facts:
+      - [Mpande becomes king, "1840"]
+      - [uSuthu, "15,000 to 20,000 men (estimate)"]
+      - [iziGqoza, "about 7,000 men, with their families"]
+    markers:
+      - kind: capital
+        name: Nodwengu
+        date: 1840–1873
+        text: Mpande’s royal homestead by the White Mfolozi.
+        lonlat: [31.40, -28.30]
+        lp: t
+      - kind: event
+        side: usu
+        name: Eshowe
+        date: about 1826
+        text: Cetshwayo was born in this district.
+        lonlat: [31.47, -28.89]
+        lp: l
+      - kind: event
+        side: izi
+        name: The border with Natal
+        date: November 1856
+        text: Mbuyazi camped above the lower Tugela with his people and hoped for help from the other bank.
+        lonlat: [31.42, -29.17]
+        lp: r
+    arrows:
+      - side: izi
+        label: Mbuyazi
+        phase: 1
+        via: [[31.62, -28.62], [31.58, -28.85], [31.48, -29.13]]
+      - side: usu
+        label: Cetshwayo
+        phase: 2
+        via: [[31.70, -28.55], [31.70, -28.85], [31.58, -29.07]]
+  - title: Ndondakusuka
+    date: 2 December 1856
+    when: "1856-12-02"
+    borders: "1856-12-02"
+    countries: [za]
+    commanders: [cetshwayo]
+    view:
+      center: [31.44, -29.18]
+      size: [40, 34]
+    body:
+      - "Mbuyazi had the river behind him, and the summer rains had filled it. He had asked for help in Natal and got John Dunn, a young hunter, with 35 border police and about a hundred African hunters. His men burned a line in the grass and swore not to step back over it. They threw back Cetshwayo’s first attack. Then Cetshwayo sent in his reserves, his own close followers and the Mandlakazi, and Mbuyazi’s army broke."
+      - "The families were caught between the spears and the water. The uSuthu killed men, women and children on the bank, and many others drowned. Dunn got away in a boat. Mbuyazi and five more of the king’s sons were dead. Nobody counted the bodies. The usual figure of 20,000 is an estimate, but people in Natal saw them wash up along the coast, and the place was called Mathambo, “the bones”."
+    facts:
+      - [Battle of Ndondakusuka, "2 December 1856, Cetshwayo’s victory"]
+      - [Killed, "perhaps 20,000, most of them not soldiers (estimate)"]
+    markers:
+      - kind: battle
+        side: usu
+        name: Ndondakusuka
+        date: 2 December 1856
+        text: Mbuyazi’s army was overwhelmed with the flooded river behind it (marker approximate).
+        lonlat: [31.42, -29.16]
+        lp: t
+      - kind: event
+        name: Mathambo
+        date: December 1856
+        text: The dead were washed up near the mouth of the Tugela (marker approximate).
+        lonlat: [31.50, -29.225]
+        lp: r
+    arrows:
+      - side: usu
+        label: Cetshwayo
+        phase: 1
+        via: [[31.50, -29.06], [31.47, -29.11], [31.43, -29.15]]
+      - side: izi
+        phase: 2
+        via: [[31.42, -29.17], [31.43, -29.19], [31.46, -29.21]]
+outcome:
+  title: One heir left
+  body:
+    - "Cetshwayo had won. When he brought his father the cattle that he had taken from Mbuyazi’s people, Mpande would not have them and sent him away. Yet there was no other heir of his strength left. The old king kept his title and Cetshwayo had more and more of the power."
+    - "In 1861 Mpande and the colony of Natal recognised him as heir. In that year he also had his father’s favourite wife, Nomantshali, killed with some of her children, because he feared another rival. Another son of the king, Mthonga, fled to the Boers, and Cetshwayo had to bargain with them to get him back."
+  facts:
+    - [Result, "uSuthu victory; Cetshwayo becomes the heir"]
+    - [Dead, "perhaps 20,000 (estimate), with Mbuyazi and five other sons of the king"]
+    - [Recognised as heir, "1861"]
+    - [Treaties, "none"]

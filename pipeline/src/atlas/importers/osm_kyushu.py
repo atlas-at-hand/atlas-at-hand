@@ -1,4 +1,4 @@
-"""Today's Kyūshū in Japan from OpenStreetMap (osm.py reads it), for the ground of Nagasaki in August 1945."""
+"""Today's Kyūshū in Japan from OpenStreetMap (osm.py reads it), for the grounds of Hakata Bay and of Nagasaki in August 1945."""
 
 from atlas.fetch import Download
 

@@ -1,0 +1,1616 @@
+id: hakata-bay-1274
+name: "The Mongol landings at Hakata Bay"
+kind: battle
+summary: "In 1274 and again in 1281 Kublai Khan’s fleets cross to Kyushu. Koreans and southern Chinese have to build them, sail them and die on them. The first fleet leaves after a day of fighting, the second is broken by a storm in August. Was there a storm in 1274 too?"
+checked: false
+war: mongol-invasions-of-japan
+step: 3
+start: 1274-11-01T12:00
+end: 1281-08-24T18:00
+view: {center: [130.375, 33.605], size_km: [15, 11.5]}
+sides:
+  - {id: japan, name: "Japan", ink: blue}
+  - {id: yuan, name: "Yuan and Goryeo", ink: red}
+  - {id: people, name: "Townspeople", ink: gold}
+  - {id: fires, name: "Fires", ink: orange}
+units:
+  - id: east-1
+    side: yuan
+    name: "The fleet from Goryeo"
+    short: "Fleet from Goryeo"
+    type: ship
+    strength: 100
+    track:
+      - {t: 1274-11-01T12:00, at: [128.57826, 35.17136], state: formed, note: "900 ships for the war lie in the bay of Happo. Goryeo has had to build them.", frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T08:00, at: [128.57752, 35.17194], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T10:29, at: [128.60252, 35.11694], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T14:23, at: [128.68752, 35.05694], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T17:49, at: [128.77252, 35.01694], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-03T03:37, at: [128.87752, 34.80194], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-03T21:01, at: [129.06752, 34.42194], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-04T04:00, at: [129.16252, 34.27694], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-04T05:00, at: [129.16803, 34.26510], state: formed, note: "The fleet lies off Tsushima.", frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-12T16:00, at: [129.16803, 34.26510], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-12T18:00, at: [129.13103, 34.14310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-12T21:27, at: [129.17603, 34.05810], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-13T07:05, at: [129.42603, 33.90310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-13T14:00, at: [129.63103, 33.82810], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-13T15:00, at: [129.63603, 33.82310], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-17T06:00, at: [129.63603, 33.82310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-17T07:00, at: [129.65702, 33.88733], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-17T13:56, at: [129.79702, 33.89233], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T08:03, at: [130.12702, 33.76233], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T17:05, at: [130.25202, 33.65233], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T20:00, at: [130.28202, 33.61033], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T22:00, at: [130.32504, 33.61688], state: formed, facing: 180, note: "The fleet lies in Hakata Bay. Where the ships lay is a guess.", frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T00:30, at: [130.32504, 33.61688], state: moving, facing: 330, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T01:00, at: [130.28202, 33.61033], state: moving, note: "The fleet leaves in the night, or was driven out. The accounts differ.", frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T02:13, at: [130.25202, 33.65233], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T06:00, at: [130.12702, 33.76233], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T07:30, at: [130.04603, 33.85310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-21T09:42, at: [129.79603, 33.95310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-22T11:01, at: [129.54603, 34.03310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-24T00:02, at: [129.47603, 34.35310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-26T12:00, at: [129.14603, 34.80310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-26T18:00, at: [128.87752, 34.80194], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-28T02:57, at: [128.77252, 35.01694], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-28T14:29, at: [128.68752, 35.05694], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-29T03:38, at: [128.60252, 35.11694], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-29T12:00, at: [128.57752, 35.17194], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-12-10T12:00, at: [128.57826, 35.17136], state: gone, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-20T12:00, at: [128.57826, 35.17136], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-22T08:00, at: [128.57752, 35.17194], state: moving, note: "The Eastern Route army sails from Happo, again with 900 ships.", frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-22T14:20, at: [128.60252, 35.11694], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-23T00:20, at: [128.68752, 35.05694], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-23T09:05, at: [128.77252, 35.01694], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-24T10:07, at: [128.87752, 34.80194], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-24T18:00, at: [128.82752, 34.86194], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-08T06:00, at: [128.82603, 34.86310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-08T08:00, at: [128.87603, 34.80310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-09T02:33, at: [129.06603, 34.42310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-09T10:00, at: [129.16103, 34.27810], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-12T06:00, at: [129.16803, 34.26510], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-12T10:00, at: [129.13103, 34.14310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-12T17:58, at: [129.17603, 34.05810], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-13T16:14, at: [129.42603, 33.90310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-14T08:00, at: [129.64603, 33.88810], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-14T12:00, at: [129.73653, 33.88771], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-22T06:00, at: [129.73653, 33.88771], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-22T20:00, at: [130.12653, 33.76271], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-23T06:00, at: [130.24902, 33.66433], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-23T10:00, at: [130.26828, 33.65491], state: formed, facing: 140, note: "They anchor at the island of Shika, away from the wall.", frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-24T23:00, at: [130.26828, 33.65491], state: engaged, facing: 140, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-28T06:00, at: [130.26828, 33.65491], state: engaged, facing: 140, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-01T18:00, at: [130.26828, 33.65491], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-02T02:00, at: [130.12702, 33.76233], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-02T18:00, at: [129.73653, 33.88771], state: formed, note: "They have gone back to Iki to wait for the ships from the south.", frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-16T06:00, at: [129.73653, 33.88771], state: engaged, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-20T06:00, at: [129.73653, 33.88771], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-20T14:00, at: [129.59653, 33.75271], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-21T08:00, at: [129.47202, 33.47733], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-11T18:00, at: [129.47202, 33.47733], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T03:00, at: [129.59702, 33.49233], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T12:00, at: [129.74153, 33.49471], state: formed, facing: 200, note: "Both fleets lie off Takashima.", frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-15T21:00, at: [129.74153, 33.49471], state: engaged, facing: 200, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-16T05:00, at: [129.74204, 33.49588], state: formed, note: "Goryeo’s ships hold together better than the others, says an official at Kublai’s court.", frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-19T06:00, at: [129.74204, 33.49588], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-19T18:00, at: [129.64504, 33.85388], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-20T18:00, at: [129.47504, 34.45388], state: gone, frontage_m: 60, depth_m: 220}
+  - id: east-2
+    side: yuan
+    name: "Ships of the fleet from Goryeo"
+    short: "Fleet from Goryeo"
+    type: ship
+    strength: 100
+    named: false
+    track:
+      - {t: 1274-11-01T12:00, at: [128.58000, 35.17136], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T08:00, at: [128.58000, 35.17194], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T10:29, at: [128.60500, 35.11694], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T14:23, at: [128.69000, 35.05694], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T17:49, at: [128.77500, 35.01694], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-03T03:37, at: [128.88000, 34.80194], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-03T21:01, at: [129.07000, 34.42194], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-04T04:00, at: [129.16500, 34.27694], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-04T05:00, at: [129.17200, 34.26510], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-12T16:00, at: [129.17200, 34.26510], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-12T18:00, at: [129.13500, 34.14310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-12T21:27, at: [129.18000, 34.05810], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-13T07:05, at: [129.43000, 33.90310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-13T14:00, at: [129.63500, 33.82810], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-13T15:00, at: [129.64000, 33.82310], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-17T06:00, at: [129.64000, 33.82310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-17T07:00, at: [129.66000, 33.88733], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-17T13:56, at: [129.80000, 33.89233], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T08:03, at: [130.13000, 33.76233], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T17:05, at: [130.25500, 33.65233], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T20:00, at: [130.28500, 33.61033], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T22:00, at: [130.33000, 33.61688], state: formed, facing: 180, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T00:30, at: [130.33000, 33.61688], state: moving, facing: 330, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T01:00, at: [130.28500, 33.61033], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T02:13, at: [130.25500, 33.65233], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T06:00, at: [130.13000, 33.76233], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T07:30, at: [130.05000, 33.85310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-21T09:42, at: [129.80000, 33.95310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-22T11:01, at: [129.55000, 34.03310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-24T00:02, at: [129.48000, 34.35310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-26T12:00, at: [129.15000, 34.80310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-26T18:00, at: [128.88000, 34.80194], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-28T02:57, at: [128.77500, 35.01694], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-28T14:29, at: [128.69000, 35.05694], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-29T03:38, at: [128.60500, 35.11694], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-29T12:00, at: [128.58000, 35.17194], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-12-10T12:00, at: [128.58000, 35.17136], state: gone, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-20T12:00, at: [128.58000, 35.17136], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-22T08:00, at: [128.58000, 35.17194], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-22T14:20, at: [128.60500, 35.11694], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-23T00:20, at: [128.69000, 35.05694], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-23T09:05, at: [128.77500, 35.01694], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-24T10:07, at: [128.88000, 34.80194], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-24T18:00, at: [128.83000, 34.86194], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-08T06:00, at: [128.83000, 34.86310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-08T08:00, at: [128.88000, 34.80310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-09T02:33, at: [129.07000, 34.42310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-09T10:00, at: [129.16500, 34.27810], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-12T06:00, at: [129.17200, 34.26510], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-12T10:00, at: [129.13500, 34.14310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-12T17:58, at: [129.18000, 34.05810], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-13T16:14, at: [129.43000, 33.90310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-14T08:00, at: [129.65000, 33.88810], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-14T12:00, at: [129.74000, 33.88771], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-22T06:00, at: [129.74000, 33.88771], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-22T20:00, at: [130.13000, 33.76271], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-23T06:00, at: [130.25200, 33.66433], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-23T10:00, at: [130.27200, 33.65491], state: formed, facing: 140, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-24T23:00, at: [130.27200, 33.65491], state: engaged, facing: 140, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-28T06:00, at: [130.27200, 33.65491], state: engaged, facing: 140, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-01T18:00, at: [130.27200, 33.65491], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-02T02:00, at: [130.13000, 33.76233], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-02T18:00, at: [129.74000, 33.88771], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-16T06:00, at: [129.74000, 33.88771], state: engaged, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-20T06:00, at: [129.74000, 33.88771], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-20T14:00, at: [129.60000, 33.75271], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-21T08:00, at: [129.47500, 33.47733], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-11T18:00, at: [129.47500, 33.47733], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T03:00, at: [129.60000, 33.49233], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T12:00, at: [129.74500, 33.49471], state: formed, facing: 200, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-15T21:00, at: [129.74500, 33.49471], state: engaged, facing: 200, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-16T05:00, at: [129.74700, 33.49588], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-19T06:00, at: [129.74700, 33.49588], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-19T18:00, at: [129.65000, 33.85388], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-20T18:00, at: [129.48000, 34.45388], state: gone, frontage_m: 60, depth_m: 220}
+  - id: east-3
+    side: yuan
+    name: "Ships of the fleet from Goryeo"
+    short: "Fleet from Goryeo"
+    type: ship
+    strength: 100
+    named: false
+    track:
+      - {t: 1274-11-01T12:00, at: [128.58174, 35.17136], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T08:00, at: [128.58248, 35.17194], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T10:29, at: [128.60748, 35.11694], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T14:23, at: [128.69248, 35.05694], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T17:49, at: [128.77748, 35.01694], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-03T03:37, at: [128.88248, 34.80194], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-03T21:01, at: [129.07248, 34.42194], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-04T04:00, at: [129.16748, 34.27694], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-04T05:00, at: [129.17597, 34.26510], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-12T16:00, at: [129.17597, 34.26510], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-12T18:00, at: [129.13897, 34.14310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-12T21:27, at: [129.18397, 34.05810], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-13T07:05, at: [129.43397, 33.90310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-13T14:00, at: [129.63897, 33.82810], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-13T15:00, at: [129.64397, 33.82310], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-17T06:00, at: [129.64397, 33.82310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-17T07:00, at: [129.66298, 33.88733], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-17T13:56, at: [129.80298, 33.89233], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T08:03, at: [130.13298, 33.76233], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T17:05, at: [130.25798, 33.65233], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T20:00, at: [130.28798, 33.61033], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T22:00, at: [130.33496, 33.61688], state: formed, facing: 180, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T00:30, at: [130.33496, 33.61688], state: moving, facing: 330, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T01:00, at: [130.28798, 33.61033], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T02:13, at: [130.25798, 33.65233], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T06:00, at: [130.13298, 33.76233], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T07:30, at: [130.05397, 33.85310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-21T09:42, at: [129.80397, 33.95310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-22T11:01, at: [129.55397, 34.03310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-24T00:02, at: [129.48397, 34.35310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-26T12:00, at: [129.15397, 34.80310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-26T18:00, at: [128.88248, 34.80194], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-28T02:57, at: [128.77748, 35.01694], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-28T14:29, at: [128.69248, 35.05694], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-29T03:38, at: [128.60748, 35.11694], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-29T12:00, at: [128.58248, 35.17194], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-12-10T12:00, at: [128.58174, 35.17136], state: gone, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-20T12:00, at: [128.58174, 35.17136], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-22T08:00, at: [128.58248, 35.17194], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-22T14:20, at: [128.60748, 35.11694], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-23T00:20, at: [128.69248, 35.05694], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-23T09:05, at: [128.77748, 35.01694], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-24T10:07, at: [128.88248, 34.80194], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-24T18:00, at: [128.83248, 34.86194], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-08T06:00, at: [128.83397, 34.86310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-08T08:00, at: [128.88397, 34.80310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-09T02:33, at: [129.07397, 34.42310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-09T10:00, at: [129.16897, 34.27810], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-12T06:00, at: [129.17597, 34.26510], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-12T10:00, at: [129.13897, 34.14310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-12T17:58, at: [129.18397, 34.05810], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-13T16:14, at: [129.43397, 33.90310], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-14T08:00, at: [129.65397, 33.88810], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-14T12:00, at: [129.74347, 33.88771], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-22T06:00, at: [129.74347, 33.88771], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-22T20:00, at: [130.13347, 33.76271], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-23T06:00, at: [130.25498, 33.66433], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-23T10:00, at: [130.27572, 33.65491], state: formed, facing: 140, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-24T23:00, at: [130.27572, 33.65491], state: engaged, facing: 140, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-28T06:00, at: [130.27572, 33.65491], state: engaged, facing: 140, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-01T18:00, at: [130.27572, 33.65491], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-02T02:00, at: [130.13298, 33.76233], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-02T18:00, at: [129.74347, 33.88771], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-16T06:00, at: [129.74347, 33.88771], state: engaged, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-20T06:00, at: [129.74347, 33.88771], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-20T14:00, at: [129.60347, 33.75271], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-21T08:00, at: [129.47798, 33.47733], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-11T18:00, at: [129.47798, 33.47733], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T03:00, at: [129.60298, 33.49233], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T12:00, at: [129.74847, 33.49471], state: formed, facing: 200, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-15T21:00, at: [129.74847, 33.49471], state: engaged, facing: 200, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-16T00:30, at: [129.75097, 33.48910], state: destroyed, frontage_m: 60, depth_m: 220}
+  - id: east-4
+    side: yuan
+    name: "Ships of the fleet from Goryeo"
+    short: "Fleet from Goryeo"
+    type: ship
+    strength: 100
+    named: false
+    track:
+      - {t: 1274-11-01T12:00, at: [128.57826, 35.17000], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T08:00, at: [128.57752, 35.17000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T10:29, at: [128.60252, 35.11500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T14:23, at: [128.68752, 35.05500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T17:49, at: [128.77252, 35.01500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-03T03:37, at: [128.87752, 34.80000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-03T21:01, at: [129.06752, 34.42000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-04T04:00, at: [129.16252, 34.27500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-04T05:00, at: [129.16803, 34.26200], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-12T16:00, at: [129.16803, 34.26200], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-12T18:00, at: [129.13103, 34.14000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-12T21:27, at: [129.17603, 34.05500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-13T07:05, at: [129.42603, 33.90000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-13T14:00, at: [129.63103, 33.82500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-13T15:00, at: [129.63603, 33.82000], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-17T06:00, at: [129.63603, 33.82000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-17T07:00, at: [129.65702, 33.88500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-17T13:56, at: [129.79702, 33.89000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T08:03, at: [130.12702, 33.76000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T17:05, at: [130.25202, 33.65000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T20:00, at: [130.28202, 33.60800], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T22:00, at: [130.32504, 33.61300], state: formed, facing: 180, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T00:30, at: [130.32504, 33.61300], state: moving, facing: 330, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T01:00, at: [130.28202, 33.60800], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T02:13, at: [130.25202, 33.65000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T06:00, at: [130.12702, 33.76000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T07:30, at: [130.04603, 33.85000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-21T09:42, at: [129.79603, 33.95000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-22T11:01, at: [129.54603, 34.03000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-24T00:02, at: [129.47603, 34.35000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-26T12:00, at: [129.14603, 34.80000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-26T18:00, at: [128.87752, 34.80000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-28T02:57, at: [128.77252, 35.01500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-28T14:29, at: [128.68752, 35.05500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-29T03:38, at: [128.60252, 35.11500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-29T12:00, at: [128.57752, 35.17000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-12-10T12:00, at: [128.57826, 35.17000], state: gone, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-20T12:00, at: [128.57826, 35.17000], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-22T08:00, at: [128.57752, 35.17000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-22T14:20, at: [128.60252, 35.11500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-23T00:20, at: [128.68752, 35.05500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-23T09:05, at: [128.77252, 35.01500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-24T10:07, at: [128.87752, 34.80000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-24T18:00, at: [128.82752, 34.86000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-08T06:00, at: [128.82603, 34.86000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-08T08:00, at: [128.87603, 34.80000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-09T02:33, at: [129.06603, 34.42000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-09T10:00, at: [129.16103, 34.27500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-12T06:00, at: [129.16803, 34.26200], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-12T10:00, at: [129.13103, 34.14000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-12T17:58, at: [129.17603, 34.05500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-13T16:14, at: [129.42603, 33.90000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-14T08:00, at: [129.64603, 33.88500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-14T12:00, at: [129.73653, 33.88500], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-22T06:00, at: [129.73653, 33.88500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-22T20:00, at: [130.12653, 33.76000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-23T06:00, at: [130.24902, 33.66200], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-23T10:00, at: [130.26828, 33.65200], state: formed, facing: 140, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-24T23:00, at: [130.26828, 33.65200], state: engaged, facing: 140, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-28T06:00, at: [130.26828, 33.65200], state: engaged, facing: 140, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-01T18:00, at: [130.26828, 33.65200], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-02T02:00, at: [130.12702, 33.76000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-02T18:00, at: [129.73653, 33.88500], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-16T06:00, at: [129.73653, 33.88500], state: engaged, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-20T06:00, at: [129.73653, 33.88500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-20T14:00, at: [129.59653, 33.75000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-21T08:00, at: [129.47202, 33.47500], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-11T18:00, at: [129.47202, 33.47500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T03:00, at: [129.59702, 33.49000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T12:00, at: [129.74153, 33.49200], state: formed, facing: 200, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-15T21:00, at: [129.74153, 33.49200], state: engaged, facing: 200, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-16T05:00, at: [129.74204, 33.49200], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-19T06:00, at: [129.74204, 33.49200], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-19T18:00, at: [129.64504, 33.85000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-20T18:00, at: [129.47504, 34.45000], state: gone, frontage_m: 60, depth_m: 220}
+  - id: east-5
+    side: yuan
+    name: "Ships of the fleet from Goryeo"
+    short: "Fleet from Goryeo"
+    type: ship
+    strength: 100
+    named: false
+    track:
+      - {t: 1274-11-01T12:00, at: [128.58000, 35.17000], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T08:00, at: [128.58000, 35.17000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T10:29, at: [128.60500, 35.11500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T14:23, at: [128.69000, 35.05500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T17:49, at: [128.77500, 35.01500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-03T03:37, at: [128.88000, 34.80000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-03T21:01, at: [129.07000, 34.42000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-04T04:00, at: [129.16500, 34.27500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-04T05:00, at: [129.17200, 34.26200], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-12T16:00, at: [129.17200, 34.26200], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-12T18:00, at: [129.13500, 34.14000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-12T21:27, at: [129.18000, 34.05500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-13T07:05, at: [129.43000, 33.90000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-13T14:00, at: [129.63500, 33.82500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-13T15:00, at: [129.64000, 33.82000], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-17T06:00, at: [129.64000, 33.82000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-17T07:00, at: [129.66000, 33.88500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-17T13:56, at: [129.80000, 33.89000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T08:03, at: [130.13000, 33.76000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T17:05, at: [130.25500, 33.65000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T20:00, at: [130.28500, 33.60800], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T22:00, at: [130.33000, 33.61300], state: formed, facing: 180, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T00:30, at: [130.33000, 33.61300], state: moving, facing: 330, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T01:00, at: [130.28500, 33.60800], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T02:13, at: [130.25500, 33.65000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T06:00, at: [130.13000, 33.76000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T07:30, at: [130.05000, 33.85000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-21T09:42, at: [129.80000, 33.95000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-22T11:01, at: [129.55000, 34.03000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-24T00:02, at: [129.48000, 34.35000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-26T12:00, at: [129.15000, 34.80000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-26T18:00, at: [128.88000, 34.80000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-28T02:57, at: [128.77500, 35.01500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-28T14:29, at: [128.69000, 35.05500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-29T03:38, at: [128.60500, 35.11500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-29T12:00, at: [128.58000, 35.17000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-12-10T12:00, at: [128.58000, 35.17000], state: gone, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-20T12:00, at: [128.58000, 35.17000], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-22T08:00, at: [128.58000, 35.17000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-22T14:20, at: [128.60500, 35.11500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-23T00:20, at: [128.69000, 35.05500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-23T09:05, at: [128.77500, 35.01500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-24T10:07, at: [128.88000, 34.80000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-24T18:00, at: [128.83000, 34.86000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-08T06:00, at: [128.83000, 34.86000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-08T08:00, at: [128.88000, 34.80000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-09T02:33, at: [129.07000, 34.42000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-09T10:00, at: [129.16500, 34.27500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-12T06:00, at: [129.17200, 34.26200], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-12T10:00, at: [129.13500, 34.14000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-12T17:58, at: [129.18000, 34.05500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-13T16:14, at: [129.43000, 33.90000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-14T08:00, at: [129.65000, 33.88500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-14T12:00, at: [129.74000, 33.88500], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-22T06:00, at: [129.74000, 33.88500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-22T20:00, at: [130.13000, 33.76000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-23T06:00, at: [130.25200, 33.66200], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-23T10:00, at: [130.27200, 33.65200], state: formed, facing: 140, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-24T23:00, at: [130.27200, 33.65200], state: engaged, facing: 140, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-28T06:00, at: [130.27200, 33.65200], state: engaged, facing: 140, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-01T18:00, at: [130.27200, 33.65200], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-02T02:00, at: [130.13000, 33.76000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-02T18:00, at: [129.74000, 33.88500], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-16T06:00, at: [129.74000, 33.88500], state: engaged, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-20T06:00, at: [129.74000, 33.88500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-20T14:00, at: [129.60000, 33.75000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-21T08:00, at: [129.47500, 33.47500], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-11T18:00, at: [129.47500, 33.47500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T03:00, at: [129.60000, 33.49000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T12:00, at: [129.74500, 33.49200], state: formed, facing: 200, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-15T21:00, at: [129.74500, 33.49200], state: engaged, facing: 200, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-16T05:00, at: [129.74700, 33.49200], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-19T06:00, at: [129.74700, 33.49200], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-19T18:00, at: [129.65000, 33.85000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-20T18:00, at: [129.48000, 34.45000], state: gone, frontage_m: 60, depth_m: 220}
+  - id: east-6
+    side: yuan
+    name: "Ships of the fleet from Goryeo"
+    short: "Fleet from Goryeo"
+    type: ship
+    strength: 100
+    named: false
+    track:
+      - {t: 1274-11-01T12:00, at: [128.58174, 35.17000], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T08:00, at: [128.58248, 35.17000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T10:29, at: [128.60748, 35.11500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T14:23, at: [128.69248, 35.05500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T17:49, at: [128.77748, 35.01500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-03T03:37, at: [128.88248, 34.80000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-03T21:01, at: [129.07248, 34.42000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-04T04:00, at: [129.16748, 34.27500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-04T05:00, at: [129.17597, 34.26200], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-12T16:00, at: [129.17597, 34.26200], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-12T18:00, at: [129.13897, 34.14000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-12T21:27, at: [129.18397, 34.05500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-13T07:05, at: [129.43397, 33.90000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-13T14:00, at: [129.63897, 33.82500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-13T15:00, at: [129.64397, 33.82000], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-17T06:00, at: [129.64397, 33.82000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-17T07:00, at: [129.66298, 33.88500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-17T13:56, at: [129.80298, 33.89000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T08:03, at: [130.13298, 33.76000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T17:05, at: [130.25798, 33.65000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T20:00, at: [130.28798, 33.60800], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T22:00, at: [130.33496, 33.61300], state: formed, facing: 180, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T00:30, at: [130.33496, 33.61300], state: moving, facing: 330, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T01:00, at: [130.28798, 33.60800], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T02:13, at: [130.25798, 33.65000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T06:00, at: [130.13298, 33.76000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T07:30, at: [130.05397, 33.85000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-21T09:42, at: [129.80397, 33.95000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-22T11:01, at: [129.55397, 34.03000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-24T00:02, at: [129.48397, 34.35000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-26T12:00, at: [129.15397, 34.80000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-26T18:00, at: [128.88248, 34.80000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-28T02:57, at: [128.77748, 35.01500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-28T14:29, at: [128.69248, 35.05500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-29T03:38, at: [128.60748, 35.11500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-29T12:00, at: [128.58248, 35.17000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-12-10T12:00, at: [128.58174, 35.17000], state: gone, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-20T12:00, at: [128.58174, 35.17000], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-22T08:00, at: [128.58248, 35.17000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-22T14:20, at: [128.60748, 35.11500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-23T00:20, at: [128.69248, 35.05500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-23T09:05, at: [128.77748, 35.01500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-24T10:07, at: [128.88248, 34.80000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-24T18:00, at: [128.83248, 34.86000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-08T06:00, at: [128.83397, 34.86000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-08T08:00, at: [128.88397, 34.80000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-09T02:33, at: [129.07397, 34.42000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-09T10:00, at: [129.16897, 34.27500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-12T06:00, at: [129.17597, 34.26200], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-12T10:00, at: [129.13897, 34.14000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-12T17:58, at: [129.18397, 34.05500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-13T16:14, at: [129.43397, 33.90000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-14T08:00, at: [129.65397, 33.88500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-14T12:00, at: [129.74347, 33.88500], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-22T06:00, at: [129.74347, 33.88500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-22T20:00, at: [130.13347, 33.76000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-23T06:00, at: [130.25498, 33.66200], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-23T10:00, at: [130.27572, 33.65200], state: formed, facing: 140, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-24T23:00, at: [130.27572, 33.65200], state: engaged, facing: 140, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-28T06:00, at: [130.27572, 33.65200], state: engaged, facing: 140, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-01T18:00, at: [130.27572, 33.65200], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-02T02:00, at: [130.13298, 33.76000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-02T18:00, at: [129.74347, 33.88500], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-16T06:00, at: [129.74347, 33.88500], state: engaged, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-20T06:00, at: [129.74347, 33.88500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-20T14:00, at: [129.60347, 33.75000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-21T08:00, at: [129.47798, 33.47500], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-11T18:00, at: [129.47798, 33.47500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T03:00, at: [129.60298, 33.49000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T12:00, at: [129.74847, 33.49200], state: formed, facing: 200, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-15T21:00, at: [129.74847, 33.49200], state: engaged, facing: 200, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-16T00:30, at: [129.75097, 33.48600], state: destroyed, frontage_m: 60, depth_m: 220}
+  - id: east-7
+    side: yuan
+    name: "Ships of the fleet from Goryeo"
+    short: "Fleet from Goryeo"
+    type: ship
+    strength: 100
+    named: false
+    track:
+      - {t: 1274-11-01T12:00, at: [128.57826, 35.16864], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T08:00, at: [128.57752, 35.16806], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T10:29, at: [128.60252, 35.11306], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T14:23, at: [128.68752, 35.05306], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T17:49, at: [128.77252, 35.01306], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-03T03:37, at: [128.87752, 34.79806], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-03T21:01, at: [129.06752, 34.41806], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-04T04:00, at: [129.16252, 34.27306], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-04T05:00, at: [129.16803, 34.25890], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-12T16:00, at: [129.16803, 34.25890], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-12T18:00, at: [129.13103, 34.13690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-12T21:27, at: [129.17603, 34.05190], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-13T07:05, at: [129.42603, 33.89690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-13T14:00, at: [129.63103, 33.82190], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-13T15:00, at: [129.63603, 33.81690], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-17T06:00, at: [129.63603, 33.81690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-17T07:00, at: [129.65702, 33.88267], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-17T13:56, at: [129.79702, 33.88767], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T08:03, at: [130.12702, 33.75767], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T17:05, at: [130.25202, 33.64767], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T20:00, at: [130.28202, 33.60567], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T22:00, at: [130.32504, 33.60912], state: formed, facing: 180, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T00:30, at: [130.32504, 33.60912], state: moving, facing: 330, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T01:00, at: [130.28202, 33.60567], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T02:13, at: [130.25202, 33.64767], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T06:00, at: [130.12702, 33.75767], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T07:30, at: [130.04603, 33.84690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-21T09:42, at: [129.79603, 33.94690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-22T11:01, at: [129.54603, 34.02690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-24T00:02, at: [129.47603, 34.34690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-26T12:00, at: [129.14603, 34.79690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-26T18:00, at: [128.87752, 34.79806], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-28T02:57, at: [128.77252, 35.01306], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-28T14:29, at: [128.68752, 35.05306], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-29T03:38, at: [128.60252, 35.11306], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-29T12:00, at: [128.57752, 35.16806], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-12-10T12:00, at: [128.57826, 35.16864], state: gone, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-20T12:00, at: [128.57826, 35.16864], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-22T08:00, at: [128.57752, 35.16806], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-22T14:20, at: [128.60252, 35.11306], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-23T00:20, at: [128.68752, 35.05306], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-23T09:05, at: [128.77252, 35.01306], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-24T10:07, at: [128.87752, 34.79806], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-24T18:00, at: [128.82752, 34.85806], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-08T06:00, at: [128.82603, 34.85690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-08T08:00, at: [128.87603, 34.79690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-09T02:33, at: [129.06603, 34.41690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-09T10:00, at: [129.16103, 34.27190], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-12T06:00, at: [129.16803, 34.25890], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-12T10:00, at: [129.13103, 34.13690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-12T17:58, at: [129.17603, 34.05190], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-13T16:14, at: [129.42603, 33.89690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-14T08:00, at: [129.64603, 33.88190], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-14T12:00, at: [129.73653, 33.88229], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-22T06:00, at: [129.73653, 33.88229], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-22T20:00, at: [130.12653, 33.75729], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-23T06:00, at: [130.24902, 33.65967], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-23T10:00, at: [130.26828, 33.64909], state: formed, facing: 140, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-24T23:00, at: [130.26828, 33.64909], state: engaged, facing: 140, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-28T06:00, at: [130.26828, 33.64909], state: engaged, facing: 140, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-01T18:00, at: [130.26828, 33.64909], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-02T02:00, at: [130.12702, 33.75767], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-02T18:00, at: [129.73653, 33.88229], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-16T06:00, at: [129.73653, 33.88229], state: engaged, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-20T06:00, at: [129.73653, 33.88229], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-20T14:00, at: [129.59653, 33.74729], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-21T08:00, at: [129.47202, 33.47267], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-11T18:00, at: [129.47202, 33.47267], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T03:00, at: [129.59702, 33.48767], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T12:00, at: [129.74153, 33.48929], state: formed, facing: 200, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-15T21:00, at: [129.74153, 33.48929], state: engaged, facing: 200, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-16T05:00, at: [129.74204, 33.48812], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-19T06:00, at: [129.74204, 33.48812], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-19T18:00, at: [129.64504, 33.84612], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-20T18:00, at: [129.47504, 34.44612], state: gone, frontage_m: 60, depth_m: 220}
+  - id: east-8
+    side: yuan
+    name: "Ships of the fleet from Goryeo"
+    short: "Fleet from Goryeo"
+    type: ship
+    strength: 100
+    named: false
+    track:
+      - {t: 1274-11-01T12:00, at: [128.58000, 35.16864], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T08:00, at: [128.58000, 35.16806], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T10:29, at: [128.60500, 35.11306], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T14:23, at: [128.69000, 35.05306], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T17:49, at: [128.77500, 35.01306], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-03T03:37, at: [128.88000, 34.79806], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-03T21:01, at: [129.07000, 34.41806], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-04T04:00, at: [129.16500, 34.27306], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-04T05:00, at: [129.17200, 34.25890], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-12T16:00, at: [129.17200, 34.25890], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-12T18:00, at: [129.13500, 34.13690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-12T21:27, at: [129.18000, 34.05190], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-13T07:05, at: [129.43000, 33.89690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-13T14:00, at: [129.63500, 33.82190], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-13T15:00, at: [129.64000, 33.81690], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-17T06:00, at: [129.64000, 33.81690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-17T07:00, at: [129.66000, 33.88267], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-17T13:56, at: [129.80000, 33.88767], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T08:03, at: [130.13000, 33.75767], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T17:05, at: [130.25500, 33.64767], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T20:00, at: [130.28500, 33.60567], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T22:00, at: [130.33000, 33.60912], state: formed, facing: 180, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T00:30, at: [130.33000, 33.60912], state: moving, facing: 330, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T01:00, at: [130.28500, 33.60567], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T02:13, at: [130.25500, 33.64767], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T06:00, at: [130.13000, 33.75767], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T07:30, at: [130.05000, 33.84690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-21T09:42, at: [129.80000, 33.94690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-22T11:01, at: [129.55000, 34.02690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-24T00:02, at: [129.48000, 34.34690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-26T12:00, at: [129.15000, 34.79690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-26T18:00, at: [128.88000, 34.79806], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-28T02:57, at: [128.77500, 35.01306], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-28T14:29, at: [128.69000, 35.05306], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-29T03:38, at: [128.60500, 35.11306], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-29T12:00, at: [128.58000, 35.16806], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-12-10T12:00, at: [128.58000, 35.16864], state: gone, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-20T12:00, at: [128.58000, 35.16864], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-22T08:00, at: [128.58000, 35.16806], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-22T14:20, at: [128.60500, 35.11306], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-23T00:20, at: [128.69000, 35.05306], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-23T09:05, at: [128.77500, 35.01306], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-24T10:07, at: [128.88000, 34.79806], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-24T18:00, at: [128.83000, 34.85806], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-08T06:00, at: [128.83000, 34.85690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-08T08:00, at: [128.88000, 34.79690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-09T02:33, at: [129.07000, 34.41690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-09T10:00, at: [129.16500, 34.27190], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-12T06:00, at: [129.17200, 34.25890], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-12T10:00, at: [129.13500, 34.13690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-12T17:58, at: [129.18000, 34.05190], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-13T16:14, at: [129.43000, 33.89690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-14T08:00, at: [129.65000, 33.88190], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-14T12:00, at: [129.74000, 33.88229], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-22T06:00, at: [129.74000, 33.88229], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-22T20:00, at: [130.13000, 33.75729], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-23T06:00, at: [130.25200, 33.65967], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-23T10:00, at: [130.27200, 33.64909], state: formed, facing: 140, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-24T23:00, at: [130.27200, 33.64909], state: engaged, facing: 140, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-28T06:00, at: [130.27200, 33.64909], state: engaged, facing: 140, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-01T18:00, at: [130.27200, 33.64909], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-02T02:00, at: [130.13000, 33.75767], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-02T18:00, at: [129.74000, 33.88229], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-16T06:00, at: [129.74000, 33.88229], state: engaged, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-20T06:00, at: [129.74000, 33.88229], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-20T14:00, at: [129.60000, 33.74729], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-21T08:00, at: [129.47500, 33.47267], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-11T18:00, at: [129.47500, 33.47267], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T03:00, at: [129.60000, 33.48767], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T12:00, at: [129.74500, 33.48929], state: formed, facing: 200, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-15T21:00, at: [129.74500, 33.48929], state: engaged, facing: 200, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-16T00:30, at: [129.74700, 33.48290], state: destroyed, frontage_m: 60, depth_m: 220}
+  - id: east-9
+    side: yuan
+    name: "Ships of the fleet from Goryeo"
+    short: "Fleet from Goryeo"
+    type: ship
+    strength: 100
+    named: false
+    track:
+      - {t: 1274-11-01T12:00, at: [128.58174, 35.16864], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T08:00, at: [128.58248, 35.16806], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T10:29, at: [128.60748, 35.11306], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T14:23, at: [128.69248, 35.05306], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-02T17:49, at: [128.77748, 35.01306], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-03T03:37, at: [128.88248, 34.79806], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-03T21:01, at: [129.07248, 34.41806], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-04T04:00, at: [129.16748, 34.27306], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-04T05:00, at: [129.17597, 34.25890], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-12T16:00, at: [129.17597, 34.25890], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-12T18:00, at: [129.13897, 34.13690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-12T21:27, at: [129.18397, 34.05190], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-13T07:05, at: [129.43397, 33.89690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-13T14:00, at: [129.63897, 33.82190], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-13T15:00, at: [129.64397, 33.81690], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-17T06:00, at: [129.64397, 33.81690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-17T07:00, at: [129.66298, 33.88267], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-17T13:56, at: [129.80298, 33.88767], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T08:03, at: [130.13298, 33.75767], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T17:05, at: [130.25798, 33.64767], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T20:00, at: [130.28798, 33.60567], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-18T22:00, at: [130.33496, 33.60912], state: formed, facing: 180, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T00:30, at: [130.33496, 33.60912], state: moving, facing: 330, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T01:00, at: [130.28798, 33.60567], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T02:13, at: [130.25798, 33.64767], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T06:00, at: [130.13298, 33.75767], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-20T07:30, at: [130.05397, 33.84690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-21T09:42, at: [129.80397, 33.94690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-22T11:01, at: [129.55397, 34.02690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-24T00:02, at: [129.48397, 34.34690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-26T12:00, at: [129.15397, 34.79690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-26T18:00, at: [128.88248, 34.79806], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-28T02:57, at: [128.77748, 35.01306], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-28T14:29, at: [128.69248, 35.05306], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-29T03:38, at: [128.60748, 35.11306], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-11-29T12:00, at: [128.58248, 35.16806], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1274-12-10T12:00, at: [128.58174, 35.16864], state: gone, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-20T12:00, at: [128.58174, 35.16864], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-22T08:00, at: [128.58248, 35.16806], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-22T14:20, at: [128.60748, 35.11306], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-23T00:20, at: [128.69248, 35.05306], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-23T09:05, at: [128.77748, 35.01306], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-24T10:07, at: [128.88248, 34.79806], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-05-24T18:00, at: [128.83248, 34.85806], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-08T06:00, at: [128.83397, 34.85690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-08T08:00, at: [128.88397, 34.79690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-09T02:33, at: [129.07397, 34.41690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-09T10:00, at: [129.16897, 34.27190], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-12T06:00, at: [129.17597, 34.25890], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-12T10:00, at: [129.13897, 34.13690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-12T17:58, at: [129.18397, 34.05190], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-13T16:14, at: [129.43397, 33.89690], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-14T08:00, at: [129.65397, 33.88190], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-14T12:00, at: [129.74347, 33.88229], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-22T06:00, at: [129.74347, 33.88229], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-22T20:00, at: [130.13347, 33.75729], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-23T06:00, at: [130.25498, 33.65967], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-23T10:00, at: [130.27572, 33.64909], state: formed, facing: 140, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-24T23:00, at: [130.27572, 33.64909], state: engaged, facing: 140, frontage_m: 60, depth_m: 220}
+      - {t: 1281-06-28T06:00, at: [130.27572, 33.64909], state: engaged, facing: 140, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-01T18:00, at: [130.27572, 33.64909], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-02T02:00, at: [130.13298, 33.75767], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-02T18:00, at: [129.74347, 33.88229], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-16T06:00, at: [129.74347, 33.88229], state: engaged, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-20T06:00, at: [129.74347, 33.88229], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-20T14:00, at: [129.60347, 33.74729], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-21T08:00, at: [129.47798, 33.47267], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-11T18:00, at: [129.47798, 33.47267], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T03:00, at: [129.60298, 33.48767], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T12:00, at: [129.74847, 33.48929], state: formed, facing: 200, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-15T21:00, at: [129.74847, 33.48929], state: engaged, facing: 200, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-16T05:00, at: [129.75196, 33.48812], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-19T06:00, at: [129.75196, 33.48812], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-19T18:00, at: [129.65496, 33.84612], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-20T18:00, at: [129.48496, 34.44612], state: gone, frontage_m: 60, depth_m: 220}
+  - id: south-1
+    side: yuan
+    name: "The fleet from the south"
+    short: "Fleet from the south"
+    type: ship
+    strength: 350
+    track:
+      - {t: 1281-07-04T12:00, at: [121.97652, 29.95194], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-05T06:00, at: [121.97652, 29.95194], state: moving, note: "The Southern Route army sails from Mingzhou, today’s Ningbo. Most of its men served the Song until two years ago.", frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-06T06:00, at: [122.59304, 30.10388], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-17T06:00, at: [128.39304, 32.95388], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-20T12:00, at: [129.34513, 33.47271], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-21T18:00, at: [129.48013, 33.44271], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-11T12:00, at: [129.48013, 33.44271], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T00:00, at: [129.60513, 33.48771], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T06:00, at: [129.70083, 33.47733], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T11:00, at: [129.69652, 33.40994], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T16:00, at: [129.75043, 33.40010], state: formed, facing: 220, note: "3,500 ships and 100,000 men, says the Yuanshi.", frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-15T21:00, at: [129.75043, 33.40010], state: engaged, facing: 220, note: "A storm in the night. The ships break against each other.", frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-16T05:00, at: [129.74974, 33.40049], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-20T06:00, at: [129.74974, 33.40049], state: moving, note: "The generals pick the sound ships and sail for home.", frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-20T16:00, at: [129.47874, 33.46349], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-24T12:00, at: [127.49304, 32.60388], state: gone, frontage_m: 60, depth_m: 220}
+  - id: south-2
+    side: yuan
+    name: "Ships of the fleet from the south"
+    short: "Fleet from the south"
+    type: ship
+    strength: 350
+    named: false
+    track:
+      - {t: 1281-07-04T12:00, at: [121.97884, 29.95194], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-05T06:00, at: [121.97884, 29.95194], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-06T06:00, at: [122.59768, 30.10388], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-17T06:00, at: [128.39768, 32.95388], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-20T12:00, at: [129.34838, 33.47271], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-21T18:00, at: [129.48338, 33.44271], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-11T12:00, at: [129.48338, 33.44271], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T00:00, at: [129.60838, 33.48771], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T06:00, at: [129.70361, 33.47733], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T11:00, at: [129.69884, 33.40994], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T16:00, at: [129.75414, 33.40010], state: formed, facing: 220, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-15T21:00, at: [129.75414, 33.40010], state: engaged, facing: 220, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-16T01:00, at: [129.75303, 33.40180], state: destroyed, frontage_m: 60, depth_m: 220}
+  - id: south-3
+    side: yuan
+    name: "Ships of the fleet from the south"
+    short: "Fleet from the south"
+    type: ship
+    strength: 350
+    named: false
+    track:
+      - {t: 1281-07-04T12:00, at: [121.98116, 29.95194], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-05T06:00, at: [121.98116, 29.95194], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-06T06:00, at: [122.60232, 30.10388], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-17T06:00, at: [128.40232, 32.95388], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-20T12:00, at: [129.35162, 33.47271], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-21T18:00, at: [129.48662, 33.44271], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-11T12:00, at: [129.48662, 33.44271], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T00:00, at: [129.61162, 33.48771], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T06:00, at: [129.70639, 33.47733], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T11:00, at: [129.70116, 33.40994], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T16:00, at: [129.75786, 33.40010], state: formed, facing: 220, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-15T21:00, at: [129.75786, 33.40010], state: engaged, facing: 220, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-16T01:00, at: [129.75697, 33.40180], state: destroyed, frontage_m: 60, depth_m: 220}
+  - id: south-4
+    side: yuan
+    name: "Ships of the fleet from the south"
+    short: "Fleet from the south"
+    type: ship
+    strength: 350
+    named: false
+    track:
+      - {t: 1281-07-04T12:00, at: [121.98348, 29.95194], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-05T06:00, at: [121.98348, 29.95194], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-06T06:00, at: [122.60696, 30.10388], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-17T06:00, at: [128.40696, 32.95388], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-20T12:00, at: [129.35487, 33.47271], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-21T18:00, at: [129.48987, 33.44271], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-11T12:00, at: [129.48987, 33.44271], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T00:00, at: [129.61487, 33.48771], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T06:00, at: [129.70917, 33.47733], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T11:00, at: [129.70348, 33.40994], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T16:00, at: [129.76157, 33.40010], state: formed, facing: 220, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-15T21:00, at: [129.76157, 33.40010], state: engaged, facing: 220, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-16T01:00, at: [129.76091, 33.40180], state: destroyed, frontage_m: 60, depth_m: 220}
+  - id: south-5
+    side: yuan
+    name: "Ships of the fleet from the south"
+    short: "Fleet from the south"
+    type: ship
+    strength: 350
+    named: false
+    track:
+      - {t: 1281-07-04T12:00, at: [121.97652, 29.95000], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-05T06:00, at: [121.97652, 29.95000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-06T06:00, at: [122.59304, 30.10000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-17T06:00, at: [128.39304, 32.95000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-20T12:00, at: [129.34513, 33.47000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-21T18:00, at: [129.48013, 33.44000], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-20T06:00, at: [129.48013, 33.44000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-24T12:00, at: [127.49304, 32.60000], state: gone, frontage_m: 60, depth_m: 220}
+  - id: south-6
+    side: yuan
+    name: "Ships of the fleet from the south"
+    short: "Fleet from the south"
+    type: ship
+    strength: 350
+    named: false
+    track:
+      - {t: 1281-07-04T12:00, at: [121.97884, 29.95000], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-05T06:00, at: [121.97884, 29.95000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-06T06:00, at: [122.59768, 30.10000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-17T06:00, at: [128.39768, 32.95000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-20T12:00, at: [129.34838, 33.47000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-21T18:00, at: [129.48338, 33.44000], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-11T12:00, at: [129.48338, 33.44000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T00:00, at: [129.60838, 33.48500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T06:00, at: [129.70361, 33.47500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T11:00, at: [129.69884, 33.40800], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T16:00, at: [129.75414, 33.39700], state: formed, facing: 220, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-15T21:00, at: [129.75414, 33.39700], state: engaged, facing: 220, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-16T01:00, at: [129.75303, 33.39850], state: destroyed, frontage_m: 60, depth_m: 220}
+  - id: south-7
+    side: yuan
+    name: "Ships of the fleet from the south"
+    short: "Fleet from the south"
+    type: ship
+    strength: 350
+    named: false
+    track:
+      - {t: 1281-07-04T12:00, at: [121.98116, 29.95000], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-05T06:00, at: [121.98116, 29.95000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-06T06:00, at: [122.60232, 30.10000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-17T06:00, at: [128.40232, 32.95000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-20T12:00, at: [129.35162, 33.47000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-21T18:00, at: [129.48662, 33.44000], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-11T12:00, at: [129.48662, 33.44000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T00:00, at: [129.61162, 33.48500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T06:00, at: [129.70639, 33.47500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T11:00, at: [129.70116, 33.40800], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T16:00, at: [129.75786, 33.39700], state: formed, facing: 220, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-15T21:00, at: [129.75786, 33.39700], state: engaged, facing: 220, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-16T01:00, at: [129.75697, 33.39850], state: destroyed, frontage_m: 60, depth_m: 220}
+  - id: south-8
+    side: yuan
+    name: "Ships of the fleet from the south"
+    short: "Fleet from the south"
+    type: ship
+    strength: 350
+    named: false
+    track:
+      - {t: 1281-07-04T12:00, at: [121.98348, 29.95000], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-05T06:00, at: [121.98348, 29.95000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-06T06:00, at: [122.60696, 30.10000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-17T06:00, at: [128.40696, 32.95000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-20T12:00, at: [129.35487, 33.47000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-21T18:00, at: [129.48987, 33.44000], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-11T12:00, at: [129.48987, 33.44000], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T00:00, at: [129.61487, 33.48500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T06:00, at: [129.70917, 33.47500], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T11:00, at: [129.70348, 33.40800], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T16:00, at: [129.76157, 33.39700], state: formed, facing: 220, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-15T21:00, at: [129.76157, 33.39700], state: engaged, facing: 220, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-16T01:00, at: [129.76091, 33.39850], state: destroyed, frontage_m: 60, depth_m: 220}
+  - id: south-9
+    side: yuan
+    name: "Ships of the fleet from the south"
+    short: "Fleet from the south"
+    type: ship
+    strength: 350
+    named: false
+    track:
+      - {t: 1281-07-04T12:00, at: [121.97652, 29.94806], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-05T06:00, at: [121.97652, 29.94806], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-06T06:00, at: [122.59304, 30.09612], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-17T06:00, at: [128.39304, 32.94612], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-20T12:00, at: [129.34513, 33.46729], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-21T18:00, at: [129.48013, 33.43729], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-11T12:00, at: [129.48013, 33.43729], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T00:00, at: [129.60513, 33.48229], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T06:00, at: [129.70083, 33.47267], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T11:00, at: [129.69652, 33.40606], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T16:00, at: [129.75043, 33.39390], state: formed, facing: 220, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-15T21:00, at: [129.75043, 33.39390], state: engaged, facing: 220, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-16T05:00, at: [129.74974, 33.39351], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-20T06:00, at: [129.74974, 33.39351], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-20T16:00, at: [129.47874, 33.45651], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-24T12:00, at: [127.49304, 32.59612], state: gone, frontage_m: 60, depth_m: 220}
+  - id: south-10
+    side: yuan
+    name: "Ships of the fleet from the south"
+    short: "Fleet from the south"
+    type: ship
+    strength: 350
+    named: false
+    track:
+      - {t: 1281-07-04T12:00, at: [121.97884, 29.94806], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-05T06:00, at: [121.97884, 29.94806], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-06T06:00, at: [122.59768, 30.09612], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-17T06:00, at: [128.39768, 32.94612], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-20T12:00, at: [129.34838, 33.46729], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-07-21T18:00, at: [129.48338, 33.43729], state: formed, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-11T12:00, at: [129.48338, 33.43729], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T00:00, at: [129.60838, 33.48229], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T06:00, at: [129.70361, 33.47267], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T11:00, at: [129.69884, 33.40606], state: moving, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-12T16:00, at: [129.75414, 33.39390], state: formed, facing: 220, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-15T21:00, at: [129.75414, 33.39390], state: engaged, facing: 220, frontage_m: 60, depth_m: 220}
+      - {t: 1281-08-16T01:00, at: [129.75303, 33.39520], state: destroyed, frontage_m: 60, depth_m: 220}
+  - id: komoda
+    side: yuan
+    name: "Landing on Tsushima"
+    short: "Landing"
+    type: infantry
+    named: false
+    track:
+      - {t: 1274-11-04T07:00, at: [129.20300, 34.25700], state: engaged, facing: 60, note: "Men land at the beach of Komoda.", frontage_m: 400, depth_m: 200}
+      - {t: 1274-11-05T18:00, at: [129.22000, 34.26200], state: formed, frontage_m: 400, depth_m: 200}
+      - {t: 1274-11-12T12:00, at: [129.20300, 34.25700], state: gone, frontage_m: 400, depth_m: 200}
+  - id: tsushima
+    side: japan
+    name: "So Sukekuni’s riders"
+    short: "So Sukekuni"
+    type: cavalry
+    strength: 80
+    commander: so
+    track:
+      - {t: 1274-11-04T05:30, at: [129.21700, 34.26000], state: formed, facing: 250, note: "About 80 riders, says a miracle book of the shrines.", frontage_m: 90, depth_m: 45}
+      - {t: 1274-11-04T07:00, at: [129.21000, 34.25900], state: engaged, facing: 250, frontage_m: 90, depth_m: 45}
+      - {t: 1274-11-04T10:00, at: [129.21000, 34.25900], state: destroyed, frontage_m: 90, depth_m: 45}
+  - id: iki-landing
+    side: yuan
+    name: "Landing on Iki"
+    short: "Landing"
+    type: infantry
+    named: false
+    track:
+      - {t: 1274-11-13T16:00, at: [129.67400, 33.82300], state: engaged, facing: 110, frontage_m: 400, depth_m: 200}
+      - {t: 1274-11-14T12:00, at: [129.70700, 33.79500], state: engaged, facing: 110, frontage_m: 400, depth_m: 200}
+      - {t: 1274-11-16T18:00, at: [129.70700, 33.79500], state: formed, frontage_m: 400, depth_m: 200}
+      - {t: 1274-11-17T05:00, at: [129.67400, 33.82300], state: gone, frontage_m: 400, depth_m: 200}
+  - id: iki
+    side: japan
+    name: "Taira no Kagetaka’s riders"
+    short: "Kagetaka"
+    type: cavalry
+    strength: 100
+    commander: kagetaka
+    track:
+      - {t: 1274-11-13T14:00, at: [129.68500, 33.81500], state: formed, facing: 290, note: "About 100 riders.", frontage_m: 90, depth_m: 45}
+      - {t: 1274-11-13T16:00, at: [129.68500, 33.81500], state: engaged, facing: 290, frontage_m: 90, depth_m: 45}
+      - {t: 1274-11-13T19:00, at: [129.71100, 33.79200], state: formed, facing: 290, note: "They fall back into the governor’s fort.", frontage_m: 90, depth_m: 45}
+      - {t: 1274-11-14T12:00, at: [129.71100, 33.79200], state: destroyed, frontage_m: 90, depth_m: 45}
+  - id: yuan-men
+    side: yuan
+    name: "Hudun’s men"
+    short: "Mongols and Chinese"
+    type: infantry
+    commander: hudun
+    track:
+      - {t: 1274-11-19T07:00, at: [130.34400, 33.58620], state: moving, note: "They land at Momochibara, west of Hakata.", told: ["at the hour of the dragon (a priest’s letter, by the Japanese Wikipedia)", "07:00", "09:00"], frontage_m: 420, depth_m: 170}
+      - {t: 1274-11-19T08:20, at: [130.36000, 33.58200], state: moving, frontage_m: 420, depth_m: 170}
+      - {t: 1274-11-19T08:50, at: [130.37350, 33.57620], state: moving, frontage_m: 420, depth_m: 170}
+      - {t: 1274-11-19T09:30, at: [130.38250, 33.58420], state: formed, facing: 80, note: "Akasaka, a hill between Hakata and the beach.", frontage_m: 420, depth_m: 170}
+      - {t: 1274-11-19T10:20, at: [130.38250, 33.58420], state: engaged, facing: 80, frontage_m: 420, depth_m: 170}
+      - {t: 1274-11-19T11:10, at: [130.37900, 33.57640], state: routed, frontage_m: 420, depth_m: 170}
+      - {t: 1274-11-19T11:25, at: [130.37150, 33.57620], state: routed, frontage_m: 420, depth_m: 170}
+      - {t: 1274-11-19T11:50, at: [130.35700, 33.57720], state: formed, facing: 70, note: "They gather again on the hill of Sohara.", frontage_m: 420, depth_m: 170}
+      - {t: 1274-11-19T13:00, at: [130.36250, 33.58000], state: engaged, facing: 70, frontage_m: 420, depth_m: 170}
+      - {t: 1274-11-19T16:00, at: [130.36250, 33.58000], state: engaged, facing: 70, frontage_m: 420, depth_m: 170}
+      - {t: 1274-11-19T18:00, at: [130.35200, 33.58300], state: moving, note: "The fight ends at dusk.", told: ["until the hour of the rooster (the same letter)", "17:00", "19:00"], frontage_m: 420, depth_m: 170}
+      - {t: 1274-11-19T20:30, at: [130.34400, 33.58650], state: gone, note: "The council on the ships decides to leave.", frontage_m: 420, depth_m: 170}
+  - id: goryeo-men
+    side: yuan
+    name: "Kim Bang-gyeong’s men of Goryeo"
+    short: "Men of Goryeo"
+    type: infantry
+    commander: kim
+    track:
+      - {t: 1274-11-19T07:20, at: [130.32500, 33.59250], state: moving, note: "They leave their ships at a place called Samnangpo. Where it was is not known.", frontage_m: 330, depth_m: 150}
+      - {t: 1274-11-19T08:40, at: [130.34200, 33.58000], state: moving, frontage_m: 330, depth_m: 150}
+      - {t: 1274-11-19T10:00, at: [130.34800, 33.57600], state: engaged, facing: 90, note: "The Goryeosa: when a mass of Japanese comes on, Kim Bang-gyeong puts an arrow on his bow and shouts, and they turn.", frontage_m: 330, depth_m: 150}
+      - {t: 1274-11-19T16:30, at: [130.34800, 33.57600], state: engaged, facing: 90, frontage_m: 330, depth_m: 150}
+      - {t: 1274-11-19T18:30, at: [130.33800, 33.58100], state: moving, frontage_m: 330, depth_m: 150}
+      - {t: 1274-11-19T20:30, at: [130.32600, 33.59250], state: gone, frontage_m: 330, depth_m: 150}
+  - id: east-landing
+    side: yuan
+    name: "Men who land near Hakata"
+    short: "Landing"
+    type: infantry
+    named: false
+    track:
+      - {t: 1274-11-19T13:00, at: [130.41200, 33.60900], state: moving, frontage_m: 260, depth_m: 130}
+      - {t: 1274-11-19T14:00, at: [130.41800, 33.61200], state: engaged, facing: 150, note: "Hakozaki and Hakata burn. By which hands is not told alike.", frontage_m: 260, depth_m: 130}
+      - {t: 1274-11-19T18:00, at: [130.41700, 33.61150], state: moving, frontage_m: 260, depth_m: 130}
+      - {t: 1274-11-19T19:30, at: [130.41200, 33.60900], state: gone, frontage_m: 260, depth_m: 130}
+  - id: shoni-men
+    side: japan
+    name: "Shoni Kagesuke’s army"
+    short: "Shoni Kagesuke"
+    type: cavalry
+    commander: shoni
+    track:
+      - {t: 1274-11-17T12:00, at: [130.40600, 33.59900], state: formed, facing: 280, note: "The warriors of Kyushu gather at Okinohama, the beach before Hakata.", frontage_m: 330, depth_m: 130}
+      - {t: 1274-11-19T12:30, at: [130.40600, 33.59900], state: moving, frontage_m: 330, depth_m: 130}
+      - {t: 1274-11-19T14:00, at: [130.40900, 33.59850], state: engaged, facing: 20, frontage_m: 330, depth_m: 130}
+      - {t: 1274-11-19T17:00, at: [130.41100, 33.59200], state: routed, frontage_m: 330, depth_m: 130}
+      - {t: 1274-11-19T21:00, at: [130.49700, 33.53100], state: formed, facing: 320, note: "They stand at Mizuki, an old wall of earth before Dazaifu.", frontage_m: 330, depth_m: 130}
+      - {t: 1274-11-20T06:30, at: [130.49700, 33.53100], state: moving, frontage_m: 330, depth_m: 130}
+      - {t: 1274-11-20T09:00, at: [130.40600, 33.59800], state: formed, facing: 300, frontage_m: 330, depth_m: 130}
+      - {t: 1274-11-22T12:00, at: [130.40600, 33.59800], state: gone, frontage_m: 330, depth_m: 130}
+  - id: kikuchi-men
+    side: japan
+    name: "Kikuchi Takefusa’s riders"
+    short: "Kikuchi"
+    type: cavalry
+    strength: 100
+    track:
+      - {t: 1274-11-19T09:00, at: [130.40000, 33.58200], state: moving, frontage_m: 110, depth_m: 50}
+      - {t: 1274-11-19T10:20, at: [130.38800, 33.58380], state: engaged, facing: 265, note: "About 100 riders throw them off the hill of Akasaka.", frontage_m: 110, depth_m: 50}
+      - {t: 1274-11-19T11:15, at: [130.38500, 33.58380], state: formed, facing: 265, frontage_m: 110, depth_m: 50}
+      - {t: 1274-11-19T12:30, at: [130.39600, 33.58250], state: moving, frontage_m: 110, depth_m: 50}
+      - {t: 1274-11-19T13:00, at: [130.41500, 33.58350], state: moving, frontage_m: 110, depth_m: 50}
+      - {t: 1274-11-19T13:20, at: [130.41150, 33.59150], state: moving, frontage_m: 110, depth_m: 50}
+      - {t: 1274-11-19T14:00, at: [130.40700, 33.59500], state: formed, frontage_m: 110, depth_m: 50}
+      - {t: 1274-11-19T17:00, at: [130.41100, 33.59150], state: routed, frontage_m: 110, depth_m: 50}
+      - {t: 1274-11-19T21:00, at: [130.49600, 33.53000], state: formed, frontage_m: 110, depth_m: 50}
+      - {t: 1274-11-20T09:00, at: [130.40500, 33.59700], state: formed, frontage_m: 110, depth_m: 50}
+      - {t: 1274-11-22T12:00, at: [130.40500, 33.59700], state: gone, frontage_m: 110, depth_m: 50}
+  - id: suenaga-men
+    side: japan
+    name: "Suenaga and four others"
+    short: "Suenaga"
+    type: cavalry
+    strength: 5
+    commander: suenaga
+    track:
+      - {t: 1274-11-19T09:00, at: [130.40400, 33.59800], state: formed, facing: 260, frontage_m: 26, depth_m: 16}
+      - {t: 1274-11-19T10:25, at: [130.40400, 33.59800], state: moving, frontage_m: 26, depth_m: 16}
+      - {t: 1274-11-19T10:40, at: [130.41150, 33.59150], state: moving, frontage_m: 26, depth_m: 16}
+      - {t: 1274-11-19T10:55, at: [130.41500, 33.58350], state: moving, frontage_m: 26, depth_m: 16}
+      - {t: 1274-11-19T11:15, at: [130.40500, 33.58250], state: moving, note: "Suenaga has leave to go ahead of the army.", frontage_m: 26, depth_m: 16}
+      - {t: 1274-11-19T12:20, at: [130.38700, 33.58300], state: moving, frontage_m: 26, depth_m: 16}
+      - {t: 1274-11-19T12:50, at: [130.37450, 33.57680], state: moving, frontage_m: 26, depth_m: 16}
+      - {t: 1274-11-19T13:05, at: [130.36800, 33.57950], state: engaged, facing: 285, note: "They charge on the flats of Torikai, five riders alone.", frontage_m: 26, depth_m: 16}
+      - {t: 1274-11-19T13:40, at: [130.36900, 33.57900], state: formed, facing: 285, note: "Suenaga, his brother-in-law and one more are hurt.", frontage_m: 26, depth_m: 16}
+      - {t: 1274-11-19T15:30, at: [130.36900, 33.57900], state: moving, frontage_m: 26, depth_m: 16}
+      - {t: 1274-11-19T15:45, at: [130.37450, 33.57680], state: moving, frontage_m: 26, depth_m: 16}
+      - {t: 1274-11-19T16:20, at: [130.40500, 33.58250], state: moving, frontage_m: 26, depth_m: 16}
+      - {t: 1274-11-19T17:00, at: [130.41500, 33.58350], state: formed, frontage_m: 26, depth_m: 16}
+      - {t: 1274-11-20T07:30, at: [130.41500, 33.58350], state: moving, frontage_m: 26, depth_m: 16}
+      - {t: 1274-11-20T07:50, at: [130.41150, 33.59150], state: moving, frontage_m: 26, depth_m: 16}
+      - {t: 1274-11-20T09:00, at: [130.40450, 33.59750], state: formed, frontage_m: 26, depth_m: 16}
+      - {t: 1274-11-22T12:00, at: [130.40450, 33.59750], state: gone, frontage_m: 26, depth_m: 16}
+  - id: shiroishi-men
+    side: japan
+    name: "Shiroishi Michiyasu’s riders"
+    short: "Shiroishi"
+    type: cavalry
+    strength: 100
+    track:
+      - {t: 1274-11-19T12:40, at: [130.39000, 33.57800], state: moving, frontage_m: 110, depth_m: 50}
+      - {t: 1274-11-19T13:15, at: [130.37350, 33.57650], state: moving, note: "More than 100 riders come up from behind.", frontage_m: 110, depth_m: 50}
+      - {t: 1274-11-19T13:30, at: [130.36800, 33.57880], state: engaged, facing: 285, frontage_m: 110, depth_m: 50}
+      - {t: 1274-11-19T15:30, at: [130.36800, 33.57880], state: formed, facing: 285, frontage_m: 110, depth_m: 50}
+      - {t: 1274-11-19T15:50, at: [130.37450, 33.57680], state: moving, frontage_m: 110, depth_m: 50}
+      - {t: 1274-11-19T16:30, at: [130.40500, 33.58250], state: moving, frontage_m: 110, depth_m: 50}
+      - {t: 1274-11-19T17:15, at: [130.41650, 33.58300], state: formed, frontage_m: 110, depth_m: 50}
+      - {t: 1274-11-20T07:35, at: [130.41650, 33.58300], state: moving, frontage_m: 110, depth_m: 50}
+      - {t: 1274-11-20T07:55, at: [130.41150, 33.59150], state: moving, frontage_m: 110, depth_m: 50}
+      - {t: 1274-11-20T09:00, at: [130.40550, 33.59650], state: formed, frontage_m: 110, depth_m: 50}
+      - {t: 1274-11-22T12:00, at: [130.40550, 33.59650], state: gone, frontage_m: 110, depth_m: 50}
+  - id: fled
+    side: people
+    name: "People of Hakata"
+    short: "People of Hakata"
+    type: crowd
+    track:
+      - {t: 1274-11-17T12:00, at: [130.40900, 33.59450], state: formed, frontage_m: 200, depth_m: 130}
+      - {t: 1274-11-19T12:00, at: [130.40900, 33.59450], state: moving, note: "They flee inland with what they can carry.", frontage_m: 200, depth_m: 130}
+      - {t: 1274-11-19T20:00, at: [130.49900, 33.52700], state: formed, frontage_m: 200, depth_m: 130}
+      - {t: 1274-11-20T10:00, at: [130.49900, 33.52700], state: moving, note: "They come back to look for their children and their houses.", frontage_m: 200, depth_m: 130}
+      - {t: 1274-11-20T17:00, at: [130.40900, 33.59450], state: formed, frontage_m: 200, depth_m: 130}
+      - {t: 1274-11-25T12:00, at: [130.40900, 33.59450], state: gone, frontage_m: 200, depth_m: 130}
+  - id: fire-hakata
+    side: fires
+    name: "Hakata burns"
+    short: "Fire"
+    type: fire
+    named: false
+    track:
+      - {t: 1274-11-19T14:40, at: [130.41000, 33.59900], frontage_m: 80, depth_m: 50}
+      - {t: 1274-11-19T17:30, at: [130.40880, 33.59600], frontage_m: 560, depth_m: 420}
+      - {t: 1274-11-20T08:00, at: [130.40880, 33.59600], state: destroyed}
+  - id: fire-hakozaki
+    side: fires
+    name: "The shrine at Hakozaki burns"
+    short: "Fire"
+    type: fire
+    named: false
+    track:
+      - {t: 1274-11-19T15:10, at: [130.42320, 33.61460], frontage_m: 60, depth_m: 50}
+      - {t: 1274-11-19T18:00, at: [130.42320, 33.61460], frontage_m: 200, depth_m: 130}
+      - {t: 1274-11-20T06:00, at: [130.42320, 33.61460], state: destroyed}
+  - id: stranded
+    side: yuan
+    name: "A ship on the shoal at Shika"
+    short: "Stranded ship"
+    type: ship
+    track:
+      - {t: 1274-11-20T03:00, at: [130.31700, 33.66000], state: disabled, facing: 30, note: "One ship runs aground. Its captain drowns himself. 120 men are led away and beheaded, says the miracle book.", frontage_m: 26, depth_m: 70}
+      - {t: 1274-11-22T12:00, at: [130.31700, 33.66000], state: captured, facing: 30, frontage_m: 26, depth_m: 70}
+      - {t: 1274-12-20T12:00, at: [130.31700, 33.66000], state: gone, frontage_m: 26, depth_m: 70}
+  - id: wall-higo
+    side: japan
+    name: "The guard of Higo"
+    short: "Higo"
+    type: infantry
+    track:
+      - {t: 1281-06-18T12:00, at: [130.30600, 33.58380], state: formed, facing: 350, note: "The men of each province guard the stretch of wall that they had to build.", frontage_m: 420, depth_m: 50}
+      - {t: 1281-08-24T18:00, at: [130.30600, 33.58380], state: formed, facing: 350, frontage_m: 420, depth_m: 50}
+  - id: wall-hizen
+    side: japan
+    name: "The guard of Hizen"
+    short: "Hizen"
+    type: infantry
+    track:
+      - {t: 1281-06-18T12:00, at: [130.35400, 33.58360], state: formed, facing: 340, frontage_m: 420, depth_m: 50}
+      - {t: 1281-08-24T18:00, at: [130.35400, 33.58360], state: formed, facing: 340, frontage_m: 420, depth_m: 50}
+  - id: wall-chikuzen
+    side: japan
+    name: "The guard of Chikuzen"
+    short: "Chikuzen"
+    type: infantry
+    named: false
+    track:
+      - {t: 1281-06-18T12:00, at: [130.40700, 33.60100], state: formed, facing: 315, frontage_m: 420, depth_m: 50}
+      - {t: 1281-08-24T18:00, at: [130.40700, 33.60100], state: formed, facing: 315, frontage_m: 420, depth_m: 50}
+  - id: wall-satsuma
+    side: japan
+    name: "The guard of Satsuma"
+    short: "Satsuma"
+    type: infantry
+    named: false
+    track:
+      - {t: 1281-06-18T12:00, at: [130.42700, 33.62500], state: formed, facing: 300, frontage_m: 420, depth_m: 50}
+      - {t: 1281-08-24T18:00, at: [130.42700, 33.62500], state: formed, facing: 300, frontage_m: 420, depth_m: 50}
+  - id: shika-men
+    side: yuan
+    name: "Men on Shika and the spit"
+    short: "Hong Dagu, Kim"
+    type: infantry
+    track:
+      - {t: 1281-06-23T12:00, at: [130.31200, 33.66400], state: formed, facing: 110, frontage_m: 330, depth_m: 120}
+      - {t: 1281-06-25T08:00, at: [130.31900, 33.66100], state: engaged, facing: 95, note: "The Goryeosa: more than 300 heads are taken on one day, and Hong Dagu flees on foot on the next.", frontage_m: 330, depth_m: 120}
+      - {t: 1281-06-26T18:00, at: [130.31400, 33.66300], state: engaged, facing: 95, frontage_m: 330, depth_m: 120}
+      - {t: 1281-06-30T12:00, at: [130.31400, 33.66300], state: formed, facing: 95, frontage_m: 330, depth_m: 120}
+      - {t: 1281-07-01T16:00, at: [130.30900, 33.66200], state: gone, frontage_m: 330, depth_m: 120}
+  - id: otomo-men
+    side: japan
+    name: "Riders of the Otomo"
+    short: "Otomo"
+    type: cavalry
+    strength: 30
+    track:
+      - {t: 1281-06-24T12:00, at: [130.37000, 33.66900], state: formed, facing: 250, frontage_m: 90, depth_m: 40}
+      - {t: 1281-06-25T07:00, at: [130.35000, 33.66400], state: moving, frontage_m: 90, depth_m: 40}
+      - {t: 1281-06-25T08:00, at: [130.32400, 33.66050], state: engaged, facing: 280, note: "30 riders attack along the spit.", frontage_m: 90, depth_m: 40}
+      - {t: 1281-06-26T18:00, at: [130.32400, 33.66050], state: engaged, facing: 280, frontage_m: 90, depth_m: 40}
+      - {t: 1281-06-27T12:00, at: [130.36500, 33.66750], state: formed, facing: 250, frontage_m: 90, depth_m: 40}
+      - {t: 1281-07-02T12:00, at: [130.36500, 33.66750], state: gone, frontage_m: 90, depth_m: 40}
+  - id: kusano
+    side: japan
+    name: "Kusano Jiro’s two boats"
+    short: "Kusano"
+    type: ship
+    track:
+      - {t: 1281-06-24T20:00, at: [130.30800, 33.59600], state: formed, frontage_m: 12, depth_m: 36}
+      - {t: 1281-06-24T21:30, at: [130.29800, 33.60500], state: moving, frontage_m: 12, depth_m: 36}
+      - {t: 1281-06-24T23:40, at: [130.28000, 33.64600], state: engaged, note: "They come at night, take 21 heads and set a ship on fire.", frontage_m: 12, depth_m: 36}
+      - {t: 1281-06-25T00:40, at: [130.28200, 33.64200], state: moving, frontage_m: 12, depth_m: 36}
+      - {t: 1281-06-25T03:30, at: [130.30800, 33.59600], state: gone, frontage_m: 12, depth_m: 36}
+  - id: kono-boats
+    side: japan
+    name: "Kono Michiari’s two boats"
+    short: "Kono"
+    type: ship
+    commander: kono
+    track:
+      - {t: 1281-06-26T10:00, at: [130.33000, 33.59750], state: moving, frontage_m: 12, depth_m: 36}
+      - {t: 1281-06-26T12:30, at: [130.28600, 33.64400], state: engaged, note: "Kono Michiari, hit in the shoulder, leans his mast against a tall ship and climbs over it.", frontage_m: 12, depth_m: 36}
+      - {t: 1281-06-26T13:30, at: [130.29000, 33.64000], state: moving, frontage_m: 12, depth_m: 36}
+      - {t: 1281-06-26T16:00, at: [130.33000, 33.59750], state: gone, frontage_m: 12, depth_m: 36}
+  - id: mikuriya
+    side: japan
+    name: "Suenaga in other men’s boats"
+    short: "Suenaga"
+    type: ship
+    commander: suenaga
+    track:
+      - {t: 1281-08-20T12:00, at: [130.30800, 33.59500], state: formed, note: "Suenaga has no ship. He talks his way on board one after another.", frontage_m: 12, depth_m: 36}
+      - {t: 1281-08-20T15:00, at: [130.30800, 33.59500], state: moving, frontage_m: 12, depth_m: 36}
+      - {t: 1281-08-20T18:00, at: [130.26000, 33.63500], state: engaged, note: "He boards an enemy ship and takes heads.", told: ["at the hour of the rooster (the scrolls, by the Japanese Wikipedia)", "17:00", "19:00"], frontage_m: 12, depth_m: 36}
+      - {t: 1281-08-20T21:00, at: [130.26000, 33.63500], state: moving, frontage_m: 12, depth_m: 36}
+      - {t: 1281-08-21T00:30, at: [130.30800, 33.59500], state: gone, frontage_m: 12, depth_m: 36}
+  - id: fleeing-ship
+    side: yuan
+    name: "A ship that got away from the storm"
+    short: "Yuan ship"
+    type: ship
+    named: false
+    track:
+      - {t: 1281-08-20T15:30, at: [130.23000, 33.66200], state: moving, frontage_m: 26, depth_m: 80}
+      - {t: 1281-08-20T18:00, at: [130.25900, 33.63700], state: engaged, facing: 120, frontage_m: 26, depth_m: 80}
+      - {t: 1281-08-20T21:00, at: [130.25900, 33.63700], state: captured, facing: 120, frontage_m: 26, depth_m: 80}
+      - {t: 1281-08-22T12:00, at: [130.25900, 33.63700], state: gone, frontage_m: 26, depth_m: 80}
+  - id: left-behind
+    side: yuan
+    name: "The men left on Takashima"
+    short: "Men left behind"
+    type: crowd
+    track:
+      - {t: 1281-08-16T06:00, at: [129.75600, 33.42700], state: formed, note: "Men who reached the shore. They have nothing to eat.", frontage_m: 500, depth_m: 300}
+      - {t: 1281-08-20T06:00, at: [129.75600, 33.42700], state: formed, note: "They choose a centurion called Zhang as their leader and cut wood to build boats.", frontage_m: 500, depth_m: 300}
+      - {t: 1281-08-22T08:00, at: [129.75600, 33.42700], state: engaged, frontage_m: 500, depth_m: 300}
+      - {t: 1281-08-22T17:00, at: [129.75600, 33.42700], state: captured, note: "20,000 to 30,000 are taken, says a man who was there.", frontage_m: 500, depth_m: 300}
+      - {t: 1281-08-22T22:00, at: [129.78500, 33.41700], state: captured, frontage_m: 500, depth_m: 300}
+      - {t: 1281-08-24T08:00, at: [130.40850, 33.59850], state: captured, frontage_m: 500, depth_m: 300}
+      - {t: 1281-08-24T18:00, at: [130.40850, 33.59850], state: captured, frontage_m: 500, depth_m: 300}
+  - id: storming
+    side: japan
+    name: "Warriors of Kyushu"
+    short: "Warriors of Kyushu"
+    type: infantry
+    track:
+      - {t: 1281-08-21T18:00, at: [129.78500, 33.41300], state: moving, frontage_m: 330, depth_m: 120}
+      - {t: 1281-08-22T08:00, at: [129.76300, 33.42350], state: engaged, facing: 310, note: "They land on Takashima and attack.", frontage_m: 330, depth_m: 120}
+      - {t: 1281-08-22T17:00, at: [129.75900, 33.42550], state: formed, facing: 310, frontage_m: 330, depth_m: 120}
+      - {t: 1281-08-24T00:00, at: [129.75900, 33.42550], state: gone, frontage_m: 330, depth_m: 120}
+people:
+  - id: kublai
+    name: "Kublai Khan"
+    role: "Emperor of the Yuan"
+    side: yuan
+    commander: kublai-khan
+    later: "He planned a third invasion and gave it up in 1286."
+    track:
+      - {t: 1274-11-01T12:00, at: [116.37800, 39.92500]}
+      - {t: 1281-08-24T18:00, at: [116.37800, 39.92500]}
+    events:
+      - {t: 1274-11-01T12:00, kind: command, text: "He has written to Japan again and again since 1266 and has had no answer. Now he sends a fleet."}
+      - {t: 1281-03-01T12:00, kind: command, text: "“If you kill all the people, what use is the land to me?” he tells his generals. He fears that they will quarrel."}
+  - id: chungnyeol
+    name: "King Chungnyeol"
+    role: "King of Goryeo, married to Kublai’s daughter"
+    side: yuan
+    track:
+      - {t: 1274-11-01T12:00, at: [126.56500, 37.97500]}
+      - {t: 1281-04-20T12:00, at: [126.56500, 37.97500]}
+      - {t: 1281-05-10T12:00, at: [128.56500, 35.20500]}
+      - {t: 1281-05-24T12:00, at: [128.56500, 35.20500]}
+      - {t: 1281-06-20T12:00, at: [126.56500, 37.97500]}
+      - {t: 1281-08-24T18:00, at: [126.56500, 37.97500]}
+    events:
+      - {t: 1275-01-15T12:00, kind: action, text: "Hudun gives him and the queen 200 boys and girls taken in Japan."}
+  - id: hudun
+    name: "Hudun"
+    role: "Mongol commander, also written Xindu"
+    side: yuan
+    track:
+      - {t: 1274-11-01T12:00, with: east-5}
+      - {t: 1274-11-19T06:50, with: east-5}
+      - {t: 1274-11-19T07:10, with: yuan-men}
+      - {t: 1274-11-19T20:20, with: yuan-men}
+      - {t: 1274-11-19T21:00, with: east-5}
+      - {t: 1274-12-01T12:00, with: east-5}
+    events:
+      - {t: 1274-11-19T21:30, kind: command, text: "“To drive tired men against an enemy who grows from day to day is not a sound plan.” The army goes home."}
+  - id: kim
+    name: "Kim Bang-gyeong"
+    role: "Commander of the men of Goryeo, past 60"
+    side: yuan
+    track:
+      - {t: 1274-11-01T12:00, with: east-1}
+      - {t: 1274-11-19T07:00, with: east-1}
+      - {t: 1274-11-19T07:30, with: goryeo-men}
+      - {t: 1274-11-19T20:20, with: goryeo-men}
+      - {t: 1274-11-19T21:00, with: east-1}
+      - {t: 1274-12-01T12:00, with: east-1}
+      - {t: 1281-05-20T12:00, with: east-1}
+      - {t: 1281-08-19T06:00, with: east-1}
+    events:
+      - {t: 1274-11-19T21:20, kind: action, text: "“Every man will fight for himself out here. Let us fight again.” He is not heard."}
+      - {t: 1281-07-10T12:00, kind: action, text: "The generals want to go home. He says nothing for ten days, then that there is food for another month."}
+  - id: liu
+    name: "Liu Fuheng"
+    role: "Hudun’s deputy"
+    side: yuan
+    track:
+      - {t: 1274-11-19T07:10, with: yuan-men}
+      - {t: 1274-11-19T15:28, with: yuan-men}
+      - {t: 1274-11-19T17:00, with: east-5}
+      - {t: 1274-12-01T12:00, with: east-5}
+    events:
+      - {t: 1274-11-19T15:30, kind: wounded, text: "An arrow hits him, and he goes on board first."}
+      - {t: 1274-12-01T12:00, kind: leaves}
+  - id: hong
+    name: "Hong Dagu"
+    role: "From a family that left Goryeo for the Mongols"
+    side: yuan
+    track:
+      - {t: 1281-05-20T12:00, with: east-5}
+      - {t: 1281-06-23T12:00, with: shika-men}
+      - {t: 1281-07-01T15:00, with: shika-men}
+      - {t: 1281-07-02T18:00, with: east-5}
+      - {t: 1281-08-19T06:00, with: east-9}
+    events:
+      - {t: 1281-06-25T10:00, kind: action, text: "He leaves his horse and barely gets away."}
+  - id: so
+    name: "So Sukekuni"
+    role: "Deputy governor of Tsushima"
+    side: japan
+    track:
+      - {t: 1274-11-04T05:30, with: tsushima}
+      - {t: 1274-11-04T09:28, with: tsushima}
+      - {t: 1274-11-04T09:32, at: [129.21000, 34.25900]}
+    events:
+      - {t: 1274-11-04T09:30, kind: killed, text: "Killed with his men."}
+  - id: kagetaka
+    name: "Taira no Kagetaka"
+    role: "Deputy governor of Iki"
+    side: japan
+    track:
+      - {t: 1274-11-13T14:00, with: iki}
+      - {t: 1274-11-14T11:28, with: iki}
+      - {t: 1274-11-14T11:32, at: [129.71100, 33.79200]}
+    events:
+      - {t: 1274-11-14T11:30, kind: killed, text: "He kills himself when the fort falls."}
+  - id: shoni
+    name: "Shoni Kagesuke"
+    role: "Commander before Hakata, of the family that governs Dazaifu"
+    side: japan
+    mounted: true
+    track:
+      - {t: 1274-11-17T12:00, with: shoni-men}
+      - {t: 1274-11-22T11:00, with: shoni-men}
+  - id: suenaga
+    name: "Takezaki Suenaga"
+    role: "A poor warrior of Higo, 28"
+    side: japan
+    mounted: true
+    later: "He had his deeds painted on scrolls. One text in them is dated 1293. They are the only pictures of this war by somebody who was there."
+    track:
+      - {t: 1274-11-19T09:00, with: suenaga-men}
+      - {t: 1274-11-22T11:00, with: suenaga-men}
+      - {t: 1281-06-18T12:00, at: [130.30650, 33.58340]}
+      - {t: 1281-08-20T11:00, at: [130.30650, 33.58340]}
+      - {t: 1281-08-20T12:10, with: mikuriya}
+      - {t: 1281-08-21T00:20, with: mikuriya}
+      - {t: 1281-08-21T01:00, at: [130.30650, 33.58340]}
+      - {t: 1281-08-24T18:00, at: [130.30650, 33.58340]}
+    events:
+      - {t: 1274-11-19T13:20, kind: wounded, text: "His horse is shot, and he is hit. Shiroishi’s riders save him."}
+      - {t: 1275-09-05T12:00, kind: action, text: "He has sold his horses to travel to Kamakura, tells his story to an officer of the shogunate, and gets land."}
+      - {t: 1281-06-20T12:00, kind: action, text: "He rides past the men who sit on the wall, as the scrolls show him."}
+  - id: kono
+    name: "Kono Michiari"
+    role: "Warrior from Iyo on Shikoku"
+    side: japan
+    track:
+      - {t: 1281-06-18T12:00, at: [130.32400, 33.59150]}
+      - {t: 1281-06-26T09:30, at: [130.32400, 33.59150]}
+      - {t: 1281-06-26T10:10, with: kono-boats}
+      - {t: 1281-06-26T15:50, with: kono-boats}
+      - {t: 1281-06-26T16:30, at: [130.32400, 33.59150]}
+      - {t: 1281-08-24T18:00, at: [130.32400, 33.59150]}
+    events:
+      - {t: 1281-06-26T12:20, kind: wounded, text: "A stone from a bow breaks his left shoulder. He goes on with one hand."}
+  - id: tokimune
+    name: "Hojo Tokimune"
+    role: "Regent of the shogun at Kamakura, 23"
+    side: japan
+    later: "In 1282 he founded the temple Engaku-ji for the dead of both sides."
+    track:
+      - {t: 1274-11-01T12:00, at: [139.55600, 35.32500]}
+      - {t: 1281-08-24T18:00, at: [139.55600, 35.32500]}
+    events:
+      - {t: 1275-09-27T12:00, kind: command, text: "He has Kublai’s envoys beheaded."}
+  - id: fan
+    name: "Fan Wenhu"
+    role: "Commander of the southern fleet, once a general of the Song"
+    side: yuan
+    track:
+      - {t: 1281-07-04T12:00, with: south-1}
+      - {t: 1281-08-24T11:00, with: south-1}
+    events:
+      - {t: 1281-08-20T05:30, kind: action, text: "He and the other generals choose the best ships and leave more than 100,000 men, says the survivor Yu Chang."}
+  - id: zhangxi
+    name: "Zhang Xi"
+    role: "A general of the southern fleet, at Hirado"
+    side: yuan
+    track:
+      - {t: 1281-07-04T12:00, with: south-5}
+      - {t: 1281-08-20T06:00, with: south-5}
+    events:
+      - {t: 1281-08-20T05:40, kind: action, text: "At Hirado he has anchored his ships 50 paces apart, and they are whole. He throws 70 horses into the sea to make room for men."}
+  - id: yuchang
+    name: "Yu Chang"
+    role: "A soldier of the southern army"
+    side: yuan
+    later: "He came home. Two others from the army did so too, Mo Qing and Wu Wanwu, the Yuanshi says. The Goryeosa knows of some more."
+    track:
+      - {t: 1281-08-16T06:00, with: left-behind}
+      - {t: 1281-08-24T18:00, with: left-behind}
+    events:
+      - {t: 1281-08-22T16:00, kind: captured, text: "He is taken with the others."}
+places:
+  - {name: "Happo", at: [128.57000, 35.19000], text: "The harbour in Goryeo from which both fleets sailed, today’s Masan."}
+  - {name: "Komoda", at: [129.20500, 34.25700], text: "The beach on Tsushima where the first landing is told."}
+  - {name: "Iki", at: [129.71000, 33.79000], text: "The island between Tsushima and Kyushu."}
+  - {name: "Takashima", at: [129.75000, 33.43000], text: "The island off which the fleets of 1281 were wrecked. Three of the ships have been found."}
+  - {name: "Mizuki", at: [130.49700, 33.53100], text: "A wall of earth and water from the 7th century, before Dazaifu."}
+  - {name: "Mingzhou", at: [121.89000, 29.96000], text: "The harbour of the southern fleet, today’s Ningbo."}
+  - {name: "Kamakura", at: [139.55600, 35.32500], text: "The town of the shoguns and their regents."}
+moments:
+  - t: 1274-11-02T12:00
+    title: "Nine hundred ships"
+    view: {center: [129.35, 34.62], size_km: [250, 200]}
+    body:
+      - "Kublai Khan rules northern China and wants Japan to send him tribute. His letters have had no answer since 1266. Now a fleet leaves Happo in Goryeo, the Korea of that time, with Mongol and Chinese soldiers on board."
+      - "Goryeo lost a war of almost thirty years against the Mongols and has to help. It has built the ships. 8,000 of its men come as soldiers, and 6,700 row and steer. A memorial to Kublai says that the people have nothing left."
+    facts:
+      - ["Goryeosa: Mongols and Chinese", "25,000"]
+      - ["Goryeosa: men of Goryeo", "8,000 soldiers, 6,700 sailors"]
+      - ["Yuanshi: soldiers in all", "15,000"]
+    doubt: "The Goryeosa and the Yuanshi are the official histories of Goryeo and the Yuan, compiled after both had fallen. They do not agree on the number of men."
+  - t: 1274-11-04T08:00
+    title: "Tsushima"
+    view: {center: [129.23, 34.27], size_km: [24, 18]}
+    body:
+      - "The ships reach Tsushima first. So Sukekuni, the deputy governor, rides to the beach with about 80 men. All of them are killed."
+      - "The Goryeosa says of its own army that it killed very many people here. The monk Nichiren heard that men were killed or led away, and that women were tied to the ships by cords through their hands."
+    doubt: "Nichiren was far away and wrote two years later. The names of the islanders are not known."
+  - t: 1274-11-14T11:00
+    title: "Iki"
+    view: {center: [129.705, 33.805], size_km: [24, 18]}
+    body:
+      - "Ten days later it is Iki’s turn. Taira no Kagetaka has about 100 riders. They are driven back into his fort, and on the next day he kills himself there with his family."
+      - "The Goryeosa counts more than 1,000 heads. Boys and girls are taken on board. After the war Hudun, the commander, gives 200 of them to the king and queen of Goryeo as a present."
+    doubt: "What we know of Kagetaka’s end comes from Japanese books that are later and full of miracles."
+  - t: 1274-11-19T10:25
+    title: "The beach of Momochi"
+    view: {center: [130.375, 33.594], size_km: [10.5, 8.2]}
+    body:
+      - "On the morning of 19 November the army lands west of Hakata and takes the hill of Akasaka. The horses of the Japanese shy at the drums and gongs. Iron balls burst with fire and noise, the first that people in Japan have seen."
+      - "Kikuchi Takefusa’s riders throw them off the hill all the same. They gather again on another one, Sohara."
+    doubt: "The drums, the poisoned arrows and the panic are in the Hachiman gudokun, a book of miracles that wanted to show that a god saved the country and not the warriors. Where the units stood is an estimate."
+  - t: 1274-11-19T13:08
+    title: "Five riders"
+    view: {center: [130.3685, 33.5795], size_km: [2.6, 2.1]}
+    body:
+      - "Takezaki Suenaga is 28 and has lost his land in a family quarrel. He needs to be seen in a fight. With four others he charges on the flats of Torikai. His horse is shot, and three of them are hurt. Shiroishi Michiyasu comes up with 100 riders and saves them."
+      - "He got no reward, so he sold his horses, travelled to Kamakura and asked for one. Later he had it all painted. His scrolls are the best picture of this war, and they were made to prove what one man had done."
+    doubt: "In the most famous scene a shell bursts above three archers who face Suenaga. The three men, and by some accounts the shell too, may have been painted in later. Scholars do not agree on when."
+  - t: 1274-11-19T17:20
+    title: "Hakata burns"
+    view: {center: [130.41, 33.586], size_km: [18, 14]}
+    body:
+      - "The town and the shrine at Hakozaki are on fire. People run inland and lose their children on the way. The warriors fall back to Mizuki, an old wall of earth."
+      - "On the ships the generals talk. “Every man will fight for himself out here, let us fight again,” says Kim Bang-gyeong of Goryeo. Hudun answers that tired men should not be driven against an enemy who grows every day. His deputy Liu Fuheng has been hit by an arrow."
+    facts:
+      - ["Japanese warriors killed, by one list", "195, and commoners uncounted"]
+    doubt: "Japanese historians think today that the warriors did better than the miracle book says. Letters of the time say that they drove the enemy off."
+  - t: 1274-11-20T07:30
+    title: "The empty bay"
+    view: {center: [130.345, 33.62], size_km: [22, 17]}
+    body:
+      - "In the morning the ships are gone. One lies on a shoal at Shika, and its crew is beheaded. The people of Hakata come back and look for their houses."
+      - "Was there a storm? The Goryeosa tells of great wind and rain in the night after the council, and of ships that broke on the rocks. The Yuanshi has no storm at all. It says that the army was out of order and out of arrows. A noble in Kyoto heard of a contrary wind. Typhoons do not come here so late in November, a meteorologist wrote in 1958."
+    facts:
+      - ["Did not come back, by the Goryeosa", "over 13,500"]
+      - ["Wrecks washed up, by Japanese reports", "about 130 on Iki alone"]
+    doubt: "Bad weather on the way home fits all accounts. A “divine wind” that drove the fleet out of the bay does not."
+  - t: 1276-05-20T12:00
+    title: "Twenty kilometres of stone"
+    view: {center: [130.345, 33.597], size_km: [12.5, 9.6]}
+    body:
+      - "Kublai sends envoys. The regent Hojo Tokimune has them beheaded. From the spring of 1276 the provinces of Kyushu build a wall round the bay, each its own stretch, from Imazu to Kashii. It is about 2 m high and slopes down on the land side, so that horses can get up."
+      - "Parts of it still stand. They are up to 2 km inland now, because the bay has been filled in front of them. The line on our map goes through these remains, and the rest is a guess."
+  - t: 1281-05-22T12:00
+    title: "Once more"
+    view: {center: [125.8, 32.8], size_km: [1300, 950]}
+    body:
+      - "The Song in southern China have fallen, and their soldiers now belong to Kublai. He wants to send 100,000 of them from Mingzhou, and once more 900 ships from Goryeo. They are to meet at Iki."
+      - "15,000 sailors are taken from the villages of Goryeo, most of them farmers. A clerk hangs himself, because he is afraid that his grain will come too late. Kublai warns his generals: “If you kill all the people, what use is the land to me?”"
+    facts:
+      - ["Goryeo’s soldiers", "9,960"]
+      - ["Goryeo’s sailors", "17,029"]
+  - t: 1281-06-25T09:00
+    title: "Shika"
+    view: {center: [130.305, 33.651], size_km: [8.5, 6.6]}
+    body:
+      - "The fleet from Goryeo does not wait. It finds the wall full of men, anchors at the island of Shika and lands there. The Japanese come along the spit of sand and by night in small boats."
+      - "Kono Michiari, whose shoulder has been broken by a stone, climbs over his mast into a tall ship. The Goryeosa tells it from the other side: on one day more than 300 Japanese heads, on the next a defeat. Hong Dagu gets away on foot."
+  - t: 1281-07-18T12:00
+    title: "Waiting for the south"
+    view: {center: [129.72, 33.72], size_km: [75, 57]}
+    body:
+      - "The meeting was set for 2 July. The southern fleet is not there. On Iki the army from Goryeo is ill. More than 3,000 men have died, and the Japanese attack them here too."
+      - "In Kyoto there is hunger, because no rice comes from the west. The people of the islands hide in the hills. A baby cries and gives a hiding place away, says the miracle book, and so parents kill their own small children."
+    doubt: "We have the last sentences from one book only, and it was not written by anybody who was there."
+  - t: 1281-08-14T12:00
+    title: "Off Takashima"
+    view: {center: [129.765, 33.44], size_km: [20, 15.5]}
+    body:
+      - "At last the two fleets lie together off the island of Takashima. The men from the south have brought spades and hoes. Many of them were meant to stay as settlers."
+      - "Zhang Xi, one of the southern generals, has stayed at Hirado with 4,000 men. He anchors his ships 50 paces apart, so that the wind cannot throw them against each other."
+    facts:
+      - ["Southern fleet, by the Yuanshi", "100,000 men"]
+      - ["Its ships", "3,500, or 9,000 by another passage"]
+  - t: 1281-08-15T23:30
+    title: "The storm"
+    view: {center: [129.765, 33.435], size_km: [10, 7.8]}
+    body:
+      - "This storm is certain. The accounts of all sides have it, in the night to 16 August or on the day after. The ships are thrown against each other. The Goryeosa says that bodies filled the inlets, so that one could walk over them."
+      - "The poet Gwak Ye in Goryeo wrote a lament for the hundred thousand men of the south. Many ships that Goryeo had built came through. The ones from the south broke."
+    facts:
+      - ["Goryeo’s men who came home", "19,397 of 26,989"]
+      - ["Lost from the south, by the Goryeosa", "over 100,000"]
+  - t: 1281-08-22T10:00
+    title: "Left on the island"
+    view: {center: [129.765, 33.43], size_km: [6.4, 5]}
+    body:
+      - "The generals have taken the sound ships and gone. More than 100,000 men are left on the shore, says Yu Chang, who was one of them. They choose a centurion called Zhang to lead them and cut trees for boats. On the seventh day the Japanese come."
+      - "Off Hakata Suenaga has no ship. He talks his way on board other people’s, boards an enemy and takes heads. He will have this painted as well."
+    doubt: "Not all generals went like that. Zhang Xi took his men home, and threw 70 horses into the sea to make room. The number of 100,000 is surely too high."
+  - t: 1281-08-24T14:00
+    title: "Hakkaku island"
+    view: {center: [130.40, 33.60], size_km: [15, 11.5]}
+    body:
+      - "20,000 to 30,000 prisoners are brought here. The Mongols, the Koreans and the men from northern China are killed. The “people of Tang” from the south are kept as slaves. Some escaped by boat a year later and told of it. A prisoner called He Sanyu corrected a sutra for a temple in 1286."
+      - "Temples and shrines said that their prayers had raised the wind, and this became the tale of the kamikaze. The warriors asked for rewards for years. Off Takashima divers have found three of the ships since 2011, with bricks, bowls and a seal of 1277."
+    doubt: "Where Hakkaku island was is not certain. It is taken for Hakata."
+notes:
+  - "We read the Yuanshi (chapter 208), the Goryeosa (chapters 28, 29 and 104) and the Hachiman gudokun in the original. The translations are our own. The letters, diaries, scrolls and finds we know through the Japanese Wikipedia."
+  - "World at War tells this war in six steps. A story can belong to one of them only, and this one is tied to the third, Hakata Bay in 1274."
+  - "Kublai Khan never came near Japan. He is on the map where he gave his orders, at Dadu."
+  - "Each ship on the map stands for 100 ships from Goryeo or 350 from the south, after the numbers of the chronicles. Which ones sank, where they lay and how they sailed are estimates, and so are all places of units on land."
+  - "Only the hours at the beginning and the end of the fight of 1274, and that of Suenaga’s fight on the water in 1281, are in a source."
+  - "Dates are in the Julian calendar. The 20th day of the 10th month of Bun’ei 11 is 19 November 1274."
+sources:
+  - {title: "Yuanshi, chapter 208, Japan (Chinese Wikisource)", url: "https://zh.wikisource.org/wiki/元史_(維基文庫點校本)/卷208"}
+  - {title: "Goryeosa, chapter 28 (Chinese Wikisource)", url: "https://zh.wikisource.org/wiki/高麗史/卷二十八"}
+  - {title: "Goryeosa, chapter 29 (Chinese Wikisource)", url: "https://zh.wikisource.org/wiki/高麗史/卷二十九"}
+  - {title: "Goryeosa, chapter 104, Kim Bang-gyeong (Chinese Wikisource)", url: "https://zh.wikisource.org/wiki/高麗史/卷一百四"}
+  - {title: "Hachiman gudokun (Japanese Wikisource)", url: "https://ja.wikisource.org/wiki/八幡愚童訓（甲種）"}
+  - {title: "The Mongol invasions (Wikipedia, in Japanese)", url: "https://ja.wikipedia.org/wiki/元寇"}
+  - {title: "The wall against the Mongols (Wikipedia, in Japanese)", url: "https://ja.wikipedia.org/wiki/元寇防塁"}
+  - {title: "The scrolls of the Mongol invasions (Wikipedia, in Japanese)", url: "https://ja.wikipedia.org/wiki/蒙古襲来絵詞"}
+  - {title: "Thomas Conlan, Mongol invasions scrolls (Princeton University)", url: "https://digital.princeton.edu/mongol-invasions/"}
+  - {title: "Takezaki Suenaga (Wikipedia, in Japanese)", url: "https://ja.wikipedia.org/wiki/竹崎季長"}
+  - {title: "The Takashima Kozaki site (Wikipedia, in Japanese)", url: "https://ja.wikipedia.org/wiki/鷹島神崎遺跡"}
