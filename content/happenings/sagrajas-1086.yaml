@@ -1,0 +1,394 @@
+id: sagrajas-1086
+name: "Battle of Sagrajas"
+kind: battle
+summary: >-
+  The Muslim kings of southern Spain have paid the king of Castile for years, and now he wants their cities. They ask Yusuf ibn Tashfin, emir of the Almoravids in Morocco, for help. In October 1086 his army meets the Christians near Badajoz. He wins, and the kings who called him begin to fear him too. Arabs call the battle az-Zallaqa.
+checked: false
+war: reconquista
+step: 6
+start: "1086-10-20T08:00"
+end: "1086-10-25T18:00"
+view: { center: [-6.942, 38.918], size_km: [13, 11] }
+sides:
+  - { id: castile, name: "Alfonso VI and his allies", ink: red }
+  - { id: andalus, name: "Kings of al-Andalus", ink: teal }
+  - { id: almoravids, name: "Almoravids", ink: green }
+units:
+  - id: king-corps
+    side: castile
+    name: "Alfonso's own corps"
+    short: "Alfonso"
+    type: cavalry
+    commander: alfonso
+    track:
+      - { t: "1086-10-20T08:00", at: [-6.9100, 38.9470], state: formed, facing: 240, frontage_m: 300, depth_m: 150 }
+      - { t: "1086-10-23T05:40", at: [-6.9100, 38.9470], state: moving, facing: 260, frontage_m: 600, depth_m: 120, note: "The Christians attack two days before the time agreed." }
+      - { t: "1086-10-23T06:40", at: [-6.9470, 38.9420], state: engaged, facing: 260, frontage_m: 700, depth_m: 120 }
+      - { t: "1086-10-23T09:00", at: [-6.9680, 38.9410], state: engaged, facing: 260, frontage_m: 700, depth_m: 120, note: "One of the two corps falls on the Almoravid vanguard and destroys most of it (Rawd al-Qirtas)." }
+      - { t: "1086-10-23T11:30", at: [-6.9680, 38.9410], state: moving, facing: 80, frontage_m: 500, depth_m: 200, note: "News comes that the camp behind them is burning. They turn round." }
+      - { t: "1086-10-23T12:30", at: [-6.9260, 38.9450], state: engaged, facing: 70, frontage_m: 700, depth_m: 140 }
+      - { t: "1086-10-23T14:00", at: [-6.9200, 38.9465], state: engaged, facing: 70, frontage_m: 700, depth_m: 140 }
+      - { t: "1086-10-23T17:10", at: [-6.9180, 38.9470], state: engaged, facing: 70, frontage_m: 500, depth_m: 140 }
+      - { t: "1086-10-23T17:30", at: [-6.9180, 38.9470], state: routed, facing: 20, frontage_m: 300, depth_m: 200 }
+      - { t: "1086-10-23T19:30", at: [-6.9050, 38.9840], state: gone }
+  - id: alvar-corps
+    side: castile
+    name: "Álvar Fáñez and the Aragonese"
+    short: "Álvar Fáñez"
+    type: cavalry
+    commander: alvar
+    track:
+      - { t: "1086-10-20T08:00", at: [-6.9080, 38.9430], state: formed, facing: 240, frontage_m: 300, depth_m: 150 }
+      - { t: "1086-10-23T05:40", at: [-6.9080, 38.9430], state: moving, facing: 250, frontage_m: 600, depth_m: 120 }
+      - { t: "1086-10-23T06:40", at: [-6.9500, 38.9330], state: engaged, facing: 250, frontage_m: 700, depth_m: 120, note: "The other corps attacks the camp of the Andalusian kings." }
+      - { t: "1086-10-23T07:20", at: [-6.9580, 38.9315], state: engaged, facing: 240, frontage_m: 700, depth_m: 120 }
+      - { t: "1086-10-23T08:10", at: [-6.9640, 38.9180], state: engaged, facing: 190, frontage_m: 500, depth_m: 250, note: "They ride after those who flee towards Badajoz." }
+      - { t: "1086-10-23T09:20", at: [-6.9660, 38.9000], state: formed, facing: 190, frontage_m: 400, depth_m: 250 }
+      - { t: "1086-10-23T10:40", at: [-6.9660, 38.9000], state: moving, facing: 10, frontage_m: 300, depth_m: 250, note: "Their horses are worn out by the long chase and the weight of the armour (Abd Allah of Granada)." }
+      - { t: "1086-10-23T12:30", at: [-6.9420, 38.9330], state: engaged, facing: 60, frontage_m: 600, depth_m: 140 }
+      - { t: "1086-10-23T15:00", at: [-6.9300, 38.9390], state: engaged, facing: 60, frontage_m: 600, depth_m: 140 }
+      - { t: "1086-10-23T17:20", at: [-6.9270, 38.9400], state: routed, facing: 20, frontage_m: 400, depth_m: 200 }
+      - { t: "1086-10-23T19:30", at: [-6.9150, 38.9860], state: gone }
+  - id: christian-camp
+    side: castile
+    name: "Alfonso's camp"
+    short: "Camp"
+    type: baggage
+    track:
+      - { t: "1086-10-20T08:00", at: [-6.9040, 38.9480], facing: 240, frontage_m: 500, depth_m: 350 }
+      - { t: "1086-10-23T11:50", at: [-6.9040, 38.9480], facing: 240, frontage_m: 500, depth_m: 350 }
+      - { t: "1086-10-23T12:00", at: [-6.9040, 38.9480], state: destroyed, facing: 240, frontage_m: 500, depth_m: 350, note: "Yusuf's men burn the tents." }
+      - { t: "1086-10-24T18:00", at: [-6.9040, 38.9480], state: gone }
+  - id: camp-guard
+    side: castile
+    name: "Foot soldiers and camp guards"
+    short: "Guards"
+    type: infantry
+    track:
+      - { t: "1086-10-20T08:00", at: [-6.9060, 38.9510], state: formed, facing: 300, frontage_m: 300, depth_m: 80 }
+      - { t: "1086-10-23T11:25", at: [-6.9060, 38.9510], state: formed, facing: 310, frontage_m: 400, depth_m: 80 }
+      - { t: "1086-10-23T11:40", at: [-6.9060, 38.9510], state: engaged, facing: 320, frontage_m: 400, depth_m: 80 }
+      - { t: "1086-10-23T12:15", at: [-6.9060, 38.9510], state: routed, facing: 110, frontage_m: 300, depth_m: 150 }
+      - { t: "1086-10-23T14:00", at: [-6.8850, 38.9450], state: gone }
+  - id: fire-camp
+    side: castile
+    name: "The camp burns"
+    type: fire
+    track:
+      - { t: "1086-10-23T12:00", at: [-6.9040, 38.9480], frontage_m: 150, depth_m: 150 }
+      - { t: "1086-10-23T18:30", at: [-6.9040, 38.9480], state: destroyed, frontage_m: 300, depth_m: 200 }
+  - id: women
+    side: castile
+    name: "People captured in the camp"
+    short: "Captives"
+    type: crowd
+    strength: 200
+    later: "The Rawd al-Qirtas says that there were women among them. What became of them we have not found."
+    track:
+      - { t: "1086-10-23T12:15", at: [-6.9010, 38.9500], state: captured, frontage_m: 60, depth_m: 40 }
+      - { t: "1086-10-23T18:30", at: [-6.9010, 38.9500], state: captured, state: moving, frontage_m: 60, depth_m: 40 }
+      - { t: "1086-10-23T21:00", at: [-6.9860, 38.9400], state: captured, frontage_m: 60, depth_m: 40 }
+      - { t: "1086-10-24T18:00", at: [-6.9860, 38.9400], state: gone }
+  - id: flight
+    side: castile
+    name: "The king and his last riders"
+    short: "The king"
+    type: cavalry
+    strength: 500
+    commander: alfonso
+    track:
+      - { t: "1086-10-23T17:20", at: [-6.9150, 38.9500], state: moving, facing: 60, frontage_m: 60, depth_m: 120 }
+      - { t: "1086-10-23T17:50", at: [-6.8950, 38.9670], state: formed, facing: 230, frontage_m: 80, depth_m: 60, note: "From a hill he sees his camp burn (Rawd al-Qirtas)." }
+      - { t: "1086-10-23T19:00", at: [-6.8950, 38.9670], state: moving, facing: 10, frontage_m: 60, depth_m: 120 }
+      - { t: "1086-10-23T20:30", at: [-6.8800, 38.9860], state: moving, facing: 10, frontage_m: 60, depth_m: 120 }
+      - { t: "1086-10-24T02:00", at: [-6.7600, 39.3000], state: gone }
+  - id: mutamid
+    side: andalus
+    name: "Men of Seville and Córdoba"
+    short: "Seville"
+    type: cavalry
+    commander: al-mutamid
+    track:
+      - { t: "1086-10-20T08:00", at: [-6.9600, 38.9310], state: formed, facing: 70, frontage_m: 350, depth_m: 120 }
+      - { t: "1086-10-23T05:50", at: [-6.9600, 38.9310], state: formed, facing: 70, frontage_m: 600, depth_m: 100 }
+      - { t: "1086-10-23T06:40", at: [-6.9570, 38.9325], state: engaged, facing: 70, frontage_m: 600, depth_m: 100 }
+      - { t: "1086-10-23T08:00", at: [-6.9610, 38.9300], state: engaged, facing: 70, frontage_m: 450, depth_m: 120, note: "Of all the Andalusian kings only al-Mutamid stands his ground (Rawd al-Qirtas)." }
+      - { t: "1086-10-23T10:30", at: [-6.9620, 38.9295], state: engaged, facing: 70, frontage_m: 400, depth_m: 120 }
+      - { t: "1086-10-23T11:30", at: [-6.9560, 38.9315], state: engaged, facing: 70, frontage_m: 400, depth_m: 120 }
+      - { t: "1086-10-23T13:30", at: [-6.9430, 38.9350], state: engaged, facing: 70, frontage_m: 400, depth_m: 120 }
+      - { t: "1086-10-23T17:20", at: [-6.9320, 38.9390], state: moving, facing: 70, frontage_m: 400, depth_m: 120 }
+      - { t: "1086-10-23T18:30", at: [-6.9320, 38.9390], state: formed, facing: 70, frontage_m: 300, depth_m: 120 }
+      - { t: "1086-10-24T08:00", at: [-6.9320, 38.9390], state: moving, facing: 240, frontage_m: 100, depth_m: 250 }
+      - { t: "1086-10-24T10:00", at: [-6.9600, 38.9310], state: formed, facing: 70, frontage_m: 300, depth_m: 120 }
+      - { t: "1086-10-25T18:00", at: [-6.9600, 38.9310], state: formed, facing: 70, frontage_m: 300, depth_m: 120 }
+  - id: other-kings
+    side: andalus
+    name: "Men of Badajoz, Granada, Almería and other kingdoms"
+    short: "Other kings"
+    type: cavalry
+    track:
+      - { t: "1086-10-20T08:00", at: [-6.9640, 38.9260], state: formed, facing: 70, frontage_m: 400, depth_m: 120 }
+      - { t: "1086-10-23T05:50", at: [-6.9640, 38.9260], state: formed, facing: 70, frontage_m: 600, depth_m: 100 }
+      - { t: "1086-10-23T06:50", at: [-6.9640, 38.9260], state: engaged, facing: 70, frontage_m: 600, depth_m: 100 }
+      - { t: "1086-10-23T07:15", at: [-6.9640, 38.9260], state: routed, facing: 190, frontage_m: 300, depth_m: 300, note: "They flee to Badajoz, says the Rawd al-Qirtas." }
+      - { t: "1086-10-23T08:50", at: [-6.9690, 38.8860], state: formed, facing: 10, frontage_m: 300, depth_m: 120 }
+      - { t: "1086-10-24T09:00", at: [-6.9690, 38.8860], state: moving, facing: 10, frontage_m: 100, depth_m: 300 }
+      - { t: "1086-10-24T11:00", at: [-6.9640, 38.9260], state: formed, facing: 70, frontage_m: 400, depth_m: 120 }
+      - { t: "1086-10-25T18:00", at: [-6.9640, 38.9260], state: formed, facing: 70, frontage_m: 400, depth_m: 120 }
+  - id: andalus-camp
+    side: andalus
+    name: "Camp of the kings"
+    short: "Camp"
+    type: baggage
+    track:
+      - { t: "1086-10-20T08:00", at: [-6.9680, 38.9300], facing: 70, frontage_m: 400, depth_m: 250 }
+      - { t: "1086-10-23T07:00", at: [-6.9680, 38.9300], facing: 70, frontage_m: 400, depth_m: 250 }
+      - { t: "1086-10-23T07:20", at: [-6.9680, 38.9300], state: disabled, facing: 70, frontage_m: 400, depth_m: 250, note: "Many here cannot defend themselves, and they die first (Abd Allah)." }
+      - { t: "1086-10-25T18:00", at: [-6.9680, 38.9300], state: disabled, facing: 70, frontage_m: 400, depth_m: 250 }
+  - id: dawud
+    side: almoravids
+    name: "Vanguard under Dawud ibn Aisha"
+    short: "Dawud"
+    type: cavalry
+    commander: dawud-ibn-aisha
+    track:
+      - { t: "1086-10-20T08:00", at: [-6.9540, 38.9400], state: formed, facing: 70, frontage_m: 400, depth_m: 120 }
+      - { t: "1086-10-23T06:20", at: [-6.9540, 38.9400], state: formed, facing: 70, frontage_m: 600, depth_m: 100 }
+      - { t: "1086-10-23T06:40", at: [-6.9530, 38.9405], state: engaged, facing: 80, frontage_m: 600, depth_m: 100 }
+      - { t: "1086-10-23T09:00", at: [-6.9740, 38.9400], state: engaged, facing: 80, frontage_m: 300, depth_m: 120, note: "Their swords have so many notches that they look like saws (Rawd al-Qirtas)." }
+      - { t: "1086-10-23T11:30", at: [-6.9740, 38.9400], state: disabled, facing: 80, frontage_m: 200, depth_m: 120 }
+      - { t: "1086-10-23T19:00", at: [-6.9740, 38.9400], state: disabled, facing: 80, frontage_m: 200, depth_m: 120 }
+      - { t: "1086-10-23T20:00", at: [-6.9890, 38.9400], state: disabled, facing: 80, frontage_m: 200, depth_m: 120 }
+      - { t: "1086-10-25T18:00", at: [-6.9890, 38.9400], state: disabled, facing: 80, frontage_m: 200, depth_m: 120 }
+  - id: relief
+    side: almoravids
+    name: "Zenata, Masmuda and Ghumara under Sir ibn Abi Bakr"
+    short: "Sir"
+    type: cavalry
+    track:
+      - { t: "1086-10-20T08:00", at: [-6.9900, 38.9340], state: formed, facing: 80, frontage_m: 350, depth_m: 120 }
+      - { t: "1086-10-23T09:20", at: [-6.9900, 38.9340], state: moving, facing: 100, frontage_m: 350, depth_m: 150, note: "Yusuf sends them to help al-Mutamid." }
+      - { t: "1086-10-23T10:50", at: [-6.9660, 38.9320], state: engaged, facing: 70, frontage_m: 600, depth_m: 120 }
+      - { t: "1086-10-23T11:30", at: [-6.9580, 38.9345], state: engaged, facing: 70, frontage_m: 600, depth_m: 120 }
+      - { t: "1086-10-23T13:30", at: [-6.9440, 38.9385], state: engaged, facing: 70, frontage_m: 600, depth_m: 120 }
+      - { t: "1086-10-23T17:20", at: [-6.9340, 38.9420], state: moving, facing: 70, frontage_m: 600, depth_m: 120 }
+      - { t: "1086-10-23T18:30", at: [-6.9340, 38.9420], state: formed, facing: 70, frontage_m: 400, depth_m: 120 }
+      - { t: "1086-10-24T08:00", at: [-6.9340, 38.9420], state: moving, facing: 250, frontage_m: 150, depth_m: 300 }
+      - { t: "1086-10-24T10:30", at: [-6.9900, 38.9340], state: formed, facing: 80, frontage_m: 350, depth_m: 120 }
+      - { t: "1086-10-25T18:00", at: [-6.9900, 38.9340], state: formed, facing: 80, frontage_m: 350, depth_m: 120 }
+  - id: yusuf-main
+    side: almoravids
+    name: "Lamtuna and Sanhaja under Yusuf"
+    short: "Yusuf"
+    type: cavalry
+    commander: yusuf
+    track:
+      - { t: "1086-10-20T08:00", at: [-6.9930, 38.9400], state: formed, facing: 80, frontage_m: 400, depth_m: 150 }
+      - { t: "1086-10-23T09:20", at: [-6.9930, 38.9400], state: moving, facing: 50, frontage_m: 150, depth_m: 400 }
+      - { t: "1086-10-23T10:10", at: [-6.9690, 38.9560], state: moving, facing: 80, frontage_m: 150, depth_m: 400 }
+      - { t: "1086-10-23T11:00", at: [-6.9330, 38.9610], state: moving, facing: 110, frontage_m: 150, depth_m: 400, note: "They ride round the fight. By which way is not told." }
+      - { t: "1086-10-23T11:35", at: [-6.9130, 38.9560], state: engaged, facing: 140, frontage_m: 700, depth_m: 120 }
+      - { t: "1086-10-23T12:10", at: [-6.9080, 38.9500], state: engaged, facing: 150, frontage_m: 700, depth_m: 120 }
+      - { t: "1086-10-23T13:00", at: [-6.9110, 38.9480], state: engaged, facing: 240, frontage_m: 700, depth_m: 120 }
+      - { t: "1086-10-23T17:10", at: [-6.9130, 38.9480], state: engaged, facing: 240, frontage_m: 700, depth_m: 120 }
+      - { t: "1086-10-23T17:40", at: [-6.9130, 38.9480], state: formed, facing: 240, frontage_m: 600, depth_m: 120 }
+      - { t: "1086-10-24T09:00", at: [-6.9130, 38.9480], state: moving, facing: 260, frontage_m: 150, depth_m: 400 }
+      - { t: "1086-10-24T12:00", at: [-6.9930, 38.9400], state: formed, facing: 80, frontage_m: 400, depth_m: 150 }
+      - { t: "1086-10-25T18:00", at: [-6.9930, 38.9400], state: formed, facing: 80, frontage_m: 400, depth_m: 150 }
+  - id: black-guard
+    side: almoravids
+    name: "Yusuf's Black guards"
+    short: "Guards"
+    type: infantry
+    track:
+      - { t: "1086-10-20T08:00", at: [-6.9950, 38.9375], state: formed, facing: 80, frontage_m: 200, depth_m: 80 }
+      - { t: "1086-10-23T09:20", at: [-6.9950, 38.9375], state: moving, facing: 50, frontage_m: 80, depth_m: 250 }
+      - { t: "1086-10-23T10:10", at: [-6.9720, 38.9550], state: moving, facing: 80, frontage_m: 80, depth_m: 250 }
+      - { t: "1086-10-23T11:10", at: [-6.9340, 38.9600], state: moving, facing: 110, frontage_m: 80, depth_m: 250 }
+      - { t: "1086-10-23T12:10", at: [-6.9100, 38.9540], state: formed, facing: 200, frontage_m: 300, depth_m: 80 }
+      - { t: "1086-10-23T15:20", at: [-6.9100, 38.9540], state: moving, facing: 220, frontage_m: 300, depth_m: 80 }
+      - { t: "1086-10-23T15:40", at: [-6.9130, 38.9500], state: engaged, facing: 240, frontage_m: 300, depth_m: 80, note: "Shields of hide, short Indian swords and javelins." }
+      - { t: "1086-10-23T17:10", at: [-6.9160, 38.9485], state: engaged, facing: 240, frontage_m: 300, depth_m: 80 }
+      - { t: "1086-10-23T17:40", at: [-6.9160, 38.9485], state: formed, facing: 240, frontage_m: 300, depth_m: 80 }
+      - { t: "1086-10-24T09:00", at: [-6.9160, 38.9485], state: moving, facing: 260, frontage_m: 80, depth_m: 250 }
+      - { t: "1086-10-24T12:00", at: [-6.9950, 38.9375], state: formed, facing: 80, frontage_m: 200, depth_m: 80 }
+      - { t: "1086-10-25T18:00", at: [-6.9950, 38.9375], state: formed, facing: 80, frontage_m: 200, depth_m: 80 }
+  - id: almoravid-camp
+    side: almoravids
+    name: "Almoravid camp"
+    short: "Camp"
+    type: baggage
+    track:
+      - { t: "1086-10-20T08:00", at: [-7.0000, 38.9370], facing: 80, frontage_m: 400, depth_m: 300, note: "There are camels here. Few horses in Spain have ever met one." }
+      - { t: "1086-10-25T18:00", at: [-7.0000, 38.9370], facing: 80, frontage_m: 400, depth_m: 300 }
+people:
+  - id: yusuf
+    name: "Yusuf ibn Tashfin"
+    commander: yusuf-ibn-tashfin
+    role: "Emir of the Almoravids, a Berber dynasty that rules Morocco and part of the Sahara. He is an old man."
+    side: almoravids
+    mounted: true
+    track:
+      - { t: "1086-10-20T08:00", with: yusuf-main }
+      - { t: "1086-10-25T18:00", with: yusuf-main }
+    events:
+      - { t: "1086-10-23T14:00", kind: action, text: "He rides a mare along the ranks and tells his men to hold out (Rawd al-Qirtas)." }
+      - { t: "1086-10-24T12:00", kind: action, text: "He learns that his son Abu Bakr, whom he left ill in Ceuta, is dead (Rawd al-Qirtas)." }
+    later: "He came back three times. From 1090 he took the lands of the kings who had called him. He died in 1106."
+  - id: alfonso
+    name: "Alfonso VI"
+    role: "King of León and Castile. He took Toledo the year before and signs himself emperor of all Spain."
+    side: castile
+    mounted: true
+    track:
+      - { t: "1086-10-20T08:00", with: king-corps }
+      - { t: "1086-10-23T17:19", with: king-corps }
+      - { t: "1086-10-23T17:21", with: flight }
+      - { t: "1086-10-24T01:30", with: flight }
+    events:
+      - { t: "1086-10-23T17:10", kind: wounded, text: "Hurt in the leg, in the knee says the Rawd al-Qirtas." }
+    later: "He held Toledo until he died in 1109."
+  - id: alvar
+    name: "Álvar Fáñez"
+    role: "Alfonso's captain, who has been holding Valencia with a Castilian troop."
+    side: castile
+    mounted: true
+    track:
+      - { t: "1086-10-20T08:00", with: alvar-corps }
+      - { t: "1086-10-23T19:00", with: alvar-corps }
+  - id: al-mutamid
+    name: "Al-Mutamid"
+    role: "King of Seville and one of the best poets of his time. He crossed the sea himself to ask for Yusuf's help."
+    side: andalus
+    mounted: true
+    track:
+      - { t: "1086-10-20T08:00", with: mutamid }
+      - { t: "1086-10-25T18:00", with: mutamid }
+    events:
+      - { t: "1086-10-23T09:30", kind: wounded, text: "Six wounds and a broken arm. He thinks of his little son Abu Hashim and stays, he writes in a poem (Rawd al-Qirtas)." }
+    later: "The Almoravids took Seville from him in 1091. He died a prisoner in Aghmat in Morocco, and his poems from there are still read."
+  - id: abdallah
+    name: "Abd Allah ibn Buluggin"
+    role: "King of Granada, about 30 years old. His memoirs are the only account by somebody who was there."
+    side: andalus
+    mounted: true
+    track:
+      - { t: "1086-10-20T08:00", with: other-kings }
+      - { t: "1086-10-25T18:00", with: other-kings }
+    later: "Yusuf took Granada from him in 1090. He wrote his memoirs in exile in Aghmat."
+  - id: aftas
+    name: "Al-Mutawakkil ibn al-Aftas"
+    role: "King of Badajoz. The armies stand on his land, and letters between them go through him."
+    side: andalus
+    mounted: true
+    track:
+      - { t: "1086-10-20T08:00", with: other-kings }
+      - { t: "1086-10-25T18:00", with: other-kings }
+    later: "The Almoravids took Badajoz in 1094 and killed him."
+  - id: dawud-ibn-aisha
+    name: "Dawud ibn Aisha"
+    role: "Commander of the Almoravid vanguard. He was the first to land in Spain, with 500 horsemen."
+    side: almoravids
+    mounted: true
+    track:
+      - { t: "1086-10-20T08:00", with: dawud }
+      - { t: "1086-10-25T18:00", with: dawud }
+  - id: ibn-rumayla
+    name: "Ibn Rumayla"
+    role: "Abu l-Abbas Ahmad, a scholar and imam from Córdoba who has come with the volunteers."
+    side: andalus
+    track:
+      - { t: "1086-10-20T08:00", with: andalus-camp }
+      - { t: "1086-10-23T07:15", with: andalus-camp }
+    events:
+      - { t: "1086-10-23T07:15", kind: killed, text: "He is among the Muslims who fall." }
+moments:
+  - t: "1086-10-20T09:00"
+    title: "Two armies and a river"
+    body:
+      - "Al-Andalus, the Muslim part of Spain, has been split into small kingdoms for two generations. King Alfonso VI makes them pay him gold every year. In 1085 he took Toledo, one of the greatest of them. Fear and despair went through the land, writes Abd Allah, king of Granada."
+      - "So the kings have called Yusuf ibn Tashfin over from Morocco, and join him with their own men. They agreed on terms first: he will not meddle in their countries. Now both armies camp near Badajoz, and drink from the same river (Rawd al-Qirtas)."
+    facts: [["Christians", "about 2,500"], ["Muslims", "about 7,500"]]
+    doubt: "The numbers are a modern estimate by the historian Bernard Reilly. The Rawd al-Qirtas, written in Fez more than two hundred years later, has 80,000 Christian horsemen. Where exactly the armies stood nobody knows. The map follows the writers who put them by today's village of Sagrajas."
+  - t: "1086-10-21T10:00"
+    title: "Kings between two powers"
+    body:
+      - "The Andalusian kings have a camp of their own. The Almoravids camp apart, beyond a hill. They are strangers here, Abd Allah remembers, and \"not sure who were with them and who were against them\". That is why Yusuf stays close to the walls of Badajoz."
+      - "The kings have reason to worry as well. Yusuf's men are Berbers from the desert and the mountains, with a strict faith. The kings are townsmen who keep poets at court and pay a Christian for peace. Before he came they made him promise not to help their own subjects against them."
+    view: { center: [-6.976, 38.932], size_km: [6, 5] }
+  - t: "1086-10-22T15:00"
+    title: "A battle by appointment"
+    body:
+      - "Alfonso sends a message. \"I have come with the intention of engaging you but you are lingering and keeping well into the city\" (Abd Allah). Then they agree on a day. Not Friday, the letters say, which is holy to the Muslims. Not Saturday, for the Jews, and not Sunday, for the Christians. It will be Monday."
+      - "Jews serve in Alfonso's army. In the Rawd al-Qirtas he writes that there are many among his soldiers. In al-Marrakushi's book he calls them his ministers and scribes, and most of the servants in the army."
+    doubt: "Both books are Muslim and were written long after, so they may tell more about what people thought of Alfonso than about his letters. Abd Allah says only that a day was agreed on."
+  - t: "1086-10-23T01:00"
+    title: "Riders on a hill"
+    body:
+      - "Al-Mutamid of Seville does not trust the agreement. He has fought with Alfonso and against him for years. In the night he sends riders up on a hill to watch the other camp. They hear it moving, and gallop back at first light (Rawd al-Qirtas)."
+    doubt: "Al-Marrakushi tells it with less detail: Yusuf believed that kings do not break their word, and al-Mutamid stood armed behind those who prayed, because he feared a trick."
+    view: { center: [-6.935, 38.938], size_km: [7, 5.7] }
+  - t: "1086-10-23T06:45"
+    title: "Friday morning"
+    body:
+      - "The Christians come over the river in two corps. One strikes the Almoravid vanguard under Dawud ibn Aisha, the other the camp of the kings. The worst falls on the baggage train. Many people there cannot defend themselves, and they are killed (Abd Allah)."
+      - "Most of the Andalusian kings turn and flee behind the walls of Badajoz, says the Rawd al-Qirtas."
+    doubt: "Abd Allah was one of those kings. In the extracts we read he does not say that he fled. The Rawd was written in Morocco, and it gives the Almoravids nearly all the honour."
+    view: { center: [-6.956, 38.934], size_km: [5, 4] }
+  - t: "1086-10-23T09:00"
+    title: "Al-Mutamid stays"
+    body:
+      - "Al-Mutamid and his men are nearly alone now, and nobody comes. He has six wounds and his arm is broken. Later he writes to his small son Abu Hashim that the thought of him kept him from running away (Rawd al-Qirtas)."
+      - "The Christian horsemen think they have won. They chase the fugitives for miles towards the city, in heavy armour, and their horses tire."
+    view: { center: [-6.963, 38.930], size_km: [7.8, 6.3] }
+  - t: "1086-10-23T10:15"
+    title: "Yusuf goes round"
+    body:
+      - "Yusuf has held back the greater part of his army behind the hill. Now he sends Sir ibn Abi Bakr with the Zenata, Masmuda and Ghumara, Berber peoples from Morocco, to help al-Mutamid. He himself rides round the battle with the Lamtuna and Sanhaja, his own desert people, straight for Alfonso's camp (Rawd al-Qirtas)."
+    doubt: "The way they took is our guess."
+    view: { center: [-6.950, 38.951], size_km: [10, 8] }
+  - t: "1086-10-23T12:05"
+    title: "The camp burns"
+    body:
+      - "There are few men left to guard the camp. The Almoravids kill them, take the women prisoner and set fire to the tents. Then Yusuf comes on with his banners flying and his drums beating (Rawd al-Qirtas)."
+      - "\"What is that?\" Alfonso calls out. His men tell him that the camp is burnt and plundered. He turns round and rides at Yusuf. Al-Mutamid, who has given himself up for lost, sees the Christians in front of him go back, and thinks for a moment that he has beaten them himself."
+    view: { center: [-6.918, 38.946], size_km: [5, 4] }
+  - t: "1086-10-23T15:40"
+    title: "The Black guards"
+    body:
+      - "The fighting goes back and forth all afternoon. Late in the day Yusuf sends in his guard of Black soldiers on foot. The accounts give them 4,000 men, shields of antelope hide, Indian swords and javelins. One of them comes so close to the king that he stabs him in the leg."
+      - "Who were these men? Many of them came from lands by the Senegal river. The historian Ibn Idhari says that Yusuf had bought about 2,000 Black slaves and given them horses. Another, Ibn Khallikan, uses a word for men who are paid. We do not know which was true of those who fought here, and none of their names is told."
+    view: { center: [-6.916, 38.948], size_km: [3.2, 2.6] }
+  - t: "1086-10-23T17:50"
+    title: "Alfonso escapes"
+    body:
+      - "At sunset the king gets away with some 500 riders. From a hill he looks back on his burning tents. Many are wounded and die on the road. A hundred reach Toledo with him (Rawd al-Qirtas). Al-Marrakushi has him escape with nine."
+      - "Along the way back lie dead men without a wound. They have sunk down under the weight of their armour, writes Abd Allah. On his own side, he says, few have fallen."
+    facts: [["Christian dead, Rawd al-Qirtas", "280,000"], ["Muslim dead, Rawd al-Qirtas", "about 3,000"]]
+    doubt: "Nobody believes the first number, which is more than a hundred times what Alfonso can have had with him. How many died is not known. Two counts, Rodrigo Muñoz and Vela Ovéquiz, are named among the dead."
+    view: { center: [-6.905, 38.958], size_km: [6, 4.8] }
+  - t: "1086-10-24T08:00"
+    title: "What is done with the dead"
+    body:
+      - "All night the Almoravids have hunted men who fled, killed some and taken others prisoner. In the morning they pray on the battlefield. Yusuf has the heads of the dead Christians cut off, and they make a pile like a mountain. The heads are sent out to the towns, so that all can see that the news is true: 10,000 each to Seville, Córdoba, Valencia, Zaragoza and Murcia, and 40,000 over the sea (Rawd al-Qirtas)."
+      - "In the cities people give alms and set slaves free to thank God."
+    doubt: "The numbers are far too high. The extracts from Abd Allah that we read do not mention the heads. We have found no account of how anybody was buried."
+    view: { center: [-6.914, 38.947], size_km: [4, 3.2] }
+  - t: "1086-10-24T15:00"
+    title: "A poem and a warning"
+    body:
+      - "\"It was on Friday that this battle took place. I was there. Who can describe it?\" So begins a poem by Ibn al-Labbana, a poet at the court of Seville (Rawd al-Qirtas). Yusuf calls the kings together, tells them to agree among themselves (Abd Allah), and goes home. Alfonso keeps Toledo."
+      - "Four years later Yusuf comes back and takes the kingdoms one after the other, first Granada, then Seville. Religious scholars in al-Andalus have given him their word that it is right. The two kings end their lives as his prisoners in Morocco. In the east of Spain another man uses the disorder. Rodrigo Díaz, called the Cid, was not at this battle. He is on his way to Valencia."
+    view: { center: [-6.942, 38.918], size_km: [13, 11] }
+notes:
+  - "The account that matters most is by Abd Allah ibn Buluggin, king of Granada, who was there and wrote his memoirs in exile about 1094. We read extracts in English. Al-Marrakushi wrote in 1224. The Rawd al-Qirtas was written in Fez in the 14th century, and we read it in French. It has the most detail and the least right to be believed in it."
+  - "The Christian chronicles say little. Rodrigo Jiménez de Rada, archbishop of Toledo, wrote around 1243 that the defeat was still proverbial."
+  - "The river between the armies is taken to be the Gévora, and the camps lie three miles apart, as Abd Allah says. The places of the camps, the hours apart from dawn and sunset, the ways and the widths of the troops are estimates."
+  - "Dates are in the Julian calendar. The battle was on Friday 23 October 1086, or 12 Rajab 479. Al-Marrakushi has another month and year."
+sources:
+  - { title: "Abd Allah of Granada, Tibyan, trans. A. T. Tibi (1986), extracts on De Re Militari", url: "https://deremilitari.org/2013/11/warfare-in-eleventh-century-spain-al-andalus-according-to-the-tibyan/" }
+  - { title: "Al-Marrakushi on the battle of Zallaqa, De Re Militari", url: "https://deremilitari.org/2013/11/the-battle-of-zallaqa-1086/" }
+  - { title: "Roudh el-Kartas (Rawd al-Qirtas), trans. A. Beaumier (1860), pp. 205-216", url: "https://archive.org/details/roudhelkartashis00ibnauoft" }
+  - { title: "Rodrigo Jiménez de Rada, Historia de los hechos de España, trans. J. Fernández Valverde (1989), book VI, chapter 31" }
+  - { title: "Wikipedia, Battle of Sagrajas", url: "https://en.wikipedia.org/wiki/Battle_of_Sagrajas" }
+  - { title: "Wikipedia, Batalla de Sagrajas (in Spanish)", url: "https://es.wikipedia.org/wiki/Batalla_de_Sagrajas" }

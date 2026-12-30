@@ -1,0 +1,482 @@
+id: siege-of-valencia-1094
+name: "The siege of Valencia"
+kind: siege
+checked: false
+war: reconquista
+step: 10
+hypothetical: true
+summary: >-
+  In 1092 the people of Valencia overthrow their king and kill him. Rodrigo Díaz, a Castilian who fights for himself and whom later poems call the Cid, wants the city. He starves it for months. When it opens its gates in June 1094 he breaks most of his promises, and has its judge burnt alive. Muslims who lived through it have told the story.
+start: 1092-10-27T06:00
+end: 1095-06-06T18:00
+view: { center: [-0.3735, 39.4790], size_km: [3.4, 2.7] }
+sides:
+  - { id: cid, name: "Rodrigo Díaz and his army", ink: red }
+  - { id: judge, name: "The judge and his soldiers", ink: teal }
+  - { id: people, name: "People of Valencia", ink: gold }
+  - { id: almoravids, name: "Almoravids", ink: green }
+
+places:
+  - { name: Garden of Ibn Abd al-Aziz, at: [-0.3678, 39.4785], text: "A country house with one of the most admired gardens of its time. It had belonged to the old kings of Valencia. The place is an estimate." }
+  - { name: Alcudia, at: [-0.3768, 39.4850], text: "A suburb across the river. After July 1093 the only market with food is here." }
+  - { name: Gate of the Snake, at: [-0.3801, 39.4764], text: "The gate in the west, Bab al-Hanash." }
+  - { name: Cebolla, at: [-0.3032, 39.5895], text: "A castle on a hill, 14 km north of Valencia. Today El Puig." }
+
+units:
+  - id: cid-army
+    side: cid
+    name: "Rodrigo's army"
+    short: "Rodrigo"
+    type: cavalry
+    commander: rodrigo
+    track:
+      - { t: "1092-11-10T10:00", at: [-0.3110, 39.5850], state: formed, facing: 45, frontage_m: 260, depth_m: 120, note: "He has come from Zaragoza in haste, and lays siege to the castle of Cebolla." }
+      - { t: "1093-07-03T08:00", at: [-0.3110, 39.5850], state: moving, facing: 215, frontage_m: 80, depth_m: 250 }
+      - { t: "1093-07-05T08:00", at: [-0.3560, 39.5160], state: engaged, facing: 215, frontage_m: 300, depth_m: 120, note: "Villages, mills and boats burn." }
+      - { t: "1093-07-07T08:00", at: [-0.3560, 39.5160], state: moving, facing: 215, frontage_m: 200, depth_m: 120 }
+      - { t: "1093-07-08T10:00", at: [-0.3690, 39.4852], state: engaged, facing: 200, frontage_m: 220, depth_m: 100 }
+      - { t: "1093-07-11T18:00", at: [-0.3690, 39.4852], state: formed, facing: 200, frontage_m: 220, depth_m: 100 }
+      - { t: "1093-07-12T07:00", at: [-0.3775, 39.4872], state: engaged, facing: 170, frontage_m: 260, depth_m: 90 }
+      - { t: "1093-07-12T12:30", at: [-0.3790, 39.4895], state: formed, facing: 170, frontage_m: 260, depth_m: 90, note: "At noon he draws back to his camp. In the afternoon he comes again." }
+      - { t: "1093-07-12T15:00", at: [-0.3790, 39.4895], state: moving, facing: 170, frontage_m: 260, depth_m: 90 }
+      - { t: "1093-07-12T15:40", at: [-0.3770, 39.4858], state: engaged, facing: 170, frontage_m: 220, depth_m: 90 }
+      - { t: "1093-07-12T21:00", at: [-0.3770, 39.4858], state: formed, facing: 170, frontage_m: 220, depth_m: 90 }
+      - { t: "1093-07-28T08:00", at: [-0.3770, 39.4858], state: moving, facing: 40, frontage_m: 80, depth_m: 250 }
+      - { t: "1093-07-28T17:00", at: [-0.3070, 39.5870], state: formed, facing: 215, frontage_m: 260, depth_m: 120 }
+      - { t: "1093-10-28T07:00", at: [-0.3070, 39.5870], state: moving, facing: 215, frontage_m: 80, depth_m: 250 }
+      - { t: "1093-10-28T16:00", at: [-0.3680, 39.4808], state: formed, facing: 200, frontage_m: 220, depth_m: 90, note: "One day he comes and takes the garden after all." }
+      - { t: "1093-11-16T09:00", at: [-0.3680, 39.4808], state: moving, facing: 200, frontage_m: 220, depth_m: 90 }
+      - { t: "1093-11-16T11:00", at: [-0.3735, 39.4818], state: engaged, facing: 200, frontage_m: 260, depth_m: 60 }
+      - { t: "1094-05-12T05:00", at: [-0.3735, 39.4818], state: moving, facing: 240, frontage_m: 100, depth_m: 200 }
+      - { t: "1094-05-12T06:30", at: [-0.3818, 39.4766], state: engaged, facing: 95, frontage_m: 150, depth_m: 60, note: "Everybody in the town runs to this gate and shoots from the wall." }
+      - { t: "1094-05-12T10:00", at: [-0.3818, 39.4766], state: routed, facing: 290, frontage_m: 150, depth_m: 80 }
+      - { t: "1094-05-12T12:00", at: [-0.3735, 39.4818], state: formed, facing: 200, frontage_m: 260, depth_m: 60 }
+      - { t: "1094-06-15T12:00", at: [-0.3735, 39.4818], state: moving, facing: 240, frontage_m: 30, depth_m: 250 }
+      - { t: "1094-06-15T12:50", at: [-0.3757, 39.4812], state: moving, facing: 180, frontage_m: 20, depth_m: 200 }
+      - { t: "1094-06-15T14:00", at: [-0.3757, 39.4778], state: formed, facing: 170, frontage_m: 120, depth_m: 60, note: "His men climb the towers first." }
+      - { t: "1094-06-16T10:00", at: [-0.3757, 39.4778], state: moving, facing: 0, frontage_m: 20, depth_m: 200 }
+      - { t: "1094-06-16T11:00", at: [-0.3757, 39.4812], state: moving, facing: 60, frontage_m: 20, depth_m: 200 }
+      - { t: "1094-06-16T12:00", at: [-0.3682, 39.4826], state: formed, facing: 200, frontage_m: 150, depth_m: 80 }
+      - { t: "1094-06-27T05:00", at: [-0.3682, 39.4826], state: moving, facing: 240, frontage_m: 20, depth_m: 200 }
+      - { t: "1094-06-27T06:00", at: [-0.3757, 39.4812], state: moving, facing: 180, frontage_m: 20, depth_m: 200 }
+      - { t: "1094-06-27T07:00", at: [-0.3757, 39.4785], state: moving, facing: 170, frontage_m: 20, depth_m: 150 }
+      - { t: "1094-06-27T07:40", at: [-0.3745, 39.4766], state: formed, facing: 170, frontage_m: 100, depth_m: 80 }
+      - { t: "1094-10-20T23:00", at: [-0.3745, 39.4766], state: moving, facing: 190, frontage_m: 60, depth_m: 250 }
+      - { t: "1094-10-21T06:30", at: [-0.4240, 39.4640], state: engaged, facing: 20, frontage_m: 300, depth_m: 100 }
+      - { t: "1094-10-21T12:00", at: [-0.4200, 39.4720], state: formed, facing: 90, frontage_m: 300, depth_m: 100 }
+      - { t: "1094-10-21T18:00", at: [-0.3745, 39.4766], state: formed, facing: 170, frontage_m: 100, depth_m: 80 }
+      - { t: "1095-06-06T18:00", at: [-0.3745, 39.4766], state: formed, facing: 170, frontage_m: 100, depth_m: 80 }
+  - id: cid-west
+    side: cid
+    name: "Rodrigo's men in the west"
+    short: "Besiegers"
+    type: infantry
+    track:
+      - { t: "1093-11-17T08:00", at: [-0.3828, 39.4775], state: engaged, facing: 100, frontage_m: 200, depth_m: 50, note: "In the end they stand so near that they throw stones over the wall by hand." }
+      - { t: "1094-06-15T12:00", at: [-0.3828, 39.4775], state: formed, facing: 100, frontage_m: 200, depth_m: 50 }
+      - { t: "1094-06-16T12:00", at: [-0.3828, 39.4775], state: gone }
+  - id: cid-south
+    side: cid
+    name: "Rodrigo's men in the south"
+    short: "Besiegers"
+    type: infantry
+    track:
+      - { t: "1093-11-17T08:00", at: [-0.3778, 39.4700], state: engaged, facing: 30, frontage_m: 220, depth_m: 50, note: "Among them are many Muslims in Rodrigo's pay." }
+      - { t: "1094-06-15T12:00", at: [-0.3778, 39.4700], state: formed, facing: 30, frontage_m: 220, depth_m: 50 }
+      - { t: "1094-06-16T12:00", at: [-0.3778, 39.4700], state: gone }
+  - id: ships
+    side: cid
+    name: "Ship of slave dealers"
+    short: "Slave dealers"
+    type: ship
+    track:
+      - { t: "1094-04-01T08:00", at: [-0.3150, 39.4640], note: "Dealers have come from across the sea to buy people from Valencia." }
+      - { t: "1094-06-20T08:00", at: [-0.3150, 39.4640], state: gone }
+  - id: judge-men
+    side: judge
+    name: "The judge's horsemen and guards"
+    short: "Guards"
+    type: cavalry
+    strength: 300
+    commander: ibn-jahhaf
+    track:
+      - { t: "1092-10-29T08:00", at: [-0.3768, 39.4760], state: formed, facing: 0, frontage_m: 60, depth_m: 30 }
+      - { t: "1093-07-12T07:00", at: [-0.3768, 39.4760], state: moving, facing: 0, frontage_m: 60, depth_m: 30 }
+      - { t: "1093-07-12T08:00", at: [-0.3762, 39.4783], state: engaged, facing: 0, frontage_m: 80, depth_m: 20 }
+      - { t: "1093-07-12T16:00", at: [-0.3768, 39.4760], state: formed, facing: 0, frontage_m: 60, depth_m: 30 }
+      - { t: "1094-05-12T05:30", at: [-0.3768, 39.4760], state: moving, facing: 280, frontage_m: 60, depth_m: 30 }
+      - { t: "1094-05-12T06:30", at: [-0.3798, 39.4764], state: engaged, facing: 280, frontage_m: 60, depth_m: 20 }
+      - { t: "1094-05-12T10:00", at: [-0.3808, 39.4765], state: engaged, facing: 280, frontage_m: 60, depth_m: 20, note: "They open the gate and drive the attackers back." }
+      - { t: "1094-05-12T13:00", at: [-0.3768, 39.4760], state: formed, facing: 0, frontage_m: 60, depth_m: 30 }
+      - { t: "1094-06-15T12:00", at: [-0.3768, 39.4760], state: formed, facing: 0, frontage_m: 60, depth_m: 30 }
+      - { t: "1094-06-22T10:00", at: [-0.3768, 39.4760], state: disabled, facing: 0, frontage_m: 60, depth_m: 30 }
+      - { t: "1094-06-22T18:00", at: [-0.3768, 39.4760], state: gone }
+  - id: forty
+    side: almoravids
+    name: "Forty Almoravid horsemen under Abu Nasir"
+    short: "Almoravids"
+    type: cavalry
+    strength: 40
+    track:
+      - { t: "1092-10-27T06:00", at: [-0.3722, 39.4695], state: formed, facing: 340, frontage_m: 40, depth_m: 15, note: "Their drums sound before a gate at daybreak. Which gate is not known. In the town people say there are five hundred." }
+      - { t: "1092-10-27T08:00", at: [-0.3722, 39.4695], state: moving, facing: 340, frontage_m: 20, depth_m: 20 }
+      - { t: "1092-10-27T08:30", at: [-0.3732, 39.4722], state: formed, facing: 340, frontage_m: 30, depth_m: 15, note: "People on the wall throw them ropes and pull them up." }
+      - { t: "1093-07-26T08:00", at: [-0.3732, 39.4722], state: moving, facing: 190, frontage_m: 15, depth_m: 40 }
+      - { t: "1093-07-26T09:00", at: [-0.3770, 39.4690], state: moving, facing: 200, frontage_m: 15, depth_m: 40 }
+      - { t: "1093-07-26T18:00", at: [-0.4115, 39.3650], state: gone }
+  - id: great-army
+    side: almoravids
+    name: "Army of Yusuf ibn Tashfin"
+    short: "Almoravid army"
+    type: cavalry
+    track:
+      - { t: "1093-11-13T16:00", at: [-0.4360, 39.3730], state: formed, facing: 20, frontage_m: 600, depth_m: 300, note: "It stops at Alcàsser, half a day from the city." }
+      - { t: "1093-11-15T01:00", at: [-0.4360, 39.3730], state: moving, facing: 200, frontage_m: 300, depth_m: 600 }
+      - { t: "1093-11-15T05:00", at: [-0.4400, 39.3400], state: gone }
+  - id: army-1094
+    side: almoravids
+    name: "Almoravid army of 1094"
+    short: "Almoravid army"
+    type: cavalry
+    track:
+      - { t: "1094-09-15T12:00", at: [-0.4180, 39.4730], state: formed, facing: 90, frontage_m: 500, depth_m: 250, note: "They want the city back." }
+      - { t: "1094-10-21T06:00", at: [-0.4180, 39.4730], state: formed, facing: 90, frontage_m: 500, depth_m: 250 }
+      - { t: "1094-10-21T07:00", at: [-0.4140, 39.4735], state: engaged, facing: 90, frontage_m: 500, depth_m: 200 }
+      - { t: "1094-10-21T10:00", at: [-0.4140, 39.4735], state: routed, facing: 190, frontage_m: 500, depth_m: 300 }
+      - { t: "1094-10-21T14:00", at: [-0.4300, 39.4300], state: gone }
+  - id: townspeople
+    side: people
+    name: "People of the city"
+    short: "Townspeople"
+    type: crowd
+    strength: 1000
+    track:
+      - { t: "1092-10-27T06:00", at: [-0.3755, 39.4745], frontage_m: 70, depth_m: 60 }
+      - { t: "1094-06-15T12:00", at: [-0.3755, 39.4745], state: moving, frontage_m: 70, depth_m: 60 }
+      - { t: "1094-06-15T13:00", at: [-0.3759, 39.4783], frontage_m: 30, depth_m: 80, note: "They come to the open gate, thin and pale." }
+      - { t: "1094-06-16T18:00", at: [-0.3755, 39.4745], frontage_m: 70, depth_m: 60 }
+      - { t: "1094-06-27T08:00", at: [-0.3755, 39.4745], state: moving, frontage_m: 20, depth_m: 200 }
+      - { t: "1094-06-28T18:00", at: [-0.3759, 39.4785], state: moving, frontage_m: 20, depth_m: 200, note: "For two days they file out of the city." }
+      - { t: "1094-06-29T08:00", at: [-0.3759, 39.4785], state: gone }
+  - id: notables
+    side: people
+    name: "Families who may stay"
+    short: "Those who stay"
+    type: crowd
+    strength: 200
+    track:
+      - { t: "1094-06-29T09:00", at: [-0.3755, 39.4735], frontage_m: 40, depth_m: 30, note: "One mule and one servant each, and no weapons." }
+      - { t: "1095-06-06T18:00", at: [-0.3755, 39.4735], frontage_m: 40, depth_m: 30 }
+  - id: garden-guests
+    side: people
+    name: "Leading men of the city"
+    short: "Leading men"
+    type: crowd
+    strength: 100
+    track:
+      - { t: "1094-06-18T08:00", at: [-0.3697, 39.4839], frontage_m: 30, depth_m: 20 }
+      - { t: "1094-06-18T15:00", at: [-0.3697, 39.4839], frontage_m: 30, depth_m: 20 }
+      - { t: "1094-06-18T15:30", at: [-0.3697, 39.4839], state: gone }
+  - id: women
+    side: people
+    name: "Women and men with stones"
+    short: "Defenders"
+    type: crowd
+    strength: 200
+    track:
+      - { t: "1093-07-12T07:30", at: [-0.3759, 39.4787], frontage_m: 50, depth_m: 15, note: "They stop Rodrigo's men, who have already climbed the wall." }
+      - { t: "1093-07-12T13:00", at: [-0.3759, 39.4787], frontage_m: 50, depth_m: 15 }
+      - { t: "1093-07-12T13:30", at: [-0.3759, 39.4787], state: gone }
+  - id: farmers
+    side: people
+    name: "Farm people of the Huerta"
+    short: "Farm people"
+    type: crowd
+    strength: 200
+    track:
+      - { t: "1092-10-27T06:00", at: [-0.3650, 39.5080], frontage_m: 60, depth_m: 40 }
+      - { t: "1093-07-04T18:00", at: [-0.3650, 39.5080], state: routed, frontage_m: 60, depth_m: 40 }
+      - { t: "1093-07-05T12:00", at: [-0.3700, 39.4950], state: routed, frontage_m: 60, depth_m: 40 }
+      - { t: "1093-07-06T12:00", at: [-0.3700, 39.4950], state: gone }
+  - id: alcudia
+    side: people
+    name: "People of Alcudia"
+    short: "Alcudia"
+    type: crowd
+    strength: 400
+    track:
+      - { t: "1092-10-27T06:00", at: [-0.3772, 39.4843], frontage_m: 60, depth_m: 50 }
+      - { t: "1093-07-12T07:00", at: [-0.3772, 39.4843], state: engaged, frontage_m: 60, depth_m: 50 }
+      - { t: "1093-07-12T17:00", at: [-0.3772, 39.4843], frontage_m: 60, depth_m: 50, note: "They call out for mercy, and he grants it. They keep what they own and pay a tenth." }
+      - { t: "1095-06-06T18:00", at: [-0.3772, 39.4843], frontage_m: 60, depth_m: 50 }
+  - id: leavers
+    side: people
+    name: "People who get out of the city"
+    short: "Those who get out"
+    type: crowd
+    strength: 100
+    later: "Some of those sold to Alcudia lived. Most died as soon as they had eaten."
+    track:
+      - { t: "1094-04-01T08:00", at: [-0.3790, 39.4797], state: captured, frontage_m: 30, depth_m: 15, note: "Whenever a gate opens they run for the camp." }
+      - { t: "1094-05-31T18:00", at: [-0.3790, 39.4797], state: captured, frontage_m: 30, depth_m: 15 }
+      - { t: "1094-06-01T08:00", at: [-0.3790, 39.4797], state: gone }
+  - id: expelled
+    side: people
+    name: "People sent out to Alcudia"
+    short: "Sent out"
+    type: crowd
+    strength: 800
+    track:
+      - { t: "1094-06-27T09:00", at: [-0.3758, 39.4802], state: moving, facing: 0, frontage_m: 15, depth_m: 200 }
+      - { t: "1094-06-28T17:00", at: [-0.3758, 39.4802], state: moving, facing: 0, frontage_m: 15, depth_m: 200 }
+      - { t: "1094-06-28T19:00", at: [-0.3790, 39.4858], frontage_m: 60, depth_m: 60 }
+      - { t: "1095-06-06T18:00", at: [-0.3790, 39.4858], frontage_m: 60, depth_m: 60 }
+  - id: fire-village-1
+    side: cid
+    name: "A village burns"
+    type: fire
+    track:
+      - { t: "1093-07-05T09:00", at: [-0.3650, 39.5080], frontage_m: 20, depth_m: 20 }
+      - { t: "1093-07-06T18:00", at: [-0.3650, 39.5080], state: destroyed, frontage_m: 40, depth_m: 30 }
+  - id: fire-village-2
+    side: cid
+    name: "A village burns"
+    type: fire
+    track:
+      - { t: "1093-07-04T09:00", at: [-0.3440, 39.5330], frontage_m: 20, depth_m: 20 }
+      - { t: "1093-07-05T18:00", at: [-0.3440, 39.5330], state: destroyed, frontage_m: 40, depth_m: 30 }
+  - id: fire-boats
+    side: cid
+    name: "Mills and boats burn"
+    type: fire
+    track:
+      - { t: "1093-07-06T09:00", at: [-0.3840, 39.4812], frontage_m: 20, depth_m: 20 }
+      - { t: "1093-07-07T18:00", at: [-0.3840, 39.4812], state: destroyed, frontage_m: 30, depth_m: 20 }
+  - id: fire-suburb
+    side: cid
+    name: "Suburbs burn"
+    type: fire
+    track:
+      - { t: "1093-11-16T10:00", at: [-0.3825, 39.4745], frontage_m: 30, depth_m: 30 }
+      - { t: "1093-11-18T18:00", at: [-0.3825, 39.4745], state: destroyed, frontage_m: 60, depth_m: 40 }
+  - id: pyre
+    side: cid
+    name: "The pit"
+    type: fire
+    track:
+      - { t: "1095-05-20T10:00", at: [-0.3655, 39.4812], frontage_m: 6, depth_m: 6 }
+      - { t: "1095-05-20T15:00", at: [-0.3655, 39.4812], state: destroyed, frontage_m: 8, depth_m: 8 }
+
+people:
+  - id: rodrigo
+    name: "Rodrigo Díaz"
+    commander: el-cid
+    role: "A noble from near Burgos, banished by his king. For five years he served the Muslim king of Zaragoza. Later poems call him the Cid, from the Arabic for lord."
+    side: cid
+    mounted: true
+    track:
+      - { t: "1092-11-10T10:00", with: cid-army }
+      - { t: "1095-06-06T18:00", with: cid-army }
+    events:
+      - { t: 1093-07-12T09:00, kind: action, text: "His horse stumbles and throws him. He gets up into the saddle again." }
+      - { t: 1094-05-12T08:30, kind: action, text: "Arrows and stones drive him into a bath house by the wall. He gets out by a small back door." }
+    later: "He ruled Valencia until he died there in 1099, of natural causes."
+  - id: ibn-jahhaf
+    name: "Ibn Jahhaf"
+    role: "The city's judge, as his forefathers were. He leads the council after the king's death, and lives like a king himself."
+    side: judge
+    track:
+      - { t: "1092-10-27T06:00", at: [-0.3765, 39.4766] }
+      - { t: "1094-02-28T08:00", at: [-0.3765, 39.4766] }
+      - { t: "1094-03-08T10:00", at: [-0.3695, 39.4835] }
+      - { t: "1094-03-08T16:00", at: [-0.3695, 39.4835] }
+      - { t: "1094-03-08T18:00", at: [-0.3765, 39.4766] }
+      - { t: "1094-06-22T10:00", at: [-0.3765, 39.4766] }
+      - { t: "1094-06-23T18:00", at: [-0.3035, 39.5893] }
+      - { t: "1094-06-25T08:00", at: [-0.3035, 39.5893] }
+      - { t: "1094-06-25T18:00", at: [-0.3677, 39.4787] }
+      - { t: "1095-05-20T09:00", at: [-0.3677, 39.4787] }
+      - { t: "1095-05-20T11:00", at: [-0.3655, 39.4812] }
+    events:
+      - { t: 1094-06-22T10:00, kind: captured, text: "The people of the city hand him over, with his family." }
+      - { t: 1095-05-20T11:00, kind: killed, text: "Burnt in a pit outside the city." }
+  - id: al-qadir
+    name: "Al-Qadir"
+    role: "King of Valencia. Alfonso VI took Toledo from him and gave him this city instead. Rodrigo protects him, for money."
+    side: people
+    track:
+      - { t: "1092-10-27T06:00", at: [-0.3738, 39.4763] }
+      - { t: "1092-10-27T09:00", at: [-0.3738, 39.4763] }
+      - { t: "1092-10-27T10:00", at: [-0.3728, 39.4725] }
+      - { t: "1092-10-28T02:00", at: [-0.3728, 39.4725] }
+    events:
+      - { t: 1092-10-28T02:00, kind: killed, text: "Killed in the night by Ibn al-Hadidi, whose family he had robbed or killed in Toledo." }
+  - id: ibn-tahir
+    name: "Ibn Tahir"
+    role: "Once ruler of Murcia, now an old man in Valencia and a famous writer of letters. He leads those who want the Almoravids."
+    side: people
+    track:
+      - { t: "1092-10-27T06:00", at: [-0.3745, 39.4733] }
+      - { t: "1094-03-01T20:00", at: [-0.3745, 39.4733] }
+      - { t: "1094-03-02T01:00", at: [-0.3700, 39.4832] }
+      - { t: "1094-06-10T18:00", at: [-0.3700, 39.4832] }
+    events:
+      - { t: 1094-03-01T20:00, kind: captured, text: "The judge has his house stormed and gives him to Rodrigo by night." }
+      - { t: 1094-06-10T18:00, kind: leaves, text: "He has to pay for his freedom." }
+    later: "He died in Valencia in 1114, nearly 80 years old."
+  - id: ibn-abdus
+    name: "Ibn Abdus"
+    role: "A Muslim of the region who collects Rodrigo's taxes and works out the surrender with the city."
+    side: cid
+    track:
+      - { t: "1093-07-13T10:00", at: [-0.3772, 39.4850] }
+      - { t: "1095-06-06T18:00", at: [-0.3772, 39.4850] }
+  - id: ibn-alqama
+    name: "Ibn Alqama"
+    role: "A writer, 56 years old. He is in the city through the hunger and writes a book about it."
+    side: people
+    track:
+      - { t: "1092-10-27T06:00", at: [-0.3752, 39.4738] }
+      - { t: "1095-06-06T18:00", at: [-0.3752, 39.4738] }
+    later: "He died in 1115 or 1116. His book is lost, but Ibn Idhari copied from it, and the kings of Castile had it put into their own chronicle."
+  - id: al-batti
+    name: "Al-Batti"
+    role: "Abu Jafar Ahmad, a scholar and poet who has been secretary to a vizier."
+    side: people
+    track:
+      - { t: "1092-10-27T06:00", at: [-0.3748, 39.4742] }
+      - { t: "1095-05-20T09:00", at: [-0.3748, 39.4742] }
+      - { t: "1095-05-20T10:30", at: [-0.3654, 39.4811] }
+    events:
+      - { t: 1095-05-20T11:30, kind: killed, text: "Burnt like the judge. We do not know why." }
+
+moments:
+  - t: 1092-10-27T08:00
+    title: "Drums at the gate"
+    body:
+      - "Valencia is a rich Muslim city between gardens and the sea. Its king, al-Qadir, pays the Castilian Rodrigo Díaz to protect him, and squeezes the money out of his people. The Almoravids from Morocco have come within a day's ride. This morning forty of their horsemen beat their drums before the wall."
+      - "Soldiers come to arrest the judge, Ibn Jahhaf. His neighbours set him free, and the city rises. Men on the wall throw ropes down to the Almoravids and pull them up. The king puts on women's clothes, hides his jewels under them and slips out of the palace."
+    view: { center: [-0.3745, 39.4752], size_km: [2.2, 1.8] }
+  - t: 1092-10-28T06:00
+    title: "A king in a pond"
+    body:
+      - "They find al-Qadir in a poor house in a quiet street. In the night a man whose family he had ruined kills him. The judge has the head thrown in a pond by his own house. At dawn some men lay the body on a stretcher under an old saddlecloth and bury it without a shroud, at a place where camels are kept."
+      - "Now a council of leading men rules, with Ibn Jahhaf at its head. He surrounds himself with secretaries, poets and guards, and rides through the streets while the women cheer."
+    doubt: "The day is not certain. Reinhart Dozy, who put the sources together in 1860, has the first half of November."
+    view: { center: [-0.3745, 39.4750], size_km: [1.6, 1.3] }
+  - t: 1092-11-12T10:00
+    title: "Rodrigo writes a letter"
+    body:
+      - "Rodrigo has been in Zaragoza. He comes at once, camps before the castle of Cebolla and writes to the judge. It was an ugly deed to throw the head of your king in a pond. Besides, I want back the wheat that I left in my barns in Valencia."
+      - "Twice a day, later three times, his riders carry off cattle from the land round the city. But he forbids them to harm the farm people. They must be treated kindly and told to go on working. He will need the harvest."
+    view: { center: [-0.3400, 39.5560], size_km: [22, 22] }
+  - t: 1093-07-05T12:00
+    title: "The villages burn"
+    body:
+      - "In July Cebolla gives up, and Rodrigo marches on the city. This time there is no mercy for the farms. He burns villages, mills and the boats on the river, above all what belongs to the judge's family, and brings in the corn."
+    doubt: "Which villages is not told. The fires on the map stand for all of them."
+    view: { center: [-0.3600, 39.5090], size_km: [9, 7.5] }
+  - t: 1093-07-12T09:00
+    title: "Women with stones"
+    body:
+      - "Rodrigo has taken the suburb of Villanueva and now attacks Alcudia. Some of his men cross the bridge and climb the city wall. A crowd stops them with a hail of stones, many women among them, and soldiers come to help."
+      - "In the afternoon he attacks Alcudia again, and its people call out for mercy. He goes in at night and forbids his men, on pain of death, to hurt anybody. The next day he promises that all keep their property and pay him a tenth. A Muslim, Ibn Abdus, will collect it."
+    view: { center: [-0.3765, 39.4846], size_km: [2.5, 2.1] }
+  - t: 1093-07-27T10:00
+    title: "A truce"
+    body:
+      - "The city buys peace. The Almoravid horsemen must go. They are glad to, they say: the day they leave will be the best of their lives. Valencia pays for the wheat, and 10,000 dinars every month. Rodrigo goes back to Cebolla, where a town has grown up round his camp."
+      - "All sides are waiting for one thing. Will Yusuf ibn Tashfin, the emir who beat King Alfonso at Sagrajas, send an army?"
+    doubt: "The Historia Roderici, a life of Rodrigo in Latin that takes his side, says that the truce was to last through August, so that Yusuf could come if he dared."
+    view: { center: [-0.3400, 39.5560], size_km: [22, 22] }
+  - t: 1093-11-14T23:00
+    title: "Fires in the rain"
+    body:
+      - "The army has come. It is black night and pouring with rain, but from the towers people can see the camp fires far off in the south. They pray, and plan to fall on Rodrigo's camp when the battle begins. He has broken the bridges and let water over the fields, so that the enemy can reach him only by one narrow way."
+      - "At first light they climb up again. There is nothing there. About nine a messenger comes. The army has turned back for lack of food and because of the mud. \"They were like drunk men, and did not understand what was said to them\", writes one who was in the city. Their faces turned black as pitch."
+    doubt: "The Historia Roderici says that the Almoravids fled by night for fear of Rodrigo. The date is an estimate, some time in November."
+    view: { center: [-0.3950, 39.4520], size_km: [24, 24] }
+  - t: 1093-12-15T10:00
+    title: "Valencia, Valencia"
+    body:
+      - "Rodrigo burns the suburbs and closes the ring. A poet in the city writes: \"Valencia! Valencia! Many misfortunes have come over you. Your white battlements, which shone in the sun, have lost their beauty. Your noble river has left its bed and goes where it should not. Your clear canals are full of mud. No cure is found for your great sickness, and the doctors despair of you.\""
+      - "Outside, Rodrigo lacks nothing. He has the fields worked, and people come from all round to the market that he has opened in Alcudia."
+    doubt: "The poem has come down in the Castilian chronicle, with only a mangled Arabic text. This is a shortened translation of a French translation."
+    view: { center: [-0.3755, 39.4782], size_km: [2.8, 2.3] }
+  - t: 1094-03-06T10:00
+    title: "A letter from a prisoner"
+    body:
+      - "Ibn Jahhaf promises peace, and the people take him back. He has his rival Ibn Tahir and his family dragged from their house and hands them to Rodrigo by night. On 6 March Ibn Tahir writes to a friend from the camp. If you could see what fate has done to Valencia and its people, you would pity her, you would weep over her misfortunes."
+      - "The judge comes out to make a treaty. Rodrigo holds his stirrup for him, embraces him, and then asks for his son as a hostage. The judge turns pale and says yes. The next day he writes that he would rather lose his head."
+    view: { center: [-0.3730, 39.4806], size_km: [2.1, 1.7] }
+  - t: 1094-04-20T10:00
+    title: "The price of wheat"
+    body:
+      - "A measure of wheat cost 12 dinars in October. Then it was 18, then 40, then 90. Now it is sold by the ounce, and there is no meat but that of rats, at a gold dinar each. People fish grape skins out of the drains and cook leather. Some of the poor eat the flesh of the dead. Men fall down dead as they walk. Round the castle square there are pits, and none holds fewer than ten bodies."
+      - "The judge has houses searched, and leaves each family food for half a month. He takes the goods of those who die. In the evening he sits with poets and argues about verses."
+    facts: [["Wheat, a cahiz, October 1093", "12 dinars"], ["Wheat, a cahiz, spring 1094", "90 dinars"], ["A pound of wheat at the end", "3 dinars"]]
+    doubt: "All this comes from writers in the city who hated the judge as well as Rodrigo."
+    view: { center: [-0.3752, 39.4752], size_km: [1.5, 1.2] }
+  - t: 1094-05-12T08:00
+    title: "The Gate of the Snake"
+    body:
+      - "No help comes. The king of Zaragoza lets the judge's messenger wait for three weeks. Alfonso VI promises to come and stays away. Rodrigo fears that the Almoravids may be faster, and storms the Gate of the Snake."
+      - "Arrows and stones pour down on him, and \"none fell on empty ground\". He runs into a bath house by the wall. The defenders open the gate, come out and surround it. He gets away by a small back door and does not try again."
+    doubt: "The day is an estimate."
+    view: { center: [-0.3803, 39.4766], size_km: [1.1, 0.9] }
+  - t: 1094-05-20T10:00
+    title: "Nobody may leave"
+    body:
+      - "Whenever a gate opened, starving people used to run for the Christian camp. The weakest were killed. Others were sold to the Muslims of Alcudia, for a loaf of bread or a jug of wine each. Those who still looked healthy went to slave dealers from over the sea."
+      - "Now Rodrigo wants every mouth to stay in the city and eat. A crier calls to the walls that whoever comes out will be burnt. He does it, where all can see it, eighteen people in one day. Some still come. His own soldiers hide boys and girls from him, to sell them."
+    view: { center: [-0.3780, 39.4797], size_km: [1.7, 1.35] }
+  - t: 1094-06-15T12:30
+    title: "The gate opens"
+    body:
+      - "They have agreed on terms. The judge keeps his office and his life, and law, taxes and mosques stay as they are. If nobody comes to help within fifteen days, the city will open. Nobody comes. On Thursday at noon the gate is unlocked. The people look \"as if they came out of the grave\", as they will look on the day of judgement."
+      - "Traders from Alcudia bring bread and beans. Many people eat too fast, and die of it. Rodrigo has the tower windows that look into Muslim homes walled up, and tells his men to greet the Muslims and step aside for them. They have never seen so good a man, people say."
+    doubt: "The day is given as 15, 16 or 17 June. The Historia Roderici tells it differently. Rodrigo took the city by the sword and found gold, silver and silk without number."
+    view: { center: [-0.3760, 39.4798], size_km: [1.4, 1.15] }
+  - t: 1094-06-18T10:00
+    title: "The promise in the garden"
+    body:
+      - "Rodrigo calls the leading men to a garden across the river. He had only four loaves of bread when he came to Cebolla, he says, and now God has given him Valencia. If he rules justly he will keep it, and if not God will take it away. All shall have their land back. On Mondays and Thursdays he will hear their complaints, \"for I do not shut myself up with women to drink and sing, like your lords\"."
+      - "They are very pleased. When they go to their fields, Rodrigo's men are sitting there and will not leave. On Thursday they come to complain. He talks of something else: they must hand over Ibn Jahhaf. They do."
+    view: { center: [-0.3715, 39.4820], size_km: [1.7, 1.35] }
+  - t: 1094-06-27T12:00
+    title: "Two days to walk out"
+    body:
+      - "Rodrigo moves into the castle, which he had promised not to do. A few respected families may stay, with one mule and one servant each and no weapons. All others have to live in Alcudia. They go with their wives and children, and so many are they that it takes two days. As the Muslims come out, Christians from Alcudia go in and take their houses."
+      - "Of the Jews of Valencia we know little. The same account names a rich one, steward of the old royal family, from whom King al-Qadir had wrung a great deal of money. What happened to him and the others in the siege we have not found."
+    view: { center: [-0.3768, 39.4815], size_km: [1.8, 1.45] }
+  - t: 1094-10-21T09:00
+    title: "Cuarte"
+    body:
+      - "In September the Almoravids are back to free the city, and camp in the west, on the plain of Cuarte. Rodrigo threatens to kill the Muslims in Valencia if they stir. Early on 21 October he goes round the enemy camp in the dark and falls on it from behind. By noon it is his."
+    facts: [["Almoravids, Historia Roderici", "150,000 horsemen"], ["Almoravids, modern estimate", "8,000 to 10,000"]]
+    view: { center: [-0.4000, 39.4720], size_km: [6.5, 5.2] }
+  - t: 1095-05-20T11:00
+    title: "The judge"
+    body:
+      - "Ibn Jahhaf has been tortured and has written a list of all he owns. He swore that there was nothing else. Then the dead king's jewels were found in his house, or so Rodrigo said. Now he stands in a pit outside the city, buried to the armpits, with wood round him. \"In the name of God, the merciful, the compassionate\", he says, and draws the burning wood to him with his hands, so that it ends sooner."
+      - "Rodrigo wants to burn his wife and children too. Muslims and Christians cry out against it, and after a long time he gives in. Others do die in the fire that month, among them the scholar al-Batti."
+    doubt: "Ibn Bassam had this from somebody who was there. The day is not known, only the month, between 9 May and 7 June. The Castilian chronicle has the judge stoned by a Muslim court, which most historians do not believe. The place is an estimate."
+    view: { center: [-0.3690, 39.4800], size_km: [1.5, 1.2] }
+  - t: 1095-06-01T10:00
+    title: "Tyrant and hero"
+    body:
+      - "Even the judge's enemies speak well of him now. Ibn Bassam, who wrote in Seville in 1109, curses Rodrigo as \"a dog of Galicia\" and a tyrant, and in the same chapter calls him \"by his courage one of the miracles of the Lord\". He has heard that Rodrigo had the deeds of old Arab heroes read out to him, and was delighted."
+      - "About a hundred years later the Cantar de mio Cid makes him the hero of Castile. It gives the hunger a few lines, and there is pity in them. Father cannot help son, nor son father. It does not mention the judge, the fires or the slaves. In 1102 the Christians left Valencia and burnt it. It stayed Muslim until 1238."
+    view: { center: [-0.3735, 39.4790], size_km: [3.4, 2.7] }
+notes:
+  - "Most of this comes from a Muslim of Valencia who was in the city, thought to be Ibn Alqama. His book is lost. Ibn Idhari quoted it, and in the 13th century it was translated for the Primera Crónica General of Castile. We read it as Reinhart Dozy retold it in French in 1860, and not the chronicle itself."
+  - "The Historia Roderici is a Latin life of Rodrigo, by somebody who admired him. It gives the siege half a page and is silent about the judge. Ibn Bassam, Ibn al-Abbar and Ibn al-Kardabus are the other Muslim writers, all read in Dozy's translation."
+  - "All dates within a month are estimates, except the letter of 6 March, the opening of the gate and the battle of Cuarte. So are the places of the camps, the suburbs, the garden and the pit, and the sizes of the crowds."
+  - "Dates are in the Julian calendar. In modern Spanish books Cebolla is also called Juballa, Alcudia is al-Kudya, and Ibn Jahhaf is Ibn Yahhaf."
+sources:
+  - { title: "R. Dozy, Le Cid d'après de nouveaux documents (1860), with Ibn Bassam's chapter and the siege after the Primera Crónica General", url: "https://archive.org/details/leciddapresdenou00dozy" }
+  - { title: "Historia Roderici, in A. Bonilla y San Martín, Gestas del Cid Campeador (1911), in Latin", url: "https://archive.org/details/gestasderodrigoe00boniuoft" }
+  - { title: "The Lay of the Cid, trans. R. S. Rose and L. Bacon (1919), lines on the siege of Valencia", url: "https://www.gutenberg.org/ebooks/6088" }
+  - { title: "Wikipedia, Ibn Alqama (in Spanish)", url: "https://es.wikipedia.org/wiki/Ibn_Alqama" }
+  - { title: "Wikipedia, Batalla de Cuarte (in Spanish)", url: "https://es.wikipedia.org/wiki/Batalla_de_Cuarte" }
+  - { title: "Wikipedia, Muralla árabe de Valencia (in Spanish)", url: "https://es.wikipedia.org/wiki/Muralla_%C3%A1rabe_de_Valencia" }
