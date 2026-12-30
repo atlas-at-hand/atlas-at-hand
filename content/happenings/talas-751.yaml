@@ -1,0 +1,344 @@
+id: talas-751
+name: "Battle of Talas"
+kind: battle
+summary: "In the summer of 751 an army of China’s Tang empire and an army of the new caliphs meet by a river on the steppe, thousands of kilometres from both capitals. The Karluk horsemen decide the day. Arab books hardly mention the battle, and Chinese ones tell it as the punishment of a greedy general."
+checked: false
+war: battle-of-talas
+step: 1
+clock: false
+start: 0750-11-10T08:00
+end: 0751-09-10T18:00
+view: {center: [71.468, 42.835], size_km: [14, 10]}
+sides:
+  - {id: tang, name: "Tang China and its allies", ink: red}
+  - {id: arabs, name: "Army of the caliph and its allies", ink: green}
+  - {id: karluk, name: "Karluks", ink: purple}
+  - {id: people, name: "People of Shash and prisoners", ink: olive}
+units:
+  - id: shash
+    side: people
+    name: "People of Shash"
+    short: "People of Shash"
+    type: crowd
+    track:
+      - {t: 0750-11-10T08:00, at: [69.27000, 41.31000], frontage_m: 600, depth_m: 400, note: "They have been told that there is peace."}
+      - {t: 0750-11-14T08:00, at: [69.27000, 41.31000], frontage_m: 600, depth_m: 400, state: captured, note: "The old and the weak are killed, and those who can work are taken away."}
+      - {t: 0750-11-24T08:00, at: [69.27000, 41.31000], frontage_m: 600, depth_m: 400, state: gone}
+  - id: tang-shash
+    side: tang
+    name: "Gao Xianzhi’s soldiers"
+    short: "Tang soldiers"
+    type: cavalry
+    track:
+      - {t: 0750-11-10T08:00, at: [69.29000, 41.30000], facing: 290, frontage_m: 700, depth_m: 400, state: formed, note: "The general has just sworn peace."}
+      - {t: 0750-11-13T08:00, at: [69.29000, 41.30000], facing: 290, frontage_m: 700, depth_m: 400, state: moving}
+      - {t: 0750-11-14T08:00, at: [69.27500, 41.30800], facing: 290, frontage_m: 700, depth_m: 400, state: engaged}
+      - {t: 0750-11-24T08:00, at: [69.27500, 41.30800], frontage_m: 700, depth_m: 400, state: gone, note: "They leave with the king, his people, horses and camels loaded with gold."}
+  - id: tang-main
+    side: tang
+    name: "The Tang army"
+    short: "Tang army"
+    type: infantry
+    commander: gao
+    strength: 20000
+    track:
+      - {t: 0751-06-01T08:00, at: [82.95000, 41.72000], frontage_m: 600, depth_m: 900, state: moving, note: "They leave Kucha, the seat of the governor of the Four Garrisons."}
+      - {t: 0751-06-12T08:00, at: [79.20000, 41.20000], frontage_m: 400, depth_m: 1200, state: moving}
+      - {t: 0751-06-17T08:00, at: [78.40000, 41.42000], frontage_m: 300, depth_m: 1500, state: moving, note: "Over a pass of the Tian Shan, more than 4,000 metres high."}
+      - {t: 0751-06-25T08:00, at: [76.10000, 42.30000], frontage_m: 400, depth_m: 1200, state: moving}
+      - {t: 0751-06-29T08:00, at: [75.20000, 42.80000], frontage_m: 500, depth_m: 1000, state: moving, note: "The valley of the Chu. Farmers there work in their fields in armour, says the New Book of Tang."}
+      - {t: 0751-07-07T08:00, at: [72.72000, 42.93000], frontage_m: 500, depth_m: 1000, state: moving}
+      - {t: 0751-07-10T18:00, at: [71.43500, 42.89400], facing: 280, frontage_m: 1300, depth_m: 400, state: formed, note: "They stand before the town of Talas."}
+      - {t: 0751-07-14T08:00, at: [71.43500, 42.89400], facing: 280, frontage_m: 1300, depth_m: 400, state: moving, note: "A great army comes to help the town. The Tang draw off from its walls."}
+      - {t: 0751-07-14T12:00, at: [71.52000, 42.88800], facing: 170, frontage_m: 400, depth_m: 1200, state: moving}
+      - {t: 0751-07-14T14:30, at: [71.52200, 42.85600], facing: 210, frontage_m: 400, depth_m: 1200, state: moving}
+      - {t: 0751-07-14T18:00, at: [71.49000, 42.82400], facing: 290, frontage_m: 1900, depth_m: 350, state: formed}
+      - {t: 0751-07-15T08:00, at: [71.48700, 42.82450], facing: 290, frontage_m: 1900, depth_m: 300, state: engaged, note: "The fight goes on for five days, and neither side wins."}
+      - {t: 0751-07-19T10:00, at: [71.48700, 42.82450], facing: 290, frontage_m: 1900, depth_m: 300, state: engaged, note: "Arrows and riders come from behind."}
+      - {t: 0751-07-19T15:00, at: [71.49000, 42.82500], facing: 290, frontage_m: 1200, depth_m: 450, strength: 10000, state: engaged}
+      - {t: 0751-07-19T20:00, at: [71.50700, 42.82600], facing: 130, frontage_m: 900, depth_m: 600, strength: 5000, state: routed, note: "Night parts the armies. The men have lost their units."}
+      - {t: 0751-07-20T02:00, at: [71.54800, 42.78800], facing: 145, frontage_m: 300, depth_m: 1200, strength: 4000, state: moving, note: "They go in single file, like fish on a string."}
+      - {t: 0751-07-20T08:00, at: [71.58450, 42.70500], facing: 175, frontage_m: 150, depth_m: 1500, strength: 4000, state: moving, note: "Men and animals from Ferghana fill the narrow road ahead."}
+      - {t: 0751-07-20T14:00, at: [71.60300, 42.66200], facing: 145, frontage_m: 150, depth_m: 1500, strength: 4000, state: moving}
+      - {t: 0751-07-21T14:00, at: [71.64000, 42.62800], frontage_m: 250, depth_m: 1500, strength: 4000, state: formed, note: "Scattered men are gathered until there is something like an army again."}
+      - {t: 0751-07-23T08:00, at: [71.64000, 42.62800], frontage_m: 250, depth_m: 1500, strength: 4000, state: moving}
+      - {t: 0751-08-25T08:00, at: [82.95000, 41.72000], frontage_m: 300, depth_m: 400, strength: 4000, state: gone}
+  - id: ferghana
+    side: tang
+    name: "Horsemen of Ferghana, with their baggage"
+    short: "Ferghana"
+    type: cavalry
+    track:
+      - {t: 0751-07-10T18:00, at: [71.45200, 42.89400], facing: 280, frontage_m: 500, depth_m: 300, state: formed, note: "The king of Ferghana is the enemy of Shash and the ally of China."}
+      - {t: 0751-07-14T08:00, at: [71.45200, 42.89400], facing: 280, frontage_m: 500, depth_m: 300, state: moving}
+      - {t: 0751-07-14T12:30, at: [71.52000, 42.88800], facing: 170, frontage_m: 300, depth_m: 600, state: moving}
+      - {t: 0751-07-14T15:00, at: [71.52200, 42.85600], facing: 210, frontage_m: 300, depth_m: 600, state: moving}
+      - {t: 0751-07-14T18:00, at: [71.49600, 42.83500], facing: 290, frontage_m: 700, depth_m: 250, state: formed}
+      - {t: 0751-07-15T08:00, at: [71.49400, 42.83550], facing: 290, frontage_m: 700, depth_m: 250, state: engaged}
+      - {t: 0751-07-19T16:00, at: [71.49400, 42.83550], facing: 290, frontage_m: 700, depth_m: 300, state: moving, note: "They are the first to leave, with horses and camels."}
+      - {t: 0751-07-20T05:00, at: [71.59000, 42.68400], facing: 160, frontage_m: 120, depth_m: 1800, state: moving, note: "Their animals fill the whole road."}
+      - {t: 0751-07-20T10:00, at: [71.59900, 42.66900], facing: 150, frontage_m: 120, depth_m: 1400, state: routed, note: "Li Siye strikes down men and horses with a club to get through."}
+      - {t: 0751-07-21T08:00, at: [71.75000, 42.56000], frontage_m: 300, depth_m: 1200, state: gone}
+  - id: karluks
+    side: karluk
+    name: "Karluk horsemen"
+    short: "Karluks"
+    type: cavalry
+    track:
+      - {t: 0751-07-10T18:00, at: [71.45500, 42.90800], facing: 260, frontage_m: 800, depth_m: 350, state: formed, note: "Turks of the steppe. The Chinese books count them among Gao’s own army."}
+      - {t: 0751-07-14T08:00, at: [71.45500, 42.90800], facing: 260, frontage_m: 800, depth_m: 350, state: moving}
+      - {t: 0751-07-14T11:30, at: [71.52000, 42.88800], facing: 170, frontage_m: 300, depth_m: 900, state: moving}
+      - {t: 0751-07-14T14:00, at: [71.52200, 42.85600], facing: 200, frontage_m: 300, depth_m: 900, state: moving}
+      - {t: 0751-07-14T18:00, at: [71.50300, 42.80500], facing: 300, frontage_m: 1000, depth_m: 300, state: formed}
+      - {t: 0751-07-19T09:00, at: [71.50300, 42.80500], facing: 320, frontage_m: 1000, depth_m: 300, state: moving, note: "They turn against the Tang."}
+      - {t: 0751-07-19T10:00, at: [71.49800, 42.81700], facing: 330, frontage_m: 1300, depth_m: 300, state: engaged}
+      - {t: 0751-07-19T20:00, at: [71.49800, 42.82000], facing: 330, frontage_m: 1300, depth_m: 300, state: formed}
+      - {t: 0751-07-26T08:00, at: [71.49800, 42.82000], frontage_m: 1300, depth_m: 300, state: gone}
+  - id: garrison
+    side: arabs
+    name: "Sa’id ibn Humayd’s men in Talas"
+    short: "Garrison of Talas"
+    type: infantry
+    commander: said
+    track:
+      - {t: 0751-07-05T08:00, at: [71.38800, 42.89850], facing: 90, frontage_m: 500, depth_m: 200, state: formed, note: "They strengthen the walls."}
+      - {t: 0751-07-10T18:00, at: [71.38800, 42.89850], facing: 90, frontage_m: 500, depth_m: 200, state: engaged}
+      - {t: 0751-07-14T08:00, at: [71.38800, 42.89850], facing: 90, frontage_m: 500, depth_m: 200, state: formed}
+      - {t: 0751-07-26T08:00, at: [71.38800, 42.89850], frontage_m: 500, depth_m: 200, state: gone}
+  - id: ziyad-men
+    side: arabs
+    name: "Ziyad ibn Salih’s army"
+    short: "Ziyad’s army"
+    type: cavalry
+    commander: ziyad
+    track:
+      - {t: 0751-06-20T08:00, at: [66.98000, 39.67000], frontage_m: 600, depth_m: 900, state: moving, note: "Arabs, Persians and men of the towns of Central Asia. They come from Samarkand."}
+      - {t: 0751-07-01T08:00, at: [69.27000, 41.31000], frontage_m: 600, depth_m: 900, state: moving}
+      - {t: 0751-07-08T08:00, at: [69.76000, 42.30000], frontage_m: 600, depth_m: 900, state: moving}
+      - {t: 0751-07-13T18:00, at: [71.23000, 42.84000], facing: 90, frontage_m: 800, depth_m: 900, state: moving}
+      - {t: 0751-07-14T18:00, at: [71.44800, 42.83600], facing: 110, frontage_m: 2200, depth_m: 380, state: formed}
+      - {t: 0751-07-15T08:00, at: [71.45800, 42.83280], facing: 110, frontage_m: 2200, depth_m: 340, state: engaged}
+      - {t: 0751-07-19T10:00, at: [71.45800, 42.83280], facing: 110, frontage_m: 2200, depth_m: 340, state: moving, note: "They attack from the front, the Karluks from the back."}
+      - {t: 0751-07-19T15:00, at: [71.47300, 42.82850], facing: 110, frontage_m: 2200, depth_m: 340, state: engaged}
+      - {t: 0751-07-19T20:00, at: [71.47800, 42.82700], facing: 110, frontage_m: 1800, depth_m: 400, state: formed}
+      - {t: 0751-07-26T08:00, at: [71.47800, 42.82700], frontage_m: 1200, depth_m: 500, state: moving}
+      - {t: 0751-08-20T18:00, at: [66.98000, 39.66000], frontage_m: 800, depth_m: 500, state: formed}
+      - {t: 0751-09-05T08:00, at: [66.98000, 39.66000], state: gone}
+  - id: prisoners
+    side: people
+    name: "Prisoners from the Tang army"
+    short: "Prisoners"
+    type: crowd
+    later: "Some were made to work at their crafts in the lands of the caliph, and some, it seems, had to serve as soldiers there. Only one is known to have come home."
+    track:
+      - {t: 0751-07-20T08:00, at: [71.47000, 42.83300], frontage_m: 500, depth_m: 300, state: captured}
+      - {t: 0751-07-26T08:00, at: [71.47000, 42.83300], frontage_m: 500, depth_m: 300, state: captured, note: "They are led away to the south-west."}
+      - {t: 0751-08-05T08:00, at: [69.27000, 41.32000], frontage_m: 300, depth_m: 600, state: captured}
+      - {t: 0751-08-20T18:00, at: [66.99000, 39.67000], frontage_m: 500, depth_m: 300, state: captured}
+      - {t: 0751-09-05T08:00, at: [66.99000, 39.67000], frontage_m: 500, depth_m: 300, state: gone}
+people:
+  - id: gao
+    name: "Gao Xianzhi"
+    role: "Tang governor of the Four Garrisons, from a Korean family"
+    side: tang
+    mounted: true
+    later: "He was not punished. In the great revolt of An Lushan he had to defend the way to the capital. He gave up a town without orders, and in January 756 the emperor had him executed on the word of a eunuch."
+    track:
+      - {t: 0750-11-10T08:00, at: [69.29100, 41.30100]}
+      - {t: 0750-11-24T08:00, at: [69.29100, 41.30100]}
+      - {t: 0751-02-10T08:00, at: [108.95000, 34.30000]}
+      - {t: 0751-04-20T08:00, at: [108.95000, 34.30000]}
+      - {t: 0751-05-30T08:00, at: [82.95000, 41.72000]}
+      - {t: 0751-06-01T08:00, with: tang-main}
+  - id: lisiye
+    name: "Li Siye"
+    role: "Officer of the Tang, a giant of a man"
+    side: tang
+    mounted: true
+    later: "He fought for the emperor in the revolt of An Lushan and died of an arrow wound in 759."
+    track:
+      - {t: 0751-07-10T18:00, at: [71.43600, 42.89300]}
+      - {t: 0751-07-14T08:00, at: [71.43600, 42.89300]}
+      - {t: 0751-07-14T12:00, at: [71.52000, 42.88900]}
+      - {t: 0751-07-14T14:30, at: [71.52200, 42.85700]}
+      - {t: 0751-07-14T18:00, at: [71.48900, 42.82600]}
+      - {t: 0751-07-19T15:00, at: [71.48900, 42.82600]}
+      - {t: 0751-07-19T20:00, at: [71.50900, 42.82700]}
+      - {t: 0751-07-20T02:00, at: [71.55000, 42.78600]}
+      - {t: 0751-07-20T08:00, at: [71.58700, 42.69200]}
+      - {t: 0751-07-20T10:00, at: [71.59600, 42.67350]}
+      - {t: 0751-07-20T16:00, at: [71.59600, 42.67350]}
+      - {t: 0751-07-21T14:00, at: [71.64100, 42.62900]}
+      - {t: 0751-07-23T08:00, at: [71.64100, 42.62900]}
+    events:
+      - {t: 0751-07-20T14:00, kind: action, text: "Shamed by Duan Xiushi, he stays behind to hold off the pursuers and gather the lost."}
+      - {t: 0751-07-23T08:00, kind: leaves}
+  - id: duan
+    name: "Duan Xiushi"
+    role: "Officer of the Tang"
+    side: tang
+    mounted: true
+    later: "In 783 a rebel in Chang’an wanted to make himself emperor. Duan struck him in the face with an ivory tablet and was killed for it."
+    track:
+      - {t: 0751-07-10T18:00, at: [71.43400, 42.89500]}
+      - {t: 0751-07-14T08:00, at: [71.43400, 42.89500]}
+      - {t: 0751-07-14T12:00, at: [71.52000, 42.88700]}
+      - {t: 0751-07-14T14:30, at: [71.52200, 42.85500]}
+      - {t: 0751-07-14T18:00, at: [71.49100, 42.82200]}
+      - {t: 0751-07-19T15:00, at: [71.49100, 42.82200]}
+      - {t: 0751-07-19T20:00, at: [71.50600, 42.82500]}
+      - {t: 0751-07-20T08:00, at: [71.57600, 42.74500]}
+      - {t: 0751-07-20T13:00, at: [71.59500, 42.67450]}
+      - {t: 0751-07-20T16:00, at: [71.59500, 42.67450]}
+      - {t: 0751-07-21T14:00, at: [71.63900, 42.63000]}
+      - {t: 0751-07-23T08:00, at: [71.63900, 42.63000]}
+    events:
+      - {t: 0751-07-23T08:00, kind: leaves}
+  - id: ziyad
+    name: "Ziyad ibn Salih"
+    role: "Commander for Abu Muslim, the caliph’s governor in the east"
+    side: arabs
+    mounted: true
+    later: "He rose against Abu Muslim soon afterwards and was killed."
+    track:
+      - {t: 0751-06-20T08:00, with: ziyad-men}
+  - id: said
+    name: "Sa’id ibn Humayd"
+    role: "Commander in the town of Talas"
+    side: arabs
+    track:
+      - {t: 0751-07-05T08:00, at: [71.38650, 42.89850]}
+      - {t: 0751-07-26T08:00, at: [71.38650, 42.89850]}
+    events:
+      - {t: 0751-07-26T08:00, kind: leaves}
+  - id: duhuan
+    name: "Du Huan"
+    role: "A man in Gao Xianzhi’s army"
+    side: people
+    later: "He lived for ten years in the lands of the caliph and came home to Guangzhou on a merchant ship in 762. His Record of Travels is lost. A kinsman, Du You, copied some pages from it into his encyclopedia."
+    track:
+      - {t: 0751-07-14T18:00, at: [71.48500, 42.82700]}
+      - {t: 0751-07-19T15:00, at: [71.48500, 42.82700]}
+      - {t: 0751-07-20T08:00, with: prisoners}
+    events:
+      - {t: 0751-07-19T17:00, kind: captured, text: "He is taken prisoner. When and how is not told."}
+  - id: prince
+    name: "The prince of Shash"
+    role: "Son of the captured king"
+    side: people
+    mounted: true
+    track:
+      - {t: 0750-11-10T08:00, at: [69.26800, 41.31100]}
+      - {t: 0750-11-14T08:00, at: [69.26800, 41.31100]}
+      - {t: 0750-12-10T08:00, at: [66.98000, 39.67000]}
+      - {t: 0751-03-15T08:00, at: [66.98000, 39.67000]}
+    events:
+      - {t: 0750-11-14T08:00, kind: action, text: "He gets away."}
+      - {t: 0750-12-10T08:00, kind: action, text: "He goes from people to people and tells what was done. Then he asks the Arabs for an army."}
+      - {t: 0751-03-15T08:00, kind: leaves}
+places:
+  - {name: "Shash", at: [69.27000, 41.31000], text: "A kingdom of traders and horse breeders. Its chief town lay in the Tashkent of today."}
+  - {name: "Kucha", at: [82.95000, 41.72000], text: "Seat of the Tang governor in the far west."}
+  - {name: "Samarkand", at: [66.98000, 39.67000], text: "The town that Arab writers name when they tell of the first paper mills."}
+  - {name: "Chang’an", at: [108.95000, 34.30000], text: "Capital of the Tang, today Xi’an."}
+moments:
+  - t: 0750-11-14T10:00
+    title: "A false peace"
+    view: {center: [69.28, 41.31], size_km: [11, 8]}
+    body:
+      - "The Tang empire has garrisons as far as the mountains of Central Asia. Its governor there, Gao Xianzhi, accuses the king of Shash, today Tashkent, of disrespect. He promises him peace. Then he attacks."
+      - "So the Chinese histories tell it. His soldiers kill the old and the weak and take away those who can work. “The people of the land wept aloud,” says the Old Book of Tang. Gao keeps camel loads of gold and more than ten measures of blue-green gems for his own house."
+    doubt: "The histories put it at the end of the year 750, and we chose the month. Ibn al-Athir, who wrote in Arabic much later, says that the king gave in to the Chinese and that no harm was done to him or his men."
+  - t: 0751-02-10T12:00
+    title: "The king and his son"
+    view: {center: [88.5, 38.5], size_km: [4300, 2400]}
+    body:
+      - "Gao Xianzhi brings his prisoners to the emperor in Chang’an, more than 3,000 kilometres to the east. The king of Shash is beheaded before the palace gate. From then on all the western lands bore a grudge, says the New Book of Tang."
+      - "His son has escaped. He goes from one people to the next and tells them how his city was cheated and robbed. In secret they call in the Arabs, to attack the Chinese garrisons together."
+      - "The Arabs have a new dynasty, the Abbasids, for only a year. Its strongest man in the east is Abu Muslim."
+  - t: 0751-06-20T12:00
+    title: "Seven hundred li"
+    view: {center: [75.5, 41.4], size_km: [1500, 900]}
+    body:
+      - "Gao Xianzhi does not wait for them. In the summer he leads soldiers from China, horsemen of Ferghana and Turks of the Karluk people over the Tian Shan, “more than 700 li deep” into foreign land. In the west an army sets out from Samarkand."
+    facts:
+      - ["Gao’s army, in Chinese books", "20,000, 30,000, 60,000 or 70,000"]
+      - ["In Arab books", "100,000"]
+      - ["His whole force in the Four Garrisons", "24,000 in peacetime"]
+    doubt: "Nobody wrote down the size of the caliph’s army. Modern books offer 30,000, or up to 200,000. The way over the mountains is the usual road of that time, and no source names it."
+  - t: 0751-07-11T10:00
+    title: "Before the town of Talas"
+    view: {center: [71.415, 42.895], size_km: [10, 7]}
+    body:
+      - "Talas is a town of merchants in a valley where no rain falls from spring to autumn. The people lead melted snow to their fields. The town belongs to Shash. An Arab commander, Sa’id ibn Humayd, has strengthened its walls."
+      - "The biography of the officer Duan Xiushi says that the Tang army surrounded the town. Then a large army came to its aid."
+    doubt: "The place of the battle is not known. An Arab book says by the river of Talas. One account says 12 kilometres south-east of the town, at Atlakh, and we follow it. Others look farther up the valley, in Kyrgyzstan, where a monument was put up in 2021."
+  - t: 0751-07-16T12:00
+    title: "Five days"
+    view: {center: [71.480, 42.823], size_km: [8.5, 5.8]}
+    body:
+      - "For five days the armies stand against each other, says the Zizhi tongjian, the great Chinese chronicle of the 11th century. No book tells of these days. We do not hear what the soldiers ate and drank in the July heat, or how many were hurt."
+      - "Few of the people here have a quarrel of their own with the other side. Soldiers from China, Sogdian townsmen, Persians, Arabs and Turks fight for rulers who live months away."
+    facts:
+      - ["Month", "July 751, Dhu’l-Hijja of the year 133"]
+    doubt: "The month comes from Ibn al-Athir. The Chinese books place the battle between the fourth and the eighth month. The days shown here are guesses, and so are the lines."
+  - t: 0751-07-19T10:00
+    title: "The Karluks"
+    view: {center: [71.482, 42.824], size_km: [6.5, 4.4]}
+    body:
+      - "On the fifth day the Karluks turn and fall upon the Tang, while the Arabs attack from the front. The Tang army breaks between them."
+      - "The Karluks have lived for years between two great powers and served one or the other. Why they acted now, nobody asked them. They left no writing about it."
+    doubt: "The Chinese books call it betrayal. Al-Dhahabi, who wrote some 600 years later, has the Karluks on the Arab side from the start. Some historians think that they had made a deal beforehand. Ibn al-Athir does not mention them."
+  - t: 0751-07-19T20:30
+    title: "“Fight again tomorrow”"
+    view: {center: [71.500, 42.825], size_km: [6.5, 4.6]}
+    body:
+      - "Night parts the armies. Gao Xianzhi wants to gather those who are left and fight again in the morning. The officer Li Siye talks him out of it. No help will come from behind, he says. If all of them are caught, who is to report to the emperor? They must hurry to the White Stone Pass."
+      - "Of all who marched here a few thousand are left."
+  - t: 0751-07-20T09:00
+    title: "The club"
+    view: {center: [71.590, 42.683], size_km: [7.5, 6]}
+    body:
+      - "The road is narrow. The horsemen of Ferghana, allies of the Tang, have fled first, and their men, horses and camels block it. Li Siye goes ahead with a great club and strikes down men and animals until the way is free. The general gets through."
+      - "The Old Book of Tang tells it as a brave deed and reports that Li Siye was promoted for it. It gives no number for the allies he killed."
+    doubt: "Where the White Stone Pass lay is not known. We let the flight go up the Talas, where the river breaks through the mountains."
+  - t: 0751-07-20T13:30
+    title: "“That is not humane”"
+    view: {center: [71.598, 42.671], size_km: [4.2, 3.2]}
+    body:
+      - "In the dark the officer Duan Xiushi has heard Li Siye’s voice among those who flee, and called out to him. To run first from the enemy is no courage. To save yourself and leave the others is not humane."
+      - "Li Siye is ashamed and takes his hand. They stay behind, hold off the pursuers and collect scattered men, until they are an army again."
+    doubt: "The story is told in Duan’s biography, which praises him. We put the end of it a few hours after the scene with the club."
+  - t: 0751-07-26T08:00
+    title: "The prisoners"
+    view: {center: [71.45, 42.84], size_km: [15, 10.5]}
+    body:
+      - "Those who did not get away are dead or prisoners. Arab books speak of 45,000 or 50,000 dead and 20,000 or 25,000 prisoners. That is more than the whole Tang army in most Chinese books."
+      - "Al-Maqdisi, who wrote in the 10th century, tells that Abu Muslim’s people went on to put down the rulers of the country. They beheaded them, took their children and robbed them. For the people of these towns, too, the war is not over."
+    doubt: "Al-Tabari, the greatest of the Arab chroniclers, does not mention the battle at all. That speaks against the very large numbers."
+  - t: 0751-08-20T18:00
+    title: "Paper, and a traveller"
+    view: {center: [67.0, 39.665], size_km: [22, 15.5]}
+    body:
+      - "Prisoners from this battle taught Samarkand to make paper, wrote al-Tha’alibi, some 250 years later. It became the best-known story about Talas, and it is probably not true in this form. People in Central Asia had been writing on paper for centuries."
+      - "One prisoner left a report. Du Huan came home after ten years. He praises the markets of Kufa and names four craftsmen from China whom he found there, the painters Fan Shu and Liu Ci and the weavers Yue Huan and Lü Li. He says nothing about paper. Of the battle he writes only that this is the place where Gao Xianzhi’s army was beaten."
+    doubt: "Du Huan does not say that the four craftsmen were taken at Talas. Paper mills may have come to Samarkand in many ways, and prisoners may have had a part in it."
+  - t: 0751-09-05T12:00
+    title: "What did not follow"
+    view: {center: [84, 39.5], size_km: [4600, 2700]}
+    body:
+      - "Neither side goes farther. In 752 an envoy of the caliph is received in Chang’an. The Tang keep their garrisons and win new campaigns in the mountains. The Karluks send envoys to the emperor again."
+      - "Four years after Talas, in 755, the general An Lushan rises against the emperor. The troops of the west are called home, and the Tang never come back in strength. Later historians made Talas the battle that decided between China and Islam in Central Asia. Those who lived then did not see it that way."
+notes:
+  - "There are two short Arabic accounts and a handful of Chinese ones, none by anyone who describes the fight itself. We read the Zizhi tongjian and the biographies of Li Siye and Duan Xiushi in the Old and New Books of Tang in Chinese on Wikisource and translated the quotations ourselves."
+  - "Ibn al-Athir and al-Maqdisi are given after the Chinese translations quoted in Chinese Wikipedia, and al-Dhahabi and al-Tha’alibi after English Wikipedia. Du Huan’s words are from Du You’s Tongdian, as quoted there."
+  - "The places of the armies, their order, the ways of all units and all days in July are estimates."
+sources:
+  - {title: "Zizhi tongjian, chapter 216 (Wikisource, in Chinese)", url: "https://zh.wikisource.org/wiki/資治通鑑_(維基文庫點校本)/卷216"}
+  - {title: "Old Book of Tang, chapter 109, Li Siye (Wikisource, in Chinese)", url: "https://zh.wikisource.org/wiki/舊唐書/卷109"}
+  - {title: "Old Book of Tang, chapter 128, Duan Xiushi (Wikisource, in Chinese)", url: "https://zh.wikisource.org/wiki/舊唐書/卷128"}
+  - {title: "New Book of Tang, chapter 221 part 2, the western lands (Wikisource, in Chinese)", url: "https://zh.wikisource.org/wiki/新唐書/卷221下"}
+  - {title: "Battle of Talas (Wikipedia in Chinese), with the Chinese and Arabic accounts", url: "https://zh.wikipedia.org/wiki/怛罗斯战役"}
+  - {title: "Battle of Talas (Wikipedia)", url: "https://en.wikipedia.org/wiki/Battle_of_Talas"}
+  - {title: "Du Huan (Wikipedia)", url: "https://en.wikipedia.org/wiki/Du_Huan"}
+  - {title: "In search of the battle of Talas (Islamic Horizons)", url: "https://islamichorizons.net/in-search-of-the-battle-of-talas/"}

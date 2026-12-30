@@ -1,0 +1,744 @@
+id: panipat-1761
+name: "Third Battle of Panipat"
+kind: battle
+summary: "For ten weeks a Maratha army from the Deccan and the army of the Afghan king Ahmad Shah Durrani lie across each other’s way home, north of Delhi. The Marathas have hundreds of thousands of servants, traders, women and children with them. When the last grain is gone, they march out to fight. The killing goes on for a day after the battle."
+checked: false
+war: indian-campaigns-of-ahmad-shah-durrani
+step: 7
+start: 1760-11-01T09:00
+end: 1761-01-30T18:00
+view: {center: [76.985, 29.345], size_km: [15, 14]}
+sides:
+  - {id: maratha, name: "Marathas", ink: orange}
+  - {id: durrani, name: "Durranis and their Indian allies", ink: green}
+  - {id: people, name: "People of the camp and the town", ink: olive}
+units:
+  - id: holkar
+    side: maratha
+    name: "Holkar’s horsemen"
+    short: "Holkar"
+    type: cavalry
+    commander: malhar
+    strength: 3000
+    later: "They got away with fewer losses than the others and reached the land south of the Chambal."
+    track:
+      - {t: 1760-11-01T09:00, at: [76.94600, 29.37600], facing: 180, frontage_m: 800, depth_m: 220, state: formed}
+      - {t: 1761-01-14T05:45, at: [76.94600, 29.37600], facing: 180, frontage_m: 800, depth_m: 220, state: moving}
+      - {t: 1761-01-14T08:30, at: [76.94050, 29.35150], facing: 180, frontage_m: 850, depth_m: 200, state: formed, note: "The western end of the line. Holkar is old and wanted a war of raids, not this."}
+      - {t: 1761-01-14T14:35, at: [76.94050, 29.35150], facing: 180, frontage_m: 850, depth_m: 200, state: moving, note: "Holkar’s men are the first to ride away."}
+      - {t: 1761-01-14T15:30, at: [76.91200, 29.37800], facing: 300, frontage_m: 700, depth_m: 400, state: moving}
+      - {t: 1761-01-14T18:00, at: [76.80000, 29.34000], facing: 250, frontage_m: 500, depth_m: 700, state: gone}
+  - id: sindhia
+    side: maratha
+    name: "Sindhia’s horsemen"
+    short: "Sindhia"
+    type: cavalry
+    commander: jankoji
+    strength: 7000
+    track:
+      - {t: 1760-11-01T09:00, at: [76.95900, 29.37300], facing: 180, frontage_m: 1200, depth_m: 260, state: formed}
+      - {t: 1760-11-22T16:30, at: [76.95900, 29.37300], facing: 180, frontage_m: 1200, depth_m: 260, state: moving, note: "They see the Durrani vizier by a well with a small escort, and ride out."}
+      - {t: 1760-11-22T17:00, at: [76.95900, 29.35200], facing: 180, frontage_m: 900, depth_m: 260, state: engaged}
+      - {t: 1760-11-22T18:00, at: [76.96200, 29.33600], facing: 180, frontage_m: 900, depth_m: 260, state: moving, note: "They ride back at sunset."}
+      - {t: 1760-11-22T19:00, at: [76.95900, 29.37300], facing: 180, frontage_m: 1200, depth_m: 260, state: formed}
+      - {t: 1761-01-14T05:45, at: [76.95900, 29.37300], facing: 180, frontage_m: 1200, depth_m: 260, state: moving}
+      - {t: 1761-01-14T08:30, at: [76.95350, 29.35150], facing: 180, frontage_m: 1400, depth_m: 230, state: formed}
+      - {t: 1761-01-14T14:35, at: [76.95350, 29.35150], facing: 180, frontage_m: 1400, depth_m: 230, state: engaged, note: "The Afghans on this wing attack at last."}
+      - {t: 1761-01-14T14:45, at: [76.95450, 29.35300], facing: 180, frontage_m: 1400, depth_m: 300, state: routed, note: "Sindhia’s men flee after Holkar’s."}
+      - {t: 1761-01-14T15:45, at: [76.92000, 29.38300], facing: 300, frontage_m: 1100, depth_m: 600, state: routed}
+      - {t: 1761-01-14T18:30, at: [76.81000, 29.35500], facing: 260, frontage_m: 700, depth_m: 1100, state: gone}
+  - id: contingents
+    side: maratha
+    name: "Smaller Maratha contingents"
+    short: "Small contingents"
+    type: cavalry
+    strength: 7500
+    track:
+      - {t: 1760-11-01T09:00, at: [76.97200, 29.37200], facing: 180, frontage_m: 1100, depth_m: 260, state: formed}
+      - {t: 1761-01-14T05:45, at: [76.97200, 29.37200], facing: 180, frontage_m: 1100, depth_m: 260, state: moving}
+      - {t: 1761-01-14T08:30, at: [76.97200, 29.35150], facing: 180, frontage_m: 1750, depth_m: 200, state: formed, note: "Six small bands under chiefs of their own."}
+      - {t: 1761-01-14T14:35, at: [76.97200, 29.35150], facing: 180, frontage_m: 1750, depth_m: 200, state: engaged}
+      - {t: 1761-01-14T14:50, at: [76.97200, 29.35400], facing: 180, frontage_m: 1700, depth_m: 350, state: routed}
+      - {t: 1761-01-14T16:00, at: [76.94000, 29.39900], facing: 300, frontage_m: 1200, depth_m: 700, state: routed}
+      - {t: 1761-01-14T18:30, at: [76.83000, 29.39000], facing: 260, frontage_m: 800, depth_m: 1200, state: gone}
+  - id: centre
+    side: maratha
+    name: "The Bhau’s household horsemen"
+    short: "The Bhau’s centre"
+    type: cavalry
+    commander: bhau
+    strength: 13500
+    track:
+      - {t: 1760-11-01T09:00, at: [76.98900, 29.37000], facing: 180, frontage_m: 1500, depth_m: 300, state: formed}
+      - {t: 1761-01-14T05:45, at: [76.98900, 29.37000], facing: 180, frontage_m: 1500, depth_m: 300, state: moving, note: "They march out step by step behind their banners."}
+      - {t: 1761-01-14T08:30, at: [76.99550, 29.35150], facing: 180, frontage_m: 2300, depth_m: 260, state: formed}
+      - {t: 1761-01-14T10:10, at: [76.99550, 29.35150], facing: 180, frontage_m: 2300, depth_m: 260, state: moving, note: "The charge begins, to the cry of “Hara, Hara, Mahadev!”"}
+      - {t: 1761-01-14T10:25, at: [76.99500, 29.34350], facing: 180, frontage_m: 2300, depth_m: 260, state: engaged}
+      - {t: 1761-01-14T12:30, at: [76.99480, 29.34080], facing: 180, frontage_m: 2200, depth_m: 280, state: engaged, note: "Three hours of cut and thrust under a cloud of dust."}
+      - {t: 1761-01-14T13:45, at: [76.99500, 29.34250], facing: 180, frontage_m: 1800, depth_m: 300, strength: 9000, state: engaged, note: "Fresh Afghan horsemen strike them."}
+      - {t: 1761-01-14T14:15, at: [76.99500, 29.34350], facing: 180, frontage_m: 1100, depth_m: 380, strength: 5000, state: engaged, note: "They are pressed into a knot around their banner."}
+      - {t: 1761-01-14T14:45, at: [76.99480, 29.34450], facing: 180, frontage_m: 800, depth_m: 400, strength: 3000, state: routed}
+      - {t: 1761-01-14T16:15, at: [76.96500, 29.40800], facing: 300, frontage_m: 900, depth_m: 900, state: routed}
+      - {t: 1761-01-14T18:30, at: [76.85500, 29.41500], facing: 260, frontage_m: 700, depth_m: 1200, state: gone}
+  - id: gaikwad
+    side: maratha
+    name: "Damaji Gaikwad and other bands"
+    short: "Gaikwad"
+    type: cavalry
+    strength: 6000
+    track:
+      - {t: 1760-11-01T09:00, at: [77.00500, 29.37600], facing: 180, frontage_m: 800, depth_m: 260, state: formed}
+      - {t: 1761-01-14T05:45, at: [77.00500, 29.37600], facing: 180, frontage_m: 800, depth_m: 260, state: moving}
+      - {t: 1761-01-14T08:30, at: [77.01400, 29.35200], facing: 180, frontage_m: 950, depth_m: 230, state: formed}
+      - {t: 1761-01-14T10:30, at: [77.01400, 29.35200], facing: 180, frontage_m: 950, depth_m: 230, state: moving}
+      - {t: 1761-01-14T11:00, at: [77.01500, 29.34550], facing: 180, frontage_m: 950, depth_m: 230, state: engaged, note: "They are to follow up Ibrahim Khan’s attack. Gaikwad is wounded three times."}
+      - {t: 1761-01-14T13:45, at: [77.01500, 29.34650], facing: 180, frontage_m: 900, depth_m: 260, state: routed}
+      - {t: 1761-01-14T16:00, at: [76.99000, 29.41000], facing: 320, frontage_m: 700, depth_m: 700, state: routed}
+      - {t: 1761-01-14T18:30, at: [76.88000, 29.43500], facing: 260, frontage_m: 600, depth_m: 1000, state: gone}
+  - id: gardi
+    side: maratha
+    name: "Ibrahim Khan’s sepoys, seven battalions"
+    short: "Gardi sepoys"
+    type: infantry
+    commander: ibrahim
+    strength: 6300
+    track:
+      - {t: 1760-11-01T09:00, at: [77.01800, 29.37500], facing: 180, frontage_m: 600, depth_m: 200, state: formed, note: "Foot soldiers from southern India with muskets, drilled in the French way."}
+      - {t: 1761-01-14T05:45, at: [77.01800, 29.37500], facing: 180, frontage_m: 600, depth_m: 200, state: moving}
+      - {t: 1761-01-14T08:30, at: [77.02600, 29.35150], facing: 180, frontage_m: 1000, depth_m: 120, state: formed}
+      - {t: 1761-01-14T10:00, at: [77.02600, 29.35150], facing: 180, frontage_m: 1000, depth_m: 120, state: moving, note: "They go forward and leave their guns behind."}
+      - {t: 1761-01-14T10:25, at: [77.02560, 29.34330], facing: 180, frontage_m: 1100, depth_m: 120, state: engaged}
+      - {t: 1761-01-14T12:30, at: [77.02520, 29.33980], facing: 180, frontage_m: 1100, depth_m: 150, strength: 3800, state: engaged, note: "They have pushed the Rohillas back."}
+      - {t: 1761-01-14T13:30, at: [77.02520, 29.34050], facing: 180, frontage_m: 800, depth_m: 150, strength: 2000, state: engaged, note: "Three thousand fresh horsemen join the Rohillas."}
+      - {t: 1761-01-14T14:15, at: [77.02500, 29.34200], facing: 180, frontage_m: 500, depth_m: 150, strength: 1300, state: routed, note: "Six battalions out of seven are ruined."}
+      - {t: 1761-01-14T16:00, at: [77.00800, 29.40700], facing: 320, frontage_m: 500, depth_m: 400, state: gone}
+  - id: gardi-flank
+    side: maratha
+    name: "Two battalions of sepoys"
+    short: "Two battalions"
+    type: infantry
+    strength: 1700
+    named: false
+    track:
+      - {t: 1761-01-14T08:30, at: [77.03500, 29.35200], facing: 180, frontage_m: 420, depth_m: 110, state: formed}
+      - {t: 1761-01-14T10:00, at: [77.03500, 29.35200], facing: 180, frontage_m: 420, depth_m: 110, state: moving, note: "Ibrahim Khan sends them out to the side, so that nobody rides around him."}
+      - {t: 1761-01-14T10:30, at: [77.03850, 29.34550], facing: 160, frontage_m: 420, depth_m: 110, state: engaged}
+      - {t: 1761-01-14T14:00, at: [77.03800, 29.34600], facing: 160, frontage_m: 350, depth_m: 130, strength: 500, state: routed}
+      - {t: 1761-01-14T15:45, at: [77.01800, 29.40500], facing: 320, frontage_m: 300, depth_m: 300, state: gone}
+  - id: maratha-guns
+    side: maratha
+    name: "The Maratha guns"
+    short: "Guns"
+    type: artillery
+    strength: 200
+    later: "The guns stayed on the field and fell to the victors."
+    track:
+      - {t: 1760-11-06T09:00, at: [76.98000, 29.36540], facing: 180, frontage_m: 3000, depth_m: 40, state: formed, note: "Some 200 guns stand on the earth wall, on all four sides of the camp."}
+      - {t: 1761-01-14T05:15, at: [76.98000, 29.36540], facing: 180, frontage_m: 3000, depth_m: 40, state: moving, note: "Afghan patrols hear the chains of the guns."}
+      - {t: 1761-01-14T08:30, at: [76.99550, 29.34930], facing: 180, frontage_m: 2200, depth_m: 40, state: formed}
+      - {t: 1761-01-14T09:30, at: [76.99550, 29.34930], facing: 180, frontage_m: 2200, depth_m: 40, state: engaged, note: "Heavy guns, aimed too high. The balls fly over the Afghans."}
+      - {t: 1761-01-14T10:10, at: [76.99550, 29.34930], facing: 180, frontage_m: 2200, depth_m: 40, state: formed, note: "Their own men ride past them, and they fall silent. They are too heavy to follow."}
+      - {t: 1761-01-14T15:00, at: [76.99550, 29.34930], facing: 180, frontage_m: 2200, depth_m: 40, state: captured}
+      - {t: 1761-01-16T18:00, at: [76.99550, 29.34930], frontage_m: 2200, depth_m: 40, state: gone}
+  - id: followers
+    side: people
+    name: "Servants, traders, pilgrims and families of the Maratha camp"
+    short: "People of the camp"
+    type: crowd
+    later: "Jadunath Sarkar counts some 50,000 men and women who reached the lands of Suraj Mal, out of the whole camp."
+    track:
+      - {t: 1760-11-01T09:00, at: [76.96700, 29.38000], frontage_m: 1500, depth_m: 500, note: "Several people for each soldier: grooms, cooks, traders, priests, pilgrims, wives and children."}
+      - {t: 1760-12-20T09:00, at: [76.96700, 29.38000], frontage_m: 1500, depth_m: 500, note: "Grain grows dear, then scarce."}
+      - {t: 1761-01-13T12:00, at: [76.96700, 29.38000], frontage_m: 1500, depth_m: 500, note: "For two days most have not eaten. The smell of the dead animals hangs over the camp."}
+      - {t: 1761-01-14T14:50, at: [76.96700, 29.38000], frontage_m: 1500, depth_m: 500, state: routed, note: "Whoever can walk runs to the west and north-west."}
+      - {t: 1761-01-14T16:30, at: [76.93000, 29.40000], frontage_m: 1500, depth_m: 1100, state: routed}
+      - {t: 1761-01-14T21:15, at: [76.84000, 29.38000], frontage_m: 1800, depth_m: 1800, state: gone, note: "The moon sets, and the pursuit ends."}
+  - id: survivors
+    side: people
+    name: "People who got away"
+    short: "Fugitives"
+    type: crowd
+    strength: 50000
+    track:
+      - {t: 1761-01-16T08:00, at: [76.70000, 29.15000], frontage_m: 1500, depth_m: 3000, state: routed, note: "They go south in small groups. In many villages they are robbed."}
+      - {t: 1761-01-20T08:00, at: [76.62000, 28.20000], frontage_m: 1500, depth_m: 3000, state: routed}
+      - {t: 1761-01-24T08:00, at: [77.28000, 27.52000], frontage_m: 1200, depth_m: 800, note: "Suraj Mal and his queen have them fed and their wounds dressed."}
+      - {t: 1761-01-30T08:00, at: [77.28000, 27.52000], frontage_m: 1200, depth_m: 800, state: gone}
+  - id: townspeople
+    side: people
+    name: "People of Panipat"
+    short: "Townspeople"
+    type: crowd
+    track:
+      - {t: 1760-11-01T09:00, at: [76.97550, 29.39250], frontage_m: 420, depth_m: 320, note: "Most of them are Muslims. Many live off the shrines of the town’s holy men."}
+      - {t: 1760-12-15T09:00, at: [76.97550, 29.39250], frontage_m: 420, depth_m: 320, note: "Soldiers take the beams and doors of their houses for fuel."}
+      - {t: 1761-01-10T09:00, at: [76.97550, 29.39250], frontage_m: 420, depth_m: 320, note: "Hungry soldiers loot the houses and find little."}
+      - {t: 1761-01-17T18:00, at: [76.97550, 29.39250], frontage_m: 420, depth_m: 320, state: gone}
+  - id: woodcutters
+    side: people
+    name: "Camp people gathering wood and grass"
+    short: "Wood gatherers"
+    type: crowd
+    strength: 20000
+    track:
+      - {t: 1761-01-08T00:30, at: [76.93500, 29.37500], frontage_m: 500, depth_m: 300, state: moving, note: "They leave the trenches in the dark."}
+      - {t: 1761-01-08T03:30, at: [76.90000, 29.35500], frontage_m: 900, depth_m: 600}
+      - {t: 1761-01-08T05:00, at: [76.90000, 29.35500], frontage_m: 900, depth_m: 600, state: destroyed, note: "Five thousand horsemen surround them. Kashiraj Pandit writes that all were killed."}
+      - {t: 1761-01-09T18:00, at: [76.90000, 29.35500], frontage_m: 900, depth_m: 600, state: gone}
+  - id: treasure
+    side: maratha
+    name: "Riders with money from Delhi"
+    short: "Treasure riders"
+    type: cavalry
+    strength: 293
+    track:
+      - {t: 1761-01-05T21:00, at: [76.90500, 29.22000], facing: 20, frontage_m: 60, depth_m: 300, state: moving, note: "Each man carries 500 rupees tied round his waist."}
+      - {t: 1761-01-06T03:30, at: [76.95200, 29.30200], facing: 20, frontage_m: 60, depth_m: 300, state: engaged, note: "They ask in Marathi whose camp this is. It is the wrong one."}
+      - {t: 1761-01-06T04:15, at: [76.95200, 29.30200], frontage_m: 100, depth_m: 200, state: destroyed, note: "One man gets away."}
+      - {t: 1761-01-07T18:00, at: [76.95200, 29.30200], frontage_m: 100, depth_m: 200, state: gone}
+  - id: shah-pasand
+    side: durrani
+    name: "Shah Pasand Khan’s horsemen"
+    short: "Shah Pasand"
+    type: cavalry
+    strength: 5000
+    track:
+      - {t: 1760-11-01T09:00, at: [76.94600, 29.30600], facing: 0, frontage_m: 900, depth_m: 260, state: formed}
+      - {t: 1761-01-08T02:00, at: [76.94600, 29.30600], facing: 0, frontage_m: 900, depth_m: 260, state: moving, note: "A night patrol of 5,000 men sets out."}
+      - {t: 1761-01-08T04:00, at: [76.90300, 29.34200], facing: 340, frontage_m: 900, depth_m: 260, state: engaged}
+      - {t: 1761-01-08T06:00, at: [76.90300, 29.34200], facing: 160, frontage_m: 900, depth_m: 260, state: moving}
+      - {t: 1761-01-08T08:30, at: [76.94600, 29.30600], facing: 0, frontage_m: 900, depth_m: 260, state: formed}
+      - {t: 1761-01-14T06:30, at: [76.94600, 29.30600], facing: 0, frontage_m: 900, depth_m: 260, state: moving}
+      - {t: 1761-01-14T08:40, at: [76.93600, 29.33900], facing: 0, frontage_m: 1100, depth_m: 220, state: formed, note: "He stands across from Holkar. Neither of them moves."}
+      - {t: 1761-01-14T14:20, at: [76.93600, 29.33900], facing: 0, frontage_m: 1100, depth_m: 220, state: moving}
+      - {t: 1761-01-14T14:35, at: [76.93900, 29.34800], facing: 20, frontage_m: 1100, depth_m: 220, state: engaged}
+      - {t: 1761-01-14T15:00, at: [76.94400, 29.35200], facing: 330, frontage_m: 1100, depth_m: 300, state: moving, note: "The pursuit."}
+      - {t: 1761-01-14T18:00, at: [76.85000, 29.36500], facing: 270, frontage_m: 1500, depth_m: 500, state: moving}
+      - {t: 1761-01-15T08:00, at: [76.94600, 29.30600], facing: 0, frontage_m: 900, depth_m: 260, state: formed}
+      - {t: 1761-01-18T08:00, at: [76.94600, 29.30600], state: gone}
+  - id: najib-men
+    side: durrani
+    name: "Najib’s Rohillas"
+    short: "Najib"
+    type: infantry
+    commander: najib
+    strength: 15000
+    track:
+      - {t: 1760-11-01T09:00, at: [76.96100, 29.30800], facing: 0, frontage_m: 1300, depth_m: 260, state: formed}
+      - {t: 1761-01-14T06:30, at: [76.96100, 29.30800], facing: 0, frontage_m: 1300, depth_m: 260, state: moving}
+      - {t: 1761-01-14T08:40, at: [76.95300, 29.33900], facing: 0, frontage_m: 1650, depth_m: 220, state: formed, note: "Even his horsemen fight on foot today."}
+      - {t: 1761-01-14T10:00, at: [76.95300, 29.33900], facing: 0, frontage_m: 1650, depth_m: 220, state: moving, note: "Diggers go ahead and throw up low walls of sand, 18 inches high. The men lie down behind them. Then the diggers go on."}
+      - {t: 1761-01-14T14:20, at: [76.95300, 29.34700], facing: 0, frontage_m: 1650, depth_m: 220, state: engaged, note: "Two thousand rockets at a time fly at Sindhia’s horsemen."}
+      - {t: 1761-01-14T15:00, at: [76.95300, 29.35200], facing: 0, frontage_m: 1650, depth_m: 260, state: moving}
+      - {t: 1761-01-14T17:30, at: [76.95500, 29.36100], facing: 0, frontage_m: 1600, depth_m: 260, state: formed}
+      - {t: 1761-01-15T10:00, at: [76.95500, 29.36100], facing: 180, frontage_m: 1300, depth_m: 260, state: moving}
+      - {t: 1761-01-15T13:00, at: [76.96100, 29.30800], facing: 0, frontage_m: 1300, depth_m: 260, state: formed}
+      - {t: 1761-01-18T08:00, at: [76.96100, 29.30800], state: gone}
+  - id: raid
+    side: durrani
+    name: "Rohillas who attack by themselves"
+    short: "Rohilla raid"
+    type: infantry
+    strength: 6000
+    track:
+      - {t: 1760-12-07T15:30, at: [76.97400, 29.33600], facing: 0, frontage_m: 500, depth_m: 200, state: moving, note: "Najib’s brother Sultan Khan leads them out. The Shah has given no such order."}
+      - {t: 1760-12-07T16:15, at: [76.98000, 29.36150], facing: 0, frontage_m: 500, depth_m: 200, state: engaged}
+      - {t: 1760-12-07T17:30, at: [76.98000, 29.36700], facing: 0, frontage_m: 500, depth_m: 200, state: engaged, note: "They are over the ditch, among the guns. Some beat their drums there."}
+      - {t: 1760-12-07T20:00, at: [76.98000, 29.36700], facing: 180, frontage_m: 400, depth_m: 250, strength: 3000, state: routed, note: "The sepoys drive them out. Half of them stay behind, dead."}
+      - {t: 1760-12-07T21:30, at: [76.97000, 29.31500], facing: 180, frontage_m: 400, depth_m: 300, state: gone}
+  - id: shuja-men
+    side: durrani
+    name: "The men of Awadh"
+    short: "Shuja"
+    type: cavalry
+    commander: shuja
+    strength: 3000
+    track:
+      - {t: 1760-11-01T09:00, at: [76.97400, 29.30900], facing: 0, frontage_m: 700, depth_m: 240, state: formed}
+      - {t: 1761-01-14T06:30, at: [76.97400, 29.30900], facing: 0, frontage_m: 700, depth_m: 240, state: moving}
+      - {t: 1761-01-14T08:40, at: [76.97050, 29.33900], facing: 0, frontage_m: 850, depth_m: 200, state: formed}
+      - {t: 1761-01-14T11:15, at: [76.97050, 29.33900], facing: 0, frontage_m: 850, depth_m: 200, state: formed, note: "The vizier calls for help. Shuja does not leave his place."}
+      - {t: 1761-01-14T15:00, at: [76.97050, 29.33900], facing: 0, frontage_m: 850, depth_m: 200, state: moving}
+      - {t: 1761-01-14T17:30, at: [76.97400, 29.30900], facing: 0, frontage_m: 700, depth_m: 240, state: formed}
+      - {t: 1761-01-18T08:00, at: [76.97400, 29.30900], state: gone}
+  - id: camel-guns
+    side: durrani
+    name: "Swivel guns on camels"
+    short: "Camel guns"
+    type: artillery
+    strength: 1000
+    track:
+      - {t: 1761-01-14T08:40, at: [76.99450, 29.34080], facing: 0, frontage_m: 2300, depth_m: 40, state: formed, note: "Two men and a gun ride on each camel. The camels kneel with their legs tied."}
+      - {t: 1761-01-14T10:10, at: [76.99450, 29.34080], facing: 0, frontage_m: 2300, depth_m: 40, state: engaged}
+      - {t: 1761-01-14T10:40, at: [76.99450, 29.33800], facing: 0, frontage_m: 1600, depth_m: 60, state: engaged}
+      - {t: 1761-01-14T14:20, at: [76.99450, 29.34020], facing: 0, frontage_m: 1500, depth_m: 60, state: engaged, note: "They are turned on the Bhau’s last men."}
+      - {t: 1761-01-14T16:00, at: [76.99450, 29.34020], facing: 0, frontage_m: 1500, depth_m: 60, state: gone}
+  - id: vizier-men
+    side: durrani
+    name: "The Durrani centre"
+    short: "The vizier’s men"
+    type: cavalry
+    commander: vizier
+    strength: 16000
+    track:
+      - {t: 1760-11-01T09:00, at: [76.98900, 29.30900], facing: 0, frontage_m: 1500, depth_m: 300, state: formed}
+      - {t: 1761-01-14T06:30, at: [76.98900, 29.30900], facing: 0, frontage_m: 1500, depth_m: 300, state: moving}
+      - {t: 1761-01-14T08:40, at: [76.99400, 29.33820], facing: 0, frontage_m: 2500, depth_m: 280, state: formed}
+      - {t: 1761-01-14T10:25, at: [76.99400, 29.33820], facing: 0, frontage_m: 2500, depth_m: 280, state: engaged}
+      - {t: 1761-01-14T11:15, at: [76.99400, 29.33600], facing: 0, frontage_m: 2200, depth_m: 260, strength: 9000, state: engaged, note: "Some 3,000 are dead, and many ride away towards their camp."}
+      - {t: 1761-01-14T13:15, at: [76.99400, 29.33600], facing: 0, frontage_m: 2200, depth_m: 260, strength: 9000, state: engaged}
+      - {t: 1761-01-14T13:45, at: [76.99420, 29.33850], facing: 0, frontage_m: 2400, depth_m: 320, strength: 19000, state: engaged, note: "The reserve has come. They charge at a gallop."}
+      - {t: 1761-01-14T14:50, at: [76.99450, 29.34100], facing: 0, frontage_m: 2400, depth_m: 320, state: moving, note: "The whole line goes forward."}
+      - {t: 1761-01-14T17:00, at: [76.98800, 29.36100], facing: 0, frontage_m: 2400, depth_m: 320, state: formed, note: "The Shah keeps them together. The camp is not to be plundered tonight."}
+      - {t: 1761-01-15T07:30, at: [76.98800, 29.36100], facing: 0, frontage_m: 2400, depth_m: 320, state: moving, note: "They go into the camp and the town."}
+      - {t: 1761-01-15T09:00, at: [76.98000, 29.37500], facing: 0, frontage_m: 2400, depth_m: 900, state: formed}
+      - {t: 1761-01-15T14:00, at: [76.98900, 29.30900], facing: 0, frontage_m: 1500, depth_m: 300, state: formed}
+      - {t: 1761-01-18T08:00, at: [76.98900, 29.30900], state: gone}
+  - id: rohillas
+    side: durrani
+    name: "Rohillas of Hafiz Rahmat and Dundi Khan"
+    short: "Eastern Rohillas"
+    type: infantry
+    strength: 14000
+    track:
+      - {t: 1760-11-01T09:00, at: [77.00700, 29.30800], facing: 0, frontage_m: 1300, depth_m: 280, state: formed}
+      - {t: 1761-01-14T06:30, at: [77.00700, 29.30800], facing: 0, frontage_m: 1300, depth_m: 280, state: moving}
+      - {t: 1761-01-14T08:40, at: [77.02450, 29.33950], facing: 0, frontage_m: 1600, depth_m: 240, state: formed, note: "Hafiz Rahmat is ill and comes to the field in a litter."}
+      - {t: 1761-01-14T10:25, at: [77.02450, 29.34000], facing: 0, frontage_m: 1600, depth_m: 240, state: engaged}
+      - {t: 1761-01-14T12:30, at: [77.02450, 29.33680], facing: 0, frontage_m: 1300, depth_m: 220, strength: 6000, state: engaged, note: "Eight or nine thousand of them are dead or wounded."}
+      - {t: 1761-01-14T13:30, at: [77.02450, 29.33680], facing: 0, frontage_m: 1500, depth_m: 260, strength: 9000, state: engaged}
+      - {t: 1761-01-14T15:00, at: [77.02300, 29.34500], facing: 340, frontage_m: 1500, depth_m: 300, state: moving}
+      - {t: 1761-01-14T17:30, at: [77.01500, 29.36000], facing: 0, frontage_m: 1400, depth_m: 300, state: formed}
+      - {t: 1761-01-15T14:00, at: [77.00700, 29.30800], facing: 0, frontage_m: 1300, depth_m: 280, state: formed}
+      - {t: 1761-01-18T08:00, at: [77.00700, 29.30800], state: gone}
+  - id: barkhurdar
+    side: durrani
+    name: "Barkhurdar Khan’s horsemen"
+    short: "Barkhurdar"
+    type: cavalry
+    strength: 3000
+    track:
+      - {t: 1760-11-01T09:00, at: [77.02200, 29.30600], facing: 0, frontage_m: 700, depth_m: 240, state: formed}
+      - {t: 1761-01-14T06:30, at: [77.02200, 29.30600], facing: 0, frontage_m: 700, depth_m: 240, state: moving}
+      - {t: 1761-01-14T08:40, at: [77.04150, 29.34050], facing: 340, frontage_m: 750, depth_m: 220, state: formed}
+      - {t: 1761-01-14T10:30, at: [77.04100, 29.34250], facing: 340, frontage_m: 700, depth_m: 220, state: engaged}
+      - {t: 1761-01-14T15:00, at: [77.04000, 29.34600], facing: 330, frontage_m: 700, depth_m: 260, state: moving}
+      - {t: 1761-01-14T18:00, at: [76.98000, 29.42500], facing: 290, frontage_m: 900, depth_m: 400, state: moving}
+      - {t: 1761-01-15T08:00, at: [77.02200, 29.30600], facing: 0, frontage_m: 700, depth_m: 240, state: formed}
+      - {t: 1761-01-18T08:00, at: [77.02200, 29.30600], state: gone}
+  - id: reserve
+    side: durrani
+    name: "The Shah’s guards and the men driven back to fight"
+    short: "Reserve"
+    type: cavalry
+    strength: 13000
+    track:
+      - {t: 1761-01-14T08:40, at: [76.98700, 29.33050], facing: 0, frontage_m: 900, depth_m: 180, strength: 3000, state: formed, note: "Slave soldiers of the Shah’s own guard."}
+      - {t: 1761-01-14T12:15, at: [76.98700, 29.33050], facing: 0, frontage_m: 900, depth_m: 180, strength: 3000, state: formed, note: "Officers with 500 riders drive the runaways out of the camp. Another 1,500 stand behind the line and turn back whoever flees."}
+      - {t: 1761-01-14T13:10, at: [76.99000, 29.33100], facing: 0, frontage_m: 1900, depth_m: 300, strength: 13000, state: moving}
+      - {t: 1761-01-14T13:40, at: [76.99420, 29.33700], facing: 0, frontage_m: 2100, depth_m: 220, strength: 10000, state: engaged}
+      - {t: 1761-01-14T14:15, at: [76.99500, 29.34180], facing: 0, frontage_m: 1300, depth_m: 260, strength: 3000, state: engaged, note: "Three squadrons ride round the Marathas in turn, fire, load and come again from another side."}
+      - {t: 1761-01-14T14:50, at: [76.99500, 29.34300], facing: 0, frontage_m: 1300, depth_m: 260, state: moving}
+      - {t: 1761-01-14T16:30, at: [76.98700, 29.33050], facing: 0, frontage_m: 900, depth_m: 180, state: formed}
+      - {t: 1761-01-18T08:00, at: [76.98700, 29.33050], state: gone}
+  - id: prisoners
+    side: people
+    name: "Women, children and men taken as slaves"
+    short: "Prisoners"
+    type: crowd
+    strength: 22000
+    later: "Many were sold. Some women were bought free or escaped, but no source follows them."
+    track:
+      - {t: 1761-01-15T10:00, at: [76.97800, 29.36800], frontage_m: 700, depth_m: 400, state: captured, note: "The soldiers divide the people of the camp among themselves."}
+      - {t: 1761-01-15T14:00, at: [76.98500, 29.31300], frontage_m: 700, depth_m: 400, state: captured}
+      - {t: 1761-01-18T08:00, at: [76.98500, 29.31300], frontage_m: 700, depth_m: 400, state: gone}
+  - id: sheltered
+    side: people
+    name: "People under Shuja’s protection"
+    short: "Sheltered by Shuja"
+    type: crowd
+    strength: 6500
+    later: "Shuja sent them home to the south and gave them money for the way."
+    track:
+      - {t: 1761-01-15T08:00, at: [76.97300, 29.30200], frontage_m: 350, depth_m: 250, note: "Shuja posts his own soldiers around them, to keep the Durranis away."}
+      - {t: 1761-01-18T08:00, at: [76.97300, 29.30200], frontage_m: 350, depth_m: 250, state: gone}
+people:
+  - id: bhau
+    name: "Sadashivrao Bhau"
+    role: "Commander of the Marathas, cousin of their ruler, the Peshwa"
+    side: maratha
+    mounted: true
+    later: "His body lay under a heap of dead and was found two days after the battle, the head a day later. Many at home did not believe it. A man who claimed to be the Bhau found followers for years."
+    track:
+      - {t: 1760-11-01T09:00, at: [76.98600, 29.36950]}
+      - {t: 1761-01-14T05:45, at: [76.98600, 29.36950]}
+      - {t: 1761-01-14T08:30, at: [76.99550, 29.35280]}
+      - {t: 1761-01-14T10:10, at: [76.99550, 29.35280]}
+      - {t: 1761-01-14T10:40, at: [76.99500, 29.34450]}
+      - {t: 1761-01-14T14:20, at: [76.99500, 29.34420]}
+      - {t: 1761-01-14T14:55, at: [76.99550, 29.34700]}
+    events:
+      - {t: 1761-01-14T14:20, kind: action, text: "He looks once more at his dead nephew and turns back to the fight. Three horses fall under him."}
+      - {t: 1761-01-14T14:55, kind: killed, text: "He limps over the field on a short spear, with pearls in his ears and round his neck. Five horsemen want his jewels. He does not answer them, and strikes. They kill him."}
+  - id: vishwasrao
+    name: "Vishwasrao"
+    role: "Heir of the Peshwa, 17"
+    side: maratha
+    mounted: true
+    later: "Durrani soldiers wanted to have his body stuffed and carry it to Kabul as the king of the unbelievers. Shuja, the vizier and others begged the Shah for it, and Brahmans burned it with the proper rites."
+    track:
+      - {t: 1760-11-01T09:00, at: [76.98750, 29.37050]}
+      - {t: 1761-01-14T05:45, at: [76.98750, 29.37050]}
+      - {t: 1761-01-14T08:30, at: [76.99700, 29.35270]}
+      - {t: 1761-01-14T10:10, at: [76.99700, 29.35270]}
+      - {t: 1761-01-14T10:40, at: [76.99650, 29.34420]}
+      - {t: 1761-01-14T14:15, at: [76.99620, 29.34380]}
+    events:
+      - {t: 1761-01-14T14:15, kind: killed, text: "A shot kills him. The Bhau has him laid on his own elephant."}
+  - id: ibrahim
+    name: "Ibrahim Khan Gardi"
+    role: "Commander of the sepoys"
+    side: maratha
+    later: "One of Shuja’s men took him, and Shuja hid him and had his wounds dressed. The Shah’s soldiers demanded him, a Muslim who had fought for Hindus. Kashiraj heard that poison was put into his wounds and that he died within a week. Others write that he was beheaded."
+    track:
+      - {t: 1760-11-01T09:00, at: [77.01700, 29.37350]}
+      - {t: 1761-01-14T05:45, at: [77.01700, 29.37350]}
+      - {t: 1761-01-14T08:30, at: [77.02600, 29.35050]}
+      - {t: 1761-01-14T09:00, at: [77.02600, 29.35050]}
+      - {t: 1761-01-14T09:15, at: [76.99700, 29.35200]}
+      - {t: 1761-01-14T09:35, at: [77.02600, 29.35050]}
+      - {t: 1761-01-14T10:00, at: [77.02600, 29.35050]}
+      - {t: 1761-01-14T10:25, at: [77.02560, 29.34260]}
+      - {t: 1761-01-14T13:50, at: [77.02520, 29.34050]}
+      - {t: 1761-01-14T16:00, at: [77.02520, 29.34050]}
+      - {t: 1761-01-14T18:00, at: [76.97500, 29.30700]}
+      - {t: 1761-01-17T12:00, at: [76.97500, 29.30700]}
+    events:
+      - {t: 1761-01-14T10:00, kind: action, text: "He takes a flag in one hand and a musket in the other and leads his men on foot."}
+      - {t: 1761-01-14T13:50, kind: wounded, text: "Badly wounded, he is taken alive."}
+      - {t: 1761-01-17T12:00, kind: leaves, text: "Shuja has to give him up."}
+  - id: malhar
+    name: "Malhar Rao Holkar"
+    role: "Maratha chief, about 67"
+    side: maratha
+    mounted: true
+    later: "Some at home blamed him for leaving the field. He died in 1766. After her son’s death his daughter-in-law Ahilyabai ruled his lands for almost 30 years."
+    track:
+      - {t: 1760-11-01T09:00, with: holkar}
+  - id: jankoji
+    name: "Jankoji Sindhia"
+    role: "Maratha chief, about 20"
+    side: maratha
+    mounted: true
+    later: "Kashiraj spoke with him in a tent, where he sat with his arm in a sling. He could pay the seven lakhs of rupees that were asked for him, he said, but not here. Najib learned of it. So that the Shah would not hear of the bargain, his captors killed him and buried him in secret."
+    track:
+      - {t: 1760-11-01T09:00, at: [76.95900, 29.37180]}
+      - {t: 1760-11-22T16:30, at: [76.95900, 29.37180]}
+      - {t: 1760-11-22T17:00, at: [76.95900, 29.35250]}
+      - {t: 1760-11-22T18:00, at: [76.96200, 29.33700]}
+      - {t: 1760-11-22T19:00, at: [76.95900, 29.37180]}
+      - {t: 1761-01-14T05:45, at: [76.95900, 29.37180]}
+      - {t: 1761-01-14T08:30, at: [76.95350, 29.35200]}
+      - {t: 1761-01-14T14:40, at: [76.95350, 29.35200]}
+      - {t: 1761-01-14T15:10, at: [76.96900, 29.35500]}
+      - {t: 1761-01-14T18:00, at: [76.96900, 29.35500]}
+      - {t: 1761-01-14T21:00, at: [77.02300, 29.30500]}
+      - {t: 1761-01-17T10:00, at: [77.02300, 29.30500]}
+    events:
+      - {t: 1761-01-14T15:10, kind: captured, text: "A ball and a spear have hit his arm. Barkhurdar Khan’s men hide him, for the ransom."}
+      - {t: 1761-01-17T10:00, kind: leaves}
+  - id: nana
+    name: "Nana Fadnis"
+    role: "Young clerk of the Peshwa’s house, not yet 19"
+    side: maratha
+    mounted: true
+    later: "He walked south for days, begged his meals, and found his wife again in a village. A servant had seen his mother cut down on her horse. Nana Fadnis ran the government of the Marathas for much of the next forty years, and wrote down this flight himself."
+    track:
+      - {t: 1760-11-01T09:00, at: [76.98400, 29.37100]}
+      - {t: 1761-01-14T05:45, at: [76.98400, 29.37100]}
+      - {t: 1761-01-14T08:30, at: [76.99420, 29.35330]}
+      - {t: 1761-01-14T10:10, at: [76.99420, 29.35330]}
+      - {t: 1761-01-14T10:45, at: [76.99400, 29.34500]}
+      - {t: 1761-01-14T14:40, at: [76.99400, 29.34520]}
+      - {t: 1761-01-14T17:45, at: [76.97300, 29.39900]}
+      - {t: 1761-01-14T18:30, at: [76.97000, 29.40000]}
+      - {t: 1761-01-15T06:00, at: [76.66000, 29.38000]}
+      - {t: 1761-01-15T18:00, at: [76.45000, 29.20000]}
+    events:
+      - {t: 1761-01-14T17:45, kind: action, text: "He comes to Panipat as the sun sets. A friend tells him to let his horse go and take off his good clothes."}
+      - {t: 1761-01-15T09:00, kind: action, text: "Horsemen pull him out of the long grass. “He is but a boy, let him go,” says an old man among them."}
+      - {t: 1761-01-15T18:00, kind: leaves, text: "He has tried to eat leaves. A holy beggar brings him some flour."}
+  - id: parvatibai
+    name: "Parvatibai"
+    role: "The Bhau’s wife, 26"
+    side: people
+    later: "Loyal men led her out of the battle, and on the way she met Holkar, who brought her south of the Chambal. She would not live as a widow, because she did not believe that the Bhau was dead. She died in 1763."
+    track:
+      - {t: 1760-11-01T09:00, at: [76.98100, 29.37400]}
+      - {t: 1761-01-14T14:50, at: [76.98100, 29.37400]}
+      - {t: 1761-01-14T17:30, at: [76.89000, 29.40000]}
+    events:
+      - {t: 1761-01-13T22:00, kind: action, text: "The Bhau has given men the order to kill the women of his family if the battle is lost. So has Nana Fadnis."}
+      - {t: 1761-01-14T17:30, kind: leaves, text: "The order is not carried out. She is led away from the field."}
+  - id: balwant
+    name: "Balwantrao Mehendale"
+    role: "The Bhau’s closest adviser"
+    side: maratha
+    mounted: true
+    track:
+      - {t: 1760-11-01T09:00, at: [76.98300, 29.37000]}
+      - {t: 1760-12-07T16:15, at: [76.98300, 29.37000]}
+      - {t: 1760-12-07T16:45, at: [76.98150, 29.36650]}
+    events:
+      - {t: 1760-12-07T16:45, kind: killed, text: "He rides to the front to stop his men from running. A bullet hits him in the chest."}
+  - id: govind
+    name: "Govind Pant Bundele"
+    role: "Maratha revenue officer, over 60"
+    side: maratha
+    track:
+      - {t: 1760-12-14T09:00, at: [77.30000, 28.67500]}
+      - {t: 1760-12-16T18:00, at: [77.43000, 28.77500]}
+      - {t: 1760-12-17T09:00, at: [77.43500, 28.77700]}
+    events:
+      - {t: 1760-12-17T09:00, kind: killed, text: "He is bathing when 5,000 horsemen appear. They have ridden for a night and a day. He falls from his horse, and they behead him before they know who he is."}
+  - id: shah
+    name: "Ahmad Shah Durrani"
+    role: "King of the Afghans"
+    side: durrani
+    mounted: true
+    later: "His soldiers mutinied in Delhi for two years of unpaid wages. He left in March 1761 and won nothing lasting. In the Punjab the Sikhs took over one district after another."
+    track:
+      - {t: 1760-11-01T09:00, at: [76.98700, 29.30600]}
+      - {t: 1761-01-14T03:30, at: [76.98700, 29.30600]}
+      - {t: 1761-01-14T04:15, at: [76.98700, 29.32300]}
+      - {t: 1761-01-14T08:40, at: [76.98700, 29.33200]}
+      - {t: 1761-01-14T15:30, at: [76.98700, 29.33200]}
+      - {t: 1761-01-14T16:30, at: [76.99300, 29.34300]}
+      - {t: 1761-01-14T18:00, at: [76.98700, 29.30600]}
+      - {t: 1761-01-15T14:00, at: [76.98700, 29.30600]}
+      - {t: 1761-01-15T16:00, at: [76.97400, 29.39000]}
+      - {t: 1761-01-15T18:30, at: [76.98700, 29.30600]}
+      - {t: 1761-01-18T08:00, at: [76.98700, 29.30600]}
+    events:
+      - {t: 1761-01-14T04:15, kind: action, text: "He sits on his horse and smokes his pipe. When the Maratha guns fire, he hands it to a servant."}
+      - {t: 1761-01-15T16:00, kind: action, text: "He enters the town and visits the shrine of the holy man Bu Ali Qalandar."}
+      - {t: 1761-01-18T08:00, kind: leaves, text: "He moves on to Delhi with his army."}
+  - id: vizier
+    name: "Shah Wali Khan"
+    role: "The Shah’s vizier"
+    side: durrani
+    track:
+      - {t: 1760-11-01T09:00, at: [76.99100, 29.30750]}
+      - {t: 1760-11-22T15:00, at: [76.99100, 29.30750]}
+      - {t: 1760-11-22T16:20, at: [76.96000, 29.35000]}
+      - {t: 1760-11-22T17:00, at: [76.96000, 29.34900]}
+      - {t: 1760-11-22T18:30, at: [76.99100, 29.30750]}
+      - {t: 1761-01-14T06:30, at: [76.99100, 29.30750]}
+      - {t: 1761-01-14T08:40, at: [76.99400, 29.33700]}
+      - {t: 1761-01-14T14:50, at: [76.99400, 29.33700]}
+      - {t: 1761-01-14T17:00, at: [76.98800, 29.36000]}
+      - {t: 1761-01-15T14:00, at: [76.99100, 29.30750]}
+      - {t: 1761-01-18T08:00, at: [76.99100, 29.30750]}
+    events:
+      - {t: 1761-01-14T11:15, kind: action, text: "He sits on the ground in full armour and throws dust into his mouth. “Our country is far off, my friends,” he calls to those who flee. “Whither do you fly?”"}
+      - {t: 1761-01-18T08:00, kind: leaves}
+  - id: najib
+    name: "Najib ud-Daula"
+    role: "Rohilla chief, the Shah’s chief ally in India"
+    side: durrani
+    later: "He governed Delhi for the Mughal emperor until he fell ill, and died in 1770."
+    track:
+      - {t: 1760-11-01T09:00, with: najib-men}
+  - id: shuja
+    name: "Shuja ud-Daula"
+    role: "Ruler of Awadh, ally of the Shah"
+    side: durrani
+    mounted: true
+    later: "In 1764 he lost the battle of Buxar against the army of the British East India Company."
+    track:
+      - {t: 1760-11-01T09:00, with: shuja-men}
+  - id: kashiraj
+    name: "Kashiraj Pandit"
+    role: "Shuja’s clerk, who later wrote all this down"
+    side: durrani
+    later: "He came from the Deccan himself and served on the other side. His account, written about 1780 from memory, is the fullest by someone who was there. It gets the day of the battle wrong by a week."
+    track:
+      - {t: 1760-11-01T09:00, at: [76.97250, 29.30750]}
+      - {t: 1761-01-14T07:00, at: [76.97250, 29.30750]}
+      - {t: 1761-01-14T08:40, at: [76.97000, 29.33800]}
+      - {t: 1761-01-14T10:55, at: [76.97000, 29.33800]}
+      - {t: 1761-01-14T11:10, at: [76.99350, 29.33650]}
+      - {t: 1761-01-14T11:20, at: [76.99350, 29.33650]}
+      - {t: 1761-01-14T11:35, at: [76.97000, 29.33800]}
+      - {t: 1761-01-14T15:00, at: [76.97000, 29.33800]}
+      - {t: 1761-01-14T17:30, at: [76.97250, 29.30750]}
+      - {t: 1761-01-16T08:00, at: [76.97250, 29.30750]}
+      - {t: 1761-01-16T10:00, at: [76.99500, 29.34650]}
+      - {t: 1761-01-16T17:00, at: [76.99500, 29.34650]}
+      - {t: 1761-01-18T08:00, at: [76.97250, 29.30750]}
+    events:
+      - {t: 1761-01-14T03:00, kind: action, text: "A servant of the Bhau brings him a note. He goes to Shuja with it."}
+      - {t: 1761-01-14T11:10, kind: action, text: "Shuja has sent him to see why the noise in the centre has stopped. The vizier tells him to ride back and ask for help at once."}
+      - {t: 1761-01-16T10:00, kind: action, text: "He looks for the Bhau among the dead."}
+      - {t: 1761-01-18T08:00, kind: leaves}
+  - id: shakir
+    name: "Shakir Khan"
+    role: "Nobleman of Panipat"
+    side: people
+    track:
+      - {t: 1760-11-01T09:00, at: [76.97690, 29.39290]}
+      - {t: 1761-01-17T18:00, at: [76.97690, 29.39290]}
+    events:
+      - {t: 1760-12-01T09:00, kind: action, text: "The better-off families of the town have crowded into its small fort. It has one room below and one above."}
+      - {t: 1761-01-17T18:00, kind: leaves}
+places:
+  - {name: "Shrine of Bu Ali Qalandar", at: [76.97400, 29.39000], text: "The town’s best known shrine. Its place on this map is approximate."}
+  - {name: "Memorial of the battle (today)", at: [77.02130, 29.39620], text: "The Bhau is said to have stood under a black mango tree, and this place took its name from the tree. It lies east of the old town, and not where we draw the fight."}
+  - {name: "Delhi", at: [77.24100, 28.65600], text: "The Marathas took the city in August 1760. The way back to it is now closed."}
+  - {name: "Deeg", at: [77.32500, 27.47200], text: "A palace town of Suraj Mal, the Jat ruler."}
+moments:
+  - t: 1760-11-01T10:00
+    title: "Each blocks the other’s way home"
+    view: {center: [76.985, 29.350], size_km: [17, 15.5]}
+    body:
+      - "The Marathas of the Deccan are the strongest power in India. In 1758 their horsemen reached the Punjab, which Ahmad Shah, king of the Afghans, claims as his own. He has come back over the Indus. Indian Muslim rulers whom the Marathas have raided have joined him. So the Peshwa, who rules the Marathas, has sent his cousin, the Bhau, north with a great army."
+      - "In October 1760 the Bhau stormed the fort of Kunjpura and had its garrison killed or enslaved. While he was up there, the Shah took his army through the Yamuna behind him. Many drowned. Now they face each other at Panipat, the Afghans on the road to Delhi and the Marathas on the road to Kabul."
+    facts:
+      - ["Marathas, says Kashiraj", "about 55,000 horse and foot, 15,000 raiders, 200 guns"]
+      - ["The Shah and his allies", "about 80,000, half of them Indians"]
+    doubt: "Kashiraj’s lists of the two armies do not add up to one sum in all copies, and the figures here are rounded. Jadunath Sarkar counts 45,000 Marathas and 60,000 on the other side on the day of the battle."
+  - t: 1760-11-10T10:00
+    title: "Several mouths for each soldier"
+    view: {center: [76.976, 29.386], size_km: [11, 7]}
+    body:
+      - "The Bhau has a ditch dug, 60 feet wide and 12 deep, around the town and his camp. Few of the people inside it are soldiers. There are grooms, cooks, traders and priests, pilgrims who came along to see the holy places, and the families of the officers. Suraj Mal, the Jat ruler, and old Holkar advised him to leave the families and heavy guns behind. He did not."
+      - "For the townspeople it is an occupation. The Marathas fell the gardens for their gun platforms and burn doors and roof beams, writes Shakir Khan of Panipat. Tombstones of holy men go into the lime kiln."
+    facts:
+      - ["In the camp, it was said", "500,000 people (Kashiraj)"]
+      - ["Jadunath Sarkar", "about 400,000 who did not fight"]
+      - ["Other estimates", "200,000 to 300,000 people"]
+    doubt: "Nobody counted them. The numbers of those who did not fight are guesses then and now."
+  - t: 1760-11-22T17:10
+    title: "A well between the camps"
+    view: {center: [76.968, 29.353], size_km: [9, 7]}
+    body:
+      - "At first the Marathas are sure of winning. Grain is dear in the Afghan camp and cheap in theirs. “I have every confidence of being able to swallow him up soon,” the Bhau writes on 1 November."
+      - "Three weeks later, towards sunset, the Shah’s vizier inspects a well in front of the Maratha camp with a small escort. Sindhia’s men recognise a great lord and ride out. The vizier holds on in the dust until help comes, and the Marathas chase him almost to the Afghan trenches. Then night falls."
+    facts:
+      - ["Dead and wounded, after Nana Fadnis", "about 600 Afghans, half as many Marathas"]
+    doubt: "Another letter gives 950 and 160. The place of the well is roughly known, south-west of the town."
+  - t: 1760-12-07T16:40
+    title: "Drums on the captured guns"
+    view: {center: [76.981, 29.368], size_km: [6.5, 4.8]}
+    body:
+      - "An hour and a half before sunset some 6,000 Rohillas, Afghans settled in India, attack without orders. They follow the retreating Marathas over the ditch and beat their drums on the guns. It is the night of the new moon and very dark. Ibrahim Khan’s sepoys drive them out in the end. More than 3,000 Rohillas are dead."
+      - "The Bhau has lost Balwantrao Mehendale, his only close adviser. Balwantrao’s wife Lakshmibai insists on being burned with his body, writes her nephew Nana Fadnis, a young clerk in the camp."
+  - t: 1760-12-17T09:00
+    title: "No more grain"
+    view: {center: [77.24, 29.09], size_km: [100, 108]}
+    body:
+      - "The Bhau’s plan was to starve out the Shah. Govind Pant, an old tax officer, was to cut off the Afghans’ grain east of the Yamuna and send food to Panipat. On 17 December 5,000 Afghan horsemen surprise him at Jalalabad, 80 kilometres to the south-east. His head is sent to the Bhau."
+      - "From now on the Shah’s camp is fed and the Bhau’s is not. By night Afghan patrols ride in a half circle round it on each side. The villagers on the way west have been plundered by Maratha armies almost every year. They sell nothing."
+    doubt: "Jadunath Sarkar gives the date from a Delhi chronicle. Kashiraj, who wrote from memory, mixes up the order of these weeks."
+  - t: 1761-01-06T03:40
+    title: "Speech betrays them"
+    view: {center: [76.955, 29.342], size_km: [14, 12.5]}
+    body:
+      - "Riders from Delhi bring money for the unpaid army, 500 rupees round each man’s waist. In the mist before dawn they reach a camp and ask in Marathi whose quarters these are. It is the Afghan camp. Of 293 men one escapes."
+      - "In another of these nights some 20,000 camp people creep out to gather wood and grass in the jungle west of the town. Five thousand horsemen surround them. In the dark nobody comes to their aid. In the morning, Kashiraj writes, the dead lay piled up like a mountain. Then even the Bhau was afraid."
+    facts:
+      - ["Killed while gathering wood, says Kashiraj", "20,000"]
+    doubt: "Kashiraj gives no date for the wood gatherers. We put them two nights later. His number is likely too high."
+  - t: 1761-01-11T11:00
+    title: "“Oaths are not chains”"
+    view: {center: [76.984, 29.310], size_km: [9, 6]}
+    body:
+      - "The Bhau asks for peace at any price. He sends Shuja, the ruler of Awadh, a sheet of paper with the print of his hand in saffron. Shuja and the vizier would accept, and take a great ransom. Najib is against it. The Marathas will come back as soon as the Shah is gone, he says. Oaths are not chains, they are only words."
+      - "A judge of the holy law, Qazi Idris, tells the Shah to think of his faith and not of money. The Shah sends the envoys away."
+    doubt: "Offers went back and forth for weeks. The date of the last refusal is our guess. What was said is known from Kashiraj, who was Shuja’s go-between, and from the Persian writer Nur-ud-din. The hand in saffron is in Sarkar. James Browne’s translation has a handful of saffron and a turban with jewels."
+  - t: 1761-01-13T21:00
+    title: "Betel leaves"
+    view: {center: [76.982, 29.373], size_km: [5, 3.6]}
+    body:
+      - "There is no food left, no firewood and no grass. The stench of the dead cattle is unbearable. Soldiers have looted the town and found almost nothing. Now they crowd round the Bhau’s tent. For two days they have not eaten, they say. They would rather die fighting."
+      - "About midnight it is decided to march out before dawn. Each chief takes a betel leaf from the Bhau’s hand as a pledge. The Bhau and Nana Fadnis tell trusted men to kill the women of their families if the battle is lost, so that they do not fall into the enemy’s hands. Nobody writes what the women said."
+  - t: 1761-01-14T03:00
+    title: "“The cup is now full”"
+    view: {center: [76.982, 29.345], size_km: [12, 11]}
+    body:
+      - "At three in the morning a servant brings Kashiraj a last note from the Bhau. “The cup is now full to the brim, and cannot hold another drop. If anything can be done, do it or else answer me plainly at once: hereafter there will be no time for writing nor speaking.”"
+      - "Shuja goes to wake the Shah. He rides out in the cold night, has his pipe lit and listens. Patrols have heard the chains of the guns. When the Maratha guns fire, he gives the pipe away. “Your servant’s news is very true, I see,” he says to Shuja."
+    doubt: "The words are those of James Browne’s English translation of 1791. Sarkar, who read the Persian, has a flood that has risen above the Bhau’s head."
+  - t: 1761-01-14T09:20
+    title: "“This day I will convince you”"
+    view: {center: [76.990, 29.345], size_km: [12.5, 8.5]}
+    body:
+      - "After three hours of marching the lines stand. For about an hour both wait until the dust has settled. The Afghan line is eleven kilometres long and reaches round the Marathas at both ends."
+      - "Ibrahim Khan Gardi, a Muslim, leads the Bhau’s best foot soldiers. The Shah has asked him to change sides for the faith, and he has refused. This morning he rides up to the Bhau. You have long been displeased with me for insisting on my men’s monthly pay, he says. This day I will convince you that we have not been paid so long without meriting it."
+    facts:
+      - ["Marathas, says Sarkar", "about 45,000"]
+      - ["The Shah’s army", "about 60,000"]
+    doubt: "The hours between sunrise and noon are our guess. The order of both lines is Sarkar’s reading of the sources. An older translation has the armies facing east and west."
+  - t: 1761-01-14T10:20
+    title: "“Whither do you fly?”"
+    view: {center: [77.008, 29.3425], size_km: [8, 5]}
+    body:
+      - "In the east the sepoys drive into the Rohillas with musket and bayonet. In three hours eight or nine thousand Rohillas are killed or wounded. In the centre the Bhau charges with 13,500 horsemen, to the cry of “Hara, Hara, Mahadev!” Three thousand Durranis fall. Many ride off to the rear."
+      - "The vizier sits down in the dust in his armour. “Our country is far off, my friends,” he calls to them. In the west nobody moves. Holkar does not believe in this battle. Across from him Najib’s men come nearer from one low wall of sand to the next."
+  - t: 1761-01-14T13:15
+    title: "The runaways come back"
+    view: {center: [76.996, 29.3375], size_km: [6.5, 4.6]}
+    body:
+      - "About noon the Shah sends 500 riders to his camp to drive out with blows whoever hides there. Another 1,500 stand behind the line and turn back anyone who flees. So he finds some 13,000 men. Three thousand go to the Rohillas and 10,000 to the vizier."
+      - "At half past one they charge. The Marathas have fought for hours after weeks of hunger. Their heavy guns are far behind them. The Afghans have light guns on kneeling camels. On the eastern side six of Ibrahim Khan’s battalions are ruined."
+    facts:
+      - ["Ibrahim Khan’s sepoys lost", "about 80 in 100, says Sarkar"]
+  - t: 1761-01-14T14:12
+    title: "“Like camphor”"
+    view: {center: [76.982, 29.346], size_km: [8.5, 5.5]}
+    body:
+      - "At a quarter past two a shot kills Vishwasrao, the Peshwa’s heir. He is 17. The Bhau has him laid on an elephant, looks at him and goes back to the fight. The Shah’s guards ride round the last Marathas and fire from every side."
+      - "Holkar leaves the field, and then Sindhia’s men do. Before three o’clock the army is gone. It vanished “like camphor”, says a Persian account. The Bhau goes over the field on foot with a wound in his thigh, leaning on a spear. Five horsemen want his jewels."
+    doubt: "How the Bhau died was told by an Afghan who said that he had been there. Nana Fadnis, who was close by, writes that nobody knew what became of him."
+  - t: 1761-01-14T15:50
+    title: "Flight before the moon sets"
+    view: {center: [76.948, 29.380], size_km: [15, 10.5]}
+    body:
+      - "The people of the camp run west, with bundles, on foot, some on camels. Afghan horsemen hunt them for 30 kilometres until the moon sets at a quarter past nine. They give no quarter, writes Kashiraj. The ditch is full of dead."
+      - "Nana Fadnis reaches the town at sunset. He lets his horse go, takes off his clothes and walks. Six times in the first three miles horsemen stop his group and kill or wound some of it. He has lost his mother and his wife in the crowd. The order to kill the women has not been carried out everywhere. Parvatibai, the Bhau’s wife, gets away."
+  - t: 1761-01-15T10:00
+    title: "The day after"
+    view: {center: [76.980, 29.342], size_km: [12, 11.5]}
+    body:
+      - "The battle is over, and the killing goes on. Soldiers take some 40,000 people in the camp and the town. They kill thousands of the men among them outside their tents. Their mothers and wives at home had asked for it, they say in jest, to have a share in the merit. A Maratha chronicle knows of revenge too. Two Afghan chiefs were killed after Kunjpura, and now their sons kill 9,000."
+      - "Women and children are divided up and sold. Brahman women cost one tuman each, a good horse two, notes the Persian writer Nur-ud-din. Shuja puts guards round 6,000 or 7,000 people who have fled to him."
+    facts:
+      - ["Dead on the field", "32 heaps, about 28,000"]
+      - ["Enslaved", "about 22,000"]
+      - ["Dead in all", "60,000 to 100,000 in later estimates"]
+    doubt: "Nobody kept count. The 32 heaps are Kashiraj’s, and the figures come from him, from letters and from later books, which do not agree. The chronicle with the 9,000 is known to be unreliable."
+  - t: 1761-01-16T11:00
+    title: "Looking for the Bhau"
+    view: {center: [76.985, 29.330], size_km: [8, 6.5]}
+    body:
+      - "For two days soldiers will not give up the body of Vishwasrao. They want to have it stuffed and show it in Kabul. Shuja, the vizier and even Najib ask the Shah for it. Enmity should end with the enemy’s life, they say. Kashiraj, who comes from the Deccan himself, looks for the Bhau in the heaps of dead and finds a body without a head. Both are burned as their religion asks."
+      - "Ibrahim Khan is alive. Shuja has hidden him. The soldiers rage about the Muslim who fought for unbelievers, and Shuja has to hand him over."
+    doubt: "Kashiraj says that he heard of poison in Ibrahim Khan’s wounds. Another writer lets him be beheaded, a third speaks of a cage. That the body was the Bhau’s was doubted for years."
+  - t: 1761-01-24T12:00
+    title: "Those who come through"
+    view: {center: [77.1, 28.45], size_km: [230, 270]}
+    body:
+      - "The way south leads through villages that Maratha armies have robbed for years. Now the peasants rob the fugitives, and kill those who resist. Women take part. Those who reach the land of Suraj Mal are saved. He and his queen feed them, have their wounds dressed and send them on. About 50,000 come through."
+      - "On 24 January a banker’s letter brings the news to the Peshwa. He dies five months later. Ahmad Shah goes home in March, because his men have not been paid for two years. Ten years later the Marathas are back in Delhi. Hardly a family in Maharashtra has lost nobody."
+    doubt: "The 50,000 are Sarkar’s figure. The last sentence is his judgment too."
+notes:
+  - "The main witness is Kashiraj Pandit, a clerk from the Deccan in Shuja’s service. He wrote about 1780, from memory. We read James Browne’s English version in Rawlinson’s edition of 1926. Nana Fadnis tells of his flight in a short autobiography, which we read in Briggs’s translation in the same book."
+  - "The letters of the Bhau and others, Nur-ud-din and Shakir Khan are given after Jadunath Sarkar, who used them in his Fall of the Mughal Empire. He judges both armies sharply, and his asides about Hindus and Muslims are those of his time. We leave them out."
+  - "The order of the troops and the numbers follow Sarkar. Every place on the field, the lengths of the lines and most hours are estimates, and so are the tracks of single people. The times of 13:30, 14:15, 14:45 and 21:15 are Sarkar’s."
+  - "What the enslaved women went through, none of them has left in writing. We have only what men wrote about them."
+sources:
+  - {title: "Casi Raja Pundit, An Account of the Last Battle of Panipat, translated by James Browne, edited by H. G. Rawlinson, 1926, with Nana Fadnis’s autobiography", url: "https://archive.org/details/dli.csl.6002"}
+  - {title: "Jadunath Sarkar, Fall of the Mughal Empire, volume 2", url: "https://archive.org/details/in.ernet.dli.2015.81108"}
+  - {title: "Third Battle of Panipat (Wikipedia)", url: "https://en.wikipedia.org/wiki/Third_Battle_of_Panipat"}
+  - {title: "Parvatibai (Wikipedia)", url: "https://en.wikipedia.org/wiki/Parvatibai"}
+  - {title: "Ibrahim Khan Gardi (Wikipedia)", url: "https://en.wikipedia.org/wiki/Ibrahim_Khan_Gardi"}
