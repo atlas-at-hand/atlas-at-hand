@@ -1747,7 +1747,7 @@ Thessaloniki by its gulf, from the mound of Toumba in 1300 BCE to today in 31 st
 - **Graves and rubble:** the Jewish cemetery is rows of low stones that fill outward from 1493 and are gone after 1942. After the fires of 1890 and 1917 a third of the houses stand as shells and the others lie as heaps, until new ones follow.
 - **Known flaws:** beyond the city's square the map draws today's delta as land in antiquity, so its shore breaks off at the western edge. That needs a file for the Thermaic Gulf in `content/shores/`. The sea stands at today's height in every age. Eight small mosques stand for more than forty.
 - **Speed** on the build machine, in a large sharp window, while the map turns over the city: 60 frames a second in 310, 1900 and today (4 ms and up to 4.7 million triangles). It has not been measured on a real phone.
-- **Size:** 14 MB on disk for all dates. Deriving takes 220 to 290 seconds while other cities are built beside it.
+- **Size:** 14 MB on disk for all dates. Deriving takes 220 to 340 seconds while other cities are built beside it.
 
 ## Not decided here
 
