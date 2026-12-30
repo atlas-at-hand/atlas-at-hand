@@ -124,10 +124,14 @@ class Woods:
     map draws its trees in full close by, a quarter of them further away and one of them beyond (web/src/gl/cityLayer.ts),
     so a wood of hundreds of trees a hectare costs a sixteenth of the bytes. A city opts in by giving a Woods to the
     planting of its `forests` (st_petersburg/trees.py) and `woods.stands()` to buildings.write.
+
+    The stands lie in a grid, which shows as rows like an orchard's once the trees stand wide apart. With `loose` each
+    stand lies anywhere up to half its side from its place and has a side of its own, and one tree in seven is missing.
     """
 
-    def __init__(self, spacing: float = 40.0):
+    def __init__(self, spacing: float = 40.0, loose: bool = False):
         self.side = STAND * float(np.sqrt(spacing))
+        self.loose = loose
         self.rows: list[tuple] = []
 
     def close(self, planting: Planting, shape, kinds: dict[str, float], start: int, last: int, height: tuple[float, float] = (15, 25)) -> None:
@@ -142,17 +146,23 @@ class Woods:
         middles = middles[shapely.intersects_xy(shape.buffer(side * 0.75), middles[:, 0], middles[:, 1])]
         if not len(middles):
             return
-        trees = middles[:, None, :] + ORDER[None, :, :] * (side / STAND)
+        sides = np.full(len(middles), side)
+        if self.loose:
+            middles = middles + rng.uniform(-side / 2, side / 2, middles.shape)
+            sides = side * rng.uniform(0.7, 1.3, len(middles))
+        trees = middles[:, None, :] + ORDER[None, :, :] * (sides[:, None, None] / STAND)
         flat = trees.reshape(-1, 2)
         inside = shapely.contains_xy(shape, flat[:, 0], flat[:, 1]) & ~shapely.contains_xy(planting.water, flat[:, 0], flat[:, 1])
         inside &= np.abs(flat).max(axis=1) < place.HALF * 0.97
         inside = inside.reshape(len(middles), -1)
+        if self.loose:
+            inside &= rng.random(inside.shape) > 1 / 7
         names = list(kinds)
         shares = np.array(list(kinds.values()), float)
         shares /= shares.sum()
         edge = shapely.distance(shape.boundary, shapely.points(middles)) < side * 1.2
         birch = next((n for n in names if n.partition(" ")[0] == "birch"), None)
-        for (x, y), kept, near_edge in zip(middles, inside, edge, strict=True):
+        for (x, y), own, kept, near_edge in zip(middles, sides, inside, edge, strict=True):
             if not kept.any():
                 continue
             first, second = rng.choice(names, 2, p=shares)
@@ -168,11 +178,11 @@ class Woods:
                 a, b = free
                 mask = 0
                 for i in np.flatnonzero(kept):
-                    if planting.built.taken(*trees_at(x, y, i, side), a, b):
+                    if planting.built.taken(*trees_at(x, y, i, own), a, b):
                         continue
                     mask |= 1 << int(i)
                 if mask:
-                    self.rows.append((round(float(x), 1), round(float(y), 1), round(size, 1), TREES[kind_a] + 8 * TREES[kind_b] + 64 * eighths, mask, round(side, 1), a, b))
+                    self.rows.append((round(float(x), 1), round(float(y), 1), round(size, 1), TREES[kind_a] + 8 * TREES[kind_b] + 64 * eighths, mask, round(float(own), 1), a, b))
 
     def stands(self) -> np.ndarray:
         """Rows of x, y, height, kinds, which trees stand, side, from, to (buildings.write)."""

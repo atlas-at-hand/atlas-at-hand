@@ -71,7 +71,7 @@ export interface Unit {
   /** False for a unit that gets no name on the map. */
   named?: false;
   type: string;
-  looks: 'land' | 'crowd' | 'ship' | 'air' | 'fire' | 'floats' | 'wave' | 'flood';
+  looks: 'land' | 'crowd' | 'ship' | 'air' | 'rail' | 'fire' | 'floats' | 'wave' | 'flood';
   size: [width: number, depth: number];
   echelon?: string;
   strength?: number;

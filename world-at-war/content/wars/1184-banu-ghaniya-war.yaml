@@ -45,6 +45,10 @@ sources:
     url: https://en.wikipedia.org/wiki/Abu_Yusuf_Yaqub_al-Mansur
   - title: Muhammad al-Nasir (Wikipedia)
     url: https://en.wikipedia.org/wiki/Muhammad_al-Nasir
+  - title: "Al-Marrakushi, Histoire des Almohades, tr. E. Fagnan, 1893, in French (Internet Archive)"
+    url: https://archive.org/details/histoiredesalmo00margoog
+  - title: "Roudh el-Kartas, tr. A. Beaumier, 1860, in French (Internet Archive)"
+    url: https://archive.org/details/roudhelkartashis00ibnauoft
   - title: Abu Muhammad Abd al-Wahid ibn Abi Hafs (Wikipedia)
     url: https://en.wikipedia.org/wiki/Abu_Muhammad_Abd_al-Wahid_ibn_Abi_Hafs
   - title: Abu Zakariya Yahya (Wikipedia)
@@ -140,20 +144,18 @@ steps:
         side: bg
         label: Held by Ali ibn Ghaniya and Qaraqush, 1186–1187 (approximate)
         polygon: [[7.9, 34.75], [9.3, 34.9], [10.3, 34.3], [10.4, 33.6], [11.4, 33.2], [13.6, 32.95], [14.2, 32.6], [13.4, 32.25], [11.2, 32.5], [9.3, 33.1], [8.0, 33.5], [7.6, 34.0]]
-  - title: Yahya ibn Ghaniya and the fall of Tunis
-    date: 1188–1207
+  - title: Yahya ibn Ghaniya, Mallorca and Tunis
+    date: 1188–1203
     when: "1188"
-    borders: "1205-10-01"
+    borders: "1203-12-31"
     countries: [tn, ly, es]
     body:
-      - Yahya ibn Ghaniya kept up the war with the Arab tribes of the steppe and, for a time, with Qaraqush, although the two allies also fell out and fought each other. Saladin made peace with the Almohads in 1190, and Qaraqush now fought for himself alone. Al-Mansur, taken up with Castile and Portugal, where he won his great victory at Alarcos in 1195, did not come east again, and Yahya slowly won back the south and then the coast. He took Mahdia and, in 1203, Tunis, and for a time he ruled almost all of Ifriqiya in the name of the Abbasid caliph.
-      - The Almohads struck first at his family’s base. In 1203 a fleet from Denia took Majorca, where Abdallah ibn Ghaniya was killed, and the islands were ruled by Almohad governors until the Aragonese conquest of 1229. Then the caliph Muhammad al-Nasir led a large army east and recovered Tunis. In October 1205 Abu Muhammad Abd al-Wahid ibn Abi Hafs, a son of one of Ibn Tumart’s first companions, crushed Yahya’s army with about 4,000 horsemen at Jabal Tajra, south-east of Gabès, and in January 1206 Mahdia surrendered; its governor, Yahya’s cousin Ali ibn Ghazi, went over to the Almohads.
-      - Before he returned to Morocco in 1207, al-Nasir made Abd al-Wahid governor of Ifriqiya with unusually wide powers, so that someone strong would stay in the east to face the Banu Ghaniya. Abd al-Wahid ruled from Tunis until his death in 1221, and his sons and grandsons, the Hafsids, later made the province their own kingdom.
+      - Yahya ibn Ghaniya kept up the war with the Arab tribes of the steppe and, for a time, with Qaraqush, although the two allies also fell out and fought each other. Saladin made peace with the Almohads in 1190, and Qaraqush now fought for himself alone. Al-Mansur, taken up with Castile and Portugal, where he won his great victory at Alarcos in 1195, did not come east again, and Yahya slowly won back the south and then the coast.
+      - "Al-Mansur died in January 1199, and his son Muhammad al-Nasir became caliph at seventeen. He sent an army against Yahya at once. It was the biggest and best equipped that the Almohads had ever put together, as far as al-Marrakushi knew, and Yahya beat it near Constantine. By 1203 he had Mahdia and Tunis and almost all of Ifriqiya. The Almohad governor of Tunis was his prisoner."
+      - "That year an Almohad fleet took his family’s islands. Abdallah, the brother who ruled Mallorca, was drunk when he rode out to fight, people told al-Marrakushi. His horse fell and a Kurdish soldier killed him. The city was plundered. The family was brought to Marrakesh on camels, as captives were shown to the crowd, but the women were led in at night. The caliph freed them later and gave a dowry to those who wanted to marry. The men went into his army."
     facts:
+      - [Mallorca taken by the Almohads, "1203; al-Marrakushi and the Rawd al-Qirtas give different months"]
       - [Tunis taken by Yahya ibn Ghaniya, "1203"]
-      - [Majorca taken by the Almohads, "1203"]
-      - [Battle of Jabal Tajra, "October 1205, Almohad victory"]
-      - [Mahdia surrenders, "January 1206"]
     markers:
       - kind: taken
         side: alm
@@ -161,46 +163,94 @@ steps:
         date: "1203"
         text: Taken by an Almohad fleet from Denia. The Banu Ghaniya in Africa lost their island base and its ships.
         lonlat: [2.650, 39.570]
+      - kind: battle
+        side: bg
+        name: Constantine
+        date: about 1199
+        text: Yahya beat the young caliph’s first army not far from the city. What was left of it got back to Bougie.
+        lonlat: [6.614, 36.365]
+        lp: l
+      - kind: taken
+        side: bg
+        name: Mahdia
+        date: before 1203
+        text: Yahya gave the strongest port of Ifriqiya to his cousin Ali ibn Ghazi to hold.
+        lonlat: [11.062, 35.505]
       - kind: taken
         side: bg
         name: Tunis
         date: "1203"
-        text: Taken by Yahya ibn Ghaniya, and recovered by al-Nasir’s army two years later. Abd al-Wahid ibn Abi Hafs governed Ifriqiya from here from 1207.
+        text: Taken by Yahya ibn Ghaniya, with the Almohad governor in it.
         lonlat: [10.171, 36.800]
-        lp: l
-      - kind: taken
-        side: alm
-        name: Mahdia
-        date: January 1206
-        text: Surrendered to al-Nasir and Abd al-Wahid. Its governor, Yahya’s cousin Ali ibn Ghazi, changed sides.
-        lonlat: [11.062, 35.505]
-      - kind: event
-        side: alm
-        name: Gabès
-        date: October 1205
-        text: Abd al-Wahid’s cavalry crushed Yahya ibn Ghaniya’s army at Jabal Tajra, south-east of the town.
-        lonlat: [10.098, 33.882]
-        lp: l
+        lp: t
     arrows:
-      - side: alm
+      - side: bg
+        label: Yahya ibn Ghaniya
         phase: 1
-        via: [[0.11, 38.84], [1.20, 39.20], [2.58, 39.52]]
+        via: [[8.13, 33.92], [8.3, 34.9], [7.6, 35.8], [6.75, 36.28]]
       - side: alm
-        label: Al-Nasir
+        label: The fleet of 1203
         phase: 2
-        via: [[5.10, 36.70], [7.00, 36.55], [8.80, 36.70], [10.10, 36.78]]
-      - side: alm
-        label: Abd al-Wahid
-        phase: 3
-        via: [[10.15, 36.74], [10.10, 35.70], [10.20, 34.60], [10.08, 33.95]]
-      - side: alm
-        phase: 4
-        via: [[10.20, 36.70], [10.60, 35.90], [11.02, 35.55]]
+        via: [[0.11, 38.84], [1.20, 39.20], [2.58, 39.52]]
+      - side: bg
+        phase: 2
+        via: [[8.13, 33.92], [9.6, 34.4], [10.0, 35.6], [10.13, 36.72]]
     areas:
       - style: occupied
         side: bg
         label: Held by Yahya ibn Ghaniya, 1203–1205 (approximate)
         polygon: [[8.6, 37.0], [10.3, 37.2], [11.1, 36.9], [11.2, 35.5], [10.5, 34.6], [11.3, 33.2], [13.6, 32.95], [13.4, 32.3], [10.5, 32.4], [8.2, 33.3], [7.8, 34.3], [8.3, 36.0]]
+  - title: Al-Nasir comes east
+    date: 1205–1207
+    when: "1205"
+    borders: "1206-02"
+    countries: [tn, dz]
+    commanders: [muhammad-al-nasir]
+    body:
+      - "The caliph himself marched from Marrakesh in 1205 and heard in Fez, where he stayed three months, that Tunis was lost. As he came on, Yahya gave up the north, and one town after another opened its gates. In October Abu Muhammad Abd al-Wahid ibn Abi Hafs, whose father had been one of the first Almohads, crushed Yahya’s army with about 4,000 horsemen at Jabal Tajra, south-east of Gabès."
+      - "Only Mahdia held out, on its neck of land in the sea. Ali ibn Ghazi defended it for four months, and the besiegers called him the infidel pilgrim, al-hajj al-kafir. The Rawd al-Qirtas tells of a machine that threw stones of 125 pounds and broke the iron gate. In January 1206 he gave up. Al-Nasir gave him rich presents and ordered his men to call him al-kafi, the capable one. A brother of Yahya came over as well and got land."
+      - "The campaign cost 120 loads of gold, al-Marrakushi heard. Before he went home the caliph made Abd al-Wahid governor of Ifriqiya with unusually wide powers, so that someone strong would stay behind to face Yahya. Abd al-Wahid ruled from Tunis until his death in 1221, and his sons and grandsons, the Hafsids, made the province their own kingdom."
+    facts:
+      - [Battle of Jabal Tajra, "October 1205, Almohad victory"]
+      - [Mahdia surrenders, "January 1206, after about four months"]
+      - [Cost, "120 loads of gold, by hearsay"]
+    markers:
+      - kind: taken
+        side: alm
+        name: Tunis
+        date: "1205"
+        text: Recovered by al-Nasir’s army. Abd al-Wahid ibn Abi Hafs governed Ifriqiya from here from 1207.
+        lonlat: [10.171, 36.800]
+        lp: t
+      - kind: siege
+        side: alm
+        name: Mahdia
+        date: 1205 – January 1206
+        text: Surrendered to al-Nasir and Abd al-Wahid. Its governor, Yahya’s cousin Ali ibn Ghazi, changed sides.
+        lonlat: [11.062, 35.505]
+      - kind: battle
+        side: alm
+        name: Jabal Tajra
+        date: October 1205
+        text: Abd al-Wahid’s cavalry crushed Yahya ibn Ghaniya’s army in these hills south-east of Gabès. The position is an estimate.
+        lonlat: [10.3, 33.72]
+        lp: r
+    arrows:
+      - side: alm
+        label: Al-Nasir
+        phase: 1
+        via: [[5.10, 36.70], [7.00, 36.55], [8.80, 36.70], [10.10, 36.78]]
+      - side: alm
+        label: Abd al-Wahid
+        phase: 2
+        via: [[10.15, 36.74], [10.10, 35.70], [10.20, 34.60], [10.25, 33.8]]
+      - side: alm
+        phase: 2
+        via: [[10.20, 36.70], [10.60, 35.90], [11.02, 35.55]]
+      - side: bg
+        label: Yahya’s flight
+        phase: 3
+        via: [[10.28, 33.68], [9.6, 33.2], [8.6, 33.0], [7.6, 33.1]]
   - title: Raids from the desert and the Hafsids
     date: 1207–1237
     when: "1207"
