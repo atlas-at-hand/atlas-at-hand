@@ -1127,6 +1127,22 @@ describe('shapes', () => {
     expect(highest(arena, 'ruin')).toBeLessThan(6);
   });
 
+  it('builds the towers, palaces, churches and ships of Dubrovnik to their heights, and leaves low walls in 1667', () => {
+    const minceta: Shape = { kind: 'ragusan', form: 'rondel', width: 25, depth: 25, height: 27, turret: true };
+    expect(highest(minceta)).toBeCloseTo(28.3, 0);
+    expect(highest({ kind: 'ragusan', form: 'lovrijenac', width: 52, depth: 40, height: 21 })).toBeCloseTo(22.7, 0);
+    for (const form of ['sponza', 'rector'] as const) {
+      expect(highest({ kind: 'ragusan', form, width: 30, depth: 36, height: 13 })).toBeLessThan(17);
+      expect(highest({ kind: 'ragusan', form, width: 30, depth: 36, height: 13 }, 'ruin')).toBeLessThan(10);
+    }
+    expect(highest({ kind: 'ragusan', form: 'church', width: 24, depth: 40, height: 19, transept: 31, dome: 40 })).toBeCloseTo(40, 0);
+    expect(highest({ kind: 'ragusan', form: 'church', width: 14, depth: 24, height: 13, towers: 21 })).toBeLessThan(22);
+    expect(highest({ kind: 'ragusan', form: 'house', width: 14, depth: 12, height: 9 })).toBeCloseTo(9, 0);
+    expect(highest({ kind: 'ragusan', form: 'chapel', width: 7, depth: 12, height: 8, bells: 3 })).toBeLessThan(12);
+    expect(highest({ kind: 'ragusan', form: 'liner', width: 34, depth: 270, height: 50 })).toBeCloseTo(50, 0);
+    expect(highest({ kind: 'ragusan', form: 'boats', width: 46, depth: 44, height: 2 })).toBeLessThan(2.1);
+  });
+
   it('raises the stelae, mansions, churches and tombs of Aksum, and lays the fallen stelae down', () => {
     const stela: Shape = { kind: 'aksumite', form: 'stela', width: 2.65, depth: 1.2, height: 21, storeys: 10 };
     expect(highest(stela)).toBeCloseTo(21, 0);

@@ -110,6 +110,7 @@ KINDS = {"temple", "tholos", "pantheon", "amphitheatre", "stadium", "theatre", "
          "dom", "romanik", "torburg", "ratsturm", "schraegseil", "kranhaus",
          "treasury", "peripteros", "votive", "exvoto", "stadion", "castalia", "grotto",
          "tyrian",
+         "ragusan",
          "duomo", "castello", "galleria", "velasca", "sansiro", "bosco", "lorenzo", "lombarda", "broletto", "pirellone", "caselli", "colonne",
          "lanterna", "sanlorenzo", "ligure", "soprana", "bigo", "bolla", "matitone", "morandi", "scafo", "flyover", "gantries", "ferraris",
          "supe",

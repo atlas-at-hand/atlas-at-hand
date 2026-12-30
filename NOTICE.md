@@ -1623,3 +1623,11 @@ municipality, and heights where OpenStreetMap has no floors, come from
 GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission, Joint Research Centre,
 CC BY 4.0), changed. The texts, landmarks and outlines in `content/barcelona/` are
 the atlas's own.
+
+The houses, streets, water and trees of Dubrovnik (`dubrovnik/` in a release) are
+derived from OpenStreetMap under the Open Database License, and so are these. The
+heights of the ground come from the same Copernicus WorldDEM-30 as at
+Constantinople, with the same terms, changed, and the years and heights of houses
+built after 1975 from GHS-BUILT-S and GHS-BUILT-H R2023A (European Commission,
+Joint Research Centre, CC BY 4.0), changed. The texts, landmarks and outlines in
+`content/dubrovnik/` are the atlas's own, under CC BY-SA 4.0.

@@ -916,3 +916,9 @@ Not a download: the source is the folder `world-at-war/`, and `atlas derive worl
 ### ign-mdt05-barcelona
 
 - Read like Madrid's, as 16 squares of 7 km from the corner 918350, 4580400. Barcelona lies in UTM zone 31, but the service gives all of mainland Spain in zone 30, so the squares lie turned by about three degrees and just hold the city's square.
+
+### openstreetmap-croatia-2026
+
+- The whole country from Geofabrik, as it was on 1 January 2026. The square around Dubrovnik has about 9,000 buildings, the villages too, so no other source is needed there. Hardly any has a year or a height.
+- Inside the walls of Dubrovnik one outline is often a whole block of houses, so `derivations/dubrovnik/modern.py` cuts those into lots.
+- The bastions and towers of the walls are buildings of their own, and some closed ways come twice, as an outline and as part of a relation. `left_out` in `content/dubrovnik/geography.yaml` names those that the atlas's own walls draw.
