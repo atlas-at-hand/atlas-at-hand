@@ -58,6 +58,7 @@ import { bab, cairene, cased, hindu, lotus, mastabas, minaretOf, pylon, sphinx }
 import { kancha, rock, torreon } from './cusco';
 import { wasi } from './machu';
 import { darwaza, masjid, mausoleum, minar, pavilion, petals } from './delhi';
+import { triada } from './calakmul';
 import { castalia, exvoto, grotto, peripteros, stadion, treasury, votive } from './delphi';
 import { basin, crossed, domesOver, forum, fort, hanging, minaret, mosque, pylons, sophia, spire } from './domes';
 import { cathedral, lattice } from './gothic';
@@ -473,6 +474,7 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'twins': return twins(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'estelas': return estelas(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'platform': return platform(out, shape, look);
+    case 'triada': return triada(out, shape, look);
     case 'domus': return domus(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'earthwork': return earthwork(out, shape, look);
     case 'henge': return henge(out, shape);
