@@ -2,7 +2,7 @@ id: mito-rebellion
 name: Mito rebellion
 start: "1864-05-02"
 end: "1865-01-14"
-tier: C
+tier: B
 summary: "A civil war in the Mito domain north-east of Edo, and the long march of its radical faction, the Tengutō (Tengu party), towards Kyoto. Mito, a senior branch of the Tokugawa house, was the home of the Mito school that taught reverence for the emperor, and its samurai were split between radicals who demanded that the shogunate carry out the court’s order to expel the foreigners and conservatives, the Shoseitō, who backed the shogunate. On 2 May 1864 (the 27th day of the third month of Genji 1) Fujita Koshirō, son of the scholar Fujita Tōko, raised a band of 62 men on Mount Tsukuba; it grew to some 1,400 samurai, villagers and rōnin. While some units levied money from towns of the northern Kantō and burned part of Tochigi, the Shoseitō under Ichikawa Sanzaemon took power in Mito. The shogunate sent an army against the rebels, and when the daimyo of the branch domain of Shishido, Matsudaira Yorinori, came to mediate with a large following, he was drawn into the fighting around Nakaminato, forced to surrender and made to commit seppuku. About 1,000 of the rebels gathered at Daigo under Takeda Kōunsai and at the beginning of the eleventh month (late November) set out for Kyoto along the Nakasendō, hoping to put their case to Tokugawa Yoshinobu, a son of the late Mito lord. They beat the Takasaki domain’s troops at Shimonita and the Takashima and Matsumoto troops at Wada Pass, then turned aside through Mino and Echizen in the snow. Yoshinobu himself led troops against them, and on 14 January 1865, cornered at Shinbo near Tsuruga, the 828 who remained surrendered to the Kaga domain. The shogunate took them over, and in March 1865 352 of them were beheaded at Tsuruga, Takeda among them. In Mito the Shoseitō put to death the rebels’ families, women and small children included; when the radicals returned to power in 1868 they took the same revenge on the families of the Shoseitō, and the feud went on into the Boshin War."
 countries: [jp]
 sides:
@@ -28,3 +28,144 @@ sources:
     url: https://ja.wikipedia.org/wiki/%E5%A4%A9%E7%8B%97%E5%85%9A%E3%81%AE%E4%B9%B1
   - title: Takeda Kōunsai (Wikipedia)
     url: https://en.wikipedia.org/wiki/Takeda_K%C5%8Dunsai
+  - title: 下仁田戦争 (The Shimonita War, town of Shimonita, in Japanese)
+    url: https://www.town.shimonita.lg.jp/kyouiku/m02/m06/02.html
+  - title: 水戸天狗党 (The Mito Tengutō in Fukui, Fukui prefecture’s travel site, in Japanese)
+    url: https://www.fuku-e.com/feature/mitotengutou
+steps:
+  - title: From Mount Tsukuba to Nakaminato
+    date: May – November 1864
+    when: "1864-05"
+    borders: "1864-09"
+    countries: [jp]
+    body:
+      - The radicals of Mito wanted the port of Yokohama closed to foreigners, as the emperor had ordered. In May 1864 Fujita Koshirō, 23 years old, gathered 62 men on Mount Tsukuba to force the shogunate’s hand. They marched to the Tokugawa shrine at Nikkō, camped on Mount Ōhira and grew to several hundred, and at their peak to about 1,400, among them farmers and priests.
+      - They needed money and took it from the towns. At Tochigi in July a band under Tanaka Genzō asked for 30,000 ryō, was offered 5,000, set the town on fire and killed people who tried to put it out. In all 237 houses burned. Villages armed themselves against the Tengutō, and more than forty of them joined the shogunate’s troops.
+      - In August the band beat an army of the domains by a night attack near Shimotsuma, but its enemies at home, the Shoseitō, seized Mito castle and jailed or shot the families of men on Tsukuba. The lord of Mito sent his kinsman Matsudaira Yorinori to make peace. The Shoseitō shut the gates on him. His following of 1,000 to 3,000 fought its way into the port of Nakaminato, and the Tsukuba men joined it there. Shogunate troops and a warship attacked for two months. Yorinori was lured out with the promise of a hearing and made to kill himself, and more than 1,000 men surrendered.
+    facts:
+      - [Rising on Mount Tsukuba, "2 May 1864, with 62 men"]
+      - [Fire of Tochigi, "237 houses burned in July 1864"]
+      - [Fighting at Nakaminato, "September – November 1864"]
+    markers:
+      - kind: event
+        side: ten
+        name: Mount Tsukuba
+        date: May 1864
+        text: Where the rising began. The rebels came back here from the north in early July.
+        lonlat: [140.1, 36.225]
+        lp: b
+      - kind: event
+        side: ten
+        name: Tochigi
+        date: July 1864
+        text: Burned by Tanaka Genzō’s band after the town refused the sum he demanded.
+        lonlat: [139.733, 36.383]
+        lp: l
+      - kind: taken
+        side: tok
+        name: Mito castle
+        date: August 1864
+        text: Seized by the Shoseitō under Ichikawa Sanzaemon, who refused to let the lord’s own envoy in.
+        lonlat: [140.478, 36.375]
+        lp: t
+      - kind: battle
+        side: tok
+        name: Nakaminato
+        date: September – November 1864
+        text: Two months of fighting destroyed most of the port and the domain’s new furnace for casting cannon.
+        lonlat: [140.59, 36.34]
+        lp: r
+    arrows:
+      - side: ten
+        label: To Nikkō and Mount Ōhira
+        phase: 1
+        via: [[140.05, 36.25], [139.88, 36.5], [139.65, 36.7], [139.62, 36.52], [139.69, 36.37]]
+      - side: ten
+        label: To Nakaminato
+        phase: 2
+        via: [[140.16, 36.21], [140.4, 36.27], [140.56, 36.32]]
+  - title: The winter march to the west
+    date: November 1864 – January 1865
+    when: "1864-11"
+    borders: "1865-01-14"
+    countries: [jp]
+    body:
+      - About 1,000 men broke out to Daigo in the mountains. They chose Takeda Kōunsai, an elder of the domain, as their leader and set off for Kyoto on 29 November. They meant to put their case to Tokugawa Yoshinobu, son of their late lord. This time they had rules against robbing and burning, and most towns on the way let them through. Many small lords paid them to go around their castles.
+      - Takasaki attacked them at Shimonita in the middle of December and lost 36 dead to their four. Four days later they beat the men of Takashima and Matsumoto on the Wada pass. In Mino the road was barred by several large domains, so they turned north and climbed snowbound passes into Echizen. The Ōno domain burned more than 200 houses of its own villagers to deny them shelter. At Shinbo they learned that Yoshinobu himself was leading the army against them. Out of food, they surrendered to the Kaga domain on 14 January 1865.
+    facts:
+      - [Length of the march, "about six weeks, from Daigo to Shinbo"]
+      - [Battle of Shimonita, "36 Takasaki men and 4 Tengutō killed"]
+      - [Surrendered, "823 or 828 people"]
+    markers:
+      - kind: event
+        side: ten
+        name: Daigo
+        date: 29 November 1864
+        text: The survivors gathered here in the north of the domain and began their march.
+        lonlat: [140.35, 36.767]
+        lp: t
+      - kind: battle
+        side: ten
+        name: Shimonita
+        date: 14 December 1864
+        text: Two hundred men of Takasaki attacked at dawn and were driven off.
+        lonlat: [138.787, 36.212]
+        lp: t
+      - kind: battle
+        side: ten
+        name: Wada pass
+        date: 18 December 1864
+        text: About ten dead on each side. The Takashima and Matsumoto troops withdrew.
+        lonlat: [138.15, 36.14]
+        lp: b
+      - kind: event
+        side: ten
+        name: Unuma
+        date: December 1864
+        text: Near here the marchers left the highway to Kyoto and turned north into the mountains.
+        lonlat: [136.946, 35.398]
+        lp: b
+      - kind: event
+        side: tok
+        name: Shinbo
+        date: 14 January 1865
+        text: The end of the march, in the snow above Tsuruga.
+        lonlat: [136.14, 35.7]
+        lp: l
+    arrows:
+      - side: ten
+        label: Takeda Kōunsai
+        phase: 1
+        via: [[140.32, 36.76], [139.93, 36.8], [139.74, 36.56], [139.6, 36.42], [139.38, 36.29], [139.19, 36.24], [139.0, 36.25], [138.8, 36.21]]
+      - side: ten
+        phase: 2
+        via: [[138.76, 36.21], [138.47, 36.24], [138.2, 36.16], [138.08, 36.07]]
+      - side: ten
+        phase: 3
+        via: [[138.03, 36.03], [137.95, 35.83], [137.82, 35.52], [137.58, 35.53], [137.3, 35.44], [136.96, 35.4]]
+      - side: ten
+        phase: 4
+        via: [[136.9, 35.42], [136.6, 35.5], [136.56, 35.75], [136.5, 35.9], [136.3, 35.83], [136.2, 35.77], [136.15, 35.71]]
+      - side: tok
+        label: Tokugawa Yoshinobu
+        phase: 4
+        via: [[135.78, 35.02], [135.93, 35.2], [136.05, 35.45], [136.08, 35.62]]
+outcome:
+  title: Beheaded at Tsuruga, avenged in 1868
+  land: false  # the map draws Japan as one state, and Mito is not on it
+  body:
+    - The shogunate won. Kaga had treated the prisoners well. The shogunate’s officers locked them in herring warehouses in the middle of winter, where more than twenty died. Between 1 and 20 March 1865 they beheaded 352 or 353 of them. The rest were exiled, banished or sent home. In Mito the Shoseitō put the marchers’ families to death, girls and small children among them. Yorinori’s small domain was abolished, and restored in 1868.
+    - The march changed nothing in Kyoto, and Yokohama stayed open. Three years later the shogunate fell, and Takeda’s grandson came back to Mito with an order from the new government and took his revenge on the Shoseitō and their families. Mito had taught much of Japan to revere the emperor. Its own people went on killing one another for some time after the emperor’s government was formed.
+  facts:
+    - [Result, "Shogunate victory; the Tengutō destroyed"]
+    - [Land, "No change on the map; the small domain of Shishido was abolished until 1868"]
+    - [Executed, "352 or 353 at Tsuruga in March 1865"]
+    - [Died in captivity, "more than 20 in the winter of 1865"]
+  markers:
+    - kind: event
+      side: tok
+      name: Tsuruga
+      date: March 1865
+      text: The executions took place outside the town, where a shrine now honours the dead.
+      lonlat: [136.063, 35.653]
+      lp: l
