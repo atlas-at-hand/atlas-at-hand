@@ -2,7 +2,7 @@ id: kongsi-wars
 name: Kongsi wars in West Borneo
 start: "1850"
 end: "1854"
-tier: C
+tier: B
 summary: "Wars between the Dutch East Indies and the self-governing Chinese gold-mining federations (kongsis) of West Borneo: the Second Kongsi War of 1850–1854 against the kongsis of Montrado, and the Mandor rising of 1884–1885 that ended the last of them, the Lanfang kongsi. Hakka miners had organised kongsis around Montrado and Mandor since the 1770s, with their own councils, courts and militias; the largest were the Heshun federation (Fosjoen) of Montrado, led by the Thaikong (Dagang) kongsi, the Samtiaokioe (Santiaogou) kongsi, which had broken away and held Sepang, Seminis and the port of Pamangkat, and the Lanfang kongsi at Mandor. In 1850, as the Dutch moved against the Montrado kongsis’ trade outside their control and tried to bring them under the new residency of Sambas and Pontianak, the Thaikong overran Sepang and Pamangkat, and the Samtiaokioe turned to the Sultan of Sambas and the Dutch. A Dutch force of about 400 men took the fortified Pamangkat in September 1850, its commander dying of his wounds, and a second attack in November failed; envoys of the three kongsis then made a settlement that the resident took to Batavia in February 1851. When a government commissioner deposed the Montrado headman and occupied Sepang in early 1853, fighting broke out again and went against the Dutch in May and June. In May 1854 Lieutenant Colonel Augustus Andresen landed about 2,200 men at Sambas and Pontianak, took Singkawang and entered Montrado on 2 June 1854; the kongsis were declared dissolved, the Samtiaokioe with them, and anyone found with arms faced death. Resistance through secret societies went on until 1856. The Lanfang kongsi, which had not fought the Dutch, kept its autonomy until its head, Liu Asheng, died in 1884. When the Dutch took over Mandor, Chinese and Dayak fighters killed the controller J. C. de Rijk on 23 October 1884 and fought on until February 1885; the Lanfang lands were divided among Pontianak, Mempawah and Landak, and many of its people left for Sumatra, Singapore and Sarawak."
 countries: [id]
 sides:
@@ -34,3 +34,152 @@ sources:
     url: https://en.wikipedia.org/wiki/Mandor_rebellion
   - title: West Borneo 1850–1856 and Mandor 1884, in Onze Eeuw 16 (1916) (DBNL)
     url: https://dbnl.org/tekst/_onz001191601_01/_onz001191601_01_0042.php
+  - title: "Yuan Bingling, Chinese Democracies: A Study of the Kongsis of West Borneo (1776–1884), chapters 4–6"
+    url: http://xiguan.org/yuanbingling/
+steps:
+  - title: Pamangkat, 1850
+    date: June – November 1850
+    when: "1850"
+    borders: "1850-09-11"
+    countries: [id]
+    view:
+      center: [109.2, 0.95]
+      size: [150, 130]
+    body:
+      - The Dutch regarded the miners’ federations as subjects who smuggled opium and salt. The kongsis thought the land they had cleared was theirs. After a clash over a smuggler’s boat at Sedau in June 1850, the Sultan of Sambas sent Dayak fighters, with Dutch leave, against Chinese villages near Budok and Lumar. At Bawan they killed almost everyone in 80 households. The Thaikong blamed its old rival, the Samtiaokioe, for guiding the raiders. In July its army took Sepang and Seminis, and on 20 August Pamangkat, the port that commanded the Sambas river. Thousands of Samtiaokioe farmers fled to Sarawak.
+      - Lieutenant Colonel Sorg arrived with fresh troops and stormed the hill of Pamangkat on 11 September. About 200 defenders were cornered and killed. Eighteen of the attackers died and 67 were badly wounded, Sorg among them, and he died two weeks later. The Dutch could not stay. They left 20 men in a small fort, and a week later the Thaikong was back in the town. An attack in November, under Sorg’s successor, failed.
+    facts:
+      - [Storming of Pamangkat, "11 September 1850"]
+      - [Dutch force, "419 soldiers and about 200 Malays"]
+      - [Dead at Pamangkat, "18 on the Dutch side, about 250 Chinese"]
+    markers:
+      - kind: taken
+        side: kongsi
+        name: Sepang
+        date: July 1850
+        text: Headquarters of the Samtiaokioe kongsi, taken by the Thaikong at the second attempt.
+        lonlat: [109.383, 0.983]
+        lp: r
+      - kind: battle
+        side: nl
+        name: Pamangkat
+        date: 11 September 1850
+        text: Taken by the Thaikong on 20 August, stormed by the Dutch on 11 September and left the next day, except for a small fort named after Sorg.
+        lonlat: [108.967, 1.167]
+        lp: b
+      - kind: held
+        side: nl
+        name: Sambas
+        date: "1850"
+        text: Seat of the sultan and of a Dutch official. The sultan fled when the Thaikong came near, but the town was not attacked.
+        lonlat: [109.3, 1.36]
+        lp: t
+      - kind: held
+        side: kongsi
+        name: Montrado
+        date: "1850"
+        text: The mining town of the Heshun federation, with its hall, its market and several thousand inhabitants.
+        lonlat: [109.138, 0.757]
+        lp: b
+      - kind: event
+        name: Budok and Lumar
+        date: June 1850
+        text: Two smaller kongsis that had stayed out of the quarrel until Dayak raiders fell on their villages. Then they joined the Thaikong.
+        lonlat: [109.25, 1.0]
+        lp: l
+    arrows:
+      - side: kongsi
+        label: Thaikong army
+        phase: 1
+        via: [[109.15, 0.79], [109.27, 0.88], [109.37, 0.96]]
+      - side: kongsi
+        phase: 2
+        via: [[109.37, 1.01], [109.25, 1.15], [109.1, 1.18], [109.0, 1.165]]
+      - side: nl
+        label: Sorg
+        phase: 3
+        via: [[108.7, 1.3], [108.85, 1.24], [108.95, 1.185]]
+  - title: The march on Montrado
+    date: April 1853 – July 1854
+    when: "1853"
+    borders: "1854-06-02"
+    countries: [id]
+    view:
+      center: [109.2, 0.95]
+      size: [150, 130]
+    body:
+      - Talks with a government commissioner, who confirmed the federation and then turned it into a Dutch office, split Montrado. The merchants of the bazaar wanted peace. The miners, led by Liao Erlong, a man of the secret society Tiandihui, did not. When Major Andresen occupied Sepang with 350 soldiers in April 1853, Liao besieged him for ten days and drove him out. Attacks on Seminis in May and June then cost the miners about 150 lives. The Dutch closed the coast and waited for the market to starve.
+      - In May 1854 Andresen came back with 1,700 soldiers. He landed at Bentunai, an empty beach north of Singkawang, where nobody expected him. His men needed four days to wade ashore and three to reach the town. After a fight at Sungai Ui Besar, Singkawang fell without a shot. More than 2,000 people had fled inland to Kulor, which Liao’s men burned as they left. On 2 June the Dutch marched into Montrado between inhabitants who had been told to kneel in front of their houses.
+    facts:
+      - [Siege of Sepang, "18–28 April 1853"]
+      - [Dutch force in 1854, "about 1,700 soldiers for Singkawang and Montrado, 2,200 in all"]
+      - [Montrado occupied, "2 June 1854"]
+    markers:
+      - kind: siege
+        side: kongsi
+        name: Sepang
+        date: 18–28 April 1853
+        text: Liao Erlong shut Andresen’s garrison in here. A relief column got through, and the Dutch broke out the next day.
+        lonlat: [109.383, 0.983]
+        lp: r
+      - kind: event
+        side: nl
+        name: Bentunai
+        date: 13–16 May 1854
+        text: The landing. The village had been burned by the Dutch the year before.
+        lonlat: [108.99, 1.07]
+        lp: t
+      - kind: taken
+        side: nl
+        name: Singkawang
+        date: 18 May 1854
+        text: Port and rice store of Montrado, found empty except for fishing nets.
+        lonlat: [108.985, 0.909]
+        lp: l
+      - kind: taken
+        side: nl
+        name: Montrado
+        date: 2 June 1854
+        text: Occupied without resistance. A rising by a secret league, the Kioeliong or Nine Dragons, began here in July, and part of the bazaar burned.
+        lonlat: [109.138, 0.757]
+        lp: b
+    arrows:
+      - side: nl
+        label: Andresen
+        phase: 1
+        via: [[108.8, 1.13], [108.9, 1.1], [108.97, 1.07]]
+      - side: nl
+        phase: 2
+        via: [[109.0, 1.05], [109.01, 0.98], [108.99, 0.93]]
+      - side: nl
+        phase: 3
+        via: [[109.0, 0.9], [109.04, 0.875], [109.09, 0.82], [109.125, 0.77]]
+outcome:
+  title: The end of the self-governing mines
+  land: false  # the kongsi republics are not states on the map, which draws the coast as Dutch or as Sambas
+  view:
+    center: [109.25, 0.55]
+    size: [180, 210]
+  body:
+    - The Dutch won. A decree of July 1854 dissolved the federation, fined every kongsi, forbade new mines and cancelled the debts of the Dayaks to Chinese traders. It also forbade the Chinese to use Dayaks as unpaid labourers. Resistance went on in the hills. Ten leaders of the Kioeliong were executed in October and thirty banished to Java, and for two years members of the secret society killed Chinese who worked for the new masters. The heaviest toll fell on people who had no part in the quarrel. More than 400 Malay porters with the army died of cholera and other illness in a single month.
+    - The Lanfang kongsi at Mandor had kept out of the war and lived on for thirty years under its head Liu Asheng. When he died in 1884 the Dutch occupied Mandor. Chinese and Dayaks killed the controller De Rijk in October, and ambushed patrols and supply columns into the next year. The Dutch monument in Pontianak names their own fallen, a dozen or so. Nobody counted the Chinese and Dayak dead. Historians still differ over whether the kongsis were republics, as some have called them, or mining companies that had grown into governments.
+  facts:
+    - [Result, "Dutch victory; the Montrado federation dissolved in 1854, the Lanfang kongsi in 1884–1885"]
+    - [Land, "No border on the map moves; the coast already counted as Dutch, and the mining districts came under Dutch officials"]
+    - [Dead, "no full count; several hundred Chinese in the battles, more than 400 Malay porters and about 40 soldiers of disease in the summer of 1854"]
+    - [Poll tax, "three guilders a year from 1855"]
+  markers:
+    - kind: event
+      side: kongsi
+      name: Mandor
+      date: 1884–1885
+      text: Seat of the Lanfang kongsi, the last of the federations. The rising here is often called the third Kongsi War.
+      lonlat: [109.338, 0.322]
+      lp: r
+    - kind: event
+      side: nl
+      name: Pontianak
+      date: "1854"
+      text: Seat of the Dutch resident. The sultans of Pontianak, Mempawah and Landak received the Lanfang lands after 1885.
+      lonlat: [109.34, -0.02]
+      lp: r

@@ -1,0 +1,474 @@
+id: zama-202bce
+name: Battle of Zama
+kind: battle
+summary: >-
+  Hannibal, called home from Italy to save Carthage, meets the Roman army of Scipio in the open country of what is now Tunisia. His defeat ends a war of sixteen years.
+checked: true
+war: second-punic-war
+step: 9
+start: "-202-10-18T08:00"
+end: "-202-10-19T17:00"
+view: { center: [8.60400, 36.08400], size_km: [9.5, 6] }
+sides:
+  - { id: romans, name: "Scipio and Masinissa", ink: red, polities: [roman-empire, numidia] }
+  - { id: carthaginians, name: "Hannibal's army", ink: purple, polities: [carthage] }
+units:
+  - id: velites
+    side: romans
+    name: "Light foot (velites)"
+    short: "Light foot"
+    type: infantry
+    track:
+      - { t: "-202-10-18T08:00", at: [8.57033, 36.09708], facing: 116, frontage_m: 90, depth_m: 70, state: formed, note: "In camp." }
+      - { t: "-202-10-19T06:10", at: [8.57033, 36.09708], facing: 116, frontage_m: 90, depth_m: 70, state: moving }
+      - { t: "-202-10-19T07:45", at: [8.60085, 36.08605], facing: 116, frontage_m: 2100, depth_m: 25, state: formed, note: "In the lanes between the companies of the first line, to open the action (Polybius 15.9.9)." }
+      - { t: "-202-10-19T09:00", at: [8.60085, 36.08605], facing: 116, frontage_m: 2100, depth_m: 25, state: formed }
+      - { t: "-202-10-19T09:10", at: [8.60215, 36.08554], facing: 116, frontage_m: 2100, depth_m: 25, state: engaged, note: "They meet the elephants between the two armies, and both sides suffer much (Polybius 15.12.3)." }
+      - { t: "-202-10-19T09:25", at: [8.60215, 36.08554], facing: 116, frontage_m: 2100, depth_m: 25, state: moving, note: "Those who can run back through the lanes to the rear of the army, as they were told to (Polybius 15.9.10)." }
+      - { t: "-202-10-19T09:40", at: [8.59716, 36.08751], facing: 116, frontage_m: 1200, depth_m: 40, state: formed }
+      - { t: "-202-10-19T12:30", at: [8.59716, 36.08751], facing: 116, frontage_m: 1200, depth_m: 40, state: formed, note: "Nothing more is told of them." }
+      - { t: "-202-10-19T12:50", at: [8.59716, 36.08751], facing: 116, frontage_m: 1200, depth_m: 40, state: gone }
+  - id: hastati
+    side: romans
+    name: "First line (hastati)"
+    short: "Hastati"
+    type: infantry
+    commander: scipio
+    track:
+      - { t: "-202-10-18T08:00", at: [8.57200, 36.09708], facing: 116, frontage_m: 90, depth_m: 70, state: formed, note: "In camp." }
+      - { t: "-202-10-19T06:15", at: [8.57200, 36.09708], facing: 116, frontage_m: 90, depth_m: 70, state: moving }
+      - { t: "-202-10-19T07:45", at: [8.60055, 36.08617], facing: 116, frontage_m: 2150, depth_m: 40, state: formed, note: "In companies with lanes between them (Polybius 15.9.7)." }
+      - { t: "-202-10-19T09:45", at: [8.60055, 36.08617], facing: 116, frontage_m: 2150, depth_m: 40, state: moving, note: "Both main lines go forward, 'slowly and in imposing array' (Polybius 15.12.7)." }
+      - { t: "-202-10-19T10:00", at: [8.60395, 36.08483], facing: 116, frontage_m: 2150, depth_m: 40, state: engaged, note: "They raise their war cry and clash their spears on their shields (Polybius 15.12.8). At first many are wounded (15.13.1)." }
+      - { t: "-202-10-19T10:45", at: [8.60475, 36.08451], facing: 116, frontage_m: 2150, depth_m: 40, state: engaged }
+      - { t: "-202-10-19T11:00", at: [8.60795, 36.08325], facing: 116, frontage_m: 2150, depth_m: 40, state: engaged, note: "Against Hannibal's second line. The Carthaginians throw them into confusion (Polybius 15.13.7)." }
+      - { t: "-202-10-19T11:30", at: [8.60834, 36.08309], facing: 116, frontage_m: 2150, depth_m: 40, state: engaged }
+      - { t: "-202-10-19T11:40", at: [8.60914, 36.08277], facing: 116, frontage_m: 1500, depth_m: 40, state: moving, note: "After the enemy who flee, until the bugle calls them back (Polybius 15.14.3)." }
+      - { t: "-202-10-19T12:00", at: [8.60834, 36.08309], facing: 116, frontage_m: 1000, depth_m: 45, state: formed, note: "Lined up again in the centre (Polybius 15.14.3)." }
+      - { t: "-202-10-19T12:20", at: [8.60834, 36.08309], facing: 116, frontage_m: 1000, depth_m: 45, state: moving }
+      - { t: "-202-10-19T12:30", at: [8.61134, 36.08190], facing: 116, frontage_m: 1000, depth_m: 45, state: engaged, note: "Against Hannibal's last line. Men fall where they stand (Polybius 15.14.6)." }
+      - { t: "-202-10-19T14:10", at: [8.61154, 36.08182], facing: 116, frontage_m: 1000, depth_m: 45, state: formed }
+      - { t: "-202-10-19T14:30", at: [8.61154, 36.08182], facing: 116, frontage_m: 1000, depth_m: 45, state: moving }
+      - { t: "-202-10-19T16:00", at: [8.63222, 36.07625], facing: 116, frontage_m: 500, depth_m: 60, state: formed, note: "They plunder Hannibal's camp (Polybius 15.15.2)." }
+      - { t: "-202-10-19T17:00", at: [8.63222, 36.07625], facing: 116, frontage_m: 500, depth_m: 60, state: formed }
+  - id: principes-north
+    side: romans
+    name: "Second line (principes), northern half"
+    short: "Principes"
+    type: infantry
+    track:
+      - { t: "-202-10-18T08:00", at: [8.57133, 36.09618], facing: 116, frontage_m: 90, depth_m: 70, state: formed, note: "In camp." }
+      - { t: "-202-10-19T06:25", at: [8.57133, 36.09618], facing: 116, frontage_m: 90, depth_m: 70, state: moving }
+      - { t: "-202-10-19T07:45", at: [8.60228, 36.09090], facing: 116, frontage_m: 1060, depth_m: 40, state: formed, note: "Each company straight behind one of the first line, and not behind the gaps as usual, so that the lanes stay open for elephants (Polybius 15.9.7)." }
+      - { t: "-202-10-19T09:45", at: [8.60228, 36.09090], facing: 116, frontage_m: 1060, depth_m: 40, state: moving }
+      - { t: "-202-10-19T10:00", at: [8.60558, 36.08960], facing: 116, frontage_m: 1060, depth_m: 40, state: formed, note: "Close behind their comrades, cheering them on (Polybius 15.13.3)." }
+      - { t: "-202-10-19T10:45", at: [8.60638, 36.08928], facing: 116, frontage_m: 1060, depth_m: 40, state: formed }
+      - { t: "-202-10-19T11:00", at: [8.60958, 36.08802], facing: 116, frontage_m: 1060, depth_m: 40, state: formed }
+      - { t: "-202-10-19T11:10", at: [8.61008, 36.08782], facing: 116, frontage_m: 1060, depth_m: 40, state: engaged, note: "Their officers see the first line in confusion and bring them up to help (Polybius 15.13.7)." }
+      - { t: "-202-10-19T11:45", at: [8.61038, 36.08770], facing: 116, frontage_m: 1060, depth_m: 40, state: moving, note: "Out to the wing, to make one long line (Polybius 15.14.4)." }
+      - { t: "-202-10-19T12:15", at: [8.61205, 36.08924], facing: 116, frontage_m: 520, depth_m: 45, state: formed }
+      - { t: "-202-10-19T12:20", at: [8.61205, 36.08924], facing: 116, frontage_m: 520, depth_m: 45, state: moving, note: "Over ground covered with the dead and with arms thrown away (Polybius 15.14.1-5)." }
+      - { t: "-202-10-19T12:30", at: [8.61505, 36.08806], facing: 116, frontage_m: 520, depth_m: 45, state: engaged }
+      - { t: "-202-10-19T14:10", at: [8.61525, 36.08798], facing: 116, frontage_m: 520, depth_m: 45, state: formed }
+      - { t: "-202-10-19T17:00", at: [8.61525, 36.08798], facing: 116, frontage_m: 520, depth_m: 45, state: formed }
+  - id: triarii-north
+    side: romans
+    name: "Third line (triarii), northern half"
+    short: "Triarii"
+    type: infantry
+    track:
+      - { t: "-202-10-18T08:00", at: [8.57133, 36.09528], facing: 116, frontage_m: 90, depth_m: 70, state: formed, note: "In camp." }
+      - { t: "-202-10-19T06:35", at: [8.57133, 36.09528], facing: 116, frontage_m: 90, depth_m: 70, state: moving }
+      - { t: "-202-10-19T07:45", at: [8.60139, 36.09125], facing: 116, frontage_m: 1000, depth_m: 25, state: formed, note: "The oldest soldiers, last of all (Polybius 15.9.8)." }
+      - { t: "-202-10-19T09:45", at: [8.60139, 36.09125], facing: 116, frontage_m: 1000, depth_m: 25, state: moving }
+      - { t: "-202-10-19T10:00", at: [8.60468, 36.08995], facing: 116, frontage_m: 1000, depth_m: 25, state: formed }
+      - { t: "-202-10-19T10:45", at: [8.60548, 36.08963], facing: 116, frontage_m: 1000, depth_m: 25, state: formed }
+      - { t: "-202-10-19T11:00", at: [8.60868, 36.08837], facing: 116, frontage_m: 1000, depth_m: 25, state: formed }
+      - { t: "-202-10-19T11:45", at: [8.60918, 36.08817], facing: 116, frontage_m: 1000, depth_m: 25, state: moving, note: "Out to the end of the line (Polybius 15.14.4)." }
+      - { t: "-202-10-19T12:15", at: [8.61400, 36.09248], facing: 116, frontage_m: 270, depth_m: 45, state: formed }
+      - { t: "-202-10-19T12:20", at: [8.61400, 36.09248], facing: 116, frontage_m: 270, depth_m: 45, state: moving }
+      - { t: "-202-10-19T12:30", at: [8.61699, 36.09130], facing: 116, frontage_m: 270, depth_m: 45, state: engaged }
+      - { t: "-202-10-19T14:10", at: [8.61719, 36.09122], facing: 116, frontage_m: 270, depth_m: 45, state: formed }
+      - { t: "-202-10-19T17:00", at: [8.61719, 36.09122], facing: 116, frontage_m: 270, depth_m: 45, state: formed }
+  - id: principes-south
+    side: romans
+    name: "Second line (principes), southern half"
+    short: "Principes"
+    type: infantry
+    track:
+      - { t: "-202-10-18T08:00", at: [8.57267, 36.09618], facing: 116, frontage_m: 90, depth_m: 70, state: formed, note: "In camp." }
+      - { t: "-202-10-19T06:25", at: [8.57267, 36.09618], facing: 116, frontage_m: 90, depth_m: 70, state: moving }
+      - { t: "-202-10-19T07:45", at: [8.59702, 36.08215], facing: 116, frontage_m: 1060, depth_m: 40, state: formed, note: "Each company straight behind one of the first line, and not behind the gaps as usual, so that the lanes stay open for elephants (Polybius 15.9.7)." }
+      - { t: "-202-10-19T09:45", at: [8.59702, 36.08215], facing: 116, frontage_m: 1060, depth_m: 40, state: moving }
+      - { t: "-202-10-19T10:00", at: [8.60032, 36.08085], facing: 116, frontage_m: 1060, depth_m: 40, state: formed, note: "Close behind their comrades, cheering them on (Polybius 15.13.3)." }
+      - { t: "-202-10-19T10:45", at: [8.60112, 36.08053], facing: 116, frontage_m: 1060, depth_m: 40, state: formed }
+      - { t: "-202-10-19T11:00", at: [8.60431, 36.07927], facing: 116, frontage_m: 1060, depth_m: 40, state: formed }
+      - { t: "-202-10-19T11:10", at: [8.60481, 36.07907], facing: 116, frontage_m: 1060, depth_m: 40, state: engaged, note: "Their officers see the first line in confusion and bring them up to help (Polybius 15.13.7)." }
+      - { t: "-202-10-19T11:45", at: [8.60511, 36.07895], facing: 116, frontage_m: 1060, depth_m: 40, state: moving, note: "Out to the wing, to make one long line (Polybius 15.14.4)." }
+      - { t: "-202-10-19T12:15", at: [8.60464, 36.07693], facing: 116, frontage_m: 520, depth_m: 45, state: formed }
+      - { t: "-202-10-19T12:20", at: [8.60464, 36.07693], facing: 116, frontage_m: 520, depth_m: 45, state: moving, note: "Over ground covered with the dead and with arms thrown away (Polybius 15.14.1-5)." }
+      - { t: "-202-10-19T12:30", at: [8.60764, 36.07575], facing: 116, frontage_m: 520, depth_m: 45, state: engaged }
+      - { t: "-202-10-19T14:10", at: [8.60784, 36.07567], facing: 116, frontage_m: 520, depth_m: 45, state: formed }
+      - { t: "-202-10-19T17:00", at: [8.60784, 36.07567], facing: 116, frontage_m: 520, depth_m: 45, state: formed }
+  - id: triarii-south
+    side: romans
+    name: "Third line (triarii), southern half"
+    short: "Triarii"
+    type: infantry
+    track:
+      - { t: "-202-10-18T08:00", at: [8.57267, 36.09528], facing: 116, frontage_m: 90, depth_m: 70, state: formed, note: "In camp." }
+      - { t: "-202-10-19T06:35", at: [8.57267, 36.09528], facing: 116, frontage_m: 90, depth_m: 70, state: moving }
+      - { t: "-202-10-19T07:45", at: [8.59612, 36.08251], facing: 116, frontage_m: 1000, depth_m: 25, state: formed, note: "The oldest soldiers, last of all (Polybius 15.9.8)." }
+      - { t: "-202-10-19T09:45", at: [8.59612, 36.08251], facing: 116, frontage_m: 1000, depth_m: 25, state: moving }
+      - { t: "-202-10-19T10:00", at: [8.59942, 36.08120], facing: 116, frontage_m: 1000, depth_m: 25, state: formed }
+      - { t: "-202-10-19T10:45", at: [8.60022, 36.08089], facing: 116, frontage_m: 1000, depth_m: 25, state: formed }
+      - { t: "-202-10-19T11:00", at: [8.60342, 36.07962], facing: 116, frontage_m: 1000, depth_m: 25, state: formed }
+      - { t: "-202-10-19T11:45", at: [8.60392, 36.07942], facing: 116, frontage_m: 1000, depth_m: 25, state: moving, note: "Out to the end of the line (Polybius 15.14.4)." }
+      - { t: "-202-10-19T12:15", at: [8.60269, 36.07369], facing: 116, frontage_m: 270, depth_m: 45, state: formed }
+      - { t: "-202-10-19T12:20", at: [8.60269, 36.07369], facing: 116, frontage_m: 270, depth_m: 45, state: moving }
+      - { t: "-202-10-19T12:30", at: [8.60569, 36.07251], facing: 116, frontage_m: 270, depth_m: 45, state: engaged }
+      - { t: "-202-10-19T14:10", at: [8.60589, 36.07243], facing: 116, frontage_m: 270, depth_m: 45, state: formed }
+      - { t: "-202-10-19T17:00", at: [8.60589, 36.07243], facing: 116, frontage_m: 270, depth_m: 45, state: formed }
+  - id: laelius-horse
+    side: romans
+    name: "Italian horse"
+    short: "Italian horse"
+    type: cavalry
+    strength: 1500
+    commander: laelius
+    track:
+      - { t: "-202-10-18T08:00", at: [8.57367, 36.09654], facing: 116, frontage_m: 90, depth_m: 70, state: formed, note: "In camp." }
+      - { t: "-202-10-19T06:20", at: [8.57367, 36.09654], facing: 116, frontage_m: 90, depth_m: 70, state: moving }
+      - { t: "-202-10-19T07:45", at: [8.60747, 36.09767], facing: 116, frontage_m: 420, depth_m: 60, state: formed, note: "On the left wing, under Laelius (Polybius 15.9.8). About 1,500, in modern accounts." }
+      - { t: "-202-10-19T09:20", at: [8.60747, 36.09767], facing: 116, frontage_m: 420, depth_m: 60, state: engaged, note: "Elephants that turned to this side are met with showers of javelins and leave the field (Polybius 15.12.4)." }
+      - { t: "-202-10-19T09:30", at: [8.60747, 36.09767], facing: 116, frontage_m: 420, depth_m: 60, state: moving }
+      - { t: "-202-10-19T09:40", at: [8.61531, 36.09467], facing: 116, frontage_m: 420, depth_m: 60, state: engaged, note: "Laelius charges the Carthaginian horse while the elephants have it in disorder (Polybius 15.12.5)." }
+      - { t: "-202-10-19T09:50", at: [8.61681, 36.09428], facing: 116, frontage_m: 420, depth_m: 60, state: moving, note: "In close pursuit (Polybius 15.12.6). How far they rode is not told." }
+      - { t: "-202-10-19T10:30", at: [8.65292, 36.08852], facing: 116, frontage_m: 420, depth_m: 60, state: moving }
+      - { t: "-202-10-19T12:40", at: [8.65692, 36.08694], facing: 296, frontage_m: 420, depth_m: 60, state: moving }
+      - { t: "-202-10-19T13:30", at: [8.61586, 36.08633], facing: 296, frontage_m: 700, depth_m: 50, state: engaged, note: "Back from the pursuit, they fall on Hannibal's last line from behind (Polybius 15.14.7-8)." }
+      - { t: "-202-10-19T14:10", at: [8.61566, 36.08641], facing: 296, frontage_m: 700, depth_m: 50, state: formed }
+      - { t: "-202-10-19T17:00", at: [8.61566, 36.08641], facing: 296, frontage_m: 700, depth_m: 50, state: formed }
+  - id: masinissa-horse
+    side: romans
+    name: "Numidian horse of Masinissa"
+    short: "Masinissa's horse"
+    type: cavalry
+    strength: 4000
+    commander: masinissa
+    track:
+      - { t: "-202-10-18T08:00", at: [8.57367, 36.09546], facing: 116, frontage_m: 90, depth_m: 70, state: formed, note: "In camp." }
+      - { t: "-202-10-19T06:20", at: [8.57367, 36.09546], facing: 116, frontage_m: 90, depth_m: 70, state: moving }
+      - { t: "-202-10-19T07:45", at: [8.59363, 36.07467], facing: 116, frontage_m: 420, depth_m: 60, state: formed, note: "On the right wing (Polybius 15.9.8). They came to Scipio's camp a few days before the battle (Polybius 15.5.12)." }
+      - { t: "-202-10-19T08:20", at: [8.59483, 36.07419], facing: 116, frontage_m: 420, depth_m: 60, state: engaged, note: "Both sides' Numidians skirmish (Polybius 15.12.1)." }
+      - { t: "-202-10-19T09:05", at: [8.59483, 36.07419], facing: 116, frontage_m: 420, depth_m: 60, state: moving }
+      - { t: "-202-10-19T09:20", at: [8.60138, 36.07150], facing: 116, frontage_m: 420, depth_m: 60, state: engaged, note: "Masinissa charges as the elephants run back into the other Numidians (Polybius 15.12.2)." }
+      - { t: "-202-10-19T09:35", at: [8.60268, 36.07079], facing: 116, frontage_m: 420, depth_m: 60, state: moving, note: "In close pursuit (Polybius 15.12.6). How far they rode is not told." }
+      - { t: "-202-10-19T10:15", at: [8.62851, 36.05205], facing: 116, frontage_m: 420, depth_m: 60, state: moving }
+      - { t: "-202-10-19T12:40", at: [8.63250, 36.05047], facing: 296, frontage_m: 420, depth_m: 60, state: moving }
+      - { t: "-202-10-19T13:30", at: [8.60982, 36.07629], facing: 296, frontage_m: 700, depth_m: 50, state: engaged, note: "Back from the pursuit, they fall on Hannibal's last line from behind (Polybius 15.14.7-8)." }
+      - { t: "-202-10-19T14:10", at: [8.60962, 36.07637], facing: 296, frontage_m: 700, depth_m: 50, state: formed }
+      - { t: "-202-10-19T17:00", at: [8.60962, 36.07637], facing: 296, frontage_m: 700, depth_m: 50, state: formed }
+  - id: masinissa-foot
+    side: romans
+    name: "Numidian foot of Masinissa"
+    short: "Numidian foot"
+    type: infantry
+    strength: 6000
+    track:
+      - { t: "-202-10-18T08:00", at: [8.57367, 36.09474], facing: 116, frontage_m: 90, depth_m: 70, state: formed, note: "In camp." }
+      - { t: "-202-10-19T06:30", at: [8.57367, 36.09474], facing: 116, frontage_m: 90, depth_m: 70, state: moving }
+      - { t: "-202-10-19T07:45", at: [8.59163, 36.07546], facing: 116, frontage_m: 400, depth_m: 100, state: formed, note: "With 'the whole of his Numidians' on the right wing (Polybius 15.9.8). What the foot did in the battle is not told, so it waits here." }
+      - { t: "-202-10-19T17:00", at: [8.59163, 36.07546], facing: 116, frontage_m: 400, depth_m: 100, state: formed }
+  - id: elephants-south
+    side: carthaginians
+    name: "Elephants, southern part"
+    short: "Elephants"
+    type: cavalry
+    track:
+      - { t: "-202-10-18T08:00", at: [8.63633, 36.07526], facing: 296, frontage_m: 90, depth_m: 70, state: formed, note: "In camp." }
+      - { t: "-202-10-19T06:05", at: [8.63633, 36.07526], facing: 296, frontage_m: 90, depth_m: 70, state: moving }
+      - { t: "-202-10-19T07:45", at: [8.60324, 36.07748], facing: 296, frontage_m: 640, depth_m: 30, state: formed, note: "In front of the whole army (Polybius 15.11.1)." }
+      - { t: "-202-10-19T09:00", at: [8.60324, 36.07748], facing: 296, frontage_m: 640, depth_m: 30, state: moving, note: "Their drivers send them forward, and trumpets and bugles sound from all sides (Polybius 15.12.1-2)." }
+      - { t: "-202-10-19T09:06", at: [8.60125, 36.07767], facing: 296, frontage_m: 640, depth_m: 30, state: routed, note: "Some take fright and rush back upon Hannibal's own Numidian horse (Polybius 15.12.2). That these were the ones in the south follows from where that horse stood." }
+      - { t: "-202-10-19T09:12", at: [8.60152, 36.07175], facing: 296, frontage_m: 300, depth_m: 60, state: routed }
+      - { t: "-202-10-19T09:35", at: [8.60653, 36.06074], facing: 296, frontage_m: 300, depth_m: 60, state: routed }
+      - { t: "-202-10-19T09:45", at: [8.60858, 36.05592], facing: 296, frontage_m: 300, depth_m: 60, state: gone }
+  - id: elephants
+    side: carthaginians
+    name: "Elephants"
+    short: "Elephants"
+    type: cavalry
+    track:
+      - { t: "-202-10-18T08:00", at: [8.63633, 36.07481], facing: 296, frontage_m: 90, depth_m: 70, state: formed, note: "In camp." }
+      - { t: "-202-10-19T06:05", at: [8.63633, 36.07481], facing: 296, frontage_m: 90, depth_m: 70, state: moving }
+      - { t: "-202-10-19T07:45", at: [8.60855, 36.08631], facing: 296, frontage_m: 1500, depth_m: 30, state: formed, note: "In front of the whole army (Polybius 15.11.1)." }
+      - { t: "-202-10-19T09:00", at: [8.60855, 36.08631], facing: 296, frontage_m: 1500, depth_m: 30, state: moving }
+      - { t: "-202-10-19T09:10", at: [8.60396, 36.08813], facing: 296, frontage_m: 1500, depth_m: 30, state: engaged, note: "Against the Roman light foot, between the two armies (Polybius 15.12.3)." }
+      - { t: "-202-10-19T09:25", at: [8.60301, 36.08881], facing: 296, frontage_m: 1500, depth_m: 30, state: moving, note: "In terror, some run through the lanes that Scipio left open. Others turn north and are driven off by the horsemen's javelins (Polybius 15.12.4)." }
+      - { t: "-202-10-19T09:40", at: [8.59701, 36.09138], facing: 296, frontage_m: 1500, depth_m: 30, state: routed }
+      - { t: "-202-10-19T10:00", at: [8.59481, 36.09265], facing: 296, frontage_m: 1500, depth_m: 30, state: gone }
+    later: "Livy counts eleven elephants taken alive (30.35). By the peace Carthage had to give up all it had (Polybius 15.18.4)."
+  - id: mercenaries
+    side: carthaginians
+    name: "First line: Ligurians, Celts, Balearic Islanders and Moors"
+    short: "Hired foot"
+    type: infantry
+    strength: 12000
+    track:
+      - { t: "-202-10-18T08:00", at: [8.63500, 36.07526], facing: 296, frontage_m: 90, depth_m: 70, state: formed, note: "In camp." }
+      - { t: "-202-10-19T06:10", at: [8.63500, 36.07526], facing: 296, frontage_m: 90, depth_m: 70, state: moving }
+      - { t: "-202-10-19T07:45", at: [8.60894, 36.08285], facing: 296, frontage_m: 2150, depth_m: 45, state: formed, note: "Hired men, about 12,000 (Polybius 15.11.1). Their officers are to tell them that Hannibal himself is there (15.11.4)." }
+      - { t: "-202-10-19T09:45", at: [8.60894, 36.08285], facing: 296, frontage_m: 2150, depth_m: 45, state: moving }
+      - { t: "-202-10-19T10:00", at: [8.60440, 36.08465], facing: 296, frontage_m: 2150, depth_m: 45, state: engaged, note: "Each people shouts in its own language (Polybius 15.12.9). At first they have the better of it by courage and skill (15.13.1)." }
+      - { t: "-202-10-19T10:45", at: [8.60520, 36.08433], facing: 296, frontage_m: 2150, depth_m: 45, state: engaged, note: "Nobody comes to support them, and they believe their own side has left them in the lurch (Polybius 15.13.3-4)." }
+      - { t: "-202-10-19T10:55", at: [8.60775, 36.08332], facing: 296, frontage_m: 2150, depth_m: 45, state: engaged, note: "They turn on the line behind them (Polybius 15.13.4-5)." }
+      - { t: "-202-10-19T11:15", at: [8.61462, 36.09064], facing: 296, frontage_m: 700, depth_m: 60, state: routed, note: "Hannibal's last line will not let them in, and they make for the wings (Polybius 15.13.9-10)." }
+      - { t: "-202-10-19T11:40", at: [8.62127, 36.09553], facing: 296, frontage_m: 700, depth_m: 60, state: routed }
+      - { t: "-202-10-19T12:10", at: [8.63240, 36.09965], facing: 296, frontage_m: 700, depth_m: 60, state: gone }
+  - id: carthaginians-libyans
+    side: carthaginians
+    name: "Second line: Carthaginians and Libyans"
+    short: "Carthaginians"
+    type: infantry
+    track:
+      - { t: "-202-10-18T08:00", at: [8.63500, 36.07436], facing: 296, frontage_m: 90, depth_m: 70, state: formed, note: "In camp." }
+      - { t: "-202-10-19T06:20", at: [8.63500, 36.07436], facing: 296, frontage_m: 90, depth_m: 70, state: moving }
+      - { t: "-202-10-19T07:45", at: [8.61034, 36.08230], facing: 296, frontage_m: 2150, depth_m: 45, state: formed, note: "Citizens and men of the country. Their officers are to speak of what will become of their wives and children if they lose (Polybius 15.11.2-5). Livy adds a legion of Macedonians (30.33)." }
+      - { t: "-202-10-19T09:45", at: [8.61034, 36.08230], facing: 296, frontage_m: 2150, depth_m: 45, state: moving }
+      - { t: "-202-10-19T10:00", at: [8.60874, 36.08293], facing: 296, frontage_m: 2150, depth_m: 45, state: formed, note: "They stay back and do not support the hired men (Polybius 15.13.3)." }
+      - { t: "-202-10-19T10:55", at: [8.60854, 36.08301], facing: 296, frontage_m: 2150, depth_m: 45, state: engaged, note: "Attacked by their own hired men and by the Romans, they fight with 'frantic and extraordinary courage' (Polybius 15.13.5-6)." }
+      - { t: "-202-10-19T11:30", at: [8.60894, 36.08285], facing: 296, frontage_m: 2150, depth_m: 45, state: engaged }
+      - { t: "-202-10-19T11:42", at: [8.60567, 36.07412], facing: 296, frontage_m: 700, depth_m: 60, state: routed, note: "Most are dead. The rest flee along the front of the last line to the open ground (Polybius 15.13.8-10)." }
+      - { t: "-202-10-19T12:05", at: [8.60448, 36.06556], facing: 296, frontage_m: 700, depth_m: 60, state: routed }
+      - { t: "-202-10-19T12:30", at: [8.60858, 36.05592], facing: 296, frontage_m: 700, depth_m: 60, state: gone }
+  - id: veterans
+    side: carthaginians
+    name: "Last line: the army of Italy"
+    short: "Army of Italy"
+    type: infantry
+    commander: hannibal
+    track:
+      - { t: "-202-10-18T08:00", at: [8.63500, 36.07346], facing: 296, frontage_m: 90, depth_m: 70, state: formed, note: "In camp." }
+      - { t: "-202-10-19T06:30", at: [8.63500, 36.07346], facing: 296, frontage_m: 90, depth_m: 70, state: moving }
+      - { t: "-202-10-19T07:45", at: [8.61284, 36.08131], facing: 296, frontage_m: 2200, depth_m: 60, state: formed, note: "The men who came back from Italy with him, more than a stade behind (Polybius 15.11.2). Livy says that most were from Bruttium and followed under compulsion (30.33)." }
+      - { t: "-202-10-19T11:10", at: [8.61274, 36.08135], facing: 296, frontage_m: 2200, depth_m: 60, state: formed, note: "By Hannibal's order the front ranks level their spears at their own fleeing comrades (Polybius 15.13.9)." }
+      - { t: "-202-10-19T12:20", at: [8.61234, 36.08151], facing: 296, frontage_m: 2500, depth_m: 60, state: formed }
+      - { t: "-202-10-19T12:30", at: [8.61184, 36.08170], facing: 296, frontage_m: 2500, depth_m: 60, state: engaged, note: "'Nearly equal in numbers as well as in spirit and bravery' to the Romans (Polybius 15.14.6)." }
+      - { t: "-202-10-19T13:30", at: [8.61194, 36.08167], facing: 296, frontage_m: 2500, depth_m: 60, state: engaged, note: "Attacked from behind by the horsemen (Polybius 15.14.8)." }
+      - { t: "-202-10-19T14:05", at: [8.61204, 36.08163], facing: 296, frontage_m: 1900, depth_m: 60, state: destroyed, note: "Most are cut down in their ranks. Few who flee escape, since the ground is level and the horsemen are close (Polybius 15.14.8)." }
+  - id: carthaginian-horse
+    side: carthaginians
+    name: "Carthaginian horse"
+    short: "Carthaginian horse"
+    type: cavalry
+    track:
+      - { t: "-202-10-18T08:00", at: [8.63633, 36.07400], facing: 296, frontage_m: 90, depth_m: 70, state: formed, note: "In camp." }
+      - { t: "-202-10-19T06:20", at: [8.63633, 36.07400], facing: 296, frontage_m: 90, depth_m: 70, state: moving }
+      - { t: "-202-10-19T07:45", at: [8.61566, 36.09443], facing: 296, frontage_m: 420, depth_m: 60, state: formed, note: "On the right wing (Polybius 15.11.3). Its number is not told." }
+      - { t: "-202-10-19T09:38", at: [8.61566, 36.09443], facing: 296, frontage_m: 420, depth_m: 60, state: engaged }
+      - { t: "-202-10-19T09:45", at: [8.61651, 36.09420], facing: 296, frontage_m: 420, depth_m: 60, state: routed, note: "Driven to headlong flight (Polybius 15.12.6)." }
+      - { t: "-202-10-19T10:28", at: [8.65516, 36.08814], facing: 296, frontage_m: 420, depth_m: 60, state: routed }
+      - { t: "-202-10-19T10:45", at: [8.66486, 36.08781], facing: 296, frontage_m: 420, depth_m: 60, state: gone }
+  - id: tychaeus-horse
+    side: carthaginians
+    name: "Numidian horse on Hannibal's side"
+    short: "Numidian horse"
+    type: cavalry
+    track:
+      - { t: "-202-10-18T08:00", at: [8.63633, 36.07346], facing: 296, frontage_m: 90, depth_m: 70, state: formed, note: "In camp." }
+      - { t: "-202-10-19T06:20", at: [8.63633, 36.07346], facing: 296, frontage_m: 90, depth_m: 70, state: moving }
+      - { t: "-202-10-19T07:45", at: [8.60183, 36.07143], facing: 296, frontage_m: 420, depth_m: 60, state: formed, note: "On the left wing (Polybius 15.11.3). Tychaeus, a relative of King Syphax, brought 2,000 of them (Polybius 15.3.5-7)." }
+      - { t: "-202-10-19T08:20", at: [8.59783, 36.07301], facing: 296, frontage_m: 420, depth_m: 60, state: engaged, note: "Both sides' Numidians skirmish (Polybius 15.12.1)." }
+      - { t: "-202-10-19T09:05", at: [8.60103, 36.07174], facing: 296, frontage_m: 420, depth_m: 60, state: engaged, note: "Their own elephants run in among them (Polybius 15.12.2)." }
+      - { t: "-202-10-19T09:22", at: [8.60258, 36.07103], facing: 296, frontage_m: 420, depth_m: 60, state: routed }
+      - { t: "-202-10-19T10:12", at: [8.63026, 36.05085], facing: 296, frontage_m: 420, depth_m: 60, state: routed }
+      - { t: "-202-10-19T10:30", at: [8.63655, 36.04486], facing: 296, frontage_m: 420, depth_m: 60, state: gone }
+  - id: captives
+    side: carthaginians
+    name: "Prisoners"
+    short: "Prisoners"
+    type: crowd
+    strength: 20000
+    track:
+      - { t: "-202-10-19T14:30", at: [8.61302, 36.08325], facing: 296, frontage_m: 300, depth_m: 120, state: captured, note: "Nearly as many as the 20,000 dead (Polybius 15.14.9). Livy says the same, Appian 8,500." }
+      - { t: "-202-10-19T15:00", at: [8.61302, 36.08325], facing: 296, frontage_m: 300, depth_m: 120, state: captured }
+      - { t: "-202-10-19T17:00", at: [8.59020, 36.09528], facing: 296, frontage_m: 300, depth_m: 120, state: captured, note: "Drawn on the way to the Roman camp, which is a guess." }
+    later: "Polybius does not say what became of them. Livy tells of two hundred, chosen by Carthage's envoys, who were to be given back without ransom once there was peace (30.43). Captives were commonly sold as slaves, as Scipio had done that year with the people of the towns he stormed (Polybius 15.4.1-2)."
+people:
+  - id: hannibal
+    name: "Hannibal"
+    role: "Commander of Carthage's army. He is over forty-five, left home at nine, and has just come back from the war in Italy (Polybius 15.19.3)."
+    side: carthaginians
+    commander: hannibal
+    mounted: true
+    track:
+      - { t: "-202-10-18T08:00", at: [8.63500, 36.07400] }
+      - { t: "-202-10-18T10:00", at: [8.63500, 36.07400] }
+      - { t: "-202-10-18T10:40", at: [8.60467, 36.08600] }
+      - { t: "-202-10-18T12:00", at: [8.60467, 36.08600] }
+      - { t: "-202-10-18T12:40", at: [8.63500, 36.07400] }
+      - { t: "-202-10-19T06:30", at: [8.63500, 36.07400] }
+      - { t: "-202-10-19T07:45", with: veterans }
+      - { t: "-202-10-19T14:00", with: veterans }
+      - { t: "-202-10-19T14:40", at: [8.64500, 36.06859] }
+      - { t: "-202-10-19T15:30", at: [8.67501, 36.05057] }
+    events:
+      - { t: "-202-10-18T10:40", kind: action, text: "He meets Scipio with one interpreter between them. 'I, then, am that Hannibal who after the battle of Cannae became master of almost the whole of Italy.' He offers Sicily, Sardinia and Spain for peace (Polybius 15.6.3-15.7.9)." }
+      - { t: "-202-10-19T07:50", kind: command, text: "He goes round the men who were with him in Italy and begs them to remember their seventeen years together (Polybius 15.11.6)." }
+      - { t: "-202-10-19T15:30", kind: leaves, text: "He rides for Hadrumetum on the coast with a few horsemen and does not stop on the way (Polybius 15.15.3)." }
+    later: "He told the council in Carthage that the war was lost (Livy 30.35), and when a senator spoke against the peace he pulled him down from the platform (Polybius 15.19.2). Nepos has him reach Hadrumetum, about 300 miles away, in two days and two nights, with some Numidians plotting against him on the road (Hannibal 6)."
+  - id: scipio
+    name: "Publius Cornelius Scipio"
+    role: "Commander of the Roman army in Africa. He took Spain from Carthage, and as a young man survived the defeat at Cannae."
+    side: romans
+    mounted: true
+    track:
+      - { t: "-202-10-18T08:00", at: [8.57200, 36.09600] }
+      - { t: "-202-10-18T10:00", at: [8.57200, 36.09600] }
+      - { t: "-202-10-18T10:40", at: [8.60333, 36.08600] }
+      - { t: "-202-10-18T12:00", at: [8.60333, 36.08600] }
+      - { t: "-202-10-18T12:40", at: [8.57200, 36.09600] }
+      - { t: "-202-10-19T06:15", at: [8.57200, 36.09600] }
+      - { t: "-202-10-19T07:45", with: hastati }
+      - { t: "-202-10-19T17:00", with: hastati }
+    events:
+      - { t: "-202-10-18T11:30", kind: action, text: "'Either put yourselves and your country at our mercy or fight and conquer us' (Polybius 15.8.14)." }
+      - { t: "-202-10-19T07:50", kind: command, text: "He rides along the lines and speaks to the soldiers (Polybius 15.10)." }
+      - { t: "-202-10-19T11:42", kind: command, text: "He has the bugle call back the men who are chasing the enemy, sends the wounded to the rear and makes one long line (Polybius 15.14.3-4)." }
+    later: "He was given a triumph in Rome and the name Africanus (Livy 30.45)."
+  - id: masinissa
+    name: "Masinissa"
+    role: "A Numidian king. He fought for Carthage in Spain and then changed sides, and has just taken the kingdom of Syphax (Polybius 15.5.13)."
+    side: romans
+    mounted: true
+    track:
+      - { t: "-202-10-18T08:00", with: masinissa-horse }
+      - { t: "-202-10-19T17:00", with: masinissa-horse }
+    events:
+      - { t: "-202-10-19T09:05", kind: command, text: "He attacks at the moment when the elephants run into the enemy's horse (Polybius 15.12.2)." }
+    later: "The peace gave him back all that had belonged to him and his ancestors (Polybius 15.18.5)."
+  - id: laelius
+    name: "Gaius Laelius"
+    role: "Commander of the Italian horse on the left wing (Polybius 15.9.8). Appian puts him on the right (Punic Wars 41)."
+    side: romans
+    mounted: true
+    track:
+      - { t: "-202-10-18T08:00", with: laelius-horse }
+      - { t: "-202-10-19T17:00", with: laelius-horse }
+  - id: tychaeus
+    name: "Tychaeus"
+    role: "A Numidian and a relative of King Syphax, who is a prisoner of the Romans. Hannibal persuaded him to come with 2,000 horsemen (Polybius 15.3.5-7)."
+    side: carthaginians
+    mounted: true
+    track:
+      - { t: "-202-10-18T08:00", with: tychaeus-horse }
+      - { t: "-202-10-19T10:12", with: tychaeus-horse }
+    events:
+      - { t: "-202-10-19T10:12", kind: leaves, text: "With the horse in flight." }
+    later: "Polybius does not name him again."
+moments:
+  - t: "-202-10-18T08:00"
+    title: "Two camps on a plain"
+    body:
+      - "Rome and Carthage have been at war for sixteen years. Hannibal has marched through Italy and beaten one Roman army after another, but never took Rome. Now a Roman army under Publius Scipio is in Africa, and Carthage has called Hannibal home."
+      - "A peace was nearly settled when the Carthaginians broke it (Polybius 15.8.7-10). Since then Scipio has gone from town to town and taken them by storm, and he has the people of each sold as slaves, even where they offer to give themselves up (Polybius 15.4.1-2). The Carthaginians beg Hannibal to fight. He has marched inland to a town called Zama, and from there to a hill facing Scipio's camp (Polybius 15.5-6)."
+      - "Three spies whom Hannibal sent out were caught. Scipio had them shown round his camp, gave them food for the road and sent them back (Polybius 15.5.4-7)."
+    doubt: "Where the battle was fought is not known. The map follows Johannes Kromayer and Georg Veith, who in 1912 proposed a plain about 18 km from El Kef in Tunisia. Veith wrote himself that it cannot be proved. The notes give the other places."
+    view: { center: [8.60400, 36.08400], size_km: [9.5, 6] }
+  - t: "-202-10-18T10:40"
+    title: "The generals talk"
+    body:
+      - "Hannibal has asked for a meeting. Each rides out with a few horsemen and leaves them behind, and the two meet with only an interpreter (Polybius 15.6.3)."
+      - "Hannibal offers what Rome has already won: Sicily, Sardinia, Spain and the islands between Italy and Africa. He warns Scipio that luck turns. Scipio answers that Carthage promised more than this in the peace that it broke, and that a better offer now would reward it for that. 'Either put yourselves and your country at our mercy or fight and conquer us' (Polybius 15.7-8)."
+    doubt: "Nobody else heard what was said. The speeches are as Polybius wrote them half a century later."
+  - t: "-202-10-18T20:00"
+    title: "A camp without water"
+    body:
+      - "Scipio's camp has water within a javelin's throw. Hannibal's hill lies too far from any, and his men suffer from it (Polybius 15.5.14, 15.6.2)."
+      - "Appian, who wrote more than three centuries later, has the soldiers dig for water all night and find little, and Scipio attack them while they are still tired (Punic Wars 40). In Polybius both armies come out of their own will the next morning."
+    view: { center: [8.63500, 36.07400], size_km: [4, 2.8] }
+  - t: "-202-10-19T06:20"
+    title: "Daybreak"
+    body:
+      - "At daybreak both generals lead out their armies (Polybius 15.9.2). Polybius does not give their sizes. Modern writers mostly reckon with about 30,000 men on Scipio's side and 40,000 on Hannibal's. Hannibal has more foot, and Scipio more horse."
+      - "That is new. At Cannae, fourteen years ago, Hannibal's horsemen decided the battle. Since then Masinissa, a Numidian king who used to fight for Carthage, has gone over to Rome, and he has brought Scipio 4,000 horsemen and 6,000 foot (Polybius 15.5.12-13)."
+    facts: [["Roman side", "about 30,000 (modern estimate)"], ["Carthaginian side", "about 40,000 (modern estimate)"]]
+    doubt: "No ancient writer gives the day. The 19th of October is often printed. Zonaras, a Byzantine writer who shortened Dio, has an eclipse of the sun trouble Hannibal's men (9.14), and NASA's catalogue has one on that day, though it was total only far to the south. That the date comes from there is our guess. All hours are a sketch, too."
+    view: { center: [8.60400, 36.08400], size_km: [9.5, 6] }
+  - t: "-202-10-19T07:50"
+    title: "Lanes for the elephants"
+    body:
+      - "Hannibal puts more than eighty elephants in front. Behind them stand about 12,000 hired men, Ligurians, Celts, Balearic Islanders and Moors, then the Carthaginians and Libyans, and well behind those the men who fought for him in Italy (Polybius 15.11.1-2)."
+      - "Roman foot usually stands like the dark squares of a chessboard, in three lines whose gaps are covered by the line behind. Today Scipio puts each company straight behind the one before it, so that open lanes run through the whole army. Light troops fill them, with orders to run back or step aside when the elephants come (Polybius 15.9.6-10)."
+      - "Laelius leads the Italian horse on Scipio's left and Masinissa his Numidians on the right. Hannibal has Carthaginian horse against the one, and other Numidians against the other."
+    view: { center: [8.60605, 36.08400], size_km: [6, 4.2] }
+  - t: "-202-10-19T09:00"
+    title: "The elephants"
+    body:
+      - "Hannibal orders the drivers to charge. Trumpets and bugles sound from all sides, and some of the animals take fright at once and run back into Hannibal's own Numidian horsemen. Masinissa attacks in the same moment (Polybius 15.12.1-2)."
+      - "The others fall on the light troops in the middle, and men and animals suffer much. Then they break away in terror. Some run down the open lanes and out behind the army. Others turn along the front to the north, where the Italian horsemen drive them off with javelins (Polybius 15.12.3-4)."
+    doubt: "How the elephants were shared out is not told. The map draws them in two groups."
+  - t: "-202-10-19T09:38"
+    title: "The horsemen ride away"
+    body:
+      - "On the other wing Laelius uses the confusion and charges the Carthaginian horse, which breaks. Both he and Masinissa chase the beaten horsemen off the field (Polybius 15.12.5-6)."
+      - "Hannibal's foot now has no horse to cover it, but for the moment the Roman foot has none either."
+    view: { center: [8.61674, 36.07977], size_km: [8.5, 6] }
+  - t: "-202-10-19T10:00"
+    title: "The first lines meet"
+    body:
+      - "The two bodies of foot walk towards each other. Only Hannibal's men from Italy stay where they are. The Romans shout and strike their spears on their shields. The hired men opposite call out in many languages (Polybius 15.12.7-9)."
+      - "They fight well, and at first many Romans are wounded. But the Romans behind push up and cheer their comrades on, while the Carthaginians in the second line hang back and give the hired men no help (Polybius 15.13.1-3)."
+    view: { center: [8.60775, 36.08332], size_km: [4.6, 3.2] }
+  - t: "-202-10-19T10:50"
+    title: "Hannibal's lines fight each other"
+    body:
+      - "The hired men give way. They believe that they have been betrayed, and on their way back they attack the Carthaginians. These now have to fight their own hired men and the Romans at once. They do it with such courage that the first Roman line falls into disorder and the second has to come to its help (Polybius 15.13.4-7)."
+      - "Most of both lines are killed between them. Those who run to Hannibal's last line find its spears levelled at them, by his order, and have to flee round its ends (Polybius 15.13.8-10)."
+  - t: "-202-10-19T11:42"
+    title: "Scipio stops"
+    body:
+      - "Between Scipio and the last line lies ground so covered with dead men, blood and weapons that no army could cross it in order. He has the bugle call back those who are chasing the enemy, and the wounded carried to the rear (Polybius 15.14.1-3)."
+      - "Then he makes one long line of the three. The men of the first take the centre, and the older soldiers go to both ends (Polybius 15.14.3-4). Hannibal does not attack while this goes on. No source says why."
+  - t: "-202-10-19T12:30"
+    title: "Equal against equal"
+    body:
+      - "The Romans climb over the dead and the two lines meet. They are nearly equal in numbers, courage and arms. For a long time neither gives way, 'the men falling where they stood out of determination' (Polybius 15.14.5-6)."
+      - "Many on both sides are old soldiers. Livy says of Hannibal's that most came from Bruttium, in the toe of Italy, and had followed him to Africa under compulsion (30.33)."
+    view: { center: [8.60974, 36.08253], size_km: [4.2, 3] }
+  - t: "-202-10-19T13:30"
+    title: "The horsemen come back"
+    body:
+      - "Masinissa and Laelius return from their pursuit 'providentially at the proper moment', as Polybius puts it, and ride into Hannibal's last line from behind. Most of its men are killed in their ranks. The plain is level and the horsemen are close, so few who run get away (Polybius 15.14.7-8)."
+      - "Hannibal escapes with a few horsemen (Polybius 15.15.3)."
+    doubt: "Appian tells of a very different battle, in which Hannibal fights Scipio and then Masinissa in person (Punic Wars 45-46). The map does not follow him."
+  - t: "-202-10-19T15:00"
+    title: "The dead and the captured"
+    body:
+      - "Polybius counts more than 1,500 Roman dead, and 20,000 on Hannibal's side with nearly as many taken prisoner (15.14.9). Livy has much the same (30.35). Appian gives 2,500 Romans and more of Masinissa's men, against 25,000 killed and 8,500 captured (Punic Wars 48). No account from the side of Carthage has come down to us."
+      - "The Romans plunder Hannibal's camp and go back to their own (Polybius 15.15.2). Nobody writes what became of most of the prisoners."
+    facts: [["Roman dead", "over 1,500 (Polybius)"], ["Carthaginian dead", "about 20,000 (Polybius)"], ["Prisoners", "nearly 20,000 (Polybius)"]]
+    view: { center: [8.60400, 36.08400], size_km: [9.5, 6] }
+  - t: "-202-10-19T16:30"
+    title: "What the peace cost"
+    body:
+      - "Hannibal himself tells Carthage to accept Scipio's terms. The city keeps its laws and its land in Africa. It gives up all its elephants and all its warships but ten, pays 10,000 talents over fifty years, hands over a hundred hostages between fourteen and thirty years old, and may not go to war even in Africa without asking Rome (Polybius 15.18-19)."
+      - "Carthage hands back 4,000 prisoners. Scipio has its warships burnt out at sea, and some of Livy's sources say there were 500. The men who had deserted from the Roman side fare worst. Those from the Latin towns are beheaded, and the Romans are crucified (Livy 30.43)."
+      - "Carthage is no longer a great power. Fifty-six years later Rome destroys the city."
+notes:
+  - "The battle on the map follows Polybius (15.3-19), who wrote about half a century later and was close to Scipio's family. Livy (30.29-45) mostly agrees with him. Appian (Punic Wars 36-48) and Zonaras (9.14) tell quite different battles, which the map does not draw."
+  - "The place. Polybius puts Scipio's camp at a town called Naragara, often sought near Sakiet Sidi Youssef on today's Algerian border. Appian names Cilla, a place that is not known. Zama is where Hannibal camped a few days earlier, and Nepos uses the name for the battle. Veith's place on the map, south of El Kef, fits what Polybius says of the ground: two hills at most 30 stades apart, one with water, and level land between. He drew it in the Schlachten-Atlas and called it open to discussion. Pareti proposed a plain close to El Kef, and Duncan Ross Kbor Klib, some 55 km further east; of Ross's text we saw only excerpts. English Wikipedia calls the plain south of El Kef 'generally, but not universally' accepted."
+  - "The positions were read by eye from Veith's plan, which we laid over today's relief, and may be some hundred metres off his own. The lines have his length, about 2.2 km. The distances between the lines before they met are our guess, and so is the way of every pursuit."
+  - "The hours are a sketch. The only one in Polybius is daybreak."
+  - "Elephants are drawn with the sign for horsemen, because the atlas has none for them."
+sources:
+  - { title: "Polybius, Histories 15.1-19, trans. W. R. Paton (Loeb), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/15*.html" }
+  - { title: "Livy, History of Rome 30.29-45, trans. Canon Roberts, on Wikisource", url: "https://en.wikisource.org/wiki/From_the_Founding_of_the_City/Book_30" }
+  - { title: "Appian, The Punic Wars 36-50, trans. H. White, on Livius", url: "https://www.livius.org/sources/content/appian/appian-the-punic-wars/" }
+  - { title: "Cornelius Nepos, Hannibal 6" }
+  - { title: "Zonaras 9.14, in Cassius Dio, Roman History 17, trans. E. Cary (Loeb), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/17*.html" }
+  - { title: "J. Kromayer and G. Veith, Antike Schlachtfelder III.2 (1912), on Zama" }
+  - { title: "J. Kromayer and G. Veith, Schlachten-Atlas zur antiken Kriegsgeschichte, Römische Abteilung 2 (1922), sheet 8, at Heidelberg University Library", url: "https://digi.ub.uni-heidelberg.de/diglit/kromayer1922lfg2" }
+  - { title: "NASA, Five Millennium Catalog of Solar Eclipses, -0299 to -0200", url: "https://eclipse.gsfc.nasa.gov/SEcat5/SE-0299--0200.html" }
+  - { title: "Wikipedia, Battle of Zama", url: "https://en.wikipedia.org/wiki/Battle_of_Zama" }

@@ -1,0 +1,868 @@
+id: austerlitz-1805
+name: Battle of Austerlitz
+kind: battle
+summary: >-
+  A year to the day after his coronation, Napoleon lets the armies of Russia and Austria come down from the Pratzen heights to attack his weak right wing. Then he climbs the heights they have left and cuts their army in two. The people of the villages between the lines hide in their cellars.
+checked: true
+war: napoleonic-wars
+step: 2
+start: 1805-12-01T21:00
+end: 1805-12-03T14:00
+view:
+  center: [16.7650, 49.1360]
+  size_km: [18, 15]
+sides:
+  - { id: french, name: French army, ink: navy, polities: [france] }
+  - { id: russians, name: Russian army, ink: green, polities: [russia] }
+  - { id: austrians, name: Austrian army, ink: red, polities: [austria] }
+  - { id: villagers, name: People of the villages, ink: brown }
+
+units:
+  # Austrians and Russians, left wing
+  - id: kienmayer-foot
+    side: austrians
+    name: "Five battalions of Croats, the infantry of Kienmayer's advanced guard"
+    short: "Croats"
+    type: infantry
+    echelon: brigade
+    track:
+      - { t: 1805-12-01T21:00, at: [16.75325, 49.103], facing: 270, state: formed, frontage_m: 500, depth_m: 140, note: "In front of Aujest since nine in the evening. They are to clear Telnitz for the first column (Stutterheim)" }
+      - { t: 1805-12-02T06:30, at: [16.75325, 49.103], facing: 270, state: formed, frontage_m: 500, depth_m: 140 }
+      - { t: 1805-12-02T07:00, at: [16.73563, 49.10327], facing: 270, state: moving, frontage_m: 500, depth_m: 140 }
+      - { t: 1805-12-02T07:20, at: [16.72739, 49.10237], facing: 270, state: engaged, frontage_m: 500, depth_m: 140, note: "They go for the hill in front of Telnitz and the vineyards behind it. French sharpshooters lie in the ditches" }
+      - { t: 1805-12-02T08:15, at: [16.72739, 49.10237], facing: 270, state: engaged, frontage_m: 500, depth_m: 140, note: "They have fought alone for over an hour. Two thirds of the first Szekler battalion are killed or wounded (Stutterheim)" }
+      - { t: 1805-12-02T08:35, at: [16.71779, 49.10192], facing: 270, state: engaged, frontage_m: 360, depth_m: 140, note: "With the first Russian column they take the village" }
+      - { t: 1805-12-02T09:00, at: [16.72191, 49.10147], facing: 280, state: engaged, frontage_m: 360, depth_m: 140 }
+      - { t: 1805-12-02T09:30, at: [16.71779, 49.10192], facing: 290, state: formed, frontage_m: 360, depth_m: 140 }
+      - { t: 1805-12-02T13:30, at: [16.71779, 49.10192], facing: 290, state: formed, frontage_m: 360, depth_m: 140 }
+      - { t: 1805-12-02T14:30, at: [16.70238, 49.0894], facing: 20, state: moving, frontage_m: 290, depth_m: 140 }
+      - { t: 1805-12-02T15:30, at: [16.7275, 49.082], facing: 150, state: moving, frontage_m: 200, depth_m: 300 }
+      - { t: 1805-12-02T16:30, at: [16.76, 49.07], facing: 20, state: formed, frontage_m: 360, depth_m: 140, note: "Halted on the heights in front of Neuhof" }
+      - { t: 1805-12-02T18:00, at: [16.78057, 49.05022], facing: 120, state: gone, frontage_m: 360, depth_m: 140 }
+  - id: kienmayer-horse
+    side: austrians
+    name: "Kienmayer's cavalry, 22 weak Austrian squadrons and ten of Cossacks"
+    short: "Kienmayer"
+    type: cavalry
+    echelon: division
+    track:
+      - { t: 1805-12-01T21:00, at: [16.76011, 49.1021], facing: 270, state: formed, frontage_m: 650, depth_m: 140 }
+      - { t: 1805-12-02T06:40, at: [16.76011, 49.1021], facing: 270, state: formed, frontage_m: 650, depth_m: 140 }
+      - { t: 1805-12-02T07:25, at: [16.73563, 49.10696], facing: 280, state: formed, frontage_m: 650, depth_m: 140, note: "Hussars and Cossacks watch both flanks of the infantry" }
+      - { t: 1805-12-02T08:50, at: [16.72753, 49.10777], facing: 280, state: formed, frontage_m: 650, depth_m: 140 }
+      - { t: 1805-12-02T09:40, at: [16.70819, 49.10417], facing: 300, state: formed, frontage_m: 860, depth_m: 140, note: "Through Telnitz and drawn up on the plain behind it, facing the French dragoons across a few hundred metres (Stutterheim)" }
+      - { t: 1805-12-02T13:30, at: [16.70819, 49.10417], facing: 300, state: formed, frontage_m: 860, depth_m: 140 }
+      - { t: 1805-12-02T14:15, at: [16.73439, 49.11019], facing: 30, state: formed, frontage_m: 860, depth_m: 140, note: "Back through Telnitz, to cover the flank of the Russian infantry on the plain towards Sokolnitz" }
+      - { t: 1805-12-02T14:50, at: [16.70856, 49.08985], facing: 40, state: engaged, frontage_m: 360, depth_m: 140, note: "O'Reilly's light horse hold the hill behind Telnitz under grapeshot, so that the Russian foot can get away (Stutterheim)" }
+      - { t: 1805-12-02T15:45, at: [16.70787, 49.0894], facing: 40, state: engaged, frontage_m: 360, depth_m: 140 }
+      - { t: 1805-12-02T16:10, at: [16.7275, 49.082], facing: 150, state: moving, frontage_m: 200, depth_m: 300, note: "They cross the dam last" }
+      - { t: 1805-12-02T16:40, at: [16.76, 49.0727], facing: 20, state: formed, frontage_m: 500, depth_m: 140 }
+      - { t: 1805-12-02T18:00, at: [16.77645, 49.05022], facing: 120, state: gone, frontage_m: 500, depth_m: 140 }
+  - id: column-1
+    side: russians
+    name: "First column, Lieutenant General Dokhturov: 24 battalions"
+    short: "1st column"
+    type: infantry
+    echelon: corps
+    strength: 13700
+    track:
+      - { t: 1805-12-01T21:00, at: [16.77053, 49.11685], facing: 270, state: formed, frontage_m: 940, depth_m: 360, note: "On the heights above Aujest and Hostieradek" }
+      - { t: 1805-12-02T07:00, at: [16.77053, 49.11685], facing: 270, state: formed, frontage_m: 940, depth_m: 360, note: "Leaves the heights by battalions, half a company wide" }
+      - { t: 1805-12-02T07:45, at: [16.75874, 49.10615], facing: 250, state: moving, frontage_m: 290, depth_m: 860 }
+      - { t: 1805-12-02T08:20, at: [16.73425, 49.10192], facing: 270, state: engaged, frontage_m: 500, depth_m: 500, note: "Comes up behind the Croats. One battalion joins the attack" }
+      - { t: 1805-12-02T08:35, at: [16.72589, 49.10147], facing: 270, state: engaged, frontage_m: 650, depth_m: 430 }
+      - { t: 1805-12-02T09:00, at: [16.73014, 49.10183], facing: 280, state: engaged, frontage_m: 650, depth_m: 430, note: "The French are back in the village and drive its garrison out through the fog" }
+      - { t: 1805-12-02T09:30, at: [16.72465, 49.10282], facing: 290, state: formed, frontage_m: 720, depth_m: 430, note: "Telnitz is taken again. Buxhoevden, who commands the left wing, waits for the second column" }
+      - { t: 1805-12-02T13:30, at: [16.72465, 49.10282], facing: 290, state: formed, frontage_m: 720, depth_m: 430 }
+      - { t: 1805-12-02T14:15, at: [16.74502, 49.1048], facing: 70, state: moving, frontage_m: 290, depth_m: 860, note: "Too late to help the centre, it goes back the way it came" }
+      - { t: 1805-12-02T14:30, at: [16.74777, 49.10435], facing: 80, state: engaged, frontage_m: 290, depth_m: 720, note: "Vandamme's men come down from the chapel into Aujest. Buxhoevden gets through with a few battalions. About 4,000 men are taken in and around the village (Stutterheim)" }
+      - { t: 1805-12-02T14:50, at: [16.73453, 49.10174], facing: 60, state: routed, frontage_m: 430, depth_m: 290, note: "The rest falls back between Telnitz and the pond. Dokhturov restores some order" }
+      - { t: 1805-12-02T15:20, at: [16.71477, 49.09679], facing: 200, state: moving, frontage_m: 150, depth_m: 360 }
+      - { t: 1805-12-02T15:35, at: [16.71444, 49.08925], facing: 160, state: moving, frontage_m: 120, depth_m: 900, note: "Over the dam between the two ponds. No more than two men can walk abreast (Stutterheim)" }
+      - { t: 1805-12-02T16:00, at: [16.7275, 49.082], facing: 130, state: moving, frontage_m: 150, depth_m: 700 }
+      - { t: 1805-12-02T16:30, at: [16.76274, 49.0673], facing: 20, strength: 8000, state: formed, frontage_m: 720, depth_m: 360, note: "At least 8,000 men are across. It is getting dark (Stutterheim)" }
+      - { t: 1805-12-02T18:00, at: [16.78468, 49.04752], facing: 120, state: gone, frontage_m: 200, depth_m: 1500 }
+  - id: column-1-lost
+    side: russians
+    name: "Men of the first column cut off in Aujest"
+    short: "Cut off at Aujest"
+    type: infantry
+    strength: 4000
+    track:
+      - { t: 1805-12-02T14:30, at: [16.75751, 49.10399], facing: 40, state: engaged, frontage_m: 360, depth_m: 220 }
+      - { t: 1805-12-02T14:45, at: [16.75023, 49.10012], facing: 220, state: routed, frontage_m: 360, depth_m: 220, note: "Some give themselves up in the village. Others run onto the ice of the Satschan pond" }
+      - { t: 1805-12-02T15:20, at: [16.75023, 49.10012], facing: 220, state: captured, frontage_m: 360, depth_m: 220 }
+      - { t: 1805-12-02T17:00, at: [16.76396, 49.10894], facing: 0, state: gone, frontage_m: 360, depth_m: 220 }
+  - id: column-2
+    side: russians
+    name: "Second column, Lieutenant General Langeron, without Kamensky's brigade"
+    short: "2nd column"
+    type: infantry
+    echelon: corps
+    strength: 7500
+    track:
+      - { t: 1805-12-01T21:00, at: [16.76764, 49.12534], facing: 270, state: formed, frontage_m: 860, depth_m: 360, note: "Bivouac on the heights" }
+      - { t: 1805-12-02T07:00, at: [16.76764, 49.12534], facing: 270, state: formed, frontage_m: 860, depth_m: 360 }
+      - { t: 1805-12-02T07:20, at: [16.76668, 49.12255], facing: 240, state: formed, frontage_m: 500, depth_m: 500, note: "Austrian and Russian cavalry crosses its path, sent to the wrong place in the night. Langeron has to wait" }
+      - { t: 1805-12-02T08:15, at: [16.76668, 49.12255], facing: 240, state: formed, frontage_m: 500, depth_m: 500 }
+      - { t: 1805-12-02T08:50, at: [16.73894, 49.11095], facing: 280, state: engaged, frontage_m: 500, depth_m: 430, note: "Guns fire across the brook at Sokolnitz, \"a tolerably smart cannonade\" (Stutterheim)" }
+      - { t: 1805-12-02T09:15, at: [16.72659, 49.11275], facing: 280, state: engaged, frontage_m: 500, depth_m: 360 }
+      - { t: 1805-12-02T09:40, at: [16.72096, 49.11284], facing: 280, state: engaged, frontage_m: 500, depth_m: 360, note: "Into the village together with the third column. In the fog they are entangled with each other" }
+      - { t: 1805-12-02T13:30, at: [16.72096, 49.11284], facing: 280, state: engaged, frontage_m: 500, depth_m: 360 }
+      - { t: 1805-12-02T14:30, at: [16.72728, 49.11122], facing: 150, state: routed, frontage_m: 430, depth_m: 290, note: "Part of the column is surrounded, the rest falls back on the first" }
+      - { t: 1805-12-02T15:00, at: [16.72287, 49.10219], facing: 200, state: routed, frontage_m: 330, depth_m: 260 }
+      - { t: 1805-12-02T15:35, at: [16.71491, 49.09661], facing: 160, state: moving, frontage_m: 100, depth_m: 500 }
+      - { t: 1805-12-02T16:10, at: [16.72887, 49.08155], facing: 130, state: moving, frontage_m: 150, depth_m: 700 }
+      - { t: 1805-12-02T16:40, at: [16.7696, 49.0682], facing: 20, state: formed, frontage_m: 430, depth_m: 290 }
+      - { t: 1805-12-02T18:00, at: [16.79154, 49.04752], facing: 120, state: gone, frontage_m: 200, depth_m: 1200 }
+  - id: kamensky
+    side: russians
+    name: "Major General Kamensky's brigade, six battalions, the tail of the second column"
+    short: "Kamensky"
+    type: infantry
+    echelon: brigade
+    strength: 3000
+    track:
+      - { t: 1805-12-01T21:00, at: [16.77588, 49.12705], facing: 270, state: formed, frontage_m: 500, depth_m: 180 }
+      - { t: 1805-12-02T08:15, at: [16.77588, 49.12705], facing: 270, state: formed, frontage_m: 500, depth_m: 180 }
+      - { t: 1805-12-02T09:00, at: [16.76627, 49.11986], facing: 230, state: moving, frontage_m: 360, depth_m: 220 }
+      - { t: 1805-12-02T09:40, at: [16.76764, 49.12166], facing: 0, state: moving, frontage_m: 500, depth_m: 180, note: "Hears the fighting behind him and turns his brigade round without waiting for an order" }
+      - { t: 1805-12-02T10:00, at: [16.76627, 49.1248], facing: 345, state: engaged, frontage_m: 500, depth_m: 180, note: "Attacks the French on the highest point of the heights from the south" }
+      - { t: 1805-12-02T11:15, at: [16.76627, 49.1239], facing: 345, state: engaged, frontage_m: 500, depth_m: 180, note: "Langeron comes back to see for himself, and sends for help. None comes in time" }
+      - { t: 1805-12-02T11:40, at: [16.77744, 49.11945], facing: 120, state: routed, frontage_m: 500, depth_m: 220, note: "Driven down the slope towards Hostieradek" }
+      - { t: 1805-12-02T13:00, at: [16.81303, 49.12497], facing: 90, state: moving, frontage_m: 500, depth_m: 220 }
+      - { t: 1805-12-02T15:00, at: [16.86365, 49.13587], facing: 280, state: gone, frontage_m: 500, depth_m: 220 }
+  - id: column-3
+    side: russians
+    name: "Third column, Lieutenant General Przybyszewski: 18 battalions"
+    short: "3rd column"
+    type: infantry
+    echelon: corps
+    strength: 11500
+    track:
+      - { t: 1805-12-01T21:00, at: [16.78017, 49.13725], facing: 270, state: formed, frontage_m: 860, depth_m: 360 }
+      - { t: 1805-12-02T07:15, at: [16.78017, 49.13725], facing: 270, state: formed, frontage_m: 860, depth_m: 360 }
+      - { t: 1805-12-02T08:50, at: [16.74281, 49.11805], facing: 280, state: moving, frontage_m: 500, depth_m: 500 }
+      - { t: 1805-12-02T09:30, at: [16.72525, 49.11805], facing: 280, state: engaged, frontage_m: 430, depth_m: 360, note: "Takes the castle and pushes into the village from the north" }
+      - { t: 1805-12-02T10:00, at: [16.72085, 49.11796], facing: 290, state: engaged, frontage_m: 500, depth_m: 360, note: "Its head is through and across the brook" }
+      - { t: 1805-12-02T13:30, at: [16.72085, 49.11796], facing: 290, state: engaged, frontage_m: 500, depth_m: 360, note: "Many of his men have no cartridges left" }
+      - { t: 1805-12-02T14:40, at: [16.71907, 49.1176], facing: 0, state: captured, frontage_m: 430, depth_m: 290, note: "Closed in from all sides. The general and 6,000 men of two columns lay down their arms (Stutterheim)" }
+      - { t: 1805-12-02T17:00, at: [16.71866, 49.11958], facing: 0, state: captured, frontage_m: 430, depth_m: 290 }
+      - { t: 1805-12-02T18:00, at: [16.70164, 49.13199], facing: 320, state: gone, frontage_m: 200, depth_m: 1500 }
+    later: "\"Many soldiers, now incessantly engaged in battle from 7 a.m. to 4 p.m., had no cartridges left. I could do nothing but retreat,\" Przybyszewski reports (English Wikipedia)."
+  # The allied centre
+  - id: miloradovich
+    side: russians
+    name: "Fourth column, its Russian part under Lieutenant General Miloradovich: 12 battalions"
+    short: "Miloradovich"
+    type: infantry
+    echelon: division
+    strength: 6000
+    track:
+      - { t: 1805-12-01T21:00, at: [16.7961, 49.144], facing: 270, state: formed, frontage_m: 650, depth_m: 220 }
+      - { t: 1805-12-02T08:00, at: [16.7961, 49.144], facing: 270, state: formed, frontage_m: 650, depth_m: 220, note: "Kutuzov, who has no trust in the plan, keeps the column where it is until the Tsar tells him to go" }
+      - { t: 1805-12-02T08:50, at: [16.76863, 49.14175], facing: 260, state: moving, frontage_m: 200, depth_m: 900, note: "Two battalions march ahead with an hour's start over nobody. No scouts are out in front" }
+      - { t: 1805-12-02T09:05, at: [16.76726, 49.14175], facing: 260, state: engaged, frontage_m: 500, depth_m: 360, note: "Before Pratzen they see French columns below them, coming up out of the fog" }
+      - { t: 1805-12-02T09:45, at: [16.77811, 49.14031], facing: 270, state: engaged, frontage_m: 720, depth_m: 250, note: "Driven out of the village. Generals Berg and Repninsky are wounded (Stutterheim)" }
+      - { t: 1805-12-02T10:45, at: [16.78662, 49.13833], facing: 280, state: engaged, frontage_m: 720, depth_m: 250 }
+      - { t: 1805-12-02T11:15, at: [16.79848, 49.13499], facing: 300, state: routed, frontage_m: 720, depth_m: 250 }
+      - { t: 1805-12-02T12:30, at: [16.81559, 49.14045], facing: 290, state: routed, frontage_m: 650, depth_m: 290, note: "Over the Rakowetz brook. Most of the guns stay behind, stuck in the clay" }
+      - { t: 1805-12-02T16:00, at: [16.823, 49.14], facing: 290, state: formed, frontage_m: 650, depth_m: 290 }
+      - { t: 1805-12-02T17:30, at: [16.88584, 49.13892], facing: 290, state: gone, frontage_m: 650, depth_m: 290 }
+  - id: kollowrath
+    side: austrians
+    name: "Fourth column, its Austrian part under Lieutenant General Kollowrath: 15 battalions, many of them recruits"
+    short: "Kollowrath"
+    type: infantry
+    echelon: division
+    strength: 9000
+    track:
+      - { t: 1805-12-01T21:00, at: [16.79258, 49.1385], facing: 270, state: formed, frontage_m: 860, depth_m: 220 }
+      - { t: 1805-12-02T08:50, at: [16.78942, 49.1367], facing: 260, state: formed, frontage_m: 720, depth_m: 360 }
+      - { t: 1805-12-02T09:30, at: [16.78571, 49.1367], facing: 270, state: moving, frontage_m: 940, depth_m: 220 }
+      - { t: 1805-12-02T10:00, at: [16.77519, 49.13604], facing: 250, state: engaged, frontage_m: 940, depth_m: 220, note: "Kutuzov sends the Austrian brigades to take the heights back. They climb under heavy fire, and lose men with every step (Stutterheim)" }
+      - { t: 1805-12-02T10:45, at: [16.7767, 49.13604], facing: 260, state: engaged, frontage_m: 940, depth_m: 220, note: "General Jurczik is badly wounded. The recruits of the Salzburg regiment hold out longest" }
+      - { t: 1805-12-02T11:20, at: [16.79216, 49.13302], facing: 280, state: routed, frontage_m: 860, depth_m: 250, note: "They give up the heights after about two hours, with 1,886 men killed or wounded (Stutterheim)" }
+      - { t: 1805-12-02T12:30, at: [16.81029, 49.13198], facing: 290, state: routed, frontage_m: 720, depth_m: 290 }
+      - { t: 1805-12-02T16:00, at: [16.84237, 49.13667], facing: 290, state: formed, frontage_m: 720, depth_m: 290 }
+      - { t: 1805-12-02T17:30, at: [16.86839, 49.13829], facing: 290, state: gone, frontage_m: 720, depth_m: 290 }
+  - id: hohenlohe
+    side: austrians
+    name: "Austrian cuirassiers under Prince Hohenlohe, part of Prince Johann Liechtenstein's cavalry column"
+    short: "Austrian cuirassiers"
+    type: cavalry
+    echelon: brigade
+    track:
+      - { t: 1805-12-01T21:00, at: [16.78497, 49.13051], facing: 270, state: formed, frontage_m: 500, depth_m: 140, note: "In the wrong place. An order of the night has sent the cavalry behind the third column (Slovák)" }
+      - { t: 1805-12-02T07:15, at: [16.78497, 49.13051], facing: 270, state: formed, frontage_m: 500, depth_m: 140 }
+      - { t: 1805-12-02T08:40, at: [16.78543, 49.16121], facing: 280, state: formed, frontage_m: 500, depth_m: 140 }
+      - { t: 1805-12-02T10:30, at: [16.7912, 49.14929], facing: 270, state: engaged, frontage_m: 500, depth_m: 140, note: "Charge the French beside the old vineyards to give the infantry time, and lose heavily" }
+      - { t: 1805-12-02T11:20, at: [16.79807, 49.14749], facing: 270, state: engaged, frontage_m: 500, depth_m: 140 }
+      - { t: 1805-12-02T12:30, at: [16.81779, 49.14675], facing: 280, state: formed, frontage_m: 500, depth_m: 140 }
+      - { t: 1805-12-02T16:00, at: [16.82877, 49.1454], facing: 280, state: formed, frontage_m: 500, depth_m: 140 }
+      - { t: 1805-12-02T17:30, at: [16.88021, 49.14495], facing: 280, state: gone, frontage_m: 500, depth_m: 140 }
+  - id: essen
+    side: russians
+    name: "Grand Duke Constantine's Uhlans under General Essen"
+    short: "Uhlans"
+    type: cavalry
+    echelon: brigade
+    track:
+      - { t: 1805-12-01T21:00, at: [16.79225, 49.1297], facing: 270, state: formed, frontage_m: 360, depth_m: 110 }
+      - { t: 1805-12-02T07:15, at: [16.79225, 49.1297], facing: 270, state: formed, frontage_m: 360, depth_m: 110 }
+      - { t: 1805-12-02T09:00, at: [16.79559, 49.1738], facing: 280, state: formed, frontage_m: 360, depth_m: 110 }
+      - { t: 1805-12-02T09:30, at: [16.77636, 49.17522], facing: 280, state: engaged, frontage_m: 360, depth_m: 110, note: "The uhlans charge as soon as they arrive, right through the French light horse and into the fire of two infantry divisions. Over 400 of them fall (Stutterheim)" }
+      - { t: 1805-12-02T09:50, at: [16.79958, 49.1747], facing: 100, state: routed, frontage_m: 360, depth_m: 140, note: "Essen is mortally wounded" }
+      - { t: 1805-12-02T12:30, at: [16.81287, 49.1708], facing: 280, state: formed, frontage_m: 290, depth_m: 110 }
+      - { t: 1805-12-02T15:00, at: [16.82877, 49.15079], facing: 280, state: formed, frontage_m: 290, depth_m: 110 }
+      - { t: 1805-12-02T17:30, at: [16.88584, 49.14908], facing: 280, state: gone, frontage_m: 290, depth_m: 110 }
+  - id: uvarov
+    side: russians
+    name: "Russian cavalry under General Uvarov"
+    short: "Uvarov"
+    type: cavalry
+    echelon: brigade
+    track:
+      - { t: 1805-12-01T21:00, at: [16.79774, 49.12961], facing: 270, state: formed, frontage_m: 430, depth_m: 110 }
+      - { t: 1805-12-02T07:15, at: [16.79774, 49.12961], facing: 270, state: formed, frontage_m: 430, depth_m: 110 }
+      - { t: 1805-12-02T09:00, at: [16.80215, 49.1744], facing: 280, state: formed, frontage_m: 430, depth_m: 110 }
+      - { t: 1805-12-02T09:45, at: [16.79391, 49.1762], facing: 280, state: engaged, frontage_m: 430, depth_m: 110, note: "Charges the French light horse south of the road, again and again" }
+      - { t: 1805-12-02T12:00, at: [16.80009, 49.17665], facing: 280, state: engaged, frontage_m: 430, depth_m: 110 }
+      - { t: 1805-12-02T13:30, at: [16.82107, 49.17857], facing: 280, state: engaged, frontage_m: 430, depth_m: 110 }
+      - { t: 1805-12-02T15:00, at: [16.83888, 49.18789], facing: 270, state: engaged, frontage_m: 430, depth_m: 110 }
+      - { t: 1805-12-02T17:00, at: [16.87434, 49.1717], facing: 270, state: moving, frontage_m: 430, depth_m: 110 }
+      - { t: 1805-12-02T18:00, at: [16.89009, 49.15628], facing: 290, state: gone, frontage_m: 430, depth_m: 110 }
+  - id: guard-foot
+    side: russians
+    name: "Infantry of the Russian Imperial Guard, Grand Duke Constantine, with the Guard's horse at first beside it"
+    short: "Russian Guard"
+    type: infantry
+    echelon: division
+    strength: 8000
+    track:
+      - { t: 1805-12-01T21:00, at: [16.84951, 49.15124], facing: 280, state: formed, frontage_m: 650, depth_m: 220, note: "In reserve. The grenadiers of the Guard have not arrived yet" }
+      - { t: 1805-12-02T07:45, at: [16.84951, 49.15124], facing: 280, state: formed, frontage_m: 650, depth_m: 220 }
+      - { t: 1805-12-02T09:00, at: [16.7982, 49.16301], facing: 280, state: formed, frontage_m: 650, depth_m: 220, note: "Meant as the reserve, the Guard finds itself in the front line" }
+      - { t: 1805-12-02T10:15, at: [16.79271, 49.16346], facing: 280, state: engaged, frontage_m: 650, depth_m: 220, note: "Its light infantry gets into Blasowitz first" }
+      - { t: 1805-12-02T11:00, at: [16.79683, 49.16121], facing: 280, state: engaged, frontage_m: 650, depth_m: 220, note: "Blasowitz is lost" }
+      - { t: 1805-12-02T12:00, at: [16.7982, 49.15672], facing: 240, state: formed, frontage_m: 650, depth_m: 220 }
+      - { t: 1805-12-02T13:00, at: [16.80109, 49.15028], facing: 250, state: engaged, frontage_m: 650, depth_m: 180, note: "Attacks with the bayonet to stop the French in the centre. The men begin to run too early and arrive out of breath" }
+      - { t: 1805-12-02T13:35, at: [16.80809, 49.14929], facing: 260, state: routed, frontage_m: 650, depth_m: 220 }
+      - { t: 1805-12-02T14:30, at: [16.83138, 49.14459], facing: 270, state: formed, frontage_m: 650, depth_m: 220 }
+      - { t: 1805-12-02T16:00, at: [16.8366, 49.14486], facing: 270, state: formed, frontage_m: 650, depth_m: 220 }
+      - { t: 1805-12-02T17:30, at: [16.89009, 49.14261], facing: 270, state: gone, frontage_m: 650, depth_m: 220 }
+  - id: guard-horse
+    side: russians
+    name: "Horse Guards and Chevalier Guards of the Tsar"
+    short: "Horse Guards"
+    type: cavalry
+    echelon: brigade
+    track:
+      - { t: 1805-12-01T21:00, at: [16.85308, 49.15466], facing: 280, state: formed, frontage_m: 500, depth_m: 110 }
+      - { t: 1805-12-02T07:45, at: [16.85308, 49.15466], facing: 280, state: formed, frontage_m: 500, depth_m: 110 }
+      - { t: 1805-12-02T09:00, at: [16.8037, 49.16211], facing: 280, state: formed, frontage_m: 500, depth_m: 110 }
+      - { t: 1805-12-02T12:45, at: [16.80219, 49.15402], facing: 240, state: formed, frontage_m: 500, depth_m: 110 }
+      - { t: 1805-12-02T13:10, at: [16.7956, 49.14714], facing: 240, state: engaged, frontage_m: 430, depth_m: 110, note: "The Horse Guards ride down a battalion of the French 4th Line and take its eagle" }
+      - { t: 1805-12-02T13:35, at: [16.79807, 49.14705], facing: 240, state: engaged, frontage_m: 430, depth_m: 110, note: "The Chevalier Guards charge to free the infantry. Napoleon's own guard cavalry meets them" }
+      - { t: 1805-12-02T13:55, at: [16.80974, 49.14947], facing: 270, state: routed, frontage_m: 430, depth_m: 140, note: "Prince Repnin, a colonel of the Horse Guards, is wounded and taken with some of his officers (Stutterheim)" }
+      - { t: 1805-12-02T15:00, at: [16.82836, 49.1472], facing: 270, state: formed, frontage_m: 430, depth_m: 110 }
+      - { t: 1805-12-02T17:30, at: [16.89298, 49.14549], facing: 270, state: gone, frontage_m: 430, depth_m: 110 }
+  # The allied right
+  - id: bagration
+    side: russians
+    name: "Prince Bagration's corps, the right wing"
+    short: "Bagration"
+    type: infantry
+    echelon: corps
+    strength: 13500
+    track:
+      - { t: 1805-12-01T21:00, at: [16.82212, 49.18699], facing: 270, state: formed, frontage_m: 1080, depth_m: 290, note: "Astride the Olmütz road by the post house of Posoritz" }
+      - { t: 1805-12-02T09:00, at: [16.82212, 49.18699], facing: 270, state: formed, frontage_m: 1080, depth_m: 290, note: "His orders are to wait until the left wing has won" }
+      - { t: 1805-12-02T09:40, at: [16.80664, 49.18648], facing: 270, state: engaged, frontage_m: 1150, depth_m: 290, note: "His light infantry holds Krug and Holubitz" }
+      - { t: 1805-12-02T10:50, at: [16.7984, 49.18828], facing: 270, state: engaged, frontage_m: 1150, depth_m: 290, note: "He sends a regiment towards the Santon to keep the French there" }
+      - { t: 1805-12-02T11:30, at: [16.80527, 49.18738], facing: 270, state: engaged, frontage_m: 1150, depth_m: 290 }
+      - { t: 1805-12-02T13:00, at: [16.82212, 49.18609], facing: 270, state: engaged, frontage_m: 1080, depth_m: 290, note: "Krug and Holubitz are lost. The French bring up their guns" }
+      - { t: 1805-12-02T15:00, at: [16.84686, 49.19328], facing: 260, state: engaged, frontage_m: 940, depth_m: 290, note: "Retires along the road towards Rausnitz with most of his men and few of his guns" }
+      - { t: 1805-12-02T17:00, at: [16.87984, 49.19868], facing: 250, state: moving, frontage_m: 290, depth_m: 720 }
+      - { t: 1805-12-02T18:00, at: [16.89221, 49.19328], facing: 230, state: gone, frontage_m: 290, depth_m: 720 }
+  - id: jaegers-5
+    side: russians
+    name: "5th Jäger Regiment, light infantry of Bagration's corps"
+    short: "5th Jägers"
+    type: infantry
+    echelon: regiment
+    track:
+      - { t: 1805-12-02T10:40, at: [16.79208, 49.18907], facing: 270, state: moving, frontage_m: 300, depth_m: 100 }
+      - { t: 1805-12-02T11:00, at: [16.77146, 49.19087], facing: 250, state: engaged, frontage_m: 300, depth_m: 100, note: "Into Bosenitz, whose French outpost is taken by surprise" }
+      - { t: 1805-12-02T11:15, at: [16.77141, 49.1862], facing: 240, state: engaged, frontage_m: 300, depth_m: 100, note: "Stopped by the fire of the entrenched hill" }
+      - { t: 1805-12-02T11:40, at: [16.78933, 49.18907], facing: 270, state: routed, frontage_m: 300, depth_m: 100 }
+      - { t: 1805-12-02T12:30, at: [16.79977, 49.19098], facing: 270, state: formed, frontage_m: 300, depth_m: 100 }
+      - { t: 1805-12-02T14:00, at: [16.82624, 49.19148], facing: 270, state: gone, frontage_m: 300, depth_m: 100 }
+  # The French right
+  - id: telnitz-garrison
+    side: french
+    name: "3rd Line Regiment of Legrand's division, with two battalions of Corsican and Po sharpshooters"
+    short: "3rd Line"
+    type: infantry
+    echelon: regiment
+    track:
+      - { t: 1805-12-01T21:00, at: [16.71916, 49.10192], facing: 90, state: formed, frontage_m: 290, depth_m: 110, note: "In the village and in the vineyards before it" }
+      - { t: 1805-12-02T07:00, at: [16.72053, 49.10192], facing: 90, state: formed, frontage_m: 290, depth_m: 110 }
+      - { t: 1805-12-02T07:15, at: [16.72191, 49.10192], facing: 90, state: engaged, frontage_m: 360, depth_m: 110, note: "Behind the ditches of the vineyards they throw back one attack after another" }
+      - { t: 1805-12-02T08:20, at: [16.72053, 49.10192], facing: 90, state: engaged, frontage_m: 360, depth_m: 110 }
+      - { t: 1805-12-02T08:35, at: [16.71093, 49.10471], facing: 100, state: moving, frontage_m: 290, depth_m: 110, note: "Out of the village, before two columns can close round it" }
+      - { t: 1805-12-02T09:20, at: [16.70379, 49.11019], facing: 130, state: formed, frontage_m: 290, depth_m: 110 }
+      - { t: 1805-12-02T13:30, at: [16.70379, 49.11019], facing: 130, state: engaged, frontage_m: 290, depth_m: 110 }
+      - { t: 1805-12-02T14:40, at: [16.71367, 49.10552], facing: 150, state: engaged, frontage_m: 360, depth_m: 110 }
+      - { t: 1805-12-02T15:10, at: [16.71779, 49.10192], facing: 180, state: formed, frontage_m: 360, depth_m: 110, note: "Telnitz changes hands for the last time" }
+      - { t: 1805-12-03T14:00, at: [16.71779, 49.10192], facing: 180, state: formed, frontage_m: 360, depth_m: 110 }
+  - id: levasseur
+    side: french
+    name: "Levasseur's and Merle's brigades of Legrand's division"
+    short: "Levasseur"
+    type: infantry
+    echelon: brigade
+    track:
+      - { t: 1805-12-01T21:00, at: [16.72839, 49.13174], facing: 110, state: formed, frontage_m: 500, depth_m: 180, note: "Between Kobelnitz and Sokolnitz" }
+      - { t: 1805-12-02T08:40, at: [16.72839, 49.13174], facing: 110, state: formed, frontage_m: 500, depth_m: 180 }
+      - { t: 1805-12-02T09:10, at: [16.71838, 49.11985], facing: 130, state: engaged, frontage_m: 500, depth_m: 180, note: "In the fog the 26th Light fires on Frenchmen of the 108th and takes them for the enemy (Slovák)" }
+      - { t: 1805-12-02T09:45, at: [16.71564, 49.12479], facing: 150, state: engaged, frontage_m: 580, depth_m: 180, note: "Out of Sokolnitz, but no farther" }
+      - { t: 1805-12-02T13:30, at: [16.71701, 49.12479], facing: 160, state: engaged, frontage_m: 580, depth_m: 180 }
+      - { t: 1805-12-02T14:30, at: [16.72044, 49.12246], facing: 170, state: engaged, frontage_m: 580, depth_m: 180, note: "Closes the way north" }
+      - { t: 1805-12-02T17:00, at: [16.72044, 49.12246], facing: 170, state: formed, frontage_m: 580, depth_m: 180 }
+      - { t: 1805-12-03T14:00, at: [16.72044, 49.12246], facing: 170, state: formed, frontage_m: 580, depth_m: 180 }
+  - id: friant
+    side: french
+    name: "Friant's division of Marshal Davout's corps"
+    short: "Friant"
+    type: infantry
+    echelon: division
+    strength: 4000
+    track:
+      - { t: 1805-12-01T23:00, at: [16.63145, 49.09252], facing: 60, state: formed, frontage_m: 580, depth_m: 220, note: "At the abbey of Raigern. They have marched here from Vienna, 113 km in 40 hours (Slovák)" }
+      - { t: 1805-12-02T06:45, at: [16.63145, 49.09252], facing: 60, state: formed, frontage_m: 200, depth_m: 1200 }
+      - { t: 1805-12-02T08:00, at: [16.65889, 49.1043], facing: 60, state: moving, frontage_m: 200, depth_m: 1200, note: "The priest of Raigern counts about 8,000 horse and foot going by at eight" }
+      - { t: 1805-12-02T08:55, at: [16.70462, 49.10381], facing: 110, state: moving, frontage_m: 500, depth_m: 220 }
+      - { t: 1805-12-02T09:10, at: [16.71916, 49.10237], facing: 100, state: engaged, frontage_m: 430, depth_m: 180, note: "Straight out of the fog into Telnitz. The village is French again" }
+      - { t: 1805-12-02T09:25, at: [16.70572, 49.10633], facing: 110, state: engaged, frontage_m: 500, depth_m: 220, note: "Austrian hussars catch them beyond the houses and drive them back" }
+      - { t: 1805-12-02T10:00, at: [16.70889, 49.11275], facing: 90, state: engaged, frontage_m: 790, depth_m: 220, note: "Davout turns them against Sokolnitz. They go in and are thrown out more than once" }
+      - { t: 1805-12-02T13:30, at: [16.70943, 49.11365], facing: 90, state: engaged, frontage_m: 790, depth_m: 220 }
+      - { t: 1805-12-02T14:30, at: [16.71698, 49.11275], facing: 80, state: engaged, frontage_m: 720, depth_m: 220, note: "Into Sokolnitz from the west" }
+      - { t: 1805-12-02T15:30, at: [16.7211, 49.11086], facing: 170, state: formed, frontage_m: 720, depth_m: 220 }
+      - { t: 1805-12-03T14:00, at: [16.7211, 49.11086], facing: 170, state: formed, frontage_m: 720, depth_m: 220 }
+  - id: bourcier
+    side: french
+    name: "Dragoons under General Bourcier, with Davout"
+    short: "Bourcier"
+    type: dragoons
+    echelon: division
+    track:
+      - { t: 1805-12-01T23:00, at: [16.62843, 49.08838], facing: 60, state: formed, frontage_m: 360, depth_m: 140 }
+      - { t: 1805-12-02T06:30, at: [16.62843, 49.08838], facing: 60, state: formed, frontage_m: 200, depth_m: 800 }
+      - { t: 1805-12-02T08:10, at: [16.68431, 49.103], facing: 90, state: moving, frontage_m: 650, depth_m: 140 }
+      - { t: 1805-12-02T09:40, at: [16.6935, 49.10651], facing: 110, state: engaged, frontage_m: 790, depth_m: 140, note: "They bar the plain west of Telnitz to a cavalry that does not press on" }
+      - { t: 1805-12-02T13:30, at: [16.6935, 49.10651], facing: 110, state: formed, frontage_m: 790, depth_m: 140 }
+      - { t: 1805-12-02T14:30, at: [16.70544, 49.10012], facing: 130, state: moving, frontage_m: 580, depth_m: 140 }
+      - { t: 1805-12-02T15:20, at: [16.70819, 49.09787], facing: 150, state: engaged, frontage_m: 360, depth_m: 140 }
+      - { t: 1805-12-02T16:30, at: [16.70513, 49.08985], facing: 150, state: formed, frontage_m: 360, depth_m: 140, note: "Halted at the dam. Nobody follows the beaten columns in the dark" }
+      - { t: 1805-12-03T14:00, at: [16.70513, 49.08985], facing: 150, state: formed, frontage_m: 360, depth_m: 140 }
+  # The French centre
+  - id: st-hilaire
+    side: french
+    name: "Saint-Hilaire's division of Marshal Soult's corps"
+    short: "Saint-Hilaire"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1805-12-01T21:00, at: [16.73405, 49.15036], facing: 120, state: formed, frontage_m: 580, depth_m: 220 }
+      - { t: 1805-12-02T07:30, at: [16.73405, 49.15036], facing: 120, state: formed, frontage_m: 580, depth_m: 220, note: "Across the brook in the dark, by narrow bridges, and drawn up in the fog." }
+      - { t: 1805-12-02T08:30, at: [16.74916, 49.14856], facing: 130, state: formed, frontage_m: 500, depth_m: 290 }
+      - { t: 1805-12-02T09:00, at: [16.74916, 49.14856], facing: 130, state: moving, frontage_m: 500, depth_m: 290, note: "\"How long do you need to take the heights?\" \"Less than twenty minutes, sire\" (Slovák)" }
+      - { t: 1805-12-02T09:20, at: [16.75971, 49.1386], facing: 130, state: engaged, frontage_m: 500, depth_m: 290 }
+      - { t: 1805-12-02T09:50, at: [16.76352, 49.1293], facing: 140, state: engaged, frontage_m: 650, depth_m: 220, note: "On the highest point, which nobody is holding" }
+      - { t: 1805-12-02T10:40, at: [16.76283, 49.12885], facing: 110, state: engaged, frontage_m: 720, depth_m: 220, note: "Attacked from two sides. Counting on no help, they charge downhill with the bayonet" }
+      - { t: 1805-12-02T11:30, at: [16.76489, 49.12795], facing: 140, state: formed, frontage_m: 720, depth_m: 220, note: "After about two hours the heights are French" }
+      - { t: 1805-12-02T13:15, at: [16.76215, 49.12525], facing: 220, state: formed, frontage_m: 650, depth_m: 220 }
+      - { t: 1805-12-02T14:00, at: [16.74034, 49.1212], facing: 250, state: moving, frontage_m: 650, depth_m: 220, note: "Down towards Sokolnitz, into the back of the allied columns" }
+      - { t: 1805-12-02T14:35, at: [16.72936, 49.1176], facing: 260, state: engaged, frontage_m: 650, depth_m: 220 }
+      - { t: 1805-12-02T17:00, at: [16.72662, 49.1167], facing: 200, state: formed, frontage_m: 650, depth_m: 220 }
+      - { t: 1805-12-03T14:00, at: [16.72662, 49.1167], facing: 200, state: formed, frontage_m: 650, depth_m: 220 }
+  - id: vandamme
+    side: french
+    name: "Vandamme's division of Marshal Soult's corps"
+    short: "Vandamme"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1805-12-01T21:00, at: [16.73817, 49.16025], facing: 120, state: formed, frontage_m: 650, depth_m: 220 }
+      - { t: 1805-12-02T07:30, at: [16.73817, 49.16025], facing: 120, state: formed, frontage_m: 650, depth_m: 220 }
+      - { t: 1805-12-02T08:30, at: [16.75465, 49.15666], facing: 120, state: formed, frontage_m: 580, depth_m: 290 }
+      - { t: 1805-12-02T09:00, at: [16.75465, 49.15666], facing: 120, state: moving, frontage_m: 580, depth_m: 290 }
+      - { t: 1805-12-02T09:35, at: [16.7722, 49.1458], facing: 110, state: engaged, frontage_m: 650, depth_m: 290 }
+      - { t: 1805-12-02T10:30, at: [16.78022, 49.14282], facing: 100, state: engaged, frontage_m: 720, depth_m: 250, note: "Against the Austrians on the hill of the old vineyards, Staré Vinohrady" }
+      - { t: 1805-12-02T11:15, at: [16.79285, 49.14174], facing: 110, state: engaged, frontage_m: 720, depth_m: 250, note: "The old vineyards are taken" }
+      - { t: 1805-12-02T13:00, at: [16.79464, 49.14075], facing: 90, state: formed, frontage_m: 720, depth_m: 220 }
+      - { t: 1805-12-02T13:15, at: [16.79546, 49.14111], facing: 60, state: engaged, frontage_m: 720, depth_m: 220, note: "A battalion of the 4th Line is ridden down." }
+      - { t: 1805-12-02T13:45, at: [16.7912, 49.1385], facing: 200, state: formed, frontage_m: 650, depth_m: 220 }
+      - { t: 1805-12-02T14:20, at: [16.76162, 49.1122], facing: 190, state: moving, frontage_m: 650, depth_m: 220, note: "Along the crest to the chapel of Saint Anthony, above Aujest" }
+      - { t: 1805-12-02T14:35, at: [16.75723, 49.10543], facing: 200, state: engaged, frontage_m: 650, depth_m: 220, note: "\"The French rushed like a torrent down upon the village\" (Stutterheim)" }
+      - { t: 1805-12-02T15:30, at: [16.75353, 49.10453], facing: 230, state: formed, frontage_m: 650, depth_m: 220 }
+      - { t: 1805-12-03T14:00, at: [16.75353, 49.10453], facing: 230, state: formed, frontage_m: 650, depth_m: 220 }
+  - id: rivaud
+    side: french
+    name: "Rivaud's division of Marshal Bernadotte's corps"
+    short: "Rivaud"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1805-12-01T21:00, at: [16.70089, 49.17708], facing: 100, state: formed, frontage_m: 500, depth_m: 220 }
+      - { t: 1805-12-02T06:30, at: [16.70089, 49.17708], facing: 100, state: formed, frontage_m: 500, depth_m: 220 }
+      - { t: 1805-12-02T08:40, at: [16.74998, 49.16749], facing: 110, state: moving, frontage_m: 500, depth_m: 220 }
+      - { t: 1805-12-02T09:15, at: [16.75575, 49.16623], facing: 110, state: moving, frontage_m: 200, depth_m: 700, note: "Over the brook at Girschikowitz on one bad and narrow bridge (Stutterheim)" }
+      - { t: 1805-12-02T10:15, at: [16.76935, 49.16121], facing: 110, state: engaged, frontage_m: 580, depth_m: 220 }
+      - { t: 1805-12-02T11:30, at: [16.78447, 49.16031], facing: 110, state: engaged, frontage_m: 650, depth_m: 220 }
+      - { t: 1805-12-02T13:00, at: [16.79134, 49.15672], facing: 130, state: formed, frontage_m: 650, depth_m: 220 }
+      - { t: 1805-12-02T15:00, at: [16.8118, 49.15001], facing: 110, state: formed, frontage_m: 650, depth_m: 220, note: "On the slopes above Krzenowitz. Bernadotte does not go after the enemy" }
+      - { t: 1805-12-03T14:00, at: [16.8118, 49.15001], facing: 110, state: formed, frontage_m: 650, depth_m: 220 }
+  - id: drouet
+    side: french
+    name: "Drouet's division of Marshal Bernadotte's corps"
+    short: "Drouet"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1805-12-01T21:00, at: [16.69677, 49.17448], facing: 100, state: formed, frontage_m: 500, depth_m: 220 }
+      - { t: 1805-12-02T06:40, at: [16.69677, 49.17448], facing: 100, state: formed, frontage_m: 500, depth_m: 220 }
+      - { t: 1805-12-02T09:10, at: [16.74614, 49.16434], facing: 110, state: formed, frontage_m: 500, depth_m: 220 }
+      - { t: 1805-12-02T10:30, at: [16.76262, 49.15904], facing: 120, state: moving, frontage_m: 500, depth_m: 220 }
+      - { t: 1805-12-02T12:00, at: [16.78653, 49.14929], facing: 120, state: formed, frontage_m: 580, depth_m: 220 }
+      - { t: 1805-12-02T13:25, at: [16.79148, 49.1457], facing: 100, state: engaged, frontage_m: 650, depth_m: 220, note: "Comes up beside the cavalry fight. The French horsemen rally behind it" }
+      - { t: 1805-12-02T15:00, at: [16.80301, 49.14048], facing: 120, state: formed, frontage_m: 650, depth_m: 220 }
+      - { t: 1805-12-03T14:00, at: [16.80301, 49.14048], facing: 120, state: formed, frontage_m: 650, depth_m: 220 }
+  - id: imperial-guard
+    side: french
+    name: "Cavalry of Napoleon's Guard under Marshal Bessières, with the Mamelukes"
+    short: "French Guard horse"
+    type: cavalry
+    echelon: brigade
+    track:
+      - { t: 1805-12-01T21:00, at: [16.73086, 49.17778], facing: 110, state: formed, frontage_m: 360, depth_m: 110 }
+      - { t: 1805-12-02T11:30, at: [16.73086, 49.17778], facing: 110, state: formed, frontage_m: 360, depth_m: 110 }
+      - { t: 1805-12-02T12:40, at: [16.78091, 49.14336], facing: 90, state: formed, frontage_m: 360, depth_m: 110 }
+      - { t: 1805-12-02T13:30, at: [16.78956, 49.1457], facing: 70, state: engaged, frontage_m: 360, depth_m: 110, note: "Two charges against the Tsar's guard. General Rapp leads the second" }
+      - { t: 1805-12-02T14:00, at: [16.80837, 49.14794], facing: 80, state: engaged, frontage_m: 360, depth_m: 110 }
+      - { t: 1805-12-02T15:00, at: [16.79422, 49.14444], facing: 150, state: formed, frontage_m: 360, depth_m: 110 }
+      - { t: 1805-12-02T17:30, at: [16.84189, 49.15097], facing: 90, state: formed, frontage_m: 360, depth_m: 110 }
+      - { t: 1805-12-03T14:00, at: [16.86812, 49.15358], facing: 90, state: formed, frontage_m: 360, depth_m: 110 }
+  - id: reserve
+    side: french
+    name: "Reserve of 20 battalions: the Guard's infantry and Oudinot's grenadiers"
+    short: "Guard and Oudinot"
+    type: infantry
+    echelon: corps
+    track:
+      - { t: 1805-12-01T21:00, at: [16.73224, 49.17364], facing: 110, state: formed, frontage_m: 790, depth_m: 360, note: "Around the Emperor's bivouac" }
+      - { t: 1805-12-02T11:30, at: [16.73224, 49.17364], facing: 110, state: formed, frontage_m: 790, depth_m: 360, note: "\"The French army in reserve did not fire a shot during the whole battle\" (Stutterheim)" }
+      - { t: 1805-12-02T13:30, at: [16.77344, 49.14427], facing: 150, state: moving, frontage_m: 720, depth_m: 360 }
+      - { t: 1805-12-02T14:30, at: [16.76024, 49.12119], facing: 180, state: formed, frontage_m: 720, depth_m: 360, note: "On the crest, in case they are needed. They are not" }
+      - { t: 1805-12-03T14:00, at: [16.76024, 49.12119], facing: 180, state: formed, frontage_m: 720, depth_m: 360 }
+  - id: guard-guns
+    side: french
+    name: "Light artillery of Napoleon's Guard"
+    short: "Guns of the Guard"
+    type: artillery
+    echelon: battery
+    track:
+      - { t: 1805-12-02T11:30, at: [16.73705, 49.17167], facing: 110, state: formed, frontage_m: 250, depth_m: 80 }
+      - { t: 1805-12-02T13:30, at: [16.77948, 49.14382], facing: 150, state: moving, frontage_m: 250, depth_m: 80 }
+      - { t: 1805-12-02T14:40, at: [16.75188, 49.10543], facing: 220, state: engaged, frontage_m: 250, depth_m: 80, note: "From above the village the guns fire on the men and teams on the ice" }
+      - { t: 1805-12-02T15:20, at: [16.72739, 49.09967], facing: 220, state: engaged, frontage_m: 250, depth_m: 80, note: "On the edge of the pond, against the Austrian horsemen on the hill" }
+      - { t: 1805-12-02T16:10, at: [16.72739, 49.09967], facing: 220, state: formed, frontage_m: 250, depth_m: 80 }
+      - { t: 1805-12-03T14:00, at: [16.72739, 49.09967], facing: 220, state: formed, frontage_m: 250, depth_m: 80 }
+  # The French left
+  - id: santon-17
+    side: french
+    name: "17th Light Infantry with 18 guns, entrenched on the Santon under General Claparède"
+    short: "17th Light"
+    type: infantry
+    echelon: regiment
+    track:
+      - { t: 1805-12-01T21:00, at: [16.76468, 49.18305], facing: 80, state: formed, frontage_m: 250, depth_m: 120, note: "Claparède has sworn to die rather than lose the hill. The soldiers have pulled down its chapel of the Virgin and dug three rings of trenches (Slovák)" }
+      - { t: 1805-12-02T10:50, at: [16.76468, 49.18305], facing: 80, state: formed, frontage_m: 250, depth_m: 120 }
+      - { t: 1805-12-02T11:10, at: [16.76468, 49.18305], facing: 80, state: engaged, frontage_m: 250, depth_m: 120 }
+      - { t: 1805-12-02T11:40, at: [16.76468, 49.18305], facing: 80, state: formed, frontage_m: 250, depth_m: 120 }
+      - { t: 1805-12-03T14:00, at: [16.76468, 49.18305], facing: 80, state: formed, frontage_m: 250, depth_m: 120 }
+  - id: suchet
+    side: french
+    name: "Suchet's division of Marshal Lannes' corps"
+    short: "Suchet"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1805-12-01T21:00, at: [16.75203, 49.18125], facing: 90, state: formed, frontage_m: 650, depth_m: 220 }
+      - { t: 1805-12-02T09:00, at: [16.75203, 49.18125], facing: 90, state: formed, frontage_m: 650, depth_m: 220 }
+      - { t: 1805-12-02T09:45, at: [16.77361, 49.1808], facing: 90, state: engaged, frontage_m: 720, depth_m: 220, note: "North of the high road" }
+      - { t: 1805-12-02T11:15, at: [16.78777, 49.18035], facing: 90, state: engaged, frontage_m: 720, depth_m: 220 }
+      - { t: 1805-12-02T13:00, at: [16.8039, 49.18648], facing: 80, state: engaged, frontage_m: 720, depth_m: 220 }
+      - { t: 1805-12-02T14:30, at: [16.82349, 49.18969], facing: 70, state: engaged, frontage_m: 720, depth_m: 220 }
+      - { t: 1805-12-02T16:30, at: [16.84686, 49.19328], facing: 70, state: formed, frontage_m: 720, depth_m: 220, note: "The pursuit ends here" }
+      - { t: 1805-12-03T14:00, at: [16.84686, 49.19328], facing: 70, state: formed, frontage_m: 720, depth_m: 220 }
+  - id: caffarelli
+    side: french
+    name: "Caffarelli's division of Marshal Lannes' corps"
+    short: "Caffarelli"
+    type: infantry
+    echelon: division
+    track:
+      - { t: 1805-12-01T21:00, at: [16.74723, 49.17756], facing: 90, state: formed, frontage_m: 650, depth_m: 220 }
+      - { t: 1805-12-02T09:00, at: [16.74723, 49.17756], facing: 90, state: formed, frontage_m: 650, depth_m: 220 }
+      - { t: 1805-12-02T09:35, at: [16.764, 49.17612], facing: 90, state: engaged, frontage_m: 650, depth_m: 220, note: "South of the high road. The uhlans' charge breaks on its volleys" }
+      - { t: 1805-12-02T10:20, at: [16.7776, 49.16931], facing: 110, state: engaged, frontage_m: 650, depth_m: 220, note: "Part of it attacks Blasowitz. Colonel Castex of the 13th Light is killed there" }
+      - { t: 1805-12-02T11:05, at: [16.789, 49.16859], facing: 90, state: engaged, frontage_m: 650, depth_m: 220 }
+      - { t: 1805-12-02T12:30, at: [16.80009, 49.17359], facing: 80, state: engaged, frontage_m: 650, depth_m: 220, note: "Takes Krug and Holubitz" }
+      - { t: 1805-12-02T14:30, at: [16.81772, 49.17961], facing: 70, state: engaged, frontage_m: 650, depth_m: 220 }
+      - { t: 1805-12-02T16:30, at: [16.84878, 49.18483], facing: 80, state: formed, frontage_m: 650, depth_m: 220 }
+      - { t: 1805-12-03T14:00, at: [16.84878, 49.18483], facing: 80, state: formed, frontage_m: 650, depth_m: 220 }
+  - id: kellermann
+    side: french
+    name: "Kellermann's light cavalry"
+    short: "Kellermann"
+    type: cavalry
+    echelon: division
+    track:
+      - { t: 1805-12-01T21:00, at: [16.74614, 49.17172], facing: 90, state: formed, frontage_m: 500, depth_m: 110 }
+      - { t: 1805-12-02T08:50, at: [16.74614, 49.17172], facing: 90, state: formed, frontage_m: 500, depth_m: 110 }
+      - { t: 1805-12-02T09:25, at: [16.77224, 49.17244], facing: 90, state: engaged, frontage_m: 500, depth_m: 110, note: "The first to meet the uhlans. He slips aside, so that the infantry can fire" }
+      - { t: 1805-12-02T10:00, at: [16.77966, 49.17882], facing: 110, state: engaged, frontage_m: 500, depth_m: 110 }
+      - { t: 1805-12-02T11:30, at: [16.79546, 49.17326], facing: 90, state: engaged, frontage_m: 500, depth_m: 110 }
+      - { t: 1805-12-02T13:30, at: [16.81296, 49.17389], facing: 80, state: engaged, frontage_m: 500, depth_m: 110 }
+      - { t: 1805-12-02T16:30, at: [16.85249, 49.17701], facing: 90, state: formed, frontage_m: 500, depth_m: 110 }
+      - { t: 1805-12-03T14:00, at: [16.85249, 49.17701], facing: 90, state: formed, frontage_m: 500, depth_m: 110 }
+  - id: cuirassiers
+    side: french
+    name: "Nansouty's and d'Hautpoul's cuirassiers of Marshal Murat's cavalry reserve"
+    short: "Murat's cuirassiers"
+    type: cavalry
+    echelon: division
+    track:
+      - { t: 1805-12-01T21:00, at: [16.74419, 49.17886], facing: 90, state: formed, frontage_m: 650, depth_m: 180 }
+      - { t: 1805-12-02T09:30, at: [16.74419, 49.17886], facing: 90, state: formed, frontage_m: 650, depth_m: 180 }
+      - { t: 1805-12-02T11:00, at: [16.77911, 49.17342], facing: 90, state: formed, frontage_m: 650, depth_m: 180 }
+      - { t: 1805-12-02T12:00, at: [16.78927, 49.17443], facing: 80, state: engaged, frontage_m: 720, depth_m: 180, note: "Heavy cavalry against Uvarov's horse, on both sides of the road" }
+      - { t: 1805-12-02T13:30, at: [16.81805, 49.18226], facing: 70, state: engaged, frontage_m: 720, depth_m: 180 }
+      - { t: 1805-12-02T16:30, at: [16.83517, 49.18042], facing: 90, state: formed, frontage_m: 720, depth_m: 180 }
+      - { t: 1805-12-03T14:00, at: [16.83517, 49.18042], facing: 90, state: formed, frontage_m: 720, depth_m: 180 }
+  # People of the villages, and the wounded
+  - id: telnitz-people
+    side: villagers
+    name: "People of Telnitz in the priest's house and the cellars"
+    short: "People of Telnitz"
+    type: crowd
+    track:
+      - { t: 1805-12-02T03:00, at: [16.71697, 49.10138], state: formed, frontage_m: 80, depth_m: 40, note: "The priest shelters with his household in a corner of the dining room. Musket balls come through the windows (Telnitz parish book)" }
+      - { t: 1805-12-03T14:00, at: [16.71697, 49.10138], state: formed, frontage_m: 80, depth_m: 40 }
+  - id: menitz-people
+    side: villagers
+    name: "People of Menitz, watching from the church tower"
+    short: "People of Menitz"
+    type: crowd
+    track:
+      - { t: 1805-12-02T05:30, at: [16.69424, 49.0824], state: formed, frontage_m: 80, depth_m: 40, note: "Their priest, 72, calls them to church to pray. By the end of the Mass he and the server are alone. The others are up in the tower, watching (Menitz parish book)" }
+      - { t: 1805-12-02T15:45, at: [16.69424, 49.0824], state: formed, frontage_m: 80, depth_m: 40 }
+      - { t: 1805-12-02T16:20, at: [16.68738, 49.07611], state: routed, frontage_m: 200, depth_m: 80, note: "They run with the beaten soldiers. French shot falls among them" }
+      - { t: 1805-12-02T18:00, at: [16.67367, 49.05992], state: gone, frontage_m: 200, depth_m: 80 }
+  - id: prisoners
+    side: russians
+    name: "Russian prisoners on the way to Brünn"
+    short: "Prisoners"
+    type: crowd
+    strength: 6000
+    track:
+      - { t: 1805-12-02T17:00, at: [16.71289, 49.12479], state: captured, frontage_m: 200, depth_m: 500, note: "Marched off towards Brünn, 15 km away" }
+      - { t: 1805-12-02T19:30, at: [16.6678, 49.14767], state: captured, frontage_m: 200, depth_m: 500, note: "That night 400 of them are locked in the church of Schlapanitz, others in the abbey church of Raigern without food or water (parish books)" }
+      - { t: 1805-12-02T23:00, at: [16.6472, 49.17465], state: gone, frontage_m: 200, depth_m: 500 }
+people:
+  - id: napoleon
+    name: "Napoleon"
+    role: "Emperor of the French, commanding the army"
+    side: french
+    commander: napoleon
+    track:
+      - { t: 1805-12-01T21:00, at: [16.73155, 49.17167] }
+      - { t: 1805-12-01T21:50, at: [16.73542, 49.15486] }
+      - { t: 1805-12-01T23:00, at: [16.73636, 49.17796] }
+      - { t: 1805-12-02T04:00, at: [16.73636, 49.17796] }
+      - { t: 1805-12-02T05:00, at: [16.73842, 49.17976] }
+      - { t: 1805-12-02T11:30, at: [16.73842, 49.17976] }
+      - { t: 1805-12-02T12:30, at: [16.77756, 49.1422] }
+      - { t: 1805-12-02T13:30, at: [16.78846, 49.1403] }
+      - { t: 1805-12-02T14:15, at: [16.76764, 49.12525] }
+      - { t: 1805-12-02T14:45, at: [16.75887, 49.11085] }
+      - { t: 1805-12-02T16:00, at: [16.75887, 49.11085] }
+      - { t: 1805-12-02T18:00, at: [16.82624, 49.18519] }
+      - { t: 1805-12-03T08:00, at: [16.82624, 49.18519] }
+      - { t: 1805-12-03T10:00, at: [16.74914, 49.10345] }
+    events:
+      - { t: 1805-12-01T21:30, kind: action, text: "Walks through the camp to look at the enemy's fires. The soldiers know him and light his way with torches of straw. It is the eve of the day he was crowned a year ago" }
+      - { t: 1805-12-02T08:45, kind: action, text: "\"How long do you need to take the Pratzen heights?\" he asks Marshal Soult. \"Less than twenty minutes, sire.\" \"Then we will wait another twenty minutes\" (Slovák)" }
+      - { t: 1805-12-02T09:00, kind: command, text: "Sends Soult's two divisions up the heights" }
+      - { t: 1805-12-02T13:30, kind: command, text: "Sends the cavalry of his Guard against that of the Tsar" }
+      - { t: 1805-12-02T14:00, kind: command, text: "Turns the centre of his army south, against the backs of the columns at Sokolnitz and Telnitz" }
+      - { t: 1805-12-03T10:00, kind: action, text: "Stops at a fire by the pond with his marshals, on his round of the field" }
+    later: "He signs an armistice with Austria within days, and Austria makes peace at Pressburg on 26 December."
+  - id: kutuzov
+    name: "Mikhail Kutuzov"
+    role: "Commander of the allied army in name. The Tsar and his staff decide"
+    side: russians
+    track:
+      - { t: 1805-12-01T21:00, at: [16.82932, 49.14216] }
+      - { t: 1805-12-02T06:00, at: [16.82932, 49.14216] }
+      - { t: 1805-12-02T07:30, at: [16.78854, 49.1431] }
+      - { t: 1805-12-02T08:50, at: [16.77069, 49.1422] }
+      - { t: 1805-12-02T09:30, at: [16.77862, 49.13424] }
+      - { t: 1805-12-02T11:00, at: [16.7967, 49.13491] }
+      - { t: 1805-12-02T12:30, at: [16.82245, 49.13946] }
+      - { t: 1805-12-02T15:00, at: [16.83619, 49.13946] }
+      - { t: 1805-12-02T17:00, at: [16.87224, 49.14459] }
+    events:
+      - { t: 1805-12-02T08:30, kind: action, text: "\"Why don't you begin?\" the Tsar asks. \"I am waiting, Your Majesty. The columns are not all up yet.\" \"We are not on parade, where you wait for every regiment.\" \"That is why I do not begin.\" The talk is told in many books, and nobody knows its true words" }
+      - { t: 1805-12-02T09:35, kind: wounded, text: "Wounded in the face, and stays on the field" }
+      - { t: 1805-12-02T17:00, kind: leaves }
+  - id: alexander
+    name: "Alexander I"
+    role: "Emperor of Russia, 27 years old"
+    side: russians
+    track:
+      - { t: 1805-12-01T21:00, at: [16.83344, 49.14396] }
+      - { t: 1805-12-02T07:00, at: [16.83344, 49.14396] }
+      - { t: 1805-12-02T08:30, at: [16.77481, 49.14265] }
+      - { t: 1805-12-02T09:30, at: [16.7858, 49.1413] }
+      - { t: 1805-12-02T11:30, at: [16.80631, 49.1358] }
+      - { t: 1805-12-02T13:00, at: [16.83207, 49.13946] }
+      - { t: 1805-12-02T17:00, at: [16.87636, 49.14279] }
+    events:
+      - { t: 1805-12-02T08:35, kind: command, text: "Tells Kutuzov to leave the heights and follow the other columns down" }
+      - { t: 1805-12-02T11:30, kind: action, text: "Cut off from his staff in the retreat" }
+      - { t: 1805-12-02T17:00, kind: leaves }
+  - id: weyrother
+    name: "Franz von Weyrother"
+    role: "Austrian chief of staff, who wrote the plan"
+    side: austrians
+    track:
+      - { t: 1805-12-01T21:00, at: [16.82795, 49.14306] }
+      - { t: 1805-12-02T06:00, at: [16.82795, 49.14306] }
+      - { t: 1805-12-02T08:50, at: [16.77344, 49.1431] }
+      - { t: 1805-12-02T11:30, at: [16.80219, 49.13401] }
+      - { t: 1805-12-02T14:00, at: [16.83344, 49.13676] }
+    events:
+      - { t: 1805-12-02T00:45, kind: command, text: "Reads out his plan to the generals from a large map. Five columns are to go round the French right" }
+      - { t: 1805-12-02T14:00, kind: leaves }
+  - id: soult
+    name: "Marshal Soult"
+    role: "Commands the attack on the heights"
+    side: french
+    track:
+      - { t: 1805-12-01T23:00, at: [16.73817, 49.15216] }
+      - { t: 1805-12-02T08:00, at: [16.73979, 49.17886] }
+      - { t: 1805-12-02T08:50, at: [16.73979, 49.17886] }
+      - { t: 1805-12-02T09:10, at: [16.75053, 49.15126] }
+      - { t: 1805-12-02T10:00, at: [16.76657, 49.1368] }
+      - { t: 1805-12-02T13:00, at: [16.76627, 49.13065] }
+      - { t: 1805-12-02T14:30, at: [16.75613, 49.11175] }
+      - { t: 1805-12-02T18:00, at: [16.75325, 49.10705] }
+    events:
+      - { t: 1805-12-02T18:00, kind: leaves }
+  - id: davout
+    name: "Marshal Davout"
+    role: "Holds the right with the men who marched from Vienna"
+    side: french
+    track:
+      - { t: 1805-12-01T23:00, at: [16.632, 49.0918] }
+      - { t: 1805-12-02T06:45, at: [16.632, 49.0918] }
+      - { t: 1805-12-02T08:55, at: [16.70133, 49.10462] }
+      - { t: 1805-12-02T10:00, at: [16.70463, 49.11365] }
+      - { t: 1805-12-02T14:30, at: [16.70738, 49.11365] }
+      - { t: 1805-12-02T18:00, at: [16.71367, 49.10732] }
+    events:
+      - { t: 1805-12-02T18:00, kind: leaves }
+  - id: bagration-man
+    name: "Prince Bagration"
+    role: "Commands the right wing"
+    side: russians
+    track:
+      - { t: 1805-12-01T21:00, at: [16.82624, 49.18519] }
+      - { t: 1805-12-02T09:20, at: [16.82624, 49.18519] }
+      - { t: 1805-12-02T11:00, at: [16.80527, 49.18918] }
+      - { t: 1805-12-02T13:00, at: [16.82624, 49.18699] }
+      - { t: 1805-12-02T15:00, at: [16.8496, 49.19328] }
+      - { t: 1805-12-02T18:00, at: [16.89221, 49.19328] }
+    events:
+      - { t: 1805-12-02T18:00, kind: leaves }
+  - id: dokhturov
+    name: "Dmitry Dokhturov"
+    role: "Leads the first column, and gets what is left of it over the dam"
+    side: russians
+    track:
+      - { t: 1805-12-01T21:00, at: [16.77053, 49.11694] }
+      - { t: 1805-12-02T07:00, at: [16.77053, 49.11694] }
+      - { t: 1805-12-02T08:20, at: [16.73563, 49.10192] }
+      - { t: 1805-12-02T09:30, at: [16.72465, 49.10282] }
+      - { t: 1805-12-02T13:30, at: [16.72465, 49.10282] }
+      - { t: 1805-12-02T14:50, at: [16.737, 49.09832] }
+      - { t: 1805-12-02T15:40, at: [16.71267, 49.08715] }
+      - { t: 1805-12-02T16:30, at: [16.76274, 49.0673] }
+      - { t: 1805-12-02T18:00, at: [16.78468, 49.04752] }
+    events:
+      - { t: 1805-12-02T15:00, kind: command, text: "Turns the broken battalions towards the dam, the last way out" }
+      - { t: 1805-12-02T18:00, kind: leaves }
+  - id: haag
+    name: "Alexius Haag"
+    role: "Miller of Telnitz"
+    side: villagers
+    track:
+      - { t: 1805-12-02T03:00, at: [16.71299, 49.10246] }
+    events:
+      - { t: 1805-12-02T08:30, kind: wounded, text: "Hit by a ball in his room. He gets well soon. He is the only villager of Telnitz whom the parish book names as hurt" }
+      - { t: 1805-12-03T12:00, kind: leaves }
+  - id: valhubert
+    name: "General Valhubert"
+    role: "Commands a brigade under Marshal Lannes"
+    side: french
+    track:
+      - { t: 1805-12-02T09:00, at: [16.75355, 49.1808] }
+      - { t: 1805-12-02T09:45, at: [16.77279, 49.18035] }
+      - { t: 1805-12-02T10:30, at: [16.77691, 49.18035] }
+    events:
+      - { t: 1805-12-02T10:30, kind: wounded, text: "A cannonball shatters his leg. Before the battle Napoleon ordered that nobody may leave the ranks to help the wounded" }
+      - { t: 1805-12-02T12:00, kind: leaves }
+    later: "He dies in Brünn on 6 December."
+  - id: repnin
+    name: "Prince Repnin"
+    role: "Colonel in the Horse Guards of the Tsar"
+    side: russians
+    track:
+      - { t: 1805-12-02T09:00, with: guard-horse }
+    events:
+      - { t: 1805-12-02T13:50, kind: captured, text: "Wounded and taken with some of his officers" }
+      - { t: 1805-12-02T15:00, kind: leaves }
+places:
+  - { name: Post house, at: [16.82624, 49.18519], text: "The post house of Posoritz on the Olmütz road still stands. Bagration had his quarters in it, and Napoleon slept in it after the battle." }
+  - { name: Saint Anthony's chapel, at: [16.7575, 49.1095], text: "The first shot of the battle was fired near it, says the parish book of Menitz." }
+moments:
+  # Slovak (orders, Schlapanitz parish book, "zpola strechy"), English Wikipedia
+  - t: 1805-12-01T21:00
+    title: Fires on both sides of a brook
+    view: { center: [16.7650, 49.1360], size_km: [18, 15] }
+    body:
+      - "It is the first Sunday of Advent. East of Brünn in Moravia, two armies camp within sight of each other. Napoleon has some 70,000 men behind the brook called Goldbach. On the heights of Pratzen lie about 85,000 Russians and Austrians, with their emperors."
+      - "He has let them think that he is afraid, and has left his right wing thin. Around Schlapanitz his soldiers pull the roofs off the houses and burn doors, ploughs and beds to keep warm. The priest has hidden his linen in the church and buried the rest in the graveyard."
+    facts: [["French", "65,000 to 75,000"], ["Russians and Austrians", "73,000 to 89,000"], ["Of them Austrians", "about a fifth"]]
+    doubt: "Historians count both armies differently, partly because Davout's men were still on the road."
+  # Slovak, Stutterheim, English Wikipedia
+  - t: 1805-12-02T00:30
+    title: A plan is read aloud
+    view: { center: [16.8000, 49.1420], size_km: [11, 9] }
+    body:
+      - "Shortly after midnight, in a farmhouse at Krzenowitz, Weyrother, the Austrian chief of staff, reads his plan to the generals. Three columns, more than half the army, are to leave the heights, cross the brook at Telnitz and Sokolnitz and roll up the French from the south."
+      - "Kutuzov commands in name only and is against fighting at all. The Tsar wants a battle. The orders are written in German. The Russian copies reach some generals only at eight, when their men are already marching."
+    doubt: "That Kutuzov slept through the reading is an old story, and nobody can prove it."
+  # Stutterheim; Telnitz parish book in Slovak
+  - t: 1805-12-02T07:15
+    title: Telnitz
+    view: { center: [16.7300, 49.1030], size_km: [6.5, 5.4] }
+    body:
+      - "The first shot falls near the chapel above Aujest. Five battalions of Croats from the Austrian border go against Telnitz. The village lies behind vineyards and a deep ditch, and one French regiment holds it."
+      - "The Croats attack alone for more than an hour. Then the first Russian column arrives, and the French slip out. The people of Telnitz are in their houses all this time. The miller is hit in his own room. The priest has to open his door again and again, to Frenchmen who are looking for Russians."
+    facts: [["Szekler battalion", "two thirds killed or wounded"]]
+  # Stutterheim; Slovak: Raigern and Menitz parish books, 26th and 108th
+  - t: 1805-12-02T08:55
+    title: Men who marched from Vienna
+    view: { center: [16.7150, 49.1090], size_km: [7.5, 6.2] }
+    body:
+      - "Out of the fog come 4,000 men of Marshal Davout. They have walked 113 km in 40 hours. They throw the Russians out of Telnitz, and Austrian hussars throw them out again. Near Sokolnitz one French regiment fires on another, because nobody can see whose coats they are."
+      - "Two more Russian columns push into Sokolnitz and get in each other's way. By now some 35,000 men are crowded round two villages, against 10,000 or 12,000. The rest of the allied army is stretched thin behind them. This is what Napoleon has been waiting for."
+    doubt: "The parish book of Menitz counts five Russian attacks on Telnitz. Officers' accounts have fewer."
+  # Stutterheim, Slovak, English Wikipedia
+  - t: 1805-12-02T09:00
+    title: Out of the fog
+    view: { center: [16.7600, 49.1440], size_km: [7, 5.8] }
+    body:
+      - "Two divisions of Marshal Soult have stood hidden in the fog of the valley since dawn. At nine Napoleon sends them up. As they climb, the sun breaks through. He will call it the sun of Austerlitz for the rest of his life."
+      - "The last allied column is just leaving the heights, with Kutuzov and the Tsar. It has sent no scouts ahead. When the officers see dense lines of infantry below Pratzen, they cannot believe that these are Frenchmen."
+    facts: [["Going up", "about 16,000 French"], ["Still on the heights", "27 weak battalions"]]
+  # Stutterheim; French Wikipedia
+  - t: 1805-12-02T10:00
+    title: Two hours on the heights
+    view: { center: [16.7750, 49.1360], size_km: [6.5, 5.4] }
+    body:
+      - "Kutuzov, bleeding from a wound in the face, tries to win the heights back. Austrian recruits climb the slope under fire. General Kamensky hears the noise behind him and brings his Russian brigade back without orders. For a while Saint-Hilaire's men are attacked from two sides."
+      - "The other columns, an hour's walk away, do not come. The French charge with the bayonet. By half past eleven the heights are theirs, and the allied army is cut in two. Guns and wagons stay behind in the clay."
+    facts: [["Austrian dead and wounded here", "1,886"], ["Austrian prisoners here", "475"]]
+  # Stutterheim, French Wikipedia, Slovak on Valhubert
+  - t: 1805-12-02T10:30
+    title: The plain by the Olmütz road
+    view: { center: [16.7950, 49.1760], size_km: [9, 7.5] }
+    body:
+      - "In the north the ground is open, and thousands of horsemen ride at each other. Russian uhlans charge right between two French divisions and lose 400 men in a few minutes. The Tsar's guardsmen get into Blasowitz before the French, and are thrown out within the hour."
+      - "Marshal Lannes pushes slowly east along the road, but Prince Bagration does not break. A French general, Valhubert, lies near the road with a shattered leg. Napoleon has forbidden his soldiers to leave the ranks for the wounded. In the end Austrian prisoners carry the general to Brünn."
+  # Stutterheim; English Wikipedia
+  - t: 1805-12-02T13:10
+    title: Guard against guard
+    view: { center: [16.7980, 49.1470], size_km: [5, 4.2] }
+    body:
+      - "The Tsar has one reserve left, his Guard. Its infantry attacks beside the old vineyards, and its horsemen ride down a French battalion and carry off its eagle."
+      - "Napoleon has come up to the heights and sends in his own horse guards. They ride at each other for a quarter of an hour. Then fresh French infantry arrives, and the Russians give way towards Krzenowitz. The allied centre is gone."
+    doubt: "The hour differs. Some accounts have this fight at noon, others at one."
+  # Stutterheim
+  - t: 1805-12-02T14:00
+    title: The valley closes
+    view: { center: [16.7400, 49.1160], size_km: [6.5, 5.4] }
+    body:
+      - "Napoleon turns his centre round. The troops that climbed the heights in the morning come down them again, now to the south, into the backs of the columns that are still fighting for Sokolnitz."
+      - "The third column has fired its last cartridges. Its general, Przybyszewski, gives himself up in the valley, and 6,000 men with him. The people of Sokolnitz have spent the day in their cellars. Mass graves are dug behind the manor's granary."
+    facts: [["Taken at Sokolnitz", "6,000"]]
+  # Stutterheim; Slovak: Telnitz and Menitz parish books, archive of Chrlitz
+  - t: 1805-12-02T14:35
+    title: The ice
+    view: { center: [16.7450, 49.1000], size_km: [4.6, 3.8] }
+    body:
+      - "Vandamme's men rush down on Aujest, just as the first column tries to pass through it. Some 4,000 Russians are caught. Others run onto the frozen Satschan pond. The French bring up guns and fire after them. The ice breaks, and horses, guns and wagons sink into the reeds."
+      - "Napoleon's bulletin will speak of 20,000 drowned. But six days later the pond is let out on his orders, to get at the guns. The estate's fishery reports 18 guns, about 150 horses and the bodies of two Russians. The parish book of Telnitz has three, and says that they had been shot."
+    facts: [["Drowned, says the bulletin", "20,000"], ["Bodies found", "2 or 3"], ["Guns raised", "17 or 18"]]
+    doubt: "Stutterheim, who was near by, writes that many perished, and historians have given 200 to 2,000. The local records speak against a mass drowning. The parish book of Menitz says that the ice was too thin for anyone to flee across it."
+  # Stutterheim; Menitz parish book
+  - t: 1805-12-02T15:30
+    title: Two abreast over the dam
+    view: { center: [16.7130, 49.0900], size_km: [4.6, 3.8] }
+    body:
+      - "General Dokhturov has only one way out, the dam between the two ponds. It is so narrow that two men can just walk side by side. Austrian horsemen, O'Reilly's regiment, stand on the hill beside it under grapeshot, and hold the French off for an hour."
+      - "The people of Menitz have watched the battle from their church tower. Now the beaten soldiers stream past, shouting 'Save yourselves!', and the villagers run with them. At four, as it grows dark, some 8,000 Russians are across. Then it begins to rain."
+  # English Wikipedia; Slovak: parish books; Stutterheim
+  - t: 1805-12-02T17:30
+    title: Night
+    view: { center: [16.7650, 49.1360], size_km: [18, 15] }
+    body:
+      - "The battle is over by half past four. The French have about 1,500 dead and 7,000 wounded. The Russians and Austrians have lost some 15,000 dead and wounded and at least 12,000 prisoners. Most of them are Russians, many of them peasants, taken from their villages to serve for 25 years."
+      - "Prisoners are locked into the churches of Schlapanitz and Raigern overnight without food. In Telnitz the French take the priest's horses, cows, grain and wine. He sleeps in his pulpit, hungry. Then soldiers break into the church too. At Menitz 73 Russians have hidden in the reeds, and the innkeeper's son leads them round to their comrades."
+    facts: [["French dead", "1,300 to 1,540"], ["Allied dead and wounded", "15,000 to 16,000"], ["Allied prisoners", "12,000 to 20,000"]]
+    doubt: "Nobody counted the Russian dead. The figures are estimates."
+  # Marbot in Slovak; Slovak on Bruenn and Schlapanitz
+  - t: 1805-12-03T10:00
+    title: The morning after
+    view: { center: [16.7450, 49.1000], size_km: [6, 5] }
+    body:
+      - "Napoleon rides over the field and stops at the pond. An officer, Marbot, will write that a wounded Russian lay on a floe there, calling for help, and that he swam out naked through the ice to bring him in."
+      - "Tens of thousands of wounded men lie in barns, inns and churches. Of 68 Russians carried to the inn of Telnitz, six live. Brünn opens 32 hospitals and runs out of room. Fever spreads from them to the villages. In the parish of Schlapanitz 345 people die by the end of the next year."
+      - "Austria makes peace the same month and gives up Venice and other lands. The ponds are fields today."
+    facts: [["Buried on the priest's field in Telnitz", "140"], ["Dead in the parish of Schlapanitz to the end of 1806", "345"]]
+notes:
+  - "The hours follow Karl von Stutterheim, an Austrian general who fought at Telnitz and wrote in 1806, with those of the English and French Wikipedia for the centre and the north. Accounts differ by up to an hour. Where the units stood between the hours told is estimated, and so are the widths of their lines."
+  - "What the villages went through comes from the books of their parishes, which Alois Slovák copied and printed in 1898. The priests wrote with anger at the looting, by Russians and French alike."
+  - "The strengths of the allied columns are Slovák's. Kamensky's brigade is taken off the second column, and the fourth column is divided between Russians and Austrians by its battalions. Both are estimates."
+  - "The villages carry the German names that the armies used. Today they are Telnice, Sokolnice, Prace, Blažovice, Újezd u Brna, Žatčany, Měnín, Šlapanice, Holubice and Křenovice. Austerlitz is Slavkov u Brna, and Brünn is Brno."
+sources:
+  - { title: "Karl von Stutterheim, A Detailed Account of the Battle of Austerlitz, translated by Pine-Coffin (London 1807)", url: "https://www.gutenberg.org/ebooks/66641" }
+  - { title: "Alois Slovák, Bitva u Slavkova, second edition (Brno 1898), with the parish books of the villages. Czech Wikisource", url: "https://cs.wikisource.org/wiki/Bitva_u_Slavkova_(S_mapkou_boji%C5%A1t%C4%9B_a_obrazem_t%C5%99%C3%AD_c%C3%ADsa%C5%99%C5%AF)_druh%C3%A9_v%C3%BDdan%C3%AD_1898_r." }
+  - { title: "Wikipedia, Battle of Austerlitz", url: "https://en.wikipedia.org/wiki/Battle_of_Austerlitz" }
+  - { title: "Wikipedia, Imperial Russian Army, for the term of service", url: "https://en.wikipedia.org/wiki/Imperial_Russian_Army" }
+  - { title: "Wikipédia, Bataille d'Austerlitz", url: "https://fr.wikipedia.org/wiki/Bataille_d%27Austerlitz" }

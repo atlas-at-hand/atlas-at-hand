@@ -166,7 +166,7 @@ class UnitPoint(Timed):
     facing: float | None = None
     frontage_m: Metres | None = None
     depth_m: Metres | None = None
-    # Whether a source names the streets on to the next point. Any other route in a story with `streets` is hypothetical.
+    # Whether a source tells of the way on to the next point. Any other in a story with `streets` or `hypothetical` ways is a guess.
     route: Literal["told"] | None = None
     # It carries on until a later point changes it, but moving ends with its stretch.
     state: State | None = None
@@ -272,6 +272,10 @@ class Happening(Strict):
     city: str | None = None
     # Whether the hours count. A voyage tells days.
     clock: bool = True
+    # Whether its days are known, or at least its months. The map writes the dates of any other story as "c. 1003".
+    days: bool = True
+    # Whether no source tells the ways between its places, so that the map draws them dashed.
+    hypothetical: bool = False
     start: Time
     end: Time
     view: View
@@ -310,8 +314,10 @@ class Happening(Strict):
             wrong.append("a moment lies outside the start and the end")
         if self.streets and self.city is None:
             wrong.append("streets are those of a city")
-        if not self.streets and any(p.route for who in [*self.units, *self.people] for p in who.track):
-            wrong.append("a route is one along `streets`")
+        if self.clock and not self.days:
+            wrong.append("without its days a story has no hours: write `clock: false` too")
+        if not self.streets and not self.hypothetical and any(p.route for who in [*self.units, *self.people] for p in who.track):
+            wrong.append("a route is told only in a story with `streets` or `hypothetical` ways")
         if wrong:
             raise ValueError("; ".join(sorted(wrong)))
         return self
@@ -471,7 +477,8 @@ def written(one: Happening) -> dict:
     views = carried((m.view for m in one.moments), one.view)
     return {
         **entry(one), "day": day, "from": one.start - since, "until": one.end - since, "clock": one.clock, "view": _view(one.view),
-        **_some(streets=one.streets or None, reported=any(p.told for p in timed) or None),
+        **({} if one.days else {"days": False}),
+        **_some(streets=one.streets or None, hypothetical=one.hypothetical or None, reported=any(p.told for p in timed) or None),
         "sides": [{"id": s.id, "name": s.name, "ink": s.ink} for s in one.sides],
         "units": [{
             **_some(id=u.id, side=u.side, name=u.name, short=u.short, type=u.type, echelon=u.echelon, strength=u.strength, commander=u.commander, later=u.later),
