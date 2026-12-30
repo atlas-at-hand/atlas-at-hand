@@ -1319,6 +1319,11 @@ export type Shape =
   | { kind: 'gantries'; count: number; spacing: number; height: number }
   /** The stadium of 1989: straight red stands and a square tower at each corner up to `tower`. */
   | { kind: 'ferraris'; width: number; depth: number; height: number; tower: number }
+  /**
+   * Pergamon (pergamon.ts): the Great Altar, whose stair climbs its front between two wings, and the Red Hall of brick with its porch. The
+   * altar's `floor` is the core of its podium, and `early` the hall as a church.
+   */
+  | { kind: 'pergamene'; form: 'altar' | 'redhall'; width: number; depth: number; height: number }
   | {
       kind: 'outline'; height: number; storey?: number;
       wall?: 'brick' | 'plaster' | 'travertine' | 'marble' | 'glass' | 'concrete' | 'tezontle' | 'pietraforte' | 'rose';
@@ -1476,7 +1481,7 @@ export interface CityIndex {
   ground: string;
   inner_ground: string;
   /** The heights of the whole ground before a year in which people changed the land itself, such as by cutting a canal through it. */
-  ground_before?: { until: number; path: string };
+  ground_before?: { until: number; path: string; /** The finer middle, where the change reaches into it. */ inner?: string };
   cover: string;
   land: string;
   /** The same pictures with half the cells each way, for phones. Releases before 2026-12-18 have none. */

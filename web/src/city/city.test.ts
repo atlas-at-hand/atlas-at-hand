@@ -1096,6 +1096,19 @@ describe('shapes', () => {
     expect(highest(arena, 'ruin')).toBeLessThan(6);
   });
 
+  it('builds the Great Altar and the Red Hall of Pergamon, and leaves the walls of the hall without a roof', () => {
+    const altar: Shape = { kind: 'pergamene', form: 'altar', width: 35.6, depth: 33.4, height: 9.7 };
+    expect(highest(altar)).toBeGreaterThan(9);
+    expect(highest(altar)).toBeLessThan(12);
+    expect(highest(altar, 'ruin')).toBeLessThan(6);
+    expect(highest(altar, 'floor')).toBeLessThan(3);
+    const hall: Shape = { kind: 'pergamene', form: 'redhall', width: 26, depth: 60, height: 19.5 };
+    expect(highest(hall)).toBeGreaterThan(20);
+    expect(highest(hall, 'early')).toBeGreaterThan(15);
+    expect(highest(hall, 'ruin')).toBeLessThanOrEqual(19.6);
+    expect(highest(hall, 'ruin')).toBeGreaterThan(12);
+  });
+
   it('stands the towers of a turned castle east and north of its place, where the pipeline put them, with square ones along the walls', () => {
     const fort: Shape = { kind: 'fort', wall: 8, towers: [[100, 0, 10, 20], [100, 40, 10, 20], [140, 40, 10, 20]] };
     const corners = (shape: Shape, turn: number) => {
