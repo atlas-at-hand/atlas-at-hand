@@ -86,6 +86,8 @@ export function useWithRivers(release: string, shores: readonly Shores[], year: 
 export interface Shore {
   distance: number;
   counts: number;
+  /** Whether its water is a lake or a sea far from the ocean. */
+  inland?: boolean;
 }
 
 /** A height with the shores of its time, as the map draws it (`elevation` in gl/shaders.ts). */
@@ -109,8 +111,8 @@ export async function shoreAt(release: string, { index }: Shores, year: number, 
     const [high, low, counts] = paper.getImageData(0, 0, 1, 1).data;
     return { distance: high! * 256 + low! - 32768, counts: counts! / 255 };
   }));
-  const mean = (key: keyof Shore) => a![key] * (1 - around.turn) + b![key] * around.turn;
-  return { distance: mean('distance'), counts: mean('counts') };
+  const mean = (key: 'distance' | 'counts') => a![key] * (1 - around.turn) + b![key] * around.turn;
+  return { distance: mean('distance'), counts: mean('counts'), inland: index.inland ?? false };
 }
 
 /** Whether a place lies in the region. */
