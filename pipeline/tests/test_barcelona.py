@@ -82,8 +82,8 @@ def test_most_houses_the_eixample_lost_had_flat_roofs():
 
 
 @pytest.mark.parametrize(("style", "start", "kinds"), [
-    ("hut", -500, {"hut"}), ("roman", 100, {"domus", "insula", "house"}), ("roman", 800, {"house"}), ("raval", 1200, {"medieval"}), ("roman", 1400, {"medieval", "genoese_stone"}),
-    ("roman", 1760, {"plastered"}), ("raval", 1845, {"plastered", "umbertine"}), ("shanty", 1940, {"whitewashed", "adobe", "dusty"})])
+    ("hut", -500, {"hut"}), ("roman", 100, {"domus", "insula", "house"}), ("roman", 800, {"house"}), ("raval", 1200, {"medieval"}), ("roman", 1400, {"medieval", "house"}),
+    ("roman", 1760, {"tuscan", "biedermeier"}), ("raval", 1845, {"tuscan", "biedermeier", "umbertine"}), ("barri", 1760, {"tuscan", "biedermeier"}), ("shanty", 1940, {"whitewashed", "adobe", "dusty"})])
 def test_each_age_builds_its_own_houses(style, start, kinds):
     rng = np.random.default_rng(3)
     made = [fabric.house(style, shapely.box(0, 0, 14, 18), start, start + 40, rng) for _ in range(40)]
@@ -92,7 +92,7 @@ def test_each_age_builds_its_own_houses(style, start, kinds):
 
 
 @pytest.mark.parametrize(("start", "floors", "use", "kinds"), [
-    (1780, 5, "yes", {"plastered"}), (1895, 6, "yes", {"umbertine", "haussmann", "plastered"}), (1965, 9, "yes", {"flats", "polykatoikia", "redbrick", "slab"}),
+    (1780, 5, "yes", {"tuscan", "biedermeier"}), (1895, 6, "yes", {"umbertine", "khedival", "tuscan", "biedermeier"}), (1965, 9, "yes", {"flats", "polykatoikia", "redbrick", "slab"}),
     (1930, 2, "house", {"villa"}), (2010, 1, "industrial", {"hall"}), (1880, 3, "industrial", {"brick"})])
 def test_todays_houses_look_their_age(start, floors, use, kinds):
     rng = np.random.default_rng(3)

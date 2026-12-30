@@ -1592,6 +1592,17 @@ The city of pyramids in the Supe valley of Peru, one of the oldest of the Americ
 - **Speed** on the build machine while the map turns over the city, in a large sharp window: 60 frames a second in 2300 BCE (5.2 ms and 1.1 million triangles) and today (4.9 ms, 1.0 million). It has not been measured on a real phone.
 - **Size:** 5 MB on disk for all dates. Deriving takes about two minutes.
 
+## The city of Barcelona (2026-12-30)
+
+Barcelona between the Llobregat, the Besòs and Collserola, from the villages of the Laietani in 300 BCE to today in 32 stages: Roman Barcino and its two walls, the Visigoths, the Muslim town, the counts and al-Mansur, the growth of the Ribera, the wall of 1285, the plague, the attack on the Jews in 1391, the Raval, the first mole, the war of 1641, the siege of 1714, the Citadel, the Barceloneta, Napoleon, the burning of the convents, the railway, the fall of the walls, Cerdà's Eixample, the exhibitions of 1888 and 1929, the Tragic Week, Gaudí, the bombs of 1938, the shanty towns, the Olympic Games, the Forum and today.
+
+- **What is known:** 157 landmarks, most of those that stand on their outlines in OpenStreetMap. Six new shapes draw the Sagrada Família as it rose, the Catalan Gothic churches, Gaudí's houses, Calatrava's and the Collserola tower and the hotel Vela. The outlines and most floors of today's houses are OpenStreetMap's, and the ground is IGN's at 5 metres.
+- **What is estimated:** the year of nearly every house. In the city the number of houses from each decade is right for each of the 1,068 census sections, by the city's own count, but which house has which year is drawn by chance. All houses before the 19th century, the villages, the farms and how full each quarter was are laid out by rule. The shores before 1850, the lagoon of the Cagalell and the wall under the Citadel are drawn by hand from what articles say.
+- **Known flaws:** the Spanish cadastre has the year of each house, but its service refused to answer, so the years should come from it when it answers again (`content/barcelona/README.md`). The ground is today's at all times, so the quarries of Montjuïc are there in Roman times. From 30 km up in early years the satellite picture shows today's port as a pale strip in the sea. The Eixample of 1868 ends in straight edges, because the outline of its growth is drawn roughly. The beaches have only a thin strip of sand at the water and grass behind it, and grass lies on the moles of the Olympic harbour. Some tall houses with floors added later stand too high in the 19th century.
+- **Shared code:** `derivations/city/shores.py` makes the pictures of the earlier shores in several processes. The files stay the same. The kinds of landmark that are new here stand at the end of their lists. There is no new style of house.
+- **Speed:** not measured, on a computer or on a real phone, because 35 other builds ran on the same machine.
+- **Size:** 15 MB on disk for all dates. Deriving took 284 to 308 seconds with other work running beside it.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

@@ -595,7 +595,7 @@ CARAL = City("caral", -10.8930, -77.5200, first=-3099, base=350.0, step=0.03, fi
 
 # By the Plaça de Catalunya, so that the old town, the Eixample, Montjuïc and the port lie on the finer ground, and the ridge of
 # Collserola, the airport in the delta of the Llobregat, Sant Cugat and Badalona on the rest. A third of the square is the sea.
-BARCELONA = City("barcelona", 41.3850, 2.1700, first=-599)
+BARCELONA = City("barcelona", 41.3850, 2.1700, first=-299)
 
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.

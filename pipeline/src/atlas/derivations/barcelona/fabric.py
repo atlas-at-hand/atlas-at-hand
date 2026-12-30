@@ -28,6 +28,11 @@ FARMS = (((-590, -300, -60, 20), 110, (6, 11)), ((-20, 80, 300, 480), 120, (16, 
 TILES = 0.42
 
 
+def plaster(rng: np.random.Generator) -> str:
+    """Plain plastered houses in cream, ochre and yellow, whose flat roofs are terraces of clay tiles. The kind "plastered" has zinc roofs."""
+    return "tuscan" if rng.random() < 0.65 else "biedermeier"
+
+
 def house(style: str, shape: shapely.Polygon, start: int, end: int, rng: np.random.Generator) -> Building:
     seed, throw = int(rng.integers(1, 32000)), rng.random()
     if style == "hut":
@@ -38,6 +43,10 @@ def house(style: str, shape: shapely.Polygon, start: int, end: int, rng: np.rand
         # One room of brick, boards and sheet metal, whitewashed where its people could.
         body = shape if throw < 0.4 else part(shape, rng)
         return Building(body, "whitewashed" if throw < 0.55 else "adobe" if throw < 0.8 else "dusty", rng.uniform(2.1, 2.9), start, end, seed=seed)
+    if style == "barri":
+        # The Barceloneta: a ground floor and one above it by the plan of 1753, and higher houses in the course of the 19th century.
+        building = Building(shape, plaster(rng), rng.uniform(6, 7) if start < 1833 else rng.uniform(9, 13.5), start, end, seed=seed)
+        return roofed(building, TILES) if throw < 0.7 and start < 1833 else building
     if start < 476:
         if throw < 0.3:
             return roofed(Building(courtyard(shape, 5), "domus", rng.uniform(4.5, 8), start, end, seed=seed), TILES)
@@ -53,12 +62,12 @@ def house(style: str, shape: shapely.Polygon, start: int, end: int, rng: np.rand
     if start < 1714:
         tall = rng.uniform(4.5, 8) if outer else rng.uniform(7, 12.5)
         body = courtyard(shape, rng.uniform(5, 7)) if not outer and throw < 0.3 else part(shape, rng) if throw > (0.5 if outer else 0.85) else shape
-        return roofed(Building(body, "genoese_stone" if rng.random() < 0.45 else "medieval", tall, start, end, seed=seed), TILES)
+        return roofed(Building(body, "house" if rng.random() < 0.3 else "medieval", tall, start, end, seed=seed), TILES)
     if start < 1833:
         tall = rng.uniform(9, 14.5) if not outer else rng.uniform(8, 13)
-        building = Building(shape, "plastered", tall, start, end, seed=seed)
+        building = Building(shape, plaster(rng), tall, start, end, seed=seed)
         return roofed(building, TILES) if throw < 0.4 else building
-    return Building(shape, "plastered" if throw < 0.7 else "umbertine", rng.uniform(15, 20), start, end, seed=seed)
+    return Building(shape, plaster(rng) if throw < 0.7 else "umbertine", rng.uniform(15, 20), start, end, seed=seed)
 
 
 def _laid(entries: list[dict], closed: BaseGeometry, seed: int, *, lot: float, block: float, ranks=None, gap: float | None = None, lasts=(130, 300)) -> list[Building]:
@@ -91,6 +100,6 @@ def lost(geography: dict, closed: BaseGeometry, seed: int = 1716) -> list[Buildi
 
 def village(quarter: Quarter, shape: shapely.Polygon, start: int, end: int, rng: np.random.Generator) -> Building:
     """A house of a village on the plain: stone under tiles, and from the 19th century on in rows along the street, plastered."""
-    kind = "medieval" if start < 1650 else "plastered" if start < 1890 else "umbertine"
+    kind = "medieval" if start < 1650 else plaster(rng) if start < 1890 else "umbertine"
     height = rng.uniform(3.2, 6) if start < 1650 else rng.uniform(4, 8.5) if start < 1850 else rng.uniform(7, 12)
     return roofed(Building(part(shape, rng) if start < 1850 else shape, kind, height, start, end, seed=int(rng.integers(1, 32000))), TILES)

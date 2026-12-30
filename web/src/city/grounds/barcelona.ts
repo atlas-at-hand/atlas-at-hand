@@ -15,7 +15,8 @@ export default {
       // Slabs in Barcino, beaten earth and cobbles in the medieval lanes, and slabs again from the late 18th century.
       stone: between([[-12, 0], [60, 0.7], [400, 0.5], [600, 0.15], [1000, 0.1], [1300, 0.35], [1500, 0.5], [1780, 0.7], [1880, 0.92]], year),
       asphalt: smooth(1905, 1955, year),
-      quays: between([[1480, 0], [1600, 0.15], [1870, 0.4], [1885, 1]], year),
+      // The beaches between the port and the Besòs keep their sand. The quays of the port are walls of their own (barcelona/__init__.py).
+      quays: between([[1600, 0], [1885, 0.2]], year),
       fresh: smooth(1925, 1995, year),
       // Gardens and ruins inside the walls after Rome, after al-Mansur and after the plague, and the gaps of the bombs of 1938.
       thin: between([[280, 0.05], [450, 0.35], [900, 0.35], [985, 0.55], [1050, 0.25], [1200, 0.1], [1340, 0], [1352, 0.15], [1480, 0.1], [1650, 0], [1713, 0], [1715, 0.15], [1740, 0], [1936, 0], [1938, 0.1], [1955, 0]], year),

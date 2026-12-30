@@ -15,6 +15,7 @@ import numpy as np
 import shapely
 
 from atlas.derivations import city
+from atlas.derivations.barcelona.fabric import plaster
 from atlas.derivations.city import built, place, today
 from atlas.derivations.city.buildings import FLAT, Building, roofed
 from atlas.derivations.city.lots import Growth
@@ -41,13 +42,13 @@ def look(house: House, rng: np.random.Generator) -> tuple[str, float, float]:
     home = use in today.HOUSES or (house.use == "1_residential" and floors <= 3 and area < 400 and year > 1900)
     if year < WALLS:
         # Old houses plastered in ochre, most of them made higher in the 18th and 19th centuries and closed by a terrace.
-        return "plastered", height, 0.42 if rng.random() < (0.6 if floors <= 3 else 0.35) else 0.0
+        return plaster(rng), height, 0.42 if rng.random() < (0.6 if floors <= 3 else 0.35) else 0.0
     if year < CONCRETE:
         if home and floors <= 2:
             return "villa", height, 0.45 if rng.random() < 0.4 else 0.0
         if floors <= 3:
-            return "plastered", height, 0.35 if rng.random() < 0.25 else 0.0
-        return ("umbertine" if rng.random() < 0.6 else "haussmann" if rng.random() < 0.7 else "plastered"), height, 0.0
+            return plaster(rng), height, 0.35 if rng.random() < 0.25 else 0.0
+        return ("umbertine" if rng.random() < 0.6 else "khedival" if rng.random() < 0.7 else plaster(rng)), height, 0.0
     if home:
         return ("villa" if rng.random() < 0.6 else "semi"), height, 0.45 if rng.random() < 0.6 else 0.0
     if height > 60 and year > 1965:
@@ -97,7 +98,7 @@ def houses(features: list, taken: set[str], data_dir: Path, growth: Growth) -> l
 
 def by_section(sections: list[Section], spots: list[shapely.Point], floors: list[int], growth: Growth, seed: int = 1901) -> dict[int, int]:
     """A year for each house in a census section, so that its houses share out over the decades as the city counted them. Tall houses
-    tend to get the later decades, and low ones the earlier."""
+    tend to get the later decades, and low ones the earlier, and those of nine floors or more get the last."""
     rng = np.random.default_rng(seed)
     shapes = np.array([place.plane(s.shape) for s in sections], dtype=object)
     house, section = shapely.STRtree(shapes).query(np.array(spots, dtype=object), predicate="within")
@@ -109,18 +110,19 @@ def by_section(sections: list[Section], spots: list[shapely.Point], floors: list
         shares = np.cumsum(sections[s].counts)
         if not shares[-1]:
             continue
-        lean = np.array([0.35 if floors[i] > 7 else -0.15 if floors[i] < 4 else 0.0 for i in members])
+        lean = np.array([1.0 if floors[i] > 8 else 0.35 if floors[i] > 7 else -0.15 if floors[i] < 4 else 0.0 for i in members])
         order = np.argsort(np.argsort(rng.random(len(members)) + lean))
         for i, place_ in zip(members, order.tolist(), strict=True):
             period = int(np.searchsorted(shares, (place_ + 0.5) / len(members) * shares[-1], side="right"))
-            out[i] = _within(period, growth.year(spots[i], rng), rng)
+            out[i] = _within(period, growth.year(spots[i], rng), floors[i], rng)
     return out
 
 
-def _within(period: int, reached: int | None, rng: np.random.Generator) -> int:
+def _within(period: int, reached: int | None, floors: int, rng: np.random.Generator) -> int:
     if period == 0:
         # The oldest houses of the old town are from the Middle Ages, but nearly all were built anew or higher in the 18th and 19th centuries.
-        first = min(max(reached if reached is not None else 1840, 1690), 1890)
+        # Those with five floors came late in the 18th century, and higher ones in the 19th.
+        first = min(max(reached if reached is not None else 1840, 1690 if floors < 5 else 1770 if floors == 5 else 1840), 1890)
         return int(first + (1901 - first) * rng.random() ** 0.8)
     if period == 1:
         # Building stopped with the civil war.
@@ -149,6 +151,8 @@ def terraced(gone: list[Building], seed: int = 1860) -> list[Building]:
     """The houses that stood where one of today's stands, with the flat terraces of Barcelona in place of most of Madrid's tiled roofs."""
     rng = np.random.default_rng(seed)
     for building in gone:
+        # The kinds with zinc roofs make way for those with terraces.
+        building.kind = plaster(rng) if building.kind == "plastered" else "khedival" if building.kind == "haussmann" else building.kind
         if building.start >= WALLS and building.height > 12 and rng.random() < 0.85:
             building.roof, building.rise, building.inset = FLAT, 0.0, 0.0
     return gone
