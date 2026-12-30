@@ -593,6 +593,11 @@ GENOA = City("genoa", 44.4180, 8.9230, first=-799)
 # the coast is outside. The hills around the valley rise to 1,720 m from a plain near the sea, so the heights take a coarser step.
 CARAL = City("caral", -10.8930, -77.5200, first=-3099, base=350.0, step=0.03, fine=(-900.0, 600.0))
 
+# On the harbour's north shore in Kowloon, so that both sides of the harbour from the Peak to the Walled City and Shek Kip Mei lie on the finer ground,
+# and Aberdeen, Stanley, Lei Yue Mun, Kwun Tong, Sai Kung's first hills, Sha Tin with the head of Tolo Harbour, Tsuen Wan, Kwai Chung's port and
+# Tsing Yi on the rest. Chek Lap Kok, Tai Po and Tuen Mun are outside. The story begins under the Tang.
+HONG_KONG = City("hong_kong", 22.3050, 114.1720, first=700)
+
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
