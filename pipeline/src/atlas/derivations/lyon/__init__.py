@@ -118,6 +118,9 @@ def _lyon(record: SourceRecord, data_dir: Path, root: Path) -> VectorSet:
     lines = landmarks.lines({**geography, "bridges": [], "bridge_years": {}}, features, heights, river)
     lines += bridges.lines(geography, features, heights, river)
     strips = [(shapely.LineString([p[:2] for p in w["points"]]).buffer(w["width"] / 2 + 3), w["from"], w["to"]) for w in lines if w["kind"] == "wall"]
+    viaducts = {b["name"] for b in geography["bridges"] if "clear" in b}
+    # No house stands under the old bridge of the Rhône, which ran on over the islands of the left bank.
+    strips += [(shapely.LineString([p[:2] for p in w["points"]]).buffer(w["width"] / 2 + 2), w["from"], w["to"]) for w in lines if w["name"] in viaducts]
 
     cut = new_streets(geography["opened"], features)
     rows = modern.outlines(modern.records(data_dir), centre)
