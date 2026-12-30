@@ -172,10 +172,13 @@ export class ActorLayer {
     // All pins lie over all figures, and whoever the story names first on top.
     for (const one of this.people) this.stand(one, metresPerPixel(view));
     for (const one of [...this.people].reverse()) this.pin(one);
-    this.names({ width, height }, happening.places.flatMap(({ name, at: place }) => {
+    // From afar a town and its buildings lie on one spot, and the first of them in the list gives the name.
+    const places: { name: string; spot: Spot }[] = [];
+    for (const { name, at: place } of happening.places) {
       const spot = spotOf(place);
-      return spot && inside(spot) ? [{ name, spot }] : [];
-    }));
+      if (spot && inside(spot) && !places.some((other) => Math.hypot(other.spot.x - spot.x, other.spot.y - spot.y) < 12)) places.push({ name, spot });
+    }
+    this.names({ width, height }, places);
   }
 
   private placed(unit: Unit, standing: Standing, spot: Spot, at: ReturnType<typeof projector>, perPixel: number): PlacedUnit {
