@@ -594,13 +594,73 @@ MILAN = City("milan", 45.4700, 9.1850, first=-589, low=60.0, base=120.0)
 # Staglieno in the valley of the Bisagno, Quarto and Nervi in the east on the rest. Half of the square is the sea.
 GENOA = City("genoa", 44.4180, 8.9230, first=-799)
 
+# On the plain half way between the royal city by the Nile and the pyramids on the edge of the hills, so that both lie on the finer ground in the
+# middle, and Hamadab, Kabushiya and the mouth of the Wadi el-Hawad in the south and the villages on both banks on the rest. The plain lies some
+# 355 m up, the hills behind the pyramids 400 to 500 m. The story begins with the first round huts, in the 10th century BCE.
+MEROE = City("meroe", 16.9380, 33.7300, first=-949, low=200.0, base=355.0)
+
 # Caral on its terrace above the Supe, with Chupacigarro, Miraya, Lurihuasi, Pueblo Nuevo, Cerro Colorado and Allpacoto on the finer ground,
 # which lies north-west of the middle for them, and Era de Pando in the west and Peñico up the valley in the south-east on the rest. Áspero on
 # the coast is outside. The hills around the valley rise to 1,720 m from a plain near the sea, so the heights take a coarser step.
 CARAL = City("caral", -10.8930, -77.5200, first=-3099, base=350.0, step=0.03, fine=(-900.0, 600.0))
+# At the western foot of the city hill, so that the acropolis, the Roman lower city, the Asklepieion and the burial mounds lie on the finer
+# ground, and the plain of the Bakırçay, the ancient Kaikos, the hills of the Kozak plateau and the villages around on the rest.
+PERGAMON = City("pergamon", 39.1250, 27.1790, first=-699)
+
+# North of the great church, so that the stelae, the palaces of the west, Beta Giyorgis with its early settlement and today's town lie on the finer
+# ground in the middle, and the quarries of Gobedra, the university, the reservoir of Mai Nigus in the west and the airport in the east on the rest.
+# The town lies about 2,130 m up, the valleys in the north fall below 1,700 m and the hills rise above 2,400 m. The story begins with the
+# farmers of Kidane Mehret in the 8th century BCE.
+AKSUM = City("aksum", 14.1300, 38.7200, first=-720, low=1450.0, base=2130.0)
+
+# South-west of Hampi, so that the Virupaksha and Vitthala temples, the Royal Centre, Kamalapura and Anegundi lie on the finer ground,
+# around `fine`, and Hospet, the lake and dam of the Tungabhadra 12 km to the west, Krishnadevaraya's tank between the Sandur hills and
+# the canals down the river on the rest. The river lies about 440 m up and the hills reach 1,000 m. Its story begins with the people who
+# lived among the boulders in the late Stone Age.
+VIJAYANAGARA = City("vijayanagara", 15.3100, 76.4400, first=-1499, low=300.0, base=460.0, fine=(3200.0, 1900.0))
+
+# South of the bridge between the Detinets and the Trade Side, so that the town inside its rampart, Rurikovo Gorodishche, the monasteries of
+# Yuriev and Antoniev and Peryn's hill lie on the finer ground in the middle, and the Volkhov down to Khutyn in the north and the mouth of
+# the river in Lake Ilmen on the rest. The river runs about 18 m up and the hills around reach no more than 40 m.
+NOVGOROD = City("novgorod", 58.5140, 31.2800, first=750, low=-10.0, base=20.0)
+
+# On the old town, so that it and Theoderic's mausoleum lie on the finer ground, and Classe with its port and pinewood in the south, the ship
+# canal, Marina di Ravenna and the sea in the east, the pinewood of San Vitale and the lagoons of the north-east on the rest. The ground lies
+# a metre or two above the sea, and in the drained lagoons below it.
+RAVENNA = City("ravenna", 44.4170, 12.2100, first=-479)
+# On the Avenida de la Constitución, north of the cathedral, so that the old town, Triana, La Cartuja and the park of María Luisa lie on the
+# finer ground in the middle, and Italica 8 km to the north-west, the Copper Age town of Valencina and El Carambolo on the edge of the
+# Aljarafe, the old bends of the Guadalquivir, the airport and Dos Hermanas on the rest. The plain lies 3 to 15 m above the sea and the
+# plateau of the Aljarafe rises to some 150 m. Its story begins with Valencina.
+SEVILLE = City("seville", 37.3860, -5.9920, first=-2699)
+
+# On the Huangpu before the Bund, so that the old county town inside its round wall, the foreign settlements, Zhabei, Hongkou and Lujiazui
+# lie on the finer ground in the middle, and Longhua, Xujiahui, Zhenru, Jiangwan with the civic centre of 1933, Yangshupu, the ground of the
+# Expo, Hongqiao's old airport and the villages of Pudong on the rest. The plain lies some 3 to 5 m up. The story begins with Longhua's pagoda.
+SHANGHAI = City("shanghai", 31.2330, 121.4850, first=950)
+
+# On Russian Hill's western foot, so that Yerba Buena Cove with the towers of today, Chinatown, Mission Dolores and the Presidio lie on the
+# finer ground in the middle, and the Golden Gate with its bridge, Alcatraz, Angel Island, the Marin Headlands and Sausalito, Ocean
+# Beach, Hunters Point, San Bruno Mountain, Treasure Island, the port of Oakland and the shellmound of Emeryville 12 km to the east on
+# the rest. The hills of the city rise to 283 m, and San Bruno Mountain to 400. Its story begins with the shellmounds of the Ohlone and those before them.
+SAN_FRANCISCO = City("san_francisco", 37.7900, -122.4200, first=-2999)
+
+# By the Plaça de Catalunya, so that the old town, the Eixample, Montjuïc and the port lie on the finer ground, and the ridge of
+# Collserola, the airport in the delta of the Llobregat, Sant Cugat and Badalona on the rest. A third of the square is the sea.
+BARCELONA = City("barcelona", 41.3850, 2.1700, first=-299)
+
+# In the fields by the Nile north of the central city, so that the whole bay of Akhetaten with the king's tomb in its wadi, Mallawi and
+# Hermopolis, where the temples' stones went, all lie on the ground. The finer ground lies south-east of the middle, under the city itself from
+# the North Palace to Kom el-Nana. The bay lies 45 to 90 m up and the desert plateau behind its cliffs about 200 m.
+AMARNA = City("amarna", 27.6840, 30.8800, first=-1999, base=50.0, fine=(1900.0, -4000.0))
 
 # Every city above, in the order they are written. derive.py, the importers and the tests take them from here, so a new
 # city needs only its line above.
+# In the old city between Beijing Road and the Six Banyan pagoda, so that the walls, the king's tomb, Yuexiu Hill, Shamian and
+# the Thirteen Factories lie on the finer ground, and the Pearl River with Honam, Huangpu's pagoda at Pazhou, Tianhe's
+# towers, Fangcun and Baiyun Hill on the rest. The story begins shortly before the Qin founded Panyu in 214 BCE.
+GUANGZHOU = City("guangzhou", 23.1230, 113.2680, first=-249)
+
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
 
 # Half the side of the ground, and of the finer ground in the middle, or around the city's `fine`, in metres.

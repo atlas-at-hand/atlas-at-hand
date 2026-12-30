@@ -9,6 +9,7 @@ import { holdCity, LIGHT, PHONE } from './phone';
 import { compile, Device, type Heights, loadImage, type Program } from './device';
 import { RegionLayer, type RegionScene } from './regionLayer';
 import { RoadLayer, type RoadScene } from './roadLayer';
+import { nearest, ShoreImages, type ShoreScene } from './shoreImages';
 import { touches } from '../roads/roads';
 import { type ColourStop, linearPixels, reliefPixels, rgb } from './ramp';
 import {
@@ -87,20 +88,13 @@ const KEYS: Record<string, [number, number]> = {
 };
 const BACKGROUND = [11 / 255, 15 / 255, 20 / 255] as const;
 
-/** Every grid that a layer needs, and every tiled set, the terrain first. */
-/** The shores of a region around a date: its box in degrees, the images of the years before and after it, and how far it lies between them. */
-export interface ShoreScene {
-  box: readonly [west: number, south: number, east: number, north: number];
-  before: string;
-  after: string;
-  turn: number;
-}
-/** Images of shores to keep, and the height in metres above which a region is too small to see them. */
-const SHORES = PHONE ? 4 : 12;
+/** The height in metres above which a region is too small to see its shores. */
 const SHORES_BELOW = 12_000_000;
-/** Below this height in metres, shores load only once their region comes into view. From higher up most of a side of the Earth shows. */
+/** Below this height in metres, shores load in full, and only once their region comes into view. From higher up most of a side of the
+ *  Earth shows, and images of half the size do. */
 const SHORES_SOUGHT_BELOW = 2_000_000;
 
+/** Every grid that a layer needs, and every tiled set, the terrain first. */
 const gridsOf = (layer: GridLayer) => (layer.kind === 'landscape' ? [layer.grid, layer.change, layer.wild, layer.present] : [layer.grid]);
 const terrainsOf = (layer: GridLayer) => ('terrain' in layer ? [layer.terrain, ...(layer.kind === 'landscape' ? [layer.picture] : [])] : []);
 
@@ -117,7 +111,7 @@ interface Gpu {
   ready: Map<string, Terrain>;
   grids: Map<string, Heights>;
   gridRequests: Map<string, Promise<Heights>>;
-  shores: Map<string, Heights>;
+  shores: ShoreImages;
   ramps: Map<string, WebGLTexture>;
   /** Made when a map first shows regions. */
   regions: RegionLayer | null;
@@ -136,9 +130,7 @@ export class GlobeMap {
   private dots: Dot[] = [];
   private scene: RegionScene | null = null;
   private roads: readonly RoadScene[] = [];
-  private shores: ShoreScene | null = null;
-  /** The shores on screen. They lag the wanted ones until those have loaded. */
-  private shownShores: ShoreScene | null = null;
+  private shores: readonly ShoreScene[] = [];
   private city: CityScene | null = null;
   private camera: Camera = { lon: 0, lat: 30, height: 20_000_000 };
   private projection: Projection = 'globe';
@@ -259,58 +251,20 @@ export class GlobeMap {
     if (this.gpu) void this.showRoads(this.gpu);
   }
 
-  /** Show the shores of a region as they were, or those of the terrain alone. */
-  setShores(shores: ShoreScene | null): void {
+  /** Show the shores of these regions as they were, and elsewhere those of the terrain alone. */
+  setShores(shores: readonly ShoreScene[]): void {
     this.shores = shores;
-    if (!shores) this.shownShores = null;
     this.redraw();
   }
 
-  /** Loads the images of the wanted shores once the camera is close enough, and shows them when both are there. */
+  /** Load the shores of the regions in view, once the camera is close enough, and show each when it is there. */
   private approachShores(gpu: Gpu): void {
-    const wanted = this.shores;
     const { camera } = this.view;
-    if (!wanted || wanted === this.shownShores || camera.height > SHORES_BELOW) return;
-    if (camera.height < SHORES_SOUGHT_BELOW && !touches(wanted.box, camera, sightKm(this.view))) return;
-    const missing = [...new Set([wanted.before, wanted.after])].filter((url) => !gpu.shores.has(url));
-    if (missing.length === 0) {
-      this.shownShores = wanted;
-      const kept = new Set([wanted.before, wanted.after]);
-      for (const [url, { texture }] of gpu.shores) {
-        if (gpu.shores.size <= SHORES) break;
-        if (kept.has(url)) continue;
-        this.gl.deleteTexture(texture);
-        gpu.shores.delete(url);
-      }
-      return;
-    }
-    for (const url of missing) {
-      if (!this.shoresLoading.has(url)) void this.loadShore(gpu, url);
-    }
+    if (camera.height > SHORES_BELOW) return gpu.shores.want([], this.shores, true);
+    const far = camera.height >= SHORES_SOUGHT_BELOW;
+    const near = nearest(this.shores, camera);
+    gpu.shores.want(far ? near : near.filter(({ box }) => touches(box, camera, sightKm(this.view))), this.shores, far);
   }
-
-  private async loadShore(gpu: Gpu, url: string): Promise<void> {
-    this.shoresLoading.add(url);
-    this.loading++;
-    try {
-      const image = await loadImage(url);
-      const heights = await gpu.device.heights(image, false);
-      image.close();
-      gpu.shores.set(url, heights);
-    } catch (error) {
-      if (this.gpu !== gpu || this.destroyed) return;
-      // The terrain's own shores stay, and another date tries again.
-      if (this.shores && [this.shores.before, this.shores.after].includes(url)) this.shores = null;
-      this.events.onError(error);
-    } finally {
-      this.loading--;
-      this.shoresLoading.delete(url);
-      this.redraw();
-    }
-  }
-
-  /** The images of shores on their way. */
-  private readonly shoresLoading = new Set<string>();
 
   /** Show a city close up, or none. */
   setCity(city: CityScene | null): void {
@@ -401,7 +355,7 @@ export class GlobeMap {
         ready: new Map(),
         grids: new Map(),
         gridRequests: new Map(),
-        shores: new Map(),
+        shores: new ShoreImages(device, () => this.redraw(), (error) => this.destroyed || this.events.onError(error)),
         ramps: new Map(),
         regions: null,
         roads: null,
@@ -667,7 +621,7 @@ export class GlobeMap {
     for (const drawn of this.followers) drawn(view);
 
     // Over a city the states are not drawn, and then they need not load either.
-    const idle = !this.waiting && !this.flight && this.loading === 0 && !gpu.store?.busy && !gpu.pictures?.busy && !(quiet > 0 && (gpu.regions?.busy || gpu.roads?.busy)) && !(this.city && gpu.city?.busy) && this.wanted.length === shown.length;
+    const idle = !this.waiting && !this.flight && this.loading === 0 && !gpu.shores.busy && !gpu.store?.busy && !gpu.pictures?.busy && !(quiet > 0 && (gpu.regions?.busy || gpu.roads?.busy)) && !(this.city && gpu.city?.busy) && this.wanted.length === shown.length;
     canvas.dataset.idle = String(idle);
   }
 
@@ -737,15 +691,8 @@ export class GlobeMap {
     gl.uniform1f(pass.at('tileCells'), terrain.index.tile);
     gl.uniform1f(pass.at('tileBorder'), terrain.index.border);
     gl.uniform1f(pass.at('tileRows'), terrain.index.rows);
-    const shores = finest === undefined ? this.shownShores : null;
-    const images = shores && [gpu.shores.get(shores.before), gpu.shores.get(shores.after)];
     // The pipeline compares its own masks with those of the terrain alone.
-    if (!shores || !images?.[0] || !images[1]) return gl.uniform4f(pass.at('shoreBox'), 0, 0, 0, 0);
-    const [west, south, east, north] = shores.box;
-    gpu.device.bind('shoreBefore', images[0].texture);
-    gpu.device.bind('shoreAfter', images[1].texture);
-    gl.uniform4f(pass.at('shoreBox'), (west + 180) / 360, (90 - north) / 180, (east - west) / 360, (north - south) / 180);
-    gl.uniform1f(pass.at('shoreTurn'), shores.turn);
+    gpu.shores.bind(pass, finest === undefined);
   }
 
   /** Over the landscape, the ground beside rounded ice takes the height of what lies around it. */

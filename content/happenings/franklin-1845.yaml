@@ -1,0 +1,528 @@
+id: franklin-1845
+name: Franklin’s last expedition
+kind: voyage
+checked: false
+summary: >-
+  In May 1845 John Franklin sails with two ships and 134 men to find the Northwest Passage. After that summer no European sees them again.
+  Five years pass before the first graves are found, nine before the Inuit tell a traveller how the men died, and Britain calls the tellers
+  liars. In 2014 and 2016 the wrecks are found, one where the Inuit had said, and one after an Inuk hunter told of a mast in the ice.
+clock: false
+hypothetical: true
+start: 1845-05-19T10:00
+end: 1880-03-20T12:00
+view: {center: [-60, 68], size_km: [6000, 4000]}
+sides:
+  - {id: navy, name: Franklin’s expedition, ink: blue}
+  - {id: inuit, name: Inuit, ink: orange}
+  - {id: searchers, name: The searchers, ink: green}
+
+places:
+  - {name: Greenhithe, at: [0.28, 51.45]}
+  - {name: Whalefish Islands, at: [-53.2, 68.98], text: "In Disko Bay. The last letters home were written here."}
+  - {name: Beechey Island, at: [-91.85, 74.72], text: "The first winter harbour, with three graves."}
+  - {name: Beset in the ice, at: [-98.38, 70.083], text: "The place that the note of May 1847 gives for the ships, 70° 05′ North."}
+  - {name: Victory Point, at: [-98.52, 69.6], text: "Hobson found the only written report of the expedition here in 1859."}
+  - {name: The boat in Erebus Bay, at: [-99.41, 69.145], text: "McClintock found a boat on a sledge here with two skeletons. Bones of at least 13 men have been found near it since."}
+  - {name: Terror Bay, at: [-98.93, 68.95], text: "The wreck of the Terror lies here, 24 metres deep. It was found in 2016."}
+  - {name: Washington Bay, at: [-98.0, 68.68], text: "Four Inuit families met the marching men here."}
+  - {name: Wreck of the Erebus, at: [-98.75, 68.24], text: "Found in 2014, 11 metres deep."}
+  - {name: Todd Islets, at: [-96.45, 68.46]}
+  - {name: Starvation Cove, at: [-96.75, 68.22], text: "The last camp that is known, on the mainland."}
+  - {name: Montreal Island, at: [-96.35, 67.88], text: "In the mouth of the Back River, which Franklin’s men called Back’s Fish River."}
+  - {name: Pelly Bay, at: [-89.8, 68.53], text: "Now Kugaaruk."}
+  - {name: Repulse Bay, at: [-86.24, 66.52], text: "Now Naujaat."}
+  - {name: Port Kennedy, at: [-94.25, 72.02], text: "McClintock’s winter harbour in Bellot Strait."}
+  - {name: Camp Daly, at: [-90.4, 63.95]}
+  - {name: London, at: [-0.13, 51.507]}
+
+units:
+  - id: ships
+    side: navy
+    name: The Erebus and the Terror
+    type: ship
+    commander: franklin
+    strength: 134
+    later: "The Erebus was found in 2014 and the Terror in 2016, both south of where the note says that they were left. Did they drift there, or did some men go back on board and sail them? Nobody knows."
+    track:
+      - {t: 1845-05-19T10:00, at: [0.45, 51.47], note: "Down the Thames with 134 men, food for three years and a library on each ship.", route: told}
+      - {t: 1845-05-19T14:22, at: [0.529, 51.504], route: told}
+      - {t: 1845-05-20T15:50, at: [1.088, 51.496], route: told}
+      - {t: 1845-05-23T11:54, at: [1.921, 52.271], route: told}
+      - {t: 1845-05-24T12:00, at: [1.9, 52.6], route: told}
+      - {t: 1845-05-31T08:16, at: [-2.204, 58.196], route: told}
+      - {t: 1845-06-01T03:56, at: [-3.146, 58.729], route: told}
+      - {t: 1845-06-01T09:10, at: [-3.454, 58.837], route: told}
+      - {t: 1845-06-01T11:42, at: [-3.421, 58.929], route: told}
+      - {t: 1845-06-01T12:00, at: [-3.4, 58.93], note: "Stromness in Orkney. The last fresh water.", route: told}
+      - {t: 1845-06-03T12:00, at: [-3.4, 58.93], route: told}
+      - {t: 1845-06-22T12:00, at: [-43.5, 59.0], route: told}
+      - {t: 1845-06-26T17:28, at: [-50.629, 61.379], route: told}
+      - {t: 1845-07-02T05:52, at: [-54.296, 66.713], route: told}
+      - {t: 1845-07-04T07:20, at: [-53.646, 68.779], route: told}
+      - {t: 1845-07-04T12:00, at: [-53.3, 68.93], note: "The Whalefish Islands in Greenland. A transport ship hands over its load and takes five sick men home. 129 go on.", route: told}
+      - {t: 1845-07-13T08:00, at: [-53.3, 68.93], route: told}
+      - {t: 1845-07-20T19:52, at: [-62.013, 71.812], route: told}
+      - {t: 1845-07-26T12:00, at: [-65.0, 74.8], note: "Moored to an iceberg. Two whalers speak with them. No other European will.", route: told}
+      - {t: 1845-07-29T12:00, at: [-65.0, 74.8]}
+      - {t: 1845-08-08T12:00, at: [-85.0, 74.2], note: "Into Lancaster Sound."}
+      - {t: 1845-08-13T13:38, at: [-92.404, 74.596]}
+      - {t: 1845-08-16T11:42, at: [-94.037, 75.688]}
+      - {t: 1845-08-17T01:49, at: [-94.954, 75.754]}
+      - {t: 1845-08-19T16:07, at: [-97.013, 76.671]}
+      - {t: 1845-08-20T08:43, at: [-96.871, 76.946]}
+      - {t: 1845-08-20T12:00, at: [-96.83, 77.0], note: "Up Wellington Channel as far as 77° North. The note tells this, without dates."}
+      - {t: 1845-08-20T17:26, at: [-97.096, 76.963]}
+      - {t: 1845-08-21T20:36, at: [-97.454, 76.621]}
+      - {t: 1845-08-26T09:34, at: [-97.088, 75.213]}
+      - {t: 1845-08-26T12:00, at: [-97.2, 75.2], note: "Back along the west side of Cornwallis Island."}
+      - {t: 1845-08-31T07:53, at: [-95.779, 74.688]}
+      - {t: 1845-09-04T19:53, at: [-93.604, 74.571]}
+      - {t: 1845-09-08T12:00, at: [-91.85, 74.69], note: "Winter harbour at Beechey Island."}
+      - {t: 1846-08-18T12:00, at: [-91.85, 74.69], note: "The ice lets them go. The day is not known."}
+      - {t: 1846-08-23T12:34, at: [-95.438, 74.213]}
+      - {t: 1846-08-29T22:05, at: [-96.171, 72.862]}
+      - {t: 1846-09-04T09:22, at: [-96.446, 71.696]}
+      - {t: 1846-09-12T12:00, at: [-98.38, 70.083], state: disabled, note: "Beset. The note gives this day."}
+      - {t: 1847-05-28T12:00, at: [-98.38, 70.083], note: "The ice carries the ships very slowly south."}
+      - {t: 1848-04-22T08:00, at: [-98.95, 69.86], note: "Deserted, 28 km from the land."}
+      - {t: 1848-07-01T12:00, at: [-98.95, 69.86], state: gone}
+  - id: gores-party
+    side: navy
+    name: Gore’s party
+    type: crowd
+    strength: 8
+    track:
+      - {t: 1847-05-24T08:00, at: [-98.38, 70.083], note: "Two officers and six men leave the ships, says the note."}
+      - {t: 1847-05-28T12:00, at: [-98.52, 69.61], note: "They leave a report in a tin on the shore."}
+      - {t: 1847-06-06T12:00, at: [-98.38, 70.083]}
+      - {t: 1847-06-07T12:00, at: [-98.38, 70.083], state: gone}
+  - id: march
+    side: navy
+    name: The march south
+    type: crowd
+    commander: crozier
+    strength: 105
+    track:
+      - {t: 1848-04-22T08:00, at: [-98.95, 69.86], note: "105 men leave the ships, with boats on sledges."}
+      - {t: 1848-04-25T12:00, at: [-98.52, 69.6], note: "On land at Victory Point."}
+      - {t: 1848-04-26T08:00, at: [-98.52, 69.6], note: "They set out for the Back River, 400 km away."}
+      - {t: 1848-05-20T12:00, at: [-99.41, 69.13], note: "Erebus Bay. Boats and dead men are left here."}
+      - {t: 1848-05-24T12:00, at: [-99.95, 69.07]}
+      - {t: 1848-06-05T12:00, at: [-98.95, 68.93], note: "Terror Bay. The Inuit will find a tent here, full of the dead."}
+      - {t: 1848-06-10T12:00, at: [-98.95, 68.93]}
+      - {t: 1848-06-22T12:00, at: [-98.0, 68.67], note: "Some of them meet four Inuit families in Washington Bay."}
+      - {t: 1848-06-27T12:00, at: [-98.0, 68.67]}
+      - {t: 1848-07-10T12:00, at: [-96.5, 68.46], note: "Five men end on the Todd Islets."}
+      - {t: 1848-07-20T12:00, at: [-96.75, 68.23], note: "Starvation Cove. Nobody is known to have come much farther."}
+      - {t: 1848-08-15T12:00, at: [-96.75, 68.23], state: destroyed}
+      - {t: 1848-09-01T12:00, at: [-96.75, 68.23], state: gone}
+  - id: four-families
+    side: inuit
+    name: Four Inuit families
+    type: crowd
+    track:
+      - {t: 1848-06-18T12:00, at: [-97.92, 68.67], note: "They hunt seals on the ice of Washington Bay."}
+      - {t: 1848-06-27T20:00, at: [-97.92, 68.67], note: "They set out for the mainland by night, when the ice is harder."}
+      - {t: 1848-07-01T12:00, at: [-97.4, 68.6], note: "At Gladman Point they wait for the white men."}
+      - {t: 1848-08-15T12:00, at: [-97.4, 68.6], state: gone}
+  - id: found-ship
+    side: navy
+    name: The ship that the Inuit found
+    type: ship
+    track:
+      - {t: 1849-02-01T12:00, at: [-98.75, 68.24], state: disabled, note: "A ship stands in the ice near O’Reilly Island, all in order, with one dead man on board. The year is a guess."}
+      - {t: 1849-07-15T12:00, at: [-98.75, 68.24], state: destroyed, note: "The Inuit have cut a hole in her side to get in. When the ice breaks up, she fills and sinks."}
+      - {t: 1849-08-15T12:00, at: [-98.75, 68.24], state: gone}
+  - id: search-ships
+    side: searchers
+    name: The search ships of 1850
+    type: ship
+    track:
+      - {t: 1850-08-18T12:00, at: [-80.0, 74.2], note: "Thirteen ships are in the Arctic this summer to look for Franklin.", route: told}
+      - {t: 1850-08-22T21:47, at: [-90.963, 74.329], route: told}
+      - {t: 1850-08-23T12:00, at: [-91.8, 74.66], note: "The first traces, at Cape Riley and on Beechey Island.", route: told}
+      - {t: 1850-08-27T12:00, at: [-91.85, 74.69], note: "Three graves."}
+      - {t: 1850-09-08T12:00, at: [-91.85, 74.69], state: gone}
+  - id: rae-party
+    side: searchers
+    name: Rae’s party
+    type: crowd
+    commander: rae
+    track:
+      - {t: 1854-03-31T08:00, at: [-86.24, 66.54], note: "A small party on snowshoes sets out to map the last piece of this coast.", route: told}
+      - {t: 1854-04-12T12:00, at: [-88.0, 67.8], route: told}
+      - {t: 1854-04-21T12:00, at: [-89.7, 68.5], note: "Near Pelly Bay they meet Inuit. One of them wears a cap band with gold lace.", route: told}
+      - {t: 1854-04-27T12:00, at: [-93.8, 68.5], route: told}
+      - {t: 1854-05-06T12:00, at: [-94.5, 68.96], note: "Point de la Guiche. King William Land is an island.", route: told}
+      - {t: 1854-05-26T12:00, at: [-86.24, 66.54], note: "Back in Repulse Bay. Through June and July Inuit come with spoons, forks and watches to sell."}
+      - {t: 1854-08-04T08:00, at: [-86.24, 66.54], note: "They sail for the south."}
+      - {t: 1854-08-05T12:00, at: [-86.24, 66.54], state: gone}
+  - id: fox
+    side: searchers
+    name: The Fox
+    type: ship
+    commander: mcclintock
+    track:
+      - {t: 1858-08-06T12:00, at: [-78.0, 74.2], note: "Lady Franklin has bought this steam yacht. She has already drifted through one winter in the ice.", route: told}
+      - {t: 1858-08-10T22:25, at: [-90.871, 74.329], route: told}
+      - {t: 1858-08-11T12:00, at: [-91.85, 74.69], route: told}
+      - {t: 1858-08-16T12:00, at: [-91.85, 74.69], route: told}
+      - {t: 1858-08-17T07:44, at: [-95.604, 74.088], route: told}
+      - {t: 1858-08-17T18:00, at: [-96.2, 73.5], note: "Peel Sound is full of ice. She turns back.", route: told}
+      - {t: 1858-08-20T05:38, at: [-95.379, 72.021], route: told}
+      - {t: 1858-08-20T09:18, at: [-95.129, 71.971], route: told}
+      - {t: 1858-08-20T15:41, at: [-94.621, 72.004], route: told}
+      - {t: 1858-08-20T18:40, at: [-94.379, 71.996], route: told}
+      - {t: 1858-08-21T00:21, at: [-93.938, 71.954], route: told}
+      - {t: 1858-08-21T08:00, at: [-93.4, 72.05], note: "She tries Bellot Strait from the other side.", route: told}
+      - {t: 1858-09-22T14:31, at: [-94.179, 71.963], route: told}
+      - {t: 1858-09-27T12:00, at: [-94.25, 71.995], note: "Winter harbour at Port Kennedy.", route: told}
+      - {t: 1859-08-09T10:00, at: [-94.25, 71.995], note: "Homeward, with the only written report.", route: told}
+      - {t: 1859-08-10T12:00, at: [-93.4, 72.05], state: gone}
+  - id: mcclintock-sledges
+    side: searchers
+    name: McClintock’s sledges
+    type: crowd
+    track:
+      - {t: 1859-04-02T08:00, at: [-94.25, 72.02], note: "Three sledge parties leave the ship.", route: told}
+      - {t: 1859-04-28T08:00, at: [-96.0, 69.85], note: "At Cape Victoria the way of Hobson parts from McClintock’s.", route: told}
+      - {t: 1859-05-02T12:00, at: [-96.7, 69.7], route: told}
+      - {t: 1859-05-07T12:00, at: [-95.4, 68.95], note: "An Inuit village in snow houses. An old woman tells of the dead.", route: told}
+      - {t: 1859-05-10T12:00, at: [-96.3, 68.47], route: told}
+      - {t: 1859-05-15T12:00, at: [-96.3, 67.9], note: "Montreal Island. A few scraps of iron and copper, and nothing more.", route: told}
+      - {t: 1859-05-24T23:00, at: [-97.7, 68.6], note: "A skeleton lies on a ridge of gravel, with a pocket book.", route: told}
+      - {t: 1859-05-26T12:00, at: [-98.4, 68.7], route: told}
+      - {t: 1859-05-29T12:00, at: [-100.12, 69.13], route: told}
+      - {t: 1859-05-30T12:00, at: [-99.41, 69.14], note: "The boat with the two skeletons.", route: told}
+      - {t: 1859-06-02T12:00, at: [-98.52, 69.6], note: "Victory Point. Clothes lie in a heap, over a metre high.", route: told}
+      - {t: 1859-06-05T12:00, at: [-96.9, 69.7], route: told}
+      - {t: 1859-06-19T12:00, at: [-94.25, 72.02], route: told}
+      - {t: 1859-06-20T12:00, at: [-94.25, 72.02], state: gone}
+  - id: hobson-sledges
+    side: searchers
+    name: Hobson’s sledges
+    type: crowd
+    commander: hobson
+    track:
+      - {t: 1859-04-28T08:00, at: [-96.0, 69.85]}
+      - {t: 1859-05-02T12:00, at: [-97.8, 69.92]}
+      - {t: 1859-05-06T12:00, at: [-98.52, 69.6], note: "In a heap of stones they find the note."}
+      - {t: 1859-05-19T12:00, at: [-99.41, 69.14], note: "They see the boat too."}
+      - {t: 1859-06-01T12:00, at: [-97.8, 69.92]}
+      - {t: 1859-06-14T12:00, at: [-94.25, 72.02], note: "Hobson can no longer walk. He has scurvy."}
+      - {t: 1859-06-15T12:00, at: [-94.25, 72.02], state: gone}
+  - id: hall-party
+    side: searchers
+    name: Hall and his companions
+    type: crowd
+    commander: hall
+    track:
+      - {t: 1869-03-23T08:00, at: [-86.24, 66.54], note: "Hall is the only white man of the party.", route: told}
+      - {t: 1869-04-11T12:00, at: [-89.9, 68.6], route: told}
+      - {t: 1869-04-22T12:00, at: [-92.3, 68.5], route: told}
+      - {t: 1869-05-01T12:00, at: [-95.0, 68.4], note: "In an Inuit village they hear of the ship, the tent and the boats.", route: told}
+      - {t: 1869-05-09T08:00, at: [-95.0, 68.4], route: told}
+      - {t: 1869-05-11T12:00, at: [-96.45, 68.47], note: "Five of Franklin’s men lie on this islet.", route: told}
+      - {t: 1869-05-12T18:00, at: [-97.0, 68.55], note: "A grave at the Peffer River. Deep snow hides the rest.", route: told}
+      - {t: 1869-05-20T08:00, at: [-95.0, 68.4], route: told}
+      - {t: 1869-05-28T12:00, at: [-89.9, 68.6], route: told}
+      - {t: 1869-06-20T12:00, at: [-86.24, 66.54], note: "Back after 90 days.", route: told}
+      - {t: 1869-06-22T12:00, at: [-86.24, 66.54], state: gone}
+  - id: schwatka-party
+    side: searchers
+    name: Schwatka and his companions
+    type: crowd
+    strength: 17
+    commander: schwatka
+    track:
+      - {t: 1879-04-01T08:00, at: [-90.4, 63.95], note: "Four white men and 13 Inuit, with food for one month. They mean to live by hunting.", route: told}
+      - {t: 1879-05-01T12:00, at: [-93.5, 66.2], route: told}
+      - {t: 1879-05-15T12:00, at: [-95.4, 67.5], note: "Ikinnelikpatolok tells them of the ship that he went on board.", route: told}
+      - {t: 1879-06-05T12:00, at: [-96.7, 68.2], note: "Ahlangyah tells them how she met the marching men.", route: told}
+      - {t: 1879-06-12T12:00, at: [-97.7, 68.62], route: told}
+      - {t: 1879-06-20T12:00, at: [-99.95, 69.08], route: told}
+      - {t: 1879-06-28T12:00, at: [-98.55, 69.61], note: "They bury the bones that they find on the shore.", route: told}
+      - {t: 1879-07-03T12:00, at: [-97.8, 69.9], note: "Cape Felix, the north end of the island.", route: told}
+      - {t: 1879-07-16T12:00, at: [-98.55, 69.61], route: told}
+      - {t: 1879-08-03T12:00, at: [-98.9, 68.95], note: "Terror Bay. The sea has washed the tent place away.", route: told}
+      - {t: 1879-09-20T12:00, at: [-96.6, 68.6], route: told}
+      - {t: 1879-11-12T12:00, at: [-97.4, 68.0], route: told}
+      - {t: 1879-12-20T12:00, at: [-96.0, 66.6], note: "Up the Back River in the dark.", route: told}
+      - {t: 1880-03-10T12:00, at: [-91.0, 63.6], note: "At Hudson Bay again, after 5,200 km by sledge. Nobody has died.", route: told}
+      - {t: 1880-03-20T12:00, at: [-91.0, 63.6]}
+
+people:
+  - id: franklin
+    name: Sir John Franklin
+    role: Leader of the expedition, 59 years old
+    side: navy
+    track:
+      - {t: 1845-05-19T10:00, with: ships}
+    events:
+      - {t: 1847-06-11T12:00, kind: killed, text: "Franklin dies. The note gives the day, and no cause. His grave has never been found."}
+  - id: crozier
+    name: Francis Crozier
+    role: Captain of the Terror
+    side: navy
+    track:
+      - {t: 1845-05-19T10:00, with: ships}
+      - {t: 1848-04-22T08:00, with: march, note: "Crozier now leads the expedition."}
+    events:
+      - {t: 1848-07-20T12:00, kind: leaves, text: "Nothing more is known for certain of Crozier."}
+    later: "The Inuit spoke of a leader whom they called Aglooka, a name that several white men bore among them. Many think that he was Crozier."
+  - id: fitzjames
+    name: James Fitzjames
+    role: Captain of the Erebus
+    side: navy
+    track:
+      - {t: 1845-05-19T10:00, with: ships}
+      - {t: 1848-04-22T08:00, with: march}
+      - {t: 1848-05-20T12:00, at: [-99.41, 69.13]}
+    events:
+      - {t: 1848-05-24T12:00, kind: leaves}
+    later: "He got no farther than Erebus Bay. In 2024 a jawbone from there was identified by its DNA as his. It has cut marks: others had eaten of his body."
+  - id: torrington
+    name: John Torrington
+    role: Leading stoker of the Terror, 20 years old
+    side: navy
+    track:
+      - {t: 1845-05-19T10:00, with: ships}
+    events:
+      - {t: 1846-01-01T12:00, kind: killed, text: "Torrington dies, the first of the expedition. He is buried on Beechey Island."}
+    later: "In 1984 his grave was opened. The frost had kept his body almost as it was. He had been ill in the lungs, and had much lead in him."
+  - id: peglar
+    name: Harry Peglar
+    role: Captain of the foretop of the Terror
+    side: navy
+    track:
+      - {t: 1845-05-19T10:00, with: ships}
+      - {t: 1848-04-22T08:00, with: march}
+      - {t: 1848-07-01T12:00, at: [-97.7, 68.6]}
+    events:
+      - {t: 1848-07-02T12:00, kind: leaves}
+    later: "McClintock found his skeleton in 1859, with his papers. The clothes did not fit his rank, so for a long time people thought that it was a friend who carried them. In 2026 the DNA showed that it is Peglar himself."
+  - id: ahlangyah
+    name: Ahlangyah
+    role: A Netsilik woman, one of the four families
+    side: inuit
+    track:
+      - {t: 1848-06-18T12:00, with: four-families}
+      - {t: 1879-06-05T08:00, at: [-96.7, 68.2], note: "Ahlangyah, now about 55, tells Schwatka what she saw as a young woman."}
+    events:
+      - {t: 1848-08-10T12:00, kind: leaves}
+      - {t: 1879-06-08T12:00, kind: leaves}
+  - id: rae
+    name: John Rae
+    role: Doctor of the Hudson’s Bay Company
+    side: searchers
+    track:
+      - {t: 1854-03-31T08:00, with: rae-party}
+      - {t: 1854-10-22T12:00, at: [-0.13, 51.507], note: "Rae is in London with his report."}
+    events:
+      - {t: 1854-08-04T12:00, kind: leaves}
+      - {t: 1855-01-10T12:00, kind: leaves}
+    later: "He got the reward of £10,000 for the news, and stood by the Inuit all his life. Other searchers were knighted. He was not."
+  - id: jane-franklin
+    name: Lady Jane Franklin
+    role: Franklin’s widow
+    side: navy
+    track:
+      - {t: 1854-10-20T12:00, at: [-0.2, 51.49], note: "Lady Franklin does not accept what Rae tells. She asks Charles Dickens for help."}
+    events:
+      - {t: 1855-01-10T12:00, kind: leaves}
+  - id: mcclintock
+    name: Leopold McClintock
+    role: Captain of the Fox
+    side: searchers
+    track:
+      - {t: 1858-08-06T12:00, with: fox}
+      - {t: 1859-04-02T08:00, with: mcclintock-sledges}
+      - {t: 1859-06-19T18:00, with: fox}
+    events:
+      - {t: 1859-08-10T08:00, kind: leaves}
+  - id: hobson
+    name: William Hobson
+    role: McClintock’s second in command
+    side: searchers
+    track:
+      - {t: 1858-08-06T12:00, with: fox}
+      - {t: 1859-04-02T08:00, with: mcclintock-sledges}
+      - {t: 1859-04-28T10:00, with: hobson-sledges}
+      - {t: 1859-06-14T18:00, with: fox}
+    events:
+      - {t: 1859-08-10T08:00, kind: leaves}
+  - id: hall
+    name: Charles Francis Hall
+    role: An American who has lived with Inuit
+    side: searchers
+    track:
+      - {t: 1869-03-23T08:00, with: hall-party}
+    events:
+      - {t: 1869-06-22T08:00, kind: leaves}
+  - id: tookoolito
+    name: Tookoolito
+    role: Hall’s interpreter, an Inuk whom the whalers call Hannah
+    side: inuit
+    track:
+      - {t: 1869-03-23T08:00, with: hall-party}
+    events:
+      - {t: 1869-06-22T08:00, kind: leaves}
+  - id: ebierbing
+    name: Ebierbing
+    role: Hunter and interpreter, called Joe
+    side: inuit
+    track:
+      - {t: 1869-03-23T08:00, with: hall-party}
+      - {t: 1879-04-01T08:00, with: schwatka-party, note: "Ebierbing comes with Schwatka too, as interpreter."}
+    events:
+      - {t: 1869-06-22T08:00, kind: leaves}
+  - id: in-nook-poo-zhee-jook
+    name: In-nook-poo-zhee-jook
+    role: An Inuk who has searched the boats and the camps himself
+    side: inuit
+    track:
+      - {t: 1869-05-01T12:00, with: hall-party, note: "In-nook-poo-zhee-jook draws Hall a map, and leads the way to the island."}
+    events:
+      - {t: 1869-05-20T12:00, kind: leaves}
+  - id: schwatka
+    name: Frederick Schwatka
+    role: Lieutenant of the American cavalry
+    side: searchers
+    track:
+      - {t: 1879-04-01T08:00, with: schwatka-party}
+
+moments:
+  - t: 1845-05-19T10:00
+    title: Two ships for the passage
+    view: {center: [-8, 56], size_km: [1700, 1130]}
+    body:
+      - "On 19 May 1845 the Erebus and the Terror sail down the Thames. They are to find the Northwest Passage, the way by sea from the Atlantic to the Pacific, north of America. Both ships have been in the ice of the Antarctic. They have steam engines now, iron on their bows, and food in tins for three years."
+      - "Sir John Franklin leads them. He is 59 and has crossed northern Canada on foot. Francis Crozier commands the Terror and James Fitzjames the Erebus."
+    facts: [["On board", "134 men"], ["Sent home from Greenland", "5"]]
+  - t: 1845-07-26T12:00
+    title: The last that Europe sees
+    view: {center: [-62, 73.8], size_km: [1300, 870]}
+    body:
+      - "In Greenland the men write their last letters. Then they cross Baffin Bay. At the end of July two whaling ships meet them, tied up to an iceberg and waiting for the ice to open."
+      - "No European will ever say again that he saw them. All that follows has been put together from one sheet of paper, from what lay on the ground, and from what the Inuit told."
+  - t: 1846-01-01T12:00
+    title: Three graves
+    view: {center: [-93.5, 75.4], size_km: [560, 375]}
+    body:
+      - "The ships sail north through Wellington Channel until 77° and come back round Cornwallis Island. The winter of 1845 they lie at Beechey Island. This much the sheet of paper tells."
+      - "On New Year’s Day the stoker John Torrington dies. He is 20. John Hartnell, a sailor, dies three days later, and William Braine, a marine, in April. Their graves show how orderly things still are: each man has a coffin and a headboard."
+    doubt: "The way is that of the note. Where exactly the ships went, and when, is estimated."
+  - t: 1846-09-12T12:00
+    title: Stuck
+    view: {center: [-97, 71.5], size_km: [900, 600]}
+    body:
+      - "In the summer of 1846 they go south. On 12 September the ice closes round the ships north-west of King William Island. It does not open again."
+      - "Their chart shows this land joined to the mainland. So they steer down its west side, into the heavy ice that comes from the north. The sheltered way lies east of the island. Amundsen will take it in 1903."
+    doubt: "The note gives the day and the place. That they came through Peel Sound is inferred: no other way fits. What the chart led them to do is how McClintock explained it."
+  - t: 1847-05-28T12:00
+    title: “All well”
+    view: {center: [-98.4, 70.0], size_km: [170, 113]}
+    body:
+      - "Lieutenant Graham Gore walks to the island with seven men and leaves a printed form in a tin. On it stands in ink where the ships are and where they have been, and then: “Sir John Franklin commanding the expedition. All well.”"
+      - "Two weeks later Franklin is dead."
+    facts: [["Date of the note", "28 May 1847"], ["Franklin’s death", "11 June 1847"]]
+    doubt: "The note says that they wintered at Beechey Island in 1846 to 1847. That is a slip for 1845 to 1846."
+  - t: 1848-04-25T12:00
+    title: The margin of the note
+    view: {center: [-98.7, 69.7], size_km: [130, 87]}
+    body:
+      - "A year later Crozier and Fitzjames open the tin again and write round the edge of the form. The ships have been stuck for 19 months. On 22 April they left them. Nine officers and 15 men are dead. 105 men have landed here, and the next day, the 26th, they will start for Back’s Fish River."
+      - "This is known, because they wrote it. Why so many are dead they do not write, and nor do they say what they hope to find at the river. Whatever is told of the time after this rests on bones, on things and on the Inuit."
+    facts: [["Left alive", "105 of 129"], ["Dead", "9 officers and 15 men"]]
+    doubt: "Scurvy, hunger, disease of the lungs and lead have all been blamed for the deaths. The researchers do not agree."
+  - t: 1848-06-22T12:00
+    title: Four families meet them
+    view: {center: [-98.4, 68.9], size_km: [180, 120]}
+    body:
+      - "Four Inuit families are hunting seals in Washington Bay when men come over the ice and drag a boat on a sledge. Their leader lays down his gun, and the hunters lay down their spears. “Man-ik-too-mee!”, he says, a greeting. Ahlangyah, a young woman, sees that some are very thin and that their mouths are dry, hard and black."
+      - "The families give them seal meat. They camp side by side. Then the Inuit leave for the mainland before the ice breaks, and wait for the white men at Gladman Point. They never come."
+    doubt: "Ahlangyah says that they camped together for five days, and Tee-kee-ta, another witness, that his people left the next morning. The year is not certain: Rae reckoned 1850. Many think that some men went back to the ships and marched a second time."
+  - t: 1848-07-20T12:00
+    title: Starvation Cove
+    view: {center: [-97.0, 68.4], size_km: [130, 87]}
+    body:
+      - "The line of the march can be followed by its dead: at Erebus Bay, in a tent at Terror Bay, on the Todd Islets, and last in a small bay on the mainland. The starving men ate their dead. The Inuit who came upon these camps saw what lay in the kettles, and told of it."
+      - "The Inuit have lived on this land for centuries, but in small groups. There was not enough game in one place for a hundred men who had come without the clothes, the dogs and the skill for it."
+    doubt: "The dates of the march are estimates. Only its beginning is written down."
+  - t: 1849-02-01T12:00
+    title: The ship near O’Reilly Island
+    view: {center: [-98.4, 68.45], size_km: [150, 100]}
+    body:
+      - "Far south of where the crews left them, Inuit hunters find one of the ships standing in the ice. On board everything is in its place. In a bunk lies a dead man, very big. They cut a hole in the side and take out wood, iron and knives. When the ice melts, the ship sinks, with the tops of her masts above the water."
+      - "On the land there are tracks of four men, and later of three."
+    doubt: "Several people told Hall and Schwatka this, twenty and thirty years after. In which year it was, nobody could say. Whether the ship drifted here or was sailed, is not known."
+  - t: 1850-08-27T12:00
+    title: Britain searches
+    view: {center: [-91, 74.5], size_km: [500, 335]}
+    body:
+      - "Since 1848 the Navy has been sending ships, and offers £20,000 to whoever rescues the men. In the summer of 1850 eleven British and two American ships are in these waters. On Beechey Island they find the camp of the first winter, and the three graves. There is no word of where Franklin went."
+      - "They search to the north and the west for years. To the south, where the men lie dead, nobody looks."
+  - t: 1854-04-21T12:00
+    title: What the Inuit tell Rae
+    view: {center: [-90.5, 68.3], size_km: [480, 320]}
+    body:
+      - "John Rae travels as the Inuit do, with few men, and sleeps in snow houses. Near Pelly Bay he meets a man with a cap band of gold lace. In the following weeks many others come and sell him spoons, forks and a silver plate with Franklin’s name."
+      - "They tell him that some 40 white men went south with a boat, that they were thin, and that their ships had been crushed. Later some 30 dead were found on the mainland and five on an island. “From the mutilated state of many of the corpses and the contents of the kettles”, Rae writes, it was clear that they had eaten human flesh."
+    doubt: "None of those who spoke with Rae had been there himself. They had it from others, and said so."
+  - t: 1854-10-23T09:00
+    title: Nobody believes them
+    view: {center: [-0.15, 51.5], size_km: [60, 40]}
+    body:
+      - "On 23 October 1854 The Times prints Rae’s report. London is shocked and angry. Lady Franklin turns to Charles Dickens. In his magazine he calls their story “the wild tales of a herd of savages”, and hints that they may have killed the men themselves."
+      - "Rae answers in the same magazine. More than twenty people told him the same for two months, whatever he asked: that “is to me the clearest proof that the information they gave me was founded on fact”. Few listen to him. The Inuit are not asked."
+    doubt: "Dickens’s words are quoted here after Wikipedia. Rae’s were read in full."
+  - t: 1859-05-06T12:00
+    title: The only written word
+    view: {center: [-98, 69.4], size_km: [330, 220]}
+    body:
+      - "Lady Franklin buys one more ship, the Fox. In spring 1859 Leopold McClintock and William Hobson go south on sledges, to where Rae’s Inuit had pointed. Hobson finds the note in a heap of stones. In a boat on a sledge lie two skeletons, with loaded guns, silver spoons, books and chocolate."
+      - "An old Inuit woman has told McClintock how it was: “they fell down and died as they walked along”. He finds one of them, face down on a ridge. The note and the bones bear out the Inuit. Of cannibalism McClintock’s book says nothing."
+    facts: [["Weight of boat and sledge", "about 640 kg"]]
+  - t: 1869-05-01T12:00
+    title: Hall listens
+    view: {center: [-93, 68.3], size_km: [640, 425]}
+    body:
+      - "Charles Francis Hall, an American, has lived with Inuit for years to learn what they know. Tookoolito and her husband Ebierbing interpret for him. Now In-nook-poo-zhee-jook, who has seen the boats himself, draws him a map with the place where the ship sank."
+      - "Tee-kee-ta tells him of the meeting with the marching men. Hall is angry that the families left them. Even the editor of his book asks whether a few families could have fed so many."
+      - "On one of the Todd Islets they show him where five men lay. Snow covers all else, and after a few days his companions want to go home."
+  - t: 1879-05-15T12:00
+    title: Schwatka on their trail
+    view: {center: [-95.5, 67.3], size_km: [950, 630]}
+    body:
+      - "Ten years later Lieutenant Frederick Schwatka comes with three other white men and 13 Inuit. They live on what they hunt, for almost a year, and walk the whole trail in summer, when the snow is gone."
+      - "Ikinnelikpatolok, an old man, tells of the ship that he went on board as a father of a small child. Ogzeuckjeuwock was a boy when his parents found the boat at Starvation Cove, a tin box full of books, and bones that somebody had sawn. Schwatka’s companion William Gilder prints it all. Again there are critics in Britain who do not want to believe that the men ate their dead."
+    facts: [["Way by sledge", "3,251 miles, 5,232 km"]]
+    doubt: "The distance is Gilder’s. Others give less."
+  - t: 1880-03-10T12:00
+    title: They were right
+    view: {center: [-98, 69], size_km: [330, 220]}
+    body:
+      - "The proof comes more than a century later. Bones from Erebus Bay, dug up in the 1990s, have the cut marks of knives. In 2014 the Erebus is found in 11 metres of water, in the region where Ikinnelikpatolok and In-nook-poo-zhee-jook had placed the ship. Louie Kamookak of Gjoa Haven, who collected the stories of the elders all his life, had helped the searchers."
+      - "In 2016 the hunter Sammy Kogvik tells a search ship of a mast that he once saw in the ice of Terror Bay. The Terror lies there, almost whole. Both wrecks now belong to Canada and the Inuit together."
+    facts: [["Erebus", "found in September 2014"], ["Terror", "found in September 2016"]]
+    doubt: "Not every story fits. Rae was told that the ships had been crushed, and the Terror was not. Where Franklin is buried is still unknown."
+
+notes:
+  - "What is known from the expedition itself is one sheet of paper, the note from Victory Point: the harbour of the first winter, the way round Cornwallis Island, the days and places of the ice, Franklin’s death, and the start of the march with 105 men. The text says where it goes beyond that."
+  - "What is told of the march, the ship and the camps comes from Inuit, as John Rae, Leopold McClintock, Charles Francis Hall and William Gilder wrote it down through interpreters. Their names are spelled as those books spell them."
+  - "The way of the ships after July 1845 and the march after April 1848 are drawn dashed. Their days are estimates. The searchers’ ways are drawn through the places that their books name."
+  - "Read were McClintock’s book in the edition of 1908, Hall’s journals in Nourse’s edition of 1879, Gilder’s book, Rae’s letter of 29 July 1854 and his answer to Dickens. The identifications by DNA are told after a press release of May 2026 and Wikipedia."
+  - "Roald Amundsen went through by the east side of King William Island in 1903 to 1906. That is told in Amundsen’s Northwest Passage."
+  - "The map shows the sea ice as it lies in late summer, whatever the month. For most of the year the sea here is frozen, and the sledges go over it."
+
+sources:
+  - {title: "Leopold McClintock, The Voyage of the Fox in the Arctic Seas (1908)", url: "https://archive.org/details/voyageoffoxinarc00mcliuoft"}
+  - {title: "John Rae, The Lost Arctic Voyagers, Household Words, 30 December 1854", url: "https://www.canadianmysteries.ca/sites/franklin/archive/text/RaeReport_en.htm"}
+  - {title: "Charles Francis Hall, Narrative of the Second Arctic Expedition, edited by J. E. Nourse (1879)", url: "https://archive.org/details/narrativeofsecon00hall"}
+  - {title: "William Gilder, Schwatka’s Search", url: "https://www.gutenberg.org/ebooks/6594"}
+  - {title: "Press release on the identification of four sailors, May 2026", url: "https://www.eurekalert.org/news-releases/1127174"}
+  - {title: "Wikipedia, Franklin’s lost expedition", url: "https://en.wikipedia.org/wiki/Franklin%27s_lost_expedition"}
+  - {title: "Wikipedia, John Rae", url: "https://en.wikipedia.org/wiki/John_Rae_(explorer)"}
+  - {title: "Wikipedia, HMS Erebus", url: "https://en.wikipedia.org/wiki/HMS_Erebus_(1826)"}
+  - {title: "Wikipedia, HMS Terror", url: "https://en.wikipedia.org/wiki/HMS_Terror_(1813)"}
+  - {title: "Wikipedia, Louie Kamookak", url: "https://en.wikipedia.org/wiki/Louie_Kamookak"}

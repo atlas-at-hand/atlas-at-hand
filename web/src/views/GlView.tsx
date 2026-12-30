@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { dataUrl } from '../data/catalogue';
-import { type CityScene, GlobeMap, type GridLayer, type ShoreScene } from '../gl/map';
+import { type CityScene, GlobeMap, type GridLayer } from '../gl/map';
+import type { ShoreScene } from '../gl/shoreImages';
 import { CLOSED_IN_CITY } from '../gl/phone';
 import type { RegionScene } from '../gl/regionLayer';
 import type { RoadScene } from '../gl/roadLayer';
@@ -59,8 +60,8 @@ interface Props {
   /** States, borders and inland water. */
   regions: RegionScene | null;
   roads: readonly RoadScene[];
-  /** The shores of a region at the date, where they differ from the terrain's. */
-  shores: ShoreScene | null;
+  /** The shores of regions at the date, where they differ from the terrain's. */
+  shores: readonly ShoreScene[];
   names: NameScene | null;
   /** A city to show close up. */
   city: CityScene | null;
@@ -252,21 +253,23 @@ function ClosedNote() {
   );
 }
 
-/** In the corner of the map. A phone has no room for them, so there a button opens them. */
+/** A phone has no room for the credits. */
 const NARROW = window.matchMedia('(max-width: 700px)');
 const onNarrow = (changed: () => void) => {
   NARROW.addEventListener('change', changed);
   return () => NARROW.removeEventListener('change', changed);
 };
 
-/** They are long, so on a phone and over a story a button in the corner opens them. */
+/** They are long, so the map shows their first lines, and on a phone or over a story none. A button in the corner opens all. */
 function Credits({ credits, folds }: { credits: string[]; folds: boolean }) {
   const narrow = useSyncExternalStore(onNarrow, () => NARROW.matches);
   const [open, setOpen] = useState(false);
+  // OpenStreetMap asks to be named where everybody sees it.
+  const named = [...credits].sort((a, b) => Number(b.includes('OpenStreetMap')) - Number(a.includes('OpenStreetMap')));
   return (
     <div className={`credits${folds || narrow ? ' folds' : ''}${open ? ' open' : ''}`}>
       <button type="button" aria-expanded={open} aria-label={t('credits')} onClick={() => setOpen(!open)}>{open ? '×' : 'i'}</button>
-      <p>{credits.join('; ')}</p>
+      <p>{named.join('; ')}</p>
     </div>
   );
 }

@@ -123,9 +123,9 @@ def lanes(features: list[Feature], area: BaseGeometry) -> list[shapely.LineStrin
 
 
 def _tubes(quarter: Quarter, streets: list[shapely.LineString], closed: BaseGeometry, rng: np.random.Generator, seed: int,
-           turns: tuple[int, ...] = TUBE_TURNS) -> list[Building]:
+           turns: tuple[int, ...] = TUBE_TURNS, made: Callable[..., Building] | None = None) -> list[Building]:
     """Tube houses on the fronts of the blocks between the streets, a narrow lot for each, as many built on in each year as
-    the quarter's share says."""
+    the quarter's share says. `made` builds one where a city has houses of its own."""
     ground = shapely.union_all([s.buffer(3.0, cap_style="flat", quad_segs=2) for s in streets])
     blocks = [b for b in place.polygons(quarter.area.difference(ground).difference(closed)) if b.area > 120]
     houses: list[tuple[shapely.Polygon, list[shapely.Polygon]]] = []
@@ -166,7 +166,7 @@ def _tubes(quarter: Quarter, streets: list[shapely.LineString], closed: BaseGeom
                 until = end if until >= last else until
                 for k, shape in enumerate(parts):
                     if shape is not None and behind[k]:
-                        out.append(house("tube", shape, start + 3 * k, until, rng))
+                        out.append((made or house)("tube", shape, start + 3 * k, until, rng))
                 start = until
     return out
 

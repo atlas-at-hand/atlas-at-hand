@@ -2,18 +2,22 @@ id: 228-incident
 name: February 28 incident
 start: "1947-02-27"
 end: "1947-05"
-tier: C
-summary: "An uprising in Taiwan against the Nationalist administration and its violent suppression. Japan had handed Taiwan to the Republic of China in October 1945, and the government of Chen Yi, staffed mostly by officials from the mainland, was resented for corruption, state monopolies, inflation and discrimination against Taiwanese. On 27 February 1947 agents of the Tobacco Monopoly in Taipei beat a widow, Lin Jiang-mai, while seizing her cigarettes, and one of them fired into the crowd, killing a bystander. The next day soldiers fired on protesters outside the governor’s office, and the unrest spread across the island. Taiwanese took over local offices, police stations and a radio station in Taipei, some mainlanders were beaten or killed by crowds, and settlement committees presented 32 demands for reform and self-government. Armed groups fought government troops at Chiayi and Kaohsiung, and in Taichung the Twenty-Seven Brigade, formed by the communist Xie Xuehong, took up arms. Chen Yi negotiated while asking Nanjing for troops. On 6 March the Kaohsiung garrison under Peng Meng-chi arrested and executed a peace delegation led by the city’s mayor and attacked the city, and on 8 March the 21st Division began landing at Keelung. In the following weeks troops killed protesters, students, lawyers, doctors and local leaders across the island; the last armed group was dispersed near Puli on 16 March. The number of dead is unknown: a government commission in 1992 estimated 18,000 to 28,000, the figure adopted officially in 2007, while other estimates are around 10,000 or lower. The incident was followed by martial law (1949–1987) and the White Terror, when it could not be discussed in public. President Lee Teng-hui apologised in 1995, and 28 February is now Peace Memorial Day."
+tier: B
+summary: "An uprising in Taiwan against the Nationalist administration and its violent suppression. Japan had handed Taiwan to the Republic of China in October 1945, and the government of Chen Yi, staffed mostly by officials from the mainland, was resented for corruption, state monopolies, inflation and discrimination against Taiwanese. On 27 February 1947 agents of the Tobacco Monopoly in Taipei beat a widow, Lin Jiang-mai, while seizing her cigarettes, and one of them fired into the crowd, killing a bystander. The next day soldiers fired on protesters outside the governor’s office, and the unrest spread across the island. Taiwanese took over local offices, police stations and a radio station in Taipei, some mainlanders were beaten or killed by crowds, and settlement committees presented 32 demands for reform and self-government. Armed groups fought government troops at Chiayi and Kaohsiung, and in Taichung the Twenty-Seven Brigade, formed by the communist Xie Xuehong, took up arms. Chen Yi negotiated while asking Nanjing for troops. On 6 March the Kaohsiung garrison under Peng Meng-chi arrested a peace delegation with the city’s mayor, shot three of its members and attacked the city, and on 8 March the 21st Division began landing at Keelung. In the following weeks troops killed protesters, students, lawyers, doctors and local leaders across the island; the last armed group was dispersed near Puli on 16 March. The number of dead is unknown: a government commission in 1992 estimated 18,000 to 28,000, the figure adopted officially in 2007, while other estimates are around 10,000 or lower. The incident was followed by martial law (1949–1987) and the White Terror, when it could not be discussed in public. President Lee Teng-hui apologised in 1995, and 28 February is now Peace Memorial Day."
 countries: [tw]
 sides:
   - id: roc
     name: Republic of China (Taiwan Provincial Administration)
     polities: [roc]
     ink: blue
+    moves: the army and its landings
+    success: places the army took
   - id: tw
     name: Taiwanese protesters and militias
     polities: [taiwan-1947-insurgents]
     ink: purple
+    moves: protesters and militias
+    success: places the protesters took
 notes:
   - A government report of 2006 held Chiang Kai-shek most responsible for the killings. Chen Yi was dismissed and later tried for espionage and executed in June 1950.
 sources:
@@ -23,3 +27,155 @@ sources:
     url: https://en.wikipedia.org/wiki/Peng_Meng-chi
   - title: Testimonies of 228 (The Reporter)
     url: https://twreporter.org/a/testimonies-of-228-english
+  - title: 二二八事件 (February 28 incident, Chinese Wikipedia)
+    url: https://zh.wikipedia.org/wiki/%E4%BA%8C%E4%BA%8C%E5%85%AB%E4%BA%8B%E4%BB%B6
+  - title: Chen Cheng-po (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Chen_Cheng-po
+steps:
+  - title: A widow’s cigarettes
+    date: 27 February – 1 March 1947
+    when: "1947-02-27"
+    borders: "1947-02-28"
+    countries: [tw]
+    view:
+      center: [121.52, 25.05]
+      size: [9, 6.5]
+    body:
+      - Many Taiwanese had welcomed the soldiers from China in 1945, after fifty years under Japan. Sixteen months later rice cost 400 times as much, and mainlanders held almost every good post. On the evening of 27 February 1947 monopoly agents in Taipei took the untaxed cigarettes of a widow, Lin Jiang-mai, and struck her on the head with a gun. A crowd gathered. An agent fired and hit a bystander, Chen Wen-hsi, who died.
+      - The next day shops and schools closed. People wrecked the monopoly office and marched to Governor Chen Yi. Guards fired machine guns at them, and at least three died. The crowd then took the radio station and told the island. In the first days angry people beat mainlanders in the streets, and some were killed, officials and ordinary families alike. Other Taiwanese protected them.
+    facts:
+      - [Shot on 27 February, "Chen Wen-hsi"]
+      - [Shot at the governor’s office, "at least 3 dead"]
+      - [Mainlanders killed, "89 dead and missing in official files; other accounts say hundreds or more than 1,000"]
+    markers:
+      - kind: event
+        side: roc
+        name: Tianma Tea House
+        date: 27 February 1947
+        text: Here the agents took the cigarettes and fired.
+        lonlat: [121.514, 25.056]
+        lp: t
+      - kind: battle
+        side: roc
+        name: Governor’s office
+        date: 28 February 1947
+        text: Guards shot at people who had come with demands.
+        lonlat: [121.52, 25.045]
+        lp: r
+      - kind: taken
+        side: tw
+        name: Radio station
+        date: 28 February 1947
+        text: News of the revolt went out from the park here. The building is now a museum.
+        lonlat: [121.515, 25.041]
+        lp: b
+  - title: A week without a government
+    date: 1 – 8 March 1947
+    when: "1947-03-01"
+    borders: "1947-03-05"
+    countries: [tw]
+    view:
+      center: [120.95, 23.75]
+      size: [230, 380]
+    body:
+      - Town by town, Taiwanese took over offices and police stations. Students and former soldiers of the Japanese army kept order. Settlement committees asked for free elections, honest officials and more say over their own island, 32 demands in all. Some hoped for independence, others for self-rule within China. Chen Yi talked with them on the radio and wrote to Chiang Kai-shek for troops, which left for Taiwan from 5 March.
+      - Some took up arms. In Taichung young people formed the Twenty-Seven Brigade. At Chiayi militias shut the garrison in at the airfield, and 800 mainlanders were held in the town. In Kaohsiung delegates went to General Peng Meng-chi on 6 March to ask for peace. He arrested them, had three of them shot and sent his men into the city, against the city hall, the station and a school. The army reported 500 to 600 civilians killed there.
+    facts:
+      - [Demands, "32, set down by the committee in Taipei"]
+      - [Kaohsiung, "500–600 civilians killed by the army’s own report"]
+    markers:
+      - kind: event
+        side: tw
+        name: Taipei
+        date: 1 – 8 March 1947
+        text: The settlement committee met in Zhongshan Hall.
+        lonlat: [121.51, 25.043]
+        lp: l
+      - kind: taken
+        side: tw
+        name: Taichung
+        date: 2 – 6 March 1947
+        text: Held by the townspeople and, from 6 March, the Twenty-Seven Brigade.
+        lonlat: [120.68, 24.14]
+        lp: r
+      - kind: siege
+        side: tw
+        name: Chiayi
+        date: 3 – 11 March 1947
+        text: Militias took the town and the arsenal and besieged the airfield.
+        lonlat: [120.42, 23.475]
+        lp: r
+      - kind: battle
+        side: roc
+        name: Kaohsiung
+        date: 6 March 1947
+        text: Peng’s troops came down from the fortress on Shoushan hill.
+        lonlat: [120.285, 22.628]
+        lp: r
+  - title: The landing at Keelung
+    date: 8 – 25 March 1947
+    when: "1947-03-08"
+    borders: "1947-03-10"
+    countries: [tw]
+    body:
+      - Military police from Fujian landed at Keelung on the evening of 8 March, and the 21st Division followed. An American who had left Taipei told the New York Times of three days in which soldiers shot at anyone in the streets. On 10 March Chen Yi declared martial law and dissolved the committees he had talked with.
+      - There was little left to fight. The Twenty-Seven Brigade withdrew into the hills at Puli to spare Taichung, fought once on 16 March and disbanded. The secret police drew up lists. Professors, doctors, lawyers, editors and town councillors were arrested without trial, even those who had tried to calm the crowds. Many were never seen again. At Chiayi the painter Chen Cheng-po had gone to the airfield with others to make peace. He was shot in front of the railway station on 25 March.
+    facts:
+      - [Martial law, "10 March 1947"]
+      - [Last fight, "16 March 1947, near Puli"]
+    markers:
+      - kind: event
+        side: roc
+        name: Keelung
+        date: 8 March 1947
+        text: Troops fired as they landed. Bodies were found in the harbour afterwards.
+        lonlat: [121.745, 25.135]
+        lp: r
+      - kind: taken
+        side: roc
+        name: Taichung
+        date: 13 March 1947
+        text: Entered without a fight.
+        lonlat: [120.68, 24.14]
+        lp: l
+      - kind: battle
+        side: roc
+        name: Puli
+        date: 16 March 1947
+        text: The last fight, at the Wuniulan bridge.
+        lonlat: [120.95, 23.96]
+        lp: r
+      - kind: event
+        side: roc
+        name: Chiayi
+        date: 25 March 1947
+        text: Chen Cheng-po and three others were shot at the station.
+        lonlat: [120.441, 23.479]
+        lp: l
+    arrows:
+      - phase: 1
+        side: roc
+        label: From Fujian
+        via: [[121.0, 25.75], [121.45, 25.6], [121.73, 25.2]]
+      - phase: 2
+        side: roc
+        via: [[121.66, 25.08], [121.3, 24.95], [120.95, 24.65], [120.72, 24.22]]
+      - phase: 3
+        side: roc
+        via: [[120.63, 24.05], [120.52, 23.8], [120.45, 23.54]]
+      - phase: 3
+        side: tw
+        via: [[120.72, 24.11], [120.83, 24.03], [120.92, 23.98]]
+outcome:
+  title: Forty years of silence
+  date: May 1947 and after
+  borders: "1947-05-16"
+  land: false  # no land changed hands
+  body:
+    - The government won. Chiang replaced Chen Yi in May 1947 and promoted Peng Meng-chi. Nobody knows how many died, because files are missing and families stayed silent. A commission estimated 18,000 to 28,000 in 1992. The American diplomat George Kerr wrote of 10,000. A foundation that pays compensation had confirmed 686 deaths and 181 missing people in the 2,885 applications it reviewed.
+    - Martial law came back in 1949 and lasted until 1987. For forty years nobody was allowed to speak of the dead in public. In 1995 the president apologised. 28 February has been a public holiday since 1997, and in 2019 a state commission annulled the sentences of convicted protesters.
+  facts:
+    - [Result, "Uprising put down"]
+    - [Land, "no change"]
+    - [Killed, "unknown; estimates from 3,000 to 28,000"]
+    - [Families’ claims, "686 deaths, 181 missing and 1,459 prisoners recognised"]

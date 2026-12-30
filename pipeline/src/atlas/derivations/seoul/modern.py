@@ -41,11 +41,13 @@ TOWER = 45
 LEAVE = {"wall", "gate", "city_gate"}
 
 
-def outlines(data_dir: Path, features: list[Feature], taken: set[str], source_id: str = SOURCE_ID) -> list[today.Outline]:
-    """Every building of today but the landmarks', on the city's plane, from Seoul's Overture file or another city's."""
+def outlines(data_dir: Path, features: list[Feature], taken: set[str], source_id: str = SOURCE_ID, far=FAR, sheds: list | None = None,
+             part: slice = slice(None)) -> list[today.Outline]:
+    """Every building of today but the landmarks', on the city's plane, from Seoul's Overture file or another city's. Those
+    that `far` leaves out go to `sheds`, as they came. `part` takes some of the file, so that processes can share the work."""
     path = raw_path(data_dir, city.lock(source_id).get(overture.FILE).sha256)
     tags = {f.id: f.tags for f in features if "building" in f.tags}
-    houses = [h for h in overture.read(path) if not h.underground]
+    houses = [h for h in overture.read(path) if not h.underground][part]
     ids = [(h.record or "").split("@")[0] if h.dataset == "OpenStreetMap" else "" for h in houses]
     shapes = place.plane(shapely.GeometryCollection([h.shape for h in houses])).geoms
     out = []
@@ -61,7 +63,11 @@ def outlines(data_dir: Path, features: list[Feature], taken: set[str], source_id
         for part, piece in enumerate(place.polygons(shape)):
             middle = piece.centroid
             away = np.hypot(middle.x, middle.y)
-            if piece.area < max([SMALLEST, *(shed for far, shed in FAR if away > far)]) or max(abs(middle.x), abs(middle.y)) > place.HALF * 0.985:
+            if max(abs(middle.x), abs(middle.y)) > place.HALF * 0.985:
+                continue
+            if piece.area < max([SMALLEST, *(least for beyond, least in far if away > beyond)]):
+                if sheds is not None:
+                    sheds.append(today.Outline(house.id, own, piece, middle))
                 continue
             for at, lot in enumerate(_lots(piece, named=bool(own.get("name")), name=f"{house.id}.{part}")):
                 out.append(today.Outline(f"{osm or house.id}.{part}.{at}", own, lot, lot.centroid))

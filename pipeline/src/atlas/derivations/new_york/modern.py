@@ -17,6 +17,7 @@ import gc
 import multiprocessing
 import pickle
 import zlib
+from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
@@ -170,15 +171,21 @@ def look(house: House, rng: np.random.Generator) -> tuple[str, str]:
     return ("flats" if height < 30 or rng.random() < 0.6 else "glass"), "flat"
 
 
-def buildings(found: list[House]) -> list[Building]:
-    """Everything that stands today, with the rows far out joined. Workers share the houses without copying them."""
-    _SHARED["found"] = found
+# Styles whose houses stand wall to wall.
+ROWS = frozenset({"georgian", "victorian", "semi", "council", "flats"})
+
+
+def buildings(found: list[House], look: Callable[[House, np.random.Generator], tuple[str, str]] = look, rows: frozenset[str] = ROWS,
+              largest: tuple[float, float] = (JOINED, JOINED_OUTER)) -> list[Building]:
+    """Everything that stands today, with the rows far out joined. Workers share the houses without copying them. Another
+    city gives its own `look`, the styles of its `rows` and the `largest` row far out and beyond OUTER."""
+    _SHARED["found"], _SHARED["look"] = found, look
     gc.freeze()
     try:
         with _pool() as pool:
             looks = [one for part in pool.map(_looks, _slices(len(found))) for one in part]
         _SHARED["looks"] = looks
-        groups = _joined(found, looks)
+        groups = _joined(found, looks, rows, largest)
         _SHARED["groups"] = groups
         with _pool() as pool:
             return [one for part in pool.map(_drawn_groups, _slices(len(groups))) for one in part]
@@ -200,7 +207,7 @@ def _slices(count: int, size: int = 8000) -> list[range]:
 
 
 def _looks(part: range) -> list[tuple[str, str]]:
-    found = _SHARED["found"]
+    found, look = _SHARED["found"], _SHARED["look"]
     return [look(found[i], today.dice(found[i].name + "look")) for i in part]
 
 
@@ -226,11 +233,11 @@ def drawn(outline: shapely.Polygon, kind: str, roof: str, height: float, start: 
     return building
 
 
-def _joined(found: list[House], looks: list[tuple[str, str]]) -> list[list[int]]:
+def _joined(found: list[House], looks: list[tuple[str, str]], rows: frozenset[str] = ROWS, largest: tuple[float, float] = (JOINED, JOINED_OUTER)) -> list[list[int]]:
     """Houses far out that touch and are alike, as groups. Every other house is a group of its own."""
     shapes = np.array([h.shape for h in found], dtype=object)
     reach = np.array([np.hypot(h.x, h.y) for h in found])
-    can = np.array([r > MIDDLE and h.shape.area < (450 if r > OUTER else 300) and look[0] in ("georgian", "victorian", "semi", "council", "flats")
+    can = np.array([r > MIDDLE and h.shape.area < (450 if r > OUTER else 300) and look[0] in rows
                     for h, look, r in zip(found, looks, reach.tolist(), strict=True)])
     # Beyond OUTER the decade does not matter: the roll's years of one row differ by chance.
     alike = np.array([zlib.crc32(f"{look[0]}{look[1]}{h.start // 15 if r <= OUTER else ''}".encode())
@@ -251,7 +258,7 @@ def _joined(found: list[House], looks: list[tuple[str, str]]) -> list[list[int]]
 
     for i, j in zip(a[keep].tolist(), b[keep].tolist(), strict=True):
         i, j = root(i), root(j)
-        if i != j and size[i] + size[j] < (JOINED_OUTER if reach[i] > OUTER else JOINED):
+        if i != j and size[i] + size[j] < largest[1 if reach[i] > OUTER else 0]:
             parent[j] = i
             size[i] += size[j]
     groups: dict[int, list[int]] = {}

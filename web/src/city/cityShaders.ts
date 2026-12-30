@@ -110,6 +110,8 @@ uniform float tide;
 uniform float tideBelow;
 // Ground higher than this lies at its own height while it is water, as a loch above the sea does.
 uniform float seaBelow;
+// 1 where the landscape has sea on low ground that is land.
+uniform float lowland;
 float shoreAt(vec2 at) { return (dot(textureLod(shore, at / halves.x * vec2(0.5, -0.5) + 0.5, 0.0).rgb, shorePart) - 0.5019608) * 127.5; }
 `;
 
@@ -415,6 +417,10 @@ void main() {
     soil = mix(soil, vec3(0.17, 0.23, 0.21), ditch * drained * 0.8);
   }
 
+  // From high up low ground stays where the landscape has sea, in the landscape's duller green.
+  float lowGround = lowland * (1.0 - smoothstep(9.0, 15.0, at.z));
+  soil = mix(soil, mix(vec3(dot(soil, vec3(0.3, 0.5, 0.2))), vec3(0.42), 0.4) * vec3(1.06, 1.04, 0.66), lowGround * (1.0 - country) * 0.9);
+
   // Streets and yards between the buildings: earth at first, basalt and travertine, and asphalt in our time.
   float town = built(at.xy);
   if (park.z > 0.0) town *= smoothstep(0.92, 1.04, length((at.xy - park.xy) / park.zw));
@@ -471,8 +477,8 @@ void main() {
     }
     coast = max(min(coast / 4.0, 1.0), 1.0 - smoothstep(4.0, 9.0, at.z));
   }
-  float shown = mix(country, 1.0, max(max(max(streets, water), coast), fieldsKept * (1.0 - water)));
-  colour = vec4(hazed(result, away), (1.0 - smoothstep(mix(0.35, 0.80, country), 0.98, edge)) * shown);
+  float shown = mix(country, 1.0, max(max(max(streets, water), max(coast, lowGround)), fieldsKept * (1.0 - water)));
+  colour = vec4(hazed(result, away), (1.0 - smoothstep(mix(0.35, 0.80, max(country, lowGround)), 0.98, edge)) * shown);
   colour.rgb *= colour.a;
 }`;
 
@@ -927,8 +933,8 @@ void main() {
 
 /**
  * A tree: a trunk and a crown, round, flat as of the stone pine, tall as of the cypress, a cone as of the spruce, high
- * and ragged on a bare trunk as of the Scots pine, or light on a white trunk as of the birch. Kinds are the numbers of
- * TREE_KINDS.
+ * and ragged on a bare trunk as of the Scots pine, or light on a white trunk as of the birch. The tiles store a boulder
+ * of granite as a tree too. Kinds are the numbers of TREE_KINDS.
  */
 const TREE_SHAPE = `
 out vec3 at;
@@ -940,7 +946,7 @@ void tree(int kind, vec2 middle, float size, vec2 seed, vec4 corner, float wider
   bool crown = corner.w > 0.5;
   // Width and height of the crown, and where its middle is, per metre of the tree.
   vec3 shape = kind == ${TREE.palm} ? vec3(0.23, 0.12, 0.88) : kind == ${TREE.pine} ? vec3(0.42, 0.14, 0.84) : kind == ${TREE.cypress} ? vec3(0.10, 0.46, 0.52) : kind == ${TREE.olive} ? vec3(0.45, 0.36, 0.5)
-    : kind == ${TREE.spruce} ? vec3(0.30, 0.43, 0.30) : kind == ${TREE.scots} ? vec3(0.19, 0.17, 0.78) : kind == ${TREE.birch} ? vec3(0.19, 0.27, 0.62) : vec3(0.34, 0.34, 0.64);
+    : kind == ${TREE.spruce} ? vec3(0.30, 0.43, 0.30) : kind == ${TREE.scots} ? vec3(0.19, 0.17, 0.78) : kind == ${TREE.birch} ? vec3(0.19, 0.27, 0.62) : kind == ${TREE.boulder} ? vec3(0.62, 0.44, 0.34) : vec3(0.34, 0.34, 0.64);
   shape.x *= wider;
   float trunk = kind == ${TREE.birch} ? 0.016 : kind == ${TREE.scots} ? 0.022 : 0.025;
   vec3 off = crown ? vec3(corner.xy * shape.x, shape.z + corner.z * shape.y) : vec3(corner.xy * trunk, (corner.z * 0.5 + 0.5) * shape.z);
@@ -959,6 +965,12 @@ void tree(int kind, vec2 middle, float size, vec2 seed, vec4 corner, float wider
     off.z += (bump - 0.5) * shape.y * 0.5;
     if (kind == ${TREE.scots}) off.xy += (vec2(hash(seed), hash(seed + 3.0)) - 0.5) * 0.08 * wider;
   }
+  // A boulder is an uneven ball, longer one way than the other, with its foot in the ground.
+  if (crown && kind == ${TREE.boulder}) {
+    float bump = hash(fract(seed * 0.0137) * 97.0 + floor(corner.xy * 3.0 + 0.5) + vec2(floor(corner.z * 2.0 + 0.25) * 7.31, 0.0));
+    off.xy *= vec2(1.2, 0.8) * (0.66 + 0.6 * bump);
+    off.z += (bump - 0.5) * 0.3;
+  }
   float turn = fract(seed.x * 0.137 + seed.y * 0.071) * 6.283;
   off.xy = mat2(cos(turn), sin(turn), -sin(turn), cos(turn)) * off.xy;
   at = vec3(middle, groundAt(middle) - 0.3) + off * size;
@@ -968,9 +980,9 @@ void tree(int kind, vec2 middle, float size, vec2 seed, vec4 corner, float wider
   if (crown && kind == ${TREE.spruce}) facing = normalize(vec3(mat2(cos(turn), sin(turn), -sin(turn), cos(turn)) * toward, 0.6));
   float tone = fract(seed.x * 0.31 + seed.y * 0.17);
   vec3 leaf = kind == ${TREE.palm} ? vec3(0.34, 0.42, 0.20) : kind == ${TREE.pine} ? vec3(0.27, 0.37, 0.18) : kind == ${TREE.cypress} ? vec3(0.18, 0.27, 0.15) : kind == ${TREE.olive} ? vec3(0.45, 0.50, 0.36)
-    : kind == ${TREE.spruce} ? vec3(0.12, 0.21, 0.14) : kind == ${TREE.scots} ? vec3(0.23, 0.33, 0.19) : kind == ${TREE.birch} ? vec3(0.40, 0.50, 0.22) : vec3(0.29, 0.38, 0.17);
+    : kind == ${TREE.spruce} ? vec3(0.12, 0.21, 0.14) : kind == ${TREE.scots} ? vec3(0.23, 0.33, 0.19) : kind == ${TREE.birch} ? vec3(0.40, 0.50, 0.22) : kind == ${TREE.boulder} ? vec3(0.56, 0.51, 0.45) : vec3(0.29, 0.38, 0.17);
   // Bark: brown, white on a birch, and orange high on a Scots pine.
-  vec3 bark = kind == ${TREE.birch} ? vec3(0.80, 0.79, 0.74) : kind == ${TREE.scots} ? mix(vec3(0.36, 0.28, 0.21), vec3(0.62, 0.40, 0.24), corner.z * 0.5 + 0.5) : vec3(0.36, 0.28, 0.21);
+  vec3 bark = kind == ${TREE.birch} ? vec3(0.80, 0.79, 0.74) : kind == ${TREE.scots} ? mix(vec3(0.36, 0.28, 0.21), vec3(0.62, 0.40, 0.24), corner.z * 0.5 + 0.5) : kind == ${TREE.boulder} ? vec3(0.52, 0.45, 0.38) : vec3(0.36, 0.28, 0.21);
   tint = crown ? leaf * (0.85 + 0.35 * tone) * (0.82 + 0.25 * corner.z) : bark;
 }
 `;

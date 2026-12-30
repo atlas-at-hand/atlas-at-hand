@@ -20,7 +20,7 @@ import { useObservations } from './data/observations';
 import { activeVectors, EARLY_PEOPLES, type Moment, useNames, useNameScene, usePeoples, usePolities, useRegionScene, useTimeline } from './data/vectors';
 import { useFile, useFiles } from './data/files';
 import { covers, roadsOf, useRoads, useRoadScenes, useRoutes } from './data/roads';
-import { useShores, useShoreScene, useWithRivers } from './data/shores';
+import { inSight, isShores, useShores, useShoreScenes, useWithRivers } from './data/shores';
 import { type Battlefield, cameraFor, loadField, loadHappening, openField, useHappenings } from './data/happenings';
 import { isOfWars, loadStep, showsPage, useMoment, useStory } from './data/wars';
 import { Player } from './happenings/player';
@@ -233,12 +233,12 @@ export function App() {
   const route = routes?.[routeNumber] ?? null;
   const routeFocus = route && routeNumber;
   const { shores, loading: shoresLoading } = useShores(state.release, catalogue, failed);
-  const [shoreScene, compareShores] = [useShoreScene(state.release, shores, state.year), useShoreScene(state.release, shores, state.compareYear)];
+  const [shoreScenes, compareShores] = [useShoreScenes(state.release, shores, state.year), useShoreScenes(state.release, shores, state.compareYear)];
   const watered = state.layers.includes('inland_water');
   const roads = useWithRivers(state.release, shores, state.year, watered, useRoadScenes(state.release, roadSets, roadIndexes, state.year, routeFocus));
   const compareRoads = useWithRivers(state.release, shores, state.compareYear, watered, useRoadScenes(state.release, roadSets, roadIndexes, state.compareYear, routeFocus));
   const indexesOf = (layer: LayerId) => roadIndexes.filter((index, i) => index !== null && roadSets[i]!.layer === layer).map((index) => index!);
-  const listed = useMemo(() => [...vectors, ...(shores && watered ? [shores.set] : []), ...roadSets], [vectors, shores, watered, roadSets]);
+  const listed = useMemo(() => [...vectors, ...(watered ? shores.map(({ set }) => set) : []), ...roadSets], [vectors, shores, watered, roadSets]);
   const [marker, setMarker] = useState<number | null>(null);
   useEffect(() => setMarker(null), [step]);
 
@@ -395,7 +395,9 @@ export function App() {
     const year = second ? state.compareYear! : state.year;
     const under = second ? compareGround : ground;
     const shown = [...(under ? [under] : []), ...(second ? compareActive! : active)].map((a) => a.product);
-    const mapped = [...shown, ...listed.filter((v) => covers(v, year)), ...(citySet ? [citySet] : []), ...(happening && happeningSet ? [happeningSet] : []), ...(battlefield ? [battlefield.set] : [])];
+    // Each region of shores has sources of its own, too many to name where none of it is on screen.
+    const near = new Set(inSight(shores, state.camera).map(({ set }) => set));
+    const mapped = [...shown, ...listed.filter((v) => covers(v, year) && (!isShores(v) || near.has(v))), ...(citySet ? [citySet] : []), ...(happening && happeningSet ? [happeningSet] : []), ...(battlefield ? [battlefield.set] : [])];
     const { scene, loading } = second ? compareRegions : regions;
     const roadsLoading = roadSets.some((set, i) => covers(set, year) && roadIndexes[i] === null);
     const credits = new Set(mapped.flatMap((a) => a.attribution.split('; ')));
@@ -407,7 +409,7 @@ export function App() {
         layers={second ? compareLayers : layers}
         regions={scene}
         roads={second ? compareRoads : roads}
-        shores={second ? compareShores : shoreScene}
+        shores={second ? compareShores : shoreScenes}
         // Close to a battlefield its own names count, and the state's would lie right over them.
         names={battlefield && state.camera.height < MIN_VIEW_HEIGHT ? null : second ? compareNames : mapNames}
         cityNames={second ? comparedNames : named}
@@ -549,7 +551,7 @@ export function App() {
           active={active}
           compare={compareActive}
           compareYear={state.compareYear}
-          shores={watered ? shores : null}
+          shores={watered ? shores : []}
           observations={observations}
           reconstructionId={reconstructionId}
           timeline={state.layers.includes('states') ? timeline : null}

@@ -49,7 +49,7 @@ sides:
     moves: Moves of the southern rivals
     success: Success of the southern rivals
 notes:
-  - "The war is known from the Tang histories (the Old and New Books of Tang) and the Zizhi Tongjian, written after the Tang victory. They give Li Shimin, the future Emperor Taizong, most of the credit for the founding of the dynasty and say little of his father Li Yuan’s part; modern historians think this reflects the official record kept under Taizong."
+  - "The war is known from the Tang histories (the Old and New Books of Tang) and the Zizhi Tongjian, written after the Tang victory. They give Li Shimin, the future Emperor Taizong, most of the credit for the founding of the dynasty and say little of his father Li Yuan’s part; modern historians think this reflects the official record kept under Taizong. Wen Daya, who served Li Yuan in 617 and kept a diary of the march to Chang’an, gives a different picture of the father and of Li Jiancheng."
   - "Dates are given as the histories give them, converted to the Western calendar where the day is known; the numbers of soldiers they report are not reliable. Many rebel leaders are left out here, among them Lin Shihong, Shen Faxing, Zhu Can and Gao Kaidao."
 sources:
   - title: Transition from Sui to Tang (Wikipedia)
@@ -70,6 +70,14 @@ sources:
   - title: "David A. Graff, Medieval Chinese Warfare, 300–900 (Routledge, 2002)"
   - title: Tang dynasty (Wikipedia)
     url: https://en.wikipedia.org/wiki/Tang_dynasty
+  - title: "Wen Daya, Da Tang chuangye qijuzhu, chapter 2, the diary of 617 (Wikisource, in Chinese)"
+    url: https://zh.wikisource.org/wiki/大唐創業起居注/卷二
+  - title: "Old Book of Tang, chapters 2 and 64, Taizong and the sons of Gaozu (Wikisource, in Chinese)"
+    url: https://zh.wikisource.org/wiki/舊唐書/卷2
+  - title: "Zizhi Tongjian, chapters 184–191 and 197 (Wikisource, in Chinese)"
+    url: https://zh.wikisource.org/wiki/資治通鑑/卷184
+  - title: Xuanwu Gate Incident (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Xuanwu_Gate_Incident
 steps:
   - title: Yang Xuangan’s rebellion
     date: "613"
@@ -165,41 +173,80 @@ steps:
         date: "617"
         text: Xiao Xian revived the Liang dynasty here; he moved to Jiangling in 618.
         lonlat: [113.13, 29.37]
-  - title: Li Yuan takes Chang’an
-    date: "617"
-    when: "617"
-    borders: "617-12"
+  - title: The rain and Huoyi
+    date: August – September 617
+    when: "617-08-10"
+    borders: "617-09-08"
     countries: [cn]
+    commanders: [li-shimin]
+    view:
+      center: [112.0, 37.0]
+      size: [420, 420]
     body:
-      - "Li Yuan, the Duke of Tang, a cousin of the emperor and governor of Taiyuan, raised an army in the summer of 617, having made peace with the Eastern Turks, who sent him horses. He marched south down the Fen valley, defeated the Sui general Song Laosheng at Huoyi in September, crossed the Yellow River and took Chang’an in December."
-      - "He put the emperor’s grandson Yang You on the throne in Chang’an and declared Emperor Yang retired, ruling himself as regent. The Wei valley, the old heartland of the northern dynasties, was his."
+      - "Li Yuan, the Duke of Tang, a cousin of the emperor and governor of Taiyuan, raised an army in the summer of 617, having made peace with the Eastern Turks, who sent him horses. On 10 August he marched south down the Fen valley with 30,000 men. His sons Li Jiancheng and Li Shimin led the two wings. Li Shimin was 19."
+      - "At Jiahubao, in the narrow part of the valley, rain stopped them for about two weeks. Food ran short, and there was talk that the Turks and Liu Wuzhou would fall on Taiyuan and the soldiers’ families behind them. The Tang histories say that Li Yuan ordered a retreat, and that Li Shimin stood weeping outside his tent at night until his father called it off. Wen Daya, Li Yuan’s secretary, was there and kept a diary. In it Li Yuan asks both his sons, and both tell him to go on."
+      - "On 8 September they drew the Sui general Song Laosheng out from the walls of Huoyi. In the histories Li Jiancheng falls from his horse, the line gives way, and Li Shimin wins the day with a charge from the south. In the diary the two brothers ride for the gates together, and a false shout that Song Laosheng is dead breaks his army. He was killed below the wall as he tried to climb back in by a rope. The histories go back to records made when Li Shimin was emperor and his brother was dead, by his hand. Modern historians prefer the diary."
     facts:
-      - [Rising at Taiyuan, "617"]
-      - [Battle of Huoyi, "September 617, Li Yuan victorious"]
-      - [Chang’an taken, "December 617"]
+      - [March from Taiyuan, "10 August 617, with 30,000 men"]
+      - [Battle of Huoyi, "8 September 617, Li Yuan victorious"]
+      - [Two accounts, "the Tang histories, and the diary of Wen Daya"]
     markers:
       - kind: event
         side: tng
         name: Taiyuan
-        date: "617"
+        date: summer of 617
         text: Li Yuan raised his army here.
         lonlat: [112.55, 37.87]
+      - kind: event
+        side: tng
+        name: Jiahubao
+        date: August 617
+        text: The army lay here in the rain and nearly turned back. The site is approximate.
+        lonlat: [111.78, 36.8]
       - kind: battle
         side: tng
         name: Huoyi
-        date: September 617
+        date: 8 September 617
         text: Li Yuan and his sons defeated and killed the Sui general Song Laosheng.
         lonlat: [111.72, 36.57]
+        lp: l
+    arrows:
+      - side: tng
+        label: Li Yuan and his sons
+        via: [[112.55, 37.87], [112.2, 37.35], [111.85, 36.95], [111.73, 36.6]]
+  - title: Li Yuan takes Chang’an
+    date: September – December 617
+    when: "617-10"
+    borders: "617-12"
+    countries: [cn]
+    commanders: [li-shimin]
+    body:
+      - "Li Yuan crossed the Yellow River and had the great Yongfeng granary at the mouth of the Wei opened to the hungry. Li Shimin led the vanguard up the north bank of the Wei. Bands of rebels and whole villages joined him there, among them the troops his sister, later called Princess Pingyang, had raised on her own. The Old Book of Tang puts his army at 130,000 men in the end."
+      - "Chang’an fell in December. Li Yuan put the emperor’s grandson Yang You on the throne there and declared Emperor Yang retired, ruling himself as regent. The Wei valley, the old heartland of the northern dynasties, was his."
+    facts:
+      - [Yongfeng granary, "opened in the autumn of 617"]
+      - [Chang’an taken, "December 617"]
+    markers:
+      - kind: event
+        side: tng
+        name: Yongfeng granary
+        date: autumn 617
+        text: The store of the Sui where the Wei meets the Yellow River, opened to feed the people of the valley.
+        lonlat: [110.25, 34.62]
       - kind: taken
         side: tng
         name: Chang’an
         date: December 617
         text: Li Yuan took the western capital and enthroned Yang You.
         lonlat: [108.94, 34.26]
+        lp: b
     arrows:
       - side: tng
         label: Li Yuan
-        via: [[112.55, 37.87], [111.9, 37.0], [111.6, 36.0], [110.4, 34.9], [109.4, 34.4], [108.95, 34.28]]
+        via: [[111.72, 36.57], [111.5, 36.0], [110.7, 35.4], [110.3, 34.75], [109.6, 34.45], [109.0, 34.28]]
+      - side: tng
+        label: Li Shimin
+        via: [[110.2, 34.85], [109.5, 34.75], [108.85, 34.55], [108.5, 34.25], [108.85, 34.22]]
     areas:
       - style: occupied
         side: tng
@@ -241,17 +288,19 @@ steps:
         label: Wang Shichong
         via: [[112.45, 34.62], [112.6, 34.68], [112.75, 34.72]]
   - title: Qianshuiyuan
-    date: "618"
-    when: "618"
+    date: August – November 618
+    when: "618-11-30"
     borders: "618-12"
     countries: [cn]
+    commanders: [li-shimin]
     body:
-      - "The greatest danger to the new dynasty came from the west. In the summer of 618 Xue Ju defeated a Tang army at Qianshuiyuan, north-west of Chang’an, while Li Shimin lay ill. Xue Ju died soon afterwards, and in the autumn Li Shimin returned against his son Xue Rengao."
-      - "He waited in his fortified camp for more than two months until the enemy ran short of food, then attacked and pursued the broken army to its stronghold, where Xue Rengao surrendered. He was executed in Chang’an, and the Tang held the north-west."
+      - "The greatest danger to the new dynasty came from the west. In the summer of 618 Xue Ju attacked with a large army, and Li Shimin went to meet him near Gaozhe, north-west of Chang’an. The Old Book of Tang says only that he came back without success. The Zizhi Tongjian explains that he had a fever and that his officers gave battle against his orders. It puts the dead at five or six in ten, and says that Xue Ju had their bodies heaped into a mound. Xue Ju died soon afterwards, and in the autumn Li Shimin came back against his son Xue Rengao."
+      - "For more than sixty days he stayed in his fortified camp at Qianshuiyuan and forbade his officers to go out, until the enemy ran short of food and men began to desert. On 30 November he attacked from two sides. Then he rode after the broken army without waiting for his infantry and shut it out of its stronghold Xizhi. Xue Rengao gave himself up with more than 10,000 soldiers and 50,000 men and women."
+      - "Xue Rengao, who by the Tang histories was a cruel man, was executed in Chang’an. Li Shimin left Xue Rengao’s brothers and officers in command of their soldiers and went hunting with them, to show that he trusted them. The Tang held the north-west."
     facts:
       - [First battle, "summer 618, Xue Ju victorious"]
-      - [Second battle, "late 618, Tang victory"]
-      - [Commander, "Li Shimin"]
+      - [Second battle, "30 November 618, Tang victory"]
+      - [Surrendered with Xue Rengao, "more than 10,000 soldiers and 50,000 men and women"]
     markers:
       - kind: battle
         side: tng
@@ -271,12 +320,15 @@ steps:
     when: "619"
     borders: "620-06"
     countries: [cn]
+    commanders: [li-shimin]
     body:
-      - "In 619 Liu Wuzhou and his general Song Jingang, with Turkic support, invaded the Fen valley, took Taiyuan, which Li Yuan’s son Li Yuanji abandoned, and advanced towards the Yellow River. In the same year the Tang won the Hexi Corridor when Li Gui, who had made himself emperor of Liang at Wuwei, was overthrown by one of his own officers."
-      - "Li Shimin crossed the frozen Yellow River in the winter of 619 and held his ground until Song Jingang’s army ran out of supplies. In the spring of 620 he pursued it, won a series of battles near Jiexiu and retook Taiyuan. Liu Wuzhou fled to the Turks, who later killed him, and Song Jingang’s best officer, Yuchi Jingde, joined the Tang."
+      - "In 619 Liu Wuzhou and his general Song Jingang, with Turkic support, invaded the Fen valley, took Taiyuan, which Li Yuan’s son Li Yuanji abandoned, and advanced towards the Yellow River. Li Yuan was ready to give up all the land east of the river. Li Shimin asked for 30,000 men to win it back. In the same year the Tang won the Hexi Corridor when Li Gui, who had made himself emperor of Liang at Wuwei, was overthrown by one of his own officers."
+      - "Li Shimin crossed the frozen Yellow River at Longmen in the winter of 619 and sat in his camp at Baibi until Song Jingang’s army ran out of supplies. In the spring of 620 he followed it north. By the histories he fought eight times in one day, went two days without food and three without taking off his armour, and shared the only sheep with his men. Song Jingang was beaten near Jiexiu, and his best officer, Yuchi Jingde, joined the Tang with 8,000 men. Taiyuan was retaken, and Liu Wuzhou fled to the Turks, who later killed him."
+      - "On the way home Li Shimin attacked the small town of Xiaxian, which had risen against the Tang the year before and still held out. On 25 June 620 he took it and had its people slaughtered. The Zizhi Tongjian gives this one line and no number."
     facts:
       - [Taiyuan lost, "619"]
-      - [Taiyuan retaken, "620"]
+      - [Taiyuan retaken, "spring 620"]
+      - [Xiaxian, "taken and its people slaughtered, 25 June 620"]
       - [Liu Wuzhou, "fled to the Turks"]
     markers:
       - kind: taken
@@ -288,10 +340,24 @@ steps:
       - kind: battle
         side: tng
         name: Jiexiu
-        date: "620"
+        date: spring 620
         text: Li Shimin defeated Song Jingang in a series of battles near here.
         lonlat: [111.92, 37.03]
         lp: l
+      - kind: event
+        side: tng
+        name: Baibi
+        date: winter 619–620
+        text: Li Shimin’s camp for five months, west of the Fen.
+        lonlat: [111.1, 35.6]
+        lp: l
+      - kind: taken
+        side: tng
+        name: Xiaxian
+        date: 25 June 620
+        text: The town had risen against the Tang. Li Shimin’s army killed its people.
+        lonlat: [111.22, 35.14]
+        lp: b
     arrows:
       - side: nor
         phase: 1
@@ -300,25 +366,69 @@ steps:
       - side: tng
         phase: 2
         label: Li Shimin
-        via: [[110.6, 35.3], [111.3, 36.0], [111.9, 37.0], [112.5, 37.8]]
-  - title: Hulao
-    date: 620–621
-    when: "621"
-    borders: "621-07"
+        via: [[110.5, 35.65], [111.1, 35.62], [111.5, 36.2], [111.9, 37.0], [112.5, 37.8]]
+  - title: The hunger in Luoyang
+    date: August 620 – spring 621
+    when: "620-08"
+    borders: "620-09"
     countries: [cn]
+    commanders: [li-shimin]
+    view:
+      center: [112.9, 34.6]
+      size: [420, 320]
     body:
-      - "In 619 Wang Shichong deposed his Sui prince and proclaimed himself emperor of Zheng. In the summer of 620 Li Shimin marched on Luoyang, took the towns around it and laid siege to the city. Dou Jiande, now emperor of Xia in Hebei, who had destroyed Yuwen Huaji in 619, came south to relieve his rival with a large army."
-      - "Li Shimin left part of his army before Luoyang and took the pass of Hulao with the rest, blocking Dou Jiande’s way for a month. On 28 May 621 he attacked the Xia army as it stood waiting for battle, broke it and captured Dou Jiande. Wang Shichong surrendered Luoyang days later. Dou Jiande was executed in Chang’an, and Wang Shichong was killed by a personal enemy on his way into exile."
+      - "In 619 Wang Shichong had deposed his Sui prince and proclaimed himself emperor of Zheng. In the summer of 620 Li Shimin marched on Luoyang. Through the autumn the towns around it went over to the Tang one after another, and monks of the Shaolin monastery helped him against a nephew of Wang Shichong. By the spring of 621 a ditch and a wall ran round the city."
+      - "Wang Shichong held his people by fear. By the Zizhi Tongjian, if one member of a family fled, all the others were killed, and five households had to answer for each other. The families of his officers were kept in the palace, where more than 10,000 people were held and dozens starved to death every day."
+      - "In the city a bolt of silk bought about two litres of grain, and a bolt of cloth about half a litre of salt. People ate the roots and leaves of the plants. When those were gone they stirred mud in jars of water, skimmed off the finest part and baked it with crumbs of rice. They swelled up, their legs gave way, and they lay dead in the streets. Of 30,000 households that Wang Shichong had moved into the palace city, fewer than 3,000 were left. Li Shimin’s officers were tired too and asked to go home. He refused, and had it called out that anyone who spoke of leaving would lose his head."
     facts:
-      - [Siege of Luoyang, "620–621"]
-      - [Battle of Hulao, "28 May 621, Tang victory"]
-      - [Luoyang surrenders, "June 621"]
+      - [Siege of Luoyang, "August 620 – June 621"]
+      - [Hostages in the palace, "more than 10,000 (Zizhi Tongjian)"]
+      - [Households in the palace city, "fewer than 3,000 left of 30,000 (Zizhi Tongjian)"]
     markers:
       - kind: siege
         side: tng
         name: Luoyang
         date: 620–621
-        text: Li Shimin besieged Wang Shichong in Luoyang until he surrendered in June 621.
+        text: Li Shimin besieged Wang Shichong here for ten months.
+        lonlat: [112.45, 34.62]
+        lp: l
+      - kind: event
+        side: tng
+        name: Shaolin
+        date: 620–621
+        text: Monks of the monastery captured a nephew of Wang Shichong for the Tang. A letter of thanks from Li Shimin is cut in stone there.
+        lonlat: [112.935, 34.507]
+        lp: b
+    arrows:
+      - side: tng
+        label: Li Shimin
+        via: [[111.0, 34.6], [111.6, 34.7], [112.3, 34.65]]
+    areas:
+      - style: gained
+        side: tng
+        label: Won from Wang Shichong in 620–621 (approximate)
+        atoms: [CN-HA]
+  - title: Hulao
+    date: April – June 621
+    when: "621-05-28"
+    borders: "621-07"
+    countries: [cn]
+    commanders: [li-shimin]
+    body:
+      - "Dou Jiande, now emperor of Xia in Hebei, who had destroyed Yuwen Huaji in 619, came south to relieve his rival with an army put at more than 100,000. He had started as a farmer, and even the Tang histories say that he lived simply and spared those he captured. Li Shimin left most of his army before Luoyang under his brother Li Yuanji, rode to the pass of Hulao with 3,500 men and closed the road. The two armies lay there for more than a month."
+      - "On 28 May 621 he let the Xia army stand in line from morning until noon. When its men sat down and pushed each other at the water, he attacked. Riders with Tang flags broke through and showed them behind the line. By the Zizhi Tongjian 3,000 were killed and 50,000 were taken, and he sent those home the same day. Dou Jiande was wounded and captured among the reeds."
+      - "Wang Shichong was shown his captive ally from the wall and surrendered on 4 June. Li Shimin forbade plunder and opened the prisons, and had a number of Wang’s men executed by the Luo river, more than 50 by the Old Book of Tang. In Chang’an he rode through the city in golden armour. Dou Jiande was executed there. Wang Shichong, who had starved his own city, was spared, and was killed by a personal enemy on his way into exile."
+    facts:
+      - [Army at Hulao, "3,500 men at first; Dou Jiande’s “more than 100,000”"]
+      - [Battle of Hulao, "28 May 621, Tang victory"]
+      - [Taken and sent home, "50,000 (Zizhi Tongjian)"]
+      - [Luoyang surrenders, "4 June 621"]
+    markers:
+      - kind: taken
+        side: tng
+        name: Luoyang
+        date: 4 June 621
+        text: Wang Shichong surrendered a week after the battle.
         lonlat: [112.45, 34.62]
         lp: l
       - kind: battle
@@ -328,33 +438,29 @@ steps:
         text: Li Shimin defeated and captured Dou Jiande.
         lonlat: [113.22, 34.85]
     arrows:
+      - side: xia
+        phase: 1
+        label: Dou Jiande
+        via: [[115.3, 35.9], [114.6, 35.2], [113.9, 34.9], [113.3, 34.87]]
       - side: tng
         phase: 1
         label: Li Shimin
-        via: [[110.3, 34.6], [111.3, 34.7], [112.3, 34.65]]
-      - side: xia
-        phase: 2
-        label: Dou Jiande
-        via: [[114.5, 36.78], [114.3, 35.9], [113.8, 35.2], [113.3, 34.9]]
-      - side: tng
-        phase: 2
         via: [[112.5, 34.65], [112.9, 34.78], [113.15, 34.84]]
     areas:
       - style: gained
         side: tng
         label: Taken from Wang Shichong (approximate)
         atoms: [CN-HA]
-  - title: The south and Hebei
+  - title: The south
     date: 621–624
     when: "621"
     borders: "623-06"
     countries: [cn]
     body:
       - "In the autumn of 621 a Tang fleet under Li Xiaogong and Li Jing sailed down the Yangtze from Sichuan and besieged Jiangling, and Xiao Xian surrendered; he was executed in Chang’an. On the lower Yangtze Li Zitong, who called himself emperor of Wu, was defeated the same winter by Wang Xiongdan, the general of Du Fuwei, master of the Huai region, who had submitted to the Tang. The lands further south submitted over the following years."
-      - "In Hebei Dou Jiande’s officer Liu Heita rose in 621 and won back much of his master’s kingdom. Li Shimin defeated him on the Ming River in 622, and after a second rising the crown prince Li Jiancheng crushed him early in 623. In 623 Du Fuwei’s deputy Fu Gongshi rebelled at Danyang and proclaimed himself emperor of Song; Li Xiaogong and Li Jing defeated him in 624."
+      - "In Hebei Dou Jiande’s old officers rose in 621 under Liu Heita, and that war lasted until early 623. In 623 Du Fuwei’s deputy Fu Gongshi rebelled at Danyang and proclaimed himself emperor of Song; Li Xiaogong and Li Jing defeated him in 624."
     facts:
       - [Xiao Xian and Li Zitong defeated, "621"]
-      - [Liu Heita, "risings 621–623"]
       - [Fu Gongshi, "rebellion 623–624"]
     markers:
       - kind: taken
@@ -363,12 +469,6 @@ steps:
         date: "621"
         text: Xiao Xian surrendered his capital to the Tang.
         lonlat: [112.19, 30.35]
-      - kind: battle
-        side: tng
-        name: Ming River
-        date: "622"
-        text: Li Shimin defeated Liu Heita, who fled to the Turks and returned the same year.
-        lonlat: [114.5, 36.78]
       - kind: taken
         side: tng
         name: Danyang
@@ -379,9 +479,73 @@ steps:
       - side: tng
         label: Li Xiaogong and Li Jing
         via: [[108.4, 30.8], [110.3, 30.8], [111.5, 30.4], [112.1, 30.35]]
+  - title: The dam on the Ming river
+    date: August 621 – May 622
+    when: "622-05-11"
+    borders: "622-05-11"
+    countries: [cn]
+    commanders: [li-shimin]
+    view:
+      center: [114.9, 37.0]
+      size: [600, 480]
+    body:
+      - "The Tang had sent Dou Jiande’s officers home and then began to arrest them and to summon them to Chang’an. They had seen their lord surrender and die, and Wang Shichong’s men too. Some of them met in secret, went to Liu Heita, who was growing vegetables on his land, and rose with him. Within half a year he had won back nearly all that Dou Jiande had held."
+      - "Early in 622 Li Shimin came against him and lay opposite him at the Ming river for more than sixty days. The young officer Luo Shixin, who held a fort across the river with 200 men, was cut off by snow, taken and killed at the age of 20. When Li Shimin judged that Liu Heita’s food must be gone, he had the river dammed upstream, and told the guard to open the dam when the battle was at its height."
+      - "On 11 May Liu Heita crossed with 20,000 men and fought until dusk. He slipped away with a few others, and his men, who did not know it, fought on. Then the water came, more than three metres deep. By the Zizhi Tongjian more than 10,000 were killed and several thousand drowned. Liu Heita came back the same year with Turkic horsemen, and it was the crown prince Li Jiancheng who ended the war early in 623. On the advice of Wei Zheng he set prisoners free and let them carry the word home."
+    facts:
+      - [Rising of Liu Heita, "August 621"]
+      - [Battle of the Ming river, "11 May 622, Tang victory"]
+      - [Dead, "more than 10,000 killed and several thousand drowned (Zizhi Tongjian)"]
+    markers:
+      - kind: event
+        side: xia
+        name: Zhangnan
+        date: August 621
+        text: Dou Jiande’s old officers rose here with Liu Heita.
+        lonlat: [116.1, 37.3]
+      - kind: battle
+        side: tng
+        name: Ming River
+        date: 11 May 622
+        text: Li Shimin let dammed water loose on the battlefield. Liu Heita fled to the Turks and returned the same year.
+        lonlat: [114.75, 36.75]
+        lp: b
+    arrows:
+      - side: tng
+        label: Li Shimin
+        via: [[113.6, 34.95], [114.2, 35.8], [114.4, 36.4], [114.65, 36.7]]
+      - side: xia
+        label: Liu Heita
+        via: [[116.1, 37.3], [115.5, 37.2], [114.85, 36.85]]
+  - title: The Xuanwu Gate
+    date: 2 July – 4 September 626
+    when: "626-07-02"
+    borders: "626-07-02"
+    countries: [cn]
+    commanders: [li-shimin]
+    view:
+      center: [108.94, 34.27]
+      size: [90, 70]
+    body:
+      - "The war made Li Shimin the most famous man in the empire, but his elder brother Li Jiancheng was the crown prince. Their brother Li Yuanji took Jiancheng’s side, and each party tried to win over the officers of the other. The histories tell of poisoned wine that Jiancheng gave Li Shimin, and of a plan to kill him on a farewell visit. There is no account from the other side. Li Shimin sent his father a secret letter, in which he accused his brothers of affairs in the harem and of wanting to murder him. The emperor called all three to the palace for the next morning."
+      - "On 2 July 626 Li Shimin waited with a few of his men inside the Xuanwu Gate, the north gate of the palace. When his brothers rode in they saw that something was wrong and turned round. Li Shimin called after them and shot Jiancheng dead himself. His officer Yuchi Jingde killed Yuanji and held up both heads before their guards, who were fighting outside the gate. Then he came before the emperor in armour, with a spear in his hand. The emperor was in a boat on a lake in the palace, say the histories. He signed an order that gave Li Shimin command of all soldiers. Three days later Li Shimin was crown prince, and on 4 September emperor."
+      - "Ten sons of the two dead brothers were put to death. Their father Jiancheng was 37 and Yuanji 23, so most of them were children. The histories give their names and titles and say nothing more about them. Some of Li Shimin’s officers wanted to kill more than a hundred men of the brothers’ households as well and take what their families owned. Yuchi Jingde stopped them. Wei Zheng, who had advised Jiancheng to get rid of Li Shimin in time, was kept on and became his frankest minister."
+      - "In 643 the emperor asked to read what the historians had written about him, which emperors were not supposed to do. When it came, the story of that morning was told in veiled words. He told them to write it openly, and compared himself with the Duke of Zhou, who had a brother killed to save the state. The Tang histories stand on that record. They make his father waver, his brothers wicked, and him slow to act."
+    facts:
+      - [Li Jiancheng and Li Yuanji killed, "2 July 626"]
+      - [Sons of the two killed, "10"]
+      - [Li Shimin emperor, "4 September 626"]
+      - [He reads the record, "643"]
+    markers:
+      - kind: event
+        side: tng
+        name: Xuanwu Gate
+        date: 2 July 626
+        text: The north gate of the palace in Chang’an, where Li Shimin waited for his brothers.
+        lonlat: [108.935, 34.282]
   - title: Liang Shidu
     date: 624–628
-    when: "626"
+    when: "628"
     borders: "628-06"
     countries: [cn]
     body:

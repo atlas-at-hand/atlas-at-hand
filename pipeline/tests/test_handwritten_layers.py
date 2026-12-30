@@ -78,6 +78,14 @@ def test_a_route_needs_its_places_and_uses_them_all(tmp_path):
     assert trade_routes.read(path)[1] == ["a.yaml: no route uses idle"]
 
 
+def test_a_way_over_a_sea_that_is_gone_runs_straight():
+    leg = {"way": "sea", "straight": True, "periods": [[1, 2]], "certainty": "hypothetical", "stops": [[46.5, 30.8], [47.5, 30.8]]}
+    line = trade_routes.course(trade_routes.Leg.model_validate(leg), {})
+    assert line[0] == (46.5, 30.8) and line[-1] == (47.5, 30.8) and {y for _, y in line} == {30.8}
+    with pytest.raises(ValueError, match="only a way by sea"):
+        trade_routes.Leg.model_validate({**leg, "way": "river"})
+
+
 def test_routes_over_180_degrees_come_out_in_one_piece(tmp_path, monkeypatch):
     content = tmp_path / "content"
     content.mkdir()

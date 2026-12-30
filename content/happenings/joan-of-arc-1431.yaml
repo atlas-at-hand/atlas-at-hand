@@ -1,0 +1,469 @@
+id: joan-of-arc-1431
+name: The trial and burning of Joan of Arc
+kind: event
+checked: true
+war: hundred-years-war
+step: 20
+summary: >-
+  In May 1430 Joan of Arc, the peasant girl who has led French troops against the English, is taken prisoner at Compiègne. The English buy
+  her, and a Church court in Rouen tries her for heresy. On 30 May 1431 she is burned in the market place, at about nineteen. Twenty-five
+  years later another court annuls the sentence.
+start: 1430-05-23T17:00
+end: 1431-05-30T19:00
+view: {center: [2.2000, 49.8300], size_km: [230, 160]}
+sides:
+  - {id: joan, name: Joan and her friends, ink: blue}
+  - {id: burgundy, name: The Duke of Burgundy’s men, ink: purple}
+  - {id: english, name: The English, ink: red}
+  - {id: court, name: The judges and their clerks, ink: brown}
+  - {id: people, name: Others in Rouen, ink: slate}
+
+places:
+  - {name: Compiègne, at: [2.8230, 49.4200], text: "A town that will not submit to the Duke of Burgundy. A bridge leads over the Oise to the camp of his men."}
+  - {name: Beaulieu, at: [2.9060, 49.6600], text: "Joan’s first prison. Shown is Beaulieu-les-Fontaines."}
+  - {name: Beaurevoir, at: [3.3090, 49.9980], text: "A castle of Jean de Luxembourg. She is held there for about four months, she says."}
+  - {name: Arras, at: [2.7770, 50.2910]}
+  - {name: Le Crotoy, at: [1.6260, 50.2150], text: "A castle by the sea, at the mouth of the Somme, held by the English."}
+  - {name: Dieppe, at: [1.0790, 49.9250]}
+  - {name: Rouen, at: [1.0943, 49.4436], text: "The capital of Normandy, in English hands since 1419."}
+  - {name: The castle, at: [1.09365, 49.44570], text: "The castle of Bouvreuil, the seat of the English government in Normandy. Only its great tower still stands."}
+  - {name: The great tower, at: [1.09439, 49.44647], text: "The keep. Today it is called Joan of Arc’s tower, though she was only brought there once."}
+  - {name: Saint-Ouen, at: [1.10020, 49.44250], text: "The church of a great abbey, half built in 1431."}
+  - {name: The cathedral, at: [1.09500, 49.44025]}
+  - {name: Saint-Sauveur, at: [1.08788, 49.44288], text: "The parish church of the Old Market. Its foundations can be seen in the square."}
+  - {name: The market halls, at: [1.08878, 49.44310], text: "The butchers’ hall in the middle of the Old Market."}
+
+units:
+  - id: sortie
+    side: joan
+    name: Joan’s company
+    type: cavalry
+    track:
+      - {t: 1430-05-23T17:00, at: [2.8232, 49.4196], frontage_m: 30, depth_m: 60, state: moving, note: "They ride out over the bridge towards the Burgundian camp."}
+      - {t: 1430-05-23T17:25, at: [2.8195, 49.4260], frontage_m: 60, depth_m: 40, state: engaged, note: "They drive Jean de Luxembourg’s men back to their camp twice, says Joan. The third time English soldiers cut them off."}
+      - {t: 1430-05-23T18:10, at: [2.8215, 49.4225], frontage_m: 60, depth_m: 40, state: routed, note: "They run for the bridge. Some get in, others are taken."}
+      - {t: 1430-05-23T18:30, at: [2.8232, 49.4196], frontage_m: 30, depth_m: 30, state: gone}
+  - id: luxembourgs-men
+    side: burgundy
+    name: Jean de Luxembourg’s men
+    type: infantry
+    track:
+      - {t: 1430-05-23T17:00, at: [2.8185, 49.4275], frontage_m: 150, depth_m: 60}
+      - {t: 1430-05-23T17:25, at: [2.8185, 49.4275], frontage_m: 150, depth_m: 60, state: engaged}
+      - {t: 1430-05-23T18:15, at: [2.8210, 49.4235], frontage_m: 150, depth_m: 60, state: engaged}
+      - {t: 1430-05-23T20:00, at: [2.8185, 49.4275], frontage_m: 150, depth_m: 60}
+      - {t: 1430-05-25T08:00, at: [2.8185, 49.4275], frontage_m: 150, depth_m: 60, state: gone}
+  - id: castle-guards
+    side: english
+    name: Her guards
+    type: crowd
+    strength: 5
+    track:
+      - {t: 1430-12-24T15:30, at: [1.09362, 49.44652], frontage_m: 5, depth_m: 4, indoors: true, note: "Five Englishmen watch her, and three of them spend the night in her room."}
+      - {t: 1431-05-30T08:20, at: [1.09362, 49.44652], frontage_m: 5, depth_m: 4, indoors: true, state: gone}
+  - id: assessors
+    side: court
+    name: The assessors
+    type: crowd
+    track:
+      - {t: 1431-02-21T07:50, at: [1.09440, 49.44612], frontage_m: 12, depth_m: 8, indoors: true, note: "About forty priests, monks and lawyers sit with the bishop today. Most are French."}
+      - {t: 1431-02-24T12:00, at: [1.09440, 49.44612], frontage_m: 12, depth_m: 8, indoors: true, state: gone}
+      - {t: 1431-05-24T08:30, at: [1.09925, 49.44220], facing: 90, frontage_m: 14, depth_m: 8, note: "They sit on a platform with the cardinal and the bishops."}
+      - {t: 1431-05-24T11:40, at: [1.09925, 49.44220], facing: 90, frontage_m: 14, depth_m: 8, state: gone}
+      - {t: 1431-05-29T09:00, at: [1.09640, 49.44010], frontage_m: 12, depth_m: 8, indoors: true, note: "They meet in the archbishop’s chapel and agree that she has relapsed. Most of them ask that the text she signed be read and explained to her again."}
+      - {t: 1431-05-29T12:00, at: [1.09640, 49.44010], frontage_m: 12, depth_m: 8, indoors: true, state: gone}
+      - {t: 1431-05-30T08:40, at: [1.08800, 49.44305], facing: 0, frontage_m: 14, depth_m: 6, note: "They take their places on the stand by Saint-Sauveur."}
+      - {t: 1431-05-30T10:50, at: [1.08800, 49.44305], facing: 0, frontage_m: 14, depth_m: 6, state: gone, note: "Many leave before the fire is lit."}
+  - id: cart
+    side: english
+    name: The cart
+    type: baggage
+    track:
+      - {t: 1431-05-24T07:55, at: [1.09390, 49.44575], frontage_m: 4, depth_m: 10}
+      - {t: 1431-05-24T08:00, at: [1.09390, 49.44575], frontage_m: 4, depth_m: 10, state: moving, note: "She is taken through the town in a cart."}
+      - {t: 1431-05-24T08:05, at: [1.09404, 49.44530], frontage_m: 4, depth_m: 10, state: moving}
+      - {t: 1431-05-24T08:11, at: [1.09468, 49.44420], frontage_m: 4, depth_m: 10, state: moving}
+      - {t: 1431-05-24T08:15, at: [1.09414, 49.44343], frontage_m: 4, depth_m: 10, state: moving}
+      - {t: 1431-05-24T08:19, at: [1.09550, 49.44300], frontage_m: 4, depth_m: 10, state: moving}
+      - {t: 1431-05-24T08:26, at: [1.09839, 49.44239], frontage_m: 4, depth_m: 10, state: moving}
+      - {t: 1431-05-24T08:30, at: [1.09895, 49.44195], frontage_m: 4, depth_m: 10, note: "The executioner waits beside it with his own cart, says a witness."}
+      - {t: 1431-05-24T11:40, at: [1.09895, 49.44195], frontage_m: 4, depth_m: 10, state: moving}
+      - {t: 1431-05-24T11:44, at: [1.09839, 49.44239], frontage_m: 4, depth_m: 10, state: moving}
+      - {t: 1431-05-24T11:51, at: [1.09550, 49.44300], frontage_m: 4, depth_m: 10, state: moving}
+      - {t: 1431-05-24T11:55, at: [1.09414, 49.44343], frontage_m: 4, depth_m: 10, state: moving}
+      - {t: 1431-05-24T11:59, at: [1.09468, 49.44420], frontage_m: 4, depth_m: 10, state: moving}
+      - {t: 1431-05-24T12:05, at: [1.09404, 49.44530], frontage_m: 4, depth_m: 10, state: moving}
+      - {t: 1431-05-24T12:10, at: [1.09390, 49.44575], frontage_m: 4, depth_m: 10, state: gone}
+      - {t: 1431-05-30T08:25, at: [1.09335, 49.44650], frontage_m: 4, depth_m: 10, note: "A cart waits at the back gate of the castle."}
+      - {t: 1431-05-30T08:30, at: [1.09335, 49.44650], frontage_m: 4, depth_m: 10, state: moving}
+      - {t: 1431-05-30T08:33, at: [1.09288, 49.44631], frontage_m: 4, depth_m: 10, state: moving}
+      - {t: 1431-05-30T08:39, at: [1.09223, 49.44556], frontage_m: 4, depth_m: 10, state: moving}
+      - {t: 1431-05-30T08:44, at: [1.09175, 49.44476], frontage_m: 4, depth_m: 10, state: moving}
+      - {t: 1431-05-30T08:49, at: [1.09098, 49.44417], frontage_m: 4, depth_m: 10, state: moving}
+      - {t: 1431-05-30T08:53, at: [1.08994, 49.44432], frontage_m: 4, depth_m: 10, state: moving}
+      - {t: 1431-05-30T08:58, at: [1.08944, 49.44333], frontage_m: 4, depth_m: 10, state: moving}
+      - {t: 1431-05-30T09:02, at: [1.08848, 49.44332], frontage_m: 4, depth_m: 10}
+      - {t: 1431-05-30T10:30, at: [1.08848, 49.44332], frontage_m: 4, depth_m: 10, state: gone}
+  - id: escort
+    side: english
+    name: English soldiers
+    type: crowd
+    track:
+      - {t: 1431-05-30T08:25, at: [1.09330, 49.44654], frontage_m: 10, depth_m: 30, note: "They walk round the cart with axes, swords and staves. Nobody dares to speak to her."}
+      - {t: 1431-05-30T08:30, at: [1.09330, 49.44654], frontage_m: 10, depth_m: 30, state: moving}
+      - {t: 1431-05-30T08:34, at: [1.09288, 49.44631], frontage_m: 8, depth_m: 36, state: moving}
+      - {t: 1431-05-30T08:40, at: [1.09223, 49.44556], frontage_m: 8, depth_m: 36, state: moving}
+      - {t: 1431-05-30T08:45, at: [1.09175, 49.44476], frontage_m: 8, depth_m: 36, state: moving}
+      - {t: 1431-05-30T08:50, at: [1.09098, 49.44417], frontage_m: 8, depth_m: 36, state: moving}
+      - {t: 1431-05-30T08:54, at: [1.08994, 49.44432], frontage_m: 8, depth_m: 36, state: moving}
+      - {t: 1431-05-30T08:59, at: [1.08944, 49.44333], frontage_m: 8, depth_m: 36, state: moving}
+      - {t: 1431-05-30T09:05, at: [1.08815, 49.44347], facing: 180, frontage_m: 34, depth_m: 8, note: "They close off the ground around the stake."}
+      - {t: 1431-05-30T13:00, at: [1.08815, 49.44347], facing: 180, frontage_m: 34, depth_m: 8}
+      - {t: 1431-05-30T17:00, at: [1.08815, 49.44347], facing: 180, frontage_m: 14, depth_m: 8}
+      - {t: 1431-05-30T17:30, at: [1.08815, 49.44347], facing: 180, frontage_m: 14, depth_m: 8, state: gone}
+  - id: townspeople
+    side: people
+    name: People of Rouen
+    type: crowd
+    track:
+      - {t: 1431-05-24T08:20, at: [1.09965, 49.44193], facing: 270, frontage_m: 30, depth_m: 26, note: "They fill the cemetery to hear the sermon."}
+      - {t: 1431-05-24T11:20, at: [1.09965, 49.44193], facing: 270, frontage_m: 30, depth_m: 26, note: "Stones are thrown. Englishmen are angry that she is not to die."}
+      - {t: 1431-05-24T11:45, at: [1.09965, 49.44193], facing: 270, frontage_m: 30, depth_m: 26, state: gone}
+      - {t: 1431-05-30T08:30, at: [1.08760, 49.44322], facing: 90, frontage_m: 30, depth_m: 14, note: "The square fills. One witness later speaks of ten thousand."}
+      - {t: 1431-05-30T11:10, at: [1.08760, 49.44322], facing: 90, frontage_m: 30, depth_m: 14, note: "Many of them weep."}
+      - {t: 1431-05-30T12:30, at: [1.08760, 49.44322], facing: 90, frontage_m: 30, depth_m: 14, state: gone}
+  - id: pyre
+    side: english
+    name: The stake
+    type: fire
+    track:
+      - {t: 1431-05-30T11:00, at: [1.08822, 49.44331], frontage_m: 3, depth_m: 3, note: "The fire is lit."}
+      - {t: 1431-05-30T11:20, at: [1.08822, 49.44331], frontage_m: 5, depth_m: 5}
+      - {t: 1431-05-30T16:00, at: [1.08822, 49.44331], frontage_m: 5, depth_m: 5, state: destroyed}
+
+people:
+  - id: joan
+    name: Joan of Arc
+    role: The Maid, about 19 years old
+    side: joan
+    commander: joan-of-arc
+    later: "In 1920 the Catholic Church made her a saint."
+    track:
+      - {t: 1430-05-23T17:00, with: sortie, note: "She wears a cloth of gold over her armour. She came into the town secretly this morning, she says."}
+      - {t: 1430-05-23T18:10, with: sortie}
+      - {t: 1430-05-23T18:15, at: [2.8215, 49.4228], note: "An archer pulls her from her horse by her golden coat. She gives herself up to a man of Jean de Luxembourg’s."}
+      - {t: 1430-05-23T19:30, at: [2.8185, 49.4275], note: "She is held at Margny, in the Burgundian camp."}
+      - {t: 1430-05-25T09:00, at: [2.8185, 49.4275]}
+      - {t: 1430-05-27T15:00, at: [2.9060, 49.6600], indoors: true, note: "She is locked up at Beaulieu. She tries to get out and lock up her guards, but the porter sees her."}
+      - {t: 1430-07-25T09:00, at: [2.9060, 49.6600]}
+      - {t: 1430-07-27T15:00, at: [3.3090, 49.9980], indoors: true, note: "She is moved to the castle of Beaurevoir. Its ladies treat her kindly and offer her a woman’s dress. She says no: she has no leave from God to change."}
+      - {t: 1430-11-12T09:00, at: [3.3090, 49.9980]}
+      - {t: 1430-11-14T15:00, at: [2.7770, 50.2910], indoors: true, note: "She is at Arras. A Scot shows her a painting of herself."}
+      - {t: 1430-11-19T09:00, at: [2.7770, 50.2910]}
+      - {t: 1430-11-20T17:00, at: [1.9390, 50.1270], indoors: true, note: "She spends a night in the castle of Drugy. Monks of Saint-Riquier visit her."}
+      - {t: 1430-11-21T09:00, at: [1.9390, 50.1270]}
+      - {t: 1430-11-21T15:00, at: [1.6260, 50.2150], indoors: true, note: "She is handed to the English, in the castle of Le Crotoy by the sea."}
+      - {t: 1430-12-20T09:00, at: [1.6260, 50.2150]}
+      - {t: 1430-12-20T11:00, at: [1.6290, 50.1870], note: "A boat takes her over the mouth of the Somme."}
+      - {t: 1430-12-21T16:00, at: [1.4190, 50.0490]}
+      - {t: 1430-12-22T16:00, at: [1.0790, 49.9250]}
+      - {t: 1430-12-23T09:00, at: [1.0790, 49.9250]}
+      - {t: 1430-12-24T15:00, at: [1.0993, 49.4478], note: "She comes to Rouen, the chief town of the English in France."}
+      - {t: 1430-12-24T15:30, at: [1.09355, 49.44657], indoors: true, note: "She is chained up in a tower of the castle."}
+      - {t: 1431-02-21T07:55, at: [1.09355, 49.44657]}
+      - {t: 1431-02-21T08:00, at: [1.09448, 49.44606], indoors: true, note: "She stands before the court for the first time."}
+      - {t: 1431-02-21T12:00, at: [1.09448, 49.44606]}
+      - {t: 1431-02-21T12:05, at: [1.09355, 49.44657], indoors: true}
+      - {t: 1431-02-24T07:55, at: [1.09355, 49.44657]}
+      - {t: 1431-02-24T08:00, at: [1.09448, 49.44606], indoors: true}
+      - {t: 1431-02-24T12:00, at: [1.09448, 49.44606]}
+      - {t: 1431-02-24T12:05, at: [1.09355, 49.44657], indoors: true}
+      - {t: 1431-05-09T08:55, at: [1.09355, 49.44657]}
+      - {t: 1431-05-09T09:00, at: [1.09439, 49.44647], indoors: true, note: "She is shown the instruments of torture in the great tower."}
+      - {t: 1431-05-09T11:00, at: [1.09439, 49.44647]}
+      - {t: 1431-05-09T11:05, at: [1.09355, 49.44657], indoors: true}
+      - {t: 1431-05-24T07:50, at: [1.09355, 49.44657]}
+      - {t: 1431-05-24T07:55, with: cart}
+      - {t: 1431-05-24T08:32, with: cart}
+      - {t: 1431-05-24T08:35, at: [1.09940, 49.44212], note: "She stands on a platform of her own, before the crowd."}
+      - {t: 1431-05-24T11:35, at: [1.09940, 49.44212]}
+      - {t: 1431-05-24T11:38, with: cart}
+      - {t: 1431-05-24T12:10, with: cart}
+      - {t: 1431-05-24T12:15, at: [1.09355, 49.44657], indoors: true, note: "She is back in the same prison, with the same guards. In the afternoon she puts on a woman’s dress."}
+      - {t: 1431-05-30T08:22, at: [1.09355, 49.44657]}
+      - {t: 1431-05-30T08:26, with: cart, note: "She wears a woman’s dress. “Rouen, Rouen, wilt thou be my last dwelling?” a man hears her say."}
+      - {t: 1431-05-30T09:02, with: cart}
+      - {t: 1431-05-30T09:05, at: [1.08838, 49.44317], note: "She listens quietly to the sermon, on a platform in view of everybody."}
+      - {t: 1431-05-30T10:50, at: [1.08838, 49.44317]}
+      - {t: 1431-05-30T10:55, at: [1.08822, 49.44331], note: "She is chained to the stake, high up on a base of plaster."}
+    events:
+      - {t: 1430-05-23T18:15, kind: captured, text: "Taken prisoner outside the bridge of Compiègne."}
+      - {t: 1430-10-15T21:00, kind: action, text: "She jumps from the tower of Beaurevoir and is badly hurt."}
+      - {t: 1431-04-18T10:00, kind: action, text: "She is ill, and thinks that she may die. The judges come to her cell and urge her to submit."}
+      - {t: 1431-05-24T10:45, kind: action, text: "She signs a short paper with a cross, and seems to smile."}
+      - {t: 1431-05-27T11:00, kind: action, text: "She is in man’s dress again."}
+      - {t: 1431-05-30T07:00, kind: action, text: "Two friars tell her that she will be burned today."}
+      - {t: 1431-05-30T11:20, kind: killed, text: "Burned at the stake. She calls on Jesus until the end."}
+  - id: ligny
+    name: Jean de Luxembourg
+    role: Count of Ligny, a captain of the Duke of Burgundy
+    side: burgundy
+    track:
+      - {t: 1430-05-23T17:00, with: luxembourgs-men}
+      - {t: 1430-05-25T08:00, with: luxembourgs-men, note: "The prisoner is his, by the custom of war."}
+    events:
+      - {t: 1430-05-25T08:00, kind: leaves}
+  - id: cauchon
+    name: Pierre Cauchon
+    role: Bishop of Beauvais, a Frenchman who serves the English king
+    side: court
+    later: "He became bishop of Lisieux. By the time of the second trial he was dead."
+    track:
+      - {t: 1430-07-14T09:00, at: [2.8180, 49.4285], note: "He is in the Duke of Burgundy’s camp before Compiègne, to buy Joan for the English king. She was taken in his diocese, so he claims the right to try her."}
+      - {t: 1430-07-14T18:00, at: [2.8180, 49.4285]}
+      - {t: 1431-02-21T07:45, at: [1.09440, 49.44606], indoors: true, note: "He presides over the trial."}
+      - {t: 1431-02-24T12:00, at: [1.09440, 49.44606], indoors: true}
+      - {t: 1431-05-09T08:50, at: [1.09433, 49.44650], indoors: true}
+      - {t: 1431-05-09T11:00, at: [1.09433, 49.44650], indoors: true}
+      - {t: 1431-05-24T08:30, with: assessors}
+      - {t: 1431-05-24T11:40, with: assessors}
+      - {t: 1431-05-28T09:00, at: [1.09350, 49.44660], indoors: true, note: "He goes to her cell and asks why she is dressed as a man again."}
+      - {t: 1431-05-28T11:00, at: [1.09350, 49.44660], indoors: true}
+      - {t: 1431-05-30T08:40, with: assessors}
+      - {t: 1431-05-30T10:50, with: assessors}
+    events:
+      - {t: 1430-07-14T18:00, kind: leaves}
+      - {t: 1431-02-24T12:01, kind: leaves}
+      - {t: 1431-05-09T11:01, kind: leaves}
+      - {t: 1431-05-24T11:40, kind: leaves}
+      - {t: 1431-05-28T11:01, kind: leaves}
+      - {t: 1431-05-30T07:40, kind: action, text: "“Bishop, I die through you”, Joan tells him in her cell."}
+      - {t: 1431-05-30T10:15, kind: action, text: "He reads the sentence. Some say that he weeps."}
+      - {t: 1431-05-30T10:50, kind: leaves}
+  - id: beaufort
+    name: Henry Beaufort
+    role: Cardinal of England, great-uncle of the young King Henry VI
+    side: english
+    track:
+      - {t: 1431-05-24T08:30, with: assessors}
+      - {t: 1431-05-24T11:40, with: assessors}
+      - {t: 1431-05-30T08:40, with: assessors}
+      - {t: 1431-05-30T10:50, with: assessors}
+    events:
+      - {t: 1431-05-24T11:40, kind: leaves}
+      - {t: 1431-05-30T10:50, kind: leaves}
+      - {t: 1431-05-30T17:00, kind: action, text: "He has her ashes thrown into the river, so that nobody can keep them as relics."}
+  - id: warwick
+    name: The Earl of Warwick
+    role: English commander of the castle
+    side: english
+    track:
+      - {t: 1430-12-24T15:30, at: [1.09462, 49.44600], indoors: true, note: "The castle is in his charge. The boy king of England lives in it too this winter."}
+      - {t: 1431-05-30T12:00, at: [1.09462, 49.44600], indoors: true}
+    events:
+      - {t: 1431-05-24T13:00, kind: action, text: "He complains that things go badly for the king, since Joan has escaped. “Take no heed to it, my lord”, a doctor answers. “We shall soon have her again.”"}
+      - {t: 1431-05-30T12:00, kind: leaves}
+  - id: manchon
+    name: Guillaume Manchon
+    role: Notary, who writes down what is said
+    side: court
+    later: "He wept for a month after her death, he told the judges of the second trial, and bought a prayer book with part of his pay to pray for her."
+    track:
+      - {t: 1431-02-21T07:50, at: [1.09444, 49.44602], indoors: true, note: "He keeps the minutes together with Guillaume Boisguillaume. Others in the room write down something else, he says."}
+      - {t: 1431-02-24T12:00, at: [1.09444, 49.44602], indoors: true}
+      - {t: 1431-05-24T08:30, with: assessors}
+      - {t: 1431-05-24T11:40, with: assessors}
+      - {t: 1431-05-30T08:40, with: assessors}
+      - {t: 1431-05-30T10:50, with: assessors}
+    events:
+      - {t: 1431-02-24T12:01, kind: leaves}
+      - {t: 1431-05-24T11:40, kind: leaves}
+      - {t: 1431-05-27T12:00, kind: action, text: "English soldiers drive him and the others out of the castle yard."}
+      - {t: 1431-05-30T10:50, kind: leaves}
+  - id: massieu
+    name: Jean Massieu
+    role: Usher, who leads her to and from her cell
+    side: court
+    track:
+      - {t: 1431-02-21T07:50, at: [1.09360, 49.44653], indoors: true}
+      - {t: 1431-02-24T12:10, at: [1.09360, 49.44653], indoors: true}
+      - {t: 1431-05-24T07:55, with: cart}
+      - {t: 1431-05-24T08:32, with: cart}
+      - {t: 1431-05-24T08:35, at: [1.09943, 49.44215], note: "He reads her the paper that she is to sign. It has about eight lines, he says."}
+      - {t: 1431-05-24T11:35, at: [1.09943, 49.44215]}
+      - {t: 1431-05-30T08:26, with: cart}
+      - {t: 1431-05-30T09:02, with: cart}
+      - {t: 1431-05-30T09:05, at: [1.08842, 49.44320]}
+      - {t: 1431-05-30T10:50, at: [1.08842, 49.44320], note: "He has a cross fetched from the church of Saint-Sauveur for her. An English soldier makes her a small one from a stick."}
+      - {t: 1431-05-30T10:55, at: [1.08830, 49.44326]}
+      - {t: 1431-05-30T12:00, at: [1.08830, 49.44326]}
+    events:
+      - {t: 1431-02-24T12:11, kind: leaves}
+      - {t: 1431-05-24T11:36, kind: leaves}
+      - {t: 1431-05-30T12:00, kind: leaves}
+  - id: ladvenu
+    name: Martin Ladvenu
+    role: A friar of the Dominican convent, who hears her confession
+    side: people
+    track:
+      - {t: 1431-05-30T06:45, at: [1.09353, 49.44654], indoors: true, note: "The bishop has sent him to tell her that she must die."}
+      - {t: 1431-05-30T08:22, at: [1.09353, 49.44654]}
+      - {t: 1431-05-30T08:26, with: cart}
+      - {t: 1431-05-30T09:02, with: cart}
+      - {t: 1431-05-30T09:05, at: [1.08835, 49.44321]}
+      - {t: 1431-05-30T10:50, at: [1.08835, 49.44321]}
+      - {t: 1431-05-30T10:55, at: [1.08826, 49.44325], note: "He stays beside her until she tells him to get down, away from the fire."}
+      - {t: 1431-05-30T12:00, at: [1.08826, 49.44325]}
+    events:
+      - {t: 1431-05-30T12:00, kind: leaves}
+  - id: executioner
+    name: Geoffroy Thérage
+    role: The executioner of Rouen
+    side: people
+    track:
+      - {t: 1431-05-24T08:30, at: [1.09890, 49.44200], note: "He waits with his cart, in case she is condemned."}
+      - {t: 1431-05-24T11:35, at: [1.09890, 49.44200]}
+      - {t: 1431-05-30T08:30, at: [1.08818, 49.44334]}
+      - {t: 1431-05-30T14:00, at: [1.08818, 49.44334]}
+    events:
+      - {t: 1431-05-24T11:36, kind: leaves}
+      - {t: 1431-05-30T14:00, kind: leaves}
+      - {t: 1431-05-30T15:00, kind: action, text: "He comes to the convent of the friars. He is afraid that he is damned, he says, because he has burned a saint."}
+
+moments:
+  - t: 1430-05-23T17:10
+    title: Taken at Compiègne
+    view: {center: [2.8210, 49.4230], size_km: [95, 65]}
+    body:
+      - "France has been at war for most of a hundred years. The English king and the Duke of Burgundy hold the north and Paris. Last year a peasant girl of about seventeen came to the French prince. God had sent her, she said. She helped to free Orléans and led him to be crowned at Reims as Charles VII. The French call her the Maid."
+      - "Now the duke’s men lie before Compiègne. Towards evening Joan rides out against their camp. English soldiers cut her off from the town, and the captain of Compiègne has the bridge raised. An archer pulls her from her horse."
+    facts: [["Taken with her", "her brother and her steward"], ["Told by", "Joan herself, the Burgundian chronicler Chastellain, and a letter of the duke"]]
+    doubt: "Joan and the duke’s letter both put it late in the day, the letter at about six. The chronicler Cagny has her ride out at nine in the morning. Some have said that the captain shut her out on purpose. Nobody can prove it."
+  - t: 1430-07-14T12:00
+    title: A price for a prisoner
+    view: {center: [2.8600, 49.5400], size_km: [95, 65]}
+    body:
+      - "A captive of rank is worth money. Joan belongs to Jean de Luxembourg, whose man took her. He holds her at Beaulieu, where she nearly gets away."
+      - "The University of Paris, which sides with the English, wants her tried for heresy. If God did not send her, he did not send Charles to be crowned either. In July Bishop Pierre Cauchon rides into the camp and offers up to 10,000 francs for her in the name of the English king. The people of Normandy are taxed to pay it."
+    facts: [["The price", "10,000 francs"], ["Told by", "letters copied into the record of her trial"]]
+    doubt: "No source we have read says that Charles VII tried to buy her back. The days on which she was moved from one castle to the next are estimates."
+  - t: 1430-10-15T20:30
+    title: The jump
+    view: {center: [3.2000, 49.9500], size_km: [95, 65]}
+    body:
+      - "At Beaurevoir, farther north, she hears that she has been sold, and that everybody in Compiègne is to be killed. She jumps from the tower. Her voices had told her not to, she says later, but she would rather have died than fall into English hands."
+      - "She is found hurt, and cannot eat or drink for two or three days. She gets well. That autumn the siege of Compiègne is broken."
+    facts: [["In the tower", "about four months, she says"], ["Told by", "Joan, at her trial"]]
+    doubt: "No source gives the day of the jump. Her judges would call it an attempt to kill herself. She said that she had hoped to escape."
+  - t: 1430-12-20T10:00
+    title: By the sea to Rouen
+    view: {center: [1.4500, 50.0000], size_km: [180, 145]}
+    body:
+      - "In November the money is paid. Joan goes by way of Arras to Le Crotoy, a castle by the sea, and into English hands. In December they take her by boat over the mouth of the Somme, and then along the coast and south to Rouen."
+      - "Rouen has been English for twelve years. The boy king Henry VI, nine years old, is living in its castle this winter."
+    facts: [["Told by", "a chronicle of the abbey of Saint-Riquier, and the historian Jules Quicherat, who pieced the journey together"]]
+    doubt: "Only Drugy, Le Crotoy and Rouen are well attested on this stretch. That she passed through Eu and Dieppe is likely. She was in Rouen by 28 December at the latest. The days shown are estimates."
+  - t: 1431-01-09T09:00
+    title: In chains
+    view: {center: [1.09410, 49.44600], height: 700, tilt: 52, heading: -15}
+    body:
+      - "She is kept in a tower of the castle, up eight steps. Her feet are shackled, and a chain ties her to a heavy beam. Five English soldiers guard her day and night. A prisoner of the Church should be in a Church prison and have women about her. She asks for that, in vain."
+      - "Today the trial opens. Bishop Cauchon is the judge, and later a reluctant deputy of the Inquisition sits beside him. Nearly all the men of the court are French. The English pay them. A priest visits her in the clothes of a countryman and gains her trust, while others listen at a hole in the wall."
+    facts: [["Told by", "Massieu, Manchon and other witnesses in 1450 to 1456"]]
+    doubt: "A locksmith said that he had made an iron cage for her. Nobody who spoke in court had seen her in it."
+  - t: 1431-02-21T08:00
+    title: The first hearing
+    view: {center: [1.09425, 49.44618], height: 480, tilt: 55, heading: 20}
+    body:
+      - "The prisoner is led into the castle chapel. She is alone, without a lawyer. She has asked for priests from the French side among the judges, and to hear Mass. Both are refused."
+      - "She thinks that she is about nineteen. She learned to spin and sew at home, and her mother taught her to pray. At thirteen she began to hear a voice from God. She will answer about her life and her faith, but not about what she has told the king. Has she a wish to escape? Yes, she says, as any prisoner may."
+    facts: [["In the room", "about forty assessors"], ["Told by", "the minutes of the trial"]]
+    doubt: "The minutes are full, but the court put them into Latin afterwards. One of the notaries later said that he had been pressed to leave things out."
+  - t: 1431-02-24T09:00
+    title: Are you in God’s grace?
+    view: {center: [1.09440, 49.44606], height: 400, tilt: 56, heading: -25}
+    body:
+      - "It is the third day of questions. Which saints speak to her? Do they have hair? Why does she dress as a man? Then she is asked whether she knows that she is in God’s grace. It is a trap. The Church teaches that nobody can know this for certain, and if she says no, she condemns herself."
+      - "“If I am not, may God put me there”, she answers, “and if I am, may God so keep me.” A notary remembers that the men who had asked were astonished, and stopped for that day."
+    facts: [["Days of questions", "6 before the whole court in February and March, then more in her cell"], ["Told by", "the minutes, and Guillaume Boisguillaume in 1456"]]
+    doubt: "The questions about hair and saints were spread over several days."
+  - t: 1431-05-09T09:00
+    title: The great tower
+    view: {center: [1.09410, 49.44640], height: 420, tilt: 55, heading: 40}
+    body:
+      - "By spring the court has made seventy charges out of her answers, and then twelve. The worst are that she trusts her voices more than the Church, and that she wears men’s clothes."
+      - "Today she is taken to the great tower and shown the instruments of torture. The executioner’s men stand ready. If you tear me limb from limb, she says, I will tell you nothing more, and if I did, I would say afterwards that you had forced me. Three days later the court votes. Only three men are for torture, and it is left at that."
+    facts: [["The tower", "It is still there, the only part of the castle that stands"], ["Told by", "the minutes"]]
+  - t: 1431-05-24T09:00
+    title: The cemetery of Saint-Ouen
+    view: {center: [1.09930, 49.44210], height: 460, tilt: 52, heading: -20}
+    body:
+      - "Early on Thursday a cart brings her to the cemetery beside the great abbey church. She stands on a platform. The Cardinal of England and three bishops sit opposite, among many priests. A preacher calls her king a heretic, and she defends him. Let the Pope judge me, she says. The Pope is too far away, she is told."
+      - "The bishop starts to read the sentence that will hand her over to be burned. The executioner is waiting. Halfway through she gives in. She will do as the Church orders. She puts a cross under a paper, and seems to smile. The sentence is now prison for life, on bread and water. Take me to a prison of the Church, she asks. “Lead her back whence she was taken”, says Cauchon."
+    facts: [["Told by", "the minutes, and witnesses in 1450 to 1456"]]
+    doubt: "Four witnesses remembered a paper of six to eight lines, or as long as an Our Father. The one in the record is far longer. So nobody knows what she signed. The way through the town is Deshays’s best guess, and the hours are estimates."
+  - t: 1431-05-28T09:00
+    title: Men’s clothes again
+    view: {center: [1.09380, 49.44640], height: 520, tilt: 55, heading: 15}
+    body:
+      - "She has worn a woman’s dress since Thursday, among the same soldiers and in the same chains. On Sunday she is dressed as a man again. The judges come on Monday and ask why. It is more fitting among men, she says, and the promises made to her have not been kept: to hear Mass, and to be rid of her chains."
+      - "Has she heard her voices? Yes. They told her of the great pity of this treason, that she denied them to save her life. She did it for fear of the fire. A notary writes in the margin that this is a deadly answer."
+    facts: [["Told by", "the minutes, and witnesses in 1450 to 1456"]]
+    doubt: "She may not have had a choice. Massieu said that the guards had taken her dress away and left her only the men’s clothes. Two friars said that she had been attacked in her cell. The minutes say that she did it of her own will."
+  - t: 1431-05-30T07:00
+    title: The last morning
+    view: {center: [1.09365, 49.44650], height: 420, tilt: 58, heading: -10}
+    body:
+      - "On Wednesday morning two Dominican friars come to her cell and tell her how she is to die. She weeps and tears her hair. She would rather have her head cut off seven times than be burned."
+      - "“Bishop, I die through you”, she says when Cauchon comes in. If he had put her in a prison of the Church, this would not have happened. She confesses, and is allowed to take communion, although the court is about to cast her out of the Church. “Where shall I be this evening?” she asks a priest."
+    facts: [["Told by", "Jean Toutmouillé, one of the two friars, in 1450, and other witnesses"]]
+    doubt: "A paper added to the record a week later says that she gave up her voices this morning. The notaries did not sign it. Friar Martin Ladvenu, who heard her confession, said under oath that she held to them to the end."
+  - t: 1431-05-30T08:30
+    title: Through the streets
+    view: {center: [1.09130, 49.44560], height: 1100, tilt: 40, heading: -20}
+    body:
+      - "A cart takes her from the castle to the Old Market, in a woman’s dress. Friar Martin and the usher Massieu are with her. She prays aloud, and both of them weep. English soldiers walk all round, and nobody else dares to speak to her."
+      - "The crowd murmurs, writes the historian Albert Sarrazin. Rouen has lived under the English for twelve years, since a siege in which many of its poor starved."
+    facts: [["The escort", "80, 120 or 800 men, depending on the witness"], ["The way", "about 700 metres"]]
+    doubt: "No source gives the way. In about 1910 Georges Dubosc worked out three. This is the one that Deshays thought the most likely, by the back gate and the street of the coppersmiths."
+  - t: 1431-05-30T09:10
+    title: The Old Market
+    view: {center: [1.08815, 49.44315], height: 380, tilt: 54, heading: 10}
+    body:
+      - "Stands have been built for the judges and for her. A preacher speaks of the sick limb that must not harm the rest. Then Cauchon reads: she has fallen back into heresy, and the Church casts her off and gives her to the worldly power."
+      - "She prays for half an hour and forgives those who have done her harm. She asks everybody to pray for her. Many weep, even some of the judges. She asks for a cross. An English soldier ties one from two bits of a stick, and she puts it inside her dress. The soldiers grow tired of waiting. “Priest, will you have us dine here?” their captains call to Massieu."
+    facts: [["The court’s hour", "about nine, in the minutes"], ["Told by", "the minutes, Massieu, and Friar Ysambard de la Pierre"]]
+    doubt: "By law a town judge should now have passed sentence. Witnesses agree that none was. The bailiff only waved his hand, says one, and said: “Take her away.”"
+  - t: 1431-05-30T11:01
+    title: The fire
+    view: {center: [1.08815, 49.44322], height: 400, tilt: 50, heading: -20}
+    body:
+      - "The stake stands high on a base of plaster, so that everybody can see. She asks Friar Ysambard to hold up the cross from Saint-Sauveur where she can see it until she dies. When the fire is lit she tells the friars to get down."
+      - "She says that her voices came from God, and calls on Jesus again and again, until she dies. An English soldier who hated her, and had sworn to bring wood for the fire, breaks down and has to be led away. “We are all lost”, says a secretary of the English king. “We have burnt a saint.”"
+    facts: [["Her age", "about 19"], ["Told by", "Ladvenu, Ysambard, Massieu, and Pierre Cusquel for the secretary’s words"]]
+    doubt: "The hour is an estimate by the historian Albert Sarrazin. These witnesses spoke twenty years and more later, under the French king, and some had sat on the court. They had reason to praise her and to excuse themselves."
+  - t: 1431-05-30T17:00
+    title: What came after
+    view: {center: [1.0915, 49.4415], height: 1500, tilt: 45, heading: 0}
+    body:
+      - "The ashes are thrown from the bridge into the Seine, so that nobody can keep them. The English hope that this is the end of her. They crown Henry VI in Paris that December. But four years later the Duke of Burgundy makes his peace with Charles VII, and in 1449 the French take Rouen."
+      - "Charles now has the case looked into, since he owes his crown to a condemned heretic. Joan’s mother Isabelle and her brothers ask the Pope for justice. More than a hundred people are heard, among them old neighbours, soldiers, and clerks of the first trial. On 7 July 1456 a Church court in Rouen declares the first trial null, and a cross is set up in the Old Market."
+    facts: [["Witnesses at the second trial", "about 115"], ["Declared a saint", "1920"]]
+    doubt: "The second court served the French king, as the first had served the English one. It never said whether her voices came from God. That the ashes went into the Seine is told by several people. The hour is a guess."
+
+notes:
+  - "No other person of her time without rank is known so well. The minutes of the first trial and the witnesses of the second both survive. Two courts asked the questions, each with a king behind it."
+  - "Joan’s own words here come from the minutes. Her words outside the court were told by witnesses 19 to 25 years later."
+  - "Told in the sources are the days of the trial, eight o’clock for the first hearing, and about nine for the court’s coming to the Old Market. Other hours are estimates."
+  - "Which room of the castle was the chapel or the hall is not known. Only her tower and the great tower have known places. The people in the squares stand where a sketch by Deshays puts the platforms, or where there is room."
+  - "Dates are in the calendar of the time, which was nine days behind ours."
+sources:
+  - {title: "The Trial of Jeanne d’Arc, the minutes of 1431, translated by W. P. Barrett (1932), in the Internet Medieval Sourcebook", url: "https://sourcebooks.fordham.edu/basis/joanofarc-trial.asp"}
+  - {title: "T. Douglas Murray (ed.), Jeanne d’Arc, Maid of Orleans (1902), with the witnesses of 1450 to 1456 in English (Project Gutenberg)", url: "https://www.gutenberg.org/ebooks/57389"}
+  - {title: "Jules Quicherat, Procès de condamnation et de réhabilitation de Jeanne d’Arc, volume 5 (1849), with the chronicle of Saint-Riquier and her itinerary", url: "https://archive.org/details/ProcesDeCondamnationV5"}
+  - {title: "Jules Quicherat, Procès, volume 4 (1847), with the chroniclers Cagny and Chastellain", url: "https://archive.org/details/ProcesDeCondamnationV4"}
+  - {title: "Émile Deshays, with Georges Dubosc and Albert Sarrazin, Jeanne d’Arc à Rouen, for the places and ways in the town", url: "http://www.jeannedomremy.fr/TextesDivers/Deshays_JdA-rouen.pdf"}
+  - {title: "Joan of Arc (Wikipedia)", url: "https://en.wikipedia.org/wiki/Joan_of_Arc"}
+  - {title: "Siege of Compiègne (Wikipedia)", url: "https://en.wikipedia.org/wiki/Siege_of_Compi%C3%A8gne"}
+  - {title: "Rehabilitation trial of Joan of Arc (Wikipedia)", url: "https://en.wikipedia.org/wiki/Rehabilitation_trial_of_Joan_of_Arc"}
+  - {title: "Château de Rouen (Wikipedia, in French)", url: "https://fr.wikipedia.org/wiki/Ch%C3%A2teau_de_Rouen"}

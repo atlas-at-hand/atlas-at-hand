@@ -197,6 +197,11 @@ export const CITIES = [
     home: { lat: 44.4095, lon: 8.9275, height: 3_200, tilt: 62, heading: 15 },
   },
   {
+    // From over the fields in the south, across the old town and its churches to the dock, the pinewoods and the lagoon.
+    id: 'ravenna', lat: 44.417, lon: 12.21, reach: 13_000,
+    home: { lat: 44.4127, lon: 12.2017, height: 2_100, tilt: 60, heading: 5 },
+  },
+  {
     // From over the Great Harbour, across Ortygia to the Small Harbour and the city on the mainland, up to the plateau of Epipolae.
     id: 'syracuse', lat: 37.079, lon: 15.266, reach: 13_000,
     home: { lat: 37.0635, lon: 15.2915, height: 2_300, tilt: 60, heading: 345 },
@@ -354,6 +359,11 @@ export const CITIES = [
     home: { lat: 30.2470, lon: 120.1700, height: 3_800, tilt: 59, heading: 265 },
   },
   {
+    // From over Hongkou up the Huangpu, with the Bund and the old city to the right of the river and Lujiazui to the left.
+    id: 'shanghai', lat: 31.233, lon: 121.485, reach: 13_000,
+    home: { lat: 31.2370, lon: 121.4920, height: 3_400, tilt: 60, heading: 200 },
+  },
+  {
     // From over the Vistula and Praga, with the Royal Castle and the Old Town on the escarpment in front and the towers of the
     // centre behind.
     id: 'warsaw', lat: 52.24, lon: 21.014, reach: 13_000,
@@ -457,6 +467,11 @@ export const CITIES = [
     // From over the Minnewater, north along the Reie to the three towers and the belfry.
     id: 'bruges', lat: 51.26, lon: 3.23, reach: 13_000,
     home: { lat: 51.2085, lon: 3.2262, height: 2_100, tilt: 60, heading: 12 },
+  },
+  {
+    // From over the Volkhov south of the town, with the Detinets on the left bank and the market on the right.
+    id: 'novgorod', lat: 58.514, lon: 31.28, reach: 13_000,
+    home: { lat: 58.5180, lon: 31.2800, height: 1_700, tilt: 60, heading: 345 },
   },
   {
     // From the south-west over the old city, with the Ark on the left and the Kalan minaret in front.
@@ -616,9 +631,53 @@ export const CITIES = [
     home: { lat: 45.4680, lon: 9.1875, height: 3_000, tilt: 60, heading: 345 },
   },
   {
+    // From over the desert east of the pyramids of the North Cemetery, with the plain, the city and the Nile behind them.
+    id: 'meroe', lat: 16.938, lon: 33.73, reach: 13_000,
+    home: { lat: 16.9383, lon: 33.7489, height: 560, tilt: 64, heading: 285 },
+  },
+  {
     // From over the south of Caral, with the sunken plaza of the amphitheatre temple below, the Great Pyramid ahead and the green valley behind it.
     id: 'caral', lat: -10.893, lon: -77.52, reach: 13_000,
     home: { lat: -10.8915, lon: -77.5212, height: 620, tilt: 58, heading: 12 },
+  }, {
+    // Up the old river from the south, with the Golden Tower and the cathedral on the right and Triana on the left.
+    id: 'seville', lat: 37.386, lon: -5.992, reach: 13_000,
+    home: { lat: 37.3865, lon: -5.9955, height: 1_900, tilt: 60, heading: 350 },
+  },
+  {
+    // From over the bay by the Ferry Building, up Market Street to Twin Peaks, with the towers and Telegraph Hill on the right.
+    id: 'san_francisco', lat: 37.79, lon: -122.42, reach: 13_000,
+    home: { lat: 37.7945, lon: -122.3975, height: 3_600, tilt: 58, heading: 262 },
+  },
+  {
+    // From Wukro Maray in the west to the airport in the east, with Beta Giyorgis, the stelae, the quarries of Gobedra and the plain in the south.
+    id: 'aksum', lat: 14.13, lon: 38.72, reach: 13_000,
+    home: { lat: 14.1312, lon: 38.7190, height: 900, tilt: 62, heading: 15 },
+  },
+  {
+    // From over Kamalapura, with the royal centre in front, and the ridges, the temples of Hampi and the river behind.
+    id: 'vijayanagara', lat: 15.31, lon: 76.44, reach: 13_000,
+    home: { lat: 15.3235, lon: 76.4680, height: 3_600, tilt: 58, heading: 345 },
+  },
+  {
+    // From over the town, up the steep southern and western sides of the hill to the theatre and Trajan's temple.
+    id: 'pergamon', lat: 39.125, lon: 27.179, reach: 13_000,
+    home: { lat: 39.1295, lon: 27.1820, height: 1_900, tilt: 62, heading: 20 },
+  },
+  {
+    // From over Honam in the south, across the Pearl River to the old city, with Yuexiu Hill and the hills of Baiyun behind.
+    id: 'guangzhou', lat: 23.123, lon: 113.268, reach: 13_000,
+    home: { lat: 23.1230, lon: 113.2620, height: 3_600, tilt: 58, heading: 10 },
+  },
+  {
+    // From over the harbour, across the Barceloneta and the old town to the grid of the Eixample, with the Sagrada Família behind and Collserola at the back.
+    id: 'barcelona', lat: 41.385, lon: 2.17, reach: 13_000,
+    home: { lat: 41.3868, lon: 2.1745, height: 3_600, tilt: 60, heading: 330 },
+  },
+  {
+    // From the southwest over the river front, along the Royal Road past the two temples, to the bay of cliffs behind them.
+    id: 'amarna', lat: 27.684, lon: 30.88, reach: 13_000,
+    home: { lat: 27.6475, lon: 30.8985, height: 1_900, tilt: 60, heading: 45 },
   },
 ] as const satisfies readonly CityPlace[];
 

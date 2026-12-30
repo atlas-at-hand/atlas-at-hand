@@ -41,8 +41,9 @@ TOWER = 45
 LEAVE = {"wall", "gate", "city_gate"}
 
 
-def outlines(data_dir: Path, features: list[Feature], taken: set[str], source_id: str = SOURCE_ID) -> list[today.Outline]:
-    """Every building of today but the landmarks', on the city's plane, from Overture's file of `source_id`."""
+def outlines(data_dir: Path, features: list[Feature], taken: set[str], source_id: str = SOURCE_ID, far: tuple[tuple[float, float], ...] = FAR) -> list[today.Outline]:
+    """Every building of today but the landmarks', on the city's plane, from Overture's file of `source_id`. `far` leaves out
+    small ones far from the middle."""
     path = raw_path(data_dir, city.lock(source_id).get(overture.FILE).sha256)
     tags = {f.id: f.tags for f in features if "building" in f.tags}
     houses = [h for h in overture.read(path) if not h.underground]
@@ -61,7 +62,7 @@ def outlines(data_dir: Path, features: list[Feature], taken: set[str], source_id
         for part, piece in enumerate(place.polygons(shape)):
             middle = piece.centroid
             away = np.hypot(middle.x, middle.y)
-            if piece.area < max([SMALLEST, *(shed for far, shed in FAR if away > far)]) or max(abs(middle.x), abs(middle.y)) > place.HALF * 0.985:
+            if piece.area < max([SMALLEST, *(shed for reach, shed in far if away > reach)]) or max(abs(middle.x), abs(middle.y)) > place.HALF * 0.985:
                 continue
             for at, lot in enumerate(_lots(piece, named=bool(own.get("name")), name=f"{house.id}.{part}")):
                 out.append(today.Outline(f"{osm or house.id}.{part}.{at}", own, lot, lot.centroid))

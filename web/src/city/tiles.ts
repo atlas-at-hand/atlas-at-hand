@@ -6,7 +6,7 @@ import { type Colour, colour, MATERIAL, type Material, PATTERN_STEPS } from './m
 /** The version of tiles, and of tiles with stands of closed woods. */
 const [VERSION, STANDS_VERSION] = [1, 2];
 /** What a tree looks like, by the number a tile stores: buildings.TREES in the pipeline has the same names in the same order. */
-export const TREE_KINDS = ['round', 'pine', 'cypress', 'olive', 'palm', 'spruce', 'scots', 'birch'] as const;
+export const TREE_KINDS = ['round', 'pine', 'cypress', 'olive', 'palm', 'spruce', 'scots', 'birch', 'boulder'] as const;
 export const TREE = Object.fromEntries(TREE_KINDS.map((name, i) => [name, i])) as Record<(typeof TREE_KINDS)[number], number>;
 const [HIP, RING, MANSARD] = [1, 2, 3];
 
@@ -251,6 +251,12 @@ const STYLES: Style[] = [
     { tiled: 90, roofs: SLATES, flats: some('#b9aa98', '#a89c8e', '#c2b4a2', '#ad8f7c') }),
   style(MATERIAL.windows, 3.3, 3.4, some('#a39c8e', '#b0a693', '#968f82', '#b89a7c', '#a88468', '#bdb29c', '#9c8a76'),
     { tiled: 94, roofs: SLATES, flats: some('#a79d8f', '#9a9186') }),
+  // shikumen (the terraces of Shanghai's lanes: grey and red brick with rows of windows, a narrow house every four metres, under dark tiles)
+  style(MATERIAL.windows, 2.1, 3.2, some('#948f88', '#8a857f', '#9f9a91', '#a5735c', '#99634e', '#ae7f66', '#b5a48c', '#837e79', '#a88a74'),
+    { gable: true, tiled: 92, roofs: some('#55565a', '#5f5f61', '#4c4e52', '#68676a', '#7c5a4c', '#5a5755'), flats: some('#8c8a86', '#9a9791', '#7f7d7a') }),
+  // redwood (the wooden houses of San Francisco, painted in soft colours, under shingles, tar and gravel)
+  style(MATERIAL.windows, 2.7, 3.4, some('#e6dfcf', '#d8cdb5', '#c6cecc', '#b9c3b4', '#dbc6a6', '#cdb09a', '#b8b3a9', '#ebe7dd', '#a9b6be', '#c7a681', '#d9d2c4'),
+    { tiled: 90, roofs: some('#77716a', '#6d6964', '#857c72', '#7f756a', '#8c8479'), flats: some('#8d8983', '#9b968e', '#7f7b75', '#a8a298') }),
   // rowhouse (the brick rows of Philadelphia: red and brown brick under gables of shingles and slate, later under flat roofs of tar)
   style(MATERIAL.windows, 2.5, 3.1, some('#9c5644', '#a7604c', '#8f4d3d', '#b06c55', '#96584a', '#a4634f', '#874a3c', '#b27a62'),
     { tiled: 88, gable: true, roofs: some('#6f6a66', '#7a736c', '#625e5c', '#7b685c', '#6b6f73'), flats: some('#8d8a86', '#7f7c79', '#9a9792', '#a5a29d') }),

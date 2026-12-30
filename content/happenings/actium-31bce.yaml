@@ -1,0 +1,1190 @@
+id: actium-31bce
+name: "Battle of Actium"
+kind: sea-battle
+summary: >-
+  Mark Antony and Cleopatra are shut in with their fleet in a gulf in western Greece, and their men are hungry and ill. When they row out to meet Octavian's ships, Cleopatra sets sail through the middle of the battle, and Antony follows her.
+checked: true
+war: final-war-of-the-roman-republic
+step: 1
+start: "-31-08-28T17:00"
+end: "-31-09-09T12:00"
+view: { center: [20.74000, 39.01200], size_km: [26, 21] }
+sides:
+  - { id: antony, name: "Antony and Cleopatra", ink: teal, polities: [ptolemaic-kingdom, roman-empire] }
+  - { id: octavian, name: "Octavian", ink: red, polities: [roman-empire] }
+units:
+  - id: right-1
+    side: antony
+    name: "Antony's right wing"
+    short: "Right wing"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.75600, 38.96600], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.75600, 38.96600], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.75875, 38.95000], facing: 200 }
+      - { t: "-31-09-02T08:00", at: [20.72925, 38.94325], facing: 260, state: formed }
+      - { t: "-31-09-02T12:00", at: [20.72925, 38.94325], facing: 260, state: moving }
+      - { t: "-31-09-02T12:50", at: [20.71096, 38.94307], facing: 265, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.71096, 38.94307], facing: 265, state: captured }
+      - { t: "-31-09-03T06:00", at: [20.71096, 38.94307], facing: 265, state: captured }
+      - { t: "-31-09-03T09:00", at: [20.70521, 39.02607], facing: 0, state: captured }
+      - { t: "-31-09-09T09:00", at: [20.70521, 39.02607], facing: 0, state: captured }
+  - id: right-2
+    side: antony
+    name: "Antony's right wing"
+    short: "Right wing"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.75675, 38.96588], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.75675, 38.96588], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.75875, 38.95000], facing: 200 }
+      - { t: "-31-09-02T08:00", at: [20.72975, 38.94175], facing: 260, state: formed }
+      - { t: "-31-09-02T12:00", at: [20.72975, 38.94175], facing: 260, state: moving }
+      - { t: "-31-09-02T12:50", at: [20.71089, 38.94121], facing: 265, state: engaged }
+      - { t: "-31-09-02T15:10", at: [20.71089, 38.94121], facing: 265, state: disabled }
+      - { t: "-31-09-02T18:00", at: [20.71089, 38.94121], facing: 265, state: destroyed }
+  - id: right-3
+    side: antony
+    name: "Antony's right wing"
+    short: "Right wing"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.75750, 38.96575], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.75750, 38.96575], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.75875, 38.95000], facing: 200 }
+      - { t: "-31-09-02T08:00", at: [20.73025, 38.94025], facing: 260, state: formed }
+      - { t: "-31-09-02T12:00", at: [20.73025, 38.94025], facing: 260, state: moving }
+      - { t: "-31-09-02T12:50", at: [20.71082, 38.93936], facing: 265, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.71082, 38.93936], facing: 265, state: captured }
+      - { t: "-31-09-03T06:00", at: [20.71082, 38.93936], facing: 265, state: captured }
+      - { t: "-31-09-03T09:00", at: [20.70607, 39.03036], facing: 0, state: captured }
+      - { t: "-31-09-09T09:00", at: [20.70607, 39.03036], facing: 0, state: captured }
+  - id: right-4
+    side: antony
+    name: "Antony's right wing"
+    short: "Right wing"
+    type: galley
+    strength: 10
+    commander: publicola
+    named: true
+    track:
+      - { t: "-31-08-28T17:00", at: [20.75825, 38.96563], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.75825, 38.96563], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.75875, 38.95000], facing: 200 }
+      - { t: "-31-09-02T08:00", at: [20.73075, 38.93875], facing: 260, state: formed, note: "Under Antony and Publicola (Plutarch, Antony 65). Each mark stands for about 10 ships." }
+      - { t: "-31-09-02T12:00", at: [20.73075, 38.93875], facing: 260, state: moving, note: "Drawn out to the north, so that Agrippa cannot get round them (Plutarch, Antony 66)." }
+      - { t: "-31-09-02T12:50", at: [20.71075, 38.93750], facing: 265, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.71075, 38.93750], facing: 265, state: captured, note: "They give up at the tenth hour, about four in the afternoon (Plutarch, Antony 68)." }
+      - { t: "-31-09-03T06:00", at: [20.71075, 38.93750], facing: 265, state: captured }
+      - { t: "-31-09-03T09:00", at: [20.70650, 39.03250], facing: 0, state: captured }
+      - { t: "-31-09-09T09:00", at: [20.70650, 39.03250], facing: 0, state: captured }
+  - id: right-5
+    side: antony
+    name: "Antony's right wing"
+    short: "Right wing"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.75900, 38.96550], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.75900, 38.96550], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.75875, 38.95000], facing: 200 }
+      - { t: "-31-09-02T08:00", at: [20.73125, 38.93725], facing: 260, state: formed }
+      - { t: "-31-09-02T12:00", at: [20.73125, 38.93725], facing: 260, state: moving }
+      - { t: "-31-09-02T12:50", at: [20.71068, 38.93564], facing: 265, state: engaged }
+      - { t: "-31-09-02T14:24", at: [20.71068, 38.93564], facing: 265 }
+      - { t: "-31-09-02T14:30", at: [20.71068, 38.93564], facing: 80, state: moving }
+      - { t: "-31-09-02T15:45", at: [20.75900, 38.95120], facing: 80 }
+      - { t: "-31-09-02T16:30", at: [20.76514, 38.96300], facing: 80, state: captured }
+      - { t: "-31-09-03T09:00", at: [20.76514, 38.96300], facing: 80, state: captured }
+      - { t: "-31-09-09T09:00", at: [20.76514, 38.96300], facing: 80, state: gone }
+  - id: right-6
+    side: antony
+    name: "Antony's right wing"
+    short: "Right wing"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.75975, 38.96538], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.75975, 38.96538], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.75875, 38.95000], facing: 200 }
+      - { t: "-31-09-02T08:00", at: [20.73175, 38.93575], facing: 260, state: formed }
+      - { t: "-31-09-02T12:00", at: [20.73175, 38.93575], facing: 260, state: moving }
+      - { t: "-31-09-02T12:50", at: [20.71061, 38.93379], facing: 265, state: engaged }
+      - { t: "-31-09-02T15:10", at: [20.71061, 38.93379], facing: 265, state: disabled }
+      - { t: "-31-09-02T18:00", at: [20.71061, 38.93379], facing: 265, state: destroyed }
+  - id: right-7
+    side: antony
+    name: "Antony's right wing"
+    short: "Right wing"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.76050, 38.96525], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.76050, 38.96525], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.75875, 38.95000], facing: 200 }
+      - { t: "-31-09-02T08:00", at: [20.73225, 38.93425], facing: 260, state: formed }
+      - { t: "-31-09-02T12:00", at: [20.73225, 38.93425], facing: 260, state: moving }
+      - { t: "-31-09-02T12:50", at: [20.71054, 38.93193], facing: 265, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.71054, 38.93193], facing: 265, state: captured }
+      - { t: "-31-09-03T06:00", at: [20.71054, 38.93193], facing: 265, state: captured }
+      - { t: "-31-09-03T09:00", at: [20.70779, 39.03893], facing: 0, state: captured }
+      - { t: "-31-09-09T09:00", at: [20.70779, 39.03893], facing: 0, state: captured }
+  - id: centre-1
+    side: antony
+    name: "Antony's centre"
+    short: "Centre"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.76125, 38.96513], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.76125, 38.96513], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.75875, 38.95000], facing: 200 }
+      - { t: "-31-09-02T08:00", at: [20.73345, 38.93070], facing: 260, state: formed }
+      - { t: "-31-09-02T12:00", at: [20.73345, 38.93070], facing: 260, state: moving }
+      - { t: "-31-09-02T12:50", at: [20.71230, 38.91800], facing: 265, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.71230, 38.91800], facing: 265, state: captured }
+      - { t: "-31-09-03T06:00", at: [20.71230, 38.91800], facing: 265, state: captured }
+      - { t: "-31-09-03T09:00", at: [20.70530, 39.02650], facing: 0, state: captured }
+      - { t: "-31-09-09T09:00", at: [20.70530, 39.02650], facing: 0, state: captured }
+  - id: centre-2
+    side: antony
+    name: "Antony's centre"
+    short: "Centre"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.76200, 38.96500], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.76200, 38.96500], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.75875, 38.95000], facing: 200 }
+      - { t: "-31-09-02T08:00", at: [20.73435, 38.92910], facing: 260, state: formed }
+      - { t: "-31-09-02T12:00", at: [20.73435, 38.92910], facing: 260, state: moving }
+      - { t: "-31-09-02T12:50", at: [20.71290, 38.91600], facing: 265, state: engaged }
+      - { t: "-31-09-02T15:10", at: [20.71290, 38.91600], facing: 265, state: disabled }
+      - { t: "-31-09-02T18:00", at: [20.71290, 38.91600], facing: 265, state: destroyed }
+  - id: centre-3
+    side: antony
+    name: "Antony's centre"
+    short: "Centre"
+    type: galley
+    strength: 10
+    named: true
+    track:
+      - { t: "-31-08-28T17:00", at: [20.76275, 38.96487], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.76275, 38.96487], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.75875, 38.95000], facing: 200 }
+      - { t: "-31-09-02T08:00", at: [20.73525, 38.92750], facing: 260, state: formed, note: "Under Marcus Octavius and Marcus Insteius (Plutarch, Antony 65)." }
+      - { t: "-31-09-02T12:00", at: [20.73525, 38.92750], facing: 260, state: moving, note: "The centre falls into confusion as the wings pull apart (Plutarch, Antony 66)." }
+      - { t: "-31-09-02T12:50", at: [20.71350, 38.91400], facing: 265, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.71350, 38.91400], facing: 265, state: captured, note: "They give up at the tenth hour, about four in the afternoon (Plutarch, Antony 68)." }
+      - { t: "-31-09-03T06:00", at: [20.71350, 38.91400], facing: 265, state: captured }
+      - { t: "-31-09-03T09:00", at: [20.70650, 39.03250], facing: 0, state: captured }
+      - { t: "-31-09-09T09:00", at: [20.70650, 39.03250], facing: 0, state: captured }
+  - id: centre-4
+    side: antony
+    name: "Antony's centre"
+    short: "Centre"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.76350, 38.96475], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.76350, 38.96475], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.75875, 38.95000], facing: 200 }
+      - { t: "-31-09-02T08:00", at: [20.73615, 38.92590], facing: 260, state: formed }
+      - { t: "-31-09-02T12:00", at: [20.73615, 38.92590], facing: 260, state: moving }
+      - { t: "-31-09-02T12:50", at: [20.71410, 38.91200], facing: 265, state: engaged }
+      - { t: "-31-09-02T15:10", at: [20.71410, 38.91200], facing: 265, state: disabled }
+      - { t: "-31-09-02T18:00", at: [20.71410, 38.91200], facing: 265, state: destroyed }
+  - id: centre-5
+    side: antony
+    name: "Antony's centre"
+    short: "Centre"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.76425, 38.96462], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.76425, 38.96462], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.75875, 38.95000], facing: 200 }
+      - { t: "-31-09-02T08:00", at: [20.73705, 38.92430], facing: 260, state: formed }
+      - { t: "-31-09-02T12:00", at: [20.73705, 38.92430], facing: 260, state: moving }
+      - { t: "-31-09-02T12:50", at: [20.71470, 38.91000], facing: 265, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.71470, 38.91000], facing: 265, state: captured }
+      - { t: "-31-09-03T06:00", at: [20.71470, 38.91000], facing: 265, state: captured }
+      - { t: "-31-09-03T09:00", at: [20.70770, 39.03850], facing: 0, state: captured }
+      - { t: "-31-09-09T09:00", at: [20.70770, 39.03850], facing: 0, state: captured }
+  - id: left-1
+    side: antony
+    name: "Antony's left wing"
+    short: "Left wing"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.76500, 38.96450], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.76500, 38.96450], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.75875, 38.95000], facing: 200 }
+      - { t: "-31-09-02T08:00", at: [20.73900, 38.92070], facing: 260, state: formed }
+      - { t: "-31-09-02T12:00", at: [20.73900, 38.92070], facing: 260, state: moving }
+      - { t: "-31-09-02T12:50", at: [20.71835, 38.90190], facing: 265, state: engaged }
+      - { t: "-31-09-02T15:10", at: [20.71835, 38.90190], facing: 265, state: disabled }
+      - { t: "-31-09-02T18:00", at: [20.71835, 38.90190], facing: 265, state: destroyed }
+  - id: left-2
+    side: antony
+    name: "Antony's left wing"
+    short: "Left wing"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.76575, 38.96437], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.76575, 38.96437], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.75875, 38.95000], facing: 200 }
+      - { t: "-31-09-02T08:00", at: [20.74000, 38.91910], facing: 260, state: formed }
+      - { t: "-31-09-02T12:00", at: [20.74000, 38.91910], facing: 260, state: moving }
+      - { t: "-31-09-02T12:50", at: [20.71905, 38.89970], facing: 265, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.71905, 38.89970], facing: 265, state: captured }
+      - { t: "-31-09-03T06:00", at: [20.71905, 38.89970], facing: 265, state: captured }
+      - { t: "-31-09-03T09:00", at: [20.70590, 39.02950], facing: 0, state: captured }
+      - { t: "-31-09-09T09:00", at: [20.70590, 39.02950], facing: 0, state: captured }
+  - id: left-3
+    side: antony
+    name: "Antony's left wing"
+    short: "Left wing"
+    type: galley
+    strength: 10
+    commander: sosius
+    named: true
+    track:
+      - { t: "-31-08-28T17:00", at: [20.76650, 38.96425], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.76650, 38.96425], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.75875, 38.95000], facing: 200 }
+      - { t: "-31-09-02T08:00", at: [20.74100, 38.91750], facing: 260, state: formed, note: "Under Sosius (Velleius 2.85). Plutarch names Coelius." }
+      - { t: "-31-09-02T12:00", at: [20.74100, 38.91750], facing: 260, state: moving, note: "They are tired of waiting, trust in their high ships, and row out first (Plutarch, Antony 65)." }
+      - { t: "-31-09-02T12:50", at: [20.71975, 38.89750], facing: 265, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.71975, 38.89750], facing: 265, state: captured, note: "They give up at the tenth hour, about four in the afternoon (Plutarch, Antony 68)." }
+      - { t: "-31-09-03T06:00", at: [20.71975, 38.89750], facing: 265, state: captured }
+      - { t: "-31-09-03T09:00", at: [20.70650, 39.03250], facing: 0, state: captured }
+      - { t: "-31-09-09T09:00", at: [20.70650, 39.03250], facing: 0, state: captured }
+  - id: left-4
+    side: antony
+    name: "Antony's left wing"
+    short: "Left wing"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.76725, 38.96412], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.76725, 38.96412], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.75875, 38.95000], facing: 200 }
+      - { t: "-31-09-02T08:00", at: [20.74200, 38.91590], facing: 260, state: formed }
+      - { t: "-31-09-02T12:00", at: [20.74200, 38.91590], facing: 260, state: moving }
+      - { t: "-31-09-02T12:50", at: [20.72045, 38.89530], facing: 265, state: engaged }
+      - { t: "-31-09-02T15:10", at: [20.72045, 38.89530], facing: 265, state: disabled }
+      - { t: "-31-09-02T18:00", at: [20.72045, 38.89530], facing: 265, state: destroyed }
+  - id: left-5
+    side: antony
+    name: "Antony's left wing"
+    short: "Left wing"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.76800, 38.96400], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.76800, 38.96400], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.75875, 38.95000], facing: 200 }
+      - { t: "-31-09-02T08:00", at: [20.74300, 38.91430], facing: 260, state: formed }
+      - { t: "-31-09-02T12:00", at: [20.74300, 38.91430], facing: 260, state: moving }
+      - { t: "-31-09-02T12:50", at: [20.72115, 38.89310], facing: 265, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.72115, 38.89310], facing: 265, state: captured }
+      - { t: "-31-09-03T06:00", at: [20.72115, 38.89310], facing: 265, state: captured }
+      - { t: "-31-09-03T09:00", at: [20.70770, 39.03850], facing: 0, state: captured }
+      - { t: "-31-09-09T09:00", at: [20.70770, 39.03850], facing: 0, state: captured }
+  - id: cleopatra-1
+    side: antony
+    name: "Cleopatra's ships"
+    short: "Cleopatra's ships"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.77000, 38.96100], facing: 240, state: formed }
+      - { t: "-31-09-02T06:30", at: [20.77000, 38.96100], facing: 240, state: moving }
+      - { t: "-31-09-02T07:30", at: [20.75875, 38.95000], facing: 200 }
+      - { t: "-31-09-02T08:45", at: [20.73950, 38.93500], facing: 250, state: formed }
+      - { t: "-31-09-02T13:55", at: [20.73950, 38.93500], facing: 250, state: moving }
+      - { t: "-31-09-02T14:35", at: [20.71000, 38.92450], facing: 225 }
+      - { t: "-31-09-02T15:05", at: [20.69500, 38.91000], facing: 190 }
+      - { t: "-31-09-02T16:00", at: [20.68800, 38.87800], facing: 185 }
+      - { t: "-31-09-02T16:45", at: [20.68600, 38.84800], facing: 185, state: gone }
+  - id: cleopatra-2
+    side: antony
+    name: "Cleopatra's ships"
+    short: "Cleopatra's ships"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.77160, 38.96000], facing: 240, state: formed }
+      - { t: "-31-09-02T06:30", at: [20.77160, 38.96000], facing: 240, state: moving }
+      - { t: "-31-09-02T07:30", at: [20.75875, 38.95000], facing: 200 }
+      - { t: "-31-09-02T08:45", at: [20.74070, 38.93330], facing: 250, state: formed }
+      - { t: "-31-09-02T13:55", at: [20.74070, 38.93330], facing: 250, state: moving }
+      - { t: "-31-09-02T14:35", at: [20.71127, 38.92549], facing: 225 }
+      - { t: "-31-09-02T15:05", at: [20.69627, 38.91099], facing: 190 }
+      - { t: "-31-09-02T16:00", at: [20.68950, 38.87872], facing: 185 }
+      - { t: "-31-09-02T16:45", at: [20.68750, 38.84872], facing: 185, state: gone }
+  - id: cleopatra-3
+    side: antony
+    name: "Cleopatra's ships"
+    short: "Cleopatra's ships"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.77320, 38.95900], facing: 240, state: formed }
+      - { t: "-31-09-02T06:30", at: [20.77320, 38.95900], facing: 240, state: moving }
+      - { t: "-31-09-02T07:30", at: [20.75875, 38.95000], facing: 200 }
+      - { t: "-31-09-02T08:45", at: [20.74190, 38.93160], facing: 250, state: formed }
+      - { t: "-31-09-02T13:55", at: [20.74190, 38.93160], facing: 250, state: moving }
+      - { t: "-31-09-02T14:35", at: [20.71254, 38.92648], facing: 225 }
+      - { t: "-31-09-02T15:05", at: [20.69754, 38.91198], facing: 190 }
+      - { t: "-31-09-02T16:00", at: [20.69100, 38.87944], facing: 185 }
+      - { t: "-31-09-02T16:45", at: [20.68900, 38.84944], facing: 185, state: gone }
+  - id: cleopatra-4
+    side: antony
+    name: "Cleopatra's ships"
+    short: "Cleopatra's ships"
+    type: galley
+    strength: 10
+    commander: cleopatra
+    named: true
+    track:
+      - { t: "-31-08-28T17:00", at: [20.77480, 38.95800], facing: 240, state: formed, note: "The 60 Egyptian ships that Antony did not burn (Plutarch, Antony 64)." }
+      - { t: "-31-09-02T06:30", at: [20.77480, 38.95800], facing: 240, state: moving }
+      - { t: "-31-09-02T07:30", at: [20.75875, 38.95000], facing: 200 }
+      - { t: "-31-09-02T08:45", at: [20.74310, 38.92990], facing: 250, state: formed, note: "Behind the others, with the treasure on board (Plutarch, Antony 66; Dio 50.15)." }
+      - { t: "-31-09-02T13:55", at: [20.74310, 38.92990], facing: 250, state: moving, note: "Sails go up, and they run before the wind right through the fight (Plutarch, Antony 66)." }
+      - { t: "-31-09-02T14:35", at: [20.71381, 38.92747], facing: 225 }
+      - { t: "-31-09-02T15:05", at: [20.69881, 38.91297], facing: 190 }
+      - { t: "-31-09-02T16:00", at: [20.69250, 38.88016], facing: 185 }
+      - { t: "-31-09-02T16:45", at: [20.69050, 38.85016], facing: 185, state: gone }
+    later: "They sailed south round the Peloponnese to Cape Taenarum and on to Egypt (Plutarch, Antony 67-69)."
+  - id: cleopatra-5
+    side: antony
+    name: "Cleopatra's ships"
+    short: "Cleopatra's ships"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.77640, 38.95700], facing: 240, state: formed }
+      - { t: "-31-09-02T06:30", at: [20.77640, 38.95700], facing: 240, state: moving }
+      - { t: "-31-09-02T07:30", at: [20.75875, 38.95000], facing: 200 }
+      - { t: "-31-09-02T08:45", at: [20.74430, 38.92820], facing: 250, state: formed }
+      - { t: "-31-09-02T13:55", at: [20.74430, 38.92820], facing: 250, state: moving }
+      - { t: "-31-09-02T14:35", at: [20.71508, 38.92847], facing: 225 }
+      - { t: "-31-09-02T15:05", at: [20.70008, 38.91397], facing: 190 }
+      - { t: "-31-09-02T16:00", at: [20.69400, 38.88088], facing: 185 }
+      - { t: "-31-09-02T16:45", at: [20.69200, 38.85088], facing: 185, state: gone }
+  - id: cleopatra-6
+    side: antony
+    name: "Cleopatra's ships"
+    short: "Cleopatra's ships"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.77800, 38.95600], facing: 240, state: formed }
+      - { t: "-31-09-02T06:30", at: [20.77800, 38.95600], facing: 240, state: moving }
+      - { t: "-31-09-02T07:30", at: [20.75875, 38.95000], facing: 200 }
+      - { t: "-31-09-02T08:45", at: [20.74550, 38.92650], facing: 250, state: formed }
+      - { t: "-31-09-02T13:55", at: [20.74550, 38.92650], facing: 250, state: moving }
+      - { t: "-31-09-02T14:35", at: [20.71635, 38.92946], facing: 225 }
+      - { t: "-31-09-02T15:05", at: [20.70135, 38.91496], facing: 190 }
+      - { t: "-31-09-02T16:00", at: [20.69550, 38.88161], facing: 185 }
+      - { t: "-31-09-02T16:45", at: [20.69350, 38.85161], facing: 185, state: gone }
+  - id: five
+    side: antony
+    name: "The galley that Antony changes to"
+    short: "Antony's galley"
+    type: galley
+    strength: 1
+    track:
+      - { t: "-31-09-02T14:05", at: [20.71120, 38.94000], facing: 200, state: moving, note: "A ship of the type called a five. Only Alexas and Scellius go with him (Plutarch, Antony 66)." }
+      - { t: "-31-09-02T14:50", at: [20.70000, 38.91700], facing: 200 }
+      - { t: "-31-09-02T15:40", at: [20.69000, 38.88500], facing: 185 }
+      - { t: "-31-09-02T16:00", at: [20.68800, 38.87665], facing: 185 }
+      - { t: "-31-09-02T16:45", at: [20.68600, 38.84665], facing: 185, state: gone }
+  - id: agrippa-ships-1
+    side: octavian
+    name: "Agrippa's ships, left wing"
+    short: "Agrippa's ships"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.70700, 39.02700], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.70700, 39.02700], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.69200, 39.00000], facing: 170 }
+      - { t: "-31-09-02T08:30", at: [20.71107, 38.94725], facing: 80, state: formed }
+      - { t: "-31-09-02T12:10", at: [20.71107, 38.94725], facing: 80, state: moving }
+      - { t: "-31-09-02T12:50", at: [20.70847, 38.94657], facing: 82, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.70847, 38.94657], facing: 82, state: formed }
+      - { t: "-31-09-03T05:30", at: [20.70847, 38.94657], facing: 82, state: formed }
+      - { t: "-31-09-03T08:30", at: [20.70700, 39.02700], facing: 200, state: formed }
+      - { t: "-31-09-09T09:00", at: [20.70700, 39.02700], facing: 200, state: formed }
+  - id: agrippa-ships-2
+    side: octavian
+    name: "Agrippa's ships, left wing"
+    short: "Agrippa's ships"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.70685, 39.02770], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.70685, 39.02770], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.69200, 39.00000], facing: 170 }
+      - { t: "-31-09-02T08:30", at: [20.71122, 38.94575], facing: 80, state: formed }
+      - { t: "-31-09-02T12:10", at: [20.71122, 38.94575], facing: 80, state: moving }
+      - { t: "-31-09-02T12:50", at: [20.70839, 38.94472], facing: 82, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.70839, 38.94472], facing: 82, state: formed }
+      - { t: "-31-09-03T05:30", at: [20.70839, 38.94472], facing: 82, state: formed }
+      - { t: "-31-09-03T08:30", at: [20.70685, 39.02770], facing: 200, state: formed }
+      - { t: "-31-09-09T09:00", at: [20.70685, 39.02770], facing: 200, state: formed }
+  - id: agrippa-ships-3
+    side: octavian
+    name: "Agrippa's ships, left wing"
+    short: "Agrippa's ships"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.70670, 39.02841], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.70670, 39.02841], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.69200, 39.00000], facing: 170 }
+      - { t: "-31-09-02T08:30", at: [20.71137, 38.94425], facing: 80, state: formed }
+      - { t: "-31-09-02T12:10", at: [20.71137, 38.94425], facing: 80, state: moving }
+      - { t: "-31-09-02T12:50", at: [20.70833, 38.94288], facing: 82, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.70833, 38.94288], facing: 82, state: formed }
+      - { t: "-31-09-03T05:30", at: [20.70833, 38.94288], facing: 82, state: formed }
+      - { t: "-31-09-03T08:30", at: [20.70670, 39.02841], facing: 200, state: formed }
+      - { t: "-31-09-09T09:00", at: [20.70670, 39.02841], facing: 200, state: formed }
+  - id: agrippa-ships-4
+    side: octavian
+    name: "Agrippa's ships, left wing"
+    short: "Agrippa's ships"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.70656, 39.02911], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.70656, 39.02911], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.69200, 39.00000], facing: 170 }
+      - { t: "-31-09-02T08:30", at: [20.71152, 38.94275], facing: 80, state: formed }
+      - { t: "-31-09-02T12:10", at: [20.71152, 38.94275], facing: 80, state: moving }
+      - { t: "-31-09-02T12:50", at: [20.70826, 38.94102], facing: 82, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.70826, 38.94102], facing: 82, state: formed }
+      - { t: "-31-09-03T05:30", at: [20.70826, 38.94102], facing: 82, state: formed }
+      - { t: "-31-09-03T08:30", at: [20.70656, 39.02911], facing: 200, state: formed }
+      - { t: "-31-09-09T09:00", at: [20.70656, 39.02911], facing: 200, state: formed }
+  - id: agrippa-ships-5
+    side: octavian
+    name: "Agrippa's ships, left wing"
+    short: "Agrippa's ships"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.70641, 39.02981], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.70641, 39.02981], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.69200, 39.00000], facing: 170 }
+      - { t: "-31-09-02T08:30", at: [20.71167, 38.94125], facing: 80, state: formed }
+      - { t: "-31-09-02T12:10", at: [20.71167, 38.94125], facing: 80, state: moving }
+      - { t: "-31-09-02T12:50", at: [20.70819, 38.93917], facing: 82, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.70819, 38.93917], facing: 82, state: formed }
+      - { t: "-31-09-03T05:30", at: [20.70819, 38.93917], facing: 82, state: formed }
+      - { t: "-31-09-03T08:30", at: [20.70641, 39.02981], facing: 200, state: formed }
+      - { t: "-31-09-09T09:00", at: [20.70641, 39.02981], facing: 200, state: formed }
+  - id: agrippa-ships-6
+    side: octavian
+    name: "Agrippa's ships, left wing"
+    short: "Agrippa's ships"
+    type: galley
+    strength: 10
+    commander: agrippa
+    named: true
+    track:
+      - { t: "-31-08-28T17:00", at: [20.70626, 39.03052], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.70626, 39.03052], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.69200, 39.00000], facing: 170 }
+      - { t: "-31-09-02T08:30", at: [20.71182, 38.93975], facing: 80, state: formed, note: "Agrippa has charge of the whole fight at sea (Velleius 2.85). Each mark stands for about 10 ships." }
+      - { t: "-31-09-02T12:10", at: [20.71182, 38.93975], facing: 80, state: moving, note: "He stretches his line to the north, to come round the enemy (Plutarch, Antony 66)." }
+      - { t: "-31-09-02T12:50", at: [20.70811, 38.93733], facing: 82, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.70811, 38.93733], facing: 82, state: formed }
+      - { t: "-31-09-03T05:30", at: [20.70811, 38.93733], facing: 82, state: formed }
+      - { t: "-31-09-03T08:30", at: [20.70626, 39.03052], facing: 200, state: formed }
+      - { t: "-31-09-09T09:00", at: [20.70626, 39.03052], facing: 200, state: formed }
+  - id: agrippa-ships-7
+    side: octavian
+    name: "Agrippa's ships, left wing"
+    short: "Agrippa's ships"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.70611, 39.03122], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.70611, 39.03122], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.69200, 39.00000], facing: 170 }
+      - { t: "-31-09-02T08:30", at: [20.71197, 38.93825], facing: 80, state: formed }
+      - { t: "-31-09-02T12:10", at: [20.71197, 38.93825], facing: 80, state: moving }
+      - { t: "-31-09-02T12:50", at: [20.70804, 38.93548], facing: 82, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.70804, 38.93548], facing: 82, state: formed }
+      - { t: "-31-09-03T05:30", at: [20.70804, 38.93548], facing: 82, state: formed }
+      - { t: "-31-09-03T08:30", at: [20.70611, 39.03122], facing: 200, state: formed }
+      - { t: "-31-09-09T09:00", at: [20.70611, 39.03122], facing: 200, state: formed }
+  - id: agrippa-ships-8
+    side: octavian
+    name: "Agrippa's ships, left wing"
+    short: "Agrippa's ships"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.70596, 39.03193], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.70596, 39.03193], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.69200, 39.00000], facing: 170 }
+      - { t: "-31-09-02T08:30", at: [20.71213, 38.93675], facing: 80, state: formed }
+      - { t: "-31-09-02T12:10", at: [20.71213, 38.93675], facing: 80, state: moving }
+      - { t: "-31-09-02T12:50", at: [20.70797, 38.93362], facing: 82, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.70797, 38.93362], facing: 82, state: formed }
+      - { t: "-31-09-03T05:30", at: [20.70797, 38.93362], facing: 82, state: formed }
+      - { t: "-31-09-03T08:30", at: [20.70596, 39.03193], facing: 200, state: formed }
+      - { t: "-31-09-09T09:00", at: [20.70596, 39.03193], facing: 200, state: formed }
+  - id: agrippa-ships-9
+    side: octavian
+    name: "Agrippa's ships, left wing"
+    short: "Agrippa's ships"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.70581, 39.03263], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.70581, 39.03263], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.69200, 39.00000], facing: 170 }
+      - { t: "-31-09-02T08:30", at: [20.71227, 38.93525], facing: 80, state: formed }
+      - { t: "-31-09-02T12:10", at: [20.71227, 38.93525], facing: 80, state: moving }
+      - { t: "-31-09-02T12:50", at: [20.70791, 38.93178], facing: 82, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.70791, 38.93178], facing: 82, state: formed }
+      - { t: "-31-09-03T05:30", at: [20.70791, 38.93178], facing: 82, state: formed }
+      - { t: "-31-09-03T08:30", at: [20.70581, 39.03263], facing: 200, state: formed }
+      - { t: "-31-09-09T09:00", at: [20.70581, 39.03263], facing: 200, state: formed }
+  - id: agrippa-ships-10
+    side: octavian
+    name: "Agrippa's ships, left wing"
+    short: "Agrippa's ships"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.70567, 39.03333], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.70567, 39.03333], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.69200, 39.00000], facing: 170 }
+      - { t: "-31-09-02T08:30", at: [20.71242, 38.93375], facing: 80, state: formed }
+      - { t: "-31-09-02T12:10", at: [20.71242, 38.93375], facing: 80, state: moving }
+      - { t: "-31-09-02T12:50", at: [20.70783, 38.92993], facing: 82, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.70783, 38.92993], facing: 82, state: formed }
+      - { t: "-31-09-03T05:30", at: [20.70783, 38.92993], facing: 82, state: formed }
+      - { t: "-31-09-03T08:30", at: [20.70567, 39.03333], facing: 200, state: formed }
+      - { t: "-31-09-09T09:00", at: [20.70567, 39.03333], facing: 200, state: formed }
+  - id: arruntius-ships-1
+    side: octavian
+    name: "Arruntius's ships, centre"
+    short: "Arruntius's ships"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.70548, 39.03422], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.70548, 39.03422], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.69200, 39.00000], facing: 170 }
+      - { t: "-31-09-02T08:30", at: [20.71337, 38.92928], facing: 80, state: formed }
+      - { t: "-31-09-02T12:10", at: [20.71337, 38.92928], facing: 80, state: moving }
+      - { t: "-31-09-02T12:50", at: [20.70969, 38.91831], facing: 82, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.70969, 38.91831], facing: 82, state: formed }
+      - { t: "-31-09-03T05:30", at: [20.70969, 38.91831], facing: 82, state: formed }
+      - { t: "-31-09-03T08:30", at: [20.70548, 39.03422], facing: 200, state: formed }
+      - { t: "-31-09-09T09:00", at: [20.70548, 39.03422], facing: 200, state: formed }
+  - id: arruntius-ships-2
+    side: octavian
+    name: "Arruntius's ships, centre"
+    short: "Arruntius's ships"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.70533, 39.03492], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.70533, 39.03492], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.69200, 39.00000], facing: 170 }
+      - { t: "-31-09-02T08:30", at: [20.71413, 38.92784], facing: 80, state: formed }
+      - { t: "-31-09-02T12:10", at: [20.71413, 38.92784], facing: 80, state: moving }
+      - { t: "-31-09-02T12:50", at: [20.71006, 38.91694], facing: 82, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.71006, 38.91694], facing: 82, state: formed }
+      - { t: "-31-09-03T05:30", at: [20.71006, 38.91694], facing: 82, state: formed }
+      - { t: "-31-09-03T08:30", at: [20.70533, 39.03492], facing: 200, state: formed }
+      - { t: "-31-09-09T09:00", at: [20.70533, 39.03492], facing: 200, state: formed }
+  - id: arruntius-ships-3
+    side: octavian
+    name: "Arruntius's ships, centre"
+    short: "Arruntius's ships"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.70518, 39.03563], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.70518, 39.03563], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.69200, 39.00000], facing: 170 }
+      - { t: "-31-09-02T08:30", at: [20.71487, 38.92641], facing: 80, state: formed }
+      - { t: "-31-09-02T12:10", at: [20.71487, 38.92641], facing: 80, state: moving }
+      - { t: "-31-09-02T12:50", at: [20.71044, 38.91556], facing: 82, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.71044, 38.91556], facing: 82, state: formed }
+      - { t: "-31-09-03T05:30", at: [20.71044, 38.91556], facing: 82, state: formed }
+      - { t: "-31-09-03T08:30", at: [20.70518, 39.03563], facing: 200, state: formed }
+      - { t: "-31-09-09T09:00", at: [20.70518, 39.03563], facing: 200, state: formed }
+  - id: arruntius-ships-4
+    side: octavian
+    name: "Arruntius's ships, centre"
+    short: "Arruntius's ships"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.70504, 39.03633], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.70504, 39.03633], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.69200, 39.00000], facing: 170 }
+      - { t: "-31-09-02T08:30", at: [20.71563, 38.92497], facing: 80, state: formed }
+      - { t: "-31-09-02T12:10", at: [20.71563, 38.92497], facing: 80, state: moving }
+      - { t: "-31-09-02T12:50", at: [20.71081, 38.91419], facing: 82, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.71081, 38.91419], facing: 82, state: formed }
+      - { t: "-31-09-03T05:30", at: [20.71081, 38.91419], facing: 82, state: formed }
+      - { t: "-31-09-03T08:30", at: [20.70504, 39.03633], facing: 200, state: formed }
+      - { t: "-31-09-09T09:00", at: [20.70504, 39.03633], facing: 200, state: formed }
+  - id: arruntius-ships-5
+    side: octavian
+    name: "Arruntius's ships, centre"
+    short: "Arruntius's ships"
+    type: galley
+    strength: 10
+    commander: arruntius
+    named: true
+    track:
+      - { t: "-31-08-28T17:00", at: [20.70489, 39.03703], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.70489, 39.03703], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.69200, 39.00000], facing: 170 }
+      - { t: "-31-09-02T08:30", at: [20.71637, 38.92353], facing: 80, state: formed, note: "In the centre (Plutarch, Antony 66). Velleius puts Arruntius on the left (2.85)." }
+      - { t: "-31-09-02T12:10", at: [20.71637, 38.92353], facing: 80, state: moving, note: "Two or three of the small ships go for one big one at a time (Dio 50.32)." }
+      - { t: "-31-09-02T12:50", at: [20.71119, 38.91281], facing: 82, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.71119, 38.91281], facing: 82, state: formed }
+      - { t: "-31-09-03T05:30", at: [20.71119, 38.91281], facing: 82, state: formed }
+      - { t: "-31-09-03T08:30", at: [20.70489, 39.03703], facing: 200, state: formed }
+      - { t: "-31-09-09T09:00", at: [20.70489, 39.03703], facing: 200, state: formed }
+  - id: arruntius-ships-6
+    side: octavian
+    name: "Arruntius's ships, centre"
+    short: "Arruntius's ships"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.70474, 39.03774], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.70474, 39.03774], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.69200, 39.00000], facing: 170 }
+      - { t: "-31-09-02T08:30", at: [20.71713, 38.92209], facing: 80, state: formed }
+      - { t: "-31-09-02T12:10", at: [20.71713, 38.92209], facing: 80, state: moving }
+      - { t: "-31-09-02T12:50", at: [20.71156, 38.91144], facing: 82, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.71156, 38.91144], facing: 82, state: formed }
+      - { t: "-31-09-03T05:30", at: [20.71156, 38.91144], facing: 82, state: formed }
+      - { t: "-31-09-03T08:30", at: [20.70474, 39.03774], facing: 200, state: formed }
+      - { t: "-31-09-09T09:00", at: [20.70474, 39.03774], facing: 200, state: formed }
+  - id: arruntius-ships-7
+    side: octavian
+    name: "Arruntius's ships, centre"
+    short: "Arruntius's ships"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.70459, 39.03844], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.70459, 39.03844], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.69200, 39.00000], facing: 170 }
+      - { t: "-31-09-02T08:30", at: [20.71787, 38.92066], facing: 80, state: formed }
+      - { t: "-31-09-02T12:10", at: [20.71787, 38.92066], facing: 80, state: moving }
+      - { t: "-31-09-02T12:50", at: [20.71194, 38.91006], facing: 82, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.71194, 38.91006], facing: 82, state: formed }
+      - { t: "-31-09-03T05:30", at: [20.71194, 38.91006], facing: 82, state: formed }
+      - { t: "-31-09-03T08:30", at: [20.70459, 39.03844], facing: 200, state: formed }
+      - { t: "-31-09-09T09:00", at: [20.70459, 39.03844], facing: 200, state: formed }
+  - id: arruntius-ships-8
+    side: octavian
+    name: "Arruntius's ships, centre"
+    short: "Arruntius's ships"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.70444, 39.03915], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.70444, 39.03915], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.69200, 39.00000], facing: 170 }
+      - { t: "-31-09-02T08:30", at: [20.71863, 38.91922], facing: 80, state: formed }
+      - { t: "-31-09-02T12:10", at: [20.71863, 38.91922], facing: 80, state: moving }
+      - { t: "-31-09-02T12:50", at: [20.71231, 38.90869], facing: 82, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.71231, 38.90869], facing: 82, state: formed }
+      - { t: "-31-09-03T05:30", at: [20.71231, 38.90869], facing: 82, state: formed }
+      - { t: "-31-09-03T08:30", at: [20.70444, 39.03915], facing: 200, state: formed }
+      - { t: "-31-09-09T09:00", at: [20.70444, 39.03915], facing: 200, state: formed }
+  - id: octavian-ships-1
+    side: octavian
+    name: "Octavian's ships, right wing"
+    short: "Right wing"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.70428, 39.03992], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.70428, 39.03992], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.69200, 39.00000], facing: 170 }
+      - { t: "-31-09-02T08:30", at: [20.72109, 38.91566], facing: 80, state: formed }
+      - { t: "-31-09-02T12:00", at: [20.72109, 38.91566], facing: 80, state: moving }
+      - { t: "-31-09-02T12:45", at: [20.71572, 38.90019], facing: 80, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.71572, 38.90019], facing: 80, state: formed }
+      - { t: "-31-09-03T05:30", at: [20.71572, 38.90019], facing: 80, state: formed }
+      - { t: "-31-09-03T08:30", at: [20.70428, 39.03992], facing: 200, state: formed }
+      - { t: "-31-09-09T09:00", at: [20.70428, 39.03992], facing: 200, state: formed }
+  - id: octavian-ships-2
+    side: octavian
+    name: "Octavian's ships, right wing"
+    short: "Right wing"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.70413, 39.04062], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.70413, 39.04062], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.69200, 39.00000], facing: 170 }
+      - { t: "-31-09-02T08:30", at: [20.72228, 38.91397], facing: 80, state: formed }
+      - { t: "-31-09-02T12:00", at: [20.72228, 38.91397], facing: 80, state: moving }
+      - { t: "-31-09-02T12:45", at: [20.71616, 38.89856], facing: 80, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.71616, 38.89856], facing: 80, state: formed }
+      - { t: "-31-09-03T05:30", at: [20.71616, 38.89856], facing: 80, state: formed }
+      - { t: "-31-09-03T08:30", at: [20.70413, 39.04062], facing: 200, state: formed }
+      - { t: "-31-09-09T09:00", at: [20.70413, 39.04062], facing: 200, state: formed }
+  - id: octavian-ships-3
+    side: octavian
+    name: "Octavian's ships, right wing"
+    short: "Right wing"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.70398, 39.04133], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.70398, 39.04133], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.69200, 39.00000], facing: 170 }
+      - { t: "-31-09-02T08:30", at: [20.72347, 38.91228], facing: 80, state: formed }
+      - { t: "-31-09-02T12:00", at: [20.72347, 38.91228], facing: 80, state: moving }
+      - { t: "-31-09-02T12:45", at: [20.71659, 38.89694], facing: 80, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.71659, 38.89694], facing: 80, state: formed }
+      - { t: "-31-09-03T05:30", at: [20.71659, 38.89694], facing: 80, state: formed }
+      - { t: "-31-09-03T08:30", at: [20.70398, 39.04133], facing: 200, state: formed }
+      - { t: "-31-09-09T09:00", at: [20.70398, 39.04133], facing: 200, state: formed }
+  - id: octavian-ships-4
+    side: octavian
+    name: "Octavian's ships, right wing"
+    short: "Right wing"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.70384, 39.04203], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.70384, 39.04203], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.69200, 39.00000], facing: 170 }
+      - { t: "-31-09-02T08:30", at: [20.72466, 38.91059], facing: 80, state: formed }
+      - { t: "-31-09-02T12:00", at: [20.72466, 38.91059], facing: 80, state: moving }
+      - { t: "-31-09-02T12:45", at: [20.71703, 38.89531], facing: 80, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.71703, 38.89531], facing: 80, state: formed }
+      - { t: "-31-09-03T05:30", at: [20.71703, 38.89531], facing: 80, state: formed }
+      - { t: "-31-09-03T08:30", at: [20.70384, 39.04203], facing: 200, state: formed }
+      - { t: "-31-09-09T09:00", at: [20.70384, 39.04203], facing: 200, state: formed }
+  - id: octavian-ships-5
+    side: octavian
+    name: "Octavian's ships, right wing"
+    short: "Right wing"
+    type: galley
+    strength: 10
+    commander: lurius
+    named: true
+    track:
+      - { t: "-31-08-28T17:00", at: [20.70369, 39.04273], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.70369, 39.04273], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.69200, 39.00000], facing: 170 }
+      - { t: "-31-09-02T08:30", at: [20.72584, 38.90891], facing: 80, state: formed, note: "Under Octavian himself in Plutarch, and Marcus Lurius in Velleius." }
+      - { t: "-31-09-02T12:00", at: [20.72584, 38.90891], facing: 80, state: moving, note: "They row backwards, to draw the big ships farther out (Plutarch, Antony 65)." }
+      - { t: "-31-09-02T12:45", at: [20.71747, 38.89369], facing: 80, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.71747, 38.89369], facing: 80, state: formed }
+      - { t: "-31-09-03T05:30", at: [20.71747, 38.89369], facing: 80, state: formed, note: "The crews have spent the whole night on the water (Suetonius, Augustus 17)." }
+      - { t: "-31-09-03T08:30", at: [20.70369, 39.04273], facing: 200, state: formed }
+      - { t: "-31-09-09T09:00", at: [20.70369, 39.04273], facing: 200, state: formed }
+  - id: octavian-ships-6
+    side: octavian
+    name: "Octavian's ships, right wing"
+    short: "Right wing"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.70354, 39.04344], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.70354, 39.04344], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.69200, 39.00000], facing: 170 }
+      - { t: "-31-09-02T08:30", at: [20.72703, 38.90722], facing: 80, state: formed }
+      - { t: "-31-09-02T12:00", at: [20.72703, 38.90722], facing: 80, state: moving }
+      - { t: "-31-09-02T12:45", at: [20.71791, 38.89206], facing: 80, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.71791, 38.89206], facing: 80, state: formed }
+      - { t: "-31-09-03T05:30", at: [20.71791, 38.89206], facing: 80, state: formed }
+      - { t: "-31-09-03T08:30", at: [20.70354, 39.04344], facing: 200, state: formed }
+      - { t: "-31-09-09T09:00", at: [20.70354, 39.04344], facing: 200, state: formed }
+  - id: octavian-ships-7
+    side: octavian
+    name: "Octavian's ships, right wing"
+    short: "Right wing"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.70339, 39.04414], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.70339, 39.04414], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.69200, 39.00000], facing: 170 }
+      - { t: "-31-09-02T08:30", at: [20.72822, 38.90553], facing: 80, state: formed }
+      - { t: "-31-09-02T12:00", at: [20.72822, 38.90553], facing: 80, state: moving }
+      - { t: "-31-09-02T12:45", at: [20.71834, 38.89044], facing: 80, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.71834, 38.89044], facing: 80, state: formed }
+      - { t: "-31-09-03T05:30", at: [20.71834, 38.89044], facing: 80, state: formed }
+      - { t: "-31-09-03T08:30", at: [20.70339, 39.04414], facing: 200, state: formed }
+      - { t: "-31-09-09T09:00", at: [20.70339, 39.04414], facing: 200, state: formed }
+  - id: octavian-ships-8
+    side: octavian
+    name: "Octavian's ships, right wing"
+    short: "Right wing"
+    type: galley
+    strength: 10
+    named: false
+    track:
+      - { t: "-31-08-28T17:00", at: [20.70324, 39.04485], facing: 200, state: formed }
+      - { t: "-31-09-02T05:30", at: [20.70324, 39.04485], facing: 200, state: moving }
+      - { t: "-31-09-02T06:30", at: [20.69200, 39.00000], facing: 170 }
+      - { t: "-31-09-02T08:30", at: [20.72941, 38.90384], facing: 80, state: formed }
+      - { t: "-31-09-02T12:00", at: [20.72941, 38.90384], facing: 80, state: moving }
+      - { t: "-31-09-02T12:45", at: [20.71878, 38.88881], facing: 80, state: engaged }
+      - { t: "-31-09-02T16:00", at: [20.71878, 38.88881], facing: 80, state: formed }
+      - { t: "-31-09-03T05:30", at: [20.71878, 38.88881], facing: 80, state: formed }
+      - { t: "-31-09-03T08:30", at: [20.70324, 39.04485], facing: 200, state: formed }
+      - { t: "-31-09-09T09:00", at: [20.70324, 39.04485], facing: 200, state: formed }
+  - id: eurycles
+    side: octavian
+    name: "Eurycles the Spartan"
+    short: "Eurycles"
+    type: galley
+    strength: 1
+    track:
+      - { t: "-31-09-02T14:30", at: [20.70800, 38.92800], facing: 200, state: moving, note: "With some light ships he goes after those who flee (Plutarch, Antony 67)." }
+      - { t: "-31-09-02T15:55", at: [20.68900, 38.88100], facing: 185, state: engaged, note: "He shakes his spear at Antony, who had his father beheaded, and rams another ship (Plutarch, Antony 67). The place is a guess." }
+      - { t: "-31-09-02T16:20", at: [20.68800, 38.87200], facing: 10, state: moving }
+      - { t: "-31-09-02T18:30", at: [20.70000, 38.91000], facing: 10, state: formed }
+      - { t: "-31-09-03T08:30", at: [20.70200, 39.03000], facing: 10, state: formed }
+      - { t: "-31-09-04T08:00", at: [20.70200, 39.03000], facing: 10, state: gone }
+  - id: burnt
+    side: antony
+    name: "Ships that Antony burns"
+    short: "Burning ships"
+    type: fire
+    track:
+      - { t: "-31-08-29T10:00", at: [20.77300, 38.96600], facing: 0, frontage_m: 30, depth_m: 30, state: moving, note: "All Egyptian ships but sixty (Plutarch, Antony 64). There are not enough rowers left for them (Dio 50.15)." }
+      - { t: "-31-08-29T15:00", at: [20.77300, 38.96600], facing: 0, frontage_m: 500, depth_m: 140, state: engaged }
+      - { t: "-31-08-30T08:00", at: [20.77300, 38.96600], facing: 0, frontage_m: 500, depth_m: 140, state: destroyed }
+      - { t: "-31-09-02T03:00", at: [20.77300, 38.96600], facing: 0, frontage_m: 500, depth_m: 140, state: gone }
+  - id: antony-army
+    side: antony
+    name: "Antony's army"
+    short: "Antony's army"
+    type: infantry
+    strength: 80000
+    commander: canidius
+    track:
+      - { t: "-31-08-28T17:00", at: [20.76800, 38.91900], facing: 330, frontage_m: 900, depth_m: 500, state: formed, note: "In a hot, flat camp where many have fallen ill (Dio 50.12)." }
+      - { t: "-31-09-02T07:00", at: [20.76800, 38.91900], facing: 330, frontage_m: 900, depth_m: 500, state: moving }
+      - { t: "-31-09-02T09:00", at: [20.75350, 38.92150], facing: 285, frontage_m: 1500, depth_m: 160, state: formed, note: "Drawn up along the sea to watch (Plutarch, Antony 65)." }
+      - { t: "-31-09-02T19:00", at: [20.75350, 38.92150], facing: 285, frontage_m: 1500, depth_m: 160, state: formed }
+      - { t: "-31-09-02T20:30", at: [20.76800, 38.91900], facing: 330, frontage_m: 900, depth_m: 500, state: formed, note: "They will not believe that Antony has gone (Plutarch, Antony 68)." }
+      - { t: "-31-09-09T06:00", at: [20.76800, 38.91900], facing: 330, frontage_m: 900, depth_m: 500, state: captured, note: "After seven days, left by their general, they go over to Octavian (Plutarch, Antony 68)." }
+      - { t: "-31-09-09T12:00", at: [20.76800, 38.91900], facing: 330, frontage_m: 900, depth_m: 500, state: captured }
+    later: "Octavian took them into his own legions. He sent the older citizens back to Italy without any reward (Dio 51.3)."
+  - id: octavian-army
+    side: octavian
+    name: "Octavian's army"
+    short: "Octavian's army"
+    type: infantry
+    strength: 80000
+    commander: taurus
+    track:
+      - { t: "-31-08-28T17:00", at: [20.73450, 39.03550], facing: 170, frontage_m: 900, depth_m: 600, state: formed, note: "On a hill with fresh air and a view over both seas (Dio 50.12)." }
+      - { t: "-31-09-02T06:00", at: [20.73450, 39.03550], facing: 170, frontage_m: 900, depth_m: 600, state: moving }
+      - { t: "-31-09-02T08:30", at: [20.73000, 38.95600], facing: 225, frontage_m: 1700, depth_m: 160, state: formed, note: "Along the shore, under Taurus. They only watch (Plutarch, Antony 65)." }
+      - { t: "-31-09-02T19:00", at: [20.73000, 38.95600], facing: 225, frontage_m: 1700, depth_m: 160, state: formed }
+      - { t: "-31-09-02T22:00", at: [20.73000, 38.99000], facing: 170, frontage_m: 900, depth_m: 300, state: formed }
+      - { t: "-31-09-03T10:00", at: [20.73000, 38.99000], facing: 170, frontage_m: 900, depth_m: 300, state: formed }
+      - { t: "-31-09-09T12:00", at: [20.73000, 38.99000], facing: 170, frontage_m: 900, depth_m: 300, state: formed }
+  - id: rowers
+    side: antony
+    name: "Rowers and sick men"
+    short: "Rowers"
+    type: crowd
+    track:
+      - { t: "-31-08-28T17:00", at: [20.76900, 38.93500], facing: 0, frontage_m: 220, depth_m: 90, state: formed, note: "Travellers, mule drivers, field hands and boys, taken from all over Greece to row (Plutarch, Antony 62). Nearly a third of the rowers have died (Orosius 6.19)." }
+      - { t: "-31-09-02T04:00", at: [20.76900, 38.93500], facing: 0, frontage_m: 220, depth_m: 90, state: moving, note: "Those who can still row go on board." }
+      - { t: "-31-09-02T05:15", at: [20.76500, 38.95300], facing: 0, frontage_m: 220, depth_m: 90, state: gone }
+people:
+  - id: antony
+    name: "Mark Antony"
+    role: "He rules the Roman East, and has shared his power there with Cleopatra. The Senate in Rome has declared war on her."
+    side: antony
+    commander: mark-antony
+    track:
+      - { t: "-31-08-28T17:00", at: [20.76800, 38.91900] }
+      - { t: "-31-08-29T10:00", at: [20.76900, 38.95600] }
+      - { t: "-31-08-29T16:00", at: [20.76900, 38.95600] }
+      - { t: "-31-08-29T18:00", at: [20.76800, 38.91900] }
+      - { t: "-31-09-02T05:00", at: [20.76800, 38.91900] }
+      - { t: "-31-09-02T06:15", at: [20.76000, 38.95400] }
+      - { t: "-31-09-02T08:30", with: right-3 }
+      - { t: "-31-09-02T14:05", with: five }
+      - { t: "-31-09-02T16:45", with: five }
+    events:
+      - { t: "-31-08-29T11:00", kind: action, text: "A scarred old centurion asks him why he trusts in 'miserable logs of wood' and not in his soldiers. He answers with a gesture and walks on (Plutarch, Antony 64)." }
+      - { t: "-31-09-02T08:20", kind: command, text: "He has been round the fleet in a rowing boat. The ships are to stay where they are and fight as if on land (Plutarch, Antony 65)." }
+      - { t: "-31-09-02T14:05", kind: action, text: "He sees Cleopatra's ship sail away and goes after her (Plutarch, Antony 66)." }
+      - { t: "-31-09-02T15:40", kind: action, text: "He is taken on board her ship, walks to the bow and sits there alone with his head in his hands (Plutarch, Antony 67)." }
+      - { t: "-31-09-02T16:45", kind: leaves, text: "With Cleopatra's ships, southwards." }
+    later: "For three days he spoke to nobody (Plutarch, Antony 67). He killed himself in Alexandria the next summer, when Octavian took the city."
+  - id: cleopatra
+    name: "Cleopatra VII"
+    role: "Queen of Egypt. She has advised Antony to leave garrisons here and go back to Egypt with her (Dio 50.15)."
+    side: antony
+    commander: cleopatra-vii
+    track:
+      - { t: "-31-08-28T17:00", at: [20.76973, 38.92035] }
+      - { t: "-31-09-02T04:30", at: [20.76973, 38.92035] }
+      - { t: "-31-09-02T06:15", with: cleopatra-4 }
+      - { t: "-31-09-02T16:45", with: cleopatra-4 }
+    events:
+      - { t: "-31-09-02T13:55", kind: command, text: "She has the signal given to hoist the sails (Dio 50.33)." }
+      - { t: "-31-09-02T16:45", kind: leaves }
+    later: "She died in Alexandria in August 30 BCE, and Egypt became a Roman province."
+  - id: octavian
+    name: "Octavian"
+    role: "Caesar's heir, 31 years old, who rules the Roman West. The ancient writers call him Caesar."
+    side: octavian
+    commander: augustus
+    track:
+      - { t: "-31-08-28T17:00", at: [20.73450, 39.03550] }
+      - { t: "-31-09-02T04:30", at: [20.73450, 39.03550] }
+      - { t: "-31-09-02T05:40", at: [20.70800, 39.03300] }
+      - { t: "-31-09-02T09:00", with: octavian-ships-3 }
+      - { t: "-31-09-03T08:30", at: [20.71100, 39.03500] }
+      - { t: "-31-09-03T12:00", at: [20.73450, 39.03550] }
+      - { t: "-31-09-09T12:00", at: [20.73450, 39.03550] }
+    events:
+      - { t: "-31-09-02T04:45", kind: action, text: "On the way to the ships he meets a man with a donkey, whose names mean Prosper and Victor (Plutarch, Antony 65)." }
+      - { t: "-31-09-02T14:50", kind: action, text: "He calls out to the soldiers on the other ships that Antony has fled. For whom are they still fighting (Velleius 2.85)?" }
+      - { t: "-31-09-02T15:00", kind: command, text: "He sends to the camp for fire (Dio 50.34)." }
+    later: "Four years later the Senate gave him the name Augustus. He ruled the Roman world until his death in 14 CE."
+  - id: agrippa
+    name: "Marcus Agrippa"
+    role: "Octavian's admiral. He has taken Leucas, Patrae and Corinth from Antony this year (Velleius 2.84)."
+    side: octavian
+    commander: marcus-agrippa
+    track:
+      - { t: "-31-08-28T17:00", at: [20.73161, 39.03415] }
+      - { t: "-31-09-02T04:30", at: [20.73161, 39.03415] }
+      - { t: "-31-09-02T05:40", at: [20.70600, 39.03000] }
+      - { t: "-31-09-02T06:30", with: agrippa-ships-6 }
+      - { t: "-31-09-09T12:00", with: agrippa-ships-6 }
+    events:
+      - { t: "-31-09-01T17:00", kind: command, text: "He talks Octavian out of letting the enemy pass and chasing them. Under sail they would be too fast (Dio 50.31)." }
+  - id: publicola
+    name: "Lucius Gellius Publicola"
+    role: "He commands the right wing with Antony (Plutarch, Antony 65)."
+    side: antony
+    track:
+      - { t: "-31-08-28T17:00", with: right-4 }
+      - { t: "-31-09-03T09:00", with: right-4 }
+    events:
+      - { t: "-31-09-03T09:00", kind: leaves }
+  - id: sosius
+    name: "Gaius Sosius"
+    role: "He commands the left wing (Velleius 2.85). Dio says that he was killed in an earlier fight, and then that he was pardoned (50.14, 51.2)."
+    side: antony
+    track:
+      - { t: "-31-08-28T17:00", with: left-3 }
+      - { t: "-31-09-03T09:00", with: left-3 }
+    events:
+      - { t: "-31-09-03T09:00", kind: leaves }
+    later: "He hid, was found and was pardoned (Dio 51.2)."
+  - id: arruntius
+    name: "Lucius Arruntius"
+    role: "He commands the centre of Octavian's fleet (Plutarch, Antony 66)."
+    side: octavian
+    track:
+      - { t: "-31-08-28T17:00", with: arruntius-ships-5 }
+      - { t: "-31-09-09T12:00", with: arruntius-ships-5 }
+  - id: lurius
+    name: "Marcus Lurius"
+    role: "He commands Octavian's right wing (Velleius 2.85)."
+    side: octavian
+    track:
+      - { t: "-31-08-28T17:00", with: octavian-ships-5 }
+      - { t: "-31-09-09T12:00", with: octavian-ships-5 }
+  - id: canidius
+    name: "Publius Canidius Crassus"
+    role: "He commands Antony's army on land. He wanted to send Cleopatra away and fight on land (Plutarch, Antony 63)."
+    side: antony
+    mounted: true
+    track:
+      - { t: "-31-08-28T17:00", with: antony-army }
+      - { t: "-31-09-08T22:00", with: antony-army }
+      - { t: "-31-09-09T01:00", at: [20.80000, 38.90000] }
+    events:
+      - { t: "-31-09-08T22:00", kind: action, text: "He slips out of the camp by night and leaves his army (Plutarch, Antony 68)." }
+      - { t: "-31-09-09T01:00", kind: leaves }
+  - id: taurus
+    name: "Titus Statilius Taurus"
+    role: "He commands Octavian's army on land (Plutarch, Antony 65)."
+    side: octavian
+    mounted: true
+    track:
+      - { t: "-31-08-28T17:00", with: octavian-army }
+      - { t: "-31-09-09T12:00", with: octavian-army }
+places:
+  - { name: "Nicopolis", at: [20.73300, 39.01000], text: "The city that Octavian founded after the battle." }
+  - { name: "Preveza", at: [20.74800, 38.95800], text: "The town of today, on the north side of the strait. It did not exist then." }
+moments:
+  - t: "-31-08-28T17:00"
+    title: "Two camps at the mouth of a gulf"
+    body:
+      - "Two men share the Roman world, and the peace between them is over. Octavian holds the West. Mark Antony holds the East, together with Cleopatra, queen of Egypt. Rome has declared war on her."
+      - "Antony's fleet lies in the Ambracian Gulf, behind a strait less than a kilometre wide. Octavian has camped on a hill in the north and watches the mouth. His admiral Agrippa has taken the harbours in Antony's back, so that hardly any grain comes through (Dio 50.12-14)."
+    facts: [["Antony, Plutarch", "500 warships, 100,000 on foot"], ["Octavian, Plutarch", "250 warships, 80,000 on foot"]]
+    doubt: "Only the day of the battle is recorded, 2 September (Dio 51.1). The days before it are counted back from Plutarch, who has four days of storm. The coast has changed and is mostly drawn as it is today."
+    view: { center: [20.74000, 39.01200], size_km: [26, 21] }
+  - t: "-31-08-28T19:00"
+    title: "The rowers"
+    body:
+      - "A big warship needs hundreds of rowers. Antony's captains have taken them off the roads and fields of Greece: 'wayfarers, mule-drivers, harvesters' and boys (Plutarch, Antony 62)."
+      - "They have been here since the winter, in a low hot camp with little food. Many have fallen ill or run away (Dio 50.11-12). Orosius, a late writer, says that nearly a third of the rowers died of hunger. Antony is said to have answered that oars were all he needed (6.19)."
+    doubt: "Kromayer thought that the sickness was malaria. No ancient writer describes it."
+    view: { center: [20.76500, 38.94400], size_km: [6.5, 5] }
+  - t: "-31-08-29T11:00"
+    title: "Antony burns his own ships"
+    body:
+      - "Antony no longer has crews for all his ships. He burns the rest, among them all but sixty of the Egyptian ones, and puts 20,000 soldiers and 2,000 archers on board those he keeps (Plutarch, Antony 64)."
+      - "His captains want to leave the sails on shore. He makes them take the sails along (Plutarch, Antony 64). At night treasure is carried on board in secret (Dio 50.15)."
+    doubt: "So was this meant to be a battle or an escape? Dio says that Cleopatra had persuaded Antony to go back to Egypt. In Plutarch the plan was a battle, and her flight a betrayal. Johannes Kromayer argued for a planned escape. Others do not agree."
+    view: { center: [20.76800, 38.95600], size_km: [5.5, 4] }
+  - t: "-31-09-01T17:00"
+    title: "Four days of storm"
+    body:
+      - "For four days wind and high waves keep the ships in harbour (Plutarch, Antony 65). Men from Antony's side have brought Octavian news of what is coming."
+      - "Octavian would like to let the enemy pass and then catch them from behind. Agrippa warns him that ships under sail will outrun his. They decide to fight (Dio 50.31)."
+    view: { center: [20.74000, 39.01200], size_km: [26, 21] }
+  - t: "-31-09-02T08:45"
+    title: "Out into the open"
+    body:
+      - "On the fifth day the sea is calm. Antony's ships row out through the strait and stop just outside, close together. He wants them to fight there as if they lay at anchor (Plutarch, Antony 65). Cleopatra's sixty wait behind them."
+      - "Octavian's ships stop about a mile away, with their oars at rest. On both shores the armies stand and watch."
+    facts: [["Antony", "about 170 ships, and Cleopatra's 60"], ["Octavian", "between 250 and 400 ships"]]
+    doubt: "The writers give very different numbers. For Antony the map follows Orosius's 170 (6.19), and draws about 260 for Octavian, as he does. The place of the lines follows a map by Kromayer and Veith from 1924, and is an estimate."
+    view: { center: [20.72800, 38.93700], size_km: [10, 7.6] }
+  - t: "-31-09-02T12:05"
+    title: "The wait ends"
+    body:
+      - "At noon a wind comes up from the sea. The men on Antony's left wing are tired of waiting and row out. Octavian is delighted and has his ships go backwards, to draw them away from the strait (Plutarch, Antony 65)."
+      - "In the north Agrippa stretches his line to get round the enemy. Antony's right wing has to follow, and so his fleet is pulled apart (Plutarch, Antony 66)."
+    doubt: "In Dio it is Octavian who moves first, with both wings in a half circle (50.31)."
+  - t: "-31-09-02T13:00"
+    title: "Like the storming of a town"
+    body:
+      - "Antony's ships are tall, built of thick timber, with towers for archers and machines. Ramming them breaks the rammer's own beak. So three or four of Octavian's smaller ships crowd round each one, and the men fight with spears, poles and burning missiles (Plutarch, Antony 66)."
+      - "Dio saw it like horsemen against heavy foot. The small ships dash in, smash oars and draw back before they can be hooked (50.32). For a long time neither side wins."
+    doubt: "Plutarch says that nobody rammed at all, and Dio that the small ships did so again and again."
+    view: { center: [20.71600, 38.92500], size_km: [9.2, 7.2] }
+  - t: "-31-09-02T13:58"
+    title: "Sails"
+    body:
+      - "Suddenly Cleopatra's sixty ships hoist their sails. They run before the wind straight through the middle of the fight and turn south, towards the Peloponnese. The enemy looks on in amazement (Plutarch, Antony 66)."
+      - "Antony leaves his great ship for a smaller, faster one and goes after her with two companions. Most of his men do not see it (Plutarch, Antony 66, 68)."
+    doubt: "Plutarch and Dio say that she lost her nerve and that he was a slave to his love. They repeat what the winner told about a foreign queen. That she carried the treasure and had sails ready speaks for a plan. No source gives the hour."
+    view: { center: [20.71300, 38.92700], size_km: [12.5, 10.5] }
+  - t: "-31-09-02T15:20"
+    title: "Fire"
+    body:
+      - "Those left behind go on fighting. Some throw their towers overboard to get away faster. Octavian calls to them that Antony has fled, and asks for whom they are fighting (Velleius 2.85)."
+      - "In Dio's account he then sends for fire. Torches, burning arrows and pots of charcoal and pitch fly at the big ships. The crews use up their drinking water and then throw sea water from buckets that are too few. The rowers below die in the smoke first (Dio 50.34-35)."
+    doubt: "Only Dio tells of this fire at length, and he wrote more than 200 years later. Plutarch has the high sea do the worst damage (Antony 68)."
+    view: { center: [20.71600, 38.92500], size_km: [9.2, 7.2] }
+  - t: "-31-09-02T16:05"
+    title: "The tenth hour"
+    body:
+      - "About four in the afternoon most of the fleet gives up (Plutarch, Antony 68). Far out Eurycles, a Spartan whose father Antony had beheaded, has caught up with the fleeing ships. He rams one of them, but not Antony's (67)."
+      - "The fighting goes on so late that Octavian spends the night on board (Suetonius, Augustus 17)."
+    facts: [["Dead, Plutarch", "not more than 5,000"], ["Dead, Orosius", "12,000"], ["Ships taken, from Octavian's memoirs", "300"]]
+    doubt: "Three hundred is more than Antony had in the battle, if he had about 230. It may count ships taken all through the war."
+    view: { center: [20.70900, 38.91400], size_km: [11.5, 9] }
+  - t: "-31-09-03T09:00"
+    title: "An army without a general"
+    body:
+      - "Antony's soldiers on land have not been beaten, and there are nineteen legions of them. They do not believe that he has left them. For seven days they send Octavian's messengers away (Plutarch, Antony 68)."
+    view: { center: [20.74000, 39.01200], size_km: [26, 21] }
+  - t: "-31-09-09T06:30"
+    title: "They change sides"
+    body:
+      - "In the night their general Canidius has slipped away. Hungry and without a commander, they go over to Octavian (Plutarch, Antony 68). In Dio they are caught on the march to Macedonia and give up without a fight (51.1)."
+      - "He punishes cities and kings who helped Antony, and takes their money (Dio 51.2). He also shares out what grain is left among the Greek towns, which have been stripped of money, slaves and animals."
+  - t: "-31-09-09T09:00"
+    title: "What a town remembered"
+    body:
+      - "Plutarch grew up in Chaeronea, nearly 200 kilometres from here. His great-grandfather Nicarchus used to tell how all the citizens had to carry wheat on their shoulders down to the sea for Antony's army, with whips behind them. They had carried one load and stood ready with the second when the news of Actium came. Antony's men ran, and the people shared the grain (Antony 68)."
+      - "Where his tent had stood, Octavian built a monument with the bronze beaks of the captured ships. Below it he founded a city, Nicopolis, the city of victory. People from the towns around had to leave their homes to fill it (Dio 51.1)."
+      - "Within a year Antony and Cleopatra were dead. Octavian ruled alone, and he soon had a new name, Augustus."
+notes:
+  - "Nobody who was there has left an account. Plutarch and Dio wrote about 130 and 250 years later, and most of what they knew went back to the winner's side. Velleius, who praises Octavian without limit, wrote some 60 years after the battle."
+  - "The place of the fleets, camps and walls follows a map that Johannes Kromayer and Georg Veith published in 1924. They worked it out from the texts and the ground. It is one reconstruction among several."
+  - "The coast has changed. The map draws today's, without the harbours, airport and town of now. It opens one bay at the cape, where Kromayer and Veith looked for the harbour of Actium."
+  - "Each mark of a ship stands for many: about 10. Which of them burned or was taken is not known and is drawn by chance."
+  - "Plutarch gives noon for the first move and the tenth hour for the end. The other hours are estimates."
+sources:
+  - { title: "Plutarch, Life of Antony 61-69, trans. B. Perrin (Loeb, 1920), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Antony*.html" }
+  - { title: "Cassius Dio, Roman History 50.11-35, trans. E. Cary (Loeb, 1917), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/50*.html" }
+  - { title: "Cassius Dio, Roman History 51.1-4, trans. E. Cary (Loeb, 1917), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/51*.html" }
+  - { title: "Velleius Paterculus, Roman History 2.84-87, trans. F. W. Shipley (Loeb, 1924), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Velleius_Paterculus/2C*.html" }
+  - { title: "Suetonius, Life of Augustus 17-18, 96, trans. J. C. Rolfe (Loeb, 1913), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Suetonius/12Caesars/Augustus*.html" }
+  - { title: "Orosius, Histories against the Pagans 6.19, trans. I. W. Raymond (1936)", url: "https://attalus.org/translate/orosius6B.html" }
+  - { title: "J. Kromayer and G. Veith, Schlachten-Atlas zur antiken Kriegsgeschichte, Römische Abteilung 4 (1924), sheet 24", url: "https://digi.ub.uni-heidelberg.de/diglit/kromayer1924lfg3" }
+  - { title: "Battle of Actium (Wikipedia), for modern views and the monument", url: "https://en.wikipedia.org/wiki/Battle_of_Actium" }
