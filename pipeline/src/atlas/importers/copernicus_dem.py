@@ -130,6 +130,22 @@ TILES = ("N40_00_E028", "N40_00_E029", "N41_00_E028", "N41_00_E029",  # Istanbul
          "N39_00_E027",  # Pergamon
          "S11_00_W078",  # Caral
          "N16_00_E033", "N17_00_E033",  # Meroe
+         "N40_00_E022", "N40_00_E023",  # Thessaloniki
+         "N39_00_W076", "N39_00_W075", "N40_00_W076",  # Philadelphia
+         "N37_00_E021",  # Olympia
+         "N27_00_E030", "N27_00_E031",  # Amarna
+         "N49_00_E006",  # Trier
+         "N53_00_W002", "N53_00_W001", "N54_00_W002", "N54_00_W001",  # York
+         "N20_00_W098",  # El Tajin
+         "N18_00_W090",  # Calakmul
+         "N56_00_E023", "N56_00_E024", "N57_00_E023", "N57_00_E024",  # Riga
+         "N42_00_E017", "N42_00_E018",  # Dubrovnik
+         "N45_00_E004", "N45_00_E005",  # Lyon
+         "N22_00_E114",  # Hong Kong
+         "N36_00_E022",  # Sparta
+         "N51_00_W002",  # Oxford
+         "N43_00_E005",  # Marseille
+         "N26_00_E031", "N26_00_E032",  # Abydos
          # Battlefields (derivations/battlegrounds.py)
          "N49_00_E016",  # Austerlitz
          "N55_00_E035",  # Borodino
@@ -141,7 +157,8 @@ TILES = ("N40_00_E028", "N40_00_E029", "N41_00_E028", "N41_00_E029",  # Istanbul
          "N34_00_E126",  # Myeongnyang
          "N46_00_E000",  # Tours
          "N38_00_E042", "N39_00_E042",  # Manzikert
-         "N38_00_W004")  # Las Navas de Tolosa
+         "N38_00_W004",  # Las Navas de Tolosa
+         "N49_00_E001")  # Rouen
 _NAMES = [f"Copernicus_DSM_COG_10_{t}_00_DEM" for t in TILES]
 DOWNLOADS = [Download(f"{n}.tif", f"https://copernicus-dem-30m.s3.amazonaws.com/{n}/{n}.tif", None) for n in _NAMES]
 CRS = "EPSG:4326"

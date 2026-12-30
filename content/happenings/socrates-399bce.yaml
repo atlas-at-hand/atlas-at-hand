@@ -1,0 +1,407 @@
+id: socrates-399bce
+name: The trial and death of Socrates
+kind: event
+checked: true
+city: athens
+streets: true
+passages:   # over the open Agora, where the city has no streets, from the Panathenaic Way to the court and the prison, and to the Royal Stoa
+  - [[23.72340, 37.97523], [23.72262, 37.97447], [23.72242, 37.97443], [23.72236, 37.97442], [23.72205, 37.97412], [23.721686, 37.974025], [23.721471, 37.973946], [23.721277, 37.973842], [23.72119, 37.97384], [23.72116, 37.97386]]
+  - [[23.72300, 37.97555], [23.72290, 37.97585], [23.72256, 37.97610], [23.72235, 37.97612]]
+summary: >-
+  In 399 BCE a court of citizens in Athens finds the philosopher Socrates guilty of denying the city’s gods and corrupting its youth. He is
+  about seventy. He turns down a chance to escape, and a month later he drinks poison in prison among his friends. Those friends wrote nearly
+  all that we know of it.
+start: -399-04-20T09:30
+end: -399-06-19T20:30
+view: {center: [23.7222, 37.9748], height: 620, tilt: 50, heading: -10}
+sides:
+  - {id: socrates, name: Socrates, ink: blue}
+  - {id: friends, name: His friends and family, ink: teal}
+  - {id: accusers, name: The accusers, ink: red}
+  - {id: city, name: The court and its officers, ink: brown}
+  - {id: others, name: Others, ink: slate}
+
+places:
+  - {name: The court, at: [23.72246, 37.97425], text: "A guess. No source says which court it was. This walled square at the south-west corner of the Agora has long been taken for one, but that is disputed."}
+  - {name: The prison, at: [23.721168, 37.973842], text: "Also a guess, but one with finds behind it: a building with a row of cells and a bath, and thirteen little medicine pots of a later time. Others think that it held workshops or shops."}
+
+units:
+  - id: jurors
+    side: city
+    name: The judges
+    type: crowd
+    strength: 500
+    track:
+      - {t: -399-05-20T06:00, at: [23.72246, 37.97421], facing: 0, frontage_m: 26, depth_m: 17, note: "They are citizens over thirty, chosen by lot. Each gets three obols for the day."}
+      - {t: -399-05-20T13:20, at: [23.72246, 37.97421], facing: 0, frontage_m: 26, depth_m: 17, note: "They vote for the first time, one after the other."}
+      - {t: -399-05-20T14:40, at: [23.72246, 37.97421], facing: 0, frontage_m: 26, depth_m: 17, note: "They vote again, between death and a fine."}
+      - {t: -399-05-20T15:50, at: [23.72246, 37.97421], facing: 0, frontage_m: 26, depth_m: 17, state: gone}
+  - id: onlookers
+    side: others
+    name: Onlookers
+    type: crowd
+    track:
+      - {t: -399-05-20T06:20, at: [23.72212, 37.97422], facing: 90, frontage_m: 34, depth_m: 12, note: "They stand outside the barrier and listen."}
+      - {t: -399-05-20T15:50, at: [23.72212, 37.97422], facing: 90, frontage_m: 34, depth_m: 12, state: gone}
+  - id: friends
+    side: friends
+    name: His friends
+    type: crowd
+    strength: 15
+    track:
+      - {t: -399-05-20T06:20, at: [23.72226, 37.97446], facing: 180, frontage_m: 9, depth_m: 5, note: "Many of those who love to listen to him have come."}
+      - {t: -399-05-20T15:50, at: [23.72226, 37.97446], facing: 180, frontage_m: 9, depth_m: 5, state: gone}
+      - {t: -399-06-05T06:30, at: [23.72236, 37.97442], frontage_m: 9, depth_m: 6, note: "They meet at the court and talk until the prison opens."}
+      - {t: -399-06-05T07:30, at: [23.72236, 37.97442], frontage_m: 9, depth_m: 6, state: moving}
+      - {t: -399-06-05T07:34, at: [23.721168, 37.973842], frontage_m: 6, depth_m: 5, indoors: true, note: "They stay with him for most of the day."}
+      - {t: -399-06-05T18:00, at: [23.721168, 37.973842], frontage_m: 6, depth_m: 5, indoors: true, state: gone}
+      - {t: -399-06-19T05:00, at: [23.72236, 37.97442], frontage_m: 9, depth_m: 6, note: "They heard last night that the ship is back, and meet earlier than on other days."}
+      - {t: -399-06-19T05:30, at: [23.72236, 37.97442], frontage_m: 9, depth_m: 6, state: moving}
+      - {t: -399-06-19T05:34, at: [23.721277, 37.973842], facing: 60, frontage_m: 4, depth_m: 8, note: "The jailer comes out and tells them to wait."}
+      - {t: -399-06-19T06:10, at: [23.721277, 37.973842], facing: 60, frontage_m: 4, depth_m: 8, state: moving}
+      - {t: -399-06-19T06:11, at: [23.721168, 37.973842], frontage_m: 6, depth_m: 5, indoors: true, note: "They are let in."}
+      - {t: -399-06-19T20:00, at: [23.721168, 37.973842], frontage_m: 6, depth_m: 5, indoors: true, state: gone}
+  - id: eleven
+    side: city
+    name: The Eleven
+    type: crowd
+    strength: 11
+    track:
+      - {t: -399-05-20T15:40, at: [23.72262, 37.97447], frontage_m: 6, depth_m: 3, note: "Eleven officials, drawn by lot for a year, run the prison and see to executions."}
+      - {t: -399-05-20T15:50, at: [23.72262, 37.97447], frontage_m: 6, depth_m: 3, state: moving}
+      - {t: -399-05-20T15:54, at: [23.72119, 37.97384], frontage_m: 6, depth_m: 3, indoors: true}
+      - {t: -399-05-20T16:30, at: [23.72119, 37.97384], frontage_m: 6, depth_m: 3, indoors: true, state: gone}
+      - {t: -399-06-19T05:20, at: [23.72119, 37.97384], frontage_m: 6, depth_m: 3, indoors: true, note: "They have his chains taken off and tell him that he is to die today."}
+      - {t: -399-06-19T06:10, at: [23.72119, 37.97384], frontage_m: 6, depth_m: 3, indoors: true, state: gone}
+  - id: family
+    side: friends
+    name: His sons and the women of the family
+    type: crowd
+    named: true
+    track:
+      - {t: -399-06-19T17:15, at: [23.721277, 37.973842], facing: 60, frontage_m: 4, depth_m: 4, state: moving, note: "They are brought to him after his bath. Two of the sons are small and one is nearly grown."}
+      - {t: -399-06-19T17:16, at: [23.72119, 37.97384], frontage_m: 5, depth_m: 4, indoors: true}
+      - {t: -399-06-19T17:59, at: [23.72119, 37.97384], frontage_m: 5, depth_m: 4, state: moving, note: "He sends them home."}
+      - {t: -399-06-19T18:00, at: [23.721277, 37.973842], facing: 60, frontage_m: 4, depth_m: 4}
+      - {t: -399-06-19T18:05, at: [23.721277, 37.973842], facing: 60, frontage_m: 4, depth_m: 4, state: gone}
+
+people:
+  - id: socrates
+    name: Socrates
+    role: Philosopher, about 70 years old
+    side: socrates
+    track:
+      - {t: -399-04-20T09:45, at: [23.72290, 37.97585], note: "He is on his way to the king archon, to hear the charge."}
+      - {t: -399-04-20T09:46, at: [23.72256, 37.97610], note: "He meets Euthyphro in front of the stoa."}
+      - {t: -399-04-20T10:40, at: [23.72256, 37.97610]}
+      - {t: -399-04-20T10:41, at: [23.72235, 37.97612], indoors: true, note: "He hears the charge, and pleads."}
+      - {t: -399-04-20T11:30, at: [23.72235, 37.97612], indoors: true}
+      - {t: -399-05-20T06:25, at: [23.72242, 37.97443], note: "He has never stood before a court until today, he says."}
+      - {t: -399-05-20T15:50, at: [23.72242, 37.97443], note: "He is led to prison."}
+      - {t: -399-05-20T15:54, at: [23.721168, 37.973842], indoors: true, note: "He is put in chains."}
+    events:
+      - {t: -399-04-20T11:30, kind: leaves}
+      - {t: -399-05-20T10:30, kind: action, text: "He begins his defence."}
+      - {t: -399-06-19T06:05, kind: action, text: "His chains are taken off."}
+      - {t: -399-06-19T17:00, kind: action, text: "He takes a bath, so that the women will not have to wash his body."}
+      - {t: -399-06-19T18:55, kind: action, text: "He drinks the poison."}
+      - {t: -399-06-19T19:20, kind: killed, text: "He dies in the prison. His friend Crito closes his eyes."}
+  - id: meletus
+    name: Meletus
+    role: The young man who brings the charge
+    side: accusers
+    later: "Diogenes Laertius wrote some 600 years afterwards that the Athenians were sorry, and put Meletus to death. Plato and Xenophon say nothing of that."
+    track:
+      - {t: -399-04-20T10:39, at: [23.72290, 37.97585], note: "He is on his way to the king archon."}
+      - {t: -399-04-20T10:40, at: [23.72235, 37.97616], indoors: true}
+      - {t: -399-05-20T06:25, at: [23.72258, 37.97443]}
+      - {t: -399-05-20T15:50, at: [23.72258, 37.97443]}
+    events:
+      - {t: -399-04-20T11:30, kind: leaves}
+      - {t: -399-05-20T07:30, kind: action, text: "He speaks for the charge."}
+      - {t: -399-05-20T11:10, kind: action, text: "Socrates puts questions to him, and he has to answer."}
+      - {t: -399-05-20T15:50, kind: leaves}
+  - id: anytus
+    name: Anytus
+    role: A politician, whose family tans leather
+    side: accusers
+    track:
+      - {t: -399-05-20T06:25, at: [23.72262, 37.97443]}
+      - {t: -399-05-20T15:50, at: [23.72262, 37.97443]}
+    events:
+      - {t: -399-05-20T08:30, kind: action, text: "He tells the judges that they must now put Socrates to death, or their sons will all be ruined."}
+      - {t: -399-05-20T15:50, kind: leaves}
+  - id: lycon
+    name: Lycon
+    role: A public speaker, the third accuser
+    side: accusers
+    track:
+      - {t: -399-05-20T06:25, at: [23.72266, 37.97443]}
+      - {t: -399-05-20T15:50, at: [23.72266, 37.97443]}
+    events:
+      - {t: -399-05-20T09:30, kind: action, text: "He speaks last of the three."}
+      - {t: -399-05-20T15:50, kind: leaves}
+  - id: king
+    name: The king archon
+    role: The official in charge of religion
+    side: city
+    later: "None of the texts read for this story gives his name."
+    track:
+      - {t: -399-04-20T09:30, at: [23.72233, 37.97610], indoors: true, note: "He is no king. He is one of nine officials of the year, and hears charges that touch the gods."}
+      - {t: -399-04-20T11:30, at: [23.72233, 37.97610], indoors: true}
+      - {t: -399-05-20T06:15, at: [23.72250, 37.97446], note: "He presides over the court."}
+      - {t: -399-05-20T15:50, at: [23.72250, 37.97446]}
+    events:
+      - {t: -399-04-20T11:30, kind: leaves}
+      - {t: -399-05-20T15:50, kind: leaves}
+  - id: euthyphro
+    name: Euthyphro
+    role: A seer, who is taking his own father to court
+    side: others
+    track:
+      - {t: -399-04-20T09:35, at: [23.72259, 37.97609], note: "He has come about a case against his father, who let a hired labourer die in a ditch."}
+      - {t: -399-04-20T10:38, at: [23.72259, 37.97609], note: "He is in a hurry, and must go now."}
+      - {t: -399-04-20T10:40, at: [23.72290, 37.97585]}
+    events:
+      - {t: -399-04-20T10:41, kind: leaves}
+  - id: crito
+    name: Crito
+    role: A rich friend of the same age and district
+    side: friends
+    track:
+      - {t: -399-05-20T06:20, with: friends}
+      - {t: -399-05-20T15:50, with: friends}
+      - {t: -399-06-05T06:30, with: friends}
+      - {t: -399-06-05T18:00, with: friends}
+      - {t: -399-06-17T03:20, at: [23.721277, 37.973842], note: "The keeper knows him and lets him in."}
+      - {t: -399-06-17T03:22, at: [23.72116, 37.97386], indoors: true, note: "He sits by the bed and lets Socrates sleep."}
+      - {t: -399-06-17T05:30, at: [23.72116, 37.97386]}
+      - {t: -399-06-17T05:32, at: [23.721277, 37.973842]}
+      - {t: -399-06-19T05:00, with: friends}
+      - {t: -399-06-19T20:00, with: friends}
+    events:
+      - {t: -399-05-20T15:51, kind: leaves}
+      - {t: -399-06-05T18:01, kind: leaves}
+      - {t: -399-06-17T05:33, kind: leaves}
+      - {t: -399-06-19T20:00, kind: leaves}
+  - id: plato
+    name: Plato
+    role: A young follower, still in his twenties
+    side: friends
+    later: "He wrote the dialogues through which most people know Socrates, and founded a school, the Academy."
+    track:
+      - {t: -399-05-20T06:20, with: friends, note: "He is in court. In his own account he names himself among those who offer money for the fine."}
+      - {t: -399-05-20T15:50, with: friends}
+    events:
+      - {t: -399-05-20T15:51, kind: leaves}
+      - {t: -399-06-19T06:15, kind: action, text: "He is not with the others today. He is ill, says Phaedo in Plato’s book."}
+  - id: apollodorus
+    name: Apollodorus
+    role: A follower who weeps easily
+    side: friends
+    track:
+      - {t: -399-05-20T06:20, with: friends}
+      - {t: -399-05-20T15:50, with: friends}
+      - {t: -399-06-19T05:00, with: friends}
+      - {t: -399-06-19T20:00, with: friends}
+    events:
+      - {t: -399-05-20T15:51, kind: leaves}
+      - {t: -399-06-19T18:56, kind: action, text: "He breaks out in a loud cry."}
+      - {t: -399-06-19T20:00, kind: leaves}
+  - id: phaedo
+    name: Phaedo of Elis
+    role: A young man who was once a slave
+    side: friends
+    track:
+      - {t: -399-06-05T06:30, with: friends, note: "He was taken prisoner in a war and sold. A friend of Socrates bought him free, says Diogenes Laertius."}
+      - {t: -399-06-05T18:00, with: friends}
+      - {t: -399-06-19T05:00, with: friends}
+      - {t: -399-06-19T20:00, with: friends}
+    events:
+      - {t: -399-06-05T18:01, kind: leaves}
+      - {t: -399-06-19T20:00, kind: leaves}
+  - id: simmias
+    name: Simmias
+    role: A friend from Thebes
+    side: friends
+    track:
+      - {t: -399-06-05T06:30, with: friends, note: "He has brought a large sum of money to Athens, to help Socrates escape."}
+      - {t: -399-06-05T18:00, with: friends}
+      - {t: -399-06-19T05:00, with: friends}
+      - {t: -399-06-19T20:00, with: friends}
+    events:
+      - {t: -399-06-05T18:01, kind: leaves}
+      - {t: -399-06-19T20:00, kind: leaves}
+  - id: xanthippe
+    name: Xanthippe
+    role: The wife of Socrates, with their child in her arms
+    side: friends
+    later: "Xenophon and others make her a scold. Plato shows her only on this day."
+    track:
+      - {t: -399-06-19T05:40, at: [23.72119, 37.97384], indoors: true, note: "She is with her husband before his friends are let in."}
+      - {t: -399-06-19T06:16, at: [23.72119, 37.97384], note: "Some of Crito’s people lead her away. She cries out and beats her breast."}
+      - {t: -399-06-19T06:17, at: [23.721277, 37.973842]}
+      - {t: -399-06-19T06:19, at: [23.72205, 37.97412]}
+    events:
+      - {t: -399-06-19T06:19, kind: leaves}
+  - id: jailer
+    name: The jailer
+    role: Servant of the Eleven, probably a slave of the city
+    side: city
+    later: "Plato does not give his name."
+    track:
+      - {t: -399-05-20T15:53, at: [23.72121, 37.97388], indoors: true, note: "In the weeks to come he will often sit and talk with Socrates."}
+      - {t: -399-06-19T18:25, at: [23.72121, 37.97388], indoors: true, note: "He says goodbye, bursts into tears and goes out."}
+      - {t: -399-06-19T20:00, at: [23.72121, 37.97388], indoors: true}
+    events:
+      - {t: -399-06-19T20:00, kind: leaves}
+
+moments:
+  - t: -399-04-20T09:46
+    title: The charge
+    view: {center: [23.72250, 37.97600], height: 300, tilt: 56, heading: -50}
+    body:
+      - "Socrates is about seventy. He owns little and has written nothing. For most of his life he has stood in the Agora, the market square of Athens, and asked people what they mean by courage, justice or goodness. Few of them can say. Young men find this funny. Many others do not."
+      - "This spring a young man named Meletus takes him to court. Socrates goes to the Royal Stoa, where an official called the king archon receives charges that touch the gods. At the door he falls into talk with a seer, Euthyphro, and asks him what holiness is."
+    facts: [["The charge", "He does not recognise the gods of the city, he brings in new ones, and he corrupts the young"], ["The penalty asked", "death"], ["Told by", "Plato’s Euthyphro and Theaetetus. Diogenes Laertius has the words of the charge"]]
+    doubt: "The day is an estimate: a month or two before the trial, says the Stanford Encyclopedia of Philosophy. Plato’s dialogues are literature. The talk with Euthyphro may never have taken place."
+  - t: -399-05-20T06:20
+    title: Citizens as judges
+    view: {center: [23.72252, 37.97428], height: 230, tilt: 55, heading: 20}
+    body:
+      - "A month later the trial opens. Athens has no professional judges. Several hundred citizens, chosen by lot, hear both sides, vote in secret and are paid for the day. Women, foreigners and slaves have no vote. It must all be over by evening."
+      - "Five years ago Athens lost a long war against Sparta. Thirty men then ruled the city with Spartan help and put about 1,500 people to death. The leader of the Thirty, Critias, had once kept company with Socrates. The Athenians have sworn not to go to law over those times, but they have not forgotten."
+    facts: [["Judges", "probably 500, as in most courts seventy years later"], ["Pay for the day", "3 obols"], ["Told by", "Aristotle’s school, The Athenian Constitution"]]
+    doubt: "The year 399 BCE is certain. The day is an estimate. The trial fell on the day after a yearly ship for Delos was made ready, which may put it in May or June. The hours are guesses too."
+  - t: -399-05-20T07:30
+    title: Three accusers
+    view: {center: [23.72252, 37.97436], height: 170, tilt: 58, heading: -20}
+    body:
+      - "The accusers speak first: Meletus, then Anytus and Lycon. Anytus is a well-known politician. He says that since the case has been brought, the judges must put Socrates to death. If he goes free, their sons will be ruined."
+      - "Their speeches are lost. Fifty-four years later the orator Aeschines tells another court that Athens put Socrates to death because he had taught Critias. If the accusers said so, Plato does not report it."
+    facts: [["Told by", "Plato’s Apology, and Aeschines, Against Timarchus"]]
+    doubt: "Why he was charged is still debated. It may have been religion, politics, the anger of people he had shown up, or all of these. The order of the three speakers is a guess."
+  - t: -399-05-20T10:30
+    title: Nobody wiser
+    view: {center: [23.72246, 37.97440], height: 160, tilt: 60, heading: 15}
+    body:
+      - "Socrates speaks for himself, in the words that he uses in the market. A comedy of Aristophanes, he says, has long given him a bad name. Then he tells how a friend asked the oracle at Delphi whether anyone was wiser than Socrates. The answer was no."
+      - "This puzzled him. So he questioned politicians, poets and craftsmen, to find a wiser man. All of them thought that they knew things that they did not know. He at least knew that he knew nothing much. It has made him many enemies, he says."
+    facts: [["Told by", "Plato, who was in court. Xenophon tells of the oracle too"]]
+    doubt: "Plato wrote the Apology some time after the trial, and nobody knows how close it is to what was said. Xenophon was away in Asia, and had his account from a friend of Socrates, Hermogenes."
+  - t: -399-05-20T12:00
+    title: The gadfly
+    view: {center: [23.72246, 37.97434], height: 150, tilt: 58, heading: -35}
+    body:
+      - "The judges shout, and he asks them to let him finish. Athens is like a great and noble horse that has grown slow, he says, and a god has sent him as a gadfly to wake it. If they offered to let him go on condition that he stopped, he would answer: “I shall obey God rather than you.”"
+      - "He reminds them that he has twice risked his life for the law. Once he alone among the presiding councillors voted against trying a group of generals all at once, which the law did not allow. And when the Thirty ordered him to fetch a man called Leon to his death, he went home instead. Four others obeyed."
+    facts: [["Told by", "Plato’s Apology. Xenophon tells of the generals and of Leon in his history, the Hellenica"]]
+    doubt: "“Gadfly” is the word of the translator Benjamin Jowett and of many others. The words quoted here are his too."
+  - t: -399-05-20T13:20
+    title: Guilty
+    view: {center: [23.72250, 37.97424], height: 200, tilt: 52, heading: 0}
+    body:
+      - "Socrates does not weep or beg, and he has not brought in his three sons to move the judges. That would shame him and the city, he says."
+      - "The judges file past the urns and drop in their votes. They find him guilty. He is surprised that it is so close. If thirty had voted the other way, he would have gone free."
+    facts: [["The vote", "about 280 against 220, if there were 500 judges"], ["Told by", "Plato’s Apology"]]
+    doubt: "The figures are worked out from Plato’s thirty votes. Diogenes Laertius, some 600 years later, speaks of 281 votes in a way that does not fit well with Plato’s."
+  - t: -399-05-20T14:00
+    title: What does he deserve?
+    view: {center: [23.72246, 37.97440], height: 160, tilt: 60, heading: 25}
+    body:
+      - "The law sets no penalty for this crime. Each side proposes one, and the judges must choose between the two. Meletus asks for death. Most people in his place would now offer to leave the city."
+      - "Socrates says that he has done Athens good. What he deserves is free meals for life in the town hall, like a winner at Olympia. He will not promise to be silent either, for “the unexamined life is not worth living”. In the end he offers a small fine. Plato, Crito and two others tell him to say thirty times as much. They will answer for the money."
+      - "The judges vote for death."
+    facts: [["His first offer", "1 mina of silver, or 100 drachmas"], ["With his friends’ money", "30 minas"], ["Told by", "Plato’s Apology"]]
+    doubt: "Xenophon says that Socrates refused to name any penalty, since that would be to admit guilt. Diogenes Laertius says that eighty more judges voted for death than had voted him guilty."
+  - t: -399-05-20T15:20
+    title: “I to die, and you to live”
+    view: {center: [23.72240, 37.97436], height: 170, tilt: 58, heading: -15}
+    body:
+      - "He speaks to the court once more. To those who voted for death he says that younger men will come after him and ask harder questions. To the others he says that death is either a sleep without dreams or a journey to a place where he can question Homer."
+      - "He asks them to trouble his sons, once they are grown, as he has troubled Athens, if they care for money more than for goodness. Then he ends: “The hour of departure has arrived, and we go our ways, I to die, and you to live. Which is better God only knows.”"
+    facts: [["Told by", "Plato’s Apology, in Jowett’s translation"]]
+    doubt: "It is not known whether a condemned man could speak to the court again. Plato may have written this part to show what Socrates thought."
+  - t: -399-05-20T15:50
+    title: The ship to Delos
+    view: {center: [23.72175, 37.97410], height: 300, tilt: 52, heading: -20}
+    body:
+      - "The Eleven, who run the prison, take him away. He is not put to death at once. Yesterday a priest hung garlands on the stern of a ship that sails each year to Apollo’s island, Delos. Until it is back, the city must stay pure, and nobody may be executed."
+      - "The Athenians say that it is the very ship in which the hero Theseus once saved fourteen young people from the Minotaur. This year the voyage takes a month."
+    facts: [["Until the ship came back", "30 days"], ["Told by", "Plato’s Phaedo and Xenophon’s Memorabilia"]]
+    doubt: "The prison was near the court, says Plato. The building shown was dug up south-west of the Agora. The archaeologist Eugene Vanderpool took it for the prison in 1976, and others doubt it. The way there is a guess."
+  - t: -399-06-05T07:10
+    title: Friends at the door
+    view: {center: [23.72178, 37.97410], height: 260, tilt: 55, heading: -30}
+    body:
+      - "Every morning his friends meet at the court where he was tried and wait for the prison to open. Then they spend most of the day with him. He is in chains, and has begun to write poems. He turns the fables of Aesop into verse, because a dream has told him to make music."
+      - "Among the visitors are Athenians and people from Thebes and Megara, which had been enemies of Athens in the war. Phaedo, from Elis, had been a slave. According to a later writer, a friend of Socrates bought him free."
+    facts: [["Told by", "Plato’s Phaedo and Diogenes Laertius"]]
+    doubt: "This stands for all the mornings of that month. The day shown is one of them, picked for the map."
+  - t: -399-06-17T04:00
+    title: Crito’s plan
+    view: {center: [23.72125, 37.97388], height: 200, tilt: 55, heading: 30}
+    body:
+      - "Before dawn his old friend Crito is sitting by his bed. The ship has been seen at Cape Sounion and will soon be here. Crito has the money ready to get him out, and friends in Thessaly would take him in. Think of your sons, he says."
+      - "Socrates answers that one must never do wrong, not even to pay back a wrong. All his life he has lived under the laws of Athens and never chose to leave. He may try to change their mind, but he may not break them because they have hurt him. Crito has nothing more to say."
+    facts: [["Told by", "Plato’s Crito"]]
+    doubt: "Xenophon also says that friends wanted to steal him away. Socrates asked them if they knew of a place outside Attica where nobody dies. The talk itself, with nobody else there, is Plato’s writing."
+  - t: -399-06-19T05:35
+    title: The last morning
+    view: {center: [23.72140, 37.97392], height: 190, tilt: 55, heading: -40}
+    body:
+      - "The ship came in yesterday. The jailer makes the friends wait at the door while the Eleven have the chains taken off Socrates and tell him that he is to die today."
+      - "Inside they find his wife Xanthippe with their child in her arms. She cries out that this is the last time he will talk with his friends. “Crito, let some one take her home”, says Socrates, and she is led away in tears. Then he rubs his leg where the chain was. How strange, he says, that pleasure comes so close behind pain."
+    facts: [["Friends named by Phaedo", "14"], ["Told by", "Plato’s Phaedo"]]
+    doubt: "Plato was not there. He lets Phaedo say so: “Plato, if I am not mistaken, was ill.”"
+  - t: -399-06-19T09:00
+    title: A day of talk
+    view: {center: [23.72130, 37.97395], height: 330, tilt: 50, heading: 15}
+    body:
+      - "They spend the day on one question: does the soul live on after death? Socrates thinks that it does. The man who is to give the poison sends word that talking will heat him, and that he may then need two or three doses. Then let him prepare them, says Socrates."
+      - "Simmias and Cebes, the friends from Thebes, are not convinced, and do not like to say so today. He tells them to go on. They laugh and weep by turns."
+    facts: [["Told by", "Plato’s Phaedo"]]
+    doubt: "Many of the arguments are probably Plato’s own, and not those of that day."
+  - t: -399-06-19T17:00
+    title: The bath
+    view: {center: [23.72130, 37.97388], height: 220, tilt: 55, heading: -25}
+    body:
+      - "Crito asks how they should bury him. In any way you like, says Socrates, but you must catch me first. Only his body will be there to bury."
+      - "He bathes, so that the women will not have to wash him when he is dead. His three sons and the women of the family come in, and he talks with them for some time before he sends them home."
+      - "Near sunset the jailer comes to say goodbye. He calls Socrates the noblest, gentlest and best man who ever came to this place. Then he bursts into tears and goes out."
+    facts: [["Told by", "Plato’s Phaedo"]]
+    doubt: "Plato says nothing of what he told his family. The people named were rich men’s sons, friends and officials. The jailer has no name in the story."
+  - t: -399-06-19T18:50
+    title: The cup
+    view: {center: [23.72130, 37.97388], height: 240, tilt: 52, heading: 10}
+    body:
+      - "The sun is still on the hills, says Crito. There is time. Socrates will not wait. He takes the cup, prays for a good journey, and drinks it all. His friends cannot hold back their tears, and he asks them to be quiet. He walks about until his legs are heavy, and lies down. The cold and stiffness creep up from his feet."
+      - "His last words are: “Crito, I owe a cock to Asclepius; will you remember to pay the debt?” Asclepius is the god of healing. Then he is still, and Crito closes his eyes."
+      - "His followers go on asking his questions. Several write down talks with him, and the books of Plato and Xenophon are still read. He himself left not a line."
+    facts: [["The poison", "hemlock, by later accounts. Plato calls it only “the poison”"], ["Told by", "Plato’s Phaedo"]]
+    doubt: "People have argued about the last words ever since: thanks for a cure, or simply a debt. Enid Bloch showed in 2001 that this gentle death fits poison hemlock. Diogenes Laertius says that Athens soon repented and put up a statue. No writer of the time says so."
+
+notes:
+  - "The court’s record is lost. Plato and Xenophon tell this story, and both loved Socrates. They wrote to defend him, and they do not always agree. Of the accusers’ side nearly nothing is left."
+  - "Plato was at the trial. He was not at the death, by his own account, and Xenophon was at neither. Diogenes Laertius put together much older books, now lost, some 600 years later."
+  - "Every hour and nearly every day here is an estimate. Certain are the year, that the ship was made ready on the day before the trial, and that a month went by. The hours go by the sun, with noon when it stands highest."
+  - "Where people stand, and which way they walk, is a guess. The homes of Socrates and Crito are not known, so both leave the map when they are not at court or in prison."
+  - "The city around them is the atlas’s Athens of that year. Its single houses are not evidence, and it has neither the court nor the prison as buildings."
+sources:
+  - {title: "Plato, Apology (Jowett’s translation, Project Gutenberg)", url: "https://www.gutenberg.org/ebooks/1656"}
+  - {title: "Plato, Crito (Jowett’s translation, Project Gutenberg)", url: "https://www.gutenberg.org/ebooks/1657"}
+  - {title: "Plato, Phaedo (Jowett’s translation, Project Gutenberg)", url: "https://www.gutenberg.org/ebooks/1658"}
+  - {title: "Plato, Euthyphro (Jowett’s translation, Project Gutenberg)", url: "https://www.gutenberg.org/ebooks/1642"}
+  - {title: "Plato, Theaetetus, its last page (Jowett’s translation, Project Gutenberg)", url: "https://www.gutenberg.org/ebooks/1726"}
+  - {title: "Xenophon, The Apology (Dakyns’s translation, Project Gutenberg)", url: "https://www.gutenberg.org/ebooks/1171"}
+  - {title: "Xenophon, Memorabilia, book 4, chapter 8 (Dakyns’s translation, Project Gutenberg)", url: "https://www.gutenberg.org/ebooks/1177"}
+  - {title: "Xenophon, Hellenica, book 1, chapter 7, and book 2, chapter 3 (Dakyns’s translation, Project Gutenberg)", url: "https://www.gutenberg.org/ebooks/1174"}
+  - {title: "Aristotle, The Athenian Constitution, for the courts, the Thirty and the Eleven (Kenyon’s translation, Project Gutenberg)", url: "https://www.gutenberg.org/ebooks/26095"}
+  - {title: "Diogenes Laertius, Lives of the Eminent Philosophers, book 2 (Hicks’s translation, Wikisource)", url: "https://en.wikisource.org/wiki/Lives_of_the_Eminent_Philosophers/Book_II"}
+  - {title: "Aeschines, Against Timarchus, section 173 (Adams’s translation, Perseus)", url: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0002%3Aspeech%3D1%3Asection%3D173"}
+  - {title: "Debra Nails and S. Sara Monoson, Socrates (Stanford Encyclopedia of Philosophy), for the course of the trial and the season", url: "https://plato.stanford.edu/entries/socrates/"}
+  - {title: "Eugene Vanderpool, The Prison of Socrates (The Athenian, April 1976)", url: "https://www.the-athenian.com/site/1976/04/01/the-prison-of-socrates/"}
+  - {title: "State Prison or Poros Building, with the doubts about it (ToposText)", url: "https://topostext.org/place/380237BPri"}
+  - {title: "Rectangular Peribolos (Pleiades)", url: "https://pleiades.stoa.org/places/770861329"}
+  - {title: "Enid Bloch, Hemlock Poisoning and the Death of Socrates: Did Plato Tell the Truth? (Plato Journal 1, 2001)", url: "https://users.manchester.edu/Facstaff/SSNaragon/Online/texts/316/Bloch,%20Hemlock.pdf"}
+  - {title: "Trial of Socrates (Wikipedia)", url: "https://en.wikipedia.org/wiki/Trial_of_Socrates"}

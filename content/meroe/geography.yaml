@@ -1,0 +1,151 @@
+# The Nile, walls, quarters, villages, streets and gardens of Meroë through time. Places are latitude and longitude.
+# The wall of the Royal City, the temples and Hamadab follow published plans (README.md). The edges of the quarters, how full they were in each century, every
+# street and the villages are estimates. Today's houses come from Overture Maps (pipeline/src/atlas/derivations/meroe/modern.py).
+# Land below this many metres above the sea, together with the river's, is the plain by the Nile with its fields. The savanna begins above it.
+plain: 358.5
+river:
+# Between these two latitudes the river of earlier ages is drawn by hand, north and south of them it is today's.
+  between: [16.9182, 16.9587]
+# Until when, and the arms with the width at each point. The first follows a plan of 1910, on which the bank lay some 300 metres from the city. Pawel Wolf
+# (Sudan & Nubia 19, 2015) finds that the land before the city grew in the later 20th century. The years are estimates.
+  ages:
+    - {name: "The river of the plan of 1910", until: 1955, arms: [[[16.95895, 33.70903, 430], [16.95554, 33.70903, 430], [16.95059, 33.70593, 430], [16.94699, 33.7049, 420], [16.94136, 33.70297, 420], [16.938, 33.7034, 420], [16.93419, 33.70311, 420], [16.9308, 33.7018, 430], [16.92721, 33.69898, 430], [16.92271, 33.69381, 420], [16.91821, 33.6893, 420], [16.91641, 33.6877, 420]], [[16.91686, 33.68065, 300], [16.92001, 33.68112, 280], [16.9263, 33.68582, 260], [16.9326, 33.6924, 260], [16.938, 33.69898, 250], [16.94249, 33.70227, 230]]]}
+    - {name: "The river half way to its bed of today", until: 1982, arms: [[[16.95895, 33.70903, 440], [16.95554, 33.70838, 440], [16.95104, 33.70593, 440], [16.94699, 33.70377, 430], [16.94204, 33.70104, 420], [16.938, 33.69898, 420], [16.93395, 33.69653, 420], [16.9299, 33.69428, 430], [16.92631, 33.69193, 430], [16.92226, 33.68977, 420], [16.91821, 33.68864, 410], [16.91641, 33.6877, 410]], [[16.91686, 33.68065, 300], [16.92001, 33.68112, 280], [16.9254, 33.68441, 240], [16.9308, 33.68958, 220], [16.93665, 33.69522, 200], [16.9407, 33.69945, 170]]]}
+# Reservoirs, called hafirs, that caught the rain. The one by the Sun Temple still shows as a ring of earth; its years with water are an estimate.
+  basins:
+    - {name: "Hafir of the Sun Temple", from: -200, to: 400, area: [[16.92887, 33.72398], [16.92901, 33.72396], [16.92913, 33.72387], [16.9292, 33.72375], [16.92923, 33.72361], [16.9292, 33.72346], [16.92913, 33.72334], [16.92901, 33.72326], [16.92887, 33.72323], [16.92873, 33.72326], [16.92862, 33.72334], [16.92854, 33.72346], [16.92851, 33.72361], [16.92854, 33.72375], [16.92862, 33.72387], [16.92873, 33.72396]]}
+# Ponds and flooded pits on today's map are not older than this.
+  ponds_from: 1965
+# Quarters of the city. `levels` is the share of the lots built on in each year.
+towns:
+  - {name: "First huts on the North Mound", style: round, gap: 8, area: [[16.93908, 33.71214], [16.93953, 33.71374], [16.93854, 33.71449], [16.93719, 33.71421], [16.93692, 33.71308], [16.93746, 33.71214]], levels: [[-1000, 0.25], [-900, 0.4], [-820, 0.45], [-770, 0]]}
+  - {name: "First huts on the South Mound", style: round, gap: 8, area: [[16.93553, 33.71129], [16.93548, 33.71223], [16.9353, 33.71336], [16.9344, 33.71345], [16.93404, 33.71233], [16.9344, 33.71129]], levels: [[-1000, 0.15], [-900, 0.35], [-820, 0.4], [-770, 0]]}
+  - {name: "Royal City", style: royal, lot: 260, area: [[16.93888, 33.70983], [16.93828, 33.71135], [16.93739, 33.71085], [16.93709, 33.71068], [16.93636, 33.71035], [16.93631, 33.70872]], levels: [[-900, 0.1], [-650, 0.35], [-450, 0.5], [-260, 0.55], [-150, 0.75], [100, 0.85], [250, 0.7], [330, 0.3], [400, 0.05], [440, 0]]}
+  - {name: "North Mound", style: town, area: [[16.9407, 33.71167], [16.9411, 33.71251], [16.9411, 33.71383], [16.94052, 33.71496], [16.93881, 33.71538], [16.93719, 33.71519], [16.93665, 33.71458], [16.93674, 33.7128], [16.93705, 33.71209], [16.93764, 33.71176], [16.93854, 33.71171], [16.93917, 33.7111], [16.94007, 33.71129]], levels: [[-775, 0], [-760, 0.12], [-590, 0.35], [-400, 0.5], [-250, 0.62], [-20, 0.8], [120, 0.88], [250, 0.72], [330, 0.35], [400, 0.08], [450, 0]]}
+  - {name: "South Mound", style: town, area: [[16.93564, 33.71054], [16.93562, 33.71129], [16.9349, 33.71139], [16.9349, 33.71214], [16.93564, 33.71242], [16.93564, 33.71345], [16.93503, 33.71449], [16.93404, 33.71435], [16.93296, 33.71411], [16.93224, 33.71327], [16.93215, 33.71186], [16.93296, 33.71063], [16.9344, 33.71016]], levels: [[-775, 0], [-760, 0.12], [-590, 0.35], [-400, 0.5], [-250, 0.62], [-20, 0.8], [120, 0.85], [250, 0.7], [330, 0.35], [400, 0.08], [450, 0]]}
+  - {name: "Houses east of the temple of Amun", style: town, area: [[16.93665, 33.71214], [16.93661, 33.7127], [16.93607, 33.71421], [16.9353, 33.71458], [16.93564, 33.71402], [16.93571, 33.71242]], levels: [[-400, 0], [-380, 0.2], [-200, 0.45], [-60, 0.6], [20, 0]]}
+  - {name: "Houses by the river", style: town, area: [[16.93854, 33.70922], [16.93629, 33.70838], [16.93629, 33.70772], [16.93746, 33.7081], [16.93872, 33.70875]], levels: [[-400, 0], [-380, 0.1], [-150, 0.35], [100, 0.4], [300, 0.2], [350, 0]]}
+  - {name: "Houses by the temple of Isis", style: town, area: [[16.94304, 33.71157], [16.94322, 33.7127], [16.94205, 33.71308], [16.9416, 33.7128], [16.94178, 33.71167]], levels: [[-150, 0], [-140, 0.2], [50, 0.35], [250, 0.25], [340, 0]]}
+  - {name: "Hamadab, the walled upper town", style: town, lot: 110, gap: 2, exact: true, area: [[16.91449, 33.69341], [16.91419, 33.69427], [16.91501, 33.69459], [16.91531, 33.69372]], levels: [[-250, 0], [-240, 0.4], [-100, 0.75], [50, 0.92], [230, 0.85], [320, 0.4], [400, 0]]}
+  - {name: "Hamadab, the lower town", style: town, area: [[16.9138, 33.69314], [16.9134, 33.69416], [16.91369, 33.69484], [16.91461, 33.69505], [16.91551, 33.69484], [16.9147, 33.69461], [16.91412, 33.69428], [16.91425, 33.69353]], levels: [[-150, 0], [-140, 0.2], [50, 0.6], [230, 0.55], [320, 0.25], [400, 0]]}
+excavated: []
+# Villages, round and only roughly known. Those of ancient times stand for the many that nobody has found. The first two named ones are on Garstang's plan of 1910;
+# the others lie in the middle of today's villages, and how old they are is an estimate.
+villages:
+  - {name: "Village on the bank in the north", at: [16.97082, 33.71825], radius: 110, levels: [[-930, 0.35], [-600, 0.45], [-200, 0.55], [50, 0.65], [250, 0.55], [380, 0.3], [560, 0]]}
+  - {name: "Village by the northern stream bed", at: [16.95374, 33.73282], radius: 95, levels: [[-930, 0.35], [-600, 0.45], [-200, 0.55], [50, 0.65], [250, 0.55], [380, 0.3], [560, 0]]}
+  - {name: "Village south of Meroë", at: [16.91911, 33.70744], radius: 120, levels: [[-930, 0.35], [-600, 0.45], [-200, 0.55], [50, 0.65], [250, 0.55], [380, 0.3], [560, 0]]}
+  - {name: "Village by the mouth of the Wadi el-Hawad", at: [16.87819, 33.69899], radius: 130, levels: [[-930, 0.35], [-600, 0.45], [-200, 0.55], [50, 0.65], [250, 0.55], [380, 0.3], [560, 0]]}
+  - {name: "Village far in the south", at: [16.85256, 33.67738], radius: 120, levels: [[-930, 0.35], [-600, 0.45], [-200, 0.55], [50, 0.65], [250, 0.55], [380, 0.3], [560, 0]]}
+  - {name: "Village on the west bank", at: [16.94788, 33.67077], radius: 130, levels: [[-930, 0.35], [-600, 0.45], [-200, 0.55], [50, 0.65], [250, 0.55], [380, 0.3], [560, 0]]}
+  - {name: "Village on the west bank in the south", at: [16.90831, 33.65198], radius: 130, levels: [[-930, 0.35], [-600, 0.45], [-200, 0.55], [50, 0.65], [250, 0.55], [380, 0.3], [560, 0]]}
+  - {name: "Village on the west bank in the north", at: [16.99645, 33.67452], radius: 120, levels: [[-930, 0.35], [-600, 0.45], [-200, 0.55], [50, 0.65], [250, 0.55], [380, 0.3], [560, 0]]}
+  - {name: "Village on the plain", at: [16.91911, 33.73658], radius: 80, levels: [[-300, 0.4], [50, 0.6], [250, 0.55], [420, 0.3], [700, 0.25], [1100, 0]]}
+  - {name: "Village by the hills", at: [16.96768, 33.75539], radius: 80, levels: [[-300, 0.4], [50, 0.6], [250, 0.55], [420, 0.3], [700, 0.25], [1100, 0]]}
+  - {name: "Begrawiya", at: [16.94178, 33.71186], radius: 115, levels: [[1500, 0.25], [1700, 0.45], [1820, 0.5], [1910, 0.6], [1960, 0.7], [2020, 0.7]]}
+  - {name: "Kigeik", at: [16.93364, 33.70946], radius: 75, levels: [[1500, 0.25], [1700, 0.45], [1820, 0.5], [1910, 0.6], [1960, 0.7], [2020, 0.7]]}
+  - {name: "Deraqab", at: [16.93224, 33.70988], radius: 85, levels: [[1500, 0.25], [1700, 0.45], [1820, 0.5], [1910, 0.6], [1960, 0.7], [2020, 0.7]]}
+  - {name: "Begrawiya North", at: [16.95868, 33.7269], radius: 150, levels: [[1500, 0.25], [1700, 0.45], [1820, 0.5], [1910, 0.6], [1960, 0.7], [2020, 0.7]]}
+  - {name: "Village in the north of the plain", at: [16.97262, 33.72821], radius: 150, levels: [[1500, 0.25], [1700, 0.45], [1820, 0.5], [1910, 0.6], [1960, 0.7], [2020, 0.7]]}
+  - {name: "Kabushiya", at: [16.88808, 33.69335], radius: 210, levels: [[1650, 0.2], [1820, 0.4], [1910, 0.6], [1960, 0.7], [2020, 0.7]]}
+  - {name: "Hamadab, the village of today", at: [16.90157, 33.69475], radius: 150, levels: [[1500, 0.25], [1700, 0.45], [1820, 0.5], [1910, 0.6], [1960, 0.7], [2020, 0.7]]}
+  - {name: "Village south of Kabushiya", at: [16.88089, 33.69899], radius: 130, levels: [[1500, 0.25], [1700, 0.45], [1820, 0.5], [1910, 0.6], [1960, 0.7], [2020, 0.7]]}
+  - {name: "Village by the Wadi el-Hawad", at: [16.86425, 33.70632], radius: 130, levels: [[1500, 0.25], [1700, 0.45], [1820, 0.5], [1910, 0.6], [1960, 0.7], [2020, 0.7]]}
+  - {name: "Village in the south", at: [16.84087, 33.67644], radius: 180, levels: [[1500, 0.25], [1700, 0.45], [1820, 0.5], [1910, 0.6], [1960, 0.7], [2020, 0.7]]}
+  - {name: "Village by the river in the south", at: [16.85975, 33.68226], radius: 130, levels: [[1500, 0.25], [1700, 0.45], [1820, 0.5], [1910, 0.6], [1960, 0.7], [2020, 0.7]]}
+  - {name: "Village on the west bank across from Meroë", at: [16.96002, 33.67077], radius: 140, levels: [[1500, 0.25], [1700, 0.45], [1820, 0.5], [1910, 0.6], [1960, 0.7], [2020, 0.7]]}
+  - {name: "Village on the west bank by the bend", at: [16.9281, 33.66232], radius: 170, levels: [[1500, 0.25], [1700, 0.45], [1820, 0.5], [1910, 0.6], [1960, 0.7], [2020, 0.7]]}
+  - {name: "Village on the west bank in the south-west", at: [16.91145, 33.63318], radius: 190, levels: [[1500, 0.25], [1700, 0.45], [1820, 0.5], [1910, 0.6], [1960, 0.7], [2020, 0.7]]}
+  - {name: "Village far in the south-west", at: [16.87412, 33.6285], radius: 160, levels: [[1500, 0.25], [1700, 0.45], [1820, 0.5], [1910, 0.6], [1960, 0.7], [2020, 0.7]]}
+  - {name: "Village on the west bank under the hills", at: [16.97981, 33.6811], radius: 130, levels: [[1500, 0.25], [1700, 0.45], [1820, 0.5], [1910, 0.6], [1960, 0.7], [2020, 0.7]]}
+  - {name: "Village on the west bank further north", at: [17.00409, 33.6731], radius: 130, levels: [[1500, 0.25], [1700, 0.45], [1820, 0.5], [1910, 0.6], [1960, 0.7], [2020, 0.7]]}
+  - {name: "Village in the north-west", at: [17.04231, 33.66745], radius: 150, levels: [[1500, 0.25], [1700, 0.45], [1820, 0.5], [1910, 0.6], [1960, 0.7], [2020, 0.7]]}
+  - {name: "Village by the river in the north", at: [17.03108, 33.69003], radius: 140, levels: [[1500, 0.25], [1700, 0.45], [1820, 0.5], [1910, 0.6], [1960, 0.7], [2020, 0.7]]}
+  - {name: "Village on the east bank in the north", at: [16.98926, 33.74081], radius: 150, levels: [[1500, 0.25], [1700, 0.45], [1820, 0.5], [1910, 0.6], [1960, 0.7], [2020, 0.7]]}
+  - {name: "Village on the east bank far north", at: [17.01219, 33.75022], radius: 130, levels: [[1500, 0.25], [1700, 0.45], [1820, 0.5], [1910, 0.6], [1960, 0.7], [2020, 0.7]]}
+  - {name: "Village by the trunk road", at: [16.9451, 33.73461], radius: 90, levels: [[1880, 0.2], [1910, 0.35], [1960, 0.6], [2020, 0.6]]}
+# The villages by 1950, for the years of today's roads.
+later:
+  - year: 1950
+    areas:
+      - [[16.89393, 33.68677], [16.88314, 33.68677], [16.88314, 33.69899], [16.89393, 33.69898]]
+      - [[16.94304, 33.71073], [16.94304, 33.71402], [16.94097, 33.71402], [16.94097, 33.71073]]
+# Among the ruins and on the ridges programs took walls, pyramids and spoil for houses, so no outline of today counts there.
+site:
+  - [[16.93935, 33.70819], [16.93971, 33.70988], [16.94088, 33.71063], [16.94133, 33.71402], [16.9407, 33.71562], [16.938, 33.7159], [16.9362, 33.71533], [16.93422, 33.71505], [16.93296, 33.71552], [16.93134, 33.71439], [16.93116, 33.7127], [16.93188, 33.71157], [16.93296, 33.7111], [16.9353, 33.71073], [16.93593, 33.7081]]
+  - [[16.94331, 33.71157], [16.94331, 33.71308], [16.94196, 33.71308], [16.94196, 33.71157]]
+  - [[16.9317, 33.72051], [16.93108, 33.72474], [16.92784, 33.72474], [16.92784, 33.72051]]
+  - [[16.93458, 33.72662], [16.93422, 33.72944], [16.93152, 33.72962], [16.93117, 33.7268]]
+  - [[16.94232, 33.74598], [16.94268, 33.7488], [16.94016, 33.75275], [16.93692, 33.75303], [16.93395, 33.75219], [16.93377, 33.74918], [16.9353, 33.74899], [16.938, 33.74786]]
+  - [[16.914, 33.69299], [16.9137, 33.69314], [16.91343, 33.69366], [16.91336, 33.69416], [16.91369, 33.69484], [16.91422, 33.69503], [16.91477, 33.69506], [16.91528, 33.69501], [16.91579, 33.69473], [16.91633, 33.69417], [16.9164, 33.69388], [16.91612, 33.69347], [16.9158, 33.69339], [16.91541, 33.69331], [16.91499, 33.69316], [16.91451, 33.69312]]
+site_houses: []
+# The hills of the pyramids. The model of heights keeps them whole here, though they are as narrow as a row of houses.
+ridges:
+  - [[16.93737, 33.74833], [16.93962, 33.7488], [16.93971, 33.75096], [16.93917, 33.75162], [16.93836, 33.75002], [16.93683, 33.74984], [16.93683, 33.74871]]
+  - [[16.93413, 33.74927], [16.93476, 33.74937], [16.93508, 33.75181], [16.9344, 33.7519]]
+aqueducts: []
+bridges: []
+bridge_years: {}
+# Ground without ordinary houses, in the years it was kept open: bare earth, unless it is paved.
+squares:
+  - {name: "Processional way to Amun", from: 20, to: 390, paved: false, area: [[16.93668, 33.71176], [16.93541, 33.71456], [16.93515, 33.71444], [16.93635, 33.7116]]}
+  - {name: "Court of the Sun Temple", from: -160, to: 400, paved: false, area: [[16.93037, 33.72256], [16.92939, 33.72231], [16.92964, 33.72129], [16.93062, 33.72154]]}
+  - {name: "The ruins of Meroë, kept open", from: 1909, to: now, paved: false, area: [[16.93935, 33.70819], [16.93971, 33.70988], [16.94088, 33.71063], [16.94133, 33.71402], [16.9407, 33.71562], [16.938, 33.7159], [16.9362, 33.71533], [16.93422, 33.71505], [16.93296, 33.71552], [16.93134, 33.71439], [16.93116, 33.7127], [16.93188, 33.71157], [16.93296, 33.7111], [16.9353, 33.71073], [16.93593, 33.7081]]}
+  - {name: "The Sun Temple, kept open", from: 1909, to: now, paved: false, area: [[16.9317, 33.72051], [16.93108, 33.72474], [16.92784, 33.72474], [16.92784, 33.72051]]}
+  - {name: "The West Cemetery", from: -790, to: now, paved: false, area: [[16.93458, 33.72662], [16.93422, 33.72944], [16.93152, 33.72962], [16.93117, 33.7268]]}
+  - {name: "The hills of the pyramids", from: -770, to: now, paved: false, area: [[16.94232, 33.74598], [16.94268, 33.7488], [16.94016, 33.75275], [16.93692, 33.75303], [16.93395, 33.75219], [16.93377, 33.74918], [16.9353, 33.74899], [16.938, 33.74786]]}
+  - {name: "Hamadab, kept open", from: 1914, to: now, paved: false, area: [[16.914, 33.69299], [16.9137, 33.69314], [16.91343, 33.69366], [16.91336, 33.69416], [16.91369, 33.69484], [16.91422, 33.69503], [16.91477, 33.69506], [16.91528, 33.69501], [16.91579, 33.69473], [16.91633, 33.69417], [16.9164, 33.69388], [16.91612, 33.69347], [16.9158, 33.69339], [16.91541, 33.69331], [16.91499, 33.69316], [16.91451, 33.69312]]}
+# Strabo has date palms only in the royal gardens. A relief on the Sun Temple shows trees in its court. The places are estimates.
+gardens:
+  - {name: "Garden of the Royal City", spread: 90, palms: 0.8, from: -240, to: 330, area: [[16.93836, 33.70979], [16.93822, 33.71016], [16.93764, 33.70998], [16.93777, 33.7096]]}
+  - {name: "Garden of palace M 750", spread: 90, palms: 0.7, from: -250, to: 300, area: [[16.93564, 33.71186], [16.93559, 33.71223], [16.93503, 33.71214], [16.93499, 33.71181]]}
+  - {name: "Trees in the court of the Sun Temple", spread: 150, palms: 0.2, from: -160, to: 350, area: [[16.93049, 33.72149], [16.93031, 33.72234], [16.93016, 33.72229], [16.93034, 33.72145]]}
+  - {name: "Garden by the river", spread: 140, palms: 0.6, from: -240, to: 330, area: [[16.93908, 33.70763], [16.93908, 33.70828], [16.9362, 33.70753], [16.93629, 33.70678]]}
+  - {name: "Trees along the station road", spread: 260, palms: 0.3, from: 1905, to: now, area: [[16.89258, 33.69053], [16.89222, 33.69194], [16.89105, 33.69147], [16.8915, 33.69006]]}
+# Dry beds of streams that run after rain, with the metres over which trees grow along them. Their lines are read from the lie of the land.
+wadis:
+  - {name: "Northern stream bed", spread: 16, points: [[16.95329, 33.76009], [16.94789, 33.7488], [16.94609, 33.73846], [16.94654, 33.72859], [16.94609, 33.72154], [16.94537, 33.7159], [16.94654, 33.70979]]}
+  - {name: "Stream bed between the graves", spread: 12, points: [[16.93575, 33.74786], [16.93422, 33.73846], [16.93503, 33.73235], [16.93422, 33.72436], [16.93746, 33.71872], [16.93935, 33.71637]]}
+  - {name: "Southern stream bed", spread: 16, points: [[16.9299, 33.76102], [16.92991, 33.74974], [16.92631, 33.73846], [16.92451, 33.72859], [16.92496, 33.71966], [16.92586, 33.71214], [16.92451, 33.70462]]}
+  - {name: "Stream bed under the pyramids", spread: 9, points: [[16.94429, 33.75444], [16.94097, 33.74927], [16.93854, 33.74692], [16.93575, 33.74673], [16.93215, 33.7488], [16.92991, 33.74974]]}
+  - {name: "Wadi el-Hawad", spread: 30, points: [[16.85525, 33.79108], [16.86335, 33.76289], [16.86695, 33.74128], [16.87289, 33.71261], [16.87415, 33.69805], [16.87774, 33.68301]]}
+walls:
+# Its thickness, 3.5 to 7.75 metres, was measured. How high it stood is an estimate; 3.5 metres of it are left in places. By the 1st century CE it was falling down.
+  - {name: "Wall of the Royal City", from: -240, to: 60, width: 5, height: 7, surface: travertine, points: [[16.939, 33.70981], [16.93833, 33.71147], [16.93739, 33.71093], [16.93709, 33.71077], [16.93629, 33.71043], [16.93623, 33.7086], [16.939, 33.70981]]}
+  - {name: "Wall of the Royal City, worn down", from: 60, to: 400, width: 5, height: 4, surface: travertine, points: [[16.939, 33.70981], [16.93833, 33.71147], [16.93739, 33.71093], [16.93709, 33.71077], [16.93629, 33.71043], [16.93623, 33.7086], [16.939, 33.70981]]}
+  - {name: "Foot of the wall of the Royal City", from: 400, to: now, width: 5, height: 1.8, surface: travertine, points: [[16.939, 33.70981], [16.93833, 33.71147], [16.93739, 33.71093], [16.93709, 33.71077], [16.93629, 33.71043], [16.93623, 33.7086], [16.939, 33.70981]]}
+  - {name: "Wall of the Sun Temple", from: -160, to: 380, width: 2.7, height: 4, surface: brick, points: [[16.93037, 33.72256], [16.92939, 33.72231], [16.92964, 33.72129], [16.93062, 33.72154], [16.93037, 33.72256]]}
+  - {name: "Foot of the wall of the Sun Temple", from: 380, to: now, width: 2.7, height: 0.7, surface: brick, points: [[16.93037, 33.72256], [16.92939, 33.72231], [16.92964, 33.72129], [16.93062, 33.72154], [16.93037, 33.72256]]}
+  - {name: "Bank of the hafir", from: -200, to: now, width: 26, height: 3, surface: bank, points: [[16.92914, 33.72412], [16.92929, 33.72399], [16.92939, 33.72382], [16.92943, 33.72363], [16.9294, 33.72343], [16.92931, 33.72325], [16.92917, 33.72312], [16.92899, 33.72304], [16.9288, 33.72303], [16.92862, 33.72309], [16.92846, 33.72321], [16.92836, 33.72338], [16.92832, 33.72357], [16.92834, 33.72377], [16.92842, 33.72395], [16.92856, 33.72409], [16.92874, 33.72417], [16.92893, 33.72419]]}
+  - {name: "Wall of the upper town of Hamadab", from: -240, to: 370, width: 3, height: 5, surface: brick, points: [[16.91447, 33.69337], [16.91414, 33.69429], [16.91503, 33.69463], [16.91535, 33.6937], [16.91447, 33.69337]]}
+  - {name: "Foot of the wall of Hamadab", from: 370, to: now, width: 3, height: 0.6, surface: brick, points: [[16.91447, 33.69337], [16.91414, 33.69429], [16.91503, 33.69463], [16.91535, 33.6937], [16.91447, 33.69337]]}
+# Streets of the city and tracks across the plain, all of them estimates but the processional way. Today's roads come from OpenStreetMap.
+streets:
+  - {name: "Processional way to Amun", from: 20, to: 390, width: 14, surface: earth, points: [[16.93649, 33.71175], [16.93614, 33.71253], [16.93577, 33.71339], [16.93527, 33.71454]]}
+  - {name: "Street before the processional way", from: -400, to: 20, width: 6, surface: earth, points: [[16.93649, 33.71175], [16.9361, 33.71272], [16.93567, 33.71355], [16.93527, 33.71454]]}
+  - {name: "Way to the Sun Temple", from: -580, to: 900, width: 6, surface: earth, points: [[16.93527, 33.71454], [16.93422, 33.7159], [16.93206, 33.71825], [16.93036, 33.72041], [16.93011, 33.7214]]}
+  - {name: "Way to the pyramids", from: -770, to: 1100, width: 5, surface: earth, points: [[16.93422, 33.7159], [16.93296, 33.7206], [16.93296, 33.72577], [16.93422, 33.72944], [16.93566, 33.73658], [16.93575, 33.74316], [16.9353, 33.74739], [16.9344, 33.74937]]}
+  - {name: "Way to the North Cemetery", from: -240, to: 1100, width: 5, surface: earth, points: [[16.93575, 33.74316], [16.93674, 33.74692], [16.93701, 33.7489], [16.93818, 33.74927], [16.93917, 33.75021]]}
+  - {name: "Main street of the North Mound", from: -770, to: 430, width: 5, surface: earth, points: [[16.94061, 33.71157], [16.93944, 33.71223], [16.93818, 33.7127], [16.93683, 33.71298], [16.93607, 33.71308]]}
+  - {name: "Street across the North Mound", from: -770, to: 430, width: 4, surface: earth, points: [[16.93836, 33.71167], [16.93854, 33.7127], [16.93881, 33.71383], [16.9389, 33.71533]]}
+  - {name: "Main street of the South Mound", from: -770, to: 430, width: 5, surface: earth, points: [[16.93598, 33.71308], [16.9353, 33.7128], [16.93413, 33.71261], [16.93224, 33.71251]]}
+  - {name: "Street across the South Mound", from: -770, to: 430, width: 4, surface: earth, points: [[16.93431, 33.71045], [16.93422, 33.71157], [16.93413, 33.7127], [16.93395, 33.7143]]}
+  - {name: "Street along the Royal City", from: -240, to: 430, width: 6, surface: earth, points: [[16.93953, 33.71063], [16.93836, 33.71167], [16.93728, 33.71115]]}
+  - {name: "Way to the river", from: -770, to: 1500, width: 5, surface: earth, points: [[16.93935, 33.71054], [16.93917, 33.70885], [16.93935, 33.70725]]}
+  - {name: "Way to Hamadab", from: -250, to: 1900, width: 5, surface: earth, points: [[16.93224, 33.71251], [16.92946, 33.71073], [16.92451, 33.70556], [16.91956, 33.69945], [16.91533, 33.69484]]}
+  - {name: "Way to the north", from: -770, to: 1900, width: 5, surface: earth, points: [[16.94061, 33.71157], [16.94187, 33.71214], [16.94609, 33.7159], [16.95599, 33.72013], [16.97038, 33.72342], [16.99196, 33.72624], [17.01894, 33.72906], [17.05131, 33.73188]]}
+  - {name: "Way to the south", from: -240, to: 1900, width: 5, surface: earth, points: [[16.91417, 33.69484], [16.90202, 33.69381], [16.88853, 33.69335], [16.87594, 33.69711], [16.85706, 33.68959], [16.82558, 33.68114]]}
+quarters:
+  - {name: "Nile", at: [16.93485, 33.70311], kind: water, from: -949, to: 1955}
+  - {name: "Nile", at: [16.9344, 33.69475], kind: water, from: 1955, to: now}
+  - {name: "North Mound", at: [16.93899, 33.71345], kind: quarter, from: -949, to: now}
+  - {name: "South Mound", at: [16.93377, 33.71233], kind: quarter, from: -949, to: now}
+  - {name: "North Cemetery", at: [16.93935, 33.74993], kind: quarter, from: -240, to: now}
+  - {name: "South Cemetery", at: [16.93404, 33.75059], kind: quarter, from: -770, to: now}
+  - {name: "West Cemetery", at: [16.93135, 33.72821], kind: quarter, from: -790, to: now}
+  - {name: "Hamadab", at: [16.91372, 33.694], kind: quarter, from: -240, to: now}
+  - {name: "Processional way", at: [16.93575, 33.71345], kind: quarter, from: 20, to: 390}
+  - {name: "Begrawiya", at: [16.94223, 33.71186], kind: quarter, from: 1500, to: now}
+  - {name: "Kabushiya", at: [16.88719, 33.69335], kind: quarter, from: 1700, to: now}
+  - {name: "Wadi el-Hawad", at: [16.87289, 33.71261], kind: water, from: -949, to: now}
+  - {name: "Hafir", at: [16.92887, 33.72361], kind: water, from: -200, to: 400}
