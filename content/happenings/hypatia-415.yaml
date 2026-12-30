@@ -1,0 +1,497 @@
+id: hypatia-415
+name: Hypatia of Alexandria
+kind: event
+checked: true
+city: alexandria
+clock: false
+streets: true
+summary: >-
+  Hypatia teaches philosophy and astronomy in Alexandria, to pagans and Christians alike. Around her the city’s bishops, its governor, its Jews and its
+  crowds fight over who rules the streets. In March 415 a Christian mob kills her in a church. Three writers tell of it, and each of them blames
+  somebody else.
+start: 0391-04-10T09:00
+end: 0418-04-20T18:00
+view: {center: [29.9020, 31.1970], height: 1700, tilt: 50, heading: 10}
+sides:
+  - {id: school, name: Hypatia and her pupils, ink: blue}
+  - {id: church, name: The bishops and their men, ink: purple}
+  - {id: rule, name: The emperor’s officials, ink: gold}
+  - {id: jews, name: The Jews of Alexandria, ink: teal}
+  - {id: temple, name: Worshippers of the old gods, ink: orange}
+  - {id: people, name: People of Alexandria, ink: slate}
+
+places:
+  - {name: Hypatia’s house, at: [29.90265, 31.19691], text: "A guess. Damascius only says that carriages and horses crowded before her door. No source says where it was."}
+  - {name: The Caesareum, at: [29.90020, 31.19960], text: "Begun for Julius Caesar and once a temple of the emperors. By 391 it is a church, the greatest in the city."}
+  - {name: Serapeum, at: [29.89620, 31.18280], text: "The temple of Serapis, on a hill in the south-west. It was one of the most famous in the world."}
+  - {name: Quarter of the Jews, at: [29.91500, 31.20500], text: "Jews had lived in this part of the city since soon after it was founded. Where they lived in 414 is not known, and neither are their synagogues."}
+  - {name: Church named after Alexander, at: [29.90957, 31.20192], text: "It stood somewhere in the city. This place is a guess. John of Nikiu calls it the church of Athanasius."}
+
+units:
+  - id: listeners
+    side: school
+    name: People who stop to listen
+    short: Listeners
+    type: crowd
+    strength: 14
+    track:
+      - {t: 0391-04-10T09:00, at: [29.90172, 31.19625], facing: 246, frontage_m: 9, depth_m: 5, note: "Whoever wants to can listen to her in the street."}
+      - {t: 0391-04-10T12:00, at: [29.90172, 31.19625], facing: 246, frontage_m: 9, depth_m: 5, state: gone}
+  - id: worshippers
+    side: temple
+    name: Pagans in the Serapeum
+    type: crowd
+    strength: 150
+    track:
+      - {t: 0391-06-10T08:00, at: [29.89650, 31.18290], facing: 66, frontage_m: 30, depth_m: 40, state: formed, note: "They have shut themselves in with Christians whom they have taken, and torture some of them."}
+      - {t: 0391-06-18T09:00, at: [29.89650, 31.18290], facing: 66, frontage_m: 30, depth_m: 40, state: gone, note: "The emperor’s letter is read out. They slip away and hide."}
+  - id: soldiers
+    side: rule
+    name: Soldiers of Egypt’s garrison
+    short: Soldiers
+    type: infantry
+    strength: 80
+    track:
+      - {t: 0391-06-10T08:00, at: [29.89735, 31.18325], facing: 246, frontage_m: 20, depth_m: 8, state: formed, note: "They stand before the hill and do not attack. The officials have asked the emperor what to do."}
+      - {t: 0391-07-01T08:40, at: [29.89735, 31.18325], facing: 246, frontage_m: 20, depth_m: 8, note: "They go up into the temple with the bishop."}
+      - {t: 0391-07-01T08:43, at: [29.89640, 31.18290], facing: 246, frontage_m: 14, depth_m: 8}
+      - {t: 0391-07-01T09:00, at: [29.89640, 31.18290], facing: 246, frontage_m: 14, depth_m: 8, note: "One of them strikes the god’s statue in the jaw with an axe."}
+      - {t: 0391-07-01T18:00, at: [29.89640, 31.18290], facing: 246, frontage_m: 14, depth_m: 8, state: gone}
+  - id: christians-serapeum
+    side: church
+    name: Christians and monks
+    type: crowd
+    strength: 120
+    track:
+      - {t: 0391-07-01T08:30, at: [29.89560, 31.18255], facing: 66, frontage_m: 24, depth_m: 22, note: "People have said that the sky will fall if a hand touches the god. It does not."}
+      - {t: 0391-07-01T18:00, at: [29.89560, 31.18255], facing: 66, frontage_m: 24, depth_m: 22, state: gone, note: "They drag the pieces of the statue away and burn them."}
+  - id: pupils
+    side: school
+    name: Her pupils
+    type: crowd
+    strength: 10
+    track:
+      - {t: 0395-10-05T08:00, at: [29.90268, 31.19695], frontage_m: 6, depth_m: 5, indoors: true, note: "Rich young men from Egypt, Libya and Syria. All whom we know by name are Christians, or become so."}
+      - {t: 0395-10-05T18:00, at: [29.90268, 31.19695], frontage_m: 6, depth_m: 5, state: gone}
+  - id: cyril-crowd
+    side: church
+    name: Cyril’s followers
+    type: crowd
+    strength: 150
+    track:
+      - {t: 0412-10-17T08:00, at: [29.89955, 31.19935], facing: 70, frontage_m: 14, depth_m: 34, note: "For three days they have fought the followers of the other candidate in the streets."}
+      - {t: 0412-10-17T18:00, at: [29.89955, 31.19935], facing: 70, frontage_m: 14, depth_m: 34, state: gone}
+      - {t: 0414-10-25T05:40, at: [29.89955, 31.19935], facing: 70, frontage_m: 14, depth_m: 40, note: "An immense crowd gathers round the bishop as it grows light."}
+      - {t: 0414-10-25T06:00, at: [29.89955, 31.19935], frontage_m: 14, depth_m: 40, state: moving}
+      - {t: 0414-10-25T06:28, at: [29.91530, 31.20408], frontage_m: 14, depth_m: 40, note: "They take the synagogues and rob the houses. The bishop lets them."}
+      - {t: 0414-10-25T17:00, at: [29.91530, 31.20408], frontage_m: 14, depth_m: 40, state: gone}
+  - id: theatre-crowd
+    side: people
+    name: The audience
+    type: crowd
+    strength: 300
+    track:
+      - {t: 0414-10-17T14:00, at: [29.90412, 31.19460], facing: 336, frontage_m: 26, depth_m: 12, note: "It is a Saturday. Among them are many Jews, who do not work today and have come for the dancers."}
+      - {t: 0414-10-17T17:00, at: [29.90412, 31.19460], facing: 336, frontage_m: 26, depth_m: 12, state: gone}
+  - id: ambushed
+    side: people
+    name: Christians who run to save a church
+    short: Christians in the street
+    type: crowd
+    strength: 30
+    track:
+      - {t: 0414-10-25T01:00, at: [29.90759, 31.19842], frontage_m: 5, depth_m: 12, state: moving, note: "They have heard a cry that the church is burning."}
+      - {t: 0414-10-25T01:07, at: [29.90975, 31.20150], frontage_m: 8, depth_m: 10, state: routed, note: "There is no fire. Men fall upon them in the dark, and many are killed."}
+      - {t: 0414-10-25T02:00, at: [29.90975, 31.20150], frontage_m: 8, depth_m: 10, state: gone}
+  - id: attackers
+    side: jews
+    name: Armed men with rings of palm bark
+    short: Men with palm rings
+    type: crowd
+    strength: 40
+    track:
+      - {t: 0414-10-25T00:40, at: [29.90990, 31.20205], facing: 160, frontage_m: 10, depth_m: 6, note: "They know each other in the dark by the rings on their fingers. So Socrates Scholasticus tells it."}
+      - {t: 0414-10-25T02:00, at: [29.90990, 31.20205], facing: 160, frontage_m: 10, depth_m: 6, state: gone}
+  - id: families
+    side: jews
+    name: Jewish families driven out
+    type: crowd
+    strength: 300
+    track:
+      - {t: 0414-10-25T05:00, at: [29.91591, 31.20433], frontage_m: 14, depth_m: 40, note: "Most of these families have had no part in what happened in the night."}
+      - {t: 0414-10-25T07:00, at: [29.91591, 31.20433], frontage_m: 14, depth_m: 40, state: moving, note: "They are driven from their homes with nothing."}
+      - {t: 0414-10-25T07:18, at: [29.92200, 31.20391], frontage_m: 10, depth_m: 70, state: moving, note: "They leave by the eastern gate."}
+      - {t: 0414-10-25T08:20, at: [29.96000, 31.21900], frontage_m: 14, depth_m: 90, note: "They scatter, some in one direction and some in another."}
+      - {t: 0414-10-25T18:00, at: [29.96000, 31.21900], frontage_m: 14, depth_m: 90, state: gone}
+  - id: envoys
+    side: church
+    name: Cyril’s messengers
+    type: crowd
+    strength: 4
+    track:
+      - {t: 0414-11-20T08:30, at: [29.89953, 31.19934], frontage_m: 3, depth_m: 3, note: "The people have pressed Cyril to make peace. He sends to Orestes, and holds out the book of the Gospels to him."}
+      - {t: 0414-11-20T08:40, at: [29.89953, 31.19934], frontage_m: 3, depth_m: 3}
+      - {t: 0414-11-20T08:58, at: [29.90755, 31.19840], frontage_m: 3, depth_m: 3, note: "Orestes will not be reconciled."}
+      - {t: 0414-11-20T12:00, at: [29.90755, 31.19840], frontage_m: 3, depth_m: 3, state: gone}
+  - id: monks
+    side: church
+    name: Monks from Nitria
+    type: crowd
+    strength: 500
+    track:
+      - {t: 0415-01-20T07:30, at: [29.87960, 31.18777], frontage_m: 12, depth_m: 60, note: "About five hundred monks from the desert come in by the western gate. They want to fight for Cyril."}
+      - {t: 0415-01-20T08:10, at: [29.90440, 31.19721], frontage_m: 9, depth_m: 80, note: "They call the governor a pagan and an idolater."}
+      - {t: 0415-01-20T10:00, at: [29.90440, 31.19721], frontage_m: 9, depth_m: 80, state: routed, note: "The people of the city drive them off."}
+      - {t: 0415-01-20T10:40, at: [29.87960, 31.18777], frontage_m: 12, depth_m: 80, state: gone}
+  - id: rescuers
+    side: people
+    name: People who save the governor
+    type: crowd
+    strength: 200
+    track:
+      - {t: 0415-01-20T09:52, at: [29.90900, 31.19896], frontage_m: 12, depth_m: 34, state: moving, note: "Ordinary Alexandrians, most of them Christians by now, run to help him."}
+      - {t: 0415-01-20T09:57, at: [29.90570, 31.19770], frontage_m: 12, depth_m: 34}
+      - {t: 0415-01-20T18:00, at: [29.90570, 31.19770], frontage_m: 12, depth_m: 34, state: gone}
+  - id: visitors
+    side: people
+    name: Visitors at her door
+    type: crowd
+    strength: 30
+    track:
+      - {t: 0415-02-10T09:00, at: [29.90296, 31.19666], facing: 336, frontage_m: 18, depth_m: 8, note: "Men and horses push before the house. Some arrive, some leave, some stand about."}
+      - {t: 0415-02-10T12:00, at: [29.90296, 31.19666], facing: 336, frontage_m: 18, depth_m: 8, state: gone}
+  - id: mob
+    side: church
+    name: Peter and his men
+    type: crowd
+    strength: 40
+    commander: peter
+    track:
+      - {t: 0415-03-08T16:30, at: [29.90442, 31.19722], frontage_m: 10, depth_m: 8, note: "They wait in her way home. A reader of the church named Peter leads them."}
+      - {t: 0415-03-08T17:00, at: [29.90442, 31.19722], frontage_m: 10, depth_m: 8, state: moving, note: "They stop her carriage and pull her out."}
+      - {t: 0415-03-08T17:12, at: [29.89953, 31.19934], frontage_m: 8, depth_m: 8, state: moving}
+      - {t: 0415-03-08T17:14, at: [29.90020, 31.19960], frontage_m: 8, depth_m: 8, indoors: true, note: "They take her into the church."}
+      - {t: 0415-03-08T19:00, at: [29.90020, 31.19960], frontage_m: 8, depth_m: 8, state: gone, note: "They burn her body at a place called Cinaron. Nobody knows where that was."}
+  - id: carriage
+    side: school
+    name: Hypatia’s carriage
+    type: baggage
+    track:
+      - {t: 0415-03-08T16:54, at: [29.90910, 31.19900], frontage_m: 3, depth_m: 6}
+      - {t: 0415-03-08T17:00, at: [29.90470, 31.19733], frontage_m: 3, depth_m: 6, note: "She was on her way home."}
+      - {t: 0415-03-08T19:00, at: [29.90470, 31.19733], frontage_m: 3, depth_m: 6, state: gone}
+  - id: parabalani
+    side: church
+    name: Men who carry the sick
+    short: The parabalani
+    type: crowd
+    strength: 60
+    track:
+      - {t: 0416-10-20T08:00, at: [29.89955, 31.19935], facing: 160, frontage_m: 14, depth_m: 16, note: "They are called parabalani. They nurse and carry the sick for the church, and the city is afraid of them."}
+      - {t: 0418-02-28T18:00, at: [29.89955, 31.19935], facing: 160, frontage_m: 14, depth_m: 16, note: "There are now to be six hundred of them, and the bishop chooses them again."}
+      - {t: 0418-04-20T18:00, at: [29.89955, 31.19935], facing: 160, frontage_m: 14, depth_m: 16, state: gone}
+  - id: students
+    side: school
+    name: Students of philosophy
+    type: crowd
+    strength: 12
+    track:
+      - {t: 0418-04-20T08:00, at: [29.90172, 31.19625], facing: 246, frontage_m: 8, depth_m: 5, note: "Young men still come to Alexandria to study philosophy, from pagan and Christian families."}
+      - {t: 0418-04-20T18:00, at: [29.90172, 31.19625], facing: 246, frontage_m: 8, depth_m: 5, state: gone}
+
+people:
+  - id: hypatia
+    name: Hypatia
+    role: Philosopher and mathematician
+    side: school
+    track:
+      - {t: 0391-04-10T09:00, at: [29.90158, 31.19619], note: "She walks through the middle of the city in the plain cloak of a philosopher and explains Plato and Aristotle."}
+      - {t: 0391-04-10T12:00, at: [29.90158, 31.19619]}
+      - {t: 0391-04-10T12:03, at: [29.90265, 31.19691], indoors: true}
+      - {t: 0395-10-05T08:00, at: [29.90265, 31.19691], indoors: true, note: "She teaches a small circle at home."}
+      - {t: 0402-05-01T08:00, at: [29.90265, 31.19691], indoors: true, note: "A letter has come from Synesius. He asks her to have an instrument made."}
+      - {t: 0413-03-01T08:00, at: [29.90265, 31.19691], indoors: true, note: "Another letter has come. Synesius is ill, and asks her to help two young men."}
+      - {t: 0415-02-10T09:00, at: [29.90265, 31.19691], indoors: true, note: "Governors new to the city pay their first visit to her."}
+      - {t: 0415-03-08T14:00, at: [29.90265, 31.19691], indoors: true}
+      - {t: 0415-03-08T16:54, with: carriage}
+      - {t: 0415-03-08T17:00, with: carriage}
+      - {t: 0415-03-08T17:01, with: mob}
+      - {t: 0415-03-08T17:14, with: mob}
+    events:
+      - {t: 0415-03-08T14:01, kind: leaves}
+      - {t: 0415-03-08T17:20, kind: killed, text: "She is killed in the church."}
+  - id: theon
+    name: Theon
+    role: Her father, a mathematician
+    side: school
+    later: "His editions of Euclid and Ptolemy were copied for more than a thousand years. When he died is not known."
+    track:
+      - {t: 0391-04-10T09:00, at: [29.90272, 31.19698], indoors: true, note: "He writes on Ptolemy’s astronomy. At the head of one part he puts that his daughter Hypatia, the philosopher, has revised the text."}
+      - {t: 0395-10-05T18:00, at: [29.90272, 31.19698], indoors: true}
+    events:
+      - {t: 0395-10-05T18:01, kind: leaves}
+  - id: synesius
+    name: Synesius of Cyrene
+    role: Her pupil, a rich man from Libya
+    side: school
+    later: "He became bishop of Ptolemais in Libya, though he told the church that he would keep his wife and his doubts. His letters to Hypatia are the only words to her that we have. The last ones are from about 413, and he probably did not live to hear of her death."
+    track:
+      - {t: 0395-10-05T08:00, at: [29.90262, 31.19688], indoors: true, note: "He has come from Cyrene to study with her."}
+      - {t: 0395-10-05T18:00, at: [29.90262, 31.19688], indoors: true}
+    events:
+      - {t: 0395-10-05T18:01, kind: leaves, text: "He goes home to Libya, and writes to her."}
+  - id: olympius
+    name: Olympius
+    role: A philosopher among the men in the Serapeum
+    side: temple
+    track:
+      - {t: 0391-06-10T08:00, at: [29.89650, 31.18298], note: "He tells the others to die for the gods of their fathers. The statues may perish, he says, but the powers that lived in them have flown to heaven."}
+      - {t: 0391-06-17T22:00, at: [29.89650, 31.18298]}
+    events:
+      - {t: 0391-06-17T22:01, kind: leaves, text: "He slips out in the night and takes a ship to Italy."}
+  - id: theophilus
+    name: Theophilus
+    role: Bishop of Alexandria
+    side: church
+    track:
+      - {t: 0391-07-01T08:30, at: [29.89600, 31.18272], note: "He had asked the emperor for the order to pull the temples down."}
+      - {t: 0391-07-01T18:00, at: [29.89600, 31.18272]}
+      - {t: 0412-10-12T08:00, at: [29.90025, 31.19962], indoors: true, note: "He is dying."}
+    events:
+      - {t: 0391-07-01T18:01, kind: leaves}
+      - {t: 0412-10-15T09:00, kind: killed, text: "He dies after twenty-seven years as bishop."}
+  - id: cyril
+    name: Cyril
+    role: Nephew of Theophilus, then bishop of Alexandria
+    side: church
+    later: "He stayed bishop until his death in 444, and his writings on Christ shaped the teaching of the church. Orthodox, Catholic and Coptic Christians honour him as a saint."
+    track:
+      - {t: 0412-10-17T09:00, at: [29.90020, 31.19958], indoors: true, note: "He takes his uncle’s seat."}
+      - {t: 0414-10-25T05:58, at: [29.90020, 31.19958], indoors: true}
+      - {t: 0414-10-25T06:00, with: cyril-crowd, note: "He goes at the head of the crowd."}
+      - {t: 0414-10-25T12:00, with: cyril-crowd}
+      - {t: 0414-11-20T08:00, at: [29.90020, 31.19958], indoors: true, note: "He has written to the emperor about the crimes of the Jews. Orestes has written about Cyril."}
+      - {t: 0415-01-22T10:00, at: [29.90020, 31.19958], indoors: true, note: "He buries the monk Ammonius as a martyr. Many Christians think that this is wrong."}
+      - {t: 0415-02-10T09:20, at: [29.90020, 31.19958], indoors: true}
+      - {t: 0415-02-10T09:32, at: [29.90240, 31.19644], note: "He passes a house, sees the crowd at the door and asks who lives there. So Damascius tells it, a hundred years afterwards."}
+      - {t: 0415-02-10T09:50, at: [29.90240, 31.19644]}
+      - {t: 0415-02-10T10:02, at: [29.90020, 31.19958], indoors: true}
+      - {t: 0418-04-20T18:00, at: [29.90020, 31.19958], indoors: true}
+    events:
+      - {t: 0414-10-25T12:01, kind: leaves}
+  - id: orestes
+    name: Orestes
+    role: Prefect, the emperor’s governor of Egypt
+    side: rule
+    mounted: true
+    later: "Nothing more is known of him after the death of Hypatia."
+    track:
+      - {t: 0414-10-17T14:00, at: [29.90403, 31.19471], note: "He makes known new rules for the shows."}
+      - {t: 0414-10-17T17:00, at: [29.90403, 31.19471]}
+      - {t: 0414-11-20T08:00, at: [29.90765, 31.19850], indoors: true, note: "He is angry that the city has lost so many of its people in a day."}
+      - {t: 0414-11-20T12:00, at: [29.90765, 31.19850], indoors: true}
+      - {t: 0415-01-20T09:44, at: [29.90850, 31.19877], note: "He drives through the city."}
+      - {t: 0415-01-20T09:47, at: [29.90510, 31.19748], note: "He shouts that he is a Christian, baptised by the bishop of Constantinople."}
+      - {t: 0415-01-20T09:58, at: [29.90510, 31.19748]}
+      - {t: 0415-01-20T10:06, at: [29.90850, 31.19877]}
+    events:
+      - {t: 0414-10-17T15:00, kind: action, text: "He has the teacher Hierax seized and tortured in front of everybody."}
+      - {t: 0414-10-17T17:01, kind: leaves}
+      - {t: 0414-11-20T12:01, kind: leaves}
+      - {t: 0415-01-20T09:50, kind: wounded, text: "A stone hits him on the head. Most of his guards run away."}
+      - {t: 0415-01-20T10:07, kind: leaves}
+  - id: hierax
+    name: Hierax
+    role: A schoolteacher who claps loudest at Cyril’s sermons
+    side: church
+    track:
+      - {t: 0414-10-17T14:10, at: [29.90409, 31.19467], note: "He has come to hear the new rules for the bishop. Jews in the audience shout that he is there to stir up trouble."}
+      - {t: 0414-10-17T16:00, at: [29.90409, 31.19467]}
+    events:
+      - {t: 0414-10-17T15:01, kind: wounded, text: "He is tortured in the theatre."}
+      - {t: 0414-10-17T16:01, kind: leaves}
+  - id: adamantius
+    name: Adamantius
+    role: A Jewish doctor
+    side: jews
+    later: "He is the only one of the Jews who were driven out whose name we know. He was baptised in Constantinople, came back to Alexandria and lived there."
+    track:
+      - {t: 0414-10-25T05:00, with: families}
+      - {t: 0414-10-25T17:59, with: families}
+    events:
+      - {t: 0414-10-25T18:00, kind: leaves, text: "He makes for Constantinople."}
+  - id: ammonius
+    name: Ammonius
+    role: A monk from the desert
+    side: church
+    track:
+      - {t: 0415-01-20T07:30, with: monks}
+      - {t: 0415-01-20T09:49, with: monks}
+      - {t: 0415-01-20T09:52, at: [29.90500, 31.19746]}
+      - {t: 0415-01-20T10:30, at: [29.90500, 31.19746]}
+    events:
+      - {t: 0415-01-20T09:50, kind: action, text: "He throws the stone."}
+      - {t: 0415-01-20T09:55, kind: captured, text: "The people seize him and hand him to the governor."}
+      - {t: 0415-01-20T16:00, kind: killed, text: "He dies under torture, by the governor’s order."}
+  - id: peter
+    name: Peter
+    role: A reader of the church
+    side: church
+    later: "No source says that he was punished."
+    track:
+      - {t: 0415-03-08T16:30, with: mob, note: "Socrates calls him a reader. John of Nikiu calls him a magistrate and “a perfect believer”."}
+      - {t: 0415-03-08T18:59, with: mob}
+    events:
+      - {t: 0415-03-08T19:00, kind: leaves}
+
+moments:
+  - t: 0391-04-10T09:00
+    title: The teacher
+    view: {center: [29.90190, 31.19640], height: 260, tilt: 58, heading: 40}
+    city_year: 390
+    body:
+      - "A woman in a philosopher’s plain cloak walks through the middle of Alexandria and explains Plato to anyone who asks. She is Hypatia. Her father Theon is the city’s best-known mathematician, and she has gone further than he has, a later writer says."
+      - "She works on the hardest books of the time. Theon’s edition of Ptolemy’s astronomy says that part of the text was “revised by my daughter Hypatia, the philosopher”. She has written on cones and on the algebra of Diophantus. She never marries."
+    facts: [["Born", "between about 350 and 370"], ["Told by", "Damascius, about a hundred years after her, and Theon’s own title"]]
+    doubt: "Everything that she wrote under her own name is lost. What of her work lives on in other men’s books is debated. The day and the place of this walk stand for many."
+  - t: 0391-06-10T09:00
+    title: The god’s last days
+    view: {center: [29.89650, 31.18300], height: 420, tilt: 55, heading: 15}
+    body:
+      - "Alexandria is becoming a Christian city. The bishop, Theophilus, has temples cleared and has the secret things found in them carried through the streets, for people to laugh at. Pagans attack the Christians, and there are dead on both sides, more of them Christians."
+      - "Then the pagans shut themselves up in the Serapeum, the great temple on the hill. Two of their teachers are priests and grammarians. One of them, Helladius, will boast that he killed nine men that day. The emperor writes that the pagans may go free, but that their temples must fall."
+    facts: [["Told by", "the Christians Rufinus, Sozomen and Socrates Scholasticus"]]
+    doubt: "The year may have been 391 or 392. None of the sources names Hypatia here. She taught a philosophy that needed no temple."
+  - t: 0391-07-01T09:00
+    title: The statue falls
+    view: {center: [29.89620, 31.18290], height: 340, tilt: 56, heading: -20}
+    city_year: 391
+    body:
+      - "Serapis is a huge figure of wood covered with metal. It is said that the sky will fall if a man lays hands on him. A soldier swings his axe at the god’s jaw. Nothing happens. The crowd shouts, and the statue goes to the fire in pieces."
+      - "Books had once been kept in the halls round the temple. Whether any were left to burn in 391 is not known. No witness of its end speaks of a library. This was not the famous Library of Alexandria, which had been gone for a long time."
+    facts: [["Told by", "Rufinus, and the pagan Eunapius, who says that the soldiers fought only statues"]]
+    doubt: "Films and novels have put Hypatia among the books in the Serapeum. No source does."
+  - t: 0395-10-05T09:00
+    title: A circle of friends
+    view: {center: [29.90285, 31.19680], height: 260, tilt: 56, heading: -25}
+    body:
+      - "Young men of rich families come from far away to study with her. One is Synesius, from Cyrene in Libya. He calls her “the lady who legitimately presides over the mysteries of philosophy”. Those who have studied with her stay friends for life."
+      - "They learn mathematics and the stars, as steps towards understanding the One, from which everything comes. They are mostly Christians. She is a pagan. That does not seem to have mattered to any of them."
+    facts: [["Told by", "Synesius, letter 137, in Augustine FitzGerald’s translation"]]
+    doubt: "When Synesius studied with her is an estimate, the 390s. No woman is known among her pupils."
+  - t: 0402-05-01T09:00
+    title: A letter from Libya
+    view: {center: [29.90275, 31.19700], height: 230, tilt: 54, heading: 20}
+    body:
+      - "Synesius writes for years. He asks her to have an instrument made that measures how heavy water is. He sends a friend a star chart of silver, an astrolabe, and says that she helped him design it. He sends her two books, and will not publish one of them unless she approves."
+      - "In another letter he compares cities. Athens lives on its old name, he writes, and sells honey. In his day it is Egypt that has the crop of wisdom, from Hypatia."
+    facts: [["Letters to her that survive", "seven"], ["Told by", "Synesius, letters 15, 136 and 154, and his essay on the astrolabe"]]
+    doubt: "Her answers are lost. The years of the letters are estimates, and here they are told together."
+  - t: 0412-10-17T09:00
+    title: A new bishop
+    view: {center: [29.89975, 31.19940], height: 420, tilt: 54, heading: 40}
+    body:
+      - "Theophilus has died. Two men want his place, his nephew Cyril and an archdeacon, Timothy. The commander of the troops backs Timothy. After three days of fighting in the streets, Cyril is made bishop."
+      - "The bishop of Alexandria commands more than sermons. He sends out grain, he feeds the poor, and hundreds of men who nurse the sick obey him. Cyril begins by closing the churches of a small strict sect, the Novatians, and taking what they own."
+    facts: [["Theophilus dies", "15 October 412"], ["Told by", "Socrates Scholasticus"]]
+    doubt: "Socrates lived in Constantinople and disliked Cyril. He was fond of the Novatians, and some think that he was one."
+  - t: 0413-03-01T09:00
+    title: “You always have power”
+    view: {center: [29.90285, 31.19690], height: 240, tilt: 56, heading: -10}
+    body:
+      - "Synesius has become a bishop himself. His children have died, raiders burn his province, and he writes to Hypatia from his bed. He calls her “mother, sister, teacher, and withal benefactress”."
+      - "Then he asks for a favour. Two young men have lost their property. Could she speak for them to her friends, private men and officials? “You always have power, and long may you have it and make good use of that power.”"
+    facts: [["Told by", "Synesius, letters 10, 16 and 81"]]
+    doubt: "The letters are commonly dated to 413. They are the last trace of him."
+  - t: 0414-10-17T15:00
+    title: Trouble at the theatre
+    view: {center: [29.90400, 31.19490], height: 200, tilt: 56, heading: 160}
+    body:
+      - "The emperor’s governor in Egypt is Orestes, a Christian. He thinks that the bishops take more and more of what is his to decide. On a Saturday he makes known new rules for the dancing shows. Many Jews are in the theatre, for it is their day of rest."
+      - "They see Hierax, a schoolteacher who always applauds Cyril, and shout that he has come to start a riot. Orestes has him tortured on the spot. Cyril sends for the leaders of the Jews and threatens them."
+    facts: [["Told by", "Socrates Scholasticus and John of Nikiu"]]
+    doubt: "The year is an estimate, 414 or early 415. Which theatre it was is not known. The small one shown still stands, and was dug up in the 1960s."
+  - t: 0414-10-25T01:03
+    title: A cry of fire
+    view: {center: [29.90930, 31.20090], height: 420, tilt: 54, heading: 30}
+    body:
+      - "One night there are shouts in the streets that a church is on fire. Christians run out to save it. There is no fire. Armed Jews are waiting for them, says Socrates, and know each other by rings of palm bark. Many Christians are killed."
+      - "Both tellers of this are Christians, and both write harshly of Jews. No Jewish account of the night survives. How many people had a part in it, and how many died, is not told."
+    facts: [["Told by", "Socrates Scholasticus, about 25 years later, and John of Nikiu, nearly 300 years later"]]
+    doubt: "Many historians think that something of this kind took place. They cannot say how much of the plot is true, because nobody asked the accused."
+  - t: 0414-10-25T07:02
+    title: Driven out
+    view: {center: [29.91850, 31.20380], height: 700, tilt: 52, heading: 60}
+    body:
+      - "At daybreak Cyril leads an immense crowd to the synagogues. They take them over, drive the Jews out of the city and carry off what is in their houses. He asks no judge."
+      - "Jews have lived in Alexandria since the days of Alexander, more than seven hundred years. The Greek Bible was made here by them. Now families walk out of the gate, “stripped of all they possessed, and dispersed some in one direction and some in another”."
+    facts: [["The one whose name we know", "Adamantius, a doctor"], ["Told by", "Socrates Scholasticus"]]
+    doubt: "John of Nikiu says that only the killers were expelled. It is not known how many had to go. Jews lived in Alexandria again, or still, when the Arabs took it in 642. The gate shown is a guess."
+  - t: 0414-11-20T08:50
+    title: Two letters to the emperor
+    view: {center: [29.90380, 31.19830], height: 800, tilt: 52, heading: 25}
+    body:
+      - "Orestes writes to the emperor, who is a boy of thirteen in Constantinople. Cyril writes too. The people of the city want the two to make peace, and Cyril holds out the Gospels to the governor. Orestes will not have it. To take the book would be to bow to the bishop."
+      - "Christians have begun to say that somebody keeps Orestes from making peace. They mean Hypatia, whom he often goes to see."
+    facts: [["The emperor", "Theodosius II, born in 401"], ["Told by", "Socrates Scholasticus"]]
+    doubt: "What Orestes and Hypatia talked about nobody tells. Why Orestes refused the book is what historians think, not what a source says."
+  - t: 0415-01-20T09:49
+    title: The stone
+    view: {center: [29.90520, 31.19760], height: 300, tilt: 56, heading: 30}
+    body:
+      - "Five hundred monks come in from the desert to stand by Cyril. They meet Orestes in his chariot and shout that he is a pagan. He calls back that he is baptised. One of them, Ammonius, throws a stone. It hits the governor on the head, and he is covered in blood."
+      - "His guards run. The people of Alexandria do not. They drive off the monks and hand Ammonius over. Orestes has him tortured so hard that he dies. Cyril buries him in a church as a martyr, and calls him the Admirable."
+    facts: [["Told by", "Socrates Scholasticus"]]
+    doubt: "Socrates adds that sober-minded Christians would not call Ammonius a martyr, and that Cyril let the matter rest. The day is an estimate."
+  - t: 0415-02-10T09:32
+    title: The crowd at the door
+    view: {center: [29.90280, 31.19670], height: 200, tilt: 58, heading: 15}
+    body:
+      - "One day Cyril passes a house with a great press of men and horses before it. Whose is it, he asks. The philosopher Hypatia’s, he is told. She is receiving visitors. “His soul was bitten”, writes Damascius, and he began to plan her death."
+      - "Damascius was a pagan philosopher and wrote about a hundred years later. He hated what the Christians had done to people like himself. But he may be right about the envy. In this city even governors pay their first visit to her."
+    facts: [["Told by", "Damascius, as copied in a Byzantine lexicon, the Suda"]]
+    doubt: "Socrates Scholasticus, who disliked Cyril, does not say that he ordered it. He blames men who believed a rumour, and says that the deed brought shame on Cyril and the whole church of Alexandria."
+  - t: 0415-03-08T16:58
+    title: March 415
+    view: {center: [29.90500, 31.19770], height: 440, tilt: 54, heading: 20}
+    body:
+      - "It is Lent. Hypatia is on her way home in her carriage. A band of men led by a reader of the church, Peter, stops it and drags her out. They take her to the Caesareum, once a temple, now the city’s great church. There they strip her and kill her. Then they burn her body outside. She is perhaps fifty, perhaps over sixty."
+      - "“Surely nothing can be farther from the spirit of Christianity than the allowance of massacres, fights, and transactions of that sort”, writes Socrates, a Christian. John of Nikiu, a bishop, sees it otherwise. To him she was a witch who had enchanted the governor, and her killers were good believers."
+    facts: [["The weapon", "ostraka, a Greek word for tiles, potsherds and shells"], ["Told by", "Socrates Scholasticus, Damascius and John of Nikiu"]]
+    doubt: "Socrates gives the month and the year, not the day, and 8 March is only a common guess. The word ostraka most likely means roof tiles or broken pots here. Oyster shells come from later retellings. John says that she was fetched from her chair and dragged through the streets."
+  - t: 0416-10-20T09:00
+    title: Who pays?
+    view: {center: [29.89985, 31.19950], height: 300, tilt: 55, heading: 60}
+    body:
+      - "Nobody is known to have been punished. A courtier took a bribe, says Damascius, and the emperor let the matter drop."
+      - "But in the autumn of 416 a law reaches Alexandria. The city council has complained of the terror of the parabalani, the men who nurse the sick for the bishop. There may be no more than five hundred of them now. The governor will choose them, and they must stay away from theatres, courts and the council."
+      - "Sixteen months later the emperor takes most of it back. There may be six hundred, and the bishop will choose them."
+    facts: [["The laws", "Theodosian Code 16.2.42, autumn 416, and 16.2.43, 3 February 418"]]
+    doubt: "The law does not name Hypatia, and no source says that parabalani killed her. Many historians suspect it, and others do not."
+  - t: 0418-04-20T09:00
+    title: What others made of her
+    view: {center: [29.90250, 31.19700], height: 1100, tilt: 52, heading: 10}
+    body:
+      - "Philosophy does not end with her. For two hundred years more, pagans and Christians teach it in Alexandria. Their lecture halls have been dug up beside the small theatre."
+      - "But each age tells her story for its own ends. Something of her may live on in the legend of Saint Catherine, a learned Christian girl of Alexandria whom pagans kill. In 1720 John Toland uses her death against the clergy, and Voltaire follows him. Charles Kingsley’s novel of 1853 makes her young, lovely and nearly a convert. In 1908 Elbert Hubbard prints fine sayings of hers that he has made up. They are still passed around. A film of 2009, Agora, lets her find out how the planets move."
+      - "What the sources give is a woman past her youth who was the best teacher in her city, and whom people trusted."
+    facts: [["Sayings of hers that survive", "none in her own writing"], ["Told by", "her afterlife is told in the article on Hypatia in Wikipedia"]]
+    doubt: "How old she was when she died is not known. Neither is what she looked like. Every portrait of her is made up."
+
+notes:
+  - "Three accounts tell of her death. Socrates Scholasticus was a Christian of Constantinople who wrote about 25 years later. Damascius was a pagan philosopher of about 500 to 530. John of Nikiu was an Egyptian bishop of the late 7th century, and we have him only through a translation of a translation."
+  - "The sources give the years 391 and 412 and the month of March 415. The other days, all hours and all ways through the streets are estimates."
+  - "Her house, the governor’s palace, the bishop’s house, the synagogues and the church where the alarm was raised have not been found. The places shown are guesses, and the 3D city does not have them."
+  - "No Jewish writer tells what happened to the Jews of Alexandria. Both tellers are Christians who thought that they deserved it."
+sources:
+  - {title: "Socrates Scholasticus, Church History, book 7, chapters 7 and 13 to 15", url: "https://www.newadvent.org/fathers/26017.htm"}
+  - {title: "Socrates Scholasticus, Church History, book 5, chapters 16 and 17", url: "https://www.newadvent.org/fathers/26015.htm"}
+  - {title: "Sozomen, Church History, book 7, chapter 15", url: "https://www.newadvent.org/fathers/26027.htm"}
+  - {title: "John of Nikiu, Chronicle, chapter 84, translated by R. H. Charles", url: "https://www.tertullian.org/fathers/nikiu2_chronicle.htm"}
+  - {title: "The Suda on Hypatia, with Damascius, Suda On Line", url: "https://www.cs.uky.edu/~raphael/sol/sol-html/"}
+  - {title: "Synesius, letters to Hypatia and others, translated by Augustine FitzGerald, Livius", url: "https://www.livius.org/sources/content/synesius/"}
+  - {title: "The laws on the parabalani in Clyde Pharr’s translation, with notes by Roger Pearse", url: "https://roger-pearse.com/weblog/2017/11/03/parabalani-an-early-order-of-male-nurses-or-cyrils-goon-squad/"}
+  - {title: "Eunapius, Lives of the Philosophers, translated by Wilmer Wright", url: "https://www.tertullian.org/fathers/eunapius_02_text.htm"}
+  - {title: "Hypatia, Wikipedia", url: "https://en.wikipedia.org/wiki/Hypatia"}
+  - {title: "Serapeum of Alexandria, Wikipedia", url: "https://en.wikipedia.org/wiki/Serapeum_of_Alexandria"}
+  - {title: "Alexandria, Jewish Virtual Library", url: "https://jewishvirtuallibrary.org/alexandria"}
