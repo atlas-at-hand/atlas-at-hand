@@ -150,6 +150,7 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Sobieski in Moldavia:** some dates of 1686 come from a blog. Replace them with those of a scholarly source. Rupert's and Montrose's steps follow their admirers Scott, Wishart and Gordon, so read modern historians. *Suggested place.*
 - [ ] **Athens, Alexandria and Florence for their stories:** Athens lacks the huts between the Long Walls, a fountain house, the Eleusinion and the mass grave at Kerameikos. Alexandria lacks the governor's palace, a synagogue and the bishop's house. Florence draws the hall of 1495 as large as the later wings of the dukes, and lacks the pyramid of the bonfire and the platform of the ordeal. *Suggested place.*
 - [ ] **Nanjing and Budapest for their stories:** Nanjing lacks Drum Tower Hospital, 5 Ninghai Road, the Japanese embassy and the burnt shopping streets of December 1937. Budapest shows no damage of 1956 and lacks the Yugoslav embassy. Landmarks change only by whole years, so Stalin's statue still stands while the crowd pulls it down. *Suggested place.*
+- [ ] **Maldon, Stiklestad and Stamford Bridge:** read Historic England's reports, the Legendary Saga and the Passio Olavi, then check the stories. Follow the metal finds near Low Catton once they are published. The French of the Norwegian invasion of 1066 is poor. Harald Hardrada, Olaf Haraldsson and Cnut could be commanders. *Suggested place.*
 
 ## Priority 3: open to everyone
 
