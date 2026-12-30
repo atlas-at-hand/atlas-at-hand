@@ -1,29 +1,108 @@
 id: tuareg-capture-of-timbuktu
 name: Tuareg capture of Timbuktu
 start: "1433"
-end: "1468-01"
-tier: C
-summary: "The end of Malian rule in Timbuktu and the town’s decades under the Maghsharen Tuareg. As Mali weakened in the early fifteenth century, Tuareg of the Maghsharen confederation under their chief Akil ag Malwal raided the country around Timbuktu year after year. The townspeople did not take up arms, and the Malian officials withdrew; according to the Tarikh al-Sudan, Akil took the town about 1433 and was its master for forty years. The Tuareg went on living in their tents and moving with their herds outside the town, which they governed through the Timbuktu-koi, the Sanhaja notable Muhammad Naddi, who had held the office under Mali and kept it, with all administrative and financial powers, under its new overlords. He built the mosque of Sidi Yahya and made his friend Sidi Yahya al-Tadilsi its imam. The Tarikh says Akil’s rule turned harsh in its last years, with houses broken into and women assaulted, and that he took the third of the taxes that by custom went to the Timbuktu-koi. Muhammad Naddi’s son and successor Ammar then secretly invited Sonni Ali of Gao to take the town. When Songhai horsemen appeared on the Gourma bank of the Niger, Akil fled to Walata with many of the scholars of Sankore, and Sonni Ali entered Timbuktu in January 1468 (see “Sonni Ali’s conquests”). The Tuareg chiefs’ authority, the chronicle notes, had never reached beyond the river."
+end: "1469-01"
+tier: B
+summary: "In about 1433 the Tuareg of the Maghsharen, under their chief Akil ag Malwal, took Timbuktu from Mali. They had raided the country around it for years, and Mali could no longer defend it. Akil went on living in his tents and left the town to a governor, Muhammad Naddi, who had served Mali before. The rule turned harsh in its last years. Muhammad Naddi’s son Ammar, robbed of his share of the taxes, secretly called in Sonni Ali of Gao. Akil fled to Walata with many scholars, and Sonni Ali took the town in January 1469 (see “Sonni Ali’s conquests”)."
 countries: [ml]
+commanders: [sonni-ali]
 sides:
   - id: tua
     name: Maghsharen Tuareg (Akil ag Malwal)
     polities: [maghsharen]
     ink: purple
+    moves: Tuareg moves
+    success: Tuareg success
   - id: mali
     name: Mali Empire
     polities: [mali-empire]
     ink: green
+  - id: son
+    name: Songhai (Sonni Ali)
+    polities: [songhai]
+    ink: orange
+    moves: Songhai moves
+    success: Songhai success
 notes:
-  - "The only detailed account is in the Tarikh al-Sudan of al-Sa’di, written in Timbuktu in the 1650s, two centuries after the events, by a scholar of the town; it is hostile to both the Tuareg and Sonni Ali. The year 1433 (837 of the Hijra) is the one usually given; the chronicle’s “forty years” of Tuareg rule is a round number, since Sonni Ali took the town about 35 years later."
+  - "The only detailed account is in the Tarikh al-Sudan of al-Sa’di. He was a scholar of Timbuktu who wrote in the 1650s, two centuries later, and he liked neither the Tuareg nor Sonni Ali. The year 1433 is the one usually given. His forty years of Tuareg rule are a round number."
+  - "Many books put the end in January 1468. The chronicle’s date, the 4th or 5th of Rajab 873, fell in January 1469."
 sources:
+  - title: "al-Sa’di, Tarikh es-Soudan, French translation by O. Houdas, 1900, chapters 3 and 7 (Internet Archive)"
+    url: https://archive.org/details/tarikhessoudanpa00sadauoft
+  - title: "M. Ly-Tall, “The decline of the Mali empire”, in UNESCO General History of Africa, vol. IV (South African History Online)"
+    url: https://www.sahistory.org.za/archive/general-history-africa-volume-iv-africa-twelfth-sixteenth-century
   - title: History of Timbuktu (Wikipedia)
     url: https://en.wikipedia.org/wiki/History_of_Timbuktu
   - title: Timbuktu (Wikipedia)
     url: https://en.wikipedia.org/wiki/Timbuktu
   - title: Timbuktu (Britannica)
     url: https://www.britannica.com/place/Timbuktu-Mali
-  - title: "M. Ly-Tall, “The decline of the Mali empire”, in UNESCO General History of Africa, vol. IV (South African History Online)"
-    url: https://www.sahistory.org.za/archive/general-history-africa-volume-iv-africa-twelfth-sixteenth-century
-  - title: "al-Sa’di, Tarikh es-Soudan, French translation by O. Houdas, 1900, chapters 3 and 7 (Internet Archive)"
-    url: https://archive.org/details/tarikhessoudanpa00sadauoft
+steps:
+  - title: Akil takes the town
+    date: about 1433
+    when: "1433"
+    borders: "1433"
+    countries: [ml]
+    body:
+      - "Year after year Tuareg horsemen and camel riders plundered the country around Timbuktu. The people of the town did not fight them. The men of Mali could not. A king who cannot defend his land does not deserve to rule it, people said, and the garrison went home. Akil became master of the town."
+      - "Little changed at first. The Tuareg stayed in their tents and followed the grass with their herds. Muhammad Naddi, who had governed for Mali, governed for them. He built a mosque and made his friend Sidi Yahya its imam. The mosque still bears that name."
+    facts:
+      - [Timbuktu taken, "about 1433"]
+      - [Tuareg rule, "about 35 years"]
+    markers:
+      - kind: taken
+        side: tua
+        name: Timbuktu
+        date: about 1433
+        text: Left by Mali’s men after years of raids and taken over by Akil.
+        lonlat: [-3.008, 16.773]
+        lp: r
+    arrows:
+      - side: tua
+        label: Tuareg raids (approximate)
+        via: [[-3.600, 18.000], [-3.300, 17.400], [-3.040, 16.850]]
+  - title: The governor sends his shoe
+    date: 1464 – January 1469
+    when: "1469-01"
+    borders: "1469-01"
+    countries: [ml]
+    commanders: [sonni-ali]
+    body:
+      - "In its last years Akil’s rule was hated. His men broke into houses and raped women. By custom a third of the taxes belonged to the governor. One day 3,000 mithqals of gold came in. Akil, who by custom could not touch gold, divided it with a stick and gave it all to his followers. They reminded him of the governor. Who is the governor, he asked, and what is he good for?"
+      - "The governor was now Ammar, Muhammad Naddi’s son. He sent a small, thin man to Sonni Ali with an offer of the town, and one of his own shoes as proof. When the Songhai horsemen stood on the far bank, Akil fled to Walata. Then Sonni Ali’s men crossed the river and sacked the town."
+    facts:
+      - [Songhai takes Timbuktu, "18 or 19 January 1469"]
+    markers:
+      - kind: taken
+        side: son
+        name: Timbuktu
+        date: January 1469
+        text: Taken from the Tuareg at the invitation of the governor Ammar, then burned and sacked.
+        lonlat: [-3.008, 16.773]
+        lp: r
+      - kind: event
+        side: tua
+        name: Walata
+        date: January 1469
+        text: Akil fled here with a thousand camels and many of the scholars of Sankore.
+        lonlat: [-7.025, 17.288]
+        lp: t
+    arrows:
+      - side: son
+        label: Sonni Ali
+        phase: 1
+        via: [[-0.100, 16.230], [-0.700, 16.550], [-1.700, 16.800], [-2.700, 16.640], [-2.980, 16.700]]
+      - side: tua
+        label: Akil and the scholars
+        phase: 2
+        via: [[-3.050, 16.800], [-4.600, 17.000], [-6.950, 17.280]]
+outcome:
+  title: From Mali to the Tuareg to Songhai
+  body:
+    - "Mali lost Timbuktu for good in about 1433. The Tuareg held it for some 35 years and lost it to Songhai. They kept the desert, and a later chief of the Maghsharen married a daughter of Askia Muhammad."
+    - "Al-Sa’di says that Sonni Ali’s sack cost more blood than any before it. For the first change of masters he tells of raids and losses, and gives no number of dead for either."
+  facts:
+    - [Result, "Timbuktu passes from Mali to the Tuareg, about 1433, and to Songhai, January 1469"]
+    - [Mali lost, "Timbuktu"]
+    - [Maghsharen Tuareg lost, "Timbuktu again, in January 1469"]
+    - [Killed, "Not recorded"]
