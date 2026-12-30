@@ -2,7 +2,7 @@ id: nandi-resistance
 name: Nandi resistance
 start: "1895-07-16"
 end: "1906"
-tier: C
+tier: B
 summary: "The Nandi of the highlands west of the Rift Valley in Kenya resisted British occupation for more than ten years. In July 1895 Nandi warriors destroyed the camp of the trader Peter West after quarrels with traders’ caravans, and British expeditions of several hundred African soldiers with Maxim guns in 1895 and 1897 burned villages and seized cattle without subduing them. When the Uganda Railway was built across their land towards Lake Victoria from 1899, the Nandi took its iron and telegraph wire, and attacked posts and travellers; a column sent in 1900 killed dozens of Nandi and seized their cattle, but the raids went on. Their leader was the orkoiyot (spiritual leader) Koitalel Arap Samoei. On 19 October 1905 the British officer Richard Meinertzhagen shot him dead at a meeting at Ket Parak, in the Nandi Hills, that had been called to negotiate a truce; Meinertzhagen claimed self-defence, but Nandi accounts and later historians describe a planned killing. A large expedition that followed, in the British term a punitive one, broke the resistance, and in 1906 the Nandi were confined to a reserve while much of their land was given to European settlers."
 countries: [ke]
 sides:
@@ -10,12 +10,17 @@ sides:
     name: Nandi (Koitalel Arap Samoei)
     polities: [nandi]
     ink: orange
+    moves: Nandi moves
+    success: Nandi success
   - id: br
     name: Britain (East Africa and Uganda Protectorates)
     polities: [kenya, uganda, united-kingdom]
     ink: red
+    moves: British moves
+    success: British success
 notes:
   - "The Nandi lands lay in the Uganda Protectorate until 1902, when its Eastern Province was transferred to the East Africa Protectorate (later Kenya)."
+  - "Figures for Nandi dead in 1905–1906 differ widely. The higher count is G. H. Mungeam’s, as cited by Diana Ellis; the lower one is Alistair Parker’s, in an article that defends the British officers. The places of West’s and Evatt’s camps and the bounds of the reserve on the map are approximate."
 sources:
   - title: Nandi Resistance (Wikipedia)
     url: https://en.wikipedia.org/wiki/Nandi_Resistance
@@ -25,3 +30,192 @@ sources:
     url: https://en.wikipedia.org/wiki/Uganda_Railway
   - title: Nandi (Britannica)
     url: https://www.britannica.com/topic/Nandi-people
+  - title: "The London Gazette, no. 27950, 18 September 1906, pp. 6313–6317: despatch on the Nandi Field Force, 1905–1906"
+    url: https://www.thegazette.co.uk/London/issue/27950/page/6313
+  - title: "Richard Meinertzhagen (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Richard_Meinertzhagen
+  - title: "Nandi people (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Nandi_people
+  - title: "Diana Ellis, The Nandi Protest of 1923 in the Context of African Resistance to Colonial Rule in Kenya, The Journal of African History 17 (1976), first page and notes"
+    url: https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/nandi-protest-of-1923-in-the-context-of-african-resistance-to-colonial-rule-in-kenya/2466DD9F7C3B5E55172486B216553C60
+  - title: "Alistair Parker, The 1905 British Sotik Punitive Expedition (History Reclaimed)"
+    url: https://historyreclaimed.co.uk/the-1905-british-sotik-punitive-expedition-massacre-or-lawfare-for-168-billion/
+  - title: "Joseph Rigby, From Kenya to Kendal, Staveley & District History Society Journal 63 (2025)"
+    url: https://www.sdhs.org.uk/wp-content/uploads/2025/06/Journal-63-final.pdf
+steps:
+  - title: Traders, a railway and three expeditions
+    date: July 1895 – October 1900
+    when: "1895-07"
+    borders: "1895-07-16"
+    countries: [ke]
+    view:
+      center: [35.05, 0.1]
+      size: [110, 75]
+    body:
+      - "The Nandi kept strangers out of their hills. In June 1895 two British traders, Andrew Dick and Peter West, sent caravans there. Dick had two Nandi who had surrendered whipped and drowned. On 16 July, at two in the morning, warriors rushed West’s camp and killed him and all but eight of his fifty people. The British sent 400 soldiers with a Maxim gun that year and 500 in 1897, who burned villages and drove off herds."
+      - "In 1899 the railway from Mombasa to Lake Victoria came close. Nandi took its iron and telegraph wire, and attacked mail runners and patrols. In 1900 Lieutenant-Colonel Evatt raided from Nandi Fort with Sudanese, Indian and Maasai troops. On the night of 13 October warriors broke into his camp and took back half of the cattle he had seized. A peace that followed kept the railway open and changed little else."
+    facts:
+      - [Attack on West’s camp, "16 July 1895"]
+      - [Nandi dead in two raids of October 1900, "74 by British count"]
+      - [Dead on the British side in 1900, "About 107, police and helpers included"]
+      - [Nandi leader, "Koitalel, the orkoiyot, or ritual leader"]
+    markers:
+      - kind: battle
+        side: nandi
+        name: West’s camp (approximate)
+        date: 16 July 1895
+        text: Nandi warriors destroyed the trader’s camp before dawn.
+        lonlat: [34.98, 0.35]
+        lp: t
+      - kind: held
+        side: br
+        name: Nandi Fort
+        date: From the 1890s
+        text: The British post in the hills, today’s Kapsabet.
+        lonlat: [35.1, 0.2]
+        lp: r
+      - kind: battle
+        side: nandi
+        name: Evatt’s camp (approximate)
+        date: 13 October 1900
+        text: A night attack won back much of the cattle.
+        lonlat: [35.25, 0.05]
+        lp: r
+      - kind: event
+        side: br
+        name: Kisumu
+        date: "1901"
+        text: The railway reached the lake here.
+        lonlat: [34.75, -0.1]
+        lp: b
+    arrows:
+      - side: br
+        label: From the lake
+        phase: 1
+        via: [[34.77, -0.06], [34.88, 0.06], [35.05, 0.17]]
+      - side: nandi
+        label: Raids on the railway
+        phase: 2
+        via: [[35.15, 0.08], [35.16, -0.02], [35.14, -0.12]]
+  - title: Koitalel is shot and the columns close in
+    date: October – November 1905
+    when: "1905-10-19"
+    borders: "1905-10-19"
+    countries: [ke]
+    view:
+      center: [35.28, 0.06]
+      size: [100, 70]
+    body:
+      - "In September 1905 the government decided to move the Nandi away from the railway for good. While troops gathered, Captain Richard Meinertzhagen asked Koitalel to meet him at Ket Parak on 19 October to talk about a truce. He came with 80 armed men. When Koitalel held out his hand, Meinertzhagen shot him dead, and his men killed over twenty of the Nandi with him. He said that he had been attacked first. Nandi accounts say that most of his men were hidden, and that it was murder. Two inquiries went by and a third one cleared him, but he had to leave the country."
+      - "Two days later four columns entered the hills, with twelve companies of the King’s African Rifles, police and a thousand spearmen, many of them Maasai. They burned homes and drove off herds. On 26 October Nandi wiped out most of a patrol near Kipturi. Fighting stopped on 13 November, and an armistice followed on the 17th. By then the Nandi had lost, by the general’s report, three quarters of their stock."
+    facts:
+      - [Koitalel killed, "19 October 1905"]
+      - [The Nandi Field Force, "12 companies, 200 police and 1,000 levies"]
+      - [Armistice, "17 November 1905"]
+    markers:
+      - kind: event
+        side: br
+        name: Ket Parak
+        date: 19 October 1905
+        text: Meinertzhagen shot Koitalel at a meeting called for peace.
+        lonlat: [35.18, 0.1]
+        lp: l
+      - kind: held
+        side: br
+        name: Nandi Fort
+        date: October 1905
+        text: One of the four columns set out from here.
+        lonlat: [35.1, 0.2]
+        lp: t
+      - kind: battle
+        side: nandi
+        name: Kipturi (approximate)
+        date: 26 October 1905
+        text: Nandi cut off a patrol and killed most of its men.
+        lonlat: [35.02, 0.08]
+        lp: l
+    arrows:
+      - side: br
+        label: Walker
+        phase: 1
+        via: [[35.47, -0.18], [35.4, -0.08], [35.3, 0.02]]
+      - side: br
+        label: Maycock
+        phase: 1
+        via: [[35.2, -0.13], [35.18, -0.03], [35.17, 0.06]]
+      - side: br
+        label: Gorges
+        phase: 1
+        via: [[35.58, -0.14], [35.52, 0.1], [35.38, 0.2]]
+      - side: br
+        label: Barrett
+        phase: 1
+        via: [[35.1, 0.23], [35.16, 0.33], [35.26, 0.36]]
+  - title: Driven into the reserve
+    date: December 1905 – February 1906
+    when: "1906-01-15"
+    borders: "1906-01-19"
+    countries: [ke]
+    view:
+      center: [35.22, 0.04]
+      size: [100, 70]
+    body:
+      - "On 15 December the chiefs were told to bring their people west of the road between Nandi Fort and Muhoroni within a month. It meant leaving homes, graves and standing crops. Many did not go. On 19 January 1906 the troops began a second drive through the south and east of the country and the Mau forest beyond. They searched the woods for families and herds, and the crops and grain stores were taken or left to rot."
+      - "On 18 February the general reported that nearly all Nandi were in the reserve, and on the 27th the force went home. The figures for the dead do not agree. The historian G. H. Mungeam counts 1,117 Nandi killed in this campaign and nearly 5,000 huts and stores burned. A later article that uses the archives gives 516 Nandi and 41 of the government’s men. Women and children are not counted anywhere."
+    facts:
+      - [Order to move, "By 15 January 1906"]
+      - [Nandi killed 1905–1906, "1,117, or 516 by another count"]
+      - [Losses of the force, "98 killed and wounded"]
+      - [Cattle taken, "16,213, or 10,308 by another count"]
+    markers:
+      - kind: event
+        side: br
+        name: The reserve (approximate)
+        date: "1906"
+        text: The Nandi had to live west of the line of the road.
+        lonlat: [34.98, 0.22]
+        lp: t
+      - kind: event
+        side: br
+        name: Muhoroni
+        date: "1906"
+        text: The railway station at the southern end of the line.
+        lonlat: [35.2, -0.16]
+        lp: b
+      - kind: held
+        side: br
+        name: Nandi Fort
+        date: "1906"
+        text: The northern end of the line. A garrison stayed on.
+        lonlat: [35.1, 0.2]
+        lp: r
+    arrows:
+      - side: br
+        label: The second drive
+        phase: 1
+        via: [[35.55, -0.12], [35.46, 0.0], [35.32, 0.08]]
+      - side: nandi
+        label: Families driven west
+        phase: 2
+        via: [[35.33, 0.18], [35.2, 0.17], [35.08, 0.12]]
+    areas:
+      - side: br
+        style: lost
+        label: Land the Nandi had to leave (approximate)
+        polygon: [[35.12, 0.2], [35.17, 0.02], [35.2, -0.1], [35.38, -0.09], [35.5, 0.05], [35.54, 0.25], [35.4, 0.34], [35.2, 0.3]]
+outcome:
+  title: A people without its best land
+  countries: [ke]
+  # the Nandi hills had no state on the map; British rule over them is drawn from February 1906
+  land: false
+  view:
+    center: [35.25, 0.2]
+    size: [200, 140]
+  body:
+    - "The land that the Nandi had to leave along the railway was soon divided into farms for Europeans. One Kenyan study puts it at about 3,200 square kilometres, against 1,800 that the Nandi kept. Many Nandi came back as squatters and herded or picked crops on land that had been theirs. More was taken after the First World War, and in 1923 a planned gathering of warriors was broken up before it began."
+    - "The orkoiyot’s family was feared for decades. Koitalel’s son Barsirian was arrested in 1922 or 1923 and was not released until 1964, after Kenya’s independence. Schools bear Koitalel’s name today, and Nandi leaders still ask Britain for an apology and for compensation."
+  facts:
+    - [Result, "Britain won; the Nandi were confined to a reserve"]
+    - [Land, "About 3,200 km² taken for Europeans by one account"]
+    - [Nandi dead, "516 to 1,117 in 1905–1906; earlier dead only partly counted"]
+    - [Settlement, "Imposed on 15 December 1905"]

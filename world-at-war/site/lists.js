@@ -30,9 +30,10 @@ export const AREA_STYLES = { occupied: 'hatch', gained: 'own', pledged: 'own', l
 
 /**
  * How a leg of a trip's journey went, and the class it is drawn with: by land
- * solid (.journey-land), by sea or river dashed (.journey-water).
+ * solid (.journey-land), by sea or river dashed (.journey-water), by air dotted
+ * (.journey-air).
  */
-export const JOURNEY_BY = { land: 'journey-land', sea: 'journey-water', river: 'journey-water' };
+export const JOURNEY_BY = { land: 'journey-land', sea: 'journey-water', river: 'journey-water', air: 'journey-air' };
 
 /**
  * The symbols a map label can have before its name (content/labels.yaml,

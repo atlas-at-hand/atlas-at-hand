@@ -1,0 +1,363 @@
+# The plain between the Yellow River and the Huai, and the coast of Jiangsu, from 20,000 BCE to today: the courses by which the Yellow River
+# ran south to the Yellow Sea, the land it built there, and the lakes it left. README.md says how to write such a file. Places are
+# [longitude, latitude]. The courses to the Bohai are in yellow-river.yaml.
+id: yellow-river-south
+name: Old Yellow River and the coast of Jiangsu
+box: [113.3, 32.24, 121.6, 36.2]      # west, south, east, north. The changes fade out towards its edge
+sea: [east]
+
+note: >-
+  Around 5000 BCE the sea covers the coastal plain of Jiangsu. Waves then throw up bars of sand and shells, with a lagoon behind them, and for thousands of
+  years the shore stays near the line on which Fan Zhongyan has a sea wall built in the 1020s. In 1128 Du Chong, who holds Kaifeng for
+  the Song, cuts the dyke of the Yellow River to stop the army of the Jurchen Jin. The river turns south and takes the beds of the Si
+  and the Huai. For more than 400 years it wanders between them. Dykes on the north bank in the 1490s keep it from the
+  Bohai, and from 1578 Pan Jixun's dykes hold it in one bed. Now its mud reaches the sea, and the land grows by tens of kilometres. The Huai can
+  no longer drain. Lake Hongze swells and drowns the city of Sizhou in 1680. In 1855 the river goes back to the north, and
+  the waves take back some 20 kilometres at the old mouth. In June 1938 the Nationalist army cuts the dyke at Huayuankou to stop
+  the Japanese. It warns only a few villages nearby. The river floods the plain down to the Huai until March 1947. Estimates of the dead, by
+  water, hunger and disease, run from about 400,000 to 900,000, and millions flee.
+
+method: >-
+  The courses of 1128, 1168 and 1194 are traced by a script from a map by Stevenliuyi and Esiymbro on Wikimedia Commons, then simplified,
+  smoothed and joined. The other old courses are drawn by hand through the towns that Gao Wenxiu names.
+  From Shangqiu to the sea the old bed still shows on the ground, and OpenStreetMap has it. The shore of 1128 follows the sea wall of Fan
+  Zhongyan. The later ones go by the distance between Yancheng and the sea and by the places at the mouth that Chinese geographers name. Those since 1855 are
+  today's shore from OpenStreetMap, moved by what was measured or told. Between the years with a shore it moves evenly.
+uncertainty: >-
+  The shore of 5000 BCE is an estimate and may be wrong by 30 km. Those from 1128 to 1855 may be wrong by 5 to 10 km, and by more away from Yancheng
+  and the mouth. From 1128 to 1578 the river often ran in several beds at once, and the atlas draws the main one. Its years are those of the great
+  breaches, and the water needed years to settle. How much water went north to the Bohai after 1194 is not certain. In 1938 the water
+  lay over a strip many kilometres wide, and only its main channel is drawn. The outlines of lakes before today's are rough, and small bends in
+  them are made up. The canals of the plain, such as the Bian, are among the trade routes.
+
+sources:
+  - {title: "Yellow River watercourse changes, map by Stevenliuyi and Esiymbro (2019), Wikimedia Commons, CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Yellow_River_watercourse_changes_en.svg"}
+  - {title: "Gao Wenxiu (2020), 黄河下游河道变迁, Grand Canal Culture Museum, Liaocheng", url: "https://www.yunhebowuguan.cn/article/140/3.html"}
+  - {title: "历史时期苏北海岸线变迁, OSGeo China", url: "https://osgeo.cn/post/89d2f/"}
+  - {title: "废黄河三角洲, on the growth of the old delta, its retreat and Lake Hongze", url: "http://m.cgzdl.com/shuku/156/6113.html"}
+  - {title: "中国历史时期海岸线的变迁, on the coast of Jiangsu", url: "http://m.cgzdl.com/shuku/49/2722_3.html"}
+  - {title: "Zhang Renshun, Lu Liyun and Wang Yanhong (2002), 江苏海岸侵蚀过程及其趋势, Geographical Research 21(4)"}
+  - {title: "Hidden delta degradation due to fluvial sediment decline and intensified marine storms (2024), Science Advances 10, on the retreat since 1855", url: "https://doi.org/10.1126/sciadv.adk1698"}
+  - {title: "Late Holocene overflow floods of the lower Yellow River led to the shrinkage of downstream lakes (2025), Scientific Reports, on Lake Daye and Lake Liangshan", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12623755/"}
+  - {title: "Hongze Lake (Wikipedia)", url: "https://en.wikipedia.org/wiki/Hongze_Lake"}
+  - {title: "1938 Yellow River flood (Wikipedia)", url: "https://en.wikipedia.org/wiki/1938_Yellow_River_flood"}
+  - {title: "花园口决堤事件 (Chinese Wikipedia), with the estimates of the dead", url: "https://zh.wikipedia.org/wiki/花园口决堤事件"}
+  - {title: "微山湖 (Chinese Wikipedia)", url: "https://zh.wikipedia.org/wiki/微山湖"}
+
+attribution: "Shores and courses of the Yellow River by Atlas at hand (CC BY-SA 4.0), with courses traced from a map by Stevenliuyi and Esiymbro (CC BY-SA 4.0), changed, and © OpenStreetMap contributors (ODbL)"
+openstreetmap: [openstreetmap-jiangsu-2026, openstreetmap-shandong-2026, openstreetmap-anhui-2026, openstreetmap-henan-2026]
+cut_rivers: true
+# Not the rocky coast of Shandong, where the terrain's own shore is right.
+known: [[113.2, 32.1], [121.7, 32.1], [121.7, 35.12], [119.6, 35.12], [119.1, 35.25], [118.9, 36.3], [113.2, 36.3]]
+
+reconstruction_until: 6000 BCE
+
+
+coasts:
+  # An estimate on the way there.
+  - year: 5500 BCE
+    line: [[120.55, 32.10], [120.35, 32.40], [120.20, 32.70], [120.10, 33.00], [119.98, 33.30], [119.85, 33.55], [119.78, 33.75], [119.80, 33.95], [119.72, 34.15],
+           [119.55, 34.35], [119.35, 34.50], [119.25, 34.60], [119.13, 34.70], [119.14, 34.80], [119.19, 34.90], [119.24, 35.00], [119.32, 35.07], [119.40, 35.13],
+           [119.43, 35.25], [119.60, 35.50], [120.00, 35.80], [120.40, 36.05], [120.60, 36.40]]
+    islands: [[[119.17, 34.60], [119.20, 34.69], [119.32, 34.76], [119.46, 34.76], [119.50, 34.71], [119.40, 34.65], [119.28, 34.59]]]
+  # The furthest advance of the sea, an estimate. Mud of the sea lies under Xinghua, and it reached some 30 km west of the village of
+  # Qingdun, near Haian.
+  - year: 5000 BCE
+    line: [[119.75, 32.10], [119.52, 32.38], [119.42, 32.60], [119.38, 32.90], [119.32, 33.20], [119.28, 33.45], [119.33, 33.65], [119.38, 33.85], [119.28, 34.02],
+           [119.15, 34.20], [119.05, 34.38], [119.02, 34.55], [119.06, 34.72], [119.10, 34.86], [119.24, 35.00], [119.32, 35.07], [119.40, 35.13], [119.43, 35.25],
+           [119.60, 35.50], [120.00, 35.80], [120.40, 36.05], [120.60, 36.40]]
+    islands: [[[119.17, 34.60], [119.20, 34.69], [119.32, 34.76], [119.46, 34.76], [119.50, 34.71], [119.40, 34.65], [119.28, 34.59]]]
+  # An estimate on the way to the first bar.
+  - year: 4300 BCE
+    line: [[120.30, 32.10], [120.25, 32.35], [120.12, 32.60], [119.98, 32.80], [119.88, 33.00], [119.78, 33.25], [119.65, 33.50], [119.60, 33.68], [119.58, 33.85],
+           [119.45, 34.02], [119.32, 34.20], [119.22, 34.38], [119.12, 34.52], [119.13, 34.70], [119.14, 34.80], [119.19, 34.90], [119.24, 35.00], [119.32, 35.07],
+           [119.40, 35.13], [119.43, 35.25], [119.60, 35.50], [120.00, 35.80], [120.40, 36.05], [120.60, 36.40]]
+    islands: [[[119.17, 34.60], [119.20, 34.69], [119.32, 34.76], [119.46, 34.76], [119.50, 34.71], [119.40, 34.65], [119.28, 34.59]]]
+  # The western bar, from about 4500 to 3600 BCE after radiocarbon.
+  - year: 3600 BCE
+    line: [[120.63, 32.10], [120.58, 32.42], [120.46, 32.62], [120.35, 32.78], [120.30, 32.90], [120.27, 33.02], [120.22, 33.16], [120.15, 33.30], [120.11, 33.39],
+           [120.04, 33.52], [119.93, 33.65], [119.82, 33.77], [119.72, 33.86], [119.60, 33.90], [119.50, 33.95], [119.52, 34.02], [119.62, 34.06], [119.60, 34.16],
+           [119.50, 34.28], [119.42, 34.38], [119.32, 34.47], [119.20, 34.54], [119.13, 34.62], [119.13, 34.70], [119.14, 34.80], [119.19, 34.90], [119.24, 35.00],
+           [119.32, 35.07], [119.40, 35.13], [119.43, 35.25], [119.60, 35.50], [120.00, 35.80], [120.40, 36.05], [120.60, 36.40]]
+    islands: [[[119.17, 34.60], [119.20, 34.69], [119.32, 34.76], [119.46, 34.76], [119.50, 34.71], [119.40, 34.65], [119.28, 34.59]]]
+  # The eastern bar, of about 1850 to 1350 BCE. The sea stays near it until the Song. The mouth of the Huai is a deep funnel.
+  - year: 1700 BCE
+    line: [[120.71, 32.10], [120.66, 32.42], [120.50, 32.62], [120.39, 32.78], [120.34, 32.90], [120.31, 33.02], [120.26, 33.16], [120.19, 33.30], [120.15, 33.39],
+           [120.08, 33.52], [119.97, 33.65], [119.86, 33.77], [119.76, 33.86], [119.60, 33.90], [119.50, 33.95], [119.52, 34.02], [119.62, 34.06], [119.60, 34.16],
+           [119.50, 34.28], [119.42, 34.38], [119.32, 34.47], [119.20, 34.54], [119.13, 34.62], [119.13, 34.70], [119.14, 34.80], [119.19, 34.90], [119.24, 35.00],
+           [119.32, 35.07], [119.40, 35.13], [119.43, 35.25], [119.60, 35.50], [120.00, 35.80], [120.40, 36.05], [120.60, 36.40]]
+    islands: [[[119.17, 34.60], [119.20, 34.69], [119.32, 34.76], [119.46, 34.76], [119.50, 34.71], [119.40, 34.65], [119.28, 34.59]]]
+  # The sea wall of Fan Zhongyan. The sea lies half a kilometre east of Yancheng.
+  - year: 1027
+    line: [[121.35, 32.10], [121.20, 32.33], [121.02, 32.40], [120.86, 32.48], [120.70, 32.58], [120.52, 32.68], [120.41, 32.80], [120.36, 32.90], [120.33, 33.02],
+           [120.28, 33.16], [120.21, 33.30], [120.17, 33.39], [120.10, 33.52], [119.99, 33.65], [119.88, 33.77], [119.78, 33.86], [119.60, 33.90], [119.50, 33.95],
+           [119.52, 34.02], [119.62, 34.06], [119.60, 34.16], [119.50, 34.28], [119.42, 34.38], [119.32, 34.47], [119.20, 34.54], [119.13, 34.62], [119.13, 34.70],
+           [119.14, 34.80], [119.19, 34.90], [119.24, 35.00], [119.32, 35.07], [119.40, 35.13], [119.43, 35.25], [119.60, 35.50], [120.00, 35.80], [120.40, 36.05],
+           [120.60, 36.40]]
+    islands: [[[119.17, 34.60], [119.20, 34.69], [119.32, 34.76], [119.46, 34.76], [119.50, 34.71], [119.40, 34.65], [119.28, 34.59]]]
+  - year: 1128
+    line: [[121.35, 32.10], [121.20, 32.33], [121.02, 32.40], [120.86, 32.48], [120.70, 32.58], [120.52, 32.68], [120.41, 32.80], [120.36, 32.90], [120.33, 33.02],
+           [120.28, 33.16], [120.21, 33.30], [120.17, 33.39], [120.10, 33.52], [119.99, 33.65], [119.88, 33.77], [119.78, 33.86], [119.60, 33.90], [119.50, 33.95],
+           [119.52, 34.02], [119.62, 34.06], [119.60, 34.16], [119.50, 34.28], [119.42, 34.38], [119.32, 34.47], [119.20, 34.54], [119.13, 34.62], [119.13, 34.70],
+           [119.14, 34.80], [119.19, 34.90], [119.24, 35.00], [119.32, 35.07], [119.40, 35.13], [119.43, 35.25], [119.60, 35.50], [120.00, 35.80], [120.40, 36.05],
+           [120.60, 36.40]]
+    islands: [[[119.17, 34.60], [119.20, 34.69], [119.32, 34.76], [119.46, 34.76], [119.50, 34.71], [119.40, 34.65], [119.28, 34.59]]]
+  # Yancheng lies 15 km from the sea, and the mouth just beyond Yuntiguan. The land has grown slowly, since the river leaves its mud on the plain.
+  - year: 1500
+    line: [[121.38, 32.10], [121.22, 32.36], [121.04, 32.44], [120.88, 32.53], [120.74, 32.65], [120.62, 32.80], [120.54, 32.95], [120.46, 33.12], [120.38, 33.27],
+           [120.31, 33.39], [120.23, 33.54], [120.12, 33.68], [120.00, 33.80], [119.90, 33.92], [119.80, 34.00], [119.74, 34.06], [119.69, 34.13], [119.62, 34.22],
+           [119.54, 34.33], [119.45, 34.42], [119.33, 34.49], [119.21, 34.55], [119.14, 34.63], [119.13, 34.70], [119.14, 34.80], [119.19, 34.90], [119.24, 35.00],
+           [119.32, 35.07], [119.40, 35.13], [119.43, 35.25], [119.60, 35.50], [120.00, 35.80], [120.40, 36.05], [120.60, 36.40]]
+    islands: [[[119.17, 34.60], [119.20, 34.69], [119.32, 34.76], [119.46, 34.76], [119.50, 34.71], [119.40, 34.65], [119.28, 34.59]]]
+  # The mouth is 15 km further out than in 1128. An estimate elsewhere.
+  - year: 1578
+    line: [[121.38, 32.10], [121.23, 32.37], [121.05, 32.46], [120.90, 32.55], [120.78, 32.67], [120.68, 32.82], [120.60, 32.97], [120.53, 33.13], [120.46, 33.28],
+           [120.40, 33.39], [120.32, 33.55], [120.21, 33.70], [120.08, 33.82], [119.97, 33.94], [119.88, 34.03], [119.80, 34.10], [119.73, 34.17], [119.65, 34.25],
+           [119.56, 34.36], [119.46, 34.44], [119.34, 34.51], [119.22, 34.56], [119.15, 34.63], [119.13, 34.70], [119.14, 34.80], [119.19, 34.90], [119.24, 35.00],
+           [119.32, 35.07], [119.40, 35.13], [119.43, 35.25], [119.60, 35.50], [120.00, 35.80], [120.40, 36.05], [120.60, 36.40]]
+    islands: [[[119.17, 34.60], [119.20, 34.69], [119.32, 34.76], [119.46, 34.76], [119.50, 34.71], [119.40, 34.65], [119.28, 34.59]]]
+  # Behind Pan Jixun's dykes the mouth moves out by 1.5 km a year. Yancheng lies 25 km from the sea.
+  - year: 1591
+    line: [[121.38, 32.10], [121.23, 32.37], [121.05, 32.46], [120.90, 32.55], [120.79, 32.67], [120.69, 32.82], [120.62, 32.97], [120.55, 33.13], [120.48, 33.28],
+           [120.42, 33.39], [120.35, 33.55], [120.26, 33.70], [120.16, 33.85], [120.08, 33.98], [120.02, 34.10], [119.98, 34.20], [119.90, 34.26], [119.78, 34.32],
+           [119.65, 34.40], [119.50, 34.47], [119.36, 34.52], [119.23, 34.57], [119.15, 34.63], [119.13, 34.70], [119.14, 34.80], [119.19, 34.90], [119.24, 35.00],
+           [119.32, 35.07], [119.40, 35.13], [119.43, 35.25], [119.60, 35.50], [120.00, 35.80], [120.40, 36.05], [120.60, 36.40]]
+    islands: [[[119.17, 34.60], [119.20, 34.69], [119.32, 34.76], [119.46, 34.76], [119.50, 34.71], [119.40, 34.65], [119.28, 34.59]]]
+  # The mouth lies beyond the village of Batan.
+  - year: 1700
+    line: [[121.38, 32.10], [121.23, 32.39], [121.06, 32.48], [120.93, 32.58], [120.83, 32.70], [120.75, 32.85], [120.69, 33.00], [120.64, 33.15], [120.58, 33.28],
+           [120.53, 33.39], [120.47, 33.55], [120.39, 33.70], [120.31, 33.85], [120.25, 33.98], [120.20, 34.12], [120.14, 34.25], [120.02, 34.32], [119.87, 34.38],
+           [119.71, 34.45], [119.56, 34.50], [119.42, 34.54], [119.27, 34.58], [119.16, 34.64], [119.13, 34.70], [119.14, 34.80], [119.19, 34.90], [119.24, 35.00],
+           [119.32, 35.07], [119.40, 35.13], [119.43, 35.25], [119.60, 35.50], [120.00, 35.80], [120.40, 36.05], [120.60, 36.40]]
+    islands: [[[119.17, 34.60], [119.20, 34.69], [119.32, 34.76], [119.46, 34.76], [119.50, 34.71], [119.40, 34.65], [119.28, 34.59]]]
+  # Mud closes the ferry between the island of Yuntai and Haizhou.
+  - year: 1711
+    line: [[121.38, 32.10], [121.23, 32.39], [121.06, 32.48], [120.93, 32.58], [120.84, 32.70], [120.76, 32.85], [120.70, 33.00], [120.65, 33.15], [120.59, 33.28],
+           [120.54, 33.39], [120.48, 33.55], [120.41, 33.70], [120.33, 33.85], [120.27, 33.98], [120.22, 34.12], [120.16, 34.26], [120.03, 34.33], [119.88, 34.40],
+           [119.73, 34.47], [119.60, 34.53], [119.54, 34.60], [119.52, 34.70], [119.47, 34.77], [119.33, 34.78], [119.22, 34.79], [119.17, 34.85], [119.20, 34.93],
+           [119.24, 35.00], [119.32, 35.07], [119.40, 35.13], [119.43, 35.25], [119.60, 35.50], [120.00, 35.80], [120.40, 36.05], [120.60, 36.40]]
+  # The mouth lies 20 km beyond today's shore, and Kaishan, now an island, on the edge of the mainland. Yancheng is 50 km from the sea. In
+  # the south the
+  # shore grows on after this year, with the mud of the old delta. Those distances are estimates but for Yancheng's.
+  - year: 1855
+    today: true
+    moved: [[32.24, -8], [32.45, -10], [32.65, -14], [32.90, -14], [33.15, -12], [33.385, -4], [33.60, 1], [33.82, 4], [34.00, 13], [34.15, 18], [34.32, 20], [34.42, 16], [34.50, 8], [34.60, 0]]
+  # The waves take some 600 metres a year in the first decades, 80 about 1900 and less than 20 behind the sea walls since the 1950s.
+  - year: 1880
+    today: true
+    moved: [[32.24, -7], [32.45, -8], [32.65, -11], [32.90, -11], [33.15, -9], [33.385, -3], [33.60, 0], [33.82, 2], [34.00, 4], [34.15, 5.5], [34.32, 6], [34.42, 5], [34.50, 3], [34.60, 0]]
+  - year: 1950
+    today: true
+    moved: [[32.24, -4], [32.45, -5], [32.65, -7], [32.90, -7], [33.15, -6], [33.385, -2], [33.60, 0], [33.82, 0.5], [34.00, 1], [34.15, 1], [34.32, 1], [34.42, 1], [34.50, 0.5], [34.60, 0]]
+  - {year: 2015, today: true}
+
+waters:
+  # The lagoon behind the bars, today the low ground around Xinghua. Its outlines are estimates.
+  - name: Lagoon of Sheyang
+    shapes:
+      - {year: 5500 BCE, area: none}
+      - {year: 5000 BCE, area: [[119.50, 32.62], [119.45, 33.00], [119.42, 33.35], [119.55, 33.62], [119.75, 33.68], [119.92, 33.50], [120.05, 33.25], [120.15, 32.95], [120.15, 32.70], [119.85, 32.58]]}
+      - {year: 3600 BCE, area: [[119.50, 32.62], [119.45, 33.00], [119.42, 33.35], [119.55, 33.62], [119.75, 33.68], [119.92, 33.50], [120.05, 33.25], [120.15, 32.95], [120.15, 32.70], [119.85, 32.58]]}
+      - {year: 1500 BCE, area: [[119.58, 32.85], [119.50, 33.05], [119.48, 33.32], [119.58, 33.55], [119.73, 33.60], [119.86, 33.45], [119.90, 33.20], [119.90, 32.98], [119.75, 32.85]]}
+      - {year: 100, area: [[119.54, 33.12], [119.48, 33.28], [119.56, 33.50], [119.68, 33.58], [119.78, 33.46], [119.74, 33.28], [119.65, 33.14]]}
+      - {year: 1500, area: [[119.56, 33.20], [119.52, 33.32], [119.58, 33.48], [119.68, 33.52], [119.73, 33.42], [119.68, 33.26]]}
+      - {year: 1800, area: none}
+  # Some 20 km wide and 40 km long about 500. The mud of the Yellow River filled it in the 18th century.
+  - name: Lake Shuoxiang
+    shapes:
+      - {year: 4200 BCE, area: none}
+      - {year: 3600 BCE, area: [[119.17, 34.04], [119.13, 34.20], [119.17, 34.35], [119.27, 34.38], [119.35, 34.27], [119.35, 34.12], [119.28, 34.03]]}
+      - {year: 1650, area: [[119.17, 34.04], [119.13, 34.20], [119.17, 34.35], [119.27, 34.38], [119.35, 34.27], [119.35, 34.12], [119.28, 34.03]]}
+      - {year: 1780, area: none}
+  # A few small lakes in antiquity. About 1100 a quarter of today's lake, and from 1680 all of it. The outlines before that are estimates.
+  - name: Lake Hongze
+    shapes:
+      - {year: 500 BCE, area: none}
+      - {year: 200, area: [[118.66, 33.18], [118.60, 33.25], [118.65, 33.34], [118.76, 33.35], [118.80, 33.26], [118.75, 33.18]]}
+      - {year: 1128, area: [[118.58, 33.14], [118.50, 33.24], [118.56, 33.38], [118.72, 33.42], [118.84, 33.34], [118.83, 33.20], [118.72, 33.13]]}
+      - {year: 1579, area: [[118.48, 33.10], [118.40, 33.24], [118.46, 33.40], [118.62, 33.50], [118.80, 33.50], [118.88, 33.36], [118.87, 33.20], [118.75, 33.10]]}
+      - {year: 1680, today: true, area: [[118.15, 32.95], [118.15, 33.70], [118.95, 33.70], [118.95, 32.95]]}
+  # The lakes along the Grand Canal, dammed up by its dykes and by the water of the Huai. The years are estimates.
+  - name: Lakes of Gaoyou and Baoying
+    shapes:
+      - {year: 1000, area: none}
+      - {year: 1600, today: true, area: [[118.96, 32.55], [118.96, 33.30], [119.44, 33.30], [119.44, 32.55]]}
+  - name: Lake Luoma
+    shapes:
+      - {year: 1500, area: none}
+      - {year: 1700, today: true, area: [[118.05, 33.98], [118.05, 34.25], [118.35, 34.25], [118.35, 33.98]]}
+  # The mud of the Yellow River raised the west bank of the Si, and the breaches of the Wanli years, 1573 to 1620, filled the hollow behind it.
+  - name: Lakes of Weishan
+    shapes:
+      - {year: 1565, area: none}
+      - {year: 1615, today: true, area: [[116.50, 34.40], [116.50, 35.32], [117.40, 35.32], [117.40, 34.40]]}
+  # At least 4,000 years old. The outline is that of the map.
+  - name: Lake Daye
+    shapes:
+      - {year: 3000 BCE, area: none}
+      - {year: 2000 BCE, area: [[116.21, 35.74], [116.31, 35.66], [116.29, 35.44], [116.21, 35.33], [116.13, 35.33], [116.03, 35.28], [115.93, 35.38], [115.93, 35.42], [116.11, 35.53], [116.15, 35.66]]}
+      - {year: 943, area: [[116.21, 35.74], [116.31, 35.66], [116.29, 35.44], [116.21, 35.33], [116.13, 35.33], [116.03, 35.28], [115.93, 35.38], [115.93, 35.42], [116.11, 35.53], [116.15, 35.66]]}
+      - {year: 1060, area: none}
+  # The marsh of the outlaws in the novel Water Margin. The breach of 944 drives the water north to Mount Liang. The outline is an estimate.
+  - name: Lake Liangshan
+    shapes:
+      - {year: 943, area: none}
+      - {year: 1019, area: [[116.02, 35.60], [115.95, 35.76], [116.02, 35.92], [116.16, 36.02], [116.32, 35.98], [116.38, 35.82], [116.32, 35.66], [116.18, 35.56]]}
+      - {year: 1128, area: [[116.02, 35.60], [115.95, 35.76], [116.02, 35.92], [116.16, 36.02], [116.32, 35.98], [116.38, 35.82], [116.32, 35.66], [116.18, 35.56]]}
+      - {year: 1300, area: [[116.12, 35.78], [116.08, 35.87], [116.14, 35.97], [116.25, 35.98], [116.30, 35.88], [116.24, 35.78]]}
+      - {year: 1494, area: [[116.12, 35.78], [116.08, 35.87], [116.14, 35.97], [116.25, 35.98], [116.30, 35.88], [116.24, 35.78]]}
+      - {year: 1700, area: none}
+  # What is left of it, filled by the Yellow River since 1855.
+  - name: Lake Dongping
+    shapes:
+      - {year: 1854, area: none}
+      - {year: 1870, today: true, area: [[116.05, 35.82], [116.05, 36.12], [116.35, 36.12], [116.35, 35.82]]}
+
+
+rivers:
+  # --- the reaches that every course shares
+  - name: Yellow River above the plain
+    openstreetmap: [黄河]
+    area: [[113.30, 34.60], [113.30, 35.30], [113.755, 35.30], [113.755, 34.60]]
+    periods: [[20000 BCE, now]]
+  # About today's bed, 10 km north of the city, as the atlas's Kaifeng has it from about 1400.
+  - name: Yellow River north of Kaifeng
+    openstreetmap: [黄河]
+    area: [[113.755, 34.60], [113.755, 35.30], [114.45, 35.30], [114.45, 34.60]]
+    periods: [[1297, 1937], [1947, now]]
+  - name: Yellow River to Tongwaxiang
+    openstreetmap: [黄河]
+    area: [[114.45, 34.60], [114.45, 35.30], [114.70, 35.30], [114.70, 34.92], [114.765, 34.92], [114.765, 34.60]]
+    periods: [[1297, 1390], [1455, 1937], [1947, now]]
+  # Since the breach of 1 August 1855. For 20 years the water spread over the plain down to Zhangqiu before dykes closed on it.
+  - name: Yellow River below Tongwaxiang
+    openstreetmap: [黄河]
+    area: [[114.70, 34.92], [114.70, 36.20], [117.00, 36.20], [117.00, 34.60], [114.765, 34.60], [114.765, 34.92]]
+    periods: [[1855, 1937], [1947, now]]
+
+  # --- the courses to the south
+  # For 23 years part of the river runs through Lake Daye into the Si and the Huai, until Emperor Wu has the gap closed. Its line is an estimate.
+  - name: Breach of Huzi
+    lines: [[[115.03, 35.757], [115.30, 35.64], [115.65, 35.55], [115.95, 35.47]],
+            [[116.25, 35.40], [116.45, 35.22], [116.594, 34.966]]]
+    periods: [[132 BCE, 109 BCE]]
+  # Cut at Liguda, south-west of Huaxian. Past Juancheng, Juye and Jinxiang to the Si.
+  - name: Yellow River of 1128
+    lines: [[[113.755, 34.945], [114.125, 35.215], [114.459, 35.517], [114.436, 35.458], [114.579, 35.414], [114.716, 35.412], [114.987, 35.556], [115.183, 35.606],
+             [115.569, 35.50], [116.314, 35.376], [116.42, 35.262], [116.594, 34.966], [116.594, 34.966], [116.815, 34.77], [117.00, 34.60], [117.10, 34.45], [117.186, 34.273]]]
+    periods: [[1128, 1193]]
+  # Another breach at Liguda sends part of the water towards Shanzhou. The years are those of the breaches around it.
+  - name: Southern arm of 1168
+    lines: [[[114.716, 35.412], [114.742, 35.403], [115.236, 35.168], [115.546, 34.795], [115.901, 34.513], [116.10, 34.50], [116.306, 34.527], [116.388, 34.537],
+             [116.399, 34.532], [116.443, 34.481], [116.479, 34.488], [116.508, 34.471], [116.548, 34.471], [116.564, 34.493], [116.739, 34.47], [116.813, 34.407],
+             [116.843, 34.373], [116.888, 34.361], [116.908, 34.366], [116.917, 34.391], [116.929, 34.39], [116.977, 34.358], [116.967, 34.314], [117.049, 34.316],
+             [117.092, 34.304], [117.097, 34.276], [117.186, 34.273]]]
+    periods: [[1168, 1193]]
+  # A breach at Yangwu, today Yuanyang.
+  - name: Yellow River of 1194
+    lines: [[[113.755, 34.945], [114.12, 35.165], [114.593, 34.92], [114.63, 34.86], [114.724, 34.801], [114.792, 34.692], [114.893, 34.403], [114.998, 34.317], [115.334, 34.285],
+             [115.626, 34.209], [115.86, 34.28], [116.11, 34.425], [116.388, 34.537], [116.399, 34.532], [116.443, 34.481], [116.479, 34.488], [116.508, 34.471],
+             [116.548, 34.471], [116.564, 34.493], [116.739, 34.47], [116.813, 34.407], [116.843, 34.373], [116.888, 34.361], [116.908, 34.366], [116.917, 34.391],
+             [116.929, 34.39], [116.977, 34.358], [116.967, 34.314], [117.049, 34.316], [117.092, 34.304], [117.097, 34.276], [117.186, 34.273]]]
+    periods: [[1194, 1233]]
+  # Part of the water, perhaps a quarter, went past Lake Liangshan into the Daqing and the Bohai. How long is an estimate.
+  - name: Northern arm of 1194
+    lines: [[[113.755, 34.945], [114.125, 35.215], [114.459, 35.517], [114.436, 35.458], [114.579, 35.414], [114.716, 35.412], [114.987, 35.556], [115.183, 35.606],
+             [115.569, 35.50], [116.314, 35.376], [116.32, 35.393], [116.337, 35.515], [116.244, 35.684], [116.218, 35.829], [116.219, 36.025], [116.262, 36.121]]]
+    periods: [[1194, 1288]]
+  # A Mongol army cuts the dyke at Cunjindian against the Song. Past Qixian into the Guo and the Huai.
+  - name: Yellow River of 1234
+    lines: [[[113.755, 34.945], [114.125, 35.215], [114.35, 35.10], [114.46, 34.95], [114.54, 34.76], [114.76, 34.57], [114.86, 34.30], [114.98, 34.08], [115.20, 33.98],
+             [115.45, 33.88]]]
+    periods: [[1234, 1296]]
+  # The bed of Jia Lu and of Pan Jixun, which still shows on the ground. In the years between, the river ran down the Ying.
+  - name: Yellow River past Xuzhou
+    lines: [[[114.765, 34.892], [114.957, 34.823], [115.288, 34.598], [115.436, 34.576], [115.554, 34.573], [115.617, 34.576], [115.678, 34.557], [115.696, 34.602],
+             [115.791, 34.58], [115.822, 34.56], [115.921, 34.581], [116.306, 34.527], [116.338, 34.512], [116.388, 34.537], [116.399, 34.532], [116.443, 34.481],
+             [116.479, 34.488], [116.508, 34.471], [116.548, 34.471], [116.564, 34.493], [116.739, 34.47], [116.813, 34.407], [116.843, 34.373], [116.888, 34.361],
+             [116.908, 34.366], [116.917, 34.391], [116.929, 34.39], [116.977, 34.358], [116.967, 34.314], [117.049, 34.316], [117.092, 34.304], [117.097, 34.276],
+             [117.186, 34.273]]]
+    periods: [[1297, 1390], [1455, 1854]]
+  - name: Yellow River in the bed of the Si
+    lines: [[[117.186, 34.273], [117.196, 34.247], [117.24, 34.215], [117.305, 34.248], [117.316, 34.191], [117.363, 34.188], [117.403, 34.156], [117.441, 34.155],
+             [117.481, 34.123], [117.53, 34.127], [117.595, 34.047], [117.608, 34.049], [117.615, 34.086], [117.646, 34.102], [117.683, 34.066], [117.759, 34.048],
+             [117.769, 34.061], [117.75, 34.10], [117.766, 34.101], [117.785, 34.078], [117.832, 34.103], [117.868, 34.093], [117.901, 34.101], [117.948, 34.052],
+             [118.014, 34.044], [118.024, 34.015], [118.046, 34.011], [118.096, 34.032], [118.168, 34.014], [118.175, 33.987], [118.283, 33.965], [118.283, 33.909],
+             [118.317, 33.874], [118.34, 33.819], [118.396, 33.786], [118.443, 33.793], [118.511, 33.739], [118.518, 33.772], [118.536, 33.772], [118.569, 33.752],
+             [118.569, 33.723], [118.592, 33.728], [118.639, 33.70], [118.641, 33.701], [118.682, 33.693], [118.729, 33.649], [118.733, 33.608], [118.757, 33.574],
+             [118.789, 33.569], [118.788, 33.544], [118.878, 33.55], [118.905, 33.518], [118.941, 33.577]]]
+    periods: [[1128, 1233], [1297, 1390], [1455, 1854]]
+  - name: Yellow River in the bed of the Huai
+    lines: [[[118.941, 33.577], [118.997, 33.621], [119.049, 33.606], [119.099, 33.628], [119.136, 33.623], [119.202, 33.682], [119.214, 33.743], [119.273, 33.761],
+             [119.296, 33.753], [119.32, 33.708], [119.352, 33.689], [119.436, 33.687], [119.477, 33.70], [119.503, 33.722], [119.555, 33.843], [119.636, 33.896],
+             [119.644, 33.964], [119.714, 34.018], [119.721, 34.025], [119.748, 34.046], [119.797, 34.056], [119.858, 34.146], [119.894, 34.171], [120.05, 34.22], [120.17, 34.26],
+             [120.28, 34.30], [120.50, 34.39]]]
+    periods: [[1128, 1854]]
+  # A breach at Heiyangshan. Past Chenzhou, today Huaiyang, Xiangcheng and Taihe down the Ying to the Huai.
+  - name: Yellow River of 1391
+    lines: [[[114.45, 34.90], [114.52, 34.82], [114.58, 34.66], [114.66, 34.40], [114.76, 34.08], [114.88, 33.76], [114.97, 33.55], [115.19, 33.34]]]
+    periods: [[1391, 1454]]
+  # Through the Grand Canal at Zhangqiu to the Bohai. Liu Daxia closes it, and dykes the north bank.
+  - name: Northern arm of 1448
+    lines: [[[113.755, 34.945], [113.98, 35.14], [114.50, 35.32], [115.00, 35.56], [115.50, 35.86], [115.98, 36.06], [116.262, 36.121]]]
+    periods: [[1448, 1455], [1489, 1494]]
+  # From Huayuankou past Zhongmu, Weishi, Fugou and Xihua down the Jialu and the Ying to the Huai. A smaller part took the Guo.
+  - name: Yellow River of 1938
+    lines: [[[113.68, 34.91], [113.78, 34.86], [113.90, 34.78], [114.01, 34.71], [114.10, 34.56], [114.20, 34.40], [114.33, 34.22], [114.41, 34.06], [114.50, 33.90],
+             [114.56, 33.78], [114.64, 33.63]]]
+    periods: [[1938, 1946]]
+
+  # --- the other rivers
+  - name: Huai
+    openstreetmap: [淮河]
+    periods: [[20000 BCE, now]]
+  - name: Huai to Huaiyin
+    lines: [[[118.589, 33.195], [118.70, 33.31], [118.83, 33.45], [118.941, 33.577]]]
+    periods: [[20000 BCE, 1850]]
+  - name: Huai to the sea
+    lines: [[[118.941, 33.577], [118.997, 33.621], [119.049, 33.606], [119.099, 33.628], [119.136, 33.623], [119.202, 33.682], [119.214, 33.743], [119.273, 33.761],
+             [119.296, 33.753], [119.32, 33.708], [119.352, 33.689], [119.436, 33.687], [119.477, 33.70], [119.503, 33.722], [119.555, 33.843], [119.636, 33.896],
+             [119.644, 33.964], [119.714, 34.018], [119.721, 34.025], [119.748, 34.046], [119.797, 34.056], [119.858, 34.146], [119.894, 34.171], [120.05, 34.22], [120.17, 34.26],
+             [120.28, 34.30], [120.50, 34.39]]]
+    periods: [[20000 BCE, 1127]]
+  # In 1851 the dam at Sanhe breaks, and since then most of the Huai runs to the Yangtze.
+  - name: Huai to the Yangtze
+    natural_earth: Hudi
+    area: [[118.60, 32.24], [118.60, 33.20], [119.70, 33.20], [119.70, 32.24]]
+    periods: [[1851, now]]
+  # A guess, since the sea has covered the bed.
+  - name: River of the dry shelf
+    lines: [[[120.50, 34.39], [120.90, 34.50], [121.60, 34.62]]]
+    periods: [[20000 BCE, 6500 BCE]]
+  - name: Si
+    openstreetmap: [泗河]
+    area: [[116.50, 35.20], [116.50, 36.20], [117.70, 36.20], [117.70, 35.20]]
+    periods: [[20000 BCE, now]]
+  - name: Si to Xuzhou
+    lines: [[[116.62, 35.27], [116.594, 34.966], [116.815, 34.77], [117.00, 34.60], [117.10, 34.45], [117.186, 34.273]]]
+    periods: [[20000 BCE, 1600]]
+  - name: Si below Xuzhou
+    lines: [[[117.186, 34.273], [117.196, 34.247], [117.24, 34.215], [117.305, 34.248], [117.316, 34.191], [117.363, 34.188], [117.403, 34.156], [117.441, 34.155],
+             [117.481, 34.123], [117.53, 34.127], [117.595, 34.047], [117.608, 34.049], [117.615, 34.086], [117.646, 34.102], [117.683, 34.066], [117.759, 34.048],
+             [117.769, 34.061], [117.75, 34.10], [117.766, 34.101], [117.785, 34.078], [117.832, 34.103], [117.868, 34.093], [117.901, 34.101], [117.948, 34.052],
+             [118.014, 34.044], [118.024, 34.015], [118.046, 34.011], [118.096, 34.032], [118.168, 34.014], [118.175, 33.987], [118.283, 33.965], [118.283, 33.909],
+             [118.317, 33.874], [118.34, 33.819], [118.396, 33.786], [118.443, 33.793], [118.511, 33.739], [118.518, 33.772], [118.536, 33.772], [118.569, 33.752],
+             [118.569, 33.723], [118.592, 33.728], [118.639, 33.70], [118.641, 33.701], [118.682, 33.693], [118.729, 33.649], [118.733, 33.608], [118.757, 33.574],
+             [118.789, 33.569], [118.788, 33.544], [118.878, 33.55], [118.905, 33.518], [118.941, 33.577]]]
+    periods: [[20000 BCE, 1127], [1234, 1296], [1391, 1454]]
+  - name: Yi to the Si
+    lines: [[[118.07, 34.11], [118.09, 34.03]]]
+    periods: [[20000 BCE, 1700]]
+  # Out of the Yellow River and through Lake Daye. Its line and its end are estimates.
+  - name: Ji River above Dongping
+    lines: [[[113.60, 34.93], [114.05, 34.97], [114.50, 34.97], [114.90, 35.05], [115.35, 35.20], [115.80, 35.36], [115.95, 35.45]],
+            [[116.22, 35.75], [116.20, 35.92], [116.262, 36.13]]]
+    periods: [[20000 BCE, 600]]
+  - {name: Ying, natural_earth: Ying, periods: [[20000 BCE, now]]}
+  - {name: Sha, natural_earth: Quan, area: [[113.30, 32.40], [113.30, 34.50], [116.00, 34.50], [116.00, 32.40]], periods: [[20000 BCE, now]]}
+  - {name: Guo, openstreetmap: [涡河], periods: [[20000 BCE, now]]}
+  - {name: Qin, natural_earth: Qin, area: [[113.30, 34.80], [113.30, 35.30], [113.60, 35.30], [113.60, 34.80]], periods: [[20000 BCE, now]]}
+  # Named after Jia Lu, who had it dug or cleared in 1351.
+  - {name: Jialu, openstreetmap: [贾鲁河], periods: [[1351, now]]}
+  - {name: Yi, openstreetmap: [沂河], periods: [[20000 BCE, now]]}
+  - {name: Shu, natural_earth: Yi, periods: [[20000 BCE, now]]}

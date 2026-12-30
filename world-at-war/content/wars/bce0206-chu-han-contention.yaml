@@ -48,6 +48,12 @@ sources:
     url: https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98_(%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC)/%E5%8D%B7007
   - title: "Sima Qian, Shiji, chapter 8: The Basic Annals of Gaozu (Chinese text, Wikisource)"
     url: https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98_(%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC)/%E5%8D%B7008
+  - title: "Sima Qian, Shiji, chapter 92: The Marquis of Huaiyin (Chinese text, Wikisource)"
+    url: https://zh.wikisource.org/wiki/史記/卷092
+  - title: "Ban Gu, Hanshu, chapter 1A: The Annals of Emperor Gaozu (Chinese text, Wikisource)"
+    url: https://zh.wikisource.org/wiki/漢書/卷001上
+  - title: "Zizhi Tongjian, chapters 9–12 (Chinese text, Wikisource)"
+    url: https://zh.wikisource.org/wiki/資治通鑑/卷009
 steps:
   - title: The eighteen kingdoms
     date: 206 BCE
@@ -103,21 +109,24 @@ steps:
     when: "-206"
     borders: "-206-10"
     countries: [cn]
+    commanders: [han-xin]
     view:
       center: [109.0, 34.0]
       size: [800, 600]
     body:
-      - "In the summer of 206 BCE, while Xiang Yu was fighting a rising in Qi, Liu Bang led his army back over the Qinling mountains. Tradition says he made a show of repairing the plank roads he had burned behind him while his general Han Xin took the army by a hidden route through Chencang. Zhang Han, King of Yong, was defeated and besieged in Feiqiu, which held out until 205 BCE; the other two kings in the Wei valley surrendered."
-      - The Wei valley, the old heartland of the Qin with its granaries and its passes, became Liu Bang’s base for the rest of the war. His chancellor Xiao He governed it and sent men and grain to the front.
+      - "At Nanzheng many of Liu Bang’s soldiers ran away, because they wanted to go home to the east. One who left was Han Xin, a former guard of Xiang Yu whom nobody had noticed. Liu Bang’s chancellor Xiao He rode after him and talked the king into making him commander-in-chief. Han Xin told the king that the people of the Wei valley hated the three kings set over them. The three had led Qin soldiers who surrendered to Xiang Yu. Xiang Yu had more than 200,000 of those soldiers killed, by the Shiji, and made their generals kings."
+      - "In 206 BCE, in the fifth month by the Hanshu and the eighth by the Shiji, Liu Bang led his army back over the Qinling mountains while Xiang Yu was busy with a rising in Qi. Zhang Han, King of Yong, was beaten at Chencang and again at Haozhi and shut up in Feiqiu. The other two kings in the valley surrendered. A well-known story says that Han Xin had the burned plank roads repaired for show while the army took a hidden way. Neither the Shiji nor the Hanshu has it."
+      - "Feiqiu held out until the sixth month of 205 BCE, when the Han led river water into it. The city gave in, and Zhang Han killed himself. The life of the general Fan Kuai credits him with the flooding, and no source places Han Xin there. In the same summer there was famine in the valley. The Hanshu writes that a hu of rice, about 20 litres, cost 10,000 cash, that people ate each other, and that they were told to go to Shu and Han to find food. From this land Xiao He went on sending men and grain to the front until the end of the war."
     facts:
       - [Han Xin, "Liu Bang’s commander-in-chief from 206 BCE"]
       - [Siege of Feiqiu, "206–205 BCE; Zhang Han killed himself"]
+      - [Famine in the Wei valley, "summer of 205 BCE"]
     markers:
       - kind: battle
         side: han
         name: Chencang
         date: 206 BCE
-        text: Han Xin came out of the mountains here and defeated Zhang Han.
+        text: The Han army came out of the mountains here and defeated Zhang Han.
         lonlat: [107.14, 34.36]
         lp: b
       - kind: siege
@@ -126,6 +135,13 @@ steps:
         date: 206–205 BCE
         text: Zhang Han held out here until the Han flooded the city.
         lonlat: [108.49, 34.3]
+      - kind: event
+        side: han
+        name: Nanzheng
+        date: 206 BCE
+        text: On an altar here Han Xin was made commander-in-chief, to the surprise of the whole army.
+        lonlat: [107.03, 33.07]
+        lp: b
       - kind: taken
         side: han
         name: Yueyang
@@ -134,7 +150,7 @@ steps:
         lonlat: [109.27, 34.65]
     arrows:
       - side: han
-        label: Han Xin
+        label: Liu Bang and Han Xin
         via: [[107.03, 33.1], [106.7, 33.6], [107.1, 34.3]]
       - side: han
         via: [[107.2, 34.35], [107.9, 34.3], [108.4, 34.3]]
@@ -148,15 +164,18 @@ steps:
     when: "-205"
     borders: "-205-05"
     countries: [cn]
+    commanders: [han-xin]
     view:
       center: [115.0, 34.4]
       size: [1100, 700]
     body:
       - "In 205 BCE Liu Bang crossed the passes to the east, gathered five of the kings whom Xiang Yu had set up and, according to the sources, an army of 560,000 men. Using Xiang Yu’s murder of the puppet emperor Yi of Chu as his cause, he marched on Pengcheng while Xiang Yu was in Qi, took the city and feasted there."
       - "Xiang Yu came back with 30,000 picked horsemen, attacked at dawn from the west and broke the coalition army; the sources say that more than 100,000 men were driven into the Gu and Si rivers and as many more into the Sui river, which was dammed with their bodies. Liu Bang escaped with a few dozen riders, but his father and his wife, the later Empress Lü, were captured. Most of his allies went over to Chu."
+      - "Han Xin gathered soldiers again and met the king at Xingyang. Between the towns of Jing and Suo they beat the Chu army that followed them, and Xiang Yu could get no farther west. The Shiji does not say where Han Xin had been during the rout."
     facts:
       - [Coalition, "Liu Bang and five kings; 560,000 men by the sources"]
       - [Chu relief force, "30,000 horsemen"]
+      - [Jing and Suo, "205 BCE, the Chu advance stopped"]
       - [Captured, "Liu Bang’s father and his wife Lü Zhi"]
     markers:
       - kind: taken
@@ -173,6 +192,13 @@ steps:
         text: Xiang Yu’s horsemen routed the coalition and drove it into the Sui river.
         lonlat: [116.9, 33.95]
         lp: b
+      - kind: battle
+        side: han
+        name: Jing and Suo
+        date: 205 BCE
+        text: Han Xin and the king stopped the Chu army here, south of Xingyang.
+        lonlat: [113.4, 34.72]
+        lp: b
     arrows:
       - side: han
         phase: 1
@@ -185,61 +211,131 @@ steps:
       - side: han
         phase: 3
         via: [[116.9, 34.1], [115.5, 34.4], [113.5, 34.75]]
-  - title: Han Xin in the north
-    date: 205–203 BCE
-    when: "-205"
+  - title: Wei and Jingxing
+    date: 205 BCE
+    when: "-205-09"
     borders: "-204"
     countries: [cn]
+    commanders: [han-xin]
     view:
-      center: [115.5, 36.5]
-      size: [1300, 1000]
+      center: [113.0, 36.6]
+      size: [1000, 800]
     body:
-      - "While Liu Bang held the line on the Yellow River, Han Xin took a separate army north. In 205 BCE he massed boats at Linjin as a feint, crossed the river upstream at Xiayang on rafts of wooden jars and took the kingdom of Wei. Late that year, at Jingxing, he drew up his army with its back to a river so that it could not flee, while 2,000 horsemen slipped into the empty camp of Zhao and raised the Han banners; the army of Zhao, 200,000 men by the sources, broke. Yan submitted without a fight."
-      - "In 204–203 BCE Han Xin invaded Qi and took its capital Linzi. Xiang Yu sent his general Long Ju with a large army; on the Wei river in Shandong Han Xin dammed the water with sandbags, crossed, feigned retreat and broke the dam as the Chu army followed, and Long Ju was killed. At his request Liu Bang made Han Xin King of Qi. Most of the north was now with Han, and Xiang Yu was outflanked."
+      - "While Liu Bang held the line on the Yellow River, Han Xin took a separate army north. Wei Bao, King of Wei, had gone over to Chu after Pengcheng. In the eighth month of 205 BCE Han Xin massed boats at Linjin for him to see, crossed the river upstream at Xiayang on rafts of wooden jars, and took his capital Anyi and the king himself. A month or two later he beat the army of Dai at Yuyu. After each victory Liu Bang sent for his best soldiers and used them at Xingyang."
+      - "Late in the year he came through the Taihang mountains by the pass of Jingxing against Zhao, whose army called itself 200,000 strong. Its commander Chen Yu said that Han Xin’s “tens of thousands” were in truth a few thousand. The officer Li Zuoche asked for 30,000 men to cut the Han off from their carts in the gorge, where neither two carts nor a line of horsemen could pass abreast. Chen Yu called that a trick unworthy of an army fighting for a just cause."
+      - "At dawn Han Xin drew up 10,000 men with their backs to the river, and the men of Zhao laughed. The rest of his army fell back to them, and Zhao came out of its camp to finish the fight. Then 2,000 horsemen who had hidden in the hills rode into the empty camp and put up red Han flags. When the soldiers of Zhao saw them they ran. Chen Yu was killed on the Zhi river and King Xie was captured. Asked why he had broken the rules, Han Xin said that his army was like people driven to battle from the market. If they had had a way out, they would have taken it. The kingdom of Yan then submitted to a letter."
     facts:
-      - [Battle of Jingxing, "205–204 BCE, Han victory over Zhao"]
-      - [Battle of the Wei river, "203 BCE, Long Ju killed"]
-      - [Han Xin, "King of Qi from 203 BCE"]
+      - [Wei Bao captured, "eighth month of 205 BCE or soon after"]
+      - [Battle of Jingxing, "late 205 BCE, Han victory over Zhao"]
+      - [Army of Zhao, "“called 200,000” (Shiji)"]
+      - [Yan, "submits without a fight"]
     markers:
+      - kind: event
+        side: han
+        name: Linjin
+        date: 205 BCE
+        text: Han Xin lined up boats here, so that the army of Wei waited for him on the wrong stretch of the river.
+        lonlat: [110.2, 34.85]
+        lp: l
+      - kind: taken
+        side: han
+        name: Anyi
+        date: 205 BCE
+        text: The capital of Wei Bao, taken by the soldiers who had crossed upstream.
+        lonlat: [111.22, 35.14]
+        lp: b
+      - kind: battle
+        side: han
+        name: Yuyu
+        date: 205 BCE
+        text: The army of Dai was beaten here and its chancellor Xia Yue taken. The site is approximate, near today’s Heshun.
+        lonlat: [113.57, 37.33]
+        lp: l
       - kind: battle
         side: han
         name: Jingxing
-        date: 205–204 BCE
+        date: late 205 BCE
         text: Han Xin’s army fought with its back to the river and broke the army of Zhao.
         lonlat: [114.13, 38.05]
+    arrows:
+      - side: han
+        label: Han Xin
+        via: [[109.27, 34.65], [110.2, 35.45], [110.6, 35.4], [111.2, 35.2]]
+      - side: han
+        via: [[111.3, 35.25], [111.9, 36.4], [112.6, 37.4], [113.4, 37.4], [113.4, 37.9], [114.05, 38.05]]
+    areas:
+      - style: gained
+        side: han
+        label: Taken by Han Xin
+        atoms: [CN-SX~south, CN-SX!, CN-SX~datong, CN-HE!]
+  - title: Qi and the Wei river
+    date: 204–203 BCE
+    when: "-204-10"
+    borders: "-203"
+    countries: [cn]
+    commanders: [han-xin]
+    view:
+      center: [117.0, 36.0]
+      size: [900, 750]
+    body:
+      - "In the summer of 204 BCE Liu Bang had to flee from Chenggao across the Yellow River. At dawn he walked into Han Xin’s camp at Xiuwu, giving himself out as a messenger, and took the seals of command from the bedroom before Han Xin was awake. He kept the army and told Han Xin to raise another in Zhao and attack Qi."
+      - "Meanwhile the king’s envoy Li Yiji, an old scholar who loved wine, had talked Qi into joining the Han, and Qi had stood down its guard at Lixia. Han Xin heard this on the way and wanted to stop. His adviser Kuai Tong said that no order to stop had come, and asked whether a scholar with his tongue should win seventy cities and a general with an army fifty. Han Xin crossed the river, fell on the unprepared army at Lixia and took the capital Linzi. The King of Qi believed that Li Yiji had tricked him, and had him boiled alive."
+      - "Xiang Yu sent Long Ju to help Qi, with an army that called itself 200,000. In the eleventh month the two sides stood on the banks of the Wei river in Shandong. By the Shiji, Han Xin had more than 10,000 sacks of sand laid across the river upstream at night, crossed the shallow bed, fought and pretended to run. As Long Ju’s men came after him the sacks were pulled away. The flood cut the army in two, Long Ju was killed with those who had crossed, and the rest scattered. The Shiji does not say how many drowned. How sandbags laid in one night could hold back such a river is a question it leaves open, too."
+      - "Han Xin asked to be made acting king of Qi. Liu Bang swore at the messenger, until his advisers trod on his foot, and then sent him the seal of a full king. Envoys from Xiang Yu, and Kuai Tong after them, urged Han Xin to leave Liu Bang and hold a third of the empire himself. Kuai Tong spoke of the people without guilt whose bones lay in the fields. Han Xin answered that the king had given him his own clothes and shared his food with him, and stayed."
+    facts:
+      - [Linzi taken, "winter of 204–203 BCE"]
+      - [Battle of the Wei river, "eleventh month (around December 204 BCE), Long Ju killed"]
+      - [Army of Qi and Chu, "“called 200,000” (Shiji)"]
+      - [Han Xin, "King of Qi from early 203 BCE"]
+    markers:
+      - kind: event
+        side: han
+        name: Xiuwu
+        date: summer of 204 BCE
+        text: Liu Bang took Han Xin’s army from him while he slept.
+        lonlat: [113.45, 35.23]
+        lp: l
+      - kind: battle
+        side: han
+        name: Lixia
+        date: winter 204–203 BCE
+        text: The army of Qi was surprised here, near today’s Jinan, after its king had agreed to join the Han.
+        lonlat: [117.02, 36.66]
+        lp: l
       - kind: taken
         side: han
         name: Linzi
-        date: 204–203 BCE
+        date: winter 204–203 BCE
         text: The capital of Qi, taken by Han Xin.
         lonlat: [118.35, 36.85]
+        lp: t
       - kind: battle
         side: han
         name: Wei river
-        date: 203 BCE
-        text: Han Xin broke a dam on the river and destroyed Long Ju’s Chu army.
+        date: around December 204 BCE
+        text: Water let loose on the river cut Long Ju’s army in two and destroyed it.
         lonlat: [119.4, 36.5]
         lp: b
     arrows:
       - side: han
         phase: 1
         label: Han Xin
-        via: [[110.4, 34.8], [111.4, 35.9], [112.6, 37.6], [114.1, 38.05]]
+        via: [[113.6, 35.3], [114.7, 36.6], [116.3, 37.2], [117.0, 36.75], [118.25, 36.85]]
       - side: han
         phase: 2
-        via: [[114.6, 38.0], [116.5, 37.3], [118.3, 36.85]]
+        via: [[118.45, 36.85], [118.9, 36.75], [119.3, 36.55]]
       - side: chu
         phase: 2
         label: Long Ju
-        via: [[117.2, 34.4], [118.3, 35.6], [119.3, 36.4]]
+        via: [[117.2, 34.4], [118.3, 35.3], [119.3, 35.7], [119.6, 36.3]]
     areas:
       - style: gained
         side: han
         label: Taken by Han Xin
-        atoms: [CN-SX~south, CN-SX!, CN-SX~datong, CN-HE!]
+        atoms: [CN-SD!, CN-SD~kiautschou, CN-SD~weihai]
   - title: Xingyang and Chenggao
     date: 205–203 BCE
-    when: "-204"
+    when: "-203"
     borders: "-203-09"
     countries: [cn]
     view:
@@ -284,15 +380,18 @@ steps:
     when: "-202"
     borders: "-202-02"
     countries: [cn]
+    commanders: [han-xin]
     view:
       center: [116.5, 33.4]
       size: [800, 700]
     body:
-      - "Late in 203 BCE Liu Bang caught up with Xiang Yu but was beaten at Guling; only when he promised them kingdoms did Han Xin and Peng Yue bring their armies. At Gaixia, in the north of today’s Anhui, at the turn of 203 and 202 BCE, Xiang Yu’s army of about 100,000 was surrounded by the Han armies, by the sources 300,000 men under Han Xin. At night Xiang Yu heard the Han soldiers singing the songs of Chu on all sides and thought his homeland lost. He sang a farewell to his consort Yu and broke out with 800 horsemen."
+      - "Late in 203 BCE Liu Bang caught up with Xiang Yu but was beaten at Guling; only when he promised them kingdoms did Han Xin and Peng Yue bring their armies. At Gaixia, in the north of today’s Anhui, at the turn of 203 and 202 BCE, Xiang Yu’s army of about 100,000 met the Han armies. The Shiji gives Han Xin 300,000 men and says that he attacked first, was driven back, and won when the wings came in and he turned round. It counts 80,000 Chu dead. At night Xiang Yu heard the Han soldiers singing the songs of Chu on all sides and thought his homeland lost. He sang a farewell to his consort Yu and broke out with 800 horsemen."
       - "Pursued by the Han cavalry, lost and misled, he reached the Wu river on the Yangtze with 28 riders. He refused the ferryman’s offer to take him across to the land east of the river, fought a last stand and cut his own throat. In the second month of 202 BCE Liu Bang was proclaimed emperor north of the Fan river, near Dingtao; he is known as Gaozu, the founder of the Han dynasty."
+      - "As soon as Xiang Yu was dead, Liu Bang rode into Han Xin’s camp at Dingtao and took his army from him. Han Xin had to give up Qi and became King of Chu, with his seat at Xiapi, near the country he came from."
     facts:
       - [Battle of Gaixia, "202 BCE, Han victory"]
       - [Death of Xiang Yu, "202 BCE, on the Wu river"]
+      - [Han Xin, "loses his army and Qi, and becomes King of Chu"]
       - [Liu Bang proclaimed emperor, "second month of 202 BCE"]
     markers:
       - kind: battle
@@ -311,7 +410,7 @@ steps:
         side: han
         name: Dingtao
         date: 202 BCE
-        text: Near here Liu Bang was proclaimed emperor.
+        text: Liu Bang took Han Xin’s army here, and near here he was proclaimed emperor.
         lonlat: [115.57, 35.07]
     arrows:
       - side: han

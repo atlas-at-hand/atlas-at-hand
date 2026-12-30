@@ -594,8 +594,8 @@ export type Shape =
     }
   /** A bridge of three flat arches, `depth` long and its `deck` above the water, with shops on both sides up to `height` and a covered `corridor` over those on its left. */
   | { kind: 'shopbridge'; width: number; depth: number; height: number; deck: number; corridor?: boolean }
-  /** Giotto's bell tower of marble, with a flat top. */
-  | { kind: 'giotto'; side: number; height: number }
+  /** Giotto's bell tower of marble, with a flat top. `built` is how many of its four storeys stand, all without it. */
+  | { kind: 'giotto'; side: number; height: number; built?: number }
   /** An eight-sided chapel `width` across, its walls up to `height`, under a pointed dome of tiles with a lantern up to `top`. `foot` is where it begins, over a church. */
   | { kind: 'ottagono'; width: number; depth: number; height: number; top: number; foot?: number; stone?: 'plaster' | 'stone' | 'marble' | 'brick' }
   /**
@@ -931,6 +931,21 @@ export type Shape =
       kind: 'supe'; width: number; depth: number; height: number; parts?: [x: number, y: number, width: number, depth: number, top: number, terraces?: number][];
       stairs?: [x: number, y: number, width: number, top: number, run?: number][]; rooms?: number[]; walls?: [x: number, y: number, width: number, depth: number, height: number][];
       plaza?: [x: number, y: number, outer: number, inner: number, deep: number, rise: number]; stones?: number; seats?: number; paint?: 'white' | 'yellow' | 'red' | 'grey';
+    }
+  /**
+   * Amarna (amarna.ts). By its `form`: a temple without a roof (`sunlit`) with so many `courts` of offering tables, the first with columns if it has a `porch`, `masts`
+   * before each tower of its front, and as it is laid out today some `columns` put up again; a field of offering tables `gap` metres apart (`altars`), around a platform with a
+   * `stair`; the covered `bridge` over the road; an `estate` with the size of its `house`, `silos` and a `shrine` in the garden; the `village` of workmen in `rows`; a platform (`dais`)
+   * with `ramps` and a `kiosk`; a `stela` in the cliff with `statues` on each side, a modern `stair`, or `lost`; `graves`, so many as `count`; `rows` of vaulted `stores`, and of flat-roofed `offices`.
+   */
+  | {
+      kind: 'akhet'; form: 'sunlit' | 'altars' | 'bridge' | 'estate' | 'village' | 'dais' | 'stela' | 'graves' | 'stores' | 'offices' | 'tomb'; width: number; depth: number; height: number;
+      courts?: number; porch?: boolean; masts?: number; columns?: number; gap?: number; stair?: boolean; house?: [width: number, depth: number]; silos?: number; shrine?: boolean;
+      rows?: number; ramps?: number; kiosk?: boolean; statues?: number; lost?: boolean; count?: number;
+      /** Heights of the ground under a cemetery, in rows from its back to its front. The pipeline adds them. */
+      relief?: number[][];
+      /** The pipeline makes the ground under it level. */
+      level?: boolean;
     }
   /** Boats of reeds stood up to dry in a row `width` long. */
   | { kind: 'caballitos'; width: number; depth: number; height: number; count: number }

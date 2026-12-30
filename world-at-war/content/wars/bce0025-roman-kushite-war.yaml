@@ -2,7 +2,7 @@ id: roman-kushite-war
 name: Roman–Kushite war
 start: "-25"
 end: "-21"
-tier: C
+tier: B
 summary: The war between Rome, newly master of Egypt, and the kingdom of Kush with its capital at Meroë. In 25 BCE, while many Roman troops were away in Arabia, a Kushite army took Syene, Elephantine and Philae at the First Cataract, carried off captives and pulled down statues of Augustus; a bronze head of one was later buried under a temple step at Meroë. The prefect Gaius Petronius drove the Kushites back, defeated them at Pselchis and marched south, taking Primis (Qasr Ibrim) and sacking Napata, probably in 24 BCE. He left a garrison at Primis, against which a Kushite queen, called “Candace” by Strabo and probably Amanirenas, marched in 22 BCE, but Petronius reached it first and secured it. Kushite envoys were then sent to Augustus on Samos, who in 21 or 20 BCE granted their requests and remitted the tribute imposed on them. The frontier was set at Hiera Sykaminos, south of the First Cataract, and stayed largely peaceful for three centuries.
 countries: [eg, sd]
 sides:
@@ -29,3 +29,135 @@ sources:
     url: https://en.wikipedia.org/wiki/Kingdom_of_Kush
   - title: "László Török, The Kingdom of Kush: Handbook of the Napatan-Meroitic Civilization (Brill, 1997)"
   - title: Head of Augustus (the Meroë Head), British Museum, 1911,0901.1
+  - title: "Strabo, Geography 17.1.53–54, in English (Ethnic Relations and Migration in the Ancient World, Philip A. Harland)"
+    url: https://www.philipharland.com/Blog/2024/09/egyptians-strabo-on-animal-gods-and-accompanying-rites-early-first-century-ce/
+  - title: "Meroë Head (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Meroë_Head
+  - title: "Qasr Ibrim (Wikipedia)"
+    url: https://en.wikipedia.org/wiki/Qasr_Ibrim
+steps:
+  - title: The Kushites take the First Cataract
+    date: 25 BCE
+    when: "-25"
+    borders: "-25"
+    countries: [eg, sd]
+    body:
+      - "Rome had taken Egypt in 30 BCE and claimed the land south of the First Cataract as well. In 25 BCE part of its garrison was away on a campaign in Arabia. A Kushite army came down the Nile, surprised the three cohorts at Syene and took the town, with Elephantine and Philae. Strabo, who knew Egypt’s governor of the time, writes that they enslaved the inhabitants and pulled down the statues of Augustus."
+      - "When Gaius Petronius, the new prefect of Egypt, asked for the reason, the envoys said that the nomarchs, the local officials, had wronged them. A stone from Hamadab near Meroë names Queen Amanirenas and Prince Akinidad and may tell of these events, but Meroitic can be read aloud and hardly understood. So the war is known almost only from the Roman side."
+    facts:
+      - [Roman garrison at Syene, "Three cohorts"]
+      - [Kushite army, "30,000 men by Strabo’s count"]
+      - [Queen of Kush, "Probably Amanirenas; “Candace” was her title"]
+    markers:
+      - kind: taken
+        side: kush
+        name: Syene and Elephantine
+        date: 25 BCE
+        text: Today’s Aswan. The Kushites carried off its people and statues.
+        lonlat: [32.9, 24.09]
+        lp: r
+      - kind: taken
+        side: kush
+        name: Philae
+        date: 25 BCE
+        text: The island of the temple of Isis, which both peoples honoured.
+        lonlat: [32.88, 24.02]
+        lp: l
+      - kind: capital
+        side: kush
+        name: Meroë
+        date: 25 BCE
+        text: The seat of the kings and queens of Kush.
+        lonlat: [33.75, 16.94]
+        lp: r
+    arrows:
+      - side: kush
+        label: Down the Nile
+        via: [[31.9, 18.55], [30.55, 19.4], [30.4, 20.6], [31.3, 21.9], [32.0, 22.65], [32.78, 23.3], [32.86, 23.95]]
+  - title: Petronius marches to Napata
+    date: 25 – 24 BCE
+    when: "-24"
+    borders: "-24"
+    countries: [eg, sd]
+    body:
+      - "Petronius set out with fewer than 10,000 foot soldiers and 800 horsemen. The Kushites withdrew to Pselchis, today’s Dakka. After three days of talks he attacked. Strabo says that they were badly led and badly armed, with large raw-hide shields, axes, pikes and some swords. The queen’s generals were taken prisoner, some of them on an island in the river to which they had waded."
+      - "He stormed Primis, a fortress on a rock over the Nile, and marched on to Napata. The queen’s envoys asked for peace and offered to return the captives and the statues. He took the city and razed it all the same, and her son escaped. Then he turned back because of the heat and the sand. A thousand of the prisoners went to Augustus, others were sold as slaves, and others died of disease."
+    facts:
+      - [Roman army, "Under 10,000 foot and 800 horse"]
+      - [Sack of Napata, "Probably 24 BCE"]
+      - [Prisoners sent to Augustus, "1,000"]
+      - [Garrison left at Primis, "400 men with food for two years"]
+    markers:
+      - kind: battle
+        side: rom
+        name: Pselchis
+        date: 25 or 24 BCE
+        text: The Kushite army was beaten and its generals captured.
+        lonlat: [32.74, 23.18]
+        lp: r
+      - kind: taken
+        side: rom
+        name: Primis
+        date: 25 or 24 BCE
+        text: Stormed and then given a Roman garrison. Today it is Qasr Ibrim.
+        lonlat: [31.99, 22.65]
+        lp: l
+      - kind: taken
+        side: rom
+        name: Napata
+        date: Probably 24 BCE
+        text: The old royal city was destroyed and its people were enslaved.
+        lonlat: [31.83, 18.53]
+        lp: b
+    arrows:
+      - side: rom
+        label: Petronius
+        via: [[32.9, 24.0], [32.8, 23.25], [32.05, 22.68], [31.2, 21.8], [30.35, 20.6], [30.5, 19.3], [31.76, 18.57]]
+  - title: The queen returns, and envoys go to Augustus
+    date: 22 – 21 BCE
+    when: "-22"
+    borders: "-21"
+    countries: [eg, sd]
+    body:
+      - "The queen marched on the garrison at Primis with many thousands of men. Petronius arrived first and strengthened the fortress. No battle followed. When she sent envoys, he told them to go to Caesar. According to Strabo they answered that they did not know who Caesar was or where to find him, and Petronius gave them guides."
+      - "They found Augustus on the island of Samos in the winter of 21 to 20 BCE. He gave them everything they asked for and lifted the tribute that Petronius had laid on them. Rome kept the first stretch of the valley above the cataract, as far as Hiera Sykaminos, and in time left Primis."
+    facts:
+      - [March on Primis, "22 BCE"]
+      - [Peace, "Samos, winter of 21 to 20 BCE"]
+      - [Tribute, "Lifted by Augustus"]
+    markers:
+      - kind: held
+        side: rom
+        name: Primis
+        date: 22 BCE
+        text: Petronius came before the queen’s army and held the fortress.
+        lonlat: [31.99, 22.65]
+        lp: l
+      - kind: event
+        name: Hiera Sykaminos
+        date: From about 20 BCE
+        text: The new frontier, at today’s Maharraqa.
+        lonlat: [32.7, 23.05]
+        lp: r
+    arrows:
+      - side: kush
+        label: The queen’s army
+        phase: 1
+        via: [[31.8, 18.65], [30.55, 19.5], [30.4, 20.7], [31.1, 21.7], [31.9, 22.5]]
+      - side: rom
+        label: Petronius
+        phase: 1
+        via: [[32.9, 24.0], [32.82, 23.3], [32.1, 22.75]]
+outcome:
+  title: Three centuries of a quiet frontier
+  # the frontier moved within Lower Nubia; neither side's own land changed hands
+  land: false
+  countries: [eg, sd]
+  body:
+    - "Kush lost Napata and many people, but kept its independence, and it paid nothing to Rome. The frontier stayed at Hiera Sykaminos, for the most part in peace, for about three centuries, and trade went up and down the river."
+    - "One statue’s head was never given back. In 1910 archaeologists found a bronze head of Augustus under the doorstep of a temple in Meroë, where everyone who entered trod on it. It is now in the British Museum. What became of the people of Syene who had been carried off is not told, and neither is the fate of the Kushites whom Petronius had sold."
+  facts:
+    - [Result, "Rome won the battles; Kush got the peace it asked for"]
+    - [Land, "Rome kept Lower Nubia as far as Hiera Sykaminos"]
+    - [Losses, "Not known"]
+    - [Settlement, "Augustus and the envoys of Kush on Samos, winter of 21 to 20 BCE"]

@@ -1,0 +1,813 @@
+id: el-alamein-1942
+name: Second Battle of El Alamein
+kind: battle
+summary: >-
+  In the Egyptian desert, soldiers from four continents attack through the deepest minefields yet laid. After twelve days the German and Italian army that wanted Cairo and the Suez Canal gives way. The mines stay, and go on killing people for decades.
+checked: false
+war: second-world-war
+step: 22
+start: 1942-10-23T18:00
+end: 1942-11-04T23:00
+view: {center: [28.86, 30.70], size_km: [46, 66]}
+sides:
+  - {id: gb, name: Britain, ink: red}
+  - {id: au, name: Australia, ink: gold}
+  - {id: nz, name: New Zealand, ink: teal}
+  - {id: za, name: South Africa, ink: green}
+  - {id: in, name: India, ink: brown}
+  - {id: gr, name: Greece, ink: blue}
+  - {id: fr, name: Free French, ink: navy}
+  - {id: de, name: Germany, ink: slate}
+  - {id: it, name: Italy, ink: olive}
+units:
+  # --- Eighth Army, from the sea southwards
+  - id: guns
+    side: gb
+    name: Guns of the Eighth Army behind the northern front
+    short: Guns
+    type: artillery
+    track:
+      - {t: 1942-10-23T18:00, at: [28.885, 30.855], facing: 285, frontage_m: 9000, depth_m: 1500, state: formed}
+      - {t: 1942-10-23T21:40, at: [28.885, 30.855], facing: 285, frontage_m: 9000, depth_m: 1500, state: engaged, note: "The barrage begins, first on the enemy's guns and then on his front."}
+      - {t: 1942-10-24T03:10, at: [28.885, 30.855], facing: 285, frontage_m: 9000, depth_m: 1500, state: formed, note: "About 529,000 shells have been fired in five and a half hours."}
+      - {t: 1942-11-02T01:05, at: [28.845, 30.855], facing: 285, frontage_m: 6000, depth_m: 1500, state: engaged, note: "Some 360 guns fire ahead of the new attack."}
+      - {t: 1942-11-02T05:35, at: [28.845, 30.855], facing: 285, frontage_m: 6000, depth_m: 1500, state: formed}
+      - {t: 1942-11-04T23:00, at: [28.845, 30.855], facing: 285, frontage_m: 6000, depth_m: 1500, state: formed}
+  - id: au-9
+    side: au
+    name: 9th Australian Division
+    short: 9 Aus
+    type: infantry
+    echelon: division
+    commander: morshead
+    track:
+      - {t: 1942-10-23T18:00, at: [28.823, 30.892], facing: 280, frontage_m: 3500, depth_m: 1200, state: formed}
+      - {t: 1942-10-23T22:00, at: [28.823, 30.892], facing: 280, frontage_m: 3500, depth_m: 1200, state: engaged, note: "Two brigades go forward on the right of the attack."}
+      - {t: 1942-10-24T05:30, at: [28.790, 30.880], facing: 285, frontage_m: 3500, depth_m: 1200, state: engaged}
+      - {t: 1942-10-25T23:00, at: [28.790, 30.880], facing: 320, frontage_m: 3500, depth_m: 1200, state: engaged, note: "The 26th Brigade turns north and goes for the small rise called Point 29."}
+      - {t: 1942-10-26T00:00, at: [28.776, 30.893], facing: 320, frontage_m: 3500, depth_m: 1200, state: engaged, note: "Point 29 is taken with some 240 prisoners."}
+      - {t: 1942-10-28T22:00, at: [28.776, 30.893], facing: 20, frontage_m: 3500, depth_m: 1200, state: engaged, note: "The second attack towards the railway and the coast road."}
+      - {t: 1942-10-29T04:00, at: [28.784, 30.901], facing: 20, frontage_m: 3500, depth_m: 1200, state: engaged}
+      - {t: 1942-10-30T22:00, at: [28.784, 30.901], facing: 40, frontage_m: 3500, depth_m: 1200, state: engaged, note: "The third attack crosses the railway."}
+      - {t: 1942-10-31T05:00, at: [28.795, 30.915], facing: 20, frontage_m: 3000, depth_m: 1200, state: engaged, note: "A battle group of the 21st Panzer Division attacks four times during the day."}
+      - {t: 1942-11-02T20:00, at: [28.795, 30.915], facing: 300, frontage_m: 3000, depth_m: 1200, state: formed}
+      - {t: 1942-11-04T23:00, at: [28.795, 30.915], facing: 300, frontage_m: 3000, depth_m: 1200, state: formed}
+  - id: au-24
+    side: au
+    name: 24th Australian Brigade
+    short: 24 Bde
+    type: infantry
+    echelon: brigade
+    track:
+      - {t: 1942-10-23T18:00, at: [28.826, 30.915], facing: 300, frontage_m: 2200, depth_m: 700, state: formed}
+      - {t: 1942-10-23T22:00, at: [28.826, 30.915], facing: 300, frontage_m: 2200, depth_m: 700, state: engaged, note: "A feint between Tel el Eisa and the sea."}
+      - {t: 1942-10-24T03:00, at: [28.826, 30.915], facing: 300, frontage_m: 2200, depth_m: 700, state: formed}
+      - {t: 1942-11-04T23:00, at: [28.826, 30.915], facing: 300, frontage_m: 2200, depth_m: 700, state: formed}
+  - id: gb-51
+    side: gb
+    name: 51st (Highland) Division
+    short: "51"
+    type: infantry
+    echelon: division
+    commander: wimberley
+    track:
+      - {t: 1942-10-23T18:00, at: [28.838, 30.862], facing: 280, frontage_m: 3000, depth_m: 1200, state: formed}
+      - {t: 1942-10-23T22:00, at: [28.838, 30.862], facing: 280, frontage_m: 3000, depth_m: 1200, state: engaged, note: "The Scots advance beside the Australians."}
+      - {t: 1942-10-24T05:30, at: [28.798, 30.851], facing: 280, frontage_m: 3000, depth_m: 1200, state: engaged}
+      - {t: 1942-10-28T12:00, at: [28.793, 30.851], facing: 280, frontage_m: 4000, depth_m: 1200, state: engaged}
+      - {t: 1942-11-02T00:30, at: [28.818, 30.846], facing: 280, frontage_m: 3500, depth_m: 1000, state: formed}
+      - {t: 1942-11-04T23:00, at: [28.812, 30.846], facing: 280, frontage_m: 3500, depth_m: 1000, state: formed}
+  - id: nz-2
+    side: nz
+    name: 2nd New Zealand Division
+    short: 2 NZ
+    type: infantry
+    echelon: division
+    commander: freyberg
+    track:
+      - {t: 1942-10-23T18:00, at: [28.851, 30.834], facing: 255, frontage_m: 2600, depth_m: 1200, state: formed}
+      - {t: 1942-10-23T22:00, at: [28.851, 30.834], facing: 255, frontage_m: 2600, depth_m: 1200, state: engaged, note: "The New Zealanders go for the northern half of Miteirya Ridge."}
+      - {t: 1942-10-24T05:30, at: [28.812, 30.816], facing: 240, frontage_m: 2600, depth_m: 1200, state: engaged}
+      - {t: 1942-10-27T20:00, at: [28.812, 30.816], facing: 240, frontage_m: 2600, depth_m: 1200, state: moving, note: "South Africans relieve the division, which goes back to rest and to prepare the next attack."}
+      - {t: 1942-10-28T03:00, at: [28.900, 30.852], facing: 280, frontage_m: 2000, depth_m: 1200, state: formed}
+      - {t: 1942-11-01T18:00, at: [28.900, 30.852], facing: 280, frontage_m: 2000, depth_m: 1200, state: moving, note: "Freyberg has been given two British infantry brigades and a brigade of tanks, because his own division has lost so many men."}
+      - {t: 1942-11-02T00:30, at: [28.800, 30.862], facing: 280, frontage_m: 3000, depth_m: 1000, state: formed}
+      - {t: 1942-11-04T07:00, at: [28.790, 30.862], facing: 280, frontage_m: 2500, depth_m: 1500, state: moving, note: "The pursuit begins, slowly at first, on tracks jammed with vehicles."}
+      - {t: 1942-11-04T19:00, at: [28.560, 30.880], facing: 280, frontage_m: 2000, depth_m: 4000, state: formed, note: "Dark falls when the leading men are some 24 km west of the Rahman track."}
+      - {t: 1942-11-04T23:00, at: [28.560, 30.880], facing: 280, frontage_m: 2000, depth_m: 4000, state: formed}
+  - id: gb-inf
+    side: gb
+    name: 151st and 152nd Infantry Brigades, under New Zealand command
+    short: 151 + 152
+    type: infantry
+    echelon: brigade
+    track:
+      - {t: 1942-11-01T20:00, at: [28.815, 30.862], facing: 280, frontage_m: 3700, depth_m: 700, state: moving}
+      - {t: 1942-11-02T01:05, at: [28.786, 30.862], facing: 280, frontage_m: 3700, depth_m: 700, state: engaged, note: "Durham and Scottish battalions walk forward behind the barrage."}
+      - {t: 1942-11-02T06:00, at: [28.752, 30.868], facing: 280, frontage_m: 3700, depth_m: 700, state: engaged}
+      - {t: 1942-11-04T06:00, at: [28.752, 30.868], facing: 280, frontage_m: 3700, depth_m: 700, state: formed}
+      - {t: 1942-11-04T23:00, at: [28.752, 30.868], facing: 280, frontage_m: 3700, depth_m: 700, state: formed}
+  - id: maori
+    side: nz
+    name: 28th (Maori) Battalion
+    short: Maori
+    type: infantry
+    echelon: battalion
+    track:
+      - {t: 1942-11-01T20:00, at: [28.812, 30.882], facing: 280, frontage_m: 700, depth_m: 400, state: moving}
+      - {t: 1942-11-02T01:05, at: [28.785, 30.881], facing: 290, frontage_m: 700, depth_m: 400, state: engaged, note: "The battalion guards the northern side of the attack."}
+      - {t: 1942-11-02T05:30, at: [28.758, 30.888], facing: 330, frontage_m: 700, depth_m: 400, state: engaged}
+      - {t: 1942-11-04T06:00, at: [28.758, 30.888], facing: 330, frontage_m: 700, depth_m: 400, state: formed}
+      - {t: 1942-11-04T23:00, at: [28.758, 30.888], facing: 330, frontage_m: 700, depth_m: 400, state: formed}
+  - id: za-1
+    side: za
+    name: 1st South African Division
+    short: 1 SA
+    type: infantry
+    echelon: division
+    commander: pienaar
+    track:
+      - {t: 1942-10-23T18:00, at: [28.867, 30.812], facing: 240, frontage_m: 2600, depth_m: 1200, state: formed}
+      - {t: 1942-10-23T22:00, at: [28.867, 30.812], facing: 240, frontage_m: 2600, depth_m: 1200, state: engaged, note: "The South Africans go for the southern end of Miteirya Ridge."}
+      - {t: 1942-10-24T08:00, at: [28.834, 30.796], facing: 235, frontage_m: 2600, depth_m: 1200, state: engaged, note: "The ridge is taken."}
+      - {t: 1942-10-27T20:00, at: [28.834, 30.796], facing: 235, frontage_m: 2600, depth_m: 1200, state: moving, note: "The division spreads north over the New Zealanders' part of the ridge."}
+      - {t: 1942-10-28T03:00, at: [28.815, 30.810], facing: 235, frontage_m: 4000, depth_m: 1200, state: formed}
+      - {t: 1942-11-04T23:00, at: [28.815, 30.810], facing: 235, frontage_m: 4000, depth_m: 1200, state: formed}
+  - id: in-4
+    side: in
+    name: 4th Indian Division
+    short: 4 Ind
+    type: infantry
+    echelon: division
+    commander: tuker
+    track:
+      - {t: 1942-10-23T18:00, at: [28.897, 30.750], facing: 255, frontage_m: 6000, depth_m: 1200, state: formed}
+      - {t: 1942-10-23T22:00, at: [28.897, 30.750], facing: 255, frontage_m: 6000, depth_m: 1200, state: engaged, note: "Raids and a sham attack from Ruweisat Ridge."}
+      - {t: 1942-10-24T05:00, at: [28.897, 30.750], facing: 255, frontage_m: 6000, depth_m: 1200, state: formed}
+      - {t: 1942-10-27T20:00, at: [28.897, 30.750], facing: 255, frontage_m: 6000, depth_m: 1200, state: moving, note: "The division takes over the South Africans' old line as well."}
+      - {t: 1942-10-28T03:00, at: [28.876, 30.772], facing: 250, frontage_m: 8000, depth_m: 1200, state: formed}
+      - {t: 1942-11-04T23:00, at: [28.876, 30.772], facing: 250, frontage_m: 8000, depth_m: 1200, state: formed}
+    later: "Its men then gathered in Italian troops who had been left in the desert, and for weeks cleared the battlefield of weapons and stores."
+  - id: gurkhas
+    side: in
+    name: A company of the 2nd Gurkha Rifles
+    short: Gurkhas
+    type: infantry
+    echelon: company
+    track:
+      - {t: 1942-10-23T22:00, at: [28.885, 30.733], facing: 255, frontage_m: 300, depth_m: 150, state: moving}
+      - {t: 1942-10-23T23:00, at: [28.872, 30.729], facing: 255, frontage_m: 300, depth_m: 150, state: engaged, note: "They raid Point 62 at the western end of the ridge. Eight are killed and 17 wounded."}
+      - {t: 1942-10-24T01:00, at: [28.885, 30.733], facing: 255, frontage_m: 300, depth_m: 150, state: formed}
+      - {t: 1942-10-24T05:00, at: [28.885, 30.733], state: gone}
+  - id: in-5
+    side: in
+    name: 5th Indian Brigade (Essex Regiment, Rajputana Rifles, Baluch Regiment)
+    short: 5 Ind
+    type: infantry
+    echelon: brigade
+    commander: russell
+    track:
+      - {t: 1942-11-03T18:00, at: [28.870, 30.815], facing: 265, frontage_m: 1500, depth_m: 800, state: moving, note: "The brigade makes its way through crowded minefield lanes to a start line it has never seen."}
+      - {t: 1942-11-04T02:30, at: [28.800, 30.795], facing: 270, frontage_m: 1500, depth_m: 800, state: engaged, note: "The attack starts an hour late, behind a barrage of several hundred guns."}
+      - {t: 1942-11-04T06:00, at: [28.725, 30.791], facing: 270, frontage_m: 1500, depth_m: 800, state: engaged, note: "The brigade stands more than 7 km deep in the enemy's line, and the way is open."}
+      - {t: 1942-11-04T23:00, at: [28.725, 30.791], facing: 270, frontage_m: 1500, depth_m: 800, state: formed}
+  - id: gb-1arm
+    side: gb
+    name: 1st Armoured Division
+    short: 1 Armd
+    type: armour
+    echelon: division
+    track:
+      - {t: 1942-10-23T18:00, at: [28.930, 30.850], facing: 280, frontage_m: 1200, depth_m: 4000, state: formed}
+      - {t: 1942-10-23T22:00, at: [28.930, 30.850], facing: 280, frontage_m: 1200, depth_m: 4000, state: moving}
+      - {t: 1942-10-24T02:00, at: [28.862, 30.868], facing: 280, frontage_m: 800, depth_m: 4000, state: moving, note: "The tanks cross the start line in three lanes 7 m wide."}
+      - {t: 1942-10-24T06:00, at: [28.825, 30.860], facing: 280, frontage_m: 800, depth_m: 4000, state: engaged, note: "Dawn finds them nose to tail in the minefield."}
+      - {t: 1942-10-24T18:00, at: [28.796, 30.852], facing: 280, frontage_m: 2500, depth_m: 1500, state: engaged, note: "Its 2nd Armoured Brigade gets clear of the western mines."}
+      - {t: 1942-10-28T06:00, at: [28.792, 30.850], facing: 280, frontage_m: 2500, depth_m: 1500, state: engaged, note: "Montgomery takes the division out of the line to gather strength."}
+      - {t: 1942-10-28T18:00, at: [28.880, 30.862], facing: 280, frontage_m: 2000, depth_m: 2000, state: formed}
+      - {t: 1942-11-02T03:00, at: [28.880, 30.862], facing: 280, frontage_m: 2000, depth_m: 2000, state: moving}
+      - {t: 1942-11-02T08:30, at: [28.760, 30.862], facing: 280, frontage_m: 2500, depth_m: 1200, state: engaged, note: "The division takes the full weight of the German counter-attack."}
+      - {t: 1942-11-04T06:30, at: [28.752, 30.862], facing: 280, frontage_m: 2500, depth_m: 1200, state: engaged}
+      - {t: 1942-11-04T19:00, at: [28.660, 30.885], facing: 280, frontage_m: 2500, depth_m: 2000, state: engaged, note: "It has pushed the last tanks of the 21st Panzer Division back 13 km."}
+      - {t: 1942-11-04T23:00, at: [28.660, 30.885], facing: 280, frontage_m: 2500, depth_m: 2000, state: formed}
+  - id: gb-10arm
+    side: gb
+    name: 10th Armoured Division
+    short: 10 Armd
+    type: armour
+    echelon: division
+    track:
+      - {t: 1942-10-23T18:00, at: [28.930, 30.825], facing: 265, frontage_m: 1200, depth_m: 4000, state: formed}
+      - {t: 1942-10-23T22:00, at: [28.930, 30.825], facing: 265, frontage_m: 1200, depth_m: 4000, state: moving}
+      - {t: 1942-10-24T02:00, at: [28.875, 30.832], facing: 255, frontage_m: 800, depth_m: 4000, state: moving}
+      - {t: 1942-10-24T06:00, at: [28.836, 30.822], facing: 245, frontage_m: 800, depth_m: 4000, state: engaged, note: "The tanks stand behind Miteirya Ridge, with mines and guns beyond the crest."}
+      - {t: 1942-10-26T06:00, at: [28.822, 30.822], facing: 245, frontage_m: 1500, depth_m: 2500, state: engaged}
+      - {t: 1942-10-27T06:00, at: [28.900, 30.832], facing: 265, frontage_m: 2000, depth_m: 2000, state: formed}
+      - {t: 1942-11-03T20:00, at: [28.900, 30.832], facing: 265, frontage_m: 2000, depth_m: 2000, state: moving}
+      - {t: 1942-11-04T10:00, at: [28.755, 30.840], facing: 265, frontage_m: 1500, depth_m: 3000, state: moving}
+      - {t: 1942-11-04T23:00, at: [28.700, 30.845], facing: 265, frontage_m: 1500, depth_m: 3000, state: formed}
+  - id: snipe
+    side: gb
+    name: 2nd Battalion, Rifle Brigade, with anti-tank guns
+    short: Snipe
+    type: infantry
+    echelon: battalion
+    strength: 300
+    commander: turner
+    track:
+      - {t: 1942-10-26T21:00, at: [28.800, 30.837], facing: 270, frontage_m: 500, depth_m: 800, state: formed}
+      - {t: 1942-10-26T23:10, at: [28.800, 30.837], facing: 270, frontage_m: 500, depth_m: 800, state: moving, note: "They follow a creeping barrage, on a bearing that their own navigator thinks is wrong."}
+      - {t: 1942-10-27T00:15, at: [28.772, 30.836], facing: 270, frontage_m: 460, depth_m: 910, state: formed, note: "They dig in at a hollow, 800 m short of the right one, and call for their guns."}
+      - {t: 1942-10-27T06:15, at: [28.772, 30.836], facing: 270, frontage_m: 460, depth_m: 910, state: engaged, note: "Nineteen 6-pounder guns open fire on tanks that show them their sides."}
+      - {t: 1942-10-27T22:30, at: [28.772, 30.836], facing: 90, frontage_m: 460, depth_m: 910, state: moving, note: "Without ammunition or relief, they walk back in the dark with their wounded."}
+      - {t: 1942-10-28T01:00, at: [28.805, 30.840], facing: 90, frontage_m: 400, depth_m: 600, state: formed}
+      - {t: 1942-10-28T08:00, at: [28.805, 30.840], state: gone}
+  - id: gb-9arm
+    side: gb
+    name: 9th Armoured Brigade, under New Zealand command
+    short: 9 Armd Bde
+    type: armour
+    echelon: brigade
+    commander: currie
+    track:
+      - {t: 1942-11-01T20:00, at: [28.946, 30.832], facing: 280, frontage_m: 300, depth_m: 4000, state: moving, note: "The brigade leaves El Alamein station with about 130 tanks. Mines, shells and breakdowns stop many on the way."}
+      - {t: 1942-11-02T05:45, at: [28.762, 30.864], facing: 280, frontage_m: 2500, depth_m: 600, state: formed, note: "Ninety-four tanks have reached the start. The attack is put off for half an hour, because some are late."}
+      - {t: 1942-11-02T06:15, at: [28.762, 30.864], facing: 280, frontage_m: 2500, depth_m: 600, state: engaged, note: "They drive at the guns by the Rahman track as the sky grows light behind them."}
+      - {t: 1942-11-02T06:50, at: [28.747, 30.867], facing: 280, frontage_m: 2500, depth_m: 600, state: disabled, note: "Twenty-four tanks can still move."}
+      - {t: 1942-11-02T20:00, at: [28.747, 30.867], state: gone}
+  - id: gb-50
+    side: gb
+    name: 50th (Northumbrian) Division
+    short: "50"
+    type: infantry
+    echelon: division
+    track:
+      - {t: 1942-10-23T18:00, at: [28.918, 30.670], facing: 260, frontage_m: 6000, depth_m: 1200, state: formed}
+      - {t: 1942-11-04T23:00, at: [28.918, 30.670], facing: 260, frontage_m: 6000, depth_m: 1200, state: formed}
+  - id: gr-1
+    side: gr
+    name: 1st Greek Brigade
+    short: 1 Gr
+    type: infantry
+    echelon: brigade
+    commander: katsotas
+    track:
+      - {t: 1942-10-23T18:00, at: [28.922, 30.615], facing: 260, frontage_m: 4000, depth_m: 900, state: formed}
+      - {t: 1942-10-23T23:00, at: [28.922, 30.615], facing: 260, frontage_m: 4000, depth_m: 900, state: engaged, note: "The Greeks join the sham attack in the south and send out raids."}
+      - {t: 1942-10-28T18:00, at: [28.922, 30.615], facing: 260, frontage_m: 4000, depth_m: 900, state: moving, note: "Montgomery orders the brigade north."}
+      - {t: 1942-10-29T06:00, at: [28.915, 30.790], facing: 265, frontage_m: 2000, depth_m: 1000, state: formed}
+      - {t: 1942-11-04T23:00, at: [28.915, 30.790], facing: 265, frontage_m: 2000, depth_m: 1000, state: formed}
+  - id: gb-44
+    side: gb
+    name: 44th (Home Counties) Division
+    short: "44"
+    type: infantry
+    echelon: division
+    track:
+      - {t: 1942-10-23T18:00, at: [28.945, 30.545], facing: 260, frontage_m: 5000, depth_m: 1200, state: formed}
+      - {t: 1942-10-23T22:00, at: [28.945, 30.545], facing: 260, frontage_m: 5000, depth_m: 1200, state: engaged}
+      - {t: 1942-10-25T06:00, at: [28.925, 30.545], facing: 260, frontage_m: 5000, depth_m: 1200, state: formed}
+      - {t: 1942-11-04T23:00, at: [28.925, 30.545], facing: 260, frontage_m: 5000, depth_m: 1200, state: formed}
+  - id: gb-7arm
+    side: gb
+    name: 7th Armoured Division
+    short: 7 Armd
+    type: armour
+    echelon: division
+    commander: harding
+    track:
+      - {t: 1942-10-23T18:00, at: [28.965, 30.490], facing: 270, frontage_m: 3000, depth_m: 2500, state: formed}
+      - {t: 1942-10-23T22:00, at: [28.965, 30.490], facing: 270, frontage_m: 3000, depth_m: 2500, state: engaged, note: "A feint with real losses, to hold the German and Italian tanks in the south."}
+      - {t: 1942-10-24T05:30, at: [28.915, 30.490], facing: 270, frontage_m: 3000, depth_m: 2500, state: engaged, note: "The tanks are stopped between two minefields."}
+      - {t: 1942-10-26T06:00, at: [28.935, 30.490], facing: 270, frontage_m: 3000, depth_m: 2500, state: formed}
+      - {t: 1942-10-31T18:00, at: [28.935, 30.490], facing: 0, frontage_m: 1000, depth_m: 5000, state: moving, note: "The division goes north by night."}
+      - {t: 1942-11-01T06:00, at: [28.925, 30.812], facing: 270, frontage_m: 2500, depth_m: 2500, state: formed}
+      - {t: 1942-11-04T04:00, at: [28.925, 30.812], facing: 270, frontage_m: 1000, depth_m: 5000, state: moving}
+      - {t: 1942-11-04T08:30, at: [28.710, 30.808], facing: 270, frontage_m: 2500, depth_m: 2500, state: engaged, note: "It drives through the gap and runs into the Ariete Division."}
+      - {t: 1942-11-04T15:30, at: [28.598, 30.812], facing: 270, frontage_m: 3500, depth_m: 2500, state: engaged}
+      - {t: 1942-11-04T19:00, at: [28.555, 30.830], facing: 300, frontage_m: 2500, depth_m: 2500, state: formed}
+      - {t: 1942-11-04T23:00, at: [28.555, 30.830], facing: 300, frontage_m: 2500, depth_m: 2500, state: formed}
+  - id: fr-1
+    side: fr
+    name: 1st Free French Brigade
+    short: 1 FF
+    type: infantry
+    echelon: brigade
+    track:
+      - {t: 1942-10-23T18:00, at: [28.940, 30.445], facing: 265, frontage_m: 1800, depth_m: 1200, state: formed}
+      - {t: 1942-10-23T20:00, at: [28.940, 30.445], facing: 265, frontage_m: 1800, depth_m: 1200, state: moving}
+      - {t: 1942-10-24T04:00, at: [28.890, 30.437], facing: 280, frontage_m: 1800, depth_m: 1000, state: engaged, note: "The Foreign Legion reaches the heights of Himeimat, but its guns are stuck in the sand."}
+      - {t: 1942-10-24T09:00, at: [28.895, 30.438], facing: 90, frontage_m: 1500, depth_m: 1200, state: routed, note: "A German column with tanks drives the brigade back."}
+      - {t: 1942-10-24T13:00, at: [28.940, 30.445], facing: 265, frontage_m: 1800, depth_m: 1200, state: formed}
+      - {t: 1942-11-04T23:00, at: [28.940, 30.445], facing: 265, frontage_m: 1800, depth_m: 1200, state: formed}
+  # --- the Panzerarmee, from the sea southwards
+  - id: de-164
+    side: de
+    name: 164th Light Africa Division
+    short: 164 Lt
+    type: infantry
+    echelon: division
+    track:
+      - {t: 1942-10-23T18:00, at: [28.788, 30.905], facing: 110, frontage_m: 6000, depth_m: 2500, state: formed}
+      - {t: 1942-10-23T21:40, at: [28.788, 30.905], facing: 110, frontage_m: 6000, depth_m: 2500, state: engaged, note: "The barrage cuts most telephone lines."}
+      - {t: 1942-10-24T05:30, at: [28.770, 30.905], facing: 120, frontage_m: 5000, depth_m: 2500, state: engaged}
+      - {t: 1942-10-26T00:00, at: [28.758, 30.915], facing: 130, frontage_m: 4500, depth_m: 1500, state: engaged}
+      - {t: 1942-10-31T05:00, at: [28.768, 30.925], facing: 150, frontage_m: 4000, depth_m: 2000, state: engaged}
+      - {t: 1942-11-02T20:00, at: [28.750, 30.935], facing: 140, frontage_m: 4000, depth_m: 2000, state: engaged}
+      - {t: 1942-11-04T12:00, at: [28.730, 30.945], facing: 300, frontage_m: 1500, depth_m: 4000, state: moving}
+      - {t: 1942-11-04T22:00, at: [28.560, 30.990], state: gone}
+  - id: it-trento
+    side: it
+    name: Trento Division
+    short: Trento
+    type: infantry
+    echelon: division
+    track:
+      - {t: 1942-10-23T18:00, at: [28.812, 30.835], facing: 75, frontage_m: 6000, depth_m: 2000, state: formed}
+      - {t: 1942-10-23T21:40, at: [28.812, 30.835], facing: 75, frontage_m: 6000, depth_m: 2000, state: engaged, note: "The Italians and the Germans among them take the heaviest fire of the night."}
+      - {t: 1942-10-24T06:00, at: [28.788, 30.815], facing: 65, frontage_m: 5000, depth_m: 1500, state: engaged}
+      - {t: 1942-11-04T06:00, at: [28.775, 30.800], facing: 65, frontage_m: 5000, depth_m: 1500, state: engaged}
+      - {t: 1942-11-04T12:00, at: [28.770, 30.798], facing: 270, frontage_m: 3000, depth_m: 2000, state: routed, note: "The remains of the division set off on foot."}
+      - {t: 1942-11-04T23:00, at: [28.690, 30.790], state: gone}
+  - id: de-15
+    side: de
+    name: 15th Panzer Division
+    short: 15 Pz
+    type: armour
+    echelon: division
+    track:
+      - {t: 1942-10-23T18:00, at: [28.728, 30.850], facing: 90, frontage_m: 3500, depth_m: 2000, state: formed}
+      - {t: 1942-10-24T08:00, at: [28.745, 30.855], facing: 95, frontage_m: 3500, depth_m: 2000, state: engaged, note: "Attacks in small groups to push the British tanks back into the mines."}
+      - {t: 1942-10-28T06:00, at: [28.745, 30.855], facing: 95, frontage_m: 3500, depth_m: 2000, state: engaged}
+      - {t: 1942-11-02T11:00, at: [28.733, 30.860], facing: 95, frontage_m: 2500, depth_m: 1500, state: engaged, note: "Counter-attacks from the south-west with what is left."}
+      - {t: 1942-11-03T06:00, at: [28.722, 30.862], facing: 95, frontage_m: 2500, depth_m: 1500, state: engaged}
+      - {t: 1942-11-04T08:00, at: [28.710, 30.866], facing: 95, frontage_m: 2000, depth_m: 1500, state: engaged}
+      - {t: 1942-11-04T18:00, at: [28.640, 30.905], facing: 290, frontage_m: 800, depth_m: 3000, state: moving}
+      - {t: 1942-11-04T22:00, at: [28.530, 30.960], state: gone}
+  - id: it-littorio
+    side: it
+    name: Littorio Armoured Division
+    short: Littorio
+    type: armour
+    echelon: division
+    track:
+      - {t: 1942-10-23T18:00, at: [28.735, 30.812], facing: 85, frontage_m: 3500, depth_m: 2000, state: formed}
+      - {t: 1942-10-24T08:00, at: [28.755, 30.825], facing: 85, frontage_m: 3500, depth_m: 2000, state: engaged}
+      - {t: 1942-10-27T06:00, at: [28.752, 30.815], facing: 80, frontage_m: 2500, depth_m: 1500, state: engaged}
+      - {t: 1942-11-02T01:00, at: [28.745, 30.828], facing: 80, frontage_m: 2500, depth_m: 1500, state: engaged}
+      - {t: 1942-11-02T11:00, at: [28.735, 30.836], facing: 80, frontage_m: 2500, depth_m: 1500, state: engaged}
+      - {t: 1942-11-04T08:00, at: [28.725, 30.850], facing: 80, frontage_m: 2000, depth_m: 1500, state: engaged, note: "Almost none of its tanks are left."}
+      - {t: 1942-11-04T14:00, at: [28.690, 30.860], state: destroyed}
+      - {t: 1942-11-04T23:00, at: [28.690, 30.860], state: gone}
+  - id: it-bologna
+    side: it
+    name: Bologna Division
+    short: Bologna
+    type: infantry
+    echelon: division
+    commander: dallolio
+    track:
+      - {t: 1942-10-23T18:00, at: [28.852, 30.745], facing: 70, frontage_m: 7000, depth_m: 1500, state: formed}
+      - {t: 1942-11-04T12:00, at: [28.852, 30.745], facing: 70, frontage_m: 7000, depth_m: 1500, state: formed, note: "The order to go back comes. There are no lorries for the division."}
+      - {t: 1942-11-04T14:00, at: [28.840, 30.745], facing: 280, frontage_m: 3000, depth_m: 3000, state: moving}
+      - {t: 1942-11-04T23:00, at: [28.750, 30.755], facing: 280, frontage_m: 2000, depth_m: 5000, state: moving, note: "The men march west through the night with little water."}
+  - id: it-brescia
+    side: it
+    name: Brescia Division
+    short: Brescia
+    type: infantry
+    echelon: division
+    track:
+      - {t: 1942-10-23T18:00, at: [28.870, 30.675], facing: 80, frontage_m: 6000, depth_m: 1500, state: formed}
+      - {t: 1942-11-04T14:00, at: [28.870, 30.675], facing: 80, frontage_m: 6000, depth_m: 1500, state: moving}
+      - {t: 1942-11-04T23:00, at: [28.780, 30.690], facing: 280, frontage_m: 2000, depth_m: 5000, state: moving}
+  - id: de-ramcke
+    side: de
+    name: Ramcke Parachute Brigade
+    short: Ramcke
+    type: airborne
+    echelon: brigade
+    commander: ramcke
+    track:
+      - {t: 1942-10-23T18:00, at: [28.872, 30.610], facing: 80, frontage_m: 4500, depth_m: 1200, state: formed}
+      - {t: 1942-11-04T14:00, at: [28.872, 30.610], facing: 280, frontage_m: 1500, depth_m: 3000, state: moving}
+      - {t: 1942-11-04T23:00, at: [28.780, 30.640], facing: 280, frontage_m: 1500, depth_m: 4000, state: moving}
+  - id: it-folgore
+    side: it
+    name: Folgore Parachute Division
+    short: Folgore
+    type: airborne
+    echelon: division
+    commander: frattini
+    track:
+      - {t: 1942-10-23T18:00, at: [28.872, 30.530], facing: 85, frontage_m: 8000, depth_m: 1500, state: formed}
+      - {t: 1942-10-23T22:00, at: [28.872, 30.530], facing: 85, frontage_m: 8000, depth_m: 1500, state: engaged, note: "Parachute troops fighting as infantry, with light guns and bottles of petrol against tanks."}
+      - {t: 1942-10-26T06:00, at: [28.872, 30.530], facing: 85, frontage_m: 8000, depth_m: 1500, state: formed}
+      - {t: 1942-11-04T14:00, at: [28.872, 30.530], facing: 285, frontage_m: 2000, depth_m: 4000, state: moving}
+      - {t: 1942-11-04T23:00, at: [28.790, 30.570], facing: 285, frontage_m: 2000, depth_m: 5000, state: moving}
+  - id: it-pavia
+    side: it
+    name: Pavia Division
+    short: Pavia
+    type: infantry
+    echelon: division
+    track:
+      - {t: 1942-10-23T18:00, at: [28.852, 30.468], facing: 85, frontage_m: 3500, depth_m: 1500, state: formed}
+      - {t: 1942-11-04T14:00, at: [28.852, 30.468], facing: 285, frontage_m: 1500, depth_m: 3000, state: moving}
+      - {t: 1942-11-04T23:00, at: [28.770, 30.510], facing: 285, frontage_m: 1500, depth_m: 4000, state: moving}
+  - id: de-kiel
+    side: de
+    name: Battle Group Kiel
+    short: Kiel
+    type: armour
+    echelon: battalion
+    track:
+      - {t: 1942-10-23T18:00, at: [28.835, 30.442], facing: 90, frontage_m: 600, depth_m: 400, state: formed}
+      - {t: 1942-10-24T07:00, at: [28.835, 30.442], facing: 90, frontage_m: 600, depth_m: 400, state: moving}
+      - {t: 1942-10-24T08:30, at: [28.876, 30.441], facing: 100, frontage_m: 600, depth_m: 400, state: engaged, note: "It attacks the Free French."}
+      - {t: 1942-10-24T13:00, at: [28.872, 30.441], facing: 90, frontage_m: 600, depth_m: 400, state: formed}
+      - {t: 1942-11-04T14:00, at: [28.872, 30.441], state: gone}
+  - id: de-21
+    side: de
+    name: 21st Panzer Division
+    short: 21 Pz
+    type: armour
+    echelon: division
+    track:
+      - {t: 1942-10-23T18:00, at: [28.750, 30.630], facing: 85, frontage_m: 3500, depth_m: 2500, state: formed}
+      - {t: 1942-10-26T21:00, at: [28.750, 30.630], facing: 0, frontage_m: 1000, depth_m: 6000, state: moving, note: "Rommel calls the division north. There is not enough fuel to bring it back."}
+      - {t: 1942-10-27T06:00, at: [28.735, 30.838], facing: 95, frontage_m: 3000, depth_m: 1200, state: engaged}
+      - {t: 1942-10-30T20:00, at: [28.740, 30.875], facing: 60, frontage_m: 3000, depth_m: 2000, state: moving}
+      - {t: 1942-10-31T10:00, at: [28.768, 30.922], facing: 120, frontage_m: 2000, depth_m: 1500, state: engaged, note: "Part of it attacks the Australians by the railway."}
+      - {t: 1942-11-02T07:00, at: [28.755, 30.920], facing: 200, frontage_m: 2000, depth_m: 1500, state: moving}
+      - {t: 1942-11-02T11:00, at: [28.732, 30.888], facing: 130, frontage_m: 2500, depth_m: 1500, state: engaged, note: "Counter-attacks from the north."}
+      - {t: 1942-11-04T08:00, at: [28.715, 30.885], facing: 110, frontage_m: 2000, depth_m: 1500, state: engaged}
+      - {t: 1942-11-04T19:00, at: [28.610, 30.915], facing: 290, frontage_m: 800, depth_m: 3000, state: moving}
+      - {t: 1942-11-04T22:00, at: [28.510, 30.970], state: gone}
+  - id: it-ariete
+    side: it
+    name: Ariete Armoured Division
+    short: Ariete
+    type: armour
+    echelon: division
+    track:
+      - {t: 1942-10-23T18:00, at: [28.765, 30.560], facing: 85, frontage_m: 3500, depth_m: 2500, state: formed}
+      - {t: 1942-11-02T20:00, at: [28.765, 30.560], facing: 0, frontage_m: 1000, depth_m: 5000, state: moving, note: "The division is called north to close the gap."}
+      - {t: 1942-11-03T12:00, at: [28.675, 30.812], facing: 85, frontage_m: 3000, depth_m: 1500, state: formed}
+      - {t: 1942-11-04T08:30, at: [28.660, 30.812], facing: 85, frontage_m: 3000, depth_m: 1500, state: engaged, note: "Its small tanks meet those of the 7th Armoured Division."}
+      - {t: 1942-11-04T15:30, at: [28.565, 30.815], facing: 85, frontage_m: 2000, depth_m: 1200, state: engaged, note: "The last radio message says that the division is surrounded."}
+      - {t: 1942-11-04T17:00, at: [28.565, 30.815], facing: 85, frontage_m: 2000, depth_m: 1200, state: destroyed}
+      - {t: 1942-11-04T23:00, at: [28.565, 30.815], state: gone}
+  - id: de-90
+    side: de
+    name: 90th Light Africa Division
+    short: 90 Lt
+    type: infantry
+    echelon: division
+    track:
+      - {t: 1942-10-23T18:00, at: [28.560, 31.010], facing: 0, frontage_m: 5000, depth_m: 1500, state: formed, note: "It guards the coast, where the enemy might land."}
+      - {t: 1942-10-26T14:00, at: [28.560, 31.010], facing: 110, frontage_m: 1000, depth_m: 5000, state: moving}
+      - {t: 1942-10-27T12:00, at: [28.750, 30.905], facing: 110, frontage_m: 3000, depth_m: 1500, state: engaged, note: "It attacks Point 29 and is stopped by guns and aircraft."}
+      - {t: 1942-11-03T06:00, at: [28.735, 30.915], facing: 120, frontage_m: 3000, depth_m: 1500, state: engaged}
+      - {t: 1942-11-04T12:00, at: [28.715, 30.925], facing: 120, frontage_m: 2500, depth_m: 1500, state: engaged}
+      - {t: 1942-11-04T22:00, at: [28.580, 30.985], state: gone}
+people:
+  - id: montgomery
+    name: Bernard Montgomery
+    role: Commander of the Eighth Army
+    side: gb
+    track:
+      - {t: 1942-10-23T18:00, at: [29.020, 30.819]}
+      - {t: 1942-11-04T23:00, at: [29.020, 30.819]}
+    events:
+      - {t: 1942-10-23T18:00, kind: arrives, text: "At his command post by the sea. He has taught the army that the battle may last twelve days."}
+      - {t: 1942-10-25T12:00, kind: command, text: "Stops the push over Miteirya Ridge and turns the attack north, to the Australians."}
+      - {t: 1942-11-04T08:00, kind: action, text: "Sends his armour after the retreating enemy."}
+  - id: rommel
+    name: Erwin Rommel
+    commander: erwin-rommel
+    role: Commander of the Panzerarmee Afrika
+    side: de
+    track:
+      - {t: 1942-10-25T20:00, at: [28.640, 30.985]}
+      - {t: 1942-10-27T06:00, at: [28.722, 30.900]}
+      - {t: 1942-11-04T12:00, at: [28.722, 30.900]}
+      - {t: 1942-11-04T21:00, at: [28.530, 30.985]}
+    events:
+      - {t: 1942-10-25T20:00, kind: arrives, text: "Back from a sanatorium on the evening of the third day."}
+      - {t: 1942-11-03T13:30, kind: command, text: "Reads Hitler's order to yield not one metre, and halts the retreat that he has begun."}
+      - {t: 1942-11-04T17:30, kind: command, text: "Orders the retreat without waiting for leave."}
+      - {t: 1942-11-04T22:30, kind: leaves, text: "On the coast road to the west."}
+  - id: stumme
+    name: Georg Stumme
+    role: General in command while Rommel was ill
+    side: de
+    track:
+      - {t: 1942-10-23T18:00, at: [28.640, 30.985]}
+      - {t: 1942-10-24T06:30, at: [28.640, 30.985]}
+      - {t: 1942-10-24T09:30, at: [28.772, 30.885]}
+    events:
+      - {t: 1942-10-24T09:30, kind: killed, text: "Dies of a heart attack when his car comes under fire. He is found the next day."}
+  - id: thoma
+    name: Wilhelm von Thoma
+    role: Commander of the German Africa Corps
+    side: de
+    track:
+      - {t: 1942-10-24T14:00, at: [28.715, 30.870]}
+      - {t: 1942-11-04T13:00, at: [28.712, 30.862]}
+    events:
+      - {t: 1942-10-24T14:00, kind: command, text: "Leads the army until Rommel is back."}
+      - {t: 1942-11-04T13:00, kind: captured, text: "Taken prisoner beside a burning tank."}
+  - id: morshead
+    name: Leslie Morshead
+    role: Commander of the 9th Australian Division
+    side: au
+    track:
+      - {t: 1942-10-23T18:00, at: [28.846, 30.893]}
+      - {t: 1942-11-04T23:00, at: [28.846, 30.893]}
+  - id: wimberley
+    name: Douglas Wimberley
+    role: Commander of the 51st (Highland) Division
+    side: gb
+    track:
+      - {t: 1942-10-23T18:00, at: [28.858, 30.866]}
+      - {t: 1942-11-04T23:00, at: [28.858, 30.866]}
+  - id: freyberg
+    name: Bernard Freyberg
+    role: Commander of the New Zealand Division
+    side: nz
+    track:
+      - {t: 1942-10-23T18:00, with: nz-2}
+  - id: pienaar
+    name: Dan Pienaar
+    role: Commander of the 1st South African Division
+    side: za
+    track:
+      - {t: 1942-10-23T18:00, at: [28.885, 30.818]}
+      - {t: 1942-11-04T23:00, at: [28.885, 30.818]}
+  - id: tuker
+    name: Francis Tuker
+    role: Commander of the 4th Indian Division
+    side: in
+    track:
+      - {t: 1942-10-23T18:00, at: [28.920, 30.757]}
+      - {t: 1942-11-04T23:00, at: [28.920, 30.757]}
+  - id: russell
+    name: Dudley Russell
+    role: Commander of the 5th Indian Brigade
+    side: in
+    track:
+      - {t: 1942-11-03T18:00, with: in-5}
+  - id: katsotas
+    name: Pafsanias Katsotas
+    role: Commander of the 1st Greek Brigade
+    side: gr
+    track:
+      - {t: 1942-10-23T18:00, with: gr-1}
+  - id: harding
+    name: John Harding
+    role: Commander of the 7th Armoured Division
+    side: gb
+    track:
+      - {t: 1942-10-23T18:00, with: gb-7arm}
+  - id: currie
+    name: John Currie
+    role: Commander of the 9th Armoured Brigade
+    side: gb
+    track:
+      - {t: 1942-11-01T20:00, with: gb-9arm}
+    events:
+      - {t: 1942-11-02T20:00, kind: leaves}
+  - id: amilakvari
+    name: Dimitri Amilakvari
+    role: Lieutenant-colonel of the French Foreign Legion, born in Georgia
+    side: fr
+    track:
+      - {t: 1942-10-23T18:00, with: fr-1}
+      - {t: 1942-10-24T10:00, at: [28.903, 30.439]}
+    events:
+      - {t: 1942-10-24T10:00, kind: killed, text: "Hit by a shell splinter while his men go back through the minefields."}
+  - id: turner
+    name: Victor Turner
+    role: Lieutenant-colonel of the Rifle Brigade
+    side: gb
+    track:
+      - {t: 1942-10-26T21:00, with: snipe}
+    events:
+      - {t: 1942-10-27T13:20, kind: wounded, text: "Wounded while he helps to serve one of the last guns."}
+      - {t: 1942-10-28T08:00, kind: leaves}
+  - id: gratwick
+    name: Percival Gratwick
+    role: Private, 2/48th Australian Battalion
+    side: au
+    track:
+      - {t: 1942-10-25T22:00, at: [28.788, 30.884]}
+      - {t: 1942-10-26T00:00, at: [28.788, 30.884]}
+      - {t: 1942-10-26T01:00, at: [28.777, 30.891]}
+    events:
+      - {t: 1942-10-26T01:00, kind: killed, text: "Attacks two posts alone after his officer and sergeant have fallen."}
+  - id: kibby
+    name: William Kibby
+    role: Sergeant, 2/48th Australian Battalion
+    side: au
+    track:
+      - {t: 1942-10-23T22:00, with: au-9}
+      - {t: 1942-10-31T02:00, at: [28.793, 30.914]}
+    events:
+      - {t: 1942-10-31T02:00, kind: killed, text: "Killed in the last of three attacks in eight days."}
+  - id: frattini
+    name: Enrico Frattini
+    role: Commander of the Folgore Division
+    side: it
+    track:
+      - {t: 1942-10-23T18:00, with: it-folgore}
+  - id: ramcke
+    name: Hermann-Bernhard Ramcke
+    role: Commander of a German parachute brigade
+    side: de
+    track:
+      - {t: 1942-10-23T18:00, with: de-ramcke}
+  - id: dallolio
+    name: Arrigo Dall'Olio
+    role: Colonel in the Bologna Division
+    side: it
+    track:
+      - {t: 1942-10-23T18:00, with: it-bologna}
+    later: "He surrendered with his men and is said to have told the British that they had stopped firing only because every round was spent."
+moments:
+  - t: 1942-10-23T18:00
+    title: Between the sea and the salt marsh
+    view: {center: [28.86, 30.70], size_km: [46, 66]}
+    body:
+      - "The war in the desert has gone back and forth for two years. In the summer the German and Italian army under Erwin Rommel came within 80 km of Alexandria. Here it was stopped, because here the front has two ends that nobody can go round: the Mediterranean in the north, and in the south the Qattara Depression, a sunken land of cliffs and salt marsh."
+      - "Both sides have dug in for 60 km. Rommel lacks petrol, so he has laid about half a million mines, in belts up to 8 km deep. The British Eighth Army has been given new American tanks and has twice as many men. Many of them are not British: they come from Australia, New Zealand, South Africa, India, Greece and the Free French."
+    facts:
+      - ["Eighth Army", "about 195,000 men and over 1,000 tanks"]
+      - ["Panzerarmee", "about 116,000 men, more than half of them Italians"]
+    doubt: "The strengths are those usually given. Counts of tanks differ by what each author calls fit for battle."
+  - t: 1942-10-23T21:40
+    title: The guns
+    view: {center: [28.835, 30.86], size_km: [18, 12]}
+    body:
+      - "The moon is almost full. At 21:40 the guns open fire together. Some 900 of them fire over half a million shells before dawn, first at the enemy's batteries and then at his front trenches. The other side has far fewer guns and shells, and hardly answers."
+      - "At 22:00 the infantry gets up and walks."
+    facts:
+      - ["Guns", "882 by one count, over 1,000 by Montgomery's"]
+      - ["Shells", "about 529,000 in five and a half hours"]
+    doubt: "The Indian Army's book of 1944 has the guns begin at 21:30. We follow Montgomery."
+  - t: 1942-10-23T22:15
+    title: Through the mines on foot
+    view: {center: [28.825, 30.85], size_km: [14, 9.5]}
+    body:
+      - "Four divisions go forward side by side: Australians by the coast, then Scots, New Zealanders and South Africans. Most mines are made for tanks and do not go off under a man. Others are."
+      - "Behind them come the engineers. They walk in line with the new mine detectors, or prod the sand with bayonets, lift the mines by hand and mark lanes with tape and lamps. Each lane must be wide enough for a tank, and must be ready before sunrise."
+    facts:
+      - ["Lanes", "7 m wide"]
+      - ["To clear", "about 8 km"]
+  - t: 1942-10-23T23:00
+    title: The sham attacks
+    view: {center: [28.90, 30.60], size_km: [32, 40]}
+    body:
+      - "Farther south other men attack so that the enemy will not know where the real blow falls. On Ruweisat Ridge a company of Gurkhas from Nepal raids Point 62. Eight of them die. South of them stands the Greek brigade, raised in the Middle East from soldiers who escaped when their country was occupied."
+      - "In the far south the 7th Armoured Division drives into the mines in front of the Italian parachute division Folgore. The Folgore fights on foot, with small guns and bottles of petrol. It holds its line."
+    facts:
+      - ["1st Greek Brigade", "about 6,000 men, of whom 89 were killed and 228 wounded in the campaign"]
+    doubt: "Our sources name no hour and no place for what the Greeks did. Where they stand on the map is an estimate."
+  - t: 1942-10-24T04:00
+    title: The Foreign Legion at Himeimat
+    view: {center: [28.90, 30.445], size_km: [12, 8]}
+    body:
+      - "At the southern end the Free French climb towards the flat hill of Himeimat. They are men who refused the armistice of 1940, and two battalions of the Foreign Legion lead them. Their anti-tank guns stay behind in soft sand."
+      - "In the morning a German column with tanks drives them back. A shell splinter kills Lieutenant-Colonel Dimitri Amilakvari, who had to leave Georgia with his family when the Red Army came in 1921."
+    doubt: "The hours of this attack are estimates."
+  - t: 1942-10-24T06:00
+    title: Daylight in the minefield
+    view: {center: [28.832, 30.845], size_km: [13, 9]}
+    body:
+      - "The infantry has got far, though in many places not as far as planned. Behind it hundreds of tanks and lorries stand nose to tail in the narrow lanes. Dust as fine as flour hides everything. When the sun rises, German anti-tank guns find them."
+      - "The tank commanders do not want to drive on into more mines and guns. Montgomery tells them that they must."
+    facts:
+      - ["Killed, wounded and missing in 30 Corps by 26 October", "2,000 British, 1,000 Australians, 1,000 New Zealanders and 600 South Africans"]
+  - t: 1942-10-24T09:30
+    title: The army without a head
+    view: {center: [28.74, 30.92], size_km: [26, 18]}
+    body:
+      - "Rommel is ill, and has been away in a sanatorium for a month. General Georg Stumme stands in for him. He drives forward to see for himself, without an escort. The car comes under fire. The officer beside him is killed, and Stumme jumps out and holds on to the side while the driver races away. Then he is gone."
+      - "He is found the next day beside the track without a wound, dead of a heart attack as it seems. Rommel is called back and flies out by way of Rome."
+  - t: 1942-10-26T00:00
+    title: Point 29
+    view: {center: [28.785, 30.888], size_km: [8, 5.5]}
+    body:
+      - "Montgomery has changed his plan. The ridge in the south of the breach costs too much, so the Australians are to push north to the coast. On the third night they take a rise only 6 m high. In this flat land it lets the gunners see for miles."
+      - "Private Percival Gratwick, who has just turned 40 and was a blacksmith, a drover and a prospector, is killed there. Rommel, back since the evening, sends one attack after another to win the rise back. They fail under the guns and the bombers."
+    facts:
+      - ["Prisoners taken on Point 29", "240"]
+    doubt: "The place of Point 29 on our map is a guess from the height model."
+  - t: 1942-10-27T06:15
+    title: Snipe
+    view: {center: [28.775, 30.838], size_km: [6, 4]}
+    body:
+      - "About 300 British riflemen have walked through the dark to a hollow which their orders call Snipe. At sunrise they see that they sit among German and Italian tanks. They have 19 anti-tank guns, no doctor and little water."
+      - "They hold out all day. Their own artillery shells them by mistake, and so do British tanks. In the evening, with their ammunition gone, they walk back. Seventy-two of them are dead, wounded or missing."
+    facts:
+      - ["Tanks and guns knocked out", "52 to 57, said a committee that walked the ground a month later. Later historians count 32 to 34"]
+    doubt: "They were some 800 m from the place that they had been sent to. Where that was on today's map is an estimate."
+  - t: 1942-10-28T12:00
+    title: Two armies change places
+    view: {center: [28.86, 30.76], size_km: [32, 34]}
+    body:
+      - "After five days the attack has stuck. Montgomery takes his tired divisions out of the line, one after the other. The 4th Indian Division and the South Africans stretch to hold a longer front, and the Greeks and the 7th Armoured Division are ordered north."
+      - "Rommel has also brought his best tanks north. He cannot send them back. Off Tobruk aircraft have sunk the tankers that carried his petrol."
+    facts:
+      - ["Tankers lost on 26 October", "Proserpina and Tergestea"]
+  - t: 1942-10-31T00:00
+    title: The Australians at the railway
+    view: {center: [28.785, 30.908], size_km: [9, 6]}
+    body:
+      - "The Australians attack towards the coast for the third time in a week. They cross the railway and nearly cut off a German regiment by the sea. The next day German tanks attack them four times."
+      - "Among the dead is Sergeant William Kibby, who came from England as a child and worked as a decorator in South Australia. By holding on here the Australians draw most of the German army to the coast, away from the place where the next blow will fall."
+    facts:
+      - ["Australian share of all losses", "about 22 of every 100"]
+    doubt: "Kibby's hour of death is an estimate."
+  - t: 1942-11-02T01:05
+    title: Supercharge
+    view: {center: [28.775, 30.868], size_km: [9, 6]}
+    body:
+      - "A new attack begins on a front of only 4 km. Freyberg's New Zealanders lead it, but his division is so worn down that most of the infantry is lent by British divisions from Durham and the Highlands. The Maori battalion guards the right."
+      - "They walk 4 km behind a wall of shells and reach the edge of the Rahman track. Beyond it stand the last guns of the Panzerarmee."
+    facts:
+      - ["Guns firing", "about 360"]
+      - ["Shells", "15,000 in four and a half hours"]
+  - t: 1942-11-02T06:15
+    title: Ninety-four tanks
+    view: {center: [28.752, 30.866], size_km: [5, 3.4]}
+    body:
+      - "The 9th Armoured Brigade is sent straight at the guns. Its commander says that this is a job for infantry, and that he will lose half his men. He is told that Montgomery accepts the loss of all of them. The attack comes half an hour late, and the tanks stand out black against the dawn."
+      - "They destroy about 35 guns. Of about 400 men in the tanks, 230 are killed, wounded or taken. The wall of guns has cracks but does not fall."
+    facts:
+      - ["Tanks that left the station", "132 by the usual count"]
+      - ["Tanks that reached the start", "94"]
+      - ["Tanks left after half an hour", "24"]
+  - t: 1942-11-02T11:00
+    title: The tanks at Tel el Aqqaqir
+    view: {center: [28.745, 30.870], size_km: [9, 6]}
+    body:
+      - "Rommel throws in every tank that still runs, German and Italian. For the rest of the day they drive against British guns and tanks around a low mound called Tel el Aqqaqir. It is the largest tank fight of the battle."
+      - "By evening he has lost about a hundred, and at most 35 German tanks are fit to fight the next day. He writes to Hitler that his army faces destruction."
+  - t: 1942-11-03T13:30
+    title: Victory or death
+    view: {center: [28.72, 30.86], size_km: [30, 20]}
+    body:
+      - "The first columns are already moving west when a message comes from Hitler. The army is to stand fast and yield not a metre. It can show its troops no other road than to victory or death."
+      - "Rommel writes later that he did not know what to do. He obeys and stops most of the retreat. That costs a day, and with it the infantry who have no lorries. Most of them are Italians."
+  - t: 1942-11-04T02:30
+    title: The door opens
+    view: {center: [28.752, 30.800], size_km: [13, 9]}
+    body:
+      - "Well south of the mound the 5th Indian Brigade attacks: Englishmen from Essex, Rajputana Rifles and men of the Baluch Regiment. They have found their way to the start through a night of jammed tracks. They walk behind a dense barrage, and find that most of the enemy has begun to leave."
+      - "At daybreak they stand more than 7 km deep with nobody in front of them. The tanks drive past them into the open desert."
+    facts:
+      - ["Indian share of all losses", "about 1 of every 100"]
+  - t: 1942-11-04T15:30
+    title: The end of the Ariete
+    view: {center: [28.620, 30.825], size_km: [16, 11]}
+    body:
+      - "The Italian Ariete Division has been called north to close the gap. Rommel calls its tanks small and poor, and writes that they split apart or burn one after another while their crews fight on with great courage. The last radio message, at half past three, says that the division is surrounded and its tanks still in action."
+      - "At half past five Rommel orders the retreat without asking again."
+    doubt: "Part of the division got away and fought again in December."
+  - t: 1942-11-04T19:00
+    title: Left in the desert
+    view: {center: [28.80, 30.63], size_km: [36, 40]}
+    body:
+      - "There are not enough lorries, and those there are go to the motorised troops, most of them German. In the south four Italian divisions and Ramcke's German paratroopers are left to walk. Some of the Germans capture a British column and drive off in its lorries. The Italians march west without water or food. Some die of thirst, and thousands give themselves up."
+      - "In the next days an Indian column under Lieutenant-Colonel Lovett gathers in the commander of the Brescia Division and more than 2,000 of his men."
+    facts:
+      - ["Prisoners by 11 November", "about 30,000, two thirds of them Italians"]
+  - t: 1942-11-04T21:00
+    title: The dead, and the mines
+    view: {center: [28.86, 30.72], size_km: [46, 60]}
+    body:
+      - "Of the Eighth Army 13,560 men are dead, wounded or missing: 58 of every 100 were British, 22 Australian, 10 New Zealanders, 6 South African, 1 Indian and 3 from other armies. Nobody counted the dead of the other side with care."
+      - "The armies drive away, and the mines stay. The people of this desert are Bedouin, whose herds graze here. In 2006 Egypt's government counted 8,313 people hurt by mines and shells in the Western Desert, of whom 696 had died. A columnist from the Gulf wrote of children who lost limbs at play in the sand and of fathers who can no longer feed their families. Britain has since handed over its maps of the minefields."
+    facts:
+      - ["Eighth Army", "2,350 killed, 8,950 wounded, 2,260 missing"]
+      - ["Panzerarmee, killed", "2,120 by a British estimate from radio messages, up to 25,000 dead and wounded by an Italian historian"]
+      - ["Mine victims in Egypt's Western Desert", "8,313, of whom 5,017 were civilians"]
+    doubt: "Egypt first gave its figure for the years from 1982 on. Landmine Monitor notes that almost the same numbers had been given in 1998 for 1945 to 1996. It counts shells and later mines too, and does not say how many of the victims were Bedouin."
+notes:
+  - "The times are those of the Eighth Army. Its commander's own account and Wikipedia's articles are the main sources, and the Indian Army's book of 1944 tells of the Indian division."
+  - "Where each division stood is drawn from descriptions, not from a military map. Expect errors of a kilometre or two, and more in the south."
+  - "The width of a block is that of the front that a unit held. Brigades, corps troops and air forces are mostly left out."
+sources:
+  - {title: "Wikipedia, Second Battle of El Alamein", url: "https://en.wikipedia.org/wiki/Second_Battle_of_El_Alamein"}
+  - {title: "B. L. Montgomery, El Alamein to the River Sangro (1948)", url: "https://archive.org/details/in.ernet.dli.2015.82003"}
+  - {title: "The Tiger Kills: The Story of the Indian Divisions in the North Africa Campaign (1944)", url: "https://archive.org/details/in.ernet.dli.2015.527937"}
+  - {title: "Wikipedia, Second Battle of El Alamein order of battle", url: "https://en.wikipedia.org/wiki/Second_Battle_of_El_Alamein_order_of_battle"}
+  - {title: "Wikipedia, Outpost Snipe", url: "https://en.wikipedia.org/wiki/Outpost_Snipe"}
+  - {title: "Wikipedia, Greek Armed Forces in the Middle East", url: "https://en.wikipedia.org/wiki/Greek_Armed_Forces_in_the_Middle_East"}
+  - {title: "Avalanche Press, on the 1st Greek Brigade at Alamein", url: "https://www.avalanchepress.com/Alamein_Greeks.php"}
+  - {title: "Wikipedia, Georg Stumme", url: "https://en.wikipedia.org/wiki/Georg_Stumme"}
+  - {title: "Wikipedia, Percy Gratwick", url: "https://en.wikipedia.org/wiki/Percy_Gratwick"}
+  - {title: "Ordre de la Libération, Dimitri Amilakvari", url: "https://www.ordredelaliberation.fr/fr/compagnons/dimitri-amilakvari"}
+  - {title: "Landmine Monitor, Egypt: Impact", url: "https://the-monitor.org/country-profile/egypt/impact"}
+  - {title: "Muna Al Gurg, Egyptian bedouins face a minefield of problems (Gulf News)", url: "https://gulfnews.com/opinion/op-eds/egyptian-bedouins-face-a-minefield-of-problems-1.771159"}

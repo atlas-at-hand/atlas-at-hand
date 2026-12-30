@@ -1722,6 +1722,20 @@ Barcelona between the Llobregat, the Besòs and Collserola, from the villages of
 - **Speed:** not measured, on a computer or on a real phone, because 35 other builds ran on the same machine.
 - **Size:** 15 MB on disk for all dates. Deriving took 284 to 308 seconds with other work running beside it.
 
+## The city of Amarna (2026-12-30)
+
+Akhetaten, the city that Akhenaten built for the Aten in an empty bay of the desert cliffs, from the bare plain of 2000 BCE to today in 25 stages: the king chooses the place, altars first, a capital from nothing, the Royal Road, great houses and small ones, bread for the sun, the village of the tomb workers, the cemeteries of those who built it, the tombs in the cliffs, the king's death, the court leaves, the stones carried off, the pylon at Hermopolis, later burials, Roman villages, monks, Sicard's sketch, Napoleon's map, the letters, the bust of Nefertiti, Pendlebury, the fields over Maru-Aten, the graves of ordinary people.
+
+- **What is known:** 107 landmarks. The enclosures of both temples, the King's House, the North Palace, Kom el-Nana, the southern tombs, the Royal Tomb and stela U stand where OpenStreetMap has them, and today's wall feet are its lines. Sizes come from the texts of the Amarna Project. Its plans have no open licence, so none was copied.
+- **What is debated:** the years. The Amarna Project has the city from about 1347 to 1332 BCE, others some years earlier or later. The atlas founds it in 1346 BCE. Who ruled after Akhenaten, and what became of his body, is told as uncertain.
+- **What is estimated:** in which year each building was begun, every ordinary house, all heights, the riverside with the front of the Great Palace, the North Riverside Palace, the course of the Nile, the places of the other stelae, the cemeteries, the Desert Altars and Maru-Aten, how fast the ruins sank, and the towns and villages before our time.
+- **The dead:** the four cemeteries of ordinary people have a stage of their own and one for their excavation. One heap stands for about ten graves.
+- **The ground:** today's at all dates. The model of heights is smoothed in the valley and left as it is in the desert, so that the cliffs keep their edge. They still look less steep than they are, so tomb doors and stelae have lumps of rock around them.
+- **Known flaws:** quarters show as trodden ground a year or two before their houses stand, because the cover counts in steps of 15 years. The stelae A, B and F on the west bank lie outside the square. Hermopolis lies near its northern edge, where the ground fades into the landscape.
+- **Shared code:** `akhet` is a new kind of landmark. Other cities stay as they were.
+- **Speed** on the build machine while the map turns over the city, in a large sharp window: 60 frames a second in 1337 BCE (4.1 ms and 0.4 million triangles) and 56 today (5.5 ms, 0.5 million), with other work running. It has not been measured on a real phone.
+- **Size:** 7 MB on disk for all dates. Deriving takes about two minutes.
+
 ## Not decided here
 
 Translations of the atlas (French and Swedish exist for World at War's content), a limit for the first load, hosting and CDN provider, the atlas's public URL, and when the model data can be published (it waits on the permission requests).

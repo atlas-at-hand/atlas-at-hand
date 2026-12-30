@@ -128,6 +128,8 @@ class Water(Strict):
     small: bool = False
     # A bay of the sea, without a beach before it.
     open: bool = False
+    # Outlines traced from a map, which need no made-up bends.
+    traced: bool = False
     shapes: Annotated[list[Shape], Field(min_length=1)]
 
     @model_validator(mode="after")
@@ -560,7 +562,7 @@ class Shores:
             else:
                 keys = [(c.year, found) for c, found in zip(region.coasts, coasts)]
             coasts = pool.map(self.grid.distance, [found for _, found in keys])
-            waters = [[pool.submit(self._shape, shape) for shape in water.shapes] for water in region.waters]
+            waters = [[pool.submit(self._shape, shape, water.traced) for shape in water.shapes] for water in region.waters]
             levels = [[pool.submit(self._level, level, height) for _, height in level.levels] for level in region.levels]
             rest = pool.submit(self.grid.distance, self.rest)
             behind = pool.submit(self.grid.distance, self.open)
@@ -616,13 +618,13 @@ class Shores:
 
         return shapely.make_valid(shapely.transform(shapely.segmentize(self.open, 0.01), move))
 
-    def _shape(self, shape: Shape) -> np.ndarray | None:
+    def _shape(self, shape: Shape, traced: bool) -> np.ndarray | None:
         if shape.area == "none":
             return None
         if shape.today:
             return self.grid.distance(self.ponds.intersection(shapely.Polygon(shape.area)))
         outline = shapely.segmentize(shapely.Polygon(rounded(np.array(shape.area, float), closed=True)), 0.005)
-        return self.grid.distance(shapely.make_valid(shapely.transform(outline, bent)))
+        return self.grid.distance(shapely.make_valid(outline if traced else shapely.transform(outline, bent)))
 
     def _level(self, level: Level, height: float | str) -> np.ndarray | None:
         if height == "none":
