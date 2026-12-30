@@ -144,6 +144,15 @@ def write_heights(path: Path, grid: np.ndarray) -> None:
     _save(path, np.dstack([code >> 8, code & 255, np.zeros_like(code)]).astype(np.uint8))
 
 
+def read_heights(folder: Path) -> Ground:
+    """The heights of a city as its files hold them, which write_heights rounded to the city's steps."""
+    def grid(name: str) -> np.ndarray:
+        high, low, _ = np.moveaxis(np.asarray(Image.open(folder / name).convert("RGB")).astype(int), 2, 0)
+        return (high * 256 + low) * here().step + here().low
+
+    return Ground(grid("ground.webp"), grid("inner.webp"), here().fine)
+
+
 def mask(shapes: list, cells: int = COVER_CELLS, touched: bool = False) -> np.ndarray:
     """Cells whose middle lies in one of the areas, from the north-west."""
     shapes = [s for s in shapes if not s.is_empty]

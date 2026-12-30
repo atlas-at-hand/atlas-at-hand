@@ -13,8 +13,9 @@ from shapely.geometry.base import BaseGeometry
 from atlas.derivations.city import place, shores
 from atlas.importers.osm import Feature
 
-# The pictures of the water until each of these years. The last one shows every dock before the first was filled.
-AGES = (100, 900, 1180, 1480, 1750, 1819, 1869, 1920, 1966)
+# The pictures of the water until each of these years. Those of 1284 and 1843 hold the moat of the Tower to its years. The
+# last one shows every dock before the first was filled.
+AGES = (100, 900, 1180, 1284, 1480, 1750, 1819, 1843, 1869, 1920, 1966)
 # What the geography does not name shows on the pictures from this year on.
 OTHERS = 1900
 # Basins are docks when they are large, in square metres. Smaller ones are fountains and tanks.

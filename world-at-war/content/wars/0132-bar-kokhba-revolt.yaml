@@ -19,80 +19,280 @@ sides:
     moves: Rebel moves
     success: Rebel success
 notes:
-  - The main written source is the abridgement of Cassius Dio, book 69; rabbinic traditions, coins and letters of Bar Kokhba found in caves of the Judean Desert add details. Whether the rebels held Jerusalem is uncertain.
+  - "The main written source is a chapter of Cassius Dio, a Roman senator born a generation after the war, which survives in an 11th-century summary. Coins and the letters found in caves of the Judean Desert come from the rebels themselves. What the rabbis tell was written down much later."
+  - "Almost every date inside the war is uncertain. The steps follow the usual order of events, and the years given for the letters and for the villages destroyed are estimates."
+  - "The revolt has been used in modern politics, as a model of courage and as a warning. The steps keep to what the sources say and name who says it."
 sources:
   - title: Bar Kokhba revolt (Wikipedia)
     url: https://en.wikipedia.org/wiki/Bar_Kokhba_revolt
   - title: Siege of Betar (Wikipedia)
     url: https://en.wikipedia.org/wiki/Siege_of_Betar
+  - title: "Cassius Dio, Roman History, epitome of book 69, tr. E. Cary (LacusCurtius)"
+    url: http://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/69*.html
+  - title: Four letters of Bar Kochba, tr. Yigael Yadin (Livius)
+    url: https://www.livius.org/sources/content/oriental-varia/four-letters-of-bar-kochba/
+  - title: "Jerusalem Talmud, Taanit 4:5, tr. H. Guggenheimer (Sefaria)"
+    url: https://www.sefaria.org/Jerusalem_Talmud_Taanit.4.5
+  - title: Babatha (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Babatha
+  - title: Bar Kokhba refuge caves (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Bar_Kokhba_refuge_caves
+  - title: Betar (ancient city) (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Betar_(ancient_city)
   - title: Cave of Letters (Wikipedia)
     url: https://en.wikipedia.org/wiki/Cave_of_Letters
   - title: Peter Schäfer (ed.), The Bar Kokhba War Reconsidered (Mohr Siebeck, 2003)
   - title: "Werner Eck, “The Bar Kokhba Revolt: The Roman Point of View”, Journal of Roman Studies 89 (1999)"
 steps:
-  - title: The rising
-    date: 132–134
+  - title: A Roman colony at Jerusalem
+    date: "c. 129–132"
     when: "132"
-    borders: "132"
+    borders: "131"
     countries: [il, ps]
     body:
-      - "After visiting the region in 129–130, Hadrian decided to rebuild Jerusalem, in ruins since 70, as a Roman colony named Aelia Capitolina, with a temple of Jupiter. In 132 the Jews of Judea rose under Simon ben Kosiba. Supporters hailed him with the name Bar Kokhba, “son of the star”, recalling a messianic prophecy, and the leading sage Rabbi Akiva is said to have backed him; opponents later called him Bar Koziba, “son of the lie”."
-      - "The rebels avoided open battle and fought from fortified villages and underground hiding complexes. Bar Kokhba took the title nasi, prince of Israel, and his government struck coins dated “year one of the redemption of Israel” and leased land, as documents from En Gedi and other places show. The governor Tineius Rufus and the governor of Syria could not put down the revolt, and the Romans brought in legions and detachments from Egypt to Britain; one legion may have been destroyed."
+      - "Jerusalem had lain in ruins for sixty years, with the camp of the Tenth Legion among them. Many Jews still lived in the villages of Judea around it. In 129 or 130 the emperor Hadrian travelled through the province. He planned a new city there, a colony of Roman citizens named Aelia Capitolina after his own family and after Jupiter of the Capitol, with a temple of Jupiter. Cassius Dio says that this was what brought on the war, for the Jews could not bear that strangers should settle in their city and foreign rites be planted in it."
+      - "Other causes have been named. A late Roman life of Hadrian says the Jews rose because they were forbidden to circumcise their sons. Rabbinic texts place that ban after the war, and scholars disagree. Eusebius thought the colony came after the war, as a punishment. A hoard found in 1998 in a cave in the hills north-east of Jerusalem held coins of Aelia together with coins of the rebels, and most scholars now think that the city had been founded first."
+      - "Dio adds that the people of Judea made ready while the emperor was near. They were ordered to supply weapons and made them badly on purpose, so that the Romans would send them back and they could keep them. And they dug. Under the villages of Judea archaeologists have found more than four hundred hiding places cut in the rock, with narrow crawling tunnels, stores and cisterns."
     facts:
-      - [Leader, "Simon ben Kosiba (Bar Kokhba)"]
-      - [Roman emperor, "Hadrian (117–138)"]
-      - [Rebel coins, "dated by the years of the redemption and freedom of Israel"]
+      - [Hadrian in the province, "129–130"]
+      - [Hiding places found, "439, at 252 sites"]
+      - [Roman governor, "Quintus Tineius Rufus"]
     markers:
       - kind: event
         side: rom
         name: Aelia Capitolina
-        date: c. 130
-        text: Hadrian’s new colony on the ruins of Jerusalem, one of the causes of the revolt named by ancient writers.
+        date: "c. 130"
+        text: "Hadrian’s colony on the ruins of Jerusalem. The Tenth Legion had its camp here."
+        lonlat: [35.235, 31.778]
+      - kind: event
+        side: rom
+        name: Caesarea
+        date: "c. 130"
+        text: "The seat of the Roman governor, on the coast."
+        lonlat: [34.89, 32.5]
+        lp: l
+      - kind: event
+        side: rom
+        name: Legio
+        date: "c. 120–132"
+        text: "Base of a second legion, by a new road between Acre and Sepphoris. After the First Jewish War one legion had been thought enough."
+        lonlat: [35.17, 32.57]
+      - kind: event
+        side: reb
+        name: Horvat ‘Ethri
+        date: "before 132"
+        text: "One of the villages with hiding tunnels under its houses."
+        lonlat: [34.97, 31.65]
+        lp: l
+  - title: The rising
+    date: "132"
+    when: "132-07"
+    borders: "132"
+    countries: [il, ps]
+    commanders: [simon-bar-kokhba]
+    view: { center: [35.15, 31.65], size: [150, 120] }
+    body:
+      - "The revolt broke out in 132, probably in the summer. Unlike in 66, the rebels had one leader. His letters call him Simon ben Kosiba. The Jerusalem Talmud says that Rabbi Akiva, the most honoured teacher of the time, saw in him the star that would come out of Jacob, as the Book of Numbers says, and called him the King Messiah. Rabbi Yohanan ben Torta answered: “Akiva, grass will grow from your jaws, and still the son of David will not have come.”"
+      - "They did not meet the Romans in open battle, writes Dio. They held the strong points of the country and hid in their tunnels when they were pressed. The governor Tineius Rufus was beaten, and the governor of Syria came with troops and could not end it. The rebels held most of Judea south and west of Jerusalem. Galilee took little part, and the Samaritans stayed out. Dio adds that many who were not Jews joined them in the hope of gain."
+      - "They struck coins over Roman ones, rubbing out the emperor’s face. The coins show the front of the lost Temple, trumpets and palm branches. Their old Hebrew letters say “Year one of the redemption of Israel”, later “For the freedom of Jerusalem”. Yet of more than 22,000 known coins only four have been found in Jerusalem, and so most scholars now think that the rebels never held the city whose freedom they stamped on their money."
+    facts:
+      - [Leader, "Simon ben Kosiba, called Bar Kokhba"]
+      - [Roman emperor, "Hadrian (117–138)"]
+      - [Coins, "dated by the years of the redemption, then of the freedom of Israel"]
+    markers:
+      - kind: event
+        side: rom
+        name: Jerusalem
+        date: "132"
+        text: "Probably held by the Tenth Legion all through the war."
         lonlat: [35.235, 31.778]
       - kind: held
         side: reb
         name: Herodium
-        date: 132–135
-        text: Herod’s hilltop fortress was a rebel base and seat of one of Bar Kokhba’s commanders.
+        date: "132–135"
+        text: "Herod’s hilltop fortress was a rebel base, a store of wheat and the seat of one of Bar Kokhba’s commanders."
         lonlat: [35.24, 31.67]
         lp: l
       - kind: held
         side: reb
         name: En Gedi
-        date: 132–135
-        text: Letters found in nearby caves show Bar Kokhba giving orders to his officers in this oasis by the Dead Sea.
+        date: "132–135"
+        text: "The oasis by the Dead Sea was governed by his officers, who leased out its land in his name."
         lonlat: [35.39, 31.46]
+        lp: b
+      - kind: held
+        side: reb
+        name: Betar
+        date: "132–135"
+        text: "A hill with springs near Jerusalem, his last fortress and perhaps his seat from the start."
+        lonlat: [35.135, 31.73]
+        lp: l
     areas:
       - style: contested
         side: reb
         label: Main area of the revolt (approximate)
         polygon: [[34.85, 31.95], [35.3, 31.97], [35.45, 31.6], [35.42, 31.3], [34.95, 31.3], [34.82, 31.6]]
-  - title: Betar and after
-    date: 134–136
-    when: "134"
-    borders: "135"
+  - title: Letters from the prince of Israel
+    date: "132–135"
+    when: "133"
+    borders: "133"
     countries: [il, ps]
+    commanders: [simon-bar-kokhba]
+    view: { center: [35.24, 31.58], size: [80, 66] }
     body:
-      - "Hadrian sent Sextus Julius Severus from Britain, who isolated the rebel strongholds and starved them out. Bar Kokhba made his last stand at Betar, a hilltop south-west of Jerusalem, which fell in 135 after a long siege; Jewish tradition dates its fall to the ninth of Av, the day of the destruction of both Temples. Refugees hid in caves of the Judean Desert, where Roman camps above the cliffs cut them off."
-      - "Cassius Dio counts 50 fortresses and 985 villages destroyed and 580,000 men killed, besides those who died of hunger and disease, and says the Romans also lost so many that Hadrian left out the usual words “I and the legions are well” in his report to the Senate. Jews were forbidden to enter Aelia Capitolina, rabbis who taught were put to death, the province was renamed Syria Palaestina, and the centre of Jewish life moved to Galilee."
+      - "More than twenty of his letters have been found, in caves where the people he wrote to died or left them. They are short and often angry. To Yeshua ben Galgula he writes that he will put fetters on his feet, as he did to a man named Ben Aflul. To the two men who command at En Gedi, Yehonatan and Masabala, he writes: “In comfort you sit, eat and drink from the property of the House of Israel, and care nothing for your brothers”. Men of Tekoa who had not come to fight are to be sent to him, and whoever shelters them will have his house burned."
+      - "Others are about daily bread. Wheat and fruit are to be seized, the balsam groves guarded and a man arrested before the Sabbath. One asks a certain Yehudah to load two donkeys with palm branches, citrons, myrtles and willows for the feast of Sukkot, and to pay the tithe on them, because the army is big. It is written in Aramaic. Another, on the same matter, is in Greek, and its writer excuses himself for not finding anyone who could write Hebrew."
+      - "Leases from En Gedi and other places are dated by the years of Simon, prince of Israel. Farmers paid their rent to him as they had paid it to the emperor. The letters do not say Messiah, and they do not say Bar Kokhba. The Christian teacher Justin, writing about twenty years later, accuses him of having had Christians tortured who would not deny Jesus as Messiah."
     facts:
-      - [Fall of Betar, "135"]
-      - [Roman commander, "Sextus Julius Severus"]
-      - [New name of the province, "Syria Palaestina"]
+      - [Letters found, "Wadi Murabba‘at 1951–1952, Nahal Hever 1960"]
+      - [Languages, "Hebrew, Aramaic and Greek"]
+      - [His title, "nasi, prince, of Israel"]
+    markers:
+      - kind: event
+        side: reb
+        name: En Gedi
+        date: "132–135"
+        text: "Yehonatan bar Be‘ayan and Masabala bar Shimon commanded here and were scolded for idleness."
+        lonlat: [35.39, 31.46]
+      - kind: event
+        side: reb
+        name: Tekoa
+        date: "132–135"
+        text: "Men of this village had stayed away from the army and lived in En Gedi."
+        lonlat: [35.21, 31.63]
+        lp: l
+      - kind: event
+        side: reb
+        name: Herodium
+        date: "132–135"
+        text: "Leases were drawn up here in the name of Simon, prince of Israel."
+        lonlat: [35.24, 31.67]
+        lp: t
+      - kind: event
+        side: reb
+        name: Kiryat Arabaya
+        date: "one autumn, 132–134"
+        text: "From here two donkeys were to bring the branches and fruits for Sukkot. The place is not certain."
+        lonlat: [35.13, 31.6]
+        lp: b
+      - kind: event
+        side: reb
+        name: Wadi Murabba‘at
+        date: "found 1951–1952"
+        text: "In these caves lay the letters to Yeshua ben Galgula."
+        lonlat: [35.37, 31.585]
+  - title: Severus and the fifty strongholds
+    date: "133–135"
+    when: "134"
+    borders: "134"
+    countries: [il, ps]
+    view: { center: [35.15, 31.65], size: [150, 120] }
+    body:
+      - "Hadrian sent for his best general. Sextus Julius Severus was then governor of Britain, at the other end of the empire. Troops came from at least nine legions, some whole and some in part, from Syria, Arabia and the Danube. Sailors of the fleet at Misenum were made citizens and drafted into the Tenth Legion, a sign that it had lost many men."
+      - "Severus did not risk a battle. He caught the rebels in small groups, cut off their food and shut them in, a slow way of war, writes Dio, but a safe one. Dio counts fifty of their strongholds and 985 villages destroyed, and 580,000 men killed in raids and battles. Those who died of hunger, sickness and fire could not be counted. “Thus nearly the whole of Judea was made desolate.”"
+      - "Some historians think these numbers impossible. Others have compared them with the villages that archaeologists have found and with Roman censuses, and think they may come from army reports. No village dug so far in Judea proper shows people living on in it through the whole century. At Horvat ‘Ethri the bones of about fifteen people lay thrown into the ritual bath. The Romans lost so many that Hadrian left out of his letter to the Senate the usual words “I and the legions are well”."
+    facts:
+      - [Roman commander, "Sextus Julius Severus, brought from Britain"]
+      - [Destroyed, "50 strongholds and 985 villages, by Cassius Dio"]
+      - [Killed, "580,000 men, by Dio; accepted by some historians and doubted by others"]
+    markers:
+      - kind: event
+        side: rom
+        name: Jerusalem
+        date: "133–135"
+        text: "The camp of the Tenth Legion, close to the country of the rebels."
+        lonlat: [35.235, 31.778]
+      - kind: taken
+        side: rom
+        name: Horvat ‘Ethri
+        date: "c. 134"
+        text: "A village that was destroyed in the war. Its dead were found in the ritual bath."
+        lonlat: [34.97, 31.65]
+        lp: b
+      - kind: taken
+        side: rom
+        name: Herodium
+        date: "c. 134–135"
+        text: "The rebels lost the fortress in the later part of the war. How is not recorded."
+        lonlat: [35.24, 31.67]
+    areas:
+      - style: contested
+        side: reb
+        label: Main area of the revolt (approximate)
+        polygon: [[34.85, 31.95], [35.3, 31.97], [35.45, 31.6], [35.42, 31.3], [34.95, 31.3], [34.82, 31.6]]
+  - title: Betar
+    date: "135"
+    when: "135"
+    borders: "135-06"
+    countries: [il, ps]
+    commanders: [simon-bar-kokhba]
+    view: { center: [35.19, 31.75], size: [44, 36] }
+    body:
+      - "At the end Bar Kokhba was shut up in Betar, a village on a steep hill with a good spring, two hours’ walk from Jerusalem. The ground still shows the siege. A wall was put up in haste, partly on top of houses. On the roof of a tower lay a pile of 22 sling stones, roughly cut and never thrown. The Romans ringed the hill with a wall of their own and camped to the south. By the spring, an inscription in the rock names two legions from the Danube."
+      - "Eusebius writes that the siege was long and that the rebels were driven to the last by hunger and thirst. Betar fell in 135, and Simon died there. Nobody who saw it has left an account."
+      - "The rabbis told of it for centuries. They give the siege three and a half years, longer than there was time for. Simon, they say, prayed before battle that God should neither help nor hinder. A Samaritan whispered that the old rabbi Eleazar of Modiin meant to give up the town, and Simon, his own nephew, kicked him to death. The town fell because of that sin. The blood of its people reached the horses’ nostrils. The slain lay unburied until a later emperor allowed their burial, and the Mishnah counts the fall of Betar among the disasters of the ninth of Av, the day of mourning for the Temple."
+    facts:
+      - [Fall of Betar, "135, perhaps in the summer"]
+      - [Legions at the siege, "V Macedonica and XI Claudia, by an inscription"]
+      - [Village before the war, "1,000 to 2,000 people, by the excavator’s estimate"]
     markers:
       - kind: siege
         side: rom
         name: Siege of Betar
         date: "135"
-        text: The last rebel stronghold fell and Bar Kokhba was killed.
+        text: "The last stronghold of the revolt fell, and Bar Kokhba was killed. The hill lies by the Palestinian village of Battir, which keeps the name."
         lonlat: [35.135, 31.73]
-        lp: l
-      - kind: siege
+        lp: b
+      - kind: event
+        side: rom
+        name: Jerusalem
+        date: "135"
+        text: "The Roman camp, eleven kilometres from the besieged town."
+        lonlat: [35.235, 31.778]
+        lp: t
+  - title: The caves and the slave markets
+    date: "135–136"
+    when: "135-09"
+    borders: "136"
+    countries: [il, ps, eg]
+    view: { center: [34.95, 31.6], size: [160, 120] }
+    body:
+      - "People of En Gedi and the villages near it fled to caves in the cliffs above the Dead Sea with their house keys, mirrors, sandals and papers. Roman camps stood on the rim above them. In one cave lay the bones of forty men, women and children. In the next, a woman named Babatha had hidden a bundle of 35 documents, about her date groves, her two marriages and the guardians of her son. The last is dated 19 August 132. Whether her bones are among those found there is not known."
+      - "Jerome, who lived in Bethlehem more than two centuries later, writes that countless captives of every age were sold at the market by the terebinth near Hebron. Those whom nobody bought there went to Gaza or were shipped to Egypt, and many died on the way. A later chronicle says a captive cost no more than a horse’s daily feed. A modern estimate is that more than 100,000 people were enslaved."
+      - "Jews were forbidden to enter Jerusalem and the country round it. In Jerome’s day they paid the guards to be let in on one day of the year, to weep at the ruins of the Temple. The province of Judea was renamed Syria Palaestina. Most historians take this for a punishment, and some do not. Jewish life went on in Galilee, along the coast and abroad. The Talmud tells of teachers put to death in these years, Rabbi Akiva among them."
+    facts:
+      - [Skeletons in the Cave of Horrors, "40"]
+      - [Enslaved, "more than 100,000, by William V. Harris’s estimate"]
+      - [New name of the province, "Syria Palaestina"]
+    markers:
+      - kind: event
         side: rom
         name: Cave of Letters
-        date: c. 135
-        text: Refugees from En Gedi died in this cave in Nahal Hever, where their documents, including letters of Bar Kokhba, were found in 1960–1961.
-        lonlat: [35.37, 31.42]
+        date: "c. 135"
+        text: "Refugees from En Gedi died here in Nahal Hever. Bar Kokhba’s letters and Babatha’s papers were found in 1960 and 1961."
+        lonlat: [35.34, 31.43]
+        lp: r
+      - kind: event
+        side: rom
+        name: Terebinth of Hebron
+        date: "135–136"
+        text: "A yearly fair where captives were sold. Jerome says that the Jews of his day would not visit it."
+        lonlat: [35.1, 31.56]
+        lp: l
+      - kind: event
+        side: rom
+        name: Gaza
+        date: "135–136"
+        text: "Captives who had not been sold at Hebron were brought to this market."
+        lonlat: [34.47, 31.5]
+        lp: l
+      - kind: event
+        side: rom
+        name: Aelia Capitolina
+        date: "after 135"
+        text: "The Roman colony that stood where Jerusalem had been. Jews could not live in it."
+        lonlat: [35.235, 31.778]
+        lp: t
 outcome:
   title: The revolt crushed and Judea emptied
   body:
