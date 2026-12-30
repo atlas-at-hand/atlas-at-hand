@@ -39,6 +39,12 @@ const CITIES = readdirSync(CONTENT)
   .map(([city, file]) => [city, parse(readFileSync(file, 'utf8'), { merge: true }) as Recipe[]] as const);
 
 describe('ruins', () => {
+  it('of an outline stand in stone where its walls were of stone, and in brick otherwise', () => {
+    const left = (wall: 'travertine' | 'brick') => built({ kind: 'outline', height: 12, wall, roof: 'flat' }, 'ruin');
+    expect(left('travertine').count).toBe(left('brick').count);
+    expect(same(left('travertine'), left('brick'))).toBe(false);
+  });
+
   it('of every city’s landmarks do not look like the whole building, but for a few that stand', () => {
     const whole = new Set<string>();
     const empty: string[] = [];
