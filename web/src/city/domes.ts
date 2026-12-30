@@ -222,7 +222,9 @@ export function fort(out: Solids, { towers, wall, cones, light, square, brick }:
 /** An open reservoir: thick walls around water, or around a garden once it was dry. */
 export function basin(out: Solids, { width, depth, height, dry }: Of<'basin'>): void {
   const ring = rectangle(0, 0, width, depth);
-  const inner = rectangle(0, 0, width - 10, depth - 10);
+  // The walls are 5 metres thick, and thinner around a fountain.
+  const thick = Math.min(5, Math.min(width, depth) / 4);
+  const inner = rectangle(0, 0, width - 2 * thick, depth - 2 * thick);
   ring.forEach((from, i) => {
     const j = (i + 1) % 4;
     out.wall(from, ring[j]!, -4, height, BANDED).wall(inner[j]!, inner[i]!, -1, height, BANDED);

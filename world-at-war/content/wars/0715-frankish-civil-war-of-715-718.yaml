@@ -2,9 +2,9 @@ id: frankish-civil-war-of-715-718
 name: Frankish civil war of 715–718
 start: "715"
 end: "718"
-tier: C
-summary: The war of succession after the death of Pepin of Herstal, from which his illegitimate son Charles Martel emerged as ruler of the Frankish realm. Pepin’s widow Plectrude held power in Austrasia for her young grandson and imprisoned Charles, while the Neustrians chose their own mayor of the palace, Ragamfred, and allied with the Frisian king Redbad. Charles escaped, was beaten near Cologne by Redbad in 716, but surprised the Neustrians on their way home at Amblève the same year, defeated them at Vinchy near Cambrai in 717, and won Cologne and Pepin’s treasure from Plectrude. In 718 he defeated Ragamfred and Duke Odo of Aquitaine near Soissons, and soon after Odo handed over the Neustrian king Chilperic II, whom Charles kept as his puppet.
-countries: [fr, be, de]
+tier: B
+summary: The war of succession after the death of Pepin of Herstal, from which his son Charles, later called Martel, emerged as ruler of the Frankish realm. Pepin’s widow Plectrude held power in Austrasia for her young grandson and locked up Charles, Pepin’s son by another woman. The Neustrians in the west chose their own mayor of the palace, Ragamfred, and allied with the Frisian duke Redbad. Charles got free and lost to Redbad near Cologne in 716, but surprised the Neustrians on their way home at Amblève the same year, defeated them at Vinchy near Cambrai in 717, and won Cologne and Pepin’s treasure from Plectrude. In 718 he drove off Ragamfred and Duke Odo of Aquitaine near Soissons, and soon after Odo handed over the Neustrian king Chilperic II, whom Charles kept as king in name.
+countries: [fr, be, de, nl]
 sides:
   - id: cha
     name: Charles Martel
@@ -17,14 +17,160 @@ sides:
     polities: [frisian-kingdom, aquitaine]
     ink: red
     moves: Neustrian and allied moves
-    success: Neustrian success
+    success: Neustrian and allied success
 notes:
-  - The sources, the Liber Historiae Francorum and the continuations of Fredegar, were written soon afterwards, the latter under the patronage of Charles’s family, and favour him. Because the war was fought within the Frankish realm, the Frankish kingdom itself is shown on neither side.
+  - The main sources are the Book of the History of the Franks and the chronicle that continues Fredegar. The part of the latter about Charles was written for his half-brother Childebrand. It says that Charles got out of prison “by God’s help” and does not tell how. Nobody wrote for Plectrude or Ragamfred.
+  - Because the war was fought within the Frankish realm, the Frankish kingdom itself is shown on neither side.
+  - The place Vinceco in the chronicle is usually taken to be Vinchy, south of Cambrai, though Vincy in the Aisne has been proposed too. Some historians put the fight near Soissons in 719. The roads of the armies are estimates.
 sources:
   - title: Charles Martel (Wikipedia)
     url: https://en.wikipedia.org/wiki/Charles_Martel
+  - title: "The Fourth Book of the Chronicle of Fredegar with its Continuations, tr. J. M. Wallace-Hadrill, 1960, chapters 8–11 (Internet Archive)"
+    url: https://archive.org/details/the-glory-of-byzantium-art-and-culture-of-the-m-1
+  - title: Battle of Cologne (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Cologne
   - title: Battle of Amblève (Wikipedia)
     url: https://en.wikipedia.org/wiki/Battle_of_Ambl%C3%A8ve
+  - title: Battle of Vincy (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Vincy
+  - title: Battle of Soissons (718) (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Soissons_(718)
+  - title: Chilperic II (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Chilperic_II
   - title: Charles Martel (Britannica)
     url: https://www.britannica.com/biography/Charles-Martel
-  - title: "Paul Fouracre, The Age of Charles Martel (Longman, 2000)"
+steps:
+  - title: A widow, a boy and a prisoner
+    date: 715–716
+    when: "715"
+    borders: "716"
+    countries: [fr, be, de, nl]
+    commanders: [charles-martel]
+    body:
+      - The Frankish kings had long left the ruling to the mayors of the palace. Pepin of Herstal, the strongest of these, died on 16 December 714. His sons by his wife Plectrude were dead, and she ruled in the name of her grandson Theudoald, a boy of about eight. Pepin had another son, Charles, by a second woman, Alpaida. He was in his twenties, and Plectrude had him locked up.
+      - The Neustrians, the Franks of the west, would not be ruled by a child. On 26 September 715 they beat Theudoald’s men in the forest of Cuise near Compiègne. They made one of their own, Ragamfred, mayor of the palace and allied with Redbad, duke of the Frisians. As king they took a monk, Daniel, who was said to be of royal blood, and called him Chilperic II.
+      - Charles got out of prison and gathered followers. In 716 he went to meet Redbad and his Frisians near Cologne. He lost many “brave and noble men” and had to retreat. The Neustrians and the Frisians laid waste the country round the city, and Plectrude paid them with much treasure to go away.
+    facts:
+      - [Compiègne, "26 September 715, Neustrian victory"]
+      - [Near Cologne, "716, Frisian victory; the only defeat of Charles in the field that is known"]
+    markers:
+      - kind: battle
+        side: neu
+        name: Forest of Cuise
+        date: 26 September 715
+        text: The Neustrians beat the followers of Pepin’s family. The boy Theudoald got away.
+        lonlat: [2.9, 49.38]
+        lp: b
+      - kind: battle
+        side: neu
+        name: Near Cologne
+        date: "716"
+        text: Redbad and his Frisians defeated Charles, who fled to the hills of the Eifel.
+        lonlat: [6.96, 50.94]
+        lp: r
+    arrows:
+      - side: neu
+        label: Chilperic II and Ragamfred
+        phase: 1
+        via: [[2.9, 49.4], [4.2, 49.8], [5.6, 50.2], [6.7, 50.85]]
+      - side: neu
+        label: Redbad
+        phase: 1
+        via: [[5.12, 52.09], [5.9, 51.85], [6.5, 51.4], [6.9, 51.0]]
+      - side: cha
+        label: Charles retreats
+        phase: 2
+        via: [[6.9, 50.88], [6.75, 50.6], [6.45, 50.35]]
+  - title: Amblève and Vinchy
+    date: 716–717
+    when: "716"
+    borders: "716"
+    countries: [fr, be, de]
+    commanders: [charles-martel]
+    body:
+      - The Neustrians went home through the Ardennes with Plectrude’s treasure. On the river Amblève Charles fell on them and did them great harm. Later writers say that he struck while they were resting at midday. It was his first victory.
+      - He did not follow them at once. In the spring he marched into Neustria, and on 21 March 717, a Sunday in Lent, the two armies met at Vinchy, south of Cambrai. The chronicle speaks of great losses on both sides. Chilperic and Ragamfred fled, and Charles chased them as far as Paris.
+      - Then he turned round and took Cologne. Plectrude opened his father’s treasure to him and gave up her power. Charles needed a king of his own, and made one, Chlothar IV. He also removed Bishop Rigobert of Reims, who had not taken his side.
+    facts:
+      - [Amblève, "716, victory of Charles"]
+      - [Vinchy, "21 March 717, victory of Charles with great losses on both sides"]
+      - [Kings, "Chilperic II for the Neustrians, Chlothar IV for Charles"]
+    markers:
+      - kind: battle
+        side: cha
+        name: Amblève
+        date: "716"
+        text: Charles attacked the Neustrians on their way home. The exact place on the river is not known.
+        lonlat: [6.17, 50.35]
+        lp: r
+      - kind: battle
+        side: cha
+        name: Vinchy
+        date: 21 March 717
+        text: Charles beat Chilperic and Ragamfred. The losses were great on both sides.
+        lonlat: [3.24, 50.095]
+        lp: b
+      - kind: taken
+        side: cha
+        name: Cologne
+        date: "717"
+        text: Plectrude handed over the city and Pepin’s treasure.
+        lonlat: [6.96, 50.94]
+        lp: t
+    arrows:
+      - side: cha
+        label: Charles
+        phase: 1
+        via: [[5.7, 50.6], [4.8, 50.45], [3.9, 50.25], [3.3, 50.12]]
+      - side: neu
+        label: Chilperic II and Ragamfred flee
+        phase: 2
+        via: [[3.2, 50.05], [2.9, 49.6], [2.4, 48.95]]
+      - side: cha
+        phase: 3
+        via: [[2.6, 49.0], [4.0, 49.4], [5.6, 50.1], [6.9, 50.9]]
+  - title: Soissons, and a king handed over
+    date: 718–720
+    when: "718"
+    borders: "719"
+    countries: [fr]
+    commanders: [charles-martel]
+    body:
+      - Ragamfred and Chilperic asked Odo for help, the duke of Aquitaine, who ruled the south-west as he liked. They offered him gifts and recognition. Odo came north with an army of Gascons. Charles went to meet them near Soissons, and Odo fled. The chronicle says that he was terrified and that Charles followed him over the Seine as far as Orléans. Odo got home and took King Chilperic and the royal treasure with him.
+      - Then Chlothar IV died, and Charles was without a king. He sent envoys to Odo, and Odo gave him Chilperic. Charles now recognised the king he had fought, and Chilperic recognised Charles as mayor of the palace of the whole realm. When Chilperic died at Noyon soon after, Charles had another boy of the old family fetched out of a monastery, Theuderic IV.
+    facts:
+      - [Near Soissons, "718, or 719 by some historians"]
+      - [Agreement with Odo, "Chilperic II handed over; Odo kept Aquitaine"]
+    markers:
+      - kind: battle
+        side: cha
+        name: Near Soissons
+        date: "718"
+        text: Odo and the Neustrians gave way before Charles.
+        lonlat: [3.32, 49.38]
+        lp: r
+      - kind: event
+        name: Noyon
+        date: c. 720–721
+        text: Chilperic II died, and a king without power followed him.
+        lonlat: [3.0, 49.58]
+        lp: t
+    arrows:
+      - side: neu
+        label: Odo
+        phase: 1
+        via: [[0.4, 46.6], [1.7, 47.8], [2.4, 48.8], [3.2, 49.3]]
+      - side: cha
+        label: Charles
+        phase: 2
+        via: [[3.3, 49.25], [2.6, 48.7], [2.0, 47.95]]
+outcome:
+  title: One mayor for the whole realm
+  body:
+    - Charles won. From 718 he was the only mayor of the palace, and no other Frank could raise a king against him. There was no treaty, only the bargain with Odo of Aquitaine, who gave up Chilperic II and stayed duke. Ragamfred held out at Angers on the Loire. In 724 Charles besieged him there, laid waste the country round the town and went home with much booty.
+    - He spared his rivals, as far as anyone tells. Plectrude lived on in Cologne. The people between the Meuse, the Rhine and the Seine had armies pass over them four years in a row, and the chroniclers do not say how many died. The Frisians, who had taken back Utrecht and the Rhine delta during the war, lost them again after Redbad’s death in 719.
+  facts:
+    - [Result, "Victory of Charles Martel; he ruled the Franks until 741"]
+    - [Neustrians lost, "Their own king and mayor of the palace"]
+    - [Losses, "Not known; the chronicle speaks of great losses on both sides at Vinchy"]
+    - [Treaty, "None; Odo of Aquitaine handed over Chilperic II"]

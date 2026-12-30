@@ -2,7 +2,7 @@ id: roman-war-with-the-gallic-empire
 name: Roman war with the Gallic Empire
 start: "260"
 end: "274"
-tier: B
+tier: A
 summary: The breakaway of the western provinces of the Roman Empire under Postumus and his successors, and their recovery by Aurelian. In 260, after the emperor Valerian had been captured by the Persians and the Franks and Alamanni were raiding across the Rhine, the Rhine army proclaimed its commander Marcus Cassianius Latinius Postumus emperor; he besieged Colonia Agrippinensis (Cologne) and had Gallienus’s son Saloninus killed there. Postumus ruled Gaul, the Germanies, Britain and for a time Hispania from Cologne, with his own consuls, senate and coinage, defending the Rhine but never marching on Rome; the last Gallic emperor, Tetricus, resided at Augusta Treverorum (Trier). Gallienus attacked him in about 265 without success. After Postumus was killed by his own troops in 269, Hispania returned to the central empire, and his successors Victorinus and Tetricus lost ground. In 274 Aurelian, having defeated Palmyra, marched west; Tetricus’s army was defeated near Durocatalaunum (Châlons-en-Champagne), Tetricus surrendered, and the west was reunited with the empire.
 countries: [fr, de, gb, es, be, nl, lu]
 sides:
@@ -32,19 +32,26 @@ sources:
     url: https://en.wikipedia.org/wiki/Battle_of_Ch%C3%A2lons_(274)
   - title: "Eutropius, Abridgement of Roman History, book 9 (tr. J. S. Watson, 1853)"
     url: https://www.tertullian.org/fathers/eutropius_breviarium_2_text.htm
+  - title: Postumus (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Postumus
+  - title: Victorinus (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Victorinus
+  - title: Tetricus I (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Tetricus_I
+  - title: Domitian II (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Domitian_II
 steps:
   - title: Postumus and the breakaway
-    date: 260–270
+    date: 260–264
     when: "260"
     borders: "261"
     countries: [de, fr, gb, es]
     body:
       - "With Valerian a prisoner in Persia and Gallienus fighting on the Danube and in Italy, the Rhine frontier was left to Gallienus’s young son Saloninus and his guardian Silvanus at Colonia Agrippinensis. In 260 Postumus, commanding the Rhine armies, quarrelled with them over booty taken from raiders; his soldiers proclaimed him emperor, besieged Cologne and killed Saloninus and Silvanus. The provinces of Gaul, the Germanies, Britain and Hispania, and for a time Raetia, recognised him."
-      - "Postumus defended the Rhine and the coasts and was popular in the provinces. Gallienus invaded about 265 and besieged him in a Gallic city, but was wounded by an arrow and withdrew. In 269 Laelianus revolted at Mogontiacum; Postumus took the city but refused to let his soldiers sack it, and they killed him. Hispania went back to the emperor Claudius II, and Augustodunum (Autun), which declared for Claudius, was besieged and sacked by the Gallic emperor Victorinus in 270."
+      - "Postumus called himself emperor of Rome, not of Gaul. He had two consuls every year, a guard and probably a senate of his own. He pushed the Franks back over the Rhine and then hired some of them to fight the others. He never marched on Italy."
     facts:
       - [Proclamation of Postumus, "260, by the Rhine army"]
       - [Capital, "Colonia Agrippinensis (Cologne), from 271 Augusta Treverorum (Trier)"]
-      - [Death of Postumus, "269, killed by his soldiers at Mogontiacum"]
     markers:
       - kind: capital
         side: gal
@@ -52,18 +59,6 @@ steps:
         date: 260–271
         text: Postumus besieged the city and killed Gallienus’s son Saloninus there; it became the seat of the Gallic emperors.
         lonlat: [6.96, 50.94]
-      - kind: taken
-        side: gal
-        name: Mogontiacum
-        date: 269
-        text: Postumus took the city from Laelianus, and was killed by his soldiers when he forbade them to sack it.
-        lonlat: [8.27, 50.0]
-      - kind: siege
-        side: gal
-        name: Augustodunum
-        date: 270
-        text: The city that declared for Claudius II was taken and sacked after a seven-month siege.
-        lonlat: [4.3, 46.95]
     areas:
       - style: outline
         side: gal
@@ -71,14 +66,140 @@ steps:
         polygons:
           - [[-9.4, 43.2], [-8.9, 38.0], [-8.6, 36.9], [-6.0, 36.0], [-2.0, 36.7], [0.2, 38.8], [3.2, 41.9], [3.3, 43.2], [6.0, 43.1], [7.5, 43.8], [7.0, 45.9], [7.0, 46.4], [8.5, 47.6], [8.3, 48.9], [8.6, 50.2], [7.6, 50.7], [7.0, 51.5], [6.0, 51.9], [4.4, 51.9], [2.5, 51.1], [1.6, 50.9], [0.2, 49.7], [-1.9, 48.7], [-4.7, 48.4], [-4.2, 47.8], [-2.2, 47.2], [-1.2, 46.0], [-1.4, 44.3], [-1.8, 43.4], [-4.5, 43.4], [-8.0, 43.7]]
           - [[1.4, 51.2], [1.8, 52.8], [0.3, 53.4], [-0.1, 54.5], [-1.4, 55.0], [-3.2, 55.0], [-3.6, 54.6], [-3.1, 53.9], [-3.1, 53.3], [-4.6, 53.3], [-4.4, 52.3], [-5.2, 51.8], [-4.2, 51.6], [-5.7, 50.1], [-3.5, 50.3], [-1.0, 50.7]]
-  - title: Aurelian and Tetricus
-    date: 271–274
-    when: "271"
-    borders: "273"
+  - title: An arrow for Gallienus
+    date: c. 265
+    when: "265"
+    borders: "265"
+    countries: [fr, de, it]
+    body:
+      - "Gallienus had lost a son to Postumus. When the Alamanni and other rivals left him time, about 265, he crossed the Alps. He beat Postumus once and might have caught him, but Aureolus, who led the cavalry, let him get away. It was said that he had not tried very hard."
+      - "In a second attack the emperor shut Postumus up in a city in Gaul, perhaps Trier. An arrow from the wall hit him, and he had to give up the siege. He did not come back. In 268 the same Aureolus rebelled in Milan and declared for Postumus. That was the way into Italy, wide open, and Postumus did not take it. Gallienus was murdered by his own officers in the camp outside Milan."
+    facts:
+      - [Campaigns of Gallienus, "two, about 265; both failed"]
+      - [Murder of Gallienus, "268, near Milan"]
+    markers:
+      - kind: siege
+        side: gal
+        name: A city in Gaul
+        date: c. 265
+        text: Gallienus was wounded by an arrow in front of the city. It may have been Trier, where the marker stands.
+        lonlat: [6.64, 49.75]
+        lp: t
+      - kind: event
+        side: none
+        name: Mediolanum
+        date: "268"
+        text: Aureolus went over to Postumus here, and Gallienus was murdered in the camp before the walls.
+        lonlat: [9.19, 45.46]
+    arrows:
+      - side: rom
+        label: Gallienus
+        via: [[9.1, 45.55], [7.6, 45.75], [6.9, 46.4], [6.2, 47.3], [6.0, 48.6], [6.5, 49.6]]
+  - title: The city he would not let them plunder
+    date: "269"
+    when: "269"
+    borders: "269"
+    countries: [de, fr, es]
+    body:
+      - "Early in 269 the legion at Mogontiacum, now Mainz, made its general Laelianus emperor. Postumus took the city within a few months, and Laelianus was killed. The soldiers wanted their reward. A city that had chosen the wrong side was theirs to rob, they thought. Postumus said no. So they killed him, after nine years in which he had led them well."
+      - "They put up Marius, who Eutropius says had been a craftsman, and killed him too. The books give him two days. His coins are too many for that, and he probably had some months. Victorinus, an officer of the guard, came next. The provinces of Hispania did not follow him and went back to the emperor Claudius II, whose general Placidianus crossed the Rhône and took Cularo, now Grenoble."
+    facts:
+      - [Death of Postumus, "269, killed by his soldiers at Mogontiacum"]
+      - [Lost to Claudius II, "Hispania, and Gaul east of the Rhône"]
+    markers:
+      - kind: taken
+        side: gal
+        name: Mogontiacum
+        date: 269
+        text: Postumus took the city from Laelianus, and was killed by his soldiers when he forbade them to sack it.
+        lonlat: [8.27, 50.0]
+      - kind: taken
+        side: rom
+        name: Cularo
+        date: "269"
+        text: Placidianus held the town for Claudius II and went no farther.
+        lonlat: [5.72, 45.19]
+        lp: r
+    arrows:
+      - side: gal
+        label: Postumus
+        phase: 1
+        via: [[6.98, 50.85], [7.5, 50.4], [7.9, 50.1], [8.2, 50.02]]
+      - side: rom
+        label: Placidianus
+        phase: 2
+        via: [[7.3, 43.75], [6.3, 43.45], [5.1, 43.75], [4.85, 44.5], [5.25, 45.0], [5.65, 45.15]]
+  - title: Seven months before Augustodunum
+    date: 269–270
+    when: "270"
+    borders: "270"
     countries: [fr]
     body:
-      - "Victorinus was murdered in 271, and his successor, the senator Gaius Pius Esuvius Tetricus, governor of Aquitania, faced risings within his realm and fresh raids over the Rhine. Aurelian, emperor from 270, first fought off invaders in Italy, walled Rome, and in 272–273 destroyed the Palmyrene state in the East."
-      - "In 274 he turned west. Near Durocatalaunum, on the Catalaunian plains, Tetricus’s army was defeated; later writers say that Tetricus had already offered to surrender and deserted his men during the battle. Gaul and Britain returned to the central government. Tetricus and his son walked in Aurelian’s triumph in Rome alongside Zenobia, and Aurelian, restorer of the world as his coins called him, made Tetricus a governor in Italy."
+      - "Augustodunum, now Autun, was the city of the Aedui, who had been friends of Rome since before Caesar. When Placidianus stood at Cularo, the city declared for Claudius II and called for help. It waited for seven months. Claudius was fighting the Goths on the Danube, and nobody came."
+      - "Victorinus took the city, and his soldiers plundered it and pulled much of it down. Both emperors called themselves Roman."
+    facts:
+      - [Siege, "seven months, by Victorinus"]
+      - [Help from Claudius II, "none"]
+    markers:
+      - kind: siege
+        side: gal
+        name: Augustodunum
+        date: 270
+        text: The city that declared for Claudius II was taken and sacked after a seven-month siege.
+        lonlat: [4.3, 46.95]
+      - kind: held
+        side: rom
+        name: Cularo
+        date: 269–270
+        text: The army of Placidianus stayed here, some 200 kilometres away.
+        lonlat: [5.72, 45.19]
+        lp: r
+    arrows:
+      - side: gal
+        label: Victorinus
+        via: [[6.9, 50.85], [6.6, 49.8], [6.15, 49.1], [5.4, 47.9], [4.6, 47.1]]
+  - title: A governor made emperor
+    date: 271–273
+    when: "271"
+    borders: "271"
+    countries: [fr, de, gb]
+    body:
+      - "An officer whose wife Victorinus had pursued killed him at Cologne in 271. His mother Victoria paid the soldiers and chose the next man, Tetricus, the governor of Aquitania. They proclaimed him at Burdigala, now Bordeaux, while he was away. Another man, Domitianus, had himself named emperor on coins. Two are left. One was found in 2003 in a pot with some 5,000 others, in a village in Oxfordshire."
+      - "Tetricus moved the capital to Trier, nearer the Upper Rhine, and won some battles. Then he had to take soldiers from the frontier, and raiders came through as far as the Loire. His money had so little silver in it that people made their own copies of it. His troops mutinied again and again, and a governor in Belgica rebelled."
+    facts:
+      - [Victorinus killed, "early 271, at Cologne"]
+      - [Tetricus, "emperor from 271, his son Caesar from 273"]
+    markers:
+      - kind: event
+        side: gal
+        name: Burdigala
+        date: "271"
+        text: The army proclaimed Tetricus emperor here in his absence.
+        lonlat: [-0.58, 44.84]
+        lp: r
+      - kind: event
+        side: none
+        name: Colonia Agrippinensis
+        date: "271"
+        text: Victorinus was killed here for a private reason.
+        lonlat: [6.96, 50.94]
+      - kind: capital
+        side: gal
+        name: Augusta Treverorum
+        date: 271–274
+        text: The seat of the last Gallic emperor, Tetricus.
+        lonlat: [6.64, 49.75]
+        lp: l
+  - title: Aurelian and Tetricus
+    date: "274"
+    when: "274-02"
+    borders: "273"
+    countries: [fr]
+    commanders: [aurelian]
+    body:
+      - "Aurelian had brought back the East. Early in 274 he turned to the West and marched into Gaul, and Tetricus came south from Trier to meet him. They fought on the plain of the Catalauni, near Châlons. Aurelian’s soldiers were better led. When Tetricus was in enemy hands, his army fell apart and was cut down. The losses were remembered for years, though nobody gives a number."
+      - "Eutropius tells that Tetricus had written to Aurelian in secret, with a line of Virgil: “Unconquer’d hero, free me from these ills.” He is said to have led his own army into a trap to be rid of it. Many historians doubt this. If he only wanted to give up, so many need not have died, and the story suited Aurelian, who now needed those soldiers. It cannot be settled."
+      - "The men who had held the Rhine for fourteen years were dead or beaten. Alamanni and Franks crossed the river in the years after, and it was the towns of Gaul that paid."
     facts:
       - [Battle of Châlons, "274, victory of Aurelian"]
       - [Outcome, "The west reunited with the empire"]
@@ -95,11 +216,14 @@ steps:
         date: 271–274
         text: The seat of the last Gallic emperor, Tetricus.
         lonlat: [6.64, 49.75]
-        lp: l
+        lp: r
     arrows:
       - side: rom
         label: Aurelian
         via: [[9.2, 45.5], [7.3, 45.7], [6.0, 46.6], [5.0, 47.7], [4.4, 48.9]]
+      - side: gal
+        label: Tetricus
+        via: [[6.55, 49.7], [5.9, 49.4], [5.2, 49.15], [4.5, 49.0]]
 outcome:
   title: The west reunited
   body:

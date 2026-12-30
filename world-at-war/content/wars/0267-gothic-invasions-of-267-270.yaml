@@ -36,6 +36,10 @@ sources:
     url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Ammian/31*.html
   - title: "Eutropius, Abridgement of Roman History, book 9 (tr. J. S. Watson, 1853)"
     url: https://www.tertullian.org/fathers/eutropius_breviarium_2_text.htm
+  - title: Zosimus, New History, book 1 (tertullian.org)
+    url: https://www.tertullian.org/fathers/zosimus01_book1.htm
+  - title: Historia Augusta, Life of Aurelian, part 2 (tr. D. Magie, LacusCurtius)
+    url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Historia_Augusta/Aurelian/2*.html
 steps:
   - title: The Heruli in the Aegean
     date: 267–268
@@ -73,13 +77,14 @@ steps:
         label: Heruli
         via: [[30.5, 43.5], [29.1, 41.3], [28.0, 40.6], [26.4, 40.2], [25.0, 39.0], [24.0, 38.2], [23.75, 37.95]]
   - title: Thessalonica and Naissus
-    date: 268–270
+    date: 268 or 269
     when: "268"
     borders: "269"
     countries: [gr, mk, rs, bg]
+    commanders: [aurelian]
     body:
       - "In 268 a great host of Goths and others set out, by the ancient accounts in thousands of ships, from the mouth of the Dniester. Failing at Tomis, Marcianopolis and Byzantium, they sailed into the Aegean, besieged Thessalonica and Cassandreia, and spread into Macedonia and Thrace, while others came over the Danube by land."
-      - "Claudius II, a Danubian officer who had succeeded Gallienus, marched against them and won a great victory at Naissus in the Morava valley, where his cavalry under the future emperor Aurelian played a large part; ancient writers put the Gothic dead at 50,000. The survivors, retreating through the Haemus mountains, were worn down by hunger, winter and plague, and many surrendered and were enrolled in the army or settled on the land. Claudius himself died of the plague at Sirmium in 270."
+      - "Claudius II, a Danubian officer who had succeeded Gallienus, marched against them and won a great victory at Naissus in the Morava valley, where his cavalry under the future emperor Aurelian played a large part; ancient writers put the Gothic dead at 50,000."
     facts:
       - [Siege of Thessalonica, "268"]
       - [Battle of Naissus, "268 or 269, Roman victory"]
@@ -97,11 +102,6 @@ steps:
         date: 268 or 269
         text: Claudius II destroyed the main Gothic army.
         lonlat: [21.9, 43.32]
-      - kind: event
-        name: Sirmium
-        date: 270
-        text: Claudius II died of the plague here.
-        lonlat: [19.61, 44.97]
     arrows:
       - side: got
         label: Goths
@@ -112,6 +112,42 @@ steps:
       - side: rom
         label: Claudius II
         via: [[19.6, 44.95], [20.6, 44.6], [21.3, 44.0], [21.85, 43.4]]
+  - title: Hunger in the Haemus
+    date: 269–270
+    when: "269-11"
+    borders: "270"
+    countries: [bg, mk, rs, tr]
+    commanders: [aurelian]
+    body:
+      - "The Goths who got away from Naissus moved south behind their rows of wagons, families and all. There was little to eat on land that had been plundered for two years, and people and draught animals starved. Roman horsemen under Aurelian killed many of those who went out to look for food and drove the rest into Mount Haemus, the Balkan mountains."
+      - "There the Romans surrounded them, and quarrelled. The emperor sent the foot soldiers in alone. The Goths beat them with heavy loss, until the cavalry came up and saved what could be saved, Zosimus writes. The Historia Augusta tells of 2,000 soldiers killed because they had scattered to plunder. It also says that Aurelian got the command of all the cavalry after other officers had attacked without orders."
+      - "Then came the plague, and it did not ask who was a Goth and who a Roman. The Goths who lived gave up in 270. Some were taken into the army and others got land to farm. Many more became slaves. The Historia Augusta boasts that no district was without them. Claudius died of the plague at Sirmium, and the army made Aurelian emperor."
+    facts:
+      - [Killed in the Haemus, "2,000 Roman soldiers (Historia Augusta)"]
+      - [Goths taken, "as soldiers, as farmers and as slaves; not counted"]
+      - [Death of Claudius II, "270, of the plague, at Sirmium"]
+    markers:
+      - kind: battle
+        side: none
+        name: Mount Haemus
+        date: winter 269–270
+        text: The Goths were surrounded here and broke out once more. The place in the mountains is not known.
+        lonlat: [24.9, 42.72]
+        lp: t
+      - kind: event
+        name: Sirmium
+        date: 270
+        text: Claudius II died of the plague here.
+        lonlat: [19.61, 44.97]
+    arrows:
+      - side: got
+        label: Goths
+        phase: 1
+        via: [[21.95, 43.2], [22.0, 42.4], [22.3, 41.8], [23.3, 41.5], [24.3, 42.0], [24.8, 42.6]]
+      - side: rom
+        label: Aurelian’s cavalry
+        phase: 1
+        via: [[21.7, 43.1], [21.6, 42.2], [22.1, 41.4], [23.4, 41.2], [24.6, 41.7], [25.1, 42.4]]
 outcome:
   title: The Goths beaten back for a century
   body:
