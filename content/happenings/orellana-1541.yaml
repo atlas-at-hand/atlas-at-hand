@@ -1,0 +1,949 @@
+id: orellana-1541
+name: Francisco de Orellana goes down the Amazon
+kind: voyage
+summary: >-
+  In 1541 Gonzalo Pizarro marches from Quito over the Andes to look for cinnamon and gold. His army starves in the forest. He sends Francisco de Orellana ahead in a boat with 57 men to find food, and they do not come back.
+  Eight months later they reach the Atlantic. Nobody before them is known to have gone down the whole Amazon. They pass one great village after another.
+checked: true
+clock: false
+hypothetical: true
+start: 1541-02-21T08:00
+end: 1542-09-14T08:00
+view: {center: [-65, 1.5], size_km: [3500, 2100]}
+sides:
+  - {id: spanish, name: Pizarro’s and Orellana’s men, ink: red}
+  - {id: carriers, name: Carriers from Quito, ink: slate}
+  - {id: upper, name: Peoples of the Napo and the upper Amazon, ink: green}
+  - {id: lower, name: Peoples of the lower Amazon, ink: teal}
+
+places:
+  - {name: Quito, at: [-78.5050, -0.2150]}
+  - {name: Zumaco, at: [-77.5000, -0.6600], text: "A valley by the volcano Sumaco. The place is an estimate."}
+  - {name: The cinnamon trees, at: [-76.9500, -0.9800], text: "Somewhere in the forest, seventy days on foot from Zumaco and back. The place is a guess."}
+  - {name: Where the boat was built, at: [-77.0000, -0.4400], text: "On the Coca River, near where it meets the Napo. The place is an estimate."}
+  - {name: Where they part, at: [-76.0800, -0.4990], text: "On the Napo. The place is an estimate."}
+  - {name: Village of the nails, at: [-75.0820, -1.0620], text: "Near the mouth of the Aguarico, as José Toribio Medina worked it out."}
+  - {name: Aparia’s village, at: [-70.8980, -3.9590], text: "On the Amazon below the Napo. The place is an estimate."}
+  - {name: Land of Machiparo, at: [-68.6320, -3.3500], text: "The place is an estimate. Scholars put it at different stretches of the river."}
+  - {name: Trinity River, at: [-65.7660, -2.5890], text: "Possibly the Juruá."}
+  - {name: Rio Negro, at: [-59.9060, -3.1310], text: "Orellana’s name for it. It is still in use."}
+  - {name: Great River, at: [-58.7220, -3.3370], text: "Now the Madeira."}
+  - {name: Where the women fought, at: [-56.4630, -2.4100], text: "Near the mouth of the Nhamundá, by tradition. The place is an estimate."}
+  - {name: Mouth of the Tapajós, at: [-54.6960, -2.3690], text: "Probably the wide river where they put rails on the boats."}
+  - {name: Northern mouth, at: [-50.1290, 0.3870], text: "They went out between two islands, north of the great island of Marajó."}
+  - {name: Dragon’s Mouths, at: [-61.7800, 10.7400]}
+  - {name: Nueva Cádiz, at: [-64.1800, 10.8000], text: "A Spanish town on the island of Cubagua, built for pearls."}
+
+units:
+  - id: carriers
+    side: carriers
+    name: Carriers from Quito
+    short: Carriers
+    type: crowd
+    track: 
+      - {t: 1541-02-21T08:00, at: [-78.5250, -0.2350]}
+      - {t: 1541-03-01T08:00, at: [-78.2000, -0.3500]}
+      - {t: 1541-03-08T08:00, at: [-77.9000, -0.4800]}
+      - {t: 1541-03-20T08:00, at: [-77.5200, -0.6800], note: "In the camp at Zumaco."}
+      - {t: 1541-07-25T08:00, at: [-77.5200, -0.6800]}
+      - {t: 1541-08-15T08:00, at: [-77.2400, -0.3800]}
+      - {t: 1541-08-20T08:00, at: [-77.2400, -0.3800]}
+      - {t: 1541-09-10T08:00, at: [-77.0200, -0.4600], note: "Hardly any of them are left."}
+      - {t: 1541-11-08T08:00, at: [-77.0200, -0.4600], state: gone}
+  - id: army
+    side: spanish
+    name: Gonzalo Pizarro’s army
+    short: Pizarro
+    type: infantry
+    strength: 240
+    commander: pizarro
+    track: 
+      - {t: 1541-02-21T08:00, at: [-78.5050, -0.2150], note: "The army leaves Quito for the land of cinnamon."}
+      - {t: 1541-03-01T08:00, at: [-78.1800, -0.3300], note: "Over the snow of the eastern Andes."}
+      - {t: 1541-03-08T08:00, at: [-77.8800, -0.4600], note: "Rain, rivers and forest. They cut the road with axes."}
+      - {t: 1541-03-20T08:00, at: [-77.5000, -0.6600], note: "Rest at Zumaco, a valley with many people and much food."}
+      - {t: 1541-04-05T08:00, at: [-77.5000, -0.6600]}
+      - {t: 1541-06-10T08:00, at: [-76.9500, -0.9800], note: "Eighty men on foot find the cinnamon trees after seventy days."}
+      - {t: 1541-06-16T08:00, at: [-76.9500, -0.9800]}
+      - {t: 1541-06-28T08:00, at: [-77.1000, -0.7200], note: "A flood comes down in the night and takes part of the baggage."}
+      - {t: 1541-07-20T08:00, at: [-77.2200, -0.3600], note: "They make a bridge where the river is narrow, and shoot at those who guard it."}
+      - {t: 1541-08-20T08:00, at: [-77.2200, -0.3600]}
+      - {t: 1541-09-10T08:00, at: [-77.0000, -0.4400], note: "They take three chiefs, and build a boat."}
+      - {t: 1541-11-08T08:00, at: [-77.0000, -0.4400]}
+      - {t: 1541-11-10T16:47, at: [-76.9490, -0.4699]}
+      - {t: 1541-11-12T21:30, at: [-76.9027, -0.4404]}
+      - {t: 1541-11-13T19:58, at: [-76.8817, -0.4507]}
+      - {t: 1541-11-16T18:27, at: [-76.8118, -0.4284]}
+      - {t: 1541-11-22T00:49, at: [-76.6810, -0.4426]}
+      - {t: 1541-11-23T16:17, at: [-76.6405, -0.4357]}
+      - {t: 1541-11-26T12:54, at: [-76.5759, -0.4052]}
+      - {t: 1541-11-27T23:13, at: [-76.5546, -0.4339]}
+      - {t: 1541-11-30T14:18, at: [-76.5023, -0.4736]}
+      - {t: 1541-12-01T10:26, at: [-76.4835, -0.4829]}
+      - {t: 1541-12-03T16:18, at: [-76.4275, -0.4858]}
+      - {t: 1541-12-04T21:03, at: [-76.4103, -0.5103]}
+      - {t: 1541-12-07T21:45, at: [-76.3463, -0.4699]}
+      - {t: 1541-12-10T13:35, at: [-76.2842, -0.4462]}
+      - {t: 1541-12-14T01:40, at: [-76.1973, -0.4357]}
+      - {t: 1541-12-17T20:26, at: [-76.1030, -0.4419]}
+      - {t: 1541-12-20T08:00, at: [-76.0798, -0.4994], note: "Out of food. A great empty land lies ahead."}
+      - {t: 1542-01-08T08:00, at: [-76.0798, -0.4994]}
+      - {t: 1542-01-09T16:03, at: [-75.9945, -0.5534]}
+      - {t: 1542-01-10T12:43, at: [-75.9303, -0.5641]}
+      - {t: 1542-01-12T13:58, at: [-75.7902, -0.6307]}
+      - {t: 1542-01-13T14:38, at: [-75.7157, -0.6528]}
+      - {t: 1542-01-15T06:01, at: [-75.6114, -0.7199]}
+      - {t: 1542-01-16T08:00, at: [-75.5640, -0.7866], note: "Twenty-seven days on horse, dog, leaves and saddle leather."}
+      - {t: 1542-02-10T08:00, at: [-75.5640, -0.7866]}
+      - {t: 1542-02-10T15:05, at: [-75.5476, -0.8141]}
+      - {t: 1542-02-11T07:36, at: [-75.4915, -0.8633]}
+      - {t: 1542-02-12T05:29, at: [-75.4072, -0.9150]}
+      - {t: 1542-02-12T23:52, at: [-75.3495, -0.9748]}
+      - {t: 1542-02-14T00:49, at: [-75.2369, -0.9702]}
+      - {t: 1542-02-14T08:00, at: [-75.2053, -0.9776], note: "At the joining of the rivers. Orellana’s men have left cuts on the trees."}
+      - {t: 1542-02-15T08:00, at: [-75.2053, -0.9776]}
+      - {t: 1542-02-15T15:07, at: [-75.2369, -0.9702]}
+      - {t: 1542-02-16T15:50, at: [-75.3495, -0.9748]}
+      - {t: 1542-02-17T10:04, at: [-75.4072, -0.9150]}
+      - {t: 1542-02-18T07:46, at: [-75.4915, -0.8633]}
+      - {t: 1542-02-19T00:09, at: [-75.5476, -0.8141]}
+      - {t: 1542-02-20T01:07, at: [-75.6114, -0.7199]}
+      - {t: 1542-02-21T04:20, at: [-75.7157, -0.6528]}
+      - {t: 1542-02-22T08:00, at: [-75.8350, -0.6120], note: "Fields of cassava without an owner. They eat the roots with the earth on them."}
+      - {t: 1542-03-02T08:00, at: [-75.8350, -0.6120]}
+      - {t: 1542-03-10T18:43, at: [-75.9303, -0.5641]}
+      - {t: 1542-03-15T22:26, at: [-75.9945, -0.5534]}
+      - {t: 1542-03-18T00:13, at: [-76.0173, -0.5405]}
+      - {t: 1542-03-23T17:25, at: [-76.0781, -0.5016]}
+      - {t: 1542-03-28T20:22, at: [-76.1030, -0.4419]}
+      - {t: 1542-04-05T08:00, at: [-76.1973, -0.4357]}
+      - {t: 1542-04-09T19:47, at: [-76.2842, -0.4462]}
+      - {t: 1542-04-13T05:37, at: [-76.3463, -0.4699]}
+      - {t: 1542-04-17T02:49, at: [-76.4103, -0.5103]}
+      - {t: 1542-04-18T15:41, at: [-76.4275, -0.4858]}
+      - {t: 1542-04-21T12:44, at: [-76.4835, -0.4829]}
+      - {t: 1542-04-22T14:34, at: [-76.5023, -0.4736]}
+      - {t: 1542-04-25T23:25, at: [-76.5546, -0.4339]}
+      - {t: 1542-04-27T19:25, at: [-76.5759, -0.4052]}
+      - {t: 1542-05-01T11:24, at: [-76.6405, -0.4357]}
+      - {t: 1542-05-03T13:59, at: [-76.6810, -0.4426]}
+      - {t: 1542-05-10T08:00, at: [-76.8118, -0.4284], note: "The first stones in a river bed for months, and mountains in the south."}
+      - {t: 1542-06-20T08:00, at: [-77.5500, -0.1000], note: "People of the Coca valley give them food. They rest ten days."}
+      - {t: 1542-06-30T08:00, at: [-77.5500, -0.1000]}
+      - {t: 1542-07-19T06:35, at: [-78.0000, -0.0500]}
+      - {t: 1542-08-10T12:00, at: [-78.5050, -0.2150], note: "They walk into Quito with their swords and a stick each."}
+      - {t: 1542-08-20T08:00, at: [-78.5050, -0.2150]}
+  - id: boats
+    side: spanish
+    name: Orellana’s boats
+    short: Orellana
+    type: ship
+    commander: orellana
+    track: 
+      - {t: 1541-12-26T08:00, at: [-76.0798, -0.4994], route: told, note: "Fifty-seven men go ahead in the boat and some canoes, to look for food."}
+      - {t: 1541-12-26T21:25, at: [-75.9945, -0.5534], route: told}
+      - {t: 1541-12-27T06:05, at: [-75.9303, -0.5641], route: told}
+      - {t: 1541-12-27T12:00, at: [-75.8910, -0.5848], route: told, note: "A tree trunk breaks a plank. They mend it on the bank."}
+      - {t: 1541-12-28T07:00, at: [-75.7902, -0.6307], route: told}
+      - {t: 1541-12-28T20:20, at: [-75.7157, -0.6528], route: told}
+      - {t: 1541-12-29T17:36, at: [-75.6114, -0.7199], route: told}
+      - {t: 1541-12-30T13:08, at: [-75.5476, -0.8141], route: told}
+      - {t: 1541-12-31T01:56, at: [-75.4915, -0.8633], route: told}
+      - {t: 1541-12-31T18:54, at: [-75.4072, -0.9150], route: told}
+      - {t: 1542-01-01T09:09, at: [-75.3495, -0.9748], route: told}
+      - {t: 1542-01-02T04:30, at: [-75.2369, -0.9702], route: told}
+      - {t: 1542-01-02T12:06, at: [-75.1937, -0.9803], route: told}
+      - {t: 1542-01-02T19:55, at: [-75.1529, -1.0005], route: told}
+      - {t: 1542-01-03T12:00, at: [-75.0822, -1.0620], note: "A village, and food on the fires."}
+      - {t: 1542-02-02T08:00, at: [-75.0822, -1.0620], route: told}
+      - {t: 1542-02-02T09:34, at: [-75.0406, -1.1005], route: told}
+      - {t: 1542-02-02T14:28, at: [-74.9389, -1.2432], route: told}
+      - {t: 1542-02-02T18:31, at: [-74.8242, -1.3322], route: told}
+      - {t: 1542-02-02T20:08, at: [-74.7703, -1.3539], route: told}
+      - {t: 1542-02-02T21:53, at: [-74.7245, -1.3962], route: told}
+      - {t: 1542-02-02T23:29, at: [-74.6704, -1.4159], route: told}
+      - {t: 1542-02-03T00:29, at: [-74.6462, -1.4426], route: told}
+      - {t: 1542-02-03T04:06, at: [-74.6300, -1.5708], route: told}
+      - {t: 1542-02-03T06:08, at: [-74.6388, -1.6432], route: told}
+      - {t: 1542-02-03T10:19, at: [-74.7006, -1.7798], route: told}
+      - {t: 1542-02-03T11:40, at: [-74.6987, -1.8281], route: told}
+      - {t: 1542-02-03T12:56, at: [-74.6778, -1.8682], route: told}
+      - {t: 1542-02-03T16:12, at: [-74.5975, -1.9535], route: told}
+      - {t: 1542-02-03T18:44, at: [-74.5478, -2.0296], route: told}
+      - {t: 1542-02-03T20:48, at: [-74.4855, -2.0700], route: told}
+      - {t: 1542-02-03T22:27, at: [-74.4483, -2.1157], route: told}
+      - {t: 1542-02-04T02:46, at: [-74.3118, -2.1890], route: told}
+      - {t: 1542-02-04T05:57, at: [-74.2011, -2.2172], route: told}
+      - {t: 1542-02-04T07:04, at: [-74.1676, -2.2385], route: told}
+      - {t: 1542-02-04T08:39, at: [-74.1124, -2.2520], route: told}
+      - {t: 1542-02-04T10:16, at: [-74.0996, -2.3088], route: told}
+      - {t: 1542-02-04T12:00, at: [-74.0732, -2.3645], route: told, note: "Two rivers fight each other here, full of tree trunks. They nearly sink."}
+      - {t: 1542-02-04T16:48, at: [-74.0640, -2.4090], route: told}
+      - {t: 1542-02-04T21:43, at: [-74.0406, -2.4492], route: told}
+      - {t: 1542-02-05T01:50, at: [-74.0036, -2.4619], route: told}
+      - {t: 1542-02-05T14:13, at: [-73.8902, -2.4326], route: told}
+      - {t: 1542-02-05T20:03, at: [-73.8350, -2.4354], route: told}
+      - {t: 1542-02-06T02:03, at: [-73.7965, -2.4772], route: told}
+      - {t: 1542-02-06T08:28, at: [-73.7443, -2.5082], route: told}
+      - {t: 1542-02-06T19:37, at: [-73.6388, -2.5121], route: told}
+      - {t: 1542-02-07T00:30, at: [-73.6007, -2.5384], route: told}
+      - {t: 1542-02-07T08:00, at: [-73.5696, -2.6021], note: "Two canoes with eleven men are found again after two days."}
+      - {t: 1542-02-08T08:00, at: [-73.5696, -2.6021], route: told}
+      - {t: 1542-02-08T11:58, at: [-73.5509, -2.7104], route: told}
+      - {t: 1542-02-08T14:05, at: [-73.4972, -2.7341], route: told}
+      - {t: 1542-02-08T17:09, at: [-73.5280, -2.8132], route: told}
+      - {t: 1542-02-08T18:32, at: [-73.5219, -2.8510], route: told}
+      - {t: 1542-02-08T20:25, at: [-73.4926, -2.8941], route: told}
+      - {t: 1542-02-09T00:36, at: [-73.4036, -2.9682], route: told}
+      - {t: 1542-02-09T02:33, at: [-73.3528, -2.9858], route: told}
+      - {t: 1542-02-09T04:42, at: [-73.2981, -2.9623], route: told}
+      - {t: 1542-02-09T05:23, at: [-73.2790, -2.9629], route: told}
+      - {t: 1542-02-09T06:04, at: [-73.2621, -2.9706], route: told}
+      - {t: 1542-02-09T07:48, at: [-73.2320, -3.0080], route: told}
+      - {t: 1542-02-09T10:10, at: [-73.1693, -3.0283], route: told}
+      - {t: 1542-02-09T11:45, at: [-73.1392, -3.0601], route: told}
+      - {t: 1542-02-09T12:40, at: [-73.1379, -3.0853], route: told}
+      - {t: 1542-02-09T13:15, at: [-73.1511, -3.0949], route: told}
+      - {t: 1542-02-09T15:12, at: [-73.2043, -3.1024], route: told}
+      - {t: 1542-02-09T17:27, at: [-73.1870, -3.1625], route: told}
+      - {t: 1542-02-09T20:11, at: [-73.2261, -3.2272], route: told}
+      - {t: 1542-02-09T21:38, at: [-73.2109, -3.2641], route: told}
+      - {t: 1542-02-10T00:12, at: [-73.2006, -3.3344], route: told}
+      - {t: 1542-02-10T02:16, at: [-73.1611, -3.3760], route: told}
+      - {t: 1542-02-10T05:04, at: [-73.0963, -3.4181], route: told}
+      - {t: 1542-02-10T07:18, at: [-73.0356, -3.4296], route: told}
+      - {t: 1542-02-10T11:41, at: [-72.9779, -3.3229], route: told}
+      - {t: 1542-02-10T13:09, at: [-72.9952, -3.2863], route: told}
+      - {t: 1542-02-10T13:32, at: [-72.9902, -3.2765], route: told}
+      - {t: 1542-02-10T15:32, at: [-72.9434, -3.2472], route: told}
+      - {t: 1542-02-10T17:08, at: [-72.9208, -3.2089], route: told}
+      - {t: 1542-02-10T18:42, at: [-72.8817, -3.1911], route: told}
+      - {t: 1542-02-10T23:28, at: [-72.7759, -3.2704], route: told}
+      - {t: 1542-02-10T23:54, at: [-72.7638, -3.2707], route: told}
+      - {t: 1542-02-11T01:49, at: [-72.7214, -3.2389], route: told}
+      - {t: 1542-02-11T03:21, at: [-72.6879, -3.2648], route: told}
+      - {t: 1542-02-11T04:34, at: [-72.6542, -3.2685], route: told}
+      - {t: 1542-02-11T05:04, at: [-72.6499, -3.2813], route: told}
+      - {t: 1542-02-11T07:14, at: [-72.7020, -3.3110], route: told}
+      - {t: 1542-02-11T08:00, at: [-72.7076, -3.3314], route: told, note: "Into the great river, on a Sunday."}
+      - {t: 1542-02-11T21:35, at: [-72.6715, -3.4129], route: told}
+      - {t: 1542-02-12T03:07, at: [-72.6657, -3.4487], route: told}
+      - {t: 1542-02-14T13:44, at: [-72.2869, -3.5165], route: told}
+      - {t: 1542-02-14T22:11, at: [-72.2317, -3.5108], route: told}
+      - {t: 1542-02-16T01:58, at: [-72.0565, -3.4598], route: told}
+      - {t: 1542-02-17T12:03, at: [-71.8668, -3.3413], route: told}
+      - {t: 1542-02-17T21:00, at: [-71.8081, -3.3413], route: told}
+      - {t: 1542-02-18T05:23, at: [-71.7594, -3.3671], route: told}
+      - {t: 1542-02-18T13:23, at: [-71.7333, -3.4125], route: told}
+      - {t: 1542-02-19T22:54, at: [-71.7284, -3.6322], route: told}
+      - {t: 1542-02-20T15:51, at: [-71.6738, -3.7290], route: told}
+      - {t: 1542-02-21T03:34, at: [-71.5991, -3.7476], route: told}
+      - {t: 1542-02-21T20:06, at: [-71.5237, -3.8255], route: told}
+      - {t: 1542-02-22T05:39, at: [-71.4706, -3.8588], route: told}
+      - {t: 1542-02-22T11:23, at: [-71.4337, -3.8664], route: told}
+      - {t: 1542-02-23T09:34, at: [-71.2884, -3.8549], route: told}
+      - {t: 1542-02-23T20:11, at: [-71.2209, -3.8724], route: told}
+      - {t: 1542-02-24T00:50, at: [-71.1983, -3.8929], route: told}
+      - {t: 1542-02-24T11:44, at: [-71.1771, -3.9611], route: told}
+      - {t: 1542-02-24T23:02, at: [-71.1104, -3.9938], route: told}
+      - {t: 1542-02-25T10:42, at: [-71.0338, -3.9920], route: told}
+      - {t: 1542-02-26T08:00, at: [-70.8978, -3.9593], note: "The village of the lord Aparia. They build a bigger ship here."}
+      - {t: 1542-04-24T08:00, at: [-70.8978, -3.9593], route: told}
+      - {t: 1542-04-24T11:20, at: [-70.7986, -3.9356], route: told}
+      - {t: 1542-04-24T17:24, at: [-70.6259, -3.8682], route: told}
+      - {t: 1542-04-24T18:40, at: [-70.5876, -3.8615], route: told}
+      - {t: 1542-04-24T22:44, at: [-70.4650, -3.8786], route: told}
+      - {t: 1542-04-25T02:10, at: [-70.3785, -3.8188], route: told}
+      - {t: 1542-04-25T03:06, at: [-70.3503, -3.8158], route: told}
+      - {t: 1542-04-25T04:26, at: [-70.3119, -3.8291], route: told}
+      - {t: 1542-04-25T05:57, at: [-70.2743, -3.8564], route: told}
+      - {t: 1542-04-25T08:00, at: [-70.2329, -3.9029], route: told, note: "Aparia himself brings food once more."}
+      - {t: 1542-04-25T17:45, at: [-70.2053, -3.9600], route: told}
+      - {t: 1542-04-26T04:37, at: [-70.1892, -4.0287], route: told}
+      - {t: 1542-04-26T10:25, at: [-70.1625, -4.0554], route: told}
+      - {t: 1542-04-27T03:53, at: [-70.0613, -4.1069], route: told}
+      - {t: 1542-04-27T09:50, at: [-70.0313, -4.1314], route: told}
+      - {t: 1542-04-27T19:23, at: [-69.9935, -4.1807], route: told}
+      - {t: 1542-04-28T16:45, at: [-69.9435, -4.3101], route: told}
+      - {t: 1542-04-28T20:32, at: [-69.9271, -4.3285], route: told}
+      - {t: 1542-04-29T23:52, at: [-69.7539, -4.3696], route: told}
+      - {t: 1542-04-30T23:21, at: [-69.6046, -4.3368], route: told}
+      - {t: 1542-05-01T06:36, at: [-69.5627, -4.3151], route: told}
+      - {t: 1542-05-02T06:40, at: [-69.4375, -4.2210], route: told}
+      - {t: 1542-05-02T13:36, at: [-69.4101, -4.1852], route: told}
+      - {t: 1542-05-02T19:35, at: [-69.4223, -4.1483], route: told}
+      - {t: 1542-05-03T07:52, at: [-69.4941, -4.1133], route: told}
+      - {t: 1542-05-03T12:15, at: [-69.5045, -4.0868], route: told}
+      - {t: 1542-05-04T03:39, at: [-69.4393, -4.0107], route: told}
+      - {t: 1542-05-04T16:48, at: [-69.3984, -3.9357], route: told}
+      - {t: 1542-05-05T10:40, at: [-69.4164, -3.8211], route: told}
+      - {t: 1542-05-05T19:29, at: [-69.4097, -3.7643], route: told}
+      - {t: 1542-05-06T01:36, at: [-69.4223, -3.7266], route: told}
+      - {t: 1542-05-06T04:38, at: [-69.4222, -3.7069], route: told}
+      - {t: 1542-05-06T12:00, at: [-69.3993, -3.6649], route: told, note: "A man fishes, and finds the lost nut of a crossbow in the fish."}
+      - {t: 1542-05-07T13:05, at: [-69.3419, -3.5146], route: told}
+      - {t: 1542-05-07T21:35, at: [-69.2952, -3.4865], route: told}
+      - {t: 1542-05-09T11:23, at: [-69.0651, -3.4094], route: told}
+      - {t: 1542-05-10T07:07, at: [-68.9388, -3.3989], route: told}
+      - {t: 1542-05-10T23:35, at: [-68.8332, -3.4042], route: told}
+      - {t: 1542-05-12T08:00, at: [-68.6323, -3.3500], note: "Into the land of the lord Machiparo."}
+      - {t: 1542-05-12T18:30, at: [-68.6323, -3.3500], route: told}
+      - {t: 1542-05-12T19:08, at: [-68.6065, -3.3320], route: told}
+      - {t: 1542-05-12T19:36, at: [-68.5837, -3.3290], route: told}
+      - {t: 1542-05-12T20:02, at: [-68.5627, -3.3320], route: told}
+      - {t: 1542-05-12T20:42, at: [-68.5370, -3.3527], route: told}
+      - {t: 1542-05-12T21:42, at: [-68.4880, -3.3500], route: told}
+      - {t: 1542-05-13T00:43, at: [-68.3514, -3.2934], route: told}
+      - {t: 1542-05-13T02:56, at: [-68.2484, -3.3268], route: told}
+      - {t: 1542-05-13T06:10, at: [-68.0897, -3.3316], route: told}
+      - {t: 1542-05-13T07:50, at: [-68.0089, -3.3473], route: told}
+      - {t: 1542-05-13T08:38, at: [-67.9714, -3.3363], route: told}
+      - {t: 1542-05-13T09:32, at: [-67.9420, -3.3037], route: told}
+      - {t: 1542-05-13T10:28, at: [-67.9245, -3.2617], route: told}
+      - {t: 1542-05-13T13:36, at: [-67.9324, -3.1081], route: told}
+      - {t: 1542-05-13T15:00, at: [-67.9221, -3.0407], route: told, note: "War canoes all round them in a narrow arm of the river."}
+      - {t: 1542-05-13T17:51, at: [-67.8955, -2.9770], route: told}
+      - {t: 1542-05-13T23:24, at: [-67.8176, -2.8677], route: told}
+      - {t: 1542-05-14T02:30, at: [-67.7558, -2.8254], route: told}
+      - {t: 1542-05-14T08:35, at: [-67.6190, -2.7720], route: told}
+      - {t: 1542-05-14T13:58, at: [-67.4907, -2.7497], route: told}
+      - {t: 1542-05-14T17:40, at: [-67.4276, -2.6862], route: told}
+      - {t: 1542-05-14T21:06, at: [-67.3915, -2.6115], route: told}
+      - {t: 1542-05-14T23:18, at: [-67.3485, -2.5805], route: told}
+      - {t: 1542-05-15T02:26, at: [-67.2731, -2.5856], route: told}
+      - {t: 1542-05-15T05:21, at: [-67.2281, -2.6401], route: told}
+      - {t: 1542-05-15T06:11, at: [-67.2099, -2.6489], route: told}
+      - {t: 1542-05-15T11:05, at: [-67.0920, -2.6564], route: told}
+      - {t: 1542-05-15T15:06, at: [-67.0172, -2.7188], route: told}
+      - {t: 1542-05-15T17:07, at: [-66.9711, -2.7338], route: told}
+      - {t: 1542-05-15T22:34, at: [-66.8470, -2.6894], route: told}
+      - {t: 1542-05-16T03:06, at: [-66.7388, -2.7082], route: told}
+      - {t: 1542-05-16T06:20, at: [-66.6627, -2.6904], route: told}
+      - {t: 1542-05-16T07:53, at: [-66.6309, -2.6709], route: told}
+      - {t: 1542-05-16T09:22, at: [-66.6084, -2.6429], route: told}
+      - {t: 1542-05-16T10:56, at: [-66.5998, -2.6060], route: told}
+      - {t: 1542-05-16T13:24, at: [-66.6081, -2.5471], route: told}
+      - {t: 1542-05-16T16:51, at: [-66.6023, -2.4640], route: told}
+      - {t: 1542-05-16T17:57, at: [-66.5904, -2.4404], route: told}
+      - {t: 1542-05-16T19:22, at: [-66.5606, -2.4233], route: told}
+      - {t: 1542-05-16T21:05, at: [-66.5192, -2.4204], route: told}
+      - {t: 1542-05-17T00:28, at: [-66.4412, -2.4443], route: told}
+      - {t: 1542-05-17T02:03, at: [-66.4112, -2.4683], route: told}
+      - {t: 1542-05-17T05:08, at: [-66.3719, -2.5313], route: told}
+      - {t: 1542-05-17T07:57, at: [-66.3138, -2.5674], route: told}
+      - {t: 1542-05-17T09:14, at: [-66.2834, -2.5619], route: told}
+      - {t: 1542-05-17T11:09, at: [-66.2474, -2.5326], route: told}
+      - {t: 1542-05-17T15:05, at: [-66.2117, -2.4445], route: told}
+      - {t: 1542-05-17T16:37, at: [-66.1810, -2.4240], route: told}
+      - {t: 1542-05-17T18:21, at: [-66.1410, -2.4367], route: told}
+      - {t: 1542-05-17T22:13, at: [-66.0680, -2.4951], route: told}
+      - {t: 1542-05-18T00:15, at: [-66.0270, -2.4681], route: told}
+      - {t: 1542-05-18T02:54, at: [-65.9645, -2.4541], route: told}
+      - {t: 1542-05-18T08:00, at: [-65.8531, -2.5060], note: "They take a village on a height, and rest for three days."}
+      - {t: 1542-05-21T07:00, at: [-65.8531, -2.5060], route: told}
+      - {t: 1542-05-21T08:26, at: [-65.8002, -2.5345], route: told}
+      - {t: 1542-05-21T09:22, at: [-65.7739, -2.5641], route: told}
+      - {t: 1542-05-21T10:00, at: [-65.7658, -2.5886], route: told, note: "A greater river from the right, with three islands. They name it Trinity."}
+      - {t: 1542-05-21T10:12, at: [-65.7610, -2.6030], route: told}
+      - {t: 1542-05-21T10:56, at: [-65.7108, -2.6191], route: told}
+      - {t: 1542-05-21T11:37, at: [-65.6610, -2.6205], route: told}
+      - {t: 1542-05-21T13:21, at: [-65.5395, -2.5886], route: told}
+      - {t: 1542-05-21T14:01, at: [-65.4906, -2.5915], route: told}
+      - {t: 1542-05-21T14:21, at: [-65.4744, -2.6093], route: told}
+      - {t: 1542-05-21T15:02, at: [-65.4697, -2.6579], route: told}
+      - {t: 1542-05-21T15:22, at: [-65.4568, -2.6787], route: told}
+      - {t: 1542-05-21T16:20, at: [-65.3989, -2.7188], route: told}
+      - {t: 1542-05-21T17:00, at: [-65.3542, -2.7338], note: "A village with a house full of painted pottery."}
+      - {t: 1542-05-21T21:00, at: [-65.3542, -2.7338], route: told}
+      - {t: 1542-05-21T23:31, at: [-65.2919, -2.7416], route: told}
+      - {t: 1542-05-22T02:48, at: [-65.2196, -2.7787], route: told}
+      - {t: 1542-05-22T06:43, at: [-65.1857, -2.8700], route: told}
+      - {t: 1542-05-22T08:13, at: [-65.1527, -2.8872], route: told}
+      - {t: 1542-05-22T10:34, at: [-65.1210, -2.9360], route: told}
+      - {t: 1542-05-22T13:10, at: [-65.0676, -2.9723], route: told}
+      - {t: 1542-05-22T16:35, at: [-65.0149, -3.0385], route: told}
+      - {t: 1542-05-23T00:38, at: [-64.8434, -3.1410], route: told}
+      - {t: 1542-05-23T07:03, at: [-64.7379, -3.2604], route: told}
+      - {t: 1542-05-23T10:23, at: [-64.6705, -3.3086], route: told}
+      - {t: 1542-05-23T12:01, at: [-64.6483, -3.3422], route: told}
+      - {t: 1542-05-23T15:13, at: [-64.5880, -3.3944], route: told}
+      - {t: 1542-05-23T17:37, at: [-64.5293, -3.4030], route: told}
+      - {t: 1542-05-23T18:29, at: [-64.5109, -3.4141], route: told}
+      - {t: 1542-05-24T00:51, at: [-64.4371, -3.5537], route: told}
+      - {t: 1542-05-24T04:04, at: [-64.3621, -3.5822], route: told}
+      - {t: 1542-05-24T07:37, at: [-64.2859, -3.6264], route: told}
+      - {t: 1542-05-24T12:05, at: [-64.1996, -3.6957], route: told}
+      - {t: 1542-05-24T16:08, at: [-64.1064, -3.7338], route: told}
+      - {t: 1542-05-24T18:27, at: [-64.0487, -3.7360], route: told}
+      - {t: 1542-05-24T19:42, at: [-64.0199, -3.7469], route: told}
+      - {t: 1542-05-24T20:54, at: [-63.9964, -3.7656], route: told}
+      - {t: 1542-05-24T22:23, at: [-63.9794, -3.7980], route: told}
+      - {t: 1542-05-25T01:34, at: [-63.9076, -3.8310], route: told}
+      - {t: 1542-05-25T05:33, at: [-63.8089, -3.8388], route: told}
+      - {t: 1542-05-25T08:29, at: [-63.7431, -3.8705], route: told}
+      - {t: 1542-05-25T10:30, at: [-63.6941, -3.8808], route: told}
+      - {t: 1542-05-25T14:50, at: [-63.5914, -3.8485], route: told}
+      - {t: 1542-05-25T17:12, at: [-63.5329, -3.8449], route: told}
+      - {t: 1542-05-26T00:44, at: [-63.3596, -3.9159], route: told}
+      - {t: 1542-05-26T07:18, at: [-63.1996, -3.9489], route: told}
+      - {t: 1542-05-26T08:08, at: [-63.1859, -3.9644], route: told}
+      - {t: 1542-05-26T11:58, at: [-63.1689, -4.0578], route: told}
+      - {t: 1542-05-26T14:14, at: [-63.1172, -4.0807], route: told}
+      - {t: 1542-05-26T15:56, at: [-63.0763, -4.0715], route: told}
+      - {t: 1542-05-26T20:39, at: [-62.9720, -4.0181], route: told}
+      - {t: 1542-05-27T03:33, at: [-62.8348, -3.9152], route: told}
+      - {t: 1542-05-27T05:46, at: [-62.7853, -3.8915], route: told}
+      - {t: 1542-05-27T12:17, at: [-62.6232, -3.8887], route: told}
+      - {t: 1542-05-27T19:04, at: [-62.4624, -3.8377], route: told}
+      - {t: 1542-05-27T20:06, at: [-62.4444, -3.8198], route: told}
+      - {t: 1542-05-27T21:08, at: [-62.4376, -3.7949], route: told}
+      - {t: 1542-05-28T00:22, at: [-62.4308, -3.7150], route: told}
+      - {t: 1542-05-28T01:31, at: [-62.4105, -3.6948], route: told}
+      - {t: 1542-05-28T02:25, at: [-62.3882, -3.6948], route: told}
+      - {t: 1542-05-28T05:33, at: [-62.3249, -3.7398], route: told}
+      - {t: 1542-05-28T08:00, at: [-62.2699, -3.7655], route: told, note: "In the first village of the lord Paguana nobody fights and nobody runs."}
+      - {t: 1542-05-28T14:28, at: [-62.0782, -3.8511], route: told}
+      - {t: 1542-05-28T18:26, at: [-61.9831, -3.9378], route: told}
+      - {t: 1542-05-28T20:49, at: [-61.9094, -3.9627], route: told}
+      - {t: 1542-05-28T22:40, at: [-61.8502, -3.9531], route: told}
+      - {t: 1542-05-29T00:12, at: [-61.8125, -3.9209], route: told}
+      - {t: 1542-05-29T04:26, at: [-61.6847, -3.8705], route: told}
+      - {t: 1542-05-29T05:13, at: [-61.6633, -3.8564], route: told}
+      - {t: 1542-05-29T08:00, at: [-61.6105, -3.7837], route: told, note: "A village more than two leagues long, with many landings."}
+      - {t: 1542-05-29T12:16, at: [-61.5669, -3.7297], route: told}
+      - {t: 1542-05-30T00:36, at: [-61.4023, -3.6159], route: told}
+      - {t: 1542-05-30T05:23, at: [-61.3251, -3.6069], route: told}
+      - {t: 1542-05-30T09:58, at: [-61.2506, -3.6112], route: told}
+      - {t: 1542-05-30T14:01, at: [-61.1886, -3.5899], route: told}
+      - {t: 1542-05-30T23:09, at: [-61.0402, -3.5951], route: told}
+      - {t: 1542-05-31T04:49, at: [-60.9511, -3.6179], route: told}
+      - {t: 1542-05-31T07:11, at: [-60.9138, -3.6086], route: told}
+      - {t: 1542-05-31T12:12, at: [-60.8512, -3.5566], route: told}
+      - {t: 1542-05-31T17:15, at: [-60.8118, -3.4846], route: told}
+      - {t: 1542-05-31T22:29, at: [-60.7472, -3.4294], route: told}
+      - {t: 1542-06-01T04:06, at: [-60.7137, -3.3447], route: told}
+      - {t: 1542-06-01T05:49, at: [-60.6914, -3.3280], route: told}
+      - {t: 1542-06-01T12:38, at: [-60.5819, -3.3433], route: told}
+      - {t: 1542-06-02T05:16, at: [-60.3170, -3.2905], route: told}
+      - {t: 1542-06-02T08:18, at: [-60.2683, -3.2973], route: told}
+      - {t: 1542-06-02T12:25, at: [-60.2124, -3.3342], route: told}
+      - {t: 1542-06-02T15:20, at: [-60.1652, -3.3368], route: told}
+      - {t: 1542-06-03T03:31, at: [-59.9825, -3.2608], route: told}
+      - {t: 1542-06-03T06:31, at: [-59.9436, -3.2314], route: told}
+      - {t: 1542-06-03T10:36, at: [-59.8961, -3.1852], route: told}
+      - {t: 1542-06-03T14:00, at: [-59.9064, -3.1313], route: told, note: "A river of black water comes in from the left."}
+      - {t: 1542-06-03T15:44, at: [-59.9038, -3.1142], route: told}
+      - {t: 1542-06-03T17:57, at: [-59.8876, -3.0993], route: told}
+      - {t: 1542-06-04T02:27, at: [-59.8061, -3.0763], route: told}
+      - {t: 1542-06-04T08:00, at: [-59.7511, -3.0716], note: "A day of rest and fish, on Trinity Sunday."}
+      - {t: 1542-06-05T06:00, at: [-59.7511, -3.0716], route: told}
+      - {t: 1542-06-05T07:38, at: [-59.6741, -3.0729], route: told}
+      - {t: 1542-06-05T09:07, at: [-59.6141, -3.1081], route: told}
+      - {t: 1542-06-05T10:30, at: [-59.5496, -3.1105], route: told}
+      - {t: 1542-06-05T12:23, at: [-59.4708, -3.1506], route: told}
+      - {t: 1542-06-05T14:00, at: [-59.3959, -3.1614], note: "A carved board stands in the square of this village."}
+      - {t: 1542-06-06T08:00, at: [-59.3959, -3.1614], route: told}
+      - {t: 1542-06-06T10:35, at: [-59.3609, -3.1727], route: told}
+      - {t: 1542-06-06T17:13, at: [-59.2804, -3.2221], route: told}
+      - {t: 1542-06-07T02:47, at: [-59.1466, -3.2466], route: told}
+      - {t: 1542-06-07T09:32, at: [-59.0508, -3.2393], route: told}
+      - {t: 1542-06-07T14:24, at: [-58.9848, -3.2602], route: told}
+      - {t: 1542-06-07T15:00, at: [-58.9829, -3.2684], note: "They take a village of women whose men are out at work."}
+      - {t: 1542-06-08T07:00, at: [-58.9829, -3.2684], route: told}
+      - {t: 1542-06-08T23:53, at: [-58.9090, -3.3275], route: told}
+      - {t: 1542-06-09T12:06, at: [-58.8438, -3.3486], route: told}
+      - {t: 1542-06-10T05:12, at: [-58.7491, -3.3337], route: told}
+      - {t: 1542-06-10T10:00, at: [-58.7225, -3.3375], route: told, note: "A river greater than theirs comes in from the right."}
+      - {t: 1542-06-10T18:47, at: [-58.6600, -3.3408], route: told}
+      - {t: 1542-06-10T22:56, at: [-58.6355, -3.3244], route: told}
+      - {t: 1542-06-11T13:24, at: [-58.5915, -3.2315], route: told}
+      - {t: 1542-06-11T21:34, at: [-58.5507, -3.1903], route: told}
+      - {t: 1542-06-12T05:34, at: [-58.5028, -3.1596], route: told}
+      - {t: 1542-06-12T09:29, at: [-58.4751, -3.1571], route: told}
+      - {t: 1542-06-13T08:00, at: [-58.3237, -3.2091], route: told, note: "Heads on seven posts in a fine village. They look, and pass."}
+      - {t: 1542-06-13T11:27, at: [-58.2746, -3.2191], route: told}
+      - {t: 1542-06-13T14:02, at: [-58.2372, -3.2155], route: told}
+      - {t: 1542-06-13T16:27, at: [-58.2080, -3.1960], route: told}
+      - {t: 1542-06-14T08:00, at: [-58.1515, -2.9779], note: "They set houses on fire with people in them."}
+      - {t: 1542-06-15T08:00, at: [-58.1515, -2.9779], route: told}
+      - {t: 1542-06-15T11:45, at: [-58.1468, -2.9388], route: told}
+      - {t: 1542-06-15T15:10, at: [-58.1313, -2.9067], route: told}
+      - {t: 1542-06-15T21:39, at: [-58.0848, -2.8573], route: told}
+      - {t: 1542-06-17T00:52, at: [-57.8176, -2.7588], route: told}
+      - {t: 1542-06-17T07:40, at: [-57.7708, -2.7051], route: told}
+      - {t: 1542-06-17T16:05, at: [-57.7002, -2.6524], route: told}
+      - {t: 1542-06-17T18:57, at: [-57.6807, -2.6298], route: told}
+      - {t: 1542-06-18T13:16, at: [-57.5977, -2.4572], route: told}
+      - {t: 1542-06-18T17:47, at: [-57.5720, -2.4175], route: told}
+      - {t: 1542-06-18T21:52, at: [-57.5383, -2.3911], route: told}
+      - {t: 1542-06-19T02:44, at: [-57.4881, -2.3832], route: told}
+      - {t: 1542-06-19T10:50, at: [-57.4073, -2.4092], route: told}
+      - {t: 1542-06-20T00:19, at: [-57.3005, -2.5013], route: told}
+      - {t: 1542-06-20T11:22, at: [-57.2027, -2.5628], route: told}
+      - {t: 1542-06-20T14:57, at: [-57.1653, -2.5609], route: told}
+      - {t: 1542-06-20T19:19, at: [-57.1300, -2.5317], route: told}
+      - {t: 1542-06-21T08:00, at: [-56.9993, -2.5094], route: told, note: "A village along one street, with a square in the middle."}
+      - {t: 1542-06-21T11:33, at: [-56.9689, -2.5161], route: told}
+      - {t: 1542-06-21T21:53, at: [-56.8905, -2.5605], route: told}
+      - {t: 1542-06-22T09:08, at: [-56.7955, -2.5856], route: told}
+      - {t: 1542-06-22T17:25, at: [-56.7233, -2.5893], route: told}
+      - {t: 1542-06-23T03:35, at: [-56.6365, -2.5711], route: told}
+      - {t: 1542-06-23T15:44, at: [-56.5399, -2.5274], route: told}
+      - {t: 1542-06-23T21:25, at: [-56.5045, -2.4926], route: told}
+      - {t: 1542-06-24T08:00, at: [-56.4626, -2.4104], note: "Women fight in front of the men."}
+      - {t: 1542-06-24T15:00, at: [-56.4626, -2.4104], route: told}
+      - {t: 1542-06-24T21:47, at: [-56.3614, -2.2777], route: told}
+      - {t: 1542-06-25T06:07, at: [-56.1918, -2.1624], route: told}
+      - {t: 1542-06-25T12:00, at: [-56.0975, -2.0529], route: told, note: "More than two hundred big canoes, with trumpets, drums and fiddles of three strings."}
+      - {t: 1542-06-25T16:01, at: [-56.0522, -2.0135], route: told}
+      - {t: 1542-06-25T18:15, at: [-56.0205, -2.0038], route: told}
+      - {t: 1542-06-26T07:39, at: [-55.8208, -2.0042], route: told}
+      - {t: 1542-06-26T08:27, at: [-55.8125, -1.9958], route: told}
+      - {t: 1542-06-26T12:55, at: [-55.7458, -1.9958], route: told}
+      - {t: 1542-06-26T16:52, at: [-55.7042, -1.9542], route: told}
+      - {t: 1542-06-26T18:00, at: [-55.6875, -1.9542], note: "They sleep under trees that they take for oaks, and question a prisoner."}
+      - {t: 1542-06-27T06:00, at: [-55.6875, -1.9542], route: told}
+      - {t: 1542-06-27T07:20, at: [-55.6208, -1.9042], route: told}
+      - {t: 1542-06-27T08:23, at: [-55.5542, -1.9042], route: told}
+      - {t: 1542-06-27T09:32, at: [-55.4958, -1.9458], route: told}
+      - {t: 1542-06-27T13:36, at: [-55.3125, -2.1208], route: told}
+      - {t: 1542-06-27T14:00, at: [-55.2875, -2.1208], route: told, note: "Tall people, painted black, come out to fight them."}
+      - {t: 1542-06-27T21:37, at: [-55.2292, -2.1458], route: told}
+      - {t: 1542-06-28T11:47, at: [-55.1125, -2.1625], route: told}
+      - {t: 1542-06-28T17:10, at: [-55.0708, -2.1792], route: told}
+      - {t: 1542-06-29T03:11, at: [-54.9875, -2.1792], route: told}
+      - {t: 1542-06-29T08:00, at: [-54.9592, -2.1509], route: told, note: "A poisoned arrow kills Antonio de Carranza."}
+      - {t: 1542-06-29T10:44, at: [-54.9458, -2.1375], route: told}
+      - {t: 1542-06-29T19:10, at: [-54.8875, -2.1375], route: told}
+      - {t: 1542-06-29T23:31, at: [-54.8625, -2.1542], route: told}
+      - {t: 1542-06-30T01:56, at: [-54.8458, -2.1542], route: told}
+      - {t: 1542-06-30T10:27, at: [-54.8042, -2.1958], route: told}
+      - {t: 1542-07-01T01:12, at: [-54.7458, -2.2792], route: told}
+      - {t: 1542-07-01T07:13, at: [-54.7458, -2.3208], route: told}
+      - {t: 1542-07-01T10:38, at: [-54.7292, -2.3375], route: told}
+      - {t: 1542-07-01T14:15, at: [-54.7292, -2.3625], route: told}
+      - {t: 1542-07-01T17:00, at: [-54.7158, -2.3759], note: "They put up rails on the boats against arrows."}
+      - {t: 1542-07-03T08:00, at: [-54.7158, -2.3759], route: told}
+      - {t: 1542-07-03T12:08, at: [-54.6125, -2.4542], route: told}
+      - {t: 1542-07-03T16:23, at: [-54.4792, -2.4542], route: told}
+      - {t: 1542-07-03T19:35, at: [-54.3875, -2.4125], route: told}
+      - {t: 1542-07-03T23:51, at: [-54.2542, -2.4042], route: told}
+      - {t: 1542-07-04T02:58, at: [-54.1625, -2.3708], route: told}
+      - {t: 1542-07-04T04:18, at: [-54.1208, -2.3708], route: told}
+      - {t: 1542-07-04T06:00, at: [-54.0792, -2.3375], route: told}
+      - {t: 1542-07-04T08:00, at: [-54.0750, -2.2750], route: told, note: "They feel the tide. García de Soria dies of a scratch."}
+      - {t: 1542-07-04T09:15, at: [-54.0542, -2.2542], route: told}
+      - {t: 1542-07-04T10:22, at: [-54.0458, -2.2292], route: told}
+      - {t: 1542-07-04T15:20, at: [-54.0375, -2.1125], route: told}
+      - {t: 1542-07-04T20:07, at: [-53.9625, -2.0292], route: told}
+      - {t: 1542-07-04T21:10, at: [-53.9625, -2.0042], route: told}
+      - {t: 1542-07-04T22:41, at: [-53.9375, -1.9792], route: told}
+      - {t: 1542-07-04T23:57, at: [-53.9125, -1.9625], route: told}
+      - {t: 1542-07-05T01:46, at: [-53.8708, -1.9542], route: told}
+      - {t: 1542-07-05T02:46, at: [-53.8542, -1.9375], route: told}
+      - {t: 1542-07-05T05:37, at: [-53.7875, -1.9292], route: told}
+      - {t: 1542-07-05T08:23, at: [-53.7375, -1.8875], route: told}
+      - {t: 1542-07-05T14:04, at: [-53.6042, -1.8958], route: told}
+      - {t: 1542-07-05T14:34, at: [-53.5958, -1.8875], route: told}
+      - {t: 1542-07-05T15:59, at: [-53.5625, -1.8875], route: told}
+      - {t: 1542-07-05T17:00, at: [-53.5458, -1.8708], note: "Over to the left bank, with bare hills and grassland."}
+      - {t: 1542-07-07T08:00, at: [-53.5458, -1.8708], route: told}
+      - {t: 1542-07-07T09:44, at: [-53.5208, -1.8708], route: told}
+      - {t: 1542-07-07T13:08, at: [-53.4792, -1.8458], route: told}
+      - {t: 1542-07-07T15:27, at: [-53.4458, -1.8458], route: told}
+      - {t: 1542-07-07T21:45, at: [-53.3708, -1.7958], route: told}
+      - {t: 1542-07-08T01:17, at: [-53.3208, -1.7875], route: told}
+      - {t: 1542-07-08T03:23, at: [-53.2958, -1.7708], route: told}
+      - {t: 1542-07-08T22:00, at: [-53.0292, -1.7708], route: told}
+      - {t: 1542-07-09T16:56, at: [-52.8375, -1.5792], route: told}
+      - {t: 1542-07-10T03:25, at: [-52.6875, -1.5875], route: told}
+      - {t: 1542-07-10T04:14, at: [-52.6792, -1.5792], route: told}
+      - {t: 1542-07-10T10:04, at: [-52.5958, -1.5792], route: told}
+      - {t: 1542-07-10T10:53, at: [-52.5875, -1.5708], route: told}
+      - {t: 1542-07-10T22:31, at: [-52.4208, -1.5708], route: told}
+      - {t: 1542-07-11T04:36, at: [-52.3375, -1.5458], route: told}
+      - {t: 1542-07-11T08:00, at: [-52.2958, -1.5208], note: "The small boat sinks in a creek, and the big one lies dry."}
+      - {t: 1542-07-12T08:00, at: [-52.2958, -1.5208], route: told}
+      - {t: 1542-07-12T10:38, at: [-52.2458, -1.5042], route: told}
+      - {t: 1542-07-12T13:38, at: [-52.1958, -1.4708], route: told}
+      - {t: 1542-07-12T16:35, at: [-52.1375, -1.4625], route: told}
+      - {t: 1542-07-12T18:21, at: [-52.1125, -1.4375], route: told}
+      - {t: 1542-07-12T21:15, at: [-52.0542, -1.4375], route: told}
+      - {t: 1542-07-12T21:51, at: [-52.0458, -1.4292], route: told}
+      - {t: 1542-07-13T01:36, at: [-51.9708, -1.4292], route: told}
+      - {t: 1542-07-13T07:12, at: [-51.8958, -1.5125], route: told}
+      - {t: 1542-07-13T08:00, at: [-51.8800, -1.5125], note: "Eighteen days to make nails and mend the small boat."}
+      - {t: 1542-07-31T08:00, at: [-51.8800, -1.5125], route: told}
+      - {t: 1542-07-31T14:27, at: [-51.8292, -1.5125], route: told}
+      - {t: 1542-07-31T18:57, at: [-51.8042, -1.4875], route: told}
+      - {t: 1542-07-31T21:05, at: [-51.7875, -1.4875], route: told}
+      - {t: 1542-08-01T06:52, at: [-51.7292, -1.4375], route: told}
+      - {t: 1542-08-01T15:25, at: [-51.6708, -1.4042], route: told}
+      - {t: 1542-08-02T03:25, at: [-51.6042, -1.3375], route: told}
+      - {t: 1542-08-03T03:16, at: [-51.4458, -1.2375], route: told}
+      - {t: 1542-08-03T10:46, at: [-51.4042, -1.1958], route: told}
+      - {t: 1542-08-03T12:53, at: [-51.4042, -1.1792], route: told}
+      - {t: 1542-08-03T17:23, at: [-51.3792, -1.1542], route: told}
+      - {t: 1542-08-03T19:30, at: [-51.3792, -1.1375], route: told}
+      - {t: 1542-08-04T03:10, at: [-51.3458, -1.0875], route: told}
+      - {t: 1542-08-04T21:14, at: [-51.2375, -0.9958], route: told}
+      - {t: 1542-08-05T03:36, at: [-51.2375, -0.9458], route: told}
+      - {t: 1542-08-05T09:18, at: [-51.2208, -0.9042], route: told}
+      - {t: 1542-08-05T16:44, at: [-51.2208, -0.8458], route: told}
+      - {t: 1542-08-05T22:02, at: [-51.1958, -0.8125], route: told}
+      - {t: 1542-08-06T02:17, at: [-51.1958, -0.7792], route: told}
+      - {t: 1542-08-06T08:00, at: [-51.1792, -0.7375], note: "They make sails out of their blankets, and ropes out of plants."}
+      - {t: 1542-08-20T08:00, at: [-51.1792, -0.7375], route: told}
+      - {t: 1542-08-20T09:28, at: [-51.1708, -0.7125], route: told}
+      - {t: 1542-08-20T13:24, at: [-51.1208, -0.6625], route: told}
+      - {t: 1542-08-20T17:34, at: [-51.0458, -0.6625], route: told}
+      - {t: 1542-08-20T23:28, at: [-50.9708, -0.5875], route: told}
+      - {t: 1542-08-21T01:58, at: [-50.9292, -0.5708], route: told}
+      - {t: 1542-08-21T03:17, at: [-50.9125, -0.5542], route: told}
+      - {t: 1542-08-21T09:28, at: [-50.8042, -0.5292], route: told}
+      - {t: 1542-08-21T13:24, at: [-50.7542, -0.4792], route: told}
+      - {t: 1542-08-21T16:06, at: [-50.7292, -0.4375], route: told}
+      - {t: 1542-08-21T21:40, at: [-50.7292, -0.3375], route: told}
+      - {t: 1542-08-22T01:12, at: [-50.7042, -0.2792], route: told}
+      - {t: 1542-08-22T02:31, at: [-50.6875, -0.2625], route: told}
+      - {t: 1542-08-22T03:54, at: [-50.6875, -0.2375], route: told}
+      - {t: 1542-08-22T14:44, at: [-50.5458, -0.1042], route: told}
+      - {t: 1542-08-22T15:39, at: [-50.5292, -0.1042], route: told}
+      - {t: 1542-08-22T17:37, at: [-50.5042, -0.0792], route: told}
+      - {t: 1542-08-22T19:05, at: [-50.4792, -0.0708], route: told}
+      - {t: 1542-08-23T01:20, at: [-50.3958, 0.0042], route: told}
+      - {t: 1542-08-23T05:30, at: [-50.3958, 0.0792], route: told}
+      - {t: 1542-08-23T08:26, at: [-50.4125, 0.1292], route: told}
+      - {t: 1542-08-23T12:37, at: [-50.4125, 0.2042], route: told}
+      - {t: 1542-08-23T14:35, at: [-50.3875, 0.2292], route: told}
+      - {t: 1542-08-23T18:47, at: [-50.3125, 0.2375], route: told}
+      - {t: 1542-08-24T02:20, at: [-50.2125, 0.3292], route: told}
+      - {t: 1542-08-24T08:00, at: [-50.1292, 0.3875], note: "The last villages of the river. They fill their jars."}
+      - {t: 1542-08-26T04:00, at: [-50.1292, 0.3875], route: told}
+      - {t: 1542-08-27T06:17, at: [-49.3000, 1.5000], route: told}
+      - {t: 1542-08-29T20:00, at: [-50.3000, 4.6000], note: "In the night the two boats lose each other."}
+      - {t: 1542-08-29T21:00, at: [-50.3000, 4.6000], state: gone}
+  - id: big
+    side: spanish
+    name: The big boat, Victoria
+    short: Victoria
+    type: ship
+    commander: orellana
+    track: 
+      - {t: 1542-08-29T20:30, at: [-50.3000, 4.6000], route: told}
+      - {t: 1542-09-03T08:00, at: [-61.8000, 10.0500], route: told, note: "Into the Gulf of Paria, by mistake."}
+      - {t: 1542-09-03T18:01, at: [-61.9167, 10.0167], route: told}
+      - {t: 1542-09-04T04:02, at: [-61.9833, 10.1167], route: told}
+      - {t: 1542-09-05T08:00, at: [-62.0000, 10.4500], route: told, note: "Seven days at the oars, on a fruit like plums."}
+      - {t: 1542-09-09T12:00, at: [-61.7800, 10.7400], route: told, note: "Out through the Dragon’s Mouths."}
+      - {t: 1542-09-09T19:44, at: [-62.1557, 10.8403], route: told}
+      - {t: 1542-09-10T14:12, at: [-63.0848, 10.8445], route: told}
+      - {t: 1542-09-11T12:00, at: [-64.1800, 10.8000], note: "At Nueva Cádiz on Cubagua, a Spanish town that lives from pearls."}
+  - id: small
+    side: spanish
+    name: The small boat, San Pedro
+    short: San Pedro
+    type: ship
+    track: 
+      - {t: 1542-08-29T20:30, at: [-50.3000, 4.6000], route: told}
+      - {t: 1542-09-05T00:37, at: [-58.1964, 9.4557], route: told}
+      - {t: 1542-09-06T01:41, at: [-59.5660, 10.2396], route: told}
+      - {t: 1542-09-07T03:31, at: [-61.0167, 10.9833], route: told}
+      - {t: 1542-09-07T08:00, at: [-61.3000, 10.9800], route: told}
+      - {t: 1542-09-08T19:15, at: [-63.2835, 10.9539], route: told}
+      - {t: 1542-09-09T03:42, at: [-63.7560, 10.8983], route: told}
+      - {t: 1542-09-09T12:00, at: [-64.2100, 10.7950], note: "At Cubagua. They think the others are lost."}
+  - id: aparia-people
+    side: upper
+    name: Aparia’s people
+    short: Aparia
+    type: crowd
+    track:
+      - {t: 1542-02-26T07:00, at: [-70.8800, -3.9300]}
+      - {t: 1542-04-26T12:00, at: [-70.8800, -3.9300], state: gone}
+  - id: machiparo
+    side: upper
+    name: War canoes of Machiparo
+    short: Machiparo
+    type: galley
+    track:
+      - {t: 1542-05-12T07:00, at: [-68.5500, -3.3800], state: engaged, note: "They come up the river with drums, wooden trumpets and shields as tall as a man."}
+      - {t: 1542-05-13T14:00, at: [-67.8900, -3.0300], state: engaged, note: "A shot kills the man who leads the canoes, and the others stop to look after him."}
+      - {t: 1542-05-15T18:00, at: [-67.2000, -2.7000], state: gone}
+  - id: women
+    side: lower
+    name: Warriors with women as their captains
+    short: Warriors and women
+    type: infantry
+    track:
+      - {t: 1542-06-24T07:00, at: [-56.4700, -2.4500], state: engaged}
+      - {t: 1542-06-24T14:00, at: [-56.4700, -2.4500], state: engaged}
+      - {t: 1542-06-25T08:00, at: [-56.4700, -2.4500], state: gone}
+  - id: piraguas
+    side: lower
+    name: Two hundred big canoes
+    short: Two hundred canoes
+    type: galley
+    strength: 200
+    track:
+      - {t: 1542-06-25T10:00, at: [-56.0400, -2.0800], state: engaged}
+      - {t: 1542-06-26T16:00, at: [-55.7200, -1.9800], state: engaged}
+      - {t: 1542-06-26T17:30, at: [-55.7200, -1.9800], state: gone}
+
+people:
+  - id: pizarro
+    name: Gonzalo Pizarro
+    role: Governor of Quito, brother of the conqueror of Peru
+    side: spanish
+    later: "He led a revolt of the Spanish settlers in Peru. The king’s men beheaded him in 1548."
+    track:
+      - {t: 1541-02-21T08:00, with: army}
+      - {t: 1542-08-20T07:00, with: army}
+    events:
+      - {t: 1542-08-20T08:00, kind: leaves}
+  - id: orellana
+    name: Francisco de Orellana
+    role: Founder of Guayaquil, Pizarro’s second in command
+    side: spanish
+    later: "He came back with four ships in 1545 to conquer the river, and died on it in 1546."
+    track:
+      - {t: 1541-03-28T12:00, with: army}
+      - {t: 1541-12-26T07:00, with: army}
+      - {t: 1541-12-26T08:00, with: boats}
+      - {t: 1542-08-29T20:31, with: boats}
+      - {t: 1542-08-29T20:45, with: big}
+  - id: carvajal
+    name: Gaspar de Carvajal
+    role: Dominican friar, who writes the voyage down
+    side: spanish
+    later: "He went back to Peru, led his order there, and wrote to the king against the abuse of Indians in the mines. He died in Lima in 1584."
+    track:
+      - {t: 1541-02-21T08:00, with: army}
+      - {t: 1541-12-26T07:00, with: army}
+      - {t: 1541-12-26T08:00, with: boats}
+      - {t: 1542-08-29T20:31, with: boats}
+      - {t: 1542-08-29T20:45, with: big}
+    events:
+      - {t: 1542-06-24T09:00, kind: wounded, text: "An arrow in his side. The folds of his habit save him."}
+      - {t: 1542-06-24T14:00, kind: wounded, text: "An arrow goes through one of his eyes."}
+  - id: delicola
+    name: Delicola
+    role: Chief on the Coca River
+    side: upper
+    track:
+      - {t: 1541-07-20T07:00, at: [-77.2100, -0.3500]}
+      - {t: 1541-08-20T08:00, with: army}
+    events:
+      - {t: 1541-12-15T12:00, kind: leaves, text: "Jumps into the river with the other chiefs, chain and all, and gets across."}
+  - id: aparia
+    name: Aparia
+    role: Lord of the villages below the Napo
+    side: upper
+    track:
+      - {t: 1542-02-26T07:30, with: aparia-people}
+    events:
+      - {t: 1542-04-25T12:00, kind: leaves}
+  - id: prisoner
+    name: The trumpeter
+    role: A man of about 30, taken in the fight with the women. Nobody wrote down his name
+    side: lower
+    track:
+      - {t: 1542-06-24T14:30, with: boats}
+    events:
+      - {t: 1542-06-28T12:00, kind: leaves}
+
+moments:
+  - t: 1541-02-21T08:00
+    title: Cinnamon and gold
+    view: {center: [-77.8, -0.4], size_km: [230, 160]}
+    body:
+      - "Cinnamon comes from Asia and costs a fortune. In Quito people say that it also grows beyond the mountains in the east, and that a lord there is covered in gold. That is El Dorado."
+      - "Gonzalo Pizarro is the new governor of Quito. His brother conquered the Inca empire. He gathers some 220 Spaniards, with horses, herds of pigs and hundreds of dogs. People from the villages around Quito have to carry the loads, a great many of them."
+    facts: [[Leave Quito, "end of February 1541"], [Spaniards, "about 220"]]
+    doubt: "The figure of 4,000 carriers comes from Garcilaso de la Vega, who wrote much later. Nobody who was there gives a number."
+  - t: 1541-03-01T12:00
+    title: Over the snow
+    view: {center: [-78.15, -0.4], size_km: [110, 78]}
+    body:
+      - "The road goes over the eastern chain of the Andes, through snow. More than a hundred Indian men and women freeze to death. “None of them died”, writes the chronicler Cieza de León about the Spaniards."
+      - "On the far side the mountains fall into warm, wet forest. There is no road for horses. They cut one with axes."
+  - t: 1541-03-28T12:00
+    title: A sword and a shield
+    view: {center: [-77.75, -0.5], size_km: [110, 78]}
+    body:
+      - "At Zumaco the army rests. Francisco de Orellana catches up with it here. He has crossed the mountains with only 23 men, hungry all the way, because the army has eaten everything along the road."
+      - "He has spent a fortune on horses and gear and lost it all. A sword and a shield are what he has left. Pizarro makes him his second in command."
+    facts: [[Orellana’s men, "23"]]
+  - t: 1541-06-12T12:00
+    title: The cinnamon trees
+    view: {center: [-77.15, -0.8], size_km: [120, 85]}
+    body:
+      - "Pizarro goes ahead with about eighty men on foot. After seventy days they find the trees. They stand far apart in steep, empty forest. Only the cup of the fruit and the leaves taste of cinnamon, and there is too little of it to sell."
+      - "He asks the people who live here where the rich plains begin. They do not know of any. He has them tortured over fire, and throws others to the dogs. “Do you want us to tell you what we do not know?” they cry, as Cieza was told."
+    doubt: "Pizarro’s own letter to the king reports the trees. It says nothing about the killings."
+  - t: 1541-08-05T12:00
+    title: Delicola tells them what they want to hear
+    view: {center: [-77.2, -0.4], size_km: [75, 53]}
+    body:
+      - "On a big river the chief Delicola comes over to see who the strangers are. Then he hears how they treat people who bring no good news. So he tells them that there are great lords and rich lands farther down."
+      - "Pizarro is delighted. He has Delicola watched, so that he cannot leave."
+  - t: 1541-11-05T12:00
+    title: A boat in the forest
+    view: {center: [-76.7, -0.5], size_km: [140, 100]}
+    body:
+      - "Pizarro puts Delicola and three other chiefs on a chain. Forty canoes come to free them, and are beaten off."
+      - "The people who carried the loads are dead or gone. “Not one remained” of the servants from Quito, writes Cieza. So the Spaniards build a boat for the baggage and the sick. Orellana is against it, and then goes round collecting iron for nails."
+      - "The boat goes down the river. The army cuts its way along the bank, through one swamp after another."
+    doubt: "Pizarro writes that most of the servants had died by now, and blames the heat."
+  - t: 1541-12-26T08:00
+    title: Twelve days
+    view: {center: [-76.0, -0.65], size_km: [200, 140]}
+    body:
+      - "The pigs are eaten. The chiefs have escaped, with their chain. Before that they spoke of a place with food, some days down the river, where another great river comes in."
+      - "Orellana offers to go there with the boat and the canoes. On the day after Christmas he leaves with 57 men. Two friars are among them. Two enslaved Africans go as well, and row."
+      - "Pizarro says later that Orellana promised to be back in twelve days. The friar Carvajal, who is in the boat, says that Orellana asked him not to wait if he took long."
+    facts: [[Men with Orellana, "57"]]
+  - t: 1542-01-03T12:00
+    title: Drums
+    view: {center: [-75.5, -0.9], size_km: [150, 105]}
+    body:
+      - "They find no food for nine days, and the current takes them farther each hour. They eat leather, belts and the soles of their shoes, cooked with herbs. Some crawl into the forest on all fours for roots."
+      - "Then they hear drums. In the first village the people have fled and left their meal on the fires. The Spaniards eat it."
+      - "Orellana goes to the bank and calls out to the canoes. He can make himself understood a little. The chief comes, gets clothes as a present, and has partridges, turkeys and fish brought. Within some days thirteen chiefs have come. Orellana tells them that their land now belongs to the king of Spain."
+    doubt: "Carvajal’s account has the drums on 8 January. Papers written in the village are dated the 4th."
+  - t: 1542-01-05T12:00
+    title: “It is impossible to go back”
+    view: {center: [-75.5, -0.9], size_km: [150, 105]}
+    body:
+      - "Orellana wants to turn round, or says so. His men hand him a letter. The way back is 200 leagues up a strong river, they write, and they would all die on it. He gives in, “although against his will”, and has a notary write that down too."
+      - "He offers a reward to six men who will take a message to Pizarro. Three come forward. So nobody goes."
+      - "They stay a month and make 2,000 nails, with bellows out of old boots. Seven men die, weakened by the hunger before."
+    doubt: "Pizarro calls it treason, and people have argued about it ever since. The papers were meant to clear Orellana, and all who signed them had a share in the matter."
+  - t: 1542-02-22T12:00
+    title: Fields without an owner
+    view: {center: [-75.6, -0.65], size_km: [130, 92]}
+    body:
+      - "Pizarro waits for the boat, and nothing comes. The army eats its horses, more than a thousand dogs by his count, and saddle leather boiled in water."
+      - "At the meeting of the rivers his men find cuts on the trees from Orellana’s swords. Farther up the other river they find field after field of cassava. The people who planted it have been driven out by their neighbours. The Spaniards eat the roots with the earth still on them."
+      - "Then they turn back towards Quito, on foot."
+  - t: 1542-03-01T12:00
+    title: Children of the Sun
+    view: {center: [-71.4, -3.8], size_km: [300, 210]}
+    body:
+      - "The Napo has carried Orellana into a river as wide as a sea. The people of the lord Aparia come out to meet him with turtles, manatee, partridges and roasted monkeys. Orellana says that he and his men are children of the Sun. The Sun is what they pray to here."
+      - "Aparia gives them a village to live in and has food brought almost every day for eight weeks. He warns them of women farther down who will kill them, for they are few and the women are many."
+      - "On 1 March the men elect Orellana captain in the king’s name. That ends his duty to Pizarro. They cut wood for a bigger ship, and people bring cotton and resin to make it tight."
+    facts: [[In Aparia’s village, "26 February to 24 April"]]
+  - t: 1542-05-12T12:00
+    title: Machiparo
+    view: {center: [-68.3, -3.2], size_km: [240, 170]}
+    body:
+      - "The villages shine white from far off. Canoes come up the river in ranks, with drums and trumpets. The powder is wet, so the Spaniards have only crossbows. They force a landing and run for the food."
+      - "There are ponds with turtles, more than a thousand, and meat, fish and biscuit. It would feed a thousand men for a year, writes Carvajal. The people fight for it from house to house, “like men who were sorry to leave their homes”. Eighteen Spaniards are wounded, and one dies of it."
+      - "Canoes follow the boats for two days and two nights. All that way the bank is full of villages. One of them goes on for five leagues without a gap between the houses."
+    facts: [[Wounded, "18"], [Land of Machiparo, "more than 80 leagues"]]
+    doubt: "A Spanish league was about five and a half kilometres. The men guessed the distances in flight and could not measure them."
+  - t: 1542-05-21T18:00
+    title: Better than Málaga
+    view: {center: [-65.6, -2.7], size_km: [150, 105]}
+    body:
+      - "In a village above the river stands a house full of pottery. There are jars that hold hundreds of litres, plates, bowls and candlesticks, glazed and painted in bright colours. Carvajal calls it the best in the world. Málaga, famous in Spain, cannot match it."
+      - "Wide roads run from the village into the country. Orellana follows one for half a league. It gets wider, and he turns back. It is not wise to sleep among so many people, he says, and they leave in the dark."
+      - "This is the land of the Omagua. Some thousands of them live in Peru and Brazil today."
+  - t: 1542-06-03T14:00
+    title: Water black as ink
+    view: {center: [-59.9, -3.15], size_km: [90, 64]}
+    body:
+      - "A big river comes in from the left, “black as ink”. For twenty leagues its water runs beside the brown water of the other and does not mix. They call it Rio Negro, and it still has that name."
+      - "Next day they rest on fish from a village with a wall of thick logs. Its people have defended the one gate and been driven out."
+  - t: 1542-06-05T15:00
+    title: A city carved in wood
+    view: {center: [-59.4, -3.2], size_km: [75, 53]}
+    body:
+      - "In a village square stands a board ten feet square, carved with a walled city, two towers and two lions. People pour drink for the Sun through a hole in the middle."
+      - "Orellana asks a man what it means. As they understand him, the village is subject to the Amazons and sends them parrot feathers for the ceilings of their temples."
+    doubt: "There are no lions on the Amazon. The animals may have been jaguars."
+  - t: 1542-06-08T07:00
+    title: So that others are afraid
+    view: {center: [-58.8, -3.2], size_km: [110, 78]}
+    body:
+      - "On the eve of Corpus Christi the men want to rest in a small village. Only women are at home, and fish hangs drying for the market inland. At sunset the husbands come back from work and find strangers in their houses. They attack that evening, and again at midnight when the moon rises."
+      - "In the morning Orellana has his prisoners hanged, so that people farther down hear of it and are afraid."
+      - "A week later he has houses set on fire while people are still defending them. The version of Carvajal’s story that the chronicler Oviedo printed says that women and children burnt."
+  - t: 1542-06-24T10:00
+    title: Women in front
+    view: {center: [-56.5, -2.45], size_km: [75, 53]}
+    body:
+      - "On St John’s Day they come to large white villages and ask for peace. The people laugh at them. Orellana has his men shoot, and then goes in to land for food."
+      - "Arrows fall like rain. Carvajal sees ten or twelve women fighting in front of the men, “like captains”. They are tall, with long braided hair, and fight with bows. The Spaniards kill seven or eight of them. Then more canoes come, and the Spaniards leave without the food."
+      - "At the next village an arrow takes one of Carvajal’s eyes."
+    doubt: "Carvajal is the only one there who left an account. A chronicler of the time, López de Gómara, found nothing odd in women who fight, since they did so elsewhere in the Indies. He did not believe the rest of the story."
+  - t: 1542-06-26T20:00
+    title: What the trumpeter said
+    view: {center: [-55.7, -2.0], size_km: [90, 64]}
+    body:
+      - "They have caught a man who blew the trumpet in the fight. Orellana questions him with a list of words he has made. The answers come out like this. The women live seven days inland, without men, in seventy villages of stone. They fetch men for a time and send them away. Sons are killed or sent to their fathers. Their queen is called Coñori, and she eats from gold."
+      - "Much of this is what Spaniards already knew, from Greek tales of the Amazons and from Peru. There are llamas in it, wool, and temples of the Sun. Nobody can say how much was in the man’s words and how much in the questions."
+      - "The river has been called after the Amazons ever since."
+  - t: 1542-07-04T12:00
+    title: Poison and tide
+    view: {center: [-54.5, -2.2], size_km: [190, 135]}
+    body:
+      - "Here the arrows are poisoned. Antonio de Carranza dies within a day. The men tie rails along the boats and hang behind them. An arrow goes less than half a finger deep into García de Soria, and he too is dead within a day."
+      - "They no longer land where people live if they can help it. One night they lie tied to branches and hear those who are looking for them talk on the bank."
+      - "The river has begun to rise and fall. It is the tide. The sea cannot be far."
+  - t: 1542-07-12T08:00
+    title: One boat sunk and the other dry
+    view: {center: [-52.0, -1.4], size_km: [190, 135]}
+    body:
+      - "They go up a creek at high water to rob a village. The small boat hits a hidden trunk and fills. The tide goes out and leaves the big one on the mud. Half of the men fight the villagers while the others nail on a plank. It takes three hours."
+      - "Then they make nails again, for eighteen days, and count out the maize by the grain. A dead tapir drifts by, still warm, and feeds them for almost a week."
+  - t: 1542-08-10T12:00
+    title: On foot into Quito
+    view: {center: [-77.9, -0.2], size_km: [190, 135]}
+    body:
+      - "Pizarro’s men come out of the forest barefoot, each with a sword and a stick. They have eaten the last eighty horses on the way. People send horses from Quito to meet them. They will not ride, and walk in as they are."
+      - "Most of the Spaniards who set out are dead. Of the people from the villages around Quito, no account names one who came home."
+      - "Pizarro learns that his brother has been murdered and that another man is governor. On 3 September he writes to the king that no infidel would have been as cruel as Orellana."
+    doubt: "The day is an estimate. Pizarro’s letter only shows that he was back before September."
+  - t: 1542-08-26T04:00
+    title: Out to sea
+    view: {center: [-50.4, 0.2], size_km: [330, 235]}
+    body:
+      - "They have cut sails from the blankets they slept in and twisted ropes from plants. For food they pick snails and small red crabs at the water’s edge. In the last villages the people come without weapons, and show by signs that they have seen Christians before."
+      - "They go out before dawn. They have no pilot, no compass and no chart. Each man has a jar of water and some toasted maize or roots."
+      - "More than twenty-five leagues out, Carvajal writes, the water is still fresh."
+    facts: [[On the river since, "26 December 1541"]]
+    doubt: "Carvajal’s dates for these weeks do not fit together. The stops here are arranged so that they do."
+  - t: 1542-09-11T12:00
+    title: Two boats at Cubagua
+    view: {center: [-62.8, 10.6], size_km: [430, 305]}
+    body:
+      - "The boats have lost each other in the night. The big one gets into the Gulf of Paria and takes seven days to row out again, through the straits called the Dragon’s Mouths."
+      - "On 11 September it comes to Nueva Cádiz, a Spanish town on an island of pearls. The small boat has been there for two days. Each crew has thought the other dead."
+      - "Fourteen of the 57 have died, by Medina’s count. Three were hit by arrows, and hunger and illness killed the others. Two enslaved Africans have rowed with them. Nobody wrote down their names."
+  - t: 1542-09-13T12:00
+    title: What came of it
+    view: {center: [-64, 2.5], size_km: [3500, 2100]}
+    body:
+      - "Orellana got leave from the king to conquer the river. He came back in December 1545 with two of his four ships, and with his young wife, Ana de Ayala. For eleven months they looked for the main arm among the islands of the mouth. He died there in 1546. She was among the 44 who got out."
+      - "A century later there were still more than 400 Omagua villages. Fifty years after that a missionary found 38. Smallpox and slave hunters had emptied the banks, and scholars stopped believing Carvajal. Soils like these, they thought, could not feed towns."
+      - "Since the 1980s archaeologists have found deep black earth along the middle Amazon. It is full of charcoal and broken pots, and people made it over many centuries. In 2024 the finders of an old network of towns at the foot of the Andes, by the Upano, wrote of the river in 1542. “Orellana did not lie.”"
+    doubt: "Carvajal’s numbers of warriors and leagues are still guesses, and nobody has found his city of the Amazons. How many people lived by the river is disputed."
+
+notes:
+  - "Almost everything about the voyage comes from one man. The friar Gaspar de Carvajal was in the boat. His account survives in two versions. One was printed from a manuscript by José Toribio Medina in 1894, and the atlas follows it. The other is in the history of Oviedo, and the atlas knows it from Medina’s book. The quotations from Carvajal, from the letters and from Pizarro are the atlas’s own translations."
+  - "Pizarro’s march is told by his own letter of 3 September 1542 and by Pedro de Cieza de León, who came to Peru a few years later and spoke with people who had been there. The two agree on most of it. Cieza’s words are from Clements Markham’s translation."
+  - "Nobody asked the people of the river for their side. Their speeches here went through Orellana’s small knowledge of one language, and often through signs."
+  - "The days are Carvajal’s where he gives them, in the calendar of the time. The days of Pizarro’s march are estimates between the few that are known."
+  - "The way down the river is told, because there is only one. Where on it each village stood is an estimate, from the days of travel and from the rivers that can be recognised. These are the Rio Negro, the Madeira and probably the Tapajós. The river has moved its bed and its islands since. Pizarro’s way is dashed, for nobody knows it. The atlas lets him turn back along the Aguarico, because Medina put the meeting of the rivers there."
+
+sources:
+  - {title: "J. T. Medina, Descubrimiento del río de las Amazonas, 1894, with Carvajal’s account, Pizarro’s letter, the papers of the voyage and the testimony of Ana de Ayala (in Spanish)", url: "https://archive.org/details/descubrimientode00carv"}
+  - {title: "Pedro de Cieza de León, The War of Chupas, translated by Clements Markham (Project Gutenberg 56486)", url: "https://www.gutenberg.org/ebooks/56486"}
+  - {title: "Expeditions into the Valley of the Amazons, translated by Clements Markham, 1859, with Garcilaso and Herrera", url: "https://archive.org/details/expeditionsintov00markrich"}
+  - {title: "S. Rostain and others, Two thousand years of garden urbanism in the Upper Amazon, Science 383, 2024", url: "https://archimer.ifremer.fr/doc/00872/98412/"}
+  - {title: "K. Hilbert and J. Soentgen, From the Terra Preta de Indio to the Terra Preta do Gringo, 2020", url: "https://www.intechopen.com/chapters/73242"}
+  - {title: "Francisco de Orellana (Wikipedia)", url: "https://en.wikipedia.org/wiki/Francisco_de_Orellana"}
+  - {title: "Gaspar de Carvajal (Wikipedia)", url: "https://en.wikipedia.org/wiki/Gaspar_de_Carvajal"}
+  - {title: "Omagua people (Wikipedia)", url: "https://en.wikipedia.org/wiki/Omagua_people"}

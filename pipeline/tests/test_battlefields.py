@@ -8,7 +8,7 @@ from atlas.importers.battlefields import COMMITS
 BATTLE = {
     "start": "1815-06-17T20:00", "view": {"center": [4.41, 50.68], "size_km": [6, 4]},
     "terrain": {
-        "ground": {"default": {"kind": "stubble"}, "areas": [{"kind": "woods", "name": "The wood", "polygon": [[4.41, 50.68], [4.42, 50.68], [4.42, 50.69]]}]},
+        "ground": {"default": {"kind": "stubble"}, "areas": [{"kind": "woods", "name": "The wood", "polygon": [[4.41, 50.68], [4.42, 50.68], [4.42, 50.69]], "until": "1815-06-18T12:00"}]},
         "features": [
             {"kind": "road", "name": "The road", "width_m": 9, "line": [[4.40, 50.68], [4.41, 50.68], [4.41, 50.69]]},
             {"kind": "earthwork", "line": [[4.40, 50.68], [4.41, 50.68], [4.41, 50.69]], "from": "1815-06-18T10:00"},
@@ -22,6 +22,7 @@ RELIEF = {"bbox": [4.38, 50.66, 4.44, 50.70], "interval": 5, "resolution_m": 30,
 def test_the_ground_comes_out_in_metres_and_minutes():
     out = battlefields.field(BATTLE, RELIEF)
     assert out["ground"] == "stubble" and out["areas"][0]["label"] == "The wood"
+    assert out["areas"][0]["until"] == 36 * 60
     road, works, mill = out["features"]
     # The road bends and the earthwork keeps its corner. Both begin 0.01 degrees west of the middle.
     assert len(road["lines"][0]) > len(works["lines"][0]) == 6

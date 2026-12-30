@@ -1,0 +1,640 @@
+id: trebia-218bce
+name: Battle of the Trebia
+kind: battle
+summary: >-
+  On a day of snow near the winter solstice, Hannibal draws a hungry Roman army through an icy river and has his brother Mago fall on it from behind. Gauls serve on both sides, and they die in the greatest numbers in Hannibal's line.
+checked: true
+war: second-punic-war
+step: 3
+start: "-218-12-21T10:00"
+end: "-218-12-23T12:00"
+view: { center: [9.585, 44.975], size_km: [21, 17] }
+sides:
+  - { id: romans, name: "Roman army and its allies", ink: red, polities: [roman-empire] }
+  - { id: carthaginians, name: "Hannibal's army", ink: purple, polities: [carthage, cisalpine-gauls] }
+  - { id: gauls, name: "Gauls between the armies", ink: olive }
+units:
+  - id: gauls-of-the-plain
+    side: gauls
+    name: "Gauls between the Trebia and the Po"
+    short: "Gauls"
+    type: crowd
+    track:
+      - { t: "-218-12-21T10:00", at: [9.5753, 45.0212], frontage_m: 400, depth_m: 250, state: formed, note: "Hannibal's men are plundering their country, because they have been talking with both sides (Polybius 3.69.5-6). Where their farms lay is a guess." }
+      - { t: "-218-12-21T17:00", at: [9.5753, 45.0212], frontage_m: 400, depth_m: 250, state: formed }
+      - { t: "-218-12-21T17:10", at: [9.5753, 45.0212], frontage_m: 400, depth_m: 250, state: gone }
+    later: "What became of these people nobody tells. After the battle, Rome learned that all the Celts had gone over to Hannibal (Polybius 3.75.2)."
+  - id: raiders
+    side: carthaginians
+    name: "Raiders, Celtic and Numidian horse among them"
+    short: "Raiders"
+    type: infantry
+    strength: 3000
+    track:
+      - { t: "-218-12-21T10:00", at: [9.5692, 45.0185], facing: 60, frontage_m: 700, depth_m: 150, state: engaged, note: "Two thousand on foot and about a thousand horsemen, sent to lay waste the country (Polybius 3.69.6; Livy 21.52)." }
+      - { t: "-218-12-21T12:40", at: [9.5692, 45.0185], facing: 60, frontage_m: 500, depth_m: 120, state: routed, note: "The Roman horse comes on them scattered and loaded with booty (Livy 21.52). They make for their camp." }
+      - { t: "-218-12-21T14:00", at: [9.5470, 44.9936], facing: 60, frontage_m: 400, depth_m: 120, state: engaged, note: "Near the camp the outposts come out to help them, and the fight turns to and fro (Polybius 3.69.10-11)." }
+      - { t: "-218-12-21T14:40", at: [9.5424, 44.9898], facing: 60, frontage_m: 300, depth_m: 100, state: formed, note: "Hannibal makes them halt and face about, but will not let them attack. He wants no great battle that he has not planned (Polybius 3.69.12-13)." }
+      - { t: "-218-12-21T15:20", at: [9.5394, 44.9871], facing: 60, frontage_m: 200, depth_m: 80, state: gone }
+  - id: roman-horse-north
+    side: romans
+    name: "Roman and allied horse, one half"
+    short: "Roman horse"
+    type: cavalry
+    strength: 2000
+    track:
+      - { t: "-218-12-21T10:00", at: [9.6234, 44.9307], facing: 300, frontage_m: 150, depth_m: 80, state: formed, note: "In camp." }
+      - { t: "-218-12-21T10:45", at: [9.6234, 44.9307], facing: 300, frontage_m: 150, depth_m: 80, state: moving, note: "Sempronius sends most of the cavalry to help the Gauls (Polybius 3.69.8)." }
+      - { t: "-218-12-21T11:50", at: [9.5952, 44.9778], facing: 330, frontage_m: 100, depth_m: 150, state: moving }
+      - { t: "-218-12-21T12:35", at: [9.5766, 45.0125], facing: 330, frontage_m: 100, depth_m: 150, state: moving }
+      - { t: "-218-12-21T12:40", at: [9.5745, 45.0163], facing: 230, frontage_m: 500, depth_m: 60, state: engaged }
+      - { t: "-218-12-21T14:00", at: [9.5524, 44.9957], facing: 230, frontage_m: 500, depth_m: 60, state: engaged }
+      - { t: "-218-12-21T14:35", at: [9.5537, 44.9957], facing: 230, frontage_m: 500, depth_m: 60, state: engaged }
+      - { t: "-218-12-21T14:40", at: [9.5539, 44.9957], facing: 100, frontage_m: 300, depth_m: 60, state: moving, note: "After waiting a while they ride home. They have lost fewer than the enemy, and the Romans call it a victory (Polybius 3.69.14; Livy 21.52)." }
+      - { t: "-218-12-21T15:40", at: [9.5952, 44.9778], facing: 150, frontage_m: 100, depth_m: 150, state: moving }
+      - { t: "-218-12-21T16:45", at: [9.6214, 44.9341], facing: 150, frontage_m: 100, depth_m: 150, state: moving }
+      - { t: "-218-12-21T16:50", at: [9.6234, 44.9307], facing: 300, frontage_m: 150, depth_m: 80, state: formed }
+      - { t: "-218-12-22T08:15", at: [9.6234, 44.9307], facing: 300, frontage_m: 150, depth_m: 80, state: moving, note: "Out first against the Numidians, before breakfast (Polybius 3.72.1-3)." }
+      - { t: "-218-12-22T09:20", at: [9.5952, 44.9778], facing: 300, frontage_m: 100, depth_m: 150, state: moving, note: "Through the river after the Numidians." }
+      - { t: "-218-12-22T09:55", at: [9.5838, 44.9883], facing: 300, frontage_m: 100, depth_m: 150, state: moving }
+      - { t: "-218-12-22T10:00", at: [9.5822, 44.9898], facing: 275, frontage_m: 500, depth_m: 50, state: engaged, note: "They cannot get hold of the Numidians, who scatter, ride off, then turn and attack again (Polybius 3.72.9)." }
+      - { t: "-218-12-22T10:50", at: [9.5822, 44.9898], facing: 275, frontage_m: 500, depth_m: 50, state: moving, note: "The consul calls them back (Polybius 3.72.9)." }
+      - { t: "-218-12-22T11:40", at: [9.5686, 45.0009], facing: 275, frontage_m: 800, depth_m: 40, state: formed, note: "On the wing of the foot." }
+      - { t: "-218-12-22T12:15", at: [9.5686, 45.0009], facing: 275, frontage_m: 800, depth_m: 40, state: moving }
+      - { t: "-218-12-22T12:40", at: [9.5665, 45.0008], facing: 275, frontage_m: 800, depth_m: 40, state: engaged, note: "Four thousand tired riders on both wings meet more than ten thousand fresh ones, and the horses shy at the elephants (Livy 21.55)." }
+      - { t: "-218-12-22T13:05", at: [9.5677, 45.0008], facing: 275, frontage_m: 800, depth_m: 40, state: routed, note: "They give way and leave the flank of the foot bare (Polybius 3.73.7)." }
+      - { t: "-218-12-22T13:40", at: [9.5810, 45.0125], facing: 275, frontage_m: 800, depth_m: 40, state: routed }
+      - { t: "-218-12-22T13:45", at: [9.5829, 45.0142], facing: 60, frontage_m: 400, depth_m: 100, state: routed }
+      - { t: "-218-12-22T16:30", at: [9.6860, 45.0520], facing: 90, frontage_m: 200, depth_m: 80, state: formed, note: "Most of the horsemen get away and reach Placentia (Polybius 3.74.8). Their way is a guess." }
+      - { t: "-218-12-23T12:00", at: [9.6860, 45.0520], facing: 90, frontage_m: 200, depth_m: 80, state: formed }
+  - id: roman-horse-south
+    side: romans
+    name: "Roman and allied horse, other half"
+    short: "Roman horse"
+    type: cavalry
+    strength: 2000
+    track:
+      - { t: "-218-12-21T10:00", at: [9.6265, 44.9285], facing: 300, frontage_m: 150, depth_m: 80, state: formed, note: "In camp." }
+      - { t: "-218-12-21T12:20", at: [9.6265, 44.9285], facing: 300, frontage_m: 150, depth_m: 80, state: moving, note: "Sempronius sends all the horse he has left (Polybius 3.69.11)." }
+      - { t: "-218-12-21T13:20", at: [9.5952, 44.9778], facing: 330, frontage_m: 100, depth_m: 150, state: moving }
+      - { t: "-218-12-21T14:00", at: [9.5592, 44.9913], facing: 330, frontage_m: 100, depth_m: 150, state: moving }
+      - { t: "-218-12-21T14:05", at: [9.5547, 44.9930], facing: 250, frontage_m: 400, depth_m: 60, state: engaged }
+      - { t: "-218-12-21T14:35", at: [9.5560, 44.9930], facing: 250, frontage_m: 400, depth_m: 60, state: engaged }
+      - { t: "-218-12-21T14:40", at: [9.5562, 44.9930], facing: 100, frontage_m: 300, depth_m: 60, state: moving }
+      - { t: "-218-12-21T15:45", at: [9.5952, 44.9778], facing: 150, frontage_m: 100, depth_m: 150, state: moving }
+      - { t: "-218-12-21T16:50", at: [9.6243, 44.9320], facing: 150, frontage_m: 100, depth_m: 150, state: moving }
+      - { t: "-218-12-21T16:55", at: [9.6265, 44.9285], facing: 300, frontage_m: 150, depth_m: 80, state: formed }
+      - { t: "-218-12-22T08:20", at: [9.6265, 44.9285], facing: 300, frontage_m: 150, depth_m: 80, state: moving }
+      - { t: "-218-12-22T09:30", at: [9.5952, 44.9773], facing: 300, frontage_m: 100, depth_m: 150, state: moving }
+      - { t: "-218-12-22T10:00", at: [9.5827, 44.9819], facing: 300, frontage_m: 100, depth_m: 150, state: moving }
+      - { t: "-218-12-22T10:05", at: [9.5806, 44.9827], facing: 275, frontage_m: 500, depth_m: 50, state: engaged }
+      - { t: "-218-12-22T10:50", at: [9.5806, 44.9827], facing: 275, frontage_m: 500, depth_m: 50, state: moving }
+      - { t: "-218-12-22T11:40", at: [9.5648, 44.9735], facing: 275, frontage_m: 800, depth_m: 40, state: formed, note: "On the wing of the foot." }
+      - { t: "-218-12-22T12:15", at: [9.5648, 44.9735], facing: 275, frontage_m: 800, depth_m: 40, state: moving }
+      - { t: "-218-12-22T12:40", at: [9.5623, 44.9734], facing: 275, frontage_m: 800, depth_m: 40, state: engaged }
+      - { t: "-218-12-22T13:05", at: [9.5635, 44.9734], facing: 275, frontage_m: 800, depth_m: 40, state: routed, note: "Beaten like the horse of the other wing (Polybius 3.73.7)." }
+      - { t: "-218-12-22T13:35", at: [9.5926, 44.9747], facing: 275, frontage_m: 800, depth_m: 40, state: routed }
+      - { t: "-218-12-22T13:40", at: [9.5975, 44.9749], facing: 90, frontage_m: 300, depth_m: 100, state: routed, note: "Back through the river." }
+      - { t: "-218-12-22T16:45", at: [9.6860, 45.0480], facing: 90, frontage_m: 200, depth_m: 80, state: formed, note: "In Placentia. Their way is a guess." }
+      - { t: "-218-12-23T12:00", at: [9.6860, 45.0480], facing: 90, frontage_m: 200, depth_m: 80, state: formed }
+  - id: javelin-men
+    side: romans
+    name: "Roman javelin men"
+    short: "Javelin men"
+    type: infantry
+    strength: 6000
+    track:
+      - { t: "-218-12-21T10:00", at: [9.6219, 44.9280], facing: 300, frontage_m: 200, depth_m: 80, state: formed, note: "In camp. About a thousand of them go out with the horse that day (Polybius 3.69.8). The map leaves the rest and them here." }
+      - { t: "-218-12-22T08:30", at: [9.6219, 44.9280], facing: 300, frontage_m: 200, depth_m: 80, state: moving, note: "Six thousand, sent out after the horse (Polybius 3.72.2)." }
+      - { t: "-218-12-22T09:50", at: [9.5952, 44.9768], facing: 300, frontage_m: 200, depth_m: 150, state: moving, note: "Through the water, which is as high as a man's breast (Polybius 3.72.4)." }
+      - { t: "-218-12-22T10:25", at: [9.5805, 44.9858], facing: 300, frontage_m: 200, depth_m: 150, state: moving }
+      - { t: "-218-12-22T10:30", at: [9.5784, 44.9871], facing: 275, frontage_m: 900, depth_m: 50, state: engaged, note: "They throw most of their javelins at the Numidians. The rest are soaked and of no use (Polybius 3.73.3)." }
+      - { t: "-218-12-22T11:30", at: [9.5646, 44.9867], facing: 275, frontage_m: 1600, depth_m: 25, state: formed }
+      - { t: "-218-12-22T12:15", at: [9.5640, 44.9867], facing: 275, frontage_m: 1600, depth_m: 25, state: engaged, note: "The light troops of both armies begin the battle, and the Romans have the worst of it (Polybius 3.73.1-3)." }
+      - { t: "-218-12-22T12:32", at: [9.5643, 44.9867], facing: 275, frontage_m: 1600, depth_m: 25, state: moving, note: "Back through the gaps in their own line (Polybius 3.73.6)." }
+      - { t: "-218-12-22T12:42", at: [9.5684, 44.9867], facing: 275, frontage_m: 1500, depth_m: 30, state: formed }
+      - { t: "-218-12-22T13:22", at: [9.5684, 44.9867], facing: 275, frontage_m: 1500, depth_m: 30, state: engaged, note: "Livy has some of them drive off elephants with darts (21.55). What they did when Mago came is not told." }
+      - { t: "-218-12-22T13:55", at: [9.5692, 44.9867], facing: 275, frontage_m: 1000, depth_m: 60, state: routed }
+      - { t: "-218-12-22T14:45", at: [9.5873, 44.9880], facing: 275, frontage_m: 1000, depth_m: 60, state: routed }
+      - { t: "-218-12-22T14:50", at: [9.5891, 44.9881], facing: 90, frontage_m: 900, depth_m: 100, state: destroyed, note: "Most of those who fled this way were killed by the river (Polybius 3.74.7)." }
+  - id: legions-van
+    side: romans
+    name: "Legions of the centre, front lines"
+    short: "Legions"
+    type: infantry
+    strength: 10000
+    commander: sempronius
+    track:
+      - { t: "-218-12-21T10:00", at: [9.6242, 44.9291], facing: 300, frontage_m: 300, depth_m: 150, state: formed, note: "In camp." }
+      - { t: "-218-12-22T08:50", at: [9.6242, 44.9291], facing: 300, frontage_m: 300, depth_m: 150, state: moving, note: "Men and horses leave the camp without their morning meal (Polybius 3.72.3)." }
+      - { t: "-218-12-22T09:35", at: [9.6066, 44.9540], facing: 330, frontage_m: 80, depth_m: 700, state: moving }
+      - { t: "-218-12-22T10:20", at: [9.5952, 44.9765], facing: 290, frontage_m: 300, depth_m: 250, state: moving, note: "In the river. When they come out, they can hardly hold their weapons for the cold (Livy 21.54)." }
+      - { t: "-218-12-22T11:40", at: [9.5658, 44.9868], facing: 275, frontage_m: 870, depth_m: 50, state: formed, note: "In the usual Roman order (Polybius 3.72.10)." }
+      - { t: "-218-12-22T12:10", at: [9.5658, 44.9868], facing: 275, frontage_m: 870, depth_m: 50, state: moving, note: "They advance 'in imposing style marching in order at a slow step' (Polybius 3.72.13)." }
+      - { t: "-218-12-22T12:40", at: [9.5635, 44.9868], facing: 275, frontage_m: 870, depth_m: 50, state: engaged, note: "The heavy foot of both armies fights hand to hand for a long time, and neither has the better of it (Polybius 3.73.8)." }
+      - { t: "-218-12-22T13:40", at: [9.5631, 44.9868], facing: 275, frontage_m: 700, depth_m: 80, state: engaged, note: "Struck from behind, the front lines can only go forward (Polybius 3.74.4)." }
+      - { t: "-218-12-22T14:05", at: [9.5585, 44.9871], facing: 275, frontage_m: 500, depth_m: 150, state: engaged, note: "They break through the Celts and part of the Africans (Polybius 3.74.4)." }
+      - { t: "-218-12-22T14:15", at: [9.5560, 44.9878], facing: 275, frontage_m: 500, depth_m: 150, state: engaged }
+      - { t: "-218-12-22T14:20", at: [9.5547, 44.9881], facing: 0, frontage_m: 300, depth_m: 250, state: moving, note: "Cut off from their camp by the river, the rain and the enemy's horse, they keep together and make for Placentia (Polybius 3.74.5-6)." }
+      - { t: "-218-12-22T15:00", at: [9.5600, 45.0115], facing: 30, frontage_m: 200, depth_m: 400, state: moving }
+      - { t: "-218-12-22T16:20", at: [9.6080, 45.0420], facing: 80, frontage_m: 100, depth_m: 600, state: moving, note: "Placentia lies across the Trebia from this battlefield. How they got over is not told, and a bridge near the town is a guess." }
+      - { t: "-218-12-22T18:00", at: [9.6930, 45.0530], facing: 90, frontage_m: 300, depth_m: 150, state: formed, note: "Not fewer than ten thousand reach Placentia (Polybius 3.74.6)." }
+      - { t: "-218-12-23T12:00", at: [9.6930, 45.0530], facing: 90, frontage_m: 300, depth_m: 150, state: formed }
+  - id: legions-rear
+    side: romans
+    name: "Legions of the centre, last lines"
+    short: "Rear lines"
+    type: infantry
+    strength: 6000
+    track:
+      - { t: "-218-12-21T10:00", at: [9.6257, 44.9302], facing: 300, frontage_m: 250, depth_m: 120, state: formed, note: "In camp." }
+      - { t: "-218-12-22T09:00", at: [9.6257, 44.9302], facing: 300, frontage_m: 250, depth_m: 120, state: moving }
+      - { t: "-218-12-22T09:50", at: [9.6066, 44.9540], facing: 330, frontage_m: 80, depth_m: 500, state: moving }
+      - { t: "-218-12-22T10:35", at: [9.5952, 44.9765], facing: 290, frontage_m: 300, depth_m: 200, state: moving }
+      - { t: "-218-12-22T11:36", at: [9.5672, 44.9868], facing: 275, frontage_m: 870, depth_m: 40, state: formed }
+      - { t: "-218-12-22T12:10", at: [9.5672, 44.9868], facing: 275, frontage_m: 870, depth_m: 40, state: moving }
+      - { t: "-218-12-22T12:40", at: [9.5648, 44.9868], facing: 275, frontage_m: 870, depth_m: 40, state: formed }
+      - { t: "-218-12-22T13:15", at: [9.5648, 44.9868], facing: 275, frontage_m: 870, depth_m: 40, state: formed }
+      - { t: "-218-12-22T13:20", at: [9.5648, 44.9868], facing: 95, frontage_m: 870, depth_m: 40, state: engaged, note: "Mago's men are upon them from behind, and they lose heavily (Polybius 3.74.1-3)." }
+      - { t: "-218-12-22T14:20", at: [9.5665, 44.9865], facing: 95, frontage_m: 500, depth_m: 80, state: routed }
+      - { t: "-218-12-22T15:10", at: [9.5883, 44.9844], facing: 90, frontage_m: 500, depth_m: 120, state: destroyed, note: "Killed between the battlefield and the river, most of them (Polybius 3.74.7)." }
+  - id: allies-north
+    side: romans
+    name: "Italian allies, on the right"
+    short: "Allies"
+    type: infantry
+    strength: 10000
+    track:
+      - { t: "-218-12-21T10:00", at: [9.6280, 44.9296], facing: 300, frontage_m: 250, depth_m: 120, state: formed, note: "In camp." }
+      - { t: "-218-12-22T09:05", at: [9.6280, 44.9296], facing: 300, frontage_m: 250, depth_m: 120, state: moving }
+      - { t: "-218-12-22T10:00", at: [9.6059, 44.9551], facing: 330, frontage_m: 80, depth_m: 600, state: moving }
+      - { t: "-218-12-22T10:45", at: [9.5948, 44.9778], facing: 290, frontage_m: 300, depth_m: 200, state: moving }
+      - { t: "-218-12-22T11:38", at: [9.5667, 44.9926], facing: 275, frontage_m: 430, depth_m: 110, state: formed }
+      - { t: "-218-12-22T12:10", at: [9.5667, 44.9926], facing: 275, frontage_m: 430, depth_m: 110, state: moving }
+      - { t: "-218-12-22T12:40", at: [9.5644, 44.9926], facing: 275, frontage_m: 430, depth_m: 110, state: engaged }
+      - { t: "-218-12-22T13:10", at: [9.5646, 44.9926], facing: 275, frontage_m: 430, depth_m: 110, state: engaged, note: "With their own horse gone, spearmen and Numidians fall on their flank, and elephants press them in front (Polybius 3.73.7, 3.74.2)." }
+      - { t: "-218-12-22T13:50", at: [9.5657, 44.9926], facing: 275, frontage_m: 430, depth_m: 120, state: routed, note: "Driven back on the river behind them (Polybius 3.74.2)." }
+      - { t: "-218-12-22T14:45", at: [9.5857, 44.9937], facing: 275, frontage_m: 430, depth_m: 120, state: routed }
+      - { t: "-218-12-22T14:50", at: [9.5875, 44.9938], facing: 90, frontage_m: 700, depth_m: 150, state: destroyed, note: "The river stops them. Few get away (Polybius 3.74.7-8)." }
+  - id: allies-south
+    side: romans
+    name: "Italian allies, on the left"
+    short: "Allies"
+    type: infantry
+    strength: 10000
+    track:
+      - { t: "-218-12-21T10:00", at: [9.6234, 44.9318], facing: 300, frontage_m: 250, depth_m: 120, state: formed, note: "In camp." }
+      - { t: "-218-12-22T08:55", at: [9.6234, 44.9318], facing: 300, frontage_m: 250, depth_m: 120, state: moving }
+      - { t: "-218-12-22T09:45", at: [9.6059, 44.9540], facing: 330, frontage_m: 80, depth_m: 600, state: moving }
+      - { t: "-218-12-22T10:30", at: [9.5955, 44.9751], facing: 290, frontage_m: 300, depth_m: 200, state: moving }
+      - { t: "-218-12-22T11:40", at: [9.5650, 44.9809], facing: 275, frontage_m: 430, depth_m: 110, state: formed }
+      - { t: "-218-12-22T12:10", at: [9.5650, 44.9809], facing: 275, frontage_m: 430, depth_m: 110, state: moving }
+      - { t: "-218-12-22T12:40", at: [9.5625, 44.9809], facing: 275, frontage_m: 430, depth_m: 110, state: engaged }
+      - { t: "-218-12-22T13:10", at: [9.5628, 44.9809], facing: 275, frontage_m: 430, depth_m: 110, state: engaged }
+      - { t: "-218-12-22T13:50", at: [9.5638, 44.9809], facing: 275, frontage_m: 430, depth_m: 120, state: routed }
+      - { t: "-218-12-22T14:45", at: [9.5849, 44.9781], facing: 275, frontage_m: 430, depth_m: 120, state: routed }
+      - { t: "-218-12-22T14:50", at: [9.5868, 44.9778], facing: 90, frontage_m: 700, depth_m: 150, state: destroyed, note: "Some are carried off by the current, others are caught while they hesitate to go in (Livy 21.56)." }
+  - id: cenomani
+    side: romans
+    name: "Cenomani, Gauls in Roman service"
+    short: "Cenomani"
+    type: infantry
+    track:
+      - { t: "-218-12-21T10:00", at: [9.6303, 44.9296], facing: 300, frontage_m: 120, depth_m: 80, state: formed, note: "The only Gallic people that has stayed loyal to Rome, writes Livy (21.55). How many they are he does not say." }
+      - { t: "-218-12-22T09:10", at: [9.6303, 44.9296], facing: 300, frontage_m: 120, depth_m: 80, state: moving }
+      - { t: "-218-12-22T10:05", at: [9.6059, 44.9556], facing: 330, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "-218-12-22T10:50", at: [9.5944, 44.9789], facing: 290, frontage_m: 200, depth_m: 100, state: moving }
+      - { t: "-218-12-22T11:39", at: [9.5675, 44.9955], facing: 275, frontage_m: 180, depth_m: 80, state: formed }
+      - { t: "-218-12-22T12:10", at: [9.5675, 44.9955], facing: 275, frontage_m: 180, depth_m: 80, state: moving }
+      - { t: "-218-12-22T12:40", at: [9.5651, 44.9955], facing: 275, frontage_m: 180, depth_m: 80, state: engaged }
+      - { t: "-218-12-22T13:35", at: [9.5654, 44.9955], facing: 275, frontage_m: 180, depth_m: 80, state: routed, note: "Livy has Hannibal turn his maddened elephants against them, and they flee at once (21.56)." }
+      - { t: "-218-12-22T14:25", at: [9.5849, 45.0001], facing: 275, frontage_m: 180, depth_m: 80, state: routed }
+      - { t: "-218-12-22T14:30", at: [9.5868, 45.0006], facing: 90, frontage_m: 300, depth_m: 100, state: routed }
+      - { t: "-218-12-22T15:00", at: [9.5952, 45.0028], facing: 90, frontage_m: 300, depth_m: 100, state: gone }
+    later: "Livy does not say how many of them lived."
+  - id: camp-guard
+    side: romans
+    name: "Guard of the camp and wounded men"
+    short: "Camp guard"
+    type: infantry
+    track:
+      - { t: "-218-12-22T09:15", at: [9.6211, 44.9253], facing: 300, frontage_m: 200, depth_m: 80, state: formed, note: "Left behind when the army marched out. With them is Scipio, who is ill from his wound." }
+      - { t: "-218-12-22T16:00", at: [9.6211, 44.9253], facing: 300, frontage_m: 200, depth_m: 80, state: formed, note: "Some who feared the enemy more than the river have come back through the water (Livy 21.56)." }
+      - { t: "-218-12-22T23:25", at: [9.6211, 44.9253], facing: 300, frontage_m: 200, depth_m: 80, state: formed }
+      - { t: "-218-12-22T23:30", at: [9.6211, 44.9253], facing: 20, frontage_m: 200, depth_m: 80, state: moving, note: "They leave in the night with their wounded. The Carthaginians do nothing, because the storm drowns the noise or because they are too tired (Livy 21.56)." }
+      - { t: "-218-12-23T04:30", at: [9.6930, 45.0470], facing: 30, frontage_m: 200, depth_m: 80, state: formed, note: "In Placentia." }
+      - { t: "-218-12-23T12:00", at: [9.6930, 45.0470], facing: 30, frontage_m: 200, depth_m: 80, state: formed }
+  - id: numidians
+    side: carthaginians
+    name: "Numidian horse"
+    short: "Numidians"
+    type: cavalry
+    track:
+      - { t: "-218-12-21T10:00", at: [9.5405, 44.9881], facing: 90, frontage_m: 180, depth_m: 90, state: formed, note: "In camp." }
+      - { t: "-218-12-22T07:05", at: [9.5405, 44.9881], facing: 90, frontage_m: 180, depth_m: 90, state: moving, note: "At daybreak Hannibal sends them to ride up to the Roman camp and draw the enemy out (Polybius 3.71.10)." }
+      - { t: "-218-12-22T07:40", at: [9.5952, 44.9765], facing: 120, frontage_m: 150, depth_m: 150, state: moving, note: "Through the river." }
+      - { t: "-218-12-22T08:10", at: [9.6135, 44.9361], facing: 150, frontage_m: 600, depth_m: 60, state: engaged, note: "They ride up to the gates and throw their javelins at the outposts (Livy 21.54)." }
+      - { t: "-218-12-22T08:30", at: [9.6112, 44.9388], facing: 150, frontage_m: 600, depth_m: 60, state: moving, note: "They give way little by little, as they were told to, and draw the Romans after them (Livy 21.54)." }
+      - { t: "-218-12-22T09:10", at: [9.5952, 44.9768], facing: 150, frontage_m: 200, depth_m: 120, state: moving }
+      - { t: "-218-12-22T09:55", at: [9.5773, 44.9855], facing: 150, frontage_m: 200, depth_m: 120, state: moving }
+      - { t: "-218-12-22T10:00", at: [9.5753, 44.9865], facing: 95, frontage_m: 900, depth_m: 60, state: engaged }
+      - { t: "-218-12-22T11:00", at: [9.5707, 44.9925], facing: 95, frontage_m: 700, depth_m: 60, state: moving }
+      - { t: "-218-12-22T11:30", at: [9.5619, 45.0033], facing: 95, frontage_m: 700, depth_m: 40, state: formed, note: "Part of the horse on the wings. That they all stood on this one is a guess." }
+      - { t: "-218-12-22T12:15", at: [9.5619, 45.0033], facing: 95, frontage_m: 700, depth_m: 40, state: moving }
+      - { t: "-218-12-22T12:40", at: [9.5650, 45.0033], facing: 95, frontage_m: 700, depth_m: 40, state: engaged }
+      - { t: "-218-12-22T13:07", at: [9.5666, 44.9981], facing: 95, frontage_m: 700, depth_m: 40, state: engaged }
+      - { t: "-218-12-22T13:12", at: [9.5669, 44.9971], facing: 170, frontage_m: 400, depth_m: 60, state: engaged, note: "With the spearmen they dash past their own men and fall on the bare flank of the Roman foot (Polybius 3.73.7)." }
+      - { t: "-218-12-22T13:50", at: [9.5703, 44.9959], facing: 170, frontage_m: 400, depth_m: 60, state: engaged }
+      - { t: "-218-12-22T13:55", at: [9.5707, 44.9957], facing: 95, frontage_m: 600, depth_m: 60, state: moving }
+      - { t: "-218-12-22T14:55", at: [9.5852, 44.9952], facing: 95, frontage_m: 700, depth_m: 60, state: engaged }
+      - { t: "-218-12-22T15:40", at: [9.5859, 44.9952], facing: 95, frontage_m: 700, depth_m: 60, state: engaged }
+      - { t: "-218-12-22T15:45", at: [9.5860, 44.9952], facing: 270, frontage_m: 400, depth_m: 60, state: moving, note: "The storm stops the pursuit at the river (Polybius 3.74.9)." }
+      - { t: "-218-12-22T16:55", at: [9.5435, 44.9886], facing: 270, frontage_m: 400, depth_m: 60, state: moving }
+      - { t: "-218-12-22T17:00", at: [9.5405, 44.9881], facing: 90, frontage_m: 180, depth_m: 90, state: formed }
+      - { t: "-218-12-23T12:00", at: [9.5405, 44.9881], facing: 90, frontage_m: 180, depth_m: 90, state: formed }
+  - id: horse-north
+    side: carthaginians
+    name: "Celtic and Spanish horse, left wing"
+    short: "Celtic horse"
+    type: cavalry
+    track:
+      - { t: "-218-12-21T10:00", at: [9.5356, 44.9892], facing: 90, frontage_m: 180, depth_m: 90, state: formed, note: "In camp." }
+      - { t: "-218-12-22T10:35", at: [9.5356, 44.9892], facing: 90, frontage_m: 180, depth_m: 90, state: moving }
+      - { t: "-218-12-22T11:20", at: [9.5615, 44.9984], facing: 95, frontage_m: 420, depth_m: 50, state: formed, note: "With the horse of the other wing more than ten thousand, the Celtic allies among them (Polybius 3.72.8)." }
+      - { t: "-218-12-22T12:15", at: [9.5615, 44.9984], facing: 95, frontage_m: 420, depth_m: 50, state: moving }
+      - { t: "-218-12-22T12:40", at: [9.5650, 44.9984], facing: 95, frontage_m: 420, depth_m: 50, state: engaged }
+      - { t: "-218-12-22T13:05", at: [9.5661, 44.9990], facing: 95, frontage_m: 420, depth_m: 50, state: moving, note: "After the beaten Roman horse." }
+      - { t: "-218-12-22T13:50", at: [9.5814, 45.0028], facing: 95, frontage_m: 600, depth_m: 60, state: moving }
+      - { t: "-218-12-22T14:50", at: [9.5875, 44.9990], facing: 150, frontage_m: 600, depth_m: 60, state: engaged, note: "Riders and elephants kill those who are stopped by the river (Polybius 3.74.7)." }
+      - { t: "-218-12-22T15:40", at: [9.5869, 44.9990], facing: 150, frontage_m: 600, depth_m: 60, state: engaged }
+      - { t: "-218-12-22T15:45", at: [9.5868, 44.9990], facing: 270, frontage_m: 400, depth_m: 60, state: moving }
+      - { t: "-218-12-22T16:55", at: [9.5390, 44.9899], facing: 270, frontage_m: 400, depth_m: 60, state: moving }
+      - { t: "-218-12-22T17:00", at: [9.5356, 44.9892], facing: 90, frontage_m: 180, depth_m: 90, state: formed }
+      - { t: "-218-12-23T12:00", at: [9.5356, 44.9892], facing: 90, frontage_m: 180, depth_m: 90, state: formed }
+  - id: horse-south
+    side: carthaginians
+    name: "Celtic and Spanish horse, right wing"
+    short: "Celtic horse"
+    type: cavalry
+    track:
+      - { t: "-218-12-21T10:00", at: [9.5398, 44.9827], facing: 90, frontage_m: 180, depth_m: 90, state: formed, note: "In camp." }
+      - { t: "-218-12-22T10:35", at: [9.5398, 44.9827], facing: 90, frontage_m: 180, depth_m: 90, state: moving }
+      - { t: "-218-12-22T11:15", at: [9.5564, 44.9743], facing: 90, frontage_m: 180, depth_m: 90, state: moving }
+      - { t: "-218-12-22T11:20", at: [9.5585, 44.9732], facing: 95, frontage_m: 900, depth_m: 50, state: formed }
+      - { t: "-218-12-22T12:15", at: [9.5585, 44.9732], facing: 95, frontage_m: 900, depth_m: 50, state: moving }
+      - { t: "-218-12-22T12:40", at: [9.5609, 44.9732], facing: 95, frontage_m: 900, depth_m: 50, state: engaged }
+      - { t: "-218-12-22T13:05", at: [9.5623, 44.9732], facing: 95, frontage_m: 900, depth_m: 50, state: moving }
+      - { t: "-218-12-22T13:45", at: [9.5829, 44.9735], facing: 95, frontage_m: 700, depth_m: 60, state: moving }
+      - { t: "-218-12-22T14:45", at: [9.5865, 44.9750], facing: 95, frontage_m: 700, depth_m: 60, state: moving }
+      - { t: "-218-12-22T14:50", at: [9.5868, 44.9751], facing: 30, frontage_m: 600, depth_m: 60, state: engaged }
+      - { t: "-218-12-22T15:40", at: [9.5861, 44.9751], facing: 30, frontage_m: 600, depth_m: 60, state: engaged }
+      - { t: "-218-12-22T15:45", at: [9.5860, 44.9751], facing: 270, frontage_m: 400, depth_m: 60, state: moving }
+      - { t: "-218-12-22T16:55", at: [9.5429, 44.9822], facing: 270, frontage_m: 400, depth_m: 60, state: moving }
+      - { t: "-218-12-22T17:00", at: [9.5398, 44.9827], facing: 90, frontage_m: 180, depth_m: 90, state: formed }
+      - { t: "-218-12-23T12:00", at: [9.5398, 44.9827], facing: 90, frontage_m: 180, depth_m: 90, state: formed }
+  - id: light-foot-north
+    side: carthaginians
+    name: "Slingers and spearmen, one half"
+    short: "Light foot"
+    type: infantry
+    strength: 4000
+    track:
+      - { t: "-218-12-21T10:00", at: [9.5382, 44.9876], facing: 90, frontage_m: 150, depth_m: 80, state: formed, note: "In camp. Livy calls the slingers Balearic (21.55)." }
+      - { t: "-218-12-22T10:15", at: [9.5382, 44.9876], facing: 90, frontage_m: 150, depth_m: 80, state: moving, note: "Sent ahead to cover the army as it marches out, about eight thousand with the other half (Polybius 3.72.7)." }
+      - { t: "-218-12-22T10:55", at: [9.5600, 44.9905], facing: 90, frontage_m: 150, depth_m: 80, state: moving }
+      - { t: "-218-12-22T11:00", at: [9.5627, 44.9909], facing: 95, frontage_m: 850, depth_m: 25, state: formed }
+      - { t: "-218-12-22T12:15", at: [9.5635, 44.9909], facing: 95, frontage_m: 850, depth_m: 25, state: engaged }
+      - { t: "-218-12-22T12:32", at: [9.5631, 44.9909], facing: 95, frontage_m: 850, depth_m: 25, state: moving, note: "Drawn off to the wing, where they shoot at the Roman horse (Livy 21.55)." }
+      - { t: "-218-12-22T12:50", at: [9.5646, 44.9960], facing: 95, frontage_m: 350, depth_m: 40, state: engaged }
+      - { t: "-218-12-22T13:07", at: [9.5648, 44.9958], facing: 95, frontage_m: 350, depth_m: 40, state: engaged }
+      - { t: "-218-12-22T13:12", at: [9.5648, 44.9957], facing: 170, frontage_m: 350, depth_m: 40, state: engaged }
+      - { t: "-218-12-22T13:50", at: [9.5667, 44.9943], facing: 170, frontage_m: 350, depth_m: 40, state: engaged }
+      - { t: "-218-12-22T13:55", at: [9.5669, 44.9941], facing: 95, frontage_m: 400, depth_m: 40, state: moving }
+      - { t: "-218-12-22T15:00", at: [9.5829, 44.9930], facing: 95, frontage_m: 500, depth_m: 40, state: formed }
+      - { t: "-218-12-22T15:40", at: [9.5829, 44.9930], facing: 95, frontage_m: 500, depth_m: 40, state: formed }
+      - { t: "-218-12-22T15:45", at: [9.5829, 44.9930], facing: 270, frontage_m: 300, depth_m: 60, state: moving }
+      - { t: "-218-12-22T17:10", at: [9.5407, 44.9879], facing: 270, frontage_m: 300, depth_m: 60, state: moving }
+      - { t: "-218-12-22T17:15", at: [9.5382, 44.9876], facing: 90, frontage_m: 150, depth_m: 80, state: formed }
+      - { t: "-218-12-23T12:00", at: [9.5382, 44.9876], facing: 90, frontage_m: 150, depth_m: 80, state: formed }
+  - id: light-foot-south
+    side: carthaginians
+    name: "Slingers and spearmen, other half"
+    short: "Light foot"
+    type: infantry
+    strength: 4000
+    track:
+      - { t: "-218-12-21T10:00", at: [9.5382, 44.9844], facing: 90, frontage_m: 150, depth_m: 80, state: formed, note: "In camp." }
+      - { t: "-218-12-22T10:15", at: [9.5382, 44.9844], facing: 90, frontage_m: 150, depth_m: 80, state: moving }
+      - { t: "-218-12-22T10:55", at: [9.5589, 44.9829], facing: 90, frontage_m: 150, depth_m: 80, state: moving }
+      - { t: "-218-12-22T11:00", at: [9.5615, 44.9827], facing: 95, frontage_m: 850, depth_m: 25, state: formed }
+      - { t: "-218-12-22T12:15", at: [9.5625, 44.9827], facing: 95, frontage_m: 850, depth_m: 25, state: engaged }
+      - { t: "-218-12-22T12:32", at: [9.5619, 44.9827], facing: 95, frontage_m: 850, depth_m: 25, state: moving }
+      - { t: "-218-12-22T12:50", at: [9.5612, 44.9778], facing: 95, frontage_m: 300, depth_m: 40, state: engaged }
+      - { t: "-218-12-22T13:07", at: [9.5621, 44.9780], facing: 95, frontage_m: 300, depth_m: 40, state: engaged }
+      - { t: "-218-12-22T13:12", at: [9.5623, 44.9781], facing: 20, frontage_m: 350, depth_m: 40, state: engaged }
+      - { t: "-218-12-22T13:50", at: [9.5643, 44.9788], facing: 20, frontage_m: 350, depth_m: 40, state: engaged }
+      - { t: "-218-12-22T13:55", at: [9.5646, 44.9789], facing: 95, frontage_m: 400, depth_m: 40, state: moving }
+      - { t: "-218-12-22T15:00", at: [9.5822, 44.9789], facing: 95, frontage_m: 500, depth_m: 40, state: formed }
+      - { t: "-218-12-22T15:40", at: [9.5822, 44.9789], facing: 95, frontage_m: 500, depth_m: 40, state: formed }
+      - { t: "-218-12-22T15:45", at: [9.5822, 44.9789], facing: 270, frontage_m: 300, depth_m: 60, state: moving }
+      - { t: "-218-12-22T17:10", at: [9.5406, 44.9841], facing: 270, frontage_m: 300, depth_m: 60, state: moving }
+      - { t: "-218-12-22T17:15", at: [9.5382, 44.9844], facing: 90, frontage_m: 150, depth_m: 80, state: formed }
+      - { t: "-218-12-23T12:00", at: [9.5382, 44.9844], facing: 90, frontage_m: 150, depth_m: 80, state: formed }
+  - id: elephants-north
+    side: carthaginians
+    name: "Elephants, left wing"
+    short: "Elephants"
+    type: cavalry
+    track:
+      - { t: "-218-12-21T10:00", at: [9.5333, 44.9865], facing: 90, frontage_m: 80, depth_m: 60, state: formed, note: "In camp. Thirty-seven were taken over the Rhone (Polybius 3.42.11). How many are left is not told." }
+      - { t: "-218-12-22T10:35", at: [9.5333, 44.9865], facing: 90, frontage_m: 80, depth_m: 60, state: moving }
+      - { t: "-218-12-22T11:25", at: [9.5631, 44.9938], facing: 95, frontage_m: 300, depth_m: 30, state: formed, note: "In front of the wing (Polybius 3.72.8). Livy puts them outside the horse (21.55)." }
+      - { t: "-218-12-22T12:35", at: [9.5635, 44.9944], facing: 95, frontage_m: 300, depth_m: 30, state: engaged, note: "Their sight and smell frighten the Roman horses (Livy 21.55)." }
+      - { t: "-218-12-22T13:35", at: [9.5646, 44.9949], facing: 95, frontage_m: 250, depth_m: 40, state: engaged }
+      - { t: "-218-12-22T14:50", at: [9.5852, 44.9925], facing: 95, frontage_m: 300, depth_m: 40, state: engaged }
+      - { t: "-218-12-22T15:40", at: [9.5852, 44.9925], facing: 95, frontage_m: 300, depth_m: 40, state: engaged }
+      - { t: "-218-12-22T15:45", at: [9.5852, 44.9925], facing: 270, frontage_m: 200, depth_m: 40, state: moving }
+      - { t: "-218-12-22T17:40", at: [9.5355, 44.9868], facing: 270, frontage_m: 200, depth_m: 40, state: moving }
+      - { t: "-218-12-22T17:45", at: [9.5333, 44.9865], facing: 90, frontage_m: 80, depth_m: 60, state: formed }
+      - { t: "-218-12-23T06:00", at: [9.5333, 44.9865], facing: 90, frontage_m: 80, depth_m: 60, state: destroyed, note: "The rain and snow kill all the elephants but one (Polybius 3.74.11). Livy leaves more alive, since he has seven die later in the Apennines (21.58). The hour is a guess." }
+  - id: elephants-south
+    side: carthaginians
+    name: "Elephants, right wing"
+    short: "Elephants"
+    type: cavalry
+    track:
+      - { t: "-218-12-21T10:00", at: [9.5344, 44.9838], facing: 90, frontage_m: 80, depth_m: 60, state: formed, note: "In camp." }
+      - { t: "-218-12-22T10:35", at: [9.5344, 44.9838], facing: 90, frontage_m: 80, depth_m: 60, state: moving }
+      - { t: "-218-12-22T11:25", at: [9.5612, 44.9800], facing: 95, frontage_m: 300, depth_m: 30, state: formed }
+      - { t: "-218-12-22T12:35", at: [9.5615, 44.9795], facing: 95, frontage_m: 300, depth_m: 30, state: engaged }
+      - { t: "-218-12-22T13:35", at: [9.5625, 44.9795], facing: 95, frontage_m: 300, depth_m: 40, state: engaged }
+      - { t: "-218-12-22T14:50", at: [9.5845, 44.9773], facing: 95, frontage_m: 300, depth_m: 40, state: engaged }
+      - { t: "-218-12-22T15:40", at: [9.5845, 44.9773], facing: 95, frontage_m: 300, depth_m: 40, state: engaged }
+      - { t: "-218-12-22T15:45", at: [9.5845, 44.9773], facing: 270, frontage_m: 200, depth_m: 40, state: moving }
+      - { t: "-218-12-22T17:40", at: [9.5365, 44.9835], facing: 270, frontage_m: 200, depth_m: 40, state: moving }
+      - { t: "-218-12-22T17:45", at: [9.5344, 44.9838], facing: 90, frontage_m: 80, depth_m: 60, state: formed }
+      - { t: "-218-12-23T06:00", at: [9.5344, 44.9838], facing: 90, frontage_m: 80, depth_m: 60, state: destroyed }
+  - id: africans
+    side: carthaginians
+    name: "Africans, foot from Libya"
+    short: "Africans"
+    type: infantry
+    track:
+      - { t: "-218-12-21T10:00", at: [9.5367, 44.9860], facing: 90, frontage_m: 200, depth_m: 100, state: formed, note: "In camp." }
+      - { t: "-218-12-22T10:30", at: [9.5367, 44.9860], facing: 90, frontage_m: 200, depth_m: 100, state: moving, note: "Fed, oiled and warmed at the fires (Polybius 3.72.6; Livy 21.55)." }
+      - { t: "-218-12-22T11:20", at: [9.5617, 44.9920], facing: 95, frontage_m: 570, depth_m: 60, state: formed, note: "In one line with the Spaniards and Celts, about twenty thousand together (Polybius 3.72.8). Who stood where is a guess." }
+      - { t: "-218-12-22T12:10", at: [9.5617, 44.9920], facing: 95, frontage_m: 570, depth_m: 60, state: moving }
+      - { t: "-218-12-22T12:40", at: [9.5633, 44.9920], facing: 95, frontage_m: 570, depth_m: 60, state: engaged }
+      - { t: "-218-12-22T13:55", at: [9.5631, 44.9925], facing: 120, frontage_m: 480, depth_m: 70, state: engaged, note: "The Romans of the centre break through part of their line (Polybius 3.74.4)." }
+      - { t: "-218-12-22T14:20", at: [9.5646, 44.9930], facing: 95, frontage_m: 500, depth_m: 60, state: moving }
+      - { t: "-218-12-22T15:10", at: [9.5814, 44.9925], facing: 95, frontage_m: 600, depth_m: 60, state: formed }
+      - { t: "-218-12-22T15:40", at: [9.5814, 44.9925], facing: 95, frontage_m: 600, depth_m: 60, state: formed }
+      - { t: "-218-12-22T15:45", at: [9.5814, 44.9925], facing: 270, frontage_m: 200, depth_m: 150, state: moving }
+      - { t: "-218-12-22T17:15", at: [9.5391, 44.9863], facing: 270, frontage_m: 200, depth_m: 150, state: moving }
+      - { t: "-218-12-22T17:20", at: [9.5367, 44.9860], facing: 90, frontage_m: 200, depth_m: 100, state: formed, note: "Very few Africans and Spaniards have been killed (Polybius 3.74.10)." }
+      - { t: "-218-12-23T12:00", at: [9.5367, 44.9860], facing: 90, frontage_m: 200, depth_m: 100, state: formed }
+  - id: celts
+    side: carthaginians
+    name: "Celts, foot from the plain of the Po"
+    short: "Celts"
+    type: infantry
+    track:
+      - { t: "-218-12-21T10:00", at: [9.5363, 44.9833], facing: 90, frontage_m: 200, depth_m: 100, state: formed, note: "In camp. They joined Hannibal in the weeks since he came down from the Alps (Polybius 3.66.7)." }
+      - { t: "-218-12-22T10:30", at: [9.5363, 44.9833], facing: 90, frontage_m: 200, depth_m: 100, state: moving }
+      - { t: "-218-12-22T11:20", at: [9.5608, 44.9868], facing: 95, frontage_m: 570, depth_m: 60, state: formed, note: "Drawn in the middle of the line, because the Roman centre broke through them." }
+      - { t: "-218-12-22T12:10", at: [9.5608, 44.9868], facing: 95, frontage_m: 570, depth_m: 60, state: moving }
+      - { t: "-218-12-22T12:40", at: [9.5624, 44.9868], facing: 95, frontage_m: 570, depth_m: 60, state: engaged }
+      - { t: "-218-12-22T13:40", at: [9.5617, 44.9868], facing: 95, frontage_m: 570, depth_m: 60, state: engaged, note: "The Romans, with an enemy behind them, press forward against this part of the line." }
+      - { t: "-218-12-22T14:05", at: [9.5593, 44.9852], facing: 95, frontage_m: 400, depth_m: 100, state: disabled, note: "Broken through, with many dead. Of Hannibal's whole army they lose the most men (Polybius 3.74.4, 3.74.10)." }
+      - { t: "-218-12-22T15:25", at: [9.5593, 44.9852], facing: 95, frontage_m: 400, depth_m: 100, state: disabled }
+      - { t: "-218-12-22T15:30", at: [9.5593, 44.9852], facing: 270, frontage_m: 400, depth_m: 100, state: moving }
+      - { t: "-218-12-22T16:55", at: [9.5376, 44.9834], facing: 270, frontage_m: 400, depth_m: 100, state: moving }
+      - { t: "-218-12-22T17:00", at: [9.5363, 44.9833], facing: 90, frontage_m: 200, depth_m: 100, state: formed }
+      - { t: "-218-12-23T12:00", at: [9.5363, 44.9833], facing: 90, frontage_m: 200, depth_m: 100, state: formed }
+  - id: spaniards
+    side: carthaginians
+    name: "Spaniards, foot"
+    short: "Spaniards"
+    type: infantry
+    track:
+      - { t: "-218-12-21T10:00", at: [9.5386, 44.9860], facing: 90, frontage_m: 200, depth_m: 100, state: formed, note: "In camp." }
+      - { t: "-218-12-22T10:30", at: [9.5386, 44.9860], facing: 90, frontage_m: 200, depth_m: 100, state: moving }
+      - { t: "-218-12-22T11:20", at: [9.5599, 44.9816], facing: 95, frontage_m: 570, depth_m: 60, state: formed }
+      - { t: "-218-12-22T12:10", at: [9.5599, 44.9816], facing: 95, frontage_m: 570, depth_m: 60, state: moving }
+      - { t: "-218-12-22T12:40", at: [9.5615, 44.9816], facing: 95, frontage_m: 570, depth_m: 60, state: engaged }
+      - { t: "-218-12-22T13:55", at: [9.5623, 44.9814], facing: 95, frontage_m: 570, depth_m: 60, state: moving }
+      - { t: "-218-12-22T15:10", at: [9.5806, 44.9806], facing: 95, frontage_m: 600, depth_m: 60, state: formed }
+      - { t: "-218-12-22T15:40", at: [9.5806, 44.9806], facing: 95, frontage_m: 600, depth_m: 60, state: formed }
+      - { t: "-218-12-22T15:45", at: [9.5806, 44.9806], facing: 270, frontage_m: 200, depth_m: 150, state: moving }
+      - { t: "-218-12-22T17:15", at: [9.5408, 44.9857], facing: 270, frontage_m: 200, depth_m: 150, state: moving }
+      - { t: "-218-12-22T17:20", at: [9.5386, 44.9860], facing: 90, frontage_m: 200, depth_m: 100, state: formed }
+      - { t: "-218-12-23T12:00", at: [9.5386, 44.9860], facing: 90, frontage_m: 200, depth_m: 100, state: formed }
+  - id: mago-horse
+    side: carthaginians
+    name: "Mago's horse, in the stream bed"
+    short: "Mago's horse"
+    type: cavalry
+    strength: 1000
+    commander: mago
+    track:
+      - { t: "-218-12-21T19:00", at: [9.5390, 44.9844], facing: 90, frontage_m: 100, depth_m: 50, state: formed, note: "A hundred picked riders, then nine more chosen by each (Livy 21.54)." }
+      - { t: "-218-12-21T20:30", at: [9.5390, 44.9844], facing: 120, frontage_m: 60, depth_m: 100, state: moving, note: "Out in the night with guides (Polybius 3.71.9)." }
+      - { t: "-218-12-21T21:30", at: [9.5562, 44.9648], facing: 120, frontage_m: 40, depth_m: 150, state: moving }
+      - { t: "-218-12-21T22:10", at: [9.5722, 44.9579], facing: 120, frontage_m: 40, depth_m: 150, state: moving }
+      - { t: "-218-12-21T22:15", at: [9.5742, 44.9570], facing: 0, frontage_m: 60, depth_m: 250, state: formed, note: "Hidden between the high banks among brambles and thorn (Polybius 3.71.1). Shields lie with the painted side down, so that nothing shines (3.71.4)." }
+      - { t: "-218-12-22T12:55", at: [9.5742, 44.9570], facing: 0, frontage_m: 60, depth_m: 250, state: moving, note: "The Roman line has gone past. They come out of the stream." }
+      - { t: "-218-12-22T13:07", at: [9.5760, 44.9702], facing: 0, frontage_m: 60, depth_m: 250, state: moving }
+      - { t: "-218-12-22T13:12", at: [9.5768, 44.9757], facing: 330, frontage_m: 300, depth_m: 60, state: moving }
+      - { t: "-218-12-22T13:20", at: [9.5673, 44.9884], facing: 275, frontage_m: 450, depth_m: 40, state: engaged, note: "Into the rear of the Roman centre (Polybius 3.74.1)." }
+      - { t: "-218-12-22T14:15", at: [9.5683, 44.9884], facing: 275, frontage_m: 450, depth_m: 40, state: engaged }
+      - { t: "-218-12-22T14:20", at: [9.5684, 44.9884], facing: 95, frontage_m: 450, depth_m: 40, state: moving }
+      - { t: "-218-12-22T15:10", at: [9.5845, 44.9876], facing: 95, frontage_m: 400, depth_m: 40, state: engaged }
+      - { t: "-218-12-22T15:40", at: [9.5845, 44.9876], facing: 95, frontage_m: 400, depth_m: 40, state: engaged }
+      - { t: "-218-12-22T15:45", at: [9.5845, 44.9876], facing: 270, frontage_m: 200, depth_m: 60, state: moving }
+      - { t: "-218-12-22T16:55", at: [9.5420, 44.9826], facing: 270, frontage_m: 200, depth_m: 60, state: moving }
+      - { t: "-218-12-22T17:00", at: [9.5390, 44.9822], facing: 90, frontage_m: 100, depth_m: 50, state: formed }
+      - { t: "-218-12-23T12:00", at: [9.5390, 44.9822], facing: 90, frontage_m: 100, depth_m: 50, state: formed }
+  - id: mago-foot
+    side: carthaginians
+    name: "Mago's foot, in the stream bed"
+    short: "Mago's foot"
+    type: infantry
+    strength: 1000
+    track:
+      - { t: "-218-12-21T19:00", at: [9.5375, 44.9822], facing: 90, frontage_m: 80, depth_m: 40, state: formed }
+      - { t: "-218-12-21T20:30", at: [9.5375, 44.9822], facing: 120, frontage_m: 40, depth_m: 100, state: moving }
+      - { t: "-218-12-21T21:35", at: [9.5554, 44.9643], facing: 120, frontage_m: 30, depth_m: 120, state: moving }
+      - { t: "-218-12-21T22:20", at: [9.5720, 44.9550], facing: 120, frontage_m: 30, depth_m: 120, state: moving }
+      - { t: "-218-12-21T22:25", at: [9.5738, 44.9540], facing: 0, frontage_m: 50, depth_m: 150, state: formed, note: "Hidden in the same stream." }
+      - { t: "-218-12-22T12:45", at: [9.5738, 44.9540], facing: 0, frontage_m: 50, depth_m: 150, state: moving }
+      - { t: "-218-12-22T13:17", at: [9.5671, 44.9803], facing: 0, frontage_m: 50, depth_m: 150, state: moving }
+      - { t: "-218-12-22T13:22", at: [9.5661, 44.9844], facing: 275, frontage_m: 400, depth_m: 30, state: engaged }
+      - { t: "-218-12-22T14:15", at: [9.5676, 44.9844], facing: 275, frontage_m: 400, depth_m: 30, state: engaged }
+      - { t: "-218-12-22T14:20", at: [9.5677, 44.9844], facing: 95, frontage_m: 400, depth_m: 30, state: formed }
+      - { t: "-218-12-22T15:40", at: [9.5677, 44.9844], facing: 95, frontage_m: 400, depth_m: 30, state: formed }
+      - { t: "-218-12-22T15:45", at: [9.5677, 44.9844], facing: 270, frontage_m: 200, depth_m: 60, state: moving }
+      - { t: "-218-12-22T16:55", at: [9.5395, 44.9823], facing: 270, frontage_m: 200, depth_m: 60, state: moving }
+      - { t: "-218-12-22T17:00", at: [9.5375, 44.9822], facing: 90, frontage_m: 80, depth_m: 40, state: formed }
+      - { t: "-218-12-23T12:00", at: [9.5375, 44.9822], facing: 90, frontage_m: 80, depth_m: 40, state: formed }
+  - id: prisoners
+    side: romans
+    name: "Prisoners, Romans and allies"
+    short: "Prisoners"
+    type: crowd
+    track:
+      - { t: "-218-12-22T15:30", at: [9.5829, 44.9865], frontage_m: 150, depth_m: 80, state: captured, note: "How many were taken is not told." }
+      - { t: "-218-12-22T17:45", at: [9.5318, 44.9887], frontage_m: 150, depth_m: 80, state: captured, note: "In Hannibal's camp." }
+      - { t: "-218-12-23T12:00", at: [9.5318, 44.9887], frontage_m: 150, depth_m: 80, state: captured }
+    later: "Through the winter Hannibal kept the Romans among them under guard with just enough to eat. The allies he treated kindly and sent home without ransom, telling them that he had come to free Italy from Rome (Polybius 3.77.3-7)."
+people:
+  - id: hannibal
+    name: Hannibal
+    role: "Commander of the Carthaginian army, about twenty-nine years old. Where he stood in the battle is not told, and the map puts him behind the centre."
+    side: carthaginians
+    commander: hannibal
+    track:
+      - { t: "-218-12-21T10:00", at: [9.5375, 44.9849] }
+      - { t: "-218-12-22T10:35", at: [9.5375, 44.9849] }
+      - { t: "-218-12-22T11:20", at: [9.5577, 44.9898] }
+      - { t: "-218-12-22T13:50", at: [9.5585, 44.9909] }
+      - { t: "-218-12-22T14:30", at: [9.5677, 44.9909] }
+      - { t: "-218-12-22T15:45", at: [9.5799, 44.9898] }
+      - { t: "-218-12-22T17:00", at: [9.5375, 44.9849] }
+      - { t: "-218-12-23T12:00", at: [9.5375, 44.9849] }
+    events:
+      - { t: "-218-12-21T19:00", kind: command, text: "He sends his brother Mago to hide in the stream bed with a thousand horse and a thousand foot (Polybius 3.71.5-9)." }
+      - { t: "-218-12-22T07:05", kind: command, text: "He sends the Numidians over the river, and has the rest of the army eat and see to its arms and horses (Polybius 3.71.10-11)." }
+  - id: mago
+    name: Mago
+    role: "Hannibal's brother, 'still quite young, but full of martial enthusiasm' (Polybius 3.71.6)."
+    side: carthaginians
+    track:
+      - { t: "-218-12-21T10:00", at: [9.5382, 44.9852] }
+      - { t: "-218-12-21T19:00", with: mago-horse }
+  - id: sempronius
+    name: Tiberius Sempronius Longus
+    role: "Consul. He has marched his army up from Sicily, and commands alone while Scipio is ill."
+    side: romans
+    track:
+      - { t: "-218-12-21T10:00", with: legions-van }
+    events:
+      - { t: "-218-12-21T10:45", kind: command, text: "He sends his horse and javelin men to help the Gauls whose land is being plundered (Polybius 3.69.8)." }
+      - { t: "-218-12-22T08:50", kind: command, text: "He leads out the whole army, sure that the mere sight of it will decide the matter (Polybius 3.72.2)." }
+    later: "He wrote to Rome that a storm had robbed him of the victory (Polybius 3.75.1), and rode there himself through the enemy's horsemen to hold the elections (Livy 21.57). That he got to Placentia with the legions is likely, and no source says it."
+  - id: scipio
+    name: Publius Cornelius Scipio
+    role: "Consul, and father of the man who will be called Africanus. He was wounded in the fight at the Ticinus a few weeks ago."
+    side: romans
+    track:
+      - { t: "-218-12-21T10:00", at: [9.6192, 44.9247] }
+      - { t: "-218-12-22T23:30", with: camp-guard }
+    events:
+      - { t: "-218-12-21T18:00", kind: action, text: "He advises against a battle. The new soldiers need a winter's drill, and the Celts will not stay true to Hannibal if he sits idle (Polybius 3.70.3-4)." }
+    later: "He led the men on over the Po to Cremona, so that one town need not feed two armies (Livy 21.56)."
+moments:
+  - t: "-218-12-21T10:00"
+    title: "Gauls between two armies"
+    body:
+      - "Hannibal came down from the Alps in the autumn with 20,000 foot and 6,000 horse (Polybius 3.56.4). The Gauls of the plain of the Po hate Rome, which has just planted two colonies on their land, and many join him. One night some 2,200 Gauls serving Rome killed men in the tents beside theirs and went over to him (Polybius 3.67.1-3)."
+      - "Now two Roman consuls camp together on the hills by the river Trebia. Some of the Gauls who live between the Trebia and the Po have made a pact with Hannibal, and talk with the Romans as well. He sends men to plunder their country. They come to the Roman camp and beg for help (Polybius 3.69.5-7)."
+    facts:
+      - ["Year", "218 BCE, the first of the war in Italy"]
+      - ["Consuls", "Tiberius Sempronius Longus and Publius Cornelius Scipio"]
+    doubt: "On which bank each army camped has been argued for centuries. The map follows Johannes Kromayer: the Romans east of the river, Hannibal west of it. The notes tell of the other view."
+    view: { center: [9.585, 44.975], size_km: [21, 17] }
+  - t: "-218-12-21T12:30"
+    title: "A fight over booty"
+    body:
+      - "Scipio, ill with his wound, trusts no Gaul and would do nothing. Sempronius sends most of the horse and a thousand javelin men over the river (Livy 21.52; Polybius 3.69.8). They surprise the raiders and chase them to their camp. More men join in on both sides, until Hannibal holds his own back."
+      - "The Romans lose fewer men. Sempronius is delighted and wants a battle at once. Scipio would wait for spring. But soon two new consuls will take over, and Sempronius wants the victory to be his (Polybius 3.70.1-8)."
+    doubt: "Polybius and Livy both write from the Roman side, and both are kind to Scipio. Polybius was a friend of Scipio's family."
+    view: { center: [9.572, 45.005], size_km: [13, 10] }
+  - t: "-218-12-21T19:00"
+    title: "Two hundred picked men"
+    body:
+      - "Between the camps the ground is flat and bare, and the Romans fear no ambush there. But a stream runs through it, with high banks full of brambles and thorn. Hannibal has seen that it can hide even horsemen (Polybius 3.71.1-4)."
+      - "After supper his brother Mago brings two hundred men to his tent, half of them riders. 'I see here the very flower of my army,' Hannibal says in Livy's telling, and has each go and choose nine others like himself (Livy 21.54)."
+    view: { center: [9.5539, 44.9757], size_km: [8, 6.2] }
+  - t: "-218-12-21T21:00"
+    title: "Into the stream bed"
+    body:
+      - "In the dark a thousand riders and a thousand men on foot follow guides to the stream and lie down between its banks (Polybius 3.71.9). It is about the winter solstice. In the night it rains in the hills, and the river rises (Polybius 3.72.3-4)."
+    doubt: "Neither writer names the stream. Kromayer took the Rio Gerosa for it."
+    view: { center: [9.5615, 44.9692], size_km: [8, 6.2] }
+  - t: "-218-12-22T07:30"
+    title: "The Numidians at the gates"
+    body:
+      - "At first light Hannibal's Numidian horsemen ride through the river and up to the Roman camp, and throw javelins at the guards. His other men eat, feed their horses, and rub themselves with oil at the fires (Polybius 3.71.10 to 3.72.6; Livy 21.55)."
+      - "Sempronius sends out his horse, then six thousand javelin men, then everyone. It is snowing. Almost nobody has eaten (Polybius 3.72.1-3)."
+    view: { center: [9.592, 44.958], size_km: [13, 10] }
+  - t: "-218-12-22T09:45"
+    title: "The cold river"
+    body:
+      - "The Numidians fall back, and the Romans follow them to the Trebia. The water is up to a man's breast, and ice-cold. When the foot soldiers climb out on the other side, they can hardly hold their weapons (Polybius 3.72.4; Livy 21.54)."
+      - "Hannibal waits until they are over. Then he sends eight thousand slingers and spearmen ahead and leads out the rest."
+    doubt: "Where they crossed is not told. The ford on the map is Kromayer's."
+    view: { center: [9.5875, 44.9757], size_km: [6, 4.7] }
+  - t: "-218-12-22T11:40"
+    title: "The two lines"
+    body:
+      - "The Romans form up as they always do, some 16,000 citizens and 20,000 Italian allies on foot, with 4,000 horse on the wings (Polybius 3.72.11-13). With them stand the Cenomani, the only Gauls who have stayed with Rome (Livy 21.55)."
+      - "Few in Hannibal's army are Carthaginians. Facing the Romans are 20,000 Spaniards, Celts and Africans in one line, with elephants before the wings and more than 10,000 riders beside them, many of them Celts (Polybius 3.72.8)."
+    facts:
+      - ["Roman army", "about 40,000 men, 18,000 of the foot citizens in Livy"]
+      - ["Hannibal's army", "about 28,000 foot and more than 10,000 horse, and Mago's 2,000 perhaps beside them"]
+    doubt: "No source tells in which order Hannibal's peoples stood. The Celts are drawn in the centre, because the Romans later broke through there."
+    view: { center: [9.5657, 44.9871], size_km: [6.2, 4.8] }
+  - t: "-218-12-22T12:35"
+    title: "The wings give way"
+    body:
+      - "The javelin men have thrown most of what they had at the Numidians, and the rest is soaked. They soon fall back through the gaps in their line (Polybius 3.73.1-6)."
+      - "On both wings Hannibal's fresh riders outnumber the Roman horse by more than two to one, and the horses shy at the elephants. The Roman riders break. Slingers, spearmen and Numidians now fall on the flanks of the foot (Polybius 3.73.6-7; Livy 21.55). In the middle the heavy foot fights on, and neither side gives way."
+    view: { center: [9.5646, 44.9871], size_km: [6.2, 4.8] }
+  - t: "-218-12-22T13:10"
+    title: "Mago comes out of the stream"
+    body:
+      - "The Roman line has gone past the stream without a look. Mago's men come out of it and charge the centre from behind, and the whole Roman army falls into confusion (Polybius 3.74.1)."
+      - "Livy tells of men who drove the elephants back with darts. Hannibal then had the animals turned against the Gauls on the Roman side, who fled (21.55-56). Polybius does not have this."
+    view: { center: [9.5677, 44.9827], size_km: [6.2, 4.8] }
+  - t: "-218-12-22T13:50"
+    title: "Ten thousand break through"
+    body:
+      - "The Roman wings turn and run for the river. The front lines of the centre have an enemy at their backs and can only go on. They cut through the Celts and some of the Africans in front of them and kill many (Polybius 3.74.2-4)."
+      - "They cannot get back to their camp for the river, the rain and the enemy's horse. At least ten thousand keep together and march to Placentia (Polybius 3.74.5-6)."
+    doubt: "If the battle was fought west of the river, as drawn, they had to cross it to reach Placentia. No source says how. This is the best argument of those who put the battle on the other bank."
+    view: { center: [9.5692, 44.9898], size_km: [7, 5.4] }
+  - t: "-218-12-22T14:40"
+    title: "At the river"
+    body:
+      - "Most of the others die between the battlefield and the Trebia, under riders and elephants. Some are swept away by the current, and some are caught as they hesitate to go in (Polybius 3.74.7; Livy 21.56). No source counts them."
+      - "The storm stops Hannibal's men at the bank. They go back to their camp so numb with cold that they hardly feel any joy (Livy 21.56). Very few Africans and Spaniards have been killed. The loss has fallen on the Celts (Polybius 3.74.9-10)."
+    view: { center: [9.5814, 44.9881], size_km: [7, 5.4] }
+  - t: "-218-12-22T23:00"
+    title: "The camp empties in the night"
+    body:
+      - "In Placentia the men of the legions and most of the horse have found shelter. Behind the walls of the camp are the guards, the wounded, and those who made it back through the water. In the night Scipio leads them away to Placentia too (Livy 21.56)."
+      - "Livy has them cross the Trebia on rafts. In Hannibal's camp the cold goes on killing men, horses and almost all the elephants (Polybius 3.74.11)."
+    doubt: "From the camp on the map nobody needs to cross the Trebia to reach Placentia. Livy's rafts fit a camp on the west bank, and are the other argument against the places drawn here."
+    view: { center: [9.620, 44.988], size_km: [25, 19] }
+  - t: "-218-12-23T09:00"
+    title: "What Rome was told"
+    body:
+      - "Sempronius sends word to Rome that there has been a battle, and that a storm robbed him of the victory. The truth comes later: the camp is lost, the army sits in towns and gets its food by boat, and all the Celts have joined Hannibal (Polybius 3.75.1-3)."
+      - "Hannibal parts his prisoners in two. The Italian allies are treated well, told that he has come to free them, and later sent home without ransom. The Romans stay under guard with barely enough to eat (Polybius 3.77.3-7)."
+      - "The Gauls have the war on their own land that winter, and both armies to feed. Their anger turns from Rome to Hannibal, and Livy writes that some of their chiefs plot to kill him (22.1)."
+    view: { center: [9.600, 44.990], size_km: [21, 17] }
+notes:
+  - "Everything known of this battle comes from the Roman side. Polybius, a Greek who lived among leading Romans, wrote about seventy years later. Livy wrote about two centuries after the battle. No Carthaginian account is left, and nothing by a Gaul, a Spaniard, a Libyan or a Numidian. The map follows Polybius and says where it takes something from Livy or from Zonaras."
+  - "The bank. Kromayer has the Romans camp east of the Trebia near Ancarano and the battle on the west bank between Tuna and Casaliggio. Livy's words that the stream lay between the armies and that the river cut the Romans off from their camp fit this, and Zonaras has 'the river between the two forces'. Others, among them Niebuhr, Beloch and Grundy, put the Roman camp west of the river and the battle on the east bank near Settima. Then the way to Placentia is open, as it seems to be in Polybius. No find has decided it."
+  - "The positions were read by eye from Kromayer's plan and laid over today's relief, and may be some hundred metres off his own. The lines have his length: the foot about 1.8 km. The river is today's."
+  - "The day. Polybius says 'about the winter solstice'. Modern books give 22 or 23 December. The map takes the 22nd, and puts the fight over the booty on the day before, as Polybius does (3.72.2). Livy leaves the time between them open."
+  - "The hours are a sketch between daybreak, which both writers give, and dusk."
+  - "Polybius numbers the army of Rome and Hannibal's foot and horse. How many of these were Celts, Spaniards, Africans or Numidians he does not say. The two halves of each wing on the map, and the front and rear lines of the legions, are parts of his totals."
+  - "Elephants are drawn with the sign for horsemen, because the atlas has none for them."
+  - "Livy has Scipio's young son, the later Africanus, save his father at the Ticinus (21.46). No source names him at the Trebia, so this battle is not listed with his."
+sources:
+  - { title: "Polybius, Histories 3.42, 3.56 and 3.66-78, trans. W. R. Paton (Loeb, 1922), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/3*.html" }
+  - { title: "Livy, History of Rome 21.46-58 and 22.1, trans. Canon Roberts (1905), on Wikisource", url: "https://en.wikisource.org/wiki/From_the_Founding_of_the_City/Book_21" }
+  - { title: "Zonaras 8.24, in Cassius Dio, Roman History 14, trans. E. Cary (Loeb, 1914), on LacusCurtius", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/14*.html" }
+  - { title: "J. Kromayer and G. Veith, Schlachten-Atlas zur antiken Kriegsgeschichte, Römische Abteilung 1 (1922), sheet 3, map 6, and columns 14-15, at Heidelberg University Library", url: "https://digi.ub.uni-heidelberg.de/diglit/kromayer1922lfg1" }
+  - { title: "Wikipedia, Battle of the Trebia", url: "https://en.wikipedia.org/wiki/Battle_of_the_Trebia" }

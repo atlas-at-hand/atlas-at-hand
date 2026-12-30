@@ -6,6 +6,8 @@ import { antiochene } from './antioch';
 import { aksumite } from './aksum';
 import { aula, caldarium, krahnen, liebfrauen, nigra, trierdom } from './trier';
 import { tyrian } from './tyre';
+import { olympian } from './olympia';
+import { ragusan } from './dubrovnik';
 import { pergamene } from './pergamon';
 import { volubilitan } from './volubilis';
 import { windmill } from './amsterdam';
@@ -36,6 +38,7 @@ import { beehive, liongate, palatial, postern, rundbau, shaftgraves } from './my
 import { bigo, bolla, ferraris, flyover, gantries, lanterna, ligure, matitone, morandi, sanlorenzo, scafo, soprana } from './genoa';
 import { aperture, dougong, helix, jinmao, pearl } from './shanghai';
 import { calatrava, catalana, collserola, gaudi, sagrada, vela } from './barcelona';
+import { gull, hangers, junk, knoll, pans, prisms } from './hongkong';
 import { assunta, conca, fonte, mangia, nuovo, portone, pubblico } from './siena';
 import { bentpyramid, heap, lying, niched, qasr, sedcourt, steppyramid, suntemple } from './memphis';
 import { kushite, meroitic } from './meroe';
@@ -404,6 +407,12 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'hispalense': return hispalense(out, shape);
     case 'hemiciclo': return hemiciclo(out, shape);
     case 'setas': return setas(out, shape);
+    case 'prisms': return prisms(out, shape);
+    case 'hangers': return hangers(out, shape);
+    case 'gull': return gull(out, shape);
+    case 'knoll': return knoll(out, shape, seedOf(landmark));
+    case 'junk': return junk(out, shape, seedOf(landmark));
+    case 'pans': return pans(out, shape, seedOf(landmark));
     case 'halletoren': return halletoren(out, shape);
     case 'stadspoort': return stadspoort(out, shape);
     case 'raadhuis': return raadhuis(out, shape);
@@ -585,7 +594,9 @@ function draw(out: Solids, shape: Shape, phase: Phase, landmark: Pick<Landmark, 
     case 'kranhaus': return kranhaus(out, shape);
     case 'volubilitan': return volubilitan(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'pergamene': return pergamene(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'olympian': return olympian(out, shape, look, seedOf(landmark));
     case 'tyrian': return tyrian(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
+    case 'ragusan': return ragusan(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'aksumite': return aksumite(out, shape, look, Math.round(Math.abs(landmark.at[0] * 7 + landmark.at[1] * 13)));
     case 'duomo': return duomo(out, shape);
     case 'castello': return castello(out, shape);
@@ -1026,6 +1037,8 @@ function palace(out: Solids, { width, depth, height, courts, wing, storey, colou
     if (across > deep) out.gableAcross(x, y, across, deep, height, deep * 0.17, cover, face, 0.5);
     else out.gable(x, y, across, deep, height, across * 0.17, cover, face, 0.5);
   };
+  // Without a court one hipped roof covers it all.
+  if (!courts) return void (roof === 'flat' ? out.lid(ring, height, cover) : out.hip(0, 0, width, depth, height, Math.min(width, depth) * 0.17, cover, 0.5));
   for (const side of [-1, 1]) beam(0, side * (depth / 2 - wing / 2), width, wing);
   const step = (width - wing) / courts;
   for (let i = 0; i <= courts; i++) beam(-width / 2 + wing / 2 + i * step, 0, wing, depth);
