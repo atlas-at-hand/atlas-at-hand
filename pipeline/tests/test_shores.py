@@ -5,14 +5,16 @@ import json
 import numpy as np
 import pytest
 import shapely
+import yaml
 from pydantic import ValidationError
 
 from atlas import grids
 from atlas.derivations import shore_maps, shores
 from atlas.derivations.modern_roads import write_lines
 from atlas.derivations.road_files import NEAR, cut_again, unpacked
+from atlas.gebco_stream import half_minute_path
 from atlas.handwritten import NOW
-from atlas.paths import SOURCES_DIR
+from atlas.paths import SOURCES_DIR, data_dir
 from atlas.sources import load_source, publication_blockers
 
 BOX = (30.0, 30.0, 32.0, 32.0)
@@ -441,6 +443,30 @@ def test_a_road_waits_until_its_ground_is_dry():
     ground.regions = [(shapely.box(*grid.box), grid, {(0, 1942): before, (1942, NOW): after})]
     polder, old, bridge, away = (np.array([(lon, 31.5), (lon + 0.05, 31.5)]) for lon in (30.5, 30.1, 30.8, 10.0))
     assert ground.since([polder, old, bridge, away]).tolist() == [1942, 0, shores.FIRST_YEAR, shores.FIRST_YEAR]
+
+
+def test_mega_chad_has_the_published_area():
+    """Leblanc et al. (2006) found about 340,000 km² below the shore at 325 m."""
+    if not half_minute_path(data_dir(), "surface").exists():
+        pytest.skip("the terrain is not there")
+    made = shores.Shores(shores.read(shores.CONTENT / "lake-chad.yaml"), data_dir())
+    cell = np.cos(np.radians(made.grid.lat))[:, None] * (shores.KM / made.grid.parts) ** 2
+
+    def area(year):
+        return float(((made.land(year) < 0) * cell).sum())
+
+    assert area(-6000) == pytest.approx(340_000, rel=0.05)
+    assert area(1963) == pytest.approx(23_500, rel=0.05)
+    assert area(2015) == pytest.approx(1_900, rel=0.25)
+
+
+def test_the_lake_around_mexico_city_changes_with_the_citys_own():
+    lake = yaml.safe_load((shores.CONTENT.parent / "mexico_city" / "geography.yaml").read_text())["lake"]
+    texcoco = next(water for water in shores.read(shores.CONTENT / "basin-of-mexico.yaml").waters if water.name == "Lake Texcoco")
+    years = {shape.year for shape in texcoco.shapes}
+    # A shape for the year before each change and one for the year itself, so that both step at once.
+    for change in (*lake["retreat"], *lake["dried"], *({"year": year} for flood in lake["floods"] for year in (flood["from"], flood["until"]))):
+        assert {change["year"] - 1, change["year"]} <= years
 
 
 def test_the_source_can_be_published():

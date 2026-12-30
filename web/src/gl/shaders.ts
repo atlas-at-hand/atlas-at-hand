@@ -344,7 +344,7 @@ const float UNDER_ICE = 30000.0 / (PI * 6371008.8);
 // Lakes in the picture (LAKE in atlas.derivations.landscape).
 const vec3 LAKE = vec3(34.0, 66.0, 88.0) / 255.0;
 
-// Metres per step of a lake's level in the opacity of the change (atlas.derivations.green_sahara).
+// Metres per step of a lake's level in the opacity of the change (atlas.derivations.landscape). Only releases until 2026-12-30 have one.
 const float LEVEL_STEP = 2.5;
 
 float edge(float value, float middle) { return clamp((value - middle) / max(fwidth(value), 1e-3) + 0.5, 0.0, 1.0); }

@@ -55,6 +55,8 @@ QUALITY = 82
 # A grid holds the change in a colour as this plus the change.
 ZERO = 128
 LAKE = (34, 66, 88)
+# Metres of lake level per step of the image that holds it.
+LEVEL_STEP = 2.5
 # How much greener than red the shallow water of the Aral Sea is, in bytes.
 GREEN = 8
 # The fewest pixels of the picture that such a lake has. One covers about 2.4 square kilometres there.
@@ -113,7 +115,7 @@ METHOD = (
     "the share of today's farmland that came later, but where trees grew it is no paler than the woods still standing nearby, and where more was, the colour moves to the colour of farmland. In deserts farmland keeps its colour, since most of it lies on river "
     "plains that were green before. Land that the sea "
     "covers today, by the atlas's terrain, has no picture, so its colour is the estimate, blended with the nearest land. Dry "
-    "land below sea level is taken from the picture too. Today's water in the Aral Sea and Lake Sarykamysh, whose shores the atlas draws for every date, gives way to the colour of the ground beside it. Every date shows "
+    "land below sea level is taken from the picture too. Today's water in the Aral Sea, Lake Sarykamysh and Lake Chad, whose shores the atlas draws for every date, gives way to the colour of the ground beside it. Every date shows "
     "the nearest slice, 1,000 years apart, with more of them since 500 CE. Reservoirs give way to the colour of the land around them on dates before their dam (Lehner et al. 2024). Ice comes from the chosen reconstruction, with the corners of its one-degree cells rounded off. Where that ice is still there "
     "today, the satellite picture shows it. "
     "The climate model keeps the southern edge of the Sahara where it is today, so from 22,000 to 15,000 years ago its rain and plants "
@@ -134,7 +136,7 @@ UNCERTAINTY = (
     "The green Sahara rests on 49 pollen sites of 6,000 years ago (26 from NAMPHORA, 23 from BIOME 6000), most of them in the Sahel, the Senegal, the Acacus "
     "and the Ennedi. Between them the colour is interpolated, across wide gaps with no site: much of Libya, Egypt and Mauritania, "
     "and Sudan between the Nile and the Ethiopian Highlands. Arabia has the timing of the Sahara. At most 10 dated pollen sites in the Sahara count at one time, so the timing is coarse. None is older than 12,000 years, "
-    "so before then the Sahara is as the model has it. Of the Sahara's lakes only Lake Chad is drawn."
+    "so before then the Sahara is as the model has it. Of the Sahara's lakes only Lake Chad is drawn, with the other shores through time."
 )
 METHOD += (
     " The climate model misses the green Sahara, so northern Africa and Arabia (14 N to 31 N, fading out to 11 N and 35 N) follow "
@@ -144,9 +146,7 @@ METHOD += (
     "Between the sites the colour is a mean of theirs weighted by distance, which counts three times as far from east to west "
     "as from south to north. High mountains and Iran keep the model's colour. Other dates are blends with the model's landscape, "
     "and from 7 N northwards none is drier than today while the Sahara was greener. The share is the number of dated pollen sites in the Sahara north of 18 N whose pollen "
-    "includes plants of the Sahel or the Sudan, compared with 6,000 years ago, and at most that. From 11,500 to 5,500 years "
-    "ago Lake Chad fills its basin up to its highest shore at 325 m (Schuster et al. 2005, Leblanc et al. 2006). The lake fell "
-    "about 5,000 years ago (Armitage et al. 2015, doi:10.1073/pnas.1417655112), between two slices."
+    "includes plants of the Sahel or the Sudan, compared with 6,000 years ago, and at most that."
 )
 
 
@@ -481,12 +481,12 @@ def write_picture(release_dir: Path, picture: np.ndarray, *, tile: int = TILE, b
 
 
 def change_image(change: np.ndarray, level: np.ndarray | None = None) -> bytes:
-    """The change in red, green and blue since present, as a lossless image. The level of a lake of the date, in metres,
-    is how much its opacity falls short of full, in steps of green_sahara.LEVEL_STEP."""
+    """The change in red, green and blue since present, as a lossless image. The level of a lake of the date, in metres, is how much its
+    opacity falls short of full, in steps of LEVEL_STEP. Releases until 2026-12-30 held Mega-Chad so, which content/shores has now."""
     colour = np.clip(np.rint(change) + ZERO, 0, 255).astype(np.uint8)
     if level is None or not level.any():
         return webp(colour, lossless=True, quality=100)
-    opacity = 255 - np.rint(level / green_sahara.LEVEL_STEP).astype(np.uint8)
+    opacity = 255 - np.rint(level / LEVEL_STEP).astype(np.uint8)
     return webp(np.dstack([colour, opacity]), lossless=True, quality=100, exact=True)
 
 
@@ -548,7 +548,7 @@ def derive(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str)
     steppe = ice_age_steppe.load(data_dir)
     treeless = open_land(now, colours, good & (in_use < farmland.NATURAL))
 
-    names = beyer.biome_names(source) | farmland.CLASSES | green_sahara.CLASSES
+    names = beyer.biome_names(source) | farmland.CLASSES
     epoch = record.conversion_epoch()
     slices, natural, grew = {}, {}, {}
     for age in beyer.AGES_KA:
@@ -576,12 +576,12 @@ def derive(record: SourceRecord, lock: SourceLock, data_dir: Path, release: str)
         gone, grown, evened = (smooth(share[..., None].astype(np.float32), 0.7) for share in (gone, grown, evened))
         wild = grew[newer] * (1 - part) + grew[older] * part
         change = change + evened * (present - seen) + grown * (farmed - seen)
-        level, classes = None, farms.classes(date.year, slices[nearest].biome)
+        classes = farms.classes(date.year, slices[nearest].biome)
         gone = gone * (1 - sahara.part(date.age_ka))
-        change, level, classes = sahara.change(date.age_ka, change, present, seen), sahara.lake(nearest), sahara.classes(date.age_ka, classes)
+        change, classes = sahara.change(date.age_ka, change, present, seen), sahara.classes(date.age_ka, classes)
         out = root / PRODUCT_ID / date.folder
         out.mkdir(parents=True, exist_ok=True)
-        (out / "change.webp").write_bytes(change_image(change, level))
+        (out / "change.webp").write_bytes(change_image(change))
         (out / "wild.webp").write_bytes(wild_image(wild, gone))
         write_cog(out / "biome.tif", classes, TRANSFORM, {
             "source_id": record.id, "classes": ", ".join(f"{value} {name}" for value, name in sorted(names.items()))})

@@ -1,0 +1,152 @@
+# Lake Chad and the Bodélé from 20,000 BCE to today: Mega-Chad, its fall, the highs and lows since, and the lake of today. README.md says how to
+# write such a file. Places are [longitude, latitude].
+#
+# Heights. The number at each entry is the contour of GEBCO that encloses the area of that time, and the level of the sources is in the comment.
+# GEBCO's kilometre-wide cells take in the dunes between the arms of the lake, so its contours lie some 4 m too high there. The lake runs over
+# at 286 to 288 m in truth and at 292 m in GEBCO.
+#   level     280.5   281.8   283.1   284     286     325
+#   km2       12,700  18,100  23,500  28,000
+#   contour   281.2   283.5   286.5   288.5   290.5   325
+id: lake-chad
+name: Lake Chad
+box: [11.5, 10.1, 19.8, 18.5]
+cells: 125
+sea: []                                 # a lake with a level of its own
+
+note: >-
+  In the ice age dunes move over the dry floor of the basin. When the monsoon comes back to the Sahara, a lake grows here
+  that covers 340,000 square kilometres, nearly the size of the Caspian Sea today. It runs over to the Benue and so to the Atlantic. Around 3000 BCE
+  it falls by many metres within a few centuries, and the Sahara turns into desert. Two lakes remain. Lake Chad lives on the Chari and the
+  Logone. When it is high it runs over into the Bahr el Ghazal, a river that ends in the Bodélé, the deepest part of the basin. The Bodélé dries up about
+  a thousand years ago, and the wind now carries more dust from it than from anywhere else on Earth.
+  Kanem and Bornu rise on the shores of a lake that comes and goes. About 1450 it is nearly dry, and Fulani villages stand on its bed for some twenty years until
+  the water comes back over them. In 1963 it covers 23,500 square kilometres. Then the rains of the Sahel fail, and in 1973 the lake
+  parts in two. The northern pool dries out again and again. Millions of fishers, farmers and herders live on the lake and on the
+  ground that it leaves each year.
+
+method: >-
+  Shores are contour lines of the GEBCO_2026 Grid, averaged over a kilometre. Mega-Chad stands at 325 m, its highest shore after
+  Schuster and others (2005) and Leblanc and others (2006), from about 9500 to 3000 BCE after Armitage and others (2015). The levels from 900 to 1900 are read
+  off the curve of Maley (1981, 1993). The atlas chose the contours since then so that they enclose measured areas: 28,000 square kilometres in 1870, 12,700 as
+  Tilho mapped it soon after 1900, 23,500 in 1963, about 18,000 in the late 1960s and some 2,000 of open water since 1985.
+  The Bahr el Ghazal and the outlet to the Benue follow the lowest ground in GEBCO, found by a script. The other rivers are Natural Earth's.
+uncertainty: >-
+  Mega-Chad may have been lower between 8400 and 7400 BCE and between 6100 and 4600 BCE. That is not drawn. The older shores at 329 m and 325 m are the same shore, measured
+  differently. How fast the lake rose and fell is known to some centuries. After 3000 BCE the size of the water in the
+  Bodélé is a guess. It is only known that the lake there stood below 224 m by 2750 BCE and that its floor stayed wet until about 1000 CE. The levels before
+  1900 rest on a few dated layers, chronicles and the memory of peoples around the lake, so the years of highs and lows
+  may be off by decades. The lake changes with every season, and one outline stands for a year. Reeds and papyrus cover up to ten times more ground than the open water
+  that is drawn after 1973.
+
+sources:
+  - {title: "Armitage, Bristow and Drake (2015), West African monsoon dynamics inferred from abrupt fluctuations of Lake Mega-Chad", url: "https://doi.org/10.1073/pnas.1417655112"}
+  - {title: "Schuster and others (2005), Holocene Lake Mega-Chad palaeoshorelines from space", url: "https://doi.org/10.1016/j.quascirev.2005.02.001"}
+  - {title: "Leblanc and others (2006), Reconstruction of megalake Chad using Shuttle Radar Topographic Mission data", url: "https://doi.org/10.1016/j.palaeo.2006.01.003"}
+  - {title: "Maley (2004), Le bassin du Tchad au Quaternaire récent, with his curve of the last thousand years and the villages on the dry bed after Seignobos (1993)", url: "https://ressources.ingall-niger.org/documents/livres/lectures/quat.tchad-maley_04.pdf"}
+  - {title: "Lemoalle and Magrin (2014), Le développement du lac Tchad, chapter on water resources", url: "https://books.openedition.org/irdeditions/11684?lang=en"}
+  - {title: "Hydrologie du lac Tchad (IRD), on the levels and areas of the 20th century", url: "https://horizon.documentation.ird.fr/exl-doc/pleins_textes/pleins_textes_7/b_fdi_03_01/010009878.pdf"}
+  - {title: "Lake Chad (Wikipedia)", url: "https://en.wikipedia.org/wiki/Lake_Chad"}
+
+attribution: "Shores of Lake Chad by Atlas at hand (CC BY-SA 4.0), after GEBCO_2026 and the works it names, with Natural Earth"
+openstreetmap: []
+natural_earth:
+  rivers: [Chari, Logone, Komadugu Yobe]
+  lakes: [[12.90, 12.30], [15.50, 12.30], [15.50, 14.60], [12.90, 14.60]]
+
+levels:
+  - name: Lake Chad
+    area: [[11.60, 10.20], [19.70, 10.20], [19.70, 13.20], [17.60, 14.90], [16.40, 15.20], [15.00, 16.60], [11.60, 16.60]]
+    steps: 7
+    levels:
+      - [13050 BCE, none]               # the dunes stop about 15,000 years ago
+      - [12400 BCE, 284]                # an estimate
+      - [11550 BCE, 291]                # about 10 m above the lake of today by 13,500 years ago
+      - [9550 BCE, 325]                 # Mega-Chad, 11,500 to 5,000 years ago
+      - [3050 BCE, 325]
+      - [2950 BCE, 291]                 # at least 34 m lower within a short time
+      - [2750 BCE, 287]
+      - [1250 BCE, 287]
+      - [1050 BCE, 291]                 # a short high at 290 to 295 m about 3,000 years ago
+      - [850 BCE, 290.5]                # 286 to 288 m. It runs over most of the time
+      - [1120, 290.5]                   # 286 m
+      - [1275, 288.5]                   # 284 m
+      - [1350, 290]                     # 285 m
+      - [1385, 290]
+      - [1425, 283]
+      - [1440, none]                    # 280 m or less. From here on the southern pool alone, below
+      - [1465, none]
+      - [1472, 283]
+      - [1500, 287]                     # 283.4 m
+      - [1535, 283]
+      - [1550, none]                    # about 280 m
+      - [1560, 283]
+      - [1615, 290.5]                   # 286 m through the 17th century
+      - [1700, 290.5]
+      - [1720, 284]                     # 282 m
+      - [1745, 288.5]                   # 284 m
+      - [1755, 283]
+      - [1760, none]                    # about 280 m
+      - [1765, 283]
+      - [1800, 287]                     # 283.4 m
+      - [1832, 283]
+      - [1840, none]                    # about 280 m
+      - [1848, 283]
+      - [1870, 288.5]                   # 284 m, 28,000 km2
+      - [1880, 288.5]
+      - [1904, 281.2]                   # 280.5 m, 12,700 km2 on Tilho's map
+      - [1915, 281.2]
+      - [1925, 284]
+      - [1955, 286.5]
+      - [1963, 286.5]                   # 283.1 m, 23,500 km2
+      - [1968, 283.5]                   # 281.8 m, 18,100 km2
+      - [1973, 280.8]                   # 8,940 km2 in June. The Great Barrier comes up between the two pools
+      - [1974, none]                    # from here on the two pools below
+  # The Chari ends here, so this part holds water longest. It is part of the whole lake wherever that stands higher.
+  - name: Southern pool of Lake Chad
+    area: [[13.90, 12.40], [15.40, 12.40], [15.40, 13.27], [13.90, 13.27]]
+    levels:
+      - [2950 BCE, none]
+      - [2750 BCE, 280.4]
+      - [1425, 280.4]
+      - [1440, 279.4]                   # villages stand on the bed
+      - [1465, 279.4]
+      - [1472, 280.4]
+      - [1974, 280.4]                   # 1,940 km2 in June 1973
+      - [1985, 280]                     # under 2,000 km2 in all
+      - [2026, 280]                     # 1,900 km2 of open water in both pools, 2013 to 2016
+  - name: Northern pool of Lake Chad
+    area: [[12.95, 13.32], [14.40, 13.32], [14.40, 14.45], [12.95, 14.45]]
+    levels:
+      - [1973, none]
+      - [1974, 279.5]
+      - [1976, none]                    # dry for part of 1975, and all of 1985 and 1991
+      - [1995, none]                    # since then some water stays all year
+      - [2000, 276]
+      - [2026, 276]
+  - name: Lake of the Bodélé
+    area: [[15.20, 13.60], [16.30, 13.30], [17.60, 13.70], [19.70, 12.00], [19.70, 18.40], [13.40, 18.40], [13.40, 15.60]]
+    steps: 14
+    levels:
+      - [13050 BCE, none]
+      - [11550 BCE, 224]                # an estimate. Its floor is under water from about 15,000 years ago
+      - [9550 BCE, 325]                 # one lake with Lake Chad
+      - [3050 BCE, 325]
+      - [2750 BCE, 205]                 # dunes move at 224 m
+      - [1250 BCE, 190]                 # an estimate, as all that follows
+      - [1050 BCE, 205]
+      - [450 BCE, 190]
+      - [890, 175]
+      - [1020, none]                    # dry about a thousand years ago
+
+rivers:
+  - {name: Chari, natural_earth: Chari, periods: [[20000 BCE, now]]}
+  - {name: Logone, natural_earth: Logone, periods: [[20000 BCE, now]]}
+  - {name: Komadugu Yobe, natural_earth: Komadugu Yobe, periods: [[20000 BCE, now]]}
+  # Maley: it runs until the 13th century, and again in the 17th.
+  - name: Bahr el Ghazal
+    lines: [[[15.05, 13.05], [15.35, 13.01], [15.46, 12.95], [15.62, 13.04], [15.79, 13.03], [15.93, 13.19], [15.98, 13.36], [16.09, 13.57], [16.25, 13.74], [16.35, 13.89], [16.49, 13.91], [16.60, 14.15], [16.93, 14.45], [17.17, 14.73], [17.38, 15.00], [17.52, 15.11], [17.70, 15.31],
+             [17.83, 15.31], [18.02, 15.43], [18.24, 15.67], [18.46, 15.94], [18.49, 16.10], [18.34, 16.26], [18.21, 16.34], [18.21, 16.78], [18.09, 16.94], [17.90, 16.90]]]
+    periods: [[2900 BCE, 1250], [1600, 1710]]
+  - name: Outlet of Mega-Chad to the Benue
+    lines: [[[15.30, 10.60], [15.40, 10.52], [15.39, 10.35], [15.30, 10.18], [15.11, 9.80], [15.03, 9.90], [14.87, 9.88], [14.65, 9.73], [14.51, 9.67], [14.24, 9.65], [14.03, 9.62], [14.00, 9.52]]]
+    periods: [[9550 BCE, 3050 BCE]]
