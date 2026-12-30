@@ -46,7 +46,7 @@ export interface UnitPoint extends Timed {
   at: LonLat;
   /** The corners of the way on to the next point, where it is not a straight line. */
   way?: LonLat[];
-  /** A source names the streets of this way. In a story with `streets` any other is hypothetical. */
+  /** A source tells of this way. In a story with `streets` or `hypothetical` ways any other is a guess. */
   sure?: true;
   /** Degrees from north. Without it a unit faces the way it goes. */
   facing?: number;
@@ -71,7 +71,7 @@ export interface Unit {
   /** False for a unit that gets no name on the map. */
   named?: false;
   type: string;
-  looks: 'land' | 'crowd' | 'ship' | 'air';
+  looks: 'land' | 'crowd' | 'ship' | 'air' | 'fire' | 'floats';
   size: [width: number, depth: number];
   echelon?: string;
   strength?: number;
@@ -131,6 +131,10 @@ export interface Happening extends HappeningEntryWithoutCount {
   until: number;
   /** Whether the hours count. A voyage tells days. */
   clock: boolean;
+  /** Nobody knows its days, only about which year it was. */
+  days?: false;
+  /** No source tells the ways between its places, other than those marked `sure`. */
+  hypothetical?: true;
   /** Its people keep to the streets of a city. */
   streets?: true;
   /** Its times are those that people reported, or else marked as estimates. */
@@ -149,6 +153,9 @@ type HappeningEntryWithoutCount = Omit<HappeningEntry, 'moments'>;
 const RAD = Math.PI / 180;
 const METRES = 111_195;
 const wrap = (degrees: number) => ((((degrees + 180) % 360) + 360) % 360) - 180;
+
+/** Whether a way that no source tells of is drawn dashed. */
+export const guesses = ({ streets, hypothetical }: Pick<Happening, 'streets' | 'hypothetical'>) => streets === true || hypothetical === true;
 
 /** Metres east and north from one place to another, for the short ways between two points of a track. */
 export function away([lon, lat]: LonLat, [east, north]: LonLat): [x: number, y: number] {
@@ -194,15 +201,17 @@ export interface WayPoint {
   m: number;
   at: LonLat;
   sure?: true;
+  /** It leaves the map here, and nobody knows of a way to the next point. */
+  gone?: true;
 }
 
 /** The way of a track, round its corners, as points close enough to each other to bend with the globe. */
-export function wayOf(track: readonly (WayPoint & { way?: LonLat[] })[]): WayPoint[] {
+export function wayOf(track: readonly (WayPoint & { way?: LonLat[]; state?: UnitState })[]): WayPoint[] {
   const minutes = turnsOf(track);
-  const turns = track.flatMap(({ at, way, sure }, i) => [at, ...(track[i + 1] ? (way ?? []) : [])].map((spot) => ({ at: spot, ...(sure && { sure }) }))).map((turn, i) => ({ m: minutes[i]!, ...turn }));
+  const turns = track.flatMap(({ at, way, sure, state }, i) => [at, ...(track[i + 1] ? (way ?? []) : [])].map((spot) => ({ at: spot, ...(sure && { sure }), ...(state === 'gone' && { gone: true as const }) }))).map((turn, i) => ({ m: minutes[i]!, ...turn }));
   return turns.flatMap((point, i) => {
     const next = turns[i + 1];
-    if (!next) return [point];
+    if (!next || point.gone) return [point];
     const steps = Math.max(1, Math.ceil(Math.hypot(wrap(next.at[0] - point.at[0]), next.at[1] - point.at[1]) / 2));
     return Array.from({ length: steps }, (_, k) => ({ ...point, m: point.m + ((next.m - point.m) * k) / steps, at: between(point.at, next.at, k / steps) }));
   });
@@ -354,6 +363,9 @@ export function around(person: Person, units: ReadonlyMap<string, Unit>, from: n
   return [from, ...turns.filter((m) => m > from && m < until)].some((minute) => personAt(person, minute, units) !== null);
 }
 
+/** Whether it is a fire or a line of floats, which goes nowhere. */
+export const lies = ({ looks }: Pick<Unit, 'looks'>) => looks === 'fire' || looks === 'floats';
+
 /** The shortest way in metres that counts as a route, rather than a few steps. */
 const ROUTE = 20;
 
@@ -371,7 +383,7 @@ export const routeAt = (who: Unit | Person, minute: number): boolean | null => r
 
 /** Who takes a route between two minutes that is only a guess, and who one that a source names. Some do both. */
 export function routes({ units, people }: Pick<Happening, 'units' | 'people'>, from: number, until: number): { guessed: string[]; told: string[] } {
-  const all = [...units, ...people].map((who) => ({ name: who.name, sure: routesOf(who, from, until) }));
+  const all = [...units.filter((unit) => !lies(unit)), ...people].map((who) => ({ name: who.name, sure: routesOf(who, from, until) }));
   return { guessed: all.filter(({ sure }) => sure.includes(false)).map(({ name }) => name), told: all.filter(({ sure }) => sure.includes(true)).map(({ name }) => name) };
 }
 
