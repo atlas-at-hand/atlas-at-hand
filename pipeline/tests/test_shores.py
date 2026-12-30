@@ -180,6 +180,9 @@ def bowl(monkeypatch):
     """Ground that rises by 100 metres a degree from 0 m in the middle of the box, on cells of a tenth of a degree."""
     lat, lon = 90 - (np.arange(1800) + 0.5) / 10, (np.arange(3600) + 0.5) / 10 - 180
     monkeypatch.setattr(shores, "_ground", lambda: np.hypot(lat[:, None] - 31, lon[None] - 31) * 100)
+    shores._heights.cache_clear()
+    yield
+    shores._heights.cache_clear()
 
 
 def test_an_inland_sea_follows_its_level(tmp_path, bowl):

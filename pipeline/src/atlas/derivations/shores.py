@@ -24,7 +24,7 @@ import os
 import shutil
 import sys
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
-from functools import cache, cached_property
+from functools import cache, cached_property, lru_cache
 from pathlib import Path
 from typing import Annotated, Literal
 
@@ -591,19 +591,25 @@ def _ground() -> np.ndarray:
     return np.load(data_dir() / "derived" / "gebco-2026" / "surface.30arcsec.npy", mmap_mode="r")
 
 
-def below(level: float, area: BaseGeometry, grid: Grid) -> np.ndarray:
-    """The finer cells of the hollow in `area` that lie below a level, as a mask."""
-    west, south, east, north = grid.box
-    parts = _ground().shape[1] / 360
-    lon = west + (np.arange(grid.shape[1] * FINER) + 0.5) / (grid.parts * FINER)
-    lat = north - (np.arange(grid.shape[0] * FINER) + 0.5) / (grid.parts * FINER)
+@lru_cache(maxsize=2)
+def _heights(box: Box, cells: int) -> np.ndarray:
+    """Today's heights at the finer cells of a grid. A sea of many levels asks for them a hundred times."""
+    west, _, _, north = box
+    grid, parts = Grid(box, cells), _ground().shape[1] / 360
+    lon = west + (np.arange(grid.shape[1] * FINER) + 0.5) / (cells * FINER)
+    lat = north - (np.arange(grid.shape[0] * FINER) + 0.5) / (cells * FINER)
     rows, columns = np.meshgrid((90 - lat) * parts - 0.5, (lon + 180) * parts - 0.5, indexing="ij")
     top, left = int(rows.min()) - 2, int(columns.min()) - 2
     window = np.array(_ground()[top : int(rows.max()) + 4, left : int(columns.max()) + 4], np.float32)
-    if grid.parts < parts:
+    if cells < parts:
         # The heights are whole metres, which on a plain are steps kilometres wide. Averaged over a cell they become a slope again.
-        window = ndimage.gaussian_filter(window, parts / grid.parts * 0.75)
-    heights = ndimage.map_coordinates(window, [rows - top, columns - left], order=1)
+        window = ndimage.gaussian_filter(window, parts / cells * 0.75)
+    return ndimage.map_coordinates(window, [rows - top, columns - left], order=1)
+
+
+def below(level: float, area: BaseGeometry, grid: Grid) -> np.ndarray:
+    """The finer cells of the hollow in `area` that lie below a level, as a mask."""
+    heights = _heights(tuple(grid.box), grid.parts)
     inside = rasterio.features.rasterize([area], heights.shape, transform=rasterio.transform.from_bounds(*grid.box, heights.shape[1], heights.shape[0])).astype(bool)
     pools, count = ndimage.label((heights < level) & inside)
     if count == 0:
