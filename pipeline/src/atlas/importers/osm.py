@@ -28,14 +28,14 @@ class Feature:
     shape: BaseGeometry
 
 
-def read(path: Path, box: tuple[float, float, float, float]) -> Iterator[Feature]:
-    """Every tagged line and area that touches a box of west, south, east and north."""
+def read(path: Path, box: tuple[float, float, float, float], keys: tuple[str, ...] = KEYS) -> Iterator[Feature]:
+    """Every line and area with one of the keys that touches a box of west, south, east and north."""
     window = shapely.box(*box)
     shapes = osmium.geom.WKBFactory()
     stream = (osmium.FileProcessor(osmium.io.File(str(path), "pbf"))
-              .with_areas(osmium.filter.KeyFilter(*KEYS))
+              .with_areas(osmium.filter.KeyFilter(*keys))
               .with_filter(osmium.filter.EmptyTagFilter())
-              .with_filter(osmium.filter.KeyFilter(*KEYS)))
+              .with_filter(osmium.filter.KeyFilter(*keys)))
     for thing in stream:
         if thing.is_node() or thing.is_relation():
             continue
