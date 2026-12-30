@@ -105,7 +105,7 @@ In a story that rests on witnesses, each time is the one that they gave.
 
 ## The ground of a battle
 
-The 15 battles that World at War tells on sites of their own were taken over from there, and are changed here from now on. Their ground (fields, woods, roads, houses, relief) still comes from those sites: `uv run atlas derive battlefields-2026`, after fetching it. The map draws it under the battle with the same `id` (`web/src/happenings/field/`), and the camera may then come close. Any other battle is played on the landscape, from 60 km up, or in the 3D city it names.
+The 15 battles that World at War tells on sites of their own were taken over from there, and are changed here from now on. Their ground (fields, woods, roads, houses, relief) still comes from those sites: `uv run atlas derive battlefields-2026`, after fetching it. The map draws it under the battle with the same `id` (`web/src/happenings/field/`), and the camera may then come close. Any other battle gets its ground from a file in `content/battlefields/`, whose README says how to write one. Without it, a battle is played on the landscape, from 60 km up, or in the 3D city it names.
 
 ## Check
 
