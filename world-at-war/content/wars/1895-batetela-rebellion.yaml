@@ -2,7 +2,7 @@ id: batetela-rebellion
 name: Batetela rebellion
 start: "1895-07"
 end: "1908"
-tier: C
+tier: B
 summary: "Three revolts of Tetela and Kusu soldiers of the Congo Free State’s army, the Force Publique, and the guerrilla war that followed them, from 1895 until 1901 or later. The Free State had recruited heavily among the Tetela of the Sankuru, Lomami and Maniema during the Congo Arab war of 1892–1894, in which their leader Ngongo Lutete changed sides and fought for the Free State. In September 1893 Ngongo was executed after a summary court-martial on a charge of treason that many of his followers considered false. In July 1895 the Tetela soldiers of the garrison at Luluabourg (Kananga) rose, killed one of their Belgian officers and marched off; Tetela soldiers from other posts joined them over the following years, and by October 1896 there were some 3,000–4,000 of them in the Kasai, the Lomami and Maniema. In 1897 about 1,300 Tetela and Kusu soldiers of Francis Dhanis’s expedition to the Upper Nile, described as the largest colonial force yet assembled in Africa, rose in the north-east of the Free State over harsh treatment and the execution of some of their chiefs, killed about ten Belgian officers and broke up the expedition, which was meant to claim the Fashoda region before the British and the French; Dhanis spent 1897 and 1898 fighting the rebel bands. On 17 April 1900 the garrison of the Shinkakasa fort, which guarded the river below the capital, Boma, also rose, fired on a ship moored in the river and threatened the town before it was overcome. The last bands, around Lake Kisale in northern Katanga, were defeated in 1901 by some accounts and in 1908 by others. Afterwards the colonial authorities mixed the peoples in every unit of the Force Publique so that no group was a majority. Free State and Belgian writers called the revolts mutinies; they are now counted among the most important anti-colonial revolts in the Congo’s history."
 countries: [cd]
 sides:
@@ -32,3 +32,171 @@ sources:
     url: https://en.wikipedia.org/wiki/Ngongo_Lutete
   - title: Francis Dhanis (Wikipedia)
     url: https://en.wikipedia.org/wiki/Francis_Dhanis
+  - title: "Les guerres contre Bula Matari, chapter III of Les soldats de Bula Matari (Bokundoli, in French)"
+    url: https://bokundoli.org/wp-content/uploads/2022/08/LES-SOLDATS-DE-BULA-MATARI-73-97.pdf
+  - title: "Mario Draper, The Force Publique and Frontier Warfare in the Late 19th Century Congo Free State (Historical Encounters 10, 2023)"
+    url: https://kar.kent.ac.uk/96627/
+  - title: "Hakim Maludi, La Force publique et les indigènes (African Security Sector Network, 2023, in French)"
+    url: https://www.africansecuritynetwork.org/assn/wp-content/uploads/2023/06/LA-FORCE-PUBLIQUE-ET-LES-INDIGENES-Aux-origines-des-mutineries-dans-les-forces-armees-congolaises.pdf
+  - title: "Révolte des Batetela de Luluabourg (Wikipédia, in French)"
+    url: https://fr.wikipedia.org/wiki/R%C3%A9volte_des_Batetela_de_Luluabourg
+steps:
+  - title: The garrison of Luluabourg
+    date: July 1895 – November 1896
+    when: "1895-07-04"
+    borders: "1895-07-04"
+    countries: [cd]
+    body:
+      - "Ngongo Lutete had won much of the war against the Arab traders for the Free State, and in September 1893 Belgian officers had him shot at Ngandu for treason. His guard of several hundred men was moved to Luluabourg. On 4 July 1895, at the morning roll call, the garrison rose and killed its commander, Captain Pelzer. The soldiers were owed pay, they had been flogged, and they had not forgotten Ngongo. Many peoples of the Kasai and the Lomami served in the revolt, although it is named after the Tetela."
+      - "About 400 mutineers marched east. At Kayeye on 16 August they killed Lieutenant Bohlen and took 50,000 cartridges. By way of Kabinda they reached Ngandu, their old home, where chiefs and villages supported them. A thousand men under Lothaire beat them near Ngandu on 18 October and again on 6 November. The survivors went south, and a last large fight in November 1896 broke them into small bands."
+    facts:
+      - [Rising at Luluabourg, "4 July 1895"]
+      - [Mutineers, "About 400; the figures differ"]
+      - [Battle near Ngandu, "18 October 1895"]
+    markers:
+      - kind: event
+        side: tt
+        name: Luluabourg (Kananga)
+        date: 4 July 1895
+        text: The garrison killed its commander and took the arms and the stores.
+        lonlat: [22.409, -5.895]
+        lp: b
+      - kind: battle
+        side: tt
+        name: Kayeye (approximate)
+        date: 16 August 1895
+        text: The rebels beat a supply column and took 50,000 cartridges.
+        lonlat: [23.7, -6.1]
+        lp: b
+      - kind: battle
+        side: cfs
+        name: Ngandu
+        date: 18 October 1895
+        text: Lothaire’s 1,000 men beat the rebels near the town where Ngongo Lutete had been shot.
+        lonlat: [24.977, -4.903]
+        lp: t
+    arrows:
+      - side: tt
+        label: Mutineers
+        phase: 1
+        via: [[22.5, -5.95], [23.1, -6.15], [23.6, -6.12]]
+      - side: tt
+        label: By Kabinda to Ngandu
+        phase: 2
+        via: [[23.85, -6.1], [24.5, -6.05], [24.85, -5.5], [24.95, -5.05]]
+      - side: cfs
+        label: Lothaire
+        phase: 3
+        via: [[26.5, -4.4], [25.8, -4.55], [25.1, -4.85]]
+      - side: tt
+        label: Survivors go south
+        phase: 4
+        via: [[25.1, -5.1], [25.5, -6.3], [25.9, -7.6]]
+  - title: Dhanis’s expedition breaks up
+    date: February 1897 – January 1901
+    when: "1897-02-14"
+    borders: "1897-02-14"
+    countries: [cd]
+    body:
+      - "King Leopold wanted the upper Nile. Francis Dhanis left Stanley Falls in September 1896 with about 3,000 men and marched north-east through the forest for more than 100 days. Food was taken from villages, and villagers were tied up and made to carry loads. Smallpox spread. On 14 February 1897 the vanguard rose at Ndirfi and killed about ten officers. On 18 March the rebels beat Dhanis himself. The aim of reaching the Nile by this road was given up."
+      - "“We rebelled because we were treated like slaves,” their leader Piani Kandolo said. The rebels moved south as an army with their families. Henry beat them on the Lindi in July 1897, but they went on by Lake Kivu to Uvira and took the post of Kabambare. They were beaten near there on 31 December 1898. In 1900 about 2,000 crossed into German East Africa, and the last group gave up west of Lake Tanganyika early in 1901."
+    facts:
+      - [Expedition, "About 3,000 soldiers, with their families and porters"]
+      - [Rising at Ndirfi, "14 February 1897"]
+      - [Crossed into German East Africa, "About 2,000 people, 1900"]
+    markers:
+      - kind: event
+        side: cfs
+        name: Stanley Falls (Kisangani)
+        date: September 1896
+        text: Dhanis’s expedition set out from here for the Nile.
+        lonlat: [25.206, 0.518]
+        lp: l
+      - kind: event
+        side: tt
+        name: Ndirfi (approximate)
+        date: 14 February 1897
+        text: The vanguard killed about ten of its officers. The sources place Ndirfi near Dungu or in the upper Ituri.
+        lonlat: [29.7, 3.3]
+        lp: l
+      - kind: battle
+        side: cfs
+        name: Lindi River (approximate)
+        date: 15 July 1897
+        text: Lieutenant Henry surprised and beat the main body of the rebels.
+        lonlat: [28.3, 0.6]
+        lp: l
+      - kind: battle
+        side: cfs
+        name: Kabambare
+        date: 31 December 1898
+        text: The rebels had taken the post. They were beaten about 20 km to the east.
+        lonlat: [27.692, -4.691]
+        lp: l
+    arrows:
+      - side: cfs
+        label: Dhanis
+        phase: 1
+        via: [[25.3, 0.65], [27.0, 1.35], [28.6, 2.1], [29.6, 3.1]]
+      - side: tt
+        label: Rebels go south
+        phase: 2
+        via: [[29.8, 3.0], [29.5, 1.8], [28.5, 0.75]]
+      - side: tt
+        label: By Lake Kivu to Uvira
+        phase: 3
+        via: [[28.6, 0.3], [28.7, -1.6], [28.95, -3.2]]
+      - side: tt
+        label: To Kabambare
+        phase: 4
+        via: [[29.0, -3.6], [28.6, -4.2], [27.85, -4.65]]
+  - title: Shinkakasa and the last bands
+    date: April 1900 – 1908
+    when: "1900-04-17"
+    borders: "1900-04-17"
+    countries: [cd]
+    body:
+      - "The fort of Shinkakasa guarded the river below Boma, the capital. Many of the soldiers who worked there were former mutineers, kept beyond the end of their terms. On 17 April 1900 they seized the fort’s arms and fired on the officers’ mess and on a steamer in the river. On the second night about 300 of them slipped away. The troops who entered found 70 in the fort, some 20 of them dead or wounded. A firing squad shot 18 men on 30 April, and others reached French territory."
+      - "In the south, bands from the first revolt lived around Lake Kisale and beyond. They bought powder and food from traders who came from Portuguese Angola, and local chiefs gave them shelter. In 1897 they had killed Lieutenant Burke and 25 of his men. Their chiefs Yamba-Yamba and Kimpuki fell, and in 1907 and 1908 the Free State cut the caravan road and broke up the last of them."
+    facts:
+      - [Rising at Shinkakasa, "17–19 April 1900"]
+      - [Executed, "18 men, 30 April 1900"]
+      - [Last campaign in the south, "1907–1908"]
+    markers:
+      - kind: event
+        side: tt
+        name: Shinkakasa
+        date: 17 April 1900
+        text: Soldiers held beyond their terms seized the fort below Boma for two days.
+        lonlat: [13.033, -5.857]
+        lp: r
+      - kind: battle
+        side: cfs
+        name: Lake Kisale
+        date: 1901–1908
+        text: The last bands lived near this lake in the marshes of the Lualaba.
+        lonlat: [26.496, -8.237]
+        lp: r
+    arrows:
+      - side: tt
+        label: Supplies from Angola
+        phase: 1
+        via: [[21.5, -10.9], [23.6, -10.0], [26.1, -8.5]]
+    areas:
+      - style: contested
+        side: tt
+        label: Country of the last bands (approximate)
+        polygon: [[24.8, -7.6], [25.8, -7.2], [26.9, -7.6], [27.2, -8.6], [26.4, -9.4], [25.2, -9.1]]
+outcome:
+  title: The Free State survives its own army
+  land: false                # the soldiers in revolt held no country that the map draws
+  countries: [cd]
+  body:
+    - "The Free State won, but it needed more than ten years, many campaigns and repeating pistols sent from Belgium. It lost its race to the Nile. There was no treaty with the rebels. Those who crossed into German East Africa were disarmed and gathered near Ujiji."
+    - "By one count Dhanis’s campaign took 25 fights and cost the lives of 20 Europeans and thousands of Africans. The villages through which the armies passed lost food, houses and people to both sides, and nobody recorded how many. The state then mixed men from different regions in every company, so that no group could rise together again. The 20th century remembered the mutineers first as traitors and later as early opponents of colonial rule. The sources mostly describe soldiers who had been cheated and beaten."
+  facts:
+    - [Result, "Free State victory after twelve years"]
+    - [Land, "No lasting change"]
+    - [Free State lost, "The expedition to the Nile, 20 Europeans and thousands of African soldiers and carriers"]
+    - [Rebel losses, "Not known; about 2,000 people went into exile"]
+    - [Treaties, "None"]

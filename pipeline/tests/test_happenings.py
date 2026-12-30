@@ -50,10 +50,23 @@ def test_days_follow_the_calendar_of_their_time():
     ({"view": {"center": [12.48, 41.89]}}, "either size_km or height"),
     ({"people": [{**EVENT["people"][0], "commander": "nobody"}]}, "no commander nobody"),
     ({"id": "another"}, "named after it"),
+    ({"days": False}, "no hours"),
+    ({"units": [{**EVENT["units"][0], "track": [{"t": "-44-03-15T10:00", "at": [12.48, 41.89], "route": "told"}]}]}, "a route is told only"),
 ])
 def test_faults_are_named(tmp_path, monkeypatch, changes, fault):
     _, faults = made(tmp_path, monkeypatch, **changes)
     assert len(faults) == 1 and fault in faults[0]
+
+
+def test_a_story_may_say_that_its_days_and_ways_are_not_known(tmp_path, monkeypatch):
+    track = [{"t": "-44-03-15T10:00", "at": [12.48, 41.89], "route": "told"}, {"t": "-44-03-15T11:00", "at": [12.49, 41.89]}]
+    found, faults = made(tmp_path, monkeypatch, clock=False, days=False, hypothetical=True, units=[{**EVENT["units"][0], "track": track}])
+    assert not faults
+    story = happenings.written(found[0])
+    assert (story["days"], story["hypothetical"]) == (False, True)
+    assert [point.get("sure") for point in story["units"][0]["track"]] == [True, None]
+    plain = happenings.written(made(tmp_path, monkeypatch)[0][0])
+    assert "days" not in plain and "hypothetical" not in plain
 
 
 @pytest.mark.parametrize("event, right", [

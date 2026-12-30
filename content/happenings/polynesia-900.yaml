@@ -1,0 +1,307 @@
+id: polynesia-900
+name: The settling of eastern Polynesia
+kind: voyage
+summary: >-
+  Between about 900 and 1300 people from Samoa and Tonga find and settle nearly every island in the eastern half of the Pacific, from Hawaii to
+  New Zealand and Rapa Nui. No name of a person or a canoe is known for certain. Radiocarbon, genes and tradition tell of the voyages.
+checked: true
+clock: false
+days: false
+hypothetical: true
+start: 900-01-01T08:00
+end: 1420-12-31T08:00
+view: {center: [-150, -10], size_km: [11000, 7200]}
+sides:
+  - {id: voyagers, name: Voyagers who find new islands, ink: orange}
+  - {id: between, name: Voyages between settled islands, ink: teal}
+
+places:
+  - {name: Tutuila, at: [-170.7, -14.295], text: "An island of Samoa. Its stone was wanted for adzes."}
+  - {name: Atiu, at: [-158.12, -20.0], text: "One of the southern Cook Islands. Its lake keeps the earliest traces."}
+  - {name: Mangaia, at: [-157.923, -21.921]}
+  - {name: Rarotonga, at: [-159.778, -21.235]}
+  - {name: Raiatea, at: [-151.44, -16.82], text: "Its old name is Havaii."}
+  - {name: Tahiti, at: [-149.417, -17.667]}
+  - {name: Nuku Hiva, at: [-140.133, -8.867], text: "One of the Marquesas Islands."}
+  - {name: Raivavae, at: [-147.664, -23.869]}
+  - {name: Mangareva, at: [-134.971, -23.11]}
+  - {name: Rapa Nui, at: [-109.35, -27.12], text: "Also called Easter Island."}
+  - {name: Ka Lae, at: [-155.681, 18.911], text: "The southern point of Hawaii."}
+  - {name: Castlepoint, at: [176.221, -40.899], text: "Here Kupe drives an octopus out of its cave, says tradition."}
+  - {name: Wairau Bar, at: [174.05, -41.498]}
+
+units:
+  - id: first-canoe
+    side: voyagers
+    name: A canoe from Samoa
+    type: ship
+    track:
+      - {t: 0900-06-01T08:00, at: [-170.750, -14.400], note: "A canoe leaves the islands where people have lived for ages and sails east."}
+      - {t: 0900-06-12T16:00, at: [-158.160, -20.020], note: "They land on an island without people."}
+      - {t: 1010-01-01T08:00, at: [-158.160, -20.020], state: gone}
+  - id: canoe-mangaia
+    side: voyagers
+    name: A canoe to Mangaia
+    type: ship
+    track:
+      - {t: 1010-07-01T08:00, at: [-158.160, -20.020]}
+      - {t: 1010-07-02T06:00, at: [-157.750, -21.000]}
+      - {t: 1010-07-03T01:00, at: [-157.970, -21.900]}
+      - {t: 1040-01-01T08:00, at: [-157.970, -21.900], state: gone}
+  - id: canoe-rarotonga
+    side: voyagers
+    name: A canoe to Rarotonga
+    type: ship
+    track:
+      - {t: 1015-07-01T08:00, at: [-158.160, -20.020]}
+      - {t: 1015-07-02T23:00, at: [-159.780, -21.180]}
+      - {t: 1040-01-01T08:00, at: [-159.780, -21.180], state: gone}
+  - id: canoe-tahiti
+    side: voyagers
+    name: A canoe to Raiatea and Tahiti
+    type: ship
+    track:
+      - {t: 1070-06-01T08:00, at: [-159.780, -21.180]}
+      - {t: 1070-06-05T10:00, at: [-155.000, -19.600]}
+      - {t: 1070-06-09T05:00, at: [-151.300, -16.840], note: "They settle on high islands with rivers and lagoons."}
+      - {t: 1072-06-01T08:00, at: [-151.300, -16.840]}
+      - {t: 1072-06-02T04:00, at: [-150.400, -17.300]}
+      - {t: 1072-06-02T20:00, at: [-149.620, -17.500]}
+      - {t: 1090-01-01T08:00, at: [-149.620, -17.500], state: gone}
+  - id: canoe-hawaii
+    side: voyagers
+    name: A canoe to Hawaii
+    type: ship
+    track:
+      - {t: 1095-05-01T08:00, at: [-149.620, -17.500], note: "They sail north, across the equator."}
+      - {t: 1095-05-02T05:00, at: [-149.127, -16.614]}
+      - {t: 1095-05-02T19:00, at: [-148.776, -15.990]}
+      - {t: 1095-05-03T03:00, at: [-148.590, -15.665]}
+      - {t: 1095-05-03T13:00, at: [-148.336, -15.233]}
+      - {t: 1095-05-03T23:00, at: [-148.068, -14.792]}
+      - {t: 1095-05-04T07:00, at: [-147.800, -14.500]}
+      - {t: 1095-05-12T11:00, at: [-147.000, -5.000]}
+      - {t: 1095-05-22T03:00, at: [-149.500, 6.000]}
+      - {t: 1095-06-03T06:00, at: [-155.700, 18.860], note: "They reach the southern point of Hawaii."}
+      - {t: 1140-01-01T08:00, at: [-155.700, 18.860], state: gone}
+  - id: canoe-raivavae
+    side: voyagers
+    name: A canoe to the south-east
+    type: ship
+    track:
+      - {t: 1160-07-01T08:00, at: [-149.620, -17.500]}
+      - {t: 1160-07-03T01:00, at: [-149.900, -19.500]}
+      - {t: 1160-07-04T05:00, at: [-149.288, -20.729]}
+      - {t: 1160-07-05T01:00, at: [-148.856, -21.598]}
+      - {t: 1160-07-05T11:00, at: [-148.629, -22.055]}
+      - {t: 1160-07-05T23:00, at: [-148.381, -22.552]}
+      - {t: 1160-07-06T03:00, at: [-148.278, -22.759]}
+      - {t: 1160-07-06T10:00, at: [-148.119, -23.078]}
+      - {t: 1160-07-06T15:00, at: [-148.011, -23.295]}
+      - {t: 1160-07-06T21:00, at: [-147.876, -23.565]}
+      - {t: 1160-07-07T03:00, at: [-147.750, -23.817]}
+      - {t: 1160-07-07T06:00, at: [-147.700, -23.930]}
+      - {t: 1175-06-01T08:00, at: [-147.700, -23.930]}
+      - {t: 1175-06-08T06:00, at: [-141.000, -25.200]}
+      - {t: 1175-06-14T21:00, at: [-134.850, -23.220], note: "They settle around the lagoon of Mangareva."}
+      - {t: 1195-01-01T08:00, at: [-134.850, -23.220], state: gone}
+  - id: canoe-marquesas
+    side: voyagers
+    name: A canoe to the Marquesas
+    type: ship
+    track:
+      - {t: 1165-11-01T08:00, at: [-149.620, -17.500], note: "They sail against the usual trade wind."}
+      - {t: 1165-11-03T22:00, at: [-148.200, -15.600]}
+      - {t: 1165-11-09T00:00, at: [-144.000, -12.000]}
+      - {t: 1165-11-15T10:00, at: [-140.100, -8.970], note: "They land on Nuku Hiva."}
+      - {t: 1183-01-01T08:00, at: [-140.100, -8.970], state: gone}
+  - id: canoe-america
+    side: voyagers
+    name: A canoe to South America and back
+    type: ship
+    track:
+      - {t: 1185-05-01T08:00, at: [-140.100, -8.970], note: "Perhaps a canoe sails on to the east."}
+      - {t: 1185-05-04T16:00, at: [-137.385, -8.895]}
+      - {t: 1185-05-07T04:00, at: [-135.314, -8.768]}
+      - {t: 1185-05-08T16:00, at: [-134.106, -8.643]}
+      - {t: 1185-05-10T11:00, at: [-132.656, -8.442]}
+      - {t: 1185-05-11T09:00, at: [-131.931, -8.299]}
+      - {t: 1185-05-13T03:00, at: [-130.527, -7.939]}
+      - {t: 1185-05-14T14:00, at: [-129.380, -7.601]}
+      - {t: 1185-05-17T02:00, at: [-127.464, -6.943]}
+      - {t: 1185-05-20T08:00, at: [-125.000, -6.000]}
+      - {t: 1185-06-14T06:00, at: [-105.000, -3.000]}
+      - {t: 1185-07-05T05:00, at: [-88.000, -2.600]}
+      - {t: 1185-07-13T09:00, at: [-81.400, -2.200], note: "Somebody meets the people of South America."}
+      - {t: 1185-11-01T08:00, at: [-81.400, -2.200], note: "They go back with the wind behind them, with sweet potatoes on board."}
+      - {t: 1185-11-11T15:00, at: [-95.000, -5.000]}
+      - {t: 1185-11-28T17:00, at: [-118.000, -8.000]}
+      - {t: 1185-12-13T16:00, at: [-138.300, -10.400], note: "They reach the southern Marquesas."}
+      - {t: 1200-01-01T08:00, at: [-138.300, -10.400], state: gone}
+  - id: canoe-rapa-nui
+    side: voyagers
+    name: Two canoes to Rapa Nui
+    type: ship
+    track:
+      - {t: 1205-08-01T08:00, at: [-134.850, -23.220], note: "The longest way of all to a single small island."}
+      - {t: 1205-08-06T15:00, at: [-130.300, -25.600]}
+      - {t: 1205-08-17T05:00, at: [-120.000, -28.000]}
+      - {t: 1205-08-27T19:00, at: [-109.320, -27.050], note: "They land on the beach of Anakena, says tradition."}
+      - {t: 1240-01-01T08:00, at: [-109.320, -27.050], state: gone}
+  - id: canoe-aotearoa
+    side: voyagers
+    name: A canoe to Aotearoa
+    type: ship
+    track:
+      - {t: 1255-10-15T08:00, at: [-159.780, -21.180], note: "They sail south-west, out of the tropics."}
+      - {t: 1255-10-26T07:00, at: [-172.000, -27.500]}
+      - {t: 1255-11-05T13:00, at: [176.000, -33.600]}
+      - {t: 1255-11-07T11:00, at: [174.700, -35.600]}
+      - {t: 1255-11-08T13:00, at: [175.600, -36.600], note: "They see a land far larger than any that their people know."}
+      - {t: 1285-01-10T08:00, at: [175.600, -36.600], note: "They sail on along the coast to the south."}
+      - {t: 1285-01-10T22:00, at: [175.962, -36.728]}
+      - {t: 1285-01-11T14:00, at: [176.319, -36.927]}
+      - {t: 1285-01-12T16:00, at: [176.900, -37.300]}
+      - {t: 1285-01-15T12:00, at: [178.800, -37.550]}
+      - {t: 1285-01-18T09:00, at: [178.100, -39.000]}
+      - {t: 1285-01-19T04:00, at: [177.878, -39.385]}
+      - {t: 1285-01-19T19:00, at: [177.628, -39.672]}
+      - {t: 1285-01-20T09:00, at: [177.388, -39.935]}
+      - {t: 1285-01-20T20:00, at: [177.211, -40.123]}
+      - {t: 1285-01-21T15:00, at: [176.874, -40.470]}
+      - {t: 1285-01-22T18:00, at: [176.400, -40.950]}
+      - {t: 1285-01-24T15:00, at: [175.450, -41.683]}
+      - {t: 1285-01-26T05:00, at: [174.350, -41.500], note: "They camp on a bank of stones at the mouth of the Wairau."}
+      - {t: 1320-01-01T08:00, at: [174.350, -41.500], state: gone}
+  - id: canoe-stone
+    side: between
+    name: A canoe with stone from Samoa
+    type: ship
+    track:
+      - {t: 1330-06-01T08:00, at: [-170.750, -14.400], note: "A canoe carries stone for adzes from Samoa."}
+      - {t: 1330-06-07T22:00, at: [-164.000, -18.600]}
+      - {t: 1330-06-13T13:00, at: [-157.970, -21.900], note: "The stone is worked on Mangaia."}
+      - {t: 1380-01-01T08:00, at: [-157.970, -21.900], state: gone}
+
+moments:
+  - t: 900-06-05T08:00
+    title: Beyond Samoa
+    view: {center: [-164.5, -17.5], size_km: [2300, 1500]}
+    body:
+      - "People have lived in Samoa and Tonga for nearly 2,000 years, and in all that time nobody has settled the islands further east. Now a drought that lasts for generations lies over this part of the Pacific."
+      - "Canoes begin to go east. Two hulls lie side by side, with a deck and a sail above them. They carry people, plants and animals over 800 to 1,200 km of open sea, without a map or an instrument. The navigators know the stars, the swell, the birds and the wind."
+    facts: [["Pace on this map", "90 to 150 km a day"]]
+    doubt: "No person and no canoe of these voyages is known. Every canoe and every way on this map stands for voyages that must have taken place. Whether the drought drove people out is a proposal of those who studied it, not a fact."
+  - t: 900-06-25T08:00
+    title: The lake on Atiu
+    view: {center: [-158.8, -20.8], size_km: [520, 350]}
+    body:
+      - "Atiu has a small lake, and its mud keeps the record. In a layer from about 900 lie the first traces of dung, from pigs or people. No such animal had lived here before."
+      - "For a century or two not much else changes. Perhaps people only visit. Then forest burns and soil washes into the lake, and from about 1100 the island is a farmed one."
+    facts: [["First dung in the lake", "800 to 1004"], ["Fire and erosion", "from about 1100"]]
+    doubt: "The traces cannot tell pigs from people. Other scholars trust only dates from seeds and twigs, and put the first settlers of eastern Polynesia in the 11th century."
+  - t: 1010-07-02T08:00
+    title: The southern Cook Islands
+    view: {center: [-158.8, -20.8], size_km: [520, 350]}
+    body:
+      - "On Mangaia people file their tools with pieces of coral. One of these has been dated to 1011, give or take six years. Around them live rats that came with the canoes."
+      - "From the genes of people who live today it seems that Rarotonga is the step from which the settlers go on. A few people leave each time, and their children lose a little of the variety that the parents had. So the order of the islands can be read."
+    facts: [["Coral tool on Mangaia", "1011 ± 6"]]
+  - t: 1070-06-03T08:00
+    title: Raiatea and Tahiti
+    view: {center: [-154.5, -18.9], size_km: [1500, 1000]}
+    body:
+      - "In the 11th century canoes reach the Society Islands. Here are high mountains, rivers and wide lagoons, and room for many people. The great voyages of the next two centuries probably start from here."
+      - "Raiatea was once called Havaii. In the traditions of the Maori the homeland across the sea is Hawaiki, and Hawaii has the same name. The temple of Taputapuatea on Raiatea later becomes a meeting place for islands far apart."
+    facts: [["Settled, by radiocarbon", "about 1025 to 1120"]]
+    doubt: "Hawaiki is also a land of spirits, where the dead go. Many traditions give the name, but none of them is a map."
+  - t: 1095-05-10T08:00
+    title: North over the equator
+    view: {center: [-152, 1], size_km: [6400, 4300]}
+    body:
+      - "Hawaii lies more than 4,000 km north of Tahiti. South of the equator other stars stand in the sky than north of it, and the canoe has to cross the belt of calms between the trade winds."
+      - "In 1976 the Hokulea, a double canoe built after old models, sails the way from Hawaii to Tahiti in 34 days. Her navigator, Mau Piailug from the Caroline Islands, uses no instruments. It shows that such a crossing can be made on purpose."
+    facts: [["One study of the dates", "1000 to 1100"], ["Another study", "1219 to 1266"]]
+    doubt: "The two studies choose different dates from Hawaii and disagree by about 200 years. The map takes the earlier one. Where the settlers came from is disputed too, and the Marquesas and Mangareva have been proposed."
+  - t: 1165-11-05T08:00
+    title: The Marquesas and Mangareva
+    view: {center: [-143, -16.5], size_km: [3300, 2200]}
+    body:
+      - "One group of canoes goes to the Marquesas in the north-east, another over the southern islands to Mangareva. On Nuku Hiva the oldest layers with traces of people are from the 12th century. In them lie plants and insects of a forest that later vanished."
+      - "The trade wind blows from the east most of the year, against the canoes. A study of old climates suggests that the winds changed in these centuries and let canoes sail east more easily."
+    facts: [["Nuku Hiva settled", "1129 to 1212"]]
+    doubt: "Another study puts all these islands into one great wave from about 1190 to 1290."
+  - t: 1185-05-10T08:00
+    title: The sweet potato
+    view: {center: [-110, -6], size_km: [7800, 5200]}
+    body:
+      - "The sweet potato comes from South America. Yet people grow it all over eastern Polynesia long before any European ship sails the Pacific."
+      - "Genes tell the same story. People of the Marquesas, Mangareva and other islands have a few ancestors who were Americans, most like the Zenu of today’s Colombia. The two families met once, in about 1150 to 1230."
+    facts: [["Earliest meeting, from genes", "about 1150"]]
+    doubt: "Nobody knows who crossed the ocean. The map shows Polynesians who sail to America and back. It may as well have been Americans who drifted west. Some botanists hold that the sweet potato came without people."
+  - t: 1205-08-05T08:00
+    title: Hotu Matua’s land
+    view: {center: [-122, -25.5], size_km: [3300, 2200]}
+    body:
+      - "Rapa Nui is a small island more than 2,500 km east of Mangareva. Its people tell how they came."
+      - "In the land of Marae Renga two brothers fight over who shall be chief, and Hotu Matua loses. A man named Haumaka dreams of a far island with three islets and a big hole. Six men go ahead and find it. Then Hotu Matua follows with two canoes tied together. “This was a bad land,” the six call out to him. He answers that they too come from a bad land."
+      - "He lands on the beach of Anakena, and his sons become the fathers of the clans."
+    facts: [["Settled, by genes", "about 1200"]]
+    doubt: "This is a tradition, as islanders told it to Katherine Routledge in 1914 and 1915. She calls such legends “suggestive” and no more. That the settlers came by way of Mangareva is what the genes suggest."
+  - t: 1255-10-25T08:00
+    title: Kupe’s octopus
+    view: {center: [-172, -29.5], size_km: [4300, 2900]}
+    body:
+      - "The Maori tell of Kupe of Hawaiki. He leaves his cousin to drown, takes the cousin’s wife Kuramarotini, and flees with her over the sea in her canoe Matahorua. He finds a land without people and sails all around it. In Cook Strait he fights a giant octopus and kills it with a trick and an axe. Then he goes home and tells the way."
+      - "Others follow, and many tribes of today trace their descent to one of the canoes. They call the country Aotearoa. The islands of eastern Polynesia are the last places on Earth fit to live in that people find, and this is the largest of them."
+    facts: [["North Island settled", "1250 to 1275"], ["Winds good for the voyage", "1140 to 1260"]]
+    doubt: "Kupe is a figure of tradition, and each tribe tells of him in its own way. This version was printed in 1855. Later writers gave him an exact year and made up a “Great Fleet” of 1350. Historians have rejected both since the 1960s."
+  - t: 1285-01-15T08:00
+    title: The land of the giant birds
+    view: {center: [175.8, -39.6], size_km: [1050, 700]}
+    body:
+      - "The South Island is reached a little later. It is colder than any place where these people have lived, and the garden plants of the tropics grow badly or not at all. But there are moa, giant birds without wings."
+      - "People hunt them, and burn much of the forest. Within one or two hundred years all moa are gone. The settlers learn to live in a new way, and become the Maori."
+    facts: [["South Island settled", "1280 to 1295"], ["Moa hunted", "1300 to 1415"]]
+    doubt: "The years come from a study of radiocarbon dates of 2022. That one canoe went on from north to south is made up for the map."
+  - t: 1330-06-05T08:00
+    title: Back and forth
+    view: {center: [-164.5, -18.5], size_km: [2300, 1500]}
+    body:
+      - "The islands stay in touch for a time. Stone from the quarries of Tutuila in Samoa has been dug up on Mangaia, 1,600 km away, where people made adzes of it."
+      - "On the coast of New Zealand a large piece of a sailing canoe from about 1400 has been found. It was built there, and a sea turtle is carved on its side, which ties it to the art of the other islands."
+    facts: [["Stone carried", "1,600 km"], ["The canoe of Anaweka", "about 1400"]]
+    doubt: "The year of this voyage is an estimate. The stone shows that it travelled, and not whether one canoe carried it all the way."
+  - t: 1400-01-01T08:00
+    title: A third of the Earth
+    view: {center: [-150, -10], size_km: [11000, 7200]}
+    body:
+      - "In about 400 years people have settled an ocean that covers a third of the globe. From New Zealand to Hawaii and Rapa Nui their languages and customs remain much alike."
+      - "In 1769 James Cook takes the navigator Tupaia of Raiatea on board. He draws a chart of the islands around his home for the English, and in New Zealand he talks with the people in his own tongue. For Cook it is a riddle how one nation could have spread so far."
+    facts: [["Voyage of Tupaia with Cook", "1769"]]
+
+notes:
+  - "No text tells of these voyages, and no person or canoe is known from the time. The canoes on the map stand for many voyages. Their ways are hypothetical and follow only the order in which islands were settled."
+  - "Three kinds of evidence are brought together. Radiocarbon dates come from seeds, twigs, bones and lake mud. Genes of islanders of today show who descends from whom. Traditions were handed down by word of mouth and written down in the 19th and 20th centuries. The story names each tradition as one, and its people are not marked on the map."
+  - "The studies disagree about the years, above all for Hawaii. Wilmshurst and others (2011) accept only dates from short-lived plants, and get two late waves: the Society Islands from about 1025 and everything else from about 1190. Studies of lake mud and other models give earlier years for the first arrivals. The years here are taken from the study that each moment names, and may be off by a century."
+  - "The canoes go at 90 to 150 km a day, about as fast as the Hokulea in 1976."
+  - "For this story the studies of Atiu, of the sweet potato, of Hawaii, of Nuku Hiva and of New Zealand were read in full or in part, and the others only in their summaries."
+sources:
+  - {title: "Sear and others, Human settlement of East Polynesia earlier, incremental, and coincident with prolonged South Pacific drought, PNAS 117, 2020", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7183181/"}
+  - {title: "Wilmshurst, Hunt, Lipo and Anderson, High-precision radiocarbon dating shows recent and rapid initial human colonization of East Polynesia, PNAS 108, 2011 (summary)", url: "https://doi.org/10.1073/pnas.1015876108"}
+  - {title: "Ioannidis and others, Paths and timings of the peopling of Polynesia inferred from genomic networks, Nature 597, 2021 (summary)", url: "https://doi.org/10.1038/s41586-021-03902-8"}
+  - {title: "Ioannidis and others, Native American gene flow into Polynesia predating Easter Island settlement, Nature 583, 2020", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8939867/"}
+  - {title: "Athens, Rieth and Dye, A paleoenvironmental and archaeological model-based age estimate for the colonization of Hawaii, American Antiquity 79, 2014", url: "https://www.tsdye.online/an-archaeologist-reads/reprints/am-ant-colonization/Athens_et_al_2014.pdf"}
+  - {title: "Allen, Lewis and Porch, Lost bioscapes, Nuku Hiva, Marquesas Islands, PLOS ONE 17, 2022", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8967401/"}
+  - {title: "Bunbury, Petchey and Bickler, A new chronology for the Maori settlement of Aotearoa, PNAS 119, 2022", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9674228/"}
+  - {title: "Goodwin, Browning and Anderson, Climate windows for Polynesian voyaging to New Zealand and Easter Island, PNAS 111, 2014 (summary)", url: "https://doi.org/10.1073/pnas.1408918111"}
+  - {title: "Weisler and Kirch, Interisland and interarchipelago transfer of stone tools in prehistoric Polynesia, PNAS 93, 1996 (summary)", url: "https://doi.org/10.1073/pnas.93.4.1381"}
+  - {title: "Johns, Irwin and Sung, An early sophisticated East Polynesian voyaging canoe discovered on New Zealand’s coast, PNAS 111, 2014 (summary)", url: "https://doi.org/10.1073/pnas.1408491111"}
+  - {title: "George Grey, Polynesian Mythology and Ancient Traditional History of the New Zealand Race, 1855, The Emigration of Turi", url: "https://archive.org/details/polynesianmythol00greyuoft"}
+  - {title: "Katherine Routledge, The Mystery of Easter Island, 1919, First arrival on the island", url: "https://www.gutenberg.org/ebooks/69807"}
+  - {title: "Hokulea (Wikipedia)", url: "https://en.wikipedia.org/wiki/Hōkūleʻa"}
+  - {title: "Polynesian navigation (Wikipedia)", url: "https://en.wikipedia.org/wiki/Polynesian_navigation"}
+  - {title: "Kupe (Wikipedia)", url: "https://en.wikipedia.org/wiki/Kupe"}
+  - {title: "Māori migration canoes (Wikipedia)", url: "https://en.wikipedia.org/wiki/Māori_migration_canoes"}
+  - {title: "Hawaiki (Wikipedia)", url: "https://en.wikipedia.org/wiki/Hawaiki"}
+  - {title: "Taputapuatea marae (Wikipedia)", url: "https://en.wikipedia.org/wiki/Taputapuatea_marae"}
