@@ -12,7 +12,7 @@ From about 11,500 to 5,000 years ago the Sahara had grass, trees and lakes. Here
 - when: how many dated pollen sites in the Sahara north of 18 N have pollen of plants that grow no further north than the
   Sahel or the Sudan, in each period, compared with 6,000 years ago.
 
-Lake Chad, then the largest lake in Africa, is the ground below its old shore. The renderer finds that shore in the terrain.
+Lake Chad, then the largest lake in Africa, is in content/shores/lake-chad.yaml.
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
-from scipy.ndimage import binary_dilation, distance_transform_edt, label
+from scipy.ndimage import distance_transform_edt
 
 from atlas.fetch import load_lock, raw_path
 from atlas.importers import beyer, biome6000, namphora
@@ -99,23 +99,6 @@ BIOME_CLASSES = {
 }
 # BIOME 6000's sites whose colours stand for each biome today: northern Africa and Arabia, and on to the equator.
 PALETTE_SOUTH, PALETTE_NORTH = 0, 37
-
-# Lake Chad at its largest, from 11,500 to 5,000 years ago (Armitage et al. 2015, doi:10.1073/pnas.1417655112). A slice stands
-# for 500 years on both sides, so the one for 5,000 years ago would keep the lake 500 years too long, into the time of the
-# first states.
-CHAD_KA = range(6, 12)
-# The height of its highest shore in metres, which is also the sill of the Mayo Kebbi, where it spilled towards the Benue:
-# 325 ± 5 m (Schuster et al. 2005, doi:10.1016/j.quascirev.2005.02.001; Leblanc et al. 2006,
-# doi:10.1016/j.palaeo.2006.01.003). Below it the terrain holds 340,000 km², as Leblanc et al. found. Drake and Bristow (2006,
-# doi:10.1191/0959683606hol981rr) put the main shore at 329 m, which in this terrain spills over the sill.
-CHAD_SHORE = 325
-# The class that a click on the map names for the lake. The model's own classes run from 0 to 28.
-LAKE = 39
-CLASSES = {LAKE: "Lake"}
-# A place that lay under it: the Bodélé, its deepest part.
-CHAD = (16.8, 17.5)
-# Metres of lake level per step of the image that holds it.
-LEVEL_STEP = 2.5
 
 
 def needs_rain(taxon: namphora.Taxon) -> bool:
@@ -303,26 +286,6 @@ def highest(heights: np.ndarray, latitude: float, longitude: float) -> float:
     return float(np.max(heights[max(row - reach, 0) : row + reach + 1, column - reach : column + reach + 1]))
 
 
-def chad_level(heights: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """The lake's level in metres on the half-degree grid around its basin, and 0 elsewhere. The margin of one cell lets
-    the renderer draw the whole shore, and leaves out low ground that the water did not reach. Also which cells are mostly lake."""
-    rows, columns = beyer.SHAPE
-    k = heights.shape[0] // rows
-    row, column = (int(v) for v in cells_at(*CHAD))
-    reach = 30
-    part = np.asarray(heights[(row - reach) * k : (row + reach) * k, (column - reach) * k : (column + reach) * k])
-    parts, _ = label(part < CHAD_SHORE)
-    lake = parts == parts[reach * k + k // 2, reach * k + k // 2]
-    if not lake[reach * k + k // 2, reach * k + k // 2] or lake[[0, -1]].any() or lake[:, [0, -1]].any():
-        raise ValueError("the basin of Lake Chad does not hold water at its old shore")
-    covered = lake.reshape(2 * reach, k, 2 * reach, k).mean(axis=(1, 3))
-    out, mostly = np.zeros(beyer.SHAPE, np.float32), np.zeros(beyer.SHAPE, bool)
-    around = np.s_[row - reach : row + reach, column - reach : column + reach]
-    out[around][binary_dilation(covered > 0, np.ones((3, 3)))] = CHAD_SHORE
-    mostly[around] = covered > 0.5
-    return out, mostly
-
-
 @dataclass(frozen=True)
 class GreenSahara:
     colour: np.ndarray
@@ -332,8 +295,6 @@ class GreenSahara:
     sure: np.ndarray
     area: np.ndarray
     share: dict[int, float]
-    level: np.ndarray
-    mostly_lake: np.ndarray
     # A unit vector in colour from plant cover towards bare desert.
     drier: np.ndarray
     # The share of each cell where today's picture shows watered fields rather than what the rain grows, from 0 to 1.
@@ -363,13 +324,9 @@ class GreenSahara:
         fading = excess / (np.linalg.norm(out, axis=-1) + HUE_KEPT)
         return (out - excess[..., None] * self.drier) * (1 - fading)[..., None]
 
-    def lake(self, age_ka: int) -> np.ndarray:
-        return self.level if age_ka in CHAD_KA else np.zeros_like(self.level)
-
     def classes(self, age_ka: float, biome: np.ndarray) -> np.ndarray:
         """The model's classes, with those of the evidence where it counts for at least half of the colour."""
-        out = np.where((self.share_at(age_ka) * self.sure >= 0.5) & (biome != beyer.WATER), self.kind, biome)
-        return np.where(self.mostly_lake, LAKE, out).astype(np.uint8) if age_ka in CHAD_KA else out.astype(np.uint8)
+        return np.where((self.share_at(age_ka) * self.sure >= 0.5) & (biome != beyer.WATER), self.kind, biome).astype(np.uint8)
 
 
 def records() -> list[SourceRecord]:
@@ -397,7 +354,7 @@ def load(data_dir: Path, now: beyer.Slice, natural: np.ndarray, heights: np.ndar
     colours = on_land(natural, land)
     sites = evidence(data, biomes, analogues, colours, lambda latitude, longitude: highest(heights, latitude, longitude))
     counts = dict(zip(beyer.AGES_KA, wet_sites_by_age(data.fossil, data.taxa, beyer.AGES_KA)))
-    return GreenSahara(*spread(sites, mean_heights(heights)), shares(counts), *chad_level(heights), drier(palette(biomes, colours)),
+    return GreenSahara(*spread(sites, mean_heights(heights)), shares(counts), drier(palette(biomes, colours)),
                        np.clip(irrigated / WATERED, 0, 1))
 
 

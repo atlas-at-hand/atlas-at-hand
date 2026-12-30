@@ -190,6 +190,11 @@ points read off Figure 1 of C. Zoccarato, P. S. J. Minderhoud and P. Teatini
 old bay are outlines made by a script from the GEBCO_2026 Grid. The shores of the
 Chao Phraya plain are the project's own lines, after points read by eye off maps
 of T. Hutangkura (2014), of which no line is traced.
+The lakes of the Basin of Mexico in 1803 are taken by a script from Figure 2 of the
+paper doi:10.3389/fenvs.2023.1217343 in Frontiers in Environmental Science 11 (2023),
+CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), which redraws Humboldt's map,
+and are changed: smoothed and joined to the shores of the atlas's Mexico City. Its other old
+shores, and all of Lake Chad's, are contours of the GEBCO_2026 Grid, changed.
 The shores of Ionia and the bay of Troy are the project's own lines. Single places
 on the fronts of the Maeander's delta were read by eye off a map after Müllenhoff
 (2005), of which no line is traced, and the foot of the hills beside the

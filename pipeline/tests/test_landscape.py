@@ -146,6 +146,10 @@ def test_the_water_of_a_lake_with_shores_of_its_own_becomes_ground():
     gone = landscape.lake_beds(picture, heights, [region])
     assert gone[clear].all() and gone[green].all()
     assert not gone[pond].any() and not gone[high].any() and not gone[outside].any()
+    # Where the green is reeds, only the open water goes.
+    reeds = region.model_copy(update={"natural_earth": region.natural_earth.model_copy(update={"reeds": True})})
+    gone = landscape.lake_beds(picture, heights, [reeds])
+    assert gone[clear].all() and not gone[green].any()
 
 
 def test_a_change_is_stored_around_the_middle(tmp_path):

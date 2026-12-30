@@ -228,6 +228,8 @@ class Kept(Strict):
     rivers: list[Text] = []
     # Lakes that lie in this area, also those that World at War dates.
     lakes: Ring | None = None
+    # Whether reeds stand around these lakes, whose green the satellite picture keeps. Else green there is shallow water.
+    reeds: bool = False
 
 
 class Region(Strict):
