@@ -115,6 +115,16 @@ sources:
     url: https://en.wikipedia.org/wiki/Financial_costs_of_the_Seven_Years%27_War
   - title: Pomeranian War (Wikipedia)
     url: https://en.wikipedia.org/wiki/Pomeranian_War
+  - title: "Jean-Baptiste-Donatien de Vimeur de Rochambeau, Mémoires militaires, historiques et politiques, volume 1 (1809)"
+    url: https://archive.org/details/mmoiresmilitai06172roch
+  - title: "Charles Ross (ed.), Correspondence of Charles, First Marquis Cornwallis, volume 1 (1859)"
+    url: https://archive.org/details/correspondenceof01corn
+  - title: Battle of Kloster Kampen (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Kloster_Kampen
+  - title: Battle of Villinghausen (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Villinghausen
+  - title: Battle of Wilhelmsthal (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Battle_of_Wilhelmsthal
 steps:
   - title: Saxony overrun, Lobositz and Pirna
     date: August – October 1756
@@ -548,18 +558,96 @@ steps:
         date: 15 February 1763
         text: Austria, Prussia and Saxony made peace on the basis of the borders of 1756 at this hunting lodge near Wermsdorf.
         lonlat: [12.94, 51.278]
-  - title: Minorca and Portugal
-    date: 1756–1763
-    when: "1762-05-05"
-    borders: "1763-02-10"
-    countries: [es, pt, gb, fr]
+  - title: The war in western Germany
+    date: 1758–1762
+    when: "1760-10-16"
+    borders: "1760-10-16"
+    countries: [de, fr, gb]
+    commanders: [comte-de-rochambeau, charles-cornwallis]
+    body:
+      - "Year after year French armies crossed the Rhine to take Hanover, and Ferdinand of Brunswick, with Hanoverian, Hessian, Brunswick and British troops, drove them back. He beat them at Krefeld in June 1758 and at Minden in August 1759. In October 1760 his nephew, the Hereditary Prince of Brunswick, besieged Wesel. When a French army came to save it he tried to surprise its camp at Kloster Kampen before dawn on 16 October. The Auvergne regiment held on in the dark until help came. It lost 58 of its 80 officers and more than 800 men, and its colonel, the comte de Rochambeau, gave orders with a bullet in his thigh while two soldiers held him up. The siege was given up."
+      - "On 15 and 16 July 1761 two French armies attacked Ferdinand at Vellinghausen. Their marshals, Broglie and Soubise, did not act together, and each blamed the other for the defeat. Rochambeau held the hamlet of Landskron through the night with six battalions. On the other side a British officer of twenty-two, Charles Cornwallis, led the 12th Foot. Twenty years later the two men met again at Yorktown. The last battles were fought in Hesse in 1762, at Wilhelmsthal and round Kassel, which the French gave up in November."
+      - "The armies lived off the country. Rochambeau wrote of moving on after the French had “eaten up Hesse” and then “exhausted the county of Mark”, and he meant the grain and the cattle of the farmers there. Hesse was taken and lost several times over."
+    facts:
+      - [Battle of Kloster Kampen, "15 or 16 October 1760 by different accounts, French victory"]
+      - [Battle of Vellinghausen, "15 – 16 July 1761, allied victory"]
+      - [Losses at Vellinghausen, "about 1,400 allies and 5,000 French (estimates)"]
+      - [Kassel surrenders to the allies, "November 1762"]
+    markers:
+      - kind: battle
+        side: gb
+        name: Battle of Krefeld
+        date: 23 June 1758
+        text: Ferdinand crossed the Rhine and beat the Comte de Clermont. Rochambeau’s brigade held a wood for more than an hour without help and then covered the retreat.
+        lonlat: [6.567, 51.333]
+        lp: b
+      - kind: battle
+        side: fr
+        name: Battle of Kloster Kampen
+        date: 16 October 1760
+        text: A night attack on the French camp by the abbey of Kamp failed. The Chevalier d’Assas of the Auvergne regiment was killed as he called out that the enemy was there.
+        lonlat: [6.52, 51.50]
+        lp: l
+      - kind: held
+        side: fr
+        name: Wesel
+        date: October 1760
+        text: The fortress on the Rhine was saved by the battle at Kloster Kampen.
+        lonlat: [6.62, 51.66]
+        lp: t
+      - kind: battle
+        side: gb
+        name: Battle of Vellinghausen
+        date: 15 – 16 July 1761
+        text: Broglie and Soubise had more men than Ferdinand, but they attacked one after the other and were beaten.
+        lonlat: [7.96, 51.69]
+      - kind: battle
+        side: gb
+        name: Battle of Wilhelmsthal
+        date: 24 June 1762
+        text: The allies surprised the French north of Kassel. Cornwallis’s regiment was in the thick of the fight.
+        lonlat: [9.41, 51.39]
+        lp: t
+      - kind: siege
+        side: gb
+        name: Kassel
+        date: 1762
+        text: The allies besieged the capital of Hesse-Kassel, and the French garrison gave it up in November.
+        lonlat: [9.49, 51.31]
+        lp: b
+    arrows:
+      - side: gb
+        label: The Hereditary Prince
+        phase: 1
+        via: [[7.62, 51.95], [7.1, 51.8], [6.66, 51.69], [6.55, 51.53]]
+      - side: fr
+        label: Castries
+        phase: 1
+        via: [[6.95, 50.93], [6.68, 51.2], [6.53, 51.47]]
+      - side: fr
+        label: Broglie
+        phase: 2
+        via: [[8.75, 51.71], [8.35, 51.6], [8.0, 51.67]]
+      - side: fr
+        label: Soubise
+        phase: 2
+        via: [[7.47, 51.51], [7.69, 51.54], [7.9, 51.64]]
+      - side: gb
+        label: Ferdinand, 1762
+        phase: 3
+        via: [[9.3, 51.6], [9.4, 51.45], [9.47, 51.34]]
+  - title: Minorca
+    date: April – June 1756
+    when: "1756-05-20"
+    borders: "1756-06-29"
+    countries: [es, fr, gb]
+    commanders: [comte-de-rochambeau]
     body:
       - The war between Britain and France had begun in the Mediterranean, months before Frederick invaded Saxony. On 18 April 1756 a French army of some 15,000 men under the Duke of Richelieu landed on Minorca, British since 1708, and besieged Fort St Philip, which guarded Port Mahon. Admiral John Byng, sent with a fleet to relieve it, fought an indecisive battle with the French fleet off the island on 20 May and then sailed back to Gibraltar, and the garrison surrendered on 29 June. Byng was court-martialled for failing to do his utmost and shot on the deck of a warship at Portsmouth in March 1757, “to encourage the others”, as Voltaire put it in Candide.
-      - Spain joined France in January 1762 under the Bourbon Family Compact, and when Portugal, Britain’s ally, refused to close its ports to British ships, Spanish armies invaded it on 5 May. A first army of 22,000 took Miranda do Douro, Bragança and Chaves in Trás-os-Montes, but peasant bands cut its supplies and it fell back. Britain sent some 7,000 troops, and the Count of Schaumburg-Lippe took command of the reorganised Portuguese army. A second, Franco-Spanish army under the Count of Aranda took Almeida in August and pushed towards Abrantes. The allies raided the Spanish bases at Valencia de Alcántara and Vila Velha, peasants stripped the country bare, and hunger, sickness and desertion broke the invaders; a British report put their losses at 30,000. A truce followed in December. By the Treaty of Paris of 10 February 1763 Spain gave back its conquests, Britain returned Havana, taken from Spain in 1762, in exchange for Florida, and France handed Minorca back to Britain.
+      - "The siege was hard work before it was a fight. The French guns were landed at Ciutadella, at the far end of the island. Rochambeau, a colonel of thirty, had to bring them to Mahon, some on small ships along the coast and some behind oxen on the road, and by 14 May all of them stood before the fort. By his account the French lost about 1,500 men killed and wounded before it fell."
     facts:
       - [Fort St Philip surrenders, "29 June 1756"]
-      - [Spanish invasion of Portugal, "5 May – 24 November 1762"]
-      - [Treaty of Paris, "10 February 1763: Minorca returned to Britain"]
+      - [French killed and wounded, "about 1,500 (Rochambeau)"]
     markers:
       - kind: event
         side: fr
@@ -579,6 +667,26 @@ steps:
         date: 20 April – 29 June 1756
         text: The garrison under Lieutenant-Governor William Blakeney, then in his eighties, held out for more than two months and marched out with the honours of war.
         lonlat: [4.3, 39.871]
+    arrows:
+      - side: fr
+        label: Richelieu
+        phase: 1
+        via: [[5.93, 43.1], [4.7, 41.6], [3.87, 40.03]]
+      - side: gb
+        label: Byng
+        phase: 2
+        via: [[-5.35, 36.13], [-1.0, 37.1], [2.8, 39.2], [4.4, 39.72]]
+  - title: The invasion of Portugal
+    date: 1762–1763
+    when: "1762-05-05"
+    borders: "1763-02-10"
+    countries: [es, pt, gb, fr]
+    body:
+      - Spain joined France in January 1762 under the Bourbon Family Compact, and when Portugal, Britain’s ally, refused to close its ports to British ships, Spanish armies invaded it on 5 May. A first army of 22,000 took Miranda do Douro, Bragança and Chaves in Trás-os-Montes, but peasant bands cut its supplies and it fell back. Britain sent some 7,000 troops, and the Count of Schaumburg-Lippe took command of the reorganised Portuguese army. A second, Franco-Spanish army under the Count of Aranda took Almeida in August and pushed towards Abrantes. The allies raided the Spanish bases at Valencia de Alcántara and Vila Velha, peasants stripped the country bare, and hunger, sickness and desertion broke the invaders; a British report put their losses at 30,000. A truce followed in December. By the Treaty of Paris of 10 February 1763 Spain gave back its conquests, Britain returned Havana, taken from Spain in 1762, in exchange for Florida, and France handed Minorca back to Britain.
+    facts:
+      - [Spanish invasion of Portugal, "5 May – 24 November 1762"]
+      - [Treaty of Paris, "10 February 1763: Minorca returned to Britain"]
+    markers:
       - kind: taken
         side: es
         name: Miranda do Douro
@@ -605,21 +713,13 @@ steps:
         lonlat: [-7.67, 39.655]
         lp: l
     arrows:
-      - side: fr
-        label: Richelieu
-        phase: 1
-        via: [[5.93, 43.1], [4.7, 41.6], [3.87, 40.03]]
-      - side: gb
-        label: Byng
-        phase: 2
-        via: [[-5.35, 36.13], [-1.0, 37.1], [2.8, 39.2], [4.4, 39.72]]
       - side: es
         label: Sarria
-        phase: 3
+        phase: 1
         via: [[-5.75, 41.5], [-6.27, 41.5], [-6.76, 41.8], [-7.47, 41.74]]
       - side: es
         label: Aranda
-        phase: 4
+        phase: 2
         via: [[-6.53, 40.6], [-6.9, 40.72], [-7.2, 40.2], [-7.49, 39.82]]
     areas:
       - style: gained

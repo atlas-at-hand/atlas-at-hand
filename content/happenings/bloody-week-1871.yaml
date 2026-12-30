@@ -1,0 +1,671 @@
+id: bloody-week-1871
+name: The Bloody Week of the Paris Commune
+kind: event
+checked: false
+city: paris
+war: paris-commune
+step: 2
+streets: true
+summary: >-
+  For two months Paris has been ruled by the Commune, a council that the city elected against its government. On 21 May 1871 the government’s army
+  comes in through an empty gate. In eight days it takes the city street by street and shoots thousands of prisoners. The Commune’s men burn
+  palaces and shoot about a hundred hostages. Historians still argue about how many died.
+start: 1871-05-21T14:00
+end: 1871-05-28T19:00
+view: {center: [2.3400, 48.8600], height: 5200, tilt: 45, heading: 0}
+sides:
+  - {id: commune, name: The Commune and its National Guard, ink: red}
+  - {id: army, name: The army of the government at Versailles, ink: blue}
+  - {id: hostages, name: Hostages of the Commune, ink: purple}
+  - {id: prisoners, name: Prisoners of the army, ink: orange}
+  - {id: others, name: Other people of Paris, ink: slate}
+  - {id: fires, name: Fires, ink: none}
+
+places:
+  - {name: The empty gate, at: [2.2570, 48.8380], text: "The gate of Saint-Cloud at the Point-du-Jour, in the south-west corner of the city wall."}
+  - {name: Rue des Rosiers, at: [2.3440, 48.8871], text: "On 18 March, the first day of the revolt, two generals were shot at number 6. The street is now the Rue du Chevalier-de-La-Barre."}
+  - {name: Place Blanche, at: [2.3325, 48.8838]}
+  - {name: Place du Château-d’Eau, at: [2.3638, 48.8675], text: "Today it is the Place de la République."}
+  - {name: Town hall of the 11th district, at: [2.3795, 48.8580], text: "The last seat of the Commune, from 24 May."}
+  - {name: La Roquette, at: [2.3865, 48.8556], text: "The prison for men condemned to death or hard labour. The Commune keeps its hostages in it."}
+  - {name: Rue Haxo, at: [2.4025, 48.8745], text: "A group of houses and gardens at number 85, the last headquarters of the National Guard."}
+  - {name: The wall, at: [2.4000, 48.8597], text: "The corner of the cemetery of Père-Lachaise that is now called the Mur des Fédérés."}
+  - {name: Butte-aux-Cailles, at: [2.3515, 48.8278]}
+  - {name: Rue Ramponeau, at: [2.3800, 48.8712]}
+
+units:
+  - id: fire-finance
+    side: fires
+    name: The Ministry of Finance
+    named: false
+    type: fire
+    track:
+      - {t: 1871-05-22T18:00, at: [2.3272, 48.8655], facing: 0, frontage_m: 30, depth_m: 30, state: engaged, note: "The Ministry of Finance burns. By the Commune’s account the army’s shells did it, and its own firemen put it out. The next day it burns again, to the ground."}
+      - {t: 1871-05-23T20:00, at: [2.3272, 48.8655], facing: 0, frontage_m: 90, depth_m: 70, state: engaged}
+      - {t: 1871-05-25T12:00, at: [2.3272, 48.8655], facing: 0, frontage_m: 90, depth_m: 70, state: destroyed}
+      - {t: 1871-05-28T19:00, at: [2.3272, 48.8655], facing: 0, frontage_m: 90, depth_m: 70, state: destroyed}
+  - id: fire-royale
+    side: fires
+    name: Rue Royale
+    named: false
+    type: fire
+    track:
+      - {t: 1871-05-23T14:00, at: [2.3236, 48.8681], facing: 20, frontage_m: 25, depth_m: 25, state: engaged, note: "Soldiers fire from the upper windows down on the barricade in the Rue Royale. Its commander, Brunel, has the houses set alight."}
+      - {t: 1871-05-23T20:00, at: [2.3236, 48.8681], facing: 20, frontage_m: 60, depth_m: 120, state: engaged}
+      - {t: 1871-05-24T18:00, at: [2.3236, 48.8681], facing: 20, frontage_m: 60, depth_m: 120, state: destroyed, note: "In the ruins lie people who had hidden in a cellar. It seems that seven of them suffocated."}
+      - {t: 1871-05-28T19:00, at: [2.3236, 48.8681], facing: 20, frontage_m: 60, depth_m: 120, state: destroyed}
+  - id: fire-lille
+    side: fires
+    name: Rue de Lille
+    named: false
+    type: fire
+    track:
+      - {t: 1871-05-23T17:00, at: [2.3247, 48.8606], facing: 20, frontage_m: 60, depth_m: 50, state: engaged, note: "Guardsmen give up the palace of the Legion of Honour and set it on fire."}
+      - {t: 1871-05-23T22:00, at: [2.3264, 48.8598], facing: 20, frontage_m: 300, depth_m: 110, state: engaged, note: "The Court of Accounts burns, and the houses of the Rue de Lille behind it."}
+      - {t: 1871-05-24T20:00, at: [2.3264, 48.8598], facing: 20, frontage_m: 300, depth_m: 110, state: destroyed}
+      - {t: 1871-05-28T19:00, at: [2.3264, 48.8598], facing: 20, frontage_m: 300, depth_m: 110, state: destroyed}
+  - id: fire-tuileries
+    side: fires
+    name: The Tuileries
+    named: false
+    type: fire
+    track:
+      - {t: 1871-05-23T22:00, at: [2.33160, 48.86248], facing: 296, frontage_m: 60, depth_m: 30, state: engaged}
+      - {t: 1871-05-23T23:00, at: [2.33160, 48.86248], facing: 296, frontage_m: 250, depth_m: 40, state: engaged, note: "Flames stand in a hundred windows of the palace. The Seine is red with their light."}
+      - {t: 1871-05-24T02:00, at: [2.33160, 48.86248], facing: 296, frontage_m: 270, depth_m: 45, state: engaged, note: "Powder under the great dome explodes, and it falls in."}
+      - {t: 1871-05-25T22:00, at: [2.33160, 48.86248], facing: 296, frontage_m: 270, depth_m: 45, state: destroyed}
+      - {t: 1871-05-28T19:00, at: [2.33160, 48.86248], facing: 296, frontage_m: 270, depth_m: 45, state: destroyed}
+  - id: fire-hotel-de-ville
+    side: fires
+    name: The Hôtel de Ville
+    named: false
+    type: fire
+    track:
+      - {t: 1871-05-24T10:30, at: [2.35262, 48.85646], facing: 296, frontage_m: 60, depth_m: 50, state: engaged, note: "Flames break out of the bell tower of the city hall."}
+      - {t: 1871-05-24T11:30, at: [2.35262, 48.85646], facing: 296, frontage_m: 120, depth_m: 90, state: engaged}
+      - {t: 1871-05-25T14:00, at: [2.35262, 48.85646], facing: 296, frontage_m: 120, depth_m: 90, state: destroyed, note: "The fire in the city hall has burned out."}
+      - {t: 1871-05-28T19:00, at: [2.35262, 48.85646], facing: 296, frontage_m: 120, depth_m: 90, state: destroyed}
+  - id: fire-justice
+    side: fires
+    name: The law courts and the police
+    named: false
+    type: fire
+    track:
+      - {t: 1871-05-24T11:00, at: [2.3452, 48.8557], facing: 20, frontage_m: 50, depth_m: 50, state: engaged, note: "The police headquarters and the law courts burn, on the order of Théophile Ferré of the Commune’s police. The Sainte-Chapelle in their middle is saved."}
+      - {t: 1871-05-24T14:00, at: [2.3452, 48.8557], facing: 20, frontage_m: 130, depth_m: 100, state: engaged}
+      - {t: 1871-05-25T12:00, at: [2.3452, 48.8557], facing: 20, frontage_m: 130, depth_m: 100, state: destroyed}
+      - {t: 1871-05-28T19:00, at: [2.3452, 48.8557], facing: 20, frontage_m: 130, depth_m: 100, state: destroyed}
+  - id: fire-granary
+    side: fires
+    name: The granary at the Bastille
+    named: false
+    type: fire
+    track:
+      - {t: 1871-05-25T12:00, at: [2.3675, 48.8492], facing: 115, frontage_m: 120, depth_m: 30, state: engaged, note: "The city’s great store of grain and flour burns. Guardsmen lit it to drive the army out."}
+      - {t: 1871-05-25T18:00, at: [2.3675, 48.8492], facing: 115, frontage_m: 330, depth_m: 35, state: engaged}
+      - {t: 1871-05-26T18:00, at: [2.3675, 48.8492], facing: 115, frontage_m: 330, depth_m: 35, state: destroyed}
+      - {t: 1871-05-28T19:00, at: [2.3675, 48.8492], facing: 115, frontage_m: 330, depth_m: 35, state: destroyed}
+
+  - id: army-centre
+    side: army
+    name: Soldiers in the centre
+    type: infantry
+    track:
+      - {t: 1871-05-21T15:15, at: [2.2562, 48.8377], frontage_m: 12, depth_m: 40, facing: 60, state: moving, note: "Small troops of soldiers climb out of their trenches and over the broken drawbridge."}
+      - {t: 1871-05-21T18:00, at: [2.2600, 48.8392], frontage_m: 60, depth_m: 40, facing: 60, state: moving}
+      - {t: 1871-05-22T04:00, at: [2.2890, 48.8628], frontage_m: 100, depth_m: 50, facing: 80, note: "By now 50,000 soldiers are inside the walls. Paris sleeps."}
+      - {t: 1871-05-22T07:00, at: [2.2890, 48.8628], frontage_m: 60, depth_m: 60, state: moving}
+      - {t: 1871-05-22T09:00, at: [2.3130, 48.8690], frontage_m: 60, depth_m: 40, facing: 110, state: engaged, note: "The army reaches the lower end of the Champs-Élysées. The barricades at the Place de la Concorde hold it for two days."}
+      - {t: 1871-05-24T05:00, at: [2.3130, 48.8690], frontage_m: 60, depth_m: 40, state: moving}
+      - {t: 1871-05-24T07:00, at: [2.3395, 48.8640], frontage_m: 60, depth_m: 40, facing: 110, state: engaged, note: "The army has the Bank and the Palais-Royal quarter."}
+      - {t: 1871-05-24T18:00, at: [2.3395, 48.8640], frontage_m: 60, depth_m: 40, state: moving}
+      - {t: 1871-05-24T21:00, at: [2.3500, 48.8574], frontage_m: 60, depth_m: 30, facing: 90, note: "Soldiers stand before the burning city hall."}
+      - {t: 1871-05-28T19:00, at: [2.3500, 48.8574], frontage_m: 60, depth_m: 30, facing: 90}
+  - id: army-north
+    side: army
+    name: Soldiers in the north
+    type: infantry
+    track:
+      - {t: 1871-05-22T10:00, at: [2.3070, 48.8810], frontage_m: 60, depth_m: 40, facing: 60, state: engaged}
+      - {t: 1871-05-23T05:00, at: [2.3070, 48.8810], frontage_m: 40, depth_m: 60, state: moving}
+      - {t: 1871-05-23T09:00, at: [2.3270, 48.8850], frontage_m: 40, depth_m: 30, facing: 90, state: engaged, note: "The quarter of Batignolles is taken. The Prussians have let the army through the strip of land outside the wall, so it comes from two sides."}
+      - {t: 1871-05-23T11:00, at: [2.3270, 48.8850], frontage_m: 40, depth_m: 40, state: moving}
+      - {t: 1871-05-23T12:15, at: [2.3425, 48.8868], frontage_m: 60, depth_m: 30, facing: 120, state: formed, note: "The army stands on Montmartre. The 85 cannon there have hardly fired a shot."}
+      - {t: 1871-05-24T08:00, at: [2.3425, 48.8868], frontage_m: 40, depth_m: 40, state: moving}
+      - {t: 1871-05-24T10:00, at: [2.3550, 48.8795], frontage_m: 60, depth_m: 30, facing: 120, state: engaged, note: "The army takes the Northern Railway station."}
+      - {t: 1871-05-25T10:00, at: [2.3550, 48.8795], frontage_m: 40, depth_m: 40, state: moving}
+      - {t: 1871-05-25T13:00, at: [2.3632, 48.8680], frontage_m: 60, depth_m: 30, facing: 140, state: engaged, note: "From the barracks the army fires into the Boulevard Voltaire. Twenty houses round the square burn."}
+      - {t: 1871-05-26T18:00, at: [2.3632, 48.8680], frontage_m: 60, depth_m: 30, facing: 140, state: engaged}
+      - {t: 1871-05-28T08:00, at: [2.3632, 48.8680], frontage_m: 40, depth_m: 40, state: moving}
+      - {t: 1871-05-28T09:30, at: [2.3778, 48.8706], frontage_m: 30, depth_m: 30, facing: 70, state: engaged}
+      - {t: 1871-05-28T11:15, at: [2.3778, 48.8706], frontage_m: 30, depth_m: 30, facing: 70, state: formed}
+      - {t: 1871-05-28T19:00, at: [2.3778, 48.8706], frontage_m: 30, depth_m: 30, facing: 70}
+  - id: army-south
+    side: army
+    name: Soldiers in the south and east
+    type: infantry
+    track:
+      - {t: 1871-05-22T08:00, at: [2.3035, 48.8530], frontage_m: 80, depth_m: 40, facing: 90, note: "The army has the Military School."}
+      - {t: 1871-05-24T08:00, at: [2.3035, 48.8530], frontage_m: 40, depth_m: 60, state: moving}
+      - {t: 1871-05-24T12:00, at: [2.3300, 48.8482], frontage_m: 40, depth_m: 40, facing: 90, state: engaged}
+      - {t: 1871-05-24T14:00, at: [2.3300, 48.8482], frontage_m: 30, depth_m: 50, state: moving}
+      - {t: 1871-05-24T16:00, at: [2.3440, 48.8466], frontage_m: 40, depth_m: 20, facing: 90, state: engaged, note: "The Panthéon falls. Forty prisoners are shot in the Rue Saint-Jacques."}
+      - {t: 1871-05-25T06:00, at: [2.3440, 48.8466], frontage_m: 40, depth_m: 40, state: moving}
+      - {t: 1871-05-25T09:00, at: [2.3475, 48.8300], frontage_m: 60, depth_m: 40, facing: 130, state: engaged, note: "The army attacks the Butte-aux-Cailles, which threw it back four times the day before."}
+      - {t: 1871-05-25T16:00, at: [2.3515, 48.8285], frontage_m: 60, depth_m: 40, facing: 60}
+      - {t: 1871-05-26T08:00, at: [2.3515, 48.8285], frontage_m: 40, depth_m: 60, state: moving}
+      - {t: 1871-05-26T14:00, at: [2.3692, 48.8532], frontage_m: 60, depth_m: 40, facing: 70, state: engaged, note: "The Bastille falls about two in the afternoon."}
+      - {t: 1871-05-27T12:00, at: [2.3692, 48.8532], frontage_m: 40, depth_m: 60, state: moving}
+      - {t: 1871-05-27T16:00, at: [2.3893, 48.8608], frontage_m: 30, depth_m: 40, facing: 70, state: engaged, note: "Cannon break the gate of the cemetery."}
+      - {t: 1871-05-27T18:00, at: [2.3965, 48.8605], frontage_m: 40, depth_m: 30, facing: 110, state: moving, note: "Soldiers and guardsmen fight among the graves in the rain."}
+      - {t: 1871-05-27T18:45, at: [2.3993, 48.8600], frontage_m: 30, depth_m: 10, facing: 120, state: engaged}
+      - {t: 1871-05-27T21:00, at: [2.3993, 48.8600], frontage_m: 30, depth_m: 10, facing: 120, state: formed}
+      - {t: 1871-05-28T03:30, at: [2.3993, 48.8600], frontage_m: 30, depth_m: 20, state: moving}
+      - {t: 1871-05-28T05:00, at: [2.3872, 48.8563], frontage_m: 30, depth_m: 15, facing: 200, note: "Soldiers enter the prison of La Roquette and set the hostages free."}
+      - {t: 1871-05-28T19:00, at: [2.3872, 48.8563], frontage_m: 30, depth_m: 15, facing: 200, note: "In the same prison yard the army shoots prisoners all day. Lissagaray counts 1,900, and nobody can check the number."}
+
+  - id: concert
+    side: others
+    name: People at the concert
+    type: crowd
+    track:
+      - {t: 1871-05-21T14:00, at: [2.3283, 48.8636], frontage_m: 90, depth_m: 60, facing: 296, note: "Thousands listen to the bands under the trees. The money is for the widows and orphans of guardsmen."}
+      - {t: 1871-05-21T17:00, at: [2.3283, 48.8636], frontage_m: 90, depth_m: 60, facing: 296, note: "An officer invites everybody to the next concert, a week later."}
+      - {t: 1871-05-21T17:45, at: [2.3283, 48.8636], state: gone}
+  - id: builders
+    side: commune
+    name: Barricade builders
+    type: crowd
+    strength: 50
+    track:
+      - {t: 1871-05-22T07:00, at: [2.3482, 48.8580], frontage_m: 24, depth_m: 10, facing: 296, note: "Fifty workmen build a barricade across the Rue de Rivoli. Children bring earth from the square in little carts."}
+      - {t: 1871-05-22T20:00, at: [2.3482, 48.8580], frontage_m: 24, depth_m: 8, facing: 296, state: engaged, note: "It is taller than a house door, with ditches, and openings for cannon."}
+      - {t: 1871-05-24T17:00, at: [2.3482, 48.8580], frontage_m: 24, depth_m: 8, facing: 296, state: routed}
+      - {t: 1871-05-24T17:40, at: [2.3560, 48.8566], frontage_m: 10, depth_m: 20, state: gone}
+  - id: women-blanche
+    side: commune
+    name: Women at Place Blanche
+    type: crowd
+    track:
+      - {t: 1871-05-23T06:00, at: [2.3325, 48.8838], frontage_m: 20, depth_m: 8, facing: 250, note: "A journalist sees about 120 women with rifles at a well-built barricade. Historians doubt the number."}
+      - {t: 1871-05-23T09:00, at: [2.3325, 48.8838], frontage_m: 20, depth_m: 8, facing: 250, state: engaged}
+      - {t: 1871-05-23T12:30, at: [2.3325, 48.8838], frontage_m: 16, depth_m: 10, state: routed, note: "They fall back to the next barricade, at Place Pigalle."}
+      - {t: 1871-05-23T12:45, at: [2.3372, 48.8822], frontage_m: 16, depth_m: 8, facing: 280, state: engaged}
+      - {t: 1871-05-23T14:00, at: [2.3372, 48.8822], frontage_m: 16, depth_m: 8, facing: 280, state: gone, note: "The barricade at Pigalle falls. Its chief, a mason named Lévêque, is shot at once by an officer."}
+  - id: rosiers
+    side: prisoners
+    name: Prisoners in the Rue des Rosiers
+    type: crowd
+    strength: 49
+    track:
+      - {t: 1871-05-23T12:30, at: [2.3438, 48.8874], frontage_m: 14, depth_m: 6, facing: 180, state: captured, note: "Soldiers bring 42 men, three women and four children to the house where the generals died."}
+      - {t: 1871-05-23T13:00, at: [2.3438, 48.8874], frontage_m: 14, depth_m: 6, facing: 180, state: destroyed, note: "They are made to kneel, bareheaded, and are shot. A woman with a child in her arms stays on her feet."}
+      - {t: 1871-05-24T12:00, at: [2.3438, 48.8874], state: gone}
+  - id: clignancourt
+    side: commune
+    name: The last at the barricade
+    type: crowd
+    strength: 7
+    track:
+      - {t: 1871-05-23T13:30, at: [2.3490, 48.8840], frontage_m: 12, depth_m: 4, facing: 270, state: engaged, note: "Seven are left at the barricade of the Chaussée Clignancourt. Soon there are three."}
+      - {t: 1871-05-23T15:30, at: [2.3490, 48.8840], frontage_m: 12, depth_m: 4, state: gone}
+  - id: guards-royale
+    side: commune
+    name: Brunel’s guardsmen
+    type: infantry
+    track:
+      - {t: 1871-05-22T08:00, at: [2.3224, 48.8664], frontage_m: 40, depth_m: 15, facing: 296, state: engaged, note: "Brunel holds the Place de la Concorde and the Rue Royale. His own side let him out of prison only the evening before."}
+      - {t: 1871-05-23T23:45, at: [2.3224, 48.8664], frontage_m: 10, depth_m: 60, state: moving, note: "Nearly surrounded, they slip away along the river."}
+      - {t: 1871-05-24T01:00, at: [2.3512, 48.8566], frontage_m: 30, depth_m: 20}
+      - {t: 1871-05-24T09:00, at: [2.3512, 48.8566], frontage_m: 10, depth_m: 60, state: moving}
+      - {t: 1871-05-24T10:30, at: [2.3650, 48.8668], frontage_m: 30, depth_m: 12, facing: 320, state: engaged, note: "They take up the barricade at the entrance of the Boulevard Voltaire."}
+      - {t: 1871-05-26T06:00, at: [2.3650, 48.8668], frontage_m: 30, depth_m: 12, facing: 320, state: gone}
+  - id: cailles
+    side: commune
+    name: Wroblewski’s guardsmen
+    type: infantry
+    commander: wroblewski
+    track:
+      - {t: 1871-05-24T06:00, at: [2.3520, 48.8279], frontage_m: 60, depth_m: 30, facing: 300, state: engaged, note: "On this hill the Guard has a commander who commands. Four times the soldiers climb it, and four times they are driven down."}
+      - {t: 1871-05-25T14:30, at: [2.3520, 48.8279], frontage_m: 20, depth_m: 90, state: moving, note: "Nearly surrounded, a thousand men go back in good order, with their cannon."}
+      - {t: 1871-05-25T16:00, at: [2.3658, 48.8449], frontage_m: 10, depth_m: 90, state: moving, note: "They cross the Seine by the Pont d’Austerlitz."}
+      - {t: 1871-05-25T17:00, at: [2.3795, 48.8580], frontage_m: 30, depth_m: 30, state: gone}
+  - id: friars
+    side: hostages
+    name: Dominican friars and other prisoners
+    type: crowd
+    track:
+      - {t: 1871-05-25T14:20, at: [2.3563, 48.8287], frontage_m: 6, depth_m: 12, state: captured, note: "The army’s shells hit the prison in the Avenue d’Italie, and the guardsmen take the prisoners out."}
+      - {t: 1871-05-25T14:40, at: [2.3563, 48.8287], frontage_m: 6, depth_m: 12, state: routed}
+      - {t: 1871-05-25T14:42, at: [2.3561, 48.8297], frontage_m: 8, depth_m: 30, state: destroyed, note: "The friars are shot as they run. The other prisoners are left alone."}
+      - {t: 1871-05-26T12:00, at: [2.3561, 48.8297], state: gone}
+  - id: queue
+    side: prisoners
+    name: “The queue”
+    type: crowd
+    strength: 250
+    track:
+      - {t: 1871-05-25T08:00, at: [2.3354, 48.8483], frontage_m: 5, depth_m: 60, facing: 100, state: captured, note: "Men, women and children wait in a yard of the Luxembourg palace. A captain has asked each a question or two."}
+      - {t: 1871-05-25T18:00, at: [2.3354, 48.8483], frontage_m: 5, depth_m: 40, state: captured}
+      - {t: 1871-05-25T20:00, at: [2.3354, 48.8483], state: gone}
+  - id: squad
+    side: commune
+    name: Firing squad
+    type: infantry
+    strength: 30
+    track:
+      - {t: 1871-05-24T19:15, at: [2.3869, 48.8557], frontage_m: 10, depth_m: 6, note: "Volunteers come to the prison. One of them, Fortin, lends their officer his sabre."}
+      - {t: 1871-05-24T21:00, at: [2.3869, 48.8557], state: gone}
+  - id: cells
+    side: hostages
+    name: Hostages in their cells
+    type: crowd
+    strength: 300
+    track:
+      - {t: 1871-05-24T19:00, at: [2.3863, 48.8553], frontage_m: 40, depth_m: 15, indoors: true, note: "Priests, policemen and soldiers lie in the cells. They hear six names called."}
+      - {t: 1871-05-27T15:00, at: [2.3863, 48.8553], frontage_m: 40, depth_m: 15, indoors: true, state: engaged, note: "They break a hole in the floor and block the stairs with beds and mattresses."}
+      - {t: 1871-05-27T20:00, at: [2.3863, 48.8553], frontage_m: 40, depth_m: 15, indoors: true, note: "The crowd outside has gone. The prisoners sit in the dark and wait."}
+      - {t: 1871-05-28T05:30, at: [2.3863, 48.8553], frontage_m: 40, depth_m: 15, state: gone, note: "They walk out free. There are 169 of them."}
+  - id: haxo-crowd
+    side: commune
+    name: Guardsmen and the crowd
+    type: crowd
+    track:
+      - {t: 1871-05-26T16:45, at: [2.3874, 48.8561], frontage_m: 6, depth_m: 20, state: moving}
+      - {t: 1871-05-26T18:20, at: [2.4022, 48.8742], frontage_m: 40, depth_m: 25, state: engaged, note: "Many people have joined the march on the way. Some of them have lost relatives in the last days."}
+      - {t: 1871-05-26T19:30, at: [2.4022, 48.8742], state: gone}
+  - id: haxo-hostages
+    side: hostages
+    name: The hostages of the Rue Haxo
+    type: crowd
+    strength: 50
+    track:
+      - {t: 1871-05-26T16:45, at: [2.3872, 48.8559], frontage_m: 4, depth_m: 20, state: moving, note: "Policemen, priests and a few civilians are led out of La Roquette on foot. The count is 47 to 51."}
+      - {t: 1871-05-26T18:20, at: [2.4027, 48.8746], frontage_m: 20, depth_m: 6, state: captured}
+      - {t: 1871-05-26T18:45, at: [2.4027, 48.8746], frontage_m: 20, depth_m: 6, state: destroyed, note: "They are pushed against a garden wall and shot, one after another."}
+      - {t: 1871-05-27T18:00, at: [2.4027, 48.8746], state: gone}
+  - id: cemetery
+    side: commune
+    name: Defenders of the cemetery
+    type: crowd
+    strength: 200
+    track:
+      - {t: 1871-05-27T12:00, at: [2.3935, 48.8612], frontage_m: 50, depth_m: 30, facing: 270, state: engaged, note: "Two hundred guardsmen with ten cannon hold the cemetery. They are almost out of shells."}
+      - {t: 1871-05-27T17:00, at: [2.3935, 48.8612], frontage_m: 40, depth_m: 30, state: routed}
+      - {t: 1871-05-27T18:15, at: [2.3999, 48.8598], frontage_m: 40, depth_m: 6, facing: 300, state: captured}
+      - {t: 1871-05-27T19:00, at: [2.3999, 48.8598], frontage_m: 40, depth_m: 6, facing: 300, state: destroyed, note: "The prisoners are shot at the wall and buried where they fall, 147 of them."}
+      - {t: 1871-05-28T19:00, at: [2.3999, 48.8598], frontage_m: 40, depth_m: 6, facing: 300, state: destroyed}
+  - id: ramponeau
+    side: commune
+    name: The last barricade
+    type: crowd
+    track:
+      - {t: 1871-05-28T07:00, at: [2.3798, 48.8712], frontage_m: 10, depth_m: 6, facing: 250, state: engaged}
+      - {t: 1871-05-28T10:45, at: [2.3798, 48.8712], frontage_m: 4, depth_m: 3, facing: 250, state: engaged, note: "By Lissagaray’s account one man alone holds the barricade for a quarter of an hour. Then he gets away."}
+      - {t: 1871-05-28T11:00, at: [2.3798, 48.8712], state: gone}
+  - id: convoy
+    side: prisoners
+    name: Prisoners on the way to Versailles
+    type: crowd
+    track:
+      - {t: 1871-05-28T14:00, at: [2.3050, 48.8703], frontage_m: 6, depth_m: 200, state: captured, note: "A column of prisoners is marched down the Champs-Élysées between two rows of horsemen. Well-dressed people shout for their death."}
+      - {t: 1871-05-28T16:00, at: [2.2705, 48.8615], frontage_m: 6, depth_m: 200, state: captured, note: "At the gate of La Muette the column has to halt. General Galliffet walks along it."}
+      - {t: 1871-05-28T17:00, at: [2.2705, 48.8615], frontage_m: 6, depth_m: 200, state: captured}
+      - {t: 1871-05-28T18:30, at: [2.2480, 48.8540], frontage_m: 6, depth_m: 200, state: captured}
+
+people:
+  - id: ducatel
+    name: Jules Ducatel
+    role: An overseer of public works, 41, who spies for the army
+    side: others
+    track:
+      - {t: 1871-05-21T14:50, at: [2.2590, 48.8388]}
+      - {t: 1871-05-21T15:00, at: [2.2570, 48.8381]}
+      - {t: 1871-05-21T15:15, at: [2.2570, 48.8381]}
+    events:
+      - {t: 1871-05-21T15:00, kind: action, text: "Climbs the rampart and waves a white handkerchief. “You can enter; there is no one here.”"}
+      - {t: 1871-05-21T18:00, kind: leaves}
+    later: "Got the Legion of Honour and more than 100,000 francs."
+  - id: delescluze
+    name: Charles Delescluze
+    role: The Commune’s delegate for war, a journalist of 61
+    side: commune
+    track:
+      - {t: 1871-05-22T06:00, at: [2.3522, 48.8566], indoors: true}
+      - {t: 1871-05-24T09:30, at: [2.3522, 48.8566]}
+      - {t: 1871-05-24T10:30, at: [2.3795, 48.8580], indoors: true}
+      - {t: 1871-05-25T18:45, at: [2.3795, 48.8580]}
+      - {t: 1871-05-25T19:06, at: [2.3652, 48.8669]}
+    events:
+      - {t: 1871-05-22T08:00, kind: action, text: "Has a poster put up on every wall. “Make way for the people, for the combatants with naked arms!”"}
+      - {t: 1871-05-24T21:00, kind: action, text: "Hears that the hostages have been shot, and hides his face in his hands. “What a war!”"}
+      - {t: 1871-05-25T19:06, kind: killed, text: "Climbs the barricade in the evening sun, with his red sash and his cane, and is shot."}
+    later: "The army carried his body away. His grave is now in Père-Lachaise."
+  - id: dombrowski
+    name: Jarosław Dombrowski
+    role: General of the Commune, a Polish exile of 34
+    side: commune
+    mounted: true
+    track:
+      - {t: 1871-05-22T02:00, at: [2.3520, 48.8567], indoors: true}
+      - {t: 1871-05-23T12:45, at: [2.3520, 48.8567]}
+      - {t: 1871-05-23T13:40, at: [2.3492, 48.8842]}
+      - {t: 1871-05-23T13:48, at: [2.3492, 48.8842]}
+      - {t: 1871-05-23T14:00, at: [2.3510, 48.8876]}
+      - {t: 1871-05-23T14:20, at: [2.3510, 48.8876]}
+      - {t: 1871-05-23T14:40, at: [2.3530, 48.8830], indoors: true}
+      - {t: 1871-05-23T19:00, at: [2.3530, 48.8830]}
+      - {t: 1871-05-23T20:00, at: [2.3520, 48.8567], indoors: true}
+      - {t: 1871-05-24T01:00, at: [2.3520, 48.8567]}
+      - {t: 1871-05-24T03:00, at: [2.3900, 48.8608]}
+    events:
+      - {t: 1871-05-22T02:00, kind: action, text: "Brings the news that the army is inside. People suspect him, a foreigner. “My life belongs to the Commune.”"}
+      - {t: 1871-05-23T13:45, kind: action, text: "Meets Louise Michel at her barricade. “We are lost”, he says. “No!”, she answers, and he gives her both his hands."}
+      - {t: 1871-05-23T14:10, kind: wounded, text: "Is shot down in the Rue Myrha."}
+      - {t: 1871-05-23T16:00, kind: killed, text: "Dies in the hospital of Lariboisière."}
+      - {t: 1871-05-24T01:30, kind: action, text: "Guardsmen stop his coffin at the Bastille. By torchlight each of them kisses his forehead."}
+      - {t: 1871-05-25T12:00, kind: leaves}
+  - id: michel
+    name: Louise Michel
+    role: A schoolteacher, 40, who fights and nurses with the Guard
+    side: commune
+    track:
+      - {t: 1871-05-23T07:00, at: [2.3310, 48.8876]}
+      - {t: 1871-05-23T12:20, at: [2.3310, 48.8876]}
+      - {t: 1871-05-23T13:10, at: [2.3489, 48.8840]}
+      - {t: 1871-05-23T15:00, at: [2.3489, 48.8840]}
+    events:
+      - {t: 1871-05-23T07:30, kind: action, text: "Holds the cemetery of Montmartre with about fifty men. Shells break the graves around them."}
+      - {t: 1871-05-23T14:50, kind: action, text: "Soldiers in the dress of the National Guard seize her and throw her into the ditch. When she comes to, the others are gone."}
+      - {t: 1871-05-23T15:00, kind: leaves}
+    later: "The next day she heard that her mother had been arrested in her place, and gave herself up. She was deported to New Caledonia in the Pacific, where she taught, and came back after the pardon of 1880."
+  - id: varlin
+    name: Eugène Varlin
+    role: A bookbinder and trade unionist, 31, member of the Commune
+    side: commune
+    track:
+      - {t: 1871-05-26T18:00, at: [2.4019, 48.8738]}
+      - {t: 1871-05-26T19:15, at: [2.4019, 48.8738]}
+      - {t: 1871-05-28T09:00, at: [2.3730, 48.8692]}
+      - {t: 1871-05-28T11:30, at: [2.3730, 48.8692]}
+      - {t: 1871-05-28T14:30, at: [2.3450, 48.8761]}
+      - {t: 1871-05-28T15:00, at: [2.3450, 48.8761]}
+      - {t: 1871-05-28T16:00, at: [2.3438, 48.8872]}
+    events:
+      - {t: 1871-05-26T18:30, kind: action, text: "Tries to stop the killing of the hostages. The crowd threatens him."}
+      - {t: 1871-05-26T19:15, kind: leaves}
+      - {t: 1871-05-28T09:00, kind: action, text: "Fights at the barricade of the Rue de la Fontaine-au-Roi."}
+      - {t: 1871-05-28T15:00, kind: captured, text: "A priest recognises him on the Place Cadet and calls an officer."}
+      - {t: 1871-05-28T16:00, kind: killed, text: "Shot in the Rue des Rosiers, after an hour in which the crowd beat him through the streets."}
+  - id: darboy
+    name: Georges Darboy
+    role: Archbishop of Paris, 58, a hostage since April
+    side: hostages
+    track:
+      - {t: 1871-05-24T19:00, at: [2.3864, 48.8554], indoors: true}
+      - {t: 1871-05-24T19:40, at: [2.3864, 48.8554]}
+      - {t: 1871-05-24T19:50, at: [2.3871, 48.8558]}
+    events:
+      - {t: 1871-05-24T19:45, kind: action, text: "Says, as one of the firing squad remembered: “And yet I wrote to Versailles.”"}
+      - {t: 1871-05-24T19:55, kind: killed, text: "Shot with the judge Bonjean and the priests Deguerry, Ducoudray, Clerc and Allard."}
+      - {t: 1871-05-26T12:00, kind: leaves}
+  - id: vuillaume
+    name: Maxime Vuillaume
+    role: A journalist of the Commune, 26, who passes for a doctor
+    side: prisoners
+    track:
+      - {t: 1871-05-25T09:00, at: [2.3345, 48.8492]}
+      - {t: 1871-05-25T09:20, at: [2.3358, 48.8487], indoors: true}
+      - {t: 1871-05-25T11:00, at: [2.3358, 48.8487], indoors: true}
+      - {t: 1871-05-25T11:05, at: [2.3354, 48.8483]}
+      - {t: 1871-05-25T15:30, at: [2.3354, 48.8483]}
+      - {t: 1871-05-25T15:36, at: [2.3345, 48.8492]}
+    events:
+      - {t: 1871-05-25T09:00, kind: captured, text: "Two men with armbands stop him and a friend in the Rue de Vaugirard.", told: ["nine in the morning, Thursday 25 May (the report of his arrest)", "09:00"]}
+      - {t: 1871-05-25T11:05, kind: action, text: "The captain has heard enough. “Take him to the queue!”"}
+      - {t: 1871-05-25T13:00, kind: action, text: "A sergeant asks him: “Don’t you see that you are going to be shot?” He pulls the two friends back to the end of the line."}
+      - {t: 1871-05-25T15:36, kind: action, text: "Is out in the street. The sergeant told the policemen that the two are his cousins."}
+      - {t: 1871-05-25T16:00, kind: leaves}
+    later: "Fled to Switzerland, and wrote it all down in his Cahiers rouges."
+  - id: malebranche
+    name: A mother from the Rue Malebranche
+    role: Her name is not known. Vuillaume had forgotten it
+    side: prisoners
+    track:
+      - {t: 1871-05-25T10:40, at: [2.3359, 48.8486], indoors: true}
+      - {t: 1871-05-25T10:55, at: [2.3359, 48.8486]}
+      - {t: 1871-05-25T11:00, at: [2.3354, 48.8483]}
+    events:
+      - {t: 1871-05-25T10:50, kind: action, text: "“I have left my two children alone. I should like to know what I have done.” They ask where her husband is."}
+      - {t: 1871-05-25T11:02, kind: leaves, text: "Soldiers lead her away."}
+    later: "Nobody knows what became of her."
+  - id: gunner
+    name: A child at a cannon
+    role: His name is not known. Lissagaray tells of him
+    side: commune
+    track:
+      - {t: 1871-05-25T15:00, at: [2.3695, 48.8696]}
+      - {t: 1871-05-25T17:00, at: [2.3695, 48.8696]}
+    events:
+      - {t: 1871-05-25T16:50, kind: action, text: "The barricade has fallen and its defenders are to be shot. He asks for three minutes, to take his mother his silver watch."}
+      - {t: 1871-05-25T16:55, kind: killed, text: "“Here I am!” He comes back to the wall."}
+      - {t: 1871-05-26T06:00, kind: leaves}
+  - id: wroblewski
+    name: Walery Wroblewski
+    role: General of the Commune, a Polish exile of 34
+    side: commune
+    track:
+      - {t: 1871-05-24T06:00, with: cailles}
+    events:
+      - {t: 1871-05-25T17:00, kind: leaves, text: "Will not lead without troops who obey, and fights on as a simple soldier."}
+    later: "Escaped to London."
+  - id: milliere
+    name: Jean-Baptiste Millière
+    role: A socialist member of the National Assembly, 53. He took no part in the fighting
+    side: prisoners
+    track:
+      - {t: 1871-05-26T09:45, at: [2.3395, 48.8478]}
+      - {t: 1871-05-26T10:00, at: [2.3449, 48.8464]}
+    events:
+      - {t: 1871-05-26T10:05, kind: killed, text: "Forced to his knees on the steps of the Panthéon and shot, for articles that the captain had read. “Long live humanity!” The hour is an estimate."}
+  - id: planchat
+    name: Henri Planchat
+    role: A priest among the workmen of Charonne, 47
+    side: hostages
+    track:
+      - {t: 1871-05-26T16:45, with: haxo-hostages}
+    events:
+      - {t: 1871-05-26T18:50, kind: killed, text: "Shot with the others. He had run a club for working boys in one of the poorest quarters."}
+      - {t: 1871-05-27T18:00, kind: leaves}
+  - id: pinet
+    name: Pinet
+    role: A warder of La Roquette
+    side: others
+    track:
+      - {t: 1871-05-27T14:00, at: [2.3865, 48.8553], indoors: true}
+      - {t: 1871-05-28T05:30, at: [2.3865, 48.8553], indoors: true}
+    events:
+      - {t: 1871-05-27T15:00, kind: action, text: "Is to bring the hostages down two by two. He locks the door behind him instead and opens all the cells. “I want to die with you!”"}
+      - {t: 1871-05-28T05:30, kind: leaves}
+  - id: galliffet
+    name: Gaston de Galliffet
+    role: A general of the army, 40
+    side: army
+    track:
+      - {t: 1871-05-28T15:50, at: [2.2703, 48.8613]}
+      - {t: 1871-05-28T17:00, at: [2.2703, 48.8613]}
+    events:
+      - {t: 1871-05-28T16:10, kind: action, text: "Orders those with white hair to step forward. He has 111 of them shot, by Lissagaray’s account, because they had also seen the revolt of 1848."}
+      - {t: 1871-05-28T17:30, kind: leaves}
+
+moments:
+  - t: 1871-05-21T14:30
+    title: A concert in the garden
+    city_year: 1870
+    view: {center: [2.3288, 48.8634], height: 620, tilt: 52, heading: 60}
+    body:
+      - "On a warm Sunday in spring thousands of people sit in the garden of the Tuileries and listen to music. Shells fall a few hundred metres away. They have got used to it."
+      - "Paris starved through a winter of war with Prussia. In March it refused to give up its cannon to its own government, and elected a council, the Commune. The council wants a republic in which workers count. It has cancelled rents and closed the state’s purse to the church. The government sits in Versailles and has sent its army. In April that army began to shoot prisoners, and the Commune took hostages."
+    facts: [["The concert", "for the widows and orphans of the National Guard"]]
+  - t: 1871-05-21T15:00
+    title: An empty gate
+    view: {center: [2.2575, 48.8384], height: 620, tilt: 50, heading: 20}
+    body:
+      - "At the same hour, in the far corner of the city, nobody guards the wall. The army’s cannon have made it a place where no man can stay. Jules Ducatel, who has spied for the army for weeks, climbs up and waves a handkerchief to the soldiers in the trench."
+      - "They come in by small groups, and then by thousands. In the city hall the council is busy judging one of its own generals. Most of Paris learns the news the next morning. Many of the soldiers are country boys who have only just come home from German prison camps."
+    facts: [["Inside by four in the morning", "50,000 soldiers"]]
+  - t: 1871-05-22T08:30
+    title: Make way for the people
+    view: {center: [2.3502, 48.8579], height: 480, tilt: 52, heading: 60}
+    body:
+      - "On Monday Paris wakes to alarm bells. On every wall hangs a poster by Charles Delescluze, the Commune’s delegate for war. No more officers with gold braid, it says. The hour of the people has come, with bare arms and paving stones."
+      - "So everyone goes home to defend his own street. Some 900 barricades rise in a day. At the tower of Saint-Jacques fifty workmen build one, and children cart the earth. But nobody commands the whole. The army goes round the barricades, through walls and gardens."
+    facts: [["Barricades", "about 900, most no higher than a man"]]
+    doubt: "Even friends of the Commune thought the poster a disaster, because it told the men to do without command. The map does not show the barricades themselves."
+  - t: 1871-05-23T09:00
+    title: The women of Place Blanche
+    view: {center: [2.3321, 48.8852], height: 520, tilt: 52, heading: 20}
+    body:
+      - "On Tuesday the army comes from the west towards the hill of Montmartre. At its foot, on Place Blanche, women hold a barricade with rifles. A journalist is stopped by a girl in a red cap. “Stand, citizen! No one passes here!”"
+      - "Women could not vote for the Commune. They sewed, nursed, taught and spoke in its clubs, and now some of them fight. Louise Michel names four she knew here: Elisabeth Dmitrieff, Nathalie Lemel, Malvina Poulain and Blanche Lefebvre."
+    doubt: "The journalist counted 120 women, and Michel wrote that ten thousand fought in those days. Historians think that these numbers are far too high, and some doubt that there was a barricade held by women alone."
+  - t: 1871-05-23T12:30
+    title: The house of the two generals
+    view: {center: [2.3438, 48.8871], height: 360, tilt: 52, heading: 340}
+    body:
+      - "By noon the army is on top of Montmartre, almost without a fight. The great guns that the city would not give up in March stand there without shells."
+      - "In March a mob shot two generals in the Rue des Rosiers. Now soldiers collect 42 men, three women and four children and bring them to the same wall. Nobody has asked what any of them did. They must kneel, and are shot. A woman with a child in her arms will not kneel."
+    facts: [["Tried by a court", "nobody"]]
+    doubt: "The numbers are those of Lissagaray, who fought for the Commune and wrote its first great history. Others also name about 42 men with several women. Prisoners were shot here in the following days too."
+  - t: 1871-05-23T13:45
+    title: “We are lost.” “No!”
+    view: {center: [2.3498, 48.8849], height: 480, tilt: 52, heading: 10}
+    body:
+      - "On the other side of the hill the teacher Louise Michel stands at a barricade with six others. General Dombrowski rides past. He is a Pole who has fought for freedom in two countries, and for two days his own side has whispered that he is a traitor. “We are lost”, he says. She says: “No!”"
+      - "A few streets on a bullet hits him. The next time she sees him he lies on a stretcher. By evening the men who suspected him present arms to his body."
+    facts: [["Told by", "Louise Michel, in 1898"]]
+    doubt: "Lissagaray has him die in the hospital two hours later, and others at the city hall."
+  - t: 1871-05-23T23:00
+    title: The palace burns
+    view: {center: [2.3290, 48.8630], height: 1250, tilt: 52, heading: 20}
+    body:
+      - "After dark the west of Paris is on fire. The men who hold the Tuileries, the palace of kings and emperors, have poured petroleum and tar over floors and curtains, and set powder under the dome. Jules Bergeret, a former printer, commands them."
+      - "Along the river the Legion of Honour and the Court of Accounts burn. In the Rue Royale the houses beside the barricade burn, and people hide in the cellars below."
+    facts: [["The Tuileries", "never rebuilt"]]
+    doubt: "Some fires were lit to stop the army, some out of hate for what the palaces stood for, and some by the army’s own shells. For the Ministry of Finance each side blamed the other. The map still shows the Vendôme Column. The Commune had pulled it down on 16 May."
+  - t: 1871-05-24T10:30
+    title: The city hall burns
+    city_year: 1871
+    view: {center: [2.3505, 48.8568], height: 900, tilt: 52, heading: 40}
+    body:
+      - "On Wednesday morning the Commune gives up its city hall. The governor of the building, the joiner Jean-Louis Pindy, has it set on fire. With it burn the registers of births, marriages and deaths of all Paris. The law courts and the police headquarters burn too."
+      - "Not everything does. Guardsmen leave Notre-Dame because 800 sick people lie in the hospital next to it. In the national printing works the director, Louis-Guillaume Debock, draws his revolver on an officer of his own side who wants to burn them. The national archives are next door."
+    facts: [["Buildings burned or damaged", "216 to 238 by one count, 581 by another"]]
+  - t: 1871-05-24T14:00
+    title: A woman with a milk can
+    view: {center: [2.3390, 48.8590], height: 2300, tilt: 48, heading: 10}
+    body:
+      - "Now a rumour runs through the quarters that the army holds. Women are said to go from cellar to cellar with petroleum. They get a name, pétroleuses. A woman in poor clothes who carries a milk can or a bottle may be put against a wall and shot. Lissagaray writes of hundreds."
+      - "In September a court tries five women as fire-raisers and condemns three of them to death. The historian Édith Thomas showed in 1963 that the pétroleuse is a legend."
+    facts: [["Tried for arson", "41 people, of whom 5 were executed"]]
+    doubt: "Nobody knows how many women died this way. The Englishman Vizetelly, no friend of the Commune, found only five women tried as fire-raisers."
+  - t: 1871-05-24T19:30
+    title: Six men in a prison yard
+    view: {center: [2.3866, 48.8555], height: 330, tilt: 50, heading: 20}
+    body:
+      - "The Commune has held hostages since April, and it said that it would shoot them if the army went on shooting prisoners. For weeks it did not. It offered to let the archbishop go in exchange for one man, the old revolutionary Blanqui. Thiers, the head of the government, refused."
+      - "Tonight, after three days of shootings, guardsmen come to La Roquette and want victims. Six names are read out: Archbishop Darboy, the judge Bonjean, and four priests. They are shot in the lane behind the prison wall. When Delescluze hears of it he says: “What a war!”"
+    facts: [["Shot", "Darboy, Bonjean, Deguerry, Ducoudray, Clerc and Allard"]]
+    doubt: "The hour is between half past seven and eight. The archbishop’s last words were reported in several ways. We give the version that one of the firing squad told Vuillaume."
+  - t: 1871-05-25T10:45
+    title: The queue
+    view: {center: [2.3356, 48.8482], height: 330, tilt: 52, heading: 20}
+    body:
+      - "On Thursday a captain sits in the Luxembourg palace with a cigar and judges. Most cases take less than a minute. A young woman asks what she has done, for her children are alone at home. The clerk wants to know whether her husband has fought. She does not know. She is led out."
+      - "“To the queue!” is the sentence. In the yard two or three hundred people stand in line. Every ten minutes soldiers fetch some of them, and then there is a volley behind the bushes. Maxime Vuillaume waits there. He has written for the Commune and says that he is a doctor. A sergeant, a medical student, takes pity on him and calls him cousin."
+    facts: [["Such courts", "also at the Châtelet, the Military School and Parc Monceau"]]
+    doubt: "Vuillaume wrote this many years later. He does not say that the young woman was shot."
+  - t: 1871-05-25T14:30
+    title: Two sides of a hill
+    view: {center: [2.3545, 48.8285], height: 620, tilt: 50, heading: 30}
+    body:
+      - "In the south the Polish general Wroblewski has held the Butte-aux-Cailles for two days. Now he leads a thousand men and their cannon back over the river in good order. Many who stay behind are taken prisoner."
+      - "Below, in the Avenue d’Italie, guardsmen empty a prison before the army comes. Among the prisoners are Dominican friars from Arcueil, whom the guardsmen take for spies. They are shot as they run down the street."
+    facts: [["Killed in the avenue", "5 to 12 or so"]]
+    doubt: "Lissagaray says that nobody planned it and that the rifles went off almost by themselves. A court condemned two men of the Guard to death for it. One source speaks of five friars, and Lissagaray of a dozen dead."
+  - t: 1871-05-25T18:45
+    title: Delescluze’s last walk
+    view: {center: [2.3752, 48.8604], height: 1300, tilt: 50, heading: 320}
+    body:
+      - "Charles Delescluze is 61, ill, and has spent years in prison and exile for the republic. He has written a farewell to his sister. In the evening he walks down the Boulevard Voltaire in a black coat with a red sash, leaning on a cane."
+      - "The men with him fall back, because the bullets come thick. He goes on alone, climbs the paving stones at the end of the street, and falls. Three of the men who try to lift him are killed as well."
+    facts: [["Told by", "Lissagaray, who walked behind him"]]
+  - t: 1871-05-26T18:25
+    title: Rue Haxo
+    view: {center: [2.4022, 48.8741], height: 480, tilt: 50, heading: 10}
+    body:
+      - "By Friday the Commune is a few poor quarters in the east. It rains. People there have seen the wounded come in, and they have heard what happens to those who surrender. Guardsmen lead about fifty hostages uphill from La Roquette. Most of them are policemen, and ten or eleven are priests."
+      - "A crowd gathers and grows angry. In a garden in the Rue Haxo the hostages are pushed against a wall. Members of the Commune, Eugène Varlin among them, beg the crowd to stop, and are threatened themselves. The shooting goes on until all are dead."
+    facts: [["Killed here", "47 to 51, by different counts"], ["Among them", "Henri Planchat, who ran a club for working boys"]]
+    doubt: "Later it was told that a girl fired the first shot. We found no witness for it."
+  - t: 1871-05-27T15:00
+    title: Mattresses against the door
+    view: {center: [2.3866, 48.8555], height: 360, tilt: 52, heading: 340}
+    body:
+      - "On Saturday a crowd comes for the rest of the hostages. The warder Pinet, whom nobody threatens, is to bring them down. He opens the cells and tells them to resist. Priests, policemen and soldiers tear up the floor between two storeys, pile beds against the doors and put out the fire that somebody lights."
+      - "The crowd shouts that they are free to go. Four who believe it leave and are shot outside. The others stay, and live."
+    facts: [["Freed the next morning", "169 people"], ["Told by", "the priest Lamazou, one of them"]]
+  - t: 1871-05-27T18:00
+    title: The wall
+    view: {center: [2.3978, 48.8602], height: 560, tilt: 50, heading: 60}
+    body:
+      - "The cemetery of Père-Lachaise is one of the last strongholds. Two hundred men have cannon there and hardly any shells. The army breaks the gate, and the two sides fight among the graves until nightfall."
+      - "Those who are left are put against the wall in the far corner, 147 of them, and shot. Their names were not taken down. In the next days carts bring hundreds more bodies to the same ditch."
+    facts: [["Since 1880", "people walk to the wall every May to remember them"]]
+    doubt: "Some accounts place the shooting on the morning of Sunday, 28 May. The map draws fields where the cemetery lies."
+  - t: 1871-05-28T10:30
+    title: The last barricade
+    view: {center: [2.3788, 48.8709], height: 430, tilt: 52, heading: 50}
+    body:
+      - "It is Sunday again, a week after the concert. A few streets in Belleville still hold out, with one or two cannon. About eleven, or a little later, the shooting stops. The army’s commander, Marshal MacMahon, has a poster printed: “Paris is delivered.”"
+      - "Lissagaray says that the last barricade stood in the Rue Ramponeau, and that a single man defended it for a quarter of an hour and got away. Others name a street near by."
+    facts: [["Soldiers killed since April", "877"]]
+    doubt: "The end is given as anything from ten in the morning to two in the afternoon."
+  - t: 1871-05-28T15:00
+    title: Eugène Varlin
+    view: {center: [2.3445, 48.8803], height: 1500, tilt: 48, heading: 0}
+    body:
+      - "The fighting is over, but the killing is not. Eugène Varlin, a bookbinder, led the strikes of his trade and wanted women to have an equal place in its union. On the Place Cadet a priest knows him and calls an officer."
+      - "His hands are tied, and he is led up to Montmartre. A crowd beats him all the way. At the wall in the Rue des Rosiers he can no longer stand, so the soldiers sit him down to shoot him. Two days earlier he had tried to save the hostages."
+  - t: 1871-05-28T16:00
+    title: Step out of the line
+    view: {center: [2.2715, 48.8618], height: 560, tilt: 50, heading: 300}
+    body:
+      - "Long columns of prisoners walk to Versailles, men and women, old people and children. At the edge of the city General Galliffet picks out whom he pleases and has them shot. About 40,000 people are arrested that spring. More than half of them had not fought and are let go. In 1880 those who are still in prison or in exile are pardoned."
+      - "Nobody counted the dead. A general spoke of 17,000. Lissagaray wrote 20,000. The cemeteries wrote down 6,667 bodies. The historian Robert Tombs believes in 6,000 to 7,000, of whom perhaps 1,400 were shot after the fighting. Michèle Audin, who went through the burial records again, finds at least 15,000."
+    facts: [["Prisoners", "43,522 by the army’s count, with 1,054 women and 615 children under 16"], ["Found guilty", "13,500"], ["Hostages killed", "63 by one count, about 100 by another"]]
+    doubt: "Galliffet’s words and the number of 111 come from Lissagaray, who took them from a newspaper of the time."
+
+notes:
+  - "Our main witnesses took sides. Prosper-Olivier Lissagaray fought on the barricades. Louise Michel and Maxime Vuillaume belonged to the Commune, and the priest Lamazou was its hostage. Vizetelly and Leighton were Englishmen in Paris, and Leighton hated the Commune. Where only one of them tells a thing, we say so or name him in the text."
+  - "Few sources give an hour. The days are sure. The hours are often estimates, and so are the ways of all people and troops, except where a street is named."
+  - "The three blocks of soldiers stand for an army of about 130,000 men. The size of each group on the map is an estimate, except where a number is given. The outlines of the fires are estimates too. The fires at the Palais-Royal, the docks of La Villette, the Porte-Saint-Martin theatre and many houses are not drawn."
+  - "The city on the map is that of 1870 until the night of 23 May, and then that of 1871 with its ruins. In both it lacks the barricades. In the outer quarters, such as Belleville and Charonne, it shows fewer houses than there were, and it lacks the cemetery of Père-Lachaise."
+  - "Prisoners were shot in many more places, such as the Lobau barracks behind the city hall, the Military School, Parc Monceau and the prison of Mazas. We tell of those for which we read a witness."
+  - "The views of the historians Tombs, Audin and Thomas are taken from encyclopedia articles, not from their books. The English of quotations from French books is ours, except for Lissagaray’s, which is Eleanor Marx Aveling’s."
+sources:
+  - {title: "Prosper-Olivier Lissagaray, History of the Commune of 1871, translated by Eleanor Marx Aveling (Project Gutenberg)", url: "https://www.gutenberg.org/ebooks/36043"}
+  - {title: "Maxime Vuillaume, Mes cahiers rouges au temps de la Commune (Project Gutenberg)", url: "https://www.gutenberg.org/ebooks/70144"}
+  - {title: "Louise Michel, La Commune (1898)", url: "https://archive.org/details/la_commune__louise_michel_1898"}
+  - {title: "Abbé Lamazou, La place Vendôme et la Roquette (1871)", url: "https://archive.org/details/laplacevendmee00lama"}
+  - {title: "Ernest Alfred Vizetelly, My Adventures in the Commune (1914)", url: "https://archive.org/details/myadventuresinco00vize"}
+  - {title: "John Leighton, Paris under the Commune (Project Gutenberg)", url: "https://www.gutenberg.org/ebooks/10861"}
+  - {title: "Paris Commune (Wikipedia)", url: "https://en.wikipedia.org/wiki/Paris_Commune"}
+  - {title: "Semaine sanglante (French Wikipedia)", url: "https://fr.wikipedia.org/wiki/Semaine_sanglante"}
+  - {title: "Incendies de Paris pendant la Commune (French Wikipedia)", url: "https://fr.wikipedia.org/wiki/Incendies_de_Paris_pendant_la_Commune"}
+  - {title: "Villa des Otages (French Wikipedia)", url: "https://fr.wikipedia.org/wiki/Villa_des_Otages"}
+  - {title: "Mur des Fédérés (French Wikipedia)", url: "https://fr.wikipedia.org/wiki/Mur_des_Fédérés"}
+  - {title: "Jules Ducatel (French Wikipedia)", url: "https://fr.wikipedia.org/wiki/Jules_Ducatel"}
+  - {title: "Jean-Baptiste Millière (French Wikipedia)", url: "https://fr.wikipedia.org/wiki/Jean-Baptiste_Millière"}
+  - {title: "Henri Planchat (French Wikipedia)", url: "https://fr.wikipedia.org/wiki/Henri_Planchat"}
+  - {title: "Eugène Varlin (French Wikipedia)", url: "https://fr.wikipedia.org/wiki/Eugène_Varlin"}

@@ -1,0 +1,932 @@
+id: fall-of-tenochtitlan-1521
+name: The siege and fall of Tenochtitlan
+kind: siege
+city: mexico_city
+streets: true
+war: spanish-conquest-of-the-aztec-empire
+step: 11
+summary: >-
+  From May to August 1521 Tenochtitlan and its sister town Tlatelolco, on an island in a lake, are cut off from food and fresh water.
+  About 900 Spaniards under Hernán Cortés take part. Most of the besiegers are people of the region, tens of thousands from Tlaxcala,
+  Texcoco, Chalco and other towns, with aims of their own. The city falls on 13 August, house by house, after smallpox, hunger and
+  more than ten weeks of fighting.
+start: 1521-05-25T16:00
+end: 1521-08-16T12:00
+view: {center: [-99.1580, 19.4340], height: 10500, tilt: 42, heading: 0}
+sides:
+  - {id: mexica, name: "The Mexica of Tenochtitlan and Tlatelolco", ink: green}
+  - {id: spain, name: Spaniards, ink: red}
+  - {id: allies, name: Tlaxcala, ink: orange}
+  - {id: texcoco, name: Texcoco under Ixtlilxochitl, ink: gold}
+  - {id: lakes, name: "Chalco, Huexotzinco, Cholula, Xochimilco and other towns", ink: teal}
+passages:
+  - [[-99.13520, 19.43600], [-99.13700, 19.43610], [-99.14000, 19.43620], [-99.14400, 19.43640], [-99.14800, 19.43740], [-99.15300, 19.43810], [-99.15800, 19.43920], [-99.16300, 19.44080], [-99.17000, 19.44400], [-99.17700, 19.44900], [-99.18300, 19.45450], [-99.18700, 19.45800], [-99.18880, 19.45920]]
+  - [[-99.13850, 19.46000], [-99.13350, 19.46650], [-99.12720, 19.47400], [-99.12100, 19.48100], [-99.11800, 19.48500]]
+  - [[-99.13240, 19.43140], [-99.13290, 19.42450], [-99.13350, 19.41400], [-99.13380, 19.41150], [-99.13450, 19.40500], [-99.13700, 19.39000], [-99.14000, 19.37800], [-99.14450, 19.36500], [-99.15000, 19.35600], [-99.16200, 19.35000]]
+  - [[-99.09350, 19.35700], [-99.12300, 19.35800], [-99.14000, 19.37800]]
+
+places:
+  - {name: Tlacopan, at: [-99.18880, 19.45920], text: "Alvarado’s camp in the west. It is Tacuba today, a part of Mexico City."}
+  - {name: Chapultepec, at: [-99.18144, 19.41763], text: "The springs on this hill give the city its drinking water."}
+  - {name: Coyoacan, at: [-99.16200, 19.35000], text: "Olid’s camp in the south. Cortés lives here after the siege."}
+  - {name: Iztapalapa, at: [-99.09250, 19.35750], text: "A town at the end of the southern causeway. The dead ruler Cuitlahuac was its lord."}
+  - {name: Tepepolco, at: [-99.02720, 19.37580], text: "A rocky island at the time, with a beacon on it. Its place is that of the hill called Peñón del Marqués today."}
+  - {name: Xoloc, at: [-99.13380, 19.41150], text: "Two towers where the southern causeways meet. Cortés has his camp here."}
+  - {name: Tepeyac, at: [-99.11700, 19.48400], text: "Sandoval’s camp at the end of the northern causeway."}
+  - {name: Eagle Gate, at: [-99.13240, 19.43230], text: "Quauhquiahuac, with an eagle, a jaguar and a wolf of stone. Its place is estimated."}
+  - {name: Nonoalco, at: [-99.14550, 19.45000], text: "The way into Tlatelolco from the west. Its place is estimated."}
+  - {name: Colhuacatonco, at: [-99.13430, 19.44250], text: "The canal to which the Mexica chase the besiegers on 30 June. Its place is estimated."}
+  - {name: Yacacolco, at: [-99.13470, 19.45250], text: "Captives are killed here before the gods. By later accounts the church of Santa Ana stands on the place."}
+  - {name: Market of Tlatelolco, at: [-99.13580, 19.44990], text: "The largest market of the valley."}
+  - {name: Amaxac, at: [-99.13180, 19.45300], text: "“Where the road forks.” The last people of the city are crowded together here. Its place is estimated."}
+  - {name: Atactzinco, at: [-99.13250, 19.44850], text: "The house of the warrior Coyohuehuetzin, where Cortés receives the captive lords. Its place is estimated."}
+
+units:
+  - id: fire-iztapalapa
+    side: spain
+    name: Iztapalapa burns
+    type: fire
+    track:
+      - {t: 1521-05-31T06:30, at: [-99.09350, 19.35850], frontage_m: 125, depth_m: 88, note: "Sandoval’s soldiers and allies burn Iztapalapa. Its people get away in canoes."}
+      - {t: 1521-05-31T12:00, at: [-99.09350, 19.35850], frontage_m: 500, depth_m: 350}
+      - {t: 1521-06-01T06:00, at: [-99.09350, 19.35850], frontage_m: 500, depth_m: 350, state: destroyed}
+      - {t: 1521-08-16T12:00, at: [-99.09350, 19.35850], frontage_m: 500, depth_m: 350, state: destroyed}
+  - id: fire-palace
+    side: spain
+    name: Burning palaces
+    type: fire
+    track:
+      - {t: 1521-06-16T11:00, at: [-99.13452, 19.43437], frontage_m: 32, depth_m: 28, note: "Soldiers burn the palace of Axayacatl, where they lived the year before, and the ruler’s house of birds."}
+      - {t: 1521-06-16T14:00, at: [-99.13452, 19.43437], frontage_m: 130, depth_m: 110}
+      - {t: 1521-06-17T06:00, at: [-99.13452, 19.43437], frontage_m: 130, depth_m: 110, state: destroyed}
+      - {t: 1521-08-16T12:00, at: [-99.13452, 19.43437], frontage_m: 130, depth_m: 110, state: destroyed}
+  - id: fire-street
+    side: spain
+    name: Houses along the street
+    type: fire
+    track:
+      - {t: 1521-07-16T10:00, at: [-99.13290, 19.42450], frontage_m: 42, depth_m: 200, note: "The besiegers pull down every house that they take and burn the timber. With the rubble they fill the canals."}
+      - {t: 1521-07-17T12:00, at: [-99.13290, 19.42450], frontage_m: 170, depth_m: 800}
+      - {t: 1521-07-18T18:00, at: [-99.13290, 19.42450], frontage_m: 170, depth_m: 800, state: destroyed}
+      - {t: 1521-08-16T12:00, at: [-99.13290, 19.42450], frontage_m: 170, depth_m: 800, state: destroyed}
+  - id: fire-sw
+    side: spain
+    name: Burnt quarter
+    named: false
+    type: fire
+    track:
+      - {t: 1521-07-18T10:00, at: [-99.13950, 19.42750], frontage_m: 225, depth_m: 200}
+      - {t: 1521-07-20T12:00, at: [-99.13950, 19.42750], frontage_m: 900, depth_m: 800}
+      - {t: 1521-07-22T18:00, at: [-99.13950, 19.42750], frontage_m: 900, depth_m: 800, state: destroyed}
+      - {t: 1521-08-16T12:00, at: [-99.13950, 19.42750], frontage_m: 900, depth_m: 800, state: destroyed}
+  - id: fire-se
+    side: spain
+    name: Burnt quarter
+    named: false
+    type: fire
+    track:
+      - {t: 1521-07-18T11:00, at: [-99.12650, 19.42700], frontage_m: 212, depth_m: 200}
+      - {t: 1521-07-20T12:00, at: [-99.12650, 19.42700], frontage_m: 850, depth_m: 800}
+      - {t: 1521-07-22T18:00, at: [-99.12650, 19.42700], frontage_m: 850, depth_m: 800, state: destroyed}
+      - {t: 1521-08-16T12:00, at: [-99.12650, 19.42700], frontage_m: 850, depth_m: 800, state: destroyed}
+  - id: fire-nw
+    side: spain
+    name: Burnt quarter
+    named: false
+    type: fire
+    track:
+      - {t: 1521-07-24T10:00, at: [-99.14100, 19.43900], frontage_m: 225, depth_m: 150}
+      - {t: 1521-07-25T12:00, at: [-99.14100, 19.43900], frontage_m: 900, depth_m: 600}
+      - {t: 1521-07-26T18:00, at: [-99.14100, 19.43900], frontage_m: 900, depth_m: 600, state: destroyed}
+      - {t: 1521-08-16T12:00, at: [-99.14100, 19.43900], frontage_m: 900, depth_m: 600, state: destroyed}
+  - id: fire-cuauhtemoc
+    side: spain
+    name: Cuauhtemoc’s houses
+    type: fire
+    track:
+      - {t: 1521-07-24T12:00, at: [-99.13450, 19.43850], frontage_m: 40, depth_m: 32, note: "The houses of the ruler Cuauhtemoc burn."}
+      - {t: 1521-07-24T17:00, at: [-99.13450, 19.43850], frontage_m: 160, depth_m: 130}
+      - {t: 1521-07-25T06:00, at: [-99.13450, 19.43850], frontage_m: 160, depth_m: 130, state: destroyed}
+      - {t: 1521-08-16T12:00, at: [-99.13450, 19.43850], frontage_m: 160, depth_m: 130, state: destroyed}
+  - id: fire-temple
+    side: spain
+    name: The temple of Tlatelolco burns
+    type: fire
+    track:
+      - {t: 1521-07-27T10:00, at: [-99.13738, 19.45116], frontage_m: 22, depth_m: 20, note: "Fire is laid at the great temple of Tlatelolco. The people see it and weep aloud."}
+      - {t: 1521-07-27T13:00, at: [-99.13738, 19.45116], frontage_m: 90, depth_m: 80}
+      - {t: 1521-07-28T18:00, at: [-99.13738, 19.45116], frontage_m: 90, depth_m: 80, state: destroyed}
+      - {t: 1521-08-16T12:00, at: [-99.13738, 19.45116], frontage_m: 90, depth_m: 80, state: destroyed}
+  - id: warriors-south
+    side: mexica
+    name: Warriors of Tenochtitlan
+    type: infantry
+    track:
+      - {t: 1521-05-25T16:00, at: [-99.13290, 19.42900], facing: 180, frontage_m: 60, depth_m: 40}
+      - {t: 1521-05-31T18:15, at: [-99.13290, 19.42900], facing: 180, frontage_m: 60, depth_m: 40, state: moving}
+      - {t: 1521-05-31T19:00, at: [-99.13345, 19.41500], facing: 180, frontage_m: 40, depth_m: 60, state: engaged, note: "They hold the walls and gaps of the southern causeway, and attack the camp at Xoloc by night."}
+      - {t: 1521-06-10T07:15, at: [-99.13345, 19.41500], facing: 180, frontage_m: 40, depth_m: 60, state: moving}
+      - {t: 1521-06-10T07:30, at: [-99.13345, 19.41700], facing: 180, frontage_m: 40, depth_m: 60, state: engaged}
+      - {t: 1521-06-10T09:30, at: [-99.13250, 19.43410], facing: 180, frontage_m: 60, depth_m: 40, state: engaged, note: "They step aside when a gun is aimed, lie down when it fires, and come back."}
+      - {t: 1521-06-10T14:30, at: [-99.13250, 19.43410], facing: 180, frontage_m: 60, depth_m: 40, state: engaged}
+      - {t: 1521-06-10T16:30, at: [-99.13320, 19.42000], facing: 180, frontage_m: 40, depth_m: 60, state: engaged, note: "They follow the retreating soldiers down the street and drag the captured gun to the water."}
+      - {t: 1521-06-20T07:35, at: [-99.13320, 19.42000], facing: 180, frontage_m: 40, depth_m: 60, state: moving}
+      - {t: 1521-06-20T08:00, at: [-99.13280, 19.42700], facing: 180, frontage_m: 40, depth_m: 60, state: moving}
+      - {t: 1521-06-20T09:30, at: [-99.13400, 19.44200], facing: 180, frontage_m: 60, depth_m: 40, state: formed}
+      - {t: 1521-06-30T08:45, at: [-99.13400, 19.44200], facing: 180, frontage_m: 60, depth_m: 40, state: moving}
+      - {t: 1521-06-30T09:00, at: [-99.13480, 19.44620], facing: 180, frontage_m: 70, depth_m: 40, state: formed, note: "They crouch low and wait for the shout to attack."}
+      - {t: 1521-06-30T10:30, at: [-99.13480, 19.44620], facing: 180, frontage_m: 70, depth_m: 40, state: engaged}
+      - {t: 1521-06-30T12:30, at: [-99.13430, 19.44250], facing: 180, frontage_m: 70, depth_m: 40, state: engaged}
+      - {t: 1521-07-16T08:00, at: [-99.13430, 19.44250], facing: 180, frontage_m: 70, depth_m: 40, state: engaged}
+      - {t: 1521-07-27T18:00, at: [-99.13430, 19.44250], facing: 180, frontage_m: 70, depth_m: 40, state: engaged}
+      - {t: 1521-07-28T09:05, at: [-99.13430, 19.44250], facing: 180, frontage_m: 70, depth_m: 40, state: moving}
+      - {t: 1521-07-28T09:30, at: [-99.13300, 19.45000], facing: 220, frontage_m: 70, depth_m: 40, state: engaged}
+      - {t: 1521-08-12T08:45, at: [-99.13300, 19.45000], facing: 220, frontage_m: 70, depth_m: 40, state: moving}
+      - {t: 1521-08-12T09:00, at: [-99.13000, 19.45060], facing: 230, frontage_m: 80, depth_m: 40, state: engaged}
+      - {t: 1521-08-13T17:00, at: [-99.13000, 19.45060], facing: 230, frontage_m: 80, depth_m: 40, state: captured}
+      - {t: 1521-08-14T06:00, at: [-99.13000, 19.45060], facing: 230, frontage_m: 80, depth_m: 40, state: gone}
+  - id: warriors-tlatelolco
+    side: mexica
+    name: Warriors of Tlatelolco
+    type: infantry
+    track:
+      - {t: 1521-05-25T16:00, at: [-99.14200, 19.44780], facing: 250, frontage_m: 60, depth_m: 40}
+      - {t: 1521-06-01T07:45, at: [-99.14200, 19.44780], facing: 250, frontage_m: 60, depth_m: 40, state: moving}
+      - {t: 1521-06-01T08:00, at: [-99.14550, 19.44700], facing: 250, frontage_m: 60, depth_m: 40, state: engaged, note: "They fight Alvarado’s men at Nonoalco, the way in from the west."}
+      - {t: 1521-06-30T09:00, at: [-99.14550, 19.44700], facing: 250, frontage_m: 60, depth_m: 40, state: engaged}
+      - {t: 1521-07-27T09:00, at: [-99.14550, 19.44700], facing: 250, frontage_m: 60, depth_m: 40, state: engaged}
+      - {t: 1521-07-28T08:20, at: [-99.14550, 19.44700], facing: 250, frontage_m: 60, depth_m: 40, state: moving}
+      - {t: 1521-07-28T09:00, at: [-99.13350, 19.45200], facing: 240, frontage_m: 60, depth_m: 40, state: engaged}
+      - {t: 1521-08-13T16:45, at: [-99.13350, 19.45200], facing: 240, frontage_m: 60, depth_m: 40, state: moving}
+      - {t: 1521-08-13T17:00, at: [-99.13100, 19.45180], facing: 240, frontage_m: 60, depth_m: 40, state: captured}
+      - {t: 1521-08-14T06:00, at: [-99.13100, 19.45180], facing: 240, frontage_m: 60, depth_m: 40, state: gone}
+  - id: canoes-1
+    side: mexica
+    name: Canoes of the Mexica
+    short: Canoes
+    type: galley
+    track:
+      - {t: 1521-05-31T10:30, at: [-99.11800, 19.42300], facing: 110, frontage_m: 4, depth_m: 16, state: moving, note: "More than 500 canoes, by Cortés’s count, row out towards the smoke of Iztapalapa. Four of them stand here for all."}
+      - {t: 1521-05-31T13:30, at: [-99.04000, 19.39000], facing: 110, frontage_m: 4, depth_m: 16, state: formed}
+      - {t: 1521-05-31T14:30, at: [-99.04000, 19.39000], facing: 290, frontage_m: 4, depth_m: 16, state: routed, note: "A wind springs up behind the ships. They run the canoes down and chase them back to the city."}
+      - {t: 1521-05-31T17:00, at: [-99.11800, 19.42300], facing: 290, frontage_m: 4, depth_m: 16, state: gone}
+  - id: canoes-2
+    side: mexica
+    name: Canoes
+    named: false
+    type: galley
+    track:
+      - {t: 1521-05-31T10:30, at: [-99.11950, 19.42450], facing: 110, frontage_m: 4, depth_m: 16, state: moving}
+      - {t: 1521-05-31T13:30, at: [-99.04100, 19.39150], facing: 110, frontage_m: 4, depth_m: 16, state: formed}
+      - {t: 1521-05-31T14:30, at: [-99.04100, 19.39150], facing: 290, frontage_m: 4, depth_m: 16, state: routed}
+      - {t: 1521-05-31T17:00, at: [-99.11950, 19.42450], facing: 290, frontage_m: 4, depth_m: 16, state: gone}
+  - id: canoes-3
+    side: mexica
+    name: Canoes
+    named: false
+    type: galley
+    track:
+      - {t: 1521-05-31T10:30, at: [-99.11900, 19.42150], facing: 110, frontage_m: 4, depth_m: 16, state: moving}
+      - {t: 1521-05-31T13:30, at: [-99.04200, 19.38900], facing: 110, frontage_m: 4, depth_m: 16, state: formed}
+      - {t: 1521-05-31T14:30, at: [-99.04200, 19.38900], facing: 290, frontage_m: 4, depth_m: 16, state: routed}
+      - {t: 1521-05-31T17:00, at: [-99.11900, 19.42150], facing: 290, frontage_m: 4, depth_m: 16, state: gone}
+  - id: canoes-4
+    side: mexica
+    name: Canoes
+    named: false
+    type: galley
+    track:
+      - {t: 1521-05-31T10:30, at: [-99.12050, 19.42600], facing: 110, frontage_m: 4, depth_m: 16, state: moving}
+      - {t: 1521-05-31T13:30, at: [-99.04300, 19.39050], facing: 110, frontage_m: 4, depth_m: 16, state: formed}
+      - {t: 1521-05-31T14:30, at: [-99.04300, 19.39050], facing: 290, frontage_m: 4, depth_m: 16, state: routed}
+      - {t: 1521-05-31T17:00, at: [-99.12050, 19.42600], facing: 290, frontage_m: 4, depth_m: 16, state: gone}
+  - id: tenochca
+    side: mexica
+    name: People of Tenochtitlan
+    type: crowd
+    track:
+      - {t: 1521-06-20T08:00, at: [-99.13220, 19.43000], frontage_m: 20, depth_m: 120, state: moving, note: "The people of Tenochtitlan leave their houses and walk to Tlatelolco, weeping, with their children and what they can carry. They bring the image of Huitzilopochtli."}
+      - {t: 1521-06-20T10:00, at: [-99.13430, 19.44250], frontage_m: 20, depth_m: 120, state: moving}
+      - {t: 1521-06-20T11:00, at: [-99.13650, 19.44880], frontage_m: 60, depth_m: 60}
+      - {t: 1521-07-27T09:00, at: [-99.13650, 19.44880], frontage_m: 60, depth_m: 60, state: gone}
+  - id: captives
+    side: mexica
+    name: Captives and their guards
+    type: crowd
+    track:
+      - {t: 1521-06-30T12:00, at: [-99.13570, 19.44700], frontage_m: 12, depth_m: 50, state: moving, note: "The captives are led to Yacacolco. Some weep and some sing."}
+      - {t: 1521-06-30T13:30, at: [-99.13480, 19.45210], frontage_m: 12, depth_m: 50}
+      - {t: 1521-06-30T21:00, at: [-99.13480, 19.45210], frontage_m: 12, depth_m: 50, state: gone}
+  - id: herbs
+    side: mexica
+    name: People looking for food
+    type: crowd
+    track:
+      - {t: 1521-07-23T04:30, at: [-99.13350, 19.44000], frontage_m: 160, depth_m: 90, note: "Women, children and men without weapons have come out in the dark to look for herbs, roots and wood."}
+      - {t: 1521-07-23T05:20, at: [-99.13350, 19.44000], frontage_m: 160, depth_m: 90, state: routed, note: "Riders, soldiers and their allies fall upon them."}
+      - {t: 1521-07-23T07:00, at: [-99.13350, 19.44000], frontage_m: 160, depth_m: 90, state: destroyed}
+      - {t: 1521-07-23T10:00, at: [-99.13350, 19.44000], frontage_m: 160, depth_m: 90, state: gone}
+    later: "Cortés counted more than 800 killed and taken here, and took “great spoils and food” back to his camp."
+  - id: women
+    side: mexica
+    name: Women of Tlatelolco
+    type: crowd
+    track:
+      - {t: 1521-07-28T09:00, at: [-99.13420, 19.45110], facing: 230, frontage_m: 35, depth_m: 15, state: engaged, note: "Women fight with warriors’ devices on their backs and their skirts tucked up, and take captives, say the Annals of Tlatelolco."}
+      - {t: 1521-07-30T18:00, at: [-99.13420, 19.45110], facing: 230, frontage_m: 35, depth_m: 15, state: gone}
+  - id: last
+    side: mexica
+    name: The people at Amaxac
+    short: At Amaxac
+    type: crowd
+    track:
+      - {t: 1521-07-28T09:00, at: [-99.13180, 19.45300], frontage_m: 90, depth_m: 55, note: "Everybody who is left is crowded into the last corner of the city."}
+      - {t: 1521-08-12T09:00, at: [-99.13180, 19.45300], frontage_m: 90, depth_m: 55, state: routed, note: "There is no place to go. People push and trample each other."}
+      - {t: 1521-08-13T17:10, at: [-99.13180, 19.45300], frontage_m: 90, depth_m: 55, state: formed, note: "“It’s over! Let everyone leave! Go eat greens!” people shout."}
+      - {t: 1521-08-16T06:00, at: [-99.13180, 19.45300], frontage_m: 60, depth_m: 60, state: gone}
+  - id: leave-north
+    side: mexica
+    name: People leaving for Tepeyac
+    short: People leaving
+    type: crowd
+    track:
+      - {t: 1521-08-13T18:00, at: [-99.13350, 19.45450], facing: 38, frontage_m: 12, depth_m: 60, state: moving, note: "People take to the northern causeway, with small children on their backs."}
+      - {t: 1521-08-13T19:30, at: [-99.13350, 19.46650], facing: 38, frontage_m: 12, depth_m: 300}
+      - {t: 1521-08-15T10:00, at: [-99.13350, 19.46650], facing: 38, frontage_m: 12, depth_m: 300, state: moving, note: "For three days and nights the causeways are full of people, says Díaz, thin, yellow and dirty."}
+      - {t: 1521-08-16T12:00, at: [-99.11800, 19.48500], facing: 38, frontage_m: 12, depth_m: 300}
+    later: "They found shelter in the towns round the lake. Those of Tlatelolco were soon allowed to go home, say its Annals. Tenochtitlan was given to the Spaniards."
+  - id: leave-west
+    side: mexica
+    name: People leaving for Tlacopan
+    short: People leaving
+    type: crowd
+    track:
+      - {t: 1521-08-13T18:00, at: [-99.14000, 19.44900], facing: 283, frontage_m: 12, depth_m: 60, state: moving}
+      - {t: 1521-08-13T20:00, at: [-99.15600, 19.43880], facing: 283, frontage_m: 12, depth_m: 300}
+      - {t: 1521-08-15T10:00, at: [-99.15600, 19.43880], facing: 283, frontage_m: 12, depth_m: 300, state: moving}
+      - {t: 1521-08-16T12:00, at: [-99.18700, 19.45800], facing: 283, frontage_m: 12, depth_m: 300}
+  - id: alvarado-men
+    side: spain
+    name: Alvarado’s camp
+    type: infantry
+    strength: 198
+    track:
+      - {t: 1521-05-25T16:30, at: [-99.18850, 19.45900], facing: 90, frontage_m: 40, depth_m: 30, note: "Alvarado and Olid find Tlacopan empty."}
+      - {t: 1521-05-26T08:00, at: [-99.18850, 19.45900], facing: 90, frontage_m: 40, depth_m: 30, state: moving}
+      - {t: 1521-05-26T10:00, at: [-99.18000, 19.42050], facing: 90, frontage_m: 40, depth_m: 30, state: engaged, note: "They break the pipes of wood, stone and mortar that carry spring water to the city."}
+      - {t: 1521-05-26T14:00, at: [-99.18000, 19.42050], facing: 90, frontage_m: 40, depth_m: 30, state: moving}
+      - {t: 1521-05-26T16:30, at: [-99.18850, 19.45900], facing: 90, frontage_m: 40, depth_m: 30}
+      - {t: 1521-06-01T06:00, at: [-99.18850, 19.45900], facing: 90, frontage_m: 40, depth_m: 30, state: moving}
+      - {t: 1521-06-01T07:30, at: [-99.15700, 19.43900], facing: 80, frontage_m: 10, depth_m: 60, state: engaged, note: "The camp moves out onto the causeway. The men sleep there in the rain. Women in Tlacopan bake their bread."}
+      - {t: 1521-07-26T18:00, at: [-99.15700, 19.43900], facing: 80, frontage_m: 10, depth_m: 60, state: engaged}
+      - {t: 1521-07-27T08:50, at: [-99.15700, 19.43900], facing: 80, frontage_m: 10, depth_m: 60, state: moving}
+      - {t: 1521-07-27T10:00, at: [-99.13850, 19.44960], facing: 80, frontage_m: 40, depth_m: 30, state: engaged}
+      - {t: 1521-08-12T07:45, at: [-99.13850, 19.44960], facing: 80, frontage_m: 40, depth_m: 30, state: moving}
+      - {t: 1521-08-12T08:00, at: [-99.13450, 19.45050], facing: 70, frontage_m: 60, depth_m: 30, state: engaged}
+      - {t: 1521-08-13T17:30, at: [-99.13450, 19.45050], facing: 70, frontage_m: 60, depth_m: 30, state: formed}
+      - {t: 1521-08-16T12:00, at: [-99.13450, 19.45050], facing: 70, frontage_m: 60, depth_m: 30}
+  - id: olid-men
+    side: spain
+    name: Olid’s camp
+    type: infantry
+    strength: 208
+    track:
+      - {t: 1521-05-25T16:30, at: [-99.18950, 19.45820], facing: 90, frontage_m: 40, depth_m: 25}
+      - {t: 1521-05-26T08:05, at: [-99.18950, 19.45820], facing: 90, frontage_m: 40, depth_m: 25, state: moving}
+      - {t: 1521-05-26T10:05, at: [-99.18100, 19.42000], facing: 90, frontage_m: 40, depth_m: 25, state: engaged}
+      - {t: 1521-05-27T07:00, at: [-99.18100, 19.42000], facing: 90, frontage_m: 40, depth_m: 25, state: moving}
+      - {t: 1521-05-27T10:30, at: [-99.16200, 19.35000], facing: 90, frontage_m: 40, depth_m: 30, note: "Olid makes his camp at Coyoacan."}
+      - {t: 1521-06-01T07:00, at: [-99.16200, 19.35000], facing: 90, frontage_m: 40, depth_m: 30, state: moving}
+      - {t: 1521-06-01T10:00, at: [-99.13380, 19.41050], facing: 90, frontage_m: 10, depth_m: 60, state: formed, note: "Cortés sends for Olid’s men. About 75 of them come to Xoloc."}
+      - {t: 1521-06-10T07:00, at: [-99.13380, 19.41050], facing: 90, frontage_m: 10, depth_m: 60, state: gone}
+  - id: cortes-men
+    side: spain
+    name: Cortés’s camp
+    type: infantry
+    track:
+      - {t: 1521-05-31T18:30, at: [-99.13385, 19.41250], facing: 0, frontage_m: 12, depth_m: 25, state: engaged, told: ["at the hour of vespers (Cortés)", "17:00", "19:00"], note: "Cortés lands with thirty men and takes the two towers of Xoloc."}
+      - {t: 1521-06-10T06:45, at: [-99.13385, 19.41250], facing: 0, frontage_m: 12, depth_m: 25, state: moving}
+      - {t: 1521-06-10T07:00, at: [-99.13380, 19.41250], facing: 0, frontage_m: 12, depth_m: 60, state: moving}
+      - {t: 1521-06-10T09:00, at: [-99.13320, 19.42150], facing: 0, frontage_m: 12, depth_m: 60, state: engaged, note: "Gun, then ships from both sides, then men across the gap: so they take one bridge after another."}
+      - {t: 1521-06-10T11:30, at: [-99.13250, 19.43220], facing: 0, frontage_m: 40, depth_m: 40, state: engaged}
+      - {t: 1521-06-10T14:30, at: [-99.13250, 19.43220], facing: 0, frontage_m: 40, depth_m: 40, state: routed, note: "The Mexica strike back, and the soldiers run. They leave the gun behind."}
+      - {t: 1521-06-10T17:30, at: [-99.13380, 19.41250], facing: 0, frontage_m: 12, depth_m: 60, state: formed}
+      - {t: 1521-06-30T07:00, at: [-99.13380, 19.41250], facing: 0, frontage_m: 12, depth_m: 60, state: moving}
+      - {t: 1521-06-30T09:15, at: [-99.13260, 19.43850], facing: 350, frontage_m: 12, depth_m: 60, state: engaged}
+      - {t: 1521-06-30T10:30, at: [-99.13460, 19.44460], facing: 350, frontage_m: 12, depth_m: 60, state: routed, note: "They run back into a ditch that nobody has filled. It is ten paces wide."}
+      - {t: 1521-06-30T12:00, at: [-99.13260, 19.43850], facing: 350, frontage_m: 30, depth_m: 40, state: routed}
+      - {t: 1521-06-30T14:30, at: [-99.13380, 19.41250], facing: 350, frontage_m: 12, depth_m: 60, state: formed}
+      - {t: 1521-07-16T07:00, at: [-99.13380, 19.41250], facing: 350, frontage_m: 12, depth_m: 60, state: moving}
+      - {t: 1521-07-16T09:00, at: [-99.13290, 19.42450], facing: 0, frontage_m: 40, depth_m: 40, state: engaged}
+      - {t: 1521-07-22T17:30, at: [-99.13290, 19.42450], facing: 0, frontage_m: 40, depth_m: 40, state: moving}
+      - {t: 1521-07-22T18:00, at: [-99.13260, 19.43300], facing: 0, frontage_m: 40, depth_m: 40, state: engaged}
+      - {t: 1521-07-23T04:55, at: [-99.13260, 19.43300], facing: 0, frontage_m: 40, depth_m: 40, state: moving}
+      - {t: 1521-07-23T05:15, at: [-99.13330, 19.43860], facing: 340, frontage_m: 60, depth_m: 25, state: engaged}
+      - {t: 1521-07-24T17:45, at: [-99.13330, 19.43860], facing: 340, frontage_m: 60, depth_m: 25, state: moving}
+      - {t: 1521-07-24T18:00, at: [-99.13300, 19.43850], facing: 0, frontage_m: 40, depth_m: 40, state: engaged}
+      - {t: 1521-07-28T08:55, at: [-99.13300, 19.43850], facing: 0, frontage_m: 40, depth_m: 40, state: moving}
+      - {t: 1521-07-28T09:30, at: [-99.13500, 19.44850], facing: 30, frontage_m: 40, depth_m: 40, state: engaged, note: "Cortés and Alvarado meet in the market place."}
+      - {t: 1521-08-12T07:45, at: [-99.13500, 19.44850], facing: 30, frontage_m: 40, depth_m: 40, state: moving}
+      - {t: 1521-08-12T08:00, at: [-99.13250, 19.44970], facing: 40, frontage_m: 60, depth_m: 30, state: engaged}
+      - {t: 1521-08-13T17:30, at: [-99.13250, 19.44970], facing: 40, frontage_m: 60, depth_m: 30, state: formed}
+      - {t: 1521-08-16T12:00, at: [-99.13250, 19.44970], facing: 40, frontage_m: 60, depth_m: 30}
+  - id: sandoval-men
+    side: spain
+    name: Sandoval’s camp
+    type: infantry
+    strength: 193
+    track:
+      - {t: 1521-05-31T06:00, at: [-99.09350, 19.35700], facing: 200, frontage_m: 40, depth_m: 30, state: engaged}
+      - {t: 1521-06-01T12:00, at: [-99.09350, 19.35700], facing: 200, frontage_m: 40, depth_m: 30, state: moving}
+      - {t: 1521-06-01T17:00, at: [-99.16200, 19.35120], facing: 200, frontage_m: 40, depth_m: 30}
+      - {t: 1521-06-07T07:00, at: [-99.16200, 19.35120], facing: 200, frontage_m: 40, depth_m: 30, state: moving}
+      - {t: 1521-06-07T13:00, at: [-99.18850, 19.45700], facing: 200, frontage_m: 40, depth_m: 30, state: moving}
+      - {t: 1521-06-07T18:00, at: [-99.11750, 19.48450], facing: 200, frontage_m: 40, depth_m: 30, note: "Sandoval closes the last way out, the northern causeway."}
+      - {t: 1521-06-30T08:00, at: [-99.11750, 19.48450], facing: 200, frontage_m: 40, depth_m: 30, state: moving}
+      - {t: 1521-06-30T10:00, at: [-99.13600, 19.46250], facing: 200, frontage_m: 10, depth_m: 60, state: engaged}
+      - {t: 1521-08-12T08:00, at: [-99.13600, 19.46250], facing: 200, frontage_m: 10, depth_m: 60, state: engaged}
+      - {t: 1521-08-16T12:00, at: [-99.13600, 19.46250], facing: 200, frontage_m: 10, depth_m: 60}
+  - id: gun
+    side: spain
+    name: The gun at the Eagle Gate
+    short: Gun
+    type: artillery
+    track:
+      - {t: 1521-06-10T11:20, at: [-99.13235, 19.43280], facing: 0, frontage_m: 12, depth_m: 10, state: engaged, note: "A heavy gun fires into the precinct from the round stone where captives used to fight."}
+      - {t: 1521-06-10T14:30, at: [-99.13235, 19.43280], facing: 0, frontage_m: 12, depth_m: 10, state: captured}
+      - {t: 1521-06-10T17:00, at: [-99.13235, 19.43280], facing: 0, frontage_m: 12, depth_m: 10, state: gone, note: "Warriors pull the gun away and sink it in the lake at Tetamazolco."}
+  - id: catapult
+    side: spain
+    name: The catapult
+    short: Catapult
+    type: engineers
+    track:
+      - {t: 1521-07-31T08:00, at: [-99.13580, 19.44990], facing: 60, frontage_m: 14, depth_m: 14, note: "Soldiers build a catapult on the platform in the market, because powder runs low."}
+      - {t: 1521-08-03T10:00, at: [-99.13580, 19.44990], facing: 60, frontage_m: 14, depth_m: 14, state: engaged, note: "The one stone that flies falls behind the market, and hits nobody."}
+      - {t: 1521-08-04T18:00, at: [-99.13580, 19.44990], facing: 60, frontage_m: 14, depth_m: 14, state: gone}
+  - id: searchers
+    side: spain
+    name: Soldiers searching for gold
+    short: Searching for gold
+    type: infantry
+    track:
+      - {t: 1521-08-13T18:30, at: [-99.13800, 19.46060], facing: 216, frontage_m: 12, depth_m: 20, note: "Soldiers feel under the clothes and in the mouths of those who pass. They “cared nothing for green-stone, precious feathers, or turquoise.”"}
+      - {t: 1521-08-16T12:00, at: [-99.13800, 19.46060], facing: 216, frontage_m: 12, depth_m: 20}
+  - id: tlaxcala-west
+    side: allies
+    name: Tlaxcalans with Alvarado
+    type: infantry
+    strength: 25000
+    track:
+      - {t: 1521-05-25T16:30, at: [-99.19250, 19.46000], facing: 120, frontage_m: 200, depth_m: 150, note: "More than 25,000 warriors, by their captains’ count. With them come people who carry, cook and dig."}
+      - {t: 1521-05-26T08:00, at: [-99.19250, 19.46000], facing: 120, frontage_m: 200, depth_m: 150, state: moving}
+      - {t: 1521-05-26T09:50, at: [-99.18400, 19.42100], facing: 120, frontage_m: 200, depth_m: 100, state: engaged}
+      - {t: 1521-05-26T14:00, at: [-99.18400, 19.42100], facing: 120, frontage_m: 200, depth_m: 100, state: moving}
+      - {t: 1521-05-26T16:30, at: [-99.19250, 19.46000], facing: 120, frontage_m: 200, depth_m: 150}
+      - {t: 1521-06-01T07:00, at: [-99.19250, 19.46000], facing: 120, frontage_m: 200, depth_m: 150, state: moving}
+      - {t: 1521-06-01T08:30, at: [-99.16250, 19.44050], facing: 80, frontage_m: 12, depth_m: 400, state: engaged}
+      - {t: 1521-07-26T18:00, at: [-99.16250, 19.44050], facing: 80, frontage_m: 12, depth_m: 400, state: engaged}
+      - {t: 1521-07-27T09:50, at: [-99.16250, 19.44050], facing: 80, frontage_m: 12, depth_m: 400, state: moving}
+      - {t: 1521-07-27T11:00, at: [-99.14200, 19.44860], facing: 80, frontage_m: 150, depth_m: 100, state: engaged}
+      - {t: 1521-08-12T08:05, at: [-99.14200, 19.44860], facing: 80, frontage_m: 150, depth_m: 100, state: moving}
+      - {t: 1521-08-12T08:30, at: [-99.13520, 19.45200], facing: 80, frontage_m: 90, depth_m: 60, state: engaged, note: "The allies kill without mercy, and the Spaniards let them come. Cortés says that he could not hold them back."}
+      - {t: 1521-08-13T17:30, at: [-99.13520, 19.45200], facing: 80, frontage_m: 90, depth_m: 60, state: formed}
+      - {t: 1521-08-16T12:00, at: [-99.13520, 19.45200], facing: 80, frontage_m: 90, depth_m: 60}
+    later: "They went home with cloth, gold and salt. On their way they plundered Texcoco, says Ixtlilxochitl."
+  - id: tlaxcala-south
+    side: allies
+    name: Tlaxcalans with Olid and Cortés
+    type: infantry
+    strength: 20000
+    track:
+      - {t: 1521-05-27T10:30, at: [-99.16500, 19.34900], facing: 0, frontage_m: 200, depth_m: 120, note: "More than 20,000 warriors."}
+      - {t: 1521-06-01T07:30, at: [-99.16500, 19.34900], facing: 0, frontage_m: 200, depth_m: 120, state: moving}
+      - {t: 1521-06-01T11:30, at: [-99.13450, 19.40500], facing: 0, frontage_m: 12, depth_m: 400, state: formed}
+      - {t: 1521-06-10T07:30, at: [-99.13450, 19.40500], facing: 0, frontage_m: 12, depth_m: 400, state: moving}
+      - {t: 1521-06-10T10:00, at: [-99.13280, 19.42850], facing: 0, frontage_m: 20, depth_m: 300, state: engaged, note: "Allies fill the gaps with stones, adobes and beams, so that horses can cross."}
+      - {t: 1521-06-10T15:30, at: [-99.13280, 19.42850], facing: 0, frontage_m: 20, depth_m: 300, state: moving}
+      - {t: 1521-06-10T18:00, at: [-99.13450, 19.40500], facing: 0, frontage_m: 12, depth_m: 400, state: formed}
+      - {t: 1521-06-30T07:30, at: [-99.13450, 19.40500], facing: 0, frontage_m: 12, depth_m: 400, state: moving}
+      - {t: 1521-06-30T09:45, at: [-99.13270, 19.44000], facing: 350, frontage_m: 14, depth_m: 300, state: engaged}
+      - {t: 1521-06-30T10:45, at: [-99.13270, 19.43900], facing: 350, frontage_m: 14, depth_m: 300, state: routed, note: "More than a thousand allies are killed or taken, says Cortés."}
+      - {t: 1521-06-30T15:00, at: [-99.13450, 19.40500], facing: 350, frontage_m: 12, depth_m: 400, state: formed}
+      - {t: 1521-07-16T07:30, at: [-99.13450, 19.40500], facing: 350, frontage_m: 12, depth_m: 400, state: moving}
+      - {t: 1521-07-16T10:00, at: [-99.13290, 19.42150], facing: 0, frontage_m: 60, depth_m: 200, state: engaged}
+      - {t: 1521-07-24T17:10, at: [-99.13290, 19.42150], facing: 0, frontage_m: 60, depth_m: 200, state: moving}
+      - {t: 1521-07-24T18:00, at: [-99.13300, 19.43650], facing: 0, frontage_m: 80, depth_m: 150, state: engaged}
+      - {t: 1521-07-28T09:55, at: [-99.13300, 19.43650], facing: 0, frontage_m: 80, depth_m: 150, state: moving}
+      - {t: 1521-07-28T10:30, at: [-99.13500, 19.44650], facing: 30, frontage_m: 90, depth_m: 100, state: engaged}
+      - {t: 1521-08-12T08:45, at: [-99.13500, 19.44650], facing: 30, frontage_m: 90, depth_m: 100, state: moving}
+      - {t: 1521-08-12T09:00, at: [-99.13320, 19.44800], facing: 40, frontage_m: 120, depth_m: 80, state: engaged}
+      - {t: 1521-08-13T17:30, at: [-99.13320, 19.44800], facing: 40, frontage_m: 120, depth_m: 80, state: formed}
+      - {t: 1521-08-13T19:00, at: [-99.13320, 19.44800], facing: 40, frontage_m: 120, depth_m: 80, state: moving}
+      - {t: 1521-08-13T19:30, at: [-99.13350, 19.44520], facing: 40, frontage_m: 100, depth_m: 70}
+      - {t: 1521-08-16T12:00, at: [-99.13350, 19.44520], facing: 40, frontage_m: 100, depth_m: 70, state: formed}
+  - id: chalco
+    side: lakes
+    name: Warriors of Chalco, Huexotzinco and Cholula
+    short: Chalco and Huexotzinco
+    type: infantry
+    strength: 30000
+    track:
+      - {t: 1521-05-31T06:00, at: [-99.09000, 19.35550], facing: 200, frontage_m: 200, depth_m: 150, state: engaged, note: "More than 30,000 warriors."}
+      - {t: 1521-06-01T12:30, at: [-99.09000, 19.35550], facing: 200, frontage_m: 200, depth_m: 150, state: moving}
+      - {t: 1521-06-01T18:00, at: [-99.16550, 19.35200], facing: 200, frontage_m: 200, depth_m: 150}
+      - {t: 1521-06-07T07:30, at: [-99.16550, 19.35200], facing: 200, frontage_m: 200, depth_m: 150, state: moving}
+      - {t: 1521-06-07T14:00, at: [-99.19000, 19.45700], facing: 200, frontage_m: 200, depth_m: 150, state: moving}
+      - {t: 1521-06-07T19:00, at: [-99.11900, 19.48750], facing: 200, frontage_m: 200, depth_m: 150}
+      - {t: 1521-06-30T08:30, at: [-99.11900, 19.48750], facing: 200, frontage_m: 200, depth_m: 150, state: moving}
+      - {t: 1521-06-30T10:30, at: [-99.13250, 19.46750], facing: 200, frontage_m: 12, depth_m: 400, state: engaged}
+      - {t: 1521-08-12T07:50, at: [-99.13250, 19.46750], facing: 200, frontage_m: 12, depth_m: 400, state: moving}
+      - {t: 1521-08-12T08:30, at: [-99.13450, 19.45620], facing: 160, frontage_m: 100, depth_m: 60, state: engaged}
+      - {t: 1521-08-13T17:30, at: [-99.13450, 19.45620], facing: 160, frontage_m: 100, depth_m: 60, state: formed}
+      - {t: 1521-08-14T09:00, at: [-99.13450, 19.45620], facing: 160, frontage_m: 100, depth_m: 60, state: gone, note: "Loaded with plunder, they go home."}
+  - id: texcoco
+    side: texcoco
+    name: Warriors of Texcoco
+    type: infantry
+    strength: 30000
+    track:
+      - {t: 1521-06-09T10:00, at: [-99.13900, 19.38200], facing: 10, frontage_m: 12, depth_m: 400, state: moving, note: "More than 30,000 warriors of Texcoco, by Cortés’s count, reach the camp at Xoloc."}
+      - {t: 1521-06-09T13:00, at: [-99.13430, 19.40800], facing: 0, frontage_m: 14, depth_m: 400, state: formed}
+      - {t: 1521-06-16T07:30, at: [-99.13430, 19.40800], facing: 0, frontage_m: 14, depth_m: 400, state: moving}
+      - {t: 1521-06-16T10:00, at: [-99.13280, 19.42700], facing: 0, frontage_m: 14, depth_m: 300, state: engaged}
+      - {t: 1521-06-16T16:00, at: [-99.13280, 19.42700], facing: 0, frontage_m: 14, depth_m: 300, state: moving}
+      - {t: 1521-06-16T18:30, at: [-99.13430, 19.40800], facing: 0, frontage_m: 14, depth_m: 400, state: formed}
+      - {t: 1521-07-16T08:00, at: [-99.13430, 19.40800], facing: 0, frontage_m: 14, depth_m: 400, state: moving}
+      - {t: 1521-07-16T10:30, at: [-99.13290, 19.41950], facing: 0, frontage_m: 60, depth_m: 200, state: engaged}
+      - {t: 1521-07-28T09:40, at: [-99.13290, 19.41950], facing: 0, frontage_m: 60, depth_m: 200, state: moving}
+      - {t: 1521-07-28T11:00, at: [-99.13350, 19.44400], facing: 0, frontage_m: 90, depth_m: 100, state: engaged}
+      - {t: 1521-08-12T09:15, at: [-99.13350, 19.44400], facing: 0, frontage_m: 90, depth_m: 100, state: moving}
+      - {t: 1521-08-12T09:30, at: [-99.13050, 19.44820], facing: 20, frontage_m: 100, depth_m: 80, state: engaged}
+      - {t: 1521-08-16T12:00, at: [-99.13050, 19.44820], facing: 20, frontage_m: 100, depth_m: 80, state: formed}
+  - id: diggers
+    side: texcoco
+    name: Men with digging sticks
+    type: engineers
+    track:
+      - {t: 1521-06-16T08:00, at: [-99.13320, 19.42180], frontage_m: 40, depth_m: 60, note: "Ten thousand allies carry stones and earth to fill the canals. In the night the Mexica open them again."}
+      - {t: 1521-06-16T17:00, at: [-99.13320, 19.42180], frontage_m: 40, depth_m: 60, state: gone}
+      - {t: 1521-07-16T09:15, at: [-99.13320, 19.42180], frontage_m: 40, depth_m: 60, state: moving}
+      - {t: 1521-07-16T09:30, at: [-99.13300, 19.42250], frontage_m: 110, depth_m: 80, note: "Farmers have been sent for with their digging sticks. They pull the houses down."}
+      - {t: 1521-07-24T08:35, at: [-99.13300, 19.42250], frontage_m: 110, depth_m: 80, state: moving}
+      - {t: 1521-07-24T09:00, at: [-99.13300, 19.43000], frontage_m: 110, depth_m: 80}
+      - {t: 1521-07-26T18:00, at: [-99.13300, 19.43000], frontage_m: 110, depth_m: 80, state: gone}
+  - id: lake-canoes-1
+    side: lakes
+    name: Canoes of Xochimilco and other lake towns
+    short: Canoes of the lake towns
+    type: galley
+    track:
+      - {t: 1521-06-14T08:00, at: [-99.12900, 19.40600], facing: 20, frontage_m: 4, depth_m: 16, state: moving, note: "The towns of the southern lake change sides. They bring 3,000 canoes, by Cortés’s count."}
+      - {t: 1521-06-14T09:30, at: [-99.12000, 19.43000], facing: 330, frontage_m: 4, depth_m: 16, state: formed}
+      - {t: 1521-08-13T18:00, at: [-99.12000, 19.43000], facing: 330, frontage_m: 4, depth_m: 16, state: gone}
+  - id: lake-canoes-2
+    side: lakes
+    name: Canoes
+    named: false
+    type: galley
+    track:
+      - {t: 1521-06-14T08:00, at: [-99.12960, 19.40500], facing: 20, frontage_m: 4, depth_m: 16, state: moving}
+      - {t: 1521-06-14T09:30, at: [-99.12060, 19.42850], facing: 330, frontage_m: 4, depth_m: 16, state: formed}
+      - {t: 1521-08-13T18:00, at: [-99.12060, 19.42850], facing: 330, frontage_m: 4, depth_m: 16, state: gone}
+  - id: lake-canoes-3
+    side: lakes
+    name: Canoes
+    named: false
+    type: galley
+    track:
+      - {t: 1521-06-14T08:00, at: [-99.12840, 19.40480], facing: 20, frontage_m: 4, depth_m: 16, state: moving}
+      - {t: 1521-06-14T09:30, at: [-99.11940, 19.42880], facing: 330, frontage_m: 4, depth_m: 16, state: formed}
+      - {t: 1521-08-13T18:00, at: [-99.11940, 19.42880], facing: 330, frontage_m: 4, depth_m: 16, state: gone}
+  - id: ship-1
+    side: spain
+    name: Brigantines
+    type: galley
+    track:
+      - {t: 1521-05-31T07:00, at: [-98.99000, 19.40500], facing: 250, frontage_m: 5, depth_m: 18, state: moving, note: "Thirteen ships with sails and oars, each with about 25 men and a small gun. Five are shown."}
+      - {t: 1521-05-31T10:00, at: [-99.02900, 19.38500], facing: 270, frontage_m: 5, depth_m: 18, state: engaged, note: "Men from the ships storm the island hill of Tepepolco. They kill all the men there and spare the women and children, writes Cortés."}
+      - {t: 1521-05-31T14:30, at: [-99.02900, 19.38500], facing: 290, frontage_m: 5, depth_m: 18, state: moving}
+      - {t: 1521-05-31T17:10, at: [-99.11300, 19.41800], facing: 280, frontage_m: 5, depth_m: 18, state: moving}
+      - {t: 1521-05-31T18:20, at: [-99.13180, 19.41220], facing: 300, frontage_m: 5, depth_m: 18, state: engaged}
+      - {t: 1521-06-10T07:30, at: [-99.13180, 19.41220], facing: 0, frontage_m: 5, depth_m: 18, state: moving}
+      - {t: 1521-06-10T09:00, at: [-99.13170, 19.41800], facing: 0, frontage_m: 5, depth_m: 18, state: engaged}
+      - {t: 1521-06-10T17:00, at: [-99.13170, 19.41800], facing: 0, frontage_m: 5, depth_m: 18, state: formed}
+      - {t: 1521-08-13T18:00, at: [-99.13170, 19.41800], facing: 0, frontage_m: 5, depth_m: 18}
+  - id: ship-2
+    side: spain
+    name: Brigantine
+    named: false
+    type: galley
+    track:
+      - {t: 1521-05-31T07:00, at: [-98.98900, 19.40750], facing: 250, frontage_m: 5, depth_m: 18, state: moving}
+      - {t: 1521-05-31T10:00, at: [-99.02820, 19.38640], facing: 270, frontage_m: 5, depth_m: 18, state: engaged}
+      - {t: 1521-05-31T14:30, at: [-99.02820, 19.38640], facing: 290, frontage_m: 5, depth_m: 18, state: moving}
+      - {t: 1521-05-31T17:10, at: [-99.11250, 19.42000], facing: 280, frontage_m: 5, depth_m: 18, state: moving}
+      - {t: 1521-05-31T18:20, at: [-99.13140, 19.41120], facing: 300, frontage_m: 5, depth_m: 18, state: engaged}
+      - {t: 1521-06-10T07:30, at: [-99.13140, 19.41120], facing: 0, frontage_m: 5, depth_m: 18, state: moving}
+      - {t: 1521-06-10T09:00, at: [-99.13460, 19.41800], facing: 0, frontage_m: 5, depth_m: 18, state: engaged}
+      - {t: 1521-06-10T17:00, at: [-99.13460, 19.41800], facing: 0, frontage_m: 5, depth_m: 18, state: formed}
+      - {t: 1521-08-13T18:00, at: [-99.13460, 19.41800], facing: 0, frontage_m: 5, depth_m: 18}
+  - id: ship-3
+    side: spain
+    name: Brigantine
+    named: false
+    type: galley
+    track:
+      - {t: 1521-05-31T07:00, at: [-98.98800, 19.41000], facing: 250, frontage_m: 5, depth_m: 18, state: moving}
+      - {t: 1521-05-31T10:00, at: [-99.02980, 19.38360], facing: 270, frontage_m: 5, depth_m: 18, state: engaged}
+      - {t: 1521-05-31T14:30, at: [-99.02980, 19.38360], facing: 290, frontage_m: 5, depth_m: 18, state: moving}
+      - {t: 1521-05-31T17:10, at: [-99.11300, 19.41550], facing: 280, frontage_m: 5, depth_m: 18, state: moving}
+      - {t: 1521-05-31T18:20, at: [-99.13180, 19.41000], facing: 300, frontage_m: 5, depth_m: 18, state: engaged}
+      - {t: 1521-08-12T06:00, at: [-99.13180, 19.41000], facing: 300, frontage_m: 5, depth_m: 18, state: moving}
+      - {t: 1521-08-12T08:30, at: [-99.11200, 19.44600], facing: 300, frontage_m: 5, depth_m: 18, state: engaged}
+      - {t: 1521-08-13T18:00, at: [-99.11200, 19.44600], facing: 300, frontage_m: 5, depth_m: 18}
+  - id: ship-4
+    side: spain
+    name: Brigantine
+    named: false
+    type: galley
+    track:
+      - {t: 1521-05-31T07:00, at: [-98.98700, 19.40250], facing: 250, frontage_m: 5, depth_m: 18, state: moving}
+      - {t: 1521-05-31T10:00, at: [-99.02740, 19.38780], facing: 270, frontage_m: 5, depth_m: 18, state: engaged}
+      - {t: 1521-05-31T14:30, at: [-99.02740, 19.38780], facing: 290, frontage_m: 5, depth_m: 18, state: moving}
+      - {t: 1521-05-31T17:10, at: [-99.11200, 19.42200], facing: 280, frontage_m: 5, depth_m: 18, state: moving}
+      - {t: 1521-05-31T18:20, at: [-99.13600, 19.41280], facing: 300, frontage_m: 5, depth_m: 18, state: engaged}
+      - {t: 1521-06-02T08:00, at: [-99.13600, 19.41280], facing: 320, frontage_m: 5, depth_m: 18, state: moving}
+      - {t: 1521-06-02T11:00, at: [-99.15750, 19.44250], facing: 60, frontage_m: 5, depth_m: 18, state: engaged, note: "Ships guard both sides of Alvarado’s causeway. The Mexica drive stakes under the water to catch them."}
+      - {t: 1521-08-13T18:00, at: [-99.15750, 19.44250], facing: 60, frontage_m: 5, depth_m: 18}
+  - id: ship-5
+    side: spain
+    name: Brigantine
+    named: false
+    type: galley
+    track:
+      - {t: 1521-05-31T07:00, at: [-98.98600, 19.40000], facing: 250, frontage_m: 5, depth_m: 18, state: moving}
+      - {t: 1521-05-31T10:00, at: [-99.03060, 19.38220], facing: 270, frontage_m: 5, depth_m: 18, state: engaged}
+      - {t: 1521-05-31T14:30, at: [-99.03060, 19.38220], facing: 290, frontage_m: 5, depth_m: 18, state: moving}
+      - {t: 1521-05-31T17:10, at: [-99.11250, 19.41300], facing: 280, frontage_m: 5, depth_m: 18, state: moving}
+      - {t: 1521-05-31T18:20, at: [-99.13640, 19.41120], facing: 300, frontage_m: 5, depth_m: 18, state: engaged}
+      - {t: 1521-06-07T08:00, at: [-99.13640, 19.41120], facing: 60, frontage_m: 5, depth_m: 18, state: moving}
+      - {t: 1521-06-07T14:00, at: [-99.12350, 19.47350], facing: 200, frontage_m: 5, depth_m: 18}
+      - {t: 1521-08-13T18:00, at: [-99.12350, 19.47350], facing: 200, frontage_m: 5, depth_m: 18}
+  - id: ship-holguin
+    side: spain
+    name: García Holguín’s ship
+    short: Holguín
+    type: galley
+    track:
+      - {t: 1521-08-13T15:00, at: [-99.11350, 19.45000], facing: 330, frontage_m: 5, depth_m: 18, state: engaged}
+      - {t: 1521-08-13T16:40, at: [-99.11450, 19.45600], facing: 300, frontage_m: 5, depth_m: 18, state: moving}
+      - {t: 1521-08-13T17:00, at: [-99.11550, 19.45850], facing: 300, frontage_m: 5, depth_m: 18, state: engaged, note: "Holguín’s crew aim their crossbows at a canoe with fine people in it. Somebody signs to them not to shoot."}
+      - {t: 1521-08-13T17:15, at: [-99.11550, 19.45850], facing: 300, frontage_m: 5, depth_m: 18, state: formed}
+      - {t: 1521-08-13T19:00, at: [-99.11550, 19.45850], facing: 300, frontage_m: 5, depth_m: 18, state: gone}
+  - id: royal-canoe
+    side: mexica
+    name: Cuauhtemoc’s canoe
+    type: galley
+    track:
+      - {t: 1521-08-13T16:15, at: [-99.12150, 19.45450], facing: 40, frontage_m: 3, depth_m: 14, state: moving, note: "Cuauhtemoc gets into a canoe with two companions and a man to pole it, says the Florentine Codex. “All the people wept.”"}
+      - {t: 1521-08-13T17:00, at: [-99.11580, 19.45820], facing: 40, frontage_m: 3, depth_m: 14, state: captured}
+      - {t: 1521-08-13T19:00, at: [-99.11580, 19.45820], facing: 40, frontage_m: 3, depth_m: 14, state: gone}
+
+people:
+  - id: cuauhtemoc
+    name: Cuauhtemoc
+    commander: cuauhtemoc
+    role: Ruler of Tenochtitlan since the spring, about 18 to 25 years old
+    side: mexica
+    track:
+      - {t: 1521-05-25T16:00, at: [-99.13450, 19.43850], indoors: true, note: "Cuauhtemoc was chosen after his kinsmen Moctezuma and Cuitlahuac died."}
+      - {t: 1521-06-20T08:00, at: [-99.13450, 19.43850], indoors: true}
+      - {t: 1521-06-20T09:00, at: [-99.13620, 19.44830]}
+      - {t: 1521-06-20T09:10, at: [-99.13640, 19.44840], indoors: true}
+      - {t: 1521-07-27T09:00, at: [-99.13640, 19.44840], indoors: true}
+      - {t: 1521-07-27T09:30, at: [-99.13120, 19.45250], indoors: true}
+      - {t: 1521-08-08T10:00, at: [-99.13120, 19.45250], indoors: true, note: "Cortés sends word that he wants to talk. Cuauhtemoc answers that he would rather die."}
+      - {t: 1521-08-13T15:50, at: [-99.13120, 19.45250], indoors: true}
+      - {t: 1521-08-13T16:14, at: [-99.12150, 19.45440]}
+      - {t: 1521-08-13T16:15, with: royal-canoe}
+      - {t: 1521-08-13T17:16, with: ship-holguin}
+      - {t: 1521-08-13T17:50, with: ship-holguin}
+      - {t: 1521-08-14T07:50, at: [-99.13255, 19.44855], indoors: true, note: "Cuauhtemoc sits beside Cortés in a dirty cloak of maguey fibre. It is all he has."}
+      - {t: 1521-08-14T11:00, at: [-99.13255, 19.44855], indoors: true}
+    events:
+      - {t: 1521-08-13T17:00, kind: captured, told: ["at the hour of vespers (Bernal Díaz)", "17:00", "19:00"], text: "Cuauhtemoc is taken on the lake."}
+      - {t: 1521-08-14T11:00, kind: leaves}
+    later: "The Spaniards burned the soles of his feet to make him tell where gold was. Cortés had him hanged on the march to Honduras in 1525."
+  - id: tecuichpoch
+    name: Tecuichpoch
+    role: Daughter of Moctezuma, about eleven years old, married to Cuauhtemoc
+    side: mexica
+    track:
+      - {t: 1521-05-25T16:00, at: [-99.13440, 19.43845], indoors: true, note: "Tecuichpoch has been given to three husbands already, the last two of them rulers."}
+      - {t: 1521-06-20T08:00, at: [-99.13440, 19.43845], indoors: true}
+      - {t: 1521-06-20T09:05, at: [-99.13615, 19.44828]}
+      - {t: 1521-06-20T09:15, at: [-99.13632, 19.44836], indoors: true}
+      - {t: 1521-07-27T09:00, at: [-99.13632, 19.44836], indoors: true}
+      - {t: 1521-07-27T09:35, at: [-99.13110, 19.45245], indoors: true}
+      - {t: 1521-08-13T15:50, at: [-99.13110, 19.45245], indoors: true}
+      - {t: 1521-08-13T16:14, at: [-99.12155, 19.45436]}
+      - {t: 1521-08-13T16:15, with: royal-canoe}
+      - {t: 1521-08-13T17:16, with: ship-holguin}
+      - {t: 1521-08-13T17:50, with: ship-holguin}
+    events:
+      - {t: 1521-08-13T17:00, kind: captured, text: "Taken in the canoe. Díaz speaks of the ruler’s wife and does not say her name."}
+      - {t: 1521-08-13T17:51, kind: leaves}
+    later: "Baptised Isabel Moctezuma, she was married to three Spaniards in turn. Before that Cortés made her pregnant, and she would not accept the daughter. She held a large estate, and freed her slaves in her will. She died in 1550 or 1551."
+  - id: tlacotzin
+    name: Tlacotzin
+    role: "Cihuacoatl, the highest official of Tenochtitlan"
+    side: mexica
+    track:
+      - {t: 1521-08-12T07:30, at: [-99.13125, 19.45230]}
+      - {t: 1521-08-12T08:30, at: [-99.13125, 19.45230]}
+      - {t: 1521-08-14T07:50, at: [-99.13262, 19.44858], indoors: true, note: "Tlacotzin answers for the lords when Cortés asks for the gold."}
+      - {t: 1521-08-14T11:00, at: [-99.13262, 19.44858], indoors: true}
+    events:
+      - {t: 1521-08-12T08:31, kind: leaves}
+      - {t: 1521-08-14T11:00, kind: leaves}
+  - id: tzilacatzin
+    name: Tzilacatzin
+    role: Great warrior of Tlatelolco
+    side: mexica
+    track:
+      - {t: 1521-06-03T09:00, at: [-99.14560, 19.44900], note: "Tzilacatzin throws three building stones and drives the men from the ships back into the water. He changes his dress so that the gunners do not know him."}
+      - {t: 1521-06-20T12:00, at: [-99.14560, 19.44900]}
+    events:
+      - {t: 1521-06-20T12:00, kind: leaves}
+  - id: ecatzin
+    name: Ecatzin
+    role: Warrior of Tlatelolco of the Otomi rank
+    side: mexica
+    track:
+      - {t: 1521-06-30T10:00, at: [-99.13490, 19.44600]}
+      - {t: 1521-06-30T10:28, at: [-99.13490, 19.44600], note: "“Who are these barbarians? Come running!” Ecatzin throws down the first Spaniard and drags him away."}
+      - {t: 1521-06-30T12:00, at: [-99.13490, 19.44600]}
+    events:
+      - {t: 1521-06-30T12:00, kind: leaves}
+  - id: water-woman
+    name: A woman at Amaxac
+    role: Her name is not known
+    side: mexica
+    track:
+      - {t: 1521-08-12T09:30, at: [-99.13280, 19.45240]}
+      - {t: 1521-08-12T11:00, at: [-99.13280, 19.45240], note: "A woman comes up close to the enemy and throws water in their faces."}
+      - {t: 1521-08-12T12:00, at: [-99.13280, 19.45240]}
+    events:
+      - {t: 1521-08-12T12:00, kind: leaves}
+  - id: coanacoch
+    name: Coanacoch
+    role: Ruler of Texcoco, who fights on the side of Tenochtitlan
+    side: mexica
+    track:
+      - {t: 1521-06-10T08:00, at: [-99.13460, 19.43860], indoors: true}
+      - {t: 1521-06-20T08:00, at: [-99.13460, 19.43860], indoors: true}
+      - {t: 1521-08-14T07:50, at: [-99.13248, 19.44858], indoors: true, note: "Coanacoch sits with the captive lords."}
+      - {t: 1521-08-14T11:00, at: [-99.13248, 19.44858], indoors: true}
+    events:
+      - {t: 1521-06-20T08:01, kind: leaves}
+      - {t: 1521-08-14T11:00, kind: leaves}
+    later: "His brother Ixtlilxochitl paid gold for his release, writes that brother’s descendant."
+  - id: cortes
+    name: Hernán Cortés
+    commander: hernan-cortes
+    role: Commander of the Spaniards
+    side: spain
+    mounted: true
+    track:
+      - {t: 1521-05-31T07:00, with: ship-1}
+      - {t: 1521-05-31T18:25, with: ship-1}
+      - {t: 1521-05-31T18:31, with: cortes-men}
+      - {t: 1521-08-13T17:30, with: cortes-men}
+      - {t: 1521-08-13T17:50, at: [-99.13250, 19.44862], indoors: true}
+      - {t: 1521-08-14T07:50, at: [-99.13250, 19.44862], indoors: true, note: "Cortés sits under a canopy of coloured cloth and asks for the gold."}
+      - {t: 1521-08-14T11:00, at: [-99.13250, 19.44862], indoors: true}
+      - {t: 1521-08-14T12:00, with: cortes-men}
+      - {t: 1521-08-16T12:00, with: cortes-men}
+    events:
+      - {t: 1521-06-30T10:40, kind: wounded, text: "Cortés is hurt in the leg, and several men have hold of him already. They want him alive."}
+  - id: olea
+    name: Cristóbal de Olea
+    role: Spanish soldier
+    side: spain
+    track:
+      - {t: 1521-06-30T07:00, with: cortes-men}
+      - {t: 1521-06-30T10:42, with: cortes-men}
+    events:
+      - {t: 1521-06-30T10:42, kind: killed, text: "Killed as he frees Cortés, say the Spaniards. Texcoco’s historian gives the rescue to Ixtlilxochitl."}
+      - {t: 1521-06-30T18:00, kind: leaves}
+  - id: ixtlilxochitl
+    name: Ixtlilxochitl
+    role: Prince of Texcoco, brother and enemy of its ruler Coanacoch
+    side: texcoco
+    track:
+      - {t: 1521-06-09T13:00, with: texcoco, note: "Ixtlilxochitl brings the warriors of Texcoco. He is about 23 years old, says Cortés."}
+      - {t: 1521-06-30T07:30, with: cortes-men}
+      - {t: 1521-06-30T14:30, with: cortes-men}
+      - {t: 1521-07-16T08:00, with: texcoco}
+      - {t: 1521-08-16T12:00, with: texcoco}
+  - id: chichimecatecle
+    name: Chichimecatecle
+    role: Lord of Tlaxcala
+    side: allies
+    track:
+      - {t: 1521-06-01T07:00, with: tlaxcala-west}
+      - {t: 1521-07-05T09:00, with: tlaxcala-west, note: "The Spaniards stay in their camps. Chichimecatecle goes into the city with his own warriors alone, and brings them back."}
+      - {t: 1521-08-16T12:00, with: tlaxcala-west}
+  - id: malintzin
+    name: Malintzin
+    role: Nahua woman, once a slave, interpreter and adviser of Cortés
+    side: allies
+    track:
+      - {t: 1521-08-08T10:00, with: cortes-men, note: "Malintzin speaks with the lords who come to talk about peace."}
+      - {t: 1521-08-13T17:30, with: cortes-men}
+      - {t: 1521-08-14T07:50, at: [-99.13244, 19.44860], indoors: true, note: "“Is this all?” Malintzin translates. Cortés wants two hundred pieces of gold more."}
+      - {t: 1521-08-14T11:00, at: [-99.13244, 19.44860], indoors: true}
+      - {t: 1521-08-14T12:00, with: cortes-men}
+      - {t: 1521-08-16T12:00, with: cortes-men}
+    later: "She had a son with Cortés, Martín, in about 1522 and later married the Spaniard Juan Jaramillo. She died before 1530."
+  - id: alvarado
+    name: Pedro de Alvarado
+    role: Commander of the western camp
+    side: spain
+    mounted: true
+    track:
+      - {t: 1521-05-25T16:30, with: alvarado-men}
+      - {t: 1521-08-16T12:00, with: alvarado-men}
+  - id: diaz
+    name: Bernal Díaz del Castillo
+    role: "Soldier in Alvarado’s camp, who writes down his memories as an old man"
+    side: spain
+    track:
+      - {t: 1521-05-25T16:30, with: alvarado-men}
+      - {t: 1521-08-16T12:00, with: alvarado-men}
+  - id: olid
+    name: Cristóbal de Olid
+    role: Commander of the southern camp
+    side: spain
+    mounted: true
+    track:
+      - {t: 1521-05-25T16:30, with: olid-men}
+      - {t: 1521-06-10T06:59, with: olid-men}
+      - {t: 1521-06-10T07:00, with: cortes-men}
+      - {t: 1521-08-16T12:00, with: cortes-men}
+  - id: sandoval
+    name: Gonzalo de Sandoval
+    role: Commander of the northern camp
+    side: spain
+    mounted: true
+    track:
+      - {t: 1521-05-31T06:00, with: sandoval-men}
+      - {t: 1521-08-16T12:00, with: sandoval-men}
+  - id: holguin
+    name: García Holguín
+    role: Captain of a ship
+    side: spain
+    track:
+      - {t: 1521-08-13T15:00, with: ship-holguin}
+      - {t: 1521-08-13T19:00, with: ship-holguin}
+    events:
+      - {t: 1521-08-13T19:00, kind: leaves}
+
+moments:
+  - t: 1521-05-25T16:40
+    title: A city after the plague
+    city_year: 1520
+    body:
+      - "Last summer the Mexica drove Hernán Cortés and his men out of Tenochtitlan. In autumn smallpox came, a sickness that nobody here had known before the Spaniards brought it. For sixty days people lay covered with sores and could not move, and many starved because nobody could feed them. The new ruler Cuitlahuac died. Now young Cuauhtemoc rules."
+      - "Cortés has come back. He has won over or beaten the towns round the lake, one after another. Today the first two camps go up in the west. A third is on its way."
+    facts: [["Spaniards", "About 900, with 86 horses (Cortés)"], ["Allies in the three camps", "More than 75,000 (Cortés)"], ["The same", "24,000 (Díaz)"]]
+    doubt: "How many died of smallpox was not counted. What the sickness did is told in the Florentine Codex. The numbers of allies come from their own captains, through Spaniards."
+  - t: 1521-05-26T10:00
+    title: The water is cut
+    view: {center: [-99.1760, 19.4230], height: 2300, tilt: 50, heading: 60}
+    body:
+      - "The city stands in a salt lake. Its drinking water comes from the springs of Chapultepec, in pipes along a causeway. Pedro de Alvarado and Cristóbal de Olid fight their way to the springs with their allies and break the pipes."
+      - "From now on fresh water has to come by canoe at night, or from bad wells. The water was red, as if it had been dyed, one Nahua account remembers. “So we drank it.”"
+    facts: [["Pipes", "Of wood, stone and mortar (Cortés)"]]
+    doubt: "The water is in the Annals of Tlatelolco. The day follows the order of Díaz’s story, as his editor Alfred Maudslay worked it out."
+  - t: 1521-05-31T14:00
+    title: Ships on the lake
+    view: {center: [-99.0620, 19.3960], height: 14000, tilt: 38, heading: -20}
+    body:
+      - "Thousands of Tlaxcalans have carried the timber of thirteen ships over the mountains. Today they sail for the first time. Cortés storms a rocky island on the way. His men kill every man on it."
+      - "Hundreds of canoes come out of the city and stop at a distance. Then the wind turns behind the ships. They run the canoes down and shoot from the bows, and many people drown. In the evening Cortés lands at the towers of Xoloc, at the door of the city."
+    facts: [["Canoes", "More than 500 (Cortés)"], ["Crew of a ship", "25"]]
+    doubt: "The Florentine Codex counts twelve ships. It says that the Mexica soon learned to go zigzag when a gun was aimed at them."
+  - t: 1521-06-10T11:30
+    title: To the great square
+    view: {center: [-99.1327, 19.4300], height: 1250, tilt: 50, heading: 0}
+    body:
+      - "Between Xoloc and the great temple there are walls and open canals. Guns break the walls, ships come in on both sides, and allies fill the gaps with stones and beams. So the besiegers get as far as the Eagle Gate. They set up a gun on the round stone in front of the temple."
+      - "Then the Mexica turn on them. The soldiers run, and the gun is dragged off and sunk in the lake. The people of the southern quarters have already fled through the water with their children."
+    facts: [["Allies that day", "More than 80,000 (Cortés)"]]
+    doubt: "Cortés gives no date. About 10 June is what his editors worked out. The Florentine Codex may put several days into one."
+  - t: 1521-06-16T09:30
+    title: Who the besiegers are
+    view: {center: [-99.1310, 19.4180], height: 2600, tilt: 48, heading: 0}
+    body:
+      - "For every Spaniard there are fifty or a hundred others. Tlaxcala has been at war with the Mexica for generations. Chalco wants to be free of their tribute. Texcoco was their partner, but its royal house is split: Ixtlilxochitl fights with Cortés, and his brother Coanacoch is inside the city. Now Xochimilco and other lake towns change sides too, and bring canoes and food."
+      - "By day they fill the canals so that horses can cross. At night the Mexica dig them open again."
+    facts: [["Texcoco", "More than 50,000 in all (Cortés)"], ["Canoes of the lake towns", "3,000 (Cortés)"], ["Filling canals", "10,000 people (Cortés)"]]
+    doubt: "The Florentine Codex says that people of Xochimilco and Cuitlahuac first came as helpers, and then seized women and children. Each town later told Spain that its own help had decided the war."
+  - t: 1521-06-20T09:00
+    title: The Tenochca leave their city
+    view: {center: [-99.1342, 19.4392], height: 1900, tilt: 48, heading: 0}
+    body:
+      - "The people of Tenochtitlan can no longer hold their quarters. Weeping, they walk north to Tlatelolco with their children, and husbands look for their wives on the way. The warriors take the image of Huitzilopochtli with them."
+      - "From now on everybody lives and fights in Tlatelolco. Cortés offers its lords peace if they leave the Tenochca to their fate. They refuse."
+    doubt: "The day is estimated. Those who told it came from Tlatelolco. In their Annals the Tenochca hide and cut their warriors’ hair, and women mock them. No account by the Tenochca answers this."
+  - t: 1521-06-30T10:25
+    title: Ten paces of water
+    view: {center: [-99.1343, 19.4435], height: 900, tilt: 52, heading: 0}
+    body:
+      - "The Spaniards attack on all sides at once, to reach the market of Tlatelolco. In their haste they leave a deep ditch behind them open. The Mexica crouch and let them come. Then a cry goes up, and they charge."
+      - "Men and horses are pushed into the water. Warriors have Cortés by the arms, and he is pulled free. A banner is lost."
+    facts: [["Spaniards lost", "35 or 40 (Cortés), 53 taken (Florentine Codex), 66 (Díaz)"], ["Allies lost", "More than 1,000 (Cortés)"]]
+    doubt: "Spaniards say that Cristóbal de Olea saved Cortés and died. Alva Ixtlilxochitl, of the house of Texcoco, says that his ancestor did. He adds that a church door in Tlatelolco showed it so, and that a friar had Olea painted there too. Cortés blames his treasurer for the open ditch."
+  - t: 1521-06-30T18:00
+    title: The drum
+    view: {center: [-99.1358, 19.4517], height: 700, tilt: 52, heading: 10}
+    body:
+      - "Trumpets and a great drum sound over the lake. From their camp Díaz and the others see men led up the steps. The captives are killed before the gods, first the Spaniards, then the men of Texcoco, Chalco, Xochimilco and Tlaxcala. The heads of Spaniards and horses are put up on a rack."
+      - "Mexica messengers carry heads to other towns, to show that the Spaniards can be beaten. For some days most of the allies go home."
+    doubt: "Díaz saw it from far away and wrote about his fear decades later. The Florentine Codex tells it from inside, in a few sentences. The hour is estimated."
+  - t: 1521-07-16T10:30
+    title: House by house
+    view: {center: [-99.1330, 19.4240], height: 1500, tilt: 52, heading: 0}
+    body:
+      - "The allies are back, in greater numbers than before. After more than 45 days of siege Cortés decides to leave no house standing, so that nobody can throw stones from a roof. He calls the city “the most beautiful thing in the world”, and has it torn down."
+      - "Farmers come with their digging sticks. They pull down the houses and tip them into the canals. The Mexica call out to them: whoever wins, you will have to build all this again."
+    facts: [["Allies at work", "More than 100,000 (Ixtlilxochitl), 150,000 (Cortés)"]]
+    doubt: "The burnt quarters on the map are a sketch. Nobody wrote down which street fell on which day."
+  - t: 1521-07-23T05:20
+    title: Looking for herbs
+    view: {center: [-99.1334, 19.4394], height: 700, tilt: 50, heading: 0}
+    body:
+      - "The maize is gone. People eat lizards, swallows, straw, leather and grass from the salt flats. At night they go out among the ruins to look for roots. Cortés hears of it from two starving men and lies in wait before dawn."
+      - "Most of those he meets are women and boys without weapons. His riders and allies attack them all the same."
+    facts: [["Killed and taken", "More than 800 (Cortés)"], ["Price of a slave in the city", "Two handfuls of maize (Annals of Tlatelolco)"]]
+    doubt: "Cortés tells it himself, to his king. The day is estimated from the order of his letter."
+  - t: 1521-07-28T10:00
+    title: The market of Tlatelolco
+    city_year: 1521
+    view: {center: [-99.1352, 19.4500], height: 900, tilt: 52, heading: 20}
+    body:
+      - "The temple of Tlatelolco has burned, and the two Spanish forces meet in the great market. Most of the city is ruins. Everybody who still lives is crowded into its last corner."
+      - "The women of Tlatelolco fight now. They wear the badges of warriors and take captives. For days Cortés talks of peace with lords who come out to eat with him. Cuauhtemoc does not come."
+    facts: [["Part of the city taken", "Seven eighths (Cortés)"]]
+    doubt: "The women are in the Annals of Tlatelolco. Díaz says that Cuauhtemoc wanted peace, but his lords reminded him of the people whom the Spaniards had made slaves in Tepeaca, Chalco and Texcoco."
+  - t: 1521-08-12T09:00
+    title: The last corner
+    view: {center: [-99.1325, 19.4515], height: 800, tilt: 52, heading: 20}
+    body:
+      - "The besiegers close in from land and water. The people have no arrows or stones left. They stand on their own dead. Cortés writes that nobody could hear the crying of the women and children without his heart breaking."
+      - "The killing goes on all day. He blames the allies, and says that 900 Spaniards could not hold back 150,000. It was he who had asked them to come."
+    facts: [["Killed and taken that day", "More than 40,000 (Cortés)"], ["Dead of hunger, bad water and sickness", "More than 50,000 (Cortés)"]]
+    doubt: "Nobody could count in such a place. Ixtlilxochitl writes that the Tlaxcalans took cruel revenge, and that his own people of Texcoco pitied their relatives. He had reason to say so."
+  - t: 1521-08-13T16:50
+    title: Cuauhtemoc’s canoe
+    view: {center: [-99.1178, 19.4566], height: 1300, tilt: 48, heading: 40}
+    body:
+      - "A canoe puts out on the lake with Cuauhtemoc in it. García Holguín’s ship catches up with it. With the ruler are the lord of Tlacopan and Tecuichpoch, a daughter of Moctezuma, who is about eleven and has been married three times."
+      - "He has done all that he had to do for himself and his people, he tells Cortés. He puts his hand on Cortés’s dagger and asks to be killed with it. In the evening the shouting and drumming of ten weeks stop. Díaz feels as if he had gone deaf. It rains until midnight."
+    facts: [["Length of the siege", "75 days (Cortés), 80 (Ixtlilxochitl, Codex Aubin), 93 (Díaz)"]]
+    doubt: "The Spaniards say that Cuauhtemoc tried to flee. In the Florentine Codex he goes of his own will, “going to give himself to the gods, the Spaniards”. Díaz mentions the wife without her name."
+  - t: 1521-08-14T08:00
+    title: Where is the gold?
+    view: {center: [-99.1326, 19.4487], height: 420, tilt: 50, heading: 0}
+    body:
+      - "Cortés sits on a roof under a coloured canopy, with Malintzin beside him. The Spaniards hold white cloths to their noses. The lords of Tenochtitlan, Texcoco and Tlacopan sit there in dirty cloaks."
+      - "“Where is the gold that was kept in Mexico?” The lords give what they have. It is not enough. Perhaps some woman has put it in her skirt, says one of them. It will be searched for."
+    doubt: "This is how the Florentine Codex tells it. In the Lienzo de Tlaxcala, painted for the Tlaxcalans in about 1552, the same scene has the words: “Thus the Mexica came to an end.”"
+  - t: 1521-08-15T10:00
+    title: Go eat greens
+    view: {center: [-99.1337, 19.4660], height: 1300, tilt: 50, heading: 30}
+    body:
+      - "“It’s over! Let everyone leave! Go eat greens!” For three days people walk out over the causeways or wade through the lake, with children on their backs. Some are glad, says the Florentine Codex. Spaniards search them all for gold, women under their skirts."
+      - "They pick out women for themselves. Some women smear mud on their faces and put on rags to get past. Strong men and boys are taken too, and branded on the cheek or the mouth. The allies go home with plunder. Thirty years later Tlaxcala has the war painted on a great cloth, to remind Spain of what it owes."
+    facts: [["Dead of the city", "About 100,000 or more (Ross Hassig, by Wikipedia)"], ["The same", "More than 240,000 (Ixtlilxochitl)"], ["Dead of Texcoco", "More than 30,000 (Ixtlilxochitl)"]]
+    doubt: "No number of the dead rests on a count. “Broken bones and scattered hair lie in the roads,” says a lament in the Annals of Tlatelolco. The people themselves lived on, and Nahuatl is spoken today."
+
+notes:
+  - "This is the last of three stories. The massacre at the feast of Toxcatl and the Noche Triste, both of 1520, come before it."
+  - "The Nahua accounts come from the losing side, and from one town of it. Book 12 of the Florentine Codex was told by men of Tlatelolco and written in Nahuatl by Nahua scholars under the friar Bernardino de Sahagún, about 1555. The Annals of Tlatelolco carry the date 1528, which the historian James Lockhart doubted. Both say that the Tlatelolca did the fighting. The Codex Aubin, from Tenochtitlan, has only a few lines on the siege."
+  - "The allies wrote to be rewarded. Tlaxcala had its part painted in the Lienzo de Tlaxcala, which leaves out that it first fought the Spaniards. It shows Malintzin with sword and shield. Fernando de Alva Ixtlilxochitl wrote around 1600 for the house of Texcoco, from which he came."
+  - "Cortés wrote his third letter in May 1522, to show the king a great victory of his own. He mentions the allies in nearly every fight, and still counts it as his. Bernal Díaz wrote as an old man, to give the common soldiers their due."
+  - "The days until June follow Cortés and Díaz as their editors worked them out. 30 June and 13 August 1521 are certain, and the days between are estimated. So are nearly all hours. All dates are in the old Julian calendar."
+  - "Ships, canoes and warriors on the map stand for many more. Thirteen ships took part, and five are shown, with Holguín’s. All ways are estimated, except that people keep to the causeways the sources name. The places of canals, gates and quarters follow the names in the Florentine Codex and are partly guesses."
+sources:
+  - {title: "Florentine Codex, book 12, with James Lockhart’s translation from Nahuatl (1993), Getty Research Institute", url: "https://florentinecodex.getty.edu/en/book/12/folio/53r"}
+  - {title: "Anales de Tlatelolco, translated into Spanish by Heinrich Berlin (1948)", url: "https://archive.org/details/anales-y-codice-de-tlatelolco-edicion-de-berlin-barlow"}
+  - {title: "Codex Aubin, transcription and Spanish translation, Translating Mesoamerica, Princeton University Library", url: "https://translating-mesoamerica.org/es/aubin.html"}
+  - {title: "Hernán Cortés, Letters, volume 2, third letter, translated by F. A. MacNutt (1908)", url: "https://archive.org/details/lettersofcorts02cortuoft"}
+  - {title: "Bernal Díaz del Castillo, The True History of the Conquest of New Spain, volume 4, translated by A. P. Maudslay (1912)", url: "https://archive.org/details/in.ernet.dli.2015.46958"}
+  - {title: "Fernando de Alva Ixtlilxochitl, Obras históricas, volume 1 (1891)", url: "https://archive.org/details/obrashistoricasd01alva"}
+  - {title: "Jannette Amaral-Rodríguez, Distorsión y silencio en el Lienzo de Tlaxcala (2020)", url: "https://pdfs.semanticscholar.org/8bb7/262a16e17701f73dba2c15612b12556559ad.pdf"}
+  - {title: "Wikipedia, Lienzo de Tlaxcala", url: "https://en.wikipedia.org/wiki/Lienzo_de_Tlaxcala"}
+  - {title: "Wikipedia, Fall of Tenochtitlan", url: "https://en.wikipedia.org/wiki/Fall_of_Tenochtitlan"}
+  - {title: "Wikipedia, Isabel Moctezuma", url: "https://en.wikipedia.org/wiki/Isabel_Moctezuma"}
+  - {title: "Wikipedia, Cuauhtémoc", url: "https://en.wikipedia.org/wiki/Cuauht%C3%A9moc"}
+  - {title: "Wikipedia, La Malinche", url: "https://en.wikipedia.org/wiki/La_Malinche"}

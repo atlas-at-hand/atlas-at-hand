@@ -39,6 +39,12 @@ const CITIES = readdirSync(CONTENT)
   .map(([city, file]) => [city, parse(readFileSync(file, 'utf8'), { merge: true }) as Recipe[]] as const);
 
 describe('ruins', () => {
+  it('of an outline stand in stone where its walls were of stone, and in brick otherwise', () => {
+    const left = (wall: 'travertine' | 'brick') => built({ kind: 'outline', height: 12, wall, roof: 'flat' }, 'ruin');
+    expect(left('travertine').count).toBe(left('brick').count);
+    expect(same(left('travertine'), left('brick'))).toBe(false);
+  });
+
   it('of every city’s landmarks do not look like the whole building, but for a few that stand', () => {
     const whole = new Set<string>();
     const empty: string[] = [];
@@ -75,7 +81,9 @@ describe('ruins', () => {
           // The pipeline makes the trace of such a fort, and the fields of Yayoi.
           if (shape.kind === 'bastions' || shape.kind === 'tanbo') continue;
           try {
-            built(shape, look, { turn, own: own !== undefined });
+            const out = built(shape, look, { turn, own: own !== undefined });
+            // The app leaves out a building with a corner that is no number. The pipeline lays the rays of Siena's square in metres.
+            if (shape.kind !== 'conca' && ![...out.bounds(0), ...out.heights(0)].every((edge) => !Number.isNaN(edge))) failed.push(`${city} ${id}, ${look}: a corner is no number`);
           } catch (error) {
             failed.push(`${city} ${id}, ${look}: ${String(error)}`);
           }

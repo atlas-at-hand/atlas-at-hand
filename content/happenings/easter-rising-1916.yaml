@@ -1,0 +1,742 @@
+id: easter-rising-1916
+name: The Easter Rising in Dublin
+kind: event
+checked: true
+war: easter-rising
+step: 1
+city: dublin
+streets: true
+summary: >-
+  On Easter Monday 1916 some 1,200 men and women occupy buildings in the middle of Dublin and proclaim an Irish Republic. Britain, which rules
+  Ireland and is at war with Germany, brings in troops and guns. After six days the finest street of the city lies in ruins and 485 people are
+  dead or dying, more than half of them civilians. Many Dubliners jeer at the rebels. Then fourteen of the prisoners are shot, and the mood turns.
+start: 1916-04-23T10:00
+end: 1916-12-25T18:00
+view: {center: [-6.2600, 53.3465], height: 3600, tilt: 45, heading: 0}
+sides:
+  - {id: rebels, name: Irish Volunteers and Citizen Army, ink: green}
+  - {id: crown, name: British Army and police, ink: red}
+  - {id: people, name: People of Dublin, ink: orange}
+  - {id: helpers, name: "Firemen, nurses and priests", ink: teal}
+
+places:
+  - {name: General Post Office, at: [-6.26120, 53.34935], text: "The headquarters of the rising. A stone house of 1818 with a portico of six columns."}
+  - {name: Nelson’s Pillar, at: [-6.26025, 53.34980], text: "A column for the British admiral, in the middle of Sackville Street. The trams start here."}
+  - {name: Liberty Hall, at: [-6.25536, 53.34850], text: "The house of the transport workers’ union and of its Citizen Army."}
+  - {name: Dublin Castle, at: [-6.26690, 53.34340], text: "The seat of British rule in Ireland."}
+  - {name: City Hall, at: [-6.26720, 53.34400], text: "Beside the gate of the Castle."}
+  - {name: St Stephen’s Green, at: [-6.25902, 53.33808], text: "A park with a pond. The Citizen Army digs trenches in it."}
+  - {name: Shelbourne Hotel, at: [-6.25570, 53.33909], text: "A big hotel that looks down on the Green."}
+  - {name: College of Surgeons, at: [-6.26240, 53.33890], text: "On the west side of the Green."}
+  - {name: Jacob’s, at: [-6.26790, 53.33880], text: "A biscuit factory with two towers, held by Thomas MacDonagh’s Volunteers."}
+  - {name: Boland’s bakery, at: [-6.24060, 53.33980], text: "Held by Éamon de Valera’s Volunteers. Boland’s Mill stands a little to the east, by the canal dock."}
+  - {name: Boland’s Mill, at: [-6.23820, 53.34060], text: "The flour mill that belongs to the bakery."}
+  - {name: Mount Street Bridge, at: [-6.24040, 53.33760], text: "The bridge over the Grand Canal on the road from the harbour of Kingstown, today Dún Laoghaire."}
+  - {name: Four Courts, at: [-6.27350, 53.34590], text: "The courts of law on the quay, held by Edward Daly’s Volunteers."}
+  - {name: South Dublin Union, at: [-6.29559, 53.33983], text: "The workhouse of the city, where the poor and the sick live. Éamonn Ceannt’s Volunteers hold a part of it."}
+  - {name: Portobello Barracks, at: [-6.27059, 53.32738], text: "A British barracks south of the canal."}
+  - {name: Kilmainham Gaol, at: [-6.30957, 53.34173], text: "An old prison, closed to civil prisoners and used by the army."}
+
+units:
+  - id: fire-lawrence
+    side: people
+    name: Fire at Lawrence’s
+    type: fire
+    track:
+      - {t: 1916-04-25T16:11, at: [-6.26010, 53.35015], frontage_m: 10, depth_m: 10, note: "Lawrence’s toy and photograph shop has been looted. Now it burns.", told: ["At 4 11 p m (Captain Purcell of the fire brigade)", "16:11"]}
+      - {t: 1916-04-25T18:00, at: [-6.26010, 53.35015], frontage_m: 24, depth_m: 24}
+      - {t: 1916-04-25T20:15, at: [-6.26010, 53.35015], frontage_m: 24, depth_m: 24, state: destroyed, note: "The firemen have almost put it out.", told: ["until a Quarter past eight (Captain Purcell of the fire brigade)", "20:15"]}
+  - id: fire-abbey
+    side: people
+    name: Fire in Lower Abbey Street
+    type: fire
+    track:
+      - {t: 1916-04-27T12:32, at: [-6.25800, 53.34850], frontage_m: 14, depth_m: 14, note: "It begins in a printing office of the Irish Times. A barricade of furniture and paper bales takes it across the street.", told: ["at 12.32 (Captain Purcell of the fire brigade)", "12:32"]}
+      - {t: 1916-04-27T14:52, at: [-6.25830, 53.34870], frontage_m: 90, depth_m: 70, note: "It has reached Sackville Place, behind the printing office.", told: ["At 2.52 p.m. (Captain Purcell of the fire brigade)", "14:52"]}
+      - {t: 1916-04-27T19:30, at: [-6.25870, 53.34830], frontage_m: 130, depth_m: 150, note: "The roof of the D.B.C. restaurant stands in flames. It is the tallest house in its row.", told: ["it was about half past seven (Captain Purcell of the fire brigade)", "19:15", "19:45"]}
+      - {t: 1916-04-28T05:00, at: [-6.25850, 53.34825], frontage_m: 160, depth_m: 170}
+      - {t: 1916-04-30T07:00, at: [-6.25850, 53.34825], frontage_m: 160, depth_m: 170, state: destroyed}
+      - {t: 1916-05-10T07:00, at: [-6.25850, 53.34825], frontage_m: 160, depth_m: 170, state: gone}
+  - id: fire-clery
+    side: people
+    name: Fire at Clery’s and the Imperial Hotel
+    type: fire
+    track:
+      - {t: 1916-04-27T23:00, at: [-6.25930, 53.34915], frontage_m: 20, depth_m: 20, note: "The department store and the hotel above it catch fire in the night."}
+      - {t: 1916-04-28T05:00, at: [-6.25920, 53.34940], frontage_m: 60, depth_m: 80, note: "North Earl Street is in danger."}
+      - {t: 1916-04-29T17:30, at: [-6.25900, 53.34960], frontage_m: 90, depth_m: 100, note: "The fire has jumped North Earl Street over a barricade of furniture.", told: ["At 5.30 p.m. (Captain Purcell of the fire brigade)", "17:30"]}
+      - {t: 1916-04-30T07:00, at: [-6.25900, 53.34960], frontage_m: 90, depth_m: 100, state: destroyed}
+      - {t: 1916-05-10T07:00, at: [-6.25900, 53.34960], frontage_m: 90, depth_m: 100, state: gone}
+  - id: fire-post-office
+    side: people
+    name: Fire in the General Post Office
+    type: fire
+    track:
+      - {t: 1916-04-28T11:00, at: [-6.26080, 53.34930], frontage_m: 12, depth_m: 12, note: "The roof is on fire. The hoses work at first, and then the water fails."}
+      - {t: 1916-04-28T20:00, at: [-6.26120, 53.34935], frontage_m: 60, depth_m: 45}
+      - {t: 1916-04-29T15:40, at: [-6.26120, 53.34935], frontage_m: 90, depth_m: 55, note: "Only the outer walls and the portico are left.", told: ["At that time the Post Office was gone (Captain Purcell of the fire brigade)", "15:40"]}
+      - {t: 1916-04-30T07:00, at: [-6.26120, 53.34935], frontage_m: 90, depth_m: 55, state: destroyed}
+      - {t: 1916-05-10T07:00, at: [-6.26120, 53.34935], frontage_m: 90, depth_m: 55, state: gone}
+  - id: fire-metropole
+    side: people
+    name: Fire from the Metropole to Middle Abbey Street
+    type: fire
+    track:
+      - {t: 1916-04-28T23:00, at: [-6.26070, 53.34885], frontage_m: 20, depth_m: 20, note: "The fire has reached the Hotel Metropole beside the Post Office."}
+      - {t: 1916-04-29T15:40, at: [-6.26090, 53.34860], frontage_m: 60, depth_m: 60, note: "The hotel and Eason’s bookshop are going badly, and houses across Middle Abbey Street burn too.", told: ["At that time the Post Office was gone (Captain Purcell of the fire brigade)", "15:40"]}
+      - {t: 1916-04-29T20:00, at: [-6.26190, 53.34850], frontage_m: 190, depth_m: 100, note: "Sparks rain on the glass roof of the hospital in Jervis Street.", told: ["at 8 p.m. (Captain Purcell of the fire brigade)", "20:00"]}
+      - {t: 1916-04-30T07:00, at: [-6.26190, 53.34850], frontage_m: 190, depth_m: 100, state: destroyed, note: "The great fire is under control.", told: ["By 7 o’clock on Sunday morning (Captain Purcell of the fire brigade)", "07:00"]}
+      - {t: 1916-05-10T07:00, at: [-6.26190, 53.34850], frontage_m: 190, depth_m: 100, state: gone}
+  - id: headquarters
+    side: rebels
+    name: Volunteers of the General Post Office
+    short: Post Office garrison
+    type: infantry
+    strength: 400
+    track:
+      - {t: 1916-04-24T11:30, at: [-6.25590, 53.34809], frontage_m: 50, depth_m: 7, facing: 166, note: "They fall in on the quay before Liberty Hall. Far fewer have come than were counted on."}
+      - {t: 1916-04-24T11:52, at: [-6.25590, 53.34809], frontage_m: 50, depth_m: 7, facing: 166}
+      - {t: 1916-04-24T12:00, at: [-6.26035, 53.34925], frontage_m: 40, depth_m: 10, facing: 270, state: engaged, route: told, note: "They come up Abbey Street and rush into the Post Office. Clerks and customers have to leave."}
+      - {t: 1916-04-24T12:04, at: [-6.26110, 53.34935], frontage_m: 40, depth_m: 30, indoors: true, state: formed, note: "They break the windows with their rifle butts and stop up the gaps."}
+      - {t: 1916-04-28T20:00, at: [-6.26110, 53.34935], frontage_m: 40, depth_m: 30, indoors: true, note: "The burning house has to be given up. They gather in the main hall.", told: ["It was duskish on Friday (Eamonn Bulfin, who held the roof)", "19:30", "20:30"]}
+      - {t: 1916-04-28T20:05, at: [-6.26110, 53.34935], frontage_m: 40, depth_m: 30, indoors: true}
+      - {t: 1916-04-28T20:06, at: [-6.26110, 53.34972], frontage_m: 6, depth_m: 40, state: moving, route: told, note: "They run across Henry Street under fire."}
+      - {t: 1916-04-28T20:09, at: [-6.26110, 53.34972], frontage_m: 6, depth_m: 40}
+      - {t: 1916-04-28T20:12, at: [-6.26185, 53.35022], frontage_m: 5, depth_m: 30, state: engaged, route: told, note: "Machine guns fire down Moore Lane. They push a cart across its mouth and pass behind it."}
+      - {t: 1916-04-28T20:42, at: [-6.26185, 53.35022], frontage_m: 5, depth_m: 30}
+      - {t: 1916-04-28T20:45, at: [-6.26275, 53.35058], frontage_m: 60, depth_m: 8, indoors: true, state: formed, note: "In Moore Street they break through the walls from house to house. The people who live there must get out of the way."}
+      - {t: 1916-04-29T18:57, at: [-6.26275, 53.35058], frontage_m: 60, depth_m: 8, indoors: true}
+      - {t: 1916-04-29T19:00, at: [-6.26135, 53.35160], frontage_m: 12, depth_m: 60, state: captured, note: "They lay down their arms in Sackville Street, between the Gresham Hotel and the Parnell Monument."}
+      - {t: 1916-04-29T20:57, at: [-6.26135, 53.35160], frontage_m: 12, depth_m: 60}
+      - {t: 1916-04-29T21:00, at: [-6.26190, 53.35255], frontage_m: 30, depth_m: 20, state: captured, note: "They spend the night on the grass before the Rotunda hospital."}
+      - {t: 1916-04-30T09:00, at: [-6.26190, 53.35255], frontage_m: 30, depth_m: 20, state: gone}
+    later: "They were marched to Richmond Barracks. Most were sent to camps in Britain and let go within the year."
+  - id: citizen-army
+    side: rebels
+    name: Citizen Army on the Green
+    type: infantry
+    strength: 110
+    track:
+      - {t: 1916-04-24T11:30, at: [-6.25475, 53.34835], frontage_m: 30, depth_m: 8, facing: 166, note: "Men and women of the workers’ own army, under the silk weaver Michael Mallin."}
+      - {t: 1916-04-24T11:50, at: [-6.25475, 53.34835], frontage_m: 30, depth_m: 8, facing: 166, told: ["It must have been ten minutes to twelve (Rose Hackett)", "11:50"]}
+      - {t: 1916-04-24T12:01, at: [-6.26120, 53.34205], frontage_m: 5, depth_m: 60, state: moving, route: told, note: "The Angelus bell of the Clarendon Street church rings, and they are ordered to double.", told: ["when the Angelus bell rang (Rose Hackett)", "12:00", "12:02"]}
+      - {t: 1916-04-24T12:06, at: [-6.26000, 53.33925], frontage_m: 40, depth_m: 20, state: formed, note: "Somebody has a key and opens the big gates of the park. The people inside must go."}
+      - {t: 1916-04-24T12:57, at: [-6.26000, 53.33925], frontage_m: 40, depth_m: 20}
+      - {t: 1916-04-24T13:00, at: [-6.25870, 53.33860], frontage_m: 90, depth_m: 40, note: "They dig trenches and stop carts and motor cars to build barricades."}
+      - {t: 1916-04-25T04:30, at: [-6.25870, 53.33860], frontage_m: 90, depth_m: 40, state: engaged, note: "Machine guns fire at them from the hotel above."}
+      - {t: 1916-04-25T06:58, at: [-6.25870, 53.33860], frontage_m: 90, depth_m: 40}
+      - {t: 1916-04-25T07:00, at: [-6.26090, 53.33830], frontage_m: 20, depth_m: 30, state: routed, note: "They run from the park. People outside try to attack them."}
+      - {t: 1916-04-25T07:06, at: [-6.26240, 53.33890], frontage_m: 20, depth_m: 20, indoors: true, state: formed, note: "The College of Surgeons is theirs now."}
+      - {t: 1916-04-30T14:00, at: [-6.26240, 53.33890], frontage_m: 20, depth_m: 20, indoors: true, note: "They give themselves up.", told: ["at two o’clock in the afternoon of Sunday (Weekly Irish Times)", "14:00"]}
+      - {t: 1916-04-30T14:28, at: [-6.26240, 53.33890], frontage_m: 20, depth_m: 20, indoors: true}
+      - {t: 1916-04-30T14:30, at: [-6.26190, 53.33905], frontage_m: 6, depth_m: 40, state: captured, note: "Soldiers lead them out. The crowd is terribly hostile, says Rose Hackett."}
+      - {t: 1916-04-30T14:50, at: [-6.26640, 53.34416], frontage_m: 6, depth_m: 40, state: captured, note: "They reach the Castle."}
+      - {t: 1916-04-30T15:10, at: [-6.26640, 53.34416], frontage_m: 6, depth_m: 40, state: gone}
+  - id: castle-party
+    side: rebels
+    name: Seán Connolly’s party
+    type: infantry
+    strength: 30
+    track:
+      - {t: 1916-04-24T11:30, at: [-6.25420, 53.34868], frontage_m: 16, depth_m: 5, facing: 200, note: "Their captain Seán Connolly is an actor. He is no relation of James Connolly."}
+      - {t: 1916-04-24T11:52, at: [-6.25420, 53.34868], frontage_m: 16, depth_m: 5, facing: 200}
+      - {t: 1916-04-24T12:10, at: [-6.26700, 53.34414], frontage_m: 14, depth_m: 6, facing: 180, state: engaged, note: "They get into the guardroom of the Castle. They do not know that hardly any soldiers are inside, and they turn back."}
+      - {t: 1916-04-24T12:20, at: [-6.26720, 53.34400], frontage_m: 14, depth_m: 14, indoors: true, note: "They occupy City Hall next door."}
+      - {t: 1916-04-25T06:00, at: [-6.26720, 53.34400], frontage_m: 14, depth_m: 14, indoors: true, state: captured, note: "Soldiers have retaken the building in the night. Seán Connolly has been shot dead on its roof."}
+      - {t: 1916-04-25T08:00, at: [-6.26720, 53.34400], frontage_m: 14, depth_m: 14, state: gone}
+  - id: four-courts
+    side: rebels
+    name: Edward Daly’s Volunteers
+    type: infantry
+    track:
+      - {t: 1916-04-24T12:15, at: [-6.27350, 53.34620], frontage_m: 50, depth_m: 30, indoors: true, note: "They hold the Four Courts and barricades in the streets behind, as far as North King Street."}
+      - {t: 1916-04-29T19:30, at: [-6.27350, 53.34620], frontage_m: 50, depth_m: 30, indoors: true, note: "Elizabeth O’Farrell and a priest bring Pearse’s order, and they give up."}
+      - {t: 1916-04-29T21:00, at: [-6.27350, 53.34620], frontage_m: 50, depth_m: 30, state: gone}
+  - id: jacobs
+    side: rebels
+    name: Thomas MacDonagh’s Volunteers
+    type: infantry
+    track:
+      - {t: 1916-04-24T12:15, at: [-6.26790, 53.33880], frontage_m: 40, depth_m: 40, indoors: true, note: "They occupy the biscuit factory."}
+      - {t: 1916-04-30T17:00, at: [-6.26790, 53.33880], frontage_m: 40, depth_m: 40, indoors: true, note: "Their flag comes down. A crowd carries off flour and biscuits."}
+      - {t: 1916-04-30T18:00, at: [-6.26790, 53.33880], frontage_m: 40, depth_m: 40, state: gone}
+  - id: bolands
+    side: rebels
+    name: Éamon de Valera’s Volunteers
+    type: infantry
+    track:
+      - {t: 1916-04-24T12:15, at: [-6.24060, 53.33980], frontage_m: 30, depth_m: 30, indoors: true, note: "They hold the bakery, the railway beside it and houses near the canal."}
+      - {t: 1916-04-30T13:13, at: [-6.24060, 53.33980], frontage_m: 30, depth_m: 30, indoors: true}
+      - {t: 1916-04-30T13:15, at: [-6.24150, 53.33960], frontage_m: 8, depth_m: 30, state: captured, note: "They come out into Grand Canal Street."}
+      - {t: 1916-04-30T14:00, at: [-6.24150, 53.33960], frontage_m: 8, depth_m: 30, state: gone}
+  - id: union
+    side: rebels
+    name: Éamonn Ceannt’s Volunteers
+    type: infantry
+    track:
+      - {t: 1916-04-24T12:15, at: [-6.29559, 53.33983], frontage_m: 40, depth_m: 40, indoors: true, note: "They hold a part of the poorhouse. The sick and the old stay in their wards. On this first day soldiers shoot the nurse Margaret Keogh."}
+      - {t: 1916-04-30T18:00, at: [-6.29559, 53.33983], frontage_m: 40, depth_m: 40, indoors: true, note: "They too obey the order to give up."}
+      - {t: 1916-04-30T19:00, at: [-6.29559, 53.33983], frontage_m: 40, depth_m: 40, state: gone}
+  - id: clanwilliam
+    side: rebels
+    name: Seven men in Clanwilliam House
+    short: Clanwilliam House
+    type: infantry
+    strength: 7
+    track:
+      - {t: 1916-04-24T12:30, at: [-6.24065, 53.33795], frontage_m: 8, depth_m: 8, indoors: true, note: "George Reynolds has promised to give the house back as he got it. He wants no window broken."}
+      - {t: 1916-04-26T10:00, at: [-6.24065, 53.33795], frontage_m: 8, depth_m: 8, indoors: true, note: "A brother of two of them brings hot steak from home. They pull it up on a rope.", told: ["at about 10 a.m. (Tom and Jim Walsh)", "09:50", "10:30"]}
+      - {t: 1916-04-26T12:00, at: [-6.24065, 53.33795], frontage_m: 8, depth_m: 8, indoors: true, state: engaged, told: ["about twelve noon (Tom and Jim Walsh)", "11:50", "12:15"]}
+      - {t: 1916-04-26T19:15, at: [-6.24065, 53.33795], frontage_m: 8, depth_m: 8, indoors: true, state: routed, note: "Reynolds, Dick Murphy and Paddy Doyle are dead. The other four climb out at the back."}
+      - {t: 1916-04-26T19:40, at: [-6.24065, 53.33795], frontage_m: 8, depth_m: 8, state: gone}
+  - id: lancers
+    side: crown
+    name: Lancers
+    type: cavalry
+    track:
+      - {t: 1916-04-24T12:48, at: [-6.26120, 53.35190], frontage_m: 14, depth_m: 40, facing: 160, note: "They ride down Sackville Street from the north to see what is going on."}
+      - {t: 1916-04-24T12:51, at: [-6.26055, 53.34990], frontage_m: 14, depth_m: 40, state: engaged, route: told, note: "Shots come from the Post Office. Four riders are hit, three of them dead at once."}
+      - {t: 1916-04-24T12:54, at: [-6.26135, 53.35200], frontage_m: 14, depth_m: 40, state: routed, route: told, note: "They wait by the Parnell Monument and go back to their barracks."}
+      - {t: 1916-04-24T13:15, at: [-6.26135, 53.35200], frontage_m: 14, depth_m: 40, state: gone}
+  - id: shelbourne
+    side: crown
+    name: Soldiers in the Shelbourne Hotel
+    type: infantry
+    strength: 120
+    track:
+      - {t: 1916-04-25T03:00, at: [-6.25570, 53.33909], frontage_m: 40, depth_m: 12, indoors: true, note: "They have come in quietly at night and carry machine guns up to the windows."}
+      - {t: 1916-04-25T04:30, at: [-6.25570, 53.33909], frontage_m: 40, depth_m: 12, indoors: true, state: engaged, note: "At dawn they fire down into the park."}
+      - {t: 1916-04-25T12:00, at: [-6.25570, 53.33909], frontage_m: 40, depth_m: 12, indoors: true, state: formed}
+      - {t: 1916-04-30T14:00, at: [-6.25570, 53.33909], frontage_m: 40, depth_m: 12, indoors: true}
+      - {t: 1916-04-30T15:00, at: [-6.25570, 53.33909], frontage_m: 40, depth_m: 12, state: gone}
+  - id: helga
+    side: crown
+    name: Helga
+    type: ship
+    track:
+      - {t: 1916-04-26T07:30, at: [-6.24700, 53.34730], frontage_m: 9, depth_m: 47, facing: 275, note: "The patrol ship was built to watch the fisheries. She comes up the river with two small guns."}
+      - {t: 1916-04-26T08:00, at: [-6.25250, 53.34775], frontage_m: 9, depth_m: 47, facing: 275, state: engaged, note: "The railway bridge is in the way, and her gunners lob the shells over it at Liberty Hall. The rebels have left it.", told: ["At eight o’clock on Wednesday morning (Weekly Irish Times)", "08:00"]}
+      - {t: 1916-04-26T09:15, at: [-6.25250, 53.34775], frontage_m: 9, depth_m: 47, facing: 275, state: formed}
+      - {t: 1916-04-26T12:00, at: [-6.24700, 53.34730], frontage_m: 9, depth_m: 47, facing: 95, state: gone}
+  - id: trinity-guns
+    side: crown
+    name: Two field guns from Trinity College
+    type: artillery
+    track:
+      - {t: 1916-04-26T08:00, at: [-6.25430, 53.34710], frontage_m: 14, depth_m: 8, facing: 330, state: engaged, note: "They fire across the river at Liberty Hall. Every pane in Tara Street breaks."}
+      - {t: 1916-04-26T09:15, at: [-6.25430, 53.34710], frontage_m: 14, depth_m: 8, facing: 330, state: formed}
+      - {t: 1916-04-26T12:00, at: [-6.25430, 53.34710], frontage_m: 14, depth_m: 8, state: gone}
+  - id: foresters
+    side: crown
+    name: Sherwood Foresters
+    type: infantry
+    track:
+      - {t: 1916-04-26T11:35, at: [-6.23560, 53.33250], frontage_m: 8, depth_m: 70, note: "They have landed at Kingstown and march towards the city."}
+      - {t: 1916-04-26T11:55, at: [-6.23560, 53.33250], frontage_m: 8, depth_m: 70}
+      - {t: 1916-04-26T12:00, at: [-6.23830, 53.33540], frontage_m: 8, depth_m: 70, state: engaged, route: told, note: "Two men fire on them from no. 25."}
+      - {t: 1916-04-26T16:57, at: [-6.23830, 53.33540], frontage_m: 8, depth_m: 70}
+      - {t: 1916-04-26T17:00, at: [-6.23920, 53.33640], frontage_m: 8, depth_m: 70, state: engaged, route: told, note: "No. 25 is taken. They run at the bridge in small groups, again and again."}
+      - {t: 1916-04-26T19:27, at: [-6.23920, 53.33640], frontage_m: 8, depth_m: 70}
+      - {t: 1916-04-26T19:30, at: [-6.24020, 53.33745], frontage_m: 8, depth_m: 60, state: engaged, route: told, note: "They get across."}
+      - {t: 1916-04-26T20:58, at: [-6.24020, 53.33745], frontage_m: 8, depth_m: 60}
+      - {t: 1916-04-26T21:00, at: [-6.24130, 53.33790], frontage_m: 8, depth_m: 60, state: formed}
+      - {t: 1916-04-27T06:00, at: [-6.24130, 53.33790], frontage_m: 8, depth_m: 60, state: gone}
+  - id: staffords
+    side: crown
+    name: South Staffordshire Regiment
+    type: infantry
+    track:
+      - {t: 1916-04-28T10:00, at: [-6.27090, 53.35080], frontage_m: 8, depth_m: 40, state: engaged, note: "They try to break through North King Street to Church Street.", told: ["at 10 am (Joe Duffy’s list)", "10:00"]}
+      - {t: 1916-04-28T18:43, at: [-6.27090, 53.35080], frontage_m: 8, depth_m: 40}
+      - {t: 1916-04-28T18:45, at: [-6.27250, 53.35030], frontage_m: 8, depth_m: 40, state: engaged, route: told, note: "They rush up the street, and whoever is outside runs into the nearest house.", told: ["about 6; 45 on Friday night (Kate Kelly)", "18:35", "18:55"]}
+      - {t: 1916-04-29T05:58, at: [-6.27250, 53.35030], frontage_m: 8, depth_m: 40}
+      - {t: 1916-04-29T06:00, at: [-6.27340, 53.35020], frontage_m: 8, depth_m: 40, state: engaged, route: told, note: "They break through the walls from house to house with crowbars and picks.", told: ["About 6 am on Saturday morning (Kate Kelly)", "05:45", "06:15"]}
+      - {t: 1916-04-29T13:58, at: [-6.27340, 53.35020], frontage_m: 8, depth_m: 40}
+      - {t: 1916-04-29T14:00, at: [-6.27440, 53.35015], frontage_m: 8, depth_m: 40, state: formed, route: told, note: "They have come 150 yards in 28 hours.", told: ["until 2pm on the next day (Joe Duffy’s list)", "14:00"]}
+      - {t: 1916-04-29T20:00, at: [-6.27440, 53.35015], frontage_m: 8, depth_m: 40, state: gone}
+  - id: cordon
+    side: crown
+    name: Soldiers of General Lowe
+    type: infantry
+    track:
+      - {t: 1916-04-28T17:00, at: [-6.26385, 53.35158], frontage_m: 24, depth_m: 8, facing: 150, note: "They bar the top of Moore Street with a barricade and a machine gun."}
+      - {t: 1916-04-28T20:15, at: [-6.26385, 53.35158], frontage_m: 24, depth_m: 8, facing: 150, state: engaged}
+      - {t: 1916-04-29T12:50, at: [-6.26385, 53.35158], frontage_m: 24, depth_m: 8, facing: 150, state: formed, note: "They stop firing when they see the white flag."}
+      - {t: 1916-04-30T09:00, at: [-6.26385, 53.35158], frontage_m: 24, depth_m: 8, state: gone}
+  - id: looters
+    side: people
+    name: Looters in Sackville Street
+    type: crowd
+    track:
+      - {t: 1916-04-24T14:00, at: [-6.26000, 53.34995], frontage_m: 14, depth_m: 30, note: "The windows of Noblett’s sweet shop go first. Most who climb in are boys and girls."}
+      - {t: 1916-04-24T21:30, at: [-6.26020, 53.35010], frontage_m: 16, depth_m: 60, note: "Shoes and hats follow the sweets. The police have been called off the streets."}
+      - {t: 1916-04-25T15:30, at: [-6.26020, 53.35010], frontage_m: 16, depth_m: 60, note: "Children carry fireworks out of Lawrence’s, heap them up in the middle of the street and light them. Catherine wheels run along Sackville Street."}
+      - {t: 1916-04-25T22:00, at: [-6.26020, 53.35010], frontage_m: 16, depth_m: 60, state: gone}
+  - id: green-crowd
+    side: people
+    name: People by the Green
+    type: crowd
+    track:
+      - {t: 1916-04-24T13:00, at: [-6.25590, 53.33880], frontage_m: 8, depth_m: 40, facing: 250, note: "They stand and look at the barricade. Nobody knows what it means."}
+      - {t: 1916-04-24T17:00, at: [-6.25590, 53.33880], frontage_m: 8, depth_m: 40, facing: 250, note: "A man pulls his own cart out of the barricade. He is warned and does not stop, and a Volunteer shoots him."}
+      - {t: 1916-04-24T20:00, at: [-6.25590, 53.33880], frontage_m: 8, depth_m: 40, state: gone}
+      - {t: 1916-04-30T14:00, at: [-6.26180, 53.33960], frontage_m: 10, depth_m: 30, facing: 180, state: formed, note: "They wait outside the college. Many shout at the prisoners."}
+      - {t: 1916-04-30T16:00, at: [-6.26180, 53.33960], frontage_m: 10, depth_m: 30, state: gone}
+  - id: bridge-helpers
+    side: helpers
+    name: People who fetch the wounded
+    type: crowd
+    track:
+      - {t: 1916-04-26T14:30, at: [-6.24140, 53.33794], frontage_m: 8, depth_m: 20, note: "Onlookers have gathered in Lower Mount Street."}
+      - {t: 1916-04-26T14:59, at: [-6.24140, 53.33794], frontage_m: 8, depth_m: 20}
+      - {t: 1916-04-26T15:00, at: [-6.24040, 53.33760], frontage_m: 8, depth_m: 20, note: "A clergyman leads them onto the bridge. Both sides stop shooting until the last of them is gone."}
+      - {t: 1916-04-26T15:17, at: [-6.24040, 53.33760], frontage_m: 8, depth_m: 20}
+      - {t: 1916-04-26T15:20, at: [-6.24140, 53.33880], frontage_m: 6, depth_m: 20, note: "They carry the wounded to Sir Patrick Dun’s Hospital."}
+      - {t: 1916-04-26T17:27, at: [-6.24140, 53.33880], frontage_m: 6, depth_m: 20}
+      - {t: 1916-04-26T17:30, at: [-6.24040, 53.33760], frontage_m: 8, depth_m: 20, note: "They come out again, now with white sheets as stretchers."}
+      - {t: 1916-04-26T17:47, at: [-6.24040, 53.33760], frontage_m: 8, depth_m: 20}
+      - {t: 1916-04-26T17:50, at: [-6.24140, 53.33880], frontage_m: 6, depth_m: 20}
+      - {t: 1916-04-26T20:30, at: [-6.24140, 53.33880], frontage_m: 6, depth_m: 20, state: gone}
+  - id: bread-queue
+    side: people
+    name: People looking for bread
+    type: crowd
+    track:
+      - {t: 1916-04-28T08:00, at: [-6.26520, 53.33480], frontage_m: 5, depth_m: 60, note: "No bread, no milk, no news. They stand in line before any shop that may open."}
+      - {t: 1916-04-28T16:00, at: [-6.26520, 53.33480], frontage_m: 5, depth_m: 60, state: gone}
+  - id: firemen
+    side: helpers
+    name: Dublin Fire Brigade
+    type: crowd
+    strength: 30
+    track:
+      - {t: 1916-04-24T22:06, at: [-6.25440, 53.34690], frontage_m: 6, depth_m: 14, note: "Somebody rings the alarm at Nelson’s Pillar. A looted shoe shop burns.", told: ["At 10.6 p.m. (Captain Purcell of the fire brigade)", "22:06"]}
+      - {t: 1916-04-24T22:16, at: [-6.26030, 53.34960], frontage_m: 8, depth_m: 16}
+      - {t: 1916-04-24T22:59, at: [-6.26030, 53.34960], frontage_m: 8, depth_m: 16, note: "The shoe shop is out. Another one burns half an hour later.", told: ["at 10.59 p.m. (Captain Purcell of the fire brigade)", "22:59"]}
+      - {t: 1916-04-25T00:53, at: [-6.26030, 53.34960], frontage_m: 8, depth_m: 16, state: gone, told: ["at 12.53 a.m. (Captain Purcell of the fire brigade)", "00:53"]}
+      - {t: 1916-04-25T16:15, at: [-6.26045, 53.35005], frontage_m: 8, depth_m: 16, state: formed, note: "They bring two people down from the top floor of Lawrence’s.", told: ["at 4.15 p.m. (Captain Purcell of the fire brigade)", "16:15"]}
+      - {t: 1916-04-25T20:15, at: [-6.26045, 53.35005], frontage_m: 8, depth_m: 16, state: gone, told: ["until a Quarter past eight (Captain Purcell of the fire brigade)", "20:15"]}
+      - {t: 1916-04-29T15:50, at: [-6.25960, 53.34760], frontage_m: 14, depth_m: 16, state: formed, note: "The army has told them that the fighting is over. They pump water from the Liffey."}
+      - {t: 1916-04-29T16:35, at: [-6.25960, 53.34760], frontage_m: 14, depth_m: 16, state: routed, note: "Bullets hit their ladders and engines. Captain Purcell sends them home.", told: ["At 4.40 and 4.50 p.m. I had transferred the men back (Captain Purcell of the fire brigade)", "16:30", "16:50"]}
+      - {t: 1916-04-29T16:50, at: [-6.25440, 53.34690], frontage_m: 6, depth_m: 14}
+      - {t: 1916-04-29T20:00, at: [-6.25440, 53.34690], frontage_m: 6, depth_m: 14, state: formed, note: "The hospital in Jervis Street calls for help. They all say that they will save it, even under the bullets.", told: ["at 8 p.m. (Captain Purcell of the fire brigade)", "20:00"]}
+      - {t: 1916-04-29T20:20, at: [-6.26560, 53.34825], frontage_m: 10, depth_m: 14, note: "Men from Guinness’s brewery and Power’s distillery help them."}
+      - {t: 1916-04-30T07:00, at: [-6.26560, 53.34825], frontage_m: 10, depth_m: 14, note: "The hospital is saved.", told: ["By 7 o’clock on Sunday morning (Captain Purcell of the fire brigade)", "07:00"]}
+      - {t: 1916-04-30T09:00, at: [-6.26560, 53.34825], frontage_m: 10, depth_m: 14, state: gone}
+  - id: in-the-ruins
+    side: people
+    name: People among the ruins
+    type: crowd
+    track:
+      - {t: 1916-05-12T12:00, at: [-6.25985, 53.34850], frontage_m: 14, depth_m: 60, note: "They walk along what is left of Sackville Street. Children search the rubble."}
+      - {t: 1916-12-25T18:00, at: [-6.25985, 53.34850], frontage_m: 14, depth_m: 60}
+
+people:
+  - id: pearse
+    name: Patrick Pearse
+    role: Schoolmaster and poet, president of the Republic
+    side: rebels
+    track:
+      - {t: 1916-04-23T11:00, at: [-6.25536, 53.34850], indoors: true}
+      - {t: 1916-04-23T18:00, at: [-6.25536, 53.34850], indoors: true}
+      - {t: 1916-04-24T11:40, with: headquarters}
+      - {t: 1916-04-24T12:44, at: [-6.26040, 53.34935]}
+      - {t: 1916-04-24T12:47, at: [-6.26040, 53.34935]}
+      - {t: 1916-04-24T12:50, at: [-6.26100, 53.34935], indoors: true}
+      - {t: 1916-04-28T20:00, with: headquarters}
+      - {t: 1916-04-29T14:22, with: headquarters}
+      - {t: 1916-04-29T14:30, at: [-6.26350, 53.35120], route: told, told: ["about 2.30 p.m. (National Library of Ireland)", "14:20", "14:40"]}
+      - {t: 1916-04-29T14:50, at: [-6.26350, 53.35120]}
+      - {t: 1916-05-02T22:00, at: [-6.30957, 53.34173], indoors: true}
+      - {t: 1916-05-03T03:30, at: [-6.30957, 53.34173], indoors: true}
+    events:
+      - {t: 1916-04-23T18:00, kind: leaves}
+      - {t: 1916-04-24T12:45, kind: action, text: "He reads the Proclamation of the Irish Republic in front of the Post Office."}
+      - {t: 1916-04-29T14:30, kind: captured, text: "He gives himself up to General Lowe at the top of Moore Street."}
+      - {t: 1916-04-29T14:50, kind: leaves, text: "A car takes him to the British headquarters. He signs the order to stop fighting."}
+      - {t: 1916-05-02T22:00, kind: action, text: "He writes to his mother."}
+      - {t: 1916-05-03T03:30, kind: killed, text: "He is shot with Thomas MacDonagh and Thomas Clarke."}
+  - id: james-connolly
+    name: James Connolly
+    role: Labour leader, in command of the rebels in Dublin
+    side: rebels
+    track:
+      - {t: 1916-04-23T11:00, at: [-6.25530, 53.34846], indoors: true}
+      - {t: 1916-04-23T18:00, at: [-6.25530, 53.34846], indoors: true}
+      - {t: 1916-04-24T11:40, with: headquarters}
+      - {t: 1916-04-27T14:50, with: headquarters}
+      - {t: 1916-04-27T15:00, at: [-6.26180, 53.34805]}
+      - {t: 1916-04-27T15:10, at: [-6.26180, 53.34805]}
+      - {t: 1916-04-27T15:30, with: headquarters}
+      - {t: 1916-04-29T14:55, with: headquarters}
+      - {t: 1916-05-12T04:00, at: [-6.30940, 53.34160], indoors: true}
+      - {t: 1916-05-12T04:30, at: [-6.30940, 53.34160], indoors: true}
+    events:
+      - {t: 1916-04-23T18:00, kind: leaves}
+      - {t: 1916-04-27T15:02, kind: wounded, text: "A bullet smashes his ankle in Middle Abbey Street. He goes on giving orders from a bed."}
+      - {t: 1916-04-29T14:55, kind: leaves, text: "Soldiers carry him on a stretcher to the hospital in the Castle."}
+      - {t: 1916-05-12T04:10, kind: action, text: "An army wagon brings him from the Castle, with soldiers sitting close around him."}
+      - {t: 1916-05-12T04:30, kind: killed, text: "He cannot stand on his wounded leg. He is shot sitting on a chair."}
+  - id: markievicz
+    name: Constance Markievicz
+    role: Officer of the Citizen Army
+    side: rebels
+    track:
+      - {t: 1916-04-24T13:00, with: citizen-army}
+      - {t: 1916-04-30T14:50, with: citizen-army}
+    events:
+      - {t: 1916-04-24T13:30, kind: action, text: "She helps to set up the barricades around the Green, in uniform and a hat with feathers."}
+      - {t: 1916-04-30T14:00, kind: captured, text: "She kisses her revolver and hands it to Major Wheeler, whose wife is her cousin.", told: ["at two o’clock in the afternoon of Sunday (Weekly Irish Times)", "14:00"]}
+      - {t: 1916-04-30T14:50, kind: leaves}
+      - {t: 1916-05-04T12:00, kind: action, text: "A court martial sentences her to death. The general changes it to prison for life, “solely and only on account of her sex”."}
+    later: "She was let go in 1917. In 1918 she was the first woman elected to the parliament in London, and she did not take her seat."
+  - id: hackett
+    name: Rose Hackett
+    role: Member of the Citizen Army
+    side: rebels
+    track:
+      - {t: 1916-04-24T11:30, with: citizen-army}
+      - {t: 1916-04-30T14:50, with: citizen-army}
+    events:
+      - {t: 1916-04-24T18:00, kind: action, text: "She helps at the first-aid post in the Green. They are fired on in spite of its red sign.", told: ["from late on Monday evening (Rose Hackett)", "17:00", "22:00"]}
+      - {t: 1916-04-30T14:50, kind: leaves}
+    later: "She was let go after ten days. She told the Bureau of Military History what she had seen."
+  - id: obrien
+    name: James O’Brien
+    role: Constable at the Castle gate
+    side: crown
+    track:
+      - {t: 1916-04-24T11:30, at: [-6.26718, 53.34410]}
+      - {t: 1916-04-24T12:10, at: [-6.26718, 53.34410]}
+    events:
+      - {t: 1916-04-24T12:10, kind: killed, text: "He has no gun. He tries to stop them and is shot."}
+  - id: foster
+    name: John Francis Foster
+    role: Not yet three years old
+    side: people
+    track:
+      - {t: 1916-04-24T12:20, at: [-6.27475, 53.34850]}
+      - {t: 1916-04-24T12:35, at: [-6.27475, 53.34850]}
+    events:
+      - {t: 1916-04-24T12:35, kind: killed, text: "He is shot in his pram in Church Street, beside his mother Catherine."}
+  - id: skeffington
+    name: Francis Sheehy-Skeffington
+    role: Writer, pacifist and campaigner for votes for women
+    side: people
+    track:
+      - {t: 1916-04-24T12:22, at: [-6.26640, 53.34416]}
+      - {t: 1916-04-24T14:08, at: [-6.26640, 53.34416]}
+      - {t: 1916-04-24T14:20, at: [-6.26030, 53.34972]}
+      - {t: 1916-04-24T14:50, at: [-6.26030, 53.34972]}
+      - {t: 1916-04-25T17:00, at: [-6.25900, 53.34660], indoors: true, told: ["at five o’clock this (Tues.) afternoon (his own leaflet)", "17:00"]}
+      - {t: 1916-04-25T18:55, at: [-6.25900, 53.34660], indoors: true}
+      - {t: 1916-04-25T19:30, at: [-6.26430, 53.33010], told: ["around 7:30 p.m. (Wikipedia, after the inquiry)", "19:20", "19:40"]}
+      - {t: 1916-04-25T19:50, at: [-6.27059, 53.32738], indoors: true}
+      - {t: 1916-04-25T22:30, at: [-6.27059, 53.32738], indoors: true, told: ["About 10:30 p.m. (Wikipedia, after the inquiry)", "22:20", "22:40"]}
+      - {t: 1916-04-25T22:50, at: [-6.26440, 53.32980]}
+      - {t: 1916-04-25T23:15, at: [-6.26440, 53.32980]}
+      - {t: 1916-04-25T23:35, at: [-6.27059, 53.32738], indoors: true}
+      - {t: 1916-04-26T10:10, at: [-6.27059, 53.32738], indoors: true}
+    events:
+      - {t: 1916-04-24T12:24, kind: action, text: "He runs through the fire to help a wounded officer at the gate of the Castle."}
+      - {t: 1916-04-24T14:30, kind: action, text: "He climbs the steps of Nelson’s Pillar and asks people to stop looting. They jeer at him."}
+      - {t: 1916-04-24T14:50, kind: leaves}
+      - {t: 1916-04-25T17:00, kind: action, text: "He has called a meeting to guard the shops without weapons. Few come."}
+      - {t: 1916-04-25T19:30, kind: captured, text: "He walks home with a mocking crowd behind him. Soldiers arrest him on the bridge."}
+      - {t: 1916-04-25T22:30, kind: action, text: "Captain Bowen-Colthurst takes him along on a raid as a hostage, with his hands tied."}
+      - {t: 1916-04-25T22:45, kind: action, text: "In Rathmines Road he sees the captain shoot a young man named James Coade."}
+      - {t: 1916-04-26T10:10, kind: killed, text: "The captain has him shot in the yard of the barracks, with the journalists Thomas Dickson and Patrick McIntyre.", told: ["Just after ten on the morning of 26 April (Wikipedia, after the inquiry)", "10:00", "10:15"]}
+  - id: malone
+    name: Michael Malone
+    role: Lieutenant of the Volunteers at the bridge
+    side: rebels
+    track:
+      - {t: 1916-04-24T12:30, at: [-6.23870, 53.33610], indoors: true}
+      - {t: 1916-04-26T17:00, at: [-6.23870, 53.33610], indoors: true}
+    events:
+      - {t: 1916-04-26T02:30, kind: action, text: "He sends two boys under sixteen out of the house with letters. They understand that he wants them to live, and they go unwillingly.", told: ["at about 2.30 a.m. (James Grace)", "02:20", "02:40"]}
+      - {t: 1916-04-26T17:00, kind: killed, text: "He is shot when the soldiers break into no. 25. James Grace, the only other man in the house, fights on from the cellar."}
+  - id: nolan
+    name: Louisa Nolan
+    role: One of two young women on the bridge
+    side: helpers
+    track:
+      - {t: 1916-04-26T14:30, at: [-6.24120, 53.33788]}
+      - {t: 1916-04-26T14:52, at: [-6.24120, 53.33788]}
+      - {t: 1916-04-26T14:53, at: [-6.24045, 53.33764]}
+      - {t: 1916-04-26T17:50, at: [-6.24045, 53.33764]}
+    events:
+      - {t: 1916-04-26T14:53, kind: action, text: "She runs onto the bridge under fire with Kathleen Pierce and brings water to the wounded soldiers."}
+      - {t: 1916-04-26T17:50, kind: leaves}
+    later: "The British king gave her the Military Medal."
+  - id: stephens
+    name: James Stephens
+    role: Writer who keeps a diary of the week
+    side: people
+    track:
+      - {t: 1916-04-24T13:00, at: [-6.25540, 53.33862]}
+      - {t: 1916-04-24T17:40, at: [-6.25540, 53.33862]}
+    events:
+      - {t: 1916-04-24T13:05, kind: action, text: "He asks a stranger what is going on. “Don’t you know?” says the man. “The Sinn Feiners have seized the City this morning.”"}
+      - {t: 1916-04-24T17:15, kind: action, text: "He helps to lift the man who pulled his cart out of the barricade. He writes: “At that moment the Volunteers were hated.”"}
+      - {t: 1916-04-24T17:40, kind: leaves}
+  - id: purcell
+    name: Captain Purcell
+    role: Head of the fire brigade
+    side: helpers
+    track:
+      - {t: 1916-04-27T12:32, at: [-6.25460, 53.34690], indoors: true}
+      - {t: 1916-04-28T06:00, at: [-6.25460, 53.34690], indoors: true}
+    events:
+      - {t: 1916-04-27T12:32, kind: action, text: "He hears of the fire in Abbey Street and does not send his men. There is too much shooting.", told: ["at 12.32 (Captain Purcell of the fire brigade)", "12:32"]}
+      - {t: 1916-04-27T19:30, kind: action, text: "From the tower of the fire station he watches through a glass how the street burns.", told: ["it was about half past seven (Captain Purcell of the fire brigade)", "19:15", "19:45"]}
+      - {t: 1916-04-28T06:00, kind: leaves}
+  - id: orahilly
+    name: The O’Rahilly
+    role: A founder of the Volunteers
+    side: rebels
+    track:
+      - {t: 1916-04-28T19:41, at: [-6.26100, 53.34972]}
+      - {t: 1916-04-28T19:44, at: [-6.26200, 53.34960]}
+      - {t: 1916-04-28T19:47, at: [-6.26300, 53.35072]}
+      - {t: 1916-04-28T19:50, at: [-6.26290, 53.35101]}
+      - {t: 1916-04-29T15:00, at: [-6.26290, 53.35101]}
+    events:
+      - {t: 1916-04-28T19:42, kind: action, text: "He was against this rising and came all the same. Now he leads a party up Moore Street to find a way out."}
+      - {t: 1916-04-28T19:47, kind: wounded, text: "The machine gun at the top of the street hits him. He drags himself into a lane and writes to his wife."}
+      - {t: 1916-04-29T15:00, kind: killed, text: "He dies in the lane. An ambulance man says that he was still alive on Saturday and that an officer sent the ambulance away."}
+  - id: ofarrell
+    name: Elizabeth O’Farrell
+    role: Nurse with the rebels
+    side: rebels
+    track:
+      - {t: 1916-04-28T20:45, with: headquarters}
+      - {t: 1916-04-29T12:43, with: headquarters}
+      - {t: 1916-04-29T12:45, at: [-6.26290, 53.35062], told: ["At 12.45 pm (Wikipedia, after her own account)", "12:45"]}
+      - {t: 1916-04-29T12:49, at: [-6.26345, 53.35118], route: told}
+      - {t: 1916-04-29T14:28, at: [-6.26345, 53.35118]}
+      - {t: 1916-04-29T14:50, at: [-6.26345, 53.35118]}
+    events:
+      - {t: 1916-04-29T12:46, kind: action, text: "She walks up Moore Street with a white flag. The shooting dies down."}
+      - {t: 1916-04-29T14:30, kind: action, text: "She stands beside Pearse while he gives himself up. In the famous photograph only her feet can be seen."}
+      - {t: 1916-04-29T14:50, kind: leaves, text: "She agrees to carry Pearse’s order to the other posts."}
+      - {t: 1916-04-30T12:30, kind: action, text: "She brings the order to Boland’s bakery and to the other posts south of the river."}
+    later: "She worked as a midwife in Dublin all her life."
+  - id: hickey
+    name: Christopher Hickey
+    role: Butcher’s son, 16 years old
+    side: people
+    track:
+      - {t: 1916-04-28T18:40, at: [-6.27365, 53.35035], indoors: true}
+      - {t: 1916-04-29T10:00, at: [-6.27365, 53.35035], indoors: true}
+    events:
+      - {t: 1916-04-29T06:05, kind: captured, text: "Soldiers come through the wall and hold him, his father Thomas, their neighbour Mr Connolly and the maid Kate Kelly."}
+      - {t: 1916-04-29T10:00, kind: killed, text: "He pleads for his father. The soldiers shoot all three men and let Kate Kelly live.", told: ["the bell was just ringing for 10 o’clock mass (Kate Kelly)", "09:50", "10:10"]}
+  - id: devalera
+    name: Éamon de Valera
+    role: Commander at Boland’s bakery
+    side: rebels
+    track:
+      - {t: 1916-04-24T12:15, with: bolands}
+      - {t: 1916-04-30T12:42, with: bolands}
+      - {t: 1916-04-30T12:46, at: [-6.24125, 53.33945]}
+      - {t: 1916-04-30T13:15, at: [-6.24125, 53.33945]}
+    events:
+      - {t: 1916-04-30T12:46, kind: captured, text: "He walks to the hospital across the street and gives himself up. “You may shoot me, but my men must be unmolested when surrendering.”"}
+      - {t: 1916-04-30T13:15, kind: leaves}
+    later: "His death sentence was changed to prison. He led Irish governments for 21 years and was president of Ireland until 1973."
+
+moments:
+  - t: 1916-04-23T11:00
+    title: “All manoeuvres cancelled”
+    view: {center: [-6.2556, 53.3484], height: 560, tilt: 54, heading: 330}
+    city_year: 1915
+    body:
+      - "Ireland belongs to the United Kingdom, which is at war with Germany. Many Irishmen fight in the British Army. A law has promised Ireland a parliament of its own, but only after the war. Seven men have secretly planned a rising for this Easter Sunday, with rifles from Germany."
+      - "The ship with the rifles is lost. Eoin MacNeill, the head of the Irish Volunteers, never wanted this rising and cancels everything in the Sunday newspaper. The seven sit in Liberty Hall and decide to rise all the same, on Monday at noon."
+    facts: [["On a poster in Haddington Road", "“All Easter manoeuvres cancelled by Eoin MacNeill”"], ["Rifles lost", "about 20,000"]]
+  - t: 1916-04-24T11:48
+    title: Ten minutes to twelve
+    view: {center: [-6.2565, 53.3477], height: 620, tilt: 54, heading: 330}
+    body:
+      - "Easter Monday is a holiday, and the weather is fair. MacNeill’s order has kept most of them at home. About 1,200 come, among them the Citizen Army, the small guard of the trade unions, in which women carry arms too."
+      - "They set out in groups for the Post Office, the Castle, the Green, the Four Courts, a biscuit factory, a bakery and the poorhouse. Rose Hackett, who has belonged to it since the great strike of 1913, walks to the Green. The noon bell rings as they pass a church."
+    facts: [["Men and women", "about 1,200, or perhaps 1,400"], ["Volunteers in all Ireland", "12,215 in February"]]
+  - t: 1916-04-24T12:00
+    title: The Post Office is taken
+    view: {center: [-6.2606, 53.3492], height: 380, tilt: 56, heading: 290}
+    body:
+      - "At noon some sixty men come up Abbey Street, stop at the General Post Office and rush in. Customers are buying stamps. Everybody has to leave, and rifle butts go through the windows."
+      - "Two flags go up on the roof, one of them green with the words “Irish Republic”. At twenty past twelve the telegraph goes dead, and by one the trams have stopped."
+  - t: 1916-04-24T12:09
+    title: At the gate of the Castle
+    view: {center: [-6.2670, 53.3441], height: 330, tilt: 56, heading: 180}
+    body:
+      - "Ten minutes later, on the other side of the river, a small party of the Citizen Army reaches Dublin Castle. James O’Brien, an unarmed constable, stands at the gate and is shot dead. The Castle has hardly any guards today. The rebels do not know it and turn back into City Hall."
+      - "Their captain Seán Connolly is an actor. He dies on the roof this afternoon. By the next morning soldiers have the building again."
+    doubt: "Which of the two policemen shot that noon died first is not certain. The other, Michael Lahiff, was hit at the Green. One paper says that Constance Markievicz shot him, while others place her elsewhere at that hour."
+  - t: 1916-04-24T12:44
+    title: The Republic is proclaimed
+    view: {center: [-6.2606, 53.3500], height: 430, tilt: 56, heading: 330}
+    body:
+      - "Patrick Pearse steps out in front of the Post Office and reads a sheet that was printed last night in Liberty Hall. It is addressed to Irishmen and Irishwomen, and it proclaims the Irish Republic as a sovereign state."
+      - "Soon lancers ride down the street from the north. Shots from the windows kill three at once and wound a fourth man mortally. In Church Street, where other lancers and Volunteers shoot at each other, John Foster is hit in his pram. He is two."
+    facts: [["The Proclamation promises", "equal rights for all, and votes for women"], ["Names under it", "seven"]]
+    doubt: "Nobody noted the minute at which Pearse read. The hour of the lancers and that of the child’s death are estimates too."
+  - t: 1916-04-24T16:50
+    title: A cart in the barricade
+    view: {center: [-6.2568, 53.3388], height: 380, tilt: 55, heading: 250}
+    body:
+      - "Four hours later the writer James Stephens stands at St Stephen’s Green. The Citizen Army has shut the gates, dug trenches and blocked the street with carts and motor cars. A boy of about twelve struts about with a big revolver."
+      - "A man takes hold of his own cart and pulls it out. They warn him, fire past him and count to four, and then they shoot him in the head. “At that moment the Volunteers were hated,” writes Stephens, who helps to lift him. Women tell him that the rebels “ought to be all shot”."
+    doubt: "Stephens looked at the clock at five and saw the shot some time around then."
+  - t: 1916-04-24T21:40
+    title: Sweets and shoes
+    view: {center: [-6.2604, 53.3498], height: 400, tilt: 56, heading: 10}
+    body:
+      - "The police have been taken off the streets. In Sackville Street a window breaks at Noblett’s, the sweet shop, and then others. The poor live close behind this street. People carry off shoes, hats and sweets, and most of them may be children."
+      - "Francis Sheehy-Skeffington, a pacifist, has climbed the steps of Nelson’s Pillar and asked them to stop. They laughed at him. Late in the evening the first looted shop burns, and firemen put it out."
+    facts: [["Arrested for looting that week", "425"]]
+  - t: 1916-04-25T04:25
+    title: Fire on the Green
+    view: {center: [-6.2585, 53.3386], height: 480, tilt: 55, heading: 60}
+    body:
+      - "Seven hours later it is getting light. In the night some 120 soldiers have carried machine guns into the Shelbourne Hotel, which looks down on the whole park. The trenches are no cover against fire from above."
+      - "The Citizen Army runs for the College of Surgeons. People in the street try to attack them. The hotel and the college then shoot at each other across the Green all week."
+    doubt: "Rose Hackett says only that they changed over on Tuesday morning. The hour is an estimate."
+  - t: 1916-04-25T19:28
+    title: Arrested on the bridge
+    view: {center: [-6.2647, 53.3300], height: 460, tilt: 54, heading: 200}
+    body:
+      - "On Tuesday evening martial law is proclaimed. Sheehy-Skeffington has tried to gather citizens who would guard the shops without weapons, and he walks home with people mocking behind him. Soldiers stop him on Portobello Bridge and take him to their barracks. He is accused of nothing."
+      - "At half past ten Captain John Bowen-Colthurst takes him out as a hostage, his hands tied. On the way the captain shoots James Coade, a mechanic of nineteen who is out on the street. In a tobacco shop he arrests two journalists. Neither has anything to do with the rising."
+  - t: 1916-04-26T08:00
+    title: The Helga fires
+    view: {center: [-6.2545, 53.3478], height: 520, tilt: 55, heading: 300}
+    body:
+      - "On Wednesday morning thousands of soldiers are on their way into the city. The patrol ship Helga lies below the railway bridge and drops shells over it onto Liberty Hall. Two field guns fire from the other side of the river. Only the outer walls stay up."
+      - "The rebels had left the hall the night before. The poor families in the streets around it had not left, and they run in panic."
+    facts: [["Soldiers on Tuesday morning", "1,269"], ["At the end of the week", "more than 16,000"]]
+  - t: 1916-04-26T10:02
+    title: In the barracks yard
+    view: {center: [-6.2700, 53.3277], height: 420, tilt: 54, heading: 200}
+    body:
+      - "Two hours later Captain Bowen-Colthurst has Sheehy-Skeffington and the two journalists brought into the yard of Portobello Barracks. He says that he thinks it is the right thing to do. Seven soldiers shoot them. No court has heard them."
+      - "The army tells the family nothing. Hanna Sheehy-Skeffington, his wife, learns of it on Friday. Another officer, Major Francis Vane, reports the murder. A court finds the captain guilty but insane."
+    facts: [["Killed", "Francis Sheehy-Skeffington, Thomas Dickson, Patrick McIntyre"]]
+  - t: 1916-04-26T12:00
+    title: Mount Street Bridge
+    view: {center: [-6.2398, 53.3372], height: 440, tilt: 55, heading: 320}
+    body:
+      - "At noon a long column of soldiers from England comes up the road from the harbour. Seventeen Volunteers hold houses along it. Two of them, Michael Malone and James Grace, fire from no. 25 at the corner of Haddington Road. The officers send their men straight at the bridge, time after time."
+      - "For nine hours it goes on over 300 yards. At times both sides stop. Then a clergyman, nurses and people from the street come onto the bridge and carry the wounded away. Louisa Nolan and Kathleen Pierce do not wait for the pause."
+    facts: [["Soldiers killed or wounded", "216 to 240"], ["Volunteers killed", "4"]]
+    doubt: "The hours between noon and dark are estimates. The brothers Walsh, who shot from Clanwilliam House, remember the pauses but not when they came."
+  - t: 1916-04-27T12:32
+    title: Where the great fire began
+    view: {center: [-6.2590, 53.3486], height: 520, tilt: 55, heading: 60}
+    body:
+      - "On Thursday shells fall on the houses across from the Post Office. In Abbey Street a printing office of the Irish Times starts to burn. The rebels have built a barricade of furniture and paper bales, and it takes the fire across the street."
+      - "Captain Purcell of the fire brigade does not send his men into the shooting. He watches from his tower how the flames eat their way into Sackville Street. At half past seven the tall D.B.C. restaurant is alight, and before morning the big store Clery’s is gone."
+    doubt: "Purcell says that he does not know how the fire grew, only that the guns were shelling the quarter."
+  - t: 1916-04-28T10:30
+    title: No bread, no milk, no news
+    view: {center: [-6.2652, 53.3352], height: 400, tilt: 55, heading: 10}
+    body:
+      - "By Friday much of the city has gone hungry for days. The bakeries stand still and nothing comes in. A girl tells Stephens that fourteen people in her home had not eaten for three days. Then her father came with two loaves, and there was nothing left for him."
+      - "Whoever goes out for food risks being shot. An old woman who has got four loaves is killed on her way home, on a bridge in Ringsend. A new general has arrived this morning, John Maxwell, with power over all Ireland."
+    doubt: "The line of people on the map stands for many. Stephens saw such lines, “immense lines of poor people”, on Sunday."
+  - t: 1916-04-28T19:40
+    title: Out of the burning house
+    view: {center: [-6.2619, 53.3502], height: 420, tilt: 55, heading: 330}
+    body:
+      - "The Post Office has burned since the morning, and at dusk nobody can stay in it. The O’Rahilly runs up Moore Street with a few men to open a way, and a machine gun hits him. The rest cross Henry Street and break through the walls of the small houses in Moore Street, where families are living."
+      - "In Henry Place they shoot at a locked door to get in. Behind it stands Bridget McKane, fifteen years old. She is killed."
+    facts: [["The lane where The O’Rahilly died", "now O’Rahilly Parade"]]
+    doubt: "One account says that a rifle went off by accident at that door, another that the lock was shot off."
+  - t: 1916-04-29T09:50
+    title: North King Street
+    view: {center: [-6.2732, 53.3502], height: 360, tilt: 55, heading: 280}
+    body:
+      - "Through the night the South Staffordshire Regiment has fought for 150 yards of this street and lost men at every barricade. The soldiers go through the walls from house to house. In some houses they take the men they find, who have no weapons, and kill them. Fifteen die."
+      - "Kate Kelly, a maid, is led away with the butcher Thomas Hickey, his son Christopher and a neighbour. She hears the boy call out: “Oh, don’t kill father.” A jury finds later that the dead were unarmed and had done nothing. The army holds no soldier responsible."
+    facts: [["Civilians killed in their homes", "15"], ["Soldiers of the regiment", "11 dead and 28 wounded in this street"]]
+    doubt: "Another count has 14 dead soldiers. General Maxwell admitted “possibly some unfortunate incidents”."
+  - t: 1916-04-29T12:44
+    title: A white flag
+    view: {center: [-6.2631, 53.3510], height: 330, tilt: 55, heading: 330}
+    body:
+      - "Three hours later, in Moore Street, the leaders decide to give up, “to prevent the further slaughter of Dublin citizens”. The nurse Elizabeth O’Farrell walks out with another white flag, towards the soldiers’ barricade."
+      - "General William Lowe accepts only a surrender without conditions. At about half past two Pearse hands himself over. He signs an order to all the others, and Elizabeth O’Farrell takes it from post to post, today and tomorrow."
+    facts: [["Killed on this day", "78, of whom 45 civilians"]]
+  - t: 1916-04-29T15:50
+    title: Firemen under fire
+    view: {center: [-6.2606, 53.3482], height: 620, tilt: 54, heading: 330}
+    body:
+      - "An hour later the army writes to Captain Purcell that the fighting is over. His whole brigade drives to O’Connell Bridge and pumps water from the river. After half an hour bullets strike the ladders, and he sends the men home."
+      - "At eight in the evening the hospital in Jervis Street calls. Unless the fire is stopped, the sick must be carried out. All the firemen go out again, bullets or not. They work until morning and save it."
+    facts: [["Buildings destroyed", "over 200"], ["The damage", "about 2.5 million pounds"]]
+    doubt: "Purcell does not know who fired at his men. The shots came from Westmoreland Street and Aston’s Quay."
+  - t: 1916-04-30T13:55
+    title: Jeers for the prisoners
+    view: {center: [-6.2616, 53.3391], height: 380, tilt: 55, heading: 230}
+    city_year: 1916
+    body:
+      - "On Sunday the posts south of the river give up. At the College of Surgeons Constance Markievicz, born into a landowner’s family, kisses her revolver and hands it over. Rose Hackett has seen her on the stairs with her head in her hands."
+      - "The crowd outside is hostile. James Grace is jeered at in Thomas Street. Many of those who shout have a husband or son in the British Army, or have lost their home or their work this week. Others cheer or keep silent, which martial law makes wise."
+    facts: [["Prisoners from the Green", "about 110 men and women"], ["Arrested in the whole country", "3,430 men and 79 women"]]
+  - t: 1916-05-03T03:20
+    title: At dawn in Kilmainham
+    view: {center: [-6.3090, 53.3418], height: 420, tilt: 54, heading: 250}
+    body:
+      - "Three nights later the constable Michael Soughley hears shots from Kilmainham Gaol, three volleys ten minutes apart. Patrick Pearse, Thomas MacDonagh and Thomas Clarke are dead. Courts martial have tried them in secret and without a lawyer."
+      - "The next night Grace Gifford marries Joseph Plunkett in the prison chapel. They are not left alone for a minute, and later they get ten minutes to say goodbye. He is shot in the morning. The list goes on for days, and nobody in Dublin knows who will be next."
+    facts: [["Sentenced to death", "90"], ["Shot here", "14, from 3 to 12 May"]]
+  - t: 1916-05-12T04:05
+    title: The last two
+    body:
+      - "Nine days later the prime minister has told Parliament that this will be the end. Before dawn Seán Mac Diarmada is shot. Then an army wagon brings James Connolly from the hospital. He cannot stand, and he is shot on a chair."
+      - "James Stephens finished his book on 8 May. In it he had written that there was no bitterness in Ireland. Then he adds a line: “It is no longer true.”"
+    facts: [["Shot in Dublin", "Patrick and William Pearse, MacDonagh, Clarke, Plunkett, Daly, O’Hanrahan, MacBride, Ceannt, Mallin, Heuston, Colbert, Connolly, Mac Diarmada"], ["Elsewhere", "Thomas Kent in Cork, Roger Casement in London"]]
+  - t: 1916-05-12T12:00
+    title: Counting the dead
+    view: {center: [-6.2601, 53.3488], height: 560, tilt: 54, heading: 0}
+    body:
+      - "Around the Post Office only walls are standing. The rising and its end cost 485 lives. About 260 were civilians, many of them hit by shells or caught between the two sides, and some shot by the rebels. About 40 were children. The poorest lie unclaimed, because a funeral costs money."
+      - "A Royal Commission asks how it could happen. It blames the government in Dublin, which knew of armed men drilling in the streets and found it safer to leave the law aside."
+    facts: [["Civilians", "about 260"], ["Soldiers and police", "143"], ["Rebels", "82, with the 16 who were executed"], ["Under 19 years", "nearly one in five"]]
+    doubt: "The figures are those of the Glasnevin Trust of 2015, as newspapers report them. Joe Duffy’s list names 38 children up to 16, and a later count has 40."
+  - t: 1916-12-25T12:00
+    title: Home for Christmas
+    body:
+      - "Seven months later prisoners who were held without a trial come home from a camp in Wales. James Grace, who was jeered at in April, gets “a tremendous welcome”. Those who were sentenced follow in 1917, and crowds wait for them too."
+      - "The dead of Easter Week have become heroes to many who had cursed them. In 1918 Sinn Féin, the party that wants a republic, wins 73 of the 105 Irish seats, and a war with Britain follows. Sackville Street is built up again by 1923, and the Post Office opens behind its old front in 1929."
+    facts: [["Sent to Britain without trial", "1,836"], ["The street today", "O’Connell Street"]]
+notes:
+  - "James Stephens wrote his diary during the week and printed it in the same year. The report of Captain Purcell of the fire brigade is in the Sinn Fein Rebellion Handbook of the Weekly Irish Times, a paper that was against the rising. Rose Hackett, James Grace, the brothers Walsh, Eamonn Bulfin, Michael Soughley and Grace Plunkett told the Bureau of Military History what they remembered, more than thirty years later."
+  - "A time with a name is as that person or paper gave it. Every other hour is an estimate. So are the ways through the streets, unless a witness names them, and the size of the crowds. The places of burnt shops and of houses such as Clanwilliam House are right to within some tens of metres."
+  - "We read reports of the Glasnevin Trust’s list and of the Royal Commission, not the whole documents. The account of Francis Sheehy-Skeffington’s death follows Wikipedia and the Handbook, which rest on the public inquiry of 1916."
+  - "The 3D city shows Dublin as it stood before the fires until Sunday 30 April, and with its ruins from then on. The burnt area follows Captain Purcell’s description. The shape of each ruin is an estimate."
+  - "Sackville Street has been O’Connell Street since 1924. People at the time called all the rebels Sinn Feiners, after a party that had no part in the plan."
+sources:
+  - {title: "James Stephens, The Insurrection in Dublin (1916, Project Gutenberg)", url: "https://www.gutenberg.org/ebooks/12871"}
+  - {title: "Weekly Irish Times, Sinn Fein Rebellion Handbook (1917, Internet Archive)", url: "https://archive.org/details/sinnfeinrebellio00dubl"}
+  - {title: "Bureau of Military History, statement 546, Rose Hackett", url: "https://www.militaryarchives.ie/uploads/bmh/BMH_WS_0546_IO.pdf"}
+  - {title: "Bureau of Military History, statement 310, James Grace", url: "https://www.militaryarchives.ie/uploads/bmh/BMH_WS_0310_IO.pdf"}
+  - {title: "Bureau of Military History, statement 198, Thomas and James Walsh", url: "https://www.militaryarchives.ie/uploads/bmh/BMH_WS_0198_IO.pdf"}
+  - {title: "Bureau of Military History, statement 497, Eamonn Bulfin", url: "https://www.militaryarchives.ie/uploads/bmh/BMH_WS_0497_IO.pdf"}
+  - {title: "Bureau of Military History, statement 189, Michael Soughley", url: "https://www.militaryarchives.ie/uploads/bmh/BMH_WS_0189_IO.pdf"}
+  - {title: "Bureau of Military History, statement 257, Grace Plunkett", url: "https://www.militaryarchives.ie/uploads/bmh/BMH_WS_0257_IO.pdf"}
+  - {title: "The 1916 Rising day by day (National Library of Ireland)", url: "https://www.nli.ie/1916/exhibition/en/content/rising/daybyday.pdf"}
+  - {title: "Joe Duffy’s list of children killed in the 1916 Rising (RTÉ)", url: "https://www.rte.ie/documents/radio1/joe-duffys-list-of-children-killed-in-1916-rising.pdf"}
+  - {title: "Glasnevin researchers reach definitive death toll (The Irish Times, 2015)", url: "https://www.irishtimes.com/news/politics/easter-rising-glasnevin-researchers-reach-definitive-death-toll-1.2165878"}
+  - {title: "The dead of the 1916 Rising (TheJournal.ie, 2015)", url: "https://www.thejournal.ie/1916-rising-anniversary-1986707-Mar2015/"}
+  - {title: "Easter Rising (Wikipedia)", url: "https://en.wikipedia.org/wiki/Easter_Rising"}
+  - {title: "Battle of Mount Street Bridge (Wikipedia)", url: "https://en.wikipedia.org/wiki/Battle_of_Mount_Street_Bridge"}
+  - {title: "Francis Sheehy-Skeffington (Wikipedia)", url: "https://en.wikipedia.org/wiki/Francis_Sheehy-Skeffington"}
+  - {title: "James Connolly (Wikipedia)", url: "https://en.wikipedia.org/wiki/James_Connolly"}
+  - {title: "Éamon de Valera (Wikipedia)", url: "https://en.wikipedia.org/wiki/%C3%89amon_de_Valera"}
+  - {title: "Constance Markievicz (Wikipedia)", url: "https://en.wikipedia.org/wiki/Constance_Markievicz"}
+  - {title: "Elizabeth O’Farrell (Wikipedia)", url: "https://en.wikipedia.org/wiki/Elizabeth_O%27Farrell"}
+  - {title: "Michael O’Rahilly (Wikipedia)", url: "https://en.wikipedia.org/wiki/Michael_O%27Rahilly"}
+  - {title: "General Post Office, Dublin (Wikipedia)", url: "https://en.wikipedia.org/wiki/General_Post_Office,_Dublin"}

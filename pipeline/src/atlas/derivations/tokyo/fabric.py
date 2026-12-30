@@ -51,9 +51,9 @@ CORE, OUTER, FAR_OUTER = 3300.0, 3.0, 6.0
 AROUND = [((35.7140, 139.7960), 1500.0), ((35.6570, 139.7480), 900.0)]
 
 
-def core() -> BaseGeometry:
-    """Where the houses before today's are laid out one by one."""
-    return shapely.union_all([shapely.Point(0, 0).buffer(CORE, 64), *(shapely.Point(place.spot(at)).buffer(r, 32) for at, r in AROUND)])
+def core(middle: tuple[float, float] = (0.0, 0.0), radius: float = CORE, around: list = AROUND) -> BaseGeometry:
+    """Where the houses before today's are laid out one by one, by default in Tokyo."""
+    return shapely.union_all([shapely.Point(middle).buffer(radius, 64), *(shapely.Point(place.spot(at)).buffer(r, 32) for at, r in around)])
 
 
 class Fires:
@@ -242,10 +242,10 @@ def _wooden(block: shapely.Polygon, rng: np.random.Generator, growth: Growth, fi
     return out
 
 
-def before_blocks(today: list[Building]) -> list[list[Building]]:
+def before_blocks(today: list[Building], middle: BaseGeometry | None = None) -> list[list[Building]]:
     """Beyond the core, the houses before today's, in groups for the job `older`: low wooden ones on the same ground,
     today's outlines joined into blocks. Each group is a quarter of a tile of the map."""
-    inside = prep(core())
+    inside = prep(core() if middle is None else middle)
     groups: dict[tuple[int, int], list[Building]] = {}
     for b in today:
         at = b.shape.centroid

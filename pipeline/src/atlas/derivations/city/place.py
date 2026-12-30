@@ -307,6 +307,12 @@ NEW_YORK = City("new_york", 40.7250, -73.9990, first=1500, base=10.0)
 # sea's level, and the hills in the north-west rise to about 125 m. Its story begins with the villages of the Nacotchtank.
 WASHINGTON = City("washington", 38.8915, -77.0300, first=1500, base=15.0)
 
+# On Market Street near 11th Street, between City Hall and Independence Hall, so that both rivers, Old City, Center City and
+# the campus of the University lie on the finer ground in the middle, and Fairmount Park with the Centennial, Germantown
+# with Cliveden 11 km to the north, Frankford, Camden, the Navy Yard, Fort Mifflin and the airport on the rest. The rivers
+# lie at the sea's level, and the hills in the north-west rise to about 130 m. Its story begins with the Lenape.
+PHILADELPHIA = City("philadelphia", 39.9515, -75.1585, first=1500, base=10.0)
+
 # Beside City Hall, between the Plaza and Bunker Hill, so that the Los Angeles River, Boyle Heights, Echo Park, Elysian Park
 # with Dodger Stadium and the Arts District lie on the finer ground in the middle, and Hollywood, Griffith Park, Glendale,
 # the Arroyo Seco up to Pasadena, Exposition Park and Watts on the rest. The plain lies 40 to 120 m up, and Mount Lee in
@@ -628,6 +634,10 @@ RAVENNA = City("ravenna", 44.4170, 12.2100, first=-479)
 # plateau of the Aljarafe rises to some 150 m. Its story begins with Valencina.
 SEVILLE = City("seville", 37.3860, -5.9920, first=-2699)
 
+# On the harbour's north shore in Kowloon, so that both sides of the harbour from the Peak to the Walled City and Shek Kip Mei lie on the finer ground,
+# and Aberdeen, Stanley, Lei Yue Mun, Kwun Tong, Sai Kung's first hills, Sha Tin with the head of Tolo Harbour, Tsuen Wan, Kwai Chung's port and
+# Tsing Yi on the rest. Chek Lap Kok, Tai Po and Tuen Mun are outside. The story begins under the Tang.
+HONG_KONG = City("hong_kong", 22.3050, 114.1720, first=700)
 # On the Huangpu before the Bund, so that the old county town inside its round wall, the foreign settlements, Zhabei, Hongkou and Lujiazui
 # lie on the finer ground in the middle, and Longhua, Xujiahui, Zhenru, Jiangwan with the civic centre of 1933, Yangshupu, the ground of the
 # Expo, Hongqiao's old airport and the villages of Pudong on the rest. The plain lies some 3 to 5 m up. The story begins with Longhua's pagoda.
@@ -662,6 +672,29 @@ OLYMPIA = City("olympia", 37.6400, 21.6280, first=-2999)
 # south, on the rest. The story begins with the village on the mound of Toumba.
 THESSALONIKI = City("thessaloniki", 40.6200, 22.9480, first=-1299)
 
+# On the Ouse just below the Guildhall, so that the fortress, the colonia over the river, the walls, the castles, the Rowntree works in the
+# north and Terry's in the south lie on the finer ground in the middle, and Fulford, Heslington, Marston Moor 12 km to the west and Stamford
+# Bridge 11 km to the east on the rest. The rivers lie at about 5 m, the city on a low ridge of a moraine at 10 to 20 m, and the edge of
+# the Wolds in the east rises to about 50 m.
+YORK = City("york", 53.9590, -1.0830, base=12.0)
+
+# Between Shitennō-ji and Dōtonbori, so that the castle, Naniwa's palaces and the merchants' city lie on the finer ground around `fine`, and
+# the tombs of Mozu 10 to 12 km to the south, the harbour islands as far as Yumeshima in the west, the new channels of the Yodo and the Yamato and
+# the plain of Kawachi, once a bay, on the rest. The exhibition ground of 1970 in Suita, 17 km north, does not fit with the tombs. Its story
+# begins when the sea reached the foot of Mount Ikoma.
+OSAKA = City("osaka", 34.6550, 135.5000, first=-3999, fine=(900.0, 2800.0))
+
+# South-east of Fourvière on the Saône, so that the Roman hill, the sanctuary on the Croix-Rousse, the Presqu'île down to the confluence of
+# today, Vaise and the Part-Dieu lie on the finer ground in the middle, and Villeurbanne, Vénissieux, the quarries of the Monts d'Or and the
+# aqueducts at Chaponost and Beaunant on the rest. The rivers run about 162 m up and the hills reach 600 m. The story begins with the
+# traders of Vaise in the 6th century BCE.
+LYON = City("lyon", 45.7580, 4.8320, first=-549, low=100.0, base=170.0)
+
+# On the ground just north of the Great Plaza, so that the acropolises, the great reservoir 2 km to the north and the swamp's edge lie on the finer
+# ground, and the seasonal stream around the city, the swamp El Laberinto and the first kilometres of the causeways on the rest. The
+# swamp lies some 210 m up and the plaza about 240 m. The story begins with the first houses of about 550 BCE.
+CALAKMUL = City("calakmul", 18.1070, -89.8090, first=-549, low=100.0, base=240.0)
+
 # A little north-west of Carfax, so that the whole old town, the castle, Osney, Jericho, North Oxford and the meadows of both rivers lie on the
 # finer ground in the middle, and Cowley, Headington, Cutteslowe, Iffley, Wytham, Abingdon, Woodstock and Blenheim on the rest. The rivers'
 # meadows lie 55 to 58 m up, the gravel under the town 60 to 65, and the hills around reach 165. The story begins with the ford.
@@ -673,6 +706,19 @@ OXFORD = City("oxford", 51.7560, -1.2680, first=699, base=60.0)
 # the Thirteen Factories lie on the finer ground, and the Pearl River with Honam, Huangpu's pagoda at Pazhou, Tianhe's
 # towers, Fangcun and Baiyun Hill on the rest. The story begins shortly before the Qin founded Panyu in 214 BCE.
 GUANGZHOU = City("guangzhou", 23.1230, 113.2680, first=-249)
+
+# North-west of the old town, so that it, Lokrum's north, Gruž, Lapad and Srđ lie on the finer ground, and the Ombla up to its spring, Cavtat
+# and the islets of the first quarantine on the rest. The story begins when Epidaurum was still the town of this coast.
+DUBROVNIK = City("dubrovnik", 42.6460, 18.1000, first=300)
+# Between the ruins of Volubilis and Moulay Idriss Zerhoun on its two hills 3 km to the south-east, nearer to the ruins, so that both lie on
+# the finer ground, and the Zerhoun mountains with their villages in the north and east, and the plain with the sites of the Roman camps
+# towards Meknes in the south on the rest. The town lies some 370 to 420 m up, the plain below at 250 to 350 and the mountain reaches 1,100 m.
+# The story begins with the first town of the 3rd century BCE.
+VOLUBILIS = City("volubilis", 34.0700, -5.5480, first=-299, low=0.0, base=390.0)
+
+# North-west of the ruins, so that El Tajín with its two streams lies on the finer ground, and Papantla 7 km to the east and the oil town of
+# Poza Rica 12 km to the north-west on the rest. The low hills between the rivers reach about 300 m.
+EL_TAJIN = City("el_tajin", 20.4540, -97.3860, first=-99, base=120.0)
 
 CITIES: tuple[City, ...] = tuple(value for value in list(globals().values()) if isinstance(value, City))
 

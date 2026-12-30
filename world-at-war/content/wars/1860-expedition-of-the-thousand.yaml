@@ -53,19 +53,26 @@ sources:
     url: https://sias-archivi.cultura.gov.it/cgi-bin/pagina.pl?Chiave=97831&RicProgetto=as-napoli&TipoPag=prodente
   - title: Bourbon prisoners on the Volturno Line (Central Museum of the Risorgimento)
     url: https://vive.cultura.gov.it/en/central-museum-risorgimento/what-see/bourbon-prisoners-volturno-line-michele-tedesco
+  - title: "George Macaulay Trevelyan, Garibaldi and the Making of Italy (1911, Internet Archive)"
+    url: https://archive.org/details/garibaldimakingo00trevuoft
+  - title: Fatti di Bronte (Italian Wikipedia)
+    url: https://it.wikipedia.org/wiki/Fatti_di_Bronte
+  - title: Giuseppe Garibaldi (Italian Wikipedia)
+    url: https://it.wikipedia.org/wiki/Giuseppe_Garibaldi
 steps:
-  - title: Sicily
-    date: May – July 1860
+  - title: The Thousand land in Sicily
+    date: 5 – 26 May 1860
     when: "1860-05-05"
-    borders: "1860-07-28"
+    borders: "1860-05-15"
     countries: [it]
+    commanders: [giuseppe-garibaldi]
     body:
       - A revolt in Palermo on 4 April 1860 was quickly put down but lived on in the countryside. Garibaldi gathered volunteers near Genoa, and Cavour, Sardinia’s prime minister, neither stopped nor openly helped him. On the night of 5–6 May about 1,100 men, most of them from Lombardy, Venetia and Liguria and many of them students and artisans, sailed from Quarto in two steamers and landed at Marsala on 11 May. At Salemi Garibaldi declared himself dictator of Sicily in the name of King Victor Emmanuel II. On 15 May at Calatafimi his volunteers, with Sicilian irregulars, drove a larger Neapolitan force off a terraced hill.
-      - Garibaldi feinted towards Corleone, then broke into Palermo on 27 May. After three days of street fighting, while Bourbon warships and the fortress shelled the city, the garrison of some 20,000 men agreed to an armistice and in June left by sea. Volunteers poured in from the north, and on 20 July Garibaldi defeated the Neapolitans at Milazzo; Messina was given up at the end of July, though its citadel held out. Peasants who rose against their landlords in the hope of land met harsh repression, and at Bronte in August Garibaldi’s lieutenant Nino Bixio had five men shot after a summary trial.
+      - "Sicily was poor, and most of its people worked land that belonged to a few families. Bands of country people, the squadre, came down from the hills with old guns to help. They hated the police and the tax on milled grain, which they paid with every loaf. Many hoped for land. Italy was a word that few of them had used before, and most of the bands went home again after a battle."
     facts:
       - [Landing at Marsala, "11 May 1860"]
       - [Battle of Calatafimi, "15 May 1860, Garibaldine victory"]
-      - [Battle of Milazzo, "20 July 1860, Garibaldine victory"]
+      - [Garibaldi’s force, "about 1,100 volunteers"]
     markers:
       - kind: event
         side: gar
@@ -74,18 +81,86 @@ steps:
         text: The two steamers, Piemonte and Lombardo, landed the volunteers while Neapolitan warships arrived too late to stop them.
         lonlat: [12.437, 37.799]
         lp: l
+      - kind: event
+        side: gar
+        name: Salemi
+        date: 14 May 1860
+        text: Garibaldi took power in Sicily as dictator in the king’s name.
+        lonlat: [12.80, 37.82]
+        lp: b
       - kind: battle
         side: gar
         name: Calatafimi
         date: 15 May 1860
         text: Garibaldi’s first victory in Sicily, won with the bayonet on the hill of Pianto Romano; the Neapolitans withdrew to Palermo.
         lonlat: [12.863, 37.917]
+      - kind: event
+        side: gar
+        name: Talamone
+        date: 7–9 May 1860
+        text: A stop on the Tuscan coast, where the volunteers got ammunition from a royal fort.
+        lonlat: [11.135, 42.555]
+        lp: r
+    arrows:
+      - side: gar
+        label: The Thousand
+        phase: 1
+        via: [[8.99, 44.39], [9.9, 43.2], [11.0, 42.5], [10.8, 41.2], [11.6, 39.0], [12.42, 37.82]]
+      - side: gar
+        label: Garibaldi
+        phase: 2
+        via: [[12.47, 37.8], [12.8, 37.82], [12.88, 37.93]]
+  - title: Palermo
+    date: 27 May – June 1860
+    when: "1860-05-27"
+    borders: "1860-06-06"
+    countries: [it]
+    commanders: [giuseppe-garibaldi]
+    body:
+      - "Garibaldi feinted towards Corleone, then broke into Palermo on 27 May. After three days of street fighting, while Bourbon warships and the fortress shelled the city, the garrison of some 20,000 men agreed to an armistice and in June left by sea. Hundreds of townspeople had been killed by the shells and by soldiers who burned the houses round the royal palace."
+      - "From Palermo he ruled the island. On 2 June he promised a share of the common land to those who fought for him and to the poor, and on the 7th he abolished the tax on milled grain. He also called up the young men for the army. Sicilians had never known conscription, and hardly anybody came. The officials who were to share out the land were often the very landowners who had taken it."
+    facts:
+      - [Palermo entered, "27 May 1860"]
+      - [Decree on common land, "2 June 1860"]
+      - [Garrison capitulates, "6 June 1860"]
+    markers:
       - kind: taken
         side: gar
         name: Palermo
         date: 27–30 May 1860
         text: The volunteers and the city’s insurgents fought their way in from the Porta Termini; the garrison capitulated on 6 June.
         lonlat: [13.361, 38.116]
+      - kind: event
+        side: ns
+        name: Corleone
+        date: 25–27 May 1860
+        text: A Bourbon column followed Garibaldi’s baggage here while he turned on Palermo.
+        lonlat: [13.30, 37.81]
+        lp: b
+    arrows:
+      - side: gar
+        label: Garibaldi
+        phase: 1
+        via: [[12.88, 37.93], [13.10, 38.00], [13.25, 38.06], [13.30, 37.99], [13.38, 37.95], [13.48, 38.02], [13.38, 38.11]]
+      - side: ns
+        label: Bourbon column
+        phase: 2
+        via: [[13.29, 38.04], [13.28, 37.95], [13.30, 37.84]]
+  - title: Milazzo, and the peasants of Bronte
+    date: July – August 1860
+    when: "1860-07-20"
+    borders: "1860-07-28"
+    countries: [it, gb]
+    commanders: [giuseppe-garibaldi]
+    body:
+      - "Volunteers poured in from the north. On 20 July Garibaldi beat the Neapolitans at Milazzo with twice their losses, about 800 men, and was nearly cut down by a cavalry officer. Messina was given up at the end of the month, though its citadel held out."
+      - "Behind him the villages rose. People had heard that the land would be shared, and nothing happened. At Alcara Li Fusi day labourers killed eleven landowners and their relatives in May, among them a boy. At Bronte below Etna the largest estate belonged to the heirs of the British admiral Nelson, a gift from the Bourbons. From 2 August a crowd burned houses and the archive with the land papers and killed sixteen people, notables, a notary and a priest."
+      - "Garibaldi sent his lieutenant Nino Bixio to restore order. Bixio arrested whom he could find, and a court sat for three days. At dawn on 10 August five men were shot. One was the lawyer Nicolò Lombardo, who had led the party of the poor and by several witnesses had tried to stop the killing. Another, Nunzio Ciraldo Fraiunco, was known as the village madman. The historian Lucy Riall calls the sentences unjust. Bixio himself wrote of a cursed mission. The land was not shared."
+    facts:
+      - [Battle of Milazzo, "20 July 1860, Garibaldine victory"]
+      - [Killed by the crowd at Bronte, "16"]
+      - [Shot at Bronte, "5 men, 10 August 1860"]
+    markers:
       - kind: battle
         side: gar
         name: Milazzo
@@ -94,38 +169,41 @@ steps:
         lonlat: [15.243, 38.221]
       - kind: event
         name: Bronte
-        date: 4–10 August 1860
-        text: Bixio put down a peasant rising on an estate owned by the British Nelson family and had its alleged leaders shot.
+        date: 2–10 August 1860
+        text: Sixteen people were killed in a rising of the poor. Bixio had five men shot after a hasty trial.
         lonlat: [14.83, 37.79]
+        lp: b
+      - kind: event
+        name: Alcara Li Fusi
+        date: 17 May 1860
+        text: Day labourers killed eleven people. A court of Garibaldi’s government later sentenced many of them to death.
+        lonlat: [14.70, 38.02]
+        lp: l
     arrows:
       - side: gar
-        label: The Thousand
-        phase: 1
-        via: [[8.99, 44.39], [11.1, 42.5], [11.8, 39.5], [12.42, 37.82]]
-      - side: gar
         label: Garibaldi
-        phase: 2
-        via: [[12.47, 37.8], [12.8, 37.82], [12.88, 37.93], [13.32, 38.1]]
-      - side: gar
-        phase: 3
+        phase: 1
         via: [[13.5, 38.05], [14.5, 38.05], [15.2, 38.2]]
+      - side: gar
+        label: Bixio
+        phase: 2
+        via: [[15.27, 37.85], [15.05, 37.88], [14.86, 37.82]]
     areas:
       - style: occupied
         side: gar
         label: Held by Garibaldi, end of July 1860 (approximate)
         atoms: [IT-PA, IT-TP, IT-AG, IT-CL, IT-EN, IT-CT, IT-SR, IT-RG, IT-ME]
-  - title: Naples and the Volturno
-    date: August – October 1860
+  - title: Over the Strait to Naples
+    date: August – September 1860
     when: "1860-08-19"
-    borders: "1860-10-26"
+    borders: "1860-09-07"
     countries: [it]
+    commanders: [giuseppe-garibaldi]
     body:
       - On the night of 18–19 August Garibaldi crossed the Strait of Messina with about 3,700 men, landed near Melito and took Reggio on 21 August. The Bourbon army in Calabria, demoralised and badly led, surrendered or melted away, and Garibaldi advanced so fast that he outran most of his troops. King Francis II left Naples on 6 September for the fortress of Gaeta, and the next day Garibaldi arrived in the capital by train with a few companions and was greeted by cheering crowds.
-      - Francis II still had a large and loyal army on the Volturno, around the fortress of Capua. On 1–2 October it attacked Garibaldi’s volunteers along the river in the largest battle of the campaign, and was beaten back with help from Sardinian troops landed at Naples. Plebiscites on 21 October approved union with Sardinia by huge majorities, though voting was public and critics doubted the result. On 26 October Garibaldi met Victor Emmanuel near Teano and greeted him as King of Italy. He handed over his conquests and on 9 November sailed home to the island of Caprera.
     facts:
       - [Crossing of the Strait, "18–19 August 1860"]
       - [Garibaldi enters Naples, "7 September 1860"]
-      - [Battle of the Volturno, "1–2 October 1860, Garibaldine victory"]
     markers:
       - kind: event
         side: gar
@@ -153,6 +231,24 @@ steps:
         text: Garibaldi entered the largest city in Italy with a handful of companions while Bourbon troops still held its forts.
         lonlat: [14.268, 40.852]
         lp: l
+    arrows:
+      - side: gar
+        label: Garibaldi
+        via: [[15.75, 37.95], [16.25, 38.95], [15.8, 40.05], [14.4, 40.8]]
+  - title: The Volturno and Teano
+    date: October – November 1860
+    when: "1860-10-01"
+    borders: "1860-10-26"
+    countries: [it]
+    commanders: [giuseppe-garibaldi]
+    body:
+      - Francis II still had a large and loyal army on the Volturno, around the fortress of Capua. On 1–2 October it attacked Garibaldi’s volunteers along the river in the largest battle of the campaign, and was beaten back with help from Sardinian troops landed at Naples. Plebiscites on 21 October approved union with Sardinia by huge majorities, though voting was public and critics doubted the result. On 26 October Garibaldi met Victor Emmanuel near Teano and greeted him as King of Italy. He handed over his conquests and on 9 November sailed home to the island of Caprera.
+      - "He had asked to govern the south for a year and to have his officers taken into the army. The king said no to the first and little to the second. Garibaldi refused a castle, a steamer and a dowry for his daughter, and took a bag of seed corn home with him. Around Isernia and Ariano peasants had meanwhile risen for the old king and killed liberals, and the new army shot peasants in return. The fighting there went on for years. In April 1861 Garibaldi told parliament that it was “a social question”, which could not be settled “with iron and fire”."
+    facts:
+      - [Battle of the Volturno, "1–2 October 1860, Garibaldine victory"]
+      - [Plebiscites, "21 October 1860"]
+      - [Meeting with the king, "26 October 1860"]
+    markers:
       - kind: battle
         side: gar
         name: Battle of the Volturno
@@ -165,14 +261,32 @@ steps:
         text: Garibaldi met Victor Emmanuel II, whose army had marched south, and handed him the south.
         lonlat: [14.067, 41.25]
         lp: l
+      - kind: event
+        side: ns
+        name: Isernia
+        date: October 1860
+        text: Peasants loyal to the Bourbons and the new army killed each other’s people here.
+        lonlat: [14.23, 41.59]
+        lp: t
+      - kind: event
+        side: gar
+        name: Naples
+        date: 9 November 1860
+        text: Garibaldi left at dawn for Caprera.
+        lonlat: [14.268, 40.852]
+        lp: l
     arrows:
+      - side: ns
+        phase: 1
+        via: [[14.21, 41.12], [14.24, 41.1], [14.27, 41.08]]
       - side: gar
         label: Garibaldi
-        phase: 1
-        via: [[15.75, 37.95], [16.25, 38.95], [15.8, 40.05], [14.4, 40.8]]
-      - side: ns
         phase: 2
-        via: [[14.21, 41.12], [14.24, 41.1], [14.27, 41.08]]
+        via: [[14.30, 41.07], [14.15, 41.18], [14.08, 41.24]]
+      - side: gar
+        label: To Caprera
+        phase: 3
+        via: [[14.25, 40.82], [13.0, 40.9], [11.0, 41.2], [9.55, 41.22]]
     areas:
       - style: occupied
         side: gar
@@ -180,7 +294,7 @@ steps:
         atoms: [IT-PA, IT-TP, IT-AG, IT-CL, IT-EN, IT-CT, IT-SR, IT-RG, IT-ME, IT-RC, IT-VV, IT-CZ, IT-KR, IT-CS, IT-PZ, IT-MT, IT-TA, IT-BR, IT-LE, IT-BA, IT-BT, IT-FG, IT-SA, IT-AV, IT-NA, IT-BN]
   - title: Castelfidardo and Gaeta
     date: September 1860 – March 1861
-    when: "1860-09-11"
+    when: "1860-11-05"
     borders: "1861-03-17"
     countries: [it]
     body:

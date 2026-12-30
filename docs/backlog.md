@@ -18,14 +18,13 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 6. [ ] **Rivers and other physical geography as they changed over the millennia.** The Nile delta, lower Mesopotamia with the head of the Persian Gulf, the delta of the Rhine with the Dutch coast, that of the Mississippi, that of the Po with the lagoons of the northern Adriatic, the Yellow River with the coasts of the Bohai and of Jiangsu, the Indus with the Rann of Kachchh, the mouth of the Guadalquivir with the Bay of Cádiz, and the Danube delta with the coast of Dobruja are done (`content/shores/`), and other deltas can follow the same way. Elsewhere rivers begin in 3000 BCE, nearly all on their modern courses. The map should show older courses, deltas that grew, lakes that came and went, such as those dammed by ice, and rivers on land that the sea has since covered. Coasts, ice, the green Sahara, dams and some shrunken lakes change already. *Suggested place.*
 
 7. [ ] **Explorations through world history,** the biggest first, and then the lesser known. Each shows the route as it went on, its ships and people, where it stopped and what it met. Done, and checked against their sources: Columbus in 1492, Magellan and Elcano, Zheng He's last voyage, Vasco da Gama, Marco Polo, Ibn Battuta, Hanno, Pytheas, Zhang Qian, Faxian, Xuanzang, Nain Singh, Dias, Cabot, Cartier's three voyages, Mungo Park, Livingstone, Humboldt and Bonpland, Darwin on the Beagle, Burke and Wills, Przhevalsky's five journeys and Shackleton. Drafts, not yet checked in full: the Norse to Vinland, the settling of eastern Polynesia, Drake, Tasman, Bougainville with Jeanne Baret, Ibn Fadlan, Rabban Bar Sauma, William of Rubruck, Cook, Bering, Lewis and Clark, Barth, Cabeza de Vaca, Franklin, Amundsen's Gjøa, Amundsen and Scott. *Suggested place, and suggested order of the others:*
-   - Lesser known: Tasman's voyage of 1644, Lope de Aguirre.
 
 - [ ] **Overgrown ruins drawn whole.** 18 landmarks with the look `grass` look like the whole building, such as `thermae-maiores` in Budapest, `caliphal-baths` in Córdoba, `quay` in Thebes and `nam-giao` in Hue. `Remains` in `web/src/city/ruins.ts` could leave a low mound. *Suggested place.*
 - [ ] **Islands in the inspector.** The ice model has no land on islands as small as Cuba, Sri Lanka or Timor, so a click there may say that it is sea. The map itself draws them. *Suggested place.*
 - [ ] **Credits that cover the map.** On a computer the credits stand open over the lower third of the map near a city, and over more than half of it in the compare view in a small window. On a phone they fold into a button. *Suggested place.*
 - [ ] **Harbours before they were dug.** `derivations/budapest/waters.py` widens all of today's water in early years, which may show harbours that were dug later. Cologne had the same fault and was put right in its own code. Look at Budapest before the 1870s first. *Suggested place.*
 - [ ] **Borders and years that stories found wrong.** Serbia's border of 1914 lies too far north at Belgrade, so Semlin shows as Serbian. Cyprus in the 13th century is drawn as Nicaean and then Byzantine, but it was the Lusignan kingdom. Ireland shows as the United Kingdom until December 1922. Tokyo's fire of 1923 leaves out western Kanda, and the empty depot ground in Honjo has buildings in 1922. Ring roads of today show round Ahmedabad in 1930. The war gives 21 April 1526 for Panipat, but the battle's own story reckons 20 April from the weekday and the moon. Dengzhou and Xinyang show in Qi's colour when Yue Fei takes them in 1134, because the pieces of the map are coarse there. *Suggested place.*
-- [ ] **More commanders of battles that are told:** McClellan, Custer, Cornwallis, Rochambeau, de Grasse, Prince Rupert and Empress Taytu. *Suggested place.*
+- [ ] **More commanders of battles that are told:** McClellan, Custer, de Grasse, and those of the sieges of Jerusalem. *Suggested place.*
 - [ ] **Two wars that commanders took part in and World at War lacks:** Tenshō-Jingo 1582 and Clive's attack on Gheria 1756. *Suggested place.*
 - [ ] **Estimated birth years of commanders lose their "c."** The content says "c. -230" for Han Xin, and the panel shows "230-196 BCE". *Suggested place.*
 - [ ] **Snow on the ground of a battle.** Stalingrad in January 1943 lies on green ground. *Suggested place.*
@@ -44,6 +43,7 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Check Torres's way through the strait against Hilder's book of 1980.** *Suggested place.*
 - [ ] **A war for the southern Plains, 1867 to 1869** (Hancock's War, the Washita). *Suggested place.*
 - [ ] **Move the grounds of Mohács and the Granicus** if the new digs and Körpe's survey settle where they were fought. *Suggested place.*
+- [ ] **Draw floods and fires whose middle lies behind the camera.** They vanish when a reader moves close to the ground inside one. *Suggested place.*
 - [ ] **States before 800 have no French or Swedish names** on World at War's own site. *Suggested place.*
 - [ ] **The Mughal road from Lahore to Thatta** runs in a straight line over the hills south of Sehwan, and Keenjhar Lake is not drawn (`content/shores/indus-delta.yaml`). *Suggested place.*
 - [ ] **More commanders of the Andes:** Huayna Capac, Manco Inca and Diego de Almagro. *Suggested place.*
@@ -65,8 +65,54 @@ Priority 1 is being worked on or comes next, 2 comes after it, 3 has its turn af
 - [ ] **Borders on the coast of their time.** World at War's borders follow today's delta of the Po, so before the 18th century some of them run over the sea. Ground beside old lagoons of the Danube delta has no state's colour. The other coasts of `content/shores/` may have the same fault. *Suggested place.*
 - [ ] **War areas under a 3D city.** The areas of a war's step do not show where a 3D city is drawn, as in Paris in 1871. *Suggested place.*
 - [ ] **Real years for Seville's houses.** Its houses of today have estimated years, because the Spanish cadastre's services gave no answers in December 2026. `importers/catastro.py` reads its files for Madrid, and `houses` in `derivations/seville/modern.py` could take the years from them. *Suggested place.*
-- [ ] **Palaces without a court have a hole in the roof.** `palace` in `web/src/city/landmarks.ts` divides by `courts`, so `courts: 0` leaves the middle open. Landmarks in Cahokia, Cologne, Granada, Milan and Tokyo have it. *Suggested place.*
 - [ ] **Better heights for Cologne.** North Rhine-Westphalia's and the city's models of buildings and ground are open under "Datenlizenz Deutschland – Zero – Version 2.0", the licence of Berlin's data. They would give real heights and roofs, and finer ground. *Suggested place.*
+- [ ] **Three battles of Hannibal to check.** Brizzi and Gambini's book on Lake Trasimene is still to be read. World at War's step on the Metaurus has Hasdrubal's head thrown into Hannibal's camp, but Livy says before the outposts. *Suggested place.*
+- [ ] **Serbia in 924 to 926 and the border of 904.** The map shows a Serbian state while the text says it was emptied, and Bulgaria's border ends short of the stones at Narash, 20 km from Thessalonica. *Suggested place.*
+- [ ] **Hiroshima and Nagasaki in the survivors' own books.** Read Hachiya, Southard and Braw in full, then set `checked`. *Suggested place.*
+- [ ] **The massacre at Toxcatl and the siege of Tenochtitlan** against the books of Townsend, Restall and Hassig. *Suggested place.*
+- [ ] **Hong Kong's buildings from the Lands Department.** Its terms do not say whether the data may be changed and published. Somebody has to ask. *Suggested place.*
+- [ ] **York's ground and railways.** The heights come from OS Terrain 50, because the LIDAR server of the Environment Agency refused in December 2026. The station of 1841 has no rails into its hall, and the Rowntree works is one plain block. *Suggested place.*
+- [ ] **Beijing's landmarks placed by hand** may stand a few hundred metres off, as ten gates did until December 2026. *Suggested place.*
+- [ ] **Red Cloud, Cochise and Victorio as commanders.** Their wars have steps. *Suggested place.*
+- [ ] **Leyte Gulf as Filipinos told it.** The story rests on American and Japanese accounts. *Suggested place.*
+- [ ] **Read through the older French texts of wars.** Two wars had about 60 poor sentences, corrected in December 2026, and seven others had faulty ones. The rest may be as bad. *Suggested place.*
+- [ ] **The Snapphanar,** the peasants who fought Swedish rule in Scania, in the Scanian War and its story. *Suggested place.*
+- [ ] **The deltas of the Hermus at Smyrna and of the Caicus at Pergamon** through time, as files in `content/shores/`. *Suggested place.*
+- [ ] **War areas over old bays.** They follow today's coast, so Alexander's covers the Gulf of Latmos in 334 BCE. *Suggested place.*
+- [ ] **Wilusa's border on Gallipoli** in 1250 BCE is a straight line across the peninsula. *Suggested place.*
+- [ ] **The lakes of the Sylhet basin and Chalan Beel** in Bengal through time. *Suggested place.*
+- [ ] **A drawn ground for Takashima**, where the Mongol fleet lay in 1281, and the Gyokuyo and Conlan's translation of the invasion scrolls read for the Japanese battles. *Suggested place.*
+- [ ] **Giáp, Atatürk and Tōgō against their biographies.** The texts come mostly from Wikipedia. Currey, Mango, Kinross, Falk and Ogasawara are still unread. *Suggested place.*
+- [ ] **Nine happenings whose war step has other dates or places**, by a rough comparison: Actium, Blenheim, Bouvines, Joan of Arc, Poltava, the sack of Rome, the Stockholm bloodbath, Zama and Zhang Qian. Look at each and correct the step or the story. *Suggested place.*
+- [ ] **State names in French and Swedish.** `map.yaml` in World at War's translations lacks 678 names of states, 919 strings of commanders, 410 notes on peoples and some 230 capitals in each language, so maps show them in English. *Suggested place.*
+- [ ] **104 wars with commanders lack French and Swedish**, 3,442 strings in each language. The Muslim conquest of the Levant, Caesar's civil war and Red Cliffs lack the most. Some older French files, such as those of the Napoleonic wars and the Great Northern War, are raw machine translation and leave sentences out. *Suggested place.*
+- [ ] **El Tajín's six missing ball courts and its terrace walls**, once an open source gives their places. *Suggested place.*
+- [ ] **Volubilis: the forts of Aïn Schkor and Sidi Moussa** and the third court by the river, once a plan gives their places. *Suggested place.*
+- [ ] **Osaka: the first castle's own moats**, the grounds of Expo '70 and Kansai Airport. *Suggested place.*
+- [ ] **Lyon: the traboules**, better roofs from LiDAR HD, and more states of the Rhône between 1770 and 1860. *Suggested place.*
+- [ ] **Dublin: bare ground between Prince's Street and Middle Abbey Street**, and the Grand Canal broken at Mount Street. *Suggested place.*
+- [ ] **Garibaldi, Dessalines and Romanos: better places** for Cormier, Tyropoion and Larissa, and the date of São José do Norte. *Suggested place.*
+- [ ] **London's old Palace of Westminster in its real buildings**, with the House of Lords, the Painted Chamber and clear yards, the Tower's outer wall and lodgings, and houses in Hoxton. *Suggested place.*
+- [ ] **Paris in 1871:** barricades, Père-Lachaise cemetery, more houses in Belleville and Charonne, and the Vendôme Column gone from 16 May. *Suggested place.*
+- [ ] **French and Swedish for the outcomes of the American, Mysore and Irish wars** that Cornwallis fought in. *Suggested place.*
+- [ ] **Jerusalem's citadel before 1099,** which the 3D city lacks, and its houses after the fall of 70, which look unharmed. *Suggested place.*
+- [ ] **Taytu and Alula against Prouty's and Erlich's books,** and a Kunama or Nara voice for the raid of 1886. *Suggested place.*
+- [ ] **Bly, Lindbergh and Earhart against their sources,** and the Atlantic flights of Chamberlin and Byrd in 1927. *Suggested place.*
+- [ ] **Delhi:** the Magazine, the kotwali, Hindu Rao's house, Metcalfe House, Ludlow Castle and Birla House are missing, and the bridge of boats ends in the water short of Salimgarh. The stage of 1947 puts the flag on the Red Fort on 15 August, and one history of the ceremonies says 16 August. *Suggested place.*
+- [ ] **Delhi's two stories against their witnesses.** Dastanbuy, Tytler and Kidwai are still to be read in full. *Suggested place.*
+- [ ] **The older French of the Reconquista** is raw machine translation with plain errors. *Suggested place.*
+- [ ] **El Cid and the Almoravids against Fletcher, Montaner and the full Tibyan** of Abd Allah of Granada. *Suggested place.*
+- [ ] **Warsaw in the war, closer.** The footbridge over Chłodna Street, the sidings of the Umschlagplatz, the gates of the ghetto, the moving line of its wall and the streets of Muranów before 1943 are not in the 3D city, and it falls into ruin by whole years. Then read Białoszewski, Szpilman and the diaries of Czerniaków and Berg in full and set `checked`. *Suggested place.*
+- [ ] **Commanders of the Warsaw Rising.** Bór-Komorowski, Chruściel, Berling and Rokossovsky have no entry. *Suggested place.*
+- [ ] **Better old shores of the Pearl River delta and the Thermaic Gulf.** Find openly licensed maps of 1850 to 1950, draw the old shores of Hong Kong outside the city's square, and add the swamp of Giannitsa as a dated marsh. States leave a wedge near Hong Kong and Lantau without colour. *Suggested place.*
+- [ ] **Moscow in 1812:** the 3D city shows the Kremlin already blown up in September, lacks the bridges at Dorogomilovo and over the Yauza, and labels the trading rows of 1825 "GUM". Then read Tolycheva, Caulaincourt and Stendhal's letters. *Suggested place.*
+- [ ] **Baghdad in 1258:** its gates are drawn closed, and the rampart that the Mongols dug around it is missing. *Suggested place.*
+- [ ] **Calakmul:** its causeways 1, 2, 7 and 8, Structures X, XVI and XVIII and eight reservoirs, once an open source gives their places. World at War has it as the Kaanul capital at all dates, but before about 635 that was Dzibanche. *Suggested place.*
+- [ ] **Red Cloud and Cortés against books.** Red Cloud's autobiography (R. Eli Paul, 1997) in full, a source for Red Cloud at Platte Bridge in 1865, and a monograph on Cortés's estates for the counts of enslaved people in 1549. *Suggested place.*
+- [ ] **Philadelphia:** compare the outlines of the town and the old banks of the Delaware with old maps, check the years of some 20 modern towers, and bring its derivation from 6 minutes under 5. *Suggested place.*
+- [ ] **The Fens and Romney Marsh:** the barrier islands off Lincolnshire that the sea took in the 13th century, and a check of the shores against Waller (1994) and the volumes of the Fenland Survey. *Suggested place.*
+- [ ] **Gaps in rivers beside the drawn shores.** `shores.py` drops pieces of river under 4 km, which leaves gaps where OpenStreetMap splits a river by name. *Suggested place.*
+- [ ] **Three stories of the Wash and the Marsh:** King John's lost baggage in 1216, the flood of Wisbech in 1236 and the storm of 1287 that took Old Winchelsea. *Suggested place.*
 
 ## Priority 3: open to everyone
 

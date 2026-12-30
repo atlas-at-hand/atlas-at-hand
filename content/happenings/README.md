@@ -28,7 +28,7 @@ units:                           # groups that move together
   - id: senators
     side: others
     name: Senators
-    type: crowd                  # crowd: people on foot, as figures. TYPES in happenings.py has the rest
+    type: crowd                  # crowd: people on foot, as figures. Travellers go by ship, train or aircraft. TYPES in happenings.py has the rest
     commander: brutus            # optional: the id of a person of this file
     strength: 300
     track:                       # where it was. Between two points it moves in a straight line, or along the streets, and its state holds until the next one
@@ -74,7 +74,7 @@ sources:
 - **A voyage, or an event that goes farther than 50 km, shows its whole way:** a line behind the ship or coach and dots ahead. So give a point at each cape, strait and bend.
 - **Where only the places are known,** write `hypothetical: true`, and `route: told` on the point where a stretch begins whose way a source does tell. Where only the years are known, write `days: false`: `t` still needs a day, but nobody sees it.
 - **The view shows the people of its moment** until the next one begins, also where they walk to. Begin a moment when its action starts, not when it is over.
-- **A fire** is a unit of the type `fire`: one for each quarter that burns, whose `frontage_m` and `depth_m` grow, and `state: destroyed` once it is burnt out. A chain or a bridge across the water is one of the type `floats`, as wide as the water. A **wave** of the sea is one of the type `wave`, which runs along its track: `frontage_m` is the length of its crest, and `depth_m` how far its middle runs ahead of its ends. List them before the people, so that a click finds the people first.
+- **A fire** is a unit of the type `fire`: one for each quarter that burns, whose `frontage_m` and `depth_m` grow, and `state: destroyed` once it is burnt out. A chain or a bridge across the water is one of the type `floats`, as wide as the water. A **wave** of the sea is one of the type `wave`, which runs along its track: `frontage_m` is the length of its crest, and `depth_m` how far its middle runs ahead of its ends. Water in the streets is one of the type `flood`, a soft patch over the ground that is flooded, drawn fainter while its state is `routed` and the water runs off. Its outline is always an estimate, so say so in the notes. List them before the people, so that a click finds the people first.
 - **Look at every moment** in the app. A crowd must stand in the square, and not on the roof beside it. `facing` turns it.
 
 ## People in the streets

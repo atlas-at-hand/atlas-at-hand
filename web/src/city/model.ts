@@ -813,15 +813,25 @@ export type Shape =
       kind: 'peten'; width: number; depth: number; height: number; tiers?: number; top?: number; shrine?: number; comb?: number; stair?: number;
       radial?: boolean; tablero?: boolean; masks?: boolean; colour?: 'red' | 'white' | 'stone';
     }
-  /** A long house of vaulted rooms in `storeys` on a platform `base` high, or four of them around a `court`. */
+  /** A long house of vaulted rooms in `storeys` on a platform `base` high, or on a wider `terrace` in tiers, or four of them around a `court`. */
   | {
-      kind: 'vaulted'; width: number; depth: number; height: number; doors?: number; storeys?: number; base?: number; court?: boolean;
+      kind: 'vaulted'; width: number; depth: number; height: number; doors?: number; storeys?: number; base?: number; terrace?: [width: number, depth: number]; court?: boolean;
       comb?: number; thatch?: boolean; colour?: 'red' | 'white' | 'stone';
     }
   /** A twin-pyramid group: two pyramids `side` wide in the west and the east of a platform, plain stelae, a walled yard and a long house. */
   | { kind: 'twins'; width: number; depth: number; side: number; height: number; stelae?: number }
   /** Rows of stelae, each with a round altar before it unless `altars` is false. */
   | { kind: 'estelas'; width: number; depth: number; count: number; spacing: number; height: number; rows?: number; gap?: number; altars?: boolean }
+  /**
+   * The great pyramid of Calakmul (calakmul.ts): a platform `height` high in `tiers`, whose top is the share `top` of its foot, with one or
+   * three `flights` of stairs on its front, the middle one `stair` wide, `masks` rows of great faces between them, and `tops`: small
+   * pyramids on it, each `at` metres to the right and ahead of its middle, with its `size` (width, depth, height), the way it looks and its temple.
+   */
+  | {
+      kind: 'triada'; width: number; depth: number; height: number; tiers?: number; top?: number; stair?: number; flights?: 1 | 3; masks?: number;
+      tops: { at: [number, number]; size: [width: number, depth: number, height: number]; turn?: number; top?: number; shrine?: number; comb?: number; stair?: number }[];
+      colour?: 'red' | 'white' | 'stone';
+    }
   /** A low platform with a stair on its front. */
   | { kind: 'platform'; width: number; depth: number; height: number; colour?: 'red' | 'white' | 'stone' }
   /**
@@ -1303,6 +1313,15 @@ export type Shape =
    */
   | { kind: 'tyrian'; form: 'temple' | 'engine' | 'dyeworks' | 'tomb' | 'cistern' | 'urnfield' | 'arena'; width: number; depth: number; height: number; pillars?: boolean }
   /**
+   * Dubrovnik (dubrovnik.ts): a round tower with a corbelled crown, with a slim one on top where it has a `turret` (rondel), Fort Lovrijenac, a
+   * fountain with a dome, or the small one with a cup (`turret`), the Sponza, the Rector's Palace, a small church with a bell-cote for so many `bells`, a `dome` with its top so high
+   * or a `porch` so deep, a baroque church with a `transept` so wide, a `dome` or two `towers` with their tops so high, a large house, the halls of the Lazareti, the knight Orlando with a flagstaff (`turret`), a cross, a cruise ship, small boats in rows and a tram.
+   */
+  | {
+      kind: 'ragusan'; form: 'rondel' | 'lovrijenac' | 'fountain' | 'sponza' | 'rector' | 'chapel' | 'church' | 'house' | 'lazaret' | 'orlando' | 'cross' | 'liner' | 'tram' | 'boats';
+      width: number; depth: number; height: number; turret?: boolean; bells?: 1 | 3; dome?: number; porch?: number; transept?: number; towers?: number;
+    }
+  /**
    * Milan (milan.ts). The cathedral with its front to the west: `width` over its transept, `depth` long, the nave's roof at `height` and the
    * Madonna's head at `top`. `built` is how far it had come: the choir, the tower over the crossing with half the nave, the nave with a rough
    * front, the great spire, or all of it with its front.
@@ -1512,6 +1531,54 @@ export type Shape =
   | { kind: 'caldarium'; width: number; depth: number; height: number; ahead?: number; court?: [width: number, depth: number]; form?: 'barracks' | 'castle' | 'ruin' }
   /** A crane in a round stone tower, its roof up to `top`. */
   | { kind: 'krahnen'; diameter: number; height: number; top: number; arms: 1 | 2 }
+  /**
+   * Hong Kong (hongkong.ts). The Bank of China Tower, `roof` metres high below its masts; the Hongkong Bank of 1985; a hill that was cut away later, with a
+   * boulder of `stone` metres on its top or none; a junk, whose sails are down when `furled`, or `count` of them over a circle `spread` metres wide; and
+   * `across` by `along` salt pans.
+   */
+  | { kind: 'prisms'; width: number; depth: number; roof: number; height: number }
+  | { kind: 'hangers'; width: number; depth: number; height: number }
+  | { kind: 'gull'; width: number; depth: number; height: number }
+  | { kind: 'knoll'; width: number; depth: number; height: number; stone?: number }
+  | { kind: 'junk'; length: number; height: number; masts?: 1 | 2 | 3; furled?: boolean; count?: number; spread?: number }
+  | { kind: 'pans'; width: number; depth: number; across: number; along: number }
+  /**
+   * York (york.ts). `minster`: a church on a cross with a square east end, whose `choir` may be lower than its nave, a square tower or a `spire`
+   * over the `crossing`, west `towers` that high or none, and a `chapter` house north of it. `burned` is the part without a roof. `motte`: a mound
+   * as wide as its foot with a `keep` that is `tall`, of timber, whole of stone on four lobes, its empty shell, or that with a deck. `bar`: a gate
+   * with hanging `turrets`, a `barbican` that reaches so far out and a house of timber at the `back`. `multangular`: a tower of ten sides, of whose
+   * height the uppermost metres were `raised` in the Middle Ages.
+   */
+  | {
+      kind: 'eboracan'; form: 'minster'; width: number; depth: number; height: number; transept: number; crossing: number; towers?: number; spire?: number; chapter?: boolean; choir?: number;
+      burned?: 'nave' | 'choir' | 'transept';
+    }
+  | { kind: 'eboracan'; form: 'motte'; width: number; height: number; keep?: 'timber' | 'stone' | 'shell' | 'deck'; tall?: number }
+  | { kind: 'eboracan'; form: 'bar'; width: number; depth: number; height: number; barbican?: number; turrets?: boolean; back?: boolean }
+  | { kind: 'eboracan'; form: 'multangular'; width: number; height: number; raised?: number }
+  /**
+   * Volubilis (volubilis.ts): the basilica with its long front of eight arches, the arch of Caracalla, the Capitol on its stair, the arcades along the
+   * main street, a town gate between round towers, an olive press built again, rooms around a `yard`, and the burial mound. In a ruin `standing` is the share of the
+   * columns or piers that stand. Above a half the front, the arch or the gate stands too, as restored.
+   */
+  | {
+      kind: 'volubilitan'; form: 'basilica' | 'arch' | 'capitol' | 'arcade' | 'gate' | 'press' | 'yard' | 'mound'; width: number; depth: number; height: number;
+      standing?: number; /** Of the Capitol's podium. */ base?: number; openings?: 1 | 2 | 3; /** How much the ground rises along an arcade, from left to right as one looks out of it. */ slope?: number;
+      /** Whether the pipeline levels the ground under it. */ level?: boolean;
+    }
+  /**
+   * El Tajín (tajin.ts). By its `form`: a `pyramid` or platform in `tiers`, the lowest `rows` of them, or all, with niches so many metres apart, a `stair` that wide on its
+   * front, or on its back too with two `flights`, `divided` by a balustrade or by `blocks` of niches one over the other. On its `summit`, `back` metres behind the middle, stand a `temple`
+   * (width, depth, height) or several `temples` side by side, a `hall` of rooms under concrete in `storeys` behind `piers` or round `columns`, or `battlements` that high. `stones` stand in a
+   * row before it. What was `kept` shows its tiers under the forest too. A `court` for the ball game has an `alley` along its depth, upright or `sloped` walls, and carved `panels`. The
+   * `fret` is a wall of niches on the plan of a stepped fret. A market has `count` stalls. The pole of the `volador` stands in a ring `width` wide.
+   */
+  | {
+      kind: 'tajin'; form: 'pyramid' | 'court' | 'fret' | 'stalls' | 'volador'; width: number; depth: number; height: number; tiers?: number; summit?: [width: number, depth: number];
+      niches?: number; rows?: number; stair?: number; flights?: 1 | 2; divided?: boolean; blocks?: number; back?: number; temple?: [width: number, depth: number, height: number]; temples?: number;
+      hall?: [width: number, depth: number, height: number]; piers?: number; storeys?: 1 | 2; columns?: 1; battlements?: number; stones?: number; kept?: boolean; lift?: number;
+      alley?: number; sloped?: boolean; panels?: number; count?: number; colour?: 'red' | 'blue' | 'white' | 'fret';
+    }
   /**
    * A college, a hall, a chapel or a church of Oxford (oxford.ts), on its outline of today, or on a plan `width` by `depth` with `courts` in it. One
    * that reaches past the right side leaves it open there.

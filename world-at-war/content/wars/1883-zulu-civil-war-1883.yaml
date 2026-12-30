@@ -1,0 +1,162 @@
+id: zulu-civil-war-1883
+name: Zulu civil war of 1883–1884
+start: "1883-03"
+end: "1884-08-16"
+tier: B
+summary: "The war that broke the Zulu kingdom from within. After the war of 1879 Britain had divided Zululand among thirteen chiefs. In January 1883 it brought King Cetshwayo back, but to a smaller country. The south was kept as a Reserve under British officials, and in the north Zibhebhu of the Mandlakazi, once one of the king’s best commanders, stayed independent and was given more land, with many of the king’s followers, the uSuthu, living on it. The king was forbidden to keep an army. In March 1883 the uSuthu marched against Zibhebhu without the king’s leave and were cut down in the Msebe valley. On 21 July Zibhebhu’s men and a few white horsemen surprised the king’s new homestead at oNdini and killed many of the great men of the kingdom. Cetshwayo fled wounded and died at Eshowe in February 1884. His son Dinuzulu then promised land to Boers from the Transvaal, and with their help he beat Zibhebhu at Tshaneni on 5 June 1884. The Boers took a large part of Zululand as their reward."
+countries: [za]
+sides:
+  - id: usu
+    name: uSuthu (Cetshwayo, then Dinuzulu)
+    polities: [usuthu]
+    ink: brown
+    moves: uSuthu moves
+    success: uSuthu success
+  - id: man
+    name: Mandlakazi (Zibhebhu)
+    polities: [mandlakazi]
+    ink: slate
+    moves: Mandlakazi moves
+    success: Mandlakazi success
+  - id: boer
+    name: Boer volunteers (New Republic)
+    polities: [new-republic]
+    ink: orange
+    moves: Boer moves
+    success: Boer success
+notes:
+  - "Each side said that the other had begun. British officials in Natal, among them the governor Sir Henry Bulwer, held that Cetshwayo had secretly ordered the attack of March 1883. Frances Colenso, whose family took down what Zulu messengers told them, writes that he had forbidden it and that Zibhebhu had driven uSuthu families from their fields. She wrote to defend the king and says so."
+  - "The numbers are rough. The uSuthu force at Msebe is put at 4,000 to 6,000 men, and their dead at more than 1,000, by some at up to 4,000. The attack on oNdini is dated 21 or 22 July 1883. The places of the battles and the homesteads are approximate."
+sources:
+  - title: "Frances E. Colenso, The Ruin of Zululand, vol. 2 (1885)"
+    url: https://archive.org/details/ruinofzululandac02cole
+  - title: Nongoma, history (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Nongoma
+  - title: Zibhebhu kaMaphitha (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Zibhebhu_kaMaphitha
+  - title: Cetshwayo (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Cetshwayo
+  - title: Dinuzulu kaCetshwayo (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Dinuzulu_kaCetshwayo
+  - title: Nieuwe Republiek (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Nieuwe_Republiek
+  - title: King Cetshwayo (South African History Online)
+    url: https://www.sahistory.org.za/people/king-cetshwayo
+steps:
+  - title: Msebe
+    date: January – April 1883
+    when: "1883-03-30"
+    borders: "1883-03-30"
+    countries: [za]
+    body:
+      - "The people whom the British had put under Zibhebhu learned only by and by where the new border ran. Officials had described it in three different ways. When harvest came in March, Zibhebhu’s men took the crops of uSuthu families and ordered them off. Many of the headmen were at oNdini with Cetshwayo. He told them to wait while he asked Natal for leave to defend them. They did not wait."
+      - "About 5,000 uSuthu marched north under Makhoba kaMaphitha. Zibhebhu had about 1,500 men, some of them mounted, with a few white men beside them. On 30 March he lay in ambush in the valley of the Msebe. The uSuthu came on without order, were surprised and ran, and they were killed as they ran. More than 1,000 died. Zibhebhu lost about ten men."
+    facts:
+      - [Battle of Msebe, "30 March 1883, Zibhebhu’s victory"]
+      - [uSuthu dead, "more than 1,000"]
+      - [Mandlakazi dead, "about 10"]
+    markers:
+      - kind: battle
+        side: man
+        name: Msebe
+        date: 30 March 1883
+        text: Zibhebhu’s ambush in the valley near today’s Nongoma (marker approximate).
+        lonlat: [31.72, -27.80]
+        lp: r
+      - kind: capital
+        side: usu
+        name: oNdini
+        date: "1883"
+        text: Cetshwayo was building a new royal homestead here, near the one that the British had burned.
+        lonlat: [31.46, -28.32]
+        lp: b
+    arrows:
+      - side: usu
+        label: Makhoba
+        phase: 1
+        via: [[31.47, -28.26], [31.50, -28.05], [31.60, -27.90], [31.69, -27.83]]
+      - side: man
+        label: Zibhebhu
+        phase: 1
+        via: [[31.95, -27.68], [31.86, -27.72], [31.76, -27.78]]
+  - title: The killing at oNdini
+    date: 21 July 1883
+    when: "1883-07-21"
+    borders: "1883-07-21"
+    countries: [za]
+    commanders: [cetshwayo]
+    body:
+      - "All that winter there was raiding on both sides. Zibhebhu said openly that he would kill the king. Cetshwayo reported it to Natal and was told that he was in no danger. Hundreds of followers came to protect him and to build his houses, but he kept to the terms of his return and formed no army."
+      - "Zibhebhu came without warning. At sunrise on 21 July (22 July in some accounts) his men and their white horsemen fell on the homestead. Some of the king’s men had gone to cut wood, some were washing in the river, and the place was full of women who were making thatch for the huts. There was hardly a fight. Among the dead were old councillors and commanders, with Ntshingwayo, who had won at Isandlwana, and women and children too."
+      - "Cetshwayo got away with two wounds from spears. By the Zulu account none of the attackers dared knowingly to strike the king. The white men stayed to break open his boxes. A cup that had been given to him in London was later on show in a shop in Durban."
+    facts:
+      - [Attack on oNdini, "21 July 1883 (or 22 July)"]
+      - [The king, "wounded twice"]
+    markers:
+      - kind: battle
+        side: man
+        name: oNdini
+        date: 21 July 1883
+        text: The royal homestead was surprised at sunrise, plundered and burned.
+        lonlat: [31.46, -28.32]
+        lp: r
+    arrows:
+      - side: man
+        label: Zibhebhu
+        phase: 1
+        via: [[31.90, -27.75], [31.80, -28.0], [31.65, -28.2], [31.50, -28.29]]
+      - side: usu
+        label: Cetshwayo
+        phase: 2
+        via: [[31.44, -28.34], [31.36, -28.42], [31.27, -28.52]]
+  - title: Tshaneni and the New Republic
+    date: April – August 1884
+    when: "1884-06-05"
+    borders: "1884-08-16"
+    countries: [za]
+    body:
+      - "Cetshwayo died in February 1884. His son Dinuzulu was about fifteen years old, and Zibhebhu was still stronger than the uSuthu. In April the prince’s people agreed with Boers on the border. They would make him king, and he would give them land for it. On 20 May the Boers proclaimed him king."
+      - "On 5 June 1884 the uSuthu and their Boer horsemen caught Zibhebhu at Tshaneni, the Ghost Mountain, by the Mkhuze river. Boer rifles broke his army. He escaped over the Lubombo and later led about 6,000 of his people into the British Reserve. The Boers then took much more land than the uSuthu had expected. They proclaimed the New Republic, with Vryheid as its capital, in August. One of the volunteers was Louis Botha, later the first prime minister of South Africa."
+    facts:
+      - [Dinuzulu proclaimed king, "20 May 1884"]
+      - [Battle of Tshaneni, "5 June 1884, uSuthu and Boer victory"]
+      - [New Republic proclaimed, "16 August 1884"]
+    markers:
+      - kind: battle
+        side: usu
+        name: Tshaneni
+        date: 5 June 1884
+        text: Dinuzulu and his Boer allies defeated Zibhebhu below the Ghost Mountain (marker approximate).
+        lonlat: [32.03, -27.63]
+        lp: t
+      - kind: capital
+        side: boer
+        name: Vryheid
+        date: from August 1884
+        text: Capital of the New Republic, on Zulu land.
+        lonlat: [30.79, -27.77]
+        lp: b
+    arrows:
+      - side: boer
+        label: Boers and Dinuzulu
+        phase: 1
+        via: [[30.95, -27.75], [31.35, -27.75], [31.70, -27.70], [31.97, -27.64]]
+      - side: man
+        label: Zibhebhu
+        phase: 2
+        via: [[32.05, -27.66], [32.13, -27.8], [32.1, -28.1], [31.95, -28.45]]
+    areas:
+      - style: lost
+        side: usu
+        label: Zulu land taken by the New Republic (approximate)
+        atoms: [ZA-NL~zululand~vryheid]
+outcome:
+  title: Everyone lost but the Boers
+  body:
+    - "Dinuzulu had his father’s title and Zibhebhu had fled, but the kingdom had shrunk again. The New Republic took the north-west and claimed land down to the sea. Britain recognised a smaller version of it in 1886 and annexed what was left of Zululand in 1887."
+    - "The quarrel went on. The British let Zibhebhu come home, and in 1888 Dinuzulu rose against them. He was exiled to Saint Helena."
+  facts:
+    - [Result, "uSuthu and Boer victory over Zibhebhu"]
+    - [Zulu land lost, "the north-west, to the New Republic"]
+    - [New Republic, "13,600 square kilometres; joined to the Transvaal in 1888"]
+    - [uSuthu dead, "more than 1,000 at Msebe; never counted at oNdini"]

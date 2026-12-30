@@ -6,11 +6,11 @@ streets: true
 war: spanish-conquest-of-the-aztec-empire
 step: 7
 summary: >-
-  In May 1520 Spanish soldiers kill hundreds of unarmed dancers at a feast in Tenochtitlan, the capital of the Mexica, who are also
-  called Aztecs. The city rises and shuts them in. On the rainy night of 30 June Hernán Cortés and his allies try to steal away over a
-  causeway in the lake, and many of them die there. Mexicans have called it the sad night or, lately, the victorious night. A week
-  later the survivors fight their way out of the valley at Otumba.
-start: 1520-05-21T16:00
+  On the rainy night of 30 June 1520 Hernán Cortés, his Spaniards and their Tlaxcalan allies try to steal away from Tenochtitlan, the
+  capital of the Mexica, who are also called Aztecs. The city has risen against them after a massacre. Their way is a causeway in the
+  lake, and many of them die there. Mexicans have called it the sad night or, lately, the victorious night. A week later the
+  survivors fight their way out of the valley at Otumba.
+start: 1520-06-30T14:00
 end: 1520-07-09T12:00
 view: {center: [-99.1330, 19.4348], height: 900, tilt: 48, heading: 0}
 sides:
@@ -20,14 +20,11 @@ sides:
   - {id: towns, name: "People of the towns round the lakes", ink: teal}
 passages:
   - [[-99.13520, 19.43600], [-99.13700, 19.43610], [-99.14000, 19.43620], [-99.14400, 19.43640], [-99.14800, 19.43740], [-99.15300, 19.43810], [-99.15800, 19.43920], [-99.16300, 19.44080], [-99.17000, 19.44400], [-99.17700, 19.44900], [-99.18300, 19.45450], [-99.18700, 19.45800], [-99.18880, 19.45920]]
-  - [[-99.11800, 19.48500], [-99.13850, 19.46000]]
 
 places:
   - {name: Palace of Axayacatl, at: [-99.13452, 19.43400], text: "The Spaniards live here as uninvited guests, beside the sacred precinct."}
-  - {name: Courtyard of the dance, at: [-99.13230, 19.43385], text: "The Nahua accounts call it the Divine Courtyard."}
   - {name: Fourth canal, at: [-99.14700, 19.43715], text: "Mixcoatechialtitlan. A woman fetching water sees the column here. Its place is estimated."}
   - {name: Tolteca canal, at: [-99.15220, 19.43798], text: "Where most of the fugitives die. Its place at the edge of the island is estimated."}
-  - {name: Copolco, at: [-99.14250, 19.44150], text: "A quarter of the city. Its place here is estimated."}
   - {name: Popotla, at: [-99.17700, 19.44900], text: "The column is here at dawn. The Nahua accounts write Popotlan."}
   - {name: Tlacopan, at: [-99.18880, 19.45920], text: "A town allied with Tenochtitlan. It is Tacuba today, a part of Mexico City."}
   - {name: Otoncalpolco, at: [-99.25166, 19.47333], text: "A temple on a hill. The church of Los Remedios stands there today."}
@@ -41,44 +38,12 @@ places:
   - {name: Tlaxcala, at: [-98.23900, 19.31650], text: "Four allied towns that the Mexica have never conquered."}
 
 units:
-  - id: grinders
-    side: mexica
-    name: Women grinding amaranth
-    type: crowd
-    track:
-      - {t: 1520-05-21T16:00, at: [-99.13290, 19.43390], frontage_m: 25, depth_m: 15, note: "Women who have fasted for the feast grind amaranth seed. Armed Spaniards walk round them and look each one in the face."}
-      - {t: 1520-05-21T19:00, at: [-99.13290, 19.43390], frontage_m: 25, depth_m: 15, state: gone}
-  - id: dancers
-    side: mexica
-    name: Singers and dancers
-    type: crowd
-    strength: 600
-    track:
-      - {t: 1520-05-22T09:00, at: [-99.13230, 19.43385], frontage_m: 70, depth_m: 45, note: "Nobles and young warriors dance and sing before the god Huitzilopochtli. They carry no weapons."}
-      - {t: 1520-05-22T11:00, at: [-99.13230, 19.43385], frontage_m: 70, depth_m: 45, state: routed, note: "The gates are shut. Some climb over the wall, and some lie down among the dead and live."}
-      - {t: 1520-05-22T11:50, at: [-99.13230, 19.43385], frontage_m: 70, depth_m: 45, state: destroyed}
-      - {t: 1520-05-22T13:00, at: [-99.13230, 19.43385], frontage_m: 70, depth_m: 45, state: gone}
-  - id: garrison
-    side: spain
-    name: Alvarado’s garrison
-    type: infantry
-    track:
-      - {t: 1520-05-21T16:00, at: [-99.13440, 19.43390], frontage_m: 30, depth_m: 20, indoors: true}
-      - {t: 1520-05-22T10:40, at: [-99.13440, 19.43390], frontage_m: 30, depth_m: 20, indoors: true, note: "Spanish soldiers come out in full armour and block the four gates of the precinct."}
-      - {t: 1520-05-22T10:55, at: [-99.13290, 19.43350], frontage_m: 60, depth_m: 8, facing: 60, state: engaged}
-      - {t: 1520-05-22T12:10, at: [-99.13290, 19.43350], frontage_m: 60, depth_m: 8, state: engaged, note: "Warriors attack from all sides, and the soldiers run back to the palace."}
-      - {t: 1520-05-22T12:20, at: [-99.13440, 19.43390], frontage_m: 30, depth_m: 20, indoors: true}
-      - {t: 1520-06-24T12:30, at: [-99.13440, 19.43390], frontage_m: 30, depth_m: 20, indoors: true, state: gone}
   - id: warriors
     side: mexica
     name: Warriors of the city
     type: infantry
     track:
-      - {t: 1520-05-22T12:05, at: [-99.13200, 19.43300], frontage_m: 90, depth_m: 25, facing: 300, state: engaged, note: "“Mexica warriors, come running!” People from all over the city bring shields and spears."}
-      - {t: 1520-05-22T12:40, at: [-99.13320, 19.43370], frontage_m: 90, depth_m: 20, facing: 285, state: engaged}
-      - {t: 1520-05-29T18:00, at: [-99.13320, 19.43370], frontage_m: 90, depth_m: 20, state: formed, note: "After seven days of fighting they only keep watch, so that no food gets in. They dig the canals deeper and build walls across the streets."}
-      - {t: 1520-06-24T10:00, at: [-99.13320, 19.43370], frontage_m: 90, depth_m: 20, state: gone}
-      - {t: 1520-06-25T08:30, at: [-99.13320, 19.43370], frontage_m: 90, depth_m: 25, facing: 285, state: engaged, note: "The attack begins. So many stones fall in the courts of the palace that they seem to rain from the sky, writes Cortés."}
+      - {t: 1520-06-30T14:00, at: [-99.13320, 19.43370], frontage_m: 90, depth_m: 25, facing: 285, state: engaged}
       - {t: 1520-06-30T18:00, at: [-99.13320, 19.43370], frontage_m: 90, depth_m: 25, state: formed}
       - {t: 1520-06-30T21:30, at: [-99.13320, 19.43370], frontage_m: 90, depth_m: 25, state: gone, note: "Rain falls, and most of the besiegers go home for the night."}
   - id: cortes-army
@@ -87,54 +52,8 @@ units:
     type: infantry
     strength: 1300
     track:
-      - {t: 1520-06-24T10:00, at: [-99.11800, 19.48500], frontage_m: 10, depth_m: 300, state: moving, note: "About 1,300 Spaniards and 2,000 Tlaxcalans come back from the coast over the northern causeway."}
-      - {t: 1520-06-24T10:50, at: [-99.13850, 19.46000], frontage_m: 10, depth_m: 200, state: moving}
-      - {t: 1520-06-24T12:00, at: [-99.13500, 19.43500], frontage_m: 40, depth_m: 20, state: formed, told: ["I entered about noon (Cortés)", "12:00"], note: "They reach the palace. Hardly anybody is in the streets."}
-      - {t: 1520-06-24T12:20, at: [-99.13460, 19.43450], frontage_m: 40, depth_m: 30, indoors: true}
+      - {t: 1520-06-30T14:00, at: [-99.13460, 19.43450], frontage_m: 40, depth_m: 30, indoors: true}
       - {t: 1520-06-30T22:30, at: [-99.13460, 19.43450], frontage_m: 40, depth_m: 30, indoors: true, state: gone}
-  - id: engines
-    side: spain
-    name: Three wooden towers
-    type: engineers
-    track:
-      - {t: 1520-06-28T07:30, at: [-99.13480, 19.43560], frontage_m: 30, depth_m: 12, state: moving, note: "Men push roofed wooden towers through the street, with crossbowmen inside. Stones from the roofs soon break them."}
-      - {t: 1520-06-28T08:10, at: [-99.13680, 19.43605], frontage_m: 30, depth_m: 12, state: engaged}
-      - {t: 1520-06-28T10:00, at: [-99.13680, 19.43605], frontage_m: 30, depth_m: 12, state: moving}
-      - {t: 1520-06-28T10:20, at: [-99.13480, 19.43560], frontage_m: 30, depth_m: 12, state: gone}
-  - id: temple-guard
-    side: mexica
-    name: Warriors on the temple
-    type: infantry
-    strength: 500
-    track:
-      - {t: 1520-06-28T09:00, at: [-99.13150, 19.43488], frontage_m: 25, depth_m: 12, facing: 276, state: formed, note: "They have carried beams and logs up to roll them down the stairs."}
-      - {t: 1520-06-28T11:00, at: [-99.13150, 19.43488], frontage_m: 25, depth_m: 12, state: engaged}
-      - {t: 1520-06-28T14:00, at: [-99.13150, 19.43488], frontage_m: 25, depth_m: 12, state: destroyed, note: "All of them are killed or thrown down, says the Florentine Codex. Cortés says so too."}
-      - {t: 1520-06-28T17:00, at: [-99.13150, 19.43488], frontage_m: 25, depth_m: 12, state: gone}
-  - id: stormers
-    side: spain
-    name: Cortés’s storming party
-    type: infantry
-    track:
-      - {t: 1520-06-28T10:40, at: [-99.13360, 19.43500], frontage_m: 25, depth_m: 15, state: moving}
-      - {t: 1520-06-28T10:55, at: [-99.13215, 19.43470], frontage_m: 25, depth_m: 15, facing: 96, state: engaged, note: "Guns go first, then crossbows, swords and lances, step by step up the stairs."}
-      - {t: 1520-06-28T14:10, at: [-99.13215, 19.43470], frontage_m: 25, depth_m: 15, state: moving}
-      - {t: 1520-06-28T14:25, at: [-99.13360, 19.43500], frontage_m: 25, depth_m: 15, state: gone, note: "They set fire to the shrines and go back to the palace."}
-  - id: copolco-people
-    side: mexica
-    name: People at Copolco
-    type: crowd
-    track:
-      - {t: 1520-06-30T09:00, at: [-99.14250, 19.44150], frontage_m: 20, depth_m: 20, note: "They burn Moctezuma’s body. Some scold him, others moan and shake their heads."}
-      - {t: 1520-06-30T13:00, at: [-99.14250, 19.44150], frontage_m: 20, depth_m: 20, state: gone}
-  - id: bearers
-    side: mexica
-    name: Men carrying Moctezuma
-    type: crowd
-    track:
-      - {t: 1520-06-30T07:30, at: [-99.13550, 19.43600], frontage_m: 5, depth_m: 8, state: moving, note: "Prisoners bring Moctezuma’s body out of the palace. Others take it up in their arms and hurry off with it."}
-      - {t: 1520-06-30T08:50, at: [-99.14235, 19.44130], frontage_m: 5, depth_m: 8}
-      - {t: 1520-06-30T09:00, at: [-99.14235, 19.44130], frontage_m: 5, depth_m: 8, state: gone}
   - id: vanguard
     side: spain
     name: The first group
@@ -163,7 +82,7 @@ units:
     name: Tlaxcalans
     type: infantry
     track:
-      - {t: 1520-06-24T12:10, at: [-99.13410, 19.43425], frontage_m: 30, depth_m: 20, indoors: true}
+      - {t: 1520-06-30T14:00, at: [-99.13410, 19.43425], frontage_m: 30, depth_m: 20, indoors: true}
       - {t: 1520-06-30T23:08, at: [-99.13410, 19.43425], frontage_m: 30, depth_m: 20, indoors: true}
       - {t: 1520-06-30T23:20, at: [-99.13540, 19.43605], frontage_m: 7, depth_m: 150, facing: 270, state: moving, note: "Tlaxcalan warriors carry loads and cannon and go at the end, “like their wall of protection”."}
       - {t: 1520-06-30T23:55, at: [-99.14300, 19.43635], frontage_m: 7, depth_m: 150, state: engaged}
@@ -267,8 +186,8 @@ units:
       - {t: 1520-07-07T07:30, at: [-98.82000, 19.73000], frontage_m: 60, depth_m: 40, state: moving}
       - {t: 1520-07-07T09:30, at: [-98.75470, 19.69690], frontage_m: 120, depth_m: 100, state: engaged, note: "A great army waits in the plain."}
       - {t: 1520-07-07T15:00, at: [-98.75470, 19.69690], frontage_m: 120, depth_m: 100, state: moving}
-      - {t: 1520-07-07T19:00, at: [-98.62000, 19.63000], frontage_m: 120, depth_m: 100, state: formed}
-      - {t: 1520-07-08T06:00, at: [-98.62000, 19.63000], frontage_m: 120, depth_m: 100, state: moving}
+      - {t: 1520-07-07T19:00, at: [-98.62500, 19.74200], frontage_m: 120, depth_m: 100, state: formed}
+      - {t: 1520-07-08T06:00, at: [-98.62500, 19.74200], frontage_m: 120, depth_m: 100, state: moving}
       - {t: 1520-07-08T15:00, at: [-98.34805, 19.46944], frontage_m: 120, depth_m: 100, state: formed, note: "Hueyotlipan, in Tlaxcala. People take them in, but want to be paid for food, says Cortés."}
       - {t: 1520-07-09T12:00, at: [-98.34805, 19.46944], frontage_m: 120, depth_m: 100, state: formed}
   - id: otumba-army
@@ -283,41 +202,12 @@ units:
       - {t: 1520-07-07T16:00, at: [-98.76500, 19.67500], frontage_m: 1200, depth_m: 250, state: gone}
 
 people:
-  - id: moctezuma
-    name: Moctezuma II
-    role: Ruler of the Mexica, prisoner of the Spaniards since November
-    side: mexica
-    track:
-      - {t: 1520-05-21T16:00, at: [-99.13425, 19.43405], indoors: true}
-      - {t: 1520-05-22T12:45, at: [-99.13425, 19.43405], indoors: true, note: "The Spaniards put irons on Moctezuma’s feet."}
-      - {t: 1520-06-27T10:00, at: [-99.13425, 19.43405], indoors: true, note: "Moctezuma goes up to the roof to speak to his people. Stones fly."}
-      - {t: 1520-06-30T06:00, at: [-99.13425, 19.43405], indoors: true}
-    events:
-      - {t: 1520-06-30T06:00, kind: killed, text: "Moctezuma dies in the palace. His own people’s stones killed him, say the Spaniards. Others say that the Spaniards did."}
-      - {t: 1520-06-30T07:30, kind: leaves}
-  - id: itzquauhtzin
-    name: Itzquauhtzin
-    role: Governor of Tlatelolco, prisoner with Moctezuma
-    side: mexica
-    track:
-      - {t: 1520-05-21T16:00, at: [-99.13430, 19.43395], indoors: true}
-      - {t: 1520-05-22T18:20, at: [-99.13430, 19.43395], indoors: true, told: ["when the sun was setting (Florentine Codex)", "18:00", "18:45"], note: "From the roof Itzquauhtzin calls out for Moctezuma that they should stop fighting. Arrows are the answer."}
-      - {t: 1520-06-30T06:00, at: [-99.13430, 19.43395], indoors: true}
-    events:
-      - {t: 1520-06-30T06:00, kind: killed, text: "Itzquauhtzin dies too. No source says how."}
-      - {t: 1520-06-30T07:30, kind: leaves}
-    later: "A boat carried his body to Tlatelolco, where people wept for him and burned it with great honour."
   - id: alvarado
     name: Pedro de Alvarado
-    role: Commander while Cortés is away
+    role: Captain of the Spaniards
     side: spain
     track:
-      - {t: 1520-05-21T16:00, at: [-99.13445, 19.43392], indoors: true}
-      - {t: 1520-05-22T10:40, at: [-99.13445, 19.43392], indoors: true, note: "Alvarado gives the order to kill. He says afterwards that the Mexica planned to attack him after the feast."}
-      - {t: 1520-05-22T10:56, at: [-99.13310, 19.43350]}
-      - {t: 1520-05-22T12:10, at: [-99.13310, 19.43350]}
-      - {t: 1520-05-22T12:20, at: [-99.13445, 19.43392], indoors: true}
-      - {t: 1520-06-24T14:00, at: [-99.13445, 19.43392], indoors: true, note: "Cortés tells Alvarado that he has done a very bad thing."}
+      - {t: 1520-06-30T14:00, at: [-99.13445, 19.43392], indoors: true}
       - {t: 1520-06-30T23:20, at: [-99.13445, 19.43392], indoors: true, note: "Alvarado leads the rear with Juan Velázquez de León."}
       - {t: 1520-06-30T23:28, at: [-99.13560, 19.43606]}
       - {t: 1520-07-01T00:20, at: [-99.14600, 19.43690]}
@@ -328,16 +218,11 @@ people:
       - {t: 1520-07-09T12:00, with: column}
   - id: cortes
     name: Hernán Cortés
+    commander: hernan-cortes
     role: Leader of the Spanish expedition
     side: spain
     mounted: true
     track:
-      - {t: 1520-06-24T10:00, with: cortes-army}
-      - {t: 1520-06-24T12:20, with: cortes-army}
-      - {t: 1520-06-28T10:30, with: cortes-army}
-      - {t: 1520-06-28T10:41, with: stormers}
-      - {t: 1520-06-28T14:24, with: stormers}
-      - {t: 1520-06-28T14:30, with: cortes-army}
       - {t: 1520-06-30T14:00, with: cortes-army}
       - {t: 1520-06-30T14:20, at: [-99.13900, 19.43615], note: "Cortés fights for the bridges in the street to Tlacopan. He is almost killed when his horse has to leap a gap."}
       - {t: 1520-06-30T16:00, at: [-99.13900, 19.43615]}
@@ -351,14 +236,12 @@ people:
       - {t: 1520-07-01T05:17, with: column}
       - {t: 1520-07-09T12:00, with: column}
     events:
-      - {t: 1520-06-25T10:00, kind: wounded, text: "Cortés is wounded in a sortie."}
       - {t: 1520-07-06T11:00, kind: wounded, text: "Two stones from slings hit Cortés on the head."}
   - id: malintzin
     name: Malintzin
     role: Nahua woman, given to the Spaniards as a slave, now their interpreter Marina
     side: allies
     track:
-      - {t: 1520-06-24T12:10, with: cortes-army}
       - {t: 1520-06-30T22:28, with: cortes-army}
       - {t: 1520-06-30T23:01, with: vanguard, note: "300 Tlaxcalans and 30 soldiers guard Malintzin, Luisa and the prisoners."}
       - {t: 1520-07-01T05:14, with: vanguard}
@@ -381,7 +264,6 @@ people:
     role: "Soldier, who writes down his memories as an old man"
     side: spain
     track:
-      - {t: 1520-06-24T10:00, with: cortes-army}
       - {t: 1520-06-30T22:28, with: cortes-army}
       - {t: 1520-06-30T23:13, with: main-body, note: "Díaz has taken four green stones instead of gold. They pay for his food later."}
       - {t: 1520-07-01T00:12, with: main-body}
@@ -444,63 +326,13 @@ people:
       - {t: 1520-07-07T15:00, kind: leaves}
 
 moments:
-  - t: 1520-05-21T16:30
-    title: Guests who will not leave
+  - t: 1520-06-30T14:20
+    title: Bridges to the shore
+    view: {center: [-99.1372, 19.4356], height: 800, tilt: 50, heading: -40}
     body:
-      - "Tenochtitlan is a great city on an island in a lake. In November Hernán Cortés came here with a few hundred Spaniards and thousands of allies from Tlaxcala, a state that has long been at war with it. He took its ruler Moctezuma prisoner and lives in a palace beside the great temple."
-      - "Now Cortés has gone to the coast to fight other Spaniards, who were sent to arrest him. Pedro de Alvarado holds the palace with a small garrison. The Mexica have been allowed to hold their feast of Toxcatl. Women make a figure of the god Huitzilopochtli out of dough."
-    facts: [["Names", "The people of the city call themselves Mexica"]]
-    doubt: "All that is told here comes from two kinds of witnesses. Cortés and Bernal Díaz were soldiers who defended themselves. The Florentine Codex holds what old Nahua men, most of them from Tlatelolco, told a friar about 30 years later."
-  - t: 1520-05-22T11:00
-    title: The massacre at the feast
-    view: {center: [-99.1327, 19.4340], height: 480, tilt: 50, heading: 20}
-    body:
-      - "Hundreds of nobles and young warriors dance in the courtyard, and “the singing was like the noise of waves breaking against the rocks”. Spanish soldiers block the gates. Then they go in among the dancers with swords and lances. The drummers are killed first."
-      - "A few get over the wall. When the news spreads, the whole city takes up arms, and the soldiers have to flee into the palace. In the evening mothers and fathers look for their sons among the dead."
-    facts: [["Killed", "Hundreds. No count is known"], ["Dancers", "About 600, by one Spanish report"]]
-    doubt: "Alvarado said that he had only forestalled an attack. The Nahua accounts know of no plot. The historian Francisco López de Gómara, who was not there, says that some blamed the soldiers’ greed for the dancers’ gold. The friar Bartolomé de las Casas thought that Alvarado wanted to spread terror. The day is also given as 10 May."
-  - t: 1520-05-22T18:20
-    title: Shut in
-    view: {center: [-99.1337, 19.4342], height: 620, tilt: 50, heading: 0}
-    body:
-      - "From the roof Itzquauhtzin, the governor of Tlatelolco, speaks for Moctezuma. The old, the poor and the children are suffering, he says, and the Mexica are no match for the Spaniards. The people shout back in rage."
-      - "They fight for seven days. After that they let no food in, for 23 days in all. Anybody who seems to help the palace is killed, and many die who have done nothing. “They punished them for wrongdoings not their own,” says the Florentine Codex."
-  - t: 1520-06-24T11:58
-    title: Empty streets
-    view: {center: [-99.1355, 19.4400], height: 1900, tilt: 42, heading: 0}
-    body:
-      - "Cortés has beaten the other Spaniards and has taken most of them into his own army. He marches back in over the northern causeway. Nobody greets him. Behind doors and through holes in the walls people watch in silence."
-      - "In the palace the garrison weeps for joy. Cortés is angry with Alvarado, but he does not punish him."
-    facts: [["Spaniards", "About 1,300, with 96 horses"], ["Tlaxcalans", "2,000, says Díaz"]]
-    doubt: "Why the Mexica let him in is not told. The Florentine Codex says that many warriors were hidden, and that they wanted to choose the moment themselves."
-  - t: 1520-06-25T09:00
-    title: Stones like rain
-    view: {center: [-99.1342, 19.4346], height: 620, tilt: 50, heading: -20}
-    body:
-      - "Next morning the bridges are up, and the attack begins from every side. Stones, darts and arrows fall into the courts. The Spaniards push out with guns and crossbows, which kill many, but new warriors come from the roofs and canals."
-      - "The Mexica have learned. They move from side to side when a gun is aimed. On the first day more than 80 Spaniards are wounded, and food and water run short."
-  - t: 1520-06-27T10:00
-    title: The ruler on the roof
-    view: {center: [-99.1338, 19.4341], height: 420, tilt: 50, heading: -40}
-    body:
-      - "Moctezuma goes up to the roof once more, to ask his people to let the Spaniards leave. They have already chosen a new lord, his brother Cuitlahuac. Stones fly, and he is hit."
-      - "Three days later he is dead."
-    doubt: "Cortés says that Moctezuma asked to go up, and that one stone on the head killed him. Díaz says that he did not want to go, was hit by three stones and then refused food and care. The Florentine Codex tells of no stone that wounded him and does not say how he died. Later Nahua and mestizo writers say that the Spaniards killed him, one of them with daggers. Nobody can settle it today."
-  - t: 1520-06-28T11:00
-    title: Fight for the great temple
-    view: {center: [-99.1325, 19.4347], height: 480, tilt: 52, heading: 70}
-    body:
-      - "Three wooden towers on rollers have failed in the streets. Now warriors hold the great temple beside the palace, more than a hundred steps high, and throw stones down from it. Cortés ties his shield to his wounded arm and leads the attack up the stairs."
-      - "The logs that should sweep the Spaniards away do them no harm. After about three hours every defender is dead. In the night soldiers burn 300 houses. It changes nothing."
-    facts: [["Defenders", "500, says Cortés. 4,000, says Díaz"]]
-    doubt: "Cortés and the Florentine Codex agree on how it ended. Díaz adds that the Spaniards were driven down again with heavy losses."
-  - t: 1520-06-30T10:00
-    title: Two dead lords
-    view: {center: [-99.1422, 19.4410], height: 480, tilt: 46, heading: 20}
-    body:
-      - "The Spaniards bring the bodies of Moctezuma and Itzquauhtzin out of the palace. Moctezuma is burned at Copolco. Some people curse him over the flames: “This miserable fellow made the whole world fear him.”"
-      - "Itzquauhtzin goes home to Tlatelolco by boat. There nobody scolds, and everybody weeps."
-    doubt: "Those who told this came from Tlatelolco themselves. They put it four days after the fight for the temple, which would be after the Spaniards had fled. The map follows Cortés, who says that Moctezuma died within three days of the stone. Cortés had the body carried out and claims not to know what became of it."
+      - "Tenochtitlan is a great city on an island in a lake. Since November Hernán Cortés and his Spaniards have lived here as uninvited guests, with thousands of allies from Tlaxcala. In May his captain Pedro de Alvarado had the nobles killed as they danced at a feast. Now the city is at war with them, and the captive ruler Moctezuma died this morning."
+      - "In the palace food and water run short. The street to the shore crosses canals whose bridges are gone. Cortés fights for one gap after another and has them filled with the rubble of houses."
+    doubt: "What went before is told as the massacre at the feast of Toxcatl. The hour is estimated."
   - t: 1520-06-30T20:00
     title: Gold and a bridge
     view: {center: [-99.1345, 19.4345], height: 520, tilt: 48, heading: 0}
@@ -570,15 +402,15 @@ moments:
     doubt: "That the lords of Tlaxcala were friendly at once is what Cortés told his king."
 
 notes:
+  - "This is the second of three stories. The massacre at the feast of Toxcatl comes before it, and the fall of Tenochtitlan in 1521 after it."
   - "This story sets three accounts side by side. Hernán Cortés wrote his second letter to the king in October 1520, to excuse himself for losing the city. Bernal Díaz wrote as an old man, decades later. Book 12 of the Florentine Codex was told in Nahuatl by men of Tlatelolco and written down under the friar Bernardino de Sahagún. Its people blame Moctezuma and praise their own town."
   - "The days are those of the old Julian calendar. The day of Cortés’s return, 24 June 1520, is certain, and Sunday, 8 July, fits his letter. The days between are counted from these, and Díaz’s dates do not fit them. Nearly all hours are estimated."
-  - "The palace, the temple and the causeway stand where scholars put them. The canals, the street of the flight, Copolco, Teocalhueyacan, Aztaquemecan and the exact field of Otumba are estimated."
+  - "The palace, the temple and the causeway stand where scholars put them. The canals, the street of the flight, Teocalhueyacan, Aztaquemecan and the exact field of Otumba are estimated."
   - "Numbers of the Mexica in Spanish accounts are too large to believe and are left out where nothing else is known."
 sources:
   - {title: "Florentine Codex, book 12, with James Lockhart’s translation from Nahuatl (1993), Getty Research Institute", url: "https://florentinecodex.getty.edu/en/book/12/folio/30r"}
   - {title: "Hernán Cortés, Letters, volume 1, second letter, translated by F. A. MacNutt (1908)", url: "https://archive.org/details/lettersofcorts01cortuoft"}
   - {title: "Bernal Díaz del Castillo, The True History of the Conquest of New Spain, volume 2, translated by A. P. Maudslay (1910)", url: "https://archive.org/details/truehistoryofcon0002bern"}
   - {title: "Wikipedia, La Noche Triste", url: "https://en.wikipedia.org/wiki/La_Noche_Triste"}
-  - {title: "Wikipedia, Massacre in the Great Temple of Tenochtitlan", url: "https://en.wikipedia.org/wiki/Massacre_in_the_Great_Temple_of_Tenochtitlan"}
   - {title: "Wikipedia, Battle of Otumba", url: "https://en.wikipedia.org/wiki/Battle_of_Otumba"}
   - {title: "Wikipedia, Moctezuma II", url: "https://en.wikipedia.org/wiki/Moctezuma_II"}

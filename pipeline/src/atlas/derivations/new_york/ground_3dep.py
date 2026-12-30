@@ -4,6 +4,7 @@ the air. Its tiles cover the water too, flattened near the sea's height, and the
 from __future__ import annotations
 
 from pathlib import Path
+from types import ModuleType
 
 import rasterio
 from rasterio.merge import merge
@@ -14,9 +15,9 @@ from atlas.fetch import raw_path
 from atlas.importers import usgs_3dep_new_york as usgs
 
 
-def heights(data_dir: Path) -> ground.Ground:
-    """The two tiles as one raster. The 1/3 arc-second cells are about 10 metres, so the finer ground in the middle comes
-    out at its full detail."""
+def heights(data_dir: Path, usgs: ModuleType = usgs) -> ground.Ground:
+    """The two tiles as one raster, of New York or of the importer of another city's tiles (`usgs`). The 1/3 arc-second
+    cells are about 10 metres, so the finer ground in the middle comes out at its full detail."""
     lock = city.lock(usgs.SOURCE_ID)
     tiles = [rasterio.open(raw_path(data_dir, lock.get(f"USGS_13_{t}.tif").sha256)) for t in usgs.TILES]
     try:

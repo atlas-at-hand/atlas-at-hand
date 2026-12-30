@@ -359,6 +359,11 @@ export const CITIES = [
     home: { lat: 30.2470, lon: 120.1700, height: 3_800, tilt: 59, heading: 265 },
   },
   {
+    // From over Kowloon's tip across the harbour to Victoria, with the Peak behind it.
+    id: 'hong_kong', lat: 22.305, lon: 114.172, reach: 13_000,
+    home: { lat: 22.2840, lon: 114.1620, height: 4_600, tilt: 62, heading: 205 },
+  },
+  {
     // From over Hongkou up the Huangpu, with the Bund and the old city to the right of the river and Lujiazui to the left.
     id: 'shanghai', lat: 31.233, lon: 121.485, reach: 13_000,
     home: { lat: 31.2370, lon: 121.4920, height: 3_400, tilt: 60, heading: 200 },
@@ -422,6 +427,11 @@ export const CITIES = [
     // From over the Lincoln Memorial, along the Mall to the Monument and the Capitol.
     id: 'washington', lat: 38.8915, lon: -77.03, reach: 13_000,
     home: { lat: 38.8890, lon: -77.0390, height: 4_200, tilt: 59, heading: 85 },
+  },
+  {
+    // From over the Delaware, along Penn's grid from the old city to City Hall and the towers of Center City.
+    id: 'philadelphia', lat: 39.9515, lon: -75.1585, reach: 13_000,
+    home: { lat: 39.9510, lon: -75.1540, height: 3_600, tilt: 59, heading: 285 },
   },
   {
     // From over the bay, the towers of downtown and Brickell on both sides of the river's mouth, with the port on the right.
@@ -529,6 +539,12 @@ export const CITIES = [
     // From over the south-west of the great terrace, with the Castillo in the middle, the Warriors behind it and the ball court on the left.
     id: 'chichen_itza', lat: 20.68, lon: -88.569, reach: 13_000,
     home: { lat: 20.6832, lon: -88.5685, height: 900, tilt: 60, heading: 25 },
+  },
+  {
+    // Between the ruins and the hills, so that Papantla and Poza Rica lie on its ground too. It opens over the south of the plazas, with the
+    // Pyramid of the Niches in the middle and Tajín Chico on its hill behind.
+    id: 'el_tajin', lat: 20.454, lon: -97.386, reach: 13_000,
+    home: { lat: 20.4482, lon: -97.3777, height: 620, tilt: 60, heading: 5 },
   },
   {
     // From over the north-east of the ruins, with the Palace and its tower in the middle, the Temple of the Inscriptions behind it and the mountains beyond.
@@ -661,6 +677,11 @@ export const CITIES = [
     home: { lat: 15.3235, lon: 76.4680, height: 3_600, tilt: 58, heading: 345 },
   },
   {
+    // From the south-west over the forum and the arch, along the main street to the Zerhoun.
+    id: 'volubilis', lat: 34.07, lon: -5.548, reach: 13_000,
+    home: { lat: 34.0738, lon: -5.5540, height: 1_300, tilt: 58, heading: 35 },
+  },
+  {
     // From over the town, up the steep southern and western sides of the hill to the theatre and Trajan's temple.
     id: 'pergamon', lat: 39.125, lon: 27.179, reach: 13_000,
     home: { lat: 39.1295, lon: 27.1820, height: 1_900, tilt: 62, heading: 20 },
@@ -689,6 +710,31 @@ export const CITIES = [
     // From over the Alpheios, across the temples to the hill of Kronos.
     id: 'olympia', lat: 37.64, lon: 21.628, reach: 13_000,
     home: { lat: 37.6384, lon: 21.6304, height: 950, tilt: 60, heading: 340 },
+  },
+  {
+    // From over the north-east of the plaza, across it to Structure II, with the great swamp behind on the right.
+    id: 'calakmul', lat: 18.107, lon: -89.809, reach: 13_000,
+    home: { lat: 18.1056, lon: -89.8102, height: 1_300, tilt: 60, heading: 200 },
+  },
+  {
+    // From over the sea south-east of the old town, with the harbour in front, the walls, and Lovrijenac and Lapad behind them.
+    id: 'dubrovnik', lat: 42.646, lon: 18.1, reach: 13_000,
+    home: { lat: 42.6405, lon: 18.1098, height: 1_050, tilt: 60, heading: 315 },
+  },
+  {
+    // From over the castle and the Ouse, across the walled town to the minster.
+    id: 'york', lat: 53.9590, lon: -1.0830, reach: 13_000,
+    home: { lat: 53.9590, lon: -1.0825, height: 1_900, tilt: 58, heading: 350 },
+  },
+  {
+    // From the south-west over the harbour side of the merchants' city, with its rivers in front and the castle on its ridge behind.
+    id: 'osaka', lat: 34.655, lon: 135.5, reach: 13_000,
+    home: { lat: 34.6835, lon: 135.511, height: 4_800, tilt: 59, heading: 55 },
+  },
+  {
+    // From over the Rhône, with the cathedral across the Saône and the theatres and the basilica on the hill behind it.
+    id: 'lyon', lat: 45.758, lon: 4.832, reach: 13_000,
+    home: { lat: 45.7605, lon: 4.8265, height: 1_700, tilt: 62, heading: 290 },
   },
   {
     // From over the southern meadows, across Christ Church and the towers of the old town to North Oxford.
