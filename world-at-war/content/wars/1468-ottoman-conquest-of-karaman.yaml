@@ -2,7 +2,7 @@ id: ottoman-conquest-of-karaman
 name: Ottoman conquest of Karaman
 start: "1468"
 end: "1474"
-tier: C
+tier: B
 summary: The Ottoman annexation of the Karamanid beylik of central and southern Anatolia, for two centuries the Ottomans’ strongest Turkish rival. After the death of İbrahim Bey in 1464 his sons fought over the succession, and Mehmed II backed first one and then another. In 1468 he occupied Konya and Karaman (Larende) and made the country an Ottoman province under his son Mustafa, but Pir Ahmed and his brother Kasım held out in the Taurus mountains with the help of the Turkmen tribes and of Uzun Hasan of the Aq Qoyunlu, whose army drove into Karaman in 1472. After Uzun Hasan’s defeat at Otlukbeli in 1473, Gedik Ahmed Pasha took the remaining castles in the mountains and on the coast, such as Silifke, by 1474. Karamanid pretenders kept up resistance for some years more.
 countries: [tr]
 sides:
@@ -10,10 +10,14 @@ sides:
     name: Karamanids
     polities: [karaman]
     ink: magenta
+    moves: Karamanid moves
+    success: Karamanid success
   - id: ott
     name: Ottoman Empire
     polities: [ottoman]
     ink: teal
+    moves: Ottoman moves
+    success: Ottoman success
 notes:
   - Dates for the end of the Karamanid state vary between 1474 and 1487, depending on whether the last pretenders are counted.
 sources:
@@ -21,3 +25,96 @@ sources:
     url: https://en.wikipedia.org/wiki/Karamanids
   - title: Gedik Ahmed Pasha (Wikipedia)
     url: https://en.wikipedia.org/wiki/Gedik_Ahmed_Pasha
+  - title: Pir Ahmet of Karaman (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Pir_Ahmet_of_Karaman
+  - title: Kasım of Karaman (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Kas%C4%B1m_of_Karaman
+  - title: Mahmud Pasha Angelović (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Mahmud_Pasha_Angelovi%C4%87
+steps:
+  - title: Konya and Larende
+    date: "1468"
+    when: "1468"
+    borders: "1468"
+    countries: [tr]
+    commanders: [mehmed-ii]
+    body:
+      - When İbrahim Bey of Karaman died in 1464, his sons fought for his place. İshak had the help of Uzun Hasan of the Aq Qoyunlu, Pir Ahmed that of Mehmed II, who was his cousin and to whom he promised part of the country. Pir Ahmed won. But the lost land rankled with him, and while the sultan was at war in Europe he took it back.
+      - Mehmed marched into Karaman and occupied its two great cities, Konya and Larende. Most historians date this to 1468, some to 1466. Pir Ahmed escaped to the east. The grand vizier Mahmud Pasha was told to send craftsmen and other townspeople to live in Constantinople, and he lost his post in a quarrel over how he had done it. The sultan’s son Mustafa became governor at Konya. The Turkmen of the Taurus mountains did not submit.
+    facts:
+      - [Death of İbrahim Bey, "1464"]
+      - [Konya and Larende taken, "1468 (some say 1466)"]
+    markers:
+      - kind: taken
+        side: ott
+        name: Konya
+        date: "1468"
+        text: The old capital of the Seljuks becomes the seat of an Ottoman prince.
+        lonlat: [32.49, 37.87]
+        lp: l
+      - kind: taken
+        side: ott
+        name: Larende
+        date: "1468"
+        text: The home of the dynasty, called Karaman today.
+        lonlat: [33.22, 37.18]
+    arrows:
+      - side: ott
+        label: Mehmed II
+        phase: 1
+        via: [[30.54, 38.76], [31.42, 38.4], [32.0, 38.15], [32.4, 37.92]]
+      - side: ott
+        label: Mehmed II
+        phase: 2
+        via: [[32.55, 37.8], [32.9, 37.5], [33.18, 37.24]]
+  - title: The castles of the Taurus
+    date: 1472–1474
+    when: "1472"
+    borders: "1474"
+    countries: [tr]
+    body:
+      - Pir Ahmed and his brother Kasım came back in 1472 with an army of Uzun Hasan and took the country again, but the Ottomans beat them near Beyşehir. When Mehmed had defeated Uzun Hasan himself in 1473, no help was left for them except a Venetian fleet, which for a time helped Kasım to hold Silifke and the coast.
+      - Mehmed’s commander Gedik Ahmed Pasha took one castle after another in the mountains and by the sea. Pir Ahmed’s family fell into his hands and was sent to Constantinople. Pir Ahmed gave up, went back to Uzun Hasan and died at Bayburt in 1474.
+    facts:
+      - [Karamanids beaten near Beyşehir, "1472"]
+      - [Last castles taken, "1474 or 1475"]
+    markers:
+      - kind: battle
+        side: ott
+        name: Beyşehir
+        date: "1472"
+        text: The army of Uzun Hasan and the Karamanids is driven back near the town.
+        lonlat: [31.73, 37.68]
+        lp: l
+      - kind: taken
+        side: ott
+        name: Silifke
+        date: c. 1474
+        text: Kasım holds the castle for a time with the help of Venetian ships.
+        lonlat: [33.93, 36.38]
+      - kind: event
+        side: kar
+        name: Bayburt
+        date: "1474"
+        text: Pir Ahmed dies here in exile, on land that Uzun Hasan gave him.
+        lonlat: [40.23, 40.26]
+        lp: b
+    arrows:
+      - side: kar
+        label: Pir Ahmed and Uzun Hasan’s army
+        phase: 1
+        via: [[36.5, 39.3], [35.0, 38.5], [33.5, 38.0], [31.9, 37.72]]
+      - side: ott
+        label: Gedik Ahmed Pasha
+        phase: 2
+        via: [[33.1, 37.2], [33.2, 36.85], [33.45, 36.6], [33.85, 36.42]]
+outcome:
+  title: The end of the strongest rival in Anatolia
+  body:
+    - Karaman became an Ottoman province. Its rulers had been the Ottomans’ strongest Turkish rivals for two centuries. Tribes in the mountains rose again and again for another fifty years behind men who claimed to belong to the dynasty.
+    - After Mehmed’s death Kasım came back and besieged Konya in 1482 together with Mehmed’s son Cem. When Cem had fled, Kasım made his peace with Sultan Bayezid II and governed Silifke for him. Many people of Karaman were moved to Constantinople, and later to the Balkans.
+    - No figures for the dead are known.
+  facts:
+    - [Result, "Ottoman conquest of Karaman"]
+    - [Land, "Karaman to the Ottoman Empire"]
+    - [Last pretender in the field, "Kasım, until 1482"]

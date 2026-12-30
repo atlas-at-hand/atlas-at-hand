@@ -74,6 +74,7 @@ sources:
 - **A voyage, or an event that goes farther than 50 km, shows its whole way:** a line behind the ship or coach and dots ahead. So give a point at each cape, strait and bend.
 - **Where only the places are known,** write `hypothetical: true`, and `route: told` on the point where a stretch begins whose way a source does tell. Where only the years are known, write `days: false`: `t` still needs a day, but nobody sees it.
 - **The view shows the people of its moment** until the next one begins, also where they walk to. Begin a moment when its action starts, not when it is over.
+- **A fire** is a unit of the type `fire`: one for each quarter that burns, whose `frontage_m` and `depth_m` grow, and `state: destroyed` once it is burnt out. A chain or a bridge across the water is one of the type `floats`, as wide as the water. List them before the people, so that a click finds the people first.
 - **Look at every moment** in the app. A crowd must stand in the square, and not on the roof beside it. `facing` turns it.
 
 ## People in the streets

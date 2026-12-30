@@ -113,6 +113,8 @@ it('tells the routes that somebody told of from those that are guessed', () => {
   expect(routes({ units: [], people: [walker] }, 0, 10)).toEqual({ guessed: [walker.name], told: [] });
   expect(routes({ units: [], people: [walker] }, 5, 25)).toEqual({ guessed: [walker.name], told: [walker.name] });
   expect(routes({ units: [], people: [{ ...walker, events: [{ m: 0, kind: 'leaves' }] }] }, 0, 10)).toEqual({ guessed: [], told: [] });
+  // A fire spreads, but takes no route.
+  expect(routes({ units: [unit, { ...unit, name: 'Fire', looks: 'fire' }], people: [] }, 0, 20).guessed).toEqual([unit.name]);
 });
 
 it('follows the corners of a way at an even pace', () => {
