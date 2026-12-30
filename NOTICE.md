@@ -152,9 +152,11 @@ BY-SA 4.0, and each names its sources.
 
 The shores and river arms through time (`shores/`) are the project's own, CC BY-SA
 4.0, measured by hand off the published maps that `content/shores/` names, for
-the Nile delta mostly those of Stanley and Warne (1998), and for the Po delta those
-of Cibin and Stefani (2009) and the animation of Vanio Preti (Wikimedia Commons,
-CC BY-SA 3.0). Those of the Rhine delta
+the Nile delta mostly those of Stanley and Warne (1998). Those of the Po delta are
+traced by script from the maps of Cibin and Stefani (2009) in the notes to sheet
+187 Codigoro of the Geological Map of Italy, © ISPRA, whose site publishes under
+CC BY 4.0, and from Vanio Preti's animation of the delta (Wikimedia Commons, CC
+BY-SA 3.0), and are changed from both. Those of the Rhine delta
 are adapted from the palaeogeographic maps of the Atlas of the Holocene
 Netherlands, version 2.1, by P. Vos, M. van der Meulen, H. Weerts and J.
 Bazelmans, © Rijksdienst voor het Cultureel Erfgoed, TNO and Deltares, CC BY 4.0
