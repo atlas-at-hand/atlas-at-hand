@@ -52,6 +52,10 @@ sources:
     url: https://portal.historicenvironment.scot/apex/f?p=1505%3A300%3A%3A%3A%3A%3AVIEWTYPE%2CVIEWREF%3Adesignation%2CBTL4
   - title: Scottish raids and fortification in Northumberland, 1296–1415 (Olivia Blythe Goulet Paterson)
     url: https://theses.gla.ac.uk/83648/
+  - title: Weardale campaign (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Weardale_campaign
+  - title: "W. J. Ashley, Edward III and his Wars, 1327–1360, 1887: extracts from the chronicles (Internet Archive)"
+    url: https://archive.org/details/edwardiiihiswar00ashl
 steps:
   - title: Berwick, Dunbar and the conquest
     date: 1286–1296
@@ -338,19 +342,17 @@ steps:
         label: Bruce’s raids
         phase: 1
         via: [[-3.0, 55.2], [-2.6, 54.95], [-1.6, 54.78]]
-  - title: From Arbroath to Edinburgh–Northampton
-    date: 1315–1328
+  - title: From Arbroath to Bishopthorpe
+    date: 1315–1323
     when: "1318-04-01"
-    borders: "1328-05-01"
+    borders: "1323-05-30"
     countries: [gb]
     body:
       - In 1315 the king’s brother Edward Bruce invaded Ireland, opening a second front that lasted until his death in 1318. In April 1318 the Scots took Berwick, the last English stronghold in Scotland, and held it against Edward II’s siege the next year. To draw him away, Randolph and Douglas raided deep into Yorkshire and on 20 September 1319 routed a hastily raised force, led by the Archbishop of York and including many clergy, at Myton. Scottish raids reached Yorkshire and Lancashire, and the north of England paid heavily for truces.
       - Bruce was still excommunicated, and the pope would not call him king. In April 1320 the Scottish barons sent Pope John XXII the letter known as the Declaration of Arbroath, asking him to persuade Edward to leave the Scots in peace and declaring that “as long as but a hundred of us remain alive, never will we on any conditions be brought under English rule”. In 1322 Edward invaded again, found the Lowlands stripped of food and withdrew; the Scots followed and nearly captured him at Old Byland in Yorkshire on 14 October. In May 1323 the two kingdoms agreed a thirteen-year truce at Bishopthorpe.
-      - Edward II was deposed in January 1327, and the Scots attacked at once. That summer they outmanoeuvred the young Edward III’s army in Weardale, and in a night raid on the English camp at Stanhope Park Douglas nearly took the king prisoner. The regents, Queen Isabella and Roger Mortimer, made peace. By the treaty sealed at Edinburgh on 17 March 1328 and confirmed by the English parliament at Northampton on 1 May, England recognised Scotland as an independent kingdom under Robert I and his heirs, with the border as it had been under Alexander III, in return for £20,000. Bruce’s son David married Edward’s sister Joan, and Bruce died in June 1329.
     facts:
       - [Declaration of Arbroath, 6 April 1320]
       - [Truce of Bishopthorpe, "30 May 1323, for thirteen years"]
-      - [Treaty of Edinburgh–Northampton, "17 March 1328, confirmed 1 May 1328"]
     markers:
       - kind: taken
         side: sco
@@ -383,17 +385,6 @@ steps:
         text: The truce was agreed at the Archbishop of York’s palace and ratified by Bruce at Berwick in June.
         lonlat: [-1.092, 53.925]
         lp: b
-      - kind: battle
-        side: sco
-        name: Stanhope Park
-        date: 3–4 August 1327
-        text: Douglas led a night raid into the English camp in Weardale and, it is said, cut the ropes of the king’s tent. The Scots then slipped away.
-        lonlat: [-2.006, 54.747]
-      - kind: treaty
-        name: Edinburgh
-        date: 17 March 1328
-        text: The treaty was sealed at Holyrood Abbey. Many in England called it the shameful peace.
-        lonlat: [-3.172, 55.953]
     arrows:
       - side: sco
         label: Randolph and Douglas
@@ -407,10 +398,60 @@ steps:
         label: Scots, 1322
         phase: 3
         via: [[-2.4, 55.6], [-1.7, 54.7], [-1.17, 54.24]]
+  - title: Weardale and the shameful peace
+    date: 1327–1328
+    when: "1327-07-10"
+    borders: "1328-05-01"
+    countries: [gb]
+    commanders: [edward-iii]
+    body:
+      - Edward II was deposed in January 1327, and the Scots attacked at once. His son Edward III was crowned at 14, and his mother Isabella and Roger Mortimer ruled for him. In July he left York with a large army and some 800 heavy horsemen from Hainault to catch the Scots, who were burning villages in Weardale. The Scots rode light, with a bag of oatmeal and an iron plate behind the saddle. The English saw only smoke.
+      - Jean le Bel was there with the horsemen from Hainault and wrote about it. The army left its baggage behind, rode north through bogs to the Tyne to cut the Scots off, and waited there for a week in the rain with hardly any food. A loaf worth a penny at home cost six. A squire found the Scots at last on 31 July, on a slope above the river Wear where nobody could attack them.
+      - The armies faced each other for days. In the night to 4 August James Douglas rode into the English camp in Stanhope Park with a few hundred men and cut ropes of the king’s own tent before he was driven off. Three nights later the Scots were gone. The young king wept, two chronicles say. The campaign had cost some £70,000, more than two years’ income of the crown, and the regents made peace.
+      - By the treaty sealed at Edinburgh on 17 March 1328 and confirmed by the English parliament at Northampton on 1 May, England recognised Scotland as an independent kingdom under Robert I and his heirs, with the border as it had been under Alexander III, in return for £20,000. Bruce’s son David, aged four, married Edward’s sister Joan, aged seven. Bruce died in June 1329.
+    facts:
+      - [Cost of the campaign, "about £70,000"]
+      - [Treaty of Edinburgh–Northampton, "17 March 1328, confirmed 1 May 1328"]
+    markers:
+      - kind: event
+        side: eng
+        name: York
+        date: May–July 1327
+        text: The army gathered here. English archers and the servants of the men from Hainault fought in the streets, and many were killed.
+        lonlat: [-1.08, 53.96]
+      - kind: event
+        side: eng
+        name: Haydon
+        date: 20–28 July 1327
+        text: The army crossed the Tyne here and waited for the Scots, who were still behind it, to the south.
+        lonlat: [-2.25, 54.975]
+      - kind: battle
+        side: sco
+        name: Stanhope Park
+        date: 3–4 August 1327
+        text: Douglas led a night raid into the English camp in Weardale and, it is said, cut the ropes of the king’s tent. The Scots then slipped away.
+        lonlat: [-2.006, 54.747]
+        lp: b
+      - kind: treaty
+        name: Edinburgh
+        date: 17 March 1328
+        text: The treaty was sealed at Holyrood Abbey. Many in England called it the shameful peace.
+        lonlat: [-3.172, 55.953]
+    arrows:
       - side: sco
-        label: Douglas, 1327
-        phase: 4
-        via: [[-2.6, 55.3], [-2.3, 54.95], [-2.03, 54.76]]
+        label: Randolph and Douglas
+        phase: 1
+        via: [[-2.7, 55.35], [-2.45, 55.0], [-2.2, 54.78]]
+      - side: eng
+        label: Edward III
+        phase: 1
+        via: [[-1.1, 54.0], [-1.45, 54.4], [-1.58, 54.75]]
+      - side: eng
+        phase: 2
+        via: [[-1.6, 54.8], [-1.9, 54.83], [-2.23, 54.95]]
+      - side: eng
+        phase: 3
+        via: [[-2.27, 54.96], [-2.15, 54.85], [-2.03, 54.76]]
 outcome:
   title: Scotland independent under Robert I
   body:

@@ -1,0 +1,612 @@
+id: great-kanto-earthquake-1923
+name: The great Kanto earthquake
+kind: event
+checked: true
+city: tokyo
+streets: true
+passages:   # bridges and ways that the 3D city lacks
+  - [[139.76330, 35.70090], [139.76345, 35.69990], [139.76370, 35.69850]]
+summary: >-
+  Two minutes before noon on 1 September 1923 the ground shakes under Tokyo and Yokohama. Fires burn for 46 hours and take almost half of Tokyo.
+  About 105,000 people die, 38,000 of them on one piece of open ground. Then a false rumour spreads that Koreans set the fires, and neighbours,
+  soldiers and policemen kill people who have done nothing.
+start: 1923-09-01T11:50
+end: 1923-09-07T18:00
+view: {center: [139.7800, 35.6950], height: 9000, tilt: 45, heading: 0}
+sides:
+  - {id: fire, name: The fire, ink: orange}
+  - {id: people, name: People of Tokyo, ink: blue}
+  - {id: hunted, name: Koreans and Chinese, ink: teal}
+  - {id: groups, name: Vigilantes, ink: red}
+  - {id: state, name: Army and police, ink: olive}
+
+places:
+  - {name: Exhibition hall in Ueno Park, at: [139.77400, 35.71700], text: "The painters’ society Nika opens its autumn show today for invited guests. The 3D city does not show the hall."}
+  - {name: Former army clothing depot, at: [139.79600, 35.69900], text: "The army has moved out, and the city has bought the ground. Since July it has been making a park of it. It is almost bare, about ten hectares. The 3D city still shows buildings on part of it, which is wrong."}
+  - {name: Yasuda residence, at: [139.79440, 35.69920], text: "The garden of a rich family, between the Sumida and the empty ground."}
+  - {name: Palace plaza, at: [139.75800, 35.68050], text: "35 hectares of open ground before the Imperial Palace. About 300,000 people find safety here."}
+  - {name: Asakusa Park, at: [139.79500, 35.71450], text: "The park around the temple of Kannon. The fire goes round it, and about 70,000 people live."}
+  - {name: Iwasaki garden, at: [139.79750, 35.68030], text: "The garden of another rich family, in Fukagawa. Its pond, brick wall and trees save about 20,000 people."}
+  - {name: Izumichō and Sakumachō, at: [139.77850, 35.69850], text: "Two neighbourhoods that do not burn."}
+  - {name: Eitai Bridge, at: [139.78800, 35.67720]}
+  - {name: Ōshima, at: [139.84300, 35.68900], text: "A suburb of factories. Many Chinese labourers live here. The exact place is an estimate."}
+  - {name: Kameido police station, at: [139.82650, 35.69750]}
+  - {name: Yokohama, at: [139.64200, 35.44400], text: "Japan’s great port. Its brick and stone buildings fall at once, and then almost the whole centre burns. An oil depot burns for twelve days."}
+  - {name: Nebukawa, at: [139.13900, 35.20200], text: "The hillside comes down as a stream of mud and buries 64 houses. It kills 406 people. Another slide pushes a train and its station into the sea."}
+  - {name: Atami, at: [139.07200, 35.09600], text: "The sea rises up to twelve metres."}
+  - {name: Tateyama, at: [139.86000, 34.99500], text: "The sea rises nine metres."}
+  - {name: Tsurumi, at: [139.67600, 35.50850], text: "A town between Tokyo and Yokohama."}
+  - {name: Narashino, at: [140.03000, 35.69500], text: "An army training ground. From 5 September the army holds Koreans and Chinese here."}
+
+units:
+  - id: fire-kanda
+    side: fire
+    name: Fire in Kanda
+    type: fire
+    track:
+      - {t: 1923-09-01T12:10, at: [139.75850, 35.69650], frontage_m: 80, depth_m: 60, state: engaged, note: "Houses have fallen on cooking fires that were lit for lunch. The first quarters to burn are Kanda, Asakusa and Honjo."}
+      - {t: 1923-09-01T14:00, at: [139.75900, 35.69640], frontage_m: 500, depth_m: 400, state: engaged, note: "The separate fires grow together. More than half of Kanda is burning or burnt.", told: ["at 2 p.m. (Nakamura’s map of the fires, 1925)", "14:00"]}
+      - {t: 1923-09-01T19:00, at: [139.76000, 35.69600], frontage_m: 950, depth_m: 700, state: engaged}
+      - {t: 1923-09-02T03:00, at: [139.76000, 35.69600], frontage_m: 1000, depth_m: 750, state: destroyed, note: "Asakusa, Kanda, Nihonbashi, Fukagawa and Honjo are for the most part gone.", told: ["at 3 a.m. (Nakamura’s map of the fires, 1925)", "03:00"]}
+      - {t: 1923-09-07T10:00, at: [139.76000, 35.69600], frontage_m: 1000, depth_m: 750, state: gone}
+  - id: fire-kanda-east
+    side: fire
+    name: Fire in eastern Kanda
+    type: fire
+    named: false
+    track:
+      - {t: 1923-09-01T14:00, at: [139.77000, 35.69480], frontage_m: 200, depth_m: 150, state: engaged}
+      - {t: 1923-09-01T18:00, at: [139.77200, 35.69400], frontage_m: 1000, depth_m: 500, state: engaged, note: "The fire comes up to the Kanda river from the south. The water stops it.", told: ["about 6 p.m. (committee report)", "18:00"]}
+      - {t: 1923-09-02T03:00, at: [139.77300, 35.69380], frontage_m: 1200, depth_m: 550, state: destroyed}
+      - {t: 1923-09-02T08:00, at: [139.77300, 35.69380], frontage_m: 1200, depth_m: 550, state: gone}
+  - id: fire-university
+    side: fire
+    name: Fire at the university
+    type: fire
+    track:
+      - {t: 1923-09-01T12:15, at: [139.76260, 35.71350], frontage_m: 40, depth_m: 30, state: engaged, note: "It begins in the laboratory of medical chemistry."}
+      - {t: 1923-09-01T18:00, at: [139.76180, 35.71280], frontage_m: 200, depth_m: 200, state: engaged, note: "The library, the law school and the main offices are burning or gone."}
+      - {t: 1923-09-02T07:00, at: [139.76180, 35.71280], frontage_m: 200, depth_m: 200, state: destroyed}
+      - {t: 1923-09-02T08:00, at: [139.76180, 35.71280], frontage_m: 200, depth_m: 200, state: gone}
+  - id: fire-hongo
+    side: fire
+    name: Fire in Yushima
+    type: fire
+    track:
+      - {t: 1923-09-01T19:00, at: [139.76600, 35.70200], frontage_m: 200, depth_m: 150, state: engaged}
+      - {t: 1923-09-02T04:00, at: [139.76450, 35.70480], frontage_m: 800, depth_m: 800, state: destroyed}
+      - {t: 1923-09-02T08:00, at: [139.76450, 35.70480], frontage_m: 800, depth_m: 800, state: gone}
+  - id: fire-asakusa-north
+    side: fire
+    name: Fire in northern Asakusa
+    type: fire
+    track:
+      - {t: 1923-09-01T12:15, at: [139.79400, 35.72400], frontage_m: 120, depth_m: 100, state: engaged}
+      - {t: 1923-09-01T13:00, at: [139.79450, 35.72350], frontage_m: 400, depth_m: 300, state: engaged, note: "The fire nears the parks of Yoshiwara and Asakusa, which are full of people.", told: ["at 1 p.m. (Nakamura’s map of the fires, 1925)", "13:00"]}
+      - {t: 1923-09-01T16:00, at: [139.79600, 35.72300], frontage_m: 1100, depth_m: 850, state: engaged, note: "1,081 people die at a primary school in Tanaka-chō, and 490 at the small park of Yoshiwara. The hour is an estimate."}
+      - {t: 1923-09-02T00:00, at: [139.79600, 35.72300], frontage_m: 1200, depth_m: 900, state: destroyed}
+      - {t: 1923-09-02T08:00, at: [139.79600, 35.72300], frontage_m: 1200, depth_m: 900, state: gone}
+  - id: fire-asakusa-south
+    side: fire
+    name: Fire in southern Asakusa
+    type: fire
+    named: false
+    track:
+      - {t: 1923-09-01T13:30, at: [139.78900, 35.70800], frontage_m: 250, depth_m: 200, state: engaged}
+      - {t: 1923-09-01T18:00, at: [139.78850, 35.70700], frontage_m: 700, depth_m: 700, state: engaged}
+      - {t: 1923-09-02T01:00, at: [139.78850, 35.70730], frontage_m: 1100, depth_m: 900, state: engaged, note: "By Tawaramachi the fire runs 300 metres in an hour.", told: ["midnight to 1 a.m. (Nakamura, 1925)", "00:00", "01:00"]}
+      - {t: 1923-09-02T14:00, at: [139.78850, 35.70730], frontage_m: 1100, depth_m: 900, state: destroyed}
+      - {t: 1923-09-02T15:00, at: [139.78850, 35.70730], frontage_m: 1100, depth_m: 900, state: gone}
+  - id: fire-honjo-north
+    side: fire
+    name: Fire in northern Honjo
+    type: fire
+    track:
+      - {t: 1923-09-01T12:15, at: [139.80400, 35.70550], frontage_m: 120, depth_m: 100, state: engaged}
+      - {t: 1923-09-01T14:00, at: [139.80400, 35.70550], frontage_m: 700, depth_m: 500, state: engaged}
+      - {t: 1923-09-01T16:00, at: [139.80400, 35.70500], frontage_m: 1100, depth_m: 800, state: engaged}
+      - {t: 1923-09-02T03:00, at: [139.80400, 35.70500], frontage_m: 1200, depth_m: 900, state: destroyed}
+      - {t: 1923-09-02T08:00, at: [139.80400, 35.70500], frontage_m: 1200, depth_m: 900, state: gone}
+  - id: fire-honjo-south
+    side: fire
+    name: Fire in southern Honjo
+    type: fire
+    track:
+      - {t: 1923-09-01T12:30, at: [139.80100, 35.69300], frontage_m: 120, depth_m: 80, state: engaged}
+      - {t: 1923-09-01T15:00, at: [139.80050, 35.69350], frontage_m: 900, depth_m: 350, state: engaged, note: "The fire closes in on the empty ground from the east and the south."}
+      - {t: 1923-09-02T03:00, at: [139.80100, 35.69250], frontage_m: 1300, depth_m: 600, state: destroyed}
+      - {t: 1923-09-02T08:00, at: [139.80100, 35.69250], frontage_m: 1300, depth_m: 600, state: gone}
+  - id: fire-depot
+    side: fire
+    name: Fire on the empty ground
+    type: fire
+    track:
+      - {t: 1923-09-01T16:03, at: [139.79560, 35.69920], frontage_m: 60, depth_m: 60, state: engaged, note: "Sparks light the bedding and furniture that people have carried here."}
+      - {t: 1923-09-01T16:15, at: [139.79600, 35.69880], frontage_m: 260, depth_m: 260, state: engaged}
+      - {t: 1923-09-01T19:00, at: [139.79600, 35.69880], frontage_m: 260, depth_m: 260, state: destroyed}
+      - {t: 1923-09-02T08:00, at: [139.79600, 35.69880], frontage_m: 260, depth_m: 260, state: gone}
+  - id: whirl
+    side: fire
+    name: The whirl of fire
+    type: fire
+    track:
+      - {t: 1923-09-01T15:56, at: [139.79250, 35.70080], frontage_m: 50, depth_m: 50, state: engaged, note: "People see a dark, turning column over the river by the Higher Technical School. A policeman at a bridge sees it suck up water and spin a boat. The seismologist Imamura gathers such reports. He puts its height at 100 to 200 metres."}
+      - {t: 1923-09-01T16:01, at: [139.79440, 35.69930], frontage_m: 60, depth_m: 60, state: engaged, note: "It comes over the Yasuda residence.", told: ["at exactly 4 p.m. (Kimura Kiichi)", "16:00", "16:01"]}
+      - {t: 1923-09-01T16:10, at: [139.79600, 35.69900], frontage_m: 80, depth_m: 80, state: engaged, note: "It twists off trees and lifts people into the air. The sky is as dark as at night."}
+      - {t: 1923-09-01T16:35, at: [139.79800, 35.69980], frontage_m: 60, depth_m: 60, state: gone, note: "It passes. Witnesses give hours between half past three and half past four."}
+  - id: fire-fukagawa
+    side: fire
+    name: Fire in Fukagawa
+    type: fire
+    track:
+      - {t: 1923-09-01T13:30, at: [139.79900, 35.68600], frontage_m: 150, depth_m: 120, state: engaged}
+      - {t: 1923-09-01T18:00, at: [139.80100, 35.68300], frontage_m: 1000, depth_m: 700, state: engaged, note: "The fires of Honjo and Fukagawa are one.", told: ["at 6 p.m. (Nakamura’s map of the fires, 1925)", "18:00"]}
+      - {t: 1923-09-02T03:00, at: [139.80100, 35.68200], frontage_m: 1200, depth_m: 900, state: destroyed}
+      - {t: 1923-09-02T08:00, at: [139.80100, 35.68200], frontage_m: 1200, depth_m: 900, state: gone}
+  - id: fire-kiba
+    side: fire
+    name: Fire in the timber yards of Kiba
+    type: fire
+    track:
+      - {t: 1923-09-01T18:50, at: [139.80700, 35.67600], frontage_m: 200, depth_m: 120, state: engaged}
+      - {t: 1923-09-01T19:50, at: [139.80850, 35.67250], frontage_m: 700, depth_m: 800, state: engaged, note: "Nowhere is the fire faster than in the timber yards. It runs 820 metres in an hour.", told: ["7 to 8 p.m. (Nakamura, 1925)", "19:00", "20:00"]}
+      - {t: 1923-09-02T02:00, at: [139.80850, 35.67250], frontage_m: 800, depth_m: 800, state: destroyed}
+      - {t: 1923-09-02T08:00, at: [139.80850, 35.67250], frontage_m: 800, depth_m: 800, state: gone}
+  - id: fire-nihonbashi
+    side: fire
+    name: Fire in Nihonbashi
+    type: fire
+    track:
+      - {t: 1923-09-01T17:00, at: [139.77400, 35.68750], frontage_m: 250, depth_m: 200, state: engaged}
+      - {t: 1923-09-01T20:00, at: [139.77800, 35.68600], frontage_m: 900, depth_m: 700, state: engaged, note: "The old merchants’ quarter burns to the last house."}
+      - {t: 1923-09-02T03:00, at: [139.77900, 35.68550], frontage_m: 1200, depth_m: 1100, state: destroyed}
+      - {t: 1923-09-02T08:00, at: [139.77900, 35.68550], frontage_m: 1200, depth_m: 1100, state: gone}
+  - id: fire-kyobashi
+    side: fire
+    name: Fire in Ginza and Kyobashi
+    type: fire
+    track:
+      - {t: 1923-09-01T18:00, at: [139.76600, 35.67200], frontage_m: 200, depth_m: 200, state: engaged}
+      - {t: 1923-09-01T23:00, at: [139.76900, 35.67150], frontage_m: 800, depth_m: 800, state: engaged}
+      - {t: 1923-09-02T04:00, at: [139.76950, 35.67150], frontage_m: 950, depth_m: 1000, state: destroyed}
+      - {t: 1923-09-02T08:00, at: [139.76950, 35.67150], frontage_m: 950, depth_m: 1000, state: gone}
+  - id: fire-tsukishima
+    side: fire
+    name: Fire on Tsukishima
+    type: fire
+    track:
+      - {t: 1923-09-01T20:50, at: [139.78150, 35.66550], frontage_m: 150, depth_m: 120, state: engaged}
+      - {t: 1923-09-01T21:50, at: [139.78200, 35.66300], frontage_m: 400, depth_m: 650, state: engaged, note: "Sparks have crossed the water to the island.", told: ["9 to 10 p.m. (Nakamura, 1925)", "21:00", "22:00"]}
+      - {t: 1923-09-02T03:00, at: [139.78200, 35.66250], frontage_m: 450, depth_m: 800, state: destroyed}
+      - {t: 1923-09-02T08:00, at: [139.78200, 35.66250], frontage_m: 450, depth_m: 800, state: gone}
+  - id: fire-shitaya
+    side: fire
+    name: Fire in Shitaya
+    type: fire
+    track:
+      - {t: 1923-09-02T00:30, at: [139.77500, 35.70350], frontage_m: 250, depth_m: 200, state: engaged}
+      - {t: 1923-09-02T09:00, at: [139.77600, 35.70600], frontage_m: 600, depth_m: 600, state: engaged, note: "Asakusa and Shitaya are still a sea of black smoke and flames."}
+      - {t: 1923-09-02T20:00, at: [139.77750, 35.70800], frontage_m: 650, depth_m: 900, state: engaged}
+      - {t: 1923-09-03T10:00, at: [139.77750, 35.70800], frontage_m: 650, depth_m: 900, state: destroyed, note: "The last fire is out, after 46 hours.", told: ["at 10 a.m. (committee report)", "10:00"]}
+      - {t: 1923-09-03T12:00, at: [139.77750, 35.70800], frontage_m: 650, depth_m: 900, state: gone}
+  - id: ueno
+    side: people
+    name: People in Ueno Park
+    type: crowd
+    track:
+      - {t: 1923-09-01T12:10, at: [139.77380, 35.71600], frontage_m: 90, depth_m: 60, note: "Visitors stand about in groups and look at the sky."}
+      - {t: 1923-09-01T18:00, at: [139.77400, 35.71550], frontage_m: 220, depth_m: 300, note: "People from Asakusa, Shitaya, Honjo and Kanda come with their bedding and carts."}
+      - {t: 1923-09-01T22:00, at: [139.77400, 35.71550], frontage_m: 260, depth_m: 420, strength: 500000, note: "By the estimates more than 500,000 people are in the park. The fire comes along its edge and passes."}
+      - {t: 1923-09-03T12:00, at: [139.77400, 35.71550], frontage_m: 240, depth_m: 360}
+      - {t: 1923-09-07T18:00, at: [139.77400, 35.71550], frontage_m: 160, depth_m: 240}
+  - id: plaza
+    side: people
+    name: People before the palace
+    type: crowd
+    track:
+      - {t: 1923-09-01T14:00, at: [139.75820, 35.67950], frontage_m: 150, depth_m: 150}
+      - {t: 1923-09-01T20:00, at: [139.75820, 35.67980], frontage_m: 230, depth_m: 420, strength: 300000, note: "About 300,000 people from Kanda, Nihonbashi and Kyobashi fill the plaza."}
+      - {t: 1923-09-03T12:00, at: [139.75820, 35.67980], frontage_m: 230, depth_m: 420}
+      - {t: 1923-09-07T18:00, at: [139.75820, 35.67980], frontage_m: 180, depth_m: 260}
+  - id: hirakawa
+    side: people
+    name: People from Kanda
+    type: crowd
+    track:
+      - {t: 1923-09-01T20:30, at: [139.75820, 35.69170], frontage_m: 60, depth_m: 40, note: "They are camping before the Ministry of Education when the fire comes near."}
+      - {t: 1923-09-01T22:00, at: [139.75820, 35.69170], frontage_m: 60, depth_m: 40, state: moving, note: "The Hirakawa Gate opens for them, and they go into the palace grounds.", told: ["about 10 p.m. (committee report)", "22:00"]}
+      - {t: 1923-09-01T22:15, at: [139.75640, 35.69060], frontage_m: 40, depth_m: 40}
+      - {t: 1923-09-02T06:00, at: [139.75640, 35.69060], frontage_m: 40, depth_m: 40, state: gone}
+  - id: asakusa
+    side: people
+    name: People in Asakusa Park
+    type: crowd
+    strength: 70000
+    track:
+      - {t: 1923-09-01T13:00, at: [139.79520, 35.71430], frontage_m: 120, depth_m: 120}
+      - {t: 1923-09-01T17:00, at: [139.79520, 35.71430], frontage_m: 140, depth_m: 160, note: "The wind turns from the south to the west and north, so the fire never comes from all sides. Firemen pump water out of the pond. Ginkgo trees shield the temple.", told: ["until about 5 p.m. the wind is southerly (committee report)", "17:00"]}
+      - {t: 1923-09-02T12:00, at: [139.79520, 35.71430], frontage_m: 140, depth_m: 160}
+      - {t: 1923-09-03T12:00, at: [139.79520, 35.71430], frontage_m: 90, depth_m: 90, state: gone}
+  - id: honjo-people
+    side: people
+    name: Families from Honjo
+    type: crowd
+    track:
+      - {t: 1923-09-01T12:40, at: [139.80100, 35.70020], frontage_m: 12, depth_m: 60, note: "They sit in the middle of the street, away from the walls, with what they have carried out."}
+      - {t: 1923-09-01T13:20, at: [139.80100, 35.70020], frontage_m: 12, depth_m: 60, state: moving, note: "Fire is to the east and the south, and the river to the west. The way to the empty ground is open."}
+      - {t: 1923-09-01T13:40, at: [139.79630, 35.69965], frontage_m: 70, depth_m: 40}
+      - {t: 1923-09-01T13:50, at: [139.79630, 35.69965], frontage_m: 70, depth_m: 40, state: gone}
+  - id: depot
+    side: people
+    name: People on the empty ground
+    type: crowd
+    strength: 40000
+    track:
+      - {t: 1923-09-01T12:20, at: [139.79630, 35.69965], frontage_m: 40, depth_m: 25}
+      - {t: 1923-09-01T14:00, at: [139.79630, 35.69965], frontage_m: 100, depth_m: 55, note: "The ground is full of people, carts, chests and bedding. It seems the safest place in the quarter.", told: ["about 2 p.m. (committee report)", "14:00"]}
+      - {t: 1923-09-01T15:55, at: [139.79630, 35.69965], frontage_m: 110, depth_m: 60, note: "Some who found no room have gone on to Ueno."}
+      - {t: 1923-09-01T16:10, at: [139.79630, 35.69965], frontage_m: 110, depth_m: 60, state: routed}
+      - {t: 1923-09-01T17:00, at: [139.79630, 35.69965], frontage_m: 60, depth_m: 40, state: gone, note: "Those who live lay in mud or water, or under sheets of iron."}
+  - id: depot-south
+    side: people
+    name: More people on the empty ground
+    type: crowd
+    named: false
+    track:
+      - {t: 1923-09-01T13:30, at: [139.79590, 35.69872], frontage_m: 90, depth_m: 25}
+      - {t: 1923-09-01T16:10, at: [139.79590, 35.69872], frontage_m: 100, depth_m: 25, state: routed}
+      - {t: 1923-09-01T17:00, at: [139.79590, 35.69872], frontage_m: 40, depth_m: 20, state: gone}
+  - id: iwasaki
+    side: people
+    name: People in the Iwasaki garden
+    type: crowd
+    strength: 20000
+    track:
+      - {t: 1923-09-01T15:00, at: [139.79680, 35.68130], frontage_m: 60, depth_m: 40}
+      - {t: 1923-09-01T19:00, at: [139.79680, 35.68130], frontage_m: 80, depth_m: 50, note: "The fire comes from the north and burns the house. The people by the pond live.", told: ["about 7 p.m. (committee report)", "19:00"]}
+      - {t: 1923-09-02T08:00, at: [139.79680, 35.68130], frontage_m: 80, depth_m: 50, state: gone}
+  - id: sakuma
+    side: people
+    name: People of Izumichō and Sakumachō
+    type: crowd
+    track:
+      - {t: 1923-09-01T18:00, at: [139.77560, 35.69800], frontage_m: 12, depth_m: 40, note: "The old, the women and the children have left for Ueno. The others stay with buckets, and the river lies between them and the fire.", told: ["about 6 p.m. (committee report)", "18:00"]}
+      - {t: 1923-09-02T00:00, at: [139.77560, 35.69800], frontage_m: 12, depth_m: 40, note: "The fire comes from the west. The goods yard has a dock with water.", told: ["about midnight (committee report)", "00:00"]}
+      - {t: 1923-09-02T06:00, at: [139.77900, 35.69960], frontage_m: 50, depth_m: 30, note: "It comes from the east. They have the petrol pump of a hospital.", told: ["about 6 a.m. (committee report)", "06:00"]}
+      - {t: 1923-09-02T15:00, at: [139.77900, 35.69960], frontage_m: 50, depth_m: 30, note: "It comes from the north. A maker of pumps has a motor pump in his works. Brick walls hold the fire off, and the houses stand.", told: ["about 3 p.m. (committee report)", "15:00"]}
+      - {t: 1923-09-02T23:00, at: [139.77900, 35.69960], frontage_m: 50, depth_m: 30, state: gone}
+  - id: patrol
+    side: groups
+    name: Vigilantes
+    type: crowd
+    track:
+      - {t: 1923-09-02T19:30, at: [139.75560, 35.72080], frontage_m: 9, depth_m: 12, note: "Men with clubs, swords and bamboo spears stop everybody who passes. Almost every neighbourhood has such a group from tonight. This one stands for them all, and its place is an estimate."}
+      - {t: 1923-09-03T06:00, at: [139.75560, 35.72080], frontage_m: 9, depth_m: 12}
+      - {t: 1923-09-03T19:00, at: [139.75560, 35.72080], frontage_m: 9, depth_m: 12, note: "They ask people to say words that are hard for Koreans. Deaf people, and people from Okinawa and other far provinces, are in danger too."}
+      - {t: 1923-09-05T20:00, at: [139.75560, 35.72080], frontage_m: 9, depth_m: 12, state: gone, note: "The police now forbid them to carry weapons."}
+  - id: eitai
+    side: hunted
+    name: Koreans under guard
+    type: crowd
+    strength: 30
+    track:
+      - {t: 1923-09-03T14:20, at: [139.80950, 35.67180], frontage_m: 4, depth_m: 14, state: moving, note: "Three soldiers and five policemen lead about 30 Koreans away from the police station of Susaki."}
+      - {t: 1923-09-03T14:58, at: [139.79000, 35.67640], frontage_m: 5, depth_m: 12, note: "The hour is an estimate. The army’s list says only that it was in the afternoon."}
+      - {t: 1923-09-03T15:20, at: [139.79000, 35.67640], frontage_m: 5, depth_m: 12, state: gone, note: "Seventeen jump into the river, and the soldiers shoot them at the request of the police. A crowd of refugees and policemen beats others to death."}
+  - id: eitai-guards
+    side: state
+    name: Soldiers and policemen
+    type: infantry
+    strength: 8
+    track:
+      - {t: 1923-09-03T14:20, at: [139.80970, 35.67170], frontage_m: 6, depth_m: 4, state: moving}
+      - {t: 1923-09-03T14:59, at: [139.79020, 35.67620], frontage_m: 6, depth_m: 4}
+      - {t: 1923-09-03T16:00, at: [139.79020, 35.67620], frontage_m: 6, depth_m: 4, state: gone}
+  - id: oshima
+    side: hunted
+    name: Labourers in Ōshima
+    type: crowd
+    strength: 200
+    track:
+      - {t: 1923-09-03T14:30, at: [139.84300, 35.68870], frontage_m: 14, depth_m: 18, note: "About 200 men are brought together by a crowd and 40 to 50 policemen. Most are Chinese."}
+      - {t: 1923-09-03T15:00, at: [139.84300, 35.68870], frontage_m: 14, depth_m: 18, state: gone, note: "Soldiers, policemen and the crowd kill them all.", told: ["about 3 p.m. (the army’s list)", "15:00"]}
+  - id: kameido
+    side: people
+    name: Prisoners in Kameido
+    type: crowd
+    track:
+      - {t: 1923-09-03T22:00, at: [139.82650, 35.69750], frontage_m: 12, depth_m: 10, indoors: true, note: "The police arrest Koreans, Chinese and Japanese trade unionists."}
+      - {t: 1923-09-04T21:00, at: [139.82650, 35.69750], frontage_m: 12, depth_m: 10, indoors: true, note: "Soldiers kill ten labour activists and four vigilantes in the police station. The hour is an estimate."}
+      - {t: 1923-09-05T06:00, at: [139.82650, 35.69750], frontage_m: 12, depth_m: 10, indoors: true, state: gone}
+  - id: tsurumi-safe
+    side: hunted
+    name: People in the police station of Tsurumi
+    type: crowd
+    strength: 300
+    track:
+      - {t: 1923-09-02T18:00, at: [139.67600, 35.50850], frontage_m: 20, depth_m: 20, indoors: true}
+      - {t: 1923-09-07T18:00, at: [139.67600, 35.50850], frontage_m: 20, depth_m: 20, indoors: true}
+    later: "On 9 September a ship took them from Yokohama to Kobe. There were 301 of them."
+  - id: tsurumi-crowd
+    side: groups
+    name: Crowd in Tsurumi
+    type: crowd
+    strength: 1000
+    track:
+      - {t: 1923-09-03T15:00, at: [139.67640, 35.50820], frontage_m: 40, depth_m: 30, note: "Over a thousand people call for the Koreans."}
+      - {t: 1923-09-03T19:00, at: [139.67640, 35.50820], frontage_m: 40, depth_m: 30, state: gone, note: "They go home."}
+
+people:
+  - id: terada
+    name: Terada Torahiko
+    role: Physicist at the university
+    side: people
+    track:
+      - {t: 1923-09-01T11:50, at: [139.77400, 35.71700], indoors: true}
+      - {t: 1923-09-01T12:15, at: [139.77400, 35.71700], indoors: true}
+      - {t: 1923-09-01T12:18, at: [139.77370, 35.71660]}
+      - {t: 1923-09-01T12:25, at: [139.77370, 35.71660]}
+      - {t: 1923-09-01T12:30, at: [139.77130, 35.71520]}
+      - {t: 1923-09-01T12:36, at: [139.77130, 35.71520]}
+      - {t: 1923-09-01T12:42, at: [139.77020, 35.71340]}
+      - {t: 1923-09-01T12:46, at: [139.77020, 35.71340]}
+      - {t: 1923-09-01T12:55, at: [139.76960, 35.71650]}
+      - {t: 1923-09-01T13:12, at: [139.76610, 35.72380]}
+      - {t: 1923-09-01T13:20, at: [139.76220, 35.72500]}
+      - {t: 1923-09-01T13:25, at: [139.76000, 35.72480]}
+      - {t: 1923-09-01T13:40, at: [139.75200, 35.72350]}
+      - {t: 1923-09-01T21:10, at: [139.75200, 35.72350]}
+      - {t: 1923-09-01T21:35, at: [139.76040, 35.71330]}
+      - {t: 1923-09-01T22:00, at: [139.76040, 35.71330]}
+      - {t: 1923-09-01T22:06, at: [139.76250, 35.71460]}
+      - {t: 1923-09-01T22:35, at: [139.76250, 35.71460]}
+      - {t: 1923-09-01T23:00, at: [139.75200, 35.72350], indoors: true}
+      - {t: 1923-09-02T08:00, at: [139.75200, 35.72350], indoors: true}
+      - {t: 1923-09-02T08:25, at: [139.76250, 35.71460]}
+      - {t: 1923-09-02T08:45, at: [139.76250, 35.71460]}
+      - {t: 1923-09-02T09:05, at: [139.76160, 35.70500]}
+      - {t: 1923-09-02T09:20, at: [139.76630, 35.70200]}
+      - {t: 1923-09-02T09:30, at: [139.76820, 35.70030]}
+      - {t: 1923-09-02T09:40, at: [139.76820, 35.70030]}
+      - {t: 1923-09-02T09:52, at: [139.76330, 35.70120]}
+      - {t: 1923-09-02T09:58, at: [139.76370, 35.69850]}
+      - {t: 1923-09-02T10:06, at: [139.76170, 35.69740]}
+      - {t: 1923-09-02T10:16, at: [139.75800, 35.69590]}
+      - {t: 1923-09-02T10:28, at: [139.75790, 35.69280]}
+      - {t: 1923-09-02T10:34, at: [139.75790, 35.69280]}
+      - {t: 1923-09-02T10:50, at: [139.75130, 35.69470]}
+      - {t: 1923-09-02T11:15, at: [139.75130, 35.69470]}
+      - {t: 1923-09-02T12:15, at: [139.75200, 35.72350], indoors: true}
+      - {t: 1923-09-03T18:00, at: [139.75200, 35.72350], indoors: true}
+    events:
+      - {t: 1923-09-01T11:58, kind: action, text: "It feels as if a mallet beats the soles of his feet. He looks up and times the sway of the building, four to five seconds. It will hold, he thinks. A lady near him goes on eating her steak."}
+      - {t: 1923-09-01T12:15, kind: action, text: "Everybody has run out without paying. He waits until a waiter comes back, and pays for his tea."}
+      - {t: 1923-09-01T12:30, kind: action, text: "All the stone lanterns of the Tōshō-gū shrine have fallen to the north, like chess pieces. From the low town comes a smell of dust and mould. All Tokyo may burn, he thinks."}
+      - {t: 1923-09-01T12:43, kind: action, text: "He asks a tram conductor when the tram will run."}
+      - {t: 1923-09-01T12:55, kind: action, text: "Behind the zoo a sick person lies on straw mats in the middle of the road."}
+      - {t: 1923-09-01T13:40, kind: action, text: "At home his wife is sweeping up plaster. The cats have run into the garden. Over the south stands a cloud like a cauliflower."}
+      - {t: 1923-09-01T21:40, kind: action, text: "Through a window he sees the books of the university library burning. Nobody else is there, only a stray dog."}
+      - {t: 1923-09-01T22:10, kind: action, text: "Two colleagues put out a burning window frame with a single bucket. The well is outside the gate."}
+      - {t: 1923-09-02T09:32, kind: action, text: "People with burnt faces and hands come out of the smoke, held up by others. Someone else strolls by with a camera."}
+      - {t: 1923-09-02T10:30, kind: action, text: "The bridge at Hitotsubashi is burning. A policeman lets nobody cross. A cyclist rides over it all the same."}
+      - {t: 1923-09-02T10:55, kind: action, text: "He rests by the moat and looks at those who pass. A woman carries nothing but a large dog on her back. A young man has tied a lotus leaf on his head."}
+      - {t: 1923-09-02T13:00, kind: action, text: "Thirteen relatives from Asakusa have come. Last night a policeman in Ueno Park told them to beware of people who set fires, and they have heard of poisoned wells. He reckons how many tons of poison and bombs that would take. He does not believe it."}
+      - {t: 1923-09-03T09:00, kind: action, text: "He goes out for food, with more than twenty people to feed. Every grocer near the burnt quarters has empty shelves."}
+      - {t: 1923-09-03T18:00, kind: leaves}
+    later: "He studied the whirls of fire for the official report and warned that people who report such things make many mistakes. He put this part of his diary in order in October 1935, two months before he died."
+  - id: akaike
+    name: Akaike Atsushi
+    role: Head of the Tokyo police
+    side: state
+    track:
+      - {t: 1923-09-01T12:00, at: [139.76010, 35.67640], indoors: true}
+      - {t: 1923-09-01T16:00, at: [139.76010, 35.67640], indoors: true}
+    events:
+      - {t: 1923-09-01T14:00, kind: action, text: "He fears that the whole capital will fall into disorder. He asks the army for troops and the minister for martial law.", told: ["about 2 p.m. (his own account)", "14:00"]}
+      - {t: 1923-09-01T16:00, kind: leaves, text: "The police headquarters burns down.", told: ["about 4 p.m. (history of the Tokyo police)", "16:00"]}
+    later: "On 5 September the government replaced him."
+  - id: suzuki
+    name: Suzuki Kiyoshi
+    role: Student
+    side: people
+    track:
+      - {t: 1923-09-01T14:30, at: [139.79650, 35.69970]}
+      - {t: 1923-09-01T17:00, at: [139.79650, 35.69970]}
+    events:
+      - {t: 1923-09-01T15:25, kind: action, text: "People around him eat rice from tubs. Others stand on their luggage and watch the fires. A man with a flag walks about and sells Calpis, a milk drink."}
+      - {t: 1923-09-01T17:00, kind: leaves}
+    later: "He lived, and told what he had seen."
+  - id: sasaki
+    name: Sasaki Toshio
+    role: Police officer
+    side: state
+    track:
+      - {t: 1923-09-01T14:00, at: [139.79560, 35.69962]}
+      - {t: 1923-09-01T17:00, at: [139.79560, 35.69962]}
+    events:
+      - {t: 1923-09-01T16:02, kind: action, text: "He sees black smoke over the Yasuda residence. Then the luggage catches fire.", told: ["about 4 p.m. (Sasaki)", "15:55", "16:05"]}
+      - {t: 1923-09-01T17:00, kind: leaves}
+  - id: kimura
+    name: Kimura Kiichi
+    role: Post office worker
+    side: people
+    track:
+      - {t: 1923-09-01T15:40, at: [139.79640, 35.70008]}
+      - {t: 1923-09-01T16:09, at: [139.79640, 35.70008]}
+      - {t: 1923-09-01T16:11, at: [139.79600, 35.69965]}
+      - {t: 1923-09-01T17:00, at: [139.79600, 35.69965]}
+    events:
+      - {t: 1923-09-01T16:00, kind: action, text: "From the post office’s cart shed he sees the first whirl come over the Yasuda residence.", told: ["at exactly 4 p.m. (Kimura)", "16:00"]}
+      - {t: 1923-09-01T16:07, kind: action, text: "A second whirl.", told: ["at 4.07 p.m. (Kimura)", "16:07"]}
+      - {t: 1923-09-01T16:10, kind: action, text: "With the third he flees onto the empty ground. Everything there is on fire.", told: ["about 4.10 p.m. (Kimura)", "16:10"]}
+      - {t: 1923-09-01T17:00, kind: leaves}
+  - id: kondo
+    name: Kondō Jirō
+    role: Maker of umbrella ribs
+    side: people
+    track:
+      - {t: 1923-09-01T14:30, at: [139.79680, 35.69950]}
+      - {t: 1923-09-01T17:30, at: [139.79680, 35.69950]}
+    events:
+      - {t: 1923-09-01T16:15, kind: action, text: "He lies down by the mud in the middle of the ground. Three or four times flames pass less than a metre above him."}
+      - {t: 1923-09-01T17:30, kind: leaves}
+  - id: ito
+    name: Itō Kunio
+    role: Student, 19 years old
+    side: people
+    track:
+      - {t: 1923-09-02T20:50, at: [139.71150, 35.67950]}
+      - {t: 1923-09-02T21:20, at: [139.71150, 35.67950]}
+    events:
+      - {t: 1923-09-02T21:00, kind: action, text: "He sees lanterns by Sendagaya and runs up to help catch Koreans. The men take him for one. They strike him and order him to recite the Japanese syllables and a decree of the emperor. “Isn’t that Mr Itō’s young son?” says a voice, and he is safe. The day and the hour are estimates."}
+      - {t: 1923-09-02T21:20, kind: leaves}
+    later: "He became an actor and director. He took the stage name Senda Koreya, “the Korean of Sendagaya”, because he too could have become a killer that night."
+  - id: akutagawa
+    name: Akutagawa Ryūnosuke
+    role: Writer
+    side: people
+    track:
+      - {t: 1923-09-03T12:00, at: [139.76150, 35.73750], indoors: true}
+      - {t: 1923-09-04T12:00, at: [139.76150, 35.73750], indoors: true}
+    events:
+      - {t: 1923-09-03T14:00, kind: action, text: "He tells his friend Kikuchi Kan what people say about the cause of the fires. “That’s a lie,” says Kikuchi. A good citizen, Akutagawa writes with scorn, must believe in the plot, or at least look as if he did. The day is an estimate."}
+      - {t: 1923-09-04T12:00, kind: leaves}
+  - id: okawa
+    name: Ōkawa Tsunekichi
+    role: Head of the police in Tsurumi
+    side: state
+    track:
+      - {t: 1923-09-02T17:00, at: [139.67610, 35.50840]}
+      - {t: 1923-09-07T18:00, at: [139.67610, 35.50840]}
+    events:
+      - {t: 1923-09-02T18:00, kind: action, text: "Vigilantes bring four men and say that they have poisoned a well. He takes their two bottles and drinks from both. One is beer and the other soy sauce. The men are Chinese."}
+      - {t: 1923-09-03T17:00, kind: action, text: "“If you want to lay hands on them, deal with me first,” he tells the crowd. The hour is an estimate."}
+    later: "He left the police before the usual age and died in 1940. In 1953 Koreans in Japan put up a stone in his memory in Tsurumi."
+
+moments:
+  - t: 1923-09-01T11:57
+    title: Two minutes to noon
+    view: {center: [139.7732, 35.7170], height: 900, tilt: 52, heading: -10}
+    city_year: 1922
+    body:
+      - "It is Saturday, and Tokyo is about to eat lunch. The physicist Terada Torahiko drinks tea with a painter at an exhibition in Ueno Park. The rain of the morning has stopped, and the wind is strong."
+      - "Then the ground strikes from below. When the shaking seems to end, it comes back stronger. Everybody runs outside. Only on his way home, when he sees a house leaning into the pond, does Terada grasp what has happened."
+    facts: [["The first shock", "11:58"], ["Strength", "7.9"]]
+  - t: 1923-09-01T12:06
+    title: The whole plain
+    view: {center: [139.52, 35.32], size_km: [150, 105]}
+    body:
+      - "The break in the ground lies under Sagami Bay, south-west of Tokyo. In Yokohama the big buildings of brick and stone fall at once. At Nebukawa a hillside buries a village. Waves strike the coast within minutes."
+      - "In some places around the bay people know from earlier earthquakes to run uphill at once, and that saves them. Some 105,000 people die in all, most of them by fire."
+    facts: [["Dead", "about 105,000"], ["Houses destroyed or burnt", "about 293,000"], ["Highest wave", "12 metres, at Atami"]]
+  - t: 1923-09-01T12:55
+    title: The fires grow
+    view: {center: [139.7860, 35.6990], height: 5200, tilt: 48, heading: 0}
+    body:
+      - "Fires break out in 134 places. Neighbours and firemen put out 57 of them at once. But the water mains are broken, and the city is built of wood. The wind drives the other fires on."
+      - "People sit in the middle of the streets with their bedding and chests, afraid of the next shock. Few think that the fire will come to them. When it does, their goods burn too and carry it across the street."
+    facts: [["Fires", "134"], ["Put out at once", "57"], ["Wind", "12 to 18 metres a second"]]
+    doubt: "Each fire on the map stands for many. Where a quarter burnt, and when, is known. The shape and size of each are drawn roughly."
+  - t: 1923-09-01T15:20
+    title: The empty ground in Honjo
+    view: {center: [139.7964, 35.6999], height: 560, tilt: 50, heading: 15}
+    body:
+      - "East of the Sumida lies the ground of a former army clothing depot. The city is making a park of it. About 40,000 people have come here with carts, chests and bedding, because fire is on three sides."
+      - "It feels safe. People eat rice and watch the smoke. A man walks about and sells a milk drink."
+    facts: [["People on the ground", "about 40,000"], ["Its size", "about 10 hectares"]]
+    doubt: "A photograph long shown as this crowd just before the fire was found in 2012 to be of the palace plaza."
+  - t: 1923-09-01T15:59
+    title: The whirl of fire
+    view: {center: [139.7955, 35.7001], height: 650, tilt: 54, heading: 25}
+    body:
+      - "A whirl of wind and fire comes over the river. It twists off trees, and everything that people have brought begins to burn at once. Fire stands on every side."
+      - "About 38,000 people die here and close by, more than a third of all the dead of the earthquake. Many of those who live have lain in mud or water. Kondō Jirō, who makes ribs for umbrellas, feels the flames pass less than a metre above him."
+    facts: [["Dead here", "about 38,000"], ["Whirls of fire seen in Tokyo", "more than 100"]]
+    doubt: "Witnesses put the whirl between half past three and half past four. Terada, who gathered the reports, warned that they were full of errors. How the whirl arose has never been settled."
+  - t: 1923-09-01T19:20
+    title: Fire against fire
+    view: {center: [139.7880, 35.6880], height: 5600, tilt: 48, heading: 0}
+    body:
+      - "Honjo and Fukagawa burn as one. In the timber yards the fire runs 820 metres in an hour. In the evening it takes Nihonbashi and Ginza too."
+      - "Some places hold. A pond, a wall and trees save 20,000 people in the garden of the Iwasaki family. In Asakusa the wind turns in time. By the Kanda river the people of two neighbourhoods fight the fire for a day, some with motor pumps, and their houses stand."
+    facts: [["Burnt in Tokyo", "35 square kilometres, 44 percent of the city"], ["Buildings burnt", "219,000 of 357,000"]]
+    doubt: "The two neighbourhoods became a story of heroes. The government’s committee warns against that. The river, brick walls and the hours between the fires helped, and a way out was always open."
+  - t: 1923-09-01T21:55
+    title: A million people outdoors
+    view: {center: [139.7610, 35.6860], height: 3000, tilt: 50, heading: 0}
+    body:
+      - "More than a million of the city’s two and a half million people have fled. Half a million are in Ueno Park, and 300,000 before the palace. At ten at night the Hirakawa Gate opens, and people from Kanda go into the palace grounds."
+      - "Terada stands alone before the burning library of the university. The tram street home is full of people lying in the open. Above red clouds there is a blue moon."
+    facts: [["In Ueno Park", "over 500,000"], ["Before the palace", "about 300,000"]]
+  - t: 1923-09-02T09:15
+    title: What is left
+    view: {center: [139.7650, 35.7016], height: 1700, tilt: 50, heading: 0}
+    city_year: 1923
+    body:
+      - "In the morning Terada walks through the burnt city. From Yushima he suddenly sees the woods of Ueno, because nothing stands between. Wires lie in heaps, and burnt trams block the street."
+      - "He meets those who have fled. One man drags a block of ice on a sheet of iron. Another sits in a fine motor car among boxes. A woman has saved her dog."
+    facts: [["The fires burn until", "3 September, 10:00"]]
+    doubt: "The 3D city lets the west of Kanda stand. It burnt too, and the dark ground marks it."
+  - t: 1923-09-02T19:40
+    title: A rumour
+    view: {center: [139.7557, 35.7211], height: 420, tilt: 50, heading: -20}
+    body:
+      - "The prime minister died nine days ago, and only tonight does a new government take over. Hardly any newspaper can print. A rumour says that Koreans set the fires, poison wells and will attack. It is false. The Ministry of Justice looks for such a plot afterwards and finds none."
+      - "Japan has ruled Korea since 1910 and fears its movement for independence. Many Koreans have come to work in Japan for low pay. Policemen and soldiers believe the rumour and spread it. The government puts Tokyo under martial law. In almost every neighbourhood men take up weapons."
+    facts: [["The rumour in police reports", "8 stations on 1 September, 35 more by the next evening"], ["Martial law", "2 September"]]
+    doubt: "Who began the rumour is not known. The first report of it is from about two in the afternoon of 1 September."
+  - t: 1923-09-03T14:50
+    title: At the bridge and in the suburb
+    view: {center: [139.7912, 35.6768], height: 1000, tilt: 50, heading: -10}
+    body:
+      - "By Eitai Bridge soldiers and policemen lead about 30 Koreans away. Some try to flee. The soldiers shoot 17 of them in the river, and a crowd and policemen kill others."
+      - "At about the same hour soldiers, policemen and a crowd kill some 200 men in the suburb of Ōshima. The army writes that they were Koreans. Most were Chinese labourers. Both killings are in the army’s own list, which calls them unavoidable."
+    facts: [["Killed in Ōshima", "about 200 by the army’s list, 300 to 400 by a police officer’s report"]]
+    doubt: "On 7 November five ministers, the prime minister among them, decided to hide the killings in Ōshima completely. The Foreign Ministry kept the record of that meeting."
+  - t: 1923-09-03T16:50
+    title: Deal with me first
+    view: {center: [139.72, 35.58], size_km: [75, 54]}
+    body:
+      - "Some people stand in the way. In Tsurumi the police chief Ōkawa Tsunekichi has a few men and about 300 Koreans and Chinese in his care. More than a thousand people surround his station. He tells them that they must deal with him first. They ask what he will do if anyone escapes. He answers that he will pay with his life, and they leave."
+      - "Elsewhere crowds break into police stations. In Saitama and Gunma they kill about 80 Koreans who were under the protection of the police."
+    facts: [["Kept safe in Tsurumi", "about 220 Koreans and 70 Chinese"]]
+  - t: 1923-09-04T20:50
+    title: Behind the walls
+    view: {center: [139.8270, 35.6965], height: 1100, tilt: 50, heading: 0}
+    body:
+      - "The army decides tonight to bring Koreans and Chinese to a camp at Narashino. The state calls it protection. But soldiers from the camp hand some of the men to villagers, who kill them."
+      - "In the police station of Kameido soldiers kill ten Japanese labour activists, on the night of 4 September by the official account. The police keep it secret for five weeks. On 12 September officers kill Wang Xitian, a Chinese student who has come to ask about the labourers of Ōshima. On 16 September a captain of the military police kills the anarchist Ōsugi Sakae, the writer Itō Noe and a boy of six."
+    facts: [["Labour activists killed in Kameido", "10"]]
+  - t: 1923-09-05T12:00
+    title: How many were killed
+    view: {center: [139.7600, 35.6800], height: 4200, tilt: 48, heading: 0}
+    body:
+      - "The new government now tells the people to stop. On 7 September it makes the spreading of rumours a crime. Nobody knows how many have been killed. Most were Koreans. Hundreds of Chinese and dozens of Japanese died too."
+      - "The courts looked only at the most open cases, and at 233 dead Koreans. No soldier or policeman was tried for killing Koreans. Koreans who asked from place to place that autumn came to between 2,600 and 6,661."
+    facts: [["In the trials of civilians", "233 Koreans, 58 Japanese, 3 Chinese"], ["Japan’s government in Korea, 1923", "about 813 Koreans"], ["Korean inquiries, 1923", "2,613 to 6,661 Koreans"], ["Committee of scholars, 2009", "one to a few percent of all 105,000 dead"]]
+    doubt: "The highest number was printed by a Korean newspaper in Shanghai. Part of it has no names of places, and a historian has found faults in the sum. The official numbers leave out most cases."
+  - t: 1923-09-07T12:00
+    title: What is remembered
+    view: {center: [139.7962, 35.6994], height: 900, tilt: 50, heading: 15}
+    city_year: 1931
+    body:
+      - "On the empty ground in Honjo the dead were burnt where they lay. A memorial hall opened there in 1930 and holds the ashes of about 58,000 people. A stone for the murdered Koreans has stood in the same park since 1973."
+      - "In December 1923 members of parliament asked about the killings. The prime minister said that they were being looked into. The home minister admitted that innocent people had been harmed. In 2009 scholars appointed by the government wrote that in many cases the word massacre is right. In 2023 the government’s spokesman said that it had found no records from which the facts could be known. The report, he added, was not the government’s view."
+    facts: [["Ashes in the hall", "about 58,000 people"], ["Message of Tokyo’s governor to the Korean ceremony", "every year until 2016"]]
+    doubt: "Tokyo’s governor has sent no message since 2017. She says that she mourns all the victims together. Critics answer that people killed by others are not victims of an earthquake."
+
+notes:
+  - "The course of the fires and the numbers of those who fled come from two reports on the lessons of the disaster, of 2006 and 2009. Scholars wrote them for a committee of Japan’s Cabinet Office. They rest on Nakamura Seiji’s survey, which mapped the fires hour by hour. The report says itself that it is not the view of the government."
+  - "Terada’s day is told after his diary, which gives few hours. All others on his way are our estimates. The witnesses of the whirl are quoted from reports of 1924 and 1925, as the committee prints them. The way we write some of their names in Latin letters is a guess, because the reports print only the characters."
+  - "Of the killings we have read official records of the time, as the 2009 report prints them, and later research. We have read no account by a Korean or Chinese survivor in full. That is a gap, for the official records tell the story of those who killed or looked on."
+  - "The 3D city shows Tokyo of 1922 until the morning of 2 September, then the burnt city, and at the end that of 1931. Places within a quarter, the width of crowds and the ways between places are estimates. The quotations are our translations from Japanese."
+sources:
+  - {title: "Cabinet Office of Japan, Report on the 1923 Great Kanto Earthquake, part 1 (2006)", url: "https://www.bousai.go.jp/kyoiku/kyokun/kyoukunnokeishou/rep/1923_kanto_daishinsai/index.html"}
+  - {title: "Cabinet Office of Japan, Report on the 1923 Great Kanto Earthquake, part 2 (2009)", url: "https://www.bousai.go.jp/kyoiku/kyokun/kyoukunnokeishou/rep/1923_kanto_daishinsai_2/index.html"}
+  - {title: "Terada Torahiko, From an earthquake diary (Aozora Bunko)", url: "https://www.aozora.gr.jp/cards/000042/files/4671_13525.html"}
+  - {title: "Akutagawa Ryūnosuke, On the great earthquake of 1 September 1923 (Aozora Bunko)", url: "https://www.aozora.gr.jp/cards/000879/files/3762_27361.html"}
+  - {title: "Wikipedia (Japanese), the massacre of Koreans after the Great Kanto earthquake", url: "https://ja.wikipedia.org/wiki/関東大震災朝鮮人虐殺事件"}
+  - {title: "Wikipedia (Japanese), Ōkawa Tsunekichi", url: "https://ja.wikipedia.org/wiki/大川常吉"}
+  - {title: "Wikipedia (Japanese), Yokoamichō Park", url: "https://ja.wikipedia.org/wiki/横網町公園"}
+  - {title: "Wikipedia, Kameido incident", url: "https://en.wikipedia.org/wiki/Kameido_incident"}
+  - {title: "Wikipedia (Japanese), the Great Kanto earthquake", url: "https://ja.wikipedia.org/wiki/関東地震_(1923年)"}

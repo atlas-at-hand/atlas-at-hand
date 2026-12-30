@@ -2,7 +2,7 @@ id: mamluk-conquest-of-the-crusader-states
 name: Mamluk conquest of the crusader states
 start: "1265-02"
 end: "1291-08-14"
-tier: B
+tier: A
 summary: The campaigns in which the Mamluk sultans of Egypt and Syria, Baibars, Qalawun and al-Ashraf Khalil, conquered the remaining crusader states on the Syrian and Palestinian coast. Baibars took Caesarea, Arsuf, Safed, Jaffa and Antioch in 1265–1268 and Krak des Chevaliers in 1271; Qalawun took Tripoli in 1289; and the fall of Acre on 18 May 1291 was followed by the surrender of the last Frankish towns and castles on the mainland.
 countries: [il, lb, sy, tr, cy, eg]
 sides:
@@ -42,27 +42,32 @@ sources:
     url: https://en.wikipedia.org/wiki/Siege_of_Acre_(1291)
   - title: Crusader states (Wikipedia)
     url: https://en.wikipedia.org/wiki/Crusader_states
+  - title: Fall of Krak des Chevaliers (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Fall_of_Krak_des_Chevaliers
+  - title: "Al-Maqrizi, Histoire des sultans mamlouks de l’Égypte, translated by Étienne Quatremère, vol. I (Paris, 1837–1845)"
+    url: https://archive.org/details/b22006606_0001
   - title: Armenian Kingdom of Cilicia (Wikipedia)
     url: https://en.wikipedia.org/wiki/Armenian_Kingdom_of_Cilicia
 steps:
-  - title: Baibars
-    date: 1265–1271
+  - title: Caesarea, Arsuf and Safed
+    date: 1265–1266
     when: "1265-02"
-    borders: "1268-05-18"
+    borders: "1266-07"
     countries: [il, lb, sy, tr]
+    commanders: [baibars]
     body:
-      - After the Mamluks beat the Mongols at Ain Jalut in 1260, their commander Baibars murdered Sultan Qutuz and took the throne. Master of Egypt and Syria, he turned on the Frankish states, which were divided among themselves and had sometimes sided with the Mongols. In 1265 he took Caesarea and Arsuf, and in 1266 the Templar castle of Safed, whose garrison was killed after it had surrendered. In August 1266 his army crushed the Armenians of Cilicia at Mari, in the mountains north of Antioch, and sacked their towns.
-      - In 1268 Baibars took Jaffa in March and the castle of Beaufort in April, then marched north. Antioch, whose prince Bohemond VI was away in Tripoli, fell on 18 May 1268 after a siege of a few days. Much of its population was killed or enslaved, and the great city, a Frankish principality for 170 years, never recovered. In 1271 Baibars took the Hospitaller castle of Krak des Chevaliers and the Teutonic Knights’ castle of Montfort, and the arrival of the Lord Edward of England that year brought only a truce.
+      - After the Mamluks beat the Mongols at Ain Jalut in 1260, their commander Baibars and other emirs murdered Sultan Qutuz, and Baibars took the throne. Master of Egypt and Syria, he turned on the Frankish states, which were divided among themselves and had sometimes sided with the Mongols. On 26 February 1265 his men surprised Caesarea and climbed its walls on the iron pickets of their horses. The citadel gave up a week later. Baibars took a pick himself to help pull the walls down, and cut his hand. Arsuf fell at the end of April.
+      - In June 1266 he laid siege to the Templar castle of Safed. After six weeks the defenders asked for terms, and on 23 July they came out. Al-Maqrizi writes that they were searched, that weapons and hidden Muslim captives were found on them, and that Baibars had them all beheaded on a hill but two. In August his emirs crushed the Armenians of Cilicia at Mari, in the mountains north of Antioch, and sacked their towns.
     facts:
-      - [Safed surrenders, July 1266]
-      - [Antioch taken, 18 May 1268]
-      - [Krak des Chevaliers taken, 8 April 1271]
+      - [Caesarea taken, "26 February – 5 March 1265"]
+      - [Arsuf taken, late April 1265]
+      - [Safed surrenders, 23 July 1266]
     markers:
       - kind: taken
         side: ma
         name: Caesarea
-        date: March 1265
-        text: The town fell at once and the citadel after a week. Baibars had its walls demolished, as he did at most of the places he took.
+        date: 26 February – 5 March 1265
+        text: The town fell at once and the citadel after a week. Baibars had its walls demolished, as he did at most of the places he took on the coast.
         lonlat: [34.892, 32.5]
         lp: l
       - kind: taken
@@ -75,15 +80,42 @@ steps:
       - kind: taken
         side: ma
         name: Safed
-        date: July 1266
-        text: The Templar garrison surrendered on terms, but Baibars had the defenders executed on a hill near the castle.
+        date: 23 July 1266
+        text: The Templar garrison surrendered on terms, but Baibars had the defenders executed on a hill near the castle. He repaired the castle and kept it.
         lonlat: [35.498, 32.966]
       - kind: battle
         side: ma
         name: Battle of Mari
         date: 24 August 1266
-        text: A Mamluk army routed the Armenian forces in the Amanus mountains; one son of King Hethum I was killed and another captured.
+        text: A Mamluk army routed the Armenian forces in the Amanus mountains; one son of King Hethum I was killed and another captured. Baibars was not with it.
         lonlat: [36.4, 36.55]
+    arrows:
+      - side: ma
+        label: Baibars, 1265
+        phase: 1
+        via: [[34.45, 31.5], [34.75, 31.95], [34.87, 32.45]]
+      - side: ma
+        label: Baibars, 1266
+        phase: 2
+        via: [[34.55, 31.55], [34.95, 32.3], [35.15, 32.85], [35.45, 32.95]]
+      - side: ma
+        label: Baibars’s emirs
+        phase: 3
+        via: [[36.3, 33.55], [36.72, 34.75], [37.1, 36.1], [36.5, 36.55]]
+  - title: Jaffa, Beaufort and Antioch
+    date: March – May 1268
+    when: "1268-03-07"
+    borders: "1268-05-18"
+    countries: [il, lb, sy, tr]
+    commanders: [baibars]
+    body:
+      - In 1268 Baibars took Jaffa in March and the Templar castle of Beaufort in April. He sent the women and children of Beaufort to Tyre and handed the men over to his soldiers in irons. He then marched past Tripoli, where he had orchards cut down and churches destroyed, and went on by Homs and Hama. Nobody was told where he was going.
+      - On 15 May his army closed around Antioch, whose prince Bohemond VI was away in Tripoli. Talks lasted three days. On 18 May the Mamluks climbed the wall on the side of the mountain, and emirs held the gates so that nobody could flee. Much of the population was killed, and the rest were shared out as slaves. Al-Maqrizi puts the people of the city at more than 100,000, which is probably too many, and writes that an infant sold for twelve dirhams and a girl for five. Baibars had the citadel set on fire, and the city burned with it. A Frankish principality for 170 years, it never recovered.
+    facts:
+      - [Jaffa taken, 7 March 1268]
+      - [Beaufort taken, 15 April 1268]
+      - [Antioch taken, 18 May 1268]
+    markers:
       - kind: taken
         side: ma
         name: Jaffa
@@ -97,22 +129,79 @@ steps:
         date: 15 April 1268
         text: The Templar castle above the Litani river surrendered after ten days of bombardment.
         lonlat: [35.532, 33.324]
+      - kind: event
+        side: ma
+        name: Tripoli
+        date: May 1268
+        text: Baibars plundered the country around the city, but did not besiege it.
+        lonlat: [35.834, 34.437]
+        lp: l
       - kind: taken
         side: ma
         name: Antioch
         date: 18 May 1268
-        text: The city was stormed and sacked. Contemporaries wrote of tens of thousands killed or enslaved, and Baibars wrote to the absent Bohemond to describe the destruction.
+        text: The city was stormed, sacked and burned. A letter in Baibars’s name described the destruction to the absent Bohemond.
         lonlat: [36.161, 36.203]
+    arrows:
+      - side: ma
+        label: Baibars
+        phase: 1
+        via: [[34.76, 32.05], [35.15, 32.6], [35.45, 33.0], [35.53, 33.28]]
+      - side: ma
+        phase: 2
+        via: [[35.6, 33.35], [36.0, 33.75], [36.2, 34.2], [35.9, 34.42]]
+      - side: ma
+        phase: 3
+        via: [[35.95, 34.5], [36.65, 34.73], [36.75, 35.13], [36.45, 35.8], [36.2, 36.15]]
+  - title: Krak des Chevaliers and Montfort
+    date: February – July 1271
+    when: "1271-02"
+    borders: "1271-07"
+    countries: [sy, lb, il]
+    commanders: [baibars]
+    body:
+      - Louis IX of France, who had led a new crusade to Tunis, died there in August 1270, and Baibars had no more need to guard Egypt against him. In February 1271 he took the Templar castle of Safita and let its 700 men go. On 3 March he stood before Krak des Chevaliers, the strongest castle of the Hospitallers. Peasants of the country around had fled into its outer court. After a tower had been brought down the knights held out in the inner castle until a letter arrived, said to be from their master in Tripoli, that allowed them to give up. It is thought to have been a forgery.
+      - They left on 8 April. Baibars set his soldiers to repairing the castle, and later carried stones there himself. He took Akkar in May, made a truce of ten years with Bohemond VI of Tripoli when he heard that the Lord Edward of England had landed at Acre, and in June took Montfort, the castle of the Teutonic Knights, whose men were allowed to go to Acre.
+    facts:
+      - [Krak des Chevaliers taken, 8 April 1271]
+      - [Truce with Tripoli, "May 1271, for ten years"]
+      - [Montfort taken, June 1271]
+    link: { href: "#/war/ninth-crusade", text: Ninth Crusade }
+    markers:
+      - kind: taken
+        side: ma
+        name: Safita
+        date: February 1271
+        text: The Templars gave up their castle, Chastel Blanc, and 700 men left with their families under escort.
+        lonlat: [36.117, 34.821]
+        lp: l
       - kind: taken
         side: ma
         name: Krak des Chevaliers
         date: 8 April 1271
         text: After a month of siege and mining, the Hospitallers in the inner castle surrendered and were allowed to leave for Tripoli.
         lonlat: [36.295, 34.757]
+      - kind: taken
+        side: ma
+        name: Akkar
+        date: May 1271
+        text: The castle on the northern slope of Mount Lebanon surrendered after two weeks.
+        lonlat: [36.23, 34.53]
+      - kind: taken
+        side: ma
+        name: Montfort
+        date: June 1271
+        text: Miners dug under the walls, and the Teutonic Knights gave up. Baibars had the castle pulled down.
+        lonlat: [35.226, 33.045]
+        lp: l
     arrows:
       - side: ma
-        label: Baibars, 1268
-        via: [[34.76, 32.05], [35.3, 33.0], [35.6, 33.4], [36.15, 36.17]]
+        label: Baibars
+        phase: 1
+        via: [[36.3, 33.52], [36.5, 34.2], [36.55, 34.68], [36.32, 34.75]]
+      - side: ma
+        phase: 2
+        via: [[36.35, 34.45], [36.3, 33.6], [35.75, 33.1], [35.5, 32.97], [35.26, 33.04]]
   - title: Tripoli
     date: 1277–1289
     when: "1281"

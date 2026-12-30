@@ -1,0 +1,449 @@
+id: cabeza-de-vaca-1527
+name: Cabeza de Vaca’s walk across America
+kind: voyage
+checked: false
+summary: >-
+  In 1527 some 600 people sail from Spain under Pánfilo de Narváez to conquer Florida. Almost all of them are dead within two years. Four
+  men, one of them the enslaved African Estevanico, live for years among the Native peoples of Texas and then walk to Mexico, as healers,
+  handed on from one people to the next. In 1536 they meet Spaniards again, who are hunting for slaves.
+clock: false
+hypothetical: true
+start: 1527-06-17T08:00
+end: 1536-07-25T12:00
+view: {center: [-85, 26], size_km: [4400, 2900]}
+sides:
+  - {id: expedition, name: The expedition of Narváez, ink: blue}
+  - {id: natives, name: Native peoples, ink: orange}
+  - {id: slavers, name: The Spanish of New Galicia, ink: red}
+
+places:
+  - {name: Sanlúcar de Barrameda, at: [-6.35, 36.78]}
+  - {name: Santo Domingo, at: [-69.89, 18.47]}
+  - {name: Trinidad, at: [-79.98, 21.8]}
+  - {name: Landing in Florida, at: [-82.75, 27.8], text: "Probably on Boca Ciega Bay, near St. Petersburg."}
+  - {name: Apalachen, at: [-84.2, 30.48], text: "The town of the Apalachee, probably near Tallahassee."}
+  - {name: Bay of Horses, at: [-84.2, 30.08], text: "Here they build five boats and eat their horses. Probably near St. Marks."}
+  - {name: Malhado, at: [-95.2, 29.02], text: "The Island of Misfortune. In the reconstruction drawn here it lies just south-west of Galveston Island."}
+  - {name: River of nuts, at: [-96.95, 28.75], text: "Probably the lower Guadalupe, with its pecan trees."}
+  - {name: Prickly pear grounds, at: [-98.1, 27.75], text: "Probably near Alice in southern Texas."}
+  - {name: La Junta, at: [-104.4, 29.56], text: "Where the Conchos flows into the Rio Grande. People live here in solid houses and grow maize."}
+  - {name: Corazones, at: [-110.5, 28.75], text: "The town of hearts, in Sonora. Its place is uncertain."}
+  - {name: Culiacán, at: [-107.39, 24.8]}
+  - {name: Compostela, at: [-104.9, 21.24]}
+  - {name: Mexico City, at: [-99.13, 19.43]}
+
+units:
+  - id: fleet
+    side: expedition
+    name: The fleet of Narváez
+    type: ship
+    commander: narvaez
+    strength: 600
+    later: "The ships looked for the men for nearly a year, and then sailed on to Mexico."
+    track:
+      - {t: 1527-06-17T08:00, at: [-6.45, 36.75], note: "Five ships leave Spain, with some 600 people."}
+      - {t: 1527-06-26T12:00, at: [-15.2, 27.6]}
+      - {t: 1527-08-05T12:00, at: [-61.2, 15.6]}
+      - {t: 1527-08-12T12:00, at: [-69.9, 18.4], note: "Santo Domingo. More than 140 men stay behind here."}
+      - {t: 1527-09-26T12:00, at: [-69.9, 18.4]}
+      - {t: 1527-09-28T19:08, at: [-71.279, 17.487]}
+      - {t: 1527-10-02T20:36, at: [-74.204, 17.954]}
+      - {t: 1527-10-06T12:00, at: [-75.88, 19.93], note: "Santiago de Cuba. They take on people, weapons and horses."}
+      - {t: 1527-10-16T12:00, at: [-75.88, 19.93]}
+      - {t: 1527-10-22T12:00, at: [-77.75, 19.8], note: "Off Cape Cruz. Two ships go ahead, and the other four wait."}
+      - {t: 1527-11-02T20:00, at: [-77.75, 19.8]}
+      - {t: 1527-11-05T01:35, at: [-79.662, 21.312]}
+      - {t: 1527-11-05T12:00, at: [-79.99, 21.65], note: "The governor comes to Trinidad with four ships. The two that he sent ahead are lost."}
+      - {t: 1527-11-07T12:00, at: [-79.99, 21.65]}
+      - {t: 1527-11-10T12:00, at: [-80.45, 22.02], note: "Winter in the bay of Xagua, now Cienfuegos."}
+      - {t: 1528-02-22T12:00, at: [-80.45, 22.02], note: "400 men and 80 horses sail."}
+      - {t: 1528-02-26T12:00, at: [-82.5, 21.85], note: "They run onto the shoals and sit there for 15 days."}
+      - {t: 1528-03-13T12:00, at: [-82.5, 21.85]}
+      - {t: 1528-03-15T19:28, at: [-83.054, 21.987]}
+      - {t: 1528-03-23T14:04, at: [-84.946, 21.646]}
+      - {t: 1528-03-24T12:00, at: [-85.1, 21.8]}
+      - {t: 1528-03-30T02:25, at: [-83.562, 23.296]}
+      - {t: 1528-04-01T12:00, at: [-82.6, 23.3], note: "Off Havana a south wind blows them away to Florida."}
+      - {t: 1528-04-09T12:00, at: [-82.95, 27.7], note: "At anchor in a bay in Florida."}
+      - {t: 1528-05-01T12:00, at: [-82.95, 27.7], note: "The ships sail on along the coast with about 100 people, ten of them women."}
+      - {t: 1528-05-12T12:00, at: [-83.6, 28.6], state: gone}
+  - id: two-ships
+    side: expedition
+    name: The two ships sent ahead
+    type: ship
+    track:
+      - {t: 1527-10-22T14:00, at: [-77.77, 19.82]}
+      - {t: 1527-10-27T13:17, at: [-79.671, 21.321]}
+      - {t: 1527-10-28T12:00, at: [-79.99, 21.65], note: "They come to Trinidad, to fetch food."}
+      - {t: 1527-11-02T12:00, at: [-79.99, 21.65]}
+      - {t: 1527-11-03T06:00, at: [-79.99, 21.65], state: destroyed, note: "Lost with 60 men and 20 horses."}
+      - {t: 1527-11-10T12:00, at: [-79.99, 21.65], state: gone}
+  - id: march
+    side: expedition
+    name: The march to Apalachen
+    type: crowd
+    commander: narvaez
+    strength: 300
+    track:
+      - {t: 1528-05-01T14:00, at: [-82.72, 27.82], note: "300 men, 40 of them on horses. Each has two pounds of biscuit and half a pound of bacon."}
+      - {t: 1528-05-17T12:00, at: [-82.6, 28.95], note: "Across the Withlacoochee."}
+      - {t: 1528-06-17T12:00, at: [-82.95, 29.6], note: "The chief Dulchanchellin meets them, with many people who play on reed flutes."}
+      - {t: 1528-06-25T12:00, at: [-84.2, 30.48], note: "Apalachen has forty small houses, and maize. There is no gold."}
+      - {t: 1528-07-20T12:00, at: [-84.2, 30.48], note: "They leave, with many ill and the Apalachee shooting at them."}
+      - {t: 1528-07-29T12:00, at: [-84.25, 30.12], note: "Aute. The people have burned their town and gone."}
+      - {t: 1528-08-04T08:00, at: [-84.2, 30.09], note: "They begin to build boats."}
+      - {t: 1528-09-22T08:00, at: [-84.2, 30.09], state: gone}
+  - id: boats
+    side: expedition
+    name: The five boats
+    type: landing-craft
+    commander: narvaez
+    strength: 242
+    track:
+      - {t: 1528-09-22T10:00, at: [-84.19, 30.03], note: "242 men in five open boats. The sides stand less than a hand’s span out of the water."}
+      - {t: 1528-09-26T14:02, at: [-84.771, 29.513]}
+      - {t: 1528-09-29T12:00, at: [-85.35, 29.55]}
+      - {t: 1528-10-15T12:00, at: [-86.3, 30.3], note: "Their water bags of horse hide have rotted. They land for water and are often thirsty."}
+      - {t: 1528-10-27T12:00, at: [-87.25, 30.28], note: "A chief takes them in. In the night there is a fight, and all are hurt."}
+      - {t: 1528-10-30T12:00, at: [-88.05, 30.15], note: "A Greek, Theodoro, and an African go for water with some Native men. They do not come back."}
+      - {t: 1528-11-01T12:00, at: [-89.05, 28.95], note: "A great river pushes them out to sea with its current."}
+      - {t: 1528-11-04T06:25, at: [-92.254, 28.804]}
+      - {t: 1528-11-04T12:00, at: [-92.5, 28.9], note: "The boats lose each other."}
+      - {t: 1528-11-06T05:00, at: [-95.13, 29.0], state: destroyed, note: "A wave throws Cabeza de Vaca’s boat onto a beach."}
+      - {t: 1528-11-12T12:00, at: [-95.13, 29.0], state: gone}
+  - id: governors-boat
+    side: expedition
+    name: The governor’s boat
+    type: landing-craft
+    track:
+      - {t: 1528-11-03T12:00, at: [-91.0, 28.7], note: "The governor’s boat has the strongest rowers and pulls away."}
+      - {t: 1528-11-15T12:00, at: [-95.9, 28.45]}
+      - {t: 1528-11-20T22:00, at: [-96.35, 28.25], note: "Narváez sleeps in the boat, with two men. A north wind blows it out to sea."}
+      - {t: 1528-11-21T12:00, at: [-96.3, 27.9], state: gone}
+  - id: capoques
+    side: natives
+    name: The Capoques and the Han
+    type: crowd
+    track:
+      - {t: 1528-11-06T08:00, at: [-95.17, 29.03], note: "Three archers come to look, and then a hundred. They bring fish and roots."}
+      - {t: 1528-11-08T18:00, at: [-95.17, 29.03], note: "They carry the shipwrecked men home past four or five large fires, so that nobody freezes on the way."}
+      - {t: 1529-02-01T12:00, at: [-95.17, 29.03], note: "Half of them die of a disease of the bowels, probably brought by the strangers."}
+      - {t: 1532-11-01T12:00, at: [-95.17, 29.03]}
+      - {t: 1532-11-10T12:00, at: [-95.17, 29.03], state: gone}
+  - id: mariames
+    side: natives
+    name: The Mariames and the Yguases
+    short: Mariames
+    type: crowd
+    track:
+      - {t: 1532-12-15T12:00, at: [-96.95, 28.73], note: "They gather nuts on the river, and hold the strangers as slaves."}
+      - {t: 1533-05-01T12:00, at: [-96.95, 28.73]}
+      - {t: 1533-07-15T12:00, at: [-98.05, 27.8], note: "Many peoples come together for the prickly pears."}
+      - {t: 1533-10-01T12:00, at: [-98.05, 27.8]}
+      - {t: 1533-12-01T12:00, at: [-96.95, 28.73]}
+      - {t: 1534-05-01T12:00, at: [-96.95, 28.73]}
+      - {t: 1534-07-15T12:00, at: [-98.05, 27.8]}
+      - {t: 1534-10-01T12:00, at: [-98.05, 27.8], state: gone}
+  - id: avavares
+    side: natives
+    name: The Avavares
+    type: crowd
+    track:
+      - {t: 1534-09-20T12:00, at: [-98.4, 27.75], note: "They have heard of the four healers and give them a house and food."}
+      - {t: 1535-05-15T12:00, at: [-98.45, 27.8], state: gone}
+  - id: the-four
+    side: expedition
+    name: The four
+    type: crowd
+    strength: 4
+    track:
+      - {t: 1534-09-15T12:00, at: [-98.15, 27.75], note: "Four men slip away from the prickly pear grounds."}
+      - {t: 1534-09-20T12:00, at: [-98.4, 27.78], note: "On the first evening people come with headaches. Castillo makes the sign of the cross over them, and they say that the pain is gone."}
+      - {t: 1535-05-15T12:00, at: [-98.45, 27.8], note: "After eight months they go on."}
+      - {t: 1535-05-25T12:00, at: [-98.57, 27.5], note: "So hungry that they buy two dogs and eat them."}
+      - {t: 1535-06-10T12:00, at: [-99.1, 26.7], note: "Across a river as wide as the Guadalquivir at Seville, probably the Rio Grande."}
+      - {t: 1535-06-20T12:00, at: [-99.49, 25.97]}
+      - {t: 1535-06-25T12:00, at: [-99.86, 25.71], note: "They see mountains."}
+      - {t: 1535-07-05T12:00, at: [-100.5, 26.07]}
+      - {t: 1535-07-12T12:00, at: [-100.88, 26.43], note: "Somebody gives Dorantes a copper bell with a face on it. It comes from far away, where people work metal."}
+      - {t: 1535-07-20T12:00, at: [-101.42, 26.9], note: "Pine nuts with thin shells. Cabeza de Vaca cuts an old arrowhead out of a man’s chest."}
+      - {t: 1535-08-05T12:00, at: [-101.5, 28.03]}
+      - {t: 1535-08-12T12:00, at: [-102.0, 28.39], note: "Three or four thousand people walk with them."}
+      - {t: 1535-08-22T12:00, at: [-103.09, 28.81]}
+      - {t: 1535-09-01T12:00, at: [-103.78, 28.91]}
+      - {t: 1535-09-15T12:00, at: [-104.37, 29.5], note: "The first solid houses, at the meeting of two rivers."}
+      - {t: 1535-09-20T12:00, at: [-104.4, 29.55]}
+      - {t: 1535-09-28T12:00, at: [-104.88, 30.07], note: "Up the river for 17 days."}
+      - {t: 1535-10-04T12:00, at: [-105.28, 30.79]}
+      - {t: 1535-10-08T12:00, at: [-105.96, 31.12]}
+      - {t: 1535-10-14T12:00, at: [-106.53, 31.02], note: "West from the river, 17 days more."}
+      - {t: 1535-10-22T12:00, at: [-107.27, 30.51]}
+      - {t: 1535-11-02T12:00, at: [-108.08, 29.95], note: "Towns with maize, beans, cotton cloth and turquoises."}
+      - {t: 1535-11-20T12:00, at: [-108.96, 29.58]}
+      - {t: 1535-12-05T12:00, at: [-110.04, 29.27]}
+      - {t: 1535-12-20T12:00, at: [-110.5, 28.75], note: "Their hosts give them more than 600 hearts of deer."}
+      - {t: 1535-12-23T12:00, at: [-110.5, 28.75]}
+      - {t: 1536-01-05T12:00, at: [-110.2, 28.3], note: "Rain and high water hold them for 15 days. A man wears the buckle of a Spanish sword belt."}
+      - {t: 1536-01-20T12:00, at: [-110.2, 28.3]}
+      - {t: 1536-02-10T12:00, at: [-109.44, 27.32], note: "Burned villages. The people are hiding from slave hunters in the hills."}
+      - {t: 1536-02-28T12:00, at: [-108.67, 26.2]}
+      - {t: 1536-03-10T12:00, at: [-108.25, 25.6], note: "Fresh traces of Spanish horsemen."}
+      - {t: 1536-03-20T12:00, at: [-108.19, 25.5]}
+      - {t: 1536-03-30T12:00, at: [-107.45, 24.9]}
+      - {t: 1536-04-01T12:00, at: [-107.39, 24.8], note: "In San Miguel de Culiacán."}
+      - {t: 1536-05-15T08:00, at: [-107.39, 24.8], note: "South, for safety first with 20 horsemen, and then beside six Spaniards who drive 500 slaves."}
+      - {t: 1536-05-30T12:00, at: [-105.4, 22.3]}
+      - {t: 1536-06-06T12:00, at: [-104.9, 21.24], note: "Compostela. They can wear no clothes yet, and sleep on the floor."}
+      - {t: 1536-06-17T12:00, at: [-104.9, 21.24]}
+      - {t: 1536-06-28T12:00, at: [-103.35, 20.67]}
+      - {t: 1536-07-23T12:00, at: [-99.13, 19.43], note: "Mexico City, nine years after they left Spain."}
+      - {t: 1536-07-25T12:00, at: [-99.13, 19.43]}
+  - id: escort
+    side: natives
+    name: The people who go with them
+    type: crowd
+    track:
+      - {t: 1535-07-20T12:00, at: [-101.38, 26.92], note: "Each people brings the four to the next one, and takes what it finds in their houses."}
+      - {t: 1535-08-05T12:00, at: [-101.46, 28.05]}
+      - {t: 1535-08-12T12:00, at: [-101.96, 28.41], note: "Thousands walk with the four, hunt for them, and ask them to breathe on their food and bless it."}
+      - {t: 1535-08-22T12:00, at: [-103.05, 28.83], note: "Many fall ill, and eight die. All are afraid of the four."}
+      - {t: 1535-09-01T12:00, at: [-103.74, 28.93]}
+      - {t: 1535-09-10T12:00, at: [-104.2, 29.3], state: gone}
+      - {t: 1536-02-28T12:00, at: [-108.63, 26.22], note: "People who have fled from the slave hunters come down from the hills to the four."}
+      - {t: 1536-03-14T12:00, at: [-108.17, 25.53], note: "Some 600 come to the Spanish camp, with maize that they had buried."}
+      - {t: 1536-03-20T12:00, at: [-108.17, 25.53], note: "The four tell them to go home and sow their fields."}
+      - {t: 1536-03-28T12:00, at: [-108.5, 26.0], state: gone}
+  - id: alcaraz-men
+    side: slavers
+    name: Alcaraz’s horsemen
+    type: cavalry
+    strength: 20
+    commander: alcaraz
+    track:
+      - {t: 1536-03-05T12:00, at: [-108.15, 25.45], note: "They have found nobody to enslave for a long time. The land is empty."}
+      - {t: 1536-03-24T12:00, at: [-108.15, 25.45], state: gone}
+
+people:
+  - id: cabeza-de-vaca
+    name: Álvar Núñez Cabeza de Vaca
+    role: Treasurer of the expedition
+    side: expedition
+    track:
+      - {t: 1527-06-17T08:00, with: fleet}
+      - {t: 1527-10-22T14:00, with: two-ships}
+      - {t: 1527-11-02T10:00, at: [-79.98, 21.79], note: "Cabeza de Vaca goes ashore in Trinidad. An hour later the storm begins."}
+      - {t: 1527-11-07T12:00, with: fleet}
+      - {t: 1528-05-01T14:00, with: march}
+      - {t: 1528-09-22T10:00, with: boats}
+      - {t: 1528-11-06T08:00, at: [-95.17, 29.02], note: "Cabeza de Vaca lies naked on the beach, with a few men who still live."}
+      - {t: 1529-04-01T12:00, at: [-95.17, 29.02], note: "Cabeza de Vaca is ill on the mainland when the others leave. He digs roots from the water for his masters until his fingers bleed."}
+      - {t: 1530-02-01T12:00, at: [-95.45, 29.15], note: "Cabeza de Vaca flees to the Charruco in the woods and becomes a trader."}
+      - {t: 1530-08-01T12:00, at: [-95.9, 30.3], note: "Inland Cabeza de Vaca trades shells and sea beads for hides, red earth and flint."}
+      - {t: 1531-01-01T12:00, at: [-95.17, 29.02], note: "Cabeza de Vaca asks Lope de Oviedo again to come away with him."}
+      - {t: 1531-08-01T12:00, at: [-95.9, 30.3]}
+      - {t: 1532-11-01T12:00, at: [-95.17, 29.02], note: "At last Oviedo comes. Cabeza de Vaca carries him over the water, because he cannot swim."}
+      - {t: 1532-11-20T12:00, at: [-96.1, 28.75]}
+      - {t: 1532-12-05T12:00, at: [-96.7, 28.6]}
+      - {t: 1532-12-15T12:00, at: [-96.95, 28.73], note: "Cabeza de Vaca meets Dorantes, Castillo and Estevanico, whom he had thought dead."}
+      - {t: 1533-05-01T12:00, with: mariames}
+      - {t: 1534-09-15T12:00, with: the-four}
+    later: "He was back in Spain in 1537 and wrote down what he had seen for the king. The book was printed in 1542. He wrote that Native people “must be won by kindness, which is a way certain, and no other is”."
+  - id: estevanico
+    name: Estevanico
+    role: An African from Azemmour in Morocco, the slave of Dorantes
+    side: expedition
+    track:
+      - {t: 1527-06-17T08:00, with: fleet}
+      - {t: 1528-05-01T14:00, with: march}
+      - {t: 1528-09-22T10:00, with: boats}
+      - {t: 1528-11-06T08:00, at: [-95.24, 29.0]}
+      - {t: 1529-04-01T12:00, at: [-95.24, 29.0], note: "Estevanico and a dozen others set out along the coast."}
+      - {t: 1529-04-20T12:00, at: [-96.4, 28.6], note: "Most of them have drowned or starved. Those left are taken as slaves."}
+      - {t: 1530-04-01T12:00, at: [-96.95, 28.73]}
+      - {t: 1532-12-15T12:00, with: mariames}
+      - {t: 1534-09-15T12:00, with: the-four}
+      - {t: 1534-09-18T12:00, with: the-four, note: "Smoke ahead. Estevanico goes first and brings back a man who shows them the way."}
+      - {t: 1535-09-08T12:00, at: [-104.2, 29.35], note: "Estevanico goes ahead with Castillo to look for the people in the solid houses."}
+      - {t: 1535-09-15T12:00, with: the-four}
+      - {t: 1536-03-12T12:00, with: the-four, note: "Estevanico, Cabeza de Vaca and eleven Native men follow the traces of the horsemen."}
+    later: "He was the property of Dorantes again in Mexico, and then went to the viceroy. In 1539 he was sent north as the guide of the friar Marcos de Niza, and was the first from the Old World to reach the Zuni town of Hawikuh. By most accounts he was killed there."
+  - id: dorantes
+    name: Andrés Dorantes
+    role: A captain
+    side: expedition
+    track:
+      - {t: 1527-06-17T08:00, with: fleet}
+      - {t: 1528-05-01T14:00, with: march}
+      - {t: 1528-09-22T10:00, with: boats}
+      - {t: 1528-11-06T08:00, at: [-95.24, 29.0]}
+      - {t: 1529-04-01T12:00, at: [-95.24, 29.0]}
+      - {t: 1529-04-20T12:00, at: [-96.4, 28.6]}
+      - {t: 1530-04-01T12:00, at: [-96.95, 28.73]}
+      - {t: 1532-12-15T12:00, with: mariames}
+      - {t: 1534-09-15T12:00, with: the-four}
+    later: "He stayed in Mexico and married there."
+  - id: castillo
+    name: Alonso del Castillo
+    role: A captain
+    side: expedition
+    track:
+      - {t: 1527-06-17T08:00, with: fleet}
+      - {t: 1528-05-01T14:00, with: march}
+      - {t: 1528-09-22T10:00, with: boats}
+      - {t: 1528-11-06T08:00, at: [-95.24, 29.0]}
+      - {t: 1529-04-01T12:00, at: [-95.24, 29.0]}
+      - {t: 1529-04-20T12:00, at: [-96.4, 28.6]}
+      - {t: 1530-04-01T12:00, at: [-96.95, 28.73]}
+      - {t: 1532-12-15T12:00, with: mariames}
+      - {t: 1534-09-15T12:00, with: the-four}
+      - {t: 1535-09-08T12:00, at: [-104.2, 29.35]}
+      - {t: 1535-09-15T12:00, with: the-four}
+    later: "He too stayed in Mexico."
+  - id: narvaez
+    name: Pánfilo de Narváez
+    role: Governor, with the king’s leave to conquer Florida
+    side: expedition
+    track:
+      - {t: 1527-06-17T08:00, with: fleet}
+      - {t: 1528-05-01T14:00, with: march}
+      - {t: 1528-09-22T10:00, with: boats}
+      - {t: 1528-11-03T12:00, with: governors-boat}
+    events:
+      - {t: 1528-11-21T06:00, kind: killed, text: "Narváez is gone with his boat, and nobody sees him again."}
+  - id: alcaraz
+    name: Diego de Alcaraz
+    role: Captain of the slave hunters
+    side: slavers
+    track:
+      - {t: 1536-03-05T12:00, with: alcaraz-men}
+    events:
+      - {t: 1536-03-24T08:00, kind: leaves}
+  - id: diaz
+    name: Melchior Díaz
+    role: Mayor and captain of Culiacán
+    side: slavers
+    track:
+      - {t: 1536-03-28T12:00, at: [-107.39, 24.8], note: "Díaz comes out to meet the four at night, and weeps with them."}
+      - {t: 1536-05-15T08:00, at: [-107.39, 24.8]}
+    events:
+      - {t: 1536-05-16T12:00, kind: leaves}
+
+moments:
+  - t: 1527-06-17T08:00
+    title: Five ships for Florida
+    view: {center: [-36, 30], size_km: [7600, 5000]}
+    body:
+      - "In June 1527 five ships leave Spain with some 600 people. Pánfilo de Narváez leads them. The king has given him leave to conquer the coast from Florida to Mexico. Nobody has asked the many peoples who live there."
+      - "Álvar Núñez Cabeza de Vaca is the treasurer. He will write down what happens. The captain Andrés Dorantes has a slave with him, an African from Azemmour in Morocco. The Spaniards call him Estevanico, little Stephen."
+    doubt: "The first edition of the report has 27 June, the second 17 June."
+  - t: 1527-11-02T12:00
+    title: The hurricane
+    view: {center: [-79.5, 21.4], size_km: [900, 600]}
+    body:
+      - "In Santo Domingo more than 140 men have had enough and stay. In Cuba two of the ships go ahead to Trinidad for food. There a hurricane comes in from the sea. Cabeza de Vaca is on land, where houses and churches fall, and hears all night the sound of voices, bells and flutes, as it seems to him."
+      - "In the morning a ship’s boat hangs in a tree. The two ships are gone, with 60 men and 20 horses. Narváez waits out the winter in Cuba."
+    doubt: "The day is estimated from what the report says before and after."
+  - t: 1528-04-10T12:00
+    title: A bay in Florida
+    view: {center: [-82.8, 27.9], size_km: [240, 160]}
+    body:
+      - "In April 1528 they land in a bay whose people have fled in the night. Narváez takes the land for the king. The people come back and make signs that the strangers should leave. In their houses the Spaniards find a little gold, and are told by signs that there is much of it far away, in Apalachen."
+      - "So Narváez wants to march inland and send the ships ahead along the coast. Cabeza de Vaca speaks against it: nobody knows where they are, they have hardly any food, and nobody can speak with the people. On 1 May 300 men set out. They never see the ships again."
+    doubt: "The report says that they landed on Good Friday, and counts from Tuesday 12 April. In 1528 Easter Day itself was 12 April, so that cannot be right. This story takes Good Friday, 10 April."
+  - t: 1528-06-25T12:00
+    title: Apalachen
+    view: {center: [-83.7, 30.3], size_km: [440, 293]}
+    body:
+      - "After eight weeks through woods and swamps they are in Apalachen. It has forty houses of straw, and maize. The men are out. The Spaniards take the town with its women and children. They let these go, but keep a chief as a hostage."
+      - "The Apalachee fight back. They shoot from behind trees and out of the lakes, with bows as thick as an arm. After 25 days the Spaniards give up and go to the sea, with a third of them ill."
+    doubt: "The places are those that most researchers name. None has been proved."
+  - t: 1528-09-20T12:00
+    title: Boats out of shirts and stirrups
+    view: {center: [-84.25, 30.15], size_km: [130, 87]}
+    body:
+      - "There is no ship at the coast, and nobody who can build one. They do it all the same. Stirrups, spurs and crossbows become nails and saws, shirts become sails, and the tails of the horses ropes. Every third day they kill a horse and eat it."
+      - "There is one carpenter. In seven weeks they have five boats. More than 40 men have died of illness and hunger. On 22 September the last 242 climb in and row west. None of them knows how to sail."
+    facts: [["Length of a boat", "22 cubits, about 10 m"]]
+  - t: 1528-11-01T12:00
+    title: Each for himself
+    view: {center: [-90, 29.4], size_km: [900, 600]}
+    body:
+      - "For six weeks they follow the coast, with raw maize and too little water. Then a river comes out of the land that is so strong that it pushes them out to sea. It is the Mississippi. They drink from it in the middle of the waves."
+      - "The boats drift apart. Narváez has the strongest rowers. Cabeza de Vaca calls to him for a rope, and the governor answers that each should “do what he thought best to save his own life”. Then he rows off."
+  - t: 1528-11-06T08:00
+    title: They weep with them
+    view: {center: [-95.25, 29.05], size_km: [90, 60]}
+    body:
+      - "On 6 November 1528 a wave throws Cabeza de Vaca’s boat onto an island. The people there bring fish and roots. When the Spaniards try to go on, the boat turns over, three men drown, and the others stand naked in the winter wind. The islanders sit down with them and weep, for more than half an hour. Then they carry them home."
+      - "Dorantes, Castillo and Estevanico have been washed up close by. Of 80 men 15 live to see the spring. On the mainland five Spaniards, cut off from the rest, eat their dead one after the other. The islanders are horrified."
+    facts: [["Alive in the spring", "15 of 80"]]
+    doubt: "The report calls the island Malhado, misfortune. Here it is taken for the land beside San Luis Pass, south-west of Galveston Island."
+  - t: 1529-02-01T12:00
+    title: Healers, slaves, traders
+    view: {center: [-95.7, 29.3], size_km: [260, 173]}
+    body:
+      - "Half of the islanders die of a disease. Some want to kill the strangers for it. One man says: if they had such power, they would not have let their own people die. They live. But who eats must work, and the hosts tell them to heal the sick. So they blow on them, make the sign of the cross and pray."
+      - "In spring a dozen men go on along the coast. Cabeza de Vaca is too ill. He becomes a slave, flees, and then trades between the coast and the woods with shells and flint. As a trader he can go where he likes, and is fed. Each year he comes back for Lope de Oviedo, who dares not leave."
+    doubt: "The report has few dates for these years. Most here are estimates."
+  - t: 1532-12-15T12:00
+    title: The river of nuts
+    view: {center: [-97.3, 28.65], size_km: [330, 220]}
+    body:
+      - "In the winter of 1532 Cabeza de Vaca meets three men whom he had thought dead: Dorantes, Castillo and Estevanico. The Mariames and Yguases hold them as slaves. Oviedo has turned back in fear, and nothing more is heard of him."
+      - "They hear what became of the others. Narváez was blown out to sea in his boat. The men of two boats starved on the coast, and those of the last were killed. The four want to flee together, when the peoples meet in summer to eat prickly pears. In 1533 a quarrel parts them. They wait another year."
+    doubt: "Some count this winter as 1532, others as 1533. The Mariames often went hungry themselves, as the report shows."
+  - t: 1534-09-15T12:00
+    title: The escape
+    view: {center: [-98.3, 27.8], size_km: [150, 100]}
+    body:
+      - "In September 1534 they get away, naked and barefoot. The first evening they see smoke. Estevanico goes ahead and finds the people. These are the Avavares, who have heard of healers. They take the four in for eight months."
+      - "Castillo and Cabeza de Vaca pray over the sick, and later Dorantes and Estevanico do too. A man who was taken for dead gets up again. People come from far away and call them children of the sun."
+    doubt: "What they healed, and how, is known only from their own report. Cabeza de Vaca took it for the work of God."
+  - t: 1535-06-10T12:00
+    title: Over the great river
+    view: {center: [-100.6, 27.2], size_km: [620, 415]}
+    body:
+      - "In early summer 1535 they go on. Each people brings them to the next one with dancing and gourd rattles, and takes from its houses whatever it likes. Those who have been robbed do the same at the next place. Three or four thousand people walk along."
+      - "They could make for the Spanish on the coast of Mexico. They turn inland. Cabeza de Vaca writes that the people of the coast are hostile and those of the interior kinder, and that the four want to be able to tell of the country if they ever get home."
+    doubt: "The way is disputed. This map draws the one of Alex Krieger, who leads them over the lower Rio Grande into Mexico and back to it at La Junta. Older books take them right across Texas and New Mexico. Krieger’s way fits the pine nuts with thin shells, which grow near Monclova."
+  - t: 1535-09-08T12:00
+    title: Estevanico goes ahead
+    view: {center: [-104.3, 29.9], size_km: [330, 220]}
+    body:
+      - "Where two rivers meet, Estevanico and Castillo find people who live in solid houses and grow beans, squashes and maize. It has not rained for two years, and they ask the four to call the rain."
+      - "The Spaniards speak little with the people, to keep their standing. Estevanico does it for them. “The negro was in constant conversation”, writes Cabeza de Vaca, and he asked about the ways, the towns and whatever they wanted to know. By the end they know six languages between them, and signs for the rest."
+  - t: 1535-12-20T12:00
+    title: The town of hearts
+    view: {center: [-109.3, 29.3], size_km: [560, 375]}
+    body:
+      - "For weeks now the way has gone from town to town, past fields, through what will be Chihuahua and Sonora. The people give them cotton cloth, turquoises and coral beads. In one town they get more than 600 opened hearts of deer, and call it Corazones, hearts."
+      - "A day further on Castillo sees a man with a buckle from a sword belt round his neck. Where does it come from? From men with beards, who came with horses and lances and killed two people."
+  - t: 1536-03-12T12:00
+    title: The horsemen
+    view: {center: [-108.3, 25.7], size_km: [260, 173]}
+    body:
+      - "The land is fertile, and empty. The villages are burned. People live in the hills on bark and roots, because Spanish slave hunters take everybody whom they can catch. Then Cabeza de Vaca and Estevanico, with eleven Native men, meet four Spaniards on horses. They stare at him and cannot speak."
+      - "Their captain, Diego de Alcaraz, asks for food, and then wants to enslave the 600 people who have brought it. The four quarrel with him. He tells the people that these four are Spaniards too, and of no account. They do not believe it. “We healed the sick, they killed the sound”, they say: “we had come naked and barefooted, while they had arrived in clothing and on horses with lances”."
+    doubt: "This is how Cabeza de Vaca tells it. What the people said themselves, nobody wrote down."
+  - t: 1536-07-23T12:00
+    title: Mexico City
+    view: {center: [-103.5, 21.8], size_km: [1300, 870]}
+    body:
+      - "Alcaraz sends the four away and goes on hunting for slaves. In Culiacán the mayor Melchior Díaz asks them to call the people back from the hills. They come and build their houses again, on the promise that nobody will harm them."
+      - "In July the viceroy and Cortés receive the four in Mexico City. Cabeza de Vaca is thanked, and Estevanico is a slave again. The report that the first will write for the king ends with their four names. Of the last it says: “The fourth, called Estevanico, is an Arabian black, native of Açamor”."
+    facts: [["Survivors of the march", "4 of 300"], ["Way since Malhado", "about 4,000 km"]]
+
+notes:
+  - "Nearly all of this comes from one book, the report that Cabeza de Vaca wrote for the king. It was read in the English translation of Buckingham Smith, as edited by Frederick Hodge in 1907. The quotations are from there, with the spelling as printed."
+  - "The way through Texas and Mexico is disputed. The map draws that of Alex D. Krieger, as Donald Chipman describes it in 1987, with the prickly pear grounds near Alice in Texas. The lines between the places, and most dates between 1529 and 1536, are estimates."
+  - "The peoples whom the report names lived on in the land for generations. Many of the coast and of southern Texas have no descendants today who bear their names. The report is one of the few texts that tell of them."
+  - "Estevanico is known only from what others wrote about him. In Spanish papers he is also Esteban."
+  - "Dates are in the Julian calendar, as in the report."
+
+sources:
+  - {title: "The Narrative of Álvar Núñez Cabeza de Vaca, translated by Buckingham Smith, in: Spanish Explorers in the Southern United States (1907)", url: "https://www.gutenberg.org/ebooks/42841"}
+  - {title: "Donald E. Chipman, In Search of Cabeza de Vaca’s Route across Texas, Southwestern Historical Quarterly 91 (1987)", url: "https://www.latinamericanstudies.org/colonial/cabezadevaca.pdf"}
+  - {title: "Donald W. Olson and others, Piñon Pines and the Route of Cabeza de Vaca, Southwestern Historical Quarterly 101 (1997)", url: "https://exhibits.library.txstate.edu/cabeza/pdfs/the_route/pinon_pines_route.pdf"}
+  - {title: "Wikipedia, Álvar Núñez Cabeza de Vaca", url: "https://en.wikipedia.org/wiki/Álvar_Núñez_Cabeza_de_Vaca"}
+  - {title: "Wikipedia, Narváez expedition", url: "https://en.wikipedia.org/wiki/Narváez_expedition"}
+  - {title: "Wikipedia, Esteban de Dorantes", url: "https://en.wikipedia.org/wiki/Esteban_de_Dorantes"}
