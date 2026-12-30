@@ -1247,7 +1247,8 @@ function outline(out: Solids, shape: Of<'outline'>, look: Look, { at, outline: r
   for (const [outer, ...holes] of rings) {
     if (!outer) continue;
     if (look === 'ruin') {
-      ragged(out, outer, 0, shape.height, S.brick, 1.5, Math.round(outer[0]![0] * 10));
+      // Walls of cut stone, as those of the General Post Office in Dublin, leave ruins of stone.
+      ragged(out, outer, 0, shape.height, shape.wall === 'travertine' ? S.travertine : S.brick, 1.5, Math.round(outer[0]![0] * 10));
       continue;
     }
     for (const ring of [outer, ...holes]) {
