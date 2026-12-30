@@ -64,14 +64,14 @@ def laid_out(found: list[Quarter], closed: BaseGeometry, gardens: list[dict], bu
              rng: np.random.Generator, lot: float = LOT, block: float = 3900, lasts: tuple[int, int] = LASTS,
              rank: Callable[[Quarter, shapely.Polygon, float], float] | None = None,
              ranks: Callable[[Quarter, list[shapely.Polygon], np.random.Generator], np.ndarray] | None = None,
-             gap: float | None = None) -> list[Building]:
+             gap: float | None = None, shortest: int = 12) -> list[Building]:
     """Houses on the lots of the quarters. Nothing stands on `closed` land, or in a garden while there was one.
 
     `build` makes a house from its quarter, its lot and its years. The age that a house belongs to ends with it, so no
     house lasts far beyond one of `turns`. A lot's rank is drawn by chance, unless `ranks` gives those of a quarter's lots
     at once, between 0 and 1, so that a quarter can fill in the order that it grew. `rank` can then change a lot's rank,
     for example so that the lots along a lane fill first. `gap` is the width of the alleys between blocks, else 5 metres,
-    or 12 between the large lots of palaces.
+    or 12 between the large lots of palaces. A house that would stand for fewer than `shortest` years is left out.
     """
     parks = [(place.year(g["from"]), place.year(g["to"]), prep(place.area(g["area"]))) for g in gardens]
     out: list[Building] = []
@@ -91,7 +91,7 @@ def laid_out(found: list[Quarter], closed: BaseGeometry, gardens: list[dict], bu
                             end = min(end, garden_from)
                         elif start < garden_to:
                             start = garden_to
-                while end - start >= 12:
+                while end - start >= shortest:
                     until = end if end - start < lasts[1] else start + int(rng.integers(*lasts))
                     for turn in turns:
                         if start < turn - 30 < until:
