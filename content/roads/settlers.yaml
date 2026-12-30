@@ -1,0 +1,50 @@
+# Where settlers from overseas founded today's towns, far from where people lived before.
+#
+# The atlas estimates old ways by joining today's towns along today's roads (pipeline/src/atlas/derivations/old_ways.py).
+# Here that says nothing about the time before the settlers. People had trails here for thousands of years, but no source
+# has a map of them all, and they did not run between towns that did not exist yet. So an estimated way begins in these
+# areas only when the settlers' farms had reached the land along it. A trail that a source describes belongs in
+# content/routes/.
+#
+# from: the year of the first lasting settlement. No estimated way is older.
+# fields_km2: how many square kilometres of fields a cell of 5 minutes (HYDE 3.3) holds once the settlers' farms are there.
+#   Higher where people farmed before them, whose fields HYDE has too, and lower where most settlers kept cattle.
+# border: longitude and latitude around the area. It runs over the sea where no other land lies near.
+# note: says what the years rest on and which are guesses.
+
+areas:
+  - name: United States and Canada
+    from: 1607
+    fields_km2: 3
+    border: [[-117.12, 32.53], [-114.72, 32.72], [-114.81, 32.5], [-111.07, 31.33], [-108.21, 31.33], [-108.21, 31.78], [-106.53, 31.78], [-104.9, 30.6], [-104.4, 29.57], [-103.15, 28.98], [-102.4, 29.77], [-101.4, 29.77], [-100.3, 28.3], [-99.5, 27.5], [-99.1, 26.4], [-97.14, 25.95], [-83, 24.2], [-79.9, 24.8], [-79.3, 27.5], [-50, 40], [-50, 84], [-179, 84], [-179, 50]]
+    note: >-
+      Jamestown was founded in 1607. The Spanish came earlier to Florida (1565) and New Mexico (1598), where only trade routes show until then. With 3 square kilometres the land around Indianapolis counts as settled from about 1818, around Des Moines from 1842 and around Fargo from 1877, close to when they were founded. Around Boston and Philadelphia it is later than the settlers came, by up to a century.
+    sources:
+      - "Jamestown, Virginia (Wikipedia), https://en.wikipedia.org/wiki/Jamestown,_Virginia"
+
+  - name: Brazil, Paraguay and the lowlands of Bolivia
+    from: 1532
+    fields_km2: 1
+    border: [[-51.6, 4.4], [-60, 5], [-70, 1], [-73, -7], [-70.5, -10], [-66, -11], [-62.5, -17], [-64, -19], [-62.6, -22.2], [-57.7, -25.4], [-58.6, -27.3], [-55.9, -27.4], [-54.6, -25.6], [-53.8, -27.1], [-57.6, -30.2], [-53.4, -33.7], [-50, -36], [-34, -25], [-33, 4]]
+    note: >-
+      São Vicente, the first town of Brazil, was founded in 1532. With 1 square kilometre the land around São Paulo counts as settled from about 1785 and around Belo Horizonte from 1800, later than the settlers came. The Guaraní and others had long paths here, such as the Peabiru, whose course is debated.
+    sources:
+      - "São Vicente, São Paulo (Wikipedia), https://en.wikipedia.org/wiki/São_Vicente,_São_Paulo"
+
+  - name: Argentina, Uruguay and Patagonia
+    from: 1580
+    fields_km2: 3
+    border: [[-64, -19.05], [-64, -24], [-63.8, -28.5], [-65.5, -30.5], [-66.5, -33], [-68, -34], [-70, -35.5], [-71.2, -37.2], [-73.5, -37.2], [-76, -38], [-76, -56.5], [-60, -56.5], [-50, -36], [-53.4, -33.7], [-57.6, -30.2], [-53.8, -27.1], [-54.6, -25.6], [-55.9, -27.4], [-58.6, -27.3], [-57.7, -25.4], [-62.6, -22.2]]
+    note: >-
+      Buenos Aires was founded for good in 1580. The land around it counts as settled from about 1755, and most of the Pampas only when wheat came in the late 19th century. Until then people kept cattle there and few lived there, and the best known of their ways are among the trade routes. The Andes and the farming valleys at their foot are left out, since many of their towns and roads are older. So is Chile north of the Biobío.
+    sources:
+      - "Buenos Aires (Wikipedia), https://en.wikipedia.org/wiki/Buenos_Aires"
+
+  - name: Australia and New Zealand
+    from: 1788
+    fields_km2: 2
+    border: [[112, -9.5], [141, -9.8], [146, -9.8], [155, -20], [180, -33], [180, -53], [112, -53]]
+    note: >-
+      The British founded Sydney in 1788. With 2 square kilometres the land around it counts as settled from about 1824, around Melbourne from 1839 and around Adelaide from 1843. Aboriginal people had ways across the whole continent, and Māori across New Zealand, which the atlas does not have except for some trade routes.
+    sources:
+      - "First Fleet (Wikipedia), https://en.wikipedia.org/wiki/First_Fleet"
