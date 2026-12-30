@@ -1,0 +1,619 @@
+id: fall-of-baghdad-1258
+name: The fall of Baghdad
+kind: event
+checked: false
+city: baghdad
+streets: true
+passages:   # gates that the 3D city shows closed: Kalwadha, Halba and Sultan, and the breach by the Ajami Tower
+  - [[44.41150, 33.33060], [44.41420, 33.32960]]
+  - [[44.41170, 33.34110], [44.41420, 33.34100]]
+  - [[44.39070, 33.35330], [44.39110, 33.35560]]
+  - [[44.41270, 33.33440], [44.41540, 33.33420]]
+war: siege-of-baghdad-1258
+step: 2
+summary: >-
+  In the winter of 1258 a Mongol army under Hülegü, a grandson of Genghis Khan, takes Baghdad, the seat of the caliphs for five hundred years.
+  The caliph gives himself up after twelve days of attack. The city is then plundered for a week, and more people are killed than anyone could count.
+  Most of the tales told about it since were written much later: the traitor, the black river, the caliph starved among his gold.
+start: 1257-09-25T10:00
+end: 1281-10-01T12:00
+view: {center: [44.4000, 33.3400], height: 4200, tilt: 55, heading: 0}
+sides:
+  - {id: city, name: People of Baghdad, ink: blue}
+  - {id: caliph, name: The caliph and his men, ink: green}
+  - {id: mongols, name: Hülegü’s army, ink: red}
+  - {id: fire, name: Fire and water, ink: orange}
+
+places:
+  - {name: The caliph’s palaces, at: [44.39720, 33.33333], text: "A walled town of palaces and gardens beside the Tigris."}
+  - {name: Mustansiriya, at: [44.38970, 33.33860], text: "A college of law, with a library and a hospital, 24 years old. It still stands."}
+  - {name: Karkh, at: [44.38300, 33.33400], text: "The quarter on the west bank where many Shia live."}
+  - {name: Ajami Tower, at: [44.41380, 33.33450], text: "The lowest tower of the wall. The place is approximate."}
+  - {name: Kalwadha Gate, at: [44.41289, 33.33012], text: "The southern gate."}
+  - {name: Halba Gate, at: [44.41284, 33.34105], text: "The gate in the east."}
+  - {name: Sultan Gate, at: [44.39083, 33.35417], text: "The northern gate."}
+  - {name: Church of the Third Bazaar, at: [44.39050, 33.34550], text: "A church of the eastern Christians. The place is a guess, by the Tuesday market."}
+  - {name: Shrine of al-Kadhimiya, at: [44.33811, 33.38003], text: "The tombs of two imams whom the Shia revere."}
+  - {name: Hülegü’s camp, at: [44.42700, 33.33500], text: "East of the city, opposite the Ajami Tower. The place is approximate."}
+
+units:
+  # The outlines of the fires and of the water are estimates.
+  - id: flood
+    side: fire
+    name: Water from the canal
+    type: flood
+    track:
+      - {t: 1258-01-17T00:30, at: [44.33650, 33.35400], facing: 0, frontage_m: 200, depth_m: 120, state: engaged, note: "The Mongols have cut the bank of a canal. Water runs through the dark into the camp."}
+      - {t: 1258-01-17T04:00, at: [44.33750, 33.35150], frontage_m: 800, depth_m: 650}
+      - {t: 1258-01-17T18:00, at: [44.33750, 33.35150], frontage_m: 850, depth_m: 700, state: routed}
+      - {t: 1258-01-20T12:00, at: [44.33750, 33.35150], frontage_m: 600, depth_m: 500, state: gone}
+  - id: pontoon-south
+    side: mongols
+    name: Boats across the Tigris
+    short: Barrier
+    type: floats
+    track:
+      - {t: 1258-01-23T12:00, at: [44.40630, 33.32250], facing: 135, frontage_m: 290, depth_m: 12, note: "Boats, chains and catapults on the banks close the river below the city."}
+      - {t: 1258-02-20T12:00, at: [44.40630, 33.32250], facing: 135, frontage_m: 290, depth_m: 12, state: gone}
+  - id: pontoon-north
+    side: mongols
+    name: Boats across the river in the north
+    named: false
+    type: floats
+    track:
+      - {t: 1258-01-23T12:00, at: [44.37120, 33.34800], facing: 0, frontage_m: 210, depth_m: 12, note: "The river is closed above the city too."}
+      - {t: 1258-02-20T12:00, at: [44.37120, 33.34800], facing: 0, frontage_m: 210, depth_m: 12, state: gone}
+  - id: fire-mosque
+    side: fire
+    name: The caliphs’ mosque
+    type: fire
+    track:
+      - {t: 1258-02-13T12:00, at: [44.39791, 33.33889], facing: 0, frontage_m: 40, depth_m: 40, state: engaged, note: "The great mosque of the caliphs burns, as most mosques of the city do in this week."}
+      - {t: 1258-02-14T06:00, at: [44.39791, 33.33889], frontage_m: 110, depth_m: 100}
+      - {t: 1258-02-15T12:00, at: [44.39791, 33.33889], frontage_m: 110, depth_m: 100, state: destroyed}
+      - {t: 1258-02-19T12:00, at: [44.39791, 33.33889], state: gone}
+  - id: fire-east
+    side: fire
+    name: Houses by the eastern wall
+    named: false
+    type: fire
+    track:
+      - {t: 1258-02-13T08:40, at: [44.40900, 33.33700], facing: 0, frontage_m: 60, depth_m: 50, state: engaged, note: "Houses near the breach are set on fire."}
+      - {t: 1258-02-14T09:00, at: [44.40850, 33.33720], frontage_m: 260, depth_m: 220}
+      - {t: 1258-02-16T12:00, at: [44.40850, 33.33720], frontage_m: 260, depth_m: 220, state: destroyed}
+      - {t: 1258-02-20T06:00, at: [44.40850, 33.33720], state: gone}
+  - id: fire-north
+    side: fire
+    name: Houses in the north
+    named: false
+    type: fire
+    track:
+      - {t: 1258-02-14T10:00, at: [44.39700, 33.35000], facing: 0, frontage_m: 60, depth_m: 50, state: engaged}
+      - {t: 1258-02-15T10:00, at: [44.39700, 33.34980], frontage_m: 260, depth_m: 200}
+      - {t: 1258-02-17T12:00, at: [44.39700, 33.34980], frontage_m: 260, depth_m: 200, state: destroyed}
+      - {t: 1258-02-20T06:00, at: [44.39700, 33.34980], state: gone}
+  - id: fire-shrine
+    side: fire
+    name: The shrine of the imams
+    named: false
+    type: fire
+    track:
+      - {t: 1258-02-15T09:00, at: [44.33811, 33.38003], facing: 0, frontage_m: 40, depth_m: 40, state: engaged, note: "The shrine of the two imams at al-Kadhimiya burns, although many Shia have submitted."}
+      - {t: 1258-02-15T20:00, at: [44.33811, 33.38003], frontage_m: 90, depth_m: 80}
+      - {t: 1258-02-17T12:00, at: [44.33811, 33.38003], frontage_m: 90, depth_m: 80, state: destroyed}
+      - {t: 1258-02-20T06:00, at: [44.33811, 33.38003], state: gone}
+
+  - id: street-crowd
+    side: city
+    name: People in the street
+    short: Crowd
+    type: crowd
+    track:
+      - {t: 1257-09-25T11:00, at: [44.39269, 33.34416], facing: 130, frontage_m: 14, depth_m: 40, note: "People shout at Hülegü’s envoys, spit at them and tear their clothes."}
+      - {t: 1257-09-25T15:00, at: [44.39250, 33.34420], state: gone}
+  - id: refugees
+    side: city
+    name: People from the villages
+    short: Refugees
+    type: crowd
+    track:
+      - {t: 1258-01-14T08:00, at: [44.39385, 33.33135], facing: 45, frontage_m: 50, depth_m: 22, note: "Families from the villages in the west push onto the bridge and into boats. A boatman takes a gold bracelet for the crossing."}
+      - {t: 1258-01-14T11:00, at: [44.39385, 33.33135], state: moving}
+      - {t: 1258-01-14T11:20, at: [44.39650, 33.33330]}
+      - {t: 1258-01-14T11:50, at: [44.39950, 33.33600]}
+      - {t: 1258-01-15T18:00, at: [44.39950, 33.33600], state: gone}
+  - id: caliphs-army
+    side: caliph
+    name: The caliph’s army
+    type: cavalry
+    track:
+      - {t: 1258-01-16T10:00, at: [44.35000, 33.34850], facing: 280, frontage_m: 160, depth_m: 40, state: engaged, note: "The caliph’s riders attack, and the Mongols give way."}
+      - {t: 1258-01-16T14:00, at: [44.33800, 33.35200], state: engaged}
+      - {t: 1258-01-16T18:00, at: [44.33800, 33.35200], state: formed, frontage_m: 180, depth_m: 90, note: "The army camps where it has fought, in low ground."}
+      - {t: 1258-01-17T01:00, at: [44.33800, 33.35200], state: disabled, note: "Men and horses wake in water and mud."}
+      - {t: 1258-01-17T06:30, at: [44.33800, 33.35200], state: engaged, note: "The Mongols come back at dawn."}
+      - {t: 1258-01-17T09:00, at: [44.34300, 33.35000], frontage_m: 90, depth_m: 50, state: destroyed, note: "Few get away. Many drown in the canals and the marsh."}
+      - {t: 1258-01-19T12:00, at: [44.34300, 33.35000], state: gone}
+    later: "Twelve thousand men died, by one account."
+  - id: baiju-army
+    side: mongols
+    name: Baiju’s army
+    type: cavalry
+    track:
+      - {t: 1258-01-16T10:00, at: [44.34000, 33.35150], facing: 100, frontage_m: 200, depth_m: 60, state: engaged}
+      - {t: 1258-01-16T14:00, at: [44.31800, 33.35600], state: routed, note: "They ride back to the west. It may be a trick."}
+      - {t: 1258-01-17T06:00, at: [44.31800, 33.35600], state: moving}
+      - {t: 1258-01-17T06:30, at: [44.33300, 33.35350], state: engaged}
+      - {t: 1258-01-17T10:00, at: [44.33400, 33.35300], state: formed}
+      - {t: 1258-01-22T08:00, at: [44.33400, 33.35300], state: moving}
+      - {t: 1258-01-22T12:00, at: [44.38196, 33.32050], frontage_m: 120, depth_m: 50, state: formed, note: "Baiju’s men take the western suburbs. They stand opposite the caliph’s palace, with only the river between."}
+      - {t: 1258-02-25T12:00, at: [44.38200, 33.32050], state: gone}
+  - id: hulegu-army
+    side: mongols
+    name: Hülegü’s main army
+    type: cavalry
+    track:
+      - {t: 1258-01-22T07:00, at: [44.45500, 33.35200], facing: 250, frontage_m: 300, depth_m: 120, state: moving, note: "A cloud of dust comes up the road from Baquba."}
+      - {t: 1258-01-22T11:00, at: [44.42700, 33.33700], state: formed, note: "The horsemen fill the plain in front of the eastern wall."}
+      - {t: 1258-02-20T08:00, at: [44.42700, 33.33700], state: gone}
+  - id: northern-princes
+    side: mongols
+    name: The princes from the Volga
+    short: Princes
+    type: cavalry
+    track:
+      - {t: 1258-01-22T12:00, at: [44.40800, 33.36100], facing: 200, frontage_m: 200, depth_m: 60, state: formed, note: "Three princes of the Golden Horde, the Mongol realm on the Volga, stand before the northern wall."}
+      - {t: 1258-02-20T08:00, at: [44.40800, 33.36100], state: gone}
+  - id: kitbuqa-army
+    side: mongols
+    name: Kitbuqa’s camp
+    short: Kitbuqa
+    type: cavalry
+    track:
+      - {t: 1258-01-22T12:00, at: [44.42000, 33.32500], facing: 320, frontage_m: 120, depth_m: 50, state: formed, note: "The troops at the Kalwadha Gate."}
+      - {t: 1258-02-22T12:00, at: [44.42000, 33.32500], state: gone}
+  - id: catapults
+    side: mongols
+    name: Catapults
+    type: artillery
+    track:
+      - {t: 1258-01-24T08:00, at: [44.41850, 33.33440], facing: 270, frontage_m: 140, depth_m: 14, state: formed, note: "The catapults stand on mounds of brick. There are no stones in this country. The soldiers cut palm trunks to throw."}
+      - {t: 1258-01-30T07:00, at: [44.41850, 33.33440], state: engaged, note: "The attack begins on all sides at once."}
+      - {t: 1258-02-05T20:00, at: [44.41850, 33.33440], state: formed}
+      - {t: 1258-02-12T12:00, at: [44.41850, 33.33440], state: gone}
+  - id: wall-guard
+    side: caliph
+    name: Men on the wall
+    type: infantry
+    track:
+      - {t: 1258-01-22T09:00, at: [44.41365, 33.33680], facing: 80, frontage_m: 90, depth_m: 6, state: formed, note: "The wall has 163 towers, and since the last flood many of them need repair. Everybody who can stand has been called to it."}
+      - {t: 1258-01-30T07:00, at: [44.41365, 33.33680], facing: 80, state: engaged}
+      - {t: 1258-02-01T14:00, at: [44.41365, 33.33680], facing: 80, state: engaged, note: "They drive the Mongols out of the breach once more."}
+      - {t: 1258-02-05T10:00, at: [44.41365, 33.33680], facing: 80, state: routed, note: "The Mongols climb the wall beside the tower and stay there."}
+      - {t: 1258-02-05T12:00, at: [44.40900, 33.33420], state: gone}
+  - id: assault
+    side: mongols
+    name: The assault
+    type: infantry
+    track:
+      - {t: 1258-02-01T09:00, at: [44.41700, 33.33430], facing: 270, frontage_m: 60, depth_m: 24, state: moving, note: "The tower has fallen. Soldiers run towards the gap."}
+      - {t: 1258-02-01T10:00, at: [44.41480, 33.33440], frontage_m: 40, depth_m: 30, state: engaged}
+      - {t: 1258-02-01T14:30, at: [44.41480, 33.33440], state: routed, note: "They are thrown back over the ditch."}
+      - {t: 1258-02-01T15:30, at: [44.41700, 33.33430], state: formed}
+      - {t: 1258-02-05T10:00, at: [44.41700, 33.33430], state: gone}
+  - id: wall-taken
+    side: mongols
+    name: Mongols on the wall
+    type: infantry
+    track:
+      - {t: 1258-02-05T11:00, at: [44.41375, 33.33630], facing: 260, frontage_m: 140, depth_m: 6, state: formed, note: "They keep the wall and wait. Nobody goes down into the streets yet."}
+      - {t: 1258-02-13T08:00, at: [44.41375, 33.33630], state: gone}
+  - id: escape-boats
+    side: caliph
+    name: The dawatdar’s boats
+    short: Boats
+    type: ship
+    track:
+      - {t: 1258-02-04T21:00, at: [44.39900, 33.32950], facing: 135, note: "The commander of the caliph’s army tries to get away down the river with his men and his goods."}
+      - {t: 1258-02-04T21:40, at: [44.40530, 33.32350], state: engaged, note: "Stones, arrows and pots of burning oil come from both banks. Three boats are lost, with everybody on board."}
+      - {t: 1258-02-04T22:00, at: [44.40530, 33.32350], state: moving}
+      - {t: 1258-02-04T23:00, at: [44.39900, 33.32950], state: gone}
+  - id: those-who-left
+    side: city
+    name: Soldiers and families who go out
+    short: Leaving
+    type: crowd
+    track:
+      - {t: 1258-02-07T09:00, at: [44.41044, 33.33024], facing: 110, frontage_m: 12, depth_m: 60, note: "Soldiers and townspeople follow the two generals out of the gate with their families. They have been told that they will be sent to Syria."}
+      - {t: 1258-02-07T10:00, at: [44.41044, 33.33024], state: moving}
+      - {t: 1258-02-07T10:30, at: [44.41800, 33.32780], frontage_m: 40, depth_m: 30}
+      - {t: 1258-02-07T15:00, at: [44.41800, 33.32780], state: destroyed, note: "They are shared out among the Mongol companies and killed."}
+      - {t: 1258-02-09T12:00, at: [44.41800, 33.32780], state: gone}
+  - id: caliphs-train
+    side: caliph
+    name: The caliph’s following
+    short: Following
+    type: crowd
+    track:
+      - {t: 1258-02-10T09:00, at: [44.40100, 33.33450], facing: 110, frontage_m: 12, depth_m: 80, note: "Three thousand judges, scholars and nobles go with the caliph."}
+      - {t: 1258-02-10T09:20, at: [44.40100, 33.33450], state: moving}
+      - {t: 1258-02-10T10:10, at: [44.41156, 33.33031]}
+      - {t: 1258-02-10T11:00, at: [44.42350, 33.33450], frontage_m: 60, depth_m: 40}
+      - {t: 1258-02-10T13:00, at: [44.42350, 33.33450], state: moving}
+      - {t: 1258-02-10T13:40, at: [44.41950, 33.32760], state: captured, note: "They are held in tents at Kitbuqa’s camp."}
+      - {t: 1258-02-21T12:00, at: [44.41950, 33.32760], state: gone}
+    later: "The day after the caliph’s death those who had been held with him were killed too."
+  - id: plunderers
+    side: mongols
+    name: Soldiers in the city
+    short: Soldiers
+    type: infantry
+    track:
+      - {t: 1258-02-13T08:00, at: [44.41750, 33.33430], facing: 270, frontage_m: 14, depth_m: 60, state: moving, note: "The army enters from all sides at once, through the gates and the breach."}
+      - {t: 1258-02-13T09:00, at: [44.40496, 33.33893], state: engaged}
+      - {t: 1258-02-14T12:00, at: [44.39994, 33.34593], state: engaged}
+      - {t: 1258-02-16T12:00, at: [44.39311, 33.35004], state: engaged}
+      - {t: 1258-02-19T17:00, at: [44.39311, 33.35004], state: moving, note: "Hülegü orders an end to the killing. The city, he says, now belongs to him."}
+      - {t: 1258-02-19T19:00, at: [44.39100, 33.35650], state: gone}
+  - id: georgians
+    side: mongols
+    name: Georgians and Armenians
+    type: infantry
+    track:
+      - {t: 1258-02-13T09:00, at: [44.39409, 33.32985], facing: 45, frontage_m: 14, depth_m: 40, state: moving, note: "Christian troops from the Caucasus, whose lords serve the Mongols, take part in the plunder and the killing."}
+      - {t: 1258-02-13T10:00, at: [44.39850, 33.33650], state: engaged}
+      - {t: 1258-02-19T17:00, at: [44.39850, 33.33650], state: gone}
+  - id: christians
+    side: city
+    name: Christians in the church
+    short: Christians
+    type: crowd
+    track:
+      - {t: 1258-02-13T07:00, at: [44.39050, 33.34550], indoors: true, frontage_m: 14, depth_m: 20, note: "The patriarch has called all Christians of the city into one church. Guards stand in front of it."}
+      - {t: 1258-02-20T09:00, at: [44.39050, 33.34550], indoors: true, state: gone}
+  - id: treasure
+    side: mongols
+    name: The treasure
+    type: baggage
+    track:
+      - {t: 1258-02-15T15:00, at: [44.39550, 33.33600], facing: 110, frontage_m: 8, depth_m: 80, state: moving, note: "Carts carry away what the caliphs have gathered in five hundred years."}
+      - {t: 1258-02-15T17:00, at: [44.41156, 33.33031]}
+      - {t: 1258-02-15T18:00, at: [44.42500, 33.33400]}
+      - {t: 1258-02-17T12:00, at: [44.42500, 33.33400], state: gone}
+  - id: captives
+    side: city
+    name: Captives
+    type: crowd
+    track:
+      - {t: 1258-02-16T09:00, at: [44.39080, 33.35250], facing: 20, frontage_m: 10, depth_m: 50, state: captured, note: "Children, craftsmen and women are led away as slaves."}
+      - {t: 1258-02-16T10:00, at: [44.39080, 33.35250], state: captured}
+      - {t: 1258-02-16T11:30, at: [44.40100, 33.36700], state: captured}
+      - {t: 1258-02-16T12:30, at: [44.40700, 33.37500], state: gone}
+  - id: survivors
+    side: city
+    name: People who come out of hiding
+    short: Survivors
+    type: crowd
+    track:
+      - {t: 1258-02-21T09:00, at: [44.40233, 33.34652], facing: 0, frontage_m: 40, depth_m: 25, note: "They come up from cellars, wells and water channels. A father does not know his son."}
+      - {t: 1258-03-08T12:00, at: [44.40250, 33.34650], state: gone}
+  - id: food-sellers
+    side: city
+    name: People from Hilla and Kufa
+    short: From Hilla
+    type: baggage
+    track:
+      - {t: 1258-02-24T09:00, at: [44.39385, 33.33135], facing: 45, frontage_m: 10, depth_m: 40, note: "People from the towns in the south bring food. The hungry pay with books, copper bowls and furniture."}
+      - {t: 1258-02-24T10:30, at: [44.39385, 33.33135]}
+      - {t: 1258-02-24T10:55, at: [44.39909, 33.34062]}
+      - {t: 1258-03-08T12:00, at: [44.39900, 33.34060], state: gone}
+  - id: scholars
+    side: city
+    name: The scholars
+    type: crowd
+    track:
+      - {t: 1258-03-01T09:00, at: [44.38970, 33.33860], indoors: true, frontage_m: 30, depth_m: 14, note: "The scholars who still live are called together in the Mustansiriya."}
+      - {t: 1258-03-01T14:00, at: [44.38970, 33.33860], indoors: true, state: gone}
+  - id: students
+    side: city
+    name: Students
+    type: crowd
+    track:
+      - {t: 1281-10-01T09:00, at: [44.38970, 33.33860], indoors: true, frontage_m: 24, depth_m: 12, note: "In the college by the river students read again."}
+      - {t: 1281-10-01T12:00, at: [44.38970, 33.33860], indoors: true, state: gone}
+
+people:
+  - id: mustasim
+    name: Al-Musta’sim
+    role: Caliph, head of the Sunni Muslims, about 45
+    side: caliph
+    track:
+      - {t: 1257-09-25T10:00, at: [44.39350, 33.33650], indoors: true}
+      - {t: 1257-10-20T10:00, at: [44.39350, 33.33650], indoors: true, note: "He listens to his vizier, then to his general, and changes his mind."}
+      - {t: 1258-02-10T09:00, at: [44.39350, 33.33650], indoors: true}
+      - {t: 1258-02-10T09:15, with: caliphs-train}
+      - {t: 1258-02-10T11:10, with: caliphs-train, note: "Hülegü asks politely after his health, and then tells him to order his people to lay down their weapons."}
+      - {t: 1258-02-10T14:00, at: [44.41990, 33.32790], indoors: true, note: "He is kept in a tent, under guard."}
+      - {t: 1258-02-15T09:00, at: [44.41990, 33.32790], indoors: true}
+      - {t: 1258-02-15T10:30, at: [44.39360, 33.33660], indoors: true, note: "He is brought to his own palace. He shakes so much that he does not find the right keys to his treasury."}
+      - {t: 1258-02-15T13:00, at: [44.39360, 33.33660], indoors: true, note: "He shows them a pool full of gold in the courtyard, and asks to keep the women of his house. He may choose a hundred."}
+      - {t: 1258-02-15T15:00, at: [44.39360, 33.33660], indoors: true}
+      - {t: 1258-02-15T16:30, at: [44.41990, 33.32790], indoors: true}
+      - {t: 1258-02-20T09:15, at: [44.41990, 33.32790], indoors: true}
+      - {t: 1258-02-20T11:00, at: [44.43200, 33.35200], note: "He asks for a bath, to wash as a Muslim does before he dies."}
+    events:
+      - {t: 1258-02-20T14:00, kind: killed, text: "He is put to death, with his eldest son."}
+      - {t: 1258-02-21T06:00, kind: leaves}
+    later: "His youngest son, Mubarak, was spared and lived in Maragha. Three years later a man who said that he was the caliph’s uncle was made caliph in Cairo."
+  - id: ibn-al-alqami
+    name: Ibn al-Alqami
+    role: Vizier of the caliph, a Shia
+    side: caliph
+    track:
+      - {t: 1257-10-20T10:00, at: [44.39360, 33.33660], indoors: true, note: "He advises the caliph to send Hülegü rich presents, a thousand loads of them."}
+      - {t: 1257-10-20T14:00, at: [44.39360, 33.33660], indoors: true}
+      - {t: 1258-01-31T09:00, at: [44.39360, 33.33660], indoors: true, note: "The caliph sends him to the enemy’s camp. “Who will look after the city?”, he asks."}
+      - {t: 1258-01-31T10:30, at: [44.42550, 33.33480], note: "Hülegü will not see him today. He has asked for the two generals as well."}
+      - {t: 1258-01-31T13:00, at: [44.42550, 33.33480]}
+      - {t: 1258-01-31T14:30, at: [44.39360, 33.33660], indoors: true}
+      - {t: 1258-02-06T09:00, at: [44.39360, 33.33660], indoors: true}
+      - {t: 1258-02-06T10:30, at: [44.42550, 33.33480], note: "He goes out again, with the caliph’s eldest son."}
+      - {t: 1258-02-10T14:00, at: [44.42550, 33.33480]}
+      - {t: 1258-03-01T10:00, at: [44.38980, 33.33850], indoors: true, note: "Hülegü has left him in office, beside a Mongol governor."}
+      - {t: 1258-03-01T14:00, at: [44.38980, 33.33850], indoors: true}
+    events:
+      - {t: 1257-10-20T14:00, kind: leaves}
+      - {t: 1258-01-31T14:30, kind: leaves}
+      - {t: 1258-02-10T14:00, kind: leaves}
+      - {t: 1258-03-01T14:00, kind: leaves}
+    later: "He died within a few months, in the early summer of 1258."
+  - id: dawatdar
+    name: Aybak, the dawatdar
+    role: The caliph’s most powerful general
+    side: caliph
+    mounted: true
+    track:
+      - {t: 1257-10-20T10:12, at: [44.39370, 33.33640], indoors: true, note: "He says that the vizier only wants to win Hülegü’s favour with the caliph’s money. The presents are not sent."}
+      - {t: 1257-10-20T14:00, at: [44.39370, 33.33640], indoors: true}
+      - {t: 1258-01-16T10:00, with: caliphs-army}
+      - {t: 1258-01-16T19:00, with: caliphs-army, note: "An old Kurdish officer, Ibn Kurr, wants to go back to the city before night. The young general laughs at him, and they stay."}
+      - {t: 1258-01-17T08:00, at: [44.35000, 33.34800], note: "He escapes with a handful of men."}
+      - {t: 1258-01-17T09:30, at: [44.39200, 33.33060]}
+      - {t: 1258-02-04T21:00, with: escape-boats}
+      - {t: 1258-02-07T09:00, at: [44.41051, 33.33032], note: "Hülegü has asked for him by name. He gives himself up with the other general, Sulayman Shah."}
+      - {t: 1258-02-07T10:00, at: [44.41051, 33.33032]}
+      - {t: 1258-02-07T10:30, at: [44.42500, 33.33500]}
+    events:
+      - {t: 1257-10-20T14:00, kind: leaves}
+      - {t: 1258-01-17T09:30, kind: leaves}
+      - {t: 1258-02-04T23:00, kind: leaves}
+      - {t: 1258-02-08T09:00, kind: killed, text: "He is put to death. His head is sent to Mosul, and so is that of Sulayman Shah."}
+      - {t: 1258-02-10T06:00, kind: leaves}
+    later: "His house was given to the patriarch of the Christians. One of his sons served Hülegü, and fled to Egypt six years later."
+  - id: hulegu
+    name: Hülegü
+    role: Brother of the Great Khan, about 40
+    side: mongols
+    mounted: true
+    track:
+      - {t: 1258-01-22T07:00, with: hulegu-army}
+      - {t: 1258-01-22T11:30, at: [44.42720, 33.33500], indoors: true, note: "His camp stands opposite the lowest tower of the wall."}
+      - {t: 1258-02-15T08:30, at: [44.42720, 33.33500], indoors: true}
+      - {t: 1258-02-15T09:30, at: [44.39340, 33.33640], indoors: true, note: "He gives a feast in the caliph’s palace. “You are the master of the house and I am your guest”, he says to him."}
+      - {t: 1258-02-15T17:00, at: [44.39340, 33.33640], indoors: true}
+      - {t: 1258-02-15T18:00, at: [44.42720, 33.33500], indoors: true}
+      - {t: 1258-02-20T07:30, at: [44.42720, 33.33500], indoors: true, note: "He moves his camp to a village, because the air of the city has become foul."}
+      - {t: 1258-02-20T08:30, at: [44.43220, 33.35220], indoors: true}
+      - {t: 1258-03-08T10:00, at: [44.43220, 33.35220], indoors: true}
+    events:
+      - {t: 1258-03-08T10:00, kind: leaves, text: "He goes back to the mountains in the north."}
+    later: "He took Aleppo and Damascus two years later, and died in 1265."
+  - id: tusi
+    name: Nasir al-Din al-Tusi
+    role: Astronomer, 56, a Persian Shia in Hülegü’s service
+    side: mongols
+    track:
+      - {t: 1258-01-22T12:00, at: [44.42650, 33.33520], note: "Before the march a court astrologer foretold six disasters if Baghdad were attacked. Al-Tusi said that nothing would happen, except that Hülegü would rule there."}
+      - {t: 1258-02-06T12:00, at: [44.42650, 33.33520]}
+      - {t: 1258-02-06T12:40, at: [44.41560, 33.34060], note: "He has been sent to the Halba Gate to promise safety to those who come out."}
+      - {t: 1258-02-10T18:00, at: [44.41560, 33.34060]}
+    events:
+      - {t: 1258-02-10T18:00, kind: leaves}
+    later: "He built an observatory for Hülegü in Maragha, and brought there many books from Baghdad and other plundered cities."
+  - id: makkikha
+    name: Makkikha
+    role: Patriarch of the Church of the East
+    side: city
+    track:
+      - {t: 1258-01-31T09:00, at: [44.39084, 33.34507], note: "The caliph sends him out with the vizier, since Hülegü’s wife is a Christian."}
+      - {t: 1258-01-31T10:30, at: [44.42530, 33.33460]}
+      - {t: 1258-01-31T13:00, at: [44.42530, 33.33460]}
+      - {t: 1258-01-31T14:30, at: [44.39084, 33.34507]}
+      - {t: 1258-02-13T07:00, at: [44.39052, 33.34552], indoors: true, note: "Rich Muslims have brought him their valuables, in the hope that they and their goods will be safe."}
+      - {t: 1258-02-20T09:00, at: [44.39052, 33.34552], indoors: true}
+    events:
+      - {t: 1258-01-31T14:30, kind: leaves}
+      - {t: 1258-02-20T09:00, kind: leaves}
+    later: "Hülegü gave him the house of the dawatdar, and a church was built there. He died in 1265."
+  - id: ibn-al-fuwati
+    name: Ibn al-Fuwati
+    role: A boy of 13
+    side: city
+    track:
+      - {t: 1258-02-13T07:00, at: [44.40050, 33.34750], indoors: true}
+      - {t: 1258-02-16T08:30, at: [44.40050, 33.34750], indoors: true}
+      - {t: 1258-02-16T09:15, at: [44.39078, 33.35242]}
+      - {t: 1258-02-16T09:45, with: captives, note: "He is taken away as a slave."}
+      - {t: 1281-10-01T09:00, at: [44.38975, 33.33858], indoors: true, note: "He is 37 and in charge of the college’s library. He writes the lives of the people of his time."}
+      - {t: 1281-10-01T12:00, at: [44.38975, 33.33858], indoors: true}
+    events:
+      - {t: 1258-02-16T12:30, kind: leaves}
+      - {t: 1281-10-01T12:00, kind: leaves}
+    later: "He died in Baghdad in 1323."
+  - id: ibn-tawus
+    name: Ibn Tawus
+    role: Shia scholar, 65
+    side: city
+    track:
+      - {t: 1258-03-01T10:00, at: [44.38960, 33.33865], indoors: true, note: "Nobody wants to answer Hülegü’s question. He is the first to sign."}
+      - {t: 1258-03-01T14:00, at: [44.38960, 33.33865], indoors: true}
+    events:
+      - {t: 1258-03-01T14:00, kind: leaves}
+
+moments:
+  - t: 1257-09-25T11:00
+    title: “Young man”
+    city_year: 1257
+    view: {center: [44.3940, 33.3405], height: 1300, tilt: 57, heading: 20}
+    body:
+      - "Baghdad has been the seat of the caliphs for five hundred years. They once ruled from North Africa to the border of India. Al-Musta’sim, the 37th of his house, rules little more than Iraq, but most Muslims still name him in their prayers. The city has colleges, hospitals and libraries, and more memories than soldiers."
+      - "Envoys bring a letter from Hülegü, brother of the ruler of the Mongols. The caliph is to pull down his walls and come to him, or his city will burn. The caliph answers: “Young man, led astray by a fortune of ten days!” In the street a crowd spits at the envoys. The vizier’s guards have to rescue them."
+    doubt: "The letters are known from the Persian historian Rashid al-Din, who wrote for the Mongol court about fifty years later. The day is an estimate."
+  - t: 1257-10-20T10:15
+    title: A thousand loads, or none
+    view: {center: [44.3937, 33.3366], height: 520, tilt: 57, heading: 40}
+    body:
+      - "The vizier, Ibn al-Alqami, wants to buy peace with a thousand loads of treasure. The general Aybak, called the dawatdar or keeper of the inkwell, says that the vizier only thinks of himself. The caliph agrees with the first and then with the second. He sends a small present."
+      - "The two men are enemies already. Last year the general and the caliph’s own son let their soldiers plunder Karkh, the quarter of the Shia. The vizier is a Shia too."
+      - "Ibn al-Tiqtaqa, a historian who later spoke with people of the palace, calls the caliph a kind man of weak will. He once left his chair in the garden so as not to wake a servant boy who had fallen asleep there."
+  - t: 1258-01-14T09:00
+    title: A gold bracelet for a boat
+    view: {center: [44.3945, 33.3320], height: 700, tilt: 57, heading: 40}
+    body:
+      - "Three armies are coming. One has crossed the Tigris in the north, and drives the people of the villages before it. They crowd the western bank with their children. Some jump into the river. A boatman takes a gold bracelet for one crossing."
+      - "The city behind the wall fills up. There is not enough food, and an illness spreads. The dead are thrown into the river, before a single Mongol has been seen."
+    doubt: "An account written near that time tells of the illness. Some historians have thought of plague. Others who read the same texts in 2024 found no proof of it."
+  - t: 1258-01-16T18:00
+    title: Water in the night
+    view: {center: [44.3350, 33.3525], height: 2200, tilt: 57, heading: 300}
+    body:
+      - "The caliph’s army has gone out to meet the Mongols west of the city, and has thrown them back. Old Ibn Kurr, a Kurdish officer, wants to return behind the walls before dark. Aybak will not hear of it. They camp on low ground and celebrate."
+      - "In the night the Mongols cut a canal. The camp is under water, and in the morning they attack. Aybak comes home with a handful of men. Only now does the city begin to mend its walls."
+    facts: [["The caliph’s dead, by Rashid al-Din", "12,000"]]
+    doubt: "One book says that the battle was close to the city, another that it began some 40 kilometres away. The place on the map is an estimate."
+  - t: 1258-01-22T09:00
+    title: Dust on the road from Baquba
+    view: {center: [44.4300, 33.3420], height: 2700, tilt: 62, heading: 70}
+    body:
+      - "A cloud of dust rises in the east and covers the city. People climb onto roofs and minarets to see what it is. Then they make out horsemen, carts and baggage, as far as the eye can reach."
+      - "It is Hülegü’s main army. With the Mongols ride Turks, Persians, Georgians, Armenians, men of Mosul, and Shia from Karkh whose houses were plundered. Within a day and a night they throw up a rampart around the whole city, with the ditch on the inside. They close the river with boats."
+    doubt: "The sources give different days between 11 and 22 January."
+  - t: 1258-01-30T07:00
+    title: Palm trunks and letters
+    view: {center: [44.4155, 33.3345], height: 850, tilt: 58, heading: 290}
+    body:
+      - "The attack begins on all sides at once. There are no stones in the plain of Iraq. The Mongols shoot palm trunks from their catapults, and have rocks brought from hills three days away."
+      - "Arrows carry letters over the wall into six quarters. Judges, scholars, descendants of the Prophet, Christians and all who do not carry weapons will be spared, they say."
+  - t: 1258-01-31T10:25
+    title: “Who will look after the city?”
+    view: {center: [44.4225, 33.3352], height: 1100, tilt: 57, heading: 70}
+    body:
+      - "The caliph sends out his vizier and Makkikha, the patriarch of the Christians. The vizier’s nephew goes with him, and later tells how the caliph gave the order. “Who will look after the city?”, asked the vizier. “You must go”, said the caliph."
+      - "Hülegü will not receive them. In the autumn a vizier would have been enough. Now he wants the two generals as well."
+  - t: 1258-02-01T14:00
+    title: The lowest tower
+    view: {center: [44.4141, 33.3349], height: 600, tilt: 58, heading: 300}
+    body:
+      - "The Ajami Tower falls. Mongols come through the gap, and people of the city throw them out again. Four days later they are on the wall beside it, and in the night all of the eastern wall is theirs."
+      - "People hide in their sardabs, the cool cellars in which Baghdad sits out the summer heat."
+    doubt: "The sources give the fall of the wall between 2 and 6 February."
+  - t: 1258-02-04T21:45
+    title: Boats in the dark
+    view: {center: [44.4045, 33.3240], height: 950, tilt: 57, heading: 320}
+    body:
+      - "Aybak tries to flee down the river with his men and his goods. Below the city the Mongols have closed the Tigris. Stones, arrows and pots of burning oil come from both banks. Three boats are lost, and Aybak turns back."
+    doubt: "The day and the hour are estimates."
+  - t: 1258-02-07T09:15
+    title: To Syria
+    view: {center: [44.4128, 33.3300], height: 750, tilt: 57, heading: 100}
+    body:
+      - "The two generals give themselves up. They are sent back once more, to fetch their men and families. Everybody will be moved to Syria, it is said. Many soldiers and townspeople join them, because it sounds like a way out."
+      - "Outside they are shared out among the Mongol companies and killed. The two generals die the next day. Their heads go to the old lord of Mosul, who has been a friend of one of them. He weeps, and has them put up as he has been told."
+  - t: 1258-02-10T10:00
+    title: The caliph comes out
+    view: {center: [44.4125, 33.3315], height: 950, tilt: 57, heading: 80}
+    body:
+      - "Al-Musta’sim leaves the city with his three sons and three thousand judges, scholars and nobles. Hülegü asks politely how he is. Then he tells him to have it called out in the city that everyone is to lay down his weapons and come out to be counted."
+      - "The people believe their caliph. Those who come out are killed. He himself is put in a tent before the Kalwadha Gate."
+  - t: 1258-02-13T09:30
+    title: The sack
+    view: {center: [44.4040, 33.3390], height: 2200, tilt: 57, heading: 330}
+    body:
+      - "On Wednesday morning the army goes in from all sides. For a week it plunders and kills. Most mosques burn, and the shrine of the imams whom the Shia revere burns too. An unknown number of women and children are led away as slaves."
+      - "Ibn al-Tiqtaqa, who wrote of all this forty years later, stops here. What followed, he says, one can imagine, and should not ask him to tell."
+    facts: [["Length of the sack", "about 7 days, in later books 34 or 40"]]
+  - t: 1258-02-13T15:00
+    title: Who is spared
+    view: {center: [44.3945, 33.3415], height: 1200, tilt: 57, heading: 20}
+    body:
+      - "Some doors are marked, and the soldiers pass them by: those of scholars, of merchants who trade with the Mongols, and of others who have friends in the camp. Hülegü’s wife Doquz Khatun is a Christian and has spoken for the Christians. The patriarch has gathered them in one church. Rich Muslims have left their gold with him. It is safe, says the Christian historian Bar Hebraeus, and all its owners were killed."
+      - "Outside, the Christian Georgians in Hülegü’s army are among the worst. An Armenian historian writes of it with satisfaction. He sees revenge for five hundred years."
+  - t: 1258-02-15T10:45
+    title: “I am your guest”
+    view: {center: [44.3940, 33.3366], height: 480, tilt: 57, heading: 40}
+    body:
+      - "Hülegü feasts in the palace. “You are the master of the house and I am your guest”, he says to the caliph. “Let us see what you have for me.” The caliph is trembling and cannot find his keys. Locks have to be broken. In the courtyard they dig up a pool full of gold."
+      - "Hülegü sets a tray of gold before him: “Eat!” “One cannot eat gold.” “Then why did you keep it, and not give it to your soldiers?” “It was God’s will.” “What will happen to you is God’s will too.”"
+    doubt: "A Persian account from Hülegü’s time, perhaps by al-Tusi, tells of the tray. It grew into the legend that the caliph was locked up with his treasure and starved, as Marco Polo has it."
+  - t: 1258-02-16T09:15
+    title: A boy of thirteen
+    view: {center: [44.3935, 33.3535], height: 900, tilt: 57, heading: 20}
+    body:
+      - "Among the captives who leave by the northern gate is Ibn al-Fuwati, a boy of 13. He is made a slave. About four years later he comes to al-Tusi, the astronomer, who is building an observatory at Maragha in Azerbaijan. Al-Tusi puts him in charge of its library. Many of the books on its shelves come from Baghdad."
+    doubt: "The day and the gate are estimates."
+  - t: 1258-02-20T11:00
+    title: The end of the caliph
+    view: {center: [44.4310, 33.3515], height: 700, tilt: 55, heading: 20}
+    body:
+      - "The air in the city is so foul that Hülegü moves his camp to a village. Here al-Musta’sim is put to death, with his eldest son. The Mongols do not shed the blood of kings on the ground. Someone has warned Hülegü that the earth would shake, or that no rain would fall again."
+      - "For the first time in more than six hundred years, Sunni Muslims have no caliph to name in their prayers. In faraway Shiraz the poet Saadi mourns him and his city in two poems, one in Arabic and one in Persian."
+    facts: [["Years on the throne", "15"]]
+    doubt: "Most Muslim historians write that he was rolled in a carpet or sewn into a sack and trampled by horses, Bar Hebraeus that he was kicked to death in it, and an Armenian that Hülegü killed him himself. Nobody who tells it was there. We do not know where the village lay."
+  - t: 1258-02-24T11:00
+    title: Onions
+    city_year: 1258
+    view: {center: [44.4005, 33.3425], height: 1250, tilt: 57, heading: 20}
+    body:
+      - "An end to the killing has been called out. People come up from cellars, wells and water channels, “like the dead from their graves”, says a chronicle of Baghdad. The dead lie in heaps in the lanes, and it rains on them. People hold onions to their noses against the smell. Many who lived through the week now die of disease."
+      - "People from Hilla and Kufa bring food. Those towns, where most are Shia, had submitted in time. They take books and copper bowls for bread, and some of them grow rich."
+    facts: [["Dead, in Hülegü’s own letter to the king of France", "200,000 or 2 million, as it is quoted"], ["In al-Dhahabi’s history, 14th century", "300,000"], ["In the chronicle of Baghdad, as hearsay", "over 800,000"], ["In still later books", "up to 2.3 million"]]
+    doubt: "Nobody counted. The numbers grew with every century, and the Mongols liked to make them bigger too. Nor is it known how many people lived in the city."
+  - t: 1258-03-01T10:15
+    title: A question for the scholars
+    view: {center: [44.3900, 33.3388], height: 480, tilt: 57, heading: 40}
+    body:
+      - "In the Mustansiriya, the college by the river, Hülegü has a question put to the scholars who are left. Who is better, a just ruler who is no Muslim, or an unjust one who is? They are silent. Then Ibn Tawus, a respected Shia, signs for the just unbeliever, and the others sign after him."
+      - "Ibn al-Alqami stays vizier, under a Mongol governor. Three thousand horsemen are to bury the dead and open the bazaars again. In early summer the vizier dies as well."
+    doubt: "Sunni authors have called him a traitor ever since. They say that he sent the caliph’s soldiers home and called the Mongols, to avenge Karkh. Ibn al-Tiqtaqa, who was a Shia, answers that Hülegü would never have trusted a traitor. Historians have not settled it."
+  - t: 1281-10-01T10:00
+    title: The slave as librarian
+    city_year: 1281
+    view: {center: [44.3910, 33.3390], height: 1500, tilt: 58, heading: 20}
+    body:
+      - "Ibn al-Fuwati is back. He is 37, and looks after the library of the Mustansiriya. Baghdad is a smaller city now, with fields where houses were, and it pays its taxes to Hülegü’s heirs. But it has judges, students and books. Two years after the sack its libraries had opened again."
+      - "Later ages tell that the Mongols threw so many books into the Tigris that the water ran black with ink. The story of a bridge of books is first found in writing long after. Books were burned, sold for bread and carried off, and many of them went on being read, in Maragha and elsewhere."
+      - "It is also said that the Mongols ruined the canals of Iraq for ever. They cut some of them. The greatest, the Nahrawan, had been breached and silted up more than a hundred years before they came."
+    doubt: "How much of the decline of Iraq’s fields was the Mongols’ doing is still discussed. War, neglect, salt in the soil and rivers that changed their course all had a part."
+
+notes:
+  - "Dates are in the Julian calendar. The sources count in the Muslim calendar, and they differ by some days. We follow Rashid al-Din as the historian d’Ohsson gives him, and say where others differ."
+  - "Almost everybody who tells of these weeks wrote later, and for a side. Rashid al-Din served the Mongol rulers, Bar Hebraeus and Kirakos were Christians, Ibn al-Tiqtaqa was a Shia of Hilla, and the authors in Damascus and Cairo were Sunnis at war with the Mongols. A chronicle of Baghdad that was once thought to be Ibn al-Fuwati’s tells most of the people."
+  - "The hours, the ways, the numbers in the crowds and the outlines of the fires and of the water are estimates. So are the places of the camps, of the Ajami Tower and of the church."
+  - "The 3D city shows 1257 until the sack is over, then the thinned city of 1258. The round city of the first caliphs had long gone by then. The ring that the Mongols built around Baghdad is not shown."
+  - "We have read Rashid al-Din, Vassaf and al-Dhahabi only as d’Ohsson quotes them in French, and the chronicle of Baghdad only in passages translated in an article of 2024. We have not read Hülegü’s letter to Louis IX. The English Wikipedia quotes it once with 200,000 dead and once with two million."
+sources:
+  - {title: "Constantin d’Ohsson, Histoire des Mongols, volume 3, 1834, with extracts from Rashid al-Din and Vassaf (in French)", url: "https://archive.org/details/histoiredesmongo03ohss"}
+  - {title: "Ibn al-Tiqtaqa, al-Fakhri, translated by Émile Amar, 1910 (in French)", url: "https://archive.org/details/alfakhrhistoir00muamuoft"}
+  - {title: "Bar Hebraeus, Chronography, translated by E. A. Wallis Budge", url: "https://archive.org/details/BarHebraeusChronography"}
+  - {title: "Kirakos Gandzaketsi, History of the Armenians, chapter 60, translated by Robert Bedrosian", url: "http://www.attalus.org/armenian/kg12.htm"}
+  - {title: "Guy Le Strange, The Story of the Death of the Last Abbasid Caliph, Journal of the Royal Asiatic Society 1900", url: "https://archive.org/details/journalroyalasi48irelgoog"}
+  - {title: "Jonathan Brack, Michal Biran and Reuven Amitai, Plague and the Mongol conquest of Baghdad (1258)?, 2024", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11949627/"}
+  - {title: "The Travels of Marco Polo, book 1", url: "https://www.gutenberg.org/ebooks/10636"}
+  - {title: "Siege of Baghdad (Wikipedia)", url: "https://en.wikipedia.org/wiki/Siege_of_Baghdad"}
+  - {title: "Al-Musta'sim (Wikipedia)", url: "https://en.wikipedia.org/wiki/Al-Musta'sim"}
+  - {title: "Ibn al-Fuwati (Wikipedia)", url: "https://en.wikipedia.org/wiki/Ibn_al-Fuwati"}
+  - {title: "Nasir al-Din al-Tusi (Wikipedia)", url: "https://en.wikipedia.org/wiki/Nasir_al-Din_al-Tusi"}
+  - {title: "Maragheh observatory (Wikipedia)", url: "https://en.wikipedia.org/wiki/Maragheh_observatory"}
+  - {title: "Makkikha II (Wikipedia)", url: "https://en.wikipedia.org/wiki/Makkikha_II"}
+  - {title: "House of Wisdom (Wikipedia)", url: "https://en.wikipedia.org/wiki/House_of_Wisdom"}
+  - {title: "Nahrawan Canal (Wikipedia)", url: "https://en.wikipedia.org/wiki/Nahrawan_Canal"}
